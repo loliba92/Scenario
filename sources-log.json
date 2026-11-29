@@ -2,6 +2,41 @@
   "_comment": "Revue de presse — un objet par jour, articles croisés pendant la recherche éditoriale (docs/routine-prompt.md, étape 3), jamais liés au sujet du jour lui-même. Champ 'image' = og:image du média d'origine (hotlink assumé, jamais téléchargée/hébergée chez nous — voir docs/routine-prompt.md pour le choix et ses limites) ; laisser vide si l'article n'a pas d'image exploitable. Régénère sources.html avec scripts/seo/generate_sources_page.py après chaque ajout. Domaines : voir la liste fermée de docs/tags.md.",
   "days": [
     {
+      "date": "2026-11-29",
+      "articles": [
+        {
+          "title": "Coupe du monde 2026 : on a demandé aux IA le vainqueur potentiel, et elles ont un pronostic (sauf une, un peu paumée)",
+          "source": "actu.fr",
+          "url": "https://actu.fr/sports/football/coupe-du-monde-2026-on-a-demande-aux-ia-le-vainqueur-potentiel-et-elles-ont-un-pronostic-sauf-une-un-peu-paumee_64345735.html",
+          "image": "https://static.actu.fr/uploads/2026/06/newsmlafp-com-20180604t000000zpartners-043-picture-33558341-6898-11e8-b55c-000000000001.jpg",
+          "lang": "fr",
+          "domain": "sport",
+          "summary": "Recense les pronostics de plusieurs IA pour le vainqueur de la Coupe du Monde 2026, avec des résultats divergents.",
+          "read_minutes": 2
+        },
+        {
+          "title": "DAZN et ADI Predictstreet concluent un partenariat stratégique pour renforcer l'engagement des fans pendant la Coupe du Monde de la FIFA 2026",
+          "source": "PA Sport",
+          "url": "https://www.pa-sport.fr/2026/04/15/institutionnel-dazn-et-adi-predictstreet-concluent-un-partenariat-strategique-pour-renforcer-lengagement-des-fans-pendant-la-coupe-du-monde-de-la-fifa-2026/",
+          "image": "http://www.pa-sport.fr/wp-content/uploads/telechargement-1-Copy-10.jpg",
+          "lang": "fr",
+          "domain": "sport",
+          "summary": "Partenariat DAZN-ADI Predictstreet pour l'engagement des fans pendant la Coupe du Monde 2026.",
+          "read_minutes": 2
+        },
+        {
+          "title": "La FIFA et Lenovo dévoilent plusieurs innovations alimentées par l'IA à l'approche de la Coupe du Monde de la FIFA 2026",
+          "source": "FIFA",
+          "url": "https://inside.fifa.com/fr/organisation/media-releases/lenovo-technologies-ai-innovations-coupe-monde-2026",
+          "image": "https://digitalhub.fifa.com/transform/600e3e78-0bda-4151-9c9c-9a3f99c25b00/FIFA-President-Gianni-Infantino-and-Lenovo-Chairman-and-CEO-Yuanqing-Yang-at-Lenovo-Tech-World-2026",
+          "lang": "fr",
+          "domain": "sport",
+          "summary": "Innovations IA FIFA-Lenovo pour la Coupe du Monde 2026.",
+          "read_minutes": 2
+        }
+      ]
+    },
+    {
       "date": "2026-11-28",
       "articles": [
         {
