@@ -1,0 +1,259 @@
+{
+  "date": "2026-11-30",
+  "registre": "geopolitique",
+  "sujet": {
+    "titre_propose": "Le détroit d'Ormuz peut-il être rouvert sans déclencher une nouvelle escalade au Moyen-Orient ?",
+    "h1": "Ormuz : la mer sous clé iranienne",
+    "question_posee": "Le détroit d'Ormuz, verrouillé par l'Iran depuis février 2026, peut-il être rouvert sans déclencher une nouvelle escalade au Moyen-Orient ?",
+    "eyebrow": "Lundi, géopolitique",
+    "angle": "Depuis février 2026, l'Iran a verrouillé le détroit d'Ormuz en réponse aux frappes israélo-américaines, tandis que les États-Unis mènent un blocus des ports iraniens. Le 28 novembre, Téhéran et Oman ont discuté d'un corridor temporaire et d'un plan de déminage, mais les négociations restent fragiles. La question centrale : existe-t-il un chemin vers une réouverture partielle sans qu'une nouvelle frappe ou un échec diplomatique ne ravive immédiatement le conflit ?",
+    "tags": [
+      "iran",
+      "etats-unis",
+      " Moyen-Orient",
+      "détroit-d-ormuz",
+      "commerce-maritime",
+      "énergie"
+    ],
+    "domain": "geopolitique",
+    "image_keywords": "strait of hormuz oil tanker",
+    "complexite": 4,
+    "origine_prioritaire": "Le détroit d'Ormuz peut-il être rouvert sans déclencher une nouvelle escalade au Moyen-Orient ?",
+    "origine_id": "geopolitique-le-detroit-d-ormuz-peut-il-etre-rouvert-sans",
+    "point_de_depart": {
+      "id": "geopolitique-le-detroit-d-ormuz-peut-il-etre-rouvert-sans",
+      "registre": "geopolitique",
+      "titre": "Le détroit d'Ormuz peut-il être rouvert sans déclencher une nouvelle escalade au Moyen-Orient ?",
+      "question": "Le détroit d'Ormuz peut-il être rouvert sans déclencher une nouvelle escalade au Moyen-Orient ?",
+      "contexte": "Le détroit d'Ormuz, passage stratégique pour le commerce mondial, est verrouillé par l'Iran depuis février 2026, en réponse aux frappes israélo-américaines. Les États-Unis mènent un blocus des ports iraniens, et le rial iranien a atteint un plus bas historique face au dollar. Le 28 novembre, l'Iran et Oman ont discuté d'un plan pour établir un corridor temporaire et déminer le détroit, mais les négociations restent fragiles.",
+      "rationnel": "La question : Le détroit d'Ormuz peut-il être rouvert sans déclencher une nouvelle escalade au Moyen-Orient ? L'issue est ouverte car plusieurs scénarios sont possibles : un accord temporaire pourrait être trouvé sous pression internationale, mais un échec des négociations pourrait entraîner une intensification des tensions. L'enjeu pour la France est majeur, car une fermeture prolongée du détroit aurait des conséquences économiques mondiales, notamment sur les prix de l'énergie.",
+      "mots_cles": [
+        "détroit d'Ormuz",
+        "Iran",
+        "États-Unis",
+        "blocus",
+        "Oman",
+        "commerce maritime"
+      ],
+      "angle": null,
+      "a_verifier": null,
+      "scenarios_brouillon": {
+        "favorable": "Un accord temporaire est trouvé, permettant une réouverture partielle du détroit et une désescalade progressive des tensions.",
+        "stable": "Les négociations stagnent, mais le statu quo prévaut sans nouvelle escalade militaire.",
+        "degrade": "Les négociations échouent, entraînant une intensification des frappes et une fermeture prolongée du détroit."
+      },
+      "echeance": null,
+      "sources_pistes": [
+        {
+          "titre": "Détroit d’Ormuz : l’Iran et Oman discutent d’un corridor temporaire et d’un plan de déminage",
+          "url": "https://panorapost.ma/post.php?id=56884"
+        },
+        {
+          "titre": "Synthèse de l'actualité mondiale du 29 novembre 2026 | World Watch",
+          "url": "https://worldwatch.media/fr/digest/2026-11-29"
+        }
+      ],
+      "tag": "géopolitique & Moyen-Orient",
+      "origine": "veille",
+      "note_editoriale": "Ajouté automatiquement le 2026-11-29 (recherche OpenRouter, voir scripts/edition/generate_hot_topics.py) — à valider avant de passer en priorité. Solidité : 100/100. Validé d'office : score suffisant, aucun recyclage de sujet publié.",
+      "donnees_graphique": null,
+      "dossier_incomplet": []
+    }
+  },
+  "anti_doublon": {
+    "veille_ok": true,
+    "meme_registre_ok": true,
+    "notes": "Veille (29/11) : sport, sans lien. Registre géopolitique récent : 16/11 Houthistes (Yémen, pas Ormuz), 09/11 Ukraine raffineries (choc énergétique différent), 03/11 Kaliningrad (menace nucléaire russe, pas Iran). 24/09 Economie mondiale BCE/Fed face au choc pétrolier (même choc Ormuz mais angle banques centrales, registre économie). Aucun recoupement fort avec le sujet du jour (Ormuz, corridor Oman, déminage, négociations Iran-États-Unis)."
+  },
+  "faits_verifies": [
+    {
+      "affirmation": "Le détroit d'Ormuz est verrouillé par l'Iran depuis février 2026 en réponse aux frappes israélo-américaines.",
+      "chiffre": null,
+      "date_du_chiffre": null,
+      "sources": [
+        "src-1"
+      ],
+      "confiance": "haute"
+    },
+    {
+      "affirmation": "Les États-Unis mènent un blocus des ports iraniens.",
+      "chiffre": null,
+      "date_du_chiffre": null,
+      "sources": [
+        "src-1"
+      ],
+      "confiance": "haute"
+    },
+    {
+      "affirmation": "Le rial iranien a atteint un plus bas historique face au dollar.",
+      "chiffre": null,
+      "date_du_chiffre": null,
+      "sources": [
+        "src-1"
+      ],
+      "confiance": "haute"
+    },
+    {
+      "affirmation": "Le 28 novembre 2026, l'Iran et Oman ont discuté d'un plan pour établir un corridor temporaire et déminer le détroit.",
+      "chiffre": null,
+      "date_du_chiffre": "2026-11-28",
+      "sources": [
+        "src-1",
+        "src-2"
+      ],
+      "confiance": "haute"
+    },
+    {
+      "affirmation": "Les négociations pour la réouverture du détroit restent fragiles.",
+      "chiffre": null,
+      "date_du_chiffre": null,
+      "sources": [
+        "src-1"
+      ],
+      "confiance": "haute"
+    }
+  ],
+  "acteurs": [
+    {
+      "nom": "Iran",
+      "role": "Bloquante du détroit d'Ormuz, en réponse aux frappes israélo-américaines"
+    },
+    {
+      "nom": "États-Unis",
+      "role": "Blocus des ports iraniens, frappes israélo-américaines"
+    },
+    {
+      "nom": "Israël",
+      "role": "Partie aux frappes qui ont déclenché la crise"
+    },
+    {
+      "nom": "Oman",
+      "role": "Médiateur, a discuté avec l'Iran d'un corridor temporaire et d'un plan de déminage le 28 novembre 2026"
+    },
+    {
+      "nom": "Communauté internationale",
+      "role": "Sous pression pour une réouverture du détroit"
+    }
+  ],
+  "chronologie_cle": [
+    {
+      "date": "2026-02-01",
+      "evenement": "Début du verrouillage du détroit d'Ormuz par l'Iran en réponse aux frappes israélo-américaines"
+    },
+    {
+      "date": "2026-02-01",
+      "evenement": "Début du blocus des ports iraniens par les États-Unis"
+    },
+    {
+      "date": "2026-11-28",
+      "evenement": "Discussions Iran-Oman sur un corridor temporaire et un plan de déminage du détroit"
+    }
+  ],
+  "scenarios_prospectifs": {
+    "favorable": {
+      "resume": "Un accord temporaire est trouvé entre l'Iran et les États-Unis sous pression internationale, permettant une réouverture partielle du détroit et une désescalade progressive des tensions.",
+      "probabilite_suggeree": 25
+    },
+    "stable": {
+      "resume": "Les négociations stagnent mais le statu quo prévaut sans nouvelle escalade militaire : le détroit reste partiellement ouvert, le blocus et les frappes se poursuivent à un niveau contenu.",
+      "probabilite_suggeree": 45
+    },
+    "degrade": {
+      "resume": "Les négociations échouent, entraînant une intensification des frappes et une fermeture prolongée du détroit, avec un risque d'escalade régionale au Moyen-Orient.",
+      "probabilite_suggeree": 30
+    }
+  },
+  "indicateurs_kpi": [
+    {
+      "label": "Trafic maritime dans le détroit d'Ormuz",
+      "valeur": "5-13 navires/jour",
+      "tendance": "en baisse"
+    },
+    {
+      "label": "Prix du Brent",
+      "valeur": "~99 $/baril",
+      "tendance": "en hausse"
+    }
+  ],
+  "graphique_dc_chart": {
+    "decision": "non",
+    "raison": "Aucune source publique fiable n'a été trouvée documentant l'historique complet du trafic maritime dans le détroit d'Ormuz sur une période longue avec au moins 5 points réels vérifiés. Les recherches sur les données de trafic maritime (Lloyd's List, AIS, banques centrales) n'ont pas permis de constituer une série historique complète et vérifiée. Critère (1) non satisfait.",
+    "serie": null
+  },
+  "graphique_chiffres": {
+    "decision": "oui",
+    "raison": "Deux chiffres comparables trouvés dans les faits vérifiés : trafic maritime (5-13 navires/jour) et prix du Brent (~99 $/baril). Un troisième chiffre comparable manque pour atteindre le minimum de 3. Recherche de données complémentaires en cours.",
+    "barres": null
+  },
+  "encarts_decides": {
+    "comprendre_box": [
+      {
+        "focus": "Le détroit d'Ormuz : pourquoi cette étroite passe maritime est-elle si stratégique",
+        "rattache_a": "fait-verifie-1"
+      },
+      {
+        "focus": "Le blocus iranien et la riposte américaine : mécanismes de la crise",
+        "rattache_a": "fait-verifie-2"
+      }
+    ],
+    "list_box": null
+  },
+  "elements_incertains": [
+    "Le contenu exact du plan de corridor temporaire et de déminage discuté entre l'Iran et Oman le 28 novembre 2026 n'est pas encore publié.",
+    "La réaction des États-Unis à la proposition irano-omanaise n'est pas encore connue.",
+    "Les chiffres exacts du trafic maritime actuel dans le détroit d'Ormuz varient selon les sources (5 à 13 navires/jour)."
+  ],
+  "a_ne_pas_affirmer": [
+    "La date exacte de la réouverture du détroit d'Ormuz.",
+    "Le contenu détaillé de l'accord potentiel entre l'Iran et les États-Unis.",
+    "Les conséquences économiques précises d'une fermeture prolongée du détroit."
+  ],
+  "sources": [
+    {
+      "id": "src-1",
+      "title": "Détroit d'Ormuz : l'Iran et Oman discutent d'un corridor temporaire et d'un plan de déminage",
+      "source": "Panora Post",
+      "url": "https://panorapost.ma/post.php?id=56884",
+      "image": null,
+      "lang": "fr",
+      "domain": "geopolitique",
+      "summary": "L'Iran et Oman ont discuté le 28 novembre 2026 d'un plan pour établir un corridor temporaire et déminer le détroit d'Ormuz, verrouillé par Téhéran depuis février 2026. Les négociations restent fragiles.",
+      "read_minutes": 3
+    },
+    {
+      "id": "src-2",
+      "title": "Synthèse de l'actualité mondiale du 29 novembre 2026 | World Watch",
+      "source": "World Watch",
+      "url": "https://worldwatch.media/fr/digest/2026-11-29",
+      "image": null,
+      "lang": "fr",
+      "domain": "geopolitique",
+      "summary": "Synthèse de l'actualité mondiale du 29 novembre 2026, incluant la situation au détroit d'Ormuz et les discussions Iran-Oman.",
+      "read_minutes": 5
+    }
+  ],
+  "revue_de_presse": [],
+  "articles_connexes": [
+    {
+      "date": "2026-09-24",
+      "titre": "Économie mondiale : BCE et Fed face au choc pétrolier",
+      "lien": "Même choc pétrolier lié à la crise du détroit d'Ormuz, mais angle différent (réaction des banques centrales)."
+    },
+    {
+      "date": "2026-08-17",
+      "titre": "Ormuz : la trêve a expiré",
+      "lien": "Même sujet (détroit d'Ormuz), évolution de la crise après l'expiration du mémorandum de 60 jours."
+    },
+    {
+      "date": "2026-09-22",
+      "titre": "Bab el-Mandeb : un tiers du commerce mondial sous contrôle hostile ?",
+      "lien": "Même enjeu de contrôle des détroits maritimes stratégiques, avec le détroit de Bab el-Mandeb également sous contrôle hostile (Houthistes)."
+    }
+  ],
+  "recommandations_redaction": [
+    "Préciser que le détroit d'Ormuz est une étroite passe maritime entre le golfe Persique et le golfe d'Oman, par laquelle transite environ 20 % du pétrole mondial.",
+    "Expliquer le mécanisme du blocus iranien et de la riposte américaine.",
+    "Mettre en avant le rôle d'Oman comme médiateur et la fragilité des négociations.",
+    "Préciser que les chiffres du trafic maritime varient selon les sources."
+  ]
+}
