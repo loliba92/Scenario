@@ -716,9 +716,10 @@ def main():
     print(f"[tendances] {len(tendances)} recherche(s) en hausse en France")
     import veille_flux as vf
     try:
-        groupes, _vus, nb = vf.veille(titres_publies=tous_titres_publies())
-        veille_texte = vf.bloc_prompt(groupes, limite=25)
-        print(f"[veille] {nb} article(s) lus dans les flux, {len(groupes)} sujet(s) nouveau(x)")
+        doc_veille = vf.veille(None, today)
+        veille_texte = vf.bloc_prompt(doc_veille, limite=25)
+        print(f"[veille] {doc_veille['sources']['articles_lus']} article(s) lus dans les flux, "
+              f"{len(doc_veille['candidats'])} candidat(s), {len(doc_veille['sources']['en_panne'])} source(s) en panne")
     except Exception as e:  # la veille par flux est une aide : jamais bloquante
         print(f"[veille] flux indisponibles, veille sans cette aide : {e}")
         veille_texte = ""
