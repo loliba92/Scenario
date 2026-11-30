@@ -1,7 +1,7 @@
 {
   "version": 2,
   "meta": {
-    "md_sha256": "05d082b968cba2b1cc670404157c8984fc9cab93a3ccd10e602a74c5c1fe2dd6"
+    "md_sha256": "0881135d1c58a051845a2f6f026faa60fbbde061749f8003ca62e6e446e8a28e"
   },
   "preambule": "# Sujets prioritaires — Scénario\n\nCe fichier pilote le choix des sujets. **Avant l'auto-sélection**, la routine lit ce fichier :\nelle prend le **premier sujet non coché** de la section qui correspond au **registre du jour**,\nle traite (en gardant le format et les restrictions habituelles), puis **coche la case**.\nSi la section du jour est vide ou tout est coché → elle repasse en **auto-sélection normale**.\n\n**Comment l'utiliser :**\n- L'ordre = l'ordre de priorité (le sujet le plus haut est traité en premier).\n- `- [ ]` = à traiter · `- [x]` = déjà publié (la routine coche toute seule).\n- Ajoute / réordonne / supprime des lignes quand tu veux.\n- Une ligne dans « 🔥 Priorité absolue » passe **avant tout**, quel que soit le jour.\n\n> **Règle d'or — ne jamais l'oublier.** Chaque sujet est une **problématique à issue ouverte**, avec **3 scénarios derrière** (favorable / stable / dégradé). L'accroche peut être courte et percutante pour attraper le lecteur, mais la question posée doit **toujours pouvoir se trancher en trois scénarios chiffrés** — sinon, ce n'est pas un sujet pour Scénario.\n\n**Chaque sujet est un DOSSIER** (depuis le 1er octobre 2026) : sous sa ligne, des commentaires étiquetés donnent son\n`id`, son `contexte` (ce qui se passe, à vérifier), son `rationnel` (pourquoi ce sujet, pourquoi l'issue est ouverte),\nses `mots-clés` (de quoi chercher les articles), ses scénarios en brouillon, ses pistes de sources. Quand tu retiens un\nsujet : recopie son `id` exact dans `sujet.origine_id` du brief, lance tes recherches avec ses mots-clés, et vérifie ses\nfaits (jamais recopiés sans confirmation). `python scripts/edition/sujets.py prochain` affiche le dossier du sujet du jour.\n\n---",
   "sections": [
@@ -642,7 +642,7 @@
           "titre": "Le détroit d'Ormuz peut-il être rouvert sans déclencher une nouvelle escalade au Moyen-Orient ?",
           "question": null,
           "tag": "géopolitique & Moyen-Orient",
-          "statut": "a_traiter",
+          "statut": "publie",
           "validation": "valide",
           "contexte": "Le détroit d'Ormuz, passage stratégique pour le commerce mondial, est verrouillé par l'Iran depuis février 2026, en réponse aux frappes israélo-américaines. Les États-Unis mènent un blocus des ports iraniens, et le rial iranien a atteint un plus bas historique face au dollar. Le 28 novembre, l'Iran et Oman ont discuté d'un plan pour établir un corridor temporaire et déminer le détroit, mais les négociations restent fragiles.",
           "rationnel": "La question : Le détroit d'Ormuz peut-il être rouvert sans déclencher une nouvelle escalade au Moyen-Orient ? L'issue est ouverte car plusieurs scénarios sont possibles : un accord temporaire pourrait être trouvé sous pression internationale, mais un échec des négociations pourrait entraîner une intensification des tensions. L'enjeu pour la France est majeur, car une fermeture prolongée du détroit aurait des conséquences économiques mondiales, notamment sur les prix de l'énergie.",
@@ -676,8 +676,8 @@
           "note": "Ajouté automatiquement le 2026-11-29 (recherche OpenRouter, voir scripts/edition/generate_hot_topics.py) — à valider avant de passer en priorité. Solidité : 100/100. Validé d'office : score suffisant, aucun recyclage de sujet publié.",
           "donnees": null,
           "ajoute_le": "2026-11-29",
-          "publie_le": null,
-          "edition": null,
+          "publie_le": "2026-11-30",
+          "edition": "2026-11-30",
           "enrichi_le": null
         },
         {
