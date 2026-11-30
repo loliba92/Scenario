@@ -44,7 +44,8 @@ SECTIONS = {
     vf.SCIENCES: ("sciences", "Sciences"),
     vf.CULTURE: ("culture", "Culture"),
     vf.SPORT: ("sport", "Sport"),
-    vf.FUTUR: ("carte_blanche", "Carte blanche"),  # le mardi n'a pas d'autre file que celle-ci
+    # Pas de « grand futur » (décision du 30 novembre 2026) : le mardi prend un sujet de ces registres, en rotation
+    # (sujets.MARDI_ROTATION), après les suggestions de lecteurs.
 }
 CANDIDATS_PAR_REGISTRE = 8       # dossiers demandés au modèle par registre
 MAX_AJOUTS_PAR_REGISTRE = 2      # sujets ajoutés au plus par passage et par registre
@@ -212,10 +213,11 @@ def traiter_registre(data, doc, registre, today, modele, cle_api, dry_run, ctx):
     return ajoutes, journal
 
 
-def ecrire_candidats(docs, today, pannes, maxi=12):
+def ecrire_candidats(docs, today, pannes, data, maxi=12):
     """Écrit le JSON lisible de la veille du jour : par registre, les meilleurs candidats avec leurs articles de départ,
     leur dossier et la décision prise. C'est la trace complète « flux RSS → sujet »."""
-    sortie = {"version": vf.SCHEMA_VERSION, "genere_le": today.isoformat(), "sources_en_panne": sorted(pannes), "registres": {}}
+    sortie = {"version": vf.SCHEMA_VERSION, "genere_le": today.isoformat(), "sources_en_panne": sorted(pannes),
+              "prochains_sujets": sj.prochains(data, today, 7), "registres": {}}
     for registre, doc in docs.items():
         cands = []
         for c in doc["candidats"][:maxi]:
@@ -224,6 +226,16 @@ def ecrire_candidats(docs, today, pannes, maxi=12):
             cands.append(c)
         sortie["registres"][registre] = {"candidats": cands, "deja_traites": doc["deja_traites"][:5]}
     CANDIDATS_JSON.write_text(json.dumps(sortie, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+
+
+def ajouter_prochains_au_resume(data, today):
+    """Ajoute au récapitulatif de l'issue GitHub les 7 prochains sujets et leur origine : on voit si les sujets
+    des flux remplacent les anciens."""
+    lignes = ["", "### Prochains sujets (origine : flux RSS ou ancien sujet)"]
+    for p_ in sj.prochains(data, today, 7):
+        lignes.append(f"- {p_['date']} ({p_['jour']}) [{p_['origine'] or '-'}] {p_['titre'] or 'aucun sujet : auto-sélection'}")
+    with open(ht.RUN_SUMMARY, "a", encoding="utf-8") as f:
+        f.write("\n".join(lignes) + "\n")
 
 
 def main(argv=None):
@@ -263,13 +275,14 @@ def main(argv=None):
             if x["decision"] == "ajouté" or x["motif"].startswith("porte"):
                 print(f"   {'+' if x['decision'] == 'ajouté' else '-'} {x['titre_brut'][:80]} → {x['motif'] or 'OK'}")
     if not args.dry_run:
-        ecrire_candidats(docs, today, pannes)
+        ecrire_candidats(docs, today, pannes, data)
     if args.dry_run:
         print(f"\n--dry-run : {len(ajoutes)} sujet(s) auraient été ajoutés.")
         return 0
     if ajoutes:
         sj.save_both(data)
         ht.write_run_summary(ajoutes, today)
+        ajouter_prochains_au_resume(data, today)
     history = ht.update_hot_topics_history(ajoutes)
     ht.update_dashboard_card(today, history, data)
     print(f"\n{len(ajoutes)} sujet(s) ajouté(s) depuis les flux ; décisions détaillées : data/veille-candidats.json")
