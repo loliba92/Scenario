@@ -76,3 +76,27 @@ Les champs `accroche`, `question`, `rationnel`, `contexte`, `mots_cles`, `scenar
 - Le contrôle de doublon du brief (`controle_doublon.py`) reste la dernière barrière, quelle que soit la source du sujet.
 - Flux écartés après essai (30 novembre 2026) : Les Échos, TechCrunch, Reuters, Reddit, La Croix, L'Équipe, Eurostat, INSEE, AIE, FMI, OCDE (blocage ou erreur) ; Bruegel (figé depuis 100 jours). Réessayer de temps en temps : un flux bloqué peut rouvrir.
 - Ajouter un flux : une ligne dans `veille_sources.py` (nom | url | famille | registres | langue | pays), puis lancer le test `test_veille_flux.py`.
+
+## Alimentation automatique de la file (depuis le 30 novembre 2026)
+
+Script : `scripts/edition/alimenter_depuis_flux.py`, lancé par `hot-topics.yml` (déclenchement externe inchangé). Il remplace la recherche web et les tendances Google, que l'ancien script utilisait pour trouver les sujets : **un sujet n'entre plus dans la file que s'il vient d'articles de médias de `veille_sources.py`.**
+
+Pour chacun des sept registres : lecture des flux du registre, classement (score ci-dessus), dossier du modèle pour les 8 meilleurs, puis six portes écrites en code. Aucune validation humaine : un sujet qui passe les portes est inséré « validé » **en tête** de sa section (il passe donc avant les anciens sujets, qui restent dessous). Le mardi n'a pas de file propre : les sujets « grand futur » vont dans « Mardi — carte blanche ».
+
+| Porte | Refuse si… |
+|---|---|
+| 1. Sources | moins de deux médias indépendants (une source de fond suffit en sciences et grand futur) ; moins de deux adresses d'articles distinctes |
+| 2. Enjeu | le modèle juge l'issue non ouverte ; note d'enjeu inférieure à 4 sur 5 ; sujet d'un autre registre ; horizon court pour le grand futur |
+| 3. Dossier | accroche hors de 30-130 caractères ; contexte sous 250 caractères ou sans au moins deux chiffres ou dates ; rationnel ne commençant pas par « La question : » ; moins de 4 mots-clés ; trois scénarios non tous remplis |
+| 4. Doublon | titre proche d'une édition publiée ou d'un sujet déjà en file ; même article de départ déjà utilisé dans ce passage |
+| 5. Variété | le thème (IA, Chine, budget…) compte déjà 2 éditions sur 14 jours ou sujets en attente |
+| 6. Stock | la section a déjà 8 sujets issus des flux en attente ; au plus 2 ajouts par registre et par passage |
+
+### Retrouver d'où vient un sujet
+
+- **Dans la file** : le champ « note » du sujet commence par « Origine : flux RSS du… » et donne les médias, les pays, le score, le titre d'origine et les adresses des articles de départ. Les `sources` du sujet sont ces mêmes articles.
+- **Pour chaque décision** : `data/veille-origine.json` liste, à chaque passage, tous les candidats examinés avec leur décision (ajouté ou écarté) et le motif de la porte qui les a arrêtés.
+
+### Ce qui n'est plus utilisé pour trouver un sujet
+
+La recherche web générale et Google Trends. La recherche web ne sert plus qu'à vérifier les faits d'un sujet déjà retenu (routine du matin et brief de secours). Si la file n'a aucun sujet éligible, le brief de secours reçoit uniquement des candidats issus des flux.
