@@ -394,10 +394,14 @@ def noter(groupe, registre, recents, maintenant):
         s["fraicheur"] = 4
     if de_fond and registre in REGISTRES_DE_FOND:
         s["fraicheur"] = max(s["fraicheur"], 6)  # un sujet de fond ne vieillit pas en trois jours
+    # Médias qui ont classé ce sujet dans la RUBRIQUE du registre (flux de rubrique, pas un généraliste).
     if registre in (None, TOUS):
-        part = max([sum(1 for a in arts if r in a["registres"]) / len(arts) for r in REGISTRES], default=0)
+        groupe["medias_rubrique"] = medias
+        part = max([len({a["media"] for a in independants if r in a["registres"]}) / max(len(medias), 1)
+                    for r in REGISTRES], default=0)
     else:
-        part = sum(1.0 if registre in a["registres"] else 0.25 if TOUS in a["registres"] else 0 for a in arts) / len(arts)
+        groupe["medias_rubrique"] = sorted({a["media"] for a in independants if registre in a["registres"]})
+        part = len(groupe["medias_rubrique"]) / max(len(medias), 1)
     s["adequation"] = round(POIDS["adequation"] * part, 1)
     nb_theme = recents.get(groupe["theme"], 0) if groupe["theme"] else 0
     s["nouveaute"] = max(0, POIDS["nouveaute"] - 5 * nb_theme)
@@ -414,9 +418,6 @@ def retenable(g):
 def prioriser(groupes, registre, recents, maintenant, limite=30):
     notes = [noter(g, registre, recents, maintenant) for g in groupes]
     notes = [g for g in notes if retenable(g)]
-    if registre not in (None, TOUS):
-        # Un généraliste seul ne suffit pas : au moins un article d'une source classée dans ce registre.
-        notes = [g for g in notes if any(registre in a["registres"] for a in g["articles"])]
     notes.sort(key=lambda g: (-g["score"]["total"], -(g["date"].timestamp() if g["date"] else 0)))
     for rang, g in enumerate(notes, 1):
         g["rang"] = rang
@@ -447,6 +448,8 @@ def candidats_json(groupes, registre, nb_articles, pannes, nb_sources, aujourdhu
             "saturation_theme": g["saturation_theme"],
             "registres_probables": g["registres_probables"],
             "medias": g["medias"],
+            "medias_rubrique": g["medias_rubrique"],
+            "preuves_rubrique": g.get("preuves_rubrique"),
             "pays": g["pays"],
             "familles": g["familles"],
             "date_la_plus_recente": g["date"].isoformat() if g["date"] else None,
@@ -461,7 +464,7 @@ def candidats_json(groupes, registre, nb_articles, pannes, nb_sources, aujourdhu
 
 
 CHAMPS_CANDIDAT = {"id", "rang", "titre_brut", "score", "theme", "saturation_theme", "registres_probables",
-                   "medias", "pays", "familles", "date_la_plus_recente", "articles", "dossier"}
+                   "medias", "medias_rubrique", "pays", "familles", "date_la_plus_recente", "articles", "dossier"}
 CHAMPS_DOSSIER = {"retenu", "motif_ecart", "note_enjeu", "accroche", "question", "rationnel", "contexte",
                   "mots_cles", "scenarios", "a_verifier", "horizon", "registre"}
 
@@ -586,19 +589,73 @@ def problematiser(doc, nombre, modele, api_key, aujourdhui, appeler=None):
     return doc
 
 
+# ---------------------------------------------------------------- affectation à un registre
+
+MAX_MEDIAS_GRAND_FUTUR = 5
+REGISTRES_RUBRIQUE = [GEO, FRANCE, ECO, SCIENCES, CULTURE, SPORT]  # ordre de préférence à égalité
+
+
+def affecter_registres(groupes):
+    """Chaque sujet va dans UN SEUL registre : celui où le plus de médias l'ont classé dans leur rubrique
+    (flux de rubrique : « international », « sport », « économie »…). Un généraliste ne compte pas.
+    Évite que le même grand titre du jour revienne dans tous les registres. Le grand futur est un cas à part :
+    il regroupe les sujets traités par une source de fond ou de recherche (un sujet peut y figurer aussi)."""
+    par_registre = {r: [] for r in REGISTRES}
+    for g in groupes:
+        independants = [a for a in g["articles"] if a["media"] not in AGREGATEURS]
+        preuves = {r: len({a["media"] for a in independants if r in a["registres"]}) for r in REGISTRES_RUBRIQUE}
+        g["preuves_rubrique"] = preuves
+        meilleur = max(REGISTRES_RUBRIQUE, key=lambda r: (preuves[r], -REGISTRES_RUBRIQUE.index(r)))
+        if preuves[meilleur] >= 2:
+            g["registre_affecte"] = meilleur
+            par_registre[meilleur].append(g)
+        else:
+            g["registre_affecte"] = None
+        # Grand futur : traité par une source de fond ou de recherche ET pas une nouvelle que tout le monde couvre
+        # (cinq médias ou plus = actualité du jour, pas une tendance).
+        if ({a["famille"] for a in g["articles"]} & FAMILLES_PROFONDES
+                and any(FUTUR in a["registres"] for a in g["articles"])
+                and len({a["media"] for a in independants}) < MAX_MEDIAS_GRAND_FUTUR):
+            par_registre[FUTUR].append(g)
+    return par_registre
+
+
 # ---------------------------------------------------------------- orchestration
 
-def veille(registre=None, aujourdhui=None, limite=30, lecteur=lire_source, editions=None, sources=None):
-    """Lit, regroupe, écarte le déjà traité, note et classe. Renvoie le document JSON des candidats."""
+def veille_jour(aujourdhui=None, limite=25, lecteur=lire_source, editions=None, sources=None):
+    """Une seule lecture de tous les flux, puis un document de candidats par registre (dict registre -> document)."""
     import controle_doublon as cd
     aujourdhui = aujourdhui or date.today()
     maintenant = datetime.now(timezone.utc)
-    sources = sources_du_registre(registre, sources)
+    sources = SOURCES if sources is None else sources
     articles, pannes = lire_sources(sources, lecteur)
     editions = cd.editions_publiees() if editions is None else editions
     nouveaux, vus = ecarter_deja_traites(fusionner_par_entites(regrouper(articles)), [t for _, t in editions])
-    classes = prioriser(nouveaux, registre, themes_recents(editions, aujourdhui), maintenant, limite)
-    return candidats_json(classes, registre, len(articles), pannes, len(sources), aujourdhui, vus)
+    recents = themes_recents(editions, aujourdhui)
+    docs = {}
+    for registre, groupes in affecter_registres(nouveaux).items():
+        classes = prioriser(groupes, registre, recents, maintenant, limite)
+        docs[registre] = candidats_json(classes, registre, len(articles), pannes, len(sources), aujourdhui, vus)
+    return docs
+
+
+def veille(registre=None, aujourdhui=None, limite=30, **kw):
+    """Document de candidats d'un registre, ou (registre=None) de tous les registres réunis, triés par score."""
+    docs = veille_jour(aujourdhui, limite, **kw)
+    if registre not in (None, TOUS):
+        return docs[registre]
+    fusion = dict(next(iter(docs.values())))
+    vus, cands = set(), []
+    for d in docs.values():
+        for c in d["candidats"]:
+            if c["id"] not in vus:
+                vus.add(c["id"])
+                cands.append(c)
+    cands.sort(key=lambda c: -c["score"]["total"])
+    for i, c in enumerate(cands, 1):
+        c["rang"] = i
+    fusion.update(registre=TOUS, candidats=cands[:limite])
+    return fusion
 
 
 def bloc_prompt(doc, limite=15):

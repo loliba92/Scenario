@@ -7,7 +7,7 @@ Chaîne, entièrement automatique (aucune validation humaine) :
   flux → regroupement → score (veille_flux.py) → dossier par le modèle (problématique) →
   PORTES en code → entrée « validée » dans data/sujets.json, avec sa provenance.
 
-Les portes (un sujet refusé garde son motif dans data/veille-origine.json) :
+Les portes (un sujet refusé garde son motif dans data/veille-candidats.json) :
   1. au moins deux médias indépendants (une source de fond suffit en sciences et grand futur) ;
   2. le modèle juge l'issue réellement ouverte (`retenu`) ;
   3. dossier complet : accroche, contexte, rationnel « La question : », 4 mots-clés, 3 scénarios ;
@@ -34,7 +34,7 @@ import sujets as sj  # noqa: E402
 import veille_flux as vf  # noqa: E402
 
 REPO = Path(__file__).resolve().parents[2]
-ORIGINE_JSON = REPO / "data" / "veille-origine.json"
+CANDIDATS_JSON = REPO / "data" / "veille-candidats.json"
 
 # registre de la veille -> (clé de section dans data/sujets.json, libellé)
 SECTIONS = {
@@ -157,10 +157,10 @@ def provenance(candidat, registre, today):
             "Les faits restent à recouper avant rédaction (champ « à vérifier »).")
 
 
-def traiter_registre(data, registre, today, modele, cle_api, dry_run, ctx):
-    """Un registre : lit, classe, demande les dossiers, applique les portes, insère. Renvoie (ajoutes, journal)."""
+def traiter_registre(data, doc, registre, today, modele, cle_api, dry_run, ctx):
+    """Un registre : demande les dossiers, applique les portes, insère. `doc` vient de veille_flux.veille_jour().
+    Chaque candidat du document reçoit sa décision (« ajouté » ou « écarté ») et son motif."""
     cle, libelle = SECTIONS[registre]
-    doc = vf.veille(registre, today, limite=25)
     stock = len(en_attente(data, cle))
     if doc["candidats"] and stock < STOCK_MAX_PAR_SECTION:
         vf.problematiser(doc, CANDIDATS_PAR_REGISTRE, modele, cle_api, today)
@@ -174,6 +174,7 @@ def traiter_registre(data, registre, today, modele, cle_api, dry_run, ctx):
             ok, motif = appliquer_portes(registre, c, ctx)
         entree = {"registre": registre, "rang": c["rang"], "titre_brut": c["titre_brut"], "score": c["score"]["total"],
                   "medias": c["medias"], "decision": "ajouté" if ok else "écarté", "motif": motif}
+        c["decision"], c["motif"] = entree["decision"], motif
         if ok:
             d = c["dossier"]
             if not dry_run:
@@ -193,7 +194,21 @@ def traiter_registre(data, registre, today, modele, cle_api, dry_run, ctx):
                 ctx["themes_file"][theme] = ctx["themes_file"].get(theme, 0) + 1
             stock += 1
         journal.append(entree)
-    return ajoutes, journal, doc["sources"]
+    return ajoutes, journal
+
+
+def ecrire_candidats(docs, today, pannes, maxi=12):
+    """Écrit le JSON lisible de la veille du jour : par registre, les meilleurs candidats avec leurs articles de départ,
+    leur dossier et la décision prise. C'est la trace complète « flux RSS → sujet »."""
+    sortie = {"version": vf.SCHEMA_VERSION, "genere_le": today.isoformat(), "sources_en_panne": sorted(pannes), "registres": {}}
+    for registre, doc in docs.items():
+        cands = []
+        for c in doc["candidats"][:maxi]:
+            c = dict(c)
+            c["articles"] = [{k: a[k] for k in ("source", "titre", "lien")} for a in c["articles"][:3]]
+            cands.append(c)
+        sortie["registres"][registre] = {"candidats": cands, "deja_traites": doc["deja_traites"][:5]}
+    CANDIDATS_JSON.write_text(json.dumps(sortie, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 
 
 def main(argv=None):
@@ -216,24 +231,23 @@ def main(argv=None):
         "themes_file": themes_en_attente(data),
         "utilises": set(),
     }
-    ajoutes, journal, pannes = [], [], set()
+    ajoutes, journal = [], []
+    docs = vf.veille_jour(today, limite=25)
+    pannes = next(iter(docs.values()))["sources"]["en_panne"]
     for registre in ([args.registre] if args.registre else list(SECTIONS)):
         try:
-            a, j, src = traiter_registre(data, registre, today, args.model, cle_api, args.dry_run, ctx)
+            a, j = traiter_registre(data, docs[registre], registre, today, args.model, cle_api, args.dry_run, ctx)
         except Exception as e:  # un registre en erreur n'arrête pas les autres
             print(f"[{registre}] ERREUR : {type(e).__name__}: {e}", file=sys.stderr)
             continue
         ajoutes += a
         journal += j
-        pannes |= set(src["en_panne"])
         print(f"{registre} : {len(a)} ajouté(s), {sum(1 for x in j if x['decision'] == 'écarté')} écarté(s)")
         for x in j:
             if x["decision"] == "ajouté" or x["motif"].startswith("porte"):
                 print(f"   {'+' if x['decision'] == 'ajouté' else '-'} {x['titre_brut'][:80]} → {x['motif'] or 'OK'}")
     if not args.dry_run:
-        ORIGINE_JSON.write_text(json.dumps(
-            {"genere_le": today.isoformat(), "sources_en_panne": sorted(pannes), "decisions": journal},
-            ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        ecrire_candidats(docs, today, pannes)
     if args.dry_run:
         print(f"\n--dry-run : {len(ajoutes)} sujet(s) auraient été ajoutés.")
         return 0
@@ -242,7 +256,7 @@ def main(argv=None):
         ht.write_run_summary(ajoutes, today)
     history = ht.update_hot_topics_history(ajoutes)
     ht.update_dashboard_card(today, history, data)
-    print(f"\n{len(ajoutes)} sujet(s) ajouté(s) depuis les flux ; décisions détaillées : data/veille-origine.json")
+    print(f"\n{len(ajoutes)} sujet(s) ajouté(s) depuis les flux ; décisions détaillées : data/veille-candidats.json")
     return 0
 
 
