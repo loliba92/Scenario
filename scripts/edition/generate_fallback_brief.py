@@ -187,6 +187,18 @@ def choisir_sujet(date_str):
     return data, sj.sujet_du_jour(data, jour=datetime.strptime(date_str, "%Y-%m-%d").date())
 
 
+def _candidats_flux(date_str):
+    """Candidats issus des flux RSS pour le registre du jour (texte pour le prompt), jamais une recherche web."""
+    try:
+        import veille_flux as vf
+        from datetime import datetime as _dt
+        jour = _dt.strptime(date_str, "%Y-%m-%d").date()
+        registre = {0: vf.GEO, 1: vf.FUTUR, 2: vf.FRANCE, 3: vf.ECO, 4: vf.SCIENCES, 5: vf.CULTURE, 6: vf.SPORT}[jour.weekday()]
+        return vf.bloc_prompt(vf.veille(registre, jour, limite=12), limite=12) or "(aucun candidat dans les flux)"
+    except Exception as e:  # noqa: BLE001
+        return f"(flux indisponibles : {e})"
+
+
 def dossier_du_jour(date_str):
     """Le POINT DE DÉPART du brief, en JSON : le dossier complet du sujet du jour (contexte,
     rationnel, mots-clés pour chercher les articles, scénarios en brouillon, pistes de
@@ -200,8 +212,10 @@ def dossier_du_jour(date_str):
         print(f"[fallback-brief] file de sujets structurée illisible ({e}) — repli sur le Markdown", file=_sys.stderr)
         return extract_priority_queue()
     if not choisi:
-        return ("(aucun sujet éligible dans la file pour ce jour : applique l'Étape 1, "
-                "auto-sélection normale ; sujet.origine_id = null)")
+        return ("(aucun sujet éligible dans la file pour ce jour. Les sujets ne se cherchent PAS sur le web : "
+                "voici les seuls candidats autorisés, tirés des flux RSS de médias sélectionnés, par ordre de "
+                "priorité. Prends le premier qui a une vraie issue ouverte ; sujet.origine_id = null)\n"
+                + _candidats_flux(date_str))
     return (
         "Le script a déjà appliqué l'Étape 0 : voici, en JSON, LE sujet retenu pour aujourd'hui "
         "(priorité absolue d'abord, sinon registre du jour). C'est le POINT DE DÉPART de ton brief : "

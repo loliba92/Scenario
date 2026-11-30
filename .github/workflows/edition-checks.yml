@@ -22,6 +22,8 @@ on:
       - "scripts/edition/test_controle_doublon.py"
       - "scripts/edition/veille_flux.py"
       - "scripts/edition/veille_sources.py"
+      - "scripts/edition/alimenter_depuis_flux.py"
+      - "scripts/edition/test_alimenter_depuis_flux.py"
       - "scripts/edition/test_veille_flux.py"
       - "data/doublons-acceptes.json"
       - "scripts/edition/check_fixtures.py"
@@ -54,6 +56,8 @@ on:
       - "scripts/edition/test_controle_doublon.py"
       - "scripts/edition/veille_flux.py"
       - "scripts/edition/veille_sources.py"
+      - "scripts/edition/alimenter_depuis_flux.py"
+      - "scripts/edition/test_alimenter_depuis_flux.py"
       - "scripts/edition/test_veille_flux.py"
       - "data/doublons-acceptes.json"
       - "scripts/edition/check_fixtures.py"
@@ -104,6 +108,7 @@ jobs:
         run: |
           python3 -m unittest discover -s scripts/edition -p "test_controle_doublon.py" -v
           python3 -m unittest discover -s scripts/edition -p "test_veille_flux.py" -v
+          python3 -m unittest discover -s scripts/edition -p "test_alimenter_depuis_flux.py" -v
 
       - name: Tests du format court des dates (cartes)
         run: python3 -m unittest discover -s scripts/edition -p "test_dates.py" -v

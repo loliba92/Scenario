@@ -1,5 +1,13 @@
-name: Alimenter sujets-prioritaires.md
+name: Alimenter la file de sujets (flux RSS uniquement)
 
+# CHANGEMENT du 30 novembre 2026 (demande du propriétaire : ne plus chercher les sujets
+# par recherche web, ne pas comprendre d'où ils viennent) : ce workflow n'appelle plus
+# generate_hot_topics.py (recherche web + tendances Google) mais
+# scripts/edition/alimenter_depuis_flux.py : les sujets viennent UNIQUEMENT des flux RSS
+# de scripts/edition/veille_sources.py, passent six portes en code, et gardent leur
+# provenance (champ « note » + data/veille-origine.json). Voir docs/veille-flux.md.
+#
+# Ancienne description :
 # Ajoute des sujets "chauds" dans les sections par registre de
 # sujets-prioritaires.md — demandé le 17 septembre 2026 : « le fichier
 # est aujourd'hui quasi manuel, j'aimerais que tu l'alimentes
@@ -81,13 +89,13 @@ jobs:
             echo "=== Essai $attempt/3 ==="
             git fetch origin main
             git reset --hard origin/main
-            python3 scripts/edition/generate_hot_topics.py
-            git add sujets-prioritaires.md data/sujets.json data/echeances-fermes.json dashboard.html assets/data/hot-topics-history.json
+            python3 scripts/edition/alimenter_depuis_flux.py
+            git add sujets-prioritaires.md data/sujets.json data/echeances-fermes.json data/veille-origine.json dashboard.html assets/data/hot-topics-history.json
             if git diff --cached --quiet; then
               echo "Aucun changement — rien à committer."
               exit 0
             fi
-            git commit -m "[sujets] propositions automatiques à valider"
+            git commit -m "[sujets] sujets issus des flux RSS (portes automatiques)"
             if git push origin main; then
               echo "Poussé avec succès (essai $attempt)."
               exit 0

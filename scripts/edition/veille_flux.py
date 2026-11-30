@@ -414,6 +414,9 @@ def retenable(g):
 def prioriser(groupes, registre, recents, maintenant, limite=30):
     notes = [noter(g, registre, recents, maintenant) for g in groupes]
     notes = [g for g in notes if retenable(g)]
+    if registre not in (None, TOUS):
+        # Un généraliste seul ne suffit pas : au moins un article d'une source classée dans ce registre.
+        notes = [g for g in notes if any(registre in a["registres"] for a in g["articles"])]
     notes.sort(key=lambda g: (-g["score"]["total"], -(g["date"].timestamp() if g["date"] else 0)))
     for rang, g in enumerate(notes, 1):
         g["rang"] = rang
@@ -459,7 +462,7 @@ def candidats_json(groupes, registre, nb_articles, pannes, nb_sources, aujourdhu
 
 CHAMPS_CANDIDAT = {"id", "rang", "titre_brut", "score", "theme", "saturation_theme", "registres_probables",
                    "medias", "pays", "familles", "date_la_plus_recente", "articles", "dossier"}
-CHAMPS_DOSSIER = {"retenu", "motif_ecart", "accroche", "question", "rationnel", "contexte",
+CHAMPS_DOSSIER = {"retenu", "motif_ecart", "note_enjeu", "accroche", "question", "rationnel", "contexte",
                   "mots_cles", "scenarios", "a_verifier", "horizon", "registre"}
 
 
@@ -496,6 +499,18 @@ def valider_candidats(doc):
 
 # ---------------------------------------------------------------- problématique (modèle)
 
+REGLE_REGISTRE = {
+    GEO: "- Registre géopolitique : conflits, diplomatie, rapports de force entre États. Pas de politique intérieure.",
+    FRANCE: "- Registre actualité française : politique, institutions, société en France. Le monde extérieur seulement s'il touche la France.",
+    ECO: "- Registre économie et finance : marchés, monnaies, dette, matières premières, entreprises ; un indicateur chiffré est au centre.",
+    SCIENCES: "- Registre sciences : recherche, espace, médecine, énergie, climat, IA. Un résultat de recherche seul n'est pas un sujet : il faut un enjeu qui se tranche en trois scénarios.",
+    CULTURE: "- Registre culture : arts, cinéma, musique, livres, médias, industries culturelles. Pas de décès ni de vie privée.",
+    SPORT: "- Registre sport : enjeux sportifs ou économiques, jamais la vie privée des sportifs ; pas un résultat de match.",
+    FUTUR: "- Registre grand futur : tendance de fond à 5-30 ans (technologie, démographie, ressources, espace, IA, recherche). "
+           "'horizon' doit être moyen ou long ; au conditionnel, avec une vraie incertitude. Un événement de la semaine n'est pas un grand futur.",
+}
+
+
 def prompt_problematique(candidats, registre, aujourdhui):
     lignes = [
         "Tu prépares les sujets d'un site d'analyse prospective français, « Scénario ». Chaque édition pose UNE "
@@ -505,6 +520,9 @@ def prompt_problematique(candidats, registre, aujourdhui):
         "Pour chaque candidat ci-dessous (articles de presse réels, titres et résumés), décide s'il fait un bon sujet, "
         "puis renvoie son dossier. N'utilise QUE les faits présents dans les articles fournis : aucun chiffre ni date "
         "inventés ; ce qui manque va dans 'a_verifier'.",
+        "- 'note_enjeu' : entier de 0 à 5. 5 = mécanisme de fond clair ET au moins un indicateur chiffré qui permet de "
+        "trancher entre trois scénarios (taux, prix, effectifs, dates butoirs…) ; 3 = enjeu réel mais peu mesurable ; "
+        "0 = fait divers, polémique, déclaration, personne, résultat. Sois sévère : la plupart des articles du jour valent 0 à 2.",
         "- 'retenu' : true seulement si l'issue est réellement ouverte et s'il y a un mécanisme de fond (pas un simple "
         "événement du jour, un fait divers, un résultat sportif, un décès, une annonce déjà tranchée). Sinon false et "
         "'motif_ecart' en une phrase.",
@@ -518,9 +536,11 @@ def prompt_problematique(candidats, registre, aujourdhui):
         "- 'mots_cles' : 4 à 8 requêtes précises pour retrouver des articles (noms propres, lieux, chiffres).",
         "- 'scenarios' : {\"favorable\",\"stable\",\"degrade\"}, 2 phrases chacune, avec un repère chiffrable ou daté quand les articles en donnent un.",
         "- 'a_verifier' : ce qu'il faut recouper avant rédaction. 'horizon' : court (<1 an), moyen (1-5 ans), long (5-30 ans).",
-        "- 'registre' : l'un de geopolitique, france, economie, sciences, culture, sport, grand-futur.",
+        "- 'registre' : l'un de geopolitique, france, economie, sciences, culture, sport, grand-futur. Si le sujet "
+        "ne relève pas du registre visé, mets retenu à false et motif_ecart « autre registre ».",
+        REGLE_REGISTRE.get(registre, ""),
         "",
-        'Renvoie un JSON unique {"dossiers":[{"id","retenu","motif_ecart","accroche","question","rationnel","contexte",'
+        'Renvoie un JSON unique {"dossiers":[{"id","retenu","motif_ecart","note_enjeu","accroche","question","rationnel","contexte",'
         '"mots_cles","scenarios","a_verifier","horizon","registre"}]}, un dossier par candidat, dans le même ordre. '
         "Pour un candidat écarté, les autres champs restent présents mais peuvent être vides.",
         "",
@@ -553,6 +573,10 @@ def problematiser(doc, nombre, modele, api_key, aujourdhui, appeler=None):
             continue
         dossier = {k: d.get(k) for k in CHAMPS_DOSSIER}
         dossier["retenu"] = bool(dossier["retenu"])
+        try:
+            dossier["note_enjeu"] = max(0, min(5, int(dossier["note_enjeu"])))
+        except (TypeError, ValueError):
+            dossier["note_enjeu"] = 0
         dossier["mots_cles"] = list(dossier["mots_cles"] or [])
         sc = dossier["scenarios"] or {}
         dossier["scenarios"] = {k: sc.get(k, "") for k in ("favorable", "stable", "degrade")}
