@@ -1,22 +1,26 @@
 """Alimente la file de sujets UNIQUEMENT à partir des flux RSS sélectionnés (veille_sources.py).
 
-Aucune recherche web, aucune tendance Google : un sujet n'entre dans la file que s'il vient
-d'articles de médias de la liste, et chaque sujet garde la trace de ses articles de départ.
+Aucune recherche web, aucune tendance Google : un sujet n'entre dans la file que s'il vient d'articles de médias de la
+liste, et chaque sujet garde la trace de ses articles de départ.
 
 Chaîne, entièrement automatique (aucune validation humaine) :
-  flux → regroupement → score (veille_flux.py) → dossier par le modèle (problématique) →
-  PORTES en code → entrée « validée » dans data/sujets.json, avec sa provenance.
+  1. tous les flux sont lus ensemble, tous domaines mélangés ;
+  2. les articles sont regroupés par sujet et classés dans UN SEUL classement (veille_flux.py) ;
+  3. pour les meilleurs sujets, le modèle DÉTERMINE LE DOMAINE d'après le contenu du sujet (géopolitique, France, économie,
+     sciences, culture, sport, ou aucun) et écrit le dossier ;
+  4. des PORTES en code décident, puis le sujet est inséré « validé » dans la section de SON domaine, avec sa provenance.
 
 Les portes (un sujet refusé garde son motif dans data/veille-candidats.json) :
-  1. au moins deux médias indépendants (une source de fond suffit en sciences et grand futur) ;
-  2. le modèle juge l'issue réellement ouverte (`retenu`) ;
-  3. dossier complet : accroche, contexte, rationnel « La question : », 4 mots-clés, 3 scénarios ;
+  1. au moins deux médias indépendants (une source de fond suffit en sciences) ;
+  2. le modèle range le sujet dans un de nos domaines et juge l'issue réellement ouverte, enjeu d'au moins 4 sur 5 ;
+  3. dossier complet : accroche, contexte chiffré, rationnel « La question : », 4 mots-clés, 3 scénarios ;
   4. aucun doublon avec une édition publiée ni avec un sujet déjà en file ;
   5. variété : pas plus de deux sujets du même thème (éditions des 14 jours + file en attente) ;
-  6. stock : une section qui a déjà assez de sujets en attente n'en reçoit pas d'autres.
+  6. stock : un domaine qui a déjà assez de sujets en attente n'en reçoit pas d'autres ; au plus 2 ajouts par domaine
+     et par passage (ce n'est qu'un plafond de rythme, pas une façon de choisir).
 
 Usage :
-    OPENROUTER_API_KEY=… python3 scripts/edition/alimenter_depuis_flux.py [--dry-run] [--registre sciences]
+    OPENROUTER_API_KEY=… python3 scripts/edition/alimenter_depuis_flux.py [--dry-run]
 """
 import argparse
 import json
@@ -47,15 +51,15 @@ SECTIONS = {
     # Pas de « grand futur » (décision du 30 novembre 2026) : le mardi prend un sujet de ces registres, en rotation
     # (sujets.MARDI_ROTATION), après les suggestions de lecteurs.
 }
-CANDIDATS_PAR_REGISTRE = 8       # dossiers demandés au modèle par registre
-MAX_AJOUTS_PAR_REGISTRE = 2      # sujets ajoutés au plus par passage et par registre
+CANDIDATS_A_EXAMINER = 40        # meilleurs sujets du classement global dont le modèle écrit le dossier
+MAX_AJOUTS_PAR_REGISTRE = 2      # sujets ajoutés au plus par passage et par domaine
 STOCK_MAX_PAR_SECTION = 8        # au-delà, la section a assez de sujets en attente
 MAX_PAR_THEME = 2                # éditions des 14 jours + sujets en attente, par thème
 MIN_CONTEXTE, MIN_RATIONNEL, MIN_MOTS_CLES = 250, 150, 4
 NOTE_ENJEU_MIN = 4              # sur 5, donnée par le modèle avec une consigne sévère
 MIN_CHIFFRES = 2                # nombres distincts dans le contexte : sans chiffre, pas de scénario chiffrable
 PREFIXE_PROVENANCE = "Origine : flux RSS"
-REGISTRES_OU_LE_FOND_SUFFIT = {vf.SCIENCES, vf.FUTUR}
+REGISTRES_OU_LE_FOND_SUFFIT = {vf.SCIENCES}
 
 
 def en_attente(data, cle):
@@ -124,8 +128,6 @@ def appliquer_portes(registre, candidat, ctx):
         return False, f"porte 2 : {d.get('motif_ecart') or 'issue non ouverte'}"
     if d.get("registre") != registre:
         return False, f"porte 2 : relève du registre « {d.get('registre')} », pas de « {registre} »"
-    if registre == vf.FUTUR and d.get("horizon") not in ("moyen", "long"):
-        return False, f"porte 2 : horizon « {d.get('horizon')} » : le grand futur demande 1 à 30 ans"
     if int(d.get("note_enjeu") or 0) < NOTE_ENJEU_MIN:
         return False, f"porte 2 : enjeu structurel jugé trop faible ({d.get('note_enjeu')}/5, minimum {NOTE_ENJEU_MIN})"
     manques = dossier_complet(d)
@@ -158,38 +160,47 @@ def provenance(candidat, registre, today):
             "Les faits restent à recouper avant rédaction (champ « à vérifier »).")
 
 
-def registre_verifie(registre, dossier):
-    """Vérification de l'affectation par le modèle. La rubrique propose un registre ; si le modèle juge que le sujet
-    relève clairement d'un autre domaine de la liste, c'est ce domaine qui compte (le sujet est déplacé, pas perdu).
-    Le grand futur ne reçoit et ne donne jamais de sujet : il a ses propres règles (horizon long)."""
-    propose = (dossier or {}).get("registre")
-    if registre != vf.FUTUR and propose in SECTIONS and propose != vf.FUTUR:
-        return propose
-    return registre
+# Formes que le modèle peut écrire pour un domaine (accents, majuscules, variantes) -> clé de SECTIONS.
+ALIAS_DOMAINES = {
+    "geopolitique": vf.GEO, "geopolitics": vf.GEO, "international": vf.GEO,
+    "france": vf.FRANCE, "actualite francaise": vf.FRANCE, "actualite-francaise": vf.FRANCE, "actualite_francaise": vf.FRANCE,
+    "politique": vf.FRANCE, "politique francaise": vf.FRANCE,
+    "economie": vf.ECO, "economie et finance": vf.ECO, "finance": vf.ECO,
+    "sciences": vf.SCIENCES, "science": vf.SCIENCES,
+    "culture": vf.CULTURE, "sport": vf.SPORT, "sports": vf.SPORT,
+}
 
 
-def traiter_registre(data, doc, registre, today, modele, cle_api, dry_run, ctx):
-    """Les candidats affectés à un registre : dossiers, vérification du domaine, portes, insertion.
-    `doc` vient de veille_flux.veille_jour(). Chaque candidat reçoit sa décision (« ajouté » ou « écarté ») et son motif.
-    Un sujet que le modèle range dans un autre domaine y est inséré (stock et limites de CE domaine)."""
+def domaine_du_dossier(dossier):
+    """Domaine déterminé par le modèle d'après le contenu du sujet ; None si « aucun » ou inconnu.
+    Tolère les accents et les variantes d'écriture (« géopolitique », « Économie »…)."""
+    brut = str((dossier or {}).get("registre") or "").strip()
+    return ALIAS_DOMAINES.get(vf._plier(brut))
+
+
+def traiter(data, doc, today, dry_run, ctx):
+    """Passe les candidats du classement global, du meilleur au moins bon : domaine fixé par le modèle, portes, insertion.
+    Chaque candidat reçoit sa décision (« ajouté » ou « écarté »), son domaine et son motif."""
     stocks, ajouts = ctx["stocks"], ctx["ajouts"]
-    stocks.setdefault(registre, len(en_attente(data, SECTIONS[registre][0])))
-    if doc["candidats"] and stocks[registre] < STOCK_MAX_PAR_SECTION:
-        vf.problematiser(doc, CANDIDATS_PAR_REGISTRE, modele, cle_api, today)
     journal, ajoutes = [], []
     for c in doc["candidats"]:
-        final = registre_verifie(registre, c.get("dossier"))
-        cle, libelle = SECTIONS[final]
-        stocks.setdefault(final, len(en_attente(data, cle)))
-        if stocks[final] >= STOCK_MAX_PAR_SECTION:
-            ok, motif = False, f"porte 6 : section « {libelle} » déjà approvisionnée ({stocks[final]} sujets en attente)"
-        elif ajouts.get(final, 0) >= MAX_AJOUTS_PAR_REGISTRE:
-            ok, motif = False, f"limite de {MAX_AJOUTS_PAR_REGISTRE} ajout(s) par passage atteinte pour « {libelle} »"
+        final = domaine_du_dossier(c.get("dossier"))
+        if final is None:
+            ok = False
+            motif = ("porte 2 : pas de dossier (hors des sujets examinés)" if not c.get("dossier")
+                     else f"porte 2 : ne relève d'aucun de nos domaines (« {c['dossier'].get('registre') or 'aucun'} »)")
         else:
-            ok, motif = appliquer_portes(final, c, ctx)
-        entree = {"registre": registre, "registre_verifie": final, "rang": c["rang"], "titre_brut": c["titre_brut"],
-                  "score": c["score"]["total"], "medias": c["medias"], "decision": "ajouté" if ok else "écarté", "motif": motif}
-        c["decision"], c["motif"], c["registre_verifie"] = entree["decision"], motif, final
+            cle, libelle = SECTIONS[final]
+            stocks.setdefault(final, len(en_attente(data, cle)))
+            if stocks[final] >= STOCK_MAX_PAR_SECTION:
+                ok, motif = False, f"porte 6 : section « {libelle} » déjà approvisionnée ({stocks[final]} sujets en attente)"
+            elif ajouts.get(final, 0) >= MAX_AJOUTS_PAR_REGISTRE:
+                ok, motif = False, f"limite de {MAX_AJOUTS_PAR_REGISTRE} ajout(s) par passage atteinte pour « {libelle} »"
+            else:
+                ok, motif = appliquer_portes(final, c, ctx)
+        entree = {"rang": c["rang"], "titre_brut": c["titre_brut"], "score": c["score"]["total"], "domaine": final,
+                  "medias": c["medias"], "decision": "ajouté" if ok else "écarté", "motif": motif}
+        c["decision"], c["motif"], c["domaine"] = entree["decision"], motif, final
         if ok:
             d = c["dossier"]
             if not dry_run:
@@ -213,18 +224,16 @@ def traiter_registre(data, doc, registre, today, modele, cle_api, dry_run, ctx):
     return ajoutes, journal
 
 
-def ecrire_candidats(docs, today, pannes, data, maxi=12):
-    """Écrit le JSON lisible de la veille du jour : par registre, les meilleurs candidats avec leurs articles de départ,
-    leur dossier et la décision prise. C'est la trace complète « flux RSS → sujet »."""
-    sortie = {"version": vf.SCHEMA_VERSION, "genere_le": today.isoformat(), "sources_en_panne": sorted(pannes),
-              "prochains_sujets": sj.prochains(data, today, 7), "registres": {}}
-    for registre, doc in docs.items():
-        cands = []
-        for c in doc["candidats"][:maxi]:
-            c = dict(c)
-            c["articles"] = [{k: a[k] for k in ("source", "titre", "lien")} for a in c["articles"][:3]]
-            cands.append(c)
-        sortie["registres"][registre] = {"candidats": cands, "deja_traites": doc["deja_traites"][:5]}
+def ecrire_candidats(doc, today, data, maxi=CANDIDATS_A_EXAMINER):
+    """Écrit le JSON lisible de la veille du jour : le classement global avec, pour chaque sujet, ses articles de départ,
+    son domaine déterminé par le modèle, son dossier et la décision prise. C'est la trace complète « flux RSS → sujet »."""
+    cands = []
+    for c in doc["candidats"][:maxi]:
+        c = dict(c)
+        c["articles"] = [{k: a[k] for k in ("source", "titre", "lien")} for a in c["articles"][:3]]
+        cands.append(c)
+    sortie = {"version": vf.SCHEMA_VERSION, "genere_le": today.isoformat(), "sources": doc["sources"],
+              "prochains_sujets": sj.prochains(data, today, 7), "candidats": cands, "deja_traites": doc["deja_traites"][:5]}
     CANDIDATS_JSON.write_text(json.dumps(sortie, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 
 
@@ -240,7 +249,6 @@ def ajouter_prochains_au_resume(data, today):
 
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    p.add_argument("--registre", choices=list(SECTIONS), default=None)
     p.add_argument("--dry-run", action="store_true", help="n'écrit rien dans la file")
     p.add_argument("--model", default=vf.MODELE_PAR_DEFAUT)
     args = p.parse_args(argv)
@@ -259,26 +267,24 @@ def main(argv=None):
         "utilises": set(),
         "stocks": {}, "ajouts": {},
     }
-    ajoutes, journal = [], []
-    docs = vf.veille_jour(today, limite=25)
-    pannes = next(iter(docs.values()))["sources"]["en_panne"]
-    for registre in ([args.registre] if args.registre else list(SECTIONS)):
-        try:
-            a, j = traiter_registre(data, docs[registre], registre, today, args.model, cle_api, args.dry_run, ctx)
-        except Exception as e:  # un registre en erreur n'arrête pas les autres
-            print(f"[{registre}] ERREUR : {type(e).__name__}: {e}", file=sys.stderr)
-            continue
-        ajoutes += a
-        journal += j
-        print(f"{registre} : {len(a)} ajouté(s), {sum(1 for x in j if x['decision'] == 'écarté')} écarté(s)")
-        for x in j:
-            if x["decision"] == "ajouté" or x["motif"].startswith("porte"):
-                print(f"   {'+' if x['decision'] == 'ajouté' else '-'} {x['titre_brut'][:80]} → {x['motif'] or 'OK'}")
-    if not args.dry_run:
-        ecrire_candidats(docs, today, pannes, data)
+    doc = vf.veille(today, limite=CANDIDATS_A_EXAMINER)
+    s = doc["sources"]
+    print(f"{s['articles_lus']} article(s) lus, {len(s['en_panne'])} source(s) en panne sur {s['configurees']}, "
+          f"{len(doc['candidats'])} sujet(s) classés.")
+    vf.problematiser(doc, CANDIDATS_A_EXAMINER, args.model, cle_api, today)
+    ajoutes, journal = traiter(data, doc, today, args.dry_run, ctx)
+    par_domaine = {}
+    for x in journal:
+        par_domaine.setdefault(x["domaine"] or "aucun", []).append(x)
+    for domaine, xs in par_domaine.items():
+        print(f"{domaine} : {sum(1 for x in xs if x['decision'] == 'ajouté')} ajouté(s) sur {len(xs)} examiné(s)")
+    for x in journal:
+        if x["decision"] == "ajouté" or x["motif"].startswith("porte"):
+            print(f"   {'+' if x['decision'] == 'ajouté' else '-'} [{x['domaine'] or 'aucun'}] {x['titre_brut'][:75]} → {x['motif'] or 'OK'}")
     if args.dry_run:
         print(f"\n--dry-run : {len(ajoutes)} sujet(s) auraient été ajoutés.")
         return 0
+    ecrire_candidats(doc, today, data)
     if ajoutes:
         sj.save_both(data)
         ht.write_run_summary(ajoutes, today)

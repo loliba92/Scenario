@@ -1,20 +1,18 @@
-"""Veille par flux RSS/Atom publics : regrouper, prioriser, puis formuler la problématique.
+"""Veille par flux RSS/Atom publics : capter, regrouper, classer, puis déterminer le domaine et la problématique.
 
-Quatre étapes, les trois premières sans modèle ni clé :
-  1. Collecte : ~150 flux (veille_sources.py), une source en panne est simplement ignorée.
-  2. Regroupement : les articles qui parlent du même sujet forment un candidat ;
-     les sujets déjà publiés sont écartés.
-  3. Priorisation : score sur 100 (couverture, diversité, profondeur, fraîcheur,
-     adéquation au registre, nouveauté face aux thèmes déjà traités) ; sortie JSON
-     `data/veille-candidats.json` (schéma : docs/veille-flux.md).
-  4. Problématique (--dossiers, OpenRouter, DeepSeek par défaut) : pour les meilleurs
-     candidats, une question à issue ouverte, un contexte tiré des articles, des mots-clés,
-     trois scénarios en brouillon ; un candidat sans issue ouverte est écarté avec son motif.
+  1. Collecte : ~150 flux (veille_sources.py), TOUS domaines mélangés. Une source en panne est ignorée.
+  2. Regroupement : les articles qui parlent du même sujet forment un candidat ; les sujets déjà publiés sont écartés.
+  3. Classement : UN SEUL classement, sans domaine, par score sur 100 (couverture, diversité des pays, analyses de
+     fond, fraîcheur, nouveauté face aux thèmes déjà traités).
+  4. Domaine et problématique (--dossiers, OpenRouter, DeepSeek par défaut) : pour les meilleurs candidats, le modèle
+     détermine le domaine d'après le CONTENU du sujet (géopolitique, France, économie, sciences, culture, sport, ou
+     aucun), juge si l'issue est ouverte, puis écrit la question, le contexte tiré des articles, les mots-clés et
+     trois scénarios en brouillon. Les rubriques des flux ne sont qu'un indice donné au modèle.
 
 Utilisation :
-    python3 scripts/edition/veille_flux.py                      # classement, tous registres
-    python3 scripts/edition/veille_flux.py --registre sciences --json data/veille-candidats.json
-    OPENROUTER_API_KEY=… python3 scripts/edition/veille_flux.py --registre grand-futur --dossiers
+    python3 scripts/edition/veille_flux.py                      # un classement, tous domaines mélangés
+    python3 scripts/edition/veille_flux.py --json data/veille-candidats.json
+    OPENROUTER_API_KEY=… python3 scripts/edition/veille_flux.py --dossiers 20
 """
 
 import argparse
@@ -45,10 +43,11 @@ MODELE_PAR_DEFAUT = "deepseek/deepseek-v4-flash"
 
 GEO, FRANCE, ECO, SCIENCES, CULTURE, SPORT, FUTUR = (
     "geopolitique", "france", "economie", "sciences", "culture", "sport", "grand-futur")
-REGISTRES = [GEO, FRANCE, ECO, SCIENCES, CULTURE, SPORT, FUTUR]
+# Les six domaines du site. Le « grand futur » est abandonné comme domaine (décision du 30 novembre 2026) ;
+# FUTUR ne sert plus qu'à lire le marquage de quelques flux de fond.
+DOMAINES = [GEO, FRANCE, ECO, SCIENCES, CULTURE, SPORT]
 LETTRES = {"G": GEO, "F": FRANCE, "E": ECO, "S": SCIENCES, "C": CULTURE, "P": SPORT, "U": FUTUR}
 TOUS = "tous"
-REGISTRES_DE_FOND = {FUTUR, SCIENCES}
 
 # Un même média peut avoir plusieurs flux : il ne compte qu'une fois dans la couverture.
 ALIAS_MEDIA = {"BBC News": "BBC", "BBC World": "BBC", "The Conversation France": "The Conversation",
@@ -100,15 +99,6 @@ def charger_sources(texte=None):
 
 
 SOURCES = charger_sources()
-
-
-def sources_du_registre(registre, sources=None):
-    sources = SOURCES if sources is None else sources
-    if registre in (None, TOUS):
-        return list(sources)
-    # Un généraliste ne nourrit pas le registre « grand futur » (les titres du jour n'y ont pas leur place).
-    return [s for s in sources
-            if registre in s["registres"] or (TOUS in s["registres"] and registre != FUTUR)]
 
 
 # ---------------------------------------------------------------- lecture
@@ -343,7 +333,7 @@ def ecarter_deja_traites(groupes, titres_publies, meme=None):
 
 # ---------------------------------------------------------------- priorisation
 
-POIDS = {"couverture": 35, "diversite": 10, "profondeur": 20, "fraicheur": 10, "adequation": 15, "nouveaute": 10}
+POIDS = {"couverture": 40, "diversite": 10, "profondeur": 20, "fraicheur": 15, "nouveaute": 15}
 assert sum(POIDS.values()) == 100
 
 
@@ -360,8 +350,10 @@ def themes_recents(editions, aujourdhui, jours=FENETRE_VARIETE_JOURS):
     return compte
 
 
-def noter(groupe, registre, recents, maintenant):
-    """Complète le groupe : medias, pays, theme, registres_probables et score détaillé (0-100)."""
+def noter(groupe, recents, maintenant):
+    """Complète le groupe : medias, pays, theme, indice de rubrique et score détaillé (0-100).
+    Le score ne dépend d'AUCUN domaine : il mesure la force du sujet (couverture, diversité, profondeur, fraîcheur,
+    nouveauté). Le domaine est déterminé ensuite, d'après le contenu du sujet (voir problematiser)."""
     arts = groupe["articles"]
     independants = [a for a in arts if a["media"] not in AGREGATEURS]
     medias = sorted({a["media"] for a in independants})
@@ -373,10 +365,11 @@ def noter(groupe, registre, recents, maintenant):
     dates = [a["date"] for a in arts if a["date"]]
     groupe["date"] = max(dates) if dates else None
 
+    # Indice seulement (jamais une décision) : les rubriques des flux d'où viennent les articles.
     compte = {}
     for a in arts:
         for r in a["registres"]:
-            if r != TOUS:
+            if r in DOMAINES:
                 compte[r] = compte.get(r, 0) + 1
     groupe["registres_probables"] = [r for r, _ in sorted(compte.items(), key=lambda kv: -kv[1])][:3]
 
@@ -384,27 +377,16 @@ def noter(groupe, registre, recents, maintenant):
     s = {}
     s["couverture"] = round(POIDS["couverture"] * min(len(medias), 6) / 6, 1)
     s["diversite"] = round(POIDS["diversite"] * min(len(pays), 4) / 4, 1)
-    # Profondeur : l'analyse de fond compte plein pour les registres de fond, moitié pour les autres.
-    s["profondeur"] = POIDS["profondeur"] if de_fond and registre in REGISTRES_DE_FOND else (
-        POIDS["profondeur"] * 0.5 if de_fond else 0)
+    s["profondeur"] = POIDS["profondeur"] if de_fond else 0
     if groupe["date"]:
         age = (maintenant - groupe["date"]).total_seconds() / 86400
-        s["fraicheur"] = 10 if age < 1 else 7 if age < 2 else 4 if age < 3 else 2
+        s["fraicheur"] = 15 if age < 1 else 10 if age < 2 else 6 if age < 3 else 3
     else:
-        s["fraicheur"] = 4
-    if de_fond and registre in REGISTRES_DE_FOND:
-        s["fraicheur"] = max(s["fraicheur"], 6)  # un sujet de fond ne vieillit pas en trois jours
-    # Médias qui ont classé ce sujet dans la RUBRIQUE du registre (flux de rubrique, pas un généraliste).
-    if registre in (None, TOUS):
-        groupe["medias_rubrique"] = medias
-        part = max([len({a["media"] for a in independants if r in a["registres"]}) / max(len(medias), 1)
-                    for r in REGISTRES], default=0)
-    else:
-        groupe["medias_rubrique"] = sorted({a["media"] for a in independants if registre in a["registres"]})
-        part = len(groupe["medias_rubrique"]) / max(len(medias), 1)
-    s["adequation"] = round(POIDS["adequation"] * part, 1)
+        s["fraicheur"] = 6
+    if de_fond:
+        s["fraicheur"] = max(s["fraicheur"], 9)  # un sujet de fond ne vieillit pas en trois jours
     nb_theme = recents.get(groupe["theme"], 0) if groupe["theme"] else 0
-    s["nouveaute"] = max(0, POIDS["nouveaute"] - 5 * nb_theme)
+    s["nouveaute"] = max(0, POIDS["nouveaute"] - 7 * nb_theme)
     groupe["saturation_theme"] = {"theme": groupe["theme"], "editions_14j": nb_theme}
     groupe["score"] = {**s, "total": round(sum(s.values()), 1)}
     return groupe
@@ -415,8 +397,8 @@ def retenable(g):
     return len(g["medias"]) >= 2 or bool(set(g["familles"]) & FAMILLES_PROFONDES)
 
 
-def prioriser(groupes, registre, recents, maintenant, limite=30):
-    notes = [noter(g, registre, recents, maintenant) for g in groupes]
+def prioriser(groupes, recents, maintenant, limite=30):
+    notes = [noter(g, recents, maintenant) for g in groupes]
     notes = [g for g in notes if retenable(g)]
     notes.sort(key=lambda g: (-g["score"]["total"], -(g["date"].timestamp() if g["date"] else 0)))
     for rang, g in enumerate(notes, 1):
@@ -431,12 +413,12 @@ def identifiant(titre):
 
 # ---------------------------------------------------------------- sortie JSON
 
-def candidats_json(groupes, registre, nb_articles, pannes, nb_sources, aujourdhui, deja_traites=()):
+def candidats_json(groupes, nb_articles, pannes, nb_sources, aujourdhui, deja_traites=()):
     """Document `data/veille-candidats.json` (schéma décrit dans docs/veille-flux.md)."""
     return {
         "version": SCHEMA_VERSION,
         "genere_le": aujourdhui.isoformat(),
-        "registre": registre or TOUS,
+        "registre": TOUS,
         "sources": {"configurees": nb_sources, "en_panne": sorted(pannes), "articles_lus": nb_articles},
         "poids_du_score": POIDS,
         "candidats": [{
@@ -448,8 +430,6 @@ def candidats_json(groupes, registre, nb_articles, pannes, nb_sources, aujourdhu
             "saturation_theme": g["saturation_theme"],
             "registres_probables": g["registres_probables"],
             "medias": g["medias"],
-            "medias_rubrique": g["medias_rubrique"],
-            "preuves_rubrique": g.get("preuves_rubrique"),
             "pays": g["pays"],
             "familles": g["familles"],
             "date_la_plus_recente": g["date"].isoformat() if g["date"] else None,
@@ -464,7 +444,7 @@ def candidats_json(groupes, registre, nb_articles, pannes, nb_sources, aujourdhu
 
 
 CHAMPS_CANDIDAT = {"id", "rang", "titre_brut", "score", "theme", "saturation_theme", "registres_probables",
-                   "medias", "medias_rubrique", "pays", "familles", "date_la_plus_recente", "articles", "dossier"}
+                   "medias", "pays", "familles", "date_la_plus_recente", "articles", "dossier"}
 CHAMPS_DOSSIER = {"retenu", "motif_ecart", "note_enjeu", "accroche", "question", "rationnel", "contexte",
                   "mots_cles", "scenarios", "a_verifier", "horizon", "registre"}
 
@@ -502,27 +482,30 @@ def valider_candidats(doc):
 
 # ---------------------------------------------------------------- problématique (modèle)
 
-REGLE_REGISTRE = {
-    GEO: "- Registre géopolitique : conflits, diplomatie, rapports de force entre États. Pas de politique intérieure.",
-    FRANCE: "- Registre actualité française : politique, institutions, société en France. Le monde extérieur seulement s'il touche la France.",
-    ECO: "- Registre économie et finance : marchés, monnaies, dette, matières premières, entreprises ; un indicateur chiffré est au centre.",
-    SCIENCES: "- Registre sciences : recherche, espace, médecine, énergie, climat, IA. Un résultat de recherche seul n'est pas un sujet : il faut un enjeu qui se tranche en trois scénarios.",
-    CULTURE: "- Registre culture : arts, cinéma, musique, livres, médias, industries culturelles. Pas de décès ni de vie privée.",
-    SPORT: "- Registre sport : enjeux sportifs ou économiques, jamais la vie privée des sportifs ; pas un résultat de match.",
-    FUTUR: "- Registre grand futur : tendance de fond à 5-30 ans (technologie, démographie, ressources, espace, IA, recherche). "
-           "'horizon' doit être moyen ou long ; au conditionnel, avec une vraie incertitude. Un événement de la semaine n'est pas un grand futur.",
+DEFINITIONS_DOMAINES = {
+    GEO: "geopolitique : conflits, diplomatie, rapports de force entre États. Pas de politique intérieure.",
+    FRANCE: "france : politique, institutions, société en France. Le monde extérieur seulement s'il touche la France.",
+    ECO: "economie : marchés, monnaies, dette, matières premières, entreprises ; un indicateur chiffré est au centre.",
+    SCIENCES: "sciences : recherche, espace, médecine, énergie, climat, IA. Un résultat de recherche seul n'est pas un sujet : il faut un enjeu qui se tranche en trois scénarios.",
+    CULTURE: "culture : arts, cinéma, musique, livres, médias, industries culturelles. Pas de décès ni de vie privée.",
+    SPORT: "sport : enjeux sportifs ou économiques, jamais la vie privée des sportifs ; pas un résultat de match.",
 }
+LOT_DOSSIERS = 12   # candidats par appel au modèle
 
 
-def prompt_problematique(candidats, registre, aujourdhui):
+def prompt_problematique(candidats, aujourdhui):
     lignes = [
         "Tu prépares les sujets d'un site d'analyse prospective français, « Scénario ». Chaque édition pose UNE "
         "problématique à issue ouverte, qui se tranche en trois scénarios chiffrables : favorable, stable, dégradé. "
-        f"Nous sommes le {aujourdhui.isoformat()}. Registre visé : {registre or 'tous'}.",
+        f"Nous sommes le {aujourdhui.isoformat()}.",
         "",
-        "Pour chaque candidat ci-dessous (articles de presse réels, titres et résumés), décide s'il fait un bon sujet, "
-        "puis renvoie son dossier. N'utilise QUE les faits présents dans les articles fournis : aucun chiffre ni date "
-        "inventés ; ce qui manque va dans 'a_verifier'.",
+        "Les candidats ci-dessous sont des sujets repérés dans la presse, TOUS domaines mélangés. Pour chacun, "
+        "décide d'abord à quel domaine il appartient, d'après son contenu (les rubriques des médias ne sont qu'un "
+        "indice, souvent faux), puis s'il fait un bon sujet, puis renvoie son dossier. N'utilise QUE les faits "
+        "présents dans les articles fournis : aucun chiffre ni date inventés ; ce qui manque va dans 'a_verifier'.",
+        "- 'registre' : le domaine, l'un de : " + ", ".join(DOMAINES) + ", ou « aucun » si le sujet ne relève d'aucun "
+        "(faits divers, météo, vie privée, consommation, etc.). Définitions :",
+        *[f"    · {d}" for d in DEFINITIONS_DOMAINES.values()],
         "- 'note_enjeu' : entier de 0 à 5. 5 = mécanisme de fond clair ET au moins un indicateur chiffré qui permet de "
         "trancher entre trois scénarios (taux, prix, effectifs, dates butoirs…) ; 3 = enjeu réel mais peu mesurable ; "
         "0 = fait divers, polémique, déclaration, personne, résultat. Sois sévère : la plupart des articles du jour valent 0 à 2.",
@@ -539,91 +522,65 @@ def prompt_problematique(candidats, registre, aujourdhui):
         "- 'mots_cles' : 4 à 8 requêtes précises pour retrouver des articles (noms propres, lieux, chiffres).",
         "- 'scenarios' : {\"favorable\",\"stable\",\"degrade\"}, 2 phrases chacune, avec un repère chiffrable ou daté quand les articles en donnent un.",
         "- 'a_verifier' : ce qu'il faut recouper avant rédaction. 'horizon' : court (<1 an), moyen (1-5 ans), long (5-30 ans).",
-        "- 'registre' : l'un de geopolitique, france, economie, sciences, culture, sport, grand-futur. Si le sujet "
-        "ne relève pas du registre visé, mets retenu à false et motif_ecart « autre registre ».",
-        REGLE_REGISTRE.get(registre, ""),
         "",
-        'Renvoie un JSON unique {"dossiers":[{"id","retenu","motif_ecart","note_enjeu","accroche","question","rationnel","contexte",'
-        '"mots_cles","scenarios","a_verifier","horizon","registre"}]}, un dossier par candidat, dans le même ordre. '
+        'Renvoie un JSON unique {"dossiers":[{"id","registre","retenu","motif_ecart","note_enjeu","accroche","question","rationnel",'
+        '"contexte","mots_cles","scenarios","a_verifier","horizon"}]}, un dossier par candidat, dans le même ordre. '
         "Pour un candidat écarté, les autres champs restent présents mais peuvent être vides.",
         "",
         "CANDIDATS :",
     ]
     for c in candidats:
-        lignes.append(f"\n[{c['id']}] {c['titre_brut']}  (médias : {', '.join(c['medias'][:6])})")
+        indice = f" ; rubriques des médias : {', '.join(c['registres_probables'])}" if c.get("registres_probables") else ""
+        lignes.append(f"\n[{c['id']}] {c['titre_brut']}  (médias : {', '.join(c['medias'][:6])}{indice})")
         for a in c["articles"][:5]:
             lignes.append(f"  - {a['source']} : {a['titre']}" + (f" — {a['resume'][:200]}" if a["resume"] else ""))
     return "\n".join(lignes)
 
 
-def problematiser(doc, nombre, modele, api_key, aujourdhui, appeler=None):
-    """Ajoute le champ `dossier` aux `nombre` meilleurs candidats. `appeler(prompt, modele, cle)` renvoie
-    le JSON déjà décodé (injectable pour les tests)."""
+def _dossier_propre(d):
+    dossier = {k: d.get(k) for k in CHAMPS_DOSSIER}
+    dossier["retenu"] = bool(dossier["retenu"])
+    try:
+        dossier["note_enjeu"] = max(0, min(5, int(dossier["note_enjeu"])))
+    except (TypeError, ValueError):
+        dossier["note_enjeu"] = 0
+    dossier["mots_cles"] = list(dossier["mots_cles"] or [])
+    sc = dossier["scenarios"] or {}
+    dossier["scenarios"] = {k: sc.get(k, "") for k in ("favorable", "stable", "degrade")}
+    if dossier["retenu"] and not str(dossier["rationnel"] or "").startswith("La question"):
+        dossier["retenu"], dossier["motif_ecart"] = False, "rationnel sans problématique explicite"
+    return dossier
+
+
+def problematiser(doc, nombre, modele, api_key, aujourdhui, appeler=None, lot=LOT_DOSSIERS):
+    """Ajoute le champ `dossier` (domaine déterminé par le modèle, issue ouverte ou non, problématique, scénarios)
+    aux `nombre` meilleurs candidats, par lots. `appeler(prompt, modele, cle)` renvoie le JSON déjà décodé
+    (injectable pour les tests)."""
     if appeler is None:
         import enrich_sujets as en
         appeler = lambda p, m, k: en._appeler_avec_reprises(  # noqa: E731
             p, m, k, temperature=0.3, max_tokens=12000, timeout=240)
     choisis = doc["candidats"][:nombre]
-    if not choisis:
-        return doc
-    reponse = appeler(prompt_problematique(choisis, doc["registre"], aujourdhui), modele, api_key)
-    if isinstance(reponse, tuple):  # (contenu, usage) pour _appeler_avec_reprises
-        reponse = reponse[0]
-    par_id = {d.get("id"): d for d in reponse.get("dossiers", []) if isinstance(d, dict)}
-    for c in choisis:
-        d = par_id.get(c["id"])
-        if d is None:
-            continue
-        dossier = {k: d.get(k) for k in CHAMPS_DOSSIER}
-        dossier["retenu"] = bool(dossier["retenu"])
-        try:
-            dossier["note_enjeu"] = max(0, min(5, int(dossier["note_enjeu"])))
-        except (TypeError, ValueError):
-            dossier["note_enjeu"] = 0
-        dossier["mots_cles"] = list(dossier["mots_cles"] or [])
-        sc = dossier["scenarios"] or {}
-        dossier["scenarios"] = {k: sc.get(k, "") for k in ("favorable", "stable", "degrade")}
-        if dossier["retenu"] and not str(dossier["rationnel"] or "").startswith("La question"):
-            dossier["retenu"], dossier["motif_ecart"] = False, "rationnel sans problématique explicite"
-        c["dossier"] = dossier
+    # Deux passes : un candidat que le modèle a oublié dans sa réponse est redemandé une fois.
+    for _ in range(2):
+        restants = [c for c in choisis if not c.get("dossier")]
+        for i in range(0, len(restants), lot):
+            morceau = restants[i:i + lot]
+            reponse = appeler(prompt_problematique(morceau, aujourdhui), modele, api_key)
+            if isinstance(reponse, tuple):  # (contenu, usage) pour _appeler_avec_reprises
+                reponse = reponse[0]
+            par_id = {d.get("id"): d for d in reponse.get("dossiers", []) if isinstance(d, dict)}
+            for c in morceau:
+                if c["id"] in par_id:
+                    c["dossier"] = _dossier_propre(par_id[c["id"]])
     return doc
-
-
-# ---------------------------------------------------------------- affectation à un registre
-
-MAX_MEDIAS_GRAND_FUTUR = 5
-REGISTRES_RUBRIQUE = [GEO, FRANCE, ECO, SCIENCES, CULTURE, SPORT]  # ordre de préférence à égalité
-
-
-def affecter_registres(groupes):
-    """Chaque sujet va dans UN SEUL registre : celui où le plus de médias l'ont classé dans leur rubrique
-    (flux de rubrique : « international », « sport », « économie »…). Un généraliste ne compte pas.
-    Évite que le même grand titre du jour revienne dans tous les registres. Le grand futur est un cas à part :
-    il regroupe les sujets traités par une source de fond ou de recherche (un sujet peut y figurer aussi)."""
-    par_registre = {r: [] for r in REGISTRES}
-    for g in groupes:
-        independants = [a for a in g["articles"] if a["media"] not in AGREGATEURS]
-        preuves = {r: len({a["media"] for a in independants if r in a["registres"]}) for r in REGISTRES_RUBRIQUE}
-        g["preuves_rubrique"] = preuves
-        meilleur = max(REGISTRES_RUBRIQUE, key=lambda r: (preuves[r], -REGISTRES_RUBRIQUE.index(r)))
-        if preuves[meilleur] >= 2:
-            g["registre_affecte"] = meilleur
-            par_registre[meilleur].append(g)
-        else:
-            g["registre_affecte"] = None
-        # Grand futur : traité par une source de fond ou de recherche ET pas une nouvelle que tout le monde couvre
-        # (cinq médias ou plus = actualité du jour, pas une tendance).
-        if ({a["famille"] for a in g["articles"]} & FAMILLES_PROFONDES
-                and any(FUTUR in a["registres"] for a in g["articles"])
-                and len({a["media"] for a in independants}) < MAX_MEDIAS_GRAND_FUTUR):
-            par_registre[FUTUR].append(g)
-    return par_registre
 
 
 # ---------------------------------------------------------------- orchestration
 
-def veille_jour(aujourdhui=None, limite=25, lecteur=lire_source, editions=None, sources=None):
-    """Une seule lecture de tous les flux, puis un document de candidats par registre (dict registre -> document)."""
+def veille(aujourdhui=None, limite=40, lecteur=lire_source, editions=None, sources=None):
+    """Lit TOUS les flux une fois, regroupe, écarte le déjà traité, note et classe : un seul classement, tous domaines
+    mélangés. Le domaine de chaque sujet n'est PAS décidé ici : il l'est par le modèle (problematiser)."""
     import controle_doublon as cd
     aujourdhui = aujourdhui or date.today()
     maintenant = datetime.now(timezone.utc)
@@ -631,31 +588,8 @@ def veille_jour(aujourdhui=None, limite=25, lecteur=lire_source, editions=None, 
     articles, pannes = lire_sources(sources, lecteur)
     editions = cd.editions_publiees() if editions is None else editions
     nouveaux, vus = ecarter_deja_traites(fusionner_par_entites(regrouper(articles)), [t for _, t in editions])
-    recents = themes_recents(editions, aujourdhui)
-    docs = {}
-    for registre, groupes in affecter_registres(nouveaux).items():
-        classes = prioriser(groupes, registre, recents, maintenant, limite)
-        docs[registre] = candidats_json(classes, registre, len(articles), pannes, len(sources), aujourdhui, vus)
-    return docs
-
-
-def veille(registre=None, aujourdhui=None, limite=30, **kw):
-    """Document de candidats d'un registre, ou (registre=None) de tous les registres réunis, triés par score."""
-    docs = veille_jour(aujourdhui, limite, **kw)
-    if registre not in (None, TOUS):
-        return docs[registre]
-    fusion = dict(next(iter(docs.values())))
-    vus, cands = set(), []
-    for d in docs.values():
-        for c in d["candidats"]:
-            if c["id"] not in vus:
-                vus.add(c["id"])
-                cands.append(c)
-    cands.sort(key=lambda c: -c["score"]["total"])
-    for i, c in enumerate(cands, 1):
-        c["rang"] = i
-    fusion.update(registre=TOUS, candidats=cands[:limite])
-    return fusion
+    classes = prioriser(nouveaux, themes_recents(editions, aujourdhui), maintenant, limite)
+    return candidats_json(classes, len(articles), pannes, len(sources), aujourdhui, vus)
 
 
 def bloc_prompt(doc, limite=15):
@@ -677,14 +611,13 @@ def bloc_prompt(doc, limite=15):
 
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    p.add_argument("--registre", choices=REGISTRES, default=None)
     p.add_argument("--limite", type=int, default=30, help="candidats gardés dans le JSON")
     p.add_argument("--json", metavar="CHEMIN", help="écrit le document JSON des candidats")
     p.add_argument("--dossiers", type=int, nargs="?", const=8, default=0, metavar="N",
                    help="formule la problématique des N meilleurs candidats (OpenRouter, clé requise)")
     p.add_argument("--model", default=MODELE_PAR_DEFAUT)
     args = p.parse_args(argv)
-    doc = veille(args.registre, limite=args.limite)
+    doc = veille(limite=args.limite)
     if args.dossiers:
         cle = os.environ.get("OPENROUTER_API_KEY")
         if not cle:
