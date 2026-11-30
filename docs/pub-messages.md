@@ -1580,6 +1580,16 @@ préférée pour son registre déjà simplifié.*
 
 *Phrase à retenir de l'édition du 2026-11-29 (archives/2026-11-29.html), reprise mot pour mot — voir docs/ARCHITECTURE.md, script scripts/pub/generate_daily_pub.py.*
 
+### chiffre-2026-11-30
+- eyebrow: LE SAVIEZ-VOUS
+- stat: 5-13 navires/jour
+- message: Le détroit d'Ormuz reste verrouillé depuis février 2026, limitant le trafic à 5-13 navires/jour et maintenant le baril de pétrole à ~99 $/baril.
+- attribution: — lesscenarios.fr, 30 novembre 2026
+- cta: 👉 Abonne-toi, un chiffre qui marque chaque jour
+- source: https://lesscenarios.fr/archives/2026-11-30.html
+
+*Phrase à retenir de l'édition du 2026-11-30 (archives/2026-11-30.html), reprise mot pour mot — voir docs/ARCHITECTURE.md, script scripts/pub/generate_daily_pub.py.*
+
 ## 6. Soutenez Scénario — Buy Me a Coffee `[repliée dans manifeste le 18 août]`
 
 *Créée le 18 août comme catégorie séparée (samedi), puis repliée le même
