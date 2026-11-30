@@ -1,28 +1,49 @@
-# Veille par flux : regrouper, prioriser, formuler la problématique
+# Veille par flux : capter, classer, puis déterminer le domaine
 
-Script : `scripts/edition/veille_flux.py` · sources : `scripts/edition/veille_sources.py` (154 flux, un par ligne) · sortie : `data/veille-candidats.json` (non versionnée, régénérée à chaque passage).
+Scripts : `scripts/edition/veille_flux.py` (lecture, regroupement, classement, dossier) et `scripts/edition/alimenter_depuis_flux.py` (portes et insertion dans la file). Sources : `scripts/edition/veille_sources.py` (154 flux, un par ligne). Trace : `data/veille-candidats.json`, réécrit à chaque passage.
 
-## Les quatre étapes
+## La méthode, dans l'ordre
 
 | Étape | Ce qui se passe | Modèle ? |
 |---|---|---|
-| 1. Collecte | Lecture en parallèle des flux du registre. Une source en panne est listée dans `sources.en_panne`, jamais bloquante. Les promotions, quiz et horoscopes sont écartés. | non |
-| 2. Regroupement | Les titres qui partagent assez de racines de mots forment un candidat ; une seconde passe rattache les titres dans une autre langue qui citent un même nom propre rare (Sánchez, Duterte…), sans réaction en chaîne. Les sujets déjà publiés sont écartés. | non |
-| 3. Priorisation | Score sur 100 (tableau ci-dessous), tri, rang. | non |
-| 4. Problématique | `--dossiers N` : pour les N meilleurs, le modèle décide si l'issue est ouverte (`retenu`), puis écrit l'accroche, la question, le contexte tiré des articles, les mots-clés et trois scénarios en brouillon. | oui, DeepSeek par défaut (`deepseek/deepseek-v4-flash`) |
+| 1. Capter | Les 154 flux sont lus ensemble, **tous domaines mélangés**. Une source en panne est notée dans `sources.en_panne`, jamais bloquante. Les promotions, quiz et horoscopes sont écartés. | non |
+| 2. Regrouper | Les titres qui partagent assez de racines de mots forment un sujet ; une seconde passe rattache les titres écrits dans une autre langue qui citent un même nom propre rare (Sánchez, Duterte…), sans réaction en chaîne. Les sujets déjà publiés sont écartés. | non |
+| 3. Classer | **Un seul classement, sans domaine**, par score sur 100 (tableau ci-dessous). Les 40 meilleurs sont examinés. | non |
+| 4. Déterminer le domaine et écrire le dossier | Pour chaque sujet, le modèle décide d'abord de son **domaine d'après le contenu** (géopolitique, France, économie, sciences, culture, sport, ou aucun), puis si l'issue est ouverte, puis écrit la question, le contexte tiré des articles, les mots-clés et trois scénarios en brouillon. Par lots de 12 ; un sujet oublié est redemandé une fois. | oui, DeepSeek (`deepseek/deepseek-v4-flash`) |
+| 5. Portes | Six portes écrites en code (ci-dessous). | non |
+| 6. Insérer | Le sujet est inséré « validé », en tête de la section de SON domaine, avec sa provenance. | non |
 
-## Score de priorité (0 à 100)
+Les rubriques des flux (« Le Monde — international », « Le Monde — sport »…) ne décident **pas** du domaine : elles sont seulement un indice donné au modèle (`registres_probables`), souvent faux.
+
+## Score de priorité (0 à 100, sans domaine)
 
 | Critère | Points | Mesure |
 |---|---|---|
-| couverture | 35 | nombre de médias indépendants (plafond 6) ; deux flux d'un même média comptent pour un, Google News ne compte pas |
+| couverture | 40 | nombre de médias indépendants (plafond 6) ; deux flux d'un même média comptent pour un, Google News ne compte pas |
 | diversité | 10 | nombre de pays différents (plafond 4) |
-| profondeur | 20 | une analyse de fond ou une source de recherche : plein pour grand futur et sciences, moitié pour les autres |
-| fraîcheur | 10 | moins d'un jour : 10, deux : 7, trois : 4 (un sujet de fond ne descend pas sous 6) |
-| adéquation | 15 | part des articles venant de sources classées dans le registre demandé (généralistes : un quart) |
-| nouveauté | 10 | 10 moins 5 par édition déjà publiée sur le même thème dans les 14 derniers jours |
+| profondeur | 20 | au moins une analyse de fond ou une source de recherche |
+| fraîcheur | 15 | moins d'un jour : 15, deux : 10, trois : 6 (un sujet de fond ne descend pas sous 9) |
+| nouveauté | 15 | 15 moins 7 par édition déjà publiée sur le même thème dans les 14 derniers jours |
 
-Un candidat n'est gardé que s'il est repris par au moins deux médias, ou s'il vient d'une source de fond. Les 15 thèmes surveillés (IA, Chine, Russie-Ukraine, Moyen-Orient, budget et social en France, climat et énergie…) sont dans `THEMES` ; ils servent au plafond de variété.
+Un candidat n'est gardé que s'il est repris par au moins deux médias, ou s'il vient d'une source de fond.
+
+## Les six portes
+
+| Porte | Refuse si… |
+|---|---|
+| 1. Sources | moins de deux médias indépendants (une source de fond suffit en sciences) ; moins de deux adresses d'articles distinctes |
+| 2. Domaine et enjeu | le modèle ne range le sujet dans aucun de nos domaines ; issue non ouverte ; note d'enjeu inférieure à 4 sur 5 |
+| 3. Dossier | accroche hors de 30-130 caractères ; contexte sous 250 caractères ou sans au moins deux chiffres ou dates ; rationnel ne commençant pas par « La question : » ; moins de 4 mots-clés ; trois scénarios non tous remplis |
+| 4. Doublon | titre proche d'une édition publiée ou d'un sujet déjà en file ; même article de départ déjà utilisé dans ce passage |
+| 5. Variété | le thème (IA, Chine, budget…) compte déjà 2 éditions sur 14 jours ou sujets en attente |
+| 6. Stock et rythme | la section a déjà 8 sujets issus des flux en attente ; au plus 2 ajouts par domaine et par passage (un plafond de rythme, pas une façon de choisir) |
+
+Aucune validation humaine : un sujet qui passe les portes est inséré « validé ».
+
+## Retrouver d'où vient un sujet
+
+- **Dans la file** : le champ « note » commence par « Origine : flux RSS du… » et donne les médias, les pays, le score, le titre d'origine et les adresses des articles de départ. Les `sources` du sujet sont ces mêmes articles.
+- **Pour chaque décision** : `data/veille-candidats.json` contient le classement du jour avec, pour chaque sujet, ses articles de départ, son domaine (`domaine`), son dossier, sa décision (`decision`) et le motif de la porte qui l'a arrêté (`motif`).
 
 ## Format JSON (`data/veille-candidats.json`)
 
@@ -30,77 +51,48 @@ Un candidat n'est gardé que s'il est repris par au moins deux médias, ou s'il 
 {
   "version": 1,
   "genere_le": "2026-11-30",
-  "registre": "geopolitique",
-  "sources": {"configurees": 58, "en_panne": [], "articles_lus": 1355},
-  "poids_du_score": {"couverture": 35, "diversite": 10, "profondeur": 20, "fraicheur": 10, "adequation": 15, "nouveaute": 10},
+  "sources": {"configurees": 154, "en_panne": [], "articles_lus": 2785},
+  "prochains_sujets": [{"date": "2026-12-01", "jour": "mardi", "section": "economie", "titre": "…", "origine": "flux"}],
   "candidats": [{
-    "id": "spain-s-sanchez-resigns-as-socialist-party-leader",
-    "rang": 1,
-    "titre_brut": "Spain’s Sanchez resigns as Socialist Party leader…",
-    "score": {"couverture": 35.0, "diversite": 10.0, "profondeur": 10.0, "fraicheur": 10, "adequation": 15.0, "nouveaute": 10, "total": 90.0},
-    "theme": "politique-france | null",
-    "saturation_theme": {"theme": "ia", "editions_14j": 4},
+    "id": "duterte-s-icc-trial-is-a-moment-of-reckoning",
+    "rang": 3,
+    "titre_brut": "Duterte’s ICC trial is a moment of reckoning for families…",
+    "score": {"couverture": 40.0, "diversite": 10.0, "profondeur": 0, "fraicheur": 15, "nouveaute": 15, "total": 80.0},
+    "theme": null,
+    "saturation_theme": {"theme": null, "editions_14j": 0},
     "registres_probables": ["geopolitique"],
-    "medias": ["BBC", "Le Monde"], "pays": ["FR", "GB"], "familles": ["actu", "fond"],
+    "medias": ["BBC", "Le Monde"], "pays": ["FR", "GB"], "familles": ["actu"],
     "date_la_plus_recente": "2026-11-30T09:12:00+00:00",
-    "articles": [{"source": "BBC World", "titre": "…", "lien": "https://…", "date": "…", "resume": "…"}],
-    "dossier": null
+    "articles": [{"source": "BBC World", "titre": "…", "lien": "https://…"}],
+    "dossier": {
+      "registre": "geopolitique",
+      "retenu": true, "motif_ecart": null, "note_enjeu": 4,
+      "accroche": "…", "question": "…",
+      "rationnel": "La question : … (commence toujours ainsi)",
+      "contexte": "3 à 5 phrases de faits tirés des articles",
+      "mots_cles": ["4 à 8 requêtes"],
+      "scenarios": {"favorable": "…", "stable": "…", "degrade": "…"},
+      "a_verifier": "ce qu'il faut recouper avant rédaction", "horizon": "court | moyen | long"
+    },
+    "decision": "ajouté | écarté", "motif": "porte 5 : thème « ia » déjà présent 2 fois…", "domaine": "geopolitique"
   }],
   "deja_traites": [{"titre_brut": "…", "edition_existante": "Titre de l'édition déjà publiée"}]
 }
 ```
 
-Le champ `dossier` reste `null` tant que l'étape 4 n'a pas tourné. Une fois rempli :
+Les champs `accroche`, `question`, `rationnel`, `contexte`, `mots_cles`, `scenarios` et `a_verifier` sont ceux d'une entrée de `data/sujets.json`. `valider_candidats()` contrôle la structure (trois scénarios, rationnel commençant par « La question », rangs croissants).
 
-```json
-{
-  "retenu": true,
-  "motif_ecart": null,
-  "accroche": "Espagne : la droite et l'extrême droite peuvent-elles gouverner ensemble ?",
-  "question": "…en une phrase, avec l'horizon",
-  "rationnel": "La question : … (commence toujours ainsi) puis pourquoi l'issue est ouverte, puis l'enjeu pour un lecteur français",
-  "contexte": "3 à 5 phrases de faits tirés des articles",
-  "mots_cles": ["4 à 8 requêtes"],
-  "scenarios": {"favorable": "…", "stable": "…", "degrade": "…"},
-  "a_verifier": "ce qu'il faut recouper avant rédaction",
-  "horizon": "court | moyen | long",
-  "registre": "geopolitique | france | economie | sciences | culture | sport | grand-futur"
-}
-```
+## Le mardi
 
-Les champs `accroche`, `question`, `rationnel`, `contexte`, `mots_cles`, `scenarios` et `a_verifier` sont ceux d'une entrée de `data/sujets.json` : un dossier retenu s'y recopie tel quel. `valider_candidats()` contrôle la structure (trois scénarios, rationnel commençant par « La question », rangs croissants).
+Il n'y a plus de « grand futur ». Le mardi prend d'abord une suggestion de lecteur (carte blanche), sinon un sujet d'une section d'actualité en rotation d'une semaine à l'autre (économie, France, géopolitique, sciences : `MARDI_ROTATION` dans `sujets.py`), puis la suivante si elle est vide.
+
+## Suivre le remplacement des anciens sujets par ceux des flux
+
+`python3 scripts/edition/sujets.py prochains` liste les 7 prochains jours, le sujet que la routine prendrait et son origine (`flux` ou `ancien`). La même liste est dans `data/veille-candidats.json` (`prochains_sujets`) et dans l'issue récapitulative de chaque passage. Les sujets des flux sont insérés en tête de leur section : ils passent donc avant les anciens, qui servent seulement quand une section n'a plus de sujet des flux.
 
 ## Règles à garder
 
-- Un dossier n'est qu'une piste : chaque fait se recoupe avant rédaction (`a_verifier`). Aucun chiffre n'est inventé par le modèle : il n'utilise que les articles fournis.
-- Le contrôle de doublon du brief (`controle_doublon.py`) reste la dernière barrière, quelle que soit la source du sujet.
-- Flux écartés après essai (30 novembre 2026) : Les Échos, TechCrunch, Reuters, Reddit, La Croix, L'Équipe, Eurostat, INSEE, AIE, FMI, OCDE (blocage ou erreur) ; Bruegel (figé depuis 100 jours). Réessayer de temps en temps : un flux bloqué peut rouvrir.
-- Ajouter un flux : une ligne dans `veille_sources.py` (nom | url | famille | registres | langue | pays), puis lancer le test `test_veille_flux.py`.
-
-## Alimentation automatique de la file (depuis le 30 novembre 2026)
-
-Script : `scripts/edition/alimenter_depuis_flux.py`, lancé par `hot-topics.yml` (déclenchement externe inchangé). Il remplace la recherche web et les tendances Google, que l'ancien script utilisait pour trouver les sujets : **un sujet n'entre plus dans la file que s'il vient d'articles de médias de `veille_sources.py`.**
-
-Pour chacun des six registres (le « grand futur » est abandonné) : lecture des flux du registre, classement (score ci-dessus), dossier du modèle pour les 8 meilleurs, puis six portes écrites en code. Aucune validation humaine : un sujet qui passe les portes est inséré « validé » **en tête** de sa section (il passe donc avant les anciens sujets, qui restent dessous). Le mardi n'a pas de file propre : après les suggestions de lecteurs (carte blanche), il prend un sujet d'une section d'actualité, en rotation d'une semaine à l'autre (économie, France, géopolitique, sciences : `MARDI_ROTATION` dans `sujets.py`).
-
-| Porte | Refuse si… |
-|---|---|
-| 1. Sources | moins de deux médias indépendants (une source de fond suffit en sciences et grand futur) ; moins de deux adresses d'articles distinctes |
-| 2. Enjeu | le modèle juge l'issue non ouverte ; note d'enjeu inférieure à 4 sur 5 ; sujet d'un autre registre ; horizon court pour le grand futur |
-| 3. Dossier | accroche hors de 30-130 caractères ; contexte sous 250 caractères ou sans au moins deux chiffres ou dates ; rationnel ne commençant pas par « La question : » ; moins de 4 mots-clés ; trois scénarios non tous remplis |
-| 4. Doublon | titre proche d'une édition publiée ou d'un sujet déjà en file ; même article de départ déjà utilisé dans ce passage |
-| 5. Variété | le thème (IA, Chine, budget…) compte déjà 2 éditions sur 14 jours ou sujets en attente |
-| 6. Stock | la section a déjà 8 sujets issus des flux en attente ; au plus 2 ajouts par registre et par passage |
-
-### Retrouver d'où vient un sujet
-
-- **Dans la file** : le champ « note » du sujet commence par « Origine : flux RSS du… » et donne les médias, les pays, le score, le titre d'origine et les adresses des articles de départ. Les `sources` du sujet sont ces mêmes articles.
-- **Pour chaque décision** : `data/veille-candidats.json` liste, à chaque passage, tous les candidats examinés avec leur décision (ajouté ou écarté) et le motif de la porte qui les a arrêtés.
-
-### Ce qui n'est plus utilisé pour trouver un sujet
-
-La recherche web générale et Google Trends. La recherche web ne sert plus qu'à vérifier les faits d'un sujet déjà retenu (routine du matin et brief de secours). Si la file n'a aucun sujet éligible, le brief de secours reçoit uniquement des candidats issus des flux.
-
-### Suivre le remplacement des anciens sujets par ceux des flux
-
-`python3 scripts/edition/sujets.py prochains` liste les 7 prochains jours, le sujet que la routine prendrait et son origine (`flux` ou `ancien`). La même liste est dans `data/veille-candidats.json` (champ `prochains_sujets`) et dans l'issue récapitulative de chaque passage. Les sujets des flux sont insérés en tête de leur section : ils passent donc avant les anciens, qui servent seulement quand une section n'a plus de sujet des flux.
+- Un dossier n'est qu'une piste : chaque fait se recoupe avant rédaction. Le modèle n'utilise que les articles fournis et n'invente aucun chiffre.
+- La recherche web ne sert plus à trouver un sujet, seulement à vérifier les faits d'un sujet retenu. Le contrôle de doublon du brief (`controle_doublon.py`) reste la dernière barrière.
+- Flux écartés après essai (30 novembre 2026) : Les Échos, TechCrunch, Reuters, Reddit, La Croix, L'Équipe, Eurostat, INSEE, AIE, FMI, OCDE (blocage ou erreur) ; Bruegel (figé depuis 100 jours). Réessayer de temps en temps.
+- Ajouter un flux : une ligne dans `veille_sources.py` (nom | url | famille | registres | langue | pays), puis lancer `test_veille_flux.py`. Les « registres » du flux ne sont qu'un indice.

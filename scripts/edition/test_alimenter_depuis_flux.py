@@ -69,12 +69,6 @@ class PortesTest(unittest.TestCase):
         self.assertFalse(ok)
         self.assertIn("registre", m)
 
-    def test_grand_futur_exige_un_horizon_long(self):
-        c = candidat(dossier=dossier(registre=vf.FUTUR, horizon="court"))
-        self.assertIn("horizon", al.appliquer_portes(vf.FUTUR, c, ctx())[1])
-        c = candidat(dossier=dossier(registre=vf.FUTUR, horizon="long"))
-        self.assertTrue(al.appliquer_portes(vf.FUTUR, c, ctx())[0])
-
     def test_dossier_incomplet_refuse(self):
         ok, m = al.appliquer_portes(vf.GEO, candidat(dossier=dossier(mots_cles=["a"])), ctx())
         self.assertFalse(ok)
@@ -111,20 +105,46 @@ class PortesTest(unittest.TestCase):
         self.assertFalse(al.appliquer_portes(vf.GEO, candidat(dossier=None), ctx())[0])
 
 
-class VerificationDuDomaineTest(unittest.TestCase):
-    def test_le_modele_deplace_un_sujet_vers_son_vrai_domaine(self):
-        self.assertEqual(al.registre_verifie(vf.SCIENCES, dossier(registre=vf.ECO)), vf.ECO)
+class DomaineDeterminePartLeModeleTest(unittest.TestCase):
+    def test_le_domaine_vient_du_dossier(self):
+        self.assertEqual(al.domaine_du_dossier(dossier(registre=vf.ECO)), vf.ECO)
 
-    def test_meme_domaine_inchange(self):
-        self.assertEqual(al.registre_verifie(vf.GEO, dossier()), vf.GEO)
+    def test_accents_et_variantes_acceptes(self):
+        for brut, attendu in (("géopolitique", vf.GEO), ("Économie", vf.ECO), ("Actualité française", vf.FRANCE),
+                              ("SCIENCES", vf.SCIENCES), (" sport ", vf.SPORT), ("politique", vf.FRANCE)):
+            self.assertEqual(al.domaine_du_dossier(dossier(registre=brut)), attendu, brut)
 
-    def test_registre_inconnu_ou_sans_dossier_inchange(self):
-        self.assertEqual(al.registre_verifie(vf.GEO, dossier(registre="n-importe-quoi")), vf.GEO)
-        self.assertEqual(al.registre_verifie(vf.GEO, None), vf.GEO)
+    def test_aucun_ou_inconnu_ou_sans_dossier(self):
+        for d in (dossier(registre="aucun"), dossier(registre="n-importe-quoi"), dossier(registre=vf.FUTUR), None):
+            self.assertIsNone(al.domaine_du_dossier(d))
 
-    def test_le_grand_futur_ne_donne_ni_ne_recoit(self):
-        self.assertEqual(al.registre_verifie(vf.FUTUR, dossier(registre=vf.GEO)), vf.FUTUR)
-        self.assertEqual(al.registre_verifie(vf.GEO, dossier(registre=vf.FUTUR)), vf.GEO)
+    def doc(self, candidats):
+        return {"candidats": candidats}
+
+    def test_un_classement_global_range_chaque_sujet_dans_son_domaine(self):
+        from datetime import date
+        from types import SimpleNamespace  # noqa: F401
+        data = {"sections": [{"cle": c, "titre": c, "entrees": []} for c in
+                             ("geopolitique", "actualite_francaise", "economie", "sciences", "culture", "sport")]}
+        c1 = candidat(titre_brut="A", rang=1, dossier=dossier(registre=vf.ECO, accroche="Taux : la BCE peut-elle baisser les taux en 2027 ?"))
+        c2 = candidat(titre_brut="B", rang=2, dossier=dossier(registre=vf.SPORT, accroche="Rugby : le Tournoi peut-il devenir payant d'ici 2028 ?"))
+        c3 = candidat(titre_brut="C", rang=3, dossier=dossier(registre="aucun", accroche="Une météo capricieuse ce week-end sur la France ?"))
+        ajoutes, journal = al.traiter(data, self.doc([c1, c2, c3]), date(2026, 11, 30), True, ctx(stocks={}, ajouts={}))
+        self.assertEqual([x["domaine"] for x in journal], [vf.ECO, vf.SPORT, None])
+        self.assertEqual([x["decision"] for x in journal], ["ajouté", "ajouté", "écarté"])
+        self.assertIn("aucun de nos domaines", journal[2]["motif"])
+
+    def test_plafond_de_rythme_par_domaine(self):
+        from datetime import date
+        data = {"sections": [{"cle": c, "titre": c, "entrees": []} for c in
+                             ("geopolitique", "actualite_francaise", "economie", "sciences", "culture", "sport")]}
+        accroches = ["Ormuz : le détroit peut-il rester ouvert jusqu'en 2027 ?",
+                     "Taïwan : une blocus chinois est-il possible avant 2028 ?",
+                     "Soudan : un cessez-le-feu durable peut-il tenir en 2027 ?"]
+        cs = [candidat(titre_brut=f"T{i}", rang=i + 1, dossier=dossier(registre=vf.GEO, accroche=a)) for i, a in enumerate(accroches)]
+        _, journal = al.traiter(data, self.doc(cs), date(2026, 11, 30), True, ctx(stocks={}, ajouts={}))
+        self.assertEqual([x["decision"] for x in journal], ["ajouté", "ajouté", "écarté"])
+        self.assertIn("limite", journal[2]["motif"])
 
 
 class ProvenanceTest(unittest.TestCase):

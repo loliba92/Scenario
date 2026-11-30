@@ -188,16 +188,19 @@ def choisir_sujet(date_str):
 
 
 def _candidats_flux(date_str):
-    """Candidats issus des flux RSS pour le registre du jour (texte pour le prompt), jamais une recherche web."""
+    """Candidats issus des flux RSS pour le jour (texte pour le prompt), jamais une recherche web. Le classement est
+    global ; on met en tête ceux dont les rubriques des médias correspondent au registre du jour (indice)."""
     try:
         import veille_flux as vf
+        import sujets as _sj
         from datetime import datetime as _dt
         jour = _dt.strptime(date_str, "%Y-%m-%d").date()
-        import sujets as _sj
         cle = (_sj.registre_du_mardi(jour)[0] if jour.weekday() == 1 else _sj.REGISTRE_DU_JOUR[jour.weekday()])
         registre = {"geopolitique": vf.GEO, "actualite_francaise": vf.FRANCE, "economie": vf.ECO, "sciences": vf.SCIENCES,
                     "culture": vf.CULTURE, "sport": vf.SPORT}[cle]
-        return vf.bloc_prompt(vf.veille(registre, jour, limite=12), limite=12) or "(aucun candidat dans les flux)"
+        doc = vf.veille(jour, limite=40)
+        doc["candidats"].sort(key=lambda c: registre not in c["registres_probables"])
+        return (f"Registre du jour : {registre}.\n" + vf.bloc_prompt(doc, limite=12)) if doc["candidats"] else "(aucun candidat dans les flux)"
     except Exception as e:  # noqa: BLE001
         return f"(flux indisponibles : {e})"
 
