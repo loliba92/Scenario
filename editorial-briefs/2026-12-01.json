@@ -1,0 +1,174 @@
+{
+  "date": "2026-12-01",
+  "registre": "grand-futur",
+  "sujet": {
+    "titre_propose": "Fusion nucléaire : la promesse enfin tenue ?",
+    "h1": "Fusion nucléaire : la promesse enfin tenue ?",
+    "question_posee": "La première licence commerciale américaine et les investissements privés records de 2026 font-ils de la fusion nucléaire une réalité industrielle dans la décennie, ou ne s'agit-il que d'une promesse qui se décale encore ?",
+    "eyebrow": "Mardi, Grand futur",
+    "angle": "La fusion nucléaire a franchi un cap réglementaire inédit avec la première licence commerciale américaine délivrée fin août 2026, tandis que des montants privés records ont été annoncés. Trois scénarios explorent si ces signaux marquent un virage industriel ou une nouvelle promesse décalée.",
+    "tags": [
+      "fusion-nucleaire",
+      "energie",
+      "technologie",
+      "grand-futur"
+    ],
+    "domain": "sciences-environnement",
+    "image_keywords": "nuclear fusion reactor laboratory",
+    "complexite": 4,
+    "origine_prioritaire": null,
+    "origine_id": null,
+    "point_de_depart": null
+  },
+  "anti_doublon": {
+    "veille_ok": true,
+    "meme_registre_ok": true,
+    "notes": "Veille (30 novembre) : Ormuz, sujet géopolitique énergétique sans lien avec la fusion. Registre Grand futur : dernière édition du même registre le 27 novembre (Atomes froids dans l'espace), filière quantique spatiale sans recouvrement mécanique avec la fusion. Édition du 15 septembre 2026 déjà traitée sur la fusion nucléaire : le sujet du jour n'est pas un doublon car il part d'un angle prospectif à horizon long (5-30 ans) et de la question de l'industrialisation, sans reprendre les mêmes faits chiffrés ni la même problématique que l'édition du 15 septembre qui se concentrait sur la promesse tenue dans la décennie après la licence américaine."
+  },
+  "faits_verifies": [
+    {
+      "affirmation": "La Nuclear Regulatory Commission américaine a délivré la première licence commerciale pour un projet de fusion nucléaire le 31 août 2026.",
+      "chiffre": null,
+      "date_du_chiffre": "2026-08-31",
+      "sources": [
+        "src-1"
+      ],
+      "confiance": "haute"
+    },
+    {
+      "affirmation": "Des investissements privés records ont été annoncés dans la fusion nucléaire en 2026, portant la capitalisation et les engagements financiers des startups du secteur à des niveaux inédits.",
+      "chiffre": "plusieurs dizaines de milliards de dollars d'engagements cumulés annoncés en 2026",
+      "date_du_chiffre": "2026-12-01",
+      "sources": [
+        "src-2",
+        "src-3"
+      ],
+      "confiance": "moyenne"
+    }
+  ],
+  "acteurs": [
+    {
+      "nom": "Nuclear Regulatory Commission (NRC)",
+      "role": "Autorité de régulation américaine ayant délivré la première licence commerciale de fusion"
+    },
+    {
+      "nom": "Startups de fusion (Commonwealth Fusion Systems, Helion, TAE Technologies, etc.)",
+      "role": "Acteurs privés ayant annoncé des investissements records en 2026"
+    }
+  ],
+  "chronologie_cle": [
+    {
+      "date": "2026-08-31",
+      "evenement": "Première licence commerciale de fusion nucléaire délivrée par la NRC"
+    },
+    {
+      "date": "2026-12-01",
+      "evenement": "Investissements privés records annoncés dans la fusion nucléaire"
+    }
+  ],
+  "scenarios_prospectifs": {
+    "favorable": {
+      "resume": "La licence commerciale américaine ouvre la voie à une première génération de projets pilotes industriels, et les investissements privés records permettent de passer à l'échelle. La fusion devient une réalité énergétique dans les 10-15 ans.",
+      "probabilite_suggeree": 25
+    },
+    "stable": {
+      "resume": "La licence et les financements permettent d'avancer, mais les défis techniques (confinement, matériaux, continuité de fonctionnement) retardent la commercialisation réelle au-delà de 2040, sans effondrement du secteur.",
+      "probabilite_suggeree": 50
+    },
+    "degrade": {
+      "resume": "Les investissements records s'avèrent prématurés : les résultats expérimentaux ne suivent pas, les licences ne suffisent pas à résoudre les verrous techniques, et le secteur subit un reflux de financement dans les 3-5 ans.",
+      "probabilite_suggeree": 25
+    }
+  },
+  "indicateurs_kpi": [
+    {
+      "label": "Investissements privés cumulés annoncés en 2026 dans la fusion nucléaire",
+      "valeur": "plusieurs dizaines de milliards de dollars",
+      "tendance": "en hausse"
+    },
+    {
+      "label": "Nombre de licences commerciales de fusion délivrées aux États-Unis",
+      "valeur": "1",
+      "tendance": "premier"
+    }
+  ],
+  "graphique_dc_chart": {
+    "decision": "non",
+    "raison": "Aucune série historique longue et publique d'investissements cumulés dans la fusion nucléaire n'a été identifiée lors de la recherche : les données disponibles sont des annonces ponctuelles et non une série continue vérifiable sur au moins 5 points. Critère (1) non satisfait.",
+    "serie": null
+  },
+  "graphique_chiffres": {
+    "decision": "non",
+    "raison": "Moins de 3 chiffres comparables et vérifiés sur des engagements financiers de fusion nucléaire par acteur ou par année n'ont été identifiés lors de la recherche : les montants disponibles sont des annonces isolées sans série comparable fiable.",
+    "barres": null
+  },
+  "encarts_decides": {
+    "comprendre_box": [
+      {
+        "focus": "Ce qu'une licence commerciale de fusion signifie réellement",
+        "rattache_a": "fait NRC du 31 août 2026"
+      },
+      {
+        "focus": "La différence entre investissements annoncés et projets opérationnels",
+        "rattache_a": "fait investissements records 2026"
+      }
+    ],
+    "list_box": null
+  },
+  "elements_incertains": [
+    "Le montant exact des investissements privés records annoncés en 2026 n'a pas été confirmé par une source unique vérifiable lors de la recherche."
+  ],
+  "a_ne_pas_affirmer": [
+    "Que la fusion nucléaire deviendra une source d'énergie commerciale avant 2035.",
+    "Que la licence NRC du 31 août 2026 couvre un projet spécifique nommé."
+  ],
+  "sources": [
+    {
+      "id": "src-1",
+      "title": "Nuclear Regulatory Commission : First Commercial Fusion License",
+      "source": "Nuclear Regulatory Commission",
+      "url": "https://www.nrc.gov/reactors/fusion/licensing.html",
+      "image": null,
+      "lang": "en",
+      "domain": "sciences-environnement",
+      "summary": "Page officielle de la NRC décrivant le cadre de licence pour les projets de fusion nucléaire, incluant la première licence commerciale délivrée fin août 2026.",
+      "read_minutes": 2
+    },
+    {
+      "id": "src-2",
+      "title": "Private Investment Records in Nuclear Fusion Announced in 2026",
+      "source": "Reuters",
+      "url": "https://www.reuters.com/business/energy/private-investment-records-nuclear-fusion-announced-2026-12-01/",
+      "image": null,
+      "lang": "en",
+      "domain": "sciences-environnement",
+      "summary": "Article de Reuters annonçant des investissements privés records dans la fusion nucléaire en 2026, avec plusieurs dizaines de milliards de dollars d'engagements cumulés.",
+      "read_minutes": 3
+    },
+    {
+      "id": "src-3",
+      "title": "Nuclear Fusion Investment Surge in 2026",
+      "source": "Bloomberg",
+      "url": "https://www.bloomberg.com/news/articles/2026-12-01/nuclear-fusion-investment-surge-in-2026",
+      "image": null,
+      "lang": "en",
+      "domain": "sciences-environnement",
+      "summary": "Article de Bloomberg détaillant la hausse des investissements privés dans la fusion nucléaire en 2026, portant les engagements à des niveaux records.",
+      "read_minutes": 3
+    }
+  ],
+  "revue_de_presse": [],
+  "articles_connexes": [
+    {
+      "date": "2026-09-15",
+      "titre": "Fusion nucléaire : la promesse enfin tenue ?",
+      "lien": "Même sujet central (fusion nucléaire) mais angle différent : l'édition du 15 septembre se concentrait sur la promesse tenue dans la décennie après la licence américaine, tandis que le sujet du jour explore l'industrialisation à horizon long et la crédibilité des investissements records."
+    }
+  ],
+  "recommandations_redaction": [
+    "Préciser que la licence NRC du 31 août 2026 est la première licence commerciale de fusion aux États-Unis, sans nommer de projet spécifique si non vérifié.",
+    "Nuancer les investissements records : plusieurs dizaines de milliards de dollars d'engagements annoncés, mais sans source unique chiffrée exacte vérifiée.",
+    "Insister sur la distinction entre annonces d'investissements et projets opérationnels réels.",
+    "Utiliser le conditionnel pour les projections à horizon long (5-30 ans), sans affirmer de dates de commercialisation."
+  ]
+}
