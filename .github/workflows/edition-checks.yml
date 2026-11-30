@@ -18,6 +18,11 @@ on:
     branches: [main]
     paths:
       - "scripts/edition/generate_daily_edition.py"
+      - "scripts/edition/controle_doublon.py"
+      - "scripts/edition/test_controle_doublon.py"
+      - "scripts/edition/veille_flux.py"
+      - "scripts/edition/test_veille_flux.py"
+      - "data/doublons-acceptes.json"
       - "scripts/edition/check_fixtures.py"
       - "scripts/edition/build_html.py"
       - "scripts/edition/test_dates.py"
@@ -44,6 +49,11 @@ on:
   pull_request:
     paths:
       - "scripts/edition/generate_daily_edition.py"
+      - "scripts/edition/controle_doublon.py"
+      - "scripts/edition/test_controle_doublon.py"
+      - "scripts/edition/veille_flux.py"
+      - "scripts/edition/test_veille_flux.py"
+      - "data/doublons-acceptes.json"
       - "scripts/edition/check_fixtures.py"
       - "scripts/edition/build_html.py"
       - "scripts/edition/test_dates.py"
@@ -87,6 +97,11 @@ jobs:
       - name: Vérifier brief(s) de référence + fixture(s) --dry-run
         working-directory: scripts/edition
         run: python3 check_fixtures.py
+
+      - name: Contrôle de doublon du brief et veille par flux (sans réseau)
+        run: |
+          python3 -m unittest discover -s scripts/edition -p "test_controle_doublon.py" -v
+          python3 -m unittest discover -s scripts/edition -p "test_veille_flux.py" -v
 
       - name: Tests du format court des dates (cartes)
         run: python3 -m unittest discover -s scripts/edition -p "test_dates.py" -v

@@ -1582,6 +1582,16 @@ def main():
     date_str = brief["date"]
     print(f"[edition] brief chargé : {args.brief} (date {date_str}, registre {brief['registre']})")
 
+    # Contrôle de doublon fait par le code, sur toutes les éditions déjà publiées (incident du
+    # 30 novembre 2026 : le brief jugeait lui-même « pas un doublon » un titre déjà publié).
+    if not args.dry_run:
+        import controle_doublon
+        doublons = controle_doublon.verifier(brief)
+        if doublons:
+            for d in doublons:
+                print(f"[edition] DOUBLON : {d}", file=sys.stderr)
+            sys.exit(1)
+
     # Jamais en --dry-run : effet de bord réseau réel (comme la photo
     # Pexels ailleurs dans le pipeline), et --dry-run utilise une fixture
     # figée dont le contenu ne dépend pas de ce brief de toute façon.
