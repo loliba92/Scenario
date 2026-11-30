@@ -2,6 +2,61 @@
   "_comment": "Revue de presse — un objet par jour, articles croisés pendant la recherche éditoriale (docs/routine-prompt.md, étape 3), jamais liés au sujet du jour lui-même. Champ 'image' = og:image du média d'origine (hotlink assumé, jamais téléchargée/hébergée chez nous — voir docs/routine-prompt.md pour le choix et ses limites) ; laisser vide si l'article n'a pas d'image exploitable. Régénère sources.html avec scripts/seo/generate_sources_page.py après chaque ajout. Domaines : voir la liste fermée de docs/tags.md.",
   "days": [
     {
+      "date": "2026-11-30",
+      "articles": [
+        {
+          "title": "Cour pénale internationale : les 125 pays signataires se réunissent pour tenter de sauver l'institution",
+          "source": "Le Monde",
+          "url": "https://www.lemonde.fr/international/article/2026/11/30/cour-penale-internationale-les-125-pays-signataires-se-reunissent-pour-tenter-de-sauver-l-institution_6816586_3210.html",
+          "image": null,
+          "lang": "fr",
+          "domain": "international",
+          "summary": "Les délégués des 125 États parties à la Cour pénale internationale (CPI) se réunissent à La Haye du 30 novembre au 7 décembre 2026, après que Washington a déplacé leur réunion initiale prévue à New York. Donald Trump menace de démanteler la Cour si les États ne proposent pas de solution avant le 7 avril 2027.",
+          "read_minutes": 3
+        },
+        {
+          "title": "Des centaines de scientifiques et d'associations appellent à une alimentation «saine et durable»",
+          "source": "Le Figaro",
+          "url": "https://www.lefigaro.fr/demain/sante/des-centaines-de-scientifiques-et-d-associations-appellent-a-une-alimentation-saine-et-durable-20261130",
+          "image": "https://i.f1g.fr/media/cms/1200x630_crop/2026/11/30/d2c525e82b5ee8eb2370e1f381c8d56e366aa2070082324469eec10772e32129.jpg",
+          "lang": "fr",
+          "domain": "sciences-environnement",
+          "summary": "Lundi 30 novembre 2026, environ 300 scientifiques, médecins et diététiciens ainsi que 141 associations publient une tribune réclamant 12 mesures pour une alimentation saine et durable, dont l'obligation du Nutri-Score et l'interdiction de la publicité pour les produits les plus nocifs.",
+          "read_minutes": 2
+        },
+        {
+          "title": "Ebola en RDC : la barre des 6.000 morts franchie",
+          "source": "Le Figaro",
+          "url": "https://www.lefigaro.fr/demain/sante/ebola-en-rdc-la-barre-des-6-000-morts-franchie-20261130",
+          "image": "https://i.f1g.fr/media/cms/1200x630_crop/2026/11/30/d3539cf556313f14e195b5a17b9102c06bdffaf33168beb8397e9edffc464b3c.jpg",
+          "lang": "fr",
+          "domain": "sciences-environnement",
+          "summary": "Plus de 6 000 morts et 12 254 cas confirmés ont été recensés en République démocratique du Congo depuis le début de l'épidémie d'Ebola déclarée mi-mai 2026, avec un taux de létalité estimé à près de 50 %. Des essais de deux vaccins expérimentaux doivent commencer lundi dans l'est du pays, selon l'OMS.",
+          "read_minutes": 2
+        },
+        {
+          "title": "Uber permet désormais de réserver son billet de train : que vaut vraiment la nouvelle fonctionnalité ?",
+          "source": "Le Figaro",
+          "url": "https://www.lefigaro.fr/voyages/conseils/uber-permet-desormais-de-reserver-son-billet-de-train-que-vaut-vraiment-la-nouvelle-fonctionnalite-20261130",
+          "image": "https://i.f1g.fr/media/cms/1200x630_crop/2026/11/26/c64185a7744ee11ed591d32ededf4c94d278a8f27abacaa2b7c782782972fd6f.jpg",
+          "lang": "fr",
+          "domain": "tech-numerique",
+          "summary": "Lundi 30 novembre 2026, Uber lance en France son service Uber Trains, permettant de comparer et réserver des billets de train (SNCF, OUIGO, Trenitalia, Renfe, Eurostar, TER) depuis son application via un partenariat avec Omio. Jusqu'à 10 % du prix du billet est reversé en crédits Uber, sans frais de réservation, jusqu'au 1er février 2027.",
+          "read_minutes": 3
+        },
+        {
+          "title": "Nicolas Sarkozy face à la justice",
+          "source": "Les Echos",
+          "url": "https://www.lesechos.fr/politique-societe/politique/ces-affaires-qui-empoisonnent-sarkozy-139506",
+          "image": null,
+          "lang": "fr",
+          "domain": "politique-institutions",
+          "summary": "Le 30 novembre 2026, la Cour d'appel de Paris doit rendre son arrêt dans l'affaire du financement libyen de la campagne présidentielle de 2007 de Nicolas Sarkozy, après un procès en appel du 16 mars au 27 mai 2026. Le parquet général a requis sept ans de prison ferme, une peine plus lourde que les cinq ans prononcés en première instance le 25 septembre 2025.",
+          "read_minutes": 3
+        }
+      ]
+    },
+    {
       "date": "2026-11-29",
       "articles": [
         {
