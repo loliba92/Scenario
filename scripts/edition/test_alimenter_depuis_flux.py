@@ -111,6 +111,22 @@ class PortesTest(unittest.TestCase):
         self.assertFalse(al.appliquer_portes(vf.GEO, candidat(dossier=None), ctx())[0])
 
 
+class VerificationDuDomaineTest(unittest.TestCase):
+    def test_le_modele_deplace_un_sujet_vers_son_vrai_domaine(self):
+        self.assertEqual(al.registre_verifie(vf.SCIENCES, dossier(registre=vf.ECO)), vf.ECO)
+
+    def test_meme_domaine_inchange(self):
+        self.assertEqual(al.registre_verifie(vf.GEO, dossier()), vf.GEO)
+
+    def test_registre_inconnu_ou_sans_dossier_inchange(self):
+        self.assertEqual(al.registre_verifie(vf.GEO, dossier(registre="n-importe-quoi")), vf.GEO)
+        self.assertEqual(al.registre_verifie(vf.GEO, None), vf.GEO)
+
+    def test_le_grand_futur_ne_donne_ni_ne_recoit(self):
+        self.assertEqual(al.registre_verifie(vf.FUTUR, dossier(registre=vf.GEO)), vf.FUTUR)
+        self.assertEqual(al.registre_verifie(vf.GEO, dossier(registre=vf.FUTUR)), vf.GEO)
+
+
 class ProvenanceTest(unittest.TestCase):
     def test_sources_un_article_par_media_avec_adresse(self):
         s = al.sources_de_depart(candidat())

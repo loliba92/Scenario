@@ -157,29 +157,43 @@ def provenance(candidat, registre, today):
             "Les faits restent à recouper avant rédaction (champ « à vérifier »).")
 
 
+def registre_verifie(registre, dossier):
+    """Vérification de l'affectation par le modèle. La rubrique propose un registre ; si le modèle juge que le sujet
+    relève clairement d'un autre domaine de la liste, c'est ce domaine qui compte (le sujet est déplacé, pas perdu).
+    Le grand futur ne reçoit et ne donne jamais de sujet : il a ses propres règles (horizon long)."""
+    propose = (dossier or {}).get("registre")
+    if registre != vf.FUTUR and propose in SECTIONS and propose != vf.FUTUR:
+        return propose
+    return registre
+
+
 def traiter_registre(data, doc, registre, today, modele, cle_api, dry_run, ctx):
-    """Un registre : demande les dossiers, applique les portes, insère. `doc` vient de veille_flux.veille_jour().
-    Chaque candidat du document reçoit sa décision (« ajouté » ou « écarté ») et son motif."""
-    cle, libelle = SECTIONS[registre]
-    stock = len(en_attente(data, cle))
-    if doc["candidats"] and stock < STOCK_MAX_PAR_SECTION:
+    """Les candidats affectés à un registre : dossiers, vérification du domaine, portes, insertion.
+    `doc` vient de veille_flux.veille_jour(). Chaque candidat reçoit sa décision (« ajouté » ou « écarté ») et son motif.
+    Un sujet que le modèle range dans un autre domaine y est inséré (stock et limites de CE domaine)."""
+    stocks, ajouts = ctx["stocks"], ctx["ajouts"]
+    stocks.setdefault(registre, len(en_attente(data, SECTIONS[registre][0])))
+    if doc["candidats"] and stocks[registre] < STOCK_MAX_PAR_SECTION:
         vf.problematiser(doc, CANDIDATS_PAR_REGISTRE, modele, cle_api, today)
     journal, ajoutes = [], []
     for c in doc["candidats"]:
-        if stock >= STOCK_MAX_PAR_SECTION:
-            ok, motif = False, f"porte 6 : section déjà approvisionnée ({stock} sujets en attente)"
-        elif len(ajoutes) >= MAX_AJOUTS_PAR_REGISTRE:
-            ok, motif = False, f"limite de {MAX_AJOUTS_PAR_REGISTRE} ajout(s) par passage atteinte"
+        final = registre_verifie(registre, c.get("dossier"))
+        cle, libelle = SECTIONS[final]
+        stocks.setdefault(final, len(en_attente(data, cle)))
+        if stocks[final] >= STOCK_MAX_PAR_SECTION:
+            ok, motif = False, f"porte 6 : section « {libelle} » déjà approvisionnée ({stocks[final]} sujets en attente)"
+        elif ajouts.get(final, 0) >= MAX_AJOUTS_PAR_REGISTRE:
+            ok, motif = False, f"limite de {MAX_AJOUTS_PAR_REGISTRE} ajout(s) par passage atteinte pour « {libelle} »"
         else:
-            ok, motif = appliquer_portes(registre, c, ctx)
-        entree = {"registre": registre, "rang": c["rang"], "titre_brut": c["titre_brut"], "score": c["score"]["total"],
-                  "medias": c["medias"], "decision": "ajouté" if ok else "écarté", "motif": motif}
-        c["decision"], c["motif"] = entree["decision"], motif
+            ok, motif = appliquer_portes(final, c, ctx)
+        entree = {"registre": registre, "registre_verifie": final, "rang": c["rang"], "titre_brut": c["titre_brut"],
+                  "score": c["score"]["total"], "medias": c["medias"], "decision": "ajouté" if ok else "écarté", "motif": motif}
+        c["decision"], c["motif"], c["registre_verifie"] = entree["decision"], motif, final
         if ok:
             d = c["dossier"]
             if not dry_run:
                 e = sj.ajouter(data, cle, d["accroche"].strip(), tag=libelle, validation="valide", origine="veille",
-                               ajoute_le=today.isoformat(), note=provenance(c, registre, today),
+                               ajoute_le=today.isoformat(), note=provenance(c, final, today),
                                question=d.get("question") or None, contexte=d["contexte"].strip(),
                                rationnel=d["rationnel"].strip(), a_verifier=d.get("a_verifier") or None,
                                mots_cles=[str(k).strip() for k in d["mots_cles"] if str(k).strip()],
@@ -192,7 +206,8 @@ def traiter_registre(data, doc, registre, today, modele, cle_api, dry_run, ctx):
             theme = vf.theme_de(d["accroche"] + " " + c["titre_brut"])
             if theme:
                 ctx["themes_file"][theme] = ctx["themes_file"].get(theme, 0) + 1
-            stock += 1
+            stocks[final] += 1
+            ajouts[final] = ajouts.get(final, 0) + 1
         journal.append(entree)
     return ajoutes, journal
 
@@ -230,6 +245,7 @@ def main(argv=None):
         "themes_recents": vf.themes_recents(editions, today),
         "themes_file": themes_en_attente(data),
         "utilises": set(),
+        "stocks": {}, "ajouts": {},
     }
     ajoutes, journal = [], []
     docs = vf.veille_jour(today, limite=25)
