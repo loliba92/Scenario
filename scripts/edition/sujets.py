@@ -46,7 +46,7 @@ import json
 import re
 import sys
 import unicodedata
-from datetime import date
+from datetime import date, timedelta
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -87,6 +87,9 @@ _CLES = (
 # Jour de la semaine (0 = lundi) -> section traitée ce jour-là.
 REGISTRE_DU_JOUR = {0: "geopolitique", 1: "carte_blanche", 2: "actualite_francaise",
                     3: "economie", 4: "sciences", 5: "culture", 6: "sport"}
+# Le mardi n'est plus « Grand futur » (décision du 30 novembre 2026) : après les suggestions de lecteurs
+# (carte blanche), il prend un sujet d'un registre d'actualité, en tournant d'une semaine à l'autre.
+MARDI_ROTATION = ("economie", "actualite_francaise", "geopolitique", "sciences")
 _JOURS = ("lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche")
 _MOIS = {m: i + 1 for i, m in enumerate(
     ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août",
@@ -835,19 +838,68 @@ def eligible(e: dict) -> bool:
     return e["statut"] == "a_traiter" and e["validation"] == "valide"
 
 
+def registre_du_mardi(jour: date) -> list[str]:
+    """Ordre des sections essayées un mardi sans suggestion de lecteur : on tourne d'une semaine à l'autre,
+    et on passe à la suivante si la section choisie n'a aucun sujet éligible."""
+    n = jour.isocalendar()[1] % len(MARDI_ROTATION)
+    return list(MARDI_ROTATION[n:] + MARDI_ROTATION[:n])
+
+
 def sujet_du_jour(data: dict, registre: str | None = None, jour: date | None = None):
     """(section, sujet) que la routine doit traiter : d'abord le premier sujet éligible de
     « Priorité absolue », sinon le premier éligible de la section du registre du jour
-    (`registre`, ou celle du jour de la semaine). None si rien n'est éligible."""
+    (`registre`, ou celle du jour de la semaine). Le mardi : les suggestions de lecteurs
+    (carte blanche) d'abord, sinon une section d'actualité en rotation (MARDI_ROTATION).
+    None si rien n'est éligible."""
+    jour = jour or date.today()
     if registre is None:
-        registre = REGISTRE_DU_JOUR[(jour or date.today()).weekday()]
-    for cle in ("priorite_absolue", registre):
+        registre = REGISTRE_DU_JOUR[jour.weekday()]
+    cles = ["priorite_absolue", registre]
+    if registre == "carte_blanche":
+        cles += registre_du_mardi(jour)
+    for cle in cles:
         sec = next((s for s in data["sections"] if s["cle"] == cle), None)
         if sec:
             for e in sec["entrees"]:
                 if e["type"] == "sujet" and eligible(e):
                     return sec, e
     return None
+
+
+PREFIXE_FLUX = "Origine : flux RSS"
+
+
+def origine_du_sujet(e: dict) -> str:
+    """« flux » si le sujet vient de la veille par flux RSS (sa note le dit), sinon « ancien »."""
+    return "flux" if str(e.get("note") or "").startswith(PREFIXE_FLUX) else "ancien"
+
+
+def prochains(data: dict, debut: date | None = None, nombre: int = 7) -> list[dict]:
+    """Les sujets que la routine prendrait les `nombre` prochains jours, SANS tenir compte de ce qui sera
+    publié entre-temps : sert à voir si les sujets des flux remplacent les anciens."""
+    debut = debut or date.today()
+    # Un sujet n'est pris qu'une fois : on simule en marquant publiés ceux déjà désignés.
+    pris, out = set(), []
+    for k in range(nombre):
+        jour = debut + timedelta(days=k)
+        r = None
+        cles = ["priorite_absolue", REGISTRE_DU_JOUR[jour.weekday()]]
+        if cles[1] == "carte_blanche":
+            cles += registre_du_mardi(jour)
+        for cle in cles:
+            sec = next((x for x in data["sections"] if x["cle"] == cle), None)
+            r = next(((sec, e) for e in (sec["entrees"] if sec else [])
+                      if e["type"] == "sujet" and eligible(e) and e["id"] not in pris), None)
+            if r:
+                break
+        if r:
+            pris.add(r[1]["id"])
+            out.append({"date": jour.isoformat(), "jour": _JOURS[jour.weekday()], "section": r[0]["cle"],
+                        "titre": r[1]["titre"], "origine": origine_du_sujet(r[1])})
+        else:
+            out.append({"date": jour.isoformat(), "jour": _JOURS[jour.weekday()], "section": None,
+                        "titre": None, "origine": None})
+    return out
 
 
 def dossier_texte(sec: dict, e: dict) -> str:
@@ -1087,7 +1139,7 @@ def incomplets(data: dict, seulement_a_traiter: bool = True) -> list[tuple[dict,
 # --------------------------------------------------------------------------- ligne de commande
 def _main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("commande", choices=["check", "sync", "stats", "import", "incomplets", "prochain", "timbrer", "valider", "prioriser", "deprioriser", "monter", "mardi"])
+    ap.add_argument("commande", choices=["check", "sync", "stats", "import", "incomplets", "prochain", "prochains", "timbrer", "valider", "prioriser", "deprioriser", "monter", "mardi"])
     ap.add_argument("brief", nargs="*", default=[],
                     help="timbrer : chemin du brief (editorial-briefs/AAAA-MM-JJ.json) ; valider / prioriser / deprioriser / monter : identifiants (séparés par des espaces ou des virgules)")
     ap.add_argument("--json", action="store_true", help="prochain : affiche le dossier en JSON (point de départ du brief)")
@@ -1138,6 +1190,15 @@ def _main(argv=None) -> int:
             print("(aucun sujet éligible : auto-sélection normale)")
             return 0
         print(json.dumps(dossier_json(*r), ensure_ascii=False, indent=2) if args.json else dossier_texte(*r))
+        return 0
+
+    if args.commande == "prochains":
+        data, _ = load_synced()
+        liste = prochains(data)
+        for p_ in liste:
+            print(f"{p_['date']} {p_['jour']:9s} {str(p_['section'] or '-'):20s} [{str(p_['origine'] or '-'):6s}] {p_['titre'] or '(aucun sujet : auto-sélection)'}")
+        nb = sum(1 for p_ in liste if p_["origine"] == "flux")
+        print(f"\n{nb} sujet(s) sur {len(liste)} viennent des flux RSS, {sum(1 for p_ in liste if p_['origine'] == 'ancien')} sont des anciens.")
         return 0
 
     if args.commande == "valider":

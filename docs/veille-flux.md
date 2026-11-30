@@ -81,7 +81,7 @@ Les champs `accroche`, `question`, `rationnel`, `contexte`, `mots_cles`, `scenar
 
 Script : `scripts/edition/alimenter_depuis_flux.py`, lancé par `hot-topics.yml` (déclenchement externe inchangé). Il remplace la recherche web et les tendances Google, que l'ancien script utilisait pour trouver les sujets : **un sujet n'entre plus dans la file que s'il vient d'articles de médias de `veille_sources.py`.**
 
-Pour chacun des sept registres : lecture des flux du registre, classement (score ci-dessus), dossier du modèle pour les 8 meilleurs, puis six portes écrites en code. Aucune validation humaine : un sujet qui passe les portes est inséré « validé » **en tête** de sa section (il passe donc avant les anciens sujets, qui restent dessous). Le mardi n'a pas de file propre : les sujets « grand futur » vont dans « Mardi — carte blanche ».
+Pour chacun des six registres (le « grand futur » est abandonné) : lecture des flux du registre, classement (score ci-dessus), dossier du modèle pour les 8 meilleurs, puis six portes écrites en code. Aucune validation humaine : un sujet qui passe les portes est inséré « validé » **en tête** de sa section (il passe donc avant les anciens sujets, qui restent dessous). Le mardi n'a pas de file propre : après les suggestions de lecteurs (carte blanche), il prend un sujet d'une section d'actualité, en rotation d'une semaine à l'autre (économie, France, géopolitique, sciences : `MARDI_ROTATION` dans `sujets.py`).
 
 | Porte | Refuse si… |
 |---|---|
@@ -100,3 +100,7 @@ Pour chacun des sept registres : lecture des flux du registre, classement (score
 ### Ce qui n'est plus utilisé pour trouver un sujet
 
 La recherche web générale et Google Trends. La recherche web ne sert plus qu'à vérifier les faits d'un sujet déjà retenu (routine du matin et brief de secours). Si la file n'a aucun sujet éligible, le brief de secours reçoit uniquement des candidats issus des flux.
+
+### Suivre le remplacement des anciens sujets par ceux des flux
+
+`python3 scripts/edition/sujets.py prochains` liste les 7 prochains jours, le sujet que la routine prendrait et son origine (`flux` ou `ancien`). La même liste est dans `data/veille-candidats.json` (champ `prochains_sujets`) et dans l'issue récapitulative de chaque passage. Les sujets des flux sont insérés en tête de leur section : ils passent donc avant les anciens, qui servent seulement quand une section n'a plus de sujet des flux.

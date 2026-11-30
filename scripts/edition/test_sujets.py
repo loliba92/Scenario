@@ -7,6 +7,7 @@ Sans clé API ni réseau ; seul beautifulsoup4 est nécessaire (importé par bui
 """
 import copy
 import datetime
+from datetime import date, timedelta
 import json
 import re
 import shutil
@@ -161,6 +162,56 @@ class ConversionTest(unittest.TestCase):
         d2 = sj.parse_md(md, data)
         data["meta"]["md_sha256"] = d2["meta"]["md_sha256"] = ""
         self.assertEqual(json.dumps(d2, sort_keys=True), json.dumps(data, sort_keys=True))
+
+
+class MardiEtProchainsTest(unittest.TestCase):
+    def donnees(self, **par_section):
+        secs = []
+        for cle in ("priorite_absolue", "carte_blanche", "geopolitique", "actualite_francaise", "economie",
+                    "sciences", "culture", "sport"):
+            entrees = [{"type": "sujet", "id": f"{cle}-{i}", "titre": f"{cle} {i}", "statut": "a_traiter",
+                        "validation": "valide", "note": n} for i, n in enumerate(par_section.get(cle, []))]
+            secs.append({"cle": cle, "titre": cle, "entrees": entrees})
+        return {"sections": secs}
+
+    def test_mardi_prend_d_abord_la_suggestion_d_un_lecteur(self):
+        d = self.donnees(carte_blanche=[None], economie=[None])
+        self.assertEqual(sj.sujet_du_jour(d, jour=date(2026, 12, 1))[1]["id"], "carte_blanche-0")
+
+    def test_mardi_sans_lecteur_prend_une_section_d_actualite(self):
+        d = self.donnees(economie=[None], geopolitique=[None])
+        r = sj.sujet_du_jour(d, jour=date(2026, 12, 1))
+        self.assertIn(r[0]["cle"], sj.MARDI_ROTATION)
+
+    def test_mardi_passe_a_la_section_suivante_si_vide(self):
+        d = self.donnees(sciences=[None])
+        self.assertEqual(sj.sujet_du_jour(d, jour=date(2026, 12, 1))[0]["cle"], "sciences")
+
+    def test_rotation_change_d_une_semaine_a_l_autre(self):
+        premiers = {sj.registre_du_mardi(date(2026, 12, 1) + timedelta(weeks=k))[0] for k in range(4)}
+        self.assertEqual(premiers, set(sj.MARDI_ROTATION))
+
+    def test_priorite_absolue_passe_avant_tout_le_mardi(self):
+        d = self.donnees(priorite_absolue=[None], carte_blanche=[None])
+        self.assertEqual(sj.sujet_du_jour(d, jour=date(2026, 12, 1))[1]["id"], "priorite_absolue-0")
+
+    def test_origine_flux_ou_ancien(self):
+        self.assertEqual(sj.origine_du_sujet({"note": "Origine : flux RSS du 2026-11-30 ..."}), "flux")
+        self.assertEqual(sj.origine_du_sujet({"note": "Ajouté automatiquement (recherche OpenRouter)"}), "ancien")
+        self.assertEqual(sj.origine_du_sujet({}), "ancien")
+
+    def test_prochains_montre_les_sujets_des_flux_en_tete(self):
+        d = self.donnees(geopolitique=["Origine : flux RSS du 2026-11-30", None], sport=[None])
+        p = sj.prochains(d, date(2026, 11, 30), 7)
+        self.assertEqual(p[0]["origine"], "flux")
+        self.assertEqual(p[0]["section"], "geopolitique")
+        self.assertEqual(p[6]["section"], "sport")
+        self.assertEqual(len(p), 7)
+
+    def test_prochains_ne_repete_pas_un_sujet(self):
+        d = self.donnees(economie=[None])  # un seul sujet économie : mardi (rotation) puis jeudi ne peuvent pas le reprendre deux fois
+        ids = [x["titre"] for x in sj.prochains(d, date(2026, 12, 1), 7) if x["titre"]]
+        self.assertEqual(len(ids), len(set(ids)))
 
 
 class CompletudeTest(unittest.TestCase):

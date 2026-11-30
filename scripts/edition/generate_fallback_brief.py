@@ -193,7 +193,10 @@ def _candidats_flux(date_str):
         import veille_flux as vf
         from datetime import datetime as _dt
         jour = _dt.strptime(date_str, "%Y-%m-%d").date()
-        registre = {0: vf.GEO, 1: vf.FUTUR, 2: vf.FRANCE, 3: vf.ECO, 4: vf.SCIENCES, 5: vf.CULTURE, 6: vf.SPORT}[jour.weekday()]
+        import sujets as _sj
+        cle = (_sj.registre_du_mardi(jour)[0] if jour.weekday() == 1 else _sj.REGISTRE_DU_JOUR[jour.weekday()])
+        registre = {"geopolitique": vf.GEO, "actualite_francaise": vf.FRANCE, "economie": vf.ECO, "sciences": vf.SCIENCES,
+                    "culture": vf.CULTURE, "sport": vf.SPORT}[cle]
         return vf.bloc_prompt(vf.veille(registre, jour, limite=12), limite=12) or "(aucun candidat dans les flux)"
     except Exception as e:  # noqa: BLE001
         return f"(flux indisponibles : {e})"
