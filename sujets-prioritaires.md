@@ -1096,7 +1096,9 @@ faits (jamais recopiés sans confirmation). `python scripts/edition/sujets.py pr
   <!-- mots-clés: Simon Abkarian ; Ariane Mnouchkine ; Théâtre du Soleil ; théâtre ; culture -->
   <!-- scénarios (brouillon): favorable = Abkarian modernise le Théâtre du Soleil tout en préservant son héritage, attirant un nouveau public. ; stable = Le Théâtre du Soleil maintient son prestige sous la direction d'Abkarian, sans révolution majeure. ; dégradé = Des tensions internes et des critiques mettent en péril la réputation du Théâtre du Soleil. -->
   <!-- sources: « Un homme vraiment fait pour ça » : Simon Abkarian va remplacer Ariane Mnouchkine à la tête du Théâtre du Soleil - L'Humanité <https://www.humanite.fr/culture-et-savoir/ariane-mnouchkine/un-homme-vraiment-fait-pour-ca-simon-abkarian-va-remplacer-ariane-mnouchkine-a-la-tete-du-theatre-du-soleil> -->
+  <!-- données chiffrées: [relevé du 2026-11-30] Nombre de membres dans la direction collégiale du Théâtre du Soleil (unité : personnes). Direction collégiale = 6 (2027) ; Référentes VHSS = 8 (2025) ; Salariés = 200 (2025). Sources : https://sceneweb.fr/simon-abkarian-a-la-direction-du-theatre-du-soleil-a-lautomne-2027/ ; https://www.franceinfo.fr/culture/l-acteur-simon-abkarian-va-remplacer-ariane-mnouchkine-a-la-tete-du-theatre-du-soleil-a-l-automne-prochain_8300238.html -->
   <!-- origine: veille -->
+  <!-- enrichi: 2026-11-30 -->
   <!-- note: Ajouté automatiquement le 2026-11-29 (recherche OpenRouter, voir scripts/edition/generate_hot_topics.py) — à valider avant de passer en priorité. Solidité : 85/100. Validé d'office : score suffisant, aucun recyclage de sujet publié. -->
 - [x] The Weeknd bat le record de recettes pour une tournée masculine : le live peut-il surpasser le streaming ? [musique & économie]
   <!-- id: culture-the-weeknd-bat-le-record-de-recettes-pour-une -->
