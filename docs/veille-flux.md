@@ -95,7 +95,7 @@ Pour chacun des sept registres : lecture des flux du registre, classement (score
 ### Retrouver d'où vient un sujet
 
 - **Dans la file** : le champ « note » du sujet commence par « Origine : flux RSS du… » et donne les médias, les pays, le score, le titre d'origine et les adresses des articles de départ. Les `sources` du sujet sont ces mêmes articles.
-- **Pour chaque décision** : `data/veille-origine.json` liste, à chaque passage, tous les candidats examinés avec leur décision (ajouté ou écarté) et le motif de la porte qui les a arrêtés.
+- **Pour chaque décision** : `data/veille-candidats.json` liste, à chaque passage, tous les candidats examinés avec leur décision (ajouté ou écarté) et le motif de la porte qui les a arrêtés.
 
 ### Ce qui n'est plus utilisé pour trouver un sujet
 

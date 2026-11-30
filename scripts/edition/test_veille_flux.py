@@ -116,6 +116,59 @@ class RegroupementTest(unittest.TestCase):
         self.assertEqual(len(vf.fusionner_par_entites(gs)), 6)
 
 
+class AffectationTest(unittest.TestCase):
+    def groupe(self, titre, medias):
+        arts = [art(titre, m, regs=r, jours=0) for m, r in medias]
+        return {"titre": titre, "articles": arts, "_racines": set()}
+
+    def test_un_sujet_va_dans_un_seul_registre(self):
+        g = self.groupe("Election Espagne", [("Le Monde", ("geopolitique", "france")), ("BBC", ("geopolitique",)),
+                                              ("Challenges", ("economie",)), ("RFI", ("geopolitique",))])
+        res = vf.affecter_registres([g])
+        self.assertEqual(g["registre_affecte"], vf.GEO)
+        self.assertEqual([len(res[r]) for r in (vf.GEO, vf.ECO, vf.FRANCE)], [1, 0, 0])
+
+    def test_generaliste_seul_sans_rubrique_non_affecte(self):
+        g = self.groupe("Grand titre", [("France Info", ("tous",)), ("20 Minutes", ("tous",)), ("BFM TV", ("tous",))])
+        res = vf.affecter_registres([g])
+        self.assertIsNone(g["registre_affecte"])
+        self.assertTrue(all(not v for v in res.values()))
+
+    def test_une_seule_rubrique_ne_suffit_pas(self):
+        g = self.groupe("Sujet", [("Le Monde", ("sport",)), ("France Info", ("tous",))])
+        vf.affecter_registres([g])
+        self.assertIsNone(g["registre_affecte"])
+
+    def test_egalite_prefere_l_ordre_des_registres(self):
+        g = self.groupe("Sujet", [("A", ("economie", "geopolitique")), ("B", ("economie", "geopolitique"))])
+        vf.affecter_registres([g])
+        self.assertEqual(g["registre_affecte"], vf.GEO)
+
+    def test_grand_futur_prend_les_sujets_de_fond(self):
+        arts = [art("Demographie 2050 vieillissement", "The Conversation", "fond", regs=("grand-futur", "economie")),
+                art("Demographie 2050 vieillissement", "Le Monde", "fond", regs=("grand-futur", "economie"))]
+        res = vf.affecter_registres([{"titre": "x", "articles": arts, "_racines": set()}])
+        self.assertEqual(len(res[vf.FUTUR]), 1)
+        self.assertEqual(len(res[vf.ECO]), 1)
+
+    def test_grand_futur_exclut_la_nouvelle_du_jour(self):
+        meds = [("The Conversation", "fond")] + [(m, "actu") for m in ("A", "B", "C", "D")]
+        arts = [art("Election Espagne droite", m, f, regs=("grand-futur", "geopolitique")) for m, f in meds]
+        res = vf.affecter_registres([{"titre": "x", "articles": arts, "_racines": set()}])
+        self.assertEqual(len(res[vf.FUTUR]), 0)
+
+    def test_veille_jour_un_document_par_registre(self):
+        def lecteur(src):
+            if src["nom"] in ("Le Monde — international", "BBC World"):
+                return [art("Election Espagne droite victoire Vox", src["media"], regs=tuple(src["registres"]))]
+            return []
+        docs = vf.veille_jour(date(2026, 11, 30), lecteur=lecteur, editions=[])
+        self.assertEqual(set(docs), set(vf.REGISTRES))
+        self.assertEqual(len(docs[vf.GEO]["candidats"]), 1)
+        self.assertEqual(sum(len(d["candidats"]) for r, d in docs.items() if r != vf.GEO), 0)
+        self.assertEqual(vf.valider_candidats(docs[vf.GEO]), [])
+
+
 class PrioritesTest(unittest.TestCase):
     def test_plus_de_medias_et_de_pays_plus_de_score(self):
         gros = groupes([art("Duterte proces CPI ouverture", m, langue="en", pays=p, regs=("geopolitique",))

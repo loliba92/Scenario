@@ -5,7 +5,7 @@ name: Alimenter la file de sujets (flux RSS uniquement)
 # generate_hot_topics.py (recherche web + tendances Google) mais
 # scripts/edition/alimenter_depuis_flux.py : les sujets viennent UNIQUEMENT des flux RSS
 # de scripts/edition/veille_sources.py, passent six portes en code, et gardent leur
-# provenance (champ « note » + data/veille-origine.json). Voir docs/veille-flux.md.
+# provenance (champ « note » + data/veille-candidats.json). Voir docs/veille-flux.md.
 #
 # Ancienne description :
 # Ajoute des sujets "chauds" dans les sections par registre de
@@ -90,7 +90,7 @@ jobs:
             git fetch origin main
             git reset --hard origin/main
             python3 scripts/edition/alimenter_depuis_flux.py
-            git add sujets-prioritaires.md data/sujets.json data/echeances-fermes.json data/veille-origine.json dashboard.html assets/data/hot-topics-history.json
+            git add sujets-prioritaires.md data/sujets.json data/echeances-fermes.json data/veille-candidats.json dashboard.html assets/data/hot-topics-history.json
             if git diff --cached --quiet; then
               echo "Aucun changement — rien à committer."
               exit 0
