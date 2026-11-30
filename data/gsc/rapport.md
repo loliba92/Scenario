@@ -1,19 +1,19 @@
 # Rapport Search Console
 
-Site `sc-domain:lesscenarios.fr` · données Google du 2026-10-30 au 2026-11-26 · synchronisé le 2026-11-29 (les chiffres de Google ont ~3 jours de retard).
+Site `sc-domain:lesscenarios.fr` · données Google du 2026-10-31 au 2026-11-27 · synchronisé le 2026-11-30 (les chiffres de Google ont ~3 jours de retard).
 
-**Verdict : BON** — Rien d'anormal : poursuivre la surveillance quotidienne.
+**Verdict : CRITIQUE** — 1 édition de plus de 7 jours est inconnue de Google (sur 33 pages inspectées). Demander l'indexation dans Search Console, vérifier un lien interne depuis une page déjà indexée, patienter si la page a moins de 7 jours.
 
 ## Chiffres (28 jours)
 
-- 8 clics, 354 impressions, taux de clic 2,3 %, position moyenne 12,0.
-- Pages indexées : 29 sur 33 inspectées ; éditions inconnues de Google : 4 (dont 0 de plus de 7 jours).
-- Requêtes : 23 (dont 7 avec le nom du site).
-- Tendance (14 jours, jusqu'au 2026-11-26) : impressions 166 contre 188, clics 6 contre 2.
+- 8 clics, 351 impressions, taux de clic 2,3 %, position moyenne 12,2.
+- Pages indexées : 31 sur 33 inspectées ; éditions inconnues de Google : 2 (dont 1 de plus de 7 jours).
+- Requêtes : 22 (dont 7 avec le nom du site).
+- Tendance (14 jours, jusqu'au 2026-11-27) : impressions 171 contre 180, clics 6 contre 2.
 
 ## À résoudre — critique
 
-- Rien.
+- 1 édition de plus de 7 jours est inconnue de Google (sur 33 pages inspectées). **Action** : Demander l'indexation dans Search Console, vérifier un lien interne depuis une page déjà indexée, patienter si la page a moins de 7 jours. **Agent à envoyer** : seo-technical + seo-sitemap. **Mission** : Diagnostiquer pourquoi ces éditions restent inconnues de Google : profondeur de clics depuis l'accueil, liens internes vers les éditions récentes, structure et dates du plan du site, robots.txt, vitesse. Rendre un plan correctif chiffré, classé par impact.
 
 ## À résoudre — important
 
@@ -27,8 +27,8 @@ Site `sc-domain:lesscenarios.fr` · données Google du 2026-10-30 au 2026-11-26 
 ## Ce qui fonctionne
 
 - 7 pages principales indexées : `/`, `/archives.html`, `/guide-pedagogique.html`, `/le-projet.html`, `/sources.html`, `/glossaire.html`.
-- 22 éditions indexées par Google.
-- Plan du site `/sitemap.xml` lu par Google sans erreur (263 adresses envoyées).
+- 24 éditions indexées par Google.
+- Plan du site `/sitemap.xml` lu par Google sans erreur (265 adresses envoyées).
 - Plan du site `/sitemap-news.xml` lu par Google sans erreur (4 adresses envoyées).
 - Balises des 129 éditions en français conformes : titres sans coupure, descriptions de 100 à 160 caractères, un seul titre principal, canonique présente, toutes dans le plan du site.
 - Balises des 91 éditions en anglais conformes : titres sans coupure, descriptions de 100 à 160 caractères, un seul titre principal, canonique présente, toutes dans le plan du site.
@@ -36,10 +36,12 @@ Site `sc-domain:lesscenarios.fr` · données Google du 2026-10-30 au 2026-11-26 
 ## Ce qui ne fonctionne pas
 
 - Presque aucune visite venue de Google : 8 clics en 28 jours.
+- Découverte trop lente : 1 édition publiée depuis plus d’une semaine n’est pas connue de Google.
 
 ## Ce que seul le propriétaire peut faire
 
 - Dans Search Console, collez l'adresse de l'édition du jour dans la barre du haut, puis « Demander une indexation » (quota limité par jour) ; répétez pour les éditions inconnues les plus récentes.
+- Relisez les recommandations des agents avant de valider tout changement de titres ou de contenu.
 
 ## Conclusions des agents — 23 novembre 2026 : éditions françaises enfin explorées ; baisse des impressions due à la panne de traduction
 
@@ -117,24 +119,24 @@ Prochain contrôle : 2026-10-25.
 ## Requêtes principales
 
 - « lilia hassaine ia » : 2 clic(s), 4 impression(s), position 14,2
-- « viralité organique dirigée » : 0 clic(s), 12 impression(s), position 10,2
 - « les scénarios » : 0 clic(s), 11 impression(s), position 20,7
+- « viralité organique dirigée » : 0 clic(s), 9 impression(s), position 9,8
 - « scénarios email » : 0 clic(s), 8 impression(s), position 77,2
-- « eu new solvency requirements 2025 » : 0 clic(s), 6 impression(s), position 79
+- « eu new solvency requirements 2025 » : 0 clic(s), 7 impression(s), position 79,3
+- « lilia hassaine pangram » : 0 clic(s), 4 impression(s), position 8,5
 - « fair sports » : 0 clic(s), 3 impression(s), position 35,3
-- « lilia hassaine pangram » : 0 clic(s), 3 impression(s), position 10,3
 - « how do healthcare deserts affect access to medical care? in 2026 » : 0 clic(s), 2 impression(s), position 6
 
 ## Pages les plus vues
 
-- `/le-projet.html` : 37 impressions, 0 clic(s), position 11,7
-- `/en/archives/2026-10-07.html` : 29 impressions, 1 clic(s), position 4,0
-- `/en/archives/2026-10-17.html` : 25 impressions, 0 clic(s), position 6,2
-- `/` : 21 impressions, 0 clic(s), position 3,9
-- `/archives/2026-10-03.html` : 14 impressions, 0 clic(s), position 9,6
-- `/archives/2026-11-14.html` : 13 impressions, 1 clic(s), position 6,6
+- `/le-projet.html` : 39 impressions, 0 clic(s), position 11,2
+- `/en/archives/2026-10-07.html` : 27 impressions, 1 clic(s), position 4,1
+- `/en/archives/2026-10-17.html` : 24 impressions, 0 clic(s), position 6,4
+- `/` : 21 impressions, 0 clic(s), position 3,8
+- `/en/archives/2026-11-21.html` : 15 impressions, 2 clic(s), position 5,9
+- `/archives/2026-11-14.html` : 14 impressions, 1 clic(s), position 6,6
 - `/en/archives/2026-09-26.html` : 13 impressions, 0 clic(s), position 6,7
-- `/en/archives/2026-11-21.html` : 11 impressions, 2 clic(s), position 7,4
+- `/archives/2026-10-03.html` : 11 impressions, 0 clic(s), position 9,1
 
 ## Indexation page par page
 
@@ -145,31 +147,31 @@ Prochain contrôle : 2026-10-25.
 - `/sources.html` : ok
 - `/glossaire.html` : ok
 - `/en/` : ok
-- `/archives/2026-11-29.html` : inconnue (Google ne reconnaît pas cette URL), publiée il y a 0 j
-- `/archives/2026-11-28.html` : ok, publiée il y a 1 j
-- `/archives/2026-11-27.html` : ok, publiée il y a 2 j
-- `/archives/2026-11-26.html` : ok, publiée il y a 3 j
-- `/archives/2026-11-25.html` : inconnue (Google ne reconnaît pas cette URL), publiée il y a 4 j
-- `/archives/2026-11-24.html` : ok, publiée il y a 5 j
-- `/archives/2026-11-23.html` : ok, publiée il y a 6 j
-- `/archives/2026-11-22.html` : inconnue (Google ne reconnaît pas cette URL), publiée il y a 7 j
-- `/archives/2026-11-21.html` : ok, publiée il y a 8 j
-- `/archives/2026-11-20.html` : ok, publiée il y a 9 j
-- `/archives/2026-11-19.html` : ok, publiée il y a 10 j
-- `/archives/2026-11-18.html` : ok, publiée il y a 11 j
-- `/archives/2026-11-17.html` : ok, publiée il y a 12 j
-- `/archives/2026-11-16.html` : ok, publiée il y a 13 j
-- `/archives/2026-11-15.html` : ok, publiée il y a 14 j
-- `/archives/2026-11-14.html` : ok, publiée il y a 15 j
-- `/archives/2026-11-13.html` : ok, publiée il y a 16 j
-- `/archives/2026-11-12.html` : ok, publiée il y a 17 j
-- `/archives/2026-11-11.html` : ok, publiée il y a 18 j
-- `/archives/2026-11-10.html` : ok, publiée il y a 19 j
-- `/en/archives/2026-11-29.html` : inconnue (Google ne reconnaît pas cette URL), publiée il y a 0 j
-- `/en/archives/2026-11-28.html` : ok, publiée il y a 1 j
-- `/en/archives/2026-11-27.html` : ok, publiée il y a 2 j
-- `/en/archives/2026-11-26.html` : ok, publiée il y a 3 j
-- `/en/archives/2026-11-25.html` : ok, publiée il y a 4 j
-- `/en/archives/2026-11-24.html` : ok, publiée il y a 5 j
+- `/archives/2026-11-29.html` : ok, publiée il y a 1 j
+- `/archives/2026-11-28.html` : ok, publiée il y a 2 j
+- `/archives/2026-11-27.html` : ok, publiée il y a 3 j
+- `/archives/2026-11-26.html` : ok, publiée il y a 4 j
+- `/archives/2026-11-25.html` : inconnue (Google ne reconnaît pas cette URL), publiée il y a 5 j
+- `/archives/2026-11-24.html` : ok, publiée il y a 6 j
+- `/archives/2026-11-23.html` : ok, publiée il y a 7 j
+- `/archives/2026-11-22.html` : inconnue (Google ne reconnaît pas cette URL), publiée il y a 8 j
+- `/archives/2026-11-21.html` : ok, publiée il y a 9 j
+- `/archives/2026-11-20.html` : ok, publiée il y a 10 j
+- `/archives/2026-11-19.html` : ok, publiée il y a 11 j
+- `/archives/2026-11-18.html` : ok, publiée il y a 12 j
+- `/archives/2026-11-17.html` : ok, publiée il y a 13 j
+- `/archives/2026-11-16.html` : ok, publiée il y a 14 j
+- `/archives/2026-11-15.html` : ok, publiée il y a 15 j
+- `/archives/2026-11-14.html` : ok, publiée il y a 16 j
+- `/archives/2026-11-13.html` : ok, publiée il y a 17 j
+- `/archives/2026-11-12.html` : ok, publiée il y a 18 j
+- `/archives/2026-11-11.html` : ok, publiée il y a 19 j
+- `/archives/2026-11-10.html` : ok, publiée il y a 20 j
+- `/en/archives/2026-11-29.html` : ok, publiée il y a 1 j
+- `/en/archives/2026-11-28.html` : ok, publiée il y a 2 j
+- `/en/archives/2026-11-27.html` : ok, publiée il y a 3 j
+- `/en/archives/2026-11-26.html` : ok, publiée il y a 4 j
+- `/en/archives/2026-11-25.html` : ok, publiée il y a 5 j
+- `/en/archives/2026-11-24.html` : ok, publiée il y a 6 j
 
 Le compteur « indexées » des plans du site n'est pas fiable : l'inspection page par page fait foi.
