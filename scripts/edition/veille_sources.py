@@ -1,0 +1,166 @@
+"""Sources de la veille par flux : un flux par ligne, avec sa famille, ses registres, sa langue et son pays.
+
+Fichier de données (généré à partir de tests réels le 30 novembre 2026) : ajouter ou retirer une
+ligne suffit. Écartés après essai : Les Échos, TechCrunch, Reuters, Reddit, La Croix, L'Équipe,
+Eurostat/INSEE/AIE/FMI/OCDE (blocage ou erreur), Bruegel (flux figé depuis 100 jours).
+"""
+
+SOURCES_TEXTE = r'''
+# nom | url | famille | registres | langue | pays
+# familles : actu (titres du jour), fond (analyses, idées, think tanks), recherche (science, institutions)
+# registres : T=tous (généraliste) G=géopolitique F=france E=économie S=sciences C=culture P=sport U=grand futur
+Le Monde — une|https://www.lemonde.fr/rss/une.xml|actu|T|fr|FR
+Le Monde — politique|https://www.lemonde.fr/politique/rss_full.xml|actu|F|fr|FR
+Le Monde — société|https://www.lemonde.fr/societe/rss_full.xml|actu|F|fr|FR
+Le Monde — éducation|https://www.lemonde.fr/education/rss_full.xml|actu|F|fr|FR
+Le Monde — économie française|https://www.lemonde.fr/economie-francaise/rss_full.xml|actu|FE|fr|FR
+Le Monde — économie|https://www.lemonde.fr/economie/rss_full.xml|actu|E|fr|FR
+Le Monde — entreprises|https://www.lemonde.fr/entreprises/rss_full.xml|actu|E|fr|FR
+Le Monde — international|https://www.lemonde.fr/international/rss_full.xml|actu|G|fr|FR
+Le Monde — Europe|https://www.lemonde.fr/europe/rss_full.xml|actu|GE|fr|FR
+Le Monde — Proche-Orient|https://www.lemonde.fr/proche-orient/rss_full.xml|actu|G|fr|FR
+Le Monde — Afrique|https://www.lemonde.fr/afrique/rss_full.xml|actu|G|fr|FR
+Le Monde — Amériques|https://www.lemonde.fr/ameriques/rss_full.xml|actu|G|fr|FR
+Le Monde — Asie-Pacifique|https://www.lemonde.fr/asie-pacifique/rss_full.xml|actu|G|fr|FR
+Le Monde — planète|https://www.lemonde.fr/planete/rss_full.xml|actu|SU|fr|FR
+Le Monde — énergies|https://www.lemonde.fr/energies/rss_full.xml|actu|SUE|fr|FR
+Le Monde — santé|https://www.lemonde.fr/sante/rss_full.xml|actu|S|fr|FR
+Le Monde — culture|https://www.lemonde.fr/culture/rss_full.xml|actu|C|fr|FR
+Le Monde — cinéma|https://www.lemonde.fr/cinema/rss_full.xml|actu|C|fr|FR
+Le Monde — musiques|https://www.lemonde.fr/musiques/rss_full.xml|actu|C|fr|FR
+Le Monde — livres|https://www.lemonde.fr/livres/rss_full.xml|actu|C|fr|FR
+Le Monde — sport|https://www.lemonde.fr/sport/rss_full.xml|actu|P|fr|FR
+Le Monde — football|https://www.lemonde.fr/football/rss_full.xml|actu|P|fr|FR
+Le Monde — rugby|https://www.lemonde.fr/rugby/rss_full.xml|actu|P|fr|FR
+Le Monde — pixels|https://www.lemonde.fr/pixels/rss_full.xml|actu|SU|fr|FR
+Le Monde — sciences|https://www.lemonde.fr/sciences/rss_full.xml|fond|SU|fr|FR
+Le Monde — idées|https://www.lemonde.fr/idees/rss_full.xml|fond|UFE|fr|FR
+Le Monde — Décodeurs|https://www.lemonde.fr/les-decodeurs/rss_full.xml|fond|F|fr|FR
+Le Figaro — à la une|https://www.lefigaro.fr/rss/figaro_actualites-a-la-une.xml|actu|T|fr|FR
+Le Figaro — international|https://www.lefigaro.fr/rss/figaro_international.xml|actu|G|fr|FR
+Le Figaro — économie|https://www.lefigaro.fr/rss/figaro_economie.xml|actu|E|fr|FR
+Le Figaro — sciences|https://www.lefigaro.fr/rss/figaro_sciences.xml|actu|S|fr|FR
+Libération|https://www.liberation.fr/arc/outboundfeeds/rss-all/|actu|T|fr|FR
+Libération — économie|https://www.liberation.fr/arc/outboundfeeds/rss/category/economie/|actu|E|fr|FR
+Libération — international|https://www.liberation.fr/arc/outboundfeeds/rss/category/international/|actu|G|fr|FR
+Libération — politique|https://www.liberation.fr/arc/outboundfeeds/rss/category/politique/|actu|F|fr|FR
+Libération — sciences|https://www.liberation.fr/arc/outboundfeeds/rss/category/sciences/|actu|S|fr|FR
+France Info|https://www.francetvinfo.fr/titres.rss|actu|T|fr|FR
+France Info — monde|https://www.francetvinfo.fr/monde.rss|actu|G|fr|FR
+France Info — économie|https://www.francetvinfo.fr/economie.rss|actu|E|fr|FR
+France Info — politique|https://www.francetvinfo.fr/politique.rss|actu|F|fr|FR
+France Info — sciences|https://www.francetvinfo.fr/sciences.rss|actu|S|fr|FR
+France Info — culture|https://www.francetvinfo.fr/culture.rss|actu|C|fr|FR
+France Info — sports|https://www.francetvinfo.fr/sports.rss|actu|P|fr|FR
+France 24|https://www.france24.com/fr/rss|actu|T|fr|FR
+France 24 — économie|https://www.france24.com/fr/economie/rss|actu|E|fr|FR
+France 24 — Europe|https://www.france24.com/fr/europe/rss|actu|G|fr|FR
+France 24 — Moyen-Orient|https://www.france24.com/fr/moyen-orient/rss|actu|G|fr|FR
+France 24 — Asie-Pacifique|https://www.france24.com/fr/asie-pacifique/rss|actu|G|fr|FR
+France 24 — Afrique|https://www.france24.com/fr/afrique/rss|actu|G|fr|FR
+RFI|https://www.rfi.fr/fr/rss|actu|T|fr|FR
+RFI — économie|https://www.rfi.fr/fr/economie/rss|actu|E|fr|FR
+RFI — Afrique|https://www.rfi.fr/fr/afrique/rss|actu|G|fr|FR
+RFI — Moyen-Orient|https://www.rfi.fr/fr/moyen-orient/rss|actu|G|fr|FR
+20 Minutes|https://www.20minutes.fr/feeds/rss-une.xml|actu|T|fr|FR
+Ouest-France|https://www.ouest-france.fr/rss/une|actu|TF|fr|FR
+L'Express|https://www.lexpress.fr/rss/alaune.xml|actu|TF|fr|FR
+Le Nouvel Obs|https://www.nouvelobs.com/a-la-une/rss.xml|actu|TF|fr|FR
+BFM TV|https://www.bfmtv.com/rss/news-24-7/|actu|T|fr|FR
+BFM — économie|https://www.bfmtv.com/rss/economie/|actu|E|fr|FR
+RMC Sport|https://rmcsport.bfmtv.com/rss/fil-sport/|actu|P|fr|FR
+Rugbyrama|https://www.rugbyrama.fr/rss.xml|actu|P|fr|FR
+La Tribune|https://www.latribune.fr/rss/rubriques/actualite.html|actu|E|fr|FR
+Challenges|https://www.challenges.fr/rss.xml|actu|E|fr|FR
+Mediapart|https://www.mediapart.fr/articles/feed|actu|F|fr|FR
+Courrier international|https://www.courrierinternational.com/feed/all/rss.xml|actu|GC|fr|FR
+Euractiv France|https://www.euractiv.fr/feed/|actu|GE|fr|EU
+Toute l'Europe|https://www.touteleurope.eu/feed/|fond|GE|fr|EU
+Euronews|https://www.euronews.com/rss?level=theme&name=news|actu|TG|en|EU
+Télérama|https://www.telerama.fr/rss/une.xml|actu|C|fr|FR
+Allociné|https://www.allocine.fr/rss/news.xml|actu|C|fr|FR
+France Culture|https://www.radiofrance.fr/franceculture/rss|fond|CU|fr|FR
+Connaissance des arts|https://www.connaissancedesarts.com/feed/|actu|C|fr|FR
+Numerama|https://www.numerama.com/feed/|actu|SU|fr|FR
+Clubic|https://www.clubic.com/feed/news.rss|actu|SU|fr|FR
+ZDNet France|https://www.zdnet.fr/feeds/rss/actualites/|actu|SU|fr|FR
+Le Monde Informatique|https://www.lemondeinformatique.fr/rss/|actu|SU|fr|FR
+Futura Sciences|https://www.futura-sciences.com/rss/actualites.xml|actu|SU|fr|FR
+Sciences et Avenir|https://www.sciencesetavenir.fr/rss.xml|actu|SU|fr|FR
+Reporterre|https://reporterre.net/spip.php?page=backend|actu|SU|fr|FR
+Inserm|https://www.inserm.fr/feed/|recherche|S|fr|FR
+The Conversation France|https://theconversation.com/fr/articles.atom|fond|UFSEG|fr|FR
+The Conversation — économie|https://theconversation.com/fr/economie.atom|fond|UE|fr|FR
+The Conversation Europe|https://theconversation.com/europe/articles.atom|fond|UGE|en|EU
+IRIS|https://www.iris-france.org/feed/|fond|G|fr|FR
+Nations unies (fr)|https://news.un.org/feed/subscribe/fr/news/all/rss.xml|recherche|GU|fr|INT
+BBC News|https://feeds.bbci.co.uk/news/rss.xml|actu|T|en|GB
+BBC World|https://feeds.bbci.co.uk/news/world/rss.xml|actu|G|en|GB
+BBC — Moyen-Orient|https://feeds.bbci.co.uk/news/world/middle_east/rss.xml|actu|G|en|GB
+BBC — Asie|https://feeds.bbci.co.uk/news/world/asia/rss.xml|actu|G|en|GB
+BBC — Afrique|https://feeds.bbci.co.uk/news/world/africa/rss.xml|actu|G|en|GB
+BBC — économie|https://feeds.bbci.co.uk/news/business/rss.xml|actu|E|en|GB
+BBC — science|https://feeds.bbci.co.uk/news/science_and_environment/rss.xml|actu|SU|en|GB
+BBC — technologie|https://feeds.bbci.co.uk/news/technology/rss.xml|actu|SU|en|GB
+The Guardian — monde|https://www.theguardian.com/world/rss|actu|G|en|GB
+The Guardian — économie|https://www.theguardian.com/business/rss|actu|E|en|GB
+The Guardian — science|https://www.theguardian.com/science/rss|actu|SU|en|GB
+The Guardian — environnement|https://www.theguardian.com/environment/rss|actu|SU|en|GB
+The Guardian — technologie|https://www.theguardian.com/technology/rss|actu|SU|en|GB
+New York Times — monde|https://rss.nytimes.com/services/xml/rss/nyt/World.xml|actu|G|en|US
+New York Times — économie|https://rss.nytimes.com/services/xml/rss/nyt/Business.xml|actu|E|en|US
+New York Times — science|https://rss.nytimes.com/services/xml/rss/nyt/Science.xml|actu|SU|en|US
+New York Times — technologie|https://rss.nytimes.com/services/xml/rss/nyt/Technology.xml|actu|SU|en|US
+Washington Post — monde|https://feeds.washingtonpost.com/rss/world|actu|G|en|US
+NPR|https://feeds.npr.org/1004/rss.xml|actu|G|en|US
+Al Jazeera|https://www.aljazeera.com/xml/rss/all.xml|actu|G|en|QA
+Deutsche Welle|https://rss.dw.com/rdf/rss-en-all|actu|GE|en|DE
+South China Morning Post|https://www.scmp.com/rss/91/feed|actu|G|en|HK
+Japan Times|https://www.japantimes.co.jp/feed/|actu|G|en|JP
+Straits Times|https://www.straitstimes.com/news/world/rss.xml|actu|G|en|SG
+The Hindu — international|https://www.thehindu.com/news/international/feeder/default.rss|actu|G|en|IN
+Financial Times|https://www.ft.com/rss/home/international|actu|EG|en|GB
+The Economist — international|https://www.economist.com/international/rss.xml|fond|GU|en|GB
+The Economist — économie|https://www.economist.com/finance-and-economics/rss.xml|fond|E|en|GB
+The Economist — science|https://www.economist.com/science-and-technology/rss.xml|fond|SU|en|GB
+MarketWatch|https://feeds.marketwatch.com/marketwatch/topstories/|actu|E|en|US
+Investing.com|https://www.investing.com/rss/news.rss|actu|E|en|US
+Banque centrale européenne|https://www.ecb.europa.eu/rss/press.html|recherche|E|en|EU
+Réserve fédérale|https://www.federalreserve.gov/feeds/press_all.xml|recherche|E|en|US
+Banque des règlements internationaux|https://www.bis.org/doclist/bis_fsi_publs.rss|recherche|E|en|INT
+Project Syndicate|https://www.project-syndicate.org/rss|fond|UEG|en|INT
+Foreign Affairs|https://www.foreignaffairs.com/rss.xml|fond|G|en|US
+Foreign Policy|https://foreignpolicy.com/feed/|fond|G|en|US
+War on the Rocks|https://warontherocks.com/feed/|fond|G|en|US
+The Interpreter (Lowy)|https://www.lowyinstitute.org/the-interpreter/rss.xml|fond|G|en|AU
+Nations unies (en)|https://news.un.org/feed/subscribe/en/news/all/rss.xml|recherche|GU|en|INT
+Organisation mondiale de la santé|https://www.who.int/rss-feeds/news-english.xml|recherche|S|en|INT
+GIEC|https://www.ipcc.ch/feed/|recherche|SU|en|INT
+Our World in Data|https://ourworldindata.org/atom.xml|recherche|UES|en|INT
+Nature|https://www.nature.com/nature.rss|recherche|SU|en|GB
+Science|https://www.science.org/rss/news_current.xml|recherche|SU|en|US
+Phys.org|https://phys.org/rss-feed/|recherche|SU|en|US
+ScienceDaily|https://www.sciencedaily.com/rss/all.xml|recherche|SU|en|US
+New Scientist|https://www.newscientist.com/feed/home/|recherche|SU|en|GB
+Quanta Magazine|https://www.quantamagazine.org/feed/|recherche|SU|en|US
+Scientific American|https://www.scientificamerican.com/platform/syndication/rss/|recherche|SU|en|US
+MIT Technology Review|https://www.technologyreview.com/feed/|fond|SU|en|US
+NASA|https://www.nasa.gov/feed/|recherche|SU|en|US
+Carbon Brief|https://www.carbonbrief.org/feed/|fond|SU|en|GB
+Ars Technica|https://arstechnica.com/feed/|actu|SU|en|US
+Wired|https://www.wired.com/feed/rss|actu|SU|en|US
+The Verge|https://www.theverge.com/rss/index.xml|actu|SU|en|US
+Hacker News|https://hnrss.org/frontpage|actu|U|en|US
+Noema|https://www.noemamag.com/feed/|fond|U|en|US
+Aeon|https://aeon.co/feed.rss|fond|UC|en|GB
+ESPN|https://www.espn.com/espn/rss/news|actu|P|en|US
+Variety|https://variety.com/feed/|actu|C|en|US
+The Hollywood Reporter|https://www.hollywoodreporter.com/feed/|actu|C|en|US
+Rolling Stone|https://www.rollingstone.com/feed/|actu|C|en|US
+Pitchfork|https://pitchfork.com/feed/feed-news/rss|actu|C|en|US
+Google News — à la une|https://news.google.com/rss?hl=fr&gl=FR&ceid=FR:fr|actu|T|fr|FR
+Google News — sport|https://news.google.com/rss/search?q=sport&hl=fr&gl=FR&ceid=FR:fr|actu|P|fr|FR
+Google News — culture|https://news.google.com/rss/search?q=culture+cin%C3%A9ma+musique&hl=fr&gl=FR&ceid=FR:fr|actu|C|fr|FR
+Google News — économie|https://news.google.com/rss/search?q=%C3%A9conomie+finance+march%C3%A9s&hl=fr&gl=FR&ceid=FR:fr|actu|E|fr|FR
+Google News — sciences|https://news.google.com/rss/search?q=sciences+recherche+d%C3%A9couverte&hl=fr&gl=FR&ceid=FR:fr|actu|SU|fr|FR
+'''

@@ -37,6 +37,7 @@ Les modèles sont des constantes en tête de chaque script ; l'historique des d�
 | `detection.yml` | lun/jeu/ven/sam, 1h UTC | `generate_suivi_update.py` | `openai/gpt-5.6-terra` (choix du propriétaire, 21 septembre 2026) | Non |
 | `signaux.yml` | quotidien (cron-job.org) | `scripts/a_venir/verifier_resultats.py` | recherche : `deepseek/deepseek-v4-flash` ; confirmation indépendante : `google/gemini-3.7-flash` | Non — constantes `MODELE` et `MODELE_CONFIRMATION` |
 | `hot-topics.yml` | mar/ven, 19h UTC | `generate_hot_topics.py` | DeepSeek et Gemini (constante `HOT_TOPICS_MODEL`) | Non — `--model` en local |
+| veille par flux — problématique (`--dossiers`) | manuel pour l'instant (`veille_flux.py`) | `veille_flux.py` | `deepseek/deepseek-v4-flash` | Oui — `--model` |
 | `hebdo.yml` | dimanche, 12h UTC | `generate_weekly_recap.py` | `google/gemini-3.7-flash` | Oui — input `model` |
 | `daily-preview.yml` — critique | quotidien, après le preview | `critique_preview.py` | `google/gemini-3.7-flash` | `--model` en local |
 | `pub.yml` | quotidien, 2h UTC | `generate_daily_pub.py` | `deepseek/deepseek-v4-flash` | Non |

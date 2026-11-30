@@ -266,7 +266,7 @@ def recent_journal_titles(today):
     return titles
 
 
-def build_prompt(existing_by_registre, priorite_absolue_titles, carte_blanche_titles, recent_titles, today, tendances=None):
+def build_prompt(existing_by_registre, priorite_absolue_titles, carte_blanche_titles, recent_titles, today, tendances=None, veille=None):
     lines = [
         "Tu alimentes le backlog de sujets du site d'actualité Scénario "
         "(lesscenarios.fr, chaque édition détaille une question à 3 issues "
@@ -332,6 +332,9 @@ def build_prompt(existing_by_registre, priorite_absolue_titles, carte_blanche_ti
     bloc = tg.bloc_prompt(tendances or [])
     if bloc:
         lines += ["", bloc]
+    # Sujets repérés par plusieurs médias (flux RSS combinés), voir veille_flux.py.
+    if veille:
+        lines += ["", veille]
     lines += [
         "",
         f"Date d'aujourd'hui : {today.isoformat()}.",
@@ -711,7 +714,16 @@ def main():
     import tendances_google as tg
     tendances = tg.lire_tendances()
     print(f"[tendances] {len(tendances)} recherche(s) en hausse en France")
-    prompt = build_prompt(existing, priorite_absolue_titles, carte_blanche_titles, recent, today, tendances)
+    import veille_flux as vf
+    try:
+        doc_veille = vf.veille(None, today)
+        veille_texte = vf.bloc_prompt(doc_veille, limite=25)
+        print(f"[veille] {doc_veille['sources']['articles_lus']} article(s) lus dans les flux, "
+              f"{len(doc_veille['candidats'])} candidat(s), {len(doc_veille['sources']['en_panne'])} source(s) en panne")
+    except Exception as e:  # la veille par flux est une aide : jamais bloquante
+        print(f"[veille] flux indisponibles, veille sans cette aide : {e}")
+        veille_texte = ""
+    prompt = build_prompt(existing, priorite_absolue_titles, carte_blanche_titles, recent, today, tendances, veille_texte)
     tools = [{"type": "openrouter:web_search", "parameters": {"engine": "auto", "max_results": 8}}]
     try:
         import enrich_sujets as en  # import tardif : enrich_sujets importe ce module
