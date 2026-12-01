@@ -280,19 +280,6 @@
       (contenu ? contenu : '<p class="vide">' + (manquant || "Non renseigné") + "</p>") + "</div>";
   }
 
-  function dossierTexte(s) {
-    var e = s.e, l = ["Identifiant : " + e.id, "Registre : " + nomSection(s.sec), "Titre : " + e.titre];
-    if (txt(e.question) && txt(e.question) !== e.titre) l.push("Question : " + e.question);
-    if (txt(e.contexte)) l.push("Contexte : " + e.contexte);
-    if (txt(e.rationnel)) l.push("Problématique : " + e.rationnel);
-    if (txt(e.angle)) l.push("Angle : " + e.angle);
-    if (txt(e.a_verifier)) l.push("À vérifier : " + e.a_verifier);
-    if ((e.mots_cles || []).length) l.push("Mots-clés : " + e.mots_cles.join(" ; "));
-    if (e.scenarios) l.push("Scénarios (brouillon) : favorable = " + e.scenarios.favorable + " ; stable = " + e.scenarios.stable + " ; dégradé = " + e.scenarios.degrade);
-    if ((e.sources || []).length) l.push("Sources : " + e.sources.map(function (x) { return x.titre + (x.url ? " <" + x.url + ">" : ""); }).join(" ; "));
-    return l.join("\n");
-  }
-
   function carte(s) {
     var e = s.e;
     var badges = '<span class="badge">' + esc(nomSection(s.sec)) + "</span>";
@@ -339,8 +326,7 @@
       (e.statut === "a_traiter" && s.sec.cle !== "priorite_absolue" && !s.prochain && cibleMonter(s) ? '<button type="button" class="btn btn-prio" data-action="monter" data-id="' + esc(e.id) + '">⬆ Passer au prochain tour · ' + esc(nomCourt(cibleMonter(s))) + " · " + esc(prochaineEdition(cibleMonter(s).cle)) + "</button>" : "") +
       (e.statut === "a_traiter" && s.sec.cle === "priorite_absolue" && sectionOrigine(e.id) ? '<button type="button" class="btn" data-action="deprioriser" data-id="' + esc(e.id) + '">Retirer de la priorité</button>' : "") +
       (e.statut === "a_traiter" ? '<button type="button" class="btn btn-retirer" data-action="retirer" data-id="' + esc(e.id) + '">✕ Retirer ce sujet</button>' : "") +
-      '<button type="button" class="btn" data-copier="' + esc(e.id) + '">Copier le dossier</button>' +
-      '<button type="button" class="btn" data-copier-id="' + esc(e.id) + '">Copier l\'identifiant</button></div></div></div></details>';
+      "</div></div></div></details>";
   }
 
   // ---- les 10 prochains (miroir de sujets.py : sujet_du_jour) ----
@@ -454,14 +440,6 @@
     var v = ev.target.closest("[data-action]");
     if (v) { agir(v.getAttribute("data-action"), v.getAttribute("data-id"), v); return; }
     if (ev.target.closest("#oublier-jeton")) { ecrire(JETON_KEY, null); majPied(); message("Jeton effacé de ce navigateur."); return; }
-    var b = ev.target.closest("[data-copier],[data-copier-id]");
-    if (!b) return;
-    var id = b.getAttribute("data-copier") || b.getAttribute("data-copier-id");
-    var s = sujets.filter(function (x) { return x.e.id === id; })[0];
-    if (!s) return;
-    var texte = b.hasAttribute("data-copier") ? dossierTexte(s) : id;
-    var fait = function () { var t = b.textContent; b.textContent = "Copié ✓"; setTimeout(function () { b.textContent = t; }, 1600); };
-    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(texte).then(fait, function () {});
   });
 
   var minuteur = null;
