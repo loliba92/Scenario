@@ -84,6 +84,10 @@ Aucune validation humaine : un sujet qui passe les portes est inséré « valid�
 
 Les champs `accroche`, `question`, `rationnel`, `contexte`, `mots_cles`, `scenarios` et `a_verifier` sont ceux d'une entrée de `data/sujets.json`. `valider_candidats()` contrôle la structure (trois scénarios, rationnel commençant par « La question », rangs croissants).
 
+## Péremption (depuis le 1er décembre 2026)
+
+Un sujet des flux validé mais **non traité depuis plus de 14 jours** repasse automatiquement « à valider » à chaque passage du workflow (`perimer()` dans `alimenter_depuis_flux.py`) : l'actualité qui l'a fait naître est probablement dépassée (cas du rugby). La routine ne le prend plus ; il reste visible sur la page de la file, où l'on peut le valider de nouveau ou le retirer. Sa note indique la date et la raison. Ne sont jamais touchés : les anciens sujets, les sujets publiés, ceux déjà « à valider ». Le délai est `PEREMPTION_JOURS`.
+
 ## Le mardi
 
 Il n'y a plus de « grand futur ». Le mardi prend d'abord une suggestion de lecteur (carte blanche), sinon un sujet d'une section d'actualité en rotation d'une semaine à l'autre (économie, France, géopolitique, sciences : `MARDI_ROTATION` dans `sujets.py`), puis la suivante si elle est vide.

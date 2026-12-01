@@ -27,7 +27,7 @@ import json
 import os
 import re
 import sys
-from datetime import date
+from datetime import date, timedelta
 from pathlib import Path
 from urllib.parse import urlparse
 
@@ -58,6 +58,7 @@ MAX_PAR_THEME = 2                # éditions des 14 jours + sujets en attente, p
 MIN_CONTEXTE, MIN_RATIONNEL, MIN_MOTS_CLES = 250, 150, 4
 NOTE_ENJEU_MIN = 4              # sur 5, donnée par le modèle avec une consigne sévère
 MIN_CHIFFRES = 2                # nombres distincts dans le contexte : sans chiffre, pas de scénario chiffrable
+PEREMPTION_JOURS = 14             # un sujet des flux non traité depuis ce délai repasse « à valider »
 MIN_MOTS_COMMUNS = 3            # mots-clés identiques avec un sujet déjà connu = même sujet
 PREFIXE_PROVENANCE = "Origine : flux RSS"
 REGISTRES_OU_LE_FOND_SUFFIT = {vf.SCIENCES}
@@ -87,6 +88,24 @@ def doublon_de_fiche(mots_cles, liens, fiches):
         if liens and liens & f["urls"]:
             return f["titre"], "même article de départ"
     return None
+
+
+def perimer(data, today, jours=PEREMPTION_JOURS):
+    """Un sujet issu des flux, validé mais non traité depuis plus de `jours` jours, repasse « à valider » : l'actualité qui
+    l'a fait naître est probablement dépassée (cas du rugby, 1er décembre 2026). La routine ne le prend plus ; il reste
+    visible sur la page de la file, où l'on peut le valider de nouveau ou le retirer. Ne touche ni aux anciens sujets,
+    ni aux sujets publiés, ni à ceux déjà « à valider ». Renvoie la liste des (identifiant, titre) périmés."""
+    limite = (today - timedelta(days=jours)).isoformat()
+    perimes = []
+    for _, e in sj.sujets(data):
+        if (e.get("statut") == "a_traiter" and e.get("validation") == "valide"
+                and str(e.get("note") or "").startswith(PREFIXE_PROVENANCE)
+                and e.get("ajoute_le") and e["ajoute_le"] < limite):
+            e["validation"] = "a_valider"
+            e["note"] = (f"{e['note']} Repassé « à valider » le {today.isoformat()} : plus de {jours} jours sans être traité, "
+                         "l'actualité d'origine est peut-être dépassée.")
+            perimes.append((e["id"], e["titre"]))
+    return perimes
 
 
 def en_attente(data, cle):
@@ -295,6 +314,9 @@ def main(argv=None):
     today = date.today()
     data, _ = sj.load_synced()
     editions = cd.editions_publiees()
+    perimes = perimer(data, today)
+    for ident, titre in perimes:
+        print(f"[péremption] repassé « à valider » (plus de {PEREMPTION_JOURS} jours) : {titre[:90]}")
     ctx = {
         "publies": [t for _, t in editions],
         "connus": [e["titre"] for _, e in sj.sujets(data)] + [t for _, t in editions] + sj.titres_retires(),
@@ -331,12 +353,16 @@ def main(argv=None):
         print(f"\n--dry-run : {len(ajoutes)} sujet(s) auraient été ajoutés.")
         return 0
     ecrire_candidats(doc, today, data)
+    if perimes and not ajoutes:
+        sj.save_both(data)
     if ajoutes:
         sj.save_both(data)
         ht.write_run_summary(ajoutes, today)
         ajouter_prochains_au_resume(data, today)
     history = ht.update_hot_topics_history(ajoutes)
     ht.update_dashboard_card(today, history, data)
+    if perimes:
+        print(f"{len(perimes)} sujet(s) repassé(s) « à valider » par péremption.")
     print(f"\n{len(ajoutes)} sujet(s) ajouté(s) depuis les flux ; décisions détaillées : data/veille-candidats.json")
     return 0
 
