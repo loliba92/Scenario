@@ -109,9 +109,15 @@
     valider: { envoi: "Envoi de la validation…", ok: "Sujet validé." },
     prioriser: { envoi: "Envoi : passage en priorité absolue…", ok: "Sujet passé en priorité absolue : il sera traité avant tout le reste." },
     deprioriser: { envoi: "Envoi : retrait de la priorité…", ok: "Sujet retiré de la priorité : il retrouve la tête de son registre." },
+    retirer: { envoi: "Envoi : retrait du sujet…", ok: "Sujet retiré de la file : il ne sera plus traité et la détection automatique ne le remettra pas." },
     monter: { envoi: "Envoi : remontée en tête de son registre…", ok: "Sujet remonté en tête de son registre et validé : il sera traité à la prochaine édition de ce registre." }
   };
   var CONFIRMATION = {
+    retirer: function (id) {
+      var s = sujets.filter(function (x) { return x.e.id === id; })[0];
+      return "Retirer ce sujet de la file ?\n\n« " + (s ? s.e.titre : id) + " »\n\nIl ne sera plus traité, et la détection automatique ne le remettra pas. " +
+        "Une édition déjà publiée n'est jamais touchée.";
+    },
     prioriser: "Passer ce sujet en priorité absolue ?\n\nIl sera traité en premier, quel que soit le registre du jour, avant tous les autres sujets.",
     monter: function (id) {
       var s = sujets.filter(function (x) { return x.e.id === id; })[0];
@@ -172,6 +178,12 @@
     })[0] || null;
   }
   function appliquer(s, action) {   // mêmes effets que sujets.py, sans attendre la publication du site
+    if (action === "retirer" && s.e.statut === "a_traiter") {
+      var i = sujets.indexOf(s);
+      if (i >= 0) sujets.splice(i, 1);
+      recalculerProchain();
+      return;
+    }
     if (action === "valider") s.e.validation = "valide";
     if (action === "monter" && s.sec.cle !== "priorite_absolue" && s.e.statut === "a_traiter" && cibleMonter(s)) {
       s.e.validation = "valide";
@@ -326,6 +338,7 @@
       (e.validation === "a_valider" && e.statut === "a_traiter" ? '<button type="button" class="btn btn-valider" data-action="valider" data-id="' + esc(e.id) + '">✓ Valider ce sujet</button>' : "") +
       (e.statut === "a_traiter" && s.sec.cle !== "priorite_absolue" && !s.prochain && cibleMonter(s) ? '<button type="button" class="btn btn-prio" data-action="monter" data-id="' + esc(e.id) + '">⬆ Passer au prochain tour · ' + esc(nomCourt(cibleMonter(s))) + " · " + esc(prochaineEdition(cibleMonter(s).cle)) + "</button>" : "") +
       (e.statut === "a_traiter" && s.sec.cle === "priorite_absolue" && sectionOrigine(e.id) ? '<button type="button" class="btn" data-action="deprioriser" data-id="' + esc(e.id) + '">Retirer de la priorité</button>' : "") +
+      (e.statut === "a_traiter" ? '<button type="button" class="btn btn-retirer" data-action="retirer" data-id="' + esc(e.id) + '">✕ Retirer ce sujet</button>' : "") +
       '<button type="button" class="btn" data-copier="' + esc(e.id) + '">Copier le dossier</button>' +
       '<button type="button" class="btn" data-copier-id="' + esc(e.id) + '">Copier l\'identifiant</button></div></div></div></details>';
   }
@@ -334,6 +347,18 @@
   // Chaque jour, la routine prend d'abord le premier sujet éligible de « Priorité absolue »,
   // sinon le premier de la rubrique du jour de la semaine. On déroule les jours à venir.
   var REGISTRE_DU_JOUR = ["geopolitique", "carte_blanche", "actualite_francaise", "economie", "sciences", "culture", "sport"]; // lundi → dimanche
+  // Mardi : suggestions de lecteurs (carte blanche), puis une section d'actualité en rotation d'une semaine à l'autre
+  // (miroir de sujets.py : MARDI_ROTATION et registre_du_mardi).
+  var MARDI_ROTATION = ["economie", "actualite_francaise", "geopolitique", "sciences"];
+  function semaineIso(d) {
+    var t = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()));
+    t.setUTCDate(t.getUTCDate() + 4 - (t.getUTCDay() || 7));
+    return Math.ceil(((t - new Date(Date.UTC(t.getUTCFullYear(), 0, 1))) / 86400000 + 1) / 7);
+  }
+  function rotationMardi(jour) {
+    var n = semaineIso(jour) % MARDI_ROTATION.length;
+    return MARDI_ROTATION.slice(n).concat(MARDI_ROTATION.slice(0, n));
+  }
   var JOURS = ["dimanche", "lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi"];
   function nomCourt(sec) { return nomSection(sec).replace(/ \(.*\)$/, ""); }
   // Prochaine édition d'un registre (même point de départ que prochainsSujets : on part de demain si l'édition du jour est déjà publiée).
@@ -357,7 +382,8 @@
     for (var k = 0; k < 60 && res.length < n; k++, jour.setDate(jour.getDate() + 1)) {
       var rub = REGISTRE_DU_JOUR[(jour.getDay() + 6) % 7];
       var choix = null;
-      ["priorite_absolue", rub].some(function (cle) {
+      var cles = ["priorite_absolue", rub].concat(rub === "carte_blanche" ? rotationMardi(jour) : []);
+      cles.some(function (cle) {
         return sujets.some(function (s) {
           if (s.sec.cle === cle && eligible(s) && !pris[s.e.id]) { choix = s; return true; }
           return false;

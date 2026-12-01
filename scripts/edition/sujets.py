@@ -51,6 +51,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 DATA_PATH = ROOT / "data" / "sujets.json"
+RETIRES_PATH = Path(__file__).resolve().parents[2] / "data" / "sujets-retires.json"
 MD_PATH = ROOT / "sujets-prioritaires.md"
 ARCHIVES_DIR = ROOT / "archives"
 BRIEFS_DIR = ROOT / "editorial-briefs"
@@ -833,6 +834,37 @@ def mardi(data: dict, ids: list[str]) -> tuple[list[str], list[str], list[str]]:
     return faits, inconnus, ignores
 
 
+def titres_retires(chemin: Path | None = None) -> list[str]:
+    """Titres des sujets retirés à la main : la détection par les flux ne doit pas les remettre dans la file."""
+    chemin = chemin or RETIRES_PATH
+    if not Path(chemin).exists():
+        return []
+    return [x["titre"] for x in json.loads(Path(chemin).read_text(encoding="utf-8")).get("retires", [])]
+
+
+def retirer(data: dict, ids: list[str], jour: date | None = None, chemin: Path | None = None) -> tuple[list[str], list[str], list[str]]:
+    """Retire des sujets « à traiter » de la file (sujet dépassé par l'actualité, mal choisi…). Le titre est gardé dans
+    data/sujets-retires.json pour que la détection par les flux ne le remette pas. Les sujets déjà publiés sont ignorés
+    (une édition publiée ne se retire pas). Renvoie (ids retirés, ids inconnus, ids ignorés)."""
+    chemin = Path(chemin or RETIRES_PATH)
+    par_id = {e["id"]: (sec, e) for sec, e in sujets(data)}
+    faits, inconnus, ignores = [], [], []
+    for i in ids:
+        if i not in par_id:
+            inconnus.append(i)
+        elif par_id[i][1]["statut"] != "a_traiter":
+            ignores.append(i)
+        else:
+            faits.append(i)
+    if faits:
+        deja = json.loads(chemin.read_text(encoding="utf-8")) if chemin.exists() else {"retires": []}
+        for i in faits:
+            e, _ = _retirer(data, i)
+            deja["retires"].append({"id": i, "titre": e["titre"], "retire_le": (jour or date.today()).isoformat()})
+        chemin.write_text(json.dumps(deja, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    return faits, inconnus, ignores
+
+
 # --------------------------------------------------------------------------- sujet du jour et dossier
 def eligible(e: dict) -> bool:
     return e["statut"] == "a_traiter" and e["validation"] == "valide"
@@ -1139,7 +1171,7 @@ def incomplets(data: dict, seulement_a_traiter: bool = True) -> list[tuple[dict,
 # --------------------------------------------------------------------------- ligne de commande
 def _main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("commande", choices=["check", "sync", "stats", "import", "incomplets", "prochain", "prochains", "timbrer", "valider", "prioriser", "deprioriser", "monter", "mardi"])
+    ap.add_argument("commande", choices=["check", "sync", "stats", "import", "incomplets", "prochain", "prochains", "timbrer", "valider", "prioriser", "deprioriser", "monter", "mardi", "retirer"])
     ap.add_argument("brief", nargs="*", default=[],
                     help="timbrer : chemin du brief (editorial-briefs/AAAA-MM-JJ.json) ; valider / prioriser / deprioriser / monter : identifiants (séparés par des espaces ou des virgules)")
     ap.add_argument("--json", action="store_true", help="prochain : affiche le dossier en JSON (point de départ du brief)")
@@ -1215,13 +1247,13 @@ def _main(argv=None) -> int:
         print(f"valider : {len(faits)} validé(s), {len(ids) - len(faits) - len(inconnus)} déjà validé(s), {len(inconnus)} inconnu(s)")
         return 1 if inconnus and not faits and len(inconnus) == len(ids) else 0
 
-    if args.commande in ("prioriser", "deprioriser", "monter", "mardi"):
+    if args.commande in ("prioriser", "deprioriser", "monter", "mardi", "retirer"):
         ids = [i.strip() for a in args.brief for i in a.split(",") if i.strip()]
         if not ids:
             print(f"ERREUR : {args.commande} demande au moins un identifiant", file=sys.stderr)
             return 1
         data, _ = load_synced()
-        faits, inconnus, ignores = {"prioriser": prioriser, "deprioriser": deprioriser, "monter": monter, "mardi": mardi}[args.commande](data, ids)
+        faits, inconnus, ignores = {"prioriser": prioriser, "deprioriser": deprioriser, "monter": monter, "mardi": mardi, "retirer": retirer}[args.commande](data, ids)
         for i in inconnus:
             print(f"::warning::{args.commande} : identifiant inconnu {i!r}")
         for i in ignores:

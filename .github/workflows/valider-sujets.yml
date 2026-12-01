@@ -9,6 +9,8 @@ name: Valider ou prioriser des sujets
 #                registre, le dimanche pour le sport), validé du même coup. Remplace « prioriser »
 #                sur la page de la file.
 #   mardi        sujet à traiter -> fin de « Carte blanche » (traité le mardi), validé du même coup.
+#   retirer      sujet à traiter -> retiré de la file (dépassé par l'actualité, mal choisi) ; son titre est
+#                gardé dans data/sujets-retires.json pour que la détection par les flux ne le remette pas.
 # Déclenché par les boutons de la page cachée « File de sujets » (file-sujets.html), ou à la
 # main depuis l'onglet Actions.
 #
@@ -23,7 +25,7 @@ on:
       action:
         description: "Action à appliquer"
         type: choice
-        options: [valider, prioriser, deprioriser, monter, mardi]
+        options: [valider, prioriser, deprioriser, monter, mardi, retirer]
         default: valider
       ids:
         description: "Identifiants des sujets, séparés par des virgules"
@@ -55,7 +57,7 @@ jobs:
           ACTION: ${{ github.event.inputs.action }}
         run: |
           case "$ACTION" in
-            valider|prioriser|deprioriser|monter|mardi) ;;
+            valider|prioriser|deprioriser|monter|mardi|retirer) ;;
             *) echo "Action inconnue : $ACTION" >&2; exit 1 ;;
           esac
           git config user.name "scenario-topics-bot"
@@ -65,7 +67,7 @@ jobs:
             git fetch origin main
             git reset --hard origin/main
             python3 scripts/edition/sujets.py "$ACTION" "$IDS"
-            git add data/sujets.json sujets-prioritaires.md
+            git add data/sujets.json sujets-prioritaires.md data/sujets-retires.json
             if git diff --cached --quiet; then
               echo "Aucun changement — rien à committer."
               exit 0
