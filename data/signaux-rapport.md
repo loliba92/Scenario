@@ -1,19 +1,19 @@
-# Événements à surveiller — point du 30/11/2026
+# Événements à surveiller — point du 01/12/2026
 
 Fichier généré par `scripts/detection/verifier_signaux.py` (source : `data/signaux.json`).
 
 ## À trancher maintenant (date limite dépassée)
-Aucun.
-
-## Échéance dans 7 jours ou moins
 - **Annonce d'un cessez-le-feu entre l'Éthiopie et l'Érythrée sous médiation régionale** (`ethiopie-erythree-cessez-le-feu`) — limite le 30/11/2026.
   - Si oui : Une médiation régionale ouvre une désescalade, sans règlement du fond. (renforce : stable)
   - Si non : Les combats reprennent ou s'étendent à une troisième partie. (renforce : degrade)
   - Édition(s) : archives/2026-10-27.html
-  - Reste 0 jour(s)
+  - Dépassé de 1 jour(s)
+
+## Échéance dans 7 jours ou moins
+Aucun.
 
 ## En cours
-- Vote du budget 2027 à l'Assemblée sans motion de censure — limite le 31/12/2026 (dans 31 jours)
+- Vote du budget 2027 à l'Assemblée sans motion de censure — limite le 31/12/2026 (dans 30 jours)
 
 ## Déjà tranchés
 Aucun.
