@@ -623,6 +623,11 @@ def update_hot_topics_history(new_records):
     return history
 
 
+def _cle_titre(accroche):
+    """Clé de rapprochement d'un titre (hors f-string : Python 3.11 refuse une barre oblique inverse dans une f-string)."""
+    return re.sub(r"\W+", " ", accroche.lower()).strip()
+
+
 def _boutons_tri(ident):
     """Trois boutons de tri pour un sujet de la file (vide si l'identifiant est inconnu ou déjà publié)."""
     if not ident:
@@ -669,7 +674,7 @@ def update_dashboard_card(today, history, data=None):
             f'        <li><span class="agenda-later-tag">{html.escape(r.get("section", r["registre"]), quote=False)}</span>'
             f'{html.escape(r["accroche"], quote=False)} '
             f'<span class="agenda-later-empty">({date.fromisoformat(r["date"]).strftime("%d/%m")})</span>'
-            f'{_boutons_tri(par_titre.get(re.sub(r"\W+", " ", r["accroche"].lower()).strip()))}</li>'
+            f'{_boutons_tri(par_titre.get(_cle_titre(r["accroche"])))}</li>'
             for r in shown
         )
     else:

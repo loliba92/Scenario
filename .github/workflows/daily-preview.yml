@@ -21,7 +21,9 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@v4
         with:
-          python-version: '3.11'
+          # 3.12 comme tous les autres workflows de génération (post-edition, sujets, edition-checks). Le 1er décembre 2026,
+          # l'aperçu a échoué en 3.11 : un module du dépôt utilise une f-string valide seulement depuis 3.12.
+          python-version: '3.12'
 
       - name: Install dependencies
         run: |
