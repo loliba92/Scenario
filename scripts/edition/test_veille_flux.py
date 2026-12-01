@@ -86,29 +86,56 @@ class RegroupementTest(unittest.TestCase):
         n = vf.noter(g[0], {}, NOW)
         self.assertEqual(n["medias"], ["Le Monde", "Libération"])
 
-    def test_fusion_meme_evenement_en_deux_langues(self):
-        fr = {"titre": "Législatives : Pedro Sánchez démissionne de la tête du PSOE", "articles": []}
-        en = {"titre": "Spain's Sanchez resigns as Socialist leader", "articles": []}
-        fr["articles"] = [art(fr["titre"], "Le Monde")]
-        en["articles"] = [art(en["titre"], "BBC", langue="en", pays="GB"), art("Sanchez quits after loss", "NPR", langue="en")]
-        fr["_racines"] = en["_racines"] = set()
-        autre = {"titre": "Fusion nucléaire industrie", "articles": [art("Fusion nucléaire industrie", "Nature")], "_racines": set()}
-        res = vf.fusionner_par_entites([fr, en, autre])
+
+class FusionParLeModeleTest(unittest.TestCase):
+    def groupes(self):
+        a = {"titre": "Spain election result", "articles": [art("Spain election result", "BBC", langue="en", pays="GB")], "_racines": set()}
+        b = {"titre": "Législatives en Espagne : la droite l'emporte", "articles": [art("Législatives Espagne droite", "Le Monde")], "_racines": set()}
+        c = {"titre": "Fusion nucléaire : la promesse tenue ?", "articles": [art("Fusion nucléaire", "Nature", "recherche")], "_racines": set()}
+        return [a, b, c]
+
+    def test_deux_langues_un_seul_evenement(self):
+        res, f = vf.appliquer_fusions(self.groupes(), [["g1", "g2"]])
         self.assertEqual(len(res), 2)
-        self.assertEqual(sorted(len(g["articles"]) for g in res), [1, 3])
+        self.assertEqual(sorted(len(g["articles"]) for g in res), [1, 2])
+        self.assertEqual(len(f), 1)
 
-    def test_fusion_sans_reaction_en_chaine(self):
-        a = {"titre": "x", "articles": [art("Un Duterte Kristersson accord", "A"), art("Duterte Kristersson suite", "B")], "_racines": set()}
-        b = {"titre": "y", "articles": [art("Un Duterte procès", "C")], "_racines": set()}
-        c = {"titre": "z", "articles": [art("Un Kristersson budget", "D")], "_racines": set()}
-        res = vf.fusionner_par_entites([a, b, c])
-        self.assertTrue(all(len(g["articles"]) <= 4 for g in res))
-        self.assertEqual(sum(len(g["articles"]) for g in res), 4)
+    def test_identifiants_inconnus_ou_repetes_ignores(self):
+        res, f = vf.appliquer_fusions(self.groupes(), [["g1", "g9"], ["g2", "g2"], ["g3"], "n'importe quoi", ["g1", "g2"], ["g2", "g3"]])
+        self.assertEqual(len(res), 2)   # g1+g2 ; g3 reste seul (g2 déjà pris)
+        self.assertEqual(len(f), 1)
 
-    def test_nom_trop_courant_ne_fusionne_pas(self):
-        gs = [{"titre": t, "articles": [art(f"Un {t} Zelensky", f"M{i}")], "_racines": set()}
-              for i, t in enumerate(["aaaa", "bbbb", "cccc", "dddd", "eeee", "ffff"])]
-        self.assertEqual(len(vf.fusionner_par_entites(gs)), 6)
+    def test_fusion_trop_grosse_refusee(self):
+        gs = self.groupes()
+        gs[0]["articles"] = [art("x", f"M{i}") for i in range(vf.MAX_ARTICLES_FUSIONNES)]
+        res, f = vf.appliquer_fusions(gs, [["g1", "g2"]])
+        self.assertEqual((len(res), len(f)), (3, 0))
+
+    def test_prompt_de_fusion_prudent(self):
+        p = vf.prompt_fusion([{"id": "g1", "titre": "Spain election", "medias": 4}])
+        for mot in ("MÊME événement", "En cas de doute, ne regroupe pas", "[g1]"):
+            self.assertIn(mot, p)
+
+    def test_veille_applique_les_fusions_du_modele(self):
+        def lecteur(src):
+            r = tuple(src["registres"])
+            if src["nom"] in ("Le Monde — international", "Le Figaro — international"):
+                return [art("Espagne : la droite remporte les législatives", src["media"], regs=r)]
+            if src["nom"] in ("BBC World", "The Guardian — monde"):
+                return [art("Feijóo formera un gouvernement avec l'extrême droite", src["media"], langue="en", pays="GB", regs=r)]
+            return []
+        sans = vf.veille(date(2026, 12, 1), lecteur=lecteur, editions=[])
+        avec = vf.veille(date(2026, 12, 1), lecteur=lecteur, editions=[],
+                         fusion=lambda items: [[i["id"] for i in items]] if len(items) > 1 else [])
+        self.assertEqual(len(sans["candidats"]), 2)
+        self.assertEqual(len(avec["candidats"]), 1)
+        self.assertEqual(len(avec["fusions"]), 1)
+        self.assertGreater(avec["candidats"][0]["score"]["couverture"], sans["candidats"][0]["score"]["couverture"])
+
+    def test_demander_fusions_lit_la_reponse(self):
+        self.assertEqual(vf.demander_fusions([], "m", "k", appeler=lambda p, m, k: {"groupes": [["g1", "g2"]]}), [["g1", "g2"]])
+        self.assertEqual(vf.demander_fusions([], "m", "k", appeler=lambda p, m, k: ({"groupes": []}, {})), [])
+        self.assertEqual(vf.demander_fusions([], "m", "k", appeler=lambda p, m, k: {}), [])
 
 
 class MotsClesTest(unittest.TestCase):
@@ -158,6 +185,18 @@ class ClassementGlobalTest(unittest.TestCase):
         n = vf.noter(g, {}, NOW)
         self.assertEqual(n["registres_probables"][0], "sport")
         self.assertNotIn("registre_affecte", n)
+
+    def test_prompt_de_qualification_demande_les_doublons(self):
+        d = JsonTest().doc()
+        p = vf.prompt_problematique(d["candidats"], date(2026, 12, 1), ["Le sujet déjà en file ?"])
+        for mot in ("doublon_de", "TITRES DÉJÀ EN FILE OU PUBLIÉS", "- Le sujet déjà en file ?"):
+            self.assertIn(mot, p)
+
+    def test_doublon_de_est_nettoye(self):
+        d = JsonTest().doc()
+        rep = {"dossiers": [{"id": d["candidats"][0]["id"], "retenu": False, "doublon_de": "null"}]}
+        vf.problematiser(d, 1, "m", "k", date(2026, 12, 1), appeler=lambda p, m, k: rep)
+        self.assertIsNone(d["candidats"][0]["dossier"]["doublon_de"])
 
     def test_prompt_demande_de_determiner_le_domaine_d_apres_le_contenu(self):
         d = JsonTest().doc()

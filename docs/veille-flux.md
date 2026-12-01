@@ -7,9 +7,10 @@ Scripts : `scripts/edition/veille_flux.py` (lecture, regroupement, classement, d
 | Étape | Ce qui se passe | Modèle ? |
 |---|---|---|
 | 1. Capter | Les 154 flux sont lus ensemble, **tous domaines mélangés**. Une source en panne est notée dans `sources.en_panne`, jamais bloquante. Les promotions, quiz et horoscopes sont écartés. | non |
-| 2. Regrouper | Les titres qui partagent assez de racines de mots forment un sujet ; une seconde passe rattache les titres écrits dans une autre langue qui citent un même nom propre rare (Sánchez, Duterte…), sans réaction en chaîne. Les sujets déjà publiés sont écartés. | non |
+| 2. Regrouper | Les titres qui partagent assez de racines de mots forment un sujet (prudent : en cas de doute, on ne réunit pas). Les sujets déjà publiés sont écartés. | non |
+| 2 bis. Réunir les mêmes événements | Les 80 meilleurs sujets sont donnés au modèle, qui réunit ceux qui racontent **le même événement** (par exemple huit sujets sur le résultat d'une même élection, en français et en anglais). Seuls les regroupements sont acceptés (identifiants inconnus ou répétés ignorés, taille limitée) ; le score est recalculé sur le groupe réuni. Les réunions sont tracées dans `fusions_du_modele`. | oui |
 | 3. Classer | **Un seul classement, sans domaine**, par score sur 100 (tableau ci-dessous). Les 40 meilleurs sont examinés. | non |
-| 4. Déterminer le domaine et écrire le dossier | Pour chaque sujet, le modèle décide d'abord de son **domaine d'après le contenu** (géopolitique, France, économie, sciences, culture, sport, ou aucun), puis si l'issue est ouverte, puis écrit la question, le contexte tiré des articles, les mots-clés et trois scénarios en brouillon. Par lots de 12 ; un sujet oublié est redemandé une fois. | oui, DeepSeek (`deepseek/deepseek-v4-flash`) |
+| 4. Déterminer le domaine et écrire le dossier | Pour chaque sujet, le modèle décide d'abord de son **domaine d'après le contenu** (géopolitique, France, économie, sciences, culture, sport, ou aucun), puis si l'issue est ouverte, puis écrit la question, le contexte tiré des articles, les mots-clés et trois scénarios en brouillon. Il reçoit aussi les titres de la file, des éditions publiées et des sujets retirés, et renseigne `doublon_de` s'il reconnaît un sujet déjà connu. Par lots de 12 ; un sujet oublié est redemandé une fois. | oui, DeepSeek (`deepseek/deepseek-v4-flash`) |
 | 5. Portes | Six portes écrites en code (ci-dessous). | non |
 | 6. Insérer | Le sujet est inséré « validé », en tête de la section de SON domaine, avec sa provenance. | non |
 
@@ -33,8 +34,8 @@ Un candidat n'est gardé que s'il est repris par au moins deux médias, ou s'il 
 |---|---|
 | 1. Sources | moins de deux médias indépendants (une source de fond suffit en sciences) ; moins de deux adresses d'articles distinctes |
 | 2. Domaine et enjeu | le modèle ne range le sujet dans aucun de nos domaines ; issue non ouverte ; note d'enjeu inférieure à 4 sur 5 |
-| 3. Dossier | accroche hors de 30-130 caractères ; contexte sous 250 caractères ou sans au moins deux chiffres ou dates ; rationnel ne commençant pas par « La question : » ; moins de 4 mots-clés ; trois scénarios non tous remplis |
-| 4. Doublon | titre proche d'une édition publiée ou d'un sujet déjà en file ; même article de départ déjà utilisé dans ce passage |
+| 3. Dossier | accroche hors de 30-130 caractères ; contexte sous 250 caractères ou sans au moins deux chiffres ou dates ; rationnel ne commençant pas par « La question : » ; moins de 4 vrais mots-clés (un texte est découpé proprement, jamais en lettres) ; trois scénarios non tous remplis |
+| 4. Doublon | le modèle signale un doublon (`doublon_de`, vérifié : le titre cité doit exister) ; titre proche d'une édition publiée ou d'un sujet connu ; **au moins 3 mots-clés identiques** ou **un même article de départ** qu'un sujet connu ; un sujet accepté dans ce passage sert de référence aux suivants |
 | 5. Variété | le thème (IA, Chine, budget…) compte déjà 2 éditions sur 14 jours ou sujets en attente |
 | 6. Stock et rythme | la section a déjà 8 sujets issus des flux en attente ; au plus 2 ajouts par domaine et par passage (un plafond de rythme, pas une façon de choisir) |
 
@@ -52,6 +53,7 @@ Aucune validation humaine : un sujet qui passe les portes est inséré « valid�
   "version": 1,
   "genere_le": "2026-11-30",
   "sources": {"configurees": 154, "en_panne": [], "articles_lus": 2785},
+  "fusions_du_modele": [["L’Espagne renoue avec l’extrême droite…", "Spain's Sanchez resigns…"]],
   "prochains_sujets": [{"date": "2026-12-01", "jour": "mardi", "section": "economie", "titre": "…", "origine": "flux"}],
   "candidats": [{
     "id": "duterte-s-icc-trial-is-a-moment-of-reckoning",
@@ -66,7 +68,7 @@ Aucune validation humaine : un sujet qui passe les portes est inséré « valid�
     "articles": [{"source": "BBC World", "titre": "…", "lien": "https://…"}],
     "dossier": {
       "registre": "geopolitique",
-      "retenu": true, "motif_ecart": null, "note_enjeu": 4,
+      "retenu": true, "motif_ecart": null, "note_enjeu": 4, "doublon_de": null,
       "accroche": "…", "question": "…",
       "rationnel": "La question : … (commence toujours ainsi)",
       "contexte": "3 à 5 phrases de faits tirés des articles",

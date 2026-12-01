@@ -58,8 +58,35 @@ MAX_PAR_THEME = 2                # éditions des 14 jours + sujets en attente, p
 MIN_CONTEXTE, MIN_RATIONNEL, MIN_MOTS_CLES = 250, 150, 4
 NOTE_ENJEU_MIN = 4              # sur 5, donnée par le modèle avec une consigne sévère
 MIN_CHIFFRES = 2                # nombres distincts dans le contexte : sans chiffre, pas de scénario chiffrable
+MIN_MOTS_COMMUNS = 3            # mots-clés identiques avec un sujet déjà connu = même sujet
 PREFIXE_PROVENANCE = "Origine : flux RSS"
 REGISTRES_OU_LE_FOND_SUFFIT = {vf.SCIENCES}
+
+
+def _mots(liste):
+    return {vf._plier(m) for m in vf.liste_mots_cles(liste)}
+
+
+def _urls(sources):
+    return {str(x.get("url")) for x in (sources or []) if isinstance(x, dict) and x.get("url")}
+
+
+def fiches_existantes(data):
+    """Une fiche par sujet de la file (publié ou non) : titre, mots-clés et adresses d'articles, pour reconnaître un doublon
+    même reformulé (les titres seuls ne suffisent pas : « Vox au gouvernement » et « l'Espagne bascule à droite »)."""
+    return [{"titre": e["titre"], "mots": _mots(e.get("mots_cles")), "urls": _urls(e.get("sources"))}
+            for _, e in sj.sujets(data)]
+
+
+def doublon_de_fiche(mots_cles, liens, fiches):
+    """Titre de la fiche qui partage au moins MIN_MOTS_COMMUNS mots-clés, ou un même article de départ ; None sinon."""
+    mots = _mots(mots_cles)
+    for f in fiches:
+        if len(mots & f["mots"]) >= MIN_MOTS_COMMUNS:
+            return f["titre"], "mêmes mots-clés"
+        if liens and liens & f["urls"]:
+            return f["titre"], "même article de départ"
+    return None
 
 
 def en_attente(data, cle):
@@ -141,6 +168,13 @@ def appliquer_portes(registre, candidat, ctx):
     connu = ht.find_near_duplicate(d["accroche"], ctx["connus"] + ctx["publies"]) or ht.find_near_duplicate(candidat["titre_brut"], ctx["publies"])
     if connu:
         return False, f"porte 4 : doublon de « {connu[:90]} »"
+    ref = d.get("doublon_de") and ht.find_near_duplicate(d["doublon_de"], ctx["connus"] + ctx["publies"])
+    if ref:
+        return False, f"porte 4 : le modèle y voit un doublon de « {ref[:90]} »"
+    liens = {a["lien"] for a in candidat["articles"] if a.get("lien")}
+    trouve = doublon_de_fiche(d.get("mots_cles"), liens, ctx.get("fiches", []))
+    if trouve:
+        return False, f"porte 4 : {trouve[1]} que « {trouve[0][:90]} »"
     theme = vf.theme_de(d["accroche"] + " " + candidat["titre_brut"])
     deja = ctx["themes_recents"].get(theme, 0) + ctx["themes_file"].get(theme, 0) if theme else 0
     if theme and deja >= MAX_PAR_THEME:
@@ -214,6 +248,8 @@ def traiter(data, doc, today, dry_run, ctx):
             ajoutes.append({"date": today.isoformat(), "registre": libelle, "section": libelle,
                             "accroche": d["accroche"].strip(), "tag": libelle})
             ctx["connus"].append(d["accroche"])
+            ctx["fiches"].append({"titre": d["accroche"], "mots": _mots(d["mots_cles"]),
+                                  "urls": {a["lien"] for a in c["articles"] if a.get("lien")}})
             ctx["utilises"].add(c["titre_brut"])
             theme = vf.theme_de(d["accroche"] + " " + c["titre_brut"])
             if theme:
@@ -233,7 +269,7 @@ def ecrire_candidats(doc, today, data, maxi=CANDIDATS_A_EXAMINER):
         c["articles"] = [{k: a[k] for k in ("source", "titre", "lien")} for a in c["articles"][:3]]
         cands.append(c)
     sortie = {"version": vf.SCHEMA_VERSION, "genere_le": today.isoformat(), "sources": doc["sources"],
-              "prochains_sujets": sj.prochains(data, today, 7), "candidats": cands, "deja_traites": doc["deja_traites"][:5]}
+              "prochains_sujets": sj.prochains(data, today, 7), "fusions_du_modele": doc.get("fusions", []), "candidats": cands, "deja_traites": doc["deja_traites"][:5]}
     CANDIDATS_JSON.write_text(json.dumps(sortie, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 
 
@@ -266,12 +302,18 @@ def main(argv=None):
         "themes_file": themes_en_attente(data),
         "utilises": set(),
         "stocks": {}, "ajouts": {},
+        "fiches": fiches_existantes(data),
     }
-    doc = vf.veille(today, limite=CANDIDATS_A_EXAMINER)
+    # Titres donnés au modèle pour qu'il repère lui-même les doublons : file, éditions publiées, sujets retirés.
+    existants = list(dict.fromkeys(t[:110] for t in ctx["connus"]))
+    doc = vf.veille(today, limite=CANDIDATS_A_EXAMINER,
+                    fusion=lambda items: vf.demander_fusions(items, args.model, cle_api))
+    for f in doc.get("fusions", []):
+        print(f"[fusion] {len(f)} sujets réunis : {f[0][:70]}")
     s = doc["sources"]
     print(f"{s['articles_lus']} article(s) lus, {len(s['en_panne'])} source(s) en panne sur {s['configurees']}, "
           f"{len(doc['candidats'])} sujet(s) classés.")
-    vf.problematiser(doc, CANDIDATS_A_EXAMINER, args.model, cle_api, today)
+    vf.problematiser(doc, CANDIDATS_A_EXAMINER, args.model, cle_api, today, existants=existants)
     ajoutes, journal = traiter(data, doc, today, args.dry_run, ctx)
     par_domaine = {}
     for x in journal:
