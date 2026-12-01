@@ -2,6 +2,61 @@
   "_comment": "Revue de presse — un objet par jour, articles croisés pendant la recherche éditoriale (docs/routine-prompt.md, étape 3), jamais liés au sujet du jour lui-même. Champ 'image' = og:image du média d'origine (hotlink assumé, jamais téléchargée/hébergée chez nous — voir docs/routine-prompt.md pour le choix et ses limites) ; laisser vide si l'article n'a pas d'image exploitable. Régénère sources.html avec scripts/seo/generate_sources_page.py après chaque ajout. Domaines : voir la liste fermée de docs/tags.md.",
   "days": [
     {
+      "date": "2026-12-01",
+      "articles": [
+        {
+          "title": "SMIC, gaz, voitures hybrides ou prime de Noël : ce qui change au 1er décembre",
+          "source": "Les Echos",
+          "url": "https://www.lesechos.fr/politique-societe/societe/smic-gaz-voitures-hybrides-ou-prime-de-noel-ce-qui-change-au-1er-decembre-2265265",
+          "image": null,
+          "lang": "fr",
+          "domain": "economie-entreprises",
+          "summary": "Le SMIC augmente de 1,6 % le 1er décembre 2026, portant le salaire net mensuel à 1 501,94 euros pour un temps plein. Le prix repère du gaz naturel augmente de 5,8 % TTC, passant de 194,90 à 206,26 euros par MWh, et l'Union européenne impose des quotas d'importation de voitures hybrides à partir de ce 1er décembre.",
+          "read_minutes": 3
+        },
+        {
+          "title": "Macron appelle Trump à ne pas « s'ingérer » dans l'élection présidentielle française",
+          "source": "Le Figaro",
+          "url": "https://www.lefigaro.fr/international/macron-appelle-trump-a-ne-pas-s-ingerer-dans-l-election-presidentielle-francaise-20261201",
+          "image": "https://i.f1g.fr/media/cms/1200x630_crop/2026/12/01/747ec3f70e5a9ac83c13998f3d89f4a009d9c8770d4c6c78c8f09bd3a67dacab.jpg",
+          "lang": "fr",
+          "domain": "politique-institutions",
+          "summary": "Publié le 01/12/2026 à 00h49, Emmanuel Macron a exhorté Donald Trump à ne pas interférer dans la présidentielle française où Marine Le Pen est favorite. Le président français a déclaré à Politico : « Oui, je pense que c'est toujours mieux » que Trump ne s'ingère pas dans les élections des autres pays.",
+          "read_minutes": 2
+        },
+        {
+          "title": "Volunteers get Ebola candidate vaccine in DR Congo as trial begins",
+          "source": "AFP",
+          "url": "https://www.afp.com/en/volunteers-get-ebola-candidate-vaccine-dr-congo-trial-begins",
+          "image": null,
+          "lang": "en",
+          "domain": "sciences-environnement",
+          "summary": "Published on December 1, 2026, the trial of the ChAdOx1 BDBV candidate vaccine began on Monday in Ituri province, DR Congo, targeting contacts of confirmed cases. Ebola has killed more than 6,000 people since the outbreak was declared six months ago, with 12,254 cases recorded including 6,025 deaths according to Congolese authorities.",
+          "read_minutes": 3
+        },
+        {
+          "title": "Brésil : la Cour suprême somme le gouvernement de renforcer la lutte contre les feux en Amazonie",
+          "source": "Le Figaro",
+          "url": "https://www.lefigaro.fr/sciences/bresil-la-cour-supreme-somme-le-gouvernement-de-renforcer-la-lutte-contre-les-feux-en-amazonie-20261201",
+          "image": "https://i.f1g.fr/media/cms/1200x630_crop/2026/12/01/c5e95bb1887bdda7101e42c06de80476b59c49a15d1bee971c27aaec86cafe58.jpg",
+          "lang": "fr",
+          "domain": "sciences-environnement",
+          "summary": "Publié le 01/12/2026 à 00h58, le juge Flavio Dino de la Cour suprême brésilienne a ordonné au gouvernement de renforcer la lutte contre les incendies en Amazonie, dont la fumée recouvre des villes entières. L'État du Para a enregistré plus de 13 000 foyers d'incendie du 1er au 28 novembre 2026, plus du double de tout le mois de novembre 2025.",
+          "read_minutes": 3
+        },
+        {
+          "title": "Les séries de la semaine : « The Body », « Mix Tape », « Bad Monkey » et « Alice »",
+          "source": "Le Monde",
+          "url": "https://www.lemonde.fr/culture/article/2026/12/01/les-series-de-la-semaine-the-body-mix-tape-bad-monkey-et-alice_6816947_3246.html",
+          "image": null,
+          "lang": "fr",
+          "domain": "culture-divertissement",
+          "summary": "Publié le 01/12/2026, l'article présente les séries de la semaine dont la minisérie américaine « The Body » racontant la frénésie dans un lycée catholique après la mise en coma d'une élève. La série comporte huit épisodes réalisés par Quinn Shephard et a fait l'objet d'une pétition demandant son retrait de Netflix jugée blasphématoire.",
+          "read_minutes": 2
+        }
+      ]
+    },
+    {
       "date": "2026-11-30",
       "articles": [
         {

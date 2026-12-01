@@ -192,6 +192,7 @@ liste à la main (seul l'ordre/l'ajout automatique compte), sauf pour rayer
 un sujet devenu manifestement sans suite (voir marche à suivre dans
 `docs/ARCHITECTURE.md`).
 
+- 01.12.2026 — [Fusion nucléaire : la promesse enfin tenue ?](../archives/2026-12-01.html)
 - 30.11.2026 — [Ormuz : la mer sous clé iranienne](../archives/2026-11-30.html)
 - 29.11.2026 — [Sport : survivre à la disparition de l'incertitude ?](../archives/2026-11-29.html)
 - 28.11.2026 — [Cinéma français : peut-il rivaliser avec les plateformes ?](../archives/2026-11-28.html)
