@@ -261,7 +261,7 @@ def main(argv=None):
     editions = cd.editions_publiees()
     ctx = {
         "publies": [t for _, t in editions],
-        "connus": [e["titre"] for _, e in sj.sujets(data)] + [t for _, t in editions],
+        "connus": [e["titre"] for _, e in sj.sujets(data)] + [t for _, t in editions] + sj.titres_retires(),
         "themes_recents": vf.themes_recents(editions, today),
         "themes_file": themes_en_attente(data),
         "utilises": set(),
@@ -281,6 +281,10 @@ def main(argv=None):
     for x in journal:
         if x["decision"] == "ajouté" or x["motif"].startswith("porte"):
             print(f"   {'+' if x['decision'] == 'ajouté' else '-'} [{x['domaine'] or 'aucun'}] {x['titre_brut'][:75]} → {x['motif'] or 'OK'}")
+    if ajoutes:
+        print("\nSujets retenus :")
+        for a in ajoutes:
+            print(f"  • [{a['section']}] {a['accroche']}")
     if args.dry_run:
         print(f"\n--dry-run : {len(ajoutes)} sujet(s) auraient été ajoutés.")
         return 0

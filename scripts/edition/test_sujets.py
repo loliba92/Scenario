@@ -164,6 +164,29 @@ class ConversionTest(unittest.TestCase):
         self.assertEqual(json.dumps(d2, sort_keys=True), json.dumps(data, sort_keys=True))
 
 
+class RetirerTest(unittest.TestCase):
+    def donnees(self):
+        return {"sections": [{"cle": "sport", "titre": "sport", "entrees": [
+            {"type": "sujet", "id": "sport-a", "titre": "Sujet A ?", "statut": "a_traiter", "validation": "valide"},
+            {"type": "sujet", "id": "sport-b", "titre": "Sujet B ?", "statut": "publie", "validation": "valide"}]}]}
+
+    def test_retire_et_garde_le_titre(self):
+        d = self.donnees()
+        chemin = Path(tempfile.mkdtemp()) / "retires.json"
+        faits, inconnus, ignores = sj.retirer(d, ["sport-a", "sport-b", "inconnu"], date(2026, 12, 1), chemin)
+        self.assertEqual((faits, inconnus, ignores), (["sport-a"], ["inconnu"], ["sport-b"]))
+        self.assertEqual([e["id"] for e in d["sections"][0]["entrees"]], ["sport-b"])
+        self.assertEqual(sj.titres_retires(chemin), ["Sujet A ?"])
+
+    def test_sans_retrait_aucun_fichier(self):
+        chemin = Path(tempfile.mkdtemp()) / "retires.json"
+        sj.retirer(self.donnees(), ["inconnu"], None, chemin)
+        self.assertFalse(chemin.exists())
+
+    def test_le_depot_connait_le_sujet_rugby_retire(self):
+        self.assertTrue(any("XV de France" in t for t in sj.titres_retires()))
+
+
 class MardiEtProchainsTest(unittest.TestCase):
     def donnees(self, **par_section):
         secs = []

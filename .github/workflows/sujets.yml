@@ -19,6 +19,7 @@ on:
     branches: [main]
     paths:
       - "data/sujets.json"
+      - "data/sujets-retires.json"
       - "data/registres-tags.json"
       - "sujets-prioritaires.md"
       - "scripts/edition/sujets.py"
@@ -36,6 +37,7 @@ on:
   pull_request:
     paths:
       - "data/sujets.json"
+      - "data/sujets-retires.json"
       - "data/registres-tags.json"
       - "sujets-prioritaires.md"
       - "scripts/edition/sujets.py"
