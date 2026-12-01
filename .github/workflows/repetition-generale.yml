@@ -5,6 +5,7 @@ name: Répétition générale — publication de demain
 #   1. vérifie que le brief ET l'aperçu de demain existent (sinon l'échec du soir le dit : l'aperçu n'a pas été créé) ;
 #   2. lance « Rédaction et publication » en publish=false sur le brief de demain : le contenu de l'aperçu est
 #      réutilisé, aucun appel payant à la rédaction, rien n'est écrit dans le dépôt.
+# Lancée trop tôt (retard du cron, avant 15 h à Paris), elle ne fait rien au lieu d'échouer à tort.
 # Un échec ouvre une alerte (alerte-echec.yml). Gratuit : dépôt public, durée d'environ 3 minutes.
 
 on:
@@ -32,6 +33,13 @@ jobs:
           MANQUE=""
           [ -f "editorial-briefs/$DEMAIN.json" ] || MANQUE="$MANQUE editorial-briefs/$DEMAIN.json"
           [ -f "editorial-previews/$DEMAIN.content.json" ] || MANQUE="$MANQUE editorial-previews/$DEMAIN.content.json"
+          # GitHub peut lancer un cron avec des heures de retard (1er décembre 2026 : lancé à 9 h 42 Paris au lieu de 19 h 37).
+          # Avant 15 h à Paris, l'aperçu de demain n'est pas encore créé (daily-preview, 12 h 15 UTC) : ce n'est pas une erreur.
+          if [ -n "$MANQUE" ] && [ "$(TZ=Europe/Paris date +%H)" -ge 4 ] && [ "$(TZ=Europe/Paris date +%H)" -lt 15 ]; then
+            echo "::notice::Trop tôt : l'aperçu du $DEMAIN est créé vers 14 h (Paris). Répétition non faite ce coup-ci :$MANQUE"
+            echo "trop_tot=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
           if [ -n "$MANQUE" ]; then
             echo "::error::L'édition du $DEMAIN n'est pas prête : fichier(s) absent(s) :$MANQUE. L'aperçu du jour n'a pas été créé ou a échoué."
             exit 1
@@ -39,6 +47,7 @@ jobs:
           echo "Édition du $DEMAIN prête : brief et aperçu présents."
 
       - name: Rejouer la publication sans rien publier
+        if: steps.demain.outputs.trop_tot != 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
