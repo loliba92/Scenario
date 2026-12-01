@@ -32,8 +32,16 @@ def candidat(**kw):
     return c
 
 
+def distinct(i, **kw):
+    """Candidat n° i avec ses propres mots-clés et ses propres articles (sinon les règles de doublon le refusent)."""
+    mots = [f"motclé{i}a", f"motclé{i}b", f"motclé{i}c", f"motclé{i}d"]
+    arts = [{"source": f"Média{i}{k}", "titre": f"t{i}{k}", "lien": f"https://exemple{i}{k}.fr/a", "resume": ""} for k in range(3)]
+    dossier_kw = kw.pop("dossier_kw", {})
+    return candidat(articles=arts, dossier=dossier(mots_cles=mots, **dossier_kw), **kw)
+
+
 def ctx(**kw):
-    c = {"publies": [], "connus": [], "themes_recents": {}, "themes_file": {}, "utilises": set()}
+    c = {"publies": [], "connus": [], "themes_recents": {}, "themes_file": {}, "utilises": set(), "fiches": []}
     c.update(kw)
     return c
 
@@ -100,6 +108,43 @@ class PortesTest(unittest.TestCase):
         self.assertFalse(ok)
         self.assertIn("déjà servi", m)
 
+    def test_le_modele_signale_un_doublon(self):
+        c = candidat(dossier=dossier(doublon_de="Pourparlers Ukraine-Russie : un accord de paix est-il possible ?"))
+        ok, m = al.appliquer_portes(vf.GEO, c, ctx(connus=["Pourparlers Ukraine-Russie : un accord de paix est-il possible ?"]))
+        self.assertFalse(ok)
+        self.assertIn("le modèle y voit un doublon", m)
+
+    def test_doublon_de_invente_par_le_modele_ignore(self):
+        c = candidat(dossier=dossier(doublon_de="Un titre qui n'existe nulle part dans la file"))
+        self.assertTrue(al.appliquer_portes(vf.GEO, c, ctx(connus=["Tout autre sujet sans rapport : budget 2027 ?"]))[0])
+
+    def test_memes_mots_cles_qu_un_sujet_connu(self):
+        fiche = {"titre": "Espagne : la droite peut-elle gouverner ?", "mots": al._mots(["Espagne", "Vox", "PP", "Feijóo", "Abascal"]), "urls": set()}
+        ok, m = al.appliquer_portes(vf.GEO, candidat(), ctx(fiches=[fiche]))
+        self.assertFalse(ok)
+        self.assertIn("mêmes mots-clés", m)
+
+    def test_deux_mots_cles_communs_ne_suffisent_pas(self):
+        fiche = {"titre": "Autre sujet", "mots": al._mots(["Espagne", "Vox", "Budget", "Retraites"]), "urls": set()}
+        self.assertTrue(al.appliquer_portes(vf.GEO, candidat(), ctx(fiches=[fiche]))[0])
+
+    def test_meme_article_de_depart(self):
+        fiche = {"titre": "Sujet déjà en file", "mots": set(), "urls": {"https://www.bbc.com/a"}}
+        ok, m = al.appliquer_portes(vf.GEO, candidat(), ctx(fiches=[fiche]))
+        self.assertFalse(ok)
+        self.assertIn("même article de départ", m)
+
+    def test_un_sujet_accepte_devient_reference_pour_les_suivants(self):
+        from datetime import date
+        data = {"sections": [{"cle": c, "titre": c, "entrees": []} for c in
+                             ("geopolitique", "actualite_francaise", "economie", "sciences", "culture", "sport")]}
+        mots = ["Espagne", "Vox", "PP", "Feijóo"]
+        a = candidat(titre_brut="A", rang=1, dossier=dossier(accroche="Espagne : la droite bascule-t-elle l'Europe d'ici 2027 ?", mots_cles=mots))
+        b = candidat(titre_brut="B", rang=2, dossier=dossier(accroche="Vox au pouvoir : que devient l'axe des droites en 2028 ?", mots_cles=mots + ["Abascal"]))
+        _, journal = al.traiter(data, {"candidats": [a, b]}, date(2026, 12, 1), True, ctx(stocks={}, ajouts={}, fiches=[]))
+        self.assertEqual([x["decision"] for x in journal], ["ajouté", "écarté"])
+        self.assertIn("mêmes mots-clés", journal[1]["motif"])
+
     def test_theme_sature_refuse(self):
         c = candidat(dossier=dossier(accroche="IA : la bulle des valorisations peut-elle éclater en 2027 ?"))
         ok, m = al.appliquer_portes(vf.GEO, c, ctx(themes_file={"ia": 2}))
@@ -131,10 +176,10 @@ class DomaineDeterminePartLeModeleTest(unittest.TestCase):
         from types import SimpleNamespace  # noqa: F401
         data = {"sections": [{"cle": c, "titre": c, "entrees": []} for c in
                              ("geopolitique", "actualite_francaise", "economie", "sciences", "culture", "sport")]}
-        c1 = candidat(titre_brut="A", rang=1, dossier=dossier(registre=vf.ECO, accroche="Taux : la BCE peut-elle baisser les taux en 2027 ?"))
-        c2 = candidat(titre_brut="B", rang=2, dossier=dossier(registre=vf.SPORT, accroche="Rugby : le Tournoi peut-il devenir payant d'ici 2028 ?"))
-        c3 = candidat(titre_brut="C", rang=3, dossier=dossier(registre="aucun", accroche="Une météo capricieuse ce week-end sur la France ?"))
-        ajoutes, journal = al.traiter(data, self.doc([c1, c2, c3]), date(2026, 11, 30), True, ctx(stocks={}, ajouts={}))
+        c1 = distinct(1, titre_brut="A", rang=1, dossier_kw={"registre": vf.ECO, "accroche": "Taux : la BCE peut-elle baisser les taux en 2027 ?"})
+        c2 = distinct(2, titre_brut="B", rang=2, dossier_kw={"registre": vf.SPORT, "accroche": "Rugby : le Tournoi peut-il devenir payant d'ici 2028 ?"})
+        c3 = distinct(3, titre_brut="C", rang=3, dossier_kw={"registre": "aucun", "accroche": "Une météo capricieuse ce week-end sur la France ?"})
+        ajoutes, journal = al.traiter(data, self.doc([c1, c2, c3]), date(2026, 11, 30), True, ctx(stocks={}, ajouts={}, fiches=[]))
         self.assertEqual([x["domaine"] for x in journal], [vf.ECO, vf.SPORT, None])
         self.assertEqual([x["decision"] for x in journal], ["ajouté", "ajouté", "écarté"])
         self.assertIn("aucun de nos domaines", journal[2]["motif"])
@@ -146,8 +191,8 @@ class DomaineDeterminePartLeModeleTest(unittest.TestCase):
         accroches = ["Ormuz : le détroit peut-il rester ouvert jusqu'en 2027 ?",
                      "Taïwan : une blocus chinois est-il possible avant 2028 ?",
                      "Soudan : un cessez-le-feu durable peut-il tenir en 2027 ?"]
-        cs = [candidat(titre_brut=f"T{i}", rang=i + 1, dossier=dossier(registre=vf.GEO, accroche=a)) for i, a in enumerate(accroches)]
-        _, journal = al.traiter(data, self.doc(cs), date(2026, 11, 30), True, ctx(stocks={}, ajouts={}))
+        cs = [distinct(i, titre_brut=f"T{i}", rang=i + 1, dossier_kw={"registre": vf.GEO, "accroche": a}) for i, a in enumerate(accroches)]
+        _, journal = al.traiter(data, self.doc(cs), date(2026, 11, 30), True, ctx(stocks={}, ajouts={}, fiches=[]))
         self.assertEqual([x["decision"] for x in journal], ["ajouté", "ajouté", "écarté"])
         self.assertIn("limite", journal[2]["motif"])
 

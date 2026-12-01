@@ -237,69 +237,6 @@ def _plier(mot):
     return "".join(c for c in unicodedata.normalize("NFD", mot.lower()) if unicodedata.category(c) != "Mn")
 
 
-_ENTITE = re.compile(r"[A-ZÀ-Ý][\wÀ-ÿ'’-]{3,}|[A-Z]{3,}")
-ENTITES_BANALES = {"france", "paris", "europe", "monde", "londres", "washington", "etats", "unis", "union", "president",
-                   "premier", "ministre", "gouvernement", "english", "news", "live", "direct", "comment", "pourquoi",
-                   "what", "when", "will", "with", "from", "this", "that", "after", "ukraine", "russie", "russia",
-                   "israel", "chine", "china", "trump", "macron", "gaza", "iran", "africa", "afrique"}
-MAX_GROUPES_PAR_ENTITE = 4   # au-delà, le nom est trop courant pour prouver que deux titres parlent du même fait
-MAX_ARTICLES_FUSIONNES = 30
-
-
-def _entites(titre):
-    out = set()
-    for i, m in enumerate(titre.split()):
-        if i == 0:
-            continue  # majuscule de début de phrase
-        for e in _ENTITE.findall(m):
-            e = _plier(e.strip("'’-"))
-            if len(e) >= 5 and e not in ENTITES_BANALES:
-                out.add(e)
-    return out
-
-
-def _entites_du_groupe(g):
-    """Noms propres qui reviennent dans les titres du groupe (au moins un titre sur trois)."""
-    compte = {}
-    for a in g["articles"]:
-        for e in _entites(a["titre"]):
-            compte[e] = compte.get(e, 0) + 1
-    seuil = max(1, len(g["articles"]) // 3)
-    return {e for e, n in compte.items() if n >= seuil}
-
-
-def fusionner_par_entites(groupes):
-    """Deuxième passe : un petit groupe rejoint le groupe le plus gros avec lequel il partage un nom propre RARE
-    (Sánchez, Duterte, Sarkozy…). Sert à réunir un même événement relaté dans deux langues, que la comparaison de
-    mots rate. Pas de réaction en chaîne : un groupe qui en a absorbé un autre ne peut plus être absorbé."""
-    ordre = sorted(range(len(groupes)), key=lambda i: -len(groupes[i]["articles"]))
-    ent = {i: _entites_du_groupe(groupes[i]) for i in ordre}
-    par_nom = {}
-    for i in ordre:
-        for e in ent[i]:
-            par_nom.setdefault(e, []).append(i)
-    absorbe_par, tetes = {}, set()
-    for i in ordre:
-        meilleur, force = None, 0
-        for e in ent[i]:
-            idx = par_nom[e]
-            if len(idx) > MAX_GROUPES_PAR_ENTITE:
-                continue
-            for j in idx:
-                if j == i or j in absorbe_par or ordre.index(j) > ordre.index(i):
-                    continue
-                if len(groupes[j]["articles"]) + len(groupes[i]["articles"]) > MAX_ARTICLES_FUSIONNES:
-                    continue
-                n = len(ent[i] & ent[j])
-                if n > force:
-                    meilleur, force = j, n
-        if meilleur is not None and i not in tetes:
-            absorbe_par[i] = meilleur
-            tetes.add(meilleur)
-            groupes[meilleur]["articles"] += groupes[i]["articles"]
-    return [g for i, g in enumerate(groupes) if i not in absorbe_par]
-
-
 def _titre_du_groupe(articles):
     """Titre le plus lisible : français de préférence, jamais un « EN DIRECT », de longueur médiane."""
     candidats = [a for a in articles if not re.match(r"(?i)\s*(en direct|live)\b", a["titre"])] or articles
@@ -445,7 +382,7 @@ def candidats_json(groupes, nb_articles, pannes, nb_sources, aujourdhui, deja_tr
 
 CHAMPS_CANDIDAT = {"id", "rang", "titre_brut", "score", "theme", "saturation_theme", "registres_probables",
                    "medias", "pays", "familles", "date_la_plus_recente", "articles", "dossier"}
-CHAMPS_DOSSIER = {"retenu", "motif_ecart", "note_enjeu", "accroche", "question", "rationnel", "contexte",
+CHAMPS_DOSSIER = {"retenu", "motif_ecart", "note_enjeu", "doublon_de", "accroche", "question", "rationnel", "contexte",
                   "mots_cles", "scenarios", "a_verifier", "horizon", "registre"}
 
 
@@ -493,7 +430,7 @@ DEFINITIONS_DOMAINES = {
 LOT_DOSSIERS = 12   # candidats par appel au modèle
 
 
-def prompt_problematique(candidats, aujourdhui):
+def prompt_problematique(candidats, aujourdhui, existants=()):
     lignes = [
         "Tu prépares les sujets d'un site d'analyse prospective français, « Scénario ». Chaque édition pose UNE "
         "problématique à issue ouverte, qui se tranche en trois scénarios chiffrables : favorable, stable, dégradé. "
@@ -512,6 +449,9 @@ def prompt_problematique(candidats, aujourdhui):
         "- 'retenu' : true seulement si l'issue est réellement ouverte et s'il y a un mécanisme de fond (pas un simple "
         "événement du jour, un fait divers, un résultat sportif, un décès, une annonce déjà tranchée). Sinon false et "
         "'motif_ecart' en une phrase.",
+        "- 'doublon_de' : si ce sujet pose la même problématique ou raconte le même événement qu'un des TITRES DÉJÀ EN FILE OU "
+        "PUBLIÉS listés en fin de message, recopie ce titre exactement ; sinon null. Deux sujets sont des doublons s'ils ont les "
+        "mêmes acteurs et le même enjeu, même si l'angle, la langue ou les mots diffèrent.",
         "- 'accroche' : une QUESTION de 60 à 110 caractères, compréhensible sans avoir suivi l'actualité, sujet réel "
         "dans les premiers mots, un seul deux-points au plus, aucun acronyme inconnu.",
         "- 'question' : la problématique à issue ouverte en UNE phrase précise, avec l'horizon.",
@@ -534,6 +474,8 @@ def prompt_problematique(candidats, aujourdhui):
         lignes.append(f"\n[{c['id']}] {c['titre_brut']}  (médias : {', '.join(c['medias'][:6])}{indice})")
         for a in c["articles"][:5]:
             lignes.append(f"  - {a['source']} : {a['titre']}" + (f" — {a['resume'][:200]}" if a["resume"] else ""))
+    if existants:
+        lignes += ["", "TITRES DÉJÀ EN FILE OU PUBLIÉS (pour 'doublon_de') :", *[f"- {t}" for t in existants]]
     return "\n".join(lignes)
 
 
@@ -564,6 +506,8 @@ def _dossier_propre(d):
     except (TypeError, ValueError):
         dossier["note_enjeu"] = 0
     dossier["mots_cles"] = liste_mots_cles(dossier["mots_cles"])
+    dd = str(dossier["doublon_de"] or "").strip()
+    dossier["doublon_de"] = dd if dd and dd.lower() not in ("null", "none", "aucun", "non") else None
     sc = dossier["scenarios"] or {}
     dossier["scenarios"] = {k: sc.get(k, "") for k in ("favorable", "stable", "degrade")}
     if dossier["retenu"] and not str(dossier["rationnel"] or "").startswith("La question"):
@@ -571,7 +515,7 @@ def _dossier_propre(d):
     return dossier
 
 
-def problematiser(doc, nombre, modele, api_key, aujourdhui, appeler=None, lot=LOT_DOSSIERS):
+def problematiser(doc, nombre, modele, api_key, aujourdhui, appeler=None, lot=LOT_DOSSIERS, existants=()):
     """Ajoute le champ `dossier` (domaine déterminé par le modèle, issue ouverte ou non, problématique, scénarios)
     aux `nombre` meilleurs candidats, par lots. `appeler(prompt, modele, cle)` renvoie le JSON déjà décodé
     (injectable pour les tests)."""
@@ -585,7 +529,7 @@ def problematiser(doc, nombre, modele, api_key, aujourdhui, appeler=None, lot=LO
         restants = [c for c in choisis if not c.get("dossier")]
         for i in range(0, len(restants), lot):
             morceau = restants[i:i + lot]
-            reponse = appeler(prompt_problematique(morceau, aujourdhui), modele, api_key)
+            reponse = appeler(prompt_problematique(morceau, aujourdhui, existants), modele, api_key)
             if isinstance(reponse, tuple):  # (contenu, usage) pour _appeler_avec_reprises
                 reponse = reponse[0]
             par_id = {d.get("id"): d for d in reponse.get("dossiers", []) if isinstance(d, dict)}
@@ -595,20 +539,89 @@ def problematiser(doc, nombre, modele, api_key, aujourdhui, appeler=None, lot=LO
     return doc
 
 
+# ---------------------------------------------------------------- regroupement des mêmes événements par le modèle
+
+POOL_FUSION = 80          # meilleurs sujets dont le modèle regroupe les doublons
+MAX_ARTICLES_FUSIONNES = 60
+
+
+def prompt_fusion(items):
+    lignes = [
+        "Voici des sujets repérés dans la presse aujourd'hui (titres en français ou en anglais). Plusieurs racontent le "
+        "MÊME événement ou la MÊME histoire (par exemple dix articles sur le résultat d'une même élection, ou la même "
+        "frontière fermée vue par deux médias). Regroupe ceux-là.",
+        "Règles : ne regroupe que les sujets qui ont les mêmes acteurs ET le même fait déclencheur. Deux événements "
+        "différents d'un même pays, ou deux angles très différents d'un même thème, restent séparés. En cas de doute, ne "
+        "regroupe pas.",
+        'Renvoie un JSON unique {"groupes": [["g3","g17"],["g5","g9","g22"]]} : uniquement les regroupements de 2 sujets '
+        "ou plus, chaque identifiant au plus une fois. {\"groupes\": []} s'il n'y a aucun doublon.",
+        "",
+        "SUJETS :",
+    ]
+    for it in items:
+        lignes.append(f"[{it['id']}] {it['titre']}  ({it['medias']} média(s))")
+    return "\n".join(lignes)
+
+
+def demander_fusions(items, modele, api_key, appeler=None):
+    """Demande au modèle quels sujets racontent le même événement. Renvoie une liste de listes d'identifiants."""
+    if appeler is None:
+        import enrich_sujets as en
+        appeler = lambda p, m, k: en._appeler_avec_reprises(  # noqa: E731
+            p, m, k, temperature=0.1, max_tokens=4000, timeout=180)
+    reponse = appeler(prompt_fusion(items), modele, api_key)
+    if isinstance(reponse, tuple):
+        reponse = reponse[0]
+    return (reponse or {}).get("groupes") or []
+
+
+def appliquer_fusions(groupes, listes):
+    """Réunit les groupes que le modèle donne comme un même événement. Identifiants inconnus ou répétés ignorés ;
+    une fusion qui dépasserait MAX_ARTICLES_FUSIONNES est refusée. Renvoie (nouveaux groupes, fusions appliquées)."""
+    par_id = {f"g{i + 1}": g for i, g in enumerate(groupes)}
+    pris, absorbes, appliquees = set(), set(), []
+    for liste in listes:
+        if not isinstance(liste, (list, tuple)):
+            continue
+        ids = [i for i in liste if i in par_id and i not in pris]
+        if len(ids) < 2:
+            continue
+        tete = par_id[ids[0]]
+        if sum(len(par_id[i]["articles"]) for i in ids) > MAX_ARTICLES_FUSIONNES:
+            continue
+        for i in ids:
+            pris.add(i)
+        for i in ids[1:]:
+            tete["articles"] = tete["articles"] + par_id[i]["articles"]
+            absorbes.add(i)
+        appliquees.append([par_id[i]["titre"] for i in ids])
+    return [g for i, g in par_id.items() if i not in absorbes], appliquees
+
+
 # ---------------------------------------------------------------- orchestration
 
-def veille(aujourdhui=None, limite=40, lecteur=lire_source, editions=None, sources=None):
+def veille(aujourdhui=None, limite=40, lecteur=lire_source, editions=None, sources=None, fusion=None):
     """Lit TOUS les flux une fois, regroupe, écarte le déjà traité, note et classe : un seul classement, tous domaines
-    mélangés. Le domaine de chaque sujet n'est PAS décidé ici : il l'est par le modèle (problematiser)."""
+    mélangés. Le domaine de chaque sujet n'est PAS décidé ici : il l'est par le modèle (problematiser).
+    `fusion(items)` (facultatif) renvoie les listes d'identifiants qui racontent le même événement : les groupes sont
+    alors réunis avant le classement final (voir demander_fusions)."""
     import controle_doublon as cd
     aujourdhui = aujourdhui or date.today()
     maintenant = datetime.now(timezone.utc)
     sources = SOURCES if sources is None else sources
     articles, pannes = lire_sources(sources, lecteur)
     editions = cd.editions_publiees() if editions is None else editions
-    nouveaux, vus = ecarter_deja_traites(fusionner_par_entites(regrouper(articles)), [t for _, t in editions])
-    classes = prioriser(nouveaux, themes_recents(editions, aujourdhui), maintenant, limite)
-    return candidats_json(classes, len(articles), pannes, len(sources), aujourdhui, vus)
+    nouveaux, vus = ecarter_deja_traites(regrouper(articles), [t for _, t in editions])
+    recents = themes_recents(editions, aujourdhui)
+    fusions = []
+    if fusion is not None:
+        pool = prioriser(nouveaux, recents, maintenant, POOL_FUSION)
+        items = [{"id": f"g{i + 1}", "titre": g["titre"], "medias": len(g["medias"])} for i, g in enumerate(pool)]
+        nouveaux, fusions = appliquer_fusions(pool, fusion(items))
+    classes = prioriser(nouveaux, recents, maintenant, limite)
+    doc = candidats_json(classes, len(articles), pannes, len(sources), aujourdhui, vus)
+    doc["fusions"] = fusions
+    return doc
 
 
 def bloc_prompt(doc, limite=15):
