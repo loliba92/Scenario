@@ -1,5 +1,6 @@
 import sys
 import unittest
+from datetime import date
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -195,6 +196,53 @@ class DomaineDeterminePartLeModeleTest(unittest.TestCase):
         _, journal = al.traiter(data, self.doc(cs), date(2026, 11, 30), True, ctx(stocks={}, ajouts={}, fiches=[]))
         self.assertEqual([x["decision"] for x in journal], ["ajouté", "ajouté", "écarté"])
         self.assertIn("limite", journal[2]["motif"])
+
+
+class PeremptionTest(unittest.TestCase):
+    def donnees(self):
+        def e(i, **kw):
+            base = {"type": "sujet", "id": i, "titre": f"Sujet {i} ?", "statut": "a_traiter", "validation": "valide",
+                    "note": al.PREFIXE_PROVENANCE + " du 2026-11-10 ...", "ajoute_le": "2026-11-10"}
+            base.update(kw)
+            return base
+        return {"sections": [{"cle": "sport", "titre": "sport", "entrees": [
+            e("vieux-flux"),                                             # à périmer
+            e("recent-flux", ajoute_le="2026-11-25"),                    # 6 jours : reste valide
+            e("vieux-ancien", note="Ajouté automatiquement (recherche OpenRouter)"),   # ancienne méthode : intact
+            e("vieux-publie", statut="publie"),                          # publié : intact
+            e("deja-a-valider", validation="a_valider"),                 # déjà à valider : intact
+            e("sans-date", ajoute_le=None)]}]}
+
+    def test_seul_le_vieux_sujet_des_flux_est_perime(self):
+        d = self.donnees()
+        res = al.perimer(d, date(2026, 12, 1))
+        self.assertEqual([i for i, _ in res], ["vieux-flux"])
+        etat = {x["id"]: x["validation"] for x in d["sections"][0]["entrees"]}
+        self.assertEqual(etat, {"vieux-flux": "a_valider", "recent-flux": "valide", "vieux-ancien": "valide",
+                                "vieux-publie": "valide", "deja-a-valider": "a_valider", "sans-date": "valide"})
+
+    def test_la_note_dit_pourquoi(self):
+        d = self.donnees()
+        al.perimer(d, date(2026, 12, 1))
+        note = d["sections"][0]["entrees"][0]["note"]
+        self.assertIn("Repassé « à valider » le 2026-12-01", note)
+        self.assertTrue(note.startswith(al.PREFIXE_PROVENANCE))
+
+    def test_idempotent(self):
+        d = self.donnees()
+        al.perimer(d, date(2026, 12, 1))
+        self.assertEqual(al.perimer(d, date(2026, 12, 2)), [])
+
+    def test_la_limite_est_stricte(self):
+        d = self.donnees()
+        d["sections"][0]["entrees"][1]["ajoute_le"] = "2026-11-17"   # exactement 14 jours au 1er décembre
+        self.assertNotIn("recent-flux", [i for i, _ in al.perimer(d, date(2026, 12, 1))])
+
+    def test_un_sujet_perime_n_est_plus_eligible_pour_la_routine(self):
+        import sujets as sj
+        d = self.donnees()
+        al.perimer(d, date(2026, 12, 1))
+        self.assertFalse(sj.eligible(d["sections"][0]["entrees"][0]))
 
 
 class ProvenanceTest(unittest.TestCase):
