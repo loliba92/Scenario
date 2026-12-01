@@ -259,8 +259,12 @@ class ProvenanceTest(unittest.TestCase):
             self.assertIn(mot, n)
 
     def test_pas_de_point_virgule_dans_les_sources(self):  # séparateur de la vue Markdown (incident du 30 novembre)
-        for s in al.sources_de_depart(candidat(titre_brut="a ; b")):
-            self.assertNotIn(" ; ", s["titre"].replace("a ; b", ""))
+        c = candidat(articles=[{"source": "Le Monde — politique", "titre": "La droite divisée ; Philippe refuse la primaire",
+                                "lien": "https://exemple.fr/a", "resume": ""}])
+        titre = al.sources_de_depart(c)[0]["titre"]
+        self.assertNotIn(";", titre)
+        self.assertEqual(titre, "Le Monde — La droite divisée, Philippe refuse la primaire")
+
 
 
 if __name__ == "__main__":
