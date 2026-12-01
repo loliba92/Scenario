@@ -155,7 +155,10 @@ def sources_de_depart(candidat, maxi=4):
         if media in vus or not str(a.get("lien") or "").startswith("http"):
             continue
         vus.add(media)
-        out.append({"titre": f"{media} — {a['titre']}"[:200], "url": a["lien"]})
+        # Le « ; » sépare les sources dans la vue Markdown de la file : un titre d'article qui en contient couperait la source
+        # en deux à la relecture (incident du 30 novembre 2026). On le remplace par une virgule.
+        titre = re.sub(r"\s*;\s*", ", ", f"{media} — {a['titre']}")
+        out.append({"titre": titre[:200], "url": a["lien"]})
         if len(out) >= maxi:
             break
     return out
