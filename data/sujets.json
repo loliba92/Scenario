@@ -1,7 +1,7 @@
 {
   "version": 2,
   "meta": {
-    "md_sha256": "ed53f35af064af33c8a6cd44c26ebc0b123e4478a679af77a486fd63c8ec88c7"
+    "md_sha256": "c173cfe8501328848a73b9154e049964cc723a79ff1db1c35281519693993018"
   },
   "preambule": "# Sujets prioritaires — Scénario\n\nCe fichier pilote le choix des sujets. **Avant l'auto-sélection**, la routine lit ce fichier :\nelle prend le **premier sujet non coché** de la section qui correspond au **registre du jour**,\nle traite (en gardant le format et les restrictions habituelles), puis **coche la case**.\nSi la section du jour est vide ou tout est coché → elle repasse en **auto-sélection normale**.\n\n**Comment l'utiliser :**\n- L'ordre = l'ordre de priorité (le sujet le plus haut est traité en premier).\n- `- [ ]` = à traiter · `- [x]` = déjà publié (la routine coche toute seule).\n- Ajoute / réordonne / supprime des lignes quand tu veux.\n- Une ligne dans « 🔥 Priorité absolue » passe **avant tout**, quel que soit le jour.\n\n> **Règle d'or — ne jamais l'oublier.** Chaque sujet est une **problématique à issue ouverte**, avec **3 scénarios derrière** (favorable / stable / dégradé). L'accroche peut être courte et percutante pour attraper le lecteur, mais la question posée doit **toujours pouvoir se trancher en trois scénarios chiffrés** — sinon, ce n'est pas un sujet pour Scénario.\n\n**Chaque sujet est un DOSSIER** (depuis le 1er octobre 2026) : sous sa ligne, des commentaires étiquetés donnent son\n`id`, son `contexte` (ce qui se passe, à vérifier), son `rationnel` (pourquoi ce sujet, pourquoi l'issue est ouverte),\nses `mots-clés` (de quoi chercher les articles), ses scénarios en brouillon, ses pistes de sources. Quand tu retiens un\nsujet : recopie son `id` exact dans `sujet.origine_id` du brief, lance tes recherches avec ses mots-clés, et vérifie ses\nfaits (jamais recopiés sans confirmation). `python scripts/edition/sujets.py prochain` affiche le dossier du sujet du jour.\n\n---",
   "sections": [
@@ -2640,11 +2640,11 @@
           ],
           "origine": "veille",
           "note": "Origine : flux RSS du 2026-12-01 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 6 média(s) : 20 Minutes, Allociné, BFM TV, France Info, Le Figaro, Le Monde. Pays : FR. Registre de veille : france. Score de priorité 92/100 (rang 10). Titre d'origine : « «C’est clairement un échec» : après le dîner des candidats de la droite et du centre autour de Gérard Larcher, l’impasse demeure ». Articles de départ : https://www.lemonde.fr/politique/article/2026/12/01/presidentielle-2027-les-divergences-demeurent-entre-les-candidats-du-centre-et-de-la-droite-a-l-issue-d-une-reunion-autour-de-gerard-larcher_6816880_823448.html | https://www.lefigaro.fr/elections/presidentielles/c-est-clairement-un-echec-apres-le-diner-des-candidats-de-la-droite-et-du-centre-autour-de-gerard-larcher-l-impasse-demeure-20261130 | https://www.franceinfo.fr/elections/a-ce-stade-les-divergences-demeurent-gerard-larcher-dresse-un-constat-d-echec-apres-le-diner-qu-il-a-organise-entre-les-candidats-du-centre-et-de-la-droite-a-la-presidentielle_8307084.html#xtor=RSS-3-[lestitres] | https://www.bfmtv.com/replay-emissions/bfm-grand-soir/video-primaire-les-divergences-demeurent-larcher-30-11_VN-202611300925.html. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
-          "donnees": null,
+          "donnees": "[relevé du 2026-12-01] Intentions de vote pour la présidentielle 2027 (unité : %). Marine Le Pen = 33 (novembre 2026) ; Jean-Luc Mélenchon = 22 (novembre 2026) ; David Lisnard = 18 (novembre 2026). Sources : https://www.cnews.fr/france/2026-11-30/presidentielle-2027-david-lisnard-monte-18-dintentions-de-vote-sil-est-candidat ; https://www.leparisien.fr/elections/presidentielle/presidentielle-2027-le-pen-toujours-en-tete-melenchon-a-plus-de-20-lisnard-plus-que-jamais-3e-homme-les-enseignements-dun-nouveau-sondage-30-11-2026-QH3U44JDGNBXNK2FPPHNBCSGK4.php ; https://cluster17.com/author/cluster-17/",
           "ajoute_le": "2026-12-01",
           "publie_le": null,
           "edition": null,
-          "enrichi_le": null
+          "enrichi_le": "2026-12-01"
         },
         {
           "type": "sujet",
