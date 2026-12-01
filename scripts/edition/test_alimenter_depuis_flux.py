@@ -74,6 +74,11 @@ class PortesTest(unittest.TestCase):
         self.assertFalse(ok)
         self.assertIn("mots-clés", m)
 
+    def test_mots_cles_en_lettres_refuses(self):
+        ok, m = al.appliquer_portes(vf.GEO, candidat(dossier=dossier(mots_cles=list("Espagne élections"))), ctx())
+        self.assertFalse(ok)
+        self.assertIn("mots-clés", m)
+
     def test_contexte_sans_chiffre_refuse(self):
         sans = "Le gouvernement sortant démissionne et les partis de droite négocient une coalition entre eux pour gouverner, " * 3
         ok, m = al.appliquer_portes(vf.GEO, candidat(dossier=dossier(contexte=sans)), ctx())

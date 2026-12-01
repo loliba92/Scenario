@@ -91,7 +91,7 @@ def dossier_complet(d):
         m.append(f"contexte (au moins {MIN_CONTEXTE} caractères)")
     if len(str(d.get("rationnel") or "").strip()) < MIN_RATIONNEL or not str(d["rationnel"]).startswith("La question"):
         m.append(f"rationnel (au moins {MIN_RATIONNEL} caractères, commençant par « La question : »)")
-    if len([k for k in d.get("mots_cles") or [] if str(k).strip()]) < MIN_MOTS_CLES:
+    if len(vf.liste_mots_cles(d.get("mots_cles"))) < MIN_MOTS_CLES:
         m.append(f"mots-clés (au moins {MIN_MOTS_CLES})")
     if len(set(re.findall(r"\d[\d\s.,]*\d|\d", str(d.get("contexte") or "")))) < MIN_CHIFFRES:
         m.append(f"au moins {MIN_CHIFFRES} chiffres ou dates dans le contexte")
@@ -208,7 +208,7 @@ def traiter(data, doc, today, dry_run, ctx):
                                ajoute_le=today.isoformat(), note=provenance(c, final, today),
                                question=d.get("question") or None, contexte=d["contexte"].strip(),
                                rationnel=d["rationnel"].strip(), a_verifier=d.get("a_verifier") or None,
-                               mots_cles=[str(k).strip() for k in d["mots_cles"] if str(k).strip()],
+                               mots_cles=vf.liste_mots_cles(d["mots_cles"]),
                                scenarios=d["scenarios"], sources=sources_de_depart(c))
                 entree["id"] = e["id"]
             ajoutes.append({"date": today.isoformat(), "registre": libelle, "section": libelle,

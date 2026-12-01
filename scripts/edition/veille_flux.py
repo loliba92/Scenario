@@ -537,6 +537,25 @@ def prompt_problematique(candidats, aujourdhui):
     return "\n".join(lignes)
 
 
+def liste_mots_cles(valeur):
+    """Mots-clés propres, sans doublon. Le modèle renvoie parfois un TEXTE (« Espagne, élections, Vox ») au lieu d'une
+    liste : on le découpe sur « ; » « , » et les retours à la ligne, au lieu de l'éclater en lettres (défaut du
+    1er décembre 2026 : des sujets sont entrés avec des mots-clés réduits à des caractères)."""
+    if isinstance(valeur, str):
+        morceaux = re.split(r"[;,\n]", valeur)
+    elif isinstance(valeur, (list, tuple)):
+        morceaux = [m for x in valeur for m in (re.split(r"[;\n]", x) if isinstance(x, str) else [str(x)])]
+    else:
+        morceaux = []
+    vus, out = set(), []
+    for m in morceaux:
+        m = m.strip(" \t\"'«»-•")
+        if len(m) >= 2 and m.lower() not in vus:
+            vus.add(m.lower())
+            out.append(m)
+    return out
+
+
 def _dossier_propre(d):
     dossier = {k: d.get(k) for k in CHAMPS_DOSSIER}
     dossier["retenu"] = bool(dossier["retenu"])
@@ -544,7 +563,7 @@ def _dossier_propre(d):
         dossier["note_enjeu"] = max(0, min(5, int(dossier["note_enjeu"])))
     except (TypeError, ValueError):
         dossier["note_enjeu"] = 0
-    dossier["mots_cles"] = list(dossier["mots_cles"] or [])
+    dossier["mots_cles"] = liste_mots_cles(dossier["mots_cles"])
     sc = dossier["scenarios"] or {}
     dossier["scenarios"] = {k: sc.get(k, "") for k in ("favorable", "stable", "degrade")}
     if dossier["retenu"] and not str(dossier["rationnel"] or "").startswith("La question"):
