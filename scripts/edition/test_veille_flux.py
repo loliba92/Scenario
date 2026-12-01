@@ -111,6 +111,27 @@ class RegroupementTest(unittest.TestCase):
         self.assertEqual(len(vf.fusionner_par_entites(gs)), 6)
 
 
+class MotsClesTest(unittest.TestCase):
+    def test_un_texte_est_decoupe_et_non_eclate_en_lettres(self):
+        self.assertEqual(vf.liste_mots_cles("Espagne, élections législatives 2026 ; PP Vox\nAbascal"),
+                         ["Espagne", "élections législatives 2026", "PP Vox", "Abascal"])
+
+    def test_liste_nettoyee_sans_doublon(self):
+        self.assertEqual(vf.liste_mots_cles([" Vox ", "vox", "a", "Feijóo"]), ["Vox", "Feijóo"])
+
+    def test_valeur_inattendue(self):
+        self.assertEqual(vf.liste_mots_cles(None), [])
+        self.assertEqual(vf.liste_mots_cles(42), [])
+
+    def test_dossier_recu_avec_mots_cles_en_texte(self):
+        d = JsonTest().doc()
+        rep = {"dossiers": [{"id": d["candidats"][0]["id"], "retenu": True, "rationnel": "La question : x ?",
+                             "mots_cles": "Duterte, CPI, Philippines, justice internationale",
+                             "scenarios": {"favorable": "a", "stable": "b", "degrade": "c"}}]}
+        vf.problematiser(d, 1, "m", "k", date(2026, 12, 1), appeler=lambda p, m, k: rep)
+        self.assertEqual(d["candidats"][0]["dossier"]["mots_cles"], ["Duterte", "CPI", "Philippines", "justice internationale"])
+
+
 class ClassementGlobalTest(unittest.TestCase):
     def test_un_seul_classement_tous_domaines_melanges(self):
         def lecteur(src):
