@@ -1600,6 +1600,16 @@ préférée pour son registre déjà simplifié.*
 
 *Phrase à retenir de l'édition du 2026-12-01 (archives/2026-12-01.html), reprise mot pour mot — voir docs/ARCHITECTURE.md, script scripts/pub/generate_daily_pub.py.*
 
+### chiffre-2026-12-02
+- eyebrow: LE SAVIEZ-VOUS
+- stat: 33 %
+- message: Avec Marine Le Pen en tête à 33 % des intentions de vote en novembre 2026, la droite et le centre risquent l'élimination sans accord d'union.
+- attribution: — lesscenarios.fr, 2 décembre 2026
+- cta: 👉 Abonne-toi, un chiffre qui marque chaque jour
+- source: https://lesscenarios.fr/archives/2026-12-02.html
+
+*Phrase à retenir de l'édition du 2026-12-02 (archives/2026-12-02.html), reprise mot pour mot — voir docs/ARCHITECTURE.md, script scripts/pub/generate_daily_pub.py.*
+
 ## 6. Soutenez Scénario — Buy Me a Coffee `[repliée dans manifeste le 18 août]`
 
 *Créée le 18 août comme catégorie séparée (samedi), puis repliée le même
