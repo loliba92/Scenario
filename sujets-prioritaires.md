@@ -548,7 +548,7 @@ faits (jamais recopiés sans confirmation). `python scripts/edition/sujets.py pr
 
 
 ## Actualité & politique française — mercredi
-- [ ] Présidentielle 2027 : la droite et le centre peuvent-ils s'unir derrière un candidat ? [Actu. française]
+- [x] Présidentielle 2027 : la droite et le centre peuvent-ils s'unir derrière un candidat ? [Actu. française]
   <!-- id: actualite-francaise-presidentielle-2027-la-droite-et-le-centre -->
   <!-- question: D'ici avril 2027, les candidats de la droite et du centre parviendront-ils à désigner un candidat unique pour l'élection présidentielle française ? -->
   <!-- contexte: Le 30 novembre 2026, Gérard Larcher, président du Sénat, réunit Gabriel Attal, David Lisnard, Bruno Retailleau et Édouard Philippe pour tenter de trouver un mode de départage en vue d'une candidature unique à la présidentielle d'avril 2027. À l'issue du dîner, Larcher déclare que « les divergences demeurent ». Édouard Philippe confirme son opposition à un système de départage. Les quatre candidats sont déclarés ou probables pour l'élection. -->
