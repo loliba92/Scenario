@@ -2,6 +2,31 @@
   "_comment": "Revue de presse — un objet par jour, articles croisés pendant la recherche éditoriale (docs/routine-prompt.md, étape 3), jamais liés au sujet du jour lui-même. Champ 'image' = og:image du média d'origine (hotlink assumé, jamais téléchargée/hébergée chez nous — voir docs/routine-prompt.md pour le choix et ses limites) ; laisser vide si l'article n'a pas d'image exploitable. Régénère sources.html avec scripts/seo/generate_sources_page.py après chaque ajout. Domaines : voir la liste fermée de docs/tags.md.",
   "days": [
     {
+      "date": "2026-12-02",
+      "articles": [
+        {
+          "title": "Présidentielle 2027 : les « divergences » demeurent entre les candidats du centre et de la droite à l'issue d'une réunion autour de Gérard Larcher",
+          "source": "Le Monde",
+          "url": "https://www.lemonde.fr/politique/article/2026/12/01/presidentielle-2027-les-divergences-demeurent-entre-les-candidats-du-centre-et-de-la-droite-a-l-issue-d-une-reunion-autour-de-gerard-larcher_6816880_823448.html",
+          "image": null,
+          "lang": "fr",
+          "domain": "politique-institutions",
+          "summary": "Compte-rendu détaillé de la réunion du 30 novembre 2026 organisée par Gérard Larcher, avec les positions de chaque candidat et l'analyse des divergences qui persistent.",
+          "read_minutes": 3
+        },
+        {
+          "title": "«C'est clairement un échec» : après le dîner des candidats de la droite et du centre autour de Gérard Larcher, l'impasse demeure",
+          "source": "Le Figaro",
+          "url": "https://www.lefigaro.fr/elections/presidentielles/c-est-clairement-un-echec-apres-le-diner-des-candidats-de-la-droite-et-du-centre-autour-de-gerard-larcher-l-impasse-demeure-20261130",
+          "image": "https://i.f1g.fr/media/cms/1200x630_crop/2026/12/01/8c8c0cb83a2bffefd8963b509c30374b3af46ac81338dd2d6e01b6294e7cf9e1.png",
+          "lang": "fr",
+          "domain": "politique-institutions",
+          "summary": "Analyse du Figaro sur l'échec de la réunion et les perspectives pour la présidentielle 2027, avec les déclarations de chaque candidat.",
+          "read_minutes": 3
+        }
+      ]
+    },
+    {
       "date": "2026-12-01",
       "articles": [
         {
