@@ -29,7 +29,7 @@ Site `sc-domain:lesscenarios.fr` · données Google du 2026-11-02 au 2026-11-29 
 - Visibilité en hausse : 189 impressions sur les 14 derniers jours contre 150 avant.
 - 7 pages principales indexées : `/`, `/archives.html`, `/guide-pedagogique.html`, `/le-projet.html`, `/sources.html`, `/glossaire.html`.
 - 23 éditions indexées par Google.
-- Plan du site `/sitemap.xml` lu par Google sans erreur (267 adresses envoyées).
+- Plan du site `/sitemap.xml` lu par Google sans erreur (269 adresses envoyées).
 - Plan du site `/sitemap-news.xml` lu par Google sans erreur (4 adresses envoyées).
 - Balises des 131 éditions en français conformes : titres sans coupure, descriptions de 100 à 160 caractères, un seul titre principal, canonique présente, toutes dans le plan du site.
 - Balises des 93 éditions en anglais conformes : titres sans coupure, descriptions de 100 à 160 caractères, un seul titre principal, canonique présente, toutes dans le plan du site.
