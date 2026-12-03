@@ -192,6 +192,7 @@ liste à la main (seul l'ordre/l'ajout automatique compte), sauf pour rayer
 un sujet devenu manifestement sans suite (voir marche à suivre dans
 `docs/ARCHITECTURE.md`).
 
+- 03.12.2026 — [Bulle immobilière commerciale : va-t-elle éclater en Europe ?](../archives/2026-12-03.html)
 - 02.12.2026 — [Présidentielle 2027 : la droite et le centre peuvent-ils s'unir ?](../archives/2026-12-02.html)
 - 01.12.2026 — [Fusion nucléaire : la promesse enfin tenue ?](../archives/2026-12-01.html)
 - 30.11.2026 — [Ormuz : la mer sous clé iranienne](../archives/2026-11-30.html)
