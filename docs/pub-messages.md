@@ -1610,6 +1610,16 @@ préférée pour son registre déjà simplifié.*
 
 *Phrase à retenir de l'édition du 2026-12-02 (archives/2026-12-02.html), reprise mot pour mot — voir docs/ARCHITECTURE.md, script scripts/pub/generate_daily_pub.py.*
 
+### chiffre-2026-12-03
+- eyebrow: LE SAVIEZ-VOUS
+- stat: -0,2 %
+- message: Au troisième trimestre 2026, les prix des bureaux ont reculé de -0,2 % à Paris et de -0,1 % à Berlin face aux taux élevés de la BCE.
+- attribution: — lesscenarios.fr, 3 décembre 2026
+- cta: 👉 Abonne-toi, un chiffre qui marque chaque jour
+- source: https://lesscenarios.fr/archives/2026-12-03.html
+
+*Phrase à retenir de l'édition du 2026-12-03 (archives/2026-12-03.html), reprise mot pour mot — voir docs/ARCHITECTURE.md, script scripts/pub/generate_daily_pub.py.*
+
 ## 6. Soutenez Scénario — Buy Me a Coffee `[repliée dans manifeste le 18 août]`
 
 *Créée le 18 août comme catégorie séparée (samedi), puis repliée le même
