@@ -1373,7 +1373,7 @@ faits (jamais recopiés sans confirmation). `python scripts/edition/sujets.py pr
   <!-- origine: veille -->
   <!-- enrichi: 2026-11-20 -->
   <!-- note: Ajouté automatiquement le 2026-11-10 (recherche OpenRouter, voir scripts/edition/generate_hot_topics.py) — à valider avant de passer en priorité. -->
-- [ ] La bulle immobilière commerciale va-t-elle éclater en Europe ? [économie & immobilier]
+- [x] La bulle immobilière commerciale va-t-elle éclater en Europe ? [économie & immobilier]
   <!-- id: economie-la-bulle-immobiliere-commerciale-va-t-elle -->
   <!-- contexte: Les prix des bureaux et centres commerciaux chutent de 15 % en un an dans plusieurs capitales européennes. La demande en baisse et les taux élevés fragilisent les investisseurs. -->
   <!-- rationnel: La question : Les marchés peuvent-ils absorber la correction sans crise systémique, ou va-t-on vers une vague de faillites ? Les scénarios dépendent de la flexibilité des acteurs et des politiques monétaires. L'enjeu pour la France est la stabilité financière et l'emploi dans le secteur. -->
