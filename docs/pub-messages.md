@@ -1620,6 +1620,16 @@ préférée pour son registre déjà simplifié.*
 
 *Phrase à retenir de l'édition du 2026-12-03 (archives/2026-12-03.html), reprise mot pour mot — voir docs/ARCHITECTURE.md, script scripts/pub/generate_daily_pub.py.*
 
+### chiffre-2026-12-04
+- eyebrow: LE SAVIEZ-VOUS
+- stat: 19,25 %
+- message: Les nouvelles cellules solaires organiques atteignent 19,25 % de rendement, mais leur durée de vie de 3 à 5 ans bride encore leur compétition face au silicium.
+- attribution: — lesscenarios.fr, 4 décembre 2026
+- cta: 👉 Abonne-toi, un chiffre qui marque chaque jour
+- source: https://lesscenarios.fr/archives/2026-12-04.html
+
+*Phrase à retenir de l'édition du 2026-12-04 (archives/2026-12-04.html), reprise mot pour mot — voir docs/ARCHITECTURE.md, script scripts/pub/generate_daily_pub.py.*
+
 ## 6. Soutenez Scénario — Buy Me a Coffee `[repliée dans manifeste le 18 août]`
 
 *Créée le 18 août comme catégorie séparée (samedi), puis repliée le même
