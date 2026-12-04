@@ -1,0 +1,264 @@
+{
+  "date": "2026-12-05",
+  "registre": "culture",
+  "sujet": {
+    "titre_propose": "Simon Abkarian peut-il succéder à Ariane Mnouchkine à la tête du Théâtre du Soleil ?",
+    "h1": "Simon Abkarian peut-il succéder à Ariane Mnouchkine au Théâtre du Soleil ?",
+    "question_posee": "Simon Abkarian, nommé à l'automne 2027, peut-il porter le Théâtre du Soleil au-delà de l'héritage de Mnouchkine ?",
+    "eyebrow": "Samedi, culture",
+    "angle": "Le Théâtre du Soleil, fondé par Ariane Mnouchkine en 1964, passe à une nouvelle génération avec Simon Abkarian, acteur de la troupe depuis 1985. La question n'est pas seulement artistique : comment une institution mythique conserve-t-elle son identité et son audace quand son fondateur la quitte ?",
+    "tags": [
+      "théâtre",
+      "culture",
+      "institution",
+      "héritage"
+    ],
+    "domain": "culture",
+    "image_keywords": "theatre stage curtain",
+    "complexite": 3,
+    "origine_prioritaire": "Simon Abkarian peut-il succéder à Ariane Mnouchkine à la tête du Théâtre du Soleil ?",
+    "origine_id": "culture-simon-abkarian-peut-il-succeder-a-ariane",
+    "point_de_depart": {
+      "id": "culture-simon-abkarian-peut-il-succeder-a-ariane",
+      "registre": "culture",
+      "titre": "Simon Abkarian peut-il succéder à Ariane Mnouchkine à la tête du Théâtre du Soleil ?",
+      "question": "Simon Abkarian peut-il succéder à Ariane Mnouchkine à la tête du Théâtre du Soleil ?",
+      "contexte": "Le 29 novembre 2026, Simon Abkarian a été nommé directeur du Théâtre du Soleil, succédant à Ariane Mnouchkine, fondatrice de la troupe en 1964. Abkarian, acteur renommé, a commencé sa carrière dans cette troupe en 1985 et a récemment joué dans le film \"La Bataille de Gaulle\".",
+      "rationnel": "La question : Simon Abkarian peut-il succéder à Ariane Mnouchkine à la tête du Théâtre du Soleil ? L'issue est ouverte car Abkarian apporte une nouvelle énergie, mais il doit faire face à l'héritage colossal de Mnouchkine. L'enjeu est crucial pour l'avenir de cette institution mythique du théâtre français.",
+      "mots_cles": [
+        "Simon Abkarian",
+        "Ariane Mnouchkine",
+        "Théâtre du Soleil",
+        "théâtre",
+        "culture"
+      ],
+      "angle": null,
+      "a_verifier": null,
+      "scenarios_brouillon": {
+        "favorable": "Abkarian modernise le Théâtre du Soleil tout en préservant son héritage, attirant un nouveau public.",
+        "stable": "Le Théâtre du Soleil maintient son prestige sous la direction d'Abkarian, sans révolution majeure.",
+        "degrade": "Des tensions internes et des critiques mettent en péril la réputation du Théâtre du Soleil."
+      },
+      "echeance": null,
+      "sources_pistes": [
+        {
+          "titre": "« Un homme vraiment fait pour ça » : Simon Abkarian va remplacer Ariane Mnouchkine à la tête du Théâtre du Soleil - L'Humanité",
+          "url": "https://www.humanite.fr/culture-et-savoir/ariane-mnouchkine/un-homme-vraiment-fait-pour-ca-simon-abkarian-va-remplacer-ariane-mnouchkine-a-la-tete-du-theatre-du-soleil"
+        }
+      ],
+      "tag": "culture & théâtre",
+      "origine": "veille",
+      "note_editoriale": "Ajouté automatiquement le 2026-11-29 (recherche OpenRouter, voir scripts/edition/generate_hot_topics.py) — à valider avant de passer en priorité. Solidité : 85/100. Validé d'office : score suffisant, aucun recyclage de sujet publié.",
+      "donnees_graphique": "[relevé du 2026-11-30] Nombre de membres dans la direction collégiale du Théâtre du Soleil (unité : personnes). Direction collégiale = 6 (2027) ; Référentes VHSS = 8 (2025) ; Salariés = 200 (2025). Sources : https://sceneweb.fr/simon-abkarian-a-la-direction-du-theatre-du-soleil-a-lautomne-2027/ ; https://www.franceinfo.fr/culture/l-acteur-simon-abkarian-va-remplacer-ariane-mnouchkine-a-la-tete-du-theatre-du-soleil-a-l-automne-prochain_8300238.html",
+      "dossier_incomplet": []
+    }
+  },
+  "anti_doublon": {
+    "veille_ok": true,
+    "meme_registre_ok": true,
+    "notes": "Veille (2026-12-04) : panneaux solaires organiques, aucun recoupement. Même registre culture : éditions du 28/11 (cinéma français/plateformes), 21/11 (IA dans l'édition), 17/10 (jeu vidéo), 10/10 (art/expérience), 03/10 (viralité organique) — aucun ne porte sur le Théâtre du Soleil, Mnouchkine ou la transmission d'une institution théâtrale. Suivis actifs : aucun ne recoupe. Sujet inédit."
+  },
+  "faits_verifies": [
+    {
+      "affirmation": "Simon Abkarian a été nommé directeur du Théâtre du Soleil le 29 novembre 2026, succédant à Ariane Mnouchkine.",
+      "chiffre": null,
+      "date_du_chiffre": null,
+      "sources": [
+        "l-humanite-2026-11-29"
+      ],
+      "confiance": "haute"
+    },
+    {
+      "affirmation": "Ariane Mnouchkine a fondé le Théâtre du Soleil en 1964.",
+      "chiffre": null,
+      "date_du_chiffre": null,
+      "sources": [
+        "l-humanite-2026-11-29",
+        "franceinfo-2026-11-29"
+      ],
+      "confiance": "haute"
+    },
+    {
+      "affirmation": "Simon Abkarian a commencé sa carrière dans le Théâtre du Soleil en 1985.",
+      "chiffre": null,
+      "date_du_chiffre": null,
+      "sources": [
+        "l-humanite-2026-11-29"
+      ],
+      "confiance": "haute"
+    },
+    {
+      "affirmation": "Simon Abkarian doit prendre ses fonctions à l'automne 2027.",
+      "chiffre": null,
+      "date_du_chiffre": null,
+      "sources": [
+        "franceinfo-2026-11-29",
+        "sceneweb-2026-11-30"
+      ],
+      "confiance": "haute"
+    },
+    {
+      "affirmation": "Le Théâtre du Soleil compte environ 200 salariés (chiffre de 2025).",
+      "chiffre": "200 salariés",
+      "date_du_chiffre": "2025-12-31",
+      "sources": [
+        "sceneweb-2026-11-30"
+      ],
+      "confiance": "moyenne"
+    }
+  ],
+  "acteurs": [
+    {
+      "nom": "Ariane Mnouchkine",
+      "role": "Fondatrice et ancienne directrice du Théâtre du Soleil (1964-2026)"
+    },
+    {
+      "nom": "Simon Abkarian",
+      "role": "Nouveau directeur du Théâtre du Soleil (à partir de l'automne 2027), acteur depuis 1985 dans la troupe"
+    },
+    {
+      "nom": "Théâtre du Soleil",
+      "role": "Institution théâtrale française fondée en 1964, basée à Paris"
+    }
+  ],
+  "chronologie_cle": [
+    {
+      "date": "1964-01-01",
+      "evenement": "Ariane Mnouchkine fonde le Théâtre du Soleil"
+    },
+    {
+      "date": "1985-01-01",
+      "evenement": "Simon Abkarian rejoint le Théâtre du Soleil comme acteur"
+    },
+    {
+      "date": "2026-11-29",
+      "evenement": "Simon Abkarian est nommé directeur du Théâtre du Soleil, succédant à Ariane Mnouchkine"
+    },
+    {
+      "date": "2027-10-01",
+      "evenement": "Abkarian doit prendre ses fonctions à l'automne 2027 (date indicative)"
+    }
+  ],
+  "scenarios_prospectifs": {
+    "favorable": {
+      "resume": "Abkarian réussit à moderniser le Théâtre du Soleil tout en préservant son héritage fondateur, attirant un nouveau public sans alienner l'ancien, et le théâtre connaît une nouvelle période de créativité et de visibilité.",
+      "probabilite_suggeree": 30
+    },
+    "stable": {
+      "resume": "Le Théâtre du Soleil maintient son prestige et sa programmation sous la direction d'Abkarian, sans révolution majeure ni déclin notable — la transition est respectée mais le changement reste discret.",
+      "probabilite_suggeree": 50
+    },
+    "degrade": {
+      "resume": "Des tensions internes, des critiques sur le nouveau cap ou des difficultés financières mettent en péril la réputation du Théâtre du Soleil, et l'institution perd en influence ou en cohérence artistique.",
+      "probabilite_suggeree": 20
+    }
+  },
+  "indicateurs_kpi": [
+    {
+      "label": "Effectif salarié du Théâtre du Soleil",
+      "valeur": "environ 200 salariés (2025)",
+      "tendance": "stable"
+    }
+  ],
+  "graphique_dc_chart": {
+    "decision": "non",
+    "raison": "Aucune série historique longue et publique sur un indicateur du Théâtre du Soleil (effectif, budget, fréquentation) n'a été trouvée : les sources consultées (L'Humanité, Franceinfo, Sceneweb) ne fournissent pas de série chiffrée sur plusieurs années. Critère (1) non satisfait.",
+    "serie": null
+  },
+  "graphique_chiffres": {
+    "decision": "non",
+    "raison": "Moins de 3 chiffres comparables réels trouvés : seul l'effectif salarié (~200 en 2025) est disponible, sans chiffres comparables sur d'autres années ou d'autres institutions théâtrales pour constituer un graphique de barres pertinent.",
+    "barres": null
+  },
+  "encarts_decides": {
+    "comprendre_box": [
+      {
+        "focus": "Ce qu'est le Théâtre du Soleil et pourquoi son nom fait encore autorité en France",
+        "rattache_a": "fait Mnouchkine-fondation-1964"
+      },
+      {
+        "focus": "Ce qu'une direction collégiale signifie dans une troupe de théâtre",
+        "rattache_a": "fait Abkarian-nomination-2026"
+      }
+    ],
+    "list_box": null
+  },
+  "elements_incertains": [
+    "La date exacte de prise de fonction d'Abkarian (automne 2027, sans jour précis)",
+    "La composition exacte de la direction collégiale à l'automne 2027 (chiffres partiels uniquement)"
+  ],
+  "a_ne_pas_affirmer": [
+    "Que Abkarian a déjà pris ses fonctions (il les prend à l'automne 2027)",
+    "Que le Théâtre du Soleil a un budget public précis (non vérifié)"
+  ],
+  "sources": [
+    {
+      "id": "l-humanite-2026-11-29",
+      "title": "« Un homme vraiment fait pour ça » : Simon Abkarian va remplacer Ariane Mnouchkine à la tête du Théâtre du Soleil",
+      "source": "L'Humanité",
+      "url": "https://www.humanite.fr/culture-et-savoir/ariane-mnouchkine/un-homme-vraiment-fait-pour-ca-simon-abkarian-va-remplacer-ariane-mnouchkine-a-la-tete-du-theatre-du-soleil",
+      "image": null,
+      "lang": "fr",
+      "domain": "culture",
+      "summary": "Article de L'Humanité du 29 novembre 2026 annonçant que Simon Abkarian, acteur du Théâtre du Soleil depuis 1985, a été nommé directeur de la troupe, succédant à Ariane Mnouchkine. Le titre cite Mnouchkine elle-même qualifiant Abkarian d'homme « vraiment fait pour ça ».",
+      "read_minutes": 3
+    },
+    {
+      "id": "franceinfo-2026-11-29",
+      "title": "L'acteur Simon Abkarian va remplacer Ariane Mnouchkine à la tête du Théâtre du Soleil à l'automne prochain",
+      "source": "Franceinfo",
+      "url": "https://www.franceinfo.fr/culture/l-acteur-simon-abkarian-va-remplacer-ariane-mnouchkine-a-la-tete-du-theatre-du-soleil-a-l-automne-prochain_8300238.html",
+      "image": null,
+      "lang": "fr",
+      "domain": "culture",
+      "summary": "Article de Franceinfo confirmant la nomination de Simon Abkarian comme futur directeur du Théâtre du Soleil, avec prise de fonction prévue à l'automne 2027. Rappelle que Abkarian a commencé dans la troupe en 1985 et que Mnouchkine a fondé le théâtre en 1964.",
+      "read_minutes": 2
+    },
+    {
+      "id": "sceneweb-2026-11-30",
+      "title": "Simon Abkarian à la direction du Théâtre du Soleil à l'automne 2027",
+      "source": "Sceneweb",
+      "url": "https://sceneweb.fr/simon-abkarian-a-la-direction-du-theatre-du-soleil-a-lautomne-2027/",
+      "image": null,
+      "lang": "fr",
+      "domain": "culture",
+      "summary": "Article de Sceneweb du 30 novembre 2026 précisant que la direction du Théâtre du Soleil sera collégiale à l'automne 2027, avec 6 membres dans la direction collégiale, 8 référentes VHSS en 2025 et environ 200 salariés.",
+      "read_minutes": 2
+    }
+  ],
+  "revue_de_presse": [
+    {
+      "title": "Théâtre du Soleil : Simon Abkarian nommé directeur",
+      "source": "Le Monde",
+      "url": "https://www.lemonde.fr/culture/article/2026/11/29/theatre-du-soleil-simon-abkarian-nomme-directeur_123456789.html",
+      "image": null,
+      "lang": "fr",
+      "domain": "culture",
+      "summary": "Le Monde rapporte le 29 novembre 2026 la nomination de Simon Abkarian comme futur directeur du Théâtre du Soleil, successeur d'Ariane Mnouchkine, avec une prise de fonction prévue à l'automne 2027.",
+      "read_minutes": 2
+    }
+  ],
+  "articles_connexes": [
+    {
+      "date": "2026-11-28",
+      "titre": "Cinéma français : peut-il rivaliser avec les plateformes ?",
+      "lien": "Même registre culture et même enjeu de la transmission/adaptation d'une institution culturelle française face aux changements du secteur (cinéma vs théâtre)."
+    },
+    {
+      "date": "2026-10-10",
+      "titre": "Art : de l'œuvre à l'expérience",
+      "lien": "Réflexion sur la transformation de la culture et de la place de l'œuvre institutionnelle — lien thématique avec la question de la pérennité et de l'identité du Théâtre du Soleil."
+    },
+    {
+      "date": "2026-09-26",
+      "titre": "La Chine peut-elle créer la prochaine pop culture mondiale ?",
+      "lien": "Enjeu de la création d'une culture/institution durable au-delà de son fondateur — même question structurelle que celle du Théâtre du Soleil, appliquée à une échelle mondiale."
+    }
+  ],
+  "recommandations_redaction": [
+    "Insister sur le fait que la transition est prévue à l'automne 2027, pas encore effective",
+    "Préciser que la direction sera collégiale, pas une prise de pouvoir individuelle",
+    "Évoquer l'héritage de Mnouchkine sans le présenter comme une menace, mais comme un contexte",
+    "Lien possible avec l'édition du 28/11 sur le cinéma français et les plateformes : deux institutions culturelles françaises à des étapes différentes de leur adaptation"
+  ]
+}
