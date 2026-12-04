@@ -800,7 +800,7 @@ faits (jamais recopiés sans confirmation). `python scripts/edition/sujets.py pr
 
 
 ## Sciences — vendredi (climat & écologie, espace, IA, médecine, énergie…)
-- [ ] Les panneaux solaires organiques peuvent-ils rivaliser avec le silicium ? [sciences & énergie]
+- [x] Les panneaux solaires organiques peuvent-ils rivaliser avec le silicium ? [sciences & énergie]
   <!-- id: sciences-les-panneaux-solaires-organiques-peuvent-ils -->
   <!-- contexte: Le 29 novembre 2026, des scientifiques de l'Université fédérale de l'Oural, en collaboration avec des chercheurs chinois et sud-coréens, ont annoncé avoir créé des panneaux solaires organiques avec un rendement de conversion énergétique de 19,25 %, proche des panneaux au silicium (20-24 %). Ces panneaux sont flexibles, légers et peuvent être utilisés sur des surfaces courbes. -->
   <!-- rationnel: La question : Les panneaux solaires organiques peuvent-ils rivaliser avec le silicium ? L'issue est ouverte car ces panneaux offrent des avantages en termes de flexibilité et de poids, mais leur durée de vie (3-5 ans) reste inférieure à celle du silicium (25 ans). L'enjeu est crucial pour la transition énergétique et le développement des énergies renouvelables. -->
