@@ -253,6 +253,21 @@ class CompletudeTest(unittest.TestCase):
         self.assertNotIn("Sujet urge", ids, "un sujet publié n'est pas à enrichir")
 
 
+class ChampEnListeTest(unittest.TestCase):
+    """Le 4 décembre 2026, un champ « à vérifier » renvoyé en liste par le modèle a fait planter l'enregistrement."""
+
+    def test_liste_acceptee_comme_texte(self):
+        self.assertEqual(sj._texte(["chiffre à recouper", "date à confirmer"]), "chiffre à recouper ; date à confirmer")
+        self.assertEqual(sj._texte([]), "")
+        self.assertEqual(sj._texte(None), "")
+
+    def test_rendu_md_avec_champ_liste(self):
+        d = sj.parse_md(mini_md())
+        e = par_debut(d, "La Chine")
+        e["a_verifier"] = ["parts de marché", "budget"]
+        self.assertIn("parts de marché ; budget", sj.render_md(d))
+
+
 class CocherTest(unittest.TestCase):
     def setUp(self):
         self.d = sj.parse_md(mini_md())

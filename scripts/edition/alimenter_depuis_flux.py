@@ -263,7 +263,7 @@ def traiter(data, doc, today, dry_run, ctx):
                 e = sj.ajouter(data, cle, d["accroche"].strip(), tag=libelle, validation="valide", origine="veille",
                                ajoute_le=today.isoformat(), note=provenance(c, final, today),
                                question=d.get("question") or None, contexte=d["contexte"].strip(),
-                               rationnel=d["rationnel"].strip(), a_verifier=d.get("a_verifier") or None,
+                               rationnel=d["rationnel"].strip(), a_verifier=sj._texte(d.get("a_verifier")) or None,
                                mots_cles=vf.liste_mots_cles(d["mots_cles"]),
                                scenarios=d["scenarios"], sources=sources_de_depart(c))
                 entree["id"] = e["id"]
