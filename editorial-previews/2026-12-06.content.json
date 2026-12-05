@@ -1,0 +1,176 @@
+{
+  "h1": "Sport : le réel perd-il du terrain ?",
+  "question_text": "Le sport existe physiquement — un corps, une distance, une douleur, un lieu, un instant — mais on le consomme surtout à travers sa représentation (écran, statistiques, replay, simulation). À mesure qu'on améliore cette représentation, s'éloigne-t-on de l'expérience réelle du sport ?",
+  "section_title": "Trois regards sur la place du réel dans le sport moderne",
+  "dek": [
+    "Sur une pelouse ou sur une piste, le sport reste d'abord une épreuve physique brute. Il exige un corps en mouvement, une fatigue mesurable, un adversaire en chair et en os et un lieu précis. Pourtant, la très grande majorité du public ne touche jamais à ce terrain. Elle découvre les rencontres à travers des retransmissions télévisées, des statistiques en direct, des ralentis décortiqués sous plusieurs angles et des résumés sur smartphone. Cette médiation technique façonne désormais l'émotion sportive bien plus que la présence directe.",
+    "Loin de vider les tribunes, cette numérisation cohabite pour l'instant avec une ferveur physique intacte. En France, la Ligue de Football Professionnel<a class=\"lex-ref\" href=\"#lex-lfp\" aria-label=\"Voir la définition dans le lexique\">*</a> a ainsi enregistré lors de la saison 2025-2026 un taux de remplissage record de <strong>87,4 %</strong> dans les stades de première division, rassemblant <strong>8,39 millions de spectateurs</strong>. De son côté, le championnat de rugby du Top 14<a class=\"lex-ref\" href=\"#lex-top-14\" aria-label=\"Voir la définition dans le lexique\">*</a> affiche également des audiences records, prouvant que le besoin de vibrer collectivement au stade demeure une force populaire majeure.",
+    "En parallèle, les technologies de diffusion franchissent un cap qualitatif inédit. Des applications comme FranceTV Sport VR permettent désormais de suivre une rencontre depuis un casque de réalité virtuelle<a class=\"lex-ref\" href=\"#lex-realite-virtuelle\" aria-label=\"Voir la définition dans le lexique\">*</a>, en choisissant son point de vue comme si l'on était assis au bord du terrain. Les diffuseurs ne cherchent plus seulement à montrer l'action sous son meilleur jour, mais à fabriquer une expérience sensorielle artificielle qui rivalise directement avec la présence physique.",
+    "La frontière du réel devient encore plus poreuse lorsque l'intelligence artificielle commence à recréer des gestes disparus. Le laboratoire Google DeepMind a ainsi reconstitué par calcul numérique le célèbre but de Pelé inscrit en 1959 à São Paulo, qui n'avait jamais été filmé à l'époque. En croisant des témoignages d'époque, des photographies et des modélisations en trois dimensions, la machine a produit une image animée parfaite d'un exploit qui n'existait que dans les souvenirs des témoins.",
+    "L'arrivée programmée de grandes compétitions de jeu vidéo compétitif ou e-sport<a class=\"lex-ref\" href=\"#lex-e-sport\" aria-label=\"Voir la définition dans le lexique\">*</a>, notamment sous l'égide du Comité International Olympique pour les futurs Jeux prévus à Riyad, accélère cette mutation. Quand la performance sportive se mesure sur des serveurs informatiques et que le spectacle se détache du stade traditionnel, la définition même de l'athlète et de la compétition change de nature pour toute une génération de spectateurs.",
+    "Le sport moderne se trouve ainsi à la croisée des chemins. D'un côté, le frisson du stade, l'odeur de la pelouse et la communion collective restent des repères indéboulonnables pour des millions de passionnés. De l'autre, des représentations numériques toujours plus parfaites, interactives et disponibles partout menacent de reléguer le match physique au rang de simple matière première pour les écrans."
+  ],
+  "enjeu_en_clair": {
+    "lead": "La technologie offre désormais des retransmissions sportives si parfaites et immersives qu'elles rivalisent directement avec le spectacle du stade.",
+    "text": "Le sport moderne repose sur un paradoxe frappant. Alors que les stades de football et de rugby enregistrent des records d'affluence historiques, la consommation des matchs passe de plus en plus par des écrans, des casques immersifs et des reconstitutions numériques. L'enjeu n'est pas la disparition de la pratique physique, mais le risque de préférer une copie numérique parfaite à l'aléa parfois terne de la réalité."
+  },
+  "stakes_branches": {
+    "favorable": "Le stade reste le cœur battant du sport, les outils numériques ne servant que de compléments au direct.",
+    "stable": "L'expérience physique et la consommation virtuelle se partagent durablement le public et les revenus.",
+    "degrade": "La simulation numérique et le spectacle sur écran finissent par supplanter la présence réelle sur le terrain."
+  },
+  "comprendre_box": [
+    {
+      "lead": "Aller au stade ressemble aujourd'hui à un concert de musique : on s'y déplace pour l'ambiance collective plutôt que pour voir chaque détail du jeu.",
+      "text": "À la maison, un écran offre des ralentis parfaits, des statistiques et des angles de vue impossibles depuis une tribune. Pourtant, les spectateurs continuent de remplir les enceintes sportives. Ils viennent chercher un sentiment d'appartenance et une émotion brute partagée avec des milliers de personnes, que la meilleure technologie ne peut pas reproduire dans un salon.",
+      "apres_dek_index": 1
+    },
+    {
+      "lead": "Un casque immersif peut vous placer virtuellement au bord de la touche, mais il isole le spectateur de son voisin.",
+      "text": "Les nouvelles applications de réalité virtuelle permettent de suivre une compétition sportive avec une proximité visuelle spectaculaire. Cependant, cette expérience reste individuelle et coupée du monde réel. Elle remplace la vision humaine par un flux de données, sans recréer le froid, les chants ni les bousculades spontanées d'un stade.",
+      "apres_dek_index": 2
+    }
+  ],
+  "list_box": null,
+  "indicators": [
+    {
+      "label": "Taux de remplissage des stades de Ligue 1 (2025-2026)",
+      "value": "87,4 %",
+      "delta": "+0,7 point par rapport à la saison précédente"
+    },
+    {
+      "label": "Affluence moyenne par match de Ligue 1 (2025-2026)",
+      "value": "27 588",
+      "delta": "spectateurs par rencontre (8,39 millions au total)"
+    }
+  ],
+  "cards": {
+    "favorable": {
+      "pct": 40,
+      "gauge_word": "Probable",
+      "h3": "L'émotion physique en tribune reste la référence incontournable du spectacle sportif",
+      "why": [
+        "Premier scénario : le public réaffirme son attachement à la présence physique et transforme le stade en sanctuaire irremplaçable. Même si les retransmissions deviennent plus riches avec des casques immersifs ou des données enrichies par ordinateur, rien ne remplace le contact direct avec l'action, l'aléa d'une trajectoire et la clameur d'une foule. Les supporters considèrent la retransmission comme une commodité pratique, mais réservent leur ferveur et leur argent aux billets de match réels.",
+        "Ce scénario s'appuie sur la solidité des affluences observées en France, où plus de 118 rencontres se sont jouées à guichets fermés sur une seule saison. Contrairement à une rupture technologique qui viderait les tribunes, les innovations numériques servent ici de vitrine pour attirer une nouvelle communauté vers les stades. Le réel conserverait ainsi toute sa primauté économique et culturelle face à la tentation du virtuel."
+      ],
+      "indicateurs_touches": [
+        {
+          "field_name": "Taux de remplissage des stades de Ligue 1",
+          "evo_current": "89,5 %",
+          "evo_arrow": "up",
+          "evo_prev": "87,4 % en 2025-2026"
+        },
+        {
+          "field_name": "Affluence moyenne par match de Ligue 1",
+          "evo_current": "28 500",
+          "evo_arrow": "up",
+          "evo_prev": "27 588 spectateurs"
+        }
+      ],
+      "france_line": "Les clubs français consolident leurs recettes de billetterie et renforcent leur ancrage local dans les territoires.",
+      "france_impact": "favorable"
+    },
+    "stable": {
+      "pct": 40,
+      "gauge_word": "Probable",
+      "h3": "Le sport physique et la consommation dématérialisée s'installent dans une cohabitation équilibrée",
+      "why": [
+        "Deuxième scénario : le spectacle sportif se divise durablement en deux marchés complémentaires qui ne se nuisent pas. D'un côté, les passionnés continuent de remplir les enceintes lors des grands rendez-vous pour vivre une expérience sociale et festive. De l'autre, une large audience internationale ou éloignée géographiquement adopte les formats interactifs, les résumés vidéo sur les réseaux et les immersions virtuelles pour suivre leurs équipes favorites au quotidien.",
+        "Par rapport au scénario d'un triomphe exclusif du terrain, cette trajectoire reconnaît que le modèle économique dépend désormais massivement des abonnements numériques et des droits audiovisuels. Les clubs investissent autant dans la rénovation de leurs tribunes que dans la production de contenus interactifs pour capter l'attention des plus jeunes. Cette coexistence pragmatique pourrait stabiliser l'économie sportive globale sans dénaturer la pratique physique."
+      ],
+      "indicateurs_touches": [
+        {
+          "field_name": "Taux de remplissage des stades de Ligue 1",
+          "evo_current": "87,0 %",
+          "evo_arrow": "flat",
+          "evo_prev": "87,4 % en 2025-2026"
+        },
+        {
+          "field_name": "Affluence moyenne par match de Ligue 1",
+          "evo_current": "27 400",
+          "evo_arrow": "flat",
+          "evo_prev": "27 588 spectateurs"
+        }
+      ],
+      "france_line": "Les diffuseurs nationaux et les clubs préservent leurs revenus en diversifiant leurs offres payantes sur tous les supports.",
+      "france_impact": "favorable"
+    },
+    "degrade": {
+      "pct": 20,
+      "gauge_word": "Peu probable",
+      "h3": "La perfection du spectacle virtuel finit par détourner le public des stades ordinaires",
+      "why": [
+        "Troisième scénario : l'amélioration continue des technologies de simulation, des compétitions de jeu vidéo et des reconstitutions numériques rend l'expérience à domicile plus séduisante que le déplacement physique. Face au coût des billets, aux contraintes de transport et à l'absence de confort de certaines enceintes, les spectateurs préfèrent des flux personnalisés où ils choisissent les caméras, échangent en ligne et accèdent instantanément aux statistiques.",
+        "Ce basculement éroderait la fréquentation des matchs ordinaires de championnat au profit d'une poignée de spectacles mondiaux hyper-médiatisés. Le match physique ne servirait plus que de décor de tournage pour fabriquer un produit numérique réplicable à l'infini, vidant le sport de son ancrage territorial authentique. Une telle rupture fragiliserait lourdement les modèles économiques traditionnels fondés sur la billetterie locale."
+      ],
+      "indicateurs_touches": [
+        {
+          "field_name": "Taux de remplissage des stades de Ligue 1",
+          "evo_current": "74,0 %",
+          "evo_arrow": "down",
+          "evo_prev": "87,4 % en 2025-2026"
+        },
+        {
+          "field_name": "Affluence moyenne par match de Ligue 1",
+          "evo_current": "22 100",
+          "evo_arrow": "down",
+          "evo_prev": "27 588 spectateurs"
+        }
+      ],
+      "france_line": "Les clubs moyens subiraient une chute de leur billetterie tandis que la valeur des droits sportifs se concentrerait sur quelques géants mondiaux.",
+      "france_impact": "degrade"
+    }
+  },
+  "essentiel_box": [
+    "À mesure que les technologies de diffusion virtuelle et d'intelligence artificielle se perfectionnent, le spectacle sportif dématérialisé menace-t-il d'éclipser l'émotion physique et le rassemblement en tribune ?",
+    "La Ligue 1 française de football a enregistré un taux de remplissage record de 87,4 % et 8,39 millions de spectateurs en 2025-2026, montrant que l'engouement populaire en présentiel reste au plus haut.",
+    "Pas à court terme : notre analyse attribue une probabilité cumulée de 80 % au maintien du rôle central du stade, partagée entre la primauté du terrain (40 %) et une coexistence équilibrée avec le numérique (40 %), contre 20 % pour une substitution par le virtuel.",
+    "Signal à surveiller : l'accueil réservé aux futures compétitions de jeu vidéo comme les Jeux Olympiques e-sport prévus à Riyad, qui testeront l'appétit du public pour un modèle sportif intégralement numérique."
+  ],
+  "delta_france": {
+    "kind": "positif",
+    "score": 0.6,
+    "word": "assez positif",
+    "text": "l'engouement populaire record dans les stades de football et de rugby protège pour l'instant le modèle économique territorial des clubs français face à la concurrence des écrans."
+  },
+  "phrase_a_retenir": "Avec 87,4 % de remplissage moyen dans ses stades, le football français prouve que le spectacle physique en tribune résiste pour l'instant à la concurrence des retransmissions virtuelles.",
+  "phrase_a_retenir_stat": "87,4 %",
+  "lexique": [
+    {
+      "slug": "lfp",
+      "terme": "Ligue de Football Professionnel",
+      "definition": "Organisme qui gère et organise les championnats professionnels de football de première et deuxième division en France."
+    },
+    {
+      "slug": "top-14",
+      "terme": "Top 14",
+      "definition": "Championnat de France d'élite de rugby à XV réunissant les quatorze meilleurs clubs professionnels du pays."
+    },
+    {
+      "slug": "realite-virtuelle",
+      "terme": "réalité virtuelle",
+      "definition": "Technologie utilisant un casque d'affichage pour immerger visuellement l'utilisateur dans un environnement reconstitué à 360 degrés."
+    },
+    {
+      "slug": "e-sport",
+      "terme": "e-sport",
+      "definition": "Pratique compétitive de jeux vidéo opposant des joueurs professionnels individuels ou des équipes lors de tournois officiels."
+    }
+  ],
+  "sources_html": [
+    "<a href=\"https://www.lfp.fr/article/affluences-2025-2026-record-historique-pour-le-football-francais\" target=\"_blank\" rel=\"noopener noreferrer\">LFP — Affluences 2025/2026 : Record historique pour le football français ↗</a>",
+    "<a href=\"https://www.lequipe.fr/Rugby/Actualites/Affluence-dans-les-stades-audiences-tele-une-saison-record-en-top-14-et-pro-d2/1702577\" target=\"_blank\" rel=\"noopener noreferrer\">L'Équipe — Affluence dans les stades, audiences télé : une saison record en Top 14 et Pro D2 ↗</a>",
+    "<a href=\"https://www.francetelevisions.fr/groupe/le-lab/tech/francetv-sport-vr-vivez-le-sport-comme-jamais-avec-une-nouvelle-application-disponible-sur-les-casques-de-realite-virtuelle-apple-vision-pro-et-metaquest-37605\" target=\"_blank\" rel=\"noopener noreferrer\">France Télévisions — FranceTV Sport VR : Vivez le sport comme jamais ↗</a>",
+    "<a href=\"https://blog.google/innovation-and-ai/models-and-research/google-deepmind/reconstructing-peles-lost-goal/\" target=\"_blank\" rel=\"noopener noreferrer\">Google DeepMind Blog — Google DeepMind reconstructs Pelé's famous 'lost goal' ↗</a>"
+  ],
+  "meta": {
+    "title": "Sport : le réel perd-il du terrain ? — Scénario",
+    "meta_description": "Sport : le réel perd-il du terrain ? 3 scénarios prospectifs pour 2030.",
+    "og_image_alt": "Tribunes d'un stade remplies de supporters et vue d'une diffusion sportive immersive",
+    "keywords": [
+      "Sport"
+    ],
+    "seo_newsarticle_json": "{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"NewsArticle\",\n  \"mainEntityOfPage\": {\n    \"@type\": \"WebPage\",\n    \"@id\": \"https://lesscenarios.fr/archives/2026-12-06.html\"\n  },\n  \"headline\": \"Sport : le réel perd-il du terrain ? — Scénario\",\n  \"description\": \"Sport : le réel perd-il du terrain ? 3 scénarios prospectifs pour 2030.\",\n  \"image\": [\n    \"https://lesscenarios.fr/assets/social/instagram/2026-12-06.png\"\n  ],\n  \"datePublished\": \"2026-12-06T00:00:00\",\n  \"dateModified\": \"2026-12-06T00:00:00\",\n  \"inLanguage\": \"fr-FR\",\n  \"keywords\": \"Sport\",\n  \"author\": {\n    \"@type\": \"Person\",\n    \"name\": \"Olivier Bertrand\"\n  },\n  \"publisher\": {\n    \"@type\": \"Organization\",\n    \"name\": \"Scénario\",\n    \"logo\": {\n      \"@type\": \"ImageObject\",\n      \"url\": \"https://lesscenarios.fr/assets/logo-512.png\",\n      \"width\": 512,\n      \"height\": 512\n    }\n  },\n  \"articleSection\": \"Sport\"\n}",
+    "seo_breadcrumb_json": "{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"BreadcrumbList\",\n  \"itemListElement\": [\n    {\n      \"@type\": \"ListItem\",\n      \"position\": 1,\n      \"name\": \"Scénario\",\n      \"item\": \"https://lesscenarios.fr/\"\n    },\n    {\n      \"@type\": \"ListItem\",\n      \"position\": 2,\n      \"name\": \"Archives\",\n      \"item\": \"https://lesscenarios.fr/archives.html\"\n    },\n    {\n      \"@type\": \"ListItem\",\n      \"position\": 3,\n      \"name\": \"Sport : le réel perd-il du terrain ?\",\n      \"item\": \"https://lesscenarios.fr/archives/2026-12-06.html\"\n    }\n  ]\n}"
+  }
+}
