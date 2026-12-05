@@ -186,7 +186,10 @@ def sujet_vide(**kw) -> dict:
 
 
 def _texte(v) -> str:
-    return (v or "").strip()
+    # Le modèle renvoie parfois une liste (ex. « à vérifier » en plusieurs points) là où l'on attend un texte.
+    if isinstance(v, (list, tuple)):
+        v = " ; ".join(str(x).strip() for x in v if x and str(x).strip())
+    return str(v or "").strip()
 
 
 # --------------------------------------------------------------------------- complétude
