@@ -1087,7 +1087,7 @@ faits (jamais recopiés sans confirmation). `python scripts/edition/sujets.py pr
 
 ## Culture — samedi
 <!-- Faire tourner les domaines : cinéma, musique, jeux vidéo, littérature, spectacle, séries, art… Registre fusionné le 12 août (retour utilisateur) : "Culture française" (samedi) et "Culture internationale" (dimanche) couvraient les mêmes domaines avec une frontière souvent artificielle (un sujet français a presque toujours une dimension internationale, et inversement) et étaient tous les deux clairsemés — fusionnés en un seul registre plus riche, sans distinction française/internationale à l'entrée. La case libérée par la fusion sert au nouveau registre "Économie & finance mondiale — dimanche" (voir plus bas). -->
-- [ ] Simon Abkarian peut-il succéder à Ariane Mnouchkine à la tête du Théâtre du Soleil ? [culture & théâtre]
+- [x] Simon Abkarian peut-il succéder à Ariane Mnouchkine à la tête du Théâtre du Soleil ? [culture & théâtre]
   <!-- id: culture-simon-abkarian-peut-il-succeder-a-ariane -->
   <!-- contexte: Le 29 novembre 2026, Simon Abkarian a été nommé directeur du Théâtre du Soleil, succédant à Ariane Mnouchkine, fondatrice de la troupe en 1964. Abkarian, acteur renommé, a commencé sa carrière dans cette troupe en 1985 et a récemment joué dans le film "La Bataille de Gaulle". -->
   <!-- rationnel: La question : Simon Abkarian peut-il succéder à Ariane Mnouchkine à la tête du Théâtre du Soleil ? L'issue est ouverte car Abkarian apporte une nouvelle énergie, mais il doit faire face à l'héritage colossal de Mnouchkine. L'enjeu est crucial pour l'avenir de cette institution mythique du théâtre français. -->
