@@ -1,5 +1,5 @@
 {
-  "mis_a_jour": "2026-12-04",
+  "mis_a_jour": "2026-12-05",
   "pages": [
     {
       "url": "https://lesscenarios.fr/",
@@ -73,13 +73,13 @@
     },
     {
       "url": "https://lesscenarios.fr/archives/2026-12-04.html",
-      "verdict": "NEUTRAL",
-      "etat": "Google ne reconnaît pas cette URL",
-      "derniere_exploration": null,
-      "canonique_google": null,
-      "canonique_declaree": null,
-      "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
-      "indexation": "INDEXING_STATE_UNSPECIFIED"
+      "verdict": "PASS",
+      "etat": "Envoyée et indexée",
+      "derniere_exploration": "2026-12-04T15:44:38Z",
+      "canonique_google": "https://lesscenarios.fr/archives/2026-12-04.html",
+      "canonique_declaree": "https://lesscenarios.fr/archives/2026-12-04.html",
+      "robots": "ALLOWED",
+      "indexation": "INDEXING_ALLOWED"
     },
     {
       "url": "https://lesscenarios.fr/archives/2026-12-03.html",
@@ -274,7 +274,7 @@
     {
       "url": "https://lesscenarios.fr/en/archives/2026-12-04.html",
       "verdict": "NEUTRAL",
-      "etat": "Google ne reconnaît pas cette URL",
+      "etat": "Détectée, actuellement non indexée",
       "derniere_exploration": null,
       "canonique_google": null,
       "canonique_declaree": null,
@@ -283,13 +283,13 @@
     },
     {
       "url": "https://lesscenarios.fr/en/archives/2026-12-03.html",
-      "verdict": "NEUTRAL",
-      "etat": "Google ne reconnaît pas cette URL",
-      "derniere_exploration": null,
-      "canonique_google": null,
-      "canonique_declaree": null,
-      "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
-      "indexation": "INDEXING_STATE_UNSPECIFIED"
+      "verdict": "PASS",
+      "etat": "Envoyée et indexée",
+      "derniere_exploration": "2026-12-04T23:44:27Z",
+      "canonique_google": "https://lesscenarios.fr/en/archives/2026-12-03.html",
+      "canonique_declaree": "https://lesscenarios.fr/en/archives/2026-12-03.html",
+      "robots": "ALLOWED",
+      "indexation": "INDEXING_ALLOWED"
     },
     {
       "url": "https://lesscenarios.fr/en/archives/2026-12-02.html",
