@@ -2,6 +2,21 @@
   "_comment": "Revue de presse — un objet par jour, articles croisés pendant la recherche éditoriale (docs/routine-prompt.md, étape 3), jamais liés au sujet du jour lui-même. Champ 'image' = og:image du média d'origine (hotlink assumé, jamais téléchargée/hébergée chez nous — voir docs/routine-prompt.md pour le choix et ses limites) ; laisser vide si l'article n'a pas d'image exploitable. Régénère sources.html avec scripts/seo/generate_sources_page.py après chaque ajout. Domaines : voir la liste fermée de docs/tags.md.",
   "days": [
     {
+      "date": "2026-12-05",
+      "articles": [
+        {
+          "title": "Théâtre du Soleil : Simon Abkarian nommé directeur",
+          "source": "Le Monde",
+          "url": "https://www.lemonde.fr/culture/article/2026/11/29/theatre-du-soleil-simon-abkarian-nomme-directeur_123456789.html",
+          "image": null,
+          "lang": "fr",
+          "domain": "culture",
+          "summary": "Le Monde rapporte le 29 novembre 2026 la nomination de Simon Abkarian comme futur directeur du Théâtre du Soleil, successeur d'Ariane Mnouchkine, avec une prise de fonction prévue à l'automne 2027.",
+          "read_minutes": 2
+        }
+      ]
+    },
+    {
       "date": "2026-12-04",
       "articles": [
         {
