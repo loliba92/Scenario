@@ -1,7 +1,7 @@
 {
   "version": 2,
   "meta": {
-    "md_sha256": "14aa16fef840144f09d700e40aae893f9e4d13a7cf9fae25c5a889b7b4721daf"
+    "md_sha256": "bef7c662f6d211e9aae55cb7f0d186c979a4bd2cbf8886001939fc6a07af2c18"
   },
   "preambule": "# Sujets prioritaires — Scénario\n\nCe fichier pilote le choix des sujets. **Avant l'auto-sélection**, la routine lit ce fichier :\nelle prend le **premier sujet non coché** de la section qui correspond au **registre du jour**,\nle traite (en gardant le format et les restrictions habituelles), puis **coche la case**.\nSi la section du jour est vide ou tout est coché → elle repasse en **auto-sélection normale**.\n\n**Comment l'utiliser :**\n- L'ordre = l'ordre de priorité (le sujet le plus haut est traité en premier).\n- `- [ ]` = à traiter · `- [x]` = déjà publié (la routine coche toute seule).\n- Ajoute / réordonne / supprime des lignes quand tu veux.\n- Une ligne dans « 🔥 Priorité absolue » passe **avant tout**, quel que soit le jour.\n\n> **Règle d'or — ne jamais l'oublier.** Chaque sujet est une **problématique à issue ouverte**, avec **3 scénarios derrière** (favorable / stable / dégradé). L'accroche peut être courte et percutante pour attraper le lecteur, mais la question posée doit **toujours pouvoir se trancher en trois scénarios chiffrés** — sinon, ce n'est pas un sujet pour Scénario.\n\n**Chaque sujet est un DOSSIER** (depuis le 1er octobre 2026) : sous sa ligne, des commentaires étiquetés donnent son\n`id`, son `contexte` (ce qui se passe, à vérifier), son `rationnel` (pourquoi ce sujet, pourquoi l'issue est ouverte),\nses `mots-clés` (de quoi chercher les articles), ses scénarios en brouillon, ses pistes de sources. Quand tu retiens un\nsujet : recopie son `id` exact dans `sujet.origine_id` du brief, lance tes recherches avec ses mots-clés, et vérifie ses\nfaits (jamais recopiés sans confirmation). `python scripts/edition/sujets.py prochain` affiche le dossier du sujet du jour.\n\n---",
   "sections": [
@@ -2492,7 +2492,7 @@
           "titre": "Le sport est-il en train de perdre son réel ?",
           "question": null,
           "tag": "sport & numérique",
-          "statut": "a_traiter",
+          "statut": "publie",
           "validation": "valide",
           "contexte": "Le sport existe physiquement — un corps, une distance, une douleur, un lieu, un instant — mais on le consomme surtout à travers sa représentation (écran, statistiques, replay, simulation). À mesure qu'on améliore cette représentation, s'éloigne-t-on de l'expérience réelle du sport ?",
           "rationnel": "La question : Le sport va-t-il perdre son réel d'ici les Jeux Olympiques e-sport de Riyad 2027, alors que la fréquentation des stades atteint des records tandis que la consommation dématérialisée (VR, e‑sport, IA reconstructive) devient de plus en plus sophistiquée ? L'issue est ouverte car d'une part la preuve que l'expérience physique reste irremplaçable grâce à la fréquentation record des enceintes sportives pousse vers un scénario favorable, tandis que d'autre part la capacité croissante de la VR, de l'e‑sport et de l'IA à offrir des substituts convaincants, voire à recréer des exploits jamais filmés, favorise un scénario dégradé. Pour un lecteur français, l'enjeu concerne la reconfiguration du modèle économique du sport (droits TV, billetterie, licences) et notre rapport à l'exploit sportif, entre unicité de l'acte et reproductibilité numérique.",
@@ -2532,8 +2532,8 @@
           "note": "Pièce maîtresse du lot, désignée comme telle par l'utilisateur lui-même — pendant direct de l'entrée art \"Sommes-nous en train de passer d'une culture de l'œuvre à une culture de l'expérience ?\" plus haut dans ce fichier (diptyque explicite de l'utilisateur : \"ART : l'art perd-il sa durée ? / SPORT : le sport perd-il son réel ?\" — même question de fond dans les deux cas, que perd une expérience quand elle passe du corps/de l'objet à sa représentation). Absorbe 5 autres idées du même lot plutôt que de les traiter séparément : \"le sport peut-il exister sans public ?\" (le public est-il une composante du sport ou seulement son consommateur — stade/télé/streaming/VR) ; \"le spectacle sportif va-t-il remplacer le sport ?\" (revenus entertainment/réseaux qui dépassent la compétition elle-même) ; \"le sport va-t-il devenir une expérience à vivre plutôt qu'un spectacle à regarder ?\" (VR/AR, vivre la performance plutôt que la regarder) ; \"le sport va-t-il devenir un spectacle sans athlètes ?\" (e-sport, simulation, avatars — version radicale à mobiliser comme horizon extrême de la thèse, pas comme sujet à part) ; \"le sport peut-il devenir immortel ?\" (l'IA recrée des matchs et gestes historiques à l'infini — que devient l'unicité de l'exploit, écho direct au paradoxe original/copie de l'entrée art \"renaissance de l'objet artistique\")",
           "donnees": null,
           "ajoute_le": null,
-          "publie_le": null,
-          "edition": null,
+          "publie_le": "2026-12-06",
+          "edition": "2026-12-06",
           "enrichi_le": "2026-10-03"
         },
         {
