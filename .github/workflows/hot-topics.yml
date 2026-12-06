@@ -90,7 +90,10 @@ jobs:
             git fetch origin main
             git reset --hard origin/main
             python3 scripts/edition/alimenter_depuis_flux.py
-            git add sujets-prioritaires.md data/sujets.json data/echeances-fermes.json data/veille-candidats.json dashboard.html assets/data/hot-topics-history.json
+            # Page publique « L'actualité » : mêmes données que les sujets détectés, sans appel à un modèle.
+            # Un échec ici ne doit jamais bloquer l'alimentation de la file de sujets.
+            python3 scripts/edition/actualite.py || echo "Page actualité non mise à jour (voir le message ci-dessus)."
+            git add sujets-prioritaires.md data/sujets.json data/echeances-fermes.json data/veille-candidats.json dashboard.html assets/data/hot-topics-history.json data/actualite.json actualite.html sitemap.xml
             if git diff --cached --quiet; then
               echo "Aucun changement — rien à committer."
               exit 0

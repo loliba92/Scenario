@@ -102,3 +102,17 @@ Il n'y a plus de « grand futur ». Le mardi prend d'abord une suggestion de lec
 - La recherche web ne sert plus à trouver un sujet, seulement à vérifier les faits d'un sujet retenu. Le contrôle de doublon du brief (`controle_doublon.py`) reste la dernière barrière.
 - Flux écartés après essai (30 novembre 2026) : Les Échos, TechCrunch, Reuters, Reddit, La Croix, L'Équipe, Eurostat, INSEE, AIE, FMI, OCDE (blocage ou erreur) ; Bruegel (figé depuis 100 jours). Réessayer de temps en temps.
 - Ajouter un flux : une ligne dans `veille_sources.py` (nom | url | famille | registres | langue | pays), puis lancer `test_veille_flux.py`. Les « registres » du flux ne sont qu'un indice.
+
+## Page publique « L'actualité » (`actualite.html`)
+
+Ajoutée le 6 décembre 2026, à la demande du propriétaire : les sujets détectés alimentent une page d'actualité publique, qui annonce aussi les sept prochains jours de Scénario.
+
+- **Script** : `scripts/edition/actualite.py`, lancé dans `hot-topics.yml` juste après `alimenter_depuis_flux.py` (un échec n'arrête jamais l'alimentation de la file). Gabarit : `scripts/edition/actualite_gabarit.html` (même cadre que « Le projet »).
+- **Aucun modèle, aucune recherche web, aucun texte réécrit** : même logique que la page privée « Sujets détectés ». On reprend le titre de presse, les médias et les liens vers les articles.
+- **Ce qui est publié** : les sujets repris par au moins deux médias (porte 1 de la veille), avec un titre **en français** (les titres seulement anglais sont écartés). Aujourd'hui : 16 sujets au plus ; jours précédents : 8 au plus.
+- **Historique** : `data/actualite.json` garde les 7 derniers jours (le fichier de la veille ne garde que le dernier passage). Un sujet déjà montré un jour précédent n'est pas répété.
+- **Sujets Scénario** : quand la veille a ajouté un sujet à la file, la carte affiche son accroche et le jour prévu de l'édition (retrouvé dans `prochains_sujets`).
+- **Bandeau « Prochainement dans Scénario »** : les éditions à venir de la file, à partir de demain.
+- **Menu et plan du site** : lien « Actualité » après « Accueil » (`scripts/seo/add_actualite_nav.py`, idempotent, éditions passées non touchées) ; date mise à jour dans `sitemap.xml` à chaque passage.
+- **Tests** : `scripts/edition/test_actualite.py` (contrôle `edition-checks.yml`).
+- **À régler par le propriétaire** : changer le nombre de sujets affichés (`MAX_PAR_JOUR`, `MAX_JOUR_ANCIEN`) ou autoriser les titres anglais est une décision éditoriale.
