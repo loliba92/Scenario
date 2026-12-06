@@ -70,14 +70,52 @@ class HistoriqueTest(unittest.TestCase):
         self.assertEqual(len(d["jours"]), a.JOURS_CONSERVES)
         self.assertNotIn("2026-12-01", d["jours"])
 
-    def test_sujet_scenario_relie_a_son_jour(self):
+    def test_sujet_retenu_prevu_a_son_jour(self):
         dossier = {"accroche": "La présidentielle 2027 peut-elle changer de date ?", "question": "Le Conseil peut-il modifier les dates ?"}
         v = veille(candidats=[cand("sc", "Retailleau saisit le Conseil constitutionnel pour les dates de la présidentielle",
                                    decision="ajouté", motif="", dossier=dossier)],
                    prochains=[{"date": "2026-12-09", "jour": "mercredi", "section": "actualite_francaise",
                                "titre": "La présidentielle 2027 peut-elle changer de date ?"}])
-        item = a.fusionner({}, v)["jours"]["2026-12-06"][0]
-        self.assertEqual(item["scenario"]["date"], "2026-12-09")
+        item = a.fusionner({}, v, archives=[])["jours"]["2026-12-06"][0]
+        self.assertEqual(item["couverture"]["etat"], "prevu")
+        self.assertEqual(item["couverture"]["date"], "2026-12-09")
+
+
+class CouvertureTest(unittest.TestCase):
+    ARCHIVES = [{"date": "2026-12-02", "domaine": "Politique", "titre": "Présidentielle 2027 : la droite et le centre peuvent-ils s'unir derrière un candidat ?", "question": ""}]
+    PROCHAINS = [{"date": "2026-12-09", "titre": "La présidentielle 2027 peut-elle changer de date à cause du 1er-Mai ?"}]
+
+    def test_doublon_d_une_edition_publiee_donne_traite_avec_la_date(self):
+        c = cand("x", "t", motif="porte 4 : doublon de « Présidentielle 2027 : la droite et le centre peuvent-ils s'unir derrière un candidat ? »")
+        r = a.couverture(c, self.PROCHAINS, self.ARCHIVES)
+        self.assertEqual((r["etat"], r["date"]), ("traite", "2026-12-02"))
+
+    def test_doublon_d_un_sujet_programme_donne_prevu(self):
+        c = cand("x", "t", motif="porte 4 : doublon de « La présidentielle 2027 peut-elle changer de date à cause du 1er-Mai ? »")
+        r = a.couverture(c, self.PROCHAINS, self.ARCHIVES)
+        self.assertEqual((r["etat"], r["date"]), ("prevu", "2026-12-09"))
+
+    def test_doublon_d_un_sujet_en_file_sans_jour(self):
+        c = cand("x", "t", motif="porte 4 : doublon de « Ligue 1 : le foot français peut-il survivre à l'effondrement de ses droits TV ? »")
+        self.assertEqual(a.couverture(c, self.PROCHAINS, self.ARCHIVES)["etat"], "file")
+
+    def test_autres_ecarts_donnent_pas_d_edition(self):
+        for motif, raison in (("porte 2 : fait divers", "fait"), ("porte 5 : thème « x » déjà présent", "theme"), ("porte 6 : section pleine", "stock")):
+            r = a.couverture(cand("x", "t", motif=motif), self.PROCHAINS, self.ARCHIVES)
+            self.assertEqual((r["etat"], r["raison"]), ("non", raison))
+
+    def test_un_sujet_prevu_dont_le_jour_est_passe_devient_traite(self):
+        import datetime as dt
+        item = {"couverture": {"etat": "prevu", "date": "2026-12-09", "titre": "x"}}
+        self.assertEqual(a.verdict(item, dt.date(2026, 12, 8))["etat"], "prevu")
+        self.assertEqual(a.verdict(item, dt.date(2026, 12, 10))["etat"], "traite")
+
+    def test_verdict_visible_sur_la_carte(self):
+        import datetime as dt
+        item = a.construire_item(cand("x", "Le budget est adopté par les députés en France", motif="porte 2 : fait divers"), [], [])
+        html = a.carte(item, dt.date(2026, 12, 6))
+        self.assertIn("Pas d'édition prévue", html)
+        self.assertIn('data-etat="non"', html)
 
 
 class RenduTest(unittest.TestCase):
@@ -94,7 +132,7 @@ class RenduTest(unittest.TestCase):
 
     def test_blocs_presents(self):
         page = a.rendre_page(self.donnees())
-        for attendu in ("Prochainement dans Scénario", "À la une", 'rel="canonical" href="https://lesscenarios.fr/actualite.html"',
+        for attendu in ("Prochainement dans Scénario", "À la une", "Pas d'édition", 'rel="canonical" href="https://lesscenarios.fr/actualite.html"',
                         "Aujourd&#x27;hui", "CollectionPage"):
             self.assertIn(attendu, page)
 

@@ -111,7 +111,12 @@ Ajoutée le 6 décembre 2026, à la demande du propriétaire : les sujets détec
 - **Aucun modèle, aucune recherche web, aucun texte réécrit** : même logique que la page privée « Sujets détectés ». On reprend le titre de presse, les médias et les liens vers les articles.
 - **Ce qui est publié** : les sujets repris par au moins deux médias (porte 1 de la veille), avec un titre **en français** (les titres seulement anglais sont écartés). Aujourd'hui : 16 sujets au plus ; jours précédents : 8 au plus.
 - **Historique** : `data/actualite.json` garde les 7 derniers jours (le fichier de la veille ne garde que le dernier passage). Un sujet déjà montré un jour précédent n'est pas répété.
-- **Sujets Scénario** : quand la veille a ajouté un sujet à la file, la carte affiche son accroche et le jour prévu de l'édition (retrouvé dans `prochains_sujets`).
+- **Objectif de la page** : pour chaque sujet du moment, dire si Scénario le couvre, et quand. Chaque carte porte un verdict :
+  - **Prévu dans Scénario** : sujet ajouté à la file ou doublon d'un sujet programmé ; le jour vient de `prochains_sujets`. Une fois le jour passé, le verdict devient « Déjà traité » (calculé à l'affichage).
+  - **Déjà traité par Scénario** : doublon (porte 4) d'une édition publiée ; date et lien vers l'édition, retrouvés dans `archives.html`.
+  - **Dans la file de Scénario** : sujet connu de la file, jour pas encore fixé.
+  - **Pas d'édition prévue** : porte 2 (fait sans question ouverte), porte 5 (thème déjà très présent) ou porte 6 (programme complet), avec la raison en clair.
+  Des boutons filtrent la liste par verdict et par domaine.
 - **Bandeau « Prochainement dans Scénario »** : les éditions à venir de la file, à partir de demain.
 - **Menu et plan du site** : lien « Actualité » après « Accueil » (`scripts/seo/add_actualite_nav.py`, idempotent, éditions passées non touchées) ; date mise à jour dans `sitemap.xml` à chaque passage.
 - **Tests** : `scripts/edition/test_actualite.py` (contrôle `edition-checks.yml`).
