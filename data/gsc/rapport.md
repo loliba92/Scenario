@@ -7,7 +7,7 @@ Site `sc-domain:lesscenarios.fr` · données Google du 2026-11-06 au 2026-12-03 
 ## Chiffres (28 jours)
 
 - 7 clics, 307 impressions, taux de clic 2,3 %, position moyenne 12,6.
-- Pages indexées : 30 sur 33 inspectées ; éditions inconnues de Google : 3 (dont 1 de plus de 7 jours).
+- Pages indexées : 29 sur 33 inspectées ; éditions inconnues de Google : 4 (dont 1 de plus de 7 jours).
 - Requêtes : 19 (dont 8 avec le nom du site).
 - Tendance (14 jours, jusqu'au 2026-12-03) : impressions 151 contre 156, clics 2 contre 5.
 
@@ -28,11 +28,11 @@ Site `sc-domain:lesscenarios.fr` · données Google du 2026-11-06 au 2026-12-03 
 ## Ce qui fonctionne
 
 - 7 pages principales indexées : `/`, `/archives.html`, `/guide-pedagogique.html`, `/le-projet.html`, `/sources.html`, `/glossaire.html`.
-- 23 éditions indexées par Google.
+- 22 éditions indexées par Google.
 - Plan du site `/sitemap.xml` lu par Google sans erreur (277 adresses envoyées).
 - Plan du site `/sitemap-news.xml` lu par Google sans erreur (4 adresses envoyées).
-- Balises des 135 éditions en français conformes : titres sans coupure, descriptions de 100 à 160 caractères, un seul titre principal, canonique présente, toutes dans le plan du site.
-- Balises des 97 éditions en anglais conformes : titres sans coupure, descriptions de 100 à 160 caractères, un seul titre principal, canonique présente, toutes dans le plan du site.
+- Balises des 136 éditions en français conformes : titres sans coupure, descriptions de 100 à 160 caractères, un seul titre principal, canonique présente, toutes dans le plan du site.
+- Balises des 98 éditions en anglais conformes : titres sans coupure, descriptions de 100 à 160 caractères, un seul titre principal, canonique présente, toutes dans le plan du site.
 
 ## Ce qui ne fonctionne pas
 
@@ -148,6 +148,7 @@ Prochain contrôle : 2026-10-25.
 - `/sources.html` : ok
 - `/glossaire.html` : ok
 - `/en/` : ok
+- `/archives/2026-12-06.html` : inconnue (Google ne reconnaît pas cette URL), publiée il y a 0 j
 - `/archives/2026-12-05.html` : inconnue (Google ne reconnaît pas cette URL), publiée il y a 1 j
 - `/archives/2026-12-04.html` : ok, publiée il y a 2 j
 - `/archives/2026-12-03.html` : ok, publiée il y a 3 j
@@ -167,12 +168,11 @@ Prochain contrôle : 2026-10-25.
 - `/archives/2026-11-19.html` : ok, publiée il y a 17 j
 - `/archives/2026-11-18.html` : ok, publiée il y a 18 j
 - `/archives/2026-11-17.html` : ok, publiée il y a 19 j
-- `/archives/2026-11-16.html` : ok, publiée il y a 20 j
-- `/en/archives/2026-12-05.html` : inconnue (Google ne reconnaît pas cette URL), publiée il y a 1 j
+- `/en/archives/2026-12-06.html` : inconnue (Google ne reconnaît pas cette URL), publiée il y a 0 j
+- `/en/archives/2026-12-05.html` : ok, publiée il y a 1 j
 - `/en/archives/2026-12-04.html` : ok, publiée il y a 2 j
 - `/en/archives/2026-12-03.html` : ok, publiée il y a 3 j
 - `/en/archives/2026-12-02.html` : ok, publiée il y a 4 j
 - `/en/archives/2026-12-01.html` : ok, publiée il y a 5 j
-- `/en/archives/2026-11-30.html` : ok, publiée il y a 6 j
 
 Le compteur « indexées » des plans du site n'est pas fiable : l'inspection page par page fait foi.

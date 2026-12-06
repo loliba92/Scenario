@@ -72,6 +72,16 @@
       "indexation": "INDEXING_ALLOWED"
     },
     {
+      "url": "https://lesscenarios.fr/archives/2026-12-06.html",
+      "verdict": "NEUTRAL",
+      "etat": "Google ne reconnaît pas cette URL",
+      "derniere_exploration": null,
+      "canonique_google": null,
+      "canonique_declaree": null,
+      "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
+      "indexation": "INDEXING_STATE_UNSPECIFIED"
+    },
+    {
       "url": "https://lesscenarios.fr/archives/2026-12-05.html",
       "verdict": "NEUTRAL",
       "etat": "Google ne reconnaît pas cette URL",
@@ -262,17 +272,7 @@
       "indexation": "INDEXING_ALLOWED"
     },
     {
-      "url": "https://lesscenarios.fr/archives/2026-11-16.html",
-      "verdict": "PASS",
-      "etat": "Envoyée et indexée",
-      "derniere_exploration": "2026-11-16T17:19:12Z",
-      "canonique_google": "https://lesscenarios.fr/archives/2026-11-16.html",
-      "canonique_declaree": "https://lesscenarios.fr/archives/2026-11-16.html",
-      "robots": "ALLOWED",
-      "indexation": "INDEXING_ALLOWED"
-    },
-    {
-      "url": "https://lesscenarios.fr/en/archives/2026-12-05.html",
+      "url": "https://lesscenarios.fr/en/archives/2026-12-06.html",
       "verdict": "NEUTRAL",
       "etat": "Google ne reconnaît pas cette URL",
       "derniere_exploration": null,
@@ -280,6 +280,16 @@
       "canonique_declaree": null,
       "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
       "indexation": "INDEXING_STATE_UNSPECIFIED"
+    },
+    {
+      "url": "https://lesscenarios.fr/en/archives/2026-12-05.html",
+      "verdict": "PASS",
+      "etat": "Envoyée et indexée",
+      "derniere_exploration": "2026-12-06T12:11:52Z",
+      "canonique_google": "https://lesscenarios.fr/en/archives/2026-12-05.html",
+      "canonique_declaree": "https://lesscenarios.fr/en/archives/2026-12-05.html",
+      "robots": "ALLOWED",
+      "indexation": "INDEXING_ALLOWED"
     },
     {
       "url": "https://lesscenarios.fr/en/archives/2026-12-04.html",
@@ -318,16 +328,6 @@
       "derniere_exploration": "2026-12-02T02:37:46Z",
       "canonique_google": "https://lesscenarios.fr/en/archives/2026-12-01.html",
       "canonique_declaree": "https://lesscenarios.fr/en/archives/2026-12-01.html",
-      "robots": "ALLOWED",
-      "indexation": "INDEXING_ALLOWED"
-    },
-    {
-      "url": "https://lesscenarios.fr/en/archives/2026-11-30.html",
-      "verdict": "PASS",
-      "etat": "Envoyée et indexée",
-      "derniere_exploration": "2026-12-01T05:57:02Z",
-      "canonique_google": "https://lesscenarios.fr/en/archives/2026-11-30.html",
-      "canonique_declaree": "https://lesscenarios.fr/en/archives/2026-11-30.html",
       "robots": "ALLOWED",
       "indexation": "INDEXING_ALLOWED"
     }
