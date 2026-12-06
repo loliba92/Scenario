@@ -101,10 +101,23 @@ def lien_sur(url: str) -> bool:
     return bool(re.match(r"https?://[^\s\"'<>]+$", url or ""))
 
 
+def titre_page(date: str) -> str:
+    """Titre exact (« headline ») de la page de l'édition : la veille le cite parfois tel quel, différent de celui de archives.html."""
+    try:
+        debut = (ROOT / "archives" / f"{date}.html").read_text(encoding="utf-8")[:30000]
+    except OSError:
+        return ""
+    m = re.search(r'"headline"\s*:\s*"((?:[^"\\]|\\.)*)"', debut)
+    return html.unescape(json.loads(f'"{m.group(1)}"')) if m else ""
+
+
 def charger_archives() -> list[dict]:
     try:
         import connexes
-        return connexes.charger_archives()
+        editions = connexes.charger_archives()
+        for ed in editions:
+            ed["titre_page"] = titre_page(ed["date"])
+        return editions
     except Exception:        # sans archives, on ne sait pas dire « déjà traité » : on reste prudent
         return []
 
@@ -146,7 +159,8 @@ def couverture(cand: dict, prochains: list[dict], archives: list[dict]) -> dict:
     if m:
         ref = m.group(1)
         for e in archives:
-            if meme_titre(e.get("titre", ""), ref) or meme_titre(e.get("question", ""), ref):
+            if (meme_titre(e.get("titre", ""), ref) or meme_titre(e.get("question", ""), ref)
+                    or (e.get("titre_page") and meme_titre(e["titre_page"], ref))):
                 return {"etat": "traite", "date": e["date"], "titre": e.get("titre") or ref}
         date = prevu_pour(ref)
         if date:

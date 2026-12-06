@@ -176,6 +176,16 @@ class RenduTest(unittest.TestCase):
         self.assertNotIn("href", a.statut_scenario({"etat": "prevu", "date": "2026-12-09", "titre": "x"}))
 
 
+class TitrePageTest(unittest.TestCase):
+    def test_doublon_retrouve_par_le_titre_de_la_page(self):
+        archives = [{"date": "2026-08-30", "domaine": "sport", "titre": "Ligue 1 : le foot survit-il à la chute des droits TV ?",
+                     "question": "x", "titre_page": "Ligue 1 : le foot français peut-il survivre à l'effondrement de ses droits TV ?"}]
+        c = cand("l1", "Droits TV en Ligue 1 : Disney+", decision="écarté",
+                 motif="porte 4 : doublon de « Ligue 1 : le foot français peut-il survivre à l'effondrement de ses droits TV ? »")
+        r = a.couverture(c, [], archives)
+        self.assertEqual((r["etat"], r["date"]), ("traite", "2026-08-30"))
+
+
 class TraductionTest(unittest.TestCase):
     def test_detection_de_la_langue(self):
         self.assertTrue(a.est_anglais("Gaia unveils two-billion-star map of our galaxy and beyond"))
