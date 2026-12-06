@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Sujets détectés — Scénario</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#10151c">
+<link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  /* Page privée « Sujets détectés » : mêmes couleurs et mêmes libellés que file-sujets.html et le tableau de bord. */
+  :root{
+    --ink: #10151c;
+    --surface: #1a212b;
+    --surface-2: #212a35;
+    --hairline: #2c3644;
+    --paper: #ece7da;
+    --paper-dim: #a9a89c;
+    --gold: #cf9d4c;
+    --favorable: #5e9c78;
+    --stable: #6f8fae;
+    --degrade: #bd6248;
+  }
+  *,*::before,*::after{ box-sizing: border-box; }
+  [hidden]{ display: none !important; }
+  body{
+    margin: 0; background: var(--ink); color: var(--paper);
+    font-family: "Inter", system-ui, sans-serif; line-height: 1.55; -webkit-font-smoothing: antialiased;
+  }
+  .wrap{ max-width: 920px; margin: 0 auto; padding: 0 20px; }
+  a{ color: var(--gold); }
+  .back{ display: inline-block; margin: 22px 0 6px; font-family: "JetBrains Mono", monospace; font-size: .78rem; letter-spacing: .04em; text-decoration: none; }
+  h1{ font-family: "Fraunces", Georgia, serif; font-size: 2rem; line-height: 1.15; margin: 6px 0 8px; }
+  .lead{ color: var(--paper-dim); margin: 0 0 22px; max-width: 62ch; }
+  .locked{ min-height: 100vh; display: flex; align-items: center; justify-content: center; text-align: center; padding: 24px; }
+  .locked p{ color: var(--paper-dim); max-width: 36ch; }
+
+  /* Résumé du dernier passage */
+  .passage{ font-family: "JetBrains Mono", monospace; font-size: .76rem; letter-spacing: .08em; text-transform: uppercase; color: var(--gold); margin: 0 0 10px; }
+  .stats{ display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 12px; }
+  .stat{ background: var(--surface); border: 1px solid var(--hairline); border-radius: 10px; padding: 12px 14px; }
+  .stat b{ display: block; font-family: "Fraunces", Georgia, serif; font-size: 1.7rem; line-height: 1.1; }
+  .stat span{ font-size: .72rem; color: var(--paper-dim); font-family: "JetBrains Mono", monospace; letter-spacing: .04em; text-transform: uppercase; }
+  .stat.ok b{ color: var(--favorable); }
+  .panne{ margin: 0 0 18px; font-size: .84rem; color: var(--paper-dim); }
+  .panne b{ color: var(--degrade); font-weight: 600; }
+
+  /* Pourquoi ils sont écartés : une ligne par motif, cliquable pour filtrer */
+  .motifs{ display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 18px; padding: 0; list-style: none; }
+  .motifs button{
+    font: inherit; font-size: .82rem; color: var(--paper); background: var(--surface); border: 1px solid var(--hairline);
+    border-radius: 99px; padding: 6px 13px; cursor: pointer;
+  }
+  .motifs button:hover{ border-color: var(--gold); }
+  .motifs button[aria-pressed="true"]{ border-color: var(--gold); color: var(--gold); }
+  .motifs b{ font-family: "JetBrains Mono", monospace; font-weight: 700; margin-right: 6px; }
+
+  /* Filtres */
+  .controls{ display: grid; gap: 10px; margin-bottom: 10px; }
+  .controls input[type=search], .controls select{
+    width: 100%; font: inherit; color: var(--paper); background: var(--surface);
+    border: 1px solid var(--hairline); border-radius: 10px; padding: 11px 14px;
+  }
+  .controls input:focus, .controls select:focus, .motifs button:focus-visible, details.sj > summary:focus-visible{ outline: 2px solid var(--gold); outline-offset: 2px; }
+  .row{ display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+  .count{ font-size: .85rem; color: var(--paper-dim); margin: 12px 0; min-height: 1.3em; }
+
+  /* Cartes */
+  .groupe{ font-family: "JetBrains Mono", monospace; font-size: .76rem; letter-spacing: .08em; text-transform: uppercase; color: var(--gold); margin: 26px 0 8px; }
+  details.sj{ background: var(--surface); border: 1px solid var(--hairline); border-radius: 12px; margin: 0 0 10px; }
+  details.sj[open]{ border-color: var(--paper-dim); }
+  details.sj.retenu{ border-color: var(--favorable); }
+  details.sj > summary{ list-style: none; cursor: pointer; padding: 14px 16px; }
+  details.sj > summary::-webkit-details-marker{ display: none; }
+  .badges{ display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 7px; }
+  .badge{ font-family: "JetBrains Mono", monospace; font-size: .66rem; letter-spacing: .04em; text-transform: uppercase;
+    border: 1px solid var(--hairline); color: var(--paper-dim); border-radius: 99px; padding: 2px 9px; white-space: nowrap; }
+  .badge.ok{ color: var(--ink); background: var(--favorable); border-color: var(--favorable); font-weight: 700; }
+  .badge.score{ color: var(--gold); border-color: var(--gold); }
+  .titre{ font-family: "Fraunces", Georgia, serif; font-size: 1.12rem; line-height: 1.3; }
+  .raison{ margin: 6px 0 0; font-size: .86rem; color: var(--paper-dim); }
+  .corps{ padding: 2px 16px 16px; border-top: 1px solid var(--hairline); }
+  .f{ margin-top: 14px; }
+  .f h3{ margin: 0 0 3px; font-family: "JetBrains Mono", monospace; font-size: .7rem; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--gold); }
+  .f p{ margin: 0; }
+  .f ul{ margin: 0; padding-left: 18px; }
+  .f li{ margin: 2px 0; font-size: .92rem; }
+  .f li span{ color: var(--paper-dim); font-size: .8rem; }
+  .chips{ display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip{ font-size: .8rem; color: var(--paper); background: var(--surface-2); border: 1px solid var(--hairline); border-radius: 99px; padding: 3px 11px; }
+  .barres{ display: grid; gap: 5px; }
+  .barre{ display: grid; grid-template-columns: 96px 1fr 44px; gap: 8px; align-items: center; font-size: .8rem; color: var(--paper-dim); }
+  .barre i{ display: block; height: 6px; border-radius: 99px; background: var(--surface-2); overflow: hidden; }
+  .barre i > u{ display: block; height: 100%; background: var(--gold); text-decoration: none; }
+  .barre em{ font-style: normal; text-align: right; font-family: "JetBrains Mono", monospace; font-size: .74rem; }
+  .btn-file{ display: inline-block; margin-top: 14px; font-size: .82rem; text-decoration: none; border: 1px solid var(--favorable); color: var(--favorable); border-radius: 99px; padding: 5px 13px; }
+  .btn-file:hover{ background: var(--favorable); color: var(--ink); }
+  .vide-liste{ text-align: center; color: var(--paper-dim); padding: 36px 0; }
+  .pied{ margin: 34px 0 60px; padding-top: 18px; border-top: 1px solid var(--hairline); font-size: .86rem; color: var(--paper-dim); }
+  @media (max-width: 560px){
+    h1{ font-size: 1.65rem; } .wrap{ padding: 0 16px; }
+    .stats{ grid-template-columns: repeat(2, 1fr); }
+    .barre{ grid-template-columns: 84px 1fr 40px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="locked" id="verrou" hidden>
+  <div>
+    <h1>Accès privé</h1>
+    <p>Cette page se déverrouille avec le même code que le tableau de bord.</p>
+    <p><a href="dashboard.html">Ouvrir le tableau de bord</a>, saisir le code, puis revenir ici.</p>
+  </div>
+</div>
+
+<main id="app" hidden>
+  <div class="wrap">
+    <a class="back" href="dashboard.html">← Tableau de bord</a>
+    <h1>Sujets détectés</h1>
+    <p class="lead">Ce que la veille a repéré lors de son dernier passage dans les flux de presse : les sujets retenus pour la file, et ceux qui ont été écartés avec la raison. Lecture seule — la source est <code>data/veille-candidats.json</code>.</p>
+
+    <section aria-label="Résumé du dernier passage">
+      <p class="passage" id="passage"></p>
+      <div class="stats" id="stats"></div>
+      <p class="panne" id="panne" hidden></p>
+    </section>
+
+    <section aria-label="Raisons d'écart">
+      <ul class="motifs" id="motifs"></ul>
+    </section>
+
+    <section class="controls" aria-label="Filtres">
+      <input type="search" id="q" placeholder="Chercher un sujet, un média…" aria-label="Rechercher parmi les sujets détectés" autocomplete="off">
+      <div class="row">
+        <select id="f-decision" aria-label="Décision">
+          <option value="tous">Tous les sujets</option>
+          <option value="ajouté">Retenus</option>
+          <option value="écarté">Écartés</option>
+        </select>
+        <select id="f-domaine" aria-label="Domaine"></select>
+      </div>
+    </section>
+
+    <p class="count" id="compte" aria-live="polite"></p>
+    <div id="liste"></div>
+
+    <div class="pied">
+      <p><strong>Comment lire cette page.</strong> Chaque sujet reçoit une note sur 100 (nombre de médias, diversité des pays, profondeur, fraîcheur, nouveauté), puis passe six contrôles : sources suffisantes, domaine et enjeu, dossier complet, doublon, variété, stock. Un sujet qui les passe tous est ajouté à la file ; les autres gardent ici la raison de leur écart.</p>
+      <p>Les sujets retenus se retrouvent, avec leur dossier complet, dans la <a href="file-sujets.html">file de sujets</a>. Cette page ne montre que le dernier passage : le suivant remplace celui-ci.</p>
+    </div>
+  </div>
+</main>
+
+<script src="assets/sujets-detectes.js"></script>
+</body>
+</html>
