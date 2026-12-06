@@ -1,3 +1,4 @@
+import datetime as dt
 import sys
 import unittest
 from pathlib import Path
@@ -5,124 +6,142 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import actualite as a  # noqa: E402
 
+ARCHIVES = [{"date": "2026-12-02", "domaine": "politique-institutions", "titre": "Présidentielle 2027 : la droite et le centre peuvent-ils s'unir ?", "question": ""}]
+PROCHAINS = [{"date": "2026-12-09", "section": "actualite_francaise", "titre": "La présidentielle 2027 peut-elle changer de date à cause du 1er-Mai ?"}]
 
-def cand(id_, titre, medias=("Le Monde", "France Info"), score=70, domaine="france", decision="écarté",
-         motif="porte 2 : x", liens=None, dossier=None, rang=1):
+
+def cand(id_, titre="Le budget est adopté par les députés en France", medias=("Le Monde", "France Info"), score=70,
+         domaine="france", decision="écarté", motif="porte 2 : fait divers", dossier=None, rang=1):
     return {"id": id_, "rang": rang, "titre_brut": titre, "medias": list(medias), "domaine": domaine,
-            "decision": decision, "motif": motif, "score": {"total": score},
-            "articles": liens if liens is not None else [{"source": "Le Monde — international", "titre": titre, "lien": f"https://exemple.fr/{id_}"}],
-            "dossier": dossier or {}, "date_la_plus_recente": "2026-12-06T03:30:04+00:00"}
+            "decision": decision, "motif": motif, "score": {"total": score}, "dossier": dossier or {},
+            "articles": [{"source": "Le Monde — international", "titre": titre, "lien": f"https://exemple.fr/{id_}"}],
+            "date_la_plus_recente": "2026-12-06T03:30:04+00:00"}
 
 
-def veille(jour="2026-12-06", candidats=(), prochains=()):
-    return {"genere_le": jour, "sources": {"articles_lus": 1234}, "candidats": list(candidats), "prochains_sujets": list(prochains)}
-
-
-class TitresTest(unittest.TestCase):
-    def test_prefere_le_titre_francais(self):
-        c = cand("x", "Gaia unveils the new map of the galaxy", liens=[
-            {"source": "BBC", "titre": "Gaia unveils the new map of the galaxy", "lien": "https://a.fr/1"},
-            {"source": "Le Monde", "titre": "La carte de la Voie lactée dévoilée par Gaia pour les astronomes", "lien": "https://a.fr/2"}])
-        titre, fr = a.choisir_titre(c)
-        self.assertTrue(fr)
-        self.assertTrue(titre.startswith("La carte"))
-
-    def test_titre_anglais_seul_non_francais(self):
-        self.assertFalse(a.choisir_titre(cand("x", "Highway tunnel fire in China kills 26"))[1])
-
-
-class EligibiliteTest(unittest.TestCase):
-    def test_un_seul_media_refuse(self):
-        self.assertFalse(a.eligible(cand("x", "t", medias=("Le Monde",))))
-        self.assertFalse(a.eligible(cand("x", "t", motif="porte 1 : 1 média seulement")))
-
-    def test_sans_lien_sur_refuse(self):
-        self.assertFalse(a.eligible(cand("x", "t", liens=[{"source": "s", "titre": "t", "lien": "javascript:alert(1)"}])))
-
-    def test_deux_medias_acceptes(self):
-        self.assertTrue(a.eligible(cand("x", "t")))
-
-
-class HistoriqueTest(unittest.TestCase):
-    def test_anglais_ecarte_et_francais_garde(self):
-        v = veille(candidats=[cand("fr", "Le budget est adopté par les députés en France"), cand("en", "Highway tunnel fire in China kills 26", rang=2)])
-        d = a.fusionner({}, v)
-        self.assertEqual([i["id"] for i in d["jours"]["2026-12-06"]], ["fr"])
-
-    def test_idempotent_le_meme_jour(self):
-        v = veille(candidats=[cand("fr", "Le budget est adopté par les députés en France")])
-        d1 = a.fusionner({}, v)
-        d2 = a.fusionner(d1, v)
-        self.assertEqual(d1["jours"], d2["jours"])
-
-    def test_un_sujet_deja_vu_un_jour_precedent_n_est_pas_repete(self):
-        v1 = veille("2026-12-05", [cand("fr", "Le budget est adopté par les députés en France")])
-        v2 = veille("2026-12-06", [cand("fr", "Le budget est adopté par les députés en France"),
-                                   cand("neuf", "Les prix de l'énergie baissent dans les pays de la zone euro", rang=2)])
-        d = a.fusionner(a.fusionner({}, v1), v2)
-        self.assertEqual([i["id"] for i in d["jours"]["2026-12-06"]], ["neuf"])
-        self.assertEqual([i["id"] for i in d["jours"]["2026-12-05"]], ["fr"])
-
-    def test_garde_sept_jours(self):
-        d = {}
-        for n in range(1, 10):
-            d = a.fusionner(d, veille(f"2026-12-{n:02d}", [cand(f"s{n}", f"Le sujet numéro {n} est repris par les médias de la presse")]))
-        self.assertEqual(len(d["jours"]), a.JOURS_CONSERVES)
-        self.assertNotIn("2026-12-01", d["jours"])
-
-    def test_sujet_retenu_prevu_a_son_jour(self):
-        dossier = {"accroche": "La présidentielle 2027 peut-elle changer de date ?", "question": "Le Conseil peut-il modifier les dates ?"}
-        v = veille(candidats=[cand("sc", "Retailleau saisit le Conseil constitutionnel pour les dates de la présidentielle",
-                                   decision="ajouté", motif="", dossier=dossier)],
-                   prochains=[{"date": "2026-12-09", "jour": "mercredi", "section": "actualite_francaise",
-                               "titre": "La présidentielle 2027 peut-elle changer de date ?"}])
-        item = a.fusionner({}, v, archives=[])["jours"]["2026-12-06"][0]
-        self.assertEqual(item["couverture"]["etat"], "prevu")
-        self.assertEqual(item["couverture"]["date"], "2026-12-09")
+def veille(jour="2026-12-06", candidats=(), prochains=PROCHAINS, deja=()):
+    return {"genere_le": jour, "sources": {"articles_lus": 1234}, "candidats": list(candidats),
+            "prochains_sujets": list(prochains), "deja_traites": list(deja)}
 
 
 class CouvertureTest(unittest.TestCase):
-    ARCHIVES = [{"date": "2026-12-02", "domaine": "Politique", "titre": "Présidentielle 2027 : la droite et le centre peuvent-ils s'unir derrière un candidat ?", "question": ""}]
-    PROCHAINS = [{"date": "2026-12-09", "titre": "La présidentielle 2027 peut-elle changer de date à cause du 1er-Mai ?"}]
-
-    def test_doublon_d_une_edition_publiee_donne_traite_avec_la_date(self):
-        c = cand("x", "t", motif="porte 4 : doublon de « Présidentielle 2027 : la droite et le centre peuvent-ils s'unir derrière un candidat ? »")
-        r = a.couverture(c, self.PROCHAINS, self.ARCHIVES)
-        self.assertEqual((r["etat"], r["date"]), ("traite", "2026-12-02"))
-
-    def test_doublon_d_un_sujet_programme_donne_prevu(self):
-        c = cand("x", "t", motif="porte 4 : doublon de « La présidentielle 2027 peut-elle changer de date à cause du 1er-Mai ? »")
-        r = a.couverture(c, self.PROCHAINS, self.ARCHIVES)
+    def test_retenu_prevu_a_son_jour(self):
+        c = cand("sc", decision="ajouté", motif="", dossier={"accroche": PROCHAINS[0]["titre"]})
+        r = a.couverture(c, PROCHAINS, ARCHIVES)
         self.assertEqual((r["etat"], r["date"]), ("prevu", "2026-12-09"))
 
-    def test_doublon_d_un_sujet_en_file_sans_jour(self):
-        c = cand("x", "t", motif="porte 4 : doublon de « Ligue 1 : le foot français peut-il survivre à l'effondrement de ses droits TV ? »")
-        self.assertEqual(a.couverture(c, self.PROCHAINS, self.ARCHIVES)["etat"], "file")
+    def test_doublon_d_une_edition_publiee_donne_traite(self):
+        c = cand("x", motif="porte 4 : doublon de « Présidentielle 2027 : la droite et le centre peuvent-ils s'unir ? »")
+        r = a.couverture(c, PROCHAINS, ARCHIVES)
+        self.assertEqual((r["etat"], r["date"]), ("traite", "2026-12-02"))
 
-    def test_autres_ecarts_donnent_pas_d_edition(self):
-        for motif, raison in (("porte 2 : fait divers", "fait"), ("porte 5 : thème « x » déjà présent", "theme"), ("porte 6 : section pleine", "stock")):
-            r = a.couverture(cand("x", "t", motif=motif), self.PROCHAINS, self.ARCHIVES)
+    def test_doublon_d_un_sujet_en_file_sans_jour(self):
+        c = cand("x", motif="porte 4 : doublon de « Ligue 1 : le foot français peut-il survivre à l'effondrement de ses droits TV ? »")
+        self.assertEqual(a.couverture(c, PROCHAINS, ARCHIVES)["etat"], "file")
+
+    def test_autres_ecarts_donnent_pas_de_scenario(self):
+        for motif, raison in (("porte 1 : 1 média seulement", "media"), ("porte 2 : fait", "fait"),
+                              ("porte 5 : thème « x » déjà présent", "theme"), ("porte 6 : section pleine", "stock")):
+            r = a.couverture(cand("x", motif=motif), PROCHAINS, ARCHIVES)
             self.assertEqual((r["etat"], r["raison"]), ("non", raison))
 
-    def test_un_sujet_prevu_dont_le_jour_est_passe_devient_traite(self):
-        import datetime as dt
+    def test_prevu_dont_le_jour_est_passe_devient_publie(self):
         item = {"couverture": {"etat": "prevu", "date": "2026-12-09", "titre": "x"}}
         self.assertEqual(a.verdict(item, dt.date(2026, 12, 8))["etat"], "prevu")
         self.assertEqual(a.verdict(item, dt.date(2026, 12, 10))["etat"], "traite")
 
-    def test_verdict_visible_sur_la_carte(self):
-        import datetime as dt
-        item = a.construire_item(cand("x", "Le budget est adopté par les députés en France", motif="porte 2 : fait divers"), [], [])
-        html = a.carte(item, dt.date(2026, 12, 6))
-        self.assertIn("Pas d'édition prévue", html)
-        self.assertIn('data-etat="non"', html)
+
+class HistoriqueTest(unittest.TestCase):
+    def test_tout_ce_qui_est_detecte_est_garde(self):
+        v = veille(candidats=[cand("fr"), cand("en", "Highway tunnel fire in China kills 26", rang=2),
+                              cand("seul", medias=("Le Monde",), motif="porte 1 : 1 média seulement", rang=3)])
+        ids = [i["id"] for i in a.fusionner({}, v, ARCHIVES)["jours"]["2026-12-06"]]
+        self.assertEqual(ids, ["fr", "en", "seul"])
+
+    def test_deja_traites_ajoutes_avec_la_date_de_l_edition(self):
+        v = veille(deja=[{"titre_brut": "Réforme du lycée : le chantier traîne", "edition_existante": "Présidentielle 2027 : la droite et le centre peuvent-ils s'unir ?"}])
+        items = a.fusionner({}, v, ARCHIVES)["jours"]["2026-12-06"]
+        self.assertEqual(items[0]["couverture"]["date"], "2026-12-02")
+
+    def test_idempotent_et_conserve_les_explications(self):
+        d1 = a.fusionner({}, veille(candidats=[cand("fr")]), ARCHIVES)
+        d1["jours"]["2026-12-06"][0]["en_clair"] = "Deux phrases d'explication déjà obtenues et relues."
+        d2 = a.fusionner(d1, veille(candidats=[cand("fr")]), ARCHIVES)
+        self.assertEqual(d2["jours"]["2026-12-06"][0]["en_clair"], "Deux phrases d'explication déjà obtenues et relues.")
+
+    def test_sujet_deja_vu_un_autre_jour_pas_repete(self):
+        d = a.fusionner(a.fusionner({}, veille("2026-12-05", [cand("fr")]), ARCHIVES),
+                        veille("2026-12-06", [cand("fr"), cand("neuf", rang=2)]), ARCHIVES)
+        self.assertEqual([i["id"] for i in d["jours"]["2026-12-06"]], ["neuf"])
+
+    def test_garde_sept_jours(self):
+        d = {}
+        for n in range(1, 10):
+            d = a.fusionner(d, veille(f"2026-12-{n:02d}", [cand(f"s{n}")]), ARCHIVES)
+        self.assertEqual(len(d["jours"]), a.JOURS_CONSERVES)
+        self.assertNotIn("2026-12-01", d["jours"])
+
+
+class ExplicationsTest(unittest.TestCase):
+    CLAIR = "Le texte est adopté par les députés après un long débat. Il reste à voir comment le Sénat l'examinera."
+
+    def donnees(self):
+        return a.fusionner({}, veille(candidats=[cand("fr")]), ARCHIVES)
+
+    def fausses(self, ok=True, probleme=""):
+        appels = {"ecriture": 0, "verif": 0}
+
+        def appel(prompt):
+            appels["ecriture"] += 1
+            return {"items": [{"id": "fr", "titre": "Le budget adopté par les députés", "en_clair": self.CLAIR}]}
+
+        def verif(prompt):
+            appels["verif"] += 1
+            return {"items": [{"id": "fr", "ok": ok, "probleme": probleme}]}
+        return appel, verif, appels
+
+    def test_explication_confirmee_publiee(self):
+        d = self.donnees(); appel, verif, _ = self.fausses(True)
+        self.assertEqual(a.expliquer(d, appel, verif, journal=lambda *_: None), 1)
+        self.assertEqual(d["jours"]["2026-12-06"][0]["en_clair"], self.CLAIR)
+
+    def test_non_confirmee_jamais_publiee_apres_un_nouvel_essai(self):
+        d = self.donnees(); appel, verif, appels = self.fausses(False, "« depuis des années » absent des titres")
+        self.assertEqual(a.expliquer(d, appel, verif, journal=lambda *_: None), 0)
+        self.assertNotIn("en_clair", d["jours"]["2026-12-06"][0])
+        self.assertEqual(appels["ecriture"], 2)   # un seul nouvel essai
+
+    def test_sans_cle_rien_n_est_ecrit(self):
+        import os
+        d = self.donnees()
+        ancien = os.environ.pop("OPENROUTER_API_KEY", None)
+        try:
+            self.assertEqual(a.expliquer(d, journal=lambda *_: None), 0)
+        finally:
+            if ancien:
+                os.environ["OPENROUTER_API_KEY"] = ancien
+
+    def test_echec_du_modele_ne_leve_pas(self):
+        d = self.donnees()
+
+        def casse(prompt):
+            raise RuntimeError("panne")
+        self.assertEqual(a.expliquer(d, casse, casse, journal=lambda *_: None), 0)
+
+    def test_resume_trop_long_refuse(self):
+        self.assertFalse(a.explication_valide({"titre": "Un titre assez long pour passer", "en_clair": "x" * (a.RESUME_MAX + 5)}))
+
+    def test_explication_trop_courte_refusee(self):
+        self.assertFalse(a.explication_valide({"titre": "Un titre assez long pour passer", "en_clair": "Trop court."}))
 
 
 class RenduTest(unittest.TestCase):
     def donnees(self):
-        v = veille(candidats=[cand("fr", 'Le <script>alert(1)</script> budget "adopté" : et après ?')],
-                   prochains=[{"date": "2026-12-07", "jour": "lundi", "section": "geopolitique", "titre": "L'Espagne bascule à droite ?"}])
-        return a.fusionner({}, v)
+        v = veille(candidats=[cand("fr", 'Le <script>alert(1)</script> budget "adopté" : et après ?'),
+                              cand("sc", "Retailleau saisit le Conseil constitutionnel", decision="ajouté", motif="",
+                                   dossier={"accroche": PROCHAINS[0]["titre"]}, rang=2)])
+        d = a.fusionner({}, v, ARCHIVES)
+        d["jours"]["2026-12-06"][0]["en_clair"] = "Un test d'explication assez long pour être affiché."
+        return d
 
     def test_html_echappe(self):
         page = a.rendre_page(self.donnees())
@@ -130,19 +149,79 @@ class RenduTest(unittest.TestCase):
         self.assertIn("&lt;script&gt;", page)
         self.assertNotIn("{{", page)
 
-    def test_blocs_presents(self):
+    def test_drapeaux_et_blocs(self):
         page = a.rendre_page(self.donnees())
-        for attendu in ("Prochainement dans Scénario", "À la une", "Pas d'édition", 'rel="canonical" href="https://lesscenarios.fr/actualite.html"',
-                        "Aujourd&#x27;hui", "CollectionPage"):
+        for attendu in ("Scénario prévu le mercredi 9 décembre", "Signal en veille", "Pas de scénario prévu", "Prochainement dans Scénario",
+                        "À la une", "Un test d&#x27;explication", 'rel="canonical" href="https://lesscenarios.fr/actualite.html"',
+                        "CollectionPage", "BreadcrumbList", '<time class="nw-date" datetime="2026-12-06">6 décembre 2026</time>',
+                        'id="f-domaine"', 'id="f-statut"', 'id="compteur"', "<main"):
             self.assertIn(attendu, page)
 
     def test_liens_externes_securises(self):
-        page = a.rendre_page(self.donnees())
-        self.assertIn('target="_blank" rel="noopener noreferrer"', page)
+        self.assertIn('target="_blank" rel="noopener noreferrer"', a.rendre_page(self.donnees()))
 
-    def test_une_ancre_vers_le_nom_de_domaine_connu_seulement(self):
+    def test_domaine_inconnu(self):
         self.assertEqual(a.domaine_du({"domaine": "inconnu"}), "autre")
-        self.assertEqual(a.domaine_du({"domaine": None}), "autre")
+
+    def test_matieres_officielles_du_site(self):
+        self.assertEqual(a.domaine_du({"domaine": "geopolitique"}), "international")
+        self.assertEqual(a.domaine_du({"domaine": "france"}), "politique-institutions")
+        self.assertEqual(a.domaine_archive("economie"), "economie-entreprises")
+        self.assertEqual(a.DOMAINES["tech-numerique"], "Tech")
+
+    def test_scenario_publie_a_un_bouton_vers_l_edition(self):
+        html = a.statut_scenario({"etat": "traite", "date": "2026-12-02", "titre": "x"})
+        self.assertIn("Scénario disponible", html)
+        self.assertIn('href="archives/2026-12-02.html"', html)
+        self.assertNotIn("href", a.statut_scenario({"etat": "prevu", "date": "2026-12-09", "titre": "x"}))
+
+
+class ArticlesDuSujetTest(unittest.TestCase):
+    def test_article_sans_rapport_ecarte(self):
+        c = cand("hood", "U.S. Army executes Fort Hood shooter Nidal Hasan by firing squad")
+        c["articles"] = [
+            {"source": "A", "titre": "U.S. Army executes Fort Hood shooter Nidal Hasan by firing squad", "lien": "https://a.fr/1"},
+            {"source": "B", "titre": "Nidal Hasan executed after years on death row", "lien": "https://a.fr/2"},
+            {"source": "C", "titre": "Munitions blast kills five at Russian nuclear research centre", "lien": "https://a.fr/3"}]
+        urls = [l["url"] for l in a.construire_item(c, [], [], "2026-12-06")["liens"]]
+        self.assertEqual(urls, ["https://a.fr/1", "https://a.fr/2"])
+
+    def test_explication_non_reutilisee_si_les_articles_changent(self):
+        d1 = a.fusionner({}, veille(candidats=[cand("fr")]), ARCHIVES)
+        d1["jours"]["2026-12-06"][0]["en_clair"] = "Deux phrases d'explication déjà obtenues et relues."
+        d1["jours"]["2026-12-06"][0]["liens"] = [{"source": "x", "url": "https://autre.fr/", "titre": "x"}]
+        d2 = a.fusionner(d1, veille(candidats=[cand("fr")]), ARCHIVES)
+        self.assertNotIn("en_clair", d2["jours"]["2026-12-06"][0])
+
+
+class UneEtExportTest(unittest.TestCase):
+    def test_une_unique_et_prevu_prioritaire(self):
+        v = veille(candidats=[cand("fort", score=90), cand("sc", decision="ajouté", motif="", rang=2, score=60,
+                                                          dossier={"accroche": PROCHAINS[0]["titre"]})])
+        items = a.fusionner({}, v, ARCHIVES)["jours"]["2026-12-06"]
+        self.assertEqual([i["id"] for i in items if i["une"]], ["sc"])
+        self.assertTrue(all(i["importance"] in ("haute", "normale") for i in items))
+
+    def test_une_forcee_par_le_fichier_de_donnees(self):
+        items = [a.construire_item(cand("a", score=90), [], [], "2026-12-06"), a.construire_item(cand("b", score=50), [], [], "2026-12-06")]
+        a.marquer_importance(items, forcee="b")
+        self.assertEqual([i["id"] for i in items if i["une"]], ["b"])
+
+    def test_export_a_plat_champs_du_cahier_des_charges(self):
+        d = a.fusionner({}, veille(candidats=[cand("fr")], deja=[{"titre_brut": "Réforme du lycée : le chantier traîne", "edition_existante": ARCHIVES[0]["titre"]}]), ARCHIVES)
+        for e in a.export_plat(d):
+            for cle in ("id", "titre", "domaine", "date", "resume", "source", "une", "scenario_existe", "scenario_url"):
+                self.assertIn(cle, e)
+        publie = [e for e in a.export_plat(d) if e["scenario_existe"]]
+        self.assertEqual(publie[0]["scenario_url"], "archives/2026-12-02.html")
+
+    def test_tri_du_plus_recent_au_plus_ancien(self):
+        x = [{"recent": "2026-12-06T01:00:00+00:00", "score": 1}, {"recent": "2026-12-06T09:00:00+00:00", "score": 1}]
+        self.assertEqual(a.tri_chrono(x)[0]["recent"], "2026-12-06T09:00:00+00:00")
+
+    def test_date_de_l_actualite(self):
+        self.assertEqual(a.date_actualite("2026-12-06T03:30:04+00:00", "2026-12-01"), "2026-12-06")
+        self.assertEqual(a.date_actualite("", "2026-12-01"), "2026-12-01")
 
 
 class SitemapTest(unittest.TestCase):

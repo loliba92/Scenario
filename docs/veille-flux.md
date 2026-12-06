@@ -108,15 +108,18 @@ Il n'y a plus de « grand futur ». Le mardi prend d'abord une suggestion de lec
 Ajoutée le 6 décembre 2026, à la demande du propriétaire : les sujets détectés alimentent une page d'actualité publique, qui annonce aussi les sept prochains jours de Scénario.
 
 - **Script** : `scripts/edition/actualite.py`, lancé dans `hot-topics.yml` juste après `alimenter_depuis_flux.py` (un échec n'arrête jamais l'alimentation de la file). Gabarit : `scripts/edition/actualite_gabarit.html` (même cadre que « Le projet »).
-- **Aucun modèle, aucune recherche web, aucun texte réécrit** : même logique que la page privée « Sujets détectés ». On reprend le titre de presse, les médias et les liens vers les articles.
-- **Ce qui est publié** : les sujets repris par au moins deux médias (porte 1 de la veille), avec un titre **en français** (les titres seulement anglais sont écartés). Aujourd'hui : 16 sujets au plus ; jours précédents : 8 au plus.
+- **Modèles** : DeepSeek (`deepseek/deepseek-v4-flash`) rédige, pour chaque sujet, un titre français et un résumé « En clair » de deux phrases (260 caractères au plus) à partir des seuls titres d'articles de la veille ; Gemini (`google/gemini-3.7-flash`) relit chaque explication et la refuse si elle ajoute un fait, un chiffre ou un jugement absent des titres, ou si elle parle d'un autre événement. Une nouvelle tentative est faite avec la raison du refus ; si la relecture refuse encore, la carte garde le titre de presse seul, sans résumé. Aucune recherche web. Une explication déjà validée est conservée tant que les articles du sujet sont les mêmes. Sans clé OpenRouter, ou avec `--sans-modele`, la page se génère sans résumés nouveaux.
+- **Articles du sujet** : la veille regroupe parfois deux événements sans rapport. Seuls les articles qui partagent un mot significatif avec le titre du sujet sont gardés (liens et explication) ; sinon la carte n'affiche aucun lien.
+- **Ce qui est publié** : tout ce que la veille a détecté (retenu ou écarté), classé dans l'une des sept matières du site (« Autres actualités » si aucune ne convient). Un sujet déjà montré un jour précédent n'est pas répété.
 - **Historique** : `data/actualite.json` garde les 7 derniers jours (le fichier de la veille ne garde que le dernier passage). Un sujet déjà montré un jour précédent n'est pas répété.
 - **Objectif de la page** : pour chaque sujet du moment, dire si Scénario le couvre, et quand. Chaque carte porte un verdict :
   - **Prévu dans Scénario** : sujet ajouté à la file ou doublon d'un sujet programmé ; le jour vient de `prochains_sujets`. Une fois le jour passé, le verdict devient « Déjà traité » (calculé à l'affichage).
   - **Déjà traité par Scénario** : doublon (porte 4) d'une édition publiée ; date et lien vers l'édition, retrouvés dans `archives.html`.
   - **Dans la file de Scénario** : sujet connu de la file, jour pas encore fixé.
   - **Pas d'édition prévue** : porte 2 (fait sans question ouverte), porte 5 (thème déjà très présent) ou porte 6 (programme complet), avec la raison en clair.
-  Des boutons filtrent la liste par verdict et par domaine.
+  Deux listes déroulantes filtrent par domaine et par statut (tous / scénario publié / en veille), avec un compteur. Les cartes sont triées de la plus récente à la plus ancienne ; les jours anciens sont repliés.
+- **« À la une »** : un sujet mis en avant (`une`), choisi par l'importance (note de la veille, ou sujet couvert par Scénario). Pour imposer un sujet, écrire son identifiant dans `data/actualite-une.json` : `{"id": "…"}`.
+- **Export pour d'autres usages** : `data/actualites.json`, liste à plat (id, titre, domaine, date, résumé, source, une, importance, scenario_existe, scenario_url, scenario_statut, scenario_date).
 - **Bandeau « Prochainement dans Scénario »** : les éditions à venir de la file, à partir de demain.
 - **Menu et plan du site** : lien « Actualité » après « Accueil » (`scripts/seo/add_actualite_nav.py`, idempotent, éditions passées non touchées) ; date mise à jour dans `sitemap.xml` à chaque passage.
 - **Tests** : `scripts/edition/test_actualite.py` (contrôle `edition-checks.yml`).
