@@ -151,10 +151,10 @@ class RenduTest(unittest.TestCase):
 
     def test_drapeaux_et_blocs(self):
         page = a.rendre_page(self.donnees())
-        for attendu in ("Scénario prévu le mercredi 9 décembre", "Signal en veille", "Pas de scénario prévu", "Prochainement dans Scénario",
+        for attendu in ("Sur Scénario · prévu le mercredi 9 décembre", "Pas sur Scénario",
                         "À la une", "Un test d&#x27;explication", 'rel="canonical" href="https://lesscenarios.fr/actualite.html"',
                         "CollectionPage", "BreadcrumbList", '<time class="nw-date" datetime="2026-12-06">6 décembre 2026</time>',
-                        'id="f-domaine"', 'id="f-statut"', 'id="compteur"', "<main"):
+                        'id="f-domaine"', 'data-sc="oui"', 'data-sc="non"', 'id="compteur"', "<main"):
             self.assertIn(attendu, page)
 
     def test_liens_externes_securises(self):
@@ -171,7 +171,7 @@ class RenduTest(unittest.TestCase):
 
     def test_scenario_publie_a_un_bouton_vers_l_edition(self):
         html = a.statut_scenario({"etat": "traite", "date": "2026-12-02", "titre": "x"})
-        self.assertIn("Scénario disponible", html)
+        self.assertIn("Sur Scénario · publié", html)
         self.assertIn('href="archives/2026-12-02.html"', html)
         self.assertNotIn("href", a.statut_scenario({"etat": "prevu", "date": "2026-12-09", "titre": "x"}))
 
