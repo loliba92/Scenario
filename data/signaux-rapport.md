@@ -1,4 +1,4 @@
-# Événements à surveiller — point du 05/12/2026
+# Événements à surveiller — point du 06/12/2026
 
 Fichier généré par `scripts/detection/verifier_signaux.py` (source : `data/signaux.json`).
 
@@ -7,13 +7,13 @@ Fichier généré par `scripts/detection/verifier_signaux.py` (source : `data/si
   - Si oui : Une médiation régionale ouvre une désescalade, sans règlement du fond. (renforce : stable)
   - Si non : Les combats reprennent ou s'étendent à une troisième partie. (renforce : degrade)
   - Édition(s) : archives/2026-10-27.html
-  - Dépassé de 5 jour(s)
+  - Dépassé de 6 jour(s)
 
 ## Échéance dans 7 jours ou moins
 Aucun.
 
 ## En cours
-- Vote du budget 2027 à l'Assemblée sans motion de censure — limite le 31/12/2026 (dans 26 jours)
+- Vote du budget 2027 à l'Assemblée sans motion de censure — limite le 31/12/2026 (dans 25 jours)
 
 ## Déjà tranchés
 Aucun.
