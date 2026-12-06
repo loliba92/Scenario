@@ -6,7 +6,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import actualite as a  # noqa: E402
 
-ARCHIVES = [{"date": "2026-12-02", "domaine": "Politique", "titre": "Présidentielle 2027 : la droite et le centre peuvent-ils s'unir ?", "question": ""}]
+ARCHIVES = [{"date": "2026-12-02", "domaine": "politique-institutions", "titre": "Présidentielle 2027 : la droite et le centre peuvent-ils s'unir ?", "question": ""}]
 PROCHAINS = [{"date": "2026-12-09", "section": "actualite_francaise", "titre": "La présidentielle 2027 peut-elle changer de date à cause du 1er-Mai ?"}]
 
 
@@ -127,6 +127,9 @@ class ExplicationsTest(unittest.TestCase):
             raise RuntimeError("panne")
         self.assertEqual(a.expliquer(d, casse, casse, journal=lambda *_: None), 0)
 
+    def test_resume_trop_long_refuse(self):
+        self.assertFalse(a.explication_valide({"titre": "Un titre assez long pour passer", "en_clair": "x" * (a.RESUME_MAX + 5)}))
+
     def test_explication_trop_courte_refusee(self):
         self.assertFalse(a.explication_valide({"titre": "Un titre assez long pour passer", "en_clair": "Trop court."}))
 
@@ -148,8 +151,10 @@ class RenduTest(unittest.TestCase):
 
     def test_drapeaux_et_blocs(self):
         page = a.rendre_page(self.donnees())
-        for attendu in ("Scénario prévu le mercredi 9 décembre", "Pas de scénario prévu", "Prochainement dans Scénario",
-                        "Un test d&#x27;explication", 'rel="canonical" href="https://lesscenarios.fr/actualite.html"', "CollectionPage"):
+        for attendu in ("Scénario prévu le mercredi 9 décembre", "Signal en veille", "Pas de scénario prévu", "Prochainement dans Scénario",
+                        "À la une", "Un test d&#x27;explication", 'rel="canonical" href="https://lesscenarios.fr/actualite.html"',
+                        "CollectionPage", "BreadcrumbList", '<time class="nw-date" datetime="2026-12-06">6 décembre 2026</time>',
+                        'id="f-domaine"', 'id="f-statut"', 'id="compteur"', "<main"):
             self.assertIn(attendu, page)
 
     def test_liens_externes_securises(self):
@@ -157,6 +162,66 @@ class RenduTest(unittest.TestCase):
 
     def test_domaine_inconnu(self):
         self.assertEqual(a.domaine_du({"domaine": "inconnu"}), "autre")
+
+    def test_matieres_officielles_du_site(self):
+        self.assertEqual(a.domaine_du({"domaine": "geopolitique"}), "international")
+        self.assertEqual(a.domaine_du({"domaine": "france"}), "politique-institutions")
+        self.assertEqual(a.domaine_archive("economie"), "economie-entreprises")
+        self.assertEqual(a.DOMAINES["tech-numerique"], "Tech")
+
+    def test_scenario_publie_a_un_bouton_vers_l_edition(self):
+        html = a.statut_scenario({"etat": "traite", "date": "2026-12-02", "titre": "x"})
+        self.assertIn("Scénario disponible", html)
+        self.assertIn('href="archives/2026-12-02.html"', html)
+        self.assertNotIn("href", a.statut_scenario({"etat": "prevu", "date": "2026-12-09", "titre": "x"}))
+
+
+class ArticlesDuSujetTest(unittest.TestCase):
+    def test_article_sans_rapport_ecarte(self):
+        c = cand("hood", "U.S. Army executes Fort Hood shooter Nidal Hasan by firing squad")
+        c["articles"] = [
+            {"source": "A", "titre": "U.S. Army executes Fort Hood shooter Nidal Hasan by firing squad", "lien": "https://a.fr/1"},
+            {"source": "B", "titre": "Nidal Hasan executed after years on death row", "lien": "https://a.fr/2"},
+            {"source": "C", "titre": "Munitions blast kills five at Russian nuclear research centre", "lien": "https://a.fr/3"}]
+        urls = [l["url"] for l in a.construire_item(c, [], [], "2026-12-06")["liens"]]
+        self.assertEqual(urls, ["https://a.fr/1", "https://a.fr/2"])
+
+    def test_explication_non_reutilisee_si_les_articles_changent(self):
+        d1 = a.fusionner({}, veille(candidats=[cand("fr")]), ARCHIVES)
+        d1["jours"]["2026-12-06"][0]["en_clair"] = "Deux phrases d'explication déjà obtenues et relues."
+        d1["jours"]["2026-12-06"][0]["liens"] = [{"source": "x", "url": "https://autre.fr/", "titre": "x"}]
+        d2 = a.fusionner(d1, veille(candidats=[cand("fr")]), ARCHIVES)
+        self.assertNotIn("en_clair", d2["jours"]["2026-12-06"][0])
+
+
+class UneEtExportTest(unittest.TestCase):
+    def test_une_unique_et_prevu_prioritaire(self):
+        v = veille(candidats=[cand("fort", score=90), cand("sc", decision="ajouté", motif="", rang=2, score=60,
+                                                          dossier={"accroche": PROCHAINS[0]["titre"]})])
+        items = a.fusionner({}, v, ARCHIVES)["jours"]["2026-12-06"]
+        self.assertEqual([i["id"] for i in items if i["une"]], ["sc"])
+        self.assertTrue(all(i["importance"] in ("haute", "normale") for i in items))
+
+    def test_une_forcee_par_le_fichier_de_donnees(self):
+        items = [a.construire_item(cand("a", score=90), [], [], "2026-12-06"), a.construire_item(cand("b", score=50), [], [], "2026-12-06")]
+        a.marquer_importance(items, forcee="b")
+        self.assertEqual([i["id"] for i in items if i["une"]], ["b"])
+
+    def test_export_a_plat_champs_du_cahier_des_charges(self):
+        d = a.fusionner({}, veille(candidats=[cand("fr")], deja=[{"titre_brut": "Réforme du lycée : le chantier traîne", "edition_existante": ARCHIVES[0]["titre"]}]), ARCHIVES)
+        for e in a.export_plat(d):
+            for cle in ("id", "titre", "domaine", "date", "resume", "source", "une", "scenario_existe", "scenario_url"):
+                self.assertIn(cle, e)
+        publie = [e for e in a.export_plat(d) if e["scenario_existe"]]
+        self.assertEqual(publie[0]["scenario_url"], "archives/2026-12-02.html")
+
+    def test_tri_du_plus_recent_au_plus_ancien(self):
+        x = [{"recent": "2026-12-06T01:00:00+00:00", "score": 1}, {"recent": "2026-12-06T09:00:00+00:00", "score": 1}]
+        self.assertEqual(a.tri_chrono(x)[0]["recent"], "2026-12-06T09:00:00+00:00")
+
+    def test_date_de_l_actualite(self):
+        self.assertEqual(a.date_actualite("2026-12-06T03:30:04+00:00", "2026-12-01"), "2026-12-06")
+        self.assertEqual(a.date_actualite("", "2026-12-01"), "2026-12-01")
 
 
 class SitemapTest(unittest.TestCase):
