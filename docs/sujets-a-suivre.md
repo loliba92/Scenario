@@ -192,6 +192,7 @@ liste à la main (seul l'ordre/l'ajout automatique compte), sauf pour rayer
 un sujet devenu manifestement sans suite (voir marche à suivre dans
 `docs/ARCHITECTURE.md`).
 
+- 06.12.2026 — [Sport : le réel perd-il du terrain ?](../archives/2026-12-06.html)
 - 05.12.2026 — [Simon Abkarian peut-il succéder à Ariane Mnouchkine au Théâtre du Soleil ?](../archives/2026-12-05.html)
 - 04.12.2026 — [Panneaux solaires organiques : le défi du silicium](../archives/2026-12-04.html)
 - 03.12.2026 — [Bulle immobilière commerciale : va-t-elle éclater en Europe ?](../archives/2026-12-03.html)

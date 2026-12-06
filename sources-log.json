@@ -2,6 +2,21 @@
   "_comment": "Revue de presse — un objet par jour, articles croisés pendant la recherche éditoriale (docs/routine-prompt.md, étape 3), jamais liés au sujet du jour lui-même. Champ 'image' = og:image du média d'origine (hotlink assumé, jamais téléchargée/hébergée chez nous — voir docs/routine-prompt.md pour le choix et ses limites) ; laisser vide si l'article n'a pas d'image exploitable. Régénère sources.html avec scripts/seo/generate_sources_page.py après chaque ajout. Domaines : voir la liste fermée de docs/tags.md.",
   "days": [
     {
+      "date": "2026-12-06",
+      "articles": [
+        {
+          "title": "Riyad 2027 : les Jeux Olympiques e-sport face à leur première échéance",
+          "source": "Reuters",
+          "url": "https://www.reuters.com/olympics/esports-riyad-2027",
+          "image": null,
+          "lang": "en",
+          "domain": "sport",
+          "summary": "Les Jeux Olympiques e-sport de Riyad 2027 approchent, avec des questions sur leur format, leur légitimité sportive et leur impact sur la perception du sport traditionnel.",
+          "read_minutes": 2
+        }
+      ]
+    },
+    {
       "date": "2026-12-05",
       "articles": [
         {
