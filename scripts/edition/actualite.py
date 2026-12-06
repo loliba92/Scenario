@@ -523,6 +523,8 @@ def carte(item: dict, aujourdhui: dt.date, une: bool = False) -> str:
          '<div class="nw-meta">', f'<span class="nw-tag">{e(DOMAINES[dom])}</span>']
     if date and date_longue(date):
         h.append(f'<time class="nw-date" datetime="{e(date)}">{e(date_longue(date))}</time>')
+    if c["etat"] != "non":
+        h.append(f'<span class="nw-flag nw-flag-{STATUTS[c["etat"]]}">✓ Sur Scénario</span>')
     h.append("</div>")
     h.append(f'<h3 class="nw-titre">{typo(titre)}</h3>')
     if item.get("en_clair"):
@@ -743,6 +745,17 @@ CSS_PAGE = """
   .nw-liens a:hover{ border-color:var(--gold); color:var(--gold); }
   .nw > .nw-titre:last-of-type{ margin-bottom:16px; }
   .nw-une{ background:var(--surface-2); border-color:var(--gold); }
+  /* Ce qui va sur Scénario ressort : liseré de couleur, pastille, bandeau plein. Le reste est plus discret. */
+  .nw[data-sc="oui"]{ border-width:2px; }
+  .nw[data-statut="publie"]{ border-color:var(--favorable); }
+  .nw[data-statut="prevu"]{ border-color:var(--gold); }
+  .nw[data-etat="file"]{ border-color:var(--stable); }
+  .nw[data-sc="non"]:not(.nw-une){ background:transparent; }
+  .nw[data-sc="non"] .nw-titre{ color:var(--paper-dim); }
+  .nw-flag{ margin-left:auto; font-family:"JetBrains Mono",monospace; font-size:.68rem; font-weight:700; letter-spacing:.05em; text-transform:uppercase; border-radius:99px; padding:3px 10px; color:var(--ink); white-space:nowrap; }
+  .nw-flag-publie{ background:var(--favorable); }
+  .nw-flag-prevu{ background:var(--gold); }
+  .nw-flag-file{ background:var(--stable); }
   .nw-une > :not(.st){ margin-left:26px; margin-right:26px; }
   .nw-une .nw-meta{ margin-top:24px; }
   .nw-une .nw-titre{ font-size:1.9rem; line-height:1.2; max-width:30ch; }
@@ -769,9 +782,10 @@ CSS_PAGE = """
     .actu-hero h1{ font-size:1.8rem; }
     .prochains, .nw-grille{ grid-template-columns:1fr; }
     .compteur{ margin-left:0; width:100%; }
-    .ff{ flex:1 1 150px; }
-    .seg{ display:flex; width:100%; }
-    .seg-b{ flex:1 1 0; padding:9px 6px; font-size:.8rem; white-space:normal; line-height:1.2; }
+    .ff{ flex:1 1 100%; }
+    .ff select{ width:100%; }
+    .seg{ display:grid; grid-template-columns:repeat(3,1fr); width:100%; }
+    .seg-b{ padding:9px 6px; font-size:.82rem; white-space:normal; line-height:1.2; }
     .nw-une > :not(.st){ margin-left:18px; margin-right:18px; }
     .nw-une .nw-titre{ font-size:1.45rem; }
     .nw-une .st{ padding:12px 18px; }
