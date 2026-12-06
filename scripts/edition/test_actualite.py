@@ -176,6 +176,28 @@ class RenduTest(unittest.TestCase):
         self.assertNotIn("href", a.statut_scenario({"etat": "prevu", "date": "2026-12-09", "titre": "x"}))
 
 
+class TraductionTest(unittest.TestCase):
+    def test_detection_de_la_langue(self):
+        self.assertTrue(a.est_anglais("Gaia unveils two-billion-star map of our galaxy and beyond"))
+        self.assertTrue(a.est_anglais("U.S. Army executes Fort Hood shooter by firing squad"))
+        self.assertFalse(a.est_anglais("Budget 2027 : le RN prêt à laisser passer le projet"))
+        self.assertFalse(a.est_anglais("Climat : le super El Niño va continuer de bouleverser la planète"))
+
+    def test_titre_anglais_traduit_et_francais_laisse(self):
+        d = a.fusionner({}, veille(candidats=[cand("en", "Gaia unveils two-billion-star map of our galaxy"),
+                                              cand("fr", "Le budget 2027 est présenté au Sénat")]), ARCHIVES)
+        appel = lambda prompt: {"items": [{"id": "en", "titre": "Gaia dévoile une carte de deux milliards d'étoiles de notre galaxie"}]}
+        self.assertEqual(a.traduire_titres(d, appel=appel, journal=lambda *_: None), 1)
+        par_id = {i["id"]: i for i in d["jours"]["2026-12-06"]}
+        self.assertIn("dévoile", par_id["en"]["titre_fr"])
+        self.assertNotIn("titre_fr", par_id["fr"])
+
+    def test_traduction_encore_anglaise_refusee(self):
+        d = a.fusionner({}, veille(candidats=[cand("en", "Gaia unveils two-billion-star map of our galaxy")]), ARCHIVES)
+        appel = lambda prompt: {"items": [{"id": "en", "titre": "Gaia unveils the map of the galaxy and beyond"}]}
+        self.assertEqual(a.traduire_titres(d, appel=appel, journal=lambda *_: None), 0)
+
+
 class ArticlesDuSujetTest(unittest.TestCase):
     def test_article_sans_rapport_ecarte(self):
         c = cand("hood", "U.S. Army executes Fort Hood shooter Nidal Hasan by firing squad")

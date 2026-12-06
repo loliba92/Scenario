@@ -251,6 +251,8 @@ def fusionner(histo: dict, veille: dict, archives: list[dict] | None = None) -> 
                 for cle in ("titre_fr", "en_clair", "matiere_modele"):
                     if ancien.get(cle):
                         it[cle] = ancien[cle]
+            elif ancien.get("titre_fr") and not it.get("titre_fr"):     # titre traduit seul, sans explication
+                it["titre_fr"] = ancien["titre_fr"]
     marquer_importance(items, une_forcee())
     jours[jour] = items
     gardes = sorted(jours, reverse=True)[:JOURS_CONSERVES]
@@ -344,6 +346,65 @@ def explication_valide(e: dict) -> bool:
     titre, clair = e.get("titre"), e.get("en_clair")
     return (isinstance(titre, str) and 15 <= len(titre.strip()) <= 160
             and isinstance(clair, str) and 40 <= len(clair.strip()) <= RESUME_MAX)
+
+
+MOTS_EN = {"the", "of", "in", "to", "and", "for", "on", "with", "by", "at", "after", "as", "from", "is", "are", "was", "new",
+           "its", "that", "this", "over", "into", "about", "what", "how", "why", "who", "has", "have", "will", "says", "say"}
+MOTS_FR = {"le", "la", "les", "des", "du", "de", "un", "une", "et", "en", "pour", "dans", "qui", "que", "sur", "au", "aux",
+           "est", "sont", "par", "avec", "ce", "cette", "ses", "son", "sa", "pas", "plus", "il", "elle", "ou", "à"}
+
+
+def est_anglais(titre: str) -> bool:
+    """Heuristique simple : plus de mots courants anglais que français (les titres de presse sont courts)."""
+    mots = re.findall(r"[a-zà-ÿ']+", (titre or "").lower().replace("’", "'"))
+    mots = [m.split("'")[-1] for m in mots]
+    en = sum(m in MOTS_EN for m in mots)
+    fr = sum(m in MOTS_FR for m in mots)
+    return en > fr
+
+
+def prompt_traduction(lot: list[dict]) -> str:
+    blocs = "\n".join(f'- id={it["id"]} | {it["titre"]}' for it in lot)
+    return ("Traduis en français ces titres de presse. Règles : traduction fidèle et naturelle, sans rien ajouter ni retirer, "
+            "sans commentaire ; garde les noms propres ; mets les unités et les chiffres tels quels ; une seule phrase, "
+            "sans point final inutile.\n\nTitres :\n" + blocs +
+            '\n\nRéponds uniquement en JSON : {"items":[{"id":"…","titre":"…"}]}')
+
+
+def traduire_titres(donnees: dict, appel=None, journal=print) -> int:
+    """Donne un titre français à chaque sujet dont le titre de presse est anglais. Titre seul, sans explication."""
+    a_faire = [it for j in donnees["jours"] for it in donnees["jours"][j]
+               if not it.get("titre_fr") and est_anglais(it["titre"])]
+    if not a_faire:
+        return 0
+    if appel is None:
+        cle = os.environ.get("OPENROUTER_API_KEY")
+        if not cle:
+            journal("Pas de clé OPENROUTER_API_KEY : titres anglais non traduits.")
+            return 0
+        try:
+            appel = _appel_modele(MODELE, cle)
+        except Exception as err:        # noqa: BLE001
+            journal(f"Modèle indisponible ({type(err).__name__}) : titres anglais non traduits.")
+            return 0
+    faits = 0
+    for debut in range(0, len(a_faire), 20):
+        lot = a_faire[debut:debut + 20]
+        try:
+            res = appel(prompt_traduction(lot))
+        except Exception as err:        # noqa: BLE001 — jamais bloquant
+            journal(f"Traduction : lot ignoré ({type(err).__name__}: {str(err)[:120]})")
+            continue
+        par_id = {str(x.get("id")): x for x in (res or {}).get("items", []) if isinstance(x, dict)}
+        for it in lot:
+            t = par_id.get(it["id"], {}).get("titre")
+            if isinstance(t, str):
+                t = re.sub(r"\s+", " ", t).strip()
+                if 10 <= len(t) <= 200 and not est_anglais(t):
+                    it["titre_fr"] = t
+                    faits += 1
+    journal(f"Titres traduits : {faits} sur {len(a_faire)}")
+    return faits
 
 
 def _appel_modele(modele: str, cle: str):
@@ -523,6 +584,8 @@ def carte(item: dict, aujourdhui: dt.date, une: bool = False) -> str:
          '<div class="nw-meta">', f'<span class="nw-tag">{e(DOMAINES[dom])}</span>']
     if date and date_longue(date):
         h.append(f'<time class="nw-date" datetime="{e(date)}">{e(date_longue(date))}</time>')
+    if c["etat"] != "non":
+        h.append(f'<span class="nw-flag nw-flag-{STATUTS[c["etat"]]}">✓ Sur Scénario</span>')
     h.append("</div>")
     h.append(f'<h3 class="nw-titre">{typo(titre)}</h3>')
     if item.get("en_clair"):
@@ -743,6 +806,17 @@ CSS_PAGE = """
   .nw-liens a:hover{ border-color:var(--gold); color:var(--gold); }
   .nw > .nw-titre:last-of-type{ margin-bottom:16px; }
   .nw-une{ background:var(--surface-2); border-color:var(--gold); }
+  /* Ce qui va sur Scénario ressort : liseré de couleur, pastille, bandeau plein. Le reste est plus discret. */
+  .nw[data-sc="oui"]{ border-width:2px; }
+  .nw[data-statut="publie"]{ border-color:var(--favorable); }
+  .nw[data-statut="prevu"]{ border-color:var(--gold); }
+  .nw[data-etat="file"]{ border-color:var(--stable); }
+  .nw[data-sc="non"]:not(.nw-une){ background:transparent; }
+  .nw[data-sc="non"] .nw-titre{ color:var(--paper-dim); }
+  .nw-flag{ margin-left:auto; font-family:"JetBrains Mono",monospace; font-size:.68rem; font-weight:700; letter-spacing:.05em; text-transform:uppercase; border-radius:99px; padding:3px 10px; color:var(--ink); white-space:nowrap; }
+  .nw-flag-publie{ background:var(--favorable); }
+  .nw-flag-prevu{ background:var(--gold); }
+  .nw-flag-file{ background:var(--stable); }
   .nw-une > :not(.st){ margin-left:26px; margin-right:26px; }
   .nw-une .nw-meta{ margin-top:24px; }
   .nw-une .nw-titre{ font-size:1.9rem; line-height:1.2; max-width:30ch; }
@@ -769,9 +843,10 @@ CSS_PAGE = """
     .actu-hero h1{ font-size:1.8rem; }
     .prochains, .nw-grille{ grid-template-columns:1fr; }
     .compteur{ margin-left:0; width:100%; }
-    .ff{ flex:1 1 150px; }
-    .seg{ display:flex; width:100%; }
-    .seg-b{ flex:1 1 0; padding:9px 6px; font-size:.8rem; white-space:normal; line-height:1.2; }
+    .ff{ flex:1 1 100%; }
+    .ff select{ width:100%; }
+    .seg{ display:grid; grid-template-columns:repeat(3,1fr); width:100%; }
+    .seg-b{ padding:9px 6px; font-size:.82rem; white-space:normal; line-height:1.2; }
     .nw-une > :not(.st){ margin-left:18px; margin-right:18px; }
     .nw-une .nw-titre{ font-size:1.45rem; }
     .nw-une .st{ padding:12px 18px; }
@@ -812,6 +887,7 @@ def main(argv=None) -> int:
         return 1
     donnees = fusionner(charger_json(HISTORIQUE, {}), veille)
     if not args.sans_modele and not args.dry_run:
+        traduire_titres(donnees)
         n = expliquer(donnees)
         print(f"Explications obtenues : {n}")
     bilan = ", ".join(f"{j} : {len(v)}" for j, v in sorted(donnees["jours"].items(), reverse=True))
