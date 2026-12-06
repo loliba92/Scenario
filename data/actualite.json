@@ -1,0 +1,586 @@
+{
+ "version": 1,
+ "genere_le": "2026-12-06",
+ "sources": {
+  "configurees": 154,
+  "en_panne": [
+   "ESPN",
+   "Google News — sport",
+   "Google News — à la une",
+   "NASA"
+  ],
+  "articles_lus": 2972
+ },
+ "prochains_sujets": [
+  {
+   "date": "2026-12-06",
+   "jour": "dimanche",
+   "section": "sport",
+   "titre": "Le sport est-il en train de perdre son réel ?",
+   "origine": "ancien"
+  },
+  {
+   "date": "2026-12-07",
+   "jour": "lundi",
+   "section": "geopolitique",
+   "titre": "L'Espagne bascule à droite : quel avenir pour l'axe européen des droites radicales ?",
+   "origine": "flux"
+  },
+  {
+   "date": "2026-12-08",
+   "jour": "mardi",
+   "section": "geopolitique",
+   "titre": "Les pourparlers entre l'Ukraine et la Russie à Abou Dhabi peuvent-ils aboutir à un accord de paix ?",
+   "origine": "ancien"
+  },
+  {
+   "date": "2026-12-09",
+   "jour": "mercredi",
+   "section": "actualite_francaise",
+   "titre": "La présidentielle 2027 peut-elle changer de date à cause du 1er-Mai ?",
+   "origine": "flux"
+  },
+  {
+   "date": "2026-12-10",
+   "jour": "jeudi",
+   "section": "economie",
+   "titre": "Les extrêmes météo de l'été 2026 vont-ils coûter 112 milliards d'euros à l'UE ?",
+   "origine": "flux"
+  },
+  {
+   "date": "2026-12-11",
+   "jour": "vendredi",
+   "section": "sciences",
+   "titre": "La percée d'OpenAI sur la théorie de Yang-Mills va-t-elle révolutionner la physique ?",
+   "origine": "ancien"
+  },
+  {
+   "date": "2026-12-12",
+   "jour": "samedi",
+   "section": "culture",
+   "titre": "Budget culture 2027 : le spectacle vivant peut-il survivre à une baisse de 4 % des crédits à la création ?",
+   "origine": "ancien"
+  }
+ ],
+ "jours": {
+  "2026-12-06": [
+   {
+    "id": "entre-la-russie-et-l-ukraine-l-escalade-de-frappes-de-drones",
+    "titre": "Entre la Russie et l’Ukraine, l’escalade de frappes de drones continue",
+    "francais": true,
+    "domaine": "geopolitique",
+    "score": 92.5,
+    "medias": [
+     "20 Minutes",
+     "France 24",
+     "France Info",
+     "Le Monde",
+     "Libération",
+     "Ouest-France",
+     "The Conversation"
+    ],
+    "liens": [
+     {
+      "source": "Le Monde",
+      "url": "https://www.lemonde.fr/international/video/2026/12/05/guerre-en-ukraine-les-images-des-nouvelles-frappes-russes-qui-ont-fait-au-moins-huit-morts-dans-le-pays_6818576_3210.html"
+     },
+     {
+      "source": "Libération",
+      "url": "https://www.liberation.fr/international/europe/des-frappes-russes-font-au-moins-douze-morts-en-ukraine-20261205_7QSI4MPXRNHVDL3YDKXQNWTTF4/"
+     }
+    ],
+    "recent": "2026-12-06T03:30:04+00:00",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait"
+    }
+   },
+   {
+    "id": "presidentielle-au-havre-jean-luc-melenchon-denonce-un-aligne",
+    "titre": "Présidentielle : au Havre, Jean-Luc Mélenchon dénonce «un alignement entre Marine Le Pen et David Lisnard»",
+    "francais": true,
+    "domaine": "france",
+    "score": 85.5,
+    "medias": [
+     "BFM TV",
+     "France Culture",
+     "France Info",
+     "Le Figaro",
+     "Le Monde",
+     "Le Nouvel Obs",
+     "Libération",
+     "Mediapart",
+     "RFI"
+    ],
+    "liens": [
+     {
+      "source": "Le Monde",
+      "url": "https://www.lemonde.fr/politique/article/2026/12/05/presidentielle-2027-au-havre-jean-luc-melenchon-s-attaque-a-l-ultraliberalisme-du-duo-david-lisnard-marine-le-pen_6818596_823448.html"
+     },
+     {
+      "source": "Le Figaro",
+      "url": "https://www.lefigaro.fr/elections/presidentielles/ces-gens-detruisent-tout-au-havre-jean-luc-melenchon-snobe-edouard-philippe-et-charge-david-lisnard-20261205"
+     }
+    ],
+    "recent": "2026-12-06T04:57:08+01:00",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait"
+    }
+   },
+   {
+    "id": "pakistan-huit-morts-dont-trois-ressortissants-etrangers-lors",
+    "titre": "Pakistan : huit morts, dont trois ressortissants étrangers, lors d'une prise d'otages dans une mine",
+    "francais": true,
+    "domaine": "geopolitique",
+    "score": 80.0,
+    "medias": [
+     "BBC",
+     "Courrier international",
+     "Deutsche Welle",
+     "France 24",
+     "Le Monde",
+     "NPR",
+     "RFI",
+     "South China Morning Post",
+     "The Guardian",
+     "The Hindu"
+    ],
+    "liens": [
+     {
+      "source": "Le Monde",
+      "url": "https://www.lemonde.fr/international/article/2026/12/05/pakistan-des-separatistes-du-baloutchistan-revendiquent-la-prise-en-otage-de-30-personnes-dans-un-camp-minier-dont-des-etrangers_6818528_3210.html"
+     },
+     {
+      "source": "France 24",
+      "url": "https://www.france24.com/fr/asie-pacifique/20261205-pakistan-30-personnes-dont-des-%C3%A9trangers-prises-en-otage-par-des-s%C3%A9p%C3%A9ratistes-au-baloutchistan"
+     }
+    ],
+    "recent": "2026-12-06T03:21:21+00:00",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait"
+    }
+   },
+   {
+    "id": "donald-trump-nomme-son-ex-conseiller-a-la-securite-gaffeur-m",
+    "titre": "Donald Trump nomme son ex-conseiller à la sécurité gaffeur Mike Waltz porte-parole de la Maison Blanche",
+    "francais": true,
+    "domaine": "geopolitique",
+    "score": 80.0,
+    "medias": [
+     "Al Jazeera",
+     "BBC",
+     "Courrier international",
+     "Deutsche Welle",
+     "Euronews",
+     "Japan Times",
+     "Le Figaro",
+     "Le Monde",
+     "Libération",
+     "The Hindu"
+    ],
+    "liens": [
+     {
+      "source": "Euronews",
+      "url": "https://www.euronews.com/2026/12/05/trump-names-mike-waltz-as-new-white-house-press-secretary"
+     },
+     {
+      "source": "BBC World",
+      "url": "https://www.bbc.co.uk/news/articles/cwvg2vqem094o?at_medium=RSS&at_campaign=rss"
+     },
+     {
+      "source": "Al Jazeera",
+      "url": "https://www.aljazeera.com/news/2026/12/5/who-is-mike-waltz-donald-trumps-new-white-house-press-secretary?traffic_source=rss"
+     }
+    ],
+    "recent": "2026-12-05T21:46:35+00:00",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait"
+    }
+   },
+   {
+    "id": "christine-lagarde-a-prefere-le-multilateralisme-cultive-du-f",
+    "titre": "Christine Lagarde a “préféré le multilatéralisme cultivé” du Forum de Davos à l’Élysée",
+    "francais": true,
+    "domaine": "economie",
+    "score": 68.0,
+    "medias": [
+     "Challenges",
+     "Courrier international",
+     "France Info",
+     "La Tribune",
+     "Le Figaro",
+     "Le Monde",
+     "Libération",
+     "New York Times"
+    ],
+    "liens": [
+     {
+      "source": "Le Monde",
+      "url": "https://www.lemonde.fr/economie/article/2026/12/04/christine-lagarde-elue-a-la-tete-du-forum-economique-mondial-de-davos_6818287_3234.html"
+     },
+     {
+      "source": "Le Figaro",
+      "url": "https://www.lefigaro.fr/conjoncture/christine-lagarde-elue-presidente-du-forum-economique-mondial-20261204"
+     },
+     {
+      "source": "Le Figaro",
+      "url": "https://www.lefigaro.fr/conjoncture/christine-lagarde-a-la-tete-du-forum-de-davos-les-coulisses-d-une-lutte-d-influence-pour-un-poste-tres-convoite-20261203"
+     }
+    ],
+    "recent": "2026-12-05T17:47:51+01:00",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait"
+    }
+   },
+   {
+    "id": "bruno-retailleau-saisit-le-conseil-constitutionnel-au-sujet-",
+    "titre": "Bruno Retailleau saisit le Conseil constitutionnel au sujet des dates de la présidentielle, dont le second tour est fixé au lendemain du 1er-Mai",
+    "francais": true,
+    "domaine": "france",
+    "score": 68.0,
+    "medias": [
+     "France Info",
+     "Le Monde",
+     "Toute l'Europe"
+    ],
+    "liens": [
+     {
+      "source": "Le Monde",
+      "url": "https://www.lemonde.fr/election-presidentielle-2027/article/2026/12/05/presidentielle-2027-bruno-retailleau-saisit-le-conseil-constitutionnel-pour-contester-les-dates-de-l-election-par-crainte-d-expressions-politiques-lors-du-1er-mai_6818538_6205049.html"
+     },
+     {
+      "source": "France Info",
+      "url": "https://www.franceinfo.fr/elections/bruno-retailleau-saisit-le-conseil-constitutionnel-sur-les-dates-de-la-presidentielle_8315901.html#xtor=RSS-3-%5Bpolitique%5D"
+     },
+     {
+      "source": "Toute l'Europe",
+      "url": "https://www.touteleurope.eu/vie-politique-des-etats-membres/presidentielle-2027-l-europe-des-etats-dans-le-programme-de-bruno-retailleau/"
+     }
+    ],
+    "recent": "2026-12-05T10:19:52+01:00",
+    "couverture": {
+     "etat": "prevu",
+     "date": "2026-12-09",
+     "titre": "La présidentielle 2027 peut-elle changer de date à cause du 1er-Mai ?"
+    }
+   },
+   {
+    "id": "a-l-assemblee-les-deputes-adoptent-une-resolution-sur-la-rec",
+    "titre": "A l’Assemblée, les députés adoptent une résolution sur la reconnaissance de l’origine professionnelle du cancer du sein",
+    "francais": true,
+    "domaine": "france",
+    "score": 66.2,
+    "medias": [
+     "Le Monde",
+     "Libération",
+     "Reporterre",
+     "Sciences et Avenir"
+    ],
+    "liens": [
+     {
+      "source": "Le Monde",
+      "url": "https://www.lemonde.fr/societe/video/2026/12/03/cancer-du-sein-l-assemblee-unanime-pour-faciliter-sa-reconnaissance-comme-maladie-professionnelle_6817927_3224.html"
+     },
+     {
+      "source": "Le Monde",
+      "url": "https://www.lemonde.fr/planete/article/2026/12/02/cancer-du-sein-le-gouvernement-appele-a-reconnaitre-son-origine-professionnelle-aujourd-hui-invisibilisee_6817587_3244.html"
+     },
+     {
+      "source": "Libération",
+      "url": "https://www.liberation.fr/economie/social/danielle-simonnet-la-non-reconnaissance-du-cancer-du-sein-comme-maladie-professionnelle-est-une-double-peine-pour-les-femmes-20261202_C5YYWRCOAJFGNA2ZOO4WKGYQ2M/"
+     }
+    ],
+    "recent": "2026-12-03T18:15:21+01:00",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait"
+    }
+   },
+   {
+    "id": "la-victoire-de-la-droite-et-de-l-extreme-droite-en-espagne-s",
+    "titre": "La victoire de la droite et de l'extrême droite en Espagne, signe d'une \"régression mémorielle\" sur la période franquiste",
+    "francais": true,
+    "domaine": "geopolitique",
+    "score": 65.8,
+    "medias": [
+     "France Info",
+     "The Conversation"
+    ],
+    "liens": [
+     {
+      "source": "France Info",
+      "url": "https://www.franceinfo.fr/replay-radio/d-un-monde-a-l-autre/la-victoire-de-la-droite-et-de-l-extreme-droite-en-espagne-signe-d-une-regression-memorielle-sur-la-periode-franquiste_8293190.html#xtor=RSS-3-%5Bmonde%5D"
+     },
+     {
+      "source": "The Conversation France",
+      "url": "https://theconversation.com/ce-que-le-virage-politique-espagnol-signifie-pour-vox-et-pour-lensemble-de-lextreme-droite-europeenne-298015"
+     }
+    ],
+    "recent": "2026-12-05T17:20:02+01:00",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait"
+    }
+   },
+   {
+    "id": "en-bielorussie-un-fran-ais-emprisonne-depuis-avril-sans-accu",
+    "titre": "En Biélorussie, un Français emprisonné depuis avril sans accusation officielle : « On ne sait même pas s’il est vivant, on n’a aucune information depuis plus d’un mois »",
+    "francais": true,
+    "domaine": "geopolitique",
+    "score": 65.8,
+    "medias": [
+     "France Culture",
+     "Le Monde"
+    ],
+    "liens": [
+     {
+      "source": "Le Monde",
+      "url": "https://www.lemonde.fr/international/article/2026/12/04/en-bielorussie-un-francais-emprisonne-depuis-avril-sans-accusation-officielle-on-ne-sait-meme-pas-s-il-est-vivant-on-n-a-aucune-information-depuis-plus-d-un-mois_6818282_3210.html"
+     },
+     {
+      "source": "France Culture",
+      "url": "https://www.radiofrance.fr/franceculture/podcasts/journal-de-12h30/journal-de-12h30-du-samedi-05-decembre-2026-4684934"
+     }
+    ],
+    "recent": "2026-12-05T11:30:00+00:00",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait"
+    }
+   },
+   {
+    "id": "climat-le-super-el-ni-o-va-continuer-de-bouleverser-la-plane",
+    "titre": "Climat : le super El Niño va continuer de bouleverser la planète",
+    "francais": true,
+    "domaine": "sciences",
+    "score": 64.5,
+    "medias": [
+     "BBC",
+     "Nations unies",
+     "The Interpreter"
+    ],
+    "liens": [
+     {
+      "source": "Nations unies (fr)",
+      "url": "https://news.un.org/feed/view/fr/story/2026/12/1159944"
+     },
+     {
+      "source": "The Interpreter (Lowy)",
+      "url": "https://www.lowyinstitute.org/the-interpreter/fiji-s-el-nino-drought-exposes-the-limits-of-its-climate-resilience-plans"
+     },
+     {
+      "source": "BBC",
+      "url": "https://www.bbc.co.uk/news/articles/cklyexwdev96o?at_medium=RSS&at_campaign=rss"
+     }
+    ],
+    "recent": "2026-12-04T03:00:00+11:00",
+    "couverture": {
+     "etat": "non",
+     "raison": "theme"
+    }
+   },
+   {
+    "id": "canicule-secheresse-inondations-les-phenomenes-meteorologiqu",
+    "titre": "Canicule, sécheresse, inondations… les phénomènes météorologiques extrêmes de l’été 2026 pourraient coûter 112 milliards d’euros à l'UE",
+    "francais": true,
+    "domaine": "economie",
+    "score": 63.3,
+    "medias": [
+     "Le Figaro",
+     "Toute l'Europe"
+    ],
+    "liens": [
+     {
+      "source": "Le Figaro",
+      "url": "https://www.lefigaro.fr/sciences/canicules-secheresse-la-facture-cachee-de-l-ete-2026-pour-l-economie-europeenne-20261203"
+     },
+     {
+      "source": "Toute l'Europe",
+      "url": "https://www.touteleurope.eu/environnement/canicule-secheresse-inondations-les-phenomenes-meteorologiques-extremes-de-l-ete-2026-pourraient-couter-112-milliards-d-euros-a-l-ue/"
+     }
+    ],
+    "recent": "2026-12-04T16:29:51+00:00",
+    "couverture": {
+     "etat": "prevu",
+     "date": "2026-12-10",
+     "titre": "Les extrêmes météo de l'été 2026 vont-ils coûter 112 milliards d'euros à l'UE ?"
+    }
+   },
+   {
+    "id": "la-commission-europeenne-accuse-meta-de-ne-pas-proteger-les-",
+    "titre": "La Commission européenne accuse Meta de ne pas protéger les utilisateurs de Facebook et Instagram contre les arnaques en ligne",
+    "francais": true,
+    "domaine": "economie",
+    "score": 63.3,
+    "medias": [
+     "Challenges",
+     "Toute l'Europe"
+    ],
+    "liens": [
+     {
+      "source": "Challenges",
+      "url": "https://www.challenges.fr/entreprise/banque-et-assurance/arnaques-en-ligne-quest-ce-que-protected-lapplication-qui-protege-les-particuliers_647358"
+     },
+     {
+      "source": "Toute l'Europe",
+      "url": "https://www.touteleurope.eu/societe/la-commission-europeenne-accuse-meta-de-ne-pas-proteger-les-utilisateurs-de-facebook-et-instagram-contre-les-arnaques-en-ligne/"
+     }
+    ],
+    "recent": "2026-12-04T11:37:34+00:00",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait"
+    }
+   },
+   {
+    "id": "les-milliers-de-naufrages-du-dispositif-de-demission-reconve",
+    "titre": "Les milliers de naufragés du dispositif de démission-reconversion",
+    "francais": true,
+    "domaine": "france",
+    "score": 61.3,
+    "medias": [
+     "France Info",
+     "Nations unies"
+    ],
+    "liens": [
+     {
+      "source": "France Info",
+      "url": "https://www.franceinfo.fr/replay-radio/c-est-mon-boulot/les-milliers-de-naufrages-du-dispositif-de-demission-reconversion_8293175.html#xtor=RSS-3-%5Beconomie%5D"
+     },
+     {
+      "source": "Nations unies (en)",
+      "url": "https://news.un.org/feed/view/en/story/2026/12/1168907"
+     }
+    ],
+    "recent": "2026-12-05T08:36:27+01:00",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait"
+    }
+   },
+   {
+    "id": "reforme-des-retraites-que-proposent-les-candidats-a-la-presi",
+    "titre": "Réforme des retraites : que proposent les candidats à la présidentielle de 2027 ?",
+    "francais": true,
+    "domaine": "france",
+    "score": 61.0,
+    "medias": [
+     "Clubic",
+     "Le Monde",
+     "Toute l'Europe"
+    ],
+    "liens": [
+     {
+      "source": "Le Monde",
+      "url": "https://www.lemonde.fr/politique/article/2026/12/04/presidentielle-2027-les-candidats-s-accordent-sur-le-besoin-d-une-ia-souveraine-malgre-quelques-divergences_6818293_823448.html"
+     },
+     {
+      "source": "Le Monde",
+      "url": "https://www.lemonde.fr/les-decodeurs/article/2026/12/01/reforme-des-retraites-que-proposent-les-candidats-a-la-presidentielle-de-2027_6816946_4355770.html"
+     },
+     {
+      "source": "Toute l'Europe",
+      "url": "https://www.touteleurope.eu/vie-politique-des-etats-membres/presidentielle-2027-qui-sont-les-candidats-deja-declares/"
+     }
+    ],
+    "recent": "2026-12-05T18:15:00+00:00",
+    "couverture": {
+     "etat": "traite",
+     "date": "2026-12-02",
+     "titre": "Présidentielle 2027 : la droite et le centre peuvent-ils s'unir ?"
+    }
+   },
+   {
+    "id": "affaire-libyenne-nicolas-sarkozy-n-acceptera-jamais-qu-on-l-",
+    "titre": "Affaire libyenne : Nicolas Sarkozy n’acceptera «jamais» qu’on l’accuse «d’avoir trahi» les Français et poursuit son «combat judiciaire»",
+    "francais": true,
+    "domaine": "france",
+    "score": 60.8,
+    "medias": [
+     "Le Monde",
+     "Libération"
+    ],
+    "liens": [
+     {
+      "source": "Le Monde",
+      "url": "https://www.lemonde.fr/les-decodeurs/article/2026/11/30/ou-en-sont-les-affaires-concernant-nicolas-sarkozy_6071603_4355771.html"
+     },
+     {
+      "source": "Libération",
+      "url": "https://www.liberation.fr/societe/police-justice/affaire-libyenne-nicolas-sarkozy-nacceptera-jamais-quon-laccuse-davoir-trahi-les-francais-et-poursuit-son-combat-judiciaire-20261204_22KQQV3EDBES7N2T7IY7Z377NE/"
+     }
+    ],
+    "recent": "2026-12-04T16:51:21+00:00",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait"
+    }
+   },
+   {
+    "id": "on-a-montre-qu-on-savait-faire-la-fete-en-bretagne-les-oppos",
+    "titre": "\"On a montré qu'on savait faire la fête en Bretagne\" : les opposants au Canon français ont manifesté dans le calme à Vannes",
+    "francais": true,
+    "domaine": "france",
+    "score": 59.2,
+    "medias": [
+     "20 Minutes",
+     "France Info",
+     "Le Monde",
+     "Reporterre"
+    ],
+    "liens": [
+     {
+      "source": "Le Monde",
+      "url": "https://www.lemonde.fr/politique/article/2026/12/05/banquet-du-canon-francais-a-vannes-les-convives-ont-pu-participer-sans-encombre-a-l-evenement-la-manifestation-d-opposants-s-est-dispersee-dans-le-calme_6818585_823448.html"
+     },
+     {
+      "source": "France Info",
+      "url": "https://www.franceinfo.fr/societe/le-canon-francais/reportage-on-a-montre-qu-on-savait-faire-la-fete-en-bretagne-les-opposants-au-canon-francais-ont-manifeste-dans-le-calme-a-vannes_8316375.html#xtor=RSS-3-[lestitres]"
+     }
+    ],
+    "recent": "2026-12-05T19:16:54+01:00",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait"
+    }
+   },
+   {
+    "id": "droits-tv-en-ligue-1-quelle-relation-entre-disney-et-les-aut",
+    "titre": "Droits TV en Ligue 1: quelle relation entre Disney+ et les autres acteurs du marché français?",
+    "francais": true,
+    "domaine": "economie",
+    "score": 59.2,
+    "medias": [
+     "20 Minutes",
+     "France Info",
+     "Libération",
+     "RMC Sport"
+    ],
+    "liens": [
+     {
+      "source": "Libération",
+      "url": "https://www.liberation.fr/economie/medias/droits-tv-de-la-ligue-1-beinsports-et-disney-ont-depose-une-offre-20261203_WS7BPMDCDJAQHMNTAE2CT7GICA/"
+     },
+     {
+      "source": "France Info",
+      "url": "https://www.franceinfo.fr/sports/foot/ligue-1/la-decision-pour-l-appel-d-offres-des-droits-tv-de-la-ligue-1-reportee-de-plusieurs-jours-par-la-ligue-de-football-professionnel_8315460.html#xtor=RSS-3-%5Bsports%5D"
+     },
+     {
+      "source": "20 Minutes",
+      "url": "https://www.20minutes.fr/societe/4268066-20261205-droits-tv-l1-disney-propose-environ-280-millions-euros-annuels-plus-bein?at_medium=display&at_campaign=149"
+     }
+    ],
+    "recent": "2026-12-05T16:15:14+00:00",
+    "couverture": {
+     "etat": "file",
+     "date": null,
+     "titre": "Ligue 1 : le foot français peut-il survivre à l'effondrement de ses droits TV ?"
+    }
+   }
+  ]
+ }
+}

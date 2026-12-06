@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>L&#x27;actualité du jour : les sujets du moment — Scénario</title>
+<link rel="canonical" href="https://lesscenarios.fr/actualite.html">
+<link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#10151c">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Scénario">
+<link rel="stylesheet" href="assets/pwa-install.css">
+<meta name="description" content="Les sujets du moment dans la presse, repérés chaque matin par Scénario, et les prochaines éditions annoncées. Mis à jour le dimanche 6 décembre 2026.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Scénario">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:url" content="https://lesscenarios.fr/actualite.html">
+<meta property="og:title" content="L&#x27;actualité du jour : les sujets du moment — Scénario">
+<meta property="og:description" content="Les sujets du moment dans la presse, repérés chaque matin par Scénario, et les prochaines éditions annoncées. Mis à jour le dimanche 6 décembre 2026.">
+<meta property="og:image" content="https://lesscenarios.fr/assets/social/og-image-v2.png">
+<meta property="og:image:width" content="2508">
+<meta property="og:image:height" content="1412">
+<meta property="og:image:alt" content="Scénario — trois scénarios chiffrés pour chaque actualité : favorable, stable, dégradé.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="L&#x27;actualité du jour : les sujets du moment — Scénario">
+<meta name="twitter:description" content="Les sujets du moment dans la presse, repérés chaque matin par Scénario, et les prochaines éditions annoncées. Mis à jour le dimanche 6 décembre 2026.">
+<meta name="twitter:image" content="https://lesscenarios.fr/assets/social/og-image-v2.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink: #10151c;
+    --surface: #1a212b;
+    --surface-2: #212a35;
+    --hairline: #2c3644;
+    --paper: #ece7da;
+    --paper-dim: #a9a89c;
+    --gold: #cf9d4c;
+    --favorable: #5e9c78;
+    --stable: #6f8fae;
+    --degrade: #bd6248;
+  }
+
+  *,*::before,*::after{ box-sizing: border-box; }
+
+  html{ scroll-behavior: smooth; }
+
+  body{
+    margin:0;
+    background: var(--ink);
+    color: var(--paper);
+    font-family: "Inter", system-ui, sans-serif;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a{ color: inherit; }
+
+  ::selection{ background: var(--gold); color: var(--ink); }
+
+  :focus-visible{
+    outline: 2px solid var(--gold);
+    outline-offset: 3px;
+  }
+
+  .wrap{
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  header.masthead{
+    border-bottom: 1px solid var(--hairline);
+    padding: 28px 0 22px;
+  }
+
+  .masthead-row{
+    display:flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .wordmark{
+    font-family: "Fraunces", serif;
+    font-weight: 600;
+    font-size: 1.5rem;
+    letter-spacing: 0.01em;
+    text-decoration: none;
+  }
+
+  .wordmark span{ color: var(--gold); }
+
+  .brand-rio{ color: var(--gold); }
+
+  .brand{
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  .brand-row{
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    row-gap: 4px;
+    gap: 11px;
+  }
+
+
+  .brand-mark{
+    width: 30px;
+    height: 30px;
+    display: block;
+    flex: none;
+  }
+
+  nav.topnav{
+    background: var(--surface);
+    border-bottom: 1px solid var(--hairline);
+  }
+
+  nav.topnav .wrap{
+    display: flex;
+    gap: 16px;
+    padding: 12px 24px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  nav.topnav .wrap::-webkit-scrollbar{ display: none; }
+
+  .topnav a{ flex-shrink: 0; }
+
+  .topnav a{
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.76rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--paper-dim);
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    padding-bottom: 2px;
+  }
+
+  .topnav a svg{ display: block; flex-shrink: 0; }
+
+  .topnav a:hover{ color: var(--paper); }
+
+  .topnav a[aria-current="page"]{
+    color: var(--gold);
+    border-bottom-color: var(--gold);
+  }
+
+  .hero{
+    padding: 64px 0 40px;
+    border-bottom: 1px solid var(--hairline);
+  }
+
+  .eyebrow{
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--gold);
+    margin: 0 0 18px;
+  }
+
+  h1{
+    font-family: "Fraunces", serif;
+    font-weight: 600;
+    font-size: clamp(2.1rem, 5vw, 3.4rem);
+    line-height: 1.08;
+    letter-spacing: -0.01em;
+    margin: 0 0 16px;
+  }
+
+  .dek{
+    font-size: 1.1rem;
+    color: var(--paper-dim);
+    max-width: 62ch;
+    margin: 0;
+  }
+
+  section.body-section{ padding: 48px 0; border-bottom: 1px solid var(--hairline); }
+  section.body-section:last-of-type{ border-bottom: none; }
+
+  .section-label{
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--paper-dim);
+    margin: 0 0 8px;
+  }
+
+  .section-title{
+    font-family: "Fraunces", serif;
+    font-size: 1.6rem;
+    font-weight: 600;
+    margin: 0 0 20px;
+  }
+
+  .body-section p{
+    max-width: 62ch;
+    color: var(--paper-dim);
+    margin: 0 0 16px;
+  }
+
+  .body-section p:last-child{ margin-bottom: 0; }
+
+  .body-section strong{ color: var(--paper); font-weight: 500; }
+
+  .rhythm-grid{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 12px;
+    margin: 24px 0 0;
+    max-width: 62ch;
+  }
+
+  .rhythm-item{
+    background: var(--surface);
+    border: 1px solid var(--hairline);
+    border-radius: 6px;
+    padding: 12px 14px;
+  }
+
+  .rhythm-item .day{
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--gold);
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  .rhythm-item .topic{
+    font-size: 0.88rem;
+  }
+
+  .rhythm-item .rhythm-note{
+    display: block;
+    margin-top: 6px;
+    font-size: 0.76rem;
+    color: var(--paper-dim);
+    font-style: italic;
+  }
+
+  .cross-link{
+    display: inline-block;
+    margin-top: 28px;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.82rem;
+    color: var(--gold);
+    text-decoration: none;
+    border-bottom: 1px dotted var(--gold);
+    padding-bottom: 1px;
+  }
+
+  .cross-link:hover{ color: var(--paper); border-bottom-color: var(--paper); }
+
+  .toc{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 22px 0 0;
+  }
+
+  .toc a{
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--paper-dim);
+    text-decoration: none;
+    border: 1px solid var(--hairline);
+    border-radius: 100px;
+    padding: 6px 12px;
+    transition: color .15s, border-color .15s;
+  }
+
+  .toc a:hover{ color: var(--paper); border-color: var(--paper-dim); }
+
+  .perks{
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-width: 62ch;
+    margin: 20px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .perks li{
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    color: var(--paper-dim);
+    font-size: 0.95rem;
+  }
+
+  .perks li::before{
+    content: "✓";
+    color: var(--favorable);
+    font-family: "JetBrains Mono", monospace;
+    flex: none;
+  }
+
+  footer{
+    border-top: 1px solid var(--hairline);
+    padding: 32px 0 48px;
+  }
+
+
+  .legal-links{
+    display: flex;
+    gap: 18px;
+    flex-wrap: wrap;
+    margin: 24px 0 0;
+  }
+
+  .legal-links a{
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.76rem;
+    color: var(--paper-dim);
+    text-decoration: none;
+    border-bottom: 1px dotted transparent;
+  }
+
+  .legal-links a:hover{ color: var(--paper); border-bottom-color: var(--paper-dim); }
+
+  footer .caveat{
+    font-size: 0.84rem;
+    color: var(--paper-dim);
+    max-width: 62ch;
+    margin: 0;
+  }
+
+  /* ---------- Nous suivre (ancre du menu #nous-suivre) ---------- */
+  section.follow-block{
+    padding: 28px 0 32px;
+    border-top: 1px dashed var(--hairline);
+  }
+  .follow-block-label{
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--gold);
+    margin: 0 0 14px;
+  }
+  .follow-block-row{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .follow-btn{
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.74rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    text-decoration: none;
+    color: var(--gold);
+    background: transparent;
+    border: 1px solid var(--gold);
+    border-radius: 100px;
+    padding: 8px 16px;
+    flex-shrink: 0;
+    transition: background .15s, color .15s;
+  }
+  .follow-btn:hover{ background: var(--gold); color: var(--ink); }
+  .follow-btn svg{ display: block; flex-shrink: 0; }
+
+  /* ---------- Graphique de croissance de l'audience (composant .dc-chart-box,
+     voir docs/routine-prompt.md — variante "favorable" : série positive, pas
+     alarmante comme l'usage d'origine sur l'Horloge de l'Apocalypse) ---------- */
+  .dc-chart-box{
+    background: var(--surface);
+    border-left: 3px solid var(--favorable);
+    border-radius: 4px;
+    padding: 20px 22px 18px;
+    margin: 28px 0 0;
+  }
+  .dc-chart-label{
+    display: block;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--favorable);
+    margin: 0 0 8px;
+  }
+  .dc-chart-lead{
+    font-family: "Fraunces", serif;
+    font-size: 1.05rem;
+    font-weight: 500;
+    line-height: 1.35;
+    margin: 0 0 14px;
+    color: var(--paper);
+  }
+  .dc-chart-box svg{ display: block; width: 100%; height: auto; overflow: visible; }
+  .dc-line{ fill: none; stroke: var(--favorable); stroke-width: 2; stroke-linejoin: round; }
+  .dc-dot{ fill: var(--ink); stroke: var(--favorable); stroke-width: 2; }
+  .dc-dot.is-highlight{ fill: var(--favorable); stroke: var(--paper); stroke-width: 1.5; }
+  .dc-gridline{ stroke: var(--hairline); stroke-width: 1; stroke-dasharray: 2 3; }
+  .dc-axis{ stroke: var(--hairline); stroke-width: 1; }
+  .dc-axis-label{
+    font-family: "JetBrains Mono", monospace;
+    font-size: 9.5px;
+    fill: var(--paper-dim);
+  }
+  .dc-point-label{
+    font-family: "JetBrains Mono", monospace;
+    font-size: 10px;
+    font-weight: 700;
+  }
+  .dc-point-label.is-favorable{ fill: var(--favorable); }
+  .dc-chart-caption{
+    font-size: 0.8rem;
+    color: var(--paper-dim);
+    margin: 12px 0 0;
+    padding-top: 12px;
+    border-top: 1px dashed var(--hairline);
+  }
+
+  /* ---- Hero avec photo de fond [AJOUTÉ le 31 août 2026, retour utilisateur :
+     une image tournée vers le futur, "pour rêver le projet"] — .projet-hero
+     s'ajoute à .hero partagé, ne le modifie pas, donc n'affecte aucune autre
+     page. Voie lactée sur silhouette de montagnes (licence Pexels, crédit dans
+     assets/social/pub-photos/credits.json) — déjà très sombre nativement,
+     dégradé plus léger que sur archives.html pour laisser voir les étoiles
+     tout en gardant le texte et les pastilles du sommaire lisibles. */
+  .hero.projet-hero{
+    position: relative;
+    padding: 96px 0 60px;
+    background:
+      linear-gradient(180deg, rgba(16,21,28,0.25) 0%, rgba(16,21,28,0.7) 70%, var(--ink) 100%),
+      url('assets/social/pub-photos/vision-avenir.jpg') center 65% / cover no-repeat;
+  }
+
+  .hero.projet-hero .eyebrow,
+  .hero.projet-hero h1,
+  .hero.projet-hero .dek{
+    position: relative;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.5);
+  }
+
+  .hero.projet-hero .toc a{
+    background: rgba(16,21,28,0.55);
+    border-color: rgba(169,168,156,0.4);
+  }
+
+  @media (max-width: 600px){
+    .hero.projet-hero{ padding: 64px 0 44px; }
+  }
+
+  /* ---- Refonte UX de la page projet ---- */
+  section.body-section{ scroll-margin-top: 64px; }
+  .body-section[id]{ scroll-margin-top: 64px; }
+  nav.toc-sticky{
+    position: sticky; top: 0; z-index: 20;
+    background: rgba(16,21,28,0.92); backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--hairline);
+  }
+  nav.toc-sticky .wrap{ display:flex; gap:8px; margin:0; padding-top:10px; padding-bottom:10px; overflow-x:auto; scrollbar-width:none; }
+  nav.toc-sticky .wrap::-webkit-scrollbar{ display:none; }
+  nav.toc-sticky a{ flex-shrink:0; white-space:nowrap; }
+  nav.toc-sticky a[aria-current="true"]{ background:var(--gold); border-color:var(--gold); color:var(--ink); font-weight:700; }
+
+  .bref{ padding: 40px 0 8px; }
+  .bref-grid{ display:grid; grid-template-columns:repeat(3, 1fr); gap:14px; margin-top:6px; }
+  .bref-card{
+    display:flex; flex-direction:column; gap:6px; text-decoration:none; color:var(--paper-dim);
+    background:var(--surface); border:1px solid var(--hairline); border-radius:10px; padding:18px;
+    transition:border-color .15s, transform .15s; font-size:0.92rem; line-height:1.5;
+  }
+  .bref-card:hover{ border-color:var(--gold); transform:translateY(-1px); }
+  .bref-card strong{ font-family:"Fraunces", serif; font-size:1.1rem; color:var(--paper); font-weight:600; }
+  .bref-n{ font-family:"JetBrains Mono", monospace; font-size:0.72rem; color:var(--gold); }
+  .bref-cta{ display:flex; flex-wrap:wrap; gap:10px; margin-top:18px; }
+  .bref-btn{
+    font-family:"JetBrains Mono", monospace; font-size:0.76rem; text-decoration:none; color:var(--paper);
+    border:1px solid var(--hairline); border-radius:100px; padding:9px 16px;
+  }
+  .bref-btn:hover{ border-color:var(--gold); }
+  .bref-btn.primary{ background:var(--gold); border-color:var(--gold); color:var(--ink); font-weight:700; }
+
+  .trio{ display:grid; grid-template-columns:repeat(3, 1fr); gap:12px; margin:0 0 22px; }
+  .trio-card{
+    background:var(--surface); border:1px solid var(--hairline); border-top:3px solid var(--stable);
+    border-radius:10px; padding:14px 16px; font-size:0.88rem; line-height:1.5; color:var(--paper-dim);
+    display:flex; flex-direction:column; gap:6px;
+  }
+  .trio-card.favorable{ border-top-color:var(--favorable); }
+  .trio-card.degrade{ border-top-color:var(--degrade); }
+  .trio-name{ font-family:"Fraunces", serif; font-weight:600; font-size:1.05rem; color:var(--paper); }
+
+  details.more{ margin: 4px 0 18px; }
+  details.more > summary{
+    list-style:none; cursor:pointer; display:inline-flex; align-items:center; gap:8px;
+    font-family:"JetBrains Mono", monospace; font-size:0.76rem; color:var(--gold);
+    border:1px solid var(--hairline); border-radius:100px; padding:8px 16px; margin-bottom:16px;
+  }
+  details.more > summary::-webkit-details-marker{ display:none; }
+  details.more > summary::after{ content:"+"; font-size:1rem; line-height:1; }
+  details.more[open] > summary::after{ content:"−"; }
+  details.more > summary:hover{ border-color:var(--gold); }
+
+  @media (max-width: 640px){
+    .bref-grid, .trio{ grid-template-columns:1fr; }
+    .bref{ padding-top:28px; }
+  }
+
+  .body-section p.lead{ font-size: 1.05rem; line-height: 1.6; color: var(--paper); max-width: 60ch; }
+  .audiences, .matieres-grid{ display:grid; grid-template-columns:repeat(3, 1fr); gap:12px; margin: 18px 0 20px; }
+  .audience-card, .matiere-card{
+    display:flex; flex-direction:column; gap:6px; background:var(--surface); border:1px solid var(--hairline);
+    border-radius:10px; padding:14px 16px; font-size:0.88rem; line-height:1.5; color:var(--paper-dim); text-decoration:none;
+  }
+  .audience-card strong, .matiere-card strong{ font-family:"Fraunces", serif; font-size:1.02rem; font-weight:600; color:var(--paper); }
+  .matiere-card{ transition:border-color .15s, transform .15s; }
+  .matiere-card:hover{ border-color:var(--gold); transform:translateY(-1px); }
+  .matiere-card strong::after{ content:" →"; color:var(--gold); }
+  @media (max-width: 640px){ .audiences, .matieres-grid{ grid-template-columns:1fr; } }
+
+  /* ---- Devise du site (5 oct. 2026) ---- */
+  .devise-footer{
+    flex: 1 0 100%; margin: 0 0 14px;
+    font-family: "Fraunces", Georgia, serif; font-style: italic; font-size: 1.05rem;
+    color: var(--gold, #cf9d4c);
+  }
+
+  /* ---- Page « L'actualité » ---- */
+  .actu-hero{ padding: 34px 0 14px; }
+  .actu-label{ font-family:"JetBrains Mono",monospace; font-size:.76rem; letter-spacing:.1em; text-transform:uppercase; color:var(--gold); font-weight:600; margin:0 0 10px; }
+  .actu-hero h1{ font-family:"Fraunces",Georgia,serif; font-weight:600; font-size:2.3rem; line-height:1.14; margin:0 0 12px; max-width:20ch; text-wrap:balance; }
+  .actu-lead{ color:var(--paper-dim); max-width:62ch; margin:0 0 10px; }
+  .actu-maj{ font-family:"JetBrains Mono",monospace; font-size:.74rem; color:var(--paper-dim); margin:0; }
+  .actu-bloc{ padding:26px 0 6px; border-top:1px solid var(--hairline); margin-top:24px; }
+  .actu-note{ color:var(--paper-dim); font-size:.9rem; margin:0 0 14px; max-width:64ch; }
+  .actu-entete{ display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap; margin-bottom:6px; }
+  .actu-entete .actu-label{ margin:0; }
+  .actu-vide{ color:var(--paper-dim); padding:26px 0; text-align:center; }
+
+  /* Prochainement */
+  .prochains{ list-style:none; margin:0; padding:0; display:grid; grid-template-columns:1fr 1fr; gap:8px 14px; }
+  .prochains li{ display:flex; gap:12px; align-items:flex-start; background:var(--surface); border:1px solid var(--hairline); border-radius:10px; padding:10px 12px; }
+  .pr-date{ flex:none; width:44px; text-align:center; font-family:"JetBrains Mono",monospace; font-size:.66rem; letter-spacing:.06em; text-transform:uppercase; color:var(--paper-dim); line-height:1.15; }
+  .pr-date b{ display:block; font-family:"Fraunces",Georgia,serif; font-size:1.45rem; font-weight:600; color:var(--paper); letter-spacing:0; }
+  .pr-txt{ font-size:.9rem; line-height:1.4; }
+  .pr-txt .nw-tag{ display:block; width:max-content; margin-bottom:3px; }
+
+  /* Filtres */
+  .puces{ display:flex; gap:6px; overflow-x:auto; max-width:100%; scrollbar-width:none; padding:2px 0; }
+  .puces::-webkit-scrollbar{ display:none; }
+  .puce{ flex:none; font:inherit; font-size:.78rem; color:var(--paper-dim); background:transparent; border:1px solid var(--hairline); border-radius:99px; padding:5px 12px; cursor:pointer; white-space:nowrap; }
+  .puce:hover{ border-color:var(--gold); color:var(--paper); }
+  .puce[aria-pressed="true"]{ border-color:var(--gold); color:var(--ink); background:var(--gold); font-weight:600; }
+
+  /* Jours et cartes */
+  .actu-jour{ margin-top:22px; }
+  .actu-jour-t{ font-family:"Fraunces",Georgia,serif; font-size:1.3rem; font-weight:600; margin:0 0 12px; display:flex; align-items:baseline; gap:12px; flex-wrap:wrap; }
+  .actu-jour-t span{ font-family:"JetBrains Mono",monospace; font-size:.7rem; font-weight:500; color:var(--paper-dim); letter-spacing:.06em; text-transform:uppercase; }
+  .nw-grille{ display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .nw{ background:var(--surface); border:1px solid var(--hairline); border-radius:12px; padding:14px 16px 15px; display:flex; flex-direction:column; gap:7px; }
+  .nw[hidden], .actu-jour[hidden]{ display:none; }
+  .nw-sc{ border-color:var(--gold); }
+  .nw-une{ margin-bottom:12px; padding:20px 22px 20px; background:var(--surface-2); }
+  .nw-top{ display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+  .nw-tag{ font-family:"JetBrains Mono",monospace; font-size:.66rem; font-weight:700; letter-spacing:.05em; text-transform:uppercase; color:var(--gold); border:1px solid var(--hairline); border-radius:4px; padding:1px 7px; }
+  .nw-badge{ font-family:"JetBrains Mono",monospace; font-size:.66rem; font-weight:700; letter-spacing:.05em; text-transform:uppercase; color:var(--ink); background:var(--gold); border-radius:4px; padding:1px 7px; }
+  .nw-heure{ margin-left:auto; font-family:"JetBrains Mono",monospace; font-size:.7rem; color:var(--paper-dim); }
+  .nw-titre{ font-family:"Fraunces",Georgia,serif; font-weight:600; font-size:1.1rem; line-height:1.3; margin:0; text-wrap:pretty; }
+  .nw-une .nw-titre{ font-size:1.65rem; line-height:1.22; }
+  .nw-medias{ margin:0; font-size:.82rem; color:var(--paper-dim); }
+  .nw-liens{ margin:2px 0 0; display:flex; flex-wrap:wrap; gap:6px; }
+  .nw-liens a{ font-size:.78rem; text-decoration:none; color:var(--paper); background:var(--ink); border:1px solid var(--hairline); border-radius:99px; padding:3px 11px; }
+  .nw-liens a:hover{ border-color:var(--gold); color:var(--gold); }
+  .nw-sc-q{ margin:6px 0 0; padding:10px 12px; background:var(--ink); border-left:3px solid var(--gold); border-radius:0 8px 8px 0; font-size:.88rem; line-height:1.45; }
+  .nw-sc-q strong{ display:block; font-family:"JetBrains Mono",monospace; font-size:.66rem; letter-spacing:.08em; text-transform:uppercase; color:var(--gold); margin-bottom:2px; }
+  .nw-quand{ display:block; margin-top:3px; color:var(--paper-dim); font-size:.8rem; }
+
+  /* Verdict : Scénario va-t-il couvrir ce sujet, et quand ? */
+  .verdicts{ display:flex; gap:8px; overflow-x:auto; scrollbar-width:none; padding:2px 0 4px; margin-bottom:4px; }
+  .verdicts::-webkit-scrollbar{ display:none; }
+  .vbtn{ flex:none; font:inherit; font-size:.8rem; color:var(--paper); background:var(--surface); border:1px solid var(--hairline); border-radius:8px; padding:7px 13px; cursor:pointer; white-space:nowrap; }
+  .vbtn b{ font-family:"JetBrains Mono",monospace; font-size:.72rem; margin-left:6px; color:var(--paper-dim); }
+  .vbtn:hover{ border-color:var(--gold); }
+  .vbtn[aria-pressed="true"]{ border-color:var(--gold); background:var(--surface-2); }
+  .vbtn.v-prevu b{ color:var(--gold); } .vbtn.v-traite b{ color:var(--favorable); } .vbtn.v-file b{ color:var(--stable); }
+  .nw-v{ margin:6px 0 0; padding:10px 12px; background:var(--ink); border-left:3px solid var(--hairline); border-radius:0 8px 8px 0; font-size:.88rem; line-height:1.45; }
+  .nw-v strong{ display:block; font-family:"JetBrains Mono",monospace; font-size:.68rem; letter-spacing:.08em; text-transform:uppercase; margin-bottom:2px; }
+  .nw-v-q{ display:block; }
+  .nw-v-t{ display:block; margin-top:3px; color:var(--paper-dim); font-size:.82rem; }
+  .nw-v a{ color:var(--gold); }
+  .v-prevu{ border-left-color:var(--gold); } .nw-v.v-prevu strong{ color:var(--gold); }
+  .v-traite{ border-left-color:var(--favorable); } .nw-v.v-traite strong{ color:var(--favorable); }
+  .v-file{ border-left-color:var(--stable); } .nw-v.v-file strong{ color:var(--stable); }
+  .nw-v.v-non{ color:var(--paper-dim); } .nw-v.v-non strong{ color:var(--paper-dim); }
+  .nw-sc{ border-color:var(--hairline); }
+  .actu-pied p{ color:var(--paper-dim); font-size:.9rem; max-width:66ch; margin:0 0 20px; }
+  .actu-pied a{ color:var(--gold); }
+  @media (max-width: 720px){
+    .actu-hero h1{ font-size:1.75rem; }
+    .prochains, .nw-grille{ grid-template-columns:1fr; }
+    .nw-une{ padding:16px 16px 17px; }
+    .nw-une .nw-titre{ font-size:1.35rem; }
+  }
+
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "name": "L'actualité — Scénario", "url": "https://lesscenarios.fr/actualite.html", "inLanguage": "fr", "dateModified": "2026-12-06", "isPartOf": {"@type": "WebSite", "name": "Scénario", "url": "https://lesscenarios.fr/"}, "mainEntity": {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Entre la Russie et l’Ukraine, l’escalade de frappes de drones continue", "url": "https://www.lemonde.fr/international/video/2026/12/05/guerre-en-ukraine-les-images-des-nouvelles-frappes-russes-qui-ont-fait-au-moins-huit-morts-dans-le-pays_6818576_3210.html"}, {"@type": "ListItem", "position": 2, "name": "Présidentielle : au Havre, Jean-Luc Mélenchon dénonce «un alignement entre Marine Le Pen et David Lisnard»", "url": "https://www.lemonde.fr/politique/article/2026/12/05/presidentielle-2027-au-havre-jean-luc-melenchon-s-attaque-a-l-ultraliberalisme-du-duo-david-lisnard-marine-le-pen_6818596_823448.html"}, {"@type": "ListItem", "position": 3, "name": "Pakistan : huit morts, dont trois ressortissants étrangers, lors d'une prise d'otages dans une mine", "url": "https://www.lemonde.fr/international/article/2026/12/05/pakistan-des-separatistes-du-baloutchistan-revendiquent-la-prise-en-otage-de-30-personnes-dans-un-camp-minier-dont-des-etrangers_6818528_3210.html"}, {"@type": "ListItem", "position": 4, "name": "Donald Trump nomme son ex-conseiller à la sécurité gaffeur Mike Waltz porte-parole de la Maison Blanche", "url": "https://www.euronews.com/2026/12/05/trump-names-mike-waltz-as-new-white-house-press-secretary"}, {"@type": "ListItem", "position": 5, "name": "Christine Lagarde a “préféré le multilatéralisme cultivé” du Forum de Davos à l’Élysée", "url": "https://www.lemonde.fr/economie/article/2026/12/04/christine-lagarde-elue-a-la-tete-du-forum-economique-mondial-de-davos_6818287_3234.html"}, {"@type": "ListItem", "position": 6, "name": "Bruno Retailleau saisit le Conseil constitutionnel au sujet des dates de la présidentielle, dont le second tour est fixé au lendemain du 1er-Mai", "url": "https://www.lemonde.fr/election-presidentielle-2027/article/2026/12/05/presidentielle-2027-bruno-retailleau-saisit-le-conseil-constitutionnel-pour-contester-les-dates-de-l-election-par-crainte-d-expressions-politiques-lors-du-1er-mai_6818538_6205049.html"}, {"@type": "ListItem", "position": 7, "name": "A l’Assemblée, les députés adoptent une résolution sur la reconnaissance de l’origine professionnelle du cancer du sein", "url": "https://www.lemonde.fr/societe/video/2026/12/03/cancer-du-sein-l-assemblee-unanime-pour-faciliter-sa-reconnaissance-comme-maladie-professionnelle_6817927_3224.html"}, {"@type": "ListItem", "position": 8, "name": "La victoire de la droite et de l'extrême droite en Espagne, signe d'une \"régression mémorielle\" sur la période franquiste", "url": "https://www.franceinfo.fr/replay-radio/d-un-monde-a-l-autre/la-victoire-de-la-droite-et-de-l-extreme-droite-en-espagne-signe-d-une-regression-memorielle-sur-la-periode-franquiste_8293190.html#xtor=RSS-3-%5Bmonde%5D"}, {"@type": "ListItem", "position": 9, "name": "En Biélorussie, un Français emprisonné depuis avril sans accusation officielle : « On ne sait même pas s’il est vivant, on n’a aucune information depuis plus d’un mois »", "url": "https://www.lemonde.fr/international/article/2026/12/04/en-bielorussie-un-francais-emprisonne-depuis-avril-sans-accusation-officielle-on-ne-sait-meme-pas-s-il-est-vivant-on-n-a-aucune-information-depuis-plus-d-un-mois_6818282_3210.html"}, {"@type": "ListItem", "position": 10, "name": "Climat : le super El Niño va continuer de bouleverser la planète", "url": "https://news.un.org/feed/view/fr/story/2026/12/1159944"}]}}</script>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="wrap masthead-row">
+    <div class="brand">
+      <div class="brand-row">
+        <img class="brand-mark" src="assets/logo.svg" alt="">
+        <a class="wordmark" href="/">Scéna<span>rio</span></a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<nav class="topnav">
+  <div class="wrap">
+    <a href="/"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11.5 12 4l8 7.5"/><path d="M6 10v9a1 1 0 0 0 1 1h3v-6h4v6h3a1 1 0 0 0 1-1v-9"/></svg> Accueil</a>
+<a href="actualite.html"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4.5" width="16" height="15" rx="2"/><path d="M8 9h8M8 12.5h8M8 16h5"/></svg> Actualité</a>
+    <a href="archives.html"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4.5" width="16" height="4" rx="1"/><path d="M5 8.5v9.5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8.5"/><line x1="10" y1="13" x2="14" y2="13"/></svg> Éditions</a>
+<a href="a-venir.html"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5.5" width="16" height="14" rx="2"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></svg> À venir</a>
+    <a href="glossaire.html"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5c-1.6-1.2-3.7-1.7-6-1.7v13c2.3 0 4.4.5 6 1.7 1.6-1.2 3.7-1.7 6-1.7v-13c-2.3 0-4.4.5-6 1.7Z"/><line x1="12" y1="6.5" x2="12" y2="19.5"/></svg> Glossaire</a>
+    <a href="sources.html"><svg aria-hidden="true" fill="none" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24" width="14"><rect height="14" rx="1.5" width="13" x="3.5" y="5.5"></rect><path d="M16.5 8.5h2.5a1.5 1.5 0 0 1 1.5 1.5v9a1.5 1.5 0 0 1-1.5 1.5h-13"></path><line x1="7" x2="13" y1="9.5" y2="9.5"></line><line x1="7" x2="13" y1="13" y2="13"></line><line x1="7" x2="11" y1="16.5" y2="16.5"></line></svg> Revue de presse</a>
+    <a href="le-projet.html"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 8 4.5-8 4.5-8-4.5Z"/><path d="m4 12 8 4.5 8-4.5"/><path d="m4 16.5 8 4.5 8-4.5"/></svg> Le projet</a>
+    <a href="#nous-suivre"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 10.5a6 6 0 0 1 12 0c0 3.2 1 4.7 1.5 5.3H4.5C5 15.2 6 13.7 6 10.5Z"/><path d="M10.3 18.5a1.8 1.8 0 0 0 3.4 0"/></svg> Nous suivre</a>
+  </div>
+</nav>
+
+<section class="hero actu-hero"><div class="wrap">
+<p class="actu-label">L'actualité</p>
+<h1>L'actualité du jour, avant nos scénarios</h1>
+<p class="actu-lead">Chaque matin, Scénario parcourt la presse et repère les sujets du moment. Pour chacun, la page répond à une question : Scénario va-t-il en faire une édition, et quand ? Prévu, déjà traité, ou pas d'édition : le verdict est sur chaque carte.</p>
+<p class="actu-maj">Mis à jour le dimanche 6 décembre 2026 · 2 972 articles lus</p>
+</div></section>
+<section class="actu-bloc" id="prochainement" aria-labelledby="t-pr"><div class="wrap"><p class="actu-label" id="t-pr">Prochainement dans Scénario</p><p class="actu-note">Les prochaines éditions de la semaine. Chacune pose une question et y répond par trois scénarios chiffrés : favorable, stable, dégradé.</p><ol class="prochains"><li><span class="pr-date"><b>7</b>lun.</span><span class="pr-txt"><span class="nw-tag">Géopolitique</span>L&#x27;Espagne bascule à droite&nbsp;: quel avenir pour l&#x27;axe européen des droites radicales&nbsp;?</span></li><li><span class="pr-date"><b>8</b>mar.</span><span class="pr-txt"><span class="nw-tag">Géopolitique</span>Les pourparlers entre l&#x27;Ukraine et la Russie à Abou Dhabi peuvent-ils aboutir à un accord de paix&nbsp;?</span></li><li><span class="pr-date"><b>9</b>mer.</span><span class="pr-txt"><span class="nw-tag">Actu. française</span>La présidentielle 2027 peut-elle changer de date à cause du 1er-Mai&nbsp;?</span></li><li><span class="pr-date"><b>10</b>jeu.</span><span class="pr-txt"><span class="nw-tag">Économie &amp; finance</span>Les extrêmes météo de l&#x27;été 2026 vont-ils coûter 112 milliards d&#x27;euros à l&#x27;UE&nbsp;?</span></li><li><span class="pr-date"><b>11</b>ven.</span><span class="pr-txt"><span class="nw-tag">Sciences</span>La percée d&#x27;OpenAI sur la théorie de Yang-Mills va-t-elle révolutionner la physique&nbsp;?</span></li><li><span class="pr-date"><b>12</b>sam.</span><span class="pr-txt"><span class="nw-tag">Culture</span>Budget culture 2027&nbsp;: le spectacle vivant peut-il survivre à une baisse de 4 % des crédits à la création&nbsp;?</span></li></ol></div></section>
+<section class="actu-bloc" id="a-la-une" aria-labelledby="t-un"><div class="wrap">
+<div class="actu-entete"><p class="actu-label" id="t-un">À la une</p><div class="puces" role="group" aria-label="Filtrer par domaine"><button type="button" class="puce" data-v="tous" aria-pressed="true">Tout</button><button type="button" class="puce" data-v="geopolitique" aria-pressed="false">Géopolitique</button><button type="button" class="puce" data-v="france" aria-pressed="false">Actu. française</button><button type="button" class="puce" data-v="economie" aria-pressed="false">Économie &amp; finance</button><button type="button" class="puce" data-v="sciences" aria-pressed="false">Sciences</button></div></div>
+<div class="verdicts" role="group" aria-label="Filtrer selon la décision de Scénario"><button type="button" class="vbtn" data-e="tous" aria-pressed="true">Tous <b>17</b></button><button type="button" class="vbtn v-prevu" data-e="prevu" aria-pressed="false">Prévus <b>2</b></button><button type="button" class="vbtn v-traite" data-e="traite" aria-pressed="false">Déjà traités <b>1</b></button><button type="button" class="vbtn v-file" data-e="file" aria-pressed="false">Dans la file <b>1</b></button><button type="button" class="vbtn v-non" data-e="non" aria-pressed="false">Pas d'édition <b>13</b></button></div>
+<div class="actu-jour" data-jour="2026-12-06"><h2 class="actu-jour-t">Aujourd&#x27;hui<span>16 sujets</span></h2>
+<article class="nw nw-une" data-domaine="geopolitique" data-etat="non"><div class="nw-top"><span class="nw-tag">Géopolitique</span><span class="nw-heure">4 h 30</span></div><h3 class="nw-titre">Entre la Russie et l’Ukraine, l’escalade de frappes de drones continue</h3><p class="nw-medias">Repris par 7 médias : 20 Minutes, France 24, France Info et 4 autres</p><p class="nw-liens"><a href="https://www.lemonde.fr/international/video/2026/12/05/guerre-en-ukraine-les-images-des-nouvelles-frappes-russes-qui-ont-fait-au-moins-huit-morts-dans-le-pays_6818576_3210.html" target="_blank" rel="noopener noreferrer">Le Monde<span aria-hidden="true"> ↗</span></a><a href="https://www.liberation.fr/international/europe/des-frappes-russes-font-au-moins-douze-morts-en-ukraine-20261205_7QSI4MPXRNHVDL3YDKXQNWTTF4/" target="_blank" rel="noopener noreferrer">Libération<span aria-hidden="true"> ↗</span></a></p><p class="nw-v v-non"><strong>Pas d'édition prévue</strong><span class="nw-v-q">Un fait d&#x27;actualité sans question ouverte à trancher en trois scénarios, pour l&#x27;instant.</span></p></article>
+<div class="nw-grille"><article class="nw" data-domaine="france" data-etat="non"><div class="nw-top"><span class="nw-tag">Actu. française</span><span class="nw-heure">4 h 57</span></div><h3 class="nw-titre">Présidentielle&nbsp;: au Havre, Jean-Luc Mélenchon dénonce «un alignement entre Marine Le Pen et David Lisnard»</h3><p class="nw-medias">Repris par 9 médias : BFM TV, France Culture, France Info et 6 autres</p><p class="nw-liens"><a href="https://www.lemonde.fr/politique/article/2026/12/05/presidentielle-2027-au-havre-jean-luc-melenchon-s-attaque-a-l-ultraliberalisme-du-duo-david-lisnard-marine-le-pen_6818596_823448.html" target="_blank" rel="noopener noreferrer">Le Monde<span aria-hidden="true"> ↗</span></a><a href="https://www.lefigaro.fr/elections/presidentielles/ces-gens-detruisent-tout-au-havre-jean-luc-melenchon-snobe-edouard-philippe-et-charge-david-lisnard-20261205" target="_blank" rel="noopener noreferrer">Le Figaro<span aria-hidden="true"> ↗</span></a></p><p class="nw-v v-non"><strong>Pas d'édition prévue</strong><span class="nw-v-q">Un fait d&#x27;actualité sans question ouverte à trancher en trois scénarios, pour l&#x27;instant.</span></p></article><article class="nw" data-domaine="geopolitique" data-etat="non"><div class="nw-top"><span class="nw-tag">Géopolitique</span><span class="nw-heure">4 h 21</span></div><h3 class="nw-titre">Pakistan&nbsp;: huit morts, dont trois ressortissants étrangers, lors d&#x27;une prise d&#x27;otages dans une mine</h3><p class="nw-medias">Repris par 10 médias : BBC, Courrier international, Deutsche Welle et 7 autres</p><p class="nw-liens"><a href="https://www.lemonde.fr/international/article/2026/12/05/pakistan-des-separatistes-du-baloutchistan-revendiquent-la-prise-en-otage-de-30-personnes-dans-un-camp-minier-dont-des-etrangers_6818528_3210.html" target="_blank" rel="noopener noreferrer">Le Monde<span aria-hidden="true"> ↗</span></a><a href="https://www.france24.com/fr/asie-pacifique/20261205-pakistan-30-personnes-dont-des-%C3%A9trangers-prises-en-otage-par-des-s%C3%A9p%C3%A9ratistes-au-baloutchistan" target="_blank" rel="noopener noreferrer">France 24<span aria-hidden="true"> ↗</span></a></p><p class="nw-v v-non"><strong>Pas d'édition prévue</strong><span class="nw-v-q">Un fait d&#x27;actualité sans question ouverte à trancher en trois scénarios, pour l&#x27;instant.</span></p></article><article class="nw" data-domaine="geopolitique" data-etat="non"><div class="nw-top"><span class="nw-tag">Géopolitique</span><span class="nw-heure">22 h 46</span></div><h3 class="nw-titre">Donald Trump nomme son ex-conseiller à la sécurité gaffeur Mike Waltz porte-parole de la Maison Blanche</h3><p class="nw-medias">Repris par 10 médias : Al Jazeera, BBC, Courrier international et 7 autres</p><p class="nw-liens"><a href="https://www.euronews.com/2026/12/05/trump-names-mike-waltz-as-new-white-house-press-secretary" target="_blank" rel="noopener noreferrer">Euronews<span aria-hidden="true"> ↗</span></a><a href="https://www.bbc.co.uk/news/articles/cwvg2vqem094o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">BBC World<span aria-hidden="true"> ↗</span></a><a href="https://www.aljazeera.com/news/2026/12/5/who-is-mike-waltz-donald-trumps-new-white-house-press-secretary?traffic_source=rss" target="_blank" rel="noopener noreferrer">Al Jazeera<span aria-hidden="true"> ↗</span></a></p><p class="nw-v v-non"><strong>Pas d'édition prévue</strong><span class="nw-v-q">Un fait d&#x27;actualité sans question ouverte à trancher en trois scénarios, pour l&#x27;instant.</span></p></article><article class="nw" data-domaine="economie" data-etat="non"><div class="nw-top"><span class="nw-tag">Économie &amp; finance</span><span class="nw-heure">17 h 47</span></div><h3 class="nw-titre">Christine Lagarde a “préféré le multilatéralisme cultivé” du Forum de Davos à l’Élysée</h3><p class="nw-medias">Repris par 8 médias : Challenges, Courrier international, France Info et 5 autres</p><p class="nw-liens"><a href="https://www.lemonde.fr/economie/article/2026/12/04/christine-lagarde-elue-a-la-tete-du-forum-economique-mondial-de-davos_6818287_3234.html" target="_blank" rel="noopener noreferrer">Le Monde<span aria-hidden="true"> ↗</span></a><a href="https://www.lefigaro.fr/conjoncture/christine-lagarde-elue-presidente-du-forum-economique-mondial-20261204" target="_blank" rel="noopener noreferrer">Le Figaro<span aria-hidden="true"> ↗</span></a><a href="https://www.lefigaro.fr/conjoncture/christine-lagarde-a-la-tete-du-forum-de-davos-les-coulisses-d-une-lutte-d-influence-pour-un-poste-tres-convoite-20261203" target="_blank" rel="noopener noreferrer">Le Figaro<span aria-hidden="true"> ↗</span></a></p><p class="nw-v v-non"><strong>Pas d'édition prévue</strong><span class="nw-v-q">Un fait d&#x27;actualité sans question ouverte à trancher en trois scénarios, pour l&#x27;instant.</span></p></article><article class="nw nw-sc" data-domaine="france" data-etat="prevu"><div class="nw-top"><span class="nw-tag">Actu. française</span><span class="nw-heure">10 h 19</span></div><h3 class="nw-titre">Bruno Retailleau saisit le Conseil constitutionnel au sujet des dates de la présidentielle, dont le second tour est fixé au lendemain du 1er-Mai</h3><p class="nw-medias">Repris par 3 médias : France Info, Le Monde, Toute l&#x27;Europe</p><p class="nw-liens"><a href="https://www.lemonde.fr/election-presidentielle-2027/article/2026/12/05/presidentielle-2027-bruno-retailleau-saisit-le-conseil-constitutionnel-pour-contester-les-dates-de-l-election-par-crainte-d-expressions-politiques-lors-du-1er-mai_6818538_6205049.html" target="_blank" rel="noopener noreferrer">Le Monde<span aria-hidden="true"> ↗</span></a><a href="https://www.franceinfo.fr/elections/bruno-retailleau-saisit-le-conseil-constitutionnel-sur-les-dates-de-la-presidentielle_8315901.html#xtor=RSS-3-%5Bpolitique%5D" target="_blank" rel="noopener noreferrer">France Info<span aria-hidden="true"> ↗</span></a><a href="https://www.touteleurope.eu/vie-politique-des-etats-membres/presidentielle-2027-l-europe-des-etats-dans-le-programme-de-bruno-retailleau/" target="_blank" rel="noopener noreferrer">Toute l&#x27;Europe<span aria-hidden="true"> ↗</span></a></p><p class="nw-v v-prevu"><strong>Prévu dans Scénario</strong><span class="nw-v-q">Mercredi 9 décembre 2026</span> <span class="nw-v-t">La présidentielle 2027 peut-elle changer de date à cause du 1er-Mai&nbsp;?</span></p></article><article class="nw" data-domaine="france" data-etat="non"><div class="nw-top"><span class="nw-tag">Actu. française</span><span class="nw-heure">18 h 15</span></div><h3 class="nw-titre">A l’Assemblée, les députés adoptent une résolution sur la reconnaissance de l’origine professionnelle du cancer du sein</h3><p class="nw-medias">Repris par 4 médias : Le Monde, Libération, Reporterre et 1 autres</p><p class="nw-liens"><a href="https://www.lemonde.fr/societe/video/2026/12/03/cancer-du-sein-l-assemblee-unanime-pour-faciliter-sa-reconnaissance-comme-maladie-professionnelle_6817927_3224.html" target="_blank" rel="noopener noreferrer">Le Monde<span aria-hidden="true"> ↗</span></a><a href="https://www.lemonde.fr/planete/article/2026/12/02/cancer-du-sein-le-gouvernement-appele-a-reconnaitre-son-origine-professionnelle-aujourd-hui-invisibilisee_6817587_3244.html" target="_blank" rel="noopener noreferrer">Le Monde<span aria-hidden="true"> ↗</span></a><a href="https://www.liberation.fr/economie/social/danielle-simonnet-la-non-reconnaissance-du-cancer-du-sein-comme-maladie-professionnelle-est-une-double-peine-pour-les-femmes-20261202_C5YYWRCOAJFGNA2ZOO4WKGYQ2M/" target="_blank" rel="noopener noreferrer">Libération<span aria-hidden="true"> ↗</span></a></p><p class="nw-v v-non"><strong>Pas d'édition prévue</strong><span class="nw-v-q">Un fait d&#x27;actualité sans question ouverte à trancher en trois scénarios, pour l&#x27;instant.</span></p></article><article class="nw" data-domaine="geopolitique" data-etat="non"><div class="nw-top"><span class="nw-tag">Géopolitique</span><span class="nw-heure">17 h 20</span></div><h3 class="nw-titre">La victoire de la droite et de l&#x27;extrême droite en Espagne, signe d&#x27;une &quot;régression mémorielle&quot; sur la période franquiste</h3><p class="nw-medias">Repris par 2 médias : France Info, The Conversation</p><p class="nw-liens"><a href="https://www.franceinfo.fr/replay-radio/d-un-monde-a-l-autre/la-victoire-de-la-droite-et-de-l-extreme-droite-en-espagne-signe-d-une-regression-memorielle-sur-la-periode-franquiste_8293190.html#xtor=RSS-3-%5Bmonde%5D" target="_blank" rel="noopener noreferrer">France Info<span aria-hidden="true"> ↗</span></a><a href="https://theconversation.com/ce-que-le-virage-politique-espagnol-signifie-pour-vox-et-pour-lensemble-de-lextreme-droite-europeenne-298015" target="_blank" rel="noopener noreferrer">The Conversation France<span aria-hidden="true"> ↗</span></a></p><p class="nw-v v-non"><strong>Pas d'édition prévue</strong><span class="nw-v-q">Un fait d&#x27;actualité sans question ouverte à trancher en trois scénarios, pour l&#x27;instant.</span></p></article><article class="nw" data-domaine="geopolitique" data-etat="non"><div class="nw-top"><span class="nw-tag">Géopolitique</span><span class="nw-heure">12 h 30</span></div><h3 class="nw-titre">En Biélorussie, un Français emprisonné depuis avril sans accusation officielle&nbsp;: «&nbsp;On ne sait même pas s’il est vivant, on n’a aucune information depuis plus d’un mois&nbsp;»</h3><p class="nw-medias">Repris par 2 médias : France Culture, Le Monde</p><p class="nw-liens"><a href="https://www.lemonde.fr/international/article/2026/12/04/en-bielorussie-un-francais-emprisonne-depuis-avril-sans-accusation-officielle-on-ne-sait-meme-pas-s-il-est-vivant-on-n-a-aucune-information-depuis-plus-d-un-mois_6818282_3210.html" target="_blank" rel="noopener noreferrer">Le Monde<span aria-hidden="true"> ↗</span></a><a href="https://www.radiofrance.fr/franceculture/podcasts/journal-de-12h30/journal-de-12h30-du-samedi-05-decembre-2026-4684934" target="_blank" rel="noopener noreferrer">France Culture<span aria-hidden="true"> ↗</span></a></p><p class="nw-v v-non"><strong>Pas d'édition prévue</strong><span class="nw-v-q">Un fait d&#x27;actualité sans question ouverte à trancher en trois scénarios, pour l&#x27;instant.</span></p></article><article class="nw" data-domaine="sciences" data-etat="non"><div class="nw-top"><span class="nw-tag">Sciences</span><span class="nw-heure">17 h 00</span></div><h3 class="nw-titre">Climat&nbsp;: le super El Niño va continuer de bouleverser la planète</h3><p class="nw-medias">Repris par 3 médias : BBC, Nations unies, The Interpreter</p><p class="nw-liens"><a href="https://news.un.org/feed/view/fr/story/2026/12/1159944" target="_blank" rel="noopener noreferrer">Nations unies (fr)<span aria-hidden="true"> ↗</span></a><a href="https://www.lowyinstitute.org/the-interpreter/fiji-s-el-nino-drought-exposes-the-limits-of-its-climate-resilience-plans" target="_blank" rel="noopener noreferrer">The Interpreter (Lowy)<span aria-hidden="true"> ↗</span></a><a href="https://www.bbc.co.uk/news/articles/cklyexwdev96o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">BBC<span aria-hidden="true"> ↗</span></a></p><p class="nw-v v-non"><strong>Pas d'édition prévue</strong><span class="nw-v-q">Le thème est déjà très présent dans nos éditions récentes : nous n&#x27;ajoutons pas de nouvelle édition pour l&#x27;instant.</span></p></article><article class="nw nw-sc" data-domaine="economie" data-etat="prevu"><div class="nw-top"><span class="nw-tag">Économie &amp; finance</span><span class="nw-heure">17 h 29</span></div><h3 class="nw-titre">Canicule, sécheresse, inondations… les phénomènes météorologiques extrêmes de l’été 2026 pourraient coûter 112 milliards d’euros à l&#x27;UE</h3><p class="nw-medias">Repris par 2 médias : Le Figaro, Toute l&#x27;Europe</p><p class="nw-liens"><a href="https://www.lefigaro.fr/sciences/canicules-secheresse-la-facture-cachee-de-l-ete-2026-pour-l-economie-europeenne-20261203" target="_blank" rel="noopener noreferrer">Le Figaro<span aria-hidden="true"> ↗</span></a><a href="https://www.touteleurope.eu/environnement/canicule-secheresse-inondations-les-phenomenes-meteorologiques-extremes-de-l-ete-2026-pourraient-couter-112-milliards-d-euros-a-l-ue/" target="_blank" rel="noopener noreferrer">Toute l&#x27;Europe<span aria-hidden="true"> ↗</span></a></p><p class="nw-v v-prevu"><strong>Prévu dans Scénario</strong><span class="nw-v-q">Jeudi 10 décembre 2026</span> <span class="nw-v-t">Les extrêmes météo de l&#x27;été 2026 vont-ils coûter 112 milliards d&#x27;euros à l&#x27;UE&nbsp;?</span></p></article><article class="nw" data-domaine="economie" data-etat="non"><div class="nw-top"><span class="nw-tag">Économie &amp; finance</span><span class="nw-heure">12 h 37</span></div><h3 class="nw-titre">La Commission européenne accuse Meta de ne pas protéger les utilisateurs de Facebook et Instagram contre les arnaques en ligne</h3><p class="nw-medias">Repris par 2 médias : Challenges, Toute l&#x27;Europe</p><p class="nw-liens"><a href="https://www.challenges.fr/entreprise/banque-et-assurance/arnaques-en-ligne-quest-ce-que-protected-lapplication-qui-protege-les-particuliers_647358" target="_blank" rel="noopener noreferrer">Challenges<span aria-hidden="true"> ↗</span></a><a href="https://www.touteleurope.eu/societe/la-commission-europeenne-accuse-meta-de-ne-pas-proteger-les-utilisateurs-de-facebook-et-instagram-contre-les-arnaques-en-ligne/" target="_blank" rel="noopener noreferrer">Toute l&#x27;Europe<span aria-hidden="true"> ↗</span></a></p><p class="nw-v v-non"><strong>Pas d'édition prévue</strong><span class="nw-v-q">Un fait d&#x27;actualité sans question ouverte à trancher en trois scénarios, pour l&#x27;instant.</span></p></article><article class="nw" data-domaine="france" data-etat="non"><div class="nw-top"><span class="nw-tag">Actu. française</span><span class="nw-heure">8 h 36</span></div><h3 class="nw-titre">Les milliers de naufragés du dispositif de démission-reconversion</h3><p class="nw-medias">Repris par 2 médias : France Info, Nations unies</p><p class="nw-liens"><a href="https://www.franceinfo.fr/replay-radio/c-est-mon-boulot/les-milliers-de-naufrages-du-dispositif-de-demission-reconversion_8293175.html#xtor=RSS-3-%5Beconomie%5D" target="_blank" rel="noopener noreferrer">France Info<span aria-hidden="true"> ↗</span></a><a href="https://news.un.org/feed/view/en/story/2026/12/1168907" target="_blank" rel="noopener noreferrer">Nations unies (en)<span aria-hidden="true"> ↗</span></a></p><p class="nw-v v-non"><strong>Pas d'édition prévue</strong><span class="nw-v-q">Un fait d&#x27;actualité sans question ouverte à trancher en trois scénarios, pour l&#x27;instant.</span></p></article><article class="nw nw-sc" data-domaine="france" data-etat="traite"><div class="nw-top"><span class="nw-tag">Actu. française</span><span class="nw-heure">19 h 15</span></div><h3 class="nw-titre">Réforme des retraites&nbsp;: que proposent les candidats à la présidentielle de 2027&nbsp;?</h3><p class="nw-medias">Repris par 3 médias : Clubic, Le Monde, Toute l&#x27;Europe</p><p class="nw-liens"><a href="https://www.lemonde.fr/politique/article/2026/12/04/presidentielle-2027-les-candidats-s-accordent-sur-le-besoin-d-une-ia-souveraine-malgre-quelques-divergences_6818293_823448.html" target="_blank" rel="noopener noreferrer">Le Monde<span aria-hidden="true"> ↗</span></a><a href="https://www.lemonde.fr/les-decodeurs/article/2026/12/01/reforme-des-retraites-que-proposent-les-candidats-a-la-presidentielle-de-2027_6816946_4355770.html" target="_blank" rel="noopener noreferrer">Le Monde<span aria-hidden="true"> ↗</span></a><a href="https://www.touteleurope.eu/vie-politique-des-etats-membres/presidentielle-2027-qui-sont-les-candidats-deja-declares/" target="_blank" rel="noopener noreferrer">Toute l&#x27;Europe<span aria-hidden="true"> ↗</span></a></p><p class="nw-v v-traite"><strong>Déjà traité par Scénario</strong><span class="nw-v-q">Édition du mercredi 2 décembre 2026 · <a href="archives/2026-12-02.html">Lire l'édition</a></span> <span class="nw-v-t">Présidentielle 2027&nbsp;: la droite et le centre peuvent-ils s&#x27;unir&nbsp;?</span></p></article><article class="nw" data-domaine="france" data-etat="non"><div class="nw-top"><span class="nw-tag">Actu. française</span><span class="nw-heure">17 h 51</span></div><h3 class="nw-titre">Affaire libyenne&nbsp;: Nicolas Sarkozy n’acceptera «jamais» qu’on l’accuse «d’avoir trahi» les Français et poursuit son «combat judiciaire»</h3><p class="nw-medias">Repris par 2 médias : Le Monde, Libération</p><p class="nw-liens"><a href="https://www.lemonde.fr/les-decodeurs/article/2026/11/30/ou-en-sont-les-affaires-concernant-nicolas-sarkozy_6071603_4355771.html" target="_blank" rel="noopener noreferrer">Le Monde<span aria-hidden="true"> ↗</span></a><a href="https://www.liberation.fr/societe/police-justice/affaire-libyenne-nicolas-sarkozy-nacceptera-jamais-quon-laccuse-davoir-trahi-les-francais-et-poursuit-son-combat-judiciaire-20261204_22KQQV3EDBES7N2T7IY7Z377NE/" target="_blank" rel="noopener noreferrer">Libération<span aria-hidden="true"> ↗</span></a></p><p class="nw-v v-non"><strong>Pas d'édition prévue</strong><span class="nw-v-q">Un fait d&#x27;actualité sans question ouverte à trancher en trois scénarios, pour l&#x27;instant.</span></p></article><article class="nw" data-domaine="france" data-etat="non"><div class="nw-top"><span class="nw-tag">Actu. française</span><span class="nw-heure">19 h 16</span></div><h3 class="nw-titre">&quot;On a montré qu&#x27;on savait faire la fête en Bretagne&quot;&nbsp;: les opposants au Canon français ont manifesté dans le calme à Vannes</h3><p class="nw-medias">Repris par 4 médias : 20 Minutes, France Info, Le Monde et 1 autres</p><p class="nw-liens"><a href="https://www.lemonde.fr/politique/article/2026/12/05/banquet-du-canon-francais-a-vannes-les-convives-ont-pu-participer-sans-encombre-a-l-evenement-la-manifestation-d-opposants-s-est-dispersee-dans-le-calme_6818585_823448.html" target="_blank" rel="noopener noreferrer">Le Monde<span aria-hidden="true"> ↗</span></a><a href="https://www.franceinfo.fr/societe/le-canon-francais/reportage-on-a-montre-qu-on-savait-faire-la-fete-en-bretagne-les-opposants-au-canon-francais-ont-manifeste-dans-le-calme-a-vannes_8316375.html#xtor=RSS-3-[lestitres]" target="_blank" rel="noopener noreferrer">France Info<span aria-hidden="true"> ↗</span></a></p><p class="nw-v v-non"><strong>Pas d'édition prévue</strong><span class="nw-v-q">Un fait d&#x27;actualité sans question ouverte à trancher en trois scénarios, pour l&#x27;instant.</span></p></article></div></div>
+<p class="actu-vide" id="filtre-vide" hidden>Aucun sujet ne correspond à ces filtres pour le moment.</p>
+</div></section>
+<section class="actu-bloc actu-pied" aria-label="Comment lire cette page"><div class="wrap"><p class="actu-label">Comment lire cette page</p><p>Nous ne republions aucun texte de presse : seulement le titre, le nom des médias et le lien vers l'article. Un sujet n'apparaît que s'il est repris par au moins deux médias différents. Pour savoir d'où viennent nos informations, voyez nos <a href="sources.html">sources</a>. Pour retrouver nos éditions, rendez-vous dans les <a href="archives.html">archives</a>.</p></div></section>
+<script>
+(function () {
+  var etat = { d: 'tous', e: 'tous' };
+  var puces = document.querySelectorAll('.puces .puce'), vbtns = document.querySelectorAll('.verdicts .vbtn');
+  if (!puces.length && !vbtns.length) return;
+  function filtrer() {
+    var visibles = 0;
+    Array.prototype.forEach.call(document.querySelectorAll('.actu-jour .nw'), function (c) {
+      var ok = (etat.d === 'tous' || c.getAttribute('data-domaine') === etat.d) &&
+               (etat.e === 'tous' || c.getAttribute('data-etat') === etat.e);
+      c.hidden = !ok; if (ok) visibles++;
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('.actu-jour'), function (j) {
+      j.hidden = !j.querySelector('.nw:not([hidden])');
+    });
+    var vide = document.getElementById('filtre-vide'); if (vide) vide.hidden = visibles > 0;
+  }
+  function brancher(liste, cle, attr) {
+    Array.prototype.forEach.call(liste, function (b) {
+      b.addEventListener('click', function () {
+        Array.prototype.forEach.call(liste, function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+        etat[cle] = b.getAttribute(attr); filtrer();
+      });
+    });
+  }
+  brancher(puces, 'd', 'data-v'); brancher(vbtns, 'e', 'data-e');
+})();
+</script>
+
+<section class="follow-block" id="nous-suivre">
+  <div class="wrap">
+    <p class="follow-block-label">Nous suivre</p>
+    <div class="follow-block-row">
+      <a class="follow-btn" href="newsletter.html">Newsletter</a>
+      <a class="follow-btn" href="https://buymeacoffee.com/scenario" target="_blank" rel="noopener noreferrer">Soutenir</a>
+      <a class="follow-btn" href="https://x.com/scenario_fr" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="4" x2="20" y2="20"></line><line x1="20" y1="4" x2="4" y2="20"></line></svg> X</a>
+      <a class="follow-btn" href="https://bsky.app/profile/scenario-actu.bsky.social" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M3.468 1.948C5.303 3.325 7.276 6.118 8 7.616c.725-1.498 2.698-4.29 4.532-5.668C13.855.955 16 .186 16 2.632c0 .489-.28 4.105-.444 4.692-.572 2.04-2.653 2.561-4.504 2.246 3.236.551 4.06 2.375 2.281 4.2-3.376 3.464-4.852-.87-5.23-1.98-.07-.204-.103-.3-.103-.218 0-.081-.033.014-.102.218-.379 1.11-1.855 5.444-5.231 1.98-1.778-1.825-.955-3.65 2.28-4.2-1.85.315-3.932-.205-4.503-2.246C.28 6.737 0 3.12 0 2.632 0 .186 2.145.955 3.468 1.948"></path></svg> Bluesky</a>
+      <a class="follow-btn" href="https://www.linkedin.com/company/136694258/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="4" fill="none" stroke="currentColor" stroke-width="1.6"></rect><circle cx="7.7" cy="7.6" r="1.3" fill="currentColor"></circle><line x1="7.7" y1="10.6" x2="7.7" y2="17.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></line><path d="M11.6 17.3v-4.2c0-1.5 1-2.4 2.3-2.4s2.3.9 2.3 2.4v4.2M11.6 10.6v.1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg> LinkedIn</a>
+      <a class="follow-btn" href="https://www.facebook.com/share/1DZVhe3KtR/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><rect x="1" y="1" width="22" height="22" rx="6" fill="#000" stroke="currentColor" stroke-width="1"></rect><rect x="10.3" y="9.5" width="2.4" height="9" fill="#fff"></rect><rect x="10.3" y="6" width="4.7" height="2.6" rx="1" fill="#fff"></rect><rect x="7.8" y="11.6" width="6.5" height="2" fill="#fff"></rect></svg> Facebook</a>
+      <a class="follow-btn" href="https://www.instagram.com/scenarios.actu/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg> Instagram</a>
+      <a class="follow-btn" href="https://t.me/scenario_fr" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M2 12l19-9-7 19-3-7-6-3z"/></svg> Telegram</a>
+      <a class="follow-btn" href="https://open.spotify.com/show/1eycE00I2egdNO50oqeDFQ" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M6.8 9.4c3.6-1 7.4-.7 10.6 1"></path><path d="M7.4 12.6c3-.8 6-.5 8.6.9"></path><path d="M8 15.6c2.4-.6 4.7-.4 6.6.7"></path></svg> Spotify</a>
+      <a class="follow-btn" href="https://google.com/preferences/source?q=lesscenarios.fr" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.5 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"></path></svg> Source préférée Google</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p class="caveat"><strong>Scéna<span class="brand-rio">rio</span></strong> publie une édition chaque jour. Chaque édition reste figée à sa date de publication.</p>
+    <p class="devise-footer">Rien n'est écrit à l'avance.</p>
+<div class="legal-links">
+      <a href="contact.html">Contact</a>
+      <a href="mentions-legales.html">Mentions légales</a>
+      <a href="politique-de-confidentialite.html">Politique de confidentialité</a>
+      <a href="cookies.html">Politique de cookies</a>
+    </div>
+  </div>
+</footer>
+
+<script data-goatcounter="https://scenario.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+
+<script src="assets/pwa-install.js" defer></script>
+<script src="assets/google-source-banner.js" defer></script>
+<script defer src="assets/bottom-nav.js"></script>
+<script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
+<script>
+  window.OneSignalDeferred = window.OneSignalDeferred || [];
+  OneSignalDeferred.push(function (OneSignal) {
+    OneSignal.init({
+      appId: "1f47412d-5688-4ce7-8288-df1ed44bdad3",
+      serviceWorkerPath: "OneSignalSDKWorker.js",
+    });
+  });
+</script>
+</body>
+</html>
