@@ -251,6 +251,8 @@ def fusionner(histo: dict, veille: dict, archives: list[dict] | None = None) -> 
                 for cle in ("titre_fr", "en_clair", "matiere_modele"):
                     if ancien.get(cle):
                         it[cle] = ancien[cle]
+            elif ancien.get("titre_fr") and not it.get("titre_fr"):     # titre traduit seul, sans explication
+                it["titre_fr"] = ancien["titre_fr"]
     marquer_importance(items, une_forcee())
     jours[jour] = items
     gardes = sorted(jours, reverse=True)[:JOURS_CONSERVES]
@@ -344,6 +346,65 @@ def explication_valide(e: dict) -> bool:
     titre, clair = e.get("titre"), e.get("en_clair")
     return (isinstance(titre, str) and 15 <= len(titre.strip()) <= 160
             and isinstance(clair, str) and 40 <= len(clair.strip()) <= RESUME_MAX)
+
+
+MOTS_EN = {"the", "of", "in", "to", "and", "for", "on", "with", "by", "at", "after", "as", "from", "is", "are", "was", "new",
+           "its", "that", "this", "over", "into", "about", "what", "how", "why", "who", "has", "have", "will", "says", "say"}
+MOTS_FR = {"le", "la", "les", "des", "du", "de", "un", "une", "et", "en", "pour", "dans", "qui", "que", "sur", "au", "aux",
+           "est", "sont", "par", "avec", "ce", "cette", "ses", "son", "sa", "pas", "plus", "il", "elle", "ou", "à"}
+
+
+def est_anglais(titre: str) -> bool:
+    """Heuristique simple : plus de mots courants anglais que français (les titres de presse sont courts)."""
+    mots = re.findall(r"[a-zà-ÿ']+", (titre or "").lower().replace("’", "'"))
+    mots = [m.split("'")[-1] for m in mots]
+    en = sum(m in MOTS_EN for m in mots)
+    fr = sum(m in MOTS_FR for m in mots)
+    return en > fr
+
+
+def prompt_traduction(lot: list[dict]) -> str:
+    blocs = "\n".join(f'- id={it["id"]} | {it["titre"]}' for it in lot)
+    return ("Traduis en français ces titres de presse. Règles : traduction fidèle et naturelle, sans rien ajouter ni retirer, "
+            "sans commentaire ; garde les noms propres ; mets les unités et les chiffres tels quels ; une seule phrase, "
+            "sans point final inutile.\n\nTitres :\n" + blocs +
+            '\n\nRéponds uniquement en JSON : {"items":[{"id":"…","titre":"…"}]}')
+
+
+def traduire_titres(donnees: dict, appel=None, journal=print) -> int:
+    """Donne un titre français à chaque sujet dont le titre de presse est anglais. Titre seul, sans explication."""
+    a_faire = [it for j in donnees["jours"] for it in donnees["jours"][j]
+               if not it.get("titre_fr") and est_anglais(it["titre"])]
+    if not a_faire:
+        return 0
+    if appel is None:
+        cle = os.environ.get("OPENROUTER_API_KEY")
+        if not cle:
+            journal("Pas de clé OPENROUTER_API_KEY : titres anglais non traduits.")
+            return 0
+        try:
+            appel = _appel_modele(MODELE, cle)
+        except Exception as err:        # noqa: BLE001
+            journal(f"Modèle indisponible ({type(err).__name__}) : titres anglais non traduits.")
+            return 0
+    faits = 0
+    for debut in range(0, len(a_faire), 20):
+        lot = a_faire[debut:debut + 20]
+        try:
+            res = appel(prompt_traduction(lot))
+        except Exception as err:        # noqa: BLE001 — jamais bloquant
+            journal(f"Traduction : lot ignoré ({type(err).__name__}: {str(err)[:120]})")
+            continue
+        par_id = {str(x.get("id")): x for x in (res or {}).get("items", []) if isinstance(x, dict)}
+        for it in lot:
+            t = par_id.get(it["id"], {}).get("titre")
+            if isinstance(t, str):
+                t = re.sub(r"\s+", " ", t).strip()
+                if 10 <= len(t) <= 200 and not est_anglais(t):
+                    it["titre_fr"] = t
+                    faits += 1
+    journal(f"Titres traduits : {faits} sur {len(a_faire)}")
+    return faits
 
 
 def _appel_modele(modele: str, cle: str):
@@ -826,6 +887,7 @@ def main(argv=None) -> int:
         return 1
     donnees = fusionner(charger_json(HISTORIQUE, {}), veille)
     if not args.sans_modele and not args.dry_run:
+        traduire_titres(donnees)
         n = expliquer(donnees)
         print(f"Explications obtenues : {n}")
     bilan = ", ".join(f"{j} : {len(v)}" for j, v in sorted(donnees["jours"].items(), reverse=True))
