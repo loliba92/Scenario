@@ -113,14 +113,13 @@ Ajoutée le 6 décembre 2026, à la demande du propriétaire : les sujets détec
 - **Ce qui est publié** : tout ce que la veille a détecté (retenu ou écarté), classé dans l'une des sept matières du site (« Autres actualités » si aucune ne convient). Un sujet déjà montré un jour précédent n'est pas répété.
 - **Historique** : `data/actualite.json` garde les 7 derniers jours (le fichier de la veille ne garde que le dernier passage). Un sujet déjà montré un jour précédent n'est pas répété.
 - **Objectif de la page** : pour chaque sujet du moment, dire si Scénario le couvre, et quand. Chaque carte porte un verdict :
-  - **Prévu dans Scénario** : sujet ajouté à la file ou doublon d'un sujet programmé ; le jour vient de `prochains_sujets`. Une fois le jour passé, le verdict devient « Déjà traité » (calculé à l'affichage).
-  - **Déjà traité par Scénario** : doublon (porte 4) d'une édition publiée ; date et lien vers l'édition, retrouvés dans `archives.html`.
-  - **Dans la file de Scénario** : sujet connu de la file, jour pas encore fixé.
-  - **Pas d'édition prévue** : porte 2 (fait sans question ouverte), porte 5 (thème déjà très présent) ou porte 6 (programme complet), avec la raison en clair.
-  Deux listes déroulantes filtrent par domaine et par statut (tous / scénario publié / en veille), avec un compteur. Les cartes sont triées de la plus récente à la plus ancienne ; les jours anciens sont repliés.
+  - **Sur Scénario · publié** : doublon (porte 4) d'une édition publiée ; date et bouton vers l'édition, retrouvés dans `archives.html`.
+  - **Sur Scénario · prévu le …** : sujet ajouté à la file ou doublon d'un sujet programmé ; le jour vient de `prochains_sujets`. Une fois le jour passé, il devient « publié » (calculé à l'affichage).
+  - **Sur Scénario · à venir** : sujet connu de la file, jour pas encore fixé.
+  - **Pas sur Scénario** : porte 2 (fait sans question ouverte), porte 5 (thème déjà très présent) ou porte 6 (programme complet), avec la raison en clair.
+  La liste n'est pas séparée par statut : toutes les actualités sont affichées jour par jour, chacune avec son drapeau. Un filtre à trois boutons (Toutes / Sur Scénario / Pas sur Scénario) et une liste de domaines, avec un compteur, permettent de restreindre l'affichage. Cartes triées de la plus récente à la plus ancienne, tous les jours visibles.
 - **« À la une »** : un sujet mis en avant (`une`), choisi par l'importance (note de la veille, ou sujet couvert par Scénario). Pour imposer un sujet, écrire son identifiant dans `data/actualite-une.json` : `{"id": "…"}`.
 - **Export pour d'autres usages** : `data/actualites.json`, liste à plat (id, titre, domaine, date, résumé, source, une, importance, scenario_existe, scenario_url, scenario_statut, scenario_date).
-- **Bandeau « Prochainement dans Scénario »** : les éditions à venir de la file, à partir de demain.
 - **Menu et plan du site** : lien « Actualité » après « Accueil » (`scripts/seo/add_actualite_nav.py`, idempotent, éditions passées non touchées) ; date mise à jour dans `sitemap.xml` à chaque passage.
 - **Tests** : `scripts/edition/test_actualite.py` (contrôle `edition-checks.yml`).
 - **À régler par le propriétaire** : changer le nombre de sujets affichés (`MAX_PAR_JOUR`, `MAX_JOUR_ANCIEN`) ou autoriser les titres anglais est une décision éditoriale.

@@ -495,21 +495,21 @@ def date_longue(iso: str) -> str:
 
 
 def statut_scenario(c: dict) -> str:
-    """Pied de fiche : le scénario existe-t-il (et où), est-il prévu (et quand), ou le sujet reste-t-il en veille ?"""
+    """Pied de fiche : le sujet va-t-il sur Scénario (déjà publié, prévu un jour précis, ou à venir) ou non ?"""
     etat, titre = c.get("etat"), c.get("titre") or ""
     sous = f'<span class="st-t">{typo(titre)}</span>' if titre else ""
     if etat == "traite":
         quand = jour_long(date_iso(c["date"]))
-        return ('<div class="st st-publie"><div class="st-corps"><b>Scénario disponible</b>'
+        return ('<div class="st st-publie"><div class="st-corps"><b>Sur Scénario · publié</b>'
                 f'<span class="st-q">Édition du {e(quand)}</span>{sous}</div>'
                 f'<a class="st-btn" href="archives/{e(c["date"])}.html">Lire le scénario</a></div>')
     if etat == "prevu":
         return ('<div class="st st-prevu"><div class="st-corps">'
-                f'<b>Scénario prévu le {e(jour_long(date_iso(c["date"])))}</b>{sous}</div></div>')
+                f'<b>Sur Scénario · prévu le {e(jour_long(date_iso(c["date"])))}</b>{sous}</div></div>')
     if etat == "file":
-        return f'<div class="st st-file"><div class="st-corps"><b>Signal en veille</b><span class="st-q">Scénario à venir</span>{sous}</div></div>'
+        return f'<div class="st st-file"><div class="st-corps"><b>Sur Scénario · à venir</b><span class="st-q">Date pas encore fixée</span>{sous}</div></div>'
     raison = RAISONS_NON.get(c.get("raison"), RAISONS_NON["fait"])
-    return f'<div class="st st-veille"><div class="st-corps"><b>Signal en veille</b><span class="st-q">Pas de scénario prévu · {e(raison)}</span></div></div>'
+    return f'<div class="st st-veille"><div class="st-corps"><b>Pas sur Scénario</b><span class="st-q">{e(raison)}</span></div></div>'
 
 
 def carte(item: dict, aujourdhui: dt.date, une: bool = False) -> str:
@@ -519,7 +519,7 @@ def carte(item: dict, aujourdhui: dt.date, une: bool = False) -> str:
     medias = item["medias"]
     date = item.get("date") or ""
     h = [f'<article class="nw{" nw-une" if une else ""}" data-domaine="{e(dom)}" data-etat="{e(c["etat"])}" '
-         f'data-statut="{STATUTS[c["etat"]]}" data-id="{e(item["id"])}">',
+         f'data-statut="{STATUTS[c["etat"]]}" data-sc="{"non" if c["etat"] == "non" else "oui"}" data-id="{e(item["id"])}">',
          '<div class="nw-meta">', f'<span class="nw-tag">{e(DOMAINES[dom])}</span>']
     if date and date_longue(date):
         h.append(f'<time class="nw-date" datetime="{e(date)}">{e(date_longue(date))}</time>')
@@ -588,15 +588,15 @@ def rendre_contenu(donnees: dict) -> str:
     if une:
         h.append('<section class="actu-bloc actu-une" id="a-la-une" aria-labelledby="t-un"><div class="wrap">'
                  '<h2 class="actu-label" id="t-un">À la une</h2>' + carte(une, aujourdhui, une=True) + "</div></section>")
-    h.append(bandeau_prochains(donnees.get("prochains_sujets") or [], aujourdhui))
 
     h.append('<section class="actu-bloc" id="le-fil" aria-labelledby="t-fil"><div class="wrap">')
     h.append('<h2 class="actu-label" id="t-fil">Toutes les actualités</h2>')
     h.append('<div class="filtres" role="search" aria-label="Filtrer les actualités">'
              f'<label class="ff"><span>Domaine</span><select id="f-domaine">{options_dom}</select></label>'
-             '<label class="ff"><span>Scénario</span><select id="f-statut">'
-             '<option value="tous">Toutes les actus</option><option value="publie">Scénario publié</option>'
-             '<option value="prevu">Scénario prévu</option><option value="veille">En veille (sans scénario)</option></select></label>'
+             '<div class="ff"><span>Scénario</span><div class="seg" role="group" aria-label="Filtrer selon Scénario">'
+             '<button type="button" class="seg-b" data-sc="tous" aria-pressed="true">Toutes</button>'
+             '<button type="button" class="seg-b" data-sc="oui" aria-pressed="false">Sur Scénario</button>'
+             '<button type="button" class="seg-b" data-sc="non" aria-pressed="false">Pas sur Scénario</button></div></div>'
              f'<p class="compteur" id="compteur" aria-live="polite" data-total="{total}">{total} actualité{"s" if total > 1 else ""}</p></div>')
     if not total:
         h.append('<p class="actu-vide">Aucune actualité pour le moment.</p>')
@@ -607,10 +607,7 @@ def rendre_contenu(donnees: dict) -> str:
             continue
         titre_jour = f'{e(etiquette_jour(d, aujourdhui))}<span>{len(items)} actualité{"s" if len(items) > 1 else ""}</span>'
         grille = '<div class="nw-grille">' + "".join(carte(it, aujourdhui) for it in items) + "</div>"
-        if rang == 0:
-            h.append(f'<div class="actu-jour" data-jour="{e(j)}"><h3 class="actu-jour-t">{titre_jour}</h3>{grille}</div>')
-        else:   # les jours précédents restent repliés : la page garde sa longueur
-            h.append(f'<details class="actu-jour actu-ancien" data-jour="{e(j)}"><summary><h3 class="actu-jour-t">{titre_jour}</h3></summary>{grille}</details>')
+        h.append(f'<section class="actu-jour" data-jour="{e(j)}"><h3 class="actu-jour-t">{titre_jour}</h3>{grille}</section>')
     h.append('<p class="actu-vide" id="filtre-vide" hidden>Aucune actualité pour ces filtres.</p>')
     h.append("</div></section></main>")
     h.append(JS_FILTRE)
@@ -662,24 +659,32 @@ def json_ld(donnees: dict) -> str:
 
 JS_FILTRE = """<script>
 (function () {
-  var sd = document.getElementById('f-domaine'), ss = document.getElementById('f-statut'), cpt = document.getElementById('compteur');
-  if (!sd || !ss) return;
+  var sd = document.getElementById('f-domaine'), cpt = document.getElementById('compteur');
+  var boutons = Array.prototype.slice.call(document.querySelectorAll('.seg-b'));
+  if (!sd || !boutons.length) return;
+  var sc = 'tous';
   function filtrer() {
     var n = 0;
     Array.prototype.forEach.call(document.querySelectorAll('#le-fil .nw'), function (c) {
       var ok = (sd.value === 'tous' || c.getAttribute('data-domaine') === sd.value) &&
-               (ss.value === 'tous' || c.getAttribute('data-statut') === ss.value);
+               (sc === 'tous' || c.getAttribute('data-sc') === sc);
       c.hidden = !ok; if (ok) n++;
     });
-    var filtre = sd.value !== 'tous' || ss.value !== 'tous';
+    var filtre = sd.value !== 'tous' || sc !== 'tous';
     Array.prototype.forEach.call(document.querySelectorAll('#le-fil .actu-jour'), function (j) {
       j.hidden = !j.querySelector('.nw:not([hidden])');
-      if (j.tagName === 'DETAILS' && filtre && !j.hidden) j.open = true;
     });
     cpt.textContent = n + ' actualité' + (n > 1 ? 's' : '') + (filtre ? ' affichée' + (n > 1 ? 's' : '') : '');
     var vide = document.getElementById('filtre-vide'); if (vide) vide.hidden = n > 0;
   }
-  sd.addEventListener('change', filtrer); ss.addEventListener('change', filtrer);
+  boutons.forEach(function (b) {
+    b.addEventListener('click', function () {
+      sc = b.getAttribute('data-sc');
+      boutons.forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      filtrer();
+    });
+  });
+  sd.addEventListener('change', filtrer);
 })();
 </script>"""
 
@@ -706,6 +711,11 @@ CSS_PAGE = """
   .ff span{ font-family:"JetBrains Mono",monospace; font-size:.66rem; letter-spacing:.08em; text-transform:uppercase; color:var(--paper-dim); }
   .ff select{ font:inherit; font-size:.88rem; color:var(--paper); background:var(--surface); border:1px solid var(--hairline); border-radius:8px; padding:9px 12px; min-height:40px; max-width:100%; }
   .ff select:focus-visible{ outline:2px solid var(--gold); outline-offset:2px; }
+  .seg{ display:inline-flex; border:1px solid var(--hairline); border-radius:8px; overflow:hidden; background:var(--surface); max-width:100%; }
+  .seg-b{ font:inherit; font-size:.84rem; color:var(--paper-dim); background:none; border:0; border-right:1px solid var(--hairline); padding:9px 14px; min-height:40px; cursor:pointer; white-space:nowrap; }
+  .seg-b:last-child{ border-right:0; }
+  .seg-b[aria-pressed="true"]{ color:var(--ink); background:var(--gold); font-weight:600; }
+  .seg-b:focus-visible{ outline:2px solid var(--gold); outline-offset:-2px; }
   .compteur{ margin:0 0 0 auto; font-family:"JetBrains Mono",monospace; font-size:.76rem; color:var(--paper-dim); align-self:center; }
 
   /* Jours et fiches */
@@ -760,6 +770,8 @@ CSS_PAGE = """
     .prochains, .nw-grille{ grid-template-columns:1fr; }
     .compteur{ margin-left:0; width:100%; }
     .ff{ flex:1 1 150px; }
+    .seg{ display:flex; width:100%; }
+    .seg-b{ flex:1 1 0; padding:9px 6px; font-size:.8rem; white-space:normal; line-height:1.2; }
     .nw-une > :not(.st){ margin-left:18px; margin-right:18px; }
     .nw-une .nw-titre{ font-size:1.45rem; }
     .nw-une .st{ padding:12px 18px; }
