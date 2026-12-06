@@ -7,7 +7,7 @@
  * l'adresse de ce fichier, ce qui fonctionne aussi bien depuis la racine
  * que depuis archives/, hebdo/ ou en/.
  *
- * 3 onglets directs en français (Accueil, Éditions, À venir) + « Plus » (4 éléments ; 4 onglets + « Plus » en anglais)
+ * 4 onglets directs en français (Accueil, Actualité, Éditions, À venir) + « Plus » (5 éléments ; 4 onglets + « Plus » en anglais)
  * qui ouvre un petit panneau (Revue de presse, Newsletter, Contact, Nous suivre, Soutenir).
  * Sur mobile, le menu du haut est masqué pour éviter un double menu ;
  * sur ordinateur, rien ne change.
@@ -51,7 +51,7 @@
         revised: "Updated topic", spotify: "Listen on Spotify", private: "Private access", close: "Close" }
     : { nav: "Navigation principale", home: "Accueil", archives: "Éditions", search: "Recherche", glossary: "Glossaire", project: "Le projet",
         more: "Plus", press: "Revue de presse", newsletter: "Newsletter", contact: "Contact", follow: "Nous suivre", support: "Soutenir",
-        revised: "Sujet révisé", spotify: "Écouter sur Spotify", private: "Accès privé", close: "Fermer", themes: "Matières", upcoming: "À venir" };
+        revised: "Sujet révisé", spotify: "Écouter sur Spotify", private: "Accès privé", close: "Fermer", themes: "Matières", upcoming: "À venir", news: "Actualité" };
 
   function svg(paths) {
     return '<svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" ' +
@@ -67,6 +67,7 @@
           '<path d="M53.4,56.9 L34,39 M36.97,47.5 L34,39 L42.69,41.3" stroke="#5e9c78"/>' +
           '<path d="M66.6,56.9 L86,39 M83.03,47.5 L86,39 L77.31,41.3" stroke="#bd6248"/></svg>',
     archives: svg('<rect x="4" y="4.5" width="16" height="4" rx="1"/><path d="M5 8.5v9.5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8.5"/><line x1="10" y1="13" x2="14" y2="13"/>'),
+    news: svg('<rect x="4" y="4.5" width="16" height="15" rx="2"/><line x1="8" y1="9" x2="16" y2="9"/><line x1="8" y1="12.5" x2="16" y2="12.5"/><line x1="8" y1="16" x2="13" y2="16"/>'),
     search: svg('<circle cx="11" cy="11" r="6.5"/><line x1="16" y1="16" x2="20.5" y2="20.5"/>'),
     glossary: svg('<path d="M12 6.5c-1.6-1.2-3.7-1.7-6-1.7v13c2.3 0 4.4.5 6 1.7 1.6-1.2 3.7-1.7 6-1.7v-13c-2.3 0-4.4.5-6 1.7Z"/><line x1="12" y1="6.5" x2="12" y2="19.5"/>'),
     project: svg('<path d="m12 3 8 4.5-8 4.5-8-4.5Z"/><path d="m4 12 8 4.5 8-4.5"/><path d="m4 16.5 8 4.5 8-4.5"/>'),
@@ -93,16 +94,18 @@
   else if (inArchives || /\/(hebdo|themes|suivi)\//.test(path)) active = "archives";
   else if (file === "recherche.html") active = "archives";  // la recherche se lance depuis « Éditions »
   else if (file === "a-venir.html" && LANG === "fr") active = "upcoming";
+  else if (file === "actualite.html" && LANG === "fr") active = "news";
   else if (LANG === "fr" && (file === "le-projet.html" || file === "glossaire.html")) active = "more";
   else if (file === "le-projet.html") active = "project";
   else if (file === "glossaire.html") active = "glossary";
   else if (file === "newsletter.html" || file === "contact.html" || file === "sources.html") active = "more";
 
-  // Français : 4 éléments (Accueil, Éditions, À venir, Plus) ; Glossaire et Le projet passent dans « Plus ».
+  // Français : 5 éléments (Accueil, Actualité, Éditions, À venir, Plus) ; Glossaire et Le projet passent dans « Plus ».
   // Anglais : pas de page « À venir », on garde les 4 onglets d'origine.
   var tabs = LANG === "fr"
     ? [
         { id: "home", href: root + "index.html", label: T.home },
+        { id: "news", href: root + "actualite.html", label: T.news },
         { id: "archives", href: root + "archives.html", label: T.archives },
         { id: "upcoming", href: root + "a-venir.html", label: T.upcoming }
       ]
