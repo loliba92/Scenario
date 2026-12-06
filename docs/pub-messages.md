@@ -1640,6 +1640,16 @@ préférée pour son registre déjà simplifié.*
 
 *Phrase à retenir de l'édition du 2026-12-05 (archives/2026-12-05.html), reprise mot pour mot — voir docs/ARCHITECTURE.md, script scripts/pub/generate_daily_pub.py.*
 
+### chiffre-2026-12-06
+- eyebrow: LE SAVIEZ-VOUS
+- stat: 87,4 %
+- message: Avec 87,4 % de remplissage moyen dans ses stades, le football français prouve que le spectacle physique en tribune résiste pour l'instant à la concurrence des retransmissions virtuelles.
+- attribution: — lesscenarios.fr, 6 décembre 2026
+- cta: 👉 Abonne-toi, un chiffre qui marque chaque jour
+- source: https://lesscenarios.fr/archives/2026-12-06.html
+
+*Phrase à retenir de l'édition du 2026-12-06 (archives/2026-12-06.html), reprise mot pour mot — voir docs/ARCHITECTURE.md, script scripts/pub/generate_daily_pub.py.*
+
 ## 6. Soutenez Scénario — Buy Me a Coffee `[repliée dans manifeste le 18 août]`
 
 *Créée le 18 août comme catégorie séparée (samedi), puis repliée le même
