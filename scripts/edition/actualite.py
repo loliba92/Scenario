@@ -1,24 +1,23 @@
 #!/usr/bin/env python3
-"""Page publique « L'actualité » (actualite.html), nourrie par les sujets détectés par la veille.
+"""Page publique « L'actualité » (actualite.html) : tout ce que la veille a détecté, ce que ça veut dire,
+et si Scénario en fait une édition (et quand).
 
-Même logique que la page privée « Sujets détectés » : aucune recherche web, aucun appel à un modèle,
-aucun texte réécrit. On reprend ce que la veille a déjà trié (data/veille-candidats.json) :
-le titre de presse, les médias, les liens vers les articles, la note. Quand la veille retient un
-sujet pour Scénario, la page ajoute notre question et le jour prévu de l'édition.
+Pour chaque sujet détecté (data/veille-candidats.json, réécrit à chaque passage de la veille) :
+- le titre, expliqué en français en deux phrases (« En clair ») ;
+- les médias et les liens vers les articles ;
+- un drapeau : « Scénario prévu le … », « Scénario publié le … », « Scénario à venir » ou « Pas de scénario prévu ».
 
 Ce que le script fait, dans l'ordre :
-1. lit data/veille-candidats.json (réécrit à chaque passage de la veille) ;
-2. garde les sujets repris par au moins deux médias (porte 1 de la veille), avec un titre en français ;
-3. les range par jour dans data/actualite.json, qui conserve les 7 derniers jours
-   (le fichier de la veille, lui, ne garde que le dernier passage) ;
-4. met à jour la date de la page dans sitemap.xml ;
-5. écrit actualite.html à partir de scripts/edition/actualite_gabarit.html (même cadre que le reste du site),
-   avec le bandeau « Prochainement dans Scénario » (les 7 prochains jours, repris de la file).
+1. lit la veille : tous les sujets examinés, plus ceux déjà traités par une édition ;
+2. demande à DeepSeek (modèle par défaut du dépôt) un titre français et deux phrases d'explication, à partir des seuls
+   titres de presse, pour les sujets qui n'en ont pas encore (le résultat est gardé : jamais redemandé) ; sans clé
+   ou en cas d'échec, la page reste publiée avec les titres de presse ;
+3. range le tout par jour dans data/actualite.json (7 derniers jours) ;
+4. met à jour la date de la page dans sitemap.xml, puis écrit actualite.html (cadre : actualite_gabarit.html).
 
-Les sujets de la file ne sont jamais annoncés autrement que par leur question et leur jour.
-
-Usage : python3 scripts/edition/actualite.py            # met à jour les données et la page
-        python3 scripts/edition/actualite.py --dry-run  # affiche le bilan sans écrire
+Usage : OPENROUTER_API_KEY=… python3 scripts/edition/actualite.py
+        python3 scripts/edition/actualite.py --sans-modele   # pas d'appel au modèle
+        python3 scripts/edition/actualite.py --dry-run       # bilan seulement
 """
 from __future__ import annotations
 
@@ -26,8 +25,10 @@ import argparse
 import datetime as dt
 import html
 import json
+import os
 import re
 import sys
+import unicodedata
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -39,10 +40,11 @@ SORTIE = ROOT / "actualite.html"
 SITEMAP = ROOT / "sitemap.xml"
 URL = "https://lesscenarios.fr/actualite.html"
 
-JOURS_CONSERVES = 7          # historique visible sur la page
-MAX_PAR_JOUR = {0: 16}       # aujourd'hui : 16 sujets ; les jours précédents : MAX_JOUR_ANCIEN
-MAX_JOUR_ANCIEN = 8
-MAX_LIENS = 3                # liens vers les articles par sujet
+MODELE = "deepseek/deepseek-v4-flash"   # rédaction : modèle par défaut du dépôt (CLAUDE.md) ; jamais Claude par défaut
+MODELE_VERIF = "google/gemini-3.7-flash"  # relecture indépendante (même paire que docs/a-venir.md)
+LOT = 12                                # sujets expliqués par appel
+JOURS_CONSERVES = 7
+MAX_LIENS = 3
 
 JOURS = ["lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche"]
 MOIS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août",
@@ -60,17 +62,18 @@ DOMAINES = {
 }
 ORDRE_DOMAINES = list(DOMAINES)
 
-MOTS_FR = {"le", "la", "les", "des", "du", "un", "une", "et", "en", "est", "pour", "sur", "dans", "que", "qui",
-           "au", "aux", "ce", "ses", "son", "sa", "par", "pas", "plus", "avec", "contre", "après", "entre", "il"}
-MOTS_EN = {"the", "of", "to", "in", "and", "is", "for", "on", "with", "that", "at", "by", "as", "from", "are",
-           "has", "was", "after", "over", "its", "his", "her", "new", "how", "why"}
+RAISONS_NON = {
+    "theme": "thème déjà très présent",
+    "stock": "programme complet",
+    "fait": "fait ponctuel",
+    "media": "un seul média",
+}
 
 
 # ---------------------------------------------------------------- données
 
 def norm(texte: str) -> str:
     """Texte sans accent, en minuscules, mots séparés par une espace : pour comparer deux titres."""
-    import unicodedata
     t = unicodedata.normalize("NFD", texte or "").lower()
     t = "".join(c for c in t if not unicodedata.combining(c))
     return " ".join(re.findall(r"[a-z0-9]+", t))
@@ -84,12 +87,40 @@ def meme_titre(a: str, b: str) -> bool:
     return na == nb or na.startswith(nb) or nb.startswith(na)
 
 
+def lien_sur(url: str) -> bool:
+    return bool(re.match(r"https?://[^\s\"'<>]+$", url or ""))
+
+
 def charger_archives() -> list[dict]:
     try:
         import connexes
         return connexes.charger_archives()
     except Exception:        # sans archives, on ne sait pas dire « déjà traité » : on reste prudent
         return []
+
+
+def charger_json(chemin: Path, defaut):
+    try:
+        return json.loads(chemin.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return defaut
+
+
+def domaine_du(cand: dict) -> str:
+    d = cand.get("domaine")
+    return d if d in DOMAINES and d != "autre" else "autre"
+
+
+DOMAINE_ARCHIVES = (("geopolit", "geopolitique"), ("econom", "economie"), ("politi", "france"), ("scien", "sciences"),
+                    ("cultur", "culture"), ("sport", "sport"))
+
+
+def domaine_archive(libelle: str) -> str:
+    n = norm(libelle)
+    for debut, cle in DOMAINE_ARCHIVES:
+        if debut in n:
+            return cle
+    return "autre"
 
 
 def couverture(cand: dict, prochains: list[dict], archives: list[dict]) -> dict:
@@ -105,7 +136,8 @@ def couverture(cand: dict, prochains: list[dict], archives: list[dict]) -> dict:
 
     if cand.get("decision") == "ajouté":
         accroche = (dossier.get("accroche") or dossier.get("question") or "").strip()
-        return {"etat": "prevu" if prevu_pour(accroche) else "file", "date": prevu_pour(accroche), "titre": accroche}
+        date = prevu_pour(accroche)
+        return {"etat": "prevu" if date else "file", "date": date, "titre": accroche}
     m = re.match(r"porte 4\s*:\s*doublon de\s*[«\"]\s*(.*?)\s*[»\"]?\s*$", motif)
     if m:
         ref = m.group(1)
@@ -116,6 +148,8 @@ def couverture(cand: dict, prochains: list[dict], archives: list[dict]) -> dict:
         if date:
             return {"etat": "prevu", "date": date, "titre": ref}
         return {"etat": "file", "date": None, "titre": ref}
+    if motif.startswith("porte 1"):
+        return {"etat": "non", "raison": "media"}
     if motif.startswith("porte 5"):
         return {"etat": "non", "raison": "theme"}
     if motif.startswith(("porte 6", "limite")):
@@ -123,85 +157,43 @@ def couverture(cand: dict, prochains: list[dict], archives: list[dict]) -> dict:
     return {"etat": "non", "raison": "fait"}
 
 
-def mots(texte: str) -> list[str]:
-    return re.findall(r"[a-zàâäçéèêëîïôöùûüÿœ']+", (texte or "").lower())
-
-
-def score_francais(texte: str) -> int:
-    m = mots(texte)
-    return sum(w in MOTS_FR for w in m) - sum(w in MOTS_EN for w in m)
-
-
-def est_francais(texte: str) -> bool:
-    return score_francais(texte) > 0
-
-
-def lien_sur(url: str) -> bool:
-    return bool(re.match(r"https?://[^\s\"'<>]+$", url or ""))
-
-
-def choisir_titre(cand: dict) -> tuple[str, bool]:
-    """(titre, en_francais). Le titre du regroupement s'il est en français, sinon le titre français le mieux formé des articles."""
-    brut = (cand.get("titre_brut") or "").strip()
-    if brut and est_francais(brut):      # le titre du regroupement de la veille : celui du sujet lui-même
-        return brut, True
-    titres = [brut] + [a.get("titre") or "" for a in cand.get("articles", [])]
-    titres = [t.strip() for t in titres if t and t.strip()]
-    francais = [t for t in titres if est_francais(t)]
-    if francais:
-        # le plus lisible : ni trop court, ni démesuré
-        francais.sort(key=lambda t: (abs(len(t) - 85), -score_francais(t)))
-        return francais[0], True
-    return (titres[0] if titres else ""), False
-
-
-def domaine_du(cand: dict) -> str:
-    d = cand.get("domaine")
-    return d if d in DOMAINES and d != "autre" else "autre"
-
-
-def eligible(cand: dict) -> bool:
-    """Un sujet est publié s'il est repris par au moins deux médias (porte 1 de la veille) et a des articles à lire."""
-    if (cand.get("motif") or "").startswith("porte 1"):
-        return False
-    if len(cand.get("medias") or []) < 2:
-        return False
-    return any(lien_sur(a.get("lien")) for a in cand.get("articles", []))
-
-
 def construire_item(cand: dict, prochains: list[dict], archives: list[dict] | None = None) -> dict:
     archives = archives or []
-    titre, fr = choisir_titre(cand)
     liens, vus = [], set()
     for a in cand.get("articles", []):
         u = a.get("lien")
         if lien_sur(u) and u not in vus:
             vus.add(u)
-            liens.append({"source": (a.get("source") or "").split(" — ")[0].strip() or "Article", "url": u})
-    item = {
+            liens.append({"source": (a.get("source") or "").split(" — ")[0].strip() or "Article", "url": u,
+                          "titre": (a.get("titre") or "").strip()})
+    return {
         "id": cand.get("id") or "",
-        "titre": titre,
-        "francais": fr,
+        "titre": (cand.get("titre_brut") or "").strip(),
         "domaine": domaine_du(cand),
         "score": round(float((cand.get("score") or {}).get("total") or 0), 1),
         "medias": list(cand.get("medias") or []),
         "liens": liens[:MAX_LIENS],
         "recent": cand.get("date_la_plus_recente") or "",
+        "couverture": couverture(cand, prochains, archives),
     }
-    item["couverture"] = couverture(cand, prochains, archives)
-    return item
 
 
-def charger_json(chemin: Path, defaut):
-    try:
-        return json.loads(chemin.read_text(encoding="utf-8"))
-    except (OSError, ValueError):
-        return defaut
+def item_deja_traite(entree: dict, archives: list[dict]) -> dict | None:
+    """Sujet de la presse déjà couvert par une édition (la veille ne le classe plus : il n'a ni médias ni liens)."""
+    titre, ref = (entree.get("titre_brut") or "").strip(), (entree.get("edition_existante") or "").strip()
+    if not titre or not ref:
+        return None
+    for e in archives:
+        if meme_titre(e.get("titre", ""), ref) or meme_titre(e.get("question", ""), ref):
+            return {"id": norm(titre)[:80].replace(" ", "-"), "titre": titre, "domaine": domaine_archive(e.get("domaine", "")),
+                    "score": 0.0, "medias": [], "liens": [], "recent": "",
+                    "couverture": {"etat": "traite", "date": e["date"], "titre": e.get("titre") or ref}}
+    return None
 
 
 def fusionner(histo: dict, veille: dict, archives: list[dict] | None = None) -> dict:
-    """Ajoute le passage du jour à l'historique (idempotent), garde les JOURS_CONSERVES derniers jours,
-    sans jamais montrer deux fois le même sujet : un sujet déjà vu un jour précédent est ignoré."""
+    """Ajoute le passage du jour à l'historique (idempotent) et garde les JOURS_CONSERVES derniers jours.
+    Un sujet déjà montré un jour précédent n'est pas répété. Les explications déjà obtenues sont conservées."""
     jour = veille.get("genere_le") or ""
     if not re.match(r"^\d{4}-\d{2}-\d{2}$", jour):
         raise ValueError("data/veille-candidats.json : champ « genere_le » absent ou invalide")
@@ -209,22 +201,158 @@ def fusionner(histo: dict, veille: dict, archives: list[dict] | None = None) -> 
     prochains = veille.get("prochains_sujets") or []
     archives = archives if archives is not None else charger_archives()
     deja = {it["id"] for j, items in jours.items() if j != jour for it in items}
+    anciens = {it["id"]: it for it in jours.get(jour, [])}
     items = []
     for c in sorted(veille.get("candidats") or [], key=lambda x: x.get("rang") or 0):
-        if not eligible(c) or (c.get("id") or "") in deja:
+        if not c.get("id") or c["id"] in deja or not (c.get("titre_brut") or "").strip():
             continue
-        item = construire_item(c, prochains, archives)
-        if item["francais"] and item["titre"]:   # page en français : pas de titre anglais seul
-            items.append(item)
+        items.append(construire_item(c, prochains, archives))
+    for entree in veille.get("deja_traites") or []:
+        it = item_deja_traite(entree, archives)
+        if it and it["id"] not in deja and all(x["id"] != it["id"] for x in items):
+            items.append(it)
+    for it in items:      # garde ce qui a déjà été expliqué lors d'un passage précédent du même jour
+        ancien = anciens.get(it["id"])
+        if ancien:
+            for cle in ("titre_fr", "en_clair"):
+                if ancien.get(cle):
+                    it[cle] = ancien[cle]
     jours[jour] = items
     gardes = sorted(jours, reverse=True)[:JOURS_CONSERVES]
     return {
-        "version": 1,
+        "version": 2,
         "genere_le": jour,
         "sources": veille.get("sources") or {},
         "prochains_sujets": prochains,
         "jours": {j: jours[j] for j in gardes},
     }
+
+
+# ---------------------------------------------------------------- explications (modèle)
+
+def prompt_explications(lot: list[dict], retours: dict | None = None) -> str:
+    retours = retours or {}
+    blocs = []
+    for it in lot:
+        titres = [it["titre"]] + [l["titre"] for l in it["liens"] if l.get("titre") and l["titre"] != it["titre"]]
+        lignes = "\n".join(f"  - {t}" for t in titres[:4])
+        medias = ", ".join(it["medias"][:4]) or "médias non précisés"
+        bloc = f"[{it['id']}] Médias : {medias}\n{lignes}"
+        if it["id"] in retours:
+            bloc += f"\n  ATTENTION, ta version précédente a été refusée : {retours[it['id']]} Réécris sans cet élément."
+        blocs.append(bloc)
+    return (
+        "Tu rédiges les fiches d'une page d'actualité française, lue par un public non spécialiste.\n"
+        "Pour chaque sujet ci-dessous, tu reçois des titres de presse (parfois en anglais). Tu renvoies :\n"
+        "- \"titre\" : un titre français clair et factuel, 110 caractères au plus ;\n"
+        "- \"en_clair\" : EXACTEMENT deux phrases courtes. La première dit ce qui s'est passé. "
+        "La seconde dit ce que cela change ou pourquoi cela compte.\n\n"
+        "Règles strictes :\n"
+        "- Appuie-toi UNIQUEMENT sur les titres fournis pour CE sujet. N'ajoute aucun chiffre, nom, lieu, date, cause, "
+        "auteur ni fait qui n'y figure pas. Traduis fidèlement les titres anglais.\n"
+        "- Aucun superlatif ni comparaison (« le plus », « depuis des années », « historique ») sauf s'ils sont dans les titres.\n"
+        "- La seconde phrase explique l'enjeu en termes généraux (ce qui est en jeu, ce qu'il faut suivre), "
+        "sans introduire aucun fait nouveau.\n"
+        "- Phrases simples, une idée par phrase, pas de jargon, pas de sigle épelé, pas de formule creuse.\n"
+        "- Ne parle jamais de toi, d'intelligence artificielle ni de la source de ces consignes.\n\n"
+        "Réponds par un JSON : {\"items\": [{\"id\": \"...\", \"titre\": \"...\", \"en_clair\": \"...\"}]} "
+        "avec un élément par sujet, l'id recopié à l'identique.\n\n"
+        "SUJETS :\n" + "\n\n".join(blocs)
+    )
+
+
+def prompt_verification(lot: list[dict]) -> str:
+    blocs = []
+    for it in lot:
+        titres = [it["titre"]] + [l["titre"] for l in it["liens"] if l.get("titre") and l["titre"] != it["titre"]]
+        lignes = "\n".join(f"  - {t}" for t in titres[:4])
+        blocs.append(f"[{it['id']}]\nTitres de presse :\n{lignes}\nTitre proposé : {it['titre_fr']}\nExplication proposée : {it['en_clair']}")
+    return (
+        "Tu es relecteur factuel. Pour chaque sujet, compare le titre proposé et l'explication proposée aux titres de presse.\n"
+        "Réponds ok=true UNIQUEMENT si chaque fait (chiffre, nom, lieu, cause, auteur, comparaison) du titre et de l'explication "
+        "figure dans les titres de presse, ou en est une traduction fidèle. Réponds ok=false dès qu'un fait, un adjectif de "
+        "jugement ou une comparaison n'y figure pas, ou si le sens est déformé. Au moindre doute : ok=false.\n\n"
+        "Réponds par un JSON : {\"items\": [{\"id\": \"...\", \"ok\": true, \"probleme\": \"\"}]} "
+        "avec un élément par sujet, l'id recopié à l'identique.\n\nSUJETS :\n" + "\n\n".join(blocs)
+    )
+
+
+def explication_valide(e: dict) -> bool:
+    titre, clair = e.get("titre"), e.get("en_clair")
+    return (isinstance(titre, str) and 15 <= len(titre.strip()) <= 160
+            and isinstance(clair, str) and 40 <= len(clair.strip()) <= 480)
+
+
+def _appel_modele(modele: str, cle: str):
+    from generate_daily_edition import call_openrouter
+
+    def appel(prompt):
+        res, _usage = call_openrouter(prompt, modele, cle, temperature=0.2, max_tokens=6000, timeout=180)
+        return res
+    return appel
+
+
+def expliquer(donnees: dict, appel=None, appel_verif=None, journal=print) -> int:
+    """Remplit titre_fr / en_clair des sujets qui n'en ont pas, après relecture par un second modèle.
+    Renvoie le nombre de sujets expliqués. Ne lève jamais : un échec, ou une explication non confirmée,
+    laisse simplement le titre de presse. Rien n'est publié sans la confirmation du second modèle."""
+    a_faire = [it for j in donnees["jours"] for it in donnees["jours"][j]
+               if not it.get("en_clair") and it.get("liens")]
+    if not a_faire:
+        return 0
+    if appel is None or appel_verif is None:
+        cle = os.environ.get("OPENROUTER_API_KEY")
+        if not cle:
+            journal("Pas de clé OPENROUTER_API_KEY : pas d'explication pour les nouveaux sujets.")
+            return 0
+        try:
+            appel = appel or _appel_modele(MODELE, cle)
+            appel_verif = appel_verif or _appel_modele(MODELE_VERIF, cle)
+        except Exception as err:        # noqa: BLE001
+            journal(f"Modèle indisponible ({type(err).__name__}) : pas d'explication.")
+            return 0
+    faits = 0
+    retours: dict[str, str] = {}
+    restants = a_faire
+    for tour in (1, 2):                   # un seul nouvel essai, avec le motif du refus
+        if not restants:
+            break
+        suivants = []
+        for debut in range(0, len(restants), LOT):
+            lot = restants[debut:debut + LOT]
+            try:
+                res = appel(prompt_explications(lot, retours))
+            except Exception as err:        # noqa: BLE001 — jamais bloquant pour la veille
+                journal(f"Explications : lot ignoré ({type(err).__name__}: {str(err)[:120]})")
+                continue
+            par_id = {str(e.get("id")): e for e in (res or {}).get("items", []) if isinstance(e, dict)}
+            propositions = []
+            for it in lot:
+                e = par_id.get(it["id"])
+                if e and explication_valide(e):
+                    propositions.append((it, re.sub(r"\s+", " ", e["titre"]).strip(), re.sub(r"\s+", " ", e["en_clair"]).strip()))
+            if not propositions:
+                continue
+            essai = [{**it, "titre_fr": t, "en_clair": c} for it, t, c in propositions]   # relue avant d'être écrite
+            try:
+                ver = appel_verif(prompt_verification(essai))
+            except Exception as err:        # noqa: BLE001
+                journal(f"Relecture : lot non publié ({type(err).__name__}: {str(err)[:120]})")
+                continue
+            ok = {str(v.get("id")): v for v in (ver or {}).get("items", []) if isinstance(v, dict)}
+            for it, t, c in propositions:
+                v = ok.get(it["id"])
+                if v and v.get("ok") is True:
+                    it["titre_fr"], it["en_clair"] = t, c
+                    faits += 1
+                else:
+                    probleme = str((v or {}).get("probleme") or "fait non présent dans les titres.").strip()[:240]
+                    retours[it["id"]] = probleme
+                    suivants.append(it)
+        restants = suivants
+    refuses = len(restants)
+    journal(f"Explications confirmées : {faits} · refusées à la relecture : {refuses}")
+    return faits
 
 
 # ---------------------------------------------------------------- rendu
@@ -243,10 +371,14 @@ def date_iso(s: str) -> dt.date:
 
 
 def jour_long(d: dt.date) -> str:
-    return f"{JOURS[d.weekday()]} {'1er' if d.day == 1 else d.day} {MOIS[d.month - 1]} {d.year}"
+    return f"{JOURS[d.weekday()]} {'1er' if d.day == 1 else d.day} {MOIS[d.month - 1]}"
 
 
-def jour_court(d: dt.date) -> str:
+def jour_complet(d: dt.date) -> str:
+    return f"{jour_long(d)} {d.year}"
+
+
+def jour_court(d: dt.date) -> tuple[str, str]:
     return f"{JOURS[d.weekday()][:3]}.", str(d.day)
 
 
@@ -256,7 +388,7 @@ def etiquette_jour(d: dt.date, aujourdhui: dt.date) -> str:
         return "Aujourd'hui"
     if ecart == 1:
         return "Hier"
-    return jour_long(d)
+    return jour_complet(d)
 
 
 def heure_paris(iso: str) -> str:
@@ -264,7 +396,7 @@ def heure_paris(iso: str) -> str:
         d = dt.datetime.fromisoformat(iso.replace("Z", "+00:00"))
     except ValueError:
         return ""
-    # Heure de Paris sans dépendre de tzdata : été UTC+2, hiver UTC+1 (dernier dimanche de mars à octobre).
+
     def dernier_dimanche(annee, mois):
         x = dt.date(annee, mois, 31)
         return x - dt.timedelta(days=(x.weekday() + 1) % 7)
@@ -275,60 +407,52 @@ def heure_paris(iso: str) -> str:
     return f"{local.hour} h {local.minute:02d}"
 
 
-RAISONS_NON = {
-    "theme": "Le thème est déjà très présent dans nos éditions récentes : nous n'ajoutons pas de nouvelle édition pour l'instant.",
-    "stock": "Notre programme de la semaine est déjà complet dans ce domaine.",
-    "fait": "Un fait d'actualité sans question ouverte à trancher en trois scénarios, pour l'instant.",
-}
-
-
 def verdict(item: dict, aujourdhui: dt.date) -> dict:
-    """Le verdict affiché, résolu à la date du jour : un sujet « prévu » dont le jour est passé devient « traité »."""
+    """Le drapeau, résolu à la date du jour : un scénario « prévu » dont le jour est passé devient « publié »."""
     c = dict(item.get("couverture") or {"etat": "non", "raison": "fait"})
     if c.get("etat") == "prevu" and c.get("date") and date_iso(c["date"]) <= aujourdhui:
         c["etat"] = "traite"
     return c
 
 
-def bloc_verdict(c: dict) -> str:
+def drapeau(c: dict) -> str:
     etat, titre = c.get("etat"), c.get("titre") or ""
+    sous = f'<span class="fl-t">{typo(titre)}</span>' if titre else ""
     if etat == "prevu":
-        quand = jour_long(date_iso(c["date"]))
-        t = f' <span class="nw-v-t">{typo(titre)}</span>' if titre else ""
-        return f'<p class="nw-v v-prevu"><strong>Prévu dans Scénario</strong><span class="nw-v-q">{e(quand[0].upper() + quand[1:])}</span>{t}</p>'
+        return f'<p class="fl fl-prevu"><b>Scénario prévu le {e(jour_long(date_iso(c["date"])))}</b>{sous}</p>'
     if etat == "traite":
-        quand = jour_long(date_iso(c["date"]))
-        lien = f'<a href="archives/{e(c["date"])}.html">Lire l\'édition</a>'
-        t = f' <span class="nw-v-t">{typo(titre)}</span>' if titre else ""
-        return f'<p class="nw-v v-traite"><strong>Déjà traité par Scénario</strong><span class="nw-v-q">Édition du {e(quand)} · {lien}</span>{t}</p>'
+        lien = f'<a href="archives/{e(c["date"])}.html">Lire</a>'
+        return f'<p class="fl fl-traite"><b>Scénario publié le {e(jour_long(date_iso(c["date"])))} · {lien}</b>{sous}</p>'
     if etat == "file":
-        t = f' <span class="nw-v-t">{typo(titre)}</span>' if titre else ""
-        return f'<p class="nw-v v-file"><strong>Dans la file de Scénario</strong><span class="nw-v-q">Jour pas encore fixé</span>{t}</p>'
+        return f'<p class="fl fl-file"><b>Scénario à venir · jour à fixer</b>{sous}</p>'
     raison = RAISONS_NON.get(c.get("raison"), RAISONS_NON["fait"])
-    return f'<p class="nw-v v-non"><strong>Pas d\'édition prévue</strong><span class="nw-v-q">{e(raison)}</span></p>'
+    return f'<p class="fl fl-non"><b>Pas de scénario prévu</b><span class="fl-t">{e(raison)}</span></p>'
 
 
 def carte(item: dict, aujourdhui: dt.date, une: bool = False) -> str:
     dom = item["domaine"]
     c = verdict(item, aujourdhui)
+    titre = item.get("titre_fr") or item["titre"]
     medias = item["medias"]
-    liste_medias = ", ".join(medias[:3]) + (f" et {len(medias) - 3} autres" if len(medias) > 3 else "")
-    couvert = c["etat"] != "non"
-    h = [f'<article class="nw{" nw-une" if une else ""}{" nw-sc" if couvert else ""}" '
-         f'data-domaine="{e(dom)}" data-etat="{e(c["etat"])}">']
-    h.append('<div class="nw-top">')
-    h.append(f'<span class="nw-tag">{e(DOMAINES[dom])}</span>')
+    h = [f'<article class="nw{" nw-une" if une else ""}" data-domaine="{e(dom)}" data-etat="{e(c["etat"])}">',
+         drapeau(c), '<div class="nw-top">', f'<span class="nw-tag">{e(DOMAINES[dom])}</span>']
     heure = heure_paris(item.get("recent", ""))
     if heure:
         h.append(f'<span class="nw-heure">{e(heure)}</span>')
     h.append("</div>")
-    h.append(f'<h3 class="nw-titre">{typo(item["titre"])}</h3>')
-    h.append(f'<p class="nw-medias">Repris par {e(len(medias))} médias : {e(liste_medias)}</p>')
-    if item["liens"]:
-        h.append('<p class="nw-liens">' + "".join(
-            f'<a href="{e(l["url"])}" target="_blank" rel="noopener noreferrer">{e(l["source"])}<span aria-hidden="true"> ↗</span></a>'
-            for l in item["liens"]) + "</p>")
-    h.append(bloc_verdict(c))
+    h.append(f'<h3 class="nw-titre">{typo(titre)}</h3>')
+    if item.get("en_clair"):
+        h.append(f'<p class="nw-clair">{typo(item["en_clair"])}</p>')
+    pied = []
+    if medias:
+        pied.append(f'<span class="nw-medias">{e(len(medias))} média{"s" if len(medias) > 1 else ""} : '
+                    f'{e(", ".join(medias[:3]) + (" …" if len(medias) > 3 else ""))}</span>')
+    liens = "".join(f'<a href="{e(l["url"])}" target="_blank" rel="noopener noreferrer">{e(l["source"])} ↗</a>'
+                    for l in item["liens"])
+    if liens:
+        pied.append(f'<span class="nw-liens">{liens}</span>')
+    if pied:
+        h.append(f'<div class="nw-pied">{"".join(pied)}</div>')
     h.append("</article>")
     return "".join(h)
 
@@ -343,9 +467,8 @@ def bandeau_prochains(prochains: list[dict], aujourdhui: dt.date) -> str:
         if d <= aujourdhui:      # l'édition du jour est déjà publiée : on annonce seulement la suite
             continue
         jc, num = jour_court(d)
-        dom = DOMAINES.get(p.get("section") or "", None)
         dom = {"actualite_francaise": "Actu. française", "geopolitique": "Géopolitique", "economie": "Économie & finance",
-               "sciences": "Sciences", "culture": "Culture", "sport": "Sport"}.get(p.get("section"), dom or "Carte blanche")
+               "sciences": "Sciences", "culture": "Culture", "sport": "Sport"}.get(p.get("section"), "Carte blanche")
         lignes.append(
             f'<li><span class="pr-date"><b>{e(num)}</b>{e(jc)}</span>'
             f'<span class="pr-txt"><span class="nw-tag">{e(dom)}</span>{typo(p.get("titre", ""))}</span></li>')
@@ -353,7 +476,6 @@ def bandeau_prochains(prochains: list[dict], aujourdhui: dt.date) -> str:
         return ""
     return ('<section class="actu-bloc" id="prochainement" aria-labelledby="t-pr"><div class="wrap">'
             '<p class="actu-label" id="t-pr">Prochainement dans Scénario</p>'
-            '<p class="actu-note">Les prochaines éditions de la semaine. Chacune pose une question et y répond par trois scénarios chiffrés : favorable, stable, dégradé.</p>'
             f'<ol class="prochains">{"".join(lignes[:7])}</ol></div></section>')
 
 
@@ -361,14 +483,13 @@ def rendre_contenu(donnees: dict) -> str:
     aujourdhui = date_iso(donnees["genere_le"])
     jours = sorted(donnees["jours"], reverse=True)
     sources = donnees.get("sources") or {}
-    nb_total = sum(len(donnees["jours"][j]) for j in jours)
-
     compte = {"prevu": 0, "traite": 0, "file": 0, "non": 0}
+    presents = set()
     for j in jours:
         for it in donnees["jours"][j]:
             compte[verdict(it, aujourdhui)["etat"]] += 1
-    # filtres : seulement les domaines présents
-    presents = {it["domaine"] for j in jours for it in donnees["jours"][j]}
+            presents.add(it["domaine"])
+    total = sum(compte.values())
     puces = ['<button type="button" class="puce" data-v="tous" aria-pressed="true">Tout</button>']
     for k in ORDRE_DOMAINES:
         if k in presents:
@@ -376,63 +497,55 @@ def rendre_contenu(donnees: dict) -> str:
 
     h = ['<section class="hero actu-hero"><div class="wrap">',
          '<p class="actu-label">L\'actualité</p>',
-         "<h1>L'actualité du jour, avant nos scénarios</h1>",
-         '<p class="actu-lead">Chaque matin, Scénario parcourt la presse et repère les sujets du moment. '
-         "Pour chacun, la page répond à une question : Scénario va-t-il en faire une édition, et quand ? "
-         "Prévu, déjà traité, ou pas d'édition : le verdict est sur chaque carte.</p>",
-         f'<p class="actu-maj">Mis à jour le {e(jour_long(aujourdhui))} · '
-         f'{e(f"{int(sources.get("articles_lus") or 0):,}".replace(",", " "))} articles lus</p>',
-         "</div></section>"]
-    h.append(bandeau_prochains(donnees.get("prochains_sujets") or [], aujourdhui))
+         "<h1>Tout ce qui a été détecté</h1>",
+         f'<p class="actu-maj">{e(jour_complet(aujourdhui))} · '
+         f'{e(f"{int(sources.get("articles_lus") or 0):,}".replace(",", " "))} articles lus · {total} sujets</p>',
+         "</div></section>",
+         bandeau_prochains(donnees.get("prochains_sujets") or [], aujourdhui)]
 
     h.append('<section class="actu-bloc" id="a-la-une" aria-labelledby="t-un"><div class="wrap">')
-    h.append('<div class="actu-entete"><p class="actu-label" id="t-un">À la une</p>'
-             f'<div class="puces" role="group" aria-label="Filtrer par domaine">{"".join(puces)}</div></div>')
-    h.append('<div class="verdicts" role="group" aria-label="Filtrer selon la décision de Scénario">'
-             f'<button type="button" class="vbtn" data-e="tous" aria-pressed="true">Tous <b>{sum(compte.values())}</b></button>'
+    h.append('<p class="actu-label" id="t-un">À la une</p>')
+    h.append('<div class="verdicts" role="group" aria-label="Filtrer selon le drapeau Scénario">'
+             f'<button type="button" class="vbtn" data-e="tous" aria-pressed="true">Tous <b>{total}</b></button>'
              f'<button type="button" class="vbtn v-prevu" data-e="prevu" aria-pressed="false">Prévus <b>{compte["prevu"]}</b></button>'
-             f'<button type="button" class="vbtn v-traite" data-e="traite" aria-pressed="false">Déjà traités <b>{compte["traite"]}</b></button>'
-             f'<button type="button" class="vbtn v-file" data-e="file" aria-pressed="false">Dans la file <b>{compte["file"]}</b></button>'
-             f'<button type="button" class="vbtn v-non" data-e="non" aria-pressed="false">Pas d\'édition <b>{compte["non"]}</b></button>'
+             f'<button type="button" class="vbtn v-traite" data-e="traite" aria-pressed="false">Publiés <b>{compte["traite"]}</b></button>'
+             f'<button type="button" class="vbtn v-file" data-e="file" aria-pressed="false">À venir <b>{compte["file"]}</b></button>'
+             f'<button type="button" class="vbtn v-non" data-e="non" aria-pressed="false">Pas de scénario <b>{compte["non"]}</b></button>'
              '</div>')
-    if not nb_total:
-        h.append('<p class="actu-vide">Aucun sujet pour le moment. La page se remplit à chaque passage de la veille.</p>')
+    h.append(f'<div class="puces" role="group" aria-label="Filtrer par domaine">{"".join(puces)}</div>')
+    if not total:
+        h.append('<p class="actu-vide">Aucun sujet pour le moment.</p>')
+    ordre_etat = {"prevu": 0, "traite": 1, "file": 2, "non": 3}
     for rang, j in enumerate(jours):
         d = date_iso(j)
-        items = sorted(donnees["jours"][j], key=lambda x: -x["score"])
-        cap = MAX_PAR_JOUR.get(rang, MAX_JOUR_ANCIEN)
-        items = items[:cap]
+        items = sorted(donnees["jours"][j], key=lambda x: (ordre_etat[verdict(x, aujourdhui)["etat"]], -x["score"]))
         if not items:
             continue
-        h.append(f'<div class="actu-jour" data-jour="{e(j)}"><h2 class="actu-jour-t">{e(etiquette_jour(d, aujourdhui))}'
-                 f'<span>{e(len(items))} sujet{"s" if len(items) > 1 else ""}</span></h2>')
+        titre_jour = f'{e(etiquette_jour(d, aujourdhui))}<span>{len(items)} sujet{"s" if len(items) > 1 else ""}</span>'
+        corps = []
         if rang == 0:
-            h.append(carte(items[0], aujourdhui, une=True))
+            corps.append(carte(items[0], aujourdhui, une=True))
             items = items[1:]
-        h.append('<div class="nw-grille">' + "".join(carte(it, aujourdhui) for it in items) + "</div></div>")
-    h.append('<p class="actu-vide" id="filtre-vide" hidden>Aucun sujet ne correspond à ces filtres pour le moment.</p>')
+        corps.append('<div class="nw-grille">' + "".join(carte(it, aujourdhui) for it in items) + "</div>")
+        if rang == 0:
+            h.append(f'<div class="actu-jour" data-jour="{e(j)}"><h2 class="actu-jour-t">{titre_jour}</h2>{"".join(corps)}</div>')
+        else:   # les jours précédents restent repliés : la page garde sa longueur
+            h.append(f'<details class="actu-jour actu-ancien" data-jour="{e(j)}"><summary><h2 class="actu-jour-t">{titre_jour}</h2></summary>'
+                     f'{"".join(corps)}</details>')
+    h.append('<p class="actu-vide" id="filtre-vide" hidden>Aucun sujet pour ces filtres.</p>')
     h.append("</div></section>")
-
-    h.append('<section class="actu-bloc actu-pied" aria-label="Comment lire cette page"><div class="wrap">'
-             '<p class="actu-label">Comment lire cette page</p>'
-             "<p>Nous ne republions aucun texte de presse : seulement le titre, le nom des médias et le lien vers l'article. "
-             "Un sujet n'apparaît que s'il est repris par au moins deux médias différents. "
-             'Pour savoir d\'où viennent nos informations, voyez nos <a href="sources.html">sources</a>. '
-             'Pour retrouver nos éditions, rendez-vous dans les <a href="archives.html">archives</a>.</p>'
-             "</div></section>")
-
     h.append(JS_FILTRE)
     return "\n".join(x for x in h if x)
 
 
 def json_ld(donnees: dict) -> str:
     items = []
-    jours = sorted(donnees["jours"], reverse=True)
+    jour = sorted(donnees["jours"], reverse=True)[:1]
     n = 0
-    for j in jours[:1]:
+    for j in jour:
         for it in sorted(donnees["jours"][j], key=lambda x: -x["score"])[:10]:
             n += 1
-            items.append({"@type": "ListItem", "position": n, "name": it["titre"],
+            items.append({"@type": "ListItem", "position": n, "name": it.get("titre_fr") or it["titre"],
                           "url": it["liens"][0]["url"] if it["liens"] else URL})
     data = {"@context": "https://schema.org", "@type": "CollectionPage", "name": "L'actualité — Scénario",
             "url": URL, "inLanguage": "fr", "dateModified": donnees["genere_le"],
@@ -455,6 +568,7 @@ JS_FILTRE = """<script>
     });
     Array.prototype.forEach.call(document.querySelectorAll('.actu-jour'), function (j) {
       j.hidden = !j.querySelector('.nw:not([hidden])');
+      if (j.tagName === 'DETAILS' && (etat.d !== 'tous' || etat.e !== 'tous') && !j.hidden) j.open = true;
     });
     var vide = document.getElementById('filtre-vide'); if (vide) vide.hidden = visibles > 0;
   }
@@ -472,15 +586,11 @@ JS_FILTRE = """<script>
 
 CSS_PAGE = """
   /* ---- Page « L'actualité » ---- */
-  .actu-hero{ padding: 34px 0 14px; }
+  .actu-hero{ padding: 30px 0 6px; }
   .actu-label{ font-family:"JetBrains Mono",monospace; font-size:.76rem; letter-spacing:.1em; text-transform:uppercase; color:var(--gold); font-weight:600; margin:0 0 10px; }
-  .actu-hero h1{ font-family:"Fraunces",Georgia,serif; font-weight:600; font-size:2.3rem; line-height:1.14; margin:0 0 12px; max-width:20ch; text-wrap:balance; }
-  .actu-lead{ color:var(--paper-dim); max-width:62ch; margin:0 0 10px; }
+  .actu-hero h1{ font-family:"Fraunces",Georgia,serif; font-weight:600; font-size:2.3rem; line-height:1.14; margin:0 0 10px; text-wrap:balance; }
   .actu-maj{ font-family:"JetBrains Mono",monospace; font-size:.74rem; color:var(--paper-dim); margin:0; }
-  .actu-bloc{ padding:26px 0 6px; border-top:1px solid var(--hairline); margin-top:24px; }
-  .actu-note{ color:var(--paper-dim); font-size:.9rem; margin:0 0 14px; max-width:64ch; }
-  .actu-entete{ display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap; margin-bottom:6px; }
-  .actu-entete .actu-label{ margin:0; }
+  .actu-bloc{ padding:22px 0 6px; border-top:1px solid var(--hairline); margin-top:22px; }
   .actu-vide{ color:var(--paper-dim); padding:26px 0; text-align:center; }
 
   /* Prochainement */
@@ -492,59 +602,60 @@ CSS_PAGE = """
   .pr-txt .nw-tag{ display:block; width:max-content; margin-bottom:3px; }
 
   /* Filtres */
-  .puces{ display:flex; gap:6px; overflow-x:auto; max-width:100%; scrollbar-width:none; padding:2px 0; }
-  .puces::-webkit-scrollbar{ display:none; }
-  .puce{ flex:none; font:inherit; font-size:.78rem; color:var(--paper-dim); background:transparent; border:1px solid var(--hairline); border-radius:99px; padding:5px 12px; cursor:pointer; white-space:nowrap; }
-  .puce:hover{ border-color:var(--gold); color:var(--paper); }
-  .puce[aria-pressed="true"]{ border-color:var(--gold); color:var(--ink); background:var(--gold); font-weight:600; }
-
-  /* Jours et cartes */
-  .actu-jour{ margin-top:22px; }
-  .actu-jour-t{ font-family:"Fraunces",Georgia,serif; font-size:1.3rem; font-weight:600; margin:0 0 12px; display:flex; align-items:baseline; gap:12px; flex-wrap:wrap; }
-  .actu-jour-t span{ font-family:"JetBrains Mono",monospace; font-size:.7rem; font-weight:500; color:var(--paper-dim); letter-spacing:.06em; text-transform:uppercase; }
-  .nw-grille{ display:grid; grid-template-columns:1fr 1fr; gap:12px; }
-  .nw{ background:var(--surface); border:1px solid var(--hairline); border-radius:12px; padding:14px 16px 15px; display:flex; flex-direction:column; gap:7px; }
-  .nw[hidden], .actu-jour[hidden]{ display:none; }
-  .nw-sc{ border-color:var(--gold); }
-  .nw-une{ margin-bottom:12px; padding:20px 22px 20px; background:var(--surface-2); }
-  .nw-top{ display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
-  .nw-tag{ font-family:"JetBrains Mono",monospace; font-size:.66rem; font-weight:700; letter-spacing:.05em; text-transform:uppercase; color:var(--gold); border:1px solid var(--hairline); border-radius:4px; padding:1px 7px; }
-  .nw-badge{ font-family:"JetBrains Mono",monospace; font-size:.66rem; font-weight:700; letter-spacing:.05em; text-transform:uppercase; color:var(--ink); background:var(--gold); border-radius:4px; padding:1px 7px; }
-  .nw-heure{ margin-left:auto; font-family:"JetBrains Mono",monospace; font-size:.7rem; color:var(--paper-dim); }
-  .nw-titre{ font-family:"Fraunces",Georgia,serif; font-weight:600; font-size:1.1rem; line-height:1.3; margin:0; text-wrap:pretty; }
-  .nw-une .nw-titre{ font-size:1.65rem; line-height:1.22; }
-  .nw-medias{ margin:0; font-size:.82rem; color:var(--paper-dim); }
-  .nw-liens{ margin:2px 0 0; display:flex; flex-wrap:wrap; gap:6px; }
-  .nw-liens a{ font-size:.78rem; text-decoration:none; color:var(--paper); background:var(--ink); border:1px solid var(--hairline); border-radius:99px; padding:3px 11px; }
-  .nw-liens a:hover{ border-color:var(--gold); color:var(--gold); }
-  .nw-sc-q{ margin:6px 0 0; padding:10px 12px; background:var(--ink); border-left:3px solid var(--gold); border-radius:0 8px 8px 0; font-size:.88rem; line-height:1.45; }
-  .nw-sc-q strong{ display:block; font-family:"JetBrains Mono",monospace; font-size:.66rem; letter-spacing:.08em; text-transform:uppercase; color:var(--gold); margin-bottom:2px; }
-  .nw-quand{ display:block; margin-top:3px; color:var(--paper-dim); font-size:.8rem; }
-
-  /* Verdict : Scénario va-t-il couvrir ce sujet, et quand ? */
-  .verdicts{ display:flex; gap:8px; overflow-x:auto; scrollbar-width:none; padding:2px 0 4px; margin-bottom:4px; }
-  .verdicts::-webkit-scrollbar{ display:none; }
+  .verdicts, .puces{ display:flex; gap:8px; overflow-x:auto; scrollbar-width:none; padding:2px 0 4px; }
+  .verdicts::-webkit-scrollbar, .puces::-webkit-scrollbar{ display:none; }
+  .puces{ margin-bottom:6px; }
   .vbtn{ flex:none; font:inherit; font-size:.8rem; color:var(--paper); background:var(--surface); border:1px solid var(--hairline); border-radius:8px; padding:7px 13px; cursor:pointer; white-space:nowrap; }
   .vbtn b{ font-family:"JetBrains Mono",monospace; font-size:.72rem; margin-left:6px; color:var(--paper-dim); }
   .vbtn:hover{ border-color:var(--gold); }
   .vbtn[aria-pressed="true"]{ border-color:var(--gold); background:var(--surface-2); }
   .vbtn.v-prevu b{ color:var(--gold); } .vbtn.v-traite b{ color:var(--favorable); } .vbtn.v-file b{ color:var(--stable); }
-  .nw-v{ margin:6px 0 0; padding:10px 12px; background:var(--ink); border-left:3px solid var(--hairline); border-radius:0 8px 8px 0; font-size:.88rem; line-height:1.45; }
-  .nw-v strong{ display:block; font-family:"JetBrains Mono",monospace; font-size:.68rem; letter-spacing:.08em; text-transform:uppercase; margin-bottom:2px; }
-  .nw-v-q{ display:block; }
-  .nw-v-t{ display:block; margin-top:3px; color:var(--paper-dim); font-size:.82rem; }
-  .nw-v a{ color:var(--gold); }
-  .v-prevu{ border-left-color:var(--gold); } .nw-v.v-prevu strong{ color:var(--gold); }
-  .v-traite{ border-left-color:var(--favorable); } .nw-v.v-traite strong{ color:var(--favorable); }
-  .v-file{ border-left-color:var(--stable); } .nw-v.v-file strong{ color:var(--stable); }
-  .nw-v.v-non{ color:var(--paper-dim); } .nw-v.v-non strong{ color:var(--paper-dim); }
-  .nw-sc{ border-color:var(--hairline); }
-  .actu-pied p{ color:var(--paper-dim); font-size:.9rem; max-width:66ch; margin:0 0 20px; }
-  .actu-pied a{ color:var(--gold); }
+  .puce{ flex:none; font:inherit; font-size:.78rem; color:var(--paper-dim); background:transparent; border:1px solid var(--hairline); border-radius:99px; padding:5px 12px; cursor:pointer; white-space:nowrap; }
+  .puce:hover{ border-color:var(--gold); color:var(--paper); }
+  .puce[aria-pressed="true"]{ border-color:var(--gold); color:var(--ink); background:var(--gold); font-weight:600; }
+
+  /* Jours et cartes */
+  .actu-jour{ margin-top:20px; }
+  .actu-jour[hidden], .nw[hidden]{ display:none; }
+  .actu-jour-t{ font-family:"Fraunces",Georgia,serif; font-size:1.3rem; font-weight:600; margin:0 0 12px; display:flex; align-items:baseline; gap:12px; flex-wrap:wrap; }
+  .actu-jour-t span{ font-family:"JetBrains Mono",monospace; font-size:.7rem; font-weight:500; color:var(--paper-dim); letter-spacing:.06em; text-transform:uppercase; }
+  .actu-ancien > summary{ cursor:pointer; list-style:none; border-top:1px solid var(--hairline); padding-top:14px; }
+  .actu-ancien > summary::-webkit-details-marker{ display:none; }
+  .actu-ancien > summary .actu-jour-t{ margin:0 0 12px; }
+  .actu-ancien > summary .actu-jour-t::after{ content:"+"; margin-left:auto; color:var(--gold); font-family:"JetBrains Mono",monospace; }
+  .actu-ancien[open] > summary .actu-jour-t::after{ content:"–"; }
+  .nw-grille{ display:grid; grid-template-columns:1fr 1fr; gap:12px; align-items:start; }
+  .nw{ background:var(--surface); border:1px solid var(--hairline); border-radius:12px; overflow:hidden; display:flex; flex-direction:column; }
+  .nw > :not(.fl){ margin-left:16px; margin-right:16px; }
+  .nw-une{ margin-bottom:12px; background:var(--surface-2); }
+  .nw-top{ display:flex; align-items:center; gap:8px; margin-top:12px; margin-bottom:6px; }
+  .nw-tag{ font-family:"JetBrains Mono",monospace; font-size:.66rem; font-weight:700; letter-spacing:.05em; text-transform:uppercase; color:var(--gold); border:1px solid var(--hairline); border-radius:4px; padding:1px 7px; }
+  .nw-heure{ margin-left:auto; font-family:"JetBrains Mono",monospace; font-size:.7rem; color:var(--paper-dim); }
+  .nw-titre{ font-family:"Fraunces",Georgia,serif; font-weight:600; font-size:1.1rem; line-height:1.3; margin-top:0; margin-bottom:0; text-wrap:pretty; }
+  .nw-une .nw-titre{ font-size:1.6rem; line-height:1.22; }
+  .nw-clair{ margin-top:8px; margin-bottom:0; font-size:.92rem; line-height:1.5; color:var(--paper); }
+  .nw-pied{ display:flex; flex-wrap:wrap; align-items:center; gap:6px 10px; margin-top:10px; margin-bottom:14px; }
+  .nw-medias{ font-size:.78rem; color:var(--paper-dim); }
+  .nw-liens{ display:flex; flex-wrap:wrap; gap:6px; }
+  .nw-liens a{ font-size:.76rem; text-decoration:none; color:var(--paper); background:var(--ink); border:1px solid var(--hairline); border-radius:99px; padding:2px 10px; white-space:nowrap; }
+  .nw-liens a:hover{ border-color:var(--gold); color:var(--gold); }
+  .nw > .nw-titre:last-child{ margin-bottom:14px; }
+  .nw > .nw-clair:last-child{ margin-bottom:14px; }
+
+  /* Drapeau : Scénario couvre-t-il ce sujet, et quand ? */
+  .fl{ margin:0; padding:8px 16px; display:flex; flex-wrap:wrap; align-items:baseline; gap:2px 12px; font-size:.86rem; line-height:1.35; }
+  .fl b{ font-family:"JetBrains Mono",monospace; font-size:.72rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase; }
+  .fl-t{ font-size:.82rem; }
+  .fl a{ color:inherit; }
+  .fl-prevu{ background:var(--gold); color:var(--ink); }
+  .fl-traite{ background:var(--favorable); color:var(--ink); }
+  .fl-file{ background:var(--stable); color:var(--ink); }
+  .fl-non{ background:var(--ink); color:var(--paper-dim); border-bottom:1px solid var(--hairline); }
+  .fl-non b{ font-weight:600; }
+  .vbtn.v-non b{ color:var(--paper-dim); }
   @media (max-width: 720px){
     .actu-hero h1{ font-size:1.75rem; }
     .prochains, .nw-grille{ grid-template-columns:1fr; }
-    .nw-une{ padding:16px 16px 17px; }
     .nw-une .nw-titre{ font-size:1.35rem; }
   }
 """
@@ -553,9 +664,9 @@ CSS_PAGE = """
 def rendre_page(donnees: dict) -> str:
     gabarit = GABARIT.read_text(encoding="utf-8")
     d = date_iso(donnees["genere_le"])
-    titre = "L'actualité du jour : les sujets du moment — Scénario"
-    description = (f"Les sujets du moment dans la presse, repérés chaque matin par Scénario, "
-                   f"et les prochaines éditions annoncées. Mis à jour le {jour_long(d)}.")
+    titre = "L'actualité du jour : tout ce qui a été détecté — Scénario"
+    description = (f"Les sujets du moment, expliqués en deux phrases, avec la décision de Scénario : "
+                   f"scénario prévu, publié ou non. Mis à jour le {jour_complet(d)}.")
     page = gabarit
     for cle, val in (("{{TITRE}}", titre), ("{{DESCRIPTION}}", description), ("{{URL}}", URL)):
         page = page.replace(cle, e(val))
@@ -574,6 +685,7 @@ def maj_sitemap(texte: str, jour: str) -> str:
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--dry-run", action="store_true", help="affiche le bilan sans rien écrire")
+    ap.add_argument("--sans-modele", action="store_true", help="n'appelle pas le modèle (titres de presse seulement)")
     args = ap.parse_args(argv)
 
     veille = charger_json(VEILLE, None)
@@ -581,15 +693,17 @@ def main(argv=None) -> int:
         print("data/veille-candidats.json introuvable ou illisible : rien à faire.", file=sys.stderr)
         return 1
     donnees = fusionner(charger_json(HISTORIQUE, {}), veille)
+    if not args.sans_modele and not args.dry_run:
+        n = expliquer(donnees)
+        print(f"Explications obtenues : {n}")
     bilan = ", ".join(f"{j} : {len(v)}" for j, v in sorted(donnees["jours"].items(), reverse=True))
-    print(f"Sujets publiés par jour — {bilan}")
+    print(f"Sujets par jour — {bilan}")
     if args.dry_run:
         return 0
     HISTORIQUE.write_text(json.dumps(donnees, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     SORTIE.write_text(rendre_page(donnees), encoding="utf-8")
     if SITEMAP.exists():
-        plan = SITEMAP.read_text(encoding="utf-8")
-        SITEMAP.write_text(maj_sitemap(plan, donnees["genere_le"]), encoding="utf-8")
+        SITEMAP.write_text(maj_sitemap(SITEMAP.read_text(encoding="utf-8"), donnees["genere_le"]), encoding="utf-8")
     print(f"Écrit : {HISTORIQUE.relative_to(ROOT)}, {SORTIE.relative_to(ROOT)}")
     return 0
 

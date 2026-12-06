@@ -1,5 +1,5 @@
 {
- "version": 1,
+ "version": 2,
  "genere_le": "2026-12-06",
  "sources": {
   "configurees": 154,
@@ -67,7 +67,6 @@
    {
     "id": "entre-la-russie-et-l-ukraine-l-escalade-de-frappes-de-drones",
     "titre": "Entre la Russie et l’Ukraine, l’escalade de frappes de drones continue",
-    "francais": true,
     "domaine": "geopolitique",
     "score": 92.5,
     "medias": [
@@ -82,11 +81,13 @@
     "liens": [
      {
       "source": "Le Monde",
-      "url": "https://www.lemonde.fr/international/video/2026/12/05/guerre-en-ukraine-les-images-des-nouvelles-frappes-russes-qui-ont-fait-au-moins-huit-morts-dans-le-pays_6818576_3210.html"
+      "url": "https://www.lemonde.fr/international/video/2026/12/05/guerre-en-ukraine-les-images-des-nouvelles-frappes-russes-qui-ont-fait-au-moins-huit-morts-dans-le-pays_6818576_3210.html",
+      "titre": "Les images des frappes russes qui ont fait au moins huit morts en Ukraine"
      },
      {
       "source": "Libération",
-      "url": "https://www.liberation.fr/international/europe/des-frappes-russes-font-au-moins-douze-morts-en-ukraine-20261205_7QSI4MPXRNHVDL3YDKXQNWTTF4/"
+      "url": "https://www.liberation.fr/international/europe/des-frappes-russes-font-au-moins-douze-morts-en-ukraine-20261205_7QSI4MPXRNHVDL3YDKXQNWTTF4/",
+      "titre": "Des frappes russes font au moins douze morts en Ukraine"
      }
     ],
     "recent": "2026-12-06T03:30:04+00:00",
@@ -96,9 +97,80 @@
     }
    },
    {
+    "id": "kremlin-seizes-on-implausible-transcript-to-block-europe-fro",
+    "titre": "Kremlin Seizes on Implausible ‘Transcript’ to Block Europe From Ukraine Talks",
+    "domaine": "geopolitique",
+    "score": 90.8,
+    "medias": [
+     "Foreign Affairs",
+     "Foreign Policy",
+     "New York Times",
+     "Straits Times",
+     "The Hindu"
+    ],
+    "liens": [
+     {
+      "source": "Foreign Affairs",
+      "url": "https://www.foreignaffairs.com/ukraine/europes-path-peace-russia-shapiro",
+      "titre": "Europe’s Path to Peace With Russia"
+     },
+     {
+      "source": "Foreign Policy",
+      "url": "https://foreignpolicy.com/2026/12/04/burnham-macron-fake-phone-call-ukraine-russia-peace-talks/",
+      "titre": "Russia Cites Fake Phone Call to Nix European Role in Peace Talks"
+     },
+     {
+      "source": "New York Times",
+      "url": "https://www.nytimes.com/2026/12/04/world/europe/russia-macron-burnham-disinformation.html",
+      "titre": "Kremlin Seizes on Implausible ‘Transcript’ to Block Europe From Ukraine Talks"
+     }
+    ],
+    "recent": "2026-12-05T20:04:53+05:30",
+    "couverture": {
+     "etat": "non",
+     "raison": "theme"
+    },
+    "titre_fr": "Le Kremlin utilise un faux procès-verbal pour exclure l'Europe des discussions sur l'Ukraine",
+    "en_clair": "La Russie invoque une conversation téléphonique falsifiée pour refuser à l'Europe un rôle dans les pourparlers de paix. Cela bloque la participation européenne aux négociations."
+   },
+   {
+    "id": "gaia-unveils-two-billion-star-map-of-our-galaxy-and-beyond",
+    "titre": "Gaia unveils two-billion-star map of our galaxy and beyond",
+    "domaine": "sciences",
+    "score": 88.3,
+    "medias": [
+     "BBC",
+     "Hacker News",
+     "Phys.org",
+     "Scientific American",
+     "Wired"
+    ],
+    "liens": [
+     {
+      "source": "BBC",
+      "url": "https://www.bbc.co.uk/news/articles/ckj051gz1pm7o?at_medium=RSS&at_campaign=rss",
+      "titre": "Where to spot Geminid meteor shower in the West"
+     },
+     {
+      "source": "Scientific American",
+      "url": "https://www.scientificamerican.com/article/see-the-geminid-meteor-shower-light-up-the-winter-night-sky/",
+      "titre": "See the Geminid meteor shower light up the winter night sky"
+     },
+     {
+      "source": "Wired",
+      "url": "https://www.wired.com/story/the-geminid-meteor-shower-will-soon-be-at-its-peak-heres-how-to-watch-it/",
+      "titre": "The Geminid Meteor Shower Will Soon Be at Its Peak. Here’s How to Watch It"
+     }
+    ],
+    "recent": "2026-12-06T02:14:12+00:00",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait"
+    }
+   },
+   {
     "id": "presidentielle-au-havre-jean-luc-melenchon-denonce-un-aligne",
     "titre": "Présidentielle : au Havre, Jean-Luc Mélenchon dénonce «un alignement entre Marine Le Pen et David Lisnard»",
-    "francais": true,
     "domaine": "france",
     "score": 85.5,
     "medias": [
@@ -115,11 +187,13 @@
     "liens": [
      {
       "source": "Le Monde",
-      "url": "https://www.lemonde.fr/politique/article/2026/12/05/presidentielle-2027-au-havre-jean-luc-melenchon-s-attaque-a-l-ultraliberalisme-du-duo-david-lisnard-marine-le-pen_6818596_823448.html"
+      "url": "https://www.lemonde.fr/politique/article/2026/12/05/presidentielle-2027-au-havre-jean-luc-melenchon-s-attaque-a-l-ultraliberalisme-du-duo-david-lisnard-marine-le-pen_6818596_823448.html",
+      "titre": "Présidentielle 2027 : Au Havre, Jean-Luc Mélenchon s’attaque à l’ultralibéralisme du duo David Lisnard-Marine Le Pen"
      },
      {
       "source": "Le Figaro",
-      "url": "https://www.lefigaro.fr/elections/presidentielles/ces-gens-detruisent-tout-au-havre-jean-luc-melenchon-snobe-edouard-philippe-et-charge-david-lisnard-20261205"
+      "url": "https://www.lefigaro.fr/elections/presidentielles/ces-gens-detruisent-tout-au-havre-jean-luc-melenchon-snobe-edouard-philippe-et-charge-david-lisnard-20261205",
+      "titre": "«Ces gens détruisent tout» : au Havre, Jean-Luc Mélenchon snobe Édouard Philippe et charge David Lisnard"
      }
     ],
     "recent": "2026-12-06T04:57:08+01:00",
@@ -131,7 +205,6 @@
    {
     "id": "pakistan-huit-morts-dont-trois-ressortissants-etrangers-lors",
     "titre": "Pakistan : huit morts, dont trois ressortissants étrangers, lors d'une prise d'otages dans une mine",
-    "francais": true,
     "domaine": "geopolitique",
     "score": 80.0,
     "medias": [
@@ -149,23 +222,26 @@
     "liens": [
      {
       "source": "Le Monde",
-      "url": "https://www.lemonde.fr/international/article/2026/12/05/pakistan-des-separatistes-du-baloutchistan-revendiquent-la-prise-en-otage-de-30-personnes-dans-un-camp-minier-dont-des-etrangers_6818528_3210.html"
+      "url": "https://www.lemonde.fr/international/article/2026/12/05/pakistan-des-separatistes-du-baloutchistan-revendiquent-la-prise-en-otage-de-30-personnes-dans-un-camp-minier-dont-des-etrangers_6818528_3210.html",
+      "titre": "Au Pakistan, au moins 5 morts dans l’attaque d’une mine suivie d’une prise d’otages par des séparatistes du Baloutchistan"
      },
      {
       "source": "France 24",
-      "url": "https://www.france24.com/fr/asie-pacifique/20261205-pakistan-30-personnes-dont-des-%C3%A9trangers-prises-en-otage-par-des-s%C3%A9p%C3%A9ratistes-au-baloutchistan"
+      "url": "https://www.france24.com/fr/asie-pacifique/20261205-pakistan-30-personnes-dont-des-%C3%A9trangers-prises-en-otage-par-des-s%C3%A9p%C3%A9ratistes-au-baloutchistan",
+      "titre": "Pakistan : huit morts, dont trois ressortissants étrangers, lors d'une prise d'otages dans une mine"
      }
     ],
     "recent": "2026-12-06T03:21:21+00:00",
     "couverture": {
      "etat": "non",
      "raison": "fait"
-    }
+    },
+    "titre_fr": "Pakistan : huit morts, dont trois étrangers, lors d'une prise d'otages dans une mine",
+    "en_clair": "Une attaque contre une mine au Pakistan a fait au moins cinq morts, suivie d'une prise d'otages par des séparatistes du Baloutchistan. Huit personnes sont mortes, dont trois ressortissants étrangers."
    },
    {
     "id": "donald-trump-nomme-son-ex-conseiller-a-la-securite-gaffeur-m",
     "titre": "Donald Trump nomme son ex-conseiller à la sécurité gaffeur Mike Waltz porte-parole de la Maison Blanche",
-    "francais": true,
     "domaine": "geopolitique",
     "score": 80.0,
     "medias": [
@@ -183,27 +259,143 @@
     "liens": [
      {
       "source": "Euronews",
-      "url": "https://www.euronews.com/2026/12/05/trump-names-mike-waltz-as-new-white-house-press-secretary"
+      "url": "https://www.euronews.com/2026/12/05/trump-names-mike-waltz-as-new-white-house-press-secretary",
+      "titre": "Trump names Mike Waltz as new White House press secretary"
      },
      {
       "source": "BBC World",
-      "url": "https://www.bbc.co.uk/news/articles/cwvg2vqem094o?at_medium=RSS&at_campaign=rss"
+      "url": "https://www.bbc.co.uk/news/articles/cwvg2vqem094o?at_medium=RSS&at_campaign=rss",
+      "titre": "From 'Signalgate' to White House press secretary: Who is Trump's new spokesman Mike Waltz?"
      },
      {
       "source": "Al Jazeera",
-      "url": "https://www.aljazeera.com/news/2026/12/5/who-is-mike-waltz-donald-trumps-new-white-house-press-secretary?traffic_source=rss"
+      "url": "https://www.aljazeera.com/news/2026/12/5/who-is-mike-waltz-donald-trumps-new-white-house-press-secretary?traffic_source=rss",
+      "titre": "Who is Mike Waltz, Donald Trump’s new White House press secretary?"
      }
     ],
     "recent": "2026-12-05T21:46:35+00:00",
     "couverture": {
      "etat": "non",
      "raison": "fait"
+    },
+    "titre_fr": "Donald Trump nomme son ex-conseiller à la sécurité Mike Waltz porte-parole de la Maison Blanche",
+    "en_clair": "Donald Trump a nommé Mike Waltz comme nouveau porte-parole de la Maison Blanche. Mike Waltz est un ancien conseiller à la sécurité nationale impliqué dans le scandale 'Signalgate'."
+   },
+   {
+    "id": "u-s-army-executes-fort-hood-shooter-nidal-hasan-by-firing-sq",
+    "titre": "U.S. Army executes Fort Hood shooter Nidal Hasan by firing squad",
+    "domaine": "autre",
+    "score": 73.0,
+    "medias": [
+     "Al Jazeera",
+     "BBC",
+     "Deutsche Welle",
+     "Euronews",
+     "Financial Times",
+     "Japan Times",
+     "New York Times",
+     "Rolling Stone",
+     "South China Morning Post",
+     "Straits Times",
+     "The Hindu",
+     "Washington Post"
+    ],
+    "liens": [
+     {
+      "source": "Euronews",
+      "url": "https://www.euronews.com/2026/12/04/five-dead-in-russian-nuclear-centre-incident-with-casualties-among-staff",
+      "titre": "Munitions blast kills five at Russian nuclear research centre"
+     },
+     {
+      "source": "New York Times",
+      "url": "https://www.nytimes.com/2026/12/04/world/europe/russia-sarov-nuclear.html",
+      "titre": "Blast at a Top Russian Nuclear Weapons Center Kills 5, Officials Say"
+     },
+     {
+      "source": "Washington Post",
+      "url": "https://www.washingtonpost.com/world/2026/12/04/5-dead-russian-nuclear-facility-incident/",
+      "titre": "5 killed in spontaneous blast at Russian nuclear facility, officials say"
+     }
+    ],
+    "recent": "2026-12-06T09:04:56+05:30",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait"
     }
+   },
+   {
+    "id": "highway-tunnel-fire-in-china-kills-26-state-media-reports",
+    "titre": "Highway tunnel fire in China kills 26, state media reports",
+    "domaine": "autre",
+    "score": 73.0,
+    "medias": [
+     "BBC",
+     "Deutsche Welle",
+     "Euronews",
+     "Japan Times",
+     "The Guardian",
+     "The Hindu"
+    ],
+    "liens": [
+     {
+      "source": "Euronews",
+      "url": "https://www.euronews.com/2026/12/05/china-tunnel-fire-kills-26-in-worlds-deadliest-such-blaze-in-years",
+      "titre": "China tunnel fire kills 26 in world's deadliest such blaze in years"
+     },
+     {
+      "source": "BBC World",
+      "url": "https://www.bbc.co.uk/news/articles/cmg46g5657e6o?at_medium=RSS&at_campaign=rss",
+      "titre": "Highway tunnel fire in China kills 26, state media reports"
+     }
+    ],
+    "recent": "2026-12-06T08:01:00+09:00",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait"
+    },
+    "titre_fr": "Un incendie dans un tunnel autoroutier en Chine tue 26 personnes",
+    "en_clair": "Un incendie dans un tunnel autoroutier en Chine a fait 26 morts, selon les médias d'État. Il s'agit de l'incendie le plus meurtrier de ce type dans le monde depuis des années."
+   },
+   {
+    "id": "cuba-condemns-plane-dropping-leaflets-over-violation-of-its-",
+    "titre": "Cuba condemns plane dropping leaflets over 'violation' of its airspace",
+    "domaine": "geopolitique",
+    "score": 68.3,
+    "medias": [
+     "BBC",
+     "NPR",
+     "New York Times",
+     "The Guardian",
+     "Washington Post"
+    ],
+    "liens": [
+     {
+      "source": "BBC World",
+      "url": "https://www.bbc.co.uk/news/articles/cm894q94xy08o?at_medium=RSS&at_campaign=rss",
+      "titre": "Cuba condemns plane dropping leaflets over 'violation' of its airspace"
+     },
+     {
+      "source": "The Guardian",
+      "url": "https://www.theguardian.com/world/2026/dec/05/cuba-freedom-leaflets-havana-canada-pilot",
+      "titre": "Canadian pilot angers Cuba by dropping ‘freedom’ leaflets over Havana"
+     },
+     {
+      "source": "New York Times",
+      "url": "https://www.nytimes.com/2026/12/04/world/americas/cuba-government-overthrow-leaflets-havana.html",
+      "titre": "Small Plane Drops Leaflets Calling for Overthrow of Cuba’s Government in Havana"
+     }
+    ],
+    "recent": "2026-12-05T15:55:50+00:00",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait"
+    },
+    "titre_fr": "Cuba condamne un avion ayant largué des tracts en violation de son espace aérien",
+    "en_clair": "Un petit avion a largué des tracts appelant au renversement du gouvernement cubain au-dessus de La Havane. Un pilote canadien a irrité Cuba en larguant des tracts 'liberté'."
    },
    {
     "id": "christine-lagarde-a-prefere-le-multilateralisme-cultive-du-f",
     "titre": "Christine Lagarde a “préféré le multilatéralisme cultivé” du Forum de Davos à l’Élysée",
-    "francais": true,
     "domaine": "economie",
     "score": 68.0,
     "medias": [
@@ -219,27 +411,31 @@
     "liens": [
      {
       "source": "Le Monde",
-      "url": "https://www.lemonde.fr/economie/article/2026/12/04/christine-lagarde-elue-a-la-tete-du-forum-economique-mondial-de-davos_6818287_3234.html"
+      "url": "https://www.lemonde.fr/economie/article/2026/12/04/christine-lagarde-elue-a-la-tete-du-forum-economique-mondial-de-davos_6818287_3234.html",
+      "titre": "Christine Lagarde élue à la tête du Forum économique mondial de Davos"
      },
      {
       "source": "Le Figaro",
-      "url": "https://www.lefigaro.fr/conjoncture/christine-lagarde-elue-presidente-du-forum-economique-mondial-20261204"
+      "url": "https://www.lefigaro.fr/conjoncture/christine-lagarde-elue-presidente-du-forum-economique-mondial-20261204",
+      "titre": "Christine Lagarde élue présidente du Forum économique mondial"
      },
      {
       "source": "Le Figaro",
-      "url": "https://www.lefigaro.fr/conjoncture/christine-lagarde-a-la-tete-du-forum-de-davos-les-coulisses-d-une-lutte-d-influence-pour-un-poste-tres-convoite-20261203"
+      "url": "https://www.lefigaro.fr/conjoncture/christine-lagarde-a-la-tete-du-forum-de-davos-les-coulisses-d-une-lutte-d-influence-pour-un-poste-tres-convoite-20261203",
+      "titre": "Christine Lagarde à la tête du Forum de Davos : les coulisses d’une lutte d’influence pour un poste très convoité"
      }
     ],
     "recent": "2026-12-05T17:47:51+01:00",
     "couverture": {
      "etat": "non",
      "raison": "fait"
-    }
+    },
+    "titre_fr": "Christine Lagarde élue à la tête du Forum économique mondial de Davos",
+    "en_clair": "Christine Lagarde a été élue présidente du Forum économique mondial de Davos. Elle a préféré le multilatéralisme cultivé de Davos à l'Élysée."
    },
    {
     "id": "bruno-retailleau-saisit-le-conseil-constitutionnel-au-sujet-",
     "titre": "Bruno Retailleau saisit le Conseil constitutionnel au sujet des dates de la présidentielle, dont le second tour est fixé au lendemain du 1er-Mai",
-    "francais": true,
     "domaine": "france",
     "score": 68.0,
     "medias": [
@@ -250,15 +446,18 @@
     "liens": [
      {
       "source": "Le Monde",
-      "url": "https://www.lemonde.fr/election-presidentielle-2027/article/2026/12/05/presidentielle-2027-bruno-retailleau-saisit-le-conseil-constitutionnel-pour-contester-les-dates-de-l-election-par-crainte-d-expressions-politiques-lors-du-1er-mai_6818538_6205049.html"
+      "url": "https://www.lemonde.fr/election-presidentielle-2027/article/2026/12/05/presidentielle-2027-bruno-retailleau-saisit-le-conseil-constitutionnel-pour-contester-les-dates-de-l-election-par-crainte-d-expressions-politiques-lors-du-1er-mai_6818538_6205049.html",
+      "titre": "Présidentielle 2027 : Bruno Retailleau saisit le Conseil Constitutionnel pour contester les dates de l’élection, par crainte d’« expressions politiques » lors du 1er-Mai"
      },
      {
       "source": "France Info",
-      "url": "https://www.franceinfo.fr/elections/bruno-retailleau-saisit-le-conseil-constitutionnel-sur-les-dates-de-la-presidentielle_8315901.html#xtor=RSS-3-%5Bpolitique%5D"
+      "url": "https://www.franceinfo.fr/elections/bruno-retailleau-saisit-le-conseil-constitutionnel-sur-les-dates-de-la-presidentielle_8315901.html#xtor=RSS-3-%5Bpolitique%5D",
+      "titre": "Bruno Retailleau saisit le Conseil constitutionnel au sujet des dates de la présidentielle, dont le second tour est fixé au lendemain du 1er-Mai"
      },
      {
       "source": "Toute l'Europe",
-      "url": "https://www.touteleurope.eu/vie-politique-des-etats-membres/presidentielle-2027-l-europe-des-etats-dans-le-programme-de-bruno-retailleau/"
+      "url": "https://www.touteleurope.eu/vie-politique-des-etats-membres/presidentielle-2027-l-europe-des-etats-dans-le-programme-de-bruno-retailleau/",
+      "titre": "Programmes de la présidentielle 2027 : l'Europe des États de Bruno Retailleau"
      }
     ],
     "recent": "2026-12-05T10:19:52+01:00",
@@ -266,12 +465,45 @@
      "etat": "prevu",
      "date": "2026-12-09",
      "titre": "La présidentielle 2027 peut-elle changer de date à cause du 1er-Mai ?"
-    }
+    },
+    "titre_fr": "Bruno Retailleau saisit le Conseil constitutionnel sur les dates de la présidentielle",
+    "en_clair": "Bruno Retailleau a contesté les dates de la présidentielle 2027, dont le second tour tombe le lendemain du 1er-Mai. Il craint que cette proximité n'influence les expressions politiques lors des manifestations du 1er-Mai."
+   },
+   {
+    "id": "the-biggest-revelations-of-jensen-huang-s-week-in-washington",
+    "titre": "The biggest revelations of Jensen Huang's week in Washington",
+    "domaine": "economie",
+    "score": 67.7,
+    "medias": [
+     "BBC",
+     "Foreign Policy",
+     "MarketWatch",
+     "New York Times"
+    ],
+    "liens": [
+     {
+      "source": "BBC",
+      "url": "https://www.bbc.co.uk/news/articles/cw1l0r63np6qo?at_medium=RSS&at_campaign=rss",
+      "titre": "The biggest revelations of Jensen Huang's week in Washington"
+     },
+     {
+      "source": "New York Times",
+      "url": "https://www.nytimes.com/2026/12/03/business/dealbook/round-2-in-washington-for-jensen-huang.html",
+      "titre": "Round 2 in Washington for Jensen Huang"
+     }
+    ],
+    "recent": "2026-12-05T22:00:00+00:00",
+    "couverture": {
+     "etat": "file",
+     "date": null,
+     "titre": "Nvidia & puces IA : la demande mondiale en puissance de calcul peut-elle continuer sur ce"
+    },
+    "titre_fr": "Les plus grandes révélations de la semaine de Jensen Huang à Washington",
+    "en_clair": "Jensen Huang a passé une semaine à Washington, avec des révélations majeures. Il s'agit de son deuxième passage dans la capitale américaine."
    },
    {
     "id": "a-l-assemblee-les-deputes-adoptent-une-resolution-sur-la-rec",
     "titre": "A l’Assemblée, les députés adoptent une résolution sur la reconnaissance de l’origine professionnelle du cancer du sein",
-    "francais": true,
     "domaine": "france",
     "score": 66.2,
     "medias": [
@@ -283,27 +515,31 @@
     "liens": [
      {
       "source": "Le Monde",
-      "url": "https://www.lemonde.fr/societe/video/2026/12/03/cancer-du-sein-l-assemblee-unanime-pour-faciliter-sa-reconnaissance-comme-maladie-professionnelle_6817927_3224.html"
+      "url": "https://www.lemonde.fr/societe/video/2026/12/03/cancer-du-sein-l-assemblee-unanime-pour-faciliter-sa-reconnaissance-comme-maladie-professionnelle_6817927_3224.html",
+      "titre": "Cancer du sein : l’Assemblée unanime pour faciliter sa reconnaissance comme maladie professionnelle"
      },
      {
       "source": "Le Monde",
-      "url": "https://www.lemonde.fr/planete/article/2026/12/02/cancer-du-sein-le-gouvernement-appele-a-reconnaitre-son-origine-professionnelle-aujourd-hui-invisibilisee_6817587_3244.html"
+      "url": "https://www.lemonde.fr/planete/article/2026/12/02/cancer-du-sein-le-gouvernement-appele-a-reconnaitre-son-origine-professionnelle-aujourd-hui-invisibilisee_6817587_3244.html",
+      "titre": "Cancer du sein : les députés appellent le gouvernement à reconnaître l’origine professionnelle de la maladie aujourd’hui « invisibilisée »"
      },
      {
       "source": "Libération",
-      "url": "https://www.liberation.fr/economie/social/danielle-simonnet-la-non-reconnaissance-du-cancer-du-sein-comme-maladie-professionnelle-est-une-double-peine-pour-les-femmes-20261202_C5YYWRCOAJFGNA2ZOO4WKGYQ2M/"
+      "url": "https://www.liberation.fr/economie/social/danielle-simonnet-la-non-reconnaissance-du-cancer-du-sein-comme-maladie-professionnelle-est-une-double-peine-pour-les-femmes-20261202_C5YYWRCOAJFGNA2ZOO4WKGYQ2M/",
+      "titre": "Reconnaissance de l’origine professionnelle du cancer du sein : «C’est une grande fierté que cette victoire d’étape», dit Danielle Simonnet"
      }
     ],
     "recent": "2026-12-03T18:15:21+01:00",
     "couverture": {
      "etat": "non",
      "raison": "fait"
-    }
+    },
+    "titre_fr": "L'Assemblée adopte une résolution pour faciliter la reconnaissance du cancer du sein comme maladie professionnelle",
+    "en_clair": "Les députés ont adopté à l'unanimité une résolution appelant le gouvernement à reconnaître l'origine professionnelle du cancer du sein. Cette avancée vise à rendre visible une maladie jusqu'ici souvent ignorée dans ce cadre."
    },
    {
     "id": "la-victoire-de-la-droite-et-de-l-extreme-droite-en-espagne-s",
     "titre": "La victoire de la droite et de l'extrême droite en Espagne, signe d'une \"régression mémorielle\" sur la période franquiste",
-    "francais": true,
     "domaine": "geopolitique",
     "score": 65.8,
     "medias": [
@@ -313,23 +549,26 @@
     "liens": [
      {
       "source": "France Info",
-      "url": "https://www.franceinfo.fr/replay-radio/d-un-monde-a-l-autre/la-victoire-de-la-droite-et-de-l-extreme-droite-en-espagne-signe-d-une-regression-memorielle-sur-la-periode-franquiste_8293190.html#xtor=RSS-3-%5Bmonde%5D"
+      "url": "https://www.franceinfo.fr/replay-radio/d-un-monde-a-l-autre/la-victoire-de-la-droite-et-de-l-extreme-droite-en-espagne-signe-d-une-regression-memorielle-sur-la-periode-franquiste_8293190.html#xtor=RSS-3-%5Bmonde%5D",
+      "titre": "La victoire de la droite et de l'extrême droite en Espagne, signe d'une \"régression mémorielle\" sur la période franquiste"
      },
      {
       "source": "The Conversation France",
-      "url": "https://theconversation.com/ce-que-le-virage-politique-espagnol-signifie-pour-vox-et-pour-lensemble-de-lextreme-droite-europeenne-298015"
+      "url": "https://theconversation.com/ce-que-le-virage-politique-espagnol-signifie-pour-vox-et-pour-lensemble-de-lextreme-droite-europeenne-298015",
+      "titre": "Ce que le virage politique espagnol signifie pour Vox… et pour l’ensemble de l’extrême droite européenne"
      }
     ],
     "recent": "2026-12-05T17:20:02+01:00",
     "couverture": {
      "etat": "non",
      "raison": "fait"
-    }
+    },
+    "titre_fr": "La victoire de la droite et de l'extrême droite en Espagne inquiète sur la mémoire franquiste",
+    "en_clair": "La droite et l'extrême droite ont gagné en Espagne, ce qui est perçu comme un signe de régression mémorielle sur la période franquiste. Ce virage politique a aussi des implications pour l'extrême droite européenne."
    },
    {
     "id": "en-bielorussie-un-fran-ais-emprisonne-depuis-avril-sans-accu",
     "titre": "En Biélorussie, un Français emprisonné depuis avril sans accusation officielle : « On ne sait même pas s’il est vivant, on n’a aucune information depuis plus d’un mois »",
-    "francais": true,
     "domaine": "geopolitique",
     "score": 65.8,
     "medias": [
@@ -339,23 +578,26 @@
     "liens": [
      {
       "source": "Le Monde",
-      "url": "https://www.lemonde.fr/international/article/2026/12/04/en-bielorussie-un-francais-emprisonne-depuis-avril-sans-accusation-officielle-on-ne-sait-meme-pas-s-il-est-vivant-on-n-a-aucune-information-depuis-plus-d-un-mois_6818282_3210.html"
+      "url": "https://www.lemonde.fr/international/article/2026/12/04/en-bielorussie-un-francais-emprisonne-depuis-avril-sans-accusation-officielle-on-ne-sait-meme-pas-s-il-est-vivant-on-n-a-aucune-information-depuis-plus-d-un-mois_6818282_3210.html",
+      "titre": "En Biélorussie, un Français emprisonné depuis avril sans accusation officielle : « On ne sait même pas s’il est vivant, on n’a aucune information depuis plus d’un mois »"
      },
      {
       "source": "France Culture",
-      "url": "https://www.radiofrance.fr/franceculture/podcasts/journal-de-12h30/journal-de-12h30-du-samedi-05-decembre-2026-4684934"
+      "url": "https://www.radiofrance.fr/franceculture/podcasts/journal-de-12h30/journal-de-12h30-du-samedi-05-decembre-2026-4684934",
+      "titre": "Un Français détenu en Biélorussie depuis le mois d'avril"
      }
     ],
     "recent": "2026-12-05T11:30:00+00:00",
     "couverture": {
      "etat": "non",
      "raison": "fait"
-    }
+    },
+    "titre_fr": "Un Français est détenu en Biélorussie depuis avril sans accusation officielle",
+    "en_clair": "Un Français est emprisonné en Biélorussie depuis avril sans qu'aucune accusation officielle ne lui soit notifiée. Ses proches sont sans nouvelles depuis plus d'un mois, ce qui suscite une vive inquiétude."
    },
    {
     "id": "climat-le-super-el-ni-o-va-continuer-de-bouleverser-la-plane",
     "titre": "Climat : le super El Niño va continuer de bouleverser la planète",
-    "francais": true,
     "domaine": "sciences",
     "score": 64.5,
     "medias": [
@@ -366,27 +608,31 @@
     "liens": [
      {
       "source": "Nations unies (fr)",
-      "url": "https://news.un.org/feed/view/fr/story/2026/12/1159944"
+      "url": "https://news.un.org/feed/view/fr/story/2026/12/1159944",
+      "titre": "Climat : le super El Niño va continuer de bouleverser la planète"
      },
      {
       "source": "The Interpreter (Lowy)",
-      "url": "https://www.lowyinstitute.org/the-interpreter/fiji-s-el-nino-drought-exposes-the-limits-of-its-climate-resilience-plans"
+      "url": "https://www.lowyinstitute.org/the-interpreter/fiji-s-el-nino-drought-exposes-the-limits-of-its-climate-resilience-plans",
+      "titre": "Fiji’s El Niño drought exposes the limits of its climate resilience plans"
      },
      {
       "source": "BBC",
-      "url": "https://www.bbc.co.uk/news/articles/cklyexwdev96o?at_medium=RSS&at_campaign=rss"
+      "url": "https://www.bbc.co.uk/news/articles/cklyexwdev96o?at_medium=RSS&at_campaign=rss",
+      "titre": "Record-breaking El Niño pushes global temperatures to new heights"
      }
     ],
     "recent": "2026-12-04T03:00:00+11:00",
     "couverture": {
      "etat": "non",
      "raison": "theme"
-    }
+    },
+    "titre_fr": "Le super El Niño continue de bouleverser la planète et fait monter les températures",
+    "en_clair": "Le phénomène El Niño, d'une intensité record, continue de perturber le climat mondial et pousse les températures à des niveaux inédits. Il expose les limites des plans de résilience climatique, comme aux Fidji."
    },
    {
     "id": "canicule-secheresse-inondations-les-phenomenes-meteorologiqu",
     "titre": "Canicule, sécheresse, inondations… les phénomènes météorologiques extrêmes de l’été 2026 pourraient coûter 112 milliards d’euros à l'UE",
-    "francais": true,
     "domaine": "economie",
     "score": 63.3,
     "medias": [
@@ -396,11 +642,13 @@
     "liens": [
      {
       "source": "Le Figaro",
-      "url": "https://www.lefigaro.fr/sciences/canicules-secheresse-la-facture-cachee-de-l-ete-2026-pour-l-economie-europeenne-20261203"
+      "url": "https://www.lefigaro.fr/sciences/canicules-secheresse-la-facture-cachee-de-l-ete-2026-pour-l-economie-europeenne-20261203",
+      "titre": "Canicules, sécheresse… La facture cachée de l’été 2026 pour l’économie européenne"
      },
      {
       "source": "Toute l'Europe",
-      "url": "https://www.touteleurope.eu/environnement/canicule-secheresse-inondations-les-phenomenes-meteorologiques-extremes-de-l-ete-2026-pourraient-couter-112-milliards-d-euros-a-l-ue/"
+      "url": "https://www.touteleurope.eu/environnement/canicule-secheresse-inondations-les-phenomenes-meteorologiques-extremes-de-l-ete-2026-pourraient-couter-112-milliards-d-euros-a-l-ue/",
+      "titre": "Canicule, sécheresse, inondations… les phénomènes météorologiques extrêmes de l’été 2026 pourraient coûter 112 milliards d’euros à l'UE"
      }
     ],
     "recent": "2026-12-04T16:29:51+00:00",
@@ -408,12 +656,13 @@
      "etat": "prevu",
      "date": "2026-12-10",
      "titre": "Les extrêmes météo de l'été 2026 vont-ils coûter 112 milliards d'euros à l'UE ?"
-    }
+    },
+    "titre_fr": "Les phénomènes météo extrêmes de l'été 2026 pourraient coûter 112 milliards d'euros à l'UE",
+    "en_clair": "Les canicules, sécheresses et inondations de l'été 2026 pourraient représenter une facture de 112 milliards d'euros pour l'Union européenne. Ce coût caché pèse lourdement sur l'économie européenne."
    },
    {
     "id": "la-commission-europeenne-accuse-meta-de-ne-pas-proteger-les-",
     "titre": "La Commission européenne accuse Meta de ne pas protéger les utilisateurs de Facebook et Instagram contre les arnaques en ligne",
-    "francais": true,
     "domaine": "economie",
     "score": 63.3,
     "medias": [
@@ -423,11 +672,13 @@
     "liens": [
      {
       "source": "Challenges",
-      "url": "https://www.challenges.fr/entreprise/banque-et-assurance/arnaques-en-ligne-quest-ce-que-protected-lapplication-qui-protege-les-particuliers_647358"
+      "url": "https://www.challenges.fr/entreprise/banque-et-assurance/arnaques-en-ligne-quest-ce-que-protected-lapplication-qui-protege-les-particuliers_647358",
+      "titre": "Arnaques en ligne : qu'est-ce que Protected, l'application qui protège les particuliers ?"
      },
      {
       "source": "Toute l'Europe",
-      "url": "https://www.touteleurope.eu/societe/la-commission-europeenne-accuse-meta-de-ne-pas-proteger-les-utilisateurs-de-facebook-et-instagram-contre-les-arnaques-en-ligne/"
+      "url": "https://www.touteleurope.eu/societe/la-commission-europeenne-accuse-meta-de-ne-pas-proteger-les-utilisateurs-de-facebook-et-instagram-contre-les-arnaques-en-ligne/",
+      "titre": "La Commission européenne accuse Meta de ne pas protéger les utilisateurs de Facebook et Instagram contre les arnaques en ligne"
      }
     ],
     "recent": "2026-12-04T11:37:34+00:00",
@@ -437,9 +688,122 @@
     }
    },
    {
+    "id": "most-detailed-milky-way-map-yet-reveals-hidden-black-holes-a",
+    "titre": "Most detailed Milky Way map yet reveals hidden black holes and host of new planets",
+    "domaine": "sciences",
+    "score": 62.3,
+    "medias": [
+     "Nature",
+     "Scientific American"
+    ],
+    "liens": [
+     {
+      "source": "Nature",
+      "url": "https://www.nature.com/articles/d41586-026-03929-9",
+      "titre": "Most detailed Milky Way map yet reveals hidden black holes and host of new planets"
+     },
+     {
+      "source": "Scientific American",
+      "url": "https://www.scientificamerican.com/article/where-are-all-the-milky-ways-black-holes/",
+      "titre": "Where are all the Milky Way’s black holes?"
+     }
+    ],
+    "recent": "2026-12-02T00:00:00+00:00",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait"
+    },
+    "titre_fr": "La carte la plus détaillée de la Voie lactée révèle des trous noirs cachés",
+    "en_clair": "Une nouvelle carte de la Voie lactée, la plus détaillée à ce jour, a été publiée. Elle révèle des trous noirs cachés et de nouvelles planètes."
+   },
+   {
+    "id": "minutes-of-the-board-s-discount-rate-meetings-on-october-19-",
+    "titre": "Minutes of the Board's discount rate meetings on October 19 and October 28, 2026",
+    "domaine": "economie",
+    "score": 62.3,
+    "medias": [
+     "Banque centrale européenne",
+     "Réserve fédérale"
+    ],
+    "liens": [
+     {
+      "source": "Banque centrale européenne",
+      "url": "https://www.ecb.europa.eu//press/accounts/2026/html/ecb.mg261126~ccf28c8071.en.html",
+      "titre": "Meeting of 28-29 October 2026"
+     },
+     {
+      "source": "Réserve fédérale",
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261124a.htm",
+      "titre": "Minutes of the Board's discount rate meetings on October 19 and October 28, 2026"
+     }
+    ],
+    "recent": "2026-11-26T13:30:00+01:00",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait"
+    }
+   },
+   {
+    "id": "26-2-miles-250-miles-above-earth-nasa-astronaut-to-run-marat",
+    "titre": "26.2 miles, 250 miles above Earth: Nasa astronaut to run marathon in space",
+    "domaine": "sciences",
+    "score": 61.3,
+    "medias": [
+     "Phys.org",
+     "The Guardian"
+    ],
+    "liens": [
+     {
+      "source": "The Guardian",
+      "url": "https://www.theguardian.com/science/2026/dec/04/nasa-astronaut-marathon-space",
+      "titre": "26.2 miles, 250 miles above Earth: Nasa astronaut to run marathon in space"
+     },
+     {
+      "source": "Phys.org",
+      "url": "https://phys.org/news/2026-12-nasa-astronaut-gears-marathon-space.html",
+      "titre": "NASA astronaut gears up to run a marathon on the space station"
+     }
+    ],
+    "recent": "2026-12-05T05:27:21-05:00",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait"
+    },
+    "titre_fr": "Un astronaute de la NASA va courir un marathon dans l'espace",
+    "en_clair": "Un astronaute de la NASA se prépare à courir un marathon à bord de la Station spatiale internationale. L'événement se déroulera à 400 kilomètres au-dessus de la Terre."
+   },
+   {
+    "id": "chinese-woman-commutes-6-hours-daily-to-sell-yoghurt-on-moun",
+    "titre": "Chinese woman commutes 6 hours daily to sell yoghurt on mountain; enjoys job too much to quit",
+    "domaine": "autre",
+    "score": 61.3,
+    "medias": [
+     "South China Morning Post",
+     "The Economist"
+    ],
+    "liens": [
+     {
+      "source": "South China Morning Post",
+      "url": "https://www.scmp.com/news/people-culture/trending-china/article/3376953/chinese-woman-commutes-6-hours-daily-sell-yoghurt-mountain-enjoys-job-too-much-quit",
+      "titre": "Chinese woman commutes 6 hours daily to sell yoghurt on mountain; enjoys job too much to quit"
+     },
+     {
+      "source": "The Economist",
+      "url": "https://www.economist.com/finance-and-economics/2026/12/01/chinas-communists-have-too-much-faith-in-the-stock-market",
+      "titre": "China’s communists have too much faith in the stock market"
+     }
+    ],
+    "recent": "2026-12-05T10:00:12+00:00",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait"
+    },
+    "titre_fr": "Une Chinoise fait six heures de trajet quotidien pour vendre du yaourt en montagne",
+    "en_clair": "Une femme chinoise parcourt six heures chaque jour pour vendre du yaourt sur une montagne. Elle déclare aimer son travail au point de ne pas vouloir l'arrêter."
+   },
+   {
     "id": "les-milliers-de-naufrages-du-dispositif-de-demission-reconve",
     "titre": "Les milliers de naufragés du dispositif de démission-reconversion",
-    "francais": true,
     "domaine": "france",
     "score": 61.3,
     "medias": [
@@ -449,23 +813,26 @@
     "liens": [
      {
       "source": "France Info",
-      "url": "https://www.franceinfo.fr/replay-radio/c-est-mon-boulot/les-milliers-de-naufrages-du-dispositif-de-demission-reconversion_8293175.html#xtor=RSS-3-%5Beconomie%5D"
+      "url": "https://www.franceinfo.fr/replay-radio/c-est-mon-boulot/les-milliers-de-naufrages-du-dispositif-de-demission-reconversion_8293175.html#xtor=RSS-3-%5Beconomie%5D",
+      "titre": "Les milliers de naufragés du dispositif de démission-reconversion"
      },
      {
       "source": "Nations unies (en)",
-      "url": "https://news.un.org/feed/view/en/story/2026/12/1168907"
+      "url": "https://news.un.org/feed/view/en/story/2026/12/1168907",
+      "titre": "Record 1.5 million displaced in Haiti, UN migration agency reports"
      }
     ],
     "recent": "2026-12-05T08:36:27+01:00",
     "couverture": {
      "etat": "non",
      "raison": "fait"
-    }
+    },
+    "titre_fr": "Les milliers de naufragés du dispositif de démission-reconversion",
+    "en_clair": "Un article décrit les difficultés rencontrées par des milliers de personnes dans le cadre du dispositif de démission-reconversion. Ce dispositif est présenté comme ayant laissé de nombreux participants en situation d'échec."
    },
    {
     "id": "reforme-des-retraites-que-proposent-les-candidats-a-la-presi",
     "titre": "Réforme des retraites : que proposent les candidats à la présidentielle de 2027 ?",
-    "francais": true,
     "domaine": "france",
     "score": 61.0,
     "medias": [
@@ -476,15 +843,18 @@
     "liens": [
      {
       "source": "Le Monde",
-      "url": "https://www.lemonde.fr/politique/article/2026/12/04/presidentielle-2027-les-candidats-s-accordent-sur-le-besoin-d-une-ia-souveraine-malgre-quelques-divergences_6818293_823448.html"
+      "url": "https://www.lemonde.fr/politique/article/2026/12/04/presidentielle-2027-les-candidats-s-accordent-sur-le-besoin-d-une-ia-souveraine-malgre-quelques-divergences_6818293_823448.html",
+      "titre": "Présidentielle 2027 : les candidats s’accordent sur le besoin d’une IA « souveraine », malgré quelques divergences"
      },
      {
       "source": "Le Monde",
-      "url": "https://www.lemonde.fr/les-decodeurs/article/2026/12/01/reforme-des-retraites-que-proposent-les-candidats-a-la-presidentielle-de-2027_6816946_4355770.html"
+      "url": "https://www.lemonde.fr/les-decodeurs/article/2026/12/01/reforme-des-retraites-que-proposent-les-candidats-a-la-presidentielle-de-2027_6816946_4355770.html",
+      "titre": "Réforme des retraites : que proposent les candidats à la présidentielle de 2027 ?"
      },
      {
       "source": "Toute l'Europe",
-      "url": "https://www.touteleurope.eu/vie-politique-des-etats-membres/presidentielle-2027-qui-sont-les-candidats-deja-declares/"
+      "url": "https://www.touteleurope.eu/vie-politique-des-etats-membres/presidentielle-2027-qui-sont-les-candidats-deja-declares/",
+      "titre": "Présidentielle 2027 : qui sont les principaux candidats déjà déclarés ?"
      }
     ],
     "recent": "2026-12-05T18:15:00+00:00",
@@ -492,12 +862,42 @@
      "etat": "traite",
      "date": "2026-12-02",
      "titre": "Présidentielle 2027 : la droite et le centre peuvent-ils s'unir ?"
-    }
+    },
+    "titre_fr": "Réforme des retraites : que proposent les candidats à la présidentielle de 2027 ?",
+    "en_clair": "Plusieurs articles interrogent les propositions des candidats à l'élection présidentielle de 2027 sur la réforme des retraites. D'autres sujets comme l'intelligence artificielle sont également abordés par les candidats."
+   },
+   {
+    "id": "how-trump-and-kennedy-have-overruled-f-d-a-scientists-on-pro",
+    "titre": "How Trump and Kennedy Have Overruled F.D.A. Scientists on Product Safety",
+    "domaine": "france",
+    "score": 60.8,
+    "medias": [
+     "New York Times",
+     "Scientific American"
+    ],
+    "liens": [
+     {
+      "source": "New York Times",
+      "url": "https://www.nytimes.com/2026/12/04/health/fda-trump-kennedy-interference.html",
+      "titre": "How Trump and Kennedy Have Overruled F.D.A. Scientists on Product Safety"
+     },
+     {
+      "source": "Scientific American",
+      "url": "https://www.scientificamerican.com/article/trump-administration-cuts-to-key-nasa-center-eroded-space-science-technology-and-safety-new-report-says/",
+      "titre": "Trump administration cuts to key NASA center eroded space science, technology and safety, new report says"
+     }
+    ],
+    "recent": "2026-12-04T18:00:00+00:00",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait"
+    },
+    "titre_fr": "Trump et Kennedy ont outrepassé l'avis de scientifiques de la FDA sur la sécurité des produits",
+    "en_clair": "Donald Trump et Robert Kennedy ont pris des décisions allant à l'encontre de l'avis de scientifiques de la FDA sur la sécurité de certains produits. Par ailleurs, un rapport indique que des coupes budgétaires ont affecté la sécurité et la science à la NASA."
    },
    {
     "id": "affaire-libyenne-nicolas-sarkozy-n-acceptera-jamais-qu-on-l-",
     "titre": "Affaire libyenne : Nicolas Sarkozy n’acceptera «jamais» qu’on l’accuse «d’avoir trahi» les Français et poursuit son «combat judiciaire»",
-    "francais": true,
     "domaine": "france",
     "score": 60.8,
     "medias": [
@@ -507,23 +907,234 @@
     "liens": [
      {
       "source": "Le Monde",
-      "url": "https://www.lemonde.fr/les-decodeurs/article/2026/11/30/ou-en-sont-les-affaires-concernant-nicolas-sarkozy_6071603_4355771.html"
+      "url": "https://www.lemonde.fr/les-decodeurs/article/2026/11/30/ou-en-sont-les-affaires-concernant-nicolas-sarkozy_6071603_4355771.html",
+      "titre": "Où en sont les affaires concernant Nicolas Sarkozy ?"
      },
      {
       "source": "Libération",
-      "url": "https://www.liberation.fr/societe/police-justice/affaire-libyenne-nicolas-sarkozy-nacceptera-jamais-quon-laccuse-davoir-trahi-les-francais-et-poursuit-son-combat-judiciaire-20261204_22KQQV3EDBES7N2T7IY7Z377NE/"
+      "url": "https://www.liberation.fr/societe/police-justice/affaire-libyenne-nicolas-sarkozy-nacceptera-jamais-quon-laccuse-davoir-trahi-les-francais-et-poursuit-son-combat-judiciaire-20261204_22KQQV3EDBES7N2T7IY7Z377NE/",
+      "titre": "Affaire libyenne : Nicolas Sarkozy n’acceptera «jamais» qu’on l’accuse «d’avoir trahi» les Français et poursuit son «combat judiciaire»"
      }
     ],
     "recent": "2026-12-04T16:51:21+00:00",
     "couverture": {
      "etat": "non",
      "raison": "fait"
+    },
+    "titre_fr": "Affaire libyenne : Nicolas Sarkozy refuse d'être accusé d'avoir trahi les Français",
+    "en_clair": "Nicolas Sarkozy déclare ne jamais accepter d'être accusé d'avoir trahi les Français dans le cadre de l'affaire libyenne. Il affirme poursuivre son combat judiciaire."
+   },
+   {
+    "id": "pilot-rescued-after-us-fighter-jet-downed-in-strait-of-hormu",
+    "titre": "Pilot rescued after US fighter jet downed in Strait of Hormuz",
+    "domaine": "geopolitique",
+    "score": 59.7,
+    "medias": [
+     "BBC",
+     "Deutsche Welle",
+     "Euronews",
+     "Washington Post"
+    ],
+    "liens": [
+     {
+      "source": "Euronews",
+      "url": "https://www.euronews.com/2026/12/05/drone-boat-rescues-pilot-after-f-16-goes-down-near-iran",
+      "titre": "Drone boat rescues pilot after F-16 goes down near Iran"
+     },
+     {
+      "source": "BBC World",
+      "url": "https://www.bbc.co.uk/news/articles/ck868y92xjy6o?at_medium=RSS&at_campaign=rss",
+      "titre": "Pilot rescued after US fighter jet downed in Strait of Hormuz"
+     },
+     {
+      "source": "Washington Post",
+      "url": "https://www.washingtonpost.com/national-security/2026/12/04/us-military-jet-goes-down-near-iran-pilot-is-safely-rescued/",
+      "titre": "U.S. military jet goes down near Iran; pilot is safely rescued"
+     }
+    ],
+    "recent": "2026-12-05T19:04:15+00:00",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait"
+    },
+    "titre_fr": "Un pilote secouru après la chute d'un avion de chasse américain dans le détroit d'Ormuz",
+    "en_clair": "Un avion de chasse américain s'est écrasé près de l'Iran, dans le détroit d'Ormuz. Le pilote a été secouru, notamment par un bateau drone."
+   },
+   {
+    "id": "les-presidents-de-la-republique-en-chansons-1981-quand-la-ch",
+    "titre": "Les présidents de la République en chansons : 1981 : quand la chanson croyait au changement",
+    "domaine": "culture",
+    "score": 59.2,
+    "medias": [
+     "France Culture"
+    ],
+    "liens": [
+     {
+      "source": "France Culture",
+      "url": "https://www.radiofrance.fr/franceculture/podcasts/les-nuits-de-france-culture/1981-quand-la-chanson-croyait-au-changement-7603991",
+      "titre": "Les présidents de la République en chansons : 1981 : quand la chanson croyait au changement"
+     }
+    ],
+    "recent": "2026-12-06T01:37:52+00:00",
+    "couverture": {
+     "etat": "non",
+     "raison": "media"
+    }
+   },
+   {
+    "id": "simulations-reveal-what-governs-particle-motion-as-a-liquid-",
+    "titre": "Simulations reveal what governs particle motion as a liquid approaches the glass transition",
+    "domaine": "sciences",
+    "score": 59.2,
+    "medias": [
+     "Phys.org"
+    ],
+    "liens": [
+     {
+      "source": "Phys.org",
+      "url": "https://phys.org/news/2026-12-simulations-reveal-particle-motion-liquid.html",
+      "titre": "Simulations reveal what governs particle motion as a liquid approaches the glass transition"
+     }
+    ],
+    "recent": "2026-12-05T20:30:01-05:00",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait"
+    },
+    "titre_fr": "Des simulations révèlent ce qui régit le mouvement des particules près de la transition vitreuse",
+    "en_clair": "Des simulations informatiques montrent ce qui contrôle le mouvement des particules lorsqu'un liquide approche de la transition vitreuse. Ces résultats décrivent un phénomène physique précis."
+   },
+   {
+    "id": "ancient-brain-region-reveals-an-evolutionary-home-for-divers",
+    "titre": "Ancient brain region reveals an evolutionary home for diverse neural stem cells",
+    "domaine": "sciences",
+    "score": 59.2,
+    "medias": [
+     "Phys.org"
+    ],
+    "liens": [
+     {
+      "source": "Phys.org",
+      "url": "https://phys.org/news/2026-12-ancient-brain-region-reveals-evolutionary.html",
+      "titre": "Ancient brain region reveals an evolutionary home for diverse neural stem cells"
+     }
+    ],
+    "recent": "2026-12-05T17:00:06-05:00",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait"
+    },
+    "titre_fr": "Une région ancienne du cerveau révèle un foyer évolutif pour diverses cellules souches neurales",
+    "en_clair": "Une étude identifie une région ancienne du cerveau comme étant un foyer évolutif pour différentes cellules souches neurales. Cette découverte concerne l'origine de ces cellules."
+   },
+   {
+    "id": "why-do-animals-investigate-their-dead-horse-study-suggests-a",
+    "titre": "Why do animals investigate their dead? Horse study suggests a surprising answer",
+    "domaine": "sciences",
+    "score": 59.2,
+    "medias": [
+     "Phys.org"
+    ],
+    "liens": [
+     {
+      "source": "Phys.org",
+      "url": "https://phys.org/news/2026-12-animals-dead-horse.html",
+      "titre": "Why do animals investigate their dead? Horse study suggests a surprising answer"
+     }
+    ],
+    "recent": "2026-12-05T17:00:01-05:00",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait"
+    }
+   },
+   {
+    "id": "how-blood-stem-cells-multiply-while-preserving-their-ability",
+    "titre": "How blood stem cells multiply while preserving their ability to transform into other cell types",
+    "domaine": "sciences",
+    "score": 59.2,
+    "medias": [
+     "Phys.org"
+    ],
+    "liens": [
+     {
+      "source": "Phys.org",
+      "url": "https://phys.org/news/2026-12-blood-stem-cells-ability-cell.html",
+      "titre": "How blood stem cells multiply while preserving their ability to transform into other cell types"
+     }
+    ],
+    "recent": "2026-12-05T16:00:01-05:00",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait"
+    }
+   },
+   {
+    "id": "nous-payons-des-decennies-de-recession-de-l-enseignement-des",
+    "titre": "« Nous payons des décennies de récession de l’enseignement des maths » : crise de recrutement dans les écoles d’ingénieurs",
+    "domaine": "france",
+    "score": 59.2,
+    "medias": [
+     "Le Monde"
+    ],
+    "liens": [
+     {
+      "source": "Le Monde",
+      "url": "https://www.lemonde.fr/campus/article/2026/12/05/nous-payons-des-decennies-de-recession-de-l-enseignement-des-maths-crise-de-recrutement-dans-les-ecoles-d-ingenieurs_6818588_4401467.html",
+      "titre": "« Nous payons des décennies de récession de l’enseignement des maths » : crise de recrutement dans les écoles d’ingénieurs"
+     }
+    ],
+    "recent": "2026-12-05T20:00:02+01:00",
+    "couverture": {
+     "etat": "non",
+     "raison": "media"
+    }
+   },
+   {
+    "id": "l-impasse-aux-chimeres-avec-cyril-camus-et-fran-ois-riviere",
+    "titre": "L'impasse aux chimères, avec Cyril Camus et François Rivière",
+    "domaine": "culture",
+    "score": 59.2,
+    "medias": [
+     "France Culture"
+    ],
+    "liens": [
+     {
+      "source": "France Culture",
+      "url": "https://www.radiofrance.fr/franceculture/podcasts/mauvais-genres/l-impasse-aux-chimeres-avec-cyril-camus-et-francois-riviere-6929088",
+      "titre": "L'impasse aux chimères, avec Cyril Camus et François Rivière"
+     }
+    ],
+    "recent": "2026-12-05T19:00:00+00:00",
+    "couverture": {
+     "etat": "non",
+     "raison": "media"
+    }
+   },
+   {
+    "id": "julia-vidit-la-pauvrete-est-absente-des-plateaux-comment-rev",
+    "titre": "Julia Vidit : \"La pauvreté est absente des plateaux. Comment réveiller notre regard ?\"",
+    "domaine": "culture",
+    "score": 59.2,
+    "medias": [
+     "France Culture"
+    ],
+    "liens": [
+     {
+      "source": "France Culture",
+      "url": "https://www.radiofrance.fr/franceculture/podcasts/l-avant-scene/julia-vidit-la-pauvrete-est-absente-des-plateaux-comment-reveiller-notre-regard-5224367",
+      "titre": "Julia Vidit : \"La pauvreté est absente des plateaux. Comment réveiller notre regard ?\""
+     }
+    ],
+    "recent": "2026-12-05T18:46:00+00:00",
+    "couverture": {
+     "etat": "non",
+     "raison": "media"
     }
    },
    {
     "id": "on-a-montre-qu-on-savait-faire-la-fete-en-bretagne-les-oppos",
     "titre": "\"On a montré qu'on savait faire la fête en Bretagne\" : les opposants au Canon français ont manifesté dans le calme à Vannes",
-    "francais": true,
     "domaine": "france",
     "score": 59.2,
     "medias": [
@@ -535,11 +1146,13 @@
     "liens": [
      {
       "source": "Le Monde",
-      "url": "https://www.lemonde.fr/politique/article/2026/12/05/banquet-du-canon-francais-a-vannes-les-convives-ont-pu-participer-sans-encombre-a-l-evenement-la-manifestation-d-opposants-s-est-dispersee-dans-le-calme_6818585_823448.html"
+      "url": "https://www.lemonde.fr/politique/article/2026/12/05/banquet-du-canon-francais-a-vannes-les-convives-ont-pu-participer-sans-encombre-a-l-evenement-la-manifestation-d-opposants-s-est-dispersee-dans-le-calme_6818585_823448.html",
+      "titre": "Banquet du Canon français à Vannes : les convives ont pu participer sans encombre à l’événement, la manifestation d’opposants s’est dispersée « dans le calme »"
      },
      {
       "source": "France Info",
-      "url": "https://www.franceinfo.fr/societe/le-canon-francais/reportage-on-a-montre-qu-on-savait-faire-la-fete-en-bretagne-les-opposants-au-canon-francais-ont-manifeste-dans-le-calme-a-vannes_8316375.html#xtor=RSS-3-[lestitres]"
+      "url": "https://www.franceinfo.fr/societe/le-canon-francais/reportage-on-a-montre-qu-on-savait-faire-la-fete-en-bretagne-les-opposants-au-canon-francais-ont-manifeste-dans-le-calme-a-vannes_8316375.html#xtor=RSS-3-[lestitres]",
+      "titre": "\"On a montré qu'on savait faire la fête en Bretagne\" : les opposants au Canon français ont manifesté dans le calme à Vannes"
      }
     ],
     "recent": "2026-12-05T19:16:54+01:00",
@@ -549,9 +1162,71 @@
     }
    },
    {
+    "id": "avec-monsieur-et-les-siens-la-journaliste-emilie-lanez-plong",
+    "titre": "Avec « Monsieur et les siens », la journaliste Emilie Lanez plonge dans les secrets de la famille Arnault",
+    "domaine": "culture",
+    "score": 59.2,
+    "medias": [
+     "Le Monde"
+    ],
+    "liens": [
+     {
+      "source": "Le Monde",
+      "url": "https://www.lemonde.fr/idees/article/2026/12/05/avec-monsieur-et-les-siens-la-journaliste-emilie-lanez-plonge-dans-les-secrets-de-la-famille-arnault_6818583_3232.html",
+      "titre": "Avec « Monsieur et les siens », la journaliste Emilie Lanez plonge dans les secrets de la famille Arnault"
+     }
+    ],
+    "recent": "2026-12-05T19:00:11+01:00",
+    "couverture": {
+     "etat": "non",
+     "raison": "media"
+    }
+   },
+   {
+    "id": "nearly-10-000-patients-reveal-what-really-works-for-knee-art",
+    "titre": "Nearly 10,000 patients reveal what really works for knee arthritis pain",
+    "domaine": "sciences",
+    "score": 59.2,
+    "medias": [
+     "ScienceDaily"
+    ],
+    "liens": [
+     {
+      "source": "ScienceDaily",
+      "url": "https://www.sciencedaily.com/releases/2026/12/261202040559.htm",
+      "titre": "Nearly 10,000 patients reveal what really works for knee arthritis pain"
+     }
+    ],
+    "recent": "2026-12-05T12:50:11-05:00",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait"
+    }
+   },
+   {
+    "id": "scientists-finally-crack-the-secret-code-of-a-400-year-old-s",
+    "titre": "Scientists finally crack the secret code of a 400-year-old shipwreck lock",
+    "domaine": "sciences",
+    "score": 59.2,
+    "medias": [
+     "ScienceDaily"
+    ],
+    "liens": [
+     {
+      "source": "ScienceDaily",
+      "url": "https://www.sciencedaily.com/releases/2026/12/261201005910.htm",
+      "titre": "Scientists finally crack the secret code of a 400-year-old shipwreck lock"
+     }
+    ],
+    "recent": "2026-12-05T11:49:51-05:00",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait"
+    }
+   },
+   {
     "id": "droits-tv-en-ligue-1-quelle-relation-entre-disney-et-les-aut",
     "titre": "Droits TV en Ligue 1: quelle relation entre Disney+ et les autres acteurs du marché français?",
-    "francais": true,
     "domaine": "economie",
     "score": 59.2,
     "medias": [
@@ -563,15 +1238,18 @@
     "liens": [
      {
       "source": "Libération",
-      "url": "https://www.liberation.fr/economie/medias/droits-tv-de-la-ligue-1-beinsports-et-disney-ont-depose-une-offre-20261203_WS7BPMDCDJAQHMNTAE2CT7GICA/"
+      "url": "https://www.liberation.fr/economie/medias/droits-tv-de-la-ligue-1-beinsports-et-disney-ont-depose-une-offre-20261203_WS7BPMDCDJAQHMNTAE2CT7GICA/",
+      "titre": "Droits TV de la Ligue 1 : BeInSports et Disney+ ont déposé une offre"
      },
      {
       "source": "France Info",
-      "url": "https://www.franceinfo.fr/sports/foot/ligue-1/la-decision-pour-l-appel-d-offres-des-droits-tv-de-la-ligue-1-reportee-de-plusieurs-jours-par-la-ligue-de-football-professionnel_8315460.html#xtor=RSS-3-%5Bsports%5D"
+      "url": "https://www.franceinfo.fr/sports/foot/ligue-1/la-decision-pour-l-appel-d-offres-des-droits-tv-de-la-ligue-1-reportee-de-plusieurs-jours-par-la-ligue-de-football-professionnel_8315460.html#xtor=RSS-3-%5Bsports%5D",
+      "titre": "La décision pour l'appel d'offres des droits TV de la Ligue 1 reportée de plusieurs jours par la Ligue de football professionnel"
      },
      {
       "source": "20 Minutes",
-      "url": "https://www.20minutes.fr/societe/4268066-20261205-droits-tv-l1-disney-propose-environ-280-millions-euros-annuels-plus-bein?at_medium=display&at_campaign=149"
+      "url": "https://www.20minutes.fr/societe/4268066-20261205-droits-tv-l1-disney-propose-environ-280-millions-euros-annuels-plus-bein?at_medium=display&at_campaign=149",
+      "titre": "Droits TV de la L1 : Disney+ a proposé environ 280 millions d’euros annuels, plus que BeIN"
      }
     ],
     "recent": "2026-12-05T16:15:14+00:00",
@@ -579,6 +1257,78 @@
      "etat": "file",
      "date": null,
      "titre": "Ligue 1 : le foot français peut-il survivre à l'effondrement de ses droits TV ?"
+    },
+    "titre_fr": "Disney+ et BeInSports déposent une offre pour les droits TV de la Ligue 1, décision reportée",
+    "en_clair": "Disney+ et BeInSports ont déposé une offre pour les droits de diffusion de la Ligue 1, avec une proposition annuelle d'environ 280 millions d'euros de la part de Disney+. La Ligue de football professionnel a reporté de plusieurs jours sa décision sur cet appel d'offres."
+   },
+   {
+    "id": "budget-2027-le-rn-pret-a-laisser-passer-le-projet-de-sebastien-lecornu",
+    "titre": "Budget 2027 : le RN prêt à laisser passer le projet de Sébastien Lecornu",
+    "domaine": "france",
+    "score": 0.0,
+    "medias": [],
+    "liens": [],
+    "recent": "",
+    "couverture": {
+     "etat": "traite",
+     "date": "2026-09-13",
+     "titre": "Budget 2027 : le gouvernement Lecornu va-t-il tenir cet automne ?"
+    }
+   },
+   {
+    "id": "l-interminable-chantier-de-la-reforme-du-lycee-en-toile-de-fond-du-mouvement-lyc",
+    "titre": "L’interminable chantier de la réforme du lycée en toile de fond du mouvement lycéen",
+    "domaine": "france",
+    "score": 0.0,
+    "medias": [],
+    "liens": [],
+    "recent": "",
+    "couverture": {
+     "etat": "traite",
+     "date": "2026-10-20",
+     "titre": "Mobilisation lycéenne : le mouvement peut-il arracher une refonte de Parcoursup ?"
+    }
+   },
+   {
+    "id": "affaire-nvidia-le-groupe-reconnait-des-faiblesses-importantes-dans-ses-controles",
+    "titre": "Affaire Nvidia : le groupe reconnaît des « faiblesses importantes » dans ses contrôles internes ; Donald Trump continue de soutenir Jensen Huang",
+    "domaine": "economie",
+    "score": 0.0,
+    "medias": [],
+    "liens": [],
+    "recent": "",
+    "couverture": {
+     "etat": "traite",
+     "date": "2026-11-19",
+     "titre": "Nvidia : la démission de Jensen Huang fait-elle craquer la bulle de l'IA ?"
+    }
+   },
+   {
+    "id": "j-aurais-du-etre-plus-prudent-bouscule-par-les-senateurs-americains-jensen-huang",
+    "titre": "« J’aurais dû être plus prudent » : bousculé par les sénateurs américains, Jensen Huang reconnaît que les puces Nvidia ont fait l’objet d’un trafic vers la Chine",
+    "domaine": "economie",
+    "score": 0.0,
+    "medias": [],
+    "liens": [],
+    "recent": "",
+    "couverture": {
+     "etat": "traite",
+     "date": "2026-11-19",
+     "titre": "Nvidia : la démission de Jensen Huang fait-elle craquer la bulle de l'IA ?"
+    }
+   },
+   {
+    "id": "l-arabie-saoudite-accuse-les-houthistes-d-avoir-frappe-le-centre-de-sa-capitale-",
+    "titre": "L’Arabie saoudite accuse les houthistes d’avoir frappé le centre de sa capitale, Riyad, une première",
+    "domaine": "geopolitique",
+    "score": 0.0,
+    "medias": [],
+    "liens": [],
+    "recent": "",
+    "couverture": {
+     "etat": "traite",
+     "date": "2026-11-16",
+     "titre": "Houthistes : l'Arabie saoudite peut-elle éviter l'escalade régionale ?"
     }
    }
   ]
