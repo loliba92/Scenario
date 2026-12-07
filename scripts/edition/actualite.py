@@ -207,7 +207,17 @@ def construire_item(cand: dict, prochains: list[dict], archives: list[dict] | No
         "recent": cand.get("date_la_plus_recente") or "",
         "date": date_actualite(cand.get("date_la_plus_recente") or "", jour),
         "couverture": couverture(cand, prochains, archives),
+        "note": note_importance(cand),
     }
+
+
+def note_importance(cand: dict) -> int:
+    """Importance de 1 à 5 donnée par la veille (0 si le passage n'en contient pas : ancien format)."""
+    try:
+        n = int((cand.get("dossier") or {}).get("importance") or 0)
+    except (TypeError, ValueError):
+        return 0
+    return n if 1 <= n <= 5 else 0
 
 
 def item_deja_traite(entree: dict, archives: list[dict], jour: str = "") -> dict | None:
@@ -271,10 +281,11 @@ def marquer_importance(items: list[dict], forcee: str | None = None) -> None:
     data/actualite-une.json passe « À la une » sans toucher au HTML."""
     def poids(it):
         etat = (it.get("couverture") or {}).get("etat")
-        return (etat in ("prevu", "traite") and bool(it.get("liens")), it.get("score", 0))
+        return (it.get("note", 0), etat in ("prevu", "traite") and bool(it.get("liens")), it.get("score", 0))
     for it in items:
         etat = (it.get("couverture") or {}).get("etat")
-        it["importance"] = "haute" if it.get("score", 0) >= 80 or (etat in ("prevu", "traite") and it.get("liens")) else "normale"
+        it["importance"] = "haute" if (it.get("note", 0) >= 4 or it.get("score", 0) >= 80
+                                       or (etat in ("prevu", "traite") and it.get("liens"))) else "normale"
         it["une"] = False
     candidats = [it for it in items if it.get("liens")]
     choisi = next((it for it in candidats if forcee and it["id"] == forcee), None)
@@ -584,6 +595,10 @@ def carte(item: dict, aujourdhui: dt.date, une: bool = False) -> str:
          '<div class="nw-meta">', f'<span class="nw-tag">{e(DOMAINES[dom])}</span>']
     if date and date_longue(date):
         h.append(f'<time class="nw-date" datetime="{e(date)}">{e(date_longue(date))}</time>')
+    note = item.get("note") or 0
+    if note:
+        h.append(f'<span class="nw-imp" title="Importance {note} sur 5" aria-label="Importance {note} sur 5">'
+                 f'<span class="nw-imp-n">Importance</span>{"●" * note}<i>{"●" * (5 - note)}</i></span>')
     if c["etat"] != "non":
         h.append(f'<span class="nw-flag nw-flag-{STATUTS[c["etat"]]}">✓ Sur Scénario</span>')
     h.append("</div>")
@@ -690,7 +705,7 @@ def export_plat(donnees: dict) -> list[dict]:
                 "domaine": DOMAINES[it["domaine"]], "domaine_slug": it["domaine"], "date": it.get("date") or j,
                 "resume": it.get("en_clair") or "", "source": ", ".join(it["medias"][:3]),
                 "liens": [l["url"] for l in it["liens"]],
-                "une": bool(it.get("une")) and j == donnees["genere_le"], "importance": it.get("importance", "normale"),
+                "une": bool(it.get("une")) and j == donnees["genere_le"], "importance": it.get("importance", "normale"), "importance_note": it.get("note") or None,
                 "scenario_existe": existe, "scenario_url": f"archives/{c['date']}.html" if existe else None,
                 "scenario_statut": STATUTS[c["etat"]], "scenario_date": c.get("date"),
             }
@@ -813,6 +828,9 @@ CSS_PAGE = """
   .nw[data-etat="file"]{ border-color:var(--stable); }
   .nw[data-sc="non"]:not(.nw-une){ background:transparent; }
   .nw[data-sc="non"] .nw-titre{ color:var(--paper-dim); }
+  .nw-imp{ font-size:.62rem; letter-spacing:.12em; color:var(--gold); white-space:nowrap; }
+  .nw-imp i{ font-style:normal; color:var(--hairline); }
+  .nw-imp-n{ font-family:"JetBrains Mono",monospace; font-size:.62rem; letter-spacing:.06em; text-transform:uppercase; color:var(--paper-dim); margin-right:6px; }
   .nw-flag{ margin-left:auto; font-family:"JetBrains Mono",monospace; font-size:.68rem; font-weight:700; letter-spacing:.05em; text-transform:uppercase; border-radius:99px; padding:3px 10px; color:var(--ink); white-space:nowrap; }
   .nw-flag-publie{ background:var(--favorable); }
   .nw-flag-prevu{ background:var(--gold); }
