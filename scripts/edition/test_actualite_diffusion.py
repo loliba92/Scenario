@@ -156,3 +156,36 @@ class PictoTest(unittest.TestCase):
     def test_picto_sur_les_cartes_de_la_page(self):
         h = d.a.carte(item("z", 3, "sport"), dt.date(2026, 12, 7))
         self.assertRegex(h, r'<span class="nw-tag"><svg class="dm-ic"[^>]*>.*?</svg>Sport</span>')
+
+
+class ImportanceTest(unittest.TestCase):
+    J = dt.date(2026, 12, 7)
+
+    def test_niveaux(self):
+        n = d.a.niveau_importance
+        self.assertEqual(n({"note": 5}), 3)
+        self.assertEqual(n({"note": 4}), 2)
+        self.assertEqual(n({"note": 2, "score": 95}), 1)          # la note de la veille prime sur la reprise par la presse
+        self.assertEqual(n({"note": 0, "score": 90}), 3)          # sans note (ancien format) : la reprise par la presse
+        self.assertEqual(n({"note": 0, "score": 60, "importance": "haute"}), 2)
+        self.assertEqual(n({"une": True, "note": 1}), 3)
+        self.assertEqual(n({}), 1)
+
+    def test_carte_icone_et_libelle(self):
+        h = d.a.carte(item("z", 5, "sport"), self.J)
+        self.assertIn('data-imp="3"', h)
+        self.assertIn('<span class="visually-hidden">Importance : </span>Majeur</span>', h)
+        self.assertEqual(h.count('class="vide"'), 0)
+        h1 = d.a.carte(item("y", 1, "sport"), self.J)
+        self.assertIn("Courant", h1)
+        self.assertEqual(h1.count('class="vide"'), 2)
+
+    def test_filtre_importance_et_compteurs(self):
+        don = {"genere_le": "2026-12-07", "jours": {"2026-12-07": [item("a", 5), item("b", 4, "sport"), item("c", 2, "sport"), item("e", 1)]}}
+        page = d.a.rendre_contenu(don)
+        self.assertIn('role="group" aria-labelledby="t-imp"', page)
+        self.assertRegex(page, r'data-imp="1" aria-pressed="true">Toutes<span class="n">4</span>')
+        self.assertRegex(page, r'data-imp="2" aria-pressed="false">Importantes<span class="n">2</span>')
+        self.assertRegex(page, r'data-imp="3" aria-pressed="false">Majeures<span class="n">1</span>')
+        self.assertIn("importance", d.a.JS_FILTRE)
+        self.assertIn("Aucune actualité pour ce filtre.", page)
