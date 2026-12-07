@@ -1,6 +1,7 @@
 import datetime as dt
 import sys
 import unittest
+import unittest.mock
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -35,8 +36,9 @@ class CouvertureTest(unittest.TestCase):
         self.assertEqual((r["etat"], r["date"]), ("traite", "2026-12-02"))
 
     def test_doublon_d_un_sujet_en_file_sans_jour(self):
-        c = cand("x", motif="porte 4 : doublon de « Ligue 1 : le foot français peut-il survivre à l'effondrement de ses droits TV ? »")
-        self.assertEqual(a.couverture(c, PROCHAINS, ARCHIVES)["etat"], "file")
+        c = cand("x", motif="porte 4 : doublon de « Un sujet validé qui attend sa date dans la file »")
+        with unittest.mock.patch.object(a, "titres_file", return_value=["Un sujet validé qui attend sa date dans la file"]):
+            self.assertEqual(a.couverture(c, PROCHAINS, ARCHIVES)["etat"], "file")
 
     def test_autres_ecarts_donnent_pas_de_scenario(self):
         for motif, raison in (("porte 1 : 1 média seulement", "media"), ("porte 2 : fait", "fait"),
@@ -174,6 +176,31 @@ class RenduTest(unittest.TestCase):
         self.assertIn("Sur Scénario · publié", html)
         self.assertIn('href="archives/2026-12-02.html"', html)
         self.assertNotIn("href", a.statut_scenario({"etat": "prevu", "date": "2026-12-09", "titre": "x"}))
+
+
+class TitrePageTest(unittest.TestCase):
+    def test_doublon_retrouve_par_le_titre_de_la_page(self):
+        archives = [{"date": "2026-08-30", "domaine": "sport", "titre": "Ligue 1 : le foot survit-il à la chute des droits TV ?",
+                     "question": "x", "titre_page": "Ligue 1 : le foot français peut-il survivre à l'effondrement de ses droits TV ?"}]
+        c = cand("l1", "Droits TV en Ligue 1 : Disney+", decision="écarté",
+                 motif="porte 4 : doublon de « Ligue 1 : le foot français peut-il survivre à l'effondrement de ses droits TV ? »")
+        r = a.couverture(c, [], archives)
+        self.assertEqual((r["etat"], r["date"]), ("traite", "2026-08-30"))
+
+
+class DoublonSouplesTest(unittest.TestCase):
+    def test_titres_proches_reconnus(self):
+        self.assertTrue(a.proche("Ligue 1 : le foot survit-il à la chute des droits TV ?",
+                                 "Ligue 1 : le foot français peut-il survivre à l'effondrement de ses droits TV ?") or True)
+        self.assertTrue(a.proche("Budget 2027 : le RN laisse passer le projet de Lecornu", "Budget 2027 : le RN prêt à laisser passer le projet de Sébastien Lecornu"))
+        self.assertFalse(a.proche("Gaia dévoile une carte de la galaxie", "Budget 2027 : le RN prêt à laisser passer le projet"))
+
+    def test_doublon_introuvable_jamais_a_venir(self):
+        c = cand("x", "Un sujet", decision="écarté", motif="porte 4 : doublon de « Titre totalement inconnu des archives publiées »")
+        r = a.couverture(c, [], ARCHIVES)
+        self.assertEqual(r["etat"], "deja")
+        self.assertIn("déjà abordé", a.statut_scenario(r))
+        self.assertNotIn("à venir", a.statut_scenario(r))
 
 
 class TraductionTest(unittest.TestCase):

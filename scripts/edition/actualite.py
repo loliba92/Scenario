@@ -22,6 +22,7 @@ Usage : OPENROUTER_API_KEY=… python3 scripts/edition/actualite.py
 from __future__ import annotations
 
 import argparse
+import difflib
 import datetime as dt
 import html
 import json
@@ -97,14 +98,51 @@ def meme_titre(a: str, b: str) -> bool:
     return na == nb or na.startswith(nb) or nb.startswith(na)
 
 
+def proche(a: str, b: str) -> bool:
+    """Deux titres désignent très probablement le même sujet : égaux, début l'un de l'autre, ou assez de mots significatifs
+    (5 lettres et plus) en commun, ou textes très proches. Plus souple que meme_titre, pour ne pas rater une édition déjà publiée."""
+    if meme_titre(a, b):
+        return True
+    ka, kb = mots_cles(a), mots_cles(b)
+    if ka and kb:
+        commun = len(ka & kb)
+        if commun >= 3 and commun / min(len(ka), len(kb)) >= 0.6:
+            return True
+    return difflib.SequenceMatcher(None, norm(a), norm(b)).ratio() >= 0.8
+
+
+def titres_file() -> list[str]:
+    """Titres des sujets de la file pas encore publiés (data/sujets.json)."""
+    donnees = charger_json(ROOT / "data" / "sujets.json", {})
+    titres = []
+    for sec in donnees.get("sections") or []:
+        for ent in sec.get("entrees") or []:
+            if ent.get("type") == "sujet" and ent.get("statut") != "publie" and ent.get("titre"):
+                titres.append(ent["titre"])
+    return titres
+
+
 def lien_sur(url: str) -> bool:
     return bool(re.match(r"https?://[^\s\"'<>]+$", url or ""))
+
+
+def titre_page(date: str) -> str:
+    """Titre exact (« headline ») de la page de l'édition : la veille le cite parfois tel quel, différent de celui de archives.html."""
+    try:
+        debut = (ROOT / "archives" / f"{date}.html").read_text(encoding="utf-8")[:30000]
+    except OSError:
+        return ""
+    m = re.search(r'"headline"\s*:\s*"((?:[^"\\]|\\.)*)"', debut)
+    return html.unescape(json.loads(f'"{m.group(1)}"')) if m else ""
 
 
 def charger_archives() -> list[dict]:
     try:
         import connexes
-        return connexes.charger_archives()
+        editions = connexes.charger_archives()
+        for ed in editions:
+            ed["titre_page"] = titre_page(ed["date"])
+        return editions
     except Exception:        # sans archives, on ne sait pas dire « déjà traité » : on reste prudent
         return []
 
@@ -146,12 +184,16 @@ def couverture(cand: dict, prochains: list[dict], archives: list[dict]) -> dict:
     if m:
         ref = m.group(1)
         for e in archives:
-            if meme_titre(e.get("titre", ""), ref) or meme_titre(e.get("question", ""), ref):
+            if (proche(e.get("titre", ""), ref) or proche(e.get("question", ""), ref)
+                    or (e.get("titre_page") and proche(e["titre_page"], ref))):
                 return {"etat": "traite", "date": e["date"], "titre": e.get("titre") or ref}
         date = prevu_pour(ref)
         if date:
             return {"etat": "prevu", "date": date, "titre": ref}
-        return {"etat": "file", "date": None, "titre": ref}
+        if any(proche(t, ref) for t in titres_file()):
+            return {"etat": "file", "date": None, "titre": ref}
+        # Le pipeline dit « déjà connu » mais l'édition reste introuvable : jamais « à venir » (faux), on dit « déjà abordé ».
+        return {"etat": "deja", "date": None, "titre": ref}
     if motif.startswith("porte 1"):
         return {"etat": "non", "raison": "media"}
     if motif.startswith("porte 5"):
@@ -555,7 +597,7 @@ def verdict(item: dict, aujourdhui: dt.date) -> dict:
     return c
 
 
-STATUTS = {"traite": "publie", "prevu": "prevu", "file": "veille", "non": "veille"}
+STATUTS = {"traite": "publie", "deja": "publie", "prevu": "prevu", "file": "veille", "non": "veille"}
 
 
 def date_longue(iso: str) -> str:
@@ -575,6 +617,9 @@ def statut_scenario(c: dict) -> str:
         return ('<div class="st st-publie"><div class="st-corps"><b>Sur Scénario · publié</b>'
                 f'<span class="st-q">Édition du {e(quand)}</span>{sous}</div>'
                 f'<a class="st-btn" href="archives/{e(c["date"])}.html">Lire le scénario</a></div>')
+    if etat == "deja":
+        return ('<div class="st st-publie"><div class="st-corps"><b>Sur Scénario · déjà abordé</b>'
+                f'<span class="st-q">Sujet déjà traité dans une édition</span>{sous}</div></div>')
     if etat == "prevu":
         return ('<div class="st st-prevu"><div class="st-corps">'
                 f'<b>Sur Scénario · prévu le {e(jour_long(date_iso(c["date"])))}</b>{sous}</div></div>')
@@ -908,6 +953,10 @@ def main(argv=None) -> int:
         traduire_titres(donnees)
         n = expliquer(donnees)
         print(f"Explications obtenues : {n}")
+    for j in donnees["jours"].values():
+        for it in j:
+            if (it.get("couverture") or {}).get("etat") == "deja":
+                print(f"ATTENTION : doublon sans édition retrouvée — « {it['couverture'].get('titre', '')[:90]} » (à rapprocher à la main)")
     bilan = ", ".join(f"{j} : {len(v)}" for j, v in sorted(donnees["jours"].items(), reverse=True))
     print(f"Sujets par jour — {bilan}")
     if args.dry_run:
