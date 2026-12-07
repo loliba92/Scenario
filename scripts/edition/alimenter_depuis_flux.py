@@ -273,7 +273,7 @@ def traiter(data, doc, today, dry_run, ctx):
             else:
                 ok, motif = appliquer_portes(final, c, ctx)
         entree = {"rang": c["rang"], "titre_brut": c["titre_brut"], "score": c["score"]["total"], "domaine": final,
-                  "medias": c["medias"], "decision": "ajouté" if ok else "écarté", "motif": motif}
+                  "medias": c["medias"], "importance": imp, "decision": "ajouté" if ok else "écarté", "motif": motif}
         c["decision"], c["motif"], c["domaine"] = entree["decision"], motif, final
         if ok:
             if force:
@@ -367,7 +367,7 @@ def main(argv=None):
         print(f"{domaine} : {sum(1 for x in xs if x['decision'] == 'ajouté')} ajouté(s) sur {len(xs)} examiné(s)")
     for x in journal:
         if x["decision"] == "ajouté" or x["motif"].startswith("porte"):
-            print(f"   {'+' if x['decision'] == 'ajouté' else '-'} [{x['domaine'] or 'aucun'}] {x['titre_brut'][:75]} → {x['motif'] or 'OK'}")
+            print(f"   {'+' if x['decision'] == 'ajouté' else '-'} [{x['domaine'] or 'aucun'}] (importance {x['importance']}) {x['titre_brut'][:75]} → {x['motif'] or 'OK'}")
     if ajoutes:
         print("\nSujets retenus :")
         for a in ajoutes:

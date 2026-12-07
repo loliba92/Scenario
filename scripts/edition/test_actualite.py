@@ -203,6 +203,24 @@ class DoublonSouplesTest(unittest.TestCase):
         self.assertNotIn("à venir", a.statut_scenario(r))
 
 
+class RubriquesTest(unittest.TestCase):
+    def test_sujet_sans_rubrique_en_recoit_une(self):
+        d = a.fusionner({}, veille(candidats=[cand("k", "Un attentat fait douze morts dans un marché")]), ARCHIVES)
+        it = d["jours"]["2026-12-06"][0]
+        it["domaine"] = "autre"
+        appel = lambda prompt: {"items": [{"id": "k", "matiere": "international"}]}
+        self.assertEqual(a.classer_domaines(d, appel=appel, journal=lambda *_: None), 1)
+        self.assertEqual(it["domaine"], "international")
+
+    def test_rubrique_inconnue_ou_autre_refusee(self):
+        d = a.fusionner({}, veille(candidats=[cand("k", "Un fait")]), ARCHIVES)
+        it = d["jours"]["2026-12-06"][0]
+        it["domaine"] = "autre"
+        for m in ("autre", "n'importe quoi", None):
+            self.assertEqual(a.classer_domaines(d, appel=lambda p, m=m: {"items": [{"id": "k", "matiere": m}]}, journal=lambda *_: None), 0)
+        self.assertEqual(it["domaine"], "autre")
+
+
 class TraductionTest(unittest.TestCase):
     def test_detection_de_la_langue(self):
         self.assertTrue(a.est_anglais("Gaia unveils two-billion-star map of our galaxy and beyond"))

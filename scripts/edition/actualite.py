@@ -305,6 +305,8 @@ def fusionner(histo: dict, veille: dict, archives: list[dict] | None = None) -> 
                         it[cle] = ancien[cle]
             elif ancien.get("titre_fr") and not it.get("titre_fr"):     # titre traduit seul, sans explication
                 it["titre_fr"] = ancien["titre_fr"]
+            if it.get("domaine") == "autre" and ancien.get("domaine") in DOMAINES and ancien["domaine"] != "autre":
+                it["domaine"] = ancien["domaine"]       # rubrique déjà attribuée par le modèle
     marquer_importance(items, une_forcee())
     jours[jour] = items
     gardes = sorted(jours, reverse=True)[:JOURS_CONSERVES]
@@ -457,6 +459,49 @@ def traduire_titres(donnees: dict, appel=None, journal=print) -> int:
                     it["titre_fr"] = t
                     faits += 1
     journal(f"Titres traduits : {faits} sur {len(a_faire)}")
+    return faits
+
+
+def prompt_domaines(lot: list[dict]) -> str:
+    blocs = "\n".join(f'- id={it["id"]} | {it.get("titre_fr") or it["titre"]}' for it in lot)
+    return ("Classe chaque titre de presse dans la rubrique la plus proche, parmi : international, politique-institutions, "
+            "economie-entreprises, sciences-environnement, tech-numerique, culture-divertissement, sport. "
+            "Choisis toujours UNE rubrique, même pour un fait divers : prends la plus proche "
+            "(un attentat ou une guerre : international ; une affaire judiciaire française : politique-institutions ; "
+            "un accident, une santé publique, la météo : sciences-environnement).\n\nTitres :\n" + blocs +
+            '\n\nRéponds uniquement en JSON : {"items":[{"id":"…","matiere":"…"}]}')
+
+
+def classer_domaines(donnees: dict, appel=None, journal=print) -> int:
+    """Donne une rubrique du site à chaque sujet resté sans rubrique (« Autres actualités »)."""
+    a_faire = [it for j in donnees["jours"] for it in donnees["jours"][j] if it.get("domaine") == "autre"]
+    if not a_faire:
+        return 0
+    if appel is None:
+        cle = os.environ.get("OPENROUTER_API_KEY")
+        if not cle:
+            journal("Pas de clé OPENROUTER_API_KEY : sujets sans rubrique laissés en « Autres actualités ».")
+            return 0
+        try:
+            appel = _appel_modele(MODELE, cle)
+        except Exception as err:        # noqa: BLE001
+            journal(f"Modèle indisponible ({type(err).__name__}) : rubriques non attribuées.")
+            return 0
+    faits = 0
+    for debut in range(0, len(a_faire), 25):
+        lot = a_faire[debut:debut + 25]
+        try:
+            res = appel(prompt_domaines(lot))
+        except Exception as err:        # noqa: BLE001 — jamais bloquant
+            journal(f"Rubriques : lot ignoré ({type(err).__name__}: {str(err)[:120]})")
+            continue
+        par_id = {str(x.get("id")): x for x in (res or {}).get("items", []) if isinstance(x, dict)}
+        for it in lot:
+            m = par_id.get(it["id"], {}).get("matiere")
+            if m in DOMAINES and m != "autre":
+                it["domaine"] = m
+                faits += 1
+    journal(f"Rubriques attribuées : {faits} sur {len(a_faire)}")
     return faits
 
 
@@ -951,6 +996,7 @@ def main(argv=None) -> int:
     donnees = fusionner(charger_json(HISTORIQUE, {}), veille)
     if not args.sans_modele and not args.dry_run:
         traduire_titres(donnees)
+        classer_domaines(donnees)
         n = expliquer(donnees)
         print(f"Explications obtenues : {n}")
     for j in donnees["jours"].values():
