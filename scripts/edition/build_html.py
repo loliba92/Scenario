@@ -1049,7 +1049,32 @@ def build_archive_entry(repo_root, edition_id, path, image_path_prefix="", domai
         else f"{image_path_prefix}assets/social/og-image-v2.png"
     )
     return {"edition_id": edition_id, "date_str": date_str, "title": title, "image_url": image_url,
-            "domain": domain, "question": question}
+            "domain": domain, "question": question, "scenarios": extract_scenarios(text)}
+
+
+_CARTE_SCENARIO = re.compile(r'<article class="card" data-kind="(favorable|stable|degrade)">.*?<div class="gauge-num">(\d{1,3})%</div>.*?<h3>(.*?)</h3>', re.S)
+
+
+def extract_scenarios(text):
+    """Les trois scénarios d'une édition (type, probabilité, titre), lus dans ses cartes. [] si la page n'en a pas."""
+    vus = []
+    for kind, pct, h3 in _CARTE_SCENARIO.findall(text or ""):
+        titre = html.unescape(re.sub(r"<[^>]+>", "", h3)).strip()
+        if titre and kind not in [v["kind"] for v in vus]:
+            vus.append({"kind": kind, "pct": int(pct), "titre": titre})
+    return vus if len(vus) == 3 else []
+
+
+def scenarios_du_contenu(content):
+    """Les trois scénarios de l'édition du jour, lus dans le contenu généré (content["cards"]).
+    Jamais bloquant : au moindre doute, [] et l'accueil s'affiche sans les barres de probabilité."""
+    try:
+        sc = [{"kind": k, "pct": int(str(content["cards"][k]["pct"]).strip().rstrip("%").strip()),
+               "titre": html.unescape(re.sub(r"<[^>]+>", "", content["cards"][k]["h3"])).strip()}
+              for k in ("favorable", "stable", "degrade")]
+        return sc if all(0 <= x["pct"] <= 100 and x["titre"] for x in sc) else []
+    except Exception:  # noqa: BLE001
+        return []
 
 
 def get_latest_archives(repo_root, before_date_str, count=4, archives_dir="archives",
@@ -1310,6 +1335,89 @@ def build_featured_article(article, lang="fr", theme_link_base=None):
 </section>'''
 
 
+SCENARIO_NOMS = {"favorable": "Favorable", "stable": "Stable", "degrade": "Dégradé"}
+
+
+def build_dernier_scenario(article, theme_link_base=None):
+    """Accueil FR (proposition A, 7 décembre 2026) : « Le dernier scénario ». Image à gauche ; à droite le domaine,
+    le titre, la question, puis les trois scénarios avec leur probabilité en barre, et « Lire le scénario ».
+    Garde la balise <section class="featured-article"> : les encadrés de l'accueil s'y repèrent."""
+    lien = f'archives/{article.get("edition_id", article["date_str"])}.html'
+    meta = (display_domain(article["domain"]) + " · " if article.get("domain") else "") + _format_date_short(article["date_str"], "fr")
+    question = f'\n      <p class="hs-q">{fr_typo(article["question"])}</p>' if article.get("question") else ""
+    barres = ""
+    if article.get("scenarios"):
+        lignes = "".join(
+            f'<li class="hs-{sc["kind"]}"><span class="hs-nom">{SCENARIO_NOMS[sc["kind"]]}</span>'
+            f'<span class="hs-barre" aria-hidden="true"><i style="width:{max(0, min(100, sc["pct"]))}%"></i></span>'
+            f'<span class="hs-p">{sc["pct"]}&nbsp;%</span><span class="hs-t">{fr_typo(sc["titre"])}</span></li>'
+            for sc in article["scenarios"])
+        barres = f'\n      <ul class="hs-sc" aria-label="Les trois scénarios et leur probabilité">{lignes}</ul>'
+    domaine = ""
+    if theme_link_base and article.get("domain"):
+        slug = DOMAIN_THEME_SLUGS.get(article["domain"])
+        if slug:
+            domaine = f'\n      <a class="hs-dom" href="{theme_link_base}{slug}.html">Tous les sujets «&nbsp;{display_domain(article["domain"])}&nbsp;»</a>'
+    return f'''<section class="featured-article" id="dernier-scenario">
+  <div class="wrap hs-une">
+    <a class="hs-img" href="{lien}" tabindex="-1" aria-hidden="true"><img src="{article["image_url"]}" alt="" fetchpriority="high"></a>
+    <div class="hs-corps">
+      <h2 class="section-label hs-lab">Le dernier scénario</h2>
+      <p class="hs-meta">{meta}</p>
+      <h3 class="hs-titre"><a href="{lien}">{fr_typo(article["title"])}</a></h3>{question}{barres}
+      <div class="hs-actions"><a class="hs-cta" href="{lien}">Lire le scénario <span aria-hidden="true">→</span></a>{domaine}</div>
+    </div>
+  </div>
+</section>'''
+
+
+def build_duo(bloc_actualite, bloc_signaux):
+    """Accueil FR : « L'actualité » et « Calendrier des signaux » côte à côte sur ordinateur, l'un sous l'autre sur téléphone.
+    Chaque encadré garde ses repères : ses scripts le remplacent sur place (actualite_diffusion.py, a_venir/accueil.py)."""
+    gauche = bloc_actualite or "<!-- actualite:start -->\n<!-- actualite:end -->"
+    droite = bloc_signaux or "<!-- a-venir:start -->\n<!-- a-venir:end -->"
+    return f'''<section class="home-duo" aria-label="L'actualité et le calendrier des signaux">
+  <div class="wrap home-duo-grille">
+<div class="home-duo-col">
+{gauche}
+</div>
+<div class="home-duo-col">
+{droite}
+</div>
+  </div>
+</section>'''
+
+
+def build_precedents(articles):
+    """Accueil FR : les 4 scénarios précédents, image et titre."""
+    if not articles:
+        return ""
+    cartes = "".join(
+        f'''<li><a href="archives/{a.get("edition_id", a["date_str"])}.html"><img src="{a["image_url"]}" alt="" loading="lazy" decoding="async">
+      <span class="hp-m">{(display_domain(a["domain"]) + " · ") if a.get("domain") else ""}{_format_date_short(a["date_str"], "fr")}</span>
+      <span class="hp-t">{fr_typo(a["title"])}</span></a></li>''' for a in articles)
+    return f'''<section class="home-prec" id="dernieres-editions" aria-labelledby="t-prec">
+  <div class="wrap">
+    <div class="hp-entete"><h2 class="section-label" id="t-prec">Les scénarios précédents</h2><a class="hp-tout" href="archives.html">Tout voir →</a></div>
+    <ul class="hp-liste">{cartes}</ul>
+  </div>
+</section>'''
+
+
+ACCUEIL_CSS_START, ACCUEIL_CSS_END = "/* accueil-editorial:start */", "/* accueil-editorial:end */"
+
+
+def injecter_css_accueil(style_block):
+    """Place la feuille de style de l'accueil éditorial (accueil_editorial.css) dans le <style>, une seule fois."""
+    css = (Path(__file__).resolve().parent / "accueil_editorial.css").read_text(encoding="utf-8")
+    nouveau = f"  {ACCUEIL_CSS_START}\n{css.rstrip()}\n  {ACCUEIL_CSS_END}\n"
+    motif = re.compile(r"[ \t]*" + re.escape(ACCUEIL_CSS_START) + r".*?" + re.escape(ACCUEIL_CSS_END) + r"\n", re.S)
+    if motif.search(style_block):
+        return motif.sub(lambda _: nouveau, style_block, count=1)
+    i = style_block.rindex("</style>")
+    return style_block[:i] + nouveau + style_block[i:]
+
+
 MATIERE_ICONS = {
     "economie-entreprises": '<path d="M4 19V5"/><path d="M4 19h16"/><path d="m7 15 4-4 3 3 5-6"/>',
     "politique-institutions": '<path d="M3 9 12 4l9 5"/><path d="M5 10v8M9.5 10v8M14.5 10v8M19 10v8"/><path d="M3 20h18"/>',
@@ -1535,37 +1643,52 @@ def assemble_home_page(shell, date_str, edition_number, repo_root, today_entry=N
         # plus récente des éditions précédentes, comme avant ce chantier.
         featured_entry, previous = previous[0], previous[1:]
 
-    featured = build_featured_article(featured_entry, lang, theme_link_base=theme_link_base) if featured_entry else ""
+    editorial = lang == "fr"      # accueil FR « proposition A » (7 décembre 2026) ; l'accueil EN garde l'ancienne mise en page
+    if editorial:
+        featured = build_dernier_scenario(featured_entry, theme_link_base=theme_link_base) if featured_entry else ""
+    else:
+        featured = build_featured_article(featured_entry, lang, theme_link_base=theme_link_base) if featured_entry else ""
     # Encadré « Ce qui va arriver » (remplace « Le dernier suivi ») : FR seulement, et jamais bloquant —
     # accueil.bloc() renvoie "" au moindre problème plutôt que de lever une exception.
     dernier_suivi = ""
     if lang == "fr":
+        signaux = actu = ""
         try:
             sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "a_venir"))
             from accueil import bloc as bloc_a_venir
-            dernier_suivi = bloc_a_venir()
+            signaux = bloc_a_venir()
         except Exception as e:  # noqa: BLE001
             print(f"[build_html] encadré « À venir » ignoré : {e}", file=sys.stderr)
-        try:   # encadré « L'actualité » : juste après « À venir », jamais bloquant
+        try:
             from actualite_diffusion import bloc_depuis_fichier as bloc_actualite
-            dernier_suivi = dernier_suivi + "\n\n" + bloc_actualite() if dernier_suivi else bloc_actualite()
+            actu = bloc_actualite()
         except Exception as e:  # noqa: BLE001
             print(f"[build_html] encadré « L'actualité » ignoré : {e}", file=sys.stderr)
+        dernier_suivi = build_duo(actu, signaux)
     also_today = build_home_cards(
         other_today, lang, section_id="aussi-aujourdhui",
         section_label="Le même jour", section_title="Aussi aujourd'hui",
         cross_link_html="",
     ) if other_today else ""
-    cards = build_home_cards(previous[:9], lang)
+    nb_cartes = 4 if editorial else 9
+    cards = build_precedents(previous[:nb_cartes]) if editorial else build_home_cards(previous[:9], lang)
     # « Les éditions du mois » : toutes les éditions des 30 derniers jours non déjà en carte (jamais bloquant).
     editions_mois = ""
     if lang == "fr":
         try:
-            affichees = {e.get("edition_id", e["date_str"]) for e in ([featured_entry] if featured_entry else []) + previous[:9] + other_today}
+            affichees = {e.get("edition_id", e["date_str"]) for e in ([featured_entry] if featured_entry else []) + previous[:nb_cartes] + other_today}
             editions_mois = build_editions_du_mois(editions_du_mois_restantes(repo_root, date_str, affichees, lang, archives_dir), lang)
         except Exception as e:  # noqa: BLE001
             print(f"[build_html] bloc « éditions du mois » ignoré : {e}", file=sys.stderr)
 
+    # Ordre : FR éditorial = dernier scénario, actualité | signaux, aussi aujourd'hui, scénarios précédents, puis la présentation
+    # (matières, le projet) ; EN = ancien ordre.
+    if editorial:
+        milieu = "\n\n".join(x for x in (featured, dernier_suivi, also_today, cards, hero) if x)
+        style_block = injecter_css_accueil(shell["style_block"])
+    else:
+        milieu = "\n\n".join(x for x in (featured, dernier_suivi, hero, also_today, cards) if x)
+        style_block = shell["style_block"]
     footer_html = f'<footer>\n  <div class="wrap">\n    <div class="footer-bottom">\n      <p class="devise-footer">Rien n\'est écrit à l\'avance.</p>\n      {shell["legal_links_html"]}\n    </div>\n  </div>\n</footer>'
 
     html_result = f"""<!DOCTYPE html>
@@ -1575,7 +1698,7 @@ def assemble_home_page(shell, date_str, edition_number, repo_root, today_entry=N
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 {head_dynamic}
 {shell['head_static']}
-{shell['style_block']}
+{style_block}
 </head>
 <body>
 
@@ -1585,15 +1708,7 @@ def assemble_home_page(shell, date_str, edition_number, repo_root, today_entry=N
 
 {shell['weekly_banner_html']}
 
-{featured}
-
-{dernier_suivi}
-
-{hero}
-
-{also_today}
-
-{cards}
+{milieu}
 
 {editions_mois}
 

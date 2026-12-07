@@ -1326,6 +1326,8 @@ def main():
         # relira demain depuis le <meta name="description"> réellement
         # écrit dans le fichier.
         "question": generate_seo_head._truncate_at_word_boundary(brief["sujet"]["question_posee"], 160),
+        # Les trois scénarios et leur probabilité, pour le bloc « Le dernier scénario » de l'accueil.
+        "scenarios": build_html.scenarios_du_contenu(content),
     }
     home_html = build_html.assemble_home_page(shell, date_str, edition_number, REPO_ROOT,
                                                today_entry=today_entry, theme_link_base="themes/")
