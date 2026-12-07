@@ -282,3 +282,5 @@ class PhotoAccueilTest(unittest.TestCase):
         self.assertRegex(bloc, r'<a href="actualite.html#n-a"><figure class="nw-fig"><img src="https://img/a.jpg"')
         self.assertIn("Photo&nbsp;: Le Monde", bloc)
         self.assertIn(":has(> .nw-fig)", d.CSS_ACCUEIL)
+        self.assertIn("position:absolute; inset:0 0 0 auto", d.CSS_ACCUEIL)      # photo en fond de ligne
+        self.assertIn("linear-gradient(90deg, var(--ink) 0%", d.CSS_ACCUEIL)     # fondu vers la couleur de la page

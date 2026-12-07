@@ -51,12 +51,22 @@ CSS_ACCUEIL = """  /* ---- Accueil : « L'actualité », les 5 plus importantes 
   .ac-home .ach-tag, .ac-home .ach-titre, .ac-home .ach-resume, .ac-home .ach-sc{ grid-column:2; }
   .ac-home .ach-tag{ font-family:"JetBrains Mono",monospace; font-size:.62rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--paper-dim); }
   .ac-home .dm-ic{ width:1.3em; height:1.3em; vertical-align:-.3em; margin-right:.45em; }
-  .ac-home .ach-liste a:has(> .nw-fig){ grid-template-columns:34px minmax(0,1fr) 84px; }
-  .ac-home .nw-fig{ grid-column:3; grid-row:1 / span 4; margin:0; align-self:start; }
-  .ac-home .nw-fig img{ display:block; width:84px; height:84px; object-fit:cover; border-radius:8px; background:var(--surface); }
-  .ac-home .nw-fig figcaption{ margin-top:4px; font-family:"JetBrains Mono",monospace; font-size:.5rem; line-height:1.3; letter-spacing:.03em; color:var(--paper-dim); overflow-wrap:anywhere; }
-  @media (max-width:760px){ .ac-home .ach-liste a:has(> .nw-fig){ grid-template-columns:34px minmax(0,1fr) 72px; }
-    .ac-home .nw-fig img{ width:72px; height:72px; } }
+  /* Photo en fond de ligne, fondu vers la couleur de la page à gauche pour garder le texte lisible */
+  .ac-home .ach-liste a{ position:relative; isolation:isolate; margin:0 -12px; padding:13px 12px; border-radius:10px; }
+  .ac-home .ach-liste a > :not(.nw-fig), .ac-home .ach-liste a::before{ position:relative; z-index:1; }
+  .ac-home .nw-fig{ position:absolute; inset:0 0 0 auto; width:66%; margin:0; z-index:0; border-radius:0 10px 10px 0; overflow:hidden; }
+  .ac-home .nw-fig img{ display:block; width:100%; height:100%; object-fit:cover; filter:brightness(.72) saturate(.9); }
+  .ac-home .nw-fig::after{ content:""; position:absolute; inset:0;
+    background:linear-gradient(90deg, var(--ink) 0%, rgba(16,21,28,.82) 38%, rgba(16,21,28,.35) 100%); }
+  .ac-home .nw-fig figcaption{ position:absolute; z-index:1; right:8px; top:6px; max-width:calc(100% - 16px); overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+    font-family:"JetBrains Mono",monospace; font-size:.54rem; letter-spacing:.04em; color:#fff; background:rgba(0,0,0,.55); padding:2px 6px; border-radius:4px; }
+  .ac-home .ach-liste a:has(> .nw-fig) .ach-titre, .ac-home .ach-liste a:has(> .nw-fig) .ach-resume{ text-shadow:0 1px 8px var(--ink); }
+  .ac-home .ach-liste a:has(> .nw-fig) .ach-resume{ color:var(--paper); }
+  .ac-home .ach-liste a:has(> .nw-fig) .ach-tag{ color:var(--paper); }
+  @media (max-width:760px){
+    .ac-home .nw-fig{ width:100%; border-radius:10px; }
+    .ac-home .nw-fig::after{ background:linear-gradient(90deg, rgba(16,21,28,.94) 0%, rgba(16,21,28,.78) 60%, rgba(16,21,28,.6) 100%); }
+  }
   .ac-home .ach-titre{ font-family:"Fraunces",serif; font-weight:600; font-size:1.02rem; line-height:1.3; text-wrap:pretty; transition:color .15s; }
   .ac-home .ach-liste a:hover .ach-titre{ color:var(--gold); }
   .ac-home .ach-resume{ font-size:.86rem; line-height:1.45; color:var(--paper-dim); display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
