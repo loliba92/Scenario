@@ -63,6 +63,18 @@ DOMAINES = {
     "autre": "Autres actualités",
 }
 ORDRE_DOMAINES = list(DOMAINES)
+PICTO_AUTRE = '<rect x="4" y="5" width="16" height="14" rx="2"/><path d="M8 9h8M8 12.5h8M8 16h5"/>'
+
+
+def picto(dom: str) -> str:
+    """Pictogramme de la matière, le même que dans « Par matière » sur l'accueil. Décoratif : le nom est écrit à côté."""
+    try:
+        from build_html import MATIERE_ICONS
+    except Exception:  # noqa: BLE001 — sans pictogramme, la carte reste lisible
+        return ""
+    chemins = MATIERE_ICONS.get(dom, PICTO_AUTRE)
+    return ('<svg class="dm-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" '
+            f'stroke-linejoin="round" aria-hidden="true" focusable="false">{chemins}</svg>')
 # La veille range les sujets par registre éditorial ; on les rattache à la matière du site.
 VEILLE_VERS_MATIERE = {"geopolitique": "international", "france": "politique-institutions", "economie": "economie-entreprises",
                        "sciences": "sciences-environnement", "culture": "culture-divertissement", "sport": "sport"}
@@ -741,16 +753,41 @@ def statut_scenario(c: dict) -> str:
     return ""
 
 
+NIVEAUX = {3: "Majeur", 2: "Important", 1: "Courant"}
+FILTRES_IMPORTANCE = ((1, "Toutes"), (2, "Importantes"), (3, "Majeures"))
+
+
+def niveau_importance(item: dict) -> int:
+    """3 (majeur), 2 (important) ou 1 (courant). La note de 1 à 5 de la veille d'abord ; sans note (ancien format),
+    la note de reprise par la presse et le lien avec un scénario (champ `importance` posé par marquer_importance)."""
+    note = item.get("note") or 0
+    if item.get("une") or note >= 5 or (not note and (item.get("score") or 0) >= 85):
+        return 3
+    if note == 4 or item.get("importance") == "haute":
+        return 2
+    return 1
+
+
+def icone_importance(n: int) -> str:
+    """Trois barres croissantes, n remplies ; toujours suivies du libellé (l'icône seule ne dirait rien)."""
+    barres = "".join(f'<rect x="{1 + 4 * i}" y="{9 - 3 * i}" width="2.6" height="{3 + 3 * i}" rx=".6"{"" if i < n else " class=\"vide\""}/>'
+                     for i in range(3))
+    return (f'<span class="nw-imp imp-{n}"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false">{barres}</svg>'
+            f'<span class="visually-hidden">Importance : </span>{NIVEAUX[n]}</span>')
+
+
 def carte(item: dict, aujourdhui: dt.date, une: bool = False) -> str:
     dom = item["domaine"]
     c = verdict(item, aujourdhui)
     titre = item.get("titre_fr") or item["titre"]
     date = item.get("date") or ""
-    h = [f'<article class="nw{" nw-une" if une else ""}" data-domaine="{e(dom)}" data-etat="{e(c["etat"])}" '
+    imp = niveau_importance(item)
+    h = [f'<article class="nw{" nw-une" if une else ""}" data-domaine="{e(dom)}" data-imp="{imp}" data-etat="{e(c["etat"])}" '
          f'data-statut="{STATUTS[c["etat"]]}" data-sc="{"non" if c["etat"] in SANS_SCENARIO else "oui"}" data-id="{e(item["id"])}" id="n-{e(item["id"])}">',
-         '<div class="nw-meta">', f'<span class="nw-tag">{e(DOMAINES[dom])}</span>']
+         '<div class="nw-meta">', f'<span class="nw-tag">{picto(dom)}{e(DOMAINES[dom])}</span>']
     if date and date_longue(date):
         h.append(f'<time class="nw-date" datetime="{e(date)}">{e(date_sans_annee(date))}</time>')
+    h.append(icone_importance(imp))
     h.append("</div>")
     h.append(f'<h3 class="nw-titre">{typo(titre)}</h3>')
     if item.get("en_clair"):
@@ -781,11 +818,12 @@ def bandeau_prochains(prochains: list[dict], aujourdhui: dt.date) -> str:
         if d <= aujourdhui:      # l'édition du jour est déjà publiée : on annonce seulement la suite
             continue
         jc, num = jour_court(d)
-        dom = {"actualite_francaise": "Politique", "geopolitique": "International", "economie": "Économie", "sciences": "Sciences",
-               "culture": "Culture", "sport": "Sport"}.get(p.get("section"), "Carte blanche")
+        slug = {"actualite_francaise": "politique-institutions", "geopolitique": "international", "economie": "economie-entreprises",
+                "sciences": "sciences-environnement", "culture": "culture-divertissement", "sport": "sport"}.get(p.get("section"), "autre")
+        dom = picto(slug) + e(DOMAINES[slug] if slug != "autre" else "Carte blanche")
         lignes.append(
             f'<li><time class="pr-date" datetime="{e(p["date"])}"><b>{e(num)}</b>{e(jc)}</time>'
-            f'<span class="pr-txt"><span class="nw-tag">{e(dom)}</span>{typo(p.get("titre", ""))}</span></li>')
+            f'<span class="pr-txt"><span class="nw-tag">{dom}</span>{typo(p.get("titre", ""))}</span></li>')
     if not lignes:
         return ""
     return ('<section class="actu-bloc" id="prochainement" aria-labelledby="t-pr"><div class="wrap">'
@@ -842,8 +880,13 @@ def rendre_contenu(donnees: dict) -> str:
 
     h.append('<section class="actu-bloc" id="le-fil" aria-labelledby="t-fil"><div class="wrap">')
     h.append('<h2 class="actu-label" id="t-fil">Toutes les actualités</h2>')
-    h.append('<div class="filtres" role="search" aria-label="Filtrer les actualités par domaine">'
+    niveaux = [niveau_importance(it) for it in tous]
+    imp_btn = "".join(
+        f'<button type="button" class="imp-b" data-imp="{v}" aria-pressed="{"true" if v == 1 else "false"}">{libelle}'
+        f'<span class="n">{sum(1 for x in niveaux if x >= v)}</span></button>' for v, libelle in FILTRES_IMPORTANCE)
+    h.append('<div class="filtres" role="search" aria-label="Filtrer les actualités par domaine et par importance">'
              f'<div class="puces" role="group" aria-label="Domaine">{puces}</div>'
+             f'<div class="imp-f" role="group" aria-labelledby="t-imp"><span class="imp-l" id="t-imp">Importance</span>{imp_btn}</div>'
              f'<p class="compteur" id="compteur" aria-live="polite" data-total="{total}">{e(texte_compteur(total, avec))}</p></div>')
     if not total:
         h.append('<p class="actu-vide">Aucune actualité pour le moment.</p>')
@@ -869,7 +912,7 @@ def rendre_contenu(donnees: dict) -> str:
                           '</summary><div class="nw-liste">' + "".join(carte(it, aujourdhui) for it in reste) + "</div></details>")
             h.append(f'<div class="actu-jour" data-jour="{e(j)}">{titre_jour}{corps}</div>')
         h.append("</section>")
-    h.append('<p class="actu-vide" id="filtre-vide" hidden>Aucune actualité dans ce domaine.</p>')
+    h.append('<p class="actu-vide" id="filtre-vide" hidden>Aucune actualité pour ce filtre.</p>')
     h.append("</div></section></main>")
     h.append(JS_FILTRE)
     return "\n".join(x for x in h if x)
@@ -936,10 +979,14 @@ JS_FILTRE = """<script>
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(aller); else aller();
   }
   if (!cpt || !puces.length) { viserAncre(); return; }
-  var total = +cpt.getAttribute('data-total'), initial = cpt.textContent, dom = 'tous';
+  var total = +cpt.getAttribute('data-total'), initial = cpt.textContent, dom = 'tous', imp = 1;
+  var imps = Array.prototype.slice.call(document.querySelectorAll('.imp-b'));
   function filtrer() {
-    var n = 0, tout = dom === 'tous';
-    each('#le-fil .nw', function (c) { var ok = tout || c.getAttribute('data-domaine') === dom; c.hidden = !ok; if (ok) n++; });
+    var n = 0, tout = dom === 'tous' && imp === 1;
+    each('#le-fil .nw', function (c) {
+      var ok = (dom === 'tous' || c.getAttribute('data-domaine') === dom) && +(c.getAttribute('data-imp') || 1) >= imp;
+      c.hidden = !ok; if (ok) n++;
+    });
     each('#le-fil .actu-sec', function (s) {
       var v = s.querySelectorAll('.nw:not([hidden])').length, t = s.querySelector('.actu-sec-t .n');
       s.hidden = !v; if (t) t.textContent = v;
@@ -956,18 +1003,29 @@ JS_FILTRE = """<script>
     cpt.textContent = tout ? initial : n + ' sur ' + total + ' actualité' + pl(total);
     var vide = document.getElementById('filtre-vide'); if (vide) vide.hidden = n > 0;
   }
+  function memoriser() {
+    if (!history.replaceState) return;
+    var u = new URL(location.href);
+    if (dom === 'tous') u.searchParams.delete('domaine'); else u.searchParams.set('domaine', dom);
+    if (imp === 1) u.searchParams.delete('importance'); else u.searchParams.set('importance', imp === 3 ? 'majeures' : 'importantes');
+    history.replaceState(null, '', u.pathname + u.search + u.hash);
+  }
   function choisir(valeur, garder) {
     dom = valeur;
     puces.forEach(function (x) { x.setAttribute('aria-pressed', x.getAttribute('data-dom') === dom ? 'true' : 'false'); });
     filtrer();
-    if (garder && history.replaceState) {
-      var u = new URL(location.href);
-      if (dom === 'tous') u.searchParams.delete('domaine'); else u.searchParams.set('domaine', dom);
-      history.replaceState(null, '', u.pathname + u.search + u.hash);
-    }
+    if (garder) memoriser();
+  }
+  function niveau(valeur, garder) {
+    imp = valeur;
+    imps.forEach(function (x) { x.setAttribute('aria-pressed', +x.getAttribute('data-imp') === imp ? 'true' : 'false'); });
+    filtrer();
+    if (garder) memoriser();
   }
   puces.forEach(function (b) { b.addEventListener('click', function () { choisir(b.getAttribute('data-dom'), true); }); });
-  var demande = new URLSearchParams(location.search).get('domaine');
+  imps.forEach(function (b) { b.addEventListener('click', function () { niveau(+b.getAttribute('data-imp'), true); }); });
+  var q = new URLSearchParams(location.search), demande = q.get('domaine'), dImp = { importantes: 2, majeures: 3 }[q.get('importance')];
+  if (dImp) niveau(dImp, false);
   if (demande && puces.some(function (x) { return x.getAttribute('data-dom') === demande; })) choisir(demande, false);
   viserAncre();
 })();
@@ -993,6 +1051,19 @@ CSS_PAGE = """
   .puce:hover{ border-color:var(--gold); color:var(--paper); }
   .puce[aria-pressed="true"]{ background:var(--gold); border-color:var(--gold); color:var(--ink); font-weight:600; }
   .puce:focus-visible{ outline:2px solid var(--gold); outline-offset:2px; }
+  .puces{ flex:1 1 100%; }
+  .imp-f{ display:flex; align-items:center; gap:0; flex:none; }
+  .imp-l{ font-family:"JetBrains Mono",monospace; font-size:.66rem; letter-spacing:.08em; text-transform:uppercase; color:var(--paper-dim); margin-right:10px; }
+  .imp-b{ font:inherit; font-size:.8rem; color:var(--paper-dim); background:var(--surface); border:1px solid var(--hairline); margin-left:-1px;
+    padding:6px 12px; min-height:34px; cursor:pointer; white-space:nowrap; transition:color .15s, background .15s; }
+  .imp-b:first-of-type{ border-radius:99px 0 0 99px; margin-left:0; }
+  .imp-b:last-of-type{ border-radius:0 99px 99px 0; }
+  .imp-b .n{ font-family:"JetBrains Mono",monospace; font-size:.66rem; margin-left:6px; opacity:.75; }
+  .imp-b:hover{ color:var(--paper); }
+  .imp-b[aria-pressed="true"]{ background:var(--paper); border-color:var(--paper); color:var(--ink); font-weight:600; position:relative; }
+  .imp-b:focus-visible{ outline:2px solid var(--gold); outline-offset:2px; position:relative; }
+  @media (max-width:480px){ .imp-b{ padding:6px 9px; } .imp-l{ margin-right:8px; } .imp-b .n{ margin-left:4px; } }
+  @media (max-width:380px){ .imp-f{ flex:1 1 100%; flex-wrap:wrap; } .imp-l{ flex-basis:100%; margin:0 0 6px; } .imp-b .n{ display:none; } }
   .compteur{ margin:0 0 0 auto; font-family:"JetBrains Mono",monospace; font-size:.72rem; color:var(--paper-dim); }
 
   /* Sections et jours */
@@ -1005,18 +1076,27 @@ CSS_PAGE = """
   .actu-jour-t .n{ font-family:"JetBrains Mono",monospace; font-size:.7rem; }
 
   /* Cartes (Sur Scénario, À la une) */
-  .nw-grille{ display:grid; grid-template-columns:1fr 1fr; gap:14px; align-items:stretch; }
+  .nw-grille{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; align-items:stretch; }
   .nw{ background:var(--surface); border:1px solid var(--hairline); border-radius:12px; overflow:hidden; display:flex; flex-direction:column;
     scroll-margin-top:84px; transition:border-color .15s; }
   .nw > :not(.st){ margin-left:18px; margin-right:18px; }
   .nw-meta{ display:flex; align-items:baseline; gap:10px; margin-top:16px; margin-bottom:6px; flex-wrap:wrap; }
   .nw-tag{ font-family:"JetBrains Mono",monospace; font-size:.66rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--gold); white-space:nowrap; }
+  .dm-ic{ width:1.3em; height:1.3em; vertical-align:-.3em; margin-right:.45em; flex:none; }
+  .nw-imp{ margin-left:auto; display:inline-flex; align-items:center; gap:5px; font-family:"JetBrains Mono",monospace; font-size:.62rem;
+    font-weight:600; letter-spacing:.06em; text-transform:uppercase; color:var(--paper-dim); white-space:nowrap; align-self:center; }
+  .nw-imp svg{ width:12px; height:12px; flex:none; fill:currentColor; }
+  .nw-imp svg .vide{ opacity:.25; }
+  .nw-imp.imp-3{ color:var(--gold); }
+  .nw-imp.imp-2{ color:var(--paper); }
+  .nw .visually-hidden{ position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
   .nw-date{ font-family:"JetBrains Mono",monospace; font-size:.68rem; color:var(--paper-dim); }
   .nw-titre{ font-family:"Fraunces",Georgia,serif; font-weight:600; font-size:1.12rem; line-height:1.3; margin:0; text-wrap:pretty; }
   .nw-resume{ margin-top:6px; margin-bottom:16px; font-size:.92rem; line-height:1.5; }
   .nw-titre:last-child, .nw-titre:has(+ .st){ margin-bottom:16px; }
   .nw-pied{ display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 8px; margin-top:-6px; margin-bottom:16px; font-size:.76rem; color:var(--paper-dim); }
   .nw-lire{ font-family:"JetBrains Mono",monospace; font-size:.64rem; letter-spacing:.06em; text-transform:uppercase; }
+  .nw-liens{ display:inline-flex; flex-wrap:wrap; row-gap:2px; min-width:0; }
   .nw-liens a{ color:var(--paper-dim); text-decoration:none; white-space:nowrap; }
   .nw-liens a + a::before{ content:"·"; margin:0 7px; color:var(--hairline); }
   .nw-liens a:hover{ color:var(--gold); }
@@ -1046,7 +1126,7 @@ CSS_PAGE = """
   a.st-q:focus-visible{ outline:2px solid var(--gold); outline-offset:2px; border-radius:2px; }
 
   /* Le reste de l'actualité : liste compacte, filets fins, sans cadre */
-  .nw-liste{ display:grid; grid-template-columns:1fr 1fr; column-gap:32px; }
+  .nw-liste{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:32px; }
   .nw-liste .nw{ background:none; border:0; border-top:1px solid var(--hairline); border-radius:0; overflow:visible; padding:14px 0 16px; box-shadow:none; }
   .nw-liste .nw:hover{ border-top-color:var(--gold); }
   .nw-liste .nw > :not(.st){ margin-left:0; margin-right:0; }
@@ -1067,7 +1147,7 @@ CSS_PAGE = """
 
   @media (max-width: 720px){
     .actu-hero h1{ font-size:1.75rem; }
-    .nw-grille, .nw-liste{ grid-template-columns:1fr; }
+    .nw-grille, .nw-liste{ grid-template-columns:minmax(0,1fr); }
     .puces{ flex:1 1 100%; -webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent); mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent); }
     .compteur{ margin-left:0; }
     .nw-une > :not(.st){ margin-left:18px; margin-right:18px; }
