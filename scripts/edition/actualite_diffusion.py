@@ -43,11 +43,12 @@ CSS_ACCUEIL = """  section.ac-home{ padding:22px 0 26px; border-top:1px dashed v
   .ac-home .ach-liste a{ display:flex; flex-direction:column; gap:6px; height:100%; padding:14px 16px; text-decoration:none; color:inherit;
     background:var(--surface); border:1px solid var(--hairline); border-radius:12px; transition:border-color .2s; }
   .ac-home .ach-liste a:hover{ border-color:var(--gold); }
-  .ac-home .ach-tag{ width:max-content; max-width:100%; font-family:"JetBrains Mono",monospace; font-size:.64rem; font-weight:700; letter-spacing:.05em;
-    text-transform:uppercase; color:var(--gold); border:1px solid var(--hairline); border-radius:4px; padding:1px 7px; }
+  .ac-home .ach-tag{ font-family:"JetBrains Mono",monospace; font-size:.64rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--gold); }
   .ac-home .ach-titre{ font-family:"Fraunces",serif; font-weight:600; font-size:1.02rem; line-height:1.3; text-wrap:pretty; }
   .ac-home .ach-resume{ font-size:.86rem; line-height:1.45; color:var(--paper-dim); display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; }
-  .ac-home .ach-sc{ margin-top:auto; font-family:"JetBrains Mono",monospace; font-size:.64rem; letter-spacing:.06em; text-transform:uppercase; color:var(--gold); }
+  .ac-home .ach-sc{ margin-top:auto; padding-top:4px; display:flex; align-items:center; gap:7px; font-family:"JetBrains Mono",monospace; font-size:.64rem;
+    font-weight:600; letter-spacing:.06em; text-transform:uppercase; color:var(--gold); }
+  .ac-home .ach-sc::before{ content:""; flex:none; width:6px; height:6px; border-radius:50%; background:currentColor; }
   @media (max-width:760px){
     .ac-home .ach-liste{ grid-template-columns:1fr; gap:10px; }
   }
@@ -57,8 +58,8 @@ CSS_ACCUEIL = """  section.ac-home{ padding:22px 0 26px; border-top:1px dashed v
 # ---------------------------------------------------------------- choix des actualités
 
 def _ordre(x: dict) -> tuple:
-    """Note d'importance (5 à 1), puis résumé confirmé par le second modèle, puis note de la veille, puis le plus récent."""
-    return (-(x.get("note") or 0), 1 if x.get("resume_source") else 0, -(x.get("score") or 0), tuple(-ord(ch) for ch in (x.get("recent") or "")))
+    """La Une d'abord (même sujet en avant que sur la page), puis note d'importance (5 à 1), puis résumé confirmé par le second modèle, puis note de la veille, puis le plus récent."""
+    return (0 if x.get("une") else 1, -(x.get("note") or 0), 1 if x.get("resume_source") else 0, -(x.get("score") or 0), tuple(-ord(ch) for ch in (x.get("recent") or "")))
 
 
 def choix_du_jour(donnees: dict, nb: int, aujourdhui: dt.date | None = None) -> list[dict]:

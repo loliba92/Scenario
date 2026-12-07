@@ -2522,11 +2522,12 @@
   .ac-home .ach-liste a{ display:flex; flex-direction:column; gap:6px; height:100%; padding:14px 16px; text-decoration:none; color:inherit;
     background:var(--surface); border:1px solid var(--hairline); border-radius:12px; transition:border-color .2s; }
   .ac-home .ach-liste a:hover{ border-color:var(--gold); }
-  .ac-home .ach-tag{ width:max-content; max-width:100%; font-family:"JetBrains Mono",monospace; font-size:.64rem; font-weight:700; letter-spacing:.05em;
-    text-transform:uppercase; color:var(--gold); border:1px solid var(--hairline); border-radius:4px; padding:1px 7px; }
+  .ac-home .ach-tag{ font-family:"JetBrains Mono",monospace; font-size:.64rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--gold); }
   .ac-home .ach-titre{ font-family:"Fraunces",serif; font-weight:600; font-size:1.02rem; line-height:1.3; text-wrap:pretty; }
   .ac-home .ach-resume{ font-size:.86rem; line-height:1.45; color:var(--paper-dim); display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; }
-  .ac-home .ach-sc{ margin-top:auto; font-family:"JetBrains Mono",monospace; font-size:.64rem; letter-spacing:.06em; text-transform:uppercase; color:var(--gold); }
+  .ac-home .ach-sc{ margin-top:auto; padding-top:4px; display:flex; align-items:center; gap:7px; font-family:"JetBrains Mono",monospace; font-size:.64rem;
+    font-weight:600; letter-spacing:.06em; text-transform:uppercase; color:var(--gold); }
+  .ac-home .ach-sc::before{ content:""; flex:none; width:6px; height:6px; border-radius:50%; background:currentColor; }
   @media (max-width:760px){
     .ac-home .ach-liste{ grid-template-columns:1fr; gap:10px; }
   }
@@ -2614,7 +2615,7 @@
 <!-- actualite:start -->
 <section class="ac-home" id="actualite-accueil"><div class="wrap">
 <div class="ach-entete"><p class="section-label">L'actualité</p><a class="ach-tout" href="actualite.html">Toute l'actualité →</a></div>
-<ul class="ach-liste"><li><a href="actualite.html#n-entre-la-russie-et-l-ukraine-l-escalade-de-frappes-de-drones"><span class="ach-tag">International</span><span class="ach-titre">Entre la Russie et l&#x27;Ukraine, l&#x27;escalade de frappes de drones continue</span><span class="ach-resume">Des frappes russes ont fait au moins huit morts en Ukraine. L&#x27;escalade de frappes de drones se poursuit entre les deux pays.</span></a></li><li><a href="actualite.html#n-presidentielle-au-havre-jean-luc-melenchon-denonce-un-aligne"><span class="ach-tag">Politique</span><span class="ach-titre">Au Havre, Jean-Luc Mélenchon dénonce un alignement entre Marine Le Pen et David Lisnard</span><span class="ach-resume">Jean-Luc Mélenchon a dénoncé un alignement entre Marine Le Pen et David Lisnard lors d&#x27;un meeting au Havre. Il a critiqué l&#x27;ultralibéralisme de ce duo et snobé Édouard Philippe.</span></a></li><li><a href="actualite.html#n-highway-tunnel-fire-in-china-kills-26-state-media-reports"><span class="ach-tag">Sciences</span><span class="ach-titre">Un incendie dans un tunnel autoroutier en Chine tue 26 personnes</span><span class="ach-resume">Un incendie dans un tunnel autoroutier en Chine a fait 26 morts, selon les médias d&#x27;État. Il s&#x27;agit de l&#x27;incendie le plus meurtrier de ce type dans le monde depuis des années.</span></a></li></ul>
+<ul class="ach-liste"><li><a href="actualite.html#n-bruno-retailleau-saisit-le-conseil-constitutionnel-au-sujet-"><span class="ach-tag">Politique</span><span class="ach-titre">Bruno Retailleau saisit le Conseil constitutionnel sur les dates de la présidentielle</span><span class="ach-resume">Bruno Retailleau a contesté les dates de la présidentielle 2027, dont le second tour tombe le lendemain du 1er-Mai. Il craint que cette proximité n&#x27;influence les expressions politiques lors des manifestations du 1er-Mai.</span><span class="ach-sc">Scénario prévu le 9 décembre</span></a></li><li><a href="actualite.html#n-entre-la-russie-et-l-ukraine-l-escalade-de-frappes-de-drones"><span class="ach-tag">International</span><span class="ach-titre">Entre la Russie et l&#x27;Ukraine, l&#x27;escalade de frappes de drones continue</span><span class="ach-resume">Des frappes russes ont fait au moins huit morts en Ukraine. L&#x27;escalade de frappes de drones se poursuit entre les deux pays.</span></a></li><li><a href="actualite.html#n-highway-tunnel-fire-in-china-kills-26-state-media-reports"><span class="ach-tag">Sciences</span><span class="ach-titre">Un incendie dans un tunnel autoroutier en Chine tue 26 personnes</span><span class="ach-resume">Un incendie dans un tunnel autoroutier en Chine a fait 26 morts, selon les médias d&#x27;État. Il s&#x27;agit de l&#x27;incendie le plus meurtrier de ce type dans le monde depuis des années.</span></a></li></ul>
 </div></section>
 <!-- actualite:end -->
 

@@ -153,10 +153,11 @@ class RenduTest(unittest.TestCase):
 
     def test_drapeaux_et_blocs(self):
         page = a.rendre_page(self.donnees())
-        for attendu in ("Sur Scénario · prévu le mercredi 9 décembre", "Pas de scénario pour l'instant",
+        self.assertNotIn("Pas de scénario", page)          # on ne signale que ce qui existe
+        for attendu in ("Scénario prévu le mercredi 9 décembre", "Sur Scénario", "Le reste de l&#x27;actualité",
                         "À la une", "Un test d&#x27;explication", 'rel="canonical" href="https://lesscenarios.fr/actualite.html"',
-                        "CollectionPage", "BreadcrumbList", '<time class="nw-date" datetime="2026-12-06">6 décembre 2026</time>',
-                        'id="f-domaine"', 'data-sc="oui"', 'data-sc="non"', 'id="compteur"', "<main"):
+                        "CollectionPage", "BreadcrumbList", '<time class="nw-date" datetime="2026-12-06">6 décembre</time>',
+                        'class="puce" data-dom="tous"', 'data-sc="oui"', 'data-sc="non"', 'id="compteur"', "<main"):
             self.assertIn(attendu, page)
 
     def test_liens_externes_securises(self):
@@ -173,8 +174,8 @@ class RenduTest(unittest.TestCase):
 
     def test_scenario_publie_a_un_bouton_vers_l_edition(self):
         html = a.statut_scenario({"etat": "traite", "date": "2026-12-02", "titre": "x"})
-        self.assertIn("Sur Scénario · publié", html)
-        self.assertIn('href="archives/2026-12-02.html"', html)
+        self.assertIn("Scénario publié · 2 décembre", html)
+        self.assertIn('<a class="st-q" href="archives/2026-12-02.html">x</a>', html)     # la question elle-même est le lien
         self.assertNotIn("href", a.statut_scenario({"etat": "prevu", "date": "2026-12-09", "titre": "x"}))
 
 
@@ -199,7 +200,7 @@ class DoublonSouplesTest(unittest.TestCase):
         c = cand("x", "Un sujet", decision="écarté", motif="porte 4 : doublon de « Titre totalement inconnu des archives publiées »")
         r = a.couverture(c, [], ARCHIVES)
         self.assertEqual(r["etat"], "deja")
-        self.assertIn("déjà abordé", a.statut_scenario(r))
+        self.assertIn("Déjà traité sur Scénario", a.statut_scenario(r))
         self.assertNotIn("à venir", a.statut_scenario(r))
 
 
@@ -326,7 +327,8 @@ class AncienneteTest(unittest.TestCase):
         item = {"id": "z", "titre": "Un sujet", "domaine": "sport", "medias": [], "liens": [], "date": "2026-12-07",
                 "couverture": {"etat": "ancien", "date": "2026-08-30", "titre": "Titre de l'ancienne édition"}}
         html = a.carte(item, dt.date(2026, 12, 7))
-        self.assertIn("Nouveau développement · pas encore de scénario", html)
+        self.assertIn("Nouveau développement", html)
+        self.assertIn("Relire l'édition du 30 août 2026", html)
         self.assertIn('data-sc="non"', html)
         self.assertIn("archives/2026-08-30.html", html)
         self.assertNotIn("Titre de l&#x27;ancienne édition", html)
@@ -390,8 +392,9 @@ class CompteurTest(unittest.TestCase):
         items[0]["couverture"] = {"etat": "prevu", "date": "2026-12-09", "titre": "x"}
         items[1]["couverture"] = {"etat": "traite", "date": "2026-08-01", "titre": "y"}      # plus de 30 jours : sans scénario
         html = a.rendre_contenu({"genere_le": "2026-12-07", "sources": {}, "jours": {"2026-12-07": items}})
-        self.assertIn("5 actualités, dont 1 avec scénario", html)
-        self.assertIn("avec scénario' : sc === 'non' ? ' sans scénario'", html)
+        self.assertIn("5 actualités, dont 1 sur Scénario", html)
+        self.assertIn('Sur Scénario <span class="n">1</span>', html)
+        self.assertIn('Le reste de l&#x27;actualité <span class="n">4</span>', html)
 
 
 class RepliTest(unittest.TestCase):
@@ -407,7 +410,7 @@ class RepliTest(unittest.TestCase):
         avant, _, apres = html.partition('<details class="nw-reste">')
         self.assertEqual(avant.count('<article class="nw'), a.MAX_PAR_JOUR)
         self.assertEqual(apres.count('<article class="nw'), 3)
-        self.assertIn("Voir les 3 autres actualités du jour", html)
+        self.assertIn("Voir les 3 autres actualités", html)
 
     def test_pas_de_repli_sous_la_limite(self):
         self.assertNotIn("nw-reste", a.rendre_contenu(self.donnees(5)).split("<script>")[0])
@@ -415,6 +418,14 @@ class RepliTest(unittest.TestCase):
     def test_plus_importante_en_premier(self):
         html = a.rendre_contenu(self.donnees(4))
         self.assertLess(html.index('data-id="i0"'), html.index('data-id="i3"'))
+
+    def test_sans_scenario_aucun_bandeau(self):
+        self.assertEqual(a.statut_scenario({"etat": "non", "raison": "fait"}), "")
+
+    def test_ancre_ouvre_le_repli(self):
+        html = a.rendre_contenu(self.donnees(11))
+        self.assertIn("closest('details')", html)
+        self.assertIn("scrollIntoView({ block: 'start' })", html)
 
     def test_chaque_carte_a_une_ancre(self):
         self.assertIn('id="n-i0"', a.rendre_contenu(self.donnees(2)))
