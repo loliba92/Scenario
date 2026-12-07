@@ -43,14 +43,32 @@ CSS_ACCUEIL = """  /* ---- Accueil : « L'actualité », les 5 plus importantes 
     color:var(--paper-dim); text-decoration:none; }
   .ac-home .ach-tout:hover{ color:var(--gold); }
   @media (max-width:760px){ .ac-home .ach-sous{ display:none; } }
-  .ac-home .ach-liste{ list-style:none; margin:0; padding:0; counter-reset:rang; }
-  .ac-home .ach-liste li{ counter-increment:rang; border-top:1px solid var(--hairline); }
-  .ac-home .ach-liste li:first-child{ border-top:0; }
-  .ac-home .ach-liste a{ display:grid; grid-template-columns:34px minmax(0,1fr); column-gap:12px; row-gap:3px; padding:13px 0; text-decoration:none; color:inherit; }
+  .ac-home .ach-liste{ list-style:none; margin:0; padding:0; counter-reset:rang; display:grid; gap:10px; }
+  .ac-home .ach-liste li{ counter-increment:rang; }
+  /* Chaque sujet est une carte ; la photo occupe sa droite (nette, fondue seulement sur son bord gauche), ou le haut sur téléphone */
+  .ac-home .ach-liste a{ position:relative; isolation:isolate; overflow:hidden; display:grid; grid-template-columns:28px minmax(0,1fr); column-gap:10px; row-gap:3px;
+    padding:14px 16px; background:var(--surface); border:1px solid var(--hairline); border-radius:12px; text-decoration:none; color:inherit; transition:border-color .15s; }
+  .ac-home .ach-liste a:hover{ border-color:var(--gold); }
+  .ac-home .ach-liste a:focus-visible{ outline:2px solid var(--gold); outline-offset:2px; }
   .ac-home .ach-liste a::before{ content:counter(rang); grid-row:1 / span 4; font-family:"Fraunces",serif; font-size:1.6rem; font-weight:600; color:var(--gold); line-height:1; }
+  .ac-home .ach-liste a > :not(.nw-fig), .ac-home .ach-liste a::before{ position:relative; z-index:1; }
   .ac-home .ach-tag, .ac-home .ach-titre, .ac-home .ach-resume, .ac-home .ach-sc{ grid-column:2; }
   .ac-home .ach-tag{ font-family:"JetBrains Mono",monospace; font-size:.62rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--paper-dim); }
   .ac-home .dm-ic{ width:1.3em; height:1.3em; vertical-align:-.3em; margin-right:.45em; }
+  .ac-home .ach-liste a:has(> .nw-fig){ padding-right:calc(38% + 14px); min-height:156px; }
+  .ac-home .nw-fig{ position:absolute; z-index:0; inset:0 0 0 auto; width:38%; margin:0; }
+  .ac-home .nw-fig img{ display:block; width:100%; height:100%; object-fit:cover; object-position:34% 22%; }   /* visages : plutôt en haut et à gauche */
+  .ac-home .nw-fig::after{ content:""; position:absolute; inset:0; background:linear-gradient(90deg, rgba(26,33,43,1.000) 0%, rgba(26,33,43,0.976) 6%, rgba(26,33,43,0.905) 12%, rgba(26,33,43,0.794) 19%, rgba(26,33,43,0.655) 25%, rgba(26,33,43,0.500) 31%, rgba(26,33,43,0.345) 37%, rgba(26,33,43,0.206) 43%, rgba(26,33,43,0.095) 50%, rgba(26,33,43,0.024) 56%, rgba(26,33,43,0.000) 62%, rgba(26,33,43,0) 100%); }
+  .ac-home .nw-fig figcaption{ position:absolute; z-index:1; right:8px; bottom:8px; max-width:calc(100% - 16px); overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+    font-family:"JetBrains Mono",monospace; font-size:.54rem; letter-spacing:.04em; color:#fff; background:rgba(0,0,0,.55); padding:2px 6px; border-radius:4px; }
+  @media (max-width:760px){
+    .ac-home .ach-liste a{ padding:14px; }
+    .ac-home .ach-liste a:has(> .nw-fig){ padding:0 14px 14px; min-height:0; }
+    .ac-home .nw-fig{ position:relative; inset:auto; width:auto; height:172px; grid-column:1 / -1; margin:0 -14px 12px; }
+    .ac-home .nw-fig img{ object-position:50% 20%; }
+    .ac-home .nw-fig::after{ background:linear-gradient(0deg, rgba(26,33,43,1.000) 0%, rgba(26,33,43,0.976) 6%, rgba(26,33,43,0.905) 12%, rgba(26,33,43,0.794) 17%, rgba(26,33,43,0.655) 23%, rgba(26,33,43,0.500) 29%, rgba(26,33,43,0.345) 35%, rgba(26,33,43,0.206) 41%, rgba(26,33,43,0.095) 46%, rgba(26,33,43,0.024) 52%, rgba(26,33,43,0.000) 58%, rgba(26,33,43,0) 100%); }
+    .ac-home .ach-liste a:has(> .nw-fig)::before{ grid-row:2 / span 4; }
+  }
   .ac-home .ach-titre{ font-family:"Fraunces",serif; font-weight:600; font-size:1.02rem; line-height:1.3; text-wrap:pretty; transition:color .15s; }
   .ac-home .ach-liste a:hover .ach-titre{ color:var(--gold); }
   .ac-home .ach-resume{ font-size:.86rem; line-height:1.45; color:var(--paper-dim); display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
@@ -108,8 +126,9 @@ def bloc_accueil(donnees: dict) -> str:
         lis = []
         for it in items:
             marque = _marque_scenario(it, aujourdhui)
+            fig = a.photo(it, a.verdict(it, aujourdhui))
             lis.append(
-                f'<li><a href="actualite.html#n-{a.e(it["id"])}">'
+                f'<li><a href="actualite.html#n-{a.e(it["id"])}">{fig}'
                 f'<span class="ach-tag">{a.picto(it["domaine"])}{a.e(a.DOMAINES[it["domaine"]])}</span>'
                 f'<span class="ach-titre">{a.typo(it.get("titre_fr") or it["titre"])}</span>'
                 f'<span class="ach-resume">{a.typo(it["en_clair"])}</span>'

@@ -810,11 +810,12 @@ def icone_importance(n: int) -> str:
 
 
 def photo(item: dict, c: dict) -> str:
-    """Photo de la carte : celle du média (lien direct, crédit visible), sinon celle de l'édition Scénario du sujet."""
+    """Photo de la carte : celle du média (lien direct, crédit visible), sinon celle de l'édition Scénario du sujet
+    (publiée récemment, ou ancienne quand la carte renvoie vers elle : « Nouveau développement »)."""
     src, credit = item.get("image") or "", item.get("image_source") or ""
     if not image_valable(src):
         src = ""
-        if c["etat"] == "traite" and c.get("date") and (ROOT / "assets/social/topic-images" / f"{c['date']}.jpg").exists():
+        if c["etat"] in ("traite", "ancien") and c.get("date") and (ROOT / "assets/social/topic-images" / f"{c['date']}.jpg").exists():
             src, credit = f"assets/social/topic-images/{c['date']}.jpg", ""
     if not src:
         return ""

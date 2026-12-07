@@ -245,3 +245,42 @@ class PhotoTest(unittest.TestCase):
         histo = {"jours": {"2026-12-07": [{"id": "x", "liens": [], "image": "https://img/x.jpg", "image_source": "Le Monde"}]}}
         it = d.a.fusionner(histo, veille, archives=[])["jours"]["2026-12-07"][0]
         self.assertEqual(it["image"], "https://img/x.jpg")
+
+
+class PhotoEditionAncienneTest(unittest.TestCase):
+    J = dt.date(2026, 12, 7)
+
+    def _carte(self, etat, date):
+        it = item("w", 3, couverture={"etat": etat, "date": date, "titre": "Une ancienne édition"})
+        return d.a.carte(it, self.J)
+
+    def test_edition_ancienne_donne_son_image(self):
+        h = self._carte("ancien", "2026-08-30")
+        self.assertIn('src="assets/social/topic-images/2026-08-30.jpg"', h)
+        self.assertIn("Image de l’édition", h)
+        self.assertIn("Nouveau développement", h)
+
+    def test_edition_recente_donne_son_image(self):
+        self.assertIn('src="assets/social/topic-images/2026-12-03.jpg"', self._carte("traite", "2026-12-03"))
+
+    def test_image_introuvable_ou_sans_edition_pas_de_photo(self):
+        self.assertNotIn("nw-fig", self._carte("ancien", "2020-01-01"))        # aucun fichier pour cette date
+        self.assertNotIn("nw-fig", d.a.carte(item("x", 3), self.J))           # état « non » : jamais d'image d'édition
+
+    def test_la_photo_du_media_reste_prioritaire(self):
+        it = item("w", 3, image="https://img/p.jpg", image_source="Le Monde", couverture={"etat": "ancien", "date": "2026-08-30", "titre": "x"})
+        h = d.a.carte(it, self.J)
+        self.assertIn("https://img/p.jpg", h)
+        self.assertNotIn("topic-images/2026-08-30", h)
+
+
+class PhotoAccueilTest(unittest.TestCase):
+    def test_vignette_et_credit_dans_l_encadre_de_l_accueil(self):
+        bloc = d.bloc_accueil(donnees(item("a", 5, image="https://img/a.jpg", image_source="Le Monde"), item("b", 4, "sport"),
+                                      item("c", 3, "economie-entreprises")))
+        self.assertEqual(bloc.count('class="nw-fig"'), 1)           # seul le sujet qui a une photo en montre une
+        self.assertRegex(bloc, r'<a href="actualite.html#n-a"><figure class="nw-fig"><img src="https://img/a.jpg"')
+        self.assertIn("Photo&nbsp;: Le Monde", bloc)
+        self.assertIn(":has(> .nw-fig)", d.CSS_ACCUEIL)
+        self.assertIn("position:absolute; z-index:0; inset:0 0 0 auto", d.CSS_ACCUEIL)   # photo à droite de la carte
+        self.assertIn("linear-gradient(90deg, rgba(26,33,43,1.000) 0%", d.CSS_ACCUEIL)    # fondu long et doux (courbe en cosinus)
