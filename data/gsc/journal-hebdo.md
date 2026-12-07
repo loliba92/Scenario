@@ -38,3 +38,12 @@
 - À décider par le propriétaire : réécriture du titre et de la description de l'accueil (23 impressions, trop peu pour conclure) ; rattrapage des éditions anglaises du 11 au 15 novembre ; liens de langue et données structurées des éditions de septembre ; origine des liens vers /index.html des gabarits hebdo et suivi.
 - Pour le propriétaire (Search Console) : confirmer les demandes d'indexation du 16 novembre ; demander l'indexation de l'édition du jour et des éditions du 27 octobre au 2 novembre.
 - Prochain contrôle : lundi 30 novembre.
+
+## 2026-12-07 — verdict : à améliorer (critique au sens du rapport, mais cause connue)
+- Chiffres : 7 clics, 305 impressions (28 j) ; 31 pages indexées sur 33 inspectées ; éditions inconnues > 7 j : 1 (22 novembre).
+- Agents envoyés : gsc-expert, seo-technical, seo-sitemap.
+- Constaté : aucun blocage technique ; l'édition du 22 novembre est identique à ses voisines indexées (canonique, plan du site, liens à un clic).
+- Corrigé : rien (aucune correction justifiée dans le périmètre) ; conclusions enregistrées, sans PR de correction.
+- À décider par le propriétaire : récapitulatifs hebdomadaires absents depuis le 15 novembre (voulu ou panne ?) ; liens de redirection dans les sources des éditions des 12, 22 et 25 novembre (figées) ; alléger le plan du site (changefreq, priority) et aligner quelques dates lastmod ; liens /index.html des gabarits hebdo et suivi ; titre et description de l'accueil.
+- Pour le propriétaire (Search Console) : demander l'indexation de /archives.html (non relue depuis le 17 novembre), de /archives/2026-11-22.html puis de l'édition du jour.
+- Prochain contrôle : lundi 14 décembre.

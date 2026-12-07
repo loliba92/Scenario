@@ -1,6 +1,80 @@
 {
   "audits": [
     {
+      "date": "2026-12-07",
+      "titre": "une seule édition ancienne inconnue de Google (22 novembre), sans blocage technique",
+      "verdict": "L'édition du 22 novembre (15 jours) n'a jamais été traitée par Google, alors que ses voisines des 21 et 23 sont indexées. Rien ne l'explique côté site : même gabarit, canonique correcte, présente dans le plan du site, à un clic de l'accueil et de la page Éditions, aucune consigne de blocage. La cause la plus probable est la rareté des explorations d'un site jeune. Aucune correction n'est justifiée ; seule une demande d'indexation dans Search Console peut débloquer la situation.",
+      "agents": "gsc-expert, seo-technical, seo-sitemap",
+      "constats": [
+        {
+          "titre": "Édition du 22 novembre inconnue de Google (« Google ne reconnaît pas cette URL »)",
+          "certitude": "mesuré ; cause probable, non prouvée",
+          "cause": "Aucun défaut relevé : balises, canonique, plan du site, liens internes et poids identiques aux éditions voisines indexées. Exploration rare d'un site jeune et peu cité.",
+          "statut": "proprietaire",
+          "action": "Demande d'indexation dans Search Console (édition figée, rien à modifier sur la page)."
+        },
+        {
+          "titre": "Édition du 5 décembre inconnue de Google",
+          "certitude": "mesuré",
+          "cause": "Publiée il y a deux jours : délai normal.",
+          "statut": "ecarte",
+          "action": "Rien ; à revérifier au prochain contrôle."
+        },
+        {
+          "titre": "Plan du site : « 0 page indexée » dans le champ de l'API",
+          "certitude": "faible",
+          "cause": "Ce champ ne correspond pas aux 24 éditions que l'inspection d'adresses donne comme indexées ; les plans sont lus sans erreur (279 et 4 adresses).",
+          "statut": "ecarte",
+          "action": "Se fier à l'inspection d'adresses, pas à ce compteur."
+        },
+        {
+          "titre": "Dates lastmod et lignes changefreq/priority du plan du site",
+          "certitude": "moyenne",
+          "cause": "Quelques dates anglaises ou de pages vivantes ne suivent pas la vraie modification ; changefreq et priority sont ignorés par Google.",
+          "statut": "a_faire",
+          "action": "Non modifié : gain nul pour l'indexation, risque de brouiller le plan que Google lit sans erreur. À décider avec le propriétaire."
+        },
+        {
+          "titre": "Liens vers /index.html dans les gabarits hebdo et suivi",
+          "certitude": "certain",
+          "cause": "Déjà signalé le 16 novembre ; l'accueil n'en contient aucun et sa canonique est correcte.",
+          "statut": "a_faire",
+          "action": "Impact faible, pages à venir seulement ; non traité ce jour."
+        },
+        {
+          "titre": "Liens « Sources » en redirection temporaire (Google) sur les éditions des 12, 22 et 25 novembre",
+          "certitude": "certain (pages relues)",
+          "cause": "Adresses de redirection du moteur de recherche recopiées au lieu de l'adresse réelle ; les éditions du 1er au 6 décembre n'en contiennent plus.",
+          "statut": "proprietaire",
+          "action": "Éditions figées : non modifiées. Sans lien avec l'absence d'indexation."
+        },
+        {
+          "titre": "Aucun récapitulatif hebdomadaire depuis le 15 novembre",
+          "certitude": "mesuré (cause inconnue)",
+          "cause": "Dernier fichier hebdo/2026-11-15.html ; arrêt voulu ou panne du workflow hebdo.yml, non vérifié.",
+          "statut": "proprietaire",
+          "action": "À confirmer par le propriétaire avant toute relance."
+        },
+        {
+          "titre": "/archives.html non relue par Google depuis le 17 novembre",
+          "certitude": "mesuré",
+          "cause": "Google n'a pas vu le lien vers l'édition du 22 novembre placé sur cette page.",
+          "statut": "proprietaire",
+          "action": "Demander l'indexation de /archives.html en premier."
+        }
+      ],
+      "proprietaire": [
+        "Dans Search Console, demander l'indexation de /archives.html, puis de /archives/2026-11-22.html, puis de l'édition du jour.",
+        "Dire si les récapitulatifs hebdomadaires sont arrêtés volontairement depuis le 15 novembre.",
+        "Décider si le plan du site doit être allégé (changefreq, priority) et ses dates alignées."
+      ],
+      "inconnu": [
+        "Pourquoi Google a ignoré uniquement le 22 novembre parmi ses voisines.",
+        "Effet du titre et de la description de l'accueil (décision du 23 novembre toujours ouverte)."
+      ],
+      "prochain_controle": "2026-12-14"
+    },
+    {
       "date": "2026-11-23",
       "titre": "éditions françaises enfin explorées ; baisse des impressions due à la panne de traduction",
       "verdict": "Les 12 éditions françaises du 4 au 15 novembre sont maintenant indexées : le blocage signalé le 16 novembre est levé. Le creux d'impressions du 11 au 16 novembre coïncide avec la panne de la traduction anglaise ; depuis le 17, le niveau est remonté. Le faible taux de clic (6 clics, 410 impressions) repose sur trop peu de données pour justifier de réécrire des titres. Une seule description anglaise hors norme a été trouvée et corrigée (16 novembre).",
@@ -144,53 +218,6 @@
         "L'effet des titres réécrits le 12 octobre : 4 clics sur 426 impressions, trop peu pour conclure."
       ],
       "prochain_controle": "2026-11-23"
-    },
-    {
-      "date": "2026-10-16",
-      "titre": "titres coupés sur les éditions du 13 au 16 octobre",
-      "verdict": "Le problème « éditions inconnues de Google » est le même que celui conclu le 11 octobre : aucun blocage technique, Google explore rarement ce jeune site, et les correctifs de maillage sont déjà en place. Aucun nouvel audit n'a été lancé, les données n'ayant pas changé de nature ; il faut attendre le contrôle du 25 octobre. En revanche, une vraie cause nouvelle a été trouvée et corrigée : le générateur coupait les titres des éditions récentes en plein milieu d'une phrase.",
-      "agents": [
-        "gsc-expert (lecture des conclusions et du rapport, sans nouvel appel)"
-      ],
-      "constats": [
-        {
-          "titre": "Titres coupés par « … » sur 6 pages (éditions du 13 au 16 octobre, 4 en français, 2 en anglais)",
-          "certitude": "certain (code lu, pages relues)",
-          "statut": "corrige",
-          "cause": "generate_seo_head.py coupait le titre proposé (presque toujours plus long que 59 caractères) alors que le h1 de l'édition est déjà un titre court et complet. Résultat : « …ou cette peur… », « …peut-il tenir sans… ».",
-          "action": "Fait : le générateur prend désormais le h1 entier quand le titre proposé est trop long (avec la marque jusqu'à 59 caractères, sans la marque jusqu'à 70), et ne coupe qu'en dernier recours. 2 tests ajoutés. Titres, og:title et twitter:title corrigés sur les 6 pages (seules ces balises ont changé, vérifié ligne à ligne). Les titres anglais viennent de la traduction du titre français, donc les prochains seront corrects."
-        },
-        {
-          "titre": "Description anglaise trop courte (édition du 12 octobre, 84 caractères)",
-          "certitude": "certain",
-          "statut": "corrige",
-          "cause": "La description était la question traduite, sans le complément habituel.",
-          "action": "Fait : complément ajouté (146 caractères) dans description, og et twitter uniquement. Toutes les éditions en français et en anglais sont maintenant dans la norme (titre sans coupure, description de 100 à 160 caractères)."
-        },
-        {
-          "titre": "Pages anglaises déclarées en français",
-          "certitude": "certain",
-          "statut": "corrige",
-          "cause": "La balise « language » restait à fr-FR sur les pages anglaises (la langue du document et le JSON-LD étaient déjà en anglais).",
-          "action": "Fait : translate_daily.py la passe à en-US pour les prochaines éditions, et l'édition anglaise du jour est corrigée. Les anciennes éditions anglaises, figées, ne sont pas touchées (impact faible)."
-        },
-        {
-          "titre": "10 éditions de plus de 7 jours inconnues de Google",
-          "certitude": "mesuré, cause déjà établie le 11 octobre",
-          "statut": "proprietaire",
-          "cause": "Exploration rare d'un site jeune et peu cité ; correctifs de maillage déjà faits (bloc « Les éditions du mois », liens précédente/suivante). Aucun nouvel élément depuis le 11 octobre.",
-          "action": "Rien de nouveau à corriger dans le site. Les demandes d'indexation dans Search Console restent à faire par vous (voir ci-dessous)."
-        }
-      ],
-      "proprietaire": [
-        "Dans Search Console, demander l'indexation de /archives.html en priorité, puis de l'édition du jour et d'une dizaine d'éditions récentes par jour.",
-        "Demander aussi l'indexation de /guide-pedagogique.html, seule page principale encore « détectée, non indexée »."
-      ],
-      "inconnu": [
-        "Si les titres complets font monter le taux de clic : trop peu de données (299 impressions sur 28 jours) pour conclure avant plusieurs semaines.",
-        "Les liens « édition précédente » des pages déjà publiées affichent encore l'ancien titre coupé (pages figées, non modifiées)."
-      ],
-      "prochain_controle": "2026-10-25"
     }
   ]
 }
