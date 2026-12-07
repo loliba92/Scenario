@@ -1,7 +1,7 @@
 {
   "version": 2,
   "meta": {
-    "md_sha256": "bef7c662f6d211e9aae55cb7f0d186c979a4bd2cbf8886001939fc6a07af2c18"
+    "md_sha256": "359f7aeba551f5e0f3178ed1944f91e8504b8def3479aca7d9115a51a8c5fd1a"
   },
   "preambule": "# Sujets prioritaires — Scénario\n\nCe fichier pilote le choix des sujets. **Avant l'auto-sélection**, la routine lit ce fichier :\nelle prend le **premier sujet non coché** de la section qui correspond au **registre du jour**,\nle traite (en gardant le format et les restrictions habituelles), puis **coche la case**.\nSi la section du jour est vide ou tout est coché → elle repasse en **auto-sélection normale**.\n\n**Comment l'utiliser :**\n- L'ordre = l'ordre de priorité (le sujet le plus haut est traité en premier).\n- `- [ ]` = à traiter · `- [x]` = déjà publié (la routine coche toute seule).\n- Ajoute / réordonne / supprime des lignes quand tu veux.\n- Une ligne dans « 🔥 Priorité absolue » passe **avant tout**, quel que soit le jour.\n\n> **Règle d'or — ne jamais l'oublier.** Chaque sujet est une **problématique à issue ouverte**, avec **3 scénarios derrière** (favorable / stable / dégradé). L'accroche peut être courte et percutante pour attraper le lecteur, mais la question posée doit **toujours pouvoir se trancher en trois scénarios chiffrés** — sinon, ce n'est pas un sujet pour Scénario.\n\n**Chaque sujet est un DOSSIER** (depuis le 1er octobre 2026) : sous sa ligne, des commentaires étiquetés donnent son\n`id`, son `contexte` (ce qui se passe, à vérifier), son `rationnel` (pourquoi ce sujet, pourquoi l'issue est ouverte),\nses `mots-clés` (de quoi chercher les articles), ses scénarios en brouillon, ses pistes de sources. Quand tu retiens un\nsujet : recopie son `id` exact dans `sujet.origine_id` du brief, lance tes recherches avec ses mots-clés, et vérifie ses\nfaits (jamais recopiés sans confirmation). `python scripts/edition/sujets.py prochain` affiche le dossier du sujet du jour.\n\n---",
   "sections": [
@@ -642,7 +642,7 @@
           "titre": "L'Espagne bascule à droite : quel avenir pour l'axe européen des droites radicales ?",
           "question": "D'ici 2028, la coalition PP-Vox en Espagne renforcera-t-elle l'influence des droites radicales au sein de l'Union européenne ?",
           "tag": "Géopolitique",
-          "statut": "a_traiter",
+          "statut": "publie",
           "validation": "valide",
           "contexte": "Le 29 novembre 2026, le Parti populaire (PP) d'Alberto Núñez Feijóo remporte les législatives anticipées en Espagne, devançant le PSOE de Pedro Sánchez. Avec le soutien du parti d'extrême droite Vox (16 % des voix), le PP dispose d'une majorité pour gouverner. Pedro Sánchez annonce sa démission de la tête du PSOE. La coalition PP-Vox doit encore négocier un programme commun, notamment sur les questions migratoires et territoriales.",
           "rationnel": "La question : D'ici 2028, la coalition PP-Vox en Espagne renforcera-t-elle l'influence des droites radicales au sein de l'Union européenne ? L'issue est ouverte car la victoire du PP avec Vox crée un nouveau pôle droitier en Europe, mais les divergences internes (politique étrangère, budget) et les élections régionales à venir peuvent limiter cette influence. Un scénario favorable verrait une convergence avec d'autres gouvernements de droite radicale (Italie, Suède) pour peser sur les politiques migratoires et budgétaires de l'UE. Un scénario stable maintiendrait un équilibre avec des compromis ponctuels. Un scénario dégradé verrait des tensions internes à la coalition ou un rejet électoral lors des prochains scrutins régionaux. Pour un lecteur français, l'évolution de l'Espagne influence directement les rapports de force au Conseil européen et les orientations de l'UE sur des sujets clés comme l'immigration et le climat.",
@@ -684,8 +684,8 @@
           "note": "Origine : flux RSS du 2026-12-01 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 6 média(s) : BBC, Foreign Policy, New York Times, Project Syndicate, The Conversation, Washington Post. Pays : EU, GB, INT, US. Registre de veille : geopolitique. Score de priorité 100/100 (rang 2). Titre d'origine : « Vox Party Gains as Spain Swings Right, Sending Shocks Through Europe ». Articles de départ : https://theconversation.com/spain-election-europes-left-wing-holdout-lurches-to-the-right-296983 | https://www.bbc.co.uk/news/articles/cmly52nyq0ldo?at_medium=RSS&at_campaign=rss | https://www.bbc.co.uk/news/articles/cmly52nyq0ldo?at_medium=RSS&at_campaign=rss | https://www.nytimes.com/2026/11/29/world/europe/spain-election-what-to-know.html. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
           "donnees": null,
           "ajoute_le": "2026-12-01",
-          "publie_le": null,
-          "edition": null,
+          "publie_le": "2026-12-07",
+          "edition": "2026-12-07",
           "enrichi_le": null
         },
         {
