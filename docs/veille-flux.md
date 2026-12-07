@@ -39,6 +39,12 @@ Pour chaque sujet examiné, le modèle donne une **importance de 1 à 5** (`doss
 - Limite connue : un sujet d'importance 4-5 dont le dossier reste incomplet (moins de deux chiffres ou dates) est encore écarté, avec le motif « porte 3 ».
 - **Domaine** : la page range chaque actualité dans l'une des sept matières du site ; un sujet sans rubrique reçoit la plus proche (DeepSeek), jamais « Autres actualités ».
 
+## Pas de nouvel appel payant sur ce qui est déjà connu
+
+- **Veille** : un sujet déjà examiné au passage précédent (même identifiant dans `data/veille-candidats.json`, dossier avec importance) garde son dossier ; le modèle n'est pas redemandé. Les portes, elles, sont toujours rejouées (doublons, stock, thème). Le journal indique « N dossier(s) repris du passage précédent ».
+- **Page « L'actualité »** : seuls les sujets du jour passent par le modèle (traduction, rubrique, résumé, relecture). Les jours précédents sont figés. Un sujet déjà montré un jour précédent n'est pas répété.
+- Reste un seul petit appel quotidien, le regroupement des mêmes événements (environ 0,0003 $).
+
 ## Les six portes
 
 | Porte | Refuse si… |

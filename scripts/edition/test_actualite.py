@@ -203,6 +203,20 @@ class DoublonSouplesTest(unittest.TestCase):
         self.assertNotIn("à venir", a.statut_scenario(r))
 
 
+class PasDeNouvelAppelTest(unittest.TestCase):
+    def test_les_jours_precedents_ne_repassent_pas_par_le_modele(self):
+        ancien = a.fusionner({}, veille(candidats=[cand("hier", "Gaia unveils two-billion-star map of our galaxy")]), ARCHIVES)
+        v = veille(candidats=[cand("aujourdhui", "Another English headline about the new budget and the senate")])
+        v["genere_le"] = "2026-12-07"
+        d = a.fusionner(ancien, v, ARCHIVES)
+        appels = []
+        a.traduire_titres(d, appel=lambda p: appels.append(p) or {"items": []}, journal=lambda *_: None)
+        a.classer_domaines(d, appel=lambda p: appels.append(p) or {"items": []}, journal=lambda *_: None)
+        self.assertEqual([i["id"] for i in a.sujets_du_jour(d)], ["aujourdhui"])
+        for p in appels:
+            self.assertNotIn("id=hier", p)
+
+
 class RubriquesTest(unittest.TestCase):
     def test_sujet_sans_rubrique_en_recoit_une(self):
         d = a.fusionner({}, veille(candidats=[cand("k", "Un attentat fait douze morts dans un marché")]), ARCHIVES)
