@@ -428,8 +428,7 @@ def prompt_traduction(lot: list[dict]) -> str:
 
 def traduire_titres(donnees: dict, appel=None, journal=print) -> int:
     """Donne un titre français à chaque sujet dont le titre de presse est anglais. Titre seul, sans explication."""
-    a_faire = [it for j in donnees["jours"] for it in donnees["jours"][j]
-               if not it.get("titre_fr") and est_anglais(it["titre"])]
+    a_faire = [it for it in sujets_du_jour(donnees) if not it.get("titre_fr") and est_anglais(it["titre"])]
     if not a_faire:
         return 0
     if appel is None:
@@ -462,6 +461,11 @@ def traduire_titres(donnees: dict, appel=None, journal=print) -> int:
     return faits
 
 
+def sujets_du_jour(donnees: dict) -> list[dict]:
+    """Seuls les sujets du jour passent par le modèle : ceux des jours précédents sont figés (pas de nouvel appel payant)."""
+    return list(donnees["jours"].get(donnees["genere_le"], []))
+
+
 def prompt_domaines(lot: list[dict]) -> str:
     blocs = "\n".join(f'- id={it["id"]} | {it.get("titre_fr") or it["titre"]}' for it in lot)
     return ("Classe chaque titre de presse dans la rubrique la plus proche, parmi : international, politique-institutions, "
@@ -474,7 +478,7 @@ def prompt_domaines(lot: list[dict]) -> str:
 
 def classer_domaines(donnees: dict, appel=None, journal=print) -> int:
     """Donne une rubrique du site à chaque sujet resté sans rubrique (« Autres actualités »)."""
-    a_faire = [it for j in donnees["jours"] for it in donnees["jours"][j] if it.get("domaine") == "autre"]
+    a_faire = [it for it in sujets_du_jour(donnees) if it.get("domaine") == "autre"]
     if not a_faire:
         return 0
     if appel is None:
@@ -518,8 +522,7 @@ def expliquer(donnees: dict, appel=None, appel_verif=None, journal=print) -> int
     """Remplit titre_fr / en_clair des sujets qui n'en ont pas, après relecture par un second modèle.
     Renvoie le nombre de sujets expliqués. Ne lève jamais : un échec, ou une explication non confirmée,
     laisse simplement le titre de presse. Rien n'est publié sans la confirmation du second modèle."""
-    a_faire = [it for j in donnees["jours"] for it in donnees["jours"][j]
-               if not it.get("en_clair") and it.get("liens")]
+    a_faire = [it for it in sujets_du_jour(donnees) if not it.get("en_clair") and it.get("liens")]
     if not a_faire:
         return 0
     if appel is None or appel_verif is None:

@@ -534,7 +534,7 @@ def _dossier_propre(d):
     return dossier
 
 
-def problematiser(doc, nombre, modele, api_key, aujourdhui, appeler=None, lot=LOT_DOSSIERS, existants=()):
+def problematiser(doc, nombre, modele, api_key, aujourdhui, appeler=None, lot=LOT_DOSSIERS, existants=(), connus=None):
     """Ajoute le champ `dossier` (domaine déterminé par le modèle, issue ouverte ou non, problématique, scénarios)
     aux `nombre` meilleurs candidats, par lots. `appeler(prompt, modele, cle)` renvoie le JSON déjà décodé
     (injectable pour les tests)."""
@@ -543,6 +543,14 @@ def problematiser(doc, nombre, modele, api_key, aujourdhui, appeler=None, lot=LO
         appeler = lambda p, m, k: en._appeler_avec_reprises(  # noqa: E731
             p, m, k, temperature=0.3, max_tokens=12000, timeout=240)
     choisis = doc["candidats"][:nombre]
+    # Un sujet déjà examiné au passage précédent (même identifiant, dossier avec importance) n'est pas redemandé au modèle.
+    reutilises = set()
+    for c in choisis:
+        ancien = (connus or {}).get(c["id"])
+        if ancien and isinstance(ancien, dict) and ancien.get("importance") and not c.get("dossier"):
+            c["dossier"] = dict(ancien)
+            reutilises.add(c["id"])
+    doc["dossiers_reutilises"] = len(reutilises)
     # Deux passes : un candidat que le modèle a oublié dans sa réponse est redemandé une fois.
     for _ in range(2):
         restants = [c for c in choisis if not c.get("dossier")]
@@ -558,7 +566,7 @@ def problematiser(doc, nombre, modele, api_key, aujourdhui, appeler=None, lot=LO
     # Les sujets importants sans problématique : une seconde demande, qui impose d'en trouver une.
     # On ne remplace le dossier que si la nouvelle réponse est retenue ; sinon on garde la première (et son motif).
     refuses = [c for c in choisis if c.get("dossier") and c["dossier"]["importance"] >= IMPORTANCE_FORCE
-               and not c["dossier"]["retenu"]]
+               and not c["dossier"]["retenu"] and c["id"] not in reutilises]
     for i in range(0, len(refuses), lot):
         morceau = refuses[i:i + lot]
         try:

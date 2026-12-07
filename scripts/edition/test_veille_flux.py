@@ -169,6 +169,16 @@ class MotsClesTest(unittest.TestCase):
         self.assertTrue(doss["retenu"])
         self.assertEqual(doss["importance"], 5)         # on garde la note la plus haute
 
+    def test_sujet_deja_examine_la_veille_n_est_pas_redemande_au_modele(self):
+        d = JsonTest().doc()
+        ident = d["candidats"][0]["id"]
+        ancien = vf._dossier_propre({"importance": 5, "retenu": False, "motif_ecart": "x", "registre": "aucun"})
+        appels = []
+        vf.problematiser(d, 1, "m", "k", date(2026, 12, 1), appeler=lambda p, m, k: appels.append(p), connus={ident: ancien})
+        self.assertEqual(appels, [])                       # ni première demande, ni demande forcée
+        self.assertEqual(d["dossiers_reutilises"], 1)
+        self.assertEqual(d["candidats"][0]["dossier"]["importance"], 5)
+
     def test_sujet_peu_important_refuse_n_est_pas_redemande(self):
         d = JsonTest().doc()
         ident = d["candidats"][0]["id"]

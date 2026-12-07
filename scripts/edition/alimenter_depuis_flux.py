@@ -358,7 +358,15 @@ def main(argv=None):
     s = doc["sources"]
     print(f"{s['articles_lus']} article(s) lus, {len(s['en_panne'])} source(s) en panne sur {s['configurees']}, "
           f"{len(doc['candidats'])} sujet(s) classés.")
-    vf.problematiser(doc, CANDIDATS_A_EXAMINER, args.model, cle_api, today, existants=existants)
+    precedent = {}
+    try:        # dossiers du passage précédent : un sujet déjà examiné n'est pas redemandé au modèle (coût)
+        for c in json.loads(CANDIDATS_JSON.read_text(encoding="utf-8")).get("candidats", []):
+            if c.get("id") and c.get("dossier"):
+                precedent[c["id"]] = c["dossier"]
+    except (OSError, ValueError):
+        pass
+    vf.problematiser(doc, CANDIDATS_A_EXAMINER, args.model, cle_api, today, existants=existants, connus=precedent)
+    print(f"{doc.get('dossiers_reutilises', 0)} dossier(s) repris du passage précédent (pas de nouvel appel au modèle).")
     ajoutes, journal = traiter(data, doc, today, args.dry_run, ctx)
     par_domaine = {}
     for x in journal:
