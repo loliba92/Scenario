@@ -110,7 +110,7 @@ class ExplicationsTest(unittest.TestCase):
         d = self.donnees(); appel, verif, appels = self.fausses(False, "« depuis des années » absent des titres")
         self.assertEqual(a.expliquer(d, appel, verif, journal=lambda *_: None), 0)
         self.assertNotIn("en_clair", d["jours"]["2026-12-06"][0])
-        self.assertEqual(appels["ecriture"], 2)   # un seul nouvel essai
+        self.assertEqual(appels["ecriture"], 3)   # deux nouveaux essais, le dernier en une phrase prudente
 
     def test_sans_cle_rien_n_est_ecrit(self):
         import os
@@ -153,10 +153,11 @@ class RenduTest(unittest.TestCase):
 
     def test_drapeaux_et_blocs(self):
         page = a.rendre_page(self.donnees())
-        for attendu in ("Sur Scénario · prévu le mercredi 9 décembre", "Pas sur Scénario",
+        self.assertNotIn("Pas de scénario", page)          # on ne signale que ce qui existe
+        for attendu in ("Scénario prévu le mercredi 9 décembre", "Sur Scénario", "Le reste de l&#x27;actualité",
                         "À la une", "Un test d&#x27;explication", 'rel="canonical" href="https://lesscenarios.fr/actualite.html"',
-                        "CollectionPage", "BreadcrumbList", '<time class="nw-date" datetime="2026-12-06">6 décembre 2026</time>',
-                        'id="f-domaine"', 'data-sc="oui"', 'data-sc="non"', 'id="compteur"', "<main"):
+                        "CollectionPage", "BreadcrumbList", '<time class="nw-date" datetime="2026-12-06">6 décembre</time>',
+                        'class="puce" data-dom="tous"', 'data-sc="oui"', 'data-sc="non"', 'id="compteur"', "<main"):
             self.assertIn(attendu, page)
 
     def test_liens_externes_securises(self):
@@ -173,8 +174,8 @@ class RenduTest(unittest.TestCase):
 
     def test_scenario_publie_a_un_bouton_vers_l_edition(self):
         html = a.statut_scenario({"etat": "traite", "date": "2026-12-02", "titre": "x"})
-        self.assertIn("Sur Scénario · publié", html)
-        self.assertIn('href="archives/2026-12-02.html"', html)
+        self.assertIn("Scénario publié · 2 décembre", html)
+        self.assertIn('<a class="st-q" href="archives/2026-12-02.html">x</a>', html)     # la question elle-même est le lien
         self.assertNotIn("href", a.statut_scenario({"etat": "prevu", "date": "2026-12-09", "titre": "x"}))
 
 
@@ -199,7 +200,7 @@ class DoublonSouplesTest(unittest.TestCase):
         c = cand("x", "Un sujet", decision="écarté", motif="porte 4 : doublon de « Titre totalement inconnu des archives publiées »")
         r = a.couverture(c, [], ARCHIVES)
         self.assertEqual(r["etat"], "deja")
-        self.assertIn("déjà abordé", a.statut_scenario(r))
+        self.assertIn("Déjà traité sur Scénario", a.statut_scenario(r))
         self.assertNotIn("à venir", a.statut_scenario(r))
 
 
@@ -303,6 +304,131 @@ class UneEtExportTest(unittest.TestCase):
     def test_date_de_l_actualite(self):
         self.assertEqual(a.date_actualite("2026-12-06T03:30:04+00:00", "2026-12-01"), "2026-12-06")
         self.assertEqual(a.date_actualite("", "2026-12-01"), "2026-12-01")
+
+
+class AncienneteTest(unittest.TestCase):
+    def item(self, jour, date_edition):
+        return {"date": jour, "couverture": {"etat": "traite", "date": date_edition, "titre": "x"}}
+
+    def test_edition_de_moins_de_30_jours_reste_rattachee(self):
+        r = a.verdict(self.item("2026-12-07", "2026-11-10"), dt.date(2026, 12, 7))
+        self.assertEqual(r["etat"], "traite")
+
+    def test_edition_de_plus_de_30_jours_n_est_plus_rattachee(self):
+        r = a.verdict(self.item("2026-12-07", "2026-08-30"), dt.date(2026, 12, 7))
+        self.assertEqual(r["etat"], "ancien")
+        self.assertEqual(r["date"], "2026-08-30")
+
+    def test_la_regle_se_compte_depuis_le_jour_de_l_actualite(self):
+        r = a.verdict(self.item("2026-09-15", "2026-08-30"), dt.date(2026, 12, 7))
+        self.assertEqual(r["etat"], "traite")
+
+    def test_carte_ancienne_sans_scenario_ni_titre_ni_pastille(self):
+        item = {"id": "z", "titre": "Un sujet", "domaine": "sport", "medias": [], "liens": [], "date": "2026-12-07",
+                "couverture": {"etat": "ancien", "date": "2026-08-30", "titre": "Titre de l'ancienne édition"}}
+        html = a.carte(item, dt.date(2026, 12, 7))
+        self.assertIn("Nouveau développement", html)
+        self.assertIn("Relire l'édition du 30 août 2026", html)
+        self.assertIn('data-sc="non"', html)
+        self.assertIn("archives/2026-08-30.html", html)
+        self.assertNotIn("Titre de l&#x27;ancienne édition", html)
+        self.assertNotIn("✓ Sur Scénario", html)
+
+    def test_export_ne_donne_pas_de_scenario_existant(self):
+        d = {"genere_le": "2026-12-07", "jours": {"2026-12-07": [
+            {"id": "z", "titre": "Un sujet", "domaine": "sport", "score": 1, "medias": [], "liens": [], "date": "2026-12-07",
+             "couverture": {"etat": "ancien", "date": "2026-08-30", "titre": "x"}}]}}
+        sortie = a.export_plat(d)[0]
+        self.assertFalse(sortie["scenario_existe"])
+        self.assertIsNone(sortie["scenario_url"])
+        self.assertEqual(sortie["scenario_precedent_url"], "archives/2026-08-30.html")
+
+
+class ResumeObligatoireTest(unittest.TestCase):
+    def donnees(self, **extra):
+        it = {"id": "r", "titre": "Titre", "domaine": "sport", "medias": [], "liens": [], "extraits": [], "date": "2026-12-07",
+              "couverture": {"etat": "non", "raison": "fait"}, **extra}
+        return {"genere_le": "2026-12-07", "jours": {"2026-12-07": [it]}}, it
+
+    def test_extrait_du_media_sert_de_secours(self):
+        d, it = self.donnees(extraits=["Le gouvernement a présenté hier son projet de budget. Les députés l'examineront la semaine prochaine."])
+        self.assertEqual(a.toujours_un_resume(d, journal=lambda *_: None), 0)
+        self.assertTrue(it["en_clair"].startswith("Le gouvernement"))
+        self.assertTrue(it["resume_source"])
+
+    def test_extrait_trop_long_coupe_a_la_fin_d_une_phrase(self):
+        longue = "Une phrase complète et assez longue pour compter. " * 8
+        t = a.resume_de_secours({"extraits": [longue]})
+        self.assertLessEqual(len(t), a.RESUME_MAX)
+        self.assertTrue(t.endswith("."))
+
+    def test_contexte_du_dossier_en_dernier_recours(self):
+        d, it = self.donnees(contexte="Le pays vit une crise politique depuis plusieurs mois, avec un gouvernement fragile.")
+        a.toujours_un_resume(d, journal=lambda *_: None)
+        self.assertIn("crise politique", it["en_clair"])
+
+    def test_sans_aucune_matiere_le_sujet_est_compte(self):
+        d, it = self.donnees()
+        self.assertEqual(a.toujours_un_resume(d, journal=lambda *_: None), 1)
+        self.assertNotIn("en_clair", it)
+
+    def test_resume_de_secours_retente_au_passage_suivant(self):
+        veille_ = veille(candidats=[cand("fr")])
+        histo = {"jours": {"2026-12-06": [{"id": "fr", "titre": "x", "liens": [{"url": "https://exemple.fr/fr"}],
+                                            "en_clair": "Texte de secours pris dans l'article du média, assez long.", "resume_source": True}]}}
+        it = a.fusionner(histo, veille_, ARCHIVES)["jours"]["2026-12-06"][0]
+        self.assertFalse(it.get("en_clair"))
+
+    def test_extraits_dans_les_consignes_du_modele(self):
+        it = {"id": "k", "titre": "Titre", "medias": [], "liens": [], "extraits": ["Un extrait précis de l'article."]}
+        self.assertIn("extrait : Un extrait précis", a.prompt_explications([it]))
+        self.assertIn("extrait : Un extrait précis", a.prompt_verification([{**it, "titre_fr": "T", "en_clair": "C"}]))
+
+
+class CompteurTest(unittest.TestCase):
+    def test_compteur_dit_combien_ont_un_scenario(self):
+        items = [{"id": f"i{k}", "titre": f"Sujet {k}", "domaine": "sport", "score": 1, "medias": [], "liens": [], "date": "2026-12-07",
+                  "en_clair": "Un résumé.", "couverture": {"etat": "non", "raison": "fait"}} for k in range(5)]
+        items[0]["couverture"] = {"etat": "prevu", "date": "2026-12-09", "titre": "x"}
+        items[1]["couverture"] = {"etat": "traite", "date": "2026-08-01", "titre": "y"}      # plus de 30 jours : sans scénario
+        html = a.rendre_contenu({"genere_le": "2026-12-07", "sources": {}, "jours": {"2026-12-07": items}})
+        self.assertIn("5 actualités, dont 1 sur Scénario", html)
+        self.assertIn('Sur Scénario <span class="n">1</span>', html)
+        self.assertIn('Le reste de l&#x27;actualité <span class="n">4</span>', html)
+
+
+class RepliTest(unittest.TestCase):
+    def donnees(self, n):
+        items = [{"id": f"i{k}", "titre": f"Sujet {k}", "domaine": "sport", "score": k, "medias": [], "liens": [], "date": "2026-12-07",
+                  "note": 1, "recent": f"2026-12-07T0{k % 10}:00:00Z", "en_clair": "Un résumé pour comprendre le contexte.",
+                  "couverture": {"etat": "non", "raison": "fait"}} for k in range(n)]
+        items[0]["note"] = 5
+        return {"genere_le": "2026-12-07", "sources": {}, "jours": {"2026-12-07": items}}
+
+    def test_au_plus_huit_cartes_visibles_le_reste_replie(self):
+        html = a.rendre_contenu(self.donnees(11))
+        avant, _, apres = html.partition('<details class="nw-reste">')
+        self.assertEqual(avant.count('<article class="nw'), a.MAX_PAR_JOUR)
+        self.assertEqual(apres.count('<article class="nw'), 3)
+        self.assertIn("Voir les 3 autres actualités", html)
+
+    def test_pas_de_repli_sous_la_limite(self):
+        self.assertNotIn("nw-reste", a.rendre_contenu(self.donnees(5)).split("<script>")[0])
+
+    def test_plus_importante_en_premier(self):
+        html = a.rendre_contenu(self.donnees(4))
+        self.assertLess(html.index('data-id="i0"'), html.index('data-id="i3"'))
+
+    def test_sans_scenario_aucun_bandeau(self):
+        self.assertEqual(a.statut_scenario({"etat": "non", "raison": "fait"}), "")
+
+    def test_ancre_ouvre_le_repli(self):
+        html = a.rendre_contenu(self.donnees(11))
+        self.assertIn("closest('details')", html)
+        self.assertIn("scrollIntoView({ block: 'start' })", html)
+
+    def test_chaque_carte_a_une_ancre(self):
+        self.assertIn('id="n-i0"', a.rendre_contenu(self.donnees(2)))
 
 
 class SitemapTest(unittest.TestCase):

@@ -308,7 +308,8 @@ def ecrire_candidats(doc, today, data, maxi=CANDIDATS_A_EXAMINER):
     cands = []
     for c in doc["candidats"][:maxi]:
         c = dict(c)
-        c["articles"] = [{k: a[k] for k in ("source", "titre", "lien")} for a in c["articles"][:3]]
+        c["articles"] = [{**{k: a[k] for k in ("source", "titre", "lien")}, "resume": (a.get("resume") or "")[:220]}
+                         for a in c["articles"][:3]]
         cands.append(c)
     sortie = {"version": vf.SCHEMA_VERSION, "genere_le": today.isoformat(), "sources": doc["sources"],
               "prochains_sujets": sj.prochains(data, today, 7), "fusions_du_modele": doc.get("fusions", []), "candidats": cands, "deja_traites": doc["deja_traites"][:5]}

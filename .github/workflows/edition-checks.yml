@@ -28,6 +28,8 @@ on:
       - "scripts/edition/actualite.py"
       - "scripts/edition/actualite_gabarit.html"
       - "scripts/edition/test_actualite.py"
+      - "scripts/edition/test_actualite_diffusion.py"
+      - "scripts/edition/actualite_diffusion.py"
       - "data/doublons-acceptes.json"
       - "scripts/edition/check_fixtures.py"
       - "scripts/edition/build_html.py"
@@ -65,6 +67,8 @@ on:
       - "scripts/edition/actualite.py"
       - "scripts/edition/actualite_gabarit.html"
       - "scripts/edition/test_actualite.py"
+      - "scripts/edition/test_actualite_diffusion.py"
+      - "scripts/edition/actualite_diffusion.py"
       - "data/doublons-acceptes.json"
       - "scripts/edition/check_fixtures.py"
       - "scripts/edition/build_html.py"
@@ -147,4 +151,4 @@ jobs:
 
       # Page publique « L'actualité » : tri des sujets, historique de 7 jours, rendu échappé.
       - name: Page actualité (sujets détectés)
-        run: python3 -m unittest discover -s scripts/edition -p "test_actualite.py" -v
+        run: python3 -m unittest discover -s scripts/edition -p "test_actualite*.py" -v

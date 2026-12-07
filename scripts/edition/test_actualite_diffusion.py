@@ -1,0 +1,100 @@
+import datetime as dt
+import sys
+import unittest
+import xml.dom.minidom
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import actualite_diffusion as d  # noqa: E402
+
+
+def item(id_, note, domaine="international", en_clair="Un résumé qui donne le contexte de l'actualité du jour.", **extra):
+    return {"id": id_, "titre": f"Titre {id_}", "titre_fr": f"Titre {id_} & suite", "domaine": domaine, "score": 10, "note": note,
+            "medias": [], "liens": [], "date": "2026-12-07", "recent": "2026-12-07T05:00:00Z", "en_clair": en_clair,
+            "couverture": {"etat": "non", "raison": "fait"}, **extra}
+
+
+def donnees(*items):
+    return {"genere_le": "2026-12-07", "jours": {"2026-12-07": list(items)}}
+
+
+INDEX = '<style>a{}</style><section class="featured-article"><p>x</p></section>\n<!-- a-venir:start -->A<!-- a-venir:end -->\n<main>m</main>'
+
+
+class AccueilTest(unittest.TestCase):
+    def test_trois_actualites_les_plus_importantes_avec_resume(self):
+        bloc = d.bloc_accueil(donnees(item("a", 2), item("b", 5, "politique-institutions"), item("c", 4, "sport"), item("e", 3, "economie-entreprises")))
+        self.assertEqual(bloc.count("<li>"), 3)
+        for attendu in ("n-b", "n-c", "n-e", "ach-resume", "Toute l'actualité"):
+            self.assertIn(attendu, bloc)
+        self.assertNotIn("n-a", bloc)
+
+    def test_jamais_de_pas_de_scenario_sur_l_accueil(self):
+        bloc = d.bloc_accueil(donnees(item("a", 5), item("b", 4, "sport"), item("c", 3, "economie-entreprises")))
+        self.assertNotIn("Pas de scénario", bloc)
+        self.assertNotIn("Pas sur Scénario", bloc)
+        self.assertNotIn("ach-sc", bloc)
+
+    def test_marque_scenario_prevu_ou_publie(self):
+        pre = item("a", 5, couverture={"etat": "prevu", "date": "2026-12-09", "titre": "x"})
+        pub = item("b", 4, "sport", couverture={"etat": "traite", "date": "2026-12-03", "titre": "y"})
+        bloc = d.bloc_accueil(donnees(pre, pub, item("c", 3, "economie-entreprises")))
+        self.assertIn("Scénario prévu le 9 décembre", bloc)
+        self.assertIn("Scénario publié", bloc)
+
+    def test_pas_assez_de_matiere_pas_de_bloc(self):
+        self.assertEqual(d.bloc_accueil(donnees(item("a", 5), item("b", 4, "sport"))), "")
+        self.assertEqual(d.bloc_accueil(donnees(item("a", 5), item("b", 4, "sport"), item("c", 3, en_clair=""))), "")
+
+    def test_rubriques_variees_d_abord(self):
+        bloc = d.bloc_accueil(donnees(item("a", 5), item("b", 5), item("c", 4, "sport"), item("e", 3, "economie-entreprises")))
+        self.assertIn("n-a", bloc)
+        self.assertIn("n-c", bloc)
+        self.assertNotIn("n-b", bloc)
+
+    def test_injection_apres_a_venir_et_idempotente(self):
+        bloc = d.bloc_accueil(donnees(item("a", 5), item("b", 4, "sport"), item("c", 3, "economie-entreprises")))
+        une = d.injecter(INDEX, bloc)
+        self.assertLess(une.index("<!-- a-venir:end -->"), une.index("<!-- actualite:start -->"))
+        self.assertEqual(d.injecter(une, bloc), une)
+        self.assertEqual(d.injecter(une, "").count("actualite:start"), 0)
+
+    def test_css_injecte_une_seule_fois(self):
+        une = d.injecter_css(INDEX)
+        self.assertEqual(d.injecter_css(une), une)
+        self.assertEqual(une.count(d.CSS_START), 1)
+
+
+class FluxTest(unittest.TestCase):
+    def test_une_entree_par_jour_la_plus_importante(self):
+        base = donnees(item("a", 2), item("b", 5))
+        base["jours"]["2026-12-06"] = [item("z", 3)]
+        xml_ = d.rendre_flux(base)
+        xml.dom.minidom.parseString(xml_)
+        self.assertEqual(xml_.count("<item>"), 2)
+        self.assertIn("actualite.html#n-b", xml_)
+        self.assertNotIn("#n-a<", xml_)
+        self.assertIn("actualite-b", xml_)
+
+    def test_texte_echappe_et_resume_present(self):
+        xml_ = d.rendre_flux(donnees(item("a", 5)))
+        self.assertIn("Titre a &amp; suite", xml_)
+        self.assertIn("contexte de l'actualité du jour", xml_)
+
+    def test_jour_sans_resume_pas_d_entree(self):
+        self.assertEqual(d.rendre_flux(donnees(item("a", 5, en_clair=""))).count("<item>"), 0)
+
+    def test_scenario_publie_donne_le_lien_de_l_edition(self):
+        xml_ = d.rendre_flux(donnees(item("a", 5, couverture={"etat": "traite", "date": "2026-12-03", "titre": "y"})))
+        self.assertIn("archives/2026-12-03.html", xml_)
+
+    def test_edition_de_plus_de_30_jours_pas_de_lien(self):
+        xml_ = d.rendre_flux(donnees(item("a", 5, couverture={"etat": "traite", "date": "2026-08-30", "titre": "y"})))
+        self.assertNotIn("archives/", xml_)
+
+    def test_date_rfc822(self):
+        self.assertEqual(d.date_rfc822("2026-12-07"), "Mon, 07 Dec 2026 07:00:00 +0100")
+
+
+if __name__ == "__main__":
+    unittest.main()
