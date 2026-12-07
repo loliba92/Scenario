@@ -7,7 +7,7 @@ Site `sc-domain:lesscenarios.fr` · données Google du 2026-11-07 au 2026-12-04 
 ## Chiffres (28 jours)
 
 - 7 clics, 305 impressions, taux de clic 2,3 %, position moyenne 13,4.
-- Pages indexées : 31 sur 33 inspectées ; éditions inconnues de Google : 2 (dont 1 de plus de 7 jours).
+- Pages indexées : 30 sur 33 inspectées ; éditions inconnues de Google : 3 (dont 1 de plus de 7 jours).
 - Requêtes : 19 (dont 8 avec le nom du site).
 - Tendance (14 jours, jusqu'au 2026-12-04) : impressions 137 contre 168, clics 2 contre 5.
 
@@ -28,11 +28,11 @@ Site `sc-domain:lesscenarios.fr` · données Google du 2026-11-07 au 2026-12-04 
 ## Ce qui fonctionne
 
 - 7 pages principales indexées : `/`, `/archives.html`, `/guide-pedagogique.html`, `/le-projet.html`, `/sources.html`, `/glossaire.html`.
-- 24 éditions indexées par Google.
-- Plan du site `/sitemap.xml` lu par Google sans erreur (279 adresses envoyées).
+- 23 éditions indexées par Google.
+- Plan du site `/sitemap.xml` lu par Google sans erreur (280 adresses envoyées).
 - Plan du site `/sitemap-news.xml` lu par Google sans erreur (4 adresses envoyées).
-- Balises des 136 éditions en français conformes : titres sans coupure, descriptions de 100 à 160 caractères, un seul titre principal, canonique présente, toutes dans le plan du site.
-- Balises des 98 éditions en anglais conformes : titres sans coupure, descriptions de 100 à 160 caractères, un seul titre principal, canonique présente, toutes dans le plan du site.
+- Balises des 137 éditions en français conformes : titres sans coupure, descriptions de 100 à 160 caractères, un seul titre principal, canonique présente, toutes dans le plan du site.
+- Balises des 99 éditions en anglais conformes : titres sans coupure, descriptions de 100 à 160 caractères, un seul titre principal, canonique présente, toutes dans le plan du site.
 
 ## Ce qui ne fonctionne pas
 
@@ -43,6 +43,31 @@ Site `sc-domain:lesscenarios.fr` · données Google du 2026-11-07 au 2026-12-04 
 
 - Dans Search Console, collez l'adresse de l'édition du jour dans la barre du haut, puis « Demander une indexation » (quota limité par jour) ; répétez pour les éditions inconnues les plus récentes.
 - Relisez les recommandations des agents avant de valider tout changement de titres ou de contenu.
+
+## Conclusions des agents — 7 décembre 2026 : une seule édition ancienne inconnue de Google (22 novembre), sans blocage technique
+
+**Verdict** : L'édition du 22 novembre (15 jours) n'a jamais été traitée par Google, alors que ses voisines des 21 et 23 sont indexées. Rien ne l'explique côté site : même gabarit, canonique correcte, présente dans le plan du site, à un clic de l'accueil et de la page Éditions, aucune consigne de blocage. La cause la plus probable est la rareté des explorations d'un site jeune. Aucune correction n'est justifiée ; seule une demande d'indexation dans Search Console peut débloquer la situation.
+**Agents** : g, s, c, -, e, x, p, e, r, t, ,,  , s, e, o, -, t, e, c, h, n, i, c, a, l, ,,  , s, e, o, -, s, i, t, e, m, a, p.
+
+- [Vous] **Édition du 22 novembre inconnue de Google (« Google ne reconnaît pas cette URL »)** (mesuré ; cause probable, non prouvée) — Aucun défaut relevé : balises, canonique, plan du site, liens internes et poids identiques aux éditions voisines indexées. Exploration rare d'un site jeune et peu cité. **Action** : Demande d'indexation dans Search Console (édition figée, rien à modifier sur la page).
+- [Écarté] **Édition du 5 décembre inconnue de Google** (mesuré) — Publiée il y a deux jours : délai normal. **Action** : Rien ; à revérifier au prochain contrôle.
+- [Écarté] **Plan du site : « 0 page indexée » dans le champ de l'API** (faible) — Ce champ ne correspond pas aux 24 éditions que l'inspection d'adresses donne comme indexées ; les plans sont lus sans erreur (279 et 4 adresses). **Action** : Se fier à l'inspection d'adresses, pas à ce compteur.
+- [À faire] **Dates lastmod et lignes changefreq/priority du plan du site** (moyenne) — Quelques dates anglaises ou de pages vivantes ne suivent pas la vraie modification ; changefreq et priority sont ignorés par Google. **Action** : Non modifié : gain nul pour l'indexation, risque de brouiller le plan que Google lit sans erreur. À décider avec le propriétaire.
+- [À faire] **Liens vers /index.html dans les gabarits hebdo et suivi** (certain) — Déjà signalé le 16 novembre ; l'accueil n'en contient aucun et sa canonique est correcte. **Action** : Impact faible, pages à venir seulement ; non traité ce jour.
+- [Vous] **Liens « Sources » en redirection temporaire (Google) sur les éditions des 12, 22 et 25 novembre** (certain (pages relues)) — Adresses de redirection du moteur de recherche recopiées au lieu de l'adresse réelle ; les éditions du 1er au 6 décembre n'en contiennent plus. **Action** : Éditions figées : non modifiées. Sans lien avec l'absence d'indexation.
+- [Vous] **Aucun récapitulatif hebdomadaire depuis le 15 novembre** (mesuré (cause inconnue)) — Dernier fichier hebdo/2026-11-15.html ; arrêt voulu ou panne du workflow hebdo.yml, non vérifié. **Action** : À confirmer par le propriétaire avant toute relance.
+- [Vous] **/archives.html non relue par Google depuis le 17 novembre** (mesuré) — Google n'a pas vu le lien vers l'édition du 22 novembre placé sur cette page. **Action** : Demander l'indexation de /archives.html en premier.
+
+À faire par le propriétaire :
+- Dans Search Console, demander l'indexation de /archives.html, puis de /archives/2026-11-22.html, puis de l'édition du jour.
+- Dire si les récapitulatifs hebdomadaires sont arrêtés volontairement depuis le 15 novembre.
+- Décider si le plan du site doit être allégé (changefreq, priority) et ses dates alignées.
+
+Ce que l'on ne sait pas encore :
+- Pourquoi Google a ignoré uniquement le 22 novembre parmi ses voisines.
+- Effet du titre et de la description de l'accueil (décision du 23 novembre toujours ouverte).
+
+Prochain contrôle : 2026-12-14.
 
 ## Conclusions des agents — 23 novembre 2026 : éditions françaises enfin explorées ; baisse des impressions due à la panne de traduction
 
@@ -97,26 +122,6 @@ Ce que l'on ne sait pas encore :
 
 Prochain contrôle : 2026-11-23.
 
-## Conclusions des agents — 16 octobre 2026 : titres coupés sur les éditions du 13 au 16 octobre
-
-**Verdict** : Le problème « éditions inconnues de Google » est le même que celui conclu le 11 octobre : aucun blocage technique, Google explore rarement ce jeune site, et les correctifs de maillage sont déjà en place. Aucun nouvel audit n'a été lancé, les données n'ayant pas changé de nature ; il faut attendre le contrôle du 25 octobre. En revanche, une vraie cause nouvelle a été trouvée et corrigée : le générateur coupait les titres des éditions récentes en plein milieu d'une phrase.
-**Agents** : gsc-expert (lecture des conclusions et du rapport, sans nouvel appel).
-
-- [Corrigé] **Titres coupés par « … » sur 6 pages (éditions du 13 au 16 octobre, 4 en français, 2 en anglais)** (certain (code lu, pages relues)) — generate_seo_head.py coupait le titre proposé (presque toujours plus long que 59 caractères) alors que le h1 de l'édition est déjà un titre court et complet. Résultat : « …ou cette peur… », « …peut-il tenir sans… ». **Action** : Fait : le générateur prend désormais le h1 entier quand le titre proposé est trop long (avec la marque jusqu'à 59 caractères, sans la marque jusqu'à 70), et ne coupe qu'en dernier recours. 2 tests ajoutés. Titres, og:title et twitter:title corrigés sur les 6 pages (seules ces balises ont changé, vérifié ligne à ligne). Les titres anglais viennent de la traduction du titre français, donc les prochains seront corrects.
-- [Corrigé] **Description anglaise trop courte (édition du 12 octobre, 84 caractères)** (certain) — La description était la question traduite, sans le complément habituel. **Action** : Fait : complément ajouté (146 caractères) dans description, og et twitter uniquement. Toutes les éditions en français et en anglais sont maintenant dans la norme (titre sans coupure, description de 100 à 160 caractères).
-- [Corrigé] **Pages anglaises déclarées en français** (certain) — La balise « language » restait à fr-FR sur les pages anglaises (la langue du document et le JSON-LD étaient déjà en anglais). **Action** : Fait : translate_daily.py la passe à en-US pour les prochaines éditions, et l'édition anglaise du jour est corrigée. Les anciennes éditions anglaises, figées, ne sont pas touchées (impact faible).
-- [Vous] **10 éditions de plus de 7 jours inconnues de Google** (mesuré, cause déjà établie le 11 octobre) — Exploration rare d'un site jeune et peu cité ; correctifs de maillage déjà faits (bloc « Les éditions du mois », liens précédente/suivante). Aucun nouvel élément depuis le 11 octobre. **Action** : Rien de nouveau à corriger dans le site. Les demandes d'indexation dans Search Console restent à faire par vous (voir ci-dessous).
-
-À faire par le propriétaire :
-- Dans Search Console, demander l'indexation de /archives.html en priorité, puis de l'édition du jour et d'une dizaine d'éditions récentes par jour.
-- Demander aussi l'indexation de /guide-pedagogique.html, seule page principale encore « détectée, non indexée ».
-
-Ce que l'on ne sait pas encore :
-- Si les titres complets font monter le taux de clic : trop peu de données (299 impressions sur 28 jours) pour conclure avant plusieurs semaines.
-- Les liens « édition précédente » des pages déjà publiées affichent encore l'ancien titre coupé (pages figées, non modifiées).
-
-Prochain contrôle : 2026-10-25.
-
 ## Requêtes principales
 
 - « lilia hassaine ia » : 2 clic(s), 4 impression(s), position 14,2
@@ -148,8 +153,9 @@ Prochain contrôle : 2026-10-25.
 - `/sources.html` : ok
 - `/glossaire.html` : ok
 - `/en/` : ok
+- `/archives/2026-12-07.html` : inconnue (Google ne reconnaît pas cette URL), publiée il y a 0 j
 - `/archives/2026-12-06.html` : ok, publiée il y a 1 j
-- `/archives/2026-12-05.html` : inconnue (Google ne reconnaît pas cette URL), publiée il y a 2 j
+- `/archives/2026-12-05.html` : ok, publiée il y a 2 j
 - `/archives/2026-12-04.html` : ok, publiée il y a 3 j
 - `/archives/2026-12-03.html` : ok, publiée il y a 4 j
 - `/archives/2026-12-02.html` : ok, publiée il y a 5 j
@@ -167,12 +173,11 @@ Prochain contrôle : 2026-10-25.
 - `/archives/2026-11-20.html` : ok, publiée il y a 17 j
 - `/archives/2026-11-19.html` : ok, publiée il y a 18 j
 - `/archives/2026-11-18.html` : ok, publiée il y a 19 j
-- `/archives/2026-11-17.html` : ok, publiée il y a 20 j
+- `/en/archives/2026-12-07.html` : inconnue (Google ne reconnaît pas cette URL), publiée il y a 0 j
 - `/en/archives/2026-12-06.html` : ok, publiée il y a 1 j
 - `/en/archives/2026-12-05.html` : ok, publiée il y a 2 j
 - `/en/archives/2026-12-04.html` : ok, publiée il y a 3 j
 - `/en/archives/2026-12-03.html` : ok, publiée il y a 4 j
 - `/en/archives/2026-12-02.html` : ok, publiée il y a 5 j
-- `/en/archives/2026-12-01.html` : ok, publiée il y a 6 j
 
 Le compteur « indexées » des plans du site n'est pas fiable : l'inspection page par page fait foi.
