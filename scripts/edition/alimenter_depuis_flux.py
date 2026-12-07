@@ -308,7 +308,8 @@ def ecrire_candidats(doc, today, data, maxi=CANDIDATS_A_EXAMINER):
     cands = []
     for c in doc["candidats"][:maxi]:
         c = dict(c)
-        c["articles"] = [{**{k: a[k] for k in ("source", "titre", "lien")}, "resume": (a.get("resume") or "")[:220]}
+        c["articles"] = [{**{k: a[k] for k in ("source", "titre", "lien")}, "resume": (a.get("resume") or "")[:220],
+                          **({"image": a["image"]} if a.get("image") else {})}       # photo du flux : page « L'actualité »
                          for a in c["articles"][:3]]
         cands.append(c)
     sortie = {"version": vf.SCHEMA_VERSION, "genere_le": today.isoformat(), "sources": doc["sources"],

@@ -127,8 +127,28 @@ def _local(tag):
     return tag.rsplit("}", 1)[-1]
 
 
+_EXT_IMAGE = re.compile(r"\.(?:jpe?g|png|webp|gif)(?:[?#]|$)", re.I)
+
+
+def image_de_l_article(el):
+    """Image jointe à un article de flux (media:content, media:thumbnail ou enclosure de type image), ou ""."""
+    for x in el.iter():
+        nom, url = _local(x.tag), (x.get("url") or "").strip()
+        if not url.startswith(("http://", "https://")):
+            continue
+        genre = (x.get("type") or "").lower()
+        if nom == "thumbnail" and "mrss" in x.tag:
+            return url
+        if nom == "content" and "mrss" in x.tag and (x.get("medium") == "image" or genre.startswith("image/")
+                                                       or (not x.get("medium") and not genre and _EXT_IMAGE.search(url))):
+            return url
+        if nom == "enclosure" and (genre.startswith("image/") or (not genre and _EXT_IMAGE.search(url))):
+            return url
+    return ""
+
+
 def parser_flux(xml_bytes):
-    """[{'titre','lien','date','resume'}] depuis un flux RSS 2.0, RSS 1.0 (RDF) ou Atom.
+    """[{'titre','lien','date','resume','image'}] depuis un flux RSS 2.0, RSS 1.0 (RDF) ou Atom.
     Lève ET.ParseError si le XML est invalide."""
     racine = ET.fromstring(xml_bytes)
     out = []
@@ -147,7 +167,8 @@ def parser_flux(xml_bytes):
             continue
         d = _date(champs.get("pubDate") or champs.get("published") or champs.get("updated") or champs.get("date"))
         out.append({"titre": titre, "lien": lien, "date": d,
-                    "resume": _texte(champs.get("description") or champs.get("summary") or "")[:300]})
+                    "resume": _texte(champs.get("description") or champs.get("summary") or "")[:300],
+                    "image": image_de_l_article(el)})
     return out
 
 
@@ -371,7 +392,8 @@ def candidats_json(groupes, nb_articles, pannes, nb_sources, aujourdhui, deja_tr
             "familles": g["familles"],
             "date_la_plus_recente": g["date"].isoformat() if g["date"] else None,
             "articles": [{"source": a["source"], "titre": a["titre"], "lien": a["lien"],
-                          "date": a["date"].isoformat() if a["date"] else None, "resume": a["resume"]}
+                          "date": a["date"].isoformat() if a["date"] else None, "resume": a["resume"],
+                          **({"image": a["image"]} if a.get("image") else {})}
                          for a in g["articles"][:8]],
             "dossier": g.get("dossier"),
         } for g in groupes],
