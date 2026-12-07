@@ -69,6 +69,8 @@ VEILLE_VERS_MATIERE = {"geopolitique": "international", "france": "politique-ins
 # Anciens slugs encore présents dans archives.html.
 ARCHIVES_VERS_MATIERE = {"geopolitique": "international", "economie": "economie-entreprises", "culture": "culture-divertissement",
                          "sciences": "sciences-environnement", "politique": "politique-institutions"}
+MAX_PAR_JOUR = 8                         # cartes visibles par jour ; les autres sont repliées
+ANCIENNETE_MAX = 30                      # au-delà, une édition ne se rattache plus à une actualité (jours)
 RESUME_MAX = 260                         # une explication tient en 2 à 3 lignes
 UNE_FORCEE = ROOT / "data" / "actualite-une.json"   # optionnel : {"id": "…"} pour forcer le sujet « À la une »
 EXPORT = ROOT / "data" / "actualites.json"          # export à plat, un sujet par entrée
@@ -76,7 +78,7 @@ EXPORT = ROOT / "data" / "actualites.json"          # export à plat, un sujet p
 RAISONS_NON = {
     "theme": "thème déjà très présent",
     "stock": "programme complet",
-    "fait": "fait ponctuel",
+    "fait": "fait ponctuel, sans issue ouverte",
     "media": "un seul média",
 }
 
@@ -232,9 +234,12 @@ def articles_du_sujet(cand: dict) -> list[dict]:
 
 def construire_item(cand: dict, prochains: list[dict], archives: list[dict] | None = None, jour: str = "") -> dict:
     archives = archives or []
-    liens, vus = [], set()
+    liens, vus, extraits = [], set(), []
     for a in articles_du_sujet(cand):
         u = a.get("lien")
+        r = re.sub(r"\s+", " ", a.get("resume") or "").strip()
+        if r and r not in extraits and not meme_titre(r, a.get("titre") or ""):
+            extraits.append(r[:220])
         if lien_sur(u) and u not in vus:
             vus.add(u)
             liens.append({"source": (a.get("source") or "").split(" — ")[0].strip() or "Article", "url": u,
@@ -246,6 +251,8 @@ def construire_item(cand: dict, prochains: list[dict], archives: list[dict] | No
         "score": round(float((cand.get("score") or {}).get("total") or 0), 1),
         "medias": list(cand.get("medias") or []),
         "liens": liens[:MAX_LIENS],
+        "extraits": extraits[:3],
+        "contexte": re.sub(r"\s+", " ", str((cand.get("dossier") or {}).get("contexte") or "")).strip()[:RESUME_MAX],
         "recent": cand.get("date_la_plus_recente") or "",
         "date": date_actualite(cand.get("date_la_plus_recente") or "", jour),
         "couverture": couverture(cand, prochains, archives),
@@ -299,7 +306,10 @@ def fusionner(histo: dict, veille: dict, archives: list[dict] | None = None) -> 
         ancien = anciens.get(it["id"])
         if ancien:
             memes_liens = [l["url"] for l in ancien.get("liens", [])] == [l["url"] for l in it["liens"]]
-            if ancien.get("en_clair") and len(ancien["en_clair"]) <= RESUME_MAX and memes_liens:
+            if ancien.get("resume_source"):      # résumé de secours : on laisse le modèle retenter au prochain passage
+                if ancien.get("titre_fr") and not it.get("titre_fr"):
+                    it["titre_fr"] = ancien["titre_fr"]
+            elif ancien.get("en_clair") and len(ancien["en_clair"]) <= RESUME_MAX and memes_liens:
                 for cle in ("titre_fr", "en_clair", "matiere_modele"):
                     if ancien.get(cle):
                         it[cle] = ancien[cle]
@@ -346,28 +356,36 @@ def une_forcee() -> str | None:
 
 # ---------------------------------------------------------------- explications (modèle)
 
-def prompt_explications(lot: list[dict], retours: dict | None = None) -> str:
+def textes_sources(it: dict) -> str:
+    """Tout ce que la presse dit de ce sujet (titres, puis extraits des articles) : seule matière permise au modèle."""
+    titres = [it["titre"]] + [l["titre"] for l in it["liens"] if l.get("titre") and l["titre"] != it["titre"]]
+    lignes = [f"  - {t}" for t in titres[:4]] + [f"  · extrait : {x}" for x in (it.get("extraits") or [])[:3]]
+    return "\n".join(lignes)
+
+
+def prompt_explications(lot: list[dict], retours: dict | None = None, prudent: bool = False) -> str:
     retours = retours or {}
     blocs = []
     for it in lot:
-        titres = [it["titre"]] + [l["titre"] for l in it["liens"] if l.get("titre") and l["titre"] != it["titre"]]
-        lignes = "\n".join(f"  - {t}" for t in titres[:4])
+        lignes = textes_sources(it)
         medias = ", ".join(it["medias"][:4]) or "médias non précisés"
         bloc = f"[{it['id']}] Médias : {medias}\n{lignes}"
         if it["id"] in retours:
             bloc += f"\n  ATTENTION, ta version précédente a été refusée : {retours[it['id']]} Réécris sans cet élément."
         blocs.append(bloc)
+    forme = ("- \"en_clair\" : UNE seule phrase courte (180 caractères au plus) qui reformule fidèlement le titre et les extraits, "
+             "sans rien ajouter ;\n" if prudent else
+             "- \"en_clair\" : EXACTEMENT deux phrases courtes, 250 caractères au plus en tout. La première dit ce qui s'est passé. "
+             "La seconde dit ce que cela change ou pourquoi cela compte ;\n")
     return (
         "Tu rédiges les fiches d'une page d'actualité française, lue par un public non spécialiste.\n"
-        "Pour chaque sujet ci-dessous, tu reçois des titres de presse (parfois en anglais). Tu renvoies :\n"
-        "- \"titre\" : un titre français clair et factuel, 110 caractères au plus ;\n"
-        "- \"en_clair\" : EXACTEMENT deux phrases courtes, 250 caractères au plus en tout. La première dit ce qui s'est passé. "
-        "La seconde dit ce que cela change ou pourquoi cela compte ;\n"
+        "Pour chaque sujet ci-dessous, tu reçois des titres de presse (parfois en anglais) et, souvent, des extraits d'articles. Tu renvoies :\n"
+        "- \"titre\" : un titre français clair et factuel, 110 caractères au plus ;\n" + forme +
         "- \"matiere\" : la rubrique du sujet, UNE valeur parmi : international, politique-institutions, economie-entreprises, "
         "sciences-environnement, tech-numerique, culture-divertissement, sport.\n\n"
         "Règles strictes :\n"
-        "- Le sujet est celui du PREMIER titre de chaque bloc : ignore tout titre qui parle d'un autre événement.\n"
-        "- Appuie-toi UNIQUEMENT sur les titres fournis pour CE sujet. N'ajoute aucun chiffre, nom, lieu, date, cause, "
+        "- Le sujet est celui du PREMIER titre de chaque bloc : ignore tout titre ou extrait qui parle d'un autre événement.\n"
+        "- Appuie-toi UNIQUEMENT sur les titres et extraits fournis pour CE sujet. N'ajoute aucun chiffre, nom, lieu, date, cause, "
         "auteur ni fait qui n'y figure pas. Traduis fidèlement les titres anglais.\n"
         "- Aucun superlatif ni comparaison (« le plus », « depuis des années », « historique ») sauf s'ils sont dans les titres.\n"
         "- La seconde phrase explique l'enjeu en termes généraux (ce qui est en jeu, ce qu'il faut suivre), "
@@ -383,13 +401,12 @@ def prompt_explications(lot: list[dict], retours: dict | None = None) -> str:
 def prompt_verification(lot: list[dict]) -> str:
     blocs = []
     for it in lot:
-        titres = [it["titre"]] + [l["titre"] for l in it["liens"] if l.get("titre") and l["titre"] != it["titre"]]
-        lignes = "\n".join(f"  - {t}" for t in titres[:4])
-        blocs.append(f"[{it['id']}]\nTitres de presse :\n{lignes}\nTitre proposé : {it['titre_fr']}\nExplication proposée : {it['en_clair']}")
+        lignes = textes_sources(it)
+        blocs.append(f"[{it['id']}]\nTitres de presse et extraits :\n{lignes}\nTitre proposé : {it['titre_fr']}\nExplication proposée : {it['en_clair']}")
     return (
         "Tu es relecteur factuel. Pour chaque sujet, compare le titre proposé et l'explication proposée aux titres de presse.\n"
         "Réponds ok=true UNIQUEMENT si chaque fait (chiffre, nom, lieu, cause, auteur, comparaison) du titre et de l'explication "
-        "figure dans les titres de presse, ou en est une traduction fidèle. Réponds ok=false dès qu'un fait, un adjectif de "
+        "figure dans les titres ou extraits de presse, ou en est une traduction fidèle. Réponds ok=false dès qu'un fait, un adjectif de "
         "jugement ou une comparaison n'y figure pas, ou si le sens est déformé, ou si l'explication parle d'un autre événement "
         "que celui du premier titre. Au moindre doute : ok=false.\n\n"
         "Réponds par un JSON : {\"items\": [{\"id\": \"...\", \"ok\": true, \"probleme\": \"\"}]} "
@@ -522,7 +539,7 @@ def expliquer(donnees: dict, appel=None, appel_verif=None, journal=print) -> int
     """Remplit titre_fr / en_clair des sujets qui n'en ont pas, après relecture par un second modèle.
     Renvoie le nombre de sujets expliqués. Ne lève jamais : un échec, ou une explication non confirmée,
     laisse simplement le titre de presse. Rien n'est publié sans la confirmation du second modèle."""
-    a_faire = [it for it in sujets_du_jour(donnees) if not it.get("en_clair") and it.get("liens")]
+    a_faire = [it for it in sujets_du_jour(donnees) if not it.get("en_clair") and (it.get("liens") or it.get("couverture", {}).get("etat") in ("traite", "deja"))]
     if not a_faire:
         return 0
     if appel is None or appel_verif is None:
@@ -539,14 +556,14 @@ def expliquer(donnees: dict, appel=None, appel_verif=None, journal=print) -> int
     faits = 0
     retours: dict[str, str] = {}
     restants = a_faire
-    for tour in (1, 2):                   # un seul nouvel essai, avec le motif du refus
+    for tour in (1, 2, 3):                # nouvel essai avec le motif du refus ; le dernier, en une phrase prudente
         if not restants:
             break
         suivants = []
         for debut in range(0, len(restants), LOT):
             lot = restants[debut:debut + LOT]
             try:
-                res = appel(prompt_explications(lot, retours))
+                res = appel(prompt_explications(lot, retours, prudent=(tour == 3)))
             except Exception as err:        # noqa: BLE001 — jamais bloquant pour la veille
                 journal(f"Explications : lot ignoré ({type(err).__name__}: {str(err)[:120]})")
                 continue
@@ -583,6 +600,41 @@ def expliquer(donnees: dict, appel=None, appel_verif=None, journal=print) -> int
     refuses = len(restants)
     journal(f"Explications confirmées : {faits} · refusées à la relecture : {refuses}")
     return faits
+
+
+def resume_de_secours(it: dict) -> str:
+    """Dernier recours, sans modèle : le début de l'extrait de l'article (texte du média lui-même, jamais réécrit),
+    coupé à la fin d'une phrase. Vide s'il n'y a aucun extrait exploitable."""
+    for x in it.get("extraits") or []:
+        t = re.sub(r"\s+", " ", x).strip()
+        if len(t) < 40:
+            continue
+        if len(t) > RESUME_MAX:
+            coupe = max(t.rfind(". ", 0, RESUME_MAX), t.rfind("? ", 0, RESUME_MAX), t.rfind("! ", 0, RESUME_MAX))
+            t = t[:coupe + 1] if coupe >= 40 else t[:RESUME_MAX].rsplit(" ", 1)[0] + "…"
+        return t
+    ctx = re.sub(r"\s+", " ", it.get("contexte") or "").strip()       # contexte écrit par la veille à partir des mêmes articles
+    if len(ctx) >= 40:
+        return ctx if len(ctx) <= RESUME_MAX else ctx[:RESUME_MAX].rsplit(" ", 1)[0] + "…"
+    if (it.get("couverture") or {}).get("etat") in ("traite", "deja") and not it.get("liens"):
+        return "Une édition de Scénario traite déjà ce sujet de fond."
+    return ""
+
+
+def toujours_un_resume(donnees: dict, journal=print) -> int:
+    """Chaque carte du jour doit porter un résumé. Après les essais du modèle, on retombe sur l'extrait du média ;
+    à défaut, sur la question ou le contexte du dossier de la veille. Renvoie le nombre de sujets encore sans résumé."""
+    sans = 0
+    for it in sujets_du_jour(donnees):
+        if it.get("en_clair"):
+            continue
+        t = resume_de_secours(it)
+        if t:
+            it["en_clair"], it["resume_source"] = t, True
+        else:
+            sans += 1
+    journal(f"Sujets du jour sans résumé : {sans}")
+    return sans
 
 
 # ---------------------------------------------------------------- rendu
@@ -642,10 +694,18 @@ def verdict(item: dict, aujourdhui: dt.date) -> dict:
     c = dict(item.get("couverture") or {"etat": "non", "raison": "fait"})
     if c.get("etat") == "prevu" and c.get("date") and date_iso(c["date"]) <= aujourdhui:
         c["etat"] = "traite"
+    if c.get("etat") == "traite" and c.get("date"):
+        try:
+            jour = date_iso(item.get("date") or "")
+        except (ValueError, TypeError):
+            jour = aujourdhui
+        if (jour - date_iso(c["date"])).days > ANCIENNETE_MAX:     # édition trop ancienne : une nouvelle actualité, pas la même
+            c = {"etat": "ancien", "date": c["date"], "titre": c.get("titre", "")}
     return c
 
 
-STATUTS = {"traite": "publie", "deja": "publie", "prevu": "prevu", "file": "veille", "non": "veille"}
+STATUTS = {"traite": "publie", "deja": "publie", "prevu": "prevu", "file": "veille", "non": "veille", "ancien": "veille"}
+SANS_SCENARIO = ("non", "ancien")        # états sans scénario associé (filtre « Sans scénario »)
 
 
 def date_longue(iso: str) -> str:
@@ -673,8 +733,13 @@ def statut_scenario(c: dict) -> str:
                 f'<b>Sur Scénario · prévu le {e(jour_long(date_iso(c["date"])))}</b>{sous}</div></div>')
     if etat == "file":
         return f'<div class="st st-file"><div class="st-corps"><b>Sur Scénario · à venir</b><span class="st-q">Date pas encore fixée</span>{sous}</div></div>'
+    if etat == "ancien":
+        quand = date_longue(c["date"])
+        return ('<div class="st st-veille"><div class="st-corps"><b>Nouveau développement · pas encore de scénario</b>'
+                f'<span class="st-q">Notre dernière édition sur ce sujet date du {e(quand)}.</span></div>'
+                f'<a class="st-btn st-btn-sec" href="archives/{e(c["date"])}.html">Relire cette édition</a></div>')
     raison = RAISONS_NON.get(c.get("raison"), RAISONS_NON["fait"])
-    return f'<div class="st st-veille"><div class="st-corps"><b>Pas sur Scénario</b><span class="st-q">{e(raison)}</span></div></div>'
+    return f'<div class="st st-veille"><div class="st-corps"><b>Pas de scénario pour l\'instant</b><span class="st-q">{e(raison)}</span></div></div>'
 
 
 def carte(item: dict, aujourdhui: dt.date, une: bool = False) -> str:
@@ -684,7 +749,7 @@ def carte(item: dict, aujourdhui: dt.date, une: bool = False) -> str:
     medias = item["medias"]
     date = item.get("date") or ""
     h = [f'<article class="nw{" nw-une" if une else ""}" data-domaine="{e(dom)}" data-etat="{e(c["etat"])}" '
-         f'data-statut="{STATUTS[c["etat"]]}" data-sc="{"non" if c["etat"] == "non" else "oui"}" data-id="{e(item["id"])}">',
+         f'data-statut="{STATUTS[c["etat"]]}" data-sc="{"non" if c["etat"] in SANS_SCENARIO else "oui"}" data-id="{e(item["id"])}" id="n-{e(item["id"])}">',
          '<div class="nw-meta">', f'<span class="nw-tag">{e(DOMAINES[dom])}</span>']
     if date and date_longue(date):
         h.append(f'<time class="nw-date" datetime="{e(date)}">{e(date_longue(date))}</time>')
@@ -692,8 +757,6 @@ def carte(item: dict, aujourdhui: dt.date, une: bool = False) -> str:
     if note:
         h.append(f'<span class="nw-imp" title="Importance {note} sur 5" aria-label="Importance {note} sur 5">'
                  f'<span class="nw-imp-n">Importance</span>{"●" * note}<i>{"●" * (5 - note)}</i></span>')
-    if c["etat"] != "non":
-        h.append(f'<span class="nw-flag nw-flag-{STATUTS[c["etat"]]}">✓ Sur Scénario</span>')
     h.append("</div>")
     h.append(f'<h3 class="nw-titre">{typo(titre)}</h3>')
     if item.get("en_clair"):
@@ -739,6 +802,11 @@ def tri_chrono(items: list[dict]) -> list[dict]:
     return sorted(items, key=lambda x: (x.get("recent") or "", x.get("score", 0)), reverse=True)
 
 
+def tri_jour(items: list[dict]) -> list[dict]:
+    """Ordre d'un jour : les plus importantes d'abord (note de 5 à 1), puis celles qui ont un scénario, puis les plus récentes."""
+    return sorted(tri_chrono(items), key=lambda x: (-(x.get("note") or 0), x.get("couverture", {}).get("etat") in ("non", "ancien")))
+
+
 def rendre_contenu(donnees: dict) -> str:
     aujourdhui = date_iso(donnees["genere_le"])
     jours = sorted(donnees["jours"], reverse=True)
@@ -751,8 +819,10 @@ def rendre_contenu(donnees: dict) -> str:
         f'<option value="{k}">{e(DOMAINES[k])}</option>' for k in ORDRE_DOMAINES if k in presents)
     h = ['<main id="contenu">',
          '<section class="hero actu-hero"><div class="wrap">',
-         '<p class="actu-label">Veille prospective</p>',
+         '<p class="actu-label">Ce que dit la presse</p>',
          "<h1>L'actualité</h1>",
+         '<p class="actu-sous">Ce que la presse raconte, expliqué en deux phrases, et ce que Scénario en fait : '
+         'un scénario publié, prévu, ou pas encore.</p>',
          f'<p class="actu-maj">Mise à jour le <time datetime="{e(donnees["genere_le"])}">{e(jour_complet(aujourdhui))}</time> · '
          f'{e(f"{int(sources.get("articles_lus") or 0):,}".replace(",", " "))} articles lus</p>',
          "</div></section>"]
@@ -766,18 +836,23 @@ def rendre_contenu(donnees: dict) -> str:
              f'<label class="ff"><span>Domaine</span><select id="f-domaine">{options_dom}</select></label>'
              '<div class="ff"><span>Scénario</span><div class="seg" role="group" aria-label="Filtrer selon Scénario">'
              '<button type="button" class="seg-b" data-sc="tous" aria-pressed="true">Toutes</button>'
-             '<button type="button" class="seg-b" data-sc="oui" aria-pressed="false">Sur Scénario</button>'
-             '<button type="button" class="seg-b" data-sc="non" aria-pressed="false">Pas sur Scénario</button></div></div>'
+             '<button type="button" class="seg-b" data-sc="oui" aria-pressed="false">Avec scénario</button>'
+             '<button type="button" class="seg-b" data-sc="non" aria-pressed="false">Sans scénario</button></div></div>'
              f'<p class="compteur" id="compteur" aria-live="polite" data-total="{total}">{total} actualité{"s" if total > 1 else ""}</p></div>')
     if not total:
         h.append('<p class="actu-vide">Aucune actualité pour le moment.</p>')
     for rang, j in enumerate(jours):
         d = date_iso(j)
-        items = tri_chrono([it for it in donnees["jours"][j] if it is not une])
+        items = tri_jour([it for it in donnees["jours"][j] if it is not une])
         if not items:
             continue
         titre_jour = f'{e(etiquette_jour(d, aujourdhui))}<span>{len(items)} actualité{"s" if len(items) > 1 else ""}</span>'
-        grille = '<div class="nw-grille">' + "".join(carte(it, aujourdhui) for it in items) + "</div>"
+        grille = '<div class="nw-grille">' + "".join(carte(it, aujourdhui) for it in items[:MAX_PAR_JOUR]) + "</div>"
+        reste = items[MAX_PAR_JOUR:]
+        if reste:
+            grille += (f'<details class="nw-reste"><summary>Voir les {len(reste)} autre{"s" if len(reste) > 1 else ""} '
+                       f'actualité{"s" if len(reste) > 1 else ""} du jour</summary><div class="nw-grille">'
+                       + "".join(carte(it, aujourdhui) for it in reste) + "</div></details>")
         h.append(f'<section class="actu-jour" data-jour="{e(j)}"><h3 class="actu-jour-t">{titre_jour}</h3>{grille}</section>')
     h.append('<p class="actu-vide" id="filtre-vide" hidden>Aucune actualité pour ces filtres.</p>')
     h.append("</div></section></main>")
@@ -793,6 +868,7 @@ def export_plat(donnees: dict) -> list[dict]:
         for it in tri_chrono(donnees["jours"][j]):
             c = verdict(it, aujourdhui)
             existe = c["etat"] == "traite"
+            ancien = c["etat"] == "ancien"
             entree = {
                 "id": it["id"], "titre": it.get("titre_fr") or it["titre"], "titre_presse": it["titre"],
                 "domaine": DOMAINES[it["domaine"]], "domaine_slug": it["domaine"], "date": it.get("date") or j,
@@ -800,8 +876,10 @@ def export_plat(donnees: dict) -> list[dict]:
                 "liens": [l["url"] for l in it["liens"]],
                 "une": bool(it.get("une")) and j == donnees["genere_le"], "importance": it.get("importance", "normale"), "importance_note": it.get("note") or None,
                 "scenario_existe": existe, "scenario_url": f"archives/{c['date']}.html" if existe else None,
-                "scenario_statut": STATUTS[c["etat"]], "scenario_date": c.get("date"),
+                "scenario_statut": STATUTS[c["etat"]], "scenario_date": None if ancien else c.get("date"),
             }
+            if ancien:
+                entree["scenario_precedent_url"] = f"archives/{c['date']}.html"
             if it.get("trajectoire_impactee"):
                 entree["trajectoire_impactee"] = it["trajectoire_impactee"]
             sortie.append(entree)
@@ -845,6 +923,10 @@ JS_FILTRE = """<script>
     Array.prototype.forEach.call(document.querySelectorAll('#le-fil .actu-jour'), function (j) {
       j.hidden = !j.querySelector('.nw:not([hidden])');
     });
+    Array.prototype.forEach.call(document.querySelectorAll('#le-fil details.nw-reste'), function (d) {
+      d.hidden = !d.querySelector('.nw:not([hidden])');
+      if (filtre && !d.hidden) d.open = true;
+    });
     cpt.textContent = n + ' actualité' + (n > 1 ? 's' : '') + (filtre ? ' affichée' + (n > 1 ? 's' : '') : '');
     var vide = document.getElementById('filtre-vide'); if (vide) vide.hidden = n > 0;
   }
@@ -864,6 +946,7 @@ CSS_PAGE = """
   .actu-hero{ padding: 30px 0 6px; }
   .actu-label{ font-family:"JetBrains Mono",monospace; font-size:.76rem; letter-spacing:.1em; text-transform:uppercase; color:var(--gold); font-weight:600; margin:0 0 10px; }
   .actu-hero h1{ font-family:"Fraunces",Georgia,serif; font-weight:600; font-size:2.3rem; line-height:1.14; margin:0 0 10px; text-wrap:balance; }
+  .actu-sous{ font-size:1rem; line-height:1.5; max-width:60ch; margin:0 0 10px; color:var(--paper-dim); text-wrap:pretty; }
   .actu-maj{ font-family:"JetBrains Mono",monospace; font-size:.74rem; color:var(--paper-dim); margin:0; }
   .actu-bloc{ padding:22px 0 6px; border-top:1px solid var(--hairline); margin-top:22px; scroll-margin-top:70px; }
   .actu-vide{ color:var(--paper-dim); padding:26px 0; text-align:center; }
@@ -920,7 +1003,15 @@ CSS_PAGE = """
   .nw[data-statut="prevu"]{ border-color:var(--gold); }
   .nw[data-etat="file"]{ border-color:var(--stable); }
   .nw[data-sc="non"]:not(.nw-une){ background:transparent; }
-  .nw[data-sc="non"] .nw-titre{ color:var(--paper-dim); }
+  .nw[data-sc="non"] .nw-titre{ color:var(--paper-dim); font-size:1.02rem; }
+  .nw[data-sc="non"] .nw-resume{ font-size:.88rem; color:var(--paper-dim); }
+  .nw{ scroll-margin-top:84px; }
+  .nw-reste{ margin-top:14px; }
+  .nw-reste[hidden]{ display:none; }
+  .nw-reste > summary{ cursor:pointer; list-style:none; font-size:.86rem; font-weight:600; color:var(--gold); border:1px solid var(--hairline); border-radius:8px; padding:10px 14px; text-align:center; margin-bottom:14px; }
+  .nw-reste > summary::-webkit-details-marker{ display:none; }
+  .nw-reste > summary:focus-visible{ outline:2px solid var(--gold); outline-offset:2px; }
+  .nw-reste[open] > summary{ color:var(--paper-dim); }
   .nw-imp{ font-size:.62rem; letter-spacing:.12em; color:var(--gold); white-space:nowrap; }
   .nw-imp i{ font-style:normal; color:var(--hairline); }
   .nw-imp-n{ font-family:"JetBrains Mono",monospace; font-size:.62rem; letter-spacing:.06em; text-transform:uppercase; color:var(--paper-dim); margin-right:6px; }
@@ -948,7 +1039,9 @@ CSS_PAGE = """
   .st-publie .st-btn{ color:var(--paper); }
   .st-prevu{ background:var(--gold); color:var(--ink); }
   .st-file{ background:var(--stable); color:var(--ink); }
-  .st-veille{ background:var(--ink); color:var(--paper-dim); }
+  .st-btn-sec{ background:transparent; color:var(--paper-dim); border:1px solid var(--hairline); }
+  .st-veille{ background:transparent; color:var(--paper-dim); }
+  .st-veille .st-btn{ color:var(--paper-dim); }
   .st-veille b{ font-weight:600; }
   @media (max-width: 720px){
     .actu-hero h1{ font-size:1.8rem; }
@@ -968,8 +1061,8 @@ CSS_PAGE = """
 def rendre_page(donnees: dict) -> str:
     gabarit = GABARIT.read_text(encoding="utf-8")
     d = date_iso(donnees["genere_le"])
-    titre = "L'actualité : veille prospective et scénarios associés — Scénario"
-    description = (f"Les actualités du moment par domaine, avec pour chacune l'état du scénario : publié, prévu ou en veille. "
+    titre = "L'actualité du jour expliquée, avec les scénarios associés — Scénario"
+    description = (f"Les actualités du moment par domaine, expliquées en deux phrases, avec pour chacune le scénario associé : publié, prévu ou pas encore. "
                    f"Mise à jour le {jour_complet(d)}.")
     page = gabarit
     for cle, val in (("{{TITRE}}", titre), ("{{DESCRIPTION}}", description), ("{{URL}}", URL)):
@@ -1002,6 +1095,7 @@ def main(argv=None) -> int:
         classer_domaines(donnees)
         n = expliquer(donnees)
         print(f"Explications obtenues : {n}")
+    toujours_un_resume(donnees)
     for j in donnees["jours"].values():
         for it in j:
             if (it.get("couverture") or {}).get("etat") == "deja":
@@ -1016,6 +1110,13 @@ def main(argv=None) -> int:
     if SITEMAP.exists():
         SITEMAP.write_text(maj_sitemap(SITEMAP.read_text(encoding="utf-8"), donnees["genere_le"]), encoding="utf-8")
     print(f"Écrit : {HISTORIQUE.relative_to(ROOT)}, {SORTIE.relative_to(ROOT)}")
+    try:                                   # flux RSS et encadré de l'accueil : jamais bloquants
+        import actualite_diffusion as diffusion
+        diffusion.ecrire_flux(donnees)
+        diffusion.mettre_a_jour_accueil(donnees)
+        print("Écrit : feed-actualite.xml, encadré « L'actualité » de l'accueil")
+    except Exception as err:        # noqa: BLE001
+        print(f"Diffusion (flux, accueil) ignorée : {type(err).__name__}: {err}")
     return 0
 
 

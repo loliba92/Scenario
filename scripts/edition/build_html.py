@@ -1546,6 +1546,11 @@ def assemble_home_page(shell, date_str, edition_number, repo_root, today_entry=N
             dernier_suivi = bloc_a_venir()
         except Exception as e:  # noqa: BLE001
             print(f"[build_html] encadré « À venir » ignoré : {e}", file=sys.stderr)
+        try:   # encadré « L'actualité » : juste après « À venir », jamais bloquant
+            from actualite_diffusion import bloc_depuis_fichier as bloc_actualite
+            dernier_suivi = dernier_suivi + "\n\n" + bloc_actualite() if dernier_suivi else bloc_actualite()
+        except Exception as e:  # noqa: BLE001
+            print(f"[build_html] encadré « L'actualité » ignoré : {e}", file=sys.stderr)
     also_today = build_home_cards(
         other_today, lang, section_id="aussi-aujourdhui",
         section_label="Le même jour", section_title="Aussi aujourd'hui",

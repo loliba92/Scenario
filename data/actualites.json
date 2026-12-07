@@ -294,7 +294,7 @@
   "domaine": "Culture",
   "domaine_slug": "culture-divertissement",
   "date": "2026-12-05",
-  "resume": "",
+  "resume": "La journaliste Emilie Lanez plonge dans les secrets de la famille Arnault avec « Monsieur et les siens ».",
   "source": "Le Monde",
   "liens": [
    "https://www.lemonde.fr/idees/article/2026/12/05/avec-monsieur-et-les-siens-la-journaliste-emilie-lanez-plonge-dans-les-secrets-de-la-famille-arnault_6818583_3232.html"
@@ -469,10 +469,11 @@
   "une": false,
   "importance": "haute",
   "importance_note": null,
-  "scenario_existe": true,
-  "scenario_url": "archives/2026-08-30.html",
-  "scenario_statut": "publie",
-  "scenario_date": "2026-08-30"
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null,
+  "scenario_precedent_url": "archives/2026-08-30.html"
  },
  {
   "id": "how-blood-stem-cells-multiply-while-preserving-their-ability",
@@ -523,7 +524,7 @@
   "domaine": "Sciences",
   "domaine_slug": "sciences-environnement",
   "date": "2026-12-05",
-  "resume": "",
+  "resume": "Près de 10 000 patients révèlent ce qui fonctionne vraiment contre la douleur de l'arthrose du genou.",
   "source": "ScienceDaily",
   "liens": [
    "https://www.sciencedaily.com/releases/2026/12/261202040559.htm"
@@ -538,12 +539,12 @@
  },
  {
   "id": "scientists-finally-crack-the-secret-code-of-a-400-year-old-s",
-  "titre": "Des scientifiques déchiffrent enfin le code secret d'un cadenas de naufrage vieux de 400 ans",
+  "titre": "Des scientifiques percent enfin le code secret d'un cadenas vieux de 400 ans issu d'une épave",
   "titre_presse": "Scientists finally crack the secret code of a 400-year-old shipwreck lock",
   "domaine": "Sciences",
   "domaine_slug": "sciences-environnement",
   "date": "2026-12-05",
-  "resume": "",
+  "resume": "Des scientifiques percent enfin le code secret d'un cadenas vieux de 400 ans issu d'une épave.",
   "source": "ScienceDaily",
   "liens": [
    "https://www.sciencedaily.com/releases/2026/12/261201005910.htm"
@@ -626,7 +627,7 @@
   "domaine": "Politique",
   "domaine_slug": "politique-institutions",
   "date": "2026-12-05",
-  "resume": "",
+  "resume": "Le dispositif de démission-reconversion a produit des milliers de naufragés.",
   "source": "France Info, Nations unies",
   "liens": [
    "https://www.franceinfo.fr/replay-radio/c-est-mon-boulot/les-milliers-de-naufrages-du-dispositif-de-demission-reconversion_8293175.html#xtor=RSS-3-%5Beconomie%5D"
@@ -751,7 +752,7 @@
   "domaine": "Sciences",
   "domaine_slug": "sciences-environnement",
   "date": "2026-12-03",
-  "resume": "",
+  "resume": "Le super El Niño va continuer de bouleverser la planète. Cela signifie que des perturbations climatiques majeures sont à prévoir.",
   "source": "BBC, Nations unies, The Interpreter",
   "liens": [
    "https://news.un.org/feed/view/fr/story/2026/12/1159944"
@@ -835,16 +836,17 @@
   "domaine": "Politique",
   "domaine_slug": "politique-institutions",
   "date": "2026-12-06",
-  "resume": "",
+  "resume": "Le Rassemblement national se dit prêt à laisser passer le projet de budget 2027 de Sébastien Lecornu.",
   "source": "",
   "liens": [],
   "une": false,
   "importance": "normale",
   "importance_note": null,
-  "scenario_existe": true,
-  "scenario_url": "archives/2026-09-13.html",
-  "scenario_statut": "publie",
-  "scenario_date": "2026-09-13"
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null,
+  "scenario_precedent_url": "archives/2026-09-13.html"
  },
  {
   "id": "l-interminable-chantier-de-la-reforme-du-lycee-en-toile-de-fond-du-mouvement-lyc",
@@ -853,25 +855,26 @@
   "domaine": "Politique",
   "domaine_slug": "politique-institutions",
   "date": "2026-12-06",
-  "resume": "",
+  "resume": "Le mouvement lycéen a pour toile de fond le chantier interminable de la réforme du lycée.",
   "source": "",
   "liens": [],
   "une": false,
   "importance": "normale",
   "importance_note": null,
-  "scenario_existe": true,
-  "scenario_url": "archives/2026-10-20.html",
-  "scenario_statut": "publie",
-  "scenario_date": "2026-10-20"
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null,
+  "scenario_precedent_url": "archives/2026-10-20.html"
  },
  {
   "id": "affaire-nvidia-le-groupe-reconnait-des-faiblesses-importantes-dans-ses-controles",
-  "titre": "Affaire Nvidia : le groupe reconnaît des « faiblesses importantes » dans ses contrôles internes ; Donald Trump continue de soutenir Jensen Huang",
+  "titre": "Affaire Nvidia : le groupe reconnaît des « faiblesses importantes » dans ses contrôles internes",
   "titre_presse": "Affaire Nvidia : le groupe reconnaît des « faiblesses importantes » dans ses contrôles internes ; Donald Trump continue de soutenir Jensen Huang",
   "domaine": "Économie",
   "domaine_slug": "economie-entreprises",
   "date": "2026-12-06",
-  "resume": "",
+  "resume": "Nvidia a reconnu des « faiblesses importantes » dans ses contrôles internes. Donald Trump continue de soutenir le dirigeant de l'entreprise, Jensen Huang.",
   "source": "",
   "liens": [],
   "une": false,
@@ -884,12 +887,12 @@
  },
  {
   "id": "j-aurais-du-etre-plus-prudent-bouscule-par-les-senateurs-americains-jensen-huang",
-  "titre": "« J’aurais dû être plus prudent » : bousculé par les sénateurs américains, Jensen Huang reconnaît que les puces Nvidia ont fait l’objet d’un trafic vers la Chine",
+  "titre": "Jensen Huang reconnaît un trafic de puces Nvidia vers la Chine",
   "titre_presse": "« J’aurais dû être plus prudent » : bousculé par les sénateurs américains, Jensen Huang reconnaît que les puces Nvidia ont fait l’objet d’un trafic vers la Chine",
   "domaine": "Économie",
   "domaine_slug": "economie-entreprises",
   "date": "2026-12-06",
-  "resume": "",
+  "resume": "Bousculé par des sénateurs américains, Jensen Huang a reconnu que les puces Nvidia ont fait l'objet d'un trafic vers la Chine. Il a déclaré : « J'aurais dû être plus prudent ».",
   "source": "",
   "liens": [],
   "une": false,
@@ -907,7 +910,7 @@
   "domaine": "International",
   "domaine_slug": "international",
   "date": "2026-12-06",
-  "resume": "",
+  "resume": "L’Arabie saoudite accuse les houthistes d’avoir frappé le centre de sa capitale Riyad, une première.",
   "source": "",
   "liens": [],
   "une": false,
