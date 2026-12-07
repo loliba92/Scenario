@@ -75,6 +75,8 @@ CSS_ACCUEIL = """  /* ---- Accueil : « L'actualité », les 5 plus importantes 
   .ac-home .ach-sc{ display:flex; align-items:center; gap:7px; margin-top:2px; font-family:"JetBrains Mono",monospace; font-size:.62rem;
     font-weight:600; letter-spacing:.06em; text-transform:uppercase; color:var(--gold); }
   .ac-home .ach-sc::before{ content:""; flex:none; width:6px; height:6px; border-radius:50%; background:currentColor; }
+  .ac-home .ach-sc[class*="sc-"]{ align-self:start; justify-self:start; padding:3px 9px; border-radius:99px; background:color-mix(in srgb,var(--sc) 20%,var(--surface)); color:var(--sc); }
+  .ac-home .sc-favorable{ --sc:var(--favorable); } .ac-home .sc-stable{ --sc:var(--stable); } .ac-home .sc-degrade{ --sc:var(--degrade); }
 """
 
 
@@ -126,13 +128,17 @@ def bloc_accueil(donnees: dict) -> str:
         lis = []
         for it in items:
             marque = _marque_scenario(it, aujourdhui)
+            c = a.verdict(it, aujourdhui)
+            sp = a.scenario_probable(c["date"]) if c["etat"] == "traite" and c.get("date") else None
+            if sp:
+                marque = f"{marque} · {sp[1]} {sp[2]}\u00a0%"
             fig = a.photo(it, a.verdict(it, aujourdhui))
             lis.append(
                 f'<li><a href="actualite.html#n-{a.e(it["id"])}">{fig}'
                 f'<span class="ach-tag">{a.picto(it["domaine"])}{a.e(a.DOMAINES[it["domaine"]])}</span>'
                 f'<span class="ach-titre">{a.typo(it.get("titre_fr") or it["titre"])}</span>'
                 f'<span class="ach-resume">{a.typo(it["en_clair"])}</span>'
-                + (f'<span class="ach-sc">{a.e(marque)}</span>' if marque else "") + "</a></li>")
+                + (f'<span class="ach-sc{" sc-" + sp[0] if sp else ""}">{a.e(marque)}</span>' if marque else "") + "</a></li>")
         return (f'{START}\n<section class="ac-home" id="actualite-accueil" aria-labelledby="t-ac"><div class="wrap">\n'
                 f'<div class="ach-entete"><h2 class="section-label" id="t-ac">L\'actualité<span class="ach-sous"> · les {len(items)} plus importantes</span></h2>'
                 '<a class="ach-tout" href="actualite.html">Tout voir →</a></div>\n'
