@@ -283,4 +283,4 @@ class PhotoAccueilTest(unittest.TestCase):
         self.assertIn("Photo&nbsp;: Le Monde", bloc)
         self.assertIn(":has(> .nw-fig)", d.CSS_ACCUEIL)
         self.assertIn("position:absolute; z-index:0; inset:0 0 0 auto", d.CSS_ACCUEIL)   # photo à droite de la carte
-        self.assertIn("linear-gradient(90deg, var(--surface) 0%", d.CSS_ACCUEIL)         # fondu léger sur son bord gauche seulement
+        self.assertIn("linear-gradient(90deg, rgba(26,33,43,1.000) 0%", d.CSS_ACCUEIL)    # fondu long et doux (courbe en cosinus)
