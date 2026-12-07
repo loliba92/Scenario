@@ -284,3 +284,11 @@ class PhotoAccueilTest(unittest.TestCase):
         self.assertIn(":has(> .nw-fig)", d.CSS_ACCUEIL)
         self.assertIn("position:absolute; z-index:0; inset:0 0 0 auto", d.CSS_ACCUEIL)   # photo à droite de la carte
         self.assertIn("linear-gradient(90deg, rgba(26,33,43,1.000) 0%", d.CSS_ACCUEIL)    # fondu long et doux (courbe en cosinus)
+
+
+class ResumeCompletAccueilTest(unittest.TestCase):
+    def test_resume_jamais_coupe_sur_l_accueil(self):
+        long = "Une phrase assez longue pour dépasser deux lignes sur un téléphone. " * 3 + "Fin."
+        bloc = d.bloc_accueil(donnees(item("a", 5, en_clair=long), item("b", 4, "sport"), item("c", 3, "economie-entreprises")))
+        self.assertIn(long.strip(), bloc)                        # texte complet dans la page
+        self.assertNotIn("line-clamp", d.CSS_ACCUEIL)            # et aucune coupure à l'affichage
