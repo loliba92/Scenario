@@ -244,10 +244,19 @@ def articles_du_sujet(cand: dict) -> list[dict]:
     return gardes
 
 
+IMAGE_GENERIQUE = re.compile(r"logo|placeholder|default|favicon|sprite|avatar", re.I)
+
+
+def image_valable(url: str) -> bool:
+    return bool(url) and url.startswith("https://") and len(url) < 600 and not IMAGE_GENERIQUE.search(url)
+
+
 def construire_item(cand: dict, prochains: list[dict], archives: list[dict] | None = None, jour: str = "") -> dict:
     archives = archives or []
-    liens, vus, extraits = [], set(), []
+    liens, vus, extraits, image = [], set(), [], {}
     for a in articles_du_sujet(cand):
+        if not image and image_valable((a.get("image") or "").strip()) and lien_sur(a.get("lien")):
+            image = {"image": a["image"].strip(), "image_source": (a.get("source") or "").split(" — ")[0].strip()}
         u = a.get("lien")
         r = re.sub(r"\s+", " ", a.get("resume") or "").strip()
         if r and r not in extraits and not meme_titre(r, a.get("titre") or ""):
@@ -269,6 +278,7 @@ def construire_item(cand: dict, prochains: list[dict], archives: list[dict] | No
         "date": date_actualite(cand.get("date_la_plus_recente") or "", jour),
         "couverture": couverture(cand, prochains, archives),
         "note": note_importance(cand),
+        **image,
     }
 
 
@@ -327,6 +337,8 @@ def fusionner(histo: dict, veille: dict, archives: list[dict] | None = None) -> 
                         it[cle] = ancien[cle]
             elif ancien.get("titre_fr") and not it.get("titre_fr"):     # titre traduit seul, sans explication
                 it["titre_fr"] = ancien["titre_fr"]
+            if not it.get("image") and ancien.get("image"):     # photo trouvée lors d'un passage précédent
+                it["image"], it["image_source"] = ancien["image"], ancien.get("image_source", "")
             if it.get("domaine") == "autre" and ancien.get("domaine") in DOMAINES and ancien["domaine"] != "autre":
                 it["domaine"] = ancien["domaine"]       # rubrique déjà attribuée par le modèle
     marquer_importance(items, une_forcee())
@@ -339,6 +351,27 @@ def fusionner(histo: dict, veille: dict, archives: list[dict] | None = None) -> 
         "prochains_sujets": prochains,
         "jours": {j: jours[j] for j in gardes},
     }
+
+
+def completer_images(donnees: dict, limite: int = 30, lire=None) -> int:
+    """Sujet du jour sans photo dans son flux : image d'aperçu (og:image) de son premier article, comme la revue de presse
+    (press_images.py). Jamais bloquant ; au plus `limite` pages lues. L'image reste chez le média, jamais copiée."""
+    if lire is None:
+        try:
+            from press_images import fetch_og_image
+        except Exception:  # noqa: BLE001
+            return 0
+        lire = lambda u: fetch_og_image(u, timeout=6)    # noqa: E731
+    ajout = essais = 0
+    for it in donnees["jours"].get(donnees.get("genere_le"), []):
+        if it.get("image") or not it.get("liens") or essais >= limite:
+            continue
+        essais += 1
+        url = (lire(it["liens"][0]["url"]) or "").strip()
+        if image_valable(url):
+            it["image"], it["image_source"] = url, it["liens"][0]["source"]
+            ajout += 1
+    return ajout
 
 
 def marquer_importance(items: list[dict], forcee: str | None = None) -> None:
@@ -776,15 +809,29 @@ def icone_importance(n: int) -> str:
             f'<span class="visually-hidden">Importance : </span>{NIVEAUX[n]}</span>')
 
 
+def photo(item: dict, c: dict) -> str:
+    """Photo de la carte : celle du média (lien direct, crédit visible), sinon celle de l'édition Scénario du sujet."""
+    src, credit = item.get("image") or "", item.get("image_source") or ""
+    if not image_valable(src):
+        src = ""
+        if c["etat"] == "traite" and c.get("date") and (ROOT / "assets/social/topic-images" / f"{c['date']}.jpg").exists():
+            src, credit = f"assets/social/topic-images/{c['date']}.jpg", ""
+    if not src:
+        return ""
+    return (f'<figure class="nw-fig"><img src="{e(src)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" '
+            'onerror="this.parentNode.remove()">' + (f'<figcaption>Photo&nbsp;: {e(credit)}</figcaption>' if credit else "<figcaption>Image de l’édition</figcaption>") + "</figure>")
+
+
 def carte(item: dict, aujourdhui: dt.date, une: bool = False) -> str:
     dom = item["domaine"]
     c = verdict(item, aujourdhui)
     titre = item.get("titre_fr") or item["titre"]
     date = item.get("date") or ""
     imp = niveau_importance(item)
-    h = [f'<article class="nw{" nw-une" if une else ""}" data-domaine="{e(dom)}" data-imp="{imp}" data-etat="{e(c["etat"])}" '
+    fig = photo(item, c)
+    h = [f'<article class="nw{" nw-une" if une else ""}{" avec-photo" if fig else ""}" data-domaine="{e(dom)}" data-imp="{imp}" data-etat="{e(c["etat"])}" '
          f'data-statut="{STATUTS[c["etat"]]}" data-sc="{"non" if c["etat"] in SANS_SCENARIO else "oui"}" data-id="{e(item["id"])}" id="n-{e(item["id"])}">',
-         '<div class="nw-meta">', f'<span class="nw-tag">{picto(dom)}{e(DOMAINES[dom])}</span>']
+         fig, '<div class="nw-meta">', f'<span class="nw-tag">{picto(dom)}{e(DOMAINES[dom])}</span>']
     if date and date_longue(date):
         h.append(f'<time class="nw-date" datetime="{e(date)}">{e(date_sans_annee(date))}</time>')
     h.append(icone_importance(imp))
@@ -1137,6 +1184,22 @@ CSS_PAGE = """
   .nw-liste .nw-pied{ margin:8px 0 0; }
   .nw-liste .st{ border-top:0; padding:8px 0 0; }
   .nw-liste .st-q{ font-family:inherit; font-size:.84rem; color:var(--paper-dim); }
+
+  /* Photos : celle du média (crédit visible) ou celle de l'édition ; en haut des cartes, en vignette dans la liste */
+  .nw > .nw-fig, .nw-une > .nw-fig{ position:relative; margin:0; background:var(--surface-2); }
+  .nw-fig img{ display:block; width:100%; aspect-ratio:16/9; object-fit:cover; }
+  .nw-une.avec-photo{ display:grid; grid-template-columns:minmax(0,1fr) 36%; column-gap:8px; align-content:start; }
+  .nw-une.avec-photo > *{ grid-column:1; }
+  .nw-une.avec-photo > .nw-fig{ grid-column:2; grid-row:1 / span 6; margin:24px 24px 0 0; align-self:start; background:none; }
+  .nw-une.avec-photo > .st{ grid-column:1 / -1; margin-top:18px; }
+  .nw-une > .nw-fig img{ aspect-ratio:4/3; border-radius:10px; background:var(--surface); }
+  .nw-fig figcaption{ position:absolute; right:8px; bottom:8px; max-width:calc(100% - 16px); overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+    font-family:"JetBrains Mono",monospace; font-size:.56rem; letter-spacing:.04em; color:#fff; background:rgba(0,0,0,.6); padding:2px 6px; border-radius:4px; }
+  .nw-liste .nw.avec-photo{ display:grid; grid-template-columns:minmax(0,1fr) 104px; column-gap:16px; align-content:start; }
+  .nw-liste .nw.avec-photo > *{ grid-column:1; }
+  .nw-liste .nw.avec-photo > .nw-fig{ grid-column:2; grid-row:1 / span 6; margin:2px 0 0; align-self:start; background:none; }
+  .nw-liste .nw-fig img{ aspect-ratio:1; border-radius:8px; background:var(--surface-2); }
+  .nw-liste .nw-fig figcaption{ position:static; display:block; margin-top:4px; padding:0; background:none; color:var(--paper-dim); font-size:.5rem; white-space:normal; line-height:1.3; }
   .nw-reste{ margin-top:10px; }
   .nw-reste > summary{ cursor:pointer; list-style:none; font-size:.86rem; font-weight:600; color:var(--gold); border:1px solid var(--hairline);
     border-radius:8px; padding:10px 14px; text-align:center; margin-bottom:10px; }
@@ -1153,6 +1216,10 @@ CSS_PAGE = """
     .nw-une > :not(.st){ margin-left:18px; margin-right:18px; }
     .nw-une .nw-titre{ font-size:1.45rem; }
     .nw-une .st{ padding:12px 18px 16px; }
+    .nw-une.avec-photo{ display:flex; }
+    .nw-une.avec-photo > .nw-fig{ margin:0; }
+    .nw-une > .nw-fig img{ aspect-ratio:16/9; border-radius:0; }
+    .nw-liste .nw.avec-photo{ grid-template-columns:minmax(0,1fr) 80px; column-gap:12px; }
   }
   @media (prefers-reduced-motion: reduce){ .nw:target{ animation:none; outline:2px solid var(--gold); } .puce, .nw{ transition:none; } }
 """
@@ -1196,6 +1263,8 @@ def main(argv=None) -> int:
         n = expliquer(donnees)
         print(f"Explications obtenues : {n}")
     toujours_un_resume(donnees)
+    if not args.dry_run:
+        print(f"Photos ajoutées depuis les pages des articles : {completer_images(donnees)}")
     for j in donnees["jours"].values():
         for it in j:
             if (it.get("couverture") or {}).get("etat") == "deja":

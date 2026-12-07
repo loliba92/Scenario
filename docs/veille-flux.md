@@ -82,7 +82,7 @@ Aucune validation humaine : un sujet qui passe les portes est inséré « valid�
     "registres_probables": ["geopolitique"],
     "medias": ["BBC", "Le Monde"], "pays": ["FR", "GB"], "familles": ["actu"],
     "date_la_plus_recente": "2026-11-30T09:12:00+00:00",
-    "articles": [{"source": "BBC World", "titre": "…", "lien": "https://…"}],
+    "articles": [{"source": "BBC World", "titre": "…", "lien": "https://…", "resume": "…", "image": "https://… (photo jointe par le flux, si présente)"}],
     "dossier": {
       "registre": "geopolitique",
       "retenu": true, "motif_ecart": null, "note_enjeu": 4, "doublon_de": null,
@@ -144,3 +144,10 @@ Ajoutée le 6 décembre 2026, à la demande du propriétaire : les sujets détec
 - **Accueil et flux RSS** (`scripts/edition/actualite_diffusion.py`, appelé par `actualite.py` et par `build_html.py`) : encadré « L'actualité » juste après « À venir » (les 3 actualités les plus importantes du jour, avec résumé, rubriques variées ; jamais « pas de scénario » ; absent s'il manque de matière) ; flux `feed-actualite.xml`, une entrée par jour (la plus importante, résumé confirmé de préférence), lien `actualite.html#n-<id>`, identifiant `actualite-<id>`. Flux distinct de `feed.xml` (éditions) et de `podcast.xml`, qui ne sont pas modifiés.
 - **Tests** : `scripts/edition/test_actualite.py` et `test_actualite_diffusion.py` (contrôle `edition-checks.yml`).
 - **À régler par le propriétaire** : changer le nombre de sujets affichés (`MAX_PAR_JOUR`, `MAX_JOUR_ANCIEN`) ou autoriser les titres anglais est une décision éditoriale.
+
+## Photos de la page « L'actualité » (depuis le 7 décembre 2026)
+
+- La veille garde l'image que le média joint à chaque article dans son flux (`media:content`, `media:thumbnail` ou `enclosure` de type image) : champ `image` de l'article.
+- `scripts/edition/actualite.py` prend la première image d'un article du sujet. À défaut, il lit l'image d'aperçu (og:image) du premier article, comme la revue de presse (`press_images.py`), au plus 30 pages par passage. Un sujet déjà traité reprend l'image de son édition.
+- L'image reste un lien vers le média, jamais copiée chez nous ; le nom du média est écrit sur la photo (« Photo : Le Monde »). Une image qui ne se charge pas disparaît, la carte reste lisible.
+

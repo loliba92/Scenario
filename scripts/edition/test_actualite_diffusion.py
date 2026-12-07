@@ -189,3 +189,59 @@ class ImportanceTest(unittest.TestCase):
         self.assertRegex(page, r'data-imp="3" aria-pressed="false">Majeures<span class="n">1</span>')
         self.assertIn("importance", d.a.JS_FILTRE)
         self.assertIn("Aucune actualité pour ce filtre.", page)
+
+
+class PhotoTest(unittest.TestCase):
+    J = dt.date(2026, 12, 7)
+
+    def test_flux_media_content_thumbnail_enclosure(self):
+        import veille_flux as vf
+        xml = b'''<rss xmlns:media="http://search.yahoo.com/mrss/"><channel>
+<item><title>A</title><link>https://x/a</link><media:content url="https://img/a.jpg" medium="image"/></item>
+<item><title>B</title><link>https://x/b</link><media:group><media:thumbnail url="https://img/b.jpg"/></media:group></item>
+<item><title>C</title><link>https://x/c</link><enclosure url="https://img/c.jpg" type="image/jpeg" length="0"/></item>
+<item><title>D</title><link>https://x/d</link><enclosure url="https://x/d.mp3" type="audio/mpeg" length="0"/></item>
+</channel></rss>'''
+        imgs = [a["image"] for a in vf.parser_flux(xml)]
+        self.assertEqual(imgs, ["https://img/a.jpg", "https://img/b.jpg", "https://img/c.jpg", ""])
+
+    def test_item_prend_la_premiere_photo_valable(self):
+        cand = {"id": "x", "titre_brut": "Grève à la SNCF", "score": {"total": 50}, "medias": ["Le Monde"],
+                "articles": [{"source": "Le Monde — france", "titre": "Grève à la SNCF", "lien": "https://www.lemonde.fr/a", "image": "https://img/logo.png"},
+                             {"source": "BBC", "titre": "Nouvelle grève prévue", "lien": "https://www.bbc.com/b", "image": "https://img/sncf.jpg"}]}
+        it = d.a.construire_item(cand, [], [], "2026-12-07")
+        self.assertEqual((it.get("image"), it.get("image_source")), ("https://img/sncf.jpg", "BBC"))
+        self.assertFalse(d.a.image_valable("http://img/x.jpg"))      # jamais de lien non chiffré
+
+    def test_carte_avec_credit_et_sans_photo(self):
+        h = d.a.carte(item("p", 3, image="https://img/p.jpg", image_source="Le Monde"), self.J)
+        self.assertIn('class="nw avec-photo"', h)
+        self.assertIn('<img src="https://img/p.jpg" alt="" loading="lazy"', h)
+        self.assertIn('referrerpolicy="no-referrer"', h)
+        self.assertIn("Photo&nbsp;: Le Monde", h)
+        self.assertLess(h.index("nw-fig"), h.index("nw-meta"))
+        self.assertNotIn("nw-fig", d.a.carte(item("q", 3), self.J))
+
+    def test_completer_images_limite_et_jamais_bloquant(self):
+        don = {"genere_le": "2026-12-07", "jours": {"2026-12-07": [
+            item("a", 3, liens=[{"source": "BBC", "url": "https://bbc/a"}]),
+            item("b", 3, liens=[{"source": "RFI", "url": "https://rfi/b"}]),
+            item("c", 3, liens=[{"source": "AFP", "url": "https://afp/c"}], image="https://deja/c.jpg"),
+            item("e", 3, liens=[])]}}
+        lus = []
+        def lire(u):
+            lus.append(u)
+            return "https://img/" + u[-1] + ".jpg" if u.endswith("a") else None
+        self.assertEqual(d.a.completer_images(don, lire=lire), 1)
+        self.assertEqual(lus, ["https://bbc/a", "https://rfi/b"])
+        self.assertEqual(don["jours"]["2026-12-07"][0]["image_source"], "BBC")
+        self.assertEqual(d.a.completer_images(don, limite=0, lire=lire), 0)
+
+    def test_photo_gardee_d_un_passage_a_l_autre(self):
+        cand = {"id": "x", "rang": 1, "titre_brut": "Grève à la SNCF", "score": {"total": 50}, "medias": ["Le Monde"],
+                "date_la_plus_recente": "2026-12-07T05:00:00Z",
+                "articles": [{"source": "Le Monde", "titre": "Grève à la SNCF", "lien": "https://www.lemonde.fr/a"}]}
+        veille = {"genere_le": "2026-12-07", "candidats": [cand]}
+        histo = {"jours": {"2026-12-07": [{"id": "x", "liens": [], "image": "https://img/x.jpg", "image_source": "Le Monde"}]}}
+        it = d.a.fusionner(histo, veille, archives=[])["jours"]["2026-12-07"][0]
+        self.assertEqual(it["image"], "https://img/x.jpg")
