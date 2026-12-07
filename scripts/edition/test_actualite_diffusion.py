@@ -63,6 +63,41 @@ class AccueilTest(unittest.TestCase):
         self.assertEqual(d.injecter(une, "").count("<li>"), 0)          # vidé, mais les repères restent en place
         self.assertEqual(d.injecter(une, "").count("actualite:start"), 1)
 
+    def test_remplace_sur_place_dans_le_duo(self):
+        duo = '<style>a{}</style><section class="home-duo"><div class="home-duo-col">\n' + d.START + "\nvieux\n" + d.END + '\n</div></section>'
+        bloc = d.bloc_accueil(donnees(item("a", 5), item("b", 4, "sport"), item("c", 3, "economie-entreprises")))
+        une = d.injecter(duo, bloc)
+        self.assertNotIn("vieux", une)
+        self.assertIn('<div class="home-duo-col">\n' + d.START, une)
+        self.assertTrue(une.endswith(d.END + '\n</div></section>'))
+        self.assertEqual(d.injecter(une, bloc), une)
+
+    def test_insertion_apres_le_dernier_scenario_sans_a_venir(self):
+        page = '<section class="featured-article" id="dernier-scenario"><p>x</p></section>\n<main>m</main>'
+        bloc = d.bloc_accueil(donnees(item("a", 5), item("b", 4, "sport"), item("c", 3, "economie-entreprises")))
+        une = d.injecter(page, bloc)
+        self.assertLess(une.index("</section>"), une.index(d.START))
+        self.assertLess(une.index(d.END), une.index("<main>"))
+
+    def test_sans_point_d_ancrage_rien_ne_change(self):
+        self.assertEqual(d.injecter("<main>m</main>", "<!-- actualite:start -->x<!-- actualite:end -->"), "<main>m</main>")
+
+    def test_entete_titre_et_tout_voir(self):
+        bloc = d.bloc_accueil(donnees(item("a", 5), item("b", 4, "sport"), item("c", 3, "economie-entreprises")))
+        self.assertIn('id="actualite-accueil"', bloc)
+        self.assertIn('aria-labelledby="t-ac"', bloc)
+        self.assertIn("les 3 plus importantes", bloc)
+        self.assertEqual(bloc.count("Tout voir"), 1)
+
+    def test_jamais_plus_de_cinq(self):
+        dom = ["international", "sport", "economie-entreprises", "culture-divertissement", "tech-numerique", "politique-institutions"]
+        bloc = d.bloc_accueil(donnees(*[item(f"x{i}", 5 - i % 5, dom[i % 6]) for i in range(12)]))
+        self.assertEqual(bloc.count("<li>"), 5)
+
+    def test_la_une_passe_en_premier(self):
+        bloc = d.bloc_accueil(donnees(item("a", 5), item("b", 2, "sport", une=True), item("c", 4, "economie-entreprises")))
+        self.assertLess(bloc.index("n-b"), bloc.index("n-a"))
+
     def test_css_injecte_une_seule_fois(self):
         une = d.injecter_css(INDEX)
         self.assertEqual(d.injecter_css(une), une)

@@ -73,5 +73,104 @@ class TestBlocs(unittest.TestCase):
         self.assertTrue(deux.rstrip().endswith("</style>"))
 
 
+class TestScenariosDuJour(unittest.TestCase):
+    """Lecture des trois scénarios dans le contenu généré le matin (generate_post_edition.py)."""
+    CONTENU = {"cards": {"favorable": {"pct": "35%", "h3": "Un <b>accord</b> &amp; après"},
+                         "stable": {"pct": 45, "h3": "Statu quo"},
+                         "degrade": {"pct": " 20 % ", "h3": "Rupture"}}}
+
+    def test_lecture(self):
+        sc = b.scenarios_du_contenu(self.CONTENU)
+        self.assertEqual([(s["kind"], s["pct"]) for s in sc], [("favorable", 35), ("stable", 45), ("degrade", 20)])
+        self.assertEqual(sc[0]["titre"], "Un accord & après")
+
+    def test_jamais_bloquant(self):
+        for mauvais in ({}, None, {"cards": {}}, {"cards": {"favorable": {"pct": "x", "h3": "A"}}}):
+            self.assertEqual(b.scenarios_du_contenu(mauvais), [])
+
+    def test_valeurs_invalides(self):
+        trop = {"cards": dict(self.CONTENU["cards"], stable={"pct": 140, "h3": "Statu quo"})}
+        sans_titre = {"cards": dict(self.CONTENU["cards"], degrade={"pct": 20, "h3": "<i> </i>"})}
+        self.assertEqual(b.scenarios_du_contenu(trop), [])
+        self.assertEqual(b.scenarios_du_contenu(sans_titre), [])
+
+
+class TestDetailsDesBlocs(unittest.TestCase):
+    def test_barre_bornee_entre_0_et_100(self):
+        a = dict(ARTICLE, scenarios=[{"kind": "favorable", "pct": 130, "titre": "A"}, {"kind": "stable", "pct": -5, "titre": "B"},
+                                     {"kind": "degrade", "pct": 10, "titre": "C"}])
+        h = b.build_dernier_scenario(a)
+        self.assertIn('style="width:100%"', h)
+        self.assertIn('style="width:0%"', h)
+
+    def test_ordre_et_noms_des_scenarios(self):
+        h = b.build_dernier_scenario(ARTICLE)
+        self.assertLess(h.index("Favorable"), h.index("Stable"))
+        self.assertLess(h.index("Stable"), h.index("Dégradé"))
+        self.assertIn('aria-label="Les trois scénarios et leur probabilité"', h)
+
+    def test_image_decorative_et_lien_unique_au_clavier(self):
+        h = b.build_dernier_scenario(ARTICLE)
+        self.assertIn('class="hs-img" href="archives/2026-12-06.html" tabindex="-1" aria-hidden="true"', h)
+        self.assertIn('fetchpriority="high"', h)
+
+    def test_lien_vers_edition_par_identifiant(self):
+        a = dict(ARTICLE, edition_id="2026-12-06-espagne")
+        self.assertIn('href="archives/2026-12-06-espagne.html"', b.build_dernier_scenario(a))
+        self.assertIn('href="archives/2026-12-06-espagne.html"', b.build_precedents([a]))
+        sans_id = {k: v for k, v in ARTICLE.items() if k != "edition_id"}
+        self.assertIn('href="archives/2026-12-06.html"', b.build_precedents([sans_id]))
+
+    def test_precedents_sans_domaine(self):
+        h = b.build_precedents([dict(ARTICLE, domain="")])
+        self.assertNotIn(" · ", h.split('class="hp-m">')[1].split("</span>")[0])
+        self.assertIn('loading="lazy"', h)
+
+    def test_domaine_inconnu_sans_lien(self):
+        h = b.build_dernier_scenario(dict(ARTICLE, domain="Domaine inconnu"), theme_link_base="themes/")
+        self.assertNotIn("hs-dom", h)
+
+    def test_ancres_sous_l_en_tete_collant(self):
+        css = (Path(b.__file__).resolve().parent / "accueil_editorial.css").read_text(encoding="utf-8")
+        self.assertIn("scroll-margin-top:124px", css)
+        for ancre in ("#dernier-scenario", "#actualite-accueil", "#a-venir", "#dernieres-editions"):
+            self.assertIn(ancre, css.split("scroll-margin-top:124px")[0])
+
+
+class TestAccueilAssemble(unittest.TestCase):
+    """La vraie page d'accueil, assemblée à partir de index.html et des archives du dépôt."""
+    @classmethod
+    def setUpClass(cls):
+        racine = Path(b.__file__).resolve().parents[2]
+        shell = b.extract_shell((racine / "index.html").read_text(encoding="utf-8"))
+        cls.page = b.assemble_home_page(shell, "2026-12-07", 137, racine, today_entry=dict(ARTICLE, date_str="2026-12-07", edition_id="2026-12-07"),
+                                        theme_link_base="themes/")
+
+    def test_ordre_des_sections(self):
+        p = self.page
+        positions = [p.index(x) for x in ('id="dernier-scenario"', 'class="home-duo"', 'id="dernieres-editions"', 'id="matieres"')]
+        self.assertEqual(positions, sorted(positions))
+
+    def test_actualite_avant_signaux_dans_le_duo(self):
+        duo = self.page[self.page.index('class="home-duo"'):self.page.index('id="dernieres-editions"')]
+        self.assertLess(duo.index("<!-- actualite:start -->"), duo.index("<!-- a-venir:start -->"))
+
+    def test_un_seul_bloc_de_chaque(self):
+        p = self.page
+        for unique in ('id="dernier-scenario"', 'class="home-duo"', 'id="dernieres-editions"', b.ACCUEIL_CSS_START,
+                       "<!-- actualite:start -->", "<!-- a-venir:start -->"):
+            self.assertEqual(p.count(unique), 1, unique)
+
+    def test_quatre_precedents_sans_l_edition_du_jour(self):
+        prec = self.page[self.page.index('id="dernieres-editions"'):]
+        prec = prec[:prec.index("</section>")]
+        self.assertEqual(prec.count("<li>"), 4)
+        self.assertNotIn("archives/2026-12-07.html", prec)
+
+    def test_style_present(self):
+        self.assertIn("<style", self.page)
+        self.assertIn("</style>", self.page)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -1305,15 +1305,6 @@ def main():
     # comme avant. today_entry : l'archive du jour n'existe pas encore
     # sur REPO_ROOT à ce stade (encore dans le bac à sable), donc
     # get_latest_archives() ne peut pas la trouver elle-même.
-    def _scenarios_accueil(c):
-        """Jamais bloquant : au moindre doute, l'accueil s'affiche sans les barres de probabilité."""
-        try:
-            sc = [{"kind": k, "pct": int(str(c["cards"][k]["pct"]).rstrip("%")), "titre": re.sub(r"<[^>]+>", "", c["cards"][k]["h3"]).strip()}
-                  for k in ("favorable", "stable", "degrade")]
-            return sc if all(0 <= x["pct"] <= 100 and x["titre"] for x in sc) else []
-        except Exception:  # noqa: BLE001
-            return []
-
     today_image_path = sandbox_root / "assets" / "social" / "topic-images" / f"{edition_id}.jpg"
     today_entry = {
         "edition_id": edition_id,
@@ -1336,7 +1327,7 @@ def main():
         # écrit dans le fichier.
         "question": generate_seo_head._truncate_at_word_boundary(brief["sujet"]["question_posee"], 160),
         # Les trois scénarios et leur probabilité, pour le bloc « Le dernier scénario » de l'accueil.
-        "scenarios": _scenarios_accueil(content),
+        "scenarios": build_html.scenarios_du_contenu(content),
     }
     home_html = build_html.assemble_home_page(shell, date_str, edition_number, REPO_ROOT,
                                                today_entry=today_entry, theme_link_base="themes/")

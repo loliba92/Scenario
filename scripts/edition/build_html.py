@@ -1065,6 +1065,18 @@ def extract_scenarios(text):
     return vus if len(vus) == 3 else []
 
 
+def scenarios_du_contenu(content):
+    """Les trois scénarios de l'édition du jour, lus dans le contenu généré (content["cards"]).
+    Jamais bloquant : au moindre doute, [] et l'accueil s'affiche sans les barres de probabilité."""
+    try:
+        sc = [{"kind": k, "pct": int(str(content["cards"][k]["pct"]).strip().rstrip("%").strip()),
+               "titre": html.unescape(re.sub(r"<[^>]+>", "", content["cards"][k]["h3"])).strip()}
+              for k in ("favorable", "stable", "degrade")]
+        return sc if all(0 <= x["pct"] <= 100 and x["titre"] for x in sc) else []
+    except Exception:  # noqa: BLE001
+        return []
+
+
 def get_latest_archives(repo_root, before_date_str, count=4, archives_dir="archives",
                          image_path_prefix="", domain_translator=None):
     """Scanne {archives_dir}/*.html (jamais .../fragments/) et retourne les

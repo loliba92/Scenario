@@ -34,7 +34,7 @@ MOIS_COURTS = ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août
 def insecables(texte):
     """Jamais un « : » en début de ligne, jamais un numéro de jour séparé de son mois."""
     texte = re.sub(r" (?=[:;?!»])", "&nbsp;", texte)
-    return re.sub(r"(\d{1,2}) (?=(?:er )?(?:janvier|février|mars|avril|mai|juin|juillet|août|septembre|octobre|novembre|décembre))", r"\1&nbsp;", texte)
+    return re.sub(r"(\d{1,2}(?:er)?) (?=(?:janvier|février|mars|avril|mai|juin|juillet|août|septembre|octobre|novembre|décembre))", r"\1&nbsp;", texte)
 
 
 def carte(r, jour):

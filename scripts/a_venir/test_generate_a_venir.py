@@ -195,6 +195,42 @@ class TestAccueil(unittest.TestCase):
         self.assertIn('<div class="col">' + accueil.START + "neuf" + accueil.END + "</div>", un)
         self.assertIn('<div class="col">' + accueil.START + "\n" + accueil.END + "</div>", accueil.injecter(un, ""))
 
+    def test_carte_pastille_jour_et_mois(self):
+        import accueil
+        h = accueil.carte(rv("x1", "2026-12-18"), date(2026, 12, 7))
+        self.assertIn("<b>18</b><span>déc.</span>", h)
+        self.assertNotIn("avant le", h)
+        self.assertIn('href="a-venir.html#rv-x1"', h)
+
+    def test_carte_echeance_avant_le(self):
+        import accueil
+        h = accueil.carte(rv("x2", "2026-12-31", p="limite"), date(2026, 12, 7))
+        self.assertIn("<i>avant le</i><b>31</b>", h)
+        self.assertIn("D&#x27;ici le 31 déc.", h)          # dit en toutes lettres aux lecteurs d'écran
+
+    def test_carte_domaine_et_qui_court(self):
+        import accueil
+        h = accueil.carte(rv("x3", "2026-12-18", dom="Culture"), date(2026, 12, 7))
+        self.assertIn('class="avh-qui">Culture · Qui<', h)
+        self.assertNotIn("(détail)", h)
+
+    def test_pastille_masquee_aux_lecteurs_d_ecran(self):
+        import accueil
+        self.assertIn('class="avh-d" aria-hidden="true"', accueil.carte(rv("x4", "2026-12-18"), date(2026, 12, 7)))
+
+    def test_insecables_premier_et_ponctuation(self):
+        import accueil
+        self.assertEqual(accueil.insecables("Le 1er mai ?"), "Le 1er&nbsp;mai&nbsp;?")
+        self.assertEqual(accueil.insecables("Le 3 mai !"), "Le 3&nbsp;mai&nbsp;!")
+        self.assertEqual(accueil.insecables("En 2026 il"), "En 2026 il")
+
+    def test_bloc_titre_et_lien_tout_voir(self):
+        import accueil
+        h = accueil.bloc(date(2026, 11, 10))
+        self.assertIn('<h2 class="section-label" id="t-av">Calendrier des signaux</h2>', h)
+        self.assertEqual(h.count('href="a-venir.html"'), 1)
+        self.assertTrue(h.startswith(accueil.START) and h.endswith(accueil.END))
+
     def test_bloc_vide_sans_rendez_vous(self):
         import accueil
         self.assertEqual(accueil.bloc(date(2030, 1, 1)), "")
