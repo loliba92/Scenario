@@ -2,6 +2,31 @@
   "_comment": "Revue de presse — un objet par jour, articles croisés pendant la recherche éditoriale (docs/routine-prompt.md, étape 3), jamais liés au sujet du jour lui-même. Champ 'image' = og:image du média d'origine (hotlink assumé, jamais téléchargée/hébergée chez nous — voir docs/routine-prompt.md pour le choix et ses limites) ; laisser vide si l'article n'a pas d'image exploitable. Régénère sources.html avec scripts/seo/generate_sources_page.py après chaque ajout. Domaines : voir la liste fermée de docs/tags.md.",
   "days": [
     {
+      "date": "2026-12-07",
+      "articles": [
+        {
+          "title": "Spain election: Europe's left-wing holdout lurches to the right",
+          "source": "The Conversation Europe",
+          "url": "https://theconversation.com/spain-election-europes-left-wing-holdout-lurches-to-the-right-296983",
+          "image": "https://images.theconversation.com/files/775018/original/file-20261130-76-kl8r7u.jpg?ixlib=rb-4.1.1&rect=0%2C218%2C5340%2C2670&q=45&auto=format&w=1356&h=668&fit=crop",
+          "lang": "en",
+          "domain": "geopolitique",
+          "summary": "L'Espagne, dernier grand pays de gauche en Europe de l'Ouest, bascule à droite avec la victoire du PP et le soutien de Vox.",
+          "read_minutes": 4
+        },
+        {
+          "title": "Spain's right wing seeks coalition as PM resigns as party leader over election loss",
+          "source": "BBC News",
+          "url": "https://www.bbc.co.uk/news/articles/cmly52nyq0ldo?at_medium=RSS&at_campaign=rss",
+          "image": "https://ichef.bbci.co.uk/ace/branded_news/1200/cpsprodpb/ba17/live/1999d790-ecbe-11f1-99a1-253766e7ad8b.jpg",
+          "lang": "en",
+          "domain": "geopolitique",
+          "summary": "Feijóo du PP remporte les législatives, Vox obtient 16 % des voix, Sánchez annonce sa démission.",
+          "read_minutes": 3
+        }
+      ]
+    },
+    {
       "date": "2026-12-06",
       "articles": [
         {
