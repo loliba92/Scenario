@@ -565,6 +565,41 @@
       </div>
     </div>
 
+    <div class="version is-update">
+      <div class="version-head">
+        <span class="version-tag">V3 — Mise à jour</span>
+        <span class="version-date">7 décembre 2026</span>
+        <button type="button" class="version-toggle" aria-expanded="false" aria-controls="version-content-v3">Détails <span class="version-toggle-icon" aria-hidden="true">▾</span></button>
+      </div>
+      <div class="version-content" id="version-content-v3">
+        <div class="version-content-inner">
+        <p>Depuis le 9 octobre 2026, la Fed a maintenu son taux directeur dans une fourchette de 3,75 % à 4,00 % le 28 octobre, par 10 voix contre 2, et la BCE a laissé ses trois taux inchangés le 29 octobre. Cette pause effective des deux côtés contredit le calendrier d’une reprise immédiate des hausses. Mais les comptes rendus des deux banques centrales maintiennent une forte pression haussière : la Fed juge que de nouvelles hausses seront probablement nécessaires et la BCE estime qu’un nouveau resserrement serait vraisemblablement requis sans amélioration de l’inflation.</p>
+        <div class="mini-scenarios">
+          <div class="mini-scenario" data-kind="favorable">
+            <p class="mini-scenario-title">📉 La baisse des taux reprend</p>
+            <p class="mini-scenario-evolution"><span class="evo-current">2%</span> <span class="evo-arrow is-down">↓</span> <span class="evo-prev">(vs. 3% en V2)</span></p>
+            <p class="mini-scenario-text">La probabilité baisse de 3 % à 2 % : ni la Fed ni la BCE n’a abaissé ses taux depuis le 9 octobre, et leurs communications du 28-29 octobre décrivent encore une inflation trop élevée ou des risques haussiers liés à l’énergie, sans signal d’une reprise prochaine des baisses.</p>
+          </div>
+          <div class="mini-scenario" data-kind="stable">
+            <p class="mini-scenario-title"> ⏸️ La pause continue des deux côtés</p>
+            <p class="mini-scenario-evolution"><span class="evo-current">35%</span> <span class="evo-arrow is-up">↑</span> <span class="evo-prev">(vs. 7% en V2)</span></p>
+            <p class="mini-scenario-text">La probabilité monte de 7 % à 35 % : la Fed a effectivement laissé son taux inchangé le 28 octobre et la BCE a fait de même le 29 octobre. Le fait concret attendu par ce scénario — une pause simultanée des deux côtés — s’est donc produit, même si les prochaines décisions restent ouvertes.</p>
+          </div>
+          <div class="mini-scenario" data-kind="degrade">
+            <p class="mini-scenario-title">📈 Une nouvelle vague de hausses</p>
+            <p class="mini-scenario-evolution"><span class="evo-current">63%</span> <span class="evo-arrow is-down">↓</span> <span class="evo-prev">(vs. 90% en V2)</span></p>
+            <p class="mini-scenario-text">La probabilité baisse de 90 % à 63 % : la nouvelle vague de hausses ne s’est pas matérialisée lors des décisions d’octobre, puisque les deux banques centrales ont marqué une pause. Elle demeure néanmoins majoritaire car les minutes de la Fed indiquent que presque tous les participants jugent de nouvelles hausses probablement appropriées, tandis que la BCE estime qu’un resserrement supplémentaire sera probablement nécessaire si l’inflation ne s’améliore pas sensiblement.</p>
+          </div>
+        </div>
+        <div class="conclusion">
+          <span class="conclusion-label">Conclusion vs V2</span>
+          <p><strong> Stable, +28 points (35%)</strong> — La pause a été confirmée par deux décisions effectives, à Washington puis à Francfort, ce qui rend ce scénario beaucoup moins théorique qu’au 9 octobre ; elle reste toutefois fragile car les deux institutions préparent explicitement la possibilité d’un nouveau relèvement..</p>
+        </div>
+        <p class="sources-note">Sources : <a href="https://www.federalreserve.gov/monetarypolicy/fomcminutes20261028.htm" target="_blank" rel="noopener noreferrer">Federal Reserve ↗</a>, <a href="https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp261029~9a493adf17.en.html" target="_blank" rel="noopener noreferrer">Banque centrale européenne ↗</a>, <a href="https://www.ecb.europa.eu/press/accounts/2026/html/ecb.mg261126~ccf28c8071.mt.html" target="_blank" rel="noopener noreferrer">Banque centrale européenne ↗</a>, <a href="https://apnews.com/article/inflation-trump-federal-reserve-warsh-b7ed20e31e1a6fa5da6d78e5fe35b0c3" target="_blank" rel="noopener noreferrer">Associated Press ↗</a></p>
+        </div>
+      </div>
+    </div>
+
   </div>
 </section>
 
@@ -624,7 +659,8 @@
     var evoData = [
       { label: "V0", date: "20 août", favorable: 20, stable: 50, degrade: 30 },
       { label: "V1", date: "7 sept.", favorable: 10, stable: 40, degrade: 50 },
-      { label: "V2", date: "9 oct.", favorable: 3, stable: 7, degrade: 90 }
+      { label: "V2", date: "9 oct.", favorable: 3, stable: 7, degrade: 90 },
+      { label: "V3", date: "7 déc.", favorable: 2, stable: 35, degrade: 63 }
     ];
 
     (function renderEvoChart(){
