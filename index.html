@@ -2494,16 +2494,17 @@
   .ac-home .ach-tag, .ac-home .ach-titre, .ac-home .ach-resume, .ac-home .ach-sc{ grid-column:2; }
   .ac-home .ach-tag{ font-family:"JetBrains Mono",monospace; font-size:.62rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--paper-dim); }
   .ac-home .dm-ic{ width:1.3em; height:1.3em; vertical-align:-.3em; margin-right:.45em; }
-  .ac-home .ach-liste a:has(> .nw-fig){ padding-right:calc(34% + 14px); min-height:148px; }
-  .ac-home .nw-fig{ position:absolute; z-index:0; inset:0 0 0 auto; width:34%; margin:0; }
-  .ac-home .nw-fig img{ display:block; width:100%; height:100%; object-fit:cover; }
+  .ac-home .ach-liste a:has(> .nw-fig){ padding-right:calc(38% + 14px); min-height:156px; }
+  .ac-home .nw-fig{ position:absolute; z-index:0; inset:0 0 0 auto; width:38%; margin:0; }
+  .ac-home .nw-fig img{ display:block; width:100%; height:100%; object-fit:cover; object-position:34% 22%; }   /* visages : plutôt en haut et à gauche */
   .ac-home .nw-fig::after{ content:""; position:absolute; inset:0; background:linear-gradient(90deg, var(--surface) 0%, rgba(26,33,43,0) 28%); }
   .ac-home .nw-fig figcaption{ position:absolute; z-index:1; right:8px; bottom:8px; max-width:calc(100% - 16px); overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
     font-family:"JetBrains Mono",monospace; font-size:.54rem; letter-spacing:.04em; color:#fff; background:rgba(0,0,0,.55); padding:2px 6px; border-radius:4px; }
   @media (max-width:760px){
     .ac-home .ach-liste a{ padding:14px; }
     .ac-home .ach-liste a:has(> .nw-fig){ padding:0 14px 14px; min-height:0; }
-    .ac-home .nw-fig{ position:relative; inset:auto; width:auto; height:136px; grid-column:1 / -1; margin:0 -14px 12px; }
+    .ac-home .nw-fig{ position:relative; inset:auto; width:auto; height:172px; grid-column:1 / -1; margin:0 -14px 12px; }
+    .ac-home .nw-fig img{ object-position:50% 20%; }
     .ac-home .nw-fig::after{ background:linear-gradient(0deg, var(--surface) 0%, rgba(26,33,43,0) 42%); }
     .ac-home .ach-liste a:has(> .nw-fig)::before{ grid-row:2 / span 4; }
   }
