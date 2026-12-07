@@ -1189,6 +1189,12 @@ CSS_PAGE = """
   /* Photos : celle du média (crédit visible) ou celle de l'édition ; en haut des cartes, en vignette dans la liste */
   .nw > .nw-fig, .nw-une > .nw-fig{ position:relative; margin:0; background:var(--surface-2); }
   .nw-fig img{ display:block; width:100%; aspect-ratio:16/9; object-fit:cover; }
+  /* Fondu : le bas de la photo se fond dans la carte (courbe douce, sur 70 % de la hauteur) */
+  .nw > .nw-fig::after{ content:""; position:absolute; inset:auto 0 0 0; height:70%; pointer-events:none;
+    background:linear-gradient(180deg,transparent 0%,color-mix(in srgb,var(--surface) 6%,transparent) 15%,color-mix(in srgb,var(--surface) 22%,transparent) 32%,
+      color-mix(in srgb,var(--surface) 50%,transparent) 50%,color-mix(in srgb,var(--surface) 78%,transparent) 70%,color-mix(in srgb,var(--surface) 94%,transparent) 86%,var(--surface) 100%); }
+  .nw > .nw-fig figcaption{ z-index:1; }
+  .nw-liste .nw > .nw-fig::after, .nw-une.avec-photo > .nw-fig::after{ display:none; }
   .nw-une.avec-photo{ display:grid; grid-template-columns:minmax(0,1fr) 36%; column-gap:8px; align-content:start; }
   .nw-une.avec-photo > *{ grid-column:1; }
   .nw-une.avec-photo > .nw-fig{ grid-column:2; grid-row:1 / span 6; margin:24px 24px 0 0; align-self:start; background:none; }
@@ -1220,6 +1226,7 @@ CSS_PAGE = """
     .nw-une.avec-photo{ display:flex; }
     .nw-une.avec-photo > .nw-fig{ margin:0; }
     .nw-une > .nw-fig img{ aspect-ratio:16/9; border-radius:0; }
+    .nw-une.avec-photo > .nw-fig::after{ display:block; }
     .nw-liste .nw.avec-photo{ grid-template-columns:minmax(0,1fr) 80px; column-gap:12px; }
   }
   @media (prefers-reduced-motion: reduce){ .nw:target{ animation:none; outline:2px solid var(--gold); } .puce, .nw{ transition:none; } }
