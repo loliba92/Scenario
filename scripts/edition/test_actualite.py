@@ -383,6 +383,17 @@ class ResumeObligatoireTest(unittest.TestCase):
         self.assertIn("extrait : Un extrait précis", a.prompt_verification([{**it, "titre_fr": "T", "en_clair": "C"}]))
 
 
+class CompteurTest(unittest.TestCase):
+    def test_compteur_dit_combien_ont_un_scenario(self):
+        items = [{"id": f"i{k}", "titre": f"Sujet {k}", "domaine": "sport", "score": 1, "medias": [], "liens": [], "date": "2026-12-07",
+                  "en_clair": "Un résumé.", "couverture": {"etat": "non", "raison": "fait"}} for k in range(5)]
+        items[0]["couverture"] = {"etat": "prevu", "date": "2026-12-09", "titre": "x"}
+        items[1]["couverture"] = {"etat": "traite", "date": "2026-08-01", "titre": "y"}      # plus de 30 jours : sans scénario
+        html = a.rendre_contenu({"genere_le": "2026-12-07", "sources": {}, "jours": {"2026-12-07": items}})
+        self.assertIn("5 actualités, dont 1 avec scénario", html)
+        self.assertIn("avec scénario' : sc === 'non' ? ' sans scénario'", html)
+
+
 class RepliTest(unittest.TestCase):
     def donnees(self, n):
         items = [{"id": f"i{k}", "titre": f"Sujet {k}", "domaine": "sport", "score": k, "medias": [], "liens": [], "date": "2026-12-07",

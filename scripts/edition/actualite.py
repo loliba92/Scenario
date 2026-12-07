@@ -807,6 +807,12 @@ def tri_jour(items: list[dict]) -> list[dict]:
     return sorted(tri_chrono(items), key=lambda x: (-(x.get("note") or 0), x.get("couverture", {}).get("etat") in ("non", "ancien")))
 
 
+def texte_compteur(total: int, avec: int) -> str:
+    """Compteur sans ambiguïté : le total, puis combien ont un scénario (le libellé « Scénario » est juste à côté)."""
+    pl = "s" if total > 1 else ""
+    return f"{total} actualité{pl}, dont {avec} avec scénario"
+
+
 def rendre_contenu(donnees: dict) -> str:
     aujourdhui = date_iso(donnees["genere_le"])
     jours = sorted(donnees["jours"], reverse=True)
@@ -814,6 +820,8 @@ def rendre_contenu(donnees: dict) -> str:
     une = next((it for it in donnees["jours"][jours[0]] if it.get("une")), None) if jours else None
     presents = {it["domaine"] for j in jours for it in donnees["jours"][j] if not (it is une)}
     total = sum(len(donnees["jours"][j]) for j in jours) - (1 if une else 0)
+    avec = sum(1 for j in jours for it in donnees["jours"][j]
+               if it is not une and verdict(it, aujourdhui)["etat"] not in SANS_SCENARIO)
 
     options_dom = '<option value="tous">Tous les domaines</option>' + "".join(
         f'<option value="{k}">{e(DOMAINES[k])}</option>' for k in ORDRE_DOMAINES if k in presents)
@@ -838,7 +846,7 @@ def rendre_contenu(donnees: dict) -> str:
              '<button type="button" class="seg-b" data-sc="tous" aria-pressed="true">Toutes</button>'
              '<button type="button" class="seg-b" data-sc="oui" aria-pressed="false">Avec scénario</button>'
              '<button type="button" class="seg-b" data-sc="non" aria-pressed="false">Sans scénario</button></div></div>'
-             f'<p class="compteur" id="compteur" aria-live="polite" data-total="{total}">{total} actualité{"s" if total > 1 else ""}</p></div>')
+             f'<p class="compteur" id="compteur" aria-live="polite" data-total="{total}">{e(texte_compteur(total, avec))}</p></div>')
     if not total:
         h.append('<p class="actu-vide">Aucune actualité pour le moment.</p>')
     for rang, j in enumerate(jours):
@@ -912,6 +920,7 @@ JS_FILTRE = """<script>
   var boutons = Array.prototype.slice.call(document.querySelectorAll('.seg-b'));
   if (!sd || !boutons.length) return;
   var sc = 'tous';
+  cpt.setAttribute('data-initial', cpt.textContent);
   function filtrer() {
     var n = 0;
     Array.prototype.forEach.call(document.querySelectorAll('#le-fil .nw'), function (c) {
@@ -927,7 +936,9 @@ JS_FILTRE = """<script>
       d.hidden = !d.querySelector('.nw:not([hidden])');
       if (filtre && !d.hidden) d.open = true;
     });
-    cpt.textContent = n + ' actualité' + (n > 1 ? 's' : '') + (filtre ? ' affichée' + (n > 1 ? 's' : '') : '');
+    var pl = n > 1 ? 's' : '';
+    if (!filtre) cpt.textContent = cpt.getAttribute('data-initial');
+    else cpt.textContent = n + ' actualité' + pl + (sc === 'oui' ? ' avec scénario' : sc === 'non' ? ' sans scénario' : ' affichée' + pl);
     var vide = document.getElementById('filtre-vide'); if (vide) vide.hidden = n > 0;
   }
   boutons.forEach(function (b) {
