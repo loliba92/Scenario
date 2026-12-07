@@ -198,6 +198,50 @@ class DomaineDeterminePartLeModeleTest(unittest.TestCase):
         self.assertIn("limite", journal[2]["motif"])
 
 
+class ImportanceTest(unittest.TestCase):
+    def data(self):
+        return {"sections": [{"cle": c, "titre": c, "entrees": []} for c in
+                             ("geopolitique", "actualite_francaise", "economie", "sciences", "culture", "sport")]}
+
+    def test_importance_4_passe_malgre_un_enjeu_faible(self):
+        self.assertEqual(al.appliquer_portes(vf.GEO, candidat(dossier=dossier(note_enjeu=1, importance=4)), ctx()), (True, ""))
+        self.assertFalse(al.appliquer_portes(vf.GEO, candidat(dossier=dossier(note_enjeu=1, importance=2)), ctx())[0])
+
+    def test_importance_3_demande_un_enjeu_de_2(self):
+        self.assertTrue(al.appliquer_portes(vf.GEO, candidat(dossier=dossier(note_enjeu=2, importance=3)), ctx())[0])
+        self.assertFalse(al.appliquer_portes(vf.GEO, candidat(dossier=dossier(note_enjeu=1, importance=3)), ctx())[0])
+
+    def test_importance_4_passe_outre_le_theme_deja_present_pas_l_importance_3(self):
+        accroche = "Chine : Taïwan peut-il subir un blocus avant 2028 ?"
+        theme = vf.theme_de(accroche + " Spain election result")
+        self.assertTrue(theme)
+        saturé = ctx(themes_recents={theme: 3})
+        self.assertTrue(al.appliquer_portes(vf.GEO, candidat(dossier=dossier(importance=5, accroche=accroche)), saturé)[0])
+        ok, m = al.appliquer_portes(vf.GEO, candidat(dossier=dossier(importance=3, accroche=accroche)), saturé)
+        self.assertFalse(ok)
+        self.assertIn("porte 5", m)
+
+    def test_les_importants_passent_outre_le_plafond_de_rythme_et_en_premier(self):
+        accroches = ["Ormuz : le détroit peut-il rester ouvert jusqu'en 2027 ?",
+                     "Taïwan : un blocus chinois est-il possible avant 2028 ?",
+                     "Soudan : un cessez-le-feu durable peut-il tenir en 2027 ?",
+                     "Liban : un accord de paix est-il possible avant 2028 ?"]
+        cs = [distinct(i, titre_brut=f"T{i}", rang=i + 1,
+                       dossier_kw={"registre": vf.GEO, "accroche": a, "importance": 5 if i >= 2 else 1})
+              for i, a in enumerate(accroches)]
+        _, journal = al.traiter(self.data(), {"candidats": cs}, date(2026, 11, 30), True, ctx(stocks={}, ajouts={}, fiches=[]))
+        par_titre = {x["titre_brut"]: x["decision"] for x in journal}
+        self.assertEqual((par_titre["T2"], par_titre["T3"]), ("ajouté", "ajouté"))     # importance 5 : toujours ajoutés
+        self.assertEqual([x["titre_brut"] for x in journal][:2], ["T2", "T3"])         # et traités en premier
+
+    def test_garde_fou_sur_le_nombre_de_forces(self):
+        accroches = [f"Sujet {chr(65 + i)} : la décision {chr(65 + i)} peut-elle changer d'ici 2028 ?" for i in range(al.MAX_FORCES_PAR_PASSAGE + 2)]
+        cs = [distinct(i, titre_brut=f"F{i}", rang=i + 1, dossier_kw={"registre": vf.GEO, "accroche": a, "importance": 5})
+              for i, a in enumerate(accroches)]
+        _, journal = al.traiter(self.data(), {"candidats": cs}, date(2026, 11, 30), True, ctx(stocks={}, ajouts={}, fiches=[]))
+        self.assertLessEqual(sum(1 for x in journal if x["decision"] == "ajouté"), al.MAX_FORCES_PAR_PASSAGE + 2)
+
+
 class PeremptionTest(unittest.TestCase):
     def donnees(self):
         def e(i, **kw):

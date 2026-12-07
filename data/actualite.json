@@ -96,6 +96,7 @@
      "etat": "non",
      "raison": "fait"
     },
+    "note": 0,
     "titre_fr": "Entre la Russie et l'Ukraine, l'escalade de frappes de drones continue",
     "en_clair": "Des frappes russes ont fait au moins huit morts en Ukraine. L'escalade de frappes de drones se poursuit entre les deux pays.",
     "matiere_modele": "international",
@@ -137,6 +138,7 @@
      "etat": "non",
      "raison": "theme"
     },
+    "note": 0,
     "titre_fr": "Le Kremlin utilise un faux procès-verbal pour exclure l'Europe des discussions sur l'Ukraine",
     "en_clair": "La Russie invoque une conversation téléphonique falsifiée pour refuser à l'Europe un rôle dans les pourparlers de paix. Cela bloque la participation européenne aux négociations.",
     "importance": "haute",
@@ -161,9 +163,10 @@
      "etat": "non",
      "raison": "fait"
     },
+    "note": 0,
+    "titre_fr": "Gaia dévoile une carte de deux milliards d'étoiles de notre galaxie et au-delà",
     "importance": "haute",
-    "une": false,
-    "titre_fr": "Gaia dévoile une carte de deux milliards d'étoiles de notre galaxie et au-delà"
+    "une": false
    },
    {
     "id": "presidentielle-au-havre-jean-luc-melenchon-denonce-un-aligne",
@@ -199,6 +202,7 @@
      "etat": "non",
      "raison": "fait"
     },
+    "note": 0,
     "titre_fr": "Au Havre, Jean-Luc Mélenchon dénonce un alignement entre Marine Le Pen et David Lisnard",
     "en_clair": "Jean-Luc Mélenchon a dénoncé un alignement entre Marine Le Pen et David Lisnard lors d'un meeting au Havre. Il a critiqué l'ultralibéralisme de ce duo et snobé Édouard Philippe.",
     "matiere_modele": "politique-institutions",
@@ -240,6 +244,7 @@
      "etat": "non",
      "raison": "fait"
     },
+    "note": 0,
     "titre_fr": "Pakistan : huit morts, dont trois étrangers, lors d'une prise d'otages dans une mine",
     "en_clair": "Une attaque contre une mine au Pakistan a fait au moins cinq morts, suivie d'une prise d'otages par des séparatistes du Baloutchistan. Huit personnes sont mortes, dont trois ressortissants étrangers.",
     "importance": "haute",
@@ -285,6 +290,7 @@
      "etat": "non",
      "raison": "fait"
     },
+    "note": 0,
     "titre_fr": "Donald Trump nomme son ex-conseiller à la sécurité Mike Waltz porte-parole de la Maison Blanche",
     "en_clair": "Donald Trump a nommé Mike Waltz comme nouveau porte-parole de la Maison Blanche. Mike Waltz est un ancien conseiller à la sécurité nationale impliqué dans le scandale 'Signalgate'.",
     "importance": "haute",
@@ -293,7 +299,7 @@
    {
     "id": "u-s-army-executes-fort-hood-shooter-nidal-hasan-by-firing-sq",
     "titre": "U.S. Army executes Fort Hood shooter Nidal Hasan by firing squad",
-    "domaine": "autre",
+    "domaine": "international",
     "score": 73.0,
     "medias": [
      "Al Jazeera",
@@ -316,14 +322,15 @@
      "etat": "non",
      "raison": "fait"
     },
+    "note": 0,
+    "titre_fr": "L'armée américaine exécute le tireur de Fort Hood Nidal Hasan par peloton d'exécution",
     "importance": "normale",
-    "une": false,
-    "titre_fr": "L'armée américaine exécute le tireur de Fort Hood Nidal Hasan par peloton d'exécution"
+    "une": false
    },
    {
     "id": "highway-tunnel-fire-in-china-kills-26-state-media-reports",
     "titre": "Highway tunnel fire in China kills 26, state media reports",
-    "domaine": "autre",
+    "domaine": "sciences-environnement",
     "score": 73.0,
     "medias": [
      "BBC",
@@ -351,6 +358,7 @@
      "etat": "non",
      "raison": "fait"
     },
+    "note": 0,
     "titre_fr": "Un incendie dans un tunnel autoroutier en Chine tue 26 personnes",
     "en_clair": "Un incendie dans un tunnel autoroutier en Chine a fait 26 morts, selon les médias d'État. Il s'agit de l'incendie le plus meurtrier de ce type dans le monde depuis des années.",
     "importance": "normale",
@@ -391,6 +399,7 @@
      "etat": "non",
      "raison": "fait"
     },
+    "note": 0,
     "titre_fr": "Cuba condamne un avion ayant largué des tracts en violation de son espace aérien",
     "en_clair": "Un petit avion a largué des tracts appelant au renversement du gouvernement cubain au-dessus de La Havane. Un pilote canadien a irrité Cuba en larguant des tracts 'liberté'.",
     "importance": "normale",
@@ -434,6 +443,7 @@
      "etat": "non",
      "raison": "fait"
     },
+    "note": 0,
     "titre_fr": "Christine Lagarde élue à la tête du Forum économique mondial de Davos",
     "en_clair": "Christine Lagarde a été élue présidente du Forum économique mondial de Davos. Elle a préféré le multilatéralisme cultivé de Davos à l'Élysée.",
     "importance": "normale",
@@ -473,6 +483,7 @@
      "date": "2026-12-09",
      "titre": "La présidentielle 2027 peut-elle changer de date à cause du 1er-Mai ?"
     },
+    "note": 0,
     "titre_fr": "Bruno Retailleau saisit le Conseil constitutionnel sur les dates de la présidentielle",
     "en_clair": "Bruno Retailleau a contesté les dates de la présidentielle 2027, dont le second tour tombe le lendemain du 1er-Mai. Il craint que cette proximité n'influence les expressions politiques lors des manifestations du 1er-Mai.",
     "importance": "haute",
@@ -508,6 +519,7 @@
      "date": null,
      "titre": "Nvidia & puces IA : la demande mondiale en puissance de calcul peut-elle continuer sur ce"
     },
+    "note": 0,
     "titre_fr": "Les plus grandes révélations de la semaine de Jensen Huang à Washington",
     "en_clair": "Jensen Huang a passé une semaine à Washington, avec des révélations majeures. Il s'agit de son deuxième passage dans la capitale américaine.",
     "importance": "normale",
@@ -547,6 +559,7 @@
      "etat": "non",
      "raison": "fait"
     },
+    "note": 0,
     "titre_fr": "L'Assemblée adopte une résolution pour faciliter la reconnaissance du cancer du sein comme maladie professionnelle",
     "en_clair": "Les députés ont adopté à l'unanimité une résolution appelant le gouvernement à reconnaître l'origine professionnelle du cancer du sein. Cette avancée vise à rendre visible une maladie jusqu'ici souvent ignorée dans ce cadre.",
     "importance": "normale",
@@ -579,6 +592,7 @@
      "etat": "non",
      "raison": "fait"
     },
+    "note": 0,
     "titre_fr": "La victoire de la droite et de l'extrême droite en Espagne inquiète sur la mémoire franquiste",
     "en_clair": "La droite et l'extrême droite ont gagné en Espagne, ce qui est perçu comme un signe de régression mémorielle sur la période franquiste. Ce virage politique a aussi des implications pour l'extrême droite européenne.",
     "importance": "normale",
@@ -611,6 +625,7 @@
      "etat": "non",
      "raison": "fait"
     },
+    "note": 0,
     "titre_fr": "Un Français est détenu en Biélorussie depuis avril sans accusation officielle",
     "en_clair": "Un Français est emprisonné en Biélorussie depuis avril sans qu'aucune accusation officielle ne lui soit notifiée. Ses proches sont sans nouvelles depuis plus d'un mois, ce qui suscite une vive inquiétude.",
     "importance": "normale",
@@ -639,6 +654,7 @@
      "etat": "non",
      "raison": "theme"
     },
+    "note": 0,
     "importance": "normale",
     "une": false
    },
@@ -670,6 +686,7 @@
      "date": "2026-12-10",
      "titre": "Les extrêmes météo de l'été 2026 vont-ils coûter 112 milliards d'euros à l'UE ?"
     },
+    "note": 0,
     "titre_fr": "Les phénomènes météo extrêmes de l'été 2026 pourraient coûter 112 milliards d'euros à l'UE",
     "en_clair": "Les canicules, sécheresses et inondations de l'été 2026 pourraient représenter une facture de 112 milliards d'euros pour l'Union européenne. Ce coût caché pèse lourdement sur l'économie européenne.",
     "importance": "haute",
@@ -702,6 +719,7 @@
      "etat": "non",
      "raison": "fait"
     },
+    "note": 0,
     "titre_fr": "La Commission européenne accuse Meta de ne pas protéger les utilisateurs contre les arnaques",
     "en_clair": "La Commission européenne accuse Meta de ne pas protéger les utilisateurs de Facebook et Instagram contre les arnaques en ligne. Une application nommée Protected prétend protéger les particuliers.",
     "matiere_modele": "tech-numerique",
@@ -735,6 +753,7 @@
      "etat": "non",
      "raison": "fait"
     },
+    "note": 0,
     "titre_fr": "La carte la plus détaillée de la Voie lactée révèle des trous noirs cachés",
     "en_clair": "Une nouvelle carte de la Voie lactée, la plus détaillée à ce jour, a été publiée. Elle révèle des trous noirs cachés et de nouvelles planètes.",
     "importance": "normale",
@@ -767,6 +786,7 @@
      "etat": "non",
      "raison": "fait"
     },
+    "note": 0,
     "titre_fr": "Comptes rendus des réunions du conseil sur les taux d'escompte d'octobre 2026",
     "en_clair": "Les comptes rendus des réunions du conseil sur les taux d'escompte des 19 et 28 octobre 2026 ont été publiés. Une réunion a eu lieu les 28 et 29 octobre 2026.",
     "matiere_modele": "economie-entreprises",
@@ -800,6 +820,7 @@
      "etat": "non",
      "raison": "fait"
     },
+    "note": 0,
     "titre_fr": "Un astronaute de la NASA va courir un marathon dans l'espace",
     "en_clair": "Un astronaute de la NASA se prépare à courir un marathon à bord de la Station spatiale internationale. L'événement se déroulera à 400 kilomètres au-dessus de la Terre.",
     "importance": "normale",
@@ -808,7 +829,7 @@
    {
     "id": "chinese-woman-commutes-6-hours-daily-to-sell-yoghurt-on-moun",
     "titre": "Chinese woman commutes 6 hours daily to sell yoghurt on mountain; enjoys job too much to quit",
-    "domaine": "autre",
+    "domaine": "economie-entreprises",
     "score": 61.3,
     "medias": [
      "South China Morning Post",
@@ -827,6 +848,7 @@
      "etat": "non",
      "raison": "fait"
     },
+    "note": 0,
     "titre_fr": "Une Chinoise fait 6 heures de trajet par jour pour vendre du yaourt",
     "en_clair": "Une femme chinoise fait six heures de trajet quotidien pour vendre du yaourt en montagne. Elle aime son travail au point de ne pas vouloir l'arrêter.",
     "matiere_modele": "economie-entreprises",
@@ -855,6 +877,7 @@
      "etat": "non",
      "raison": "fait"
     },
+    "note": 0,
     "importance": "normale",
     "une": false
    },
@@ -892,6 +915,7 @@
      "date": "2026-12-02",
      "titre": "Présidentielle 2027 : la droite et le centre peuvent-ils s'unir ?"
     },
+    "note": 0,
     "titre_fr": "Réforme des retraites : que proposent les candidats à la présidentielle de 2027 ?",
     "en_clair": "Plusieurs articles interrogent les propositions des candidats à l'élection présidentielle de 2027 sur la réforme des retraites. D'autres sujets comme l'intelligence artificielle sont également abordés par les candidats.",
     "importance": "haute",
@@ -924,6 +948,7 @@
      "etat": "non",
      "raison": "fait"
     },
+    "note": 0,
     "titre_fr": "Trump et Kennedy ont outrepassé l'avis de scientifiques de la FDA sur la sécurité des produits",
     "en_clair": "Donald Trump et Robert Kennedy ont pris des décisions allant à l'encontre de l'avis de scientifiques de la FDA sur la sécurité de certains produits. Par ailleurs, un rapport indique que des coupes budgétaires ont affecté la sécurité et la science à la NASA.",
     "importance": "normale",
@@ -956,6 +981,7 @@
      "etat": "non",
      "raison": "fait"
     },
+    "note": 0,
     "titre_fr": "Affaire libyenne : Nicolas Sarkozy refuse d'être accusé d'avoir trahi les Français",
     "en_clair": "Nicolas Sarkozy déclare ne jamais accepter d'être accusé d'avoir trahi les Français dans le cadre de l'affaire libyenne. Il affirme poursuivre son combat judiciaire.",
     "importance": "normale",
@@ -995,6 +1021,7 @@
      "etat": "non",
      "raison": "fait"
     },
+    "note": 0,
     "titre_fr": "Un pilote secouru après la chute d'un avion de chasse américain dans le détroit d'Ormuz",
     "en_clair": "Un avion de chasse américain s'est écrasé près de l'Iran, dans le détroit d'Ormuz. Le pilote a été secouru, notamment par un bateau drone.",
     "importance": "normale",
@@ -1021,6 +1048,7 @@
      "etat": "non",
      "raison": "media"
     },
+    "note": 0,
     "titre_fr": "Les présidents de la République en chansons : 1981, quand la chanson croyait au changement",
     "en_clair": "Une émission explore les présidents de la République à travers les chansons de 1981. Cette année-là, la chanson croyait au changement.",
     "matiere_modele": "culture-divertissement",
@@ -1048,6 +1076,7 @@
      "etat": "non",
      "raison": "fait"
     },
+    "note": 0,
     "titre_fr": "Des simulations révèlent ce qui régit le mouvement des particules près de la transition vitreuse",
     "en_clair": "Des simulations informatiques montrent ce qui contrôle le mouvement des particules lorsqu'un liquide approche de la transition vitreuse. Ces résultats décrivent un phénomène physique précis.",
     "importance": "normale",
@@ -1074,6 +1103,7 @@
      "etat": "non",
      "raison": "fait"
     },
+    "note": 0,
     "titre_fr": "Une région ancienne du cerveau révèle un foyer évolutif pour diverses cellules souches neurales",
     "en_clair": "Une étude identifie une région ancienne du cerveau comme étant un foyer évolutif pour différentes cellules souches neurales. Cette découverte concerne l'origine de ces cellules.",
     "importance": "normale",
@@ -1100,6 +1130,7 @@
      "etat": "non",
      "raison": "fait"
     },
+    "note": 0,
     "titre_fr": "Pourquoi les animaux enquêtent-ils sur leurs morts ? Une étude sur les chevaux suggère une réponse surprenante",
     "en_clair": "Une étude sur les chevaux suggère une réponse surprenante à la question de savoir pourquoi les animaux enquêtent sur leurs morts. Cette étude propose une explication inattendue.",
     "matiere_modele": "sciences-environnement",
@@ -1127,6 +1158,7 @@
      "etat": "non",
      "raison": "fait"
     },
+    "note": 0,
     "titre_fr": "Comment les cellules souches sanguines se multiplient tout en préservant leur capacité de transformation",
     "en_clair": "Une étude explique comment les cellules souches sanguines se multiplient tout en préservant leur capacité à se transformer en d'autres types de cellules. Cette recherche détaille ce mécanisme de multiplication.",
     "matiere_modele": "sciences-environnement",
@@ -1154,6 +1186,7 @@
      "etat": "non",
      "raison": "media"
     },
+    "note": 0,
     "titre_fr": "Crise de recrutement dans les écoles d'ingénieurs : « Nous payons des décennies de récession de l'enseignement des maths »",
     "en_clair": "Une crise de recrutement touche les écoles d'ingénieurs. Selon un témoignage, cette situation résulte de décennies de récession de l'enseignement des mathématiques.",
     "matiere_modele": "politique-institutions",
@@ -1181,6 +1214,7 @@
      "etat": "non",
      "raison": "media"
     },
+    "note": 0,
     "titre_fr": "L'impasse aux chimères, avec Cyril Camus et François Rivière",
     "en_clair": "Une émission intitulée « L'impasse aux chimères » est présentée avec Cyril Camus et François Rivière. Le programme met en scène ces deux intervenants.",
     "matiere_modele": "culture-divertissement",
@@ -1208,6 +1242,7 @@
      "etat": "non",
      "raison": "media"
     },
+    "note": 0,
     "titre_fr": "Julia Vidit : « La pauvreté est absente des plateaux. Comment réveiller notre regard ? »",
     "en_clair": "Julia Vidit déclare que la pauvreté est absente des plateaux. Elle interroge sur la manière de réveiller notre regard sur ce sujet.",
     "matiere_modele": "culture-divertissement",
@@ -1243,6 +1278,7 @@
      "etat": "non",
      "raison": "fait"
     },
+    "note": 0,
     "titre_fr": "Manifestation calme d’opposants au Canon français à Vannes",
     "en_clair": "Des opposants au Canon français ont manifesté dans le calme à Vannes. Les convives du banquet ont pu participer sans encombre à l’événement.",
     "matiere_modele": "politique-institutions",
@@ -1270,6 +1306,7 @@
      "etat": "non",
      "raison": "media"
     },
+    "note": 0,
     "importance": "normale",
     "une": false
    },
@@ -1294,9 +1331,10 @@
      "etat": "non",
      "raison": "fait"
     },
+    "note": 0,
+    "titre_fr": "Près de 10 000 patients révèlent ce qui fonctionne vraiment contre la douleur de l'arthrose du genou",
     "importance": "normale",
-    "une": false,
-    "titre_fr": "Près de 10 000 patients révèlent ce qui fonctionne vraiment contre la douleur de l'arthrose du genou"
+    "une": false
    },
    {
     "id": "scientists-finally-crack-the-secret-code-of-a-400-year-old-s",
@@ -1319,9 +1357,10 @@
      "etat": "non",
      "raison": "fait"
     },
+    "note": 0,
+    "titre_fr": "Des scientifiques déchiffrent enfin le code secret d'un cadenas de naufrage vieux de 400 ans",
     "importance": "normale",
-    "une": false,
-    "titre_fr": "Des scientifiques déchiffrent enfin le code secret d'un cadenas de naufrage vieux de 400 ans"
+    "une": false
    },
    {
     "id": "droits-tv-en-ligue-1-quelle-relation-entre-disney-et-les-aut",
@@ -1354,14 +1393,15 @@
     "recent": "2026-12-05T16:15:14+00:00",
     "date": "2026-12-05",
     "couverture": {
-     "etat": "file",
-     "date": null,
-     "titre": "Ligue 1 : le foot français peut-il survivre à l'effondrement de ses droits TV ?"
+     "etat": "traite",
+     "date": "2026-08-30",
+     "titre": "Ligue 1 : le foot survit-il à la chute des droits TV ?"
     },
+    "note": 0,
     "titre_fr": "Disney+ et BeInSports ont déposé une offre pour les droits TV de la L1",
     "en_clair": "Disney+ et BeInSports ont déposé une offre pour les droits télévisés de la Ligue 1. La décision de l’appel d’offres a été reportée de plusieurs jours par la Ligue de football professionnel.",
     "matiere_modele": "sport",
-    "importance": "normale",
+    "importance": "haute",
     "une": false
    },
    {

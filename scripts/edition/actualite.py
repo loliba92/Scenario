@@ -22,6 +22,7 @@ Usage : OPENROUTER_API_KEY=… python3 scripts/edition/actualite.py
 from __future__ import annotations
 
 import argparse
+import difflib
 import datetime as dt
 import html
 import json
@@ -97,14 +98,51 @@ def meme_titre(a: str, b: str) -> bool:
     return na == nb or na.startswith(nb) or nb.startswith(na)
 
 
+def proche(a: str, b: str) -> bool:
+    """Deux titres désignent très probablement le même sujet : égaux, début l'un de l'autre, ou assez de mots significatifs
+    (5 lettres et plus) en commun, ou textes très proches. Plus souple que meme_titre, pour ne pas rater une édition déjà publiée."""
+    if meme_titre(a, b):
+        return True
+    ka, kb = mots_cles(a), mots_cles(b)
+    if ka and kb:
+        commun = len(ka & kb)
+        if commun >= 3 and commun / min(len(ka), len(kb)) >= 0.6:
+            return True
+    return difflib.SequenceMatcher(None, norm(a), norm(b)).ratio() >= 0.8
+
+
+def titres_file() -> list[str]:
+    """Titres des sujets de la file pas encore publiés (data/sujets.json)."""
+    donnees = charger_json(ROOT / "data" / "sujets.json", {})
+    titres = []
+    for sec in donnees.get("sections") or []:
+        for ent in sec.get("entrees") or []:
+            if ent.get("type") == "sujet" and ent.get("statut") != "publie" and ent.get("titre"):
+                titres.append(ent["titre"])
+    return titres
+
+
 def lien_sur(url: str) -> bool:
     return bool(re.match(r"https?://[^\s\"'<>]+$", url or ""))
+
+
+def titre_page(date: str) -> str:
+    """Titre exact (« headline ») de la page de l'édition : la veille le cite parfois tel quel, différent de celui de archives.html."""
+    try:
+        debut = (ROOT / "archives" / f"{date}.html").read_text(encoding="utf-8")[:30000]
+    except OSError:
+        return ""
+    m = re.search(r'"headline"\s*:\s*"((?:[^"\\]|\\.)*)"', debut)
+    return html.unescape(json.loads(f'"{m.group(1)}"')) if m else ""
 
 
 def charger_archives() -> list[dict]:
     try:
         import connexes
-        return connexes.charger_archives()
+        editions = connexes.charger_archives()
+        for ed in editions:
+            ed["titre_page"] = titre_page(ed["date"])
+        return editions
     except Exception:        # sans archives, on ne sait pas dire « déjà traité » : on reste prudent
         return []
 
@@ -146,12 +184,16 @@ def couverture(cand: dict, prochains: list[dict], archives: list[dict]) -> dict:
     if m:
         ref = m.group(1)
         for e in archives:
-            if meme_titre(e.get("titre", ""), ref) or meme_titre(e.get("question", ""), ref):
+            if (proche(e.get("titre", ""), ref) or proche(e.get("question", ""), ref)
+                    or (e.get("titre_page") and proche(e["titre_page"], ref))):
                 return {"etat": "traite", "date": e["date"], "titre": e.get("titre") or ref}
         date = prevu_pour(ref)
         if date:
             return {"etat": "prevu", "date": date, "titre": ref}
-        return {"etat": "file", "date": None, "titre": ref}
+        if any(proche(t, ref) for t in titres_file()):
+            return {"etat": "file", "date": None, "titre": ref}
+        # Le pipeline dit « déjà connu » mais l'édition reste introuvable : jamais « à venir » (faux), on dit « déjà abordé ».
+        return {"etat": "deja", "date": None, "titre": ref}
     if motif.startswith("porte 1"):
         return {"etat": "non", "raison": "media"}
     if motif.startswith("porte 5"):
@@ -207,7 +249,17 @@ def construire_item(cand: dict, prochains: list[dict], archives: list[dict] | No
         "recent": cand.get("date_la_plus_recente") or "",
         "date": date_actualite(cand.get("date_la_plus_recente") or "", jour),
         "couverture": couverture(cand, prochains, archives),
+        "note": note_importance(cand),
     }
+
+
+def note_importance(cand: dict) -> int:
+    """Importance de 1 à 5 donnée par la veille (0 si le passage n'en contient pas : ancien format)."""
+    try:
+        n = int((cand.get("dossier") or {}).get("importance") or 0)
+    except (TypeError, ValueError):
+        return 0
+    return n if 1 <= n <= 5 else 0
 
 
 def item_deja_traite(entree: dict, archives: list[dict], jour: str = "") -> dict | None:
@@ -253,6 +305,8 @@ def fusionner(histo: dict, veille: dict, archives: list[dict] | None = None) -> 
                         it[cle] = ancien[cle]
             elif ancien.get("titre_fr") and not it.get("titre_fr"):     # titre traduit seul, sans explication
                 it["titre_fr"] = ancien["titre_fr"]
+            if it.get("domaine") == "autre" and ancien.get("domaine") in DOMAINES and ancien["domaine"] != "autre":
+                it["domaine"] = ancien["domaine"]       # rubrique déjà attribuée par le modèle
     marquer_importance(items, une_forcee())
     jours[jour] = items
     gardes = sorted(jours, reverse=True)[:JOURS_CONSERVES]
@@ -271,10 +325,11 @@ def marquer_importance(items: list[dict], forcee: str | None = None) -> None:
     data/actualite-une.json passe « À la une » sans toucher au HTML."""
     def poids(it):
         etat = (it.get("couverture") or {}).get("etat")
-        return (etat in ("prevu", "traite") and bool(it.get("liens")), it.get("score", 0))
+        return (it.get("note", 0), etat in ("prevu", "traite") and bool(it.get("liens")), it.get("score", 0))
     for it in items:
         etat = (it.get("couverture") or {}).get("etat")
-        it["importance"] = "haute" if it.get("score", 0) >= 80 or (etat in ("prevu", "traite") and it.get("liens")) else "normale"
+        it["importance"] = "haute" if (it.get("note", 0) >= 4 or it.get("score", 0) >= 80
+                                       or (etat in ("prevu", "traite") and it.get("liens"))) else "normale"
         it["une"] = False
     candidats = [it for it in items if it.get("liens")]
     choisi = next((it for it in candidats if forcee and it["id"] == forcee), None)
@@ -404,6 +459,49 @@ def traduire_titres(donnees: dict, appel=None, journal=print) -> int:
                     it["titre_fr"] = t
                     faits += 1
     journal(f"Titres traduits : {faits} sur {len(a_faire)}")
+    return faits
+
+
+def prompt_domaines(lot: list[dict]) -> str:
+    blocs = "\n".join(f'- id={it["id"]} | {it.get("titre_fr") or it["titre"]}' for it in lot)
+    return ("Classe chaque titre de presse dans la rubrique la plus proche, parmi : international, politique-institutions, "
+            "economie-entreprises, sciences-environnement, tech-numerique, culture-divertissement, sport. "
+            "Choisis toujours UNE rubrique, même pour un fait divers : prends la plus proche "
+            "(un attentat ou une guerre : international ; une affaire judiciaire française : politique-institutions ; "
+            "un accident, une santé publique, la météo : sciences-environnement).\n\nTitres :\n" + blocs +
+            '\n\nRéponds uniquement en JSON : {"items":[{"id":"…","matiere":"…"}]}')
+
+
+def classer_domaines(donnees: dict, appel=None, journal=print) -> int:
+    """Donne une rubrique du site à chaque sujet resté sans rubrique (« Autres actualités »)."""
+    a_faire = [it for j in donnees["jours"] for it in donnees["jours"][j] if it.get("domaine") == "autre"]
+    if not a_faire:
+        return 0
+    if appel is None:
+        cle = os.environ.get("OPENROUTER_API_KEY")
+        if not cle:
+            journal("Pas de clé OPENROUTER_API_KEY : sujets sans rubrique laissés en « Autres actualités ».")
+            return 0
+        try:
+            appel = _appel_modele(MODELE, cle)
+        except Exception as err:        # noqa: BLE001
+            journal(f"Modèle indisponible ({type(err).__name__}) : rubriques non attribuées.")
+            return 0
+    faits = 0
+    for debut in range(0, len(a_faire), 25):
+        lot = a_faire[debut:debut + 25]
+        try:
+            res = appel(prompt_domaines(lot))
+        except Exception as err:        # noqa: BLE001 — jamais bloquant
+            journal(f"Rubriques : lot ignoré ({type(err).__name__}: {str(err)[:120]})")
+            continue
+        par_id = {str(x.get("id")): x for x in (res or {}).get("items", []) if isinstance(x, dict)}
+        for it in lot:
+            m = par_id.get(it["id"], {}).get("matiere")
+            if m in DOMAINES and m != "autre":
+                it["domaine"] = m
+                faits += 1
+    journal(f"Rubriques attribuées : {faits} sur {len(a_faire)}")
     return faits
 
 
@@ -544,7 +642,7 @@ def verdict(item: dict, aujourdhui: dt.date) -> dict:
     return c
 
 
-STATUTS = {"traite": "publie", "prevu": "prevu", "file": "veille", "non": "veille"}
+STATUTS = {"traite": "publie", "deja": "publie", "prevu": "prevu", "file": "veille", "non": "veille"}
 
 
 def date_longue(iso: str) -> str:
@@ -564,6 +662,9 @@ def statut_scenario(c: dict) -> str:
         return ('<div class="st st-publie"><div class="st-corps"><b>Sur Scénario · publié</b>'
                 f'<span class="st-q">Édition du {e(quand)}</span>{sous}</div>'
                 f'<a class="st-btn" href="archives/{e(c["date"])}.html">Lire le scénario</a></div>')
+    if etat == "deja":
+        return ('<div class="st st-publie"><div class="st-corps"><b>Sur Scénario · déjà abordé</b>'
+                f'<span class="st-q">Sujet déjà traité dans une édition</span>{sous}</div></div>')
     if etat == "prevu":
         return ('<div class="st st-prevu"><div class="st-corps">'
                 f'<b>Sur Scénario · prévu le {e(jour_long(date_iso(c["date"])))}</b>{sous}</div></div>')
@@ -584,6 +685,10 @@ def carte(item: dict, aujourdhui: dt.date, une: bool = False) -> str:
          '<div class="nw-meta">', f'<span class="nw-tag">{e(DOMAINES[dom])}</span>']
     if date and date_longue(date):
         h.append(f'<time class="nw-date" datetime="{e(date)}">{e(date_longue(date))}</time>')
+    note = item.get("note") or 0
+    if note:
+        h.append(f'<span class="nw-imp" title="Importance {note} sur 5" aria-label="Importance {note} sur 5">'
+                 f'<span class="nw-imp-n">Importance</span>{"●" * note}<i>{"●" * (5 - note)}</i></span>')
     if c["etat"] != "non":
         h.append(f'<span class="nw-flag nw-flag-{STATUTS[c["etat"]]}">✓ Sur Scénario</span>')
     h.append("</div>")
@@ -690,7 +795,7 @@ def export_plat(donnees: dict) -> list[dict]:
                 "domaine": DOMAINES[it["domaine"]], "domaine_slug": it["domaine"], "date": it.get("date") or j,
                 "resume": it.get("en_clair") or "", "source": ", ".join(it["medias"][:3]),
                 "liens": [l["url"] for l in it["liens"]],
-                "une": bool(it.get("une")) and j == donnees["genere_le"], "importance": it.get("importance", "normale"),
+                "une": bool(it.get("une")) and j == donnees["genere_le"], "importance": it.get("importance", "normale"), "importance_note": it.get("note") or None,
                 "scenario_existe": existe, "scenario_url": f"archives/{c['date']}.html" if existe else None,
                 "scenario_statut": STATUTS[c["etat"]], "scenario_date": c.get("date"),
             }
@@ -813,6 +918,9 @@ CSS_PAGE = """
   .nw[data-etat="file"]{ border-color:var(--stable); }
   .nw[data-sc="non"]:not(.nw-une){ background:transparent; }
   .nw[data-sc="non"] .nw-titre{ color:var(--paper-dim); }
+  .nw-imp{ font-size:.62rem; letter-spacing:.12em; color:var(--gold); white-space:nowrap; }
+  .nw-imp i{ font-style:normal; color:var(--hairline); }
+  .nw-imp-n{ font-family:"JetBrains Mono",monospace; font-size:.62rem; letter-spacing:.06em; text-transform:uppercase; color:var(--paper-dim); margin-right:6px; }
   .nw-flag{ margin-left:auto; font-family:"JetBrains Mono",monospace; font-size:.68rem; font-weight:700; letter-spacing:.05em; text-transform:uppercase; border-radius:99px; padding:3px 10px; color:var(--ink); white-space:nowrap; }
   .nw-flag-publie{ background:var(--favorable); }
   .nw-flag-prevu{ background:var(--gold); }
@@ -888,8 +996,13 @@ def main(argv=None) -> int:
     donnees = fusionner(charger_json(HISTORIQUE, {}), veille)
     if not args.sans_modele and not args.dry_run:
         traduire_titres(donnees)
+        classer_domaines(donnees)
         n = expliquer(donnees)
         print(f"Explications obtenues : {n}")
+    for j in donnees["jours"].values():
+        for it in j:
+            if (it.get("couverture") or {}).get("etat") == "deja":
+                print(f"ATTENTION : doublon sans édition retrouvée — « {it['couverture'].get('titre', '')[:90]} » (à rapprocher à la main)")
     bilan = ", ".join(f"{j} : {len(v)}" for j, v in sorted(donnees["jours"].items(), reverse=True))
     print(f"Sujets par jour — {bilan}")
     if args.dry_run:

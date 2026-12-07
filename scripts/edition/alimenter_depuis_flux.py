@@ -56,6 +56,8 @@ MAX_AJOUTS_PAR_REGISTRE = 2      # sujets ajoutés au plus par passage et par do
 STOCK_MAX_PAR_SECTION = 8        # au-delà, la section a assez de sujets en attente
 MAX_PAR_THEME = 2                # éditions des 14 jours + sujets en attente, par thème
 MIN_CONTEXTE, MIN_RATIONNEL, MIN_MOTS_CLES = 250, 150, 4
+NOTE_ENJEU_MIN_IMPORTANCE_3 = 2  # importance 3 : on se force, avec un enjeu un peu moins mesurable
+MAX_FORCES_PAR_PASSAGE = 6      # garde-fou : sujets d'importance 4-5 ajoutés au plus par passage, hors limites de rythme
 NOTE_ENJEU_MIN = 4              # sur 5, donnée par le modèle avec une consigne sévère
 MIN_CHIFFRES = 2                # nombres distincts dans le contexte : sans chiffre, pas de scénario chiffrable
 PEREMPTION_JOURS = 14             # un sujet des flux non traité depuis ce délai repasse « à valider »
@@ -164,6 +166,10 @@ def sources_de_depart(candidat, maxi=4):
     return out
 
 
+def importance_de(candidat):
+    return int((candidat.get("dossier") or {}).get("importance") or 1)
+
+
 def appliquer_portes(registre, candidat, ctx):
     """(True, "") si le candidat passe toutes les portes, sinon (False, motif)."""
     d = candidat.get("dossier")
@@ -177,8 +183,15 @@ def appliquer_portes(registre, candidat, ctx):
         return False, f"porte 2 : {d.get('motif_ecart') or 'issue non ouverte'}"
     if d.get("registre") != registre:
         return False, f"porte 2 : relève du registre « {d.get('registre')} », pas de « {registre} »"
-    if int(d.get("note_enjeu") or 0) < NOTE_ENJEU_MIN:
-        return False, f"porte 2 : enjeu structurel jugé trop faible ({d.get('note_enjeu')}/5, minimum {NOTE_ENJEU_MIN})"
+    imp = importance_de(candidat)
+    if imp >= vf.IMPORTANCE_FORCE:
+        minimum = 0           # importance 4-5 : l'enjeu mesurable ne bloque pas, la problématique doit exister
+    elif imp == vf.IMPORTANCE_SOUPLE:
+        minimum = NOTE_ENJEU_MIN_IMPORTANCE_3
+    else:
+        minimum = NOTE_ENJEU_MIN
+    if int(d.get("note_enjeu") or 0) < minimum:
+        return False, f"porte 2 : enjeu structurel jugé trop faible ({d.get('note_enjeu')}/5, minimum {minimum})"
     manques = dossier_complet(d)
     if manques:
         return False, "porte 3 : dossier incomplet — " + ", ".join(manques)
@@ -199,7 +212,7 @@ def appliquer_portes(registre, candidat, ctx):
         return False, f"porte 4 : {trouve[1]} que « {trouve[0][:90]} »"
     theme = vf.theme_de(d["accroche"] + " " + candidat["titre_brut"])
     deja = ctx["themes_recents"].get(theme, 0) + ctx["themes_file"].get(theme, 0) if theme else 0
-    if theme and deja >= MAX_PAR_THEME:
+    if theme and deja >= MAX_PAR_THEME and imp < vf.IMPORTANCE_FORCE:
         return False, f"porte 5 : thème « {theme} » déjà présent {deja} fois (éditions des 14 jours + file)"
     return True, ""
 
@@ -239,7 +252,12 @@ def traiter(data, doc, today, dry_run, ctx):
     Chaque candidat reçoit sa décision (« ajouté » ou « écarté »), son domaine et son motif."""
     stocks, ajouts = ctx["stocks"], ctx["ajouts"]
     journal, ajoutes = [], []
-    for c in doc["candidats"]:
+    forces = 0
+    # Les sujets importants d'abord (5, 4, puis 3), à rang égal dans l'ordre du classement.
+    ordre = sorted(doc["candidats"], key=lambda c: (-importance_de(c) if importance_de(c) >= vf.IMPORTANCE_SOUPLE else 0, c["rang"]))
+    for c in ordre:
+        imp = importance_de(c)
+        force = imp >= vf.IMPORTANCE_FORCE and forces < MAX_FORCES_PAR_PASSAGE
         final = domaine_du_dossier(c.get("dossier"))
         if final is None:
             ok = False
@@ -248,16 +266,18 @@ def traiter(data, doc, today, dry_run, ctx):
         else:
             cle, libelle = SECTIONS[final]
             stocks.setdefault(final, len(en_attente(data, cle)))
-            if stocks[final] >= STOCK_MAX_PAR_SECTION:
+            if not force and stocks[final] >= STOCK_MAX_PAR_SECTION:
                 ok, motif = False, f"porte 6 : section « {libelle} » déjà approvisionnée ({stocks[final]} sujets en attente)"
-            elif ajouts.get(final, 0) >= MAX_AJOUTS_PAR_REGISTRE:
+            elif not force and ajouts.get(final, 0) >= MAX_AJOUTS_PAR_REGISTRE:
                 ok, motif = False, f"limite de {MAX_AJOUTS_PAR_REGISTRE} ajout(s) par passage atteinte pour « {libelle} »"
             else:
                 ok, motif = appliquer_portes(final, c, ctx)
         entree = {"rang": c["rang"], "titre_brut": c["titre_brut"], "score": c["score"]["total"], "domaine": final,
-                  "medias": c["medias"], "decision": "ajouté" if ok else "écarté", "motif": motif}
+                  "medias": c["medias"], "importance": imp, "decision": "ajouté" if ok else "écarté", "motif": motif}
         c["decision"], c["motif"], c["domaine"] = entree["decision"], motif, final
         if ok:
+            if force:
+                forces += 1
             d = c["dossier"]
             if not dry_run:
                 e = sj.ajouter(data, cle, d["accroche"].strip(), tag=libelle, validation="valide", origine="veille",
@@ -347,7 +367,7 @@ def main(argv=None):
         print(f"{domaine} : {sum(1 for x in xs if x['decision'] == 'ajouté')} ajouté(s) sur {len(xs)} examiné(s)")
     for x in journal:
         if x["decision"] == "ajouté" or x["motif"].startswith("porte"):
-            print(f"   {'+' if x['decision'] == 'ajouté' else '-'} [{x['domaine'] or 'aucun'}] {x['titre_brut'][:75]} → {x['motif'] or 'OK'}")
+            print(f"   {'+' if x['decision'] == 'ajouté' else '-'} [{x['domaine'] or 'aucun'}] (importance {x['importance']}) {x['titre_brut'][:75]} → {x['motif'] or 'OK'}")
     if ajoutes:
         print("\nSujets retenus :")
         for a in ajoutes:

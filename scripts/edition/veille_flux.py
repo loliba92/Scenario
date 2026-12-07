@@ -382,7 +382,7 @@ def candidats_json(groupes, nb_articles, pannes, nb_sources, aujourdhui, deja_tr
 
 CHAMPS_CANDIDAT = {"id", "rang", "titre_brut", "score", "theme", "saturation_theme", "registres_probables",
                    "medias", "pays", "familles", "date_la_plus_recente", "articles", "dossier"}
-CHAMPS_DOSSIER = {"retenu", "motif_ecart", "note_enjeu", "doublon_de", "accroche", "question", "rationnel", "contexte",
+CHAMPS_DOSSIER = {"retenu", "motif_ecart", "note_enjeu", "importance", "doublon_de", "accroche", "question", "rationnel", "contexte",
                   "mots_cles", "scenarios", "a_verifier", "horizon", "registre"}
 
 
@@ -428,10 +428,15 @@ DEFINITIONS_DOMAINES = {
     SPORT: "sport : enjeux sportifs ou économiques, jamais la vie privée des sportifs ; pas un résultat de match.",
 }
 LOT_DOSSIERS = 12   # candidats par appel au modèle
+IMPORTANCE_FORCE = 4      # importance 4 ou 5 : on trouve absolument une problématique (2e demande si le modèle a refusé)
+IMPORTANCE_SOUPLE = 3     # importance 3 : on se force aussi, mais sans passer outre les limites de rythme
 
 
-def prompt_problematique(candidats, aujourdhui, existants=()):
+def prompt_problematique(candidats, aujourdhui, existants=(), forcer=False):
     lignes = [
+        *(["MISSION PRIORITAIRE : ces sujets ont été jugés IMPORTANTS (importance 4 ou 5). Pour chacun, 'retenu' doit être true : "
+           "trouve une problématique à issue ouverte (les suites de l'événement : décision attendue, réaction, seuil, échéance), "
+           "avec 'registre' choisi parmi les domaines (jamais « aucun »). Renvoie un dossier complet.", ""] if forcer else []),
         "Tu prépares les sujets d'un site d'analyse prospective français, « Scénario ». Chaque édition pose UNE "
         "problématique à issue ouverte, qui se tranche en trois scénarios chiffrables : favorable, stable, dégradé. "
         f"Nous sommes le {aujourdhui.isoformat()}.",
@@ -443,10 +448,20 @@ def prompt_problematique(candidats, aujourdhui, existants=()):
         "- 'registre' : le domaine, l'un de : " + ", ".join(DOMAINES) + ", ou « aucun » si le sujet ne relève d'aucun "
         "(faits divers, météo, vie privée, consommation, etc.). Définitions :",
         *[f"    · {d}" for d in DEFINITIONS_DOMAINES.values()],
+        "- 'importance' : entier de 1 à 5 = le POIDS de l'actualité pour un lecteur français, sans aucun rapport avec la "
+        "facilité d'en faire un scénario. 5 = événement majeur (attentat de masse, guerre qui bascule, crise financière, décision "
+        "d'État historique) ; 4 = important (décision, résultat ou choc aux conséquences larges et durables) ; 3 = notable ; "
+        "2 = secondaire ; 1 = anecdote (animal, fait divers local, people). Un chien écrasé vaut 1, un attentat de masse vaut 5. "
+        "Sois sévère : la plupart des articles du jour valent 1 ou 2.",
+        "- Si 'importance' vaut 4 ou 5 : 'retenu' DOIT être true. Cherche la problématique à issue ouverte la plus solide "
+        "(une conséquence à venir, une décision attendue, un seuil, une échéance), même si le fait de départ est un événement "
+        "du jour ou un fait divers : la question porte alors sur ses suites. Et 'registre' ne peut pas être « aucun » : choisis "
+        "le domaine le plus proche. Si 'importance' vaut 3 : fais l'effort de trouver une problématique ; false seulement si "
+        "aucune n'existe vraiment.",
         "- 'note_enjeu' : entier de 0 à 5. 5 = mécanisme de fond clair ET au moins un indicateur chiffré qui permet de "
         "trancher entre trois scénarios (taux, prix, effectifs, dates butoirs…) ; 3 = enjeu réel mais peu mesurable ; "
         "0 = fait divers, polémique, déclaration, personne, résultat. Sois sévère : la plupart des articles du jour valent 0 à 2.",
-        "- 'retenu' : true seulement si l'issue est réellement ouverte et s'il y a un mécanisme de fond (pas un simple "
+        "- 'retenu' : true si l'issue est réellement ouverte et s'il y a un mécanisme de fond (pas un simple "
         "événement du jour, un fait divers, un résultat sportif, un décès, une annonce déjà tranchée). Sinon false et "
         "'motif_ecart' en une phrase.",
         "- 'doublon_de' : si ce sujet pose la même problématique ou raconte le même événement qu'un des TITRES DÉJÀ EN FILE OU "
@@ -463,7 +478,7 @@ def prompt_problematique(candidats, aujourdhui, existants=()):
         "- 'scenarios' : {\"favorable\",\"stable\",\"degrade\"}, 2 phrases chacune, avec un repère chiffrable ou daté quand les articles en donnent un.",
         "- 'a_verifier' : ce qu'il faut recouper avant rédaction. 'horizon' : court (<1 an), moyen (1-5 ans), long (5-30 ans).",
         "",
-        'Renvoie un JSON unique {"dossiers":[{"id","registre","retenu","motif_ecart","note_enjeu","accroche","question","rationnel",'
+        'Renvoie un JSON unique {"dossiers":[{"id","registre","retenu","motif_ecart","importance","note_enjeu","accroche","question","rationnel",'
         '"contexte","mots_cles","scenarios","a_verifier","horizon"}]}, un dossier par candidat, dans le même ordre. '
         "Pour un candidat écarté, les autres champs restent présents mais peuvent être vides.",
         "",
@@ -505,6 +520,10 @@ def _dossier_propre(d):
         dossier["note_enjeu"] = max(0, min(5, int(dossier["note_enjeu"])))
     except (TypeError, ValueError):
         dossier["note_enjeu"] = 0
+    try:
+        dossier["importance"] = max(1, min(5, int(dossier["importance"])))
+    except (TypeError, ValueError):
+        dossier["importance"] = 1
     dossier["mots_cles"] = liste_mots_cles(dossier["mots_cles"])
     dd = str(dossier["doublon_de"] or "").strip()
     dossier["doublon_de"] = dd if dd and dd.lower() not in ("null", "none", "aucun", "non") else None
@@ -536,6 +555,25 @@ def problematiser(doc, nombre, modele, api_key, aujourdhui, appeler=None, lot=LO
             for c in morceau:
                 if c["id"] in par_id:
                     c["dossier"] = _dossier_propre(par_id[c["id"]])
+    # Les sujets importants sans problématique : une seconde demande, qui impose d'en trouver une.
+    # On ne remplace le dossier que si la nouvelle réponse est retenue ; sinon on garde la première (et son motif).
+    refuses = [c for c in choisis if c.get("dossier") and c["dossier"]["importance"] >= IMPORTANCE_FORCE
+               and not c["dossier"]["retenu"]]
+    for i in range(0, len(refuses), lot):
+        morceau = refuses[i:i + lot]
+        try:
+            reponse = appeler(prompt_problematique(morceau, aujourdhui, existants, forcer=True), modele, api_key)
+        except Exception:  # noqa: BLE001 — jamais bloquant : on garde la première réponse
+            continue
+        if isinstance(reponse, tuple):
+            reponse = reponse[0]
+        par_id = {d.get("id"): d for d in (reponse or {}).get("dossiers", []) if isinstance(d, dict)}
+        for c in morceau:
+            if c["id"] in par_id:
+                neuf = _dossier_propre(par_id[c["id"]])
+                if neuf["retenu"]:
+                    neuf["importance"] = max(neuf["importance"], c["dossier"]["importance"])
+                    c["dossier"] = neuf
     return doc
 
 

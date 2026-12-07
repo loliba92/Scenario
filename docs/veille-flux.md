@@ -28,6 +28,17 @@ Les rubriques des flux (« Le Monde — international », « Le Monde — sport 
 
 Un candidat n'est gardé que s'il est repris par au moins deux médias, ou s'il vient d'une source de fond.
 
+## Importance de 1 à 5 (ajoutée le 7 décembre 2026)
+
+Pour chaque sujet examiné, le modèle donne une **importance de 1 à 5** (`dossier.importance`), indépendante de la facilité d'en faire un scénario : 5 = événement majeur (attentat de masse, guerre qui bascule, crise financière), 4 = important, 3 = notable, 2 = secondaire, 1 = anecdote (un chien écrasé vaut 1). Elle est affichée sur la page « L'actualité ».
+
+- **Importance 4 ou 5 : une problématique est obligatoire.** Si le modèle écarte un tel sujet, il est redemandé une fois avec la consigne de trouver les suites à issue ouverte (décision attendue, seuil, échéance) et un domaine (jamais « aucun »). Ces sujets sont traités **en premier**, ne sont pas arrêtés par l'enjeu mesurable (porte 2), le thème déjà présent (porte 5) ni les plafonds de stock et de rythme (porte 6) ; garde-fou : `MAX_FORCES_PAR_PASSAGE` (6) par passage. Restent opposables : au moins deux médias, dossier complet, doublon.
+- **Importance 3 : on se force.** Enjeu minimum 2 au lieu de 4 (`NOTE_ENJEU_MIN_IMPORTANCE_3`) ; les plafonds de rythme et de thème s'appliquent.
+- **Importance 1 ou 2** : règles inchangées.
+- Le journal du workflow indique l'importance de chaque sujet examiné.
+- Limite connue : un sujet d'importance 4-5 dont le dossier reste incomplet (moins de deux chiffres ou dates) est encore écarté, avec le motif « porte 3 ».
+- **Domaine** : la page range chaque actualité dans l'une des sept matières du site ; un sujet sans rubrique reçoit la plus proche (DeepSeek), jamais « Autres actualités ».
+
 ## Les six portes
 
 | Porte | Refuse si… |

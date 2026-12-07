@@ -150,6 +150,33 @@ class MotsClesTest(unittest.TestCase):
         self.assertEqual(vf.liste_mots_cles(None), [])
         self.assertEqual(vf.liste_mots_cles(42), [])
 
+    def test_importance_bornee_et_par_defaut_a_1(self):
+        for brut, attendu in ((9, 5), (0, 1), ("4", 4), (None, 1), ("x", 1)):
+            self.assertEqual(vf._dossier_propre({"importance": brut})["importance"], attendu)
+
+    def test_sujet_important_refuse_est_redemande_avec_obligation_de_problematique(self):
+        d = JsonTest().doc()
+        ident = d["candidats"][0]["id"]
+        premiere = {"dossiers": [{"id": ident, "importance": 5, "retenu": False, "motif_ecart": "fait divers", "registre": "aucun"}]}
+        seconde = {"dossiers": [{"id": ident, "importance": 4, "retenu": True, "registre": "geopolitique",
+                                 "rationnel": "La question : les suites seront-elles judiciaires ?",
+                                 "mots_cles": "a, b, c, d", "scenarios": {"favorable": "a", "stable": "b", "degrade": "c"}}]}
+        prompts, reponses = [], [premiere, seconde]
+        vf.problematiser(d, 1, "m", "k", date(2026, 12, 1), appeler=lambda p, m, k: (prompts.append(p), reponses.pop(0))[1])
+        self.assertEqual(len(prompts), 2)
+        self.assertIn("MISSION PRIORITAIRE", prompts[1])
+        doss = d["candidats"][0]["dossier"]
+        self.assertTrue(doss["retenu"])
+        self.assertEqual(doss["importance"], 5)         # on garde la note la plus haute
+
+    def test_sujet_peu_important_refuse_n_est_pas_redemande(self):
+        d = JsonTest().doc()
+        ident = d["candidats"][0]["id"]
+        rep = {"dossiers": [{"id": ident, "importance": 1, "retenu": False, "motif_ecart": "anecdote", "registre": "aucun"}]}
+        prompts = []
+        vf.problematiser(d, 1, "m", "k", date(2026, 12, 1), appeler=lambda p, m, k: (prompts.append(p), rep)[1])
+        self.assertEqual(len(prompts), 1)
+
     def test_dossier_recu_avec_mots_cles_en_texte(self):
         d = JsonTest().doc()
         rep = {"dossiers": [{"id": d["candidats"][0]["id"], "retenu": True, "rationnel": "La question : x ?",
