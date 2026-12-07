@@ -766,12 +766,37 @@ def date_sans_annee(iso: str) -> str:
     return t.rsplit(" ", 1)[0] if t else ""                     # ex. « 6 décembre »
 
 
+_CARTE_SC = re.compile(r'<article class="card" data-kind="(favorable|stable|degrade)">.*?<div class="gauge-num">(\d{1,3})%</div>', re.S)
+SC_NOMS = {"favorable": "Favorable", "stable": "Stable", "degrade": "Dégradé"}
+
+
+def scenario_probable(date: str, racine: Path | None = None):
+    """Le scénario le plus probable (type, nom, %) de l'édition publiée à cette date, lu dans sa page.
+    None au moindre doute (page absente, moins de trois scénarios, égalité) : le bandeau reste alors neutre."""
+    try:
+        page = ((racine or ROOT) / "archives" / f"{date_iso(date).isoformat()}.html").read_text(encoding="utf-8")
+        vus = {}
+        for kind, pct in _CARTE_SC.findall(page):
+            vus.setdefault(kind, int(pct))
+        if len(vus) != 3:
+            return None
+        classes = sorted(vus.items(), key=lambda kv: -kv[1])
+        if classes[0][1] == classes[1][1]:
+            return None
+        return classes[0][0], SC_NOMS[classes[0][0]], classes[0][1]
+    except Exception:  # noqa: BLE001 — l'affichage ne dépend jamais de ce calcul
+        return None
+
+
 def statut_scenario(c: dict) -> str:
     """Pied de fiche, seulement s'il existe un scénario : une ligne d'état (point de couleur + libellé), puis la question.
     Rien pour les sujets sans scénario : on ne signale que ce qui existe."""
     etat, t = c.get("etat"), typo(c.get("titre") or "")
     if etat == "traite":
-        return (f'<div class="st st-publie"><span class="st-l">Scénario publié · {e(date_sans_annee(c["date"]))}</span>'
+        sp = scenario_probable(c["date"])
+        classe = f" st-{sp[0]}" if sp else ""
+        proba = f'<span class="st-p">{e(sp[1])}&nbsp;{sp[2]}&nbsp;%</span>' if sp else ""
+        return (f'<div class="st st-publie{classe}"><span class="st-l"><span class="st-t">Scénario publié · {e(date_sans_annee(c["date"]))}</span>{proba}</span>'
                 f'<a class="st-q" href="archives/{e(c["date"])}.html">{t or "Lire le scénario"}</a></div>')
     if etat == "deja":
         return '<div class="st st-publie"><span class="st-l">Déjà traité sur Scénario</span></div>'
@@ -830,8 +855,10 @@ def carte(item: dict, aujourdhui: dt.date, une: bool = False) -> str:
     date = item.get("date") or ""
     imp = niveau_importance(item)
     fig = photo(item, c)
+    sp = scenario_probable(c["date"]) if c["etat"] == "traite" and c.get("date") else None
+    couleur = f' data-kind="{sp[0]}"' if sp else ""
     h = [f'<article class="nw{" nw-une" if une else ""}{" avec-photo" if fig else ""}" data-domaine="{e(dom)}" data-imp="{imp}" data-etat="{e(c["etat"])}" '
-         f'data-statut="{STATUTS[c["etat"]]}" data-sc="{"non" if c["etat"] in SANS_SCENARIO else "oui"}" data-id="{e(item["id"])}" id="n-{e(item["id"])}">',
+         f'data-statut="{STATUTS[c["etat"]]}"{couleur} data-sc="{"non" if c["etat"] in SANS_SCENARIO else "oui"}" data-id="{e(item["id"])}" id="n-{e(item["id"])}">',
          fig, '<div class="nw-meta">', f'<span class="nw-tag">{picto(dom)}{e(DOMAINES[dom])}</span>']
     if date and date_longue(date):
         h.append(f'<time class="nw-date" datetime="{e(date)}">{e(date_sans_annee(date))}</time>')
@@ -1167,6 +1194,14 @@ CSS_PAGE = """
   .st-l::before{ content:""; flex:none; width:7px; height:7px; border-radius:50%; background:currentColor; }
   .st-publie .st-l{ color:var(--favorable); }
   .st-prevu .st-l{ color:var(--gold); }
+  /* Scénario publié : fond teinté selon le scénario le plus probable de l'édition (vert favorable, bleu stable, rouge dégradé) */
+  .st-favorable{ --sc:var(--favorable); } .st-stable{ --sc:var(--stable); } .st-degrade{ --sc:var(--degrade); }
+  .st-publie.st-favorable, .st-publie.st-stable, .st-publie.st-degrade{ background:color-mix(in srgb,var(--sc) 16%,var(--surface)); border-top-color:color-mix(in srgb,var(--sc) 45%,transparent); }
+  .st-publie.st-favorable .st-l, .st-publie.st-stable .st-l, .st-publie.st-degrade .st-l{ color:var(--sc); }
+  .st-l{ flex-wrap:wrap; row-gap:2px; } .st-t, .st-p{ white-space:nowrap; } .st-p{ font-weight:700; }
+  .st-p::before{ content:"·"; margin-right:8px; font-weight:400; }
+  .nw-liste .st-publie.st-favorable, .nw-liste .st-publie.st-stable, .nw-liste .st-publie.st-degrade{ background:none; border-top-color:transparent; }
+  .nw[data-kind="favorable"]{ box-shadow:inset 3px 0 0 var(--favorable); } .nw[data-kind="stable"]{ box-shadow:inset 3px 0 0 var(--stable); } .nw[data-kind="degrade"]{ box-shadow:inset 3px 0 0 var(--degrade); }
   .st-file .st-l{ color:var(--stable); }
   .st-q{ font-family:"Fraunces",Georgia,serif; font-size:.98rem; line-height:1.35; color:var(--paper); text-decoration:none; text-wrap:pretty; }
   a.st-q::after{ content:"\\00a0→"; color:var(--gold); }
@@ -1223,6 +1258,7 @@ CSS_PAGE = """
     .nw-une > :not(.st){ margin-left:18px; margin-right:18px; }
     .nw-une .nw-titre{ font-size:1.45rem; }
     .nw-une .st{ padding:12px 18px 16px; }
+    .nw:not(.nw-liste .nw) .st-p{ flex-basis:100%; padding-left:15px; } .nw:not(.nw-liste .nw) .st-p::before{ display:none; }
     .nw-une.avec-photo{ display:flex; }
     .nw-une.avec-photo > .nw-fig{ margin:0; }
     .nw-une > .nw-fig img{ aspect-ratio:16/9; border-radius:0; }

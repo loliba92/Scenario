@@ -2514,6 +2514,8 @@
   .ac-home .ach-sc{ display:flex; align-items:center; gap:7px; margin-top:2px; font-family:"JetBrains Mono",monospace; font-size:.62rem;
     font-weight:600; letter-spacing:.06em; text-transform:uppercase; color:var(--gold); }
   .ac-home .ach-sc::before{ content:""; flex:none; width:6px; height:6px; border-radius:50%; background:currentColor; }
+  .ac-home .ach-sc[class*="sc-"]{ align-self:start; justify-self:start; padding:3px 9px; border-radius:99px; background:color-mix(in srgb,var(--sc) 20%,var(--surface)); color:var(--sc); }
+  .ac-home .sc-favorable{ --sc:var(--favorable); } .ac-home .sc-stable{ --sc:var(--stable); } .ac-home .sc-degrade{ --sc:var(--degrade); }
   /* actualite-accueil:end */
   /* accueil-editorial:start */
   /* ---- Accueil « éditorial » (proposition A choisie le 7 décembre 2026) : dernier scénario, actualité | signaux, précédents ---- */

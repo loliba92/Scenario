@@ -292,3 +292,31 @@ class ResumeCompletAccueilTest(unittest.TestCase):
         bloc = d.bloc_accueil(donnees(item("a", 5, en_clair=long), item("b", 4, "sport"), item("c", 3, "economie-entreprises")))
         self.assertIn(long.strip(), bloc)                        # texte complet dans la page
         self.assertNotIn("line-clamp", d.CSS_ACCUEIL)            # et aucune coupure à l'affichage
+
+
+class ScenarioProbableTest(unittest.TestCase):
+    """Le bandeau « Scénario publié » prend la couleur du scénario le plus probable de l'édition."""
+
+    def _racine(self, favorable, stable, degrade):
+        import tempfile
+        d = Path(tempfile.mkdtemp())
+        (d / "archives").mkdir()
+        cartes = "".join(f'<article class="card" data-kind="{k}"><div class="gauge-num">{p}%</div><h3>t</h3></article>'
+                         for k, p in (("favorable", favorable), ("stable", stable), ("degrade", degrade)))
+        (d / "archives" / "2026-12-02.html").write_text(cartes, encoding="utf-8")
+        return d
+
+    def test_trois_couleurs(self):
+        for triplet, attendu in (((60, 25, 15), "favorable"), ((20, 55, 25), "stable"), ((15, 30, 55), "degrade")):
+            sp = d.a.scenario_probable("2026-12-02", self._racine(*triplet))
+            self.assertEqual(sp[0], attendu)
+
+    def test_egalite_ou_page_absente_reste_neutre(self):
+        self.assertIsNone(d.a.scenario_probable("2026-12-02", self._racine(40, 40, 20)))
+        self.assertIsNone(d.a.scenario_probable("2025-01-01", self._racine(60, 25, 15)))
+        self.assertIsNone(d.a.scenario_probable("pas-une-date"))
+
+    def test_bandeau_colore_sur_la_page_reelle(self):
+        html = d.a.statut_scenario({"etat": "traite", "date": "2026-12-02", "titre": "Q ?"})
+        self.assertIn("st-publie st-stable", html)
+        self.assertIn("Stable&nbsp;45", html)
