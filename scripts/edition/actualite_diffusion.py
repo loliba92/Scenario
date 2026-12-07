@@ -51,6 +51,12 @@ CSS_ACCUEIL = """  /* ---- Accueil : « L'actualité », les 5 plus importantes 
   .ac-home .ach-tag, .ac-home .ach-titre, .ac-home .ach-resume, .ac-home .ach-sc{ grid-column:2; }
   .ac-home .ach-tag{ font-family:"JetBrains Mono",monospace; font-size:.62rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--paper-dim); }
   .ac-home .dm-ic{ width:1.3em; height:1.3em; vertical-align:-.3em; margin-right:.45em; }
+  .ac-home .ach-liste a:has(> .nw-fig){ grid-template-columns:34px minmax(0,1fr) 84px; }
+  .ac-home .nw-fig{ grid-column:3; grid-row:1 / span 4; margin:0; align-self:start; }
+  .ac-home .nw-fig img{ display:block; width:84px; height:84px; object-fit:cover; border-radius:8px; background:var(--surface); }
+  .ac-home .nw-fig figcaption{ margin-top:4px; font-family:"JetBrains Mono",monospace; font-size:.5rem; line-height:1.3; letter-spacing:.03em; color:var(--paper-dim); overflow-wrap:anywhere; }
+  @media (max-width:760px){ .ac-home .ach-liste a:has(> .nw-fig){ grid-template-columns:34px minmax(0,1fr) 72px; }
+    .ac-home .nw-fig img{ width:72px; height:72px; } }
   .ac-home .ach-titre{ font-family:"Fraunces",serif; font-weight:600; font-size:1.02rem; line-height:1.3; text-wrap:pretty; transition:color .15s; }
   .ac-home .ach-liste a:hover .ach-titre{ color:var(--gold); }
   .ac-home .ach-resume{ font-size:.86rem; line-height:1.45; color:var(--paper-dim); display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
@@ -108,8 +114,9 @@ def bloc_accueil(donnees: dict) -> str:
         lis = []
         for it in items:
             marque = _marque_scenario(it, aujourdhui)
+            fig = a.photo(it, a.verdict(it, aujourdhui))
             lis.append(
-                f'<li><a href="actualite.html#n-{a.e(it["id"])}">'
+                f'<li><a href="actualite.html#n-{a.e(it["id"])}">{fig}'
                 f'<span class="ach-tag">{a.picto(it["domaine"])}{a.e(a.DOMAINES[it["domaine"]])}</span>'
                 f'<span class="ach-titre">{a.typo(it.get("titre_fr") or it["titre"])}</span>'
                 f'<span class="ach-resume">{a.typo(it["en_clair"])}</span>'
