@@ -22,12 +22,14 @@ INDEX = '<style>a{}</style><section class="featured-article"><p>x</p></section>\
 
 
 class AccueilTest(unittest.TestCase):
-    def test_trois_actualites_les_plus_importantes_avec_resume(self):
-        bloc = d.bloc_accueil(donnees(item("a", 2), item("b", 5, "politique-institutions"), item("c", 4, "sport"), item("e", 3, "economie-entreprises")))
-        self.assertEqual(bloc.count("<li>"), 3)
-        for attendu in ("n-b", "n-c", "n-e", "ach-resume", "Toute l'actualité"):
+    def test_cinq_actualites_les_plus_importantes_avec_resume(self):
+        bloc = d.bloc_accueil(donnees(item("a", 1), item("b", 5, "politique-institutions"), item("c", 4, "sport"), item("e", 3, "economie-entreprises"),
+                                      item("f", 3, "culture-divertissement"), item("g", 2, "tech-numerique")))
+        self.assertEqual(bloc.count("<li>"), 5)
+        for attendu in ("n-b", "n-c", "n-e", "n-f", "n-g", "ach-resume", "Tout voir", "les 5 plus importantes", "<ol"):
             self.assertIn(attendu, bloc)
         self.assertNotIn("n-a", bloc)
+        self.assertLess(bloc.index("n-b"), bloc.index("n-c"))
 
     def test_jamais_de_pas_de_scenario_sur_l_accueil(self):
         bloc = d.bloc_accueil(donnees(item("a", 5), item("b", 4, "sport"), item("c", 3, "economie-entreprises")))
@@ -47,9 +49,10 @@ class AccueilTest(unittest.TestCase):
         self.assertEqual(d.bloc_accueil(donnees(item("a", 5), item("b", 4, "sport"), item("c", 3, en_clair=""))), "")
 
     def test_rubriques_variees_d_abord(self):
-        bloc = d.bloc_accueil(donnees(item("a", 5), item("b", 5), item("c", 4, "sport"), item("e", 3, "economie-entreprises")))
+        bloc = d.bloc_accueil(donnees(item("a", 5), item("b", 5), item("c", 4, "sport"), item("e", 3, "economie-entreprises"),
+                                      item("f", 2, "culture-divertissement"), item("g", 1, "tech-numerique")))
         self.assertIn("n-a", bloc)
-        self.assertIn("n-c", bloc)
+        self.assertIn("n-g", bloc)          # une rubrique différente passe avant le second sujet international
         self.assertNotIn("n-b", bloc)
 
     def test_injection_apres_a_venir_et_idempotente(self):
@@ -57,7 +60,8 @@ class AccueilTest(unittest.TestCase):
         une = d.injecter(INDEX, bloc)
         self.assertLess(une.index("<!-- a-venir:end -->"), une.index("<!-- actualite:start -->"))
         self.assertEqual(d.injecter(une, bloc), une)
-        self.assertEqual(d.injecter(une, "").count("actualite:start"), 0)
+        self.assertEqual(d.injecter(une, "").count("<li>"), 0)          # vidé, mais les repères restent en place
+        self.assertEqual(d.injecter(une, "").count("actualite:start"), 1)
 
     def test_css_injecte_une_seule_fois(self):
         une = d.injecter_css(INDEX)

@@ -30,28 +30,32 @@ FLUX_URL = "https://lesscenarios.fr/feed-actualite.xml"
 SITE = "https://lesscenarios.fr/"
 START, END = "<!-- actualite:start -->", "<!-- actualite:end -->"
 CSS_START, CSS_END = "/* actualite-accueil:start */", "/* actualite-accueil:end */"
-NB_ACCUEIL = 3
+NB_ACCUEIL = 5
+MIN_ACCUEIL = 3
 NB_JOURS_FLUX = 7
 
-CSS_ACCUEIL = """  section.ac-home{ padding:22px 0 26px; border-top:1px dashed var(--hairline); }
-  .ac-home .section-label{ color:var(--gold); margin:0; }
-  .ac-home .ach-entete{ display:flex; align-items:baseline; justify-content:space-between; gap:12px; margin-bottom:14px; }
-  .ac-home .ach-tout{ font-family:"JetBrains Mono",monospace; font-size:.72rem; letter-spacing:.06em; text-transform:uppercase; color:var(--paper-dim);
-    text-decoration:none; border-bottom:1px solid transparent; padding:10px 0; }
-  .ac-home .ach-tout:hover{ color:var(--gold); border-bottom-color:var(--gold); }
-  .ac-home .ach-liste{ list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; }
-  .ac-home .ach-liste a{ display:flex; flex-direction:column; gap:6px; height:100%; padding:14px 16px; text-decoration:none; color:inherit;
-    background:var(--surface); border:1px solid var(--hairline); border-radius:12px; transition:border-color .2s; }
-  .ac-home .ach-liste a:hover{ border-color:var(--gold); }
-  .ac-home .ach-tag{ font-family:"JetBrains Mono",monospace; font-size:.64rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--gold); }
-  .ac-home .ach-titre{ font-family:"Fraunces",serif; font-weight:600; font-size:1.02rem; line-height:1.3; text-wrap:pretty; }
-  .ac-home .ach-resume{ font-size:.86rem; line-height:1.45; color:var(--paper-dim); display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; }
-  .ac-home .ach-sc{ margin-top:auto; padding-top:4px; display:flex; align-items:center; gap:7px; font-family:"JetBrains Mono",monospace; font-size:.64rem;
+CSS_ACCUEIL = """  /* ---- Accueil : « L'actualité », les 5 plus importantes en liste numérotée (proposition A, 7 décembre 2026) ---- */
+  section.ac-home{ padding:0; }
+  .ac-home .wrap{ padding:0; max-width:none; }
+  .ac-home .ach-entete{ display:flex; align-items:baseline; justify-content:space-between; gap:12px; margin:0 0 6px; }
+  .ac-home .section-label{ color:var(--gold); margin:0; font-size:.72rem; }
+  .ac-home .ach-tout{ white-space:nowrap; font-family:"JetBrains Mono",monospace; font-size:.68rem; letter-spacing:.06em; text-transform:uppercase;
+    color:var(--paper-dim); text-decoration:none; }
+  .ac-home .ach-tout:hover{ color:var(--gold); }
+  @media (max-width:760px){ .ac-home .ach-sous{ display:none; } }
+  .ac-home .ach-liste{ list-style:none; margin:0; padding:0; counter-reset:rang; }
+  .ac-home .ach-liste li{ counter-increment:rang; border-top:1px solid var(--hairline); }
+  .ac-home .ach-liste li:first-child{ border-top:0; }
+  .ac-home .ach-liste a{ display:grid; grid-template-columns:34px minmax(0,1fr); column-gap:12px; row-gap:3px; padding:13px 0; text-decoration:none; color:inherit; }
+  .ac-home .ach-liste a::before{ content:counter(rang); grid-row:1 / span 4; font-family:"Fraunces",serif; font-size:1.6rem; font-weight:600; color:var(--gold); line-height:1; }
+  .ac-home .ach-tag, .ac-home .ach-titre, .ac-home .ach-resume, .ac-home .ach-sc{ grid-column:2; }
+  .ac-home .ach-tag{ font-family:"JetBrains Mono",monospace; font-size:.62rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--paper-dim); }
+  .ac-home .ach-titre{ font-family:"Fraunces",serif; font-weight:600; font-size:1.02rem; line-height:1.3; text-wrap:pretty; transition:color .15s; }
+  .ac-home .ach-liste a:hover .ach-titre{ color:var(--gold); }
+  .ac-home .ach-resume{ font-size:.86rem; line-height:1.45; color:var(--paper-dim); display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+  .ac-home .ach-sc{ display:flex; align-items:center; gap:7px; margin-top:2px; font-family:"JetBrains Mono",monospace; font-size:.62rem;
     font-weight:600; letter-spacing:.06em; text-transform:uppercase; color:var(--gold); }
   .ac-home .ach-sc::before{ content:""; flex:none; width:6px; height:6px; border-radius:50%; background:currentColor; }
-  @media (max-width:760px){
-    .ac-home .ach-liste{ grid-template-columns:1fr; gap:10px; }
-  }
 """
 
 
@@ -98,7 +102,7 @@ def bloc_accueil(donnees: dict) -> str:
     try:
         aujourdhui = a.date_iso(donnees["genere_le"])
         items = choix_du_jour(donnees, NB_ACCUEIL)
-        if len(items) < NB_ACCUEIL:       # pas assez de matière : mieux vaut ne rien montrer qu'un bloc maigre
+        if len(items) < MIN_ACCUEIL:      # pas assez de matière : mieux vaut ne rien montrer qu'un bloc maigre
             return ""
         lis = []
         for it in items:
@@ -109,10 +113,10 @@ def bloc_accueil(donnees: dict) -> str:
                 f'<span class="ach-titre">{a.typo(it.get("titre_fr") or it["titre"])}</span>'
                 f'<span class="ach-resume">{a.typo(it["en_clair"])}</span>'
                 + (f'<span class="ach-sc">{a.e(marque)}</span>' if marque else "") + "</a></li>")
-        return (f'{START}\n<section class="ac-home" id="actualite-accueil"><div class="wrap">\n'
-                '<div class="ach-entete"><p class="section-label">L\'actualité</p>'
-                '<a class="ach-tout" href="actualite.html">Toute l\'actualité →</a></div>\n'
-                f'<ul class="ach-liste">{"".join(lis)}</ul>\n</div></section>\n{END}')
+        return (f'{START}\n<section class="ac-home" id="actualite-accueil" aria-labelledby="t-ac"><div class="wrap">\n'
+                f'<div class="ach-entete"><h2 class="section-label" id="t-ac">L\'actualité<span class="ach-sous"> · les {len(items)} plus importantes</span></h2>'
+                '<a class="ach-tout" href="actualite.html">Tout voir →</a></div>\n'
+                f'<ol class="ach-liste">{"".join(lis)}</ol>\n</div></section>\n{END}')
     except Exception as err:  # noqa: BLE001 — l'accueil ne doit jamais dépendre de ce bloc
         print(f"[actualite] encadré d'accueil ignoré : {err}", file=sys.stderr)
         return ""
@@ -128,7 +132,11 @@ def bloc_depuis_fichier() -> str:
 
 
 def injecter(index_html: str, bloc_html: str) -> str:
-    """Remplace l'encadré, ou l'insère après « À venir » (à défaut, après « La dernière édition »)."""
+    """Remplace l'encadré sur place s'il existe (il est dans une colonne de l'accueil) ; sinon l'insère après
+    « À venir » (à défaut, après « Le dernier scénario »)."""
+    motif = re.compile(re.escape(START) + r".*?" + re.escape(END), re.S)
+    if motif.search(index_html):          # vide : on garde les repères en place pour le prochain passage
+        return motif.sub(lambda _: bloc_html or f"{START}\n{END}", index_html, count=1)
     sans = re.sub(r"\n*[ \t]*" + re.escape(START) + r".*?" + re.escape(END) + r"\n*", "\n\n", index_html, flags=re.S)
     if not bloc_html:
         return sans
@@ -136,7 +144,7 @@ def injecter(index_html: str, bloc_html: str) -> str:
     if i >= 0:
         fin = i + len("<!-- a-venir:end -->")
         return sans[:fin] + "\n\n" + bloc_html + "\n\n" + sans[fin:].lstrip("\n")
-    m = re.search(r'<section class="featured-article">.*?</section>', sans, re.S)
+    m = re.search(r'<section class="featured-article"[^>]*>.*?</section>', sans, re.S)
     if not m:
         return sans
     return sans[:m.end()] + "\n\n" + bloc_html + "\n\n" + sans[m.end():].lstrip("\n")

@@ -175,12 +175,25 @@ class TestPasses(unittest.TestCase):
 
 
 class TestAccueil(unittest.TestCase):
-    def test_bloc_trois_cartes_max(self):
+    def test_bloc_cinq_dates_max(self):
         import accueil
         h = accueil.bloc(date(2026, 11, 10))
-        self.assertEqual(h.count('class="avh-point"'), 3)
+        self.assertLessEqual(h.count('class="avh-point"'), 5)
+        self.assertGreater(h.count('class="avh-point"'), 0)
+        self.assertIn("Calendrier des signaux", h)
         self.assertIn('href="a-venir.html#rv-', h)
         self.assertTrue(h.startswith(accueil.START) and h.endswith(accueil.END))
+
+    def test_insecables(self):
+        import accueil
+        self.assertEqual(accueil.insecables("Sortie : 18 décembre 2026"), "Sortie&nbsp;: 18&nbsp;décembre 2026")
+
+    def test_remplace_sur_place_dans_une_colonne(self):
+        import accueil
+        base = '<section class="featured-article">x</section><div class="col">' + accueil.START + "vieux" + accueil.END + "</div>"
+        un = accueil.injecter(base, accueil.START + "neuf" + accueil.END)
+        self.assertIn('<div class="col">' + accueil.START + "neuf" + accueil.END + "</div>", un)
+        self.assertIn('<div class="col">' + accueil.START + "\n" + accueil.END + "</div>", accueil.injecter(un, ""))
 
     def test_bloc_vide_sans_rendez_vous(self):
         import accueil
