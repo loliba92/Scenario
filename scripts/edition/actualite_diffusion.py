@@ -50,6 +50,7 @@ CSS_ACCUEIL = """  /* ---- Accueil : « L'actualité », les 5 plus importantes 
   .ac-home .ach-liste a::before{ content:counter(rang); grid-row:1 / span 4; font-family:"Fraunces",serif; font-size:1.6rem; font-weight:600; color:var(--gold); line-height:1; }
   .ac-home .ach-tag, .ac-home .ach-titre, .ac-home .ach-resume, .ac-home .ach-sc{ grid-column:2; }
   .ac-home .ach-tag{ font-family:"JetBrains Mono",monospace; font-size:.62rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--paper-dim); }
+  .ac-home .dm-ic{ width:1.3em; height:1.3em; vertical-align:-.3em; margin-right:.45em; }
   .ac-home .ach-titre{ font-family:"Fraunces",serif; font-weight:600; font-size:1.02rem; line-height:1.3; text-wrap:pretty; transition:color .15s; }
   .ac-home .ach-liste a:hover .ach-titre{ color:var(--gold); }
   .ac-home .ach-resume{ font-size:.86rem; line-height:1.45; color:var(--paper-dim); display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
@@ -109,7 +110,7 @@ def bloc_accueil(donnees: dict) -> str:
             marque = _marque_scenario(it, aujourdhui)
             lis.append(
                 f'<li><a href="actualite.html#n-{a.e(it["id"])}">'
-                f'<span class="ach-tag">{a.e(a.DOMAINES[it["domaine"]])}</span>'
+                f'<span class="ach-tag">{a.picto(it["domaine"])}{a.e(a.DOMAINES[it["domaine"]])}</span>'
                 f'<span class="ach-titre">{a.typo(it.get("titre_fr") or it["titre"])}</span>'
                 f'<span class="ach-resume">{a.typo(it["en_clair"])}</span>'
                 + (f'<span class="ach-sc">{a.e(marque)}</span>' if marque else "") + "</a></li>")

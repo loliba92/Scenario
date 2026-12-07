@@ -63,6 +63,18 @@ DOMAINES = {
     "autre": "Autres actualités",
 }
 ORDRE_DOMAINES = list(DOMAINES)
+PICTO_AUTRE = '<rect x="4" y="5" width="16" height="14" rx="2"/><path d="M8 9h8M8 12.5h8M8 16h5"/>'
+
+
+def picto(dom: str) -> str:
+    """Pictogramme de la matière, le même que dans « Par matière » sur l'accueil. Décoratif : le nom est écrit à côté."""
+    try:
+        from build_html import MATIERE_ICONS
+    except Exception:  # noqa: BLE001 — sans pictogramme, la carte reste lisible
+        return ""
+    chemins = MATIERE_ICONS.get(dom, PICTO_AUTRE)
+    return ('<svg class="dm-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" '
+            f'stroke-linejoin="round" aria-hidden="true" focusable="false">{chemins}</svg>')
 # La veille range les sujets par registre éditorial ; on les rattache à la matière du site.
 VEILLE_VERS_MATIERE = {"geopolitique": "international", "france": "politique-institutions", "economie": "economie-entreprises",
                        "sciences": "sciences-environnement", "culture": "culture-divertissement", "sport": "sport"}
@@ -748,7 +760,7 @@ def carte(item: dict, aujourdhui: dt.date, une: bool = False) -> str:
     date = item.get("date") or ""
     h = [f'<article class="nw{" nw-une" if une else ""}" data-domaine="{e(dom)}" data-etat="{e(c["etat"])}" '
          f'data-statut="{STATUTS[c["etat"]]}" data-sc="{"non" if c["etat"] in SANS_SCENARIO else "oui"}" data-id="{e(item["id"])}" id="n-{e(item["id"])}">',
-         '<div class="nw-meta">', f'<span class="nw-tag">{e(DOMAINES[dom])}</span>']
+         '<div class="nw-meta">', f'<span class="nw-tag">{picto(dom)}{e(DOMAINES[dom])}</span>']
     if date and date_longue(date):
         h.append(f'<time class="nw-date" datetime="{e(date)}">{e(date_sans_annee(date))}</time>')
     h.append("</div>")
@@ -781,11 +793,12 @@ def bandeau_prochains(prochains: list[dict], aujourdhui: dt.date) -> str:
         if d <= aujourdhui:      # l'édition du jour est déjà publiée : on annonce seulement la suite
             continue
         jc, num = jour_court(d)
-        dom = {"actualite_francaise": "Politique", "geopolitique": "International", "economie": "Économie", "sciences": "Sciences",
-               "culture": "Culture", "sport": "Sport"}.get(p.get("section"), "Carte blanche")
+        slug = {"actualite_francaise": "politique-institutions", "geopolitique": "international", "economie": "economie-entreprises",
+                "sciences": "sciences-environnement", "culture": "culture-divertissement", "sport": "sport"}.get(p.get("section"), "autre")
+        dom = picto(slug) + e(DOMAINES[slug] if slug != "autre" else "Carte blanche")
         lignes.append(
             f'<li><time class="pr-date" datetime="{e(p["date"])}"><b>{e(num)}</b>{e(jc)}</time>'
-            f'<span class="pr-txt"><span class="nw-tag">{e(dom)}</span>{typo(p.get("titre", ""))}</span></li>')
+            f'<span class="pr-txt"><span class="nw-tag">{dom}</span>{typo(p.get("titre", ""))}</span></li>')
     if not lignes:
         return ""
     return ('<section class="actu-bloc" id="prochainement" aria-labelledby="t-pr"><div class="wrap">'
@@ -1011,6 +1024,7 @@ CSS_PAGE = """
   .nw > :not(.st){ margin-left:18px; margin-right:18px; }
   .nw-meta{ display:flex; align-items:baseline; gap:10px; margin-top:16px; margin-bottom:6px; flex-wrap:wrap; }
   .nw-tag{ font-family:"JetBrains Mono",monospace; font-size:.66rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--gold); white-space:nowrap; }
+  .dm-ic{ width:1.3em; height:1.3em; vertical-align:-.3em; margin-right:.45em; flex:none; }
   .nw-date{ font-family:"JetBrains Mono",monospace; font-size:.68rem; color:var(--paper-dim); }
   .nw-titre{ font-family:"Fraunces",Georgia,serif; font-weight:600; font-size:1.12rem; line-height:1.3; margin:0; text-wrap:pretty; }
   .nw-resume{ margin-top:6px; margin-bottom:16px; font-size:.92rem; line-height:1.5; }

@@ -137,3 +137,22 @@ class FluxTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class PictoTest(unittest.TestCase):
+    def test_picto_devant_la_matiere_sur_l_accueil(self):
+        bloc = d.bloc_accueil(donnees(item("a", 5), item("b", 4, "sport"), item("c", 3, "economie-entreprises")))
+        self.assertEqual(bloc.count('class="dm-ic"'), 3)
+        self.assertIn('aria-hidden="true" focusable="false">', bloc)
+        self.assertRegex(bloc, r'<span class="ach-tag"><svg class="dm-ic"[^>]*>.*?</svg>International</span>')
+
+    def test_picto_de_chaque_matiere_et_de_repli(self):
+        from build_html import MATIERE_ICONS
+        for slug, chemins in MATIERE_ICONS.items():
+            self.assertIn(chemins, d.a.picto(slug))
+        self.assertIn(d.a.PICTO_AUTRE, d.a.picto("autre"))
+        self.assertIn(d.a.PICTO_AUTRE, d.a.picto("inconnu"))
+
+    def test_picto_sur_les_cartes_de_la_page(self):
+        h = d.a.carte(item("z", 3, "sport"), dt.date(2026, 12, 7))
+        self.assertRegex(h, r'<span class="nw-tag"><svg class="dm-ic"[^>]*>.*?</svg>Sport</span>')
