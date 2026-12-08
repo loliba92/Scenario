@@ -104,7 +104,7 @@
     "extraits": [
      "Au deuxième tour de vote, le candidat du parti d’extrême droite allemand a obtenu 44 votes, après avoir échoué de justesse au premier tour."
     ],
-    "contexte": "Le 8 décembre 2026, Ulrich Siegmund, candidat du parti d'extrême droite Alternative für Deutschland (AfD), a été élu ministre-président du Land de Saxe-Anhalt au deuxième tour de vote avec 44 voix. C'est la première fois depuis 1945 qu'un parti d'extrême droit",
+    "contexte": "Le 8 décembre 2026, Ulrich Siegmund, candidat du parti d'extrême droite Alternative für Deutschland (AfD), a été élu ministre-président du Land de Saxe-Anhalt au deuxième tour de vote avec 44 voix.",
     "recent": "2026-12-08T15:13:50+01:00",
     "date": "2026-12-08",
     "couverture": {
@@ -115,11 +115,11 @@
     "note": 4,
     "image": "https://img.lemde.fr/2026/12/08/350/0/4199/2099/644/322/60/0/89e6e45_ftp-1-jscz47acj1zc-53f1075b98eb44609ba0815e419426b7-0-330955d7aa7f4d81822cce247d810796.jpg",
     "image_source": "Le Monde",
-    "importance": "haute",
-    "une": false,
     "titre_fr": "Un populiste d'extrême droite élu à la tête d'un Land allemand pour la première fois depuis 1945",
     "en_clair": "Ulrich Siegmund, candidat du parti d'extrême droite AfD, a été élu ministre-président de la Saxe-Anhalt. Cette élection est une première dans un Land allemand depuis 1945.",
-    "matiere_modele": "politique-institutions"
+    "matiere_modele": "politique-institutions",
+    "importance": "haute",
+    "une": false
    },
    {
     "id": "la-nasa-devoile-les-premieres-images-du-telescope-roman-char",
@@ -177,11 +177,11 @@
     "note": 3,
     "image": "https://img.lemde.fr/2026/12/08/522/0/1913/956/644/322/60/0/647139c_upload-1-1ptulznpdzfx-ne-buleuse-d-orion-1913x2000.jpg",
     "image_source": "Le Monde",
-    "importance": "haute",
-    "une": false,
     "titre_fr": "La Nasa dévoile les premières images du télescope spatial Roman",
     "en_clair": "La Nasa a publié les premières images prises par son nouveau télescope spatial Roman. L'appareil doit cartographier le cosmos avec un champ d'observation supérieur à celui de Hubble.",
-    "matiere_modele": "sciences-environnement"
+    "matiere_modele": "sciences-environnement",
+    "importance": "haute",
+    "une": false
    },
    {
     "id": "watch-what-hurdles-remain-before-a-new-israeli-government-fo",
@@ -219,7 +219,7 @@
      "Gadi Eisenkot told Israel's President Isaac Herzog he is ready to form a government. The BBC's Jon Donnison explains what hurdles remain.",
      "The opposition leader could replace Prime Minister Benjamin Netanyahu within days if he can keep a fragile coalition together for a parliamentary vote."
     ],
-    "contexte": "Le 8 décembre 2026, le chef de l'opposition israélienne Gadi Eisenkot a annoncé au président Isaac Herzog qu'il était prêt à former un gouvernement pour remplacer le Premier ministre Benjamin Netanyahu. Eisenkot dispose d'une majorité théorique mais fragile, e",
+    "contexte": "Le 8 décembre 2026, le chef de l'opposition israélienne Gadi Eisenkot a annoncé au président Isaac Herzog qu'il était prêt à former un gouvernement pour remplacer le Premier ministre Benjamin Netanyahu.",
     "recent": "2026-12-07T21:42:47+00:00",
     "date": "2026-12-07",
     "couverture": {
@@ -230,11 +230,11 @@
     "note": 4,
     "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/7db6/live/b28a6dc0-f209-11f1-a094-5fdc692f3e33.png",
     "image_source": "BBC",
-    "importance": "haute",
-    "une": false,
     "titre_fr": "Quels obstacles avant la formation d'un nouveau gouvernement israélien ?",
     "en_clair": "Le chef de l'opposition Gadi Eisenkot a annoncé avoir formé une coalition pour remplacer le Premier ministre Benjamin Netanyahu. Ce nouveau gouvernement doit encore obtenir l'approbation du Parlement.",
-    "matiere_modele": "international"
+    "matiere_modele": "international",
+    "importance": "haute",
+    "une": false
    },
    {
     "id": "rencontre-a-rome-entre-marine-le-pen-et-giorgia-meloni-je-t-",
@@ -282,11 +282,11 @@
     "note": 2,
     "image": "https://img.lemde.fr/2026/12/06/124/0/3000/1500/644/322/60/0/a016b31_ftp-1-qx81dygyysqr-57662e18afad430cbf78a0624d6e9bfc-0-43e4312274104c46abb41dacaf50d171.jpg",
     "image_source": "Le Monde",
-    "importance": "haute",
-    "une": false,
     "titre_fr": "Marine Le Pen et Giorgia Meloni mettent en scène leur rapprochement à Rome",
     "en_clair": "Marine Le Pen a rencontré la présidente du Conseil italien Giorgia Meloni à Rome. Les deux figures d'extrême droite soignent leur alliance en vue de l'émergence d'un « arc latin ».",
-    "matiere_modele": "politique-institutions"
+    "matiere_modele": "politique-institutions",
+    "importance": "haute",
+    "une": false
    },
    {
     "id": "chute-de-bachar-el-assad-deux-ans-plus-tard-la-place-de-la-s",
@@ -325,7 +325,7 @@
      "Depuis l'effondrement du régime de Bachar al-Assad, il y a deux ans, l'ancien chef jihadiste, Ahmed al-Charaa, dirige toujours un gouvernement de transition. Mardi, les Syriens sont attendus dans les rues pour célébrer l",
      "À l'occasion du deuxième anniversaire de la destitution de Bachar al-Assad, le président syrien Ahmed al-Charaa s'est engagé à reconstruire le pays \"à la hauteur des sacrifices consentis\"."
     ],
-    "contexte": "Deux ans après la chute de Bachar el-Assad le 8 décembre 2024, le président syrien Ahmed al-Charaa s'est engagé à reconstruire le pays. Les autorités de transition espéraient une ruée des capitaux étrangers, mais les entreprises restent frileuses en raison du ",
+    "contexte": "Deux ans après la chute de Bachar el-Assad le 8 décembre 2024, le président syrien Ahmed al-Charaa s'est engagé à reconstruire le pays.",
     "recent": "2026-12-08T13:06:44+01:00",
     "date": "2026-12-08",
     "couverture": {
@@ -335,11 +335,11 @@
     "note": 3,
     "image": "https://i.f1g.fr/media/cms/3000x1687_crop/2026/12/07/7aa786d6149da8df129b3f3d00cb94fc7fce9fcda7729e7cc4cd60b288c83608.jpg",
     "image_source": "Le Figaro",
-    "importance": "haute",
-    "une": false,
     "titre_fr": "Deux ans après la chute d'Assad, la Syrie peine à se reconstruire",
     "en_clair": "Deux ans après la chute de Bachar el-Assad, la Syrie est toujours dirigée par un gouvernement de transition. Les investisseurs étrangers tardent à affluer en raison du manque de transparence et de l'instabilité sécuritaire.",
-    "matiere_modele": "international"
+    "matiere_modele": "international",
+    "importance": "haute",
+    "une": false
    },
    {
     "id": "trump-threatens-troops-and-ukraine-aid-cuts-if-government-sh",
@@ -370,7 +370,7 @@
      "Speaking at the Reagan National Defense Forum on Friday, Trump called on US lawmakers to \"finish the job\" and pass what he called the \"most sweeping investment in America's military ever.\"",
      "The move is intended to pressure Democrats and Republicans to come to an agreement on a budget by the 11 December deadline."
     ],
-    "contexte": "Le 5 décembre 2026, lors du Reagan National Defense Forum, Donald Trump a menacé de retirer des troupes américaines d'Europe, d'Asie et d'Afrique et de couper l'aide à l'Ukraine si le Congrès ne vote pas un budget avant la date limite du 11 décembre 2026. Le P",
+    "contexte": "Le 5 décembre 2026, lors du Reagan National Defense Forum, Donald Trump a menacé de retirer des troupes américaines d'Europe, d'Asie et d'Afrique et de couper l'aide à l'Ukraine si le Congrès ne vote pas un budget avant la date limite du 11 décembre 2026.",
     "recent": "2026-12-08T12:34:12+00:00",
     "date": "2026-12-08",
     "couverture": {
@@ -381,11 +381,11 @@
     "note": 4,
     "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/cd74/live/645c62c0-f2b3-11f1-b322-8b3f15e5dce3.jpg",
     "image_source": "BBC News",
-    "importance": "haute",
-    "une": true,
     "titre_fr": "Trump menace de couper l'aide à l'Ukraine et de retirer des troupes en cas de shutdown",
     "en_clair": "Donald Trump a menacé de réduire l'aide à l'Ukraine et de retirer des troupes américaines si le gouvernement américain venait à fermer. Cette menace vise à faire pression sur les parlementaires pour qu'ils adoptent un budget.",
-    "matiere_modele": "international"
+    "matiere_modele": "international",
+    "importance": "haute",
+    "une": true
    },
    {
     "id": "en-rdc-l-oms-alerte-sur-l-impossibilite-de-contenir-ebola-fa",
@@ -413,7 +413,7 @@
      "La recrudescence des affrontements dans l’Est « perturbe grandement la réponse à Ebola en Ituri, au Haut-Uele et au Nord-Kivu », l’épicentre de l’épidémie où plus de 95 % des nouveaux cas sont signalés, a déclaré, dimanc",
      "Avec la recrudescence des affrontements en République démocratique du Congo, le contrôle de l'épidémie d'Ebola devient très difficile. A tel point que si le conflit ne cesse pas, contenir le virus deviendra vite \"impossi"
     ],
-    "contexte": "Le 8 décembre 2026, l'OMS a alerté sur l'impossibilité de contenir l'épidémie d'Ebola en RDC en raison de la recrudescence des affrontements armés dans l'Est (Ituri, Haut-Uele, Nord-Kivu). Plus de 95 % des nouveaux cas sont signalés dans ces zones. L'ONU a réc",
+    "contexte": "Le 8 décembre 2026, l'OMS a alerté sur l'impossibilité de contenir l'épidémie d'Ebola en RDC en raison de la recrudescence des affrontements armés dans l'Est (Ituri, Haut-Uele, Nord-Kivu). Plus de 95 % des nouveaux cas sont signalés dans ces zones.",
     "recent": "2026-12-08T13:27:00+00:00",
     "date": "2026-12-08",
     "couverture": {
@@ -424,11 +424,11 @@
     "note": 4,
     "image": "https://img.lemde.fr/2026/12/01/337/0/6240/3120/644/322/60/0/711b417_ftp-1-sj3jni4dfarp-2026-12-01t132550z-268236242-rc28uoaerd0t-rtrmadp-3-congo-security.JPG",
     "image_source": "Le Monde",
-    "importance": "haute",
-    "une": false,
     "titre_fr": "L'OMS alerte sur l'impossibilité de contenir Ebola en RDC face aux violences",
     "en_clair": "L'OMS a alerté sur le fait que l'escalade de la violence en RDC rend « presque impossible » la lutte contre l'épidémie d'Ebola. Si le conflit ne cesse pas, contenir le virus deviendra impossible.",
-    "matiere_modele": "international"
+    "matiere_modele": "international",
+    "importance": "haute",
+    "une": false
    },
    {
     "id": "presidentielle-2027-selon-un-sondage-odoxa-david-lisnard-l-e",
@@ -472,11 +472,11 @@
     "note": 2,
     "image": "https://www.franceinfo.fr/pictures/EM2wtFzMNEBovtSFSsHauvnCPpQ/0x103:1200x778/432x243/filters:format(jpg)/2026/12/08/6b179716a3f7e094934191.jpg",
     "image_source": "France Info",
-    "importance": "normale",
-    "une": false,
     "titre_fr": "Sondage : David Lisnard l'emporterait au second tour de la présidentielle 2027 face à Marine Le Pen",
     "en_clair": "Un sondage Odoxa donne David Lisnard vainqueur au second tour de la présidentielle 2027 face à Marine Le Pen. C'est le premier sondage depuis mars à donner le Rassemblement national potentiellement perdant.",
-    "matiere_modele": "politique-institutions"
+    "matiere_modele": "politique-institutions",
+    "importance": "normale",
+    "une": false
    },
    {
     "id": "belgian-murderer-escapes-prison-by-swapping-clothes-with-tee",
@@ -522,11 +522,11 @@
     "note": 1,
     "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/2528/live/f7916510-f25c-11f1-a094-5fdc692f3e33.png",
     "image_source": "BBC World",
-    "importance": "normale",
-    "une": false,
     "titre_fr": "Une meurtrière belge s'évade de prison en échangeant ses vêtements avec sa fille",
     "en_clair": "Jessica Lancini, condamnée à 30 ans de prison pour le meurtre de son ex-mari, s'est évadée en échangeant ses vêtements avec sa fille adolescente lors d'une visite. Sa fille est restée dans la prison.",
-    "matiere_modele": "international"
+    "matiere_modele": "international",
+    "importance": "normale",
+    "une": false
    },
    {
     "id": "like-a-giant-sponge-restoring-uk-temperate-rainforests-may-r",
@@ -563,11 +563,11 @@
     "note": 2,
     "image": "https://i.guim.co.uk/img/media/fd99920302e710c38df691f79541ca8407516899/629_0_5600_4480/master/5600.jpg?width=140&quality=85&auto=format&fit=max&s=370f4c36a8bf4bd44dc8daba41e4c2da",
     "image_source": "The Guardian",
-    "importance": "normale",
-    "une": false,
     "titre_fr": "Restaurer les forêts tempérées du Royaume-Uni pourrait réduire les risques d'inondation",
     "en_clair": "Une étude de l'Université de Leeds montre que la restauration des forêts tempérées pourrait réduire les inondations en aval jusqu'à 40%. Les mousses et lichens de ces forêts agissent comme une éponge en retenant l'eau de pluie.",
-    "matiere_modele": "sciences-environnement"
+    "matiere_modele": "sciences-environnement",
+    "importance": "normale",
+    "une": false
    },
    {
     "id": "central-tokyo-breaks-annual-rainfall-record-for-first-time-i",
@@ -604,11 +604,11 @@
     "note": 2,
     "image": "https://www.japantimes.co.jp/japantimes/uploads/images/2026/12/08/thumbs/400x400/578175.jpg",
     "image_source": "Japan Times",
-    "importance": "normale",
-    "une": false,
     "titre_fr": "Tokyo bat son record annuel de précipitations pour la première fois en 88 ans",
     "en_clair": "Le centre de Tokyo a enregistré un record de précipitations annuelles, dépassant le précédent record datant de 1938. L'agence météorologique japonaise a annoncé ce nouveau record.",
-    "matiere_modele": "sciences-environnement"
+    "matiere_modele": "sciences-environnement",
+    "importance": "normale",
+    "une": false
    },
    {
     "id": "november-just-shattered-another-dire-temperature-record-the-",
@@ -643,11 +643,11 @@
      "raison": "stock"
     },
     "note": 3,
-    "importance": "normale",
-    "une": false,
     "titre_fr": "Novembre franchit pour la première fois le seuil de 2°C de réchauffement",
     "en_clair": "Novembre a été le premier mois à dépasser 2°C au-dessus des niveaux préindustriels. Ce record est lié au phénomène El Niño.",
-    "matiere_modele": "sciences-environnement"
+    "matiere_modele": "sciences-environnement",
+    "importance": "normale",
+    "une": false
    },
    {
     "id": "rba-interest-rates-reserve-bank-governor-says-difficult-year",
@@ -683,11 +683,11 @@
     "note": 2,
     "image": "https://i.guim.co.uk/img/media/a2c798ad4ad83fbc95cfdf2c00d1bbc6f6d9275d/250_0_2500_2000/master/2500.jpg?width=140&quality=85&auto=format&fit=max&s=c99f6775784872d006685d31ff60421c",
     "image_source": "The Guardian",
-    "importance": "normale",
-    "une": false,
     "titre_fr": "La banque centrale australienne maintient son taux directeur à 4,85 %",
     "en_clair": "La Reserve Bank of Australia a maintenu son taux directeur à 4,85 %, évitant une sixième hausse en un an. Le gouverneur prévoit une année difficile, ce qui pèse sur les perspectives économiques du pays.",
-    "matiere_modele": "economie-entreprises"
+    "matiere_modele": "economie-entreprises",
+    "importance": "normale",
+    "une": false
    },
    {
     "id": "philip-lane-chef-economiste-de-la-bce-une-intervention-de-la",
@@ -718,11 +718,11 @@
     "note": 2,
     "image": "https://img.lemde.fr/2026/12/08/237/0/3000/1500/644/322/60/0/957db6d_upload-1-yznaqheobuov-39317982.jpg",
     "image_source": "Le Monde",
-    "importance": "normale",
-    "une": false,
     "titre_fr": "Philip Lane juge inutile une intervention de la BCE en France",
     "en_clair": "Le chef économiste de la BCE estime qu'une hausse des taux est presque certaine le 17 décembre. Il précise qu'une intervention de la banque centrale ne se justifie pas en l'absence d'un plan budgétaire solide en France.",
-    "matiere_modele": "economie-entreprises"
+    "matiere_modele": "economie-entreprises",
+    "importance": "normale",
+    "une": false
    },
    {
     "id": "openai-claims-breakthrough-on-century-old-mathematics-questi",
@@ -765,11 +765,11 @@
     "note": 2,
     "image": "https://i.guim.co.uk/img/media/3155e988839103aea4d0ad63e63777c21a8c45a4/484_0_4840_3872/master/4840.jpg?width=140&quality=85&auto=format&fit=max&s=e354c932bc30d0f9b471a0e15dac6b87",
     "image_source": "The Guardian",
-    "importance": "normale",
-    "une": false,
     "titre_fr": "OpenAI affirme avoir résolu un problème mathématique centenaire",
     "en_clair": "OpenAI prétend avoir réfuté la conjecture de Poincaré en dimension quatre, une avancée en mathématiques théoriques grâce à l'IA. Cette percée pourrait à terme améliorer les capacités des intelligences artificielles.",
-    "matiere_modele": "sciences-environnement"
+    "matiere_modele": "sciences-environnement",
+    "importance": "normale",
+    "une": false
    },
    {
     "id": "conflits-epidemies-climat-l-onu-sollicite-37-milliards-de-do",
@@ -813,11 +813,11 @@
     "note": 2,
     "image": "https://s.france24.com/media/display/23e77eca-f207-11f1-92b7-39135063a4e7/w:1024/p:16x9/AP26319787625044.jpg",
     "image_source": "France 24",
-    "importance": "normale",
-    "une": false,
     "titre_fr": "L'ONU demande 37 milliards de dollars pour l'aide humanitaire en 2027",
     "en_clair": "L'ONU sollicite 37 milliards de dollars pour venir en aide à 148 millions de personnes touchées par les conflits, le climat et les épidémies. Cette enveloppe en hausse montre l'aggravation des besoins humanitaires mondiaux.",
-    "matiere_modele": "international"
+    "matiere_modele": "international",
+    "importance": "normale",
+    "une": false
    },
    {
     "id": "trump-doj-memo-justifies-using-tiktok-settlement-funds-to-pa",
@@ -862,11 +862,11 @@
     "note": 2,
     "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/35c3/live/f12802f0-f276-11f1-99b6-a35a62fa4264.jpg",
     "image_source": "BBC World",
-    "importance": "normale",
-    "une": false,
     "titre_fr": "La Maison Blanche utilise 300 millions de dollars d'un accord TikTok",
     "en_clair": "Le département de la Justice justifie l'utilisation de 300 millions de dollars issus d'un accord avec TikTok pour financer un arc de triomphe à Washington. Des experts contestent cette décision, qui contourne l'approbation du Congrès.",
-    "matiere_modele": "politique-institutions"
+    "matiere_modele": "politique-institutions",
+    "importance": "normale",
+    "une": false
    },
    {
     "id": "faut-il-defier-trump-ou-chercher-un-compromis-le-dilemme-des",
@@ -903,11 +903,11 @@
     "note": 3,
     "image": "https://www.challenges.fr/_ipx/f_jpg&s_1200x630&enlarge_true/cha%2Fstatic%2F2026-12%2F66089.HR_0.jpg%3FVersionId%3DmhKU4LOz7nNZDN0xnMI4tV0heY3nM5Pc",
     "image_source": "Challenges",
-    "importance": "normale",
-    "une": false,
     "titre_fr": "La Cour pénale internationale menacée par l'administration Trump",
     "en_clair": "La CPI est confrontée à un ultimatum américain qui met en danger son existence même. Les États parties doivent choisir entre défier Washington ou chercher un compromis pour sauver la juridiction.",
-    "matiere_modele": "international"
+    "matiere_modele": "international",
+    "importance": "normale",
+    "une": false
    },
    {
     "id": "alexandria-ocasio-cortez-to-run-for-us-senate-in-2028",
@@ -946,11 +946,11 @@
     "note": 2,
     "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/ffd3/live/be2fceb0-f30b-11f1-99b6-a35a62fa4264.jpg",
     "image_source": "BBC News",
-    "importance": "normale",
-    "une": false,
     "titre_fr": "Alexandria Ocasio-Cortez candidate au Sénat américain en 2028",
     "en_clair": "Alexandria Ocasio-Cortez a annoncé sa candidature au Sénat pour 2028. Elle lancera officiellement sa campagne au début de l'année prochaine.",
-    "matiere_modele": "politique-institutions"
+    "matiere_modele": "politique-institutions",
+    "importance": "normale",
+    "une": false
    },
    {
     "id": "wall-street-s-biggest-stock-markets-introduce-round-the-cloc",
@@ -989,11 +989,11 @@
     "note": 2,
     "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/7dff/live/17848fb0-f1ee-11f1-8a6a-99a06e0f920d.png",
     "image_source": "BBC",
-    "importance": "normale",
-    "une": false,
     "titre_fr": "Les marchés boursiers de Wall Street passent au trading continu",
     "en_clair": "Les plus grandes Bourses de Wall Street introduisent des séances de trading de 23 heures sur 24. Cette évolution facilite l'accès des investisseurs asiatiques aux actions américaines pendant leur journée de travail.",
-    "matiere_modele": "economie-entreprises"
+    "matiere_modele": "economie-entreprises",
+    "importance": "normale",
+    "une": false
    },
    {
     "id": "vietnam-seeking-a-trade-deal-unveils-plans-for-919-million-t",
@@ -1038,11 +1038,11 @@
     "note": 2,
     "image": "https://i.guim.co.uk/img/media/207473417d6d31e17acb61090ab7c19bab0bdbe1/502_0_4933_3946/master/4933.jpg?width=140&quality=85&auto=format&fit=max&s=c91e96be005068fa84e2af0ffabc1b79",
     "image_source": "The Guardian",
-    "importance": "normale",
-    "une": false,
     "titre_fr": "Le Vietnam dévoile un projet de tour Trump de 86 étages à Hanoï",
     "en_clair": "Le Vietnam annonce la construction d'une tour Trump de 919 millions de dollars, la plus haute de la ville. Ce projet vise à obtenir un accord commercial avec les États-Unis et à éviter de nouveaux droits de douane.",
-    "matiere_modele": "international"
+    "matiere_modele": "international",
+    "importance": "normale",
+    "une": false
    },
    {
     "id": "why-europe-s-progressive-parties-should-use-strategic-foresi",
@@ -1070,13 +1070,13 @@
      "raison": "media"
     },
     "note": 1,
-    "importance": "normale",
-    "une": false,
     "titre_fr": "Les partis progressistes européens invités à utiliser la prospective",
     "en_clair": "Un article suggère que les partis progressistes européens manquent d'une vision d'avenir convaincante. La prospective stratégique pourrait les aider à combler ce déficit et à reconquérir l'avenir politique.",
     "matiere_modele": "politique-institutions",
     "image": "https://images.theconversation.com/files/776491/original/file-20261206-62-cwhze0.jpg?ixlib=rb-4.1.1&rect=7%2C0%2C5721%2C2860&q=45&auto=format&w=1356&h=668&fit=crop",
-    "image_source": "The Conversation France"
+    "image_source": "The Conversation France",
+    "importance": "normale",
+    "une": false
    },
    {
     "id": "projet-starmind-les-scientifiques-s-organisent-pour-empecher",
@@ -1103,7 +1103,7 @@
      "Le feu vert est donné mais la bataille ne fait que commencer. Face au projet Starmind, des scientifiques cherchent désormais la faille qui pourrait clouer au sol le million de satellites de SpaceX, dont les possibles rép",
      "Soaring numbers of satellites are already causing major problems for space science, but some experts say a newly approved proposal for a million more poses an existential threat"
     ],
-    "contexte": "Le 8 décembre 2026, SpaceX a reçu l'autorisation de lancer jusqu'à un million de satellites dans le cadre du projet Starmind. Des scientifiques, via le Projet Starmind, s'organisent pour contester cette décision, alertant sur les risques de pollution lumineuse",
+    "contexte": "Le 8 décembre 2026, SpaceX a reçu l'autorisation de lancer jusqu'à un million de satellites dans le cadre du projet Starmind.",
     "recent": "2026-12-08T13:21:00+00:00",
     "date": "2026-12-08",
     "couverture": {
@@ -1114,11 +1114,11 @@
     "note": 4,
     "image": "https://pic.clubic.com/v1/images/2455003/raw",
     "image_source": "Clubic",
-    "importance": "haute",
-    "une": false,
     "titre_fr": "Des scientifiques s'opposent au projet Starmind de SpaceX",
     "en_clair": "Des scientifiques cherchent à empêcher SpaceX de lancer un million de satellites, approuvé mais contesté. Ce projet menace gravement l'astronomie et la recherche spatiale par la multiplication des objets en orbite.",
-    "matiere_modele": "sciences-environnement"
+    "matiere_modele": "sciences-environnement",
+    "importance": "haute",
+    "une": false
    },
    {
     "id": "elizabeth-warren-is-back-and-ready-to-take-on-trump-and-corp",
@@ -1155,11 +1155,11 @@
     "note": 2,
     "image": "https://static01.nyt.com/images/2026/12/07/multimedia/07dc-warren-01-lvbc/07dc-warren-01-lvbc-mediumSquareAt3X.jpg",
     "image_source": "New York Times",
-    "importance": "normale",
-    "une": false,
     "titre_fr": "Elizabeth Warren prête à diriger la commission bancaire du Sénat",
     "en_clair": "La sénatrice démocrate du Massachusetts devrait prendre la tête de la puissante commission bancaire. Elle compte s'attaquer aux risques de l'IA et au recul des régulations sous l'administration Trump.",
-    "matiere_modele": "politique-institutions"
+    "matiere_modele": "politique-institutions",
+    "importance": "normale",
+    "une": false
    },
    {
     "id": "metro-boulot-compulsions-alimentaires-le-travail-nous-pousse",
@@ -1194,11 +1194,11 @@
      "raison": "stock"
     },
     "note": 1,
-    "importance": "normale",
-    "une": false,
     "titre_fr": "Le travail pousse-t-il à manger des aliments trop caloriques ?",
     "en_clair": "Certaines contraintes de travail peuvent influencer les comportements alimentaires et favoriser le recours à des aliments riches en gras ou en sucres. Cela soulève la question de l'impact des conditions de travail sur la santé.",
-    "matiere_modele": "sciences-environnement"
+    "matiere_modele": "sciences-environnement",
+    "importance": "normale",
+    "une": false
    },
    {
     "id": "plut-t-que-de-pourchasser-les-oligarques-nous-devons-nous-de",
@@ -1235,11 +1235,11 @@
     "note": 1,
     "image": "https://img.lemde.fr/2026/02/25/125/0/1500/750/644/322/60/0/373b59e_upload-1-poskrjrwnpsg-frame-819.jpg",
     "image_source": "Le Monde",
-    "importance": "normale",
-    "une": false,
     "titre_fr": "Plutôt que de pourchasser les oligarques, il faut modifier les règles",
     "en_clair": "Une économiste appelle à une « pré-distribution » pour corriger les inégalités extrêmes, plutôt que de se focaliser sur la fiscalité des milliardaires. L'enjeu est de repenser les règles qui permettent la constitution de ces fortunes.",
-    "matiere_modele": "economie-entreprises"
+    "matiere_modele": "economie-entreprises",
+    "importance": "normale",
+    "une": false
    },
    {
     "id": "russia-cites-fake-phone-call-to-nix-european-role-in-peace-t",
@@ -1266,7 +1266,7 @@
      "A new security architecture for after the Ukraine war.",
      "Experts believe a conversation between Burnham and Macron was likely fabricated."
     ],
-    "contexte": "Le 8 décembre 2026, la Russie a invoqué un faux appel téléphonique entre le Premier ministre britannique Burnham et le président français Macron pour refuser la participation européenne aux pourparlers de paix sur l'Ukraine. Des experts estiment que cet appel ",
+    "contexte": "Le 8 décembre 2026, la Russie a invoqué un faux appel téléphonique entre le Premier ministre britannique Burnham et le président français Macron pour refuser la participation européenne aux pourparlers de paix sur l'Ukraine.",
     "recent": "2026-12-04T22:24:32+00:00",
     "date": "2026-12-04",
     "couverture": {
@@ -1276,11 +1276,11 @@
     "note": 4,
     "image": "https://foreignpolicy.com/wp-content/uploads/2026/12/RussiaUKFrance-GettyImages-2307543163.jpg",
     "image_source": "Foreign Policy",
-    "importance": "haute",
-    "une": false,
     "titre_fr": "La Russie invoque un faux appel téléphonique pour écarter l'Europe des pourparlers de paix",
     "en_clair": "La Russie cite un appel téléphonique entre des responsables européens, que des experts jugent probablement fabriqué, pour exclure l'Europe des négociations de paix. Cela remet en question le rôle de l'Europe dans la résolution du conflit.",
-    "matiere_modele": "international"
+    "matiere_modele": "international",
+    "importance": "haute",
+    "une": false
    },
    {
     "id": "subway-killing-of-chinese-chef-sparks-anger-in-new-york-and-",
@@ -1319,11 +1319,11 @@
     "note": 2,
     "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/21c1/live/ceea5c40-f25a-11f1-96a0-edd3735fea89.jpg",
     "image_source": "BBC World",
-    "importance": "normale",
-    "une": false,
     "titre_fr": "Meurtre d'un chef chinois dans le métro de New York suscite la colère",
     "en_clair": "Trois adolescents ont été inculpés pour le passage à tabac mortel d'un immigré chinois sur un quai de métro. Pékin a demandé justice pour la victime.",
-    "matiere_modele": "international"
+    "matiere_modele": "international",
+    "importance": "normale",
+    "une": false
    },
    {
     "id": "consultation-parent-prof",
@@ -1351,11 +1351,11 @@
     "note": 1,
     "image": "https://img.lemde.fr/2026/12/08/63/0/1296/648/644/322/60/0/dca0f9f_upload-1-ydas8un7beza-erre-lyceeblog-108-couleur-copie.jpg",
     "image_source": "Le Monde",
-    "importance": "normale",
-    "une": false,
     "titre_fr": "Consultation entre parents et professeurs",
     "en_clair": "Une consultation est organisée entre parents et professeurs.",
-    "matiere_modele": "politique-institutions"
+    "matiere_modele": "politique-institutions",
+    "importance": "normale",
+    "une": false
    },
    {
     "id": "play-and-plain-language-are-among-six-ways-volunteers-suppor",
@@ -1385,11 +1385,11 @@
     "note": 1,
     "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/talk-to-child.jpg",
     "image_source": "Phys.org",
-    "importance": "normale",
-    "une": false,
     "titre_fr": "Six façons dont les bénévoles aident les enfants en deuil",
     "en_clair": "Le jeu et un langage simple font partie des six méthodes utilisées par des bénévoles pour soutenir les enfants endeuillés. Cela compte car près d'un enfant sur treize aux États-Unis perd un parent ou un frère ou une sœur avant 18 ans.",
-    "matiere_modele": "sciences-environnement"
+    "matiere_modele": "sciences-environnement",
+    "importance": "normale",
+    "une": false
    },
    {
     "id": "vaccine-shows-promise-in-helping-dogs-fight-silent-killer",
@@ -1419,11 +1419,11 @@
     "note": 1,
     "image": "https://scx1.b-cdn.net/csz/news/tmb/2021/dog-owner.jpg",
     "image_source": "Phys.org",
-    "importance": "normale",
-    "une": false,
     "titre_fr": "Un vaccin prometteur pour aider les chiens à lutter contre un tueur silencieux",
     "en_clair": "Un vaccin montre des résultats prometteurs contre la maladie de Chagas, qui touche plus de 10 % des chiens dans certaines régions du sud des États-Unis. L'enjeu est de mieux diagnostiquer et traiter cette maladie méconnue des propriétaires.",
-    "matiere_modele": "sciences-environnement"
+    "matiere_modele": "sciences-environnement",
+    "importance": "normale",
+    "une": false
    },
    {
     "id": "a-sent-le-sarrasin-quatre-mois-de-prison-avec-sursis-pour-le",
@@ -1468,11 +1468,11 @@
     "note": 2,
     "image": "https://img.20mn.fr/VMrI0WjlRDanCJWzftbnlCk/1200x768_igor-paixao-de-l-om-elye-wahi-de-nice-nayef-aguerd-de-l-om-marseille-france-6-decembre-2026-l-olympique-de-marseille-a-battu-l-ogc-nice-1-a-0-au-cepac-velodrome-lors-de-la-13e-journee-de-ligue-1-mc-donald-s-pierre-emile-h-jbjerg-a-marque-le-but-decisif-a-la-90e-4-minutes-neirdaprod-sipa-2h5a5343-credit-adrien-pictore-sipa-2612070908",
     "image_source": "20 Minutes",
-    "importance": "normale",
-    "une": false,
     "titre_fr": "Quatre mois de prison avec sursis pour des propos racistes au Vélodrome",
     "en_clair": "Deux collaborateurs de l'OGC Nice ont été condamnés à quatre mois de prison avec sursis pour des propos racistes tenus au stade Vélodrome. Ils ne font plus partie de l'organisation du club, ce qui montre les conséquences disciplinaires et judiciaires.",
-    "matiere_modele": "sport"
+    "matiere_modele": "sport",
+    "importance": "normale",
+    "une": false
    },
    {
     "id": "cold-air-pool-at-senj-gahara-in-oku-nikko-reverses-typical-e",
@@ -1502,11 +1502,11 @@
     "note": 1,
     "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/cold-air-pool-at-senjg.jpg",
     "image_source": "Phys.org",
-    "importance": "normale",
-    "une": false,
     "titre_fr": "Une poche d'air froid inverse les schémas de phénologie forestière",
     "en_clair": "Une poche d'air froid à Senjōgahara, dans la région d'Oku-Nikko, inverse les schémas typiques de la phénologie forestière liés à l'altitude. Cela remet en question les modèles habituels de l'impact de la température sur les saisons.",
-    "matiere_modele": "sciences-environnement"
+    "matiere_modele": "sciences-environnement",
+    "importance": "normale",
+    "une": false
    },
    {
     "id": "yasmina-reza-l-enfance-a-la-troisieme-personne",
@@ -1536,11 +1536,11 @@
     "note": 1,
     "image": "https://www.radiofrance.fr/pikapi/images/ac9e4e68-42c3-4f36-a958-46ad5664845c/720x405?webp=false",
     "image_source": "France Culture",
-    "importance": "normale",
-    "une": false,
     "titre_fr": "Yasmina Reza : l'enfance à la troisième personne",
     "en_clair": "Dans son livre « Nos divertissements sont terminés », Yasmina Reza retrace une histoire familiale marquée par l'exil et les non-dits. Elle dresse le portrait de ses parents et se raconte avec humour acide et mélancolie.",
-    "matiere_modele": "culture-divertissement"
+    "matiere_modele": "culture-divertissement",
+    "importance": "normale",
+    "une": false
    },
    {
     "id": "mother-of-pearl-gives-colorful-clues-to-its-origin",
@@ -1570,11 +1570,11 @@
     "note": 1,
     "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/mother-of-pearl-gives.jpg",
     "image_source": "Phys.org",
-    "importance": "normale",
-    "une": false,
     "titre_fr": "La nacre donne des indices colorés sur son origine",
     "en_clair": "La nacre, utilisée depuis des millénaires pour décorer objets et meubles, fait l'objet de recherches à l'Université de Tokyo. L'enjeu est de comprendre comment cette matière précieuse se forme et d'où elle provient.",
-    "matiere_modele": "sciences-environnement"
+    "matiere_modele": "sciences-environnement",
+    "importance": "normale",
+    "une": false
    },
    {
     "id": "your-brain-has-a-hidden-filter-that-helps-decide-which-memor",
@@ -1602,13 +1602,13 @@
      "raison": "stock"
     },
     "note": 1,
-    "importance": "normale",
-    "une": false,
     "titre_fr": "Le cerveau a un filtre caché pour décider quels souvenirs garder",
     "en_clair": "Des scientifiques ont découvert que l'amygdale agit comme un filtre de mémoire, aidant le cerveau à choisir quelles expériences conserver. Cette découverte remet en question les hypothèses de longue date sur le fonctionnement de la mémoire.",
     "matiere_modele": "sciences-environnement",
     "image": "https://www.sciencedaily.com/images/1920/human-brain-anatomy-amygdala.webp",
-    "image_source": "ScienceDaily"
+    "image_source": "ScienceDaily",
+    "importance": "normale",
+    "une": false
    },
    {
     "id": "sanctions-against-russia-s-shadow-fleet-are-working",
@@ -1638,11 +1638,11 @@
     "note": 2,
     "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/oil-ships.jpg",
     "image_source": "Phys.org",
-    "importance": "normale",
-    "une": false,
     "titre_fr": "Les sanctions contre la flotte fantôme russe fonctionnent",
     "en_clair": "Les sanctions occidentales contre la flotte fantôme russe sont efficaces.",
-    "matiere_modele": "international"
+    "matiere_modele": "international",
+    "importance": "normale",
+    "une": false
    },
    {
     "id": "presidentielle-2027-david-lisnard-rebat-les-cartes-de-la-primaire-sauvage-a-droi",
@@ -1658,11 +1658,11 @@
      "date": "2026-12-02",
      "titre": "Présidentielle 2027 : la droite et le centre peuvent-ils s'unir ?"
     },
-    "importance": "normale",
-    "une": false,
     "titre_fr": "David Lisnard rebat les cartes de la primaire sauvage à droite et au centre",
     "en_clair": "David Lisnard modifie la donne dans la course à la présidentielle de 2027. Sa démarche concerne la primaire informelle à droite et au centre.",
-    "matiere_modele": "politique-institutions"
+    "matiere_modele": "politique-institutions",
+    "importance": "normale",
+    "une": false
    },
    {
     "id": "budget-2027-sebastien-lecornu-en-passe-d-enclencher-une-serie-de-49-3-avec-le-so",
@@ -1678,11 +1678,11 @@
      "date": "2026-09-13",
      "titre": "Budget 2027 : le gouvernement Lecornu va-t-il tenir cet automne ?"
     },
-    "importance": "normale",
-    "une": false,
     "titre_fr": "Sébastien Lecornu pourrait utiliser le 49.3 pour le budget 2027 avec le soutien tacite du RN",
     "en_clair": "Sébastien Lecornu s'apprête à déclencher une série de 49.3 sur le budget 2027. Il bénéficierait du soutien tacite du Rassemblement national.",
-    "matiere_modele": "politique-institutions"
+    "matiere_modele": "politique-institutions",
+    "importance": "normale",
+    "une": false
    },
    {
     "id": "le-rn-ne-censurera-probablement-pas-le-budget-2027-les-discussions-entre-le-ps-e",
@@ -1698,11 +1698,11 @@
      "date": "2026-09-13",
      "titre": "Budget 2027 : le gouvernement Lecornu va-t-il tenir cet automne ?"
     },
-    "importance": "normale",
-    "une": false,
     "titre_fr": "Le RN ne censurera probablement pas le budget 2027 ; discussions PS-gouvernement dans l'impasse",
     "en_clair": "Le Rassemblement national ne devrait pas censurer le budget 2027. Les discussions entre le Parti socialiste et le gouvernement sont bloquées.",
-    "matiere_modele": "politique-institutions"
+    "matiere_modele": "politique-institutions",
+    "importance": "normale",
+    "une": false
    },
    {
     "id": "mouvement-lyceen-de-paris-a-grenoble-les-derniers-foyers-de-mobilisation-sous-ha",
@@ -1718,11 +1718,11 @@
      "date": "2026-10-20",
      "titre": "Mobilisation lycéenne : le mouvement peut-il arracher une refonte de Parcoursup ?"
     },
-    "importance": "normale",
-    "une": false,
     "titre_fr": "Mouvement lycéen : de Paris à Grenoble, les derniers foyers de mobilisation sous haute tension",
     "en_clair": "Les derniers foyers de mobilisation lycéenne sont sous haute tension, de Paris à Grenoble. La situation reste tendue dans ces villes.",
-    "matiere_modele": "politique-institutions"
+    "matiere_modele": "politique-institutions",
+    "importance": "normale",
+    "une": false
    }
   ],
   "2026-12-06": [
@@ -1799,7 +1799,7 @@
      }
     ],
     "extraits": [],
-    "contexte": "Le 5 décembre 2026, le Kremlin a cité un faux transcript d'une conversation entre les dirigeants français et britannique pour bloquer la participation européenne aux pourparlers de paix sur l'Ukraine. Des experts jugent le document fabriqué. Moscou exige que l",
+    "contexte": "Le 5 décembre 2026, le Kremlin a cité un faux transcript d'une conversation entre les dirigeants français et britannique pour bloquer la participation européenne aux pourparlers de paix sur l'Ukraine. Des experts jugent le document fabriqué.",
     "recent": "2026-12-05T20:04:53+05:30",
     "date": "2026-12-05",
     "couverture": {
@@ -2171,7 +2171,7 @@
      }
     ],
     "extraits": [],
-    "contexte": "Le 5 décembre 2026, Bruno Retailleau, candidat LR à la présidentielle, a saisi le Conseil constitutionnel pour contester les dates fixées par le gouvernement : premier tour le 18 avril 2027, second tour le 2 mai, lendemain des manifestations du 1er-Mai. Il cra",
+    "contexte": "Le 5 décembre 2026, Bruno Retailleau, candidat LR à la présidentielle, a saisi le Conseil constitutionnel pour contester les dates fixées par le gouvernement : premier tour le 18 avril 2027, second tour le 2 mai, lendemain des manifestations du 1er-Mai.",
     "recent": "2026-12-05T10:19:52+01:00",
     "date": "2026-12-05",
     "couverture": {
@@ -2211,13 +2211,13 @@
      }
     ],
     "extraits": [],
-    "contexte": "La semaine du 30 novembre 2026, Jensen Huang, PDG de Nvidia, a été auditionné pendant plusieurs heures par des élus américains en audiences publiques et privées. Les questions portaient sur les ventes de puces à la Chine et les risques pour la sécurité nationa",
+    "contexte": "La semaine du 30 novembre 2026, Jensen Huang, PDG de Nvidia, a été auditionné pendant plusieurs heures par des élus américains en audiences publiques et privées.",
     "recent": "2026-12-05T22:00:00+00:00",
     "date": "2026-12-05",
     "couverture": {
      "etat": "file",
      "date": null,
-     "titre": "Nvidia & puces IA : la demande mondiale en puissance de calcul peut-elle continuer sur ce"
+     "titre": "Nvidia & puces IA : la demande mondiale en puissance de calcul peut-elle continuer sur ce rythme ?"
     },
     "note": 0,
     "titre_fr": "Les plus grandes révélations de la semaine de Jensen Huang à Washington",
@@ -2361,7 +2361,7 @@
      }
     ],
     "extraits": [],
-    "contexte": "L'ONU a annoncé que le super El Niño de 2026 est le plus intense depuis le début des relevés modernes en 1950. Il devrait atteindre son pic en décembre-janvier, mais ses effets pourraient se faire sentir au moins jusqu'en mars 2027. À Fidji, la sécheresse liée",
+    "contexte": "L'ONU a annoncé que le super El Niño de 2026 est le plus intense depuis le début des relevés modernes en 1950. Il devrait atteindre son pic en décembre-janvier, mais ses effets pourraient se faire sentir au moins jusqu'en mars 2027.",
     "recent": "2026-12-04T03:00:00+11:00",
     "date": "2026-12-03",
     "couverture": {
@@ -2399,7 +2399,7 @@
      }
     ],
     "extraits": [],
-    "contexte": "L'été 2026 a été le plus chaud jamais enregistré en Europe occidentale. Selon une étude, 718 des 1 104 régions étudiées dans l'UE, soit les deux tiers, ont connu au moins un événement météorologique extrême. Les coûts totaux pour l'économie européenne sont est",
+    "contexte": "L'été 2026 a été le plus chaud jamais enregistré en Europe occidentale. Selon une étude, 718 des 1 104 régions étudiées dans l'UE, soit les deux tiers, ont connu au moins un événement météorologique extrême.",
     "recent": "2026-12-04T16:29:51+00:00",
     "date": "2026-12-04",
     "couverture": {
@@ -2655,7 +2655,7 @@
      }
     ],
     "extraits": [],
-    "contexte": "À un peu plus de quatre mois du premier tour de la présidentielle 2027 (prévu le 18 avril 2027), les principaux candidats ont présenté leurs propositions sur les retraites. Les orientations divergent fortement : certains veulent repousser l'âge légal, d'autres",
+    "contexte": "À un peu plus de quatre mois du premier tour de la présidentielle 2027 (prévu le 18 avril 2027), les principaux candidats ont présenté leurs propositions sur les retraites.",
     "recent": "2026-12-05T18:15:00+00:00",
     "date": "2026-12-05",
     "couverture": {
@@ -2963,7 +2963,7 @@
      }
     ],
     "extraits": [],
-    "contexte": "Le Monde rapporte une diminution du recrutement dans les écoles d'ingénieurs, liée à une baisse d'attrait des lycéens pour les filières scientifiques. Les écoles cherchent à séduire de nouveaux profils, notamment via l'apprentissage et l'ouverture aux bacs tec",
+    "contexte": "Le Monde rapporte une diminution du recrutement dans les écoles d'ingénieurs, liée à une baisse d'attrait des lycéens pour les filières scientifiques.",
     "recent": "2026-12-05T20:00:02+01:00",
     "date": "2026-12-05",
     "couverture": {
@@ -3206,7 +3206,7 @@
      }
     ],
     "extraits": [],
-    "contexte": "Le 3 décembre 2026, Disney+ et beIN Sports ont déposé des offres pour les droits TV de la Ligue 1. Disney+ propose environ 280 millions d'euros annuels, tandis que la LFP espérait entre 300 et 400 millions. Le conseil d'administration de la LFP a reporté sa dé",
+    "contexte": "Le 3 décembre 2026, Disney+ et beIN Sports ont déposé des offres pour les droits TV de la Ligue 1. Disney+ propose environ 280 millions d'euros annuels, tandis que la LFP espérait entre 300 et 400 millions.",
     "recent": "2026-12-05T16:15:14+00:00",
     "date": "2026-12-05",
     "couverture": {
