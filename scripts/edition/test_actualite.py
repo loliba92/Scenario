@@ -82,6 +82,24 @@ class CouvertureTest(unittest.TestCase):
         self.assertEqual(a.couverture(c, PROCHAINS, ARCHIVES)["etat"], "non")
 
 
+class AuditAssociationsTest(unittest.TestCase):
+    def test_donnees_reelles_du_site_sans_association_douteuse(self):
+        """Garde-fou : la page publiée ne doit montrer aucun scénario qui n'a pas de rapport avec l'actualité."""
+        donnees = a.charger_json(a.HISTORIQUE, {"jours": {}})
+        self.assertEqual(a.audit_associations(donnees, a.dt.date.fromisoformat(donnees.get("genere_le") or "2026-01-01")), [])
+
+    def test_l_audit_reperait_l_erreur_du_8_decembre(self):
+        item = {"id": "e", "titre": "Ebola en RDC", "liens": [], "couverture": {"etat": "traite", "date": "2026-12-08", "titre": "Ebola en RDC : les violences armées vont-elles rendre l'épidémie incontrôlable ?"}}
+        with unittest.mock.patch.object(a, "titre_page", return_value="Ukraine-Russie : les pourparlers d'Abou Dhabi peuvent-ils aboutir ?"):
+            pb = a.audit_associations({"jours": {"2026-12-08": [item]}}, a.dt.date(2026, 12, 9))
+        self.assertTrue(pb)
+
+    def test_scenario_prevu_a_deux_dates_est_signale(self):
+        c = lambda d: {"id": d, "titre": "Sujet", "liens": [], "couverture": {"etat": "prevu", "date": d, "titre": "Le même scénario prévu"}}
+        pb = a.audit_associations({"jours": {"2026-12-06": [c("2026-12-09"), c("2026-12-10")]}}, a.dt.date(2026, 12, 8))
+        self.assertTrue(any("deux dates" in x for x in pb))
+
+
 class HistoriqueTest(unittest.TestCase):
     def test_tout_ce_qui_est_detecte_est_garde(self):
         v = veille(candidats=[cand("fr"), cand("en", "Highway tunnel fire in China kills 26", rang=2),

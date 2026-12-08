@@ -793,6 +793,35 @@ def verdict(item: dict, aujourdhui: dt.date) -> dict:
     return c
 
 
+def audit_associations(donnees: dict, aujourdhui: dt.date) -> list[str]:
+    """Relit chaque carte telle qu'elle sera affichée et signale toute association scénario/actualité douteuse :
+    - un scénario publié dont l'édition (lue dans sa page) parle d'autre chose que le titre affiché ;
+    - un scénario sans aucun mot important en commun avec l'actualité ;
+    - un scénario prévu à une date déjà passée, ou prévu pour deux jours à la fois.
+    Liste vide : tout est cohérent."""
+    problemes, prevus = [], {}
+    for jour, items in sorted(donnees.get("jours", {}).items()):
+        for it in items:
+            c = verdict(it, aujourdhui)
+            nom = (it.get("titre_fr") or it["titre"])[:60]
+            if c.get("etat") not in ("traite", "prevu", "file", "deja"):
+                continue
+            ref = c.get("titre", "")
+            if c["etat"] == "traite" and c.get("date"):
+                page = titre_page(date_iso(c["date"]).isoformat())
+                if page and not proche(page, ref):
+                    problemes.append(f"{jour} « {nom} » : l'édition du {c['date']} parle de « {page[:70]} », pas de « {ref[:70]} »")
+            if ref and it.get("liens") and not item_coherent(it, ref) and c["etat"] in ("traite", "deja"):
+                problemes.append(f"{jour} « {nom} » : aucun rapport net avec « {ref[:70]} »")
+            if c["etat"] == "prevu" and c.get("date"):
+                if date_iso(c["date"]) < aujourdhui:
+                    problemes.append(f"{jour} « {nom} » : scénario prévu le {c['date']}, date déjà passée")
+                autre = prevus.setdefault(norm(ref), c["date"])
+                if autre != c["date"]:
+                    problemes.append(f"{jour} « {nom} » : prévu à deux dates ({autre} et {c['date']})")
+    return problemes
+
+
 STATUTS = {"traite": "publie", "deja": "publie", "prevu": "prevu", "file": "veille", "non": "veille", "ancien": "veille"}
 SANS_SCENARIO = ("non", "ancien")        # états sans scénario associé (filtre « Sans scénario »)
 
@@ -1355,6 +1384,8 @@ def main(argv=None) -> int:
         for it in j:
             if (it.get("couverture") or {}).get("etat") == "deja":
                 print(f"ATTENTION : doublon sans édition retrouvée — « {it['couverture'].get('titre', '')[:90]} » (à rapprocher à la main)")
+    for pb in audit_associations(donnees, dt.date.today()):
+        print(f"ATTENTION : association douteuse — {pb}")
     bilan = ", ".join(f"{j} : {len(v)}" for j, v in sorted(donnees["jours"].items(), reverse=True))
     print(f"Sujets par jour — {bilan}")
     if args.dry_run:
