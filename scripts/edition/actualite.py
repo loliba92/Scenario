@@ -918,10 +918,10 @@ def photo(item: dict, c: dict) -> str:
     if not src:
         return ""
     return (f'<figure class="nw-fig"><img src="{e(src)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" '
-            'onerror="this.parentNode.remove()">' + (f'<figcaption>Photo&nbsp;: {e(credit)}</figcaption>' if credit else "<figcaption>Image de l’édition</figcaption>") + "</figure>")
+            'onerror="this.parentNode.remove()">' + (f'<figcaption>Photo&nbsp;: {e(credit)}</figcaption>' if credit else "<figcaption class=\"c-ed\">Image de l’édition</figcaption>") + "</figure>")
 
 
-def carte(item: dict, aujourdhui: dt.date, une: bool = False) -> str:
+def carte(item: dict, aujourdhui: dt.date, une: bool = False, jour: str = "") -> str:
     dom = item["domaine"]
     c = verdict(item, aujourdhui)
     titre = item.get("titre_fr") or item["titre"]
@@ -933,7 +933,7 @@ def carte(item: dict, aujourdhui: dt.date, une: bool = False) -> str:
     h = [f'<article class="nw{" nw-une" if une else ""}{" avec-photo" if fig else ""}" data-domaine="{e(dom)}" data-imp="{imp}" data-etat="{e(c["etat"])}" '
          f'data-statut="{STATUTS[c["etat"]]}"{couleur} data-sc="{"non" if c["etat"] in SANS_SCENARIO else "oui"}" data-id="{e(item["id"])}" id="n-{e(item["id"])}">',
          fig, '<div class="nw-meta">', f'<span class="nw-tag">{picto(dom)}{e(DOMAINES[dom])}</span>']
-    if date and date_longue(date):
+    if date and date_longue(date) and date != jour:        # dans la liste, la date n'est rappelée que si elle diffère de celle du groupe
         h.append(f'<time class="nw-date" datetime="{e(date)}">{e(date_sans_annee(date))}</time>')
     h.append(icone_importance(imp))
     h.append("</div>")
@@ -1052,12 +1052,12 @@ def rendre_contenu(donnees: dict) -> str:
                 continue
             titre_jour = (f'<h4 class="actu-jour-t">{e(etiquette_jour(date_iso(j), aujourdhui))}'
                           f'<span class="n">{len(items)}</span></h4>') if plusieurs else ""
-            corps = '<div class="nw-liste">' + "".join(carte(it, aujourdhui) for it in items[:MAX_PAR_JOUR]) + "</div>"
+            corps = '<div class="nw-liste">' + "".join(carte(it, aujourdhui, jour=j) for it in items[:MAX_PAR_JOUR]) + "</div>"
             reste = items[MAX_PAR_JOUR:]
             if reste:
                 n = len(reste)
                 corps += (f'<details class="nw-reste"><summary>{"Voir les " + str(n) + " autres actualités" if n > 1 else "Voir l’autre actualité"}'
-                          '</summary><div class="nw-liste">' + "".join(carte(it, aujourdhui) for it in reste) + "</div></details>")
+                          '</summary><div class="nw-liste">' + "".join(carte(it, aujourdhui, jour=j) for it in reste) + "</div></details>")
             h.append(f'<div class="actu-jour" data-jour="{e(j)}">{titre_jour}{corps}</div>')
         h.append("</section>")
     h.append('<p class="actu-vide" id="filtre-vide" hidden>Aucune actualité pour ce filtre.</p>')
@@ -1308,11 +1308,22 @@ CSS_PAGE = """
   .nw-une > .nw-fig img{ aspect-ratio:4/3; border-radius:10px; background:var(--surface); }
   .nw-fig figcaption{ position:absolute; right:8px; bottom:8px; max-width:calc(100% - 16px); overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
     font-family:"JetBrains Mono",monospace; font-size:.56rem; letter-spacing:.04em; color:#fff; background:rgba(0,0,0,.6); padding:2px 6px; border-radius:4px; }
+  /* Liste avec photo : la ligne d'info (rubrique, importance) sur toute la largeur, puis titre + vignette côte à côte,
+     puis résumé, sources et scénario sur toute la largeur : rien ne se chevauche, l'importance reste alignée à droite. */
   .nw-liste .nw.avec-photo{ display:grid; grid-template-columns:minmax(0,1fr) 104px; column-gap:16px; align-content:start; }
-  .nw-liste .nw.avec-photo > *{ grid-column:1; }
-  .nw-liste .nw.avec-photo > .nw-fig{ grid-column:2; grid-row:1 / span 6; margin:2px 0 0; align-self:start; background:none; }
-  .nw-liste .nw-fig img{ aspect-ratio:1; border-radius:8px; background:var(--surface-2); }
-  .nw-liste .nw-fig figcaption{ position:static; display:block; margin-top:4px; padding:0; background:none; color:var(--paper-dim); font-size:.5rem; white-space:normal; line-height:1.3; }
+  .nw-liste .nw.avec-photo > *{ grid-column:1 / -1; }
+  .nw-liste .nw.avec-photo > .nw-meta{ grid-row:1; }
+  .nw-liste .nw.avec-photo > .nw-titre{ grid-column:1; grid-row:2; }
+  .nw-liste .nw.avec-photo > .nw-fig{ grid-column:2; grid-row:2; margin:2px 0 0; align-self:start; background:none; }
+  .nw-liste .nw.avec-photo > .nw-resume{ grid-row:3; }
+  .nw-liste .nw.avec-photo > .nw-pied{ grid-row:4; }
+  .nw-liste .nw.avec-photo > .st{ grid-row:5; }
+  .nw-liste .nw-fig img{ aspect-ratio:4/3; border-radius:8px; background:var(--surface-2); }
+  .nw-liste .nw-fig figcaption{ left:4px; right:4px; bottom:4px; max-width:none; white-space:normal; line-height:1.25; font-size:.5rem; padding:2px 4px; border-radius:3px; }
+  .nw-liste .nw-meta{ flex-wrap:nowrap; align-items:center; }
+  .nw-liste .nw-tag{ min-width:0; overflow:hidden; text-overflow:ellipsis; }
+  .nw-liste .nw-date{ white-space:nowrap; }
+  .nw-liste .nw-fig .c-ed{ display:none; }              /* « Image de l'édition » n'est pas un crédit : inutile sur une vignette */
   .nw-reste{ margin-top:10px; }
   .nw-reste > summary{ cursor:pointer; list-style:none; font-size:.86rem; font-weight:600; color:var(--gold); border:1px solid var(--hairline);
     border-radius:8px; padding:10px 14px; text-align:center; margin-bottom:10px; }
@@ -1334,7 +1345,7 @@ CSS_PAGE = """
     .nw-une.avec-photo > .nw-fig{ margin:0; }
     .nw-une > .nw-fig img{ aspect-ratio:16/9; border-radius:0; }
     .nw-une.avec-photo > .nw-fig::after{ display:block; }
-    .nw-liste .nw.avec-photo{ grid-template-columns:minmax(0,1fr) 80px; column-gap:12px; }
+    .nw-liste .nw.avec-photo{ grid-template-columns:minmax(0,1fr) 88px; column-gap:12px; }
   }
   @media (prefers-reduced-motion: reduce){ .nw:target{ animation:none; outline:2px solid var(--gold); } .puce, .nw{ transition:none; } }
 """
