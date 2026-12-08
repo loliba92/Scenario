@@ -403,6 +403,19 @@ def completer_images(donnees: dict, limite: int = 30, lire=None) -> int:
     return ajout
 
 
+def sources_photos(donnees: dict) -> list[str]:
+    """Photos affichées sur la page : celles des médias et, à défaut, l'image de l'édition liée au sujet."""
+    out = []
+    for items in donnees["jours"].values():
+        for it in items:
+            if image_valable(it.get("image") or ""):
+                out.append(it["image"].strip())
+            d = (it.get("couverture") or {}).get("date")
+            if d and not it.get("image") and (ROOT / "assets/social/topic-images" / f"{d}.jpg").exists():
+                out.append(f"assets/social/topic-images/{d}.jpg")
+    return out
+
+
 def marquer_importance(items: list[dict], forcee: str | None = None) -> None:
     """Pose `importance` ("haute" | "normale") et `une` (un seul sujet) sur les sujets d'un passage.
     Haute : bien noté par la veille (80 et plus) ou lié à un scénario prévu ou publié. Un sujet nommé dans
@@ -907,6 +920,16 @@ def icone_importance(n: int) -> str:
             f'<span class="visually-hidden">Importance : </span>{NIVEAUX[n]}</span>')
 
 
+def attr_focal(src: str) -> str:
+    """Point focal de la photo (où est le visage) : placé en CSS d'abord (sans script), affiné par JS_CADRAGE selon le cadre."""
+    try:
+        import point_focal
+        p = point_focal.point(src)
+    except Exception:  # noqa: BLE001
+        p = None
+    return f' data-fx="{p[0]}" data-fy="{p[1]}" style="object-position:{p[0]}% {p[1]}%"' if p else ""
+
+
 def photo(item: dict, c: dict) -> str:
     """Photo de la carte : celle du média (lien direct, crédit visible), sinon celle de l'édition Scénario du sujet
     (publiée récemment, ou ancienne quand la carte renvoie vers elle : « Nouveau développement »)."""
@@ -917,7 +940,7 @@ def photo(item: dict, c: dict) -> str:
             src, credit = f"assets/social/topic-images/{c['date']}.jpg", ""
     if not src:
         return ""
-    return (f'<figure class="nw-fig"><img src="{e(src)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" '
+    return (f'<figure class="nw-fig"><img src="{e(src)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"{attr_focal(src)} '
             'onerror="this.parentNode.remove()">' + (f'<figcaption>Photo&nbsp;: {e(credit)}</figcaption>' if credit else "<figcaption class=\"c-ed\">Image de l’édition</figcaption>") + "</figure>")
 
 
@@ -1045,9 +1068,15 @@ def rendre_contenu(donnees: dict) -> str:
     reste_total = total - avec
     if reste_total:
         h.append('<section class="actu-sec" id="le-reste">' + titre_section("Le reste de l'actualité", reste_total, "t-reste"))
+        try:                       # les actualités mises en avant sur l'accueil ne doivent jamais être cachées dans le repli
+            import actualite_diffusion as diffusion
+            epingles = {it["id"] for it in diffusion.choix_du_jour(donnees, diffusion.NB_ACCUEIL)}
+        except Exception:  # noqa: BLE001
+            epingles = set()
         plusieurs = sum(1 for j in jours if any(it is not une and it not in avec_sc for it in donnees["jours"][j])) > 1
         for j in jours:
             items = tri_jour([it for it in donnees["jours"][j] if it is not une and it not in avec_sc])
+            items.sort(key=lambda it: it["id"] not in epingles)          # tri stable : le reste de l'ordre est conservé
             if not items:
                 continue
             titre_jour = (f'<h4 class="actu-jour-t">{e(etiquette_jour(date_iso(j), aujourdhui))}'
@@ -1063,6 +1092,7 @@ def rendre_contenu(donnees: dict) -> str:
     h.append('<p class="actu-vide" id="filtre-vide" hidden>Aucune actualité pour ce filtre.</p>')
     h.append("</div></section></main>")
     h.append(JS_FILTRE)
+    h.append(JS_CADRAGE)
     return "\n".join(x for x in h if x)
 
 
@@ -1111,6 +1141,31 @@ def json_ld(donnees: dict) -> str:
     data = {"@context": "https://schema.org", "@graph": [page, fil]}
     return '<script type="application/ld+json">' + json.dumps(data, ensure_ascii=False).replace("</", "<\\/") + "</script>"
 
+
+JS_CADRAGE = """<script>
+(function () {
+  /* Cadrage intelligent : place le point focal de chaque photo (data-fx / data-fy, en %) à l'endroit voulu du cadre
+     (--cx / --cy du cadre, en %), sans sortir de l'image. Refait à chaque changement de taille. */
+  var imgs = [].slice.call(document.querySelectorAll('.nw-fig img[data-fx]'));
+  if (!imgs.length) return;
+  function pct(v, defaut) { var n = parseFloat(v); return isNaN(n) ? defaut : n / 100; }
+  function cadrer(img) {
+    var nw = img.naturalWidth, nh = img.naturalHeight, W = img.clientWidth, H = img.clientHeight;
+    if (!nw || !nh || !W || !H) return;
+    var cs = getComputedStyle(img.parentNode);
+    var tx = pct(cs.getPropertyValue('--cx'), .5), ty = pct(cs.getPropertyValue('--cy'), .4);
+    var s = Math.max(W / nw, H / nh), w = nw * s, h = nh * s;
+    var x = Math.min(0, Math.max(W - w, tx * W - parseFloat(img.dataset.fx) / 100 * w));
+    var y = Math.min(0, Math.max(H - h, ty * H - parseFloat(img.dataset.fy) / 100 * h));
+    img.style.objectPosition = x + 'px ' + y + 'px';
+  }
+  var attente = 0;
+  function tout() { cancelAnimationFrame(attente); attente = requestAnimationFrame(function () { imgs.forEach(cadrer); }); }
+  imgs.forEach(function (img) { if (img.complete) cadrer(img); else img.addEventListener('load', function () { cadrer(img); }); });
+  window.addEventListener('resize', tout);
+  if (window.ResizeObserver) { var ro = new ResizeObserver(tout); imgs.forEach(function (img) { ro.observe(img.parentNode); }); }
+})();
+</script>"""
 
 JS_FILTRE = """<script>
 (function () {
@@ -1318,6 +1373,8 @@ CSS_PAGE = """
   .nw-liste .nw.avec-photo > .nw-resume{ grid-row:3; }
   .nw-liste .nw.avec-photo > .nw-pied{ grid-row:4; }
   .nw-liste .nw.avec-photo > .st{ grid-row:5; }
+  .nw-fig{ --cx:50%; --cy:38%; }                                  /* où placer le sujet de la photo dans le cadre (voir JS_CADRAGE) */
+  .nw-liste .nw-fig{ --cy:42%; }
   .nw-liste .nw-fig img{ aspect-ratio:4/3; border-radius:8px; background:var(--surface-2); }
   .nw-liste .nw-fig figcaption{ left:4px; right:4px; bottom:4px; max-width:none; white-space:normal; line-height:1.25; font-size:.5rem; padding:2px 4px; border-radius:3px; }
   .nw-liste .nw-meta{ flex-wrap:nowrap; align-items:center; }
@@ -1391,6 +1448,11 @@ def main(argv=None) -> int:
     toujours_un_resume(donnees)
     if not args.dry_run:
         print(f"Photos ajoutées depuis les pages des articles : {completer_images(donnees)}")
+        try:
+            import point_focal
+            print(f"Points focaux calculés : {point_focal.completer(sources_photos(donnees))}")
+        except Exception as err:        # noqa: BLE001 — jamais bloquant : sans point focal, cadrage par défaut
+            print(f"Points focaux ignorés : {type(err).__name__}: {err}")
     for j in donnees["jours"].values():
         for it in j:
             if (it.get("couverture") or {}).get("etat") == "deja":

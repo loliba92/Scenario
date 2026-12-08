@@ -1,0 +1,158 @@
+"""Point focal des photos de la page Actualité : où est le sujet (le visage, sinon l'objet principal) dans l'image ?
+
+Le site recadre chaque photo dans un cadre de forme variable (bandeau, vignette, colonne). Un réglage fixe coupe
+souvent le visage ; avec le point focal, le navigateur place le sujet au bon endroit de chaque cadre (voir JS_CADRAGE
+dans actualite.py).
+
+- Calcul : un modèle de vision (OpenRouter, Gemini par défaut) donne le centre du visage ; à défaut (pas de clé,
+  erreur, réponse invalide), un repli local sans modèle (zone la plus contrastée, plutôt en haut de l'image).
+- Une seule fois par photo : le résultat est gardé dans data/points-focaux.json (clé = adresse de l'image).
+  Seules des coordonnées sont conservées : l'image reste chez le média, elle n'est ni enregistrée ni republiée.
+- Jamais bloquant : sans point focal, la photo garde le cadrage par défaut.
+
+Modèle : google/gemini-3.7-flash (ou OPENROUTER_MODEL_FOCAL), voir docs/modeles-openrouter.md.
+"""
+from __future__ import annotations
+
+import base64
+import io
+import json
+import os
+import sys
+import urllib.request
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+CACHE = ROOT / "data" / "points-focaux.json"
+MODELE = os.environ.get("OPENROUTER_MODEL_FOCAL", "google/gemini-3.7-flash")
+URL_API = "https://openrouter.ai/api/v1/chat/completions"
+TAILLE_MAX = 512                  # côté le plus long envoyé au modèle (assez pour situer un visage, peu coûteux)
+OCTETS_MAX = 4_000_000
+PROMPT = ("Image de presse. Donne le point à garder visible si on recadre l'image : le centre du visage de la personne "
+          "principale ; à défaut, le centre du sujet principal. Réponds uniquement en JSON : "
+          "{\"x\": pourcentage de la largeur (0 à 100), \"y\": pourcentage de la hauteur (0 à 100)}.")
+
+_memoire: dict | None = None
+
+
+def charger() -> dict:
+    global _memoire
+    if _memoire is None:
+        try:
+            _memoire = json.loads(CACHE.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            _memoire = {}
+    return _memoire
+
+
+def recharger() -> None:
+    global _memoire
+    _memoire = None
+
+
+def point(src: str) -> tuple[int, int] | None:
+    """Point focal connu pour cette image (x, y en %), ou None."""
+    v = charger().get(src)
+    if isinstance(v, list) and len(v) >= 2 and all(isinstance(n, (int, float)) for n in v[:2]):
+        return int(v[0]), int(v[1])
+    return None
+
+
+def _valide(x, y) -> tuple[int, int] | None:
+    try:
+        x, y = float(x), float(y)
+    except (TypeError, ValueError):
+        return None
+    if not (0 <= x <= 100 and 0 <= y <= 100):
+        return None
+    return round(x), round(y)
+
+
+def _ouvrir(octets: bytes):
+    from PIL import Image
+    im = Image.open(io.BytesIO(octets))
+    im.load()
+    im = im.convert("RGB")
+    im.thumbnail((TAILLE_MAX, TAILLE_MAX))
+    return im
+
+
+def point_auto(im) -> tuple[int, int]:
+    """Repli sans modèle : zone la plus détaillée de l'image, avec une préférence pour le haut et le centre
+    (là où se trouvent le plus souvent les visages)."""
+    import numpy as np
+    g = np.asarray(im.convert("L").resize((48, 32)), dtype=float)
+    gx = np.abs(np.diff(g, axis=1, prepend=g[:, :1]))
+    gy = np.abs(np.diff(g, axis=0, prepend=g[:1, :]))
+    e = gx + gy
+    for _ in range(2):                                   # flou léger : on cherche une zone, pas un pixel
+        e = (e + np.roll(e, 1, 0) + np.roll(e, -1, 0) + np.roll(e, 1, 1) + np.roll(e, -1, 1)) / 5
+    ys, xs = np.mgrid[0:32, 0:48]
+    prior = np.exp(-(((xs - 23.5) / 22) ** 2 + ((ys - 11) / 12) ** 2))
+    iy, ix = np.unravel_index(np.argmax(e * prior), e.shape)
+    return round((ix + .5) / 48 * 100), round((iy + .5) / 32 * 100)
+
+
+def demander_au_modele(im, cle: str) -> tuple[int, int] | None:
+    buf = io.BytesIO()
+    im.save(buf, "JPEG", quality=80)
+    corps = {"model": MODELE, "temperature": 0, "max_tokens": 600, "response_format": {"type": "json_object"},
+             "messages": [{"role": "user", "content": [
+                 {"type": "text", "text": PROMPT},
+                 {"type": "image_url", "image_url": {"url": "data:image/jpeg;base64," + base64.b64encode(buf.getvalue()).decode()}}]}]}
+    req = urllib.request.Request(URL_API, data=json.dumps(corps).encode(),
+                                 headers={"Content-Type": "application/json", "Authorization": f"Bearer {cle}"})
+    with urllib.request.urlopen(req, timeout=60) as r:
+        rep = json.load(r)
+    res = json.loads(rep["choices"][0]["message"]["content"])
+    return _valide(res.get("x"), res.get("y"))
+
+
+def telecharger(src: str) -> bytes:
+    if src.startswith(("http://", "https://")):
+        req = urllib.request.Request(src, headers={"User-Agent": "Mozilla/5.0 (compatible; ScenarioBot)"})
+        with urllib.request.urlopen(req, timeout=15) as r:
+            return r.read(OCTETS_MAX)
+    return (ROOT / src).read_bytes()
+
+
+def calculer(src: str, cle: str | None = None, lire=telecharger, demander=demander_au_modele) -> list | None:
+    """[x, y, origine] pour une image, ou None si elle est illisible."""
+    try:
+        im = _ouvrir(lire(src))
+    except Exception as err:  # noqa: BLE001 — image absente, trop lourde, format inconnu…
+        print(f"[point-focal] image illisible ({type(err).__name__}) : {src[:80]}", file=sys.stderr)
+        return None
+    if cle:
+        try:
+            p = demander(im, cle)
+            if p:
+                return [p[0], p[1], "modele"]
+        except Exception as err:  # noqa: BLE001
+            print(f"[point-focal] modèle indisponible ({type(err).__name__}) : repli local", file=sys.stderr)
+    try:
+        p = point_auto(im)
+    except Exception:  # noqa: BLE001
+        return None
+    return [p[0], p[1], "auto"]
+
+
+def completer(sources: list[str], limite: int = 60, cle: str | None = None, **kw) -> int:
+    """Calcule le point focal des images qui n'en ont pas (ou seulement un point de repli, si une clé est disponible)
+    et écrit le cache. Renvoie le nombre d'images traitées."""
+    cle = cle if cle is not None else os.environ.get("OPENROUTER_API_KEY")
+    memoire = charger()
+    faits = 0
+    for src in dict.fromkeys(sources):
+        if faits >= limite:
+            break
+        connu = memoire.get(src)
+        if connu and (connu[2:3] == ["modele"] or not cle):
+            continue
+        r = calculer(src, cle, **kw)
+        if r:
+            memoire[src] = r
+            faits += 1
+    if faits:
+        CACHE.write_text(json.dumps(memoire, ensure_ascii=False, indent=0, sort_keys=True) + "\n", encoding="utf-8")
+    return faits

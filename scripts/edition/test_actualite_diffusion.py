@@ -104,6 +104,17 @@ class AccueilTest(unittest.TestCase):
         self.assertEqual(une.count(d.CSS_START), 1)
 
 
+class AccueilVisibleSurLaPageTest(unittest.TestCase):
+    def test_une_actualite_de_l_accueil_n_est_jamais_dans_le_repli(self):
+        """Régression : l'accueil classe par score, la page par date ; l'actualité n° 3 de l'accueil se retrouvait repliée."""
+        autres = [item(f"i{n}", 1, "sport", recent=f"2026-12-07T{10 + n:02d}:00:00Z", score=10) for n in range(12)]
+        vedette = item("vedette", 1, "culture-divertissement", recent="2026-12-07T01:00:00Z", score=99)
+        donnees_ = donnees(*autres, vedette)
+        self.assertIn("n-vedette", d.bloc_accueil(donnees_))
+        page = d.a.rendre_page(donnees_)
+        self.assertLess(page.index('id="n-vedette"'), page.index('<details class="nw-reste"'))
+
+
 class FluxTest(unittest.TestCase):
     def test_une_entree_par_jour_la_plus_importante(self):
         base = donnees(item("a", 2), item("b", 5))

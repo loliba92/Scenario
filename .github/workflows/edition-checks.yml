@@ -29,6 +29,8 @@ on:
       - "scripts/edition/actualite_gabarit.html"
       - "scripts/edition/test_actualite.py"
       - "scripts/edition/test_actualite_diffusion.py"
+      - "scripts/edition/point_focal.py"
+      - "scripts/edition/test_point_focal.py"
       - "scripts/edition/actualite_diffusion.py"
       - "data/doublons-acceptes.json"
       - "scripts/edition/check_fixtures.py"
@@ -68,6 +70,8 @@ on:
       - "scripts/edition/actualite_gabarit.html"
       - "scripts/edition/test_actualite.py"
       - "scripts/edition/test_actualite_diffusion.py"
+      - "scripts/edition/point_focal.py"
+      - "scripts/edition/test_point_focal.py"
       - "scripts/edition/actualite_diffusion.py"
       - "data/doublons-acceptes.json"
       - "scripts/edition/check_fixtures.py"
@@ -152,3 +156,8 @@ jobs:
       # Page publique « L'actualité » : tri des sujets, historique de 7 jours, rendu échappé.
       - name: Page actualité (sujets détectés)
         run: python3 -m unittest discover -s scripts/edition -p "test_actualite*.py" -v
+      # Cadrage des photos : point focal (modèle de vision, repli local, cache).
+      - name: Point focal des photos
+        run: |
+          pip install pillow numpy
+          python3 -m unittest discover -s scripts/edition -p "test_point_focal.py" -v
