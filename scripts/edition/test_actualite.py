@@ -40,6 +40,17 @@ class CouvertureTest(unittest.TestCase):
         with unittest.mock.patch.object(a, "titres_file", return_value=["Un sujet validé qui attend sa date dans la file"]):
             self.assertEqual(a.couverture(c, PROCHAINS, ARCHIVES)["etat"], "file")
 
+    def test_titre_coupe_dans_le_motif_est_restitue_en_entier(self):
+        entier = "Nvidia & puces IA : la demande mondiale en puissance de calcul peut-elle continuer sur ce rythme ?"
+        c = cand("x", motif="porte 4 : doublon de « " + entier[:89] + " »")
+        with unittest.mock.patch.object(a, "titres_file", return_value=[entier]):
+            self.assertEqual(a.couverture(c, PROCHAINS, ARCHIVES)["titre"], entier)
+
+    def test_coupe_phrase_ne_finit_jamais_au_milieu_d_un_mot(self):
+        t = "Une première phrase assez longue pour dépasser le seuil. Une seconde phrase qui sera coupée avant la fin du texte complet."
+        self.assertEqual(a.coupe_phrase(t, 70), "Une première phrase assez longue pour dépasser le seuil.")
+        self.assertEqual(a.coupe_phrase("court", 70), "court")
+
     def test_autres_ecarts_donnent_pas_de_scenario(self):
         for motif, raison in (("porte 1 : 1 média seulement", "media"), ("porte 2 : fait", "fait"),
                               ("porte 5 : thème « x » déjà présent", "theme"), ("porte 6 : section pleine", "stock")):

@@ -179,6 +179,19 @@ def domaine_archive(slug: str) -> str:
     return slug if slug in DOMAINES and slug != "autre" else "autre"
 
 
+def titre_complet(ref: str, prochains: list[dict], archives: list[dict]) -> str:
+    """Les motifs de la veille coupent les titres (90 signes) : on retrouve le titre entier, jamais une phrase tronquée."""
+    ref = (ref or "").strip()
+    n = norm(ref)
+    if len(n) < 20:
+        return ref
+    connus = list(titres_file()) + [p.get("titre", "") for p in prochains]
+    for e in archives:
+        connus += [e.get("titre", ""), e.get("question", ""), e.get("titre_page", "")]
+    plus_longs = [t.strip() for t in connus if t and len(t.strip()) > len(ref) and norm(t).startswith(n)]
+    return min(plus_longs, key=len) if plus_longs else ref
+
+
 def couverture(cand: dict, prochains: list[dict], archives: list[dict]) -> dict:
     """Ce que Scénario fait de ce sujet. etat : prevu | traite | file | non."""
     dossier = cand.get("dossier") or {}
@@ -196,7 +209,7 @@ def couverture(cand: dict, prochains: list[dict], archives: list[dict]) -> dict:
         return {"etat": "prevu" if date else "file", "date": date, "titre": accroche}
     m = re.match(r"porte 4\s*:\s*doublon de\s*[«\"]\s*(.*?)\s*[»\"]?\s*$", motif)
     if m:
-        ref = m.group(1)
+        ref = titre_complet(m.group(1), prochains, archives)
         for e in archives:
             if (proche(e.get("titre", ""), ref) or proche(e.get("question", ""), ref)
                     or (e.get("titre_page") and proche(e["titre_page"], ref))):
@@ -273,7 +286,7 @@ def construire_item(cand: dict, prochains: list[dict], archives: list[dict] | No
         "medias": list(cand.get("medias") or []),
         "liens": liens[:MAX_LIENS],
         "extraits": extraits[:3],
-        "contexte": re.sub(r"\s+", " ", str((cand.get("dossier") or {}).get("contexte") or "")).strip()[:RESUME_MAX],
+        "contexte": coupe_phrase(re.sub(r"\s+", " ", str((cand.get("dossier") or {}).get("contexte") or "")).strip(), RESUME_MAX),
         "recent": cand.get("date_la_plus_recente") or "",
         "date": date_actualite(cand.get("date_la_plus_recente") or "", jour),
         "couverture": couverture(cand, prochains, archives),
@@ -647,6 +660,16 @@ def expliquer(donnees: dict, appel=None, appel_verif=None, journal=print) -> int
     return faits
 
 
+def coupe_phrase(t: str, maxi: int) -> str:
+    """Raccourcit à la dernière phrase entière qui tient dans `maxi` signes ; à défaut, au dernier mot, avec « … »."""
+    if len(t) <= maxi:
+        return t
+    coupe = max(t.rfind(". ", 0, maxi), t.rfind("? ", 0, maxi), t.rfind("! ", 0, maxi))
+    if coupe >= 40:
+        return t[:coupe + 1]
+    return t[:maxi].rsplit(" ", 1)[0].rstrip(",;:") + "…"
+
+
 def resume_de_secours(it: dict) -> str:
     """Dernier recours, sans modèle : le début de l'extrait de l'article (texte du média lui-même, jamais réécrit),
     coupé à la fin d'une phrase. Vide s'il n'y a aucun extrait exploitable."""
@@ -654,13 +677,10 @@ def resume_de_secours(it: dict) -> str:
         t = re.sub(r"\s+", " ", x).strip()
         if len(t) < 40:
             continue
-        if len(t) > RESUME_MAX:
-            coupe = max(t.rfind(". ", 0, RESUME_MAX), t.rfind("? ", 0, RESUME_MAX), t.rfind("! ", 0, RESUME_MAX))
-            t = t[:coupe + 1] if coupe >= 40 else t[:RESUME_MAX].rsplit(" ", 1)[0] + "…"
-        return t
+        return coupe_phrase(t, RESUME_MAX)
     ctx = re.sub(r"\s+", " ", it.get("contexte") or "").strip()       # contexte écrit par la veille à partir des mêmes articles
     if len(ctx) >= 40:
-        return ctx if len(ctx) <= RESUME_MAX else ctx[:RESUME_MAX].rsplit(" ", 1)[0] + "…"
+        return coupe_phrase(ctx, RESUME_MAX)
     if (it.get("couverture") or {}).get("etat") in ("traite", "deja") and not it.get("liens"):
         return "Une édition de Scénario traite déjà ce sujet de fond."
     return ""
