@@ -338,12 +338,13 @@ class UneEtExportTest(unittest.TestCase):
         self.assertEqual([i["id"] for i in items if i["une"]], ["b"])
 
     def test_export_a_plat_champs_du_cahier_des_charges(self):
-        d = a.fusionner({}, veille(candidats=[cand("fr")], deja=[{"titre_brut": "Réforme du lycée : le chantier traîne", "edition_existante": ARCHIVES[0]["titre"]}]), ARCHIVES)
+        recentes = [{**ARCHIVES[0], "date": "2026-12-05"}]          # édition de moins de 3 jours : encore rattachée à l'actualité
+        d = a.fusionner({}, veille(candidats=[cand("fr")], deja=[{"titre_brut": "Réforme du lycée : le chantier traîne", "edition_existante": ARCHIVES[0]["titre"]}]), recentes)
         for e in a.export_plat(d):
             for cle in ("id", "titre", "domaine", "date", "resume", "source", "une", "scenario_existe", "scenario_url"):
                 self.assertIn(cle, e)
         publie = [e for e in a.export_plat(d) if e["scenario_existe"]]
-        self.assertEqual(publie[0]["scenario_url"], "archives/2026-12-02.html")
+        self.assertEqual(publie[0]["scenario_url"], "archives/2026-12-05.html")
 
     def test_tri_du_plus_recent_au_plus_ancien(self):
         x = [{"recent": "2026-12-06T01:00:00+00:00", "score": 1}, {"recent": "2026-12-06T09:00:00+00:00", "score": 1}]
@@ -358,9 +359,15 @@ class AncienneteTest(unittest.TestCase):
     def item(self, jour, date_edition):
         return {"date": jour, "couverture": {"etat": "traite", "date": date_edition, "titre": "x"}}
 
-    def test_edition_de_moins_de_30_jours_reste_rattachee(self):
-        r = a.verdict(self.item("2026-12-07", "2026-11-10"), dt.date(2026, 12, 7))
-        self.assertEqual(r["etat"], "traite")
+    def test_actualite_proche_du_scenario_reste_rattachee(self):
+        for jour in ("2026-12-02", "2026-12-04", "2026-12-05"):         # le jour même, ou jusqu'à 3 jours après
+            self.assertEqual(a.verdict(self.item(jour, "2026-12-02"), dt.date(2026, 12, 7))["etat"], "traite")
+
+    def test_fait_nouveau_bien_apres_le_scenario_n_en_reprend_pas_les_probabilites(self):
+        """Régression : « Lisnard rebat les cartes » (8 déc.) affichait le scénario du 2 déc. avec « Stable 45 % »."""
+        r = a.verdict(self.item("2026-12-08", "2026-12-02"), dt.date(2026, 12, 8))
+        self.assertEqual((r["etat"], r["date"]), ("ancien", "2026-12-02"))
+        self.assertNotIn("%", a.statut_scenario(r))
 
     def test_edition_de_plus_de_30_jours_n_est_plus_rattachee(self):
         r = a.verdict(self.item("2026-12-07", "2026-08-30"), dt.date(2026, 12, 7))
@@ -368,7 +375,7 @@ class AncienneteTest(unittest.TestCase):
         self.assertEqual(r["date"], "2026-08-30")
 
     def test_la_regle_se_compte_depuis_le_jour_de_l_actualite(self):
-        r = a.verdict(self.item("2026-09-15", "2026-08-30"), dt.date(2026, 12, 7))
+        r = a.verdict(self.item("2026-09-01", "2026-08-30"), dt.date(2026, 12, 7))
         self.assertEqual(r["etat"], "traite")
 
     def test_carte_ancienne_sans_scenario_ni_titre_ni_pastille(self):

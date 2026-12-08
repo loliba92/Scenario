@@ -790,10 +790,11 @@
   "une": false,
   "importance": "normale",
   "importance_note": null,
-  "scenario_existe": true,
-  "scenario_url": "archives/2026-12-02.html",
-  "scenario_statut": "publie",
-  "scenario_date": "2026-12-02"
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null,
+  "scenario_precedent_url": "archives/2026-12-02.html"
  },
  {
   "id": "budget-2027-sebastien-lecornu-en-passe-d-enclencher-une-serie-de-49-3-avec-le-so",
@@ -1733,10 +1734,11 @@
   "une": false,
   "importance": "normale",
   "importance_note": null,
-  "scenario_existe": true,
-  "scenario_url": "archives/2026-11-19.html",
-  "scenario_statut": "publie",
-  "scenario_date": "2026-11-19"
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null,
+  "scenario_precedent_url": "archives/2026-11-19.html"
  },
  {
   "id": "j-aurais-du-etre-plus-prudent-bouscule-par-les-senateurs-americains-jensen-huang",
@@ -1751,10 +1753,11 @@
   "une": false,
   "importance": "normale",
   "importance_note": null,
-  "scenario_existe": true,
-  "scenario_url": "archives/2026-11-19.html",
-  "scenario_statut": "publie",
-  "scenario_date": "2026-11-19"
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null,
+  "scenario_precedent_url": "archives/2026-11-19.html"
  },
  {
   "id": "l-arabie-saoudite-accuse-les-houthistes-d-avoir-frappe-le-centre-de-sa-capitale-",
@@ -1769,9 +1772,10 @@
   "une": false,
   "importance": "normale",
   "importance_note": null,
-  "scenario_existe": true,
-  "scenario_url": "archives/2026-11-16.html",
-  "scenario_statut": "publie",
-  "scenario_date": "2026-11-16"
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null,
+  "scenario_precedent_url": "archives/2026-11-16.html"
  }
 ]

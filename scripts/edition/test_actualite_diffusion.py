@@ -39,7 +39,7 @@ class AccueilTest(unittest.TestCase):
 
     def test_marque_scenario_prevu_ou_publie(self):
         pre = item("a", 5, couverture={"etat": "prevu", "date": "2026-12-09", "titre": "x"})
-        pub = item("b", 4, "sport", couverture={"etat": "traite", "date": "2026-12-03", "titre": "y"})
+        pub = item("b", 4, "sport", couverture={"etat": "traite", "date": "2026-12-05", "titre": "y"})
         bloc = d.bloc_accueil(donnees(pre, pub, item("c", 3, "economie-entreprises")))
         self.assertIn("Scénario prévu le 9 décembre", bloc)
         self.assertIn("Scénario publié", bloc)
@@ -135,8 +135,8 @@ class FluxTest(unittest.TestCase):
         self.assertEqual(d.rendre_flux(donnees(item("a", 5, en_clair=""))).count("<item>"), 0)
 
     def test_scenario_publie_donne_le_lien_de_l_edition(self):
-        xml_ = d.rendre_flux(donnees(item("a", 5, couverture={"etat": "traite", "date": "2026-12-03", "titre": "y"})))
-        self.assertIn("archives/2026-12-03.html", xml_)
+        xml_ = d.rendre_flux(donnees(item("a", 5, couverture={"etat": "traite", "date": "2026-12-05", "titre": "y"})))
+        self.assertIn("archives/2026-12-05.html", xml_)
 
     def test_edition_de_plus_de_30_jours_pas_de_lien(self):
         xml_ = d.rendre_flux(donnees(item("a", 5, couverture={"etat": "traite", "date": "2026-08-30", "titre": "y"})))

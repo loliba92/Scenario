@@ -82,7 +82,7 @@ VEILLE_VERS_MATIERE = {"geopolitique": "international", "france": "politique-ins
 ARCHIVES_VERS_MATIERE = {"geopolitique": "international", "economie": "economie-entreprises", "culture": "culture-divertissement",
                          "sciences": "sciences-environnement", "politique": "politique-institutions"}
 MAX_PAR_JOUR = 8                         # cartes visibles par jour ; les autres sont repliées
-ANCIENNETE_MAX = 30                      # au-delà, une édition ne se rattache plus à une actualité (jours)
+ANCIENNETE_MAX = 3                       # au-delà, l'actualité est postérieure au scénario : un fait nouveau, pas celui que le scénario évaluait (jours)
 RESUME_MAX = 260                         # une explication tient en 2 à 3 lignes
 UNE_FORCEE = ROOT / "data" / "actualite-une.json"   # optionnel : {"id": "…"} pour forcer le sujet « À la une »
 EXPORT = ROOT / "data" / "actualites.json"          # export à plat, un sujet par entrée
@@ -801,7 +801,7 @@ def verdict(item: dict, aujourdhui: dt.date) -> dict:
             jour = date_iso(item.get("date") or "")
         except (ValueError, TypeError):
             jour = aujourdhui
-        if (jour - date_iso(c["date"])).days > ANCIENNETE_MAX:     # édition trop ancienne : une nouvelle actualité, pas la même
+        if (jour - date_iso(c["date"])).days > ANCIENNETE_MAX:     # actualité survenue bien après le scénario : on n'affiche plus ses anciennes probabilités
             c = {"etat": "ancien", "date": c["date"], "titre": c.get("titre", "")}
     return c
 
