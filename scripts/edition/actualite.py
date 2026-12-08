@@ -192,6 +192,20 @@ def titre_complet(ref: str, prochains: list[dict], archives: list[dict]) -> str:
     return min(plus_longs, key=len) if plus_longs else ref
 
 
+def sujet_coherent(cand: dict, ref: str) -> bool:
+    """Le scénario rapproché parle-t-il bien de cette actualité ? Il faut au moins deux mots significatifs en commun
+    entre les titres de presse du sujet et le titre du scénario (un seul, comme « présidentielle », ne suffit pas)."""
+    textes = [cand.get("titre_brut") or ""] + [a.get("titre") or "" for a in articles_du_sujet(cand)]
+    cles = set().union(*(mots_cles(t) for t in textes))
+    return len(cles & mots_cles(ref)) >= 2
+
+
+def item_coherent(item: dict, ref: str) -> bool:
+    """Même contrôle sur une carte déjà enregistrée : titres de presse de la carte contre titre du scénario."""
+    textes = [item.get("titre") or "", item.get("titre_fr") or ""] + [l.get("titre") or "" for l in item.get("liens") or []]
+    return len(set().union(*(mots_cles(t) for t in textes)) & mots_cles(ref)) >= 2
+
+
 def couverture(cand: dict, prochains: list[dict], archives: list[dict]) -> dict:
     """Ce que Scénario fait de ce sujet. etat : prevu | traite | file | non."""
     dossier = cand.get("dossier") or {}
@@ -210,6 +224,8 @@ def couverture(cand: dict, prochains: list[dict], archives: list[dict]) -> dict:
     m = re.match(r"porte 4\s*:\s*doublon de\s*[«\"]\s*(.*?)\s*[»\"]?\s*$", motif)
     if m:
         ref = titre_complet(m.group(1), prochains, archives)
+        if not sujet_coherent(cand, ref):      # la veille a vu un « doublon » là où il n'y a que le même thème : pas de scénario associé
+            return {"etat": "non", "raison": "fait"}
         for e in archives:
             if (proche(e.get("titre", ""), ref) or proche(e.get("question", ""), ref)
                     or (e.get("titre_page") and proche(e["titre_page"], ref))):
@@ -757,8 +773,16 @@ def heure_paris(iso: str) -> str:
 def verdict(item: dict, aujourdhui: dt.date) -> dict:
     """Le drapeau, résolu à la date du jour : un scénario « prévu » dont le jour est passé devient « publié »."""
     c = dict(item.get("couverture") or {"etat": "non", "raison": "fait"})
+    if c.get("etat") in ("traite", "deja") and item.get("liens") and not item_coherent(item, c.get("titre", "")):
+        return {"etat": "non", "raison": "fait"}                  # rapprochement sans rapport réel avec cette actualité
     if c.get("etat") == "prevu" and c.get("date") and date_iso(c["date"]) <= aujourdhui:
-        c["etat"] = "traite"
+        publie = titre_page(date_iso(c["date"]).isoformat())      # l'édition de ce jour-là : est-ce bien ce sujet ?
+        if not publie:
+            pass                                                   # pas encore publiée : le scénario reste « prévu »
+        elif proche(publie, c.get("titre", "")):
+            c["etat"] = "traite"
+        else:                                                      # un autre sujet a été publié ce jour-là : le nôtre attend toujours
+            c = {"etat": "file", "date": None, "titre": c.get("titre", "")}
     if c.get("etat") == "traite" and c.get("date"):
         try:
             jour = date_iso(item.get("date") or "")
