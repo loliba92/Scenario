@@ -38,6 +38,7 @@ Les modèles sont des constantes en tête de chaque script ; l'historique des d�
 | `signaux.yml` | quotidien (cron-job.org) | `scripts/a_venir/verifier_resultats.py` | recherche : `deepseek/deepseek-v4-flash` ; confirmation indépendante : `google/gemini-3.7-flash` | Non — constantes `MODELE` et `MODELE_CONFIRMATION` |
 | `hot-topics.yml` | mar/ven, 19h UTC | `generate_hot_topics.py` | DeepSeek et Gemini (constante `HOT_TOPICS_MODEL`) | Non — `--model` en local |
 | `hot-topics.yml` — page publique « L'actualité » | quotidien (passage de la veille) | `actualite.py` | rédaction : `deepseek/deepseek-v4-flash` ; relecture indépendante : `google/gemini-3.7-flash` | Non — constantes `MODELE` et `MODELE_VERIF` |
+| `hot-topics.yml` — cadrage des photos de « L'actualité » | quotidien (passage de la veille), une seule fois par photo | `point_focal.py` | `google/gemini-3.7-flash` (lit l'image : il faut un modèle de vision, ce que DeepSeek ne fait pas ; coût d'environ 0,15 centime par photo) ; repli local sans modèle | Oui — variable d'environnement `OPENROUTER_MODEL_FOCAL` |
 | veille par flux — problématique (`--dossiers`) | manuel pour l'instant (`veille_flux.py`) | `veille_flux.py` | `deepseek/deepseek-v4-flash` | Oui — `--model` |
 | `hebdo.yml` | dimanche, 12h UTC | `generate_weekly_recap.py` | `google/gemini-3.7-flash` | Oui — input `model` |
 | `daily-preview.yml` — critique | quotidien, après le preview | `critique_preview.py` | `google/gemini-3.7-flash` | `--model` en local |
