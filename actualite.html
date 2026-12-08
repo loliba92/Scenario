@@ -629,17 +629,15 @@
   .nw-une .st{ padding:14px 24px 18px; }
   .st-l{ display:flex; align-items:center; gap:8px; font-family:"JetBrains Mono",monospace; font-size:.68rem; font-weight:600; letter-spacing:.06em; text-transform:uppercase; color:var(--paper-dim); }
   .st-l::before{ content:""; flex:none; width:7px; height:7px; border-radius:50%; background:currentColor; }
-  .st-publie .st-l{ color:var(--favorable); }
-  .st-prevu .st-l{ color:var(--gold); }
+  /* Fond du bloc : gris tant que le scénario n'est pas connu (prévu, en préparation, déjà traité, ancien) */
+  .st{ background:color-mix(in srgb,var(--paper-dim) 11%,var(--surface)); border-top-color:color-mix(in srgb,var(--paper-dim) 30%,transparent); }
   /* Scénario publié : fond teinté selon le scénario le plus probable de l'édition (vert favorable, bleu stable, rouge dégradé) */
   .st-favorable{ --sc:var(--favorable); } .st-stable{ --sc:var(--stable); } .st-degrade{ --sc:var(--degrade); }
   .st-publie.st-favorable, .st-publie.st-stable, .st-publie.st-degrade{ background:color-mix(in srgb,var(--sc) 16%,var(--surface)); border-top-color:color-mix(in srgb,var(--sc) 45%,transparent); }
   .st-publie.st-favorable .st-l, .st-publie.st-stable .st-l, .st-publie.st-degrade .st-l{ color:var(--sc); }
   .st-l{ flex-wrap:wrap; row-gap:2px; } .st-t, .st-p{ white-space:nowrap; } .st-p{ font-weight:700; }
   .st-p::before{ content:"·"; margin-right:8px; font-weight:400; }
-  .nw-liste .st-publie.st-favorable, .nw-liste .st-publie.st-stable, .nw-liste .st-publie.st-degrade{ background:none; border-top-color:transparent; }
   .nw[data-kind="favorable"]{ box-shadow:inset 3px 0 0 var(--favorable); } .nw[data-kind="stable"]{ box-shadow:inset 3px 0 0 var(--stable); } .nw[data-kind="degrade"]{ box-shadow:inset 3px 0 0 var(--degrade); }
-  .st-file .st-l{ color:var(--stable); }
   .st-q{ font-family:"Fraunces",Georgia,serif; font-size:.98rem; line-height:1.35; color:var(--paper); text-decoration:none; text-wrap:pretty; }
   a.st-q::after{ content:"\00a0→"; color:var(--gold); }
   a.st-q:hover{ color:var(--gold); }
@@ -655,7 +653,7 @@
   .nw-liste .nw-resume{ margin-top:4px; margin-bottom:0; font-size:.88rem; color:var(--paper-dim); }
   .nw-liste .nw-titre{ margin-bottom:0; }
   .nw-liste .nw-pied{ margin:8px 0 0; }
-  .nw-liste .st{ border-top:0; padding:8px 0 0; }
+  .nw-liste .st{ border-top:0; padding:8px 12px 10px; margin-top:10px; border-radius:8px; }
   .nw-liste .st-q{ font-family:inherit; font-size:.84rem; color:var(--paper-dim); }
 
   /* Photos : celle du média (crédit visible) ou celle de l'édition ; en haut des cartes, en vignette dans la liste */
