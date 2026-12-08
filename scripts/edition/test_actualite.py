@@ -31,18 +31,18 @@ class CouvertureTest(unittest.TestCase):
         self.assertEqual((r["etat"], r["date"]), ("prevu", "2026-12-09"))
 
     def test_doublon_d_une_edition_publiee_donne_traite(self):
-        c = cand("x", motif="porte 4 : doublon de « Présidentielle 2027 : la droite et le centre peuvent-ils s'unir ? »")
+        c = cand("x", "Présidentielle 2027 : la droite et le centre cherchent un candidat commun", motif="porte 4 : doublon de « Présidentielle 2027 : la droite et le centre peuvent-ils s'unir ? »")
         r = a.couverture(c, PROCHAINS, ARCHIVES)
         self.assertEqual((r["etat"], r["date"]), ("traite", "2026-12-02"))
 
     def test_doublon_d_un_sujet_en_file_sans_jour(self):
-        c = cand("x", motif="porte 4 : doublon de « Un sujet validé qui attend sa date dans la file »")
+        c = cand("x", "Un sujet validé qui attend sa date", motif="porte 4 : doublon de « Un sujet validé qui attend sa date dans la file »")
         with unittest.mock.patch.object(a, "titres_file", return_value=["Un sujet validé qui attend sa date dans la file"]):
             self.assertEqual(a.couverture(c, PROCHAINS, ARCHIVES)["etat"], "file")
 
     def test_titre_coupe_dans_le_motif_est_restitue_en_entier(self):
         entier = "Nvidia & puces IA : la demande mondiale en puissance de calcul peut-elle continuer sur ce rythme ?"
-        c = cand("x", motif="porte 4 : doublon de « " + entier[:89] + " »")
+        c = cand("x", "Nvidia : la demande mondiale en puissance de calcul", motif="porte 4 : doublon de « " + entier[:89] + " »")
         with unittest.mock.patch.object(a, "titres_file", return_value=[entier]):
             self.assertEqual(a.couverture(c, PROCHAINS, ARCHIVES)["titre"], entier)
 
@@ -58,9 +58,46 @@ class CouvertureTest(unittest.TestCase):
             self.assertEqual((r["etat"], r["raison"]), ("non", raison))
 
     def test_prevu_dont_le_jour_est_passe_devient_publie(self):
-        item = {"couverture": {"etat": "prevu", "date": "2026-12-09", "titre": "x"}}
+        titre = "La présidentielle 2027 peut-elle changer de date à cause du 1er-Mai ?"
+        item = {"couverture": {"etat": "prevu", "date": "2026-12-09", "titre": titre}}
         self.assertEqual(a.verdict(item, dt.date(2026, 12, 8))["etat"], "prevu")
-        self.assertEqual(a.verdict(item, dt.date(2026, 12, 10))["etat"], "traite")
+        with unittest.mock.patch.object(a, "titre_page", return_value=titre):
+            self.assertEqual(a.verdict(item, dt.date(2026, 12, 10))["etat"], "traite")
+
+    def test_prevu_remplace_par_un_autre_sujet_ne_devient_pas_publie(self):
+        """Régression du 8 décembre : Ebola était « prévu », l'édition du jour parlait de l'Ukraine."""
+        item = {"couverture": {"etat": "prevu", "date": "2026-12-08", "titre": "Ebola en RDC : les violences armées vont-elles rendre l'épidémie incontrôlable ?"}}
+        with unittest.mock.patch.object(a, "titre_page", return_value="Ukraine-Russie : les pourparlers d'Abou Dhabi peuvent-ils aboutir à un accord de paix ?"):
+            c = a.verdict(item, dt.date(2026, 12, 9))
+        self.assertEqual((c["etat"], c["date"]), ("file", None))
+
+    def test_prevu_sans_edition_publiee_reste_prevu(self):
+        item = {"couverture": {"etat": "prevu", "date": "2026-12-08", "titre": "Un sujet"}}
+        with unittest.mock.patch.object(a, "titre_page", return_value=""):
+            self.assertEqual(a.verdict(item, dt.date(2026, 12, 8))["etat"], "prevu")
+
+    def test_un_seul_mot_commun_ne_fait_pas_un_doublon(self):
+        c = cand("x", "Réforme des retraites : que proposent les candidats à la présidentielle de 2027 ?",
+                 motif="porte 4 : doublon de « Présidentielle 2027 : la droite et le centre peuvent-ils s'unir ? »")
+        self.assertEqual(a.couverture(c, PROCHAINS, ARCHIVES)["etat"], "non")
+
+
+class AuditAssociationsTest(unittest.TestCase):
+    def test_donnees_reelles_du_site_sans_association_douteuse(self):
+        """Garde-fou : la page publiée ne doit montrer aucun scénario qui n'a pas de rapport avec l'actualité."""
+        donnees = a.charger_json(a.HISTORIQUE, {"jours": {}})
+        self.assertEqual(a.audit_associations(donnees, a.dt.date.fromisoformat(donnees.get("genere_le") or "2026-01-01")), [])
+
+    def test_l_audit_reperait_l_erreur_du_8_decembre(self):
+        item = {"id": "e", "titre": "Ebola en RDC", "liens": [], "couverture": {"etat": "traite", "date": "2026-12-08", "titre": "Ebola en RDC : les violences armées vont-elles rendre l'épidémie incontrôlable ?"}}
+        with unittest.mock.patch.object(a, "titre_page", return_value="Ukraine-Russie : les pourparlers d'Abou Dhabi peuvent-ils aboutir ?"):
+            pb = a.audit_associations({"jours": {"2026-12-08": [item]}}, a.dt.date(2026, 12, 9))
+        self.assertTrue(pb)
+
+    def test_scenario_prevu_a_deux_dates_est_signale(self):
+        c = lambda d: {"id": d, "titre": "Sujet", "liens": [], "couverture": {"etat": "prevu", "date": d, "titre": "Le même scénario prévu"}}
+        pb = a.audit_associations({"jours": {"2026-12-06": [c("2026-12-09"), c("2026-12-10")]}}, a.dt.date(2026, 12, 8))
+        self.assertTrue(any("deux dates" in x for x in pb))
 
 
 class HistoriqueTest(unittest.TestCase):
@@ -208,7 +245,7 @@ class DoublonSouplesTest(unittest.TestCase):
         self.assertFalse(a.proche("Gaia dévoile une carte de la galaxie", "Budget 2027 : le RN prêt à laisser passer le projet"))
 
     def test_doublon_introuvable_jamais_a_venir(self):
-        c = cand("x", "Un sujet", decision="écarté", motif="porte 4 : doublon de « Titre totalement inconnu des archives publiées »")
+        c = cand("x", "Titre totalement inconnu des archives", decision="écarté", motif="porte 4 : doublon de « Titre totalement inconnu des archives publiées »")
         r = a.couverture(c, [], ARCHIVES)
         self.assertEqual(r["etat"], "deja")
         self.assertIn("Déjà traité sur Scénario", a.statut_scenario(r))
