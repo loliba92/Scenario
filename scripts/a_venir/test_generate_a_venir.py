@@ -58,7 +58,7 @@ class T(unittest.TestCase):
 
     def test_page_complete_sans_probabilite(self):
         h = g.page(g.charger(), date(2026, 11, 10))
-        self.assertIn("<h1>Du scénario au réel</h1>", h)
+        self.assertIn("<h1>Les signaux à surveiller</h1>", h)
         self.assertNotIn("{{", h)
         self.assertIn('href="a-venir.html" aria-current="page"', h)
         # Aucune probabilité sur les rendez-vous à venir. La section « Déjà arrivés » peut en revanche
@@ -180,7 +180,7 @@ class TestAccueil(unittest.TestCase):
         h = accueil.bloc(date(2026, 11, 10))
         self.assertLessEqual(h.count('class="avh-point"'), 5)
         self.assertGreater(h.count('class="avh-point"'), 0)
-        self.assertIn("Calendrier des signaux", h)
+        self.assertIn("Les signaux à surveiller", h)
         self.assertIn('href="a-venir.html#rv-', h)
         self.assertTrue(h.startswith(accueil.START) and h.endswith(accueil.END))
 
@@ -227,7 +227,7 @@ class TestAccueil(unittest.TestCase):
     def test_bloc_titre_et_lien_tout_voir(self):
         import accueil
         h = accueil.bloc(date(2026, 11, 10))
-        self.assertIn('<h2 class="section-label" id="t-av">Calendrier des signaux</h2>', h)
+        self.assertIn('<h2 class="section-label" id="t-av">Les signaux à surveiller</h2>', h)
         self.assertEqual(h.count('href="a-venir.html"'), 1)
         self.assertTrue(h.startswith(accueil.START) and h.endswith(accueil.END))
 

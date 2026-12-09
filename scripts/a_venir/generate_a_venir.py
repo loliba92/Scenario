@@ -29,9 +29,9 @@ ICONES = {
     "Culture": '<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M10 9l5 3-5 3z"/><path d="M7 5v14M17 5v14" opacity=".35"/>',
 }
 MAX_PASSES = 12
-TITRE = "Du scénario au réel — les rendez-vous à surveiller — Scénario"
-DESCRIPTION = ("Les rendez-vous à surveiller relevés dans nos éditions, du plus proche au plus lointain, "
-               "avec les éditions concernées.")
+TITRE = "Les signaux à surveiller — Scénario"
+DESCRIPTION = ("Les signaux à surveiller relevés dans nos éditions, du plus proche au plus lointain, "
+               "avec les scénarios concernés.")
 
 
 def esc(t):
@@ -362,7 +362,7 @@ def filtres(prochains, a_verifier, resolus):
     entonnoir = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16l-6 7.5V19l-4-2v-4.5z"/></svg>'
     h = ('<div class="filtres" hidden role="group" aria-label="Filtrer les rendez-vous"><div class="frang"><div class="onglets">'
          + bouton("periode", "tous", "Tous", len(tous), classe="onglet")
-         + bouton("periode", "avenir", "À venir", len(prochains), classe="onglet")
+         + bouton("periode", "avenir", "À surveiller", len(prochains), classe="onglet")
          + bouton("periode", "passe", "Déjà arrivés", len(a_verifier) + len(resolus[:MAX_PASSES]), classe="onglet")
          + '</div><button type="button" class="fbtn" aria-expanded="false" aria-controls="fdetails">'
          + entonnoir + 'Filtrer<span class="fb" hidden></span></button></div>'
@@ -382,9 +382,8 @@ def filtres(prochains, a_verifier, resolus):
 
 
 def contenu(rendez_vous, jour, racine=RACINE):
-    h = ('<section class="hero contact-hero"><div class="wrap"><p class="eyebrow">À venir</p>'
-         '<h1>Du scénario au réel</h1><p class="dek">Les rendez-vous que nos éditions nous demandent de surveiller. '
-         'Quand la date passe, la réponse s\'affiche ici.</p></div></section>\n')
+    h = ('<section class="hero contact-hero"><div class="wrap"><p class="eyebrow">Signaux</p>'
+         '<h1>Les signaux à surveiller</h1><p class="dek">Les dates qui diront quel scénario se réalise. Quand la date passe, la réponse s\'affiche ici.</p></div></section>\n')
     h += '<section class="body-section av"><div class="wrap">'
     prochains = a_venir(rendez_vous, jour)
     a_verifier, resolus = passes(rendez_vous, jour)

@@ -64,6 +64,14 @@ class CouvertureTest(unittest.TestCase):
         with unittest.mock.patch.object(a, "titre_page", return_value=titre):
             self.assertEqual(a.verdict(item, dt.date(2026, 12, 10))["etat"], "traite")
 
+    def test_titre_reformule_a_la_publication_reste_le_meme_sujet(self):
+        """Régression du 9 décembre : le titre prévu et le titre publié ne partageaient qu'un mot, la carte restait « à venir »."""
+        item = {"titre": "Bruno Retailleau saisit le Conseil constitutionnel sur les dates de la présidentielle",
+                "titre_fr": "Bruno Retailleau saisit le Conseil constitutionnel sur les dates de la présidentielle",
+                "couverture": {"etat": "prevu", "date": "2026-12-09", "titre": "La présidentielle 2027 peut-elle changer de date à cause du 1er-Mai ?"}}
+        with unittest.mock.patch.object(a, "titre_page", return_value="Présidentielle 2027 : Retailleau veut décaler le second tour du 1er-Mai"):
+            self.assertEqual(a.verdict(item, dt.date(2026, 12, 9))["etat"], "traite")
+
     def test_prevu_remplace_par_un_autre_sujet_ne_devient_pas_publie(self):
         """Régression du 8 décembre : Ebola était « prévu », l'édition du jour parlait de l'Ukraine."""
         item = {"couverture": {"etat": "prevu", "date": "2026-12-08", "titre": "Ebola en RDC : les violences armées vont-elles rendre l'épidémie incontrôlable ?"}}

@@ -884,6 +884,12 @@ def heure_paris(iso: str) -> str:
     return f"{local.hour} h {local.minute:02d}"
 
 
+def meme_sujet(item: dict, publie: str, prevu: str) -> bool:
+    """Le titre publié désigne bien le sujet prévu : titres proches, ou titre reformulé à la publication mais toujours
+    celui de la carte (au moins deux mots en commun avec la presse) et du scénario prévu (au moins un)."""
+    return proche(publie, prevu) or (item_coherent(item, publie) and bool(mots_cles(publie) & mots_cles(prevu)))
+
+
 def verdict(item: dict, aujourdhui: dt.date) -> dict:
     """Le drapeau, résolu à la date du jour : un scénario « prévu » dont le jour est passé devient « publié »."""
     c = dict(item.get("couverture") or {"etat": "non", "raison": "fait"})
@@ -893,8 +899,9 @@ def verdict(item: dict, aujourdhui: dt.date) -> dict:
         publie = titre_page(date_iso(c["date"]).isoformat())      # l'édition de ce jour-là : est-ce bien ce sujet ?
         if not publie:
             pass                                                   # pas encore publiée : le scénario reste « prévu »
-        elif proche(publie, c.get("titre", "")):
+        elif meme_sujet(item, publie, c.get("titre", "")):
             c["etat"] = "traite"
+            c["titre"] = publie           # le titre réellement publié remplace le titre prévu. Même sujet, titre reformulé (ex. « peut-elle changer de date ? » devenu « veut décaler le second tour »)
         else:                                                      # un autre sujet a été publié ce jour-là : le nôtre attend toujours
             c = {"etat": "file", "date": None, "titre": c.get("titre", "")}
     if c.get("etat") == "traite" and c.get("date"):
@@ -923,7 +930,7 @@ def audit_associations(donnees: dict, aujourdhui: dt.date) -> list[str]:
             ref = c.get("titre", "")
             if c["etat"] == "traite" and c.get("date"):
                 page = titre_page(date_iso(c["date"]).isoformat())
-                if page and not proche(page, ref):
+                if page and not meme_sujet(it, page, ref):
                     problemes.append(f"{jour} « {nom} » : l'édition du {c['date']} parle de « {page[:70]} », pas de « {ref[:70]} »")
             if ref and it.get("liens") and not item_coherent(it, ref) and c["etat"] in ("traite", "deja"):
                 problemes.append(f"{jour} « {nom} » : aucun rapport net avec « {ref[:70]} »")

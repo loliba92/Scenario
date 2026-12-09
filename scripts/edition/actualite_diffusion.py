@@ -99,7 +99,7 @@ def _marque_scenario(it: dict, aujourdhui: dt.date) -> str:
     if c["etat"] == "prevu" and c.get("date"):
         return f"Scénario en préparation pour le {a.date_iso(c['date']).day} {a.MOIS[a.date_iso(c['date']).month - 1]}"
     if c["etat"] == "file":
-        return "Scénario à venir"
+        return "Scénario en préparation"
     return ""
 
 
