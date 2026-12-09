@@ -67,7 +67,8 @@ jobs:
             git fetch origin main
             git reset --hard origin/main
             python3 scripts/edition/sujets.py "$ACTION" "$IDS"
-            git add data/sujets.json sujets-prioritaires.md data/sujets-retires.json
+            python3 scripts/edition/generate_hot_topics.py --rafraichir-carte || echo "Carte du tableau de bord non rafraîchie (non bloquant)."
+            git add data/sujets.json sujets-prioritaires.md data/sujets-retires.json dashboard.html
             if git diff --cached --quiet; then
               echo "Aucun changement — rien à committer."
               exit 0
