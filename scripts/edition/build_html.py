@@ -28,6 +28,7 @@ Ces limites sont un choix explicite du prototype, pas un oubli — à traiter
 séparément si la Phase 1 est validée.
 """
 import html
+import unicodedata
 import re
 import sys
 from datetime import date, datetime, timedelta
@@ -1267,6 +1268,7 @@ DOMAIN_THEME_SLUGS = {
     "Culture": "culture-divertissement",
     "Economie Mondiale": "economie-entreprises",
     "International": "international",
+    "Geopolitique": "international",
     "Politique Institutions": "politique-institutions",
     "Sciences": "sciences-environnement",
     "Tech Numerique": "tech-numerique",
@@ -1314,7 +1316,7 @@ def build_featured_article(article, lang="fr", theme_link_base=None):
     if theme_link_base and article.get("domain"):
         slug = DOMAIN_THEME_SLUGS.get(article["domain"])
         if slug:
-            domain_link_html = f'\n    <a class="cross-link" href="{theme_link_base}{slug}.html">Voir tous les sujets «&nbsp;{display_domain(article["domain"])}&nbsp;»&nbsp;→</a>'
+            domain_link_html = f'\n    <a class="cross-link" href="{theme_link_base}{slug}.html">Voir tous les scénarios «&nbsp;{display_domain(article["domain"])}&nbsp;»&nbsp;→</a>'
     question_html = (
         f'\n        <p class="featured-article-question">{article["question"]}</p>'
         if article.get("question") else ""
@@ -1339,6 +1341,21 @@ def build_featured_article(article, lang="fr", theme_link_base=None):
 SCENARIO_NOMS = {"favorable": "Favorable", "stable": "Stable", "degrade": "Dégradé"}
 
 
+def theme_slug_du_domaine(domain):
+    """Page thème d'un domaine, qu'il soit écrit « Politique Institutions » (brief) ou « Politique & institutions » (page publiée)."""
+    slug = DOMAIN_THEME_SLUGS.get(domain)
+    if slug:
+        return slug
+    def cle(t):
+        t = unicodedata.normalize("NFD", t or "").lower()
+        return " ".join(re.findall(r"[a-z0-9]+", "".join(c for c in t if not unicodedata.combining(c)).replace("&", " ")))
+    cible = cle(domain)
+    for sl, lib in THEME_SLUG_LABELS.items():
+        if cible in (cle(lib), cle(sl)):
+            return sl
+    return None
+
+
 def build_dernier_scenario(article, theme_link_base=None):
     """Accueil FR (proposition A, 7 décembre 2026) : « Le dernier scénario ». Image à gauche ; à droite le domaine,
     le titre, la question, puis les trois scénarios avec leur probabilité en barre, et « Lire le scénario ».
@@ -1356,9 +1373,10 @@ def build_dernier_scenario(article, theme_link_base=None):
         barres = f'\n      <ul class="hs-sc" aria-label="Les trois scénarios et leur probabilité">{lignes}</ul>'
     domaine = ""
     if theme_link_base and article.get("domain"):
-        slug = DOMAIN_THEME_SLUGS.get(article["domain"])
+        slug = theme_slug_du_domaine(article["domain"])
         if slug:
-            domaine = f'\n      <a class="hs-dom" href="{theme_link_base}{slug}.html">Tous les sujets «&nbsp;{display_domain(article["domain"])}&nbsp;»</a>'
+            nom = THEME_SLUG_LABELS.get(slug) or display_domain(article["domain"])
+            domaine = f'\n      <a class="hs-dom" href="{theme_link_base}{slug}.html">Tous les scénarios «&nbsp;{nom}&nbsp;»</a>'
     return f'''<section class="featured-article" id="dernier-scenario">
   <div class="wrap hs-une">
     <a class="hs-img" href="{lien}" tabindex="-1" aria-hidden="true"><img src="{article["image_url"]}" alt="" fetchpriority="high"></a>
@@ -1487,7 +1505,7 @@ def build_home_hero():
 </section>"""
 
 
-HOME_H1 = "Un sujet d'actualité par jour, trois scénarios chiffrés : favorable, stable, dégradé."
+HOME_H1 = "Une actualité par jour, trois scénarios chiffrés : favorable, stable, dégradé."
 
 
 def build_home_h1():

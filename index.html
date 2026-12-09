@@ -2579,9 +2579,13 @@
   /* ---- Accueil « éditorial » (proposition A choisie le 7 décembre 2026) : dernier scénario, actualité | signaux, précédents ---- */
   #dernier-scenario, #actualite-accueil, #a-venir, #dernieres-editions{ scroll-margin-top:124px; }   /* sous l'en-tête collant (110 px) */
   section.featured-article#dernier-scenario{ padding:30px 0 34px; border-top:0; }
-  .hs-une{ display:grid; grid-template-columns:1.05fr 1fr; gap:32px; align-items:center; }
-  .hs-img{ display:block; }
-  .hs-img img{ width:100%; aspect-ratio:4/3; object-fit:cover; border-radius:14px; display:block; }
+  /* Photo du sujet en fond du bloc, sur toute la largeur, sous un voile sombre qui garde le texte lisible (9 décembre 2026) */
+  section.featured-article#dernier-scenario{ position:relative; overflow:hidden; isolation:isolate; padding:56px 0 60px; }
+  .hs-une{ display:block; }
+  .hs-img{ position:absolute; inset:0; z-index:-1; display:block; }
+  .hs-img img{ width:100%; height:100%; object-fit:cover; object-position:50% 40%; display:block; }
+  .hs-img::after{ content:""; position:absolute; inset:0; background:linear-gradient(90deg, rgba(16,21,28,.96) 0%, rgba(16,21,28,.88) 42%, rgba(16,21,28,.45) 100%); }
+  .hs-corps{ max-width:36rem; }
   .hs-corps .hs-lab{ color:var(--gold); margin:0 0 10px; font-size:.72rem; }
   .hs-meta{ font-family:"JetBrains Mono",monospace; font-size:.68rem; letter-spacing:.08em; text-transform:uppercase; color:var(--paper-dim); margin:0 0 8px; }
   .hs-titre{ font-family:"Fraunces",Georgia,serif; font-weight:600; font-size:2.2rem; line-height:1.12; margin:0 0 12px; text-wrap:balance; }
@@ -2625,8 +2629,9 @@
 
   @media (max-width:760px){
     #dernier-scenario, #actualite-accueil, #a-venir, #dernieres-editions{ scroll-margin-top:16px; }   /* en-tête non collant sur téléphone */
-    section.featured-article#dernier-scenario{ padding:20px 0 28px; }
-    .hs-une, .home-duo-grille{ grid-template-columns:1fr; gap:22px; }
+    section.featured-article#dernier-scenario{ padding:28px 0 32px; }
+    .hs-img::after{ background:linear-gradient(180deg, rgba(16,21,28,.82) 0%, rgba(16,21,28,.92) 100%); }
+    .home-duo-grille{ grid-template-columns:1fr; gap:34px; }
     .home-duo-grille{ gap:34px; }
     .hs-titre{ font-size:1.65rem; }
     .hp-liste{ grid-template-columns:1fr 1fr; gap:14px; }
@@ -2687,7 +2692,7 @@
 </div>
 </div>
 
-<section class="home-h1" aria-label="Présentation"><div class="wrap"><h1>Un sujet d'actualité par jour, trois scénarios chiffrés : favorable, stable, dégradé.</h1></div></section>
+<section class="home-h1" aria-label="Présentation"><div class="wrap"><h1>Une actualité par jour, trois scénarios chiffrés : favorable, stable, dégradé.</h1></div></section>
 
 <section class="featured-article" id="dernier-scenario">
   <div class="wrap hs-une">
@@ -2698,7 +2703,8 @@
       <h3 class="hs-titre"><a href="archives/2026-12-09.html">Présidentielle 2027&nbsp;: Retailleau veut décaler le second tour du 1er-Mai</a></h3>
       <p class="hs-q">Le Conseil constitutionnel peut-il avancer les dates de la présidentielle 2027 pour éviter le chevauchement avec le 1er-Mai&nbsp;?</p>
       <ul class="hs-sc" aria-label="Les trois scénarios et leur probabilité"><li class="hs-favorable"><span class="hs-nom">Favorable</span><span class="hs-barre" aria-hidden="true"><i style="width:30%"></i></span><span class="hs-p">30&nbsp;%</span><span class="hs-t">Le Conseil constitutionnel avance l'élection présidentielle aux 11 et 25 avril 2027</span></li><li class="hs-stable"><span class="hs-nom">Stable</span><span class="hs-barre" aria-hidden="true"><i style="width:50%"></i></span><span class="hs-p">50&nbsp;%</span><span class="hs-t">Le Conseil constitutionnel rejette la saisine et maintient le scrutin au 2 mai 2027</span></li><li class="hs-degrade"><span class="hs-nom">Dégradé</span><span class="hs-barre" aria-hidden="true"><i style="width:20%"></i></span><span class="hs-p">20&nbsp;%</span><span class="hs-t">Le rejet de la saisine provoque une crise politique et fragilise le scrutin</span></li></ul>
-      <div class="hs-actions"><a class="hs-cta" href="archives/2026-12-09.html">Lire le scénario <span aria-hidden="true">→</span></a></div>
+      <div class="hs-actions"><a class="hs-cta" href="archives/2026-12-09.html">Lire le scénario <span aria-hidden="true">→</span></a>
+      <a class="hs-dom" href="themes/politique-institutions.html">Tous les scénarios «&nbsp;Politique & institutions&nbsp;»</a></div>
     </div>
   </div>
 </section>
@@ -2706,7 +2712,7 @@
 <!-- themes:start -->
 <section class="th-home" id="themes-accueil" aria-labelledby="t-thh"><div class="wrap">
 <div class="thh-entete"><h2 class="section-label" id="t-thh">Les thèmes du moment<span class="thh-sous"> · 6 derniers jours</span></h2><a class="thh-tout" href="actualite.html#themes">Tout voir →</a></div>
-<p class="thh-intro">Les sujets qui reviennent le plus dans la presse. Touchez un thème pour voir ses actualités.</p>
+<p class="thh-intro">Les actualités qui reviennent le plus dans la presse. Touchez un thème pour les voir.</p>
 <ol class="thh-liste"><li><a class="thh-l" href="actualite.html?theme=trump-et-etats-unis" aria-label="Trump et États-Unis, 13 actualités en 6 jours ; en baisse : voir ces actualités"><span class="thh-nom">Trump et États-Unis</span><span class="thh-tend baisse">↓ en baisse</span><span class="thh-barre" aria-hidden="true"><i style="width:100%"></i></span><span class="thh-n">13</span></a></li><li><a class="thh-l" href="actualite.html?theme=climat-et-meteo" aria-label="Climat et météo, 9 actualités en 6 jours ; en hausse : voir ces actualités"><span class="thh-nom">Climat et météo</span><span class="thh-tend hausse">↑ en hausse</span><span class="thh-barre" aria-hidden="true"><i style="width:69%"></i></span><span class="thh-n">9</span></a></li><li><a class="thh-l" href="actualite.html?theme=intelligence-artificielle" aria-label="Intelligence artificielle, 7 actualités en 6 jours ; en baisse : voir ces actualités"><span class="thh-nom">Intelligence artificielle</span><span class="thh-tend baisse">↓ en baisse</span><span class="thh-barre" aria-hidden="true"><i style="width:54%"></i></span><span class="thh-n">7</span></a></li><li><a class="thh-l" href="actualite.html?theme=budget-de-la-france" aria-label="Budget de la France, 6 actualités en 6 jours ; en hausse : voir ces actualités"><span class="thh-nom">Budget de la France</span><span class="thh-tend hausse">↑ en hausse</span><span class="thh-barre" aria-hidden="true"><i style="width:46%"></i></span><span class="thh-n">6</span></a></li><li><a class="thh-l" href="actualite.html?theme=extreme-droite-en-europe" aria-label="Extrême droite en Europe, 5 actualités en 6 jours ; stable : voir ces actualités"><span class="thh-nom">Extrême droite en Europe</span><span class="thh-tend stable">→ stable</span><span class="thh-barre" aria-hidden="true"><i style="width:38%"></i></span><span class="thh-n">5</span></a></li><li><a class="thh-l" href="actualite.html?theme=proche-orient" aria-label="Proche-Orient, 5 actualités en 6 jours ; stable : voir ces actualités"><span class="thh-nom">Proche-Orient</span><span class="thh-tend stable">→ stable</span><span class="thh-barre" aria-hidden="true"><i style="width:38%"></i></span><span class="thh-n">5</span></a></li><li><a class="thh-l" href="actualite.html?theme=presidentielle-2027" aria-label="Présidentielle 2027, 5 actualités en 6 jours ; stable : voir ces actualités"><span class="thh-nom">Présidentielle 2027</span><span class="thh-tend stable">→ stable</span><span class="thh-barre" aria-hidden="true"><i style="width:38%"></i></span><span class="thh-n">5</span></a></li><li><a class="thh-l" href="actualite.html?theme=ukraine-et-russie" aria-label="Ukraine et Russie, 5 actualités en 6 jours ; en baisse : voir ces actualités"><span class="thh-nom">Ukraine et Russie</span><span class="thh-tend baisse">↓ en baisse</span><span class="thh-barre" aria-hidden="true"><i style="width:38%"></i></span><span class="thh-n">5</span></a></li></ol>
 <a class="thh-suite" href="actualite.html#themes">et 2 autres thèmes →</a><p class="thh-note">Nombre d'actualités relevées dans la presse par la veille de Scénario, du 4 décembre au 9 décembre.</p>
 </div></section>
