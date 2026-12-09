@@ -1,7 +1,7 @@
 {
   "version": 2,
   "meta": {
-    "md_sha256": "ec4c20e0d1192a26b421c2a837981f0404388484832142e918ec2e097eae95ec"
+    "md_sha256": "82049f8cb52ea6c250af03b5fb9f40f71c089ec422b772a99bccef5f928524f2"
   },
   "preambule": "# Sujets prioritaires — Scénario\n\nCe fichier pilote le choix des sujets. **Avant l'auto-sélection**, la routine lit ce fichier :\nelle prend le **premier sujet non coché** de la section qui correspond au **registre du jour**,\nle traite (en gardant le format et les restrictions habituelles), puis **coche la case**.\nSi la section du jour est vide ou tout est coché → elle repasse en **auto-sélection normale**.\n\n**Comment l'utiliser :**\n- L'ordre = l'ordre de priorité (le sujet le plus haut est traité en premier).\n- `- [ ]` = à traiter · `- [x]` = déjà publié (la routine coche toute seule).\n- Ajoute / réordonne / supprime des lignes quand tu veux.\n- Une ligne dans « 🔥 Priorité absolue » passe **avant tout**, quel que soit le jour.\n\n> **Règle d'or — ne jamais l'oublier.** Chaque sujet est une **problématique à issue ouverte**, avec **3 scénarios derrière** (favorable / stable / dégradé). L'accroche peut être courte et percutante pour attraper le lecteur, mais la question posée doit **toujours pouvoir se trancher en trois scénarios chiffrés** — sinon, ce n'est pas un sujet pour Scénario.\n\n**Chaque sujet est un DOSSIER** (depuis le 1er octobre 2026) : sous sa ligne, des commentaires étiquetés donnent son\n`id`, son `contexte` (ce qui se passe, à vérifier), son `rationnel` (pourquoi ce sujet, pourquoi l'issue est ouverte),\nses `mots-clés` (de quoi chercher les articles), ses scénarios en brouillon, ses pistes de sources. Quand tu retiens un\nsujet : recopie son `id` exact dans `sujet.origine_id` du brief, lance tes recherches avec ses mots-clés, et vérifie ses\nfaits (jamais recopiés sans confirmation). `python scripts/edition/sujets.py prochain` affiche le dossier du sujet du jour.\n\n---",
   "sections": [
@@ -624,6 +624,51 @@
           "publie_le": "2026-11-17",
           "edition": "2026-11-17",
           "enrichi_le": "2026-11-10"
+        },
+        {
+          "type": "sujet",
+          "id": "geopolitique-ulrich-siegmund-elu-en-saxe-anhalt-l-extreme",
+          "titre": "Ulrich Siegmund élu en Saxe-Anhalt : l'extrême droite allemande va-t-elle gouverner ?",
+          "question": "L'élection d'Ulrich Siegmund (AfD) à la tête de la Saxe-Anhalt va-t-elle ouvrir la voie à une participation de l'extrême droite dans d'autres gouvernements régionaux allemands d'ici les élections fédérales de 2029 ?",
+          "tag": "Géopolitique",
+          "statut": "a_traiter",
+          "validation": "valide",
+          "contexte": "Le 8 décembre 2026, Ulrich Siegmund, candidat du parti d'extrême droite Alternative für Deutschland (AfD), a été élu ministre-président du Land de Saxe-Anhalt au deuxième tour de vote avec 44 voix. C'est la première fois depuis 1945 qu'un parti d'extrême droite prend la tête d'un gouvernement régional en Allemagne. Siegmund était arrivé en tête lors des élections régionales du 6 septembre 2026.",
+          "rationnel": "La question : L'élection d'Ulrich Siegmund (AfD) à la tête de la Saxe-Anhalt va-t-elle ouvrir la voie à une participation de l'extrême droite dans d'autres gouvernements régionaux allemands d'ici les élections fédérales de 2029 ? L'issue est ouverte car c'est une première depuis 1945, mais le cordon sanitaire des autres partis (CDU, SPD, Verts) reste fort dans le reste du pays. Le scénario favorable (normalisation et alliances) dépend de la capacité de l'AfD à modérer son discours et à trouver des partenaires de coalition ; le scénario stable (isolement maintenu) repose sur le maintien du cordon sanitaire ; le scénario dégradé (contagion à d'autres Länder) pourrait survenir si l'AfD gagne d'autres élections régionales. Pour un lecteur français, cela indique un basculement possible de l'équilibre politique allemand, avec des conséquences sur les politiques européennes.",
+          "angle": null,
+          "a_verifier": "Vérifier le nombre exact de voix au premier tour, la composition du parlement régional de Saxe-Anhalt, et les réactions officielles des autres partis (CDU, SPD, Verts).",
+          "mots_cles": [
+            "Ulrich Siegmund",
+            "AfD",
+            "Saxe-Anhalt",
+            "extrême droite allemande",
+            "ministre-président",
+            "élections régionales 2026",
+            "cordon sanitaire"
+          ],
+          "scenarios": {
+            "favorable": "L'AfD réussit à former une coalition avec un parti traditionnel (CDU ou FDP) dans un autre Land d'ici 2028, normalisant sa participation au pouvoir. Un sondage national donne l'AfD à plus de 25 % des intentions de vote.",
+            "stable": "L'AfD reste isolée dans les autres Länder, et le cordon sanitaire tient. Siegmund gouverne seul ou avec une coalition fragile, sans élargir son influence au-delà de la Saxe-Anhalt.",
+            "degrade": "L'AfD remporte une élection régionale dans un autre Land (ex : Brandebourg, Thuringe) d'ici 2028, et un parti traditionnel accepte de coaliser, brisant le cordon sanitaire à l'échelle nationale."
+          },
+          "echeance": null,
+          "sources": [
+            {
+              "titre": "Le Monde — Saxe-Anhalt : Ulrich Siegmund, candidat du parti d’extrême droite AfD, élu à la tête du Land, une première en Allemagne depuis 1945",
+              "url": "https://www.lemonde.fr/international/article/2026/12/08/saxe-anhalt-ulrich-siegmund-candidat-du-parti-d-extreme-droite-afd-elu-a-la-tete-du-land-une-premiere-en-allemagne-depuis-1945_6819455_3211.html"
+            },
+            {
+              "titre": "Libération — Ulrich Siegmund, le visage de l’extrême droite au pouvoir en Allemagne",
+              "url": "https://www.liberation.fr/international/europe/ulrich-siegmund-le-visage-de-lextreme-droite-au-pouvoir-en-allemagne-20261208_HCXVDYAVT5F55N64L5UIH4QKWE/"
+            }
+          ],
+          "origine": "veille",
+          "note": "Origine : flux RSS du 2026-12-08 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 20 média(s) : 20 Minutes, Al Jazeera, BBC, BFM TV, Deutsche Welle, Financial Times, France 24, France Info. Pays : DE, EU, FR, GB, HK, IN, JP, QA, SG, US. Registre de veille : geopolitique. Score de priorité 100/100 (rang 1). Titre d'origine : « 10 choses à savoir sur Ulrich Siegmund, le populiste d’extrême droite allemand élu à la tête de la Saxe-Anhalt ». Articles de départ : https://www.lemonde.fr/international/article/2026/12/08/saxe-anhalt-ulrich-siegmund-candidat-du-parti-d-extreme-droite-afd-elu-a-la-tete-du-land-une-premiere-en-allemagne-depuis-1945_6819455_3211.html | https://www.liberation.fr/international/europe/ulrich-siegmund-le-visage-de-lextreme-droite-au-pouvoir-en-allemagne-20261208_HCXVDYAVT5F55N64L5UIH4QKWE/. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+          "donnees": null,
+          "ajoute_le": "2026-12-08",
+          "publie_le": null,
+          "edition": null,
+          "enrichi_le": null
         }
       ]
     },
@@ -895,51 +940,6 @@
           ],
           "origine": "veille",
           "note": "Origine : flux RSS du 2026-12-08 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 7 média(s) : BBC, Euronews, Foreign Policy, NPR, New York Times, The Hindu, Washington Post. Pays : EU, GB, IN, US. Registre de veille : geopolitique. Score de priorité 93/100 (rang 3). Titre d'origine : « Watch: What hurdles remain before a new Israeli government forms? ». Articles de départ : https://www.euronews.com/2026/12/07/israelis-react-as-eisenkot-forms-new-government-to-replace-netanyahu | https://www.bbc.co.uk/news/videos/cmx2rveez66ko?at_medium=RSS&at_campaign=rss | https://www.nytimes.com/2026/12/06/world/middleeast/israel-government-gadi-eisenkot-prime-minister-netanyahu.html | https://www.washingtonpost.com/world/2026/12/06/israels-gadi-eisenkot-announces-new-government-that-would-oust-netanyahu/. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
-          "donnees": null,
-          "ajoute_le": "2026-12-08",
-          "publie_le": null,
-          "edition": null,
-          "enrichi_le": null
-        },
-        {
-          "type": "sujet",
-          "id": "geopolitique-ulrich-siegmund-elu-en-saxe-anhalt-l-extreme",
-          "titre": "Ulrich Siegmund élu en Saxe-Anhalt : l'extrême droite allemande va-t-elle gouverner ?",
-          "question": "L'élection d'Ulrich Siegmund (AfD) à la tête de la Saxe-Anhalt va-t-elle ouvrir la voie à une participation de l'extrême droite dans d'autres gouvernements régionaux allemands d'ici les élections fédérales de 2029 ?",
-          "tag": "Géopolitique",
-          "statut": "a_traiter",
-          "validation": "valide",
-          "contexte": "Le 8 décembre 2026, Ulrich Siegmund, candidat du parti d'extrême droite Alternative für Deutschland (AfD), a été élu ministre-président du Land de Saxe-Anhalt au deuxième tour de vote avec 44 voix. C'est la première fois depuis 1945 qu'un parti d'extrême droite prend la tête d'un gouvernement régional en Allemagne. Siegmund était arrivé en tête lors des élections régionales du 6 septembre 2026.",
-          "rationnel": "La question : L'élection d'Ulrich Siegmund (AfD) à la tête de la Saxe-Anhalt va-t-elle ouvrir la voie à une participation de l'extrême droite dans d'autres gouvernements régionaux allemands d'ici les élections fédérales de 2029 ? L'issue est ouverte car c'est une première depuis 1945, mais le cordon sanitaire des autres partis (CDU, SPD, Verts) reste fort dans le reste du pays. Le scénario favorable (normalisation et alliances) dépend de la capacité de l'AfD à modérer son discours et à trouver des partenaires de coalition ; le scénario stable (isolement maintenu) repose sur le maintien du cordon sanitaire ; le scénario dégradé (contagion à d'autres Länder) pourrait survenir si l'AfD gagne d'autres élections régionales. Pour un lecteur français, cela indique un basculement possible de l'équilibre politique allemand, avec des conséquences sur les politiques européennes.",
-          "angle": null,
-          "a_verifier": "Vérifier le nombre exact de voix au premier tour, la composition du parlement régional de Saxe-Anhalt, et les réactions officielles des autres partis (CDU, SPD, Verts).",
-          "mots_cles": [
-            "Ulrich Siegmund",
-            "AfD",
-            "Saxe-Anhalt",
-            "extrême droite allemande",
-            "ministre-président",
-            "élections régionales 2026",
-            "cordon sanitaire"
-          ],
-          "scenarios": {
-            "favorable": "L'AfD réussit à former une coalition avec un parti traditionnel (CDU ou FDP) dans un autre Land d'ici 2028, normalisant sa participation au pouvoir. Un sondage national donne l'AfD à plus de 25 % des intentions de vote.",
-            "stable": "L'AfD reste isolée dans les autres Länder, et le cordon sanitaire tient. Siegmund gouverne seul ou avec une coalition fragile, sans élargir son influence au-delà de la Saxe-Anhalt.",
-            "degrade": "L'AfD remporte une élection régionale dans un autre Land (ex : Brandebourg, Thuringe) d'ici 2028, et un parti traditionnel accepte de coaliser, brisant le cordon sanitaire à l'échelle nationale."
-          },
-          "echeance": null,
-          "sources": [
-            {
-              "titre": "Le Monde — Saxe-Anhalt : Ulrich Siegmund, candidat du parti d’extrême droite AfD, élu à la tête du Land, une première en Allemagne depuis 1945",
-              "url": "https://www.lemonde.fr/international/article/2026/12/08/saxe-anhalt-ulrich-siegmund-candidat-du-parti-d-extreme-droite-afd-elu-a-la-tete-du-land-une-premiere-en-allemagne-depuis-1945_6819455_3211.html"
-            },
-            {
-              "titre": "Libération — Ulrich Siegmund, le visage de l’extrême droite au pouvoir en Allemagne",
-              "url": "https://www.liberation.fr/international/europe/ulrich-siegmund-le-visage-de-lextreme-droite-au-pouvoir-en-allemagne-20261208_HCXVDYAVT5F55N64L5UIH4QKWE/"
-            }
-          ],
-          "origine": "veille",
-          "note": "Origine : flux RSS du 2026-12-08 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 20 média(s) : 20 Minutes, Al Jazeera, BBC, BFM TV, Deutsche Welle, Financial Times, France 24, France Info. Pays : DE, EU, FR, GB, HK, IN, JP, QA, SG, US. Registre de veille : geopolitique. Score de priorité 100/100 (rang 1). Titre d'origine : « 10 choses à savoir sur Ulrich Siegmund, le populiste d’extrême droite allemand élu à la tête de la Saxe-Anhalt ». Articles de départ : https://www.lemonde.fr/international/article/2026/12/08/saxe-anhalt-ulrich-siegmund-candidat-du-parti-d-extreme-droite-afd-elu-a-la-tete-du-land-une-premiere-en-allemagne-depuis-1945_6819455_3211.html | https://www.liberation.fr/international/europe/ulrich-siegmund-le-visage-de-lextreme-droite-au-pouvoir-en-allemagne-20261208_HCXVDYAVT5F55N64L5UIH4QKWE/. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
           "donnees": null,
           "ajoute_le": "2026-12-08",
           "publie_le": null,
