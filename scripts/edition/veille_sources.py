@@ -176,6 +176,7 @@ Gizmodo|https://gizmodo.com/rss|actu|SU|en|US
 9to5Google|https://9to5google.com/feed/|actu|SU|en|US
 The Hacker News (cybersécurité)|https://feeds.feedburner.com/TheHackersNews|actu|SU|en|US
 OpenAI News|https://openai.com/news/rss.xml|recherche|SU|en|US
+Blog de Claude (Anthropic)|https://claude.com/blog/rss.xml|actu|SU|en|US
 Nature Communications|https://feeds.nature.com/ncomms/rss/current|recherche|S|en|GB
 New York Times — une|https://rss.nytimes.com/services/xml/rss/nyt/HomePage.xml|actu|T|en|US
 Wall Street Journal — monde|https://feeds.content.dowjones.io/public/rss/RSSWorldNews|actu|G|en|US

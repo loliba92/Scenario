@@ -1,12 +1,12 @@
 # Veille par flux : capter, classer, puis déterminer le domaine
 
-Scripts : `scripts/edition/veille_flux.py` (lecture, regroupement, classement, dossier) et `scripts/edition/alimenter_depuis_flux.py` (portes et insertion dans la file). Sources : `scripts/edition/veille_sources.py` (212 flux, un par ligne). Trace : `data/veille-candidats.json`, réécrit à chaque passage.
+Scripts : `scripts/edition/veille_flux.py` (lecture, regroupement, classement, dossier) et `scripts/edition/alimenter_depuis_flux.py` (portes et insertion dans la file). Sources : `scripts/edition/veille_sources.py` (213 flux, un par ligne). Trace : `data/veille-candidats.json`, réécrit à chaque passage.
 
 ## La méthode, dans l'ordre
 
 | Étape | Ce qui se passe | Modèle ? |
 |---|---|---|
-| 1. Capter | Les 212 flux sont lus ensemble, **tous domaines mélangés**. Une source en panne est notée dans `sources.en_panne`, jamais bloquante. Les promotions, quiz et horoscopes sont écartés. | non |
+| 1. Capter | Les 213 flux sont lus ensemble, **tous domaines mélangés**. Une source en panne est notée dans `sources.en_panne`, jamais bloquante. Les promotions, quiz et horoscopes sont écartés. | non |
 | 2. Regrouper | Les titres qui partagent assez de racines de mots forment un sujet (prudent : en cas de doute, on ne réunit pas). Les sujets déjà publiés sont écartés. | non |
 | 2 bis. Réunir les mêmes événements | Les 80 meilleurs sujets sont donnés au modèle, qui réunit ceux qui racontent **le même événement** (par exemple huit sujets sur le résultat d'une même élection, en français et en anglais). Seuls les regroupements sont acceptés (identifiants inconnus ou répétés ignorés, taille limitée) ; le score est recalculé sur le groupe réuni. Les réunions sont tracées dans `fusions_du_modele`. | oui |
 | 3. Classer | **Un seul classement, sans domaine**, par score sur 100 (tableau ci-dessous). Les 40 meilleurs sont examinés. | non |
@@ -69,7 +69,7 @@ Aucune validation humaine : un sujet qui passe les portes est inséré « valid�
 {
   "version": 1,
   "genere_le": "2026-11-30",
-  "sources": {"configurees": 212, "en_panne": [], "articles_lus": 2785},
+  "sources": {"configurees": 213, "en_panne": [], "articles_lus": 2785},
   "fusions_du_modele": [["L’Espagne renoue avec l’extrême droite…", "Spain's Sanchez resigns…"]],
   "prochains_sujets": [{"date": "2026-12-01", "jour": "mardi", "section": "economie", "titre": "…", "origine": "flux"}],
   "candidats": [{
@@ -157,3 +157,4 @@ Ajoutée le 6 décembre 2026, à la demande du propriétaire : les sujets détec
 - Seuls les flux en **français ou en anglais** sont retenus : le regroupement des sujets compare des racines de mots, il ne relie pas un titre allemand, espagnol ou italien à un titre français. Les grands titres de ces pays (Spiegel, Tagesschau, El País, ANSA…) répondent bien mais resteraient isolés ; ils ne sont donc pas ajoutés.
 - Écartés après essai : Xinhua et Global Times (vides ou figés), China Daily, Taipei Times, Focus Taiwan, Jakarta Post, Vietnam News, Swissinfo, Irish Times, Le Soir, Times of Israel, AP, CBC, The Independent, Le Temps, Middle East Eye, Korea Herald (blocage, erreur ou flux illisible), Nikkei Asia (articles sans date).
 - Liste du propriétaire (tech, numérique, économie) : 23 flux ajoutés après essai. Non repris car déjà présents : Ars Technica, Wired, Hacker News, The Verge, BBC, Guardian, Al Jazeera, Deutsche Welle, Mediapart, ScienceDaily. Non repris car redondants (même média déjà lu en français) : France 24, RFI et Le Monde en anglais. Non repris car trop pauvres ou indisponibles : Mashable (erreur), Economist business (3 articles), France 24 business-tech (4), Smashing Magazine (2), Cloudflare Blog (4), Techmeme (agrégateur des mêmes titres), Lifehacker (conseils pratiques).
+- Anthropic : pas de flux officiel pour sa page d'actualités (toutes les adresses d'essai répondent par une erreur). Seul le blog de Claude (`claude.com/blog/rss.xml`) a un flux ; il est ajouté. Écartés : un flux fabriqué par un tiers sur GitHub (vide ou à 3 articles, fragile) et la page d'état du service (pannes, pas des actualités).
