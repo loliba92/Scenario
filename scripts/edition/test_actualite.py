@@ -620,3 +620,36 @@ class SitemapTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class RevueDesRubriquesTest(unittest.TestCase):
+    def donnees(self):
+        return {"jours": {"2026-12-08": [
+            {"id": "n", "titre": "Quatre mois de prison avec sursis pour propos racistes dans un stade", "domaine": "sport"},
+            {"id": "m", "titre": "Aston Villa-PSG : le match nul", "domaine": "sport"},
+            {"id": "p", "titre": "Le budget adopté", "domaine": "politique-institutions"}]}}
+
+    def test_le_fond_l_emporte_sur_le_decor_une_seule_fois(self):
+        d = self.donnees()
+        appels = []
+
+        def appel(prompt):
+            appels.append(prompt)
+            return {"items": [{"id": "n", "matiere": "politique-institutions"}, {"id": "m", "matiere": "sport"}]}
+        self.assertEqual(a.revoir_domaines(d, appel, journal=lambda *_: None), 1)
+        j = {i["id"]: i for i in d["jours"]["2026-12-08"]}
+        self.assertEqual((j["n"]["domaine"], j["m"]["domaine"], j["p"]["domaine"]), ("politique-institutions", "sport", "politique-institutions"))
+        self.assertTrue(j["n"]["domaine_revu"] and j["m"]["domaine_revu"] and "domaine_revu" not in j["p"])
+        self.assertNotIn("id=p", appels[0])
+        a.revoir_domaines(d, lambda p: appels.append("encore") or {"items": []}, journal=lambda *_: None)
+        self.assertEqual(len(appels), 1)
+
+    def test_reponse_invalide_ou_modele_en_panne_ne_change_rien(self):
+        d = self.donnees()
+
+        def panne(prompt):
+            raise OSError("hors ligne")
+        self.assertEqual(a.revoir_domaines(d, panne, journal=lambda *_: None), 0)
+        self.assertEqual(d["jours"]["2026-12-08"][0]["domaine"], "sport")
+        self.assertEqual(a.revoir_domaines(d, lambda p: {"items": [{"id": "n", "matiere": "n'importe quoi"}]}, journal=lambda *_: None), 0)
+        self.assertEqual(d["jours"]["2026-12-08"][0]["domaine"], "sport")

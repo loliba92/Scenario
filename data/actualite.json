@@ -459,11 +459,11 @@
     "titre_fr": "Frank Miller, auteur culte des comics Batman et Sin City, est mort à 69 ans",
     "en_clair": "Le scénariste et dessinateur américain Frank Miller, célèbre pour son style sombre sur Batman et Sin City, est décédé à 69 ans. Il a marqué l’univers des comics et fait des incursions au cinéma.",
     "matiere_modele": "culture-divertissement",
-    "theme_origine": "modele",
     "theme": "Cinéma et séries",
+    "theme_origine": "modele",
+    "domaine_revu": true,
     "importance": "normale",
-    "une": false,
-    "theme_v": 2
+    "une": false
    },
    {
     "id": "learn-to-count-like-an-ancient-indo-european",
@@ -674,11 +674,11 @@
     "titre_fr": "Pretty Yende, soprano : « Sans ma voix, je n’aurais jamais eu une vie aussi riche »",
     "en_clair": "La soprano sud-africaine Pretty Yende revient sur sa découverte fortuite de l’opéra grâce à une publicité. Elle est aujourd’hui l’une des chanteuses lyriques les plus célèbres, réclamée pour ses aigus et sa sincérité.",
     "matiere_modele": "culture-divertissement",
-    "theme_origine": "modele",
     "theme": "Musique",
+    "theme_origine": "modele",
+    "domaine_revu": true,
     "importance": "normale",
-    "une": false,
-    "theme_v": 2
+    "une": false
    },
    {
     "id": "pourquoi-la-fusion-entre-tesla-et-spacex-les-deux-groupes-d-",
@@ -895,11 +895,11 @@
     "titre_fr": "International. Afrique du Sud, Australie et Écosse : voici le programme estival des All Blacks (Nouvelle-Zélande) avant la Coupe du monde 2027",
     "en_clair": "Les All Blacks disputeront quatre tests en Nouvelle-Zélande en 2027 avant la Coupe du monde, contre l'Afrique du Sud, l'Australie et l'Écosse. Ce programme estival prépare l'équipe à la compétition mondiale.",
     "matiere_modele": "sport",
-    "theme_origine": "modele",
     "theme": "Autres sports",
+    "theme_origine": "modele",
+    "domaine_revu": true,
     "importance": "normale",
-    "une": false,
-    "theme_v": 2
+    "une": false
    },
    {
     "id": "anger-and-defiance-over-murder-of-chinese-chef-jacky-liang-o",
@@ -992,11 +992,11 @@
     "titre_fr": "Aston Villa-PSG : revivez le match nul obtenu à l'arrachée par les Parisiens en Ligue des champions",
     "en_clair": "Le PSG a arraché un match nul inespéré face à Aston Villa en Ligue des champions, après avoir été dominé. Ce résultat permet aux Parisiens de rester en course pour la qualification directe.",
     "matiere_modele": "sport",
-    "theme_origine": "modele",
     "theme": "Football",
+    "theme_origine": "modele",
+    "domaine_revu": true,
     "importance": "normale",
-    "une": false,
-    "theme_v": 2
+    "une": false
    },
    {
     "id": "we-re-in-an-intense-el-ni-o-so-why-has-australia-been-so-rai",
@@ -1317,11 +1317,11 @@
     "titre_fr": "L'informatique au service de la prédiction du lancer parfait au baseball",
     "en_clair": "Une étudiante en informatique a appliqué ses recherches au terrain de baseball. Son travail vise à utiliser la science informatique pour prédire le lancer parfait.",
     "matiere_modele": "sport",
-    "theme_origine": "modele",
     "theme": "Autres sports",
+    "theme_origine": "modele",
+    "domaine_revu": true,
     "importance": "normale",
-    "une": false,
-    "theme_v": 2
+    "une": false
    },
    {
     "id": "reko-diq-a-mine-attack-threatens-munir-s-middle-east-ambitio",
@@ -2927,7 +2927,7 @@
    {
     "id": "a-sent-le-sarrasin-quatre-mois-de-prison-avec-sursis-pour-le",
     "titre": "« Ça sent le sarrasin »… Quatre mois de prison avec sursis pour les deux Niçois auteurs de propos racistes au Vélodrome",
-    "domaine": "sport",
+    "domaine": "politique-institutions",
     "score": 59.2,
     "medias": [
      "20 Minutes",
@@ -2972,9 +2972,10 @@
     "matiere_modele": "sport",
     "importance": "normale",
     "une": false,
-    "theme": "Football",
+    "theme": "",
     "theme_origine": "modele",
-    "theme_v": 2
+    "theme_v": 3,
+    "domaine_revu": true
    },
    {
     "id": "cold-air-pool-at-senj-gahara-in-oku-nikko-reverses-typical-e",
@@ -3047,7 +3048,8 @@
     "une": false,
     "theme": "Livres et théâtre",
     "theme_origine": "modele",
-    "theme_v": 2
+    "theme_v": 2,
+    "domaine_revu": true
    },
    {
     "id": "mother-of-pearl-gives-colorful-clues-to-its-origin",
@@ -4396,7 +4398,8 @@
     "une": false,
     "theme": "Musique",
     "theme_origine": "modele",
-    "theme_v": 2
+    "theme_v": 2,
+    "domaine_revu": true
    },
    {
     "id": "simulations-reveal-what-governs-particle-motion-as-a-liquid-",
@@ -4599,7 +4602,8 @@
     "une": false,
     "theme": "Livres et théâtre",
     "theme_origine": "modele",
-    "theme_v": 2
+    "theme_v": 2,
+    "domaine_revu": true
    },
    {
     "id": "julia-vidit-la-pauvrete-est-absente-des-plateaux-comment-rev",
@@ -4634,7 +4638,8 @@
     "une": false,
     "theme": "",
     "theme_origine": "modele",
-    "theme_v": 2
+    "theme_v": 3,
+    "domaine_revu": true
    },
    {
     "id": "on-a-montre-qu-on-savait-faire-la-fete-en-bretagne-les-oppos",
@@ -4709,7 +4714,8 @@
     "une": false,
     "theme": "Livres et théâtre",
     "theme_origine": "modele",
-    "theme_v": 2
+    "theme_v": 3,
+    "domaine_revu": true
    },
    {
     "id": "nearly-10-000-patients-reveal-what-really-works-for-knee-art",

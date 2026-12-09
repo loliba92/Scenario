@@ -375,6 +375,8 @@ def fusionner(histo: dict, veille: dict, archives: list[dict] | None = None) -> 
                         it[cle] = ancien[cle]
             elif ancien.get("titre_fr") and not it.get("titre_fr"):     # titre traduit seul, sans explication
                 it["titre_fr"] = ancien["titre_fr"]
+            if ancien.get("domaine_revu"):                     # rubrique déjà revue (fond avant décor) : on la garde
+                it["domaine"], it["domaine_revu"] = ancien["domaine"], True
             if "theme" in ancien and "theme" not in it:         # thème déjà attribué (par le modèle ou, à défaut, par mots-clés)
                 it["theme"], it["theme_origine"] = ancien["theme"], ancien.get("theme_origine", "mots-cles")
                 if ancien.get("theme_v"):
@@ -624,6 +626,63 @@ def classer_domaines(donnees: dict, appel=None, journal=print) -> int:
                 faits += 1
     journal(f"Rubriques attribuées : {faits} sur {len(a_faire)}")
     return faits
+
+
+RUBRIQUES_LEGERES = ("culture-divertissement", "sport")
+RUBRIQUES_PRIORITAIRES = ("politique-institutions", "international", "economie-entreprises", "sciences-environnement")
+
+
+def prompt_revue_domaines(lot: list[dict]) -> str:
+    blocs = "\n".join(f'- id={it["id"]} | {it.get("titre_fr") or it["titre"]}' for it in lot)
+    return ("Ces titres de presse sont rangés en culture ou en sport. Pour chacun, juge le FOND du sujet, pas le décor. "
+            "Si le fond est la justice, une condamnation, le racisme, les discriminations, la violence, la sécurité, la politique, "
+            "les institutions, l'argent public ou une affaire d'État, renvoie la rubrique prioritaire : politique-institutions "
+            "(France), international (étranger), economie-entreprises ou sciences-environnement. "
+            "Si le sujet est vraiment un match, un résultat, une compétition, une œuvre, un livre, un artiste, un entretien avec un artiste ou un spectacle, "
+            "garde \"sport\" ou \"culture-divertissement\" selon le cas, même si l'œuvre ou l'artiste évoque la politique ou l'argent. "
+            "Ne déplace que lorsque le sujet lui-même est un fait de justice, de violence, de racisme ou de politique. "
+            "En cas de doute, garde la rubrique actuelle.\n\n"
+            "Titres :\n" + blocs +
+            '\n\nRéponds uniquement en JSON : {"items":[{"id":"…","matiere":"…"}]} avec l\'id recopié à l\'identique.')
+
+
+def revoir_domaines(donnees: dict, appel=None, journal=print) -> int:
+    """Le fond l'emporte sur le décor : un sujet rangé en culture ou en sport mais qui traite de justice, de racisme,
+    de violence ou de politique passe dans la rubrique prioritaire. Chaque sujet n'est revu qu'une fois (`domaine_revu`).
+    Renvoie le nombre de sujets déplacés. Ne lève jamais."""
+    a_faire = [it for j in donnees["jours"].values() for it in j if it.get("domaine") in RUBRIQUES_LEGERES and not it.get("domaine_revu")]
+    if not a_faire:
+        return 0
+    if appel is None:
+        cle = os.environ.get("OPENROUTER_API_KEY")
+        if not cle:
+            return 0
+        try:
+            appel = _appel_modele(MODELE, cle)
+        except Exception as err:        # noqa: BLE001
+            journal(f"Revue des rubriques ignorée ({type(err).__name__})")
+            return 0
+    deplaces = 0
+    for debut in range(0, len(a_faire), 25):
+        lot = a_faire[debut:debut + 25]
+        try:
+            res = appel(prompt_revue_domaines(lot))
+        except Exception as err:        # noqa: BLE001 — jamais bloquant
+            journal(f"Revue des rubriques : lot ignoré ({type(err).__name__}: {str(err)[:120]})")
+            continue
+        par_id = {str(x.get("id")): x for x in (res or {}).get("items", []) if isinstance(x, dict)}
+        for it in lot:
+            r = par_id.get(it["id"])
+            if r is None:
+                continue
+            it["domaine_revu"] = True
+            m = r.get("matiere")
+            if m in RUBRIQUES_PRIORITAIRES:
+                journal(f"Rubrique déplacée : {it['domaine']} → {m} — {(it.get('titre_fr') or it['titre'])[:70]}")
+                it["domaine"] = m
+                deplaces += 1
+    journal(f"Revue des rubriques : {deplaces} sujet(s) déplacé(s) sur {len(a_faire)}")
+    return deplaces
 
 
 def _appel_modele(modele: str, cle: str):
@@ -1608,6 +1667,7 @@ def main(argv=None) -> int:
     if not args.sans_modele and not args.dry_run:
         traduire_titres(donnees)
         classer_domaines(donnees)
+        revoir_domaines(donnees)
         n = expliquer(donnees)
         print(f"Explications obtenues : {n}")
     toujours_un_resume(donnees)

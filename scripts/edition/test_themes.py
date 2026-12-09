@@ -98,6 +98,18 @@ class ClassementTest(unittest.TestCase):
         t.attribuer([b], lambda p: appels.append("encore") or {"items": []}, journal=lambda *_: None, registre=reg)
         self.assertEqual(len(appels), 1)        # b, déjà revu en version courante, n'est plus renvoyé au modèle
 
+    def test_theme_leger_sur_un_sujet_deplace_vers_une_rubrique_serieuse_est_revu(self):
+        x = it("n", "Propos racistes dans un stade : condamnation", theme="Football", origine="modele")
+        x["domaine"], x["theme_v"] = "politique-institutions", 2
+        reg = t.charger_registre(Path(tempfile.gettempdir()) / "inexistant-themes.json")
+        t.attribuer([x], lambda p: {"items": [{"id": "n", "theme": "aucun"}]}, journal=lambda *_: None, registre=reg)
+        self.assertEqual((x["theme"], x["theme_v"]), ("", t.VERSION_CLASSEMENT))
+        appels = []
+        y = it("m", "Match nul", theme="Football", origine="modele")
+        y["domaine"], y["theme_v"] = "sport", 2
+        t.attribuer([y], lambda p: appels.append(p) or {"items": []}, journal=lambda *_: None, registre=reg)
+        self.assertEqual((y["theme"], appels), ("Football", []))        # un vrai sujet de sport garde son thème, sans nouvel appel
+
     def test_deja_classe_par_le_modele_pas_reclasse(self):
         x = it("a", "Le budget", theme="Climat et météo", origine="modele")
         t.attribuer([x], lambda p: {"items": []}, registre=t.charger_registre(Path(tempfile.gettempdir()) / "inexistant-themes.json"))
