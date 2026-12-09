@@ -688,10 +688,11 @@
   "une": false,
   "importance": "normale",
   "importance_note": null,
-  "scenario_existe": true,
-  "scenario_url": "archives/2026-11-11.html",
-  "scenario_statut": "publie",
-  "scenario_date": "2026-11-11"
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null,
+  "scenario_precedent_url": "archives/2026-11-11.html"
  },
  {
   "id": "en-direct-budget-de-la-securite-sociale-sebastien-lecornu-engage-par-un-49-3-la-",
@@ -2164,8 +2165,8 @@
   "importance_note": null,
   "scenario_existe": false,
   "scenario_url": null,
-  "scenario_statut": "prevu",
-  "scenario_date": "2026-12-09"
+  "scenario_statut": "veille",
+  "scenario_date": null
  },
  {
   "id": "chinese-woman-commutes-6-hours-daily-to-sell-yoghurt-on-moun",

@@ -88,21 +88,8 @@ def _ordre(x: dict) -> tuple:
 
 
 def choix_du_jour(donnees: dict, nb: int, aujourdhui: dt.date | None = None) -> list[dict]:
-    """Jusqu'à nb actualités du jour le plus récent qui ont un résumé : les plus importantes d'abord, rubriques variées."""
-    jours = sorted(donnees.get("jours") or {}, reverse=True)
-    if not jours:
-        return []
-    pool = [it for it in donnees["jours"][jours[0]] if it.get("en_clair") and (it.get("titre_fr") or it.get("titre"))]
-    pool.sort(key=_ordre)
-    choisis, rubriques = [], set()
-    for it in pool:                      # première passe : une rubrique différente par carte
-        if len(choisis) < nb and it["domaine"] not in rubriques:
-            choisis.append(it)
-            rubriques.add(it["domaine"])
-    for it in pool:
-        if len(choisis) < nb and it not in choisis:
-            choisis.append(it)
-    return choisis
+    """Les actualités les plus importantes des derniers jours : exactement les mêmes que le bloc du haut de la page Actualité."""
+    return a.cinq_plus_importantes(donnees, nb)[0]
 
 
 def _marque_scenario(it: dict, aujourdhui: dt.date) -> str:

@@ -440,29 +440,37 @@ class ResumeObligatoireTest(unittest.TestCase):
         self.assertIn("extrait : Un extrait précis", a.prompt_verification([{**it, "titre_fr": "T", "en_clair": "C"}]))
 
 
+DOMS = ["sport", "international", "economie-entreprises", "culture-divertissement", "tech-numerique", "politique-institutions", "sciences-environnement", "autre"]
+
+
+def lot(n, note_haute=5, date="2026-12-07", domaines=DOMS):
+    """n actualités : les 5 premières (note haute) forment le haut de page, les autres le fil."""
+    items = [{"id": f"i{k}", "titre": f"Sujet {k}", "domaine": domaines[k % len(domaines)], "score": 1, "medias": [], "liens": [],
+              "date": date, "note": note_haute if k < 5 else 1, "recent": f"{date}T0{k % 10}:00:00Z",
+              "en_clair": "Un résumé pour comprendre le contexte.", "couverture": {"etat": "non", "raison": "fait"}} for k in range(n)]
+    return items
+
+
 class CompteurTest(unittest.TestCase):
     def test_compteur_dit_combien_ont_un_scenario(self):
-        items = [{"id": f"i{k}", "titre": f"Sujet {k}", "domaine": "sport", "score": 1, "medias": [], "liens": [], "date": "2026-12-07",
-                  "en_clair": "Un résumé.", "couverture": {"etat": "non", "raison": "fait"}} for k in range(5)]
-        items[0]["couverture"] = {"etat": "prevu", "date": "2026-12-09", "titre": "x"}
-        items[1]["couverture"] = {"etat": "traite", "date": "2026-08-01", "titre": "y"}      # plus de 30 jours : sans scénario
+        items = lot(8)
+        items[5]["couverture"] = {"etat": "prevu", "date": "2026-12-09", "titre": "x"}
+        items[6]["couverture"] = {"etat": "traite", "date": "2026-08-01", "titre": "y"}      # plus de 30 jours : sans scénario
         html = a.rendre_contenu({"genere_le": "2026-12-07", "sources": {}, "jours": {"2026-12-07": items}})
-        self.assertIn("5 actualités, dont 1 sur Scénario", html)
+        self.assertIn("3 actualités, dont 1 sur Scénario", html)
         self.assertIn('Sur Scénario <span class="n">1</span>', html)
-        self.assertIn('Le reste de l&#x27;actualité <span class="n">4</span>', html)
+        self.assertIn('Le reste de l&#x27;actualité <span class="n">2</span>', html)
 
 
 class RepliTest(unittest.TestCase):
     def donnees(self, n):
-        items = [{"id": f"i{k}", "titre": f"Sujet {k}", "domaine": "sport", "score": k, "medias": [], "liens": [], "date": "2026-12-07",
-                  "note": 1, "recent": f"2026-12-07T0{k % 10}:00:00Z", "en_clair": "Un résumé pour comprendre le contexte.",
-                  "couverture": {"etat": "non", "raison": "fait"}} for k in range(n)]
-        items[0]["note"] = 5
-        return {"genere_le": "2026-12-07", "sources": {}, "jours": {"2026-12-07": items}}
+        """n actualités dans le fil, en plus des 5 du haut de page."""
+        return {"genere_le": "2026-12-07", "sources": {}, "jours": {"2026-12-07": lot(n + 5)}}
 
     def test_au_plus_huit_cartes_visibles_le_reste_replie(self):
         html = a.rendre_contenu(self.donnees(11))
-        avant, _, apres = html.partition('<details class="nw-reste">')
+        fil = html.partition('id="le-reste"')[2]
+        avant, _, apres = fil.partition('<details class="nw-reste">')
         self.assertEqual(avant.count('<article class="nw'), a.MAX_PAR_JOUR)
         self.assertEqual(apres.count('<article class="nw'), 3)
         self.assertIn("Voir les 3 autres actualités", html)
@@ -472,7 +480,7 @@ class RepliTest(unittest.TestCase):
 
     def test_plus_importante_en_premier(self):
         html = a.rendre_contenu(self.donnees(4))
-        self.assertLess(html.index('data-id="i0"'), html.index('data-id="i3"'))
+        self.assertLess(html.index('data-id="i0"'), html.index('data-id="i5"'))
 
     def test_sans_scenario_aucun_bandeau(self):
         self.assertEqual(a.statut_scenario({"etat": "non", "raison": "fait"}), "")
@@ -484,6 +492,71 @@ class RepliTest(unittest.TestCase):
 
     def test_chaque_carte_a_une_ancre(self):
         self.assertIn('id="n-i0"', a.rendre_contenu(self.donnees(2)))
+
+
+class HautDePageTest(unittest.TestCase):
+    """Les 5 plus importantes des derniers jours, puis le fil classé par date d'actualité."""
+
+    @staticmethod
+    def un(id_, date, note=3, dom="sport", **extra):
+        return {"id": id_, "titre": f"Sujet {id_}", "domaine": dom, "score": 1, "medias": [], "liens": [], "date": date, "note": note,
+                "recent": f"{date}T08:00:00Z", "en_clair": "Un résumé pour comprendre le contexte.",
+                "couverture": {"etat": "non", "raison": "fait"}, **extra}
+
+    @staticmethod
+    def d(*items, jour="2026-12-09"):
+        return {"genere_le": jour, "sources": {}, "jours": {jour: list(items)}}
+
+    def test_fenetre_de_trois_jours(self):
+        top, fen = a.cinq_plus_importantes(self.d(self.un("a", "2026-12-09"), self.un("b", "2026-12-08", dom="autre"),
+                                                   self.un("c", "2026-12-07", dom="international"), self.un("vieux", "2026-12-05", note=5)))
+        self.assertEqual((fen, sorted(i["id"] for i in top)), (3, ["a", "b", "c"]))
+
+    def test_fenetre_elargie_a_sept_jours_si_moins_de_trois(self):
+        top, fen = a.cinq_plus_importantes(self.d(self.un("a", "2026-12-09"), self.un("b", "2026-12-06", dom="autre"),
+                                                   self.un("c", "2026-12-04", dom="international")))
+        self.assertEqual((fen, len(top)), (7, 3))
+
+    def test_moins_de_trois_meme_en_elargissant_pas_de_bloc(self):
+        don = self.d(self.un("a", "2026-12-09"), self.un("b", "2026-12-06", dom="autre"))
+        self.assertEqual(a.cinq_plus_importantes(don)[0], [])
+        self.assertNotIn('id="a-la-une"', a.rendre_contenu(don))
+
+    def test_deux_par_rubrique_au_plus(self):
+        items = [self.un(f"s{n}", "2026-12-09", note=5) for n in range(4)] + [self.un("e", "2026-12-09", note=1, dom="autre"),
+                                                                              self.un("f", "2026-12-09", note=1, dom="international"),
+                                                                              self.un("g", "2026-12-09", note=1, dom="tech-numerique")]
+        top, _ = a.cinq_plus_importantes(self.d(*items))
+        self.assertEqual(sum(1 for i in top if i["domaine"] == "sport"), 2)
+        self.assertEqual(len(top), 5)
+
+    def test_plafond_levee_si_pas_assez_de_choix(self):
+        top, _ = a.cinq_plus_importantes(self.d(*[self.un(f"s{n}", "2026-12-09") for n in range(4)]))
+        self.assertEqual(len(top), 4)          # quatre sujets de sport seulement : on les garde tous plutôt que de réduire le bloc
+
+    def test_une_a_la_une_passe_en_premier_et_sans_resume_exclue(self):
+        items = [self.un("a", "2026-12-09", note=5), self.un("b", "2026-12-09", note=2, dom="autre", une=True),
+                 self.un("c", "2026-12-09", note=4, dom="international"), self.un("sans", "2026-12-09", note=5, dom="tech-numerique", en_clair="")]
+        top, _ = a.cinq_plus_importantes(self.d(*items))
+        self.assertEqual(top[0]["id"], "b")
+        self.assertNotIn("sans", [i["id"] for i in top])
+
+    def test_pas_de_doublon_haut_et_fil(self):
+        items = [self.un(f"i{n}", "2026-12-09", note=5 - n % 3, dom=DOMS[n % 8]) for n in range(14)]
+        html = a.rendre_contenu(self.d(*items))
+        for it in items:
+            self.assertLessEqual(html.count(f'id="n-{it["id"]}"'), 1)
+
+    def test_fil_classe_par_date_d_actualite_la_plus_recente_d_abord(self):
+        haut = [self.un(f"t{n}", "2026-12-09", note=5, dom=DOMS[n]) for n in range(5)]
+        fil = [self.un("hier", "2026-12-08", note=1), self.un("auj", "2026-12-09", note=1), self.un("sam", "2026-12-06", note=1)]
+        # l'actualité de passage « 9 décembre » peut porter une date plus ancienne : seul compte le jour de l'actualité
+        html = a.rendre_contenu(self.d(*haut, *fil)).partition('id="le-reste"')[2]
+        self.assertLess(html.index('data-jour="2026-12-09"'), html.index('data-jour="2026-12-08"'))
+        self.assertLess(html.index('data-jour="2026-12-08"'), html.index('data-jour="2026-12-06"'))
+        self.assertIn("Aujourd", html)
+        self.assertIn("Hier", html)
+        self.assertIn("dimanche 6 décembre", html)
 
 
 class SitemapTest(unittest.TestCase):
