@@ -4,16 +4,21 @@
  "jours": {
   "2026-11-26": {
    "total": 1,
-   "themes": {}
+   "themes": {},
+   "medias": {}
   },
   "2026-12-02": {
    "total": 1,
-   "themes": {}
+   "themes": {},
+   "medias": {}
   },
   "2026-12-03": {
    "total": 2,
    "themes": {
     "Climat et météo": 1
+   },
+   "medias": {
+    "Climat et météo": 3
    }
   },
   "2026-12-04": {
@@ -24,6 +29,13 @@
     "Intelligence artificielle": 1,
     "Trump et États-Unis": 1,
     "Affaire libyenne": 1
+   },
+   "medias": {
+    "Ukraine et Russie": 2,
+    "Climat et météo": 2,
+    "Intelligence artificielle": 2,
+    "Trump et États-Unis": 2,
+    "Affaire libyenne": 2
    }
   },
   "2026-12-05": {
@@ -34,6 +46,15 @@
     "Présidentielle 2027": 2,
     "Intelligence artificielle": 1,
     "Extrême droite en Europe": 1,
+    "Crise écoles d'ingénieurs": 1,
+    "Livres et théâtre": 2
+   },
+   "medias": {
+    "Ukraine et Russie": 5,
+    "Trump et États-Unis": 14,
+    "Présidentielle 2027": 6,
+    "Intelligence artificielle": 4,
+    "Extrême droite en Europe": 2,
     "Crise écoles d'ingénieurs": 1,
     "Livres et théâtre": 2
    }
@@ -49,6 +70,16 @@
     "Mouvement lycéen": 1,
     "Intelligence artificielle": 1,
     "Proche-Orient": 1
+   },
+   "medias": {
+    "Ukraine et Russie": 7,
+    "Présidentielle 2027": 9,
+    "Trump et États-Unis": 12,
+    "Musique": 1,
+    "Budget de la France": 0,
+    "Mouvement lycéen": 0,
+    "Intelligence artificielle": 0,
+    "Proche-Orient": 0
    }
   },
   "2026-12-07": {
@@ -58,6 +89,12 @@
     "Proche-Orient": 1,
     "Extrême droite en Europe": 1,
     "Trump et États-Unis": 1
+   },
+   "medias": {
+    "Intelligence artificielle": 2,
+    "Proche-Orient": 7,
+    "Extrême droite en Europe": 1,
+    "Trump et États-Unis": 2
    }
   },
   "2026-12-08": {
@@ -78,6 +115,23 @@
     "Projet Starmind": 1,
     "Livres et théâtre": 1,
     "Budget de la France": 2
+   },
+   "medias": {
+    "Extrême droite en Europe": 47,
+    "Proche-Orient": 14,
+    "Énergie et nucléaire": 5,
+    "Épidémie Ebola en RDC": 6,
+    "Intelligence artificielle": 5,
+    "Mouvement lycéen": 2,
+    "Musique": 2,
+    "Ukraine et Russie": 3,
+    "Autres sports": 2,
+    "Trump et États-Unis": 16,
+    "Présidentielle 2027": 4,
+    "Climat et météo": 7,
+    "Projet Starmind": 2,
+    "Livres et théâtre": 1,
+    "Budget de la France": 0
    }
   },
   "2026-12-09": {
@@ -92,6 +146,17 @@
     "Intelligence artificielle": 1,
     "Autres sports": 1,
     "Budget de la France": 3
+   },
+   "medias": {
+    "Trump et États-Unis": 19,
+    "Proche-Orient": 7,
+    "Cinéma et séries": 11,
+    "Énergie et nucléaire": 3,
+    "Football": 4,
+    "Climat et météo": 4,
+    "Intelligence artificielle": 1,
+    "Autres sports": 1,
+    "Budget de la France": 0
    }
   }
  }

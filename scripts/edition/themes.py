@@ -227,14 +227,16 @@ def _jour(it: dict, defaut: str) -> str:
 
 
 def compter(items: list[dict], defaut: str) -> dict[str, dict]:
-    """{date: {"total": n, "themes": {libellé: n}}} pour des sujets uniques, selon la date de l'actualité."""
+    """{date: {"total": n, "themes": {libellé: n}, "medias": {libellé: m}}} pour des sujets uniques, selon la date de l'actualité.
+    `medias` : somme, sur les actualités du thème, du nombre de médias qui les reprennent (le poids réel du thème dans la presse)."""
     out: dict[str, dict] = {}
     for it in items:
         j = _jour(it, defaut)
-        d = out.setdefault(j, {"total": 0, "themes": {}})
+        d = out.setdefault(j, {"total": 0, "themes": {}, "medias": {}})
         d["total"] += 1
         if it.get("theme"):
             d["themes"][it["theme"]] = d["themes"].get(it["theme"], 0) + 1
+            d["medias"][it["theme"]] = d["medias"].get(it["theme"], 0) + len(it.get("medias") or [])
     return out
 
 
@@ -263,6 +265,7 @@ def analyse(histo: dict, aujourdhui: str) -> dict | None:
     if not jours:
         return None
     suffisant = len(jours) >= MIN_JOURS
+    poids_ok = all("medias" in histo["jours"][j] for j in jours)      # le poids (médias) n'est comparable que si tous les jours l'ont
     libelles = sorted({lib for j in jours for lib in histo["jours"][j]["themes"]})
     lignes = []
     for lib in libelles:
@@ -274,17 +277,29 @@ def analyse(histo: dict, aujourdhui: str) -> dict | None:
         recent, avant = sum(part[-2:]) / 2, sum(part[:-2]) / max(1, len(part) - 2)
         diff = recent - avant
         tend = "tot" if not suffisant else ("monte" if diff >= SEUIL_TENDANCE else "baisse" if diff <= -SEUIL_TENDANCE else "stable")
-        lignes.append({"libelle": lib, "n": n, "part": part, "recent": recent, "avant": avant, "tendance": tend, "diff": diff})
+        m = sum(histo["jours"][j].get("medias", {}).get(lib, 0) for j in jours)
+        lignes.append({"libelle": lib, "n": n, "m": m, "part": part, "recent": recent, "avant": avant, "tendance": tend, "diff": diff})
     ordre = {"monte": 0, "stable": 1, "tot": 1, "baisse": 2}
-    lignes.sort(key=lambda x: (-x["n"]))
+    cle_poids = (lambda x: (-x["m"], -x["n"], x["libelle"])) if poids_ok else (lambda x: (-x["n"], x["libelle"]))
+    lignes.sort(key=cle_poids)
     lignes = lignes[:NB_THEMES]
-    lignes.sort(key=lambda x: (ordre[x["tendance"]], -x["diff"] if x["tendance"] == "monte" else 0, -x["n"]))      # en hausse d'abord, puis stables, puis en baisse
+    for rang, t in enumerate(sorted(lignes, key=lambda x: (ordre[x["tendance"]], -x["diff"] if x["tendance"] == "monte" else 0, -x["n"]))):
+        t["rang_hausse"] = rang                      # ordre « les plus en hausse » : en hausse d'abord, puis stables, puis en baisse
     if len(lignes) < 3:
         return None
-    return {"jours": jours, "themes": lignes, "suffisant": suffisant}
+    return {"jours": jours, "themes": lignes, "suffisant": suffisant, "poids_ok": poids_ok}      # themes : du plus gros au plus petit
 
 
 # ------------------------------------------------------------------ rendu
+
+def poids(t: dict, analyse: dict) -> int:
+    """Taille d'un thème : nombre de médias qui le reprennent (sinon, faute de donnée, nombre d'actualités)."""
+    return t["m"] if analyse.get("poids_ok") else t["n"]
+
+
+def _actus(n: int) -> str:
+    return "1 actualité" if n == 1 else f"{n}\u00a0actualités"
+
 
 TENDANCES = {"monte": "↑ En hausse", "baisse": "↓ En baisse", "stable": "→ Stable", "tot": "Trop tôt"}
 
@@ -323,7 +338,8 @@ def bloc_html(donnees_analyse: dict | None, items: list[dict], titre_de, registr
     debut = donnees_analyse["jours"][0]
     items = [it for it in items if (it.get("date") or "") >= debut]      # mêmes jours que la barre : barre, bouton et filtre comptent pareil
     th = donnees_analyse["themes"]
-    mx = max(t["n"] for t in th)
+    po = donnees_analyse.get("poids_ok")
+    mx = max(poids(t, donnees_analyse) for t in th) or 1
     nb_j = len(donnees_analyse["jours"])
     recents = set(donnees_analyse["jours"][-2:])
     lignes = []
@@ -348,9 +364,9 @@ def bloc_html(donnees_analyse: dict | None, items: list[dict], titre_de, registr
             bouton = ""
         part_medias = f'<p class="th-med">Repris par {len(medias)} médias différents.</p>' if medias else ""
         lignes.append(
-            f'<li class="th"><button type="button" class="th-b" aria-expanded="false" aria-controls="th-d{i}" data-theme="{slug(lib)}" data-libelle="{e(lib)}">'
-            f'<span class="th-nom">{e(lib)}</span>'
-            f'<span class="th-barre"><i style="width:{t["n"] / mx * 100:.0f}%"></i><b>{t["n"]}</b></span>'
+            f'<li class="th" data-poids="{i}" data-hausse="{t.get("rang_hausse", i)}"><button type="button" class="th-b" aria-expanded="false" aria-controls="th-d{i}" data-theme="{slug(lib)}" data-libelle="{e(lib)}">'
+            f'<span class="th-nom">{e(lib)}<small class="th-sub">{_actus(t["n"])}</small></span>'
+            f'<span class="th-barre"><i style="--w:{poids(t, donnees_analyse) / mx:.3f}"></i><b>{(str(t["m"]) + "\u00a0médias") if po else t["n"]}</b></span>'
             f'{courbe(t["part"], t["tendance"])}<span class="th-tend {t["tendance"]}">{TENDANCES[t["tendance"]]}</span></button>'
             f'<div class="th-det" id="th-d{i}" hidden><p class="th-sens"><strong>De quoi parle-t-on ?</strong> {e(explication_de(lib, registre))} '
             f'{e(_phrase(t, donnees_analyse["suffisant"]))}</p>{part_medias}'
@@ -361,15 +377,20 @@ def bloc_html(donnees_analyse: dict | None, items: list[dict], titre_de, registr
         reste = lignes[visibles_n:]
         lignes = lignes[:visibles_n] + [
             f'<li class="th-plus"><details class="th-reste"><summary>Voir les {len(reste)} autres thèmes</summary><ul class="th-liste">{"".join(reste)}</ul></details></li>']
-    lecture = ("Lecture : la barre compte les sujets, la courbe montre la part du thème dans l'actualité de chaque jour. Les thèmes en hausse "
-               "sont en tête : leur part des deux derniers jours dépasse nettement celle des jours précédents."
+    mesure = ("la barre mesure le nombre de médias qui reprennent le thème (chaque actualité en regroupe plusieurs articles)"
+              if po else "la barre compte les actualités du thème")
+    lecture = (f"Lecture : {mesure} ; la courbe montre la part du thème dans l'actualité de chaque jour. « Les plus en hausse » met en tête "
+               "les thèmes dont la part des deux derniers jours dépasse nettement celle des jours précédents."
                if donnees_analyse["suffisant"] else
-               "Lecture : la barre compte les sujets, la courbe montre la part du thème dans l'actualité de chaque jour. Les tendances "
+               f"Lecture : {mesure} ; la courbe montre la part du thème dans l'actualité de chaque jour. Les tendances "
                "(hausse, baisse) apparaîtront dès que le suivi couvrira quelques jours de plus.")
     return (f'<section class="actu-bloc actu-themes" id="themes" data-debut="{debut}" aria-labelledby="t-th"><div class="wrap">'
             f'<h2 class="actu-label" id="t-th">Les thèmes du moment<span class="actu-fen"> · {nb_j} derniers jours</span></h2>'
-            '<p class="th-intro">Les sujets qui reviennent le plus dans la presse. Touchez un thème pour comprendre de quoi il s\'agit.</p>'
-            '<div class="th-bloc"><div class="th-entete" aria-hidden="true"><span>Thème</span><span>Sujets recensés</span><span>Évolution</span><span>Tendance</span></div>'
+            '<p class="th-intro">Les actualités qui reviennent le plus dans la presse. Touchez un thème pour comprendre de quoi il s\'agit.</p>'
+            '<div class="th-tri" role="group" aria-label="Trier les thèmes"><span class="th-tri-l">Trier :</span>'
+            '<button type="button" class="th-tri-b" data-tri="poids" aria-pressed="true">Les plus gros</button>'
+            '<button type="button" class="th-tri-b" data-tri="hausse" aria-pressed="false">Les plus en hausse</button></div>'
+            f'<div class="th-bloc"><div class="th-entete" aria-hidden="true"><span>Thème</span><span>{"Médias" if po else "Actualités"}</span><span>Évolution</span><span>Tendance</span></div>'
             f'<ul class="th-liste">{"".join(lignes)}</ul></div>'
             f'<p class="th-note">{e(lecture)}</p></div></section>')
 
@@ -387,7 +408,7 @@ CSS = """
   .th-b:focus-visible, .th-voir:focus-visible{ outline:2px solid var(--gold); outline-offset:-2px; }
   .th-nom{ font-family:"Fraunces",Georgia,serif; font-weight:600; font-size:1rem; line-height:1.25; display:flex; align-items:baseline; gap:8px; }
   .th-barre{ position:relative; display:block; height:20px; background:var(--surface-2); border-radius:5px; overflow:hidden; }
-  .th-barre i{ position:absolute; inset:0 auto 0 0; background:color-mix(in srgb,var(--gold) 55%,var(--surface-2)); border-radius:5px; }
+  .th-barre i{ position:absolute; inset:0 auto 0 0; width:calc((100% - 92px) * var(--w,1)); min-width:4px; background:color-mix(in srgb,var(--gold) 55%,var(--surface-2)); border-radius:5px; }
   .th-barre b{ position:absolute; right:8px; top:0; line-height:20px; font:700 .78rem "JetBrains Mono",monospace; }
   .th-sp{ width:110px; height:30px; } .th-sp.monte{ color:var(--favorable); } .th-sp.baisse{ color:var(--degrade); } .th-sp.stable, .th-sp.tot{ color:var(--stable); }
   .th-tend{ font:700 .72rem "JetBrains Mono",monospace; letter-spacing:.04em; text-transform:uppercase; padding:4px 8px; border-radius:6px; text-align:center; white-space:nowrap; color:var(--paper); }
@@ -402,6 +423,13 @@ CSS = """
     padding:10px 18px; min-height:40px; font:inherit; font-weight:600; font-size:.9rem; cursor:pointer; margin-top:2px; }
   .th-voir:hover{ background:color-mix(in srgb,var(--gold) 85%,var(--paper)); }
   .th-sous{ margin:10px 0 0; color:var(--paper-dim); font-size:.9rem; font-style:italic; }
+  .th-sub{ flex:1 1 100%; order:3; font:400 .72rem "Inter",system-ui,sans-serif; color:var(--paper-dim); }
+  .th-nom{ flex-wrap:wrap; }
+  .th-tri{ display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin:0 0 10px; }
+  .th-tri-l{ font:.72rem "JetBrains Mono",monospace; letter-spacing:.08em; text-transform:uppercase; color:var(--paper-dim); }
+  .th-tri-b{ appearance:none; background:none; border:1px solid var(--hairline); border-radius:999px; color:var(--paper); font:inherit; font-size:.85rem; padding:6px 14px; min-height:36px; cursor:pointer; }
+  .th-tri-b[aria-pressed="true"]{ background:var(--gold); border-color:var(--gold); color:var(--ink); font-weight:600; }
+  .th-tri-b:focus-visible{ outline:2px solid var(--gold); outline-offset:2px; }
   .th-nom::after{ content:"▾"; flex:none; font-size:.8em; color:var(--paper-dim); display:inline-block; transition:transform .15s; }
   .th-b[aria-expanded="true"] .th-nom::after{ transform:rotate(180deg); }
   .th-plus{ border-top:1px solid var(--hairline); }
@@ -447,14 +475,14 @@ TENDANCES_ACCUEIL = {"monte": ("↑ en hausse", "hausse"), "baisse": ("↓ en ba
 
 def lignes_accueil(analyse: dict) -> list[dict]:
     """Thèmes de l'accueil : les plus présents d'abord. Les ex æquo à la coupe sont tous gardés (jusqu'à MAX_ACCUEIL), sinon retirés."""
-    th = sorted(analyse["themes"], key=lambda x: (-x["n"], x["libelle"]))
+    th = sorted(analyse["themes"], key=lambda x: (-poids(x, analyse), -x["n"], x["libelle"]))
     if len(th) <= NB_ACCUEIL:
         return th
-    seuil = th[NB_ACCUEIL - 1]["n"]
-    egaux = [t for t in th if t["n"] >= seuil]
+    seuil = poids(th[NB_ACCUEIL - 1], analyse)
+    egaux = [t for t in th if poids(t, analyse) >= seuil]
     if len(egaux) <= MAX_ACCUEIL:
         return egaux
-    return [t for t in th if t["n"] > seuil] or th[:NB_ACCUEIL]
+    return [t for t in th if poids(t, analyse) > seuil] or th[:NB_ACCUEIL]
 
 
 def _jour_court(iso: str) -> str:
@@ -470,20 +498,22 @@ def bloc_accueil(analyse: dict | None) -> str:
     th = lignes_accueil(analyse)
     if len(th) < MIN_ACCUEIL:
         return ""
-    mx = max(t["n"] for t in th)
+    po = analyse.get("poids_ok")
+    mx = max(poids(t, analyse) for t in th) or 1
     jours = analyse["jours"]
     lis = []
     for t in th:
         lib = t["libelle"]
         tend = TENDANCES_ACCUEIL.get(t["tendance"]) if analyse["suffisant"] and t["n"] >= MIN_TENDANCE else None
         mot = f" ; {tend[0][2:]}" if tend else ""
-        etiquette = f"{lib}, {t['n']} actualité{'s' if t['n'] > 1 else ''} en {len(jours)} jours{mot} : voir ces actualités"
+        reprise = f", reprises par {t['m']} médias" if po else ""
+        etiquette = f"{lib}, {t['n']} actualité{'s' if t['n'] > 1 else ''}{reprise} en {len(jours)} jours{mot} : voir ces actualités"
         lis.append(
             f'<li><a class="thh-l" href="actualite.html?theme={slug(lib)}" aria-label="{e(etiquette)}">'
-            f'<span class="thh-nom">{e(lib)}</span>'
+            f'<span class="thh-nom">{e(lib)}<small class="thh-sub">{_actus(t["n"])}</small></span>'
             + (f'<span class="thh-tend {tend[1]}">{tend[0]}</span>' if tend else '<span class="thh-tend"></span>')
-            + f'<span class="thh-barre" aria-hidden="true"><i style="width:{t["n"] / mx * 100:.0f}%"></i></span>'
-            f'<span class="thh-n">{t["n"]}</span></a></li>')
+            + f'<span class="thh-barre" aria-hidden="true"><i style="width:{poids(t, analyse) / mx * 100:.0f}%"></i></span>'
+            f'<span class="thh-n">{(str(t["m"]) + chr(160) + "médias") if po else t["n"]}</span></a></li>')
     plus = len(analyse["themes"]) - len(th)
     suite = f'<a class="thh-suite" href="actualite.html#themes">et {plus} autre{"s" if plus > 1 else ""} thème{"s" if plus > 1 else ""} →</a>' if plus > 0 else ""
     return (f'{START_ACCUEIL}\n<section class="th-home" id="themes-accueil" aria-labelledby="t-thh"><div class="wrap">\n'
@@ -491,7 +521,7 @@ def bloc_accueil(analyse: dict | None) -> str:
             '<a class="thh-tout" href="actualite.html#themes">Tout voir →</a></div>\n'
             '<p class="thh-intro">Les actualités qui reviennent le plus dans la presse. Touchez un thème pour les voir.</p>\n'
             f'<ol class="thh-liste">{"".join(lis)}</ol>\n{suite}'
-            f'<p class="thh-note">Nombre d\'actualités relevées dans la presse par la veille de Scénario, du {_jour_court(jours[0])} au {_jour_court(jours[-1])}.</p>\n'
+            f'<p class="thh-note">{"Barre : nombre de médias qui reprennent le thème (chaque actualité en regroupe plusieurs articles)" if po else "Barre : nombre d\'actualités du thème"}, du {_jour_court(jours[0])} au {_jour_court(jours[-1])}.</p>\n'
             f'</div></section>\n{END_ACCUEIL}')
 
 
@@ -509,14 +539,15 @@ CSS_ACCUEIL = """
   .thh-liste{ list-style:none; margin:0; padding:0; }
   .thh-liste li{ border-bottom:1px solid var(--hairline); }
   .thh-liste li:first-child{ border-top:1px solid var(--hairline); }
-  .thh-l{ display:grid; grid-template-columns:260px minmax(0,1fr) 40px 110px; column-gap:16px; align-items:center; min-height:48px; padding:6px 4px; color:inherit; text-decoration:none; }
+  .thh-l{ display:grid; grid-template-columns:260px minmax(0,1fr) 78px 104px; column-gap:16px; align-items:center; min-height:48px; padding:6px 4px; color:inherit; text-decoration:none; }
   .thh-l:hover, .thh-l:focus-visible{ background:var(--surface); outline:none; }
   .thh-l:focus-visible{ box-shadow:inset 0 0 0 2px var(--gold); }
   .thh-nom{ grid-column:1; grid-row:1; font-family:"Fraunces",Georgia,serif; font-weight:600; font-size:1.02rem; line-height:1.25; }
   .thh-barre{ grid-column:2; grid-row:1; height:12px; border-radius:99px; background:var(--surface); overflow:hidden; }
   .thh-barre i{ display:block; height:100%; border-radius:99px; background:color-mix(in srgb,var(--gold) 55%,var(--surface)); }
   .thh-l:hover .thh-barre i{ background:var(--gold); }
-  .thh-n{ grid-column:3; grid-row:1; text-align:right; font-family:"JetBrains Mono",monospace; font-size:.86rem; font-weight:700; }
+  .thh-sub{ display:block; font:400 .74rem "Inter",system-ui,sans-serif; color:var(--paper-dim); margin-top:1px; }
+  .thh-n{ grid-column:3; grid-row:1; text-align:right; white-space:nowrap; font-family:"JetBrains Mono",monospace; font-size:.86rem; font-weight:700; }
   .thh-tend{ grid-column:4; grid-row:1; text-align:right; font-family:"JetBrains Mono",monospace; font-size:.74rem; color:var(--paper-dim); white-space:nowrap; }
   .thh-tend.hausse{ color:var(--gold); font-weight:700; }
   .thh-note{ margin:12px 0 0; color:var(--paper-dim); font-size:.8rem; }
