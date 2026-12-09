@@ -1,9 +1,9 @@
 {
   "totaux": {
     "clicks": 7,
-    "impressions": 299,
-    "ctr": 0.0234,
-    "position": 14.3
+    "impressions": 296,
+    "ctr": 0.0236,
+    "position": 15.1
   },
   "requetes": [
     {
@@ -33,6 +33,13 @@
       "impressions": 2,
       "ctr": 0,
       "position": 87
+    },
+    {
+      "requete": "ethiopia-eritrea conflict 2026",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 34
     },
     {
       "requete": "eu new solvency requirements 2025",
@@ -100,9 +107,9 @@
     {
       "requete": "scenarii",
       "clicks": 0,
-      "impressions": 1,
+      "impressions": 3,
       "ctr": 0,
-      "position": 96
+      "position": 95.3
     },
     {
       "requete": "scenarium",
@@ -195,7 +202,7 @@
       "clicks": 0,
       "impressions": 12,
       "ctr": 0,
-      "position": 12.7
+      "position": 27.9
     },
     {
       "page": "https://lesscenarios.fr/archives.html",
@@ -424,16 +431,16 @@
     {
       "page": "https://lesscenarios.fr/en/archives/2026-09-27.html",
       "clicks": 0,
-      "impressions": 2,
+      "impressions": 1,
       "ctr": 0,
-      "position": 8.5
+      "position": 6
     },
     {
       "page": "https://lesscenarios.fr/en/archives/2026-09-30.html",
       "clicks": 0,
-      "impressions": 6,
+      "impressions": 7,
       "ctr": 0,
-      "position": 9
+      "position": 9.1
     },
     {
       "page": "https://lesscenarios.fr/en/archives/2026-10-02.html",
@@ -445,9 +452,9 @@
     {
       "page": "https://lesscenarios.fr/en/archives/2026-10-07.html",
       "clicks": 0,
-      "impressions": 13,
+      "impressions": 14,
       "ctr": 0,
-      "position": 4.3
+      "position": 4.2
     },
     {
       "page": "https://lesscenarios.fr/en/archives/2026-10-08.html",
@@ -459,9 +466,9 @@
     {
       "page": "https://lesscenarios.fr/en/archives/2026-10-17.html",
       "clicks": 0,
-      "impressions": 21,
+      "impressions": 20,
       "ctr": 0,
-      "position": 5.2
+      "position": 4.5
     },
     {
       "page": "https://lesscenarios.fr/en/archives/2026-10-18.html",
@@ -494,9 +501,23 @@
     {
       "page": "https://lesscenarios.fr/en/archives/2026-10-27.html",
       "clicks": 0,
-      "impressions": 5,
+      "impressions": 6,
       "ctr": 0,
-      "position": 6.8
+      "position": 11.3
+    },
+    {
+      "page": "https://lesscenarios.fr/en/archives/2026-10-28.html",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 26
+    },
+    {
+      "page": "https://lesscenarios.fr/en/archives/2026-10-30.html",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 11
     },
     {
       "page": "https://lesscenarios.fr/en/archives/2026-11-01.html",
@@ -506,18 +527,11 @@
       "position": 35.3
     },
     {
-      "page": "https://lesscenarios.fr/en/archives/2026-11-02.html",
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 5.5
-    },
-    {
       "page": "https://lesscenarios.fr/en/archives/2026-11-04.html",
       "clicks": 0,
-      "impressions": 4,
+      "impressions": 3,
       "ctr": 0,
-      "position": 6
+      "position": 7
     },
     {
       "page": "https://lesscenarios.fr/en/archives/2026-11-05.html",
@@ -531,21 +545,21 @@
       "clicks": 0,
       "impressions": 1,
       "ctr": 0,
-      "position": 8
+      "position": 4
     },
     {
       "page": "https://lesscenarios.fr/en/archives/2026-11-08.html",
       "clicks": 0,
-      "impressions": 11,
+      "impressions": 6,
       "ctr": 0,
-      "position": 5.5
+      "position": 4.3
     },
     {
       "page": "https://lesscenarios.fr/en/archives/2026-11-10.html",
       "clicks": 0,
-      "impressions": 5,
+      "impressions": 6,
       "ctr": 0,
-      "position": 6
+      "position": 6.7
     },
     {
       "page": "https://lesscenarios.fr/en/archives/2026-11-16.html",
@@ -553,6 +567,13 @@
       "impressions": 1,
       "ctr": 0,
       "position": 3
+    },
+    {
+      "page": "https://lesscenarios.fr/en/archives/2026-11-17.html",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 4
     },
     {
       "page": "https://lesscenarios.fr/en/archives/2026-11-22.html",
@@ -655,8 +676,8 @@
   ],
   "site": "sc-domain:lesscenarios.fr",
   "periode": {
-    "debut": "2026-11-08",
-    "fin": "2026-12-05"
+    "debut": "2026-11-09",
+    "fin": "2026-12-06"
   },
-  "mis_a_jour": "2026-12-08"
+  "mis_a_jour": "2026-12-09"
 }

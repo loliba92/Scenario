@@ -1,22 +1,18 @@
 {
  "version": 2,
- "genere_le": "2026-12-08",
+ "genere_le": "2026-12-09",
  "sources": {
   "configurees": 154,
   "en_panne": [
    "ESPN",
+   "Google News — culture",
+   "Google News — sciences",
+   "MarketWatch",
    "Nations unies (en)"
   ],
-  "articles_lus": 2935
+  "articles_lus": 3019
  },
  "prochains_sujets": [
-  {
-   "date": "2026-12-08",
-   "jour": "mardi",
-   "section": "geopolitique",
-   "titre": "Ebola en RDC : les violences armées vont-elles rendre l'épidémie incontrôlable ?",
-   "origine": "flux"
-  },
   {
    "date": "2026-12-09",
    "jour": "mercredi",
@@ -56,11 +52,1354 @@
    "date": "2026-12-14",
    "jour": "lundi",
    "section": "geopolitique",
-   "titre": "Trump menace de couper l'aide à l'Ukraine : le shutdown américain va-t-il tout bloquer ?",
+   "titre": "Les puces Nvidia vers la Chine : le contrôle américain peut-il tenir ?",
+   "origine": "flux"
+  },
+  {
+   "date": "2026-12-15",
+   "jour": "mardi",
+   "section": "sciences",
+   "titre": "Super El Niño : ses effets vont-ils durer jusqu'en mars 2027 ?",
    "origine": "flux"
   }
  ],
  "jours": {
+  "2026-12-09": [
+   {
+    "id": "en-allemagne-l-extreme-droite-prend-le-contr-le-du-land-de-s",
+    "titre": "En Allemagne, l’extrême droite prend le contrôle du Land de Saxe-Anhalt après un vote sous haute tension",
+    "domaine": "international",
+    "score": 100.0,
+    "medias": [
+     "BBC",
+     "Courrier international",
+     "Deutsche Welle",
+     "Euractiv France",
+     "Foreign Policy",
+     "France 24",
+     "France Info",
+     "Japan Times",
+     "L'Express",
+     "La Tribune",
+     "Le Monde",
+     "Le Nouvel Obs",
+     "Libération",
+     "Mediapart",
+     "NPR",
+     "New York Times",
+     "Straits Times",
+     "The Guardian",
+     "The Hindu",
+     "Toute l'Europe"
+    ],
+    "liens": [],
+    "extraits": [],
+    "contexte": "Le 9 décembre 2026, Ulrich Siegmund, candidat de l'Alternative für Deutschland (AfD), a été élu ministre-président de Saxe-Anhalt par le Landtag, une première pour l'extrême droite dans un Land allemand depuis 1945.",
+    "recent": "2026-12-08T22:49:28+01:00",
+    "date": "2026-12-08",
+    "couverture": {
+     "etat": "file",
+     "date": null,
+     "titre": "Ulrich Siegmund élu en Saxe-Anhalt : l'extrême droite allemande va-t-elle gouverner ?"
+    },
+    "note": 5,
+    "importance": "haute",
+    "une": false,
+    "en_clair": "Le 9 décembre 2026, Ulrich Siegmund, candidat de l'Alternative für Deutschland (AfD), a été élu ministre-président de Saxe-Anhalt par le Landtag, une première pour l'extrême droite dans un Land allemand depuis 1945.",
+    "resume_source": true
+   },
+   {
+    "id": "syrie-deux-ans-apres-la-chute-de-bachar-el-assad-les-attente",
+    "titre": "Syrie: deux ans après la chute de Bachar el-Assad, les attentes de justice et de reconstruction restent immenses",
+    "domaine": "international",
+    "score": 88.0,
+    "medias": [
+     "France 24",
+     "Le Figaro",
+     "Le Monde",
+     "Le Nouvel Obs",
+     "Nations unies",
+     "RFI"
+    ],
+    "liens": [
+     {
+      "source": "Le Monde",
+      "url": "https://www.lemonde.fr/international/article/2026/12/08/les-espoirs-des-syriens-pour-leur-pays-deux-ans-apres-la-chute-du-regime-de-bachar-al-assad_6819531_3210.html",
+      "titre": "Les espoirs des Syriens pour leur pays, deux ans après la chute du régime de Bachar Al-Assad"
+     },
+     {
+      "source": "Le Figaro",
+      "url": "https://www.lefigaro.fr/international/les-autorites-n-ont-pas-confiance-en-la-societe-civile-deux-ans-apres-la-chute-de-bachar-el-assad-la-revolution-n-est-pas-terminee-en-syrie-20261208",
+      "titre": "« Les autorités n’ont pas confiance en la société civile » : deux ans après la chute de Bachar el-Assad, la révolution n’est pas terminée en Syrie"
+     }
+    ],
+    "extraits": [
+     "Damas renoue avec l’émotion du jour de sa libération le 8 décembre 2024 et célèbre la mémoire des disparus et des victimes. Malgré les doutes et les inquiétudes, des femmes et des hommes livrent au « Monde » leurs témoig",
+     "REPORTAGE - S’il est parvenu à ramener la sécurité et à rendre aux Syriens leurs libertés, Ahmed al-Charaa est critiqué pour sa gouvernance qui ne répond plus aux exigences du peuple."
+    ],
+    "contexte": "Le 8 décembre 2024, la dynastie des Assad tombait après 54 ans de règne. Deux ans plus tard, Damas a renoué avec l'émotion de la libération. Ahmed al-Charaa est critiqué pour sa gouvernance qui ne répond plus aux exigences du peuple.",
+    "recent": "2026-12-08T21:30:00+01:00",
+    "date": "2026-12-08",
+    "couverture": {
+     "etat": "file",
+     "date": null,
+     "titre": "La Syrie peut-elle se reconstruire deux ans après la chute d'Assad ?"
+    },
+    "note": 4,
+    "image": "https://img.lemde.fr/2026/12/08/688/0/8256/4128/644/322/60/0/ef3a33a_upload-1-cjqad5899cwt-dsc-4687-1.jpg",
+    "image_source": "Le Monde",
+    "importance": "haute",
+    "une": false,
+    "titre_fr": "Syrie : deux ans après la chute d’Assad, attentes immenses de justice et reconstruction",
+    "en_clair": "Deux ans après la chute du régime de Bachar el-Assad, les Syriens attendent toujours justice et reconstruction. Le nouveau dirigeant est critiqué pour une gouvernance qui ne répond plus aux exigences du peuple.",
+    "matiere_modele": "international"
+   },
+   {
+    "id": "nucleaire-emmanuel-macron-annonce-huit-reacteurs-epr2-supple",
+    "titre": "Nucléaire : Emmanuel Macron annonce huit réacteurs EPR2 supplémentaires et dévoile les sites retenus",
+    "domaine": "politique-institutions",
+    "score": 81.3,
+    "medias": [
+     "L'Express",
+     "Le Monde",
+     "Libération",
+     "RFI",
+     "Toute l'Europe"
+    ],
+    "liens": [
+     {
+      "source": "Le Monde",
+      "url": "https://www.lemonde.fr/economie/article/2026/12/08/nucleaire-les-sites-choisis-pour-huit-futurs-chantiers-d-epr2-annonces-par-emmanuel-macron-coup-d-accelerateur-a-la-relance-du-secteur_6819490_3234.html",
+      "titre": "Nucléaire : les sites choisis pour huit futurs chantiers d’EPR2 annoncés par Emmanuel Macron, coup d’accélérateur à la relance du secteur"
+     },
+     {
+      "source": "Le Monde",
+      "url": "https://www.lemonde.fr/politique/article/2026/12/08/nucleaire-emmanuel-macron-annonce-huit-reacteurs-epr2-supplementaires-et-devoile-les-sites-retenus_6819474_823448.html",
+      "titre": "Nucléaire : Emmanuel Macron annonce huit réacteurs EPR2 supplémentaires et dévoile les sites retenus"
+     }
+    ],
+    "extraits": [
+     "Le président de la République a demandé à EDF de lancer la construction de huit réacteurs EPR2, en plus des six déjà prévus. Les quatre sites retenus sont ceux de Chinon (Indre-et-Loire), Nogent-sur-Seine (Aube), Le Blay",
+     "Ces réacteurs seront construits sur quatre sites : Chinon (Indre-et-Loire), Nogent-sur-Seine (Aube), Le Blayais (Gironde) et Creys-Mépieu (Isère)."
+    ],
+    "contexte": "Le 9 décembre 2026, Emmanuel Macron a annoncé la construction de huit réacteurs EPR2 supplémentaires, portant le total à 14, sur quatre sites : Chinon, Nogent-sur-Seine, Le Blayais et Creys-Mépieu. Les six premiers EPR2 avaient déjà été annoncés en 2022.",
+    "recent": "2026-12-08T16:57:29+00:00",
+    "date": "2026-12-08",
+    "couverture": {
+     "etat": "non",
+     "raison": "media"
+    },
+    "note": 4,
+    "image": "https://img.lemde.fr/2026/12/08/302/0/4618/2309/644/322/60/0/dbcb710_upload-1-yyipctx4jgnc-2022-02-18t190348z-1095059965-rc2hms91rbky-rtrmadp-3-france-nuclear-edf.JPG",
+    "image_source": "Le Monde",
+    "importance": "haute",
+    "une": false,
+    "titre_fr": "Macron annonce huit réacteurs EPR2 supplémentaires et dévoile les sites retenus",
+    "en_clair": "Emmanuel Macron a demandé à EDF de lancer la construction de huit réacteurs EPR2, en plus des six déjà prévus. Cette annonce marque un coup d’accélérateur dans la relance du secteur nucléaire français.",
+    "matiere_modele": "economie-entreprises"
+   },
+   {
+    "id": "u-s-charges-executive-with-helping-megaspeed-divert-nvidia-c",
+    "titre": "U.S. Charges Executive With Helping Megaspeed Divert Nvidia Chips to China",
+    "domaine": "international",
+    "score": 80.0,
+    "medias": [
+     "Al Jazeera",
+     "BBC",
+     "Financial Times",
+     "Japan Times",
+     "New York Times",
+     "South China Morning Post",
+     "Straits Times",
+     "The Guardian",
+     "The Verge"
+    ],
+    "liens": [
+     {
+      "source": "BBC News",
+      "url": "https://www.bbc.co.uk/news/articles/cm3wg2131z7yo?at_medium=RSS&at_campaign=rss",
+      "titre": "Executive linked to Megaspeed charged with diverting Nvidia chips worth billions to China"
+     }
+    ],
+    "extraits": [
+     "Megaspeed is a Singaporean firm at the heart of the ongoing scandal surrounding Nvidia."
+    ],
+    "contexte": "Le 9 décembre 2026, le Department of Justice américain a annoncé des accusations contre trois personnes pour avoir conspiré à détourner des serveurs équipés de puces Nvidia vers la Chine via Megaspeed.",
+    "recent": "2026-12-09T09:33:00+09:00",
+    "date": "2026-12-09",
+    "couverture": {
+     "etat": "prevu",
+     "date": "2026-12-14",
+     "titre": "Les puces Nvidia vers la Chine : le contrôle américain peut-il tenir ?"
+    },
+    "note": 4,
+    "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/b394/live/785bc720-f32b-11f1-be71-e7f20e05de79.png",
+    "image_source": "BBC News",
+    "importance": "haute",
+    "une": true,
+    "titre_fr": "Un dirigeant inculpé pour avoir aidé Megaspeed à détourner des puces Nvidia vers la Chine",
+    "en_clair": "Les États-Unis inculpent un dirigeant lié à Megaspeed, une société singapourienne au cœur du scandale Nvidia, pour avoir détourné des puces d'une valeur de plusieurs milliards vers la Chine.",
+    "matiere_modele": "international"
+   },
+   {
+    "id": "rdc-l-escalade-de-la-violence-rend-presque-impossible-la-lut",
+    "titre": "RDC : l'escalade de la violence rend \"presque impossible\" la lutte contre Ebola",
+    "domaine": "international",
+    "score": 75.0,
+    "medias": [
+     "Le Monde",
+     "Nations unies",
+     "Sciences et Avenir"
+    ],
+    "liens": [
+     {
+      "source": "Le Monde",
+      "url": "https://www.lemonde.fr/afrique/article/2026/12/06/en-rdc-l-oms-alerte-sur-l-impossibilite-de-contenir-ebola-face-a-l-intensification-des-violences-armees_6818805_3212.html",
+      "titre": "En RDC, l’OMS alerte sur l’impossibilité de contenir Ebola face à l’intensification des violences armées"
+     },
+     {
+      "source": "Sciences et Avenir",
+      "url": "https://www.sciencesetavenir.fr/sante/rdc-l-escalade-de-la-violence-rend-presque-impossible-la-lutte-contre-ebola_196706?xtor=RSS-16",
+      "titre": "RDC : l'escalade de la violence rend \"presque impossible\" la lutte contre Ebola"
+     }
+    ],
+    "extraits": [
+     "La recrudescence des affrontements dans l’Est « perturbe grandement la réponse à Ebola en Ituri, au Haut-Uele et au Nord-Kivu », l’épicentre de l’épidémie où plus de 95 % des nouveaux cas sont signalés, a déclaré, dimanc",
+     "Avec la recrudescence des affrontements en République démocratique du Congo, le contrôle de l'épidémie d'Ebola devient très difficile. A tel point que si le conflit ne cesse pas, contenir le virus deviendra vite \"impossi"
+    ],
+    "contexte": "Le 9 décembre 2026, l'OMS a alerté sur l'impossibilité de contenir Ebola dans l'est de la RDC en raison de l'intensification des affrontements armés. Plus de 95 % des nouveaux cas sont signalés dans les provinces de l'Ituri, du Haut-Uele et du Nord-Kivu.",
+    "recent": "2026-12-08T13:27:00+00:00",
+    "date": "2026-12-08",
+    "couverture": {
+     "etat": "file",
+     "date": null,
+     "titre": "Ebola en RDC : les violences armées vont-elles rendre l'épidémie incontrôlable ?"
+    },
+    "note": 4,
+    "image": "https://img.lemde.fr/2026/12/01/337/0/6240/3120/644/322/60/0/711b417_ftp-1-sj3jni4dfarp-2026-12-01t132550z-268236242-rc28uoaerd0t-rtrmadp-3-congo-security.JPG",
+    "image_source": "Le Monde",
+    "importance": "haute",
+    "une": false,
+    "titre_fr": "RDC : l’escalade de la violence rend presque impossible la lutte contre Ebola",
+    "en_clair": "La recrudescence des affrontements armés dans l’est de la République démocratique du Congo perturbe gravement la réponse à l’épidémie d’Ebola. Si le conflit ne cesse pas, contenir le virus deviendra impossible.",
+    "matiere_modele": "sciences-environnement"
+   },
+   {
+    "id": "houthi-attack-on-kingdom-tower-in-saudi-arabia-injures-13-of",
+    "titre": "Houthi Attack on Kingdom Tower in Saudi Arabia Injures 13, Officials Say",
+    "domaine": "international",
+    "score": 73.0,
+    "medias": [
+     "Al Jazeera",
+     "Financial Times",
+     "Investing.com",
+     "Japan Times",
+     "New York Times",
+     "South China Morning Post",
+     "The Guardian"
+    ],
+    "liens": [
+     {
+      "source": "The Guardian",
+      "url": "https://www.theguardian.com/world/2026/dec/09/houthi-strike-kingdom-tower-latest-attack-riyadh-saudi-arabia",
+      "titre": "Houthis hit Saudi Arabia’s landmark Kingdom Tower in latest attack on Riyadh"
+     },
+     {
+      "source": "New York Times",
+      "url": "https://www.nytimes.com/2026/12/08/world/middleeast/saudi-arabia-kingdom-tower-houthis.html",
+      "titre": "Houthi Attack on Kingdom Tower in Saudi Arabia Injures 13, Officials Say"
+     },
+     {
+      "source": "Al Jazeera",
+      "url": "https://www.aljazeera.com/news/2026/12/9/houthi-strike-on-riyadhs-kingdom-tower-injures-13-damages-site?traffic_source=rss",
+      "titre": "Houthi missile attack on Riyadh’s Kingdom Tower in Saudi Arabia injures 13"
+     }
+    ],
+    "extraits": [
+     "Thirteen people were injured in the attack, which is the third strike on a major skyscraper in the Saudi capital in a week Saudi Arabia’s Kingdom Tower, a skyscraper famous for its bottle-opener-shaped inverted arch, was",
+     "The attack on Kingdom Tower was the latest in a string of recent strikes on the nation’s capital, underscoring the ability of the Iran-backed rebels in Yemen to hit deep inside Saudi Arabia.",
+     "The Houthis warned people to evacuate Kingdom Tower, calling it a 'legitimate target' ahead of Riyadh strike."
+    ],
+    "contexte": "Le 9 décembre 2026, les Houthis ont revendiqué une attaque au missile contre la Kingdom Tower de Riyad, faisant 13 blessés. C'est la troisième frappe sur un gratte-ciel majeur de la capitale saoudienne en une semaine.",
+    "recent": "2026-12-09T03:22:57+00:00",
+    "date": "2026-12-09",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait"
+    },
+    "note": 4,
+    "image": "https://i.guim.co.uk/img/media/45d7539c1271b4c48ed03fb3d38000077c30eaca/333_0_3333_2667/master/3333.jpg?width=140&quality=85&auto=format&fit=max&s=5772c6f6627229cf72b578999627d9de",
+    "image_source": "The Guardian",
+    "importance": "haute",
+    "une": false,
+    "titre_fr": "Une attaque houthie contre la Kingdom Tower en Arabie saoudite blesse 13 personnes",
+    "en_clair": "Les rebelles houthis du Yémen ont frappé la Kingdom Tower à Riyad, blessant treize personnes. Cette attaque montre leur capacité à viser des cibles majeures au cœur de l’Arabie saoudite.",
+    "matiere_modele": "international"
+   },
+   {
+    "id": "la-figure-de-la-gauche-americaine-alexandria-ocasio-cortez-c",
+    "titre": "La figure de la gauche américaine Alexandria Ocasio-Cortez candidate au Sénat en 2028",
+    "domaine": "international",
+    "score": 73.0,
+    "medias": [
+     "BBC",
+     "France Info",
+     "Le Monde",
+     "Libération",
+     "Straits Times",
+     "The Hindu"
+    ],
+    "liens": [
+     {
+      "source": "Le Monde",
+      "url": "https://www.lemonde.fr/international/article/2026/12/08/etats-unis-alexandria-ocasio-cortez-annonce-sa-candidature-au-senat-en-2028_6819495_3210.html",
+      "titre": "Alexandria Ocasio-Cortez, figure majeure de la gauche américaine, annonce sa candidature au Sénat en 2028"
+     },
+     {
+      "source": "Libération",
+      "url": "https://www.liberation.fr/international/amerique/candidate-au-senat-en-2028-alexandria-ocasio-cortez-renonce-a-la-maison-blanche-20261208_XLO5FC2HMFBSNBFQFCTEELKRJA/",
+      "titre": "Candidate au Sénat en 2028, Alexandria Ocasio-Cortez renonce à la Maison Blanche"
+     }
+    ],
+    "extraits": [
+     "Actuel sénateur de New York, Chuck Schumer, âgé de 76 ans, a annoncé qu’il ne se représenterait pas dans deux ans.",
+     "En annonçant ce mardi 8 décembre qu’elle brigue le siège que Chuck Schumer laissera vacant dans deux ans à New York, la figure de la gauche progressiste privilégie une stratégie prudente. Sans pour autant tirer un trait"
+    ],
+    "contexte": "",
+    "recent": "2026-12-09T02:54:35+00:00",
+    "date": "2026-12-09",
+    "couverture": {
+     "etat": "non",
+     "raison": "stock"
+    },
+    "note": 2,
+    "image": "https://img.lemde.fr/2026/12/08/458/0/5500/2750/644/322/60/0/ed9a985_ftp-1-7m8fbmpd8poc-2026-12-08t134903z-2032024542-rc24ljasm9f2-rtrmadp-3-usa-senate-cortez.JPG",
+    "image_source": "Le Monde",
+    "importance": "normale",
+    "une": false,
+    "titre_fr": "Alexandria Ocasio-Cortez candidate au Sénat en 2028",
+    "en_clair": "La figure de la gauche américaine Alexandria Ocasio-Cortez a annoncé sa candidature au Sénat en 2028. Elle renonce ainsi à une candidature à la Maison Blanche et vise le siège laissé vacant par Chuck Schumer à New York.",
+    "matiere_modele": "politique-institutions"
+   },
+   {
+    "id": "frank-miller-auteur-culte-des-comics-batman-et-sin-city-est-",
+    "titre": "Frank Miller, auteur culte des comics « Batman » et « Sin City », est mort à l’âge de 69 ans",
+    "domaine": "culture-divertissement",
+    "score": 73.0,
+    "medias": [
+     "20 Minutes",
+     "Al Jazeera",
+     "Allociné",
+     "BBC",
+     "France 24",
+     "France Info",
+     "Le Monde",
+     "Libération",
+     "RFI",
+     "South China Morning Post",
+     "Télérama"
+    ],
+    "liens": [
+     {
+      "source": "Le Monde",
+      "url": "https://www.lemonde.fr/disparitions/article/2026/12/08/frank-miller-auteur-culte-des-comics-batman-et-sin-city-est-mort-a-l-age-de-69-ans_6819523_3382.html",
+      "titre": "Frank Miller, auteur culte des comics « Batman » et « Sin City », est mort à l’âge de 69 ans"
+     }
+    ],
+    "extraits": [
+     "Scénariste et dessinateur américain parmi les plus populaires, il a appliqué son style sombre aux licences de super-héros, Batman en tête, et fait quelques incursions au cinéma avec « Robocop 2 » et « 3 », « Sin City » e"
+    ],
+    "contexte": "",
+    "recent": "2026-12-09T00:54:28+00:00",
+    "date": "2026-12-09",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait"
+    },
+    "note": 2,
+    "image": "https://img.lemde.fr/2026/02/11/386/0/3600/1800/644/322/60/0/c93df1b_upload-1-35vm1bi4gvf6-rea5651310.jpg",
+    "image_source": "Le Monde",
+    "importance": "normale",
+    "une": false,
+    "titre_fr": "Frank Miller, auteur culte des comics Batman et Sin City, est mort à 69 ans",
+    "en_clair": "Le scénariste et dessinateur américain Frank Miller, célèbre pour son style sombre sur Batman et Sin City, est décédé à 69 ans. Il a marqué l’univers des comics et fait des incursions au cinéma.",
+    "matiere_modele": "culture-divertissement"
+   },
+   {
+    "id": "learn-to-count-like-an-ancient-indo-european",
+    "titre": "Learn to count like an ancient Indo‑European",
+    "domaine": "sciences-environnement",
+    "score": 68.3,
+    "medias": [
+     "Phys.org",
+     "The Conversation"
+    ],
+    "liens": [
+     {
+      "source": "The Conversation Europe",
+      "url": "https://theconversation.com/learn-to-count-like-an-ancient-indo-european-298528",
+      "titre": "Learn to count like an ancient Indo-European"
+     },
+     {
+      "source": "Phys.org",
+      "url": "https://phys.org/news/2026-12-ancient-indoeuropean.html",
+      "titre": "Learn to count like an ancient Indo‑European"
+     }
+    ],
+    "extraits": [
+     "Humans needed numbers before words. The evolution of counting offers a window into the spread of language and culture.",
+     "The history of writing likely began with numbers, not words. Long before societies began to write down laws, history or poems, they needed a reliable way of recording quantities, which was vital for trade, bartering and"
+    ],
+    "contexte": "",
+    "recent": "2026-12-08T18:20:01-05:00",
+    "date": "2026-12-09",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait"
+    },
+    "note": 1,
+    "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/learn-to-count-like-an.jpg",
+    "image_source": "Phys.org",
+    "importance": "normale",
+    "une": false,
+    "titre_fr": "Apprendre à compter comme un ancien Indo-Européen",
+    "en_clair": "Une étude explore comment les humains ont eu besoin de nombres avant les mots, et comment le comptage a évolué. L’histoire de l’écriture a probablement commencé avec des nombres, essentiels pour le commerce et les échanges.",
+    "matiere_modele": "sciences-environnement"
+   },
+   {
+    "id": "a-csiro-report-is-being-used-to-claim-renewable-energy-will-",
+    "titre": "A CSIRO report is being used to claim renewable energy will increase power bills. What does it really say? | Temperature Check",
+    "domaine": "sciences-environnement",
+    "score": 68.3,
+    "medias": [
+     "The Guardian",
+     "War on the Rocks"
+    ],
+    "liens": [
+     {
+      "source": "The Guardian",
+      "url": "https://www.theguardian.com/australia-news/2026/dec/09/csiro-gencost-report-renewable-energy-power-bills-explained",
+      "titre": "A CSIRO report is being used to claim renewable energy will increase power bills. What does it really say? | Temperature Check"
+     },
+     {
+      "source": "War on the Rocks",
+      "url": "https://warontherocks.com/does-congress-really-want-its-war-powers-back/",
+      "titre": "Does Congress Really Want Its War Powers Back?"
+     }
+    ],
+    "extraits": [
+     "Australia’s science agency once more finds electricity from solar and wind is the cheapest option – but the data is yet again being cherrypicked Sign up for climate and environment editor Adam Morton’s free Clear Air new",
+     "Congress wants its war powers back. At least, that is the message that the legislature has communicated to the public numerous times over the past decade. Members of Congress have forced an astonishing number of votes on"
+    ],
+    "contexte": "",
+    "recent": "2026-12-08T23:00:51+00:00",
+    "date": "2026-12-09",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait"
+    },
+    "note": 2,
+    "image": "https://i.guim.co.uk/img/media/43d49a4cee57bfbc1c6335a0564f9104cb418bb2/498_0_5021_4016/master/5021.jpg?width=140&quality=85&auto=format&fit=max&s=2e2c6996ce17813aaf53003dfc60fa65",
+    "image_source": "The Guardian",
+    "importance": "normale",
+    "une": false,
+    "titre_fr": "Un rapport du CSIRO utilisé pour affirmer que les énergies renouvelables augmenteront les factures",
+    "en_clair": "Un rapport de l’agence scientifique australienne CSIRO est cité pour dire que les énergies renouvelables feront grimper les prix de l’électricité. En réalité, l’agence conclut que le solaire et l’éolien restent les options les moins chères.",
+    "matiere_modele": "sciences-environnement"
+   },
+   {
+    "id": "la-societe-americaine-anthropic-bride-son-ia-face-aux-craint",
+    "titre": "La société américaine Anthropic bride son IA face aux craintes pour le chiffrement sur internet",
+    "domaine": "sciences-environnement",
+    "score": 65.8,
+    "medias": [
+     "France Info",
+     "IRIS"
+    ],
+    "liens": [
+     {
+      "source": "France Info",
+      "url": "https://www.franceinfo.fr/internet/intelligence-artificielle/la-societe-americaine-anthropic-bride-son-ia-face-aux-craintes-pour-le-chiffrement-sur-internet_8320803.html#xtor=RSS-3-[lestitres]",
+      "titre": "La société américaine Anthropic bride son IA face aux craintes pour le chiffrement sur internet"
+     },
+     {
+      "source": "Google News",
+      "url": "https://news.google.com/rss/articles/CBMi_gFBVV95cUxOcFdxdFVrWFRoelJ3S0t0ZnZBbFR1Q3RmUkgxbWE2aEN2NVlKR3c3cmZ0UXBvenF6dW91RmxOZHktWUd2UFRVTXBFZXQ1LWdYaDU3Nl9CclQtbEhJYlZ1eDh4WmVvTnQ4OGI5TmVoc0U4M2NVMVFjYlhrT09Td01oRmN5aGZaS0lWN2tyQ1pZNkJiNklaeXVieFphVHVHa1BmVWI3Y1JvWm15dDVTY3VfMFJIMjZnS3IyYzdad0xFTm5pd1lRdVVkTE1JQU9Qc09FbTIzNEI2Y3o1VlhZOXpsM1BNVWlZTS1YQVd0UU1iaC1KWGFpbnFMaFlNWlVZZw?oc=5",
+      "titre": "La société américaine Anthropic bride son IA face aux craintes pour le chiffrement sur internet"
+     }
+    ],
+    "extraits": [
+     "\"Les capacités de l'IA en mathématiques et en cryptographie progressent rapidement, et nos garde-fous doivent suivre\", a écrit sur X le cofondateur de l'entrepriseSam McCandlish."
+    ],
+    "contexte": "Le 9 décembre 2026, le cofondateur d'Anthropic, Sam McCandlish, a annoncé sur X que l'entreprise bride son IA face aux craintes pour le chiffrement sur internet. Les capacités de l'IA en mathématiques et en cryptographie progressent rapidement.",
+    "recent": "2026-12-08T22:41:09+01:00",
+    "date": "2026-12-08",
+    "couverture": {
+     "etat": "non",
+     "raison": "theme"
+    },
+    "note": 3,
+    "image": "https://www.franceinfo.fr/pictures/CJ39bWimxs_zIyHvijbRlUx-myU/0x315:6048x3717/432x243/filters:format(jpg)/2026/12/08/6b187956d001d034562868.jpg",
+    "image_source": "France Info",
+    "importance": "normale",
+    "une": false,
+    "titre_fr": "Anthropic bride son IA face aux craintes pour le chiffrement sur internet",
+    "en_clair": "La société américaine Anthropic a limité les capacités de son intelligence artificielle en mathématiques et cryptographie. L’entreprise estime que ses garde-fous doivent suivre la progression rapide de ces technologies.",
+    "matiere_modele": "tech-numerique"
+   },
+   {
+    "id": "mouvement-lyceen-une-sortie-de-crise-au-go-t-amer",
+    "titre": "Mouvement lycéen : une sortie de crise au goût amer",
+    "domaine": "politique-institutions",
+    "score": 65.8,
+    "medias": [
+     "Le Monde",
+     "Le Nouvel Obs"
+    ],
+    "liens": [
+     {
+      "source": "Le Monde",
+      "url": "https://www.lemonde.fr/idees/article/2026/12/08/mouvement-lyceen-une-sortie-de-crise-au-gout-amer_6819459_3232.html",
+      "titre": "Mouvement lycéen : une sortie de crise au goût amer"
+     },
+     {
+      "source": "Le Nouvel Obs",
+      "url": "https://www.nouvelobs.com/societe/20261208.OBS177780/damien-coursodon-proviseur-du-lycee-edouard-herriot-a-lyon-il-a-fallu-que-nous-improvisions-chacun-une-sortie-de-crise.html",
+      "titre": "Damien Coursodon, proviseur du lycée Edouard-Herriot à Lyon : « Il a fallu que nous improvisions chacun une sortie de crise »"
+     }
+    ],
+    "extraits": [
+     "L’année 2026 marquera la triple peine d’une génération d’abord sacrifiée lors de la crise due au Covid-19, ensuite malmenée par la réforme ratée du baccalauréat et désormais victime probable des non-choix budgétaires qui",
+     "Proviseur du prestigieux établissement lyonnais, Damien Coursodon a dû gérer une crise très longue, émaillée d’atteintes graves aux biens et aux personnes. Il appelle l’Education nationale à mieux prendre en compte la pa"
+    ],
+    "contexte": "",
+    "recent": "2026-12-08T20:00:13+01:00",
+    "date": "2026-12-08",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait"
+    },
+    "note": 3,
+    "image": "https://img.lemde.fr/2026/12/07/918/0/7705/3852/644/322/60/0/7eb9ea1_ftp-1-gsn2wbkhtu9i-3c95b659575d4c62b34b60151dd50d41-0-af401a61292e44aa88b7cf84a1cbd6d3.jpg",
+    "image_source": "Le Monde",
+    "importance": "normale",
+    "une": false,
+    "titre_fr": "Mouvement lycéen : une sortie de crise au goût amer",
+    "en_clair": "La crise lycéenne de 2026 laisse un goût amer, avec des atteintes graves aux biens et aux personnes. Un proviseur appelle l’Éducation nationale à mieux prendre en compte la parole des personnels.",
+    "matiere_modele": "politique-institutions"
+   },
+   {
+    "id": "pretty-yende-chanteuse-lyrique-sans-ma-voix-je-n-aurais-jama",
+    "titre": "Pretty Yende, chanteuse lyrique : « Sans ma voix, je n’aurais jamais pu avoir une vie aussi riche »",
+    "domaine": "culture-divertissement",
+    "score": 65.8,
+    "medias": [
+     "France Culture",
+     "Le Monde"
+    ],
+    "liens": [
+     {
+      "source": "Le Monde",
+      "url": "https://www.lemonde.fr/culture/article/2026/12/06/pretty-yende-chanteuse-lyrique-sans-ma-voix-je-n-aurais-jamais-pu-avoir-une-vie-aussi-riche_6818772_3246.html",
+      "titre": "Pretty Yende, chanteuse lyrique : « Sans ma voix, je n’aurais jamais pu avoir une vie aussi riche »"
+     },
+     {
+      "source": "France Culture",
+      "url": "https://www.radiofrance.fr/franceculture/podcasts/les-midis-de-culture-l-invite-e/pretty-yende-retrouve-le-role-tumultueux-de-leila-dans-l-opera-de-georges-bizet-3015877",
+      "titre": "Pretty Yende, chanteuse lyrique : \"La musique, c'est de l'amour que l'on rend audible\""
+     }
+    ],
+    "extraits": [
+     "« Je ne serais pas arrivée là si… » Chaque semaine, « Le Monde » interroge une personnalité sur un moment décisif de son existence. La soprano sud-africaine revient sur sa découverte fortuite de l’opéra grâce à une publi",
+     "Pretty Yende est l'une des sopranos les plus célèbres de sa génération. Spécialiste des grandes héroïnes romantiques, elle est réclamée partout, pour ses aigus d'une aisance rare et pour la sincérité qu'elle met dans cha"
+    ],
+    "contexte": "",
+    "recent": "2026-12-08T12:00:00+00:00",
+    "date": "2026-12-08",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait"
+    },
+    "note": 1,
+    "image": "https://img.lemde.fr/2026/12/02/1116/0/5625/2812/644/322/60/0/13ce31f_upload-1-whjqbec2qy0p-afp-20260213-apapd-20260212-pd27019-v1-highres-viennaoperaball2026.jpg",
+    "image_source": "Le Monde",
+    "importance": "normale",
+    "une": false,
+    "titre_fr": "Pretty Yende, soprano : « Sans ma voix, je n’aurais jamais eu une vie aussi riche »",
+    "en_clair": "La soprano sud-africaine Pretty Yende revient sur sa découverte fortuite de l’opéra grâce à une publicité. Elle est aujourd’hui l’une des chanteuses lyriques les plus célèbres, réclamée pour ses aigus et sa sincérité.",
+    "matiere_modele": "culture-divertissement"
+   },
+   {
+    "id": "pourquoi-la-fusion-entre-tesla-et-spacex-les-deux-groupes-d-",
+    "titre": "Pourquoi la fusion entre Tesla et SpaceX, les deux groupes d’Elon Musk, a échoué",
+    "domaine": "economie-entreprises",
+    "score": 65.5,
+    "medias": [
+     "Challenges",
+     "Courrier international",
+     "L'Express",
+     "Le Monde",
+     "Libération",
+     "ZDNet France"
+    ],
+    "liens": [
+     {
+      "source": "Le Monde",
+      "url": "https://www.lemonde.fr/economie/article/2026/12/07/pourquoi-la-fusion-entre-tesla-et-spacex-les-deux-groupes-d-elon-musk-a-echoue_6819176_3234.html",
+      "titre": "Pourquoi la fusion entre Tesla et SpaceX, les deux groupes d’Elon Musk, a échoué"
+     },
+     {
+      "source": "Libération",
+      "url": "https://www.liberation.fr/economie/economie-numerique/le-projet-de-fusion-entre-spacex-et-tesla-fait-un-crash-20261207_4OUB56UO25FALMW5HS2QIQG5VU/",
+      "titre": "Le projet de fusion entre SpaceX et Tesla fait un crash"
+     },
+     {
+      "source": "L'Express",
+      "url": "https://www.lexpress.fr/economie/high-tech/tesla-spacex-les-desaccords-qui-ont-fait-capoter-la-fusion-du-siecle-HWYABDH2K5B5BGQ66CDS7RYYLM/",
+      "titre": "Tesla-SpaceX : les désaccords qui ont fait capoter la fusion du siècle"
+     }
+    ],
+    "extraits": [
+     "Les deux entreprises ont annoncé, lundi, avoir mis fin à leurs discussions, faute d’accord sur leur valorisation respective. Leur rapprochement aurait donné naissance à un conglomérat de 3 400 milliards de dollars à Wall",
+     "Selon des documents déposés auprès du gendarme américain de la bourse ce lundi 7 décembre, les deux entreprises d’Elon Musk n’ont pas réussi à se mettre d’accord sur les termes d’une éventuelle fusion."
+    ],
+    "contexte": "",
+    "recent": "2026-12-08T19:56:58+00:00",
+    "date": "2026-12-08",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait"
+    },
+    "note": 3,
+    "image": "https://img.lemde.fr/2026/12/07/484/0/5813/2906/644/322/60/0/744e3ef_upload-1-l7txmkjca58v-2026-09-29t212657z-1932514453-rc28tnayhwn3-rtrmadp-3-usa-ai-whitehouse.JPG",
+    "image_source": "Le Monde",
+    "importance": "normale",
+    "une": false,
+    "titre_fr": "Le projet de fusion entre Tesla et SpaceX a échoué",
+    "en_clair": "Tesla et SpaceX ont mis fin à leurs discussions de fusion, faute d'accord sur leur valorisation respective. Le rapprochement des deux entreprises d'Elon Musk aurait créé un conglomérat de 3 400 milliards de dollars.",
+    "matiere_modele": "economie-entreprises"
+   },
+   {
+    "id": "steven-cheung-le-directeur-de-la-communication-de-donald-tru",
+    "titre": "Steven Cheung, le directeur de la communication de Donald Trump, quitte la Maison Blanche",
+    "domaine": "international",
+    "score": 64.2,
+    "medias": [
+     "20 Minutes",
+     "Euronews",
+     "Financial Times",
+     "Le Monde"
+    ],
+    "liens": [
+     {
+      "source": "Le Monde",
+      "url": "https://www.lemonde.fr/international/article/2026/12/08/le-directeur-de-la-communication-de-donald-trump-quitte-la-maison-blanche_6819555_3210.html",
+      "titre": "Steven Cheung, le directeur de la communication de Donald Trump, quitte la Maison Blanche"
+     }
+    ],
+    "extraits": [
+     "Cet allié fidèle du président américain quittera ses fonctions au début de l’année prochaine pour rejoindre le secteur privé. Sous son impulsion, l’administration a adopté une stratégie de communication agressive, émaill"
+    ],
+    "contexte": "",
+    "recent": "2026-12-09T01:29:33+00:00",
+    "date": "2026-12-09",
+    "couverture": {
+     "etat": "non",
+     "raison": "stock"
+    },
+    "note": 2,
+    "image": "https://img.lemde.fr/2026/12/08/522/0/6270/3135/644/322/60/0/3df2270_ftp-1-ijguobfuh8lg-afp-d9wc29g.jpg",
+    "image_source": "Le Monde",
+    "importance": "normale",
+    "une": false,
+    "titre_fr": "Steven Cheung, le directeur de la communication de Donald Trump, quitte la Maison Blanche",
+    "en_clair": "Steven Cheung, le directeur de la communication du président américain, quittera ses fonctions en début d'année prochaine pour le secteur privé. Sous son impulsion, l'administration a adopté une stratégie de communication agressive.",
+    "matiere_modele": "politique-institutions"
+   },
+   {
+    "id": "pourquoi-les-cryptomonnaies-s-effondrent-face-aux-menaces-de",
+    "titre": "Pourquoi les cryptomonnaies s'effondrent face aux menaces de l'intelligence artificielle",
+    "domaine": "economie-entreprises",
+    "score": 63.3,
+    "medias": [
+     "RFI",
+     "The Economist"
+    ],
+    "liens": [
+     {
+      "source": "RFI",
+      "url": "https://www.rfi.fr/fr/podcasts/aujourd-hui-l-%C3%A9conomie/20261207-bitcoin-chute-menace-intelligence-artificielle-cryptomonnaies",
+      "titre": "Pourquoi les cryptomonnaies s'effondrent face aux menaces de l'intelligence artificielle"
+     },
+     {
+      "source": "The Economist",
+      "url": "https://www.economist.com/science-and-technology/2026/12/01/artificial-intelligence-is-coming-for-cryptography",
+      "titre": "Artificial intelligence is coming for cryptography"
+     }
+    ],
+    "extraits": [
+     "Le bitcoin a perdu jusqu'à 14% en une seule séance, passant sous les 50 000 dollars, son plus bas niveau depuis août 2024. Cette dégringolade intervient après un avertissement des autorités américaines sur la sécurité de",
+     "American tech giants urge companies to adopt new-generation encryption"
+    ],
+    "contexte": "",
+    "recent": "2026-12-07T07:13:58+00:00",
+    "date": "2026-12-07",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait"
+    },
+    "note": 2,
+    "image": "https://s.rfi.fr/media/display/b5813922-4d06-11eb-aa6e-005056bfd1d9/w:1024/p:16x9/2020-12-31T192709Z_225234515_RC2JYK9XF7MO_RTRMADP_3_CRYPTO-CURRENCY.JPG",
+    "image_source": "RFI",
+    "importance": "normale",
+    "une": false,
+    "titre_fr": "Pourquoi les cryptomonnaies s'effondrent face aux menaces de l'intelligence artificielle",
+    "en_clair": "Les cryptomonnaies chutent, le bitcoin perdant jusqu'à 14% après un avertissement américain sur la sécurité. L'essor de l'intelligence artificielle menace les systèmes de cryptographie qui sous-tendent ces monnaies.",
+    "matiere_modele": "tech-numerique"
+   },
+   {
+    "id": "pour-comprendre-ce-qui-se-passe-aujourd-hui-en-ukraine-il-fa",
+    "titre": "Pour comprendre ce qui se passe aujourd’hui en Ukraine, il faut se souvenir de la guerre de Corée",
+    "domaine": "international",
+    "score": 61.3,
+    "medias": [
+     "Le Nouvel Obs",
+     "Toute l'Europe"
+    ],
+    "liens": [
+     {
+      "source": "Le Nouvel Obs",
+      "url": "https://www.nouvelobs.com/monde/20261208.OBS173299/pour-comprendre-ce-qui-se-passe-aujourd-hui-en-ukraine-il-faut-se-souvenir-de-la-guerre-de-coree.html",
+      "titre": "Pour comprendre ce qui se passe aujourd’hui en Ukraine, il faut se souvenir de la guerre de Corée"
+     },
+     {
+      "source": "Toute l'Europe",
+      "url": "https://www.touteleurope.eu/economie-et-social/factures-d-electricite-pour-une-electricite-plus-competitive-il-faut-investir-aujourd-hui/",
+      "titre": "Factures d'électricité : \"Pour une électricité plus compétitive, il faut investir aujourd'hui\""
+     }
+    ],
+    "extraits": [
+     "Que peut encore espérer Poutine dans sa guerre contre l’Ukraine ? Que Trump lui fasse obtenir le Donbass que les Russes n’ont pas su conquérir. Et cette bataille-là se joue au cœur de Kiev.",
+     "Le développement des énergies renouvelables et la multiplication des interconnexions électriques en Europe ne suffisent pas, à eux seuls, à garantir une baisse des factures d'électricité. Pour Christophe Béguinet, membre"
+    ],
+    "contexte": "",
+    "recent": "2026-12-08T17:23:16+00:00",
+    "date": "2026-12-08",
+    "couverture": {
+     "etat": "non",
+     "raison": "stock"
+    },
+    "note": 2,
+    "image": "https://www.touteleurope.eu/wp-content/uploads/2026/12/BEGUINET_-Christophe_2-1024x683.jpg",
+    "image_source": "Toute l'Europe",
+    "importance": "normale",
+    "une": false,
+    "titre_fr": "Pour comprendre ce qui se passe aujourd’hui en Ukraine, il faut se souvenir de la guerre de Corée",
+    "en_clair": "Un article compare la situation en Ukraine à la guerre de Corée pour expliquer les enjeux actuels. Cette analogie permet de mieux comprendre les dynamiques géopolitiques et les espoirs de Poutine concernant le Donbass.",
+    "matiere_modele": "international"
+   },
+   {
+    "id": "international-afrique-du-sud-australie-et-ecosse-voici-le-pr",
+    "titre": "International. Afrique du Sud, Australie et Écosse : voici le programme estival des All Blacks (Nouvelle-Zélande) avant la Coupe du monde 2027",
+    "domaine": "sport",
+    "score": 61.3,
+    "medias": [
+     "Nations unies",
+     "Rugbyrama"
+    ],
+    "liens": [
+     {
+      "source": "Rugbyrama",
+      "url": "https://www.rugbyrama.fr/2026/12/07/international-afrique-du-sud-australie-et-ecosse-voici-le-programme-estival-des-all-blacks-nouvelle-zelande-avant-la-coupe-du-monde-2027-13690708.php",
+      "titre": "International. Afrique du Sud, Australie et Écosse : voici le programme estival des All Blacks (Nouvelle-Zélande) avant la Coupe du monde 2027"
+     },
+     {
+      "source": "Nations unies (fr)",
+      "url": "https://news.un.org/feed/view/fr/story/2026/12/1159972",
+      "titre": "L’Afrique, nouvelle plaque tournante du narcotrafic mondial"
+     }
+    ],
+    "extraits": [
+     "Double choc face aux Springboks, Bledisloe Cup à l'Eden Park et ultime répétition contre l'Écosse à Dunedin : les All Blacks disputeront quatre tests sur leurs terres en 2027 avant de s'envoler pour la Coupe du monde...",
+     "Trois saisies de stupéfiants en l’espace de quelques semaines illustrent l’ampleur prise par le narcotrafic en Afrique. Longtemps considéré comme une zone de transit entre les grands marchés mondiaux de la drogue, le con"
+    ],
+    "contexte": "",
+    "recent": "2026-12-08T12:00:00+00:00",
+    "date": "2026-12-08",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait"
+    },
+    "note": 1,
+    "image": "https://images.rugbyrama.fr/api/v1/images/view/6b16afaee5188c8b850aec0e/standard/image.jpg?v=12",
+    "image_source": "Rugbyrama",
+    "importance": "normale",
+    "une": false,
+    "titre_fr": "International. Afrique du Sud, Australie et Écosse : voici le programme estival des All Blacks (Nouvelle-Zélande) avant la Coupe du monde 2027",
+    "en_clair": "Les All Blacks disputeront quatre tests en Nouvelle-Zélande en 2027 avant la Coupe du monde, contre l'Afrique du Sud, l'Australie et l'Écosse. Ce programme estival prépare l'équipe à la compétition mondiale.",
+    "matiere_modele": "sport"
+   },
+   {
+    "id": "anger-and-defiance-over-murder-of-chinese-chef-jacky-liang-o",
+    "titre": "Anger and defiance over murder of Chinese chef Jacky Liang on New York subway",
+    "domaine": "international",
+    "score": 59.7,
+    "medias": [
+     "BBC",
+     "Rolling Stone",
+     "Straits Times",
+     "The Hindu"
+    ],
+    "liens": [
+     {
+      "source": "BBC World",
+      "url": "https://www.bbc.co.uk/news/articles/cj5y175vxe9ko?at_medium=RSS&at_campaign=rss",
+      "titre": "What we know about New York subway killing of chef Liang Jie Cai"
+     },
+     {
+      "source": "Straits Times",
+      "url": "https://www.straitstimes.com/world/united-states/subway-attack-on-jacky-liang-stirs-a-familiar-dread-among-asian-american-new-yorkers",
+      "titre": "Subway attack on Jacky Liang stirs a familiar dread among Asian American New Yorkers"
+     },
+     {
+      "source": "Straits Times",
+      "url": "https://www.straitstimes.com/world/united-states/anger-and-defiance-over-murder-of-chinese-chef-on-new-york-subway",
+      "titre": "Anger and defiance over murder of Chinese chef Jacky Liang on New York subway"
+     }
+    ],
+    "extraits": [
+     "Three teenagers have been charged over the fatal beating of the Chinese immigrant on a subway platform.",
+     "Hate crimes against Asians in the city rose during the pandemic, and have remained high.",
+     "Liang Jiecai suffered severe head injuries and died after being attacked on a subway platform."
+    ],
+    "contexte": "",
+    "recent": "2026-12-09T10:20:00+08:00",
+    "date": "2026-12-09",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait"
+    },
+    "note": 2,
+    "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/21c1/live/ceea5c40-f25a-11f1-96a0-edd3735fea89.jpg",
+    "image_source": "BBC World",
+    "importance": "normale",
+    "une": false,
+    "titre_fr": "Colère et défi après le meurtre du chef chinois Jacky Liang dans le métro de New York",
+    "en_clair": "Three teenagers have been charged over the fatal beating of the Chinese immigrant on a subway platform.",
+    "resume_source": true
+   },
+   {
+    "id": "aston-villa-psg-revivez-le-match-nul-obtenu-a-l-arrachee-par",
+    "titre": "Aston Villa-PSG : revivez le match nul obtenu à l'arrachée par les Parisiens en Ligue des champions",
+    "domaine": "sport",
+    "score": 59.2,
+    "medias": [
+     "France Info",
+     "Le Monde",
+     "Ouest-France",
+     "RFI"
+    ],
+    "liens": [
+     {
+      "source": "Le Monde",
+      "url": "https://www.lemonde.fr/sport/article/2026/12/09/ligue-des-champions-le-psg-arrache-un-match-nul-inespere-face-a-aston-villa-apres-avoir-ete-largement-domine_6819653_3242.html",
+      "titre": "Ligue des champions : le PSG arrache un match nul inespéré face à Aston Villa, après avoir été largement dominé"
+     },
+     {
+      "source": "Le Monde",
+      "url": "https://www.lemonde.fr/sport/article/2026/12/08/ligue-des-champions-le-resume-du-match-nul-poussif-du-psg-face-a-aston-villa_6819558_3242.html",
+      "titre": "Ligue des champions : le résumé du match nul poussif du PSG face à Aston Villa"
+     }
+    ],
+    "extraits": [
+     "Les Parisiens ont obtenu une égalisation sur le fil contre des Anglais qui les ont longtemps malmenés. Qualifiés pour les barrages, les hommes de Luis Enrique doivent encore sécuriser leur place dans le Top 8.",
+     "Orphelins de nombreux titulaires habituels, les Parisiens ont arraché le match nul à Birmingham (1-1), mardi en Ligue des champions face à Aston Villa. Toujours invaincus, ils restent en course pour la qualification dire"
+    ],
+    "contexte": "",
+    "recent": "2026-12-09T04:56:14+01:00",
+    "date": "2026-12-09",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait"
+    },
+    "note": 2,
+    "image": "https://img.lemde.fr/2026/12/08/50/0/2937/1468/644/322/60/0/fbde634_ftp-1-xjctkhlf19dw-226ed8f2123c46b6baa128fab6ab50e6-0-1c949f24dd834d3788a2455d4afa6af1.jpg",
+    "image_source": "Le Monde",
+    "importance": "normale",
+    "une": false,
+    "titre_fr": "Aston Villa-PSG : revivez le match nul obtenu à l'arrachée par les Parisiens en Ligue des champions",
+    "en_clair": "Le PSG a arraché un match nul inespéré face à Aston Villa en Ligue des champions, après avoir été dominé. Ce résultat permet aux Parisiens de rester en course pour la qualification directe.",
+    "matiere_modele": "sport"
+   },
+   {
+    "id": "we-re-in-an-intense-el-ni-o-so-why-has-australia-been-so-rai",
+    "titre": "We're in an intense El Niño—so why has Australia been so rainy?",
+    "domaine": "sciences-environnement",
+    "score": 59.2,
+    "medias": [
+     "Phys.org"
+    ],
+    "liens": [
+     {
+      "source": "Phys.org",
+      "url": "https://phys.org/news/2026-12-intense-el-nio-australia-rainy.html",
+      "titre": "We're in an intense El Niño—so why has Australia been so rainy?"
+     }
+    ],
+    "extraits": [
+     "When an El Niño is in effect, Australia usually gets hotter and drier. This September was the second driest on record for the Murray–Darling Basin."
+    ],
+    "contexte": "",
+    "recent": "2026-12-08T22:20:01-05:00",
+    "date": "2026-12-09",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait"
+    },
+    "note": 1,
+    "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/floods-in-australia.jpg",
+    "image_source": "Phys.org",
+    "importance": "normale",
+    "une": false,
+    "titre_fr": "Nous sommes dans un El Niño intense, alors pourquoi l'Australie a-t-elle été si pluvieuse ?",
+    "en_clair": "Malgré un El Niño intense, l'Australie a connu des pluies inhabituelles, alors que ce phénomène apporte généralement sécheresse. Cette anomalie interroge sur les mécanismes climatiques et leurs conséquences.",
+    "matiere_modele": "sciences-environnement"
+   },
+   {
+    "id": "researchers-propose-ways-to-move-away-from-pesticide-depende",
+    "titre": "Researchers propose ways to move away from pesticide dependency",
+    "domaine": "sciences-environnement",
+    "score": 59.2,
+    "medias": [
+     "Phys.org"
+    ],
+    "liens": [
+     {
+      "source": "Phys.org",
+      "url": "https://phys.org/news/2026-12-ways-pesticide.html",
+      "titre": "Researchers propose ways to move away from pesticide dependency"
+     }
+    ],
+    "extraits": [
+     "The European Parliament has paused its vote on the Omnibus proposal aiming to streamline pesticide regulation. \"EU pesticide law must offer a way out of chemical pesticide dependency,\" argue scientists at Leiden Universi"
+    ],
+    "contexte": "",
+    "recent": "2026-12-08T21:40:01-05:00",
+    "date": "2026-12-09",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait"
+    },
+    "note": 1,
+    "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/pesticide-1.jpg",
+    "image_source": "Phys.org",
+    "importance": "normale",
+    "une": false,
+    "titre_fr": "Des chercheurs proposent des moyens de s'éloigner de la dépendance aux pesticides",
+    "en_clair": "Des scientifiques proposent des solutions pour réduire la dépendance aux pesticides chimiques. Le Parlement européen a suspendu son vote sur une proposition visant à simplifier la réglementation, ce qui relance le débat sur l'avenir des pesticides.",
+    "matiere_modele": "sciences-environnement"
+   },
+   {
+    "id": "measuring-seafood-waste-not-by-dollars-but-by-nutrients-coul",
+    "titre": "Measuring seafood waste not by dollars but by nutrients could encourage more sustainable food systems",
+    "domaine": "sciences-environnement",
+    "score": 59.2,
+    "medias": [
+     "Phys.org"
+    ],
+    "liens": [
+     {
+      "source": "Phys.org",
+      "url": "https://phys.org/news/2026-12-seafood-dollars-nutrients-sustainable-food.html",
+      "titre": "Measuring seafood waste not by dollars but by nutrients could encourage more sustainable food systems"
+     }
+    ],
+    "extraits": [
+     "A cod caught off the coast of Iceland could end up on two dinner tables thousands of miles apart—its filet served in a restaurant in the United States and its dried head used in a pot of soup in Nigeria. For Nordic fish"
+    ],
+    "contexte": "",
+    "recent": "2026-12-08T21:30:02-05:00",
+    "date": "2026-12-09",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait"
+    },
+    "note": 1,
+    "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/a-vat-of-soup-with-chu.jpg",
+    "image_source": "Phys.org",
+    "importance": "normale",
+    "une": false,
+    "titre_fr": "Mesurer le gaspillage de fruits de mer non pas en dollars mais en nutriments pourrait encourager des systèmes alimentaires plus durables",
+    "en_clair": "Une étude propose de mesurer le gaspillage des produits de la mer en termes de nutriments plutôt qu'en valeur monétaire. Cette approche pourrait favoriser des systèmes alimentaires plus durables en mettant l'accent sur la valeur nutritionnelle.",
+    "matiere_modele": "sciences-environnement"
+   },
+   {
+    "id": "perseverance-update-when-hearing-hoofbeats-think-zebras",
+    "titre": "Perseverance Update: When Hearing Hoofbeats, Think… Zebras",
+    "domaine": "sciences-environnement",
+    "score": 59.2,
+    "medias": [
+     "NASA"
+    ],
+    "liens": [
+     {
+      "source": "NASA",
+      "url": "https://science.nasa.gov/blog/perseverance-update-when-hearing-hoofbeats-think-zebras/",
+      "titre": "Perseverance Update: When Hearing Hoofbeats, Think… Zebras"
+     }
+    ],
+    "extraits": [
+     "Written by Hayley O’Vell, Ph.D. student at Purdue University Date: Dec. 7, 2026 In March of this year, Perseverance discovered stripes on several tiny grains exposed on the “Arathusa” outcrop. At the time, the rover was"
+    ],
+    "contexte": "",
+    "recent": "2026-12-09T02:03:37+00:00",
+    "date": "2026-12-09",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait"
+    },
+    "note": 2,
+    "importance": "normale",
+    "une": false,
+    "titre_fr": "Mise à jour de Perseverance : quand on entend des sabots, pensez… aux zèbres",
+    "en_clair": "Le rover Perseverance a découvert des rayures sur de minuscules grains sur l'affleurement « Arathusa » en mars 2026. Cette découverte pourrait révéler des informations sur l'histoire géologique de Mars.",
+    "matiere_modele": "sciences-environnement",
+    "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/missions/mars2020/2026/perseverance-rover-updates/Perseverance_sample_Montrose-Pass_Sol-1804_natural-colors.jpg?w=1010&h=1024&fit=clip",
+    "image_source": "NASA"
+   },
+   {
+    "id": "sands-of-time-what-a-single-grain-of-sand-can-reveal-about-e",
+    "titre": "Sands of time: What a single grain of sand can reveal about Earth's ancient past",
+    "domaine": "sciences-environnement",
+    "score": 59.2,
+    "medias": [
+     "Phys.org"
+    ],
+    "liens": [
+     {
+      "source": "Phys.org",
+      "url": "https://phys.org/news/2026-12-sands-grain-sand-reveal-earth.html",
+      "titre": "Sands of time: What a single grain of sand can reveal about Earth's ancient past"
+     }
+    ],
+    "extraits": [
+     "As millions of Australians head to the beach this summer, they may be walking over tiny fragments of history that hold the secrets of vanished mountains, ancient rivers and landscapes that disappeared hundreds of million"
+    ],
+    "contexte": "",
+    "recent": "2026-12-08T21:00:04-05:00",
+    "date": "2026-12-09",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait"
+    },
+    "note": 1,
+    "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/every-grain-of-sand-ho.jpg",
+    "image_source": "Phys.org",
+    "importance": "normale",
+    "une": false,
+    "titre_fr": "Sables du temps : ce qu'un seul grain de sable peut révéler sur le passé ancien de la Terre",
+    "en_clair": "Un grain de sable peut contenir des indices sur des montagnes disparues et des paysages anciens. Cette approche permet de reconstituer l'histoire géologique de la Terre.",
+    "matiere_modele": "sciences-environnement"
+   },
+   {
+    "id": "oil-spills-just-because-contaminants-disappear-doesn-t-mean-",
+    "titre": "Oil spills: Just because contaminants disappear doesn't mean their toxicity does",
+    "domaine": "sciences-environnement",
+    "score": 59.2,
+    "medias": [
+     "Phys.org"
+    ],
+    "liens": [
+     {
+      "source": "Phys.org",
+      "url": "https://phys.org/news/2026-12-oil-contaminants-doesnt-toxicity.html",
+      "titre": "Oil spills: Just because contaminants disappear doesn't mean their toxicity does"
+     }
+    ],
+    "extraits": [
+     "As oil production and transport continue to expand in Canada, it's increasingly important to understand the environmental consequences in the event of infrastructure failures or oil spills. Given the sheer molecular comp"
+    ],
+    "contexte": "",
+    "recent": "2026-12-08T21:00:02-05:00",
+    "date": "2026-12-09",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait"
+    },
+    "note": 1,
+    "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/oil-spill.jpg",
+    "image_source": "Phys.org",
+    "importance": "normale",
+    "une": false,
+    "titre_fr": "Marées noires : la disparition des contaminants ne signifie pas la fin de leur toxicité",
+    "en_clair": "Une étude indique que la disparition des contaminants d'une marée noire ne signifie pas que leur toxicité a disparu. Comprendre ces conséquences environnementales est d'autant plus important que la production et le transport de pétrole s'accroissent au Canada.",
+    "matiere_modele": "sciences-environnement"
+   },
+   {
+    "id": "dna-errors-made-of-rna-might-help-cells-not-harm-them",
+    "titre": "DNA 'errors' made of RNA might help cells, not harm them",
+    "domaine": "sciences-environnement",
+    "score": 59.2,
+    "medias": [
+     "Phys.org"
+    ],
+    "liens": [
+     {
+      "source": "Phys.org",
+      "url": "https://phys.org/news/2026-12-dna-errors-rna-cells.html",
+      "titre": "DNA 'errors' made of RNA might help cells, not harm them"
+     }
+    ],
+    "extraits": [
+     "DNA and RNA, the two molecules at the core of life, are intimately interconnected. DNA stores genetic information, while RNA helps decode this genetic information and regulate how it's used."
+    ],
+    "contexte": "",
+    "recent": "2026-12-08T20:50:01-05:00",
+    "date": "2026-12-09",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait"
+    },
+    "note": 1,
+    "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/illustration-of-dna-st.jpg",
+    "image_source": "Phys.org",
+    "importance": "normale",
+    "une": false,
+    "titre_fr": "Des erreurs d'ADN faites d'ARN pourraient aider les cellules",
+    "en_clair": "Des chercheurs suggèrent que certaines erreurs dans l'ADN, composées d'ARN, pourraient être bénéfiques aux cellules. L'ADN stocke l'information génétique tandis que l'ARN aide à la décoder et à réguler son utilisation.",
+    "matiere_modele": "sciences-environnement"
+   },
+   {
+    "id": "how-scholars-are-using-computing-to-study-literature-and-his",
+    "titre": "How scholars are using computing to study literature and history",
+    "domaine": "sciences-environnement",
+    "score": 59.2,
+    "medias": [
+     "Phys.org"
+    ],
+    "liens": [
+     {
+      "source": "Phys.org",
+      "url": "https://phys.org/news/2026-12-scholars-literature-history.html",
+      "titre": "How scholars are using computing to study literature and history"
+     }
+    ],
+    "extraits": [
+     "What can machine learning reveal about the writing style of Charles Dickens? How can thousands of historical maps help researchers understand the social effects of industrialization? And what can the humanities contribut"
+    ],
+    "contexte": "",
+    "recent": "2026-12-08T20:20:01-05:00",
+    "date": "2026-12-09",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait"
+    },
+    "note": 1,
+    "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/computing-and-books.jpg",
+    "image_source": "Phys.org",
+    "importance": "normale",
+    "une": false,
+    "titre_fr": "Des chercheurs utilisent l'informatique pour étudier la littérature et l'histoire",
+    "en_clair": "Des chercheurs emploient l'informatique pour analyser des œuvres littéraires et des cartes historiques. L'étude interroge ce que les humanités peuvent apporter à ces méthodes computationnelles.",
+    "matiere_modele": "culture-divertissement"
+   },
+   {
+    "id": "using-computer-science-to-help-predict-the-perfect-pitch",
+    "titre": "Using computer science to help predict the perfect pitch",
+    "domaine": "sport",
+    "score": 59.2,
+    "medias": [
+     "Phys.org"
+    ],
+    "liens": [
+     {
+      "source": "Phys.org",
+      "url": "https://phys.org/news/2026-12-science-pitch.html",
+      "titre": "Using computer science to help predict the perfect pitch"
+     }
+    ],
+    "extraits": [
+     "Computer science graduate student Sreeya Batta's willingness to explore new fields took her, unexpectedly, onto the baseball field."
+    ],
+    "contexte": "",
+    "recent": "2026-12-08T20:00:01-05:00",
+    "date": "2026-12-09",
+    "couverture": {
+     "etat": "non",
+     "raison": "media"
+    },
+    "note": 1,
+    "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/baseball-pitch.jpg",
+    "image_source": "Phys.org",
+    "importance": "normale",
+    "une": false,
+    "titre_fr": "L'informatique au service de la prédiction du lancer parfait au baseball",
+    "en_clair": "Une étudiante en informatique a appliqué ses recherches au terrain de baseball. Son travail vise à utiliser la science informatique pour prédire le lancer parfait.",
+    "matiere_modele": "sport"
+   },
+   {
+    "id": "reko-diq-a-mine-attack-threatens-munir-s-middle-east-ambitio",
+    "titre": "Reko Diq: A mine attack threatens Munir’s Middle East ambitions",
+    "domaine": "international",
+    "score": 59.2,
+    "medias": [
+     "The Interpreter"
+    ],
+    "liens": [
+     {
+      "source": "The Interpreter (Lowy)",
+      "url": "https://www.lowyinstitute.org/the-interpreter/reko-diq-a-mine-attack-threatens-munir-s-middle-east-ambitions",
+      "titre": "Reko Diq: A mine attack threatens Munir’s Middle East ambitions"
+     }
+    ],
+    "extraits": [
+     "Pakistan’s military is marshalling a risky balancing act."
+    ],
+    "contexte": "Le 9 décembre 2026, une attaque contre le site minier de Reko Diq, au Baloutchistan pakistanais, menace les ambitions moyen-orientales du général Munir, chef de l'armée pakistanaise.",
+    "recent": "2026-12-09T12:00:00+11:00",
+    "date": "2026-12-09",
+    "couverture": {
+     "etat": "non",
+     "raison": "media"
+    },
+    "note": 4,
+    "image": "https://cdn.sanity.io/images/5dcouzig/production/73067e255cf46fec5ff12fa9f65f24a4013c7213-2073x1382.jpg?rect=0,147,2073,1088&w=1200&h=630&fm=webp&q=85&fit=crop",
+    "image_source": "The Interpreter (Lowy)",
+    "importance": "haute",
+    "une": false,
+    "titre_fr": "Une attaque contre la mine de Reko Diq menace les ambitions de Munir au Moyen-Orient",
+    "en_clair": "Une attaque contre la mine de Reko Diq menace les ambitions de Munir au Moyen-Orient. L'armée pakistanaise mène un équilibre risqué pour y faire face.",
+    "matiere_modele": "international"
+   },
+   {
+    "id": "second-law-of-thermodynamics-links-fluid-flow-newtonian-grav",
+    "titre": "Second law of thermodynamics links fluid flow, Newtonian gravity and the Schrödinger equation",
+    "domaine": "sciences-environnement",
+    "score": 59.2,
+    "medias": [
+     "Phys.org"
+    ],
+    "liens": [
+     {
+      "source": "Phys.org",
+      "url": "https://phys.org/news/2026-12-law-thermodynamics-links-fluid-newtonian.html",
+      "titre": "Second law of thermodynamics links fluid flow, Newtonian gravity and the Schrödinger equation"
+     }
+    ],
+    "extraits": [
+     "In a paper published in Physics of Fluids, Mátyás Szücs (BME, HUN-REN Wigner RCP) and Péter Ván (HUN-REN Wigner RCP, BME) show that the equations of ordinary fluids and of self-gravitating gas clouds, as well as the fund"
+    ],
+    "contexte": "",
+    "recent": "2026-12-08T19:40:04-05:00",
+    "date": "2026-12-09",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait"
+    },
+    "note": 1,
+    "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/one-law-above-all.jpg",
+    "image_source": "Phys.org",
+    "importance": "normale",
+    "une": false,
+    "titre_fr": "Le deuxième principe de la thermodynamique relie l’écoulement des fluides, la gravité newtonienne et l’équation de Schrödinger",
+    "en_clair": "In a paper published in Physics of Fluids, Mátyás Szücs (BME, HUN-REN Wigner RCP) and Péter Ván (HUN-REN Wigner RCP, BME) show that the equations of ordinary fluids and of self-gravitating gas clouds, as well as the fund",
+    "resume_source": true
+   },
+   {
+    "id": "which-christmas-tree-is-greenest-an-expert-assesses-cut-rent",
+    "titre": "Which Christmas tree is greenest? An expert assesses cut, rented and plastic trees",
+    "domaine": "sciences-environnement",
+    "score": 59.2,
+    "medias": [
+     "Phys.org"
+    ],
+    "liens": [
+     {
+      "source": "Phys.org",
+      "url": "https://phys.org/news/2026-12-christmas-tree-greenest-expert-rented.html",
+      "titre": "Which Christmas tree is greenest? An expert assesses cut, rented and plastic trees"
+     }
+    ],
+    "extraits": [
+     "With such a long list of things to do at Christmas, renting a tree can look like a good choice. A live, potted Christmas tree is dropped off at your home and picked up afterward, allowing you to check another job off you"
+    ],
+    "contexte": "",
+    "recent": "2026-12-08T19:40:02-05:00",
+    "date": "2026-12-09",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait"
+    },
+    "note": 1,
+    "image": "https://scx1.b-cdn.net/csz/news/tmb/2023/christmas-tree-farm.jpg",
+    "image_source": "Phys.org",
+    "importance": "normale",
+    "une": false,
+    "titre_fr": "Quel sapin de Noël est le plus écologique ? Un expert compare arbres coupés, loués et en plastique",
+    "en_clair": "Un expert évalue quel type de sapin de Noël est le plus respectueux de l'environnement. La location d'un sapin vivant en pot, livré puis repris, est présentée comme une option pratique.",
+    "matiere_modele": "sciences-environnement"
+   },
+   {
+    "id": "le-gouvernement-lecornu-peut-il-resister-a-la-censure-apres-avoir-declenche-l-ar",
+    "titre": "Le gouvernement Lecornu peut-il résister à la censure après avoir déclenché l’article 49.3 sur le budget de la « Sécu » ? Explorez les différents scénarios avec notre simulateur",
+    "domaine": "politique-institutions",
+    "score": 0.0,
+    "medias": [],
+    "liens": [],
+    "recent": "",
+    "date": "2026-12-09",
+    "couverture": {
+     "etat": "traite",
+     "date": "2026-09-13",
+     "titre": "Budget 2027 : le gouvernement Lecornu va-t-il tenir cet automne ?"
+    },
+    "importance": "normale",
+    "une": false,
+    "titre_fr": "Le gouvernement Lecornu peut-il résister à la censure après le 49.3 sur le budget de la Sécu ?",
+    "en_clair": "Le gouvernement Lecornu a déclenché l'article 49.3 pour faire adopter le budget de la Sécurité sociale. Un simulateur permet d'explorer les différents scénarios quant à sa survie face à une éventuelle censure.",
+    "matiere_modele": "politique-institutions"
+   },
+   {
+    "id": "salaires-des-fonctionnaires-avec-le-degel-du-point-d-indice-matignon-a-teste-une",
+    "titre": "Salaires des fonctionnaires : avec le dégel du point d’indice, Matignon a testé une hypothèse déjà reléguée au second plan",
+    "domaine": "politique-institutions",
+    "score": 0.0,
+    "medias": [],
+    "liens": [],
+    "recent": "",
+    "date": "2026-12-09",
+    "couverture": {
+     "etat": "traite",
+     "date": "2026-11-11",
+     "titre": "Gel du point d'indice des fonctionnaires : Lecornu peut-il tenir sans crise ?"
+    },
+    "importance": "normale",
+    "une": false,
+    "titre_fr": "Salaires des fonctionnaires : Matignon a testé une hypothèse de dégel du point d’indice déjà reléguée",
+    "en_clair": "Matignon a testé une hypothèse de dégel du point d’indice pour les salaires des fonctionnaires, mais cette piste a déjà été reléguée au second plan.",
+    "matiere_modele": "politique-institutions"
+   },
+   {
+    "id": "en-direct-budget-de-la-securite-sociale-sebastien-lecornu-engage-par-un-49-3-la-",
+    "titre": "EN DIRECT, budget de la Sécurité sociale : Sébastien Lecornu engage, par un 49.3, la responsabilité de son gouvernement sur la première partie du texte ; le PS et LFI déposent une motion de censure",
+    "domaine": "politique-institutions",
+    "score": 0.0,
+    "medias": [],
+    "liens": [],
+    "recent": "",
+    "date": "2026-12-09",
+    "couverture": {
+     "etat": "traite",
+     "date": "2026-09-13",
+     "titre": "Budget 2027 : le gouvernement Lecornu va-t-il tenir cet automne ?"
+    },
+    "importance": "normale",
+    "une": false,
+    "titre_fr": "Budget de la Sécurité sociale : Lecornu engage un 49.3, le PS et LFI déposent une motion de censure",
+    "en_clair": "Sébastien Lecornu a utilisé l'article 49.3 pour faire adopter la première partie du budget de la Sécurité sociale. En réponse, le Parti socialiste et La France insoumise ont déposé une motion de censure contre le gouvernement.",
+    "matiere_modele": "politique-institutions"
+   }
+  ],
   "2026-12-08": [
    {
     "id": "10-choses-a-savoir-sur-ulrich-siegmund-le-populiste-d-extrem",

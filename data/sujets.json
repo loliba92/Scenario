@@ -1,7 +1,7 @@
 {
   "version": 2,
   "meta": {
-    "md_sha256": "d5fd753f0dd5dee0b8c46ab85d5f2047f9aad991b60944930100a71fc0392d49"
+    "md_sha256": "ec4c20e0d1192a26b421c2a837981f0404388484832142e918ec2e097eae95ec"
   },
   "preambule": "# Sujets prioritaires — Scénario\n\nCe fichier pilote le choix des sujets. **Avant l'auto-sélection**, la routine lit ce fichier :\nelle prend le **premier sujet non coché** de la section qui correspond au **registre du jour**,\nle traite (en gardant le format et les restrictions habituelles), puis **coche la case**.\nSi la section du jour est vide ou tout est coché → elle repasse en **auto-sélection normale**.\n\n**Comment l'utiliser :**\n- L'ordre = l'ordre de priorité (le sujet le plus haut est traité en premier).\n- `- [ ]` = à traiter · `- [x]` = déjà publié (la routine coche toute seule).\n- Ajoute / réordonne / supprime des lignes quand tu veux.\n- Une ligne dans « 🔥 Priorité absolue » passe **avant tout**, quel que soit le jour.\n\n> **Règle d'or — ne jamais l'oublier.** Chaque sujet est une **problématique à issue ouverte**, avec **3 scénarios derrière** (favorable / stable / dégradé). L'accroche peut être courte et percutante pour attraper le lecteur, mais la question posée doit **toujours pouvoir se trancher en trois scénarios chiffrés** — sinon, ce n'est pas un sujet pour Scénario.\n\n**Chaque sujet est un DOSSIER** (depuis le 1er octobre 2026) : sous sa ligne, des commentaires étiquetés donnent son\n`id`, son `contexte` (ce qui se passe, à vérifier), son `rationnel` (pourquoi ce sujet, pourquoi l'issue est ouverte),\nses `mots-clés` (de quoi chercher les articles), ses scénarios en brouillon, ses pistes de sources. Quand tu retiens un\nsujet : recopie son `id` exact dans `sujet.origine_id` du brief, lance tes recherches avec ses mots-clés, et vérifie ses\nfaits (jamais recopiés sans confirmation). `python scripts/edition/sujets.py prochain` affiche le dossier du sujet du jour.\n\n---",
   "sections": [
@@ -635,6 +635,114 @@
         {
           "type": "commentaire",
           "texte": "Registre scindé le 12 août (retour utilisateur) : la géopolitique dure (conflits, diplomatie, États) et l'économie mondiale (marchés, monnaies, dette, matières premières) partageaient jusque-là le même slot du lundi, ce qui tassait deux blocs très différents dans une seule file. L'économie mondiale a sa propre section dimanche (voir plus bas) — la case libérée vient de la fusion des deux jours culture (française + internationale) en un seul, samedi. **Règle de classement pour les sujets à cheval sur les deux** (ex. guerres commerciales, tarifs douaniers) : si l'enjeu central est un rapport de force entre États (qui menace qui, qui négocie quoi) → géopolitique/lundi ; si l'enjeu central est un indicateur chiffré ou un marché (prix, taux, dette, cours) → économie/dimanche. Cas tranchés le 12 août à titre d'exemple : \"Guerre commerciale USA-Chine\" reste ici (framing État contre État, guerre froide) ; \"Droits de douane de Trump\" part en économie (contenu réel = batailles judiciaires et chiffres de recettes tarifaires, pas un rapport de force diplomatique). Les vieilles éditions déjà publiées gardent leur tag d'origine (`geopolitique`), jamais retaggées rétroactivement — voir docs/tags.md."
+        },
+        {
+          "type": "sujet",
+          "id": "geopolitique-les-puces-nvidia-vers-la-chine-le-controle",
+          "titre": "Les puces Nvidia vers la Chine : le contrôle américain peut-il tenir ?",
+          "question": "Les États-Unis parviendront-ils à empêcher le détournement de puces Nvidia vers la Chine d'ici fin 2027, ou les contournements se multiplieront-ils ?",
+          "tag": "Géopolitique",
+          "statut": "a_traiter",
+          "validation": "valide",
+          "contexte": "Le 9 décembre 2026, le Department of Justice américain a annoncé des accusations contre trois personnes pour avoir conspiré à détourner des serveurs équipés de puces Nvidia vers la Chine via Megaspeed. Megaspeed est une société singapourienne au cœur du scandale. Les puces Nvidia sont soumises à des restrictions d'exportation américaines.",
+          "rationnel": "La question : les États-Unis parviendront-ils à empêcher le détournement de puces Nvidia vers la Chine d'ici fin 2027, ou les contournements se multiplieront-ils ? L'issue est ouverte car le Department of Justice a porté des accusations criminelles contre un dirigeant de Megaspeed, une société singapourienne, pour avoir contourné les restrictions d'exportation. Les puces Nvidia sont essentielles pour l'IA et la défense chinoise. L'enjeu pour un lecteur français est la guerre technologique entre les États-Unis et la Chine, qui affecte les chaînes d'approvisionnement mondiales et la souveraineté numérique.",
+          "angle": null,
+          "a_verifier": "Valeur exacte des puces détournées, nombre de poursuites en cours, réactions de la Chine.",
+          "mots_cles": [
+            "Nvidia",
+            "Megaspeed",
+            "Department of Justice",
+            "Chine",
+            "exportation",
+            "puces IA",
+            "Singapour",
+            "contournement"
+          ],
+          "scenarios": {
+            "favorable": "Les États-Unis renforcent les contrôles et les sanctions, réduisant de 80 % les détournements de puces vers la Chine d'ici 2027.",
+            "stable": "Les détournements se poursuivent à un rythme similaire, avec des poursuites judiciaires mais sans effet dissuasif majeur.",
+            "degrade": "Les contournements s'intensifient, la Chine accède à des puces de pointe, et les États-Unis perdent leur avantage technologique."
+          },
+          "echeance": null,
+          "sources": [
+            {
+              "titre": "BBC News — Executive linked to Megaspeed charged with diverting Nvidia chips worth billions to China",
+              "url": "https://www.bbc.co.uk/news/articles/cm3wg2131z7yo?at_medium=RSS&at_campaign=rss"
+            },
+            {
+              "titre": "BBC World — Executive linked to Megaspeed charged with diverting Nvidia chips worth billions to China",
+              "url": "https://www.bbc.co.uk/news/articles/cm3wg2131z7yo?at_medium=RSS&at_campaign=rss"
+            },
+            {
+              "titre": "BBC — Executive linked to Megaspeed charged with diverting Nvidia chips worth billions to China",
+              "url": "https://www.bbc.co.uk/news/articles/cm3wg2131z7yo?at_medium=RSS&at_campaign=rss"
+            },
+            {
+              "titre": "The Guardian — Chinese CEO accused of diverting AI chips to China on behalf of Megaspeed",
+              "url": "https://www.theguardian.com/technology/2026/dec/08/chinese-ceo-accused-of-diverting-ai-chips-to-china"
+            }
+          ],
+          "origine": "veille",
+          "note": "Origine : flux RSS du 2026-12-09 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 9 média(s) : Al Jazeera, BBC, Financial Times, Japan Times, New York Times, South China Morning Post, Straits Times, The Guardian. Pays : GB, HK, JP, QA, SG, US. Registre de veille : geopolitique. Score de priorité 80/100 (rang 5). Titre d'origine : « U.S. Charges Executive With Helping Megaspeed Divert Nvidia Chips to China ». Articles de départ : https://www.bbc.co.uk/news/articles/cm3wg2131z7yo?at_medium=RSS&at_campaign=rss | https://www.bbc.co.uk/news/articles/cm3wg2131z7yo?at_medium=RSS&at_campaign=rss | https://www.bbc.co.uk/news/articles/cm3wg2131z7yo?at_medium=RSS&at_campaign=rss | https://www.theguardian.com/technology/2026/dec/08/chinese-ceo-accused-of-diverting-ai-chips-to-china. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+          "donnees": null,
+          "ajoute_le": "2026-12-09",
+          "publie_le": null,
+          "edition": null,
+          "enrichi_le": null
+        },
+        {
+          "type": "sujet",
+          "id": "geopolitique-la-syrie-peut-elle-se-reconstruire-deux-ans",
+          "titre": "La Syrie peut-elle se reconstruire deux ans après la chute d'Assad ?",
+          "question": "La Syrie parviendra-t-elle à une reconstruction politique et économique durable d'ici 2030, ou restera-t-elle fragmentée et sous tensions ?",
+          "tag": "Géopolitique",
+          "statut": "a_traiter",
+          "validation": "valide",
+          "contexte": "Le 8 décembre 2024, la dynastie des Assad tombait après 54 ans de règne. Deux ans plus tard, Damas a renoué avec l'émotion de la libération. Ahmed al-Charaa est critiqué pour sa gouvernance qui ne répond plus aux exigences du peuple. La guerre a fait un demi-million de morts et ravagé le pays.",
+          "rationnel": "La question : la Syrie parviendra-t-elle à une reconstruction politique et économique durable d'ici 2030, ou restera-t-elle fragmentée et sous tensions ? L'issue est ouverte car le nouveau pouvoir dirigé par Ahmed al-Charaa a rétabli la sécurité et les libertés, mais est critiqué pour sa gouvernance et sa défiance envers la société civile. Les attentes de justice et de reconstruction sont immenses, avec un demi-million de morts et des infrastructures détruites. L'enjeu pour un lecteur français est la stabilité au Proche-Orient, les flux migratoires et le rôle de la France dans la reconstruction.",
+          "angle": null,
+          "a_verifier": "Montant exact de l'aide internationale déjà engagée, taux de retour des réfugiés, indicateurs économiques précis (PIB, chômage).",
+          "mots_cles": [
+            "Syrie",
+            "reconstruction",
+            "Ahmed al-Charaa",
+            "Bachar el-Assad",
+            "8 décembre 2024",
+            "société civile",
+            "Damas",
+            "justice transitionnelle"
+          ],
+          "scenarios": {
+            "favorable": "La Syrie obtient une aide internationale massive et engage des réformes politiques inclusives, avec une croissance économique soutenue et un retour des réfugiés d'ici 2030.",
+            "stable": "La Syrie reste stable mais sans reconstruction majeure, avec une économie fragile et des tensions sociales persistantes, sans effondrement ni progrès significatif.",
+            "degrade": "La Syrie sombre dans de nouvelles violences internes ou régionales, avec un effondrement de l'autorité centrale et une crise humanitaire aggravée."
+          },
+          "echeance": null,
+          "sources": [
+            {
+              "titre": "Le Monde — Les espoirs des Syriens pour leur pays, deux ans après la chute du régime de Bachar Al-Assad",
+              "url": "https://www.lemonde.fr/international/article/2026/12/08/les-espoirs-des-syriens-pour-leur-pays-deux-ans-apres-la-chute-du-regime-de-bachar-al-assad_6819531_3210.html"
+            },
+            {
+              "titre": "Le Figaro — « Les autorités n’ont pas confiance en la société civile » : deux ans après la chute de Bachar el-Assad, la révolution n’est pas terminée en Syrie",
+              "url": "https://www.lefigaro.fr/international/les-autorites-n-ont-pas-confiance-en-la-societe-civile-deux-ans-apres-la-chute-de-bachar-el-assad-la-revolution-n-est-pas-terminee-en-syrie-20261208"
+            },
+            {
+              "titre": "France 24 — Syrie, deux ans après Assad : comment refaire société ?",
+              "url": "https://www.france24.com/fr/%C3%A9missions/parlons-en-les-invit%C3%A9s/20261208-syrie-deux-ans-apr%C3%A8s-assad-comment-refaire-soci%C3%A9t%C3%A9"
+            },
+            {
+              "titre": "RFI — Syrie: deux ans après la chute de Bachar el-Assad, les attentes de justice et de reconstruction restent immenses",
+              "url": "https://www.rfi.fr/fr/moyen-orient/20261208-syrie-deux-ans-apr%C3%A8s-la-chute-de-bachar-al-assad-les-attentes-de-justice-et-de-reconstruction-restent-immenses"
+            }
+          ],
+          "origine": "veille",
+          "note": "Origine : flux RSS du 2026-12-09 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 6 média(s) : France 24, Le Figaro, Le Monde, Le Nouvel Obs, Nations unies, RFI. Pays : FR, INT. Registre de veille : geopolitique. Score de priorité 88/100 (rang 3). Titre d'origine : « Syrie: deux ans après la chute de Bachar el-Assad, les attentes de justice et de reconstruction restent immenses ». Articles de départ : https://www.lemonde.fr/international/article/2026/12/08/les-espoirs-des-syriens-pour-leur-pays-deux-ans-apres-la-chute-du-regime-de-bachar-al-assad_6819531_3210.html | https://www.lefigaro.fr/international/les-autorites-n-ont-pas-confiance-en-la-societe-civile-deux-ans-apres-la-chute-de-bachar-el-assad-la-revolution-n-est-pas-terminee-en-syrie-20261208 | https://www.france24.com/fr/%C3%A9missions/parlons-en-les-invit%C3%A9s/20261208-syrie-deux-ans-apr%C3%A8s-assad-comment-refaire-soci%C3%A9t%C3%A9 | https://www.rfi.fr/fr/moyen-orient/20261208-syrie-deux-ans-apr%C3%A8s-la-chute-de-bachar-al-assad-les-attentes-de-justice-et-de-reconstruction-restent-immenses. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+          "donnees": null,
+          "ajoute_le": "2026-12-09",
+          "publie_le": null,
+          "edition": null,
+          "enrichi_le": null
         },
         {
           "type": "sujet",
@@ -2801,7 +2909,7 @@
           "titre": "La présidentielle 2027 peut-elle changer de date à cause du 1er-Mai ?",
           "question": "Le Conseil constitutionnel peut-il modifier les dates de la présidentielle 2027, dont le second tour est fixé au lendemain du 1er-Mai ?",
           "tag": "Actu. française",
-          "statut": "a_traiter",
+          "statut": "publie",
           "validation": "valide",
           "contexte": "Le 5 décembre 2026, Bruno Retailleau, candidat LR à la présidentielle, a saisi le Conseil constitutionnel pour contester les dates fixées par le gouvernement : premier tour le 18 avril 2027, second tour le 2 mai, lendemain des manifestations du 1er-Mai. Il craint des « expressions politiques » pendant la période de silence électoral. Le gouvernement n'a pas encore répondu.",
           "rationnel": "La question : Le Conseil constitutionnel peut-il modifier les dates de la présidentielle 2027, dont le second tour est fixé au lendemain du 1er-Mai ? L'issue est ouverte car Bruno Retailleau a saisi le Conseil pour avancer les scrutins d'une semaine, invoquant la période de silence électoral. Le scénario favorable verrait le Conseil accepter et les dates avancées aux 11 et 25 avril ; le stable maintiendrait les dates actuelles (premier tour le 18 avril, second tour le 2 mai) ; le dégradé verrait un rejet et une controverse politique affectant la participation. L'enjeu pour un lecteur français est la tenue d'une élection présidentielle sereine.",
@@ -2838,8 +2946,8 @@
           "note": "Origine : flux RSS du 2026-12-06 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 3 média(s) : France Info, Le Monde, Toute l'Europe. Pays : EU, FR. Registre de veille : france. Score de priorité 68/100 (rang 11). Titre d'origine : « Bruno Retailleau saisit le Conseil constitutionnel au sujet des dates de la présidentielle, dont le second tour est fixé au lendemain du 1er ». Articles de départ : https://www.lemonde.fr/election-presidentielle-2027/article/2026/12/05/presidentielle-2027-bruno-retailleau-saisit-le-conseil-constitutionnel-pour-contester-les-dates-de-l-election-par-crainte-d-expressions-politiques-lors-du-1er-mai_6818538_6205049.html | https://www.franceinfo.fr/elections/bruno-retailleau-saisit-le-conseil-constitutionnel-sur-les-dates-de-la-presidentielle_8315901.html#xtor=RSS-3-%5Bpolitique%5D | https://www.touteleurope.eu/vie-politique-des-etats-membres/presidentielle-2027-l-europe-des-etats-dans-le-programme-de-bruno-retailleau/. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
           "donnees": null,
           "ajoute_le": "2026-12-06",
-          "publie_le": null,
-          "edition": null,
+          "publie_le": "2026-12-09",
+          "edition": "2026-12-09",
           "enrichi_le": null
         },
         {
