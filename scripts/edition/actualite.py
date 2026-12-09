@@ -32,6 +32,8 @@ import sys
 import unicodedata
 from pathlib import Path
 
+import themes
+
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 VEILLE = ROOT / "data" / "veille-candidats.json"
@@ -361,11 +363,13 @@ def fusionner(histo: dict, veille: dict, archives: list[dict] | None = None) -> 
                 if ancien.get("titre_fr") and not it.get("titre_fr"):
                     it["titre_fr"] = ancien["titre_fr"]
             elif ancien.get("en_clair") and len(ancien["en_clair"]) <= RESUME_MAX and memes_liens:
-                for cle in ("titre_fr", "en_clair", "matiere_modele"):
+                for cle in ("titre_fr", "en_clair", "matiere_modele", "theme", "theme_origine"):
                     if ancien.get(cle):
                         it[cle] = ancien[cle]
             elif ancien.get("titre_fr") and not it.get("titre_fr"):     # titre traduit seul, sans explication
                 it["titre_fr"] = ancien["titre_fr"]
+            if "theme" in ancien and "theme" not in it:         # thème déjà attribué (par le modèle ou, à défaut, par mots-clés)
+                it["theme"], it["theme_origine"] = ancien["theme"], ancien.get("theme_origine", "mots-cles")
             if not it.get("image") and ancien.get("image"):     # photo trouvée lors d'un passage précédent
                 it["image"], it["image_source"] = ancien["image"], ancien.get("image_source", "")
             if it.get("domaine") == "autre" and ancien.get("domaine") in DOMAINES and ancien["domaine"] != "autre":
@@ -689,6 +693,30 @@ def expliquer(donnees: dict, appel=None, appel_verif=None, journal=print) -> int
     return faits
 
 
+def classer_themes(donnees: dict, avec_modele: bool = True, ecrire: bool = True, appel=None) -> dict:
+    """Classe chaque actualité dans un thème de la liste fixe (modèle, puis mots-clés à défaut) et met à jour le décompte
+    quotidien data/themes.json. Un même sujet vu plusieurs jours n'est classé qu'une fois. Ne lève jamais."""
+    par_id: dict[str, dict] = {}
+    for j in sorted(donnees["jours"]):
+        for it in donnees["jours"][j]:
+            par_id.setdefault(it["id"], it)
+    if appel is None and avec_modele and os.environ.get("OPENROUTER_API_KEY"):
+        try:
+            appel = _appel_modele(MODELE, os.environ["OPENROUTER_API_KEY"])
+        except Exception as err:        # noqa: BLE001
+            print(f"Thèmes : modèle indisponible ({type(err).__name__}) : mots-clés seulement.")
+    bilan = themes.attribuer(list(par_id.values()), appel)
+    for j in donnees["jours"].values():
+        for it in j:
+            src = par_id[it["id"]]
+            it["theme"], it["theme_origine"] = src.get("theme", ""), src.get("theme_origine", "mots-cles")
+    print(f"Thèmes attribués : {bilan['modele']} par le modèle, {bilan['mots_cles']} par mots-clés")
+    unique = actualites_uniques(donnees)
+    if not ecrire:
+        return {"jours": themes.compter(unique, donnees["genere_le"])}
+    return themes.maj_historique(unique, donnees["genere_le"])
+
+
 def coupe_phrase(t: str, maxi: int) -> str:
     """Raccourcit à la dernière phrase entière qui tient dans `maxi` signes ; à défaut, au dernier mot, avec « … »."""
     if len(t) <= maxi:
@@ -887,7 +915,7 @@ def statut_scenario(c: dict) -> str:
     if etat == "deja":
         return '<div class="st st-publie"><span class="st-l">Déjà traité sur Scénario</span></div>'
     if etat == "prevu":
-        return (f'<div class="st st-prevu"><span class="st-l">Scénario prévu le {e(jour_long(date_iso(c["date"])))}</span>'
+        return (f'<div class="st st-prevu"><span class="st-l">Scénario en cours de préparation pour le {e(jour_long(date_iso(c["date"])))}</span>'
                 + (f'<span class="st-q">{t}</span>' if t else "") + "</div>")
     if etat == "file":
         return '<div class="st st-file"><span class="st-l">Scénario en préparation</span>' + (f'<span class="st-q">{t}</span>' if t else "") + "</div>"
@@ -907,7 +935,7 @@ def niveau_importance(item: dict) -> int:
     note = item.get("note") or 0
     if item.get("une") or note >= 5 or (not note and (item.get("score") or 0) >= 85):
         return 3
-    if note == 4 or item.get("importance") == "haute":
+    if note >= 3 or item.get("importance") == "haute":
         return 2
     return 1
 
@@ -953,8 +981,9 @@ def carte(item: dict, aujourdhui: dt.date, une: bool = False, jour: str = "", ra
     fig = photo(item, c)
     sp = scenario_probable(c["date"]) if c["etat"] == "traite" and c.get("date") else None
     couleur = f' data-kind="{sp[0]}"' if sp else ""
+    theme_attr = f' data-theme="{themes.slug(item["theme"])}"' if item.get("theme") else ""
     h = [f'<article class="nw{" nw-une" if une else ""}{" avec-photo" if fig else ""}" data-domaine="{e(dom)}" data-imp="{imp}" data-etat="{e(c["etat"])}" '
-         f'data-statut="{STATUTS[c["etat"]]}"{couleur} data-sc="{"non" if c["etat"] in SANS_SCENARIO else "oui"}" data-id="{e(item["id"])}" id="n-{e(item["id"])}">',
+         f'data-statut="{STATUTS[c["etat"]]}"{couleur} data-sc="{"non" if c["etat"] in SANS_SCENARIO else "oui"}" data-id="{e(item["id"])}"{theme_attr} id="n-{e(item["id"])}">',
          fig, '<div class="nw-meta">', (f'<span class="nw-rang" aria-label="n°{rang}">{rang}</span>' if rang else ""),
          f'<span class="nw-tag">{picto(dom)}{e(DOMAINES[dom])}</span>']
     if date and date_longue(date) and date != jour:        # dans la liste, la date n'est rappelée que si elle diffère de celle du groupe
@@ -1021,15 +1050,27 @@ MAX_TOP_PAR_RUBRIQUE = 2
 
 
 def actualites_uniques(donnees: dict) -> list[dict]:
-    """Toutes les actualités conservées, une seule fois chacune (la plus récemment vue), avec leur vraie date."""
-    vus, out = set(), []
+    """Toutes les actualités conservées, une seule fois chacune (la plus récemment vue), avec leur vraie date.
+    Un même sujet vu plusieurs jours, ou titré presque pareil, ne compte qu'une fois et garde la plus haute importance."""
+    vus, out = {}, []
     for j in sorted(donnees["jours"], reverse=True):
         for it in donnees["jours"][j]:
             if it["id"] in vus:
+                vus[it["id"]]["note"] = max(vus[it["id"]].get("note") or 0, it.get("note") or 0) or vus[it["id"]].get("note")
                 continue
-            vus.add(it["id"])
+            vus[it["id"]] = it
             out.append(it)
-    return out
+    sortie: list[dict] = []
+    for it in sorted(out, key=lambda x: (-(x.get("note") or 0), -len(x.get("medias") or []))):
+        titre = it.get("titre") or ""
+        jumeau = next((o for o in sortie if len(norm(titre)) >= 30 and len(norm(o.get("titre") or "")) >= 30 and proche(titre, o.get("titre") or "")
+                       and abs((date_iso(date_de(it, donnees["genere_le"])) - date_iso(date_de(o, donnees["genere_le"]))).days) <= 2), None)
+        if jumeau is not None:
+            jumeau["note"] = max(jumeau.get("note") or 0, it.get("note") or 0) or jumeau.get("note")
+            continue
+        sortie.append(it)
+    ordre = {id(it): n for n, it in enumerate(out)}
+    return sorted(sortie, key=lambda it: ordre[id(it)])
 
 
 def date_de(it: dict, defaut: str = "") -> str:
@@ -1085,8 +1126,10 @@ def titre_section(texte: str, n: int, ident: str) -> str:
     return f'<h3 class="actu-sec-t" id="{ident}">{e(texte)} <span class="n">{n}</span></h3>'
 
 
-def rendre_contenu(donnees: dict) -> str:
+def rendre_contenu(donnees: dict, histo_themes: dict | None = None) -> str:
     aujourdhui = date_iso(donnees["genere_le"])
+    unique = actualites_uniques(donnees)
+    analyse_themes = themes.analyse(histo_themes or {"jours": themes.compter(unique, donnees["genere_le"])}, donnees["genere_le"])
     jours = sorted(donnees["jours"], reverse=True)
     sources = donnees.get("sources") or {}
     top, fenetre = cinq_plus_importantes(donnees)
@@ -1115,6 +1158,7 @@ def rendre_contenu(donnees: dict) -> str:
                  + ('<div class="nw-grille nw-top">' + "".join(carte(it, aujourdhui, rang=n) for n, it in enumerate(top[1:], 2)) + "</div>" if len(top) > 1 else "")
                  + "</div></section>")
 
+    h.append(themes.bloc_html(analyse_themes, actualites_uniques(donnees), lambda it: it.get("titre_fr") or it["titre"]))
     h.append('<section class="actu-bloc" id="le-fil" aria-labelledby="t-fil"><div class="wrap">')
     h.append('<h2 class="actu-label" id="t-fil">Les autres actualités</h2>')
     niveaux = [niveau_importance(it) for it in tous]
@@ -1124,6 +1168,7 @@ def rendre_contenu(donnees: dict) -> str:
     h.append('<div class="filtres" role="search" aria-label="Filtrer les actualités par domaine et par importance">'
              f'<div class="puces" role="group" aria-label="Domaine">{puces}</div>'
              f'<div class="imp-f" role="group" aria-labelledby="t-imp"><span class="imp-l" id="t-imp">Importance</span>{imp_btn}</div>'
+             '<p class="th-actif" id="th-actif" hidden>Thème : <strong></strong><button type="button" id="th-reset">Tous les thèmes ✕</button></p>'
              f'<p class="compteur" id="compteur" aria-live="polite" data-total="{total}">{e(texte_compteur(total, avec))}</p></div>')
     if not total:
         h.append('<p class="actu-vide">Aucune actualité pour le moment.</p>')
@@ -1247,12 +1292,13 @@ JS_FILTRE = """<script>
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(aller); else aller();
   }
   if (!cpt || !puces.length) { viserAncre(); return; }
-  var total = +cpt.getAttribute('data-total'), initial = cpt.textContent, dom = 'tous', imp = 1;
+  var total = +cpt.getAttribute('data-total'), initial = cpt.textContent, dom = 'tous', imp = 1, th = '';
+  var actif = document.getElementById('th-actif');
   var imps = Array.prototype.slice.call(document.querySelectorAll('.imp-b'));
   function filtrer() {
-    var n = 0, tout = dom === 'tous' && imp === 1;
+    var n = 0, tout = dom === 'tous' && imp === 1 && !th;
     each('#le-fil .nw', function (c) {
-      var ok = (dom === 'tous' || c.getAttribute('data-domaine') === dom) && +(c.getAttribute('data-imp') || 1) >= imp;
+      var ok = (dom === 'tous' || c.getAttribute('data-domaine') === dom) && +(c.getAttribute('data-imp') || 1) >= imp && (!th || c.getAttribute('data-theme') === th);
       c.hidden = !ok; if (ok) n++;
     });
     each('#le-fil .actu-sec', function (s) {
@@ -1275,6 +1321,7 @@ JS_FILTRE = """<script>
     if (!history.replaceState) return;
     var u = new URL(location.href);
     if (dom === 'tous') u.searchParams.delete('domaine'); else u.searchParams.set('domaine', dom);
+    if (!th) u.searchParams.delete('theme'); else u.searchParams.set('theme', th);
     if (imp === 1) u.searchParams.delete('importance'); else u.searchParams.set('importance', imp === 3 ? 'majeures' : 'importantes');
     history.replaceState(null, '', u.pathname + u.search + u.hash);
   }
@@ -1290,10 +1337,32 @@ JS_FILTRE = """<script>
     filtrer();
     if (garder) memoriser();
   }
+  function theme(valeur, libelle, garder) {
+    th = valeur || '';
+    if (actif) { actif.hidden = !th; var f = actif.querySelector('strong'); if (f) f.textContent = libelle || ''; }
+    filtrer();
+    if (garder) memoriser();
+  }
+  each('.th-b', function (b) {
+    b.addEventListener('click', function () {
+      var d = document.getElementById(b.getAttribute('aria-controls')), ouvert = d && !d.hidden;
+      each('.th-det', function (x) { x.hidden = true; }); each('.th-b', function (x) { x.setAttribute('aria-expanded', 'false'); });
+      if (d && !ouvert) { d.hidden = false; b.setAttribute('aria-expanded', 'true'); }
+    });
+  });
+  each('.th-voir', function (b) {
+    b.addEventListener('click', function () {
+      theme(b.getAttribute('data-theme'), b.getAttribute('data-libelle'), true);
+      var fil = document.getElementById('le-fil'); if (fil) fil.scrollIntoView({ block: 'start' });
+    });
+  });
+  var rz = document.getElementById('th-reset'); if (rz) rz.addEventListener('click', function () { theme('', '', true); });
   puces.forEach(function (b) { b.addEventListener('click', function () { choisir(b.getAttribute('data-dom'), true); }); });
   imps.forEach(function (b) { b.addEventListener('click', function () { niveau(+b.getAttribute('data-imp'), true); }); });
   var q = new URLSearchParams(location.search), demande = q.get('domaine'), dImp = { importantes: 2, majeures: 3 }[q.get('importance')];
   if (dImp) niveau(dImp, false);
+  var dTh = q.get('theme'), bTh = dTh && document.querySelector('.th-voir[data-theme="' + dTh + '"]');
+  if (bTh) theme(dTh, bTh.getAttribute('data-libelle'), false);
   if (demande && puces.some(function (x) { return x.getAttribute('data-dom') === demande; })) choisir(demande, false);
   viserAncre();
 })();
@@ -1304,7 +1373,7 @@ CSS_PAGE = """
   .actu-hero{ padding:28px 0 4px; border-bottom:0; }
   .actu-label{ font-family:"JetBrains Mono",monospace; font-size:.72rem; letter-spacing:.1em; text-transform:uppercase; color:var(--gold); font-weight:600; margin:0 0 10px; }
   .actu-hero h1{ font-family:"Fraunces",Georgia,serif; font-weight:600; font-size:2.2rem; line-height:1.14; margin:0 0 8px; text-wrap:balance; }
-  .actu-sous{ font-size:.95rem; line-height:1.5; max-width:60ch; margin:0 0 8px; color:var(--paper-dim); text-wrap:balance; }
+  .actu-sous{ font-size:.95rem; line-height:1.5; margin:0 0 8px; color:var(--paper-dim); text-wrap:pretty; }
   .actu-maj{ font-family:"JetBrains Mono",monospace; font-size:.72rem; color:var(--paper-dim); margin:0; }
   .actu-bloc{ padding:20px 0 6px; margin-top:18px; border-top:1px solid var(--hairline); scroll-margin-top:84px; }
   .actu-une{ border-top:0; margin-top:6px; }
@@ -1389,11 +1458,13 @@ CSS_PAGE = """
   .st-l{ display:flex; align-items:center; gap:8px; font-family:"JetBrains Mono",monospace; font-size:.68rem; font-weight:600; letter-spacing:.06em; text-transform:uppercase; color:var(--paper-dim); }
   .st-l::before{ content:""; flex:none; width:7px; height:7px; border-radius:50%; background:currentColor; }
   /* Fond du bloc : gris tant que le scénario n'est pas connu (prévu, en préparation, déjà traité, ancien) */
-  .st{ background:color-mix(in srgb,var(--paper-dim) 11%,var(--surface)); border-top-color:color-mix(in srgb,var(--paper-dim) 30%,transparent); }
+  .st{ background:color-mix(in srgb,var(--paper-dim) 16%,var(--surface)); border-top-color:color-mix(in srgb,var(--paper-dim) 30%,transparent); }
   /* Scénario publié : fond teinté selon le scénario le plus probable de l'édition (vert favorable, bleu stable, rouge dégradé) */
   .st-favorable{ --sc:var(--favorable); } .st-stable{ --sc:var(--stable); } .st-degrade{ --sc:var(--degrade); }
-  .st-publie.st-favorable, .st-publie.st-stable, .st-publie.st-degrade{ background:color-mix(in srgb,var(--sc) 16%,var(--surface)); border-top-color:color-mix(in srgb,var(--sc) 45%,transparent); }
-  .st-publie.st-favorable .st-l, .st-publie.st-stable .st-l, .st-publie.st-degrade .st-l{ color:var(--sc); }
+  .st-publie.st-favorable, .st-publie.st-stable, .st-publie.st-degrade{ background:color-mix(in srgb,var(--sc) 34%,var(--surface)); border-top-color:color-mix(in srgb,var(--sc) 70%,transparent); }
+  .st-publie.st-favorable .st-l, .st-publie.st-stable .st-l, .st-publie.st-degrade .st-l{ color:var(--paper); }
+  .st-publie.st-favorable .st-l::before, .st-publie.st-stable .st-l::before, .st-publie.st-degrade .st-l::before{ background:var(--sc); box-shadow:0 0 0 2px color-mix(in srgb,var(--sc) 35%,transparent); }
+  .st-publie.st-favorable .st-p, .st-publie.st-stable .st-p, .st-publie.st-degrade .st-p{ color:var(--paper); }
   .st-l{ flex-wrap:wrap; row-gap:2px; } .st-t, .st-p{ white-space:nowrap; } .st-p{ font-weight:700; }
   .st-p::before{ content:"·"; margin-right:8px; font-weight:400; }
   .nw[data-kind="favorable"]{ box-shadow:inset 3px 0 0 var(--favorable); } .nw[data-kind="stable"]{ box-shadow:inset 3px 0 0 var(--stable); } .nw[data-kind="degrade"]{ box-shadow:inset 3px 0 0 var(--degrade); }
@@ -1444,7 +1515,7 @@ CSS_PAGE = """
   .nw-fig{ --cx:50%; --cy:38%; }                                  /* où placer le sujet de la photo dans le cadre (voir JS_CADRAGE) */
   .nw-liste .nw-fig{ --cy:42%; }
   .nw-liste .nw-fig img{ aspect-ratio:4/3; border-radius:8px; background:var(--surface-2); }
-  .nw-liste .nw-fig figcaption{ left:4px; right:4px; bottom:4px; max-width:none; white-space:normal; line-height:1.25; font-size:.5rem; padding:2px 4px; border-radius:3px; }
+  .nw-liste .nw-fig figcaption{ left:4px; right:4px; bottom:4px; max-width:none; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; line-height:1.25; font-size:.5rem; padding:2px 4px; border-radius:3px; }
   .nw-liste .nw-meta{ flex-wrap:nowrap; align-items:center; }
   .nw-liste .nw-tag{ min-width:0; overflow:hidden; text-overflow:ellipsis; }
   .nw-liste .nw-date{ white-space:nowrap; }
@@ -1476,7 +1547,7 @@ CSS_PAGE = """
 """
 
 
-def rendre_page(donnees: dict) -> str:
+def rendre_page(donnees: dict, histo_themes: dict | None = None) -> str:
     gabarit = GABARIT.read_text(encoding="utf-8")
     d = date_iso(donnees["genere_le"])
     titre = "L'actualité du jour expliquée, avec les scénarios associés — Scénario"
@@ -1485,8 +1556,8 @@ def rendre_page(donnees: dict) -> str:
     page = gabarit
     for cle, val in (("{{TITRE}}", titre), ("{{DESCRIPTION}}", description), ("{{URL}}", URL)):
         page = page.replace(cle, e(val))
-    page = page.replace("{{CSS_PAGE}}", CSS_PAGE).replace("{{JSONLD}}", json_ld(donnees))
-    return page.replace("{{CONTENU}}", rendre_contenu(donnees))
+    page = page.replace("{{CSS_PAGE}}", CSS_PAGE + themes.CSS).replace("{{JSONLD}}", json_ld(donnees))
+    return page.replace("{{CONTENU}}", rendre_contenu(donnees, histo_themes))
 
 
 def maj_sitemap(texte: str, jour: str) -> str:
@@ -1514,6 +1585,7 @@ def main(argv=None) -> int:
         n = expliquer(donnees)
         print(f"Explications obtenues : {n}")
     toujours_un_resume(donnees)
+    histo_themes = classer_themes(donnees, avec_modele=not args.sans_modele and not args.dry_run, ecrire=not args.dry_run)
     if not args.dry_run:
         print(f"Photos ajoutées depuis les pages des articles : {completer_images(donnees)}")
         try:
@@ -1532,7 +1604,7 @@ def main(argv=None) -> int:
     if args.dry_run:
         return 0
     HISTORIQUE.write_text(json.dumps(donnees, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-    SORTIE.write_text(rendre_page(donnees), encoding="utf-8")
+    SORTIE.write_text(rendre_page(donnees, histo_themes), encoding="utf-8")
     EXPORT.write_text(json.dumps(export_plat(donnees), ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     if SITEMAP.exists():
         SITEMAP.write_text(maj_sitemap(SITEMAP.read_text(encoding="utf-8"), donnees["genere_le"]), encoding="utf-8")

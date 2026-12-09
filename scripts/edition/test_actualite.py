@@ -202,7 +202,7 @@ class RenduTest(unittest.TestCase):
     def test_drapeaux_et_blocs(self):
         page = a.rendre_page(self.donnees())
         self.assertNotIn("Pas de scénario", page)          # on ne signale que ce qui existe
-        for attendu in ("Scénario prévu le mercredi 9 décembre", "Sur Scénario", "Le reste de l&#x27;actualité",
+        for attendu in ("Scénario en cours de préparation pour le mercredi 9 décembre", "Sur Scénario", "Le reste de l&#x27;actualité",
                         "À la une", "Un test d&#x27;explication", 'rel="canonical" href="https://lesscenarios.fr/actualite.html"',
                         "CollectionPage", "BreadcrumbList", '<time class="nw-date" datetime="2026-12-06">6 décembre</time>',
                         'class="puce" data-dom="tous"', 'data-sc="oui"', 'data-sc="non"', 'id="compteur"', "<main"):
@@ -557,6 +557,37 @@ class HautDePageTest(unittest.TestCase):
         self.assertIn("Aujourd", html)
         self.assertIn("Hier", html)
         self.assertIn("dimanche 6 décembre", html)
+
+
+class DoublonsTest(unittest.TestCase):
+    @staticmethod
+    def it(id_, titre, note, medias=1, date="2026-12-08"):
+        return {"id": id_, "titre": titre, "domaine": "politique-institutions", "score": 1, "medias": ["m"] * medias, "liens": [], "date": date,
+                "note": note, "en_clair": "Un résumé.", "couverture": {"etat": "non", "raison": "fait"}}
+
+    def test_meme_sujet_deux_passages_garde_la_plus_haute_note(self):
+        t = "Présidentielle 2027 : selon un sondage Odoxa, David Lisnard l'emporterait au second tour"
+        don = {"genere_le": "2026-12-09", "jours": {"2026-12-09": [self.it("x", t, 2)], "2026-12-08": [self.it("x", t, 4)]}}
+        u = a.actualites_uniques(don)
+        self.assertEqual((len(u), u[0]["note"]), (1, 4))
+
+    def test_titres_presque_identiques_fusionnes_note_la_plus_haute(self):
+        t1 = "Présidentielle 2027 : selon un sondage Odoxa, David Lisnard l'emporterait au second tour face à Marine Le Pen"
+        t2 = "Présidentielle 2027 : selon un sondage Odoxa, David Lisnard l'emporterait au second tour face à Marine Le Pen (France Info)"
+        don = {"genere_le": "2026-12-09", "jours": {"2026-12-08": [self.it("a", t1, 2, medias=4), self.it("b", t2, 3, medias=1)]}}
+        u = a.actualites_uniques(don)
+        self.assertEqual((len(u), u[0]["note"]), (1, 3))
+
+    def test_sujets_differents_non_fusionnes(self):
+        don = {"genere_le": "2026-12-09", "jours": {"2026-12-08": [
+            self.it("a", "Présidentielle 2027 : Jean-Luc Mélenchon dénonce un alignement avec Marine Le Pen", 2),
+            self.it("b", "Présidentielle 2027 : selon un sondage Odoxa, David Lisnard l'emporterait au second tour", 2)]}}
+        self.assertEqual(len(a.actualites_uniques(don)), 2)
+
+    def test_consigne_veille_presidentielle_budget_institutions(self):
+        import veille_flux as vf
+        import inspect
+        self.assertIn("présidentielle de 2027, le budget de l'État", inspect.getsource(vf))
 
 
 class SitemapTest(unittest.TestCase):

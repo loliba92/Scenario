@@ -41,7 +41,7 @@ class AccueilTest(unittest.TestCase):
         pre = item("a", 5, couverture={"etat": "prevu", "date": "2026-12-09", "titre": "x"})
         pub = item("b", 4, "sport", couverture={"etat": "traite", "date": "2026-12-05", "titre": "y"})
         bloc = d.bloc_accueil(donnees(pre, pub, item("c", 3, "economie-entreprises")))
-        self.assertIn("Scénario prévu le 9 décembre", bloc)
+        self.assertIn("Scénario en préparation pour le 9 décembre", bloc)
         self.assertIn("Scénario publié", bloc)
 
     def test_pas_assez_de_matiere_pas_de_bloc(self):
@@ -185,6 +185,8 @@ class ImportanceTest(unittest.TestCase):
         n = d.a.niveau_importance
         self.assertEqual(n({"note": 5}), 3)
         self.assertEqual(n({"note": 4}), 2)
+        self.assertEqual(n({"note": 3}), 2)                       # « notable » s'affiche Important
+        self.assertEqual(n({"note": 2}), 1)
         self.assertEqual(n({"note": 2, "score": 95}), 1)          # la note de la veille prime sur la reprise par la presse
         self.assertEqual(n({"note": 0, "score": 90}), 3)          # sans note (ancien format) : la reprise par la presse
         self.assertEqual(n({"note": 0, "score": 60, "importance": "haute"}), 2)
