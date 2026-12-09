@@ -202,7 +202,7 @@ class RenduTest(unittest.TestCase):
     def test_drapeaux_et_blocs(self):
         page = a.rendre_page(self.donnees())
         self.assertNotIn("Pas de scénario", page)          # on ne signale que ce qui existe
-        for attendu in ("Scénario en cours de préparation pour le mercredi 9 décembre", "Sur Scénario", "Le reste de l&#x27;actualité",
+        for attendu in ("Scénario en préparation pour le mercredi 9 décembre", "Sur Scénario", "Le reste de l&#x27;actualité",
                         "À la une", "Un test d&#x27;explication", 'rel="canonical" href="https://lesscenarios.fr/actualite.html"',
                         "CollectionPage", "BreadcrumbList", '<time class="nw-date" datetime="2026-12-06">6 décembre</time>',
                         'class="puce" data-dom="tous"', 'data-sc="oui"', 'data-sc="non"', 'id="compteur"', "<main"):
