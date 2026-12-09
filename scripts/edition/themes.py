@@ -33,6 +33,8 @@ MIN_SUJETS_THEME = 3       # un thème n'est montré qu'à partir de ce nombre d
 NB_THEMES = 10             # thèmes montrés au plus
 CONSERVATION_JOURS = 90
 LOT = 25
+VERSION_CLASSEMENT = 2     # 2 : culture et sport peuvent entrer dans des thèmes larges ; les sujets « sans thème » de ces domaines sont revus une fois
+DOMAINES_LARGES = ("culture-divertissement", "sport")
 
 # Thèmes de départ (libellé, explication, mots-clés de repli sans modèle). Les autres thèmes naissent de l'actualité.
 THEMES: list[tuple[str, str, str]] = [
@@ -55,6 +57,17 @@ THEMES: list[tuple[str, str, str]] = [
      r"nucléaire|epr\d?|réacteur|énergie|pétrole|gaz\b|électricité|edf|renouvelable"),
     ("Climat et météo", "Le réchauffement, les événements extrêmes et leur coût.",
      r"climat|réchauffement|canicule|météo|inondation|sécheresse|cop\d{2}|tempête|incendie"),
+    # Thèmes larges de culture et de sport : ils se montrent dès qu'assez de sujets s'y rangent.
+    ("Cinéma et séries", "Les films, les séries, leurs créateurs et leurs plateformes.",
+     r"\bfilms?\b|cinéma|série|netflix|réalisateur|comédien|comics|bande dessinée|festival de"),
+    ("Musique", "Les chanteurs, les concerts, les albums et l'opéra.",
+     r"chanson|chanteu|chanteuse|concert|album|opéra|musique|lyrique|rappeu"),
+    ("Livres et théâtre", "Les romans, les écrivains, les pièces et le spectacle vivant.",
+     r"\blivre|roman|écrivain|autrice|auteur|littérature|goncourt|théâtre|théâtral|pièce de|spectacle"),
+    ("Football", "Les championnats, les clubs et les grands matchs de football.",
+     r"football|ligue 1|ligue des champions|\bpsg\b|ballon d'or|\bmatch\b"),
+    ("Autres sports", "Rugby, tennis, cyclisme, athlétisme et les autres compétitions.",
+     r"rugby|tennis|cyclis|tour de france|athlétisme|jeux olympiques|natation|basket|handball|formule 1"),
 ]
 LIBELLES = [t[0] for t in THEMES]
 
@@ -147,7 +160,8 @@ def prompt_themes(lot: list[dict], reg: dict[str, dict] | None = None) -> str:
         "« Démission de Jensen Huang »), jamais une rubrique : « Santé », « Espace », « Éducation », « Société », « Sciences » ou « Économie » "
         "sont interdits, tout comme leurs variantes (« Santé publique », « Espace et astronomie »). Si tu ne peux pas nommer l'histoire précise, "
         "réponds \"aucun\".\n"
-        "3. Pour un fait isolé (sport, people, fait divers local, résultat, décès), réponds \"aucun\".\n"
+        "3. Culture et sport : si le sujet relève d'un thème large connu (cinéma et séries, musique, livres et théâtre, football, autres sports), renvoie ce thème. "
+        "Pour un fait vraiment isolé qui n'entre dans aucun thème (fait divers local, personnalité sans rapport avec ces thèmes), réponds \"aucun\".\n"
         "N'invente pas deux noms pour le même sujet : regarde d'abord les thèmes connus et ceux que tu viens de créer dans cette réponse.\n\n"
         "Réponds par un JSON : {\"items\": [{\"id\": \"...\", \"theme\": \"...\", \"explication\": \"... (seulement pour un nouveau thème)\"}]} "
         "avec un élément par sujet, l'id recopié à l'identique.\n\n"
@@ -160,7 +174,8 @@ def attribuer(items: list[dict], appel=None, journal=print, registre: dict | Non
     Ne lève jamais. Renvoie {"modele": n, "mots_cles": n, "nouveaux": n}."""
     reg = registre if registre is not None else charger_registre()
     bilan = {"modele": 0, "mots_cles": 0, "nouveaux": 0}
-    a_faire = [it for it in items if it.get("theme_origine") != "modele" or (it.get("theme") and it["theme"] not in reg)]
+    a_faire = [it for it in items if it.get("theme_origine") != "modele" or (it.get("theme") and it["theme"] not in reg)
+               or (not it.get("theme") and it.get("domaine") in DOMAINES_LARGES and it.get("theme_v") != VERSION_CLASSEMENT)]
     if appel is not None:
         for debut in range(0, len(a_faire), LOT):
             lot = a_faire[debut:debut + LOT]
@@ -175,6 +190,7 @@ def attribuer(items: list[dict], appel=None, journal=print, registre: dict | Non
                 if r is None:
                     continue
                 nom = re.sub(r"\s+", " ", str(r.get("theme") or "")).strip().strip("«»\"' .")
+                it["theme_v"] = VERSION_CLASSEMENT
                 if nom.lower() == "aucun":
                     it["theme"], it["theme_origine"] = "", "modele"
                     bilan["modele"] += 1
