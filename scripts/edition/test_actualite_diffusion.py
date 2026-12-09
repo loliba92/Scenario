@@ -41,7 +41,7 @@ class AccueilTest(unittest.TestCase):
         pre = item("a", 5, couverture={"etat": "prevu", "date": "2026-12-09", "titre": "x"})
         pub = item("b", 4, "sport", couverture={"etat": "traite", "date": "2026-12-05", "titre": "y"})
         bloc = d.bloc_accueil(donnees(pre, pub, item("c", 3, "economie-entreprises")))
-        self.assertIn("Scénario prévu le 9 décembre", bloc)
+        self.assertIn("Scénario en préparation pour le 9 décembre", bloc)
         self.assertIn("Scénario publié", bloc)
 
     def test_pas_assez_de_matiere_pas_de_bloc(self):

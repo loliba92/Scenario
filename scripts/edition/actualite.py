@@ -887,7 +887,7 @@ def statut_scenario(c: dict) -> str:
     if etat == "deja":
         return '<div class="st st-publie"><span class="st-l">Déjà traité sur Scénario</span></div>'
     if etat == "prevu":
-        return (f'<div class="st st-prevu"><span class="st-l">Scénario prévu le {e(jour_long(date_iso(c["date"])))}</span>'
+        return (f'<div class="st st-prevu"><span class="st-l">Scénario en cours de préparation pour le {e(jour_long(date_iso(c["date"])))}</span>'
                 + (f'<span class="st-q">{t}</span>' if t else "") + "</div>")
     if etat == "file":
         return '<div class="st st-file"><span class="st-l">Scénario en préparation</span>' + (f'<span class="st-q">{t}</span>' if t else "") + "</div>"
@@ -1389,11 +1389,13 @@ CSS_PAGE = """
   .st-l{ display:flex; align-items:center; gap:8px; font-family:"JetBrains Mono",monospace; font-size:.68rem; font-weight:600; letter-spacing:.06em; text-transform:uppercase; color:var(--paper-dim); }
   .st-l::before{ content:""; flex:none; width:7px; height:7px; border-radius:50%; background:currentColor; }
   /* Fond du bloc : gris tant que le scénario n'est pas connu (prévu, en préparation, déjà traité, ancien) */
-  .st{ background:color-mix(in srgb,var(--paper-dim) 11%,var(--surface)); border-top-color:color-mix(in srgb,var(--paper-dim) 30%,transparent); }
+  .st{ background:color-mix(in srgb,var(--paper-dim) 16%,var(--surface)); border-top-color:color-mix(in srgb,var(--paper-dim) 30%,transparent); }
   /* Scénario publié : fond teinté selon le scénario le plus probable de l'édition (vert favorable, bleu stable, rouge dégradé) */
   .st-favorable{ --sc:var(--favorable); } .st-stable{ --sc:var(--stable); } .st-degrade{ --sc:var(--degrade); }
-  .st-publie.st-favorable, .st-publie.st-stable, .st-publie.st-degrade{ background:color-mix(in srgb,var(--sc) 16%,var(--surface)); border-top-color:color-mix(in srgb,var(--sc) 45%,transparent); }
-  .st-publie.st-favorable .st-l, .st-publie.st-stable .st-l, .st-publie.st-degrade .st-l{ color:var(--sc); }
+  .st-publie.st-favorable, .st-publie.st-stable, .st-publie.st-degrade{ background:color-mix(in srgb,var(--sc) 34%,var(--surface)); border-top-color:color-mix(in srgb,var(--sc) 70%,transparent); }
+  .st-publie.st-favorable .st-l, .st-publie.st-stable .st-l, .st-publie.st-degrade .st-l{ color:var(--paper); }
+  .st-publie.st-favorable .st-l::before, .st-publie.st-stable .st-l::before, .st-publie.st-degrade .st-l::before{ background:var(--sc); box-shadow:0 0 0 2px color-mix(in srgb,var(--sc) 35%,transparent); }
+  .st-publie.st-favorable .st-p, .st-publie.st-stable .st-p, .st-publie.st-degrade .st-p{ color:var(--paper); }
   .st-l{ flex-wrap:wrap; row-gap:2px; } .st-t, .st-p{ white-space:nowrap; } .st-p{ font-weight:700; }
   .st-p::before{ content:"·"; margin-right:8px; font-weight:400; }
   .nw[data-kind="favorable"]{ box-shadow:inset 3px 0 0 var(--favorable); } .nw[data-kind="stable"]{ box-shadow:inset 3px 0 0 var(--stable); } .nw[data-kind="degrade"]{ box-shadow:inset 3px 0 0 var(--degrade); }
