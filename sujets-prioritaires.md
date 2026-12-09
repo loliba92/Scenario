@@ -614,7 +614,7 @@ faits (jamais recopiés sans confirmation). `python scripts/edition/sujets.py pr
 
 
 ## Actualité & politique française — mercredi
-- [ ] La présidentielle 2027 peut-elle changer de date à cause du 1er-Mai ? [Actu. française]
+- [x] La présidentielle 2027 peut-elle changer de date à cause du 1er-Mai ? [Actu. française]
   <!-- id: actualite-francaise-la-presidentielle-2027-peut-elle-changer-de -->
   <!-- question: Le Conseil constitutionnel peut-il modifier les dates de la présidentielle 2027, dont le second tour est fixé au lendemain du 1er-Mai ? -->
   <!-- contexte: Le 5 décembre 2026, Bruno Retailleau, candidat LR à la présidentielle, a saisi le Conseil constitutionnel pour contester les dates fixées par le gouvernement : premier tour le 18 avril 2027, second tour le 2 mai, lendemain des manifestations du 1er-Mai. Il craint des « expressions politiques » pendant la période de silence électoral. Le gouvernement n'a pas encore répondu. -->
