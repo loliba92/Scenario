@@ -167,6 +167,14 @@ class TestAccueilAssemble(unittest.TestCase):
         self.assertEqual(prec.count("<li>"), 4)
         self.assertNotIn("archives/2026-12-07.html", prec)
 
+    def test_lien_vers_tous_les_scenarios_du_theme(self):
+        """Le lien sous le dernier scénario parle de scénarios (pas de « sujets ») et reprend le nom officiel du thème."""
+        h = b.build_dernier_scenario(dict(ARTICLE, domain="Politique Institutions"), theme_link_base="themes/")
+        self.assertIn("Tous les scénarios «&nbsp;Politique & institutions&nbsp;»", h)
+        self.assertIn('href="themes/politique-institutions.html"', h)
+        h2 = b.build_dernier_scenario(dict(ARTICLE, domain="Politique & institutions"), theme_link_base="themes/")
+        self.assertIn('href="themes/politique-institutions.html"', h2)
+
     def test_style_present(self):
         self.assertIn("<style", self.page)
         self.assertIn("</style>", self.page)

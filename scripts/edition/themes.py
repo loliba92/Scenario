@@ -489,7 +489,7 @@ def bloc_accueil(analyse: dict | None) -> str:
     return (f'{START_ACCUEIL}\n<section class="th-home" id="themes-accueil" aria-labelledby="t-thh"><div class="wrap">\n'
             f'<div class="thh-entete"><h2 class="section-label" id="t-thh">Les thèmes du moment<span class="thh-sous"> · {len(jours)} derniers jours</span></h2>'
             '<a class="thh-tout" href="actualite.html#themes">Tout voir →</a></div>\n'
-            '<p class="thh-intro">Les sujets qui reviennent le plus dans la presse. Touchez un thème pour voir ses actualités.</p>\n'
+            '<p class="thh-intro">Les actualités qui reviennent le plus dans la presse. Touchez un thème pour les voir.</p>\n'
             f'<ol class="thh-liste">{"".join(lis)}</ol>\n{suite}'
             f'<p class="thh-note">Nombre d\'actualités relevées dans la presse par la veille de Scénario, du {_jour_court(jours[0])} au {_jour_court(jours[-1])}.</p>\n'
             f'</div></section>\n{END_ACCUEIL}')
