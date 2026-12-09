@@ -39,7 +39,7 @@ class AccueilTest(unittest.TestCase):
 
     def test_marque_scenario_prevu_ou_publie(self):
         pre = item("a", 5, couverture={"etat": "prevu", "date": "2026-12-09", "titre": "x"})
-        pub = item("b", 4, "sport", couverture={"etat": "traite", "date": "2026-12-03", "titre": "y"})
+        pub = item("b", 4, "sport", couverture={"etat": "traite", "date": "2026-12-05", "titre": "y"})
         bloc = d.bloc_accueil(donnees(pre, pub, item("c", 3, "economie-entreprises")))
         self.assertIn("Scénario prévu le 9 décembre", bloc)
         self.assertIn("Scénario publié", bloc)
@@ -49,11 +49,12 @@ class AccueilTest(unittest.TestCase):
         self.assertEqual(d.bloc_accueil(donnees(item("a", 5), item("b", 4, "sport"), item("c", 3, en_clair=""))), "")
 
     def test_rubriques_variees_d_abord(self):
-        bloc = d.bloc_accueil(donnees(item("a", 5), item("b", 5), item("c", 4, "sport"), item("e", 3, "economie-entreprises"),
+        bloc = d.bloc_accueil(donnees(item("a", 5), item("b", 5), item("x", 5), item("c", 4, "sport"), item("e", 3, "economie-entreprises"),
                                       item("f", 2, "culture-divertissement"), item("g", 1, "tech-numerique")))
-        self.assertIn("n-a", bloc)
-        self.assertIn("n-g", bloc)          # une rubrique différente passe avant le second sujet international
-        self.assertNotIn("n-b", bloc)
+        for attendu in ("n-a", "n-b", "n-c", "n-e", "n-f"):
+            self.assertIn(attendu, bloc)
+        self.assertNotIn("n-x", bloc)       # pas plus de deux sujets d'une même rubrique tant qu'il reste du choix
+        self.assertNotIn("n-g", bloc)
 
     def test_injection_apres_a_venir_et_idempotente(self):
         bloc = d.bloc_accueil(donnees(item("a", 5), item("b", 4, "sport"), item("c", 3, "economie-entreprises")))
@@ -104,6 +105,25 @@ class AccueilTest(unittest.TestCase):
         self.assertEqual(une.count(d.CSS_START), 1)
 
 
+class AccueilVisibleSurLaPageTest(unittest.TestCase):
+    def test_la_page_montre_les_memes_cinq_que_l_accueil(self):
+        """Une seule fonction de choix : l'accueil et le haut de la page actualité affichent les mêmes cinq actualités."""
+        doms = ["sport", "international", "economie-entreprises", "culture-divertissement", "tech-numerique", "autre"]
+        autres = [item(f"i{n}", 1 + n % 3, doms[n % 6], recent=f"2026-12-07T{10 + n:02d}:00:00Z") for n in range(12)]
+        vedette = item("vedette", 1, "culture-divertissement", recent="2026-12-07T01:00:00Z", une=True)
+        donnees_ = donnees(*autres, vedette)
+        bloc = d.bloc_accueil(donnees_)
+        self.assertIn("n-vedette", bloc)
+        page = d.a.rendre_page(donnees_)
+        haut = page.partition('id="le-fil"')[0]
+        import re
+        sur_accueil = re.findall(r'#n-([\w-]+)"', bloc)
+        self.assertEqual(len(set(sur_accueil)), 5)
+        for i in sur_accueil:
+            self.assertEqual(haut.count(f'id="n-{i}"'), 1)
+            self.assertEqual(page.count(f'id="n-{i}"'), 1)          # jamais répétée plus bas
+
+
 class FluxTest(unittest.TestCase):
     def test_une_entree_par_jour_la_plus_importante(self):
         base = donnees(item("a", 2), item("b", 5))
@@ -124,8 +144,8 @@ class FluxTest(unittest.TestCase):
         self.assertEqual(d.rendre_flux(donnees(item("a", 5, en_clair=""))).count("<item>"), 0)
 
     def test_scenario_publie_donne_le_lien_de_l_edition(self):
-        xml_ = d.rendre_flux(donnees(item("a", 5, couverture={"etat": "traite", "date": "2026-12-03", "titre": "y"})))
-        self.assertIn("archives/2026-12-03.html", xml_)
+        xml_ = d.rendre_flux(donnees(item("a", 5, couverture={"etat": "traite", "date": "2026-12-05", "titre": "y"})))
+        self.assertIn("archives/2026-12-05.html", xml_)
 
     def test_edition_de_plus_de_30_jours_pas_de_lien(self):
         xml_ = d.rendre_flux(donnees(item("a", 5, couverture={"etat": "traite", "date": "2026-08-30", "titre": "y"})))
@@ -181,7 +201,9 @@ class ImportanceTest(unittest.TestCase):
         self.assertEqual(h1.count('class="vide"'), 2)
 
     def test_filtre_importance_et_compteurs(self):
-        don = {"genere_le": "2026-12-07", "jours": {"2026-12-07": [item("a", 5), item("b", 4, "sport"), item("c", 2, "sport"), item("e", 1)]}}
+        haut = [item(f"t{n}", 5, ["sport", "international", "economie-entreprises", "autre", "tech-numerique"][n]) for n in range(5)]
+        vieux = lambda *a_, **k: {**item(*a_, **k), "date": "2026-12-01", "recent": "2026-12-01T05:00:00Z"}
+        don = {"genere_le": "2026-12-07", "jours": {"2026-12-07": haut + [vieux("a", 5), vieux("b", 4, "sport"), vieux("c", 2, "sport"), vieux("e", 1)]}}
         page = d.a.rendre_contenu(don)
         self.assertIn('role="group" aria-labelledby="t-imp"', page)
         self.assertRegex(page, r'data-imp="1" aria-pressed="true">Toutes<span class="n">4</span>')

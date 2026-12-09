@@ -56,7 +56,7 @@ CSS_ACCUEIL = """  /* ---- Accueil : « L'actualité », les 5 plus importantes 
   .ac-home .ach-tag{ font-family:"JetBrains Mono",monospace; font-size:.62rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--paper-dim); }
   .ac-home .dm-ic{ width:1.3em; height:1.3em; vertical-align:-.3em; margin-right:.45em; }
   .ac-home .ach-liste a:has(> .nw-fig){ padding-right:calc(38% + 14px); min-height:156px; }
-  .ac-home .nw-fig{ position:absolute; z-index:0; inset:0 0 0 auto; width:38%; margin:0; }
+  .ac-home .nw-fig{ position:absolute; z-index:0; inset:0 0 0 auto; width:38%; margin:0; --cx:72%; --cy:36%; }   /* sujet dans la moitié nette (le fondu couvre la moitié gauche) */
   .ac-home .nw-fig img{ display:block; width:100%; height:100%; object-fit:cover; object-position:16% 20%; }   /* visages : plutôt en haut et à gauche */
   .ac-home .nw-fig::after{ content:""; position:absolute; inset:0; background:linear-gradient(90deg, rgba(26,33,43,1.000) 0%, rgba(26,33,43,0.976) 5%, rgba(26,33,43,0.905) 10%, rgba(26,33,43,0.794) 15%, rgba(26,33,43,0.655) 20%, rgba(26,33,43,0.500) 25%, rgba(26,33,43,0.345) 30%, rgba(26,33,43,0.206) 35%, rgba(26,33,43,0.095) 40%, rgba(26,33,43,0.024) 45%, rgba(26,33,43,0.000) 50%, rgba(26,33,43,0) 100%); }
   .ac-home .nw-fig figcaption{ position:absolute; z-index:1; right:8px; bottom:8px; max-width:calc(100% - 16px); overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
@@ -64,7 +64,7 @@ CSS_ACCUEIL = """  /* ---- Accueil : « L'actualité », les 5 plus importantes 
   @media (max-width:760px){
     .ac-home .ach-liste a{ padding:14px; }
     .ac-home .ach-liste a:has(> .nw-fig){ padding:0 14px 14px; min-height:0; }
-    .ac-home .nw-fig{ position:relative; inset:auto; width:auto; height:172px; grid-column:1 / -1; margin:0 -14px 12px; }
+    .ac-home .nw-fig{ position:relative; inset:auto; width:auto; height:172px; grid-column:1 / -1; margin:0 -14px 12px; --cx:50%; --cy:34%; }
     .ac-home .nw-fig img{ object-position:50% 20%; }
     .ac-home .nw-fig::after{ background:linear-gradient(0deg, rgba(26,33,43,1.000) 0%, rgba(26,33,43,0.976) 6%, rgba(26,33,43,0.905) 12%, rgba(26,33,43,0.794) 17%, rgba(26,33,43,0.655) 23%, rgba(26,33,43,0.500) 29%, rgba(26,33,43,0.345) 35%, rgba(26,33,43,0.206) 41%, rgba(26,33,43,0.095) 46%, rgba(26,33,43,0.024) 52%, rgba(26,33,43,0.000) 58%, rgba(26,33,43,0) 100%); }
     .ac-home .ach-liste a:has(> .nw-fig)::before{ grid-row:2 / span 4; }
@@ -88,21 +88,8 @@ def _ordre(x: dict) -> tuple:
 
 
 def choix_du_jour(donnees: dict, nb: int, aujourdhui: dt.date | None = None) -> list[dict]:
-    """Jusqu'à nb actualités du jour le plus récent qui ont un résumé : les plus importantes d'abord, rubriques variées."""
-    jours = sorted(donnees.get("jours") or {}, reverse=True)
-    if not jours:
-        return []
-    pool = [it for it in donnees["jours"][jours[0]] if it.get("en_clair") and (it.get("titre_fr") or it.get("titre"))]
-    pool.sort(key=_ordre)
-    choisis, rubriques = [], set()
-    for it in pool:                      # première passe : une rubrique différente par carte
-        if len(choisis) < nb and it["domaine"] not in rubriques:
-            choisis.append(it)
-            rubriques.add(it["domaine"])
-    for it in pool:
-        if len(choisis) < nb and it not in choisis:
-            choisis.append(it)
-    return choisis
+    """Les actualités les plus importantes des derniers jours : exactement les mêmes que le bloc du haut de la page Actualité."""
+    return a.cinq_plus_importantes(donnees, nb)[0]
 
 
 def _marque_scenario(it: dict, aujourdhui: dt.date) -> str:
@@ -142,7 +129,7 @@ def bloc_accueil(donnees: dict) -> str:
         return (f'{START}\n<section class="ac-home" id="actualite-accueil" aria-labelledby="t-ac"><div class="wrap">\n'
                 f'<div class="ach-entete"><h2 class="section-label" id="t-ac">L\'actualité<span class="ach-sous"> · les {len(items)} plus importantes</span></h2>'
                 '<a class="ach-tout" href="actualite.html">Tout voir →</a></div>\n'
-                f'<ol class="ach-liste">{"".join(lis)}</ol>\n</div></section>\n{END}')
+                f'<ol class="ach-liste">{"".join(lis)}</ol>\n</div></section>\n{a.JS_CADRAGE}\n{END}')
     except Exception as err:  # noqa: BLE001 — l'accueil ne doit jamais dépendre de ce bloc
         print(f"[actualite] encadré d'accueil ignoré : {err}", file=sys.stderr)
         return ""

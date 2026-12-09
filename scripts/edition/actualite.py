@@ -82,7 +82,7 @@ VEILLE_VERS_MATIERE = {"geopolitique": "international", "france": "politique-ins
 ARCHIVES_VERS_MATIERE = {"geopolitique": "international", "economie": "economie-entreprises", "culture": "culture-divertissement",
                          "sciences": "sciences-environnement", "politique": "politique-institutions"}
 MAX_PAR_JOUR = 8                         # cartes visibles par jour ; les autres sont repliées
-ANCIENNETE_MAX = 30                      # au-delà, une édition ne se rattache plus à une actualité (jours)
+ANCIENNETE_MAX = 3                       # au-delà, l'actualité est postérieure au scénario : un fait nouveau, pas celui que le scénario évaluait (jours)
 RESUME_MAX = 260                         # une explication tient en 2 à 3 lignes
 UNE_FORCEE = ROOT / "data" / "actualite-une.json"   # optionnel : {"id": "…"} pour forcer le sujet « À la une »
 EXPORT = ROOT / "data" / "actualites.json"          # export à plat, un sujet par entrée
@@ -401,6 +401,19 @@ def completer_images(donnees: dict, limite: int = 30, lire=None) -> int:
             it["image"], it["image_source"] = url, it["liens"][0]["source"]
             ajout += 1
     return ajout
+
+
+def sources_photos(donnees: dict) -> list[str]:
+    """Photos affichées sur la page : celles des médias et, à défaut, l'image de l'édition liée au sujet."""
+    out = []
+    for items in donnees["jours"].values():
+        for it in items:
+            if image_valable(it.get("image") or ""):
+                out.append(it["image"].strip())
+            d = (it.get("couverture") or {}).get("date")
+            if d and not it.get("image") and (ROOT / "assets/social/topic-images" / f"{d}.jpg").exists():
+                out.append(f"assets/social/topic-images/{d}.jpg")
+    return out
 
 
 def marquer_importance(items: list[dict], forcee: str | None = None) -> None:
@@ -788,7 +801,7 @@ def verdict(item: dict, aujourdhui: dt.date) -> dict:
             jour = date_iso(item.get("date") or "")
         except (ValueError, TypeError):
             jour = aujourdhui
-        if (jour - date_iso(c["date"])).days > ANCIENNETE_MAX:     # édition trop ancienne : une nouvelle actualité, pas la même
+        if (jour - date_iso(c["date"])).days > ANCIENNETE_MAX:     # actualité survenue bien après le scénario : on n'affiche plus ses anciennes probabilités
             c = {"etat": "ancien", "date": c["date"], "titre": c.get("titre", "")}
     return c
 
@@ -907,6 +920,16 @@ def icone_importance(n: int) -> str:
             f'<span class="visually-hidden">Importance : </span>{NIVEAUX[n]}</span>')
 
 
+def attr_focal(src: str) -> str:
+    """Point focal de la photo (où est le visage) : placé en CSS d'abord (sans script), affiné par JS_CADRAGE selon le cadre."""
+    try:
+        import point_focal
+        p = point_focal.point(src)
+    except Exception:  # noqa: BLE001
+        p = None
+    return f' data-fx="{p[0]}" data-fy="{p[1]}" style="object-position:{p[0]}% {p[1]}%"' if p else ""
+
+
 def photo(item: dict, c: dict) -> str:
     """Photo de la carte : celle du média (lien direct, crédit visible), sinon celle de l'édition Scénario du sujet
     (publiée récemment, ou ancienne quand la carte renvoie vers elle : « Nouveau développement »)."""
@@ -917,11 +940,11 @@ def photo(item: dict, c: dict) -> str:
             src, credit = f"assets/social/topic-images/{c['date']}.jpg", ""
     if not src:
         return ""
-    return (f'<figure class="nw-fig"><img src="{e(src)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" '
+    return (f'<figure class="nw-fig"><img src="{e(src)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"{attr_focal(src)} '
             'onerror="this.parentNode.remove()">' + (f'<figcaption>Photo&nbsp;: {e(credit)}</figcaption>' if credit else "<figcaption class=\"c-ed\">Image de l’édition</figcaption>") + "</figure>")
 
 
-def carte(item: dict, aujourdhui: dt.date, une: bool = False, jour: str = "") -> str:
+def carte(item: dict, aujourdhui: dt.date, une: bool = False, jour: str = "", rang: int = 0) -> str:
     dom = item["domaine"]
     c = verdict(item, aujourdhui)
     titre = item.get("titre_fr") or item["titre"]
@@ -932,7 +955,8 @@ def carte(item: dict, aujourdhui: dt.date, une: bool = False, jour: str = "") ->
     couleur = f' data-kind="{sp[0]}"' if sp else ""
     h = [f'<article class="nw{" nw-une" if une else ""}{" avec-photo" if fig else ""}" data-domaine="{e(dom)}" data-imp="{imp}" data-etat="{e(c["etat"])}" '
          f'data-statut="{STATUTS[c["etat"]]}"{couleur} data-sc="{"non" if c["etat"] in SANS_SCENARIO else "oui"}" data-id="{e(item["id"])}" id="n-{e(item["id"])}">',
-         fig, '<div class="nw-meta">', f'<span class="nw-tag">{picto(dom)}{e(DOMAINES[dom])}</span>']
+         fig, '<div class="nw-meta">', (f'<span class="nw-rang" aria-label="n°{rang}">{rang}</span>' if rang else ""),
+         f'<span class="nw-tag">{picto(dom)}{e(DOMAINES[dom])}</span>']
     if date and date_longue(date) and date != jour:        # dans la liste, la date n'est rappelée que si elle diffère de celle du groupe
         h.append(f'<time class="nw-date" datetime="{e(date)}">{e(date_sans_annee(date))}</time>')
     h.append(icone_importance(imp))
@@ -989,6 +1013,66 @@ def tri_jour(items: list[dict]) -> list[dict]:
     return sorted(tri_chrono(items), key=lambda x: (-(x.get("note") or 0), x.get("couverture", {}).get("etat") in ("non", "ancien")))
 
 
+NB_TOP = 5                       # « Les 5 plus importantes » : page Actualité et accueil
+FENETRE_TOP = 3                  # jours (date de l'actualité) ; élargie à FENETRE_TOP_LARGE si moins de MIN_TOP actualités
+FENETRE_TOP_LARGE = 7
+MIN_TOP = 3
+MAX_TOP_PAR_RUBRIQUE = 2
+
+
+def actualites_uniques(donnees: dict) -> list[dict]:
+    """Toutes les actualités conservées, une seule fois chacune (la plus récemment vue), avec leur vraie date."""
+    vus, out = set(), []
+    for j in sorted(donnees["jours"], reverse=True):
+        for it in donnees["jours"][j]:
+            if it["id"] in vus:
+                continue
+            vus.add(it["id"])
+            out.append(it)
+    return out
+
+
+def date_de(it: dict, defaut: str = "") -> str:
+    """Date de l'actualité (jour du dernier article) ; à défaut, le jour de passage de la veille."""
+    return it.get("date") or defaut
+
+
+def cinq_plus_importantes(donnees: dict, nb: int = NB_TOP) -> tuple[list[dict], int]:
+    """Les `nb` actualités les plus importantes des derniers jours, et la fenêtre retenue (en jours).
+    - fenêtre : les 3 derniers jours (date de l'actualité) ; si moins de 3 actualités s'y trouvent, les 7 derniers ;
+      si c'est encore trop peu, aucune (le bloc est alors masqué) ;
+    - classement : « À la une » forcée d'abord, puis note d'importance, puis la plus récente ;
+    - au plus 2 par rubrique (complété sans cette limite s'il manque des actualités) ;
+    - seules celles qui ont un résumé terminé et un titre."""
+    if not donnees.get("jours"):
+        return [], 0
+    aujourdhui = date_iso(donnees["genere_le"])
+    pool = [it for it in actualites_uniques(donnees) if it.get("en_clair") and (it.get("titre_fr") or it.get("titre"))]
+
+    def dans(it, jours):
+        try:
+            return (aujourdhui - date_iso(date_de(it))).days < jours
+        except (ValueError, TypeError):
+            return False
+    for fenetre in (FENETRE_TOP, FENETRE_TOP_LARGE):
+        retenues = [it for it in pool if dans(it, fenetre) or it.get("une")]
+        if len(retenues) >= MIN_TOP:
+            break
+    else:
+        return [], 0
+    retenues.sort(key=lambda x: x.get("recent") or "", reverse=True)            # la plus récente d'abord…
+    retenues.sort(key=lambda x: (0 if x.get("une") else 1, -(x.get("note") or 0)))     # …puis le tri stable par importance
+    choisies, par_rubrique = [], {}
+    for it in retenues:
+        if len(choisies) < nb and par_rubrique.get(it["domaine"], 0) < MAX_TOP_PAR_RUBRIQUE:
+            choisies.append(it)
+            par_rubrique[it["domaine"]] = par_rubrique.get(it["domaine"], 0) + 1
+    for it in retenues:                              # il manque des actualités : on lève la limite par rubrique
+        if len(choisies) < nb and it not in choisies:
+            choisies.append(it)
+    return choisies, fenetre
+
+
 ORDRE_STATUT = {"traite": 0, "prevu": 1, "file": 2, "deja": 3}
 
 
@@ -1005,8 +1089,9 @@ def rendre_contenu(donnees: dict) -> str:
     aujourdhui = date_iso(donnees["genere_le"])
     jours = sorted(donnees["jours"], reverse=True)
     sources = donnees.get("sources") or {}
-    une = next((it for it in donnees["jours"][jours[0]] if it.get("une")), None) if jours else None
-    tous = [it for j in jours for it in donnees["jours"][j] if it is not une]
+    top, fenetre = cinq_plus_importantes(donnees)
+    ids_top = {it["id"] for it in top}
+    tous = [it for it in actualites_uniques(donnees) if it["id"] not in ids_top]
     avec_sc = [it for it in tous if verdict(it, aujourdhui)["etat"] not in SANS_SCENARIO]
     total, avec = len(tous), len(avec_sc)
     presents = {it["domaine"] for it in tous}
@@ -1022,12 +1107,16 @@ def rendre_contenu(donnees: dict) -> str:
          f'<p class="actu-maj"><time datetime="{e(donnees["genere_le"])}">{e(jour_complet(aujourdhui))}</time> · '
          f'{e(f"{int(sources.get("articles_lus") or 0):,}".replace(",", " "))} articles lus</p>',
          "</div></section>"]
-    if une:
+    if top:
+        quand = "aujourd'hui" if fenetre == 1 else f"sur les {fenetre} derniers jours"
         h.append('<section class="actu-bloc actu-une" id="a-la-une" aria-labelledby="t-un"><div class="wrap">'
-                 '<h2 class="actu-label" id="t-un">À la une</h2>' + carte(une, aujourdhui, une=True) + "</div></section>")
+                 f'<h2 class="actu-label" id="t-un">Les {len(top)} plus importantes<span class="actu-fen"> · {e(quand)}</span></h2>'
+                 + carte(top[0], aujourdhui, une=True, rang=1)
+                 + ('<div class="nw-grille nw-top">' + "".join(carte(it, aujourdhui, rang=n) for n, it in enumerate(top[1:], 2)) + "</div>" if len(top) > 1 else "")
+                 + "</div></section>")
 
     h.append('<section class="actu-bloc" id="le-fil" aria-labelledby="t-fil"><div class="wrap">')
-    h.append('<h2 class="actu-label" id="t-fil">Toutes les actualités</h2>')
+    h.append('<h2 class="actu-label" id="t-fil">Les autres actualités</h2>')
     niveaux = [niveau_importance(it) for it in tous]
     imp_btn = "".join(
         f'<button type="button" class="imp-b" data-imp="{v}" aria-pressed="{"true" if v == 1 else "false"}">{libelle}'
@@ -1045,24 +1134,30 @@ def rendre_contenu(donnees: dict) -> str:
     reste_total = total - avec
     if reste_total:
         h.append('<section class="actu-sec" id="le-reste">' + titre_section("Le reste de l'actualité", reste_total, "t-reste"))
-        plusieurs = sum(1 for j in jours if any(it is not une and it not in avec_sc for it in donnees["jours"][j])) > 1
-        for j in jours:
-            items = tri_jour([it for it in donnees["jours"][j] if it is not une and it not in avec_sc])
-            if not items:
-                continue
-            titre_jour = (f'<h4 class="actu-jour-t">{e(etiquette_jour(date_iso(j), aujourdhui))}'
-                          f'<span class="n">{len(items)}</span></h4>') if plusieurs else ""
-            corps = '<div class="nw-liste">' + "".join(carte(it, aujourdhui, jour=j) for it in items[:MAX_PAR_JOUR]) + "</div>"
-            reste = items[MAX_PAR_JOUR:]
-            if reste:
-                n = len(reste)
+        reste = [it for it in tous if it not in avec_sc]
+        groupes: dict[str, list[dict]] = {}
+        for it in reste:                                  # par date réelle de l'actualité, pas par jour de passage de la veille
+            groupes.setdefault(date_de(it, jours[0] if jours else ""), []).append(it)
+        for date in sorted(groupes, reverse=True):
+            items = sorted(groupes[date], key=lambda x: x.get("recent") or "", reverse=True)          # la plus récente d'abord…
+            items.sort(key=lambda x: -(x.get("note") or 0))                                          # …puis par importance (tri stable)
+            try:
+                etiquette = etiquette_jour(date_iso(date), aujourdhui)
+            except (ValueError, TypeError):
+                etiquette = date
+            titre_jour = f'<h4 class="actu-jour-t">{e(etiquette)}<span class="n">{len(items)}</span></h4>'
+            corps = '<div class="nw-liste">' + "".join(carte(it, aujourdhui, jour=date) for it in items[:MAX_PAR_JOUR]) + "</div>"
+            plus = items[MAX_PAR_JOUR:]
+            if plus:
+                n = len(plus)
                 corps += (f'<details class="nw-reste"><summary>{"Voir les " + str(n) + " autres actualités" if n > 1 else "Voir l’autre actualité"}'
-                          '</summary><div class="nw-liste">' + "".join(carte(it, aujourdhui, jour=j) for it in reste) + "</div></details>")
-            h.append(f'<div class="actu-jour" data-jour="{e(j)}">{titre_jour}{corps}</div>')
+                          '</summary><div class="nw-liste">' + "".join(carte(it, aujourdhui, jour=date) for it in plus) + "</div></details>")
+            h.append(f'<div class="actu-jour" data-jour="{e(date)}">{titre_jour}{corps}</div>')
         h.append("</section>")
     h.append('<p class="actu-vide" id="filtre-vide" hidden>Aucune actualité pour ce filtre.</p>')
     h.append("</div></section></main>")
     h.append(JS_FILTRE)
+    h.append(JS_CADRAGE)
     return "\n".join(x for x in h if x)
 
 
@@ -1111,6 +1206,31 @@ def json_ld(donnees: dict) -> str:
     data = {"@context": "https://schema.org", "@graph": [page, fil]}
     return '<script type="application/ld+json">' + json.dumps(data, ensure_ascii=False).replace("</", "<\\/") + "</script>"
 
+
+JS_CADRAGE = """<script>
+(function () {
+  /* Cadrage intelligent : place le point focal de chaque photo (data-fx / data-fy, en %) à l'endroit voulu du cadre
+     (--cx / --cy du cadre, en %), sans sortir de l'image. Refait à chaque changement de taille. */
+  var imgs = [].slice.call(document.querySelectorAll('.nw-fig img[data-fx]'));
+  if (!imgs.length) return;
+  function pct(v, defaut) { var n = parseFloat(v); return isNaN(n) ? defaut : n / 100; }
+  function cadrer(img) {
+    var nw = img.naturalWidth, nh = img.naturalHeight, W = img.clientWidth, H = img.clientHeight;
+    if (!nw || !nh || !W || !H) return;
+    var cs = getComputedStyle(img.parentNode);
+    var tx = pct(cs.getPropertyValue('--cx'), .5), ty = pct(cs.getPropertyValue('--cy'), .4);
+    var s = Math.max(W / nw, H / nh), w = nw * s, h = nh * s;
+    var x = Math.min(0, Math.max(W - w, tx * W - parseFloat(img.dataset.fx) / 100 * w));
+    var y = Math.min(0, Math.max(H - h, ty * H - parseFloat(img.dataset.fy) / 100 * h));
+    img.style.objectPosition = x + 'px ' + y + 'px';
+  }
+  var attente = 0;
+  function tout() { cancelAnimationFrame(attente); attente = requestAnimationFrame(function () { imgs.forEach(cadrer); }); }
+  imgs.forEach(function (img) { if (img.complete) cadrer(img); else img.addEventListener('load', function () { cadrer(img); }); });
+  window.addEventListener('resize', tout);
+  if (window.ResizeObserver) { var ro = new ResizeObserver(tout); imgs.forEach(function (img) { ro.observe(img.parentNode); }); }
+})();
+</script>"""
 
 JS_FILTRE = """<script>
 (function () {
@@ -1189,6 +1309,9 @@ CSS_PAGE = """
   .actu-bloc{ padding:20px 0 6px; margin-top:18px; border-top:1px solid var(--hairline); scroll-margin-top:84px; }
   .actu-une{ border-top:0; margin-top:6px; }
   .actu-vide{ color:var(--paper-dim); padding:26px 0; text-align:center; }
+  .actu-fen{ color:var(--paper-dim); font-weight:500; }
+  .nw-top{ margin-top:14px; }
+  .nw-rang{ font-family:"Fraunces",Georgia,serif; font-weight:600; font-size:1.3rem; line-height:1; color:var(--gold); margin-right:-2px; align-self:center; }
 
   /* Filtre par domaine : puces texte ; sur téléphone, la rangée défile dans son cadre (jamais la page) */
   .filtres{ display:flex; align-items:center; flex-wrap:wrap; gap:10px 16px; margin:0 0 8px; }
@@ -1318,6 +1441,8 @@ CSS_PAGE = """
   .nw-liste .nw.avec-photo > .nw-resume{ grid-row:3; }
   .nw-liste .nw.avec-photo > .nw-pied{ grid-row:4; }
   .nw-liste .nw.avec-photo > .st{ grid-row:5; }
+  .nw-fig{ --cx:50%; --cy:38%; }                                  /* où placer le sujet de la photo dans le cadre (voir JS_CADRAGE) */
+  .nw-liste .nw-fig{ --cy:42%; }
   .nw-liste .nw-fig img{ aspect-ratio:4/3; border-radius:8px; background:var(--surface-2); }
   .nw-liste .nw-fig figcaption{ left:4px; right:4px; bottom:4px; max-width:none; white-space:normal; line-height:1.25; font-size:.5rem; padding:2px 4px; border-radius:3px; }
   .nw-liste .nw-meta{ flex-wrap:nowrap; align-items:center; }
@@ -1341,7 +1466,7 @@ CSS_PAGE = """
     .nw-une .nw-titre{ font-size:1.45rem; }
     .nw-une .st{ padding:12px 18px 16px; }
     .nw:not(.nw-liste .nw) .st-p{ flex-basis:100%; padding-left:15px; } .nw:not(.nw-liste .nw) .st-p::before{ display:none; }
-    .nw-une.avec-photo{ display:flex; }
+    .nw-une.avec-photo{ display:block; }
     .nw-une.avec-photo > .nw-fig{ margin:0; }
     .nw-une > .nw-fig img{ aspect-ratio:16/9; border-radius:0; }
     .nw-une.avec-photo > .nw-fig::after{ display:block; }
@@ -1391,6 +1516,11 @@ def main(argv=None) -> int:
     toujours_un_resume(donnees)
     if not args.dry_run:
         print(f"Photos ajoutées depuis les pages des articles : {completer_images(donnees)}")
+        try:
+            import point_focal
+            print(f"Points focaux calculés : {point_focal.completer(sources_photos(donnees))}")
+        except Exception as err:        # noqa: BLE001 — jamais bloquant : sans point focal, cadrage par défaut
+            print(f"Points focaux ignorés : {type(err).__name__}: {err}")
     for j in donnees["jours"].values():
         for it in j:
             if (it.get("couverture") or {}).get("etat") == "deja":
