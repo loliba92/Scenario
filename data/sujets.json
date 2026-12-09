@@ -1,7 +1,7 @@
 {
   "version": 2,
   "meta": {
-    "md_sha256": "82049f8cb52ea6c250af03b5fb9f40f71c089ec422b772a99bccef5f928524f2"
+    "md_sha256": "f95118cbb4dbc6c0be8a71cd345b141ca7bf5a62ee7ea564c29eccd5cc23c20e"
   },
   "preambule": "# Sujets prioritaires — Scénario\n\nCe fichier pilote le choix des sujets. **Avant l'auto-sélection**, la routine lit ce fichier :\nelle prend le **premier sujet non coché** de la section qui correspond au **registre du jour**,\nle traite (en gardant le format et les restrictions habituelles), puis **coche la case**.\nSi la section du jour est vide ou tout est coché → elle repasse en **auto-sélection normale**.\n\n**Comment l'utiliser :**\n- L'ordre = l'ordre de priorité (le sujet le plus haut est traité en premier).\n- `- [ ]` = à traiter · `- [x]` = déjà publié (la routine coche toute seule).\n- Ajoute / réordonne / supprime des lignes quand tu veux.\n- Une ligne dans « 🔥 Priorité absolue » passe **avant tout**, quel que soit le jour.\n\n> **Règle d'or — ne jamais l'oublier.** Chaque sujet est une **problématique à issue ouverte**, avec **3 scénarios derrière** (favorable / stable / dégradé). L'accroche peut être courte et percutante pour attraper le lecteur, mais la question posée doit **toujours pouvoir se trancher en trois scénarios chiffrés** — sinon, ce n'est pas un sujet pour Scénario.\n\n**Chaque sujet est un DOSSIER** (depuis le 1er octobre 2026) : sous sa ligne, des commentaires étiquetés donnent son\n`id`, son `contexte` (ce qui se passe, à vérifier), son `rationnel` (pourquoi ce sujet, pourquoi l'issue est ouverte),\nses `mots-clés` (de quoi chercher les articles), ses scénarios en brouillon, ses pistes de sources. Quand tu retiens un\nsujet : recopie son `id` exact dans `sujet.origine_id` du brief, lance tes recherches avec ses mots-clés, et vérifie ses\nfaits (jamais recopiés sans confirmation). `python scripts/edition/sujets.py prochain` affiche le dossier du sujet du jour.\n\n---",
   "sections": [
@@ -664,6 +664,56 @@
           ],
           "origine": "veille",
           "note": "Origine : flux RSS du 2026-12-08 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 20 média(s) : 20 Minutes, Al Jazeera, BBC, BFM TV, Deutsche Welle, Financial Times, France 24, France Info. Pays : DE, EU, FR, GB, HK, IN, JP, QA, SG, US. Registre de veille : geopolitique. Score de priorité 100/100 (rang 1). Titre d'origine : « 10 choses à savoir sur Ulrich Siegmund, le populiste d’extrême droite allemand élu à la tête de la Saxe-Anhalt ». Articles de départ : https://www.lemonde.fr/international/article/2026/12/08/saxe-anhalt-ulrich-siegmund-candidat-du-parti-d-extreme-droite-afd-elu-a-la-tete-du-land-une-premiere-en-allemagne-depuis-1945_6819455_3211.html | https://www.liberation.fr/international/europe/ulrich-siegmund-le-visage-de-lextreme-droite-au-pouvoir-en-allemagne-20261208_HCXVDYAVT5F55N64L5UIH4QKWE/. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+          "donnees": null,
+          "ajoute_le": "2026-12-08",
+          "publie_le": null,
+          "edition": null,
+          "enrichi_le": null
+        },
+        {
+          "type": "sujet",
+          "id": "sciences-super-el-nino-ses-effets-vont-ils-durer-jusqu",
+          "titre": "Super El Niño : ses effets vont-ils durer jusqu'en mars 2027 ?",
+          "question": "Le super El Niño, d'intensité inédite, va-t-il continuer à bouleverser la planète jusqu'en mars 2027, et quelles seront les conséquences climatiques et humanitaires ?",
+          "tag": "Sciences",
+          "statut": "a_traiter",
+          "validation": "valide",
+          "contexte": "Le 8 décembre 2026, les Nations unies ont averti que le super El Niño, d'une intensité inédite depuis le début des relevés modernes, devrait atteindre son pic en décembre-janvier, mais ses effets continueront de se faire sentir au moins jusqu'en mars 2027. Des sécheresses et inondations sont déjà observées dans le Pacifique et en Afrique australe.",
+          "rationnel": "La question : Le super El Niño, d'intensité inédite, va-t-il continuer à bouleverser la planète jusqu'en mars 2027, et quelles seront les conséquences climatiques et humanitaires ? L'issue est ouverte car l'ONU prévoit que ses effets dureront au moins jusqu'en mars 2027, mais l'intensité exacte et les impacts régionaux restent incertains. Le scénario favorable (atténuation rapide) dépend de l'évolution des températures océaniques ; le scénario stable (effets modérés mais prolongés) est le plus probable ; le scénario dégradé (catastrophes multiples) pourrait survenir si les sécheresses et inondations s'aggravent. Pour un lecteur français, cela affecte les prix alimentaires, les migrations et les risques climatiques.",
+          "angle": null,
+          "a_verifier": "Vérifier les prévisions actualisées de l'ONU et de la NOAA sur l'intensité d'El Niño, les données de températures océaniques, et les bilans humanitaires.",
+          "mots_cles": [
+            "El Niño",
+            "super El Niño",
+            "climat",
+            "ONU",
+            "sécheresse",
+            "inondations",
+            "2027",
+            "Pacifique"
+          ],
+          "scenarios": {
+            "favorable": "El Niño s'affaiblit plus rapidement que prévu, avec un retour à la normale d'ici mars 2027. Les dégâts agricoles et humanitaires restent limités.",
+            "stable": "El Niño se maintient jusqu'en mars 2027 avec des effets modérés : sécheresses localisées, inondations saisonnières, mais sans catastrophe majeure.",
+            "degrade": "El Niño s'intensifie ou se prolonge au-delà de mars 2027, provoquant des sécheresses historiques en Afrique australe et en Asie du Sud-Est, des inondations en Amérique du Sud, et une crise alimentaire mondiale."
+          },
+          "echeance": null,
+          "sources": [
+            {
+              "titre": "Nations unies (fr) — Climat : le super El Niño va continuer de bouleverser la planète",
+              "url": "https://news.un.org/feed/view/fr/story/2026/12/1159944"
+            },
+            {
+              "titre": "Japan Times — Saving lives through smarter ‘Super El Nino’ disaster planning",
+              "url": "https://www.japantimes.co.jp/commentary/2026/12/08/world/saving-lives-super-el-nino/"
+            },
+            {
+              "titre": "The Interpreter (Lowy) — Fiji’s El Niño drought exposes the limits of its climate resilience plans",
+              "url": "https://www.lowyinstitute.org/the-interpreter/fiji-s-el-nino-drought-exposes-the-limits-of-its-climate-resilience-plans"
+            }
+          ],
+          "origine": "veille",
+          "note": "Origine : flux RSS du 2026-12-08 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 3 média(s) : Japan Times, Nations unies, The Interpreter. Pays : AU, INT, JP. Registre de veille : sciences. Score de priorité 70/100 (rang 11). Titre d'origine : « Climat : le super El Niño va continuer de bouleverser la planète ». Articles de départ : https://news.un.org/feed/view/fr/story/2026/12/1159944 | https://www.japantimes.co.jp/commentary/2026/12/08/world/saving-lives-super-el-nino/ | https://www.lowyinstitute.org/the-interpreter/fiji-s-el-nino-drought-exposes-the-limits-of-its-climate-resilience-plans. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
           "donnees": null,
           "ajoute_le": "2026-12-08",
           "publie_le": null,
@@ -4332,56 +4382,6 @@
           ],
           "origine": "veille",
           "note": "Origine : flux RSS du 2026-12-08 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 2 média(s) : Clubic, Scientific American. Pays : FR, US. Registre de veille : sciences. Score de priorité 61/100 (rang 26). Titre d'origine : « Projet Starmind : les scientifiques s'organisent pour empêcher SpaceX de lancer 1 million de satellites IA ». Articles de départ : https://www.clubic.com/actualite-643345-projet-starmind-les-scientifiques-s-organisent-pour-empecher-spacex-de-lancer-1-million-de-satellites-ia.html | https://www.scientificamerican.com/article/astronomers-are-aghast-at-spacexs-one-million-satellite-starmind-plan/. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
-          "donnees": null,
-          "ajoute_le": "2026-12-08",
-          "publie_le": null,
-          "edition": null,
-          "enrichi_le": null
-        },
-        {
-          "type": "sujet",
-          "id": "sciences-super-el-nino-ses-effets-vont-ils-durer-jusqu",
-          "titre": "Super El Niño : ses effets vont-ils durer jusqu'en mars 2027 ?",
-          "question": "Le super El Niño, d'intensité inédite, va-t-il continuer à bouleverser la planète jusqu'en mars 2027, et quelles seront les conséquences climatiques et humanitaires ?",
-          "tag": "Sciences",
-          "statut": "a_traiter",
-          "validation": "valide",
-          "contexte": "Le 8 décembre 2026, les Nations unies ont averti que le super El Niño, d'une intensité inédite depuis le début des relevés modernes, devrait atteindre son pic en décembre-janvier, mais ses effets continueront de se faire sentir au moins jusqu'en mars 2027. Des sécheresses et inondations sont déjà observées dans le Pacifique et en Afrique australe.",
-          "rationnel": "La question : Le super El Niño, d'intensité inédite, va-t-il continuer à bouleverser la planète jusqu'en mars 2027, et quelles seront les conséquences climatiques et humanitaires ? L'issue est ouverte car l'ONU prévoit que ses effets dureront au moins jusqu'en mars 2027, mais l'intensité exacte et les impacts régionaux restent incertains. Le scénario favorable (atténuation rapide) dépend de l'évolution des températures océaniques ; le scénario stable (effets modérés mais prolongés) est le plus probable ; le scénario dégradé (catastrophes multiples) pourrait survenir si les sécheresses et inondations s'aggravent. Pour un lecteur français, cela affecte les prix alimentaires, les migrations et les risques climatiques.",
-          "angle": null,
-          "a_verifier": "Vérifier les prévisions actualisées de l'ONU et de la NOAA sur l'intensité d'El Niño, les données de températures océaniques, et les bilans humanitaires.",
-          "mots_cles": [
-            "El Niño",
-            "super El Niño",
-            "climat",
-            "ONU",
-            "sécheresse",
-            "inondations",
-            "2027",
-            "Pacifique"
-          ],
-          "scenarios": {
-            "favorable": "El Niño s'affaiblit plus rapidement que prévu, avec un retour à la normale d'ici mars 2027. Les dégâts agricoles et humanitaires restent limités.",
-            "stable": "El Niño se maintient jusqu'en mars 2027 avec des effets modérés : sécheresses localisées, inondations saisonnières, mais sans catastrophe majeure.",
-            "degrade": "El Niño s'intensifie ou se prolonge au-delà de mars 2027, provoquant des sécheresses historiques en Afrique australe et en Asie du Sud-Est, des inondations en Amérique du Sud, et une crise alimentaire mondiale."
-          },
-          "echeance": null,
-          "sources": [
-            {
-              "titre": "Nations unies (fr) — Climat : le super El Niño va continuer de bouleverser la planète",
-              "url": "https://news.un.org/feed/view/fr/story/2026/12/1159944"
-            },
-            {
-              "titre": "Japan Times — Saving lives through smarter ‘Super El Nino’ disaster planning",
-              "url": "https://www.japantimes.co.jp/commentary/2026/12/08/world/saving-lives-super-el-nino/"
-            },
-            {
-              "titre": "The Interpreter (Lowy) — Fiji’s El Niño drought exposes the limits of its climate resilience plans",
-              "url": "https://www.lowyinstitute.org/the-interpreter/fiji-s-el-nino-drought-exposes-the-limits-of-its-climate-resilience-plans"
-            }
-          ],
-          "origine": "veille",
-          "note": "Origine : flux RSS du 2026-12-08 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 3 média(s) : Japan Times, Nations unies, The Interpreter. Pays : AU, INT, JP. Registre de veille : sciences. Score de priorité 70/100 (rang 11). Titre d'origine : « Climat : le super El Niño va continuer de bouleverser la planète ». Articles de départ : https://news.un.org/feed/view/fr/story/2026/12/1159944 | https://www.japantimes.co.jp/commentary/2026/12/08/world/saving-lives-super-el-nino/ | https://www.lowyinstitute.org/the-interpreter/fiji-s-el-nino-drought-exposes-the-limits-of-its-climate-resilience-plans. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
           "donnees": null,
           "ajoute_le": "2026-12-08",
           "publie_le": null,
