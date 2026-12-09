@@ -30,7 +30,7 @@ FLUX_URL = "https://lesscenarios.fr/feed-actualite.xml"
 SITE = "https://lesscenarios.fr/"
 START, END = "<!-- actualite:start -->", "<!-- actualite:end -->"
 CSS_START, CSS_END = "/* actualite-accueil:start */", "/* actualite-accueil:end */"
-NB_ACCUEIL = 5
+NB_ACCUEIL = 3
 MIN_ACCUEIL = 3
 NB_JOURS_FLUX = 7
 
@@ -135,6 +135,39 @@ def bloc_accueil(donnees: dict) -> str:
         return ""
 
 
+def bloc_themes(donnees: dict) -> str:
+    """Bloc « Les thèmes du moment » de l'accueil (barres cliquables vers les actualités), ou "" s'il manque de la matière."""
+    try:
+        histo = json.loads(a.themes.HISTORIQUE.read_text(encoding="utf-8"))
+        return a.themes.bloc_accueil(a.themes.analyse(histo, donnees["genere_le"]))
+    except Exception as err:  # noqa: BLE001 — l'accueil ne doit jamais dépendre de ce bloc
+        print(f"[actualite] bloc « thèmes » d'accueil ignoré : {err}", file=sys.stderr)
+        return ""
+
+
+def bloc_themes_depuis_fichier() -> str:
+    """Pour build_html.py : lit data/actualite.json et data/themes.json (jamais d'exception)."""
+    try:
+        return bloc_themes(json.loads(a.HISTORIQUE.read_text(encoding="utf-8")))
+    except Exception as err:  # noqa: BLE001
+        print(f"[actualite] bloc « thèmes » d'accueil ignoré : {err}", file=sys.stderr)
+        return ""
+
+
+def injecter_themes(index_html: str, bloc_html: str) -> str:
+    """Remplace le bloc « thèmes » sur place ; sinon l'insère juste après « Le dernier scénario » (avant le duo actualité | signaux)."""
+    d, f = a.themes.START_ACCUEIL, a.themes.END_ACCUEIL
+    motif = re.compile(re.escape(d) + r".*?" + re.escape(f), re.S)
+    if motif.search(index_html):
+        return motif.sub(lambda _: bloc_html or f"{d}\n{f}", index_html, count=1)
+    if not bloc_html:
+        return index_html
+    m = re.search(r'<section class="featured-article"[^>]*>.*?</section>', index_html, re.S)
+    if not m:
+        return index_html
+    return index_html[:m.end()] + "\n\n" + bloc_html + "\n\n" + index_html[m.end():].lstrip("\n")
+
+
 def bloc_depuis_fichier() -> str:
     """Pour build_html.py : lit data/actualite.json (jamais d'exception)."""
     try:
@@ -164,7 +197,7 @@ def injecter(index_html: str, bloc_html: str) -> str:
 
 
 def injecter_css(index_html: str) -> str:
-    nouveau = f"  {CSS_START}\n{CSS_ACCUEIL.rstrip()}\n  {CSS_END}\n"
+    nouveau = f"  {CSS_START}\n{CSS_ACCUEIL.rstrip()}\n{a.themes.CSS_ACCUEIL.rstrip()}\n  {CSS_END}\n"
     motif = re.compile(r"[ \t]*" + re.escape(CSS_START) + r".*?" + re.escape(CSS_END) + r"\n", re.S)
     if motif.search(index_html):
         return motif.sub(lambda _: nouveau, index_html, count=1)
@@ -175,7 +208,7 @@ def injecter_css(index_html: str) -> str:
 def mettre_a_jour_accueil(donnees: dict, chemin: Path = INDEX) -> bool:
     """Réécrit l'encadré dans index.html. Renvoie True si le fichier a changé."""
     ancien = chemin.read_text(encoding="utf-8")
-    nouveau = injecter(injecter_css(ancien), bloc_accueil(donnees))
+    nouveau = injecter_themes(injecter(injecter_css(ancien), bloc_accueil(donnees)), bloc_themes(donnees))
     if nouveau == ancien:
         return False
     chemin.write_text(nouveau, encoding="utf-8")

@@ -1056,7 +1056,7 @@ def carte(item: dict, aujourdhui: dt.date, une: bool = False, jour: str = "", ra
     couleur = f' data-kind="{sp[0]}"' if sp else ""
     theme_attr = f' data-theme="{themes.slug(item["theme"])}"' if item.get("theme") else ""
     h = [f'<article class="nw{" nw-une" if une else ""}{" avec-photo" if fig else ""}" data-domaine="{e(dom)}" data-imp="{imp}" data-etat="{e(c["etat"])}" '
-         f'data-statut="{STATUTS[c["etat"]]}"{couleur} data-sc="{"non" if c["etat"] in SANS_SCENARIO else "oui"}" data-id="{e(item["id"])}"{theme_attr} id="n-{e(item["id"])}">',
+         f'data-statut="{STATUTS[c["etat"]]}"{couleur} data-sc="{"non" if c["etat"] in SANS_SCENARIO else "oui"}" data-id="{e(item["id"])}" data-date="{e(date)}"{theme_attr} id="n-{e(item["id"])}">',
          fig, '<div class="nw-meta">', (f'<span class="nw-rang"><span class="visually-hidden">n°</span>{rang}</span>' if rang else ""),
          f'<span class="nw-tag">{picto(dom)}{e(DOMAINES[dom])}</span>']
     if date and date_longue(date) and date != jour:        # dans la liste, la date n'est rappelée que si elle diffère de celle du groupe
@@ -1225,6 +1225,8 @@ def rendre_contenu(donnees: dict, histo_themes: dict | None = None, registre_the
          ('<nav class="actu-som" aria-label="Sur cette page"><a href="#themes">Les thèmes du moment ↓</a><a href="#le-fil">Les actualités ↓</a></nav>'
           if analyse_themes else ""),
          "</div></section>"]
+    h.append('<div class="wrap th-actif-zone"><p class="th-actif" id="th-actif" role="status" tabindex="-1" hidden>Vous ne voyez que le thème : <strong></strong>'
+             '<button type="button" id="th-reset">Tout afficher ✕</button></p></div>')
     if top:
         quand = "aujourd'hui" if fenetre == 1 else f"sur les {fenetre} derniers jours"
         h.append('<section class="actu-bloc actu-une" id="a-la-une" aria-labelledby="t-un"><div class="wrap">'
@@ -1241,8 +1243,6 @@ def rendre_contenu(donnees: dict, histo_themes: dict | None = None, registre_the
         f'<button type="button" class="imp-b" data-imp="{v}" aria-pressed="{"true" if v == 1 else "false"}">{libelle}'
         f'<span class="n">{sum(1 for x in niveaux if x >= v)}</span></button>' for v, libelle in FILTRES_IMPORTANCE)
     h.append('<div class="filtres" role="search" aria-label="Filtrer les actualités par domaine et par importance">'
-             '<p class="th-actif" id="th-actif" role="status" tabindex="-1" hidden>Vous ne voyez que le thème : <strong></strong>'
-             '<button type="button" id="th-reset">Tout afficher ✕</button></p>'
              f'<div class="puces" role="group" aria-label="Domaine">{puces}</div>'
              f'<div class="imp-f" role="group" aria-labelledby="t-imp"><span class="imp-l" id="t-imp">Importance</span>{imp_btn}</div>'
              f'<p class="compteur" id="compteur" aria-live="polite" data-total="{total}">{e(texte_compteur(total, avec))}</p></div>')
@@ -1368,15 +1368,22 @@ JS_FILTRE = """<script>
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(aller); else aller();
   }
   if (!cpt || !puces.length) { viserAncre(); return; }
-  var total = +cpt.getAttribute('data-total'), initial = cpt.textContent, dom = 'tous', imp = 1, th = '';
+  var total = +cpt.getAttribute('data-total'), initial = cpt.textContent, dom = 'tous', imp = 1, th = '', debut = '';
+  var bloc = document.getElementById('themes'), debutThemes = (bloc && bloc.getAttribute('data-debut')) || '';
+  // Un thème ne compte que les actualités des jours de sa barre : barre, bouton et filtre disent le même nombre.
+  var duTheme = function (c) { return c.getAttribute('data-theme') === th && (!debutThemes || (c.getAttribute('data-date') || '') >= debutThemes); };
   var actif = document.getElementById('th-actif');
   var imps = Array.prototype.slice.call(document.querySelectorAll('.imp-b'));
   function filtrer() {
-    var n = 0, tout = dom === 'tous' && imp === 1 && !th;
+    var n = 0, haut = 0, tout = dom === 'tous' && imp === 1 && !th;
     each('#le-fil .nw', function (c) {
-      var ok = (dom === 'tous' || c.getAttribute('data-domaine') === dom) && +(c.getAttribute('data-imp') || 1) >= imp && (!th || c.getAttribute('data-theme') === th);
+      var ok = (dom === 'tous' || c.getAttribute('data-domaine') === dom) && +(c.getAttribute('data-imp') || 1) >= imp && (!th || duTheme(c));
       c.hidden = !ok; if (ok) n++;
     });
+    each('#a-la-une .nw', function (c) { var ok = !th || duTheme(c); c.hidden = !ok; if (ok) haut++; });
+    var une = document.getElementById('a-la-une'); if (une) une.hidden = !!th && !haut;
+    document.body.classList.toggle('th-on', !!th);
+    if (bloc) bloc.hidden = !!th;       // un thème choisi : les résultats viennent tout de suite sous la pastille
     each('#le-fil .actu-sec', function (s) {
       var v = s.querySelectorAll('.nw:not([hidden])').length, t = s.querySelector('.actu-sec-t .n');
       s.hidden = !v; if (t) t.textContent = v;
@@ -1390,7 +1397,7 @@ JS_FILTRE = """<script>
       d.hidden = !v;
       d.querySelector('summary').textContent = v > 1 ? 'Voir les ' + v + ' autres actualités' : 'Voir l\u2019autre actualité';
     });
-    cpt.textContent = tout ? initial : n + ' sur ' + total + ' actualité' + pl(total);
+    cpt.textContent = tout ? initial : th ? (n + haut) + ' actualité' + pl(n + haut) + ' sur ce thème' : n + ' sur ' + total + ' actualité' + pl(total);
     var vide = document.getElementById('filtre-vide'); if (vide) vide.hidden = n > 0;
   }
   function memoriser() {
@@ -1430,16 +1437,21 @@ JS_FILTRE = """<script>
   each('.th-voir', function (b) {
     b.addEventListener('click', function () {
       theme(b.getAttribute('data-theme'), b.getAttribute('data-libelle'), true);
-      var fil = document.getElementById('le-fil'); if (fil) fil.scrollIntoView({ block: 'start' }); if (actif) actif.focus({ preventScroll: true });
+      if (actif) { actif.scrollIntoView({ block: 'start' }); actif.focus({ preventScroll: true }); }
     });
   });
+  each('.actu-som a[href="#themes"]', function (a) { a.addEventListener('click', function () { if (th) theme('', '', true); }); });
   var rz = document.getElementById('th-reset'); if (rz) rz.addEventListener('click', function () { theme('', '', true); });
   puces.forEach(function (b) { b.addEventListener('click', function () { choisir(b.getAttribute('data-dom'), true); }); });
   imps.forEach(function (b) { b.addEventListener('click', function () { niveau(+b.getAttribute('data-imp'), true); }); });
   var q = new URLSearchParams(location.search), demande = q.get('domaine'), dImp = { importantes: 2, majeures: 3 }[q.get('importance')];
   if (dImp) niveau(dImp, false);
-  var dTh = q.get('theme'), bTh = dTh && document.querySelector('.th-voir[data-theme="' + dTh + '"]');
-  if (bTh) theme(dTh, bTh.getAttribute('data-libelle'), false);
+  var dTh = q.get('theme'), bTh = dTh && document.querySelector('.th-b[data-theme="' + dTh + '"]');
+  if (bTh) {
+    theme(dTh, bTh.getAttribute('data-libelle'), false);
+    var vers = function () { if (actif && !location.hash) actif.scrollIntoView({ block: 'start' }); };
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(vers); else vers();
+  }
   if (demande && puces.some(function (x) { return x.getAttribute('data-dom') === demande; })) choisir(demande, false);
   viserAncre();
 })();

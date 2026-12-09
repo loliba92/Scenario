@@ -1209,11 +1209,12 @@ def build_editions_du_mois(articles, lang="fr"):
     )
     return f'''<section class="editions-mois" id="editions-du-mois">
   <div class="wrap">
-    <p class="section-label">Les éditions du mois</p>
-    <h2 class="section-title">Toutes les éditions des 30 derniers jours</h2>
-    <ul class="editions-mois-list">
+    <details class="editions-mois-details">
+      <summary><span class="section-label">Les éditions du mois</span><span class="editions-mois-sum">Voir les {len(articles)} éditions des 30 derniers jours</span></summary>
+      <ul class="editions-mois-list">
 {items}
-    </ul>
+      </ul>
+    </details>
   </div>
 </section>'''
 
@@ -1432,7 +1433,7 @@ MATIERE_ICONS = {
 MATIERE_SHORT = {"economie-entreprises": "Économie", "politique-institutions": "Politique", "international": "International", "sciences-environnement": "Sciences", "tech-numerique": "Tech", "culture-divertissement": "Culture", "sport": "Sport"}
 
 
-def build_matieres_section():
+def build_matieres_section(libelle="Par matière"):
     """Rangée de pastilles « Par matière » sous le hero de l'accueil : seul
     chemin visible vers themes/*.html (avant, elles n'étaient reliées que
     depuis les archives). FR uniquement : pas de pages thèmes en anglais.
@@ -1448,7 +1449,7 @@ def build_matieres_section():
 
 <section class="matieres" id="matieres" aria-label="Parcourir par matière">
   <div class="wrap">
-    <p class="section-label">Par matière</p>
+    <p class="section-label">{libelle}</p>
     <ul class="matiere-tiles">
 {chips}
     </ul>
@@ -1484,6 +1485,19 @@ def build_home_hero():
     </div>
   </div>
 </section>"""
+
+
+HOME_H1 = "Un sujet d'actualité par jour, trois scénarios chiffrés : favorable, stable, dégradé."
+
+
+def build_home_h1():
+    """Accueil FR : l'unique <h1> de la page, sur une ligne (le grand bloc de slogans a été retiré le 9 décembre 2026)."""
+    return f'<section class="home-h1" aria-label="Présentation"><div class="wrap"><h1>{HOME_H1}</h1></div></section>'
+
+
+def build_home_matieres():
+    """Accueil FR : la rangée des matières, sous le graphique des thèmes ; elle mène aux scénarios (pages themes/*.html)."""
+    return build_matieres_section("Nos scénarios par matière").lstrip()
 
 
 def build_home_head(date_str, edition_number):
@@ -1650,7 +1664,7 @@ def assemble_home_page(shell, date_str, edition_number, repo_root, today_entry=N
         featured = build_featured_article(featured_entry, lang, theme_link_base=theme_link_base) if featured_entry else ""
     # Encadré « Ce qui va arriver » (remplace « Le dernier suivi ») : FR seulement, et jamais bloquant —
     # accueil.bloc() renvoie "" au moindre problème plutôt que de lever une exception.
-    dernier_suivi = ""
+    dernier_suivi = themes_home = ""
     if lang == "fr":
         signaux = actu = ""
         try:
@@ -1664,6 +1678,11 @@ def assemble_home_page(shell, date_str, edition_number, repo_root, today_entry=N
             actu = bloc_actualite()
         except Exception as e:  # noqa: BLE001
             print(f"[build_html] encadré « L'actualité » ignoré : {e}", file=sys.stderr)
+        try:
+            from actualite_diffusion import bloc_themes_depuis_fichier
+            themes_home = bloc_themes_depuis_fichier()
+        except Exception as e:  # noqa: BLE001
+            print(f"[build_html] bloc « Les thèmes du moment » ignoré : {e}", file=sys.stderr)
         dernier_suivi = build_duo(actu, signaux)
     also_today = build_home_cards(
         other_today, lang, section_id="aussi-aujourdhui",
@@ -1684,7 +1703,7 @@ def assemble_home_page(shell, date_str, edition_number, repo_root, today_entry=N
     # Ordre : FR éditorial = dernier scénario, actualité | signaux, aussi aujourd'hui, scénarios précédents, puis la présentation
     # (matières, le projet) ; EN = ancien ordre.
     if editorial:
-        milieu = "\n\n".join(x for x in (featured, dernier_suivi, also_today, cards, hero) if x)
+        milieu = "\n\n".join(x for x in (build_home_h1(), featured, themes_home, build_home_matieres(), dernier_suivi, also_today, cards) if x)
         style_block = injecter_css_accueil(shell["style_block"])
     else:
         milieu = "\n\n".join(x for x in (featured, dernier_suivi, hero, also_today, cards) if x)

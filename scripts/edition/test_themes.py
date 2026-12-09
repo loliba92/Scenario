@@ -220,6 +220,16 @@ class PageTest(unittest.TestCase):
         self.assertIn('id="th-actif"', h)
         self.assertIn("searchParams.set('theme', th)", h)
 
+    def test_le_lien_d_un_theme_fonctionne_aussi_pour_les_cinq_plus_importantes(self):
+        """Un thème dont toutes les actualités sont dans le haut de page garde son bouton : le filtre couvre les deux blocs,
+        sur les mêmes jours que la barre (le nombre du bouton est celui de la barre)."""
+        h = a.rendre_contenu(self.donnees())
+        self.assertIn('class="th-b" aria-expanded="false" aria-controls="th-d0" data-theme=', h)       # un lien ?theme= retrouve son libellé
+        self.assertIn('data-debut="2026-12-08"', h)
+        self.assertIn('data-date="2026-12-08"', h)
+        self.assertIn("'#a-la-une .nw'", h)
+        self.assertNotIn("Ses actualités sont dans les 5 plus importantes", h)
+
     def test_carte_masquee_par_un_filtre_ne_reste_jamais_affichee(self):
         """Régression : `.nw-liste .nw.avec-photo{display:grid}` l'emportait sur `.nw[hidden]` : le filtre comptait juste mais
         les cartes restaient à l'écran. La règle de masquage doit être prioritaire."""
@@ -239,6 +249,31 @@ class PageTest(unittest.TestCase):
                 a.classer_themes(d, avec_modele=False, ecrire=False)
         self.assertEqual(d["jours"]["2026-12-08"][0]["theme"], d["jours"]["2026-12-09"][0]["theme"])
 
+
+
+class AccueilThemesTest(unittest.TestCase):
+    def th(self, nom, n, tend=None):
+        return {"slug": nom.lower().replace(" ", "-"), "libelle": nom, "n": n, "tendance": tend, "courbe": []}
+
+    def test_lignes_cliquables_vers_la_page_actualite(self):
+        an = {"suffisant": True, "jours": ["2026-12-04", "2026-12-09"], "themes": [self.th("Alpha", 9, "hausse"), self.th("Beta", 6), self.th("Gamma", 4), self.th("Delta", 3)]}
+        bloc = t.bloc_accueil(an)
+        self.assertIn('id="themes-accueil"', bloc)
+        self.assertEqual(bloc.count('class="thh-l"'), 4)
+        self.assertIn('href="actualite.html?theme=alpha"', bloc)
+        self.assertLess(bloc.index("Alpha"), bloc.index("Beta"))
+
+    def test_pas_assez_de_themes_pas_de_bloc(self):
+        self.assertEqual(t.bloc_accueil(None), "")
+        self.assertEqual(t.bloc_accueil({"jours": ["2026-12-09"], "themes": [self.th("A", 5), self.th("B", 4)]}), "")
+
+    def test_injection_idempotente(self):
+        from actualite_diffusion import injecter_themes
+        page = '<section class="featured-article" id="dernier-scenario"><p>x</p></section>\n<main>m</main>'
+        bloc = "<!-- themes:start -->X<!-- themes:end -->"
+        une = injecter_themes(page, bloc)
+        self.assertEqual(injecter_themes(une, bloc), une)
+        self.assertLess(une.index("</section>"), une.index("themes:start"))
 
 if __name__ == "__main__":
     unittest.main()

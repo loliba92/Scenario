@@ -317,10 +317,11 @@ def _phrase(t: dict, suffisant: bool) -> str:
 
 def bloc_html(donnees_analyse: dict | None, items: list[dict], titre_de, registre: dict | None = None, exclus: set | None = None) -> str:
     """Section « Les thèmes du moment ». `titre_de(item)` donne le titre à afficher ; `items` : sujets uniques classés ;
-    `exclus` : identifiants absents de la liste du bas (les 5 plus importantes), pour annoncer le bon nombre au bouton."""
-    exclus = exclus or set()
+    `exclus` n'est plus utilisé (le filtre par thème couvre aussi les 5 plus importantes) ; il reste pour ne pas casser les appels."""
     if not donnees_analyse:
         return ""
+    debut = donnees_analyse["jours"][0]
+    items = [it for it in items if (it.get("date") or "") >= debut]      # mêmes jours que la barre : barre, bouton et filtre comptent pareil
     th = donnees_analyse["themes"]
     mx = max(t["n"] for t in th)
     nb_j = len(donnees_analyse["jours"])
@@ -339,16 +340,15 @@ def bloc_html(donnees_analyse: dict | None, items: list[dict], titre_de, registr
             tete, choisis = "Sujets marquants", miens
         choisis = (choisis or miens)[:3]
         titres = "".join(f"<li>{e(titre_de(it))}</li>" for it in choisis)
-        dans_liste = sum(1 for it in miens if it["id"] not in exclus)
-        if dans_liste:
-            mot = "l'actualité" if dans_liste == 1 else f"les {dans_liste} actualités"
+        if miens:
+            mot = "l'actualité" if len(miens) == 1 else f"les {len(miens)} actualités"
             bouton = (f'<button type="button" class="th-voir" data-theme="{slug(lib)}" data-libelle="{e(lib)}">'
                       f'Afficher {mot} de ce thème <span aria-hidden="true">↓</span></button>')
         else:
-            bouton = '<p class="th-sous">Ses actualités sont dans les 5 plus importantes, plus haut.</p>'
+            bouton = ""
         part_medias = f'<p class="th-med">Repris par {len(medias)} médias différents.</p>' if medias else ""
         lignes.append(
-            f'<li class="th"><button type="button" class="th-b" aria-expanded="false" aria-controls="th-d{i}">'
+            f'<li class="th"><button type="button" class="th-b" aria-expanded="false" aria-controls="th-d{i}" data-theme="{slug(lib)}" data-libelle="{e(lib)}">'
             f'<span class="th-nom">{e(lib)}</span>'
             f'<span class="th-barre"><i style="width:{t["n"] / mx * 100:.0f}%"></i><b>{t["n"]}</b></span>'
             f'{courbe(t["part"], t["tendance"])}<span class="th-tend {t["tendance"]}">{TENDANCES[t["tendance"]]}</span></button>'
@@ -366,7 +366,7 @@ def bloc_html(donnees_analyse: dict | None, items: list[dict], titre_de, registr
                if donnees_analyse["suffisant"] else
                "Lecture : la barre compte les sujets, la courbe montre la part du thème dans l'actualité de chaque jour. Les tendances "
                "(hausse, baisse) apparaîtront dès que le suivi couvrira quelques jours de plus.")
-    return ('<section class="actu-bloc actu-themes" id="themes" aria-labelledby="t-th"><div class="wrap">'
+    return (f'<section class="actu-bloc actu-themes" id="themes" data-debut="{debut}" aria-labelledby="t-th"><div class="wrap">'
             f'<h2 class="actu-label" id="t-th">Les thèmes du moment<span class="actu-fen"> · {nb_j} derniers jours</span></h2>'
             '<p class="th-intro">Les sujets qui reviennent le plus dans la presse. Touchez un thème pour comprendre de quoi il s\'agit.</p>'
             '<div class="th-bloc"><div class="th-entete" aria-hidden="true"><span>Thème</span><span>Sujets recensés</span><span>Évolution</span><span>Tendance</span></div>'
@@ -413,6 +413,11 @@ CSS = """
   .th-actif{ flex:1 1 100%; display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin:0 0 4px; padding:10px 14px; font-size:.92rem;
     border:1px solid var(--gold); border-radius:10px; background:color-mix(in srgb,var(--gold) 14%,var(--surface)); }
   .th-actif[hidden]{ display:none; }
+  .th-actif{ scroll-margin-top:124px; }
+  .th-actif-zone{ padding-top:0; }
+  .th-on #a-la-une .actu-label{ display:none; }
+  .actu-themes[hidden]{ display:none !important; }
+  @media (max-width:720px){ .th-actif{ scroll-margin-top:16px; } }
   .th-actif button{ margin-left:auto; min-height:32px; border-color:var(--gold); }
   .th-actif.flash{ animation:thflash 1.2s ease-out; }
   @keyframes thflash{ from{ background:color-mix(in srgb,var(--gold) 38%,var(--surface)); } to{ background:color-mix(in srgb,var(--gold) 14%,var(--surface)); } }
@@ -426,5 +431,100 @@ CSS = """
     .th-nom{ grid-area:nom; } .th-tend{ grid-area:tend; } .th-barre{ grid-area:barre; } .th-sp{ grid-area:spark; width:96px; height:28px; }
     .th-voir{ width:100%; justify-content:center; }
     .th-reste > summary{ padding:12px 16px; }
+  }
+"""
+
+
+# ------------------------------------------------------------------ accueil : barres cliquables
+
+NB_ACCUEIL = 6            # lignes montrées sur l'accueil
+MAX_ACCUEIL = 8           # on garde les ex æquo jusqu'à ce nombre, sinon on coupe avant l'égalité
+MIN_ACCUEIL = 3           # en dessous, pas de bloc : mieux vaut ne rien montrer qu'un graphique maigre
+MIN_TENDANCE = 5          # pas de flèche de tendance pour un thème de moins de 5 actualités (trop fragile)
+START_ACCUEIL, END_ACCUEIL = "<!-- themes:start -->", "<!-- themes:end -->"
+TENDANCES_ACCUEIL = {"monte": ("↑ en hausse", "hausse"), "baisse": ("↓ en baisse", "baisse"), "stable": ("→ stable", "stable")}
+
+
+def lignes_accueil(analyse: dict) -> list[dict]:
+    """Thèmes de l'accueil : les plus présents d'abord. Les ex æquo à la coupe sont tous gardés (jusqu'à MAX_ACCUEIL), sinon retirés."""
+    th = sorted(analyse["themes"], key=lambda x: (-x["n"], x["libelle"]))
+    if len(th) <= NB_ACCUEIL:
+        return th
+    seuil = th[NB_ACCUEIL - 1]["n"]
+    egaux = [t for t in th if t["n"] >= seuil]
+    if len(egaux) <= MAX_ACCUEIL:
+        return egaux
+    return [t for t in th if t["n"] > seuil] or th[:NB_ACCUEIL]
+
+
+def _jour_court(iso: str) -> str:
+    d = dt.date.fromisoformat(iso)
+    mois = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"]
+    return f"{d.day}\u00a0{mois[d.month - 1]}" if d.day > 1 else f"1er\u00a0{mois[d.month - 1]}"
+
+
+def bloc_accueil(analyse: dict | None) -> str:
+    """Bloc « Les thèmes du moment » de l'accueil : une ligne cliquable par thème (barre = nombre d'actualités), ou "" si la matière manque."""
+    if not analyse:
+        return ""
+    th = lignes_accueil(analyse)
+    if len(th) < MIN_ACCUEIL:
+        return ""
+    mx = max(t["n"] for t in th)
+    jours = analyse["jours"]
+    lis = []
+    for t in th:
+        lib = t["libelle"]
+        tend = TENDANCES_ACCUEIL.get(t["tendance"]) if analyse["suffisant"] and t["n"] >= MIN_TENDANCE else None
+        mot = f" ; {tend[0][2:]}" if tend else ""
+        etiquette = f"{lib}, {t['n']} actualité{'s' if t['n'] > 1 else ''} en {len(jours)} jours{mot} : voir ces actualités"
+        lis.append(
+            f'<li><a class="thh-l" href="actualite.html?theme={slug(lib)}" aria-label="{e(etiquette)}">'
+            f'<span class="thh-nom">{e(lib)}</span>'
+            + (f'<span class="thh-tend {tend[1]}">{tend[0]}</span>' if tend else '<span class="thh-tend"></span>')
+            + f'<span class="thh-barre" aria-hidden="true"><i style="width:{t["n"] / mx * 100:.0f}%"></i></span>'
+            f'<span class="thh-n">{t["n"]}</span></a></li>')
+    plus = len(analyse["themes"]) - len(th)
+    suite = f'<a class="thh-suite" href="actualite.html#themes">et {plus} autre{"s" if plus > 1 else ""} thème{"s" if plus > 1 else ""} →</a>' if plus > 0 else ""
+    return (f'{START_ACCUEIL}\n<section class="th-home" id="themes-accueil" aria-labelledby="t-thh"><div class="wrap">\n'
+            f'<div class="thh-entete"><h2 class="section-label" id="t-thh">Les thèmes du moment<span class="thh-sous"> · {len(jours)} derniers jours</span></h2>'
+            '<a class="thh-tout" href="actualite.html#themes">Tout voir →</a></div>\n'
+            '<p class="thh-intro">Les sujets qui reviennent le plus dans la presse. Touchez un thème pour voir ses actualités.</p>\n'
+            f'<ol class="thh-liste">{"".join(lis)}</ol>\n{suite}'
+            f'<p class="thh-note">Nombre d\'actualités relevées dans la presse par la veille de Scénario, du {_jour_court(jours[0])} au {_jour_court(jours[-1])}.</p>\n'
+            f'</div></section>\n{END_ACCUEIL}')
+
+
+CSS_ACCUEIL = """
+  /* ---- Accueil : « Les thèmes du moment », barres cliquables ---- */
+  #themes-accueil{ scroll-margin-top:124px; }
+  section.th-home{ padding:30px 0 12px; border-top:1px solid var(--hairline); }
+  .thh-entete{ display:flex; align-items:baseline; justify-content:space-between; gap:12px; margin:0 0 6px; }
+  .th-home .section-label{ color:var(--gold); margin:0; font-size:.72rem; }
+  .thh-sous{ color:var(--paper-dim); font-weight:400; }
+  .thh-tout, .thh-suite{ white-space:nowrap; font-family:"JetBrains Mono",monospace; font-size:.68rem; letter-spacing:.06em; text-transform:uppercase; color:var(--paper-dim); text-decoration:none; }
+  .thh-tout:hover, .thh-suite:hover{ color:var(--gold); }
+  .thh-suite{ display:inline-block; margin:10px 0 0; }
+  .thh-intro{ margin:0 0 12px; color:var(--paper-dim); font-size:.95rem; }
+  .thh-liste{ list-style:none; margin:0; padding:0; }
+  .thh-liste li{ border-bottom:1px solid var(--hairline); }
+  .thh-liste li:first-child{ border-top:1px solid var(--hairline); }
+  .thh-l{ display:grid; grid-template-columns:260px minmax(0,1fr) 40px 110px; column-gap:16px; align-items:center; min-height:48px; padding:6px 4px; color:inherit; text-decoration:none; }
+  .thh-l:hover, .thh-l:focus-visible{ background:var(--surface); outline:none; }
+  .thh-l:focus-visible{ box-shadow:inset 0 0 0 2px var(--gold); }
+  .thh-nom{ grid-column:1; grid-row:1; font-family:"Fraunces",Georgia,serif; font-weight:600; font-size:1.02rem; line-height:1.25; }
+  .thh-barre{ grid-column:2; grid-row:1; height:12px; border-radius:99px; background:var(--surface); overflow:hidden; }
+  .thh-barre i{ display:block; height:100%; border-radius:99px; background:color-mix(in srgb,var(--gold) 55%,var(--surface)); }
+  .thh-l:hover .thh-barre i{ background:var(--gold); }
+  .thh-n{ grid-column:3; grid-row:1; text-align:right; font-family:"JetBrains Mono",monospace; font-size:.86rem; font-weight:700; }
+  .thh-tend{ grid-column:4; grid-row:1; text-align:right; font-family:"JetBrains Mono",monospace; font-size:.74rem; color:var(--paper-dim); white-space:nowrap; }
+  .thh-tend.hausse{ color:var(--gold); font-weight:700; }
+  .thh-note{ margin:12px 0 0; color:var(--paper-dim); font-size:.8rem; }
+  @media (max-width:720px){
+    #themes-accueil{ scroll-margin-top:16px; }
+    .thh-entete{ flex-wrap:wrap; }
+    .thh-l{ grid-template-columns:minmax(0,1fr) auto; row-gap:6px; padding:10px 2px 12px; }
+    .thh-nom{ grid-column:1; grid-row:1; } .thh-tend{ grid-column:2; grid-row:1; }
+    .thh-barre{ grid-column:1; grid-row:2; } .thh-n{ grid-column:2; grid-row:2; }
   }
 """
