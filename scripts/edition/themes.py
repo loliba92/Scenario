@@ -358,14 +358,14 @@ CSS = """
   /* Thèmes du moment */
   .th-intro{ color:var(--paper-dim); font-size:.95rem; margin:0 0 14px; }
   .th-bloc{ background:var(--surface); border:1px solid var(--hairline); border-radius:14px; overflow:hidden; }
-  .th-entete, .th-b{ display:grid; grid-template-columns:210px minmax(0,1fr) 110px 108px; gap:14px; align-items:center; }
+  .th-entete, .th-b{ display:grid; grid-template-columns:250px minmax(0,1fr) 110px 108px; gap:14px; align-items:center; }
   .th-entete{ padding:10px 18px 8px; font:.68rem "JetBrains Mono",monospace; letter-spacing:.08em; text-transform:uppercase; color:var(--paper-dim); }
   .th-liste{ list-style:none; margin:0; padding:0; }
   .th{ border-top:1px solid var(--hairline); }
   .th-b{ appearance:none; background:none; border:0; color:inherit; font:inherit; text-align:left; cursor:pointer; width:100%; padding:12px 18px; }
   .th-b:hover{ background:var(--surface-2); }
   .th-b:focus-visible, .th-voir:focus-visible{ outline:2px solid var(--gold); outline-offset:-2px; }
-  .th-nom{ font-family:"Fraunces",Georgia,serif; font-weight:600; font-size:1rem; line-height:1.25; }
+  .th-nom{ font-family:"Fraunces",Georgia,serif; font-weight:600; font-size:1rem; line-height:1.25; display:flex; align-items:baseline; gap:8px; }
   .th-barre{ position:relative; display:block; height:20px; background:var(--surface-2); border-radius:5px; overflow:hidden; }
   .th-barre i{ position:absolute; inset:0 auto 0 0; background:color-mix(in srgb,var(--gold) 55%,var(--surface-2)); border-radius:5px; }
   .th-barre b{ position:absolute; right:8px; top:0; line-height:20px; font:700 .78rem "JetBrains Mono",monospace; }
@@ -382,7 +382,7 @@ CSS = """
     padding:10px 18px; min-height:40px; font:inherit; font-weight:600; font-size:.9rem; cursor:pointer; margin-top:2px; }
   .th-voir:hover{ background:color-mix(in srgb,var(--gold) 85%,var(--paper)); }
   .th-sous{ margin:10px 0 0; color:var(--paper-dim); font-size:.9rem; font-style:italic; }
-  .th-nom::after{ content:"▾"; margin-left:8px; font-size:.8em; color:var(--paper-dim); display:inline-block; transition:transform .15s; }
+  .th-nom::after{ content:"▾"; flex:none; font-size:.8em; color:var(--paper-dim); display:inline-block; transition:transform .15s; }
   .th-b[aria-expanded="true"] .th-nom::after{ transform:rotate(180deg); }
   .th-plus{ border-top:1px solid var(--hairline); }
   .th-reste > summary{ cursor:pointer; list-style:none; padding:12px 18px; font-size:.9rem; font-weight:600; color:var(--gold); }
