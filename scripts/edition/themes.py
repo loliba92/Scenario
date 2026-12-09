@@ -274,8 +274,12 @@ def courbe(part: list[float], tend: str) -> str:
         return ""
     mx, w, h = max(max(part), 1), 110, 30
     pts = [(i * (w - 6) / (len(part) - 1) + 3, h - 3 - (p / mx) * (h - 8)) for i, p in enumerate(part)]
-    d = " ".join(f"{x:.1f},{y:.1f}" for x, y in pts)
-    return (f'<svg class="th-sp {tend}" viewBox="0 0 {w} {h}" aria-hidden="true" focusable="false"><polyline points="{d}" fill="none" '
+    # courbe lissée : entre deux points, tangentes horizontales (jamais de dépassement des valeurs réelles)
+    d = f"M{pts[0][0]:.1f},{pts[0][1]:.1f}"
+    for (x0, y0), (x1, y1) in zip(pts, pts[1:]):
+        xm = (x0 + x1) / 2
+        d += f" C{xm:.1f},{y0:.1f} {xm:.1f},{y1:.1f} {x1:.1f},{y1:.1f}"
+    return (f'<svg class="th-sp {tend}" viewBox="0 0 {w} {h}" aria-hidden="true" focusable="false"><path d="{d}" fill="none" '
             f'stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>'
             f'<circle cx="{pts[-1][0]:.1f}" cy="{pts[-1][1]:.1f}" r="3" fill="currentColor"/></svg>')
 
