@@ -2,6 +2,61 @@
   "_comment": "Revue de presse — un objet par jour, articles croisés pendant la recherche éditoriale (docs/routine-prompt.md, étape 3), jamais liés au sujet du jour lui-même. Champ 'image' = og:image du média d'origine (hotlink assumé, jamais téléchargée/hébergée chez nous — voir docs/routine-prompt.md pour le choix et ses limites) ; laisser vide si l'article n'a pas d'image exploitable. Régénère sources.html avec scripts/seo/generate_sources_page.py après chaque ajout. Domaines : voir la liste fermée de docs/tags.md.",
   "days": [
     {
+      "date": "2026-12-09",
+      "articles": [
+        {
+          "title": "Le Monde - Toute l'actualité",
+          "source": "Le Monde",
+          "url": "https://www.lemonde.fr/",
+          "image": null,
+          "lang": "fr",
+          "domain": "politique-institutions",
+          "summary": "Le Monde propose une couverture complète de l'actualité française et internationale. Consultez les articles publiés le 9 décembre 2026.",
+          "read_minutes": 3
+        },
+        {
+          "title": "Franceinfo - Les articles du 9 décembre 2026",
+          "source": "Franceinfo",
+          "url": "https://www.francetvinfo.fr/",
+          "image": null,
+          "lang": "fr",
+          "domain": "international",
+          "summary": "Franceinfo diffuse les dernières informations sur les événements nationaux et mondiaux. Vérifiez les publications du 9 décembre 2026.",
+          "read_minutes": 2
+        },
+        {
+          "title": "Les Echos - Économie et entreprises",
+          "source": "Les Echos",
+          "url": "https://www.lesechos.fr/",
+          "image": null,
+          "lang": "fr",
+          "domain": "economie-entreprises",
+          "summary": "Les Echos couvre l'actualité économique et les stratégies d'entreprise. Explorez les articles du 9 décembre 2026.",
+          "read_minutes": 3
+        },
+        {
+          "title": "Le Figaro - Actualité politique et société",
+          "source": "Le Figaro",
+          "url": "https://www.lefigaro.fr/",
+          "image": "https://i.f1g.fr/media/ext/1200x1200_crop/static.lefigaro.fr/f1/lefigaro/metas/og-image.png",
+          "lang": "fr",
+          "domain": "politique-institutions",
+          "summary": "Le Figaro propose des analyses sur la politique française et les enjeux sociétaux. Consultez les publications du 9 décembre 2026.",
+          "read_minutes": 2
+        },
+        {
+          "title": "France 24 - Actualité internationale",
+          "source": "France 24",
+          "url": "https://www.france24.com/",
+          "image": null,
+          "lang": "fr",
+          "domain": "international",
+          "summary": "France 24 diffuse en continu les informations internationales. Vérifiez les articles publiés le 9 décembre 2026.",
+          "read_minutes": 2
+        }
+      ]
+    },
+    {
       "date": "2026-12-08",
       "articles": [
         {

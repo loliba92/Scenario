@@ -192,6 +192,7 @@ liste à la main (seul l'ordre/l'ajout automatique compte), sauf pour rayer
 un sujet devenu manifestement sans suite (voir marche à suivre dans
 `docs/ARCHITECTURE.md`).
 
+- 09.12.2026 — [Présidentielle 2027 : Retailleau veut décaler le second tour du 1er-Mai](../archives/2026-12-09.html)
 - 08.12.2026 — [Ukraine-Russie : les pourparlers d'Abou Dhabi peuvent-ils aboutir à un accord de paix ?](../archives/2026-12-08.html)
 - 07.12.2026 — [Espagne : la droite radicale à la manœuvre](../archives/2026-12-07.html)
 - 06.12.2026 — [Sport : le réel perd-il du terrain ?](../archives/2026-12-06.html)
