@@ -2362,6 +2362,20 @@
     opacity: 0.8;
   }
 
+  /* Design plus sobre (9 décembre 2026) : pas d'animation décorative, pas d'ombre, libellés en casse normale, photos en noir et blanc */
+  section.hero.hero--home::before{ animation: none; opacity: 1; }
+  .featured-article-badge::before{ animation: none; }
+  .featured-article-link{ transition: none; }
+  .featured-article-link:hover{ transform: none; box-shadow: none; }
+  .related-articles-item, .related-articles-item.is-visible{ opacity: 1; transform: none; transition: border-color .15s; transition-delay: 0s; }
+  .related-articles-item:hover{ transform: none; box-shadow: none; }
+  .section-label, .av-home .section-label, .ac-home .section-label, .th-home .section-label{
+    font-family: "Fraunces", serif !important; font-size: 1rem !important; font-weight: 600 !important; text-transform: none !important; letter-spacing: 0 !important;
+    color: var(--gold) !important; padding: 8px 0 0 0 !important; border-top: 3px solid var(--gold); width: fit-content;
+  }
+  .section-label::before{ display: none; }
+  section.featured-article img, .ac-home .nw-fig img, #dernieres-editions img{ filter: grayscale(1) contrast(1.05); transition: filter .2s; }
+  section.featured-article a:hover img, .ac-home a:hover .nw-fig img, #dernieres-editions a:hover img{ filter: none; }
   /* Featured article — CTA arrow animation */
   /* Barres de probabilités du dernier suivi (11 octobre 2026) — même rendu que la page Éditions */
   .mini-probas { display: flex; flex-direction: column; gap: 7px; margin: 14px 0 0; padding-top: 12px; border-top: 1px solid var(--hairline); max-width: 34rem; }
