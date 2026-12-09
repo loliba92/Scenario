@@ -22,13 +22,14 @@ INDEX = '<style>a{}</style><section class="featured-article"><p>x</p></section>\
 
 
 class AccueilTest(unittest.TestCase):
-    def test_cinq_actualites_les_plus_importantes_avec_resume(self):
+    def test_trois_actualites_les_plus_importantes_avec_resume(self):
         bloc = d.bloc_accueil(donnees(item("a", 1), item("b", 5, "politique-institutions"), item("c", 4, "sport"), item("e", 3, "economie-entreprises"),
                                       item("f", 3, "culture-divertissement"), item("g", 2, "tech-numerique")))
-        self.assertEqual(bloc.count("<li>"), 5)
-        for attendu in ("n-b", "n-c", "n-e", "n-f", "n-g", "ach-resume", "Tout voir", "les 5 plus importantes", "<ol"):
+        self.assertEqual(bloc.count("<li>"), 3)
+        for attendu in ("n-b", "n-c", "n-e", "ach-resume", "Tout voir", "les 3 plus importantes", "<ol"):
             self.assertIn(attendu, bloc)
-        self.assertNotIn("n-a", bloc)
+        for absent in ("n-a", "n-f", "n-g"):
+            self.assertNotIn(absent, bloc)
         self.assertLess(bloc.index("n-b"), bloc.index("n-c"))
 
     def test_jamais_de_pas_de_scenario_sur_l_accueil(self):
@@ -51,10 +52,11 @@ class AccueilTest(unittest.TestCase):
     def test_rubriques_variees_d_abord(self):
         bloc = d.bloc_accueil(donnees(item("a", 5), item("b", 5), item("x", 5), item("c", 4, "sport"), item("e", 3, "economie-entreprises"),
                                       item("f", 2, "culture-divertissement"), item("g", 1, "tech-numerique")))
-        for attendu in ("n-a", "n-b", "n-c", "n-e", "n-f"):
+        for attendu in ("n-a", "n-b", "n-c"):
             self.assertIn(attendu, bloc)
         self.assertNotIn("n-x", bloc)       # pas plus de deux sujets d'une même rubrique tant qu'il reste du choix
-        self.assertNotIn("n-g", bloc)
+        for absent in ("n-e", "n-f", "n-g"):
+            self.assertNotIn(absent, bloc)
 
     def test_injection_apres_a_venir_et_idempotente(self):
         bloc = d.bloc_accueil(donnees(item("a", 5), item("b", 4, "sport"), item("c", 3, "economie-entreprises")))
@@ -90,10 +92,10 @@ class AccueilTest(unittest.TestCase):
         self.assertIn("les 3 plus importantes", bloc)
         self.assertEqual(bloc.count("Tout voir"), 1)
 
-    def test_jamais_plus_de_cinq(self):
+    def test_jamais_plus_de_trois(self):
         dom = ["international", "sport", "economie-entreprises", "culture-divertissement", "tech-numerique", "politique-institutions"]
         bloc = d.bloc_accueil(donnees(*[item(f"x{i}", 5 - i % 5, dom[i % 6]) for i in range(12)]))
-        self.assertEqual(bloc.count("<li>"), 5)
+        self.assertEqual(bloc.count("<li>"), 3)
 
     def test_la_une_passe_en_premier(self):
         bloc = d.bloc_accueil(donnees(item("a", 5), item("b", 2, "sport", une=True), item("c", 4, "economie-entreprises")))
@@ -106,8 +108,8 @@ class AccueilTest(unittest.TestCase):
 
 
 class AccueilVisibleSurLaPageTest(unittest.TestCase):
-    def test_la_page_montre_les_memes_cinq_que_l_accueil(self):
-        """Une seule fonction de choix : l'accueil et le haut de la page actualité affichent les mêmes cinq actualités."""
+    def test_la_page_montre_les_memes_trois_que_l_accueil(self):
+        """Une seule fonction de choix : l'accueil et le haut de la page actualité affichent les mêmes trois actualités (la page en montre cinq au total)."""
         doms = ["sport", "international", "economie-entreprises", "culture-divertissement", "tech-numerique", "autre"]
         autres = [item(f"i{n}", 1 + n % 3, doms[n % 6], recent=f"2026-12-07T{10 + n:02d}:00:00Z") for n in range(12)]
         vedette = item("vedette", 1, "culture-divertissement", recent="2026-12-07T01:00:00Z", une=True)
@@ -118,7 +120,7 @@ class AccueilVisibleSurLaPageTest(unittest.TestCase):
         haut = page.partition('id="le-fil"')[0]
         import re
         sur_accueil = re.findall(r'#n-([\w-]+)"', bloc)
-        self.assertEqual(len(set(sur_accueil)), 5)
+        self.assertEqual(len(set(sur_accueil)), 3)
         for i in sur_accueil:
             self.assertEqual(haut.count(f'id="n-{i}"'), 1)
             self.assertEqual(page.count(f'id="n-{i}"'), 1)          # jamais répétée plus bas

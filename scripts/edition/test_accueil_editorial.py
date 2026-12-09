@@ -148,7 +148,7 @@ class TestAccueilAssemble(unittest.TestCase):
 
     def test_ordre_des_sections(self):
         p = self.page
-        positions = [p.index(x) for x in ('id="dernier-scenario"', 'class="home-duo"', 'id="dernieres-editions"', 'id="matieres"')]
+        positions = [p.index(x) for x in ('id="dernier-scenario"', 'id="themes-accueil"', 'id="matieres"', 'class="home-duo"', 'id="dernieres-editions"')]
         self.assertEqual(positions, sorted(positions))
 
     def test_actualite_avant_signaux_dans_le_duo(self):

@@ -24,7 +24,7 @@ def ajouter(html: str) -> str:
         if "a-venir.html" in bloc:
             return bloc
         return ARCHIVES.sub(
-            lambda m: m.group(0) + f'\n<a href="{m.group(1)}a-venir.html">{ICONE} À venir</a>', bloc, count=1)
+            lambda m: m.group(0) + f'\n<a href="{m.group(1)}a-venir.html">{ICONE} Signaux</a>', bloc, count=1)
     return NAV.sub(dans_nav, html, count=1)
 
 
