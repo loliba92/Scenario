@@ -453,9 +453,10 @@ jobs:
           for attempt in 1 2 3; do
             echo "=== Essai $attempt/3 ==="
             git fetch origin main
-            git checkout origin/main -- sujets-prioritaires.md data/sujets.json
+            git checkout origin/main -- sujets-prioritaires.md data/sujets.json dashboard.html
             python3 scripts/edition/generate_post_edition.py --brief "$BRIEF" --recheck-priority-only
-            git add sujets-prioritaires.md data/sujets.json
+            python3 scripts/edition/generate_hot_topics.py --rafraichir-carte || echo "Carte du tableau de bord non rafraîchie (non bloquant)."
+            git add sujets-prioritaires.md data/sujets.json dashboard.html
             if git diff --cached --quiet; then
               echo "Aucun changement — rien à committer (déjà coché, ou origine_prioritaire absente du brief)."
               exit 0

@@ -640,7 +640,7 @@ def _boutons_tri(ident):
             + "</span>")
 
 
-def update_dashboard_card(today, history, data=None):
+def update_dashboard_card(today, history, data=None, maj_date=True):
     """Régénère la carte "Derniers sujets identifiés" de dashboard.html
     (mêmes marqueurs HTML que ceux posés dans le fichier), même principe
     de templating direct que update_dashboard() dans
@@ -651,7 +651,8 @@ def update_dashboard_card(today, history, data=None):
     date_pattern = re.compile(r"(<!-- HOT-TOPICS:DATE_START -->).*?(<!-- HOT-TOPICS:DATE_END -->)", re.S)
     if not date_pattern.search(text):
         raise HotTopicsError("dashboard.html : marqueur HOT-TOPICS:DATE introuvable")
-    text = date_pattern.sub(lambda m: m.group(1) + fmt_date_fr(today) + m.group(2), text)
+    if maj_date:        # un simple rafraîchissement (sujet publié, tri) ne change pas la date du dernier passage
+        text = date_pattern.sub(lambda m: m.group(1) + fmt_date_fr(today) + m.group(2), text)
 
     # Un même sujet peut figurer plusieurs fois dans l'historique (passages successifs) :
     # on n'affiche chaque accroche qu'une fois, la plus récente d'abord.
@@ -665,16 +666,30 @@ def update_dashboard_card(today, history, data=None):
         if len(shown) == 10:
             break
     # Identifiant de la file pour chaque accroche encore à traiter : sert aux boutons de tri.
-    par_titre = {}
+    par_titre, publies = {}, {}
     for _, e in (sj.sujets(data) if data is not None else []):
+        cle = re.sub(r"\W+", " ", sj.bare(e["titre"]).lower()).strip()
         if e.get("statut") == "a_traiter":
-            par_titre[re.sub(r"\W+", " ", sj.bare(e["titre"]).lower()).strip()] = e["id"]
+            par_titre[cle] = e["id"]
+        elif e.get("statut") == "publie":
+            publies[cle] = e.get("edition") or e.get("publie_le") or ""
+
+    def fin_de_ligne(accroche):
+        """Boutons de tri pour un sujet encore à traiter ; mention « déjà publié » (sans boutons) pour un sujet déjà traité."""
+        cle = _cle_titre(accroche)
+        if cle in par_titre:
+            return _boutons_tri(par_titre[cle])
+        if cle in publies:
+            jour = publies[cle]
+            quand = f" le {date.fromisoformat(jour).strftime('%d/%m')}" if re.fullmatch(r"\d{4}-\d{2}-\d{2}", jour) else ""
+            return f'<span class="agenda-later-empty"> · déjà publié{quand}</span>'
+        return ""
     if shown:
         items = "\n".join(
             f'        <li><span class="agenda-later-tag">{html.escape(r.get("section", r["registre"]), quote=False)}</span>'
             f'{html.escape(r["accroche"], quote=False)} '
             f'<span class="agenda-later-empty">({date.fromisoformat(r["date"]).strftime("%d/%m")})</span>'
-            f'{_boutons_tri(par_titre.get(_cle_titre(r["accroche"])))}</li>'
+            f'{fin_de_ligne(r["accroche"])}</li>'
             for r in shown
         )
     else:
@@ -689,14 +704,26 @@ def update_dashboard_card(today, history, data=None):
     DASHBOARD.write_text(text, encoding="utf-8")
 
 
+def rafraichir_carte():
+    """Remet la carte « Derniers sujets identifiés » en accord avec la file (sujet publié, sujet déplacé), sans modèle ni clé."""
+    data, _ = sj.load_synced()
+    history = json.loads(HOT_TOPICS_HISTORY.read_text(encoding="utf-8")) if HOT_TOPICS_HISTORY.exists() else []
+    update_dashboard_card(date.today(), history, data, maj_date=False)
+
+
 def main():
     ap = argparse.ArgumentParser()
+    ap.add_argument("--rafraichir-carte", action="store_true",
+                    help="ne fait que mettre à jour la carte du tableau de bord d'après la file (aucun appel au modèle)")
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--no-enrich", action="store_true", help="n'enrichit pas les dossiers incomplets après l'ajout")
     ap.add_argument("--enrich-retard", type=int, default=ENRICH_RETARD_PAR_PASSAGE,
                     help="nombre de sujets incomplets déjà en file complétés à chaque passage")
     ap.add_argument("--model", default=HOT_TOPICS_MODEL)
     args = ap.parse_args()
+    if args.rafraichir_carte:
+        rafraichir_carte()
+        return 0
 
     api_key = os.environ.get("OPENROUTER_API_KEY")
     if not api_key:
