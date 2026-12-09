@@ -425,7 +425,7 @@ def rendre_html(A, tpl=None):
         controle = f'<p style="margin-top:14px">Prochain contrôle : <strong>{e(audit["prochain_controle"])}</strong>.</p>' if audit.get("prochain_controle") else ""
         concl += (f'<section class="block"><div class="wrap"><p class="label">Conclusions des agents</p><h2>Audit du {e(date_fr(audit.get("date", "")))} : {e(audit.get("titre", ""))}</h2>'
                   f'<div class="verdict is-moyen"><span class="verdict-tag">Verdict</span><p>{_code(audit.get("verdict", ""))}</p></div>'
-                  f'<p class="stamp">Agents consultés : {e(", ".join(audit.get("agents", [])))}</p>'
+                  f'<p class="stamp">Agents consultés : {e(audit["agents"] if isinstance(audit.get("agents"), str) else ", ".join(audit.get("agents") or []))}</p>'
                   f'<div class="todo" style="margin-top:16px">{cartes}</div>'
                   f'<div class="duo" style="margin-top:16px">{listes}</div>{controle}</div></section>')
     moi = ""
