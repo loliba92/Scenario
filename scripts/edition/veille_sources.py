@@ -221,7 +221,10 @@ The Globe and Mail (Canada)|https://www.theglobeandmail.com/arc/outboundfeeds/rs
 Buenos Aires Times|https://www.batimes.com.ar/feed|actu|G|en|AR
 Google News — à la une|https://news.google.com/rss?hl=fr&gl=FR&ceid=FR:fr|actu|T|fr|FR
 Google News — sport|https://news.google.com/rss/search?q=sport&hl=fr&gl=FR&ceid=FR:fr|actu|P|fr|FR
-Google News — culture|https://news.google.com/rss/search?q=culture+cin%C3%A9ma+musique&hl=fr&gl=FR&ceid=FR:fr|actu|C|fr|FR
+Google News — divertissement|https://news.google.com/rss/headlines/section/topic/ENTERTAINMENT?hl=fr&gl=FR&ceid=FR:fr|actu|C|fr|FR
 Google News — économie|https://news.google.com/rss/search?q=%C3%A9conomie+finance+march%C3%A9s&hl=fr&gl=FR&ceid=FR:fr|actu|E|fr|FR
-Google News — sciences|https://news.google.com/rss/search?q=sciences+recherche+d%C3%A9couverte&hl=fr&gl=FR&ceid=FR:fr|actu|SU|fr|FR
+Google News — science|https://news.google.com/rss/headlines/section/topic/SCIENCE?hl=fr&gl=FR&ceid=FR:fr|actu|SU|fr|FR
+Google News — monde|https://news.google.com/rss/headlines/section/topic/WORLD?hl=fr&gl=FR&ceid=FR:fr|actu|G|fr|FR
+Google News — France|https://news.google.com/rss/headlines/section/topic/NATION?hl=fr&gl=FR&ceid=FR:fr|actu|F|fr|FR
+Google News — technologie|https://news.google.com/rss/headlines/section/topic/TECHNOLOGY?hl=fr&gl=FR&ceid=FR:fr|actu|SU|fr|FR
 '''
