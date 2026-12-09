@@ -185,6 +185,8 @@ class ImportanceTest(unittest.TestCase):
         n = d.a.niveau_importance
         self.assertEqual(n({"note": 5}), 3)
         self.assertEqual(n({"note": 4}), 2)
+        self.assertEqual(n({"note": 3}), 2)                       # « notable » s'affiche Important
+        self.assertEqual(n({"note": 2}), 1)
         self.assertEqual(n({"note": 2, "score": 95}), 1)          # la note de la veille prime sur la reprise par la presse
         self.assertEqual(n({"note": 0, "score": 90}), 3)          # sans note (ancien format) : la reprise par la presse
         self.assertEqual(n({"note": 0, "score": 60, "importance": "haute"}), 2)

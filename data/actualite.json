@@ -103,6 +103,8 @@
      "titre": "Ulrich Siegmund élu en Saxe-Anhalt : l'extrême droite allemande va-t-elle gouverner ?"
     },
     "note": 5,
+    "theme": "Extrême droite en Europe",
+    "theme_origine": "modele",
     "importance": "haute",
     "une": false,
     "en_clair": "Le 9 décembre 2026, Ulrich Siegmund, candidat de l'Alternative für Deutschland (AfD), a été élu ministre-président de Saxe-Anhalt par le Landtag, une première pour l'extrême droite dans un Land allemand depuis 1945.",
@@ -151,6 +153,8 @@
     "titre_fr": "Syrie : deux ans après la chute d’Assad, attentes immenses de justice et reconstruction",
     "en_clair": "Deux ans après la chute du régime de Bachar el-Assad, les Syriens attendent toujours justice et reconstruction. Le nouveau dirigeant est critiqué pour une gouvernance qui ne répond plus aux exigences du peuple.",
     "matiere_modele": "international",
+    "theme": "Proche-Orient",
+    "theme_origine": "modele",
     "importance": "haute",
     "une": false
    },
@@ -195,6 +199,8 @@
     "titre_fr": "Macron annonce huit réacteurs EPR2 supplémentaires et dévoile les sites retenus",
     "en_clair": "Emmanuel Macron a demandé à EDF de lancer la construction de huit réacteurs EPR2, en plus des six déjà prévus. Cette annonce marque un coup d’accélérateur dans la relance du secteur nucléaire français.",
     "matiere_modele": "economie-entreprises",
+    "theme": "Énergie et nucléaire",
+    "theme_origine": "modele",
     "importance": "haute",
     "une": false
    },
@@ -238,6 +244,8 @@
     "titre_fr": "Un dirigeant inculpé pour avoir aidé Megaspeed à détourner des puces Nvidia vers la Chine",
     "en_clair": "Les États-Unis inculpent un dirigeant lié à Megaspeed, une société singapourienne au cœur du scandale Nvidia, pour avoir détourné des puces d'une valeur de plusieurs milliards vers la Chine.",
     "matiere_modele": "international",
+    "theme": "Trump et États-Unis",
+    "theme_origine": "modele",
     "importance": "haute",
     "une": true
    },
@@ -281,6 +289,8 @@
     "titre_fr": "RDC : l’escalade de la violence rend presque impossible la lutte contre Ebola",
     "en_clair": "La recrudescence des affrontements armés dans l’est de la République démocratique du Congo perturbe gravement la réponse à l’épidémie d’Ebola. Si le conflit ne cesse pas, contenir le virus deviendra impossible.",
     "matiere_modele": "sciences-environnement",
+    "theme": "Santé",
+    "theme_origine": "modele",
     "importance": "haute",
     "une": false
    },
@@ -333,6 +343,8 @@
     "titre_fr": "Une attaque houthie contre la Kingdom Tower en Arabie saoudite blesse 13 personnes",
     "en_clair": "Les rebelles houthis du Yémen ont frappé la Kingdom Tower à Riyad, blessant treize personnes. Cette attaque montre leur capacité à viser des cibles majeures au cœur de l’Arabie saoudite.",
     "matiere_modele": "international",
+    "theme": "Proche-Orient",
+    "theme_origine": "modele",
     "importance": "haute",
     "une": false
    },
@@ -378,6 +390,8 @@
     "titre_fr": "Alexandria Ocasio-Cortez candidate au Sénat en 2028",
     "en_clair": "La figure de la gauche américaine Alexandria Ocasio-Cortez a annoncé sa candidature au Sénat en 2028. Elle renonce ainsi à une candidature à la Maison Blanche et vise le siège laissé vacant par Chuck Schumer à New York.",
     "matiere_modele": "politique-institutions",
+    "theme": "Trump et États-Unis",
+    "theme_origine": "modele",
     "importance": "normale",
     "une": false
    },
@@ -422,6 +436,8 @@
     "titre_fr": "Frank Miller, auteur culte des comics Batman et Sin City, est mort à 69 ans",
     "en_clair": "Le scénariste et dessinateur américain Frank Miller, célèbre pour son style sombre sur Batman et Sin City, est décédé à 69 ans. Il a marqué l’univers des comics et fait des incursions au cinéma.",
     "matiere_modele": "culture-divertissement",
+    "theme_origine": "modele",
+    "theme": "",
     "importance": "normale",
     "une": false
    },
@@ -463,6 +479,8 @@
     "titre_fr": "Apprendre à compter comme un ancien Indo-Européen",
     "en_clair": "Une étude explore comment les humains ont eu besoin de nombres avant les mots, et comment le comptage a évolué. L’histoire de l’écriture a probablement commencé avec des nombres, essentiels pour le commerce et les échanges.",
     "matiere_modele": "sciences-environnement",
+    "theme": "Espace et sciences",
+    "theme_origine": "modele",
     "importance": "normale",
     "une": false
    },
@@ -504,6 +522,8 @@
     "titre_fr": "Un rapport du CSIRO utilisé pour affirmer que les énergies renouvelables augmenteront les factures",
     "en_clair": "Un rapport de l’agence scientifique australienne CSIRO est cité pour dire que les énergies renouvelables feront grimper les prix de l’électricité. En réalité, l’agence conclut que le solaire et l’éolien restent les options les moins chères.",
     "matiere_modele": "sciences-environnement",
+    "theme": "Énergie et nucléaire",
+    "theme_origine": "modele",
     "importance": "normale",
     "une": false
    },
@@ -544,6 +564,8 @@
     "titre_fr": "Anthropic bride son IA face aux craintes pour le chiffrement sur internet",
     "en_clair": "La société américaine Anthropic a limité les capacités de son intelligence artificielle en mathématiques et cryptographie. L’entreprise estime que ses garde-fous doivent suivre la progression rapide de ces technologies.",
     "matiere_modele": "tech-numerique",
+    "theme": "Intelligence artificielle",
+    "theme_origine": "modele",
     "importance": "normale",
     "une": false
    },
@@ -585,6 +607,8 @@
     "titre_fr": "Mouvement lycéen : une sortie de crise au goût amer",
     "en_clair": "La crise lycéenne de 2026 laisse un goût amer, avec des atteintes graves aux biens et aux personnes. Un proviseur appelle l’Éducation nationale à mieux prendre en compte la parole des personnels.",
     "matiere_modele": "politique-institutions",
+    "theme": "Société et éducation",
+    "theme_origine": "modele",
     "importance": "normale",
     "une": false
    },
@@ -626,6 +650,8 @@
     "titre_fr": "Pretty Yende, soprano : « Sans ma voix, je n’aurais jamais eu une vie aussi riche »",
     "en_clair": "La soprano sud-africaine Pretty Yende revient sur sa découverte fortuite de l’opéra grâce à une publicité. Elle est aujourd’hui l’une des chanteuses lyriques les plus célèbres, réclamée pour ses aigus et sa sincérité.",
     "matiere_modele": "culture-divertissement",
+    "theme_origine": "modele",
+    "theme": "",
     "importance": "normale",
     "une": false
    },
@@ -676,6 +702,8 @@
     "titre_fr": "Le projet de fusion entre Tesla et SpaceX a échoué",
     "en_clair": "Tesla et SpaceX ont mis fin à leurs discussions de fusion, faute d'accord sur leur valorisation respective. Le rapprochement des deux entreprises d'Elon Musk aurait créé un conglomérat de 3 400 milliards de dollars.",
     "matiere_modele": "economie-entreprises",
+    "theme": "Économie et emploi",
+    "theme_origine": "modele",
     "importance": "normale",
     "une": false
    },
@@ -713,6 +741,8 @@
     "titre_fr": "Steven Cheung, le directeur de la communication de Donald Trump, quitte la Maison Blanche",
     "en_clair": "Steven Cheung, le directeur de la communication du président américain, quittera ses fonctions en début d'année prochaine pour le secteur privé. Sous son impulsion, l'administration a adopté une stratégie de communication agressive.",
     "matiere_modele": "politique-institutions",
+    "theme": "Trump et États-Unis",
+    "theme_origine": "modele",
     "importance": "normale",
     "une": false
    },
@@ -754,6 +784,8 @@
     "titre_fr": "Pourquoi les cryptomonnaies s'effondrent face aux menaces de l'intelligence artificielle",
     "en_clair": "Les cryptomonnaies chutent, le bitcoin perdant jusqu'à 14% après un avertissement américain sur la sécurité. L'essor de l'intelligence artificielle menace les systèmes de cryptographie qui sous-tendent ces monnaies.",
     "matiere_modele": "tech-numerique",
+    "theme": "Intelligence artificielle",
+    "theme_origine": "modele",
     "importance": "normale",
     "une": false
    },
@@ -795,6 +827,8 @@
     "titre_fr": "Pour comprendre ce qui se passe aujourd’hui en Ukraine, il faut se souvenir de la guerre de Corée",
     "en_clair": "Un article compare la situation en Ukraine à la guerre de Corée pour expliquer les enjeux actuels. Cette analogie permet de mieux comprendre les dynamiques géopolitiques et les espoirs de Poutine concernant le Donbass.",
     "matiere_modele": "international",
+    "theme": "Ukraine et Russie",
+    "theme_origine": "modele",
     "importance": "normale",
     "une": false
    },
@@ -836,6 +870,8 @@
     "titre_fr": "International. Afrique du Sud, Australie et Écosse : voici le programme estival des All Blacks (Nouvelle-Zélande) avant la Coupe du monde 2027",
     "en_clair": "Les All Blacks disputeront quatre tests en Nouvelle-Zélande en 2027 avant la Coupe du monde, contre l'Afrique du Sud, l'Australie et l'Écosse. Ce programme estival prépare l'équipe à la compétition mondiale.",
     "matiere_modele": "sport",
+    "theme_origine": "modele",
+    "theme": "",
     "importance": "normale",
     "une": false
    },
@@ -883,6 +919,8 @@
     "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/21c1/live/ceea5c40-f25a-11f1-96a0-edd3735fea89.jpg",
     "image_source": "BBC World",
     "titre_fr": "Colère et défi après le meurtre du chef chinois Jacky Liang dans le métro de New York",
+    "theme": "",
+    "theme_origine": "modele",
     "importance": "normale",
     "une": false,
     "en_clair": "Three teenagers have been charged over the fatal beating of the Chinese immigrant on a subway platform.",
@@ -928,6 +966,8 @@
     "titre_fr": "Aston Villa-PSG : revivez le match nul obtenu à l'arrachée par les Parisiens en Ligue des champions",
     "en_clair": "Le PSG a arraché un match nul inespéré face à Aston Villa en Ligue des champions, après avoir été dominé. Ce résultat permet aux Parisiens de rester en course pour la qualification directe.",
     "matiere_modele": "sport",
+    "theme_origine": "modele",
+    "theme": "",
     "importance": "normale",
     "une": false
    },
@@ -962,6 +1002,8 @@
     "titre_fr": "Nous sommes dans un El Niño intense, alors pourquoi l'Australie a-t-elle été si pluvieuse ?",
     "en_clair": "Malgré un El Niño intense, l'Australie a connu des pluies inhabituelles, alors que ce phénomène apporte généralement sécheresse. Cette anomalie interroge sur les mécanismes climatiques et leurs conséquences.",
     "matiere_modele": "sciences-environnement",
+    "theme": "Climat et météo",
+    "theme_origine": "modele",
     "importance": "normale",
     "une": false
    },
@@ -996,6 +1038,8 @@
     "titre_fr": "Des chercheurs proposent des moyens de s'éloigner de la dépendance aux pesticides",
     "en_clair": "Des scientifiques proposent des solutions pour réduire la dépendance aux pesticides chimiques. Le Parlement européen a suspendu son vote sur une proposition visant à simplifier la réglementation, ce qui relance le débat sur l'avenir des pesticides.",
     "matiere_modele": "sciences-environnement",
+    "theme": "Climat et météo",
+    "theme_origine": "modele",
     "importance": "normale",
     "une": false
    },
@@ -1030,6 +1074,8 @@
     "titre_fr": "Mesurer le gaspillage de fruits de mer non pas en dollars mais en nutriments pourrait encourager des systèmes alimentaires plus durables",
     "en_clair": "Une étude propose de mesurer le gaspillage des produits de la mer en termes de nutriments plutôt qu'en valeur monétaire. Cette approche pourrait favoriser des systèmes alimentaires plus durables en mettant l'accent sur la valeur nutritionnelle.",
     "matiere_modele": "sciences-environnement",
+    "theme": "Climat et météo",
+    "theme_origine": "modele",
     "importance": "normale",
     "une": false
    },
@@ -1062,6 +1108,8 @@
     "titre_fr": "Mise à jour de Perseverance : quand on entend des sabots, pensez… aux zèbres",
     "en_clair": "Le rover Perseverance a découvert des rayures sur de minuscules grains sur l'affleurement « Arathusa » en mars 2026. Cette découverte pourrait révéler des informations sur l'histoire géologique de Mars.",
     "matiere_modele": "sciences-environnement",
+    "theme": "Espace et sciences",
+    "theme_origine": "modele",
     "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/missions/mars2020/2026/perseverance-rover-updates/Perseverance_sample_Montrose-Pass_Sol-1804_natural-colors.jpg?w=1010&h=1024&fit=clip",
     "image_source": "NASA",
     "importance": "normale",
@@ -1098,6 +1146,8 @@
     "titre_fr": "Sables du temps : ce qu'un seul grain de sable peut révéler sur le passé ancien de la Terre",
     "en_clair": "Un grain de sable peut contenir des indices sur des montagnes disparues et des paysages anciens. Cette approche permet de reconstituer l'histoire géologique de la Terre.",
     "matiere_modele": "sciences-environnement",
+    "theme": "Espace et sciences",
+    "theme_origine": "modele",
     "importance": "normale",
     "une": false
    },
@@ -1132,6 +1182,8 @@
     "titre_fr": "Marées noires : la disparition des contaminants ne signifie pas la fin de leur toxicité",
     "en_clair": "Une étude indique que la disparition des contaminants d'une marée noire ne signifie pas que leur toxicité a disparu. Comprendre ces conséquences environnementales est d'autant plus important que la production et le transport de pétrole s'accroissent au Canada.",
     "matiere_modele": "sciences-environnement",
+    "theme": "Énergie et nucléaire",
+    "theme_origine": "modele",
     "importance": "normale",
     "une": false
    },
@@ -1166,6 +1218,8 @@
     "titre_fr": "Des erreurs d'ADN faites d'ARN pourraient aider les cellules",
     "en_clair": "Des chercheurs suggèrent que certaines erreurs dans l'ADN, composées d'ARN, pourraient être bénéfiques aux cellules. L'ADN stocke l'information génétique tandis que l'ARN aide à la décoder et à réguler son utilisation.",
     "matiere_modele": "sciences-environnement",
+    "theme": "Espace et sciences",
+    "theme_origine": "modele",
     "importance": "normale",
     "une": false
    },
@@ -1200,6 +1254,8 @@
     "titre_fr": "Des chercheurs utilisent l'informatique pour étudier la littérature et l'histoire",
     "en_clair": "Des chercheurs emploient l'informatique pour analyser des œuvres littéraires et des cartes historiques. L'étude interroge ce que les humanités peuvent apporter à ces méthodes computationnelles.",
     "matiere_modele": "culture-divertissement",
+    "theme": "Espace et sciences",
+    "theme_origine": "modele",
     "importance": "normale",
     "une": false
    },
@@ -1234,6 +1290,8 @@
     "titre_fr": "L'informatique au service de la prédiction du lancer parfait au baseball",
     "en_clair": "Une étudiante en informatique a appliqué ses recherches au terrain de baseball. Son travail vise à utiliser la science informatique pour prédire le lancer parfait.",
     "matiere_modele": "sport",
+    "theme_origine": "modele",
+    "theme": "",
     "importance": "normale",
     "une": false
    },
@@ -1268,6 +1326,8 @@
     "titre_fr": "Une attaque contre la mine de Reko Diq menace les ambitions de Munir au Moyen-Orient",
     "en_clair": "Une attaque contre la mine de Reko Diq menace les ambitions de Munir au Moyen-Orient. L'armée pakistanaise mène un équilibre risqué pour y faire face.",
     "matiere_modele": "international",
+    "theme_origine": "modele",
+    "theme": "",
     "importance": "haute",
     "une": false
    },
@@ -1300,6 +1360,8 @@
     "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/one-law-above-all.jpg",
     "image_source": "Phys.org",
     "titre_fr": "Le deuxième principe de la thermodynamique relie l’écoulement des fluides, la gravité newtonienne et l’équation de Schrödinger",
+    "theme": "Espace et sciences",
+    "theme_origine": "modele",
     "importance": "normale",
     "une": false,
     "en_clair": "In a paper published in Physics of Fluids, Mátyás Szücs (BME, HUN-REN Wigner RCP) and Péter Ván (HUN-REN Wigner RCP, BME) show that the equations of ordinary fluids and of self-gravitating gas clouds, as well as the fund",
@@ -1336,6 +1398,8 @@
     "titre_fr": "Quel sapin de Noël est le plus écologique ? Un expert compare arbres coupés, loués et en plastique",
     "en_clair": "Un expert évalue quel type de sapin de Noël est le plus respectueux de l'environnement. La location d'un sapin vivant en pot, livré puis repris, est présentée comme une option pratique.",
     "matiere_modele": "sciences-environnement",
+    "theme": "Climat et météo",
+    "theme_origine": "modele",
     "importance": "normale",
     "une": false
    },
@@ -1356,6 +1420,8 @@
     "titre_fr": "Le gouvernement Lecornu peut-il résister à la censure après le 49.3 sur le budget de la Sécu ?",
     "en_clair": "Le gouvernement Lecornu a déclenché l'article 49.3 pour faire adopter le budget de la Sécurité sociale. Un simulateur permet d'explorer les différents scénarios quant à sa survie face à une éventuelle censure.",
     "matiere_modele": "politique-institutions",
+    "theme": "Budget et impôts",
+    "theme_origine": "modele",
     "importance": "normale",
     "une": false
    },
@@ -1376,6 +1442,8 @@
     "titre_fr": "Salaires des fonctionnaires : Matignon a testé une hypothèse de dégel du point d’indice déjà reléguée",
     "en_clair": "Matignon a testé une hypothèse de dégel du point d’indice pour les salaires des fonctionnaires, mais cette piste a déjà été reléguée au second plan.",
     "matiere_modele": "politique-institutions",
+    "theme": "Budget et impôts",
+    "theme_origine": "modele",
     "importance": "normale",
     "une": false
    },
@@ -1396,6 +1464,8 @@
     "titre_fr": "Budget de la Sécurité sociale : Lecornu engage un 49.3, le PS et LFI déposent une motion de censure",
     "en_clair": "Sébastien Lecornu a utilisé l'article 49.3 pour faire adopter la première partie du budget de la Sécurité sociale. En réponse, le Parti socialiste et La France insoumise ont déposé une motion de censure contre le gouvernement.",
     "matiere_modele": "politique-institutions",
+    "theme": "Budget et impôts",
+    "theme_origine": "modele",
     "importance": "normale",
     "une": false
    }
@@ -1458,7 +1528,9 @@
     "en_clair": "Ulrich Siegmund, candidat du parti d'extrême droite AfD, a été élu ministre-président de la Saxe-Anhalt. Cette élection est une première dans un Land allemand depuis 1945.",
     "matiere_modele": "politique-institutions",
     "importance": "haute",
-    "une": false
+    "une": false,
+    "theme": "Extrême droite en Europe",
+    "theme_origine": "modele"
    },
    {
     "id": "la-nasa-devoile-les-premieres-images-du-telescope-roman-char",
@@ -1520,7 +1592,9 @@
     "en_clair": "La Nasa a publié les premières images prises par son nouveau télescope spatial Roman. L'appareil doit cartographier le cosmos avec un champ d'observation supérieur à celui de Hubble.",
     "matiere_modele": "sciences-environnement",
     "importance": "haute",
-    "une": false
+    "une": false,
+    "theme": "Espace et sciences",
+    "theme_origine": "modele"
    },
    {
     "id": "watch-what-hurdles-remain-before-a-new-israeli-government-fo",
@@ -1573,7 +1647,9 @@
     "en_clair": "Le chef de l'opposition Gadi Eisenkot a annoncé avoir formé une coalition pour remplacer le Premier ministre Benjamin Netanyahu. Ce nouveau gouvernement doit encore obtenir l'approbation du Parlement.",
     "matiere_modele": "international",
     "importance": "haute",
-    "une": false
+    "une": false,
+    "theme": "Proche-Orient",
+    "theme_origine": "modele"
    },
    {
     "id": "rencontre-a-rome-entre-marine-le-pen-et-giorgia-meloni-je-t-",
@@ -1625,7 +1701,9 @@
     "en_clair": "Marine Le Pen a rencontré la présidente du Conseil italien Giorgia Meloni à Rome. Les deux figures d'extrême droite soignent leur alliance en vue de l'émergence d'un « arc latin ».",
     "matiere_modele": "politique-institutions",
     "importance": "haute",
-    "une": false
+    "une": false,
+    "theme": "Extrême droite en Europe",
+    "theme_origine": "modele"
    },
    {
     "id": "chute-de-bachar-el-assad-deux-ans-plus-tard-la-place-de-la-s",
@@ -1678,7 +1756,9 @@
     "en_clair": "Deux ans après la chute de Bachar el-Assad, la Syrie est toujours dirigée par un gouvernement de transition. Les investisseurs étrangers tardent à affluer en raison du manque de transparence et de l'instabilité sécuritaire.",
     "matiere_modele": "international",
     "importance": "haute",
-    "une": false
+    "une": false,
+    "theme": "Proche-Orient",
+    "theme_origine": "modele"
    },
    {
     "id": "trump-threatens-troops-and-ukraine-aid-cuts-if-government-sh",
@@ -1724,7 +1804,9 @@
     "en_clair": "Donald Trump a menacé de réduire l'aide à l'Ukraine et de retirer des troupes américaines si le gouvernement américain venait à fermer. Cette menace vise à faire pression sur les parlementaires pour qu'ils adoptent un budget.",
     "matiere_modele": "international",
     "importance": "haute",
-    "une": true
+    "une": true,
+    "theme": "Trump et États-Unis",
+    "theme_origine": "modele"
    },
    {
     "id": "en-rdc-l-oms-alerte-sur-l-impossibilite-de-contenir-ebola-fa",
@@ -1767,7 +1849,9 @@
     "en_clair": "L'OMS a alerté sur le fait que l'escalade de la violence en RDC rend « presque impossible » la lutte contre l'épidémie d'Ebola. Si le conflit ne cesse pas, contenir le virus deviendra impossible.",
     "matiere_modele": "international",
     "importance": "haute",
-    "une": false
+    "une": false,
+    "theme": "Santé",
+    "theme_origine": "modele"
    },
    {
     "id": "presidentielle-2027-selon-un-sondage-odoxa-david-lisnard-l-e",
@@ -1815,7 +1899,9 @@
     "en_clair": "Un sondage Odoxa donne David Lisnard vainqueur au second tour de la présidentielle 2027 face à Marine Le Pen. C'est le premier sondage depuis mars à donner le Rassemblement national potentiellement perdant.",
     "matiere_modele": "politique-institutions",
     "importance": "normale",
-    "une": false
+    "une": false,
+    "theme": "Présidentielle 2027",
+    "theme_origine": "modele"
    },
    {
     "id": "belgian-murderer-escapes-prison-by-swapping-clothes-with-tee",
@@ -1865,7 +1951,9 @@
     "en_clair": "Jessica Lancini, condamnée à 30 ans de prison pour le meurtre de son ex-mari, s'est évadée en échangeant ses vêtements avec sa fille adolescente lors d'une visite. Sa fille est restée dans la prison.",
     "matiere_modele": "international",
     "importance": "normale",
-    "une": false
+    "une": false,
+    "theme": "Justice et sécurité",
+    "theme_origine": "modele"
    },
    {
     "id": "like-a-giant-sponge-restoring-uk-temperate-rainforests-may-r",
@@ -1906,7 +1994,9 @@
     "en_clair": "Une étude de l'Université de Leeds montre que la restauration des forêts tempérées pourrait réduire les inondations en aval jusqu'à 40%. Les mousses et lichens de ces forêts agissent comme une éponge en retenant l'eau de pluie.",
     "matiere_modele": "sciences-environnement",
     "importance": "normale",
-    "une": false
+    "une": false,
+    "theme": "Climat et météo",
+    "theme_origine": "modele"
    },
    {
     "id": "central-tokyo-breaks-annual-rainfall-record-for-first-time-i",
@@ -1947,7 +2037,9 @@
     "en_clair": "Le centre de Tokyo a enregistré un record de précipitations annuelles, dépassant le précédent record datant de 1938. L'agence météorologique japonaise a annoncé ce nouveau record.",
     "matiere_modele": "sciences-environnement",
     "importance": "normale",
-    "une": false
+    "une": false,
+    "theme": "Climat et météo",
+    "theme_origine": "modele"
    },
    {
     "id": "november-just-shattered-another-dire-temperature-record-the-",
@@ -1986,7 +2078,9 @@
     "en_clair": "Novembre a été le premier mois à dépasser 2°C au-dessus des niveaux préindustriels. Ce record est lié au phénomène El Niño.",
     "matiere_modele": "sciences-environnement",
     "importance": "normale",
-    "une": false
+    "une": false,
+    "theme": "Climat et météo",
+    "theme_origine": "modele"
    },
    {
     "id": "rba-interest-rates-reserve-bank-governor-says-difficult-year",
@@ -2026,7 +2120,9 @@
     "en_clair": "La Reserve Bank of Australia a maintenu son taux directeur à 4,85 %, évitant une sixième hausse en un an. Le gouverneur prévoit une année difficile, ce qui pèse sur les perspectives économiques du pays.",
     "matiere_modele": "economie-entreprises",
     "importance": "normale",
-    "une": false
+    "une": false,
+    "theme": "Économie et emploi",
+    "theme_origine": "modele"
    },
    {
     "id": "philip-lane-chef-economiste-de-la-bce-une-intervention-de-la",
@@ -2061,7 +2157,9 @@
     "en_clair": "Le chef économiste de la BCE estime qu'une hausse des taux est presque certaine le 17 décembre. Il précise qu'une intervention de la banque centrale ne se justifie pas en l'absence d'un plan budgétaire solide en France.",
     "matiere_modele": "economie-entreprises",
     "importance": "normale",
-    "une": false
+    "une": false,
+    "theme": "Économie et emploi",
+    "theme_origine": "modele"
    },
    {
     "id": "openai-claims-breakthrough-on-century-old-mathematics-questi",
@@ -2108,7 +2206,9 @@
     "en_clair": "OpenAI prétend avoir réfuté la conjecture de Poincaré en dimension quatre, une avancée en mathématiques théoriques grâce à l'IA. Cette percée pourrait à terme améliorer les capacités des intelligences artificielles.",
     "matiere_modele": "sciences-environnement",
     "importance": "normale",
-    "une": false
+    "une": false,
+    "theme": "Intelligence artificielle",
+    "theme_origine": "modele"
    },
    {
     "id": "conflits-epidemies-climat-l-onu-sollicite-37-milliards-de-do",
@@ -2156,7 +2256,9 @@
     "en_clair": "L'ONU sollicite 37 milliards de dollars pour venir en aide à 148 millions de personnes touchées par les conflits, le climat et les épidémies. Cette enveloppe en hausse montre l'aggravation des besoins humanitaires mondiaux.",
     "matiere_modele": "international",
     "importance": "normale",
-    "une": false
+    "une": false,
+    "theme": "Santé",
+    "theme_origine": "modele"
    },
    {
     "id": "trump-doj-memo-justifies-using-tiktok-settlement-funds-to-pa",
@@ -2205,7 +2307,9 @@
     "en_clair": "Le département de la Justice justifie l'utilisation de 300 millions de dollars issus d'un accord avec TikTok pour financer un arc de triomphe à Washington. Des experts contestent cette décision, qui contourne l'approbation du Congrès.",
     "matiere_modele": "politique-institutions",
     "importance": "normale",
-    "une": false
+    "une": false,
+    "theme": "Trump et États-Unis",
+    "theme_origine": "modele"
    },
    {
     "id": "faut-il-defier-trump-ou-chercher-un-compromis-le-dilemme-des",
@@ -2246,7 +2350,9 @@
     "en_clair": "La CPI est confrontée à un ultimatum américain qui met en danger son existence même. Les États parties doivent choisir entre défier Washington ou chercher un compromis pour sauver la juridiction.",
     "matiere_modele": "international",
     "importance": "normale",
-    "une": false
+    "une": false,
+    "theme": "Justice et sécurité",
+    "theme_origine": "modele"
    },
    {
     "id": "alexandria-ocasio-cortez-to-run-for-us-senate-in-2028",
@@ -2289,7 +2395,9 @@
     "en_clair": "Alexandria Ocasio-Cortez a annoncé sa candidature au Sénat pour 2028. Elle lancera officiellement sa campagne au début de l'année prochaine.",
     "matiere_modele": "politique-institutions",
     "importance": "normale",
-    "une": false
+    "une": false,
+    "theme": "Trump et États-Unis",
+    "theme_origine": "modele"
    },
    {
     "id": "wall-street-s-biggest-stock-markets-introduce-round-the-cloc",
@@ -2332,7 +2440,9 @@
     "en_clair": "Les plus grandes Bourses de Wall Street introduisent des séances de trading de 23 heures sur 24. Cette évolution facilite l'accès des investisseurs asiatiques aux actions américaines pendant leur journée de travail.",
     "matiere_modele": "economie-entreprises",
     "importance": "normale",
-    "une": false
+    "une": false,
+    "theme": "Économie et emploi",
+    "theme_origine": "modele"
    },
    {
     "id": "vietnam-seeking-a-trade-deal-unveils-plans-for-919-million-t",
@@ -2381,7 +2491,9 @@
     "en_clair": "Le Vietnam annonce la construction d'une tour Trump de 919 millions de dollars, la plus haute de la ville. Ce projet vise à obtenir un accord commercial avec les États-Unis et à éviter de nouveaux droits de douane.",
     "matiere_modele": "international",
     "importance": "normale",
-    "une": false
+    "une": false,
+    "theme": "Trump et États-Unis",
+    "theme_origine": "modele"
    },
    {
     "id": "why-europe-s-progressive-parties-should-use-strategic-foresi",
@@ -2415,7 +2527,9 @@
     "image": "https://images.theconversation.com/files/776491/original/file-20261206-62-cwhze0.jpg?ixlib=rb-4.1.1&rect=7%2C0%2C5721%2C2860&q=45&auto=format&w=1356&h=668&fit=crop",
     "image_source": "The Conversation France",
     "importance": "normale",
-    "une": false
+    "une": false,
+    "theme": "Extrême droite en Europe",
+    "theme_origine": "modele"
    },
    {
     "id": "projet-starmind-les-scientifiques-s-organisent-pour-empecher",
@@ -2457,7 +2571,9 @@
     "en_clair": "Des scientifiques cherchent à empêcher SpaceX de lancer un million de satellites, approuvé mais contesté. Ce projet menace gravement l'astronomie et la recherche spatiale par la multiplication des objets en orbite.",
     "matiere_modele": "sciences-environnement",
     "importance": "haute",
-    "une": false
+    "une": false,
+    "theme": "Espace et sciences",
+    "theme_origine": "modele"
    },
    {
     "id": "elizabeth-warren-is-back-and-ready-to-take-on-trump-and-corp",
@@ -2498,7 +2614,9 @@
     "en_clair": "La sénatrice démocrate du Massachusetts devrait prendre la tête de la puissante commission bancaire. Elle compte s'attaquer aux risques de l'IA et au recul des régulations sous l'administration Trump.",
     "matiere_modele": "politique-institutions",
     "importance": "normale",
-    "une": false
+    "une": false,
+    "theme": "Trump et États-Unis",
+    "theme_origine": "modele"
    },
    {
     "id": "metro-boulot-compulsions-alimentaires-le-travail-nous-pousse",
@@ -2537,7 +2655,9 @@
     "en_clair": "Certaines contraintes de travail peuvent influencer les comportements alimentaires et favoriser le recours à des aliments riches en gras ou en sucres. Cela soulève la question de l'impact des conditions de travail sur la santé.",
     "matiere_modele": "sciences-environnement",
     "importance": "normale",
-    "une": false
+    "une": false,
+    "theme": "Santé",
+    "theme_origine": "modele"
    },
    {
     "id": "plut-t-que-de-pourchasser-les-oligarques-nous-devons-nous-de",
@@ -2578,7 +2698,9 @@
     "en_clair": "Une économiste appelle à une « pré-distribution » pour corriger les inégalités extrêmes, plutôt que de se focaliser sur la fiscalité des milliardaires. L'enjeu est de repenser les règles qui permettent la constitution de ces fortunes.",
     "matiere_modele": "economie-entreprises",
     "importance": "normale",
-    "une": false
+    "une": false,
+    "theme": "Économie et emploi",
+    "theme_origine": "modele"
    },
    {
     "id": "russia-cites-fake-phone-call-to-nix-european-role-in-peace-t",
@@ -2619,7 +2741,9 @@
     "en_clair": "La Russie cite un appel téléphonique entre des responsables européens, que des experts jugent probablement fabriqué, pour exclure l'Europe des négociations de paix. Cela remet en question le rôle de l'Europe dans la résolution du conflit.",
     "matiere_modele": "international",
     "importance": "haute",
-    "une": false
+    "une": false,
+    "theme": "Ukraine et Russie",
+    "theme_origine": "modele"
    },
    {
     "id": "subway-killing-of-chinese-chef-sparks-anger-in-new-york-and-",
@@ -2662,7 +2786,9 @@
     "en_clair": "Trois adolescents ont été inculpés pour le passage à tabac mortel d'un immigré chinois sur un quai de métro. Pékin a demandé justice pour la victime.",
     "matiere_modele": "international",
     "importance": "normale",
-    "une": false
+    "une": false,
+    "theme": "Justice et sécurité",
+    "theme_origine": "modele"
    },
    {
     "id": "consultation-parent-prof",
@@ -2694,7 +2820,9 @@
     "en_clair": "Une consultation est organisée entre parents et professeurs.",
     "matiere_modele": "politique-institutions",
     "importance": "normale",
-    "une": false
+    "une": false,
+    "theme": "Société et éducation",
+    "theme_origine": "modele"
    },
    {
     "id": "play-and-plain-language-are-among-six-ways-volunteers-suppor",
@@ -2728,7 +2856,9 @@
     "en_clair": "Le jeu et un langage simple font partie des six méthodes utilisées par des bénévoles pour soutenir les enfants endeuillés. Cela compte car près d'un enfant sur treize aux États-Unis perd un parent ou un frère ou une sœur avant 18 ans.",
     "matiere_modele": "sciences-environnement",
     "importance": "normale",
-    "une": false
+    "une": false,
+    "theme": "Société et éducation",
+    "theme_origine": "modele"
    },
    {
     "id": "vaccine-shows-promise-in-helping-dogs-fight-silent-killer",
@@ -2762,7 +2892,9 @@
     "en_clair": "Un vaccin montre des résultats prometteurs contre la maladie de Chagas, qui touche plus de 10 % des chiens dans certaines régions du sud des États-Unis. L'enjeu est de mieux diagnostiquer et traiter cette maladie méconnue des propriétaires.",
     "matiere_modele": "sciences-environnement",
     "importance": "normale",
-    "une": false
+    "une": false,
+    "theme": "Santé",
+    "theme_origine": "modele"
    },
    {
     "id": "a-sent-le-sarrasin-quatre-mois-de-prison-avec-sursis-pour-le",
@@ -2811,7 +2943,9 @@
     "en_clair": "Deux collaborateurs de l'OGC Nice ont été condamnés à quatre mois de prison avec sursis pour des propos racistes tenus au stade Vélodrome. Ils ne font plus partie de l'organisation du club, ce qui montre les conséquences disciplinaires et judiciaires.",
     "matiere_modele": "sport",
     "importance": "normale",
-    "une": false
+    "une": false,
+    "theme": "Justice et sécurité",
+    "theme_origine": "modele"
    },
    {
     "id": "cold-air-pool-at-senj-gahara-in-oku-nikko-reverses-typical-e",
@@ -2845,7 +2979,9 @@
     "en_clair": "Une poche d'air froid à Senjōgahara, dans la région d'Oku-Nikko, inverse les schémas typiques de la phénologie forestière liés à l'altitude. Cela remet en question les modèles habituels de l'impact de la température sur les saisons.",
     "matiere_modele": "sciences-environnement",
     "importance": "normale",
-    "une": false
+    "une": false,
+    "theme": "Climat et météo",
+    "theme_origine": "modele"
    },
    {
     "id": "yasmina-reza-l-enfance-a-la-troisieme-personne",
@@ -2879,7 +3015,9 @@
     "en_clair": "Dans son livre « Nos divertissements sont terminés », Yasmina Reza retrace une histoire familiale marquée par l'exil et les non-dits. Elle dresse le portrait de ses parents et se raconte avec humour acide et mélancolie.",
     "matiere_modele": "culture-divertissement",
     "importance": "normale",
-    "une": false
+    "une": false,
+    "theme": "",
+    "theme_origine": "modele"
    },
    {
     "id": "mother-of-pearl-gives-colorful-clues-to-its-origin",
@@ -2913,7 +3051,9 @@
     "en_clair": "La nacre, utilisée depuis des millénaires pour décorer objets et meubles, fait l'objet de recherches à l'Université de Tokyo. L'enjeu est de comprendre comment cette matière précieuse se forme et d'où elle provient.",
     "matiere_modele": "sciences-environnement",
     "importance": "normale",
-    "une": false
+    "une": false,
+    "theme": "Espace et sciences",
+    "theme_origine": "modele"
    },
    {
     "id": "your-brain-has-a-hidden-filter-that-helps-decide-which-memor",
@@ -2947,7 +3087,9 @@
     "image": "https://www.sciencedaily.com/images/1920/human-brain-anatomy-amygdala.webp",
     "image_source": "ScienceDaily",
     "importance": "normale",
-    "une": false
+    "une": false,
+    "theme": "Espace et sciences",
+    "theme_origine": "modele"
    },
    {
     "id": "sanctions-against-russia-s-shadow-fleet-are-working",
@@ -2981,7 +3123,9 @@
     "en_clair": "Les sanctions occidentales contre la flotte fantôme russe sont efficaces.",
     "matiere_modele": "international",
     "importance": "normale",
-    "une": false
+    "une": false,
+    "theme": "Ukraine et Russie",
+    "theme_origine": "modele"
    },
    {
     "id": "presidentielle-2027-david-lisnard-rebat-les-cartes-de-la-primaire-sauvage-a-droi",
@@ -3001,7 +3145,9 @@
     "en_clair": "David Lisnard modifie la donne dans la course à la présidentielle de 2027. Sa démarche concerne la primaire informelle à droite et au centre.",
     "matiere_modele": "politique-institutions",
     "importance": "normale",
-    "une": false
+    "une": false,
+    "theme": "Présidentielle 2027",
+    "theme_origine": "modele"
    },
    {
     "id": "budget-2027-sebastien-lecornu-en-passe-d-enclencher-une-serie-de-49-3-avec-le-so",
@@ -3021,7 +3167,9 @@
     "en_clair": "Sébastien Lecornu s'apprête à déclencher une série de 49.3 sur le budget 2027. Il bénéficierait du soutien tacite du Rassemblement national.",
     "matiere_modele": "politique-institutions",
     "importance": "normale",
-    "une": false
+    "une": false,
+    "theme": "Budget et impôts",
+    "theme_origine": "modele"
    },
    {
     "id": "le-rn-ne-censurera-probablement-pas-le-budget-2027-les-discussions-entre-le-ps-e",
@@ -3041,7 +3189,9 @@
     "en_clair": "Le Rassemblement national ne devrait pas censurer le budget 2027. Les discussions entre le Parti socialiste et le gouvernement sont bloquées.",
     "matiere_modele": "politique-institutions",
     "importance": "normale",
-    "une": false
+    "une": false,
+    "theme": "Budget et impôts",
+    "theme_origine": "modele"
    },
    {
     "id": "mouvement-lyceen-de-paris-a-grenoble-les-derniers-foyers-de-mobilisation-sous-ha",
@@ -3061,7 +3211,9 @@
     "en_clair": "Les derniers foyers de mobilisation lycéenne sont sous haute tension, de Paris à Grenoble. La situation reste tendue dans ces villes.",
     "matiere_modele": "politique-institutions",
     "importance": "normale",
-    "une": false
+    "une": false,
+    "theme": "Société et éducation",
+    "theme_origine": "modele"
    }
   ],
   "2026-12-06": [
@@ -3106,7 +3258,9 @@
     "image": "https://img.lemde.fr/2026/12/05/500/0/6000/3000/644/322/60/0/db2c0f4_ftp-1-1wjt2mxso11f-6e9faaf3f03b4abfa10f6d9a7ebf46ac-0-5fa2e19853a345978422d38e37b4cbd8.jpg",
     "image_source": "Le Monde",
     "importance": "haute",
-    "une": false
+    "une": false,
+    "theme": "Ukraine et Russie",
+    "theme_origine": "modele"
    },
    {
     "id": "kremlin-seizes-on-implausible-transcript-to-block-europe-fro",
@@ -3151,7 +3305,9 @@
     "image": "https://foreignpolicy.com/wp-content/uploads/2026/12/RussiaUKFrance-GettyImages-2307543163.jpg",
     "image_source": "Foreign Policy",
     "importance": "haute",
-    "une": false
+    "une": false,
+    "theme": "Ukraine et Russie",
+    "theme_origine": "modele"
    },
    {
     "id": "gaia-unveils-two-billion-star-map-of-our-galaxy-and-beyond",
@@ -3177,7 +3333,9 @@
     "note": 0,
     "titre_fr": "Gaia dévoile une carte de deux milliards d'étoiles de notre galaxie et au-delà",
     "importance": "haute",
-    "une": false
+    "une": false,
+    "theme": "Espace et sciences",
+    "theme_origine": "modele"
    },
    {
     "id": "presidentielle-au-havre-jean-luc-melenchon-denonce-un-aligne",
@@ -3220,7 +3378,9 @@
     "en_clair": "Jean-Luc Mélenchon a dénoncé un alignement entre Marine Le Pen et David Lisnard lors d'un meeting au Havre. Il a critiqué l'ultralibéralisme de ce duo et snobé Édouard Philippe.",
     "matiere_modele": "politique-institutions",
     "importance": "haute",
-    "une": false
+    "une": false,
+    "theme": "Présidentielle 2027",
+    "theme_origine": "modele"
    },
    {
     "id": "pakistan-huit-morts-dont-trois-ressortissants-etrangers-lors",
@@ -3265,7 +3425,9 @@
     "image": "https://img.lemde.fr/2026/12/05/215/0/4032/2016/644/322/60/0/42ae0a2_upload-1-uazt3cdiaz8t-ap2376900372177202.jpg",
     "image_source": "Le Monde",
     "importance": "haute",
-    "une": false
+    "une": false,
+    "theme": "",
+    "theme_origine": "modele"
    },
    {
     "id": "donald-trump-nomme-son-ex-conseiller-a-la-securite-gaffeur-m",
@@ -3315,7 +3477,9 @@
     "image": "https://images.euronews.com/articles/stories/10/02/18/20/1200x675_cmsv2_15e65f64-354a-5938-9876-18fef273e1d7-10021820.jpg",
     "image_source": "Euronews",
     "importance": "haute",
-    "une": false
+    "une": false,
+    "theme": "Trump et États-Unis",
+    "theme_origine": "modele"
    },
    {
     "id": "u-s-army-executes-fort-hood-shooter-nidal-hasan-by-firing-sq",
@@ -3348,7 +3512,9 @@
     "note": 0,
     "titre_fr": "L'armée américaine exécute le tireur de Fort Hood Nidal Hasan par peloton d'exécution",
     "importance": "normale",
-    "une": false
+    "une": false,
+    "theme": "Trump et États-Unis",
+    "theme_origine": "modele"
    },
    {
     "id": "highway-tunnel-fire-in-china-kills-26-state-media-reports",
@@ -3389,7 +3555,9 @@
     "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/b9ca/live/5e135f40-f06f-11f1-b723-01dcedbb92b1.jpg",
     "image_source": "BBC World",
     "importance": "normale",
-    "une": false
+    "une": false,
+    "theme": "",
+    "theme_origine": "modele"
    },
    {
     "id": "cuba-condemns-plane-dropping-leaflets-over-violation-of-its-",
@@ -3434,7 +3602,9 @@
     "image": "https://i.guim.co.uk/img/media/ffc7008d27ff90b12c66076f041a6ae1dc7cb443/64_0_1920_1536/master/1920.jpg?width=140&quality=85&auto=format&fit=max&s=a10eb51b470be4e974e79d990807f730",
     "image_source": "The Guardian",
     "importance": "normale",
-    "une": false
+    "une": false,
+    "theme": "",
+    "theme_origine": "modele"
    },
    {
     "id": "christine-lagarde-a-prefere-le-multilateralisme-cultive-du-f",
@@ -3480,7 +3650,9 @@
     "titre_fr": "Christine Lagarde élue à la tête du Forum économique mondial de Davos",
     "en_clair": "Christine Lagarde a été élue présidente du Forum économique mondial de Davos. Elle a préféré le multilatéralisme cultivé de Davos à l'Élysée.",
     "importance": "normale",
-    "une": false
+    "une": false,
+    "theme": "Économie et emploi",
+    "theme_origine": "modele"
    },
    {
     "id": "bruno-retailleau-saisit-le-conseil-constitutionnel-au-sujet-",
@@ -3524,7 +3696,9 @@
     "image": "https://www.touteleurope.eu/wp-content/uploads/2026/12/presidentielle-2027-quelle-Europe-Bruno-Retailleau-1200-1024x683.png",
     "image_source": "Toute l'Europe",
     "importance": "haute",
-    "une": true
+    "une": true,
+    "theme": "Présidentielle 2027",
+    "theme_origine": "modele"
    },
    {
     "id": "the-biggest-revelations-of-jensen-huang-s-week-in-washington",
@@ -3563,7 +3737,9 @@
     "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/8c87/live/b8397c30-ef60-11f1-86a9-4990d1e92fdd.jpg",
     "image_source": "BBC",
     "importance": "normale",
-    "une": false
+    "une": false,
+    "theme": "Intelligence artificielle",
+    "theme_origine": "modele"
    },
    {
     "id": "a-l-assemblee-les-deputes-adoptent-une-resolution-sur-la-rec",
@@ -3607,7 +3783,9 @@
     "image": "https://img.lemde.fr/2026/12/03/40/0/1280/640/644/322/60/0/e7ceef6_upload-1-ri4g0p7ojdfw-hemi-20261203084505-1-933553-4868185-mp4-01-03-40-05-still001.jpg",
     "image_source": "Le Monde",
     "importance": "normale",
-    "une": false
+    "une": false,
+    "theme": "Santé",
+    "theme_origine": "modele"
    },
    {
     "id": "la-victoire-de-la-droite-et-de-l-extreme-droite-en-espagne-s",
@@ -3644,7 +3822,9 @@
     "image": "https://www.franceinfo.fr/pictures/r_67gVJTzvAR-Toch3S511UC-GU/0x520:7936x4984/1500x843/2026/12/04/6b12a855b192a641499194.jpg",
     "image_source": "France Info",
     "importance": "normale",
-    "une": false
+    "une": false,
+    "theme": "Extrême droite en Europe",
+    "theme_origine": "modele"
    },
    {
     "id": "en-bielorussie-un-fran-ais-emprisonne-depuis-avril-sans-accu",
@@ -3679,7 +3859,9 @@
     "titre_fr": "Un Français est détenu en Biélorussie depuis avril sans accusation officielle",
     "en_clair": "Un Français est emprisonné en Biélorussie depuis avril sans qu'aucune accusation officielle ne lui soit notifiée. Ses proches sont sans nouvelles depuis plus d'un mois, ce qui suscite une vive inquiétude.",
     "importance": "normale",
-    "une": false
+    "une": false,
+    "theme": "",
+    "theme_origine": "modele"
    },
    {
     "id": "climat-le-super-el-ni-o-va-continuer-de-bouleverser-la-plane",
@@ -3713,7 +3895,9 @@
     "image": "https://global.unitednations.entermediadb.net/assets/mediadb/services/module/asset/downloads/preset/Collections/Embargoed/2026/08/27-08-2026-Adobe-Stock-drought.jpg/image560x340cropped.jpg",
     "image_source": "Nations unies (fr)",
     "importance": "normale",
-    "une": false
+    "une": false,
+    "theme": "Climat et météo",
+    "theme_origine": "modele"
    },
    {
     "id": "canicule-secheresse-inondations-les-phenomenes-meteorologiqu",
@@ -3751,7 +3935,9 @@
     "image": "https://i.f1g.fr/media/cms/3000x1688_crop/2026/12/03/6d2ba0509b442850c5ca4de6af697fe859f72fac0f43ea1d0ca08d476260de05.jpg",
     "image_source": "Le Figaro",
     "importance": "haute",
-    "une": false
+    "une": false,
+    "theme": "Climat et météo",
+    "theme_origine": "modele"
    },
    {
     "id": "la-commission-europeenne-accuse-meta-de-ne-pas-proteger-les-",
@@ -3789,7 +3975,9 @@
     "image": "https://www.challenges.fr/_ipx/f_jpg&s_1200x630&enlarge_true/cha%2Fstatic%2F2026-12%2FPhoto%20Protected%20Challenges%201.jpg%3FVersionId%3DOnan7avtkmiK5hAM0YHxmDqGxDmWMKCi",
     "image_source": "Challenges",
     "importance": "normale",
-    "une": false
+    "une": false,
+    "theme": "Intelligence artificielle",
+    "theme_origine": "modele"
    },
    {
     "id": "most-detailed-milky-way-map-yet-reveals-hidden-black-holes-a",
@@ -3826,7 +4014,9 @@
     "image": "https://media.nature.com/lw1200/magazine-assets/d41586-026-03929-9/d41586-026-03929-9_54049692.jpg",
     "image_source": "Nature",
     "importance": "normale",
-    "une": false
+    "une": false,
+    "theme": "Espace et sciences",
+    "theme_origine": "modele"
    },
    {
     "id": "minutes-of-the-board-s-discount-rate-meetings-on-october-19-",
@@ -3862,7 +4052,9 @@
     "en_clair": "Les comptes rendus des réunions du conseil sur les taux d'escompte des 19 et 28 octobre 2026 ont été publiés. Une réunion a eu lieu les 28 et 29 octobre 2026.",
     "matiere_modele": "economie-entreprises",
     "importance": "normale",
-    "une": false
+    "une": false,
+    "theme": "Économie et emploi",
+    "theme_origine": "modele"
    },
    {
     "id": "26-2-miles-250-miles-above-earth-nasa-astronaut-to-run-marat",
@@ -3899,7 +4091,9 @@
     "image": "https://i.guim.co.uk/img/media/a8bb6c2dfae55d2b786e2fc5b83c3ca0e5989dbc/0_369_3866_3093/master/3866.jpg?width=140&quality=85&auto=format&fit=max&s=7a0f4a5383ce9ba38bbb51dcc1defe21",
     "image_source": "The Guardian",
     "importance": "normale",
-    "une": false
+    "une": false,
+    "theme": "Espace et sciences",
+    "theme_origine": "modele"
    },
    {
     "id": "chinese-woman-commutes-6-hours-daily-to-sell-yoghurt-on-moun",
@@ -3930,7 +4124,9 @@
     "en_clair": "Une femme chinoise fait six heures de trajet quotidien pour vendre du yaourt en montagne. Elle aime son travail au point de ne pas vouloir l'arrêter.",
     "matiere_modele": "economie-entreprises",
     "importance": "normale",
-    "une": false
+    "une": false,
+    "theme": "",
+    "theme_origine": "modele"
    },
    {
     "id": "les-milliers-de-naufrages-du-dispositif-de-demission-reconve",
@@ -3963,7 +4159,9 @@
     "image": "https://www.franceinfo.fr/pictures/gxL6BuU8dqsS8t9kTQeUAWy0DjE/0x0:2109x1186/1500x843/2026/12/03/6b11579158388567423605.jpg",
     "image_source": "France Info",
     "importance": "normale",
-    "une": false
+    "une": false,
+    "theme": "Économie et emploi",
+    "theme_origine": "modele"
    },
    {
     "id": "reforme-des-retraites-que-proposent-les-candidats-a-la-presi",
@@ -4007,7 +4205,9 @@
     "image": "https://img.lemde.fr/2026/12/04/810/0/6000/3000/644/322/60/0/c30bf98_ftp-1-kun5dj5b1xlq-afp-d9h76y7.jpg",
     "image_source": "Le Monde",
     "importance": "haute",
-    "une": false
+    "une": false,
+    "theme": "Présidentielle 2027",
+    "theme_origine": "modele"
    },
    {
     "id": "how-trump-and-kennedy-have-overruled-f-d-a-scientists-on-pro",
@@ -4044,7 +4244,9 @@
     "image": "https://static01.nyt.com/images/2026/10/07/multimedia/00dc-fda-interefence/00dc-fda-interefence-mediumSquareAt3X-v2.jpg",
     "image_source": "New York Times",
     "importance": "normale",
-    "une": false
+    "une": false,
+    "theme": "Trump et États-Unis",
+    "theme_origine": "modele"
    },
    {
     "id": "affaire-libyenne-nicolas-sarkozy-n-acceptera-jamais-qu-on-l-",
@@ -4081,7 +4283,9 @@
     "image": "https://img.lemde.fr/2025/02/07/661/0/6732/3366/644/322/60/0/c913934_ftp-import-images-1-dqfmyoxpmf7k-5967756-01-06.jpg",
     "image_source": "Le Monde",
     "importance": "normale",
-    "une": false
+    "une": false,
+    "theme": "Justice et sécurité",
+    "theme_origine": "modele"
    },
    {
     "id": "pilot-rescued-after-us-fighter-jet-downed-in-strait-of-hormu",
@@ -4125,7 +4329,9 @@
     "image": "https://images.euronews.com/articles/stories/10/02/17/74/1200x675_cmsv2_6403de10-13fd-5e4d-b41f-a41f8f99d983-10021774.jpg",
     "image_source": "Euronews",
     "importance": "normale",
-    "une": false
+    "une": false,
+    "theme": "Trump et États-Unis",
+    "theme_origine": "modele"
    },
    {
     "id": "les-presidents-de-la-republique-en-chansons-1981-quand-la-ch",
@@ -4157,7 +4363,9 @@
     "image": "https://www.radiofrance.fr/pikapi/images/7ca9cae5-71ee-42e6-a55f-105839fa5117/1200x680",
     "image_source": "France Culture",
     "importance": "normale",
-    "une": false
+    "une": false,
+    "theme": "",
+    "theme_origine": "modele"
    },
    {
     "id": "simulations-reveal-what-governs-particle-motion-as-a-liquid-",
@@ -4188,7 +4396,9 @@
     "image": "https://scx2.b-cdn.net/gfx/news/hires/2026/glass-former.jpg",
     "image_source": "Phys.org",
     "importance": "normale",
-    "une": false
+    "une": false,
+    "theme": "Espace et sciences",
+    "theme_origine": "modele"
    },
    {
     "id": "ancient-brain-region-reveals-an-evolutionary-home-for-divers",
@@ -4219,7 +4429,9 @@
     "image": "https://scx2.b-cdn.net/gfx/news/hires/2026/ancient-brain-region-r.jpg",
     "image_source": "Phys.org",
     "importance": "normale",
-    "une": false
+    "une": false,
+    "theme": "Espace et sciences",
+    "theme_origine": "modele"
    },
    {
     "id": "why-do-animals-investigate-their-dead-horse-study-suggests-a",
@@ -4251,7 +4463,9 @@
     "image": "https://scx2.b-cdn.net/gfx/news/hires/2026/why-do-animals-investi.jpg",
     "image_source": "Phys.org",
     "importance": "normale",
-    "une": false
+    "une": false,
+    "theme": "Espace et sciences",
+    "theme_origine": "modele"
    },
    {
     "id": "how-blood-stem-cells-multiply-while-preserving-their-ability",
@@ -4283,7 +4497,9 @@
     "image": "https://scx2.b-cdn.net/gfx/news/2026/researchers-discover-h-15.jpg",
     "image_source": "Phys.org",
     "importance": "normale",
-    "une": false
+    "une": false,
+    "theme": "Santé",
+    "theme_origine": "modele"
    },
    {
     "id": "nous-payons-des-decennies-de-recession-de-l-enseignement-des",
@@ -4315,7 +4531,9 @@
     "image": "https://img.lemde.fr/2026/11/02/504/0/4032/2016/644/322/60/0/cb52f0f_upload-1-3zaexdd6hgao-maxnewsspecial726932.jpg",
     "image_source": "Le Monde",
     "importance": "normale",
-    "une": false
+    "une": false,
+    "theme": "Société et éducation",
+    "theme_origine": "modele"
    },
    {
     "id": "l-impasse-aux-chimeres-avec-cyril-camus-et-fran-ois-riviere",
@@ -4347,7 +4565,9 @@
     "image": "https://www.radiofrance.fr/pikapi/images/748b1e3c-5bd7-4802-9bdc-48ba1a808beb/1200x680",
     "image_source": "France Culture",
     "importance": "normale",
-    "une": false
+    "une": false,
+    "theme": "",
+    "theme_origine": "modele"
    },
    {
     "id": "julia-vidit-la-pauvrete-est-absente-des-plateaux-comment-rev",
@@ -4379,7 +4599,9 @@
     "image": "https://www.radiofrance.fr/pikapi/images/7734239a-83b3-4602-b9c5-a74e02472db0/1200x680",
     "image_source": "France Culture",
     "importance": "normale",
-    "une": false
+    "une": false,
+    "theme": "Société et éducation",
+    "theme_origine": "modele"
    },
    {
     "id": "on-a-montre-qu-on-savait-faire-la-fete-en-bretagne-les-oppos",
@@ -4417,7 +4639,9 @@
     "en_clair": "Des opposants au Canon français ont manifesté dans le calme à Vannes. Les convives du banquet ont pu participer sans encombre à l’événement.",
     "matiere_modele": "politique-institutions",
     "importance": "normale",
-    "une": false
+    "une": false,
+    "theme": "Société et éducation",
+    "theme_origine": "modele"
    },
    {
     "id": "avec-monsieur-et-les-siens-la-journaliste-emilie-lanez-plong",
@@ -4449,7 +4673,9 @@
     "image": "https://img.lemde.fr/2026/12/03/160/0/1920/960/644/322/60/0/25d903d_upload-1-aq9s2pexyxs4-monsieur-et-les-siens.jpg",
     "image_source": "Le Monde",
     "importance": "normale",
-    "une": false
+    "une": false,
+    "theme": "",
+    "theme_origine": "modele"
    },
    {
     "id": "nearly-10-000-patients-reveal-what-really-works-for-knee-art",
@@ -4481,7 +4707,9 @@
     "image": "https://www.sciencedaily.com/images/1920/knee-joint-pain-woman.webp",
     "image_source": "ScienceDaily",
     "importance": "normale",
-    "une": false
+    "une": false,
+    "theme": "Santé",
+    "theme_origine": "modele"
    },
    {
     "id": "scientists-finally-crack-the-secret-code-of-a-400-year-old-s",
@@ -4513,7 +4741,9 @@
     "image": "https://www.sciencedaily.com/images/1920/ann-francis-treasure-hoard-brass-lock.webp",
     "image_source": "ScienceDaily",
     "importance": "normale",
-    "une": false
+    "une": false,
+    "theme": "Espace et sciences",
+    "theme_origine": "modele"
    },
    {
     "id": "droits-tv-en-ligue-1-quelle-relation-entre-disney-et-les-aut",
@@ -4557,7 +4787,9 @@
     "en_clair": "Disney+ et BeInSports ont déposé une offre pour les droits télévisés de la Ligue 1. La décision de l’appel d’offres a été reportée de plusieurs jours par la Ligue de football professionnel.",
     "matiere_modele": "sport",
     "importance": "haute",
-    "une": false
+    "une": false,
+    "theme": "",
+    "theme_origine": "modele"
    },
    {
     "id": "budget-2027-le-rn-pret-a-laisser-passer-le-projet-de-sebastien-lecornu",
@@ -4577,7 +4809,9 @@
     "en_clair": "Le Rassemblement national se dit prêt à laisser passer le projet de budget 2027 de Sébastien Lecornu.",
     "matiere_modele": "politique-institutions",
     "importance": "normale",
-    "une": false
+    "une": false,
+    "theme": "Budget et impôts",
+    "theme_origine": "modele"
    },
    {
     "id": "l-interminable-chantier-de-la-reforme-du-lycee-en-toile-de-fond-du-mouvement-lyc",
@@ -4597,7 +4831,9 @@
     "en_clair": "Le mouvement lycéen a pour toile de fond le chantier interminable de la réforme du lycée.",
     "matiere_modele": "politique-institutions",
     "importance": "normale",
-    "une": false
+    "une": false,
+    "theme": "Société et éducation",
+    "theme_origine": "modele"
    },
    {
     "id": "affaire-nvidia-le-groupe-reconnait-des-faiblesses-importantes-dans-ses-controles",
@@ -4617,7 +4853,9 @@
     "en_clair": "Nvidia a reconnu des « faiblesses importantes » dans ses contrôles internes. Donald Trump continue de soutenir le dirigeant de l'entreprise, Jensen Huang.",
     "matiere_modele": "economie-entreprises",
     "importance": "normale",
-    "une": false
+    "une": false,
+    "theme": "Intelligence artificielle",
+    "theme_origine": "modele"
    },
    {
     "id": "j-aurais-du-etre-plus-prudent-bouscule-par-les-senateurs-americains-jensen-huang",
@@ -4637,7 +4875,9 @@
     "en_clair": "Bousculé par des sénateurs américains, Jensen Huang a reconnu que les puces Nvidia ont fait l'objet d'un trafic vers la Chine. Il a déclaré : « J'aurais dû être plus prudent ».",
     "matiere_modele": "economie-entreprises",
     "importance": "normale",
-    "une": false
+    "une": false,
+    "theme": "Trump et États-Unis",
+    "theme_origine": "modele"
    },
    {
     "id": "l-arabie-saoudite-accuse-les-houthistes-d-avoir-frappe-le-centre-de-sa-capitale-",
@@ -4657,7 +4897,9 @@
     "en_clair": "L’Arabie saoudite accuse les houthistes d’avoir frappé le centre de sa capitale Riyad, une première.",
     "matiere_modele": "international",
     "importance": "normale",
-    "une": false
+    "une": false,
+    "theme": "Proche-Orient",
+    "theme_origine": "modele"
    }
   ]
  }
