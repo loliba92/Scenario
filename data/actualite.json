@@ -92,8 +92,28 @@
      "The Hindu",
      "Toute l'Europe"
     ],
-    "liens": [],
-    "extraits": [],
+    "liens": [
+     {
+      "source": "BBC World",
+      "url": "https://www.bbc.co.uk/news/articles/cj5y177legd0o?at_medium=RSS&at_campaign=rss",
+      "titre": "Far right takes power in German state for first time since World War Two"
+     },
+     {
+      "source": "The Guardian",
+      "url": "https://www.theguardian.com/world/live/2026/dec/08/saxony-anhalt-germany-afd-far-right-state-government-premier-sweden-zelenskyy-ukraine-finland-europe-latest-news-updates",
+      "titre": "Far-right takes power in German state for first time since second world war as Merz warns of ‘profound turning point’ – as it happened"
+     },
+     {
+      "source": "The Guardian",
+      "url": "https://www.theguardian.com/world/2026/dec/08/far-right-afd-ulrich-siegmund-elected-germany-saxony-anhalt",
+      "titre": "Far-right politician elected as German state premier for first time since 1945"
+     }
+    ],
+    "extraits": [
+     "Germany's chancellor warns of a \"profound turning-point\" after the AfD's Ulrich Siegmund becomes leader of Saxony-Anhalt.",
+     "German chancellor insists ‘liberal democracy is strong’ as AfD’s Ulrich Siegmund elected state premier in Saxony-Anhalt Far-right politician elected as German state premier for first time since 1945 Berlin correspondent",
+     "Chancellor Friedrich Merz calls election of AfD’s Ulrich Siegmund in Saxony-Anhalt a ‘profound turning point’ The far right is to head a German state for the first time since the second world war, after MPs in the easter"
+    ],
     "contexte": "Le 9 décembre 2026, Ulrich Siegmund, candidat de l'Alternative für Deutschland (AfD), a été élu ministre-président de Saxe-Anhalt par le Landtag, une première pour l'extrême droite dans un Land allemand depuis 1945.",
     "recent": "2026-12-08T22:49:28+01:00",
     "date": "2026-12-08",
@@ -103,12 +123,15 @@
      "titre": "Ulrich Siegmund élu en Saxe-Anhalt : l'extrême droite allemande va-t-elle gouverner ?"
     },
     "note": 5,
+    "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/23b4/live/267ecbb0-f316-11f1-88b9-059a8c8889e3.jpg",
+    "image_source": "BBC World",
+    "titre_fr": "L'extrême droite prend la tête d'un Land allemand pour la première fois depuis 1945",
+    "en_clair": "Le parti d'extrême droite AfD a pris le contrôle du Land de Saxe-Anhalt après un vote sous haute tension. Le chancelier allemand qualifie cet événement de « tournant profond ».",
+    "matiere_modele": "international",
     "theme": "Extrême droite en Europe",
     "theme_origine": "modele",
     "importance": "haute",
-    "une": false,
-    "en_clair": "Le 9 décembre 2026, Ulrich Siegmund, candidat de l'Alternative für Deutschland (AfD), a été élu ministre-président de Saxe-Anhalt par le Landtag, une première pour l'extrême droite dans un Land allemand depuis 1945.",
-    "resume_source": true
+    "une": true
    },
    {
     "id": "syrie-deux-ans-apres-la-chute-de-bachar-el-assad-les-attente",
@@ -247,7 +270,7 @@
     "theme": "Trump et États-Unis",
     "theme_origine": "modele",
     "importance": "haute",
-    "une": true
+    "une": false
    },
    {
     "id": "rdc-l-escalade-de-la-violence-rend-presque-impossible-la-lut",
@@ -289,7 +312,7 @@
     "titre_fr": "RDC : l’escalade de la violence rend presque impossible la lutte contre Ebola",
     "en_clair": "La recrudescence des affrontements armés dans l’est de la République démocratique du Congo perturbe gravement la réponse à l’épidémie d’Ebola. Si le conflit ne cesse pas, contenir le virus deviendra impossible.",
     "matiere_modele": "sciences-environnement",
-    "theme": "Santé",
+    "theme": "Épidémie Ebola en RDC",
     "theme_origine": "modele",
     "importance": "haute",
     "une": false
@@ -479,8 +502,8 @@
     "titre_fr": "Apprendre à compter comme un ancien Indo-Européen",
     "en_clair": "Une étude explore comment les humains ont eu besoin de nombres avant les mots, et comment le comptage a évolué. L’histoire de l’écriture a probablement commencé avec des nombres, essentiels pour le commerce et les échanges.",
     "matiere_modele": "sciences-environnement",
-    "theme": "Espace et sciences",
     "theme_origine": "modele",
+    "theme": "",
     "importance": "normale",
     "une": false
    },
@@ -607,7 +630,7 @@
     "titre_fr": "Mouvement lycéen : une sortie de crise au goût amer",
     "en_clair": "La crise lycéenne de 2026 laisse un goût amer, avec des atteintes graves aux biens et aux personnes. Un proviseur appelle l’Éducation nationale à mieux prendre en compte la parole des personnels.",
     "matiere_modele": "politique-institutions",
-    "theme": "Société et éducation",
+    "theme": "Mouvement lycéen",
     "theme_origine": "modele",
     "importance": "normale",
     "une": false
@@ -702,8 +725,8 @@
     "titre_fr": "Le projet de fusion entre Tesla et SpaceX a échoué",
     "en_clair": "Tesla et SpaceX ont mis fin à leurs discussions de fusion, faute d'accord sur leur valorisation respective. Le rapprochement des deux entreprises d'Elon Musk aurait créé un conglomérat de 3 400 milliards de dollars.",
     "matiere_modele": "economie-entreprises",
-    "theme": "Économie et emploi",
     "theme_origine": "modele",
+    "theme": "",
     "importance": "normale",
     "une": false
    },
@@ -918,13 +941,13 @@
     "note": 2,
     "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/21c1/live/ceea5c40-f25a-11f1-96a0-edd3735fea89.jpg",
     "image_source": "BBC World",
-    "titre_fr": "Colère et défi après le meurtre du chef chinois Jacky Liang dans le métro de New York",
-    "theme": "",
+    "titre_fr": "Meurtre d'un chef chinois dans le métro de New York : colère et défi",
+    "en_clair": "Un chef chinois a été battu à mort sur un quai de métro à New York, et trois adolescents sont inculpés. Ce crime ravive la peur parmi les Américains d'origine asiatique, car les violences à leur encontre restent élevées.",
+    "matiere_modele": "international",
     "theme_origine": "modele",
+    "theme": "",
     "importance": "normale",
-    "une": false,
-    "en_clair": "Three teenagers have been charged over the fatal beating of the Chinese immigrant on a subway platform.",
-    "resume_source": true
+    "une": false
    },
    {
     "id": "aston-villa-psg-revivez-le-match-nul-obtenu-a-l-arrachee-par",
@@ -1108,8 +1131,8 @@
     "titre_fr": "Mise à jour de Perseverance : quand on entend des sabots, pensez… aux zèbres",
     "en_clair": "Le rover Perseverance a découvert des rayures sur de minuscules grains sur l'affleurement « Arathusa » en mars 2026. Cette découverte pourrait révéler des informations sur l'histoire géologique de Mars.",
     "matiere_modele": "sciences-environnement",
-    "theme": "Espace et sciences",
     "theme_origine": "modele",
+    "theme": "",
     "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/missions/mars2020/2026/perseverance-rover-updates/Perseverance_sample_Montrose-Pass_Sol-1804_natural-colors.jpg?w=1010&h=1024&fit=clip",
     "image_source": "NASA",
     "importance": "normale",
@@ -1146,8 +1169,8 @@
     "titre_fr": "Sables du temps : ce qu'un seul grain de sable peut révéler sur le passé ancien de la Terre",
     "en_clair": "Un grain de sable peut contenir des indices sur des montagnes disparues et des paysages anciens. Cette approche permet de reconstituer l'histoire géologique de la Terre.",
     "matiere_modele": "sciences-environnement",
-    "theme": "Espace et sciences",
     "theme_origine": "modele",
+    "theme": "",
     "importance": "normale",
     "une": false
    },
@@ -1218,8 +1241,8 @@
     "titre_fr": "Des erreurs d'ADN faites d'ARN pourraient aider les cellules",
     "en_clair": "Des chercheurs suggèrent que certaines erreurs dans l'ADN, composées d'ARN, pourraient être bénéfiques aux cellules. L'ADN stocke l'information génétique tandis que l'ARN aide à la décoder et à réguler son utilisation.",
     "matiere_modele": "sciences-environnement",
-    "theme": "Espace et sciences",
     "theme_origine": "modele",
+    "theme": "",
     "importance": "normale",
     "une": false
    },
@@ -1254,7 +1277,7 @@
     "titre_fr": "Des chercheurs utilisent l'informatique pour étudier la littérature et l'histoire",
     "en_clair": "Des chercheurs emploient l'informatique pour analyser des œuvres littéraires et des cartes historiques. L'étude interroge ce que les humanités peuvent apporter à ces méthodes computationnelles.",
     "matiere_modele": "culture-divertissement",
-    "theme": "Espace et sciences",
+    "theme": "Intelligence artificielle",
     "theme_origine": "modele",
     "importance": "normale",
     "une": false
@@ -1360,7 +1383,7 @@
     "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/one-law-above-all.jpg",
     "image_source": "Phys.org",
     "titre_fr": "Le deuxième principe de la thermodynamique relie l’écoulement des fluides, la gravité newtonienne et l’équation de Schrödinger",
-    "theme": "Espace et sciences",
+    "theme": "",
     "theme_origine": "modele",
     "importance": "normale",
     "une": false,
@@ -1593,7 +1616,7 @@
     "matiere_modele": "sciences-environnement",
     "importance": "haute",
     "une": false,
-    "theme": "Espace et sciences",
+    "theme": "",
     "theme_origine": "modele"
    },
    {
@@ -1850,7 +1873,7 @@
     "matiere_modele": "international",
     "importance": "haute",
     "une": false,
-    "theme": "Santé",
+    "theme": "Épidémie Ebola en RDC",
     "theme_origine": "modele"
    },
    {
@@ -1952,7 +1975,7 @@
     "matiere_modele": "international",
     "importance": "normale",
     "une": false,
-    "theme": "Justice et sécurité",
+    "theme": "",
     "theme_origine": "modele"
    },
    {
@@ -2121,7 +2144,7 @@
     "matiere_modele": "economie-entreprises",
     "importance": "normale",
     "une": false,
-    "theme": "Économie et emploi",
+    "theme": "Budget et impôts",
     "theme_origine": "modele"
    },
    {
@@ -2158,7 +2181,7 @@
     "matiere_modele": "economie-entreprises",
     "importance": "normale",
     "une": false,
-    "theme": "Économie et emploi",
+    "theme": "Budget et impôts",
     "theme_origine": "modele"
    },
    {
@@ -2257,7 +2280,7 @@
     "matiere_modele": "international",
     "importance": "normale",
     "une": false,
-    "theme": "Santé",
+    "theme": "",
     "theme_origine": "modele"
    },
    {
@@ -2351,7 +2374,7 @@
     "matiere_modele": "international",
     "importance": "normale",
     "une": false,
-    "theme": "Justice et sécurité",
+    "theme": "Trump et États-Unis",
     "theme_origine": "modele"
    },
    {
@@ -2441,7 +2464,7 @@
     "matiere_modele": "economie-entreprises",
     "importance": "normale",
     "une": false,
-    "theme": "Économie et emploi",
+    "theme": "",
     "theme_origine": "modele"
    },
    {
@@ -2572,7 +2595,7 @@
     "matiere_modele": "sciences-environnement",
     "importance": "haute",
     "une": false,
-    "theme": "Espace et sciences",
+    "theme": "Projet Starmind",
     "theme_origine": "modele"
    },
    {
@@ -2656,7 +2679,7 @@
     "matiere_modele": "sciences-environnement",
     "importance": "normale",
     "une": false,
-    "theme": "Santé",
+    "theme": "",
     "theme_origine": "modele"
    },
    {
@@ -2699,7 +2722,7 @@
     "matiere_modele": "economie-entreprises",
     "importance": "normale",
     "une": false,
-    "theme": "Économie et emploi",
+    "theme": "",
     "theme_origine": "modele"
    },
    {
@@ -2787,7 +2810,7 @@
     "matiere_modele": "international",
     "importance": "normale",
     "une": false,
-    "theme": "Justice et sécurité",
+    "theme": "",
     "theme_origine": "modele"
    },
    {
@@ -2821,7 +2844,7 @@
     "matiere_modele": "politique-institutions",
     "importance": "normale",
     "une": false,
-    "theme": "Société et éducation",
+    "theme": "",
     "theme_origine": "modele"
    },
    {
@@ -2857,7 +2880,7 @@
     "matiere_modele": "sciences-environnement",
     "importance": "normale",
     "une": false,
-    "theme": "Société et éducation",
+    "theme": "",
     "theme_origine": "modele"
    },
    {
@@ -2893,7 +2916,7 @@
     "matiere_modele": "sciences-environnement",
     "importance": "normale",
     "une": false,
-    "theme": "Santé",
+    "theme": "",
     "theme_origine": "modele"
    },
    {
@@ -2944,7 +2967,7 @@
     "matiere_modele": "sport",
     "importance": "normale",
     "une": false,
-    "theme": "Justice et sécurité",
+    "theme": "",
     "theme_origine": "modele"
    },
    {
@@ -3052,7 +3075,7 @@
     "matiere_modele": "sciences-environnement",
     "importance": "normale",
     "une": false,
-    "theme": "Espace et sciences",
+    "theme": "",
     "theme_origine": "modele"
    },
    {
@@ -3088,7 +3111,7 @@
     "image_source": "ScienceDaily",
     "importance": "normale",
     "une": false,
-    "theme": "Espace et sciences",
+    "theme": "",
     "theme_origine": "modele"
    },
    {
@@ -3212,7 +3235,7 @@
     "matiere_modele": "politique-institutions",
     "importance": "normale",
     "une": false,
-    "theme": "Société et éducation",
+    "theme": "Mouvement lycéen",
     "theme_origine": "modele"
    }
   ],
@@ -3334,7 +3357,7 @@
     "titre_fr": "Gaia dévoile une carte de deux milliards d'étoiles de notre galaxie et au-delà",
     "importance": "haute",
     "une": false,
-    "theme": "Espace et sciences",
+    "theme": "",
     "theme_origine": "modele"
    },
    {
@@ -3651,7 +3674,7 @@
     "en_clair": "Christine Lagarde a été élue présidente du Forum économique mondial de Davos. Elle a préféré le multilatéralisme cultivé de Davos à l'Élysée.",
     "importance": "normale",
     "une": false,
-    "theme": "Économie et emploi",
+    "theme": "",
     "theme_origine": "modele"
    },
    {
@@ -3784,7 +3807,7 @@
     "image_source": "Le Monde",
     "importance": "normale",
     "une": false,
-    "theme": "Santé",
+    "theme": "",
     "theme_origine": "modele"
    },
    {
@@ -4015,7 +4038,7 @@
     "image_source": "Nature",
     "importance": "normale",
     "une": false,
-    "theme": "Espace et sciences",
+    "theme": "",
     "theme_origine": "modele"
    },
    {
@@ -4053,7 +4076,7 @@
     "matiere_modele": "economie-entreprises",
     "importance": "normale",
     "une": false,
-    "theme": "Économie et emploi",
+    "theme": "Budget et impôts",
     "theme_origine": "modele"
    },
    {
@@ -4092,7 +4115,7 @@
     "image_source": "The Guardian",
     "importance": "normale",
     "une": false,
-    "theme": "Espace et sciences",
+    "theme": "",
     "theme_origine": "modele"
    },
    {
@@ -4160,7 +4183,7 @@
     "image_source": "France Info",
     "importance": "normale",
     "une": false,
-    "theme": "Économie et emploi",
+    "theme": "",
     "theme_origine": "modele"
    },
    {
@@ -4284,7 +4307,7 @@
     "image_source": "Le Monde",
     "importance": "normale",
     "une": false,
-    "theme": "Justice et sécurité",
+    "theme": "Affaire libyenne",
     "theme_origine": "modele"
    },
    {
@@ -4397,7 +4420,7 @@
     "image_source": "Phys.org",
     "importance": "normale",
     "une": false,
-    "theme": "Espace et sciences",
+    "theme": "",
     "theme_origine": "modele"
    },
    {
@@ -4430,7 +4453,7 @@
     "image_source": "Phys.org",
     "importance": "normale",
     "une": false,
-    "theme": "Espace et sciences",
+    "theme": "",
     "theme_origine": "modele"
    },
    {
@@ -4464,7 +4487,7 @@
     "image_source": "Phys.org",
     "importance": "normale",
     "une": false,
-    "theme": "Espace et sciences",
+    "theme": "",
     "theme_origine": "modele"
    },
    {
@@ -4498,7 +4521,7 @@
     "image_source": "Phys.org",
     "importance": "normale",
     "une": false,
-    "theme": "Santé",
+    "theme": "",
     "theme_origine": "modele"
    },
    {
@@ -4532,7 +4555,7 @@
     "image_source": "Le Monde",
     "importance": "normale",
     "une": false,
-    "theme": "Société et éducation",
+    "theme": "Crise écoles d'ingénieurs",
     "theme_origine": "modele"
    },
    {
@@ -4600,7 +4623,7 @@
     "image_source": "France Culture",
     "importance": "normale",
     "une": false,
-    "theme": "Société et éducation",
+    "theme": "",
     "theme_origine": "modele"
    },
    {
@@ -4640,7 +4663,7 @@
     "matiere_modele": "politique-institutions",
     "importance": "normale",
     "une": false,
-    "theme": "Société et éducation",
+    "theme": "",
     "theme_origine": "modele"
    },
    {
@@ -4708,7 +4731,7 @@
     "image_source": "ScienceDaily",
     "importance": "normale",
     "une": false,
-    "theme": "Santé",
+    "theme": "",
     "theme_origine": "modele"
    },
    {
@@ -4742,7 +4765,7 @@
     "image_source": "ScienceDaily",
     "importance": "normale",
     "une": false,
-    "theme": "Espace et sciences",
+    "theme": "",
     "theme_origine": "modele"
    },
    {
@@ -4832,7 +4855,7 @@
     "matiere_modele": "politique-institutions",
     "importance": "normale",
     "une": false,
-    "theme": "Société et éducation",
+    "theme": "Mouvement lycéen",
     "theme_origine": "modele"
    },
    {

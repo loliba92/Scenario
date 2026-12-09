@@ -590,6 +590,24 @@ class DoublonsTest(unittest.TestCase):
         self.assertIn("présidentielle de 2027, le budget de l'État", inspect.getsource(vf))
 
 
+class LiensSansMotCommunTest(unittest.TestCase):
+    def test_titre_francais_articles_anglais_garde_un_lien_cliquable(self):
+        """Régression : « En Allemagne, l'extrême droite prend le contrôle… » n'avait aucun lien (source en texte seul)."""
+        c = {"id": "x", "titre_brut": "En Allemagne, l'extrême droite prend le contrôle du Land de Saxe-Anhalt", "medias": ["BBC", "The Guardian"],
+             "domaine": "international", "score": {"total": 90},
+             "articles": [{"source": "BBC World", "titre": "Far right takes power in German state for first time", "lien": "https://www.bbc.co.uk/news/a"},
+                          {"source": "The Guardian — monde", "titre": "Far right AfD wins German state vote", "lien": "https://www.theguardian.com/world/b"}]}
+        liens = a.construire_item(c, [], [], "2026-12-09")["liens"]
+        self.assertTrue(liens)
+        self.assertEqual(liens[0]["url"], "https://www.bbc.co.uk/news/a")
+
+    def test_article_sans_rapport_toujours_ecarte(self):
+        c = {"id": "x", "titre_brut": "Le budget de la France adopté par les députés", "medias": ["Le Monde"], "domaine": "france", "score": {"total": 90},
+             "articles": [{"source": "Le Monde", "titre": "Le budget de la France adopté par les députés", "lien": "https://exemple.fr/1"},
+                          {"source": "BBC", "titre": "Volcano erupts in Iceland", "lien": "https://exemple.fr/2"}]}
+        self.assertEqual([l["url"] for l in a.construire_item(c, [], [], "2026-12-09")["liens"]], ["https://exemple.fr/1"])
+
+
 class SitemapTest(unittest.TestCase):
     def test_met_a_jour_la_date(self):
         s = "<url>\n<loc>https://lesscenarios.fr/actualite.html</loc>\n<lastmod>2026-12-01</lastmod>\n</url>"

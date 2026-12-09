@@ -272,6 +272,13 @@ def articles_du_sujet(cand: dict) -> list[dict]:
         t = (a.get("titre") or "").strip()
         if t == brut or (cles & mots_cles(t)):
             gardes.append(a)
+    if not gardes:
+        # Titre de la veille en français, articles en anglais : aucun mot en commun. On garde alors le premier article du
+        # groupe (celui dont vient le sujet) et ceux qui partagent un mot significatif avec lui, plutôt que de ne montrer aucun lien.
+        arts = [a for a in cand.get("articles", []) if (a.get("titre") or "").strip()]
+        if arts:
+            ref = mots_cles(arts[0]["titre"])
+            gardes = [arts[0]] + [a for a in arts[1:] if ref & mots_cles(a["titre"])]
     return gardes
 
 
@@ -693,9 +700,10 @@ def expliquer(donnees: dict, appel=None, appel_verif=None, journal=print) -> int
     return faits
 
 
-def classer_themes(donnees: dict, avec_modele: bool = True, ecrire: bool = True, appel=None) -> dict:
-    """Classe chaque actualité dans un thème de la liste fixe (modèle, puis mots-clés à défaut) et met à jour le décompte
-    quotidien data/themes.json. Un même sujet vu plusieurs jours n'est classé qu'une fois. Ne lève jamais."""
+def classer_themes(donnees: dict, avec_modele: bool = True, ecrire: bool = True, appel=None) -> tuple[dict, dict]:
+    """Classe chaque actualité dans un thème (modèle, puis mots-clés à défaut), crée les thèmes nouveaux au registre et met à jour le
+    décompte quotidien data/themes.json. Un même sujet vu plusieurs jours n'est classé qu'une fois. Ne lève jamais.
+    Renvoie (historique des thèmes, registre des thèmes)."""
     par_id: dict[str, dict] = {}
     for j in sorted(donnees["jours"]):
         for it in donnees["jours"][j]:
@@ -705,16 +713,18 @@ def classer_themes(donnees: dict, avec_modele: bool = True, ecrire: bool = True,
             appel = _appel_modele(MODELE, os.environ["OPENROUTER_API_KEY"])
         except Exception as err:        # noqa: BLE001
             print(f"Thèmes : modèle indisponible ({type(err).__name__}) : mots-clés seulement.")
-    bilan = themes.attribuer(list(par_id.values()), appel)
+    registre = themes.charger_registre()
+    bilan = themes.attribuer(list(par_id.values()), appel, registre=registre, aujourdhui=donnees["genere_le"])
     for j in donnees["jours"].values():
         for it in j:
             src = par_id[it["id"]]
             it["theme"], it["theme_origine"] = src.get("theme", ""), src.get("theme_origine", "mots-cles")
-    print(f"Thèmes attribués : {bilan['modele']} par le modèle, {bilan['mots_cles']} par mots-clés")
+    print(f"Thèmes attribués : {bilan['modele']} par le modèle, {bilan['mots_cles']} par mots-clés ; thèmes créés : {bilan['nouveaux']}")
     unique = actualites_uniques(donnees)
     if not ecrire:
-        return {"jours": themes.compter(unique, donnees["genere_le"])}
-    return themes.maj_historique(unique, donnees["genere_le"])
+        return {"jours": themes.compter(unique, donnees["genere_le"])}, registre
+    themes.ecrire_registre(registre)
+    return themes.maj_historique(unique, donnees["genere_le"]), registre
 
 
 def coupe_phrase(t: str, maxi: int) -> str:
@@ -1126,7 +1136,7 @@ def titre_section(texte: str, n: int, ident: str) -> str:
     return f'<h3 class="actu-sec-t" id="{ident}">{e(texte)} <span class="n">{n}</span></h3>'
 
 
-def rendre_contenu(donnees: dict, histo_themes: dict | None = None) -> str:
+def rendre_contenu(donnees: dict, histo_themes: dict | None = None, registre_themes: dict | None = None) -> str:
     aujourdhui = date_iso(donnees["genere_le"])
     unique = actualites_uniques(donnees)
     analyse_themes = themes.analyse(histo_themes or {"jours": themes.compter(unique, donnees["genere_le"])}, donnees["genere_le"])
@@ -1158,7 +1168,7 @@ def rendre_contenu(donnees: dict, histo_themes: dict | None = None) -> str:
                  + ('<div class="nw-grille nw-top">' + "".join(carte(it, aujourdhui, rang=n) for n, it in enumerate(top[1:], 2)) + "</div>" if len(top) > 1 else "")
                  + "</div></section>")
 
-    h.append(themes.bloc_html(analyse_themes, actualites_uniques(donnees), lambda it: it.get("titre_fr") or it["titre"]))
+    h.append(themes.bloc_html(analyse_themes, actualites_uniques(donnees), lambda it: it.get("titre_fr") or it["titre"], registre_themes))
     h.append('<section class="actu-bloc" id="le-fil" aria-labelledby="t-fil"><div class="wrap">')
     h.append('<h2 class="actu-label" id="t-fil">Les autres actualités</h2>')
     niveaux = [niveau_importance(it) for it in tous]
@@ -1408,7 +1418,7 @@ CSS_PAGE = """
 
   /* Sections et jours */
   .actu-sec{ margin-top:22px; scroll-margin-top:84px; }
-  .actu-sec[hidden], .actu-jour[hidden], .nw[hidden], .nw-reste[hidden]{ display:none; }
+  .actu-sec[hidden], .actu-jour[hidden], .nw[hidden], .nw-reste[hidden]{ display:none !important; }
   .actu-sec-t{ font-family:"JetBrains Mono",monospace; font-size:.72rem; font-weight:600; letter-spacing:.1em; text-transform:uppercase; color:var(--gold); margin:0 0 12px; }
   .actu-sec-t .n, .actu-jour-t .n{ color:var(--paper-dim); margin-left:6px; font-weight:500; }
   .actu-jour + .actu-jour{ margin-top:18px; }
@@ -1547,7 +1557,7 @@ CSS_PAGE = """
 """
 
 
-def rendre_page(donnees: dict, histo_themes: dict | None = None) -> str:
+def rendre_page(donnees: dict, histo_themes: dict | None = None, registre_themes: dict | None = None) -> str:
     gabarit = GABARIT.read_text(encoding="utf-8")
     d = date_iso(donnees["genere_le"])
     titre = "L'actualité du jour expliquée, avec les scénarios associés — Scénario"
@@ -1557,7 +1567,7 @@ def rendre_page(donnees: dict, histo_themes: dict | None = None) -> str:
     for cle, val in (("{{TITRE}}", titre), ("{{DESCRIPTION}}", description), ("{{URL}}", URL)):
         page = page.replace(cle, e(val))
     page = page.replace("{{CSS_PAGE}}", CSS_PAGE + themes.CSS).replace("{{JSONLD}}", json_ld(donnees))
-    return page.replace("{{CONTENU}}", rendre_contenu(donnees, histo_themes))
+    return page.replace("{{CONTENU}}", rendre_contenu(donnees, histo_themes, registre_themes))
 
 
 def maj_sitemap(texte: str, jour: str) -> str:
@@ -1585,7 +1595,7 @@ def main(argv=None) -> int:
         n = expliquer(donnees)
         print(f"Explications obtenues : {n}")
     toujours_un_resume(donnees)
-    histo_themes = classer_themes(donnees, avec_modele=not args.sans_modele and not args.dry_run, ecrire=not args.dry_run)
+    histo_themes, registre_themes = classer_themes(donnees, avec_modele=not args.sans_modele and not args.dry_run, ecrire=not args.dry_run)
     if not args.dry_run:
         print(f"Photos ajoutées depuis les pages des articles : {completer_images(donnees)}")
         try:
@@ -1604,7 +1614,7 @@ def main(argv=None) -> int:
     if args.dry_run:
         return 0
     HISTORIQUE.write_text(json.dumps(donnees, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-    SORTIE.write_text(rendre_page(donnees, histo_themes), encoding="utf-8")
+    SORTIE.write_text(rendre_page(donnees, histo_themes, registre_themes), encoding="utf-8")
     EXPORT.write_text(json.dumps(export_plat(donnees), ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     if SITEMAP.exists():
         SITEMAP.write_text(maj_sitemap(SITEMAP.read_text(encoding="utf-8"), donnees["genere_le"]), encoding="utf-8")

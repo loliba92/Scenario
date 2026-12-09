@@ -21,12 +21,12 @@
  },
  {
   "id": "anger-and-defiance-over-murder-of-chinese-chef-jacky-liang-o",
-  "titre": "Colère et défi après le meurtre du chef chinois Jacky Liang dans le métro de New York",
+  "titre": "Meurtre d'un chef chinois dans le métro de New York : colère et défi",
   "titre_presse": "Anger and defiance over murder of Chinese chef Jacky Liang on New York subway",
   "domaine": "International",
   "domaine_slug": "international",
   "date": "2026-12-09",
-  "resume": "Three teenagers have been charged over the fatal beating of the Chinese immigrant on a subway platform.",
+  "resume": "Un chef chinois a été battu à mort sur un quai de métro à New York, et trois adolescents sont inculpés. Ce crime ravive la peur parmi les Américains d'origine asiatique, car les violences à leur encontre restent élevées.",
   "source": "BBC, Rolling Stone, Straits Times",
   "liens": [
    "https://www.bbc.co.uk/news/articles/cj5y175vxe9ko?at_medium=RSS&at_campaign=rss",
@@ -53,7 +53,7 @@
   "liens": [
    "https://www.bbc.co.uk/news/articles/cm3wg2131z7yo?at_medium=RSS&at_campaign=rss"
   ],
-  "une": true,
+  "une": false,
   "importance": "haute",
   "importance_note": 4,
   "scenario_existe": false,
@@ -208,15 +208,19 @@
  },
  {
   "id": "en-allemagne-l-extreme-droite-prend-le-contr-le-du-land-de-s",
-  "titre": "En Allemagne, l’extrême droite prend le contrôle du Land de Saxe-Anhalt après un vote sous haute tension",
+  "titre": "L'extrême droite prend la tête d'un Land allemand pour la première fois depuis 1945",
   "titre_presse": "En Allemagne, l’extrême droite prend le contrôle du Land de Saxe-Anhalt après un vote sous haute tension",
   "domaine": "International",
   "domaine_slug": "international",
   "date": "2026-12-08",
-  "resume": "Le 9 décembre 2026, Ulrich Siegmund, candidat de l'Alternative für Deutschland (AfD), a été élu ministre-président de Saxe-Anhalt par le Landtag, une première pour l'extrême droite dans un Land allemand depuis 1945.",
+  "resume": "Le parti d'extrême droite AfD a pris le contrôle du Land de Saxe-Anhalt après un vote sous haute tension. Le chancelier allemand qualifie cet événement de « tournant profond ».",
   "source": "BBC, Courrier international, Deutsche Welle",
-  "liens": [],
-  "une": false,
+  "liens": [
+   "https://www.bbc.co.uk/news/articles/cj5y177legd0o?at_medium=RSS&at_campaign=rss",
+   "https://www.theguardian.com/world/live/2026/dec/08/saxony-anhalt-germany-afd-far-right-state-government-premier-sweden-zelenskyy-ukraine-finland-europe-latest-news-updates",
+   "https://www.theguardian.com/world/2026/dec/08/far-right-afd-ulrich-siegmund-elected-germany-saxony-anhalt"
+  ],
+  "une": true,
   "importance": "haute",
   "importance_note": 5,
   "scenario_existe": false,
