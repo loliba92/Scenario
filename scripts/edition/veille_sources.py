@@ -158,6 +158,30 @@ Variety|https://variety.com/feed/|actu|C|en|US
 The Hollywood Reporter|https://www.hollywoodreporter.com/feed/|actu|C|en|US
 Rolling Stone|https://www.rollingstone.com/feed/|actu|C|en|US
 Pitchfork|https://pitchfork.com/feed/feed-news/rss|actu|C|en|US
+# --- Ajouts du 9 décembre 2026 : liste du propriétaire (tech, numérique, économie), flux testés ---
+Le Monde — en continu|https://www.lemonde.fr/rss/en_continu.xml|actu|T|fr|FR
+Next (ex-Next INpact)|https://next.ink/feed|actu|SU|fr|FR
+Korben|https://korben.info/feed|actu|SU|fr|FR
+Frandroid|https://www.frandroid.com/feed|actu|SU|fr|FR
+Journal du Geek|https://www.journaldugeek.com/feed|actu|SU|fr|FR
+01net|https://www.01net.com/feed|actu|SU|fr|FR
+Presse-Citron|https://www.presse-citron.net/feed|actu|SUE|fr|FR
+PhonAndroid|https://www.phonandroid.com/feed|actu|SU|fr|FR
+Be Geek|https://www.begeek.fr/feed|actu|SU|fr|FR
+FrenchWeb|https://www.frenchweb.fr/feed|actu|SE|fr|FR
+TechCrunch|https://techcrunch.com/feed/|actu|SUE|en|US
+Engadget|https://www.engadget.com/rss.xml|actu|SU|en|US
+TechRadar|https://www.techradar.com/rss|actu|SU|en|GB
+Gizmodo|https://gizmodo.com/rss|actu|SU|en|US
+9to5Google|https://9to5google.com/feed/|actu|SU|en|US
+The Hacker News (cybersécurité)|https://feeds.feedburner.com/TheHackersNews|actu|SU|en|US
+OpenAI News|https://openai.com/news/rss.xml|recherche|SU|en|US
+Nature Communications|https://feeds.nature.com/ncomms/rss/current|recherche|S|en|GB
+New York Times — une|https://rss.nytimes.com/services/xml/rss/nyt/HomePage.xml|actu|T|en|US
+Wall Street Journal — monde|https://feeds.content.dowjones.io/public/rss/RSSWorldNews|actu|G|en|US
+Wall Street Journal — marchés|https://feeds.content.dowjones.io/public/rss/RSSMarketsMain|actu|E|en|US
+Business Insider|https://www.businessinsider.com/rss|actu|E|en|US
+Axios|https://api.axios.com/feed/top/|actu|T|en|US
 # --- Ajouts du 9 décembre 2026 : Europe, Asie, Océanie, Afrique, Amérique du Nord (flux testés, lus par l'analyseur réel) ---
 Euractiv|https://www.euractiv.com/feed/|actu|GE|en|EU
 Euronews (fr)|https://fr.euronews.com/rss?format=mrss|actu|TG|fr|EU
