@@ -33,8 +33,9 @@ MIN_SUJETS_THEME = 3       # un thème n'est montré qu'à partir de ce nombre d
 NB_THEMES = 10             # thèmes montrés au plus
 CONSERVATION_JOURS = 90
 LOT = 25
-VERSION_CLASSEMENT = 2     # 2 : culture et sport peuvent entrer dans des thèmes larges ; les sujets « sans thème » de ces domaines sont revus une fois
+VERSION_CLASSEMENT = 3     # 3 : le fond l'emporte sur le décor (culture et sport) ; les sujets légers déplacés ou sans thème sont revus une fois
 DOMAINES_LARGES = ("culture-divertissement", "sport")
+THEMES_LARGES = ("Cinéma et séries", "Musique", "Livres et théâtre", "Football", "Autres sports")
 
 # Thèmes de départ (libellé, explication, mots-clés de repli sans modèle). Les autres thèmes naissent de l'actualité.
 THEMES: list[tuple[str, str, str]] = [
@@ -161,6 +162,8 @@ def prompt_themes(lot: list[dict], reg: dict[str, dict] | None = None) -> str:
         "sont interdits, tout comme leurs variantes (« Santé publique », « Espace et astronomie »). Si tu ne peux pas nommer l'histoire précise, "
         "réponds \"aucun\".\n"
         "3. Culture et sport : si le sujet relève d'un thème large connu (cinéma et séries, musique, livres et théâtre, football, autres sports), renvoie ce thème. "
+        "Le fond l'emporte sur le décor : un sujet dont le fond est la justice, le racisme, la violence ou la politique (même s'il a lieu dans un stade ou "
+        "dans le monde du spectacle) ne va jamais dans ces thèmes de culture ou de sport ; classe-le dans un thème de société ou de politique, ou réponds \"aucun\". "
         "Pour un fait vraiment isolé qui n'entre dans aucun thème (fait divers local, personnalité sans rapport avec ces thèmes), réponds \"aucun\".\n"
         "N'invente pas deux noms pour le même sujet : regarde d'abord les thèmes connus et ceux que tu viens de créer dans cette réponse.\n\n"
         "Réponds par un JSON : {\"items\": [{\"id\": \"...\", \"theme\": \"...\", \"explication\": \"... (seulement pour un nouveau thème)\"}]} "
@@ -175,7 +178,8 @@ def attribuer(items: list[dict], appel=None, journal=print, registre: dict | Non
     reg = registre if registre is not None else charger_registre()
     bilan = {"modele": 0, "mots_cles": 0, "nouveaux": 0}
     a_faire = [it for it in items if it.get("theme_origine") != "modele" or (it.get("theme") and it["theme"] not in reg)
-               or (not it.get("theme") and it.get("domaine") in DOMAINES_LARGES and it.get("theme_v") != VERSION_CLASSEMENT)]
+               or (not it.get("theme") and it.get("domaine") in DOMAINES_LARGES and it.get("theme_v") != VERSION_CLASSEMENT)
+               or (it.get("theme") in THEMES_LARGES and it.get("domaine") not in DOMAINES_LARGES and it.get("theme_v") != VERSION_CLASSEMENT)]    # rubrique revue : le thème léger ne tient plus
     if appel is not None:
         for debut in range(0, len(a_faire), LOT):
             lot = a_faire[debut:debut + LOT]

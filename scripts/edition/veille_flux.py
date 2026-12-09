@@ -477,7 +477,8 @@ def prompt_problematique(candidats, aujourdhui, existants=(), forcer=False):
         "Sois sévère : la plupart des articles du jour valent 1 ou 2. Exceptions : un sondage, une décision ou une annonce qui "
         "touche la présidentielle de 2027, le budget de l'État ou le fonctionnement des institutions françaises vaut au moins 3, "
         "même si peu de médias le reprennent ; il vaut 4 quand il change le rapport de force entre les favoris (par exemple "
-        "un sondage qui donne un favori battu au second tour). Juge le poids de l'information si elle se confirme, pas seulement "
+        "un sondage qui donne un favori battu au second tour). Le fond l'emporte sur le décor : une condamnation pour racisme, une violence ou "
+        "une affaire de justice vaut plus qu'un résultat sportif ou une sortie culturelle, même si elle a lieu dans un stade ou sur une scène. Juge le poids de l'information si elle se confirme, pas seulement "
         "le bruit qu'elle fait aujourd'hui.",
         "- Si 'importance' vaut 4 ou 5 : 'retenu' DOIT être true. Cherche la problématique à issue ouverte la plus solide "
         "(une conséquence à venir, une décision attendue, un seuil, une échéance), même si le fait de départ est un événement "
