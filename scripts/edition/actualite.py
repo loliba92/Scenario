@@ -1155,7 +1155,7 @@ def rendre_contenu(donnees: dict, histo_themes: dict | None = None, registre_the
     h = ['<main id="contenu">',
          '<section class="hero actu-hero"><div class="wrap">',
          '<p class="actu-label">Ce que dit la presse</p>',
-         "<h1>L'actualité</h1>",
+         "<h1>L'actualité par Scénario</h1>",
          '<p class="actu-sous">Les sujets du jour en deux phrases. Quand Scénario en tire une édition, vous la trouvez ici.</p>',
          f'<p class="actu-maj"><time datetime="{e(donnees["genere_le"])}">{e(jour_complet(aujourdhui))}</time> · '
          f'{e(f"{int(sources.get("articles_lus") or 0):,}".replace(",", " "))} articles lus</p>',
