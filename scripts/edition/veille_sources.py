@@ -158,6 +158,67 @@ Variety|https://variety.com/feed/|actu|C|en|US
 The Hollywood Reporter|https://www.hollywoodreporter.com/feed/|actu|C|en|US
 Rolling Stone|https://www.rollingstone.com/feed/|actu|C|en|US
 Pitchfork|https://pitchfork.com/feed/feed-news/rss|actu|C|en|US
+# --- Ajouts du 9 décembre 2026 : liste du propriétaire (tech, numérique, économie), flux testés ---
+Le Monde — en continu|https://www.lemonde.fr/rss/en_continu.xml|actu|T|fr|FR
+Next (ex-Next INpact)|https://next.ink/feed|actu|SU|fr|FR
+Korben|https://korben.info/feed|actu|SU|fr|FR
+Frandroid|https://www.frandroid.com/feed|actu|SU|fr|FR
+Journal du Geek|https://www.journaldugeek.com/feed|actu|SU|fr|FR
+01net|https://www.01net.com/feed|actu|SU|fr|FR
+Presse-Citron|https://www.presse-citron.net/feed|actu|SUE|fr|FR
+PhonAndroid|https://www.phonandroid.com/feed|actu|SU|fr|FR
+Be Geek|https://www.begeek.fr/feed|actu|SU|fr|FR
+FrenchWeb|https://www.frenchweb.fr/feed|actu|SE|fr|FR
+TechCrunch|https://techcrunch.com/feed/|actu|SUE|en|US
+Engadget|https://www.engadget.com/rss.xml|actu|SU|en|US
+TechRadar|https://www.techradar.com/rss|actu|SU|en|GB
+Gizmodo|https://gizmodo.com/rss|actu|SU|en|US
+9to5Google|https://9to5google.com/feed/|actu|SU|en|US
+The Hacker News (cybersécurité)|https://feeds.feedburner.com/TheHackersNews|actu|SU|en|US
+OpenAI News|https://openai.com/news/rss.xml|recherche|SU|en|US
+Blog de Claude (Anthropic)|https://claude.com/blog/rss.xml|actu|SU|en|US
+Nature Communications|https://feeds.nature.com/ncomms/rss/current|recherche|S|en|GB
+New York Times — une|https://rss.nytimes.com/services/xml/rss/nyt/HomePage.xml|actu|T|en|US
+Wall Street Journal — monde|https://feeds.content.dowjones.io/public/rss/RSSWorldNews|actu|G|en|US
+Wall Street Journal — marchés|https://feeds.content.dowjones.io/public/rss/RSSMarketsMain|actu|E|en|US
+Business Insider|https://www.businessinsider.com/rss|actu|E|en|US
+Axios|https://api.axios.com/feed/top/|actu|T|en|US
+# --- Ajouts du 9 décembre 2026 : Europe, Asie, Océanie, Afrique, Amérique du Nord (flux testés, lus par l'analyseur réel) ---
+Euractiv|https://www.euractiv.com/feed/|actu|GE|en|EU
+Euronews (fr)|https://fr.euronews.com/rss?format=mrss|actu|TG|fr|EU
+The Telegraph|https://www.telegraph.co.uk/rss.xml|actu|T|en|GB
+Sky News — monde|https://feeds.skynews.com/feeds/rss/world.xml|actu|G|en|GB
+Politico Europe|https://www.politico.eu/feed/|actu|GE|en|EU
+RTE (Irlande)|https://www.rte.ie/feeds/rss/?index=/news/|actu|T|en|IE
+DutchNews (Pays-Bas)|https://www.dutchnews.nl/feed/|actu|G|en|NL
+ANSA (Italie, en anglais)|https://www.ansa.it/english/news/english_nr_rss.xml|actu|T|en|IT
+El País (Espagne, en anglais)|https://feeds.elpais.com/mrss-s/pages/ep/site/english.elpais.com/portada|actu|T|en|ES
+Notes from Poland|https://notesfrompoland.com/feed/|actu|G|en|PL
+Kyiv Independent|https://kyivindependent.com/feed/rss/|actu|G|en|UA
+RTBF (Belgique)|https://rss.rtbf.be/article/rss/highlight_rtbf_info.xml|actu|T|fr|BE
+La Libre (Belgique)|https://www.lalibre.be/arc/outboundfeeds/rss/?outputType=xml|actu|T|fr|BE
+RTS (Suisse)|https://www.rts.ch/info/monde/?format=rss/news|actu|G|fr|CH
+Yonhap (Corée du Sud)|https://en.yna.co.kr/RSS/news.xml|actu|G|en|KR
+Korea Times|https://www.koreatimes.co.kr/www/rss/world.xml|actu|G|en|KR
+Channel NewsAsia (Singapour)|https://www.channelnewsasia.com/rssfeeds/8395986|actu|G|en|SG
+Times of India|https://timesofindia.indiatimes.com/rssfeedstopstories.cms|actu|T|en|IN
+Hindustan Times — monde|https://www.hindustantimes.com/feeds/rss/world-news/rssfeed.xml|actu|G|en|IN
+NDTV (Inde)|https://feeds.feedburner.com/ndtvnews-top-stories|actu|T|en|IN
+Dawn (Pakistan)|https://www.dawn.com/feeds/home|actu|G|en|PK
+Bangkok Post (Thaïlande)|https://www.bangkokpost.com/rss/data/topstories.xml|actu|G|en|TH
+Rappler (Philippines)|https://www.rappler.com/feed/|actu|G|en|PH
+The Diplomat|https://thediplomat.com/feed/|fond|G|en|US
+Asia Times|https://asiatimes.com/feed/|fond|G|en|HK
+ABC Australie|https://www.abc.net.au/news/feed/51120/rss.xml|actu|T|en|AU
+Sydney Morning Herald|https://www.smh.com.au/rss/feed.xml|actu|T|en|AU
+Stuff (Nouvelle-Zélande)|https://www.stuff.co.nz/rss|actu|T|en|NZ
+Haaretz (Israël)|https://www.haaretz.com/srv/haaretz-latest-headlines|actu|G|en|IL
+Daily Maverick (Afrique du Sud)|https://www.dailymaverick.co.za/dmrss/|actu|G|en|ZA
+Jeune Afrique|https://www.jeuneafrique.com/feed/|actu|G|fr|FR
+Le Devoir (Québec)|https://www.ledevoir.com/rss/manchettes.xml|actu|T|fr|CA
+Radio-Canada|https://ici.radio-canada.ca/rss/4159|actu|T|fr|CA
+The Globe and Mail (Canada)|https://www.theglobeandmail.com/arc/outboundfeeds/rss/category/world/|actu|G|en|CA
+Buenos Aires Times|https://www.batimes.com.ar/feed|actu|G|en|AR
 Google News — à la une|https://news.google.com/rss?hl=fr&gl=FR&ceid=FR:fr|actu|T|fr|FR
 Google News — sport|https://news.google.com/rss/search?q=sport&hl=fr&gl=FR&ceid=FR:fr|actu|P|fr|FR
 Google News — culture|https://news.google.com/rss/search?q=culture+cin%C3%A9ma+musique&hl=fr&gl=FR&ceid=FR:fr|actu|C|fr|FR
