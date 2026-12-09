@@ -1,9 +1,13 @@
   /* ---- Accueil « éditorial » (proposition A choisie le 7 décembre 2026) : dernier scénario, actualité | signaux, précédents ---- */
   #dernier-scenario, #actualite-accueil, #a-venir, #dernieres-editions{ scroll-margin-top:124px; }   /* sous l'en-tête collant (110 px) */
   section.featured-article#dernier-scenario{ padding:30px 0 34px; border-top:0; }
-  .hs-une{ display:grid; grid-template-columns:1.05fr 1fr; gap:32px; align-items:center; }
-  .hs-img{ display:block; }
-  .hs-img img{ width:100%; aspect-ratio:4/3; object-fit:cover; border-radius:14px; display:block; }
+  /* Photo du sujet en fond du bloc, sur toute la largeur, sous un voile sombre qui garde le texte lisible (9 décembre 2026) */
+  section.featured-article#dernier-scenario{ position:relative; overflow:hidden; isolation:isolate; padding:56px 0 60px; }
+  .hs-une{ display:block; }
+  .hs-img{ position:absolute; inset:0; z-index:-1; display:block; }
+  .hs-img img{ width:100%; height:100%; object-fit:cover; object-position:50% 40%; display:block; }
+  .hs-img::after{ content:""; position:absolute; inset:0; background:linear-gradient(90deg, rgba(16,21,28,.96) 0%, rgba(16,21,28,.88) 42%, rgba(16,21,28,.45) 100%); }
+  .hs-corps{ max-width:36rem; }
   .hs-corps .hs-lab{ color:var(--gold); margin:0 0 10px; font-size:.72rem; }
   .hs-meta{ font-family:"JetBrains Mono",monospace; font-size:.68rem; letter-spacing:.08em; text-transform:uppercase; color:var(--paper-dim); margin:0 0 8px; }
   .hs-titre{ font-family:"Fraunces",Georgia,serif; font-weight:600; font-size:2.2rem; line-height:1.12; margin:0 0 12px; text-wrap:balance; }
@@ -47,8 +51,9 @@
 
   @media (max-width:760px){
     #dernier-scenario, #actualite-accueil, #a-venir, #dernieres-editions{ scroll-margin-top:16px; }   /* en-tête non collant sur téléphone */
-    section.featured-article#dernier-scenario{ padding:20px 0 28px; }
-    .hs-une, .home-duo-grille{ grid-template-columns:1fr; gap:22px; }
+    section.featured-article#dernier-scenario{ padding:28px 0 32px; }
+    .hs-img::after{ background:linear-gradient(180deg, rgba(16,21,28,.82) 0%, rgba(16,21,28,.92) 100%); }
+    .home-duo-grille{ grid-template-columns:1fr; gap:34px; }
     .home-duo-grille{ gap:34px; }
     .hs-titre{ font-size:1.65rem; }
     .hp-liste{ grid-template-columns:1fr 1fr; gap:14px; }

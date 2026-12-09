@@ -7,7 +7,7 @@
  * l'adresse de ce fichier, ce qui fonctionne aussi bien depuis la racine
  * que depuis archives/, hebdo/ ou en/.
  *
- * 4 onglets directs en français (Accueil, Actualité, Éditions, À venir) + « Plus » (5 éléments ; 4 onglets + « Plus » en anglais)
+ * 4 onglets directs en français (Accueil, Actualité, Éditions, Signaux) + « Plus » (5 éléments ; 4 onglets + « Plus » en anglais)
  * qui ouvre un petit panneau (Revue de presse, Newsletter, Contact, Nous suivre, Soutenir).
  * Sur mobile, le menu du haut est masqué pour éviter un double menu ;
  * sur ordinateur, rien ne change.
@@ -51,7 +51,7 @@
         revised: "Updated topic", spotify: "Listen on Spotify", private: "Private access", close: "Close" }
     : { nav: "Navigation principale", home: "Accueil", archives: "Éditions", search: "Recherche", glossary: "Glossaire", project: "Le projet",
         more: "Plus", press: "Revue de presse", newsletter: "Newsletter", contact: "Contact", follow: "Nous suivre", support: "Soutenir",
-        revised: "Sujet révisé", spotify: "Écouter sur Spotify", private: "Accès privé", close: "Fermer", themes: "Matières", upcoming: "À venir", news: "Actualité" };
+        revised: "Sujet révisé", spotify: "Écouter sur Spotify", private: "Accès privé", close: "Fermer", themes: "Matières", upcoming: "Signaux", news: "Actualité" };
 
   function svg(paths) {
     return '<svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" ' +
@@ -100,7 +100,7 @@
   else if (file === "glossaire.html") active = "glossary";
   else if (file === "newsletter.html" || file === "contact.html" || file === "sources.html") active = "more";
 
-  // Français : 5 éléments (Accueil, Actualité, Éditions, À venir, Plus) ; Glossaire et Le projet passent dans « Plus ».
+  // Français : 5 éléments (Accueil, Actualité, Éditions, Signaux, Plus) ; Glossaire et Le projet passent dans « Plus ».
   // Anglais : pas de page « À venir », on garde les 4 onglets d'origine.
   var tabs = LANG === "fr"
     ? [
