@@ -128,7 +128,7 @@ class ClassementTest(unittest.TestCase):
 class HistoriqueTest(unittest.TestCase):
     def test_compte_par_date_d_actualite(self):
         c = t.compter([it("a", "x", "2026-12-08", "Santé"), it("b", "y", "2026-12-08", ""), it("c", "z", "2026-12-09", "Santé")], "2026-12-09")
-        self.assertEqual(c["2026-12-08"], {"total": 2, "themes": {"Santé": 1}})
+        self.assertEqual(c["2026-12-08"], {"total": 2, "themes": {"Santé": 1}, "medias": {"Santé": 1}})
         self.assertEqual(c["2026-12-09"]["total"], 1)
 
     def test_ecrit_conserve_les_anciens_jours_et_elague(self):
@@ -159,9 +159,26 @@ class AnalyseTest(unittest.TestCase):
         self.assertEqual(tend, {"Budget de la France": "monte", "Ukraine et Russie": "baisse", "Santé": "stable"})
 
     def test_en_hausse_d_abord_puis_stables_puis_en_baisse(self):
+        """Le rang « les plus en hausse » (tri de la page) : en hausse, puis stables, puis en baisse."""
         h = self.base([1, 1, 1, 6, 8], [6, 6, 5, 1, 1], [3, 3, 3, 3, 3])
-        ordre = [x["tendance"] for x in t.analyse(h, "2026-12-08")["themes"]]
-        self.assertEqual(ordre, ["monte", "stable", "baisse"])
+        lignes = sorted(t.analyse(h, "2026-12-08")["themes"], key=lambda x: x["rang_hausse"])
+        self.assertEqual([x["tendance"] for x in lignes], ["monte", "stable", "baisse"])
+
+    def test_les_plus_gros_d_abord_selon_les_medias(self):
+        """Un thème moins nombreux mais repris par beaucoup plus de médias passe devant."""
+        h = histo({j: (20, {"Gros": 2, "Petit": 4, "Moyen": 3}) for j in self.JOURS})
+        for j in self.JOURS:
+            h["jours"][j]["medias"] = {"Gros": 14, "Petit": 4, "Moyen": 6}
+        r = t.analyse(h, "2026-12-08")
+        self.assertTrue(r["poids_ok"])
+        self.assertEqual([x["libelle"] for x in r["themes"]], ["Gros", "Moyen", "Petit"])
+        self.assertEqual(r["themes"][0]["m"], 70)
+
+    def test_sans_donnee_de_medias_on_garde_le_nombre_d_actualites(self):
+        h = histo({j: (20, {"Gros": 2, "Petit": 4, "Moyen": 3}) for j in self.JOURS})
+        r = t.analyse(h, "2026-12-08")
+        self.assertFalse(r["poids_ok"])
+        self.assertEqual(r["themes"][0]["libelle"], "Petit")
 
     def test_themes_dynamiques_pris_dans_l_historique(self):
         h = histo({j: (20, {"Mouvement lycéen": 3, "Starmind et l'astronomie": 3, "Budget de la France": 3}) for j in self.JOURS})
@@ -252,8 +269,8 @@ class PageTest(unittest.TestCase):
 
 
 class AccueilThemesTest(unittest.TestCase):
-    def th(self, nom, n, tend=None):
-        return {"slug": nom.lower().replace(" ", "-"), "libelle": nom, "n": n, "tendance": tend, "courbe": []}
+    def th(self, nom, n, tend=None, m=None):
+        return {"slug": nom.lower().replace(" ", "-"), "libelle": nom, "n": n, "m": n if m is None else m, "tendance": tend, "courbe": []}
 
     def test_lignes_cliquables_vers_la_page_actualite(self):
         an = {"suffisant": True, "jours": ["2026-12-04", "2026-12-09"], "themes": [self.th("Alpha", 9, "hausse"), self.th("Beta", 6), self.th("Gamma", 4), self.th("Delta", 3)]}
@@ -262,6 +279,15 @@ class AccueilThemesTest(unittest.TestCase):
         self.assertEqual(bloc.count('class="thh-l"'), 4)
         self.assertIn('href="actualite.html?theme=alpha"', bloc)
         self.assertLess(bloc.index("Alpha"), bloc.index("Beta"))
+
+    def test_barre_selon_les_medias_et_double_chiffre(self):
+        an = {"suffisant": True, "poids_ok": True, "jours": ["2026-12-04", "2026-12-09"],
+              "themes": [self.th("Alpha", 14, m=69), self.th("Beta", 9, m=20), self.th("Gamma", 4, m=8), self.th("Delta", 3, m=3)]}
+        bloc = t.bloc_accueil(an)
+        self.assertIn("69\u00a0médias", bloc)
+        self.assertIn("14\u00a0actualités", bloc)
+        self.assertIn('style="width:100%"', bloc)
+        self.assertIn("style=\"width:29%\"", bloc)             # 20 / 69 médias
 
     def test_pas_assez_de_themes_pas_de_bloc(self):
         self.assertEqual(t.bloc_accueil(None), "")

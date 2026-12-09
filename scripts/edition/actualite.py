@@ -1447,6 +1447,17 @@ JS_FILTRE = """<script>
       if (actif) { actif.scrollIntoView({ block: 'start' }); actif.focus({ preventScroll: true }); }
     });
   });
+  each('.th-tri-b', function (b) {       // tri des thèmes : « les plus gros » (ordre de la page) ou « les plus en hausse »
+    b.addEventListener('click', function () {
+      var cle = b.getAttribute('data-tri') === 'hausse' ? 'data-hausse' : 'data-poids';
+      each('.th-tri-b', function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      var main = document.querySelector('#themes .th-bloc > .th-liste'); if (!main) return;
+      var plus = main.querySelector('.th-plus'), reste = plus && plus.querySelector('.th-liste');
+      var tous = [].slice.call(main.querySelectorAll('li.th'));
+      tous.sort(function (x, y) { return x.getAttribute(cle) - y.getAttribute(cle); });
+      tous.forEach(function (li, i) { if (i < 6 || !reste) main.insertBefore(li, plus || null); else reste.appendChild(li); });
+    });
+  });
   each('.actu-som a[href="#themes"]', function (a) { a.addEventListener('click', function () { if (th) theme('', '', true); }); });
   var rz = document.getElementById('th-reset'); if (rz) rz.addEventListener('click', function () { theme('', '', true); });
   puces.forEach(function (b) { b.addEventListener('click', function () { choisir(b.getAttribute('data-dom'), true); }); });
