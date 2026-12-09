@@ -36,8 +36,9 @@ LOT = 25
 
 # Thèmes de départ (libellé, explication, mots-clés de repli sans modèle). Les autres thèmes naissent de l'actualité.
 THEMES: list[tuple[str, str, str]] = [
-    ("Budget et impôts", "Le budget de l'État, les impôts, la dette et les votes qui s'y rapportent.",
-     r"budget|déficit|dette publique|finances publiques|impôt|taxe|censure|shutdown|loi de finances"),
+    ("Budget de la France", "Le budget de l'État français, les impôts, la dette et les votes du Parlement qui s'y rapportent. Les budgets des autres pays n'en font pas partie.",
+     r"(budget|déficit|dette publique|loi de finances|censure|impôt|taxe).{0,120}(france|français|assemblée|sénat|lecornu|gouvernement|bercy|sécu)"
+     r"|(france|français|assemblée|sénat|lecornu|gouvernement|bercy|sécu).{0,120}(budget|déficit|dette publique|loi de finances|impôt|taxe)"),
     ("Ukraine et Russie", "La guerre en Ukraine, ses négociations et ses conséquences en Europe.",
      r"ukrain|russe|russie|poutine|kiev|kyiv|zelensk|otan\b"),
     ("Proche-Orient", "Gaza, Israël, le Liban, l'Iran, la Syrie et les pays voisins.",
@@ -137,7 +138,8 @@ def prompt_themes(lot: list[dict], reg: dict[str, dict] | None = None) -> str:
         "Tu classes des actualités françaises par THÈME, pour un graphique des thèmes du moment sur un site d'information.\n"
         "THÈMES DÉJÀ CONNUS (à réutiliser en priorité, recopiés à l'identique) :\n" + liste + "\n\n"
         "Pour chaque sujet :\n"
-        "1. Si un thème connu correspond précisément, renvoie-le tel quel.\n"
+        "1. Si un thème connu correspond précisément, renvoie-le tel quel. Lis son explication : un sujet qui sort de son périmètre "
+        "(un autre pays, un autre domaine) n'y entre pas.\n"
         "2. Sinon, si le sujet est un grand sujet d'actualité qui peut revenir plusieurs jours (une affaire, une élection, une guerre, "
         "un mouvement social, une technologie, un événement scientifique…), crée un NOUVEAU thème : un nom court de 2 à 5 mots, précis "
         "(par exemple « Mouvement lycéen » plutôt que « Société »), et ajoute \"explication\" : une phrase simple de 120 caractères au plus, "
