@@ -1,15 +1,19 @@
 #!/usr/bin/env python3
-"""Thèmes du moment : classe chaque actualité dans une liste FIXE de thèmes, garde le décompte de chaque jour
-(data/themes.json) et rend le bloc « Les thèmes du moment » de la page L'actualité.
+"""Thèmes du moment : classe chaque actualité dans un thème, garde le décompte de chaque jour (data/themes.json)
+et rend le bloc « Les thèmes du moment » de la page L'actualité.
 
-- Le classement est fait par le modèle (même modèle que les résumés, voir docs/modeles-openrouter.md), parmi les thèmes
-  de THEMES uniquement. Sans modèle, ou si le modèle n'a pas répondu, un classement par mots-clés prend le relais.
+- Les thèmes sont DYNAMIQUES. Un registre (data/themes-registre.json) garde les thèmes connus, avec leur explication. Le modèle
+  (même modèle que les résumés, voir docs/modeles-openrouter.md) range chaque sujet dans un thème du registre ; si aucun ne
+  convient et que le sujet est un grand sujet qui peut revenir, il en propose un nouveau (nom court + explication), qui est rapproché
+  des thèmes existants avant d'être créé (même nom, nom très proche : on réutilise l'existant). Un fait isolé n'a pas de thème.
+- Sans modèle, ou si le modèle n'a pas répondu, un classement par mots-clés (thèmes de départ) prend le relais.
 - L'historique garde le décompte par jour pendant 90 jours : c'est lui qui permet de dire qu'un thème monte ou baisse.
 - Une tendance n'est annoncée qu'avec assez de recul (MIN_JOURS jours) ; avant, le bloc dit « trop tôt ».
 """
 from __future__ import annotations
 
 import datetime as dt
+import difflib
 import html
 import json
 import re
@@ -18,17 +22,19 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 HISTORIQUE = ROOT / "data" / "themes.json"
+REGISTRE = ROOT / "data" / "themes-registre.json"
+MAX_NOUVEAUX = 30         # thèmes créés au plus par passage (garde-fou contre la prolifération)
 
 FENETRE_JOURS = 7          # jours affichés
 MIN_JOURS = 4              # jours de recul minimum avant d'annoncer une tendance
 MIN_SUJETS_JOUR = 5        # une journée plus pauvre (veille en panne) ne compte pas dans la tendance
 SEUIL_TENDANCE = 4.0       # points de part d'actualité d'écart entre les deux derniers jours et les précédents
 MIN_SUJETS_THEME = 3       # un thème n'est montré qu'à partir de ce nombre de sujets
-NB_THEMES = 8              # thèmes montrés au plus
+NB_THEMES = 10             # thèmes montrés au plus
 CONSERVATION_JOURS = 90
 LOT = 25
 
-# (libellé, explication en une phrase pour un lecteur non spécialiste, mots-clés de repli)
+# Thèmes de départ (libellé, explication, mots-clés de repli sans modèle). Les autres thèmes naissent de l'actualité.
 THEMES: list[tuple[str, str, str]] = [
     ("Budget et impôts", "Le budget de l'État, les impôts, la dette et les votes qui s'y rapportent.",
      r"budget|déficit|dette publique|finances publiques|impôt|taxe|censure|shutdown|loi de finances"),
@@ -41,23 +47,13 @@ THEMES: list[tuple[str, str, str]] = [
     ("Extrême droite en Europe", "La montée des partis d'extrême droite et leurs victoires électorales.",
      r"extrême droite|afd|saxe|meloni|orbán|orban|populiste"),
     ("Trump et États-Unis", "Les décisions de la Maison-Blanche et du Congrès américain.",
-     r"trump|maison-blanche|congrès américain|états-unis|washington"),
+     r"trump|maison-blanche|congrès américain|washington"),
     ("Intelligence artificielle", "Les machines qui écrivent ou décident, et les grandes entreprises qui les fabriquent.",
      r"\bia\b|intelligence artificielle|openai|nvidia|chatgpt|anthropic|semi-conducteur|puces?\b"),
     ("Énergie et nucléaire", "Les centrales, le pétrole, le gaz et l'électricité.",
      r"nucléaire|epr\d?|réacteur|énergie|pétrole|gaz\b|électricité|edf|renouvelable"),
     ("Climat et météo", "Le réchauffement, les événements extrêmes et leur coût.",
      r"climat|réchauffement|canicule|météo|inondation|sécheresse|cop\d{2}|tempête|incendie"),
-    ("Santé", "Les épidémies, les hôpitaux et les médicaments.",
-     r"\bsanté\b|vaccin|ebola|épidémie|virus|hôpital|cancer|médicament"),
-    ("Espace et sciences", "Les satellites, l'exploration spatiale et la recherche.",
-     r"espace|spacex|satellite|nasa|astronom|télescope|starlink|scientifiques"),
-    ("Économie et emploi", "L'inflation, l'emploi, les entreprises et les marchés.",
-     r"inflation|chômage|croissance|bourse|banque centrale|licenci|faillite|entreprise|salaire"),
-    ("Justice et sécurité", "Les procès, la police, les attentats et la justice internationale.",
-     r"procès|tribunal|justice|attentat|terroris|police|prison|cour pénale|condamn|mis en examen"),
-    ("Société et éducation", "L'école, les mobilisations, le logement et les grands débats de société.",
-     r"lycée|lycéen|école|université|grève|retraite|logement|immigration|manifestation|syndicat"),
 ]
 LIBELLES = [t[0] for t in THEMES]
 
@@ -72,7 +68,6 @@ def slug(libelle: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", t).strip("-")
 
 
-SLUGS = {slug(l): l for l in LIBELLES}
 
 
 def _texte(it: dict) -> str:
@@ -88,40 +83,116 @@ def theme_local(it: dict) -> str:
     return ""
 
 
-def prompt_themes(lot: list[dict]) -> str:
-    liste = "\n".join(f"- {l} : {x}" for l, x, _ in THEMES)
+def charger_registre(chemin: Path = REGISTRE) -> dict[str, dict]:
+    """{libellé: {"explication", "cree"}}. Les thèmes de départ y sont toujours présents."""
+    try:
+        reg = dict((json.loads(chemin.read_text(encoding="utf-8")) or {}).get("themes") or {}) if chemin.exists() else {}
+    except (ValueError, OSError):
+        reg = {}
+    for lib, expl, _ in THEMES:
+        reg.setdefault(lib, {"explication": expl, "cree": ""})
+    return reg
+
+
+def ecrire_registre(reg: dict[str, dict], chemin: Path = REGISTRE) -> None:
+    chemin.write_text(json.dumps({"version": 1, "themes": dict(sorted(reg.items()))}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+
+
+def explication_de(lib: str, reg: dict[str, dict] | None) -> str:
+    return ((reg or {}).get(lib) or {}).get("explication") or next((x for l, x, _ in THEMES if l == lib), "") or "Un sujet suivi dans la presse ces derniers jours."
+
+
+_MOTS_VIDES = {"les", "des", "une", "dans", "pour", "avec", "sur", "est", "sont", "aux", "par", "que", "qui", "du", "de", "la", "le", "et", "en", "un", "au"}
+
+
+def _mots(libelle: str) -> set[str]:
+    return {m for m in slug(libelle).split("-") if len(m) >= 4 and m not in _MOTS_VIDES}
+
+
+def rapprocher(nom: str, reg: dict[str, dict]) -> str | None:
+    """Thème existant que `nom` désigne déjà : même nom, ou nom très proche (mêmes mots importants, ou texte quasi identique)."""
+    sn = slug(nom)
+    for lib in reg:
+        if slug(lib) == sn:
+            return lib
+    mn = _mots(nom)
+    for lib in reg:
+        ml = _mots(lib)
+        if mn and ml and len(mn & ml) / min(len(mn), len(ml)) >= 0.99 and len(mn & ml) >= 2:
+            return lib
+        if difflib.SequenceMatcher(None, slug(lib), sn).ratio() >= 0.85:
+            return lib
+    return None
+
+
+def nom_valide(nom: str) -> bool:
+    return 3 <= len(nom) <= 48 and len(nom.split()) <= 7 and not re.search(r"[<>{}\[\]\n]", nom)
+
+
+def prompt_themes(lot: list[dict], reg: dict[str, dict] | None = None) -> str:
+    reg = reg if reg is not None else charger_registre()
+    liste = "\n".join(f"- {l} : {v.get('explication', '')}" for l, v in reg.items())
     blocs = "\n\n".join(f"[{it['id']}] {it.get('titre_fr') or it['titre']}\n{it.get('en_clair') or ''}".strip() for it in lot)
     return (
-        "Tu classes des actualités françaises dans une liste FIXE de thèmes, pour un graphique des thèmes du moment.\n"
-        "Pour chaque sujet, choisis UN SEUL thème parmi cette liste, recopié à l'identique :\n" + liste + "\n"
-        "Si aucun thème ne convient vraiment (sport, people, fait divers local, culture…), réponds \"aucun\". "
-        "N'invente jamais un thème hors de la liste. Choisis le thème le plus précis : un sondage de la présidentielle va dans "
-        "« Présidentielle 2027 », pas dans « Société et éducation ».\n\n"
-        "Réponds par un JSON : {\"items\": [{\"id\": \"...\", \"theme\": \"...\"}]} avec un élément par sujet, l'id recopié à l'identique.\n\n"
+        "Tu classes des actualités françaises par THÈME, pour un graphique des thèmes du moment sur un site d'information.\n"
+        "THÈMES DÉJÀ CONNUS (à réutiliser en priorité, recopiés à l'identique) :\n" + liste + "\n\n"
+        "Pour chaque sujet :\n"
+        "1. Si un thème connu correspond précisément, renvoie-le tel quel.\n"
+        "2. Sinon, si le sujet est un grand sujet d'actualité qui peut revenir plusieurs jours (une affaire, une élection, une guerre, "
+        "un mouvement social, une technologie, un événement scientifique…), crée un NOUVEAU thème : un nom court de 2 à 5 mots, précis "
+        "(par exemple « Mouvement lycéen » plutôt que « Société »), et ajoute \"explication\" : une phrase simple de 120 caractères au plus, "
+        "sans jargon, qui dit de quoi parle ce thème. Un thème désigne UNE histoire ou UN débat précis (par exemple « Mouvement lycéen », « Projet Starmind », « Réacteurs EPR2 », "
+        "« Démission de Jensen Huang »), jamais une rubrique : « Santé », « Espace », « Éducation », « Société », « Sciences » ou « Économie » "
+        "sont interdits, tout comme leurs variantes (« Santé publique », « Espace et astronomie »). Si tu ne peux pas nommer l'histoire précise, "
+        "réponds \"aucun\".\n"
+        "3. Pour un fait isolé (sport, people, fait divers local, résultat, décès), réponds \"aucun\".\n"
+        "N'invente pas deux noms pour le même sujet : regarde d'abord les thèmes connus et ceux que tu viens de créer dans cette réponse.\n\n"
+        "Réponds par un JSON : {\"items\": [{\"id\": \"...\", \"theme\": \"...\", \"explication\": \"... (seulement pour un nouveau thème)\"}]} "
+        "avec un élément par sujet, l'id recopié à l'identique.\n\n"
         "SUJETS :\n" + blocs)
 
 
-def attribuer(items: list[dict], appel=None, journal=print) -> dict:
-    """Pose `theme` (libellé ou "") et `theme_origine` ("modele" | "mots-cles") sur chaque sujet. Un sujet déjà classé par le
-    modèle n'est pas reclassé. Ne lève jamais. Renvoie {"modele": n, "mots_cles": n}."""
-    bilan = {"modele": 0, "mots_cles": 0}
-    a_faire = [it for it in items if it.get("theme_origine") != "modele"]
+def attribuer(items: list[dict], appel=None, journal=print, registre: dict | None = None, aujourdhui: str = "") -> dict:
+    """Pose `theme` (libellé ou "") et `theme_origine` ("modele" | "mots-cles") sur chaque sujet et complète le registre.
+    Sont (re)classés : les sujets pas encore vus par le modèle, et ceux dont le thème n'existe plus au registre.
+    Ne lève jamais. Renvoie {"modele": n, "mots_cles": n, "nouveaux": n}."""
+    reg = registre if registre is not None else charger_registre()
+    bilan = {"modele": 0, "mots_cles": 0, "nouveaux": 0}
+    a_faire = [it for it in items if it.get("theme_origine") != "modele" or (it.get("theme") and it["theme"] not in reg)]
     if appel is not None:
         for debut in range(0, len(a_faire), LOT):
             lot = a_faire[debut:debut + LOT]
             try:
-                res = appel(prompt_themes(lot))
+                res = appel(prompt_themes(lot, reg))
             except Exception as err:        # noqa: BLE001 — jamais bloquant
                 journal(f"Thèmes : lot ignoré ({type(err).__name__}: {str(err)[:120]})")
                 continue
             par_id = {str(x.get("id")): x for x in (res or {}).get("items", []) if isinstance(x, dict)}
             for it in lot:
-                v = str((par_id.get(it["id"]) or {}).get("theme") or "").strip()
-                if v in LIBELLES or v.lower() == "aucun":
-                    it["theme"], it["theme_origine"] = ("" if v.lower() == "aucun" else v), "modele"
+                r = par_id.get(it["id"])
+                if r is None:
+                    continue
+                nom = re.sub(r"\s+", " ", str(r.get("theme") or "")).strip().strip("«»\"' .")
+                if nom.lower() == "aucun":
+                    it["theme"], it["theme_origine"] = "", "modele"
+                    bilan["modele"] += 1
+                    continue
+                if nom in reg:
+                    cible = nom
+                else:
+                    cible = rapprocher(nom, reg) if nom_valide(nom) else None
+                    if cible is None and nom_valide(nom) and bilan["nouveaux"] < MAX_NOUVEAUX:
+                        expl = re.sub(r"\s+", " ", str(r.get("explication") or "")).strip()
+                        reg[nom] = {"explication": expl[:160] or "Un sujet suivi dans la presse ces derniers jours.", "cree": aujourdhui}
+                        bilan["nouveaux"] += 1
+                        cible = nom
+                if cible is not None:
+                    it["theme"], it["theme_origine"] = cible, "modele"
                     bilan["modele"] += 1
     for it in a_faire:
-        if it.get("theme_origine") != "modele":
+        if it.get("theme_origine") != "modele" or (it.get("theme") and it["theme"] not in reg):
+            if it.get("theme") in reg:         # déjà classé, et le thème existe encore : on garde
+                continue
             it["theme"], it["theme_origine"] = theme_local(it), "mots-cles"
             bilan["mots_cles"] += 1
     return bilan
@@ -170,8 +241,9 @@ def analyse(histo: dict, aujourdhui: str) -> dict | None:
     if not jours:
         return None
     suffisant = len(jours) >= MIN_JOURS
+    libelles = sorted({lib for j in jours for lib in histo["jours"][j]["themes"]})
     lignes = []
-    for lib in LIBELLES:
+    for lib in libelles:
         nb = [(histo["jours"][j]["themes"].get(lib, 0)) for j in jours]
         n = sum(nb)
         if n < MIN_SUJETS_THEME:
@@ -180,9 +252,11 @@ def analyse(histo: dict, aujourdhui: str) -> dict | None:
         recent, avant = sum(part[-2:]) / 2, sum(part[:-2]) / max(1, len(part) - 2)
         diff = recent - avant
         tend = "tot" if not suffisant else ("monte" if diff >= SEUIL_TENDANCE else "baisse" if diff <= -SEUIL_TENDANCE else "stable")
-        lignes.append({"libelle": lib, "n": n, "part": part, "recent": recent, "avant": avant, "tendance": tend})
-    lignes.sort(key=lambda x: -x["n"])
+        lignes.append({"libelle": lib, "n": n, "part": part, "recent": recent, "avant": avant, "tendance": tend, "diff": diff})
+    ordre = {"monte": 0, "stable": 1, "tot": 1, "baisse": 2}
+    lignes.sort(key=lambda x: (-x["n"]))
     lignes = lignes[:NB_THEMES]
+    lignes.sort(key=lambda x: (ordre[x["tendance"]], -x["diff"] if x["tendance"] == "monte" else 0, -x["n"]))      # en hausse d'abord, puis stables, puis en baisse
     if len(lignes) < 3:
         return None
     return {"jours": jours, "themes": lignes, "suffisant": suffisant}
@@ -215,32 +289,40 @@ def _phrase(t: dict, suffisant: bool) -> str:
     return f"Il occupe {r} % des sujets, à peu près autant qu'avant ({a} %)."
 
 
-def bloc_html(donnees_analyse: dict | None, items: list[dict], titre_de) -> str:
+def bloc_html(donnees_analyse: dict | None, items: list[dict], titre_de, registre: dict | None = None) -> str:
     """Section « Les thèmes du moment ». `titre_de(item)` donne le titre à afficher ; `items` : sujets uniques classés."""
     if not donnees_analyse:
         return ""
     th = donnees_analyse["themes"]
     mx = max(t["n"] for t in th)
     nb_j = len(donnees_analyse["jours"])
+    recents = set(donnees_analyse["jours"][-2:])
     lignes = []
     for i, t in enumerate(th):
         lib = t["libelle"]
         miens = [it for it in items if it.get("theme") == lib]
         miens.sort(key=lambda x: -(x.get("note") or 0))
         medias = {m for it in miens for m in (it.get("medias") or [])}
-        titres = "".join(f"<li>{e(titre_de(it))}</li>" for it in miens[:3])
-        expl = next(x for l, x, _ in THEMES if l == lib)
+        if t["tendance"] == "monte":
+            tete, choisis = "Ce qui le fait monter", [it for it in miens if it.get("date") in recents]
+        elif t["tendance"] == "baisse":
+            tete, choisis = "Ce qui dominait avant", [it for it in miens if it.get("date") not in recents]
+        else:
+            tete, choisis = "Sujets marquants", miens
+        choisis = (choisis or miens)[:3]
+        titres = "".join(f"<li>{e(titre_de(it))}</li>" for it in choisis)
         part_medias = f'<p class="th-med">Repris par {len(medias)} médias différents.</p>' if medias else ""
         lignes.append(
             f'<li class="th"><button type="button" class="th-b" aria-expanded="false" aria-controls="th-d{i}">'
             f'<span class="th-nom">{e(lib)}</span>'
             f'<span class="th-barre"><i style="width:{t["n"] / mx * 100:.0f}%"></i><b>{t["n"]}</b></span>'
             f'{courbe(t["part"], t["tendance"])}<span class="th-tend {t["tendance"]}">{TENDANCES[t["tendance"]]}</span></button>'
-            f'<div class="th-det" id="th-d{i}" hidden><p class="th-sens"><strong>De quoi parle-t-on ?</strong> {e(expl)} {e(_phrase(t, donnees_analyse["suffisant"]))}</p>'
-            f'{part_medias}<ul>{titres}</ul>'
+            f'<div class="th-det" id="th-d{i}" hidden><p class="th-sens"><strong>De quoi parle-t-on ?</strong> {e(explication_de(lib, registre))} '
+            f'{e(_phrase(t, donnees_analyse["suffisant"]))}</p>{part_medias}'
+            f'<p class="th-tete">{tete}</p><ul>{titres}</ul>'
             f'<button type="button" class="th-voir" data-theme="{slug(lib)}" data-libelle="{e(lib)}">Voir ces actualités ↓</button></div></li>')
-    lecture = ("Lecture : la barre compte les sujets, la courbe montre la part du thème dans l'actualité de chaque jour. « En hausse » : "
-               "sa part des deux derniers jours dépasse nettement celle des jours précédents."
+    lecture = ("Lecture : la barre compte les sujets, la courbe montre la part du thème dans l'actualité de chaque jour. Les thèmes en hausse "
+               "sont en tête : leur part des deux derniers jours dépasse nettement celle des jours précédents."
                if donnees_analyse["suffisant"] else
                "Lecture : la barre compte les sujets, la courbe montre la part du thème dans l'actualité de chaque jour. Les tendances "
                "(hausse, baisse) apparaîtront dès que le suivi couvrira quelques jours de plus.")
@@ -275,6 +357,7 @@ CSS = """
   .th-det{ padding:2px 18px 16px; background:var(--surface-2); }
   .th-det p{ margin:10px 0 4px; } .th-med{ color:var(--paper-dim); font-size:.9rem; }
   .th-det ul{ margin:8px 0 12px; padding-left:18px; } .th-det li{ margin:3px 0; font-size:.95rem; }
+  .th-det .th-tete{ margin:12px 0 2px; font:700 .72rem "JetBrains Mono",monospace; letter-spacing:.08em; text-transform:uppercase; color:var(--gold); }
   .th-voir{ appearance:none; background:none; border:0; padding:0; color:var(--gold); font:inherit; font-weight:600; font-size:.9rem; cursor:pointer; }
   .th-voir:hover{ text-decoration:underline; }
   .th-note{ color:var(--paper-dim); font-size:.82rem; margin:10px 4px 0; }

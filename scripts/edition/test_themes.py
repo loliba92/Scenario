@@ -24,16 +24,50 @@ class ClassementTest(unittest.TestCase):
         self.assertEqual(t.theme_local(it("b", "Nvidia et les puces vers la Chine")), "Intelligence artificielle")
         self.assertEqual(t.theme_local(it("c", "Le PSG gagne son match")), "")
 
-    def test_modele_limite_a_la_liste_fixe(self):
+    def test_theme_connu_reutilise_theme_nouveau_cree_avec_explication(self):
         items = [it("a", "x"), it("b", "y"), it("c", "z")]
+        reg = t.charger_registre(Path(tempfile.gettempdir()) / "inexistant-themes.json")
 
         def appel(_prompt):
-            return {"items": [{"id": "a", "theme": "Budget et impôts"}, {"id": "b", "theme": "Un thème inventé"}, {"id": "c", "theme": "aucun"}]}
-        bilan = t.attribuer(items, appel)
-        self.assertEqual((items[0]["theme"], items[0]["theme_origine"]), ("Budget et impôts", "modele"))
-        self.assertEqual(items[1]["theme_origine"], "mots-cles")            # réponse invalide : le repli prend le relais
+            return {"items": [{"id": "a", "theme": "Budget et impôts"},
+                              {"id": "b", "theme": "Mouvement lycéen", "explication": "Les blocages et manifestations de lycéens."},
+                              {"id": "c", "theme": "aucun"}]}
+        bilan = t.attribuer(items, appel, registre=reg, aujourdhui="2026-12-09")
+        self.assertEqual(items[0]["theme"], "Budget et impôts")
+        self.assertEqual((items[1]["theme"], items[1]["theme_origine"]), ("Mouvement lycéen", "modele"))
+        self.assertEqual(reg["Mouvement lycéen"], {"explication": "Les blocages et manifestations de lycéens.", "cree": "2026-12-09"})
         self.assertEqual((items[2]["theme"], items[2]["theme_origine"]), ("", "modele"))
-        self.assertEqual(bilan, {"modele": 2, "mots_cles": 1})
+        self.assertEqual(bilan["nouveaux"], 1)
+
+    def test_nom_tres_proche_rattache_a_l_existant(self):
+        reg = t.charger_registre(Path(tempfile.gettempdir()) / "inexistant-themes.json")
+        self.assertEqual(t.rapprocher("budget et impots", reg), "Budget et impôts")
+        self.assertEqual(t.rapprocher("Budget et impôts 2027", reg), "Budget et impôts")
+        self.assertIsNone(t.rapprocher("Mouvement lycéen", reg))
+
+    def test_nom_invalide_ou_trop_de_creations_repli(self):
+        reg = t.charger_registre(Path(tempfile.gettempdir()) / "inexistant-themes.json")
+        items = [it("a", "Le budget de l'État"), it("b", "x")]
+        res = {"items": [{"id": "a", "theme": "<script>"}, {"id": "b", "theme": "Un nom beaucoup trop long pour un thème de graphique sur la page"}]}
+        t.attribuer(items, lambda p: res, registre=reg)
+        self.assertEqual(len(reg), len(t.THEMES))                      # rien d'invalide n'entre au registre
+        self.assertEqual(items[0]["theme"], "Budget et impôts")        # le repli par mots-clés prend le relais
+
+    def test_creations_plafonnees_par_passage(self):
+        reg = t.charger_registre(Path(tempfile.gettempdir()) / "inexistant-themes.json")
+        items = [it(f"i{n}", f"x{n}") for n in range(33)]
+        mots = ["Volcan", "Tempête", "Élection", "Procès", "Grève", "Tournoi", "Festival", "Séisme", "Naufrage", "Sommet", "Cyberattaque", "Inondation",
+                "Référendum", "Pénurie", "Épidémie", "Mission lunaire", "Scandale", "Fusion", "Rachat", "Négociation", "Boycott", "Sécheresse", "Incendie",
+                "Récession", "Pandémie", "Attentat", "Coup d'État", "Embargo", "Sanctions", "Migration", "Vaccin", "Satellite", "Tarifs"]
+        res = {"items": [{"id": f"i{n}", "theme": f"{mots[n]} en cours", "explication": "e"} for n in range(len(items))]}
+        bilan = t.attribuer(items, lambda p: res, registre=reg)
+        self.assertEqual(bilan["nouveaux"], t.MAX_NOUVEAUX)
+
+    def test_theme_disparu_du_registre_est_reclasse(self):
+        x = it("a", "Le budget de l'État", theme="Santé", origine="modele")           # « Santé » n'est plus un thème du registre
+        reg = t.charger_registre(Path(tempfile.gettempdir()) / "inexistant-themes.json")
+        t.attribuer([x], lambda p: {"items": [{"id": "a", "theme": "Budget et impôts"}]}, registre=reg)
+        self.assertEqual(x["theme"], "Budget et impôts")
 
     def test_modele_en_panne_repli_mots_cles(self):
         def appel(_p):
@@ -43,14 +77,18 @@ class ClassementTest(unittest.TestCase):
         self.assertEqual((items[0]["theme"], items[0]["theme_origine"]), ("Budget et impôts", "mots-cles"))
 
     def test_deja_classe_par_le_modele_pas_reclasse(self):
-        x = it("a", "Le budget", theme="Santé", origine="modele")
-        t.attribuer([x], lambda p: {"items": []})
-        self.assertEqual(x["theme"], "Santé")
+        x = it("a", "Le budget", theme="Climat et météo", origine="modele")
+        t.attribuer([x], lambda p: {"items": []}, registre=t.charger_registre(Path(tempfile.gettempdir()) / "inexistant-themes.json"))
+        self.assertEqual(x["theme"], "Climat et météo")
 
-    def test_le_prompt_donne_la_liste_fixe(self):
-        p = t.prompt_themes([it("a", "x")])
-        for lib in t.LIBELLES:
+    def test_le_prompt_donne_les_themes_connus_et_autorise_les_nouveaux(self):
+        reg = t.charger_registre(Path(tempfile.gettempdir()) / "inexistant-themes.json")
+        reg["Mouvement lycéen"] = {"explication": "Les lycéens mobilisés.", "cree": "2026-12-09"}
+        p = t.prompt_themes([it("a", "x")], reg)
+        for lib in reg:
             self.assertIn(lib, p)
+        self.assertIn("NOUVEAU thème", p)
+        self.assertIn("jamais une rubrique", p)
 
 
 class HistoriqueTest(unittest.TestCase):
@@ -86,6 +124,15 @@ class AnalyseTest(unittest.TestCase):
         tend = {x["libelle"]: x["tendance"] for x in r["themes"]}
         self.assertEqual(tend, {"Budget et impôts": "monte", "Ukraine et Russie": "baisse", "Santé": "stable"})
 
+    def test_en_hausse_d_abord_puis_stables_puis_en_baisse(self):
+        h = self.base([1, 1, 1, 6, 8], [6, 6, 5, 1, 1], [3, 3, 3, 3, 3])
+        ordre = [x["tendance"] for x in t.analyse(h, "2026-12-08")["themes"]]
+        self.assertEqual(ordre, ["monte", "stable", "baisse"])
+
+    def test_themes_dynamiques_pris_dans_l_historique(self):
+        h = histo({j: (20, {"Mouvement lycéen": 3, "Starmind et l'astronomie": 3, "Budget et impôts": 3}) for j in self.JOURS})
+        self.assertEqual({x["libelle"] for x in t.analyse(h, "2026-12-08")["themes"]}, {"Mouvement lycéen", "Starmind et l'astronomie", "Budget et impôts"})
+
     def test_trop_tot_sans_assez_de_jours(self):
         h = histo({"2026-12-07": (20, {"Budget et impôts": 4, "Santé": 4, "Ukraine et Russie": 4}), "2026-12-08": (20, {"Budget et impôts": 5, "Santé": 4, "Ukraine et Russie": 4})})
         r = t.analyse(h, "2026-12-08")
@@ -119,12 +166,30 @@ class PageTest(unittest.TestCase):
         self.assertIn('data-theme="budget-et-impots"', h)           # chaque carte porte son thème
         self.assertIn("De quoi parle-t-on ?", h)
 
+    def test_explication_du_theme_et_ce_qui_le_fait_monter(self):
+        jours = ["2026-12-04", "2026-12-05", "2026-12-06", "2026-12-07", "2026-12-08"]
+        items = [it(f"i{n}", f"Sujet récent {n}", "2026-12-08", "Budget et impôts", note=3) for n in range(3)] + [
+            it(f"j{n}", f"Sujet ancien {n}", "2026-12-04", "Budget et impôts") for n in range(3)]
+        h_ = histo({j: (20, {"Budget et impôts": 1 if j < "2026-12-07" else 7, "Climat et météo": 4, "Santé": 4}) for j in jours})
+        analyse = t.analyse(h_, "2026-12-08")
+        reg = {"Budget et impôts": {"explication": "Explication du budget.", "cree": ""}}
+        h = t.bloc_html(analyse, items, lambda x: x["titre"], reg)
+        self.assertIn("Explication du budget.", h)
+        self.assertIn("Ce qui le fait monter", h)
+        self.assertIn("Sujet récent", h)
+        self.assertNotIn("Sujet ancien", h.split("Ce qui le fait monter")[1].split("</ul>")[0])
+
     def test_filtre_par_theme_dans_le_script(self):
         h = a.rendre_contenu(self.donnees())
         self.assertIn("th-voir", h)
         self.assertIn("data-theme", h)
         self.assertIn('id="th-actif"', h)
         self.assertIn("searchParams.set('theme', th)", h)
+
+    def test_carte_masquee_par_un_filtre_ne_reste_jamais_affichee(self):
+        """Régression : `.nw-liste .nw.avec-photo{display:grid}` l'emportait sur `.nw[hidden]` : le filtre comptait juste mais
+        les cartes restaient à l'écran. La règle de masquage doit être prioritaire."""
+        self.assertIn(".nw[hidden], .nw-reste[hidden]{ display:none !important; }", a.CSS_PAGE)
 
     def test_pas_assez_de_themes_pas_de_bloc(self):
         d = {"genere_le": "2026-12-08", "sources": {}, "jours": {"2026-12-08": [it(f"i{n}", f"Sujet {n}", theme="") for n in range(8)]}}
@@ -136,7 +201,7 @@ class PageTest(unittest.TestCase):
         d = {"genere_le": "2026-12-09", "sources": {}, "jours": {"2026-12-08": [x], "2026-12-09": [y]}}
         with tempfile.TemporaryDirectory() as tmp:
             from unittest import mock
-            with mock.patch.object(t, "HISTORIQUE", Path(tmp) / "t.json"):
+            with mock.patch.object(t, "HISTORIQUE", Path(tmp) / "t.json"), mock.patch.object(t, "REGISTRE", Path(tmp) / "r.json"):
                 a.classer_themes(d, avec_modele=False, ecrire=False)
         self.assertEqual(d["jours"]["2026-12-08"][0]["theme"], d["jours"]["2026-12-09"][0]["theme"])
 
