@@ -377,6 +377,8 @@ def fusionner(histo: dict, veille: dict, archives: list[dict] | None = None) -> 
                 it["titre_fr"] = ancien["titre_fr"]
             if "theme" in ancien and "theme" not in it:         # thème déjà attribué (par le modèle ou, à défaut, par mots-clés)
                 it["theme"], it["theme_origine"] = ancien["theme"], ancien.get("theme_origine", "mots-cles")
+                if ancien.get("theme_v"):
+                    it["theme_v"] = ancien["theme_v"]
             if not it.get("image") and ancien.get("image"):     # photo trouvée lors d'un passage précédent
                 it["image"], it["image_source"] = ancien["image"], ancien.get("image_source", "")
             if it.get("domaine") == "autre" and ancien.get("domaine") in DOMAINES and ancien["domaine"] != "autre":
@@ -719,6 +721,8 @@ def classer_themes(donnees: dict, avec_modele: bool = True, ecrire: bool = True,
         for it in j:
             src = par_id[it["id"]]
             it["theme"], it["theme_origine"] = src.get("theme", ""), src.get("theme_origine", "mots-cles")
+            if src.get("theme_v"):
+                it["theme_v"] = src["theme_v"]
     print(f"Thèmes attribués : {bilan['modele']} par le modèle, {bilan['mots_cles']} par mots-clés ; thèmes créés : {bilan['nouveaux']}")
     unique = actualites_uniques(donnees)
     if not ecrire:

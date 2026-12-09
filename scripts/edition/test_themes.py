@@ -25,7 +25,9 @@ class ClassementTest(unittest.TestCase):
         # le thème ne vaut que pour la France : le taux d'une banque centrale étrangère n'en fait pas partie
         self.assertEqual(t.theme_local(it("d", "La banque centrale australienne maintient son taux directeur à 4,85 %")), "")
         self.assertEqual(t.theme_local(it("e", "Le budget de l'Australie : un déficit record")), "")
-        self.assertEqual(t.theme_local(it("c", "Le PSG gagne son match")), "")
+        self.assertEqual(t.theme_local(it("c", "Le PSG gagne son match")), "Football")
+        self.assertEqual(t.theme_local(it("f", "Un nouvel album du chanteur sort vendredi")), "Musique")
+        self.assertEqual(t.theme_local(it("g", "Un chien perdu retrouvé à Nantes")), "")
 
     def test_theme_connu_reutilise_theme_nouveau_cree_avec_explication(self):
         items = [it("a", "x"), it("b", "y"), it("c", "z")]
@@ -78,6 +80,23 @@ class ClassementTest(unittest.TestCase):
         items = [it("a", "Le budget de l'État français adopté")]
         t.attribuer(items, appel, journal=lambda *_: None)
         self.assertEqual((items[0]["theme"], items[0]["theme_origine"]), ("Budget de la France", "mots-cles"))
+
+    def test_culture_et_sport_sans_theme_sont_revus_une_seule_fois(self):
+        a = it("a", "Un album sort", origine="modele")
+        a["domaine"], a["theme"] = "culture-divertissement", ""
+        reg = t.charger_registre(Path(tempfile.gettempdir()) / "inexistant-themes.json")
+        appels = []
+
+        def appel(prompt):
+            appels.append(prompt)
+            return {"items": [{"id": "a", "theme": "Musique"}]}
+        t.attribuer([a], appel, journal=lambda *_: None, registre=reg)
+        self.assertEqual((a["theme"], a["theme_v"]), ("Musique", t.VERSION_CLASSEMENT))
+        b = it("b", "Un fait divers", origine="modele")
+        b["domaine"], b["theme"] = "sport", ""
+        t.attribuer([b], lambda p: {"items": [{"id": "b", "theme": "aucun"}]}, journal=lambda *_: None, registre=reg)
+        t.attribuer([b], lambda p: appels.append("encore") or {"items": []}, journal=lambda *_: None, registre=reg)
+        self.assertEqual(len(appels), 1)        # b, déjà revu en version courante, n'est plus renvoyé au modèle
 
     def test_deja_classe_par_le_modele_pas_reclasse(self):
         x = it("a", "Le budget", theme="Climat et météo", origine="modele")
