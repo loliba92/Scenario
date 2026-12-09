@@ -12,6 +12,42 @@
  * Sur mobile, le menu du haut est masqué pour éviter un double menu ;
  * sur ordinateur, rien ne change.
  */
+/*
+ * Bouton « Retour » (9 décembre 2026) : dans l'application installée, il n'y a ni barre d'adresse ni bouton retour du
+ * navigateur. On ajoute donc une fine barre « ‹ Retour » en haut de chaque page, sauf sur l'accueil.
+ * Ajouté par ce script partagé, donc présent aussi sur les éditions passées sans modifier leurs fichiers.
+ * Il revient à la page précédente si elle appartient au site ; sinon (notification, lien partagé), à la page parente.
+ */
+(function () {
+  "use strict";
+  var installee = (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) || window.navigator.standalone === true;
+  if (!installee) return;
+  if (/^\/(en\/)?(index\.html)?$/.test(location.pathname)) return;      // accueil : rien où revenir
+  var tete = document.querySelector("header.masthead");
+  if (!tete || tete.querySelector(".retour-barre")) return;
+  var el = document.currentScript;
+  var src = el ? el.getAttribute("src") || "" : "";
+  var racine = src.replace(/assets\/bottom-nav\.js.*$/, "");
+  var en = (document.documentElement.lang || "fr").slice(0, 2) === "en";
+  var parent = en ? racine + "en/" : (/\/archives\/[^/]+\.html$/.test(location.pathname) ? racine + "archives.html" : racine + "index.html");
+  var css = document.createElement("style");
+  css.textContent =
+    ".retour-barre{padding-top:env(safe-area-inset-top,0px)}" +
+    ".retour-btn{display:inline-flex;align-items:center;gap:6px;min-height:44px;min-width:44px;padding:0 14px 0 4px;margin-left:-4px;" +
+    "background:none;border:0;color:var(--gold,#cf9d4c);font:600 .95rem/1 Inter,system-ui,sans-serif;cursor:pointer;text-decoration:none}" +
+    ".retour-btn svg{width:22px;height:22px;flex:none}" +
+    ".retour-btn:focus-visible{outline:2px solid var(--gold,#cf9d4c);outline-offset:2px;border-radius:6px}";
+  document.head.appendChild(css);
+  var barre = document.createElement("div");
+  barre.className = "retour-barre";
+  barre.innerHTML = '<div class="wrap"><a class="retour-btn" href="' + parent + '"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>' + (en ? "Back" : "Retour") + "</a></div>";
+  barre.querySelector("a").addEventListener("click", function (e) {
+    var vientDuSite = document.referrer && document.referrer.indexOf(location.origin) === 0;
+    if (vientDuSite && history.length > 1) { e.preventDefault(); history.back(); }
+  });
+  tete.insertBefore(barre, tete.firstChild);
+})();
+
 (function () {
   "use strict";
 
