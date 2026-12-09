@@ -15,7 +15,7 @@
       "url": "https://lesscenarios.fr/archives.html",
       "verdict": "PASS",
       "etat": "Envoyée et indexée",
-      "derniere_exploration": "2026-11-17T04:03:57Z",
+      "derniere_exploration": "2026-12-09T09:36:30Z",
       "canonique_google": "https://lesscenarios.fr/archives.html",
       "canonique_declaree": "https://lesscenarios.fr/archives.html",
       "robots": "ALLOWED",
@@ -35,7 +35,7 @@
       "url": "https://lesscenarios.fr/le-projet.html",
       "verdict": "PASS",
       "etat": "Envoyée et indexée",
-      "derniere_exploration": "2026-11-16T21:27:40Z",
+      "derniere_exploration": "2026-12-09T11:16:19Z",
       "canonique_google": "https://lesscenarios.fr/le-projet.html",
       "canonique_declaree": "https://lesscenarios.fr/le-projet.html",
       "robots": "ALLOWED",
@@ -65,11 +65,21 @@
       "url": "https://lesscenarios.fr/en/",
       "verdict": "PASS",
       "etat": "Envoyée et indexée",
-      "derniere_exploration": "2026-12-02T20:46:18Z",
+      "derniere_exploration": "2026-12-09T09:23:48Z",
       "canonique_google": "https://lesscenarios.fr/en/",
       "canonique_declaree": "https://lesscenarios.fr/en/",
       "robots": "ALLOWED",
       "indexation": "INDEXING_ALLOWED"
+    },
+    {
+      "url": "https://lesscenarios.fr/archives/2026-12-09.html",
+      "verdict": "NEUTRAL",
+      "etat": "Google ne reconnaît pas cette URL",
+      "derniere_exploration": null,
+      "canonique_google": null,
+      "canonique_declaree": null,
+      "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
+      "indexation": "INDEXING_STATE_UNSPECIFIED"
     },
     {
       "url": "https://lesscenarios.fr/archives/2026-12-08.html",
@@ -258,16 +268,6 @@
       "derniere_exploration": "2026-11-20T21:10:00Z",
       "canonique_google": "https://lesscenarios.fr/archives/2026-11-20.html",
       "canonique_declaree": "https://lesscenarios.fr/archives/2026-11-20.html",
-      "robots": "ALLOWED",
-      "indexation": "INDEXING_ALLOWED"
-    },
-    {
-      "url": "https://lesscenarios.fr/archives/2026-11-19.html",
-      "verdict": "PASS",
-      "etat": "Envoyée et indexée",
-      "derniere_exploration": "2026-11-20T17:43:49Z",
-      "canonique_google": "https://lesscenarios.fr/archives/2026-11-19.html",
-      "canonique_declaree": "https://lesscenarios.fr/archives/2026-11-19.html",
       "robots": "ALLOWED",
       "indexation": "INDEXING_ALLOWED"
     },
