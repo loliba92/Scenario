@@ -1,7 +1,7 @@
 {
   "version": 2,
   "meta": {
-    "md_sha256": "f95118cbb4dbc6c0be8a71cd345b141ca7bf5a62ee7ea564c29eccd5cc23c20e"
+    "md_sha256": "ba80ac7765845ab03cafccf82f39c7e45a06e607f11ebe390a3ac9061c72f314"
   },
   "preambule": "# Sujets prioritaires — Scénario\n\nCe fichier pilote le choix des sujets. **Avant l'auto-sélection**, la routine lit ce fichier :\nelle prend le **premier sujet non coché** de la section qui correspond au **registre du jour**,\nle traite (en gardant le format et les restrictions habituelles), puis **coche la case**.\nSi la section du jour est vide ou tout est coché → elle repasse en **auto-sélection normale**.\n\n**Comment l'utiliser :**\n- L'ordre = l'ordre de priorité (le sujet le plus haut est traité en premier).\n- `- [ ]` = à traiter · `- [x]` = déjà publié (la routine coche toute seule).\n- Ajoute / réordonne / supprime des lignes quand tu veux.\n- Une ligne dans « 🔥 Priorité absolue » passe **avant tout**, quel que soit le jour.\n\n> **Règle d'or — ne jamais l'oublier.** Chaque sujet est une **problématique à issue ouverte**, avec **3 scénarios derrière** (favorable / stable / dégradé). L'accroche peut être courte et percutante pour attraper le lecteur, mais la question posée doit **toujours pouvoir se trancher en trois scénarios chiffrés** — sinon, ce n'est pas un sujet pour Scénario.\n\n**Chaque sujet est un DOSSIER** (depuis le 1er octobre 2026) : sous sa ligne, des commentaires étiquetés donnent son\n`id`, son `contexte` (ce qui se passe, à vérifier), son `rationnel` (pourquoi ce sujet, pourquoi l'issue est ouverte),\nses `mots-clés` (de quoi chercher les articles), ses scénarios en brouillon, ses pistes de sources. Quand tu retiens un\nsujet : recopie son `id` exact dans `sujet.origine_id` du brief, lance tes recherches avec ses mots-clés, et vérifie ses\nfaits (jamais recopiés sans confirmation). `python scripts/edition/sujets.py prochain` affiche le dossier du sujet du jour.\n\n---",
   "sections": [
@@ -730,6 +730,105 @@
         {
           "type": "commentaire",
           "texte": "Registre scindé le 12 août (retour utilisateur) : la géopolitique dure (conflits, diplomatie, États) et l'économie mondiale (marchés, monnaies, dette, matières premières) partageaient jusque-là le même slot du lundi, ce qui tassait deux blocs très différents dans une seule file. L'économie mondiale a sa propre section dimanche (voir plus bas) — la case libérée vient de la fusion des deux jours culture (française + internationale) en un seul, samedi. **Règle de classement pour les sujets à cheval sur les deux** (ex. guerres commerciales, tarifs douaniers) : si l'enjeu central est un rapport de force entre États (qui menace qui, qui négocie quoi) → géopolitique/lundi ; si l'enjeu central est un indicateur chiffré ou un marché (prix, taux, dette, cours) → économie/dimanche. Cas tranchés le 12 août à titre d'exemple : \"Guerre commerciale USA-Chine\" reste ici (framing État contre État, guerre froide) ; \"Droits de douane de Trump\" part en économie (contenu réel = batailles judiciaires et chiffres de recettes tarifaires, pas un rapport de force diplomatique). Les vieilles éditions déjà publiées gardent leur tag d'origine (`geopolitique`), jamais retaggées rétroactivement — voir docs/tags.md."
+        },
+        {
+          "type": "sujet",
+          "id": "geopolitique-soudan-les-negociations-de-paix-peuvent-elles",
+          "titre": "Soudan : les négociations de paix peuvent-elles aboutir après le retrait des Émirats ?",
+          "question": "Les négociations de paix pour le Soudan, menées par le Quad (Émirats arabes unis, Arabie saoudite, États-Unis, Royaume-Uni), peuvent-elles aboutir à un cessez-le-feu durable après le retrait des Émirats arabes unis ?",
+          "tag": "Géopolitique",
+          "statut": "a_traiter",
+          "validation": "valide",
+          "contexte": "Le 2 décembre 2026, les Émirats arabes unis ont annoncé leur retrait du Quad, qui réunit les pays impliqués dans les négociations pour mettre fin à la guerre au Soudan. Les autres membres sont l'Arabie saoudite, les États-Unis et le Royaume-Uni. Les négociations se poursuivent à Abou Dhabi, Addis-Abeba et Riyad.",
+          "rationnel": "La question : les négociations de paix pour le Soudan, menées par le Quad (Émirats arabes unis, Arabie saoudite, États-Unis, Royaume-Uni), peuvent-elles aboutir à un cessez-le-feu durable après le retrait des Émirats arabes unis ? L'issue est ouverte car les Émirats ont annoncé leur retrait le 2 décembre 2026, affaiblissant le processus, mais d'autres médiateurs (Addis-Abeba, Riyad) restent impliqués. Le scénario favorable serait un accord de paix ; le stable, un statu quo avec des combats localisés ; le dégradé, une reprise généralisée de la guerre. L'enjeu pour un lecteur français est la stabilité régionale et les flux migratoires.",
+          "angle": null,
+          "a_verifier": "Confirmer la date exacte du retrait des Émirats et les positions des autres médiateurs.",
+          "mots_cles": [
+            "Soudan",
+            "négociations de paix",
+            "Quad",
+            "Émirats arabes unis",
+            "retrait",
+            "Addis-Abeba",
+            "Riyad"
+          ],
+          "scenarios": {
+            "favorable": "Un cessez-le-feu durable est signé d'ici juin 2027, avec un gouvernement de transition et une aide humanitaire internationale.",
+            "stable": "Les négociations stagnent, les combats se poursuivent à basse intensité, sans avancée majeure d'ici fin 2027.",
+            "degrade": "Le retrait des Émirats provoque l'effondrement du processus, la guerre reprend à grande échelle, avec des conséquences humanitaires graves."
+          },
+          "echeance": null,
+          "sources": [
+            {
+              "titre": "Nations unies (fr) — Conférence d'Abou Dhabi sur l'eau : ce qui compte, « c’est ce que nous ferons après »",
+              "url": "https://news.un.org/feed/view/fr/story/2026/12/1159956"
+            },
+            {
+              "titre": "Jeune Afrique — Abou Dhabi, Addis-Abeba, Riyad… 5 questions pour comprendre les négociations de paix pour le Soudan",
+              "url": "https://www.jeuneafrique.com/1868200/politique/abou-dhabi-addis-abeba-riyad-5-questions-pour-comprendre-les-negociations-de-paix-pour-le-soudan/"
+            }
+          ],
+          "origine": "veille",
+          "note": "Origine : flux RSS du 2026-12-09 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 2 média(s) : Jeune Afrique, Nations unies. Pays : FR, INT. Registre de veille : geopolitique. Score de priorité 63/100 (rang 34). Titre d'origine : « Abou Dhabi, Addis-Abeba, Riyad… 5 questions pour comprendre les négociations de paix pour le Soudan ». Articles de départ : https://news.un.org/feed/view/fr/story/2026/12/1159956 | https://www.jeuneafrique.com/1868200/politique/abou-dhabi-addis-abeba-riyad-5-questions-pour-comprendre-les-negociations-de-paix-pour-le-soudan/. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+          "donnees": null,
+          "ajoute_le": "2026-12-09",
+          "publie_le": null,
+          "edition": null,
+          "enrichi_le": null
+        },
+        {
+          "type": "sujet",
+          "id": "geopolitique-la-fermeture-du-gouvernement-iranien-pour",
+          "titre": "La fermeture du gouvernement iranien pour pénurie de gaz peut-elle déstabiliser le régime ?",
+          "question": "La fermeture d'urgence des administrations iraniennes due à une pénurie de gaz et à une épidémie de grippe va-t-elle provoquer une crise sociale et politique, un ajustement temporaire sans conséquence, ou une escalade avec les États-Unis et Israël ?",
+          "tag": "Géopolitique",
+          "statut": "a_traiter",
+          "validation": "valide",
+          "contexte": "Le 9 décembre 2026, l'Iran a fermé tous les bâtiments gouvernementaux et les écoles pour une journée, officiellement en raison d'une pénurie de gaz et d'une épidémie de grippe. La guerre avec les États-Unis et Israël a exacerbé les pénuries énergétiques, les États-Unis affirmant avoir mis Téhéran 'au bord du gouffre'. Le président iranien a été ridiculisé pour avoir dormi dans ses vêtements pour montrer l'exemple.",
+          "rationnel": "La question : la fermeture d'urgence des administrations iraniennes due à une pénurie de gaz et à une épidémie de grippe va-t-elle provoquer une crise sociale et politique, un ajustement temporaire sans conséquence, ou une escalade avec les États-Unis et Israël ? L'issue est ouverte car l'Iran a déclaré un jour férié le 9 décembre 2026 pour économiser le carburant, alors que la guerre au Moyen-Orient a tendu les approvisionnements énergétiques. Les forces en présence sont le régime iranien (sous pression économique et sanitaire) et les États-Unis/Israël (qui exploitent la faiblesse). L'enjeu pour un lecteur français est la stabilité régionale et les prix du pétrole.",
+          "angle": null,
+          "a_verifier": "Durée réelle de la fermeture ; ampleur de la pénurie ; nombre de cas de grippe ; réaction internationale.",
+          "mots_cles": [
+            "Iran",
+            "gouvernement",
+            "fermeture",
+            "pénurie de gaz",
+            "grippe",
+            "guerre",
+            "États-Unis",
+            "Israël"
+          ],
+          "scenarios": {
+            "favorable": "L'Iran obtient un accord diplomatique avec les États-Unis, levant partiellement les sanctions et stabilisant l'approvisionnement énergétique d'ici 6 mois.",
+            "stable": "La situation reste tendue mais gérable : l'Iran alterne fermetures et restrictions sans effondrement, maintenant un équilibre précaire.",
+            "degrade": "La pénurie s'aggrave, provoquant des manifestations de masse et une escalade militaire avec les États-Unis ou Israël, menaçant le régime."
+          },
+          "echeance": null,
+          "sources": [
+            {
+              "titre": "The Guardian — Iran shuts government offices and businesses to save fuel as war strains energy supplies",
+              "url": "https://www.theguardian.com/world/2026/dec/09/iran-shuts-government-offices-businesses-to-conserve-fuel-as-us-israel-war-strains-energy-supplies"
+            },
+            {
+              "titre": "South China Morning Post — Iran shuts government to conserve fuel as war strains energy supplies",
+              "url": "https://www.scmp.com/news/world/middle-east/article/3377465/iran-shuts-government-conserve-fuel-war-strains-energy-supplies"
+            },
+            {
+              "titre": "Sky News — Iran government shutdown over 'gas shortage and flu outbreak'",
+              "url": "https://news.sky.com/story/iran-government-and-schools-shutdown-over-gas-shortage-and-flu-outbreak-13621810"
+            },
+            {
+              "titre": "RTE (Irlande) — Iran shuts government to conserve fuel supplies",
+              "url": "https://www.rte.ie/news/middle-east/2026/1209/1602258-iran-shut-down/"
+            }
+          ],
+          "origine": "veille",
+          "note": "Origine : flux RSS du 2026-12-09 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 5 média(s) : RTE, Sky News, South China Morning Post, Sydney Morning Herald, The Guardian. Pays : AU, GB, HK, IE. Registre de veille : geopolitique. Score de priorité 66/100 (rang 28). Titre d'origine : « Iran government shutdown over 'gas shortage and flu outbreak' ». Articles de départ : https://www.theguardian.com/world/2026/dec/09/iran-shuts-government-offices-businesses-to-conserve-fuel-as-us-israel-war-strains-energy-supplies | https://www.scmp.com/news/world/middle-east/article/3377465/iran-shuts-government-conserve-fuel-war-strains-energy-supplies | https://news.sky.com/story/iran-government-and-schools-shutdown-over-gas-shortage-and-flu-outbreak-13621810 | https://www.rte.ie/news/middle-east/2026/1209/1602258-iran-shut-down/. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+          "donnees": null,
+          "ajoute_le": "2026-12-09",
+          "publie_le": null,
+          "edition": null,
+          "enrichi_le": null
         },
         {
           "type": "sujet",
@@ -2955,6 +3054,56 @@
       "entrees": [
         {
           "type": "sujet",
+          "id": "actualite-francaise-l-interdiction-des-cages-pour-les-poules-en-ue",
+          "titre": "L'interdiction des cages pour les poules en UE peut-elle transformer l'aviculture française ?",
+          "question": "La proposition de la Commission européenne d'interdire l'élevage en cage des volailles et le broyage des poussins va-t-elle être adoptée, modifiée ou rejetée par les États membres et le Parlement européen d'ici 2028 ?",
+          "tag": "Actu. française",
+          "statut": "a_traiter",
+          "validation": "valide",
+          "contexte": "Le 9 décembre 2026, la Commission européenne a proposé d'interdire l'élevage en cage des poules pondeuses et le broyage des poussins mâles dans l'UE. En France, 22% de la production est en cage, contre plus de 60% en Pologne. Les défenseurs de la cause animale jugent les mesures insuffisantes. La proposition doit être adoptée par les États membres et le Parlement européen.",
+          "rationnel": "La question : la proposition de la Commission européenne d'interdire l'élevage en cage des volailles et le broyage des poussins va-t-elle être adoptée, modifiée ou rejetée par les États membres et le Parlement européen d'ici 2028 ? L'issue est ouverte car Bruxelles a présenté des mesures le 9 décembre 2026, mais les États membres (notamment la Pologne, où 60% de la production est en cage) et les filières agricoles divergent. L'enjeu pour un lecteur français est l'impact sur la production avicole française (22% en cage) et le bien-être animal.",
+          "angle": null,
+          "a_verifier": "Texte exact de la proposition ; positions des États membres ; calendrier législatif.",
+          "mots_cles": [
+            "UE",
+            "élevage en cage",
+            "poules pondeuses",
+            "broyage des poussins",
+            "bien-être animal",
+            "aviculture",
+            "France",
+            "Pologne"
+          ],
+          "scenarios": {
+            "favorable": "L'interdiction est adoptée rapidement avec des délais de transition courts, accélérant la conversion des élevages vers le plein air d'ici 2028.",
+            "stable": "La proposition est adoptée après des compromis, avec des exemptions et des délais longs (2030-2035), maintenant des disparités entre États membres.",
+            "degrade": "La proposition est rejetée ou considérablement affaiblie sous la pression des lobbies agricoles, maintenant le statu quo."
+          },
+          "echeance": null,
+          "sources": [
+            {
+              "titre": "Libération — L’Union européenne veut interdire l’élevage en cage des volailles et le broyage des poussins",
+              "url": "https://www.liberation.fr/environnement/alimentation/lunion-europeenne-veut-interdire-lelevage-en-cage-des-volailles-et-le-broyage-des-poussins-20261209_R2IUJYUVHJH4PA56AG2BWSK6AY/"
+            },
+            {
+              "titre": "Toute l'Europe — Intelligence artificielle : que fait l'Union européenne ?",
+              "url": "https://www.touteleurope.eu/economie-et-social/intelligence-artificielle-que-fait-l-union-europeenne/"
+            },
+            {
+              "titre": "Google News — L’Europe veut mettre fin à l’élevage de poules pondeuses en cage",
+              "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPYlRwanFmdTl6VmNIRTJoTndicGN1V296TXg2OW9Jd1F6SDE0MWpsRGtSVmJwQVhRLWJrT0FWeDVhRmRJU0pWOUpwc0ptdXlkU0gtQmZHMTQ1SzZDcmt6MnlLNk5KY3pKYTlobXBYVHF5M3R0SzN5MG5TVkoydmhaMmR5X1VZc3NVRFhEX3ZGZXhXd2VVWEZaVmVBZlJjWllfRDNEWm5Uc2pfRXVSc05FVDdGTk1EdmZVTWUwb0ZXajRqdw?oc=5"
+            }
+          ],
+          "origine": "veille",
+          "note": "Origine : flux RSS du 2026-12-09 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 2 média(s) : Libération, Toute l'Europe. Pays : EU, FR. Registre de veille : france. Score de priorité 68/100 (rang 21). Titre d'origine : « L’Union européenne veut interdire l’élevage en cage des volailles et le broyage des poussins ». Articles de départ : https://www.liberation.fr/environnement/alimentation/lunion-europeenne-veut-interdire-lelevage-en-cage-des-volailles-et-le-broyage-des-poussins-20261209_R2IUJYUVHJH4PA56AG2BWSK6AY/ | https://www.touteleurope.eu/economie-et-social/intelligence-artificielle-que-fait-l-union-europeenne/ | https://news.google.com/rss/articles/CBMiwgFBVV95cUxPYlRwanFmdTl6VmNIRTJoTndicGN1V296TXg2OW9Jd1F6SDE0MWpsRGtSVmJwQVhRLWJrT0FWeDVhRmRJU0pWOUpwc0ptdXlkU0gtQmZHMTQ1SzZDcmt6MnlLNk5KY3pKYTlobXBYVHF5M3R0SzN5MG5TVkoydmhaMmR5X1VZc3NVRFhEX3ZGZXhXd2VVWEZaVmVBZlJjWllfRDNEWm5Uc2pfRXVSc05FVDdGTk1EdmZVTWUwb0ZXajRqdw?oc=5. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+          "donnees": null,
+          "ajoute_le": "2026-12-09",
+          "publie_le": null,
+          "edition": null,
+          "enrichi_le": null
+        },
+        {
+          "type": "sujet",
           "id": "actualite-francaise-la-presidentielle-2027-peut-elle-changer-de",
           "titre": "La présidentielle 2027 peut-elle changer de date à cause du 1er-Mai ?",
           "question": "Le Conseil constitutionnel peut-il modifier les dates de la présidentielle 2027, dont le second tour est fixé au lendemain du 1er-Mai ?",
@@ -4343,6 +4492,59 @@
       "titre": "Sciences — vendredi (climat & écologie, espace, IA, médecine, énergie…)",
       "jour": "vendredi",
       "entrees": [
+        {
+          "type": "sujet",
+          "id": "sciences-anthropic-et-openai-accelerent-vers-le",
+          "titre": "Anthropic et OpenAI accélèrent vers le chiffrement post-quantique : la sécurité est-elle menacée ?",
+          "question": "La migration vers la cryptographie post-quantique, accélérée par les découvertes d'Anthropic et OpenAI en décembre 2026, pourra-t-elle être achevée avant que des ordinateurs quantiques ne cassent les systèmes actuels, d'ici 2030 ?",
+          "tag": "Sciences",
+          "statut": "a_traiter",
+          "validation": "valide",
+          "contexte": "Le 9 décembre 2026, Anthropic et OpenAI ont annoncé avoir découvert indépendamment des faiblesses dans les fondements mathématiques de mécanismes cryptographiques, accélérant leur migration post-quantique. Un consortium incluant Amazon, Apple, Google, Meta, Microsoft et Oracle a publié une déclaration conjointe soutenant l'adoption accélérée des normes de cryptographie post-quantique du NIST. Les découvertes ont été réalisées grâce à des modèles d'IA encore inédits.",
+          "rationnel": "La question : la migration vers la cryptographie post-quantique, accélérée par les découvertes d'Anthropic et OpenAI en décembre 2026, pourra-t-elle être achevée avant que des ordinateurs quantiques ne cassent les systèmes actuels, d'ici 2030 ? L'issue est ouverte car les deux entreprises ont découvert des faiblesses dans les fondements mathématiques de certains mécanismes cryptographiques, et un consortium de géants tech soutient l'adoption des normes NIST. L'enjeu pour un lecteur français est la sécurité des données personnelles et des infrastructures critiques.",
+          "angle": null,
+          "a_verifier": "Vérifier la date exacte des annonces et le détail des faiblesses cryptographiques découvertes.",
+          "mots_cles": [
+            "cryptographie post-quantique",
+            "Anthropic",
+            "OpenAI",
+            "NIST",
+            "sécurité",
+            "chiffrement",
+            "ordinateur quantique"
+          ],
+          "scenarios": {
+            "favorable": "Les normes NIST sont adoptées massivement d'ici 2028, rendant les systèmes résistants aux attaques quantiques avant l'arrivée d'ordinateurs quantiques capables de casser le RSA.",
+            "stable": "La migration progresse mais reste partielle en 2030, avec des secteurs critiques (banque, défense) protégés tandis que d'autres restent vulnérables.",
+            "degrade": "Les découvertes d'Anthropic et OpenAI révèlent des failles si profondes que les nouvelles normes sont obsolètes avant d'être déployées, provoquant une crise de confiance dans la sécurité numérique."
+          },
+          "echeance": null,
+          "sources": [
+            {
+              "titre": "Scientific American — Astronomer discovers new dwarf planet with Anthropic’s Claude",
+              "url": "https://www.scientificamerican.com/article/astronomer-discovers-new-dwarf-planet-with-anthropics-claude/"
+            },
+            {
+              "titre": "TechRadar — Claude just helped spot an undiscovered dwarf planet hidden in our solar system",
+              "url": "https://www.techradar.com/ai-platforms-assistants/please-find-planet-9-a-phd-student-just-used-claude-ai-to-find-a-hidden-dwarf-planet-in-12-year-old-space-data-and-it-made-the-astronomical-discovery-in-under-five-hours"
+            },
+            {
+              "titre": "Daily Maverick (Afrique du Sud) — Claude helped find dwarf planet candidate, Anthropic says",
+              "url": "https://www.dailymaverick.co.za/article/2026-12-09-claude-helped-find-dwarf-planet-candidate-anthropic-says/"
+            },
+            {
+              "titre": "Le Monde Informatique — Anthropic et OpenAI accélèrent leur migration post-quantique après des découvertes cryptographiques",
+              "url": "https://www.lemondeinformatique.fr/cybersecurite-conformite/anthropic-et-openai-accelerent-leur-migration-post-quantique-apres-des-decouvertes-cryptographiques"
+            }
+          ],
+          "origine": "veille",
+          "note": "Origine : flux RSS du 2026-12-09 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 5 média(s) : Daily Maverick, Le Monde Informatique, OpenAI News, Scientific American, TechRadar. Pays : FR, GB, US, ZA. Registre de veille : sciences. Score de priorité 93/100 (rang 7). Titre d'origine : « Anthropic et OpenAI accélèrent leur migration post-quantique après des découvertes cryptographiques ». Articles de départ : https://www.scientificamerican.com/article/astronomer-discovers-new-dwarf-planet-with-anthropics-claude/ | https://www.techradar.com/ai-platforms-assistants/please-find-planet-9-a-phd-student-just-used-claude-ai-to-find-a-hidden-dwarf-planet-in-12-year-old-space-data-and-it-made-the-astronomical-discovery-in-under-five-hours | https://www.dailymaverick.co.za/article/2026-12-09-claude-helped-find-dwarf-planet-candidate-anthropic-says/ | https://www.lemondeinformatique.fr/cybersecurite-conformite/anthropic-et-openai-accelerent-leur-migration-post-quantique-apres-des-decouvertes-cryptographiques. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+          "donnees": null,
+          "ajoute_le": "2026-12-09",
+          "publie_le": null,
+          "edition": null,
+          "enrichi_le": null
+        },
         {
           "type": "sujet",
           "id": "sciences-le-projet-starmind-de-spacex-va-t-il-asphyxier",
@@ -7175,6 +7377,108 @@
         {
           "type": "commentaire",
           "texte": "Faire tourner les sous-thèmes : marchés financiers, monnaies (dollar, or, bitcoin), dette et taux d'intérêt, matières premières (pétrole, énergie), entreprises et secteurs à l'échelle mondiale, inégalités, démographie économique, luxe et consommation… Nouveau registre créé le 12 août (retour utilisateur), scindé de l'ancien slot \"Géopolitique / international — lundi\" qui mélangeait géopolitique dure et économie mondiale — voir la note dans la section Géopolitique — lundi pour la règle de classement des sujets à cheval sur les deux."
+        },
+        {
+          "type": "sujet",
+          "id": "economie-catastrophes-naturelles-en-france-le-cout",
+          "titre": "Catastrophes naturelles en France : le coût record de 7,3 milliards va-t-il durer ?",
+          "question": "Le coût des catastrophes naturelles en France, qui a atteint un record de 7,3 milliards d'euros en 2026, va-t-il continuer à augmenter dans les années à venir, et le système d'indemnisation peut-il tenir ?",
+          "tag": "Économie & finance",
+          "statut": "a_traiter",
+          "validation": "valide",
+          "contexte": "En 2026, le coût des catastrophes naturelles en France a atteint un record de 7,3 milliards d'euros, selon le ministre de l'économie Roland Lescure. La sécheresse (retrait-gonflement des argiles) représente 5,9 à 6,7 milliards d'euros, et les inondations 1,3 milliard. Le phénomène de retrait-gonflement des argiles fragilise les maisons.",
+          "rationnel": "La question : le coût des catastrophes naturelles en France, qui a atteint un record de 7,3 milliards d'euros en 2026, va-t-il continuer à augmenter dans les années à venir, et le système d'indemnisation peut-il tenir ? L'issue est ouverte car le coût est lié au changement climatique (sécheresse, inondations) et à la vulnérabilité du bâti, avec des estimations variables. Le scénario favorable serait une stabilisation grâce à des mesures d'adaptation ; le stable, une augmentation modérée ; le dégradé, une explosion des coûts mettant en péril le système CatNat. L'enjeu pour un lecteur français est le montant de ses primes d'assurance et la solidarité nationale.",
+          "angle": null,
+          "a_verifier": "Vérifier les chiffres exacts de 2026 et les projections du ministère de l'économie.",
+          "mots_cles": [
+            "catastrophes naturelles",
+            "coût",
+            "7,3 milliards",
+            "sécheresse",
+            "RGA",
+            "inondations",
+            "France",
+            "2026"
+          ],
+          "scenarios": {
+            "favorable": "Des mesures d'adaptation (rénovation du bâti, prévention) permettent de stabiliser le coût annuel autour de 5 milliards d'euros d'ici 2030.",
+            "stable": "Le coût annuel des catastrophes naturelles continue d'augmenter modérément, atteignant 8 à 9 milliards d'euros en 2030.",
+            "degrade": "Le coût explose à plus de 12 milliards d'euros par an, le système CatNat est réformé en urgence, avec une hausse des primes d'assurance."
+          },
+          "echeance": null,
+          "sources": [
+            {
+              "titre": "Le Monde — Les catastrophes naturelles n’ont jamais autant coûté à la France qu’en 2026",
+              "url": "https://www.lemonde.fr/economie/article/2026/12/09/les-catastrophes-naturelles-n-ont-jamais-autant-coute-a-la-france-qu-en-2026_6819845_3234.html"
+            },
+            {
+              "titre": "France Info — Le coût des catastrophes naturelles en France estimé à 7,3 milliards d'euros en 2026, un \"record\", annonce le gouvernement",
+              "url": "https://www.franceinfo.fr/environnement/crise-climatique/l-impact-des-catastrophes-naturelles-estime-a-7-3-milliards-d-euros-en-2026-un-record-annonce-le-gouvernement_8321862.html#xtor=RSS-3-[lestitres]"
+            },
+            {
+              "titre": "Le Nouvel Obs — Pourquoi le coût des catastrophes naturelles en France a atteint le record de 7,3 milliards d’euros en 2026",
+              "url": "https://www.nouvelobs.com/ecologie/20261209.OBS187564/pourquoi-le-cout-des-catastrophes-naturelles-en-france-a-atteint-le-record-de-7-3-milliards-d-euros-en-2026.html"
+            }
+          ],
+          "origine": "veille",
+          "note": "Origine : flux RSS du 2026-12-09 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 4 média(s) : France Info, Le Devoir, Le Monde, Le Nouvel Obs. Pays : CA, FR. Registre de veille : economie. Score de priorité 62/100 (rang 38). Titre d'origine : « Pourquoi le coût des catastrophes naturelles en France a atteint le record de 7,3 milliards d’euros en 2026 ». Articles de départ : https://www.lemonde.fr/economie/article/2026/12/09/les-catastrophes-naturelles-n-ont-jamais-autant-coute-a-la-france-qu-en-2026_6819845_3234.html | https://www.franceinfo.fr/environnement/crise-climatique/l-impact-des-catastrophes-naturelles-estime-a-7-3-milliards-d-euros-en-2026-un-record-annonce-le-gouvernement_8321862.html#xtor=RSS-3-[lestitres] | https://www.nouvelobs.com/ecologie/20261209.OBS187564/pourquoi-le-cout-des-catastrophes-naturelles-en-france-a-atteint-le-record-de-7-3-milliards-d-euros-en-2026.html. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+          "donnees": null,
+          "ajoute_le": "2026-12-09",
+          "publie_le": null,
+          "edition": null,
+          "enrichi_le": null
+        },
+        {
+          "type": "sujet",
+          "id": "economie-l-abandon-de-la-fusion-tesla-spacex-peut-il",
+          "titre": "L'abandon de la fusion Tesla-SpaceX peut-il fragiliser l'empire Musk ?",
+          "question": "L'échec des négociations de fusion entre Tesla et SpaceX va-t-il affaiblir la position financière d'Elon Musk, le pousser à chercher d'autres alliances, ou n'avoir qu'un impact limité sur ses entreprises ?",
+          "tag": "Économie & finance",
+          "statut": "a_traiter",
+          "validation": "valide",
+          "contexte": "Le 9 décembre 2026, Tesla et SpaceX ont annoncé l'abandon des négociations de fusion, faute d'accord financier sur la valorisation. La fusion aurait consolidé l'empire d'Elon Musk, mais les entreprises n'ont pas pu s'entendre sur les termes. Tesla connaît une baisse de ses ventes et de son cours, tandis que SpaceX reste valorisée à plusieurs centaines de milliards de dollars.",
+          "rationnel": "La question : l'échec des négociations de fusion entre Tesla et SpaceX va-t-il affaiblir la position financière d'Elon Musk, le pousser à chercher d'autres alliances, ou n'avoir qu'un impact limité sur ses entreprises ? L'issue est ouverte car les deux sociétés n'ont pas trouvé d'accord sur la valorisation, alors que la fusion aurait été l'une des plus grandes de l'histoire. Les forces en présence sont Tesla (en baisse de rentabilité) et SpaceX (en croissance), avec Musk comme actionnaire commun. L'enjeu pour un lecteur français est la stabilité de l'empire Musk, qui influence les marchés boursiers et l'innovation technologique.",
+          "angle": null,
+          "a_verifier": "Valorisations exactes évoquées ; réaction des marchés ; déclarations officielles de Musk.",
+          "mots_cles": [
+            "Tesla",
+            "SpaceX",
+            "Elon Musk",
+            "fusion",
+            "valorisation",
+            "marchés"
+          ],
+          "scenarios": {
+            "favorable": "Musk recentre ses efforts sur SpaceX et Tesla séparément, chacune trouvant des partenaires ou investisseurs, stabilisant l'empire d'ici 1 an.",
+            "stable": "Les deux entreprises continuent leur activité indépendante sans impact majeur, Musk conservant le contrôle des deux.",
+            "degrade": "L'échec de la fusion affaiblit la confiance des investisseurs, Tesla subit une pression boursière accrue, forçant Musk à céder des parts ou à chercher un repreneur."
+          },
+          "echeance": null,
+          "sources": [
+            {
+              "titre": "BBC — Elon Musk's Tesla and SpaceX call off talks over mega-merger",
+              "url": "https://www.bbc.co.uk/news/articles/cmq5v9qpz638o?at_medium=RSS&at_campaign=rss"
+            },
+            {
+              "titre": "The Guardian — Elon Musk’s Tesla and SpaceX end merger talks",
+              "url": "https://www.theguardian.com/technology/2026/dec/07/elon-musk-tesla-spacex-end-merger-talks"
+            },
+            {
+              "titre": "New York Times — Tesla and SpaceX End Merger Talks as Companies Disgree on Valuation",
+              "url": "https://www.nytimes.com/2026/12/07/business/tesla-spacex-merger-talks-musk.html"
+            },
+            {
+              "titre": "TechCrunch — Elon Musk’s Tesla-SpaceX mega-merger was never going to add up",
+              "url": "https://techcrunch.com/2026/12/08/elon-musks-tesla-spacex-mega-merger-was-never-going-to-add-up/"
+            }
+          ],
+          "origine": "veille",
+          "note": "Origine : flux RSS du 2026-12-09 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 11 média(s) : Axios, BBC, Challenges, L'Express, Le Monde Informatique, Libération, New York Times, Next. Pays : FR, GB, US. Registre de veille : economie. Score de priorité 70/100 (rang 19). Titre d'origine : « Tesla et SpaceX abandonnent leur projet de fusion faute d'accord financier ». Articles de départ : https://www.bbc.co.uk/news/articles/cmq5v9qpz638o?at_medium=RSS&at_campaign=rss | https://www.theguardian.com/technology/2026/dec/07/elon-musk-tesla-spacex-end-merger-talks | https://www.nytimes.com/2026/12/07/business/tesla-spacex-merger-talks-musk.html | https://techcrunch.com/2026/12/08/elon-musks-tesla-spacex-mega-merger-was-never-going-to-add-up/. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+          "donnees": null,
+          "ajoute_le": "2026-12-09",
+          "publie_le": null,
+          "edition": null,
+          "enrichi_le": null
         },
         {
           "type": "sujet",
