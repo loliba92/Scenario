@@ -36,8 +36,9 @@ LOT = 25
 
 # Thèmes de départ (libellé, explication, mots-clés de repli sans modèle). Les autres thèmes naissent de l'actualité.
 THEMES: list[tuple[str, str, str]] = [
-    ("Budget et impôts", "Le budget de l'État, les impôts, la dette et les votes qui s'y rapportent.",
-     r"budget|déficit|dette publique|finances publiques|impôt|taxe|censure|shutdown|loi de finances"),
+    ("Budget de la France", "Le budget de l'État français, les impôts, la dette et les votes du Parlement qui s'y rapportent. Les budgets des autres pays n'en font pas partie.",
+     r"(budget|déficit|dette publique|loi de finances|censure|impôt|taxe).{0,120}(france|français|assemblée|sénat|lecornu|gouvernement|bercy|sécu)"
+     r"|(france|français|assemblée|sénat|lecornu|gouvernement|bercy|sécu).{0,120}(budget|déficit|dette publique|loi de finances|impôt|taxe)"),
     ("Ukraine et Russie", "La guerre en Ukraine, ses négociations et ses conséquences en Europe.",
      r"ukrain|russe|russie|poutine|kiev|kyiv|zelensk|otan\b"),
     ("Proche-Orient", "Gaza, Israël, le Liban, l'Iran, la Syrie et les pays voisins.",
@@ -137,7 +138,8 @@ def prompt_themes(lot: list[dict], reg: dict[str, dict] | None = None) -> str:
         "Tu classes des actualités françaises par THÈME, pour un graphique des thèmes du moment sur un site d'information.\n"
         "THÈMES DÉJÀ CONNUS (à réutiliser en priorité, recopiés à l'identique) :\n" + liste + "\n\n"
         "Pour chaque sujet :\n"
-        "1. Si un thème connu correspond précisément, renvoie-le tel quel.\n"
+        "1. Si un thème connu correspond précisément, renvoie-le tel quel. Lis son explication : un sujet qui sort de son périmètre "
+        "(un autre pays, un autre domaine) n'y entre pas.\n"
         "2. Sinon, si le sujet est un grand sujet d'actualité qui peut revenir plusieurs jours (une affaire, une élection, une guerre, "
         "un mouvement social, une technologie, un événement scientifique…), crée un NOUVEAU thème : un nom court de 2 à 5 mots, précis "
         "(par exemple « Mouvement lycéen » plutôt que « Société »), et ajoute \"explication\" : une phrase simple de 120 caractères au plus, "
@@ -289,8 +291,10 @@ def _phrase(t: dict, suffisant: bool) -> str:
     return f"Il occupe {r} % des sujets, à peu près autant qu'avant ({a} %)."
 
 
-def bloc_html(donnees_analyse: dict | None, items: list[dict], titre_de, registre: dict | None = None) -> str:
-    """Section « Les thèmes du moment ». `titre_de(item)` donne le titre à afficher ; `items` : sujets uniques classés."""
+def bloc_html(donnees_analyse: dict | None, items: list[dict], titre_de, registre: dict | None = None, exclus: set | None = None) -> str:
+    """Section « Les thèmes du moment ». `titre_de(item)` donne le titre à afficher ; `items` : sujets uniques classés ;
+    `exclus` : identifiants absents de la liste du bas (les 5 plus importantes), pour annoncer le bon nombre au bouton."""
+    exclus = exclus or set()
     if not donnees_analyse:
         return ""
     th = donnees_analyse["themes"]
@@ -311,6 +315,13 @@ def bloc_html(donnees_analyse: dict | None, items: list[dict], titre_de, registr
             tete, choisis = "Sujets marquants", miens
         choisis = (choisis or miens)[:3]
         titres = "".join(f"<li>{e(titre_de(it))}</li>" for it in choisis)
+        dans_liste = sum(1 for it in miens if it["id"] not in exclus)
+        if dans_liste:
+            mot = "l'actualité" if dans_liste == 1 else f"les {dans_liste} actualités"
+            bouton = (f'<button type="button" class="th-voir" data-theme="{slug(lib)}" data-libelle="{e(lib)}">'
+                      f'Afficher {mot} de ce thème <span aria-hidden="true">↓</span></button>')
+        else:
+            bouton = '<p class="th-sous">Ses actualités sont dans les 5 plus importantes, plus haut.</p>'
         part_medias = f'<p class="th-med">Repris par {len(medias)} médias différents.</p>' if medias else ""
         lignes.append(
             f'<li class="th"><button type="button" class="th-b" aria-expanded="false" aria-controls="th-d{i}">'
@@ -320,7 +331,12 @@ def bloc_html(donnees_analyse: dict | None, items: list[dict], titre_de, registr
             f'<div class="th-det" id="th-d{i}" hidden><p class="th-sens"><strong>De quoi parle-t-on ?</strong> {e(explication_de(lib, registre))} '
             f'{e(_phrase(t, donnees_analyse["suffisant"]))}</p>{part_medias}'
             f'<p class="th-tete">{tete}</p><ul>{titres}</ul>'
-            f'<button type="button" class="th-voir" data-theme="{slug(lib)}" data-libelle="{e(lib)}">Voir ces actualités ↓</button></div></li>')
+            f'{bouton}</div></li>')
+    visibles_n = 6
+    if len(lignes) > visibles_n + 1:
+        reste = lignes[visibles_n:]
+        lignes = lignes[:visibles_n] + [
+            f'<li class="th-plus"><details class="th-reste"><summary>Voir les {len(reste)} autres thèmes</summary><ul class="th-liste">{"".join(reste)}</ul></details></li>']
     lecture = ("Lecture : la barre compte les sujets, la courbe montre la part du thème dans l'actualité de chaque jour. Les thèmes en hausse "
                "sont en tête : leur part des deux derniers jours dépasse nettement celle des jours précédents."
                if donnees_analyse["suffisant"] else
@@ -338,7 +354,7 @@ CSS = """
   /* Thèmes du moment */
   .th-intro{ color:var(--paper-dim); font-size:.95rem; margin:0 0 14px; }
   .th-bloc{ background:var(--surface); border:1px solid var(--hairline); border-radius:14px; overflow:hidden; }
-  .th-entete, .th-b{ display:grid; grid-template-columns:190px minmax(0,1fr) 110px 108px; gap:14px; align-items:center; }
+  .th-entete, .th-b{ display:grid; grid-template-columns:210px minmax(0,1fr) 110px 108px; gap:14px; align-items:center; }
   .th-entete{ padding:10px 18px 8px; font:.68rem "JetBrains Mono",monospace; letter-spacing:.08em; text-transform:uppercase; color:var(--paper-dim); }
   .th-liste{ list-style:none; margin:0; padding:0; }
   .th{ border-top:1px solid var(--hairline); }
@@ -358,14 +374,33 @@ CSS = """
   .th-det p{ margin:10px 0 4px; } .th-med{ color:var(--paper-dim); font-size:.9rem; }
   .th-det ul{ margin:8px 0 12px; padding-left:18px; } .th-det li{ margin:3px 0; font-size:.95rem; }
   .th-det .th-tete{ margin:12px 0 2px; font:700 .72rem "JetBrains Mono",monospace; letter-spacing:.08em; text-transform:uppercase; color:var(--gold); }
-  .th-voir{ appearance:none; background:none; border:0; padding:0; color:var(--gold); font:inherit; font-weight:600; font-size:.9rem; cursor:pointer; }
-  .th-voir:hover{ text-decoration:underline; }
+  .th-voir{ appearance:none; display:inline-flex; align-items:center; gap:8px; background:var(--gold); color:var(--ink); border:0; border-radius:99px;
+    padding:10px 18px; min-height:40px; font:inherit; font-weight:600; font-size:.9rem; cursor:pointer; margin-top:2px; }
+  .th-voir:hover{ background:color-mix(in srgb,var(--gold) 85%,var(--paper)); }
+  .th-sous{ margin:10px 0 0; color:var(--paper-dim); font-size:.9rem; font-style:italic; }
+  .th-nom::after{ content:"▾"; margin-left:8px; font-size:.8em; color:var(--paper-dim); display:inline-block; transition:transform .15s; }
+  .th-b[aria-expanded="true"] .th-nom::after{ transform:rotate(180deg); }
+  .th-plus{ border-top:1px solid var(--hairline); }
+  .th-reste > summary{ cursor:pointer; list-style:none; padding:12px 18px; font-size:.9rem; font-weight:600; color:var(--gold); }
+  .th-reste > summary::-webkit-details-marker{ display:none; }
+  .th-reste > summary::before{ content:"+"; display:inline-block; width:1.1em; }
+  .th-reste[open] > summary::before{ content:"−"; }
+  .th-reste > summary:focus-visible{ outline:2px solid var(--gold); outline-offset:-2px; }
+  .th-actif{ flex:1 1 100%; display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin:0 0 4px; padding:10px 14px; font-size:.92rem;
+    border:1px solid var(--gold); border-radius:10px; background:color-mix(in srgb,var(--gold) 14%,var(--surface)); }
+  .th-actif[hidden]{ display:none; }
+  .th-actif button{ margin-left:auto; min-height:32px; border-color:var(--gold); }
+  .th-actif.flash{ animation:thflash 1.2s ease-out; }
+  @keyframes thflash{ from{ background:color-mix(in srgb,var(--gold) 38%,var(--surface)); } to{ background:color-mix(in srgb,var(--gold) 14%,var(--surface)); } }
+  @media (prefers-reduced-motion:reduce){ .th-actif.flash{ animation:none; } }
   .th-note{ color:var(--paper-dim); font-size:.82rem; margin:10px 4px 0; }
-  .th-actif{ margin:0; font-size:.9rem; } .th-actif strong{ color:var(--gold); }
-  .th-actif button{ appearance:none; background:none; border:1px solid var(--hairline); border-radius:999px; color:var(--paper); font:inherit; font-size:.8rem; padding:3px 10px; margin-left:8px; cursor:pointer; }
+  .th-actif strong{ color:var(--gold); }
+  .th-actif button{ appearance:none; background:none; border:1px solid var(--hairline); border-radius:999px; color:var(--paper); font:inherit; font-size:.8rem; padding:3px 12px; cursor:pointer; }
   @media (max-width:720px){
     .th-entete{ display:none; }
-    .th-b{ grid-template-columns:1fr auto; grid-template-areas:"nom tend" "barre barre" "spark spark"; gap:8px 12px; padding:14px 16px; }
-    .th-nom{ grid-area:nom; } .th-tend{ grid-area:tend; } .th-barre{ grid-area:barre; } .th-sp{ grid-area:spark; width:130px; height:34px; justify-self:start; }
+    .th-b{ grid-template-columns:minmax(0,1fr) 96px; grid-template-areas:"nom tend" "barre spark"; gap:8px 12px; padding:12px 16px; }
+    .th-nom{ grid-area:nom; } .th-tend{ grid-area:tend; } .th-barre{ grid-area:barre; } .th-sp{ grid-area:spark; width:96px; height:28px; }
+    .th-voir{ width:100%; justify-content:center; }
+    .th-reste > summary{ padding:12px 16px; }
   }
 """

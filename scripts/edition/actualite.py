@@ -925,7 +925,7 @@ def statut_scenario(c: dict) -> str:
     if etat == "deja":
         return '<div class="st st-publie"><span class="st-l">Déjà traité sur Scénario</span></div>'
     if etat == "prevu":
-        return (f'<div class="st st-prevu"><span class="st-l">Scénario en cours de préparation pour le {e(jour_long(date_iso(c["date"])))}</span>'
+        return (f'<div class="st st-prevu"><span class="st-l">Scénario en préparation pour le {e(jour_long(date_iso(c["date"])))}</span>'
                 + (f'<span class="st-q">{t}</span>' if t else "") + "</div>")
     if etat == "file":
         return '<div class="st st-file"><span class="st-l">Scénario en préparation</span>' + (f'<span class="st-q">{t}</span>' if t else "") + "</div>"
@@ -994,7 +994,7 @@ def carte(item: dict, aujourdhui: dt.date, une: bool = False, jour: str = "", ra
     theme_attr = f' data-theme="{themes.slug(item["theme"])}"' if item.get("theme") else ""
     h = [f'<article class="nw{" nw-une" if une else ""}{" avec-photo" if fig else ""}" data-domaine="{e(dom)}" data-imp="{imp}" data-etat="{e(c["etat"])}" '
          f'data-statut="{STATUTS[c["etat"]]}"{couleur} data-sc="{"non" if c["etat"] in SANS_SCENARIO else "oui"}" data-id="{e(item["id"])}"{theme_attr} id="n-{e(item["id"])}">',
-         fig, '<div class="nw-meta">', (f'<span class="nw-rang" aria-label="n°{rang}">{rang}</span>' if rang else ""),
+         fig, '<div class="nw-meta">', (f'<span class="nw-rang"><span class="visually-hidden">n°</span>{rang}</span>' if rang else ""),
          f'<span class="nw-tag">{picto(dom)}{e(DOMAINES[dom])}</span>']
     if date and date_longue(date) and date != jour:        # dans la liste, la date n'est rappelée que si elle diffère de celle du groupe
         h.append(f'<time class="nw-date" datetime="{e(date)}">{e(date_sans_annee(date))}</time>')
@@ -1159,6 +1159,8 @@ def rendre_contenu(donnees: dict, histo_themes: dict | None = None, registre_the
          '<p class="actu-sous">Les sujets du jour en deux phrases. Quand Scénario en tire une édition, vous la trouvez ici.</p>',
          f'<p class="actu-maj"><time datetime="{e(donnees["genere_le"])}">{e(jour_complet(aujourdhui))}</time> · '
          f'{e(f"{int(sources.get("articles_lus") or 0):,}".replace(",", " "))} articles lus</p>',
+         ('<nav class="actu-som" aria-label="Sur cette page"><a href="#themes">Les thèmes du moment ↓</a><a href="#le-fil">Les actualités ↓</a></nav>'
+          if analyse_themes else ""),
          "</div></section>"]
     if top:
         quand = "aujourd'hui" if fenetre == 1 else f"sur les {fenetre} derniers jours"
@@ -1168,7 +1170,7 @@ def rendre_contenu(donnees: dict, histo_themes: dict | None = None, registre_the
                  + ('<div class="nw-grille nw-top">' + "".join(carte(it, aujourdhui, rang=n) for n, it in enumerate(top[1:], 2)) + "</div>" if len(top) > 1 else "")
                  + "</div></section>")
 
-    h.append(themes.bloc_html(analyse_themes, actualites_uniques(donnees), lambda it: it.get("titre_fr") or it["titre"], registre_themes))
+    h.append(themes.bloc_html(analyse_themes, actualites_uniques(donnees), lambda it: it.get("titre_fr") or it["titre"], registre_themes, ids_top))
     h.append('<section class="actu-bloc" id="le-fil" aria-labelledby="t-fil"><div class="wrap">')
     h.append('<h2 class="actu-label" id="t-fil">Les autres actualités</h2>')
     niveaux = [niveau_importance(it) for it in tous]
@@ -1176,9 +1178,10 @@ def rendre_contenu(donnees: dict, histo_themes: dict | None = None, registre_the
         f'<button type="button" class="imp-b" data-imp="{v}" aria-pressed="{"true" if v == 1 else "false"}">{libelle}'
         f'<span class="n">{sum(1 for x in niveaux if x >= v)}</span></button>' for v, libelle in FILTRES_IMPORTANCE)
     h.append('<div class="filtres" role="search" aria-label="Filtrer les actualités par domaine et par importance">'
+             '<p class="th-actif" id="th-actif" role="status" tabindex="-1" hidden>Vous ne voyez que le thème : <strong></strong>'
+             '<button type="button" id="th-reset">Tout afficher ✕</button></p>'
              f'<div class="puces" role="group" aria-label="Domaine">{puces}</div>'
              f'<div class="imp-f" role="group" aria-labelledby="t-imp"><span class="imp-l" id="t-imp">Importance</span>{imp_btn}</div>'
-             '<p class="th-actif" id="th-actif" hidden>Thème : <strong></strong><button type="button" id="th-reset">Tous les thèmes ✕</button></p>'
              f'<p class="compteur" id="compteur" aria-live="polite" data-total="{total}">{e(texte_compteur(total, avec))}</p></div>')
     if not total:
         h.append('<p class="actu-vide">Aucune actualité pour le moment.</p>')
@@ -1349,7 +1352,8 @@ JS_FILTRE = """<script>
   }
   function theme(valeur, libelle, garder) {
     th = valeur || '';
-    if (actif) { actif.hidden = !th; var f = actif.querySelector('strong'); if (f) f.textContent = libelle || ''; }
+    if (actif) { actif.hidden = !th; var f = actif.querySelector('strong'); if (f) f.textContent = libelle || '';
+      if (th) { actif.classList.remove('flash'); void actif.offsetWidth; actif.classList.add('flash'); } }
     filtrer();
     if (garder) memoriser();
   }
@@ -1363,7 +1367,7 @@ JS_FILTRE = """<script>
   each('.th-voir', function (b) {
     b.addEventListener('click', function () {
       theme(b.getAttribute('data-theme'), b.getAttribute('data-libelle'), true);
-      var fil = document.getElementById('le-fil'); if (fil) fil.scrollIntoView({ block: 'start' });
+      var fil = document.getElementById('le-fil'); if (fil) fil.scrollIntoView({ block: 'start' }); if (actif) actif.focus({ preventScroll: true });
     });
   });
   var rz = document.getElementById('th-reset'); if (rz) rz.addEventListener('click', function () { theme('', '', true); });
@@ -1389,8 +1393,15 @@ CSS_PAGE = """
   .actu-une{ border-top:0; margin-top:6px; }
   .actu-vide{ color:var(--paper-dim); padding:26px 0; text-align:center; }
   .actu-fen{ color:var(--paper-dim); font-weight:500; }
-  .nw-top{ margin-top:14px; }
-  .nw-rang{ font-family:"Fraunces",Georgia,serif; font-weight:600; font-size:1.3rem; line-height:1; color:var(--gold); margin-right:-2px; align-self:center; }
+  .nw-top{ margin-top:18px; }
+  .nw-rang{ display:inline-grid; place-items:center; flex:none; width:34px; height:34px; border-radius:50%; border:1.5px solid var(--gold);
+    background:color-mix(in srgb,var(--gold) 14%,var(--surface)); color:var(--gold); font:600 1.15rem/1 "Fraunces",Georgia,serif; font-variant-numeric:lining-nums; align-self:center; }
+  .nw-une .nw-rang{ width:46px; height:46px; font-size:1.6rem; background:var(--gold); color:var(--ink); }
+  .nw-une .nw-meta, .nw-top .nw-meta{ align-items:center; }
+  .actu-som{ display:flex; gap:8px; margin-top:12px; overflow-x:auto; scrollbar-width:none; }
+  .actu-som a{ flex:none; white-space:nowrap; font-size:.84rem; padding:7px 14px; min-height:36px; display:inline-flex; align-items:center; border:1px solid var(--hairline);
+    border-radius:99px; background:var(--surface); color:var(--paper); text-decoration:none; }
+  .actu-som a:hover, .actu-som a:focus-visible{ border-color:var(--gold); outline:none; }
 
   /* Filtre par domaine : puces texte ; sur téléphone, la rangée défile dans son cadre (jamais la page) */
   .filtres{ display:flex; align-items:center; flex-wrap:wrap; gap:10px 16px; margin:0 0 8px; }
@@ -1540,6 +1551,7 @@ CSS_PAGE = """
 
   @media (max-width: 720px){
     .actu-hero h1{ font-size:1.75rem; }
+    .nw-rang{ width:32px; height:32px; font-size:1.05rem; } .nw-une .nw-rang{ width:42px; height:42px; font-size:1.45rem; }
     .nw-grille, .nw-liste{ grid-template-columns:minmax(0,1fr); }
     .puces{ flex:1 1 100%; -webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent); mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent); }
     .compteur{ margin-left:0; }
