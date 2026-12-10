@@ -183,6 +183,18 @@ Wall Street Journal — monde|https://feeds.content.dowjones.io/public/rss/RSSWo
 Wall Street Journal — marchés|https://feeds.content.dowjones.io/public/rss/RSSMarketsMain|actu|E|en|US
 Business Insider|https://www.businessinsider.com/rss|actu|E|en|US
 Axios|https://api.axios.com/feed/top/|actu|T|en|US
+# --- Ajout du 10 décembre 2026 : économie, politiques publiques, politique et idées (liste du propriétaire, flux testés) ---
+Alternatives Économiques|https://www.alternatives-economiques.fr/rss.xml|actu|E|fr|FR
+Le Monde diplomatique|https://www.monde-diplomatique.fr/rss/|fond|G|fr|FR
+Vie-publique — actualités|https://www.vie-publique.fr/actualites-feeds.xml|fond|F|fr|FR
+Vie-publique — lois|https://www.vie-publique.fr/lois-feeds.xml|fond|F|fr|FR
+Politis|https://www.politis.fr/flux-rss/|actu|F|fr|FR
+Regards|https://regards.fr/feed/|fond|F|fr|FR
+Usbek & Rica|https://usbeketrica.com/rss|fond|U|fr|FR
+Public Sénat|https://www.publicsenat.fr/feed|actu|F|fr|FR
+LCP (La Chaîne parlementaire)|https://lcp.fr/rss.xml|actu|F|fr|FR
+The Intercept|https://theintercept.com/feed/?rss|actu|G|en|US
+Jacobin|https://jacobin.com/feed/|fond|EG|en|US
 # --- Ajouts du 9 décembre 2026 : Europe, Asie, Océanie, Afrique, Amérique du Nord (flux testés, lus par l'analyseur réel) ---
 Euractiv|https://www.euractiv.com/feed/|actu|GE|en|EU
 Euronews (fr)|https://fr.euronews.com/rss?format=mrss|actu|TG|fr|EU

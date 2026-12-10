@@ -1,12 +1,12 @@
 # Veille par flux : capter, classer, puis déterminer le domaine
 
-Scripts : `scripts/edition/veille_flux.py` (lecture, regroupement, classement, dossier) et `scripts/edition/alimenter_depuis_flux.py` (portes et insertion dans la file). Sources : `scripts/edition/veille_sources.py` (216 flux, un par ligne). Trace : `data/veille-candidats.json`, réécrit à chaque passage.
+Scripts : `scripts/edition/veille_flux.py` (lecture, regroupement, classement, dossier) et `scripts/edition/alimenter_depuis_flux.py` (portes et insertion dans la file). Sources : `scripts/edition/veille_sources.py` (227 flux, un par ligne). Trace : `data/veille-candidats.json`, réécrit à chaque passage.
 
 ## La méthode, dans l'ordre
 
 | Étape | Ce qui se passe | Modèle ? |
 |---|---|---|
-| 1. Capter | Les 216 flux sont lus ensemble, **tous domaines mélangés**. Une source en panne est notée dans `sources.en_panne`, jamais bloquante. Les promotions, quiz et horoscopes sont écartés. | non |
+| 1. Capter | Les 227 flux sont lus ensemble, **tous domaines mélangés**. Une source en panne est notée dans `sources.en_panne`, jamais bloquante. Les promotions, quiz et horoscopes sont écartés. | non |
 | 2. Regrouper | Les titres qui partagent assez de racines de mots forment un sujet (prudent : en cas de doute, on ne réunit pas). Les sujets déjà publiés sont écartés. | non |
 | 2 bis. Réunir les mêmes événements | Les 80 meilleurs sujets sont donnés au modèle, qui réunit ceux qui racontent **le même événement** (par exemple huit sujets sur le résultat d'une même élection, en français et en anglais). Seuls les regroupements sont acceptés (identifiants inconnus ou répétés ignorés, taille limitée) ; le score est recalculé sur le groupe réuni. Les réunions sont tracées dans `fusions_du_modele`. | oui |
 | 3. Classer | **Un seul classement, sans domaine**, par score sur 100 (tableau ci-dessous). Les 40 meilleurs sont examinés. | non |
@@ -69,7 +69,7 @@ Aucune validation humaine : un sujet qui passe les portes est inséré « valid�
 {
   "version": 1,
   "genere_le": "2026-11-30",
-  "sources": {"configurees": 216, "en_panne": [], "articles_lus": 2785},
+  "sources": {"configurees": 227, "en_panne": [], "articles_lus": 2785},
   "fusions_du_modele": [["L’Espagne renoue avec l’extrême droite…", "Spain's Sanchez resigns…"]],
   "prochains_sujets": [{"date": "2026-12-01", "jour": "mardi", "section": "economie", "titre": "…", "origine": "flux"}],
   "candidats": [{
@@ -159,3 +159,4 @@ Ajoutée le 6 décembre 2026, à la demande du propriétaire : les sujets détec
 - Liste du propriétaire (tech, numérique, économie) : 23 flux ajoutés après essai. Non repris car déjà présents : Ars Technica, Wired, Hacker News, The Verge, BBC, Guardian, Al Jazeera, Deutsche Welle, Mediapart, ScienceDaily. Non repris car redondants (même média déjà lu en français) : France 24, RFI et Le Monde en anglais. Non repris car trop pauvres ou indisponibles : Mashable (erreur), Economist business (3 articles), France 24 business-tech (4), Smashing Magazine (2), Cloudflare Blog (4), Techmeme (agrégateur des mêmes titres), Lifehacker (conseils pratiques).
 - Anthropic : pas de flux officiel pour sa page d'actualités (toutes les adresses d'essai répondent par une erreur). Seul le blog de Claude (`claude.com/blog/rss.xml`) a un flux ; il est ajouté. Écartés : un flux fabriqué par un tiers sur GitHub (vide ou à 3 articles, fragile) et la page d'état du service (pannes, pas des actualités).
 - Google Actualités (9 décembre 2026) : les deux flux par mots-clés « culture » et « sciences » étaient en panne ou vides. Ils sont remplacés par les rubriques officielles Divertissement et Science, et les rubriques Monde, France et Technologie s'y ajoutent (5 → 8 flux ; économie, sport et la une restent). Les versions par pays en anglais ne sont pas ajoutées : Google reprend les titres d'autres médias, de sorte que trop de rubriques compteraient deux fois les mêmes articles.
+- Économie, politiques publiques, politique et idées (10 décembre 2026, liste du propriétaire) : 11 flux ajoutés (Alternatives Économiques, Le Monde diplomatique, Vie-publique actualités et lois, Politis, Regards, Usbek & Rica, Public Sénat, LCP, The Intercept, Jacobin). Vie-publique répondait compressé sans qu'on l'ait demandé : l'analyseur sait maintenant décompresser. Déjà présents : La Tribune, BFM Business, Mediapart, The Conversation, France Culture, Project Syndicate, Foreign Policy, Financial Times (une autre adresse). Non repris, après essai : Les Échos, La Tribune (seconde adresse), L'Opinion, Reuters, L'Informé, La Lettre, Off Investigation (accès refusé, souvent par abonnement), Économie.gouv.fr (adresse introuvable), BNP Paribas (page d'index et non un flux), Vox (flux vide). Le Canard enchaîné et Charlie Hebdo n'ont pas de flux officiel.
