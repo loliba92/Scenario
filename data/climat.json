@@ -1,6 +1,36 @@
 {
  "version": 1,
  "jours": {
+  "2026-12-06": {
+   "score": 0,
+   "etiquette": "Prudence",
+   "nb": 5,
+   "cote": "off",
+   "facteurs": [
+    {
+     "id": "kremlin-seizes-on-implausible-transcript-to-block-europe-fro",
+     "titre": "Le Kremlin utilise un faux procès-verbal pour exclure l'Europe des discussions sur l'Ukraine",
+     "sens": "off",
+     "facteur": "bloque",
+     "part": 30
+    },
+    {
+     "id": "pakistan-huit-morts-dont-trois-ressortissants-etrangers-lors",
+     "titre": "Pakistan : huit morts, dont trois étrangers, lors d'une prise d'otages dans une mine",
+     "sens": "off",
+     "facteur": "attaque, otage",
+     "part": 30
+    },
+    {
+     "id": "entre-la-russie-et-l-ukraine-l-escalade-de-frappes-de-drones",
+     "titre": "Entre la Russie et l'Ukraine, l'escalade de frappes de drones continue",
+     "sens": "off",
+     "facteur": "frappe, escalade",
+     "part": 21
+    }
+   ],
+   "variation": null
+  },
   "2026-12-08": {
    "score": 12,
    "etiquette": "Prudence",
@@ -28,7 +58,7 @@
      "part": 12
     }
    ],
-   "variation": null
+   "variation": 12
   },
   "2026-12-09": {
    "score": 10,
@@ -63,27 +93,28 @@
    "score": 32,
    "etiquette": "Prudence",
    "nb": 11,
+   "cote": "off",
    "facteurs": [
-    {
-     "id": "en-israel-gadi-eisenkot-s-apprete-a-tourner-la-page-netanyah",
-     "titre": "En Israël, Gadi Eisenkot s'apprête à former un gouvernement de rupture avec Nétanyahou",
-     "sens": "on",
-     "facteur": "accord",
-     "part": 17
-    },
-    {
-     "id": "accord-europeen-pour-la-creation-de-l-euro-numerique-une-alt",
-     "titre": "Feu vert de l'UE à la création de l'euro numérique, alternative à Visa et Mastercard",
-     "sens": "on",
-     "facteur": "accord, feu vert",
-     "part": 15
-    },
     {
      "id": "le-president-colombien-aurait-echappe-a-un-attentat-au-drone",
      "titre": "Le président colombien aurait échappé à un attentat au drone visant son hélicoptère",
      "sens": "off",
      "facteur": "attaque, attentat",
      "part": 13
+    },
+    {
+     "id": "modi-heads-to-europe-canada-for-mega-trade-deals-under-trump",
+     "titre": "Modi se rend en Europe et au Canada pour des mégas accords commerciaux sous la menace des droits de douane de Trump",
+     "sens": "off",
+     "facteur": "droits de douane, menace",
+     "part": 11
+    },
+    {
+     "id": "no-timeline-for-return-of-online-shopping-at-australia-s-lar",
+     "titre": "Pas de date pour le retour des achats en ligne chez le plus grand supermarché australien après une cyberattaque",
+     "sens": "off",
+     "facteur": "cyberattaque",
+     "part": 11
     }
    ],
    "variation": 22

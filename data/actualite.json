@@ -3920,7 +3920,12 @@
     "une": false,
     "theme": "Extrême droite en Europe",
     "theme_origine": "modele",
-    "coherence": "0268c224bd2b"
+    "coherence": "0268c224bd2b",
+    "climat": {
+     "sens": "off",
+     "portee": 1,
+     "facteur": "extreme droite, populiste"
+    }
    },
    {
     "id": "la-nasa-devoile-les-premieres-images-du-telescope-roman-char",
@@ -4097,7 +4102,12 @@
     "une": false,
     "theme": "Extrême droite en Europe",
     "theme_origine": "modele",
-    "coherence": "1c608afe670b"
+    "coherence": "1c608afe670b",
+    "climat": {
+     "sens": "off",
+     "portee": 1,
+     "facteur": "extreme droite"
+    }
    },
    {
     "id": "chute-de-bachar-el-assad-deux-ans-plus-tard-la-place-de-la-s",
@@ -6317,7 +6327,12 @@
     "importance": "normale",
     "une": false,
     "theme": "Extrême droite en Europe",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "climat": {
+     "sens": "off",
+     "portee": 2,
+     "facteur": "extreme droite"
+    }
    },
    {
     "id": "en-bielorussie-un-fran-ais-emprisonne-depuis-avril-sans-accu",

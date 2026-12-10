@@ -55,6 +55,25 @@ class ScoreTest(unittest.TestCase):
         ancien["climat"] = {"effet": -2, "portee": 2}
         self.assertIsNone(c.calculer([ancien] + [fiche(i, sens="off") for i in range(2, 6)]))
 
+    def test_les_sujets_affiches_sont_ceux_qui_pesent_dans_le_sens_du_resultat(self):
+        off = [fiche(i, sens="off", medias=m) for i, m in enumerate((25, 20, 15, 12, 10, 8))]
+        on = [fiche(i + 20, sens="on", medias=4) for i in range(4)]
+        r = c.calculer(off + on)
+        self.assertEqual(r["cote"], "off")                                          # score bas : on montre les « off »
+        self.assertEqual([f["id"] for f in r["facteurs"]], ["f0", "f1", "f2"])
+        self.assertTrue(all(f["sens"] == "off" for f in r["facteurs"]))
+
+    def test_appetit_montre_les_on_les_plus_lourds(self):
+        on = [fiche(i, sens="on", medias=m) for i, m in enumerate((25, 20, 15, 12))]
+        r = c.calculer(on + [fiche(30, sens="off", medias=2)])
+        self.assertEqual((r["cote"], [f["id"] for f in r["facteurs"]]), ("on", ["f0", "f1", "f2"]))
+
+    def test_neutre_montre_les_plus_lourds_de_chaque_cote(self):
+        fiches = [fiche(i, sens="off", medias=10) for i in range(3)] + [fiche(i + 10, sens="on", medias=10) for i in range(3)]
+        r = c.calculer(fiches)
+        self.assertEqual((r["score"], r["cote"]), (50, "les deux"))
+        self.assertEqual(sorted(f["sens"] for f in r["facteurs"]), ["off", "off", "on", "on"])
+
     def test_facteurs_les_plus_lourds_d_abord_avec_leur_part(self):
         fiches = [fiche(i, sens="on", medias=2) for i in range(5)] + [fiche(9, sens="off", medias=25)]
         f = c.calculer(fiches)["facteurs"]
@@ -166,8 +185,10 @@ class AffichageTest(unittest.TestCase):
         self.assertIn("−6 depuis la veille", h)
         self.assertIn("Conflit &amp; sanctions", h)
         self.assertIn("risk off", h)
-        self.assertIn("41&nbsp;%", h)
-        self.assertIn("pas un conseil d&#x27;investissement", h)
+        self.assertNotIn("sujets liés", h)                     # pas de décompte ni de phrase d'explication
+        self.assertNotIn("%</li>", h)
+        self.assertIn("vers la prudence", h)
+        self.assertIn("Pas un conseil d&#x27;investissement", h)
         self.assertIn('style="left:34%"', h)
 
     def test_sans_score_rien_n_est_affiche(self):

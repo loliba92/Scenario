@@ -25,8 +25,7 @@ MIN_FICHES = 5            # moins de fiches concernées : pas de score (trop fra
 SEUIL_PRUDENCE, SEUIL_APPETIT = 40, 60
 PLAFOND_MEDIAS = 25
 
-METHODE = "Chaque sujet vaut « risk off » (0) ou « risk on » (1) selon ses mots-clés, pesé par le nombre de médias qui le reprennent."
-AVERTISSEMENT = "Lecture des nouvelles du jour, pas des cours. Indicateur d'information, pas un conseil d'investissement."
+AVERTISSEMENT = "Lecture des nouvelles, pas des cours. Pas un conseil d'investissement."
 
 
 def e(x) -> str:
@@ -70,13 +69,13 @@ MOTS_ON = ["accord", "paix", "cessez-le-feu", "treve", "apaisement", "detente", 
            "reouvr", "debloqu"]
 MOTS_OFF = ["guerre", "conflit", "attaque", "attentat", "bombard", "missile", "frappe", "offensive", "invasion", "sanction", "embargo", "tension",
             "menace", "escalade", "otage", "crise", "krach", "effondr", "chute", "plong", "recession", "faillite", "penurie", "cyberattaque",
-            "licenci", "suppression d'emploi", "deficit", "boycott", "echec", "bloque", "blocage", "paralys"]
+            "extreme droite", "populiste", "instabilite politique", "licenci", "suppression d'emploi", "deficit", "boycott", "echec", "bloque", "blocage", "paralys"]
 # Un sujet ne compte que s'il touche les marchés (poids double) ou la géopolitique (poids simple) : un décès ou un fait divers n'est pas un signal.
 MOTS_MARCHE = ["banque centrale", "fed", "reserve federale", "bce", "taux", "bourse", "marche", "petrole", "gaz", "energie", "dollar", "euro",
                "inflation", "croissance", "commerce", "douane", "sanction", "embargo", "matieres premieres", "monnaie", "budget", "milliard",
                "puces", "devise", "obligation", "investisseur", "chomage", "entreprise", "recession", "faillite", "krach"]
 MOTS_GEO = ["guerre", "conflit", "attaque", "attentat", "bombard", "missile", "frappe", "offensive", "invasion", "otage", "paix", "cessez-le-feu",
-            "treve", "escalade", "menace", "tension", "armee", "militaire", "nucleaire", "diplomat", "accord", "sommet", "otan", "onu"]
+            "treve", "escalade", "menace", "tension", "extreme droite", "populiste", "instabilite politique", "armee", "militaire", "nucleaire", "diplomat", "accord", "sommet", "otan", "onu"]
 
 
 def _compter(texte: str, mots: list[str]) -> tuple[int, list[str]]:
@@ -144,9 +143,16 @@ def calculer(fiches: list[dict]) -> dict | None:
     total = sum(p for _, _, p in pesees)
     score = max(0, min(100, round(100 * sum(p for _, c, p in pesees if c["sens"] == "on") / total)))
     pesees.sort(key=lambda x: -x[2])
+    # Les sujets qui pèsent le plus dans le sens du résultat : prudence → les « off », appétit → les « on », neutre → les plus lourds de chaque côté.
+    cote = "off" if score < SEUIL_PRUDENCE else "on" if score > SEUIL_APPETIT else "les deux"
+    if cote == "les deux":
+        choisis = [x for x in pesees if x[1]["sens"] == "off"][:2] + [x for x in pesees if x[1]["sens"] == "on"][:2]
+        choisis.sort(key=lambda x: -x[2])
+    else:
+        choisis = [x for x in pesees if x[1]["sens"] == cote][:3]
     facteurs = [{"id": it["id"], "titre": it.get("titre_fr") or it["titre"], "sens": c["sens"], "facteur": c.get("facteur", ""),
-                 "part": round(100 * p / total)} for it, c, p in pesees][:3]
-    return {"score": score, "etiquette": etiquette(score), "nb": len(pesees), "facteurs": facteurs}
+                 "part": round(100 * p / total)} for it, c, p in choisis]
+    return {"score": score, "etiquette": etiquette(score), "nb": len(pesees), "cote": cote, "facteurs": facteurs}
 
 
 def charger(chemin: Path | None = None) -> dict:
@@ -163,6 +169,8 @@ def mettre_a_jour(donnees: dict, journal=print, ecrire: bool = True, chemin: Pat
     try:
         jour = donnees["genere_le"]
         histo = charger(chemin)
+        for j in donnees["jours"]:                      # l'étiquette « risk on / risk off » de chaque carte suit toujours le lexique actuel
+            classer([it for it in donnees["jours"][j] if not it.get("incoherent") and not it.get("doublon_de")])
         a_calculer = [j for j in sorted(donnees["jours"]) if j == jour or (j < jour and j not in histo["jours"])]
         du_jour = None
         for j in a_calculer:
@@ -201,6 +209,10 @@ def dernier(histo: dict | None = None) -> tuple[str, dict] | None:
 
 
 MOIS = ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."]
+
+
+TITRES_LISTE = {"off": "Ce qui pèse le plus vers la prudence", "on": "Ce qui pèse le plus vers l'appétit pour le risque",
+                "les deux": "Ce qui pèse le plus, de chaque côté"}
 
 
 def _jour_court(iso: str) -> str:
@@ -248,7 +260,7 @@ def bloc_html(histo: dict | None = None) -> str:
     texte_var = "" if var in (None, 0) else f' · {"+" if var > 0 else "−"}{abs(var)} depuis la veille'
     fac = "".join(
         f'<li class="cl-f"><span class="cl-s {"cl-bas" if f["sens"] == "off" else "cl-haut"}">{"risk off" if f["sens"] == "off" else "risk on"}</span>'
-        f'<a href="#n-{e(f["id"])}">{e(f["titre"])}</a><span class="cl-part">{f.get("part", "")}&nbsp;%</span></li>' for f in r.get("facteurs", []))
+        f'<a href="#n-{e(f["id"])}">{e(f["titre"])}</a></li>' for f in r.get("facteurs", []))
     return ('<section class="actu-bloc cl-bloc" id="climat" aria-labelledby="t-cl"><div class="wrap">'
             '<h2 class="actu-label" id="t-cl">Le climat des nouvelles<span class="actu-fen"> · aujourd\'hui</span></h2>'
             '<div class="cl-carte">'
@@ -258,8 +270,8 @@ def bloc_html(histo: dict | None = None) -> str:
             f'<span class="cl-zone cl-z3"></span><span class="cl-repere" style="left:{s}%"></span></div>'
             '<div class="cl-echelle"><span>Prudence</span><span>Neutre</span><span>Appétit</span></div>'
             f'<p class="cl-q">Évolution</p>{graphique(histo)}'
-            + (f'<p class="cl-q">Ce qui pèse le plus <span class="cl-n">(part du poids total)</span></p><ul class="cl-liste">{fac}</ul>' if fac else "")
-            + f'<p class="cl-avert">{e(METHODE)} {e(AVERTISSEMENT)} Calculé à partir de {r["nb"]} sujets liés aux marchés.</p>'
+            + (f'<p class="cl-q">{e(TITRES_LISTE.get(r.get("cote"), TITRES_LISTE["off"]))}</p><ul class="cl-liste">{fac}</ul>' if fac else "")
+            + f'<p class="cl-avert">{e(AVERTISSEMENT)}</p>'
             '</div></div></section>')
 
 
@@ -303,8 +315,6 @@ CSS = """  /* ---- Climat des nouvelles ---- */
   .cl-f a:hover{ color:var(--gold); }
   .cl-s{ font-family:"JetBrains Mono",monospace; font-size:.6rem; letter-spacing:.04em; text-transform:uppercase; padding:1px 0; width:4.6rem; text-align:center; border-radius:4px; flex:none; border:1px solid var(--paper-dim); color:var(--paper-dim); }
   .cl-haut{ border-color:var(--gold); color:var(--gold); }
-  .cl-part{ margin-left:auto; padding-left:10px; font-family:"JetBrains Mono",monospace; font-size:.72rem; color:var(--paper-dim); flex:none; }
-  .cl-n{ text-transform:none; letter-spacing:0; color:var(--paper-dim); }
   .cl-avert{ margin:14px 0 0; font-size:.78rem; color:var(--paper-dim); line-height:1.45; }
   @media (max-width:520px){ .cl-carte{ padding:16px 14px 14px; } .cl-note b{ font-size:2rem; } }
 """

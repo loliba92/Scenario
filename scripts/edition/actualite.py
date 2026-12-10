@@ -1366,6 +1366,15 @@ def pied_carte(item: dict, uniques: list[dict], aujourdhui: dt.date, avec_age: b
     return f'<div class="nw-pied2"><div class="nw-src">{src}</div>{bouton}</div>'
 
 
+def etiquette_climat(item: dict) -> str:
+    """Petite étiquette « risk on » / « risk off » d'une carte (sens retenu par les mots-clés), avec les mots trouvés en infobulle ; « hors score » quand aucun mot-clé ne s'applique."""
+    c = item.get("climat") or {}
+    if c.get("sens") not in ("on", "off"):
+        return '<span class="nw-rk rk-na" title="Aucun mot-clé du lexique : ce sujet ne compte pas dans le score du climat des nouvelles">hors score</span>'
+    mots = f"Mots-clés : {c['facteur']}" if c.get("facteur") else "Sens retenu d'après les mots-clés"
+    return f'<span class="nw-rk rk-{c["sens"]}" title="{e(mots)}">risk {c["sens"]}</span>'
+
+
 def carte(item: dict, aujourdhui: dt.date, une: bool = False, jour: str = "", rang: int = 0, passage: str = "", dernier: str = "") -> str:
     dom = item["domaine"]
     c = verdict(item, aujourdhui)
@@ -1381,7 +1390,7 @@ def carte(item: dict, aujourdhui: dt.date, une: bool = False, jour: str = "", ra
          f'data-statut="{STATUTS[c["etat"]]}"{couleur} data-sc="{"non" if c["etat"] in SANS_SCENARIO else "oui"}" data-id="{e(item["id"])}" data-date="{e(date)}"{theme_attr} id="n-{e(item["id"])}">',
          fig, '<div class="nw-meta">', (f'<span class="nw-rang"><span class="visually-hidden">n°</span>{rang}</span>' if rang else ""),
          '<span class="nw-new">Nouveau</span>',
-         f'<span class="nw-tag">{picto(dom)}{e(DOMAINES[dom])}</span>']
+         f'<span class="nw-tag">{picto(dom)}{e(DOMAINES[dom])}</span>', etiquette_climat(item)]
     if jour and date and date_longue(date) and date != jour:        # dans la liste, la date n'est rappelée que si elle diffère de celle du groupe
         h.append(f'<time class="nw-date" datetime="{e(date)}">{e(date_sans_annee(date))}</time>')
     h.append(icone_importance(imp))
@@ -1858,6 +1867,10 @@ JS_FILTRE = """<script>
 CSS_PAGE = """
   /* ---- Page « L'actualité » : deux niveaux seulement (Sur Scénario en cartes, le reste en liste), on ne signale que ce qui existe ---- */
   .actu-hero{ padding:28px 0 4px; border-bottom:0; }
+  .nw-rk{ font-family:"JetBrains Mono",monospace; font-size:.58rem; letter-spacing:.05em; text-transform:uppercase; padding:1px 6px; border-radius:4px;
+    border:1px solid var(--paper-dim); color:var(--paper-dim); white-space:nowrap; line-height:1.5; }
+  .nw-rk.rk-on{ border-color:var(--gold); color:var(--gold); }
+  .nw-rk.rk-na{ border-style:dashed; opacity:.75; }
   .actu-label{ font-family:"JetBrains Mono",monospace; font-size:.72rem; letter-spacing:.1em; text-transform:uppercase; color:var(--gold); font-weight:600; margin:0 0 10px; }
   .actu-hero h1{ font-family:"Fraunces",Georgia,serif; font-weight:600; font-size:2.2rem; line-height:1.14; margin:0 0 8px; text-wrap:balance; }
   .actu-sous{ font-size:.95rem; line-height:1.5; margin:0 0 8px; color:var(--paper-dim); text-wrap:pretty; }
@@ -2065,6 +2078,11 @@ CSS_PAGE = """
     .nw-liste .nw.avec-photo{ grid-template-columns:minmax(0,1fr) 88px; column-gap:12px; }
   }
   @media (prefers-reduced-motion: reduce){ .nw:target{ animation:none; outline:2px solid var(--gold); } .puce, .nw{ transition:none; } }
+  /* En-tête de carte sur téléphone : le sens, la matière et l'importance tiennent sur une seule ligne (placé en dernier pour l'emporter) */
+  @media (max-width:520px){ .nw-meta{ gap:4px 6px; } .nw-meta .nw-tag .dm-ic{ display:none; } .nw-meta .nw-tag, .nw-meta .nw-new{ letter-spacing:.03em; }
+    .nw-meta .nw-new{ padding-left:5px; padding-right:5px; } .nw-rk{ padding:0 3px; font-size:.5rem; letter-spacing:.03em; }
+    .nw-une .nw-rang{ width:34px; height:34px; font-size:1.2rem; } .nw-meta .nw-imp{ font-size:.56rem; gap:4px; } }
+  @media (max-width:400px){ .nw-meta .nw-tag, .nw-meta .nw-new{ font-size:.58rem; letter-spacing:.02em; } .nw-meta .nw-rang{ width:28px; height:28px; font-size:.95rem; } }
 """
 
 
