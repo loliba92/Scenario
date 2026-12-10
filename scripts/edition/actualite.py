@@ -1052,6 +1052,60 @@ def photo(item: dict, c: dict) -> str:
             'onerror="this.parentNode.remove()">' + (f'<figcaption>Photo&nbsp;: {e(credit)}</figcaption>' if credit else "<figcaption class=\"c-ed\">Image de l’édition</figcaption>") + "</figure>")
 
 
+ICONE_LIEN = ('<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" '
+              'aria-hidden="true" focusable="false"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>')
+ICONE_PARTAGE = ('<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" '
+                 'aria-hidden="true" focusable="false"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/>'
+                 '<path d="M8.3 10.8l7.4-4.6M8.3 13.2l7.4 4.6"/></svg>')
+# Médias connus d'abord : le lien en gras de la carte est celui que le lecteur reconnaît (sinon, le premier de la liste).
+MEDIAS_DE_REFERENCE = ["le monde", "libération", "liberation", "le figaro", "france info", "franceinfo", "les echos", "les échos", "bbc", "the guardian",
+                       "new york times", "reuters", "afp", "le parisien", "la croix", "courrier international", "euronews", "politico", "financial times"]
+
+
+def lien_principal(uniques: list[dict]) -> dict:
+    """Le lien mis en avant : le premier média de référence présent, sinon le premier de la liste."""
+    for ref in MEDIAS_DE_REFERENCE:
+        for l in uniques:
+            if (l.get("source") or "").lower().startswith(ref):
+                return l
+    return uniques[0]
+
+
+def anciennete(item: dict, aujourdhui: dt.date) -> str:
+    """« aujourd'hui », « hier », « il y a 3 j », puis la date au-delà d'une semaine (jour du dernier article)."""
+    d = (item.get("recent") or item.get("date") or "")[:10]
+    try:
+        n = (aujourdhui - date_iso(d)).days
+    except (ValueError, TypeError):
+        return ""
+    if n <= 0:
+        return "aujourd'hui"
+    if n == 1:
+        return "hier"
+    return f"il y a {n} j" if n < 7 else date_sans_annee(d)
+
+
+def pied_carte(item: dict, uniques: list[dict], aujourdhui: dt.date, avec_age: bool, titre: str) -> str:
+    """Pied de carte : le média principal (lien et icône), l'ancienneté, les autres médias, et le bouton Partager."""
+    jour_art = (item.get("recent") or item.get("date") or "")[:10]
+    age = (f'<time class="nw-age" datetime="{e(jour_art)}" title="{e(date_sans_annee(jour_art))}">· {e(anciennete(item, aujourdhui))}</time>'
+           if avec_age and anciennete(item, aujourdhui) and date_longue(jour_art) else "")
+    if uniques:
+        p = lien_principal(uniques)
+        autres = "".join(f'<a href="{e(l["url"])}" target="_blank" rel="noopener noreferrer">{e(l["source"])}</a>'
+                         for l in [x for x in uniques if x is not p][:3])
+        src = (f'<a class="nw-src-a" href="{e(p["url"])}" target="_blank" rel="noopener noreferrer">{ICONE_LIEN}<b>{e(p["source"])}</b>'
+               f'<span class="visually-hidden"> (nouvel onglet)</span></a>{age}'
+               + (f'<span class="nw-aussi">Aussi : {autres}</span>' if autres else ""))
+    elif item["medias"]:
+        src = f'<span class="nw-src-a">Repris par {e(", ".join(item["medias"][:3]))}</span>{age}'
+    else:
+        src = age
+    bouton = (f'<button type="button" class="nw-part" data-titre="{e(titre)}" aria-label="Partager : {e(titre)}">{ICONE_PARTAGE}'
+              '<span class="nw-part-t">Partager</span></button>')
+    return f'<div class="nw-pied2"><div class="nw-src">{src}</div>{bouton}</div>'
+
+
 def carte(item: dict, aujourdhui: dt.date, une: bool = False, jour: str = "", rang: int = 0, passage: str = "", dernier: str = "") -> str:
     dom = item["domaine"]
     c = verdict(item, aujourdhui)
@@ -1068,7 +1122,7 @@ def carte(item: dict, aujourdhui: dt.date, une: bool = False, jour: str = "", ra
          fig, '<div class="nw-meta">', (f'<span class="nw-rang"><span class="visually-hidden">n°</span>{rang}</span>' if rang else ""),
          '<span class="nw-new">Nouveau</span>',
          f'<span class="nw-tag">{picto(dom)}{e(DOMAINES[dom])}</span>']
-    if date and date_longue(date) and date != jour:        # dans la liste, la date n'est rappelée que si elle diffère de celle du groupe
+    if jour and date and date_longue(date) and date != jour:        # dans la liste, la date n'est rappelée que si elle diffère de celle du groupe
         h.append(f'<time class="nw-date" datetime="{e(date)}">{e(date_sans_annee(date))}</time>')
     h.append(icone_importance(imp))
     h.append("</div>")
@@ -1080,12 +1134,7 @@ def carte(item: dict, aujourdhui: dt.date, une: bool = False, jour: str = "", ra
         if l["source"] not in vus:
             vus.add(l["source"])
             uniques.append(l)
-    liens = "".join(f'<a href="{e(l["url"])}" target="_blank" rel="noopener noreferrer">{e(l["source"])}&nbsp;↗</a>'
-                    for l in uniques)
-    if liens:
-        h.append(f'<p class="nw-pied"><span class="nw-lire">Lire</span><span class="nw-liens">{liens}</span></p>')
-    elif item["medias"]:
-        h.append(f'<p class="nw-pied"><span class="nw-lire">Source</span><span class="nw-liens">{e(", ".join(item["medias"][:3]))}</span></p>')
+    h.append(pied_carte(item, uniques, aujourdhui, not jour, titre))
     h.append(statut_scenario(c))
     h.append("</article>")
     return "".join(h)
@@ -1295,6 +1344,7 @@ def rendre_contenu(donnees: dict, histo_themes: dict | None = None, registre_the
     h.append('<p class="actu-vide" id="filtre-vide" hidden>Aucune actualité pour ce filtre.</p>')
     h.append("</div></section></main>")
     h.append(JS_FILTRE)
+    h.append(JS_PARTAGE)
     h.append(JS_CADRAGE)
     return "\n".join(x for x in h if x)
 
@@ -1367,6 +1417,32 @@ JS_CADRAGE = """<script>
   imgs.forEach(function (img) { if (img.complete) cadrer(img); else img.addEventListener('load', function () { cadrer(img); }); });
   window.addEventListener('resize', tout);
   if (window.ResizeObserver) { var ro = new ResizeObserver(tout); imgs.forEach(function (img) { ro.observe(img.parentNode); }); }
+})();
+</script>"""
+
+JS_PARTAGE = """<script>
+(function () {
+  // Partager : le partage du système sur téléphone, sinon copie du lien de la carte dans le presse-papiers.
+  var message = document.createElement('span');
+  message.className = 'visually-hidden'; message.setAttribute('role', 'status'); document.body.appendChild(message);
+  function dit(bouton, texte) {
+    var t = bouton.querySelector('.nw-part-t'), avant = t.getAttribute('data-avant') || t.textContent;
+    t.setAttribute('data-avant', avant); t.textContent = texte; bouton.classList.add('fait'); message.textContent = texte;
+    setTimeout(function () { t.textContent = avant; bouton.classList.remove('fait'); message.textContent = ''; }, 2200);
+  }
+  function copier(url, bouton) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(function () { dit(bouton, 'Lien copié'); }, function () { window.prompt('Copiez ce lien :', url); });
+    } else { window.prompt('Copiez ce lien :', url); }
+  }
+  document.addEventListener('click', function (ev) {
+    var b = ev.target.closest ? ev.target.closest('.nw-part') : null;
+    if (!b) return;
+    var carte = b.closest('article'), url = location.origin + location.pathname + '#n-' + carte.getAttribute('data-id'), titre = b.getAttribute('data-titre') || document.title;
+    if (navigator.share) {
+      navigator.share({ title: titre, text: titre, url: url }).catch(function (err) { if (!err || err.name !== 'AbortError') copier(url, b); });
+    } else { copier(url, b); }
+  });
 })();
 </script>"""
 
@@ -1597,13 +1673,22 @@ CSS_PAGE = """
   .nw-titre{ font-family:"Fraunces",Georgia,serif; font-weight:600; font-size:1.12rem; line-height:1.3; margin:0; text-wrap:pretty; }
   .nw-resume{ margin-top:6px; margin-bottom:16px; font-size:.92rem; line-height:1.5; }
   .nw-titre:last-child, .nw-titre:has(+ .st){ margin-bottom:16px; }
-  .nw-pied{ display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 8px; margin-top:-6px; margin-bottom:16px; font-size:.76rem; color:var(--paper-dim); }
-  .nw-lire{ font-family:"JetBrains Mono",monospace; font-size:.64rem; letter-spacing:.06em; text-transform:uppercase; }
-  .nw-liens{ display:inline-flex; flex-wrap:wrap; row-gap:2px; min-width:0; }
-  .nw-liens a{ color:var(--paper-dim); text-decoration:none; white-space:nowrap; }
-  .nw-liens a + a::before{ content:"·"; margin:0 7px; color:var(--hairline); }
-  .nw-liens a:hover{ color:var(--gold); }
-  .nw-liens a:focus-visible{ outline:2px solid var(--gold); outline-offset:2px; }
+  .nw-pied2{ display:flex; align-items:center; justify-content:space-between; gap:8px 12px; flex-wrap:nowrap; margin-top:auto; margin-bottom:16px; padding-top:10px; }
+  .nw-src{ display:flex; flex:1 1 0; flex-wrap:wrap; align-items:center; gap:2px 8px; min-width:0; font-size:.8rem; color:var(--paper-dim); }
+  .nw-src-a{ display:inline-flex; align-items:center; gap:6px; color:var(--paper); text-decoration:none; }
+  .nw-src-a b{ font-weight:600; }
+  a.nw-src-a:hover{ color:var(--gold); }
+  .nw-src .ic, .nw-part .ic{ width:15px; height:15px; flex:none; }
+  .nw-src-a .ic{ color:var(--gold); }
+  .nw-aussi{ font-size:.74rem; }
+  .nw-aussi a{ color:var(--paper-dim); text-decoration:none; white-space:nowrap; }
+  .nw-aussi a + a::before{ content:"·"; margin:0 6px; color:var(--hairline); }
+  .nw-aussi a:hover{ color:var(--gold); }
+  .nw-src a:focus-visible, .nw-part:focus-visible{ outline:2px solid var(--gold); outline-offset:2px; }
+  .nw-part{ display:inline-flex; align-items:center; gap:7px; min-height:38px; padding:0 14px; border:1px solid var(--hairline); border-radius:999px; flex:none;
+    background:transparent; color:var(--paper); font:inherit; font-size:.78rem; cursor:pointer; white-space:nowrap; }
+  .nw-part:hover{ border-color:var(--gold); color:var(--gold); }
+  .nw-part.fait{ border-color:var(--gold); color:var(--gold); }
   .nw[data-statut="publie"]{ box-shadow:inset 3px 0 0 var(--favorable); }
   .nw[data-statut="prevu"]{ box-shadow:inset 3px 0 0 var(--gold); }
   .nw[data-etat="file"]{ box-shadow:inset 3px 0 0 var(--stable); }
@@ -1645,7 +1730,8 @@ CSS_PAGE = """
   .nw-liste .nw-titre{ font-size:1.02rem; }
   .nw-liste .nw-resume{ margin-top:4px; margin-bottom:0; font-size:.88rem; color:var(--paper-dim); }
   .nw-liste .nw-titre{ margin-bottom:0; }
-  .nw-liste .nw-pied{ margin:8px 0 0; }
+  .nw-liste .nw-pied2{ margin:8px 0 0; padding-top:0; }
+  .nw-liste .nw-part{ min-height:34px; padding:0 12px; }
   .nw-liste .st{ border-top:0; padding:8px 12px 10px; margin-top:10px; border-radius:8px; }
   .nw-liste .st-q{ font-family:inherit; font-size:.84rem; color:var(--paper-dim); }
 
@@ -1695,6 +1781,8 @@ CSS_PAGE = """
     .actu-hero h1{ font-size:1.75rem; }
     .nw-rang{ width:32px; height:32px; font-size:1.05rem; } .nw-une .nw-rang{ width:42px; height:42px; font-size:1.45rem; }
     .nw-grille, .nw-liste{ grid-template-columns:minmax(0,1fr); }
+    .nw-aussi{ flex-basis:100%; }
+    .nw-pied2{ flex-wrap:wrap; }
     .puces{ flex:1 1 100%; -webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent); mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent); }
     .compteur{ margin-left:0; }
     .nw-une > :not(.st){ margin-left:18px; margin-right:18px; }
