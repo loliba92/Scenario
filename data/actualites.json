@@ -106,12 +106,12 @@
  },
  {
   "id": "pour-l-election-presidentielle-42-des-fran-ais-envisagent-de",
-  "titre": "Pour l'élection présidentielle, 42% des Français envisagent de consulter un outil d’intelligence artificielle pour les aider à faire leur choix",
+  "titre": "42% des Français envisagent d'utiliser une IA pour choisir leur candidat à la présidentielle",
   "titre_presse": "Pour l'élection présidentielle, 42% des Français envisagent de consulter un outil d’intelligence artificielle pour les aider à faire leur choix",
   "domaine": "Politique",
   "domaine_slug": "politique-institutions",
   "date": "2026-12-10",
-  "resume": "Cette étude souligne que l'IA ne remplace pas les sources traditionnelles d'informations pendant la campagne et se classe 13e source sur 14 pour suivre la présidentielle.",
+  "resume": "Près d'un électeur sur deux pourrait consulter un outil d'intelligence artificielle pour l'aider à voter. L'IA reste une source d'information mineure mais pose un enjeu majeur pour la campagne présidentielle.",
   "source": "France Culture, France Info",
   "liens": [
    "https://www.franceinfo.fr/elections/pour-l-election-presidentielle-42-des-francais-envisagent-de-consulter-un-outil-d-intelligence-artificielle-pour-les-aider-a-faire-leur-choix_8322942.html#xtor=RSS-3-[lestitres]",
@@ -276,12 +276,12 @@
  },
  {
   "id": "un-si-grand-soleil-en-avance-resume-de-l-episode-du-jeudi-10",
-  "titre": "Un Si Grand Soleil en avance : résumé de l’épisode du jeudi 10 décembre 2026 [SPOILERS]",
+  "titre": "Un Si Grand Soleil en avance : résumé de l’épisode du jeudi 10 décembre 2026",
   "titre_presse": "Un Si Grand Soleil en avance : résumé de l’épisode du jeudi 10 décembre 2026 [SPOILERS]",
   "domaine": "Culture",
   "domaine_slug": "culture-divertissement",
   "date": "2026-12-10",
-  "resume": "Dans le prochain épisode de \"Demain nous appartient\"... Pour la première fois, Brice dévoile une autre facette de sa personnalité. Milo profite d'une parenthèse privilégiée avec Alex. Chez les Moreno, l'exercice proposé",
+  "resume": "Dans le prochain épisode, Paloma et Kira s'impliquent dans l'enquête tandis que Becker voit ses fêtes de fin d'année perturbées. Les téléspectateurs suivent les rebondissements des personnages.",
   "source": "Allociné, France Culture",
   "liens": [
    "https://www.allocine.fr/article/fichearticle_gen_carticle=1000235598.html",
@@ -345,7 +345,7 @@
   "domaine": "Politique",
   "domaine_slug": "politique-institutions",
   "date": "2026-12-10",
-  "resume": "Le trilogue européen sur le règlement contre les abus sexuels sur mineurs en ligne s'est soldé par un échec. Parlement et Conseil restent opposés sur le scan des messageries privées, et tout le paquet de protection de l'",
+  "resume": "Les négociations européennes sur le scan des messageries privées pour lutter contre les abus sexuels sur mineurs ont échoué. Le Parlement et le Conseil restent divisés, ce qui menace le chiffrement de bout en bout des communications.",
   "source": "Clubic, Liens en vrac de Sebsauvage",
   "liens": [
    "https://www.clubic.com/actualite-643627-controle-des-chats-l-ue-echoue-a-s-entendre-sur-le-scan-massif-de-vos-messages-prives.html",
@@ -536,6 +536,27 @@
   "scenario_date": null
  },
  {
+  "id": "l-afd-au-pouvoir-les-nouveaux-visages-de-l-extreme-droite-al",
+  "titre": "L'AfD au pouvoir : les nouveaux visages de l’extrême droite allemande en Saxe-Anhalt",
+  "titre_presse": "L'AfD au pouvoir : les nouveaux visages de l’extrême droite allemande en Saxe-Anhalt",
+  "domaine": "International",
+  "domaine_slug": "international",
+  "date": "2026-12-10",
+  "resume": "L'extrême droite allemande prend le pouvoir dans un Land pour la première fois depuis 1945. Cette victoire marque un tournant pour l'Allemagne et l'Europe, avec un programme détaillé et un plan d'action pour les cent premiers jours.",
+  "source": "Axios, BBC, Deutsche Welle",
+  "liens": [
+   "https://theconversation.com/afd-takes-power-in-saxony-heres-what-first-far-right-victory-since-1945-means-for-germany-and-europe-298644",
+   "https://www.bbc.co.uk/news/articles/cm2d92w5ze3do?at_medium=RSS&at_campaign=rss"
+  ],
+  "une": true,
+  "importance": "haute",
+  "importance_note": 4,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "prevu",
+  "scenario_date": "2026-12-15"
+ },
+ {
   "id": "confiscating-the-commons-part-2-the-androidification-of-open",
   "titre": "Un outil open source français pour auditer la confidentialité des IA",
   "titre_presse": "Confiscating the Commons, part 2: The Androidification of Open Source",
@@ -570,7 +591,7 @@
    "https://www.liberation.fr/politique/budget-de-la-secu-le-rn-ne-votera-pas-les-premieres-motions-de-censure-de-la-gauche-20261209_WQM7I5CBUVATTHCWDI47H4YDLU/",
    "https://www.franceinfo.fr/economie/budget/budget-de-la-securite-sociale-le-rn-ne-deposera-pas-de-motion-de-censure-contre-le-gouvernement-et-ne-votera-pas-celles-deposees-par-la-gauche_8322234.html#xtor=RSS-3-[lestitres]"
   ],
-  "une": true,
+  "une": false,
   "importance": "haute",
   "importance_note": 4,
   "scenario_existe": false,
@@ -585,7 +606,7 @@
   "domaine": "Politique",
   "domaine_slug": "politique-institutions",
   "date": "2026-12-09",
-  "resume": "Au deuxième jour de son procès à Paris pour corruption au Togo, Vincent Bolloré a de nouveau contesté la poursuite des débats. Sa défense a notamment plaidé la prescription des faits et demandé à entendre le président Fa",
+  "resume": "Vincent Bolloré conteste son procès pour corruption au Togo, plaidant la prescription des faits. L'homme d'affaires est jugé pour avoir corrompu le président togolais dans le cadre de ses activités portuaires.",
   "source": "Jeune Afrique, Les Jours",
   "liens": [
    "https://www.jeuneafrique.com/1869755/politique/proces-bollore-a-paris-la-bataille-davocats-et-le-milliardaire-qui-ne-voulait-pas-etre-juge/",
@@ -623,12 +644,12 @@
  },
  {
   "id": "nasa-s-chandra-confirms-record-breaking-black-hole-pair",
-  "titre": "NASA’s Chandra Confirms Record-Breaking Black Hole Pair",
+  "titre": "La sonde Chandra de la NASA confirme une paire de trous noirs record",
   "titre_presse": "NASA’s Chandra Confirms Record-Breaking Black Hole Pair",
   "domaine": "Sciences",
   "domaine_slug": "sciences-environnement",
   "date": "2026-12-10",
-  "resume": "Astronomers found direct evidence for the closest confirmed pair of supermassive black holes in the young universe using NASA's Chandra X-ray Observatory, according to newly published research. These cosmic giants appear",
+  "resume": "Des astronomes ont découvert la paire de trous noirs supermassifs la plus proche jamais observée dans l'univers jeune. Cette découverte confirme l'existence de ces objets cosmiques géants.",
   "source": "NASA, Phys.org",
   "liens": [
    "https://phys.org/news/2026-12-chandra-black-hole-pair.html",
@@ -649,7 +670,7 @@
   "domaine": "Politique",
   "domaine_slug": "politique-institutions",
   "date": "2026-12-09",
-  "resume": "Au nom du pluralisme… - « Pluralisme » ? / CSA/Arcom",
+  "resume": "L'Arcom est accusée de porter atteinte à la liberté éditoriale sur Internet au nom du pluralisme. Cette décision suscite une vive opposition de la part de certains médias.",
   "source": "Acrimed, Blast",
   "liens": [
    "https://www.blast-info.fr/articles/2026/annonces-de-l-arcom-nous-ne-pouvons-accepter-cette-attaque-attentatoire-a-la-liberte-editoriale-4lY9t57SSomWFTCOFofA1A",
@@ -847,27 +868,6 @@
   "une": false,
   "importance": "haute",
   "importance_note": 4,
-  "scenario_existe": false,
-  "scenario_url": null,
-  "scenario_statut": "veille",
-  "scenario_date": null
- },
- {
-  "id": "l-afd-au-pouvoir-les-nouveaux-visages-de-l-extreme-droite-al",
-  "titre": "L'AfD au pouvoir : les nouveaux visages de l’extrême droite allemande en Saxe-Anhalt",
-  "titre_presse": "L'AfD au pouvoir : les nouveaux visages de l’extrême droite allemande en Saxe-Anhalt",
-  "domaine": "International",
-  "domaine_slug": "international",
-  "date": "2026-12-09",
-  "resume": "Sébastien Lecornu a engagé mardi la responsabilité du gouvernement sur l’article liminaire de la première partie du projet de budget de la « Sécu », déclenchant le dépôt de deux motions de censure, qui seront examinées v",
-  "source": "20 Minutes, BBC, BFM TV",
-  "liens": [
-   "https://www.lemonde.fr/politique/live/2026/12/09/en-direct-budget-2027-le-groupe-rn-ne-votera-pas-les-motions-de-censure-deposees-par-la-gauche_6819389_823448.html",
-   "https://www.liberation.fr/politique/budget-de-la-secu-le-rn-ne-votera-pas-les-premieres-motions-de-censure-de-la-gauche-20261209_WQM7I5CBUVATTHCWDI47H4YDLU/"
-  ],
-  "une": false,
-  "importance": "haute",
-  "importance_note": 5,
   "scenario_existe": false,
   "scenario_url": null,
   "scenario_statut": "veille",
