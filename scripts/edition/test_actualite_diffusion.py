@@ -242,7 +242,7 @@ class PhotoTest(unittest.TestCase):
     def test_carte_avec_credit_et_sans_photo(self):
         h = d.a.carte(item("p", 3, image="https://img/p.jpg", image_source="Le Monde"), self.J)
         self.assertIn('class="nw avec-photo"', h)
-        self.assertIn('<img src="https://img/p.jpg" alt="" loading="lazy"', h)
+        self.assertIn('<img src="https://img/p.jpg" alt="Titre p &amp; suite" loading="lazy"', h)
         self.assertIn('referrerpolicy="no-referrer"', h)
         self.assertIn("Photo&nbsp;: Le Monde", h)
         self.assertLess(h.index("nw-fig"), h.index("nw-meta"))
@@ -346,3 +346,28 @@ class ScenarioProbableTest(unittest.TestCase):
         html = d.a.statut_scenario({"etat": "traite", "date": "2026-12-02", "titre": "Q ?"})
         self.assertIn("st-publie st-stable", html)
         self.assertIn("Stable&nbsp;45", html)
+
+
+class ReferencementPageTest(unittest.TestCase):
+    def donnees(self):
+        return {"genere_le": "2026-12-10", "sources": {}, "jours": {"2026-12-10": [item(str(i), 3, medias=["m"] * (i + 1),
+                liens=[{"source": "Le Monde", "url": f"https://x.fr/{i}", "titre": "t"}]) for i in range(12)]}}
+
+    def test_titre_et_description_courts(self):
+        h = d.a.rendre_page(self.donnees())
+        titre = h.split("<title>")[1].split("</title>")[0]
+        desc = h.split('<meta name="description" content="')[1].split('"')[0]
+        self.assertLessEqual(len(titre.replace("&#x27;", "'")), 60)
+        self.assertLessEqual(len(desc.replace("&#x27;", "'")), 155)
+
+    def test_toute_photo_a_un_texte_alternatif(self):
+        h = d.a.carte(item("p", 3, image="https://img/p.jpg", image_source="Le Monde"), d.a.dt.date(2026, 12, 10))
+        self.assertIn('alt="Titre p &amp; suite"', h)
+
+    def test_liste_des_plus_importantes_pointe_vers_la_page(self):
+        import json
+        ld = d.a.json_ld(self.donnees())
+        liste = json.loads(ld.split(">", 1)[1].rsplit("<", 1)[0].replace("<\\/", "</"))["@graph"][0]["mainEntity"]["itemListElement"]
+        self.assertEqual(len(liste), d.a.NB_TOP)
+        self.assertTrue(all(x["url"].startswith(d.a.URL + "#n-") for x in liste))
+        self.assertEqual([x["position"] for x in liste], list(range(1, d.a.NB_TOP + 1)))
