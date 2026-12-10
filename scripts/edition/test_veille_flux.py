@@ -68,6 +68,13 @@ class FluxCompresseTest(unittest.TestCase):
         self.assertIn("Espagne", articles[0]["titre"])
 
 
+class BruitTest(unittest.TestCase):
+    def test_appels_aux_dons_et_revues_de_presse_sont_ecartes(self):
+        for titre in ("APPEL AUX DONS DÉCEMBRE – LES-CRISES A BESOIN DE VOUS !", "Revue de presse du 08/12/2026"):
+            self.assertTrue(vf.BRUIT.search(titre), titre)
+        self.assertFalse(vf.BRUIT.search("Gaza : il y a trois ans, ma famille récoltait des olives"))
+
+
 class SourcesTest(unittest.TestCase):
     def test_tableau_complet_et_coherent(self):
         self.assertGreaterEqual(len(vf.SOURCES), 120)

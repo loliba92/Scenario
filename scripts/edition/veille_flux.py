@@ -58,7 +58,7 @@ AGREGATEURS = {"Google News"}  # lus pour repérer des sujets, mais jamais compt
 # Promotions, quiz, jeux concours, horoscopes : jamais un sujet.
 BRUIT = re.compile(r"(?i)cyber monday|black friday|bon plan|french days|soldes|code promo|prix (dingues|cassés)|"
                    r"jusqu.à -\s?\d+ ?%|meilleures offres|\bquiz\b|horoscope|jeu concours|à gagner|"
-                   r"newsletter|podcast :|\bread .{3,60} with\b|giveaway|deal(s)? of the")
+                   r"newsletter|podcast :|\bread .{3,60} with\b|giveaway|deal(s)? of the|appel aux dons|revue de presse du ")
 
 # Thèmes surveillés pour la variété : un même thème revient vite (IA : 11 éditions sur 79).
 THEMES = {
