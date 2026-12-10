@@ -921,10 +921,12 @@ def relire_coherence(donnees: dict, appel=None, appel_explication=None, appel_ve
 def prompt_doublons(lot: list[dict]) -> str:
     lignes = "\n".join(f"- {it['id']} | {it.get('titre_fr') or it['titre']}" for it in lot)
     return (
-        "Voici des titres d'actualité des derniers jours. Regroupe ceux qui rapportent EXACTEMENT le même fait (même événement, même annonce, "
-        "même décès, même décision), même si les mots des titres diffèrent (exemple : « La Fed relève ses taux » et « La Réserve fédérale américaine "
-        "relève ses taux d'intérêt » sont le même fait). Ne regroupe PAS deux faits distincts sur un même sujet (exemple : le vote d'un budget et la "
-        "motion de censure qui suit sont deux faits). Au moindre doute, ne regroupe pas.\n\n"
+        "Voici des titres d'actualité des derniers jours. Regroupe ceux qui parlent du MÊME ÉVÉNEMENT, même si les mots des titres diffèrent "
+        "et même si l'un le raconte sous un autre angle (le fait, son analyse, le portrait de ses acteurs, ses premières réactions). "
+        "Exemples de doublons : « La Fed relève ses taux » et « La Réserve fédérale américaine relève ses taux d'intérêt » ; "
+        "« Un candidat d'extrême droite élu en Saxe-Anhalt » et « L'AfD au pouvoir : les nouveaux visages de l'extrême droite en Saxe-Anhalt ». "
+        "Ne regroupe PAS une suite qui apporte un fait nouveau et distinct (exemple : le vote d'un budget, puis la motion de censure déposée "
+        "ensuite ; une annonce, puis la réponse chiffrée d'un autre acteur). Au moindre doute entre deux événements différents, ne regroupe pas.\n\n"
         'Réponds par un JSON : {"groupes": [["id1", "id2"], ["id3", "id4", "id5"]]} avec seulement les groupes d\'au moins deux fiches, '
         "les id recopiés à l'identique ; {\"groupes\": []} s'il n'y a aucun doublon.\n\nTITRES :\n" + lignes)
 
