@@ -90,10 +90,11 @@
   "domaine": "Sciences",
   "domaine_slug": "sciences-environnement",
   "date": "2026-12-10",
-  "resume": "Google Cloud permet désormais aux entreprises d'utiliser les modèles d'Anthropic et d'OpenAI avec son agent d'intelligence artificielle Gemini. Cette ouverture élargit les choix des utilisateurs professionnels pour leurs outils d'IA.",
+  "resume": "Les entreprises pourront choisir entre plusieurs modèles pour faire travailler l'agent IA de Google, dont ceux d'Anthropic et d'OpenAI. Déployé dans le monde entier, sur le web et le mobile, il se connecte aux logiciels",
   "source": "Liens en vrac de Sebsauvage, ZDNet France",
   "liens": [
-   "https://www.zdnet.fr/actualites/google-cloud-ouvre-son-agent-gemini-aux-modeles-danthropic-et-dopenai-509780.htm#xtor=RSS-1"
+   "https://www.zdnet.fr/actualites/google-cloud-ouvre-son-agent-gemini-aux-modeles-danthropic-et-dopenai-509780.htm#xtor=RSS-1",
+   "https://www.theregister.com/ai-and-ml/2026/12/07/google-doubles-api-prices-for-gemini-coding-models/5315004"
   ],
   "une": false,
   "importance": "normale",
@@ -155,7 +156,9 @@
   "resume": "Bitwarden prépare son gestionnaire de mots de passe aux futures attaques quantiques. L'éditeur a commencé à déployer les nouveaux standards cryptographiques du NIST et prévoit d'y faire migrer ses comptes existants dès l",
   "source": "Clubic, OpenAI News, Schneier on Security",
   "liens": [
-   "https://www.clubic.com/actualite-643654-bitwarden-amorce-sa-transition-post-quantique-et-prevoit-d-abandonner-rsa-en-2027.html"
+   "https://www.clubic.com/actualite-643654-bitwarden-amorce-sa-transition-post-quantique-et-prevoit-d-abandonner-rsa-en-2027.html",
+   "https://openai.com/index/joint-statement-post-quantum-cryptography",
+   "https://www.schneier.com/blog/archives/2026/12/nsa-urging-transition-to-post-quantum-cryptography.html"
   ],
   "une": false,
   "importance": "normale",
@@ -278,9 +281,11 @@
   "domaine": "Culture",
   "domaine_slug": "culture-divertissement",
   "date": "2026-12-10",
-  "resume": "Dans le prochain épisode, Paloma et Kira participent à l'enquête tandis que Becker voit ses fêtes de fin d'année perturbées. Ce résumé permet aux téléspectateurs de suivre les intrigues à venir du feuilleton.",
+  "resume": "Dans le prochain épisode de \"Demain nous appartient\"... Pour la première fois, Brice dévoile une autre facette de sa personnalité. Milo profite d'une parenthèse privilégiée avec Alex. Chez les Moreno, l'exercice proposé",
   "source": "Allociné, France Culture",
   "liens": [
+   "https://www.allocine.fr/article/fichearticle_gen_carticle=1000235598.html",
+   "https://www.allocine.fr/article/fichearticle_gen_carticle=1000235588.html",
    "https://www.allocine.fr/article/fichearticle_gen_carticle=1000236081.html"
   ],
   "une": false,
@@ -361,11 +366,12 @@
   "domaine": "Politique",
   "domaine_slug": "politique-institutions",
   "date": "2026-12-10",
-  "resume": "Le Sénat a adopté le projet de budget de l'État pour 2027. Le Premier ministre devrait recourir à l'article 49.3 de la Constitution pour le faire adopter à l'Assemblée nationale, ce qui engage sa responsabilité.",
+  "resume": "Sébastien Lecornu devrait engager la responsabilité de son gouvernement, vendredi, pour faire adopter le projet de budget de l'Etat par les députés, à condition de résister à deux premières motions de censure, le même jo",
   "source": "Euronews, France Info, Public Sénat",
   "liens": [
    "https://www.franceinfo.fr/economie/budget/budget-2027-le-senat-adopte-le-projet-de-loi-de-finances-sur-lequel-le-premier-ministre-devrait-avoir-recours-au-49-3-a-l-assemblee_8322426.html#xtor=RSS-3-[lestitres]",
-   "https://www.franceinfo.fr/economie/budget/budget-2027-le-senat-adopte-le-projet-de-loi-de-finances-sur-lequel-le-premier-ministre-devrait-avoir-recours-au-49-3-a-l-assemblee_8322426.html#xtor=RSS-3-%5Beconomie%5D"
+   "https://www.franceinfo.fr/economie/budget/budget-2027-le-senat-adopte-le-projet-de-loi-de-finances-sur-lequel-le-premier-ministre-devrait-avoir-recours-au-49-3-a-l-assemblee_8322426.html#xtor=RSS-3-%5Beconomie%5D",
+   "https://www.vie-publique.fr/loi/305082-projet-de-loi-de-financement-de-la-securite-sociale-pour-plfss-2027?egn-publisher=dila_vp&egn-name=informer_rss_lois"
   ],
   "une": false,
   "importance": "haute",
@@ -386,6 +392,7 @@
   "source": "BBC, Dawn, Deutsche Welle",
   "liens": [
    "https://www.rfi.fr/fr/am%C3%A9riques/20261209-ukraine-rubio-accuse-zelensky-d-%C3%AAtre-ingrat-apr%C3%A8s-ses-propos-visant-l-engagement-des-%C3%A9tats-unis",
+   "https://www.eurotopics.net/fr/368495/etats-unis-un-shutdown-peut-il-impacter-l-ukraine?pk_campaign=rss-fr&pk_kwd=2026-12-09",
    "https://www.rtbf.be/article/guerre-en-ukraine-rubio-accuse-zelensky-d-etre-ingrat-apres-ses-propos-visant-l-engagement-des-etats-unis-11827832"
   ],
   "une": false,
@@ -559,7 +566,9 @@
   "resume": "En collaboration, CNIL, Inria, PEReN et ANSSI ont développé un outil open source d’audit de la confidentialité des modèles d’IA. A destination des chercheurs, industriels et régulateurs, PANAME examine les risques de mém",
   "source": "Ploum.net, ProPublica, ZDNet France",
   "liens": [
-   "https://www.zdnet.fr/actualites/paname-v1-de-lopen-source-pour-evaluer-la-confidentialite-de-lia-509496.htm#xtor=RSS-1"
+   "https://www.zdnet.fr/actualites/paname-v1-de-lopen-source-pour-evaluer-la-confidentialite-de-lia-509496.htm#xtor=RSS-1",
+   "https://ploum.net/2026-11-24-androidification.html",
+   "https://ploum.net/2026-11-23-invention_proprietary_software.html"
   ],
   "une": false,
   "importance": "normale",
@@ -618,9 +627,11 @@
   "domaine": "Politique",
   "domaine_slug": "politique-institutions",
   "date": "2026-12-10",
-  "resume": "Une proposition de loi vise à inscrire dans le code de l'environnement un plan national d'adaptation au changement climatique. Elle modifie aussi les règles d'assurance après une catastrophe naturelle, en remplaçant le principe de reconstruction à l'identique.",
+  "resume": "Monique Barbut a annoncé le 7 décembre un ambitieux plan de 50 milliards d'euros sur cinq ans pour « s'adapter » à une France à +4 °C. Écoles, hôpitaux, logements et transports devront être mieux préparés aux effets du d",
   "source": "Phys.org, Reporterre, Vie-publique",
   "liens": [
+   "https://reporterre.net/Le-plan-sans-un-sou-du-gouvernement-pour-l-adaptation-au-changement-climatique",
+   "https://phys.org/news/2026-12-king-penguin-genome-insights-wildlife.html",
    "https://www.vie-publique.fr/loi/302753-politique-dadaptation-au-changement-climatique-proposition-de-loi?egn-publisher=dila_vp&egn-name=informer_rss_lois"
   ],
   "une": false,

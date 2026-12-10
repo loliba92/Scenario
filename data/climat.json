@@ -1,6 +1,84 @@
 {
  "version": 1,
  "jours": {
+  "2026-12-06": {
+   "score": 35,
+   "etiquette": "Prudence",
+   "nb": 24,
+   "facteurs": [
+    {
+     "id": "entre-la-russie-et-l-ukraine-l-escalade-de-frappes-de-drones",
+     "titre": "Entre la Russie et l'Ukraine, l'escalade de frappes de drones continue",
+     "effet": -1,
+     "facteur": "Escalade frappes drones Ukraine"
+    },
+    {
+     "id": "kremlin-seizes-on-implausible-transcript-to-block-europe-fro",
+     "titre": "Le Kremlin utilise un faux procès-verbal pour exclure l'Europe des discussions sur l'Ukraine",
+     "effet": -1,
+     "facteur": "Blocage négociations paix Ukraine"
+    },
+    {
+     "id": "pakistan-huit-morts-dont-trois-ressortissants-etrangers-lors",
+     "titre": "Pakistan : huit morts, dont trois étrangers, lors d'une prise d'otages dans une mine",
+     "effet": -1,
+     "facteur": "Attaque mine Pakistan"
+    }
+   ],
+   "variation": null
+  },
+  "2026-12-08": {
+   "score": 38,
+   "etiquette": "Prudence",
+   "nb": 21,
+   "facteurs": [
+    {
+     "id": "10-choses-a-savoir-sur-ulrich-siegmund-le-populiste-d-extrem",
+     "titre": "Un populiste d'extrême droite élu à la tête d'un Land allemand pour la première fois depuis 1945",
+     "effet": -1,
+     "facteur": "Montée extrême droite Allemagne"
+    },
+    {
+     "id": "chute-de-bachar-el-assad-deux-ans-plus-tard-la-place-de-la-s",
+     "titre": "Deux ans après la chute d'Assad, la Syrie peine à se reconstruire",
+     "effet": -1,
+     "facteur": "Syrie instabilité freine investisseurs"
+    },
+    {
+     "id": "trump-threatens-troops-and-ukraine-aid-cuts-if-government-sh",
+     "titre": "Trump menace de couper l'aide à l'Ukraine et de retirer des troupes en cas de shutdown",
+     "effet": -1,
+     "facteur": "Menace réduction aide Ukraine"
+    }
+   ],
+   "variation": 3
+  },
+  "2026-12-09": {
+   "score": 31,
+   "etiquette": "Prudence",
+   "nb": 24,
+   "facteurs": [
+    {
+     "id": "quitte-a-faire-enrager-donald-trump-la-reserve-federale-amer",
+     "titre": "La Réserve fédérale américaine relève ses taux d'intérêt malgré les pressions de Donald Trump",
+     "effet": -1,
+     "facteur": "Hausse taux Fed"
+    },
+    {
+     "id": "le-tech-flash-megaspeed-un-dirigeant-inculpe-pour-trafic-de-",
+     "titre": "Un dirigeant de Megaspeed inculpé pour trafic de puces Nvidia vers la Chine",
+     "effet": -1,
+     "facteur": "Trafic puces Nvidia"
+    },
+    {
+     "id": "saudi-kingdom-tower-damaged-13-injured-in-latest-houthi-atta",
+     "titre": "La tour Kingdom à Riyad endommagée par une frappe houthie, 13 blessés",
+     "effet": -2,
+     "facteur": "Frappe houthie Riyad"
+    }
+   ],
+   "variation": -7
+  },
   "2026-12-10": {
    "score": 32,
    "etiquette": "Prudence",
@@ -25,7 +103,7 @@
      "facteur": "Attentat drone visant président"
     }
    ],
-   "variation": null
+   "variation": 1
   }
  }
 }
