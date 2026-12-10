@@ -153,11 +153,7 @@
     "theme_origine": "modele",
     "importance": "haute",
     "une": false,
-    "climat": {
-     "sens": "off",
-     "portee": 2,
-     "facteur": "droits de douane"
-    }
+    "climat_ia": true
    },
    {
     "id": "l-afd-au-pouvoir-les-nouveaux-visages-de-l-extreme-droite-al",
@@ -630,7 +626,8 @@
     "importance": "haute",
     "une": false,
     "en_clair": "Sébastien Lecornu devrait engager la responsabilité de son gouvernement, vendredi, pour faire adopter le projet de budget de l'Etat par les députés, à condition de résister à deux premières motions de censure, le même jo",
-    "resume_source": true
+    "resume_source": true,
+    "climat_ia": true
    },
    {
     "id": "la-revenge-dress-de-diana-a-ete-vendue-aux-encheres-pour-une",
@@ -688,7 +685,8 @@
     "theme": "",
     "theme_v": 3,
     "importance": "haute",
-    "une": false
+    "une": false,
+    "climat_ia": true
    },
    {
     "id": "no-timeline-for-return-of-online-shopping-at-australia-s-lar",
@@ -1309,7 +1307,8 @@
     "importance": "haute",
     "une": false,
     "en_clair": "Monique Barbut a annoncé le 7 décembre un ambitieux plan de 50 milliards d'euros sur cinq ans pour « s'adapter » à une France à +4 °C. Écoles, hôpitaux, logements et transports devront être mieux préparés aux effets du d",
-    "resume_source": true
+    "resume_source": true,
+    "climat_ia": true
    },
    {
     "id": "qui-est-michel-bosio-l-homme-qui-a-gifle-vincent-bollore-et-",
@@ -1359,7 +1358,8 @@
     "theme": "Affaire libyenne",
     "theme_origine": "modele",
     "importance": "normale",
-    "une": false
+    "une": false,
+    "climat_ia": true
    },
    {
     "id": "us-house-votes-to-avert-shutdown-as-senate-fails-to-advance-",
@@ -1511,7 +1511,13 @@
     "importance": "normale",
     "une": false,
     "en_clair": "Les entreprises pourront choisir entre plusieurs modèles pour faire travailler l'agent IA de Google, dont ceux d'Anthropic et d'OpenAI. Déployé dans le monde entier, sur le web et le mobile, il se connecte aux logiciels",
-    "resume_source": true
+    "resume_source": true,
+    "climat": {
+     "sens": "on",
+     "portee": 2,
+     "facteur": "avis du modèle"
+    },
+    "climat_ia": true
    },
    {
     "id": "pour-l-election-presidentielle-42-des-fran-ais-envisagent-de",
@@ -1650,7 +1656,8 @@
     "theme": "",
     "theme_v": 3,
     "importance": "haute",
-    "une": false
+    "une": false,
+    "climat_ia": true
    },
    {
     "id": "nasa-s-chandra-confirms-record-breaking-black-hole-pair",
@@ -1737,7 +1744,8 @@
     "theme": "Affaire libyenne",
     "theme_origine": "modele",
     "importance": "normale",
-    "une": false
+    "une": false,
+    "climat_ia": true
    },
    {
     "id": "annonces-de-l-arcom-nous-ne-pouvons-accepter-cette-attaque-a",
@@ -2472,11 +2480,7 @@
     "theme": "Trump et États-Unis",
     "theme_origine": "modele",
     "coherence": "c475282c971f",
-    "climat": {
-     "sens": "off",
-     "portee": 2,
-     "facteur": "paralys"
-    }
+    "climat_ia": true
    },
    {
     "id": "l-influenceur-masculiniste-andrew-tate-inculpe-au-royaume-un",
@@ -2848,11 +2852,7 @@
     "theme": "",
     "theme_origine": "modele",
     "coherence": "f3845596b108",
-    "climat": {
-     "sens": "off",
-     "portee": 2,
-     "facteur": "faute d'accord"
-    }
+    "climat_ia": true
    },
    {
     "id": "air-france-klm-sees-stronger-than-expected-brazil-results-in",
@@ -2928,7 +2928,8 @@
     "theme_v": 3,
     "theme": "",
     "theme_origine": "modele",
-    "coherence": "b0cf01917f48"
+    "coherence": "b0cf01917f48",
+    "climat_ia": true
    },
    {
     "id": "gemini-lance-un-nouvel-outil-gratuit-pour-retoucher-vos-imag",
@@ -3143,7 +3144,8 @@
     "theme_origine": "modele",
     "importance": "normale",
     "une": false,
-    "coherence": "db348939427a"
+    "coherence": "db348939427a",
+    "climat_ia": true
    },
    {
     "id": "tiktok-first-company-to-be-fined-under-australia-s-social-me",
@@ -3508,11 +3510,7 @@
     "theme": "",
     "theme_origine": "modele",
     "coherence": "a65949c7aee9",
-    "climat": {
-     "sens": "off",
-     "portee": 1,
-     "facteur": "guerre"
-    }
+    "climat_ia": true
    },
    {
     "id": "pourquoi-les-cryptomonnaies-s-effondrent-face-aux-menaces-de",
@@ -4557,7 +4555,13 @@
     "une": false,
     "theme": "",
     "theme_origine": "modele",
-    "coherence": "e126e6398a68"
+    "coherence": "e126e6398a68",
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "portee": 2,
+     "facteur": "avis du modèle"
+    }
    },
    {
     "id": "philip-lane-chef-economiste-de-la-bce-une-intervention-de-la",
@@ -4895,7 +4899,8 @@
     "une": false,
     "theme": "",
     "theme_origine": "modele",
-    "coherence": "d46c8ef085af"
+    "coherence": "d46c8ef085af",
+    "climat_ia": true
    },
    {
     "id": "vietnam-seeking-a-trade-deal-unveils-plans-for-919-million-t",
@@ -4948,11 +4953,7 @@
     "theme": "Trump et États-Unis",
     "theme_origine": "modele",
     "coherence": "0ae1a5f0daea",
-    "climat": {
-     "sens": "off",
-     "portee": 2,
-     "facteur": "droits de douane"
-    }
+    "climat_ia": true
    },
    {
     "id": "why-europe-s-progressive-parties-should-use-strategic-foresi",
@@ -5159,7 +5160,8 @@
     "une": false,
     "theme": "",
     "theme_origine": "modele",
-    "coherence": "b69de14e1965"
+    "coherence": "b69de14e1965",
+    "climat_ia": true
    },
    {
     "id": "russia-cites-fake-phone-call-to-nix-european-role-in-peace-t",
@@ -5202,8 +5204,9 @@
     "climat": {
      "sens": "off",
      "portee": 2,
-     "facteur": "conflit"
-    }
+     "facteur": "avis du modèle"
+    },
+    "climat_ia": true
    },
    {
     "id": "subway-killing-of-chinese-chef-sparks-anger-in-new-york-and-",

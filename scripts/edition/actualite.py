@@ -1369,9 +1369,14 @@ def pied_carte(item: dict, uniques: list[dict], aujourdhui: dt.date, avec_age: b
 def etiquette_climat(item: dict) -> str:
     """Petite étiquette « risk on » / « risk off » d'une carte (sens retenu par les mots-clés), avec les mots trouvés en infobulle ; « hors score » quand aucun mot-clé ne s'applique."""
     c = item.get("climat") or {}
+    if c.get("sens") not in ("on", "off") and item.get("climat_ia"):
+        return '<span class="nw-rk rk-na" title="Cas ambigu : le modèle de lecture ne voit pas d\'effet clair sur les marchés, le sujet ne compte pas dans le score">hors score</span>'
     if c.get("sens") not in ("on", "off"):
         return '<span class="nw-rk rk-na" title="Aucun mot-clé du lexique : ce sujet ne compte pas dans le score du climat des nouvelles">hors score</span>'
-    mots = f"Mots-clés : {c['facteur']}" if c.get("facteur") else "Sens retenu d'après les mots-clés"
+    if item.get("climat_ia"):
+        mots = "Cas ambigu : sens donné par le modèle de lecture"
+    else:
+        mots = f"Mots-clés : {c['facteur']}" if c.get("facteur") else "Sens retenu d'après les mots-clés"
     return f'<span class="nw-rk rk-{c["sens"]}" title="{e(mots)}">risk {c["sens"]}</span>'
 
 
@@ -2130,7 +2135,10 @@ def main(argv=None) -> int:
         controler_actualite(donnees)                                      # cohérence (titre, résumé, articles) et doublons ; « À la une » recalculée
     toujours_un_resume(donnees)
     if not args.dry_run:
-        climat.mettre_a_jour(donnees, ecrire=True)                       # climat des nouvelles : score du jour (jamais bloquant)
+        appel_climat = None
+        if not args.sans_modele and os.environ.get("OPENROUTER_API_KEY"):
+            appel_climat = _appel_modele(climat.MODELE, os.environ["OPENROUTER_API_KEY"])
+        climat.mettre_a_jour(donnees, ecrire=True, appel=appel_climat)   # climat des nouvelles : score du jour (jamais bloquant)
     histo_themes, registre_themes = classer_themes(donnees, avec_modele=not args.sans_modele and not args.dry_run, ecrire=not args.dry_run)
     if not args.dry_run:
         print(f"Photos ajoutées depuis les pages des articles : {completer_images(donnees)}")
