@@ -282,7 +282,12 @@
     "theme": "Trump et États-Unis",
     "theme_origine": "modele",
     "importance": "haute",
-    "une": false
+    "une": false,
+    "climat": {
+     "sens": "off",
+     "portee": 2,
+     "facteur": "trafic de puces"
+    }
    },
    {
     "id": "une-attaque-massive-ukrainienne-fait-au-moins-huit-morts-et-",
@@ -514,7 +519,7 @@
     "climat": {
      "sens": "off",
      "portee": 2,
-     "facteur": "menace"
+     "facteur": "menace, 49.3, censure"
     }
    },
    {
@@ -625,7 +630,12 @@
     "importance": "haute",
     "une": false,
     "en_clair": "Sébastien Lecornu devrait engager la responsabilité de son gouvernement, vendredi, pour faire adopter le projet de budget de l'Etat par les députés, à condition de résister à deux premières motions de censure, le même jo",
-    "resume_source": true
+    "resume_source": true,
+    "climat": {
+     "sens": "off",
+     "portee": 2,
+     "facteur": "censure"
+    }
    },
    {
     "id": "la-revenge-dress-de-diana-a-ete-vendue-aux-encheres-pour-une",
@@ -1863,7 +1873,12 @@
     "theme": "Budget de la France",
     "theme_origine": "modele",
     "importance": "normale",
-    "une": false
+    "une": false,
+    "climat": {
+     "sens": "off",
+     "portee": 2,
+     "facteur": "49.3"
+    }
    },
    {
     "id": "en-direct-budget-2027-suivez-la-journee-politique-en-france-a-la-veille-de-l-exa",
@@ -1885,7 +1900,12 @@
     "theme": "Budget de la France",
     "theme_origine": "modele",
     "importance": "normale",
-    "une": false
+    "une": false,
+    "climat": {
+     "sens": "off",
+     "portee": 2,
+     "facteur": "censure"
+    }
    }
   ],
   "2026-12-09": [
@@ -2408,7 +2428,12 @@
     "theme_v": 3,
     "theme": "Intelligence artificielle",
     "theme_origine": "modele",
-    "coherence": "41bdd0bd57b2"
+    "coherence": "41bdd0bd57b2",
+    "climat": {
+     "sens": "off",
+     "portee": 2,
+     "facteur": "trafic de puces"
+    }
    },
    {
     "id": "u-s-house-passes-short-term-funding-bill-to-avert-government",
@@ -3180,7 +3205,12 @@
     "theme_v": 3,
     "theme": "",
     "theme_origine": "modele",
-    "coherence": "9ce47a5f73e6"
+    "coherence": "9ce47a5f73e6",
+    "climat": {
+     "sens": "off",
+     "portee": 2,
+     "facteur": "fined!, breach"
+    }
    },
    {
     "id": "iran-government-shutdown-over-gas-shortage-and-flu-outbreak",
@@ -3604,7 +3634,12 @@
     "theme_v": 3,
     "theme": "",
     "theme_origine": "modele",
-    "coherence": "946fd785f0da"
+    "coherence": "946fd785f0da",
+    "climat": {
+     "sens": "off",
+     "portee": 2,
+     "facteur": "zero-day"
+    }
    },
    {
     "id": "pourquoi-le-co-t-des-catastrophes-naturelles-en-france-a-att",
@@ -3837,7 +3872,12 @@
     "theme_v": 3,
     "theme": "Budget de la France",
     "theme_origine": "modele",
-    "coherence": "e64704fd2d71"
+    "coherence": "e64704fd2d71",
+    "climat": {
+     "sens": "off",
+     "portee": 2,
+     "facteur": "49.3, censure"
+    }
    }
   ],
   "2026-12-08": [
@@ -4221,7 +4261,7 @@
     "climat": {
      "sens": "off",
      "portee": 2,
-     "facteur": "menace"
+     "facteur": "menace, shutdown"
     }
    },
    {
@@ -5598,7 +5638,7 @@
     "climat": {
      "sens": "off",
      "portee": 2,
-     "facteur": "sanction"
+     "facteur": "sanction, sanctions!"
     }
    },
    {
@@ -5645,7 +5685,12 @@
     "une": false,
     "theme": "Budget de la France",
     "theme_origine": "modele",
-    "coherence": "7190380a2ae0"
+    "coherence": "7190380a2ae0",
+    "climat": {
+     "sens": "off",
+     "portee": 2,
+     "facteur": "49.3"
+    }
    },
    {
     "id": "le-rn-ne-censurera-probablement-pas-le-budget-2027-les-discussions-entre-le-ps-e",
@@ -5672,7 +5717,7 @@
     "climat": {
      "sens": "off",
      "portee": 2,
-     "facteur": "bloque"
+     "facteur": "bloque, censure"
     }
    },
    {
@@ -7047,7 +7092,7 @@
     "climat": {
      "sens": "off",
      "portee": 2,
-     "facteur": "crise, recession"
+     "facteur": "crise, recession, recession"
     }
    },
    {
@@ -7398,7 +7443,12 @@
     "importance": "normale",
     "une": false,
     "theme": "Trump et États-Unis",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "climat": {
+     "sens": "off",
+     "portee": 2,
+     "facteur": "trafic de puces"
+    }
    },
    {
     "id": "l-arabie-saoudite-accuse-les-houthistes-d-avoir-frappe-le-centre-de-sa-capitale-",

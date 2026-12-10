@@ -90,34 +90,34 @@
    "variation": -2
   },
   "2026-12-10": {
-   "score": 32,
+   "score": 23,
    "etiquette": "Prudence",
-   "nb": 11,
+   "nb": 13,
    "cote": "off",
    "facteurs": [
+    {
+     "id": "l-europe-nouvelle-plaque-tournante-du-trafic-de-puces",
+     "titre": "L'Europe, nouvelle plaque tournante du trafic de puces ?",
+     "sens": "off",
+     "facteur": "trafic de puces",
+     "part": 21
+    },
     {
      "id": "le-president-colombien-aurait-echappe-a-un-attentat-au-drone",
      "titre": "Le président colombien aurait échappé à un attentat au drone visant son hélicoptère",
      "sens": "off",
      "facteur": "attaque, attentat",
-     "part": 13
+     "part": 10
     },
     {
      "id": "modi-heads-to-europe-canada-for-mega-trade-deals-under-trump",
      "titre": "Modi se rend en Europe et au Canada pour des mégas accords commerciaux sous la menace des droits de douane de Trump",
      "sens": "off",
      "facteur": "droits de douane, menace",
-     "part": 11
-    },
-    {
-     "id": "no-timeline-for-return-of-online-shopping-at-australia-s-lar",
-     "titre": "Pas de date pour le retour des achats en ligne chez le plus grand supermarché australien après une cyberattaque",
-     "sens": "off",
-     "facteur": "cyberattaque",
-     "part": 11
+     "part": 8
     }
    ],
-   "variation": 22
+   "variation": 13
   }
  }
 }

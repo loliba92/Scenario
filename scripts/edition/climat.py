@@ -59,27 +59,34 @@ EXPRESSIONS_ON = ["fin de la guerre", "fin du conflit", "fin des hostilites", "l
                   "abaisse ses taux", "reduit ses taux", "recul de l'inflation", "baisse de l'inflation", "inflation en recul", "inflation en baisse",
                   "ralentissement de l'inflation", "inflation ralentit", "inflation recule", "retour au calme", "sortie de crise", "fin de la crise",
                   "fin du shutdown", "eviter un shutdown", "eviter le shutdown", "eviter la paralysie", "retour de la croissance", "recul du chomage",
-                  "baisse du chomage"]
+                  "baisse du chomage", "rate cut", "rate cuts", "cuts interest rates", "cuts rates", "stronger-than-expected", "trade deal", "peace deal"]
 EXPRESSIONS_OFF = ["hausse des taux", "releve ses taux", "relevent leurs taux", "relever ses taux", "augmente ses taux", "hausse de l'inflation",
                    "inflation repart", "inflation accelere", "flambee des prix", "hausse des prix", "droits de douane", "tarifs douaniers",
-                   "guerre commerciale", "faute d'accord", "sans accord", "pas d'accord", "aucun accord", "rejette l'accord", "echec des negociations", "defaut de paiement", "fermeture de l'etat", "hausse du chomage", "plan social"]
+                   "guerre commerciale", "faute d'accord", "sans accord", "pas d'accord", "aucun accord", "rejette l'accord", "echec des negociations", "defaut de paiement", "fermeture de l'etat", "hausse du chomage", "plan social", "trafic de puces", "rate hike", "rate hikes", "raises interest rates", "raises rates", "trade war", "difficult year", "diplomatic row", "faille critique"]
 # Débuts de mots (fin ouverte : « sanction » trouve sanctions, sanctionné…).
 MOTS_ON = ["accord", "paix", "cessez-le-feu", "treve", "apaisement", "detente", "reprise", "rebond", "croissance", "record", "relance", "feu vert",
            "libere", "reconcili", "normalis", "stabilis", "excedent", "embauche", "bons resultats", "beneficiaire", "se redresse", "dialogue",
-           "reouvr", "debloqu"]
+           "reouvr", "debloqu",
+           "ceasefire", "truce", "breakthrough", "beats!", "surge!", "surges!", "rally!", "rallies!", "stimulus"]
 MOTS_OFF = ["guerre", "conflit", "attaque", "attentat", "bombard", "missile", "frappe", "offensive", "invasion", "sanction", "embargo", "tension",
             "menace", "escalade", "otage", "crise", "krach", "effondr", "chute", "plong", "recession", "faillite", "penurie", "cyberattaque",
-            "extreme droite", "populiste", "instabilite politique", "licenci", "suppression d'emploi", "deficit", "boycott", "echec", "bloque", "blocage", "paralys"]
+            "extreme droite", "populiste", "instabilite politique", "licenci", "suppression d'emploi", "deficit", "boycott", "echec", "bloque", "blocage", "paralys",
+            "49.3", "censure", "zero-day", "clash", "accusation", "smuggling", "indicted", "fined!", "weapon", "war!", "wars!", "attack", "tariff",
+            "recession", "slump", "downgrade", "default!", "breach", "strike", "shutdown", "oust!", "ousted!", "sanctions!"]
 # Un sujet ne compte que s'il touche les marchés (poids double) ou la géopolitique (poids simple) : un décès ou un fait divers n'est pas un signal.
 MOTS_MARCHE = ["banque centrale", "fed", "reserve federale", "bce", "taux", "bourse", "marche", "petrole", "gaz", "energie", "dollar", "euro",
                "inflation", "croissance", "commerce", "douane", "sanction", "embargo", "matieres premieres", "monnaie", "budget", "milliard",
-               "puces", "devise", "obligation", "investisseur", "chomage", "entreprise", "recession", "faillite", "krach"]
+               "puces", "devise", "obligation", "investisseur", "chomage", "entreprise", "recession", "faillite", "krach",
+               "interest rate", "central bank", "wall street", "stock market", "stocks", "tariff", "trade", "oil", "inflation", "currency", "billion",
+               "chips", "economy", "economic", "budget", "49.3", "censure", "nvidia", "zero-day", "cyber", "shutdown", "downgrade", "slump", "rally!"]
 MOTS_GEO = ["guerre", "conflit", "attaque", "attentat", "bombard", "missile", "frappe", "offensive", "invasion", "otage", "paix", "cessez-le-feu",
-            "treve", "escalade", "menace", "tension", "extreme droite", "populiste", "instabilite politique", "armee", "militaire", "nucleaire", "diplomat", "accord", "sommet", "otan", "onu"]
+            "treve", "escalade", "menace", "tension", "extreme droite", "populiste", "instabilite politique", "armee", "militaire", "nucleaire", "diplomat", "accord", "sommet", "otan", "onu",
+            "war!", "wars!", "attack", "weapon", "ceasefire", "truce", "military", "nuclear", "sanctions!", "missile", "clash", "strike", "oust!", "ousted!"]
 
 
 def _compter(texte: str, mots: list[str]) -> tuple[int, list[str]]:
-    trouves = [m for m in mots if re.search(r"(?<![a-z])" + re.escape(m.strip()), texte)]
+    # Un mot terminé par « ! » doit finir là (« war! » trouve war, pas warming) ; sinon c'est un début de mot (« sanction » trouve sanctions).
+    trouves = [m for m in mots if re.search(r"(?<![a-z])" + re.escape(m.strip().rstrip("!")) + (r"(?![a-z])" if m.endswith("!") else ""), texte)]
     return len(trouves), trouves
 
 
