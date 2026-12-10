@@ -639,6 +639,114 @@ class SitemapTest(unittest.TestCase):
         self.assertEqual(a.maj_sitemap(s, "2026-12-06"), s)
 
 
+class RelectureCoherenceTest(unittest.TestCase):
+    @staticmethod
+    def fiche(id_, titre, clair, liens, jour="2026-12-10"):
+        return {"id": id_, "titre": titre, "titre_fr": titre, "domaine": "international", "score": 90.0, "medias": ["m"] * 5, "date": jour,
+                "recent": f"{jour}T08:00:00Z", "note": 4, "en_clair": clair, "extraits": ["Un extrait."], "image": "https://x.fr/i.jpg",
+                "liens": [{"source": "S", "url": f"https://x.fr/{id_}/{n}", "titre": l} for n, l in enumerate(liens)],
+                "couverture": {"etat": "non", "raison": "fait"}}
+
+    @staticmethod
+    def donnees(*items, jour="2026-12-10"):
+        return {"genere_le": jour, "sources": {}, "jours": {jour: list(items)}}
+
+    def juge(self, verdicts):
+        appels = []
+
+        def appel(prompt):
+            appels.append(prompt)
+            return {"items": [{"id": i, **v} for i, v in verdicts.items()]}
+        appel.appels = appels
+        return appel
+
+    def test_fiche_coherente_est_gardee_et_marquee(self):
+        f = self.fiche("a", "Élection en Saxe-Anhalt", "Un parti d'extrême droite gagne.", ["AfD gagne en Saxe-Anhalt"])
+        d = self.donnees(f)
+        bilan = a.relire_coherence(d, appel=self.juge({"a": {"ok": True}}), journal=lambda *_: None)
+        self.assertEqual((bilan["relues"], bilan["ecartees"]), (1, []))
+        self.assertEqual(f["coherence"], a.empreinte_coherence(f))
+
+    def test_fiche_inchangee_n_est_pas_relue_deux_fois(self):
+        f = self.fiche("a", "Élection en Saxe-Anhalt", "Un parti d'extrême droite gagne.", ["AfD gagne en Saxe-Anhalt"])
+        d = self.donnees(f)
+        j = self.juge({"a": {"ok": True}})
+        a.relire_coherence(d, appel=j, journal=lambda *_: None)
+        a.relire_coherence(d, appel=j, journal=lambda *_: None)
+        self.assertEqual(len(j.appels), 1)
+
+    def test_liens_d_un_autre_sujet_ecartent_la_fiche_et_la_une_change(self):
+        faux = self.fiche("afd", "L'AfD au pouvoir en Saxe-Anhalt", "Lecornu engage le 49.3.", ["Budget de la Sécu : le RN ne votera pas"])
+        bon = self.fiche("fed", "La Fed relève ses taux", "La banque centrale augmente ses taux.", ["Fed raises rates"])
+        faux["medias"] = ["m"] * 20
+        d = self.donnees(faux, bon)
+        a.marquer_importance(d["jours"]["2026-12-10"])
+        self.assertTrue(faux["une"])                                  # avant la relecture : le sujet le plus repris
+        bilan = a.relire_coherence(d, appel=self.juge({"afd": {"ok": False, "faute": "liens", "probleme": "articles sur le budget"}, "fed": {"ok": True}}),
+                                   journal=lambda *_: None)
+        a.marquer_importance(d["jours"]["2026-12-10"])
+        self.assertEqual(bilan["ecartees"], ["L'AfD au pouvoir en Saxe-Anhalt"])
+        self.assertEqual((faux["liens"], faux["en_clair"], faux.get("image")), ([], None, None))
+        self.assertFalse(faux["une"])
+        self.assertTrue(bon["une"])
+        self.assertNotIn("afd", [i["id"] for i in a.actualites_uniques(d)])
+        self.assertNotIn("afd", [i["id"] for i in a.cinq_plus_importantes(d)[0]])
+
+    def test_un_seul_article_hors_sujet_est_retire_la_fiche_reste(self):
+        f = self.fiche("a", "La Fed relève ses taux", "La banque centrale augmente ses taux.", ["Fed raises rates", "Hausse des prix des API Gemini", "La Fed relève"])
+        d = self.donnees(f)
+        bilan = a.relire_coherence(d, appel=self.juge({"a": {"ok": False, "faute": "liens", "liens_hors_sujet": [2], "probleme": "article 2 hors sujet"}}),
+                                   journal=lambda *_: None)
+        self.assertEqual((bilan["corrigees"], bilan["ecartees"]), (1, []))
+        self.assertEqual([l["titre"] for l in f["liens"]], ["Fed raises rates", "La Fed relève"])
+        self.assertEqual(f["en_clair"], "La banque centrale augmente ses taux.")
+        self.assertNotIn("incoherent", f)
+
+    def test_tous_les_articles_hors_sujet_ecartent_la_fiche(self):
+        f = self.fiche("a", "La Fed relève ses taux", "Résumé.", ["Budget de la Sécu", "Motions de censure"])
+        bilan = a.relire_coherence(self.donnees(f), appel=self.juge({"a": {"ok": False, "faute": "liens", "liens_hors_sujet": [1, 2], "probleme": "tout est hors sujet"}}),
+                                   journal=lambda *_: None)
+        self.assertEqual(len(bilan["ecartees"]), 1)
+        self.assertEqual(f["liens"], [])
+
+    def test_resume_faux_du_jour_est_refait_puis_relu(self):
+        f = self.fiche("a", "Élection en Saxe-Anhalt", "Lecornu engage le 49.3.", ["AfD gagne en Saxe-Anhalt"])
+        d = self.donnees(f)
+        explic = lambda prompt: {"items": [{"id": "a", "titre": "Élection en Saxe-Anhalt : l'extrême droite gagne", "en_clair": "Un parti d'extrême droite remporte l'élection dans un Land allemand."}]}
+        verif = lambda prompt: {"items": [{"id": "a", "ok": True, "probleme": ""}]}
+        reponses = iter([{"items": [{"id": "a", "ok": False, "faute": "resume", "probleme": "résumé sur le budget"}]},
+                         {"items": [{"id": "a", "ok": True, "faute": "", "probleme": ""}]}])
+        bilan = a.relire_coherence(d, appel=lambda p: next(reponses), appel_explication=explic, appel_verif=verif, journal=lambda *_: None)
+        self.assertEqual((bilan["corrigees"], bilan["ecartees"]), (1, []))
+        self.assertIn("Land allemand", f["en_clair"])
+
+    def test_resume_toujours_faux_apres_correction_ecarte_la_fiche(self):
+        f = self.fiche("a", "Élection en Saxe-Anhalt", "Lecornu engage le 49.3.", ["AfD gagne en Saxe-Anhalt"])
+        d = self.donnees(f)
+        explic = lambda prompt: {"items": [{"id": "a", "titre": "Élection en Saxe-Anhalt : l'extrême droite gagne", "en_clair": "Un parti d'extrême droite remporte l'élection dans un Land allemand."}]}
+        verif = lambda prompt: {"items": [{"id": "a", "ok": True, "probleme": ""}]}
+        mauvais = lambda p: {"items": [{"id": "a", "ok": False, "faute": "resume", "probleme": "toujours faux"}]}
+        bilan = a.relire_coherence(d, appel=mauvais, appel_explication=explic, appel_verif=verif, journal=lambda *_: None)
+        self.assertEqual(len(bilan["ecartees"]), 1)
+        self.assertTrue(f["incoherent"])
+
+    def test_panne_du_modele_ne_change_rien(self):
+        f = self.fiche("a", "Titre", "Résumé.", ["Article"])
+        def panne(prompt):
+            raise RuntimeError("hors service")
+        bilan = a.relire_coherence(self.donnees(f), appel=panne, journal=lambda *_: None)
+        self.assertEqual(bilan["relues"], 0)
+        self.assertNotIn("incoherent", f)
+        self.assertEqual(f["en_clair"], "Résumé.")
+
+    def test_jours_anciens_hors_fenetre_ne_sont_pas_relus(self):
+        vieux = self.fiche("v", "Vieux sujet", "Résumé.", ["Article"], jour="2026-12-01")
+        d = {"genere_le": "2026-12-10", "sources": {}, "jours": {"2026-12-01": [vieux], "2026-12-08": [], "2026-12-09": [], "2026-12-10": []}}
+        j = self.juge({"v": {"ok": True}})
+        a.relire_coherence(d, appel=j, journal=lambda *_: None)
+        self.assertEqual(j.appels, [])
+
+
 if __name__ == "__main__":
     unittest.main()
 
