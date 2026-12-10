@@ -44,6 +44,30 @@ class ParserTest(unittest.TestCase):
             vf.parser_flux(b"<html>pas du xml")
 
 
+class FluxCompresseTest(unittest.TestCase):
+    def test_flux_compresse_sans_l_avoir_demande_est_lu(self):
+        import gzip
+        from unittest import mock
+
+        class Reponse:
+            def __init__(self, octets):
+                self.octets = octets
+
+            def read(self):
+                return self.octets
+
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *_):
+                return False
+        source = {"nom": "Test", "url": "http://exemple.test/flux", "famille": "actu", "registres": "F", "langue": "fr", "pays": "FR", "media": "Test"}
+        with mock.patch.object(vf, "urlopen", return_value=Reponse(gzip.compress(RSS))):
+            articles = vf.lire_source(source, NOW)
+        self.assertEqual(len(articles), 1)
+        self.assertIn("Espagne", articles[0]["titre"])
+
+
 class SourcesTest(unittest.TestCase):
     def test_tableau_complet_et_coherent(self):
         self.assertGreaterEqual(len(vf.SOURCES), 120)
