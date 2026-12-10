@@ -431,13 +431,22 @@ def sources_photos(donnees: dict) -> list[str]:
     return out
 
 
+PLAFOND_MEDIAS = 25      # au-delà, un média de plus ne change plus le classement (neuf sujets étaient à égalité avec 15)
+
+
+def couverture_medias(it: dict) -> int:
+    """Nombre de médias qui reprennent le sujet (plafonné) : première mesure de son importance."""
+    return min(len(it.get("medias") or []), PLAFOND_MEDIAS)
+
+
 def marquer_importance(items: list[dict], forcee: str | None = None) -> None:
     """Pose `importance` ("haute" | "normale") et `une` (un seul sujet) sur les sujets d'un passage.
     Haute : bien noté par la veille (80 et plus) ou lié à un scénario prévu ou publié. Un sujet nommé dans
     data/actualite-une.json passe « À la une » sans toucher au HTML."""
     def poids(it):
         etat = (it.get("couverture") or {}).get("etat")
-        return (it.get("note", 0), etat in ("prevu", "traite") and bool(it.get("liens")), it.get("score", 0))
+        # d'abord le nombre de médias ; le lien avec un scénario ne sert qu'à départager deux sujets à égalité
+        return (couverture_medias(it), it.get("note", 0), etat in ("prevu", "traite") and bool(it.get("liens")), it.get("score", 0))
     for it in items:
         etat = (it.get("couverture") or {}).get("etat")
         it["importance"] = "haute" if (it.get("note", 0) >= 4 or it.get("score", 0) >= 80
@@ -1124,11 +1133,11 @@ def tri_jour(items: list[dict]) -> list[dict]:
     return sorted(tri_chrono(items), key=lambda x: (-(x.get("note") or 0), x.get("couverture", {}).get("etat") in ("non", "ancien")))
 
 
-NB_TOP = 5                       # « Les 5 plus importantes » : page Actualité et accueil
+NB_TOP = 9                       # « Les 9 plus importantes » : une grande carte puis 4 rangées de 2 (page Actualité ; l'accueil en montre 3)
 FENETRE_TOP = 3                  # jours (date de l'actualité) ; élargie à FENETRE_TOP_LARGE si moins de MIN_TOP actualités
 FENETRE_TOP_LARGE = 7
 MIN_TOP = 3
-MAX_TOP_PAR_RUBRIQUE = 2
+MAX_TOP_PAR_RUBRIQUE = 3          # pour la liste de 10 ; 2 quand il y a 5 places ou moins (accueil : 3 places)
 
 
 def actualites_uniques(donnees: dict) -> list[dict]:
@@ -1165,7 +1174,7 @@ def cinq_plus_importantes(donnees: dict, nb: int = NB_TOP) -> tuple[list[dict], 
     - fenêtre : les 3 derniers jours (date de l'actualité) ; si moins de 3 actualités s'y trouvent, les 7 derniers ;
       si c'est encore trop peu, aucune (le bloc est alors masqué) ;
     - classement : « À la une » forcée d'abord, puis note d'importance, puis la plus récente ;
-    - au plus 2 par rubrique (complété sans cette limite s'il manque des actualités) ;
+    - au plus 3 par rubrique (complété sans cette limite s'il manque des actualités) ;
     - seules celles qui ont un résumé terminé et un titre."""
     if not donnees.get("jours"):
         return [], 0
@@ -1184,10 +1193,12 @@ def cinq_plus_importantes(donnees: dict, nb: int = NB_TOP) -> tuple[list[dict], 
     else:
         return [], 0
     retenues.sort(key=lambda x: x.get("recent") or "", reverse=True)            # la plus récente d'abord…
-    retenues.sort(key=lambda x: (0 if x.get("une") else 1, -(x.get("note") or 0)))     # …puis le tri stable par importance
+    # …puis le tri stable : la « Une » du dernier passage, puis le nombre de médias, puis la note du modèle
+    retenues.sort(key=lambda x: (0 if x.get("une") and x.get("date") == donnees["genere_le"] else 1,
+                                 -couverture_medias(x), -(x.get("note") or 0)))
     choisies, par_rubrique = [], {}
     for it in retenues:
-        if len(choisies) < nb and par_rubrique.get(it["domaine"], 0) < MAX_TOP_PAR_RUBRIQUE:
+        if len(choisies) < nb and par_rubrique.get(it["domaine"], 0) < (MAX_TOP_PAR_RUBRIQUE if nb > 5 else 2):
             choisies.append(it)
             par_rubrique[it["domaine"]] = par_rubrique.get(it["domaine"], 0) + 1
     for it in retenues:                              # il manque des actualités : on lève la limite par rubrique
