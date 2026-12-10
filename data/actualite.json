@@ -394,14 +394,8 @@
     "theme_origine": "modele",
     "importance": "haute",
     "une": false,
-    "en_clair": "Le chef de la diplomatie américaine Marco Rubio a qualifié mercredi d'« ingrates » de récentes déclarations du président ukrainien Volodymyr Zelensky, s'interrogeant sur l'engagement américain par rapport à l'Ukraine apr",
-    "resume_source": true,
-    "climat": {
-     "sens": "off",
-     "portee": 1,
-     "facteur": "avis du modèle"
-    },
-    "climat_ia": true
+    "en_clair": "Le chef de la diplomatie américaine Marco Rubio a qualifié mercredi d'« ingrates » de récentes déclarations du président ukrainien Volodymyr Zelensky, s'interrogeant sur l'engagement américain par rapport à l'Ukraine…",
+    "resume_source": true
    },
    {
     "id": "en-israel-gadi-eisenkot-s-apprete-a-tourner-la-page-netanyah",
@@ -630,9 +624,8 @@
     "theme_origine": "modele",
     "importance": "haute",
     "une": false,
-    "en_clair": "Sébastien Lecornu devrait engager la responsabilité de son gouvernement, vendredi, pour faire adopter le projet de budget de l'Etat par les députés, à condition de résister à deux premières motions de censure, le même jo",
-    "resume_source": true,
-    "climat_ia": true
+    "en_clair": "Sébastien Lecornu devrait engager la responsabilité de son gouvernement, vendredi, pour faire adopter le projet de budget de l'Etat par les députés, à condition de résister à deux premières motions de censure, le même…",
+    "resume_source": true
    },
    {
     "id": "la-revenge-dress-de-diana-a-ete-vendue-aux-encheres-pour-une",
@@ -969,7 +962,7 @@
     "theme_origine": "modele",
     "importance": "normale",
     "une": false,
-    "en_clair": "En collaboration, CNIL, Inria, PEReN et ANSSI ont développé un outil open source d’audit de la confidentialité des modèles d’IA. A destination des chercheurs, industriels et régulateurs, PANAME examine les risques de mém",
+    "en_clair": "En collaboration, CNIL, Inria, PEReN et ANSSI ont développé un outil open source d’audit de la confidentialité des modèles d’IA.",
     "resume_source": true
    },
    {
@@ -1072,7 +1065,7 @@
     "theme_v": 3,
     "importance": "normale",
     "une": false,
-    "en_clair": "Bitwarden prépare son gestionnaire de mots de passe aux futures attaques quantiques. L'éditeur a commencé à déployer les nouveaux standards cryptographiques du NIST et prévoit d'y faire migrer ses comptes existants dès l",
+    "en_clair": "Bitwarden prépare son gestionnaire de mots de passe aux futures attaques quantiques.",
     "resume_source": true
    },
    {
@@ -1309,9 +1302,8 @@
     "theme_origine": "modele",
     "importance": "haute",
     "une": false,
-    "en_clair": "Monique Barbut a annoncé le 7 décembre un ambitieux plan de 50 milliards d'euros sur cinq ans pour « s'adapter » à une France à +4 °C. Écoles, hôpitaux, logements et transports devront être mieux préparés aux effets du d",
-    "resume_source": true,
-    "climat_ia": true
+    "en_clair": "Monique Barbut a annoncé le 7 décembre un ambitieux plan de 50 milliards d'euros sur cinq ans pour « s'adapter » à une France à +4 °C.",
+    "resume_source": true
    },
    {
     "id": "qui-est-michel-bosio-l-homme-qui-a-gifle-vincent-bollore-et-",
@@ -1514,14 +1506,8 @@
     "theme_origine": "modele",
     "importance": "normale",
     "une": false,
-    "en_clair": "Les entreprises pourront choisir entre plusieurs modèles pour faire travailler l'agent IA de Google, dont ceux d'Anthropic et d'OpenAI. Déployé dans le monde entier, sur le web et le mobile, il se connecte aux logiciels",
-    "resume_source": true,
-    "climat": {
-     "sens": "on",
-     "portee": 2,
-     "facteur": "avis du modèle"
-    },
-    "climat_ia": true
+    "en_clair": "Les entreprises pourront choisir entre plusieurs modèles pour faire travailler l'agent IA de Google, dont ceux d'Anthropic et d'OpenAI.",
+    "resume_source": true
    },
    {
     "id": "pour-l-election-presidentielle-42-des-fran-ais-envisagent-de",
@@ -1614,7 +1600,7 @@
     "theme_origine": "modele",
     "importance": "normale",
     "une": false,
-    "en_clair": "Dans le prochain épisode de \"Demain nous appartient\"... Pour la première fois, Brice dévoile une autre facette de sa personnalité. Milo profite d'une parenthèse privilégiée avec Alex. Chez les Moreno, l'exercice proposé",
+    "en_clair": "Dans le prochain épisode de \"Demain nous appartient\"... Pour la première fois, Brice dévoile une autre facette de sa personnalité. Milo profite d'une parenthèse privilégiée avec Alex.",
     "resume_source": true
    },
    {
@@ -3113,12 +3099,12 @@
     "theme": "Intelligence artificielle",
     "theme_origine": "modele",
     "coherence": "75b0c0255a92",
-    "climat_ia": true,
     "climat": {
      "sens": "off",
      "portee": 2,
      "facteur": "avis du modèle"
-    }
+    },
+    "climat_ia": true
    },
    {
     "id": "a-csiro-report-is-being-used-to-claim-renewable-energy-will-",
