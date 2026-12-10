@@ -481,7 +481,19 @@
   nav.toc-sticky a[aria-current="true"]{ background:var(--gold); border-color:var(--gold); color:var(--ink); font-weight:700; }
 
   .bref{ padding: 40px 0 8px; }
-  .bref-grid{ display:grid; grid-template-columns:repeat(3, 1fr); gap:14px; margin-top:6px; }
+  .bref-grid{ display:grid; grid-template-columns:repeat(4, 1fr); gap:14px; margin-top:6px; }
+  .chaine{ list-style:none; margin:18px 0 6px; padding:0; display:grid; gap:0; max-width:760px; }
+  .chaine li{ display:grid; grid-template-columns:44px 1fr; gap:4px 14px; padding:18px 0; border-top:1px solid var(--hairline); }
+  .chaine li:first-child{ border-top:0; }
+  .chaine .n{ font-family:"JetBrains Mono", monospace; font-size:0.8rem; color:var(--gold); padding-top:5px; }
+  .chaine h3{ font-family:"Fraunces", serif; font-size:1.2rem; font-weight:600; margin:0 0 4px; color:var(--paper); }
+  .chaine p{ margin:0 0 6px; color:var(--paper-dim); line-height:1.6; }
+  .chaine a.go{ color:var(--gold); text-decoration:none; font-weight:500; }
+  .chaine a.go:hover{ text-decoration:underline; }
+  .vocab{ margin-top:20px; padding:16px 18px; border:1px solid var(--hairline); border-radius:12px; background:var(--surface); max-width:760px; }
+  .vocab p{ margin:0 0 6px; color:var(--paper-dim); font-size:0.95rem; line-height:1.55; }
+  .vocab p:last-child{ margin:0; }
+  .vocab strong{ color:var(--paper); }
   .bref-card{
     display:flex; flex-direction:column; gap:6px; text-decoration:none; color:var(--paper-dim);
     background:var(--surface); border:1px solid var(--hairline); border-radius:10px; padding:18px;
@@ -519,6 +531,7 @@
   details.more[open] > summary::after{ content:"−"; }
   details.more > summary:hover{ border-color:var(--gold); }
 
+  @media (max-width: 900px){ .bref-grid{ grid-template-columns:repeat(2, 1fr); } }
   @media (max-width: 640px){
     .bref-grid, .trio{ grid-template-columns:1fr; }
     .bref{ padding-top:28px; }
@@ -581,6 +594,7 @@
 
 <nav class="toc toc-sticky" id="toc" aria-label="Sommaire de la page">
   <div class="wrap">
+    <a href="#logique">La logique</a>
     <a href="#principe">Le principe</a>
     <a href="#probabilite">Probabilité</a>
     <a href="#scenarios">Scénarios</a>
@@ -597,13 +611,50 @@
   <div class="wrap">
     <p class="section-label">En bref</p>
     <div class="bref-grid">
-      <a class="bref-card" href="#matieres"><span class="bref-n">1</span><strong>Un sujet par jour</strong><span>Chaque jour, une question d'actualité, expliquée simplement.</span></a>
-      <a class="bref-card" href="#scenarios"><span class="bref-n">2</span><strong>Trois évolutions possibles</strong><span>Favorable, stable, dégradé : chacune avec sa probabilité et des indicateurs chiffrés.</span></a>
-      <a class="bref-card" href="#suivi"><span class="bref-n">3</span><strong>Un suivi dans le temps</strong><span>Les estimations sont réévaluées quand l'actualité bouge.</span></a>
+      <a class="bref-card" href="actualite.html"><span class="bref-n">1</span><strong>L'actualité</strong><span>Ce qui se passe, lu dans plus de 200 médias, regroupé par thème.</span></a>
+      <a class="bref-card" href="#logique"><span class="bref-n">2</span><strong>Les faits</strong><span>Ce qui est établi, vérifié sur au moins deux sources.</span></a>
+      <a class="bref-card" href="a-venir.html"><span class="bref-n">3</span><strong>Les signaux</strong><span>Ce qu'il faut surveiller pour savoir comment cela évolue.</span></a>
+      <a class="bref-card" href="#scenarios"><span class="bref-n">4</span><strong>Les scénarios</strong><span>Trois suites possibles, chacune avec sa probabilité.</span></a>
     </div>
     <div class="bref-cta">
       <a class="bref-btn primary" href="/">Lire l'édition du jour →</a>
       <a class="bref-btn" href="archives.html">Parcourir les archives</a>
+    </div>
+  </div>
+</section>
+
+<section class="body-section" id="logique">
+  <div class="wrap">
+    <p class="section-label">La logique</p>
+    <h2 class="section-title">De l'actualité au scénario</h2>
+    <p class="lead">Chaque jour, <strong>Scéna<span class="brand-rio">rio</span></strong> suit le même chemin en quatre étapes : on part de ce qui s'est passé, on en retient les faits, on repère les signaux à surveiller, puis on trace les scénarios possibles.</p>
+    <ol class="chaine">
+      <li><span class="n">01</span><div>
+        <h3>L'actualité : ce qui se passe</h3>
+        <p>Chaque jour, plus de 200 flux de médias français et étrangers sont lus. Les articles qui parlent du même événement sont regroupés en une seule actualité, résumée en deux phrases. Les thèmes qui reviennent le plus dans la presse sont classés selon le nombre de médias qui les reprennent.</p>
+        <a class="go" href="actualite.html">Voir les actualités du moment →</a>
+      </div></li>
+      <li><span class="n">02</span><div>
+        <h3>Les faits : ce qui est établi</h3>
+        <p>Dans l'actualité, on distingue ce qui est établi de ce qui est annoncé, supposé ou contesté. Un fait n'est retenu que s'il est confirmé par au moins deux sources. Les bases utiles sont expliquées pour qui découvre le sujet.</p>
+        <a class="go" href="sources.html">Voir nos sources →</a>
+      </div></li>
+      <li><span class="n">03</span><div>
+        <h3>Les signaux : ce qu'on surveille</h3>
+        <p>Un signal est un événement ou un indicateur qui dira dans quel sens va la situation : un vote, une décision, un chiffre, une échéance. Les signaux sont classés du plus proche au plus lointain, et chacun est relié aux scénarios qu'il peut confirmer ou écarter.</p>
+        <a class="go" href="a-venir.html">Voir les signaux à surveiller →</a>
+      </div></li>
+      <li><span class="n">04</span><div>
+        <h3>Les scénarios : ce qui peut arriver</h3>
+        <p>Pour le sujet du jour, trois suites possibles : favorable, stable ou dégradé. Chacune a sa probabilité, ses indicateurs chiffrés et ce qu'elle changerait en France. Quand un signal tombe, les probabilités sont réévaluées dans une page de suivi.</p>
+        <a class="go" href="/">Lire l'édition du jour →</a>
+      </div></li>
+    </ol>
+    <div class="vocab">
+      <p><strong>Une actualité</strong> dit ce qui vient de se passer.</p>
+      <p><strong>Un fait</strong> dit ce qui est établi.</p>
+      <p><strong>Un signal</strong> dit ce qu'on attend pour savoir.</p>
+      <p><strong>Un scénario</strong> dit ce qui peut en résulter, avec sa probabilité.</p>
     </div>
   </div>
 </section>
