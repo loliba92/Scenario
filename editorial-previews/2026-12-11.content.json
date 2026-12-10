@@ -1,0 +1,180 @@
+{
+  "h1": "Cyberattaques contre les systèmes de chômage américains",
+  "question_text": "Des cyberattaques utilisant l'IA contre les systèmes d'indemnisation chômage de 17 États américains vont-elles entraîner une refonte de la cybersécurité publique, un statu quo avec des failles persistantes, ou une crise de confiance dans les services numériques de l'État d'ici 2027 ?",
+  "section_title": "Trois scénarios pour l'avenir des services publics numériques face à l'intelligence artificielle",
+  "dek": [
+    "Le 10 décembre 2026, les autorités fédérales américaines ont révélé qu'une vaste cyberattaque<a class=\"lex-ref\" href=\"#lex-cyberattaque\" aria-label=\"Voir la définition dans le lexique\">*</a>, menée à l'aide d'outils d'intelligence artificielle, a ciblé les plateformes d'indemnisation du chômage dans au moins <strong>17 États</strong> du pays. Face à ces assauts numériques coordonnés et automatisés, au moins <strong>7 États</strong> ont été contraints de débrancher complètement leurs portails en ligne afin d'endiguer les intrusions et de protéger les comptes des usagers. Les équipes techniques ont repéré la manœuvre grâce à des anomalies massives dans les registres informatiques, notamment des milliers de demandes déposées sous l'identité de personnes décédées et des réorientations soudaines de coordonnées bancaires vers des comptes inconnus.",
+    "Pour comprendre l'ampleur de cette crise, il faut regarder le fonctionnement des aides publiques. Les caisses d'assurance-chômage gèrent à la fois des flux financiers considérables et des bases de données personnelles très denses. Lorsqu'un citoyen s'inscrit, le système vérifie son identité, calcule ses droits et déclenche des versements monétaires réguliers. Des criminels ont déployé un agent logiciel<a class=\"lex-ref\" href=\"#lex-agent-logiciel\" aria-label=\"Voir la définition dans le lexique\">*</a> autonome, capable de sonder les serveurs en continu, d'inventer des profils crédibles et de contourner les filtres automatiques sans intervention humaine directe, ce qui démultiplie la vitesse et la portée de la fraude.",
+    "Cette offensive met en lumière une vulnérabilité<a class=\"lex-ref\" href=\"#lex-vulnerabilite\" aria-label=\"Voir la définition dans le lexique\">*</a> structurelle des infrastructures administratives publiques. De nombreux systèmes informatiques locaux reposent encore sur des technologies anciennes, modernisées par couches successives au fil des décennies. L'arrivée de modèles génératifs performants permet désormais aux attaquants d'analyser le code des sites publics pour y déceler des failles en quelques minutes. Les administrateurs de réseaux doivent alors appliquer des correctifs logiciels dans l'urgence sur des programmes informatiques parfois fragiles, au risque de provoquer de nouvelles pannes techniques majeures ou de bloquer involontairement des demandeurs d'emploi légitimes.",
+    "La situation reste particulièrement incertaine, car les enquêtes fédérales n'ont pas encore attribué officiellement la responsabilité de ces assauts à un groupe criminel précis ni à un État étranger. Les enquêteurs cherchent à évaluer le montant exact des sommes éventuellement dérobées et le nombre total d'identités compromises. L'impact humain est immédiat pour les usagers : dans plusieurs régions, les chômeurs doivent se déplacer physiquement ou passer par des standards téléphoniques saturés pour percevoir leurs allocations de subsistance indispensables au paiement de leur loyer ou de leurs courses quotidiennes.",
+    "Face à cette menace grandissante, plusieurs administrations envisagent d'imposer une authentification biométrique<a class=\"lex-ref\" href=\"#lex-authentification-biometrique\" aria-label=\"Voir la définition dans le lexique\">*</a> renforcée, obligeant chaque citoyen à vérifier son identité par reconnaissance faciale ou scan d'empreinte avant tout versement. Cette approche suscite toutefois de vifs débats sur la protection de la vie privée et les risques d'exclusion numérique des personnes les moins équipées. Les gouvernements doivent trouver un équilibre délicat entre le verrouillage absolu des accès et la continuité du service public pour les populations les plus fragiles.",
+    "L'évolution de cette crise numérique d'ici 2027 dépendra des arbitrages financiers et techniques des pouvoirs publics. Trois voies se dessinent pour l'avenir : une modernisation fédérale rapide et coordonnée qui comble les brèches, une gestion par à-coups laissant subsister des failles exploitées par des attaques récurrentes, ou une dégradation durable de la confiance citoyenne qui paralyserait la transition vers des services publics entièrement dématérialisés."
+  ],
+  "enjeu_en_clair": {
+    "lead": "Des pirates informatiques ont utilisé l'intelligence artificielle pour attaquer les guichets de chômage de dix-sept États américains.",
+    "text": "Des programmes automatisés ont créé de faux dossiers d'allocations en utilisant les identités de personnes décédées. Sept États ont dû fermer leurs sites internet pour stopper le piratage. Le problème vient de la vétusté des serveurs publics face à des outils numériques très rapides. L'enjeu est d'empêcher le vol de l'argent public sans bloquer les aides financières dont dépendent des millions de familles modestes."
+  },
+  "stakes_branches": {
+    "favorable": "Une réponse fédérale coordonnée modernise les plateformes et élimine les failles grâce à des protocoles de sécurité avancés.",
+    "stable": "Les sites rouvrent progressivement mais des faiblesses techniques subsistent, maintenant un risque d'attaques sporadiques.",
+    "degrade": "Les fraudes automatisées se multiplient, provoquant des fermetures prolongées de guichets et une crise de confiance citoyenne."
+  },
+  "comprendre_box": [
+    {
+      "lead": "Une attaque automatisée fonctionne comme une armée de faux formulaires envoyés à la vitesse de la lumière.",
+      "text": "L'intelligence artificielle permet aux pirates de générer des milliers de profils d'usagers crédibles en quelques secondes. Au lieu de remplir manuellement chaque dossier, des programmes informatiques autonomes testent toutes les portes d'entrée d'un site administratif sans jamais se fatiguer, submergeant les serveurs de requêtes frauduleuses.",
+      "apres_dek_index": 1
+    },
+    {
+      "lead": "Les caisses de chômage attirent les fraudeurs car elles associent des données d'identité et des virements bancaires directs.",
+      "text": "Un serveur d'indemnisation chômage ressemble à un coffre-fort numérique connecté à des milliers de comptes bancaires. Si un pirate réussit à modifier le numéro de compte d'un bénéficiaire, l'argent de l'allocation est automatiquement détourné vers ses poches à chaque échéance mensuelle sans éveiller immédiatement les soupçons.",
+      "apres_dek_index": 2
+    }
+  ],
+  "list_box": null,
+  "indicators": [
+    {
+      "label": "États dont les portails de chômage ont été mis hors ligne",
+      "value": "7 États",
+      "delta": "constat immédiat au 10 décembre 2026"
+    },
+    {
+      "label": "États touchés au total (au moins)",
+      "value": "17 États",
+      "delta": "au moins 17 États recensés"
+    }
+  ],
+  "cards": {
+    "favorable": {
+      "pct": 25,
+      "gauge_word": "peu probable",
+      "h3": "Refonte rapide de la sécurité et neutralisation des failles",
+      "why": [
+        "Dans ce premier scénario, les autorités fédérales déploient immédiatement des fonds d'urgence et une assistance technique directe auprès des <strong>17 États</strong> affectés. Les systèmes informatiques déconnectés sont révisés en profondeur pour intégrer des filtres logiciels de pointe capables de bloquer chaque cyberattaque<a class=\"lex-ref\" href=\"#lex-cyberattaque\" aria-label=\"Voir la définition dans le lexique\">*</a> automatisée en temps réel. Les serveurs rouvrent rapidement avec des protocoles stricts qui garantissent le versement ponctuel des allocations aux véritables demandeurs d'emploi sans causer de retards administratifs pénalisants.",
+        "Par rapport aux deux autres trajectoires, cette option exige des investissements budgétaires immédiats et une coopération technique sans précédent entre les agences locales et le pouvoir central. Elle suppose que la vulnérabilité<a class=\"lex-ref\" href=\"#lex-vulnerabilite\" aria-label=\"Voir la définition dans le lexique\">*</a> des logiciels historiques puisse être effacée en quelques semaines sans provoquer de nouveaux bugs bloquants. Notre scénario évalue cette issue à 25 % de probabilité, car la modernisation complète d'infrastructures informatiques publiques étatiques aussi disparates prendrait généralement plusieurs années de travail continu."
+      ],
+      "indicateurs_touches": [
+        {
+          "field_name": "Portails de chômage hors ligne",
+          "evo_current": "0 État",
+          "evo_arrow": "down",
+          "evo_prev": "7 États le 10 décembre 2026"
+        },
+        {
+          "field_name": "États touchés au total",
+          "evo_current": "17 États",
+          "evo_arrow": "flat",
+          "evo_prev": "17 États stabilisés"
+        }
+      ],
+      "france_line": "Une sécurisation réussie aux États-Unis fournirait un modèle technique précieux pour la protection des systèmes sociaux français.",
+      "france_impact": "favorable"
+    },
+    "stable": {
+      "pct": 45,
+      "gauge_word": "probable",
+      "h3": "Rétablissement progressif et persistance de faiblesses techniques",
+      "why": [
+        "Dans ce deuxième scénario, les <strong>7 États</strong> contraints de couper leurs portails remettent progressivement leurs services en ligne en appliquant des correctifs d'urgence partiels. Les serveurs reprennent leur activité habituelle, mais chaque agent logiciel<a class=\"lex-ref\" href=\"#lex-agent-logiciel\" aria-label=\"Voir la définition dans le lexique\">*</a> malveillant continue de tester les faiblesses des réseaux moins bien protégés. Les tentatives d'intrusion persistent à bas bruit sans causer d'interruption générale, contraignant les équipes de sécurité à une surveillance permanente et à des réparations au coup par coup.",
+        "Ce scénario médian se distingue d'une refonte globale car il maintient une mosaïque de protections inégales selon les budgets de chaque administration locale. Contrairement au scénario de crise aiguë, les interruptions de service restent brèves et localisées, évitant une panique générale des usagers. Notre analyse retient cette issue comme la plus probable avec 45 % de chances, estimant que la réponse administrative suffirait à contenir les pertes financières sans pour autant éradiquer totalement les menaces numériques sophistiquées."
+      ],
+      "indicateurs_touches": [
+        {
+          "field_name": "Portails de chômage hors ligne",
+          "evo_current": "1 à 3 États",
+          "evo_arrow": "down",
+          "evo_prev": "7 États le 10 décembre 2026"
+        },
+        {
+          "field_name": "États touchés au total",
+          "evo_current": "20 à 25 États",
+          "evo_arrow": "up",
+          "evo_prev": "au moins 17 États"
+        }
+      ],
+      "france_line": "Le maintien d'un risque cyber élevé outre-Atlantique rappelle la nécessité d'audits continus sur les serveurs de France Travail.",
+      "france_impact": "degrade"
+    },
+    "degrade": {
+      "pct": 30,
+      "gauge_word": "probable",
+      "h3": "Multiplication des attaques et crise de confiance citoyenne",
+      "why": [
+        "Dans ce troisième scénario, les assauts automatisés s'étendent bien au-delà des <strong>17 États</strong> initiaux pour toucher la majorité des caisses de secours du pays. Pour tenter d'endiguer une fraude financière massive, les gouvernements imposent en urgence une authentification biométrique<a class=\"lex-ref\" href=\"#lex-authentification-biometrique\" aria-label=\"Voir la définition dans le lexique\">*</a> complexe qui bloque par erreur des milliers de citoyens non avertis. Les pannes répétées et les fermetures prolongées des guichets numériques contraignent les usagers à faire la queue pendant des heures devant des bureaux administratifs physiques débordés.",
+        "Cette hypothèse sombre diffère du simple statu quo par l'effondrement durable de la confiance des usagers envers la dématérialisation des services de l'État. Les retards de paiement répétés plongeraient des foyers vulnérables dans de graves difficultés pour régler leurs dépenses de base. Nous évaluons ce scénario à 30 % de probabilité, car une prolifération non maîtrisée des outils d'attaque automatisés pourrait surpasser durablement les capacités défensives des administrations publiques."
+      ],
+      "indicateurs_touches": [
+        {
+          "field_name": "Portails de chômage hors ligne",
+          "evo_current": "10 à 15 États",
+          "evo_arrow": "up",
+          "evo_prev": "7 États le 10 décembre 2026"
+        },
+        {
+          "field_name": "États touchés au total",
+          "evo_current": "30 à 40 États",
+          "evo_arrow": "up",
+          "evo_prev": "au moins 17 États"
+        }
+      ],
+      "france_line": "Une panne majeure et durable des guichets américains alimenterait la méfiance des usagers français envers les démarches 100 % en ligne.",
+      "france_impact": "degrade"
+    }
+  },
+  "essentiel_box": [
+    "Des cyberattaques utilisant l'intelligence artificielle ont visé les systèmes d'assurance-chômage d'au moins 17 États américains, forçant 7 d'entre eux à fermer temporairement leurs portails d'accès.",
+    "Les pirates ont exploité des failles informatiques pour déposer des milliers de fausses demandes sous le nom de défunts et tenter de détourner les versements bancaires des allocations.",
+    "Le scénario le plus probable (45 %) prévoit une réouverture progressive des sites avec des correctifs partiels, mais des risques de piratage persisteront — les deux autres scénarios envisagent une refonte rapide (25 %) ou une crise de confiance majeure (30 %).",
+    "Le signal décisif à surveiller sera la publication des conclusions des enquêtes fédérales et le bilan chiffré des fraudes financières réelles d'ici le premier trimestre 2027."
+  ],
+  "delta_france": {
+    "kind": "negatif",
+    "score": -0.5,
+    "word": "assez négatif",
+    "text": "la prédominance de nos scénarios de persistance des failles (45 %) et de crise de confiance (30 %) souligne une vulnérabilité accrue des services publics dématérialisés occidentaux."
+  },
+  "phrase_a_retenir": "Au moins 17 États américains ont subi des cyberattaques automatisées par IA contre leurs systèmes d'indemnisation chômage, contraignant 7 d'entre eux à fermer leurs portails en ligne.",
+  "phrase_a_retenir_stat": "17 États",
+  "lexique": [
+    {
+      "slug": "cyberattaque",
+      "terme": "cyberattaque",
+      "definition": "Action offensive menée à travers un réseau informatique pour endommager, voler des données ou paralyser le fonctionnement d'un système numérique."
+    },
+    {
+      "slug": "agent-logiciel",
+      "terme": "agent logiciel",
+      "definition": "Programme informatique autonome capable de percevoir son environnement virtuel et d'exécuter des actions répétées sans intervention humaine continue."
+    },
+    {
+      "slug": "vulnerabilite",
+      "terme": "vulnérabilité",
+      "definition": "Faiblesse ou défaut de conception dans un programme informatique permettant à un attaquant d'obtenir des accès non autorisés à des données sensibles."
+    },
+    {
+      "slug": "authentification-biometrique",
+      "terme": "authentification biométrique",
+      "definition": "Technologie de contrôle d'accès qui vérifie l'identité d'un utilisateur au moyen de ses caractéristiques physiques uniques, comme son visage ou ses empreintes."
+    }
+  ],
+  "sources_html": [
+    "<a href=\"https://www.theguardian.com/us-news/2026/dec/09/ai-attacks-unemployment-systems\" target=\"_blank\" rel=\"noopener noreferrer\">The Guardian — AI attacks targeted at least 17 US states' unemployment systems ↗</a>",
+    "<a href=\"https://www.straitstimes.com/world/united-states/ai-attacks-hit-at-least-17-us-states-unemployment-systems-source\" target=\"_blank\" rel=\"noopener noreferrer\">Straits Times — AI attacks hit at least 17 US states' unemployment systems: Source ↗</a>",
+    "<a href=\"https://www.businessinsider.com/unemployment-systems-cyberattack-states-offline-2026-12\" target=\"_blank\" rel=\"noopener noreferrer\">Business Insider — State unemployment systems go offline as officials probe cyberattack ↗</a>",
+    "<a href=\"https://www.hindustantimes.com/world-news/us-news/at-least-17-us-states-unemployment-systems-hit-by-cyberattacks-7-forced-to-take-portals-offline-101796877262439.html\" target=\"_blank\" rel=\"noopener noreferrer\">Hindustan Times — At least 17 US states' unemployment systems hit by cyberattacks, 7 forced to take portals offline ↗</a>"
+  ],
+  "meta": {
+    "title": "Cyberattaques contre les systèmes de chômage américains — Scénario",
+    "meta_description": "Cyberattaques contre les systèmes de chômage américains Analyse fondée sur données scientifiques.",
+    "og_image_alt": "Serveurs informatiques gouvernementaux et réseaux de données numériques sous surveillance",
+    "keywords": [
+      "Cyberattaques",
+      "recherche",
+      "santé",
+      "étude scientifique",
+      "innovation"
+    ],
+    "seo_newsarticle_json": "{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"NewsArticle\",\n  \"mainEntityOfPage\": {\n    \"@type\": \"WebPage\",\n    \"@id\": \"https://lesscenarios.fr/archives/2026-12-11.html\"\n  },\n  \"headline\": \"Cyberattaques contre les systèmes de chômage américains — Scénario\",\n  \"description\": \"Cyberattaques contre les systèmes de chômage américains Analyse fondée sur données scientifiques.\",\n  \"image\": [\n    \"https://lesscenarios.fr/assets/social/instagram/2026-12-11.png\"\n  ],\n  \"datePublished\": \"2026-12-11T00:00:00\",\n  \"dateModified\": \"2026-12-11T00:00:00\",\n  \"inLanguage\": \"fr-FR\",\n  \"keywords\": \"Cyberattaques, recherche, santé, étude scientifique, innovation\",\n  \"author\": {\n    \"@type\": \"Person\",\n    \"name\": \"Olivier Bertrand\"\n  },\n  \"publisher\": {\n    \"@type\": \"Organization\",\n    \"name\": \"Scénario\",\n    \"logo\": {\n      \"@type\": \"ImageObject\",\n      \"url\": \"https://lesscenarios.fr/assets/logo-512.png\",\n      \"width\": 512,\n      \"height\": 512\n    }\n  },\n  \"articleSection\": \"Sciences\"\n}",
+    "seo_breadcrumb_json": "{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"BreadcrumbList\",\n  \"itemListElement\": [\n    {\n      \"@type\": \"ListItem\",\n      \"position\": 1,\n      \"name\": \"Scénario\",\n      \"item\": \"https://lesscenarios.fr/\"\n    },\n    {\n      \"@type\": \"ListItem\",\n      \"position\": 2,\n      \"name\": \"Archives\",\n      \"item\": \"https://lesscenarios.fr/archives.html\"\n    },\n    {\n      \"@type\": \"ListItem\",\n      \"position\": 3,\n      \"name\": \"Cyberattaques contre les systèmes de chômage américains\",\n      \"item\": \"https://lesscenarios.fr/archives/2026-12-11.html\"\n    }\n  ]\n}"
+  }
+}

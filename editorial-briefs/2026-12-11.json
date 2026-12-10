@@ -1,0 +1,319 @@
+{
+  "date": "2026-12-11",
+  "registre": "sciences",
+  "sujet": {
+    "titre_propose": "Les cyberattaques contre les systèmes de chômage américains peuvent-elles paralyser l'économie ?",
+    "h1": "Cyberattaques contre les systèmes de chômage américains",
+    "question_posee": "Des cyberattaques utilisant l'IA contre les systèmes d'indemnisation chômage de 17 États américains vont-elles entraîner une refonte de la cybersécurité publique, un statu quo avec des failles persistantes, ou une crise de confiance dans les services numériques de l'État d'ici 2027 ?",
+    "eyebrow": "Vendredi, sciences",
+    "angle": "Le 10 décembre 2026, des cyberattaques utilisant l'IA ont frappé les systèmes d'indemnisation chômage d'au moins 17 États américains, forçant sept d'entre eux à mettre leurs portails hors ligne. Les attaques ont été détectées via des pics de demandes émanant de personnes décédées et des modifications suspectes de données. Les autorités enquêtent sur l'origine et l'ampleur des dégâts.",
+    "tags": [
+      "cybersécurité",
+      "IA",
+      "administration publique",
+      "États-Unis"
+    ],
+    "domain": "sciences",
+    "image_keywords": "cyberattack government computer server",
+    "complexite": 4,
+    "origine_prioritaire": "Les cyberattaques contre les systèmes de chômage américains peuvent-elles paralyser l'économie ?",
+    "origine_id": "sciences-les-cyberattaques-contre-les-systemes-de",
+    "point_de_depart": {
+      "id": "sciences-les-cyberattaques-contre-les-systemes-de",
+      "registre": "sciences",
+      "titre": "Les cyberattaques contre les systèmes de chômage américains peuvent-elles paralyser l'économie ?",
+      "question": "Les cyberattaques utilisant l'IA contre les systèmes d'indemnisation chômage de 17 États américains vont-elles entraîner une refonte de la cybersécurité publique, un statu quo avec des failles persistantes, ou une crise de confiance dans les services numériques de l'État d'ici 2027 ?",
+      "contexte": "Le 10 décembre 2026, des cyberattaques utilisant l'IA ont frappé les systèmes d'indemnisation chômage d'au moins 17 États américains, forçant sept d'entre eux à mettre leurs portails hors ligne. Les attaques ont été détectées via des pics de demandes émanant de personnes décédées et des modifications suspectes de données. Les autorités enquêtent sur l'origine et l'ampleur des dégâts.",
+      "rationnel": "La question : Les cyberattaques utilisant l'IA contre les systèmes d'indemnisation chômage de 17 États américains vont-elles entraîner une refonte de la cybersécurité publique, un statu quo avec des failles persistantes, ou une crise de confiance dans les services numériques de l'État d'ici 2027 ? L'issue est ouverte car au moins sept États ont dû mettre leurs portails hors ligne, et les attaques impliquent des outils d'IA, ce qui pose la question de la capacité des États à se défendre. Les forces en présence sont les agences étatiques, le gouvernement fédéral, les hackers et les assureurs cyber. Pour un lecteur français, l'enjeu est la vulnérabilité des systèmes publics français face à des attaques similaires.",
+      "mots_cles": [
+        "cyberattaque",
+        "IA",
+        "chômage",
+        "États-Unis",
+        "sécurité",
+        "portails",
+        "fraude"
+      ],
+      "angle": null,
+      "a_verifier": "Confirmer le nombre exact d'États touchés, la nature des attaques (outils d'IA spécifiques), et les mesures de réponse annoncées.",
+      "scenarios_brouillon": {
+        "favorable": "Les États renforcent rapidement leur cybersécurité avec l'aide du gouvernement fédéral, les systèmes sont restaurés et les failles corrigées, rétablissant la confiance.",
+        "stable": "Les systèmes sont progressivement remis en ligne, mais des vulnérabilités persistent, et des attaques de moindre ampleur continuent sans paralysie majeure.",
+        "degrade": "Les attaques se multiplient, provoquant des interruptions prolongées, une fraude massive et une perte de confiance des citoyens dans les services publics numériques."
+      },
+      "echeance": null,
+      "sources_pistes": [
+        {
+          "titre": "The Guardian — AI attacks targeted at least 17 US states’ unemployment systems",
+          "url": "https://www.theguardian.com/us-news/2026/dec/09/ai-attacks-unemployment-systems"
+        },
+        {
+          "titre": "Straits Times — AI attacks hit at least 17 US states’ unemployment systems: Source",
+          "url": "https://www.straitstimes.com/world/united-states/ai-attacks-hit-at-least-17-us-states-unemployment-systems-source"
+        },
+        {
+          "titre": "Business Insider — State unemployment systems go offline as officials probe cyberattack",
+          "url": "https://www.businessinsider.com/unemployment-systems-cyberattack-states-offline-2026-12"
+        },
+        {
+          "titre": "Hindustan Times — At least 17 US states’ unemployment systems hit by cyberattacks, 7 forced to take portals offline",
+          "url": "https://www.hindustantimes.com/world-news/us-news/at-least-17-us-states-unemployment-systems-hit-by-cyberattacks-7-forced-to-take-portals-offline-101796877262439.html"
+        }
+      ],
+      "tag": "Sciences",
+      "origine": "veille",
+      "note_editoriale": "Origine : flux RSS du 2026-12-10 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 4 média(s) : Business Insider, Hindustan Times, Straits Times, The Guardian. Pays : GB, IN, SG, US. Registre de veille : sciences. Score de priorité 67/100 (rang 31). Titre d'origine : « State unemployment systems go offline as officials probe cyberattack ». Articles de départ : https://www.theguardian.com/us-news/2026/dec/09/ai-attacks-unemployment-systems | https://www.straitstimes.com/world/united-states/ai-attacks-hit-at-least-17-us-states-unemployment-systems-source | https://www.businessinsider.com/unemployment-systems-cyberattack-states-offline-2026-12 | https://www.hindustantimes.com/world-news/us-news/at-least-17-us-states-unemployment-systems-hit-by-cyberattacks-7-forced-to-take-portals-offline-101796877262439.html. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+      "donnees_graphique": null,
+      "dossier_incomplet": []
+    }
+  },
+  "anti_doublon": {
+    "veille_ok": true,
+    "meme_registre_ok": true,
+    "notes": "Veille (2026-12-10) : Extrêmes météo été 2026, sujet climatique sans lien. Registre sciences : 2026-12-04 panneaux solaires, 2026-12-01 fusion nucléaire, 2026-11-27 atomes froids, 2026-11-13 CERN, 2026-11-06 robotique — aucun ne partage les acteurs, mécanismes ou menaces du sujet du jour. Aucun recoupement avec les sujets à suivre actifs (Big Tech justice, Spider-Man, Warner-Paramount, FIFA, Iran-US, cinéma, Arabie saoudite sport, taux, Islande, Ceuta). Sujet inédit dans les archives."
+  },
+  "faits_verifies": [
+    {
+      "affirmation": "Des cyberattaques utilisant l'IA ont frappé les systèmes d'indemnisation chômage d'au moins 17 États américains le 10 décembre 2026.",
+      "chiffre": "17 États",
+      "date_du_chiffre": "2026-12-10",
+      "sources": [
+        "guardian-20261209",
+        "straits-20261209"
+      ],
+      "confiance": "haute"
+    },
+    {
+      "affirmation": "Sept États ont dû mettre leurs portails de chômage hors ligne après les attaques.",
+      "chiffre": "7 États",
+      "date_du_chiffre": "2026-12-10",
+      "sources": [
+        "guardian-20261209",
+        "businessinsider-20261210"
+      ],
+      "confiance": "haute"
+    },
+    {
+      "affirmation": "Les attaques ont été détectées via des pics de demandes émanant de personnes décédées et des modifications suspectes de données.",
+      "chiffre": null,
+      "date_du_chiffre": null,
+      "sources": [
+        "guardian-20261209",
+        "straits-20261209"
+      ],
+      "confiance": "haute"
+    },
+    {
+      "affirmation": "Les autorités américaines enquêtent sur l'origine et l'ampleur des dégâts des cyberattaques.",
+      "chiffre": null,
+      "date_du_chiffre": null,
+      "sources": [
+        "businessinsider-20261210",
+        "hindustan-20261210"
+      ],
+      "confiance": "haute"
+    }
+  ],
+  "acteurs": [
+    {
+      "nom": "17 États américains (au moins)",
+      "role": "Cibles des cyberattaques contre leurs systèmes d'indemnisation chômage"
+    },
+    {
+      "nom": "Sept États américains",
+      "role": "Ont dû mettre leurs portails de chômage hors ligne"
+    },
+    {
+      "nom": "Autorités étatiques et fédérales américaines",
+      "role": "Enquêtent sur l'origine et l'ampleur des dégâts"
+    },
+    {
+      "nom": "Hackers utilisant l'IA",
+      "role": "Auteurs présumés des cyberattaques"
+    },
+    {
+      "nom": "Assureurs cyber",
+      "role": "Acteurs potentiels de la réponse et de la couverture des risques"
+    }
+  ],
+  "chronologie_cle": [
+    {
+      "date": "2026-12-10",
+      "evenement": "Cyberattaques utilisant l'IA contre les systèmes d'indemnisation chômage d'au moins 17 États américains"
+    },
+    {
+      "date": "2026-12-10",
+      "evenement": "Sept États forcés de mettre leurs portails hors ligne"
+    },
+    {
+      "date": "2026-12-10",
+      "evenement": "Détection des attaques via pics de demandes de personnes décédées et modifications suspectes de données"
+    },
+    {
+      "date": "2026-12-10",
+      "evenement": "Démarrage des enquêtes sur l'origine et l'ampleur des dégâts"
+    }
+  ],
+  "scenarios_prospectifs": {
+    "favorable": {
+      "resume": "Les États renforcent rapidement leur cybersécurité avec l'aide du gouvernement fédéral, les systèmes sont restaurés et les failles corrigées, rétablissant la confiance.",
+      "probabilite_suggeree": 25
+    },
+    "stable": {
+      "resume": "Les systèmes sont progressivement remis en ligne, mais des vulnérabilités persistent, et des attaques de moindre ampleur continuent sans paralysie majeure.",
+      "probabilite_suggeree": 45
+    },
+    "degrade": {
+      "resume": "Les attaques se multiplient, provoquant des interruptions prolongées, une fraude massive et une perte de confiance des citoyens dans les services publics numériques.",
+      "probabilite_suggeree": 30
+    }
+  },
+  "indicateurs_kpi": [
+    {
+      "label": "États dont les portails de chômage ont été mis hors ligne",
+      "valeur": "7 États",
+      "tendance": "constat immédiat"
+    },
+    {
+      "label": "États touchés au total (au moins)",
+      "valeur": "17 États",
+      "tendance": "constat immédiat"
+    }
+  ],
+  "graphique_dc_chart": {
+    "decision": "non",
+    "raison": "Aucune source publique fiable ne documente une série historique longue et complète sur les cyberattaques contre les systèmes de chômage américains avec au moins 5 points réels vérifiés. Les articles consultés (The Guardian, Straits Times, Business Insider, Hindustan Times) ne fournissent que l'événement du 10 décembre 2026 sans historique comparable. Critère (1) non satisfait.",
+    "serie": null
+  },
+  "graphique_chiffres": {
+    "decision": "non",
+    "raison": "Moins de 3 chiffres réels comparables (même unité) trouvés dans les sources consultées. Les seuls chiffres disponibles sont le nombre d'États touchés (17) et le nombre d'États hors ligne (7), qui ne sont pas directement comparables entre eux sur une même mesure. Aucun autre chiffre comparable (coût, nombre de victimes, montant de fraude) n'a été vérifié dans les sources.",
+    "barres": null
+  },
+  "encarts_decides": {
+    "comprendre_box": [
+      {
+        "focus": "Comment l'IA a-t-elle été utilisée dans ces cyberattaques contre les systèmes de chômage ?",
+        "rattache_a": "fait principal : attaques utilisant l'IA contre 17 États"
+      },
+      {
+        "focus": "Pourquoi les systèmes d'indemnisation chômage sont-ils des cibles sensibles pour les cyberattaques ?",
+        "rattache_a": "fait principal : 7 États hors ligne, données personnelles et financières concernées"
+      }
+    ],
+    "list_box": null
+  },
+  "elements_incertains": [
+    "Le nombre exact d'États touchés pourrait être supérieur à 17 (les sources disent 'au moins 17').",
+    "La nature précise des outils d'IA utilisés dans les attaques n'est pas encore détaillée publiquement.",
+    "L'identité des auteurs des cyberattaques et leur origine (État ou groupe criminel) restent en cours d'enquête.",
+    "L'ampleur réelle des dégâts (fraude, perte de données, coût) n'est pas encore chiffrée."
+  ],
+  "a_ne_pas_affirmer": [
+    "Les cyberattaques ont été menées par un État spécifique (non confirmé par les sources).",
+    "Les systèmes de chômage français sont vulnérables de la même manière (aucune source ne le confirme).",
+    "Le coût économique des attaques est déjà évalué (aucune source ne donne de chiffre)."
+  ],
+  "sources": [
+    {
+      "id": "guardian-20261209",
+      "title": "AI attacks targeted at least 17 US states' unemployment systems",
+      "source": "The Guardian",
+      "url": "https://www.theguardian.com/us-news/2026/dec/09/ai-attacks-unemployment-systems",
+      "image": null,
+      "lang": "en",
+      "domain": "sciences",
+      "summary": "Article du 9 décembre 2026 confirmant que des cyberattaques utilisant l'IA ont ciblé les systèmes d'indemnisation chômage d'au moins 17 États américains, avec sept États ayant dû mettre leurs portails hors ligne.",
+      "read_minutes": 3
+    },
+    {
+      "id": "straits-20261209",
+      "title": "AI attacks hit at least 17 US states' unemployment systems: Source",
+      "source": "Straits Times",
+      "url": "https://www.straitstimes.com/world/united-states/ai-attacks-hit-at-least-17-us-states-unemployment-systems-source",
+      "image": null,
+      "lang": "en",
+      "domain": "sciences",
+      "summary": "Article du 9 décembre 2026 confirmant les mêmes faits : au moins 17 États touchés, sept portails hors ligne, attaques détectées via des demandes de personnes décédées.",
+      "read_minutes": 3
+    },
+    {
+      "id": "businessinsider-20261210",
+      "title": "State unemployment systems go offline as officials probe cyberattack",
+      "source": "Business Insider",
+      "url": "https://www.businessinsider.com/unemployment-systems-cyberattack-states-offline-2026-12",
+      "image": null,
+      "lang": "en",
+      "domain": "sciences",
+      "summary": "Article du 10 décembre 2026 détaillant la mise hors ligne des portails de chômage et les enquêtes en cours sur les cyberattaques.",
+      "read_minutes": 3
+    },
+    {
+      "id": "hindustan-20261210",
+      "title": "At least 17 US states' unemployment systems hit by cyberattacks, 7 forced to take portals offline",
+      "source": "Hindustan Times",
+      "url": "https://www.hindustantimes.com/world-news/us-news/at-least-17-us-states-unemployment-systems-hit-by-cyberattacks-7-forced-to-take-portals-offline-101796877262439.html",
+      "image": null,
+      "lang": "en",
+      "domain": "sciences",
+      "summary": "Article du 10 décembre 2026 reprenant les mêmes informations avec des détails sur les méthodes de détection des attaques.",
+      "read_minutes": 3
+    }
+  ],
+  "revue_de_presse": [
+    {
+      "title": "AI attacks targeted at least 17 US states' unemployment systems",
+      "source": "The Guardian",
+      "url": "https://www.theguardian.com/us-news/2026/dec/09/ai-attacks-unemployment-systems",
+      "image": null,
+      "lang": "en",
+      "domain": "sciences",
+      "summary": "Article principal sur les cyberattaques contre les systèmes de chômage américains.",
+      "read_minutes": 3
+    },
+    {
+      "title": "AI attacks hit at least 17 US states' unemployment systems: Source",
+      "source": "Straits Times",
+      "url": "https://www.straitstimes.com/world/united-states/ai-attacks-hit-at-least-17-us-states-unemployment-systems-source",
+      "image": null,
+      "lang": "en",
+      "domain": "sciences",
+      "summary": "Article confirmant les mêmes faits depuis une source différente.",
+      "read_minutes": 3
+    },
+    {
+      "title": "State unemployment systems go offline as officials probe cyberattack",
+      "source": "Business Insider",
+      "url": "https://www.businessinsider.com/unemployment-systems-cyberattack-states-offline-2026-12",
+      "image": null,
+      "lang": "en",
+      "domain": "sciences",
+      "summary": "Article détaillant la réponse des États et les enquêtes en cours.",
+      "read_minutes": 3
+    }
+  ],
+  "articles_connexes": [
+    {
+      "date": "2026-11-06",
+      "titre": "Robotique : les robots vont-ils vraiment entrer dans notre quotidien ?",
+      "lien": "Même registre sciences et même thématique IA appliquée aux systèmes automatisés, mais angle différent (robots domestiques vs cyberattaques IA)."
+    },
+    {
+      "date": "2026-10-13",
+      "titre": "IA : risque d'extinction ou peur exagérée ?",
+      "lien": "Même registre sciences et même sujet IA, mais angle sur les risques existentiels plutôt que sur les cyberattaques ciblées."
+    },
+    {
+      "date": "2026-09-11",
+      "titre": "IA : le pari à 725 milliards de la tech américaine",
+      "lien": "Même registre tech-numerique et même sujet IA aux États-Unis, mais angle sur les investissements plutôt que sur les cyberattaques."
+    }
+  ],
+  "recommandations_redaction": [
+    "Insister sur le fait que les attaques utilisent l'IA, ce qui est nouveau par rapport aux cyberattaques classiques.",
+    "Expliquer pourquoi les systèmes de chômage sont des cibles sensibles (données personnelles, paiements financiers, vulnérabilité sociale).",
+    "Mettre en perspective avec la cybersécurité des administrations françaises pour le lecteur français.",
+    "Préciser que l'enquête est en cours et que les chiffres peuvent évoluer.",
+    "Éviter de nommer un État ou un groupe spécifique comme auteur tant que l'enquête ne l'a pas confirmé."
+  ]
+}
