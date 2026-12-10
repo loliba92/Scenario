@@ -110,7 +110,9 @@
     "theme": "Trump et États-Unis",
     "theme_origine": "modele",
     "importance": "haute",
-    "une": false
+    "une": false,
+    "coherence": "8814c73d68db",
+    "doublon_de": "quitte-a-faire-enrager-donald-trump-la-reserve-federale-amer"
    },
    {
     "id": "modi-heads-to-europe-canada-for-mega-trade-deals-under-trump",
@@ -151,7 +153,8 @@
     "theme": "Trump et États-Unis",
     "theme_origine": "modele",
     "importance": "haute",
-    "une": false
+    "une": false,
+    "coherence": "cdd7cdcc4e71"
    },
    {
     "id": "l-afd-au-pouvoir-les-nouveaux-visages-de-l-extreme-droite-al",
@@ -213,7 +216,9 @@
     "theme": "Extrême droite en Europe",
     "theme_origine": "modele",
     "importance": "haute",
-    "une": true
+    "une": false,
+    "coherence": "859883edb1c1",
+    "doublon_de": "10-choses-a-savoir-sur-ulrich-siegmund-le-populiste-d-extrem"
    },
    {
     "id": "l-europe-nouvelle-plaque-tournante-du-trafic-de-puces",
@@ -275,7 +280,8 @@
     "theme": "Trump et États-Unis",
     "theme_origine": "modele",
     "importance": "haute",
-    "une": false
+    "une": false,
+    "coherence": "b3b6c22c61ef"
    },
    {
     "id": "une-attaque-massive-ukrainienne-fait-au-moins-huit-morts-et-",
@@ -324,7 +330,8 @@
     "theme": "Ukraine et Russie",
     "theme_origine": "modele",
     "importance": "haute",
-    "une": false
+    "une": false,
+    "coherence": "4d86db952009"
    },
    {
     "id": "des-declarations-ingrates-l-accusation-de-rubio-apres-les-pr",
@@ -349,11 +356,6 @@
       "titre": "Ukraine: Rubio accuse Zelensky d'être «ingrat» après ses propos visant l'engagement des États-Unis"
      },
      {
-      "source": "Eurotopics (revue de presse européenne)",
-      "url": "https://www.eurotopics.net/fr/368495/etats-unis-un-shutdown-peut-il-impacter-l-ukraine?pk_campaign=rss-fr&pk_kwd=2026-12-09",
-      "titre": "Débat: Etats-Unis : un shutdown peut-il impacter l'Ukraine ?"
-     },
-     {
       "source": "RTBF (Belgique)",
       "url": "https://www.rtbf.be/article/guerre-en-ukraine-rubio-accuse-zelensky-d-etre-ingrat-apres-ses-propos-visant-l-engagement-des-etats-unis-11827832",
       "titre": "Guerre en Ukraine : Rubio accuse Zelensky d’être \"ingrat\" après ses propos visant l’engagement des États-Unis"
@@ -375,12 +377,13 @@
     "image": "https://s.rfi.fr/media/display/a111a360-f3fd-11f1-9022-f7e012e49acf/w:1024/p:16x9/AP26343652744550.jpg",
     "image_source": "RFI",
     "titre_fr": "Rubio accuse Zelensky d'être « ingrat » après ses propos sur l'engagement américain",
-    "en_clair": "Le secrétaire d'État américain Marco Rubio a qualifié d'« ingrates » les déclarations du président ukrainien Volodymyr Zelensky sur l'engagement des États-Unis. Cette tension intervient alors que le budget américain et le soutien à l'Ukraine sont en jeu.",
-    "matiere_modele": "international",
     "theme": "Ukraine et Russie",
     "theme_origine": "modele",
     "importance": "haute",
-    "une": false
+    "une": false,
+    "coherence": "3b1c5d312774",
+    "en_clair": "Le chef de la diplomatie américaine Marco Rubio a qualifié mercredi d'« ingrates » de récentes déclarations du président ukrainien Volodymyr Zelensky, s'interrogeant sur l'engagement américain par rapport à l'Ukraine apr",
+    "resume_source": true
    },
    {
     "id": "en-israel-gadi-eisenkot-s-apprete-a-tourner-la-page-netanyah",
@@ -446,7 +449,8 @@
     "theme": "Proche-Orient",
     "theme_origine": "modele",
     "importance": "haute",
-    "une": false
+    "une": true,
+    "coherence": "dce1526b64aa"
    },
    {
     "id": "budget-de-la-securite-sociale-sebastien-lecornu-declenche-le",
@@ -493,7 +497,8 @@
     "theme": "Budget de la France",
     "theme_origine": "modele",
     "importance": "haute",
-    "une": false
+    "une": false,
+    "coherence": "1ef330f64c4b"
    },
    {
     "id": "la-nasa-devoile-les-premieres-images-impressionnantes-du-tel",
@@ -552,7 +557,9 @@
     "theme": "",
     "theme_v": 3,
     "importance": "haute",
-    "une": false
+    "une": false,
+    "coherence": "d41877d14b49",
+    "doublon_de": "la-nasa-devoile-les-premieres-images-du-telescope-roman-char"
    },
    {
     "id": "budget-2027-le-senat-adopte-le-projet-de-loi-de-finances-apr",
@@ -575,11 +582,6 @@
       "source": "France Info",
       "url": "https://www.franceinfo.fr/economie/budget/budget-2027-le-senat-adopte-le-projet-de-loi-de-finances-sur-lequel-le-premier-ministre-devrait-avoir-recours-au-49-3-a-l-assemblee_8322426.html#xtor=RSS-3-%5Beconomie%5D",
       "titre": "Budget 2027 : le Sénat adopte le projet de loi de finances, sur lequel le Premier ministre devrait avoir recours au 49.3 à l'Assemblée"
-     },
-     {
-      "source": "Vie-publique",
-      "url": "https://www.vie-publique.fr/loi/305082-projet-de-loi-de-financement-de-la-securite-sociale-pour-plfss-2027?egn-publisher=dila_vp&egn-name=informer_rss_lois",
-      "titre": "Projet de loi de financement de la sécurité sociale pour 2027"
      }
     ],
     "extraits": [
@@ -596,13 +598,14 @@
     "note": 4,
     "image": "https://www.franceinfo.fr/pictures/QJDiP3HMmq1PZVkdIq9uW7hCGXI/0x260:5000x3072/432x243/filters:format(jpg)/2026/12/10/6b19e6584b983794276044.jpg",
     "image_source": "France Info",
-    "titre_fr": "Budget 2027 : le Sénat adopte le projet de loi de finances, le Premier ministre pourrait recourir au 49.3",
-    "en_clair": "Le Sénat a adopté le projet de loi de finances pour 2027 après une série de modifications. Le Premier ministre Sébastien Lecornu devrait engager la responsabilité de son gouvernement à l'Assemblée pour faire adopter le budget, au risque de motions de censure.",
-    "matiere_modele": "politique-institutions",
+    "titre_fr": "Le Sénat adopte le projet de loi de finances pour 2027",
     "theme": "Budget de la France",
     "theme_origine": "modele",
     "importance": "haute",
-    "une": false
+    "une": false,
+    "en_clair": "Le Sénat a adopté le projet de loi de finances pour 2027, après y avoir apporté des modifications. Le Premier ministre devrait ensuite recourir au 49.3 à l'Assemblée nationale pour le faire adopter définitivement.",
+    "matiere_modele": "politique-institutions",
+    "coherence": "9ad3d4729da3"
    },
    {
     "id": "la-revenge-dress-de-diana-a-ete-vendue-aux-encheres-pour-une",
@@ -660,7 +663,8 @@
     "theme": "",
     "theme_v": 3,
     "importance": "haute",
-    "une": false
+    "une": false,
+    "coherence": "a35488b52afb"
    },
    {
     "id": "no-timeline-for-return-of-online-shopping-at-australia-s-lar",
@@ -701,14 +705,15 @@
     "note": 2,
     "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/7679/live/184bad30-f2d3-11f1-ab99-9f04c3706548.jpg",
     "image_source": "BBC",
-    "titre_fr": "Pas de date pour le retour des achats en ligne chez Woolworths après une cyberattaque",
-    "theme": "",
+    "titre_fr": "Pas de date pour le retour des achats en ligne chez le plus grand supermarché australien après une cyberattaque",
+    "en_clair": "Le plus grand supermarché australien ne donne pas de calendrier pour le retour des commandes en ligne après une cyberattaque, tandis que plusieurs entreprises sont touchées.",
+    "matiere_modele": "economie-entreprises",
     "theme_origine": "modele",
+    "theme": "",
     "theme_v": 3,
     "importance": "haute",
     "une": false,
-    "en_clair": "The data of more than five million people have also been compromised in a separate cyber-attack, Australia's postal service says.",
-    "resume_source": true
+    "coherence": "240fbbcfb805"
    },
    {
     "id": "ginette-kolinka-survivante-du-camp-d-extermination-d-auschwi",
@@ -756,15 +761,16 @@
     "note": 2,
     "image": "https://img.lemde.fr/2026/04/28/886/0/5328/2664/644/322/60/0/6d4e37b_upload-1-ibtulnb7bxwm-ginette-001l1160871-modifier.jpg",
     "image_source": "Le Monde",
-    "titre_fr": "Ginette Kolinka, survivante d'Auschwitz-Birkenau et inlassable mémoire des camps, est morte",
-    "en_clair": "Ginette Kolinka, déportée en 1944 et rescapée d'Auschwitz, est décédée. Après cinquante ans de silence, elle avait témoigné dans les écoles pour transmettre la mémoire de la Shoah.",
-    "matiere_modele": "culture-divertissement",
-    "theme_origine": "modele",
+    "titre_fr": "Ginette Kolinka, survivante d'Auschwitz-Birkenau, est morte",
     "domaine_revu": true,
     "theme": "",
+    "theme_origine": "modele",
     "theme_v": 3,
     "importance": "haute",
-    "une": false
+    "une": false,
+    "en_clair": "Ginette Kolinka, déportée en 1944 et rescapée du camp d'extermination d'Auschwitz-Birkenau, est décédée. Après cinquante ans de silence, elle était devenue une passeuse de mémoire inlassable dans les écoles et les lycées.",
+    "matiere_modele": "culture-divertissement",
+    "coherence": "a2d668158d3a"
    },
    {
     "id": "le-president-colombien-aurait-echappe-a-un-attentat-au-drone",
@@ -827,7 +833,8 @@
     "theme": "",
     "theme_v": 3,
     "importance": "haute",
-    "une": false
+    "une": false,
+    "coherence": "0f2f7449266c"
    },
    {
     "id": "accord-europeen-pour-la-creation-de-l-euro-numerique-une-alt",
@@ -878,7 +885,8 @@
     "theme": "",
     "theme_v": 3,
     "importance": "haute",
-    "une": false
+    "une": false,
+    "coherence": "aa39192f179a"
    },
    {
     "id": "confiscating-the-commons-part-2-the-androidification-of-open",
@@ -895,16 +903,6 @@
       "source": "ZDNet France",
       "url": "https://www.zdnet.fr/actualites/paname-v1-de-lopen-source-pour-evaluer-la-confidentialite-de-lia-509496.htm#xtor=RSS-1",
       "titre": "PANAME V1, de l’open source pour évaluer la confidentialité de l’IA"
-     },
-     {
-      "source": "Ploum.net",
-      "url": "https://ploum.net/2026-11-24-androidification.html",
-      "titre": "Confiscating the Commons, part 2: The Androidification of Open Source"
-     },
-     {
-      "source": "Ploum.net",
-      "url": "https://ploum.net/2026-11-23-invention_proprietary_software.html",
-      "titre": "Confiscating the Commons, part 1: The invention of proprietary software"
      }
     ],
     "extraits": [
@@ -921,12 +919,13 @@
     "image": "https://www.zdnet.fr/wp-content/uploads/zdnet/2024/03/gettyimages-1437761046-e1751035744800.jpg",
     "image_source": "ZDNet France",
     "titre_fr": "Un outil open source français pour auditer la confidentialité des IA",
-    "en_clair": "La CNIL, Inria, PEReN et l'ANSSI ont développé PANAME, un outil open source d'audit de la confidentialité des modèles d'IA. Il permet aux chercheurs et régulateurs d'examiner les risques de mémorisation des données.",
-    "matiere_modele": "tech-numerique",
     "theme": "Intelligence artificielle",
     "theme_origine": "modele",
     "importance": "normale",
-    "une": false
+    "une": false,
+    "coherence": "df7bd324d349",
+    "en_clair": "En collaboration, CNIL, Inria, PEReN et ANSSI ont développé un outil open source d’audit de la confidentialité des modèles d’IA. A destination des chercheurs, industriels et régulateurs, PANAME examine les risques de mém",
+    "resume_source": true
    },
    {
     "id": "speculation-swirls-around-chinese-test-of-space-based-weapon",
@@ -971,14 +970,15 @@
     "note": 4,
     "image": "https://c.ndtvimg.com/2026-12/vxfw01y5b_space-weapon_625x300_02_December_26.jpeg?im=FeatureCrop,algorithm=dnn,width=1280,height=720",
     "image_source": "NDTV (Inde)",
-    "titre_fr": "Les États-Unis prévoient un test d'arme spatiale en 2027",
-    "en_clair": "L'US Air Force a annoncé son intention de tester un intercepteur de missiles basé dans l'espace en 2027. Ce test s'inscrit dans le programme Golden Dome, après un tir chinois depuis l'orbite.",
-    "matiere_modele": "international",
-    "theme_origine": "modele",
+    "titre_fr": "Des spéculations autour d'un test chinois d'arme spatiale",
     "theme": "",
+    "theme_origine": "modele",
     "theme_v": 3,
     "importance": "haute",
-    "une": false
+    "une": false,
+    "en_clair": "Des spéculations entourent un test chinois d'un système d'arme basé dans l'espace, après que la Chine a tiré un projectile depuis son orbite. Les États-Unis prévoient de leur côté un test similaire en 2027 dans le cadre du programme Golden Dome.",
+    "matiere_modele": "international",
+    "coherence": "f091145f4c85"
    },
    {
     "id": "bitwarden-amorce-sa-transition-post-quantique-et-prevoit-d-a",
@@ -995,16 +995,6 @@
       "source": "Clubic",
       "url": "https://www.clubic.com/actualite-643654-bitwarden-amorce-sa-transition-post-quantique-et-prevoit-d-abandonner-rsa-en-2027.html",
       "titre": "Bitwarden amorce sa transition post-quantique et prévoit d'abandonner RSA en 2027"
-     },
-     {
-      "source": "OpenAI News",
-      "url": "https://openai.com/index/joint-statement-post-quantum-cryptography",
-      "titre": "Joint statement on transition to post-quantum cryptography"
-     },
-     {
-      "source": "Schneier on Security",
-      "url": "https://www.schneier.com/blog/archives/2026/12/nsa-urging-transition-to-post-quantum-cryptography.html",
-      "titre": "NSA Urging Rapid Transition to Post-Quantum Cryptography"
      }
     ],
     "extraits": [
@@ -1023,13 +1013,14 @@
     "image": "https://pic.clubic.com/v1/images/2485987/raw",
     "image_source": "Clubic",
     "titre_fr": "Bitwarden entame sa transition post-quantique et abandonnera RSA en 2027",
-    "en_clair": "Le gestionnaire de mots de passe Bitwarden a commencé à déployer les nouveaux standards cryptographiques du NIST. Il prévoit de migrer tous ses comptes vers ces algorithmes résistants aux ordinateurs quantiques.",
-    "matiere_modele": "tech-numerique",
-    "theme_origine": "modele",
     "theme": "",
+    "theme_origine": "modele",
     "theme_v": 3,
     "importance": "normale",
-    "une": false
+    "une": false,
+    "coherence": "9b41124eecd3",
+    "en_clair": "Bitwarden prépare son gestionnaire de mots de passe aux futures attaques quantiques. L'éditeur a commencé à déployer les nouveaux standards cryptographiques du NIST et prévoit d'y faire migrer ses comptes existants dès l",
+    "resume_source": true
    },
    {
     "id": "uk-prosecutors-charge-andrew-tate-with-sexual-offences-again",
@@ -1082,7 +1073,9 @@
     "theme": "",
     "theme_v": 3,
     "importance": "normale",
-    "une": false
+    "une": false,
+    "coherence": "771404bbc5b1",
+    "doublon_de": "l-influenceur-masculiniste-andrew-tate-inculpe-au-royaume-un"
    },
    {
     "id": "global-warming-breaches-2c-for-first-time-in-monthly-record",
@@ -1132,7 +1125,8 @@
     "theme": "Climat et météo",
     "theme_origine": "modele",
     "importance": "haute",
-    "une": false
+    "une": false,
+    "coherence": "24924b435442"
    },
    {
     "id": "my-kids-come-with-us-to-nude-beaches-they-re-clothed-but-it-",
@@ -1171,7 +1165,8 @@
     "theme": "",
     "theme_v": 3,
     "importance": "normale",
-    "une": false
+    "une": false,
+    "coherence": "1dfd08afb259"
    },
    {
     "id": "astronomer-discovers-new-dwarf-planet-with-anthropic-s-claud",
@@ -1214,7 +1209,8 @@
     "theme": "Intelligence artificielle",
     "theme_origine": "modele",
     "importance": "normale",
-    "une": false
+    "une": false,
+    "coherence": "da25ac731104"
    },
    {
     "id": "proposition-de-loi-visant-a-reconna-tre-une-politique-nation",
@@ -1227,16 +1223,6 @@
      "Vie-publique"
     ],
     "liens": [
-     {
-      "source": "Reporterre",
-      "url": "https://reporterre.net/Le-plan-sans-un-sou-du-gouvernement-pour-l-adaptation-au-changement-climatique",
-      "titre": "Le plan sans un sou du gouvernement pour l'adaptation au changement climatique"
-     },
-     {
-      "source": "Phys.org",
-      "url": "https://phys.org/news/2026-12-king-penguin-genome-insights-wildlife.html",
-      "titre": "King penguin genome offers insights into wildlife adaptation to climate change"
-     },
      {
       "source": "Vie-publique",
       "url": "https://www.vie-publique.fr/loi/302753-politique-dadaptation-au-changement-climatique-proposition-de-loi?egn-publisher=dila_vp&egn-name=informer_rss_lois",
@@ -1257,15 +1243,14 @@
      "titre": "La proposition de loi sur l'adaptation climatique peut-elle garantir le financement du plan à 50 milliards ?"
     },
     "note": 4,
-    "image": "https://reporterre.net/local/cache-vignettes/L700xH467/afp__20261006__hl_jcmilhet_3323741__v1__highres__francehighschoolcollegestudentprote_1_-763a9.jpg?1796726707",
-    "image_source": "Reporterre",
     "titre_fr": "Une proposition de loi pour inscrire l'adaptation au climat dans la loi",
-    "en_clair": "Une proposition de loi vise à reconnaître une politique nationale d'adaptation au changement climatique et à adapter les mécanismes d'assurance. Elle prévoit notamment de remplacer le principe de reconstruction à l'identique après une catastrophe.",
-    "matiere_modele": "politique-institutions",
     "theme": "Climat et météo",
     "theme_origine": "modele",
     "importance": "haute",
-    "une": false
+    "une": false,
+    "coherence": "eb8d7f530771",
+    "en_clair": "Monique Barbut a annoncé le 7 décembre un ambitieux plan de 50 milliards d'euros sur cinq ans pour « s'adapter » à une France à +4 °C. Écoles, hôpitaux, logements et transports devront être mieux préparés aux effets du d",
+    "resume_source": true
    },
    {
     "id": "qui-est-michel-bosio-l-homme-qui-a-gifle-vincent-bollore-et-",
@@ -1315,7 +1300,8 @@
     "theme": "Affaire libyenne",
     "theme_origine": "modele",
     "importance": "normale",
-    "une": false
+    "une": false,
+    "coherence": "c4ca6ec5db55"
    },
    {
     "id": "us-house-votes-to-avert-shutdown-as-senate-fails-to-advance-",
@@ -1366,7 +1352,9 @@
     "theme": "Trump et États-Unis",
     "theme_origine": "modele",
     "importance": "haute",
-    "une": false
+    "une": false,
+    "coherence": "e77753e6be32",
+    "doublon_de": "u-s-house-passes-short-term-funding-bill-to-avert-government"
    },
    {
     "id": "state-unemployment-systems-go-offline-as-officials-probe-cyb",
@@ -1418,7 +1406,8 @@
     "theme": "Trump et États-Unis",
     "theme_origine": "modele",
     "importance": "haute",
-    "une": false
+    "une": false,
+    "coherence": "f7e63d03c6f9"
    },
    {
     "id": "google-cloud-ouvre-son-agent-gemini-aux-modeles-d-anthropic-",
@@ -1434,11 +1423,6 @@
       "source": "ZDNet France",
       "url": "https://www.zdnet.fr/actualites/google-cloud-ouvre-son-agent-gemini-aux-modeles-danthropic-et-dopenai-509780.htm#xtor=RSS-1",
       "titre": "Google Cloud ouvre son agent Gemini aux modèles d'Anthropic et d'OpenAI"
-     },
-     {
-      "source": "Liens en vrac de Sebsauvage",
-      "url": "https://www.theregister.com/ai-and-ml/2026/12/07/google-doubles-api-prices-for-gemini-coding-models/5315004",
-      "titre": "Google doubles API prices for Gemini coding models"
      }
     ],
     "extraits": [
@@ -1456,12 +1440,13 @@
     "image": "https://www.zdnet.fr/wp-content/uploads/zdnet/2026/03/gemini.jpg",
     "image_source": "ZDNet France",
     "titre_fr": "Google Cloud ouvre son agent Gemini aux modèles d'Anthropic et d'OpenAI",
-    "en_clair": "Les entreprises pourront désormais choisir entre plusieurs modèles d'IA pour faire fonctionner l'agent Gemini de Google. L'agent est déployé mondialement et se connecte aux logiciels des utilisateurs.",
-    "matiere_modele": "tech-numerique",
     "theme": "Intelligence artificielle",
     "theme_origine": "modele",
     "importance": "normale",
-    "une": false
+    "une": false,
+    "en_clair": "Google Cloud permet désormais aux entreprises d'utiliser les modèles d'Anthropic et d'OpenAI avec son agent Gemini. Cette ouverture élargit les choix des utilisateurs professionnels pour leurs tâches d'intelligence artificielle.",
+    "matiere_modele": "tech-numerique",
+    "coherence": "1798e4ee5ced"
    },
    {
     "id": "pour-l-election-presidentielle-42-des-fran-ais-envisagent-de",
@@ -1505,7 +1490,8 @@
     "theme": "Présidentielle 2027",
     "theme_origine": "modele",
     "importance": "haute",
-    "une": false
+    "une": false,
+    "coherence": "a11832f64269"
    },
    {
     "id": "un-si-grand-soleil-en-avance-resume-de-l-episode-du-jeudi-10",
@@ -1517,16 +1503,6 @@
      "France Culture"
     ],
     "liens": [
-     {
-      "source": "Allociné",
-      "url": "https://www.allocine.fr/article/fichearticle_gen_carticle=1000235598.html",
-      "titre": "Demain nous appartient : ce qui vous attend dans l'épisode 2354 du jeudi 10 décembre 2026 [SPOILERS]"
-     },
-     {
-      "source": "Allociné",
-      "url": "https://www.allocine.fr/article/fichearticle_gen_carticle=1000235588.html",
-      "titre": "Ici tout commence : ce qui vous attend dans l'épisode 1586 du jeudi 10 décembre 2026 [SPOILERS]"
-     },
      {
       "source": "Allociné",
       "url": "https://www.allocine.fr/article/fichearticle_gen_carticle=1000236081.html",
@@ -1549,13 +1525,14 @@
     "image": "https://fr.web.img4.acsta.net/img/9e/33/9e33febd4c8fffbdc9fe6ace106c91b3.png",
     "image_source": "Allociné",
     "titre_fr": "Un Si Grand Soleil en avance : résumé de l’épisode du jeudi 10 décembre 2026",
-    "en_clair": "Dans le prochain épisode, Paloma et Kira s'impliquent dans l'enquête tandis que Becker voit ses fêtes de fin d'année perturbées. Les téléspectateurs suivent les rebondissements des personnages.",
-    "matiere_modele": "culture-divertissement",
+    "domaine_revu": true,
     "theme": "Cinéma et séries",
     "theme_origine": "modele",
-    "domaine_revu": true,
     "importance": "normale",
-    "une": false
+    "une": false,
+    "coherence": "a084ff3753e9",
+    "en_clair": "Dans le prochain épisode de \"Demain nous appartient\"... Pour la première fois, Brice dévoile une autre facette de sa personnalité. Milo profite d'une parenthèse privilégiée avec Alex. Chez les Moreno, l'exercice proposé",
+    "resume_source": true
    },
    {
     "id": "chat-control-l-ue-echoue-a-s-entendre-sur-le-scan-massif-de-",
@@ -1600,7 +1577,8 @@
     "theme": "",
     "theme_v": 3,
     "importance": "haute",
-    "une": false
+    "une": false,
+    "coherence": "bedd871f72c6"
    },
    {
     "id": "nasa-s-chandra-confirms-record-breaking-black-hole-pair",
@@ -1644,7 +1622,8 @@
     "theme": "",
     "theme_v": 3,
     "importance": "normale",
-    "une": false
+    "une": false,
+    "coherence": "0b6b6b4c4386"
    },
    {
     "id": "proces-bollore-a-paris-la-bataille-d-avocats-et-le-milliarda",
@@ -1687,7 +1666,8 @@
     "theme": "Affaire libyenne",
     "theme_origine": "modele",
     "importance": "normale",
-    "une": false
+    "une": false,
+    "coherence": "321018078d95"
    },
    {
     "id": "annonces-de-l-arcom-nous-ne-pouvons-accepter-cette-attaque-a",
@@ -1730,7 +1710,8 @@
     "theme": "",
     "theme_v": 3,
     "importance": "normale",
-    "une": false
+    "une": false,
+    "coherence": "4adc6f6569f2"
    },
    {
     "id": "trump-administration-strips-american-bar-association-s-overs",
@@ -1781,7 +1762,8 @@
     "theme": "Trump et États-Unis",
     "theme_origine": "modele",
     "importance": "normale",
-    "une": false
+    "une": false,
+    "coherence": "3bbacef188da"
    },
    {
     "id": "budget-2027-sebastien-lecornu-refait-ses-comptes-avant-le-49-3-entre-compromis-e",
@@ -1803,7 +1785,8 @@
     "theme": "Budget de la France",
     "theme_origine": "modele",
     "importance": "normale",
-    "une": false
+    "une": false,
+    "coherence": "e89d9ac2a63b"
    },
    {
     "id": "en-direct-budget-2027-suivez-la-journee-politique-en-france-a-la-veille-de-l-exa",
@@ -1825,7 +1808,8 @@
     "theme": "Budget de la France",
     "theme_origine": "modele",
     "importance": "normale",
-    "une": false
+    "une": false,
+    "coherence": "1412e1c5f282"
    }
   ],
   "2026-12-09": [
@@ -1836,20 +1820,27 @@
     "score": 100.0,
     "medias": [
      "Al Jazeera",
+     "Asia Times",
      "Axios",
      "BBC",
      "Banque centrale européenne",
      "Channel NewsAsia",
+     "Dawn",
      "El País",
      "Financial Times",
+     "Foreign Policy",
+     "France 24",
      "Hindustan Times",
      "Korea Times",
      "La Libre",
+     "Le Monde",
      "NDTV",
      "New York Times",
      "South China Morning Post",
      "Sydney Morning Herald",
+     "The Economist",
      "The Hindu",
+     "Wall Street Journal",
      "Yonhap"
     ],
     "liens": [
@@ -1891,7 +1882,8 @@
     "matiere_modele": "economie-entreprises",
     "theme_v": 3,
     "theme": "Trump et États-Unis",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "coherence": "06132af71cee"
    },
    {
     "id": "ultra-orthodox-party-joins-eisenkot-s-coalition-a-day-before",
@@ -1945,7 +1937,8 @@
     "matiere_modele": "international",
     "theme_v": 3,
     "theme": "Proche-Orient",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "coherence": "1a597eb8b600"
    },
    {
     "id": "l-election-d-ulrich-siegmund-candidat-du-parti-d-extreme-dro",
@@ -2004,7 +1997,9 @@
     "matiere_modele": "international",
     "theme_v": 3,
     "theme": "Extrême droite en Europe",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "coherence": "06966afd4e9b",
+    "doublon_de": "10-choses-a-savoir-sur-ulrich-siegmund-le-populiste-d-extrem"
    },
    {
     "id": "oldest-known-case-of-elephant-butchery-2-6m-years-ago-discov",
@@ -2059,7 +2054,8 @@
     "matiere_modele": "sciences-environnement",
     "theme_v": 3,
     "theme": "",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "coherence": "ca7f935b1a08"
    },
    {
     "id": "le-parlement-israelien-appele-a-voter-jeudi-sur-le-gouvernem",
@@ -2107,7 +2103,8 @@
     "matiere_modele": "international",
     "theme_v": 3,
     "theme": "Proche-Orient",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "coherence": "1bca6791013f"
    },
    {
     "id": "rdc-l-escalade-de-la-violence-rend-presque-impossible-la-lut",
@@ -2117,6 +2114,7 @@
     "medias": [
      "France 24",
      "Japan Times",
+     "Le Monde",
      "Nations unies",
      "Sciences et Avenir",
      "The Hindu"
@@ -2160,7 +2158,8 @@
     "importance": "haute",
     "une": false,
     "en_clair": "L'augmentation des violences armées dans l'est de la République démocratique du Congo perturbe gravement la réponse à l'épidémie d'Ebola. Des attaques ont tué des chauffeurs humanitaires, risquant une résurgence du virus dans des zones pourtant maîtrisées.",
-    "matiere_modele": "international"
+    "matiere_modele": "international",
+    "coherence": "6da0f7f15993"
    },
    {
     "id": "anthropic-et-openai-accelerent-leur-migration-post-quantique",
@@ -2174,23 +2173,9 @@
      "Scientific American",
      "TechRadar"
     ],
-    "liens": [
-     {
-      "source": "Scientific American",
-      "url": "https://www.scientificamerican.com/article/astronomer-discovers-new-dwarf-planet-with-anthropics-claude/",
-      "titre": "Astronomer discovers new dwarf planet with Anthropic’s Claude"
-     },
-     {
-      "source": "Daily Maverick (Afrique du Sud)",
-      "url": "https://www.dailymaverick.co.za/article/2026-12-09-claude-helped-find-dwarf-planet-candidate-anthropic-says/",
-      "titre": "Claude helped find dwarf planet candidate, Anthropic says"
-     }
-    ],
-    "extraits": [
-     "Called TESS TNO-2, the world had already been claimed by another team—but a single, simple Claude prompt allowed its independent discovery",
-     "After months of recent AI-driven breakthroughs in mathematics, Anthropic’s Claude was used to discover a potential dwarf planet, the company said in a blog post on Tuesday."
-    ],
-    "contexte": "Le 9 décembre 2026, Anthropic et OpenAI ont annoncé avoir découvert indépendamment des faiblesses dans les fondements mathématiques de mécanismes cryptographiques, accélérant leur migration post-quantique.",
+    "liens": [],
+    "extraits": [],
+    "contexte": "",
     "recent": "2026-12-09T12:53:45+00:00",
     "date": "2026-12-09",
     "couverture": {
@@ -2199,15 +2184,14 @@
      "titre": "Anthropic et OpenAI accélèrent vers le chiffrement post-quantique : la sécurité est-elle menacée ?"
     },
     "note": 4,
-    "image": "https://cdn.dailymaverick.co.za/i/nDlJvAr74zAhxHqmaByEdo1zXag=/800x0/smart/filters:strip_exif()/file/attachments/2996/ai-tagging-oped_169192.jpg",
-    "image_source": "Daily Maverick (Afrique du Sud)",
-    "importance": "haute",
+    "importance": "normale",
     "une": false,
-    "en_clair": "Called TESS TNO-2, the world had already been claimed by another team—but a single, simple Claude prompt allowed its independent discovery",
+    "en_clair": null,
     "resume_source": true,
     "theme_v": 3,
     "theme": "Intelligence artificielle",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "incoherent": "Le titre traite de la migration post-quantique d'Anthropic et OpenAI, tandis que le résumé et les articles portent sur la découverte d'une planète naine à l'aide de l'IA Claude."
    },
    {
     "id": "les-espoirs-des-syriens-pour-leur-pays-deux-ans-apres-la-chu",
@@ -2270,7 +2254,8 @@
     "matiere_modele": "international",
     "theme_v": 3,
     "theme": "Proche-Orient",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "coherence": "b0ab590161eb"
    },
    {
     "id": "le-tech-flash-megaspeed-un-dirigeant-inculpe-pour-trafic-de-",
@@ -2331,7 +2316,8 @@
     "matiere_modele": "economie-entreprises",
     "theme_v": 3,
     "theme": "Intelligence artificielle",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "coherence": "41bdd0bd57b2"
    },
    {
     "id": "u-s-house-passes-short-term-funding-bill-to-avert-government",
@@ -2341,11 +2327,13 @@
     "medias": [
      "Al Jazeera",
      "Axios",
+     "Dawn",
      "Hindustan Times",
      "Investing.com",
      "Korea Times",
      "New York Times",
      "South China Morning Post",
+     "Straits Times",
      "The Globe and Mail"
     ],
     "liens": [
@@ -2386,7 +2374,8 @@
     "matiere_modele": "politique-institutions",
     "theme_v": 3,
     "theme": "Trump et États-Unis",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "coherence": "c475282c971f"
    },
    {
     "id": "l-influenceur-masculiniste-andrew-tate-inculpe-au-royaume-un",
@@ -2403,6 +2392,7 @@
      "Hindustan Times",
      "Libération",
      "New York Times",
+     "RTE",
      "Radio-Canada",
      "Rolling Stone",
      "South China Morning Post",
@@ -2449,7 +2439,8 @@
     "matiere_modele": "international",
     "theme_v": 3,
     "theme": "",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "coherence": "95648be126e1"
    },
    {
     "id": "ginette-kolinka-rescapee-et-passeuse-de-memoire-de-la-shoah-",
@@ -2503,7 +2494,9 @@
     "matiere_modele": "culture-divertissement",
     "theme_v": 3,
     "theme": "",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "coherence": "46365e4771b2",
+    "doublon_de": "ginette-kolinka-survivante-du-camp-d-extermination-d-auschwi"
    },
    {
     "id": "saudi-kingdom-tower-damaged-13-injured-in-latest-houthi-atta",
@@ -2560,7 +2553,8 @@
     "matiere_modele": "international",
     "theme_v": 3,
     "theme": "Proche-Orient",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "coherence": "6c4fc8feefc1"
    },
    {
     "id": "la-figure-de-la-gauche-americaine-alexandria-ocasio-cortez-c",
@@ -2569,9 +2563,11 @@
     "score": 73.0,
     "medias": [
      "BBC",
+     "Financial Times",
      "Le Monde",
      "Libération",
      "Radio-Canada",
+     "Straits Times",
      "The Globe and Mail",
      "The Hindu"
     ],
@@ -2613,7 +2609,8 @@
     "importance": "normale",
     "une": false,
     "en_clair": "La figure de la gauche américaine Alexandria Ocasio-Cortez briguera le siège de sénateur de New York en 2028. Elle renonce ainsi à une candidature à la Maison Blanche pour privilégier une stratégie prudente.",
-    "matiere_modele": "politique-institutions"
+    "matiere_modele": "politique-institutions",
+    "coherence": "a3d597b34d1b"
    },
    {
     "id": "royaume-uni-le-cma-enquete-meta-sur-l-acces-des-agents-d-ia-",
@@ -2627,23 +2624,9 @@
      "Next",
      "TechCrunch"
     ],
-    "liens": [
-     {
-      "source": "Le Monde Informatique",
-      "url": "https://www.lemondeinformatique.fr/applications-developpement/meta-lance-muse-en-france-et-accelere-dans-l-ia-agentique",
-      "titre": "Meta lance Muse en France et accélère dans l’IA agentique"
-     },
-     {
-      "source": "Next (ex-Next INpact)",
-      "url": "https://next.ink/272591/meta-lance-son-agent-ia-muse-en-europe/",
-      "titre": "Meta lance son agent IA Muse en Europe"
-     }
-    ],
-    "extraits": [
-     "Trois mois après ses débuts en Amérique du Nord, Meta déploie son agent IA personnel Muse en France et dans l’Union européenne. Accessible sur iOS, Android, muse.ai et WhatsApp, il dispose de son propre environnement inf",
-     "Muse, l’agent IA de Meta, arrive dans l’Union européenne. Accessible gratuitement avec certaines limites, il peut comparer des prix, préparer un voyage ou gérer les rendez-vous. Pour profiter de toutes ses fonctions, enc"
-    ],
-    "contexte": "Le 9 décembre 2026, l'autorité britannique de la concurrence (CMA) a ouvert une enquête sur Meta pour savoir si elle abuse de sa position dominante avec WhatsApp en limitant l'accès des robots IA rivaux.",
+    "liens": [],
+    "extraits": [],
+    "contexte": "",
     "recent": "2026-12-09T17:50:19+00:00",
     "date": "2026-12-09",
     "couverture": {
@@ -2651,15 +2634,14 @@
      "raison": "stock"
     },
     "note": 3,
-    "image": "https://cdn.overlord.media/meta_muse_agent_ia_interface_application_938a027b15.png",
-    "image_source": "Le Monde Informatique",
     "importance": "normale",
     "une": false,
-    "en_clair": "Trois mois après ses débuts en Amérique du Nord, Meta déploie son agent IA personnel Muse en France et dans l’Union européenne. Accessible sur iOS, Android, muse.ai et WhatsApp, il dispose de son propre environnement inf",
+    "en_clair": null,
     "resume_source": true,
     "theme_v": 3,
     "theme": "Intelligence artificielle",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "incoherent": "Le titre concerne une enquête de la CMA au Royaume-Uni sur Meta et WhatsApp, tandis que le résumé et les articles portent sur le lancement de l'agent IA Muse en Europe et en France."
    },
    {
     "id": "japan-airlines-cancels-more-than-100-domestic-flights-on-equ",
@@ -2698,7 +2680,8 @@
     "matiere_modele": "economie-entreprises",
     "theme_v": 3,
     "theme": "",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "coherence": "36dc576587fb"
    },
    {
     "id": "tesla-et-spacex-abandonnent-leur-projet-de-fusion-faute-d-ac",
@@ -2752,7 +2735,8 @@
     "matiere_modele": "economie-entreprises",
     "theme_v": 3,
     "theme": "",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "coherence": "f3845596b108"
    },
    {
     "id": "air-france-klm-sees-stronger-than-expected-brazil-results-in",
@@ -2768,11 +2752,6 @@
       "source": "Investing.com",
       "url": "https://www.investing.com/news/stock-market-news/air-franceklm-sees-strongerthanexpected-brazil-results-in-2026-adds-peakseason-flights-5077326",
       "titre": "Air France-KLM sees stronger-than-expected Brazil results in 2026, adds peak-season flights"
-     },
-     {
-      "source": "Banque centrale européenne",
-      "url": "https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.pr261127~2e53af695e.en.html",
-      "titre": "ECB Consumer Expectations Survey results – October 2026"
      }
     ],
     "extraits": [],
@@ -2793,7 +2772,8 @@
     "matiere_modele": "economie-entreprises",
     "theme_v": 3,
     "theme": "",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "coherence": "9bd59a644be2"
    },
    {
     "id": "l-union-europeenne-veut-interdire-l-elevage-en-cage-des-vola",
@@ -2809,11 +2789,6 @@
       "source": "Libération",
       "url": "https://www.liberation.fr/environnement/alimentation/lunion-europeenne-veut-interdire-lelevage-en-cage-des-volailles-et-le-broyage-des-poussins-20261209_R2IUJYUVHJH4PA56AG2BWSK6AY/",
       "titre": "L’Union européenne veut interdire l’élevage en cage des volailles et le broyage des poussins"
-     },
-     {
-      "source": "Toute l'Europe",
-      "url": "https://www.touteleurope.eu/economie-et-social/intelligence-artificielle-que-fait-l-union-europeenne/",
-      "titre": "Intelligence artificielle : que fait l'Union européenne ?"
      }
     ],
     "extraits": [
@@ -2829,8 +2804,6 @@
      "titre": "L'interdiction des cages pour les poules en UE peut-elle transformer l'aviculture française ?"
     },
     "note": 3,
-    "image": "https://www.touteleurope.eu/wp-content/uploads/2026/08/IA-europe-synthese-1024x683.jpg",
-    "image_source": "Toute l'Europe",
     "importance": "haute",
     "une": false,
     "titre_fr": "L'Union européenne veut interdire l'élevage en cage des volailles et le broyage des poussins",
@@ -2838,7 +2811,8 @@
     "matiere_modele": "sciences-environnement",
     "theme_v": 3,
     "theme": "",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "coherence": "b0cf01917f48"
    },
    {
     "id": "gemini-lance-un-nouvel-outil-gratuit-pour-retoucher-vos-imag",
@@ -2891,7 +2865,8 @@
     "matiere_modele": "tech-numerique",
     "theme_v": 3,
     "theme": "Intelligence artificielle",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "coherence": "f25384d551e7"
    },
    {
     "id": "hong-kong-mother-who-took-cocaine-near-newborn-must-stay-in-",
@@ -2907,11 +2882,6 @@
       "source": "South China Morning Post",
       "url": "https://www.scmp.com/news/hong-kong/law-and-crime/article/3377459/hong-kong-mother-who-took-cocaine-near-newborn-must-stay-drug-treatment-centre",
       "titre": "Hong Kong mother who took cocaine near newborn must stay in drug treatment centre"
-     },
-     {
-      "source": "Nations unies (en)",
-      "url": "https://news.un.org/feed/view/en/story/2026/12/1168940",
-      "titre": "Indonesia: HIV treatment coverage jumps by nearly 50 per cent"
      }
     ],
     "extraits": [
@@ -2926,8 +2896,6 @@
      "raison": "fait"
     },
     "note": 1,
-    "image": "https://global.unitednations.entermediadb.net/assets/mediadb/services/module/asset/downloads/preset/Collections/Embargoed/2026/12/02-12-2026-indonesia-HIV.png/image560x340cropped.jpg",
-    "image_source": "Nations unies (en)",
     "importance": "normale",
     "une": false,
     "titre_fr": "Une mère de Hong Kong qui a pris de la cocaïne près de son nouveau-né doit rester en centre de désintoxication",
@@ -2935,7 +2903,8 @@
     "matiere_modele": "international",
     "theme_v": 3,
     "theme": "",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "coherence": "eaa6fe079c7d"
    },
    {
     "id": "defense-chief-discusses-cooperation-in-high-level-meetings-w",
@@ -2947,11 +2916,6 @@
      "Yonhap"
     ],
     "liens": [
-     {
-      "source": "Foreign Affairs",
-      "url": "https://www.foreignaffairs.com/united-states/why-saudi-arabia-cant-defend-itself",
-      "titre": "Why Saudi Arabia Can’t Defend Itself"
-     },
      {
       "source": "Yonhap (Corée du Sud)",
       "url": "https://en.yna.co.kr/view/AEN20261209008700315",
@@ -2979,7 +2943,8 @@
     "matiere_modele": "international",
     "theme_v": 3,
     "theme": "",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "coherence": "b4377569bf65"
    },
    {
     "id": "american-customers-chinese-owners-nvidia-s-partner-blind-spo",
@@ -3022,7 +2987,8 @@
     "resume_source": true,
     "theme_v": 3,
     "theme": "Intelligence artificielle",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "coherence": "75b0c0255a92"
    },
    {
     "id": "a-csiro-report-is-being-used-to-claim-renewable-energy-will-",
@@ -3038,11 +3004,6 @@
       "source": "The Guardian",
       "url": "https://www.theguardian.com/australia-news/2026/dec/09/csiro-gencost-report-renewable-energy-power-bills-explained",
       "titre": "A CSIRO report is being used to claim renewable energy will increase power bills. What does it really say? | Temperature Check"
-     },
-     {
-      "source": "War on the Rocks",
-      "url": "https://warontherocks.com/does-congress-really-want-its-war-powers-back/",
-      "titre": "Does Congress Really Want Its War Powers Back?"
      }
     ],
     "extraits": [
@@ -3065,7 +3026,8 @@
     "theme": "Énergie et nucléaire",
     "theme_origine": "modele",
     "importance": "normale",
-    "une": false
+    "une": false,
+    "coherence": "db348939427a"
    },
    {
     "id": "tiktok-first-company-to-be-fined-under-australia-s-social-me",
@@ -3083,11 +3045,6 @@
       "source": "BBC World",
       "url": "https://www.bbc.co.uk/news/articles/c64gn0jqnp09o?at_medium=RSS&at_campaign=rss",
       "titre": "TikTok first company to be fined under Australia's social media ban"
-     },
-     {
-      "source": "BBC",
-      "url": "https://www.bbc.co.uk/news/videos/cwy7r1y5k0vvo?at_medium=RSS&at_campaign=rss",
-      "titre": "What do Australian teenagers think of the social media ban one year on?"
      }
     ],
     "extraits": [
@@ -3111,7 +3068,8 @@
     "resume_source": true,
     "theme_v": 3,
     "theme": "",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "coherence": "9ce47a5f73e6"
    },
    {
     "id": "iran-government-shutdown-over-gas-shortage-and-flu-outbreak",
@@ -3165,7 +3123,8 @@
     "matiere_modele": "international",
     "theme_v": 3,
     "theme": "Proche-Orient",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "coherence": "83e8080beb4f"
    },
    {
     "id": "quantum-entanglement-between-free-electrons-and-photons-gene",
@@ -3181,11 +3140,6 @@
       "source": "Phys.org",
       "url": "https://phys.org/news/2026-12-quantum-entanglement-free-electrons-photons.html",
       "titre": "Quantum entanglement between free electrons and photons generated for the first time"
-     },
-     {
-      "source": "New York Times",
-      "url": "https://www.nytimes.com/2026/12/09/us/nyt-first-black-photographer-don-hogan-charles.html",
-      "titre": "The Wide Lens of The Times’s First Black Photographer"
      }
     ],
     "extraits": [
@@ -3209,7 +3163,8 @@
     "matiere_modele": "sciences-environnement",
     "theme_v": 3,
     "theme": "",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "coherence": "0419f797d14d"
    },
    {
     "id": "les-secrets-des-coquilles-d-uf-a-la-fois-solides-et-fragiles",
@@ -3257,7 +3212,8 @@
     "resume_source": true,
     "theme_v": 3,
     "theme": "",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "coherence": "0fdbf6f0f997"
    },
    {
     "id": "presidentielle-2027-macron-et-le-gouvernement-ouvrent-la-por",
@@ -3302,7 +3258,8 @@
     "matiere_modele": "politique-institutions",
     "theme_v": 3,
     "theme": "Présidentielle 2027",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "coherence": "0737b2939dea"
    },
    {
     "id": "presidentielle-2027-selon-notre-sondage-exclusif-lisnard-dep",
@@ -3314,23 +3271,9 @@
      "Le Nouvel Obs",
      "The Conversation"
     ],
-    "liens": [
-     {
-      "source": "Le Monde",
-      "url": "https://www.lemonde.fr/podcasts/article/2026/12/09/david-lisnard-un-liberal-sur-la-ligne-de-depart-de-la-presidentielle_6819718_5463015.html",
-      "titre": "David Lisnard, un libéral sur la ligne de départ de la présidentielle"
-     },
-     {
-      "source": "Le Nouvel Obs",
-      "url": "https://www.nouvelobs.com/politique/20261208.OBS172070/presidentielle-2027-selon-notre-sondage-exclusif-lisnard-depasserait-le-pen-au-second-tour.html",
-      "titre": "Présidentielle 2027 : selon notre sondage exclusif, Lisnard dépasserait Le Pen au second tour"
-     }
-    ],
-    "extraits": [
-     "Dans cet épisode de « L’Heure du Monde », Benoît Floc’h et Alexandre Pedro, journalistes au service politique du « Monde », retracent le parcours du candidat Nouvelle Energie à l’élection présidentielle. Son discours lib",
-     "Le dernier sondage Odoxa pour la presse régionale, Public Sénat et « le Nouvel Obs » confirme l’ascension du candidat « libéral sécuritaire » qui prend des points à Edouard Philippe comme à Marine Le Pen."
-    ],
-    "contexte": "Le 9 décembre 2026, un sondage Odoxa pour la presse régionale, Public Sénat et le Nouvel Obs montre David Lisnard dépassant Marine Le Pen au second tour de la présidentielle 2027.",
+    "liens": [],
+    "extraits": [],
+    "contexte": "",
     "recent": "2026-12-09T17:59:48+01:00",
     "date": "2026-12-09",
     "couverture": {
@@ -3339,15 +3282,14 @@
      "titre": "Présidentielle 2027 : qui affrontera le RN au second tour — ou le RN sera-t-il écarté ?"
     },
     "note": 4,
-    "image": "https://img.lemde.fr/2026/12/08/0/0/1800/900/644/322/60/0/c570f4d_upload-1-8rvfdknvckzh-gimp-lisnard.png",
-    "image_source": "Le Monde",
-    "importance": "haute",
+    "importance": "normale",
     "une": false,
-    "en_clair": "Dans cet épisode de « L’Heure du Monde », Benoît Floc’h et Alexandre Pedro, journalistes au service politique du « Monde », retracent le parcours du candidat Nouvelle Energie à l’élection présidentielle. Son discours lib",
+    "en_clair": null,
     "resume_source": true,
     "theme_v": 3,
     "theme": "Présidentielle 2027",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "incoherent": "Le titre annonce un sondage exclusif sur David Lisnard face à Marine Le Pen, tandis que le résumé et l'article 1 portent sur un épisode de podcast dressant le portrait politique de David Lisnard."
    },
    {
     "id": "au-congres-la-democrate-nancy-pelosi-fait-ses-adieux-je-sava",
@@ -3399,7 +3341,8 @@
     "matiere_modele": "international",
     "theme_v": 3,
     "theme": "Trump et États-Unis",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "coherence": "814121136a6e"
    },
    {
     "id": "abou-dhabi-addis-abeba-riyad-5-questions-pour-comprendre-les",
@@ -3411,11 +3354,6 @@
      "Nations unies"
     ],
     "liens": [
-     {
-      "source": "Nations unies (fr)",
-      "url": "https://news.un.org/feed/view/fr/story/2026/12/1159956",
-      "titre": "Conférence d'Abou Dhabi sur l'eau : ce qui compte, « c’est ce que nous ferons après »"
-     },
      {
       "source": "Jeune Afrique",
       "url": "https://www.jeuneafrique.com/1868200/politique/abou-dhabi-addis-abeba-riyad-5-questions-pour-comprendre-les-negociations-de-paix-pour-le-soudan/",
@@ -3435,8 +3373,6 @@
      "titre": "Soudan : les négociations de paix peuvent-elles aboutir après le retrait des Émirats ?"
     },
     "note": 4,
-    "image": "https://global.unitednations.entermediadb.net/assets/mediadb/services/module/asset/downloads/preset/Collections/Production%20Library/2026/12/03-12-2026_UN-News_UAE-01.jpg/image560x340cropped.jpg",
-    "image_source": "Nations unies (fr)",
     "importance": "haute",
     "une": false,
     "titre_fr": "Abou Dhabi, Addis-Abeba, Riyad… 5 questions pour comprendre les négociations de paix pour le Soudan",
@@ -3444,7 +3380,8 @@
     "matiere_modele": "international",
     "theme_v": 3,
     "theme": "",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "coherence": "a65949c7aee9"
    },
    {
     "id": "pourquoi-les-cryptomonnaies-s-effondrent-face-aux-menaces-de",
@@ -3487,7 +3424,8 @@
     "theme": "Intelligence artificielle",
     "theme_origine": "modele",
     "importance": "normale",
-    "une": false
+    "une": false,
+    "coherence": "6a79035e7f06"
    },
    {
     "id": "microsoft-exchange-une-faille-zero-day-critique-activement-e",
@@ -3539,7 +3477,8 @@
     "matiere_modele": "tech-numerique",
     "theme_v": 3,
     "theme": "",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "coherence": "946fd785f0da"
    },
    {
     "id": "pourquoi-le-co-t-des-catastrophes-naturelles-en-france-a-att",
@@ -3580,7 +3519,8 @@
     "matiere_modele": "economie-entreprises",
     "theme_v": 3,
     "theme": "Climat et météo",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "coherence": "8eab974b4554"
    },
    {
     "id": "football-philippe-clement-ancien-entra-neur-de-l-as-monaco-a",
@@ -3633,7 +3573,8 @@
     "matiere_modele": "sport",
     "theme_v": 3,
     "theme": "Football",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "coherence": "07ed1de63187"
    },
    {
     "id": "mode-la-robe-de-la-vengeance-de-lady-diana-vendue-aux-encher",
@@ -3686,7 +3627,9 @@
     "matiere_modele": "culture-divertissement",
     "theme_v": 3,
     "theme": "",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "coherence": "d42f20475493",
+    "doublon_de": "la-revenge-dress-de-diana-a-ete-vendue-aux-encheres-pour-une"
    },
    {
     "id": "presidentielle-2027-de-la-suppression-du-droit-du-sol-aux-plans-de-regularisatio",
@@ -3709,7 +3652,8 @@
     "matiere_modele": "politique-institutions",
     "theme_v": 3,
     "theme": "Présidentielle 2027",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "coherence": "47753e9f0bdd"
    },
    {
     "id": "budget-de-la-secu-contraint-a-des-concessions-sebastien-lecornu-aboutit-a-un-def",
@@ -3732,7 +3676,8 @@
     "matiere_modele": "politique-institutions",
     "theme_v": 3,
     "theme": "Budget de la France",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "coherence": "3a5d78fba8d3"
    },
    {
     "id": "budget-2027-sebastien-lecornu-entame-son-marathon-de-49-3-en-esperant-echapper-a",
@@ -3755,7 +3700,8 @@
     "matiere_modele": "politique-institutions",
     "theme_v": 3,
     "theme": "Budget de la France",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "coherence": "e64704fd2d71"
    }
   ],
   "2026-12-08": [
@@ -3767,24 +3713,38 @@
     "medias": [
      "20 Minutes",
      "Al Jazeera",
+     "Axios",
      "BBC",
      "BFM TV",
      "Deutsche Welle",
+     "Euractiv France",
+     "Eurotopics",
      "Financial Times",
      "France 24",
      "France Info",
+     "Jacobin",
      "Japan Times",
+     "La Tribune",
      "Le Monde",
      "Le Nouvel Obs",
      "Libération",
+     "Mediapart",
      "NPR",
      "New York Times",
+     "Public Sénat",
      "RFI",
+     "RTBF",
+     "RTS",
+     "Science",
+     "Sky News",
      "South China Morning Post",
      "Straits Times",
+     "The Conversation",
+     "The Globe and Mail",
      "The Guardian",
      "The Hindu",
-     "Toute l'Europe"
+     "Toute l'Europe",
+     "Wall Street Journal"
     ],
     "liens": [
      {
@@ -3796,6 +3756,11 @@
       "source": "Le Monde",
       "url": "https://www.lemonde.fr/international/video/2026/12/08/l-election-d-ulrich-siegmund-candidat-du-parti-d-extreme-droite-afd-premier-ministre-president-d-un-land-depuis-1945_6819492_3210.html",
       "titre": "L’élection d’Ulrich Siegmund, candidat du parti d’extrême droite AfD, premier ministre-président d’un Land depuis 1945"
+     },
+     {
+      "source": "The Conversation Europe",
+      "url": "https://theconversation.com/afd-takes-power-in-saxony-heres-what-first-far-right-victory-since-1945-means-for-germany-and-europe-298644",
+      "titre": "AfD takes power in Saxony: here’s what first far-right victory since 1945 means for Germany and Europe"
      }
     ],
     "extraits": [
@@ -3809,7 +3774,7 @@
      "date": null,
      "titre": "Ulrich Siegmund élu en Saxe-Anhalt : l'extrême droite allemande va-t-elle gouverner ?"
     },
-    "note": 4,
+    "note": 5,
     "image": "https://img.lemde.fr/2026/12/08/350/0/4199/2099/644/322/60/0/89e6e45_ftp-1-jscz47acj1zc-53f1075b98eb44609ba0815e419426b7-0-330955d7aa7f4d81822cce247d810796.jpg",
     "image_source": "Le Monde",
     "titre_fr": "Un populiste d'extrême droite élu à la tête d'un Land allemand pour la première fois depuis 1945",
@@ -3818,7 +3783,8 @@
     "importance": "haute",
     "une": false,
     "theme": "Extrême droite en Europe",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "coherence": "0268c224bd2b"
    },
    {
     "id": "la-nasa-devoile-les-premieres-images-du-telescope-roman-char",
@@ -3828,6 +3794,7 @@
     "medias": [
      "Al Jazeera",
      "BBC",
+     "El País",
      "France 24",
      "France Info",
      "Futura Sciences",
@@ -3882,7 +3849,8 @@
     "importance": "haute",
     "une": false,
     "theme": "",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "coherence": "b2c077e81a88"
    },
    {
     "id": "watch-what-hurdles-remain-before-a-new-israeli-government-fo",
@@ -3937,7 +3905,8 @@
     "importance": "haute",
     "une": false,
     "theme": "Proche-Orient",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "coherence": "8e37413eeb15"
    },
    {
     "id": "rencontre-a-rome-entre-marine-le-pen-et-giorgia-meloni-je-t-",
@@ -3991,7 +3960,8 @@
     "importance": "haute",
     "une": false,
     "theme": "Extrême droite en Europe",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "coherence": "1c608afe670b"
    },
    {
     "id": "chute-de-bachar-el-assad-deux-ans-plus-tard-la-place-de-la-s",
@@ -4046,7 +4016,8 @@
     "importance": "haute",
     "une": false,
     "theme": "Proche-Orient",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "coherence": "4d498bb335f5"
    },
    {
     "id": "trump-threatens-troops-and-ukraine-aid-cuts-if-government-sh",
@@ -4094,7 +4065,8 @@
     "importance": "haute",
     "une": true,
     "theme": "Trump et États-Unis",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "coherence": "9fb4d0de8f9f"
    },
    {
     "id": "en-rdc-l-oms-alerte-sur-l-impossibilite-de-contenir-ebola-fa",
@@ -4139,7 +4111,9 @@
     "importance": "haute",
     "une": false,
     "theme": "Épidémie Ebola en RDC",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "coherence": "c4f86c16a5a0",
+    "doublon_de": "rdc-l-escalade-de-la-violence-rend-presque-impossible-la-lut"
    },
    {
     "id": "presidentielle-2027-selon-un-sondage-odoxa-david-lisnard-l-e",
@@ -4189,7 +4163,8 @@
     "importance": "normale",
     "une": false,
     "theme": "Présidentielle 2027",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "coherence": "85a4c2a4d6ee"
    },
    {
     "id": "belgian-murderer-escapes-prison-by-swapping-clothes-with-tee",
@@ -4241,7 +4216,8 @@
     "importance": "normale",
     "une": false,
     "theme": "",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "coherence": "d013d3510fe2"
    },
    {
     "id": "like-a-giant-sponge-restoring-uk-temperate-rainforests-may-r",
@@ -4284,7 +4260,8 @@
     "importance": "normale",
     "une": false,
     "theme": "Climat et météo",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "coherence": "2f77b67fd134"
    },
    {
     "id": "central-tokyo-breaks-annual-rainfall-record-for-first-time-i",
@@ -4327,7 +4304,8 @@
     "importance": "normale",
     "une": false,
     "theme": "Climat et météo",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "coherence": "ddf36c211c39"
    },
    {
     "id": "november-just-shattered-another-dire-temperature-record-the-",
@@ -4339,11 +4317,6 @@
      "South China Morning Post"
     ],
     "liens": [
-     {
-      "source": "South China Morning Post",
-      "url": "https://www.scmp.com/news/hong-kong/health-environment/article/3377303/hong-kong-temperatures-fall-16-degrees-after-record-december-warmth",
-      "titre": "Hong Kong temperatures to fall to 16 degrees after record December warmth"
-     },
      {
       "source": "Scientific American",
       "url": "https://www.scientificamerican.com/article/november-just-shattered-another-dire-temperature-record-the-first-month-above-2-degrees-c-of-warming/",
@@ -4368,7 +4341,9 @@
     "importance": "normale",
     "une": false,
     "theme": "Climat et météo",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "coherence": "2119403d896f",
+    "doublon_de": "global-warming-breaches-2c-for-first-time-in-monthly-record"
    },
    {
     "id": "rba-interest-rates-reserve-bank-governor-says-difficult-year",
@@ -4384,11 +4359,6 @@
       "source": "The Guardian",
       "url": "https://www.theguardian.com/australia-news/2026/dec/08/reserve-bank-australia-rba-interest-rates-decision-december-2026",
       "titre": "RBA interest rates: Reserve Bank governor says ‘difficult year’ ahead despite board decision to keep cash rate on hold"
-     },
-     {
-      "source": "Banque centrale européenne",
-      "url": "https://www.ecb.europa.eu//press/govcdec/otherdec/2026/html/ecb.gc261127~13ecadc0f2.en.html",
-      "titre": "Decisions taken by the Governing Council of the ECB (in addition to decisions setting interest rates)"
      }
     ],
     "extraits": [
@@ -4410,7 +4380,8 @@
     "importance": "normale",
     "une": false,
     "theme": "",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "coherence": "e126e6398a68"
    },
    {
     "id": "philip-lane-chef-economiste-de-la-bce-une-intervention-de-la",
@@ -4447,7 +4418,8 @@
     "importance": "normale",
     "une": false,
     "theme": "",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "coherence": "7a104c74c711"
    },
    {
     "id": "openai-claims-breakthrough-on-century-old-mathematics-questi",
@@ -4496,7 +4468,8 @@
     "importance": "normale",
     "une": false,
     "theme": "Intelligence artificielle",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "coherence": "a754b280cf7f"
    },
    {
     "id": "conflits-epidemies-climat-l-onu-sollicite-37-milliards-de-do",
@@ -4513,11 +4486,6 @@
       "source": "France 24",
       "url": "https://www.france24.com/fr/europe/20261207-onu-lance-lev%C3%A9e-fonds-37-milliards-dollars-pour-aide-humanitaire-2027",
       "titre": "L'ONU lance une levée de fonds de 37 milliards de dollars pour l'aide humanitaire en 2027"
-     },
-     {
-      "source": "BFM",
-      "url": "https://www.bfmtv.com/economie/entreprises/transports/elles-transporteront-5-1-milliards-de-voyageurs-mais-ne-gagneront-que-2-70-dollars-par-passager-les-compagnies-aeriennes-vont-voir-leurs-benefices-fondre-de-36-en-2027_AD-202612080373.html",
-      "titre": "Elles transporteront 5,1 milliards de voyageurs mais ne gagneront que 2,70 dollars par passager: les compagnies aériennes vont voir leurs bénéfices fondre de 36% en 2027"
      },
      {
       "source": "Nations unies (fr)",
@@ -4546,7 +4514,8 @@
     "importance": "normale",
     "une": false,
     "theme": "",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "coherence": "ae5b8370175c"
    },
    {
     "id": "trump-doj-memo-justifies-using-tiktok-settlement-funds-to-pa",
@@ -4597,7 +4566,8 @@
     "importance": "normale",
     "une": false,
     "theme": "Trump et États-Unis",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "coherence": "10b3079c1293"
    },
    {
     "id": "faut-il-defier-trump-ou-chercher-un-compromis-le-dilemme-des",
@@ -4640,7 +4610,8 @@
     "importance": "normale",
     "une": false,
     "theme": "Trump et États-Unis",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "coherence": "7acafd2790eb"
    },
    {
     "id": "alexandria-ocasio-cortez-to-run-for-us-senate-in-2028",
@@ -4685,7 +4656,9 @@
     "importance": "normale",
     "une": false,
     "theme": "Trump et États-Unis",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "coherence": "c24380df7666",
+    "doublon_de": "la-figure-de-la-gauche-americaine-alexandria-ocasio-cortez-c"
    },
    {
     "id": "wall-street-s-biggest-stock-markets-introduce-round-the-cloc",
@@ -4730,7 +4703,8 @@
     "importance": "normale",
     "une": false,
     "theme": "",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "coherence": "d46c8ef085af"
    },
    {
     "id": "vietnam-seeking-a-trade-deal-unveils-plans-for-919-million-t",
@@ -4781,7 +4755,8 @@
     "importance": "normale",
     "une": false,
     "theme": "Trump et États-Unis",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "coherence": "0ae1a5f0daea"
    },
    {
     "id": "why-europe-s-progressive-parties-should-use-strategic-foresi",
@@ -4817,7 +4792,8 @@
     "importance": "normale",
     "une": false,
     "theme": "Extrême droite en Europe",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "coherence": "b95c404376fd"
    },
    {
     "id": "projet-starmind-les-scientifiques-s-organisent-pour-empecher",
@@ -4861,7 +4837,8 @@
     "importance": "haute",
     "une": false,
     "theme": "Projet Starmind",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "coherence": "d7eb463b3d03"
    },
    {
     "id": "elizabeth-warren-is-back-and-ready-to-take-on-trump-and-corp",
@@ -4877,11 +4854,6 @@
       "source": "New York Times",
       "url": "https://www.nytimes.com/2026/12/07/us/politics/elizabeth-warren-banking-committee-trump-huang.html",
       "titre": "Elizabeth Warren Is Back and Ready to Take On Trump and Corporate America"
-     },
-     {
-      "source": "Project Syndicate",
-      "url": "https://www.project-syndicate.org/commentary/trump-role-in-jensen-huang-reinstatement-show-dangers-of-politicizing-business-by-anne-o-krueger-2026-12?utm_source=rss&utm_medium=feed&utm_campaign=main&utm_content=en",
-      "titre": "Trump’s Hostile Takeover of Corporate America"
      }
     ],
     "extraits": [
@@ -4904,7 +4876,8 @@
     "importance": "normale",
     "une": false,
     "theme": "Trump et États-Unis",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "coherence": "2e05e45e10de"
    },
    {
     "id": "metro-boulot-compulsions-alimentaires-le-travail-nous-pousse",
@@ -4945,7 +4918,8 @@
     "importance": "normale",
     "une": false,
     "theme": "",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "coherence": "eedb88eed75e"
    },
    {
     "id": "plut-t-que-de-pourchasser-les-oligarques-nous-devons-nous-de",
@@ -4961,11 +4935,6 @@
       "source": "Le Monde",
       "url": "https://www.lemonde.fr/idees/article/2026/12/06/plutot-que-de-pourchasser-les-oligarques-nous-devons-nous-demander-comment-ces-fortunes-colossales-se-constituent-puis-modifier-les-regles-qui-les-permettent_6818814_3232.html",
       "titre": "« Plutôt que de pourchasser les oligarques, nous devons nous demander comment ces fortunes colossales se constituent, puis modifier les règles qui les permettent »"
-     },
-     {
-      "source": "Libération",
-      "url": "https://www.liberation.fr/politique/le-rn-devoile-comment-le-pen-desobeira-au-conseil-constitutionnel-20261207_2ETLYEWG3FFCPNAXUY6NPX3LOI/",
-      "titre": "Le RN dévoile comment Le Pen désobéira au Conseil constitutionnel"
      }
     ],
     "extraits": [
@@ -4988,7 +4957,8 @@
     "importance": "normale",
     "une": false,
     "theme": "",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "coherence": "b69de14e1965"
    },
    {
     "id": "russia-cites-fake-phone-call-to-nix-european-role-in-peace-t",
@@ -5000,11 +4970,6 @@
      "Foreign Policy"
     ],
     "liens": [
-     {
-      "source": "Foreign Affairs",
-      "url": "https://www.foreignaffairs.com/ukraine/europes-path-peace-russia-shapiro",
-      "titre": "Europe’s Path to Peace With Russia"
-     },
      {
       "source": "Foreign Policy",
       "url": "https://foreignpolicy.com/2026/12/04/burnham-macron-fake-phone-call-ukraine-russia-peace-talks/",
@@ -5031,7 +4996,8 @@
     "importance": "haute",
     "une": false,
     "theme": "Ukraine et Russie",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "coherence": "2b8897f7b11f"
    },
    {
     "id": "subway-killing-of-chinese-chef-sparks-anger-in-new-york-and-",
@@ -5076,7 +5042,8 @@
     "importance": "normale",
     "une": false,
     "theme": "",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "coherence": "0a0d5efa18bc"
    },
    {
     "id": "consultation-parent-prof",
@@ -5110,7 +5077,8 @@
     "importance": "normale",
     "une": false,
     "theme": "",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "coherence": "017f4fb8dd5b"
    },
    {
     "id": "play-and-plain-language-are-among-six-ways-volunteers-suppor",
@@ -5146,7 +5114,8 @@
     "importance": "normale",
     "une": false,
     "theme": "",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "coherence": "2041cd995a43"
    },
    {
     "id": "vaccine-shows-promise-in-helping-dogs-fight-silent-killer",
@@ -5182,7 +5151,8 @@
     "importance": "normale",
     "une": false,
     "theme": "",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "coherence": "48758e03081f"
    },
    {
     "id": "a-sent-le-sarrasin-quatre-mois-de-prison-avec-sursis-pour-le",
@@ -5235,7 +5205,8 @@
     "theme": "",
     "theme_origine": "modele",
     "theme_v": 3,
-    "domaine_revu": true
+    "domaine_revu": true,
+    "coherence": "75115f22d4eb"
    },
    {
     "id": "cold-air-pool-at-senj-gahara-in-oku-nikko-reverses-typical-e",
@@ -5271,7 +5242,8 @@
     "importance": "normale",
     "une": false,
     "theme": "Climat et météo",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "coherence": "aeb4a2ad27d7"
    },
    {
     "id": "yasmina-reza-l-enfance-a-la-troisieme-personne",
@@ -5309,7 +5281,8 @@
     "theme": "Livres et théâtre",
     "theme_origine": "modele",
     "theme_v": 2,
-    "domaine_revu": true
+    "domaine_revu": true,
+    "coherence": "9beae4744231"
    },
    {
     "id": "mother-of-pearl-gives-colorful-clues-to-its-origin",
@@ -5345,7 +5318,8 @@
     "importance": "normale",
     "une": false,
     "theme": "",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "coherence": "a39301c9670d"
    },
    {
     "id": "your-brain-has-a-hidden-filter-that-helps-decide-which-memor",
@@ -5381,7 +5355,8 @@
     "importance": "normale",
     "une": false,
     "theme": "",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "coherence": "dc80f7badcad"
    },
    {
     "id": "sanctions-against-russia-s-shadow-fleet-are-working",
@@ -5417,7 +5392,8 @@
     "importance": "normale",
     "une": false,
     "theme": "Ukraine et Russie",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "coherence": "08b76ca242e0"
    },
    {
     "id": "presidentielle-2027-david-lisnard-rebat-les-cartes-de-la-primaire-sauvage-a-droi",
@@ -5439,7 +5415,8 @@
     "importance": "normale",
     "une": false,
     "theme": "Présidentielle 2027",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "coherence": "63ca94ffc0e9"
    },
    {
     "id": "budget-2027-sebastien-lecornu-en-passe-d-enclencher-une-serie-de-49-3-avec-le-so",
@@ -5461,7 +5438,8 @@
     "importance": "normale",
     "une": false,
     "theme": "Budget de la France",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "coherence": "7190380a2ae0"
    },
    {
     "id": "le-rn-ne-censurera-probablement-pas-le-budget-2027-les-discussions-entre-le-ps-e",
@@ -5483,7 +5461,8 @@
     "importance": "normale",
     "une": false,
     "theme": "Budget de la France",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "coherence": "ca929e1f81a5"
    },
    {
     "id": "mouvement-lyceen-de-paris-a-grenoble-les-derniers-foyers-de-mobilisation-sous-ha",
@@ -5505,7 +5484,8 @@
     "importance": "normale",
     "une": false,
     "theme": "Mouvement lycéen",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "coherence": "0a90af6c9933"
    }
   ],
   "2026-12-06": [
