@@ -33,6 +33,7 @@ import sys
 import unicodedata
 from pathlib import Path
 
+import climat
 import themes
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -392,6 +393,15 @@ def fusionner(histo: dict, veille: dict, archives: list[dict] | None = None) -> 
                 it["image"], it["image_source"] = ancien["image"], ancien.get("image_source", "")
             if it.get("domaine") == "autre" and ancien.get("domaine") in DOMAINES and ancien["domaine"] != "autre":
                 it["domaine"] = ancien["domaine"]       # rubrique déjà attribuée par le modèle
+            if ancien.get("incoherent"):                       # fiche écartée par la relecture : elle le reste au passage suivant
+                it["incoherent"] = ancien["incoherent"]
+            if ancien.get("doublon_de"):                       # doublon déjà fusionné : la marque survit, la fiche gardée reçoit de nouveau ses médias
+                it["doublon_de"] = ancien["doublon_de"]
+    par_id = {it["id"]: it for it in items}
+    for it in items:
+        cible = par_id.get(it.get("doublon_de") or "")
+        if cible is not None and cible is not it:
+            absorber(cible, it)
     marquer_importance(items, une_forcee())
     jours[jour] = items
     gardes = sorted(jours, reverse=True)[:JOURS_CONSERVES]
@@ -979,16 +989,20 @@ def regrouper_doublons(donnees: dict, appel=None, journal=print) -> int:
         for it in membres:
             if it is gardee:
                 continue
-            gardee["medias"] = sorted(set(gardee.get("medias") or []) | set(it.get("medias") or []))
-            vus = {l.get("url") for l in gardee.get("liens") or []}
-            gardee["liens"] = (gardee.get("liens") or []) + [l for l in it.get("liens") or [] if l.get("url") not in vus]
-            gardee["liens"] = gardee["liens"][:MAX_LIENS]
-            gardee["note"] = max(gardee.get("note") or 0, it.get("note") or 0) or gardee.get("note")
-            it["doublon_de"] = gardee["id"]
+            absorber(gardee, it)
             fusionnees += 1
             journal(f"Doublon fusionné : {(it.get('titre_fr') or it['titre'])[:60]} → {(gardee.get('titre_fr') or gardee['titre'])[:60]}")
     journal(f"Doublons : {fusionnees} fiche(s) fusionnée(s)")
     return fusionnees
+
+
+def absorber(gardee: dict, it: dict) -> None:
+    """La fiche gardée reçoit les médias, les articles (3 au plus) et la meilleure note de son doublon ; le doublon est marqué."""
+    gardee["medias"] = sorted(set(gardee.get("medias") or []) | set(it.get("medias") or []))
+    vus = {l.get("url") for l in gardee.get("liens") or []}
+    gardee["liens"] = ((gardee.get("liens") or []) + [l for l in it.get("liens") or [] if l.get("url") not in vus])[:MAX_LIENS]
+    gardee["note"] = max(gardee.get("note") or 0, it.get("note") or 0) or gardee.get("note")
+    it["doublon_de"] = gardee["id"]
 
 
 def controler_actualite(donnees: dict, appel=None, appel_explication=None, appel_verif=None, journal=print) -> dict:
@@ -1289,10 +1303,13 @@ def photo(item: dict, c: dict, alt: str = "") -> str:
         src = ""
         if c["etat"] in ("traite", "ancien") and c.get("date") and (ROOT / "assets/social/topic-images" / f"{c['date']}.jpg").exists():
             src, credit = f"assets/social/topic-images/{c['date']}.jpg", ""
+    # Toujours un visuel : sans photo (ou si elle ne se charge pas chez le lecteur), il reste le fond de la matière avec son pictogramme.
+    repli = f'<span class="nw-repli" aria-hidden="true">{picto(item["domaine"])}</span>'
     if not src:
-        return ""
-    return (f'<figure class="nw-fig"><img src="{e(src)}" alt="{e(alt)}" loading="lazy" decoding="async" referrerpolicy="no-referrer"{attr_focal(src)} '
-            'onerror="this.parentNode.remove()">' + (f'<figcaption>Photo&nbsp;: {e(credit)}</figcaption>' if credit else "<figcaption class=\"c-ed\">Image de l’édition</figcaption>") + "</figure>")
+        return f'<figure class="nw-fig sans-photo">{repli}</figure>'
+    return (f'<figure class="nw-fig">{repli}<img src="{e(src)}" alt="{e(alt)}" loading="lazy" decoding="async" referrerpolicy="no-referrer"{attr_focal(src)} '
+            "onerror=\"var f=this.parentNode,c=f.querySelector('figcaption');if(c)c.remove();this.remove()\">"
+            + (f'<figcaption>Photo&nbsp;: {e(credit)}</figcaption>' if credit else "<figcaption class=\"c-ed\">Image de l’édition</figcaption>") + "</figure>")
 
 
 ICONE_LIEN = ('<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" '
@@ -1360,7 +1377,7 @@ def carte(item: dict, aujourdhui: dt.date, une: bool = False, jour: str = "", ra
     couleur = f' data-kind="{sp[0]}"' if sp else ""
     theme_attr = f' data-theme="{themes.slug(item["theme"])}"' if item.get("theme") else ""
     nouveau = bool(passage) and passage == dernier       # vue pour la première fois au dernier passage de la veille (le navigateur affine selon la dernière visite)
-    h = [f'<article class="nw{" nw-une" if une else ""}{" avec-photo" if fig else ""}{" is-new" if nouveau else ""}" data-passage="{e(passage)}" data-domaine="{e(dom)}" data-imp="{imp}" data-etat="{e(c["etat"])}" '
+    h = [f'<article class="nw{" nw-une" if une else ""}{" avec-photo"}{" is-new" if nouveau else ""}" data-passage="{e(passage)}" data-domaine="{e(dom)}" data-imp="{imp}" data-etat="{e(c["etat"])}" '
          f'data-statut="{STATUTS[c["etat"]]}"{couleur} data-sc="{"non" if c["etat"] in SANS_SCENARIO else "oui"}" data-id="{e(item["id"])}" data-date="{e(date)}"{theme_attr} id="n-{e(item["id"])}">',
          fig, '<div class="nw-meta">', (f'<span class="nw-rang"><span class="visually-hidden">n°</span>{rang}</span>' if rang else ""),
          '<span class="nw-new">Nouveau</span>',
@@ -1540,6 +1557,7 @@ def rendre_contenu(donnees: dict, histo_themes: dict | None = None, registre_the
          "</div></section>"]
     h.append('<div class="wrap th-actif-zone"><p class="th-actif" id="th-actif" role="status" tabindex="-1" hidden>Vous ne voyez que le thème : <strong></strong>'
              '<button type="button" id="th-reset">Tout afficher ✕</button></p></div>')
+    h.append(climat.bloc_html())
     if top:
         quand = "aujourd'hui" if fenetre == 1 else f"sur les {fenetre} derniers jours"
         h.append('<section class="actu-bloc actu-une" id="a-la-une" aria-labelledby="t-un"><div class="wrap">'
@@ -1980,7 +1998,11 @@ CSS_PAGE = """
 
   /* Photos : celle du média (crédit visible) ou celle de l'édition ; en haut des cartes, en vignette dans la liste */
   .nw > .nw-fig, .nw-une > .nw-fig{ position:relative; margin:0; background:var(--surface-2); }
-  .nw-fig img{ display:block; width:100%; aspect-ratio:16/9; object-fit:cover; }
+  .nw-fig img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+  /* Visuel de repli (sans photo, ou photo qui ne charge pas) : fond de la matière et son pictogramme, même cadre qu'une photo */
+  .nw-repli{ display:flex; align-items:center; justify-content:center; width:100%; aspect-ratio:16/9; color:var(--gold,#c9a227);
+    background:radial-gradient(120% 120% at 20% 10%,color-mix(in srgb,var(--gold,#c9a227) 16%,var(--surface-2)) 0%,var(--surface-2) 70%); }
+  .nw-repli .dm-ic{ width:34px; height:34px; opacity:.55; }
   /* Fondu : le bas de la photo se fond dans la carte (courbe douce, sur 70 % de la hauteur) */
   .nw > .nw-fig::after{ content:""; position:absolute; inset:auto 0 0 0; height:70%; pointer-events:none;
     background:linear-gradient(180deg,transparent 0%,color-mix(in srgb,var(--surface) 6%,transparent) 15%,color-mix(in srgb,var(--surface) 22%,transparent) 32%,
@@ -1991,7 +2013,8 @@ CSS_PAGE = """
   .nw-une.avec-photo > *{ grid-column:1; }
   .nw-une.avec-photo > .nw-fig{ grid-column:2; grid-row:1 / span 6; margin:24px 24px 0 0; align-self:start; background:none; }
   .nw-une.avec-photo > .st{ grid-column:1 / -1; margin-top:18px; }
-  .nw-une > .nw-fig img{ aspect-ratio:4/3; border-radius:10px; background:var(--surface); }
+  .nw-une > .nw-fig img, .nw-une > .nw-fig .nw-repli{ border-radius:10px; }
+  .nw-une > .nw-fig .nw-repli{ aspect-ratio:4/3; }
   .nw-fig figcaption{ position:absolute; right:8px; bottom:8px; max-width:calc(100% - 16px); overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
     font-family:"JetBrains Mono",monospace; font-size:.56rem; letter-spacing:.04em; color:#fff; background:rgba(0,0,0,.6); padding:2px 6px; border-radius:4px; }
   /* Liste avec photo : la ligne d'info (rubrique, importance) sur toute la largeur, puis titre + vignette côte à côte,
@@ -2006,7 +2029,9 @@ CSS_PAGE = """
   .nw-liste .nw.avec-photo > .st{ grid-row:5; }
   .nw-fig{ --cx:50%; --cy:38%; }                                  /* où placer le sujet de la photo dans le cadre (voir JS_CADRAGE) */
   .nw-liste .nw-fig{ --cy:42%; }
-  .nw-liste .nw-fig img{ aspect-ratio:4/3; border-radius:8px; background:var(--surface-2); }
+  .nw-liste .nw-fig img, .nw-liste .nw-fig .nw-repli{ border-radius:8px; }
+  .nw-liste .nw-fig .nw-repli{ aspect-ratio:4/3; }
+  .nw-liste .nw-fig .dm-ic{ width:26px; height:26px; }
   .nw-liste .nw-fig figcaption{ left:4px; right:4px; bottom:4px; max-width:none; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; line-height:1.25; font-size:.5rem; padding:2px 4px; border-radius:3px; }
   .nw-liste .nw-meta{ flex-wrap:nowrap; align-items:center; }
   .nw-liste .nw-tag{ min-width:0; overflow:hidden; text-overflow:ellipsis; }
@@ -2034,7 +2059,8 @@ CSS_PAGE = """
     .nw:not(.nw-liste .nw) .st-p{ flex-basis:100%; padding-left:15px; } .nw:not(.nw-liste .nw) .st-p::before{ display:none; }
     .nw-une.avec-photo{ display:block; }
     .nw-une.avec-photo > .nw-fig{ margin:0; }
-    .nw-une > .nw-fig img{ aspect-ratio:16/9; border-radius:0; }
+    .nw-une > .nw-fig img, .nw-une > .nw-fig .nw-repli{ border-radius:0; }
+    .nw-une > .nw-fig .nw-repli{ aspect-ratio:16/9; }
     .nw-une.avec-photo > .nw-fig::after{ display:block; }
     .nw-liste .nw.avec-photo{ grid-template-columns:minmax(0,1fr) 88px; column-gap:12px; }
   }
@@ -2053,7 +2079,7 @@ def rendre_page(donnees: dict, histo_themes: dict | None = None, registre_themes
     page = gabarit
     for cle, val in (("{{TITRE}}", titre), ("{{DESCRIPTION}}", description), ("{{URL}}", URL)):
         page = page.replace(cle, e(val))
-    page = page.replace("{{CSS_PAGE}}", CSS_PAGE + themes.CSS).replace("{{JSONLD}}", json_ld(donnees))
+    page = page.replace("{{CSS_PAGE}}", CSS_PAGE + themes.CSS + climat.CSS).replace("{{JSONLD}}", json_ld(donnees))
     return page.replace("{{CONTENU}}", rendre_contenu(donnees, histo_themes, registre_themes))
 
 
@@ -2085,6 +2111,8 @@ def main(argv=None) -> int:
     if not args.sans_modele and not args.dry_run:
         controler_actualite(donnees)                                      # cohérence (titre, résumé, articles) et doublons ; « À la une » recalculée
     toujours_un_resume(donnees)
+    if not args.dry_run:
+        climat.mettre_a_jour(donnees, ecrire=True)                       # climat des nouvelles : score du jour (jamais bloquant)
     histo_themes, registre_themes = classer_themes(donnees, avec_modele=not args.sans_modele and not args.dry_run, ecrire=not args.dry_run)
     if not args.dry_run:
         print(f"Photos ajoutées depuis les pages des articles : {completer_images(donnees)}")

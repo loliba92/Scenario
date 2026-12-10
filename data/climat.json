@@ -1,0 +1,31 @@
+{
+ "version": 1,
+ "jours": {
+  "2026-12-10": {
+   "score": 32,
+   "etiquette": "Prudence",
+   "nb": 22,
+   "facteurs": [
+    {
+     "id": "une-attaque-massive-ukrainienne-fait-au-moins-huit-morts-et-",
+     "titre": "Une attaque massive ukrainienne fait au moins huit morts et 77 blessés dans le sud de la Russie",
+     "effet": -2,
+     "facteur": "Attaque ukrainienne en Russie"
+    },
+    {
+     "id": "l-europe-nouvelle-plaque-tournante-du-trafic-de-puces",
+     "titre": "L'Europe, nouvelle plaque tournante du trafic de puces ?",
+     "effet": -1,
+     "facteur": "Contournement restrictions puces américaines"
+    },
+    {
+     "id": "le-president-colombien-aurait-echappe-a-un-attentat-au-drone",
+     "titre": "Le président colombien aurait échappé à un attentat au drone visant son hélicoptère",
+     "effet": -2,
+     "facteur": "Attentat drone visant président"
+    }
+   ],
+   "variation": null
+  }
+ }
+}

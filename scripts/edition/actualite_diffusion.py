@@ -43,6 +43,11 @@ CSS_ACCUEIL = """  /* ---- Accueil : « L'actualité », les 5 plus importantes 
     color:var(--paper-dim); text-decoration:none; }
   .ac-home .ach-tout:hover{ color:var(--gold); }
   @media (max-width:760px){ .ac-home .ach-sous{ display:none; } }
+  .ac-home .ach-climat-l{ margin:0 0 10px; font-size:.82rem; }
+  .ac-home .ach-climat{ color:var(--paper-dim); text-decoration:none; }
+  .ac-home .ach-climat strong{ color:var(--paper); font-weight:600; }
+  .ac-home .ach-climat .ach-cl-l{ font-family:"JetBrains Mono",monospace; font-size:.64rem; letter-spacing:.08em; text-transform:uppercase; color:var(--gold); margin-right:6px; }
+  .ac-home .ach-climat:hover strong{ color:var(--gold); }
   .ac-home .ach-liste{ list-style:none; margin:0; padding:0; counter-reset:rang; display:grid; gap:10px; }
   .ac-home .ach-liste li{ counter-increment:rang; }
   /* Chaque sujet est une carte ; la photo occupe sa droite (nette, fondue seulement sur son bord gauche), ou le haut sur téléphone */
@@ -129,6 +134,7 @@ def bloc_accueil(donnees: dict) -> str:
         return (f'{START}\n<section class="ac-home" id="actualite-accueil" aria-labelledby="t-ac"><div class="wrap">\n'
                 f'<div class="ach-entete"><h2 class="section-label" id="t-ac">L\'actualité<span class="ach-sous"> · les {len(items)} plus importantes</span></h2>'
                 '<a class="ach-tout" href="actualite.html">Tout voir →</a></div>\n'
+                + (a.climat.ligne_accueil() and f'<p class="ach-climat-l">{a.climat.ligne_accueil()}</p>\n') +
                 f'<ol class="ach-liste">{"".join(lis)}</ol>\n</div></section>\n{a.JS_CADRAGE}\n{END}')
     except Exception as err:  # noqa: BLE001 — l'accueil ne doit jamais dépendre de ce bloc
         print(f"[actualite] encadré d'accueil ignoré : {err}", file=sys.stderr)
