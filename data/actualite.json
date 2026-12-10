@@ -207,14 +207,13 @@
     "note": 4,
     "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/278e/live/3f9cd330-f3f7-11f1-a443-271e54337b63.jpg",
     "image_source": "BBC News",
-    "theme": "Extrême droite en Europe",
-    "theme_origine": "modele",
-    "importance": "haute",
-    "une": true,
     "titre_fr": "L'AfD au pouvoir : les nouveaux visages de l’extrême droite allemande en Saxe-Anhalt",
     "en_clair": "L'extrême droite allemande prend le pouvoir dans un Land pour la première fois depuis 1945. Cette victoire marque un tournant pour l'Allemagne et l'Europe, avec un programme détaillé et un plan d'action pour les cent premiers jours.",
     "matiere_modele": "international",
-    "theme_v": 3
+    "theme": "Extrême droite en Europe",
+    "theme_origine": "modele",
+    "importance": "haute",
+    "une": true
    },
    {
     "id": "l-europe-nouvelle-plaque-tournante-du-trafic-de-puces",
@@ -1500,14 +1499,13 @@
     "note": 4,
     "image": "https://www.franceinfo.fr/pictures/lu0nuKm6vRDgl23rQPD0qhlptco/0x0:4327x2433/432x243/filters:format(jpg)/2026/12/10/6b1a3da6c6e7f980030175.jpg",
     "image_source": "France Info",
-    "theme": "Présidentielle 2027",
-    "theme_origine": "modele",
-    "theme_v": 3,
-    "importance": "haute",
-    "une": false,
     "titre_fr": "42% des Français envisagent d'utiliser une IA pour choisir leur candidat à la présidentielle",
     "en_clair": "Près d'un électeur sur deux pourrait consulter un outil d'intelligence artificielle pour l'aider à voter. L'IA reste une source d'information mineure mais pose un enjeu majeur pour la campagne présidentielle.",
-    "matiere_modele": "politique-institutions"
+    "matiere_modele": "politique-institutions",
+    "theme": "Présidentielle 2027",
+    "theme_origine": "modele",
+    "importance": "haute",
+    "une": false
    },
    {
     "id": "un-si-grand-soleil-en-avance-resume-de-l-episode-du-jeudi-10",
@@ -1550,15 +1548,14 @@
     "note": 1,
     "image": "https://fr.web.img4.acsta.net/img/9e/33/9e33febd4c8fffbdc9fe6ace106c91b3.png",
     "image_source": "Allociné",
-    "domaine_revu": true,
-    "theme": "Cinéma et séries",
-    "theme_origine": "modele",
-    "theme_v": 3,
-    "importance": "normale",
-    "une": false,
     "titre_fr": "Un Si Grand Soleil en avance : résumé de l’épisode du jeudi 10 décembre 2026",
     "en_clair": "Dans le prochain épisode, Paloma et Kira s'impliquent dans l'enquête tandis que Becker voit ses fêtes de fin d'année perturbées. Les téléspectateurs suivent les rebondissements des personnages.",
-    "matiere_modele": "culture-divertissement"
+    "matiere_modele": "culture-divertissement",
+    "theme": "Cinéma et séries",
+    "theme_origine": "modele",
+    "domaine_revu": true,
+    "importance": "normale",
+    "une": false
    },
    {
     "id": "chat-control-l-ue-echoue-a-s-entendre-sur-le-scan-massif-de-",
@@ -1596,14 +1593,14 @@
     "note": 4,
     "image": "https://pic.clubic.com/v1/images/2398168/raw",
     "image_source": "Clubic",
-    "theme": "",
-    "theme_origine": "modele",
-    "theme_v": 3,
-    "importance": "haute",
-    "une": false,
     "titre_fr": "Chat Control : l'UE échoue à s'entendre sur le scan massif de vos messages privés",
     "en_clair": "Les négociations européennes sur le scan des messageries privées pour lutter contre les abus sexuels sur mineurs ont échoué. Le Parlement et le Conseil restent divisés, ce qui menace le chiffrement de bout en bout des communications.",
-    "matiere_modele": "tech-numerique"
+    "matiere_modele": "tech-numerique",
+    "theme_origine": "modele",
+    "theme": "",
+    "theme_v": 3,
+    "importance": "haute",
+    "une": false
    },
    {
     "id": "nasa-s-chandra-confirms-record-breaking-black-hole-pair",
@@ -1640,14 +1637,14 @@
     "note": 2,
     "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/illustration-of-mg-b20.jpg",
     "image_source": "Phys.org",
-    "theme": "",
-    "theme_origine": "modele",
-    "theme_v": 3,
-    "importance": "normale",
-    "une": false,
     "titre_fr": "La sonde Chandra de la NASA confirme une paire de trous noirs record",
     "en_clair": "Des astronomes ont découvert la paire de trous noirs supermassifs la plus proche jamais observée dans l'univers jeune. Cette découverte confirme l'existence de ces objets cosmiques géants.",
-    "matiere_modele": "sciences-environnement"
+    "matiere_modele": "sciences-environnement",
+    "theme_origine": "modele",
+    "theme": "",
+    "theme_v": 3,
+    "importance": "normale",
+    "une": false
    },
    {
     "id": "proces-bollore-a-paris-la-bataille-d-avocats-et-le-milliarda",
@@ -1684,14 +1681,13 @@
     "note": 3,
     "image": "https://lesjours.fr/ressources/image/ep264-proces-bollore-togo-corruption-img-header.jpeg",
     "image_source": "Les Jours",
-    "theme": "Affaire libyenne",
-    "theme_origine": "modele",
-    "theme_v": 3,
-    "importance": "normale",
-    "une": false,
     "titre_fr": "Procès Bolloré : à Paris, la bataille d’avocats et le milliardaire qui ne voulait pas être jugé",
     "en_clair": "Vincent Bolloré conteste son procès pour corruption au Togo, plaidant la prescription des faits. L'homme d'affaires est jugé pour avoir corrompu le président togolais dans le cadre de ses activités portuaires.",
-    "matiere_modele": "economie-entreprises"
+    "matiere_modele": "economie-entreprises",
+    "theme": "Affaire libyenne",
+    "theme_origine": "modele",
+    "importance": "normale",
+    "une": false
    },
    {
     "id": "annonces-de-l-arcom-nous-ne-pouvons-accepter-cette-attaque-a",
@@ -1727,14 +1723,14 @@
     "note": 2,
     "image": "https://static.blast-info.fr/stories/2026/thumb_story_list-annonces-de-l-arcom-nous-ne-pouvons-accepter-cette-attaque-attentatoire-a-la-liberte-editoriale-4lY9t57SSomWFTCOFofA1A.webp",
     "image_source": "Blast",
-    "theme": "",
-    "theme_origine": "modele",
-    "theme_v": 3,
-    "importance": "normale",
-    "une": false,
     "titre_fr": "Annonces de l'Arcom : Nous ne pouvons accepter cette attaque attentatoire à la liberté éditoriale",
     "en_clair": "L'Arcom est accusée de porter atteinte à la liberté éditoriale sur Internet au nom du pluralisme. Cette décision suscite une vive opposition de la part de certains médias.",
-    "matiere_modele": "culture-divertissement"
+    "matiere_modele": "culture-divertissement",
+    "theme_origine": "modele",
+    "theme": "",
+    "theme_v": 3,
+    "importance": "normale",
+    "une": false
    },
    {
     "id": "trump-administration-strips-american-bar-association-s-overs",
