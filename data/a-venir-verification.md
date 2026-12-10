@@ -1,11 +1,14 @@
-# Vérification des résultats — 09/12/2026
+# Vérification des résultats — 10/12/2026
 
-Modèles : `deepseek/deepseek-v4-flash` (recherche), `google/gemini-3.7-flash` (confirmation) · coût : 0.1003 $
+Modèles : `deepseek/deepseek-v4-flash` (recherche), `google/gemini-3.7-flash` (confirmation) · coût : 0.1197 $
 Un résultat n'est publié que si tous les contrôles passent (citations retrouvées dans les pages, chiffres, dates, 2 sources de domaines différents, confirmation indépendante).
 
-## Un cessez-le-feu est-il annoncé entre l'Éthiopie et l'Érythrée ? (`ethiopie-erythree-cessez-le-feu`)
-**Refusé, reste à vérifier** : réponse vide ou trop longue ; 0 source(s) vérifiée(s) sur 2 exigées (citation introuvable dans la page, domaine répété, refusé ou page inaccessible) ; chiffre « 1er octobre 2026 » introuvable dans les sources ; chiffre « 11-13 novembre 2026 » introuvable dans les sources
+## Date limite de transposition de la directive 2024/2853 : 9 décembre 2026 (`evt-date-limite-de-transposition-de-la-directive-2024-2026-12-09`)
+**Refusé, reste à vérifier** : réponse vide ou trop longue ; chiffre « neuf mois à compter de la promulgation de la loi » introuvable dans les sources
 
-## Quel est le taux de désignation officiel publié pour la facturation électronique ? (`facturation-electronique-taux-designation`)
-**Refusé, reste à vérifier** : réponse vide ou trop longue
+## Le budget 2027 est-il voté sans que le gouvernement soit renversé ? (`budget-2027-vote-sans-censure`)
+**Refusé, reste à vérifier** : statut « incertain » : pas de réponse ferme
+
+## Les clubs sportifs se mettent-ils en conformité avec le règlement européen sur l'IA ? (`clubs-sportifs-reglement-ia`)
+**Refusé, reste à vérifier** : statut « incertain » : pas de réponse ferme
 
