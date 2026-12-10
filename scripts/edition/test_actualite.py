@@ -739,6 +739,18 @@ class RelectureCoherenceTest(unittest.TestCase):
         self.assertNotIn("incoherent", f)
         self.assertEqual(f["en_clair"], "Résumé.")
 
+    def test_reponse_illisible_puis_correcte_est_reessayee(self):
+        f = self.fiche("a", "Titre", "Résumé.", ["Article"])
+        reponses = [RuntimeError("JSON invalide"), {"items": [{"id": "a", "ok": True}]}]
+
+        def appel(prompt):
+            r = reponses.pop(0)
+            if isinstance(r, Exception):
+                raise r
+            return r
+        bilan = a.relire_coherence(self.donnees(f), appel=appel, journal=lambda *_: None)
+        self.assertEqual(bilan["relues"], 1)
+
     def test_jours_anciens_hors_fenetre_ne_sont_pas_relus(self):
         vieux = self.fiche("v", "Vieux sujet", "Résumé.", ["Article"], jour="2026-12-01")
         d = {"genere_le": "2026-12-10", "sources": {}, "jours": {"2026-12-01": [vieux], "2026-12-08": [], "2026-12-09": [], "2026-12-10": []}}

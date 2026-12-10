@@ -765,7 +765,7 @@ def expliquer(donnees: dict, appel=None, appel_verif=None, journal=print) -> int
 # ---------------------------------------------------------------- relecture de cohérence
 
 JOURS_RELUS = 3          # fenêtre du haut de page : ce qui peut y figurer est relu
-LOT_COHERENCE = 20
+LOT_COHERENCE = 12
 
 
 def empreinte_coherence(it: dict) -> str:
@@ -823,10 +823,15 @@ def _verdicts(appel, lot: list[dict], journal) -> dict[str, dict]:
     res: dict[str, dict] = {}
     for debut in range(0, len(lot), LOT_COHERENCE):
         morceau = lot[debut:debut + LOT_COHERENCE]
-        try:
-            rep = appel(prompt_coherence(morceau))
-        except Exception as err:        # noqa: BLE001 — jamais bloquant
-            journal(f"Relecture de cohérence : lot ignoré ({type(err).__name__}: {str(err)[:120]})")
+        rep = None
+        for essai in (1, 2):                # une réponse illisible du modèle arrive : un second essai suffit presque toujours
+            try:
+                rep = appel(prompt_coherence(morceau))
+                break
+            except Exception as err:        # noqa: BLE001 — jamais bloquant
+                if essai == 2:
+                    journal(f"Relecture de cohérence : lot ignoré, relu au prochain passage ({type(err).__name__}: {str(err)[:80]})")
+        if rep is None:
             continue
         res.update({str(x.get("id")): x for x in (rep or {}).get("items", []) if isinstance(x, dict)})
     return res
