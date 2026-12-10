@@ -445,6 +445,27 @@ class ResumeObligatoireTest(unittest.TestCase):
         self.assertTrue(it["en_clair"].startswith("Le gouvernement"))
         self.assertTrue(it["resume_source"])
 
+    def test_extrait_deja_coupe_en_plein_mot_est_raccourci_proprement(self):
+        extrait = ("Monique Barbut a annoncé le 7 décembre un ambitieux plan de 50 milliards d'euros sur cinq ans. "
+                   "Écoles, hôpitaux, logements et transports devront être mieux préparés aux effets du d")
+        t = a.resume_de_secours({"extraits": [extrait]})
+        self.assertTrue(t.endswith("cinq ans."), t)
+
+    def test_extrait_coupe_sans_phrase_entiere_finit_au_dernier_mot_avec_points(self):
+        t = a.fin_propre("Les écoles, les hôpitaux et les transports devront être mieux préparés aux effets du d")
+        self.assertTrue(t.endswith("effets du…"), t)
+
+    def test_un_texte_qui_finit_par_une_ponctuation_est_laisse_tel_quel(self):
+        self.assertEqual(a.fin_propre("Une phrase entière."), "Une phrase entière.")
+        self.assertEqual(a.fin_propre("Un résumé qui finit par un guillemet « ok »"), "Un résumé qui finit par un guillemet « ok »")
+
+    def test_un_resume_de_repli_deja_coupe_est_repare_au_passage_suivant(self):
+        it = {"id": "x", "en_clair": "Phrase entière qui dépasse largement quarante signes. Puis une coupure en plein mo", "resume_source": True,
+              "medias": ["A"], "liens": [{"url": "u"}], "date": "2026-12-10"}
+        d = {"genere_le": "2026-12-10", "jours": {"2026-12-10": [it]}}
+        a.toujours_un_resume(d, journal=lambda *_: None)
+        self.assertTrue(it["en_clair"].endswith("quarante signes."), it["en_clair"])
+
     def test_extrait_trop_long_coupe_a_la_fin_d_une_phrase(self):
         longue = "Une phrase complète et assez longue pour compter. " * 8
         t = a.resume_de_secours({"extraits": [longue]})

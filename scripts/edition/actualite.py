@@ -1057,6 +1057,18 @@ def coupe_phrase(t: str, maxi: int) -> str:
     return t[:maxi].rsplit(" ", 1)[0].rstrip(",;:") + "…"
 
 
+def fin_propre(t: str) -> str:
+    """Un texte qui s'arrête en plein mot (extrait déjà coupé par la veille) est ramené à sa dernière phrase entière ;
+    à défaut, au dernier mot entier suivi de « … ». Un texte qui finit par une ponctuation est laissé tel quel."""
+    t = t.strip()
+    if not t or t[-1] in '.!?»")…':
+        return t
+    coupe = max(t.rfind(". "), t.rfind("? "), t.rfind("! "))
+    if coupe >= 40:
+        return t[:coupe + 1]
+    return t.rsplit(" ", 1)[0].rstrip(",;:") + "…"
+
+
 def resume_de_secours(it: dict) -> str:
     """Dernier recours, sans modèle : le début de l'extrait de l'article (texte du média lui-même, jamais réécrit),
     coupé à la fin d'une phrase. Vide s'il n'y a aucun extrait exploitable."""
@@ -1064,10 +1076,10 @@ def resume_de_secours(it: dict) -> str:
         t = re.sub(r"\s+", " ", x).strip()
         if len(t) < 40:
             continue
-        return coupe_phrase(t, RESUME_MAX)
+        return fin_propre(coupe_phrase(t, RESUME_MAX))
     ctx = re.sub(r"\s+", " ", it.get("contexte") or "").strip()       # contexte écrit par la veille à partir des mêmes articles
     if len(ctx) >= 40:
-        return coupe_phrase(ctx, RESUME_MAX)
+        return fin_propre(coupe_phrase(ctx, RESUME_MAX))
     if (it.get("couverture") or {}).get("etat") in ("traite", "deja") and not it.get("liens"):
         return "Une édition de Scénario traite déjà ce sujet de fond."
     return ""
@@ -1077,6 +1089,10 @@ def toujours_un_resume(donnees: dict, journal=print) -> int:
     """Chaque carte du jour doit porter un résumé. Après les essais du modèle, on retombe sur l'extrait du média ;
     à défaut, sur la question ou le contexte du dossier de la veille. Renvoie le nombre de sujets encore sans résumé."""
     sans = 0
+    for jour in donnees["jours"].values():                      # un résumé de repli déjà coupé en plein mot est raccourci proprement
+        for it in jour:
+            if it.get("resume_source") and it.get("en_clair"):
+                it["en_clair"] = fin_propre(it["en_clair"])
     for it in sujets_du_jour(donnees):
         if it.get("en_clair") or it.get("incoherent"):
             continue
