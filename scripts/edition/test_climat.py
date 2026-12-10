@@ -83,6 +83,39 @@ class HistoriqueTest(unittest.TestCase):
             self.assertFalse(chemin.exists())
 
 
+class CourbeTest(unittest.TestCase):
+    def histo(self, scores):
+        return {"version": 1, "jours": {f"2026-12-{6 + i:02d}": {"score": v, "etiquette": c.etiquette(v), "nb": 9, "facteurs": [], "variation": None}
+                                        for i, v in enumerate(scores)}}
+
+    def test_les_jours_deja_en_memoire_sont_reconstitues_une_seule_fois(self):
+        with tempfile.TemporaryDirectory() as d:
+            chemin = Path(d) / "climat.json"
+            don = {"genere_le": "2026-12-08", "jours": {j: [fiche(i, effet=e) for i in range(6)] for j, e in (("2026-12-06", 2), ("2026-12-07", 0), ("2026-12-08", -2))}}
+            appels = []
+            c.mettre_a_jour(don, appel=lambda p: appels.append(p) or {"fiches": []}, journal=lambda *_: None, chemin=chemin)
+            histo = c.charger(chemin)
+            self.assertEqual({j: v["score"] for j, v in histo["jours"].items()}, {"2026-12-06": 100, "2026-12-07": 50, "2026-12-08": 0})
+            self.assertEqual([v["variation"] for v in histo["jours"].values()], [None, -50, -50])
+            c.mettre_a_jour(don, appel=lambda p: appels.append(p) or {"fiches": []}, journal=lambda *_: None, chemin=chemin)
+            self.assertEqual(len(appels), 0)               # tout est déjà jugé : aucune demande au modèle
+
+    def test_courbe_avec_les_points_et_les_zones(self):
+        svg = c.graphique(self.histo([30, 55, 70]))
+        self.assertEqual(svg.count("<circle"), 3)
+        self.assertIn("<polyline", svg)
+        self.assertIn("6 déc.", svg)
+        self.assertIn("8 déc.", svg)
+        self.assertIn("6 déc. : 30, 7 déc. : 55, 8 déc. : 70", svg)         # version lisible pour les lecteurs d'écran
+
+    def test_un_seul_jour_pas_de_courbe(self):
+        self.assertIn("deuxième jour", c.graphique(self.histo([40])))
+        self.assertNotIn("<svg", c.graphique(self.histo([40])))
+
+    def test_le_bloc_contient_la_courbe(self):
+        self.assertIn('class="cl-svg"', c.bloc_html(self.histo([30, 55, 70])))
+
+
 class AffichageTest(unittest.TestCase):
     HISTO = {"version": 1, "jours": {"2026-12-10": {"score": 34, "etiquette": "Prudence", "nb": 12, "variation": -6,
                                                    "facteurs": [{"id": "a", "titre": "Conflit & sanctions", "effet": -2, "facteur": "x"}]}}}

@@ -136,24 +136,35 @@ def charger(chemin: Path | None = None) -> dict:
 
 
 def mettre_a_jour(donnees: dict, appel=None, journal=print, ecrire: bool = True, chemin: Path | None = None) -> dict | None:
-    """Juge les fiches du jour, calcule le score, l'ajoute à l'historique (data/climat.json). Ne lève jamais."""
+    """Juge les fiches, calcule le score du jour et, une seule fois, celui des jours déjà en mémoire qui n'en ont pas
+    (de quoi tracer la courbe dès le début). Ajoute le tout à l'historique (data/climat.json). Renvoie le score du jour ; ne lève jamais."""
     try:
         jour = donnees["genere_le"]
-        fiches = [it for it in donnees["jours"].get(jour, []) if not it.get("incoherent") and not it.get("doublon_de")]
-        n = juger(fiches, appel=appel, journal=journal)
-        res = calculer(fiches)
         histo = charger(chemin)
-        if res is None:
-            journal(f"Climat des nouvelles : trop peu de sujets liés aux marchés ({n} jugés)")
-            return None
-        veille = [j for j in sorted(histo["jours"]) if j < jour]
-        res["variation"] = res["score"] - histo["jours"][veille[-1]]["score"] if veille else None
-        histo["jours"][jour] = res
+        a_calculer = [j for j in sorted(donnees["jours"]) if j == jour or (j < jour and j not in histo["jours"])]
+        du_jour = None
+        for j in a_calculer:
+            fiches = [it for it in donnees["jours"].get(j, []) if not it.get("incoherent") and not it.get("doublon_de")]
+            n = juger(fiches, appel=appel, journal=journal)
+            res = calculer(fiches)
+            if res is None:
+                if j == jour:
+                    journal(f"Climat des nouvelles : trop peu de sujets liés aux marchés ({n} jugés)")
+                continue
+            histo["jours"][j] = res
+            if j == jour:
+                du_jour = res
+                journal(f"Climat des nouvelles : {res['score']}/100 — {res['etiquette']} ({res['nb']} sujets liés aux marchés, {n} jugés)")
+            else:
+                journal(f"Climat reconstitué pour le {j} : {res['score']}/100")
+        precedent = None
+        for j in sorted(histo["jours"]):         # variation d'un jour sur l'autre, recalculée sur tout l'historique
+            histo["jours"][j]["variation"] = None if precedent is None else histo["jours"][j]["score"] - histo["jours"][precedent]["score"]
+            precedent = j
         histo["jours"] = {j: histo["jours"][j] for j in sorted(histo["jours"])[-JOURS_GARDES:]}
-        if ecrire:
+        if ecrire and histo["jours"]:
             (chemin or FICHIER).write_text(json.dumps(histo, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-        journal(f"Climat des nouvelles : {res['score']}/100 — {res['etiquette']} ({res['nb']} sujets liés aux marchés, {n} jugés)")
-        return res
+        return du_jour
     except Exception as err:        # noqa: BLE001 — jamais bloquant
         journal(f"Climat des nouvelles ignoré : {type(err).__name__}: {err}")
         return None
@@ -165,6 +176,43 @@ def dernier(histo: dict | None = None) -> tuple[str, dict] | None:
         return None
     j = sorted(histo["jours"])[-1]
     return j, histo["jours"][j]
+
+
+MOIS = ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."]
+
+
+def _jour_court(iso: str) -> str:
+    return f"{int(iso[8:10])} {MOIS[int(iso[5:7]) - 1]}"
+
+
+def graphique(histo: dict | None = None) -> str:
+    """Courbe du score jour après jour, sur les trois zones (prudence, neutre, appétit). Vide avec moins de deux jours."""
+    import datetime as dt
+    histo = histo if histo is not None else charger()
+    jours = sorted(histo["jours"])[-30:]
+    if len(jours) < 2:
+        return '<p class="cl-vide">La courbe se construit jour après jour : elle apparaîtra dès le deuxième jour de mesure.</p>'
+    W, H, G, D, B, T = 360, 190, 30, 14, 26, 10          # largeur, hauteur, marges gauche, droite, bas, haut
+    d0 = dt.date.fromisoformat(jours[0])
+    etendue = max(1, (dt.date.fromisoformat(jours[-1]) - d0).days)
+    x = lambda j: G + (dt.date.fromisoformat(j) - d0).days / etendue * (W - G - D)      # noqa: E731 — position réelle dans le temps
+    y = lambda v: T + (100 - v) / 100 * (H - T - B)                                       # noqa: E731
+    haut = H - B
+    zones = (f'<rect x="{G}" y="{y(100):.1f}" width="{W-G-D}" height="{y(60)-y(100):.1f}" class="cl-g3"/>'
+             f'<rect x="{G}" y="{y(60):.1f}" width="{W-G-D}" height="{y(40)-y(60):.1f}" class="cl-g2"/>'
+             f'<rect x="{G}" y="{y(40):.1f}" width="{W-G-D}" height="{haut-y(40):.1f}" class="cl-g1"/>')
+    reperes = "".join(f'<line x1="{G}" x2="{W-D}" y1="{y(v):.1f}" y2="{y(v):.1f}" class="cl-gl"/>'
+                      f'<text x="{G-5}" y="{y(v)+3.5:.1f}" class="cl-gt" text-anchor="end">{v}</text>' for v in (0, 40, 60, 100))
+    pts = [(x(j), y(histo["jours"][j]["score"]), j, histo["jours"][j]["score"]) for j in jours]
+    ligne = " ".join(f"{px:.1f},{py:.1f}" for px, py, _, _ in pts)
+    dates = "".join(f'<text x="{px:.1f}" y="{H-8}" class="cl-gt" text-anchor="{"start" if i == 0 else "end" if i == len(pts)-1 else "middle"}">{e(_jour_court(j))}</text>'
+                    for i, (px, _, j, _) in enumerate(pts) if i in (0, len(pts) - 1) or len(pts) <= 6)
+    ronds = "".join(f'<circle cx="{px:.1f}" cy="{py:.1f}" r="{4.5 if i == len(pts)-1 else 3}" class="cl-pt{" cl-der" if i == len(pts)-1 else ""}"/>' for i, (px, py, _, _) in enumerate(pts))
+    px, py, _, sc = pts[-1]
+    note = f'<text x="{min(px, W-D-12):.1f}" y="{max(py-10, T+9):.1f}" class="cl-val" text-anchor="end">{sc}</text>'
+    resume = ", ".join(f"{_jour_court(j)} : {histo['jours'][j]['score']}" for j in jours)
+    return (f'<svg class="cl-svg" viewBox="0 0 {W} {H}" role="img" aria-label="Score du climat des nouvelles par jour. {e(resume)}">'
+            f'{zones}{reperes}<polyline points="{ligne}" class="cl-ligne"/>{ronds}{note}{dates}</svg>')
 
 
 def bloc_html(histo: dict | None = None) -> str:
@@ -187,6 +235,7 @@ def bloc_html(histo: dict | None = None) -> str:
             f'<div class="cl-jauge" role="img" aria-label="Score {s} sur 100 : {e(r["etiquette"])}"><span class="cl-zone cl-z1"></span><span class="cl-zone cl-z2"></span>'
             f'<span class="cl-zone cl-z3"></span><span class="cl-repere" style="left:{s}%"></span></div>'
             '<div class="cl-echelle"><span>Prudence</span><span>Neutre</span><span>Appétit</span></div>'
+            f'<p class="cl-q">Évolution</p>{graphique(histo)}'
             + (f'<p class="cl-q">Ce qui pèse le plus</p><ul class="cl-liste">{fac}</ul>' if fac else "")
             + f'<p class="cl-avert">{e(AVERTISSEMENT)} Calculé à partir de {r["nb"]} sujets liés aux marchés.</p>'
             '</div></div></section>')
@@ -217,6 +266,15 @@ CSS = """  /* ---- Climat des nouvelles ---- */
   .cl-repere{ position:absolute; top:-3px; bottom:-3px; width:4px; margin-left:-2px; background:var(--paper); border-radius:2px; box-shadow:0 0 0 2px var(--surface); }
   .cl-echelle{ display:flex; justify-content:space-between; font-family:"JetBrains Mono",monospace; font-size:.62rem; letter-spacing:.06em; text-transform:uppercase; color:var(--paper-dim); }
   .cl-q{ font-family:"JetBrains Mono",monospace; font-size:.66rem; letter-spacing:.08em; text-transform:uppercase; color:var(--gold); margin:16px 0 6px; }
+  .cl-svg{ display:block; width:100%; max-width:560px; height:auto; }
+  .cl-g1{ fill:color-mix(in srgb,var(--paper-dim) 22%,transparent); } .cl-g2{ fill:color-mix(in srgb,var(--paper-dim) 10%,transparent); }
+  .cl-g3{ fill:color-mix(in srgb,var(--gold) 20%,transparent); }
+  .cl-gl{ stroke:var(--paper-dim); stroke-width:.5; stroke-dasharray:2 3; opacity:.5; }
+  .cl-gt{ fill:var(--paper-dim); font-family:"JetBrains Mono",monospace; font-size:8.5px; }
+  .cl-ligne{ fill:none; stroke:var(--gold); stroke-width:2; stroke-linejoin:round; stroke-linecap:round; }
+  .cl-pt{ fill:var(--surface); stroke:var(--gold); stroke-width:2; } .cl-der{ fill:var(--gold); }
+  .cl-val{ fill:var(--paper); font-family:"Fraunces",Georgia,serif; font-size:13px; font-weight:600; }
+  .cl-vide{ margin:0; font-size:.85rem; color:var(--paper-dim); }
   .cl-liste{ list-style:none; margin:0; padding:0; display:grid; gap:6px; }
   .cl-f{ display:flex; gap:8px; align-items:baseline; }
   .cl-f a{ color:var(--paper); text-decoration:none; }
