@@ -1052,7 +1052,7 @@ def photo(item: dict, c: dict) -> str:
             'onerror="this.parentNode.remove()">' + (f'<figcaption>Photo&nbsp;: {e(credit)}</figcaption>' if credit else "<figcaption class=\"c-ed\">Image de l’édition</figcaption>") + "</figure>")
 
 
-def carte(item: dict, aujourdhui: dt.date, une: bool = False, jour: str = "", rang: int = 0) -> str:
+def carte(item: dict, aujourdhui: dt.date, une: bool = False, jour: str = "", rang: int = 0, passage: str = "", dernier: str = "") -> str:
     dom = item["domaine"]
     c = verdict(item, aujourdhui)
     titre = item.get("titre_fr") or item["titre"]
@@ -1062,9 +1062,11 @@ def carte(item: dict, aujourdhui: dt.date, une: bool = False, jour: str = "", ra
     sp = scenario_probable(c["date"]) if c["etat"] == "traite" and c.get("date") else None
     couleur = f' data-kind="{sp[0]}"' if sp else ""
     theme_attr = f' data-theme="{themes.slug(item["theme"])}"' if item.get("theme") else ""
-    h = [f'<article class="nw{" nw-une" if une else ""}{" avec-photo" if fig else ""}" data-domaine="{e(dom)}" data-imp="{imp}" data-etat="{e(c["etat"])}" '
+    nouveau = bool(passage) and passage == dernier       # vue pour la première fois au dernier passage de la veille (le navigateur affine selon la dernière visite)
+    h = [f'<article class="nw{" nw-une" if une else ""}{" avec-photo" if fig else ""}{" is-new" if nouveau else ""}" data-passage="{e(passage)}" data-domaine="{e(dom)}" data-imp="{imp}" data-etat="{e(c["etat"])}" '
          f'data-statut="{STATUTS[c["etat"]]}"{couleur} data-sc="{"non" if c["etat"] in SANS_SCENARIO else "oui"}" data-id="{e(item["id"])}" data-date="{e(date)}"{theme_attr} id="n-{e(item["id"])}">',
          fig, '<div class="nw-meta">', (f'<span class="nw-rang"><span class="visually-hidden">n°</span>{rang}</span>' if rang else ""),
+         '<span class="nw-new">Nouveau</span>',
          f'<span class="nw-tag">{picto(dom)}{e(DOMAINES[dom])}</span>']
     if date and date_longue(date) and date != jour:        # dans la liste, la date n'est rappelée que si elle diffère de celle du groupe
         h.append(f'<time class="nw-date" datetime="{e(date)}">{e(date_sans_annee(date))}</time>')
@@ -1212,6 +1214,13 @@ def rendre_contenu(donnees: dict, histo_themes: dict | None = None, registre_the
     analyse_themes = themes.analyse(histo_themes or {"jours": themes.compter(unique, donnees["genere_le"])}, donnees["genere_le"])
     jours = sorted(donnees["jours"], reverse=True)
     sources = donnees.get("sources") or {}
+    passage_de = {it["id"]: j for j, items in donnees["jours"].items() for it in items}      # jour de la veille où chaque actualité est apparue
+    dernier = donnees["genere_le"]
+    nb_nouvelles = len({i for i, j in passage_de.items() if j == dernier})
+
+    def cart(it, **kw):
+        return carte(it, aujourdhui, passage=passage_de.get(it["id"], ""), dernier=dernier, **kw)
+
     top, fenetre = cinq_plus_importantes(donnees)
     ids_top = {it["id"] for it in top}
     tous = [it for it in actualites_uniques(donnees) if it["id"] not in ids_top]
@@ -1219,10 +1228,11 @@ def rendre_contenu(donnees: dict, histo_themes: dict | None = None, registre_the
     total, avec = len(tous), len(avec_sc)
     presents = {it["domaine"] for it in tous}
 
-    puces = '<button type="button" class="puce" data-dom="tous" aria-pressed="true">Tout</button>' + "".join(
+    puces = '<button type="button" class="puce" data-dom="tous" aria-pressed="true">Tout</button>' \
+            '<button type="button" class="puce-new" id="f-nouv" aria-pressed="false" hidden>Nouveautés <span class="n"></span></button>' + "".join(
         f'<button type="button" class="puce" data-dom="{k}" aria-pressed="false">{e(DOMAINES[k])}</button>'
         for k in ORDRE_DOMAINES if k in presents)
-    h = ['<main id="contenu">',
+    h = [f'<main id="contenu" data-dernier="{e(dernier)}">',
          '<section class="hero actu-hero"><div class="wrap">',
          '<p class="actu-label">Ce que dit la presse</p>',
          "<h1>L'actualité par Scénario</h1>",
@@ -1238,8 +1248,8 @@ def rendre_contenu(donnees: dict, histo_themes: dict | None = None, registre_the
         quand = "aujourd'hui" if fenetre == 1 else f"sur les {fenetre} derniers jours"
         h.append('<section class="actu-bloc actu-une" id="a-la-une" aria-labelledby="t-un"><div class="wrap">'
                  f'<h2 class="actu-label" id="t-un">Les {len(top)} plus importantes<span class="actu-fen"> · {e(quand)}</span></h2>'
-                 + carte(top[0], aujourdhui, une=True, rang=1)
-                 + ('<div class="nw-grille nw-top">' + "".join(carte(it, aujourdhui, rang=n) for n, it in enumerate(top[1:], 2)) + "</div>" if len(top) > 1 else "")
+                 + cart(top[0], une=True, rang=1)
+                 + ('<div class="nw-grille nw-top">' + "".join(cart(it, rang=n) for n, it in enumerate(top[1:], 2)) + "</div>" if len(top) > 1 else "")
                  + "</div></section>")
 
     h.append(themes.bloc_html(analyse_themes, actualites_uniques(donnees), lambda it: it.get("titre_fr") or it["titre"], registre_themes, ids_top))
@@ -1258,7 +1268,7 @@ def rendre_contenu(donnees: dict, histo_themes: dict | None = None, registre_the
     if avec_sc:
         avec_sc.sort(key=lambda x: (ORDRE_STATUT.get(verdict(x, aujourdhui)["etat"], 9), -(x.get("note") or 0)))
         h.append('<section class="actu-sec" id="sur-scenario">' + titre_section("Sur Scénario", avec, "t-sc")
-                 + '<div class="nw-grille">' + "".join(carte(it, aujourdhui) for it in avec_sc) + "</div></section>")
+                 + '<div class="nw-grille">' + "".join(cart(it) for it in avec_sc) + "</div></section>")
     reste_total = total - avec
     if reste_total:
         h.append('<section class="actu-sec" id="le-reste">' + titre_section("Le reste de l'actualité", reste_total, "t-reste"))
@@ -1274,12 +1284,12 @@ def rendre_contenu(donnees: dict, histo_themes: dict | None = None, registre_the
             except (ValueError, TypeError):
                 etiquette = date
             titre_jour = f'<h4 class="actu-jour-t">{e(etiquette)}<span class="n">{len(items)}</span></h4>'
-            corps = '<div class="nw-liste">' + "".join(carte(it, aujourdhui, jour=date) for it in items[:MAX_PAR_JOUR]) + "</div>"
+            corps = '<div class="nw-liste">' + "".join(cart(it, jour=date) for it in items[:MAX_PAR_JOUR]) + "</div>"
             plus = items[MAX_PAR_JOUR:]
             if plus:
                 n = len(plus)
                 corps += (f'<details class="nw-reste"><summary>{"Voir les " + str(n) + " autres actualités" if n > 1 else "Voir l’autre actualité"}'
-                          '</summary><div class="nw-liste">' + "".join(carte(it, aujourdhui, jour=date) for it in plus) + "</div></details>")
+                          '</summary><div class="nw-liste">' + "".join(cart(it, jour=date) for it in plus) + "</div></details>")
             h.append(f'<div class="actu-jour" data-jour="{e(date)}">{titre_jour}{corps}</div>')
         h.append("</section>")
     h.append('<p class="actu-vide" id="filtre-vide" hidden>Aucune actualité pour ce filtre.</p>')
@@ -1366,6 +1376,25 @@ JS_FILTRE = """<script>
   var puces = Array.prototype.slice.call(document.querySelectorAll('.puce'));
   var each = function (sel, f) { Array.prototype.forEach.call(document.querySelectorAll(sel), f); };
   var pl = function (n) { return n > 1 ? 's' : ''; };
+  // « Nouveau » : actualité apparue depuis la dernière visite de ce navigateur. On retient le dernier jour de visite avant aujourd'hui ;
+  // sans mémoire (première visite, stockage refusé), seules les actualités du dernier passage de la veille sont nouvelles.
+  var dernier = (document.getElementById('contenu') || {}).getAttribute ? document.getElementById('contenu').getAttribute('data-dernier') : '';
+  var avant = '';
+  try {
+    var m = JSON.parse(localStorage.getItem('scenario-actualite-vu') || 'null') || {};
+    if (m.vu && m.vu !== dernier) m = { vu: dernier, avant: m.vu };
+    else if (!m.vu) m = { vu: dernier, avant: '' };
+    localStorage.setItem('scenario-actualite-vu', JSON.stringify(m));
+    avant = m.avant || '';
+  } catch (err) { avant = ''; }
+  var nbNouv = 0;
+  each('.nw', function (c) {
+    var j = c.getAttribute('data-passage') || '', nouveau = !!j && (avant ? j > avant : j === dernier);
+    c.classList.toggle('is-new', nouveau);
+  });
+  each('#le-fil .nw.is-new, #a-la-une .nw.is-new', function () { nbNouv++; });
+  var bNouv = document.getElementById('f-nouv'), nouv = false;
+  if (bNouv && nbNouv) { bNouv.hidden = false; bNouv.querySelector('.n').textContent = nbNouv; }
   // Arrivée par une ancre (accueil, flux RSS) : ouvrir le repli qui contient la carte, puis la placer en haut de l'écran.
   function viserAncre() {
     var id = decodeURIComponent((location.hash || '').slice(1)), c = id && document.getElementById(id);
@@ -1382,13 +1411,13 @@ JS_FILTRE = """<script>
   var actif = document.getElementById('th-actif');
   var imps = Array.prototype.slice.call(document.querySelectorAll('.imp-b'));
   function filtrer() {
-    var n = 0, haut = 0, tout = dom === 'tous' && imp === 1 && !th;
+    var n = 0, haut = 0, tout = dom === 'tous' && imp === 1 && !th && !nouv;
     each('#le-fil .nw', function (c) {
-      var ok = (dom === 'tous' || c.getAttribute('data-domaine') === dom) && +(c.getAttribute('data-imp') || 1) >= imp && (!th || duTheme(c));
+      var ok = (dom === 'tous' || c.getAttribute('data-domaine') === dom) && +(c.getAttribute('data-imp') || 1) >= imp && (!th || duTheme(c)) && (!nouv || c.classList.contains('is-new'));
       c.hidden = !ok; if (ok) n++;
     });
-    each('#a-la-une .nw', function (c) { var ok = !th || duTheme(c); c.hidden = !ok; if (ok) haut++; });
-    var une = document.getElementById('a-la-une'); if (une) une.hidden = !!th && !haut;
+    each('#a-la-une .nw', function (c) { var ok = (!th || duTheme(c)) && (!nouv || c.classList.contains('is-new')); c.hidden = !ok; if (ok) haut++; });
+    var une = document.getElementById('a-la-une'); if (une) une.hidden = (!!th || nouv) && !haut;
     document.body.classList.toggle('th-on', !!th);
     if (bloc) bloc.hidden = !!th;       // un thème choisi : les résultats viennent tout de suite sous la pastille
     each('#le-fil .actu-sec', function (s) {
@@ -1404,7 +1433,7 @@ JS_FILTRE = """<script>
       d.hidden = !v;
       d.querySelector('summary').textContent = v > 1 ? 'Voir les ' + v + ' autres actualités' : 'Voir l\u2019autre actualité';
     });
-    cpt.textContent = tout ? initial : th ? (n + haut) + ' actualité' + pl(n + haut) + ' sur ce thème' : n + ' sur ' + total + ' actualité' + pl(total);
+    cpt.textContent = tout ? initial : nouv && !th && dom === 'tous' && imp === 1 ? (n + haut) + ' nouvelle' + pl(n + haut) + ' actualité' + pl(n + haut) : th ? (n + haut) + ' actualité' + pl(n + haut) + ' sur ce thème' : n + ' sur ' + total + ' actualité' + pl(total);
     var vide = document.getElementById('filtre-vide'); if (vide) vide.hidden = n > 0;
   }
   function memoriser() {
@@ -1412,12 +1441,24 @@ JS_FILTRE = """<script>
     var u = new URL(location.href);
     if (dom === 'tous') u.searchParams.delete('domaine'); else u.searchParams.set('domaine', dom);
     if (!th) u.searchParams.delete('theme'); else u.searchParams.set('theme', th);
+    if (!nouv) u.searchParams.delete('nouveau'); else u.searchParams.set('nouveau', '1');
     if (imp === 1) u.searchParams.delete('importance'); else u.searchParams.set('importance', imp === 3 ? 'majeures' : 'importantes');
     history.replaceState(null, '', u.pathname + u.search + u.hash);
   }
+  function marquerPuces() {      // « Tout » n'est allumé que si rien n'est filtré ; « Nouveautés » reste combinable avec une rubrique
+    puces.forEach(function (x) { var d = x.getAttribute('data-dom'); x.setAttribute('aria-pressed', d === dom && !(d === 'tous' && nouv) ? 'true' : 'false'); });
+    if (bNouv) bNouv.setAttribute('aria-pressed', nouv ? 'true' : 'false');
+  }
   function choisir(valeur, garder) {
     dom = valeur;
-    puces.forEach(function (x) { x.setAttribute('aria-pressed', x.getAttribute('data-dom') === dom ? 'true' : 'false'); });
+    if (dom === 'tous') nouv = false;        // « Tout » remet tout à zéro
+    marquerPuces();
+    filtrer();
+    if (garder) memoriser();
+  }
+  function nouveautes(valeur, garder) {
+    nouv = !!valeur;
+    marquerPuces();
     filtrer();
     if (garder) memoriser();
   }
@@ -1462,8 +1503,10 @@ JS_FILTRE = """<script>
   var rz = document.getElementById('th-reset'); if (rz) rz.addEventListener('click', function () { theme('', '', true); });
   puces.forEach(function (b) { b.addEventListener('click', function () { choisir(b.getAttribute('data-dom'), true); }); });
   imps.forEach(function (b) { b.addEventListener('click', function () { niveau(+b.getAttribute('data-imp'), true); }); });
+  if (bNouv) bNouv.addEventListener('click', function () { nouveautes(!nouv, true); });
   var q = new URLSearchParams(location.search), demande = q.get('domaine'), dImp = { importantes: 2, majeures: 3 }[q.get('importance')];
   if (dImp) niveau(dImp, false);
+  if (q.get('nouveau') === '1' && nbNouv) nouveautes(true, false);
   var dTh = q.get('theme'), bTh = dTh && document.querySelector('.th-b[data-theme="' + dTh + '"]');
   if (bTh) {
     theme(dTh, bTh.getAttribute('data-libelle'), false);
@@ -1500,11 +1543,17 @@ CSS_PAGE = """
   .filtres{ display:flex; align-items:center; flex-wrap:wrap; gap:10px 16px; margin:0 0 8px; }
   .puces{ display:flex; gap:8px; min-width:0; max-width:100%; overflow-x:auto; scrollbar-width:none; }
   .puces::-webkit-scrollbar{ display:none; }
-  .puce{ flex:none; font:inherit; font-size:.84rem; color:var(--paper-dim); background:var(--surface); border:1px solid var(--hairline); border-radius:99px;
+  .puce, .puce-new{ flex:none; font:inherit; font-size:.84rem; color:var(--paper-dim); background:var(--surface); border:1px solid var(--hairline); border-radius:99px;
     padding:7px 14px; min-height:36px; cursor:pointer; white-space:nowrap; transition:border-color .15s, color .15s; }
-  .puce:hover{ border-color:var(--gold); color:var(--paper); }
-  .puce[aria-pressed="true"]{ background:var(--gold); border-color:var(--gold); color:var(--ink); font-weight:600; }
-  .puce:focus-visible{ outline:2px solid var(--gold); outline-offset:2px; }
+  .puce:hover, .puce-new:hover{ border-color:var(--gold); color:var(--paper); }
+  .puce[aria-pressed="true"], .puce-new[aria-pressed="true"]{ background:var(--gold); border-color:var(--gold); color:var(--ink); font-weight:600; }
+  .puce:focus-visible, .puce-new:focus-visible{ outline:2px solid var(--gold); outline-offset:2px; }
+  .puce-new:not([aria-pressed="true"]){ border-color:var(--gold); color:var(--gold); }
+  .puce-new .n{ font-family:"JetBrains Mono",monospace; font-size:.72rem; margin-left:4px; opacity:.85; }
+  .puce-new[hidden]{ display:none; }
+  .nw-new{ display:none; font-family:"JetBrains Mono",monospace; font-size:.6rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase;
+    color:var(--ink); background:var(--gold); border-radius:4px; padding:2px 6px; white-space:nowrap; }
+  .nw.is-new .nw-new{ display:inline-block; }
   .puces{ flex:1 1 100%; }
   .imp-f{ display:flex; align-items:center; gap:0; flex:none; }
   .imp-l{ font-family:"JetBrains Mono",monospace; font-size:.66rem; letter-spacing:.08em; text-transform:uppercase; color:var(--paper-dim); margin-right:10px; }

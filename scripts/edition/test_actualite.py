@@ -216,6 +216,19 @@ class RenduTest(unittest.TestCase):
                         'class="puce" data-dom="tous"', 'data-sc="oui"', 'data-sc="non"', 'id="compteur"', "<main"):
             self.assertIn(attendu, page)
 
+    def test_badge_nouveau_et_filtre(self):
+        d = self.donnees()
+        ancien = a.construire_item(cand("vieux", "Un sujet apparu la veille et déjà connu des lecteurs ici"), PROCHAINS, ARCHIVES, "2026-12-05")
+        d["jours"]["2026-12-05"] = [ancien]
+        page = a.rendre_page(d)
+        self.assertIn('id="f-nouv"', page)                              # le filtre « Nouveautés »
+        self.assertIn('data-dernier="2026-12-06"', page)                # jour du dernier passage, repris par le navigateur
+        self.assertIn('class="nw-new">Nouveau<', page)
+        carte_ancienne = page[page.index('data-id="vieux"') - 400:page.index('data-id="vieux"')]
+        self.assertNotIn("is-new", carte_ancienne)                       # une actualité d'un passage antérieur n'est pas marquée
+        self.assertIn('data-passage="2026-12-05"', page)
+        self.assertRegex(page, r'class="nw[^"]* is-new" data-passage="2026-12-06"')
+
     def test_liens_externes_securises(self):
         self.assertIn('target="_blank" rel="noopener noreferrer"', a.rendre_page(self.donnees()))
 
