@@ -474,9 +474,9 @@ def lot(n, note_haute=5, date="2026-12-07", domaines=DOMS):
 
 class CompteurTest(unittest.TestCase):
     def test_compteur_dit_combien_ont_un_scenario(self):
-        items = lot(8)
-        items[5]["couverture"] = {"etat": "prevu", "date": "2026-12-09", "titre": "x"}
-        items[6]["couverture"] = {"etat": "traite", "date": "2026-08-01", "titre": "y"}      # plus de 30 jours : sans scénario
+        items = lot(a.NB_TOP + 3)
+        items[-1]["couverture"] = {"etat": "prevu", "date": "2026-12-09", "titre": "x"}
+        items[-2]["couverture"] = {"etat": "traite", "date": "2026-08-01", "titre": "y"}      # plus de 30 jours : sans scénario
         html = a.rendre_contenu({"genere_le": "2026-12-07", "sources": {}, "jours": {"2026-12-07": items}})
         self.assertIn("3 actualités, dont 1 sur Scénario", html)
         self.assertIn('Sur Scénario <span class="n">1</span>', html)
@@ -485,8 +485,8 @@ class CompteurTest(unittest.TestCase):
 
 class RepliTest(unittest.TestCase):
     def donnees(self, n):
-        """n actualités dans le fil, en plus des 5 du haut de page."""
-        return {"genere_le": "2026-12-07", "sources": {}, "jours": {"2026-12-07": lot(n + 5)}}
+        """n actualités dans le fil, en plus de celles du haut de page."""
+        return {"genere_le": "2026-12-07", "sources": {}, "jours": {"2026-12-07": lot(n + a.NB_TOP)}}
 
     def test_au_plus_huit_cartes_visibles_le_reste_replie(self):
         html = a.rendre_contenu(self.donnees(11))
@@ -543,13 +543,13 @@ class HautDePageTest(unittest.TestCase):
         self.assertEqual(a.cinq_plus_importantes(don)[0], [])
         self.assertNotIn('id="a-la-une"', a.rendre_contenu(don))
 
-    def test_deux_par_rubrique_au_plus(self):
-        items = [self.un(f"s{n}", "2026-12-09", note=5) for n in range(4)] + [self.un("e", "2026-12-09", note=1, dom="autre"),
-                                                                              self.un("f", "2026-12-09", note=1, dom="international"),
-                                                                              self.un("g", "2026-12-09", note=1, dom="tech-numerique")]
+    def test_trois_par_rubrique_au_plus(self):
+        autres = [d for d in DOMS if d != "sport"][:4]
+        items = [self.un(f"s{n}", "2026-12-09", note=5) for n in range(4)] + [
+            self.un(f"{d}{k}", "2026-12-09", note=1, dom=d) for d in autres for k in range(3)]
         top, _ = a.cinq_plus_importantes(self.d(*items))
-        self.assertEqual(sum(1 for i in top if i["domaine"] == "sport"), 2)
-        self.assertEqual(len(top), 5)
+        self.assertEqual(sum(1 for i in top if i["domaine"] == "sport"), a.MAX_TOP_PAR_RUBRIQUE)
+        self.assertEqual(len(top), a.NB_TOP)
 
     def test_plafond_levee_si_pas_assez_de_choix(self):
         top, _ = a.cinq_plus_importantes(self.d(*[self.un(f"s{n}", "2026-12-09") for n in range(4)]))
@@ -562,6 +562,24 @@ class HautDePageTest(unittest.TestCase):
         self.assertEqual(top[0]["id"], "b")
         self.assertNotIn("sans", [i["id"] for i in top])
 
+    def test_la_une_va_au_sujet_le_plus_repris_pas_au_scenario(self):
+        """Même note partout : le sujet repris par le plus de médias gagne, même sans scénario ; le scénario ne départage que les égalités."""
+        gros = self.un("gros", "2026-12-09", note=4, dom="international", medias=["m"] * 18, liens=[{"url": "u", "titre": "t", "source": "s"}])
+        lie = self.un("lie", "2026-12-09", note=4, dom="politique-institutions", medias=["m"] * 5, liens=[{"url": "v", "titre": "t", "source": "s"}],
+                      couverture={"etat": "traite", "date": "2026-12-01", "titre": "x"})
+        items = [lie, gros]
+        a.marquer_importance(items)
+        self.assertTrue(gros["une"])
+        self.assertFalse(lie["une"])
+        egal = [self.un("a", "2026-12-09", note=4, medias=["m"] * 5, liens=[{"url": "u", "titre": "t", "source": "s"}]),
+                self.un("b", "2026-12-09", note=4, medias=["m"] * 5, liens=[{"url": "v", "titre": "t", "source": "s"}],
+                        couverture={"etat": "traite", "date": "2026-12-01", "titre": "x"})]
+        a.marquer_importance(egal)
+        self.assertTrue(egal[1]["une"])
+
+    def test_plafond_de_medias(self):
+        self.assertEqual(a.couverture_medias({"medias": ["m"] * 40}), a.PLAFOND_MEDIAS)
+
     def test_pas_de_doublon_haut_et_fil(self):
         items = [self.un(f"i{n}", "2026-12-09", note=5 - n % 3, dom=DOMS[n % 8]) for n in range(14)]
         html = a.rendre_contenu(self.d(*items))
@@ -569,7 +587,7 @@ class HautDePageTest(unittest.TestCase):
             self.assertLessEqual(html.count(f'id="n-{it["id"]}"'), 1)
 
     def test_fil_classe_par_date_d_actualite_la_plus_recente_d_abord(self):
-        haut = [self.un(f"t{n}", "2026-12-09", note=5, dom=DOMS[n]) for n in range(5)]
+        haut = [self.un(f"t{n}", "2026-12-09", note=5, dom=DOMS[n % len(DOMS)]) for n in range(a.NB_TOP)]
         fil = [self.un("hier", "2026-12-08", note=1), self.un("auj", "2026-12-09", note=1), self.un("sam", "2026-12-06", note=1)]
         # l'actualité de passage « 9 décembre » peut porter une date plus ancienne : seul compte le jour de l'actualité
         html = a.rendre_contenu(self.d(*haut, *fil)).partition('id="le-reste"')[2]
@@ -757,6 +775,22 @@ class RelectureCoherenceTest(unittest.TestCase):
         j = self.juge({"v": {"ok": True}})
         a.relire_coherence(d, appel=j, journal=lambda *_: None)
         self.assertEqual(j.appels, [])
+
+class ArticlesDuSujetTest(unittest.TestCase):
+    def cand(self, titre, *titres):
+        return {"titre_brut": titre, "articles": [{"titre": t, "source": "S", "lien": "https://x.fr/" + str(i), "resume": ""} for i, t in enumerate(titres)]}
+
+    def test_articles_sans_rapport_dans_la_meme_langue_ne_sont_pas_montres(self):
+        c = self.cand("L'AfD au pouvoir : les nouveaux visages de l'extrême droite allemande en Saxe-Anhalt",
+                      "EN DIRECT, budget 2027 : le groupe RN ne votera pas les motions de censure déposées par la gauche",
+                      "Budget de la Sécu : le RN ne votera pas les premières motions de censure de la gauche")
+        self.assertEqual(a.articles_du_sujet(c), [])
+
+    def test_titre_francais_et_articles_anglais_gardent_l_article_d_origine(self):
+        c = self.cand("L'AfD au pouvoir : les nouveaux visages de l'extrême droite allemande en Saxe-Anhalt",
+                      "AfD takes power in Saxony: here is what the first far-right victory means for Germany",
+                      "What can Germany's far-right AfD do with its new power in the east?")
+        self.assertEqual(len(a.articles_du_sujet(c)), 2)
 
 
 if __name__ == "__main__":
