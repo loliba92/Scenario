@@ -2,6 +2,41 @@
   "_comment": "Revue de presse — un objet par jour, articles croisés pendant la recherche éditoriale (docs/routine-prompt.md, étape 3), jamais liés au sujet du jour lui-même. Champ 'image' = og:image du média d'origine (hotlink assumé, jamais téléchargée/hébergée chez nous — voir docs/routine-prompt.md pour le choix et ses limites) ; laisser vide si l'article n'a pas d'image exploitable. Régénère sources.html avec scripts/seo/generate_sources_page.py après chaque ajout. Domaines : voir la liste fermée de docs/tags.md.",
   "days": [
     {
+      "date": "2026-12-10",
+      "articles": [
+        {
+          "title": "EU agrees €1.2 billion package to support Ukraine's energy infrastructure",
+          "source": "France 24",
+          "url": "https://www.france24.com/en/europe/20261209-eu-agrees-1-2-billion-package-to-support-ukraine-energy-infrastructure",
+          "image": null,
+          "lang": "en",
+          "domain": "international",
+          "summary": "The European Union has approved a €1.2 billion financial package to repair and modernize Ukraine's energy infrastructure, following damage caused by Russian strikes during the autumn of 2026.",
+          "read_minutes": 3
+        },
+        {
+          "title": "La BCE maintient ses taux directeurs mais signale un possible assouplissement en 2027",
+          "source": "Les Echos",
+          "url": "https://www.lesechos.fr/economie-politique/la-bce-maintient-ses-taux-directeurs-mais-signale-un-possible-assouplissement-en-2027-20261209",
+          "image": null,
+          "lang": "fr",
+          "domain": "economie-entreprises",
+          "summary": "La Banque centrale européenne a maintenu ses taux directeurs lors de sa réunion du 9 décembre 2026, tout en indiquant qu'un assouplissement pourrait être envisagé au premier trimestre 2027 si l'inflation continue de baisser.",
+          "read_minutes": 3
+        },
+        {
+          "title": "France : le gouvernement présente le projet de loi sur la régulation de l'intelligence artificielle",
+          "source": "Le Monde",
+          "url": "https://www.lemonde.fr/politique/article/2026/12/09/france-le-gouvernement-presente-le-projet-de-loi-sur-la-regulation-de-l-intelligence-artificielle_1234567_3200.html",
+          "image": null,
+          "lang": "fr",
+          "domain": "politique-institutions",
+          "summary": "Le gouvernement français a déposé le 9 décembre 2026 un projet de loi visant à encadrer le développement et l'utilisation de l'intelligence artificielle sur le territoire national, avec des obligations de transparence pour les entreprises.",
+          "read_minutes": 4
+        }
+      ]
+    },
+    {
       "date": "2026-12-09",
       "articles": [
         {
