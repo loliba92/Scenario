@@ -212,7 +212,7 @@ class RenduTest(unittest.TestCase):
         self.assertNotIn("Pas de scénario", page)          # on ne signale que ce qui existe
         for attendu in ("Scénario en préparation pour le mercredi 9 décembre", "Sur Scénario", "Le reste de l&#x27;actualité",
                         "À la une", "Un test d&#x27;explication", 'rel="canonical" href="https://lesscenarios.fr/actualite.html"',
-                        "CollectionPage", "BreadcrumbList", '<time class="nw-date" datetime="2026-12-06">6 décembre</time>',
+                        "CollectionPage", "BreadcrumbList", '<time class="nw-age" datetime="2026-12-06" title="6 décembre">',
                         'class="puce" data-dom="tous"', 'data-sc="oui"', 'data-sc="non"', 'id="compteur"', "<main"):
             self.assertIn(attendu, page)
 
@@ -655,6 +655,35 @@ class SitemapTest(unittest.TestCase):
     def test_entree_absente_rien_ne_change(self):
         s = "<url><loc>https://lesscenarios.fr/autre.html</loc><lastmod>2026-12-01</lastmod></url>"
         self.assertEqual(a.maj_sitemap(s, "2026-12-06"), s)
+
+
+class PiedDeCarteTest(unittest.TestCase):
+    def test_le_lien_principal_est_un_media_de_reference(self):
+        liens = [{"source": "Toute l'Europe", "url": "https://a"}, {"source": "Libération", "url": "https://b"}, {"source": "Le Monde", "url": "https://c"}]
+        self.assertEqual(a.lien_principal(liens)["source"], "Le Monde")
+        self.assertEqual(a.lien_principal([{"source": "Inconnu", "url": "https://z"}])["source"], "Inconnu")
+
+    def test_anciennete(self):
+        auj = dt.date(2026, 12, 10)
+        f = lambda d: a.anciennete({"recent": d + "T08:00:00Z"}, auj)
+        self.assertEqual((f("2026-12-10"), f("2026-12-09"), f("2026-12-07")), ("aujourd'hui", "hier", "il y a 3 j"))
+        self.assertEqual(f("2026-11-20"), "20 novembre")
+
+    def test_pied_avec_lien_icone_age_et_bouton_partager_avec_libelle(self):
+        it = {"id": "x", "titre": "Un titre", "medias": ["Le Monde"], "recent": "2026-12-09T08:00:00Z", "date": "2026-12-09",
+              "liens": [{"source": "Le Monde", "url": "https://lemonde.fr/a", "titre": "t"}, {"source": "BBC", "url": "https://bbc.com/b", "titre": "t"}]}
+        h = a.pied_carte(it, it["liens"], dt.date(2026, 12, 10), True, "Un titre")
+        self.assertIn('class="nw-src-a" href="https://lemonde.fr/a"', h)
+        self.assertIn("hier", h)
+        self.assertIn("Aussi :", h)
+        self.assertIn(">Partager<", h)                      # libellé visible : l'icône seule ne suffit pas
+        self.assertIn('aria-label="Partager : Un titre"', h)
+
+    def test_pied_sans_lien_reste_partageable(self):
+        it = {"id": "x", "titre": "Un titre", "medias": ["Le Monde", "BBC"], "recent": "", "date": "", "liens": []}
+        h = a.pied_carte(it, [], dt.date(2026, 12, 10), True, "Un titre")
+        self.assertIn("Repris par Le Monde, BBC", h)
+        self.assertIn(">Partager<", h)
 
 
 class RelectureCoherenceTest(unittest.TestCase):
