@@ -822,6 +822,53 @@ class ArticlesDuSujetTest(unittest.TestCase):
         self.assertEqual(len(a.articles_du_sujet(c)), 2)
 
 
+class DoublonsTest(unittest.TestCase):
+    @staticmethod
+    def fiche(id_, titre, medias, jour="2026-12-10", **kw):
+        return {"id": id_, "titre": titre, "titre_fr": titre, "domaine": "culture-divertissement", "score": 90.0, "medias": medias, "date": jour,
+                "recent": f"{jour}T08:00:00Z", "note": 3, "en_clair": "Un résumé.", "extraits": [], "liens": [{"source": "S", "url": f"https://x.fr/{id_}", "titre": titre}],
+                "couverture": {"etat": "non", "raison": "fait"}, **kw}
+
+    def test_meme_fait_titre_deux_fois_est_fusionne(self):
+        a1 = self.fiche("k1", "Ginette Kolinka, survivante d'Auschwitz-Birkenau, est morte", ["Le Monde", "Libération"] + [f"m{i}" for i in range(11)])
+        a2 = self.fiche("k2", "Ginette Kolinka, rescapée et passeuse de mémoire, est morte à 101 ans", ["France Info", "Libération"] + [f"n{i}" for i in range(9)], jour="2026-12-09")
+        d = {"genere_le": "2026-12-10", "sources": {}, "jours": {"2026-12-10": [a1], "2026-12-09": [a2]}}
+        n = a.regrouper_doublons(d, appel=lambda p: {"groupes": [["k1", "k2"]]}, journal=lambda *_: None)
+        self.assertEqual(n, 1)
+        self.assertEqual(a2.get("doublon_de"), "k1")
+        self.assertIn("France Info", a1["medias"])
+        self.assertEqual(len(a1["medias"]), 14 + 9 - 0)       # médias réunis, « Libération » compté une fois
+        self.assertEqual([i["id"] for i in a.actualites_uniques(d)], ["k1"])
+
+    def test_deux_faits_sans_mot_commun_ne_sont_pas_fusionnes(self):
+        a1 = self.fiche("a", "La Fed relève ses taux", ["m"] * 5)
+        a2 = self.fiche("b", "Tempête sur la Bretagne", ["m"] * 4)
+        d = {"genere_le": "2026-12-10", "sources": {}, "jours": {"2026-12-10": [a1, a2]}}
+        self.assertEqual(a.regrouper_doublons(d, appel=lambda p: {"groupes": [["a", "b"]]}, journal=lambda *_: None), 0)
+        self.assertNotIn("doublon_de", a2)
+
+    def test_la_fiche_la_plus_reprise_est_gardee_et_devient_la_une(self):
+        petit = self.fiche("p", "La Fed relève ses taux directeurs", ["m"] * 3)
+        gros = self.fiche("g", "La Fed relève ses taux directeurs, Trump proteste", ["m"] * 12)
+        d = {"genere_le": "2026-12-10", "sources": {}, "jours": {"2026-12-10": [petit, gros]}}
+        a.regrouper_doublons(d, appel=lambda p: {"groupes": [["p", "g"]]}, journal=lambda *_: None)
+        a.marquer_importance(d["jours"]["2026-12-10"])
+        self.assertEqual(petit.get("doublon_de"), "g")
+        self.assertTrue(gros["une"])
+        self.assertFalse(petit["une"])
+
+    def test_panne_ou_reponse_incoherente_ne_change_rien(self):
+        a1 = self.fiche("a", "La Fed relève ses taux", ["m"] * 5)
+        a2 = self.fiche("b", "La Fed relève ses taux directeurs", ["m"] * 4)
+        d = {"genere_le": "2026-12-10", "sources": {}, "jours": {"2026-12-10": [a1, a2]}}
+
+        def panne(p):
+            raise RuntimeError("hors service")
+        self.assertEqual(a.regrouper_doublons(d, appel=panne, journal=lambda *_: None), 0)
+        self.assertEqual(a.regrouper_doublons(d, appel=lambda p: {"groupes": [["a", "inconnu"], "n'importe quoi", ["a"]]}, journal=lambda *_: None), 0)
+        self.assertNotIn("doublon_de", a2)
+
+
 if __name__ == "__main__":
     unittest.main()
 

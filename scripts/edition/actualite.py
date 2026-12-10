@@ -459,7 +459,7 @@ def marquer_importance(items: list[dict], forcee: str | None = None) -> None:
         it["importance"] = "haute" if (it.get("note", 0) >= 4 or it.get("score", 0) >= 80
                                        or (etat in ("prevu", "traite") and it.get("liens"))) else "normale"
         it["une"] = False
-    candidats = [it for it in items if it.get("liens") and not it.get("incoherent")]
+    candidats = [it for it in items if it.get("liens") and not it.get("incoherent") and not it.get("doublon_de")]
     choisi = next((it for it in candidats if forcee and it["id"] == forcee), None)
     if not choisi and candidats:
         choisi = max(candidats, key=lambda it: (it["importance"] == "haute", poids(it)))
@@ -916,6 +916,79 @@ def relire_coherence(donnees: dict, appel=None, appel_explication=None, appel_ve
     return bilan
 
 
+# ---------------------------------------------------------------- doublons
+
+def prompt_doublons(lot: list[dict]) -> str:
+    lignes = "\n".join(f"- {it['id']} | {it.get('titre_fr') or it['titre']}" for it in lot)
+    return (
+        "Voici des titres d'actualité des derniers jours. Regroupe ceux qui rapportent EXACTEMENT le même fait (même événement, même annonce, "
+        "même décès, même décision), même si les mots des titres diffèrent (exemple : « La Fed relève ses taux » et « La Réserve fédérale américaine "
+        "relève ses taux d'intérêt » sont le même fait). Ne regroupe PAS deux faits distincts sur un même sujet (exemple : le vote d'un budget et la "
+        "motion de censure qui suit sont deux faits). Au moindre doute, ne regroupe pas.\n\n"
+        'Réponds par un JSON : {"groupes": [["id1", "id2"], ["id3", "id4", "id5"]]} avec seulement les groupes d\'au moins deux fiches, '
+        "les id recopiés à l'identique ; {\"groupes\": []} s'il n'y a aucun doublon.\n\nTITRES :\n" + lignes)
+
+
+def regrouper_doublons(donnees: dict, appel=None, journal=print) -> int:
+    """Une même nouvelle titrée de deux façons (« La Fed… » / « La Réserve fédérale… ») ne compte qu'une fois : la fiche la plus reprise
+    est gardée et reçoit les médias et les articles des autres ; les autres sont marquées `doublon_de` et ne sont plus montrées ni comptées.
+    Garde : deux titres regroupés doivent partager au moins un mot de 4 lettres. Renvoie le nombre de fiches fusionnées ; ne lève jamais."""
+    jours = sorted(donnees["jours"], reverse=True)[:JOURS_RELUS]
+    cible = [it for j in jours for it in donnees["jours"][j] if not it.get("incoherent") and not it.get("doublon_de") and (it.get("titre_fr") or it.get("titre"))]
+    if len(cible) < 2:
+        return 0
+    if appel is None:
+        cle = os.environ.get("OPENROUTER_API_KEY")
+        if not cle:
+            return 0
+        try:
+            appel = _appel_modele(MODELE_VERIF, cle)
+        except Exception as err:        # noqa: BLE001
+            journal(f"Recherche de doublons ignorée ({type(err).__name__})")
+            return 0
+    rep = None
+    for essai in (1, 2):
+        try:
+            rep = appel(prompt_doublons(cible))
+            break
+        except Exception as err:        # noqa: BLE001 — jamais bloquant
+            if essai == 2:
+                journal(f"Recherche de doublons ignorée ({type(err).__name__}: {str(err)[:80]})")
+    if rep is None:
+        return 0
+    par_id = {it["id"]: it for it in cible}
+    fusionnees = 0
+    for groupe in (rep or {}).get("groupes", []):
+        if not isinstance(groupe, list):
+            continue
+        membres = []
+        for i in groupe:
+            it = par_id.get(str(i))
+            if it is not None and it not in membres:
+                membres.append(it)
+        membres = membres[:5]
+        if len(membres) < 2:
+            continue
+        mots = lambda it: {m for m in norm(it.get("titre_fr") or it["titre"]).split() if len(m) >= 4}
+        membres = [it for it in membres if it is membres[0] or any(mots(it) & mots(o) for o in membres if o is not it)]       # garde : un mot en commun
+        if len(membres) < 2:
+            continue
+        gardee = max(membres, key=lambda it: (len(it.get("medias") or []), it.get("recent") or ""))
+        for it in membres:
+            if it is gardee:
+                continue
+            gardee["medias"] = sorted(set(gardee.get("medias") or []) | set(it.get("medias") or []))
+            vus = {l.get("url") for l in gardee.get("liens") or []}
+            gardee["liens"] = (gardee.get("liens") or []) + [l for l in it.get("liens") or [] if l.get("url") not in vus]
+            gardee["liens"] = gardee["liens"][:MAX_LIENS]
+            gardee["note"] = max(gardee.get("note") or 0, it.get("note") or 0) or gardee.get("note")
+            it["doublon_de"] = gardee["id"]
+            fusionnees += 1
+            journal(f"Doublon fusionné : {(it.get('titre_fr') or it['titre'])[:60]} → {(gardee.get('titre_fr') or gardee['titre'])[:60]}")
+    journal(f"Doublons : {fusionnees} fiche(s) fusionnée(s)")
+    return fusionnees
+
+
 def classer_themes(donnees: dict, avec_modele: bool = True, ecrire: bool = True, appel=None) -> tuple[dict, dict]:
     """Classe chaque actualité dans un thème (modèle, puis mots-clés à défaut), crée les thèmes nouveaux au registre et met à jour le
     décompte quotidien data/themes.json. Un même sujet vu plusieurs jours n'est classé qu'une fois. Ne lève jamais.
@@ -1341,7 +1414,7 @@ def actualites_uniques(donnees: dict) -> list[dict]:
     vus, out = {}, []
     for j in sorted(donnees["jours"], reverse=True):
         for it in donnees["jours"][j]:
-            if it.get("incoherent"):          # relecture de cohérence : une fiche écartée n'est ni montrée ni comptée
+            if it.get("incoherent") or it.get("doublon_de"):          # fiche écartée (relecture) ou doublon d'une autre : ni montrée ni comptée
                 continue
             if it["id"] in vus:
                 vus[it["id"]]["note"] = max(vus[it["id"]].get("note") or 0, it.get("note") or 0) or vus[it["id"]].get("note")
@@ -1998,6 +2071,7 @@ def main(argv=None) -> int:
         print(f"Explications obtenues : {n}")
     if not args.sans_modele and not args.dry_run:
         relire_coherence(donnees)                                         # titre, résumé et articles parlent-ils du même événement ?
+        regrouper_doublons(donnees)                                       # un même fait titré de deux façons ne compte qu'une fois
         marquer_importance(donnees["jours"].get(donnees["genere_le"], []), une_forcee())      # « À la une » recalculée sans les fiches écartées
     toujours_un_resume(donnees)
     histo_themes, registre_themes = classer_themes(donnees, avec_modele=not args.sans_modele and not args.dry_run, ecrire=not args.dry_run)
