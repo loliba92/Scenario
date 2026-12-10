@@ -109,6 +109,19 @@ class AuditAssociationsTest(unittest.TestCase):
 
 
 class HistoriqueTest(unittest.TestCase):
+    def test_doublon_et_fiche_ecartee_survivent_au_passage_suivant(self):
+        v = veille(candidats=[cand("fr"), cand("en", "Highway tunnel fire in China kills 26", rang=2), cand("zz", "Autre sujet sans rapport", rang=3)])
+        d1 = a.fusionner({}, v, ARCHIVES)
+        f = {i["id"]: i for i in d1["jours"]["2026-12-06"]}
+        f["en"]["doublon_de"] = "fr"
+        f["zz"]["incoherent"] = "article hors sujet"
+        d2 = a.fusionner(d1, v, ARCHIVES)
+        g = {i["id"]: i for i in d2["jours"]["2026-12-06"]}
+        self.assertEqual(g["en"].get("doublon_de"), "fr")
+        self.assertEqual(g["zz"].get("incoherent"), "article hors sujet")
+        self.assertFalse(g["fr"].get("doublon_de"))
+        self.assertTrue(set(f["en"]["medias"]) <= set(g["fr"]["medias"]))      # la fiche gardée reçoit de nouveau les médias du doublon
+
     def test_tout_ce_qui_est_detecte_est_garde(self):
         v = veille(candidats=[cand("fr"), cand("en", "Highway tunnel fire in China kills 26", rang=2),
                               cand("seul", medias=("Le Monde",), motif="porte 1 : 1 média seulement", rang=3)])
