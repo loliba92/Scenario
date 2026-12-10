@@ -158,6 +158,11 @@ Variety|https://variety.com/feed/|actu|C|en|US
 The Hollywood Reporter|https://www.hollywoodreporter.com/feed/|actu|C|en|US
 Rolling Stone|https://www.rollingstone.com/feed/|actu|C|en|US
 Pitchfork|https://pitchfork.com/feed/feed-news/rss|actu|C|en|US
+# --- Ajout du 10 décembre 2026 : blogs d'opinion et d'analyse (liste du propriétaire, flux testés) ---
+Les Crises|https://feeds.feedburner.com/les-crises-fr|fond|GE|fr|FR
+Slate.fr|https://www.slate.fr/rss.xml|actu|T|fr|FR
+Eurotopics (revue de presse européenne)|https://www.eurotopics.net/export/fr/rss.xml|fond|GE|fr|EU
+Blogs du Monde diplomatique|https://blog.mondediplo.net/spip.php?page=backend|fond|G|fr|FR
 # --- Ajouts du 9 décembre 2026 : liste du propriétaire (tech, numérique, économie), flux testés ---
 Le Monde — en continu|https://www.lemonde.fr/rss/en_continu.xml|actu|T|fr|FR
 Next (ex-Next INpact)|https://next.ink/feed|actu|SU|fr|FR
