@@ -155,10 +155,11 @@ def est_ambigu(titre: str, resume: str = "", domaine: str = "") -> bool:
     return (lu["n_on"] > 0 and lu["n_off"] > 0) or (lu["n_on"] + lu["n_off"] == 0 and lu["portee"] == 2)
 
 
-# --- Avis du modèle, uniquement pour les cas ambigus (décision du propriétaire, 11 décembre 2026) ---
+# --- Avis du modèle sur tous les sujets du périmètre, mots-clés en secours (décision du propriétaire, 11 décembre 2026) ---
 MODELE = "deepseek/deepseek-v4-flash"     # modèle par défaut du dépôt (CLAUDE.md) ; jamais Claude par défaut
 CACHE_IA = ROOT / "data" / "climat-ia.json"
-MAX_PAR_PASSAGE = 40                      # garde-fou de coût : au plus 40 sujets soumis au modèle par passage
+MAX_PAR_PASSAGE = 100                     # garde-fou de coût : au plus 100 sujets soumis au modèle par passage (≈ 0,01 $)
+CORRECTIONS = ROOT / "data" / "climat-corrections.json"   # sens imposé à la main : {"id-du-sujet": "on" | "off" | "neutre"}
 TAILLE_LOT = 20
 
 
@@ -166,8 +167,9 @@ def _empreinte(it: dict) -> str:
     return hashlib.sha1(f"{it.get('titre_fr') or it.get('titre')}|{it.get('en_clair') or ''}".encode()).hexdigest()[:12]
 
 
-def _ambigu_fiche(it: dict) -> bool:
-    return est_ambigu(it.get("titre_fr") or it.get("titre") or "", it.get("en_clair") or "", it.get("domaine") or "")
+def _eligible_fiche(it: dict) -> bool:
+    """Le sujet touche les marchés ou la géopolitique (et n'est pas un sujet de science, de sport ou de culture sans ancrage marché)."""
+    return _lire(it.get("titre_fr") or it.get("titre") or "", it.get("en_clair") or "", it.get("domaine") or "")["portee"] > 0
 
 
 def prompt_ia(lot: list[dict]) -> str:
@@ -180,11 +182,11 @@ def prompt_ia(lot: list[dict]) -> str:
 
 
 def trancher(fiches: list[dict], cache: dict, appel, journal=print) -> int:
-    """Demande au modèle le sens des cas ambigus encore inconnus (une seule fois par sujet : le verdict est gardé dans `cache`).
+    """Demande au modèle le sens des sujets du périmètre encore inconnus (une seule fois par sujet : le verdict est gardé dans `cache`).
     Renvoie le nombre de verdicts obtenus. Ne lève jamais : un échec laisse la lecture par mots-clés."""
     vus, a_faire = set(), []
     for it in fiches:
-        if it["id"] in vus or cache.get(it["id"], {}).get("empreinte") == _empreinte(it) or not _ambigu_fiche(it):
+        if it["id"] in vus or cache.get(it["id"], {}).get("empreinte") == _empreinte(it) or not _eligible_fiche(it):
             continue
         vus.add(it["id"])
         a_faire.append(it)
@@ -206,18 +208,23 @@ def trancher(fiches: list[dict], cache: dict, appel, journal=print) -> int:
     return obtenus
 
 
-def classer(fiches: list[dict], cache: dict | None = None) -> int:
-    """Pose `climat` sur chaque fiche (recalculé à chaque passage : le calcul est instantané et gratuit). Pour un cas ambigu dont le modèle
-    a déjà donné son avis (`cache`), cet avis l'emporte. Renvoie le nombre de fiches classées."""
+def classer(fiches: list[dict], cache: dict | None = None, corrections: dict | None = None) -> int:
+    """Pose `climat` sur chaque fiche (recalculé à chaque passage, sans coût). Priorité : correction manuelle, puis avis du modèle déjà
+    obtenu (`cache`), puis lecture par mots-clés. Un avis « neutre » met le sujet hors score. Renvoie le nombre de fiches classées."""
     n = 0
     for it in fiches:
         titre, resume, dom = it.get("titre_fr") or it.get("titre") or "", it.get("en_clair") or "", it.get("domaine") or ""
+        lu = _lire(titre, resume, dom)
         r = sens_du_texte(titre, resume, dom)
         it.pop("climat_ia", None)
+        it.pop("climat_manuel", None)
+        manuel = (corrections or {}).get(it.get("id"))
         avis = (cache or {}).get(it.get("id"), {})
-        if avis.get("empreinte") == _empreinte(it) and est_ambigu(titre, resume, dom):
+        if manuel in ("on", "off", "neutre"):
+            it["climat_manuel"] = True
+            r = None if manuel == "neutre" else {"sens": manuel, "portee": lu["portee"] or 1, "facteur": "correction manuelle"}
+        elif avis.get("empreinte") == _empreinte(it) and lu["portee"] > 0:
             it["climat_ia"] = True
-            lu = _lire(titre, resume, dom)
             r = None if avis["sens"] == "neutre" else {"sens": avis["sens"], "portee": lu["portee"], "facteur": "avis du modèle"}
         if r:
             it["climat"] = r
@@ -273,20 +280,24 @@ def mettre_a_jour(donnees: dict, journal=print, ecrire: bool = True, chemin: Pat
             cache = json.loads(fichier_ia.read_text(encoding="utf-8")) if fichier_ia.exists() else {}
         except (OSError, ValueError):
             cache = {}
-        if appel is not None:                           # avis du modèle : uniquement pour les cas ambigus, une fois par sujet, sur les 3 derniers jours
+        try:
+            corrections = json.loads(CORRECTIONS.read_text(encoding="utf-8")) if chemin_ia is None and CORRECTIONS.exists() else {}
+        except (OSError, ValueError):
+            corrections = {}
+        if appel is not None:                           # avis du modèle sur les sujets du périmètre, une fois par sujet, sur les 3 derniers jours
             recents = [it for j in sorted(donnees["jours"])[-3:] for it in donnees["jours"][j] if not it.get("incoherent") and not it.get("doublon_de")]
             n_ia = trancher(recents, cache, appel, journal)
             if n_ia:
-                journal(f"Climat des nouvelles : avis du modèle sur {n_ia} sujet(s) ambigus")
+                journal(f"Climat des nouvelles : avis du modèle sur {n_ia} sujet(s)")
                 if ecrire:
                     fichier_ia.write_text(json.dumps(cache, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
         for j in donnees["jours"]:                      # l'étiquette « risk on / risk off » de chaque carte suit toujours le lexique actuel
-            classer([it for it in donnees["jours"][j] if not it.get("incoherent") and not it.get("doublon_de")], cache)
+            classer([it for it in donnees["jours"][j] if not it.get("incoherent") and not it.get("doublon_de")], cache, corrections)
         a_calculer = [j for j in sorted(donnees["jours"]) if j == jour or (j < jour and j not in histo["jours"])]
         du_jour = None
         for j in a_calculer:
             fiches = [it for it in donnees["jours"].get(j, []) if not it.get("incoherent") and not it.get("doublon_de")]
-            n = classer(fiches, cache)
+            n = classer(fiches, cache, corrections)
             res = calculer(fiches)
             if res is None:
                 if j == jour:

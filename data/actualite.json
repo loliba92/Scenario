@@ -282,8 +282,9 @@
     "climat": {
      "sens": "off",
      "portee": 2,
-     "facteur": "trafic de puces"
-    }
+     "facteur": "avis du modèle"
+    },
+    "climat_ia": true
    },
    {
     "id": "une-attaque-massive-ukrainienne-fait-au-moins-huit-morts-et-",
@@ -336,8 +337,9 @@
     "climat": {
      "sens": "off",
      "portee": 1,
-     "facteur": "conflit, attaque, missile"
-    }
+     "facteur": "avis du modèle"
+    },
+    "climat_ia": true
    },
    {
     "id": "des-declarations-ingrates-l-accusation-de-rubio-apres-les-pr",
@@ -393,7 +395,13 @@
     "importance": "haute",
     "une": false,
     "en_clair": "Le chef de la diplomatie américaine Marco Rubio a qualifié mercredi d'« ingrates » de récentes déclarations du président ukrainien Volodymyr Zelensky, s'interrogeant sur l'engagement américain par rapport à l'Ukraine apr",
-    "resume_source": true
+    "resume_source": true,
+    "climat": {
+     "sens": "off",
+     "portee": 1,
+     "facteur": "avis du modèle"
+    },
+    "climat_ia": true
    },
    {
     "id": "en-israel-gadi-eisenkot-s-apprete-a-tourner-la-page-netanyah",
@@ -460,11 +468,7 @@
     "theme_origine": "modele",
     "importance": "haute",
     "une": true,
-    "climat": {
-     "sens": "on",
-     "portee": 1,
-     "facteur": "accord"
-    }
+    "climat_ia": true
    },
    {
     "id": "budget-de-la-securite-sociale-sebastien-lecornu-declenche-le",
@@ -515,8 +519,9 @@
     "climat": {
      "sens": "off",
      "portee": 2,
-     "facteur": "49.3, censure"
-    }
+     "facteur": "avis du modèle"
+    },
+    "climat_ia": true
    },
    {
     "id": "la-nasa-devoile-les-premieres-images-impressionnantes-du-tel",
@@ -738,8 +743,9 @@
     "climat": {
      "sens": "off",
      "portee": 2,
-     "facteur": "cyberattaque"
-    }
+     "facteur": "avis du modèle"
+    },
+    "climat_ia": true
    },
    {
     "id": "ginette-kolinka-survivante-du-camp-d-extermination-d-auschwi",
@@ -862,8 +868,9 @@
     "climat": {
      "sens": "off",
      "portee": 1,
-     "facteur": "attaque, attentat"
-    }
+     "facteur": "avis du modèle"
+    },
+    "climat_ia": true
    },
    {
     "id": "accord-europeen-pour-la-creation-de-l-euro-numerique-une-alt",
@@ -915,11 +922,7 @@
     "theme_v": 3,
     "importance": "haute",
     "une": false,
-    "climat": {
-     "sens": "on",
-     "portee": 2,
-     "facteur": "accord, feu vert"
-    }
+    "climat_ia": true
    },
    {
     "id": "confiscating-the-commons-part-2-the-androidification-of-open",
@@ -1467,8 +1470,9 @@
     "climat": {
      "sens": "off",
      "portee": 2,
-     "facteur": "attaque, cyberattaque"
-    }
+     "facteur": "avis du modèle"
+    },
+    "climat_ia": true
    },
    {
     "id": "google-cloud-ouvre-son-agent-gemini-aux-modeles-d-anthropic-",
@@ -1865,8 +1869,9 @@
     "climat": {
      "sens": "off",
      "portee": 2,
-     "facteur": "49.3"
-    }
+     "facteur": "avis du modèle"
+    },
+    "climat_ia": true
    },
    {
     "id": "en-direct-budget-2027-suivez-la-journee-politique-en-france-a-la-veille-de-l-exa",
@@ -1892,8 +1897,9 @@
     "climat": {
      "sens": "off",
      "portee": 2,
-     "facteur": "censure"
-    }
+     "facteur": "avis du modèle"
+    },
+    "climat_ia": true
    }
   ],
   "2026-12-09": [
@@ -1971,8 +1977,9 @@
     "climat": {
      "sens": "off",
      "portee": 2,
-     "facteur": "releve ses taux, augmente ses taux"
-    }
+     "facteur": "avis du modèle"
+    },
+    "climat_ia": true
    },
    {
     "id": "ultra-orthodox-party-joins-eisenkot-s-coalition-a-day-before",
@@ -2194,11 +2201,7 @@
     "theme": "Proche-Orient",
     "theme_origine": "modele",
     "coherence": "1bca6791013f",
-    "climat": {
-     "sens": "on",
-     "portee": 1,
-     "facteur": "accord"
-    }
+    "climat_ia": true
    },
    {
     "id": "rdc-l-escalade-de-la-violence-rend-presque-impossible-la-lut",
@@ -2257,8 +2260,9 @@
     "climat": {
      "sens": "off",
      "portee": 1,
-     "facteur": "attaque, escalade"
-    }
+     "facteur": "avis du modèle"
+    },
+    "climat_ia": true
    },
    {
     "id": "anthropic-et-openai-accelerent-leur-migration-post-quantique",
@@ -2420,8 +2424,9 @@
     "climat": {
      "sens": "off",
      "portee": 2,
-     "facteur": "trafic de puces"
-    }
+     "facteur": "avis du modèle"
+    },
+    "climat_ia": true
    },
    {
     "id": "u-s-house-passes-short-term-funding-bill-to-avert-government",
@@ -2663,8 +2668,9 @@
     "climat": {
      "sens": "off",
      "portee": 1,
-     "facteur": "attaque, frappe"
-    }
+     "facteur": "avis du modèle"
+    },
+    "climat_ia": true
    },
    {
     "id": "la-figure-de-la-gauche-americaine-alexandria-ocasio-cortez-c",
@@ -2795,8 +2801,9 @@
     "climat": {
      "sens": "off",
      "portee": 1,
-     "facteur": "guerre"
-    }
+     "facteur": "avis du modèle"
+    },
+    "climat_ia": true
    },
    {
     "id": "tesla-et-spacex-abandonnent-leur-projet-de-fusion-faute-d-ac",
@@ -3105,7 +3112,13 @@
     "theme_v": 3,
     "theme": "Intelligence artificielle",
     "theme_origine": "modele",
-    "coherence": "75b0c0255a92"
+    "coherence": "75b0c0255a92",
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "portee": 2,
+     "facteur": "avis du modèle"
+    }
    },
    {
     "id": "a-csiro-report-is-being-used-to-claim-renewable-energy-will-",
@@ -3188,11 +3201,7 @@
     "theme": "",
     "theme_origine": "modele",
     "coherence": "9ce47a5f73e6",
-    "climat": {
-     "sens": "off",
-     "portee": 2,
-     "facteur": "fined!, breach"
-    }
+    "climat_ia": true
    },
    {
     "id": "iran-government-shutdown-over-gas-shortage-and-flu-outbreak",
@@ -3251,8 +3260,9 @@
     "climat": {
      "sens": "off",
      "portee": 2,
-     "facteur": "crise, penurie"
-    }
+     "facteur": "avis du modèle"
+    },
+    "climat_ia": true
    },
    {
     "id": "quantum-entanglement-between-free-electrons-and-photons-gene",
@@ -3558,8 +3568,9 @@
     "climat": {
      "sens": "off",
      "portee": 2,
-     "facteur": "effondr, chute"
-    }
+     "facteur": "avis du modèle"
+    },
+    "climat_ia": true
    },
    {
     "id": "microsoft-exchange-une-faille-zero-day-critique-activement-e",
@@ -3616,8 +3627,9 @@
     "climat": {
      "sens": "off",
      "portee": 2,
-     "facteur": "zero-day"
-    }
+     "facteur": "avis du modèle"
+    },
+    "climat_ia": true
    },
    {
     "id": "pourquoi-le-co-t-des-catastrophes-naturelles-en-france-a-att",
@@ -3660,11 +3672,7 @@
     "theme": "Climat et météo",
     "theme_origine": "modele",
     "coherence": "8eab974b4554",
-    "climat": {
-     "sens": "on",
-     "portee": 2,
-     "facteur": "record"
-    }
+    "climat_ia": true
    },
    {
     "id": "football-philippe-clement-ancien-entra-neur-de-l-as-monaco-a",
@@ -3825,8 +3833,9 @@
     "climat": {
      "sens": "off",
      "portee": 2,
-     "facteur": "deficit"
-    }
+     "facteur": "avis du modèle"
+    },
+    "climat_ia": true
    },
    {
     "id": "budget-2027-sebastien-lecornu-entame-son-marathon-de-49-3-en-esperant-echapper-a",
@@ -3854,8 +3863,9 @@
     "climat": {
      "sens": "off",
      "portee": 2,
-     "facteur": "49.3, censure"
-    }
+     "facteur": "avis du modèle"
+    },
+    "climat_ia": true
    }
   ],
   "2026-12-08": [
@@ -3942,8 +3952,9 @@
     "climat": {
      "sens": "off",
      "portee": 1,
-     "facteur": "extreme droite, populiste"
-    }
+     "facteur": "avis du modèle"
+    },
+    "climat_ia": true
    },
    {
     "id": "la-nasa-devoile-les-premieres-images-du-telescope-roman-char",
@@ -4121,11 +4132,7 @@
     "theme": "Extrême droite en Europe",
     "theme_origine": "modele",
     "coherence": "1c608afe670b",
-    "climat": {
-     "sens": "off",
-     "portee": 1,
-     "facteur": "extreme droite"
-    }
+    "climat_ia": true
    },
    {
     "id": "chute-de-bachar-el-assad-deux-ans-plus-tard-la-place-de-la-s",
@@ -4185,8 +4192,9 @@
     "climat": {
      "sens": "off",
      "portee": 2,
-     "facteur": "chute"
-    }
+     "facteur": "avis du modèle"
+    },
+    "climat_ia": true
    },
    {
     "id": "trump-threatens-troops-and-ukraine-aid-cuts-if-government-sh",
@@ -4239,8 +4247,9 @@
     "climat": {
      "sens": "off",
      "portee": 2,
-     "facteur": "shutdown"
-    }
+     "facteur": "avis du modèle"
+    },
+    "climat_ia": true
    },
    {
     "id": "en-rdc-l-oms-alerte-sur-l-impossibilite-de-contenir-ebola-fa",
@@ -4556,12 +4565,12 @@
     "theme": "",
     "theme_origine": "modele",
     "coherence": "e126e6398a68",
-    "climat_ia": true,
     "climat": {
      "sens": "off",
      "portee": 2,
      "facteur": "avis du modèle"
-    }
+    },
+    "climat_ia": true
    },
    {
     "id": "philip-lane-chef-economiste-de-la-bce-une-intervention-de-la",
@@ -4603,8 +4612,9 @@
     "climat": {
      "sens": "off",
      "portee": 2,
-     "facteur": "hausse des taux"
-    }
+     "facteur": "avis du modèle"
+    },
+    "climat_ia": true
    },
    {
     "id": "openai-claims-breakthrough-on-century-old-mathematics-questi",
@@ -4704,8 +4714,9 @@
     "climat": {
      "sens": "off",
      "portee": 2,
-     "facteur": "conflit"
-    }
+     "facteur": "avis du modèle"
+    },
+    "climat_ia": true
    },
    {
     "id": "trump-doj-memo-justifies-using-tiktok-settlement-funds-to-pa",
@@ -4759,10 +4770,11 @@
     "theme_origine": "modele",
     "coherence": "10b3079c1293",
     "climat": {
-     "sens": "on",
+     "sens": "off",
      "portee": 2,
-     "facteur": "accord"
-    }
+     "facteur": "avis du modèle"
+    },
+    "climat_ia": true
    },
    {
     "id": "faut-il-defier-trump-ou-chercher-un-compromis-le-dilemme-des",
@@ -4991,11 +5003,7 @@
     "theme": "Extrême droite en Europe",
     "theme_origine": "modele",
     "coherence": "b95c404376fd",
-    "climat": {
-     "sens": "off",
-     "portee": 2,
-     "facteur": "deficit"
-    }
+    "climat_ia": true
    },
    {
     "id": "projet-starmind-les-scientifiques-s-organisent-pour-empecher",
@@ -5603,11 +5611,7 @@
     "theme": "Ukraine et Russie",
     "theme_origine": "modele",
     "coherence": "08b76ca242e0",
-    "climat": {
-     "sens": "off",
-     "portee": 2,
-     "facteur": "sanction, sanctions!"
-    }
+    "climat_ia": true
    },
    {
     "id": "presidentielle-2027-david-lisnard-rebat-les-cartes-de-la-primaire-sauvage-a-droi",
@@ -5657,8 +5661,9 @@
     "climat": {
      "sens": "off",
      "portee": 2,
-     "facteur": "49.3"
-    }
+     "facteur": "avis du modèle"
+    },
+    "climat_ia": true
    },
    {
     "id": "le-rn-ne-censurera-probablement-pas-le-budget-2027-les-discussions-entre-le-ps-e",
@@ -5682,11 +5687,7 @@
     "theme": "Budget de la France",
     "theme_origine": "modele",
     "coherence": "ca929e1f81a5",
-    "climat": {
-     "sens": "off",
-     "portee": 2,
-     "facteur": "bloque, censure"
-    }
+    "climat_ia": true
    },
    {
     "id": "mouvement-lyceen-de-paris-a-grenoble-les-derniers-foyers-de-mobilisation-sous-ha",
@@ -5713,8 +5714,9 @@
     "climat": {
      "sens": "off",
      "portee": 1,
-     "facteur": "tension"
-    }
+     "facteur": "avis du modèle"
+    },
+    "climat_ia": true
    }
   ],
   "2026-12-06": [

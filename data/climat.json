@@ -90,34 +90,34 @@
    "variation": -2
   },
   "2026-12-10": {
-   "score": 32,
+   "score": 4,
    "etiquette": "Prudence",
-   "nb": 9,
+   "nb": 8,
    "cote": "off",
    "facteurs": [
     {
      "id": "l-europe-nouvelle-plaque-tournante-du-trafic-de-puces",
      "titre": "L'Europe, nouvelle plaque tournante du trafic de puces ?",
      "sens": "off",
-     "facteur": "trafic de puces",
-     "part": 25
+     "facteur": "avis du modèle",
+     "part": 32
     },
     {
      "id": "le-president-colombien-aurait-echappe-a-un-attentat-au-drone",
      "titre": "Le président colombien aurait échappé à un attentat au drone visant son hélicoptère",
      "sens": "off",
-     "facteur": "attaque, attentat",
-     "part": 12
+     "facteur": "avis du modèle",
+     "part": 15
     },
     {
      "id": "no-timeline-for-return-of-online-shopping-at-australia-s-lar",
      "titre": "Pas de date pour le retour des achats en ligne chez le plus grand supermarché australien après une cyberattaque",
      "sens": "off",
-     "facteur": "cyberattaque",
-     "part": 10
+     "facteur": "avis du modèle",
+     "part": 13
     }
    ],
-   "variation": 22
+   "variation": -6
   }
  }
 }

@@ -104,45 +104,53 @@ class AnglaisTest(unittest.TestCase):
         self.assertEqual(c.sens_du_texte("Microsoft Exchange : une faille zero-day critique")["sens"], "off")
 
 
-class AmbiguTest(unittest.TestCase):
+class AvisDuModeleTest(unittest.TestCase):
     def fiche(self, titre, resume="", dom="economie-entreprises", i="a"):
         return {"id": i, "titre": titre, "en_clair": resume, "domaine": dom, "medias": ["A", "B"]}
 
-    def test_mots_on_et_off_ensemble_sont_ambigus(self):
-        self.assertTrue(c.est_ambigu("Accord signé sous la menace de droits de douane"))
-
-    def test_sujet_de_marches_sans_mot_de_sens_est_ambigu(self):
-        self.assertTrue(c.est_ambigu("RBA : la banque centrale maintient ses taux"))
-
-    def test_cas_clair_n_est_pas_ambigu(self):
-        self.assertFalse(c.est_ambigu("Une attaque fait huit morts"))
-        self.assertFalse(c.est_ambigu("Un télescope publie ses premières images", "", "sciences-environnement"))
-
-    def test_le_modele_n_est_interroge_que_pour_les_cas_ambigus_et_une_seule_fois(self):
+    def test_le_modele_juge_tous_les_sujets_du_perimetre_une_seule_fois(self):
         appels = []
 
         def appel(prompt):
             appels.append(prompt)
-            return {"items": [{"id": "a", "sens": "off"}]}
+            return {"items": [{"id": "a", "sens": "off"}, {"id": "b", "sens": "off"}]}
         fiches = [self.fiche("RBA : la banque centrale maintient ses taux", i="a"),
-                  self.fiche("Une attaque fait huit morts", i="b")]
+                  self.fiche("Une attaque fait huit morts", i="b"),
+                  self.fiche("Un télescope publie ses premières images", dom="sciences-environnement", i="c")]
         cache = {}
-        self.assertEqual(c.trancher(fiches, cache, appel), 1)
-        self.assertEqual(c.trancher(fiches, cache, appel), 0)     # déjà tranché : pas de second appel
+        self.assertEqual(c.trancher(fiches, cache, appel), 2)
+        self.assertEqual(c.trancher(fiches, cache, appel), 0)     # déjà tranchés : pas de second appel
         self.assertEqual(len(appels), 1)
-        self.assertNotIn("Une attaque", appels[0])
+        self.assertNotIn("télescope", appels[0])                  # hors périmètre : jamais envoyé
 
-    def test_l_avis_du_modele_l_emporte_sur_un_cas_ambigu(self):
-        f = self.fiche("RBA : la banque centrale maintient ses taux", i="a")
-        cache = {"a": {"empreinte": c._empreinte(f), "sens": "off"}}
-        c.classer([f], cache)
-        self.assertEqual((f["climat"]["sens"], f["climat"]["facteur"]), ("off", "avis du modèle"))
+    def test_l_avis_du_modele_l_emporte_sur_les_mots_cles(self):
+        f = self.fiche("Accord signé sous la menace de droits de douane", i="a")
+        c.classer([f], {"a": {"empreinte": c._empreinte(f), "sens": "on"}})
+        self.assertEqual((f["climat"]["sens"], f["climat"]["facteur"]), ("on", "avis du modèle"))
 
     def test_avis_neutre_met_hors_score(self):
-        f = self.fiche("RBA : la banque centrale maintient ses taux", i="a")
+        f = self.fiche("Une attaque fait huit morts", i="a")
         c.classer([f], {"a": {"empreinte": c._empreinte(f), "sens": "neutre"}})
         self.assertNotIn("climat", f)
         self.assertTrue(f["climat_ia"])
+
+    def test_la_correction_manuelle_l_emporte_sur_tout(self):
+        f = self.fiche("Une attaque fait huit morts", i="a")
+        c.classer([f], {"a": {"empreinte": c._empreinte(f), "sens": "off"}}, {"a": "on"})
+        self.assertEqual((f["climat"]["sens"], f["climat"]["facteur"]), ("on", "correction manuelle"))
+        self.assertTrue(f["climat_manuel"])
+
+    def test_un_titre_modifie_annule_l_ancien_avis(self):
+        f = self.fiche("Une attaque fait huit morts", i="a")
+        cache = {"a": {"empreinte": c._empreinte(f), "sens": "neutre"}}
+        f["titre"] = "Une attaque fait douze morts"
+        c.classer([f], cache)
+        self.assertEqual(f["climat"]["sens"], "off")              # retour aux mots-clés
+
+    def test_sans_avis_les_mots_cles_decident(self):
+        f = self.fiche("Une attaque fait huit morts", i="a")
+        c.classer([f], {})
+        self.assertEqual(f["climat"]["sens"], "off")
 
     def test_un_echec_du_modele_laisse_les_mots_cles(self):
         def appel(prompt):
@@ -151,7 +159,7 @@ class AmbiguTest(unittest.TestCase):
         self.assertEqual(c.trancher([f], {}, appel, journal=lambda *_: None), 0)
 
     def test_garde_fou_de_cout(self):
-        fiches = [self.fiche(f"RBA {i} : la banque centrale maintient ses taux", i=str(i)) for i in range(100)]
+        fiches = [self.fiche(f"RBA {i} : la banque centrale maintient ses taux", i=str(i)) for i in range(300)]
         lots = []
         c.trancher(fiches, {}, lambda p: lots.append(p) or {"items": []})
         self.assertLessEqual(sum(p.count("- id=") for p in lots), c.MAX_PAR_PASSAGE)
