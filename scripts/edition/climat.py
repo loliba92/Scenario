@@ -90,7 +90,12 @@ def _compter(texte: str, mots: list[str]) -> tuple[int, list[str]]:
     return len(trouves), trouves
 
 
-def sens_du_texte(titre: str, resume: str = "") -> dict | None:
+# Domaines hors périmètre : un sujet de science, de sport ou de culture ne compte que s'il a un ancrage marché ou business clair
+# (un télescope : hors score ; une entreprise spatiale qui perd un contrat : comptée). La géopolitique seule ne suffit pas.
+DOMAINES_HORS_PERIMETRE = {"sciences-environnement", "culture-divertissement", "sport"}
+
+
+def sens_du_texte(titre: str, resume: str = "", domaine: str = "") -> dict | None:
     """Fonction binaire : « on » (1) ou « off » (0) d'après les mots-clés du titre et du résumé ; None sans aucun mot-clé.
     En cas d'égalité, « off » l'emporte (par prudence)."""
     texte = _norm(f"{titre}. {resume}")
@@ -116,6 +121,8 @@ def sens_du_texte(titre: str, resume: str = "") -> dict | None:
         return None
     complet = _norm(f"{titre}. {resume}")
     portee = 2 if _compter(complet, MOTS_MARCHE)[0] else 1 if _compter(complet, MOTS_GEO)[0] else 0
+    if domaine in DOMAINES_HORS_PERIMETRE and portee < 2:
+        portee = 0
     if portee == 0:
         return None
     sens = "on" if n_on > n_off else "off"
@@ -126,7 +133,7 @@ def classer(fiches: list[dict]) -> int:
     """Pose `climat` sur chaque fiche (recalculé à chaque passage : le calcul est instantané et gratuit). Renvoie le nombre de fiches classées."""
     n = 0
     for it in fiches:
-        r = sens_du_texte(it.get("titre_fr") or it.get("titre") or "", it.get("en_clair") or "")
+        r = sens_du_texte(it.get("titre_fr") or it.get("titre") or "", it.get("en_clair") or "", it.get("domaine") or "")
         if r:
             it["climat"] = r
             n += 1

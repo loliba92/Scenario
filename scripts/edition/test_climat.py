@@ -104,6 +104,18 @@ class AnglaisTest(unittest.TestCase):
         self.assertEqual(c.sens_du_texte("Microsoft Exchange : une faille zero-day critique")["sens"], "off")
 
 
+class PerimetreTest(unittest.TestCase):
+    def test_sport_avec_mot_de_guerre_ne_compte_pas(self):
+        self.assertIsNone(c.sens_du_texte("Football : l'attaque du PSG en crise", "", "sport"))
+
+    def test_science_sans_ancrage_marche_ne_compte_pas(self):
+        self.assertIsNone(c.sens_du_texte("Un missile d'essai observé depuis l'espace", "", "sciences-environnement"))
+
+    def test_entreprise_spatiale_qui_perd_un_contrat_compte(self):
+        r = c.sens_du_texte("Une entreprise spatiale perd un contrat : l'action chute en bourse", "", "sciences-environnement")
+        self.assertEqual((r["sens"], r["portee"]), ("off", 2))
+
+
 class SensTest(unittest.TestCase):
     def test_mots_d_inquietude_donnent_off(self):
         r = c.sens_du_texte("Une attaque massive fait huit morts dans le sud de la Russie")
