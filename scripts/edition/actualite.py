@@ -1295,7 +1295,7 @@ def attr_focal(src: str) -> str:
     return f' data-fx="{p[0]}" data-fy="{p[1]}" style="object-position:{p[0]}% {p[1]}%"' if p else ""
 
 
-def photo(item: dict, c: dict) -> str:
+def photo(item: dict, c: dict, alt: str = "") -> str:
     """Photo de la carte : celle du média (lien direct, crédit visible), sinon celle de l'édition Scénario du sujet
     (publiée récemment, ou ancienne quand la carte renvoie vers elle : « Nouveau développement »)."""
     src, credit = item.get("image") or "", item.get("image_source") or ""
@@ -1307,7 +1307,7 @@ def photo(item: dict, c: dict) -> str:
     repli = f'<span class="nw-repli" aria-hidden="true">{picto(item["domaine"])}</span>'
     if not src:
         return f'<figure class="nw-fig sans-photo">{repli}</figure>'
-    return (f'<figure class="nw-fig">{repli}<img src="{e(src)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"{attr_focal(src)} '
+    return (f'<figure class="nw-fig">{repli}<img src="{e(src)}" alt="{e(alt)}" loading="lazy" decoding="async" referrerpolicy="no-referrer"{attr_focal(src)} '
             "onerror=\"var f=this.parentNode,c=f.querySelector('figcaption');if(c)c.remove();this.remove()\">"
             + (f'<figcaption>Photo&nbsp;: {e(credit)}</figcaption>' if credit else "<figcaption class=\"c-ed\">Image de l’édition</figcaption>") + "</figure>")
 
@@ -1372,7 +1372,7 @@ def carte(item: dict, aujourdhui: dt.date, une: bool = False, jour: str = "", ra
     titre = item.get("titre_fr") or item["titre"]
     date = item.get("date") or ""
     imp = niveau_importance(item)
-    fig = photo(item, c)
+    fig = photo(item, c, alt=titre)         # texte alternatif : le titre de la carte (la page entière en avait aucun)
     sp = scenario_probable(c["date"]) if c["etat"] == "traite" and c.get("date") else None
     couleur = f' data-kind="{sp[0]}"' if sp else ""
     theme_attr = f' data-theme="{themes.slug(item["theme"])}"' if item.get("theme") else ""
@@ -1641,14 +1641,10 @@ def export_plat(donnees: dict) -> list[dict]:
 
 
 def json_ld(donnees: dict) -> str:
+    """Liste des actualités les plus importantes (ordre de la page), chacune avec son ancre sur la page : le lecteur arrive sur la carte."""
     items = []
-    jour = sorted(donnees["jours"], reverse=True)[:1]
-    n = 0
-    for j in jour:
-        for it in tri_chrono(donnees["jours"][j])[:10]:
-            n += 1
-            items.append({"@type": "ListItem", "position": n, "name": it.get("titre_fr") or it["titre"],
-                          "url": it["liens"][0]["url"] if it["liens"] else URL})
+    for n, it in enumerate(cinq_plus_importantes(donnees)[0], 1):
+        items.append({"@type": "ListItem", "position": n, "name": it.get("titre_fr") or it["titre"], "url": f"{URL}#n-{it['id']}"})
     page = {"@type": "CollectionPage", "name": "L'actualité — Scénario", "url": URL, "inLanguage": "fr",
             "dateModified": donnees["genere_le"],
             "isPartOf": {"@type": "WebSite", "name": "Scénario", "url": "https://lesscenarios.fr/"},
@@ -2072,12 +2068,14 @@ CSS_PAGE = """
 """
 
 
+TITRE_PAGE = "L'actualité du jour et ses scénarios — Scénario"      # moins de 60 caractères : Google coupe au-delà
+
+
 def rendre_page(donnees: dict, histo_themes: dict | None = None, registre_themes: dict | None = None) -> str:
     gabarit = GABARIT.read_text(encoding="utf-8")
     d = date_iso(donnees["genere_le"])
-    titre = "L'actualité du jour expliquée, avec les scénarios associés — Scénario"
-    description = (f"Les actualités du moment par domaine, expliquées en deux phrases, avec pour chacune le scénario associé : publié, prévu ou pas encore. "
-                   f"Mise à jour le {jour_complet(d)}.")
+    titre = TITRE_PAGE
+    description = f"Les actualités du jour en deux phrases, chacune avec son scénario : publié, prévu ou pas encore. Mis à jour le {jour_complet(d)}."
     page = gabarit
     for cle, val in (("{{TITRE}}", titre), ("{{DESCRIPTION}}", description), ("{{URL}}", URL)):
         page = page.replace(cle, e(val))
