@@ -156,7 +156,7 @@
     "climat": {
      "sens": "off",
      "portee": 2,
-     "facteur": "droits de douane, menace"
+     "facteur": "droits de douane"
     }
    },
    {
@@ -519,7 +519,7 @@
     "climat": {
      "sens": "off",
      "portee": 2,
-     "facteur": "menace, 49.3, censure"
+     "facteur": "49.3, censure"
     }
    },
    {
@@ -630,12 +630,7 @@
     "importance": "haute",
     "une": false,
     "en_clair": "Sébastien Lecornu devrait engager la responsabilité de son gouvernement, vendredi, pour faire adopter le projet de budget de l'Etat par les députés, à condition de résister à deux premières motions de censure, le même jo",
-    "resume_source": true,
-    "climat": {
-     "sens": "off",
-     "portee": 2,
-     "facteur": "censure"
-    }
+    "resume_source": true
    },
    {
     "id": "la-revenge-dress-de-diana-a-ete-vendue-aux-encheres-pour-une",
@@ -1655,12 +1650,7 @@
     "theme": "",
     "theme_v": 3,
     "importance": "haute",
-    "une": false,
-    "climat": {
-     "sens": "off",
-     "portee": 2,
-     "facteur": "menace"
-    }
+    "une": false
    },
    {
     "id": "nasa-s-chandra-confirms-record-breaking-black-hole-pair",
@@ -1790,12 +1780,7 @@
     "theme": "",
     "theme_v": 3,
     "importance": "normale",
-    "une": false,
-    "climat": {
-     "sens": "off",
-     "portee": 1,
-     "facteur": "attaque, attentat"
-    }
+    "une": false
    },
    {
     "id": "trump-administration-strips-american-bar-association-s-overs",
@@ -3575,7 +3560,7 @@
     "climat": {
      "sens": "off",
      "portee": 2,
-     "facteur": "menace, effondr, chute"
+     "facteur": "effondr, chute"
     }
    },
    {
@@ -4256,7 +4241,7 @@
     "climat": {
      "sens": "off",
      "portee": 2,
-     "facteur": "menace, shutdown"
+     "facteur": "shutdown"
     }
    },
    {
@@ -4817,12 +4802,7 @@
     "une": false,
     "theme": "Trump et États-Unis",
     "theme_origine": "modele",
-    "coherence": "7acafd2790eb",
-    "climat": {
-     "sens": "off",
-     "portee": 1,
-     "facteur": "menace"
-    }
+    "coherence": "7acafd2790eb"
    },
    {
     "id": "alexandria-ocasio-cortez-to-run-for-us-senate-in-2028",
@@ -5098,12 +5078,7 @@
     "une": false,
     "theme": "Trump et États-Unis",
     "theme_origine": "modele",
-    "coherence": "2e05e45e10de",
-    "climat": {
-     "sens": "off",
-     "portee": 1,
-     "facteur": "attaque"
-    }
+    "coherence": "2e05e45e10de"
    },
    {
     "id": "metro-boulot-compulsions-alimentaires-le-travail-nous-pousse",
