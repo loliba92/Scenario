@@ -657,6 +657,23 @@ class SitemapTest(unittest.TestCase):
         self.assertEqual(a.maj_sitemap(s, "2026-12-06"), s)
 
 
+class ArticlesDuSujetTest(unittest.TestCase):
+    def cand(self, titre, *titres):
+        return {"titre_brut": titre, "articles": [{"titre": t, "source": "S", "lien": "https://x.fr/" + str(i), "resume": ""} for i, t in enumerate(titres)]}
+
+    def test_articles_sans_rapport_dans_la_meme_langue_ne_sont_pas_montres(self):
+        c = self.cand("L'AfD au pouvoir : les nouveaux visages de l'extrême droite allemande en Saxe-Anhalt",
+                      "EN DIRECT, budget 2027 : le groupe RN ne votera pas les motions de censure déposées par la gauche",
+                      "Budget de la Sécu : le RN ne votera pas les premières motions de censure de la gauche")
+        self.assertEqual(a.articles_du_sujet(c), [])
+
+    def test_titre_francais_et_articles_anglais_gardent_l_article_d_origine(self):
+        c = self.cand("L'AfD au pouvoir : les nouveaux visages de l'extrême droite allemande en Saxe-Anhalt",
+                      "AfD takes power in Saxony: here is what the first far-right victory means for Germany",
+                      "What can Germany's far-right AfD do with its new power in the east?")
+        self.assertEqual(len(a.articles_du_sujet(c)), 2)
+
+
 if __name__ == "__main__":
     unittest.main()
 

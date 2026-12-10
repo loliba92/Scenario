@@ -276,9 +276,15 @@ def articles_du_sujet(cand: dict) -> list[dict]:
         # Titre de la veille en français, articles en anglais : aucun mot en commun. On garde alors le premier article du
         # groupe (celui dont vient le sujet) et ceux qui partagent un mot significatif avec lui, plutôt que de ne montrer aucun lien.
         arts = [a for a in cand.get("articles", []) if (a.get("titre") or "").strip()]
-        if arts:
+        if arts and est_anglais(arts[0]["titre"]) and not est_anglais(brut):
             ref = mots_cles(arts[0]["titre"])
             gardes = [arts[0]] + [a for a in arts[1:] if ref & mots_cles(a["titre"])]
+        elif arts:
+            # Même langue et aucun mot en commun : le groupe de la veille mêle deux événements (ex. un titre sur l'AfD
+            # avec des articles sur le budget de la Sécu). On ne garde que ce qui partage un mot d'au moins 4 lettres
+            # avec le titre ; sinon aucun lien, plutôt qu'un résumé et une photo qui ne correspondent pas au titre.
+            courts = {m for m in norm(brut).split() if len(m) >= 4}
+            gardes = [a for a in arts if courts & {m for m in norm(a["titre"]).split() if len(m) >= 4}]
     return gardes
 
 
