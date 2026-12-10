@@ -188,6 +188,18 @@ Wall Street Journal — monde|https://feeds.content.dowjones.io/public/rss/RSSWo
 Wall Street Journal — marchés|https://feeds.content.dowjones.io/public/rss/RSSMarketsMain|actu|E|en|US
 Business Insider|https://www.businessinsider.com/rss|actu|E|en|US
 Axios|https://api.axios.com/feed/top/|actu|T|en|US
+# --- Ajout du 10 décembre 2026 : économie, politiques publiques, politique et idées (liste du propriétaire, flux testés) ---
+Alternatives Économiques|https://www.alternatives-economiques.fr/rss.xml|actu|E|fr|FR
+Le Monde diplomatique|https://www.monde-diplomatique.fr/rss/|fond|G|fr|FR
+Vie-publique — actualités|https://www.vie-publique.fr/actualites-feeds.xml|fond|F|fr|FR
+Vie-publique — lois|https://www.vie-publique.fr/lois-feeds.xml|fond|F|fr|FR
+Politis|https://www.politis.fr/flux-rss/|actu|F|fr|FR
+Regards|https://regards.fr/feed/|fond|F|fr|FR
+Usbek & Rica|https://usbeketrica.com/rss|fond|U|fr|FR
+Public Sénat|https://www.publicsenat.fr/feed|actu|F|fr|FR
+LCP (La Chaîne parlementaire)|https://lcp.fr/rss.xml|actu|F|fr|FR
+The Intercept|https://theintercept.com/feed/?rss|actu|G|en|US
+Jacobin|https://jacobin.com/feed/|fond|EG|en|US
 # --- Ajouts du 9 décembre 2026 : Europe, Asie, Océanie, Afrique, Amérique du Nord (flux testés, lus par l'analyseur réel) ---
 Euractiv|https://www.euractiv.com/feed/|actu|GE|en|EU
 Euronews (fr)|https://fr.euronews.com/rss?format=mrss|actu|TG|fr|EU
@@ -224,6 +236,22 @@ Le Devoir (Québec)|https://www.ledevoir.com/rss/manchettes.xml|actu|T|fr|CA
 Radio-Canada|https://ici.radio-canada.ca/rss/4159|actu|T|fr|CA
 The Globe and Mail (Canada)|https://www.theglobeandmail.com/arc/outboundfeeds/rss/category/world/|actu|G|en|CA
 Buenos Aires Times|https://www.batimes.com.ar/feed|actu|G|en|AR
+# --- Ajout du 10 décembre 2026 : presse d'enquête, critique des médias, tech et libertés (liste du propriétaire, flux testés) ---
+Disclose|https://disclose.ngo/feed/|fond|F|fr|FR
+Blast|https://api.blast-info.fr/rss.xml|actu|F|fr|FR
+Reflets.info|https://reflets.info/feeds/public|fond|FU|fr|FR
+StreetPress|https://www.streetpress.com/rss.xml|actu|F|fr|FR
+Les Jours|https://lesjours.fr/rss.xml|fond|F|fr|FR
+Basta!|https://basta.media/spip.php?page=backend|actu|FS|fr|FR
+Acrimed|https://www.acrimed.org/spip.php?page=backend|fond|F|fr|FR
+Arrêt sur images|https://api.arretsurimages.net/api/public/rss/all-content|fond|F|fr|FR
+La Quadrature du Net|https://www.laquadrature.net/feed/|fond|SU|fr|FR
+Blog de Stéphane Bortzmeyer|https://www.bortzmeyer.org/feed-full.atom|fond|SU|fr|FR
+Ploum.net|https://ploum.net/feed/|fond|U|fr|BE
+Liens en vrac de Sebsauvage|https://sebsauvage.net/links/?do=rss|fond|SU|fr|FR
+ProPublica|http://feeds.propublica.org/propublica/main|actu|G|en|US
+404 Media|https://www.404media.co/rss/|actu|SU|en|US
+Schneier on Security|https://www.schneier.com/blog/atom.xml|fond|SU|en|US
 Google News — à la une|https://news.google.com/rss?hl=fr&gl=FR&ceid=FR:fr|actu|T|fr|FR
 Google News — sport|https://news.google.com/rss/search?q=sport&hl=fr&gl=FR&ceid=FR:fr|actu|P|fr|FR
 Google News — divertissement|https://news.google.com/rss/headlines/section/topic/ENTERTAINMENT?hl=fr&gl=FR&ceid=FR:fr|actu|C|fr|FR

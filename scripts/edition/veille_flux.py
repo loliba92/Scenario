@@ -16,6 +16,7 @@ Utilisation :
 """
 
 import argparse
+import gzip
 import html
 import json
 import os
@@ -179,7 +180,10 @@ def lire_source(source, maintenant=None):
     try:
         req = Request(source["url"], headers={"User-Agent": USER_AGENT})
         with urlopen(req, timeout=TIMEOUT) as r:
-            articles = parser_flux(r.read())
+            donnees = r.read()
+        if donnees[:2] == b"\x1f\x8b":      # certains serveurs (Vie-publique) répondent compressé sans qu'on l'ait demandé
+            donnees = gzip.decompress(donnees)
+        articles = parser_flux(donnees)
     except Exception as e:  # réseau, blocage, XML invalide
         print(f"[veille] {source['nom']} indisponible : {type(e).__name__}", file=sys.stderr)
         return None
