@@ -105,13 +105,12 @@
     "image": "https://img.lemde.fr/2026/12/09/389/0/4668/2334/644/322/60/0/9c5be34_ftp-1-wiyt75tkixd1-2026-12-09t215135z-1979370475-rc2i4pa1th5h-rtrmadp-3-usa-markets-fed.JPG",
     "image_source": "Le Monde",
     "titre_fr": "La Fed relève ses taux pour contrer l'inflation, Trump dénonce une volonté de « tuer l'économie »",
+    "en_clair": "La Réserve fédérale américaine a augmenté ses taux directeurs d'un quart de point pour lutter contre l'inflation. Cette décision provoque la colère du président Donald Trump, qui accuse la banque centrale de vouloir nuire à l'économie.",
+    "matiere_modele": "economie-entreprises",
     "theme": "Trump et États-Unis",
     "theme_origine": "modele",
-    "theme_v": 3,
     "importance": "haute",
-    "une": false,
-    "en_clair": "La Réserve fédérale américaine a augmenté ses taux directeurs d'un quart de point pour lutter contre l'inflation. Cette décision provoque la colère du président Donald Trump, qui accuse la banque centrale de vouloir nuire à l'économie.",
-    "matiere_modele": "economie-entreprises"
+    "une": false
    },
    {
     "id": "modi-heads-to-europe-canada-for-mega-trade-deals-under-trump",
@@ -146,14 +145,75 @@
     "note": 3,
     "image": "https://images.thediplomat.com/v1/td-list-l-2/2026/12/thediplomat_2026-12-08-223059.jpeg",
     "image_source": "The Diplomat",
-    "importance": "haute",
-    "une": false,
     "titre_fr": "Modi se rend en Europe et au Canada pour des mégas accords commerciaux sous la menace des droits de douane de Trump",
     "en_clair": "Le Premier ministre indien Narendra Modi se rend en Europe et au Canada pour négocier d'importants accords commerciaux. Cette tournée vise à diversifier les partenariats de l'Inde face aux droits de douane imposés par les États-Unis.",
     "matiere_modele": "international",
-    "theme_v": 3,
     "theme": "Trump et États-Unis",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "importance": "haute",
+    "une": false
+   },
+   {
+    "id": "l-afd-au-pouvoir-les-nouveaux-visages-de-l-extreme-droite-al",
+    "titre": "L'AfD au pouvoir : les nouveaux visages de l’extrême droite allemande en Saxe-Anhalt",
+    "domaine": "international",
+    "score": 100.0,
+    "medias": [
+     "Axios",
+     "BBC",
+     "Deutsche Welle",
+     "Euractiv France",
+     "Eurotopics",
+     "France 24",
+     "Jacobin",
+     "La Tribune",
+     "Libération",
+     "Mediapart",
+     "NPR",
+     "New York Times",
+     "Public Sénat",
+     "RTBF",
+     "Science",
+     "Sky News",
+     "The Conversation",
+     "The Globe and Mail",
+     "The Hindu",
+     "Wall Street Journal"
+    ],
+    "liens": [
+     {
+      "source": "The Conversation Europe",
+      "url": "https://theconversation.com/afd-takes-power-in-saxony-heres-what-first-far-right-victory-since-1945-means-for-germany-and-europe-298644",
+      "titre": "AfD takes power in Saxony: here’s what first far-right victory since 1945 means for Germany and Europe"
+     },
+     {
+      "source": "BBC News",
+      "url": "https://www.bbc.co.uk/news/articles/cm2d92w5ze3do?at_medium=RSS&at_campaign=rss",
+      "titre": "What can Germany's far-right AfD do with its new power in the east?"
+     }
+    ],
+    "extraits": [
+     "The election of an Alternative für Deutschland government in Saxony-Anhalt a watershed moment for German politics.",
+     "The AfD has spelt out its plans in a lengthy manifesto as well as a 100-day action plan for government."
+    ],
+    "contexte": "Le 6 décembre 2026, l'Alternative für Deutschland (AfD) a remporté la direction du Land de Saxe-Anhalt, formant le premier gouvernement régional d'extrême droite en Allemagne depuis la Seconde Guerre mondiale.",
+    "recent": "2026-12-10T00:26:50+00:00",
+    "date": "2026-12-10",
+    "couverture": {
+     "etat": "prevu",
+     "date": "2026-12-15",
+     "titre": "Ulrich Siegmund élu en Saxe-Anhalt : l'extrême droite allemande va-t-elle gouverner ?"
+    },
+    "note": 4,
+    "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/278e/live/3f9cd330-f3f7-11f1-a443-271e54337b63.jpg",
+    "image_source": "BBC News",
+    "titre_fr": "L'AfD au pouvoir : les nouveaux visages de l’extrême droite allemande en Saxe-Anhalt",
+    "en_clair": "L'extrême droite allemande prend le pouvoir dans un Land pour la première fois depuis 1945. Cette victoire marque un tournant pour l'Allemagne et l'Europe, avec un programme détaillé et un plan d'action pour les cent premiers jours.",
+    "matiere_modele": "international",
+    "theme": "Extrême droite en Europe",
+    "theme_origine": "modele",
+    "importance": "haute",
+    "une": true
    },
    {
     "id": "l-europe-nouvelle-plaque-tournante-du-trafic-de-puces",
@@ -209,14 +269,13 @@
     "note": 4,
     "image": "https://static01.nyt.com/images/2026/12/04/multimedia/2026-11-17-se-asia-data-center-index/2026-11-17-se-asia-data-center-index-mediumSquareAt3X-v9.png",
     "image_source": "New York Times",
-    "importance": "haute",
-    "une": false,
     "titre_fr": "L'Europe, nouvelle plaque tournante du trafic de puces ?",
     "en_clair": "Des entreprises chinoises tentent de contourner les restrictions américaines pour accéder aux puces Nvidia via l'Europe et l'Asie du Sud-Est. L'enjeu est le contrôle des technologies de pointe dans la compétition entre les États-Unis et la Chine.",
     "matiere_modele": "tech-numerique",
-    "theme_v": 3,
     "theme": "Trump et États-Unis",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "importance": "haute",
+    "une": false
    },
    {
     "id": "une-attaque-massive-ukrainienne-fait-au-moins-huit-morts-et-",
@@ -260,13 +319,12 @@
     "image": "https://www.franceinfo.fr/pictures/wckMHp88Q4mM-8LFAP3Vy0yruKk/0x93:1800x1106/432x243/filters:format(jpg)/2026/12/09/6b19bacc6adcf692608730.jpg",
     "image_source": "France Info",
     "titre_fr": "Une attaque massive ukrainienne fait au moins huit morts et 77 blessés dans le sud de la Russie",
+    "en_clair": "Des missiles et drones ukrainiens ont frappé la ville portuaire de Taganrog, touchant des immeubles d'habitation et un collège. Cette attaque s'inscrit dans le conflit qui oppose l'Ukraine à la Russie depuis février 2022.",
+    "matiere_modele": "international",
     "theme": "Ukraine et Russie",
     "theme_origine": "modele",
-    "theme_v": 3,
     "importance": "haute",
-    "une": false,
-    "en_clair": "Des missiles et drones ukrainiens ont frappé la ville portuaire de Taganrog, touchant des immeubles d'habitation et un collège. Cette attaque s'inscrit dans le conflit qui oppose l'Ukraine à la Russie depuis février 2022.",
-    "matiere_modele": "international"
+    "une": false
    },
    {
     "id": "des-declarations-ingrates-l-accusation-de-rubio-apres-les-pr",
@@ -316,14 +374,13 @@
     "note": 2,
     "image": "https://s.rfi.fr/media/display/a111a360-f3fd-11f1-9022-f7e012e49acf/w:1024/p:16x9/AP26343652744550.jpg",
     "image_source": "RFI",
-    "importance": "haute",
-    "une": false,
     "titre_fr": "Rubio accuse Zelensky d'être « ingrat » après ses propos sur l'engagement américain",
     "en_clair": "Le secrétaire d'État américain Marco Rubio a qualifié d'« ingrates » les déclarations du président ukrainien Volodymyr Zelensky sur l'engagement des États-Unis. Cette tension intervient alors que le budget américain et le soutien à l'Ukraine sont en jeu.",
     "matiere_modele": "international",
-    "theme_v": 3,
     "theme": "Ukraine et Russie",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "importance": "haute",
+    "une": false
    },
    {
     "id": "en-israel-gadi-eisenkot-s-apprete-a-tourner-la-page-netanyah",
@@ -383,14 +440,13 @@
     "note": 4,
     "image": "https://img.lemde.fr/2026/12/02/1227/0/7793/3896/644/322/60/0/347c616_ftp-1-6m6vrlbefhwe-3b6fcba5c6714721801187b1482a834d-0-b0ef7eb8dce749c7a7ab7c9925d4e797.jpg",
     "image_source": "Le Monde",
-    "importance": "haute",
-    "une": false,
     "titre_fr": "En Israël, Gadi Eisenkot s'apprête à former un gouvernement de rupture avec Nétanyahou",
     "en_clair": "Le centriste Gadi Eisenkot a conclu un accord de coalition avec un parti ultraorthodoxe pour former un nouveau gouvernement. Sa coalition, allant de la gauche à la droite, reste hétéroclite et instable.",
     "matiere_modele": "international",
-    "theme_v": 3,
     "theme": "Proche-Orient",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "importance": "haute",
+    "une": false
    },
    {
     "id": "budget-de-la-securite-sociale-sebastien-lecornu-declenche-le",
@@ -437,7 +493,7 @@
     "theme": "Budget de la France",
     "theme_origine": "modele",
     "importance": "haute",
-    "une": true
+    "une": false
    },
    {
     "id": "la-nasa-devoile-les-premieres-images-impressionnantes-du-tel",
@@ -489,14 +545,14 @@
     "note": 2,
     "image": "https://img.lemde.fr/2026/12/08/522/0/1913/956/644/322/60/0/647139c_upload-1-1ptulznpdzfx-ne-buleuse-d-orion-1913x2000.jpg",
     "image_source": "Le Monde",
-    "importance": "haute",
-    "une": false,
     "titre_fr": "La NASA dévoile les premières images impressionnantes du télescope spatial Roman",
     "en_clair": "La NASA a publié les premières images du cosmos capturées par le télescope spatial Nancy Grace Roman. Ces clichés montrent un champ d'observation bien supérieur à celui de Hubble et devraient permettre de découvrir des dizaines de milliers d'objets célestes.",
     "matiere_modele": "sciences-environnement",
-    "theme_v": 3,
+    "theme_origine": "modele",
     "theme": "",
-    "theme_origine": "modele"
+    "theme_v": 3,
+    "importance": "haute",
+    "une": false
    },
    {
     "id": "budget-2027-le-senat-adopte-le-projet-de-loi-de-finances-apr",
@@ -540,14 +596,13 @@
     "note": 4,
     "image": "https://www.franceinfo.fr/pictures/QJDiP3HMmq1PZVkdIq9uW7hCGXI/0x260:5000x3072/432x243/filters:format(jpg)/2026/12/10/6b19e6584b983794276044.jpg",
     "image_source": "France Info",
-    "importance": "haute",
-    "une": false,
     "titre_fr": "Budget 2027 : le Sénat adopte le projet de loi de finances, le Premier ministre pourrait recourir au 49.3",
     "en_clair": "Le Sénat a adopté le projet de loi de finances pour 2027 après une série de modifications. Le Premier ministre Sébastien Lecornu devrait engager la responsabilité de son gouvernement à l'Assemblée pour faire adopter le budget, au risque de motions de censure.",
     "matiere_modele": "politique-institutions",
-    "theme_v": 3,
     "theme": "Budget de la France",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "importance": "haute",
+    "une": false
    },
    {
     "id": "la-revenge-dress-de-diana-a-ete-vendue-aux-encheres-pour-une",
@@ -597,15 +652,15 @@
     "note": 1,
     "image": "https://www.franceinfo.fr/pictures/BHoQNdOySdeJ29WQsguXPN9WMTI/0x53:1102x673/432x243/filters:format(jpg)/2026/12/10/6b19df648797d178027171.jpg",
     "image_source": "France Info",
-    "importance": "haute",
-    "une": false,
-    "domaine_revu": true,
     "titre_fr": "La revenge dress de Diana vendue aux enchères pour une somme astronomique",
     "en_clair": "La célèbre robe noire de la princesse Diana, dite « robe de la vengeance », a été vendue 7,2 millions de dollars à New York. Ce montant en fait la robe la plus chère jamais vendue aux enchères.",
     "matiere_modele": "culture-divertissement",
-    "theme_v": 3,
+    "theme_origine": "modele",
+    "domaine_revu": true,
     "theme": "",
-    "theme_origine": "modele"
+    "theme_v": 3,
+    "importance": "haute",
+    "une": false
    },
    {
     "id": "no-timeline-for-return-of-online-shopping-at-australia-s-lar",
@@ -702,14 +757,14 @@
     "image": "https://img.lemde.fr/2026/04/28/886/0/5328/2664/644/322/60/0/6d4e37b_upload-1-ibtulnb7bxwm-ginette-001l1160871-modifier.jpg",
     "image_source": "Le Monde",
     "titre_fr": "Ginette Kolinka, survivante d'Auschwitz-Birkenau et inlassable mémoire des camps, est morte",
+    "en_clair": "Ginette Kolinka, déportée en 1944 et rescapée d'Auschwitz, est décédée. Après cinquante ans de silence, elle avait témoigné dans les écoles pour transmettre la mémoire de la Shoah.",
+    "matiere_modele": "culture-divertissement",
+    "theme_origine": "modele",
     "domaine_revu": true,
     "theme": "",
-    "theme_origine": "modele",
     "theme_v": 3,
     "importance": "haute",
-    "une": false,
-    "en_clair": "Ginette Kolinka, déportée en 1944 et rescapée d'Auschwitz, est décédée. Après cinquante ans de silence, elle avait témoigné dans les écoles pour transmettre la mémoire de la Shoah.",
-    "matiere_modele": "culture-divertissement"
+    "une": false
    },
    {
     "id": "le-president-colombien-aurait-echappe-a-un-attentat-au-drone",
@@ -765,14 +820,14 @@
     "note": 4,
     "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/9633/live/056ed9d0-f45e-11f1-bb58-1d779548f79d.jpg",
     "image_source": "BBC News",
-    "importance": "haute",
-    "une": false,
     "titre_fr": "Le président colombien aurait échappé à un attentat au drone visant son hélicoptère",
     "en_clair": "Le président colombien Abelardo de la Espriella affirme que son hélicoptère a été la cible d'un drone explosif, qui a tué une femme en s'écrasant sur une maison. Il qualifie cet incident d'attaque terroriste.",
     "matiere_modele": "international",
-    "theme_v": 3,
+    "theme_origine": "modele",
     "theme": "",
-    "theme_origine": "modele"
+    "theme_v": 3,
+    "importance": "haute",
+    "une": false
    },
    {
     "id": "accord-europeen-pour-la-creation-de-l-euro-numerique-une-alt",
@@ -816,14 +871,14 @@
     "note": 4,
     "image": "https://s.rfi.fr/media/display/bc7c9742-0090-11f1-9be5-005056bf30b7/w:1024/p:16x9/AP18031644751103.jpg",
     "image_source": "RFI",
-    "importance": "haute",
-    "une": false,
     "titre_fr": "Feu vert de l'UE à la création de l'euro numérique, alternative à Visa et Mastercard",
     "en_clair": "L'Union européenne a donné son accord pour lancer l'euro numérique, une version électronique de la monnaie unique. Cette monnaie vise à offrir une alternative européenne aux géants américains des paiements.",
     "matiere_modele": "economie-entreprises",
-    "theme_v": 3,
+    "theme_origine": "modele",
     "theme": "",
-    "theme_origine": "modele"
+    "theme_v": 3,
+    "importance": "haute",
+    "une": false
    },
    {
     "id": "confiscating-the-commons-part-2-the-androidification-of-open",
@@ -865,14 +920,13 @@
     "note": 1,
     "image": "https://www.zdnet.fr/wp-content/uploads/zdnet/2024/03/gettyimages-1437761046-e1751035744800.jpg",
     "image_source": "ZDNet France",
-    "importance": "normale",
-    "une": false,
     "titre_fr": "Un outil open source français pour auditer la confidentialité des IA",
     "en_clair": "La CNIL, Inria, PEReN et l'ANSSI ont développé PANAME, un outil open source d'audit de la confidentialité des modèles d'IA. Il permet aux chercheurs et régulateurs d'examiner les risques de mémorisation des données.",
     "matiere_modele": "tech-numerique",
-    "theme_v": 3,
     "theme": "Intelligence artificielle",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "importance": "normale",
+    "une": false
    },
    {
     "id": "speculation-swirls-around-chinese-test-of-space-based-weapon",
@@ -917,14 +971,14 @@
     "note": 4,
     "image": "https://c.ndtvimg.com/2026-12/vxfw01y5b_space-weapon_625x300_02_December_26.jpeg?im=FeatureCrop,algorithm=dnn,width=1280,height=720",
     "image_source": "NDTV (Inde)",
-    "importance": "haute",
-    "une": false,
     "titre_fr": "Les États-Unis prévoient un test d'arme spatiale en 2027",
     "en_clair": "L'US Air Force a annoncé son intention de tester un intercepteur de missiles basé dans l'espace en 2027. Ce test s'inscrit dans le programme Golden Dome, après un tir chinois depuis l'orbite.",
     "matiere_modele": "international",
-    "theme_v": 3,
+    "theme_origine": "modele",
     "theme": "",
-    "theme_origine": "modele"
+    "theme_v": 3,
+    "importance": "haute",
+    "une": false
    },
    {
     "id": "bitwarden-amorce-sa-transition-post-quantique-et-prevoit-d-a",
@@ -968,14 +1022,14 @@
     "note": 2,
     "image": "https://pic.clubic.com/v1/images/2485987/raw",
     "image_source": "Clubic",
-    "importance": "normale",
-    "une": false,
     "titre_fr": "Bitwarden entame sa transition post-quantique et abandonnera RSA en 2027",
     "en_clair": "Le gestionnaire de mots de passe Bitwarden a commencé à déployer les nouveaux standards cryptographiques du NIST. Il prévoit de migrer tous ses comptes vers ces algorithmes résistants aux ordinateurs quantiques.",
     "matiere_modele": "tech-numerique",
-    "theme_v": 3,
+    "theme_origine": "modele",
     "theme": "",
-    "theme_origine": "modele"
+    "theme_v": 3,
+    "importance": "normale",
+    "une": false
    },
    {
     "id": "uk-prosecutors-charge-andrew-tate-with-sexual-offences-again",
@@ -1021,14 +1075,14 @@
     "note": 2,
     "image": "https://static01.nyt.com/images/2026/12/09/multimedia/09xp-tate-cjpl/09xp-tate-cjpl-mediumSquareAt3X.jpg",
     "image_source": "New York Times",
-    "importance": "normale",
-    "une": false,
     "titre_fr": "Andrew Tate inculpé au Royaume-Uni pour des infractions sexuelles sur mineure",
     "en_clair": "La justice britannique a inculpé l'influenceur Andrew Tate pour des faits d'activité sexuelle avec une adolescente de 15 ans en 2012. Ces nouvelles charges s'ajoutent à des accusations de viol et de trafic d'êtres humains.",
     "matiere_modele": "international",
-    "theme_v": 3,
+    "theme_origine": "modele",
     "theme": "",
-    "theme_origine": "modele"
+    "theme_v": 3,
+    "importance": "normale",
+    "une": false
    },
    {
     "id": "global-warming-breaches-2c-for-first-time-in-monthly-record",
@@ -1109,15 +1163,15 @@
     "note": 1,
     "image": "https://static.ffx.io/images/$zoom_0.6622%2C$multiply_0.7554%2C$ratio_1.777778%2C$width_1059%2C$x_0%2C$y_0/t_crop_custom/q_86%2Cf_auto/664cf94464feff00b91269c9b74d494b4a4959595372535d26d84ff270197d25",
     "image_source": "Sydney Morning Herald",
-    "importance": "normale",
-    "une": false,
     "titre_fr": "Emmener ses enfants sur des plages nudistes : quels enseignements ?",
-    "domaine_revu": true,
     "en_clair": "Un article explore les leçons que des parents disent transmettre à leurs enfants en les emmenant sur des plages nudistes. La pratique interroge sur la nudité comme expression de liberté ou acte de rébellion.",
     "matiere_modele": "culture-divertissement",
-    "theme_v": 3,
+    "theme_origine": "modele",
+    "domaine_revu": true,
     "theme": "",
-    "theme_origine": "modele"
+    "theme_v": 3,
+    "importance": "normale",
+    "une": false
    },
    {
     "id": "astronomer-discovers-new-dwarf-planet-with-anthropic-s-claud",
@@ -1154,14 +1208,13 @@
     "note": 2,
     "image": "https://c.ndtvimg.com/2026-11/40nbprs4_anthropic-launches-claude-ship_625x300_24_November_26.jpeg?im=FeatureCrop,algorithm=dnn,width=1280,height=720",
     "image_source": "NDTV (Inde)",
-    "importance": "normale",
-    "une": false,
     "titre_fr": "Un astronome découvre une candidate planète naine grâce à l'IA Claude",
     "en_clair": "L'IA Claude d'Anthropic a permis la découverte indépendante d'une candidate planète naine, nommée TESS TNO-2. Cette avancée s'ajoute à une série de percées récentes de l'IA en mathématiques et en astronomie.",
     "matiere_modele": "sciences-environnement",
-    "theme_v": 3,
     "theme": "Intelligence artificielle",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "importance": "normale",
+    "une": false
    },
    {
     "id": "proposition-de-loi-visant-a-reconna-tre-une-politique-nation",
@@ -1206,14 +1259,13 @@
     "note": 4,
     "image": "https://reporterre.net/local/cache-vignettes/L700xH467/afp__20261006__hl_jcmilhet_3323741__v1__highres__francehighschoolcollegestudentprote_1_-763a9.jpg?1796726707",
     "image_source": "Reporterre",
-    "importance": "haute",
-    "une": false,
     "titre_fr": "Une proposition de loi pour inscrire l'adaptation au climat dans la loi",
     "en_clair": "Une proposition de loi vise à reconnaître une politique nationale d'adaptation au changement climatique et à adapter les mécanismes d'assurance. Elle prévoit notamment de remplacer le principe de reconstruction à l'identique après une catastrophe.",
     "matiere_modele": "politique-institutions",
-    "theme_v": 3,
     "theme": "Climat et météo",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "importance": "haute",
+    "une": false
    },
    {
     "id": "qui-est-michel-bosio-l-homme-qui-a-gifle-vincent-bollore-et-",
@@ -1257,14 +1309,13 @@
     "note": 2,
     "image": "https://img.lemde.fr/2026/12/07/661/0/7927/3963/644/322/60/0/914dc97_ftp-1-fzcskmhsrelg-242567e70cdc4de4a596600560222c7c-2-9919c51797aa43b1b8a701abe0a47d0d.jpg",
     "image_source": "Le Monde",
-    "importance": "normale",
-    "une": false,
     "titre_fr": "Michel Bosio, l'homme qui a giflé Vincent Bolloré, lié à un contentieux ferroviaire",
     "en_clair": "Michel Bosio a giflé le milliardaire Vincent Bolloré à son arrivée au tribunal. Cette agression est liée à un différend autour d'un projet ferroviaire en Afrique de l'Ouest impliquant l'ancien Premier ministre Michel Rocard.",
     "matiere_modele": "politique-institutions",
-    "theme_v": 3,
     "theme": "Affaire libyenne",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "importance": "normale",
+    "une": false
    },
    {
     "id": "us-house-votes-to-avert-shutdown-as-senate-fails-to-advance-",
@@ -1310,13 +1361,12 @@
     "image": "https://newsimg.koreatimes.co.kr/2026/12/10/06f14f38-b740-47e1-8aa0-05c363296853.jpg",
     "image_source": "Korea Times",
     "titre_fr": "La Chambre américaine vote pour éviter un shutdown, le Sénat en désaccord",
+    "en_clair": "La Chambre des représentants a approuvé un projet de loi de financement pour éviter la fermeture du gouvernement fédéral. Le Sénat n'est pas parvenu à adopter son propre texte, laissant planer l'incertitude.",
+    "matiere_modele": "international",
     "theme": "Trump et États-Unis",
     "theme_origine": "modele",
-    "theme_v": 3,
     "importance": "haute",
-    "une": false,
-    "en_clair": "La Chambre des représentants a approuvé un projet de loi de financement pour éviter la fermeture du gouvernement fédéral. Le Sénat n'est pas parvenu à adopter son propre texte, laissant planer l'incertitude.",
-    "matiere_modele": "international"
+    "une": false
    },
    {
     "id": "state-unemployment-systems-go-offline-as-officials-probe-cyb",
@@ -1362,14 +1412,13 @@
     "note": 4,
     "image": "https://i.guim.co.uk/img/media/697287ad65a94b018a7a6cbe5c3b567531f1426a/26_0_6405_5125/master/6405.jpg?width=140&quality=85&auto=format&fit=max&s=66d86ee3e7bfe371aa5712aee6db7a58",
     "image_source": "The Guardian",
-    "importance": "haute",
-    "une": false,
     "titre_fr": "Des systèmes d'assurance chômage américains hors ligne après une cyberattaque",
     "en_clair": "Au moins 17 États américains ont subi des attaques d'IA contre leurs systèmes d'assurance chômage. Plusieurs sites ont été mis hors ligne après des pics de demandes suspectes et des modifications de données.",
     "matiere_modele": "tech-numerique",
-    "theme_v": 3,
     "theme": "Trump et États-Unis",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "importance": "haute",
+    "une": false
    },
    {
     "id": "google-cloud-ouvre-son-agent-gemini-aux-modeles-d-anthropic-",
@@ -1406,14 +1455,13 @@
     "note": 2,
     "image": "https://www.zdnet.fr/wp-content/uploads/zdnet/2026/03/gemini.jpg",
     "image_source": "ZDNet France",
-    "importance": "normale",
-    "une": false,
     "titre_fr": "Google Cloud ouvre son agent Gemini aux modèles d'Anthropic et d'OpenAI",
     "en_clair": "Les entreprises pourront désormais choisir entre plusieurs modèles d'IA pour faire fonctionner l'agent Gemini de Google. L'agent est déployé mondialement et se connecte aux logiciels des utilisateurs.",
     "matiere_modele": "tech-numerique",
-    "theme_v": 3,
     "theme": "Intelligence artificielle",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "importance": "normale",
+    "une": false
    },
    {
     "id": "pour-l-election-presidentielle-42-des-fran-ais-envisagent-de",
@@ -1451,13 +1499,13 @@
     "note": 4,
     "image": "https://www.franceinfo.fr/pictures/lu0nuKm6vRDgl23rQPD0qhlptco/0x0:4327x2433/432x243/filters:format(jpg)/2026/12/10/6b1a3da6c6e7f980030175.jpg",
     "image_source": "France Info",
-    "importance": "haute",
-    "une": false,
-    "en_clair": "Cette étude souligne que l'IA ne remplace pas les sources traditionnelles d'informations pendant la campagne et se classe 13e source sur 14 pour suivre la présidentielle.",
-    "resume_source": true,
-    "theme_v": 3,
+    "titre_fr": "42% des Français envisagent d'utiliser une IA pour choisir leur candidat à la présidentielle",
+    "en_clair": "Près d'un électeur sur deux pourrait consulter un outil d'intelligence artificielle pour l'aider à voter. L'IA reste une source d'information mineure mais pose un enjeu majeur pour la campagne présidentielle.",
+    "matiere_modele": "politique-institutions",
     "theme": "Présidentielle 2027",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "importance": "haute",
+    "une": false
    },
    {
     "id": "un-si-grand-soleil-en-avance-resume-de-l-episode-du-jeudi-10",
@@ -1500,14 +1548,14 @@
     "note": 1,
     "image": "https://fr.web.img4.acsta.net/img/9e/33/9e33febd4c8fffbdc9fe6ace106c91b3.png",
     "image_source": "Allociné",
-    "importance": "normale",
-    "une": false,
-    "domaine_revu": true,
-    "en_clair": "Dans le prochain épisode de \"Demain nous appartient\"... Pour la première fois, Brice dévoile une autre facette de sa personnalité. Milo profite d'une parenthèse privilégiée avec Alex. Chez les Moreno, l'exercice proposé",
-    "resume_source": true,
-    "theme_v": 3,
+    "titre_fr": "Un Si Grand Soleil en avance : résumé de l’épisode du jeudi 10 décembre 2026",
+    "en_clair": "Dans le prochain épisode, Paloma et Kira s'impliquent dans l'enquête tandis que Becker voit ses fêtes de fin d'année perturbées. Les téléspectateurs suivent les rebondissements des personnages.",
+    "matiere_modele": "culture-divertissement",
     "theme": "Cinéma et séries",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "domaine_revu": true,
+    "importance": "normale",
+    "une": false
    },
    {
     "id": "chat-control-l-ue-echoue-a-s-entendre-sur-le-scan-massif-de-",
@@ -1545,13 +1593,14 @@
     "note": 4,
     "image": "https://pic.clubic.com/v1/images/2398168/raw",
     "image_source": "Clubic",
-    "importance": "haute",
-    "une": false,
-    "en_clair": "Le trilogue européen sur le règlement contre les abus sexuels sur mineurs en ligne s'est soldé par un échec. Parlement et Conseil restent opposés sur le scan des messageries privées, et tout le paquet de protection de l'",
-    "resume_source": true,
-    "theme_v": 3,
+    "titre_fr": "Chat Control : l'UE échoue à s'entendre sur le scan massif de vos messages privés",
+    "en_clair": "Les négociations européennes sur le scan des messageries privées pour lutter contre les abus sexuels sur mineurs ont échoué. Le Parlement et le Conseil restent divisés, ce qui menace le chiffrement de bout en bout des communications.",
+    "matiere_modele": "tech-numerique",
+    "theme_origine": "modele",
     "theme": "",
-    "theme_origine": "modele"
+    "theme_v": 3,
+    "importance": "haute",
+    "une": false
    },
    {
     "id": "nasa-s-chandra-confirms-record-breaking-black-hole-pair",
@@ -1588,13 +1637,14 @@
     "note": 2,
     "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/illustration-of-mg-b20.jpg",
     "image_source": "Phys.org",
-    "importance": "normale",
-    "une": false,
-    "en_clair": "Astronomers found direct evidence for the closest confirmed pair of supermassive black holes in the young universe using NASA's Chandra X-ray Observatory, according to newly published research. These cosmic giants appear",
-    "resume_source": true,
-    "theme_v": 3,
+    "titre_fr": "La sonde Chandra de la NASA confirme une paire de trous noirs record",
+    "en_clair": "Des astronomes ont découvert la paire de trous noirs supermassifs la plus proche jamais observée dans l'univers jeune. Cette découverte confirme l'existence de ces objets cosmiques géants.",
+    "matiere_modele": "sciences-environnement",
+    "theme_origine": "modele",
     "theme": "",
-    "theme_origine": "modele"
+    "theme_v": 3,
+    "importance": "normale",
+    "une": false
    },
    {
     "id": "proces-bollore-a-paris-la-bataille-d-avocats-et-le-milliarda",
@@ -1631,13 +1681,13 @@
     "note": 3,
     "image": "https://lesjours.fr/ressources/image/ep264-proces-bollore-togo-corruption-img-header.jpeg",
     "image_source": "Les Jours",
-    "importance": "normale",
-    "une": false,
-    "en_clair": "Au deuxième jour de son procès à Paris pour corruption au Togo, Vincent Bolloré a de nouveau contesté la poursuite des débats. Sa défense a notamment plaidé la prescription des faits et demandé à entendre le président Fa",
-    "resume_source": true,
-    "theme_v": 3,
+    "titre_fr": "Procès Bolloré : à Paris, la bataille d’avocats et le milliardaire qui ne voulait pas être jugé",
+    "en_clair": "Vincent Bolloré conteste son procès pour corruption au Togo, plaidant la prescription des faits. L'homme d'affaires est jugé pour avoir corrompu le président togolais dans le cadre de ses activités portuaires.",
+    "matiere_modele": "economie-entreprises",
     "theme": "Affaire libyenne",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "importance": "normale",
+    "une": false
    },
    {
     "id": "annonces-de-l-arcom-nous-ne-pouvons-accepter-cette-attaque-a",
@@ -1673,13 +1723,14 @@
     "note": 2,
     "image": "https://static.blast-info.fr/stories/2026/thumb_story_list-annonces-de-l-arcom-nous-ne-pouvons-accepter-cette-attaque-attentatoire-a-la-liberte-editoriale-4lY9t57SSomWFTCOFofA1A.webp",
     "image_source": "Blast",
-    "importance": "normale",
-    "une": false,
-    "en_clair": "Au nom du pluralisme… - « Pluralisme » ? / CSA/Arcom",
-    "resume_source": true,
-    "theme_v": 3,
+    "titre_fr": "Annonces de l'Arcom : Nous ne pouvons accepter cette attaque attentatoire à la liberté éditoriale",
+    "en_clair": "L'Arcom est accusée de porter atteinte à la liberté éditoriale sur Internet au nom du pluralisme. Cette décision suscite une vive opposition de la part de certains médias.",
+    "matiere_modele": "culture-divertissement",
+    "theme_origine": "modele",
     "theme": "",
-    "theme_origine": "modele"
+    "theme_v": 3,
+    "importance": "normale",
+    "une": false
    },
    {
     "id": "trump-administration-strips-american-bar-association-s-overs",
@@ -1746,14 +1797,13 @@
      "date": "2026-09-13",
      "titre": "Budget 2027 : le gouvernement Lecornu va-t-il tenir cet automne ?"
     },
-    "importance": "normale",
-    "une": false,
     "titre_fr": "Budget 2027 : Lecornu refait ses comptes avant le 49.3, sous pression",
     "en_clair": "Sébastien Lecornu refait ses comptes avant le recours au 49.3 pour le budget 2027, entre compromis et passage en force. L'enjeu est de savoir comment le gouvernement va gérer la pression des marchés et du RN.",
     "matiere_modele": "politique-institutions",
-    "theme_v": 3,
     "theme": "Budget de la France",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "importance": "normale",
+    "une": false
    },
    {
     "id": "en-direct-budget-2027-suivez-la-journee-politique-en-france-a-la-veille-de-l-exa",
@@ -1769,14 +1819,13 @@
      "date": "2026-09-13",
      "titre": "Budget 2027 : le gouvernement Lecornu va-t-il tenir cet automne ?"
     },
-    "importance": "normale",
-    "une": false,
     "titre_fr": "Budget 2027 : suivez la journée politique avant l'examen des motions de censure",
     "en_clair": "La journée politique en France est marquée par l'attente de l'examen à l'Assemblée des motions de censure déposées contre le gouvernement.",
     "matiere_modele": "politique-institutions",
-    "theme_v": 3,
     "theme": "Budget de la France",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "importance": "normale",
+    "une": false
    }
   ],
   "2026-12-09": [
@@ -2158,68 +2207,6 @@
     "resume_source": true,
     "theme_v": 3,
     "theme": "Intelligence artificielle",
-    "theme_origine": "modele"
-   },
-   {
-    "id": "l-afd-au-pouvoir-les-nouveaux-visages-de-l-extreme-droite-al",
-    "titre": "L'AfD au pouvoir : les nouveaux visages de l’extrême droite allemande en Saxe-Anhalt",
-    "domaine": "international",
-    "score": 93.0,
-    "medias": [
-     "20 Minutes",
-     "BBC",
-     "BFM TV",
-     "Euronews",
-     "France 24",
-     "France Info",
-     "Korea Times",
-     "L'Express",
-     "La Tribune",
-     "Le Monde",
-     "Libération",
-     "Mediapart",
-     "New York Times",
-     "RTE",
-     "Rolling Stone",
-     "South China Morning Post",
-     "Straits Times",
-     "Sydney Morning Herald",
-     "The Globe and Mail",
-     "The Hindu",
-     "Toute l'Europe"
-    ],
-    "liens": [
-     {
-      "source": "Le Monde",
-      "url": "https://www.lemonde.fr/politique/live/2026/12/09/en-direct-budget-2027-le-groupe-rn-ne-votera-pas-les-motions-de-censure-deposees-par-la-gauche_6819389_823448.html",
-      "titre": "EN DIRECT, budget 2027 : le groupe RN ne votera pas les motions de censure déposées par la gauche"
-     },
-     {
-      "source": "Libération",
-      "url": "https://www.liberation.fr/politique/budget-de-la-secu-le-rn-ne-votera-pas-les-premieres-motions-de-censure-de-la-gauche-20261209_WQM7I5CBUVATTHCWDI47H4YDLU/",
-      "titre": "Budget de la Sécu : le RN ne votera pas les premières motions de censure de la gauche"
-     }
-    ],
-    "extraits": [
-     "Sébastien Lecornu a engagé mardi la responsabilité du gouvernement sur l’article liminaire de la première partie du projet de budget de la « Sécu », déclenchant le dépôt de deux motions de censure, qui seront examinées v",
-     "La formation d’extrême droite annonce ce mercredi 9 décembre qu’elle s’abstiendra de renverser le gouvernement ce vendredi, mais laisse planer la menace d’une censure prochaine sur le budget de l’Etat, qualifié de «racke"
-    ],
-    "contexte": "",
-    "recent": "2026-12-09T21:02:02+00:00",
-    "date": "2026-12-09",
-    "couverture": {
-     "etat": "non",
-     "raison": "fait"
-    },
-    "note": 5,
-    "image": "https://img.lemde.fr/2026/12/08/910/0/8000/4000/644/322/60/0/fe7362e_upload-1-q9cjf4fs2uem-jmug261208030.jpg",
-    "image_source": "Le Monde",
-    "importance": "haute",
-    "une": false,
-    "en_clair": "Sébastien Lecornu a engagé mardi la responsabilité du gouvernement sur l’article liminaire de la première partie du projet de budget de la « Sécu », déclenchant le dépôt de deux motions de censure, qui seront examinées v",
-    "resume_source": true,
-    "theme_v": 3,
-    "theme": "Extrême droite en Europe",
     "theme_origine": "modele"
    },
    {

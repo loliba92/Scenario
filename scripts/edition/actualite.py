@@ -23,6 +23,7 @@ from __future__ import annotations
 
 import argparse
 import difflib
+import hashlib
 import datetime as dt
 import html
 import json
@@ -276,9 +277,15 @@ def articles_du_sujet(cand: dict) -> list[dict]:
         # Titre de la veille en français, articles en anglais : aucun mot en commun. On garde alors le premier article du
         # groupe (celui dont vient le sujet) et ceux qui partagent un mot significatif avec lui, plutôt que de ne montrer aucun lien.
         arts = [a for a in cand.get("articles", []) if (a.get("titre") or "").strip()]
-        if arts:
+        if arts and est_anglais(arts[0]["titre"]) and not est_anglais(brut):
             ref = mots_cles(arts[0]["titre"])
             gardes = [arts[0]] + [a for a in arts[1:] if ref & mots_cles(a["titre"])]
+        elif arts:
+            # Même langue et aucun mot en commun : le groupe de la veille mêle deux événements (ex. un titre sur l'AfD
+            # avec des articles sur le budget de la Sécu). On ne garde que ce qui partage un mot d'au moins 4 lettres
+            # avec le titre ; sinon aucun lien, plutôt qu'un résumé et une photo qui ne correspondent pas au titre.
+            courts = {m for m in norm(brut).split() if len(m) >= 4}
+            gardes = [a for a in arts if courts & {m for m in norm(a["titre"]).split() if len(m) >= 4}]
     return gardes
 
 
@@ -431,19 +438,28 @@ def sources_photos(donnees: dict) -> list[str]:
     return out
 
 
+PLAFOND_MEDIAS = 25      # au-delà, un média de plus ne change plus le classement (neuf sujets étaient à égalité avec 15)
+
+
+def couverture_medias(it: dict) -> int:
+    """Nombre de médias qui reprennent le sujet (plafonné) : première mesure de son importance."""
+    return min(len(it.get("medias") or []), PLAFOND_MEDIAS)
+
+
 def marquer_importance(items: list[dict], forcee: str | None = None) -> None:
     """Pose `importance` ("haute" | "normale") et `une` (un seul sujet) sur les sujets d'un passage.
     Haute : bien noté par la veille (80 et plus) ou lié à un scénario prévu ou publié. Un sujet nommé dans
     data/actualite-une.json passe « À la une » sans toucher au HTML."""
     def poids(it):
         etat = (it.get("couverture") or {}).get("etat")
-        return (it.get("note", 0), etat in ("prevu", "traite") and bool(it.get("liens")), it.get("score", 0))
+        # d'abord le nombre de médias ; le lien avec un scénario ne sert qu'à départager deux sujets à égalité
+        return (couverture_medias(it), it.get("note", 0), etat in ("prevu", "traite") and bool(it.get("liens")), it.get("score", 0))
     for it in items:
         etat = (it.get("couverture") or {}).get("etat")
         it["importance"] = "haute" if (it.get("note", 0) >= 4 or it.get("score", 0) >= 80
                                        or (etat in ("prevu", "traite") and it.get("liens"))) else "normale"
         it["une"] = False
-    candidats = [it for it in items if it.get("liens")]
+    candidats = [it for it in items if it.get("liens") and not it.get("incoherent")]
     choisi = next((it for it in candidats if forcee and it["id"] == forcee), None)
     if not choisi and candidats:
         choisi = max(candidats, key=lambda it: (it["importance"] == "haute", poids(it)))
@@ -761,6 +777,145 @@ def expliquer(donnees: dict, appel=None, appel_verif=None, journal=print) -> int
     return faits
 
 
+# ---------------------------------------------------------------- relecture de cohérence
+
+JOURS_RELUS = 3          # fenêtre du haut de page : ce qui peut y figurer est relu
+LOT_COHERENCE = 12
+
+
+def empreinte_coherence(it: dict) -> str:
+    """Résumé de ce que la relecture a vu : une fiche inchangée n'est pas relue (pas d'appel payant en double)."""
+    brut = json.dumps([it.get("titre"), it.get("titre_fr"), it.get("en_clair"), [l.get("url") for l in it.get("liens") or []]], ensure_ascii=False)
+    return hashlib.sha1(brut.encode("utf-8")).hexdigest()[:12]
+
+
+def prompt_coherence(lot: list[dict]) -> str:
+    blocs = []
+    for it in lot:
+        arts = "\n".join(f"  {n}. {l.get('titre') or ''}" for n, l in enumerate((it.get("liens") or [])[:5], 1)) or "  (aucun)"
+        extr = "\n".join(f"  - {x}" for x in (it.get("extraits") or [])[:2]) or "  (aucun)"
+        blocs.append(f"[{it['id']}]\nTitre : {it.get('titre_fr') or it['titre']}\nRésumé affiché : {it.get('en_clair') or '(aucun)'}\n"
+                     f"Titres des articles proposés en lecture :\n{arts}\nExtraits :\n{extr}")
+    return (
+        "Tu relis la page d'actualité d'un site avant sa publication. Pour chaque fiche, vérifie qu'elle est cohérente : "
+        "le titre, le résumé affiché et les articles proposés en lecture doivent parler du MÊME événement.\n"
+        "Réponds ok=true si tout parle du même événement. Réponds ok=false si le résumé ou les articles traitent d'un autre événement "
+        "que le titre (exemple : titre sur une élection en Allemagne, résumé sur un vote du budget en France). "
+        "Indique alors dans \"faute\" ce qui ne va pas : \"resume\" (le résumé parle d'autre chose, les articles correspondent au titre), "
+        "ou \"liens\" (certains articles proposés parlent d'autre chose que le titre : donne alors dans \"liens_hors_sujet\" la liste des numéros de ces articles), ou \"titre\" (le titre ne correspond ni au résumé ni aux articles). "
+        "Des formulations différentes, une traduction ou un détail en plus ne sont pas une faute. Au moindre doute sur l'événement : ok=false.\n\n"
+        'Réponds par un JSON : {"items": [{"id": "...", "ok": true, "faute": "", "liens_hors_sujet": [], "probleme": ""}]} '
+        "avec un élément par fiche, l'id recopié à l'identique.\n\nFICHES :\n" + "\n\n".join(blocs)
+    )
+
+
+def retirer_liens_hors_sujet(it: dict, numeros) -> bool:
+    """Retire seulement les articles signalés hors sujet (numéros à partir de 1) ; la fiche reste. Faux si rien ne peut être corrigé
+    ainsi (aucun numéro valide, ou tous les articles sont en cause : la fiche est alors écartée)."""
+    liens = it.get("liens") or []
+    mauvais = {n - 1 for n in (numeros or []) if isinstance(n, int) and 1 <= n <= min(len(liens), 5)}
+    if not mauvais or len(mauvais) >= len(liens):
+        return False
+    gardes = [l for n, l in enumerate(liens) if n not in mauvais]
+    sources_gardees = {l.get("source") for l in gardes}
+    if it.get("image_source") and it["image_source"] not in sources_gardees and any(liens[n].get("source") == it["image_source"] for n in mauvais):
+        it.pop("image", None)
+        it.pop("image_source", None)
+    it["liens"] = gardes
+    return True
+
+
+def ecarter_fiche(it: dict, motif: str) -> None:
+    """Une fiche incohérente n'est pas montrée : ni résumé, ni liens, ni photo qui ne correspondent pas à son titre."""
+    it["incoherent"] = motif[:200]
+    it["liens"], it["extraits"], it["en_clair"], it["contexte"] = [], [], None, ""
+    it.pop("image", None)
+    it.pop("image_source", None)
+    it["une"], it["importance"] = False, "normale"
+
+
+def _verdicts(appel, lot: list[dict], journal) -> dict[str, dict]:
+    res: dict[str, dict] = {}
+    for debut in range(0, len(lot), LOT_COHERENCE):
+        morceau = lot[debut:debut + LOT_COHERENCE]
+        rep = None
+        for essai in (1, 2):                # une réponse illisible du modèle arrive : un second essai suffit presque toujours
+            try:
+                rep = appel(prompt_coherence(morceau))
+                break
+            except Exception as err:        # noqa: BLE001 — jamais bloquant
+                if essai == 2:
+                    journal(f"Relecture de cohérence : lot ignoré, relu au prochain passage ({type(err).__name__}: {str(err)[:80]})")
+        if rep is None:
+            continue
+        res.update({str(x.get("id")): x for x in (rep or {}).get("items", []) if isinstance(x, dict)})
+    return res
+
+
+def relire_coherence(donnees: dict, appel=None, appel_explication=None, appel_verif=None, journal=print) -> dict:
+    """Relit les fiches du haut de page (3 derniers jours) : titre, résumé et articles doivent parler du même événement.
+    - résumé qui ne correspond pas (fiche du jour) : il est refait une fois, puis relu ; sinon la fiche est écartée ;
+    - articles ou titre qui ne correspondent pas : la fiche est écartée (jamais montrée avec un faux contenu).
+    Un modèle autre que celui qui rédige relit (MODELE_VERIF). Chaque fiche n'est relue que si elle a changé.
+    Renvoie un bilan ; ne lève jamais (sans clé ou en cas de panne : rien n'est modifié)."""
+    bilan = {"relues": 0, "corrigees": 0, "ecartees": []}
+    jours = sorted(donnees["jours"], reverse=True)[:JOURS_RELUS]
+    cible = [it for j in jours for it in donnees["jours"][j]
+             if (it.get("liens") or it.get("en_clair")) and not it.get("incoherent") and it.get("coherence") != empreinte_coherence(it)]
+    if not cible:
+        return bilan
+    if appel is None:
+        cle = os.environ.get("OPENROUTER_API_KEY")
+        if not cle:
+            journal("Pas de clé OPENROUTER_API_KEY : relecture de cohérence ignorée.")
+            return bilan
+        try:
+            appel = _appel_modele(MODELE_VERIF, cle)
+            appel_explication = appel_explication or _appel_modele(MODELE, cle)
+            appel_verif = appel_verif or appel
+        except Exception as err:        # noqa: BLE001
+            journal(f"Relecture de cohérence ignorée ({type(err).__name__})")
+            return bilan
+    du_jour = {id(it) for it in sujets_du_jour(donnees)}
+    verdicts = _verdicts(appel, cible, journal)
+    a_refaire = []
+    for it in cible:
+        v = verdicts.get(it["id"])
+        if v is None:
+            continue                         # pas de réponse : la fiche sera relue au prochain passage
+        bilan["relues"] += 1
+        if v.get("ok") is True:
+            it["coherence"] = empreinte_coherence(it)
+            continue
+        motif = str(v.get("probleme") or "titre, résumé et articles ne parlent pas du même événement")
+        if v.get("faute") == "liens" and retirer_liens_hors_sujet(it, v.get("liens_hors_sujet")):
+            it["coherence"] = empreinte_coherence(it)
+            bilan["corrigees"] += 1
+            journal(f"Article hors sujet retiré : {(it.get('titre_fr') or it['titre'])[:70]}")
+            continue
+        if v.get("faute") == "resume" and it.get("liens") and id(it) in du_jour and appel_explication:
+            it["en_clair"] = None            # refait par le modèle avec le motif, puis relu
+            a_refaire.append((it, motif))
+        else:
+            journal(f"Fiche écartée : {(it.get('titre_fr') or it['titre'])[:70]} — {motif[:100]}")
+            ecarter_fiche(it, motif)
+            bilan["ecartees"].append(it.get("titre_fr") or it["titre"])
+    if a_refaire:
+        expliquer(donnees, appel_explication, appel_verif, journal=journal)
+        relus = _verdicts(appel, [it for it, _ in a_refaire if it.get("en_clair")], journal)
+        for it, motif in a_refaire:
+            if it.get("en_clair") and (relus.get(it["id"]) or {}).get("ok") is True:
+                it["coherence"] = empreinte_coherence(it)
+                bilan["corrigees"] += 1
+                journal(f"Résumé refait et confirmé : {(it.get('titre_fr') or it['titre'])[:70]}")
+            else:
+                journal(f"Fiche écartée : {(it.get('titre_fr') or it['titre'])[:70]} — {motif[:100]}")
+                ecarter_fiche(it, motif)
+                bilan["ecartees"].append(it.get("titre_fr") or it["titre"])
+    journal(f"Relecture de cohérence : {bilan['relues']} fiche(s) relue(s), {bilan['corrigees']} corrigée(s), {len(bilan['ecartees'])} écartée(s)")
+    return bilan
+
+
 def classer_themes(donnees: dict, avec_modele: bool = True, ecrire: bool = True, appel=None) -> tuple[dict, dict]:
     """Classe chaque actualité dans un thème (modèle, puis mots-clés à défaut), crée les thèmes nouveaux au registre et met à jour le
     décompte quotidien data/themes.json. Un même sujet vu plusieurs jours n'est classé qu'une fois. Ne lève jamais.
@@ -821,7 +976,7 @@ def toujours_un_resume(donnees: dict, journal=print) -> int:
     à défaut, sur la question ou le contexte du dossier de la veille. Renvoie le nombre de sujets encore sans résumé."""
     sans = 0
     for it in sujets_du_jour(donnees):
-        if it.get("en_clair"):
+        if it.get("en_clair") or it.get("incoherent"):
             continue
         t = resume_de_secours(it)
         if t:
@@ -1173,11 +1328,11 @@ def tri_jour(items: list[dict]) -> list[dict]:
     return sorted(tri_chrono(items), key=lambda x: (-(x.get("note") or 0), x.get("couverture", {}).get("etat") in ("non", "ancien")))
 
 
-NB_TOP = 5                       # « Les 5 plus importantes » : page Actualité et accueil
+NB_TOP = 9                       # « Les 9 plus importantes » : une grande carte puis 4 rangées de 2 (page Actualité ; l'accueil en montre 3)
 FENETRE_TOP = 3                  # jours (date de l'actualité) ; élargie à FENETRE_TOP_LARGE si moins de MIN_TOP actualités
 FENETRE_TOP_LARGE = 7
 MIN_TOP = 3
-MAX_TOP_PAR_RUBRIQUE = 2
+MAX_TOP_PAR_RUBRIQUE = 3          # pour la liste de 10 ; 2 quand il y a 5 places ou moins (accueil : 3 places)
 
 
 def actualites_uniques(donnees: dict) -> list[dict]:
@@ -1186,6 +1341,8 @@ def actualites_uniques(donnees: dict) -> list[dict]:
     vus, out = {}, []
     for j in sorted(donnees["jours"], reverse=True):
         for it in donnees["jours"][j]:
+            if it.get("incoherent"):          # relecture de cohérence : une fiche écartée n'est ni montrée ni comptée
+                continue
             if it["id"] in vus:
                 vus[it["id"]]["note"] = max(vus[it["id"]].get("note") or 0, it.get("note") or 0) or vus[it["id"]].get("note")
                 continue
@@ -1214,7 +1371,7 @@ def cinq_plus_importantes(donnees: dict, nb: int = NB_TOP) -> tuple[list[dict], 
     - fenêtre : les 3 derniers jours (date de l'actualité) ; si moins de 3 actualités s'y trouvent, les 7 derniers ;
       si c'est encore trop peu, aucune (le bloc est alors masqué) ;
     - classement : « À la une » forcée d'abord, puis note d'importance, puis la plus récente ;
-    - au plus 2 par rubrique (complété sans cette limite s'il manque des actualités) ;
+    - au plus 3 par rubrique (complété sans cette limite s'il manque des actualités) ;
     - seules celles qui ont un résumé terminé et un titre."""
     if not donnees.get("jours"):
         return [], 0
@@ -1233,10 +1390,12 @@ def cinq_plus_importantes(donnees: dict, nb: int = NB_TOP) -> tuple[list[dict], 
     else:
         return [], 0
     retenues.sort(key=lambda x: x.get("recent") or "", reverse=True)            # la plus récente d'abord…
-    retenues.sort(key=lambda x: (0 if x.get("une") else 1, -(x.get("note") or 0)))     # …puis le tri stable par importance
+    # …puis le tri stable : la « Une » du dernier passage, puis le nombre de médias, puis la note du modèle
+    retenues.sort(key=lambda x: (0 if x.get("une") and x.get("date") == donnees["genere_le"] else 1,
+                                 -couverture_medias(x), -(x.get("note") or 0)))
     choisies, par_rubrique = [], {}
     for it in retenues:
-        if len(choisies) < nb and par_rubrique.get(it["domaine"], 0) < MAX_TOP_PAR_RUBRIQUE:
+        if len(choisies) < nb and par_rubrique.get(it["domaine"], 0) < (MAX_TOP_PAR_RUBRIQUE if nb > 5 else 2):
             choisies.append(it)
             par_rubrique[it["domaine"]] = par_rubrique.get(it["domaine"], 0) + 1
     for it in retenues:                              # il manque des actualités : on lève la limite par rubrique
@@ -1837,6 +1996,9 @@ def main(argv=None) -> int:
         revoir_domaines(donnees)
         n = expliquer(donnees)
         print(f"Explications obtenues : {n}")
+    if not args.sans_modele and not args.dry_run:
+        relire_coherence(donnees)                                         # titre, résumé et articles parlent-ils du même événement ?
+        marquer_importance(donnees["jours"].get(donnees["genere_le"], []), une_forcee())      # « À la une » recalculée sans les fiches écartées
     toujours_un_resume(donnees)
     histo_themes, registre_themes = classer_themes(donnees, avec_modele=not args.sans_modele and not args.dry_run, ecrire=not args.dry_run)
     if not args.dry_run:

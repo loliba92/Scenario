@@ -320,14 +320,13 @@ def courbe(part: list[float], tend: str) -> str:
 
 
 def _phrase(t: dict, suffisant: bool) -> str:
+    """Un chiffre, pas une phrase : la flèche de la ligne dit déjà si le thème monte ou baisse."""
     if not suffisant:
-        return "Le recul est encore trop court pour dire si ce thème monte ou baisse : le suivi se construit jour après jour."
+        return "Recul encore trop court pour une tendance."
     r, a = round(t["recent"]), round(t["avant"])
-    if t["tendance"] == "monte":
-        return f"Il occupe {r} % des sujets ces deux derniers jours, contre {a} % avant : le thème prend de la place."
-    if t["tendance"] == "baisse":
-        return f"Il occupe {r} % des sujets ces deux derniers jours, contre {a} % avant : le thème perd de la place."
-    return f"Il occupe {r} % des sujets, à peu près autant qu'avant ({a} %)."
+    if t["tendance"] == "stable":
+        return f"{r} % des sujets, comme avant ({a} %)."
+    return f"{r} % des sujets sur 2 jours, contre {a} % avant."
 
 
 def bloc_html(donnees_analyse: dict | None, items: list[dict], titre_de, registre: dict | None = None, exclus: set | None = None) -> str:
@@ -362,14 +361,14 @@ def bloc_html(donnees_analyse: dict | None, items: list[dict], titre_de, registr
                       f'Afficher {mot} de ce thème <span aria-hidden="true">↓</span></button>')
         else:
             bouton = ""
-        part_medias = f'<p class="th-med">Repris par {len(medias)} médias différents.</p>' if medias else ""
+        part_medias = f" Repris par {len(medias)} médias." if medias else ""
         lignes.append(
             f'<li class="th" data-poids="{i}" data-hausse="{t.get("rang_hausse", i)}"><button type="button" class="th-b" aria-expanded="false" aria-controls="th-d{i}" data-theme="{slug(lib)}" data-libelle="{e(lib)}">'
             f'<span class="th-nom">{e(lib)}<small class="th-sub">{_actus(t["n"])}</small></span>'
             f'<span class="th-barre"><i style="--w:{poids(t, donnees_analyse) / mx:.3f}"></i><b>{(str(t["m"]) + "\u00a0médias") if po else t["n"]}</b></span>'
             f'{courbe(t["part"], t["tendance"])}<span class="th-tend {t["tendance"]}">{TENDANCES[t["tendance"]]}</span></button>'
-            f'<div class="th-det" id="th-d{i}" hidden><p class="th-sens"><strong>De quoi parle-t-on ?</strong> {e(explication_de(lib, registre))} '
-            f'{e(_phrase(t, donnees_analyse["suffisant"]))}</p>{part_medias}'
+            f'<div class="th-det" id="th-d{i}" hidden><p class="th-sens"><strong>De quoi parle-t-on ?</strong> {e(explication_de(lib, registre))}</p>'
+            f'<p class="th-med">{e(_phrase(t, donnees_analyse["suffisant"]))}{part_medias}</p>'
             f'<p class="th-tete">{tete}</p><ul>{titres}</ul>'
             f'{bouton}</div></li>')
     visibles_n = 6
