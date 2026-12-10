@@ -840,6 +840,22 @@ class DoublonsTest(unittest.TestCase):
         self.assertEqual(len(a1["medias"]), 14 + 9 - 0)       # médias réunis, « Libération » compté une fois
         self.assertEqual([i["id"] for i in a.actualites_uniques(d)], ["k1"])
 
+    def test_le_controle_complet_verifie_coherence_et_doublons_puis_recalcule_la_une(self):
+        faux = self.fiche("faux", "L'AfD au pouvoir en Saxe-Anhalt", ["m"] * 20)
+        faux["en_clair"] = "Lecornu engage le 49.3."
+        faux["liens"] = [{"source": "S", "url": "https://x.fr/faux", "titre": "Budget de la Sécu"}]
+        k1 = self.fiche("k1", "Ginette Kolinka, survivante d'Auschwitz, est morte", ["m"] * 13)
+        k2 = self.fiche("k2", "Ginette Kolinka, rescapée de la Shoah, est morte à 101 ans", ["m"] * 9, jour="2026-12-09")
+        d = {"genere_le": "2026-12-10", "sources": {}, "jours": {"2026-12-10": [faux, k1], "2026-12-09": [k2]}}
+        reponses = iter([
+            {"items": [{"id": "faux", "ok": False, "faute": "liens", "liens_hors_sujet": [1], "probleme": "budget"}, {"id": "k1", "ok": True}, {"id": "k2", "ok": True}]},
+            {"groupes": [["k1", "k2"]]}])
+        bilan = a.controler_actualite(d, appel=lambda p: next(reponses), journal=lambda *_: None)
+        self.assertEqual((bilan["ecartees"], bilan["doublons"]), (["L'AfD au pouvoir en Saxe-Anhalt"], 1))
+        self.assertEqual(k2.get("doublon_de"), "k1")
+        self.assertTrue(k1["une"])                                  # la fiche fautive est écartée, le doublon fusionné : k1 passe en tête
+        self.assertEqual([i["id"] for i in a.actualites_uniques(d)], ["k1"])
+
     def test_deux_faits_sans_mot_commun_ne_sont_pas_fusionnes(self):
         a1 = self.fiche("a", "La Fed relève ses taux", ["m"] * 5)
         a2 = self.fiche("b", "Tempête sur la Bretagne", ["m"] * 4)

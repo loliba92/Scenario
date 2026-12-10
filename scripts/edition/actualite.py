@@ -989,6 +989,19 @@ def regrouper_doublons(donnees: dict, appel=None, journal=print) -> int:
     return fusionnees
 
 
+def controler_actualite(donnees: dict, appel=None, appel_explication=None, appel_verif=None, journal=print) -> dict:
+    """Contrôle de la page avant publication, en un seul passage :
+    1. cohérence : titre, résumé et articles parlent du même événement (corrige ou écarte) ;
+    2. doublons : un même fait titré de deux façons ne compte qu'une fois ;
+    puis « À la une » est recalculée sans les fiches écartées ni les doublons. Renvoie un bilan ; ne lève jamais."""
+    bilan = relire_coherence(donnees, appel=appel, appel_explication=appel_explication, appel_verif=appel_verif, journal=journal)
+    bilan["doublons"] = regrouper_doublons(donnees, appel=appel, journal=journal)
+    marquer_importance(donnees["jours"].get(donnees["genere_le"], []), une_forcee())
+    journal(f"Contrôle de l'actualité : {bilan['relues']} fiche(s) relue(s), {bilan['corrigees']} corrigée(s), "
+            f"{len(bilan['ecartees'])} écartée(s), {bilan['doublons']} doublon(s) fusionné(s)")
+    return bilan
+
+
 def classer_themes(donnees: dict, avec_modele: bool = True, ecrire: bool = True, appel=None) -> tuple[dict, dict]:
     """Classe chaque actualité dans un thème (modèle, puis mots-clés à défaut), crée les thèmes nouveaux au registre et met à jour le
     décompte quotidien data/themes.json. Un même sujet vu plusieurs jours n'est classé qu'une fois. Ne lève jamais.
@@ -2070,9 +2083,7 @@ def main(argv=None) -> int:
         n = expliquer(donnees)
         print(f"Explications obtenues : {n}")
     if not args.sans_modele and not args.dry_run:
-        relire_coherence(donnees)                                         # titre, résumé et articles parlent-ils du même événement ?
-        regrouper_doublons(donnees)                                       # un même fait titré de deux façons ne compte qu'une fois
-        marquer_importance(donnees["jours"].get(donnees["genere_le"], []), une_forcee())      # « À la une » recalculée sans les fiches écartées
+        controler_actualite(donnees)                                      # cohérence (titre, résumé, articles) et doublons ; « À la une » recalculée
     toujours_un_resume(donnees)
     histo_themes, registre_themes = classer_themes(donnees, avec_modele=not args.sans_modele and not args.dry_run, ecrire=not args.dry_run)
     if not args.dry_run:
