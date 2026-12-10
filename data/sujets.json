@@ -1,7 +1,7 @@
 {
   "version": 2,
   "meta": {
-    "md_sha256": "c60d5db573d35d9cfeaddb9fcea8ce961fe67169a8811f680ca1b65a1148fb79"
+    "md_sha256": "68418f25a178dc2e720a55846d64427ee7ef64da3e975e888dbb99a0bcf666e1"
   },
   "preambule": "# Sujets prioritaires — Scénario\n\nCe fichier pilote le choix des sujets. **Avant l'auto-sélection**, la routine lit ce fichier :\nelle prend le **premier sujet non coché** de la section qui correspond au **registre du jour**,\nle traite (en gardant le format et les restrictions habituelles), puis **coche la case**.\nSi la section du jour est vide ou tout est coché → elle repasse en **auto-sélection normale**.\n\n**Comment l'utiliser :**\n- L'ordre = l'ordre de priorité (le sujet le plus haut est traité en premier).\n- `- [ ]` = à traiter · `- [x]` = déjà publié (la routine coche toute seule).\n- Ajoute / réordonne / supprime des lignes quand tu veux.\n- Une ligne dans « 🔥 Priorité absolue » passe **avant tout**, quel que soit le jour.\n\n> **Règle d'or — ne jamais l'oublier.** Chaque sujet est une **problématique à issue ouverte**, avec **3 scénarios derrière** (favorable / stable / dégradé). L'accroche peut être courte et percutante pour attraper le lecteur, mais la question posée doit **toujours pouvoir se trancher en trois scénarios chiffrés** — sinon, ce n'est pas un sujet pour Scénario.\n\n**Chaque sujet est un DOSSIER** (depuis le 1er octobre 2026) : sous sa ligne, des commentaires étiquetés donnent son\n`id`, son `contexte` (ce qui se passe, à vérifier), son `rationnel` (pourquoi ce sujet, pourquoi l'issue est ouverte),\nses `mots-clés` (de quoi chercher les articles), ses scénarios en brouillon, ses pistes de sources. Quand tu retiens un\nsujet : recopie son `id` exact dans `sujet.origine_id` du brief, lance tes recherches avec ses mots-clés, et vérifie ses\nfaits (jamais recopiés sans confirmation). `python scripts/edition/sujets.py prochain` affiche le dossier du sujet du jour.\n\n---",
   "sections": [
@@ -730,6 +730,58 @@
         {
           "type": "commentaire",
           "texte": "Registre scindé le 12 août (retour utilisateur) : la géopolitique dure (conflits, diplomatie, États) et l'économie mondiale (marchés, monnaies, dette, matières premières) partageaient jusque-là le même slot du lundi, ce qui tassait deux blocs très différents dans une seule file. L'économie mondiale a sa propre section dimanche (voir plus bas) — la case libérée vient de la fusion des deux jours culture (française + internationale) en un seul, samedi. **Règle de classement pour les sujets à cheval sur les deux** (ex. guerres commerciales, tarifs douaniers) : si l'enjeu central est un rapport de force entre États (qui menace qui, qui négocie quoi) → géopolitique/lundi ; si l'enjeu central est un indicateur chiffré ou un marché (prix, taux, dette, cours) → économie/dimanche. Cas tranchés le 12 août à titre d'exemple : \"Guerre commerciale USA-Chine\" reste ici (framing État contre État, guerre froide) ; \"Droits de douane de Trump\" part en économie (contenu réel = batailles judiciaires et chiffres de recettes tarifaires, pas un rapport de force diplomatique). Les vieilles éditions déjà publiées gardent leur tag d'origine (`geopolitique`), jamais retaggées rétroactivement — voir docs/tags.md."
+        },
+        {
+          "type": "sujet",
+          "id": "geopolitique-le-president-colombien-vise-par-un-drone-l",
+          "titre": "Le président colombien visé par un drone : l'attentat va-t-il déstabiliser le pays et relancer la violence armée ?",
+          "question": "D'ici fin 2027, la tentative d'attentat au drone contre le président colombien Abelardo de la Espriella (9 décembre 2026) va-t-elle conduire à une escalade de la violence entre l'État et les groupes armés, ou au contraire renforcer la légitimité du gouvernement et accélérer les négociations de paix ?",
+          "tag": "Géopolitique",
+          "statut": "a_traiter",
+          "validation": "valide",
+          "contexte": "Le 9 décembre 2026, le président colombien Abelardo de la Espriella a déclaré que son hélicoptère avait été la cible d'une attaque au drone dans la ville de Pasto. Un drone chargé d'explosifs a manqué l'hélicoptère mais a tué une femme dans une maison. Le président a qualifié l'incident d'« attentat terroriste ». Les médias (BBC, New York Times, Washington Post) ont rapporté l'événement, soulignant que l'auteur et le mobile restent inconnus. La Colombie connaît une recrudescence de la violence de la part de groupes armés et de cartels de la drogue.",
+          "rationnel": "La question : d'ici fin 2027, la tentative d'attentat au drone contre le président colombien Abelardo de la Espriella (9 décembre 2026) va-t-elle conduire à une escalade de la violence entre l'État et les groupes armés, ou au contraire renforcer la légitimité du gouvernement et accélérer les négociations de paix ? L'issue est ouverte car l'attentat (un drone a tué une femme à Pasto) a été qualifié de « terroriste » par le président, mais l'auteur et le mobile restent inconnus. Un scénario favorable verrait une unité nationale et des négociations de paix relancées ; un scénario stable maintiendrait le statu quo sécuritaire ; un scénario dégradé verrait une escalade de la violence et une déstabilisation du gouvernement. Pour un lecteur français, l'enjeu est la stabilité d'un pays clé en Amérique latine et l'évolution du narcotrafic.",
+          "angle": null,
+          "a_verifier": "Identité exacte de la victime, revendication éventuelle, résultats de l'enquête, réaction des groupes armés, mesures de sécurité annoncées par le gouvernement.",
+          "mots_cles": [
+            "attentat drone Colombie 2026",
+            "Abelardo de la Espriella",
+            "Pasto drone explosion",
+            "violence groupes armés Colombie",
+            "sécurité présidentielle Colombie",
+            "narcotrafic Colombie"
+          ],
+          "scenarios": {
+            "favorable": "L'attentat provoque une union nationale, le gouvernement lance des négociations de paix avec les principaux groupes armés, et la violence diminue de 20 % en 2027.",
+            "stable": "L'enquête n'identifie pas clairement les auteurs, la violence reste au niveau actuel, le gouvernement maintient sa politique sécuritaire sans changement majeur.",
+            "degrade": "L'attentat est revendiqué par un groupe armé, le gouvernement lance une répression militaire qui provoque une escalade de la violence, avec plus de 500 morts supplémentaires en 2027."
+          },
+          "echeance": null,
+          "sources": [
+            {
+              "titre": "BBC News — Colombian president says his helicopter was targeted in fatal drone attack",
+              "url": "https://www.bbc.co.uk/news/articles/cmjwjg0w0d3jo?at_medium=RSS&at_campaign=rss"
+            },
+            {
+              "titre": "The Guardian — Colombia president says his helicopter targeted in drone attack",
+              "url": "https://www.theguardian.com/world/2026/dec/10/colombia-president-says-his-helicopter-targeted-in-drone-attack"
+            },
+            {
+              "titre": "New York Times — Colombia’s President Says He Was Targeted in a Drone Attack",
+              "url": "https://www.nytimes.com/2026/12/09/world/americas/colombia-president-espriella-drone-attack.html"
+            },
+            {
+              "titre": "Washington Post — Colombian president says he survived an attempted drone attack",
+              "url": "https://www.washingtonpost.com/world/2026/12/09/colombian-president-de-la-espriella-says-he-survived-attempted-drone-attack/"
+            }
+          ],
+          "origine": "veille",
+          "note": "Origine : flux RSS du 2026-12-10 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 14 média(s) : Al Jazeera, BBC, Buenos Aires Times, Channel NewsAsia, Daily Maverick, Deutsche Welle, New York Times, RTS. Pays : AR, CH, DE, GB, HK, IN, QA, SG, US, ZA. Registre de veille : geopolitique. Score de priorité 80/100 (rang 17). Titre d'origine : « Le président colombien aurait échappé à un attentat au drone dirigé contre son hélicoptère ». Articles de départ : https://www.bbc.co.uk/news/articles/cmjwjg0w0d3jo?at_medium=RSS&at_campaign=rss | https://www.theguardian.com/world/2026/dec/10/colombia-president-says-his-helicopter-targeted-in-drone-attack | https://www.nytimes.com/2026/12/09/world/americas/colombia-president-espriella-drone-attack.html | https://www.washingtonpost.com/world/2026/12/09/colombian-president-de-la-espriella-says-he-survived-attempted-drone-attack/. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+          "donnees": null,
+          "ajoute_le": "2026-12-10",
+          "publie_le": null,
+          "edition": null,
+          "enrichi_le": null
         },
         {
           "type": "sujet",
@@ -3258,6 +3310,145 @@
       "entrees": [
         {
           "type": "sujet",
+          "id": "actualite-francaise-l-ue-echoue-a-s-entendre-sur-le-scan-des",
+          "titre": "L'UE échoue à s'entendre sur le scan des messages privés : la vie privée va-t-elle l'emporter ?",
+          "question": "L'échec du trilogue européen sur le règlement 'Chat Control' va-t-il conduire à un abandon du scan massif des messages, à un compromis limité, ou à une adoption forcée sous pression politique d'ici 2027 ?",
+          "tag": "Actu. française",
+          "statut": "a_traiter",
+          "validation": "valide",
+          "contexte": "Le 10 décembre 2026, le trilogue européen sur le règlement contre les abus sexuels sur mineurs en ligne (Chat Control) s'est soldé par un échec. Le Parlement et le Conseil restent opposés sur le scan des messageries privées, ce qui bloque l'ensemble du paquet législatif. La Commission européenne pousse pour un compromis, mais les positions restent éloignées.",
+          "rationnel": "La question : L'échec du trilogue européen sur le règlement 'Chat Control' va-t-il conduire à un abandon du scan massif des messages, à un compromis limité, ou à une adoption forcée sous pression politique d'ici 2027 ? L'issue est ouverte car le Parlement et le Conseil restent opposés sur le scan des messageries privées, et aucun accord n'a été trouvé. Les forces en présence sont les institutions européennes, les défenseurs de la vie privée, les entreprises technologiques et les groupes de protection de l'enfance. Pour un lecteur français, l'enjeu est la protection du chiffrement des communications et l'équilibre entre sécurité et vie privée.",
+          "angle": null,
+          "a_verifier": "Confirmer les positions exactes du Parlement et du Conseil, les propositions de compromis, et le calendrier des prochaines discussions.",
+          "mots_cles": [
+            "Chat Control",
+            "UE",
+            "scan",
+            "messages privés",
+            "vie privée",
+            "chiffrement",
+            "abus sexuels"
+          ],
+          "scenarios": {
+            "favorable": "Le scan massif est abandonné, le règlement se limite à des mesures ciblées, et le chiffrement de bout en bout est préservé.",
+            "stable": "Un compromis est trouvé avec un scan limité à certaines conditions (autorisation judiciaire), préservant partiellement le chiffrement.",
+            "degrade": "Sous pression politique, le scan massif est adopté, affaiblissant le chiffrement et ouvrant la voie à une surveillance généralisée des communications."
+          },
+          "echeance": null,
+          "sources": [
+            {
+              "titre": "Clubic — Chat Control : l'UE échoue à s'entendre sur le scan massif de vos messages privés",
+              "url": "https://www.clubic.com/actualite-643627-controle-des-chats-l-ue-echoue-a-s-entendre-sur-le-scan-massif-de-vos-messages-prives.html"
+            },
+            {
+              "titre": "Liens en vrac de Sebsauvage — EU weighs Chat Control 2.0 plan that could force apps to scan private chats",
+              "url": "https://cyberinsider.com/eu-chat-control-2-compromise-private-message-scanning/"
+            }
+          ],
+          "origine": "veille",
+          "note": "Origine : flux RSS du 2026-12-10 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 2 média(s) : Clubic, Liens en vrac de Sebsauvage. Pays : FR. Registre de veille : france. Score de priorité 66/100 (rang 35). Titre d'origine : « Chat Control : l'UE échoue à s'entendre sur le scan massif de vos messages privés ». Articles de départ : https://www.clubic.com/actualite-643627-controle-des-chats-l-ue-echoue-a-s-entendre-sur-le-scan-massif-de-vos-messages-prives.html | https://cyberinsider.com/eu-chat-control-2-compromise-private-message-scanning/. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+          "donnees": null,
+          "ajoute_le": "2026-12-10",
+          "publie_le": null,
+          "edition": null,
+          "enrichi_le": null
+        },
+        {
+          "type": "sujet",
+          "id": "actualite-francaise-42-des-francais-prets-a-utiliser-l-ia-pour",
+          "titre": "42 % des Français prêts à utiliser l'IA pour choisir leur président : la campagne va-t-elle basculer ?",
+          "question": "L'utilisation croissante de l'IA par les électeurs pour la présidentielle de 2027 va-t-elle modifier le choix final, rester un outil marginal, ou provoquer une crise de confiance dans le processus électoral d'ici le second tour ?",
+          "tag": "Actu. française",
+          "statut": "a_traiter",
+          "validation": "valide",
+          "contexte": "Une étude publiée le 10 décembre 2026 révèle que 42 % des Français envisagent d'utiliser un outil d'intelligence artificielle pour les aider à choisir leur candidat à la présidentielle de 2027. L'IA se classe 13e source d'information sur 14, loin derrière les médias traditionnels. La démocratisation des IA conversationnelles comme ChatGPT ou Claude pose un enjeu majeur pour la campagne.",
+          "rationnel": "La question : L'utilisation croissante de l'IA par les électeurs pour la présidentielle de 2027 va-t-elle modifier le choix final, rester un outil marginal, ou provoquer une crise de confiance dans le processus électoral d'ici le second tour ? L'issue est ouverte car 42 % des Français envisagent de consulter un outil d'IA pour les aider à voter, mais l'IA ne se classe que 13e source d'information sur 14. Les forces en présence sont les électeurs, les candidats, les plateformes d'IA et les régulateurs. Pour un lecteur français, l'enjeu est l'intégrité du scrutin et l'influence des algorithmes sur la démocratie.",
+          "angle": null,
+          "a_verifier": "Confirmer la source exacte de l'étude (institut de sondage), la marge d'erreur, et les mesures de régulation en discussion.",
+          "mots_cles": [
+            "présidentielle 2027",
+            "IA",
+            "sondage",
+            "électeurs",
+            "France",
+            "campagne",
+            "démocratie"
+          ],
+          "scenarios": {
+            "favorable": "L'IA reste un outil d'appoint, les électeurs conservent un jugement critique, et la campagne se déroule sans perturbation majeure.",
+            "stable": "L'IA est utilisée par une minorité significative, mais son impact sur le vote est limité, et les régulateurs mettent en place des garde-fous.",
+            "degrade": "L'IA influence massivement le vote via des recommandations biaisées ou des deepfakes, provoquant une crise de confiance et des contestations des résultats."
+          },
+          "echeance": null,
+          "sources": [
+            {
+              "titre": "France Info — Pour l'élection présidentielle, 42% des Français envisagent de consulter un outil d’intelligence artificielle pour les aider à faire leur choix",
+              "url": "https://www.franceinfo.fr/elections/pour-l-election-presidentielle-42-des-francais-envisagent-de-consulter-un-outil-d-intelligence-artificielle-pour-les-aider-a-faire-leur-choix_8322942.html#xtor=RSS-3-[lestitres]"
+            },
+            {
+              "titre": "France Culture — Question de politique : Présidentielle 2027 : comment l'intelligence artificielle participe au choix des électeurs",
+              "url": "https://www.radiofrance.fr/franceculture/podcasts/l-info-de-france-culture/presidentielle-2027-comment-l-intelligence-artificielle-participe-au-choix-des-electeurs-8409437"
+            }
+          ],
+          "origine": "veille",
+          "note": "Origine : flux RSS du 2026-12-10 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 2 média(s) : France Culture, France Info. Pays : FR. Registre de veille : france. Score de priorité 66/100 (rang 33). Titre d'origine : « Pour l'élection présidentielle, 42% des Français envisagent de consulter un outil d’intelligence artificielle pour les aider à faire leur ch ». Articles de départ : https://www.franceinfo.fr/elections/pour-l-election-presidentielle-42-des-francais-envisagent-de-consulter-un-outil-d-intelligence-artificielle-pour-les-aider-a-faire-leur-choix_8322942.html#xtor=RSS-3-[lestitres] | https://www.radiofrance.fr/franceculture/podcasts/l-info-de-france-culture/presidentielle-2027-comment-l-intelligence-artificielle-participe-au-choix-des-electeurs-8409437. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+          "donnees": null,
+          "ajoute_le": "2026-12-10",
+          "publie_le": null,
+          "edition": null,
+          "enrichi_le": null
+        },
+        {
+          "type": "sujet",
+          "id": "actualite-francaise-la-proposition-de-loi-sur-l-adaptation",
+          "titre": "La proposition de loi sur l'adaptation climatique peut-elle garantir le financement du plan à 50 milliards ?",
+          "question": "La proposition de loi visant à inscrire le Plan national d'adaptation au changement climatique (PNACC) dans le code de l'environnement et à réformer les mécanismes d'assurance sera-t-elle adoptée et financée d'ici 2027, ou restera-t-elle un cadre sans moyens ?",
+          "tag": "Actu. française",
+          "statut": "a_traiter",
+          "validation": "valide",
+          "contexte": "Le 7 décembre 2026, Monique Barbut a annoncé un plan de 50 milliards d'euros sur cinq ans pour adapter la France à un réchauffement de +4 °C, ciblant écoles, hôpitaux, logements et transports. Une proposition de loi déposée au Parlement vise à inscrire le PNACC dans le code de l'environnement et à remplacer le principe de reconstruction à l'identique après sinistre. Le financement du plan n'est pas encore bouclé.",
+          "rationnel": "La question : La proposition de loi visant à inscrire le Plan national d'adaptation au changement climatique (PNACC) dans le code de l'environnement et à réformer les mécanismes d'assurance sera-t-elle adoptée et financée d'ici 2027, ou restera-t-elle un cadre sans moyens ? L'issue est ouverte car le gouvernement a annoncé un plan de 50 milliards d'euros sur cinq ans, mais sans source de financement claire, et la proposition de loi doit encore passer par le Parlement. Les forces en présence incluent le gouvernement, les assureurs, les collectivités et les oppositions politiques. Pour un lecteur français, l'enjeu est la préparation du pays à un réchauffement de +4 °C, avec des conséquences sur les infrastructures, les assurances et les finances publiques.",
+          "angle": null,
+          "a_verifier": "Confirmer le texte exact de la proposition de loi, le montant et la source du financement annoncé, et le calendrier parlementaire.",
+          "mots_cles": [
+            "PNACC",
+            "adaptation climatique",
+            "50 milliards",
+            "assurance",
+            "Monique Barbut",
+            "loi",
+            "France"
+          ],
+          "scenarios": {
+            "favorable": "La loi est adoptée avec un financement pluriannuel voté, les assureurs s'adaptent, et les travaux d'adaptation commencent dès 2027.",
+            "stable": "La loi est adoptée mais sans budget dédié, le plan reste partiellement financé par redéploiements, et l'adaptation avance lentement.",
+            "degrade": "La loi est rejetée ou vidée de son contenu, le plan reste sans force contraignante, et la France accumule un retard d'adaptation face aux catastrophes climatiques."
+          },
+          "echeance": null,
+          "sources": [
+            {
+              "titre": "Reporterre — Le plan sans un sou du gouvernement pour l'adaptation au changement climatique",
+              "url": "https://reporterre.net/Le-plan-sans-un-sou-du-gouvernement-pour-l-adaptation-au-changement-climatique"
+            },
+            {
+              "titre": "Phys.org — King penguin genome offers insights into wildlife adaptation to climate change",
+              "url": "https://phys.org/news/2026-12-king-penguin-genome-insights-wildlife.html"
+            },
+            {
+              "titre": "Vie-publique — Proposition de loi visant à reconnaître une politique nationale d'adaptation au changement climatique et à adapter les mécanismes d'assurance",
+              "url": "https://www.vie-publique.fr/loi/302753-politique-dadaptation-au-changement-climatique-proposition-de-loi?egn-publisher=dila_vp&egn-name=informer_rss_lois"
+            }
+          ],
+          "origine": "veille",
+          "note": "Origine : flux RSS du 2026-12-10 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 3 média(s) : Phys.org, Reporterre, Vie-publique. Pays : FR, US. Registre de veille : france. Score de priorité 68/100 (rang 28). Titre d'origine : « Proposition de loi visant à reconnaître une politique nationale d'adaptation au changement climatique et à adapter les mécanismes d'assuranc ». Articles de départ : https://reporterre.net/Le-plan-sans-un-sou-du-gouvernement-pour-l-adaptation-au-changement-climatique | https://phys.org/news/2026-12-king-penguin-genome-insights-wildlife.html | https://www.vie-publique.fr/loi/302753-politique-dadaptation-au-changement-climatique-proposition-de-loi?egn-publisher=dila_vp&egn-name=informer_rss_lois. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+          "donnees": null,
+          "ajoute_le": "2026-12-10",
+          "publie_le": null,
+          "edition": null,
+          "enrichi_le": null
+        },
+        {
+          "type": "sujet",
           "id": "actualite-francaise-l-interdiction-des-cages-pour-les-poules-en-ue",
           "titre": "L'interdiction des cages pour les poules en UE peut-elle transformer l'aviculture française ?",
           "question": "La proposition de la Commission européenne d'interdire l'élevage en cage des volailles et le broyage des poussins va-t-elle être adoptée, modifiée ou rejetée par les États membres et le Parlement européen d'ici 2028 ?",
@@ -4696,6 +4887,59 @@
       "titre": "Sciences — vendredi (climat & écologie, espace, IA, médecine, énergie…)",
       "jour": "vendredi",
       "entrees": [
+        {
+          "type": "sujet",
+          "id": "sciences-les-cyberattaques-contre-les-systemes-de",
+          "titre": "Les cyberattaques contre les systèmes de chômage américains peuvent-elles paralyser l'économie ?",
+          "question": "Les cyberattaques utilisant l'IA contre les systèmes d'indemnisation chômage de 17 États américains vont-elles entraîner une refonte de la cybersécurité publique, un statu quo avec des failles persistantes, ou une crise de confiance dans les services numériques de l'État d'ici 2027 ?",
+          "tag": "Sciences",
+          "statut": "a_traiter",
+          "validation": "valide",
+          "contexte": "Le 10 décembre 2026, des cyberattaques utilisant l'IA ont frappé les systèmes d'indemnisation chômage d'au moins 17 États américains, forçant sept d'entre eux à mettre leurs portails hors ligne. Les attaques ont été détectées via des pics de demandes émanant de personnes décédées et des modifications suspectes de données. Les autorités enquêtent sur l'origine et l'ampleur des dégâts.",
+          "rationnel": "La question : Les cyberattaques utilisant l'IA contre les systèmes d'indemnisation chômage de 17 États américains vont-elles entraîner une refonte de la cybersécurité publique, un statu quo avec des failles persistantes, ou une crise de confiance dans les services numériques de l'État d'ici 2027 ? L'issue est ouverte car au moins sept États ont dû mettre leurs portails hors ligne, et les attaques impliquent des outils d'IA, ce qui pose la question de la capacité des États à se défendre. Les forces en présence sont les agences étatiques, le gouvernement fédéral, les hackers et les assureurs cyber. Pour un lecteur français, l'enjeu est la vulnérabilité des systèmes publics français face à des attaques similaires.",
+          "angle": null,
+          "a_verifier": "Confirmer le nombre exact d'États touchés, la nature des attaques (outils d'IA spécifiques), et les mesures de réponse annoncées.",
+          "mots_cles": [
+            "cyberattaque",
+            "IA",
+            "chômage",
+            "États-Unis",
+            "sécurité",
+            "portails",
+            "fraude"
+          ],
+          "scenarios": {
+            "favorable": "Les États renforcent rapidement leur cybersécurité avec l'aide du gouvernement fédéral, les systèmes sont restaurés et les failles corrigées, rétablissant la confiance.",
+            "stable": "Les systèmes sont progressivement remis en ligne, mais des vulnérabilités persistent, et des attaques de moindre ampleur continuent sans paralysie majeure.",
+            "degrade": "Les attaques se multiplient, provoquant des interruptions prolongées, une fraude massive et une perte de confiance des citoyens dans les services publics numériques."
+          },
+          "echeance": null,
+          "sources": [
+            {
+              "titre": "The Guardian — AI attacks targeted at least 17 US states’ unemployment systems",
+              "url": "https://www.theguardian.com/us-news/2026/dec/09/ai-attacks-unemployment-systems"
+            },
+            {
+              "titre": "Straits Times — AI attacks hit at least 17 US states’ unemployment systems: Source",
+              "url": "https://www.straitstimes.com/world/united-states/ai-attacks-hit-at-least-17-us-states-unemployment-systems-source"
+            },
+            {
+              "titre": "Business Insider — State unemployment systems go offline as officials probe cyberattack",
+              "url": "https://www.businessinsider.com/unemployment-systems-cyberattack-states-offline-2026-12"
+            },
+            {
+              "titre": "Hindustan Times — At least 17 US states’ unemployment systems hit by cyberattacks, 7 forced to take portals offline",
+              "url": "https://www.hindustantimes.com/world-news/us-news/at-least-17-us-states-unemployment-systems-hit-by-cyberattacks-7-forced-to-take-portals-offline-101796877262439.html"
+            }
+          ],
+          "origine": "veille",
+          "note": "Origine : flux RSS du 2026-12-10 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 4 média(s) : Business Insider, Hindustan Times, Straits Times, The Guardian. Pays : GB, IN, SG, US. Registre de veille : sciences. Score de priorité 67/100 (rang 31). Titre d'origine : « State unemployment systems go offline as officials probe cyberattack ». Articles de départ : https://www.theguardian.com/us-news/2026/dec/09/ai-attacks-unemployment-systems | https://www.straitstimes.com/world/united-states/ai-attacks-hit-at-least-17-us-states-unemployment-systems-source | https://www.businessinsider.com/unemployment-systems-cyberattack-states-offline-2026-12 | https://www.hindustantimes.com/world-news/us-news/at-least-17-us-states-unemployment-systems-hit-by-cyberattacks-7-forced-to-take-portals-offline-101796877262439.html. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+          "donnees": null,
+          "ajoute_le": "2026-12-10",
+          "publie_le": null,
+          "edition": null,
+          "enrichi_le": null
+        },
         {
           "type": "sujet",
           "id": "sciences-le-rechauffement-depasse-2-c-pour-la-premiere",
@@ -7628,6 +7872,58 @@
         {
           "type": "commentaire",
           "texte": "Faire tourner les sous-thèmes : marchés financiers, monnaies (dollar, or, bitcoin), dette et taux d'intérêt, matières premières (pétrole, énergie), entreprises et secteurs à l'échelle mondiale, inégalités, démographie économique, luxe et consommation… Nouveau registre créé le 12 août (retour utilisateur), scindé de l'ancien slot \"Géopolitique / international — lundi\" qui mélangeait géopolitique dure et économie mondiale — voir la note dans la section Géopolitique — lundi pour la règle de classement des sujets à cheval sur les deux."
+        },
+        {
+          "type": "sujet",
+          "id": "economie-feu-vert-a-l-euro-numerique-l-ue-peut-elle",
+          "titre": "Feu vert à l'euro numérique : l'UE peut-elle lancer une monnaie électronique d'ici 2029 et concurrencer Visa et Mastercard ?",
+          "question": "D'ici le lancement prévu en 2029, l'euro numérique, dont le cadre législatif a été adopté le 10 décembre 2026, parviendra-t-il à être déployé à grande échelle et à devenir une alternative crédible aux systèmes de paiement privés (Visa, Mastercard), ou restera-t-il un projet limité, voire abandonné face aux obstacles techniques et politiques ?",
+          "tag": "Économie & finance",
+          "statut": "a_traiter",
+          "validation": "valide",
+          "contexte": "Le 10 décembre 2026, les États membres de l'UE et le Parlement européen ont annoncé un compromis législatif ouvrant la voie à la création de l'euro numérique, une version électronique de la monnaie unique portée par la Banque centrale européenne. Le lancement est prévu pour 2029. L'objectif est d'offrir une alternative européenne aux systèmes de paiement privés comme Visa et Mastercard. L'accord a été salué par la Commission européenne et la BCE.",
+          "rationnel": "La question : d'ici le lancement prévu en 2029, l'euro numérique, dont le cadre législatif a été adopté le 10 décembre 2026, parviendra-t-il à être déployé à grande échelle et à devenir une alternative crédible aux systèmes de paiement privés (Visa, Mastercard), ou restera-t-il un projet limité, voire abandonné face aux obstacles techniques et politiques ? L'issue est ouverte car l'accord législatif ouvre la voie, mais le déploiement dépend de la BCE, des banques commerciales, de l'adoption par les citoyens et de la résistance des acteurs privés. Un scénario favorable verrait un lancement réussi en 2029 avec une adoption massive ; un scénario stable verrait un lancement partiel avec une adoption modérée ; un scénario dégradé verrait des retards ou un abandon. Pour un lecteur français, l'enjeu est la souveraineté monétaire européenne et l'avenir des moyens de paiement.",
+          "angle": null,
+          "a_verifier": "Texte exact de l'accord législatif, calendrier précis de la BCE, position des banques commerciales françaises, études d'impact sur les frais de transaction, réaction de Visa et Mastercard.",
+          "mots_cles": [
+            "euro numérique 2026",
+            "accord législatif UE 10 décembre",
+            "BCE monnaie électronique 2029",
+            "alternative Visa Mastercard",
+            "souveraineté monétaire européenne",
+            "paiements numériques Europe"
+          ],
+          "scenarios": {
+            "favorable": "L'euro numérique est lancé en 2029, adopté par 30 % des Européens dans les deux ans, réduisant les frais de transaction de 0,5 % et renforçant l'autonomie monétaire de l'UE.",
+            "stable": "Le lancement a lieu en 2029 mais l'adoption reste limitée à 10 % des transactions, principalement en ligne, sans concurrencer sérieusement Visa et Mastercard.",
+            "degrade": "Des obstacles techniques ou politiques (cybersécurité, opposition des banques) retardent le lancement à 2031 ou le font abandonner, l'UE restant dépendante des systèmes privés."
+          },
+          "echeance": null,
+          "sources": [
+            {
+              "titre": "Libération — Feu vert à la création de l’euro numérique, alternative européenne à Visa et Mastercard",
+              "url": "https://www.liberation.fr/international/europe/feu-vert-a-la-creation-de-leuro-numerique-alternative-europeenne-a-visa-et-mastercard-20261210_7KUIQ7WN2VGWPKY3T5YHI2AYK4/"
+            },
+            {
+              "titre": "RFI — L'UE donne son feu vert à la création de l'euro numérique, alternative européenne à Visa et Mastercard",
+              "url": "https://www.rfi.fr/fr/%C3%A9conomie/20261210-l-ue-donne-son-feu-vert-%C3%A0-la-cr%C3%A9ation-de-l-euro-num%C3%A9rique-alternative-europ%C3%A9enne-%C3%A0-visa-et-mastercard"
+            },
+            {
+              "titre": "20 Minutes — Accord européen pour la création de l’euro numérique, alternative à Visa et MasterCard",
+              "url": "https://www.20minutes.fr/economie/4269050-20261210-accord-europeen-creation-euro-numerique-alternative-visa-mastercard?at_medium=display&at_campaign=149"
+            },
+            {
+              "titre": "BFM TV — L'Union européenne donne son feu vert à la création de \"l'euro numérique\" en 2029, une version dématérialisée de la monnaie européenne visant à moins dépendre des américains Visa ou MasterCar",
+              "url": "https://www.bfmtv.com/economie/economie-social/union-europeenne/l-union-europeenne-donne-son-feu-vert-a-la-creation-de-l-euro-numerique-en-2029-une-version-dematerialisee-de-la-monnaie-europeenne-visant-a-moins-dependre-des-americains-visa-ou-master-card_AD-202612100206.html"
+            }
+          ],
+          "origine": "veille",
+          "note": "Origine : flux RSS du 2026-12-10 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 8 média(s) : 20 Minutes, BFM, BFM TV, Euronews, La Libre, Libération, RFI, RTBF. Pays : BE, EU, FR. Registre de veille : economie. Score de priorité 78/100 (rang 18). Titre d'origine : « Accord européen pour la création de l'euro numérique, une alternative européenne à Visa et Mastercard ». Articles de départ : https://www.liberation.fr/international/europe/feu-vert-a-la-creation-de-leuro-numerique-alternative-europeenne-a-visa-et-mastercard-20261210_7KUIQ7WN2VGWPKY3T5YHI2AYK4/ | https://www.rfi.fr/fr/%C3%A9conomie/20261210-l-ue-donne-son-feu-vert-%C3%A0-la-cr%C3%A9ation-de-l-euro-num%C3%A9rique-alternative-europ%C3%A9enne-%C3%A0-visa-et-mastercard | https://www.20minutes.fr/economie/4269050-20261210-accord-europeen-creation-euro-numerique-alternative-visa-mastercard?at_medium=display&at_campaign=149 | https://www.bfmtv.com/economie/economie-social/union-europeenne/l-union-europeenne-donne-son-feu-vert-a-la-creation-de-l-euro-numerique-en-2029-une-version-dematerialisee-de-la-monnaie-europeenne-visant-a-moins-dependre-des-americains-visa-ou-master-card_AD-202612100206.html. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+          "donnees": null,
+          "ajoute_le": "2026-12-10",
+          "publie_le": null,
+          "edition": null,
+          "enrichi_le": null
         },
         {
           "type": "sujet",
