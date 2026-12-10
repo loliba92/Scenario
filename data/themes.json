@@ -1,6 +1,6 @@
 {
  "version": 1,
- "genere_le": "2026-12-09",
+ "genere_le": "2026-12-10",
  "jours": {
   "2026-11-26": {
    "total": 1,
@@ -100,7 +100,7 @@
   "2026-12-08": {
    "total": 34,
    "themes": {
-    "Extrême droite en Europe": 2,
+    "Extrême droite en Europe": 1,
     "Proche-Orient": 1,
     "Trump et États-Unis": 4,
     "Épidémie Ebola en RDC": 1,
@@ -114,7 +114,7 @@
     "Mouvement lycéen": 1
    },
    "medias": {
-    "Extrême droite en Europe": 27,
+    "Extrême droite en Europe": 7,
     "Proche-Orient": 8,
     "Trump et États-Unis": 16,
     "Épidémie Ebola en RDC": 3,
@@ -129,30 +129,49 @@
    }
   },
   "2026-12-09": {
-   "total": 39,
+   "total": 43,
    "themes": {
+    "Proche-Orient": 6,
+    "Budget de la France": 3,
+    "Intelligence artificielle": 7,
     "Trump et États-Unis": 4,
-    "Proche-Orient": 5,
-    "Extrême droite en Europe": 2,
     "Épidémie Ebola en RDC": 1,
-    "Intelligence artificielle": 5,
+    "Extrême droite en Europe": 1,
     "Énergie et nucléaire": 1,
     "Présidentielle 2027": 3,
     "Climat et météo": 1,
-    "Football": 1,
-    "Budget de la France": 2
+    "Football": 1
    },
    "medias": {
+    "Proche-Orient": 52,
+    "Budget de la France": 4,
+    "Intelligence artificielle": 42,
     "Trump et États-Unis": 34,
-    "Proche-Orient": 47,
-    "Extrême droite en Europe": 31,
     "Épidémie Ebola en RDC": 5,
-    "Intelligence artificielle": 36,
+    "Extrême droite en Europe": 21,
     "Énergie et nucléaire": 2,
     "Présidentielle 2027": 6,
     "Climat et météo": 4,
-    "Football": 4,
-    "Budget de la France": 0
+    "Football": 4
+   }
+  },
+  "2026-12-10": {
+   "total": 21,
+   "themes": {
+    "Trump et États-Unis": 5,
+    "Extrême droite en Europe": 1,
+    "Ukraine et Russie": 3,
+    "Proche-Orient": 1,
+    "Football": 2,
+    "Climat et météo": 1
+   },
+   "medias": {
+    "Trump et États-Unis": 37,
+    "Extrême droite en Europe": 20,
+    "Ukraine et Russie": 18,
+    "Proche-Orient": 21,
+    "Football": 13,
+    "Climat et météo": 3
    }
   }
  }

@@ -1,7 +1,7 @@
 {
   "version": 2,
   "meta": {
-    "md_sha256": "ba80ac7765845ab03cafccf82f39c7e45a06e607f11ebe390a3ac9061c72f314"
+    "md_sha256": "9fd6b10c6c3a642123223618ab6e010f9d177d7df942cb9e8a53edff27474be5"
   },
   "preambule": "# Sujets prioritaires — Scénario\n\nCe fichier pilote le choix des sujets. **Avant l'auto-sélection**, la routine lit ce fichier :\nelle prend le **premier sujet non coché** de la section qui correspond au **registre du jour**,\nle traite (en gardant le format et les restrictions habituelles), puis **coche la case**.\nSi la section du jour est vide ou tout est coché → elle repasse en **auto-sélection normale**.\n\n**Comment l'utiliser :**\n- L'ordre = l'ordre de priorité (le sujet le plus haut est traité en premier).\n- `- [ ]` = à traiter · `- [x]` = déjà publié (la routine coche toute seule).\n- Ajoute / réordonne / supprime des lignes quand tu veux.\n- Une ligne dans « 🔥 Priorité absolue » passe **avant tout**, quel que soit le jour.\n\n> **Règle d'or — ne jamais l'oublier.** Chaque sujet est une **problématique à issue ouverte**, avec **3 scénarios derrière** (favorable / stable / dégradé). L'accroche peut être courte et percutante pour attraper le lecteur, mais la question posée doit **toujours pouvoir se trancher en trois scénarios chiffrés** — sinon, ce n'est pas un sujet pour Scénario.\n\n**Chaque sujet est un DOSSIER** (depuis le 1er octobre 2026) : sous sa ligne, des commentaires étiquetés donnent son\n`id`, son `contexte` (ce qui se passe, à vérifier), son `rationnel` (pourquoi ce sujet, pourquoi l'issue est ouverte),\nses `mots-clés` (de quoi chercher les articles), ses scénarios en brouillon, ses pistes de sources. Quand tu retiens un\nsujet : recopie son `id` exact dans `sujet.origine_id` du brief, lance tes recherches avec ses mots-clés, et vérifie ses\nfaits (jamais recopiés sans confirmation). `python scripts/edition/sujets.py prochain` affiche le dossier du sujet du jour.\n\n---",
   "sections": [
@@ -730,6 +730,210 @@
         {
           "type": "commentaire",
           "texte": "Registre scindé le 12 août (retour utilisateur) : la géopolitique dure (conflits, diplomatie, États) et l'économie mondiale (marchés, monnaies, dette, matières premières) partageaient jusque-là le même slot du lundi, ce qui tassait deux blocs très différents dans une seule file. L'économie mondiale a sa propre section dimanche (voir plus bas) — la case libérée vient de la fusion des deux jours culture (française + internationale) en un seul, samedi. **Règle de classement pour les sujets à cheval sur les deux** (ex. guerres commerciales, tarifs douaniers) : si l'enjeu central est un rapport de force entre États (qui menace qui, qui négocie quoi) → géopolitique/lundi ; si l'enjeu central est un indicateur chiffré ou un marché (prix, taux, dette, cours) → économie/dimanche. Cas tranchés le 12 août à titre d'exemple : \"Guerre commerciale USA-Chine\" reste ici (framing État contre État, guerre froide) ; \"Droits de douane de Trump\" part en économie (contenu réel = batailles judiciaires et chiffres de recettes tarifaires, pas un rapport de force diplomatique). Les vieilles éditions déjà publiées gardent leur tag d'origine (`geopolitique`), jamais retaggées rétroactivement — voir docs/tags.md."
+        },
+        {
+          "type": "sujet",
+          "id": "geopolitique-le-patron-du-fbi-en-visite-secrete-a-moscou",
+          "titre": "Le patron du FBI en visite secrète à Moscou : vers un rapprochement USA-Russie ?",
+          "question": "La visite inédite du directeur du FBI Kash Patel à Moscou (6-8 décembre 2026) annonce-t-elle une coopération sécuritaire renforcée entre les États-Unis et la Russie, un simple échange technique sans suite, ou une escalade de défiance après des révélations sur l'objet de la rencontre ?",
+          "tag": "Géopolitique",
+          "statut": "a_traiter",
+          "validation": "valide",
+          "contexte": "Le directeur du FBI Kash Patel s'est rendu à Moscou du 6 au 8 décembre 2026 pour rencontrer le chef du FSB, Sergueï Korolev. Il s'agit de la première visite d'un patron du FBI en Russie depuis Robert Mueller en 2013. L'objet des discussions n'a pas été divulgué. Le procureur général Todd Blanche a confirmé la visite en la présentant comme des échanges avec des homologues russes.",
+          "rationnel": "La question : La visite inédite du directeur du FBI Kash Patel à Moscou (6-8 décembre 2026) annonce-t-elle une coopération sécuritaire renforcée entre les États-Unis et la Russie, un simple échange technique sans suite, ou une escalade de défiance après des révélations sur l'objet de la rencontre ? L'issue est ouverte car l'objet de la rencontre reste inconnu, et les relations bilatérales sont très tendues. Le scénario favorable verrait une coopération sur le terrorisme ou la cybersécurité ; le stable, une visite sans conséquence ; le dégradé, des accusations mutuelles si l'objet est jugé compromettant. Pour un lecteur français, l'enjeu est l'impact sur la sécurité européenne et les équilibres géopolitiques.",
+          "angle": null,
+          "a_verifier": "Confirmer l'identité exacte du chef du FSB rencontré. Vérifier si d'autres responsables russes ont été vus. Recouper les sources sur l'objet de la visite (aucune information officielle).",
+          "mots_cles": [
+            "Kash Patel Moscou",
+            "FBI FSB rencontre",
+            "visite FBI Russie 2026",
+            "coopération sécuritaire USA-Russie",
+            "Patel Korolev"
+          ],
+          "scenarios": {
+            "favorable": "Les discussions aboutissent à un accord de coopération sur la lutte antiterroriste et la cybersécurité, ouvrant une nouvelle phase de dialogue entre les deux pays.",
+            "stable": "La visite reste sans suite concrète : les deux parties évoquent des sujets techniques mais aucun accord n'est annoncé, et les relations restent au point mort.",
+            "degrade": "Des fuites révèlent que la visite avait pour objet des négociations sur l'Ukraine ou des échanges de prisonniers, provoquant une crise politique aux États-Unis et une escalade des tensions avec la Russie."
+          },
+          "echeance": null,
+          "sources": [
+            {
+              "titre": "20 Minutes — Kash Patel, le directeur du FBI, s’est rendu à Moscou pour rencontrer le chef des renseignements russes",
+              "url": "https://www.20minutes.fr/monde/etats-unis/4269015-20261209-kash-patel-directeur-fbi-rendu-moscou-rencontrer-chef-renseignements-russes?at_medium=display&at_campaign=149"
+            },
+            {
+              "titre": "South China Morning Post — FBI Director Kash Patel made rare unannounced visit to Russia",
+              "url": "https://www.scmp.com/news/world/united-states-canada/article/3377494/fbi-director-kash-patel-made-unannounced-visit-russia-insiders-say"
+            },
+            {
+              "titre": "Straits Times — US FBI Director Patel travelled to Russia and met Russian officials, A-G confirms",
+              "url": "https://www.straitstimes.com/world/united-states/us-fbi-director-patel-traveled-to-moscow-and-met-russian-officials-axios-reports"
+            },
+            {
+              "titre": "New York Times — FBI Director Kash Patel Stops in Russia for a Mystery Visit",
+              "url": "https://www.nytimes.com/2026/12/09/us/politics/kash-patel-fbi-russia-visit.html"
+            }
+          ],
+          "origine": "veille",
+          "note": "Origine : flux RSS du 2026-12-10 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 5 média(s) : 20 Minutes, New York Times, RTBF, South China Morning Post, Straits Times. Pays : BE, FR, HK, SG, US. Registre de veille : geopolitique. Score de priorité 66/100 (rang 25). Titre d'origine : « Kash Patel, le directeur du FBI, s’est rendu à Moscou pour rencontrer le chef des renseignements russes ». Articles de départ : https://www.20minutes.fr/monde/etats-unis/4269015-20261209-kash-patel-directeur-fbi-rendu-moscou-rencontrer-chef-renseignements-russes?at_medium=display&at_campaign=149 | https://www.scmp.com/news/world/united-states-canada/article/3377494/fbi-director-kash-patel-made-unannounced-visit-russia-insiders-say | https://www.straitstimes.com/world/united-states/us-fbi-director-patel-traveled-to-moscow-and-met-russian-officials-axios-reports | https://www.nytimes.com/2026/12/09/us/politics/kash-patel-fbi-russia-visit.html. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+          "donnees": null,
+          "ajoute_le": "2026-12-10",
+          "publie_le": null,
+          "edition": null,
+          "enrichi_le": null
+        },
+        {
+          "type": "sujet",
+          "id": "geopolitique-la-cour-supreme-americaine-peut-elle-limiter",
+          "titre": "La Cour suprême américaine peut-elle limiter les expulsions vers des pays tiers ?",
+          "question": "La Cour suprême des États-Unis va-t-elle autoriser sans limite, encadrer, ou bloquer la politique de Trump de déporter des migrants vers des pays tiers sans lien avec eux, d'ici la fin de l'année judiciaire 2027 ?",
+          "tag": "Géopolitique",
+          "statut": "a_traiter",
+          "validation": "valide",
+          "contexte": "Le 10 décembre 2026, la Cour suprême des États-Unis a entendu les arguments dans une affaire contestant la politique de l'administration Trump de déporter des migrants vers des pays tiers où ils n'ont aucun lien. Plusieurs juges ont questionné la légalité de cette pratique, notamment en raison des risques de violations des droits humains dans certains pays de destination. La décision est attendue dans les mois suivants.",
+          "rationnel": "La question : La Cour suprême des États-Unis va-t-elle autoriser sans limite, encadrer, ou bloquer la politique de Trump de déporter des migrants vers des pays tiers sans lien avec eux, d'ici la fin de l'année judiciaire 2027 ? L'issue est ouverte car les juges ont exprimé des doutes sur les garanties offertes par les pays tiers (risques de violations des droits humains), mais semblent réticents à stopper totalement la politique. Le scénario favorable verrait des limites strictes imposées ; le stable, une autorisation sous conditions ; le dégradé, une validation large. Pour un lecteur français, l'enjeu est le précédent juridique pour les politiques migratoires européennes et l'impact sur les flux migratoires vers l'Europe.",
+          "angle": null,
+          "a_verifier": "Confirmer la date exacte de la décision attendue. Vérifier les positions précises des juges conservateurs et libéraux. Préciser les pays tiers concernés (exemples cités dans les débats).",
+          "mots_cles": [
+            "Cour suprême États-Unis",
+            "expulsion pays tiers",
+            "Trump immigration",
+            "déportation migrants",
+            "droit d'asile"
+          ],
+          "scenarios": {
+            "favorable": "La Cour suprême impose des limites strictes : les migrants doivent consentir à la déportation et le pays tiers doit garantir des droits fondamentaux, ce qui réduit fortement le recours à cette politique.",
+            "stable": "La Cour autorise la politique sous conditions (évaluation au cas par cas), permettant à l'administration de continuer mais avec des contraintes procédurales.",
+            "degrade": "La Cour valide la politique sans restriction majeure, ouvrant la voie à des déportations massives vers des pays instables et créant un précédent pour d'autres pays."
+          },
+          "echeance": null,
+          "sources": [
+            {
+              "titre": "Japan Times — Supreme Court might allow Trump ‘third country’ deportations but may set limits",
+              "url": "https://www.japantimes.co.jp/news/2026/12/10/world/politics/supreme-court-trump-third-country-deportations/"
+            },
+            {
+              "titre": "Financial Times — Supreme Court questions Trump’s 24-hour deportations to third countries",
+              "url": "https://www.ft.com/content/fe9d6b12-2ce1-49b2-86c6-b351903a84f6?syn-25a6b1a6=1"
+            },
+            {
+              "titre": "Hindustan Times — Some US Supreme Court justices question Trump's policy of deporting migrants to third countries",
+              "url": "https://www.hindustantimes.com/world-news/us-news/some-us-supreme-court-justices-question-trumps-policy-of-deporting-migrants-to-third-countries-101796867149540.html"
+            },
+            {
+              "titre": "The Globe and Mail (Canada) — U.S. Supreme Court signals it’s likely to allow ‘third country’ deportations, but may set limits",
+              "url": "https://www.theglobeandmail.com/world/us-politics/article-us-deportations-countries-where-migrants-have-no-ties/"
+            }
+          ],
+          "origine": "veille",
+          "note": "Origine : flux RSS du 2026-12-10 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 4 média(s) : Financial Times, Hindustan Times, Japan Times, The Globe and Mail. Pays : CA, GB, IN, JP. Registre de veille : geopolitique. Score de priorité 67/100 (rang 24). Titre d'origine : « Some US Supreme Court justices question Trump's policy of deporting migrants to third countries ». Articles de départ : https://www.japantimes.co.jp/news/2026/12/10/world/politics/supreme-court-trump-third-country-deportations/ | https://www.ft.com/content/fe9d6b12-2ce1-49b2-86c6-b351903a84f6?syn-25a6b1a6=1 | https://www.hindustantimes.com/world-news/us-news/some-us-supreme-court-justices-question-trumps-policy-of-deporting-migrants-to-third-countries-101796867149540.html | https://www.theglobeandmail.com/world/us-politics/article-us-deportations-countries-where-migrants-have-no-ties/. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+          "donnees": null,
+          "ajoute_le": "2026-12-10",
+          "publie_le": null,
+          "edition": null,
+          "enrichi_le": null
+        },
+        {
+          "type": "sujet",
+          "id": "geopolitique-shutdown-americain-la-chambre-vote-un-budget",
+          "titre": "Shutdown américain : la Chambre vote un budget provisoire, le Sénat peut-il l'adopter avant vendredi ?",
+          "question": "Le gouvernement fédéral américain sera-t-il contraint au shutdown le 12 décembre 2026, après que la Chambre a voté un budget provisoire que le Sénat n'a pas encore adopté ?",
+          "tag": "Géopolitique",
+          "statut": "a_traiter",
+          "validation": "valide",
+          "contexte": "Le 10 décembre 2026, la Chambre des représentants des États-Unis a adopté un projet de loi de financement provisoire pour éviter un shutdown, prévu le vendredi 12 décembre. Le Sénat n'a pas encore adopté ce texte, préférant un accord plus large incluant un paquet de fin d'année. Le projet de loi de la Chambre ne comprend pas de limites sur le financement de la guerre en Iran. Un shutdown entraînerait la suspension de nombreux services fédéraux.",
+          "rationnel": "La question : le gouvernement fédéral américain sera-t-il contraint au shutdown le 12 décembre 2026, après que la Chambre a voté un budget provisoire que le Sénat n'a pas encore adopté ? L'issue est ouverte car la Chambre a adopté un texte de financement jusqu'en mars, mais le Sénat veut un accord plus large incluant un paquet de fin d'année, et la date butoir est le vendredi 12 décembre. Le scénario favorable (un accord est trouvé in extremis, évitant le shutdown) ; le scénario stable (un shutdown court de quelques jours) ; le scénario dégradé (un shutdown prolongé, affectant les services publics et les marchés). L'enjeu pour un lecteur français : un shutdown américain affecte les marchés financiers mondiaux et la politique étrangère américaine.",
+          "angle": null,
+          "a_verifier": "Texte exact voté par la Chambre ; position du Sénat après le 10 décembre ; date butoir précise (vendredi 12 décembre).",
+          "mots_cles": [
+            "shutdown États-Unis décembre 2026",
+            "budget provisoire Chambre",
+            "Sénat budget shutdown",
+            "financement gouvernement américain",
+            "date butoir 12 décembre 2026"
+          ],
+          "scenarios": {
+            "favorable": "Le Sénat adopte le texte de la Chambre avant vendredi, évitant tout shutdown et finançant le gouvernement jusqu'en mars 2027.",
+            "stable": "Un shutdown de quelques jours intervient, mais un accord est trouvé rapidement, limitant les perturbations à une semaine.",
+            "degrade": "Les négociations échouent, le shutdown dure plusieurs semaines, paralysant une partie de l'administration et affectant les marchés financiers."
+          },
+          "echeance": null,
+          "sources": [
+            {
+              "titre": "Al Jazeera — US House passes stopgap funding bill as government shutdown looms",
+              "url": "https://www.aljazeera.com/news/2026/12/9/us-house-passes-stopgap-funding-bill-as-government-shutdown-looms?traffic_source=rss"
+            },
+            {
+              "titre": "Financial Times — US government shutdown looms as Senate holds out for sweeping funding deal",
+              "url": "https://www.ft.com/content/f16b0234-29bb-4843-ba09-9f56c5de5822?syn-25a6b1a6=1"
+            },
+            {
+              "titre": "Gizmodo — House Passes Bill to Stop You From Having a Cheap Chinese Car Until 2042",
+              "url": "https://gizmodo.com/house-passes-bill-to-stop-you-from-having-a-cheap-chinese-car-until-2042-2000851057"
+            },
+            {
+              "titre": "New York Times — House Passes Bill to Avert Government Shutdown, but a Deal Is Elusive",
+              "url": "https://www.nytimes.com/2026/12/09/us/politics/house-spending-bill.html"
+            }
+          ],
+          "origine": "veille",
+          "note": "Origine : flux RSS du 2026-12-10 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 10 média(s) : Al Jazeera, Axios, Dawn, Financial Times, Gizmodo, Korea Times, New York Times, South China Morning Post. Pays : CA, GB, HK, KR, PK, QA, SG, US. Registre de veille : geopolitique. Score de priorité 73/100 (rang 18). Titre d'origine : « US House votes to avert shutdown as Senate fails to advance own package ». Articles de départ : https://www.aljazeera.com/news/2026/12/9/us-house-passes-stopgap-funding-bill-as-government-shutdown-looms?traffic_source=rss | https://www.ft.com/content/f16b0234-29bb-4843-ba09-9f56c5de5822?syn-25a6b1a6=1 | https://gizmodo.com/house-passes-bill-to-stop-you-from-having-a-cheap-chinese-car-until-2042-2000851057 | https://www.nytimes.com/2026/12/09/us/politics/house-spending-bill.html. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+          "donnees": null,
+          "ajoute_le": "2026-12-10",
+          "publie_le": null,
+          "edition": null,
+          "enrichi_le": null
+        },
+        {
+          "type": "sujet",
+          "id": "geopolitique-israel-deux-rabbins-nonagenaires-peuvent-ils",
+          "titre": "Israël : deux rabbins nonagénaires peuvent-ils faire basculer le vote de confiance pour Eisenkot ?",
+          "question": "Gadi Eisenkot peut-il obtenir la majorité au vote de confiance du 12 décembre 2026 au Parlement israélien pour former un gouvernement, alors que deux rabbins ultra-orthodoxes détiennent la clé ?",
+          "tag": "Géopolitique",
+          "statut": "a_traiter",
+          "validation": "valide",
+          "contexte": "Le 10 décembre 2026, Gadi Eisenkot, chef de l'opposition israélienne, a conclu un accord avec un parti ultra-orthodoxe pour obtenir les voix nécessaires à la formation d'un gouvernement. Le vote de confiance est prévu le jeudi 12 décembre. Deux rabbins nonagénaires, dont l'avis est déterminant pour le parti ultra-orthodoxe, n'ont pas encore tranché. Benjamin Netanyahu a annoncé qu'il participerait à une manifestation contre le nouveau gouvernement mercredi soir. Eisenkot a besoin d'une majorité simple à la Knesset.",
+          "rationnel": "La question : Gadi Eisenkot peut-il obtenir la majorité au vote de confiance du 12 décembre 2026 au Parlement israélien pour former un gouvernement, alors que deux rabbins ultra-orthodoxes détiennent la clé ? L'issue est ouverte car Eisenkot a déjà obtenu le soutien d'un parti ultra-orthodoxe, mais la décision finale dépend de deux rabbins nonagénaires, et Benjamin Netanyahu a promis de se battre. Le scénario favorable (Eisenkot obtient la majorité et forme un gouvernement) est possible si les rabbins confirment leur soutien ; le scénario stable (le vote est reporté ou une coalition intérimaire est formée) ; le scénario dégradé (Eisenkot échoue et Netanyahu reste) si les rabbins retirent leur soutien. L'enjeu pour un lecteur français : la stabilité d'Israël affecte les équilibres au Moyen-Orient et la politique étrangère européenne.",
+          "angle": null,
+          "a_verifier": "Date exacte du vote de confiance ; position publique des deux rabbins ; nombre exact de sièges de la coalition d'Eisenkot.",
+          "mots_cles": [
+            "Gadi Eisenkot gouvernement",
+            "vote de confiance Israël décembre 2026",
+            "parti ultra-orthodoxe Israël",
+            "Benjamin Netanyahu opposition",
+            "rabbins nonagénaires Israël"
+          ],
+          "scenarios": {
+            "favorable": "Les deux rabbins donnent leur feu vert, Eisenkot obtient la majorité le 12 décembre et forme un gouvernement de coalition dans la semaine.",
+            "stable": "Le vote est reporté de quelques jours pour permettre des négociations, aboutissant à un gouvernement d'union nationale ou intérimaire.",
+            "degrade": "Les rabbins refusent leur soutien, Eisenkot échoue au vote, et Netanyahu reste Premier ministre, provoquant une crise politique prolongée."
+          },
+          "echeance": null,
+          "sources": [
+            {
+              "titre": "Euronews — Israeli ultra-Orthodox party backs Eisenkot, giving key votes for new government",
+              "url": "https://www.euronews.com/2026/12/09/israeli-parliament-to-meet-on-thursday-to-vote-on-eisenkot-government"
+            },
+            {
+              "titre": "BBC News — Israel's Eisenkot expands coalition ahead of vote as deal agreed with ultra-Orthodox party",
+              "url": "https://www.bbc.co.uk/news/articles/c54gn4yvp32jo?at_medium=RSS&at_campaign=rss"
+            },
+            {
+              "titre": "BBC World — Israel's Eisenkot expands coalition ahead of vote as deal agreed with ultra-Orthodox party",
+              "url": "https://www.bbc.co.uk/news/articles/c54gn4yvp32jo?at_medium=RSS&at_campaign=rss"
+            },
+            {
+              "titre": "BBC — Israel's Eisenkot expands coalition ahead of vote as deal agreed with ultra-Orthodox party",
+              "url": "https://www.bbc.co.uk/news/articles/c54gn4yvp32jo?at_medium=RSS&at_campaign=rss"
+            }
+          ],
+          "origine": "veille",
+          "note": "Origine : flux RSS du 2026-12-10 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 21 média(s) : BBC, Deutsche Welle, Euronews, Foreign Policy, France 24, France Info, Haaretz, L'Express. Pays : BE, CA, DE, EU, FR, GB, HK, IE, IL, SG, US. Registre de veille : geopolitique. Score de priorité 93/100 (rang 5). Titre d'origine : « Israël: deux rabbins nonagénaires tiennent la clé du futur gouvernement Eisenkot ». Articles de départ : https://www.euronews.com/2026/12/09/israeli-parliament-to-meet-on-thursday-to-vote-on-eisenkot-government | https://www.bbc.co.uk/news/articles/c54gn4yvp32jo?at_medium=RSS&at_campaign=rss | https://www.bbc.co.uk/news/articles/c54gn4yvp32jo?at_medium=RSS&at_campaign=rss | https://www.bbc.co.uk/news/articles/c54gn4yvp32jo?at_medium=RSS&at_campaign=rss. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+          "donnees": null,
+          "ajoute_le": "2026-12-10",
+          "publie_le": null,
+          "edition": null,
+          "enrichi_le": null
         },
         {
           "type": "sujet",
@@ -4492,6 +4696,53 @@
       "titre": "Sciences — vendredi (climat & écologie, espace, IA, médecine, énergie…)",
       "jour": "vendredi",
       "entrees": [
+        {
+          "type": "sujet",
+          "id": "sciences-le-rechauffement-depasse-2-c-pour-la-premiere",
+          "titre": "Le réchauffement dépasse 2°C pour la première fois : peut-on encore limiter la hausse ?",
+          "question": "Le dépassement mensuel de 2°C de réchauffement en novembre 2026 annonce-t-il une accélération irréversible du climat, un plateau temporaire, ou une inversion sous l'effet des politiques climatiques d'ici 2030 ?",
+          "tag": "Sciences",
+          "statut": "a_traiter",
+          "validation": "valide",
+          "contexte": "En novembre 2026, la température moyenne mondiale a dépassé de 2°C le niveau préindustriel pour la première fois dans les relevés mensuels, selon les données de l'UE (Copernicus). Ce record est attribué à la combinaison d'El Niño et des émissions de gaz à effet de serre. Novembre 2026 a été le mois de novembre le plus chaud jamais enregistré, avec une marge significative.",
+          "rationnel": "La question : Le dépassement mensuel de 2°C de réchauffement en novembre 2026 annonce-t-il une accélération irréversible du climat, un plateau temporaire, ou une inversion sous l'effet des politiques climatiques d'ici 2030 ? L'issue est ouverte car ce record mensuel peut être amplifié par El Niño et les émissions de CO₂, ou contenu par la baisse des émissions et les engagements de l'Accord de Paris. Le scénario favorable verrait un retour sous 1,5°C d'ici 2030 ; le stable maintiendrait des dépassements ponctuels ; le dégradé verrait la barre des 2°C franchie de façon permanente. Pour un lecteur français, l'enjeu est l'impact sur les politiques climatiques nationales (planification écologique, coût des catastrophes) et la crédibilité des objectifs 2030.",
+          "angle": null,
+          "a_verifier": "Confirmer les données exactes de Copernicus pour novembre 2026 (anomalie de température). Vérifier si d'autres mois ont déjà approché 2°C. Préciser le rôle exact d'El Niño dans ce record.",
+          "mots_cles": [
+            "2°C réchauffement novembre 2026",
+            "Copernicus température mondiale",
+            "El Niño 2026",
+            "record mensuel climat",
+            "seuil 2 degrés"
+          ],
+          "scenarios": {
+            "favorable": "Les émissions mondiales de CO₂ baissent rapidement grâce aux engagements de la COP29, et la température mensuelle repasse sous 1,5°C d'ici 2028, confirmant que le dépassement était un pic temporaire lié à El Niño.",
+            "stable": "La température mensuelle oscille entre 1,5°C et 2°C pendant plusieurs années, sans franchissement permanent de la barre des 2°C, mais sans retour sous 1,5°C avant 2035.",
+            "degrade": "Les émissions continuent d'augmenter, et la température mensuelle dépasse 2°C de façon récurrente à partir de 2027, rendant l'objectif de l'Accord de Paris caduc et accélérant les phénomènes extrêmes."
+          },
+          "echeance": null,
+          "sources": [
+            {
+              "titre": "Scientific American — November just ‘shattered’ another dire temperature record—the first month above 2 degrees C of warming",
+              "url": "https://www.scientificamerican.com/article/november-just-shattered-another-dire-temperature-record-the-first-month-above-2-degrees-c-of-warming/"
+            },
+            {
+              "titre": "Politico Europe — Global warming breaches 2C for first time in monthly record",
+              "url": "https://www.politico.eu/article/global-warming-breaches-2c-for-first-time-in-monthly-record/?utm_source=RSS_Feed&utm_medium=RSS&utm_campaign=RSS_Syndication"
+            },
+            {
+              "titre": "RTE (Irlande) — Global temperatures exceed 2C for first time on record",
+              "url": "https://www.rte.ie/news/2026/1210/1602380-global-temperatures/"
+            }
+          ],
+          "origine": "veille",
+          "note": "Origine : flux RSS du 2026-12-10 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 3 média(s) : Politico Europe, RTE, Scientific American. Pays : EU, IE, US. Registre de veille : sciences. Score de priorité 70/100 (rang 21). Titre d'origine : « Global warming breaches 2C for first time in monthly record ». Articles de départ : https://www.scientificamerican.com/article/november-just-shattered-another-dire-temperature-record-the-first-month-above-2-degrees-c-of-warming/ | https://www.politico.eu/article/global-warming-breaches-2c-for-first-time-in-monthly-record/?utm_source=RSS_Feed&utm_medium=RSS&utm_campaign=RSS_Syndication | https://www.rte.ie/news/2026/1210/1602380-global-temperatures/. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+          "donnees": null,
+          "ajoute_le": "2026-12-10",
+          "publie_le": null,
+          "edition": null,
+          "enrichi_le": null
+        },
         {
           "type": "sujet",
           "id": "sciences-anthropic-et-openai-accelerent-vers-le",
