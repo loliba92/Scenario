@@ -376,3 +376,19 @@ class ReferencementPageTest(unittest.TestCase):
         self.assertEqual(len(liste), d.a.NB_TOP)
         self.assertTrue(all(x["url"].startswith(d.a.URL + "#n-") for x in liste))
         self.assertEqual([x["position"] for x in liste], list(range(1, d.a.NB_TOP + 1)))
+
+
+class EtiquetteClimatTest(unittest.TestCase):
+    J = dt.date(2026, 12, 10)
+
+    def test_etiquette_risk_off_avec_les_mots_trouves(self):
+        h = d.a.carte(item("a", 3, climat={"sens": "off", "portee": 2, "facteur": "attaque, sanction"}), self.J)
+        self.assertIn('<span class="nw-rk rk-off" title="Mots-clés : attaque, sanction">risk off</span>', h)
+
+    def test_etiquette_risk_on(self):
+        self.assertIn('class="nw-rk rk-on"', d.a.carte(item("b", 3, climat={"sens": "on", "portee": 1, "facteur": "accord"}), self.J))
+
+    def test_hors_score_quand_aucun_mot_cle(self):
+        h = d.a.carte(item("c", 3), self.J)
+        self.assertIn('class="nw-rk rk-na"', h)
+        self.assertIn(">hors score</span>", h)

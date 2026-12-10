@@ -2,108 +2,122 @@
  "version": 1,
  "jours": {
   "2026-12-06": {
-   "score": 35,
+   "score": 0,
    "etiquette": "Prudence",
-   "nb": 24,
+   "nb": 5,
+   "cote": "off",
    "facteurs": [
-    {
-     "id": "entre-la-russie-et-l-ukraine-l-escalade-de-frappes-de-drones",
-     "titre": "Entre la Russie et l'Ukraine, l'escalade de frappes de drones continue",
-     "effet": -1,
-     "facteur": "Escalade frappes drones Ukraine"
-    },
     {
      "id": "kremlin-seizes-on-implausible-transcript-to-block-europe-fro",
      "titre": "Le Kremlin utilise un faux procès-verbal pour exclure l'Europe des discussions sur l'Ukraine",
-     "effet": -1,
-     "facteur": "Blocage négociations paix Ukraine"
+     "sens": "off",
+     "facteur": "bloque",
+     "part": 30
     },
     {
      "id": "pakistan-huit-morts-dont-trois-ressortissants-etrangers-lors",
      "titre": "Pakistan : huit morts, dont trois étrangers, lors d'une prise d'otages dans une mine",
-     "effet": -1,
-     "facteur": "Attaque mine Pakistan"
+     "sens": "off",
+     "facteur": "attaque, otage",
+     "part": 30
+    },
+    {
+     "id": "entre-la-russie-et-l-ukraine-l-escalade-de-frappes-de-drones",
+     "titre": "Entre la Russie et l'Ukraine, l'escalade de frappes de drones continue",
+     "sens": "off",
+     "facteur": "frappe, escalade",
+     "part": 21
     }
    ],
    "variation": null
   },
   "2026-12-08": {
-   "score": 38,
+   "score": 12,
    "etiquette": "Prudence",
-   "nb": 21,
+   "nb": 12,
    "facteurs": [
-    {
-     "id": "10-choses-a-savoir-sur-ulrich-siegmund-le-populiste-d-extrem",
-     "titre": "Un populiste d'extrême droite élu à la tête d'un Land allemand pour la première fois depuis 1945",
-     "effet": -1,
-     "facteur": "Montée extrême droite Allemagne"
-    },
     {
      "id": "chute-de-bachar-el-assad-deux-ans-plus-tard-la-place-de-la-s",
      "titre": "Deux ans après la chute d'Assad, la Syrie peine à se reconstruire",
-     "effet": -1,
-     "facteur": "Syrie instabilité freine investisseurs"
+     "sens": "off",
+     "facteur": "chute",
+     "part": 24
     },
     {
      "id": "trump-threatens-troops-and-ukraine-aid-cuts-if-government-sh",
      "titre": "Trump menace de couper l'aide à l'Ukraine et de retirer des troupes en cas de shutdown",
-     "effet": -1,
-     "facteur": "Menace réduction aide Ukraine"
+     "sens": "off",
+     "facteur": "menace",
+     "part": 18
+    },
+    {
+     "id": "trump-doj-memo-justifies-using-tiktok-settlement-funds-to-pa",
+     "titre": "La Maison Blanche utilise 300 millions de dollars d'un accord TikTok",
+     "sens": "on",
+     "facteur": "accord",
+     "part": 12
     }
    ],
-   "variation": 3
+   "variation": 12
   },
   "2026-12-09": {
-   "score": 31,
+   "score": 10,
    "etiquette": "Prudence",
-   "nb": 24,
+   "nb": 11,
    "facteurs": [
     {
      "id": "quitte-a-faire-enrager-donald-trump-la-reserve-federale-amer",
      "titre": "La Réserve fédérale américaine relève ses taux d'intérêt malgré les pressions de Donald Trump",
-     "effet": -1,
-     "facteur": "Hausse taux Fed"
+     "sens": "off",
+     "facteur": "releve ses taux, augmente ses taux",
+     "part": 34
     },
     {
-     "id": "le-tech-flash-megaspeed-un-dirigeant-inculpe-pour-trafic-de-",
-     "titre": "Un dirigeant de Megaspeed inculpé pour trafic de puces Nvidia vers la Chine",
-     "effet": -1,
-     "facteur": "Trafic puces Nvidia"
+     "id": "tesla-et-spacex-abandonnent-leur-projet-de-fusion-faute-d-ac",
+     "titre": "Tesla et SpaceX abandonnent leur projet de fusion faute d'accord financier",
+     "sens": "off",
+     "facteur": "faute d'accord",
+     "part": 16
     },
     {
-     "id": "saudi-kingdom-tower-damaged-13-injured-in-latest-houthi-atta",
-     "titre": "La tour Kingdom à Riyad endommagée par une frappe houthie, 13 blessés",
-     "effet": -2,
-     "facteur": "Frappe houthie Riyad"
+     "id": "u-s-house-passes-short-term-funding-bill-to-avert-government",
+     "titre": "La Chambre des représentants américaine adopte un budget provisoire pour éviter une fermeture du gouvernement",
+     "sens": "off",
+     "facteur": "paralys",
+     "part": 15
     }
    ],
-   "variation": -7
+   "variation": -2
   },
   "2026-12-10": {
-   "score": 32,
+   "score": 24,
    "etiquette": "Prudence",
-   "nb": 22,
+   "nb": 12,
+   "cote": "off",
    "facteurs": [
-    {
-     "id": "une-attaque-massive-ukrainienne-fait-au-moins-huit-morts-et-",
-     "titre": "Une attaque massive ukrainienne fait au moins huit morts et 77 blessés dans le sud de la Russie",
-     "effet": -2,
-     "facteur": "Attaque ukrainienne en Russie"
-    },
     {
      "id": "l-europe-nouvelle-plaque-tournante-du-trafic-de-puces",
      "titre": "L'Europe, nouvelle plaque tournante du trafic de puces ?",
-     "effet": -1,
-     "facteur": "Contournement restrictions puces américaines"
+     "sens": "off",
+     "facteur": "trafic de puces",
+     "part": 21
     },
     {
      "id": "le-president-colombien-aurait-echappe-a-un-attentat-au-drone",
      "titre": "Le président colombien aurait échappé à un attentat au drone visant son hélicoptère",
-     "effet": -2,
-     "facteur": "Attentat drone visant président"
+     "sens": "off",
+     "facteur": "attaque, attentat",
+     "part": 10
+    },
+    {
+     "id": "modi-heads-to-europe-canada-for-mega-trade-deals-under-trump",
+     "titre": "Modi se rend en Europe et au Canada pour des mégas accords commerciaux sous la menace des droits de douane de Trump",
+     "sens": "off",
+     "facteur": "droits de douane, menace",
+     "part": 8
     }
    ],
-   "variation": 1
+   "variation": 14
   }
  }
 }

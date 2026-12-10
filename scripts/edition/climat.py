@@ -2,31 +2,30 @@
 """Climat des nouvelles : un score de 0 à 100 tiré des actualités du jour (prudence ↔ appétit pour le risque).
 
 Principe : les faits deviennent des nouvelles, les nouvelles sont lues par les investisseurs, qui achètent ou vendent.
-On lit donc les nouvelles du jour et on mesure leur ton, pondéré par le nombre de médias qui les reprennent.
-Ce n'est PAS une lecture des cours : c'est le climat qui peut les influencer. Indicateur d'information, jamais un conseil d'investissement.
+On lit donc les nouvelles du jour. Ce n'est PAS une lecture des cours : c'est le climat qui peut les influencer.
+Indicateur d'information, jamais un conseil d'investissement. Aucun modèle n'est appelé : tout est calculé par des règles lisibles ci-dessous.
 
-Pour chaque fiche, le modèle donne deux nombres :
-  effet  : -2 tension grave (guerre, krach, sanctions majeures) … 0 neutre … +2 forte bonne nouvelle (accord de paix, baisse des taux) ;
-  portee : 0 sans lien avec les marchés (fait divers, culture) · 1 lien possible · 2 lien direct (banque centrale, énergie, commerce, guerre).
-Score = 50 + 25 × moyenne des effets, pondérée par (médias qui reprennent la fiche × portée). Sous 40 : prudence ; au-dessus de 60 : appétit.
-Le jugement de chaque fiche est gardé dans la fiche (`climat`) : il n'est demandé qu'une fois. L'historique est dans data/climat.json.
+Pour chaque sujet (titre + résumé) :
+  sens  : fonction binaire sur les mots-clés. « off » (0) si les mots d'inquiétude l'emportent ou à égalité (guerre, attaque, sanctions, crise, krach…),
+          « on » (1) si les mots de détente l'emportent (accord, paix, baisse des taux, reprise…). Aucun mot-clé, ou sujet sans lien avec les marchés ni la géopolitique : il ne compte pas.
+  poids : nombre de médias qui reprennent le sujet (plafonné) × 2 si le texte parle des marchés (taux, pétrole, banque centrale…), × 1 s'il parle de géopolitique (guerre, diplomatie…).
+Score = 100 × Σ(poids × sens) ÷ Σ(poids), c'est-à-dire la moyenne pondérée. Sous 40 : prudence ; au-dessus de 60 : appétit.
+L'historique est dans data/climat.json.
 """
 from __future__ import annotations
 
 import html
 import json
-import os
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 FICHIER = ROOT / "data" / "climat.json"
-LOT = 20
 JOURS_GARDES = 90
 MIN_FICHES = 5            # moins de fiches concernées : pas de score (trop fragile)
 SEUIL_PRUDENCE, SEUIL_APPETIT = 40, 60
 PLAFOND_MEDIAS = 25
 
-AVERTISSEMENT = "Lecture des nouvelles du jour, pas des cours. Indicateur d'information, pas un conseil d'investissement."
+AVERTISSEMENT = "Lecture des nouvelles, pas des cours. Pas un conseil d'investissement."
 
 
 def e(x) -> str:
@@ -46,85 +45,128 @@ def sens(score: int) -> str:
     return {"Prudence": "risk off", "Neutre": "neutre", "Appétit pour le risque": "risk on"}[etiquette(score)]
 
 
-def prompt(lot: list[dict]) -> str:
-    lignes = "\n".join(f"{i}. {(it.get('titre_fr') or it['titre'])[:140]} — {(it.get('en_clair') or '')[:240]}" for i, it in enumerate(lot, 1))
-    return ("Tu lis des actualités du jour pour mesurer leur climat pour les marchés financiers.\n"
-            "Pour chaque numéro, donne :\n"
-            "- effet : entier de -2 à 2. -2 tension grave (guerre qui s'étend, krach, sanctions majeures, crise bancaire) ; -1 tension ; 0 neutre ou ambigu ; "
-            "+1 apaisement ou bonne nouvelle économique ; +2 forte bonne nouvelle (accord de paix, baisse des taux, reprise nette).\n"
-            "- portee : 0 aucun lien avec les marchés (fait divers, culture, sport) ; 1 lien possible ; 2 lien direct (banque centrale, énergie, commerce, "
-            "guerre, grandes entreprises, matières premières, monnaies).\n"
-            "- facteur : l'idée en 4 mots au plus, sans nom de personne.\n"
-            "Ne juge que ce que dit le texte. Au moindre doute : effet 0.\n\n"
-            f"{lignes}\n\n"
-            'Réponds uniquement par un JSON : {"fiches":[{"n":1,"effet":0,"portee":1,"facteur":"…"}]}')
+import re
+import unicodedata
 
 
-def _borne(v, bas: int, haut: int):
-    try:
-        v = int(round(float(v)))
-    except (TypeError, ValueError):
+def _norm(t: str) -> str:
+    t = unicodedata.normalize("NFD", (t or "").replace("’", "'").lower())
+    return "".join(ch for ch in t if unicodedata.category(ch) != "Mn")
+
+
+# Expressions lues d'abord (et retirées du texte) : elles contiennent des mots de sens inverse (« fin de la guerre », « baisse de l'inflation »).
+EXPRESSIONS_ON = ["fin de la guerre", "fin du conflit", "fin des hostilites", "levee des sanctions", "levee de l'embargo", "baisse des taux", "baisse ses taux",
+                  "abaisse ses taux", "reduit ses taux", "recul de l'inflation", "baisse de l'inflation", "inflation en recul", "inflation en baisse",
+                  "ralentissement de l'inflation", "inflation ralentit", "inflation recule", "retour au calme", "sortie de crise", "fin de la crise",
+                  "fin du shutdown", "eviter un shutdown", "eviter le shutdown", "eviter la paralysie", "retour de la croissance", "recul du chomage",
+                  "baisse du chomage", "rate cut", "rate cuts", "cuts interest rates", "cuts rates", "stronger-than-expected", "trade deal", "peace deal"]
+EXPRESSIONS_OFF = ["hausse des taux", "releve ses taux", "relevent leurs taux", "relever ses taux", "augmente ses taux", "hausse de l'inflation",
+                   "inflation repart", "inflation accelere", "flambee des prix", "hausse des prix", "droits de douane", "tarifs douaniers",
+                   "guerre commerciale", "faute d'accord", "sans accord", "pas d'accord", "aucun accord", "rejette l'accord", "echec des negociations", "defaut de paiement", "fermeture de l'etat", "hausse du chomage", "plan social", "trafic de puces", "rate hike", "rate hikes", "raises interest rates", "raises rates", "trade war", "difficult year", "diplomatic row", "faille critique"]
+# Débuts de mots (fin ouverte : « sanction » trouve sanctions, sanctionné…).
+MOTS_ON = ["accord", "paix", "cessez-le-feu", "treve", "apaisement", "detente", "reprise", "rebond", "croissance", "record", "relance", "feu vert",
+           "libere", "reconcili", "normalis", "stabilis", "excedent", "embauche", "bons resultats", "beneficiaire", "se redresse", "dialogue",
+           "reouvr", "debloqu",
+           "ceasefire", "truce", "breakthrough", "beats!", "surge!", "surges!", "rally!", "rallies!", "stimulus"]
+MOTS_OFF = ["guerre", "conflit", "attaque", "attentat", "bombard", "missile", "frappe", "offensive", "invasion", "sanction", "embargo", "tension",
+            "menace", "escalade", "otage", "crise", "krach", "effondr", "chute", "plong", "recession", "faillite", "penurie", "cyberattaque",
+            "extreme droite", "populiste", "instabilite politique", "licenci", "suppression d'emploi", "deficit", "boycott", "echec", "bloque", "blocage", "paralys",
+            "49.3", "censure", "zero-day", "clash", "accusation", "smuggling", "indicted", "fined!", "weapon", "war!", "wars!", "attack", "tariff",
+            "recession", "slump", "downgrade", "default!", "breach", "strike", "shutdown", "oust!", "ousted!", "sanctions!"]
+# Un sujet ne compte que s'il touche les marchés (poids double) ou la géopolitique (poids simple) : un décès ou un fait divers n'est pas un signal.
+MOTS_MARCHE = ["banque centrale", "fed", "reserve federale", "bce", "taux", "bourse", "marche", "petrole", "gaz", "energie", "dollar", "euro",
+               "inflation", "croissance", "commerce", "douane", "sanction", "embargo", "matieres premieres", "monnaie", "budget", "milliard",
+               "puces", "devise", "obligation", "investisseur", "chomage", "entreprise", "recession", "faillite", "krach",
+               "interest rate", "central bank", "wall street", "stock market", "stocks", "tariff", "trade", "oil", "inflation", "currency", "billion",
+               "chips", "economy", "economic", "budget", "49.3", "censure", "nvidia", "zero-day", "cyber", "shutdown", "downgrade", "slump", "rally!"]
+MOTS_GEO = ["guerre", "conflit", "attaque", "attentat", "bombard", "missile", "frappe", "offensive", "invasion", "otage", "paix", "cessez-le-feu",
+            "treve", "escalade", "menace", "tension", "extreme droite", "populiste", "instabilite politique", "armee", "militaire", "nucleaire", "diplomat", "accord", "sommet", "otan", "onu",
+            "war!", "wars!", "attack", "weapon", "ceasefire", "truce", "military", "nuclear", "sanctions!", "missile", "clash", "strike", "oust!", "ousted!"]
+
+
+def _compter(texte: str, mots: list[str]) -> tuple[int, list[str]]:
+    # Un mot terminé par « ! » doit finir là (« war! » trouve war, pas warming) ; sinon c'est un début de mot (« sanction » trouve sanctions).
+    trouves = [m for m in mots if re.search(r"(?<![a-z])" + re.escape(m.strip().rstrip("!")) + (r"(?![a-z])" if m.endswith("!") else ""), texte)]
+    return len(trouves), trouves
+
+
+# Domaines hors périmètre : un sujet de science, de sport ou de culture ne compte que s'il a un ancrage marché ou business clair
+# (un télescope : hors score ; une entreprise spatiale qui perd un contrat : comptée). La géopolitique seule ne suffit pas.
+DOMAINES_HORS_PERIMETRE = {"sciences-environnement", "culture-divertissement", "sport"}
+
+
+def sens_du_texte(titre: str, resume: str = "", domaine: str = "") -> dict | None:
+    """Fonction binaire : « on » (1) ou « off » (0) d'après les mots-clés du titre et du résumé ; None sans aucun mot-clé.
+    En cas d'égalité, « off » l'emporte (par prudence)."""
+    texte = _norm(f"{titre}. {resume}")
+    n_on = n_off = 0
+    mots_on, mots_off = [], []
+    for liste, camp in ((EXPRESSIONS_ON, "on"), (EXPRESSIONS_OFF, "off")):
+        for ex in liste:
+            if ex in texte:
+                texte = texte.replace(ex, " ")
+                if camp == "on":
+                    n_on += 1
+                    mots_on.append(ex)
+                else:
+                    n_off += 1
+                    mots_off.append(ex)
+    k, t = _compter(texte, MOTS_ON)
+    n_on += k
+    mots_on += t
+    k, t = _compter(texte, MOTS_OFF)
+    n_off += k
+    mots_off += t
+    if n_on + n_off == 0:
         return None
-    return max(bas, min(haut, v))
+    complet = _norm(f"{titre}. {resume}")
+    portee = 2 if _compter(complet, MOTS_MARCHE)[0] else 1 if _compter(complet, MOTS_GEO)[0] else 0
+    if domaine in DOMAINES_HORS_PERIMETRE and portee < 2:
+        portee = 0
+    if portee == 0:
+        return None
+    sens = "on" if n_on > n_off else "off"
+    return {"sens": sens, "portee": portee, "facteur": ", ".join((mots_on if sens == "on" else mots_off)[:3])}
 
 
-def juger(fiches: list[dict], appel=None, journal=print) -> int:
-    """Demande au modèle le jugement des fiches qui n'en ont pas encore. Renvoie le nombre de fiches jugées ; ne lève jamais."""
-    a_faire = [it for it in fiches if not it.get("climat")]
-    if not a_faire:
-        return 0
-    if appel is None:
-        cle = os.environ.get("OPENROUTER_API_KEY")
-        if not cle:
-            return 0
-        try:
-            import actualite as a
-            appel = a._appel_modele(a.MODELE, cle)        # modèle de rédaction par défaut du dépôt (DeepSeek), voir docs/modeles-openrouter.md
-        except Exception as err:        # noqa: BLE001
-            journal(f"Climat des nouvelles ignoré ({type(err).__name__})")
-            return 0
-    jugees = 0
-    for debut in range(0, len(a_faire), LOT):
-        lot = a_faire[debut:debut + LOT]
-        rep = None
-        for essai in (1, 2):
-            try:
-                rep = appel(prompt(lot))
-                break
-            except Exception as err:        # noqa: BLE001 — jamais bloquant
-                if essai == 2:
-                    journal(f"Climat : lot ignoré ({type(err).__name__}: {str(err)[:80]})")
-        for r in (rep or {}).get("fiches", []) if isinstance(rep, dict) else []:
-            try:
-                it = lot[int(r["n"]) - 1]
-            except (KeyError, ValueError, TypeError, IndexError):
-                continue
-            effet, portee = _borne(r.get("effet"), -2, 2), _borne(r.get("portee"), 0, 2)
-            if effet is None or portee is None:
-                continue
-            it["climat"] = {"effet": effet, "portee": portee, "facteur": str(r.get("facteur") or "")[:60]}
-            jugees += 1
-    return jugees
+def classer(fiches: list[dict]) -> int:
+    """Pose `climat` sur chaque fiche (recalculé à chaque passage : le calcul est instantané et gratuit). Renvoie le nombre de fiches classées."""
+    n = 0
+    for it in fiches:
+        r = sens_du_texte(it.get("titre_fr") or it.get("titre") or "", it.get("en_clair") or "", it.get("domaine") or "")
+        if r:
+            it["climat"] = r
+            n += 1
+        else:
+            it.pop("climat", None)
+    return n
 
 
 def calculer(fiches: list[dict]) -> dict | None:
-    """Score du jour à partir des fiches jugées ; None quand il y a trop peu de fiches liées aux marchés."""
+    """Score du jour : moyenne pondérée (« off » = 0, « on » = 1) ; None quand il y a trop peu de fiches liées aux marchés."""
     pesees = []
     for it in fiches:
         c = it.get("climat")
-        if not c or it.get("incoherent") or it.get("doublon_de") or not c.get("portee"):
+        if not c or c.get("sens") not in ("on", "off") or it.get("incoherent") or it.get("doublon_de") or not c.get("portee"):
             continue
         poids = min(len(it.get("medias") or []), PLAFOND_MEDIAS) * c["portee"]
         if poids > 0:
             pesees.append((it, c, poids))
     if len(pesees) < MIN_FICHES:
         return None
-    moyenne = sum(c["effet"] * p for _, c, p in pesees) / sum(p for _, _, p in pesees)
-    score = max(0, min(100, round(50 + 25 * moyenne)))
-    pesees.sort(key=lambda x: -abs(x[1]["effet"]) * x[2])
-    facteurs = [{"id": it["id"], "titre": it.get("titre_fr") or it["titre"], "effet": c["effet"], "facteur": c.get("facteur", "")}
-                for it, c, _ in pesees if c["effet"] != 0][:3]
-    return {"score": score, "etiquette": etiquette(score), "nb": len(pesees), "facteurs": facteurs}
+    total = sum(p for _, _, p in pesees)
+    score = max(0, min(100, round(100 * sum(p for _, c, p in pesees if c["sens"] == "on") / total)))
+    pesees.sort(key=lambda x: -x[2])
+    # Les sujets qui pèsent le plus dans le sens du résultat : prudence → les « off », appétit → les « on », neutre → les plus lourds de chaque côté.
+    cote = "off" if score < SEUIL_PRUDENCE else "on" if score > SEUIL_APPETIT else "les deux"
+    if cote == "les deux":
+        choisis = [x for x in pesees if x[1]["sens"] == "off"][:2] + [x for x in pesees if x[1]["sens"] == "on"][:2]
+        choisis.sort(key=lambda x: -x[2])
+    else:
+        choisis = [x for x in pesees if x[1]["sens"] == cote][:3]
+    facteurs = [{"id": it["id"], "titre": it.get("titre_fr") or it["titre"], "sens": c["sens"], "facteur": c.get("facteur", ""),
+                 "part": round(100 * p / total)} for it, c, p in choisis]
+    return {"score": score, "etiquette": etiquette(score), "nb": len(pesees), "cote": cote, "facteurs": facteurs}
 
 
 def charger(chemin: Path | None = None) -> dict:
@@ -135,26 +177,28 @@ def charger(chemin: Path | None = None) -> dict:
         return {"version": 1, "jours": {}}
 
 
-def mettre_a_jour(donnees: dict, appel=None, journal=print, ecrire: bool = True, chemin: Path | None = None) -> dict | None:
-    """Juge les fiches, calcule le score du jour et, une seule fois, celui des jours déjà en mémoire qui n'en ont pas
+def mettre_a_jour(donnees: dict, journal=print, ecrire: bool = True, chemin: Path | None = None) -> dict | None:
+    """Classe les fiches par mots-clés, calcule le score du jour et, une seule fois, celui des jours déjà en mémoire qui n'en ont pas
     (de quoi tracer la courbe dès le début). Ajoute le tout à l'historique (data/climat.json). Renvoie le score du jour ; ne lève jamais."""
     try:
         jour = donnees["genere_le"]
         histo = charger(chemin)
+        for j in donnees["jours"]:                      # l'étiquette « risk on / risk off » de chaque carte suit toujours le lexique actuel
+            classer([it for it in donnees["jours"][j] if not it.get("incoherent") and not it.get("doublon_de")])
         a_calculer = [j for j in sorted(donnees["jours"]) if j == jour or (j < jour and j not in histo["jours"])]
         du_jour = None
         for j in a_calculer:
             fiches = [it for it in donnees["jours"].get(j, []) if not it.get("incoherent") and not it.get("doublon_de")]
-            n = juger(fiches, appel=appel, journal=journal)
+            n = classer(fiches)
             res = calculer(fiches)
             if res is None:
                 if j == jour:
-                    journal(f"Climat des nouvelles : trop peu de sujets liés aux marchés ({n} jugés)")
+                    journal(f"Climat des nouvelles : trop peu de sujets liés aux marchés ({n} classés)")
                 continue
             histo["jours"][j] = res
             if j == jour:
                 du_jour = res
-                journal(f"Climat des nouvelles : {res['score']}/100 — {res['etiquette']} ({res['nb']} sujets liés aux marchés, {n} jugés)")
+                journal(f"Climat des nouvelles : {res['score']}/100 — {res['etiquette']} ({res['nb']} sujets liés aux marchés, {n} classés)")
             else:
                 journal(f"Climat reconstitué pour le {j} : {res['score']}/100")
         precedent = None
@@ -179,6 +223,10 @@ def dernier(histo: dict | None = None) -> tuple[str, dict] | None:
 
 
 MOIS = ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."]
+
+
+TITRES_LISTE = {"off": "Ce qui pèse le plus vers la prudence", "on": "Ce qui pèse le plus vers l'appétit pour le risque",
+                "les deux": "Ce qui pèse le plus, de chaque côté"}
 
 
 def _jour_court(iso: str) -> str:
@@ -225,7 +273,7 @@ def bloc_html(histo: dict | None = None) -> str:
     var = r.get("variation")
     texte_var = "" if var in (None, 0) else f' · {"+" if var > 0 else "−"}{abs(var)} depuis la veille'
     fac = "".join(
-        f'<li class="cl-f"><span class="cl-s {"cl-bas" if f["effet"] < 0 else "cl-haut"}" aria-hidden="true">{"▼" if f["effet"] < 0 else "▲"}</span>'
+        f'<li class="cl-f"><span class="cl-s {"cl-bas" if f["sens"] == "off" else "cl-haut"}">{"risk off" if f["sens"] == "off" else "risk on"}</span>'
         f'<a href="#n-{e(f["id"])}">{e(f["titre"])}</a></li>' for f in r.get("facteurs", []))
     return ('<section class="actu-bloc cl-bloc" id="climat" aria-labelledby="t-cl"><div class="wrap">'
             '<h2 class="actu-label" id="t-cl">Le climat des nouvelles<span class="actu-fen"> · aujourd\'hui</span></h2>'
@@ -236,8 +284,8 @@ def bloc_html(histo: dict | None = None) -> str:
             f'<span class="cl-zone cl-z3"></span><span class="cl-repere" style="left:{s}%"></span></div>'
             '<div class="cl-echelle"><span>Prudence</span><span>Neutre</span><span>Appétit</span></div>'
             f'<p class="cl-q">Évolution</p>{graphique(histo)}'
-            + (f'<p class="cl-q">Ce qui pèse le plus</p><ul class="cl-liste">{fac}</ul>' if fac else "")
-            + f'<p class="cl-avert">{e(AVERTISSEMENT)} Calculé à partir de {r["nb"]} sujets liés aux marchés.</p>'
+            + (f'<p class="cl-q">{e(TITRES_LISTE.get(r.get("cote"), TITRES_LISTE["off"]))}</p><ul class="cl-liste">{fac}</ul>' if fac else "")
+            + f'<p class="cl-avert">{e(AVERTISSEMENT)}</p>'
             '</div></div></section>')
 
 
@@ -279,7 +327,8 @@ CSS = """  /* ---- Climat des nouvelles ---- */
   .cl-f{ display:flex; gap:8px; align-items:baseline; }
   .cl-f a{ color:var(--paper); text-decoration:none; }
   .cl-f a:hover{ color:var(--gold); }
-  .cl-s{ font-size:.7rem; color:var(--paper-dim); flex:none; }
+  .cl-s{ font-family:"JetBrains Mono",monospace; font-size:.6rem; letter-spacing:.04em; text-transform:uppercase; padding:1px 0; width:4.6rem; text-align:center; border-radius:4px; flex:none; border:1px solid var(--paper-dim); color:var(--paper-dim); }
+  .cl-haut{ border-color:var(--gold); color:var(--gold); }
   .cl-avert{ margin:14px 0 0; font-size:.78rem; color:var(--paper-dim); line-height:1.45; }
   @media (max-width:520px){ .cl-carte{ padding:16px 14px 14px; } .cl-note b{ font-size:2rem; } }
 """
