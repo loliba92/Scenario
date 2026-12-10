@@ -33,6 +33,7 @@ import sys
 import unicodedata
 from pathlib import Path
 
+import climat
 import themes
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -1556,6 +1557,7 @@ def rendre_contenu(donnees: dict, histo_themes: dict | None = None, registre_the
          "</div></section>"]
     h.append('<div class="wrap th-actif-zone"><p class="th-actif" id="th-actif" role="status" tabindex="-1" hidden>Vous ne voyez que le thème : <strong></strong>'
              '<button type="button" id="th-reset">Tout afficher ✕</button></p></div>')
+    h.append(climat.bloc_html())
     if top:
         quand = "aujourd'hui" if fenetre == 1 else f"sur les {fenetre} derniers jours"
         h.append('<section class="actu-bloc actu-une" id="a-la-une" aria-labelledby="t-un"><div class="wrap">'
@@ -2079,7 +2081,7 @@ def rendre_page(donnees: dict, histo_themes: dict | None = None, registre_themes
     page = gabarit
     for cle, val in (("{{TITRE}}", titre), ("{{DESCRIPTION}}", description), ("{{URL}}", URL)):
         page = page.replace(cle, e(val))
-    page = page.replace("{{CSS_PAGE}}", CSS_PAGE + themes.CSS).replace("{{JSONLD}}", json_ld(donnees))
+    page = page.replace("{{CSS_PAGE}}", CSS_PAGE + themes.CSS + climat.CSS).replace("{{JSONLD}}", json_ld(donnees))
     return page.replace("{{CONTENU}}", rendre_contenu(donnees, histo_themes, registre_themes))
 
 
@@ -2111,6 +2113,8 @@ def main(argv=None) -> int:
     if not args.sans_modele and not args.dry_run:
         controler_actualite(donnees)                                      # cohérence (titre, résumé, articles) et doublons ; « À la une » recalculée
     toujours_un_resume(donnees)
+    if not args.dry_run:
+        climat.mettre_a_jour(donnees, ecrire=True)                       # climat des nouvelles : score du jour (jamais bloquant)
     histo_themes, registre_themes = classer_themes(donnees, avec_modele=not args.sans_modele and not args.dry_run, ecrire=not args.dry_run)
     if not args.dry_run:
         print(f"Photos ajoutées depuis les pages des articles : {completer_images(donnees)}")

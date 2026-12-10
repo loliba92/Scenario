@@ -154,7 +154,12 @@
     "theme_origine": "modele",
     "importance": "haute",
     "une": false,
-    "coherence": "cdd7cdcc4e71"
+    "coherence": "cdd7cdcc4e71",
+    "climat": {
+     "effet": -1,
+     "portee": 2,
+     "facteur": "Accords commerciaux sous menace douanière"
+    }
    },
    {
     "id": "l-afd-au-pouvoir-les-nouveaux-visages-de-l-extreme-droite-al",
@@ -281,7 +286,12 @@
     "theme_origine": "modele",
     "importance": "haute",
     "une": false,
-    "coherence": "b3b6c22c61ef"
+    "coherence": "b3b6c22c61ef",
+    "climat": {
+     "effet": -1,
+     "portee": 2,
+     "facteur": "Contournement restrictions puces américaines"
+    }
    },
    {
     "id": "une-attaque-massive-ukrainienne-fait-au-moins-huit-morts-et-",
@@ -331,7 +341,12 @@
     "theme_origine": "modele",
     "importance": "haute",
     "une": false,
-    "coherence": "4d86db952009"
+    "coherence": "4d86db952009",
+    "climat": {
+     "effet": -2,
+     "portee": 2,
+     "facteur": "Attaque ukrainienne en Russie"
+    }
    },
    {
     "id": "des-declarations-ingrates-l-accusation-de-rubio-apres-les-pr",
@@ -383,7 +398,12 @@
     "une": false,
     "coherence": "3b1c5d312774",
     "en_clair": "Le chef de la diplomatie américaine Marco Rubio a qualifié mercredi d'« ingrates » de récentes déclarations du président ukrainien Volodymyr Zelensky, s'interrogeant sur l'engagement américain par rapport à l'Ukraine apr",
-    "resume_source": true
+    "resume_source": true,
+    "climat": {
+     "effet": -1,
+     "portee": 1,
+     "facteur": "Tensions diplomatiques États-Unis Ukraine"
+    }
    },
    {
     "id": "en-israel-gadi-eisenkot-s-apprete-a-tourner-la-page-netanyah",
@@ -450,7 +470,12 @@
     "theme_origine": "modele",
     "importance": "haute",
     "une": true,
-    "coherence": "dce1526b64aa"
+    "coherence": "dce1526b64aa",
+    "climat": {
+     "effet": 0,
+     "portee": 1,
+     "facteur": "Changement gouvernement israélien instable"
+    }
    },
    {
     "id": "budget-de-la-securite-sociale-sebastien-lecornu-declenche-le",
@@ -498,7 +523,12 @@
     "theme_origine": "modele",
     "importance": "haute",
     "une": false,
-    "coherence": "1ef330f64c4b"
+    "coherence": "1ef330f64c4b",
+    "climat": {
+     "effet": -1,
+     "portee": 1,
+     "facteur": "49.3 sur budget Sécurité sociale"
+    }
    },
    {
     "id": "la-nasa-devoile-les-premieres-images-impressionnantes-du-tel",
@@ -603,9 +633,14 @@
     "theme_origine": "modele",
     "importance": "haute",
     "une": false,
-    "en_clair": "Le Sénat a adopté le projet de loi de finances pour 2027, après y avoir apporté des modifications. Le Premier ministre devrait ensuite recourir au 49.3 à l'Assemblée nationale pour le faire adopter définitivement.",
+    "en_clair": "Le Sénat a adopté le projet de budget de l'État pour 2027. Le Premier ministre devrait recourir à l'article 49.3 de la Constitution pour le faire adopter à l'Assemblée nationale, ce qui engage sa responsabilité.",
     "matiere_modele": "politique-institutions",
-    "coherence": "9ad3d4729da3"
+    "coherence": "39ce8e58b8d4",
+    "climat": {
+     "effet": 0,
+     "portee": 1,
+     "facteur": "Adoption budget État 2027"
+    }
    },
    {
     "id": "la-revenge-dress-de-diana-a-ete-vendue-aux-encheres-pour-une",
@@ -664,7 +699,12 @@
     "theme_v": 3,
     "importance": "haute",
     "une": false,
-    "coherence": "a35488b52afb"
+    "coherence": "a35488b52afb",
+    "climat": {
+     "effet": 0,
+     "portee": 0,
+     "facteur": "Vente robe aux enchères"
+    }
    },
    {
     "id": "no-timeline-for-return-of-online-shopping-at-australia-s-lar",
@@ -713,7 +753,12 @@
     "theme_v": 3,
     "importance": "haute",
     "une": false,
-    "coherence": "240fbbcfb805"
+    "coherence": "240fbbcfb805",
+    "climat": {
+     "effet": -1,
+     "portee": 1,
+     "facteur": "Cyberattaque supermarché australien"
+    }
    },
    {
     "id": "ginette-kolinka-survivante-du-camp-d-extermination-d-auschwi",
@@ -762,15 +807,20 @@
     "image": "https://img.lemde.fr/2026/04/28/886/0/5328/2664/644/322/60/0/6d4e37b_upload-1-ibtulnb7bxwm-ginette-001l1160871-modifier.jpg",
     "image_source": "Le Monde",
     "titre_fr": "Ginette Kolinka, survivante d'Auschwitz-Birkenau, est morte",
+    "en_clair": "Ginette Kolinka, déportée en 1944 et rescapée du camp d'extermination d'Auschwitz-Birkenau, est décédée. Après cinquante ans de silence, elle était devenue une passeuse de mémoire inlassable dans les écoles et les lycées.",
+    "matiere_modele": "culture-divertissement",
+    "theme_origine": "modele",
     "domaine_revu": true,
     "theme": "",
-    "theme_origine": "modele",
     "theme_v": 3,
     "importance": "haute",
     "une": false,
-    "en_clair": "Ginette Kolinka, déportée en 1944 et rescapée du camp d'extermination d'Auschwitz-Birkenau, est décédée. Après cinquante ans de silence, elle était devenue une passeuse de mémoire inlassable dans les écoles et les lycées.",
-    "matiere_modele": "culture-divertissement",
-    "coherence": "a2d668158d3a"
+    "coherence": "a2d668158d3a",
+    "climat": {
+     "effet": 0,
+     "portee": 0,
+     "facteur": "Décès survivante Auschwitz"
+    }
    },
    {
     "id": "le-president-colombien-aurait-echappe-a-un-attentat-au-drone",
@@ -834,7 +884,12 @@
     "theme_v": 3,
     "importance": "haute",
     "une": false,
-    "coherence": "0f2f7449266c"
+    "coherence": "0f2f7449266c",
+    "climat": {
+     "effet": -2,
+     "portee": 1,
+     "facteur": "Attentat drone visant président"
+    }
    },
    {
     "id": "accord-europeen-pour-la-creation-de-l-euro-numerique-une-alt",
@@ -886,7 +941,12 @@
     "theme_v": 3,
     "importance": "haute",
     "une": false,
-    "coherence": "aa39192f179a"
+    "coherence": "aa39192f179a",
+    "climat": {
+     "effet": 1,
+     "portee": 2,
+     "facteur": "Feu vert euro numérique"
+    }
    },
    {
     "id": "confiscating-the-commons-part-2-the-androidification-of-open",
@@ -925,7 +985,12 @@
     "une": false,
     "coherence": "df7bd324d349",
     "en_clair": "En collaboration, CNIL, Inria, PEReN et ANSSI ont développé un outil open source d’audit de la confidentialité des modèles d’IA. A destination des chercheurs, industriels et régulateurs, PANAME examine les risques de mém",
-    "resume_source": true
+    "resume_source": true,
+    "climat": {
+     "effet": 0,
+     "portee": 1,
+     "facteur": "Outil open source audit IA"
+    }
    },
    {
     "id": "speculation-swirls-around-chinese-test-of-space-based-weapon",
@@ -971,14 +1036,19 @@
     "image": "https://c.ndtvimg.com/2026-12/vxfw01y5b_space-weapon_625x300_02_December_26.jpeg?im=FeatureCrop,algorithm=dnn,width=1280,height=720",
     "image_source": "NDTV (Inde)",
     "titre_fr": "Des spéculations autour d'un test chinois d'arme spatiale",
-    "theme": "",
+    "en_clair": "Des spéculations entourent un test chinois d'un système d'arme basé dans l'espace, après que la Chine a tiré un projectile depuis son orbite. Les États-Unis prévoient de leur côté un test similaire en 2027 dans le cadre du programme Golden Dome.",
+    "matiere_modele": "international",
     "theme_origine": "modele",
+    "theme": "",
     "theme_v": 3,
     "importance": "haute",
     "une": false,
-    "en_clair": "Des spéculations entourent un test chinois d'un système d'arme basé dans l'espace, après que la Chine a tiré un projectile depuis son orbite. Les États-Unis prévoient de leur côté un test similaire en 2027 dans le cadre du programme Golden Dome.",
-    "matiere_modele": "international",
-    "coherence": "f091145f4c85"
+    "coherence": "f091145f4c85",
+    "climat": {
+     "effet": -1,
+     "portee": 2,
+     "facteur": "Test chinois arme spatiale"
+    }
    },
    {
     "id": "bitwarden-amorce-sa-transition-post-quantique-et-prevoit-d-a",
@@ -1020,7 +1090,12 @@
     "une": false,
     "coherence": "9b41124eecd3",
     "en_clair": "Bitwarden prépare son gestionnaire de mots de passe aux futures attaques quantiques. L'éditeur a commencé à déployer les nouveaux standards cryptographiques du NIST et prévoit d'y faire migrer ses comptes existants dès l",
-    "resume_source": true
+    "resume_source": true,
+    "climat": {
+     "effet": 0,
+     "portee": 1,
+     "facteur": "Transition post-quantique Bitwarden"
+    }
    },
    {
     "id": "uk-prosecutors-charge-andrew-tate-with-sexual-offences-again",
@@ -1126,7 +1201,12 @@
     "theme_origine": "modele",
     "importance": "haute",
     "une": false,
-    "coherence": "24924b435442"
+    "coherence": "24924b435442",
+    "climat": {
+     "effet": -2,
+     "portee": 2,
+     "facteur": "Réchauffement climatique record 2°C"
+    }
    },
    {
     "id": "my-kids-come-with-us-to-nude-beaches-they-re-clothed-but-it-",
@@ -1166,7 +1246,12 @@
     "theme_v": 3,
     "importance": "normale",
     "une": false,
-    "coherence": "1dfd08afb259"
+    "coherence": "1dfd08afb259",
+    "climat": {
+     "effet": 0,
+     "portee": 0,
+     "facteur": "Plages nudistes et enfants"
+    }
    },
    {
     "id": "astronomer-discovers-new-dwarf-planet-with-anthropic-s-claud",
@@ -1210,7 +1295,12 @@
     "theme_origine": "modele",
     "importance": "normale",
     "une": false,
-    "coherence": "da25ac731104"
+    "coherence": "da25ac731104",
+    "climat": {
+     "effet": 0,
+     "portee": 0,
+     "facteur": "Découverte planète naine IA"
+    }
    },
    {
     "id": "proposition-de-loi-visant-a-reconna-tre-une-politique-nation",
@@ -1243,14 +1333,19 @@
      "titre": "La proposition de loi sur l'adaptation climatique peut-elle garantir le financement du plan à 50 milliards ?"
     },
     "note": 4,
-    "titre_fr": "Une proposition de loi pour inscrire l'adaptation au climat dans la loi",
+    "titre_fr": "Proposition de loi pour une politique nationale d'adaptation au changement climatique",
     "theme": "Climat et météo",
     "theme_origine": "modele",
     "importance": "haute",
     "une": false,
-    "coherence": "eb8d7f530771",
-    "en_clair": "Monique Barbut a annoncé le 7 décembre un ambitieux plan de 50 milliards d'euros sur cinq ans pour « s'adapter » à une France à +4 °C. Écoles, hôpitaux, logements et transports devront être mieux préparés aux effets du d",
-    "resume_source": true
+    "en_clair": "Une proposition de loi vise à inscrire dans le code de l'environnement un plan national d'adaptation au changement climatique. Elle modifie aussi les règles d'assurance après une catastrophe naturelle, en remplaçant le principe de reconstruction à l'identique.",
+    "matiere_modele": "sciences-environnement",
+    "coherence": "8bed4e811924",
+    "climat": {
+     "effet": 1,
+     "portee": 1,
+     "facteur": "Loi adaptation changement climatique"
+    }
    },
    {
     "id": "qui-est-michel-bosio-l-homme-qui-a-gifle-vincent-bollore-et-",
@@ -1301,7 +1396,12 @@
     "theme_origine": "modele",
     "importance": "normale",
     "une": false,
-    "coherence": "c4ca6ec5db55"
+    "coherence": "c4ca6ec5db55",
+    "climat": {
+     "effet": 0,
+     "portee": 1,
+     "facteur": "Gifle Bolloré contentieux ferroviaire"
+    }
    },
    {
     "id": "us-house-votes-to-avert-shutdown-as-senate-fails-to-advance-",
@@ -1407,7 +1507,12 @@
     "theme_origine": "modele",
     "importance": "haute",
     "une": false,
-    "coherence": "f7e63d03c6f9"
+    "coherence": "f7e63d03c6f9",
+    "climat": {
+     "effet": -1,
+     "portee": 1,
+     "facteur": "Cyberattaque systèmes chômage américains"
+    }
    },
    {
     "id": "google-cloud-ouvre-son-agent-gemini-aux-modeles-d-anthropic-",
@@ -1444,9 +1549,14 @@
     "theme_origine": "modele",
     "importance": "normale",
     "une": false,
-    "en_clair": "Google Cloud permet désormais aux entreprises d'utiliser les modèles d'Anthropic et d'OpenAI avec son agent Gemini. Cette ouverture élargit les choix des utilisateurs professionnels pour leurs tâches d'intelligence artificielle.",
+    "en_clair": "Google Cloud permet désormais aux entreprises d'utiliser les modèles d'Anthropic et d'OpenAI avec son agent d'intelligence artificielle Gemini. Cette ouverture élargit les choix des utilisateurs professionnels pour leurs outils d'IA.",
     "matiere_modele": "tech-numerique",
-    "coherence": "1798e4ee5ced"
+    "coherence": "5bedb8601b36",
+    "climat": {
+     "effet": 0,
+     "portee": 1,
+     "facteur": "Ouverture plateforme IA entreprise"
+    }
    },
    {
     "id": "pour-l-election-presidentielle-42-des-fran-ais-envisagent-de",
@@ -1491,7 +1601,12 @@
     "theme_origine": "modele",
     "importance": "haute",
     "une": false,
-    "coherence": "a11832f64269"
+    "coherence": "a11832f64269",
+    "climat": {
+     "effet": 0,
+     "portee": 0,
+     "facteur": "IA usage électoral français"
+    }
    },
    {
     "id": "un-si-grand-soleil-en-avance-resume-de-l-episode-du-jeudi-10",
@@ -1524,15 +1639,20 @@
     "note": 1,
     "image": "https://fr.web.img4.acsta.net/img/9e/33/9e33febd4c8fffbdc9fe6ace106c91b3.png",
     "image_source": "Allociné",
-    "titre_fr": "Un Si Grand Soleil en avance : résumé de l’épisode du jeudi 10 décembre 2026",
+    "titre_fr": "Résumé de l'épisode du jeudi 10 décembre 2026 d'Un Si Grand Soleil",
     "domaine_revu": true,
     "theme": "Cinéma et séries",
     "theme_origine": "modele",
     "importance": "normale",
     "une": false,
-    "coherence": "a084ff3753e9",
-    "en_clair": "Dans le prochain épisode de \"Demain nous appartient\"... Pour la première fois, Brice dévoile une autre facette de sa personnalité. Milo profite d'une parenthèse privilégiée avec Alex. Chez les Moreno, l'exercice proposé",
-    "resume_source": true
+    "en_clair": "Dans le prochain épisode, Paloma et Kira participent à l'enquête tandis que Becker voit ses fêtes de fin d'année perturbées. Ce résumé permet aux téléspectateurs de suivre les intrigues à venir du feuilleton.",
+    "matiere_modele": "culture-divertissement",
+    "coherence": "379ef638ccdc",
+    "climat": {
+     "effet": 0,
+     "portee": 0,
+     "facteur": "Résumé feuilleton télévisé"
+    }
    },
    {
     "id": "chat-control-l-ue-echoue-a-s-entendre-sur-le-scan-massif-de-",
@@ -1578,7 +1698,12 @@
     "theme_v": 3,
     "importance": "haute",
     "une": false,
-    "coherence": "bedd871f72c6"
+    "coherence": "bedd871f72c6",
+    "climat": {
+     "effet": 0,
+     "portee": 1,
+     "facteur": "Échec accord scan messages"
+    }
    },
    {
     "id": "nasa-s-chandra-confirms-record-breaking-black-hole-pair",
@@ -1623,7 +1748,12 @@
     "theme_v": 3,
     "importance": "normale",
     "une": false,
-    "coherence": "0b6b6b4c4386"
+    "coherence": "0b6b6b4c4386",
+    "climat": {
+     "effet": 0,
+     "portee": 0,
+     "facteur": "Découverte astronomique trous noirs"
+    }
    },
    {
     "id": "proces-bollore-a-paris-la-bataille-d-avocats-et-le-milliarda",
@@ -1667,7 +1797,12 @@
     "theme_origine": "modele",
     "importance": "normale",
     "une": false,
-    "coherence": "321018078d95"
+    "coherence": "321018078d95",
+    "climat": {
+     "effet": 0,
+     "portee": 1,
+     "facteur": "Procès corruption homme d'affaires"
+    }
    },
    {
     "id": "annonces-de-l-arcom-nous-ne-pouvons-accepter-cette-attaque-a",
@@ -1711,7 +1846,12 @@
     "theme_v": 3,
     "importance": "normale",
     "une": false,
-    "coherence": "4adc6f6569f2"
+    "coherence": "4adc6f6569f2",
+    "climat": {
+     "effet": 0,
+     "portee": 1,
+     "facteur": "Conflit régulation liberté éditoriale"
+    }
    },
    {
     "id": "trump-administration-strips-american-bar-association-s-overs",
@@ -1763,7 +1903,12 @@
     "theme_origine": "modele",
     "importance": "normale",
     "une": false,
-    "coherence": "3bbacef188da"
+    "coherence": "3bbacef188da",
+    "climat": {
+     "effet": 0,
+     "portee": 1,
+     "facteur": "Retrait accréditation écoles droit"
+    }
    },
    {
     "id": "budget-2027-sebastien-lecornu-refait-ses-comptes-avant-le-49-3-entre-compromis-e",
@@ -1786,7 +1931,12 @@
     "theme_origine": "modele",
     "importance": "normale",
     "une": false,
-    "coherence": "e89d9ac2a63b"
+    "coherence": "e89d9ac2a63b",
+    "climat": {
+     "effet": -1,
+     "portee": 2,
+     "facteur": "Budget français sous pression"
+    }
    },
    {
     "id": "en-direct-budget-2027-suivez-la-journee-politique-en-france-a-la-veille-de-l-exa",
@@ -1809,7 +1959,12 @@
     "theme_origine": "modele",
     "importance": "normale",
     "une": false,
-    "coherence": "1412e1c5f282"
+    "coherence": "1412e1c5f282",
+    "climat": {
+     "effet": -1,
+     "portee": 2,
+     "facteur": "Motions censure budget français"
+    }
    }
   ],
   "2026-12-09": [
