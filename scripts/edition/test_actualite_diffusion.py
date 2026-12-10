@@ -164,7 +164,7 @@ if __name__ == "__main__":
 class PictoTest(unittest.TestCase):
     def test_picto_devant_la_matiere_sur_l_accueil(self):
         bloc = d.bloc_accueil(donnees(item("a", 5), item("b", 4, "sport"), item("c", 3, "economie-entreprises")))
-        self.assertEqual(bloc.count('class="dm-ic"'), 3)
+        self.assertEqual(bloc.count('class="dm-ic"'), 6)        # une fois devant la matière, une fois dans le visuel de repli
         self.assertIn('aria-hidden="true" focusable="false">', bloc)
         self.assertRegex(bloc, r'<span class="ach-tag"><svg class="dm-ic"[^>]*>.*?</svg>International</span>')
 
@@ -246,7 +246,10 @@ class PhotoTest(unittest.TestCase):
         self.assertIn('referrerpolicy="no-referrer"', h)
         self.assertIn("Photo&nbsp;: Le Monde", h)
         self.assertLess(h.index("nw-fig"), h.index("nw-meta"))
-        self.assertNotIn("nw-fig", d.a.carte(item("q", 3), self.J))
+        sans = d.a.carte(item("q", 3), self.J)                    # sans photo : visuel de repli de la matière, jamais de cadre vide
+        self.assertIn('class="nw-fig sans-photo"', sans)
+        self.assertIn('class="nw-repli"', sans)
+        self.assertNotIn("<img", sans)
 
     def test_completer_images_limite_et_jamais_bloquant(self):
         don = {"genere_le": "2026-12-07", "jours": {"2026-12-07": [
@@ -290,8 +293,9 @@ class PhotoEditionAncienneTest(unittest.TestCase):
         self.assertIn('src="assets/social/topic-images/2026-12-03.jpg"', self._carte("traite", "2026-12-03"))
 
     def test_image_introuvable_ou_sans_edition_pas_de_photo(self):
-        self.assertNotIn("nw-fig", self._carte("ancien", "2020-01-01"))        # aucun fichier pour cette date
-        self.assertNotIn("nw-fig", d.a.carte(item("x", 3), self.J))           # état « non » : jamais d'image d'édition
+        self.assertNotIn("<img", self._carte("ancien", "2020-01-01"))        # aucun fichier pour cette date : repli de la matière
+        self.assertNotIn("<img", d.a.carte(item("x", 3), self.J))           # état « non » : jamais d'image d'édition
+        self.assertIn("sans-photo", d.a.carte(item("x", 3), self.J))
 
     def test_la_photo_du_media_reste_prioritaire(self):
         it = item("w", 3, image="https://img/p.jpg", image_source="Le Monde", couverture={"etat": "ancien", "date": "2026-08-30", "titre": "x"})
@@ -304,8 +308,9 @@ class PhotoAccueilTest(unittest.TestCase):
     def test_vignette_et_credit_dans_l_encadre_de_l_accueil(self):
         bloc = d.bloc_accueil(donnees(item("a", 5, image="https://img/a.jpg", image_source="Le Monde"), item("b", 4, "sport"),
                                       item("c", 3, "economie-entreprises")))
-        self.assertEqual(bloc.count('class="nw-fig"'), 1)           # seul le sujet qui a une photo en montre une
-        self.assertRegex(bloc, r'<a href="actualite.html#n-a"><figure class="nw-fig"><img src="https://img/a.jpg"')
+        self.assertEqual(bloc.count("<img"), 1)                     # seul le sujet qui a une photo en montre une
+        self.assertEqual(bloc.count("sans-photo"), 2)               # les deux autres ont le visuel de repli de leur matière
+        self.assertRegex(bloc, r'<a href="actualite.html#n-a"><figure class="nw-fig"><span class="nw-repli"[^>]*>.*?</span><img src="https://img/a.jpg"')
         self.assertIn("Photo&nbsp;: Le Monde", bloc)
         self.assertIn(":has(> .nw-fig)", d.CSS_ACCUEIL)
         self.assertIn("position:absolute; z-index:0; inset:0 0 0 auto", d.CSS_ACCUEIL)   # photo à droite de la carte
