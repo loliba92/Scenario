@@ -104,6 +104,20 @@ class AnglaisTest(unittest.TestCase):
         self.assertEqual(c.sens_du_texte("Microsoft Exchange : une faille zero-day critique")["sens"], "off")
 
 
+class CorrectionsTest(unittest.TestCase):
+    def test_attaque_au_sens_figure_ne_compte_pas(self):
+        self.assertIsNone(c.sens_du_texte("Annonces de l'Arcom : nous ne pouvons accepter cette attaque attentatoire à la liberté"))
+
+    def test_attaque_avec_victimes_compte(self):
+        self.assertEqual(c.sens_du_texte("Une attaque ukrainienne fait huit morts dans le sud de la Russie")["sens"], "off")
+
+    def test_menace_seule_ne_compte_plus(self):
+        self.assertIsNone(c.sens_du_texte("Chat Control : l'UE échoue à s'entendre, menace sur la vie privée"))
+
+    def test_senat_qui_adopte_le_budget_ne_prend_pas_la_censure(self):
+        self.assertIsNone(c.sens_du_texte("Budget 2027 : le Sénat adopte le projet de loi", "Le gouvernement redoute une motion de censure."))
+
+
 class PerimetreTest(unittest.TestCase):
     def test_sport_avec_mot_de_guerre_ne_compte_pas(self):
         self.assertIsNone(c.sens_du_texte("Football : l'attaque du PSG en crise", "", "sport"))

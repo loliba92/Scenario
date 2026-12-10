@@ -69,7 +69,7 @@ MOTS_ON = ["accord", "paix", "cessez-le-feu", "treve", "apaisement", "detente", 
            "reouvr", "debloqu",
            "ceasefire", "truce", "breakthrough", "beats!", "surge!", "surges!", "rally!", "rallies!", "stimulus"]
 MOTS_OFF = ["guerre", "conflit", "attaque", "attentat", "bombard", "missile", "frappe", "offensive", "invasion", "sanction", "embargo", "tension",
-            "menace", "escalade", "otage", "crise", "krach", "effondr", "chute", "plong", "recession", "faillite", "penurie", "cyberattaque",
+            "escalade", "otage", "crise", "krach", "effondr", "chute", "plong", "recession", "faillite", "penurie", "cyberattaque",
             "extreme droite", "populiste", "instabilite politique", "licenci", "suppression d'emploi", "deficit", "boycott", "echec", "bloque", "blocage", "paralys",
             "49.3", "censure", "zero-day", "clash", "accusation", "smuggling", "indicted", "fined!", "weapon", "war!", "wars!", "attack", "tariff",
             "recession", "slump", "downgrade", "default!", "breach", "strike", "shutdown", "oust!", "ousted!", "sanctions!"]
@@ -80,7 +80,7 @@ MOTS_MARCHE = ["banque centrale", "fed", "reserve federale", "bce", "taux", "bou
                "interest rate", "central bank", "wall street", "stock market", "stocks", "tariff", "trade", "oil", "inflation", "currency", "billion",
                "chips", "economy", "economic", "budget", "49.3", "censure", "nvidia", "zero-day", "cyber", "shutdown", "downgrade", "slump", "rally!"]
 MOTS_GEO = ["guerre", "conflit", "attaque", "attentat", "bombard", "missile", "frappe", "offensive", "invasion", "otage", "paix", "cessez-le-feu",
-            "treve", "escalade", "menace", "tension", "extreme droite", "populiste", "instabilite politique", "armee", "militaire", "nucleaire", "diplomat", "accord", "sommet", "otan", "onu",
+            "treve", "escalade", "tension", "extreme droite", "populiste", "instabilite politique", "armee", "militaire", "nucleaire", "diplomat", "accord", "sommet", "otan", "onu",
             "war!", "wars!", "attack", "weapon", "ceasefire", "truce", "military", "nuclear", "sanctions!", "missile", "clash", "strike", "oust!", "ousted!"]
 
 
@@ -95,10 +95,24 @@ def _compter(texte: str, mots: list[str]) -> tuple[int, list[str]]:
 DOMAINES_HORS_PERIMETRE = {"sciences-environnement", "culture-divertissement", "sport"}
 
 
+# « attaque » et « attentat » ne comptent qu'avec un contexte de violence ou de piratage (« cette attaque attentatoire à la liberté » n'est pas un fait de guerre).
+CONTEXTE_VIOLENCE = ["mort", "blesse", "tue", "victime", "drone", "missile", "bombard", "explosi", "otage", "armee", "militaire", "soldat", "kamikaze",
+                     "cyber", "pirat", "hacker", "serveur", "donnees"]
+
+
+def _sans_sens_figure(texte: str) -> str:
+    if _compter(texte, CONTEXTE_VIOLENCE)[0]:
+        return texte
+    return re.sub(r"(?<![a-z])(attaque|attentat)[a-z]*", " ", texte)
+
+
 def sens_du_texte(titre: str, resume: str = "", domaine: str = "") -> dict | None:
     """Fonction binaire : « on » (1) ou « off » (0) d'après les mots-clés du titre et du résumé ; None sans aucun mot-clé.
     En cas d'égalité, « off » l'emporte (par prudence)."""
-    texte = _norm(f"{titre}. {resume}")
+    texte = _sans_sens_figure(_norm(f"{titre}. {resume}"))
+    if re.search(r"(?<![a-z])adopt", _norm(titre)):      # « le Sénat adopte … » : la censure évoquée plus bas n'est pas le sujet
+        texte = re.sub(r"(?<![a-z])censure[a-z]*", " ", texte)
+    base = texte                                   # texte complet (pour savoir si le sujet touche les marchés ou la géopolitique)
     n_on = n_off = 0
     mots_on, mots_off = [], []
     for liste, camp in ((EXPRESSIONS_ON, "on"), (EXPRESSIONS_OFF, "off")):
@@ -119,7 +133,7 @@ def sens_du_texte(titre: str, resume: str = "", domaine: str = "") -> dict | Non
     mots_off += t
     if n_on + n_off == 0:
         return None
-    complet = _norm(f"{titre}. {resume}")
+    complet = base
     portee = 2 if _compter(complet, MOTS_MARCHE)[0] else 1 if _compter(complet, MOTS_GEO)[0] else 0
     if domaine in DOMAINES_HORS_PERIMETRE and portee < 2:
         portee = 0

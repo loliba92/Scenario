@@ -90,9 +90,9 @@
    "variation": -2
   },
   "2026-12-10": {
-   "score": 24,
+   "score": 27,
    "etiquette": "Prudence",
-   "nb": 12,
+   "nb": 9,
    "cote": "off",
    "facteurs": [
     {
@@ -100,24 +100,24 @@
      "titre": "L'Europe, nouvelle plaque tournante du trafic de puces ?",
      "sens": "off",
      "facteur": "trafic de puces",
-     "part": 21
+     "part": 23
     },
     {
      "id": "le-president-colombien-aurait-echappe-a-un-attentat-au-drone",
      "titre": "Le président colombien aurait échappé à un attentat au drone visant son hélicoptère",
      "sens": "off",
      "facteur": "attaque, attentat",
-     "part": 10
+     "part": 11
     },
     {
      "id": "modi-heads-to-europe-canada-for-mega-trade-deals-under-trump",
      "titre": "Modi se rend en Europe et au Canada pour des mégas accords commerciaux sous la menace des droits de douane de Trump",
      "sens": "off",
-     "facteur": "droits de douane, menace",
-     "part": 8
+     "facteur": "droits de douane",
+     "part": 9
     }
    ],
-   "variation": 14
+   "variation": 17
   }
  }
 }
