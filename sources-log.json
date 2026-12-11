@@ -2,6 +2,41 @@
   "_comment": "Revue de presse — un objet par jour, articles croisés pendant la recherche éditoriale (docs/routine-prompt.md, étape 3), jamais liés au sujet du jour lui-même. Champ 'image' = og:image du média d'origine (hotlink assumé, jamais téléchargée/hébergée chez nous — voir docs/routine-prompt.md pour le choix et ses limites) ; laisser vide si l'article n'a pas d'image exploitable. Régénère sources.html avec scripts/seo/generate_sources_page.py après chaque ajout. Domaines : voir la liste fermée de docs/tags.md.",
   "days": [
     {
+      "date": "2026-12-11",
+      "articles": [
+        {
+          "title": "AI attacks targeted at least 17 US states' unemployment systems",
+          "source": "The Guardian",
+          "url": "https://www.theguardian.com/us-news/2026/dec/09/ai-attacks-unemployment-systems",
+          "image": "https://i.guim.co.uk/img/media/697287ad65a94b018a7a6cbe5c3b567531f1426a/26_0_6405_5125/master/6405.jpg?width=1200&height=630&quality=85&auto=format&fit=crop&precrop=40:21,offset-x50,offset-y0&overlay-align=bottom%2Cleft&overlay-width=100p&overlay-base64=L2ltZy9zdGF0aWMvb3ZlcmxheXMvdGctZGVmYXVsdC5wbmc&enable=upscale&s=abef381a14c5480b0fb6df5e7a17c7c1",
+          "lang": "en",
+          "domain": "sciences",
+          "summary": "Article principal sur les cyberattaques contre les systèmes de chômage américains.",
+          "read_minutes": 3
+        },
+        {
+          "title": "AI attacks hit at least 17 US states' unemployment systems: Source",
+          "source": "Straits Times",
+          "url": "https://www.straitstimes.com/world/united-states/ai-attacks-hit-at-least-17-us-states-unemployment-systems-source",
+          "image": "https://cassette.sphdigital.com.sg/image/straitstimes/94950418cca6a423638db24bb0fdc01ff916dd1648e6c14520c7433de5b1c2de?t=og",
+          "lang": "en",
+          "domain": "sciences",
+          "summary": "Article confirmant les mêmes faits depuis une source différente.",
+          "read_minutes": 3
+        },
+        {
+          "title": "State unemployment systems go offline as officials probe cyberattack",
+          "source": "Business Insider",
+          "url": "https://www.businessinsider.com/unemployment-systems-cyberattack-states-offline-2026-12",
+          "image": "https://i.insider.com/6b1a1d11b54e5809c74e09c3?width=1200&format=jpeg",
+          "lang": "en",
+          "domain": "sciences",
+          "summary": "Article détaillant la réponse des États et les enquêtes en cours.",
+          "read_minutes": 3
+        }
+      ]
+    },
+    {
       "date": "2026-12-10",
       "articles": [
         {

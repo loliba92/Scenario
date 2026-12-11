@@ -192,6 +192,7 @@ liste à la main (seul l'ordre/l'ajout automatique compte), sauf pour rayer
 un sujet devenu manifestement sans suite (voir marche à suivre dans
 `docs/ARCHITECTURE.md`).
 
+- 11.12.2026 — [Cyberattaques contre les systèmes de chômage américains](../archives/2026-12-11.html)
 - 10.12.2026 — [Extrêmes météo été 2026 : l'UE va-t-elle payer 112 milliards d'euros ?](../archives/2026-12-10.html)
 - 09.12.2026 — [Présidentielle 2027 : Retailleau veut décaler le second tour du 1er-Mai](../archives/2026-12-09.html)
 - 08.12.2026 — [Ukraine-Russie : les pourparlers d'Abou Dhabi peuvent-ils aboutir à un accord de paix ?](../archives/2026-12-08.html)
