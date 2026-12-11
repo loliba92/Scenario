@@ -1053,7 +1053,7 @@ faits (jamais recopiés sans confirmation). `python scripts/edition/sujets.py pr
 
 
 ## Sciences — vendredi (climat & écologie, espace, IA, médecine, énergie…)
-- [ ] Les cyberattaques contre les systèmes de chômage américains peuvent-elles paralyser l'économie ? [Sciences]
+- [x] Les cyberattaques contre les systèmes de chômage américains peuvent-elles paralyser l'économie ? [Sciences]
   <!-- id: sciences-les-cyberattaques-contre-les-systemes-de -->
   <!-- question: Les cyberattaques utilisant l'IA contre les systèmes d'indemnisation chômage de 17 États américains vont-elles entraîner une refonte de la cybersécurité publique, un statu quo avec des failles persistantes, ou une crise de confiance dans les services numériques de l'État d'ici 2027 ? -->
   <!-- contexte: Le 10 décembre 2026, des cyberattaques utilisant l'IA ont frappé les systèmes d'indemnisation chômage d'au moins 17 États américains, forçant sept d'entre eux à mettre leurs portails hors ligne. Les attaques ont été détectées via des pics de demandes émanant de personnes décédées et des modifications suspectes de données. Les autorités enquêtent sur l'origine et l'ampleur des dégâts. -->
