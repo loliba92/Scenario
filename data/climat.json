@@ -2,152 +2,154 @@
  "version": 1,
  "jours": {
   "2026-12-06": {
-   "score": 0,
+   "score": 23,
    "etiquette": "Prudence",
-   "nb": 5,
+   "nb": 23,
    "cote": "off",
    "facteurs": [
     {
-     "id": "kremlin-seizes-on-implausible-transcript-to-block-europe-fro",
-     "titre": "Le Kremlin utilise un faux procès-verbal pour exclure l'Europe des discussions sur l'Ukraine",
+     "id": "u-s-army-executes-fort-hood-shooter-nidal-hasan-by-firing-sq",
+     "titre": "L'armée américaine exécute le tireur de Fort Hood Nidal Hasan par peloton d'exécution",
      "sens": "off",
-     "facteur": "bloque",
-     "part": 30
+     "facteur": "avis du modèle",
+     "part": 11
     },
     {
      "id": "pakistan-huit-morts-dont-trois-ressortissants-etrangers-lors",
      "titre": "Pakistan : huit morts, dont trois étrangers, lors d'une prise d'otages dans une mine",
      "sens": "off",
-     "facteur": "attaque, otage",
-     "part": 30
+     "facteur": "avis du modèle",
+     "part": 9
     },
     {
-     "id": "entre-la-russie-et-l-ukraine-l-escalade-de-frappes-de-drones",
-     "titre": "Entre la Russie et l'Ukraine, l'escalade de frappes de drones continue",
+     "id": "donald-trump-nomme-son-ex-conseiller-a-la-securite-gaffeur-m",
+     "titre": "Donald Trump nomme son ex-conseiller à la sécurité Mike Waltz porte-parole de la Maison Blanche",
      "sens": "off",
-     "facteur": "frappe, escalade",
-     "part": 21
+     "facteur": "avis du modèle",
+     "part": 9
     }
    ],
    "variation": null
   },
   "2026-12-08": {
-   "score": 12,
+   "score": 30,
    "etiquette": "Prudence",
-   "nb": 12,
+   "nb": 57,
+   "cote": "off",
    "facteurs": [
     {
-     "id": "chute-de-bachar-el-assad-deux-ans-plus-tard-la-place-de-la-s",
-     "titre": "Deux ans après la chute d'Assad, la Syrie peine à se reconstruire",
+     "id": "10-choses-a-savoir-sur-ulrich-siegmund-le-populiste-d-extrem",
+     "titre": "Un populiste d'extrême droite élu à la tête d'un Land allemand pour la première fois depuis 1945",
      "sens": "off",
-     "facteur": "chute",
-     "part": 24
+     "facteur": "avis du modèle",
+     "part": 10
     },
     {
-     "id": "trump-threatens-troops-and-ukraine-aid-cuts-if-government-sh",
-     "titre": "Trump menace de couper l'aide à l'Ukraine et de retirer des troupes en cas de shutdown",
+     "id": "u-s-army-executes-fort-hood-shooter-nidal-hasan-by-firing-sq",
+     "titre": "L'armée américaine exécute le tireur de Fort Hood Nidal Hasan par peloton d'exécution",
      "sens": "off",
-     "facteur": "menace",
-     "part": 18
+     "facteur": "avis du modèle",
+     "part": 5
     },
     {
-     "id": "trump-doj-memo-justifies-using-tiktok-settlement-funds-to-pa",
-     "titre": "La Maison Blanche utilise 300 millions de dollars d'un accord TikTok",
-     "sens": "on",
-     "facteur": "accord",
-     "part": 12
+     "id": "pakistan-huit-morts-dont-trois-ressortissants-etrangers-lors",
+     "titre": "Pakistan : huit morts, dont trois étrangers, lors d'une prise d'otages dans une mine",
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "part": 4
     }
    ],
-   "variation": 12
+   "variation": 7
   },
   "2026-12-09": {
-   "score": 10,
+   "score": 34,
    "etiquette": "Prudence",
-   "nb": 11,
+   "nb": 64,
+   "cote": "off",
    "facteurs": [
     {
-     "id": "quitte-a-faire-enrager-donald-trump-la-reserve-federale-amer",
-     "titre": "La Réserve fédérale américaine relève ses taux d'intérêt malgré les pressions de Donald Trump",
+     "id": "10-choses-a-savoir-sur-ulrich-siegmund-le-populiste-d-extrem",
+     "titre": "Un populiste d'extrême droite élu à la tête d'un Land allemand pour la première fois depuis 1945",
      "sens": "off",
-     "facteur": "releve ses taux, augmente ses taux",
-     "part": 34
+     "facteur": "avis du modèle",
+     "part": 8
     },
     {
-     "id": "tesla-et-spacex-abandonnent-leur-projet-de-fusion-faute-d-ac",
-     "titre": "Tesla et SpaceX abandonnent leur projet de fusion faute d'accord financier",
+     "id": "le-tech-flash-megaspeed-un-dirigeant-inculpe-pour-trafic-de-",
+     "titre": "Un dirigeant de Megaspeed inculpé pour trafic de puces Nvidia vers la Chine",
      "sens": "off",
-     "facteur": "faute d'accord",
-     "part": 16
+     "facteur": "avis du modèle",
+     "part": 6
     },
     {
-     "id": "u-s-house-passes-short-term-funding-bill-to-avert-government",
-     "titre": "La Chambre des représentants américaine adopte un budget provisoire pour éviter une fermeture du gouvernement",
+     "id": "l-influenceur-masculiniste-andrew-tate-inculpe-au-royaume-un",
+     "titre": "L'influenceur Andrew Tate inculpé au Royaume-Uni pour des actes sexuels avec une mineure de 15 ans",
      "sens": "off",
-     "facteur": "paralys",
-     "part": 15
+     "facteur": "avis du modèle",
+     "part": 5
+    }
+   ],
+   "variation": 4
+  },
+  "2026-12-10": {
+   "score": 32,
+   "etiquette": "Prudence",
+   "nb": 90,
+   "cote": "off",
+   "facteurs": [
+    {
+     "id": "10-choses-a-savoir-sur-ulrich-siegmund-le-populiste-d-extrem",
+     "titre": "Un populiste d'extrême droite élu à la tête d'un Land allemand pour la première fois depuis 1945",
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "part": 5
+    },
+    {
+     "id": "le-tech-flash-megaspeed-un-dirigeant-inculpe-pour-trafic-de-",
+     "titre": "Un dirigeant de Megaspeed inculpé pour trafic de puces Nvidia vers la Chine",
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "part": 4
+    },
+    {
+     "id": "l-influenceur-masculiniste-andrew-tate-inculpe-au-royaume-un",
+     "titre": "L'influenceur Andrew Tate inculpé au Royaume-Uni pour des actes sexuels avec une mineure de 15 ans",
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "part": 3
     }
    ],
    "variation": -2
   },
-  "2026-12-10": {
-   "score": 0,
+  "2026-12-11": {
+   "score": 38,
    "etiquette": "Prudence",
-   "nb": 6,
+   "nb": 87,
    "cote": "off",
    "facteurs": [
     {
-     "id": "l-europe-nouvelle-plaque-tournante-du-trafic-de-puces",
-     "titre": "L'Europe, nouvelle plaque tournante du trafic de puces ?",
+     "id": "le-tech-flash-megaspeed-un-dirigeant-inculpe-pour-trafic-de-",
+     "titre": "Un dirigeant de Megaspeed inculpé pour trafic de puces Nvidia vers la Chine",
      "sens": "off",
      "facteur": "avis du modèle",
-     "part": 37
+     "part": 3
     },
     {
-     "id": "le-president-colombien-aurait-echappe-a-un-attentat-au-drone",
-     "titre": "Le président colombien aurait échappé à un attentat au drone visant son hélicoptère",
+     "id": "l-influenceur-masculiniste-andrew-tate-inculpe-au-royaume-un",
+     "titre": "L'influenceur Andrew Tate inculpé au Royaume-Uni pour des actes sexuels avec une mineure de 15 ans",
      "sens": "off",
      "facteur": "avis du modèle",
-     "part": 17
+     "part": 3
     },
     {
-     "id": "no-timeline-for-return-of-online-shopping-at-australia-s-lar",
-     "titre": "Pas de date pour le retour des achats en ligne chez le plus grand supermarché australien après une cyberattaque",
+     "id": "les-espoirs-des-syriens-pour-leur-pays-deux-ans-apres-la-chu",
+     "titre": "Les espoirs des Syriens pour leur pays, deux ans après la chute du régime de Bachar Al-Assad",
      "sens": "off",
      "facteur": "avis du modèle",
-     "part": 15
+     "part": 3
     }
    ],
-   "variation": -10
-  },
-  "2026-12-11": {
-   "score": 71,
-   "etiquette": "Appétit pour le risque",
-   "nb": 11,
-   "cote": "on",
-   "facteurs": [
-    {
-     "id": "euro-numerique-l-ue-ouvre-la-voie-au-lancement-du-concurrent",
-     "titre": "Euro numérique : l'UE ouvre la voie au lancement du concurrent européen de Visa et Mastercard",
-     "sens": "on",
-     "facteur": "accord",
-     "part": 21
-    },
-    {
-     "id": "gaza-cisjordanie-occupee-isolement-international-qu-attendre",
-     "titre": "Gaza, Cisjordanie occupée, isolement international : qu'attendre du gouvernement Eisenkot ?",
-     "sens": "on",
-     "facteur": "accord",
-     "part": 15
-    },
-    {
-     "id": "israel-s-new-leader-eisenkot-offers-trump-openings-on-gaza-i",
-     "titre": "Le nouveau dirigeant israélien Eisenkot propose à Trump des ouvertures sur Gaza et l'Iran",
-     "sens": "on",
-     "facteur": "dialogue",
-     "part": 12
-    }
-   ],
-   "variation": 71
+   "variation": 6
   }
  }
 }
