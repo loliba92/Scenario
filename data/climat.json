@@ -118,6 +118,36 @@
     }
    ],
    "variation": -10
+  },
+  "2026-12-11": {
+   "score": 71,
+   "etiquette": "Appétit pour le risque",
+   "nb": 11,
+   "cote": "on",
+   "facteurs": [
+    {
+     "id": "euro-numerique-l-ue-ouvre-la-voie-au-lancement-du-concurrent",
+     "titre": "Euro numérique : l'UE ouvre la voie au lancement du concurrent européen de Visa et Mastercard",
+     "sens": "on",
+     "facteur": "accord",
+     "part": 21
+    },
+    {
+     "id": "gaza-cisjordanie-occupee-isolement-international-qu-attendre",
+     "titre": "Gaza, Cisjordanie occupée, isolement international : qu'attendre du gouvernement Eisenkot ?",
+     "sens": "on",
+     "facteur": "accord",
+     "part": 15
+    },
+    {
+     "id": "israel-s-new-leader-eisenkot-offers-trump-openings-on-gaza-i",
+     "titre": "Le nouveau dirigeant israélien Eisenkot propose à Trump des ouvertures sur Gaza et l'Iran",
+     "sens": "on",
+     "facteur": "dialogue",
+     "part": 12
+    }
+   ],
+   "variation": 71
   }
  }
 }

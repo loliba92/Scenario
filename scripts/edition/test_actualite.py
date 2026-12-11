@@ -445,6 +445,12 @@ class ResumeObligatoireTest(unittest.TestCase):
         self.assertTrue(it["en_clair"].startswith("Le gouvernement"))
         self.assertTrue(it["resume_source"])
 
+    def test_la_consigne_de_doublons_regroupe_les_etapes_d_une_meme_histoire(self):
+        p = a.prompt_doublons([{"id": "x", "titre": "Titre un"}, {"id": "y", "titre": "Titre deux"}])
+        self.assertIn("s'apprête à former un gouvernement", p)
+        self.assertIn("Premier ministre", p)
+        self.assertIn("motion de censure", p)       # la réserve sur les suites vraiment distinctes reste
+
     def test_extrait_deja_coupe_en_plein_mot_est_raccourci_proprement(self):
         extrait = ("Monique Barbut a annoncé le 7 décembre un ambitieux plan de 50 milliards d'euros sur cinq ans. "
                    "Écoles, hôpitaux, logements et transports devront être mieux préparés aux effets du d")
