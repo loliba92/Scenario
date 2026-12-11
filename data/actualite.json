@@ -1,23 +1,14 @@
 {
  "version": 2,
- "genere_le": "2026-12-10",
+ "genere_le": "2026-12-11",
  "sources": {
   "configurees": 246,
   "en_panne": [
-   "Google News — à la une",
-   "Google News — économie",
-   "Inserm"
+   "ESPN"
   ],
-  "articles_lus": 5408
+  "articles_lus": 5443
  },
  "prochains_sujets": [
-  {
-   "date": "2026-12-10",
-   "jour": "jeudi",
-   "section": "economie",
-   "titre": "Feu vert à l'euro numérique : l'UE peut-elle lancer une monnaie électronique d'ici 2029 et concurrencer Visa et Mastercard ?",
-   "origine": "flux"
-  },
   {
    "date": "2026-12-11",
    "jour": "vendredi",
@@ -43,7 +34,7 @@
    "date": "2026-12-14",
    "jour": "lundi",
    "section": "geopolitique",
-   "titre": "Le président colombien visé par un drone : l'attentat va-t-il déstabiliser le pays et relancer la violence armée ?",
+   "titre": "L'extrême droite allemande prend le pouvoir dans un Land : quel impact sur le pays et l'Europe ?",
    "origine": "flux"
   },
   {
@@ -59,9 +50,2170 @@
    "section": "actualite_francaise",
    "titre": "L'UE échoue à s'entendre sur le scan des messages privés : la vie privée va-t-elle l'emporter ?",
    "origine": "flux"
+  },
+  {
+   "date": "2026-12-17",
+   "jour": "jeudi",
+   "section": "economie",
+   "titre": "L'Europe peut-elle sécuriser son approvisionnement en nickel sans dépendre de la Chine via l'Indonésie ?",
+   "origine": "flux"
   }
  ],
  "jours": {
+  "2026-12-11": [
+   {
+    "id": "aux-etats-unis-la-fed-releve-les-taux-contre-l-etau-de-donal",
+    "titre": "Aux Etats-Unis, la Fed relève les taux contre l’étau de Donald Trump",
+    "domaine": "economie-entreprises",
+    "score": 100.0,
+    "medias": [
+     "BBC",
+     "Banque centrale européenne",
+     "Foreign Policy",
+     "France 24",
+     "La Tribune",
+     "Le Monde",
+     "Libération",
+     "New York Times",
+     "The Economist",
+     "Wall Street Journal"
+    ],
+    "liens": [
+     {
+      "source": "Le Monde",
+      "url": "https://www.lemonde.fr/economie/article/2026/12/10/la-fed-releve-ses-taux-pour-contrer-l-inflation-donald-trump-denonce-une-volonte-de-tuer-l-economie-americaine_6819857_3234.html",
+      "titre": "La Fed relève ses taux pour contrer l’inflation, Donald Trump dénonce une volonté de « tuer l’économie » américaine"
+     },
+     {
+      "source": "Libération",
+      "url": "https://www.liberation.fr/international/amerique/aux-etats-unis-la-fed-releve-les-taux-contre-letau-de-donald-trump-20261210_6P4NOQJHWVG6JPBCZ63AGGUZUE/",
+      "titre": "Aux Etats-Unis, la Fed relève les taux contre l’étau de Donald Trump"
+     }
+    ],
+    "extraits": [
+     "Malgré les pressions du président des Etats-Unis, la Réserve fédérale a augmenté ses taux directeurs d’un quart de point, mercredi, et a précisé que d’autres hausses risquaient d’intervenir en 2027 pour enrayer la hausse",
+     "Face à l’inflation persistante, la Réserve fédérale américaine a décidé d’une hausse d’un quart de point de son taux directeur pour la deuxième fois en trois mois. Le président américain réclame qu’il baisse pour booster"
+    ],
+    "contexte": "La Réserve fédérale américaine (Fed) a relevé son taux directeur d'un quart de point de pourcentage le 10 décembre 2026, pour la deuxième fois en trois mois. Elle a précisé que d'autres hausses pourraient intervenir en 2027.",
+    "recent": "2026-12-11T01:48:00+00:00",
+    "date": "2026-12-11",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait"
+    },
+    "note": 4,
+    "image": "https://img.lemde.fr/2026/12/09/389/0/4668/2334/644/322/60/0/9c5be34_ftp-1-wiyt75tkixd1-2026-12-09t215135z-1979370475-rc2i4pa1th5h-rtrmadp-3-usa-markets-fed.JPG",
+    "image_source": "Le Monde",
+    "importance": "haute",
+    "une": false,
+    "titre_fr": "La Fed relève ses taux pour contrer l'inflation, Trump dénonce une volonté de « tuer l'économie »",
+    "en_clair": "La Réserve fédérale américaine a augmenté son taux directeur d'un quart de point pour lutter contre l'inflation persistante. Cette décision provoque un conflit avec le président Trump, qui réclame une baisse des taux pour stimuler l'économie.",
+    "matiere_modele": "economie-entreprises",
+    "coherence": "0126e647290e",
+    "doublon_de": "quitte-a-faire-enrager-donald-trump-la-reserve-federale-amer",
+    "theme_v": 3,
+    "theme": "Trump et États-Unis",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "jensen-huang-expresses-regret-in-testimony-before-house-inte",
+    "titre": "Jensen Huang expresses regret in testimony before House intelligence committee",
+    "domaine": "international",
+    "score": 100.0,
+    "medias": [
+     "Asia Times",
+     "Business Insider",
+     "Hindustan Times",
+     "The Globe and Mail",
+     "The Guardian",
+     "Wired"
+    ],
+    "liens": [
+     {
+      "source": "The Globe and Mail (Canada)",
+      "url": "https://www.theglobeandmail.com/world/video-senators-batter-nvidia-ceo-jensen-huang-in-hearing-on-ties-to-china/",
+      "titre": "Senators batter Nvidia CEO Jensen Huang in hearing on ties to China, affair, Trump's investments"
+     },
+     {
+      "source": "The Guardian",
+      "url": "https://www.theguardian.com/technology/2026/dec/10/jensen-huang-testify-house-intelligence-committee",
+      "titre": "Jensen Huang expresses regret in testimony before House intelligence committee"
+     }
+    ],
+    "extraits": [
+     "TOKYO – When Donald Trump returned to the White House last year, Washington’s China hawks were shocked to find themselves sidelined. On the campaign trail in 2020 and 2024, he accused Beijing of “stealing” American jobs",
+     "Democrats and Republicans assailed Nvidia CEO Jensen Huang during a combative Senate hearing on Dec. 3, where the beleaguered executive acknowledged that his company’s high-powered artificial intelligence chips have been",
+     "For the first time, Nvidia CEO confirms he held security clearances in the past, and lawmakers want to understand whether he had access to national security secrets Nvidia CEO Jensen Huang expressed regret as he appeared"
+    ],
+    "contexte": "Le 3 décembre 2026, Jensen Huang, PDG de Nvidia, a témoigné à huis clos devant la commission du renseignement de la Chambre des représentants américaine.",
+    "recent": "2026-12-11T00:27:27+00:00",
+    "date": "2026-12-11",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait"
+    },
+    "note": 4,
+    "image": "https://www.theglobeandmail.com/resizer/v2/https%3A%2F%2Fd3d444jn19227z.cloudfront.net%2F12-10-2026%2Ft_873e0b04f9c644debf9516f099d0bcce_name_c1c3a31def3645bcb732983f24781bf8_thumbnail.jpg?auth=84cf818710b43803ba91f27ef83878ee522c2b30bd037f79998c7ae5fa4eee5c&smart=true&width=1920&height=1080",
+    "image_source": "The Globe and Mail (Canada)",
+    "importance": "haute",
+    "une": false,
+    "titre_fr": "Jensen Huang exprime des regrets lors de son témoignage devant la commission du renseignement de la Chambre",
+    "en_clair": "Le PDG de Nvidia a témoigné devant une commission parlementaire américaine, où il a exprimé des regrets. Les sénateurs l'ont vivement interrogé sur les liens de son entreprise avec la Chine et sur ses accès à des secrets de sécurité nationale.",
+    "matiere_modele": "tech-numerique",
+    "coherence": "af1bff53309d",
+    "doublon_de": "huang-says-nvidia-will-overhaul-chip-sales-model-amid-smuggl",
+    "theme_v": 3,
+    "theme": "Intelligence artificielle",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "port-de-taganrog-en-russie-huit-morts-et-des-dizaines-de-ble",
+    "titre": "Port de Taganrog en Russie : huit morts et des dizaines de blessés dans une frappe ukrainienne",
+    "domaine": "international",
+    "score": 100.0,
+    "medias": [
+     "Asia Times",
+     "BBC",
+     "France 24",
+     "Kyiv Independent",
+     "Le Figaro",
+     "Libération",
+     "Straits Times"
+    ],
+    "liens": [
+     {
+      "source": "Libération",
+      "url": "https://www.liberation.fr/international/europe/russie-8-morts-et-77-blesses-dans-une-lors-dune-attaque-ukrainienne-20261209_T42SDIZIENH2HJKL5IRNU2D6E4/",
+      "titre": "Russie : 8 morts et 77 blessés dans une lors d’une attaque ukrainienne"
+     }
+    ],
+    "extraits": [
+     "Dans le cadre des tensions liées à des sabotages de câbles sous-marins en Europe, la Chine est soupçonnée de fournir à la Russie des robots à usage militaire, pouvant aller jusqu’à 3000 mètres de profondeur.",
+     "Des missiles et drones envoyés par Kyiv ont visé la ville portuaire de Taganrog, dans le sud du pays, selon les autorités locales. Des immeubles d’habitation et un collège ont été touchés."
+    ],
+    "contexte": "",
+    "recent": "2026-12-11T03:04:17+08:00",
+    "date": "2026-12-10",
+    "couverture": {
+     "etat": "non",
+     "raison": "stock"
+    },
+    "note": 3,
+    "importance": "haute",
+    "une": false,
+    "titre_fr": "Huit morts et des dizaines de blessés dans une frappe ukrainienne sur Taganrog",
+    "en_clair": "Des missiles et drones ukrainiens ont visé la ville portuaire de Taganrog, touchant des immeubles d'habitation et un collège. Le bilan fait état de huit morts et 77 blessés.",
+    "matiere_modele": "international",
+    "coherence": "9e42e1dbc17e",
+    "doublon_de": "une-attaque-massive-ukrainienne-fait-au-moins-huit-morts-et-",
+    "theme_v": 3,
+    "theme": "Ukraine et Russie",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "north-korea-fires-ballistic-missiles-into-sea-for-second-str",
+    "titre": "North Korea fires ballistic missiles into sea for second straight day",
+    "domaine": "international",
+    "score": 100.0,
+    "medias": [
+     "Asia Times",
+     "Deutsche Welle",
+     "Japan Times",
+     "South China Morning Post",
+     "The Diplomat",
+     "The Hindu"
+    ],
+    "liens": [
+     {
+      "source": "Japan Times",
+      "url": "https://www.japantimes.co.jp/news/2026/12/10/asia-pacific/politics/north-korea-missiles-seoul-military/",
+      "titre": "North Korea fires ballistic missiles for second straight day, Seoul says"
+     },
+     {
+      "source": "The Hindu",
+      "url": "https://www.thehindu.com/news/international/north-korea-fires-ballistic-missiles-into-sea-for-second-straight-day/article71799482.ece",
+      "titre": "North Korea fires ballistic missiles into sea for second straight day"
+     },
+     {
+      "source": "The Diplomat",
+      "url": "https://thediplomat.com/2026/12/north-korea-fires-ballistic-missiles-a-week-after-kims-china-trip/",
+      "titre": "North Korea Fires Ballistic Missiles a Week After Kim’s China Trip"
+     }
+    ],
+    "extraits": [
+     "Thursday's launches came just a day after a similar set of missiles were fired by Pyongyang.",
+     "South Korea's Joint Chiefs of Staff said several missiles flew from North Korea's capital region more than 900 kilometres toward the country's eastern waters",
+     "North Korea launched short-range ballistic missiles on December 9 and 10, days after Kim Jong Un held a summit meeting with Xi Jinping."
+    ],
+    "contexte": "",
+    "recent": "2026-12-10T17:16:34+00:00",
+    "date": "2026-12-10",
+    "couverture": {
+     "etat": "non",
+     "raison": "stock"
+    },
+    "note": 2,
+    "image": "https://www.japantimes.co.jp/japantimes/uploads/images/2026/12/10/thumbs/400x400/578640.jpg",
+    "image_source": "Japan Times",
+    "importance": "haute",
+    "une": false,
+    "titre_fr": "La Corée du Nord tire des missiles balistiques pour le deuxième jour consécutif",
+    "en_clair": "Pyongyang a lancé plusieurs missiles balistiques à courte portée depuis sa région capitale, parcourant plus de 900 km vers la mer de l'Est. Ces tirs surviennent au lendemain d'un précédent lancement similaire.",
+    "matiere_modele": "international",
+    "coherence": "15e0fda22e89",
+    "climat": {
+     "sens": "off",
+     "portee": 1,
+     "facteur": "avis du modèle"
+    },
+    "climat_ia": true,
+    "theme_v": 3,
+    "theme": "",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "nscale-suspend-son-data-center-pour-anthropic-10-12",
+    "titre": "Nscale suspend son data center pour Anthropic - 10/12",
+    "domaine": "economie-entreprises",
+    "score": 97.5,
+    "medias": [
+     "BFM",
+     "Liens en vrac de Sebsauvage",
+     "TechCrunch",
+     "TechRadar",
+     "The Guardian",
+     "The Verge",
+     "Wall Street Journal",
+     "ZDNet France"
+    ],
+    "liens": [
+     {
+      "source": "BFM",
+      "url": "https://www.bfmtv.com/economie/replay-emissions/tech-and-co/nscale-suspend-son-data-center-pour-anthropic-10-12_EN-202612100810.html",
+      "titre": "Nscale suspend son data center pour Anthropic – 10/12"
+     },
+     {
+      "source": "BFM",
+      "url": "https://www.bfmtv.com/economie/replay-emissions/tech-and-co/video-nscale-suspend-son-data-center-pour-anthropic-10-12_VN-202612100819.html",
+      "titre": "Nscale suspend son data center pour Anthropic - 10/12"
+     },
+     {
+      "source": "The Guardian",
+      "url": "https://www.theguardian.com/business/2026/dec/10/uk-nscale-halts-work-anthropic-datacentre-financing",
+      "titre": "UK firm Nscale halts work on Anthropic datacentre amid financing pressures"
+     }
+    ],
+    "extraits": [
+     "Ce jeudi 10 décembre, François Sorel a reçu Cédric Ingrand, directeur général de Heavyweight Studio, Yves Maître, cofondateur de Xunos et operating partner chez Jolt Capital, ainsi que Didier Sanz, journaliste Tech. Ils",
+     "Nvidia-backed company’s ‘temporary pause’ at West Virginia site in US adds to fears about AI buildout funds A London-based AI datacentre company has stopped construction work at a key US site, raising fears that an impor"
+    ],
+    "contexte": "Le 10 décembre 2026, la société britannique Nscale, soutenue par Nvidia, a annoncé une « pause temporaire » des travaux de construction d'un data center en Virginie-Occidentale destiné à la société d'IA Anthropic.",
+    "recent": "2026-12-10T21:21:00+00:00",
+    "date": "2026-12-10",
+    "couverture": {
+     "etat": "non",
+     "raison": "stock"
+    },
+    "note": 3,
+    "image": "https://io-fsly-bfmtv.cdn.nextradiotv.com/RVBw68nc_tWvGusrZRhVwBGk4Ys=/0x0:14000x14000/800x0/podcast/podcasts/principale-77_2.jpg",
+    "image_source": "BFM",
+    "importance": "haute",
+    "une": false,
+    "titre_fr": "Nscale suspend son data center pour Anthropic",
+    "en_clair": "L'entreprise britannique Nscale a arrêté la construction d'un centre de données pour Anthropic en raison de pressions financières. Cette suspension temporaire soulève des inquiétudes sur le financement des infrastructures d'intelligence artificielle.",
+    "matiere_modele": "tech-numerique",
+    "coherence": "b56ff2ae336e",
+    "climat": {
+     "sens": "off",
+     "portee": 2,
+     "facteur": "avis du modèle"
+    },
+    "climat_ia": true,
+    "theme_v": 3,
+    "theme": "Intelligence artificielle",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "allemagne-l-afd-a-peine-au-pouvoir-en-saxe-anhalt-attaque-l-",
+    "titre": "Allemagne : l’AfD, à peine au pouvoir en Saxe-Anhalt, attaque l’audiovisuel public",
+    "domaine": "international",
+    "score": 95.0,
+    "medias": [
+     "Euractiv France",
+     "France 24",
+     "France Info",
+     "La Tribune",
+     "Le Monde",
+     "Libération"
+    ],
+    "liens": [
+     {
+      "source": "Le Monde",
+      "url": "https://www.lemonde.fr/international/article/2026/12/10/allemagne-l-afd-a-peine-au-pouvoir-en-saxe-anhalt-attaque-l-audiovisuel-public_6820378_3210.html",
+      "titre": "Allemagne : l’AfD, à peine au pouvoir en Saxe-Anhalt, attaque l’audiovisuel public"
+     }
+    ],
+    "extraits": [
+     "Deux jours après son investiture à la tête du Land d’ex-RDA, le dirigeant AfD Ulrich Siegmund a annoncé que son groupe au parlement régional avait déposé une motion prévoyant la résiliation des contrats avec les médias p"
+    ],
+    "contexte": "Le 8 décembre 2026, Ulrich Siegmund (AfD) a été élu ministre-président de Saxe-Anhalt grâce à des voix dissidentes d'autres partis.",
+    "recent": "2026-12-10T18:41:37+00:00",
+    "date": "2026-12-10",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait"
+    },
+    "note": 4,
+    "image": "https://img.lemde.fr/2026/12/10/196/0/7856/3928/644/322/60/0/e4be986_ftp-1-u5bpd7krtwzl-dec0a3b516334089abeef6d0691d3d4c-0-63afa2b38b1e4e588b7c9ae07dad28ff.jpg",
+    "image_source": "Le Monde",
+    "importance": "haute",
+    "une": false,
+    "titre_fr": "En Allemagne, l'AfD attaque l'audiovisuel public dès son arrivée au pouvoir en Saxe-Anhalt",
+    "en_clair": "Le dirigeant AfD Ulrich Siegmund a annoncé une motion prévoyant la résiliation des contrats avec les médias publics. Cette initiative intervient deux jours après son investiture à la tête du Land.",
+    "matiere_modele": "politique-institutions",
+    "coherence": "6fee59540726",
+    "theme_v": 3,
+    "theme": "Extrême droite en Europe",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "euro-numerique-l-ue-ouvre-la-voie-au-lancement-du-concurrent",
+    "titre": "Euro numérique : l’UE ouvre la voie au lancement du concurrent européen de Visa et Mastercard",
+    "domaine": "economie-entreprises",
+    "score": 95.0,
+    "medias": [
+     "20 Minutes",
+     "BFM",
+     "BFM TV",
+     "Challenges",
+     "Courrier international",
+     "Euractiv France",
+     "Euronews",
+     "La Libre",
+     "La Tribune",
+     "Le Monde",
+     "Libération",
+     "PhonAndroid",
+     "Presse-Citron",
+     "RFI",
+     "RTBF",
+     "Toute l'Europe"
+    ],
+    "liens": [
+     {
+      "source": "Le Monde",
+      "url": "https://www.lemonde.fr/economie/article/2026/12/10/euro-numerique-l-union-europeenne-ouvre-la-voie-au-lancement-du-concurrent-europeen-de-visa-et-mastercard_6820285_3234.html",
+      "titre": "Euro numérique : l’UE ouvre la voie au lancement du concurrent européen de Visa et Mastercard"
+     },
+     {
+      "source": "Libération",
+      "url": "https://www.liberation.fr/international/europe/feu-vert-a-la-creation-de-leuro-numerique-alternative-europeenne-a-visa-et-mastercard-20261210_7KUIQ7WN2VGWPKY3T5YHI2AYK4/",
+      "titre": "Feu vert à la création de l’euro numérique, alternative européenne à Visa et Mastercard"
+     },
+     {
+      "source": "RFI",
+      "url": "https://www.rfi.fr/fr/%C3%A9conomie/20261210-l-ue-donne-son-feu-vert-%C3%A0-la-cr%C3%A9ation-de-l-euro-num%C3%A9rique-alternative-europ%C3%A9enne-%C3%A0-visa-et-mastercard",
+      "titre": "L'UE donne son feu vert à la création de l'euro numérique, alternative européenne à Visa et Mastercard"
+     }
+    ],
+    "extraits": [
+     "Utilisable pour les paiements en ligne, en magasin ou entre particuliers à partir de 2029, l’euro numérique doit constituer une solution de remplacement européenne aux systèmes de paiement électroniques gérés par des opé",
+     "Les Etats membres et le Parlement européen annoncent ce jeudi 10 décembre avoir conclu un compromis pour un possible lancement en 2029.",
+     "Un accord a été trouvé, jeudi 10 décembre, au sein de l'Union européenne, ouvrant la voie au lancement en 2029 de l'euro numérique, version électronique de la monnaie unique portée par la BCE, qui offrira une alternative"
+    ],
+    "contexte": "Le 10 décembre 2026, les États membres et le Parlement européen ont annoncé un compromis ouvrant la voie au lancement de l'euro numérique en 2029.",
+    "recent": "2026-12-10T14:52:07+00:00",
+    "date": "2026-12-10",
+    "couverture": {
+     "etat": "file",
+     "date": null,
+     "titre": "Feu vert à l'euro numérique : l'UE peut-elle lancer une monnaie électronique d'ici 2029 et concurrencer Visa et Mastercard ?"
+    },
+    "note": 4,
+    "image": "https://img.lemde.fr/2026/12/10/903/0/5483/2741/644/322/60/0/ba553b0_upload-1-1cww2ilct980-afp-20261020-d3ug8kj-v3-highres-franceeupoliticsdiplomacyparliament.jpg",
+    "image_source": "Le Monde",
+    "importance": "haute",
+    "une": false,
+    "titre_fr": "Euro numérique : l'UE ouvre la voie au lancement du concurrent européen de Visa et Mastercard",
+    "en_clair": "L'Union européenne a trouvé un accord pour lancer l'euro numérique, une version électronique de la monnaie unique, à partir de 2029. Ce système de paiement offrira une alternative européenne aux géants Visa et Mastercard.",
+    "matiere_modele": "economie-entreprises",
+    "coherence": "da13112bf894",
+    "climat_ia": true,
+    "theme_v": 3,
+    "theme": "",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "en-israel-le-nouveau-premier-ministre-gadi-eisenkot-ouvre-la",
+    "titre": "En Israël, le nouveau Premier ministre Gadi Eisenkot ouvre la voie à une nouvelle ère",
+    "domaine": "international",
+    "score": 93.0,
+    "medias": [
+     "Al Jazeera",
+     "BBC",
+     "Channel NewsAsia",
+     "Deutsche Welle",
+     "Financial Times",
+     "Foreign Policy",
+     "France 24",
+     "Japan Times",
+     "Le Monde",
+     "Libération",
+     "NDTV",
+     "New York Times",
+     "Politis",
+     "RFI",
+     "The Hindu"
+    ],
+    "liens": [
+     {
+      "source": "Le Monde",
+      "url": "https://www.lemonde.fr/international/article/2026/12/11/nous-ne-pouvons-pas-changer-le-passe-ni-effacer-la-douleur-de-la-guerre-mais-nous-pouvons-ecrire-l-avenir-la-mission-reparation-de-gadi-eisenkot-quinzieme-premier-ministre-d-israel_6820444_3210.html",
+      "titre": "« Nous ne pouvons pas changer le passé, ni effacer la douleur de la guerre. Mais nous pouvons écrire l’avenir » : la mission réparation de Gadi Eisenkot, quinzième premier ministre d’Israël"
+     }
+    ],
+    "extraits": [
+     "Investi jeudi soir, le successeur de Benyamin Nétanyahou entend restaurer l’Etat de droit et privilégier la diplomatie pour redonner du crédit à Israël sur la scène internationale. Soucieux de lutter contre les fractures"
+    ],
+    "contexte": "Gadi Eisenkot a été investi Premier ministre d'Israël le 10 décembre 2026 par la Knesset, succédant à Benyamin Nétanyahou. Il a promis de restaurer l'État de droit et de privilégier la diplomatie pour redonner du crédit à Israël sur la scène internationale.",
+    "recent": "2026-12-11T08:56:33+05:30",
+    "date": "2026-12-11",
+    "couverture": {
+     "etat": "file",
+     "date": null,
+     "titre": "Gadi Eisenkot devient Premier ministre d'Israël : peut-il restaurer l'État de droit et la paix ?"
+    },
+    "note": 5,
+    "image": "https://img.lemde.fr/2026/12/10/500/0/6000/3000/644/322/60/0/624e940_ftp-1-e2oqrs8147ti-2026-12-10t162131z-713731354-rc225padxtf1-rtrmadp-3-israel-politics.JPG",
+    "image_source": "Le Monde",
+    "importance": "haute",
+    "une": false,
+    "titre_fr": "En Israël, le nouveau Premier ministre Gadi Eisenkot ouvre la voie à une nouvelle ère",
+    "en_clair": "Gadi Eisenkot a été investi comme quinzième Premier ministre d'Israël, succédant à Benyamin Nétanyahou. Il entend restaurer l'État de droit et privilégier la diplomatie pour redonner du crédit à Israël sur la scène internationale.",
+    "matiere_modele": "politique-institutions",
+    "coherence": "974ab7c10cec",
+    "climat_ia": true,
+    "theme_v": 3,
+    "theme": "Proche-Orient",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "devant-la-presse-russe-vladimir-poutine-refuse-de-donner-une",
+    "titre": "Devant la presse russe, Vladimir Poutine refuse de donner une date de fin de la guerre en Ukraine",
+    "domaine": "international",
+    "score": 93.0,
+    "medias": [
+     "Euractiv",
+     "Euronews",
+     "France Info",
+     "NPR",
+     "Nations unies",
+     "RTS",
+     "The Guardian",
+     "Washington Post"
+    ],
+    "liens": [
+     {
+      "source": "RTS (Suisse)",
+      "url": "https://www.rts.ch/info/monde/2026/article/guerre-en-ukraine-poutine-refuse-de-donner-une-date-de-fin-29444457.html?rts_source=rss_t",
+      "titre": "Devant la presse russe, Vladimir Poutine refuse de donner une date de fin de la guerre en Ukraine"
+     }
+    ],
+    "extraits": [
+     "Le champion olympique, candidat à la présidentielle, s'est exprimé sur X dans la foulée des déclarations du président russe lors de sa conférence de presse annuelle.",
+     "Face à la multiplication des attaques contre les navires et infrastructures portuaires en mer Noire, l'ONU explore la possibilité d’instaurer un mécanisme de sécurisation des échanges commerciaux des belligérants. Après",
+     "Vladimir Poutine a refusé jeudi de dire quand la guerre en Ukraine prendrait fin. Il a promis de poursuivre l'offensive et a vanté la puissance de l'arsenal nucléaire russe sur fond de tensions avec les Occidentaux, lors"
+    ],
+    "contexte": "",
+    "recent": "2026-12-11T00:57:18+01:00",
+    "date": "2026-12-11",
+    "couverture": {
+     "etat": "non",
+     "raison": "stock"
+    },
+    "note": 2,
+    "importance": "haute",
+    "une": false,
+    "titre_fr": "Devant la presse russe, Vladimir Poutine refuse de donner une date de fin de la guerre en Ukraine",
+    "en_clair": "Vladimir Poutine a refusé de dire quand la guerre en Ukraine prendra fin, promettant de poursuivre l'offensive. Il a également vanté la puissance de l'arsenal nucléaire russe, accentuant les tensions avec les Occidentaux.",
+    "matiere_modele": "international",
+    "coherence": "7cf66ec49b9d",
+    "climat": {
+     "sens": "off",
+     "portee": 1,
+     "facteur": "avis du modèle"
+    },
+    "climat_ia": true,
+    "theme_v": 3,
+    "theme": "Ukraine et Russie",
+    "theme_origine": "modele",
+    "image": "https://img.rts.ch/articles/2026/image/1f4105a5-29444489.image?w=1200&h=630",
+    "image_source": "RTS (Suisse)"
+   },
+   {
+    "id": "reseaux-sociaux-un-an-apres-les-resultats-mitiges-de-l-inter",
+    "titre": "Réseaux sociaux : un an après, les résultats mitigés de l'interdiction aux moins de 16 ans en Australie",
+    "domaine": "politique-institutions",
+    "score": 92.5,
+    "medias": [
+     "L'Express",
+     "Le Monde",
+     "Libération",
+     "Next",
+     "Usbek & Rica",
+     "ZDNet France"
+    ],
+    "liens": [
+     {
+      "source": "Le Monde",
+      "url": "https://www.lemonde.fr/pixels/article/2026/12/09/australie-tiktok-condamne-a-une-amende-pour-non-respect-de-la-loi-interdisant-les-reseaux-sociaux-aux-moins-de-16-ans_6819802_4408996.html",
+      "titre": "Australie : TikTok condamné à une amende pour non-respect de la loi interdisant les réseaux sociaux aux moins de 16 ans"
+     },
+     {
+      "source": "Libération",
+      "url": "https://www.liberation.fr/economie/economie-numerique/un-an-apres-linterdiction-des-reseaux-sociaux-aux-moins-de-16-ans-en-australie-un-bilan-plus-que-mitige-20261210_7K6VF4SE3FEK5EQJ2LGDKVH3UY/",
+      "titre": "Un an après l’interdiction des réseaux sociaux aux moins de 16 ans en Australie, un bilan plus que mitigé"
+     }
+    ],
+    "extraits": [
+     "Cette sanction, la première prononcée en vertu de cette législation, a été saluée par le premier ministre, Anthony Albanese, comme un « message clair » adressé aux géants de la technologie.",
+     "Une étude du régulateur australien montre que les mineurs ont continué d’accéder aux plateformes par divers moyens. TikTok s’est vu infliger une première amende, ce jeudi 10 décembre."
+    ],
+    "contexte": "Un an après l'entrée en vigueur de l'interdiction des réseaux sociaux aux moins de 16 ans en Australie, une étude du régulateur montre que les mineurs ont continué d'accéder aux plateformes par divers moyens.",
+    "recent": "2026-12-10T13:58:41+00:00",
+    "date": "2026-12-10",
+    "couverture": {
+     "etat": "non",
+     "raison": "theme"
+    },
+    "note": 3,
+    "image": "https://img.lemde.fr/2026/01/15/590/0/8070/4035/644/322/60/0/4b49564_ftp-1-vb6o2ekzzju2-2026-01-15t113147z-1832969275-rc2hdiaryhnx-rtrmadp-3-australia-socialmedia.JPG",
+    "image_source": "Le Monde",
+    "importance": "haute",
+    "une": false,
+    "titre_fr": "Réseaux sociaux : un an après, les résultats mitigés de l'interdiction aux moins de 16 ans en Australie",
+    "en_clair": "Un an après l'interdiction des réseaux sociaux aux moins de 16 ans en Australie, le bilan est mitigé : les mineurs continuent d'accéder aux plateformes. TikTok a reçu une première amende pour non-respect de la loi.",
+    "matiere_modele": "tech-numerique",
+    "coherence": "491317deae1d",
+    "theme_v": 3,
+    "theme": "",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "nasa-les-premieres-images-du-cosmos-capturees-par-le-nouveau",
+    "titre": "NASA : les premières images du cosmos capturées par le nouveau télescope Roman",
+    "domaine": "sciences-environnement",
+    "score": 85.5,
+    "medias": [
+     "El País",
+     "France Info",
+     "Le Monde",
+     "Libération",
+     "New York Times",
+     "Sciences et Avenir",
+     "Scientific American"
+    ],
+    "liens": [
+     {
+      "source": "Le Monde",
+      "url": "https://www.lemonde.fr/sciences/article/2026/12/08/la-nasa-devoile-les-premieres-images-impressionnantes-du-telescope-spatial-roman_6819465_1650684.html",
+      "titre": "La NASA dévoile les premières images impressionnantes du télescope spatial Roman"
+     },
+     {
+      "source": "Le Monde",
+      "url": "https://www.lemonde.fr/sciences/video/2026/12/08/nasa-les-premieres-images-du-cosmos-capturees-par-le-nouveau-telescope-roman_6819437_1650684.html",
+      "titre": "NASA : les premières images du cosmos capturées par le nouveau télescope Roman"
+     },
+     {
+      "source": "Libération",
+      "url": "https://www.liberation.fr/sciences/espace/captivant-et-magique-la-nasa-devoile-les-premieres-images-prises-par-son-nouveau-telescope-spatial-20261208_Z4KANCNYWZHRDKBRIBMZ25JSE4/",
+      "titre": "«Captivant» et «magique» : la Nasa dévoile les premières images prises par son nouveau télescope spatial"
+     }
+    ],
+    "extraits": [
+     "Les sept images publiées lundi, lors de la réunion annuelle de l’Union américaine de géophysique, montrent le potentiel unique du télescope.",
+     "L’appareil, envoyé dans l’espace le 30 août par l’agence spatiale américaine, doit notamment permettre de découvrir des dizaines de milliers d’objets célestes.",
+     "Publiés lundi 7 décembre par l’agence spatiale des Etats-Unis, ces clichés panoramiques du télescope «Nancy Grace Roman» illustrent l’étendue de son champ d’observation, bien supérieur à celui de Hubble."
+    ],
+    "contexte": "",
+    "recent": "2026-12-09T07:14:51+01:00",
+    "date": "2026-12-09",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait"
+    },
+    "note": 2,
+    "image": "https://img.lemde.fr/2026/12/08/522/0/1913/956/644/322/60/0/647139c_upload-1-1ptulznpdzfx-ne-buleuse-d-orion-1913x2000.jpg",
+    "image_source": "Le Monde",
+    "importance": "haute",
+    "une": false,
+    "titre_fr": "NASA : les premières images du cosmos capturées par le nouveau télescope Roman",
+    "en_clair": "La NASA a dévoilé les premières images du télescope spatial Roman, montrant un champ d'observation supérieur à celui de Hubble. Ces clichés illustrent le potentiel unique de l'appareil pour découvrir des dizaines de milliers d'objets célestes.",
+    "matiere_modele": "sciences-environnement",
+    "coherence": "dc8eec33ab2c",
+    "theme_v": 3,
+    "theme": "",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "s-korea-eyes-resuming-talks-with-u-s-on-nuclear-powered-subs",
+    "titre": "S. Korea eyes resuming talks with U.S. on nuclear-powered subs, nuclear pact early next year",
+    "domaine": "international",
+    "score": 84.2,
+    "medias": [
+     "Al Jazeera",
+     "Korea Times",
+     "The Diplomat",
+     "Yonhap"
+    ],
+    "liens": [
+     {
+      "source": "Al Jazeera",
+      "url": "https://www.aljazeera.com/news/2026/12/11/us-south-korea-agree-to-resume-nuclear-submarine-and-fuel-talks?traffic_source=rss",
+      "titre": "US, South Korea agree to resume nuclear submarine and fuel talks"
+     },
+     {
+      "source": "Yonhap (Corée du Sud)",
+      "url": "https://en.yna.co.kr/view/AEN20261211003100315",
+      "titre": "S. Korea eyes resuming talks with U.S. on nuclear-powered subs, nuclear pact early next year"
+     },
+     {
+      "source": "Yonhap (Corée du Sud)",
+      "url": "https://en.yna.co.kr/view/AEN20261211000352315",
+      "titre": "(LEAD) S. Korea, U.S. agree to resume nuclear-powered submarine talks; no tangible progress on U.S.-N. Korea dialogue: Seoul official"
+     }
+    ],
+    "extraits": [
+     "US and South Korea agree to revive stalled nuclear talks, six months after the first round of negotiations in Seoul.",
+     "SEOUL, Dec. 11 (Yonhap) -- South Korea is eyeing a resumption of consultations w...",
+     "WASHINGTON, Dec. 10 (Yonhap) -- South Korea and the United States have agreed to..."
+    ],
+    "contexte": "Le 10 décembre 2026, un responsable sud-coréen a annoncé que Séoul et Washington avaient convenu de reprendre rapidement les négociations sur les sous-marins à propulsion nucléaire et l'enrichissement du combustible nucléaire.",
+    "recent": "2026-12-11T03:57:03+00:00",
+    "date": "2026-12-11",
+    "couverture": {
+     "etat": "non",
+     "raison": "stock"
+    },
+    "note": 3,
+    "image": "https://img.yna.co.kr/etc/inner/EN/2026/12/11/AEN20261211003100315_02_i_P2.jpg",
+    "image_source": "Yonhap (Corée du Sud)",
+    "importance": "haute",
+    "une": false,
+    "titre_fr": "La Corée du Sud et les États-Unis s'accordent pour reprendre les discussions sur les sous-marins nucléaires",
+    "en_clair": "Séoul et Washington ont convenu de relancer les négociations sur les sous-marins à propulsion nucléaire et les accords nucléaires. Aucun progrès tangible n'a été annoncé sur le dialogue avec la Corée du Nord.",
+    "matiere_modele": "international",
+    "coherence": "d99cecee7585",
+    "climat_ia": true,
+    "theme_v": 3,
+    "theme": "",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "crise-migratoire-a-ceuta-l-espagne-suspecte-une-partie-du-go",
+    "titre": "Crise migratoire à Ceuta : l'Espagne suspecte une partie du gouvernement marocain d'être impliquée",
+    "domaine": "international",
+    "score": 81.3,
+    "medias": [
+     "Euronews",
+     "France 24",
+     "France Culture",
+     "Libération",
+     "RFI"
+    ],
+    "liens": [
+     {
+      "source": "Libération",
+      "url": "https://www.liberation.fr/international/europe/crise-migratoire-de-ceuta-la-police-espagnole-soupconne-limplication-dune-partie-du-gouvernement-marocain-20261210_3YDTLM4EFRG57BCA3OBFVLBW6M/",
+      "titre": "Crise migratoire de Ceuta : la police espagnole soupçonne l’implication «d’une partie du gouvernement marocain»"
+     },
+     {
+      "source": "France 24",
+      "url": "https://www.france24.com/fr/afrique/20261210-crise-migratpoire-ceuta-espagne-suspecte-partie-gouvernement-marocain-impliqu%C3%A9",
+      "titre": "Crise migratoire à Ceuta : l'Espagne suspecte une partie du gouvernement marocain d'être impliquée"
+     },
+     {
+      "source": "RFI",
+      "url": "https://www.rfi.fr/fr/afrique/20261210-la-police-espagnole-pointe-l-implication-du-maroc-dans-la-crise-migratoire-de-ceuta",
+      "titre": "La police espagnole pointe l'implication du Maroc dans la crise migratoire de Ceuta"
+     }
+    ],
+    "extraits": [
+     "Les investigations espagnoles font apparaître une intervention qui «aurait délibérément provoqué ou exploité la crise» de cet été. Des milliers de personnes avaient pénétré de force l’enclave espagnole, et plusieurs diza",
+     "Un rapport de la police espagnole affirme qu'\"une partie du gouvernement marocain aurait délibérément provoqué ou exploité la crise\" de cet été à Ceuta, durant laquelle plus de 70 000 migrants étaient entrés de force dan",
+     "Le rôle du Maroc de nouveau pointé du doigt dans la crise migratoire de Ceuta. Fin juillet, en l'espace de deux jours et selon les chiffres de Madrid, entre 75 000 et 85 000 migrants ont franchi illégalement la frontière"
+    ],
+    "contexte": "Fin juillet 2026, entre 75 000 et 85 000 migrants ont franchi illégalement la frontière de Ceuta, enclave espagnole au Maroc.",
+    "recent": "2026-12-10T20:20:21+00:00",
+    "date": "2026-12-10",
+    "couverture": {
+     "etat": "file",
+     "date": null,
+     "titre": "L'Espagne accuse le Maroc d'avoir provoqué la crise migratoire de Ceuta : quelles suites ?"
+    },
+    "note": 4,
+    "image": "https://s.france24.com/media/display/0cf6d932-a517-11f1-b815-005056bfb2b6/w:1024/p:16x9/AP26233420530465.jpg",
+    "image_source": "France 24",
+    "importance": "haute",
+    "une": false,
+    "coherence": "5a4bbd5d4426",
+    "en_clair": "Les investigations espagnoles font apparaître une intervention qui «aurait délibérément provoqué ou exploité la crise» de cet été.",
+    "resume_source": true,
+    "theme_v": 3,
+    "theme": "",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "huang-says-nvidia-will-overhaul-chip-sales-model-amid-smuggl",
+    "titre": "Huang says Nvidia will overhaul chip sales model amid smuggling concerns",
+    "domaine": "economie-entreprises",
+    "score": 80.0,
+    "medias": [
+     "Asia Times",
+     "BBC",
+     "Business Insider",
+     "Gizmodo",
+     "Hindustan Times",
+     "Japan Times",
+     "The Globe and Mail",
+     "The Guardian",
+     "The Verge",
+     "Wired"
+    ],
+    "liens": [
+     {
+      "source": "BBC News",
+      "url": "https://www.bbc.co.uk/news/articles/cmglr31p7w87o?at_medium=RSS&at_campaign=rss",
+      "titre": "Huang says Nvidia will overhaul chip sales model amid smuggling concerns"
+     },
+     {
+      "source": "The Globe and Mail (Canada)",
+      "url": "https://www.theglobeandmail.com/world/video-senators-batter-nvidia-ceo-jensen-huang-in-hearing-on-ties-to-china/",
+      "titre": "Senators batter Nvidia CEO Jensen Huang in hearing on ties to China, affair, Trump's investments"
+     },
+     {
+      "source": "The Guardian",
+      "url": "https://www.theguardian.com/technology/2026/dec/10/jensen-huang-testify-house-intelligence-committee",
+      "titre": "Jensen Huang expresses regret in testimony before House intelligence committee"
+     }
+    ],
+    "extraits": [
+     "Huang's remarks to US lawmakers come just days after he admitted that the firm's AI chips were smuggled into China, fuelling concerns over national security."
+    ],
+    "contexte": "Jensen Huang, PDG de Nvidia, a admis que des puces d'IA de l'entreprise étaient passées en contrebande en Chine, suscitant des inquiétudes de sécurité nationale.",
+    "recent": "2026-12-11T02:42:20+00:00",
+    "date": "2026-12-11",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait"
+    },
+    "note": 4,
+    "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/b6f5/live/64cd4970-f4d6-11f1-9160-45f9eb3457b6.jpg",
+    "image_source": "BBC News",
+    "importance": "haute",
+    "une": false,
+    "titre_fr": "Nvidia va revoir son modèle de vente de puces face aux inquiétudes sur la contrebande",
+    "en_clair": "Le patron de Nvidia a annoncé une refonte du modèle de vente de ses puces, après avoir admis que ses puces d'IA étaient introduites en contrebande en Chine. Cette décision vise à répondre aux préoccupations de sécurité nationale des législateurs américains.",
+    "matiere_modele": "tech-numerique",
+    "coherence": "a6c78edba6e2",
+    "climat_ia": true,
+    "theme_v": 3,
+    "theme": "Intelligence artificielle",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "don-mclean-le-chanteur-du-tube-american-pie-est-mort-a-l-age",
+    "titre": "Don McLean, le chanteur du tube \"American Pie\", est mort à l'âge de 81 ans",
+    "domaine": "culture-divertissement",
+    "score": 80.0,
+    "medias": [
+     "BBC",
+     "BFM TV",
+     "Channel NewsAsia",
+     "Deutsche Welle",
+     "La Libre",
+     "Le Monde",
+     "NDTV",
+     "New York Times",
+     "Pitchfork",
+     "RTE",
+     "Radio-Canada",
+     "Rappler",
+     "Rolling Stone",
+     "South China Morning Post",
+     "The Globe and Mail"
+    ],
+    "liens": [
+     {
+      "source": "BBC News",
+      "url": "https://www.bbc.co.uk/news/articles/cmregl3w379wo?at_medium=RSS&at_campaign=rss",
+      "titre": "Don McLean, singer of American Pie, dies at 81"
+     },
+     {
+      "source": "BBC World",
+      "url": "https://www.bbc.co.uk/news/videos/c95y1zjd23r0o?at_medium=RSS&at_campaign=rss",
+      "titre": "Looking back at the career of American Pie singer Don McLean"
+     },
+     {
+      "source": "Deutsche Welle",
+      "url": "https://www.dw.com/en/american-pie-singer-songwriter-don-mclean-dies-at-81/a-80195650?maca=en-rss-en-all-1573-rdf",
+      "titre": "'American Pie' singer-songwriter Don McLean dies at 81"
+     }
+    ],
+    "extraits": [
+     "US folk singer Don McLean, whose songs include the 1971 hit American Pie, has died aged 81.",
+     "A plane crash that killed three rock 'n' roll stars inspired a song that generations would sing together. Don McLean, who turned that loss into the nearly nine-minute hit \"American Pie,\" has died at the age of 81."
+    ],
+    "contexte": "",
+    "recent": "2026-12-11T10:39:38+08:00",
+    "date": "2026-12-11",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait"
+    },
+    "note": 2,
+    "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/ac6b/live/373840a0-f4fe-11f1-822d-57100dd59d2c.jpg",
+    "image_source": "BBC News",
+    "importance": "haute",
+    "une": false,
+    "domaine_revu": true,
+    "titre_fr": "Don McLean, chanteur du tube « American Pie », est mort à 81 ans",
+    "en_clair": "Le chanteur folk américain Don McLean, connu pour son tube de 1971 « American Pie », est décédé à l'âge de 81 ans. La chanson, inspirée par un accident d'avion, est devenue un classique.",
+    "matiere_modele": "culture-divertissement",
+    "coherence": "d11a419d7ca8",
+    "theme_v": 3,
+    "theme": "Musique",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "le-patron-d-anthropic-dario-amodei-sacre-personnalite-de-l-a",
+    "titre": "Le patron d’Anthropic, Dario Amodei, sacré «personnalité de l’année» par le magazine Time",
+    "domaine": "sciences-environnement",
+    "score": 80.0,
+    "medias": [
+     "Courrier international",
+     "Dawn",
+     "Euronews",
+     "France 24",
+     "Le Monde",
+     "Libération",
+     "RTE",
+     "Radio-Canada",
+     "The Globe and Mail",
+     "The Guardian",
+     "The Hindu"
+    ],
+    "liens": [
+     {
+      "source": "Le Monde",
+      "url": "https://www.lemonde.fr/international/article/2026/12/10/dario-amodei-patron-d-anthropic-nomme-personnalite-de-l-annee-par-le-magazine-time_6820343_3210.html",
+      "titre": "Dario Amodei, patron d’Anthropic, nommé « personnalité de l’année » par le magazine « Time »"
+     },
+     {
+      "source": "Libération",
+      "url": "https://www.liberation.fr/economie/medias/le-patron-danthropic-dario-amodei-sacre-personnalite-de-lannee-par-le-magazine-time-20261210_6K3UYVRK5VGWXIPVDMY2MJAMAU/",
+      "titre": "Le patron d’Anthropic, Dario Amodei, sacré «personnalité de l’année» par le magazine Time"
+     }
+    ],
+    "extraits": [
+     "Le magazine américain estime que le cofondateur de l’une des plus grandes entreprises d’intelligence artificielle (IA) du monde est « l’artisan » d’un « moment vertigineux », que constitue l’augmentation rapide des capac",
+     "Le géant de la tech, distingué par le magazine américain ce jeudi 10 décembre, est favorable au ralentissement de la course effrénée à l’intelligence artificielle et plaide pour «une pause véritablement mondiale, vérifia"
+    ],
+    "contexte": "",
+    "recent": "2026-12-11T00:56:22+00:00",
+    "date": "2026-12-11",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait"
+    },
+    "note": 2,
+    "image": "https://img.lemde.fr/2026/12/10/273/0/903/452/644/322/60/0/0667155_ftp-1-acuwa0ojzaes-afp-e24e4nq.jpg",
+    "image_source": "Le Monde",
+    "importance": "haute",
+    "une": false,
+    "titre_fr": "Dario Amodei, patron d'Anthropic, sacré « personnalité de l'année » par Time",
+    "en_clair": "Le magazine Time a nommé Dario Amodei, cofondateur d'Anthropic, « personnalité de l'année ». Cette distinction souligne l'importance croissante de l'intelligence artificielle et des débats sur son encadrement.",
+    "matiere_modele": "tech-numerique",
+    "coherence": "5ed680bd7914",
+    "theme_v": 3,
+    "theme": "Intelligence artificielle",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "twin-drone-attacks-in-colombia-signal-growing-targeting-of-c",
+    "titre": "Twin Drone Attacks in Colombia Signal Growing Targeting of Cities",
+    "domaine": "international",
+    "score": 80.0,
+    "medias": [
+     "BBC",
+     "Buenos Aires Times",
+     "New York Times",
+     "Straits Times",
+     "The Guardian",
+     "Washington Post"
+    ],
+    "liens": [
+     {
+      "source": "BBC World",
+      "url": "https://www.bbc.co.uk/news/articles/cmjwjg0w0d3jo?at_medium=RSS&at_campaign=rss",
+      "titre": "Colombian president says his helicopter was targeted in drone attack that killed woman"
+     },
+     {
+      "source": "The Guardian",
+      "url": "https://www.theguardian.com/world/2026/dec/10/colombia-president-says-his-helicopter-targeted-in-drone-attack",
+      "titre": "Colombia president says his helicopter targeted in drone attack"
+     },
+     {
+      "source": "New York Times",
+      "url": "https://www.nytimes.com/2026/12/10/world/americas/drone-attacks-colombia-pasto-catatumbo.html",
+      "titre": "Twin Drone Attacks in Colombia Signal Growing Targeting of Cities"
+     }
+    ],
+    "extraits": [
+     "A woman was killed when a drone crashed into a house in what President Abelardo de la Espriella called a \"terrorist attack\".",
+     "One woman killed in incident that Abelardo de la Espriella called a ‘terrorist attack’ in the city of Pasto Colombia’s president, Abelardo de la Espriella, claimed on Wednesday that his helicopter had been the target of",
+     "Cheap explosive drones, once concentrated on rural battlefields, are increasingly threatening civilians in cities and towns."
+    ],
+    "contexte": "",
+    "recent": "2026-12-11T07:45:24+08:00",
+    "date": "2026-12-11",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait"
+    },
+    "note": 4,
+    "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/9633/live/056ed9d0-f45e-11f1-bb58-1d779548f79d.jpg",
+    "image_source": "BBC World",
+    "importance": "haute",
+    "une": false,
+    "titre_fr": "Double attaque de drones en Colombie : les villes de plus en plus ciblées",
+    "en_clair": "Deux attaques de drones ont visé des villes colombiennes, tuant une femme et visant l'hélicoptère du président. Ces incidents montrent que les drones explosifs bon marché, autrefois cantonnés aux zones rurales, menacent désormais les civils en zone urbaine.",
+    "matiere_modele": "international",
+    "coherence": "fbca97d079e1",
+    "climat": {
+     "sens": "off",
+     "portee": 2,
+     "facteur": "avis du modèle"
+    },
+    "climat_ia": true,
+    "theme_v": 3,
+    "theme": "",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "completement-abasourdi-le-vendeur-de-la-revenge-dress-de-lad",
+    "titre": "«Complètement abasourdi» : le vendeur de la revenge dress de Lady Diana est stupéfait de ce nouveau record",
+    "domaine": "culture-divertissement",
+    "score": 80.0,
+    "medias": [
+     "BBC",
+     "Business Insider",
+     "France 24",
+     "NPR",
+     "The Globe and Mail",
+     "The Guardian"
+    ],
+    "liens": [
+     {
+      "source": "France 24",
+      "url": "https://www.france24.com/fr/vid%C3%A9o/20261209-la-mythique-revenge-dress-de-la-princesse-diana-aux-ench%C3%A8res",
+      "titre": "La mythique \"Revenge dress\" de la princesse Diana aux enchères"
+     },
+     {
+      "source": "BBC News",
+      "url": "https://www.bbc.co.uk/news/articles/c3x29kng1j7vo?at_medium=RSS&at_campaign=rss",
+      "titre": "Buyer of Princess Diana's 'revenge dress' revealed"
+     }
+    ],
+    "extraits": [
+     "Parmi les tenues les plus iconiques de Lady Diana, la célèbre « Revenge Dress » s’apprête à changer de mains. Portée en 1994, le soir même où le prince Charles reconnaissait publiquement son infidélité, cette robe devenu",
+     "The buyer plans to display the iconic dress that Princess Diana wore in 1994 as part of an exhibit in Paris next summer."
+    ],
+    "contexte": "",
+    "recent": "2026-12-10T21:05:53+00:00",
+    "date": "2026-12-10",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait"
+    },
+    "note": 1,
+    "image": "https://s.france24.com/media/display/2eec9872-f3bb-11f1-8886-7347ce762d59/w:1024/p:16x9/FR-20261209-082544-082659-CS.jpg",
+    "image_source": "France 24",
+    "importance": "haute",
+    "une": false,
+    "domaine_revu": true,
+    "titre_fr": "Le vendeur de la « revenge dress » de Lady Diana stupéfait par un nouveau record",
+    "en_clair": "La célèbre robe « Revenge Dress » de la princesse Diana a été vendue aux enchères, battant un nouveau record. L'acheteur prévoit de l'exposer à Paris l'été prochain, perpétuant ainsi la mémoire de ce moment iconique.",
+    "matiere_modele": "culture-divertissement",
+    "coherence": "d980361ba8a8",
+    "doublon_de": "la-revenge-dress-de-diana-a-ete-vendue-aux-encheres-pour-une",
+    "theme_v": 3,
+    "theme": "",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "quand-ginette-kolinka-rescapee-d-auschwitz-partageait-son-hi",
+    "titre": "Quand Ginette Kolinka, rescapée d’Auschwitz, partageait son histoire au Papotin",
+    "domaine": "politique-institutions",
+    "score": 80.0,
+    "medias": [
+     "France 24",
+     "Le Nouvel Obs",
+     "New York Times",
+     "Public Sénat",
+     "RTBF",
+     "RTS"
+    ],
+    "liens": [
+     {
+      "source": "France 24",
+      "url": "https://www.france24.com/fr/vid%C3%A9o/20261210-ginnette-kolinka-survivante-d-auschwitz-t%C3%A9moigne",
+      "titre": "Ginette Kolinka, survivante d'Auschwitz, témoigne"
+     },
+     {
+      "source": "Le Nouvel Obs",
+      "url": "https://www.nouvelobs.com/idees/20261210.OBS195879/ce-que-m-avait-raconte-ginette-kolinka-rescapee-d-auschwitz.html",
+      "titre": "Ce que m’avait raconté Ginette Kolinka, rescapée d’Auschwitz…"
+     },
+     {
+      "source": "Le Nouvel Obs",
+      "url": "https://www.nouvelobs.com/histoire/20261210.OBS192616/quand-ginette-kolinka-et-esther-dzik-senot-temoignaient-de-l-urgence-de-laisser-une-trace-apres-auschwitz.html",
+      "titre": "Quand Ginette Kolinka et Esther Dzik-Senot témoignaient de l’« urgence de laisser une trace » après Auschwitz"
+     }
+    ],
+    "extraits": [
+     "À l’occasion de la disparition de Ginette Kolinka, rescapée de la Shoah, à l’âge de 101 ans, France 24 rediffuse cette vidéo réalisée en janvier 2025 par nos journalistes Stéphanie Trouillard et Claire Paccalin, qui avai",
+     "En 2025, « le Nouvel Obs » avait rencontré Ginette Kolinka, rescapée d’Auschwitz, dans sa chambre aux Invalides. Elle s’est éteinte ce 9 décembre 2026. Nous lui rendons hommage.",
+     "Ginette Kolinka, l’une des dernières survivantes du camp d’extermination d’Auschwitz-Birkenau, est décédée le 9 décembre 2026 à l’âge de 101 ans. En janvier 2025, à l’occasion de la commémoration des 80 ans de la libérat"
+    ],
+    "contexte": "",
+    "recent": "2026-12-10T19:47:18+00:00",
+    "date": "2026-12-10",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait"
+    },
+    "note": 2,
+    "image": "https://s.france24.com/media/display/838488fa-f4b9-11f1-aa88-79671445f994/w:1024/p:16x9/Capture-d-e%CC%81cran-2026-12-10-a%CC%80-17-47-12.png",
+    "image_source": "France 24",
+    "importance": "haute",
+    "une": false,
+    "titre_fr": "Ginette Kolinka, rescapée d'Auschwitz, est morte à 101 ans",
+    "en_clair": "Ginette Kolinka, l'une des dernières survivantes d'Auschwitz, est décédée à l'âge de 101 ans. Son témoignage restait essentiel pour transmettre la mémoire de la Shoah aux générations futures.",
+    "matiere_modele": "culture-divertissement",
+    "coherence": "baab4ea5032f",
+    "doublon_de": "ginette-kolinka-survivante-du-camp-d-extermination-d-auschwi",
+    "theme_v": 3,
+    "theme": "",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "soudan-les-etats-unis-accentuent-la-pression-sur-les-bellige",
+    "titre": "Soudan: les États-Unis accentuent la pression sur les belligérants",
+    "domaine": "international",
+    "score": 79.2,
+    "medias": [
+     "FrenchWeb",
+     "Jeune Afrique",
+     "Les Crises",
+     "RFI"
+    ],
+    "liens": [
+     {
+      "source": "RFI",
+      "url": "https://www.rfi.fr/fr/afrique/20261210-soudan-les-%C3%A9tats-unis-accentuent-la-pression-sur-les-bellig%C3%A9rants",
+      "titre": "Soudan: les États-Unis accentuent la pression sur les belligérants"
+     }
+    ],
+    "extraits": [
+     "Les États-Unis souhaitent obtenir un cessez-le-feu de 90 jours afin de permettre l'acheminement de l’aide humanitaire à une population en proie à une guerre atroce qui dure depuis plus de 43 mois. Le secrétaire d'État am",
+     "Les députés disposeront d’un délai limité après les élections de mi-mandat pour soumettre une résolution au vote. Cela dit, les conditions posées par Trump lui-même pourraient bien faire capoter l’accord de toute façon."
+    ],
+    "contexte": "La guerre au Soudan dure depuis plus de 43 mois. Les États-Unis souhaitent obtenir un cessez-le-feu de 90 jours pour permettre l'acheminement de l'aide humanitaire à une population en proie à une guerre atroce.",
+    "recent": "2026-12-10T15:53:55+00:00",
+    "date": "2026-12-10",
+    "couverture": {
+     "etat": "file",
+     "date": null,
+     "titre": "Les États-Unis veulent un cessez-le-feu de 90 jours au Soudan : les belligérants vont-ils céder ?"
+    },
+    "note": 4,
+    "image": "https://s.rfi.fr/media/display/a0339034-f4b1-11f1-9f79-f11af202405b/w:1024/p:16x9/AP26343765905480.jpg",
+    "image_source": "RFI",
+    "importance": "haute",
+    "une": false,
+    "coherence": "e7e267fe2f6e",
+    "en_clair": "Les États-Unis souhaitent obtenir un cessez-le-feu de 90 jours afin de permettre l'acheminement de l’aide humanitaire à une population en proie à une guerre atroce qui dure depuis plus de 43 mois.",
+    "resume_source": true,
+    "climat_ia": true,
+    "theme_v": 3,
+    "theme": "",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "syrie-deux-ans-apres-la-chute-de-bachar-el-assad-les-attente",
+    "titre": "Syrie: deux ans après la chute de Bachar el-Assad, les attentes de justice et de reconstruction restent immenses",
+    "domaine": "international",
+    "score": 77.8,
+    "medias": [
+     "Le Figaro",
+     "Le Nouvel Obs",
+     "Nations unies",
+     "RFI",
+     "RTS"
+    ],
+    "liens": [
+     {
+      "source": "Le Figaro",
+      "url": "https://www.lefigaro.fr/international/les-autorites-n-ont-pas-confiance-en-la-societe-civile-deux-ans-apres-la-chute-de-bachar-el-assad-la-revolution-n-est-pas-terminee-en-syrie-20261208",
+      "titre": "« Les autorités n’ont pas confiance en la société civile » : deux ans après la chute de Bachar el-Assad, la révolution n’est pas terminée en Syrie"
+     },
+     {
+      "source": "RFI",
+      "url": "https://www.rfi.fr/fr/moyen-orient/20261208-syrie-deux-ans-apr%C3%A8s-la-chute-de-bachar-al-assad-les-attentes-de-justice-et-de-reconstruction-restent-immenses",
+      "titre": "Syrie: deux ans après la chute de Bachar el-Assad, les attentes de justice et de reconstruction restent immenses"
+     },
+     {
+      "source": "Le Nouvel Obs",
+      "url": "https://www.nouvelobs.comhttps://www.nouvelobs.com/videos/xc3mwde.DMT/je-devrais-etre-mort-le-retour-en-syrie-du-pianiste-de-yarmouk-deux-ans-apres-la-chute-de-bachar-al-assad.html",
+      "titre": "\"Je devrais être mort\" : le retour en Syrie du \"pianiste de Yarmouk\", deux ans après la chute de Bachar al-Assad"
+     }
+    ],
+    "extraits": [
+     "REPORTAGE - S’il est parvenu à ramener la sécurité et à rendre aux Syriens leurs libertés, Ahmed al-Charaa est critiqué pour sa gouvernance qui ne répond plus aux exigences du peuple.",
+     "En Syrie, deux ans après la chute du régime de Bachar el-Assad, les chantiers restent nombreux. Si les premiers procès de responsables de l’ancien régime se sont ouverts, près de 300 000 personnes seraient toujours porté",
+     "Le pianiste Aeham Ahmad, qui avait pris la route de l’exil en 2015, est revenu sur les traces de son passé dans le grand camp de réfugiés palestiniens du sud de Damas, Yarmouk, avant de donner son premier concert dans la"
+    ],
+    "contexte": "Deux ans après la chute du régime de Bachar el-Assad, les chantiers restent nombreux. Les premiers procès de responsables de l'ancien régime se sont ouverts, mais près de 300 000 personnes sont toujours portées disparues.",
+    "recent": "2026-12-08T21:30:00+01:00",
+    "date": "2026-12-08",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait"
+    },
+    "note": 4,
+    "image": "https://i.f1g.fr/media/cms/3000x2001_crop/2026/12/08/74b0665e02679e15fe3049945a4f695de7bd404e637e678f3e1937598059edc4.jpg",
+    "image_source": "Le Figaro",
+    "importance": "haute",
+    "une": false,
+    "titre_fr": "Syrie : deux ans après la chute de Bachar el-Assad, les attentes de justice et reconstruction restent immenses",
+    "en_clair": "Deux ans après la chute du régime, la Syrie reste confrontée à d'immenses défis de justice et de reconstruction. Si la sécurité est revenue, la gouvernance actuelle est critiquée et des milliers de personnes sont toujours portées disparues.",
+    "matiere_modele": "international",
+    "coherence": "c445eb9fea80",
+    "doublon_de": "les-espoirs-des-syriens-pour-leur-pays-deux-ans-apres-la-chu",
+    "theme_v": 3,
+    "theme": "Proche-Orient",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "china-s-war-on-fake-goods-takes-a-twist-now-it-hunts-those-e",
+    "titre": "China’s War on Fake Goods Takes a Twist: Now It Hunts Those Exposing Them",
+    "domaine": "international",
+    "score": 77.5,
+    "medias": [
+     "Asia Times",
+     "Hindustan Times",
+     "Wall Street Journal"
+    ],
+    "liens": [
+     {
+      "source": "Wall Street Journal",
+      "url": "https://www.wsj.com/world/china/chinas-war-on-fake-goods-takes-a-twist-now-it-hunts-those-exposing-them-d3ed86ce?mod=rss_worldnews",
+      "titre": "China’s War on Fake Goods Takes a Twist: Now It Hunts Those Exposing Them"
+     },
+     {
+      "source": "Hindustan Times",
+      "url": "https://www.hindustantimes.com/world-news/chinas-war-on-fake-goods-takes-a-twist-now-it-hunts-those-exposing-them-101796958857006.html",
+      "titre": "China’s War on Fake Goods Takes a Twist: Now It Hunts Those Exposing Them"
+     }
+    ],
+    "extraits": [
+     "Beijing accuses professional fake-busters of extortion and “provoking trouble,” while the U.S. had complained about a rising tide of counterfeits.",
+     "At China’s Zhuhai Airshow this week, a J-35A stealth fighter appeared in a static display for the first time while Chinese-made drones, electronic-warfare aircraft, robots and naval systems filled the exhibition halls fo"
+    ],
+    "contexte": "",
+    "recent": "2026-12-11T08:46:46+05:30",
+    "date": "2026-12-11",
+    "couverture": {
+     "etat": "non",
+     "raison": "stock"
+    },
+    "note": 2,
+    "image": "https://images.wsj.net/im-87556004",
+    "image_source": "Wall Street Journal",
+    "importance": "normale",
+    "une": false,
+    "titre_fr": "Chine : la guerre contre les contrefaçons se retourne contre ceux qui les dénoncent",
+    "en_clair": "La Chine accuse désormais les professionnels de la lutte anti-contrefaçon d'extorsion et de provocation. Ce revirement intervient alors que les États-Unis se plaignaient de la montée des contrefaçons.",
+    "matiere_modele": "economie-entreprises",
+    "coherence": "c67322931909",
+    "climat": {
+     "sens": "off",
+     "portee": 1,
+     "facteur": "avis du modèle"
+    },
+    "climat_ia": true,
+    "theme_v": 3,
+    "theme": "",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "what-can-germany-s-far-right-afd-do-with-its-new-power-in-ea",
+    "titre": "What can Germany's far-right AfD do with its new power in east?",
+    "domaine": "international",
+    "score": 77.5,
+    "medias": [
+     "BBC",
+     "Deutsche Welle",
+     "The Conversation"
+    ],
+    "liens": [
+     {
+      "source": "The Conversation Europe",
+      "url": "https://theconversation.com/afd-takes-power-in-saxony-anhalt-heres-what-first-far-right-victory-since-1945-means-for-germany-and-europe-298644",
+      "titre": "AfD takes power in Saxony-Anhalt: here’s what first far-right victory since 1945 means for Germany and Europe"
+     },
+     {
+      "source": "BBC World",
+      "url": "https://www.bbc.co.uk/news/articles/cm2d92w5ze3do?at_medium=RSS&at_campaign=rss",
+      "titre": "What can Germany's far-right AfD do with its new power in east?"
+     },
+     {
+      "source": "Deutsche Welle",
+      "url": "https://www.dw.com/en/afd-in-saxony-anhalt-how-far-right-is-the-new-government/a-80183494?maca=en-rss-en-all-1573-rdf",
+      "titre": "AfD in Saxony-Anhalt: How far-right is the new government?"
+     }
+    ],
+    "extraits": [
+     "The election of an Alternative für Deutschland government in Saxony-Anhalt a watershed moment for German politics.",
+     "The AfD has spelt out its plans in a lengthy manifesto as well as a 100-day action plan for government.",
+     "The AfD has appointed an all-male cabinet for Saxony-Anhalt. Several of the new state ministers have neo-Nazi backgrounds or stand accused of having had ties to far-right extremist groups in the past."
+    ],
+    "contexte": "L'AfD a remporté les élections en Saxe-Anhalt, formant le premier gouvernement d'extrême droite dans un Land allemand depuis 1945. Le parti a un programme détaillé et un plan d'action de 100 jours.",
+    "recent": "2026-12-10T16:12:12+00:00",
+    "date": "2026-12-10",
+    "couverture": {
+     "etat": "prevu",
+     "date": "2026-12-14",
+     "titre": "L'extrême droite allemande prend le pouvoir dans un Land : quel impact sur le pays et l'Europe ?"
+    },
+    "note": 4,
+    "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/278e/live/3f9cd330-f3f7-11f1-a443-271e54337b63.jpg",
+    "image_source": "BBC World",
+    "importance": "haute",
+    "une": false,
+    "titre_fr": "Allemagne : que peut faire l'extrême droite AfD avec son nouveau pouvoir dans l'Est ?",
+    "en_clair": "Le parti d'extrême droite AfD a pris le pouvoir en Saxe-Anhalt, une première depuis 1945. Ce gouvernement a présenté un programme de 100 jours et nommé un cabinet exclusivement masculin, dont plusieurs ministres ont des liens avec l'extrême droite.",
+    "matiere_modele": "politique-institutions",
+    "coherence": "e38fb6c68108",
+    "climat": {
+     "sens": "off",
+     "portee": 1,
+     "facteur": "avis du modèle"
+    },
+    "climat_ia": true,
+    "theme_v": 3,
+    "theme": "Extrême droite en Europe",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "data-centers-sept-questions-sur-ces-infrastructures-qui-se-m",
+    "titre": "Data centers : sept questions sur ces infrastructures qui se multiplient en France",
+    "domaine": "sciences-environnement",
+    "score": 75.0,
+    "medias": [
+     "Hacker News",
+     "Jacobin",
+     "Le Monde"
+    ],
+    "liens": [
+     {
+      "source": "Le Monde",
+      "url": "https://www.lemonde.fr/les-decodeurs/article/2026/12/03/data-centers-sept-questions-sur-ces-infrastructures-qui-se-multiplient-en-france_6817820_4355771.html",
+      "titre": "Data centers : sept questions sur ces infrastructures qui se multiplient en France"
+     },
+     {
+      "source": "Le Monde",
+      "url": "https://www.lemonde.fr/comprendre-en-3-minutes/video/2026/12/04/quel-est-l-impact-ecologique-des-data-centers-comprendre-en-trois-minutes_6818182_6176283.html",
+      "titre": "Quel est l’impact écologique des data centers ? Comprendre en trois minutes"
+     }
+    ],
+    "extraits": [
+     "« Black-out : la face cachée des data centers » (3/5). Qui possède les centres de données ? Quels sont leurs impacts sur l’environnement ? Voici ce qu’il faut savoir pour comprendre les débats autour de ces infrastructur",
+     "La France compte 343 centres de données et projette d’en faire construire 82 nouveaux, d’après une enquête du « Monde » menée avec Investigate Europe, Hubblo et Data for Good. De nouvelles constructions qui interrogent s"
+    ],
+    "contexte": "",
+    "recent": "2026-12-10T21:16:05+00:00",
+    "date": "2026-12-10",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait"
+    },
+    "note": 2,
+    "image": "https://img.lemde.fr/2026/12/02/250/0/3000/1500/644/322/60/0/32cd9b2_upload-1-f9d3bshhfqzo-papier-28.jpg",
+    "image_source": "Le Monde",
+    "importance": "normale",
+    "une": false,
+    "titre_fr": "Data centers : sept questions sur ces infrastructures qui se multiplient en France",
+    "en_clair": "La France compte 343 centres de données et prévoit d'en construire 82 nouveaux. Cette multiplication interroge sur leur impact écologique et leur gouvernance.",
+    "matiere_modele": "sciences-environnement",
+    "coherence": "fe510b715b76",
+    "theme_v": 3,
+    "theme": "Intelligence artificielle",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "trump-says-he-spoke-to-xi-about-killing-of-chinese-immigrant",
+    "titre": "Trump says he spoke to Xi about killing of Chinese immigrant chef",
+    "domaine": "international",
+    "score": 73.3,
+    "medias": [
+     "Hindustan Times",
+     "Japan Times",
+     "Korea Times",
+     "The Globe and Mail",
+     "The Hindu"
+    ],
+    "liens": [],
+    "extraits": [],
+    "contexte": "",
+    "recent": "2026-12-11T03:57:03+00:00",
+    "date": "2026-12-11",
+    "couverture": {
+     "etat": "non",
+     "raison": "stock"
+    },
+    "note": 2,
+    "importance": "normale",
+    "une": false,
+    "titre_fr": "Trump annonce avoir parlé à Xi Jinping du meurtre d'un chef cuisinier chinois",
+    "en_clair": null,
+    "matiere_modele": "international",
+    "incoherent": "Le titre mentionne une discussion entre Trump et Xi Jinping sur le meurtre d'un chef cuisinier chinois, tandis que les articles proposés traitent exclusivement de la prolongation de la trêve commercia",
+    "theme_v": 3,
+    "theme": "Trump et États-Unis",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "megaspeed-denies-links-to-man-accused-of-diverting-nvidia-ch",
+    "titre": "Megaspeed denies links to man accused of diverting Nvidia chips to China",
+    "domaine": "international",
+    "score": 73.3,
+    "medias": [
+     "BBC",
+     "The Globe and Mail",
+     "The Hindu",
+     "Times of India",
+     "Wall Street Journal"
+    ],
+    "liens": [
+     {
+      "source": "BBC",
+      "url": "https://www.bbc.co.uk/news/articles/c6jd7pvllve8o?at_medium=RSS&at_campaign=rss",
+      "titre": "Megaspeed denies links to man accused of diverting Nvidia chips to China"
+     },
+     {
+      "source": "BBC",
+      "url": "https://www.bbc.co.uk/news/articles/cm3wg2131z7yo?at_medium=RSS&at_campaign=rss",
+      "titre": "Executive linked to Megaspeed charged with diverting Nvidia chips worth billions to China"
+     }
+    ],
+    "extraits": [
+     "Megaspeed's boss said a man claiming to act on the company's behalf was 'never authorised' to do so.",
+     "Megaspeed is a Singaporean firm at the heart of the ongoing scandal surrounding Nvidia."
+    ],
+    "contexte": "",
+    "recent": "2026-12-11T09:05:56+05:30",
+    "date": "2026-12-11",
+    "couverture": {
+     "etat": "non",
+     "raison": "stock"
+    },
+    "note": 2,
+    "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/128c/live/34719bb0-f3ef-11f1-b8ff-c92a45682c89.jpg",
+    "image_source": "BBC",
+    "importance": "normale",
+    "une": false,
+    "titre_fr": "Megaspeed nie tout lien avec l'homme accusé de détourner des puces Nvidia vers la Chine",
+    "en_clair": "La société singapourienne Megaspeed affirme qu'un homme se présentant comme son représentant n'était pas autorisé. Cette affaire s'inscrit dans le scandale autour des puces Nvidia.",
+    "matiere_modele": "economie-entreprises",
+    "coherence": "4d36c5d581d6",
+    "climat_ia": true,
+    "theme_v": 3,
+    "theme": "Intelligence artificielle",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "thomas-markle-pleads-not-guilty-in-los-angeles-to-child-sex-",
+    "titre": "Thomas Markle pleads not guilty in Los Angeles to child sex abuse material charges",
+    "domaine": "international",
+    "score": 73.3,
+    "medias": [
+     "BBC",
+     "New York Times",
+     "South China Morning Post",
+     "Straits Times",
+     "The Guardian"
+    ],
+    "liens": [
+     {
+      "source": "BBC News",
+      "url": "https://www.bbc.co.uk/news/videos/ck7v2yj681qdo?at_medium=RSS&at_campaign=rss",
+      "titre": "Watch: BBC inside court as Thomas Markle pleads not guilty"
+     },
+     {
+      "source": "The Guardian",
+      "url": "https://www.theguardian.com/us-news/2026/dec/10/thomas-markle-meghan-plea",
+      "titre": "Thomas Markle, Meghan’s father, pleads not guilty to child sexual abuse material charges"
+     }
+    ],
+    "extraits": [
+     "The BBC's Shaimaa Khalil was in the room as the estranged father of Meghan, Duchess of Sussex, appeared before a judge on charges of possessing child sex abuse images",
+     "Federal authorities arrested the elder Markle last month after seizing trove of child sexual abuse material Thomas Markle, the estranged father of Meghan, Duchess of Sussex, pleaded not guilty to charges of possessing ch"
+    ],
+    "contexte": "",
+    "recent": "2026-12-11T00:57:03+00:00",
+    "date": "2026-12-11",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait"
+    },
+    "note": 1,
+    "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/b4f5/live/e2048900-f4fc-11f1-8195-9b194497d3ab.jpg",
+    "image_source": "BBC News",
+    "importance": "normale",
+    "une": false,
+    "titre_fr": "Thomas Markle plaide non coupable à Los Angeles pour des accusations de matériel pédopornographique",
+    "en_clair": "Le père de Meghan Markle a plaidé non coupable face à des charges de possession d'images d'abus sexuels sur enfants. Il avait été arrêté le mois dernier après la saisie d'un important lot de ce matériel.",
+    "matiere_modele": "culture-divertissement",
+    "coherence": "1915b233b57a",
+    "theme_v": 3,
+    "theme": "",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "israel-s-new-leader-eisenkot-offers-trump-openings-on-gaza-i",
+    "titre": "Israel’s new leader Eisenkot offers Trump openings on Gaza, Iran diplomacy",
+    "domaine": "international",
+    "score": 73.0,
+    "medias": [
+     "Channel NewsAsia",
+     "Daily Maverick",
+     "Haaretz",
+     "Straits Times",
+     "The Hindu",
+     "Times of India"
+    ],
+    "liens": [
+     {
+      "source": "Straits Times",
+      "url": "https://www.straitstimes.com/world/middle-east/trump-congratulates-israels-new-pm-eisenkot",
+      "titre": "Trump congratulates Israel’s new PM Eisenkot"
+     },
+     {
+      "source": "Straits Times",
+      "url": "https://www.straitstimes.com/world/middle-east/israels-new-leader-offers-trump-openings-on-gaza-iran-diplomacy",
+      "titre": "Israel’s new leader Eisenkot offers Trump openings on Gaza, Iran diplomacy"
+     },
+     {
+      "source": "The Hindu",
+      "url": "https://www.thehindu.com/news/national/modi-congratulates-israels-new-prime-minister-eisenkot-hails-indias-enduring-friendship/article71801664.ece",
+      "titre": "Modi congratulates Israel’s new Prime Minister Eisenkot, hails India’s ‘enduring friendship’"
+     }
+    ],
+    "extraits": [
+     "The Israel embassy in Washington said the two leaders agreed to stay in contact.",
+     "Analysts say Eisenkot's more restrained style could mean less public friction with Washington.",
+     "“I look forward to working with him to take our Special Strategic Partnership to new heights for the benefit of our peoples and for regional peace and stability,” Prime Minister Narendra Modi wrote in a post on X."
+    ],
+    "contexte": "",
+    "recent": "2026-12-11T04:56:58+00:00",
+    "date": "2026-12-11",
+    "couverture": {
+     "etat": "non",
+     "raison": "stock"
+    },
+    "note": 3,
+    "image": "https://th-i.thgim.com/public/incoming/r533dh/article71801665.ece/alternates/LANDSCAPE_1200/2026-12-10T190821Z_1160633286_RC275PA45FNJ_RTRMADP_3_CZECH-INDIA.JPG",
+    "image_source": "The Hindu",
+    "importance": "normale",
+    "une": false,
+    "titre_fr": "Le nouveau dirigeant israélien Eisenkot propose à Trump des ouvertures sur Gaza et l'Iran",
+    "en_clair": "Gadi Eisenkot, nouveau Premier ministre israélien, a offert des pistes de dialogue à Donald Trump sur Gaza et l'Iran. Les deux dirigeants ont convenu de rester en contact, selon l'ambassade israélienne à Washington.",
+    "matiere_modele": "international",
+    "coherence": "098ff615b1d6",
+    "climat_ia": true,
+    "theme_v": 3,
+    "theme": "Proche-Orient",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "israel-eisenkot-devient-premier-ministre-et-veut-tourner-la-",
+    "titre": "Israël : Eisenkot devient premier ministre et veut tourner la page Nétanyahou",
+    "domaine": "international",
+    "score": 73.0,
+    "medias": [
+     "Al Jazeera",
+     "Axios",
+     "BBC",
+     "Buenos Aires Times",
+     "Deutsche Welle",
+     "El País",
+     "Euronews",
+     "France 24",
+     "Haaretz",
+     "Hindustan Times",
+     "Le Devoir",
+     "Le Monde",
+     "Libération",
+     "NDTV",
+     "New York Times",
+     "RFI",
+     "RTBF",
+     "RTE",
+     "Radio-Canada",
+     "The Guardian",
+     "The Hindu",
+     "Washington Post"
+    ],
+    "liens": [
+     {
+      "source": "Le Monde",
+      "url": "https://www.lemonde.fr/international/article/2026/12/10/en-israel-gadi-eisenkot-s-apprete-a-tourner-la-page-netanyahou-avec-des-ministres-de-rupture_6820180_3210.html",
+      "titre": "En Israël, Gadi Eisenkot s’apprête à tourner la page Nétanyahou avec des ministres de rupture"
+     },
+     {
+      "source": "Libération",
+      "url": "https://www.liberation.fr/international/moyen-orient/qui-est-gadi-eisenkot-lanti-netanyahou-qui-pourrait-diriger-israel-20261210_3T5CPMCMFVC2VNPCLK6WJVJUHI/",
+      "titre": "Qui est Gadi Eisenkot, l’anti-Nétanyahou qui désormais dirige Israël ?"
+     }
+    ],
+    "extraits": [
+     "L’ancien chef d’état-major devait soumettre son gouvernement au vote de confiance de la Knesset, jeudi après-midi. De la défense aux affaires étrangères en passant par les finances ou l’éducation, l’équipe issue de la no",
+     "Ce jeudi, les députés israéliens étaient appelés à désigner comme Premier ministre l’ancien chef d’état-major, marqué par la mort de son fils à Gaza, qui a fait preuve de pragmatisme pour tenter d’évincer Benyamin Nétany"
+    ],
+    "contexte": "Le 10 décembre 2026, la Knesset a investi Gadi Eisenkot comme Premier ministre d'Israël par 58 voix, mettant fin au mandat de Benjamin Netanyahu.",
+    "recent": "2026-12-11T03:39:53+00:00",
+    "date": "2026-12-11",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait"
+    },
+    "note": 5,
+    "image": "https://img.lemde.fr/2026/12/09/680/0/8161/4080/644/322/60/0/e4bbecd_ftp-1-3is3j8i4xkd4-eda380c06c984174b7c4093856f049ab-0-eb08e8e1cee94f8cb9fdb3273fd0c838.jpg",
+    "image_source": "Le Monde",
+    "importance": "haute",
+    "une": true,
+    "titre_fr": "Israël : Eisenkot devient Premier ministre et veut tourner la page Nétanyahou",
+    "en_clair": "Gadi Eisenkot a été désigné Premier ministre par les députés israéliens. Il souhaite marquer une rupture avec l'ère Benyamin Nétanyahou en formant un gouvernement de coalition.",
+    "matiere_modele": "politique-institutions",
+    "coherence": "c60ef6286899",
+    "theme_v": 3,
+    "theme": "Proche-Orient",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "netanyahu-s-ouster-may-purge-some-of-the-anger-at-israel-in-",
+    "titre": "Netanyahu’s Ouster May Purge Some of the Anger at Israel in Washington",
+    "domaine": "international",
+    "score": 73.0,
+    "medias": [
+     "Haaretz",
+     "New York Times",
+     "Rappler",
+     "Sky News",
+     "South China Morning Post",
+     "The Globe and Mail",
+     "The Hindu",
+     "Wall Street Journal"
+    ],
+    "liens": [
+     {
+      "source": "New York Times",
+      "url": "https://www.nytimes.com/2026/12/10/world/middleeast/palestinians-gaza-israel-government.html",
+      "titre": "Palestinians React to New Israeli Government and Netanyahu’s Ouster"
+     },
+     {
+      "source": "South China Morning Post",
+      "url": "https://www.scmp.com/news/world/middle-east/article/3377653/israels-gadi-eisenkot-ousts-netanyahu-takes-power-fragile-new-government",
+      "titre": "Israel’s Gadi Eisenkot ousts Netanyahu, takes power with fragile new government"
+     },
+     {
+      "source": "The Hindu",
+      "url": "https://www.thehindu.com/news/international/eisenkot-on-course-to-become-israel-pm-ousting-netanyahu/article71799726.ece",
+      "titre": "Eisenkot on course to become Israel PM, ousting Netanyahu"
+     }
+    ],
+    "extraits": [
+     "Residents of Gaza and the West Bank said they hoped Israel’s new leader, Gadi Eisenkot, would improve their dire circumstances.",
+     "Former Israeli army chief Gadi Eisenkot ousted Benjamin Netanyahu ⁠as prime minister on Thursday, winning parliamentary approval for a fragile minority government that ends the veteran leader’s grip on power but faces da",
+     "After inconclusive elections on October 27, Eisenkot cobbled together a diverse coalition that ranges from left to right, includes secular and ultra-Orthodox Jews and enjoys outside support from Arab-Israelis"
+    ],
+    "contexte": "",
+    "recent": "2026-12-11T03:33:54+00:00",
+    "date": "2026-12-11",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait"
+    },
+    "note": 4,
+    "image": "https://static01.nyt.com/images/2026/12/10/multimedia/10israel-blog-palestinians-fbmt/10israel-blog-palestinians-fbmt-mediumSquareAt3X.jpg",
+    "image_source": "New York Times",
+    "importance": "haute",
+    "une": false,
+    "titre_fr": "L'éviction de Nétanyahou pourrait apaiser une partie de la colère envers Israël à Washington",
+    "en_clair": "Gadi Eisenkot a évincé Benyamin Nétanyahou du poste de Premier ministre israélien. Les Palestiniens de Gaza et de Cisjordanie espèrent que ce changement améliorera leur situation.",
+    "matiere_modele": "international",
+    "coherence": "a17c1f115ff7",
+    "climat_ia": true,
+    "theme_v": 3,
+    "theme": "Proche-Orient",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "israel-le-parlement-appele-a-voter-jeudi-sur-le-gouvernement",
+    "titre": "Israël : le Parlement appelé à voter jeudi sur le gouvernement d'Eisenkot",
+    "domaine": "international",
+    "score": 73.0,
+    "medias": [
+     "Al Jazeera",
+     "BBC",
+     "BFM TV",
+     "Daily Maverick",
+     "Financial Times",
+     "France 24",
+     "France Info",
+     "Le Devoir",
+     "Le Figaro",
+     "Le Monde",
+     "NDTV",
+     "New York Times",
+     "RFI"
+    ],
+    "liens": [
+     {
+      "source": "Le Monde",
+      "url": "https://www.lemonde.fr/international/live/2026/12/10/en-direct-israel-le-president-palestinien-pret-a-cooperer-avec-le-nouveau-gouvernement-israelien-s-il-endigue-les-violences-des-colons_6820328_3210.html",
+      "titre": "Israël : Gadi Eisenkot officiellement investi chef du gouvernement par un vote de la Knesset. Retrouvez les principales annonces et réactions."
+     },
+     {
+      "source": "Le Monde",
+      "url": "https://www.lemonde.fr/international/article/2026/12/09/israel-la-knesset-se-reunira-jeudi-pour-un-vote-de-confiance-sur-la-formation-d-un-gouvernement-par-gadi-eisenkot_6819753_3210.html",
+      "titre": "En Israël, la Knesset appelée jeudi à accorder ou non sa confiance au gouvernement formé par Gadi Eisenkot"
+     },
+     {
+      "source": "France 24",
+      "url": "https://www.france24.com/fr/vid%C3%A9o/20261210-isra%C3%ABl-le-programme-d-eisenkot-soumis-au-vote-de-la-knesset",
+      "titre": "Israël : le programme d’Eisenkot soumis au vote de la Knesset"
+     }
+    ],
+    "extraits": [
+     "L’ancien général a obtenu jeudi la confiance du Parlement israélien et est ainsi devenu premier ministre, faisant de Benyamin Nétanyahou le nouveau chef de l’opposition. Lors d’un discours au Parlement, où il a été chahu",
+     "Même s’il obtient la confiance des députés, Gadi Eisenkot, qui a conclu mercredi un accord de coalition avec un parti ultraorthodoxe, sera à la tête d’une coalition hétéroclite et instable allant de la gauche à la droite",
+     "Gadi Eisenkot a présenté les grandes lignes du programme de coalition qu’il souhaite mettre en œuvre en Israël : commission d’enquête sur le 7-Octobre, réforme de la loi sur l’État-nation, élargissement du service milita"
+    ],
+    "contexte": "",
+    "recent": "2026-12-11T03:09:44+00:00",
+    "date": "2026-12-11",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait"
+    },
+    "note": 4,
+    "image": "https://img.lemde.fr/2026/12/10/358/0/4299/2149/644/322/60/0/826157c_ftp-1-1x7wpdbtxb1i-afp-e26y7lc.jpg",
+    "image_source": "Le Monde",
+    "importance": "haute",
+    "une": false,
+    "titre_fr": "Israël : le Parlement vote jeudi sur le gouvernement d'Eisenkot",
+    "en_clair": "La Knesset est appelée à accorder ou non sa confiance au gouvernement formé par Gadi Eisenkot. Ce dernier dirige une coalition hétéroclite allant de la gauche à la droite.",
+    "matiere_modele": "politique-institutions",
+    "coherence": "fe067744b97e",
+    "climat_ia": true,
+    "theme_v": 3,
+    "theme": "Proche-Orient",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "gaza-cisjordanie-occupee-isolement-international-qu-attendre",
+    "titre": "Gaza, Cisjordanie occupée, isolement international : qu'attendre du gouvernement Eisenkot ?",
+    "domaine": "international",
+    "score": 73.0,
+    "medias": [
+     "Buenos Aires Times",
+     "Dawn",
+     "France 24",
+     "Le Monde",
+     "RFI",
+     "RTE",
+     "Straits Times"
+    ],
+    "liens": [
+     {
+      "source": "Le Monde",
+      "url": "https://www.lemonde.fr/international/article/2026/12/10/israel-le-gouvernement-eisenkot-promet-une-rupture-avec-la-politique-de-netanyahou-en-cisjordanie-occupee-mais-un-maintien-de-la-colonisation-et-de-l-occupation_6820309_3210.html",
+      "titre": "En Israël, le gouvernement Eisenkot promet une rupture avec la politique de Nétanyahou en Cisjordanie occupée, mais un maintien de la colonisation et de l’occupation"
+     },
+     {
+      "source": "France 24",
+      "url": "https://www.france24.com/fr/moyen-orient/20261210-gaza-cisjordanie-occup%C3%A9e-isolement-international-qu-attendre-gouvernement-eisenkot-israel-palestine",
+      "titre": "Gaza, Cisjordanie occupée, isolement international : qu'attendre du gouvernement Eisenkot ?"
+     }
+    ],
+    "extraits": [
+     "L’accord de coalition prévoit de lutter contre les colons les plus extrémistes et de rompre avec l’objectif d’une annexion. Il entend aussi « consolider la colonisation et renforcer l’ancrage d’Israël sur l’ensemble du t",
+     "L'arrivée de Gadi Eisenkot au poste de Premier ministre israélien, soumise jeudi au vote de confiance de la Knesset, augure un certain nombre de changements concernant le sort réservé aux Territoires palestiniens. Dans u"
+    ],
+    "contexte": "Gadi Eisenkot a été investi Premier ministre israélien le 10 décembre 2026, formant un gouvernement d'urgence minoritaire.",
+    "recent": "2026-12-11T08:08:25+05:00",
+    "date": "2026-12-11",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait"
+    },
+    "note": 5,
+    "image": "https://img.lemde.fr/2026/11/11/480/0/5760/2880/644/322/60/0/7dfbf1f_upload-1-jacyho0yme4a-lgeai-qusra-colons-violence-11.jpg",
+    "image_source": "Le Monde",
+    "importance": "haute",
+    "une": false,
+    "titre_fr": "Gaza, Cisjordanie occupée, isolement international : qu'attendre du gouvernement Eisenkot ?",
+    "en_clair": "Le gouvernement Eisenkot promet une rupture avec la politique de Nétanyahou en Cisjordanie occupée. L'accord de coalition prévoit de lutter contre les colons extrémistes tout en maintenant la colonisation.",
+    "matiere_modele": "international",
+    "coherence": "aad97f9aaadd",
+    "climat_ia": true,
+    "theme_v": 3,
+    "theme": "Proche-Orient",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "israel-gadi-eisenkot-officiellement-elu-premier-ministre-a-l",
+    "titre": "Israël : Gadi Eisenkot officiellement élu Premier ministre à la place de Benyamin Nétanyahou",
+    "domaine": "international",
+    "score": 73.0,
+    "medias": [
+     "Euronews",
+     "France Info",
+     "Le Devoir",
+     "Le Monde",
+     "Libération",
+     "RFI",
+     "RTS"
+    ],
+    "liens": [
+     {
+      "source": "Le Monde",
+      "url": "https://www.lemonde.fr/international/video/2026/12/10/en-images-gadi-eisenkot-devient-premier-ministre-d-israel-apres-avoir-ete-officiellement-investi_6820395_3210.html",
+      "titre": "En images, Gadi Eisenkot devient premier ministre d’Israël après avoir été officiellement investi"
+     },
+     {
+      "source": "Libération",
+      "url": "https://www.liberation.fr/international/moyen-orient/en-direct-israel-lheure-du-vote-de-confiance-pour-le-gouvernement-eisenkot-netanyahou-vers-la-sortie-20261210_LS6QXCLMRFBC3HCOWNEZK6YCWY/",
+      "titre": "Israël : Gadi Eisenkot officiellement élu Premier ministre à la place de Benyamin Nétanyahou"
+     }
+    ],
+    "extraits": [
+     "Après un vote de confiance, Gadi Eisenkot accède au poste de premier ministre d’Israël. Il forme un « gouvernement d’urgence » pour remplacer celui du premier ministre sortant.",
+     "Les parlementaires israéliens, élus le 27 octobre, se sont prononcés ce jeudi 10 décembre en faveur du nouveau gouvernement mené par le général en retraite de 66 ans. Ce dernier l’a emporté à 58 voix contre 50."
+    ],
+    "contexte": "",
+    "recent": "2026-12-10T23:17:58+01:00",
+    "date": "2026-12-10",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait"
+    },
+    "note": 4,
+    "image": "https://img.lemde.fr/2026/12/10/278/0/3337/1668/644/322/60/0/87f0cde_ftp-1-snxd8tstu2et-b26de5cda0ca44c385b80df576755657-6-5b1690b0500c4125a3a22c799e334f38.jpg",
+    "image_source": "Le Monde",
+    "importance": "haute",
+    "une": false,
+    "titre_fr": "Israël : Gadi Eisenkot officiellement élu Premier ministre à la place de Benyamin Nétanyahou",
+    "en_clair": "Gadi Eisenkot a été officiellement investi Premier ministre après un vote de confiance de la Knesset. Il forme un gouvernement d'urgence avec 58 voix pour et 50 contre.",
+    "matiere_modele": "politique-institutions",
+    "coherence": "c79ad0d67abd",
+    "theme_v": 3,
+    "theme": "Proche-Orient",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "agencies-issue-final-rules-to-modernize-the-regulatory-capit",
+    "titre": "Agencies issue final rules to modernize the regulatory capital framework and maintain the strength of the banking system",
+    "domaine": "economie-entreprises",
+    "score": 72.5,
+    "medias": [
+     "New York Times",
+     "Réserve fédérale",
+     "Wall Street Journal"
+    ],
+    "liens": [
+     {
+      "source": "New York Times",
+      "url": "https://www.nytimes.com/2026/12/10/business/banking-capital-rules-federal-reserve.html",
+      "titre": "Divided Fed Finalizes Looser Capital Rules for Banks"
+     },
+     {
+      "source": "Réserve fédérale",
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261210a.htm",
+      "titre": "Agencies issue final rules to modernize the regulatory capital framework and maintain the strength of the banking system"
+     }
+    ],
+    "extraits": [
+     "Banks say the changes will spur more lending by banks, while critics fear reduced buffers will heighten systemic risks."
+    ],
+    "contexte": "Le 10 décembre 2026, la Réserve fédérale américaine a finalisé des règles assouplissant les exigences de capital pour les banques, permettant de détenir moins de réserves.",
+    "recent": "2026-12-10T17:44:48+00:00",
+    "date": "2026-12-10",
+    "couverture": {
+     "etat": "file",
+     "date": null,
+     "titre": "États-Unis : l'assouplissement des règles bancaires va-t-il relancer le crédit ou fragiliser le système ?"
+    },
+    "note": 4,
+    "image": "https://static01.nyt.com/images/2026/12/10/multimedia/10biz-banks-deregulation-hgwq/10biz-banks-deregulation-hgwq-mediumSquareAt3X.jpg",
+    "image_source": "New York Times",
+    "importance": "haute",
+    "une": false,
+    "titre_fr": "Les agences publient des règles définitives pour moderniser le cadre réglementaire des banques",
+    "en_clair": "La Réserve fédérale a finalisé des règles assouplissant les exigences de fonds propres pour les banques. Les banques estiment que cela stimulera les prêts, tandis que des critiques redoutent une hausse des risques systémiques.",
+    "matiere_modele": "economie-entreprises",
+    "coherence": "a0e37fce7cc9",
+    "climat": {
+     "sens": "on",
+     "portee": 2,
+     "facteur": "avis du modèle"
+    },
+    "climat_ia": true,
+    "theme_v": 3,
+    "theme": "Trump et États-Unis",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "over-50-did-not-switch-or-renegotiate-energy-bills",
+    "titre": "Over 50% did not switch or renegotiate energy bills",
+    "domaine": "economie-entreprises",
+    "score": 72.5,
+    "medias": [
+     "RTE",
+     "The Guardian",
+     "War on the Rocks"
+    ],
+    "liens": [
+     {
+      "source": "RTE (Irlande)",
+      "url": "https://www.rte.ie/news/2026/1210/1602383-cpcc-energy/",
+      "titre": "Over 50% did not switch or renegotiate energy bills"
+     }
+    ],
+    "extraits": [
+     "Australia’s science agency once more finds electricity from solar and wind is the cheapest option – but the data is yet again being cherrypicked Sign up for climate and environment editor Adam Morton’s free Clear Air new",
+     "The Competition and Consumer Protection Commission has launched a consultation on measures to reduce energy bills for households and businesses."
+    ],
+    "contexte": "",
+    "recent": "2026-12-10T00:00:00+00:00",
+    "date": "2026-12-10",
+    "couverture": {
+     "etat": "non",
+     "raison": "stock"
+    },
+    "note": 1,
+    "importance": "normale",
+    "une": false,
+    "titre_fr": "Plus de 50 % des consommateurs n'ont pas changé ou renégocié leurs factures d'énergie",
+    "en_clair": "La majorité des ménages n'ont pas modifié leur contrat d'énergie. L'autorité de la concurrence a lancé une consultation pour réduire les factures des ménages et des entreprises.",
+    "matiere_modele": "economie-entreprises",
+    "coherence": "eb5b2d0160a5",
+    "climat_ia": true,
+    "theme_v": 3,
+    "theme": "Énergie et nucléaire",
+    "theme_origine": "modele",
+    "image": "https://www.rte.ie/images/0023828a-1600.jpg",
+    "image_source": "RTE (Irlande)"
+   },
+   {
+    "id": "iran-declares-public-holiday-to-save-gas-and-thwart-flu-outb",
+    "titre": "Iran declares public holiday to save gas and thwart flu outbreak",
+    "domaine": "international",
+    "score": 69.7,
+    "medias": [
+     "BBC",
+     "Foreign Policy",
+     "Sky News",
+     "Washington Post"
+    ],
+    "liens": [
+     {
+      "source": "BBC",
+      "url": "https://www.bbc.co.uk/news/articles/cm04w2vdw7d0o?at_medium=RSS&at_campaign=rss",
+      "titre": "Iran in public shutdown over flu outbreak and gas shortages"
+     },
+     {
+      "source": "Washington Post",
+      "url": "https://www.washingtonpost.com/world/2026/12/09/iran-declares-public-holiday-save-gas-thwart-flu-outbreak/",
+      "titre": "Iran declares public holiday to save gas and thwart flu outbreak"
+     },
+     {
+      "source": "Foreign Policy",
+      "url": "https://foreignpolicy.com/2026/12/09/iran-shutdown-fuel-shortages-flu-oil-blockade-operation-economic-outcast/",
+      "titre": "Iran Declares Nationwide Shutdown Over Fuel Shortages, Flu Outbreak"
+     }
+    ],
+    "extraits": [
+     "Iranian leaders have warned people that this winter will be worse because of US attacks on its gas infrastructure.",
+     "The unexpected public holiday foreshadows a tough winter for Tehran’s economy."
+    ],
+    "contexte": "",
+    "recent": "2026-12-09T21:00:13+00:00",
+    "date": "2026-12-09",
+    "couverture": {
+     "etat": "non",
+     "raison": "stock"
+    },
+    "note": 3,
+    "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/8529/live/ed973030-f3d8-11f1-a11e-7d1d67700488.jpg",
+    "image_source": "BBC",
+    "importance": "normale",
+    "une": false,
+    "titre_fr": "L'Iran décrète un jour férié pour économiser le gaz et contrer une épidémie de grippe",
+    "en_clair": "L'Iran a instauré un jour férié national en raison d'une pénurie de gaz et d'une épidémie de grippe. Les autorités préviennent que l'hiver sera difficile à cause des attaques américaines sur les infrastructures gazières.",
+    "matiere_modele": "international",
+    "coherence": "04e2b391984c",
+    "doublon_de": "iran-government-shutdown-over-gas-shortage-and-flu-outbreak",
+    "theme_v": 3,
+    "theme": "Proche-Orient",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "spyro-a-realm-beyond-art-director-says-all-of-spyro-1-s-leve",
+    "titre": "Spyro: A Realm Beyond art director says all of Spyro 1's levels don’t fill the game’s first region as the world is ‘tremendous’ and ’larger than anything that we’ve ever built’ — ‘The scale of the world that Spyro has to explore is out of this world’",
+    "domaine": "culture-divertissement",
+    "score": 68.3,
+    "medias": [
+     "MIT Technology Review",
+     "TechRadar"
+    ],
+    "liens": [
+     {
+      "source": "TechRadar",
+      "url": "https://www.techradar.com/gaming/spyro-a-realm-beyond-art-director-says-all-of-spyro-1s-levels-dont-fill-the-games-first-region-as-the-world-is-tremendous-and-larger-than-anything-that-weve-ever-built-the-scale-of-the-world-that-spyro-has-to-explore-is-out-of-this-world",
+      "titre": "Spyro: A Realm Beyond art director says all of Spyro 1's levels don’t fill the game’s first region as the world is ‘tremendous’ and ’larger than anything that we’ve ever built’ — ‘The scale of the world that Spyro has to explore is out of this world’"
+     }
+    ],
+    "extraits": [
+     "Niantic Spatial has unveiled Vega, an AI model that can turn photos and sensor data into an accurate 3D map of the real world much faster than previously possible. The company—a spinout from Niantic, which created the hu",
+     "Spyro: A Realm Beyond is the biggest open-world landscape Toys for Bob has ever built, as the team wanted to give Amestria a unique identity."
+    ],
+    "contexte": "",
+    "recent": "2026-12-11T04:00:00+00:00",
+    "date": "2026-12-11",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait"
+    },
+    "note": 1,
+    "image": "https://cdn.mos.cms.futurecdn.net/X6KcsuJAas2ckz8KuTNCkN-1920-80.jpg",
+    "image_source": "TechRadar",
+    "importance": "normale",
+    "une": false,
+    "domaine_revu": true,
+    "titre_fr": "« Spyro: A Realm Beyond » : le monde du jeu est le plus vaste jamais construit par Toys for Bob",
+    "en_clair": "Le directeur artistique indique que la première région du jeu ne contient pas tous les niveaux du premier opus, tant le monde est immense. L'équipe a voulu donner une identité unique à Amestria.",
+    "matiere_modele": "culture-divertissement",
+    "coherence": "28fc9ee1cb68",
+    "theme_v": 3,
+    "theme": "",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "europe-s-hopes-for-clean-supply-chains-collides-with-indones",
+    "titre": "Europe’s hopes for clean supply chains collides with Indonesia’s nickel",
+    "domaine": "economie-entreprises",
+    "score": 68.3,
+    "medias": [
+     "The Economist",
+     "The Interpreter"
+    ],
+    "liens": [
+     {
+      "source": "The Economist",
+      "url": "https://www.economist.com/finance-and-economics/2026/12/03/diversifying-supply-chains-is-hard-just-ask-europe",
+      "titre": "Diversifying supply chains is hard—just ask Europe"
+     },
+     {
+      "source": "The Interpreter (Lowy)",
+      "url": "https://www.lowyinstitute.org/the-interpreter/europe-s-hopes-for-clean-supply-chains-collides-with-indonesia-s-nickel",
+      "titre": "Europe’s hopes for clean supply chains collides with Indonesia’s nickel"
+     }
+    ],
+    "extraits": [
+     "The EU is trying to reduce its economic dependencies on China",
+     "Indonesia’s nickel boom runs on Chinese capital, leaving producers without the power European rules expect them to hold."
+    ],
+    "contexte": "L'UE cherche à réduire sa dépendance économique envers la Chine, notamment pour les métaux critiques comme le nickel, essentiel aux batteries électriques.",
+    "recent": "2026-12-11T13:00:00+11:00",
+    "date": "2026-12-11",
+    "couverture": {
+     "etat": "prevu",
+     "date": "2026-12-17",
+     "titre": "L'Europe peut-elle sécuriser son approvisionnement en nickel sans dépendre de la Chine via l'Indonésie ?"
+    },
+    "note": 4,
+    "image": "https://cdn.sanity.io/images/5dcouzig/production/a6369b468e8479ba40e3dfe0ab1667b3eecc94df-7500x5000.jpg?rect=0,531,7500,3938&w=1200&h=630&fm=webp&q=85&fit=crop",
+    "image_source": "The Interpreter (Lowy)",
+    "importance": "haute",
+    "une": false,
+    "titre_fr": "Les espoirs européens de chaînes d'approvisionnement propres se heurtent au nickel indonésien",
+    "en_clair": "L'Europe tente de réduire sa dépendance économique envers la Chine, mais le boom du nickel en Indonésie repose sur des capitaux chinois. Cela pose un dilemme car les producteurs locaux n'ont pas le pouvoir que les règles européennes exigent d'eux.",
+    "matiere_modele": "international",
+    "coherence": "87f9c4449f24",
+    "climat": {
+     "sens": "off",
+     "portee": 2,
+     "facteur": "avis du modèle"
+    },
+    "climat_ia": true,
+    "theme_v": 3,
+    "theme": "",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "the-download-the-retro-tech-revival-and-ai-s-communication-p",
+    "titre": "The Download: The retro tech revival and AI’s communication problem",
+    "domaine": "tech-numerique",
+    "score": 68.3,
+    "medias": [
+     "MIT Technology Review",
+     "TechRadar"
+    ],
+    "liens": [
+     {
+      "source": "MIT Technology Review",
+      "url": "https://www.technologyreview.com/2026/12/08/1151583/the-download-the-download-retro-tech-ai-cryptography-communication/",
+      "titre": "The Download: The retro tech revival and AI’s communication problem"
+     }
+    ],
+    "extraits": [
+     "This is today’s edition of The Download, our weekday newsletter that provides a daily dose of what’s going on in the world of technology. Why nostalgia and retro tech went mainstream this year Engaging with throwback tec",
+     "The Turtle Beach Command Series MC5 has great specs and versatile connectivity options, but it's not quite perfect."
+    ],
+    "contexte": "",
+    "recent": "2026-12-11T01:00:00+00:00",
+    "date": "2026-12-11",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait"
+    },
+    "note": 1,
+    "importance": "normale",
+    "une": false,
+    "titre_fr": "La newsletter The Download évoque le retour de la technologie rétro et les problèmes de communication de l'IA",
+    "en_clair": "Cette édition de The Download aborde l'engouement pour la technologie rétro cette année. Elle traite également des difficultés de communication rencontrées par l'intelligence artificielle.",
+    "matiere_modele": "tech-numerique",
+    "coherence": "2ddc95a23387",
+    "theme_v": 3,
+    "theme": "Intelligence artificielle",
+    "theme_origine": "modele",
+    "image": "https://wp.technologyreview.com/wp-content/uploads/2026/12/nostalgia-R1.png?resize=1200,600",
+    "image_source": "MIT Technology Review"
+   },
+   {
+    "id": "en-direct-presidentielle-2027-retrouvez-l-essentiel-de-l-interview-de-david-lisn",
+    "titre": "EN DIRECT, présidentielle 2027 : retrouvez l’essentiel de l’interview de David Lisnard sur France 2",
+    "domaine": "politique-institutions",
+    "score": 0.0,
+    "medias": [],
+    "liens": [],
+    "recent": "",
+    "date": "2026-12-11",
+    "couverture": {
+     "etat": "traite",
+     "date": "2026-11-25",
+     "titre": "Retraites : le retour du dossier explosif dans la présidentielle 2027"
+    },
+    "importance": "normale",
+    "une": false,
+    "titre_fr": "Présidentielle 2027 : retrouvez l'essentiel de l'interview de David Lisnard sur France 2",
+    "en_clair": "David Lisnard a accordé une interview sur France 2, dont les points clés sont à retrouver en direct. L'entretien porte sur l'élection présidentielle de 2027.",
+    "matiere_modele": "politique-institutions",
+    "coherence": "99de857c27b4",
+    "climat_ia": true,
+    "theme_v": 3,
+    "theme": "Présidentielle 2027",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "nvidia-auditionne-par-le-congres-jensen-huang-promet-de-meilleurs-controles-pour",
+    "titre": "Nvidia : auditionné par le Congrès, Jensen Huang promet de meilleurs contrôles pour éviter le détournement de puces",
+    "domaine": "economie-entreprises",
+    "score": 0.0,
+    "medias": [],
+    "liens": [],
+    "recent": "",
+    "date": "2026-12-11",
+    "couverture": {
+     "etat": "traite",
+     "date": "2026-11-19",
+     "titre": "Nvidia : la démission de Jensen Huang fait-elle craquer la bulle de l'IA ?"
+    },
+    "importance": "normale",
+    "une": false,
+    "titre_fr": "Nvidia : Jensen Huang promet de meilleurs contrôles pour éviter le détournement de puces",
+    "en_clair": "Auditionné par le Congrès, le PDG de Nvidia s'est engagé à renforcer les contrôles sur ses puces. Il souhaite empêcher leur détournement vers des usages non autorisés.",
+    "matiere_modele": "tech-numerique",
+    "coherence": "c427bb334112",
+    "doublon_de": "huang-says-nvidia-will-overhaul-chip-sales-model-amid-smuggl",
+    "theme_v": 3,
+    "theme": "Intelligence artificielle",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "presidentielle-2027-que-les-sciences-sociales-s-invitent-dans-la-discussion-poli",
+    "titre": "Présidentielle 2027 : « Que les sciences sociales s’invitent dans la discussion politique est une bonne chose, mais leurs outils sont dénoncés sans être expliqués »",
+    "domaine": "politique-institutions",
+    "score": 0.0,
+    "medias": [],
+    "liens": [],
+    "recent": "",
+    "date": "2026-12-11",
+    "couverture": {
+     "etat": "traite",
+     "date": "2026-11-25",
+     "titre": "Retraites : le retour du dossier explosif dans la présidentielle 2027"
+    },
+    "importance": "normale",
+    "une": false,
+    "titre_fr": "Présidentielle 2027 : les sciences sociales s'invitent dans la discussion politique",
+    "en_clair": "Un article souligne que l'entrée des sciences sociales dans le débat politique est positive. Mais leurs outils sont critiqués sans être expliqués.",
+    "matiere_modele": "politique-institutions",
+    "coherence": "fb8e14fdbd1f",
+    "theme_v": 3,
+    "theme": "Présidentielle 2027",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "jensen-huang-consent-a-reduire-son-salaire-a-1-dollar-par-an-apres-son-retour-ch",
+    "titre": "Jensen Huang consent à réduire son salaire à 1 dollar par an, après son retour chez Nvidia",
+    "domaine": "economie-entreprises",
+    "score": 0.0,
+    "medias": [],
+    "liens": [],
+    "recent": "",
+    "date": "2026-12-11",
+    "couverture": {
+     "etat": "traite",
+     "date": "2026-11-19",
+     "titre": "Nvidia : la démission de Jensen Huang fait-elle craquer la bulle de l'IA ?"
+    },
+    "importance": "normale",
+    "une": false,
+    "titre_fr": "Jensen Huang réduit son salaire à 1 dollar par an après son retour chez Nvidia",
+    "en_clair": "Le PDG de Nvidia a accepté de réduire sa rémunération à un dollar annuel. Cette décision intervient après son retour au sein de l'entreprise.",
+    "matiere_modele": "economie-entreprises",
+    "coherence": "066f715efd0f",
+    "climat_ia": true,
+    "theme_v": 3,
+    "theme": "Intelligence artificielle",
+    "theme_origine": "modele"
+   }
+  ],
   "2026-12-10": [
    {
     "id": "la-fed-releve-ses-taux-pour-contrer-l-inflation-donald-trump",
@@ -111,7 +2263,8 @@
     "theme_origine": "modele",
     "doublon_de": "quitte-a-faire-enrager-donald-trump-la-reserve-federale-amer",
     "importance": "haute",
-    "une": false
+    "une": false,
+    "coherence": "8814c73d68db"
    },
    {
     "id": "modi-heads-to-europe-canada-for-mega-trade-deals-under-trump",
@@ -153,6 +2306,7 @@
     "theme_origine": "modele",
     "importance": "haute",
     "une": false,
+    "coherence": "cdd7cdcc4e71",
     "climat_ia": true
    },
    {
@@ -216,7 +2370,8 @@
     "theme_origine": "modele",
     "doublon_de": "10-choses-a-savoir-sur-ulrich-siegmund-le-populiste-d-extrem",
     "importance": "haute",
-    "une": false
+    "une": false,
+    "coherence": "859883edb1c1"
    },
    {
     "id": "l-europe-nouvelle-plaque-tournante-du-trafic-de-puces",
@@ -284,6 +2439,7 @@
      "portee": 2,
      "facteur": "avis du modèle"
     },
+    "coherence": "b3b6c22c61ef",
     "climat_ia": true
    },
    {
@@ -292,14 +2448,17 @@
     "domaine": "international",
     "score": 93.0,
     "medias": [
+     "Asia Times",
      "BBC",
      "BFM TV",
      "France 24",
      "France Info",
      "Kyiv Independent",
+     "Le Figaro",
      "Libération",
      "Nations unies",
-     "RTE"
+     "RTE",
+     "Straits Times"
     ],
     "liens": [
      {
@@ -339,6 +2498,7 @@
      "portee": 1,
      "facteur": "avis du modèle"
     },
+    "coherence": "4d86db952009",
     "climat_ia": true
    },
    {
@@ -362,11 +2522,6 @@
       "source": "RFI",
       "url": "https://www.rfi.fr/fr/am%C3%A9riques/20261209-ukraine-rubio-accuse-zelensky-d-%C3%AAtre-ingrat-apr%C3%A8s-ses-propos-visant-l-engagement-des-%C3%A9tats-unis",
       "titre": "Ukraine: Rubio accuse Zelensky d'être «ingrat» après ses propos visant l'engagement des États-Unis"
-     },
-     {
-      "source": "Eurotopics (revue de presse européenne)",
-      "url": "https://www.eurotopics.net/fr/368495/etats-unis-un-shutdown-peut-il-impacter-l-ukraine?pk_campaign=rss-fr&pk_kwd=2026-12-09",
-      "titre": "Débat: Etats-Unis : un shutdown peut-il impacter l'Ukraine ?"
      },
      {
       "source": "RTBF (Belgique)",
@@ -395,7 +2550,14 @@
     "importance": "haute",
     "une": false,
     "en_clair": "Le chef de la diplomatie américaine Marco Rubio a qualifié mercredi d'« ingrates » de récentes déclarations du président ukrainien Volodymyr Zelensky, s'interrogeant sur l'engagement américain par rapport à l'Ukraine…",
-    "resume_source": true
+    "resume_source": true,
+    "coherence": "a07fd515298e",
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "portee": 1,
+     "facteur": "avis du modèle"
+    }
    },
    {
     "id": "en-israel-gadi-eisenkot-s-apprete-a-tourner-la-page-netanyah",
@@ -462,6 +2624,7 @@
     "theme_origine": "modele",
     "importance": "haute",
     "une": true,
+    "coherence": "dce1526b64aa",
     "climat_ia": true
    },
    {
@@ -515,6 +2678,7 @@
      "portee": 2,
      "facteur": "avis du modèle"
     },
+    "coherence": "1ef330f64c4b",
     "climat_ia": true
    },
    {
@@ -575,7 +2739,8 @@
     "theme_v": 3,
     "doublon_de": "la-nasa-devoile-les-premieres-images-du-telescope-roman-char",
     "importance": "haute",
-    "une": false
+    "une": false,
+    "coherence": "d41877d14b49"
    },
    {
     "id": "budget-2027-le-senat-adopte-le-projet-de-loi-de-finances-apr",
@@ -598,11 +2763,6 @@
       "source": "France Info",
       "url": "https://www.franceinfo.fr/economie/budget/budget-2027-le-senat-adopte-le-projet-de-loi-de-finances-sur-lequel-le-premier-ministre-devrait-avoir-recours-au-49-3-a-l-assemblee_8322426.html#xtor=RSS-3-%5Beconomie%5D",
       "titre": "Budget 2027 : le Sénat adopte le projet de loi de finances, sur lequel le Premier ministre devrait avoir recours au 49.3 à l'Assemblée"
-     },
-     {
-      "source": "Vie-publique",
-      "url": "https://www.vie-publique.fr/loi/305082-projet-de-loi-de-financement-de-la-securite-sociale-pour-plfss-2027?egn-publisher=dila_vp&egn-name=informer_rss_lois",
-      "titre": "Projet de loi de financement de la sécurité sociale pour 2027"
      }
     ],
     "extraits": [
@@ -625,7 +2785,9 @@
     "importance": "haute",
     "une": false,
     "en_clair": "Sébastien Lecornu devrait engager la responsabilité de son gouvernement, vendredi, pour faire adopter le projet de budget de l'Etat par les députés, à condition de résister à deux premières motions de censure, le même…",
-    "resume_source": true
+    "resume_source": true,
+    "coherence": "a1612ddfb0df",
+    "climat_ia": true
    },
    {
     "id": "la-revenge-dress-de-diana-a-ete-vendue-aux-encheres-pour-une",
@@ -634,14 +2796,17 @@
     "score": 80.0,
     "medias": [
      "BBC",
+     "Business Insider",
      "Euronews",
      "France 24",
      "France Info",
      "Hindustan Times",
      "Korea Times",
+     "NPR",
      "RTE",
      "South China Morning Post",
      "The Globe and Mail",
+     "The Guardian",
      "The Hindu"
     ],
     "liens": [
@@ -684,6 +2849,7 @@
     "theme_v": 3,
     "importance": "haute",
     "une": false,
+    "coherence": "a35488b52afb",
     "climat_ia": true
    },
    {
@@ -738,6 +2904,7 @@
      "portee": 2,
      "facteur": "avis du modèle"
     },
+    "coherence": "240fbbcfb805",
     "climat_ia": true
    },
    {
@@ -754,6 +2921,8 @@
      "Le Monde",
      "Le Nouvel Obs",
      "Libération",
+     "New York Times",
+     "Public Sénat",
      "RFI",
      "RTBF",
      "RTS",
@@ -770,6 +2939,11 @@
       "source": "Libération",
       "url": "https://www.liberation.fr/sciences/histoire/mort-de-ginette-kolinka-inlassable-memoire-des-camps-20261209_7MIYYDGGHNEXRIIBOCU3LYLQWM/",
       "titre": "Mort de Ginette Kolinka, inlassable mémoire des camps"
+     },
+     {
+      "source": "France 24",
+      "url": "https://www.france24.com/fr/vid%C3%A9o/20261210-ginnette-kolinka-survivante-d-auschwitz-t%C3%A9moigne",
+      "titre": "Ginette Kolinka, survivante d'Auschwitz, témoigne"
      }
     ],
     "extraits": [
@@ -794,7 +2968,8 @@
     "theme": "",
     "theme_v": 3,
     "importance": "haute",
-    "une": false
+    "une": false,
+    "coherence": "a2d668158d3a"
    },
    {
     "id": "le-president-colombien-aurait-echappe-a-un-attentat-au-drone",
@@ -863,6 +3038,7 @@
      "portee": 1,
      "facteur": "avis du modèle"
     },
+    "coherence": "0f2f7449266c",
     "climat_ia": true
    },
    {
@@ -915,7 +3091,9 @@
     "theme_v": 3,
     "importance": "haute",
     "une": false,
-    "climat_ia": true
+    "climat_ia": true,
+    "coherence": "aa39192f179a",
+    "doublon_de": "euro-numerique-l-ue-ouvre-la-voie-au-lancement-du-concurrent"
    },
    {
     "id": "confiscating-the-commons-part-2-the-androidification-of-open",
@@ -932,16 +3110,6 @@
       "source": "ZDNet France",
       "url": "https://www.zdnet.fr/actualites/paname-v1-de-lopen-source-pour-evaluer-la-confidentialite-de-lia-509496.htm#xtor=RSS-1",
       "titre": "PANAME V1, de l’open source pour évaluer la confidentialité de l’IA"
-     },
-     {
-      "source": "Ploum.net",
-      "url": "https://ploum.net/2026-11-24-androidification.html",
-      "titre": "Confiscating the Commons, part 2: The Androidification of Open Source"
-     },
-     {
-      "source": "Ploum.net",
-      "url": "https://ploum.net/2026-11-23-invention_proprietary_software.html",
-      "titre": "Confiscating the Commons, part 1: The invention of proprietary software"
      }
     ],
     "extraits": [
@@ -963,7 +3131,8 @@
     "importance": "normale",
     "une": false,
     "en_clair": "En collaboration, CNIL, Inria, PEReN et ANSSI ont développé un outil open source d’audit de la confidentialité des modèles d’IA.",
-    "resume_source": true
+    "resume_source": true,
+    "coherence": "7f363de31021"
    },
    {
     "id": "speculation-swirls-around-chinese-test-of-space-based-weapon",
@@ -978,19 +3147,9 @@
     ],
     "liens": [
      {
-      "source": "South China Morning Post",
-      "url": "https://www.scmp.com/news/world/united-states-canada/article/3377491/us-plans-space-weapon-test-2027-air-force-chief-says",
-      "titre": "US planning space weapon test in 2027"
-     },
-     {
       "source": "Scientific American",
       "url": "https://www.scientificamerican.com/article/speculation-swirls-around-chinese-test-of-space-based-weapon-system/",
       "titre": "Speculation swirls around Chinese test of space-based weapon system"
-     },
-     {
-      "source": "NDTV (Inde)",
-      "url": "https://www.ndtv.com/world-news/space-weapon-test-likely-in-2027-us-air-force-on-golden-dome-progress-12443080#publisher=newsstand",
-      "titre": "'Space Weapon Test Likely In 2027': US Air Force On Golden Dome Progress"
      }
     ],
     "extraits": [
@@ -1006,8 +3165,6 @@
      "raison": "fait"
     },
     "note": 4,
-    "image": "https://c.ndtvimg.com/2026-12/vxfw01y5b_space-weapon_625x300_02_December_26.jpeg?im=FeatureCrop,algorithm=dnn,width=1280,height=720",
-    "image_source": "NDTV (Inde)",
     "titre_fr": "Des spéculations autour d'un test chinois d'arme spatiale",
     "en_clair": "Des spéculations entourent un test chinois d'un système d'arme basé dans l'espace, après que la Chine a tiré un projectile depuis son orbite. Les États-Unis prévoient de leur côté un test similaire en 2027 dans le cadre du programme Golden Dome.",
     "matiere_modele": "international",
@@ -1015,7 +3172,8 @@
     "theme": "",
     "theme_v": 3,
     "importance": "haute",
-    "une": false
+    "une": false,
+    "coherence": "e68439ede374"
    },
    {
     "id": "bitwarden-amorce-sa-transition-post-quantique-et-prevoit-d-a",
@@ -1032,16 +3190,6 @@
       "source": "Clubic",
       "url": "https://www.clubic.com/actualite-643654-bitwarden-amorce-sa-transition-post-quantique-et-prevoit-d-abandonner-rsa-en-2027.html",
       "titre": "Bitwarden amorce sa transition post-quantique et prévoit d'abandonner RSA en 2027"
-     },
-     {
-      "source": "OpenAI News",
-      "url": "https://openai.com/index/joint-statement-post-quantum-cryptography",
-      "titre": "Joint statement on transition to post-quantum cryptography"
-     },
-     {
-      "source": "Schneier on Security",
-      "url": "https://www.schneier.com/blog/archives/2026/12/nsa-urging-transition-to-post-quantum-cryptography.html",
-      "titre": "NSA Urging Rapid Transition to Post-Quantum Cryptography"
      }
     ],
     "extraits": [
@@ -1066,7 +3214,8 @@
     "importance": "normale",
     "une": false,
     "en_clair": "Bitwarden prépare son gestionnaire de mots de passe aux futures attaques quantiques.",
-    "resume_source": true
+    "resume_source": true,
+    "coherence": "23b83467c022"
    },
    {
     "id": "uk-prosecutors-charge-andrew-tate-with-sexual-offences-again",
@@ -1120,7 +3269,8 @@
     "theme_v": 3,
     "doublon_de": "l-influenceur-masculiniste-andrew-tate-inculpe-au-royaume-un",
     "importance": "normale",
-    "une": false
+    "une": false,
+    "coherence": "771404bbc5b1"
    },
    {
     "id": "global-warming-breaches-2c-for-first-time-in-monthly-record",
@@ -1170,7 +3320,8 @@
     "theme": "Climat et météo",
     "theme_origine": "modele",
     "importance": "haute",
-    "une": false
+    "une": false,
+    "coherence": "24924b435442"
    },
    {
     "id": "my-kids-come-with-us-to-nude-beaches-they-re-clothed-but-it-",
@@ -1209,7 +3360,8 @@
     "theme": "",
     "theme_v": 3,
     "importance": "normale",
-    "une": false
+    "une": false,
+    "coherence": "1dfd08afb259"
    },
    {
     "id": "astronomer-discovers-new-dwarf-planet-with-anthropic-s-claud",
@@ -1252,7 +3404,8 @@
     "theme": "Intelligence artificielle",
     "theme_origine": "modele",
     "importance": "normale",
-    "une": false
+    "une": false,
+    "coherence": "da25ac731104"
    },
    {
     "id": "proposition-de-loi-visant-a-reconna-tre-une-politique-nation",
@@ -1269,11 +3422,6 @@
       "source": "Reporterre",
       "url": "https://reporterre.net/Le-plan-sans-un-sou-du-gouvernement-pour-l-adaptation-au-changement-climatique",
       "titre": "Le plan sans un sou du gouvernement pour l'adaptation au changement climatique"
-     },
-     {
-      "source": "Phys.org",
-      "url": "https://phys.org/news/2026-12-king-penguin-genome-insights-wildlife.html",
-      "titre": "King penguin genome offers insights into wildlife adaptation to climate change"
      },
      {
       "source": "Vie-publique",
@@ -1303,7 +3451,9 @@
     "importance": "haute",
     "une": false,
     "en_clair": "Monique Barbut a annoncé le 7 décembre un ambitieux plan de 50 milliards d'euros sur cinq ans pour « s'adapter » à une France à +4 °C.",
-    "resume_source": true
+    "resume_source": true,
+    "coherence": "4a6980653e45",
+    "climat_ia": true
    },
    {
     "id": "qui-est-michel-bosio-l-homme-qui-a-gifle-vincent-bollore-et-",
@@ -1354,6 +3504,7 @@
     "theme_origine": "modele",
     "importance": "normale",
     "une": false,
+    "coherence": "c4ca6ec5db55",
     "climat_ia": true
    },
    {
@@ -1406,7 +3557,8 @@
     "theme_origine": "modele",
     "doublon_de": "u-s-house-passes-short-term-funding-bill-to-avert-government",
     "importance": "haute",
-    "une": false
+    "une": false,
+    "coherence": "e77753e6be32"
    },
    {
     "id": "state-unemployment-systems-go-offline-as-officials-probe-cyb",
@@ -1464,6 +3616,7 @@
      "portee": 2,
      "facteur": "avis du modèle"
     },
+    "coherence": "f7e63d03c6f9",
     "climat_ia": true
    },
    {
@@ -1480,11 +3633,6 @@
       "source": "ZDNet France",
       "url": "https://www.zdnet.fr/actualites/google-cloud-ouvre-son-agent-gemini-aux-modeles-danthropic-et-dopenai-509780.htm#xtor=RSS-1",
       "titre": "Google Cloud ouvre son agent Gemini aux modèles d'Anthropic et d'OpenAI"
-     },
-     {
-      "source": "Liens en vrac de Sebsauvage",
-      "url": "https://www.theregister.com/ai-and-ml/2026/12/07/google-doubles-api-prices-for-gemini-coding-models/5315004",
-      "titre": "Google doubles API prices for Gemini coding models"
      }
     ],
     "extraits": [
@@ -1507,7 +3655,14 @@
     "importance": "normale",
     "une": false,
     "en_clair": "Les entreprises pourront choisir entre plusieurs modèles pour faire travailler l'agent IA de Google, dont ceux d'Anthropic et d'OpenAI.",
-    "resume_source": true
+    "resume_source": true,
+    "coherence": "923d7d54a4a5",
+    "climat_ia": true,
+    "climat": {
+     "sens": "on",
+     "portee": 2,
+     "facteur": "avis du modèle"
+    }
    },
    {
     "id": "pour-l-election-presidentielle-42-des-fran-ais-envisagent-de",
@@ -1551,7 +3706,8 @@
     "theme": "Présidentielle 2027",
     "theme_origine": "modele",
     "importance": "haute",
-    "une": false
+    "une": false,
+    "coherence": "a11832f64269"
    },
    {
     "id": "un-si-grand-soleil-en-avance-resume-de-l-episode-du-jeudi-10",
@@ -1563,16 +3719,6 @@
      "France Culture"
     ],
     "liens": [
-     {
-      "source": "Allociné",
-      "url": "https://www.allocine.fr/article/fichearticle_gen_carticle=1000235598.html",
-      "titre": "Demain nous appartient : ce qui vous attend dans l'épisode 2354 du jeudi 10 décembre 2026 [SPOILERS]"
-     },
-     {
-      "source": "Allociné",
-      "url": "https://www.allocine.fr/article/fichearticle_gen_carticle=1000235588.html",
-      "titre": "Ici tout commence : ce qui vous attend dans l'épisode 1586 du jeudi 10 décembre 2026 [SPOILERS]"
-     },
      {
       "source": "Allociné",
       "url": "https://www.allocine.fr/article/fichearticle_gen_carticle=1000236081.html",
@@ -1601,7 +3747,8 @@
     "importance": "normale",
     "une": false,
     "en_clair": "Dans le prochain épisode de \"Demain nous appartient\"... Pour la première fois, Brice dévoile une autre facette de sa personnalité. Milo profite d'une parenthèse privilégiée avec Alex.",
-    "resume_source": true
+    "resume_source": true,
+    "coherence": "4321646dc031"
    },
    {
     "id": "chat-control-l-ue-echoue-a-s-entendre-sur-le-scan-massif-de-",
@@ -1647,6 +3794,7 @@
     "theme_v": 3,
     "importance": "haute",
     "une": false,
+    "coherence": "bedd871f72c6",
     "climat_ia": true
    },
    {
@@ -1691,7 +3839,8 @@
     "theme": "",
     "theme_v": 3,
     "importance": "normale",
-    "une": false
+    "une": false,
+    "coherence": "0b6b6b4c4386"
    },
    {
     "id": "proces-bollore-a-paris-la-bataille-d-avocats-et-le-milliarda",
@@ -1735,6 +3884,7 @@
     "theme_origine": "modele",
     "importance": "normale",
     "une": false,
+    "coherence": "321018078d95",
     "climat_ia": true
    },
    {
@@ -1778,7 +3928,8 @@
     "theme": "",
     "theme_v": 3,
     "importance": "normale",
-    "une": false
+    "une": false,
+    "coherence": "4adc6f6569f2"
    },
    {
     "id": "trump-administration-strips-american-bar-association-s-overs",
@@ -1829,7 +3980,8 @@
     "theme": "Trump et États-Unis",
     "theme_origine": "modele",
     "importance": "normale",
-    "une": false
+    "une": false,
+    "coherence": "3bbacef188da"
    },
    {
     "id": "budget-2027-sebastien-lecornu-refait-ses-comptes-avant-le-49-3-entre-compromis-e",
@@ -1857,6 +4009,7 @@
      "portee": 2,
      "facteur": "avis du modèle"
     },
+    "coherence": "e89d9ac2a63b",
     "climat_ia": true
    },
    {
@@ -1885,6 +4038,7 @@
      "portee": 2,
      "facteur": "avis du modèle"
     },
+    "coherence": "1412e1c5f282",
     "climat_ia": true
    }
   ],
@@ -1909,7 +4063,9 @@
      "Hindustan Times",
      "Korea Times",
      "La Libre",
+     "La Tribune",
      "Le Monde",
+     "Libération",
      "NDTV",
      "New York Times",
      "South China Morning Post",
@@ -2187,7 +4343,8 @@
     "theme": "Proche-Orient",
     "theme_origine": "modele",
     "coherence": "1bca6791013f",
-    "climat_ia": true
+    "climat_ia": true,
+    "doublon_de": "israel-le-parlement-appele-a-voter-jeudi-sur-le-gouvernement"
    },
    {
     "id": "rdc-l-escalade-de-la-violence-rend-presque-impossible-la-lut",
@@ -2333,7 +4490,7 @@
      "etat": "non",
      "raison": "stock"
     },
-    "note": 3,
+    "note": 4,
     "image": "https://img.lemde.fr/2026/12/08/688/0/8256/4128/644/322/60/0/ef3a33a_upload-1-cjqad5899cwt-dsc-4687-1.jpg",
     "image_source": "Le Monde",
     "importance": "haute",
@@ -3195,11 +5352,14 @@
     "domaine": "international",
     "score": 66.3,
     "medias": [
+     "BBC",
+     "Foreign Policy",
      "RTE",
      "Sky News",
      "South China Morning Post",
      "Sydney Morning Herald",
-     "The Guardian"
+     "The Guardian",
+     "Washington Post"
     ],
     "liens": [
      {

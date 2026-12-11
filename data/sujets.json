@@ -1,7 +1,7 @@
 {
   "version": 2,
   "meta": {
-    "md_sha256": "68418f25a178dc2e720a55846d64427ee7ef64da3e975e888dbb99a0bcf666e1"
+    "md_sha256": "7aecc82ce299ca50b96f86a9d79e6a668cd6eebcedf4cc9d3406fad2765f819c"
   },
   "preambule": "# Sujets prioritaires — Scénario\n\nCe fichier pilote le choix des sujets. **Avant l'auto-sélection**, la routine lit ce fichier :\nelle prend le **premier sujet non coché** de la section qui correspond au **registre du jour**,\nle traite (en gardant le format et les restrictions habituelles), puis **coche la case**.\nSi la section du jour est vide ou tout est coché → elle repasse en **auto-sélection normale**.\n\n**Comment l'utiliser :**\n- L'ordre = l'ordre de priorité (le sujet le plus haut est traité en premier).\n- `- [ ]` = à traiter · `- [x]` = déjà publié (la routine coche toute seule).\n- Ajoute / réordonne / supprime des lignes quand tu veux.\n- Une ligne dans « 🔥 Priorité absolue » passe **avant tout**, quel que soit le jour.\n\n> **Règle d'or — ne jamais l'oublier.** Chaque sujet est une **problématique à issue ouverte**, avec **3 scénarios derrière** (favorable / stable / dégradé). L'accroche peut être courte et percutante pour attraper le lecteur, mais la question posée doit **toujours pouvoir se trancher en trois scénarios chiffrés** — sinon, ce n'est pas un sujet pour Scénario.\n\n**Chaque sujet est un DOSSIER** (depuis le 1er octobre 2026) : sous sa ligne, des commentaires étiquetés donnent son\n`id`, son `contexte` (ce qui se passe, à vérifier), son `rationnel` (pourquoi ce sujet, pourquoi l'issue est ouverte),\nses `mots-clés` (de quoi chercher les articles), ses scénarios en brouillon, ses pistes de sources. Quand tu retiens un\nsujet : recopie son `id` exact dans `sujet.origine_id` du brief, lance tes recherches avec ses mots-clés, et vérifie ses\nfaits (jamais recopiés sans confirmation). `python scripts/edition/sujets.py prochain` affiche le dossier du sujet du jour.\n\n---",
   "sections": [
@@ -730,6 +730,217 @@
         {
           "type": "commentaire",
           "texte": "Registre scindé le 12 août (retour utilisateur) : la géopolitique dure (conflits, diplomatie, États) et l'économie mondiale (marchés, monnaies, dette, matières premières) partageaient jusque-là le même slot du lundi, ce qui tassait deux blocs très différents dans une seule file. L'économie mondiale a sa propre section dimanche (voir plus bas) — la case libérée vient de la fusion des deux jours culture (française + internationale) en un seul, samedi. **Règle de classement pour les sujets à cheval sur les deux** (ex. guerres commerciales, tarifs douaniers) : si l'enjeu central est un rapport de force entre États (qui menace qui, qui négocie quoi) → géopolitique/lundi ; si l'enjeu central est un indicateur chiffré ou un marché (prix, taux, dette, cours) → économie/dimanche. Cas tranchés le 12 août à titre d'exemple : \"Guerre commerciale USA-Chine\" reste ici (framing État contre État, guerre froide) ; \"Droits de douane de Trump\" part en économie (contenu réel = batailles judiciaires et chiffres de recettes tarifaires, pas un rapport de force diplomatique). Les vieilles éditions déjà publiées gardent leur tag d'origine (`geopolitique`), jamais retaggées rétroactivement — voir docs/tags.md."
+        },
+        {
+          "type": "sujet",
+          "id": "geopolitique-l-extreme-droite-allemande-prend-le-pouvoir",
+          "titre": "L'extrême droite allemande prend le pouvoir dans un Land : quel impact sur le pays et l'Europe ?",
+          "question": "Le gouvernement de l'AfD en Saxe-Anhalt va-t-il appliquer son programme radical, et cela peut-il influencer la politique fédérale allemande et l'équilibre politique en Europe ?",
+          "tag": "Géopolitique",
+          "statut": "a_traiter",
+          "validation": "valide",
+          "contexte": "L'AfD a remporté les élections en Saxe-Anhalt, formant le premier gouvernement d'extrême droite dans un Land allemand depuis 1945. Le parti a un programme détaillé et un plan d'action de 100 jours. Plusieurs ministres ont des antécédents néo-nazis ou des liens avec des groupes d'extrême droite. La victoire est considérée comme un tournant pour la politique allemande.",
+          "rationnel": "La question : le gouvernement de l'AfD en Saxe-Anhalt va-t-il appliquer son programme radical, et cela peut-il influencer la politique fédérale allemande et l'équilibre politique en Europe ? L'issue est ouverte car l'AfD a un programme et un plan d'action de 100 jours, mais sa marge de manœuvre est limitée par la constitution et l'opposition, et son impact dépend des réactions des autres partis et de l'UE. L'enjeu pour un lecteur français est la montée de l'extrême droite en Europe et ses conséquences sur les politiques migratoires et économiques.",
+          "angle": null,
+          "a_verifier": "Confirmer les détails du plan d'action de 100 jours et les antécédents des ministres. Vérifier les réactions du gouvernement fédéral et de l'UE.",
+          "mots_cles": [
+            "AfD",
+            "Saxe-Anhalt",
+            "Allemagne",
+            "extrême droite",
+            "gouvernement",
+            "plan 100 jours",
+            "néo-nazis",
+            "Europe"
+          ],
+          "scenarios": {
+            "favorable": "L'AfD modère son programme face aux contraintes légales et politiques, et son gouvernement reste marginal, sans impact majeur sur la politique fédérale.",
+            "stable": "L'AfD applique une partie de son programme, provoquant des tensions mais sans bouleversement, et son influence reste limitée à l'est de l'Allemagne.",
+            "degrade": "L'AfD applique son programme radical, défiant la constitution et l'UE, ce qui provoque une crise politique en Allemagne et renforce l'extrême droite en Europe."
+          },
+          "echeance": null,
+          "sources": [
+            {
+              "titre": "The Conversation Europe — AfD takes power in Saxony-Anhalt: here’s what first far-right victory since 1945 means for Germany and Europe",
+              "url": "https://theconversation.com/afd-takes-power-in-saxony-anhalt-heres-what-first-far-right-victory-since-1945-means-for-germany-and-europe-298644"
+            },
+            {
+              "titre": "BBC World — What can Germany's far-right AfD do with its new power in east?",
+              "url": "https://www.bbc.co.uk/news/articles/cm2d92w5ze3do?at_medium=RSS&at_campaign=rss"
+            },
+            {
+              "titre": "Deutsche Welle — AfD in Saxony-Anhalt: How far-right is the new government?",
+              "url": "https://www.dw.com/en/afd-in-saxony-anhalt-how-far-right-is-the-new-government/a-80183494?maca=en-rss-en-all-1573-rdf"
+            }
+          ],
+          "origine": "veille",
+          "note": "Origine : flux RSS du 2026-12-11 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 3 média(s) : BBC, Deutsche Welle, The Conversation. Pays : DE, EU, GB. Registre de veille : geopolitique. Score de priorité 78/100 (rang 23). Titre d'origine : « What can Germany's far-right AfD do with its new power in east? ». Articles de départ : https://theconversation.com/afd-takes-power-in-saxony-anhalt-heres-what-first-far-right-victory-since-1945-means-for-germany-and-europe-298644 | https://www.bbc.co.uk/news/articles/cm2d92w5ze3do?at_medium=RSS&at_campaign=rss | https://www.dw.com/en/afd-in-saxony-anhalt-how-far-right-is-the-new-government/a-80183494?maca=en-rss-en-all-1573-rdf. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+          "donnees": null,
+          "ajoute_le": "2026-12-11",
+          "publie_le": null,
+          "edition": null,
+          "enrichi_le": null
+        },
+        {
+          "type": "sujet",
+          "id": "geopolitique-les-etats-unis-veulent-un-cessez-le-feu-de-90",
+          "titre": "Les États-Unis veulent un cessez-le-feu de 90 jours au Soudan : les belligérants vont-ils céder ?",
+          "question": "Les États-Unis parviendront-ils à imposer un cessez-le-feu de 90 jours au Soudan, permettant l'acheminement de l'aide humanitaire, ou la guerre va-t-elle se poursuivre et s'aggraver ?",
+          "tag": "Géopolitique",
+          "statut": "a_traiter",
+          "validation": "valide",
+          "contexte": "La guerre au Soudan dure depuis plus de 43 mois. Les États-Unis souhaitent obtenir un cessez-le-feu de 90 jours pour permettre l'acheminement de l'aide humanitaire à une population en proie à une guerre atroce. Les belligérants sont les Forces armées soudanaises (FAR) et les Forces de soutien rapide (RSF). Les précédentes tentatives de cessez-le-feu ont échoué.",
+          "rationnel": "La question : les États-Unis parviendront-ils à imposer un cessez-le-feu de 90 jours au Soudan, permettant l'acheminement de l'aide humanitaire, ou la guerre va-t-elle se poursuivre et s'aggraver ? L'issue est ouverte car les belligérants (FAR et RSF) ont jusqu'ici ignoré les appels à la paix, mais la pression américaine, avec des menaces de sanctions, pourrait les contraindre à accepter une trêve. L'enjeu pour un lecteur français est la stabilité régionale et la crise humanitaire.",
+          "angle": null,
+          "a_verifier": "Confirmer la date exacte de la proposition américaine et les réactions des belligérants. Vérifier les chiffres de la population affectée.",
+          "mots_cles": [
+            "Soudan",
+            "cessez-le-feu",
+            "États-Unis",
+            "FAR",
+            "RSF",
+            "aide humanitaire",
+            "guerre",
+            "pression diplomatique"
+          ],
+          "scenarios": {
+            "favorable": "Les belligérants acceptent le cessez-le-feu de 90 jours, l'aide humanitaire arrive, et des négociations de paix s'engagent.",
+            "stable": "Un cessez-le-feu partiel est accepté mais violé régulièrement, l'aide arrive de manière limitée, et la guerre continue à bas bruit.",
+            "degrade": "Les belligérants refusent le cessez-le-feu, la guerre s'intensifie, et la crise humanitaire s'aggrave, avec des risques de famine et de déstabilisation régionale."
+          },
+          "echeance": null,
+          "sources": [
+            {
+              "titre": "RFI — Soudan: les États-Unis accentuent la pression sur les belligérants",
+              "url": "https://www.rfi.fr/fr/afrique/20261210-soudan-les-%C3%A9tats-unis-accentuent-la-pression-sur-les-bellig%C3%A9rants"
+            },
+            {
+              "titre": "Les Crises — Accord nucléaire États-Unis / Arabie saoudite : le temps presse pour les opposants Démocrates",
+              "url": "https://www.les-crises.fr/accord-nucleaire-etats-unis-arabie-saoudite-le-temps-presse-pour-les-opposants-democrates/"
+            },
+            {
+              "titre": "FrenchWeb — DOTFILE lève 10,2 millions d’euros pour accélérer aux États-Unis",
+              "url": "https://www.frenchweb.fr/dotfile-leve-10-2-millions-d-euros-pour-accelerer-aux-etats-unis/900000101?utm_source=rss&utm_medium=syndication&utm_campaign=flux_general&utm_content=article"
+            },
+            {
+              "titre": "Jeune Afrique — États-Unis-Afrique : l’imprévisibilité de l’administration Trump met le continent sous pression",
+              "url": "https://www.jeuneafrique.com/1869460/economie-entreprises/etats-unis-afrique-limprevisibilite-de-ladministration-trump-met-le-continent-sous-pression/"
+            }
+          ],
+          "origine": "veille",
+          "note": "Origine : flux RSS du 2026-12-11 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 4 média(s) : FrenchWeb, Jeune Afrique, Les Crises, RFI. Pays : FR. Registre de veille : geopolitique. Score de priorité 79/100 (rang 20). Titre d'origine : « Soudan: les États-Unis accentuent la pression sur les belligérants ». Articles de départ : https://www.rfi.fr/fr/afrique/20261210-soudan-les-%C3%A9tats-unis-accentuent-la-pression-sur-les-bellig%C3%A9rants | https://www.les-crises.fr/accord-nucleaire-etats-unis-arabie-saoudite-le-temps-presse-pour-les-opposants-democrates/ | https://www.frenchweb.fr/dotfile-leve-10-2-millions-d-euros-pour-accelerer-aux-etats-unis/900000101?utm_source=rss&utm_medium=syndication&utm_campaign=flux_general&utm_content=article | https://www.jeuneafrique.com/1869460/economie-entreprises/etats-unis-afrique-limprevisibilite-de-ladministration-trump-met-le-continent-sous-pression/. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+          "donnees": null,
+          "ajoute_le": "2026-12-11",
+          "publie_le": null,
+          "edition": null,
+          "enrichi_le": null
+        },
+        {
+          "type": "sujet",
+          "id": "geopolitique-l-espagne-accuse-le-maroc-d-avoir-provoque-la",
+          "titre": "L'Espagne accuse le Maroc d'avoir provoqué la crise migratoire de Ceuta : quelles suites ?",
+          "question": "L'Espagne va-t-elle obtenir des comptes du Maroc après avoir accusé une partie de son gouvernement d'avoir provoqué la crise migratoire de Ceuta, et cela peut-il modifier la gestion des frontières de l'UE ?",
+          "tag": "Géopolitique",
+          "statut": "a_traiter",
+          "validation": "valide",
+          "contexte": "Fin juillet 2026, entre 75 000 et 85 000 migrants ont franchi illégalement la frontière de Ceuta, enclave espagnole au Maroc. Un rapport de la police espagnole affirme qu'une partie du gouvernement marocain aurait délibérément provoqué ou exploité cette crise. Le Premier ministre espagnol Pedro Sanchez avait déjà évoqué des soupçons. Les investigations se poursuivent.",
+          "rationnel": "La question : l'Espagne va-t-elle obtenir des comptes du Maroc après avoir accusé une partie de son gouvernement d'avoir provoqué la crise migratoire de Ceuta, et cela peut-il modifier la gestion des frontières de l'UE ? L'issue est ouverte car les investigations espagnoles pointent une implication délibérée du Maroc, ce qui pourrait conduire à des sanctions diplomatiques ou à une renégociation des accords migratoires, mais Rabat peut nier ou minimiser, et l'UE doit décider d'une réponse collective. L'enjeu pour un lecteur français est la pression migratoire aux frontières sud de l'UE et la solidité de la coopération avec le Maroc.",
+          "angle": null,
+          "a_verifier": "Confirmer les chiffres exacts de migrants (75 000 à 85 000) et la date précise du rapport de police. Vérifier les réactions officielles du Maroc et de l'UE.",
+          "mots_cles": [
+            "Ceuta",
+            "crise migratoire",
+            "Maroc",
+            "Espagne",
+            "police espagnole",
+            "Pedro Sanchez",
+            "frontière",
+            "UE"
+          ],
+          "scenarios": {
+            "favorable": "L'Espagne et l'UE obtiennent des garanties du Maroc, qui coopère pour renforcer les contrôles et réduire les flux. La pression migratoire diminue, et les relations bilatérales s'améliorent.",
+            "stable": "Les accusations restent sans suite concrète, le Maroc nie toute implication, et la gestion des frontières reste inchangée, avec des crises ponctuelles.",
+            "degrade": "Le Maroc durcit sa position, les tensions diplomatiques s'aggravent, et de nouvelles vagues migratoires sont provoquées, menaçant la stabilité de l'enclave et la politique migratoire de l'UE."
+          },
+          "echeance": null,
+          "sources": [
+            {
+              "titre": "Libération — Crise migratoire de Ceuta : la police espagnole soupçonne l’implication «d’une partie du gouvernement marocain»",
+              "url": "https://www.liberation.fr/international/europe/crise-migratoire-de-ceuta-la-police-espagnole-soupconne-limplication-dune-partie-du-gouvernement-marocain-20261210_3YDTLM4EFRG57BCA3OBFVLBW6M/"
+            },
+            {
+              "titre": "France 24 — Crise migratoire à Ceuta : l'Espagne suspecte une partie du gouvernement marocain d'être impliquée",
+              "url": "https://www.france24.com/fr/afrique/20261210-crise-migratpoire-ceuta-espagne-suspecte-partie-gouvernement-marocain-impliqu%C3%A9"
+            },
+            {
+              "titre": "RFI — La police espagnole pointe l'implication du Maroc dans la crise migratoire de Ceuta",
+              "url": "https://www.rfi.fr/fr/afrique/20261210-la-police-espagnole-pointe-l-implication-du-maroc-dans-la-crise-migratoire-de-ceuta"
+            },
+            {
+              "titre": "France Culture — Crise migratoire de Ceuta : la police espagnole met en cause le Maroc",
+              "url": "https://www.radiofrance.fr/franceculture/podcasts/journal-de-18h/l-espagne-soupconne-le-maroc-dans-la-crise-migratoire-de-ceuta-3026472"
+            }
+          ],
+          "origine": "veille",
+          "note": "Origine : flux RSS du 2026-12-11 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 5 média(s) : Euronews, France 24, France Culture, Libération, RFI. Pays : EU, FR. Registre de veille : geopolitique. Score de priorité 81/100 (rang 13). Titre d'origine : « Crise migratoire à Ceuta : l'Espagne suspecte une partie du gouvernement marocain d'être impliquée ». Articles de départ : https://www.liberation.fr/international/europe/crise-migratoire-de-ceuta-la-police-espagnole-soupconne-limplication-dune-partie-du-gouvernement-marocain-20261210_3YDTLM4EFRG57BCA3OBFVLBW6M/ | https://www.france24.com/fr/afrique/20261210-crise-migratpoire-ceuta-espagne-suspecte-partie-gouvernement-marocain-impliqu%C3%A9 | https://www.rfi.fr/fr/afrique/20261210-la-police-espagnole-pointe-l-implication-du-maroc-dans-la-crise-migratoire-de-ceuta | https://www.radiofrance.fr/franceculture/podcasts/journal-de-18h/l-espagne-soupconne-le-maroc-dans-la-crise-migratoire-de-ceuta-3026472. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+          "donnees": null,
+          "ajoute_le": "2026-12-11",
+          "publie_le": null,
+          "edition": null,
+          "enrichi_le": null
+        },
+        {
+          "type": "sujet",
+          "id": "geopolitique-gadi-eisenkot-devient-premier-ministre-d-israel",
+          "titre": "Gadi Eisenkot devient Premier ministre d'Israël : peut-il restaurer l'État de droit et la paix ?",
+          "question": "Le nouveau Premier ministre israélien Gadi Eisenkot parviendra-t-il à restaurer l'État de droit et à relancer le processus diplomatique ?",
+          "tag": "Géopolitique",
+          "statut": "a_traiter",
+          "validation": "valide",
+          "contexte": "Gadi Eisenkot a été investi Premier ministre d'Israël le 10 décembre 2026 par la Knesset, succédant à Benyamin Nétanyahou. Il a promis de restaurer l'État de droit et de privilégier la diplomatie pour redonner du crédit à Israël sur la scène internationale. Son style contraste avec la politique de « terre brûlée » de son prédécesseur. Il doit composer avec une coalition fragile.",
+          "rationnel": "La question : Le nouveau Premier ministre israélien Gadi Eisenkot parviendra-t-il à restaurer l'État de droit et à relancer le processus diplomatique ? L'issue est ouverte car Eisenkot, investi le 10 décembre 2026, succède à Benyamin Nétanyahou avec un programme de réparation et de dialogue, mais il fait face à une Knesset fragmentée et à des défis sécuritaires majeurs. L'enjeu pour un lecteur français est de savoir si cette alternance peut modifier la dynamique du conflit israélo-palestinien et la stabilité régionale.",
+          "angle": null,
+          "a_verifier": "Confirmer la date exacte d'investiture (10 décembre 2026). Vérifier la composition de la coalition gouvernementale. Préciser les premières mesures annoncées par Eisenkot.",
+          "mots_cles": [
+            "Gadi Eisenkot",
+            "Israël",
+            "Premier ministre",
+            "Nétanyahou",
+            "État de droit",
+            "diplomatie",
+            "Knesset"
+          ],
+          "scenarios": {
+            "favorable": "Eisenkot forme un gouvernement stable, relance les négociations avec les Palestiniens et obtient une reconnaissance internationale accrue. La sécurité s'améliore avec une trêve durable à Gaza.",
+            "stable": "Eisenkot maintient le statu quo sécuritaire, engage des réformes internes limitées mais ne parvient pas à relancer le processus de paix. La situation reste tendue sans escalade majeure.",
+            "degrade": "La coalition d'Eisenkot s'effondre sous les pressions de l'opposition et des factions sécuritaires. Une nouvelle escalade militaire éclate à Gaza ou au Liban, et Israël s'isole diplomatiquement."
+          },
+          "echeance": null,
+          "sources": [
+            {
+              "titre": "Le Monde — « Nous ne pouvons pas changer le passé, ni effacer la douleur de la guerre. Mais nous pouvons écrire l’avenir » : la mission réparation de Gadi Eisenkot, quinzième premier ministre d’Israël",
+              "url": "https://www.lemonde.fr/international/article/2026/12/11/nous-ne-pouvons-pas-changer-le-passe-ni-effacer-la-douleur-de-la-guerre-mais-nous-pouvons-ecrire-l-avenir-la-mission-reparation-de-gadi-eisenkot-quinzieme-premier-ministre-d-israel_6820444_3210.html"
+            },
+            {
+              "titre": "Libération — En Israël, le nouveau Premier ministre Gadi Eisenkot ouvre la voie à une nouvelle ère",
+              "url": "https://www.liberation.fr/idees-et-debats/editorial/en-israel-le-nouveau-premier-ministre-gadi-eisenkot-ouvre-la-voie-a-une-nouvelle-ere-20261210_NZP5LBO4TNASLFGBA2L2OMEFIM/"
+            },
+            {
+              "titre": "France 24 — En direct : Gadi Eisenkot nouveau Premier ministre d'Israël avec 58 voix sur 120, Netanyahu évincé du pouvoir",
+              "url": "https://www.france24.com/fr/moyen-orient/20261210-en-direct-isra%C3%ABl-gouvernement-eisenkot-soumis-vote-confiance-knesset-parlement-netanyahu"
+            },
+            {
+              "titre": "RFI — Israël: Gadi Eisenkot sera-t-il le quinzième Premier ministre?",
+              "url": "https://www.rfi.fr/fr/podcasts/appels-sur-l-actualit%C3%A9/20261208-isra%C3%ABl-gadi-eisenkot-sera-t-il-le-15e-premier-ministre"
+            }
+          ],
+          "origine": "veille",
+          "note": "Origine : flux RSS du 2026-12-11 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 15 média(s) : Al Jazeera, BBC, Channel NewsAsia, Deutsche Welle, Financial Times, Foreign Policy, France 24, Japan Times. Pays : DE, FR, GB, IN, JP, QA, SG, US. Registre de veille : geopolitique. Score de priorité 93/100 (rang 8). Titre d'origine : « En Israël, le nouveau Premier ministre Gadi Eisenkot ouvre la voie à une nouvelle ère ». Articles de départ : https://www.lemonde.fr/international/article/2026/12/11/nous-ne-pouvons-pas-changer-le-passe-ni-effacer-la-douleur-de-la-guerre-mais-nous-pouvons-ecrire-l-avenir-la-mission-reparation-de-gadi-eisenkot-quinzieme-premier-ministre-d-israel_6820444_3210.html | https://www.liberation.fr/idees-et-debats/editorial/en-israel-le-nouveau-premier-ministre-gadi-eisenkot-ouvre-la-voie-a-une-nouvelle-ere-20261210_NZP5LBO4TNASLFGBA2L2OMEFIM/ | https://www.france24.com/fr/moyen-orient/20261210-en-direct-isra%C3%ABl-gouvernement-eisenkot-soumis-vote-confiance-knesset-parlement-netanyahu | https://www.rfi.fr/fr/podcasts/appels-sur-l-actualit%C3%A9/20261208-isra%C3%ABl-gadi-eisenkot-sera-t-il-le-15e-premier-ministre. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+          "donnees": null,
+          "ajoute_le": "2026-12-11",
+          "publie_le": null,
+          "edition": null,
+          "enrichi_le": null
         },
         {
           "type": "sujet",
@@ -7872,6 +8083,100 @@
         {
           "type": "commentaire",
           "texte": "Faire tourner les sous-thèmes : marchés financiers, monnaies (dollar, or, bitcoin), dette et taux d'intérêt, matières premières (pétrole, énergie), entreprises et secteurs à l'échelle mondiale, inégalités, démographie économique, luxe et consommation… Nouveau registre créé le 12 août (retour utilisateur), scindé de l'ancien slot \"Géopolitique / international — lundi\" qui mélangeait géopolitique dure et économie mondiale — voir la note dans la section Géopolitique — lundi pour la règle de classement des sujets à cheval sur les deux."
+        },
+        {
+          "type": "sujet",
+          "id": "economie-l-europe-peut-elle-securiser-son",
+          "titre": "L'Europe peut-elle sécuriser son approvisionnement en nickel sans dépendre de la Chine via l'Indonésie ?",
+          "question": "D'ici 2030, l'UE parviendra-t-elle à diversifier ses chaînes d'approvisionnement en nickel pour ses batteries, face à la domination chinoise en Indonésie ?",
+          "tag": "Économie & finance",
+          "statut": "a_traiter",
+          "validation": "valide",
+          "contexte": "L'UE cherche à réduire sa dépendance économique envers la Chine, notamment pour les métaux critiques comme le nickel, essentiel aux batteries électriques. L'Indonésie est devenue le premier producteur mondial de nickel, avec 55 % de l'offre mondiale en 2025, mais ses usines de transformation sont largement financées par des capitaux chinois. Les règles européennes exigent que les producteurs aient un contrôle effectif sur leurs chaînes d'approvisionnement, ce que les raffineries indonésiennes ne peuvent pas garantir. L'UE a lancé des discussions avec l'Indonésie pour un accord sur les matières premières critiques, mais les négociations sont tendues.",
+          "rationnel": "La question : d'ici 2030, l'UE parviendra-t-elle à diversifier ses chaînes d'approvisionnement en nickel pour ses batteries, face à la domination chinoise en Indonésie ? L'issue est ouverte car l'Indonésie produit 55 % du nickel mondial, mais ses raffineries sont majoritairement financées par des capitaux chinois, ce qui contredit les règles européennes de contrôle des chaînes d'approvisionnement. L'UE peut soit imposer des normes strictes (favorable), soit trouver un compromis avec Jakarta (stable), soit voir ses efforts de diversification échouer (dégradé). L'enjeu pour un lecteur français est la dépendance stratégique de l'industrie automobile et des batteries, clé de la transition énergétique.",
+          "angle": null,
+          "a_verifier": "Part exacte du nickel indonésien raffiné par des entreprises chinoises ; échéance des négociations UE-Indonésie ; alternatives (Australie, Canada) et leurs capacités.",
+          "mots_cles": [
+            "nickel",
+            "Indonésie",
+            "UE",
+            "chaînes d'approvisionnement",
+            "batteries électriques",
+            "Chine",
+            "métaux critiques",
+            "dépendance économique"
+          ],
+          "scenarios": {
+            "favorable": "L'UE signe un accord avec l'Indonésie imposant des normes de transparence et de contrôle, réduisant la part chinoise à moins de 30 % d'ici 2030, et sécurise ses approvisionnements.",
+            "stable": "Les négociations aboutissent à un compromis : l'UE accepte une part chinoise de 50 % en échange d'engagements indonésiens sur la durabilité, sans rupture majeure.",
+            "degrade": "L'UE échoue à s'entendre, l'Indonésie renforce ses liens avec la Chine, et les importations européennes de nickel restent dominées par Pékin, compromettant l'autonomie stratégique."
+          },
+          "echeance": null,
+          "sources": [
+            {
+              "titre": "The Economist — Diversifying supply chains is hard—just ask Europe",
+              "url": "https://www.economist.com/finance-and-economics/2026/12/03/diversifying-supply-chains-is-hard-just-ask-europe"
+            },
+            {
+              "titre": "The Interpreter (Lowy) — Europe’s hopes for clean supply chains collides with Indonesia’s nickel",
+              "url": "https://www.lowyinstitute.org/the-interpreter/europe-s-hopes-for-clean-supply-chains-collides-with-indonesia-s-nickel"
+            }
+          ],
+          "origine": "veille",
+          "note": "Origine : flux RSS du 2026-12-11 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 2 média(s) : The Economist, The Interpreter. Pays : AU, GB. Registre de veille : economie. Score de priorité 68/100 (rang 38). Titre d'origine : « Europe’s hopes for clean supply chains collides with Indonesia’s nickel ». Articles de départ : https://www.economist.com/finance-and-economics/2026/12/03/diversifying-supply-chains-is-hard-just-ask-europe | https://www.lowyinstitute.org/the-interpreter/europe-s-hopes-for-clean-supply-chains-collides-with-indonesia-s-nickel. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+          "donnees": null,
+          "ajoute_le": "2026-12-11",
+          "publie_le": null,
+          "edition": null,
+          "enrichi_le": null
+        },
+        {
+          "type": "sujet",
+          "id": "economie-etats-unis-l-assouplissement-des-regles",
+          "titre": "États-Unis : l'assouplissement des règles bancaires va-t-il relancer le crédit ou fragiliser le système ?",
+          "question": "Les nouvelles règles de capital bancaire finalisées par la Fed le 10 décembre 2026, qui réduisent les réserves obligatoires, vont-elles stimuler le crédit aux entreprises et ménages américains d'ici 2028, ou accroître le risque systémique en cas de récession ?",
+          "tag": "Économie & finance",
+          "statut": "a_traiter",
+          "validation": "valide",
+          "contexte": "Le 10 décembre 2026, la Réserve fédérale américaine a finalisé des règles assouplissant les exigences de capital pour les banques, permettant de détenir moins de réserves. La décision a été prise avec une rare dissidence de trois gouverneurs nommés par les démocrates. Les banques affirment que cela libérera des milliards pour le crédit, tandis que les critiques craignent une vulnérabilité accrue en cas de choc économique.",
+          "rationnel": "La question : les nouvelles règles de capital bancaire finalisées par la Fed le 10 décembre 2026, qui réduisent les réserves obligatoires, vont-elles stimuler le crédit aux entreprises et ménages américains d'ici 2028, ou accroître le risque systémique en cas de récession ? L'issue est ouverte car la décision a été adoptée sur une voix de majorité, avec trois gouverneurs démocrates en désaccord, et les banques promettent plus de prêts tandis que les critiques alertent sur des buffers insuffisants. L'enjeu pour un lecteur français est l'impact sur les marchés financiers mondiaux et la stabilité bancaire européenne.",
+          "angle": null,
+          "a_verifier": "Vérifier le texte exact des règles finalisées et le montant des réserves libérées. Confirmer les prévisions de croissance du crédit.",
+          "mots_cles": [
+            "Réserve fédérale",
+            "règles capital bancaire",
+            "assouplissement",
+            "crédit",
+            "risque systémique",
+            "États-Unis 2026"
+          ],
+          "scenarios": {
+            "favorable": "Les banques augmentent les prêts de 5 à 10 % en 2027, stimulant l'investissement et la consommation sans hausse des défauts, et l'économie américaine évite la récession.",
+            "stable": "Le crédit progresse modérément (2-3 %), mais les banques restent prudentes, et le système financier ne montre ni fragilité ni dynamisme particulier.",
+            "degrade": "Une récession en 2027-2028 expose des banques sous-capitalisées, entraînant une crise de confiance et des sauvetages publics, comme lors de la crise des Savings and Loan."
+          },
+          "echeance": null,
+          "sources": [
+            {
+              "titre": "New York Times — Divided Fed Finalizes Looser Capital Rules for Banks",
+              "url": "https://www.nytimes.com/2026/12/10/business/banking-capital-rules-federal-reserve.html"
+            },
+            {
+              "titre": "Réserve fédérale — Agencies issue final rules to modernize the regulatory capital framework and maintain the strength of the banking system",
+              "url": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261210a.htm"
+            },
+            {
+              "titre": "Wall Street Journal — The Fed Finalizes Bank Capital Rules Over Rare Dissent",
+              "url": "https://www.wsj.com/finance/the-fed-is-set-to-finalize-bank-capital-rules-over-rare-dissent-3f1e6108?mod=rss_markets_main"
+            }
+          ],
+          "origine": "veille",
+          "note": "Origine : flux RSS du 2026-12-11 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 3 média(s) : New York Times, Réserve fédérale, Wall Street Journal. Pays : US. Registre de veille : economie. Score de priorité 72/100 (rang 34). Titre d'origine : « Agencies issue final rules to modernize the regulatory capital framework and maintain the strength of the banking system ». Articles de départ : https://www.nytimes.com/2026/12/10/business/banking-capital-rules-federal-reserve.html | https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261210a.htm | https://www.wsj.com/finance/the-fed-is-set-to-finalize-bank-capital-rules-over-rare-dissent-3f1e6108?mod=rss_markets_main. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+          "donnees": null,
+          "ajoute_le": "2026-12-11",
+          "publie_le": null,
+          "edition": null,
+          "enrichi_le": null
         },
         {
           "type": "sujet",

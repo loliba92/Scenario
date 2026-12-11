@@ -1,6 +1,6 @@
 {
  "version": 1,
- "genere_le": "2026-12-10",
+ "genere_le": "2026-12-11",
  "jours": {
   "2026-11-26": {
    "total": 1,
@@ -129,13 +129,13 @@
    }
   },
   "2026-12-09": {
-   "total": 36,
+   "total": 35,
    "themes": {
     "Budget de la France": 3,
     "Intelligence artificielle": 4,
     "Affaire libyenne": 1,
     "Trump et États-Unis": 4,
-    "Proche-Orient": 5,
+    "Proche-Orient": 4,
     "Épidémie Ebola en RDC": 1,
     "Énergie et nucléaire": 1,
     "Présidentielle 2027": 2,
@@ -146,8 +146,8 @@
     "Budget de la France": 5,
     "Intelligence artificielle": 29,
     "Affaire libyenne": 2,
-    "Trump et États-Unis": 45,
-    "Proche-Orient": 47,
+    "Trump et États-Unis": 47,
+    "Proche-Orient": 44,
     "Épidémie Ebola en RDC": 6,
     "Énergie et nucléaire": 2,
     "Présidentielle 2027": 3,
@@ -156,26 +156,47 @@
    }
   },
   "2026-12-10": {
-   "total": 26,
+   "total": 36,
    "themes": {
-    "Trump et États-Unis": 4,
+    "Intelligence artificielle": 4,
+    "Extrême droite en Europe": 2,
+    "Trump et États-Unis": 5,
+    "Énergie et nucléaire": 1,
     "Ukraine et Russie": 2,
     "Proche-Orient": 1,
     "Budget de la France": 3,
     "Climat et météo": 2,
-    "Intelligence artificielle": 2,
     "Présidentielle 2027": 1,
     "Cinéma et séries": 1
    },
    "medias": {
-    "Trump et États-Unis": 29,
-    "Ukraine et Russie": 17,
+    "Intelligence artificielle": 15,
+    "Extrême droite en Europe": 9,
+    "Trump et États-Unis": 32,
+    "Énergie et nucléaire": 3,
+    "Ukraine et Russie": 20,
     "Proche-Orient": 18,
     "Budget de la France": 4,
     "Climat et météo": 6,
-    "Intelligence artificielle": 4,
     "Présidentielle 2027": 2,
     "Cinéma et séries": 2
+   }
+  },
+  "2026-12-11": {
+   "total": 21,
+   "themes": {
+    "Proche-Orient": 6,
+    "Ukraine et Russie": 1,
+    "Intelligence artificielle": 5,
+    "Musique": 1,
+    "Présidentielle 2027": 2
+   },
+   "medias": {
+    "Proche-Orient": 71,
+    "Ukraine et Russie": 8,
+    "Intelligence artificielle": 28,
+    "Musique": 15,
+    "Présidentielle 2027": 0
    }
   }
  }
