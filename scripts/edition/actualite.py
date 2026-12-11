@@ -1553,6 +1553,51 @@ def texte_compteur(total: int, avec: int) -> str:
     return f"{total} actualité{'s' if total > 1 else ''}, dont {avec} sur Scénario"
 
 
+JOURS_FRAIS = 3          # aujourd'hui, hier, avant-hier : au-delà, les jours passent sous « Plus ancien » (replié)
+
+
+def bloc_jour(date: str, items: list[dict], cart, aujourdhui: dt.date, tri=None, classe: str = "nw-liste") -> str:
+    """Un jour de la liste : intertitre (« Aujourd'hui », « Hier », « mercredi 9 décembre 2026 ») et ses cartes ; au-delà de MAX_PAR_JOUR, le reste est replié."""
+    items = sorted(items, key=lambda x: x.get("recent") or "", reverse=True)          # la plus récente d'abord…
+    items.sort(key=tri or (lambda x: -(x.get("note") or 0)))                           # …puis par importance (tri stable)
+    try:
+        etiquette = etiquette_jour(date_iso(date), aujourdhui)
+    except (ValueError, TypeError):
+        etiquette = date
+    titre_jour = f'<h4 class="actu-jour-t">{e(etiquette)}<span class="n">{len(items)}</span></h4>'
+    corps = f'<div class="{classe}">' + "".join(cart(it, jour=date) for it in items[:MAX_PAR_JOUR]) + "</div>"
+    plus = items[MAX_PAR_JOUR:]
+    if plus:
+        n = len(plus)
+        corps += (f'<details class="nw-reste"><summary>{"Voir les " + str(n) + " autres actualités" if n > 1 else "Voir l’autre actualité"}'
+                  f'</summary><div class="{classe}">' + "".join(cart(it, jour=date) for it in plus) + "</div></details>")
+    return f'<div class="actu-jour" data-jour="{e(date)}">{titre_jour}{corps}</div>'
+
+
+def jours_html(items: list[dict], cart, jour_defaut: str, aujourdhui: dt.date, tri=None, classe: str = "nw-liste") -> str:
+    """Les actualités groupées par date réelle, du plus récent au plus ancien. Les jours de plus de JOURS_FRAIS jours sont réunis
+    sous un seul bloc replié « Plus ancien » : la page reste celle du jour, sans perdre la mémoire des derniers jours."""
+    groupes: dict[str, list[dict]] = {}
+    for it in items:                                  # par date réelle de l'actualité, pas par jour de passage de la veille
+        groupes.setdefault(date_de(it, jour_defaut), []).append(it)
+    frais, anciens, n_anciens = [], [], 0
+    for date in sorted(groupes, reverse=True):
+        try:
+            age = (aujourdhui - date_iso(date)).days
+        except (ValueError, TypeError):
+            age = 0
+        bloc = bloc_jour(date, groupes[date], cart, aujourdhui, tri, classe)
+        if age >= JOURS_FRAIS:
+            anciens.append(bloc)
+            n_anciens += len(groupes[date])
+        else:
+            frais.append(bloc)
+    sortie = "".join(frais)
+    if anciens:
+        sortie += (f'<details class="nw-ancien"><summary>Plus ancien <span class="n">{n_anciens}</span></summary>' + "".join(anciens) + "</details>")
+    return sortie
+
+
 def titre_section(texte: str, n: int, ident: str) -> str:
     return f'<h3 class="actu-sec-t" id="{ident}">{e(texte)} <span class="n">{n}</span></h3>'
 
@@ -1616,32 +1661,14 @@ def rendre_contenu(donnees: dict, histo_themes: dict | None = None, registre_the
     if not total:
         h.append('<p class="actu-vide">Aucune actualité pour le moment.</p>')
     if avec_sc:
-        avec_sc.sort(key=lambda x: (ORDRE_STATUT.get(verdict(x, aujourdhui)["etat"], 9), -(x.get("note") or 0)))
         h.append('<section class="actu-sec" id="sur-scenario">' + titre_section("Sur Scénario", avec, "t-sc")
-                 + '<div class="nw-grille">' + "".join(cart(it) for it in avec_sc) + "</div></section>")
+                 + jours_html(avec_sc, cart, jours[0] if jours else "", aujourdhui,
+                              tri=lambda x: (ORDRE_STATUT.get(verdict(x, aujourdhui)["etat"], 9), -(x.get("note") or 0)),
+                              classe="nw-grille") + "</section>")
     reste_total = total - avec
     if reste_total:
-        h.append('<section class="actu-sec" id="le-reste">' + titre_section("Le reste de l'actualité", reste_total, "t-reste"))
-        reste = [it for it in tous if it not in avec_sc]
-        groupes: dict[str, list[dict]] = {}
-        for it in reste:                                  # par date réelle de l'actualité, pas par jour de passage de la veille
-            groupes.setdefault(date_de(it, jours[0] if jours else ""), []).append(it)
-        for date in sorted(groupes, reverse=True):
-            items = sorted(groupes[date], key=lambda x: x.get("recent") or "", reverse=True)          # la plus récente d'abord…
-            items.sort(key=lambda x: -(x.get("note") or 0))                                          # …puis par importance (tri stable)
-            try:
-                etiquette = etiquette_jour(date_iso(date), aujourdhui)
-            except (ValueError, TypeError):
-                etiquette = date
-            titre_jour = f'<h4 class="actu-jour-t">{e(etiquette)}<span class="n">{len(items)}</span></h4>'
-            corps = '<div class="nw-liste">' + "".join(cart(it, jour=date) for it in items[:MAX_PAR_JOUR]) + "</div>"
-            plus = items[MAX_PAR_JOUR:]
-            if plus:
-                n = len(plus)
-                corps += (f'<details class="nw-reste"><summary>{"Voir les " + str(n) + " autres actualités" if n > 1 else "Voir l’autre actualité"}'
-                          '</summary><div class="nw-liste">' + "".join(cart(it, jour=date) for it in plus) + "</div></details>")
-            h.append(f'<div class="actu-jour" data-jour="{e(date)}">{titre_jour}{corps}</div>')
-        h.append("</section>")
+        h.append('<section class="actu-sec" id="le-reste">' + titre_section("Le reste de l'actualité", reste_total, "t-reste")
+                 + jours_html([it for it in tous if it not in avec_sc], cart, jours[0] if jours else "", aujourdhui) + "</section>")
     h.append('<p class="actu-vide" id="filtre-vide" hidden>Aucune actualité pour ce filtre.</p>')
     h.append("</div></section></main>")
     h.append(JS_FILTRE)
@@ -1772,7 +1799,7 @@ JS_FILTRE = """<script>
   function viserAncre() {
     var id = decodeURIComponent((location.hash || '').slice(1)), c = id && document.getElementById(id);
     if (!c) return;
-    var d = c.closest('details'); if (d) d.open = true;
+    var d = c.closest('details'); while (d) { d.open = true; d = d.parentElement && d.parentElement.closest('details'); }
     var aller = function () { c.scrollIntoView({ block: 'start' }); };
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(aller); else aller();
   }
@@ -1800,6 +1827,11 @@ JS_FILTRE = """<script>
     each('#le-fil .actu-jour', function (j) {
       var v = j.querySelectorAll('.nw:not([hidden])').length, t = j.querySelector('.actu-jour-t .n');
       j.hidden = !v; if (t) t.textContent = v;
+    });
+    each('#le-fil details.nw-ancien', function (d) {
+      var v = d.querySelectorAll('.nw:not([hidden])').length, t = d.querySelector('summary .n');
+      d.hidden = !v; if (t) t.textContent = v;
+      if (!tout && v) d.open = true;       // un filtre est actif : on montre aussi les résultats plus anciens
     });
     each('#le-fil details.nw-reste', function (d) {
       var v = d.querySelectorAll('.nw:not([hidden])').length;
@@ -1948,10 +1980,20 @@ CSS_PAGE = """
 
   /* Sections et jours */
   .actu-sec{ margin-top:22px; scroll-margin-top:84px; }
-  .actu-sec[hidden], .actu-jour[hidden], .nw[hidden], .nw-reste[hidden]{ display:none !important; }
+  .actu-sec[hidden], .actu-jour[hidden], .nw-ancien[hidden], .nw[hidden], .nw-reste[hidden]{ display:none !important; }
   .actu-sec-t{ font-family:"JetBrains Mono",monospace; font-size:.72rem; font-weight:600; letter-spacing:.1em; text-transform:uppercase; color:var(--gold); margin:0 0 12px; }
   .actu-sec-t .n, .actu-jour-t .n{ color:var(--paper-dim); margin-left:6px; font-weight:500; }
   .actu-jour + .actu-jour{ margin-top:18px; }
+  .nw-ancien{ margin-top:22px; }
+  .nw-ancien > summary{ cursor:pointer; list-style:none; font-family:"JetBrains Mono",monospace; font-size:.72rem; letter-spacing:.1em; text-transform:uppercase;
+    color:var(--gold); border:1px solid var(--hairline); border-radius:10px; padding:11px 14px; display:flex; align-items:center; gap:8px; }
+  .nw-ancien > summary::-webkit-details-marker{ display:none; }
+  .nw-ancien > summary::before{ content:"▸"; }
+  .nw-ancien[open] > summary::before{ content:"▾"; }
+  .nw-ancien > summary:hover{ border-color:var(--gold); }
+  .nw-ancien > summary:focus-visible{ outline:2px solid var(--gold); outline-offset:2px; }
+  .nw-ancien > summary .n{ color:var(--paper-dim); }
+  .nw-ancien[open] > summary{ margin-bottom:16px; }
   .actu-jour-t{ font-family:"Fraunces",Georgia,serif; font-size:1.1rem; font-weight:600; margin:0 0 6px; }
   .actu-jour-t .n{ font-family:"JetBrains Mono",monospace; font-size:.7rem; }
 

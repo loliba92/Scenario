@@ -225,9 +225,23 @@ class RenduTest(unittest.TestCase):
         self.assertNotIn("Pas de scénario", page)          # on ne signale que ce qui existe
         for attendu in ("Scénario en préparation pour le mercredi 9 décembre", "Sur Scénario", "Le reste de l&#x27;actualité",
                         "À la une", "Un test d&#x27;explication", 'rel="canonical" href="https://lesscenarios.fr/actualite.html"',
-                        "CollectionPage", "BreadcrumbList", '<time class="nw-age" datetime="2026-12-06" title="6 décembre">',
+                        "CollectionPage", "BreadcrumbList", '<h4 class="actu-jour-t">Aujourd&#x27;hui',
                         'class="puce" data-dom="tous"', 'data-sc="oui"', 'data-sc="non"', 'id="compteur"', "<main"):
             self.assertIn(attendu, page)
+
+    def test_les_actualites_sont_groupees_par_jour_et_les_anciennes_repliees(self):
+        d = self.donnees()
+        d["genere_le"] = "2026-12-12"
+        page = a.rendre_page(d)
+        self.assertIn('<details class="nw-ancien"><summary>Plus ancien', page)        # le 6 décembre a plus de 3 jours
+        i = page.index('class="nw-ancien"')
+        self.assertIn("dimanche 6 décembre 2026", page[i:])                           # …et il est sous « Plus ancien »
+
+    def test_un_jour_recent_n_est_pas_replie(self):
+        d = self.donnees()
+        d["genere_le"] = "2026-12-07"
+        page = a.rendre_page(d)
+        self.assertNotIn('class="nw-ancien"', page)
 
     def test_badge_nouveau_et_filtre(self):
         d = self.donnees()
