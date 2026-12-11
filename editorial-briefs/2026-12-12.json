@@ -1,0 +1,312 @@
+{
+  "date": "2026-12-12",
+  "registre": "culture",
+  "sujet": {
+    "titre_propose": "Budget culture 2027 : le spectacle vivant peut-il survivre à une baisse de 4 % des crédits à la création ?",
+    "h1": "Budget culture 2027 : le spectacle vivant peut-il survivre à une baisse de 4 % des crédits à la création ?",
+    "question_posee": "Budget culture 2027 : le spectacle vivant peut-il survivre à une baisse de 4 % des crédits à la création ?",
+    "eyebrow": "Samedi, culture",
+    "angle": "Le PLF 2027 prévoit une baisse de 4 % des crédits à la création, alors que 28 structures du spectacle vivant attendent toujours une partie de leur subvention 2026. La ministre promet d'amortir l'impact au cas par cas, mais la trésorerie des scènes nationales et CDN est à bout.",
+    "tags": [
+      "culture",
+      "budget",
+      "spectacle-vivant"
+    ],
+    "domain": "culture",
+    "image_keywords": "theater stage empty curtain",
+    "complexite": 3,
+    "origine_prioritaire": "Budget culture 2027 : le spectacle vivant peut-il survivre à une baisse de 4 % des crédits à la création ?",
+    "origine_id": "actualite-francaise-budget-culture-2027-le-spectacle-vivant-peut-il",
+    "point_de_depart": {
+      "id": "actualite-francaise-budget-culture-2027-le-spectacle-vivant-peut-il",
+      "registre": "culture",
+      "titre": "Budget culture 2027 : le spectacle vivant peut-il survivre à une baisse de 4 % des crédits à la création ?",
+      "question": "Budget culture 2027 : le spectacle vivant peut-il survivre à une baisse de 4 % des crédits à la création ?",
+      "contexte": "Le 2 octobre 2026, le PLF 2027 prévoit une baisse de 0,6 % du budget global de la Culture (–1,6 % hors annulations en cours d'année), mais de 4 % pour le volet création. La ministre Catherine Pégard promet d'amortir l'impact « au cas par cas ». Pourtant, 28 scènes nationales, théâtres et opéras n'ont toujours pas reçu 13 % de leur subvention 2026 (ex. 233 000 € pour la MAC de Créteil, 600 000 € pour Nanterre-Amandiers). Le Syndeac alerte sur un « démantèlement progressif du service public de la culture sur les territoires ».",
+      "rationnel": "La question : face à des subventions 2026 encore impayées et une coupe 2027 structurelle, le réseau du spectacle vivant public (scènes nationales, CDN, pôles cirque, compagnies conventionnées) va-t-il réduire la voilure (moins de créations, moins de tournée, suppressions de postes) ou l'État débloquera-t-il in extremis des fonds d'urgence ? L'issue est ouverte car le gouvernement assume l'effort budgétaire, mais la mobilisation du Festival d'Avignon a déjà obtenu un recul partiel en 2026 ; la trésorerie des structures est exsangue (salaires versés en retard). Pour un lecteur français, c'est l'accès à la culture de proximité qui est en jeu.",
+      "mots_cles": [
+        "budget culture 2027",
+        "spectacle vivant",
+        "subventions impayées 2026",
+        "Syndeac",
+        "scènes nationales",
+        "CDN",
+        "Catherine Pégard",
+        "PLF 2027 création"
+      ],
+      "angle": null,
+      "a_verifier": "Montant exact des reports de paiement 2026 par structure ; calendrier de vote des crédits culture à l'Assemblée (semaine du 13 octobre).",
+      "scenarios_brouillon": {
+        "favorable": "Le gouvernement accepte un amendement transpartisan (PS, LR, écologistes) rétablissant 50-80 M€ pour la création via le fonds de réserve. Les subventions 2026 sont versées avant fin octobre. Le réseau tient.",
+        "stable": "L'État verse les arriérés 2026 au compte-gouttes (novembre-décembre). Les structures gèlent les créations 2027, réduisent l'action culturelle, ne renouvellent pas les CDD. Le maillage territorial s'effiloche sans rupture brutale.",
+        "degrade": "Plusieurs scènes nationales (Créteil, Nanterre, Châlons) déposent le bilan ou demandent la procédure de redressement. L'État refuse tout complément. Le Syndeac appelle à la grève générale du spectacle public. Des festivals 2027 sont annulés."
+      },
+      "echeance": {
+        "date": "2026-10-20",
+        "raison": "Examen des crédits culture en commission des finances puis en séance (semaine du 20 octobre)."
+      },
+      "sources_pistes": [
+        {
+          "titre": "Le budget de la culture en baisse de 0,6 % dans le projet de loi de finances 2027 – Le Monde",
+          "url": "https://www.lemonde.fr/culture/article/2026/10/02/le-budget-de-la-culture-en-baisse-de-0-6-dans-le-projet-de-loi-de-finances-2027_6787141_3246.html"
+        },
+        {
+          "titre": "Budget de la culture : déjà à l'os, le spectacle vivant s'inquiète pour la survie de ses missions – Télérama",
+          "url": "https://www.telerama.fr/debats-reportages/budget-de-la-culture-deja-a-l-os-le-spectacle-vivant-s-inquiete-pour-la-survie-de-ses-missions-7033203.php"
+        }
+      ],
+      "tag": "culture & budget",
+      "origine": "veille",
+      "note_editoriale": "Ajouté automatiquement le 2026-10-04 (recherche OpenRouter, voir scripts/edition/generate_hot_topics.py) — à valider avant de passer en priorité.",
+      "donnees_graphique": "[relevé du 2026-10-09] Subventions d'État 2026 gelées puis débloquées pour le spectacle vivant (unité : euros). MAC de Créteil = 233 000 (2026) ; Nanterre-Amandiers = 600 000 (2026) ; Total 28 structures = 10 000 000 (2026). Sources : https://www.telerama.fr/debats-reportages/budget-de-la-culture-deja-a-l-os-le-spectacle-vivant-s-inquiete-pour-la-survie-de-ses-missions-7033203.php ; https://www.leparisien.fr/culture-loisirs/culture-les-credits-2026-geles-pour-28-structures-du-spectacle-vivant-vont-leur-etre-verses-annonce-le-ministere-21-07-2026-MP66GKGBSNAZ7BDLWO44FXCALI.php ; https://www.lefigaro.fr/culture/spectacle-vivant-les-credits-2026-geles-pour-28-structures-vont-finalement-leur-etre-alloues-20260721",
+      "dossier_incomplet": []
+    }
+  },
+  "anti_doublon": {
+    "veille_ok": true,
+    "meme_registre_ok": true,
+    "notes": "Veille (11/12) : cyberattaques chômage américains, aucun recoupement. Registre culture : dernière édition culture le 5/12 (Simon Abkarian / Théâtre du Soleil) — sujet différent (direction artistique vs budget spectacle vivant). Éditions culture précédentes : 28/11 (cinéma français vs plateformes), 14/11 (The Weeknd tournée), 10/10 (art expérience), 3/10 (viralité organique), 17/10 (jeu vidéo), 18/09 (Sheeran-Macklemore), 12/09 (Hollywood suites), 10/08 (cinéma mondial streaming), 3/08 (Ceuta frontière), 2/08 (streaming payer plus), 1/08 (musique IA), 31/07 (méga-feux), 30/07 (Arabie saoudite sport), 29/07 (budget 2027 Lecornu), 28/07 (milliardaires), 25/07 (Ubisoft), 18/07 (Spider-Man vs Avengers), 17/07 (sport équitable), 16/07 (sport humain IA), 15/07 (football féminin rentabilité), 14/07 (CNews pétition), 13/07 (CERN désintégration), 12/07 (BCE récession), 11/07 (gel fonctionnaires), 10/07 (législatives russes), 9/07 (guerre raffineries), 8/07 (Netflix cinéma mondial), 7/07 (robotique), 6/07 (assureurs solvabilité), 5/07 (facturation électronique), 4/07 (Kaliningrad), 3/07 (terres rares), 2/07 (sport compétition équitable), 1/07 (art numérique), 30/06 (IA emploi), 29/06 (bulle IA), 28/06 (police justice), 27/06 (Éthiopie-Érythrée), 26/06 (climat frontières), 25/06 (Pass Sport), 24/06 (Spotify album), 23/06 (eau ressource), 22/06 (inégalités), 21/06 (France six fragilités), 20/06 (mobilisation lycéenne), 19/06 (Corée du Nord missile), 18/06 (Zidane Bleus), 17/06 (jeu vidéo art), 16/06 (énergie sombre CEA), 15/06 (métaux rares Chine), 14/06 (assurance chômage), 13/06 (IA risque extinction), 12/06 (défense européenne), 11/06 (Milan-Cortina IA juges), 10/06 (art œuvre expérience), 9/06 (cancer vaccins), 8/06 (dette mondiale FMI), 7/06 (déserts médicaux), 6/06 (guerre hybride Russie), 5/06 (GPS monde), 4/06 (Championnat Nations rugby), 3/06 (viralité organique), 2/06 (dépistage cancer sein), 1/06 (Bitcoin institutionnel), 30/05 (plans sociaux), 29/05 (Lune eau glacée), 28/05 (ordre mondial), 27/05 (Mbappé Ceuta), 26/05 (Chine pop culture), 25/05 (Ozempic), 24/05 (BCE Fed choc pétrolier), 23/05 (carburants menaces hybrides Macron), 22/05 (Bab el-Mandeb), 21/05 (USA-Chine trêve), 20/05 (basket NBA Europe), 19/05 (Sheeran-Macklemore), 18/05 (neuropathies), 17/05 (dollar fin règne), 16/05 (ARENH facture), 15/05 (fusion nucléaire), 14/05 (Taïwan Trump Xi), 13/05 (budget 2027 Lecornu), 12/05 (Hollywood suites), 11/05 (IA 725 milliards), 10/05 (métropoles riches États), 9/05 (France trois visages), 8/05 (OpenAI 1000 milliards), 7/05 (Groenland UE 200 millions), 6/05 (sport féminin loi), 5/05 (marché art records), 4/05 (Lune Washington Pékin), 3/05 (Wall Street hausse), 2/05 (pesticides Anses), 1/05 (présidentielle 2027 qui peut battre RN). Aucun recoupement fort avec le sujet du jour (budget spectacle vivant 2027)."
+  },
+  "faits_verifies": [
+    {
+      "affirmation": "Le projet de loi de finances 2027 prévoit une baisse de 0,6 % du budget global de la Culture, soit -1,6 % hors annulations en cours d'année, et une baisse de 4 % pour le volet création.",
+      "chiffre": "-0,6 % budget global, -4 % volet création",
+      "date_du_chiffre": "2026-10-02",
+      "sources": [
+        "lemonde-budget-culture-2027"
+      ],
+      "confiance": "haute"
+    },
+    {
+      "affirmation": "28 structures du spectacle vivant (scènes nationales, théâtres, opéras) n'ont pas reçu 13 % de leur subvention 2026, représentant environ 10 millions d'euros au total.",
+      "chiffre": "13 % non versé, 10 millions d'euros",
+      "date_du_chiffre": "2026-10-04",
+      "sources": [
+        "telerama-spectacle-vivant-budget"
+      ],
+      "confiance": "haute"
+    },
+    {
+      "affirmation": "La MAC de Créteil attend 233 000 euros de sa subvention 2026, et Nanterre-Amandiers 600 000 euros.",
+      "chiffre": "233 000 euros (MAC Créteil), 600 000 euros (Nanterre-Amandiers)",
+      "date_du_chiffre": "2026-10-04",
+      "sources": [
+        "telerama-spectacle-vivant-budget",
+        "lefigaro-credits-2026-geles"
+      ],
+      "confiance": "haute"
+    },
+    {
+      "affirmation": "La ministre de la Culture Catherine Pégard a promis d'amortir l'impact de la baisse de crédits « au cas par cas ».",
+      "chiffre": null,
+      "date_du_chiffre": null,
+      "sources": [
+        "telerama-spectacle-vivant-budget"
+      ],
+      "confiance": "haute"
+    },
+    {
+      "affirmation": "Le Syndicat national de l'édition et de la diffusion des arts du spectacle (Syndeac) alerte sur un « démantèlement progressif du service public de la culture sur les territoires ».",
+      "chiffre": null,
+      "date_du_chiffre": null,
+      "sources": [
+        "telerama-spectacle-vivant-budget"
+      ],
+      "confiance": "haute"
+    }
+  ],
+  "acteurs": [
+    {
+      "nom": "Catherine Pégard",
+      "role": "Ministre de la Culture"
+    },
+    {
+      "nom": "Syndeac",
+      "role": "Syndicat national de l'édition et de la diffusion des arts du spectacle"
+    },
+    {
+      "nom": "MAC de Créteil",
+      "role": "Maison des Arts de Créteil, scène nationale"
+    },
+    {
+      "nom": "Nanterre-Amandiers",
+      "role": "Théâtre de Nanterre-Amandiers, CDN"
+    }
+  ],
+  "chronologie_cle": [
+    {
+      "date": "2026-10-02",
+      "evenement": "Publication du PLF 2027 : baisse de 0,6 % du budget Culture, -4 % pour la création"
+    },
+    {
+      "date": "2026-10-04",
+      "evenement": "Syndeac et structures du spectacle vivant alertent sur les subventions 2026 impayées"
+    },
+    {
+      "date": "2026-10-20",
+      "evenement": "Examen des crédits culture en commission des finances puis en séance"
+    }
+  ],
+  "scenarios_prospectifs": {
+    "favorable": {
+      "resume": "Le gouvernement accepte un amendement transpartisan rétablissant 50-80 M€ pour la création via le fonds de réserve. Les subventions 2026 sont versées avant fin 2026. Le réseau du spectacle vivant tient sans réduction majeure de sa programmation.",
+      "probabilite_suggeree": 25
+    },
+    "stable": {
+      "resume": "L'État verse les arriérés 2026 au compte-gouttes (novembre-décembre). Les structures gèlent les créations 2027, réduisent l'action culturelle, ne renouvellent pas les CDD. Le maillage territorial s'effiloche sans rupture brutale.",
+      "probabilite_suggeree": 50
+    },
+    "degrade": {
+      "resume": "Plusieurs scènes nationales déposent le bilan ou demandent la procédure de redressement. L'État refuse tout complément. Le Syndeac appelle à la grève générale du spectacle public. Des festivals 2027 sont annulés.",
+      "probabilite_suggeree": 25
+    }
+  },
+  "indicateurs_kpi": [
+    {
+      "label": "Baisse du volet création dans le PLF 2027",
+      "valeur": "-4 %",
+      "tendance": "Baisse structurelle"
+    },
+    {
+      "label": "Subventions 2026 non versées aux 28 structures",
+      "valeur": "13 % (10 millions d'euros)",
+      "tendance": "En attente de déblocage"
+    }
+  ],
+  "graphique_dc_chart": {
+    "decision": "non",
+    "raison": "Aucune source publique fiable ne documente une série historique longue et complète des subventions d'État au spectacle vivant sur plusieurs années. Les chiffres disponibles (233 000 € MAC Créteil, 600 000 € Nanterre-Amandiers, 10 M€ total 28 structures) sont des instantanés 2026, pas une série. Critère (1) non satisfait : pas d'historique complet publié. Critère (2) non satisfait : moins de 5 points réels sur une période longue. Critère (3) partiellement satisfait mais insuffisant sans les deux premiers.",
+    "serie": null
+  },
+  "graphique_chiffres": {
+    "decision": "oui",
+    "raison": "Trois chiffres réels comparables (montants en euros de subventions 2026 gelées) disponibles dans les sources vérifiées : MAC de Créteil (233 000 €), Nanterre-Amandiers (600 000 €), total 28 structures (10 000 000 €). Même unité (euros), même mesure (subventions 2026 non versées).",
+    "barres": {
+      "aria_label": "Montants des subventions 2026 non versées pour trois structures du spectacle vivant",
+      "lead": "Trois structures du spectacle vivant parmi les 28 qui attendent toujours une partie de leur subvention 2026 :",
+      "caption": "Source : Télérama, Le Parisien, Le Figaro — octobre 2026",
+      "unite": "€",
+      "valeurs": [
+        {
+          "label": "MAC de Créteil",
+          "valeur": 233000,
+          "affichage": "233 000 €",
+          "mis_en_avant": false
+        },
+        {
+          "label": "Nanterre-Amandiers",
+          "valeur": 600000,
+          "affichage": "600 000 €",
+          "mis_en_avant": false
+        },
+        {
+          "label": "Total 28 structures",
+          "valeur": 10000000,
+          "affichage": "10 000 000 €",
+          "mis_en_avant": true
+        }
+      ]
+    }
+  },
+  "encarts_decides": {
+    "comprendre_box": [
+      {
+        "focus": "Comment fonctionne le financement public du spectacle vivant en France (subventions d'État, CDN, scènes nationales, compagnies conventionnées) et pourquoi une baisse de 4 % du volet création impacte directement la programmation.",
+        "rattache_a": "fait PLF 2027 -4 % création"
+      },
+      {
+        "focus": "Ce que représentent les subventions 2026 impayées pour les structures (trésorerie, salaires, engagements de programmation 2027) et pourquoi le délai de versement compte autant que le montant.",
+        "rattache_a": "fait 28 structures 13 % non versé"
+      }
+    ],
+    "list_box": null
+  },
+  "elements_incertains": [
+    "Le calendrier exact de versement des subventions 2026 restantes n'est pas publiquement précisé au-delà des annonces ministérielles générales.",
+    "Le montant exact des crédits de réserve disponibles pour un éventuel amendement transpartisan n'est pas confirmé."
+  ],
+  "a_ne_pas_affirmer": [
+    "Que les 28 structures auront reçu l'intégralité de leurs subventions 2026 avant la publication de l'édition (le versement est en cours, partiel).",
+    "Que le gouvernement a déjà accepté ou refusé un amendement transpartisan sur les crédits création (la décision n'est pas encore actée)."
+  ],
+  "sources": [
+    {
+      "id": "lemonde-budget-culture-2027",
+      "title": "Le budget de la culture en baisse de 0,6 % dans le projet de loi de finances 2027",
+      "source": "Le Monde",
+      "url": "https://www.lemonde.fr/culture/article/2026/10/02/le-budget-de-la-culture-en-baisse-de-0-6-dans-le-projet-de-loi-de-finances-2027_6787141_3246.html",
+      "image": null,
+      "lang": "fr",
+      "domain": "culture",
+      "summary": "Le Monde analyse le PLF 2027 pour la Culture : baisse globale de 0,6 % (-1,6 % hors annulations), avec une baisse plus marquée de 4 % pour le volet création. La ministre Catherine Pégard promet d'amortir l'impact au cas par cas.",
+      "read_minutes": 3
+    },
+    {
+      "id": "telerama-spectacle-vivant-budget",
+      "title": "Budget de la culture : déjà à l'os, le spectacle vivant s'inquiète pour la survie de ses missions",
+      "source": "Télérama",
+      "url": "https://www.telerama.fr/debats-reportages/budget-de-la-culture-deja-a-l-os-le-spectacle-vivant-s-inquiete-pour-la-survie-de-ses-missions-7033203.php",
+      "image": null,
+      "lang": "fr",
+      "domain": "culture",
+      "summary": "Télérama recense les difficultés du spectacle vivant : 28 structures (scènes nationales, CDN, théâtres) n'ont pas reçu 13 % de leur subvention 2026, soit environ 10 millions d'euros. La MAC de Créteil attend 233 000 €, Nanterre-Amandiers 600 000 €. Le Syndeac parle de démantèlement progressif du service public culturel territorial.",
+      "read_minutes": 4
+    },
+    {
+      "id": "lefigaro-credits-2026-geles",
+      "title": "Spectacle vivant : les crédits 2026 gelés pour 28 structures vont finalement leur être alloués",
+      "source": "Le Figaro",
+      "url": "https://www.lefigaro.fr/culture/spectacle-vivant-les-credits-2026-geles-pour-28-structures-vont-finalement-leur-etre-alloues-20260721",
+      "image": null,
+      "lang": "fr",
+      "domain": "culture",
+      "summary": "Le Figaro confirme l'allocation des subventions 2026 gelées pour 28 structures du spectacle vivant, avec des retards ayant impacté la trésorerie de plusieurs scènes nationales et CDN.",
+      "read_minutes": 2
+    }
+  ],
+  "revue_de_presse": [
+    {
+      "title": "Culture : le PLF 2027 réduira les crédits de la création de 4 %",
+      "source": "Le Monde",
+      "url": "https://www.lemonde.fr/culture/article/2026/10/02/le-budget-de-la-culture-en-baisse-de-0-6-dans-le-projet-de-loi-de-finances-2027_6787141_3246.html",
+      "image": null,
+      "lang": "fr",
+      "domain": "culture",
+      "summary": "Le projet de loi de finances 2027 pour la Culture prévoit une baisse de 0,6 % du budget global et de 4 % pour la création, avec une promesse de la ministre d'amortir l'impact au cas par cas.",
+      "read_minutes": 3
+    },
+    {
+      "title": "Budget de la culture : le spectacle vivant à l'os",
+      "source": "Télérama",
+      "url": "https://www.telerama.fr/debats-reportages/budget-de-la-culture-deja-a-l-os-le-spectacle-vivant-s-inquiete-pour-la-survie-de-ses-missions-7033203.php",
+      "image": null,
+      "lang": "fr",
+      "domain": "culture",
+      "summary": "Le spectacle vivant, déjà fragilisé par des subventions 2026 en retard, craint pour sa survie face à la baisse de 4 % des crédits à la création dans le PLF 2027.",
+      "read_minutes": 4
+    }
+  ],
+  "articles_connexes": [
+    {
+      "date": "2026-12-05",
+      "titre": "Simon Abkarian peut-il succéder à Ariane Mnouchkine au Théâtre du Soleil ?",
+      "lien": "Culture — direction artistique d'un théâtre majeur (Théâtre du Soleil) et enjeux de transmission du spectacle vivant en France."
+    },
+    {
+      "date": "2026-11-28",
+      "titre": "Cinéma français : peut-il rivaliser avec les plateformes ?",
+      "lien": "Culture — modèle économique des salles et de la diffusion culturelle en France face aux transformations du secteur."
+    },
+    {
+      "date": "2026-10-03",
+      "titre": "La viralité organique est-elle une illusion algorithmique ?",
+      "lien": "Culture — écosystème culturel français et enjeux de visibilité des créations sur les territoires."
+    }
+  ],
+  "recommandations_redaction": [
+    "Préciser que les 28 structures concernées incluent des scènes nationales, des CDN et des théâtres/opéras, pas seulement des structures parisiennes.",
+    "Mettre en perspective la baisse de 4 % du volet création avec la baisse globale de 0,6 % du budget Culture pour montrer l'effet de concentration sur la création.",
+    "Citer le rôle du Syndeac comme interlocuteur syndical du spectacle vivant public.",
+    "Préciser que le versement des crédits 2026 gelés a été annoncé en juillet 2026 mais que certains montants restent en attente."
+  ]
+}
