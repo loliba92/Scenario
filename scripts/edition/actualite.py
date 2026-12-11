@@ -935,8 +935,12 @@ def prompt_doublons(lot: list[dict]) -> str:
         "et même si l'un le raconte sous un autre angle (le fait, son analyse, le portrait de ses acteurs, ses premières réactions). "
         "Exemples de doublons : « La Fed relève ses taux » et « La Réserve fédérale américaine relève ses taux d'intérêt » ; "
         "« Un candidat d'extrême droite élu en Saxe-Anhalt » et « L'AfD au pouvoir : les nouveaux visages de l'extrême droite en Saxe-Anhalt ». "
-        "Ne regroupe PAS une suite qui apporte un fait nouveau et distinct (exemple : le vote d'un budget, puis la motion de censure déposée "
-        "ensuite ; une annonce, puis la réponse chiffrée d'un autre acteur). Au moindre doute entre deux événements différents, ne regroupe pas.\n\n"
+        "Deux étapes d'une MÊME histoire autour des mêmes personnes sont aussi des doublons : « Eisenkot s'apprête à former un gouvernement » "
+        "et « Eisenkot devient Premier ministre » ; « Un accord est sur le point d'être signé » et « L'accord est signé ». "
+        "Le lecteur ne veut voir qu'une seule fois cette histoire, avec son état le plus récent. "
+        "Ne regroupe PAS une suite qui ouvre un chapitre nouveau et distinct avec d'autres acteurs ou un autre enjeu (exemple : le vote d'un budget, "
+        "puis la motion de censure déposée ensuite ; une annonce, puis la réponse chiffrée d'un autre acteur). "
+        "Au moindre doute entre deux événements différents, ne regroupe pas.\n\n"
         'Réponds par un JSON : {"groupes": [["id1", "id2"], ["id3", "id4", "id5"]]} avec seulement les groupes d\'au moins deux fiches, '
         "les id recopiés à l'identique ; {\"groupes\": []} s'il n'y a aucun doublon.\n\nTITRES :\n" + lignes)
 
