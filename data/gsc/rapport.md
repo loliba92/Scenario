@@ -7,7 +7,7 @@ Site `sc-domain:lesscenarios.fr` · données Google du 2026-11-11 au 2026-12-08 
 ## Chiffres (28 jours)
 
 - 6 clics, 301 impressions, taux de clic 2,0 %, position moyenne 16,8.
-- Pages indexées : 30 sur 34 inspectées ; éditions inconnues de Google : 4 (dont 1 de plus de 7 jours).
+- Pages indexées : 29 sur 34 inspectées ; éditions inconnues de Google : 5 (dont 1 de plus de 7 jours).
 - Requêtes : 23 (dont 7 avec le nom du site).
 - Tendance (14 jours, jusqu'au 2026-12-08) : impressions 142 contre 159, clics 1 contre 5.
 
@@ -27,7 +27,7 @@ Site `sc-domain:lesscenarios.fr` · données Google du 2026-11-11 au 2026-12-08 
 ## Ce qui fonctionne
 
 - 8 pages principales indexées : `/`, `/archives.html`, `/actualite.html`, `/guide-pedagogique.html`, `/le-projet.html`, `/sources.html`.
-- 22 éditions indexées par Google.
+- 21 éditions indexées par Google.
 - Plan du site `/sitemap.xml` lu par Google sans erreur (285 adresses envoyées).
 - Plan du site `/sitemap-news.xml` lu par Google sans erreur (2 adresses envoyées).
 - Balises des 99 éditions en anglais conformes : titres sans coupure, descriptions de 100 à 160 caractères, un seul titre principal, canonique présente, toutes dans le plan du site.
@@ -152,6 +152,7 @@ Prochain contrôle : 2026-11-23.
 - `/sources.html` : ok
 - `/glossaire.html` : ok
 - `/en/` : ok
+- `/archives/2026-12-11.html` : inconnue (Google ne reconnaît pas cette URL), publiée il y a 0 j
 - `/archives/2026-12-10.html` : inconnue (Google ne reconnaît pas cette URL), publiée il y a 1 j
 - `/archives/2026-12-09.html` : inconnue (Google ne reconnaît pas cette URL), publiée il y a 2 j
 - `/archives/2026-12-08.html` : inconnue (Google ne reconnaît pas cette URL), publiée il y a 3 j
@@ -171,7 +172,6 @@ Prochain contrôle : 2026-11-23.
 - `/archives/2026-11-24.html` : ok, publiée il y a 17 j
 - `/archives/2026-11-23.html` : ok, publiée il y a 18 j
 - `/archives/2026-11-22.html` : inconnue (Google ne reconnaît pas cette URL), publiée il y a 19 j
-- `/archives/2026-11-21.html` : ok, publiée il y a 20 j
 - `/en/archives/2026-12-07.html` : ok, publiée il y a 4 j
 - `/en/archives/2026-12-06.html` : ok, publiée il y a 5 j
 - `/en/archives/2026-12-05.html` : ok, publiée il y a 6 j
