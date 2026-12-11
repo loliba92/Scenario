@@ -271,10 +271,11 @@
     "theme_v": 3,
     "importance": "haute",
     "une": false,
+    "climat_ia": true,
     "climat": {
      "sens": "off",
-     "portee": 1,
-     "facteur": "missile"
+     "facteur": "avis du modèle",
+     "importance": 24
     }
    },
    {
@@ -329,7 +330,13 @@
     "theme": "Intelligence artificielle",
     "theme_origine": "modele",
     "importance": "haute",
-    "une": false
+    "une": false,
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "importance": 32
+    }
    },
    {
     "id": "allemagne-l-afd-a-peine-au-pouvoir-en-saxe-anhalt-attaque-l-",
@@ -370,7 +377,13 @@
     "theme": "Extrême droite en Europe",
     "theme_origine": "modele",
     "importance": "haute",
-    "une": false
+    "une": false,
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "importance": 24
+    }
    },
    {
     "id": "euro-numerique-l-ue-ouvre-la-voie-au-lancement-du-concurrent",
@@ -430,10 +443,11 @@
     "theme_v": 3,
     "importance": "haute",
     "une": false,
+    "climat_ia": true,
     "climat": {
      "sens": "on",
-     "portee": 2,
-     "facteur": "accord"
+     "facteur": "avis du modèle",
+     "importance": 40
     }
    },
    {
@@ -485,7 +499,13 @@
     "theme": "Proche-Orient",
     "theme_origine": "modele",
     "importance": "haute",
-    "une": false
+    "une": false,
+    "climat_ia": true,
+    "climat": {
+     "sens": "on",
+     "facteur": "avis du modèle",
+     "importance": 60
+    }
    },
    {
     "id": "devant-la-presse-russe-vladimir-poutine-refuse-de-donner-une",
@@ -542,10 +562,11 @@
     "une": false,
     "en_clair": "Le champion olympique, candidat à la présidentielle, s'est exprimé sur X dans la foulée des déclarations du président russe lors de sa conférence de presse annuelle.",
     "resume_source": true,
+    "climat_ia": true,
     "climat": {
-     "sens": "on",
-     "portee": 1,
-     "facteur": "fin de la guerre"
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "importance": 32
     }
    },
    {
@@ -594,7 +615,13 @@
     "theme": "",
     "theme_v": 3,
     "importance": "haute",
-    "une": false
+    "une": false,
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "importance": 24
+    }
    },
    {
     "id": "nasa-les-premieres-images-du-cosmos-capturees-par-le-nouveau",
@@ -649,7 +676,13 @@
     "theme": "",
     "theme_v": 3,
     "importance": "haute",
-    "une": false
+    "une": false,
+    "climat_ia": true,
+    "climat": {
+     "sens": "on",
+     "facteur": "avis du modèle",
+     "importance": 28
+    }
    },
    {
     "id": "s-korea-eyes-resuming-talks-with-u-s-on-nuclear-powered-subs",
@@ -702,10 +735,11 @@
     "theme_v": 3,
     "importance": "haute",
     "une": false,
+    "climat_ia": true,
     "climat": {
      "sens": "on",
-     "portee": 1,
-     "facteur": "accord, relance, dialogue"
+     "facteur": "avis du modèle",
+     "importance": 16
     }
    },
    {
@@ -759,7 +793,13 @@
     "importance": "haute",
     "une": false,
     "en_clair": "Les investigations espagnoles font apparaître une intervention qui «aurait délibérément provoqué ou exploité la crise» de cet été.",
-    "resume_source": true
+    "resume_source": true,
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "importance": 20
+    }
    },
    {
     "id": "huang-says-nvidia-will-overhaul-chip-sales-model-amid-smuggl",
@@ -815,7 +855,13 @@
     "importance": "haute",
     "une": false,
     "en_clair": "Huang's remarks to US lawmakers come just days after he admitted that the firm's AI chips were smuggled into China, fuelling concerns over national security.",
-    "resume_source": true
+    "resume_source": true,
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "importance": 40
+    }
    },
    {
     "id": "don-mclean-le-chanteur-du-tube-american-pie-est-mort-a-l-age",
@@ -877,7 +923,13 @@
     "theme_origine": "modele",
     "domaine_revu": true,
     "importance": "haute",
-    "une": false
+    "une": false,
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "importance": 60
+    }
    },
    {
     "id": "le-patron-d-anthropic-dario-amodei-sacre-personnalite-de-l-a",
@@ -929,7 +981,13 @@
     "theme": "Intelligence artificielle",
     "theme_origine": "modele",
     "importance": "haute",
-    "une": false
+    "une": false,
+    "climat_ia": true,
+    "climat": {
+     "sens": "on",
+     "facteur": "avis du modèle",
+     "importance": 44
+    }
    },
    {
     "id": "twin-drone-attacks-in-colombia-signal-growing-targeting-of-c",
@@ -984,10 +1042,11 @@
     "theme_v": 3,
     "importance": "haute",
     "une": false,
+    "climat_ia": true,
     "climat": {
      "sens": "off",
-     "portee": 2,
-     "facteur": "attaque"
+     "facteur": "avis du modèle",
+     "importance": 24
     }
    },
    {
@@ -1140,10 +1199,11 @@
     "une": false,
     "en_clair": "Les États-Unis souhaitent obtenir un cessez-le-feu de 90 jours afin de permettre l'acheminement de l’aide humanitaire à une population en proie à une guerre atroce qui dure depuis plus de 43 mois.",
     "resume_source": true,
+    "climat_ia": true,
     "climat": {
      "sens": "off",
-     "portee": 1,
-     "facteur": "guerre"
+     "facteur": "avis du modèle",
+     "importance": 16
     }
    },
    {
@@ -1248,10 +1308,11 @@
     "une": false,
     "en_clair": "Beijing accuses professional fake-busters of extortion and “provoking trouble,” while the U.S. had complained about a rising tide of counterfeits.",
     "resume_source": true,
+    "climat_ia": true,
     "climat": {
      "sens": "off",
-     "portee": 1,
-     "facteur": "guerre"
+     "facteur": "avis du modèle",
+     "importance": 12
     }
    },
    {
@@ -1304,10 +1365,11 @@
     "theme_origine": "modele",
     "importance": "haute",
     "une": false,
+    "climat_ia": true,
     "climat": {
      "sens": "off",
-     "portee": 1,
-     "facteur": "extreme droite"
+     "facteur": "avis du modèle",
+     "importance": 12
     }
    },
    {
@@ -1352,7 +1414,13 @@
     "theme": "Intelligence artificielle",
     "theme_origine": "modele",
     "importance": "normale",
-    "une": false
+    "une": false,
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "importance": 12
+    }
    },
    {
     "id": "trump-says-he-spoke-to-xi-about-killing-of-chinese-immigrant",
@@ -1450,7 +1518,13 @@
     "theme": "Intelligence artificielle",
     "theme_origine": "modele",
     "importance": "normale",
-    "une": false
+    "une": false,
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "importance": 20
+    }
    },
    {
     "id": "thomas-markle-pleads-not-guilty-in-los-angeles-to-child-sex-",
@@ -1497,7 +1571,13 @@
     "theme": "",
     "theme_v": 3,
     "importance": "normale",
-    "une": false
+    "une": false,
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "importance": 20
+    }
    },
    {
     "id": "israel-s-new-leader-eisenkot-offers-trump-openings-on-gaza-i",
@@ -1551,10 +1631,11 @@
     "theme_origine": "modele",
     "importance": "normale",
     "une": false,
+    "climat_ia": true,
     "climat": {
      "sens": "on",
-     "portee": 2,
-     "facteur": "dialogue"
+     "facteur": "avis du modèle",
+     "importance": 24
     }
    },
    {
@@ -1619,7 +1700,13 @@
     "importance": "haute",
     "une": true,
     "en_clair": "L’ancien chef d’état-major devait soumettre son gouvernement au vote de confiance de la Knesset, jeudi après-midi.",
-    "resume_source": true
+    "resume_source": true,
+    "climat_ia": true,
+    "climat": {
+     "sens": "on",
+     "facteur": "avis du modèle",
+     "importance": 88
+    }
    },
    {
     "id": "netanyahu-s-ouster-may-purge-some-of-the-anger-at-israel-in-",
@@ -1674,7 +1761,13 @@
     "theme": "Proche-Orient",
     "theme_origine": "modele",
     "importance": "haute",
-    "une": false
+    "une": false,
+    "climat_ia": true,
+    "climat": {
+     "sens": "on",
+     "facteur": "avis du modèle",
+     "importance": 32
+    }
    },
    {
     "id": "israel-le-parlement-appele-a-voter-jeudi-sur-le-gouvernement",
@@ -1732,10 +1825,11 @@
     "theme_origine": "modele",
     "importance": "haute",
     "une": false,
+    "climat_ia": true,
     "climat": {
      "sens": "on",
-     "portee": 1,
-     "facteur": "accord"
+     "facteur": "avis du modèle",
+     "importance": 40
     }
    },
    {
@@ -1785,10 +1879,11 @@
     "theme_origine": "modele",
     "importance": "haute",
     "une": false,
+    "climat_ia": true,
     "climat": {
-     "sens": "on",
-     "portee": 2,
-     "facteur": "accord"
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "importance": 28
     }
    },
    {
@@ -1837,7 +1932,13 @@
     "theme": "Proche-Orient",
     "theme_origine": "modele",
     "importance": "haute",
-    "une": false
+    "une": false,
+    "climat_ia": true,
+    "climat": {
+     "sens": "on",
+     "facteur": "avis du modèle",
+     "importance": 28
+    }
    },
    {
     "id": "agencies-issue-final-rules-to-modernize-the-regulatory-capit",
@@ -1881,7 +1982,13 @@
     "theme": "Trump et États-Unis",
     "theme_origine": "modele",
     "importance": "haute",
-    "une": false
+    "une": false,
+    "climat_ia": true,
+    "climat": {
+     "sens": "on",
+     "facteur": "avis du modèle",
+     "importance": 12
+    }
    },
    {
     "id": "over-50-did-not-switch-or-renegotiate-energy-bills",
@@ -1926,7 +2033,13 @@
     "importance": "normale",
     "une": false,
     "en_clair": "Australia’s science agency once more finds electricity from solar and wind is the cheapest option – but the data is yet again being cherrypicked Sign up for climate and environment editor Adam Morton’s free Clear Air…",
-    "resume_source": true
+    "resume_source": true,
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "importance": 12
+    }
    },
    {
     "id": "iran-declares-public-holiday-to-save-gas-and-thwart-flu-outb",
@@ -2022,7 +2135,13 @@
     "importance": "normale",
     "une": false,
     "en_clair": "Niantic Spatial has unveiled Vega, an AI model that can turn photos and sensor data into an accurate 3D map of the real world much faster than previously possible.",
-    "resume_source": true
+    "resume_source": true,
+    "climat_ia": true,
+    "climat": {
+     "sens": "on",
+     "facteur": "avis du modèle",
+     "importance": 8
+    }
    },
    {
     "id": "europe-s-hopes-for-clean-supply-chains-collides-with-indones",
@@ -2067,7 +2186,13 @@
     "theme": "",
     "theme_v": 3,
     "importance": "haute",
-    "une": false
+    "une": false,
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "importance": 8
+    }
    },
    {
     "id": "the-download-the-retro-tech-revival-and-ai-s-communication-p",
@@ -2111,7 +2236,13 @@
     "importance": "normale",
     "une": false,
     "en_clair": "This is today’s edition of The Download, our weekday newsletter that provides a daily dose of what’s going on in the world of technology.",
-    "resume_source": true
+    "resume_source": true,
+    "climat_ia": true,
+    "climat": {
+     "sens": "on",
+     "facteur": "avis du modèle",
+     "importance": 8
+    }
    },
    {
     "id": "en-direct-presidentielle-2027-retrouvez-l-essentiel-de-l-interview-de-david-lisn",
@@ -2134,10 +2265,11 @@
     "theme_origine": "modele",
     "importance": "normale",
     "une": false,
+    "climat_ia": true,
     "climat": {
-     "sens": "on",
-     "portee": 1,
-     "facteur": "accord"
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "importance": 0
     }
    },
    {
@@ -2183,7 +2315,13 @@
     "theme": "Présidentielle 2027",
     "theme_origine": "modele",
     "importance": "normale",
-    "une": false
+    "une": false,
+    "climat_ia": true,
+    "climat": {
+     "sens": "on",
+     "facteur": "avis du modèle",
+     "importance": 0
+    }
    },
    {
     "id": "jensen-huang-consent-a-reduire-son-salaire-a-1-dollar-par-an-apres-son-retour-ch",
@@ -2205,7 +2343,13 @@
     "theme": "Intelligence artificielle",
     "theme_origine": "modele",
     "importance": "normale",
-    "une": false
+    "une": false,
+    "climat_ia": true,
+    "climat": {
+     "sens": "on",
+     "facteur": "avis du modèle",
+     "importance": 0
+    }
    }
   ],
   "2026-12-10": [
@@ -2301,7 +2445,12 @@
     "importance": "haute",
     "une": false,
     "coherence": "cdd7cdcc4e71",
-    "climat_ia": true
+    "climat_ia": true,
+    "climat": {
+     "sens": "on",
+     "facteur": "avis du modèle",
+     "importance": 24
+    }
    },
    {
     "id": "l-afd-au-pouvoir-les-nouveaux-visages-de-l-extreme-droite-al",
@@ -2430,8 +2579,8 @@
     "une": false,
     "climat": {
      "sens": "off",
-     "portee": 2,
-     "facteur": "avis du modèle"
+     "facteur": "avis du modèle",
+     "importance": 60
     },
     "coherence": "b3b6c22c61ef",
     "climat_ia": true
@@ -2489,8 +2638,8 @@
     "une": false,
     "climat": {
      "sens": "off",
-     "portee": 1,
-     "facteur": "avis du modèle"
+     "facteur": "avis du modèle",
+     "importance": 44
     },
     "coherence": "4d86db952009",
     "climat_ia": true
@@ -2545,7 +2694,13 @@
     "une": false,
     "en_clair": "Le chef de la diplomatie américaine Marco Rubio a qualifié mercredi d'« ingrates » de récentes déclarations du président ukrainien Volodymyr Zelensky, s'interrogeant sur l'engagement américain par rapport à l'Ukraine…",
     "resume_source": true,
-    "coherence": "a07fd515298e"
+    "coherence": "a07fd515298e",
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "importance": 36
+    }
    },
    {
     "id": "en-israel-gadi-eisenkot-s-apprete-a-tourner-la-page-netanyah",
@@ -2664,8 +2819,8 @@
     "une": false,
     "climat": {
      "sens": "off",
-     "portee": 2,
-     "facteur": "avis du modèle"
+     "facteur": "avis du modèle",
+     "importance": 20
     },
     "coherence": "1ef330f64c4b",
     "climat_ia": true
@@ -2838,7 +2993,12 @@
     "importance": "haute",
     "une": false,
     "coherence": "a35488b52afb",
-    "climat_ia": true
+    "climat_ia": true,
+    "climat": {
+     "sens": "on",
+     "facteur": "avis du modèle",
+     "importance": 52
+    }
    },
    {
     "id": "no-timeline-for-return-of-online-shopping-at-australia-s-lar",
@@ -2889,8 +3049,8 @@
     "une": false,
     "climat": {
      "sens": "off",
-     "portee": 2,
-     "facteur": "avis du modèle"
+     "facteur": "avis du modèle",
+     "importance": 24
     },
     "coherence": "240fbbcfb805",
     "climat_ia": true
@@ -2957,7 +3117,13 @@
     "theme_v": 3,
     "importance": "haute",
     "une": false,
-    "coherence": "a2d668158d3a"
+    "coherence": "a2d668158d3a",
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "importance": 60
+    }
    },
    {
     "id": "le-president-colombien-aurait-echappe-a-un-attentat-au-drone",
@@ -3023,8 +3189,8 @@
     "une": false,
     "climat": {
      "sens": "off",
-     "portee": 1,
-     "facteur": "avis du modèle"
+     "facteur": "avis du modèle",
+     "importance": 56
     },
     "coherence": "0f2f7449266c",
     "climat_ia": true
@@ -3120,7 +3286,13 @@
     "une": false,
     "en_clair": "En collaboration, CNIL, Inria, PEReN et ANSSI ont développé un outil open source d’audit de la confidentialité des modèles d’IA.",
     "resume_source": true,
-    "coherence": "7f363de31021"
+    "coherence": "7f363de31021",
+    "climat_ia": true,
+    "climat": {
+     "sens": "on",
+     "facteur": "avis du modèle",
+     "importance": 12
+    }
    },
    {
     "id": "speculation-swirls-around-chinese-test-of-space-based-weapon",
@@ -3161,7 +3333,13 @@
     "theme_v": 3,
     "importance": "haute",
     "une": false,
-    "coherence": "e68439ede374"
+    "coherence": "e68439ede374",
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "importance": 16
+    }
    },
    {
     "id": "bitwarden-amorce-sa-transition-post-quantique-et-prevoit-d-a",
@@ -3203,7 +3381,13 @@
     "une": false,
     "en_clair": "Bitwarden prépare son gestionnaire de mots de passe aux futures attaques quantiques.",
     "resume_source": true,
-    "coherence": "23b83467c022"
+    "coherence": "23b83467c022",
+    "climat_ia": true,
+    "climat": {
+     "sens": "on",
+     "facteur": "avis du modèle",
+     "importance": 12
+    }
    },
    {
     "id": "uk-prosecutors-charge-andrew-tate-with-sexual-offences-again",
@@ -3309,7 +3493,13 @@
     "theme_origine": "modele",
     "importance": "haute",
     "une": false,
-    "coherence": "24924b435442"
+    "coherence": "24924b435442",
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "importance": 12
+    }
    },
    {
     "id": "my-kids-come-with-us-to-nude-beaches-they-re-clothed-but-it-",
@@ -3349,7 +3539,13 @@
     "theme_v": 3,
     "importance": "normale",
     "une": false,
-    "coherence": "1dfd08afb259"
+    "coherence": "1dfd08afb259",
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "importance": 8
+    }
    },
    {
     "id": "astronomer-discovers-new-dwarf-planet-with-anthropic-s-claud",
@@ -3393,7 +3589,13 @@
     "theme_origine": "modele",
     "importance": "normale",
     "une": false,
-    "coherence": "da25ac731104"
+    "coherence": "da25ac731104",
+    "climat_ia": true,
+    "climat": {
+     "sens": "on",
+     "facteur": "avis du modèle",
+     "importance": 8
+    }
    },
    {
     "id": "proposition-de-loi-visant-a-reconna-tre-une-politique-nation",
@@ -3440,7 +3642,13 @@
     "une": false,
     "en_clair": "Monique Barbut a annoncé le 7 décembre un ambitieux plan de 50 milliards d'euros sur cinq ans pour « s'adapter » à une France à +4 °C.",
     "resume_source": true,
-    "coherence": "4a6980653e45"
+    "coherence": "4a6980653e45",
+    "climat_ia": true,
+    "climat": {
+     "sens": "on",
+     "facteur": "avis du modèle",
+     "importance": 12
+    }
    },
    {
     "id": "qui-est-michel-bosio-l-homme-qui-a-gifle-vincent-bollore-et-",
@@ -3492,7 +3700,12 @@
     "importance": "normale",
     "une": false,
     "coherence": "c4ca6ec5db55",
-    "climat_ia": true
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "importance": 12
+    }
    },
    {
     "id": "us-house-votes-to-avert-shutdown-as-senate-fails-to-advance-",
@@ -3600,8 +3813,8 @@
     "une": false,
     "climat": {
      "sens": "off",
-     "portee": 2,
-     "facteur": "avis du modèle"
+     "facteur": "avis du modèle",
+     "importance": 16
     },
     "coherence": "f7e63d03c6f9",
     "climat_ia": true
@@ -3643,7 +3856,13 @@
     "une": false,
     "en_clair": "Les entreprises pourront choisir entre plusieurs modèles pour faire travailler l'agent IA de Google, dont ceux d'Anthropic et d'OpenAI.",
     "resume_source": true,
-    "coherence": "923d7d54a4a5"
+    "coherence": "923d7d54a4a5",
+    "climat_ia": true,
+    "climat": {
+     "sens": "on",
+     "facteur": "avis du modèle",
+     "importance": 8
+    }
    },
    {
     "id": "pour-l-election-presidentielle-42-des-fran-ais-envisagent-de",
@@ -3688,7 +3907,13 @@
     "theme_origine": "modele",
     "importance": "haute",
     "une": false,
-    "coherence": "a11832f64269"
+    "coherence": "a11832f64269",
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "importance": 8
+    }
    },
    {
     "id": "un-si-grand-soleil-en-avance-resume-de-l-episode-du-jeudi-10",
@@ -3729,7 +3954,13 @@
     "une": false,
     "en_clair": "Dans le prochain épisode de \"Demain nous appartient\"... Pour la première fois, Brice dévoile une autre facette de sa personnalité. Milo profite d'une parenthèse privilégiée avec Alex.",
     "resume_source": true,
-    "coherence": "4321646dc031"
+    "coherence": "4321646dc031",
+    "climat_ia": true,
+    "climat": {
+     "sens": "on",
+     "facteur": "avis du modèle",
+     "importance": 8
+    }
    },
    {
     "id": "chat-control-l-ue-echoue-a-s-entendre-sur-le-scan-massif-de-",
@@ -3776,7 +4007,12 @@
     "importance": "haute",
     "une": false,
     "coherence": "bedd871f72c6",
-    "climat_ia": true
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "importance": 8
+    }
    },
    {
     "id": "nasa-s-chandra-confirms-record-breaking-black-hole-pair",
@@ -3821,7 +4057,13 @@
     "theme_v": 3,
     "importance": "normale",
     "une": false,
-    "coherence": "0b6b6b4c4386"
+    "coherence": "0b6b6b4c4386",
+    "climat_ia": true,
+    "climat": {
+     "sens": "on",
+     "facteur": "avis du modèle",
+     "importance": 8
+    }
    },
    {
     "id": "proces-bollore-a-paris-la-bataille-d-avocats-et-le-milliarda",
@@ -3866,7 +4108,12 @@
     "importance": "normale",
     "une": false,
     "coherence": "321018078d95",
-    "climat_ia": true
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "importance": 8
+    }
    },
    {
     "id": "annonces-de-l-arcom-nous-ne-pouvons-accepter-cette-attaque-a",
@@ -3910,7 +4157,13 @@
     "theme_v": 3,
     "importance": "normale",
     "une": false,
-    "coherence": "4adc6f6569f2"
+    "coherence": "4adc6f6569f2",
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "importance": 8
+    }
    },
    {
     "id": "trump-administration-strips-american-bar-association-s-overs",
@@ -3962,7 +4215,13 @@
     "theme_origine": "modele",
     "importance": "normale",
     "une": false,
-    "coherence": "3bbacef188da"
+    "coherence": "3bbacef188da",
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "importance": 16
+    }
    },
    {
     "id": "budget-2027-sebastien-lecornu-refait-ses-comptes-avant-le-49-3-entre-compromis-e",
@@ -3987,8 +4246,8 @@
     "une": false,
     "climat": {
      "sens": "off",
-     "portee": 2,
-     "facteur": "avis du modèle"
+     "facteur": "avis du modèle",
+     "importance": 0
     },
     "coherence": "e89d9ac2a63b",
     "climat_ia": true
@@ -4016,8 +4275,8 @@
     "une": false,
     "climat": {
      "sens": "off",
-     "portee": 2,
-     "facteur": "avis du modèle"
+     "facteur": "avis du modèle",
+     "importance": 0
     },
     "coherence": "1412e1c5f282",
     "climat_ia": true
@@ -4098,9 +4357,9 @@
     "theme_origine": "modele",
     "coherence": "06132af71cee",
     "climat": {
-     "sens": "off",
-     "portee": 2,
-     "facteur": "avis du modèle"
+     "sens": "on",
+     "facteur": "avis du modèle",
+     "importance": 100
     },
     "climat_ia": true
    },
@@ -4157,7 +4416,13 @@
     "theme_v": 3,
     "theme": "Proche-Orient",
     "theme_origine": "modele",
-    "coherence": "1a597eb8b600"
+    "coherence": "1a597eb8b600",
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "importance": 48
+    }
    },
    {
     "id": "l-election-d-ulrich-siegmund-candidat-du-parti-d-extreme-dro",
@@ -4274,7 +4539,13 @@
     "theme_v": 3,
     "theme": "",
     "theme_origine": "modele",
-    "coherence": "ca7f935b1a08"
+    "coherence": "ca7f935b1a08",
+    "climat_ia": true,
+    "climat": {
+     "sens": "on",
+     "facteur": "avis du modèle",
+     "importance": 28
+    }
    },
    {
     "id": "le-parlement-israelien-appele-a-voter-jeudi-sur-le-gouvernem",
@@ -4383,8 +4654,8 @@
     "coherence": "6da0f7f15993",
     "climat": {
      "sens": "off",
-     "portee": 1,
-     "facteur": "avis du modèle"
+     "facteur": "avis du modèle",
+     "importance": 24
     },
     "climat_ia": true
    },
@@ -4482,7 +4753,13 @@
     "theme_v": 3,
     "theme": "Proche-Orient",
     "theme_origine": "modele",
-    "coherence": "b0ab590161eb"
+    "coherence": "b0ab590161eb",
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "importance": 60
+    }
    },
    {
     "id": "le-tech-flash-megaspeed-un-dirigeant-inculpe-pour-trafic-de-",
@@ -4547,8 +4824,8 @@
     "coherence": "41bdd0bd57b2",
     "climat": {
      "sens": "off",
-     "portee": 2,
-     "facteur": "avis du modèle"
+     "facteur": "avis du modèle",
+     "importance": 76
     },
     "climat_ia": true
    },
@@ -4609,7 +4886,12 @@
     "theme": "Trump et États-Unis",
     "theme_origine": "modele",
     "coherence": "c475282c971f",
-    "climat_ia": true
+    "climat_ia": true,
+    "climat": {
+     "sens": "on",
+     "facteur": "avis du modèle",
+     "importance": 40
+    }
    },
    {
     "id": "l-influenceur-masculiniste-andrew-tate-inculpe-au-royaume-un",
@@ -4674,7 +4956,13 @@
     "theme_v": 3,
     "theme": "",
     "theme_origine": "modele",
-    "coherence": "95648be126e1"
+    "coherence": "95648be126e1",
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "importance": 64
+    }
    },
    {
     "id": "ginette-kolinka-rescapee-et-passeuse-de-memoire-de-la-shoah-",
@@ -4791,8 +5079,8 @@
     "coherence": "6c4fc8feefc1",
     "climat": {
      "sens": "off",
-     "portee": 1,
-     "facteur": "avis du modèle"
+     "facteur": "avis du modèle",
+     "importance": 36
     },
     "climat_ia": true
    },
@@ -4850,7 +5138,13 @@
     "une": false,
     "en_clair": "La figure de la gauche américaine Alexandria Ocasio-Cortez briguera le siège de sénateur de New York en 2028. Elle renonce ainsi à une candidature à la Maison Blanche pour privilégier une stratégie prudente.",
     "matiere_modele": "politique-institutions",
-    "coherence": "a3d597b34d1b"
+    "coherence": "a3d597b34d1b",
+    "climat_ia": true,
+    "climat": {
+     "sens": "on",
+     "facteur": "avis du modèle",
+     "importance": 32
+    }
    },
    {
     "id": "royaume-uni-le-cma-enquete-meta-sur-l-acces-des-agents-d-ia-",
@@ -4924,8 +5218,8 @@
     "coherence": "36dc576587fb",
     "climat": {
      "sens": "off",
-     "portee": 1,
-     "facteur": "avis du modèle"
+     "facteur": "avis du modèle",
+     "importance": 12
     },
     "climat_ia": true
    },
@@ -4983,7 +5277,12 @@
     "theme": "",
     "theme_origine": "modele",
     "coherence": "f3845596b108",
-    "climat_ia": true
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "importance": 44
+    }
    },
    {
     "id": "air-france-klm-sees-stronger-than-expected-brazil-results-in",
@@ -5020,7 +5319,13 @@
     "theme_v": 3,
     "theme": "",
     "theme_origine": "modele",
-    "coherence": "9bd59a644be2"
+    "coherence": "9bd59a644be2",
+    "climat_ia": true,
+    "climat": {
+     "sens": "on",
+     "facteur": "avis du modèle",
+     "importance": 8
+    }
    },
    {
     "id": "l-union-europeenne-veut-interdire-l-elevage-en-cage-des-vola",
@@ -5060,7 +5365,12 @@
     "theme": "",
     "theme_origine": "modele",
     "coherence": "b0cf01917f48",
-    "climat_ia": true
+    "climat_ia": true,
+    "climat": {
+     "sens": "on",
+     "facteur": "avis du modèle",
+     "importance": 8
+    }
    },
    {
     "id": "gemini-lance-un-nouvel-outil-gratuit-pour-retoucher-vos-imag",
@@ -5114,7 +5424,13 @@
     "theme_v": 3,
     "theme": "Intelligence artificielle",
     "theme_origine": "modele",
-    "coherence": "f25384d551e7"
+    "coherence": "f25384d551e7",
+    "climat_ia": true,
+    "climat": {
+     "sens": "on",
+     "facteur": "avis du modèle",
+     "importance": 20
+    }
    },
    {
     "id": "hong-kong-mother-who-took-cocaine-near-newborn-must-stay-in-",
@@ -5152,7 +5468,13 @@
     "theme_v": 3,
     "theme": "",
     "theme_origine": "modele",
-    "coherence": "eaa6fe079c7d"
+    "coherence": "eaa6fe079c7d",
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "importance": 8
+    }
    },
    {
     "id": "defense-chief-discusses-cooperation-in-high-level-meetings-w",
@@ -5192,7 +5514,13 @@
     "theme_v": 3,
     "theme": "",
     "theme_origine": "modele",
-    "coherence": "b4377569bf65"
+    "coherence": "b4377569bf65",
+    "climat_ia": true,
+    "climat": {
+     "sens": "on",
+     "facteur": "avis du modèle",
+     "importance": 8
+    }
    },
    {
     "id": "american-customers-chinese-owners-nvidia-s-partner-blind-spo",
@@ -5239,8 +5567,8 @@
     "coherence": "75b0c0255a92",
     "climat": {
      "sens": "off",
-     "portee": 2,
-     "facteur": "avis du modèle"
+     "facteur": "avis du modèle",
+     "importance": 8
     },
     "climat_ia": true
    },
@@ -5282,7 +5610,12 @@
     "importance": "normale",
     "une": false,
     "coherence": "db348939427a",
-    "climat_ia": true
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "importance": 8
+    }
    },
    {
     "id": "tiktok-first-company-to-be-fined-under-australia-s-social-me",
@@ -5325,7 +5658,12 @@
     "theme": "",
     "theme_origine": "modele",
     "coherence": "9ce47a5f73e6",
-    "climat_ia": true
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "importance": 16
+    }
    },
    {
     "id": "iran-government-shutdown-over-gas-shortage-and-flu-outbreak",
@@ -5386,8 +5724,8 @@
     "coherence": "83e8080beb4f",
     "climat": {
      "sens": "off",
-     "portee": 2,
-     "facteur": "avis du modèle"
+     "facteur": "avis du modèle",
+     "importance": 32
     },
     "climat_ia": true
    },
@@ -5429,7 +5767,13 @@
     "theme_v": 3,
     "theme": "",
     "theme_origine": "modele",
-    "coherence": "0419f797d14d"
+    "coherence": "0419f797d14d",
+    "climat_ia": true,
+    "climat": {
+     "sens": "on",
+     "facteur": "avis du modèle",
+     "importance": 8
+    }
    },
    {
     "id": "les-secrets-des-coquilles-d-uf-a-la-fois-solides-et-fragiles",
@@ -5478,7 +5822,13 @@
     "theme_v": 3,
     "theme": "",
     "theme_origine": "modele",
-    "coherence": "0fdbf6f0f997"
+    "coherence": "0fdbf6f0f997",
+    "climat_ia": true,
+    "climat": {
+     "sens": "on",
+     "facteur": "avis du modèle",
+     "importance": 8
+    }
    },
    {
     "id": "presidentielle-2027-macron-et-le-gouvernement-ouvrent-la-por",
@@ -5524,7 +5874,13 @@
     "theme_v": 3,
     "theme": "Présidentielle 2027",
     "theme_origine": "modele",
-    "coherence": "0737b2939dea"
+    "coherence": "0737b2939dea",
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "importance": 12
+    }
    },
    {
     "id": "presidentielle-2027-selon-notre-sondage-exclusif-lisnard-dep",
@@ -5607,7 +5963,13 @@
     "theme_v": 3,
     "theme": "Trump et États-Unis",
     "theme_origine": "modele",
-    "coherence": "814121136a6e"
+    "coherence": "814121136a6e",
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "importance": 16
+    }
    },
    {
     "id": "abou-dhabi-addis-abeba-riyad-5-questions-pour-comprendre-les",
@@ -5647,7 +6009,12 @@
     "theme": "",
     "theme_origine": "modele",
     "coherence": "a65949c7aee9",
-    "climat_ia": true
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "importance": 8
+    }
    },
    {
     "id": "pourquoi-les-cryptomonnaies-s-effondrent-face-aux-menaces-de",
@@ -5694,8 +6061,8 @@
     "coherence": "6a79035e7f06",
     "climat": {
      "sens": "off",
-     "portee": 2,
-     "facteur": "avis du modèle"
+     "facteur": "avis du modèle",
+     "importance": 8
     },
     "climat_ia": true
    },
@@ -5753,8 +6120,8 @@
     "coherence": "946fd785f0da",
     "climat": {
      "sens": "off",
-     "portee": 2,
-     "facteur": "avis du modèle"
+     "facteur": "avis du modèle",
+     "importance": 16
     },
     "climat_ia": true
    },
@@ -5799,7 +6166,12 @@
     "theme": "Climat et météo",
     "theme_origine": "modele",
     "coherence": "8eab974b4554",
-    "climat_ia": true
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "importance": 16
+    }
    },
    {
     "id": "football-philippe-clement-ancien-entra-neur-de-l-as-monaco-a",
@@ -5853,7 +6225,13 @@
     "theme_v": 3,
     "theme": "Football",
     "theme_origine": "modele",
-    "coherence": "07ed1de63187"
+    "coherence": "07ed1de63187",
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "importance": 16
+    }
    },
    {
     "id": "mode-la-robe-de-la-vengeance-de-lady-diana-vendue-aux-encher",
@@ -5932,7 +6310,13 @@
     "theme_v": 3,
     "theme": "Présidentielle 2027",
     "theme_origine": "modele",
-    "coherence": "47753e9f0bdd"
+    "coherence": "47753e9f0bdd",
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "importance": 0
+    }
    },
    {
     "id": "budget-de-la-secu-contraint-a-des-concessions-sebastien-lecornu-aboutit-a-un-def",
@@ -5959,8 +6343,8 @@
     "coherence": "3a5d78fba8d3",
     "climat": {
      "sens": "off",
-     "portee": 2,
-     "facteur": "avis du modèle"
+     "facteur": "avis du modèle",
+     "importance": 0
     },
     "climat_ia": true
    },
@@ -5989,8 +6373,8 @@
     "coherence": "e64704fd2d71",
     "climat": {
      "sens": "off",
-     "portee": 2,
-     "facteur": "avis du modèle"
+     "facteur": "avis du modèle",
+     "importance": 0
     },
     "climat_ia": true
    }
@@ -6078,8 +6462,8 @@
     "coherence": "0268c224bd2b",
     "climat": {
      "sens": "off",
-     "portee": 1,
-     "facteur": "avis du modèle"
+     "facteur": "avis du modèle",
+     "importance": 100
     },
     "climat_ia": true
    },
@@ -6147,7 +6531,13 @@
     "une": false,
     "theme": "",
     "theme_origine": "modele",
-    "coherence": "b2c077e81a88"
+    "coherence": "b2c077e81a88",
+    "climat_ia": true,
+    "climat": {
+     "sens": "on",
+     "facteur": "avis du modèle",
+     "importance": 72
+    }
    },
    {
     "id": "watch-what-hurdles-remain-before-a-new-israeli-government-fo",
@@ -6203,7 +6593,13 @@
     "une": false,
     "theme": "Proche-Orient",
     "theme_origine": "modele",
-    "coherence": "8e37413eeb15"
+    "coherence": "8e37413eeb15",
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "importance": 28
+    }
    },
    {
     "id": "rencontre-a-rome-entre-marine-le-pen-et-giorgia-meloni-je-t-",
@@ -6259,7 +6655,12 @@
     "theme": "Extrême droite en Europe",
     "theme_origine": "modele",
     "coherence": "1c608afe670b",
-    "climat_ia": true
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "importance": 28
+    }
    },
    {
     "id": "chute-de-bachar-el-assad-deux-ans-plus-tard-la-place-de-la-s",
@@ -6318,8 +6719,8 @@
     "coherence": "4d498bb335f5",
     "climat": {
      "sens": "off",
-     "portee": 2,
-     "facteur": "avis du modèle"
+     "facteur": "avis du modèle",
+     "importance": 32
     },
     "climat_ia": true
    },
@@ -6373,8 +6774,8 @@
     "coherence": "9fb4d0de8f9f",
     "climat": {
      "sens": "off",
-     "portee": 2,
-     "facteur": "avis du modèle"
+     "facteur": "avis du modèle",
+     "importance": 24
     },
     "climat_ia": true
    },
@@ -6474,7 +6875,13 @@
     "une": false,
     "theme": "Présidentielle 2027",
     "theme_origine": "modele",
-    "coherence": "85a4c2a4d6ee"
+    "coherence": "85a4c2a4d6ee",
+    "climat_ia": true,
+    "climat": {
+     "sens": "on",
+     "facteur": "avis du modèle",
+     "importance": 16
+    }
    },
    {
     "id": "belgian-murderer-escapes-prison-by-swapping-clothes-with-tee",
@@ -6527,7 +6934,13 @@
     "une": false,
     "theme": "",
     "theme_origine": "modele",
-    "coherence": "d013d3510fe2"
+    "coherence": "d013d3510fe2",
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "importance": 20
+    }
    },
    {
     "id": "like-a-giant-sponge-restoring-uk-temperate-rainforests-may-r",
@@ -6571,7 +6984,13 @@
     "une": false,
     "theme": "Climat et météo",
     "theme_origine": "modele",
-    "coherence": "2f77b67fd134"
+    "coherence": "2f77b67fd134",
+    "climat_ia": true,
+    "climat": {
+     "sens": "on",
+     "facteur": "avis du modèle",
+     "importance": 8
+    }
    },
    {
     "id": "central-tokyo-breaks-annual-rainfall-record-for-first-time-i",
@@ -6615,7 +7034,13 @@
     "une": false,
     "theme": "Climat et météo",
     "theme_origine": "modele",
-    "coherence": "ddf36c211c39"
+    "coherence": "ddf36c211c39",
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "importance": 8
+    }
    },
    {
     "id": "november-just-shattered-another-dire-temperature-record-the-",
@@ -6694,8 +7119,8 @@
     "coherence": "e126e6398a68",
     "climat": {
      "sens": "off",
-     "portee": 2,
-     "facteur": "avis du modèle"
+     "facteur": "avis du modèle",
+     "importance": 8
     },
     "climat_ia": true
    },
@@ -6738,8 +7163,8 @@
     "coherence": "7a104c74c711",
     "climat": {
      "sens": "off",
-     "portee": 2,
-     "facteur": "avis du modèle"
+     "facteur": "avis du modèle",
+     "importance": 8
     },
     "climat_ia": true
    },
@@ -6791,7 +7216,13 @@
     "une": false,
     "theme": "Intelligence artificielle",
     "theme_origine": "modele",
-    "coherence": "a754b280cf7f"
+    "coherence": "a754b280cf7f",
+    "climat_ia": true,
+    "climat": {
+     "sens": "on",
+     "facteur": "avis du modèle",
+     "importance": 12
+    }
    },
    {
     "id": "conflits-epidemies-climat-l-onu-sollicite-37-milliards-de-do",
@@ -6840,8 +7271,8 @@
     "coherence": "ae5b8370175c",
     "climat": {
      "sens": "off",
-     "portee": 2,
-     "facteur": "avis du modèle"
+     "facteur": "avis du modèle",
+     "importance": 12
     },
     "climat_ia": true
    },
@@ -6898,8 +7329,8 @@
     "coherence": "10b3079c1293",
     "climat": {
      "sens": "off",
-     "portee": 2,
-     "facteur": "avis du modèle"
+     "facteur": "avis du modèle",
+     "importance": 16
     },
     "climat_ia": true
    },
@@ -6945,7 +7376,13 @@
     "une": false,
     "theme": "Trump et États-Unis",
     "theme_origine": "modele",
-    "coherence": "7acafd2790eb"
+    "coherence": "7acafd2790eb",
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "importance": 8
+    }
    },
    {
     "id": "alexandria-ocasio-cortez-to-run-for-us-senate-in-2028",
@@ -7039,7 +7476,12 @@
     "theme": "",
     "theme_origine": "modele",
     "coherence": "d46c8ef085af",
-    "climat_ia": true
+    "climat_ia": true,
+    "climat": {
+     "sens": "on",
+     "facteur": "avis du modèle",
+     "importance": 16
+    }
    },
    {
     "id": "vietnam-seeking-a-trade-deal-unveils-plans-for-919-million-t",
@@ -7092,7 +7534,12 @@
     "theme": "Trump et États-Unis",
     "theme_origine": "modele",
     "coherence": "0ae1a5f0daea",
-    "climat_ia": true
+    "climat_ia": true,
+    "climat": {
+     "sens": "on",
+     "facteur": "avis du modèle",
+     "importance": 16
+    }
    },
    {
     "id": "why-europe-s-progressive-parties-should-use-strategic-foresi",
@@ -7130,7 +7577,12 @@
     "theme": "Extrême droite en Europe",
     "theme_origine": "modele",
     "coherence": "b95c404376fd",
-    "climat_ia": true
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "importance": 4
+    }
    },
    {
     "id": "projet-starmind-les-scientifiques-s-organisent-pour-empecher",
@@ -7175,7 +7627,13 @@
     "une": false,
     "theme": "Projet Starmind",
     "theme_origine": "modele",
-    "coherence": "d7eb463b3d03"
+    "coherence": "d7eb463b3d03",
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "importance": 8
+    }
    },
    {
     "id": "elizabeth-warren-is-back-and-ready-to-take-on-trump-and-corp",
@@ -7214,7 +7672,13 @@
     "une": false,
     "theme": "Trump et États-Unis",
     "theme_origine": "modele",
-    "coherence": "2e05e45e10de"
+    "coherence": "2e05e45e10de",
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "importance": 8
+    }
    },
    {
     "id": "metro-boulot-compulsions-alimentaires-le-travail-nous-pousse",
@@ -7256,7 +7720,13 @@
     "une": false,
     "theme": "",
     "theme_origine": "modele",
-    "coherence": "eedb88eed75e"
+    "coherence": "eedb88eed75e",
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "importance": 8
+    }
    },
    {
     "id": "plut-t-que-de-pourchasser-les-oligarques-nous-devons-nous-de",
@@ -7296,7 +7766,12 @@
     "theme": "",
     "theme_origine": "modele",
     "coherence": "b69de14e1965",
-    "climat_ia": true
+    "climat_ia": true,
+    "climat": {
+     "sens": "on",
+     "facteur": "avis du modèle",
+     "importance": 8
+    }
    },
    {
     "id": "russia-cites-fake-phone-call-to-nix-european-role-in-peace-t",
@@ -7338,8 +7813,8 @@
     "coherence": "2b8897f7b11f",
     "climat": {
      "sens": "off",
-     "portee": 2,
-     "facteur": "avis du modèle"
+     "facteur": "avis du modèle",
+     "importance": 8
     },
     "climat_ia": true
    },
@@ -7387,7 +7862,13 @@
     "une": false,
     "theme": "",
     "theme_origine": "modele",
-    "coherence": "0a0d5efa18bc"
+    "coherence": "0a0d5efa18bc",
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "importance": 16
+    }
    },
    {
     "id": "consultation-parent-prof",
@@ -7422,7 +7903,13 @@
     "une": false,
     "theme": "",
     "theme_origine": "modele",
-    "coherence": "017f4fb8dd5b"
+    "coherence": "017f4fb8dd5b",
+    "climat_ia": true,
+    "climat": {
+     "sens": "on",
+     "facteur": "avis du modèle",
+     "importance": 4
+    }
    },
    {
     "id": "play-and-plain-language-are-among-six-ways-volunteers-suppor",
@@ -7459,7 +7946,13 @@
     "une": false,
     "theme": "",
     "theme_origine": "modele",
-    "coherence": "2041cd995a43"
+    "coherence": "2041cd995a43",
+    "climat_ia": true,
+    "climat": {
+     "sens": "on",
+     "facteur": "avis du modèle",
+     "importance": 4
+    }
    },
    {
     "id": "vaccine-shows-promise-in-helping-dogs-fight-silent-killer",
@@ -7496,7 +7989,13 @@
     "une": false,
     "theme": "",
     "theme_origine": "modele",
-    "coherence": "48758e03081f"
+    "coherence": "48758e03081f",
+    "climat_ia": true,
+    "climat": {
+     "sens": "on",
+     "facteur": "avis du modèle",
+     "importance": 4
+    }
    },
    {
     "id": "a-sent-le-sarrasin-quatre-mois-de-prison-avec-sursis-pour-le",
@@ -7550,7 +8049,13 @@
     "theme_origine": "modele",
     "theme_v": 3,
     "domaine_revu": true,
-    "coherence": "75115f22d4eb"
+    "coherence": "75115f22d4eb",
+    "climat_ia": true,
+    "climat": {
+     "sens": "on",
+     "facteur": "avis du modèle",
+     "importance": 16
+    }
    },
    {
     "id": "cold-air-pool-at-senj-gahara-in-oku-nikko-reverses-typical-e",
@@ -7587,7 +8092,13 @@
     "une": false,
     "theme": "Climat et météo",
     "theme_origine": "modele",
-    "coherence": "aeb4a2ad27d7"
+    "coherence": "aeb4a2ad27d7",
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "importance": 4
+    }
    },
    {
     "id": "yasmina-reza-l-enfance-a-la-troisieme-personne",
@@ -7626,7 +8137,13 @@
     "theme_origine": "modele",
     "theme_v": 2,
     "domaine_revu": true,
-    "coherence": "9beae4744231"
+    "coherence": "9beae4744231",
+    "climat_ia": true,
+    "climat": {
+     "sens": "on",
+     "facteur": "avis du modèle",
+     "importance": 4
+    }
    },
    {
     "id": "mother-of-pearl-gives-colorful-clues-to-its-origin",
@@ -7663,7 +8180,13 @@
     "une": false,
     "theme": "",
     "theme_origine": "modele",
-    "coherence": "a39301c9670d"
+    "coherence": "a39301c9670d",
+    "climat_ia": true,
+    "climat": {
+     "sens": "on",
+     "facteur": "avis du modèle",
+     "importance": 4
+    }
    },
    {
     "id": "your-brain-has-a-hidden-filter-that-helps-decide-which-memor",
@@ -7700,7 +8223,13 @@
     "une": false,
     "theme": "",
     "theme_origine": "modele",
-    "coherence": "dc80f7badcad"
+    "coherence": "dc80f7badcad",
+    "climat_ia": true,
+    "climat": {
+     "sens": "on",
+     "facteur": "avis du modèle",
+     "importance": 4
+    }
    },
    {
     "id": "sanctions-against-russia-s-shadow-fleet-are-working",
@@ -7738,7 +8267,12 @@
     "theme": "Ukraine et Russie",
     "theme_origine": "modele",
     "coherence": "08b76ca242e0",
-    "climat_ia": true
+    "climat_ia": true,
+    "climat": {
+     "sens": "on",
+     "facteur": "avis du modèle",
+     "importance": 4
+    }
    },
    {
     "id": "presidentielle-2027-david-lisnard-rebat-les-cartes-de-la-primaire-sauvage-a-droi",
@@ -7761,7 +8295,13 @@
     "une": false,
     "theme": "Présidentielle 2027",
     "theme_origine": "modele",
-    "coherence": "63ca94ffc0e9"
+    "coherence": "63ca94ffc0e9",
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "importance": 0
+    }
    },
    {
     "id": "budget-2027-sebastien-lecornu-en-passe-d-enclencher-une-serie-de-49-3-avec-le-so",
@@ -7787,8 +8327,8 @@
     "coherence": "7190380a2ae0",
     "climat": {
      "sens": "off",
-     "portee": 2,
-     "facteur": "avis du modèle"
+     "facteur": "avis du modèle",
+     "importance": 0
     },
     "climat_ia": true
    },
@@ -7814,7 +8354,12 @@
     "theme": "Budget de la France",
     "theme_origine": "modele",
     "coherence": "ca929e1f81a5",
-    "climat_ia": true
+    "climat_ia": true,
+    "climat": {
+     "sens": "on",
+     "facteur": "avis du modèle",
+     "importance": 0
+    }
    },
    {
     "id": "mouvement-lyceen-de-paris-a-grenoble-les-derniers-foyers-de-mobilisation-sous-ha",
@@ -7840,8 +8385,8 @@
     "coherence": "0a90af6c9933",
     "climat": {
      "sens": "off",
-     "portee": 1,
-     "facteur": "avis du modèle"
+     "facteur": "avis du modèle",
+     "importance": 0
     },
     "climat_ia": true
    }
@@ -7893,9 +8438,10 @@
     "theme_origine": "modele",
     "climat": {
      "sens": "off",
-     "portee": 1,
-     "facteur": "frappe, escalade"
-    }
+     "facteur": "avis du modèle",
+     "importance": 28
+    },
+    "climat_ia": true
    },
    {
     "id": "kremlin-seizes-on-implausible-transcript-to-block-europe-fro",
@@ -7945,9 +8491,10 @@
     "theme_origine": "modele",
     "climat": {
      "sens": "off",
-     "portee": 2,
-     "facteur": "bloque"
-    }
+     "facteur": "avis du modèle",
+     "importance": 20
+    },
+    "climat_ia": true
    },
    {
     "id": "gaia-unveils-two-billion-star-map-of-our-galaxy-and-beyond",
@@ -7975,7 +8522,13 @@
     "importance": "haute",
     "une": false,
     "theme": "",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "climat_ia": true,
+    "climat": {
+     "sens": "on",
+     "facteur": "avis du modèle",
+     "importance": 20
+    }
    },
    {
     "id": "presidentielle-au-havre-jean-luc-melenchon-denonce-un-aligne",
@@ -8020,7 +8573,13 @@
     "importance": "haute",
     "une": false,
     "theme": "Présidentielle 2027",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "importance": 36
+    }
    },
    {
     "id": "pakistan-huit-morts-dont-trois-ressortissants-etrangers-lors",
@@ -8070,9 +8629,10 @@
     "theme_origine": "modele",
     "climat": {
      "sens": "off",
-     "portee": 1,
-     "facteur": "attaque, otage"
-    }
+     "facteur": "avis du modèle",
+     "importance": 40
+    },
+    "climat_ia": true
    },
    {
     "id": "donald-trump-nomme-son-ex-conseiller-a-la-securite-gaffeur-m",
@@ -8124,7 +8684,13 @@
     "importance": "haute",
     "une": false,
     "theme": "Trump et États-Unis",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "importance": 40
+    }
    },
    {
     "id": "u-s-army-executes-fort-hood-shooter-nidal-hasan-by-firing-sq",
@@ -8159,7 +8725,13 @@
     "importance": "normale",
     "une": false,
     "theme": "Trump et États-Unis",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "importance": 48
+    }
    },
    {
     "id": "highway-tunnel-fire-in-china-kills-26-state-media-reports",
@@ -8202,7 +8774,13 @@
     "importance": "normale",
     "une": false,
     "theme": "",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "importance": 24
+    }
    },
    {
     "id": "cuba-condemns-plane-dropping-leaflets-over-violation-of-its-",
@@ -8249,7 +8827,13 @@
     "importance": "normale",
     "une": false,
     "theme": "",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "importance": 20
+    }
    },
    {
     "id": "christine-lagarde-a-prefere-le-multilateralisme-cultive-du-f",
@@ -8297,7 +8881,13 @@
     "importance": "normale",
     "une": false,
     "theme": "",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "climat_ia": true,
+    "climat": {
+     "sens": "on",
+     "facteur": "avis du modèle",
+     "importance": 32
+    }
    },
    {
     "id": "bruno-retailleau-saisit-le-conseil-constitutionnel-au-sujet-",
@@ -8343,7 +8933,13 @@
     "importance": "haute",
     "une": true,
     "theme": "Présidentielle 2027",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "importance": 12
+    }
    },
    {
     "id": "the-biggest-revelations-of-jensen-huang-s-week-in-washington",
@@ -8384,7 +8980,13 @@
     "importance": "normale",
     "une": false,
     "theme": "Intelligence artificielle",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "climat_ia": true,
+    "climat": {
+     "sens": "on",
+     "facteur": "avis du modèle",
+     "importance": 16
+    }
    },
    {
     "id": "a-l-assemblee-les-deputes-adoptent-une-resolution-sur-la-rec",
@@ -8430,7 +9032,13 @@
     "importance": "normale",
     "une": false,
     "theme": "",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "climat_ia": true,
+    "climat": {
+     "sens": "on",
+     "facteur": "avis du modèle",
+     "importance": 16
+    }
    },
    {
     "id": "la-victoire-de-la-droite-et-de-l-extreme-droite-en-espagne-s",
@@ -8472,9 +9080,10 @@
     "theme_origine": "modele",
     "climat": {
      "sens": "off",
-     "portee": 2,
-     "facteur": "extreme droite"
-    }
+     "facteur": "avis du modèle",
+     "importance": 8
+    },
+    "climat_ia": true
    },
    {
     "id": "en-bielorussie-un-fran-ais-emprisonne-depuis-avril-sans-accu",
@@ -8511,7 +9120,13 @@
     "importance": "normale",
     "une": false,
     "theme": "",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "importance": 8
+    }
    },
    {
     "id": "climat-le-super-el-ni-o-va-continuer-de-bouleverser-la-plane",
@@ -8547,7 +9162,13 @@
     "importance": "normale",
     "une": false,
     "theme": "Climat et météo",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "importance": 12
+    }
    },
    {
     "id": "canicule-secheresse-inondations-les-phenomenes-meteorologiqu",
@@ -8587,7 +9208,13 @@
     "importance": "haute",
     "une": false,
     "theme": "Climat et météo",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "importance": 8
+    }
    },
    {
     "id": "la-commission-europeenne-accuse-meta-de-ne-pas-proteger-les-",
@@ -8627,7 +9254,13 @@
     "importance": "normale",
     "une": false,
     "theme": "Intelligence artificielle",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "importance": 8
+    }
    },
    {
     "id": "most-detailed-milky-way-map-yet-reveals-hidden-black-holes-a",
@@ -8666,7 +9299,13 @@
     "importance": "normale",
     "une": false,
     "theme": "",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "climat_ia": true,
+    "climat": {
+     "sens": "on",
+     "facteur": "avis du modèle",
+     "importance": 8
+    }
    },
    {
     "id": "minutes-of-the-board-s-discount-rate-meetings-on-october-19-",
@@ -8704,7 +9343,13 @@
     "importance": "normale",
     "une": false,
     "theme": "",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "climat_ia": true,
+    "climat": {
+     "sens": "on",
+     "facteur": "avis du modèle",
+     "importance": 8
+    }
    },
    {
     "id": "26-2-miles-250-miles-above-earth-nasa-astronaut-to-run-marat",
@@ -8981,7 +9626,12 @@
     "importance": "normale",
     "une": false,
     "theme": "Trump et États-Unis",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "climat": {
+     "sens": "off",
+     "facteur": "chute",
+     "importance": 16
+    }
    },
    {
     "id": "les-presidents-de-la-republique-en-chansons-1981-quand-la-ch",
@@ -9188,8 +9838,8 @@
     "theme_origine": "modele",
     "climat": {
      "sens": "off",
-     "portee": 2,
-     "facteur": "crise, recession, recession"
+     "facteur": "crise, recession, recession",
+     "importance": 4
     }
    },
    {
@@ -9338,7 +9988,12 @@
     "theme": "Livres et théâtre",
     "theme_origine": "modele",
     "theme_v": 3,
-    "domaine_revu": true
+    "domaine_revu": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "plong",
+     "importance": 4
+    }
    },
    {
     "id": "nearly-10-000-patients-reveal-what-really-works-for-knee-art",
@@ -9474,7 +10129,13 @@
     "importance": "normale",
     "une": false,
     "theme": "Budget de la France",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "climat_ia": true,
+    "climat": {
+     "sens": "on",
+     "facteur": "avis du modèle",
+     "importance": 0
+    }
    },
    {
     "id": "l-interminable-chantier-de-la-reforme-du-lycee-en-toile-de-fond-du-mouvement-lyc",
@@ -9496,7 +10157,13 @@
     "importance": "normale",
     "une": false,
     "theme": "Mouvement lycéen",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "importance": 0
+    }
    },
    {
     "id": "affaire-nvidia-le-groupe-reconnait-des-faiblesses-importantes-dans-ses-controles",
@@ -9518,7 +10185,13 @@
     "importance": "normale",
     "une": false,
     "theme": "Intelligence artificielle",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "importance": 0
+    }
    },
    {
     "id": "j-aurais-du-etre-plus-prudent-bouscule-par-les-senateurs-americains-jensen-huang",
@@ -9543,9 +10216,10 @@
     "theme_origine": "modele",
     "climat": {
      "sens": "off",
-     "portee": 2,
-     "facteur": "trafic de puces"
-    }
+     "facteur": "avis du modèle",
+     "importance": 0
+    },
+    "climat_ia": true
    },
    {
     "id": "l-arabie-saoudite-accuse-les-houthistes-d-avoir-frappe-le-centre-de-sa-capitale-",
@@ -9570,9 +10244,10 @@
     "theme_origine": "modele",
     "climat": {
      "sens": "off",
-     "portee": 1,
-     "facteur": "frappe"
-    }
+     "facteur": "avis du modèle",
+     "importance": 0
+    },
+    "climat_ia": true
    }
   ]
  }

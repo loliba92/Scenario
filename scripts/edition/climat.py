@@ -14,6 +14,7 @@ L'historique est dans data/climat.json.
 """
 from __future__ import annotations
 
+import datetime as dt
 import hashlib
 import html
 import json
@@ -147,46 +148,46 @@ def sens_du_texte(titre: str, resume: str = "", domaine: str = "") -> dict | Non
     return {"sens": sens, "portee": lu["portee"], "facteur": ", ".join((lu["mots_on"] if sens == "on" else lu["mots_off"])[:3])}
 
 
-def est_ambigu(titre: str, resume: str = "", domaine: str = "") -> bool:
-    """Cas où les mots-clés ne suffisent pas : des mots « on » et « off » à la fois, ou un sujet de marchés sans aucun mot de sens."""
-    lu = _lire(titre, resume, domaine)
-    if lu["portee"] == 0:
-        return False
-    return (lu["n_on"] > 0 and lu["n_off"] > 0) or (lu["n_on"] + lu["n_off"] == 0 and lu["portee"] == 2)
-
-
-# --- Avis du modèle sur tous les sujets du périmètre, mots-clés en secours (décision du propriétaire, 11 décembre 2026) ---
+# --- Règle du propriétaire (11 décembre 2026) : chaque actualité reçoit un poids de 0 à 100 (sa reprise par les médias) et un sens 1 (« risk on »)
+# ou 0 (« risk off ») ; le score est la moyenne pondérée de toutes les actualités de la fenêtre. Aucun filtre par rubrique ni par mot. ---
 MODELE = "deepseek/deepseek-v4-flash"     # modèle par défaut du dépôt (CLAUDE.md) ; jamais Claude par défaut
 CACHE_IA = ROOT / "data" / "climat-ia.json"
-MAX_PAR_PASSAGE = 100                     # garde-fou de coût : au plus 100 sujets soumis au modèle par passage (≈ 0,01 $)
-CORRECTIONS = ROOT / "data" / "climat-corrections.json"   # sens imposé à la main : {"id-du-sujet": "on" | "off" | "neutre"}
+VERSION_AVIS = 2                          # les avis d'une version plus ancienne (avec « neutre ») sont refaits
+MAX_PAR_PASSAGE = 250                     # garde-fou de coût : au plus 250 sujets soumis au modèle par passage (≈ 0,005 $)
 TAILLE_LOT = 20
+FENETRE_JOURS = 3                         # le score d'un jour moyenne les actualités de ce jour et des deux précédents (1 = le jour seul)
+CORRECTIONS = ROOT / "data" / "climat-corrections.json"   # sens imposé à la main : {"id-du-sujet": "on" | "off" | "neutre" (= ne compte pas)}
+
+
+def importance(it: dict) -> int:
+    """Poids de 0 à 100 : la reprise du sujet par les médias (plafonnée à PLAFOND_MEDIAS), ramenée à 100."""
+    return round(100 * min(len(it.get("medias") or []), PLAFOND_MEDIAS) / PLAFOND_MEDIAS)
 
 
 def _empreinte(it: dict) -> str:
     return hashlib.sha1(f"{it.get('titre_fr') or it.get('titre')}|{it.get('en_clair') or ''}".encode()).hexdigest()[:12]
 
 
-def _eligible_fiche(it: dict) -> bool:
-    """Le sujet touche les marchés ou la géopolitique (et n'est pas un sujet de science, de sport ou de culture sans ancrage marché)."""
-    return _lire(it.get("titre_fr") or it.get("titre") or "", it.get("en_clair") or "", it.get("domaine") or "")["portee"] > 0
-
-
 def prompt_ia(lot: list[dict]) -> str:
     blocs = "\n".join(f'- id={it["id"]} | {it.get("titre_fr") or it["titre"]} | {(it.get("en_clair") or "")[:300]}' for it in lot)
-    return ("Pour chaque sujet d'actualité ci-dessous, juge son effet probable sur le climat des marchés financiers à court terme : "
-            "\"off\" (aversion au risque : tension, incertitude, choc négatif), \"on\" (appétit pour le risque : détente, accord, bonne nouvelle économique) "
-            "ou \"neutre\" (sans effet clair sur les marchés, ou signal mixte). En cas de doute, réponds \"neutre\".\n\n"
+    return ("Pour chaque sujet d'actualité ci-dessous, dis si la nouvelle est plutôt rassurante et favorable (\"on\" : appétit pour le risque ; "
+            "détente, accord, croissance, bonne nouvelle) ou plutôt inquiétante (\"off\" : prudence ; conflit, tension, crise, violence, deuil, "
+            "mauvaise nouvelle économique). Tranche toujours : une seule réponse, \"on\" ou \"off\". En cas de doute, réponds \"off\".\n\n"
             "Sujets :\n" + blocs +
-            '\n\nRéponds uniquement en JSON : {"items":[{"id":"…","sens":"on|off|neutre"}]} avec l\'id recopié à l\'identique.')
+            '\n\nRéponds uniquement en JSON : {"items":[{"id":"…","sens":"on|off"}]} avec l\'id recopié à l\'identique.')
+
+
+def _avis_valide(cache: dict, it: dict) -> bool:
+    a = cache.get(it.get("id"), {})
+    return a.get("empreinte") == _empreinte(it) and a.get("v") == VERSION_AVIS and a.get("sens") in ("on", "off")
 
 
 def trancher(fiches: list[dict], cache: dict, appel, journal=print) -> int:
-    """Demande au modèle le sens des sujets du périmètre encore inconnus (une seule fois par sujet : le verdict est gardé dans `cache`).
+    """Demande au modèle le sens (« on » ou « off ») des sujets encore inconnus, une seule fois par sujet : le verdict est gardé dans `cache`.
     Renvoie le nombre de verdicts obtenus. Ne lève jamais : un échec laisse la lecture par mots-clés."""
     vus, a_faire = set(), []
     for it in fiches:
-        if it["id"] in vus or cache.get(it["id"], {}).get("empreinte") == _empreinte(it) or not _eligible_fiche(it):
+        if it["id"] in vus or _avis_valide(cache, it):
             continue
         vus.add(it["id"])
         a_faire.append(it)
@@ -202,31 +203,39 @@ def trancher(fiches: list[dict], cache: dict, appel, journal=print) -> int:
         par_id = {str(x.get("id")): x for x in (res or {}).get("items", []) if isinstance(x, dict)}
         for it in lot:
             sens = str((par_id.get(it["id"]) or {}).get("sens", "")).lower()
-            if sens in ("on", "off", "neutre"):
-                cache[it["id"]] = {"empreinte": _empreinte(it), "sens": sens}
+            if sens in ("on", "off"):
+                cache[it["id"]] = {"empreinte": _empreinte(it), "sens": sens, "v": VERSION_AVIS}
                 obtenus += 1
     return obtenus
 
 
+def _sens_mots_cles(it: dict) -> dict | None:
+    """Secours sans modèle : le sens donné par les mots-clés (« off » à égalité), sans condition de rubrique ; None s'il n'y a aucun mot-clé."""
+    lu = _lire(it.get("titre_fr") or it.get("titre") or "", it.get("en_clair") or "", it.get("domaine") or "")
+    if lu["n_on"] + lu["n_off"] == 0:
+        return None
+    sens = "on" if lu["n_on"] > lu["n_off"] else "off"
+    return {"sens": sens, "facteur": ", ".join((lu["mots_on"] if sens == "on" else lu["mots_off"])[:3])}
+
+
 def classer(fiches: list[dict], cache: dict | None = None, corrections: dict | None = None) -> int:
-    """Pose `climat` sur chaque fiche (recalculé à chaque passage, sans coût). Priorité : correction manuelle, puis avis du modèle déjà
-    obtenu (`cache`), puis lecture par mots-clés. Un avis « neutre » met le sujet hors score. Renvoie le nombre de fiches classées."""
+    """Pose `climat` ({sens, importance, facteur}) sur chaque fiche. Priorité : correction manuelle, puis avis du modèle (`cache`), puis mots-clés
+    en secours. Une correction « neutre » retire le sujet du calcul. Renvoie le nombre de fiches classées."""
     n = 0
     for it in fiches:
-        titre, resume, dom = it.get("titre_fr") or it.get("titre") or "", it.get("en_clair") or "", it.get("domaine") or ""
-        lu = _lire(titre, resume, dom)
-        r = sens_du_texte(titre, resume, dom)
         it.pop("climat_ia", None)
         it.pop("climat_manuel", None)
         manuel = (corrections or {}).get(it.get("id"))
-        avis = (cache or {}).get(it.get("id"), {})
         if manuel in ("on", "off", "neutre"):
             it["climat_manuel"] = True
-            r = None if manuel == "neutre" else {"sens": manuel, "portee": lu["portee"] or 1, "facteur": "correction manuelle"}
-        elif avis.get("empreinte") == _empreinte(it) and lu["portee"] > 0:
+            r = None if manuel == "neutre" else {"sens": manuel, "facteur": "correction manuelle"}
+        elif _avis_valide(cache or {}, it):
             it["climat_ia"] = True
-            r = None if avis["sens"] == "neutre" else {"sens": avis["sens"], "portee": lu["portee"], "facteur": "avis du modèle"}
+            r = {"sens": cache[it["id"]]["sens"], "facteur": "avis du modèle"}
+        else:
+            r = _sens_mots_cles(it)
         if r:
+            r["importance"] = importance(it)
             it["climat"] = r
             n += 1
         else:
@@ -235,13 +244,13 @@ def classer(fiches: list[dict], cache: dict | None = None, corrections: dict | N
 
 
 def calculer(fiches: list[dict]) -> dict | None:
-    """Score du jour : moyenne pondérée (« off » = 0, « on » = 1) ; None quand il y a trop peu de fiches liées aux marchés."""
+    """Score : moyenne pondérée de toutes les actualités (« off » = 0, « on » = 1, poids = importance de 0 à 100) ; None s'il y en a trop peu."""
     pesees = []
     for it in fiches:
         c = it.get("climat")
-        if not c or c.get("sens") not in ("on", "off") or it.get("incoherent") or it.get("doublon_de") or not c.get("portee"):
+        if not c or c.get("sens") not in ("on", "off") or it.get("incoherent") or it.get("doublon_de"):
             continue
-        poids = min(len(it.get("medias") or []), PLAFOND_MEDIAS) * c["portee"]
+        poids = c.get("importance", importance(it))
         if poids > 0:
             pesees.append((it, c, poids))
     if len(pesees) < MIN_FICHES:
@@ -269,9 +278,25 @@ def charger(chemin: Path | None = None) -> dict:
         return {"version": 1, "jours": {}}
 
 
+def _fenetre(donnees: dict, jour: str) -> list[dict]:
+    """Les actualités du jour et des FENETRE_JOURS - 1 jours précédents, chacune une seule fois (la plus récemment vue), sans écartées ni doublons."""
+    fin = dt.date.fromisoformat(jour)
+    par_id: dict[str, dict] = {}
+    for j in sorted(donnees["jours"]):
+        try:
+            age = (fin - dt.date.fromisoformat(j)).days
+        except ValueError:
+            continue
+        if 0 <= age < FENETRE_JOURS:
+            for it in donnees["jours"][j]:
+                if not it.get("incoherent") and not it.get("doublon_de"):
+                    par_id[it["id"]] = it
+    return list(par_id.values())
+
+
 def mettre_a_jour(donnees: dict, journal=print, ecrire: bool = True, chemin: Path | None = None, appel=None, chemin_ia: Path | None = None) -> dict | None:
-    """Classe les fiches par mots-clés, calcule le score du jour et, une seule fois, celui des jours déjà en mémoire qui n'en ont pas
-    (de quoi tracer la courbe dès le début). Ajoute le tout à l'historique (data/climat.json). Renvoie le score du jour ; ne lève jamais."""
+    """Classe toutes les actualités (modèle, mots-clés en secours), puis recalcule le score de chaque jour en mémoire avec la même méthode
+    (courbe cohérente) et l'ajoute à l'historique (data/climat.json). Renvoie le score du jour ; ne lève jamais."""
     try:
         jour = donnees["genere_le"]
         histo = charger(chemin)
@@ -284,31 +309,26 @@ def mettre_a_jour(donnees: dict, journal=print, ecrire: bool = True, chemin: Pat
             corrections = json.loads(CORRECTIONS.read_text(encoding="utf-8")) if chemin_ia is None and CORRECTIONS.exists() else {}
         except (OSError, ValueError):
             corrections = {}
-        if appel is not None:                           # avis du modèle sur les sujets du périmètre, une fois par sujet, sur les 3 derniers jours
-            recents = [it for j in sorted(donnees["jours"])[-3:] for it in donnees["jours"][j] if not it.get("incoherent") and not it.get("doublon_de")]
-            n_ia = trancher(recents, cache, appel, journal)
+        tous = [it for j in sorted(donnees["jours"]) for it in donnees["jours"][j] if not it.get("incoherent") and not it.get("doublon_de")]
+        if appel is not None:                           # avis du modèle sur chaque actualité, une seule fois par sujet
+            n_ia = trancher(tous, cache, appel, journal)
             if n_ia:
                 journal(f"Climat des nouvelles : avis du modèle sur {n_ia} sujet(s)")
                 if ecrire:
                     fichier_ia.write_text(json.dumps(cache, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-        for j in donnees["jours"]:                      # l'étiquette « risk on / risk off » de chaque carte suit toujours le lexique actuel
+        for j in donnees["jours"]:                      # l'étiquette « risk on / risk off » de chaque carte
             classer([it for it in donnees["jours"][j] if not it.get("incoherent") and not it.get("doublon_de")], cache, corrections)
-        a_calculer = [j for j in sorted(donnees["jours"]) if j == jour or (j < jour and j not in histo["jours"])]
         du_jour = None
-        for j in a_calculer:
-            fiches = [it for it in donnees["jours"].get(j, []) if not it.get("incoherent") and not it.get("doublon_de")]
-            n = classer(fiches, cache, corrections)
-            res = calculer(fiches)
+        for j in sorted(donnees["jours"]):
+            res = calculer(_fenetre(donnees, j))
             if res is None:
                 if j == jour:
-                    journal(f"Climat des nouvelles : trop peu de sujets liés aux marchés ({n} classés)")
+                    journal("Climat des nouvelles : trop peu d'actualités pour un score")
                 continue
             histo["jours"][j] = res
             if j == jour:
                 du_jour = res
-                journal(f"Climat des nouvelles : {res['score']}/100 — {res['etiquette']} ({res['nb']} sujets liés aux marchés, {n} classés)")
-            else:
-                journal(f"Climat reconstitué pour le {j} : {res['score']}/100")
+                journal(f"Climat des nouvelles : {res['score']}/100 — {res['etiquette']} ({res['nb']} actualités pondérées, fenêtre de {FENETRE_JOURS} jours)")
         precedent = None
         for j in sorted(histo["jours"]):         # variation d'un jour sur l'autre, recalculée sur tout l'historique
             histo["jours"][j]["variation"] = None if precedent is None else histo["jours"][j]["score"] - histo["jours"][precedent]["score"]
