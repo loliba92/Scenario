@@ -1,7 +1,7 @@
 {
   "version": 2,
   "meta": {
-    "md_sha256": "80665d24a8a64ef9b0b54f091b3556c29fc9760d9c0fedf854bf3a32fc5c7af6"
+    "md_sha256": "44e4f07386c7fd34575309d8fe5eb6bd813e0f8c7da1fd3bef86c80db8040ecd"
   },
   "preambule": "# Sujets prioritaires — Scénario\n\nCe fichier pilote le choix des sujets. **Avant l'auto-sélection**, la routine lit ce fichier :\nelle prend le **premier sujet non coché** de la section qui correspond au **registre du jour**,\nle traite (en gardant le format et les restrictions habituelles), puis **coche la case**.\nSi la section du jour est vide ou tout est coché → elle repasse en **auto-sélection normale**.\n\n**Comment l'utiliser :**\n- L'ordre = l'ordre de priorité (le sujet le plus haut est traité en premier).\n- `- [ ]` = à traiter · `- [x]` = déjà publié (la routine coche toute seule).\n- Ajoute / réordonne / supprime des lignes quand tu veux.\n- Une ligne dans « 🔥 Priorité absolue » passe **avant tout**, quel que soit le jour.\n\n> **Règle d'or — ne jamais l'oublier.** Chaque sujet est une **problématique à issue ouverte**, avec **3 scénarios derrière** (favorable / stable / dégradé). L'accroche peut être courte et percutante pour attraper le lecteur, mais la question posée doit **toujours pouvoir se trancher en trois scénarios chiffrés** — sinon, ce n'est pas un sujet pour Scénario.\n\n**Chaque sujet est un DOSSIER** (depuis le 1er octobre 2026) : sous sa ligne, des commentaires étiquetés donnent son\n`id`, son `contexte` (ce qui se passe, à vérifier), son `rationnel` (pourquoi ce sujet, pourquoi l'issue est ouverte),\nses `mots-clés` (de quoi chercher les articles), ses scénarios en brouillon, ses pistes de sources. Quand tu retiens un\nsujet : recopie son `id` exact dans `sujet.origine_id` du brief, lance tes recherches avec ses mots-clés, et vérifie ses\nfaits (jamais recopiés sans confirmation). `python scripts/edition/sujets.py prochain` affiche le dossier du sujet du jour.\n\n---",
   "sections": [
@@ -730,6 +730,206 @@
         {
           "type": "commentaire",
           "texte": "Registre scindé le 12 août (retour utilisateur) : la géopolitique dure (conflits, diplomatie, États) et l'économie mondiale (marchés, monnaies, dette, matières premières) partageaient jusque-là le même slot du lundi, ce qui tassait deux blocs très différents dans une seule file. L'économie mondiale a sa propre section dimanche (voir plus bas) — la case libérée vient de la fusion des deux jours culture (française + internationale) en un seul, samedi. **Règle de classement pour les sujets à cheval sur les deux** (ex. guerres commerciales, tarifs douaniers) : si l'enjeu central est un rapport de force entre États (qui menace qui, qui négocie quoi) → géopolitique/lundi ; si l'enjeu central est un indicateur chiffré ou un marché (prix, taux, dette, cours) → économie/dimanche. Cas tranchés le 12 août à titre d'exemple : \"Guerre commerciale USA-Chine\" reste ici (framing État contre État, guerre froide) ; \"Droits de douane de Trump\" part en économie (contenu réel = batailles judiciaires et chiffres de recettes tarifaires, pas un rapport de force diplomatique). Les vieilles éditions déjà publiées gardent leur tag d'origine (`geopolitique`), jamais retaggées rétroactivement — voir docs/tags.md."
+        },
+        {
+          "type": "sujet",
+          "id": "geopolitique-poutine-accepte-des-treves-en-ukraine-pour-les",
+          "titre": "Poutine accepte des trêves en Ukraine pour les fêtes : une paix durable ou une simple pause ?",
+          "question": "D'ici fin janvier 2027, les trêves de courte durée acceptées par Poutine pour les fêtes de fin d'année déboucheront-elles sur un cessez-le-feu plus large, ou resteront-elles des pauses humanitaires sans suite ?",
+          "tag": "Géopolitique",
+          "statut": "a_traiter",
+          "validation": "valide",
+          "contexte": "Le président américain et le Kremlin ont indiqué que Vladimir Poutine avait accepté deux cessez-le-feu de courte durée 'sur toute la ligne de contact' en Ukraine pendant les fêtes de fin d'année : du 31 décembre au 2 janvier et du 6 au 8 janvier. Une troisième date est en discussion autour de Noël entre la Russie et l'Ukraine. Parallèlement, plus de 3 400 prisonniers pourraient être échangés, selon France Culture. Les contours de ces trêves restent flous.",
+          "rationnel": "La question : d'ici fin janvier 2027, les trêves de courte durée acceptées par Poutine pour les fêtes de fin d'année déboucheront-elles sur un cessez-le-feu plus large, ou resteront-elles des pauses humanitaires sans suite ? L'issue est ouverte car Vladimir Poutine a accepté deux cessez-le-feu de courte durée 'sur toute la ligne de contact' en Ukraine pendant les fêtes, du 31 décembre au 2 janvier et du 6 au 8 janvier, et une troisième date est en discussion autour de Noël. Les forces en présence sont le président américain (qui a annoncé l'accord), le Kremlin, et l'Ukraine. Le scénario favorable verrait ces trêves déboucher sur des négociations de paix ; le scénario stable maintiendrait des trêves ponctuelles sans avancée ; le scénario dégradé verrait les trêves violées et les combats reprendre. L'enjeu pour un lecteur français est la stabilité en Europe et l'impact sur la sécurité et l'économie.",
+          "angle": null,
+          "a_verifier": "Vérifier les dates exactes des trêves et leur confirmation par les parties. Confirmer le nombre de prisonniers échangés (3 400). Recouper les déclarations du président américain et du Kremlin.",
+          "mots_cles": [
+            "Ukraine",
+            "trêve",
+            "Poutine",
+            "cessez-le-feu",
+            "prisonniers",
+            "3 400",
+            "fêtes",
+            "2026"
+          ],
+          "scenarios": {
+            "favorable": "Les trêves sont respectées et ouvrent la voie à des négociations de paix élargies, avec un cessez-le-feu permanent d'ici fin janvier 2027. L'échange de prisonniers se concrétise et renforce la confiance.",
+            "stable": "Les trêves sont globalement respectées mais restent ponctuelles, sans avancée vers un cessez-le-feu durable. Les combats reprennent après les fêtes, et la situation reste bloquée.",
+            "degrade": "Les trêves sont violées par l'une ou l'autre des parties, les combats s'intensifient, et l'échange de prisonniers échoue. La méfiance s'accroît et toute perspective de paix s'éloigne."
+          },
+          "echeance": null,
+          "sources": [
+            {
+              "titre": "France 24 — Guerre en Ukraine : des trêves pour les fêtes et un échange de prisonniers en discussion",
+              "url": "https://www.france24.com/fr/vid%C3%A9o/20261212-guerre-en-ukraine-des-tr%C3%AAves-pour-les-f%C3%AAtes-et-un-%C3%A9change-de-prisonniers-en-discussion"
+            },
+            {
+              "titre": "Le Nouvel Obs — Guerre en Ukraine : ce que l’on sait de la courte trêve pour les fêtes de fin d’année, aux contours encore flous",
+              "url": "https://www.nouvelobs.com/monde/20261212.OBS212355/guerre-en-ukraine-ce-que-l-on-sait-de-la-courte-treve-pour-les-fetes-de-fin-d-annee-aux-contours-encore-flous.html"
+            },
+            {
+              "titre": "France Culture — Ukraine : peut-être plus de 3 400 prisonniers échangés et 2 courtes trêves pour les fêtes",
+              "url": "https://www.radiofrance.fr/franceculture/podcasts/journal-de-8-h/journal-de-8h-du-samedi-12-decembre-2026-4401875"
+            }
+          ],
+          "origine": "veille",
+          "note": "Origine : flux RSS du 2026-12-12 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 3 média(s) : France 24, France Culture, Le Nouvel Obs. Pays : FR. Registre de veille : geopolitique. Score de priorité 66/100 (rang 36). Titre d'origine : « Ukraine : peut-être plus de 3 400 prisonniers échangés et 2 courtes trêves pour les fêtes ». Articles de départ : https://www.france24.com/fr/vid%C3%A9o/20261212-guerre-en-ukraine-des-tr%C3%AAves-pour-les-f%C3%AAtes-et-un-%C3%A9change-de-prisonniers-en-discussion | https://www.nouvelobs.com/monde/20261212.OBS212355/guerre-en-ukraine-ce-que-l-on-sait-de-la-courte-treve-pour-les-fetes-de-fin-d-annee-aux-contours-encore-flous.html | https://www.radiofrance.fr/franceculture/podcasts/journal-de-8-h/journal-de-8h-du-samedi-12-decembre-2026-4401875. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+          "donnees": null,
+          "ajoute_le": "2026-12-12",
+          "publie_le": null,
+          "edition": null,
+          "enrichi_le": null
+        },
+        {
+          "type": "sujet",
+          "id": "geopolitique-le-bombardement-d-une-prison-au-yemen-fait-55",
+          "titre": "Le bombardement d'une prison au Yémen fait 55 morts : l'Arabie saoudite va-t-elle intensifier la guerre ?",
+          "question": "Le bombardement d'une prison au Yémen, attribué aux Houthis à l'Arabie saoudite, va-t-il conduire à une escalade militaire régionale ou au contraire à une pression diplomatique accrue pour un cessez-le-feu ?",
+          "tag": "Géopolitique",
+          "statut": "a_traiter",
+          "validation": "valide",
+          "contexte": "Le 12 décembre 2026, le ministère de la santé houthiste annonce que 55 personnes ont été tuées dans le bombardement d'une prison à Sanaa, au Yémen. Les Houthis attribuent ces frappes à l'Arabie saoudite. Une explosion a également été signalée dans la capitale. Le conflit yéménite dure depuis 2014.",
+          "rationnel": "La question : le bombardement d'une prison au Yémen, attribué aux Houthis à l'Arabie saoudite, va-t-il conduire à une escalade militaire régionale ou au contraire à une pression diplomatique accrue pour un cessez-le-feu ? L'issue est ouverte car les Houthis ont dénoncé des frappes saoudiennes, mais Riyad n'a pas confirmé. Les forces en présence sont : d'un côté, les Houthis, soutenus par l'Iran, qui contrôlent Sanaa ; de l'autre, la coalition menée par l'Arabie saoudite. L'enjeu pour un lecteur français est indirect mais réel : une escalade au Yémen pourrait déstabiliser le détroit de Bab el-Mandeb et affecter le commerce maritime mondial.",
+          "angle": null,
+          "a_verifier": "Confirmer le nombre exact de morts (55 ou 41) et l'auteur des frappes. Vérifier si l'Arabie saoudite a réagi officiellement.",
+          "mots_cles": [
+            "Yémen prison bombardement 55 morts",
+            "Houthis Arabie saoudite",
+            "Sanaa explosion",
+            "guerre Yémen 2026"
+          ],
+          "scenarios": {
+            "favorable": "La communauté internationale condamne le bombardement et relance les négociations de paix. Un cessez-le-feu est signé dans les semaines suivantes, avec un retrait des forces saoudiennes.",
+            "stable": "Les Houthis et l'Arabie saoudite échangent des accusations sans escalade majeure. Le conflit reste gelé, avec des frappes sporadiques mais sans changement de ligne de front.",
+            "degrade": "L'Arabie saoudite lance des représailles massives contre les positions houthistes, élargissant le conflit. Les Houthis ripostent en attaquant des infrastructures pétrolières saoudiennes, provoquant une hausse du prix du pétrole."
+          },
+          "echeance": null,
+          "sources": [
+            {
+              "titre": "Le Monde — Au Yémen, 55 morts dans le bombardement d’une prison, selon les houthistes",
+              "url": "https://www.lemonde.fr/international/article/2026/12/12/au-yemen-55-morts-dans-le-bombardement-d-une-prison-selon-les-houthistes_6821162_3210.html"
+            },
+            {
+              "titre": "France Info — Au Yémen, des frappes sur une prison font plus de 50 morts",
+              "url": "https://www.franceinfo.fr/monde/proche-orient/yemen/au-yemen-des-frappes-sur-une-prison-font-plus-de-50-morts_8326527.html#xtor=RSS-3-[lestitres]"
+            },
+            {
+              "titre": "New York Times — Strike on Yemen Prison Kills More Than 50, Houthi Health Ministry Says",
+              "url": "https://www.nytimes.com/2026/12/12/world/middleeast/yemen-prison-strike-fatalities.html"
+            },
+            {
+              "titre": "The Hindu — Yemen's Houthis say 55 killed in prison strike",
+              "url": "https://www.thehindu.com/news/international/yemens-houthis-say-55-killed-in-prison-strike/article71808696.ece"
+            }
+          ],
+          "origine": "veille",
+          "note": "Origine : flux RSS du 2026-12-12 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 6 média(s) : France Info, Le Devoir, Le Monde, New York Times, RTS, The Hindu. Pays : CA, CH, FR, IN, US. Registre de veille : geopolitique. Score de priorité 73/100 (rang 16). Titre d'origine : « Au Yémen, 55 morts dans le bombardement d’une prison, selon les houthistes ». Articles de départ : https://www.lemonde.fr/international/article/2026/12/12/au-yemen-55-morts-dans-le-bombardement-d-une-prison-selon-les-houthistes_6821162_3210.html | https://www.franceinfo.fr/monde/proche-orient/yemen/au-yemen-des-frappes-sur-une-prison-font-plus-de-50-morts_8326527.html#xtor=RSS-3-[lestitres] | https://www.nytimes.com/2026/12/12/world/middleeast/yemen-prison-strike-fatalities.html | https://www.thehindu.com/news/international/yemens-houthis-say-55-killed-in-prison-strike/article71808696.ece. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+          "donnees": null,
+          "ajoute_le": "2026-12-12",
+          "publie_le": null,
+          "edition": null,
+          "enrichi_le": null
+        },
+        {
+          "type": "sujet",
+          "id": "geopolitique-le-diner-trump-xi-a-miami-peut-il-prolonger-la",
+          "titre": "Le dîner Trump-Xi à Miami peut-il prolonger la trêve commerciale au-delà du 10 janvier ?",
+          "question": "Le dîner bilatéral entre Donald Trump et Xi Jinping le 15 décembre 2026 à Miami permettra-t-il de prolonger la trêve commerciale USA-Chine au-delà de son expiration le 10 janvier 2027, ou les divergences sur les droits de douane et la réciprocité empêcheront-elles un accord durable ?",
+          "tag": "Géopolitique",
+          "statut": "a_traiter",
+          "validation": "valide",
+          "contexte": "Le 12 décembre 2026, la Maison Blanche annonce que Donald Trump accueillera Xi Jinping pour un dîner bilatéral le 15 décembre en marge du sommet du G20 à Miami. Aucune annonce majeure n'est attendue, selon la Maison Blanche. La trêve commerciale entre les deux pays expire le 10 janvier 2027. Trump a déclaré vouloir des échanges 'fair and reciprocal'.",
+          "rationnel": "La question : le dîner bilatéral entre Donald Trump et Xi Jinping le 15 décembre 2026 à Miami permettra-t-il de prolonger la trêve commerciale USA-Chine au-delà de son expiration le 10 janvier 2027, ou les divergences sur les droits de douane et la réciprocité empêcheront-elles un accord durable ? L'issue est ouverte car la Maison Blanche a annoncé qu'aucune annonce majeure n'est attendue, mais les deux dirigeants discuteront de la prolongation de la trêve qui expire le 10 janvier. Les forces en présence sont : d'un côté, Trump insiste sur des échanges 'fair and reciprocal' ; de l'autre, Xi cherche à éviter une escalade des tarifs. L'enjeu pour un lecteur français est direct : une rupture de la trêve pourrait déclencher une nouvelle guerre commerciale affectant les exportations européennes et la croissance mondiale.",
+          "angle": null,
+          "a_verifier": "Confirmer la date exacte du dîner (15 décembre) et l'expiration de la trêve (10 janvier 2027). Vérifier si d'autres sujets (Taiwan, technologies) sont à l'ordre du jour.",
+          "mots_cles": [
+            "Trump Xi dinner Miami G20",
+            "trêve commerciale USA-Chine 2027",
+            "droits de douane réciproques",
+            "sommet G20 Miami décembre 2026"
+          ],
+          "scenarios": {
+            "favorable": "Le dîner aboutit à un accord-cadre prolongeant la trêve de six mois, avec des engagements chiffrés sur la réduction des droits de douane. Les marchés réagissent positivement, et le risque de guerre commerciale s'éloigne pour 2027.",
+            "stable": "Les deux dirigeants conviennent de prolonger la trêve de quelques semaines pour laisser le temps aux négociations techniques, sans avancée majeure. Le statu quo se maintient, avec une date butoir repoussée au printemps 2027.",
+            "degrade": "Le dîner se conclut sans accord, et Trump annonce de nouveaux droits de douane dès le 11 janvier 2027. La Chine riposte, déclenchant une escalade commerciale qui pèse sur les Bourses mondiales et les chaînes d'approvisionnement."
+          },
+          "echeance": null,
+          "sources": [
+            {
+              "titre": "South China Morning Post — Trump to host Xi for dinner at Miami G20 but no major announcements expected: White House",
+              "url": "https://www.scmp.com/news/us/diplomacy/article/3377852/no-announcements-expected-trump-xi-miami-meeting-g20-white-house-says"
+            },
+            {
+              "titre": "Straits Times — Donald Trump to host Xi Jinping for dinner at end of G-20 summit",
+              "url": "https://www.straitstimes.com/world/united-states/trump-to-host-xi-for-dinner-at-end-of-g20-summit"
+            },
+            {
+              "titre": "Investing.com — Trump to host Xi for dinner at end of G20 summit",
+              "url": "https://www.investing.com/news/commodities-news/trump-to-host-xi-fordinner-at-end-of-g20-summit-5083591"
+            },
+            {
+              "titre": "Times of India — 'Fair and reciprocal': Trump to host Xi for dinner after G20 summit in Miami",
+              "url": "https://timesofindia.indiatimes.com/world/us/fair-and-reciprocal-trump-to-host-xi-for-dinner-after-g20-summit-in-miami/articleshow/136684528.cms"
+            }
+          ],
+          "origine": "veille",
+          "note": "Origine : flux RSS du 2026-12-12 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 5 média(s) : Hindustan Times, Investing.com, South China Morning Post, Straits Times, Times of India. Pays : HK, IN, SG, US. Registre de veille : geopolitique. Score de priorité 73/100 (rang 15). Titre d'origine : « Trump, Xi Jinping to have dinner after G20 Summit in Miami: White House ». Articles de départ : https://www.scmp.com/news/us/diplomacy/article/3377852/no-announcements-expected-trump-xi-miami-meeting-g20-white-house-says | https://www.straitstimes.com/world/united-states/trump-to-host-xi-for-dinner-at-end-of-g20-summit | https://www.investing.com/news/commodities-news/trump-to-host-xi-fordinner-at-end-of-g20-summit-5083591 | https://timesofindia.indiatimes.com/world/us/fair-and-reciprocal-trump-to-host-xi-for-dinner-after-g20-summit-in-miami/articleshow/136684528.cms. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+          "donnees": null,
+          "ajoute_le": "2026-12-12",
+          "publie_le": null,
+          "edition": null,
+          "enrichi_le": null
+        },
+        {
+          "type": "sujet",
+          "id": "geopolitique-la-treve-de-noel-en-ukraine-peut-elle-durer-au",
+          "titre": "La trêve de Noël en Ukraine peut-elle durer au-delà des fêtes et ouvrir des négociations ?",
+          "question": "La trêve de Noël annoncée par Trump, Poutine et Zelensky pour la fin 2026 peut-elle se prolonger au-delà du 7 janvier 2027 et déboucher sur un cessez-le-feu durable, ou restera-t-elle une pause humanitaire sans suite ?",
+          "tag": "Géopolitique",
+          "statut": "a_traiter",
+          "validation": "valide",
+          "contexte": "Le 12 décembre 2026, Trump annonce que Poutine a accepté une trêve de Noël en Ukraine, couvrant le Nouvel An et Noël orthodoxe (7 janvier). Zelensky confirme son soutien après un appel avec Trump. Un échange de prisonniers est également prévu. Les détails de la trêve restent à finaliser.",
+          "rationnel": "La question : la trêve de Noël annoncée par Trump, Poutine et Zelensky pour la fin 2026 peut-elle se prolonger au-delà du 7 janvier 2027 et déboucher sur un cessez-le-feu durable, ou restera-t-elle une pause humanitaire sans suite ? L'issue est ouverte car les détails de la trêve ne sont pas encore finalisés, et les positions des belligérants restent éloignées. Les forces en présence sont : Trump, qui a négocié directement avec Poutine ; Zelensky, qui soutient la pause mais n'a pas visité l'Ukraine ; et Poutine, qui a accepté la trêve mais sans garantie de la respecter. L'enjeu pour un lecteur français est majeur : une paix durable en Ukraine réduirait les tensions énergétiques et migratoires en Europe.",
+          "angle": null,
+          "a_verifier": "Confirmer les dates exactes de la trêve et les modalités de l'échange de prisonniers. Vérifier si Zelensky a visité l'Ukraine ou les États-Unis.",
+          "mots_cles": [
+            "trêve Noël Ukraine 2026",
+            "Trump Poutine Zelensky",
+            "cessez-le-feu Ukraine",
+            "échange prisonniers Ukraine"
+          ],
+          "scenarios": {
+            "favorable": "La trêve est respectée et prolongée de mois en mois, ouvrant la voie à des négociations de paix formelles à Genève. Les troupes russes se retirent partiellement, et l'Ukraine récupère des territoires.",
+            "stable": "La trêve tient pendant les fêtes mais expire début janvier sans accord de prolongation. Les combats reprennent à basse intensité, sans avancée majeure d'aucun camp.",
+            "degrade": "La trêve est violée dès les premiers jours par des incidents locaux, et les hostilités reprennent à grande échelle. Poutine accuse l'Ukraine de provocation, et Trump menace de couper l'aide américaine."
+          },
+          "echeance": null,
+          "sources": [
+            {
+              "titre": "New York Times — Trump and Putin Announce Holiday Cease-Fire in Ukraine War",
+              "url": "https://www.nytimes.com/2026/12/11/world/europe/trump-putin-russian-journalist-ceasefire.html"
+            },
+            {
+              "titre": "Washington Post — Russia agrees to holiday ceasefire in Ukraine after Trump-Putin call",
+              "url": "https://www.washingtonpost.com/world/2026/12/11/russia-agrees-holiday-ceasefire-ukraine-after-trump-putin-call/"
+            },
+            {
+              "titre": "Deutsche Welle — Ukraine: Zelenskyy backs holiday ceasefires announced by Trump",
+              "url": "https://www.dw.com/en/ukraine-zelenskyy-backs-holiday-ceasefires-announced-by-trump/live-80204878?maca=en-rss-en-all-1573-rdf"
+            },
+            {
+              "titre": "Japan Times — Russia’s Putin agrees to a holiday ceasefire in Ukraine",
+              "url": "https://www.japantimes.co.jp/news/2026/12/12/world/russia-putin-holiday-ceasefire-ukraine/"
+            }
+          ],
+          "origine": "veille",
+          "note": "Origine : flux RSS du 2026-12-12 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 8 média(s) : Deutsche Welle, Financial Times, Japan Times, Kyiv Independent, New York Times, Straits Times, The Globe and Mail, Washington Post. Pays : CA, DE, GB, JP, SG, UA, US. Registre de veille : geopolitique. Score de priorité 73/100 (rang 18). Titre d'origine : « Trump, Putin and Zelenskyy agree to Ukraine ‘holiday ceasefire’ ». Articles de départ : https://www.nytimes.com/2026/12/11/world/europe/trump-putin-russian-journalist-ceasefire.html | https://www.washingtonpost.com/world/2026/12/11/russia-agrees-holiday-ceasefire-ukraine-after-trump-putin-call/ | https://www.dw.com/en/ukraine-zelenskyy-backs-holiday-ceasefires-announced-by-trump/live-80204878?maca=en-rss-en-all-1573-rdf | https://www.japantimes.co.jp/news/2026/12/12/world/russia-putin-holiday-ceasefire-ukraine/. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+          "donnees": null,
+          "ajoute_le": "2026-12-12",
+          "publie_le": null,
+          "edition": null,
+          "enrichi_le": null
         },
         {
           "type": "sujet",
