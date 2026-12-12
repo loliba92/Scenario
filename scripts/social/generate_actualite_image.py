@@ -18,11 +18,45 @@ HERE = Path(__file__).resolve().parent
 GABARIT = HERE / "actualite-template.html"
 
 
+LARGEUR, HAUTEUR = 1080, 1350
+Y_VISAGE = 0.40          # le sujet est placé à ce niveau du cadre : au-dessus du titre, sous la rubrique
+ZOOM_MAX = 1.5           # au-delà, la photo devient floue
+
+
+def cadrage_css(photo: Path, focus) -> str:
+    """Position et taille de la photo dans le cadre portrait, pour garder le sujet (point focal en %) visible.
+
+    La photo remplit le cadre. Si le sujet est dans la moitié basse, on agrandit un peu (jamais plus que ZOOM_MAX) pour
+    le remonter au-dessus du titre ; il reste toujours dans le cadre et la photo ne laisse jamais de vide."""
+    try:
+        from PIL import Image
+        with Image.open(photo) as im:
+            w, h = im.size
+    except Exception:  # noqa: BLE001 — sans dimensions : cadrage CSS simple
+        fx, fy = (focus or (50, 30))[:2]
+        return f"left:0;top:0;width:{LARGEUR}px;height:{HAUTEUR}px;object-fit:cover;object-position:{fx}% {fy}%"
+    fx, fy = ((focus or (50, 30))[:2])
+    fx, fy = fx / 100, fy / 100
+    base = max(LARGEUR / w, HAUTEUR / h)
+    z = 1.0
+    ty = Y_VISAGE * HAUTEUR
+    while z < ZOOM_MAX:
+        Hz = h * base * z
+        if Hz * (1 - fy) >= HAUTEUR - ty:         # le bas de la photo atteint le bas du cadre avec le sujet à sa place
+            break
+        z += 0.05
+    Wz, Hz = w * base * z, h * base * z
+    left = min(0.0, max(LARGEUR - Wz, LARGEUR / 2 - fx * Wz))
+    top = min(0.0, max(HAUTEUR - Hz, ty - fy * Hz))
+    return f"left:{left:.0f}px;top:{top:.0f}px;width:{Wz:.0f}px;height:{Hz:.0f}px"
+
+
 def composer(data: dict, photo: Path | None) -> str:
     modele = GABARIT.read_text(encoding="utf-8")
     if photo and photo.exists():
         ext = {"jpg": "jpeg"}.get(photo.suffix.lstrip(".").lower(), photo.suffix.lstrip(".").lower() or "jpeg")
-        tag_photo = f'<img class="photo" src="data:image/{ext};base64,{base64.b64encode(photo.read_bytes()).decode()}">'
+        style = cadrage_css(photo, data.get("focus"))
+        tag_photo = f'<img class="photo" style="{style}" src="data:image/{ext};base64,{base64.b64encode(photo.read_bytes()).decode()}">'
         classe = ""
     else:
         tag_photo, classe = "", "sans-photo"
@@ -46,7 +80,10 @@ def generer(data: dict, sortie: Path, photo: Path | None = None) -> Path:
             page = navigateur.new_page(viewport={"width": 1080, "height": 1350})
             page.goto(f"file://{tmp.resolve()}")
             page.wait_for_timeout(600)
-            page.screenshot(path=str(sortie))
+            if sortie.suffix.lower() in (".jpg", ".jpeg"):
+                page.screenshot(path=str(sortie), type="jpeg", quality=88)   # ~250 Ko au lieu de ~1,2 Mo : le dépôt garde toutes les images
+            else:
+                page.screenshot(path=str(sortie))
             navigateur.close()
     finally:
         tmp.unlink(missing_ok=True)

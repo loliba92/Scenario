@@ -8,7 +8,7 @@
   *{ box-sizing:border-box; margin:0; padding:0; }
   html,body{ width:1080px; height:1350px; }
   body{ position:relative; overflow:hidden; background:var(--ink); font-family:"Inter",sans-serif; }
-  .photo{ position:absolute; inset:0; width:1080px; height:1350px; object-fit:cover; }
+  .photo{ position:absolute; max-width:none; }
   .scrim{ position:absolute; inset:0; background:linear-gradient(180deg, rgba(0,0,0,.55) 0%, rgba(0,0,0,0) 22%, rgba(0,0,0,0) 38%, rgba(0,0,0,.72) 62%, rgba(0,0,0,.94) 82%, #000 100%); }
   .sans-photo .scrim{ background:linear-gradient(180deg,#232d3a 0%,#10151c 60%,#000 100%); }
   .rubrique{ position:absolute; top:52px; left:64px; z-index:2; font-family:"Inter",sans-serif; font-weight:900; font-size:56px; letter-spacing:-.01em; color:#fff; text-shadow:0 2px 14px rgba(0,0,0,.5); }

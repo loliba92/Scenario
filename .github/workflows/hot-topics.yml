@@ -61,6 +61,12 @@ jobs:
       - name: Installer les dépendances
         run: pip install beautifulsoup4 pillow numpy
 
+      # Images du flux « réseaux » (feed-reseaux.xml) : Chromium compose les images. Un échec ici ne bloque rien.
+      - name: Installer Chromium (images du flux réseaux)
+        run: |
+          pip install playwright || true
+          python3 -m playwright install --with-deps chromium || echo "Chromium non installé : les images réseaux seront ignorées."
+
       # Regénère et pousse dans une boucle qui repart de zéro à chaque
       # essai — jamais un `git pull --rebase` sur le diff déjà généré
       # (convention `commit d'abord, rebase ensuite` utilisée ailleurs
@@ -105,7 +111,9 @@ jobs:
             # Un échec ici ne doit jamais bloquer l'alimentation de la file de sujets.
             # Si le script s'arrête en route, le tableau de bord privé le signale (data/alertes-pipeline.json).
             python3 scripts/edition/actualite.py || { echo "Page actualité non mise à jour (voir le message ci-dessus)."; python3 scripts/edition/alertes_pipeline.py "Page actualité"; }
-            git add data/alertes-pipeline.json sujets-prioritaires.md data/sujets.json data/echeances-fermes.json data/veille-candidats.json dashboard.html assets/data/hot-topics-history.json data/actualite.json data/actualites.json data/points-focaux.json data/themes.json actualite.html feed-actualite.xml index.html sitemap.xml
+            # Flux RSS des réseaux (Make) : une image par actualité importante du jour. Jamais bloquant.
+            python3 scripts/edition/reseaux.py || echo "Flux réseaux non mis à jour (voir le message ci-dessus)."
+            git add data/alertes-pipeline.json sujets-prioritaires.md data/sujets.json data/echeances-fermes.json data/veille-candidats.json dashboard.html assets/data/hot-topics-history.json data/actualite.json data/actualites.json data/points-focaux.json data/themes.json actualite.html feed-actualite.xml index.html sitemap.xml feed-reseaux.xml data/reseaux.json assets/social/actualite
             if git diff --cached --quiet; then
               echo "Aucun changement — rien à committer."
               exit 0
