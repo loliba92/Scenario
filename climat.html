@@ -565,10 +565,11 @@
     background:color-mix(in srgb,var(--gold) 14%,var(--surface)); color:var(--gold); font:600 1.15rem/1 "Fraunces",Georgia,serif; font-variant-numeric:lining-nums; align-self:center; }
   .nw-une .nw-rang{ width:46px; height:46px; font-size:1.6rem; background:var(--gold); color:var(--ink); }
   .nw-une .nw-meta, .nw-top .nw-meta{ align-items:center; }
-  .actu-som{ display:flex; gap:8px; margin-top:12px; overflow-x:auto; scrollbar-width:none; }
+  .actu-som{ display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
   .actu-som a{ flex:none; white-space:nowrap; font-size:.84rem; padding:7px 14px; min-height:36px; display:inline-flex; align-items:center; border:1px solid var(--hairline);
     border-radius:99px; background:var(--surface); color:var(--paper); text-decoration:none; }
   .actu-som a:hover, .actu-som a:focus-visible{ border-color:var(--gold); outline:none; }
+  @media (max-width:520px){ .actu-som{ display:grid; grid-template-columns:1fr 1fr; } .actu-som a{ justify-content:center; padding:7px 8px; } .actu-som a:last-child:nth-child(odd){ grid-column:1 / -1; } }
 
   /* Filtre par domaine : puces texte ; sur téléphone, la rangée défile dans son cadre (jamais la page) */
   .filtres{ display:flex; align-items:center; flex-wrap:wrap; gap:10px 16px; margin:0 0 8px; }
