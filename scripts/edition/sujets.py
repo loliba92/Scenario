@@ -186,6 +186,12 @@ def sujet_vide(**kw) -> dict:
 
 
 def _texte(v) -> str:
+    """Texte nettoyé. Un champ rendu sous forme de liste par le modèle (au lieu d'une phrase) est mis bout à bout,
+    plutôt que de faire échouer tout le passage de la veille (échec constaté le 12 décembre à 13 h)."""
+    if isinstance(v, (list, tuple)):
+        return " ".join(t for t in (_texte(x) for x in v) if t)
+    if v is not None and not isinstance(v, str):
+        v = str(v)
     return (v or "").strip()
 
 

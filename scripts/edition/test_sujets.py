@@ -1117,5 +1117,20 @@ class ExtractionJsonTest(unittest.TestCase):
         self.assertEqual(self.strip("rien d'exploitable"), "rien d'exploitable")
 
 
+class TexteListeTest(unittest.TestCase):
+    """Un champ rendu en liste par le modèle ne doit pas faire échouer l'écriture du fichier (12 décembre, 13 h)."""
+
+    def test_liste_mise_bout_a_bout(self):
+        self.assertEqual(sj._texte(["Un fait.", " ", "Un autre."]), "Un fait. Un autre.")
+
+    def test_valeurs_non_texte(self):
+        self.assertEqual(sj._texte(None), "")
+        self.assertEqual(sj._texte(42), "42")
+        self.assertEqual(sj._texte("  bonjour "), "bonjour")
+
+    def test_serialiser_accepte_une_liste(self):
+        self.assertEqual(sj._serialiser("contexte", ["a", "b"]), "a b")
+
+
 if __name__ == "__main__":
     unittest.main()
