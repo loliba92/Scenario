@@ -42,6 +42,8 @@ class TestBlocs(unittest.TestCase):
         self.assertIn('href="archives/2026-12-06.html"', h)
         self.assertIn('class="hs-dom" href="themes/', h)
         self.assertIn("Lire le scénario", h)
+        self.assertIn('class="hs-spot" href="https://open.spotify.com/show/1eycE00I2egdNO50oqeDFQ"', h)
+        self.assertIn("Écouter sur Spotify", h)
 
     def test_dernier_scenario_sans_barres_ni_domaine(self):
         a = dict(ARTICLE, scenarios=[], question="")
