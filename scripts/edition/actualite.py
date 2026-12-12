@@ -1480,11 +1480,19 @@ def tri_jour(items: list[dict]) -> list[dict]:
     return sorted(tri_chrono(items), key=lambda x: (-(x.get("note") or 0), x.get("couverture", {}).get("etat") in ("non", "ancien")))
 
 
-NB_TOP = 9                       # « Les 9 plus importantes » : une grande carte puis 4 rangées de 2 (page Actualité ; l'accueil en montre 3)
-FENETRE_TOP = 3                  # jours (date de l'actualité) ; élargie à FENETRE_TOP_LARGE si moins de MIN_TOP actualités
-FENETRE_TOP_LARGE = 7
-MIN_TOP = 3
-MAX_TOP_PAR_RUBRIQUE = 3          # pour la liste de 10 ; 2 quand il y a 5 places ou moins (accueil : 3 places)
+NB_TOP = 9                       # « Les 9 du jour » et « Les 9 de la semaine » : une grande carte puis 4 rangées de 2 (l'accueil en montre 3)
+MIN_JOUR = 5                     # moins d'actualités ce jour-là : le bloc du jour est complété avec celles d'hier
+JOURS_SEMAINE = 7                # fenêtre glissante : aujourd'hui et les 6 jours précédents
+MIN_SEMAINE = 3                  # moins que cela : pas de bloc
+POIDS_NOTE = 0.6                 # part de la note d'importance (1 à 5) dans l'importance ; le reste vient du nombre de médias
+
+
+def importance_actu(it: dict) -> int:
+    """Importance de 0 à 100 d'une actualité : 60 % la note d'importance du modèle (1 à 5, 3 si absente),
+    40 % le nombre de médias qui la reprennent (plafonné). Sert à classer les deux blocs du haut de la page.
+    Le nombre de médias seul plaçait une doyenne décédée (note 1) devant un shutdown évité (note 3)."""
+    note = min(max(it.get("note") or 3, 1), 5)
+    return round(POIDS_NOTE * (note - 1) / 4 * 100 + (1 - POIDS_NOTE) * couverture_medias(it) / PLAFOND_MEDIAS * 100)
 
 
 def actualites_uniques(donnees: dict) -> list[dict]:
@@ -1518,42 +1526,49 @@ def date_de(it: dict, defaut: str = "") -> str:
     return it.get("date") or defaut
 
 
-def cinq_plus_importantes(donnees: dict, nb: int = NB_TOP) -> tuple[list[dict], int]:
-    """Les `nb` actualités les plus importantes des derniers jours, et la fenêtre retenue (en jours).
-    - fenêtre : les 3 derniers jours (date de l'actualité) ; si moins de 3 actualités s'y trouvent, les 7 derniers ;
-      si c'est encore trop peu, aucune (le bloc est alors masqué) ;
-    - classement : « À la une » forcée d'abord, puis note d'importance, puis la plus récente ;
-    - au plus 3 par rubrique (complété sans cette limite s'il manque des actualités) ;
-    - seules celles qui ont un résumé terminé et un titre."""
-    if not donnees.get("jours"):
-        return [], 0
-    aujourdhui = date_iso(donnees["genere_le"])
-    pool = [it for it in actualites_uniques(donnees) if it.get("en_clair") and (it.get("titre_fr") or it.get("titre"))]
+def _classees(items: list[dict], dernier: str) -> list[dict]:
+    """Du plus important au moins important : la « Une » forcée du dernier passage d'abord, puis l'importance,
+    puis le nombre de médias, puis la plus récente."""
+    out = sorted(items, key=lambda x: x.get("recent") or "", reverse=True)
+    return sorted(out, key=lambda x: (0 if x.get("une") and x.get("date") == dernier else 1, -importance_actu(x), -couverture_medias(x)))
 
-    def dans(it, jours):
-        try:
-            return (aujourdhui - date_iso(date_de(it))).days < jours
-        except (ValueError, TypeError):
-            return False
-    for fenetre in (FENETRE_TOP, FENETRE_TOP_LARGE):
-        retenues = [it for it in pool if dans(it, fenetre) or it.get("une")]
-        if len(retenues) >= MIN_TOP:
-            break
-    else:
-        return [], 0
-    retenues.sort(key=lambda x: x.get("recent") or "", reverse=True)            # la plus récente d'abord…
-    # …puis le tri stable : la « Une » du dernier passage, puis le nombre de médias, puis la note du modèle
-    retenues.sort(key=lambda x: (0 if x.get("une") and x.get("date") == donnees["genere_le"] else 1,
-                                 -couverture_medias(x), -(x.get("note") or 0)))
-    choisies, par_rubrique = [], {}
-    for it in retenues:
-        if len(choisies) < nb and par_rubrique.get(it["domaine"], 0) < (MAX_TOP_PAR_RUBRIQUE if nb > 5 else 2):
-            choisies.append(it)
-            par_rubrique[it["domaine"]] = par_rubrique.get(it["domaine"], 0) + 1
-    for it in retenues:                              # il manque des actualités : on lève la limite par rubrique
-        if len(choisies) < nb and it not in choisies:
-            choisies.append(it)
-    return choisies, fenetre
+
+def _eligibles(donnees: dict) -> list[dict]:
+    return [it for it in actualites_uniques(donnees) if it.get("en_clair") and (it.get("titre_fr") or it.get("titre"))]
+
+
+def _ecart_jours(donnees: dict, it: dict) -> int | None:
+    try:
+        return (date_iso(donnees["genere_le"]) - date_iso(date_de(it))).days
+    except (ValueError, TypeError, KeyError):
+        return None
+
+
+def les_du_jour(donnees: dict, nb: int = NB_TOP) -> tuple[list[dict], bool]:
+    """Les `nb` actualités les plus importantes d'aujourd'hui, de la plus à la moins importante, et si le bloc a dû
+    être complété avec la veille (jour trop pauvre : moins de MIN_JOUR actualités). Aucune limite par rubrique."""
+    if not donnees.get("jours"):
+        return [], False
+    pool = _eligibles(donnees)
+    jour = [it for it in pool if _ecart_jours(donnees, it) == 0 or (it.get("une") and it.get("date") == donnees["genere_le"])]
+    avec_veille = len(jour) < MIN_JOUR
+    if avec_veille:
+        jour += [it for it in pool if _ecart_jours(donnees, it) == 1 and it not in jour]
+    if len(jour) < MIN_SEMAINE:
+        return [], False
+    return _classees(jour, donnees["genere_le"])[:nb], avec_veille
+
+
+def de_la_semaine(donnees: dict, nb: int = NB_TOP, exclure: set | None = None) -> list[dict]:
+    """Les `nb` plus importantes des JOURS_SEMAINE derniers jours (fenêtre glissante : aujourd'hui et les 6 jours
+    précédents), sans celles déjà montrées dans le bloc du jour. Vide s'il en reste moins de MIN_SEMAINE."""
+    exclure = exclure or set()
+    semaine = []
+    for it in _eligibles(donnees):
+        ecart = _ecart_jours(donnees, it)
+        if it["id"] not in exclure and ecart is not None and 0 <= ecart < JOURS_SEMAINE:
+            semaine.append(it)
+    return _classees(semaine, donnees["genere_le"])[:nb] if len(semaine) >= MIN_SEMAINE else []
 
 
 ORDRE_STATUT = {"traite": 0, "prevu": 1, "file": 2, "deja": 3}
@@ -1613,6 +1628,17 @@ def titre_section(texte: str, n: int, ident: str) -> str:
     return f'<h3 class="actu-sec-t" id="{ident}">{e(texte)} <span class="n">{n}</span></h3>'
 
 
+REGLE_CLASSEMENT = "Classées de la plus à la moins importante, selon la note d'importance de Scénario et le nombre de médias qui en parlent."
+
+
+def periode_semaine(aujourdhui: dt.date) -> str:
+    """« du 6 au 12 décembre » : la fenêtre glissante de JOURS_SEMAINE jours qui se termine aujourd'hui."""
+    debut = aujourdhui - dt.timedelta(days=JOURS_SEMAINE - 1)
+    if debut.month == aujourdhui.month:
+        return f"du {debut.day} au {aujourdhui.day} {MOIS[aujourdhui.month - 1]}"
+    return f"du {debut.day} {MOIS[debut.month - 1]} au {aujourdhui.day} {MOIS[aujourdhui.month - 1]}"
+
+
 def rendre_contenu(donnees: dict, histo_themes: dict | None = None, registre_themes: dict | None = None) -> str:
     aujourdhui = date_iso(donnees["genere_le"])
     unique = actualites_uniques(donnees)
@@ -1626,8 +1652,9 @@ def rendre_contenu(donnees: dict, histo_themes: dict | None = None, registre_the
     def cart(it, **kw):
         return carte(it, aujourdhui, passage=passage_de.get(it["id"], ""), dernier=dernier, **kw)
 
-    top, fenetre = cinq_plus_importantes(donnees)
-    ids_top = {it["id"] for it in top}
+    top, avec_veille = les_du_jour(donnees)
+    semaine = de_la_semaine(donnees, exclure={it["id"] for it in top})
+    ids_top = {it["id"] for it in top} | {it["id"] for it in semaine}
     tous = [it for it in actualites_uniques(donnees) if it["id"] not in ids_top]
     avec_sc = [it for it in tous if verdict(it, aujourdhui)["etat"] not in SANS_SCENARIO]
     total, avec = len(tous), len(avec_sc)
@@ -1651,11 +1678,20 @@ def rendre_contenu(donnees: dict, histo_themes: dict | None = None, registre_the
              '<button type="button" id="th-reset">Tout afficher ✕</button></p></div>')
     h.append(climat.bloc_html())
     if top:
-        quand = "aujourd'hui" if fenetre == 1 else f"sur les {fenetre} derniers jours"
+        quand = jour_complet(aujourdhui).replace(f" {aujourdhui.year}", "")
         h.append('<section class="actu-bloc actu-une" id="a-la-une" aria-labelledby="t-un"><div class="wrap">'
-                 f'<h2 class="actu-label" id="t-un">Les {len(top)} plus importantes<span class="actu-fen"> · {e(quand)}</span></h2>'
-                 + cart(top[0], une=True, rang=1)
-                 + ('<div class="nw-grille nw-top">' + "".join(cart(it, rang=n) for n, it in enumerate(top[1:], 2)) + "</div>" if len(top) > 1 else "")
+                 f'<h2 class="actu-label" id="t-un">Les {len(top)} du jour<span class="actu-fen"> · {e(quand)}</span></h2>'
+                 f'<p class="actu-regle">{e(REGLE_CLASSEMENT)}'
+                 + (" Peu d'actualités ce jour : les plus importantes d'hier complètent la liste, avec leur date." if avec_veille else "")
+                 + "</p>"
+                 + cart(top[0], une=True, rang=1, jour=dernier if avec_veille else "")
+                 + ('<div class="nw-grille nw-top">' + "".join(cart(it, rang=n, jour=dernier if avec_veille else "") for n, it in enumerate(top[1:], 2)) + "</div>" if len(top) > 1 else "")
+                 + "</div></section>")
+    if semaine:
+        h.append('<section class="actu-bloc actu-semaine" id="a-la-semaine" aria-labelledby="t-sem"><div class="wrap">'
+                 f'<h2 class="actu-label" id="t-sem">Les {len(semaine)} de la semaine<span class="actu-fen"> · {e(periode_semaine(aujourdhui))}</span></h2>'
+                 f'<p class="actu-regle">Les plus importantes des {JOURS_SEMAINE} derniers jours, sans celles du jour. {e(REGLE_CLASSEMENT)}</p>'
+                 + '<div class="nw-grille nw-top">' + "".join(cart(it, rang=n, jour=dernier) for n, it in enumerate(semaine, 1)) + "</div>"
                  + "</div></section>")
 
     h.append(themes.bloc_html(analyse_themes, actualites_uniques(donnees), lambda it: it.get("titre_fr") or it["titre"], registre_themes, ids_top))
@@ -1717,7 +1753,7 @@ def export_plat(donnees: dict) -> list[dict]:
 def json_ld(donnees: dict) -> str:
     """Liste des actualités les plus importantes (ordre de la page), chacune avec son ancre sur la page : le lecteur arrive sur la carte."""
     items = []
-    for n, it in enumerate(cinq_plus_importantes(donnees)[0], 1):
+    for n, it in enumerate(les_du_jour(donnees)[0], 1):
         items.append({"@type": "ListItem", "position": n, "name": it.get("titre_fr") or it["titre"], "url": f"{URL}#n-{it['id']}"})
     page = {"@type": "CollectionPage", "name": "L'actualité — Scénario", "url": URL, "inLanguage": "fr",
             "dateModified": donnees["genere_le"],
@@ -1803,7 +1839,7 @@ JS_FILTRE = """<script>
     var j = c.getAttribute('data-passage') || '', nouveau = !!j && (avant ? j > avant : j === dernier);
     c.classList.toggle('is-new', nouveau);
   });
-  each('#le-fil .nw.is-new, #a-la-une .nw.is-new', function () { nbNouv++; });
+  each('#le-fil .nw.is-new, #a-la-une .nw.is-new, #a-la-semaine .nw.is-new', function () { nbNouv++; });
   var bNouv = document.getElementById('f-nouv'), nouv = false;
   if (bNouv && nbNouv) { bNouv.hidden = false; bNouv.querySelector('.n').textContent = nbNouv; }
   // Arrivée par une ancre (accueil, flux RSS) : ouvrir le repli qui contient la carte, puis la placer en haut de l'écran.
@@ -1829,6 +1865,9 @@ JS_FILTRE = """<script>
     });
     each('#a-la-une .nw', function (c) { var ok = (!th || duTheme(c)) && (!nouv || c.classList.contains('is-new')); c.hidden = !ok; if (ok) haut++; });
     var une = document.getElementById('a-la-une'); if (une) une.hidden = (!!th || nouv) && !haut;
+    var hautSem = 0;
+    each('#a-la-semaine .nw', function (c) { var ok = (!th || duTheme(c)) && (!nouv || c.classList.contains('is-new')); c.hidden = !ok; if (ok) hautSem++; });
+    var sem = document.getElementById('a-la-semaine'); if (sem) sem.hidden = (!!th || nouv) && !hautSem;
     document.body.classList.toggle('th-on', !!th);
     if (bloc) bloc.hidden = !!th;       // un thème choisi : les résultats viennent tout de suite sous la pastille
     each('#le-fil .actu-sec', function (s) {
@@ -1949,6 +1988,8 @@ CSS_PAGE = """
   .actu-une{ border-top:0; margin-top:6px; }
   .actu-vide{ color:var(--paper-dim); padding:26px 0; text-align:center; }
   .actu-fen{ color:var(--paper-dim); font-weight:500; }
+  .actu-regle{ margin:2px 0 14px; color:var(--paper-dim); font-size:.9rem; line-height:1.4; max-width:62ch; }
+  .actu-semaine{ border-top:0; margin-top:6px; }
   .nw-top{ margin-top:18px; }
   .nw-rang{ display:inline-grid; place-items:center; flex:none; width:34px; height:34px; border-radius:50%; border:1.5px solid var(--gold);
     background:color-mix(in srgb,var(--gold) 14%,var(--surface)); color:var(--gold); font:600 1.15rem/1 "Fraunces",Georgia,serif; font-variant-numeric:lining-nums; align-self:center; }

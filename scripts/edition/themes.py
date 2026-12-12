@@ -442,7 +442,7 @@ CSS = """
   .th-actif[hidden]{ display:none; }
   .th-actif{ scroll-margin-top:124px; }
   .th-actif-zone{ padding-top:0; }
-  .th-on #a-la-une .actu-label{ display:none; }
+  .th-on #a-la-une .actu-label, .th-on #a-la-semaine .actu-label{ display:none; }
   .actu-themes[hidden]{ display:none !important; }
   @media (max-width:720px){ .th-actif{ scroll-margin-top:16px; } }
   .th-actif button{ margin-left:auto; min-height:32px; border-color:var(--gold); }
