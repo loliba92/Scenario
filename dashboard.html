@@ -1049,8 +1049,24 @@
     return out;
   }
 
+  // Alertes de la chaîne automatique (data/alertes-pipeline.json, écrit à chaque passage de « Veille des sujets »)
+  var alertes = null, dernieres = [];
+  function lignesAlertes() {
+    if (!alertes) return [];
+    var u = 'https://github.com/' + REPO + '/actions/workflows/hot-topics.yml';
+    var d = new Date(alertes.genere_le), age = (Date.now() - d.getTime()) / 3600000;
+    var liste = alertes.alertes || [];
+    if (liste.length) {
+      var noms = liste.map(function (a) { return a.etape; }).join(', ');
+      return [{ cls: 'ko', nom: 'Page actualité', q: liste.length + (liste.length > 1 ? ' étapes ignorées' : ' étape ignorée') + ' : ' + noms + ' (' + depuis(d) + ')', u: u }];
+    }
+    if (isNaN(age) || age > 36) return [{ cls: 'warn', nom: 'Page actualité', q: 'aucun bilan récent' + (isNaN(age) ? '' : ' : ' + depuis(d)), u: u }];
+    return [{ cls: 'ok', nom: 'Page actualité', q: 'sans incident ' + depuis(d), u: u }];
+  }
+
   function afficher(taches) {
-    var tout = lignesPage().concat(taches);
+    dernieres = taches;
+    var tout = lignesPage().concat(lignesAlertes(), taches);
     var ul = document.getElementById('chk-l');
     ul.innerHTML = tout.map(function (l) {
       return '<li class="chk-' + l.cls + '"><a href="' + esc(l.u) + '"' + (l.interne ? '' : ' target="_blank" rel="noopener noreferrer"') + '>'
@@ -1065,7 +1081,15 @@
     pt.className = 'pt ' + (ko ? 'pt-ko' : warn ? 'pt-warn' : 'pt-ok');
   }
 
+  function chargerAlertes() {
+    fetch('data/alertes-pipeline.json', { cache: 'no-store' })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (j) { alertes = j; afficher(dernieres); })
+      .catch(function () {});
+  }
+
   function charger() {
+    chargerAlertes();
     var cache = null;
     try { cache = JSON.parse(sessionStorage.getItem(CLE) || 'null'); } catch (e) {}
     if (cache && Date.now() - cache.t < 300000) { afficher(lignesTaches(cache.res)); return; }

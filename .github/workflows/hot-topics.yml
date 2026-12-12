@@ -92,8 +92,9 @@ jobs:
             python3 scripts/edition/alimenter_depuis_flux.py
             # Page publique « L'actualité » : mêmes données que les sujets détectés (titres, résumés : DeepSeek + relecture Gemini).
             # Un échec ici ne doit jamais bloquer l'alimentation de la file de sujets.
-            python3 scripts/edition/actualite.py || echo "Page actualité non mise à jour (voir le message ci-dessus)."
-            git add sujets-prioritaires.md data/sujets.json data/echeances-fermes.json data/veille-candidats.json dashboard.html assets/data/hot-topics-history.json data/actualite.json data/actualites.json data/points-focaux.json data/themes.json actualite.html feed-actualite.xml index.html sitemap.xml
+            # Si le script s'arrête en route, le tableau de bord privé le signale (data/alertes-pipeline.json).
+            python3 scripts/edition/actualite.py || { echo "Page actualité non mise à jour (voir le message ci-dessus)."; python3 scripts/edition/alertes_pipeline.py "Page actualité"; }
+            git add data/alertes-pipeline.json sujets-prioritaires.md data/sujets.json data/echeances-fermes.json data/veille-candidats.json dashboard.html assets/data/hot-topics-history.json data/actualite.json data/actualites.json data/points-focaux.json data/themes.json actualite.html feed-actualite.xml index.html sitemap.xml
             if git diff --cached --quiet; then
               echo "Aucun changement — rien à committer."
               exit 0
