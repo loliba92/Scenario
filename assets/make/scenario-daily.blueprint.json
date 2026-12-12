@@ -963,42 +963,123 @@
               }
             },
             {
-              "id": 402,
-              "module": "instagram-business:CreatePostPhoto",
+              "id": 410,
+              "mapper": null,
+              "module": "builtin:BasicRouter",
               "version": 1,
-              "parameters": {
-                "__IMTCONN__": 9820069
-              },
-              "mapper": {
-                "accountId": "17841439844206886",
-                "image_url": "{{401.enclosures[].url}}",
-                "caption": "{{401.title}}{{newline}}{{newline}}{{401.description}}{{newline}}{{newline}}👉 Lien en bio pour tout lire sur lesscenarios.fr"
-              },
-              "onerror": [
-                {
-                  "id": 403,
-                  "filter": {
-                    "name": "Catch all",
-                    "conditions": []
-                  },
-                  "mapper": {},
-                  "module": "builtin:Ignore",
-                  "version": 1,
-                  "metadata": {
-                    "designer": {
-                      "x": -1400,
-                      "y": 2700
-                    }
-                  },
-                  "parameters": {}
-                }
-              ],
               "metadata": {
                 "designer": {
-                  "x": -1500,
+                  "x": -1650,
                   "y": 2600
                 }
-              }
+              },
+              "routes": [
+                {
+                  "flow": [
+                    {
+                      "id": 402,
+                      "module": "buffer:ActionCreateStatus",
+                      "version": 2,
+                      "parameters": {
+                        "account": 9580775
+                      },
+                      "mapper": {
+                        "text": "{{401.title}}{{newline}}{{newline}}{{401.description}}{{newline}}{{newline}}👉 Lien en bio pour tout lire sur lesscenarios.fr",
+                        "type": "scheduled",
+                        "media": {
+                          "link": "{{401.enclosures[].url}}",
+                          "title": "{{401.title}}",
+                          "picture": "{{401.enclosures[].url}}",
+                          "thumbnail": "",
+                          "description": "{{401.description}}"
+                        },
+                        "shorten": true,
+                        "useMedia": true,
+                        "attachment": false,
+                        "profileIds": [
+                          "6a67a2cc4b2d03035f4e3e01"
+                        ],
+                        "dateScheduled": "{{addMinutes(now; 30 + 120 * (ifempty(401.__IMTINDEX__; 1) - 1))}}"
+                      },
+                      "onerror": [
+                        {
+                          "id": 403,
+                          "filter": {
+                            "name": "Catch all",
+                            "conditions": []
+                          },
+                          "mapper": {},
+                          "module": "builtin:Ignore",
+                          "version": 1,
+                          "metadata": {
+                            "designer": {
+                              "x": -1400,
+                              "y": 2700
+                            }
+                          },
+                          "parameters": {}
+                        }
+                      ],
+                      "metadata": {
+                        "designer": {
+                          "x": -1500,
+                          "y": 2600,
+                          "name": "INSTAGRAM (Buffer)"
+                        }
+                      }
+                    }
+                  ]
+                },
+                {
+                  "flow": [
+                    {
+                      "id": 411,
+                      "module": "facebook-pages:CreatePostWithPhotos",
+                      "version": 6,
+                      "parameters": {
+                        "__IMTCONN__": 9820069
+                      },
+                      "mapper": {
+                        "date": "{{addMinutes(now; 30 + 120 * (ifempty(401.__IMTINDEX__; 1) - 1))}}",
+                        "photos": [
+                          {
+                            "url": "{{401.enclosures[].url}}",
+                            "type": "url"
+                          }
+                        ],
+                        "message": "{{401.title}}{{newline}}{{newline}}{{401.description}}{{newline}}{{newline}}👉 Lire : {{401.url}}",
+                        "page_id": "1134876509719728"
+                      },
+                      "onerror": [
+                        {
+                          "id": 412,
+                          "filter": {
+                            "name": "Catch all",
+                            "conditions": []
+                          },
+                          "mapper": {},
+                          "module": "builtin:Ignore",
+                          "version": 1,
+                          "metadata": {
+                            "designer": {
+                              "x": -1400,
+                              "y": 3000
+                            }
+                          },
+                          "parameters": {}
+                        }
+                      ],
+                      "metadata": {
+                        "designer": {
+                          "x": -1500,
+                          "y": 2900,
+                          "name": "FACEBOOK"
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
             }
           ]
         }
