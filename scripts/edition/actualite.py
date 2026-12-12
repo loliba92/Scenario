@@ -1747,6 +1747,7 @@ def rendre_contenu(donnees: dict, histo_themes: dict | None = None, registre_the
                 + "".join(f'<a href="#{i}">{e(t)} ↓</a>' for i, t in raccourcis) + "</nav>") if len(raccourcis) > 1 else ""
     h = [x.replace("@@SOMMAIRE@@", sommaire) if x == "@@SOMMAIRE@@" else x for x in h]
     h.append(JS_FILTRE)
+    h.append(JS_HAUT)
     h.append(JS_PARTAGE)
     h.append(JS_CADRAGE)
     return "\n".join(x for x in h if x)
@@ -1793,6 +1794,19 @@ def json_ld(donnees: dict) -> str:
     data = {"@context": "https://schema.org", "@graph": [page, fil]}
     return '<script type="application/ld+json">' + json.dumps(data, ensure_ascii=False).replace("</", "<\\/") + "</script>"
 
+
+JS_HAUT = """<button type="button" class="haut" id="haut" hidden aria-label="Remonter en haut de la page"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg> Remonter en haut</button>
+<script>
+(function () {
+  var b = document.getElementById('haut'); if (!b) return;
+  function maj() { b.hidden = (window.pageYOffset || document.documentElement.scrollTop) < 700; }
+  window.addEventListener('scroll', maj, { passive: true }); maj();
+  b.addEventListener('click', function () {
+    var calme = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top: 0, behavior: calme ? 'auto' : 'smooth' });
+  });
+})();
+</script>"""
 
 JS_CADRAGE = """<script>
 (function () {
@@ -2027,6 +2041,10 @@ CSS_PAGE = """
   .actu-som a{ flex:none; white-space:nowrap; font-size:.84rem; padding:7px 14px; min-height:36px; display:inline-flex; align-items:center; border:1px solid var(--hairline);
     border-radius:99px; background:var(--surface); color:var(--paper); text-decoration:none; }
   .actu-som a:hover, .actu-som a:focus-visible{ border-color:var(--gold); outline:none; }
+  .haut{ position:fixed; right:16px; bottom:24px; z-index:8900; display:inline-flex; align-items:center; gap:7px; font:inherit; font-weight:600; font-size:.84rem; color:var(--paper); background:var(--ink-2,#1a212b); border:1px solid var(--gold); border-radius:999px; padding:9px 14px; cursor:pointer; box-shadow:0 4px 14px rgba(0,0,0,.45); }
+  .haut[hidden]{ display:none; }
+  .haut:hover, .haut:focus-visible{ background:var(--gold); color:var(--ink); outline:none; }
+  html.has-bottom-nav .haut{ bottom:calc(96px + var(--bn-safe,0px)); }
   @media (max-width:520px){ .actu-som{ display:grid; grid-template-columns:1fr 1fr; } .actu-som a{ justify-content:center; padding:7px 8px; } .actu-som a:last-child:nth-child(odd){ grid-column:1 / -1; } }
 
   /* Filtre par domaine : puces texte ; sur téléphone, la rangée défile dans son cadre (jamais la page) */
