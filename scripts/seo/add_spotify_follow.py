@@ -17,7 +17,7 @@ BOUTON = ('<a class="follow-btn" href="' + URL + '" target="_blank" rel="noopene
           '<path d="M6.8 9.4c3.6-1 7.4-.7 10.6 1"></path><path d="M7.4 12.6c3-.8 6-.5 8.6.9"></path>'
           '<path d="M8 15.6c2.4-.6 4.7-.4 6.6.7"></path></svg> Spotify</a>')
 TELEGRAM = re.compile(r'<a\b[^>]*t\.me/scenario_fr[^>]*>.*?</a>', re.S)
-FIGES = ("archives/", "en/archives/", "hebdo/", "en/hebdo/")
+FIGES = ("archives/", "hebdo/")
 
 
 def pages(edition: str | None):
@@ -26,7 +26,7 @@ def pages(edition: str | None):
         if rel.startswith((".git/", "node_modules/", "_podcast-out/")):
             continue
         if rel.startswith(FIGES):
-            if edition and rel in (f"archives/{edition}.html", f"en/archives/{edition}.html"):
+            if edition and rel in (f"archives/{edition}.html",):
                 yield p
             continue
         yield p

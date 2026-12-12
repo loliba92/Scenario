@@ -2,7 +2,7 @@
 """Ajoute la balise <script defer src=".../assets/google-source-banner.js"> (bandeau « Scénario dans vos sources Google »).
 
 Demandé le 4 octobre 2026. Mises à la suite de la balise de pwa-install.js : pages vivantes (accueil, archives, thèmes, suivis…),
-gabarits (index.html, en/index.html, preview.html : les futures éditions reprennent leurs balises) et édition du jour indiquée par
+gabarits (index.html, preview.html : les futures éditions reprennent leurs balises) et édition du jour indiquée par
 --edition. Les éditions passées restent figées. Idempotent. Usage : python3 scripts/seo/add_google_banner.py [--edition 2026-10-04] [--dry-run]
 """
 import argparse

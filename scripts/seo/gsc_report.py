@@ -126,7 +126,7 @@ def controles_depot(root=ROOT):
     """Santé technique mesurée directement sur les pages du dépôt (sans réseau)."""
     res = {}
     sitemap = (root / "sitemap.xml").read_text(encoding="utf-8") if (root / "sitemap.xml").exists() else ""
-    for nom, dossier, prefixe in (("fr", root / "archives", "archives"), ("en", root / "en" / "archives", "en/archives")):
+    for nom, dossier, prefixe in (("fr", root / "archives", "archives"),):
         pages = sorted(dossier.glob("2026-*.html")) if dossier.exists() else []
         c = {"pages": len(pages), "titre_long": 0, "titre_coupe": 0, "desc_hors_norme": 0, "sans_h1": 0,
              "sans_canonique": 0, "hors_plan": 0}
@@ -269,7 +269,7 @@ def analyser(dir_=DATA, today=None, root=ROOT):
         else:
             noms = {"titre_long": "titres trop longs", "titre_coupe": "titres coupés", "desc_hors_norme": "descriptions hors norme",
                     "sans_h1": "pages sans titre principal unique", "sans_canonique": "pages sans canonique", "hors_plan": "pages absentes du plan du site"}
-            A["importants"].append((f"Éditions en {lib} : " + ", ".join(f"{v} {noms[k]}" for k, v in pb.items()) + ".", "Corriger via les générateurs (voir .claude/seo-routage.md).", None, "Correction directe dans les générateurs (generate_seo_head.py, translate_daily.py), puis régénération et tests."))
+            A["importants"].append((f"Éditions en {lib} : " + ", ".join(f"{v} {noms[k]}" for k, v in pb.items()) + ".", "Corriger via les générateurs (voir .claude/seo-routage.md).", None, "Correction directe dans les générateurs (generate_seo_head.py), puis régénération et tests."))
 
     # gestes que seul le propriétaire peut faire
     A["a_faire_par_vous"] = []

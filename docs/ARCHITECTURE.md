@@ -1,3 +1,5 @@
+> **Décembre 2026 : la version anglaise (`en/`, `translate-en.yml`, `scripts/en/`) a été retirée.** Les mentions anglaises ci-dessous sont historiques. Seuls trois flux vides `en/feed*.xml` subsistent le temps que Make soit nettoyé.
+
 # Architecture — Scénario
 
 Vue d'ensemble technique du site, pour s'y retrouver rapidement sans avoir à

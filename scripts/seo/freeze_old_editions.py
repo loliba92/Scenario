@@ -3,7 +3,7 @@
 
 Règle du propriétaire (3 octobre 2026) : « on ne change que l'édition du jour et les futures ». Les pages
 d'édition chargent assets/scenarios-reader.js ; ce script fait pointer toutes les éditions SAUF la plus
-récente de chaque dossier (archives/ et en/archives/) vers assets/scenarios-reader.v1.js (copie figée).
+récente de chaque dossier (archives/) vers assets/scenarios-reader.v1.js (copie figée).
 Ainsi, modifier scenarios-reader.js ne change que l'édition du jour et les suivantes.
 
 Idempotent ; lancé par post-edition.yml et translate-en.yml après la publication, sans jamais les bloquer.
@@ -20,7 +20,7 @@ LIVE = re.compile(r'(src="(?:\.\./)*assets/scenarios-reader)\.js"')
 
 def main(dry=False):
     changed = 0
-    for folder in ("archives", "en/archives"):
+    for folder in ("archives",):
         editions = sorted(p for p in (ROOT / folder).glob("*.html") if DATED.match(p.name))
         for path in editions[:-1]:  # toutes sauf la plus récente
             text = path.read_text(encoding="utf-8")

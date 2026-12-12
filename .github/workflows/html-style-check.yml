@@ -21,8 +21,6 @@ on:
     paths:
       - index.html
       - archives/**
-      - en/index.html
-      - en/archives/**
 
 permissions:
   contents: read
@@ -33,10 +31,10 @@ jobs:
     steps:
       - uses: actions/checkout@v5
 
-      - name: Vérifier que index.html, archives/*.html, en/index.html et en/archives/*.html ont un <style>
+      - name: Vérifier que index.html et archives/*.html ont un <style>
         run: |
           FAILED=0
-          for f in index.html en/index.html archives/*.html en/archives/*.html; do
+          for f in index.html archives/*.html; do
             [ -f "$f" ] || continue
             if ! grep -q '<style' "$f"; then
               echo "::error file=$f::Aucune balise <style — page probablement sans CSS (voir incident du 26 septembre 2026, docs/ARCHITECTURE.md)"

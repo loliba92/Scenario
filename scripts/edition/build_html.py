@@ -209,7 +209,6 @@ def build_head_dynamic(content, brief, date_str, canonical_url, photo=None):
     published = f"{date_str}T07:15:00+02:00"
     domain = brief["sujet"]["domain"]
     section_name = domain.replace("-", " ").title()
-    en_canonical_url = canonical_url.replace("/archives/", "/en/archives/")
 
     # Utiliser le JSON-LD optimisé généré par seo_optimizer si disponible,
     # sinon générer le JSON-LD de base (comportement historique Phase 1)
@@ -250,9 +249,6 @@ def build_head_dynamic(content, brief, date_str, canonical_url, photo=None):
 
     return f"""<title>{title}</title>
 <link rel="canonical" href="{canonical_url}">
-<link rel="alternate" hreflang="fr" href="{canonical_url}">
-<link rel="alternate" hreflang="en" href="{en_canonical_url}">
-<link rel="alternate" hreflang="x-default" href="{canonical_url}">
 <meta name="description" content="{description}">
 {keywords_meta}<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
 <meta name="language" content="fr-FR">

@@ -1,3 +1,5 @@
+> **Version anglaise retirée en décembre 2026** (décision du propriétaire : environ 2 % des lectures). Le dossier `en/`, la traduction automatique, le bouton de langue et les balises `hreflang` n'existent plus ; `/en/` renvoie vers l'accueil. Ce document est conservé comme archive de la réflexion.
+
 # Scénario en version anglaise — avis et stratégie
 
 Note de cadrage rédigée en réponse à la question : « faut-il une version

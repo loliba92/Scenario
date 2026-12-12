@@ -42,12 +42,12 @@ def ajouter_hero(html: str, en: bool) -> str:
 def cibles(edition: str | None):
     liste = [(ROOT / "preview.html", False)]
     if edition:
-        liste += [(ROOT / "archives" / f"{edition}.html", False), (ROOT / "en" / "archives" / f"{edition}.html", True)]
+        liste += [(ROOT / "archives" / f"{edition}.html", False)]
     return [c for c in liste if c[0].exists()]
 
 
 def pages_a_nettoyer():
-    return [ROOT / "index.html", ROOT / "en" / "index.html"]
+    return [ROOT / "index.html"]
 
 
 def main() -> int:

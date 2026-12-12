@@ -25,7 +25,7 @@ name: Détection sujets à suivre
 # déclenchement principal redéclencherait le coût qu'on vient de corriger,
 # indépendamment de la fréquence choisie côté cron-job.org.
 #
-# Secret requis (déjà présent, voir pub.yml/translate-en.yml) :
+# Secret requis (déjà présent, voir pub.yml) :
 #   OPENROUTER_API_KEY
 
 on:

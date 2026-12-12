@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parents[2]
 class EditionAudioTest(unittest.TestCase):
     def test_gabarits_chargent_le_script(self):
         # Les nouvelles éditions reprennent les balises <script> du gabarit (index.html).
-        for rel, prefix in (("index.html", ""), ("en/index.html", "../"), ("preview.html", "")):
+        for rel, prefix in (("index.html", ""), ("preview.html", "")):
             text = (ROOT / rel).read_text(encoding="utf-8")
             self.assertRegex(text, rf'src="{re.escape(prefix)}assets/edition-audio\.js"', rel)
 

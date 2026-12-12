@@ -310,27 +310,6 @@ ARCHIVES_TABLE_CSS = """
     text-decoration: underline;
   }
 
-  /* Lien EN : simple texte discret + petite flèche, pas un badge encadré */
-  .archives-table .lang-link {
-    display: inline-flex;
-    align-items: baseline;
-    gap: 2px;
-    font-family: "JetBrains Mono", monospace;
-    font-size: 0.65rem;
-    color: var(--paper-dim);
-    text-decoration: none;
-    font-weight: 600;
-    letter-spacing: 0.04em;
-    flex-shrink: 0;
-    align-self: flex-start;
-    transition: color 0.2s ease;
-  }
-
-  .archives-table .lang-link:hover {
-    color: var(--gold);
-    text-decoration: underline;
-  }
-
   /* Badge "Révisé" : sujet mis à jour après publication (voir extract_revised
      dans le script — meta name="revised-on" côté article). Pas d'emoji (règle
      du site), contour or discret pour se distinguer sans crier. */
@@ -1321,16 +1300,6 @@ def render_table_row(article, featured=False):
     # render_france_scale(). Le label reste dispo au survol (title=/aria-label=).
     france_html = render_france_scale(article["france_css_class"], article["france_label"])
 
-    # Lien EN : lien texte discret, pas un badge encadré — uniquement si la
-    # traduction existe vraiment sur disque (bug corrigé le 1er septembre 2026 :
-    # le lien était généré inconditionnellement, y compris vers des pages
-    # en/archives/AAAA-MM-JJ.html inexistantes pour les éditions non traduites).
-    en_archive_path = ROOT / "en" / "archives" / f'{article["iso_date"]}.html'
-    en_link = (
-        f'<a href="en/archives/{article["iso_date"]}.html" title="Read in English" class="lang-link"><span aria-hidden="true">↗</span> EN</a>'
-        if en_archive_path.exists() else ""
-    )
-
     # Badge "Révisé" : discret, pas d'emoji (règle du site) — visible directement
     # sur la ligne, sans attendre que le lecteur clique le filtre "Sujet révisé".
     # Lien vers la page de suivi quand elle existe (donnée à jour du tableau) ;
@@ -1370,7 +1339,6 @@ def render_table_row(article, featured=False):
         <span class="title-row">
           <a href="archives/{article["iso_date"]}.html"{question_attr}>{html.escape(article["suivi_title"] or article["title"])}</a>
           {revised_badge}
-          {en_link}
         </span>{question_html}
       </td>
       <td class="col-domain" data-label="Matière">{f'<a href="themes/{article["domain"]}.html">{domain_label}</a>' if article["domain"] in DOMAIN_LABELS else domain_label}</td>
@@ -1770,7 +1738,7 @@ def render_page(articles, weekly_recaps, style_block, masthead_nav, follow_foote
         <dt>Date</dt>
         <dd>Date de publication de l'édition.</dd>
         <dt>Titre</dt>
-        <dd>Cliquez pour lire l'analyse complète (lien <strong>↗ EN</strong> pour la version anglaise).</dd>
+        <dd>Cliquez pour lire l'analyse complète.</dd>
         <dt>Matière</dt>
         <dd>Catégorie thématique de l'édition (cliquez sur le domaine dans le tableau), l'une des 7 : {theme_links_html}.</dd>
         <dt>Notre scénario</dt>

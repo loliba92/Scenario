@@ -70,7 +70,7 @@ jobs:
       # Regénère et pousse dans une boucle qui repart de zéro à chaque
       # essai — jamais un `git pull --rebase` sur le diff déjà généré
       # (convention `commit d'abord, rebase ensuite` utilisée ailleurs
-      # dans ce dépôt, ex. translate-en.yml/reads.yml). Corrigé le
+      # dans ce dépôt, ex. reads.yml). Corrigé le
       # 19 septembre 2026 après un incident réel : trois exécutions de ce
       # workflow le même jour (18 septembre, dispatches manuels
       # rapprochés) ont chacune rebasé leur propre diff d'insertion (voir

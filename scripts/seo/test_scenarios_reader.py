@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parents[2]
 class ScenariosReaderTest(unittest.TestCase):
     def test_gabarits_chargent_le_script(self):
         # Les nouvelles éditions reprennent leurs balises <script> du gabarit (index.html).
-        for rel, prefix in (("index.html", ""), ("en/index.html", "../"), ("preview.html", "")):
+        for rel, prefix in (("index.html", ""), ("preview.html", "")):
             text = (ROOT / rel).read_text(encoding="utf-8")
             self.assertRegex(text, rf'src="{re.escape(prefix)}assets/scenarios-reader\.js"', rel)
 
@@ -21,7 +21,7 @@ class ScenariosReaderTest(unittest.TestCase):
 
     def test_anciennes_editions_figees(self):
         # Seule la dernière édition de chaque dossier charge le script évolutif ; les autres, la copie figée.
-        for folder in ("archives", "en/archives"):
+        for folder in ("archives",):
             pages = sorted(p for p in (ROOT / folder).glob("*.html") if re.match(r"\d{4}-\d{2}-\d{2}\.html$", p.name))
             for page in pages[:-1]:
                 text = page.read_text(encoding="utf-8")

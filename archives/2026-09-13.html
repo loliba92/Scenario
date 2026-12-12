@@ -5,8 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Budget 2027 : le gouvernement Lecornu va-t-il tenir cet automne ? — Scénario</title>
 <link rel="canonical" href="https://lesscenarios.fr/archives/2026-09-13.html">
-<link rel="alternate" hreflang="fr" href="https://lesscenarios.fr/archives/2026-09-13.html">
-<link rel="alternate" hreflang="x-default" href="https://lesscenarios.fr/archives/2026-09-13.html">
 <link rel="icon" type="image/svg+xml" href="../assets/logo.svg">
 <link rel="manifest" href="../manifest.webmanifest">
 <meta name="theme-color" content="#10151c">
@@ -187,34 +185,6 @@
     flex-shrink: 0;
   }
 
-  /* Bouton de bascule de langue dans le masthead, ajouté le 29 août —
-     retour utilisateur : il manquait un moyen évident de passer du
-     français à l'anglais et inversement. Même recette visuelle que
-     .masthead-notif-btn (pilule dorée, 32px de haut) mais un libellé
-     texte à la place d'une icône : "EN"/"FR" se comprend sans légende.
-     Présent uniquement sur les pages qui ont un équivalent dans l'autre
-     langue — jamais un lien générique vers l'accueil de l'autre langue,
-     voir docs/routine-en-prompt.md et docs/routine-prompt.md pour la
-     règle d'ajout/retrait. */
-  .masthead-lang-btn{
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    height: 32px;
-    padding: 0 13px;
-    flex-shrink: 0;
-    background: transparent;
-    border: 1px solid var(--gold);
-    border-radius: 100px;
-    color: var(--gold);
-    font-family: "JetBrains Mono", monospace;
-    font-size: 0.72rem;
-    font-weight: 700;
-    letter-spacing: 0.05em;
-    text-decoration: none;
-    transition: background .15s, color .15s;
-  }
-  .masthead-lang-btn:hover{ background: var(--gold); color: var(--ink); }
 
   .brand-mark{
     width: 30px;

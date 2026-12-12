@@ -39,7 +39,6 @@ Doublons : trois paquets se recouvrent. **Choisir un seul module par besoin**, s
 | Données structurées, JSON-LD | `seo-schema` | `schema` (méthode générale), `blog-schema` (article) |
 | Plan du site, sitemap XML | `seo-sitemap` | `site-architecture` pour l'arborescence et les liens internes |
 | Indexation, vitesse, robots.txt, canoniques | `seo-technical` | — |
-| Version anglaise, hreflang | `seo-hreflang` | — |
 | « Les IA citent-elles le site ? » | `ai-seo` | `seo-geo` (audit de citabilité), `blog-geo` (un article) |
 | Site lisible par des agents IA (llms.txt, etc.) | `seo-agentic` | — |
 | Qualité du contenu, E-E-A-T, transparence | `seo-content` | `copy-editing` pour retoucher un texte |
@@ -94,7 +93,6 @@ Une routine hebdomadaire sur Claude fait ce travail automatiquement chaque lundi
 | Sujet | Où | À savoir |
 |---|---|---|
 | Titre et description d'une édition | `scripts/edition/generate_seo_head.py` | titre ≤ 59 caractères + « — Scénario » (70 au plus) ; description ≤ 160 ; jamais de coupure sur un mot-outil |
-| Version anglaise | `scripts/en/translate_daily.py` | titres et descriptions traduits à partir du français |
 | Page Éditions, cartes | `scripts/seo/generate_archives_table.py`, `scripts/edition/suivi_home.py` | pages régénérées par script |
 | Pages de suivi | `scripts/seo/align_suivi_design.py` | la carte « à l'origine / aujourd'hui » vient de là |
 | Accueil | `index.html` (modèle), `scripts/edition/build_html.py` | `python3 scripts/a_venir/accueil.py --check` doit passer (encadré « À venir ») |
