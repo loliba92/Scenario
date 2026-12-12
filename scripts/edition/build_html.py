@@ -1384,7 +1384,7 @@ def build_dernier_scenario(article, theme_link_base=None):
       <h2 class="section-label hs-lab">Le dernier scénario</h2>
       <p class="hs-meta">{meta}</p>
       <h3 class="hs-titre"><a href="{lien}">{fr_typo(article["title"])}</a></h3>{question}{barres}
-      <div class="hs-actions"><a class="hs-cta" href="{lien}">Lire le scénario <span aria-hidden="true">→</span></a>{domaine}</div>
+      <div class="hs-actions"><a class="hs-cta" href="{lien}">Lire le scénario <span aria-hidden="true">→</span></a><a class="hs-spot" href="https://open.spotify.com/show/1eycE00I2egdNO50oqeDFQ" target="_blank" rel="noopener noreferrer" aria-label="Écouter sur Spotify (nouvel onglet)"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M6.8 9.4c3.6-1 7.4-.7 10.6 1"></path><path d="M7.4 12.6c3-.8 6-.5 8.6.9"></path><path d="M8 15.6c2.4-.6 4.7-.4 6.6.7"></path></svg> Écouter sur Spotify</a>{domaine}</div>
     </div>
   </div>
 </section>'''
