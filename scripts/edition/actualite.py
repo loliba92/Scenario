@@ -463,10 +463,10 @@ def marquer_importance(items: list[dict], forcee: str | None = None) -> None:
     def poids(it):
         etat = (it.get("couverture") or {}).get("etat")
         # d'abord le nombre de médias ; le lien avec un scénario ne sert qu'à départager deux sujets à égalité
-        return (couverture_medias(it), it.get("note", 0), etat in ("prevu", "traite") and bool(it.get("liens")), it.get("score", 0))
+        return (couverture_medias(it), (it.get("note") or 0), etat in ("prevu", "traite") and bool(it.get("liens")), (it.get("score") or 0))
     for it in items:
         etat = (it.get("couverture") or {}).get("etat")
-        it["importance"] = "haute" if (it.get("note", 0) >= 4 or it.get("score", 0) >= 80
+        it["importance"] = "haute" if ((it.get("note") or 0) >= 4 or (it.get("score") or 0) >= 80
                                        or (etat in ("prevu", "traite") and it.get("liens"))) else "normale"
         it["une"] = False
     candidats = [it for it in items if it.get("liens") and not it.get("incoherent") and not it.get("doublon_de")]
@@ -594,7 +594,7 @@ def traduire_titres(donnees: dict, appel=None, journal=print) -> int:
         except Exception as err:        # noqa: BLE001 — jamais bloquant
             journal(f"Traduction : lot ignoré ({type(err).__name__}: {str(err)[:120]})")
             continue
-        par_id = {str(x.get("id")): x for x in (res or {}).get("items", []) if isinstance(x, dict)}
+        par_id = {str(x.get("id")): x for x in elements_reponse(res)}
         for it in lot:
             t = par_id.get(it["id"], {}).get("titre")
             if isinstance(t, str):
@@ -644,7 +644,7 @@ def classer_domaines(donnees: dict, appel=None, journal=print) -> int:
         except Exception as err:        # noqa: BLE001 — jamais bloquant
             journal(f"Rubriques : lot ignoré ({type(err).__name__}: {str(err)[:120]})")
             continue
-        par_id = {str(x.get("id")): x for x in (res or {}).get("items", []) if isinstance(x, dict)}
+        par_id = {str(x.get("id")): x for x in elements_reponse(res)}
         for it in lot:
             m = par_id.get(it["id"], {}).get("matiere")
             if m in DOMAINES and m != "autre":
@@ -696,7 +696,7 @@ def revoir_domaines(donnees: dict, appel=None, journal=print) -> int:
         except Exception as err:        # noqa: BLE001 — jamais bloquant
             journal(f"Revue des rubriques : lot ignoré ({type(err).__name__}: {str(err)[:120]})")
             continue
-        par_id = {str(x.get("id")): x for x in (res or {}).get("items", []) if isinstance(x, dict)}
+        par_id = {str(x.get("id")): x for x in elements_reponse(res)}
         for it in lot:
             r = par_id.get(it["id"])
             if r is None:
@@ -709,6 +709,16 @@ def revoir_domaines(donnees: dict, appel=None, journal=print) -> int:
                 deplaces += 1
     journal(f"Revue des rubriques : {deplaces} sujet(s) déplacé(s) sur {len(a_faire)}")
     return deplaces
+
+
+def elements_reponse(rep) -> list:
+    """Éléments d'une réponse de modèle, que celui-ci renvoie {"items": [...]} ou directement une liste.
+    Tout le reste (texte, None, objet sans « items ») donne une liste vide."""
+    if isinstance(rep, list):
+        return [e for e in rep if isinstance(e, dict)]
+    if isinstance(rep, dict) and isinstance(rep.get("items"), list):
+        return [e for e in rep["items"] if isinstance(e, dict)]
+    return []
 
 
 def _appel_modele(modele: str, cle: str):
@@ -752,7 +762,7 @@ def expliquer(donnees: dict, appel=None, appel_verif=None, journal=print) -> int
             except Exception as err:        # noqa: BLE001 — jamais bloquant pour la veille
                 journal(f"Explications : lot ignoré ({type(err).__name__}: {str(err)[:120]})")
                 continue
-            par_id = {str(e.get("id")): e for e in (res or {}).get("items", []) if isinstance(e, dict)}
+            par_id = {str(e.get("id")): e for e in elements_reponse(res)}
             propositions = []
             for it in lot:
                 e = par_id.get(it["id"])
@@ -766,7 +776,7 @@ def expliquer(donnees: dict, appel=None, appel_verif=None, journal=print) -> int
             except Exception as err:        # noqa: BLE001
                 journal(f"Relecture : lot non publié ({type(err).__name__}: {str(err)[:120]})")
                 continue
-            ok = {str(v.get("id")): v for v in (ver or {}).get("items", []) if isinstance(v, dict)}
+            ok = {str(v.get("id")): v for v in elements_reponse(ver)}
             for it, t, c in propositions:
                 v = ok.get(it["id"])
                 if v and v.get("ok") is True:
@@ -858,7 +868,7 @@ def _verdicts(appel, lot: list[dict], journal) -> dict[str, dict]:
                     journal(f"Relecture de cohérence : lot ignoré, relu au prochain passage ({type(err).__name__}: {str(err)[:80]})")
         if rep is None:
             continue
-        res.update({str(x.get("id")): x for x in (rep or {}).get("items", []) if isinstance(x, dict)})
+        res.update({str(x.get("id")): x for x in elements_reponse(rep)})
     return res
 
 
@@ -1461,7 +1471,7 @@ def bandeau_prochains(prochains: list[dict], aujourdhui: dt.date) -> str:
 
 def tri_chrono(items: list[dict]) -> list[dict]:
     """Du plus récent au plus ancien (heure du dernier article), puis par note de la veille."""
-    return sorted(items, key=lambda x: (x.get("recent") or "", x.get("score", 0)), reverse=True)
+    return sorted(items, key=lambda x: (x.get("recent") or "", (x.get("score") or 0)), reverse=True)
 
 
 def tri_jour(items: list[dict]) -> list[dict]:
@@ -2178,6 +2188,16 @@ def maj_sitemap(texte: str, jour: str) -> str:
 
 # ---------------------------------------------------------------- programme
 
+def etape_sans_bloquer(nom: str, etape, *args):
+    """Lance une étape qui s'appuie sur un modèle. Si elle échoue, l'erreur est écrite dans le journal et la page
+    se met à jour quand même avec ce qui existe : une réponse inattendue du modèle ne doit pas figer le site."""
+    try:
+        return etape(*args)
+    except Exception as err:        # noqa: BLE001 — jamais bloquant
+        print(f"ATTENTION : étape « {nom} » ignorée — {type(err).__name__}: {str(err)[:160]}")
+        return None
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--dry-run", action="store_true", help="affiche le bilan sans rien écrire")
@@ -2190,13 +2210,12 @@ def main(argv=None) -> int:
         return 1
     donnees = fusionner(charger_json(HISTORIQUE, {}), veille)
     if not args.sans_modele and not args.dry_run:
-        traduire_titres(donnees)
-        classer_domaines(donnees)
-        revoir_domaines(donnees)
-        n = expliquer(donnees)
-        print(f"Explications obtenues : {n}")
+        for nom, etape in (("Titres traduits", traduire_titres), ("Rubriques", classer_domaines), ("Revue des rubriques", revoir_domaines)):
+            etape_sans_bloquer(nom, etape, donnees)
+        n = etape_sans_bloquer("Explications", expliquer, donnees)
+        print(f"Explications obtenues : {n or 0}")
     if not args.sans_modele and not args.dry_run:
-        controler_actualite(donnees)                                      # cohérence (titre, résumé, articles) et doublons ; « À la une » recalculée
+        etape_sans_bloquer("Contrôle de l'actualité", controler_actualite, donnees)   # cohérence (titre, résumé, articles) et doublons ; « À la une » recalculée
     toujours_un_resume(donnees)
     if not args.dry_run:
         appel_climat = None

@@ -51,6 +51,15 @@ import re
 import unicodedata
 
 
+def _elements(rep) -> list:
+    """Éléments d'une réponse de modèle : {"items": [...]} ou directement une liste."""
+    if isinstance(rep, list):
+        return [e for e in rep if isinstance(e, dict)]
+    if isinstance(rep, dict) and isinstance(rep.get("items"), list):
+        return [e for e in rep["items"] if isinstance(e, dict)]
+    return []
+
+
 def _norm(t: str) -> str:
     t = unicodedata.normalize("NFD", (t or "").replace("’", "'").lower())
     return "".join(ch for ch in t if unicodedata.category(ch) != "Mn")
@@ -200,7 +209,7 @@ def trancher(fiches: list[dict], cache: dict, appel, journal=print) -> int:
         except Exception as err:        # noqa: BLE001 — jamais bloquant
             journal(f"Climat : avis du modèle ignoré pour un lot ({type(err).__name__}: {str(err)[:100]})")
             continue
-        par_id = {str(x.get("id")): x for x in (res or {}).get("items", []) if isinstance(x, dict)}
+        par_id = {str(x.get("id")): x for x in _elements(res)}
         for it in lot:
             sens = str((par_id.get(it["id"]) or {}).get("sens", "")).lower()
             if sens in ("on", "off"):
@@ -381,8 +390,17 @@ def graphique(histo: dict | None = None) -> str:
                       f'<text x="{G-5}" y="{y(v)+3.5:.1f}" class="cl-gt" text-anchor="end">{v}</text>' for v in (0, 40, 60, 100))
     pts = [(x(j), y(histo["jours"][j]["score"]), j, histo["jours"][j]["score"]) for j in jours]
     ligne = " ".join(f"{px:.1f},{py:.1f}" for px, py, _, _ in pts)
-    dates = "".join(f'<text x="{px:.1f}" y="{H-8}" class="cl-gt" text-anchor="{"start" if i == 0 else "end" if i == len(pts)-1 else "middle"}">{e(_jour_court(j))}</text>'
-                    for i, (px, _, j, _) in enumerate(pts) if i in (0, len(pts) - 1) or len(pts) <= 6)
+    ECART = 62                                            # espace minimal entre deux dates affichées (sinon elles se chevauchent)
+    gardes, dernier_x = [], None
+    for i, (px, _, _, _) in enumerate(pts):
+        if i == 0 or i == len(pts) - 1:
+            if i == len(pts) - 1 and gardes and px - pts[gardes[-1]][0] < ECART and gardes[-1] != 0:
+                gardes.pop()                              # la dernière date prime sur la précédente trop proche
+            gardes.append(i)
+        elif len(pts) <= 6 and px - pts[gardes[-1]][0] >= ECART:
+            gardes.append(i)
+    dates = "".join(f'<text x="{pts[i][0]:.1f}" y="{H-8}" class="cl-gt" text-anchor="{"start" if i == 0 else "end" if i == len(pts)-1 else "middle"}">{e(_jour_court(pts[i][2]))}</text>'
+                    for i in gardes)
     ronds = "".join(f'<circle cx="{px:.1f}" cy="{py:.1f}" r="{4.5 if i == len(pts)-1 else 3}" class="cl-pt{" cl-der" if i == len(pts)-1 else ""}"/>' for i, (px, py, _, _) in enumerate(pts))
     px, py, _, sc = pts[-1]
     note = f'<text x="{min(px, W-D-12):.1f}" y="{max(py-10, T+9):.1f}" class="cl-val" text-anchor="end">{sc}</text>'

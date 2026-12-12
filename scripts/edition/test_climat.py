@@ -138,6 +138,12 @@ class AvisDuModeleTest(unittest.TestCase):
         c.trancher([f], cache, lambda p: {"items": [{"id": "a", "sens": "neutre"}]})
         self.assertEqual(cache, {})                                         # « neutre » n'existe plus : la réponse est ignorée
 
+    def test_reponse_en_liste_simple_acceptee(self):
+        f = self.fiche("RBA : la banque centrale maintient ses taux", i="a")
+        cache = {}
+        self.assertEqual(c.trancher([f], cache, lambda p: [{"id": "a", "sens": "off"}]), 1)
+        self.assertEqual(cache["a"]["sens"], "off")
+
     def test_l_avis_du_modele_l_emporte_sur_les_mots_cles(self):
         f = self.fiche("Accord signé sous la menace de droits de douane", i="a")
         c.classer([f], self.avis(f, "on"))
