@@ -409,8 +409,9 @@ def graphique(histo: dict | None = None) -> str:
             f'{zones}{reperes}<polyline points="{ligne}" class="cl-ligne"/>{ronds}{note}{dates}</svg>')
 
 
-def bloc_html(histo: dict | None = None) -> str:
-    """Bloc de la page Actualité : jauge, sens, trois facteurs, avertissement. Vide s'il n'y a pas de score."""
+def bloc_html(histo: dict | None = None, prefixe: str = "") -> str:
+    """Bloc de la page Climat : jauge, sens, trois facteurs, avertissement. Vide s'il n'y a pas de score.
+    `prefixe` précède les liens vers les actualités (« actualite.html » quand le bloc est sur une autre page)."""
     d = dernier(histo)
     if not d:
         return ""
@@ -420,7 +421,7 @@ def bloc_html(histo: dict | None = None) -> str:
     texte_var = "" if var in (None, 0) else f' · {"+" if var > 0 else "−"}{abs(var)} depuis la veille'
     fac = "".join(
         f'<li class="cl-f"><span class="cl-s {"cl-bas" if f["sens"] == "off" else "cl-haut"}">{"risk off" if f["sens"] == "off" else "risk on"}</span>'
-        f'<a href="#n-{e(f["id"])}">{e(f["titre"])}</a></li>' for f in r.get("facteurs", []))
+        f'<a href="{e(prefixe)}#n-{e(f["id"])}">{e(f["titre"])}</a></li>' for f in r.get("facteurs", []))
     return ('<section class="actu-bloc cl-bloc" id="climat" aria-labelledby="t-cl"><div class="wrap">'
             '<h2 class="actu-label" id="t-cl">Le climat des nouvelles<span class="actu-fen"> · aujourd\'hui</span></h2>'
             '<div class="cl-carte">'
@@ -441,7 +442,7 @@ def ligne_accueil(histo: dict | None = None) -> str:
     if not d:
         return ""
     _, r = d
-    return (f'<a class="ach-climat" href="actualite.html#climat"><span class="ach-cl-l">Climat des nouvelles</span> '
+    return (f'<a class="ach-climat" href="climat.html"><span class="ach-cl-l">Climat des nouvelles</span> '
             f'<strong>{e(r["etiquette"])}</strong> <span class="ach-cl-n">{r["score"]}/100</span></a>')
 
 

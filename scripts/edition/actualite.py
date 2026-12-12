@@ -211,6 +211,36 @@ def item_coherent(item: dict, ref: str) -> bool:
     return len(set().union(*(mots_cles(t) for t in textes)) & mots_cles(ref)) >= 2
 
 
+def etat_pour_reference(ref: str, prochains: list[dict], archives: list[dict]) -> dict:
+    """Le scénario désigné par ce titre : publié, prévu, en file, ou simplement « déjà abordé »."""
+    for e in archives:
+        if (proche(e.get("titre", ""), ref) or proche(e.get("question", ""), ref)
+                or (e.get("titre_page") and proche(e["titre_page"], ref))):
+            return {"etat": "traite", "date": e["date"], "titre": e.get("titre") or ref}
+    for p in prochains:
+        if meme_titre(p.get("titre", ""), ref) and p.get("date"):
+            return {"etat": "prevu", "date": p.get("date"), "titre": ref}
+    if any(proche(t, ref) for t in titres_file()):
+        return {"etat": "file", "date": None, "titre": ref}
+    # Le pipeline dit « déjà connu » mais l'édition reste introuvable : jamais « à venir » (faux), on dit « déjà abordé ».
+    return {"etat": "deja", "date": None, "titre": ref}
+
+
+def rattacher_scenarios(donnees: dict, prochains: list[dict] | None = None, archives: list[dict] | None = None) -> int:
+    """Rattrape les sujets du jour écartés à tort par le contrôle de cohérence : la veille parle de « doublon », mais le titre
+    de presse était en anglais. Une fois le titre français connu, si deux mots significatifs correspondent au scénario, on le rattache."""
+    prochains = prochains if prochains is not None else (donnees.get("prochains_sujets") or [])
+    archives = archives if archives is not None else charger_archives()
+    n = 0
+    for it in sujets_du_jour(donnees):
+        c = it.get("couverture") or {}
+        ref = c.get("ref_ecartee")
+        if c.get("etat") == "non" and ref and it.get("titre_fr") and item_coherent(it, ref):
+            it["couverture"] = etat_pour_reference(ref, prochains, archives)
+            n += 1
+    return n
+
+
 def couverture(cand: dict, prochains: list[dict], archives: list[dict]) -> dict:
     """Ce que Scénario fait de ce sujet. etat : prevu | traite | file | non."""
     dossier = cand.get("dossier") or {}
@@ -230,18 +260,10 @@ def couverture(cand: dict, prochains: list[dict], archives: list[dict]) -> dict:
     if m:
         ref = titre_complet(m.group(1), prochains, archives)
         if not sujet_coherent(cand, ref):      # la veille a vu un « doublon » là où il n'y a que le même thème : pas de scénario associé
-            return {"etat": "non", "raison": "fait"}
-        for e in archives:
-            if (proche(e.get("titre", ""), ref) or proche(e.get("question", ""), ref)
-                    or (e.get("titre_page") and proche(e["titre_page"], ref))):
-                return {"etat": "traite", "date": e["date"], "titre": e.get("titre") or ref}
-        date = prevu_pour(ref)
-        if date:
-            return {"etat": "prevu", "date": date, "titre": ref}
-        if any(proche(t, ref) for t in titres_file()):
-            return {"etat": "file", "date": None, "titre": ref}
-        # Le pipeline dit « déjà connu » mais l'édition reste introuvable : jamais « à venir » (faux), on dit « déjà abordé ».
-        return {"etat": "deja", "date": None, "titre": ref}
+            # On garde la référence écartée : le titre de presse est souvent anglais, et le titre français, connu plus tard,
+            # peut montrer qu'il s'agissait bien du même sujet (voir rattacher_scenarios).
+            return {"etat": "non", "raison": "fait", "ref_ecartee": ref}
+        return etat_pour_reference(ref, prochains, archives)
     if motif.startswith("porte 1"):
         return {"etat": "non", "raison": "media"}
     if motif.startswith("porte 5"):
@@ -1398,7 +1420,7 @@ def pied_carte(item: dict, uniques: list[dict], aujourdhui: dt.date, avec_age: b
 
 
 def etiquette_climat(item: dict) -> str:
-    """Petite étiquette « risk on » / « risk off » d'une carte (sens retenu par les mots-clés), avec les mots trouvés en infobulle ; « hors score » quand aucun mot-clé ne s'applique."""
+    """Petite étiquette « risk on » / « risk off » d'une actualité (affichée sur la page Climat, plus sur les cartes) (sens retenu par les mots-clés), avec les mots trouvés en infobulle ; « hors score » quand aucun mot-clé ne s'applique."""
     c = item.get("climat") or {}
     if c.get("sens") not in ("on", "off") and (item.get("climat_ia") or item.get("climat_manuel")):
         return '<span class="nw-rk rk-na" title="Pas d\'effet clair sur les marchés d\'après la lecture : le sujet ne compte pas dans le score">hors score</span>'
@@ -1428,7 +1450,7 @@ def carte(item: dict, aujourdhui: dt.date, une: bool = False, jour: str = "", ra
          f'data-statut="{STATUTS[c["etat"]]}"{couleur} data-sc="{"non" if c["etat"] in SANS_SCENARIO else "oui"}" data-id="{e(item["id"])}" data-date="{e(date)}"{theme_attr} id="n-{e(item["id"])}">',
          fig, '<div class="nw-meta">', (f'<span class="nw-rang"><span class="visually-hidden">n°</span>{rang}</span>' if rang else ""),
          '<span class="nw-new">Nouveau</span>',
-         f'<span class="nw-tag">{picto(dom)}{e(DOMAINES[dom])}</span>', etiquette_climat(item)]
+         f'<span class="nw-tag">{picto(dom)}{e(DOMAINES[dom])}</span>']
     if jour and date and date_longue(date) and date != jour:        # dans la liste, la date n'est rappelée que si elle diffère de celle du groupe
         h.append(f'<time class="nw-date" datetime="{e(date)}">{e(date_sans_annee(date))}</time>')
     h.append(icone_importance(imp))
@@ -1676,7 +1698,6 @@ def rendre_contenu(donnees: dict, histo_themes: dict | None = None, registre_the
          "</div></section>"]
     h.append('<div class="wrap th-actif-zone"><p class="th-actif" id="th-actif" role="status" tabindex="-1" hidden>Vous ne voyez que le thème : <strong></strong>'
              '<button type="button" id="th-reset">Tout afficher ✕</button></p></div>')
-    h.append(climat.bloc_html())
     if top:
         quand = jour_complet(aujourdhui).replace(f" {aujourdhui.year}", "")
         h.append('<section class="actu-bloc actu-une" id="a-la-une" aria-labelledby="t-un"><div class="wrap">'
@@ -2262,6 +2283,7 @@ def main(argv=None) -> int:
         print(f"Explications obtenues : {n or 0}")
     if not args.sans_modele and not args.dry_run:
         etape_sans_bloquer("Contrôle de l'actualité", controler_actualite, donnees)   # cohérence (titre, résumé, articles) et doublons ; « À la une » recalculée
+    rattacher_scenarios(donnees)
     toujours_un_resume(donnees)
     if not args.dry_run:
         appel_climat = None
@@ -2298,6 +2320,8 @@ def main(argv=None) -> int:
         import actualite_diffusion as diffusion
         diffusion.ecrire_flux(donnees)
         diffusion.mettre_a_jour_accueil(donnees)
+        import climat_page
+        climat_page.ecrire(donnees)
         print("Écrit : feed-actualite.xml, encadré « L'actualité » de l'accueil")
     except Exception as err:        # noqa: BLE001
         print(f"Diffusion (flux, accueil) ignorée : {type(err).__name__}: {err}")
