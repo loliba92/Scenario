@@ -1,6 +1,6 @@
 {
  "version": 1,
- "genere_le": "2026-12-11",
+ "genere_le": "2026-12-12",
  "jours": {
   "2026-11-26": {
    "total": 1,
@@ -156,22 +156,22 @@
    }
   },
   "2026-12-10": {
-   "total": 35,
+   "total": 32,
    "themes": {
     "Intelligence artificielle": 4,
-    "Extrême droite en Europe": 2,
-    "Trump et États-Unis": 5,
+    "Extrême droite en Europe": 1,
+    "Trump et États-Unis": 4,
     "Énergie et nucléaire": 1,
     "Ukraine et Russie": 2,
-    "Budget de la France": 3,
+    "Budget de la France": 2,
     "Climat et météo": 2,
     "Présidentielle 2027": 1,
     "Cinéma et séries": 1
    },
    "medias": {
     "Intelligence artificielle": 15,
-    "Extrême droite en Europe": 9,
-    "Trump et États-Unis": 32,
+    "Extrême droite en Europe": 10,
+    "Trump et États-Unis": 29,
     "Énergie et nucléaire": 3,
     "Ukraine et Russie": 20,
     "Budget de la France": 4,
@@ -181,20 +181,47 @@
    }
   },
   "2026-12-11": {
-   "total": 21,
+   "total": 35,
    "themes": {
-    "Proche-Orient": 6,
-    "Ukraine et Russie": 1,
-    "Intelligence artificielle": 5,
+    "Ukraine et Russie": 3,
+    "Football": 1,
+    "Climat et météo": 1,
+    "Trump et États-Unis": 1,
+    "Épidémie Ebola en RDC": 1,
+    "Intelligence artificielle": 7,
     "Musique": 1,
+    "Proche-Orient": 2,
     "Présidentielle 2027": 2
    },
    "medias": {
-    "Proche-Orient": 68,
-    "Ukraine et Russie": 8,
-    "Intelligence artificielle": 28,
+    "Ukraine et Russie": 30,
+    "Football": 10,
+    "Climat et météo": 3,
+    "Trump et États-Unis": 2,
+    "Épidémie Ebola en RDC": 2,
+    "Intelligence artificielle": 34,
     "Musique": 15,
+    "Proche-Orient": 17,
     "Présidentielle 2027": 0
+   }
+  },
+  "2026-12-12": {
+   "total": 15,
+   "themes": {
+    "Proche-Orient": 1,
+    "Trump et États-Unis": 3,
+    "Autres sports": 1,
+    "Ukraine et Russie": 1,
+    "Musique": 1,
+    "Budget de la France": 3
+   },
+   "medias": {
+    "Proche-Orient": 34,
+    "Trump et États-Unis": 18,
+    "Autres sports": 5,
+    "Ukraine et Russie": 20,
+    "Musique": 5,
+    "Budget de la France": 0
    }
   }
  }

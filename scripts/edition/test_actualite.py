@@ -198,6 +198,34 @@ class ExplicationsTest(unittest.TestCase):
             raise RuntimeError("panne")
         self.assertEqual(a.expliquer(d, casse, casse, journal=lambda *_: None), 0)
 
+    def test_reponse_en_liste_simple_acceptee(self):
+        """Le modèle renvoie parfois directement une liste au lieu de {"items": [...]} (plantage du 12 décembre)."""
+        d = self.donnees()
+        appel = lambda prompt: [{"id": "fr", "titre": "Le budget adopté par les députés", "en_clair": self.CLAIR}]
+        verif = lambda prompt: [{"id": "fr", "ok": True, "probleme": ""}]
+        self.assertEqual(a.expliquer(d, appel, verif, journal=lambda *_: None), 1)
+
+    def test_elements_reponse_formes_inattendues(self):
+        self.assertEqual(a.elements_reponse({"items": [{"id": "x"}, "texte"]}), [{"id": "x"}])
+        self.assertEqual(a.elements_reponse([{"id": "x"}, 3]), [{"id": "x"}])
+        for rien in (None, "texte", {}, {"items": "non"}, 7):
+            self.assertEqual(a.elements_reponse(rien), [])
+
+    def test_une_etape_en_echec_ne_bloque_pas_la_page(self):
+        def casse(donnees):
+            raise AttributeError("réponse inattendue")
+        with unittest.mock.patch("builtins.print") as p:
+            self.assertIsNone(a.etape_sans_bloquer("Explications", casse, {}))
+        self.assertIn("ATTENTION", str(p.call_args))
+        self.assertEqual(a.etape_sans_bloquer("ok", lambda d: 3, {}), 3)
+
+    def test_note_ou_score_nuls_ne_font_pas_planter_l_importance(self):
+        """Une note vide (null) dans les données plantait « À la une » le 12 décembre."""
+        items = [{"id": "a", "note": None, "score": None, "liens": ["x"]}, {"id": "b", "note": 5, "score": None}]
+        a.marquer_importance(items, None)
+        self.assertEqual(items[1]["importance"], "haute")
+        self.assertEqual(sum(1 for i in items if i["une"]), 1)
+
     def test_resume_trop_long_refuse(self):
         self.assertFalse(a.explication_valide({"titre": "Un titre assez long pour passer", "en_clair": "x" * (a.RESUME_MAX + 5)}))
 

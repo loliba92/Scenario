@@ -1,21 +1,16 @@
 {
  "version": 2,
- "genere_le": "2026-12-11",
+ "genere_le": "2026-12-12",
  "sources": {
   "configurees": 246,
   "en_panne": [
-   "ESPN"
+   "ESPN",
+   "Google News — science",
+   "Hacker News"
   ],
-  "articles_lus": 5443
+  "articles_lus": 5332
  },
  "prochains_sujets": [
-  {
-   "date": "2026-12-11",
-   "jour": "vendredi",
-   "section": "sciences",
-   "titre": "Les cyberattaques contre les systèmes de chômage américains peuvent-elles paralyser l'économie ?",
-   "origine": "flux"
-  },
   {
    "date": "2026-12-12",
    "jour": "samedi",
@@ -34,7 +29,7 @@
    "date": "2026-12-14",
    "jour": "lundi",
    "section": "geopolitique",
-   "titre": "L'extrême droite allemande prend le pouvoir dans un Land : quel impact sur le pays et l'Europe ?",
+   "titre": "Après l'arrivée d'Eisenkot au pouvoir, que va devenir Nétanyahou en Israël ?",
    "origine": "flux"
   },
   {
@@ -48,7 +43,7 @@
    "date": "2026-12-16",
    "jour": "mercredi",
    "section": "actualite_francaise",
-   "titre": "L'UE échoue à s'entendre sur le scan des messages privés : la vie privée va-t-elle l'emporter ?",
+   "titre": "La condamnation de Sébastien Delogu peut-elle lui coûter son siège de député ?",
    "origine": "flux"
   },
   {
@@ -57,9 +52,2165 @@
    "section": "economie",
    "titre": "L'Europe peut-elle sécuriser son approvisionnement en nickel sans dépendre de la Chine via l'Indonésie ?",
    "origine": "flux"
+  },
+  {
+   "date": "2026-12-18",
+   "jour": "vendredi",
+   "section": "sciences",
+   "titre": "Le réchauffement dépasse 2°C pour la première fois : peut-on encore limiter la hausse ?",
+   "origine": "flux"
   }
  ],
  "jours": {
+  "2026-12-12": [
+   {
+    "id": "sommet-afrique-france-que-sont-devenus-les-23-milliards-d-eu",
+    "titre": "Sommet Afrique-France: que sont devenus les 23 milliards d'euros annoncés à Nairobi?",
+    "domaine": "economie-entreprises",
+    "score": 100.0,
+    "medias": [
+     "ANSA",
+     "Euronews",
+     "France 24",
+     "RFI",
+     "Rugbyrama",
+     "The Diplomat"
+    ],
+    "liens": [
+     {
+      "source": "RFI",
+      "url": "https://www.rfi.fr/fr/podcasts/afrique-%C3%A9conomie/20261209-sommet-afrique-france-que-sont-devenus-les-23-milliards-d-euros-annonc%C3%A9s-%C3%A0-nairobi",
+      "titre": "Sommet Afrique-France: que sont devenus les 23 milliards d'euros annoncés à Nairobi?"
+     },
+     {
+      "source": "Rugbyrama",
+      "url": "https://www.rugbyrama.fr/2026/12/11/xv-de-france-cetait-juste-exceptionnel-maxime-petitjean-revient-sur-le-sacre-des-bleus-au-championnat-des-nations-13696092.php",
+      "titre": "XV de France – \"C’était juste exceptionnel\" : Maxime Petitjean revient sur le sacre des Bleus au Championnat des Nations"
+     }
+    ],
+    "extraits": [
+     "Les sommets d'affaires se multiplient en Afrique. Celui de Maurice, cette semaine, entre États africains et États-Unis, a donné lieu à des centaines de millions de dollars d'annonces. Mais cet argent est-il réellement mo",
+     "Après plus d’un mois passé avec le XV de France, le responsable du jeu au pied et de la stratégie du RC Toulon s’est confié sur les fortes émotions ressenties avec la sélection nationale."
+    ],
+    "contexte": "Le sommet Afrique-France de Nairobi a donné lieu à l'annonce de 23 milliards d'euros d'engagements.",
+    "recent": "2026-12-11T17:45:46+01:00",
+    "date": "2026-12-11",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait"
+    },
+    "note": 3,
+    "image": "https://s.rfi.fr/media/display/153a1808-4e22-11f1-a88c-005056a97e36/w:1024/p:16x9/AP26131398801830.jpg",
+    "image_source": "RFI",
+    "titre_fr": "Sommet Afrique-France : que sont devenus les 23 milliards d'euros annoncés à Nairobi ?",
+    "theme": "",
+    "theme_origine": "modele",
+    "theme_v": 3,
+    "importance": "haute",
+    "une": false,
+    "en_clair": "Les sommets d'affaires se multiplient en Afrique. Celui de Maurice, cette semaine, entre États africains et États-Unis, a donné lieu à des centaines de millions de dollars d'annonces.",
+    "resume_source": true
+   },
+   {
+    "id": "feu-vert-a-la-creation-de-l-euro-numerique-alternative-europ",
+    "titre": "Feu vert à la création de l’euro numérique, alternative européenne à Visa et Mastercard",
+    "domaine": "economie-entreprises",
+    "score": 95.0,
+    "medias": [
+     "Challenges",
+     "Euractiv France",
+     "La Tribune",
+     "Le Monde",
+     "Libération",
+     "Liens en vrac de Sebsauvage",
+     "Next",
+     "RFI"
+    ],
+    "liens": [
+     {
+      "source": "Le Monde",
+      "url": "https://www.lemonde.fr/economie/article/2026/12/10/euro-numerique-l-union-europeenne-ouvre-la-voie-au-lancement-du-concurrent-europeen-de-visa-et-mastercard_6820285_3234.html",
+      "titre": "Euro numérique : l’UE ouvre la voie au lancement du concurrent européen de Visa et Mastercard"
+     },
+     {
+      "source": "Libération",
+      "url": "https://www.liberation.fr/international/europe/feu-vert-a-la-creation-de-leuro-numerique-alternative-europeenne-a-visa-et-mastercard-20261210_7KUIQ7WN2VGWPKY3T5YHI2AYK4/",
+      "titre": "Feu vert à la création de l’euro numérique, alternative européenne à Visa et Mastercard"
+     },
+     {
+      "source": "RFI",
+      "url": "https://www.rfi.fr/fr/%C3%A9conomie/20261210-l-ue-donne-son-feu-vert-%C3%A0-la-cr%C3%A9ation-de-l-euro-num%C3%A9rique-alternative-europ%C3%A9enne-%C3%A0-visa-et-mastercard",
+      "titre": "L'UE donne son feu vert à la création de l'euro numérique, alternative européenne à Visa et Mastercard"
+     }
+    ],
+    "extraits": [
+     "Utilisable pour les paiements en ligne, en magasin ou entre particuliers à partir de 2029, l’euro numérique doit constituer une solution de remplacement européenne aux systèmes de paiement électroniques gérés par des opé",
+     "Les Etats membres et le Parlement européen annoncent ce jeudi 10 décembre avoir conclu un compromis pour un possible lancement en 2029.",
+     "Un accord a été trouvé, jeudi 10 décembre, au sein de l'Union européenne, ouvrant la voie au lancement en 2029 de l'euro numérique, version électronique de la monnaie unique portée par la BCE, qui offrira une alternative"
+    ],
+    "contexte": "Les États membres et le Parlement européen ont annoncé le jeudi 10 décembre avoir conclu un compromis ouvrant la voie à un lancement de l'euro numérique en 2029.",
+    "recent": "2026-12-11T15:56:16+01:00",
+    "date": "2026-12-11",
+    "couverture": {
+     "etat": "file",
+     "date": null,
+     "titre": "Feu vert à l'euro numérique : l'UE peut-elle lancer une monnaie électronique d'ici 2029 et concurrencer Visa et Mastercard ?"
+    },
+    "note": 4,
+    "image": "https://img.lemde.fr/2026/12/10/903/0/5483/2741/644/322/60/0/ba553b0_upload-1-1cww2ilct980-afp-20261020-d3ug8kj-v3-highres-franceeupoliticsdiplomacyparliament.jpg",
+    "image_source": "Le Monde",
+    "titre_fr": "Feu vert à la création de l'euro numérique, alternative européenne à Visa et Mastercard",
+    "en_clair": "L'Union européenne a donné son accord pour lancer l'euro numérique, une monnaie électronique concurrente des géants Visa et Mastercard. Ce projet vise à offrir une solution de paiement européenne souveraine et accessible à tous.",
+    "matiere_modele": "economie-entreprises",
+    "theme_origine": "modele",
+    "theme": "",
+    "theme_v": 3,
+    "doublon_de": "euro-numerique-l-ue-ouvre-la-voie-au-lancement-du-concurrent",
+    "importance": "haute",
+    "une": false
+   },
+   {
+    "id": "iran-announces-second-shutdown-on-saturday-to-face-gas-short",
+    "titre": "Iran announces second shutdown on Saturday to face gas shortages, flu spread",
+    "domaine": "international",
+    "score": 93.0,
+    "medias": [
+     "BBC",
+     "Foreign Policy",
+     "Korea Times",
+     "Sky News",
+     "Straits Times",
+     "The Hindu"
+    ],
+    "liens": [
+     {
+      "source": "BBC",
+      "url": "https://www.bbc.co.uk/news/articles/cm04w2vdw7d0o?at_medium=RSS&at_campaign=rss",
+      "titre": "Iran in public shutdown over flu outbreak and gas shortages"
+     },
+     {
+      "source": "Straits Times",
+      "url": "https://www.straitstimes.com/world/middle-east/iran-announces-second-shutdown-on-saturday-to-face-gas-shortages-flu-spread",
+      "titre": "Iran announces second shutdown on Saturday to face gas shortages, flu spread"
+     },
+     {
+      "source": "The Hindu",
+      "url": "https://www.thehindu.com/news/international/iran-announces-second-shutdown-on-december-12-to-face-gas-shortages-flu-spread/article71804365.ece",
+      "titre": "Iran announces second shutdown on December 12 to face gas shortages, flu spread"
+     }
+    ],
+    "extraits": [
+     "Iranian leaders have warned people that this winter will be worse because of US attacks on its gas infrastructure.",
+     "DUBAI, Dec 11 - Iran will close public institutions and schools on Saturday, after similar closures on Wednesday, to curb energy consumption and try to halt the spread of influenza, as the country grapples with gas short",
+     "Government spokesperson Fatemeh ⁠Mohajerani said a 20% cut in ​energy consumption ‌was needed to prevent supply disruptions, especially in northern Iran"
+    ],
+    "contexte": "L'Iran a fermé les institutions publiques et les écoles samedi 12 décembre, après des fermetures similaires le mercredi précédent, pour réduire la consommation d'énergie et freiner la grippe.",
+    "recent": "2026-12-12T03:57:03+00:00",
+    "date": "2026-12-12",
+    "couverture": {
+     "etat": "non",
+     "raison": "stock"
+    },
+    "note": 3,
+    "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/8529/live/ed973030-f3d8-11f1-a11e-7d1d67700488.jpg",
+    "image_source": "BBC",
+    "titre_fr": "L'Iran annonce une deuxième fermeture samedi face aux pénuries de gaz et à la grippe",
+    "en_clair": "L'Iran fermera les institutions publiques et les écoles samedi pour réduire la consommation d'énergie et freiner la propagation de la grippe. Cette mesure souligne les difficultés du pays à gérer à la fois les pénuries de gaz et une épidémie.",
+    "matiere_modele": "international",
+    "theme_origine": "modele",
+    "theme": "",
+    "theme_v": 3,
+    "importance": "haute",
+    "une": false,
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "importance": 24
+    }
+   },
+   {
+    "id": "qu-adviendra-t-il-de-netanyahou-maintenant-qu-eisenkot-devie",
+    "titre": "Qu’adviendra-t-il de Nétanyahou maintenant qu’Eisenkot devient le premier ministre d’Israël﻿?",
+    "domaine": "international",
+    "score": 93.0,
+    "medias": [
+     "ABC Australie",
+     "Al Jazeera",
+     "Axios",
+     "BBC",
+     "Basta!",
+     "Buenos Aires Times",
+     "Challenges",
+     "Courrier international",
+     "Dawn",
+     "Euractiv France",
+     "Euronews",
+     "Eurotopics",
+     "Foreign Policy",
+     "France 24",
+     "France Culture",
+     "France Info",
+     "Haaretz",
+     "Hindustan Times",
+     "L'Express",
+     "La Tribune",
+     "Le Devoir",
+     "Le Figaro",
+     "Le Monde",
+     "Libération",
+     "New York Times",
+     "Ouest-France",
+     "Politis",
+     "RFI",
+     "RTBF",
+     "RTS",
+     "The Globe and Mail",
+     "The Guardian",
+     "The Hindu",
+     "Washington Post"
+    ],
+    "liens": [
+     {
+      "source": "Le Monde",
+      "url": "https://www.lemonde.fr/international/article/2026/12/12/l-ambassadeur-d-israel-aux-etats-unis-demissionne-apres-l-arrivee-du-nouveau-premier-ministre-gadi-eisenkot_6820906_3210.html",
+      "titre": "L’ambassadeur d’Israël aux Etats-Unis démissionne après l’arrivée du nouveau premier ministre Gadi Eisenkot"
+     },
+     {
+      "source": "Le Monde",
+      "url": "https://www.lemonde.fr/international/article/2026/12/11/nous-ne-pouvons-pas-changer-le-passe-ni-effacer-la-douleur-de-la-guerre-mais-nous-pouvons-ecrire-l-avenir-la-mission-reparation-de-gadi-eisenkot-quinzieme-premier-ministre-d-israel_6820444_3210.html",
+      "titre": "« Nous ne pouvons pas changer le passé, ni effacer la douleur de la guerre. Mais nous pouvons écrire l’avenir » : la mission réparation de Gadi Eisenkot, quinzième premier ministre d’Israël"
+     },
+     {
+      "source": "Le Monde",
+      "url": "https://www.lemonde.fr/idees/article/2026/12/11/israel-changer-de-premier-ministre-ne-suffit-pas_6820693_3232.html",
+      "titre": "Israël : changer de premier ministre ne suffit pas"
+     }
+    ],
+    "extraits": [
+     "Yechiel Leiter, proche de Benyamin Nétanyahou, a déclaré à son successeur « comprendre la nécessité de disposer d’un homme de confiance à un poste aussi sensible », alors que son pays tente de redorer son image auprès de"
+    ],
+    "contexte": "Gadi Eisenkot a été investi Premier ministre par la Knesset le jeudi 10 décembre, avec 58 voix selon Libération, après avoir évincé Benyamin Nétanyahou.",
+    "recent": "2026-12-12T03:40:12+00:00",
+    "date": "2026-12-12",
+    "couverture": {
+     "etat": "prevu",
+     "date": "2026-12-14",
+     "titre": "Après l'arrivée d'Eisenkot au pouvoir, que va devenir Nétanyahou en Israël ?"
+    },
+    "note": 5,
+    "image": "https://img.lemde.fr/2026/12/12/90/0/2979/1489/644/322/60/0/cedf8b6_upload-1-4nnf7xrvixku-afp-20260604-b4xf4du-v1-highres-usisraellebanonpoliticsdiplomacy.jpg",
+    "image_source": "Le Monde",
+    "titre_fr": "Qu'adviendra-t-il de Nétanyahou maintenant qu'Eisenkot devient premier ministre d'Israël ?",
+    "theme": "Proche-Orient",
+    "theme_origine": "modele",
+    "theme_v": 3,
+    "importance": "haute",
+    "une": true,
+    "en_clair": "Yechiel Leiter, proche de Benyamin Nétanyahou, a déclaré à son successeur « comprendre la nécessité de disposer d’un homme de confiance à un poste aussi sensible », alors que son pays tente de redorer son image auprès…",
+    "resume_source": true
+   },
+   {
+    "id": "ukraine-des-frappes-russes-font-25-morts-a-zaporijia-un-atte",
+    "titre": "Ukraine : des frappes russes font 25 morts à Zaporijia, un attentat tue 4 personnes à Kyiv",
+    "domaine": "international",
+    "score": 93.0,
+    "medias": [
+     "Al Jazeera",
+     "BBC",
+     "Daily Maverick",
+     "Deutsche Welle",
+     "Euronews",
+     "France 24",
+     "France Culture",
+     "France Info",
+     "Kyiv Independent",
+     "Libération",
+     "Politico Europe",
+     "South China Morning Post",
+     "Straits Times",
+     "The Guardian",
+     "Wall Street Journal"
+    ],
+    "liens": [
+     {
+      "source": "Libération",
+      "url": "https://www.liberation.fr/international/europe/guerre-en-ukraine-sitot-apres-le-discours-de-poutine-la-russie-pilonne-plusieurs-villes-et-fait-quatre-morts-20261211_NKY4NVE5JRAXPJZI4NGRXH7G4Y/",
+      "titre": "Ukraine : des frappes russes font 25 morts à Zaporijia, un attentat tue 4 personnes à Kyiv"
+     },
+     {
+      "source": "Libération",
+      "url": "https://www.liberation.fr/international/europe/russie-8-morts-et-77-blesses-dans-une-lors-dune-attaque-ukrainienne-20261209_T42SDIZIENH2HJKL5IRNU2D6E4/",
+      "titre": "Russie : 8 morts et 77 blessés dans une lors d’une attaque ukrainienne"
+     }
+    ],
+    "extraits": [
+     "Pour la première fois en douze ans de guerre entre les deux pays, un général de brigade ukrainien a été tué. Face à la multiplication des attaques russes, Volodymyr Zelensky exhorte ses alliés à renforcer la défense anti",
+     "Des missiles et drones envoyés par Kyiv ont visé la ville portuaire de Taganrog, dans le sud du pays, selon les autorités locales. Des immeubles d’habitation et un collège ont été touchés."
+    ],
+    "contexte": "Des frappes russes ont fait 25 morts à Zaporijia, visant un bus municipal et un taxi collectif, et un attentat a tué 4 personnes à Kyiv le vendredi 11 décembre. Pour la première fois en douze ans de guerre, un général de brigade ukrainien a été tué.",
+    "recent": "2026-12-11T22:21:56+00:00",
+    "date": "2026-12-11",
+    "couverture": {
+     "etat": "deja",
+     "date": null,
+     "titre": "Ukraine : l'intensification des frappes sur les raffineries russes peut-elle faire bascule"
+    },
+    "note": 5,
+    "titre_fr": "Ukraine : des frappes russes font 25 morts à Zaporijia, un attentat tue 4 personnes à Kyiv",
+    "theme": "Ukraine et Russie",
+    "theme_origine": "modele",
+    "theme_v": 3,
+    "importance": "haute",
+    "une": false,
+    "en_clair": "Pour la première fois en douze ans de guerre entre les deux pays, un général de brigade ukrainien a été tué.",
+    "resume_source": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "guerre, attentat, frappe",
+     "importance": 60
+    }
+   },
+   {
+    "id": "les-pays-de-l-ue-adoptent-de-nouvelles-sanctions-contre-la-r",
+    "titre": "Les pays de l'UE adoptent de nouvelles sanctions contre la Russie, qui ciblent notamment les athlètes russes",
+    "domaine": "international",
+    "score": 93.0,
+    "medias": [
+     "Channel NewsAsia",
+     "France Info",
+     "La Libre",
+     "Politico Europe",
+     "RMC Sport",
+     "Straits Times",
+     "The Economist"
+    ],
+    "liens": [
+     {
+      "source": "France Info",
+      "url": "https://www.franceinfo.fr/monde/europe/union-europeenne/les-pays-de-l-ue-ciblent-les-athletes-russes-dans-de-nouvelles-sanctions_8325567.html#xtor=RSS-3-%5Bmonde%5D",
+      "titre": "Les pays de l'UE adoptent de nouvelles sanctions contre la Russie, qui ciblent notamment les athlètes russes"
+     },
+     {
+      "source": "France Info",
+      "url": "https://www.franceinfo.fr/monde/europe/union-europeenne/les-pays-de-l-ue-ciblent-les-athletes-russes-dans-de-nouvelles-sanctions_8325567.html#xtor=RSS-3-%5Bsports%5D",
+      "titre": "Les pays de l'UE adoptent de nouvelles sanctions contre la Russie, qui ciblent notamment les athlètes russes"
+     },
+     {
+      "source": "RMC Sport",
+      "url": "https://rmcsport.bfmtv.com/jeux-olympiques/nous-ne-laisserons-pas-la-russie-arborer-fierement-son-drapeau-les-pays-de-l-union-europeenne-ciblent-les-athletes-russes-avec-de-nouvelles-sanctions_AD-202612110694.html",
+      "titre": "\"Nous ne laisserons pas la Russie arborer fièrement son drapeau\": les pays de l'Union Européenne ciblent les athlètes russes avec de nouvelles sanctions"
+     }
+    ],
+    "extraits": [
+     "Les pays européens imposent aussi des restrictions à la participation de la Russie à des événements sportifs et culturels. Ils ont aussi prorogé toutes leurs sanctions économiques contre Moscou de 36 mois.",
+     "En réponse au CIO qui a levé provisoirement la suspension à l’encontre du comité olympique russe, l’Union européenne a annoncé vendredi de nouvelles mesures contre la Russie, et ses athlètes."
+    ],
+    "contexte": "Les pays de l'UE ont adopté vendredi de nouvelles sanctions contre la Russie, le 22e paquet depuis l'invasion de 2022 selon Politico Europe.",
+    "recent": "2026-12-12T05:38:29+08:00",
+    "date": "2026-12-11",
+    "couverture": {
+     "etat": "non",
+     "raison": "stock"
+    },
+    "note": 3,
+    "image": "https://www.franceinfo.fr/pictures/TGhjT_pNlcjooIZKygFtaDe5YY8/0x0:3625x2039/432x243/filters:format(jpg)/2026/12/11/6b1c260f76807609269453.jpg",
+    "image_source": "France Info",
+    "titre_fr": "Les pays de l'UE adoptent de nouvelles sanctions contre la Russie, qui ciblent notamment les athlètes russes",
+    "en_clair": "L'Union européenne a adopté de nouvelles sanctions contre la Russie, visant notamment les athlètes russes. Ces mesures étendent les restrictions économiques et limitent la participation de la Russie à des événements sportifs et culturels.",
+    "matiere_modele": "international",
+    "theme": "Ukraine et Russie",
+    "theme_origine": "modele",
+    "importance": "haute",
+    "une": false,
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "importance": 28
+    }
+   },
+   {
+    "id": "israel-changer-de-premier-ministre-ne-suffit-pas",
+    "titre": "Israël : changer de premier ministre ne suffit pas",
+    "domaine": "international",
+    "score": 93.0,
+    "medias": [
+     "Al Jazeera",
+     "BBC",
+     "Foreign Policy",
+     "France 24",
+     "La Tribune",
+     "Le Monde",
+     "Politis"
+    ],
+    "liens": [
+     {
+      "source": "Le Monde",
+      "url": "https://www.lemonde.fr/international/article/2026/12/11/nous-ne-pouvons-pas-changer-le-passe-ni-effacer-la-douleur-de-la-guerre-mais-nous-pouvons-ecrire-l-avenir-la-mission-reparation-de-gadi-eisenkot-quinzieme-premier-ministre-d-israel_6820444_3210.html",
+      "titre": "« Nous ne pouvons pas changer le passé, ni effacer la douleur de la guerre. Mais nous pouvons écrire l’avenir » : la mission réparation de Gadi Eisenkot, quinzième premier ministre d’Israël"
+     },
+     {
+      "source": "Le Monde",
+      "url": "https://www.lemonde.fr/idees/article/2026/12/11/israel-changer-de-premier-ministre-ne-suffit-pas_6820693_3232.html",
+      "titre": "Israël : changer de premier ministre ne suffit pas"
+     },
+     {
+      "source": "France 24",
+      "url": "https://www.france24.com/fr/%C3%A9missions/le-monde-dans-tous-ses-%C3%A9tats/20261211-isra%C3%ABl-quels-changements-avec-gadi-eisenkot",
+      "titre": "Israël : quels changements avec Gadi Eisenkot ?"
+     }
+    ],
+    "extraits": [
+     "Investi jeudi soir, le successeur de Benyamin Nétanyahou entend restaurer l’Etat de droit et privilégier la diplomatie pour redonner du crédit à Israël sur la scène internationale. Promettant de mettre fin à la politique",
+     "Gadi Eisenkot, le nouveau chef du gouvernement israélien, a réussi à chasser Benyamin Nétanyahou du pouvoir, il reste indifférent aux souffrances des Gazaouis et hostile à la création d’un Etat palestinien. Pour mettre u",
+     "Gadi Eisenkot est le nouveau Premier ministre d'Israël. Pour succéder à Benjamin Netanyahu, il est parvenu à réunir une coalition très large, allant de la gauche et des partis arabes jusqu'aux ultranationalistes et aux r"
+    ],
+    "contexte": "Gadi Eisenkot a été investi jeudi soir quinzième premier ministre d'Israël, succédant à Benyamin Nétanyahou. Il a réuni une coalition très large, allant de la gauche et des partis arabes jusqu'aux ultranationalistes, selon France 24.",
+    "recent": "2026-12-11T20:31:19+00:00",
+    "date": "2026-12-11",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait"
+    },
+    "note": 4,
+    "image": "https://img.lemde.fr/2026/12/10/487/0/6000/3000/644/322/60/0/624e940_ftp-1-e2oqrs8147ti-2026-12-10t162131z-713731354-rc225padxtf1-rtrmadp-3-israel-politics.JPG",
+    "image_source": "Le Monde",
+    "titre_fr": "Israël : changer de premier ministre ne suffit pas",
+    "en_clair": "Gadi Eisenkot a succédé à Benyamin Nétanyahou comme premier ministre d'Israël. Ce changement de dirigeant ne résout pas les problèmes de fond, comme la question palestinienne et les tensions internes.",
+    "matiere_modele": "international",
+    "theme": "Proche-Orient",
+    "theme_origine": "modele",
+    "doublon_de": "qu-adviendra-t-il-de-netanyahou-maintenant-qu-eisenkot-devie",
+    "importance": "haute",
+    "une": false
+   },
+   {
+    "id": "israel-entre-benyamin-netanyahou-et-gadi-eisenkot-la-guerre-",
+    "titre": "Israël : entre Benyamin Netanyahou et Gadi Eisenkot, la guerre ne fait que commencer",
+    "domaine": "international",
+    "score": 93.0,
+    "medias": [
+     "BBC",
+     "Basta!",
+     "Buenos Aires Times",
+     "Dawn",
+     "Euractiv France",
+     "Eurotopics",
+     "France 24",
+     "L'Express",
+     "Le Figaro",
+     "Le Monde",
+     "Libération",
+     "RFI",
+     "The Globe and Mail",
+     "The Guardian",
+     "The Hindu"
+    ],
+    "liens": [
+     {
+      "source": "Le Monde",
+      "url": "https://www.lemonde.fr/international/article/2026/12/11/israel-benyamin-netanyahou-appelle-a-manifester-samedi-contre-le-nouveau-gouvernement_6820685_3210.html",
+      "titre": "Israël : Benyamin Nétanyahou appelle à manifester samedi contre le nouveau gouvernement de Gadi Eisenkot"
+     },
+     {
+      "source": "Le Figaro",
+      "url": "https://www.lefigaro.fr/international/dans-la-rue-comme-a-la-knesset-benyamin-netanyahou-engage-une-guerre-d-usure-contre-gadi-eisenkot-20261211",
+      "titre": "Dans la rue comme à la Knesset, Benyamin Netanyahou engage une guerre d’usure contre Gadi Eisenkot"
+     },
+     {
+      "source": "Libération",
+      "url": "https://www.liberation.fr/international/moyen-orient/en-direct-israel-lheure-du-vote-de-confiance-pour-le-gouvernement-eisenkot-netanyahou-vers-la-sortie-20261210_LS6QXCLMRFBC3HCOWNEZK6YCWY/",
+      "titre": "Israël : Gadi Eisenkot officiellement élu Premier ministre à la place de Benyamin Nétanyahou"
+     }
+    ],
+    "extraits": [
+     "Devenu chef de l’opposition après avoir passé dix-neuf ans cumulés au pouvoir depuis 1996, l’ancien premier ministre israélien a d’emblée appelé les Israéliens à se mobiliser, samedi soir, à Tel-Aviv.",
+     "RÉCIT - Manifestations, délégitimation du gouvernement et pressions sur les élus : l’ancien premier ministre se bat sur tous les fronts dans l’espoir de faire tomber la coalition.",
+     "Les parlementaires israéliens, élus le 27 octobre, se sont prononcés ce jeudi 10 décembre en faveur du nouveau gouvernement mené par le général en retraite de 66 ans. Ce dernier l’a emporté à 58 voix contre 50."
+    ],
+    "contexte": "",
+    "recent": "2026-12-11T21:04:39+01:00",
+    "date": "2026-12-11",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait"
+    },
+    "note": 4,
+    "image": "https://img.lemde.fr/2026/12/11/280/0/3353/1676/644/322/60/0/4589579_ftp-1-823rqggufes1-65adef9405834347885d9ba105e2e4ca-3-8b0cd97aed1345e1925c73f33edda7bc.jpg",
+    "image_source": "Le Monde",
+    "titre_fr": "Israël : entre Benyamin Nétanyahou et Gadi Eisenkot, la guerre ne fait que commencer",
+    "en_clair": "Benyamin Nétanyahou, devenu chef de l'opposition, appelle à manifester contre le nouveau gouvernement de Gadi Eisenkot. L'ancien premier ministre engage une guerre d'usure pour tenter de faire tomber la coalition au pouvoir.",
+    "matiere_modele": "international",
+    "theme": "Proche-Orient",
+    "theme_origine": "modele",
+    "doublon_de": "qu-adviendra-t-il-de-netanyahou-maintenant-qu-eisenkot-devie",
+    "importance": "haute",
+    "une": false
+   },
+   {
+    "id": "sebastien-delogu-condamne-a-deux-ans-de-prison-avec-sursis-e",
+    "titre": "Sébastien Delogu condamné à deux ans de prison avec sursis et une inéligibilité d'un an sans exécution immédiate",
+    "domaine": "politique-institutions",
+    "score": 92.5,
+    "medias": [
+     "20 Minutes",
+     "Arrêt sur images",
+     "Challenges",
+     "France Info",
+     "LCP",
+     "Le Figaro",
+     "Le Monde",
+     "Libération",
+     "Vie-publique"
+    ],
+    "liens": [
+     {
+      "source": "Le Monde",
+      "url": "https://www.lemonde.fr/societe/article/2026/12/11/le-depute-lfi-sebastien-delogu-condamne-a-deux-ans-de-prison-avec-sursis-et-une-ineligibilite-d-un-an-sans-execution-immediate_6820708_3224.html",
+      "titre": "Le député LFI Sébastien Delogu condamné à deux ans de prison avec sursis et une inéligibilité d’un an sans exécution immédiate"
+     },
+     {
+      "source": "Libération",
+      "url": "https://www.liberation.fr/societe/police-justice/jugement-attendu-ce-vendredi-pour-le-depute-lfi-sebastien-delogu-qui-risque-cinq-ans-dineligibilite-20261211_VCPYSUOGIJBV5NJKMBRKTOD6II/",
+      "titre": "Le député LFI Sébastien Delogu condamné à deux ans de prison avec sursis et une inéligibilité d’un an sans exécution immédiate"
+     }
+    ],
+    "extraits": [
+     "L’élu de La France insoumise était accusé d’avoir divulgué des documents privés, dérobés à un chef d’entreprise, Isidore Aragones, lors d’un conflit social. Le tribunal correctionnel de Marseille a estimé qu’il l’avait a",
+     "L’élu de Marseille était poursuivi pour avoir divulgué des documents privés, dérobés à un chef d’entreprise lors d’un conflit social en 2024. Le parquet avait requis cinq ans d’inéligibilité, deux ans de prison avec surs"
+    ],
+    "contexte": "Le tribunal correctionnel de Marseille a condamné vendredi 11 décembre le député LFI Sébastien Delogu à deux ans de prison avec sursis et un an d'inéligibilité sans exécution immédiate.",
+    "recent": "2026-12-11T20:20:00+01:00",
+    "date": "2026-12-11",
+    "couverture": {
+     "etat": "prevu",
+     "date": "2026-12-16",
+     "titre": "La condamnation de Sébastien Delogu peut-elle lui coûter son siège de député ?"
+    },
+    "note": 3,
+    "image": "https://img.lemde.fr/2026/08/27/84/0/6681/3340/644/322/60/0/f7e6277_ftp-1-g4s1m5ayuonx-5929861-01-06.jpg",
+    "image_source": "Le Monde",
+    "titre_fr": "Sébastien Delogu condamné à deux ans de prison avec sursis et une inéligibilité d'un an sans exécution immédiate",
+    "en_clair": "Le député LFI Sébastien Delogu a été condamné à deux ans de prison avec sursis et un an d'inéligibilité pour avoir divulgué des documents privés. Cette condamnation pourrait affecter sa carrière politique et son mandat de député.",
+    "matiere_modele": "politique-institutions",
+    "theme_origine": "modele",
+    "theme": "",
+    "theme_v": 3,
+    "importance": "haute",
+    "une": false,
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "importance": 36
+    }
+   },
+   {
+    "id": "dario-amodei-patron-d-anthropic-nomme-personnalite-de-l-anne",
+    "titre": "Dario Amodei, patron d’Anthropic, nommé « personnalité de l’année » par le magazine « Time »",
+    "domaine": "sciences-environnement",
+    "score": 80.0,
+    "medias": [
+     "BBC",
+     "France 24",
+     "Korea Times",
+     "Le Monde",
+     "Libération",
+     "The Globe and Mail",
+     "The Guardian"
+    ],
+    "liens": [
+     {
+      "source": "Le Monde",
+      "url": "https://www.lemonde.fr/international/article/2026/12/10/dario-amodei-patron-d-anthropic-nomme-personnalite-de-l-annee-par-le-magazine-time_6820343_3210.html",
+      "titre": "Dario Amodei, patron d’Anthropic, nommé « personnalité de l’année » par le magazine « Time »"
+     },
+     {
+      "source": "Libération",
+      "url": "https://www.liberation.fr/economie/medias/le-patron-danthropic-dario-amodei-sacre-personnalite-de-lannee-par-le-magazine-time-20261210_6K3UYVRK5VGWXIPVDMY2MJAMAU/",
+      "titre": "Le patron d’Anthropic, Dario Amodei, sacré «personnalité de l’année» par le magazine Time"
+     }
+    ],
+    "extraits": [
+     "Le magazine américain estime que le cofondateur de l’une des plus grandes entreprises d’intelligence artificielle (IA) du monde est « l’artisan » d’un « moment vertigineux », que constitue l’augmentation rapide des capac",
+     "Le géant de la tech, distingué par le magazine américain ce jeudi 10 décembre, est favorable au ralentissement de la course effrénée à l’intelligence artificielle et plaide pour «une pause véritablement mondiale, vérifia"
+    ],
+    "contexte": "Le magazine américain Time a décerné jeudi 10 décembre son titre de personnalité de l'année à Dario Amodei, cofondateur et patron d'Anthropic, l'une des plus grandes entreprises d'intelligence artificielle au monde.",
+    "recent": "2026-12-12T03:57:03+00:00",
+    "date": "2026-12-12",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait"
+    },
+    "note": 2,
+    "image": "https://img.lemde.fr/2026/12/10/273/0/903/452/644/322/60/0/0667155_ftp-1-acuwa0ojzaes-afp-e24e4nq.jpg",
+    "image_source": "Le Monde",
+    "titre_fr": "Dario Amodei, patron d'Anthropic, nommé « personnalité de l'année » par le magazine « Time »",
+    "en_clair": "Le magazine Time a nommé Dario Amodei, cofondateur d'Anthropic, personnalité de l'année. Cette distinction souligne l'importance croissante de l'intelligence artificielle et des débats sur son développement.",
+    "matiere_modele": "tech-numerique",
+    "theme": "Intelligence artificielle",
+    "theme_origine": "modele",
+    "doublon_de": "le-patron-d-anthropic-dario-amodei-sacre-personnalite-de-l-a",
+    "importance": "haute",
+    "une": false
+   },
+   {
+    "id": "aux-etats-unis-le-shutdown-evite-de-justesse-avant-noel-avec",
+    "titre": "Aux Etats-Unis, le shutdown évité de justesse avant Noël avec l’adoption au Sénat d’un budget provisoire",
+    "domaine": "international",
+    "score": 80.0,
+    "medias": [
+     "Axios",
+     "BBC",
+     "El País",
+     "Financial Times",
+     "Japan Times",
+     "Le Devoir",
+     "Le Monde",
+     "New York Times",
+     "Ouest-France",
+     "RFI",
+     "Radio-Canada",
+     "South China Morning Post",
+     "Straits Times",
+     "Stuff",
+     "The Globe and Mail",
+     "The Hindu"
+    ],
+    "liens": [
+     {
+      "source": "BBC World",
+      "url": "https://www.bbc.co.uk/news/articles/cwj0538ngd21o?at_medium=RSS&at_campaign=rss",
+      "titre": "Senate passes funding bill to avert US government shutdown"
+     },
+     {
+      "source": "Japan Times",
+      "url": "https://www.japantimes.co.jp/news/2026/12/12/world/politics/us-congress-funding-bill-passes-shutdown/",
+      "titre": "U.S. Congress passes funding bill to avert Christmas shutdown"
+     }
+    ],
+    "extraits": [
+     "The Senate has voted in favour of spending legislation already passed by the House, sending the bill to President Trump.",
+     "The Senate approved the House-passed measure to keep most federal agencies funded until March 19."
+    ],
+    "contexte": "",
+    "recent": "2026-12-12T03:54:14+00:00",
+    "date": "2026-12-12",
+    "couverture": {
+     "etat": "non",
+     "raison": "stock"
+    },
+    "note": 3,
+    "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/a13f/live/45ee57e0-f59b-11f1-85d6-313907e4218c.jpg",
+    "image_source": "BBC World",
+    "titre_fr": "Aux Etats-Unis, le shutdown évité de justesse avant Noël avec l'adoption au Sénat d'un budget provisoire",
+    "en_clair": "Le Sénat américain a adopté un budget provisoire, évitant de justesse une fermeture des services fédéraux avant Noël. Ce texte permet de financer la plupart des agences jusqu'en mars prochain.",
+    "matiere_modele": "international",
+    "theme": "Trump et États-Unis",
+    "theme_origine": "modele",
+    "importance": "haute",
+    "une": false,
+    "climat_ia": true,
+    "climat": {
+     "sens": "on",
+     "facteur": "avis du modèle",
+     "importance": 64
+    }
+   },
+   {
+    "id": "etats-unis-deux-morts-et-un-blesse-au-cours-d-une-fusillade-",
+    "titre": "Etats-Unis : deux morts et un blessé au cours d’une fusillade dans un centre islamique de Milwaukee",
+    "domaine": "international",
+    "score": 80.0,
+    "medias": [
+     "20 Minutes",
+     "Al Jazeera",
+     "BBC",
+     "BFM TV",
+     "Channel NewsAsia",
+     "Deutsche Welle",
+     "Euronews",
+     "France 24",
+     "France Info",
+     "Haaretz",
+     "La Libre",
+     "Le Devoir",
+     "Le Monde",
+     "Libération",
+     "NDTV",
+     "New York Times",
+     "Ouest-France",
+     "RFI",
+     "RTE",
+     "RTS",
+     "Radio-Canada",
+     "Straits Times",
+     "Stuff",
+     "Sydney Morning Herald",
+     "The Globe and Mail",
+     "The Hindu",
+     "Times of India"
+    ],
+    "liens": [
+     {
+      "source": "BBC News",
+      "url": "https://www.bbc.co.uk/news/articles/cq4gnd3v81dro?at_medium=RSS&at_campaign=rss",
+      "titre": "One person killed in 'targeted attack on Muslim community' at Milwaukee mosque"
+     },
+     {
+      "source": "Al Jazeera",
+      "url": "https://www.aljazeera.com/video/newsfeed/2026/12/12/police-milwaukee-shooting-a-targeted-attack-on-muslim?traffic_source=rss",
+      "titre": "Police: Milwaukee shooting a ‘targeted attack on Muslim community’"
+     }
+    ],
+    "extraits": [
+     "The 19-year-old suspect, who was fatally shot by an armed individual, wore body armour with a swastika on it.",
+     "A gunman killed one person at a mosque in Milwaukee in what police described as a targeted attack on Muslims."
+    ],
+    "contexte": "",
+    "recent": "2026-12-12T03:53:41+00:00",
+    "date": "2026-12-12",
+    "couverture": {
+     "etat": "non",
+     "raison": "stock"
+    },
+    "note": 2,
+    "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/74f1/live/53fd1ac0-f5b8-11f1-a0b3-dd947cb09e37.jpg",
+    "image_source": "BBC News",
+    "titre_fr": "Etats-Unis : deux morts et un blessé au cours d'une fusillade dans un centre islamique de Milwaukee",
+    "en_clair": "Une fusillade dans un centre islamique de Milwaukee a fait deux morts et un blessé, qualifiée d'attaque ciblée contre la communauté musulmane. Le suspect, portant une swastika, a été abattu par un civil armé.",
+    "matiere_modele": "international",
+    "theme_origine": "modele",
+    "theme": "",
+    "theme_v": 3,
+    "importance": "haute",
+    "une": false,
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "importance": 100
+    }
+   },
+   {
+    "id": "la-britannique-ethel-caterham-doyenne-de-l-humanite-est-mort",
+    "titre": "La Britannique Ethel Caterham, doyenne de l’humanité, est morte à l’âge de 117 ans",
+    "domaine": "sciences-environnement",
+    "score": 80.0,
+    "medias": [
+     "20 Minutes",
+     "BBC",
+     "BFM TV",
+     "France Info",
+     "Hindustan Times",
+     "Japan Times",
+     "La Libre",
+     "Le Devoir",
+     "Le Monde",
+     "NDTV",
+     "Ouest-France",
+     "RFI",
+     "RTBF",
+     "RTE",
+     "Sky News",
+     "South China Morning Post",
+     "Straits Times",
+     "The Hindu"
+    ],
+    "liens": [
+     {
+      "source": "South China Morning Post",
+      "url": "https://www.scmp.com/news/world/europe/article/3377810/worlds-oldest-person-ethel-caterham-dies-117-last-surviving-subject-edward-vii",
+      "titre": "World’s oldest person Ethel Caterham dies at 117, last surviving subject of Edward VII"
+     },
+     {
+      "source": "Japan Times",
+      "url": "https://www.japantimes.co.jp/news/2026/12/12/world/science-health/worlds-oldest-person-dies/",
+      "titre": "World’s oldest person Ethel Caterham dies at 117"
+     }
+    ],
+    "extraits": [
+     "A British great-grandmother who held the record as the world’s oldest person has died aged 117. Ethel Caterham died in her sleep at a care home in Surrey on Thursday morning, according to LongeviQuest, an organisation wh",
+     "The world's oldest person is now 116-year-old Naomi Whitehead, the first American to hold the title in a decade."
+    ],
+    "contexte": "",
+    "recent": "2026-12-12T11:40:00+08:00",
+    "date": "2026-12-12",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait"
+    },
+    "note": 1,
+    "image": "https://www.japantimes.co.jp/japantimes/uploads/images/2026/12/12/thumbs/400x400/578922.jpg",
+    "image_source": "Japan Times",
+    "titre_fr": "La Britannique Ethel Caterham, doyenne de l'humanité, est morte à 117 ans",
+    "en_clair": "La doyenne de l'humanité, la Britannique Ethel Caterham, est morte à 117 ans. Son décès fait passer le titre à une Américaine de 116 ans.",
+    "matiere_modele": "international",
+    "theme_origine": "modele",
+    "theme": "",
+    "theme_v": 3,
+    "importance": "haute",
+    "une": false,
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "importance": 72
+    }
+   },
+   {
+    "id": "maryland-declares-emergency-amid-cyberattack-on-unemployment",
+    "titre": "Maryland Declares Emergency Amid Cyberattack on Unemployment Systems",
+    "domaine": "sciences-environnement",
+    "score": 80.0,
+    "medias": [
+     "Al Jazeera",
+     "Business Insider",
+     "Channel NewsAsia",
+     "Engadget",
+     "Hindustan Times",
+     "New York Times",
+     "The Guardian"
+    ],
+    "liens": [
+     {
+      "source": "New York Times",
+      "url": "https://www.nytimes.com/2026/12/11/business/economy/maryland-unemployment-insurance-cyberattack.html",
+      "titre": "Maryland Declares Emergency Amid Cyberattack on Unemployment Systems"
+     },
+     {
+      "source": "Al Jazeera",
+      "url": "https://www.aljazeera.com/video/newsfeed/2026/12/12/aje-onl-nf_maryland-declares-state-of-emergency-cyberattacks-111226?traffic_source=rss",
+      "titre": "Maryland declares State of Emergency over cyberattacks"
+     },
+     {
+      "source": "Business Insider",
+      "url": "https://www.businessinsider.com/maryland-unemployment-cyberattack-state-of-emergency-wes-moore-2026-12",
+      "titre": "Maryland declares a state of emergency over AI-powered cyberattacks"
+     }
+    ],
+    "extraits": [
+     "The number of states affected grew to at least 25 and some attributed the attacks to artificial intelligence.",
+     "Maryland Governor Wes Moore declared a state of emergency after cyberattacks shut down government sites across the US.",
+     "The Labor Department said attacks on state unemployment systems is an open criminal investigation."
+    ],
+    "contexte": "Le gouverneur du Maryland, Wes Moore, a déclaré l'état d'urgence après des cyberattaques ayant paralysé des sites gouvernementaux. Selon le New York Times, au moins 25 États sont affectés et certaines attaques sont attribuées à l'intelligence artificielle.",
+    "recent": "2026-12-12T03:14:14+00:00",
+    "date": "2026-12-12",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait"
+    },
+    "note": 4,
+    "image": "https://static01.nyt.com/images/2026/12/11/multimedia/11dc-unemployment-cvpj/11dc-unemployment-cvpj-mediumSquareAt3X.jpg",
+    "image_source": "New York Times",
+    "titre_fr": "Le Maryland déclare l'état d'urgence après une cyberattaque contre ses systèmes de chômage",
+    "en_clair": "Le Maryland a déclaré l'état d'urgence après des cyberattaques qui ont paralysé des sites gouvernementaux dans au moins 25 États. Ces attaques, attribuées à l'intelligence artificielle, font l'objet d'une enquête criminelle.",
+    "matiere_modele": "tech-numerique",
+    "theme_origine": "modele",
+    "theme": "",
+    "theme_v": 3,
+    "importance": "haute",
+    "une": false,
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "importance": 28
+    }
+   },
+   {
+    "id": "l-equipe-de-france-herite-de-l-islande-la-jama-que-et-le-cam",
+    "titre": "L’équipe de France hérite de l'Islande, la Jamaïque et le Cameroun lors de la Coupe du monde féminine 2027",
+    "domaine": "sport",
+    "score": 80.0,
+    "medias": [
+     "20 Minutes",
+     "Channel NewsAsia",
+     "Deutsche Welle",
+     "France 24",
+     "France Info",
+     "Le Monde",
+     "NPR",
+     "RFI",
+     "RMC Sport",
+     "RTE"
+    ],
+    "liens": [
+     {
+      "source": "Le Monde",
+      "url": "https://www.lemonde.fr/sport/article/2026/12/11/coupe-du-monde-2027-un-groupe-abordable-pour-les-bleues-qui-affronteront-l-islande-la-jamaique-et-le-cameroun_6820769_3242.html",
+      "titre": "Coupe du monde 2027 : un groupe abordable pour les Bleues, qui affronteront l’Islande, la Jamaïque et le Cameroun"
+     }
+    ],
+    "extraits": [
+     "L’équipe de France féminine de football, qui ne parvient pas à dépasser les quarts de finale depuis plusieurs éditions, a été fixée sur son sort, vendredi 11 décembre, à Rio de Janeiro. Elles seront les favorites du grou"
+    ],
+    "contexte": "",
+    "recent": "2026-12-12T06:06:37+08:00",
+    "date": "2026-12-11",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait"
+    },
+    "note": 2,
+    "image": "https://img.lemde.fr/2026/12/11/263/0/5736/2868/644/322/60/0/e0d347c_ftp-1-izs9hylp1cd4-2026-12-11t171958z-1796583074-up1emcb1c585f-rtrmadp-3-soccer-worldcup-draw.JPG",
+    "image_source": "Le Monde",
+    "titre_fr": "Coupe du monde 2027 : les Bleues affronteront l'Islande, la Jamaïque et le Cameroun",
+    "en_clair": "L'équipe de France féminine de football affrontera l'Islande, la Jamaïque et le Cameroun lors de la Coupe du monde 2027. Ce tirage au sort place les Bleues comme favorites de leur groupe.",
+    "matiere_modele": "sport",
+    "theme": "Football",
+    "theme_origine": "modele",
+    "domaine_revu": true,
+    "importance": "haute",
+    "une": false,
+    "climat_ia": true,
+    "climat": {
+     "sens": "on",
+     "facteur": "avis du modèle",
+     "importance": 40
+    }
+   },
+   {
+    "id": "watch-researcher-tells-bbc-why-he-wanted-to-expose-security-",
+    "titre": "Watch: Researcher tells BBC why he wanted to expose security flaws in immigration systems",
+    "domaine": "sciences-environnement",
+    "score": 77.5,
+    "medias": [
+     "BBC",
+     "Dawn",
+     "Foreign Policy"
+    ],
+    "liens": [
+     {
+      "source": "BBC World",
+      "url": "https://www.bbc.co.uk/news/videos/cw1mdy122vk3o?at_medium=RSS&at_campaign=rss",
+      "titre": "Watch: Researcher tells BBC why he wanted to expose security flaws in immigration systems"
+     },
+     {
+      "source": "Foreign Policy",
+      "url": "https://foreignpolicy.com/2026/12/11/cyberattacks-hacker-zveare-security-immigration-data-breach-nigeria-uk/",
+      "titre": "Hacker Exposes Security Flaws in Six Countries’ Immigration Systems"
+     },
+     {
+      "source": "Dawn (Pakistan)",
+      "url": "https://www.dawn.com/news/2050547/passports-of-british-royals-world-leaders-exposed-in-security-breach-of-six-countries-immigration-systems-researcher",
+      "titre": "Passports of British royals, world leaders exposed in security breach of six countries' immigration systems: researcher"
+     }
+    ],
+    "extraits": [
+     "Cyber-security analyst Eaton Zveare spoke to the BBC's Today programme to explain what he says he uncovered.",
+     "The apparent data breach highlights growing concern over cyber-vulnerabilities in the AI age.",
+     "A US-based hacker has said he breached online immigration systems for six countries, publishing what he said were passport details and visa applications for an array of high-profile figures from OpenAI’s Sam Altman to Br"
+    ],
+    "contexte": "Un analyste en cybersécurité, Eaton Zveare, a expliqué à la BBC avoir découvert des failles dans les systèmes d'immigration de six pays.",
+    "recent": "2026-12-11T21:35:18+00:00",
+    "date": "2026-12-11",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait"
+    },
+    "note": 3,
+    "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/ce22/live/b3ba4080-f551-11f1-a11e-7d1d67700488.jpg",
+    "image_source": "BBC World",
+    "titre_fr": "Un chercheur expose des failles de sécurité dans les systèmes d'immigration de six pays",
+    "en_clair": "Un chercheur en cybersécurité a divulgué des failles dans les systèmes d'immigration de six pays, publiant des données de passeports de personnalités. Cette brèche souligne les vulnérabilités croissantes à l'ère de l'intelligence artificielle.",
+    "matiere_modele": "tech-numerique",
+    "theme_origine": "modele",
+    "theme": "",
+    "theme_v": 3,
+    "importance": "normale",
+    "une": false,
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "importance": 12
+    }
+   },
+   {
+    "id": "who-are-the-leaders-of-germany-s-1st-far-right-state-governm",
+    "titre": "Who Are the Leaders of Germany’s 1st Far-Right State Government Since 1945?",
+    "domaine": "international",
+    "score": 77.5,
+    "medias": [
+     "Deutsche Welle",
+     "New York Times",
+     "The Conversation"
+    ],
+    "liens": [
+     {
+      "source": "The Conversation Europe",
+      "url": "https://theconversation.com/afd-takes-power-in-saxony-anhalt-heres-what-first-far-right-victory-since-1945-means-for-germany-and-europe-298644",
+      "titre": "AfD takes power in Saxony-Anhalt: here’s what first far-right victory since 1945 means for Germany and Europe"
+     },
+     {
+      "source": "New York Times",
+      "url": "https://www.nytimes.com/2026/12/11/world/europe/afd-government-cabinet-ministers.html",
+      "titre": "Who Are the Leaders of Germany’s 1st Far-Right State Government Since 1945?"
+     },
+     {
+      "source": "Deutsche Welle",
+      "url": "https://www.dw.com/en/afd-in-saxony-anhalt-how-far-right-is-the-new-government/a-80183494?maca=en-rss-en-all-1573-rdf",
+      "titre": "AfD in Saxony-Anhalt: How far-right is the new government?"
+     }
+    ],
+    "extraits": [
+     "The election of an Alternative für Deutschland government in Saxony-Anhalt a watershed moment for German politics.",
+     "The Alternative for Germany took power in an eastern state on Tuesday. It has since announced an all-male cabinet and appointed people with both extremist and centrist backgrounds.",
+     "The AfD has appointed an all-male cabinet for Saxony-Anhalt. Several of the new state ministers have neo-Nazi backgrounds or stand accused of having had ties to far-right extremist groups in the past."
+    ],
+    "contexte": "L'AfD a pris le pouvoir en Saxe-Anhalt, premier gouvernement régional d'extrême droite en Allemagne depuis 1945, selon The Conversation.",
+    "recent": "2026-12-11T10:34:23+00:00",
+    "date": "2026-12-11",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait"
+    },
+    "note": 4,
+    "image": "https://static01.nyt.com/images/2026/12/11/multimedia/11int-germany-1-tfbw/11int-germany-1-tfbw-mediumSquareAt3X.jpg",
+    "image_source": "New York Times",
+    "titre_fr": "L'extrême droite prend la tête d'un gouvernement régional en Allemagne pour la première fois depuis 1945",
+    "en_clair": "Le parti Alternative für Deutschland a pris le pouvoir dans l'État de Saxe-Anhalt, une première pour l'extrême droite depuis 1945. Ce gouvernement, composé uniquement d'hommes, comprend des ministres aux passés néonazis.",
+    "matiere_modele": "politique-institutions",
+    "theme": "Extrême droite en Europe",
+    "theme_origine": "modele",
+    "doublon_de": "allemagne-l-afd-a-peine-au-pouvoir-en-saxe-anhalt-attaque-l-",
+    "importance": "haute",
+    "une": false
+   },
+   {
+    "id": "tropical-cyclone-in-indian-ocean-makes-meteorological-histor",
+    "titre": "Tropical cyclone in Indian Ocean makes meteorological history",
+    "domaine": "sciences-environnement",
+    "score": 75.0,
+    "medias": [
+     "BBC",
+     "Scientific American",
+     "The Guardian"
+    ],
+    "liens": [
+     {
+      "source": "BBC",
+      "url": "https://www.bbc.co.uk/weather/videos/c65y1eem8r75o?at_medium=RSS&at_campaign=rss",
+      "titre": "Rare twin tropical cyclones in the Indian Ocean"
+     },
+     {
+      "source": "The Guardian",
+      "url": "https://www.theguardian.com/environment/2026/dec/11/tropical-cyclone-bertrand-meteorological-history",
+      "titre": "Tropical cyclone in Indian Ocean makes meteorological history"
+     }
+    ],
+    "extraits": [
+     "Rare twin tropical cyclones have formed in the Indian Ocean as Tomasz Schafernaker explains.",
+     "Bertrand sets record after intensifying in close proximity to equator despite Coriolis effect. Plus, abnormal heat in Asia Tropical Cyclone Bertrand has emerged as something of a meteorological oddity in the Indian Ocean"
+    ],
+    "contexte": "Le cyclone tropical Bertrand a été qualifié d'« anomalie météorologique » par The Guardian après s'être intensifié à proximité de l'équateur malgré l'effet Coriolis.",
+    "recent": "2026-12-11T09:37:53+00:00",
+    "date": "2026-12-11",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait"
+    },
+    "note": 3,
+    "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/208d/live/a54c2540-f3e4-11f1-bdba-ebb1423ae681.jpg",
+    "image_source": "BBC",
+    "titre_fr": "Des cyclones tropicaux jumeaux et rares dans l'océan Indien",
+    "en_clair": "Deux cyclones tropicaux jumeaux et rares se sont formés dans l'océan Indien. L'un d'eux a battu un record en s'intensifiant près de l'équateur malgré l'effet Coriolis.",
+    "matiere_modele": "sciences-environnement",
+    "theme": "Climat et météo",
+    "theme_origine": "modele",
+    "importance": "normale",
+    "une": false,
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "importance": 12
+    }
+   },
+   {
+    "id": "anthony-joshua-defeats-tyson-fury-by-decision-in-a-heavyweig",
+    "titre": "Anthony Joshua defeats Tyson Fury by decision in a heavyweight boxing fight",
+    "domaine": "sport",
+    "score": 73.3,
+    "medias": [
+     "Al Jazeera",
+     "Channel NewsAsia",
+     "Stuff",
+     "Sydney Morning Herald",
+     "TechRadar"
+    ],
+    "liens": [
+     {
+      "source": "Al Jazeera",
+      "url": "https://www.aljazeera.com/sports/2026/12/12/anthony-joshua-defeats-tyson-fury-by-decision-in-a-heavyweight-boxing-fight?traffic_source=rss",
+      "titre": "Anthony Joshua defeats Tyson Fury by decision in a heavyweight boxing fight"
+     },
+     {
+      "source": "Al Jazeera",
+      "url": "https://www.aljazeera.com/sports/liveblog/2026/12/11/tyson-fury-vs-anthony-joshua-live-heavyweight-boxing-bout?traffic_source=rss",
+      "titre": "Anthony Joshua defeats Tyson Fury: WBA Heavyweight boxing fight – updates"
+     },
+     {
+      "source": "TechRadar",
+      "url": "https://www.techradar.com/entertainment/boxing/watch-tyson-fury-vs-anthony-joshua-live-stream",
+      "titre": "How to watch Fury vs Joshua: Live Streams, Schedule, Ring Walks and Preview for World Heavyweight Boxing Fight"
+     }
+    ],
+    "extraits": [
+     "Joshua beat Fury 114-114, 116-112 and 116-112 to win the vacant WBA belt and become a three-time world champion.",
+     "All our updates as Anthony Joshua defeats Tyson Fury by majority decision to win the all-British fight in Cardiff.",
+     "How to watch Fury vs Joshua live as Britain’s biggest boxing rivals finally fight, for the WBA world heavyweight title, at Cardiff’s Principality Stadium."
+    ],
+    "contexte": "",
+    "recent": "2026-12-12T03:37:10+00:00",
+    "date": "2026-12-12",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait"
+    },
+    "note": 2,
+    "image": "https://cdn.mos.cms.futurecdn.net/De96ZY66sqDWCRdZzQTzCX-1920-80.jpg",
+    "image_source": "TechRadar",
+    "titre_fr": "Anthony Joshua bat Tyson Fury par décision et devient champion du monde des poids lourds",
+    "en_clair": "Anthony Joshua a battu Tyson Fury par décision majoritaire pour remporter la ceinture WBA des poids lourds. Il devient champion du monde pour la troisième fois de sa carrière.",
+    "matiere_modele": "sport",
+    "theme": "Autres sports",
+    "theme_origine": "modele",
+    "domaine_revu": true,
+    "importance": "normale",
+    "une": false,
+    "climat_ia": true,
+    "climat": {
+     "sens": "on",
+     "facteur": "avis du modèle",
+     "importance": 20
+    }
+   },
+   {
+    "id": "l-iconique-revenge-dress-de-la-princesse-diana-bient-t-expos",
+    "titre": "L'iconique \"revenge dress\" de la princesse Diana bientôt exposée à Paris",
+    "domaine": "culture-divertissement",
+    "score": 73.3,
+    "medias": [
+     "BBC",
+     "France 24",
+     "NPR",
+     "The Globe and Mail",
+     "The Guardian"
+    ],
+    "liens": [
+     {
+      "source": "France 24",
+      "url": "https://www.france24.com/fr/vid%C3%A9o/20261209-la-mythique-revenge-dress-de-la-princesse-diana-aux-ench%C3%A8res",
+      "titre": "La mythique \"Revenge dress\" de la princesse Diana aux enchères"
+     },
+     {
+      "source": "BBC World",
+      "url": "https://www.bbc.co.uk/news/articles/c3x29kng1j7vo?at_medium=RSS&at_campaign=rss",
+      "titre": "Buyer of Princess Diana's $5.8m 'revenge dress' revealed"
+     },
+     {
+      "source": "The Guardian",
+      "url": "https://www.theguardian.com/uk-news/2026/dec/10/diana-revenge-dress-buyer-revealed",
+      "titre": "Buyer of Diana’s ‘revenge dress’ that sold at auction for $5.8m revealed"
+     }
+    ],
+    "extraits": [
+     "Parmi les tenues les plus iconiques de Lady Diana, la célèbre « Revenge Dress » s’apprête à changer de mains. Portée en 1994, le soir même où le prince Charles reconnaissait publiquement son infidélité, cette robe devenu",
+     "The buyer plans to display the iconic dress that Princess Diana wore in 1994 as part of an exhibit in Paris next summer.",
+     "‘I know what I’m buying,’ says owner of Museo de la Moda, a fashion museum in Santiago, Chile, that acquired garment The buyer of the $5.8m (£4.4m) “ revenge dress ” worn by Diana, Princess of Wales, has been revealed as"
+    ],
+    "contexte": "",
+    "recent": "2026-12-11T09:06:49+00:00",
+    "date": "2026-12-11",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait"
+    },
+    "note": 1,
+    "image": "https://s.france24.com/media/display/2eec9872-f3bb-11f1-8886-7347ce762d59/w:1024/p:16x9/FR-20261209-082544-082659-CS.jpg",
+    "image_source": "France 24",
+    "titre_fr": "La célèbre « revenge dress » de la princesse Diana bientôt exposée à Paris",
+    "en_clair": "La robe iconique portée par la princesse Diana en 1994 a été vendue aux enchères pour 5,8 millions de dollars. L'acheteur, un musée de la mode chilien, prévoit de l'exposer à Paris l'été prochain.",
+    "matiere_modele": "culture-divertissement",
+    "theme_origine": "modele",
+    "domaine_revu": true,
+    "theme": "",
+    "theme_v": 3,
+    "importance": "normale",
+    "une": false,
+    "climat_ia": true,
+    "climat": {
+     "sens": "on",
+     "facteur": "avis du modèle",
+     "importance": 20
+    }
+   },
+   {
+    "id": "vladimir-poutine-propose-deux-courtes-treves-pendant-les-fet",
+    "titre": "Vladimir Poutine propose deux courtes trêves pendant les fêtes de fin d’année, Volodymyr Zelensky «prêt» à accepter",
+    "domaine": "international",
+    "score": 73.0,
+    "medias": [
+     "20 Minutes",
+     "Al Jazeera",
+     "Deutsche Welle",
+     "Euronews",
+     "Financial Times",
+     "France 24",
+     "France Info",
+     "Hindustan Times",
+     "Japan Times",
+     "Korea Times",
+     "Kyiv Independent",
+     "Libération",
+     "NDTV",
+     "New York Times",
+     "RFI",
+     "South China Morning Post",
+     "Straits Times",
+     "The Globe and Mail",
+     "Wall Street Journal",
+     "Washington Post"
+    ],
+    "liens": [
+     {
+      "source": "New York Times",
+      "url": "https://www.nytimes.com/2026/12/11/world/europe/trump-putin-russian-journalist-ceasefire.html",
+      "titre": "Trump and Putin Announce Holiday Cease-Fire in Ukraine War"
+     },
+     {
+      "source": "Washington Post",
+      "url": "https://www.washingtonpost.com/world/2026/12/11/russia-agrees-holiday-ceasefire-ukraine-after-trump-putin-call/",
+      "titre": "Russia agrees to holiday ceasefire in Ukraine after Trump-Putin call"
+     },
+     {
+      "source": "Al Jazeera",
+      "url": "https://www.aljazeera.com/news/2026/12/11/putin-and-zelenskyy-support-proposal-for-russia-ukraine-holiday-ceasefire?traffic_source=rss",
+      "titre": "Putin and Zelenskyy support proposal for Russia-Ukraine holiday ceasefire"
+     }
+    ],
+    "extraits": [
+     "The Kremlin and President Trump also announced a temporary holiday cease-fire in Ukraine and details of a large prisoner swap. Ukraine’s president, Volodymyr Zelensky, said he supports the pause in fighting.",
+     "Ukrainian President Volodymyr Zelensky confirmed a temporary ceasefire and a prisoner exchange after his own call with President Donald Trump on Friday.",
+     "US President Trump says temporary ceasefires to be held over the New Year and Orthodox Christmas holidays."
+    ],
+    "contexte": "Donald Trump a annoncé le 11 décembre que Vladimir Poutine avait accepté deux trêves de fin d'année en Ukraine, ainsi qu'un échange de milliers de prisonniers russes et ukrainiens, selon le New York Times et le South China Morning Post.",
+    "recent": "2026-12-12T03:57:03+00:00",
+    "date": "2026-12-12",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait"
+    },
+    "note": 5,
+    "image": "https://static01.nyt.com/images/2026/12/11/multimedia/11int-putin-trump-jhkl/11int-putin-trump-jhkl-mediumSquareAt3X.jpg",
+    "image_source": "New York Times",
+    "titre_fr": "Poutine et Zelensky acceptent une trêve de Noël en Ukraine après un appel avec Trump",
+    "en_clair": "Vladimir Poutine et Volodymyr Zelensky ont accepté une trêve temporaire pendant les fêtes de fin d'année en Ukraine. Un échange de prisonniers est également prévu dans le cadre de cet accord.",
+    "matiere_modele": "international",
+    "theme": "Ukraine et Russie",
+    "theme_origine": "modele",
+    "importance": "haute",
+    "une": false,
+    "climat_ia": true,
+    "climat": {
+     "sens": "on",
+     "facteur": "avis du modèle",
+     "importance": 80
+    }
+   },
+   {
+    "id": "netanyahu-ousted-as-israeli-prime-minister-as-lawmakers-back",
+    "titre": "Netanyahu ousted as Israeli prime minister as lawmakers back Gadi Eisenkot",
+    "domaine": "international",
+    "score": 73.0,
+    "medias": [
+     "Axios",
+     "Euronews",
+     "Haaretz",
+     "Hindustan Times",
+     "New York Times",
+     "The Globe and Mail",
+     "The Hindu",
+     "Washington Post"
+    ],
+    "liens": [
+     {
+      "source": "Euronews",
+      "url": "https://www.euronews.com/2026/12/11/we-can-breathe-israelis-celebrate-in-tel-aviv-as-eisenkot-sworn-in-as-prime-minister",
+      "titre": "'We can breathe': Israelis celebrate in Tel Aviv as Eisenkot sworn in as prime minister"
+     },
+     {
+      "source": "New York Times",
+      "url": "https://www.nytimes.com/2026/12/11/world/middleeast/israel-new-prime-minister-gadi-eisenkot.html",
+      "titre": "Eisenkot, Israel’s New Prime Minister, Faces Pressure to Change Course Quickly"
+     },
+     {
+      "source": "Washington Post",
+      "url": "https://www.washingtonpost.com/world/2026/12/11/israels-new-prime-minister-challenge-is-just-beginning/",
+      "titre": "For Israel’s new prime minister, the challenge is just beginning"
+     }
+    ],
+    "extraits": [
+     "Hundreds of Israelis gathered in Tel Aviv to celebrate as former general Gadi Eisenkot was sworn in as the country's new prime minister. Activists and demonstrators welcomed the end of Benjamin Netanyahu's time in office",
+     "The new prime minister’s coalition could prove fragile as pressure builds to change policy toward Palestinians and repair the country’s image.",
+     "To win back overseas support, Gadi Eisenkot will have to show progress toward peace in the West Bank, Gaza and Iran — steps likely to draw an outcry from Benjamin Netanyahu and his conservative base."
+    ],
+    "contexte": "Gadi Eisenkot, ancien chef militaire, a été investi Premier ministre d'Israël par 58 voix contre 50, avec 12 abstentions ou absents, selon The Hindu.",
+    "recent": "2026-12-12T00:13:24+05:30",
+    "date": "2026-12-11",
+    "couverture": {
+     "etat": "file",
+     "date": null,
+     "titre": "Gadi Eisenkot remplace Netanyahu : Israël peut-il changer de cap sur Gaza et la Cisjordanie ?"
+    },
+    "note": 5,
+    "image": "https://static01.nyt.com/images/2026/12/11/multimedia/11int-israel-eisenkot-issues-01-kwft/11int-israel-eisenkot-issues-01-kwft-mediumSquareAt3X.jpg",
+    "image_source": "New York Times",
+    "titre_fr": "Netanyahou destitué : Gadi Eisenkot devient le nouveau Premier ministre israélien",
+    "en_clair": "Le Premier ministre israélien Benjamin Netanyahou a été destitué et remplacé par l'ancien général Gadi Eisenkot. Le nouveau chef de gouvernement doit faire face à des pressions pour changer de politique envers les Palestiniens.",
+    "matiere_modele": "politique-institutions",
+    "theme": "Proche-Orient",
+    "theme_origine": "modele",
+    "doublon_de": "qu-adviendra-t-il-de-netanyahou-maintenant-qu-eisenkot-devie",
+    "importance": "haute",
+    "une": false
+   },
+   {
+    "id": "tesla-offre-un-enorme-cadeau-de-noel-a-ses-conducteurs-avec-",
+    "titre": "Tesla offre un énorme cadeau de Noël à ses conducteurs avec sa mise à jour de fin d’année",
+    "domaine": "economie-entreprises",
+    "score": 72.5,
+    "medias": [
+     "Challenges",
+     "Journal du Geek",
+     "Le Monde"
+    ],
+    "liens": [
+     {
+      "source": "Journal du Geek",
+      "url": "https://www.journaldugeek.com/2026/12/11/tesla-offre-un-enorme-cadeau-de-noel-a-ses-conducteurs-avec-cette-enorme-mise-a-jour-de-fin-dannee/",
+      "titre": "Tesla offre un énorme cadeau de Noël à ses conducteurs avec sa mise à jour de fin d’année"
+     }
+    ],
+    "extraits": [
+     "Tesla a commencé à déployer sa traditionnelle mise à jour de fin d'année, la version 2026.44.25.5, avec la conduite assistée FSD v15, un mode Père Noël, un nouveau jeu et l'arrivée de Grok sur les anciennes Model 3 et Mo"
+    ],
+    "contexte": "",
+    "recent": "2026-12-11T15:33:55+00:00",
+    "date": "2026-12-11",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait"
+    },
+    "note": 1,
+    "image": "https://www.journaldugeek.com/app/uploads/2026/12/Gemini_Generated_Image_5dkkhx5dkkhx5dkk-1280x853.jpeg",
+    "image_source": "Journal du Geek",
+    "titre_fr": "Tesla offre une grosse mise à jour de Noël avec conduite assistée et mode Père Noël",
+    "en_clair": "Tesla a déployé sa mise à jour de fin d'année, incluant la conduite assistée FSD v15 et un mode Père Noël. Cette mise à jour apporte aussi un nouveau jeu et l'assistant Grok aux anciens modèles.",
+    "matiere_modele": "tech-numerique",
+    "theme_origine": "modele",
+    "theme": "",
+    "theme_v": 3,
+    "importance": "normale",
+    "une": false,
+    "climat_ia": true,
+    "climat": {
+     "sens": "on",
+     "facteur": "avis du modèle",
+     "importance": 12
+    }
+   },
+   {
+    "id": "punch-the-monkey-who-captured-hearts-around-the-world-dies-i",
+    "titre": "Punch the monkey, who captured hearts around the world, dies in Japan",
+    "domaine": "culture-divertissement",
+    "score": 70.8,
+    "medias": [
+     "BBC",
+     "Business Insider",
+     "The Guardian",
+     "The Hindu",
+     "Washington Post"
+    ],
+    "liens": [
+     {
+      "source": "BBC World",
+      "url": "https://www.bbc.co.uk/news/articles/c3y0x4zqzrplo?at_medium=RSS&at_campaign=rss",
+      "titre": "Punch, the internet-famous monkey, dies aged one at Japanese zoo"
+     },
+     {
+      "source": "BBC",
+      "url": "https://www.bbc.co.uk/news/videos/c69w929ynr79o?at_medium=RSS&at_campaign=rss",
+      "titre": "Viral star Punch, the Japanese baby monkey, dies"
+     },
+     {
+      "source": "The Guardian",
+      "url": "https://www.theguardian.com/world/2026/dec/11/punch-the-monkey-dies-japan",
+      "titre": "Punch the monkey, who won hearts for bonding with cuddly toy, dies in Japan"
+     }
+    ],
+    "extraits": [
+     "The macaque went viral online after being spotted hugging a stuffed toy given to him as a substitute for his mother.",
+     "A Japanese macaque monkey that captured the hearts of millions after being abandoned by his mother has died, the zoo where he was kept has announced.",
+     "Zoo says one-year-old macaque died next to his beloved orangutan plushie after falling ill this week A young macaque whose friendship with a cuddly toy stole the hearts of animal lovers around the world has died, accordi"
+    ],
+    "contexte": "",
+    "recent": "2026-12-11T15:20:59+00:00",
+    "date": "2026-12-11",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait"
+    },
+    "note": 1,
+    "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/c147/live/8dc50080-f56b-11f1-a11e-7d1d67700488.jpg",
+    "image_source": "BBC World",
+    "titre_fr": "Punch, le singe devenu star sur Internet pour son amour d'une peluche, est mort",
+    "en_clair": "Punch, un jeune macaque japonais devenu viral pour avoir adopté une peluche, est mort à l'âge d'un an. Le zoo a annoncé qu'il est décédé à côté de son jouet préféré après être tombé malade.",
+    "matiere_modele": "international",
+    "theme_origine": "modele",
+    "domaine_revu": true,
+    "theme": "",
+    "theme_v": 3,
+    "importance": "normale",
+    "une": false,
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "importance": 20
+    }
+   },
+   {
+    "id": "eisenkot-under-pressure-after-forming-coalition-government",
+    "titre": "Eisenkot under pressure after forming coalition government",
+    "domaine": "international",
+    "score": 70.5,
+    "medias": [
+     "ABC Australie",
+     "Foreign Policy",
+     "The Globe and Mail"
+    ],
+    "liens": [
+     {
+      "source": "Foreign Policy",
+      "url": "https://foreignpolicy.com/2026/12/10/israel-eisenkot-coalition-government-netanyahu-knesset-vote/",
+      "titre": "Eisenkot Forms New Coalition Government in Israel"
+     },
+     {
+      "source": "ABC Australie",
+      "url": "https://www.abc.net.au/news/2026-12-12/gadi-eisenkot-first-day-as-prime-minister-israel/107492216",
+      "titre": "Eisenkot under pressure after forming coalition government"
+     },
+     {
+      "source": "The Globe and Mail (Canada)",
+      "url": "https://www.theglobeandmail.com/world/video-israeli-parliament-set-to-vote-on-eisenkot-coalition-government/",
+      "titre": "Israeli parliament set to vote on Eisenkot coalition government"
+     }
+    ],
+    "extraits": [
+     "Ousting Netanyahu could mark a turning point for the increasingly isolated country.",
+     "New Israeli Prime Minister Gadi Eisenkot has had a busy first day in the job but is already under pressure to deliver on election promises.",
+     "Israel’s parliament is set to vote Thursday evening on whether to approve a coalition government proposed by opposition leader Gadi Eisenkot, a move that could end Benjamin Netanyahu’s long tenure as prime minister. If a"
+    ],
+    "contexte": "",
+    "recent": "2026-12-11T21:09:34+00:00",
+    "date": "2026-12-11",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait"
+    },
+    "note": 4,
+    "image": "https://foreignpolicy.com/wp-content/uploads/2026/12/EisenkotIsrael-GettyImages-2308585772.jpg",
+    "image_source": "Foreign Policy",
+    "titre_fr": "Eisenkot forme un gouvernement de coalition en Israël",
+    "en_clair": "Gadi Eisenkot a formé un nouveau gouvernement de coalition en Israël. Ce changement pourrait marquer un tournant pour le pays après le long mandat de Benjamin Netanyahu.",
+    "matiere_modele": "international",
+    "theme": "Proche-Orient",
+    "theme_origine": "modele",
+    "doublon_de": "qu-adviendra-t-il-de-netanyahou-maintenant-qu-eisenkot-devie",
+    "importance": "haute",
+    "une": false
+   },
+   {
+    "id": "california-county-tells-homeowner-to-shut-public-access-to-p",
+    "titre": "California county tells homeowner to shut public access to popular Christmas display",
+    "domaine": "international",
+    "score": 68.3,
+    "medias": [
+     "OpenAI News",
+     "Times of India"
+    ],
+    "liens": [
+     {
+      "source": "OpenAI News",
+      "url": "https://openai.com/index/expanding-ai-access-california-government",
+      "titre": "Expanding AI access for California’s public servants"
+     },
+     {
+      "source": "Times of India",
+      "url": "https://timesofindia.indiatimes.com/world/us/a-california-homeowner-turned-his-one-acre-property-into-a-christmas-attraction-for-local-families-county-officials-now-say-visitors-must-stay-off-the-property-following-complaints-about-the-popular-display/articleshow/136646323.cms",
+      "titre": "California county tells homeowner to shut public access to popular Christmas display"
+     }
+    ],
+    "extraits": [
+     "Eligible California state and local agencies can get ChatGPT Enterprise with no monthly platform fee per user and 50% off usage. Learn how to request a quote.",
+     "This holiday season, the beloved Christmas light show at Sequoia Drive is under new restrictions due to neighbor complaints. Families can only enjoy the dazzling display from their vehicles, as walking through the ground"
+    ],
+    "contexte": "",
+    "recent": "2026-12-12T09:02:25+05:30",
+    "date": "2026-12-12",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait"
+    },
+    "note": 1,
+    "image": "https://static.toiimg.com/photo/msid-136646515,imgsize-171264.cms",
+    "image_source": "Times of India",
+    "titre_fr": "Un comté californien ordonne à un propriétaire de fermer l'accès public à son décor de Noël",
+    "domaine_revu": true,
+    "theme": "",
+    "theme_origine": "modele",
+    "theme_v": 3,
+    "importance": "normale",
+    "une": false,
+    "en_clair": "Eligible California state and local agencies can get ChatGPT Enterprise with no monthly platform fee per user and 50% off usage. Learn how to request a quote.",
+    "resume_source": true
+   },
+   {
+    "id": "gotye-sues-doechii-for-15-million-over-sample-use-in-grammy-",
+    "titre": "Gotye sues Doechii for $15 million over sample use in Grammy-winning hit Anxiety",
+    "domaine": "culture-divertissement",
+    "score": 68.3,
+    "medias": [
+     "ABC Australie",
+     "Pitchfork",
+     "Rolling Stone",
+     "Sydney Morning Herald",
+     "Variety"
+    ],
+    "liens": [
+     {
+      "source": "Variety",
+      "url": "https://variety.com/2026/music/news/gotye-sues-doechii-10-million-anxiety-copyright-dispute-1236972839/",
+      "titre": "Gotye Sues Doechii for $10 Million Over ‘Somebody That I Used to Know’ Sample in ‘Anxiety’: I’ve ‘Not Received a Single Dollar’"
+     },
+     {
+      "source": "Rolling Stone",
+      "url": "https://www.rollingstone.com/music/music-news/doechii-anxiety-lawsuit-gotye-sample-1235674684/",
+      "titre": "Gotye Sues Doechii in $10 Million Lawsuit Over Alleged Unauthorized ‘Anxiety’ Sample"
+     },
+     {
+      "source": "Pitchfork",
+      "url": "https://pitchfork.com/story/gotye-seeks-dollar10-million-from-doechii-over-anxiety-sample/",
+      "titre": "Gotye Sues Doechii for $10 Million Over “Anxiety” Sample"
+     }
+    ],
+    "extraits": [
+     "Singer-songwriter Gotye has filed a $10 million copyright lawsuit against rapper Doechii, claiming he hasn’t received a “single dollar” for sampling his 2011 hit “Somebody That I Used to Know” in her smash “Anxiety.” In",
+     "The lawsuit claims Doechii and her label haven’t paid for the “extensive” use of “Somebody That I Used to Know” in her 2025 smash hit",
+     "In a new lawsuit, the Dutch singer claims he has “not received a single dollar” from Doechii’s hit"
+    ],
+    "contexte": "Le chanteur Gotye a déposé une plainte fédérale pour violation de droit d'auteur contre la rappeuse Doechii, affirmant n'avoir « pas reçu un seul dollar » pour l'usage de « Somebody That I Used to Know » (2011) dans le titre « Anxiety » (2025).",
+    "recent": "2026-12-12T13:49:02+11:00",
+    "date": "2026-12-12",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait"
+    },
+    "note": 2,
+    "image": "https://variety.com/wp-content/uploads/2026/12/doechii-gotye.jpg",
+    "image_source": "Variety",
+    "titre_fr": "Gotye poursuit Doechii pour 10 millions de dollars pour un sample non autorisé",
+    "en_clair": "Le chanteur Gotye a intenté un procès de 10 millions de dollars contre la rappeuse Doechii pour l'utilisation non autorisée d'un sample. Il affirme n'avoir reçu aucun dollar pour l'exploitation de ce morceau.",
+    "matiere_modele": "culture-divertissement",
+    "theme": "Musique",
+    "theme_origine": "modele",
+    "domaine_revu": true,
+    "importance": "normale",
+    "une": false,
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "importance": 20
+    }
+   },
+   {
+    "id": "modi-kicks-off-trip-to-repair-canada-ties-boost-trade-with-t",
+    "titre": "Modi kicks off trip to repair Canada ties, boost trade with Toronto mega rally",
+    "domaine": "international",
+    "score": 68.3,
+    "medias": [
+     "Straits Times",
+     "The Interpreter"
+    ],
+    "liens": [
+     {
+      "source": "Straits Times",
+      "url": "https://www.straitstimes.com/world/modi-kicks-off-trip-to-repair-canada-ties-boost-trade-with-toronto-mega-rally",
+      "titre": "Modi kicks off trip to repair Canada ties, boost trade with Toronto mega rally"
+     },
+     {
+      "source": "The Interpreter (Lowy)",
+      "url": "https://www.lowyinstitute.org/the-interpreter/modi-in-canada-trade-warms-trust-lags",
+      "titre": "Modi in Canada: trade warms, trust lags"
+     }
+    ],
+    "extraits": [
+     "Modi’s two-day trip is his first bilateral visit to Canada in 11 years and follows Carney’s travels to India in 2026.",
+     "Rebuilding strained ties will take more than prime ministerial visits – but it is a start."
+    ],
+    "contexte": "Le Premier ministre indien Narendra Modi a entamé une visite de deux jours au Canada, sa première visite bilatérale dans le pays en onze ans, selon le Straits Times.",
+    "recent": "2026-12-12T10:20:00+08:00",
+    "date": "2026-12-12",
+    "couverture": {
+     "etat": "non",
+     "raison": "stock"
+    },
+    "note": 3,
+    "image": "https://cdn.sanity.io/images/5dcouzig/production/cc9901b34b946537c53a3ef88bf15893abfcc0cc-6780x4090.jpg?rect=0,265,6780,3560&w=1200&h=630&fm=webp&q=85&fit=crop",
+    "image_source": "The Interpreter (Lowy)",
+    "titre_fr": "Modi entame un voyage pour réparer les liens avec le Canada et stimuler le commerce",
+    "en_clair": "Le Premier ministre indien Modi a entamé une visite au Canada, sa première en 11 ans. Ce déplacement vise à rétablir des relations tendues et à renforcer les échanges commerciaux.",
+    "matiere_modele": "international",
+    "theme_origine": "modele",
+    "theme": "",
+    "theme_v": 3,
+    "doublon_de": "modi-heads-to-europe-canada-for-mega-trade-deals-under-trump",
+    "importance": "normale",
+    "une": false
+   },
+   {
+    "id": "us-lawmakers-block-controversial-white-house-science-overhau",
+    "titre": "US lawmakers block controversial White House science overhaul",
+    "domaine": "sciences-environnement",
+    "score": 68.3,
+    "medias": [
+     "Axios",
+     "Nature"
+    ],
+    "liens": [
+     {
+      "source": "Nature",
+      "url": "https://www.nature.com/articles/d41586-026-04068-x",
+      "titre": "US lawmakers block controversial White House science overhaul"
+     },
+     {
+      "source": "Axios",
+      "url": "https://www.axios.com/2026/12/10/women-contenders-president-2028",
+      "titre": "The shrinking field of women White House contenders"
+     }
+    ],
+    "extraits": [
+     "A record half-dozen women sought the Democratic nomination for president in 2020. For 2028, it's looking like the number could be zero. Why it matters: With New York Rep. Alexandria Ocasio-Cortez forgoing a White House b"
+    ],
+    "contexte": "Des parlementaires américains ont bloqué une réforme controversée de l'organisation scientifique voulue par la Maison-Blanche, selon Nature et Axios. Les articles fournis ne détaillent ni le contenu de la réforme ni les modalités du blocage.",
+    "recent": "2026-12-12T00:00:00+00:00",
+    "date": "2026-12-12",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait"
+    },
+    "note": 3,
+    "image": "https://images.axios.com/HphHFbRPGeW8CA3y8QoczQWKqcg=/0x0:1920x1080/1366x768/2026/12/09/1796846561768.jpeg",
+    "image_source": "Axios",
+    "titre_fr": "Des parlementaires américains bloquent une réorganisation controversée de la science à la Maison-Blanche",
+    "theme": "Trump et États-Unis",
+    "theme_origine": "modele",
+    "theme_v": 3,
+    "importance": "normale",
+    "une": false,
+    "en_clair": "A record half-dozen women sought the Democratic nomination for president in 2020. For 2028, it's looking like the number could be zero. Why it matters: With New York Rep.",
+    "resume_source": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "bloque",
+     "importance": 8
+    }
+   },
+   {
+    "id": "the-new-us-congress-will-continue-the-washington-consensus-o",
+    "titre": "The New US Congress Will Continue the Washington Consensus on China",
+    "domaine": "international",
+    "score": 68.3,
+    "medias": [
+     "South China Morning Post",
+     "The Diplomat"
+    ],
+    "liens": [
+     {
+      "source": "South China Morning Post",
+      "url": "https://www.scmp.com/opinion/world-opinion/article/3377621/how-congress-overplaying-washingtons-hand-us-china-tech-war",
+      "titre": "How Congress is overplaying Washington’s hand in US-China tech war"
+     },
+     {
+      "source": "The Diplomat",
+      "url": "https://thediplomat.com/2026/12/the-new-us-congress-will-continue-the-washington-consensus-on-china/",
+      "titre": "The New US Congress Will Continue the Washington Consensus on China"
+     }
+    ],
+    "extraits": [
+     "The Group of 20 summit in Miami early next week is sandwiched between Capitol Hill hearings that have implications for US-China relations, with Nvidia CEO Jensen Huang testifying yet again this week and Commerce Secretar",
+     "The Washington Consensus has faced its most serious challenge during Trump’s second term. The incoming Democratic-controlled Congress will demand a more proactive response."
+    ],
+    "contexte": "Le nouveau Congrès américain, à majorité démocrate selon The Diplomat, devrait maintenir le « consensus de Washington » sur la Chine tout en exigeant une réponse plus proactive, alors que ce consensus a été mis à l'épreuve sous le second mandat de Trump.",
+    "recent": "2026-12-11T21:30:06+00:00",
+    "date": "2026-12-11",
+    "couverture": {
+     "etat": "non",
+     "raison": "stock"
+    },
+    "note": 3,
+    "image": "https://images.thediplomat.com/v1/td-list-l-2/2025/09/thediplomat_2025-09-22-170709.jpg",
+    "image_source": "The Diplomat",
+    "titre_fr": "Le nouveau Congrès américain maintiendra le consensus de Washington sur la Chine",
+    "en_clair": "Le nouveau Congrès américain, contrôlé par les démocrates, continuera d'appliquer le consensus de Washington vis-à-vis de la Chine. Cette continuité confirme la ligne politique américaine envers Pékin.",
+    "matiere_modele": "international",
+    "theme": "Trump et États-Unis",
+    "theme_origine": "modele",
+    "importance": "normale",
+    "une": false,
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "importance": 8
+    }
+   },
+   {
+    "id": "why-was-bougainville-s-bid-for-independence-rejected-by-the-",
+    "titre": "Why Was Bougainville’s Bid for Independence Rejected by the PNG Parliament?",
+    "domaine": "international",
+    "score": 68.3,
+    "medias": [
+     "The Diplomat",
+     "The Interpreter"
+    ],
+    "liens": [
+     {
+      "source": "The Interpreter (Lowy)",
+      "url": "https://www.lowyinstitute.org/the-interpreter/bougainville-independence-parliament-says-no-marape-says-not-yet",
+      "titre": "Bougainville independence: PNG parliament says no, Marape says not yet"
+     },
+     {
+      "source": "The Diplomat",
+      "url": "https://thediplomat.com/2026/12/why-was-bougainvilles-bid-for-independence-rejected-by-the-png-parliament/",
+      "titre": "Why Was Bougainville’s Bid for Independence Rejected by the PNG Parliament?"
+     }
+    ],
+    "extraits": [
+     "A lopsided vote against independence masks a deeper truth: more than 20% of MPs still backed Bougainville’s bid for statehood.",
+     "Port Moresby is clearly reluctant to allow Bougainville independence, but isn’t keen on seeing a resumption of conflict over the matter either."
+    ],
+    "contexte": "Le Parlement de Papouasie-Nouvelle-Guinée a rejeté la demande d'indépendance de Bougainville par un vote très déséquilibré, selon The Interpreter (Lowy), qui précise que plus de 20 % des députés ont tout de même soutenu la demande.",
+    "recent": "2026-12-11T22:33:00+09:00",
+    "date": "2026-12-11",
+    "couverture": {
+     "etat": "non",
+     "raison": "stock"
+    },
+    "note": 3,
+    "image": "https://cdn.sanity.io/images/5dcouzig/production/fcec718ae04ca20444663e452002e79824f78dc9-4332x2888.jpg?rect=0,307,4332,2274&w=1200&h=630&fm=webp&q=85&fit=crop",
+    "image_source": "The Interpreter (Lowy)",
+    "titre_fr": "La demande d'indépendance de Bougainville rejetée par le Parlement papou",
+    "en_clair": "Le Parlement de Papouasie-Nouvelle-Guinée a rejeté la demande d'indépendance de Bougainville. Port Moresby reste réticent à accorder l'indépendance mais veut éviter un retour des violences.",
+    "matiere_modele": "international",
+    "theme_origine": "modele",
+    "theme": "",
+    "theme_v": 3,
+    "importance": "normale",
+    "une": false,
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "importance": 8
+    }
+   },
+   {
+    "id": "dr-congo-s-worst-ebola-outbreak-surpasses-13-000-confirmed-c",
+    "titre": "DR Congo's worst Ebola outbreak surpasses 13,000 confirmed cases",
+    "domaine": "sciences-environnement",
+    "score": 68.3,
+    "medias": [
+     "Deutsche Welle",
+     "Nations unies"
+    ],
+    "liens": [
+     {
+      "source": "Deutsche Welle",
+      "url": "https://www.dw.com/en/dr-congo-s-worst-ebola-outbreak-surpasses-13-000-confirmed-cases/a-80199445?maca=en-rss-en-all-1573-rdf",
+      "titre": "DR Congo's worst Ebola outbreak surpasses 13,000 confirmed cases"
+     },
+     {
+      "source": "Nations unies (en)",
+      "url": "https://news.un.org/feed/view/en/story/2026/12/1168991",
+      "titre": "DR Congo: Ebola cases top 13,000 as fighting hampers response"
+     }
+    ],
+    "extraits": [
+     "The Democratic Republic of Congo has recorded more than 13,000 Ebola cases and nearly 6,500 deaths. Escalating violence and attacks on health facilities are hampering efforts to contain the outbreak.",
+     "Fighting and artillery fire near a displacement camp in the eastern Democratic Republic of the Congo (DRC) are hampering efforts to contain an Ebola outbreak that has surpassed 13,000 confirmed cases."
+    ],
+    "contexte": "",
+    "recent": "2026-12-11T12:00:00+00:00",
+    "date": "2026-12-11",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait"
+    },
+    "note": 4,
+    "image": "https://global.unitednations.entermediadb.net/assets/mediadb/services/module/asset/downloads/preset/Collections/Embargoed/2026/09/21-09-2026-WHO-DR-Congo-ebola-02.jpg/image560x340cropped.jpg",
+    "image_source": "Nations unies (en)",
+    "titre_fr": "La pire épidémie d'Ebola en RDC dépasse les 13 000 cas confirmés",
+    "en_clair": "La République démocratique du Congo a enregistré plus de 13 000 cas d'Ebola. Les combats et les attaques contre les centres de santé entravent la réponse à cette épidémie.",
+    "matiere_modele": "sciences-environnement",
+    "theme": "Épidémie Ebola en RDC",
+    "theme_origine": "modele",
+    "importance": "haute",
+    "une": false,
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "importance": 8
+    }
+   },
+   {
+    "id": "l-intelligence-artificielle-nouvelle-fabrique-des-emotions",
+    "titre": "L'intelligence artificielle, nouvelle fabrique des émotions",
+    "domaine": "sciences-environnement",
+    "score": 68.3,
+    "medias": [
+     "Scientific American",
+     "Usbek & Rica"
+    ],
+    "liens": [
+     {
+      "source": "Scientific American",
+      "url": "https://www.scientificamerican.com/podcast/episode/zachary-masons-fabrications-uses-short-stories-to-explore-the-inner-lives-of-advanced-artificial-intelligence/",
+      "titre": "Zachary Mason’s Fabrications uses short stories to explore the inner lives of advanced artificial intelligence"
+     },
+     {
+      "source": "Usbek & Rica",
+      "url": "https://usbeketrica.com/fr/article/l-ia-la-nouvelle-fabrique-des-emotions",
+      "titre": "L'intelligence artificielle, nouvelle fabrique des émotions"
+     }
+    ],
+    "extraits": [
+     "In his new short story collection, Fabrications , Zachary Mason invents advanced AIs with rich inner lives",
+     "TRIBUNE // Nous avons appris à penser la puissance numérique à travers ses infrastructures : semi-conducteurs, câbles, cloud, plateformes, données. Mais il y a désormais un éléphant dans la pièce : les systèmes qui comme"
+    ],
+    "contexte": "",
+    "recent": "2026-12-11T11:00:00+00:00",
+    "date": "2026-12-11",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait"
+    },
+    "note": 2,
+    "titre_fr": "L'intelligence artificielle, nouvelle fabrique des émotions",
+    "theme": "Intelligence artificielle",
+    "theme_origine": "modele",
+    "theme_v": 3,
+    "image": "https://usbeketrica.com/uploads/media/1200x628/03/134903-tribune%20IA%20%C3%A9motions.jpg?v=1-0",
+    "image_source": "Usbek & Rica",
+    "importance": "normale",
+    "une": false,
+    "en_clair": "In his new short story collection, Fabrications , Zachary Mason invents advanced AIs with rich inner…",
+    "resume_source": true
+   },
+   {
+    "id": "cbi-secures-deportation-of-wanted-drug-trafficker-from-oman",
+    "titre": "CBI secures deportation of wanted drug trafficker from Oman",
+    "domaine": "international",
+    "score": 68.3,
+    "medias": [
+     "Nations unies",
+     "The Hindu"
+    ],
+    "liens": [
+     {
+      "source": "The Hindu",
+      "url": "https://www.thehindu.com/news/national/kerala/cbi-secures-deportation-of-wanted-drug-trafficker-from-oman/article71803516.ece",
+      "titre": "CBI secures deportation of wanted drug trafficker from Oman"
+     }
+    ],
+    "extraits": [
+     "Noufal Koloth, who was wanted in two separate cases registered by Kerala Police and the Directorate of Revenue Intelligence was deported to India on December 10"
+    ],
+    "contexte": "",
+    "recent": "2026-12-11T15:53:04+05:30",
+    "date": "2026-12-11",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait"
+    },
+    "note": 1,
+    "image": "https://th-i.thgim.com/public/incoming/mrd9h5/article71803561.ece/alternates/LANDSCAPE_1200/cbi.png",
+    "image_source": "The Hindu",
+    "titre_fr": "Un trafiquant de drogue recherché expulsé d'Oman vers l'Inde",
+    "en_clair": "Le Bureau central d'enquête indien a obtenu l'expulsion d'un trafiquant de drogue recherché depuis Oman. L'homme était visé par deux enquêtes en Inde.",
+    "matiere_modele": "international",
+    "theme_origine": "modele",
+    "theme": "",
+    "theme_v": 3,
+    "importance": "normale",
+    "une": false,
+    "climat_ia": true,
+    "climat": {
+     "sens": "on",
+     "facteur": "avis du modèle",
+     "importance": 8
+    }
+   },
+   {
+    "id": "zdnet-morning-11-12-2026-la-caisse-des-dep-ts-inaugure-le-la",
+    "titre": "ZDNET Morning 11/12/2026 : La Caisse des Dépôts inaugure le label Indice de Résilience Numérique, Agents IA et telco à risque, OpenAI accélère la modélisation moléculaire,...",
+    "domaine": "sciences-environnement",
+    "score": 68.3,
+    "medias": [
+     "OpenAI News",
+     "ZDNet France"
+    ],
+    "liens": [
+     {
+      "source": "ZDNet France",
+      "url": "https://www.zdnet.fr/actualites/zdnet-morning-11-12-2026-la-caisse-des-depots-inaugure-le-label-indice-de-resilience-numerique-agents-ia-et-telco-a-risque-openai-accelere-la-modelisation-moleculaire-509977.htm#xtor=RSS-1",
+      "titre": "ZDNET Morning 11/12/2026 : La Caisse des Dépôts inaugure le label Indice de Résilience Numérique, Agents IA et telco à risque, OpenAI accélère la modélisation moléculaire,..."
+     },
+     {
+      "source": "OpenAI News",
+      "url": "https://openai.com/index/millennium-expands-openai-access",
+      "titre": "Millennium expands access to OpenAI models and expertise"
+     }
+    ],
+    "extraits": [
+     "Le ZDNET Morning le brief de l'actu tech pour les pros tous les matins à 9h00. Transformation numérique, IA, matériel, logiciels,... ne passez pas à côté de ce qui fait la Une du secteur.",
+     "Millennium is expanding access to ChatGPT and Codex under a multiyear agreement. OpenAI engineers will continue working with the investment firm’s teams."
+    ],
+    "contexte": "",
+    "recent": "2026-12-11T10:12:32+00:00",
+    "date": "2026-12-11",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait"
+    },
+    "note": 1,
+    "image": "https://www.zdnet.fr/wp-content/uploads/zdnet/2024/10/zdnet_1280.jpg",
+    "image_source": "ZDNet France",
+    "titre_fr": "La Caisse des Dépôts inaugure le label Indice de Résilience Numérique",
+    "theme": "",
+    "theme_origine": "modele",
+    "theme_v": 3,
+    "importance": "normale",
+    "une": false,
+    "en_clair": "Le ZDNET Morning le brief de l'actu tech pour les pros tous les matins à 9h00. Transformation numérique, IA, matériel, logiciels,... ne passez pas à côté de ce qui fait la Une du secteur.",
+    "resume_source": true
+   },
+   {
+    "id": "ios-27-fonctionne-sur-android-la-surprise-open-source-qui-af",
+    "titre": "iOS 27 fonctionne sur Android : la surprise open source qui affole les fans d’Apple",
+    "domaine": "sciences-environnement",
+    "score": 68.3,
+    "medias": [
+     "Clubic",
+     "Ploum.net"
+    ],
+    "liens": [
+     {
+      "source": "Clubic",
+      "url": "https://www.clubic.com/actualite-643960-ios-27-fonctionne-sur-android-la-surprise-open-source-qui-affole-les-fans-d-apple.html",
+      "titre": "iOS 27 fonctionne sur Android : la surprise open source qui affole les fans d’Apple"
+     },
+     {
+      "source": "Ploum.net",
+      "url": "https://ploum.net/2026-11-24-androidification.html",
+      "titre": "Confiscating the Commons, part 2: The Androidification of Open Source"
+     }
+    ],
+    "extraits": [
+     "Faire tourner iOS sur un appareil Android a longtemps été la quête de nombreux utilisateurs. À l'image d'un \"hackintosh\", consistant à faire tourner macOS sur un PC monté soi-même, la version iOS pour Android existe main"
+    ],
+    "contexte": "",
+    "recent": "2026-12-11T09:35:00+00:00",
+    "date": "2026-12-11",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait"
+    },
+    "note": 1,
+    "image": "https://pic.clubic.com/v1/images/2486533/raw",
+    "image_source": "Clubic",
+    "titre_fr": "iOS 27 fonctionne sur Android : la surprise open source qui affole les fans d'Apple",
+    "theme": "",
+    "theme_origine": "modele",
+    "theme_v": 3,
+    "importance": "normale",
+    "une": false,
+    "en_clair": "Faire tourner iOS sur un appareil Android a longtemps été la quête de nombreux utilisateurs.",
+    "resume_source": true
+   },
+   {
+    "id": "ia-l-indispensable-debat-sur-l-implantation-des-data-centers",
+    "titre": "IA : l’indispensable débat sur l’implantation des data centers",
+    "domaine": "economie-entreprises",
+    "score": 68.3,
+    "medias": [
+     "Le Monde",
+     "The Diplomat"
+    ],
+    "liens": [
+     {
+      "source": "Le Monde",
+      "url": "https://www.lemonde.fr/idees/article/2026/12/04/ia-l-indispensable-debat-sur-l-implantation-des-data-centers_6818216_3232.html",
+      "titre": "IA : l’indispensable débat sur l’implantation des data centers"
+     }
+    ],
+    "extraits": [
+     "Dans la course à l’intelligence artificielle, les géants de la tech sont peu loquaces sur les ressources nécessaires au fonctionnement des centres de données. Une opacité d’autant moins acceptable que les décisions d’imp"
+    ],
+    "contexte": "Le 12 décembre 2026, Le Monde et The Diplomat publient des analyses sur l'implantation des data centers. Le Monde souligne l'opacité des géants de la tech sur les ressources nécessaires (eau, électricité).",
+    "recent": "2026-12-11T16:53:00+09:00",
+    "date": "2026-12-11",
+    "couverture": {
+     "etat": "non",
+     "raison": "theme"
+    },
+    "note": 3,
+    "image": "https://img.lemde.fr/2026/12/02/481/0/5780/2890/644/322/60/0/7494368_ftp-1-xikyujjw6sle-afp-d98z6n7.jpg",
+    "image_source": "Le Monde",
+    "titre_fr": "IA : l'indispensable débat sur l'implantation des data centers",
+    "en_clair": "Un débat s'ouvre sur l'implantation des centres de données nécessaires à l'intelligence artificielle. Les géants de la tech restent opaques sur les ressources qu'ils consomment, ce qui rend le débat nécessaire.",
+    "matiere_modele": "tech-numerique",
+    "theme": "Intelligence artificielle",
+    "theme_origine": "modele",
+    "importance": "normale",
+    "une": false,
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "importance": 8
+    }
+   },
+   {
+    "id": "budget-2027-la-copie-finale-de-sebastien-lecornu-avant-de-faire-adopter-le-texte",
+    "titre": "Budget 2027 : la copie finale de Sébastien Lecornu avant de faire adopter le texte par le biais du 49.3",
+    "domaine": "politique-institutions",
+    "score": 0.0,
+    "medias": [],
+    "liens": [],
+    "recent": "",
+    "date": "2026-12-12",
+    "couverture": {
+     "etat": "traite",
+     "date": "2026-09-13",
+     "titre": "Budget 2027 : le gouvernement Lecornu va-t-il tenir cet automne ?"
+    },
+    "titre_fr": "Budget 2027 : Sébastien Lecornu finalise son texte avant le recours au 49.3",
+    "en_clair": "Sébastien Lecornu a rédigé la version finale du budget 2027. Il prévoit de faire adopter ce texte par le biais de l'article 49.3 de la Constitution.",
+    "matiere_modele": "politique-institutions",
+    "theme": "Budget de la France",
+    "theme_origine": "modele",
+    "importance": "normale",
+    "une": false,
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "importance": 0
+    }
+   },
+   {
+    "id": "cyberattaques-et-ia-donald-trump-ordonne-un-audit-des-risques-sur-les-systemes-f",
+    "titre": "Cyberattaques et IA : Donald Trump ordonne un audit des risques sur les systèmes fédéraux américains",
+    "domaine": "sciences-environnement",
+    "score": 0.0,
+    "medias": [],
+    "liens": [],
+    "recent": "",
+    "date": "2026-12-12",
+    "couverture": {
+     "etat": "traite",
+     "date": "2026-12-11",
+     "titre": "Cyberattaques contre les systèmes de chômage américains"
+    },
+    "titre_fr": "Donald Trump ordonne un audit des risques cyber et IA sur les systèmes fédéraux",
+    "en_clair": "Donald Trump a ordonné un audit des risques liés aux cyberattaques et à l'intelligence artificielle sur les systèmes fédéraux américains. Cette décision concerne la sécurité des infrastructures informatiques de l'État.",
+    "matiere_modele": "politique-institutions",
+    "theme": "Trump et États-Unis",
+    "theme_origine": "modele",
+    "importance": "normale",
+    "une": false,
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "importance": 0
+    }
+   },
+   {
+    "id": "pret-a-taux-zero-investissement-locatif-sebastien-lecornu-annonce-des-mesures-su",
+    "titre": "Prêt à taux zéro, investissement locatif… Sébastien Lecornu annonce des mesures surprises sur le logement dans le budget 2027",
+    "domaine": "politique-institutions",
+    "score": 0.0,
+    "medias": [],
+    "liens": [],
+    "recent": "",
+    "date": "2026-12-12",
+    "couverture": {
+     "etat": "traite",
+     "date": "2026-09-13",
+     "titre": "Budget 2027 : le gouvernement Lecornu va-t-il tenir cet automne ?"
+    },
+    "titre_fr": "Sébastien Lecornu annonce des mesures surprises sur le logement dans le budget 2027",
+    "en_clair": "Sébastien Lecornu a annoncé des mesures inattendues concernant le prêt à taux zéro et l'investissement locatif. Ces annonces sont intégrées dans le projet de budget 2027.",
+    "matiere_modele": "economie-entreprises",
+    "theme": "Budget de la France",
+    "theme_origine": "modele",
+    "importance": "normale",
+    "une": false,
+    "climat_ia": true,
+    "climat": {
+     "sens": "on",
+     "facteur": "avis du modèle",
+     "importance": 0
+    }
+   },
+   {
+    "id": "budget-2027-le-gouvernement-evite-la-censure-grace-a-un-compromis-sur-l-abatteme",
+    "titre": "Budget 2027 : le gouvernement évite la censure grâce à un compromis sur l’abattement fiscal des retraités",
+    "domaine": "politique-institutions",
+    "score": 0.0,
+    "medias": [],
+    "liens": [],
+    "recent": "",
+    "date": "2026-12-12",
+    "couverture": {
+     "etat": "traite",
+     "date": "2026-09-13",
+     "titre": "Budget 2027 : le gouvernement Lecornu va-t-il tenir cet automne ?"
+    },
+    "titre_fr": "Budget 2027 : le gouvernement évite la censure grâce à un compromis fiscal",
+    "en_clair": "Le gouvernement a évité une motion de censure sur le budget 2027. Un compromis a été trouvé concernant l'abattement fiscal des retraités.",
+    "matiere_modele": "politique-institutions",
+    "theme": "Budget de la France",
+    "theme_origine": "modele",
+    "importance": "normale",
+    "une": false,
+    "climat_ia": true,
+    "climat": {
+     "sens": "on",
+     "facteur": "avis du modèle",
+     "importance": 0
+    }
+   }
+  ],
   "2026-12-11": [
    {
     "id": "aux-etats-unis-la-fed-releve-les-taux-contre-l-etau-de-donal",
@@ -111,7 +2262,8 @@
     "theme_origine": "modele",
     "doublon_de": "quitte-a-faire-enrager-donald-trump-la-reserve-federale-amer",
     "importance": "haute",
-    "une": false
+    "une": false,
+    "coherence": "0126e647290e"
    },
    {
     "id": "jensen-huang-expresses-regret-in-testimony-before-house-inte",
@@ -126,29 +2278,9 @@
      "The Guardian",
      "Wired"
     ],
-    "liens": [
-     {
-      "source": "Asia Times",
-      "url": "https://asiatimes.com/2026/12/jensen-huangs-gift-to-china-hawks-rattles-trumps-xi-embrace/",
-      "titre": "Jensen Huang’s gift to China hawks rattles Trump’s Xi embrace"
-     },
-     {
-      "source": "The Globe and Mail (Canada)",
-      "url": "https://www.theglobeandmail.com/world/video-senators-batter-nvidia-ceo-jensen-huang-in-hearing-on-ties-to-china/",
-      "titre": "Senators batter Nvidia CEO Jensen Huang in hearing on ties to China, affair, Trump's investments"
-     },
-     {
-      "source": "The Guardian",
-      "url": "https://www.theguardian.com/technology/2026/dec/10/jensen-huang-testify-house-intelligence-committee",
-      "titre": "Jensen Huang expresses regret in testimony before House intelligence committee"
-     }
-    ],
-    "extraits": [
-     "TOKYO – When Donald Trump returned to the White House last year, Washington’s China hawks were shocked to find themselves sidelined. On the campaign trail in 2020 and 2024, he accused Beijing of “stealing” American jobs",
-     "Democrats and Republicans assailed Nvidia CEO Jensen Huang during a combative Senate hearing on Dec. 3, where the beleaguered executive acknowledged that his company’s high-powered artificial intelligence chips have been",
-     "For the first time, Nvidia CEO confirms he held security clearances in the past, and lawmakers want to understand whether he had access to national security secrets Nvidia CEO Jensen Huang expressed regret as he appeared"
-    ],
-    "contexte": "Le 3 décembre 2026, Jensen Huang, PDG de Nvidia, a témoigné à huis clos devant la commission du renseignement de la Chambre des représentants américaine.",
+    "liens": [],
+    "extraits": [],
+    "contexte": "",
     "recent": "2026-12-11T00:27:27+00:00",
     "date": "2026-12-11",
     "couverture": {
@@ -156,17 +2288,16 @@
      "raison": "fait"
     },
     "note": 4,
-    "image": "https://www.theglobeandmail.com/resizer/v2/https%3A%2F%2Fd3d444jn19227z.cloudfront.net%2F12-10-2026%2Ft_873e0b04f9c644debf9516f099d0bcce_name_c1c3a31def3645bcb732983f24781bf8_thumbnail.jpg?auth=84cf818710b43803ba91f27ef83878ee522c2b30bd037f79998c7ae5fa4eee5c&smart=true&width=1920&height=1080",
-    "image_source": "The Globe and Mail (Canada)",
     "titre_fr": "Jensen Huang exprime des regrets lors de son témoignage devant la commission du renseignement de la Chambre",
     "theme": "Intelligence artificielle",
     "theme_origine": "modele",
     "theme_v": 3,
     "doublon_de": "huang-says-nvidia-will-overhaul-chip-sales-model-amid-smuggl",
-    "importance": "haute",
+    "importance": "normale",
     "une": false,
-    "en_clair": "TOKYO – When Donald Trump returned to the White House last year, Washington’s China hawks were shocked to find themselves sidelined.",
-    "resume_source": true
+    "en_clair": null,
+    "resume_source": true,
+    "incoherent": "Le résumé ne traite pas de l'audition et des regrets de Jensen Huang mais de la politique américaine envers la Chine."
    },
    {
     "id": "port-de-taganrog-en-russie-huit-morts-et-des-dizaines-de-ble",
@@ -183,11 +2314,6 @@
      "Straits Times"
     ],
     "liens": [
-     {
-      "source": "Le Figaro",
-      "url": "https://www.lefigaro.fr/international/la-russie-achete-a-la-chine-des-robots-qui-pourraient-menacer-des-cables-sous-marins-europeens-selon-bloomberg-20261210",
-      "titre": "La Russie achète à la Chine des robots qui pourraient menacer des câbles sous-marins européens, selon Bloomberg"
-     },
      {
       "source": "Libération",
       "url": "https://www.liberation.fr/international/europe/russie-8-morts-et-77-blesses-dans-une-lors-dune-attaque-ukrainienne-20261209_T42SDIZIENH2HJKL5IRNU2D6E4/",
@@ -206,8 +2332,6 @@
      "raison": "stock"
     },
     "note": 3,
-    "image": "https://i.f1g.fr/media/cms/3000x2000_crop/2026/12/10/ffcd1780af61b18544745137086cbb03dc9099238b49b8f2d379bede28af6945.jpg",
-    "image_source": "Le Figaro",
     "titre_fr": "Huit morts et des dizaines de blessés dans une frappe ukrainienne sur Taganrog",
     "theme": "Ukraine et Russie",
     "theme_origine": "modele",
@@ -216,7 +2340,8 @@
     "importance": "haute",
     "une": false,
     "en_clair": "Dans le cadre des tensions liées à des sabotages de câbles sous-marins en Europe, la Chine est soupçonnée de fournir à la Russie des robots à usage militaire, pouvant aller jusqu’à 3000 mètres de profondeur.",
-    "resume_source": true
+    "resume_source": true,
+    "coherence": "084e74edf3a3"
    },
    {
     "id": "north-korea-fires-ballistic-missiles-into-sea-for-second-str",
@@ -271,12 +2396,13 @@
     "theme_v": 3,
     "importance": "haute",
     "une": false,
-    "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
      "importance": 24
-    }
+    },
+    "coherence": "15e0fda22e89",
+    "climat_ia": true
    },
    {
     "id": "nscale-suspend-son-data-center-pour-anthropic-10-12",
@@ -331,12 +2457,13 @@
     "theme_origine": "modele",
     "importance": "haute",
     "une": false,
-    "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
      "importance": 32
-    }
+    },
+    "coherence": "b56ff2ae336e",
+    "climat_ia": true
    },
    {
     "id": "allemagne-l-afd-a-peine-au-pouvoir-en-saxe-anhalt-attaque-l-",
@@ -344,12 +2471,16 @@
     "domaine": "international",
     "score": 95.0,
     "medias": [
+     "BBC",
+     "Deutsche Welle",
      "Euractiv France",
      "France 24",
      "France Info",
      "La Tribune",
      "Le Monde",
-     "Libération"
+     "Libération",
+     "New York Times",
+     "The Conversation"
     ],
     "liens": [
      {
@@ -378,12 +2509,13 @@
     "theme_origine": "modele",
     "importance": "haute",
     "une": false,
-    "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
-     "importance": 24
-    }
+     "importance": 40
+    },
+    "coherence": "6fee59540726",
+    "climat_ia": true
    },
    {
     "id": "euro-numerique-l-ue-ouvre-la-voie-au-lancement-du-concurrent",
@@ -397,6 +2529,8 @@
      "La Tribune",
      "Le Monde",
      "Libération",
+     "Liens en vrac de Sebsauvage",
+     "Next",
      "PhonAndroid",
      "Presse-Citron",
      "RFI",
@@ -443,12 +2577,13 @@
     "theme_v": 3,
     "importance": "haute",
     "une": false,
-    "climat_ia": true,
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
-     "importance": 40
-    }
+     "importance": 48
+    },
+    "coherence": "da13112bf894",
+    "climat_ia": true
    },
    {
     "id": "en-israel-le-nouveau-premier-ministre-gadi-eisenkot-ouvre-la",
@@ -500,12 +2635,14 @@
     "theme_origine": "modele",
     "importance": "haute",
     "une": false,
-    "climat_ia": true,
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
      "importance": 60
-    }
+    },
+    "coherence": "974ab7c10cec",
+    "climat_ia": true,
+    "doublon_de": "qu-adviendra-t-il-de-netanyahou-maintenant-qu-eisenkot-devie"
    },
    {
     "id": "devant-la-presse-russe-vladimir-poutine-refuse-de-donner-une",
@@ -523,16 +2660,6 @@
      "Washington Post"
     ],
     "liens": [
-     {
-      "source": "France Info",
-      "url": "https://www.franceinfo.fr/elections/direct-presidentielle-2027-les-adherents-des-ecologistes-votent-jusqu-a-dimanche-sur-l-accord-de-coalition-avec-lfi_8322930.html#xtor=RSS-3-[lestitres]",
-      "titre": "Présidentielle 2027 : Teddy Riner assure que sa \"priorité\" est \"de protéger la paix\" après les propos de Vladimir Poutine sur la guerre en Ukraine"
-     },
-     {
-      "source": "Nations unies (fr)",
-      "url": "https://news.un.org/feed/view/fr/story/2026/12/1159994",
-      "titre": "Guerre en Ukraine : l’ONU tente de préserver les routes du blé en mer Noire"
-     },
      {
       "source": "RTS (Suisse)",
       "url": "https://www.rts.ch/info/monde/2026/article/guerre-en-ukraine-poutine-refuse-de-donner-une-date-de-fin-29444457.html?rts_source=rss_t",
@@ -552,8 +2679,6 @@
      "raison": "stock"
     },
     "note": 2,
-    "image": "https://www.franceinfo.fr/pictures/dARGk3pyd0SFDdR4Ih6xSPh3jSg/0x241:4639x2851/432x243/filters:format(jpg)/2026/12/10/6b1ad4c8b013c741646401.jpg",
-    "image_source": "France Info",
     "titre_fr": "Devant la presse russe, Vladimir Poutine refuse de donner une date de fin de la guerre en Ukraine",
     "theme": "Ukraine et Russie",
     "theme_origine": "modele",
@@ -562,12 +2687,13 @@
     "une": false,
     "en_clair": "Le champion olympique, candidat à la présidentielle, s'est exprimé sur X dans la foulée des déclarations du président russe lors de sa conférence de presse annuelle.",
     "resume_source": true,
-    "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
      "importance": 32
-    }
+    },
+    "coherence": "0be544add831",
+    "climat_ia": true
    },
    {
     "id": "reseaux-sociaux-un-an-apres-les-resultats-mitiges-de-l-inter",
@@ -616,12 +2742,13 @@
     "theme_v": 3,
     "importance": "haute",
     "une": false,
-    "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
      "importance": 24
-    }
+    },
+    "coherence": "491317deae1d",
+    "climat_ia": true
    },
    {
     "id": "nasa-les-premieres-images-du-cosmos-capturees-par-le-nouveau",
@@ -677,12 +2804,13 @@
     "theme_v": 3,
     "importance": "haute",
     "une": false,
-    "climat_ia": true,
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
      "importance": 28
-    }
+    },
+    "coherence": "dc8eec33ab2c",
+    "climat_ia": true
    },
    {
     "id": "s-korea-eyes-resuming-talks-with-u-s-on-nuclear-powered-subs",
@@ -735,12 +2863,13 @@
     "theme_v": 3,
     "importance": "haute",
     "une": false,
-    "climat_ia": true,
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
      "importance": 16
-    }
+    },
+    "coherence": "d99cecee7585",
+    "climat_ia": true
    },
    {
     "id": "crise-migratoire-a-ceuta-l-espagne-suspecte-une-partie-du-go",
@@ -794,12 +2923,13 @@
     "une": false,
     "en_clair": "Les investigations espagnoles font apparaître une intervention qui «aurait délibérément provoqué ou exploité la crise» de cet été.",
     "resume_source": true,
-    "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
      "importance": 20
-    }
+    },
+    "coherence": "3cbc48d3ff35",
+    "climat_ia": true
    },
    {
     "id": "huang-says-nvidia-will-overhaul-chip-sales-model-amid-smuggl",
@@ -856,12 +2986,13 @@
     "une": false,
     "en_clair": "Huang's remarks to US lawmakers come just days after he admitted that the firm's AI chips were smuggled into China, fuelling concerns over national security.",
     "resume_source": true,
-    "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
      "importance": 40
-    }
+    },
+    "coherence": "4d0bebac0028",
+    "climat_ia": true
    },
    {
     "id": "don-mclean-le-chanteur-du-tube-american-pie-est-mort-a-l-age",
@@ -924,12 +3055,13 @@
     "domaine_revu": true,
     "importance": "haute",
     "une": false,
-    "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
      "importance": 60
-    }
+    },
+    "coherence": "d11a419d7ca8",
+    "climat_ia": true
    },
    {
     "id": "le-patron-d-anthropic-dario-amodei-sacre-personnalite-de-l-a",
@@ -937,10 +3069,12 @@
     "domaine": "sciences-environnement",
     "score": 80.0,
     "medias": [
+     "BBC",
      "Courrier international",
      "Dawn",
      "Euronews",
      "France 24",
+     "Korea Times",
      "Le Monde",
      "Libération",
      "RTE",
@@ -982,12 +3116,13 @@
     "theme_origine": "modele",
     "importance": "haute",
     "une": false,
-    "climat_ia": true,
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
-     "importance": 44
-    }
+     "importance": 52
+    },
+    "coherence": "5ed680bd7914",
+    "climat_ia": true
    },
    {
     "id": "twin-drone-attacks-in-colombia-signal-growing-targeting-of-c",
@@ -1042,12 +3177,13 @@
     "theme_v": 3,
     "importance": "haute",
     "une": false,
-    "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
      "importance": 24
-    }
+    },
+    "coherence": "fbca97d079e1",
+    "climat_ia": true
    },
    {
     "id": "completement-abasourdi-le-vendeur-de-la-revenge-dress-de-lad",
@@ -1097,7 +3233,8 @@
     "theme_v": 3,
     "doublon_de": "la-revenge-dress-de-diana-a-ete-vendue-aux-encheres-pour-une",
     "importance": "haute",
-    "une": false
+    "une": false,
+    "coherence": "d980361ba8a8"
    },
    {
     "id": "quand-ginette-kolinka-rescapee-d-auschwitz-partageait-son-hi",
@@ -1152,7 +3289,8 @@
     "theme_v": 3,
     "doublon_de": "ginette-kolinka-survivante-du-camp-d-extermination-d-auschwi",
     "importance": "haute",
-    "une": false
+    "une": false,
+    "coherence": "baab4ea5032f"
    },
    {
     "id": "soudan-les-etats-unis-accentuent-la-pression-sur-les-bellige",
@@ -1170,11 +3308,6 @@
       "source": "RFI",
       "url": "https://www.rfi.fr/fr/afrique/20261210-soudan-les-%C3%A9tats-unis-accentuent-la-pression-sur-les-bellig%C3%A9rants",
       "titre": "Soudan: les États-Unis accentuent la pression sur les belligérants"
-     },
-     {
-      "source": "Les Crises",
-      "url": "https://www.les-crises.fr/accord-nucleaire-etats-unis-arabie-saoudite-le-temps-presse-pour-les-opposants-democrates/",
-      "titre": "Accord nucléaire États-Unis / Arabie saoudite : le temps presse pour les opposants Démocrates"
      }
     ],
     "extraits": [
@@ -1199,12 +3332,13 @@
     "une": false,
     "en_clair": "Les États-Unis souhaitent obtenir un cessez-le-feu de 90 jours afin de permettre l'acheminement de l’aide humanitaire à une population en proie à une guerre atroce qui dure depuis plus de 43 mois.",
     "resume_source": true,
-    "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
      "importance": 16
-    }
+    },
+    "coherence": "08eed9b13a8c",
+    "climat_ia": true
    },
    {
     "id": "syrie-deux-ans-apres-la-chute-de-bachar-el-assad-les-attente",
@@ -1257,7 +3391,8 @@
     "theme_origine": "modele",
     "doublon_de": "les-espoirs-des-syriens-pour-leur-pays-deux-ans-apres-la-chu",
     "importance": "haute",
-    "une": false
+    "une": false,
+    "coherence": "c445eb9fea80"
    },
    {
     "id": "china-s-war-on-fake-goods-takes-a-twist-now-it-hunts-those-e",
@@ -1279,11 +3414,6 @@
       "source": "Hindustan Times",
       "url": "https://www.hindustantimes.com/world-news/chinas-war-on-fake-goods-takes-a-twist-now-it-hunts-those-exposing-them-101796958857006.html",
       "titre": "China’s War on Fake Goods Takes a Twist: Now It Hunts Those Exposing Them"
-     },
-     {
-      "source": "Asia Times",
-      "url": "https://asiatimes.com/2026/12/are-chinas-arms-exports-poised-for-take-off-not-so-fast/",
-      "titre": "Are China’s arms exports poised for takeoff? Not so fast"
      }
     ],
     "extraits": [
@@ -1308,12 +3438,13 @@
     "une": false,
     "en_clair": "Beijing accuses professional fake-busters of extortion and “provoking trouble,” while the U.S. had complained about a rising tide of counterfeits.",
     "resume_source": true,
-    "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
      "importance": 12
-    }
+    },
+    "coherence": "d1859d246686",
+    "climat_ia": true
    },
    {
     "id": "what-can-germany-s-far-right-afd-do-with-its-new-power-in-ea",
@@ -1370,7 +3501,9 @@
      "sens": "off",
      "facteur": "avis du modèle",
      "importance": 12
-    }
+    },
+    "coherence": "e38fb6c68108",
+    "doublon_de": "allemagne-l-afd-a-peine-au-pouvoir-en-saxe-anhalt-attaque-l-"
    },
    {
     "id": "data-centers-sept-questions-sur-ces-infrastructures-qui-se-m",
@@ -1415,12 +3548,13 @@
     "theme_origine": "modele",
     "importance": "normale",
     "une": false,
-    "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
      "importance": 12
-    }
+    },
+    "coherence": "fe510b715b76",
+    "climat_ia": true
    },
    {
     "id": "trump-says-he-spoke-to-xi-about-killing-of-chinese-immigrant",
@@ -1519,12 +3653,13 @@
     "theme_origine": "modele",
     "importance": "normale",
     "une": false,
-    "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
      "importance": 20
-    }
+    },
+    "coherence": "4d36c5d581d6",
+    "climat_ia": true
    },
    {
     "id": "thomas-markle-pleads-not-guilty-in-los-angeles-to-child-sex-",
@@ -1572,12 +3707,13 @@
     "theme_v": 3,
     "importance": "normale",
     "une": false,
-    "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
      "importance": 20
-    }
+    },
+    "coherence": "1915b233b57a",
+    "climat_ia": true
    },
    {
     "id": "israel-s-new-leader-eisenkot-offers-trump-openings-on-gaza-i",
@@ -1631,12 +3767,14 @@
     "theme_origine": "modele",
     "importance": "normale",
     "une": false,
-    "climat_ia": true,
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
      "importance": 24
-    }
+    },
+    "coherence": "098ff615b1d6",
+    "climat_ia": true,
+    "doublon_de": "qu-adviendra-t-il-de-netanyahou-maintenant-qu-eisenkot-devie"
    },
    {
     "id": "israel-eisenkot-devient-premier-ministre-et-veut-tourner-la-",
@@ -1701,12 +3839,14 @@
     "une": true,
     "en_clair": "L’ancien chef d’état-major devait soumettre son gouvernement au vote de confiance de la Knesset, jeudi après-midi.",
     "resume_source": true,
-    "climat_ia": true,
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
      "importance": 88
-    }
+    },
+    "coherence": "b38d6603dde5",
+    "climat_ia": true,
+    "doublon_de": "qu-adviendra-t-il-de-netanyahou-maintenant-qu-eisenkot-devie"
    },
    {
     "id": "netanyahu-s-ouster-may-purge-some-of-the-anger-at-israel-in-",
@@ -1762,12 +3902,14 @@
     "theme_origine": "modele",
     "importance": "haute",
     "une": false,
-    "climat_ia": true,
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
      "importance": 32
-    }
+    },
+    "coherence": "a17c1f115ff7",
+    "climat_ia": true,
+    "doublon_de": "qu-adviendra-t-il-de-netanyahou-maintenant-qu-eisenkot-devie"
    },
    {
     "id": "israel-le-parlement-appele-a-voter-jeudi-sur-le-gouvernement",
@@ -1825,12 +3967,13 @@
     "theme_origine": "modele",
     "importance": "haute",
     "une": false,
-    "climat_ia": true,
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
      "importance": 40
-    }
+    },
+    "coherence": "fe067744b97e",
+    "climat_ia": true
    },
    {
     "id": "gaza-cisjordanie-occupee-isolement-international-qu-attendre",
@@ -1879,12 +4022,13 @@
     "theme_origine": "modele",
     "importance": "haute",
     "une": false,
-    "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
      "importance": 28
-    }
+    },
+    "coherence": "aad97f9aaadd",
+    "climat_ia": true
    },
    {
     "id": "israel-gadi-eisenkot-officiellement-elu-premier-ministre-a-l",
@@ -1933,12 +4077,13 @@
     "theme_origine": "modele",
     "importance": "haute",
     "une": false,
-    "climat_ia": true,
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
      "importance": 28
-    }
+    },
+    "coherence": "c79ad0d67abd",
+    "climat_ia": true
    },
    {
     "id": "agencies-issue-final-rules-to-modernize-the-regulatory-capit",
@@ -1983,12 +4128,13 @@
     "theme_origine": "modele",
     "importance": "haute",
     "une": false,
-    "climat_ia": true,
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
      "importance": 12
-    }
+    },
+    "coherence": "a0e37fce7cc9",
+    "climat_ia": true
    },
    {
     "id": "over-50-did-not-switch-or-renegotiate-energy-bills",
@@ -2001,11 +4147,6 @@
      "War on the Rocks"
     ],
     "liens": [
-     {
-      "source": "The Guardian",
-      "url": "https://www.theguardian.com/australia-news/2026/dec/09/csiro-gencost-report-renewable-energy-power-bills-explained",
-      "titre": "A CSIRO report is being used to claim renewable energy will increase power bills. What does it really say? | Temperature Check"
-     },
      {
       "source": "RTE (Irlande)",
       "url": "https://www.rte.ie/news/2026/1210/1602383-cpcc-energy/",
@@ -2024,8 +4165,6 @@
      "raison": "stock"
     },
     "note": 1,
-    "image": "https://i.guim.co.uk/img/media/43d49a4cee57bfbc1c6335a0564f9104cb418bb2/498_0_5021_4016/master/5021.jpg?width=140&quality=85&auto=format&fit=max&s=2e2c6996ce17813aaf53003dfc60fa65",
-    "image_source": "The Guardian",
     "titre_fr": "Plus de 50 % des consommateurs n'ont pas changé ou renégocié leurs factures d'énergie",
     "theme": "Énergie et nucléaire",
     "theme_origine": "modele",
@@ -2034,12 +4173,13 @@
     "une": false,
     "en_clair": "Australia’s science agency once more finds electricity from solar and wind is the cheapest option – but the data is yet again being cherrypicked Sign up for climate and environment editor Adam Morton’s free Clear Air…",
     "resume_source": true,
-    "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
      "importance": 12
-    }
+    },
+    "coherence": "d60d4e523db4",
+    "climat_ia": true
    },
    {
     "id": "iran-declares-public-holiday-to-save-gas-and-thwart-flu-outb",
@@ -2090,7 +4230,8 @@
     "theme_origine": "modele",
     "doublon_de": "iran-government-shutdown-over-gas-shortage-and-flu-outbreak",
     "importance": "normale",
-    "une": false
+    "une": false,
+    "coherence": "04e2b391984c"
    },
    {
     "id": "spyro-a-realm-beyond-art-director-says-all-of-spyro-1-s-leve",
@@ -2102,11 +4243,6 @@
      "TechRadar"
     ],
     "liens": [
-     {
-      "source": "MIT Technology Review",
-      "url": "https://www.technologyreview.com/2026/12/08/1151617/creator-pokemon-go-ai-model-real-world/",
-      "titre": "The creator of Pokémon Go has built an AI model that mirrors the real world"
-     },
      {
       "source": "TechRadar",
       "url": "https://www.techradar.com/gaming/spyro-a-realm-beyond-art-director-says-all-of-spyro-1s-levels-dont-fill-the-games-first-region-as-the-world-is-tremendous-and-larger-than-anything-that-weve-ever-built-the-scale-of-the-world-that-spyro-has-to-explore-is-out-of-this-world",
@@ -2136,12 +4272,13 @@
     "une": false,
     "en_clair": "Niantic Spatial has unveiled Vega, an AI model that can turn photos and sensor data into an accurate 3D map of the real world much faster than previously possible.",
     "resume_source": true,
-    "climat_ia": true,
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
      "importance": 8
-    }
+    },
+    "coherence": "6ec46115b300",
+    "climat_ia": true
    },
    {
     "id": "europe-s-hopes-for-clean-supply-chains-collides-with-indones",
@@ -2187,12 +4324,13 @@
     "theme_v": 3,
     "importance": "haute",
     "une": false,
-    "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
      "importance": 8
-    }
+    },
+    "coherence": "87f9c4449f24",
+    "climat_ia": true
    },
    {
     "id": "the-download-the-retro-tech-revival-and-ai-s-communication-p",
@@ -2208,11 +4346,6 @@
       "source": "MIT Technology Review",
       "url": "https://www.technologyreview.com/2026/12/08/1151583/the-download-the-download-retro-tech-ai-cryptography-communication/",
       "titre": "The Download: The retro tech revival and AI’s communication problem"
-     },
-     {
-      "source": "TechRadar",
-      "url": "https://www.techradar.com/computing/mice/turtle-beach-command-series-mc5-review",
-      "titre": "Turtle Beach Command Series MC5 review: no touchscreen, no problem"
      }
     ],
     "extraits": [
@@ -2227,8 +4360,6 @@
      "raison": "fait"
     },
     "note": 1,
-    "image": "https://cdn.mos.cms.futurecdn.net/gJBfRg9NfGwQTYodgfPkGW-1920-80.jpg",
-    "image_source": "TechRadar",
     "titre_fr": "La newsletter The Download évoque le retour de la technologie rétro et les problèmes de communication de l'IA",
     "theme": "Intelligence artificielle",
     "theme_origine": "modele",
@@ -2237,12 +4368,13 @@
     "une": false,
     "en_clair": "This is today’s edition of The Download, our weekday newsletter that provides a daily dose of what’s going on in the world of technology.",
     "resume_source": true,
-    "climat_ia": true,
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
      "importance": 8
-    }
+    },
+    "coherence": "b42007992298",
+    "climat_ia": true
    },
    {
     "id": "en-direct-presidentielle-2027-retrouvez-l-essentiel-de-l-interview-de-david-lisn",
@@ -2265,12 +4397,13 @@
     "theme_origine": "modele",
     "importance": "normale",
     "une": false,
-    "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
      "importance": 0
-    }
+    },
+    "coherence": "99de857c27b4",
+    "climat_ia": true
    },
    {
     "id": "nvidia-auditionne-par-le-congres-jensen-huang-promet-de-meilleurs-controles-pour",
@@ -2293,7 +4426,8 @@
     "theme_origine": "modele",
     "doublon_de": "huang-says-nvidia-will-overhaul-chip-sales-model-amid-smuggl",
     "importance": "normale",
-    "une": false
+    "une": false,
+    "coherence": "c427bb334112"
    },
    {
     "id": "presidentielle-2027-que-les-sciences-sociales-s-invitent-dans-la-discussion-poli",
@@ -2316,12 +4450,13 @@
     "theme_origine": "modele",
     "importance": "normale",
     "une": false,
-    "climat_ia": true,
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
      "importance": 0
-    }
+    },
+    "coherence": "fb8e14fdbd1f",
+    "climat_ia": true
    },
    {
     "id": "jensen-huang-consent-a-reduire-son-salaire-a-1-dollar-par-an-apres-son-retour-ch",
@@ -2344,12 +4479,13 @@
     "theme_origine": "modele",
     "importance": "normale",
     "une": false,
-    "climat_ia": true,
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
      "importance": 0
-    }
+    },
+    "coherence": "066f715efd0f",
+    "climat_ia": true
    }
   ],
   "2026-12-10": [
@@ -2413,6 +4549,7 @@
      "Al Jazeera",
      "Deutsche Welle",
      "NDTV",
+     "Straits Times",
      "The Diplomat",
      "The Interpreter",
      "Times of India"
@@ -2422,6 +4559,16 @@
       "source": "The Diplomat",
       "url": "https://thediplomat.com/2026/12/modis-4-nation-tour-india-reboots-its-trade-diplomacy/",
       "titre": "Modi’s 4 Nation Tour: India Reboots Its Trade Diplomacy"
+     },
+     {
+      "source": "Straits Times",
+      "url": "https://www.straitstimes.com/world/modi-kicks-off-trip-to-repair-canada-ties-boost-trade-with-toronto-mega-rally",
+      "titre": "Modi kicks off trip to repair Canada ties, boost trade with Toronto mega rally"
+     },
+     {
+      "source": "The Interpreter (Lowy)",
+      "url": "https://www.lowyinstitute.org/the-interpreter/modi-in-canada-trade-warms-trust-lags",
+      "titre": "Modi in Canada: trade warms, trust lags"
      }
     ],
     "extraits": [
@@ -2444,13 +4591,13 @@
     "theme_origine": "modele",
     "importance": "haute",
     "une": false,
-    "coherence": "cdd7cdcc4e71",
-    "climat_ia": true,
+    "coherence": "ed0cc509a524",
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
-     "importance": 24
-    }
+     "importance": 28
+    },
+    "climat_ia": true
    },
    {
     "id": "l-afd-au-pouvoir-les-nouveaux-visages-de-l-extreme-droite-al",
@@ -2695,12 +4842,12 @@
     "en_clair": "Le chef de la diplomatie américaine Marco Rubio a qualifié mercredi d'« ingrates » de récentes déclarations du président ukrainien Volodymyr Zelensky, s'interrogeant sur l'engagement américain par rapport à l'Ukraine…",
     "resume_source": true,
     "coherence": "a07fd515298e",
-    "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
      "importance": 36
-    }
+    },
+    "climat_ia": true
    },
    {
     "id": "en-israel-gadi-eisenkot-s-apprete-a-tourner-la-page-netanyah",
@@ -2930,7 +5077,13 @@
     "une": false,
     "en_clair": "Sébastien Lecornu devrait engager la responsabilité de son gouvernement, vendredi, pour faire adopter le projet de budget de l'Etat par les députés, à condition de résister à deux premières motions de censure, le même…",
     "resume_source": true,
-    "coherence": "a1612ddfb0df"
+    "coherence": "a1612ddfb0df",
+    "climat": {
+     "sens": "on",
+     "facteur": "avis du modèle",
+     "importance": 16
+    },
+    "climat_ia": true
    },
    {
     "id": "la-revenge-dress-de-diana-a-ete-vendue-aux-encheres-pour-une",
@@ -2993,12 +5146,12 @@
     "importance": "haute",
     "une": false,
     "coherence": "a35488b52afb",
-    "climat_ia": true,
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
      "importance": 52
-    }
+    },
+    "climat_ia": true
    },
    {
     "id": "no-timeline-for-return-of-online-shopping-at-australia-s-lar",
@@ -3087,11 +5240,6 @@
       "source": "Libération",
       "url": "https://www.liberation.fr/sciences/histoire/mort-de-ginette-kolinka-inlassable-memoire-des-camps-20261209_7MIYYDGGHNEXRIIBOCU3LYLQWM/",
       "titre": "Mort de Ginette Kolinka, inlassable mémoire des camps"
-     },
-     {
-      "source": "France 24",
-      "url": "https://www.france24.com/fr/vid%C3%A9o/20261210-ginnette-kolinka-survivante-d-auschwitz-t%C3%A9moigne",
-      "titre": "Ginette Kolinka, survivante d'Auschwitz, témoigne"
      }
     ],
     "extraits": [
@@ -3118,12 +5266,12 @@
     "importance": "haute",
     "une": false,
     "coherence": "a2d668158d3a",
-    "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
      "importance": 60
-    }
+    },
+    "climat_ia": true
    },
    {
     "id": "le-president-colombien-aurait-echappe-a-un-attentat-au-drone",
@@ -3287,12 +5435,12 @@
     "en_clair": "En collaboration, CNIL, Inria, PEReN et ANSSI ont développé un outil open source d’audit de la confidentialité des modèles d’IA.",
     "resume_source": true,
     "coherence": "7f363de31021",
-    "climat_ia": true,
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
      "importance": 12
-    }
+    },
+    "climat_ia": true
    },
    {
     "id": "speculation-swirls-around-chinese-test-of-space-based-weapon",
@@ -3334,12 +5482,12 @@
     "importance": "haute",
     "une": false,
     "coherence": "e68439ede374",
-    "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
      "importance": 16
-    }
+    },
+    "climat_ia": true
    },
    {
     "id": "bitwarden-amorce-sa-transition-post-quantique-et-prevoit-d-a",
@@ -3382,12 +5530,12 @@
     "en_clair": "Bitwarden prépare son gestionnaire de mots de passe aux futures attaques quantiques.",
     "resume_source": true,
     "coherence": "23b83467c022",
-    "climat_ia": true,
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
      "importance": 12
-    }
+    },
+    "climat_ia": true
    },
    {
     "id": "uk-prosecutors-charge-andrew-tate-with-sexual-offences-again",
@@ -3494,12 +5642,12 @@
     "importance": "haute",
     "une": false,
     "coherence": "24924b435442",
-    "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
      "importance": 12
-    }
+    },
+    "climat_ia": true
    },
    {
     "id": "my-kids-come-with-us-to-nude-beaches-they-re-clothed-but-it-",
@@ -3540,12 +5688,12 @@
     "importance": "normale",
     "une": false,
     "coherence": "1dfd08afb259",
-    "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
      "importance": 8
-    }
+    },
+    "climat_ia": true
    },
    {
     "id": "astronomer-discovers-new-dwarf-planet-with-anthropic-s-claud",
@@ -3590,12 +5738,12 @@
     "importance": "normale",
     "une": false,
     "coherence": "da25ac731104",
-    "climat_ia": true,
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
      "importance": 8
-    }
+    },
+    "climat_ia": true
    },
    {
     "id": "proposition-de-loi-visant-a-reconna-tre-une-politique-nation",
@@ -3643,12 +5791,12 @@
     "en_clair": "Monique Barbut a annoncé le 7 décembre un ambitieux plan de 50 milliards d'euros sur cinq ans pour « s'adapter » à une France à +4 °C.",
     "resume_source": true,
     "coherence": "4a6980653e45",
-    "climat_ia": true,
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
      "importance": 12
-    }
+    },
+    "climat_ia": true
    },
    {
     "id": "qui-est-michel-bosio-l-homme-qui-a-gifle-vincent-bollore-et-",
@@ -3700,12 +5848,12 @@
     "importance": "normale",
     "une": false,
     "coherence": "c4ca6ec5db55",
-    "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
      "importance": 12
-    }
+    },
+    "climat_ia": true
    },
    {
     "id": "us-house-votes-to-avert-shutdown-as-senate-fails-to-advance-",
@@ -3817,7 +5965,8 @@
      "importance": 16
     },
     "coherence": "f7e63d03c6f9",
-    "climat_ia": true
+    "climat_ia": true,
+    "doublon_de": "maryland-declares-emergency-amid-cyberattack-on-unemployment"
    },
    {
     "id": "google-cloud-ouvre-son-agent-gemini-aux-modeles-d-anthropic-",
@@ -3857,12 +6006,12 @@
     "en_clair": "Les entreprises pourront choisir entre plusieurs modèles pour faire travailler l'agent IA de Google, dont ceux d'Anthropic et d'OpenAI.",
     "resume_source": true,
     "coherence": "923d7d54a4a5",
-    "climat_ia": true,
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
      "importance": 8
-    }
+    },
+    "climat_ia": true
    },
    {
     "id": "pour-l-election-presidentielle-42-des-fran-ais-envisagent-de",
@@ -3908,12 +6057,12 @@
     "importance": "haute",
     "une": false,
     "coherence": "a11832f64269",
-    "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
      "importance": 8
-    }
+    },
+    "climat_ia": true
    },
    {
     "id": "un-si-grand-soleil-en-avance-resume-de-l-episode-du-jeudi-10",
@@ -3955,12 +6104,12 @@
     "en_clair": "Dans le prochain épisode de \"Demain nous appartient\"... Pour la première fois, Brice dévoile une autre facette de sa personnalité. Milo profite d'une parenthèse privilégiée avec Alex.",
     "resume_source": true,
     "coherence": "4321646dc031",
-    "climat_ia": true,
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
      "importance": 8
-    }
+    },
+    "climat_ia": true
    },
    {
     "id": "chat-control-l-ue-echoue-a-s-entendre-sur-le-scan-massif-de-",
@@ -4007,12 +6156,12 @@
     "importance": "haute",
     "une": false,
     "coherence": "bedd871f72c6",
-    "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
      "importance": 8
-    }
+    },
+    "climat_ia": true
    },
    {
     "id": "nasa-s-chandra-confirms-record-breaking-black-hole-pair",
@@ -4058,12 +6207,12 @@
     "importance": "normale",
     "une": false,
     "coherence": "0b6b6b4c4386",
-    "climat_ia": true,
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
      "importance": 8
-    }
+    },
+    "climat_ia": true
    },
    {
     "id": "proces-bollore-a-paris-la-bataille-d-avocats-et-le-milliarda",
@@ -4108,12 +6257,12 @@
     "importance": "normale",
     "une": false,
     "coherence": "321018078d95",
-    "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
      "importance": 8
-    }
+    },
+    "climat_ia": true
    },
    {
     "id": "annonces-de-l-arcom-nous-ne-pouvons-accepter-cette-attaque-a",
@@ -4158,12 +6307,12 @@
     "importance": "normale",
     "une": false,
     "coherence": "4adc6f6569f2",
-    "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
      "importance": 8
-    }
+    },
+    "climat_ia": true
    },
    {
     "id": "trump-administration-strips-american-bar-association-s-overs",
@@ -4216,12 +6365,12 @@
     "importance": "normale",
     "une": false,
     "coherence": "3bbacef188da",
-    "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
      "importance": 16
-    }
+    },
+    "climat_ia": true
    },
    {
     "id": "budget-2027-sebastien-lecornu-refait-ses-comptes-avant-le-49-3-entre-compromis-e",
@@ -4250,7 +6399,8 @@
      "importance": 0
     },
     "coherence": "e89d9ac2a63b",
-    "climat_ia": true
+    "climat_ia": true,
+    "doublon_de": "budget-2027-la-copie-finale-de-sebastien-lecornu-avant-de-faire-adopter-le-texte"
    },
    {
     "id": "en-direct-budget-2027-suivez-la-journee-politique-en-france-a-la-veille-de-l-exa",
@@ -4417,12 +6567,12 @@
     "theme": "Proche-Orient",
     "theme_origine": "modele",
     "coherence": "1a597eb8b600",
-    "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
      "importance": 48
-    }
+    },
+    "climat_ia": true
    },
    {
     "id": "l-election-d-ulrich-siegmund-candidat-du-parti-d-extreme-dro",
@@ -4540,12 +6690,12 @@
     "theme": "",
     "theme_origine": "modele",
     "coherence": "ca7f935b1a08",
-    "climat_ia": true,
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
      "importance": 28
-    }
+    },
+    "climat_ia": true
    },
    {
     "id": "le-parlement-israelien-appele-a-voter-jeudi-sur-le-gouvernem",
@@ -4754,12 +6904,12 @@
     "theme": "Proche-Orient",
     "theme_origine": "modele",
     "coherence": "b0ab590161eb",
-    "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
      "importance": 60
-    }
+    },
+    "climat_ia": true
    },
    {
     "id": "le-tech-flash-megaspeed-un-dirigeant-inculpe-pour-trafic-de-",
@@ -4886,12 +7036,12 @@
     "theme": "Trump et États-Unis",
     "theme_origine": "modele",
     "coherence": "c475282c971f",
-    "climat_ia": true,
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
      "importance": 40
-    }
+    },
+    "climat_ia": true
    },
    {
     "id": "l-influenceur-masculiniste-andrew-tate-inculpe-au-royaume-un",
@@ -4957,12 +7107,12 @@
     "theme": "",
     "theme_origine": "modele",
     "coherence": "95648be126e1",
-    "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
      "importance": 64
-    }
+    },
+    "climat_ia": true
    },
    {
     "id": "ginette-kolinka-rescapee-et-passeuse-de-memoire-de-la-shoah-",
@@ -5139,12 +7289,12 @@
     "en_clair": "La figure de la gauche américaine Alexandria Ocasio-Cortez briguera le siège de sénateur de New York en 2028. Elle renonce ainsi à une candidature à la Maison Blanche pour privilégier une stratégie prudente.",
     "matiere_modele": "politique-institutions",
     "coherence": "a3d597b34d1b",
-    "climat_ia": true,
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
      "importance": 32
-    }
+    },
+    "climat_ia": true
    },
    {
     "id": "royaume-uni-le-cma-enquete-meta-sur-l-acces-des-agents-d-ia-",
@@ -5277,12 +7427,12 @@
     "theme": "",
     "theme_origine": "modele",
     "coherence": "f3845596b108",
-    "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
      "importance": 44
-    }
+    },
+    "climat_ia": true
    },
    {
     "id": "air-france-klm-sees-stronger-than-expected-brazil-results-in",
@@ -5320,12 +7470,12 @@
     "theme": "",
     "theme_origine": "modele",
     "coherence": "9bd59a644be2",
-    "climat_ia": true,
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
      "importance": 8
-    }
+    },
+    "climat_ia": true
    },
    {
     "id": "l-union-europeenne-veut-interdire-l-elevage-en-cage-des-vola",
@@ -5365,12 +7515,12 @@
     "theme": "",
     "theme_origine": "modele",
     "coherence": "b0cf01917f48",
-    "climat_ia": true,
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
      "importance": 8
-    }
+    },
+    "climat_ia": true
    },
    {
     "id": "gemini-lance-un-nouvel-outil-gratuit-pour-retoucher-vos-imag",
@@ -5425,12 +7575,12 @@
     "theme": "Intelligence artificielle",
     "theme_origine": "modele",
     "coherence": "f25384d551e7",
-    "climat_ia": true,
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
      "importance": 20
-    }
+    },
+    "climat_ia": true
    },
    {
     "id": "hong-kong-mother-who-took-cocaine-near-newborn-must-stay-in-",
@@ -5469,12 +7619,12 @@
     "theme": "",
     "theme_origine": "modele",
     "coherence": "eaa6fe079c7d",
-    "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
      "importance": 8
-    }
+    },
+    "climat_ia": true
    },
    {
     "id": "defense-chief-discusses-cooperation-in-high-level-meetings-w",
@@ -5515,12 +7665,12 @@
     "theme": "",
     "theme_origine": "modele",
     "coherence": "b4377569bf65",
-    "climat_ia": true,
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
      "importance": 8
-    }
+    },
+    "climat_ia": true
    },
    {
     "id": "american-customers-chinese-owners-nvidia-s-partner-blind-spo",
@@ -5610,12 +7760,12 @@
     "importance": "normale",
     "une": false,
     "coherence": "db348939427a",
-    "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
      "importance": 8
-    }
+    },
+    "climat_ia": true
    },
    {
     "id": "tiktok-first-company-to-be-fined-under-australia-s-social-me",
@@ -5658,12 +7808,12 @@
     "theme": "",
     "theme_origine": "modele",
     "coherence": "9ce47a5f73e6",
-    "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
      "importance": 16
-    }
+    },
+    "climat_ia": true
    },
    {
     "id": "iran-government-shutdown-over-gas-shortage-and-flu-outbreak",
@@ -5768,12 +7918,12 @@
     "theme": "",
     "theme_origine": "modele",
     "coherence": "0419f797d14d",
-    "climat_ia": true,
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
      "importance": 8
-    }
+    },
+    "climat_ia": true
    },
    {
     "id": "les-secrets-des-coquilles-d-uf-a-la-fois-solides-et-fragiles",
@@ -5823,12 +7973,12 @@
     "theme": "",
     "theme_origine": "modele",
     "coherence": "0fdbf6f0f997",
-    "climat_ia": true,
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
      "importance": 8
-    }
+    },
+    "climat_ia": true
    },
    {
     "id": "presidentielle-2027-macron-et-le-gouvernement-ouvrent-la-por",
@@ -5875,12 +8025,12 @@
     "theme": "Présidentielle 2027",
     "theme_origine": "modele",
     "coherence": "0737b2939dea",
-    "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
      "importance": 12
-    }
+    },
+    "climat_ia": true
    },
    {
     "id": "presidentielle-2027-selon-notre-sondage-exclusif-lisnard-dep",
@@ -5964,12 +8114,12 @@
     "theme": "Trump et États-Unis",
     "theme_origine": "modele",
     "coherence": "814121136a6e",
-    "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
      "importance": 16
-    }
+    },
+    "climat_ia": true
    },
    {
     "id": "abou-dhabi-addis-abeba-riyad-5-questions-pour-comprendre-les",
@@ -6009,12 +8159,12 @@
     "theme": "",
     "theme_origine": "modele",
     "coherence": "a65949c7aee9",
-    "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
      "importance": 8
-    }
+    },
+    "climat_ia": true
    },
    {
     "id": "pourquoi-les-cryptomonnaies-s-effondrent-face-aux-menaces-de",
@@ -6166,12 +8316,12 @@
     "theme": "Climat et météo",
     "theme_origine": "modele",
     "coherence": "8eab974b4554",
-    "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
      "importance": 16
-    }
+    },
+    "climat_ia": true
    },
    {
     "id": "football-philippe-clement-ancien-entra-neur-de-l-as-monaco-a",
@@ -6226,12 +8376,12 @@
     "theme": "Football",
     "theme_origine": "modele",
     "coherence": "07ed1de63187",
-    "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
      "importance": 16
-    }
+    },
+    "climat_ia": true
    },
    {
     "id": "mode-la-robe-de-la-vengeance-de-lady-diana-vendue-aux-encher",
@@ -6311,12 +8461,12 @@
     "theme": "Présidentielle 2027",
     "theme_origine": "modele",
     "coherence": "47753e9f0bdd",
-    "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
      "importance": 0
-    }
+    },
+    "climat_ia": true
    },
    {
     "id": "budget-de-la-secu-contraint-a-des-concessions-sebastien-lecornu-aboutit-a-un-def",
@@ -6532,12 +8682,12 @@
     "theme": "",
     "theme_origine": "modele",
     "coherence": "b2c077e81a88",
-    "climat_ia": true,
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
      "importance": 72
-    }
+    },
+    "climat_ia": true
    },
    {
     "id": "watch-what-hurdles-remain-before-a-new-israeli-government-fo",
@@ -6594,12 +8744,12 @@
     "theme": "Proche-Orient",
     "theme_origine": "modele",
     "coherence": "8e37413eeb15",
-    "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
      "importance": 28
-    }
+    },
+    "climat_ia": true
    },
    {
     "id": "rencontre-a-rome-entre-marine-le-pen-et-giorgia-meloni-je-t-",
@@ -6655,12 +8805,12 @@
     "theme": "Extrême droite en Europe",
     "theme_origine": "modele",
     "coherence": "1c608afe670b",
-    "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
      "importance": 28
-    }
+    },
+    "climat_ia": true
    },
    {
     "id": "chute-de-bachar-el-assad-deux-ans-plus-tard-la-place-de-la-s",
@@ -6876,12 +9026,12 @@
     "theme": "Présidentielle 2027",
     "theme_origine": "modele",
     "coherence": "85a4c2a4d6ee",
-    "climat_ia": true,
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
      "importance": 16
-    }
+    },
+    "climat_ia": true
    },
    {
     "id": "belgian-murderer-escapes-prison-by-swapping-clothes-with-tee",
@@ -6935,12 +9085,12 @@
     "theme": "",
     "theme_origine": "modele",
     "coherence": "d013d3510fe2",
-    "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
      "importance": 20
-    }
+    },
+    "climat_ia": true
    },
    {
     "id": "like-a-giant-sponge-restoring-uk-temperate-rainforests-may-r",
@@ -6985,12 +9135,12 @@
     "theme": "Climat et météo",
     "theme_origine": "modele",
     "coherence": "2f77b67fd134",
-    "climat_ia": true,
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
      "importance": 8
-    }
+    },
+    "climat_ia": true
    },
    {
     "id": "central-tokyo-breaks-annual-rainfall-record-for-first-time-i",
@@ -7035,12 +9185,12 @@
     "theme": "Climat et météo",
     "theme_origine": "modele",
     "coherence": "ddf36c211c39",
-    "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
      "importance": 8
-    }
+    },
+    "climat_ia": true
    },
    {
     "id": "november-just-shattered-another-dire-temperature-record-the-",
@@ -7217,12 +9367,12 @@
     "theme": "Intelligence artificielle",
     "theme_origine": "modele",
     "coherence": "a754b280cf7f",
-    "climat_ia": true,
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
      "importance": 12
-    }
+    },
+    "climat_ia": true
    },
    {
     "id": "conflits-epidemies-climat-l-onu-sollicite-37-milliards-de-do",
@@ -7377,12 +9527,12 @@
     "theme": "Trump et États-Unis",
     "theme_origine": "modele",
     "coherence": "7acafd2790eb",
-    "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
      "importance": 8
-    }
+    },
+    "climat_ia": true
    },
    {
     "id": "alexandria-ocasio-cortez-to-run-for-us-senate-in-2028",
@@ -7476,12 +9626,12 @@
     "theme": "",
     "theme_origine": "modele",
     "coherence": "d46c8ef085af",
-    "climat_ia": true,
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
      "importance": 16
-    }
+    },
+    "climat_ia": true
    },
    {
     "id": "vietnam-seeking-a-trade-deal-unveils-plans-for-919-million-t",
@@ -7534,12 +9684,12 @@
     "theme": "Trump et États-Unis",
     "theme_origine": "modele",
     "coherence": "0ae1a5f0daea",
-    "climat_ia": true,
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
      "importance": 16
-    }
+    },
+    "climat_ia": true
    },
    {
     "id": "why-europe-s-progressive-parties-should-use-strategic-foresi",
@@ -7577,12 +9727,12 @@
     "theme": "Extrême droite en Europe",
     "theme_origine": "modele",
     "coherence": "b95c404376fd",
-    "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
      "importance": 4
-    }
+    },
+    "climat_ia": true
    },
    {
     "id": "projet-starmind-les-scientifiques-s-organisent-pour-empecher",
@@ -7628,12 +9778,12 @@
     "theme": "Projet Starmind",
     "theme_origine": "modele",
     "coherence": "d7eb463b3d03",
-    "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
      "importance": 8
-    }
+    },
+    "climat_ia": true
    },
    {
     "id": "elizabeth-warren-is-back-and-ready-to-take-on-trump-and-corp",
@@ -7673,12 +9823,12 @@
     "theme": "Trump et États-Unis",
     "theme_origine": "modele",
     "coherence": "2e05e45e10de",
-    "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
      "importance": 8
-    }
+    },
+    "climat_ia": true
    },
    {
     "id": "metro-boulot-compulsions-alimentaires-le-travail-nous-pousse",
@@ -7721,12 +9871,12 @@
     "theme": "",
     "theme_origine": "modele",
     "coherence": "eedb88eed75e",
-    "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
      "importance": 8
-    }
+    },
+    "climat_ia": true
    },
    {
     "id": "plut-t-que-de-pourchasser-les-oligarques-nous-devons-nous-de",
@@ -7766,12 +9916,12 @@
     "theme": "",
     "theme_origine": "modele",
     "coherence": "b69de14e1965",
-    "climat_ia": true,
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
      "importance": 8
-    }
+    },
+    "climat_ia": true
    },
    {
     "id": "russia-cites-fake-phone-call-to-nix-european-role-in-peace-t",
@@ -7863,12 +10013,12 @@
     "theme": "",
     "theme_origine": "modele",
     "coherence": "0a0d5efa18bc",
-    "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
      "importance": 16
-    }
+    },
+    "climat_ia": true
    },
    {
     "id": "consultation-parent-prof",
@@ -7904,12 +10054,12 @@
     "theme": "",
     "theme_origine": "modele",
     "coherence": "017f4fb8dd5b",
-    "climat_ia": true,
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
      "importance": 4
-    }
+    },
+    "climat_ia": true
    },
    {
     "id": "play-and-plain-language-are-among-six-ways-volunteers-suppor",
@@ -7947,12 +10097,12 @@
     "theme": "",
     "theme_origine": "modele",
     "coherence": "2041cd995a43",
-    "climat_ia": true,
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
      "importance": 4
-    }
+    },
+    "climat_ia": true
    },
    {
     "id": "vaccine-shows-promise-in-helping-dogs-fight-silent-killer",
@@ -7990,12 +10140,12 @@
     "theme": "",
     "theme_origine": "modele",
     "coherence": "48758e03081f",
-    "climat_ia": true,
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
      "importance": 4
-    }
+    },
+    "climat_ia": true
    },
    {
     "id": "a-sent-le-sarrasin-quatre-mois-de-prison-avec-sursis-pour-le",
@@ -8050,12 +10200,12 @@
     "theme_v": 3,
     "domaine_revu": true,
     "coherence": "75115f22d4eb",
-    "climat_ia": true,
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
      "importance": 16
-    }
+    },
+    "climat_ia": true
    },
    {
     "id": "cold-air-pool-at-senj-gahara-in-oku-nikko-reverses-typical-e",
@@ -8093,12 +10243,12 @@
     "theme": "Climat et météo",
     "theme_origine": "modele",
     "coherence": "aeb4a2ad27d7",
-    "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
      "importance": 4
-    }
+    },
+    "climat_ia": true
    },
    {
     "id": "yasmina-reza-l-enfance-a-la-troisieme-personne",
@@ -8138,12 +10288,12 @@
     "theme_v": 2,
     "domaine_revu": true,
     "coherence": "9beae4744231",
-    "climat_ia": true,
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
      "importance": 4
-    }
+    },
+    "climat_ia": true
    },
    {
     "id": "mother-of-pearl-gives-colorful-clues-to-its-origin",
@@ -8181,12 +10331,12 @@
     "theme": "",
     "theme_origine": "modele",
     "coherence": "a39301c9670d",
-    "climat_ia": true,
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
      "importance": 4
-    }
+    },
+    "climat_ia": true
    },
    {
     "id": "your-brain-has-a-hidden-filter-that-helps-decide-which-memor",
@@ -8224,12 +10374,12 @@
     "theme": "",
     "theme_origine": "modele",
     "coherence": "dc80f7badcad",
-    "climat_ia": true,
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
      "importance": 4
-    }
+    },
+    "climat_ia": true
    },
    {
     "id": "sanctions-against-russia-s-shadow-fleet-are-working",
@@ -8267,12 +10417,12 @@
     "theme": "Ukraine et Russie",
     "theme_origine": "modele",
     "coherence": "08b76ca242e0",
-    "climat_ia": true,
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
      "importance": 4
-    }
+    },
+    "climat_ia": true
    },
    {
     "id": "presidentielle-2027-david-lisnard-rebat-les-cartes-de-la-primaire-sauvage-a-droi",
@@ -8296,12 +10446,12 @@
     "theme": "Présidentielle 2027",
     "theme_origine": "modele",
     "coherence": "63ca94ffc0e9",
-    "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
      "importance": 0
-    }
+    },
+    "climat_ia": true
    },
    {
     "id": "budget-2027-sebastien-lecornu-en-passe-d-enclencher-une-serie-de-49-3-avec-le-so",
@@ -8354,12 +10504,12 @@
     "theme": "Budget de la France",
     "theme_origine": "modele",
     "coherence": "ca929e1f81a5",
-    "climat_ia": true,
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
      "importance": 0
-    }
+    },
+    "climat_ia": true
    },
    {
     "id": "mouvement-lyceen-de-paris-a-grenoble-les-derniers-foyers-de-mobilisation-sous-ha",
@@ -8523,12 +10673,12 @@
     "une": false,
     "theme": "",
     "theme_origine": "modele",
-    "climat_ia": true,
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
      "importance": 20
-    }
+    },
+    "climat_ia": true
    },
    {
     "id": "presidentielle-au-havre-jean-luc-melenchon-denonce-un-aligne",
@@ -8574,12 +10724,12 @@
     "une": false,
     "theme": "Présidentielle 2027",
     "theme_origine": "modele",
-    "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
      "importance": 36
-    }
+    },
+    "climat_ia": true
    },
    {
     "id": "pakistan-huit-morts-dont-trois-ressortissants-etrangers-lors",
@@ -8685,12 +10835,12 @@
     "une": false,
     "theme": "Trump et États-Unis",
     "theme_origine": "modele",
-    "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
      "importance": 40
-    }
+    },
+    "climat_ia": true
    },
    {
     "id": "u-s-army-executes-fort-hood-shooter-nidal-hasan-by-firing-sq",
@@ -8726,12 +10876,12 @@
     "une": false,
     "theme": "Trump et États-Unis",
     "theme_origine": "modele",
-    "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
      "importance": 48
-    }
+    },
+    "climat_ia": true
    },
    {
     "id": "highway-tunnel-fire-in-china-kills-26-state-media-reports",
@@ -8775,12 +10925,12 @@
     "une": false,
     "theme": "",
     "theme_origine": "modele",
-    "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
      "importance": 24
-    }
+    },
+    "climat_ia": true
    },
    {
     "id": "cuba-condemns-plane-dropping-leaflets-over-violation-of-its-",
@@ -8828,12 +10978,12 @@
     "une": false,
     "theme": "",
     "theme_origine": "modele",
-    "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
      "importance": 20
-    }
+    },
+    "climat_ia": true
    },
    {
     "id": "christine-lagarde-a-prefere-le-multilateralisme-cultive-du-f",
@@ -8882,12 +11032,12 @@
     "une": false,
     "theme": "",
     "theme_origine": "modele",
-    "climat_ia": true,
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
      "importance": 32
-    }
+    },
+    "climat_ia": true
    },
    {
     "id": "bruno-retailleau-saisit-le-conseil-constitutionnel-au-sujet-",
@@ -8934,12 +11084,12 @@
     "une": true,
     "theme": "Présidentielle 2027",
     "theme_origine": "modele",
-    "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
      "importance": 12
-    }
+    },
+    "climat_ia": true
    },
    {
     "id": "the-biggest-revelations-of-jensen-huang-s-week-in-washington",
@@ -8981,12 +11131,12 @@
     "une": false,
     "theme": "Intelligence artificielle",
     "theme_origine": "modele",
-    "climat_ia": true,
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
      "importance": 16
-    }
+    },
+    "climat_ia": true
    },
    {
     "id": "a-l-assemblee-les-deputes-adoptent-une-resolution-sur-la-rec",
@@ -9033,12 +11183,12 @@
     "une": false,
     "theme": "",
     "theme_origine": "modele",
-    "climat_ia": true,
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
      "importance": 16
-    }
+    },
+    "climat_ia": true
    },
    {
     "id": "la-victoire-de-la-droite-et-de-l-extreme-droite-en-espagne-s",
@@ -9121,12 +11271,12 @@
     "une": false,
     "theme": "",
     "theme_origine": "modele",
-    "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
      "importance": 8
-    }
+    },
+    "climat_ia": true
    },
    {
     "id": "climat-le-super-el-ni-o-va-continuer-de-bouleverser-la-plane",
@@ -9163,12 +11313,12 @@
     "une": false,
     "theme": "Climat et météo",
     "theme_origine": "modele",
-    "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
      "importance": 12
-    }
+    },
+    "climat_ia": true
    },
    {
     "id": "canicule-secheresse-inondations-les-phenomenes-meteorologiqu",
@@ -9209,12 +11359,12 @@
     "une": false,
     "theme": "Climat et météo",
     "theme_origine": "modele",
-    "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
      "importance": 8
-    }
+    },
+    "climat_ia": true
    },
    {
     "id": "la-commission-europeenne-accuse-meta-de-ne-pas-proteger-les-",
@@ -9255,12 +11405,12 @@
     "une": false,
     "theme": "Intelligence artificielle",
     "theme_origine": "modele",
-    "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
      "importance": 8
-    }
+    },
+    "climat_ia": true
    },
    {
     "id": "most-detailed-milky-way-map-yet-reveals-hidden-black-holes-a",
@@ -9300,12 +11450,12 @@
     "une": false,
     "theme": "",
     "theme_origine": "modele",
-    "climat_ia": true,
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
      "importance": 8
-    }
+    },
+    "climat_ia": true
    },
    {
     "id": "minutes-of-the-board-s-discount-rate-meetings-on-october-19-",
@@ -9344,12 +11494,12 @@
     "une": false,
     "theme": "",
     "theme_origine": "modele",
-    "climat_ia": true,
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
      "importance": 8
-    }
+    },
+    "climat_ia": true
    },
    {
     "id": "26-2-miles-250-miles-above-earth-nasa-astronaut-to-run-marat",
@@ -10130,12 +12280,12 @@
     "une": false,
     "theme": "Budget de la France",
     "theme_origine": "modele",
-    "climat_ia": true,
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
      "importance": 0
-    }
+    },
+    "climat_ia": true
    },
    {
     "id": "l-interminable-chantier-de-la-reforme-du-lycee-en-toile-de-fond-du-mouvement-lyc",
@@ -10158,12 +12308,12 @@
     "une": false,
     "theme": "Mouvement lycéen",
     "theme_origine": "modele",
-    "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
      "importance": 0
-    }
+    },
+    "climat_ia": true
    },
    {
     "id": "affaire-nvidia-le-groupe-reconnait-des-faiblesses-importantes-dans-ses-controles",
@@ -10186,12 +12336,12 @@
     "une": false,
     "theme": "Intelligence artificielle",
     "theme_origine": "modele",
-    "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
      "importance": 0
-    }
+    },
+    "climat_ia": true
    },
    {
     "id": "j-aurais-du-etre-plus-prudent-bouscule-par-les-senateurs-americains-jensen-huang",

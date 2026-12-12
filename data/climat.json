@@ -92,7 +92,7 @@
    "variation": 4
   },
   "2026-12-10": {
-   "score": 32,
+   "score": 33,
    "etiquette": "Prudence",
    "nb": 90,
    "cote": "off",
@@ -119,12 +119,12 @@
      "part": 3
     }
    ],
-   "variation": -2
+   "variation": -1
   },
   "2026-12-11": {
-   "score": 38,
+   "score": 33,
    "etiquette": "Prudence",
-   "nb": 87,
+   "nb": 82,
    "cote": "off",
    "facteurs": [
     {
@@ -132,7 +132,7 @@
      "titre": "Un dirigeant de Megaspeed inculpé pour trafic de puces Nvidia vers la Chine",
      "sens": "off",
      "facteur": "avis du modèle",
-     "part": 3
+     "part": 4
     },
     {
      "id": "l-influenceur-masculiniste-andrew-tate-inculpe-au-royaume-un",
@@ -149,7 +149,37 @@
      "part": 3
     }
    ],
-   "variation": 6
+   "variation": 0
+  },
+  "2026-12-12": {
+   "score": 34,
+   "etiquette": "Prudence",
+   "nb": 75,
+   "cote": "off",
+   "facteurs": [
+    {
+     "id": "etats-unis-deux-morts-et-un-blesse-au-cours-d-une-fusillade-",
+     "titre": "Etats-Unis : deux morts et un blessé au cours d'une fusillade dans un centre islamique de Milwaukee",
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "part": 5
+    },
+    {
+     "id": "la-britannique-ethel-caterham-doyenne-de-l-humanite-est-mort",
+     "titre": "La Britannique Ethel Caterham, doyenne de l'humanité, est morte à 117 ans",
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "part": 4
+    },
+    {
+     "id": "l-europe-nouvelle-plaque-tournante-du-trafic-de-puces",
+     "titre": "L'Europe, nouvelle plaque tournante du trafic de puces ?",
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "part": 3
+    }
+   ],
+   "variation": 1
   }
  }
 }
