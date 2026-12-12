@@ -49,14 +49,31 @@ class AccueilTest(unittest.TestCase):
         self.assertEqual(d.bloc_accueil(donnees(item("a", 5), item("b", 4, "sport"))), "")
         self.assertEqual(d.bloc_accueil(donnees(item("a", 5), item("b", 4, "sport"), item("c", 3, en_clair=""))), "")
 
-    def test_rubriques_variees_d_abord(self):
-        bloc = d.bloc_accueil(donnees(item("a", 5), item("b", 5), item("x", 5), item("c", 4, "sport"), item("e", 3, "economie-entreprises"),
-                                      item("f", 2, "culture-divertissement"), item("g", 1, "tech-numerique")))
-        for attendu in ("n-a", "n-b", "n-c"):
-            self.assertIn(attendu, bloc)
-        self.assertNotIn("n-x", bloc)       # pas plus de deux sujets d'une même rubrique tant qu'il reste du choix
-        for absent in ("n-e", "n-f", "n-g"):
-            self.assertNotIn(absent, bloc)
+    def test_l_accueil_reprend_les_trois_premieres_de_la_page_dans_le_meme_ordre(self):
+        """Avant : l'accueil limitait à 2 par rubrique, la page à 3 ; la 3e actualité de la page (12 décembre) manquait à l'accueil."""
+        donnees_ = donnees(item("a", 5), item("b", 5), item("x", 5), item("c", 4, "sport"), item("e", 3, "economie-entreprises"),
+                           item("f", 2, "culture-divertissement"), item("g", 1, "tech-numerique"))
+        page = [it["id"] for it in d.a.cinq_plus_importantes(donnees_, d.a.NB_TOP)[0]]
+        bloc = d.bloc_accueil(donnees_)
+        import re
+        self.assertEqual(re.findall(r'#n-([\w-]+)"', bloc), page[:3])
+        self.assertEqual({"a", "b", "x"}, set(page[:3]))        # trois de la même rubrique : la page les montre, l'accueil aussi
+
+    def test_alignement_dans_tous_les_cas(self):
+        """Quelles que soient les données (rubriques, notes, « Une », jours), l'accueil = les trois premières de la page."""
+        import random
+        import re
+        doms = ["international", "sport", "economie-entreprises", "culture-divertissement", "sciences-environnement", "politique-institutions"]
+        hasard = random.Random(12)
+        for essai in range(60):
+            items = [item(f"i{n}", hasard.randint(1, 5), hasard.choice(doms[:hasard.randint(1, 6)]),
+                          recent=f"2026-12-0{hasard.randint(6, 7)}T{hasard.randint(10, 23)}:00:00Z", une=(hasard.random() < 0.1))
+                     for n in range(hasard.randint(3, 25))]
+            donnees_ = donnees(*items)
+            page = [it["id"] for it in d.a.cinq_plus_importantes(donnees_, d.a.NB_TOP)[0]]
+            bloc = d.bloc_accueil(donnees_)
+            if bloc:
+                self.assertEqual(re.findall(r'#n-([\w-]+)"', bloc), page[:3], f"essai {essai}")
 
     def test_injection_apres_a_venir_et_idempotente(self):
         bloc = d.bloc_accueil(donnees(item("a", 5), item("b", 4, "sport"), item("c", 3, "economie-entreprises")))

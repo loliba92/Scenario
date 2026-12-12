@@ -93,8 +93,10 @@ def _ordre(x: dict) -> tuple:
 
 
 def choix_du_jour(donnees: dict, nb: int, aujourdhui: dt.date | None = None) -> list[dict]:
-    """Les actualités les plus importantes des derniers jours : exactement les mêmes que le bloc du haut de la page Actualité."""
-    return a.cinq_plus_importantes(donnees, nb)[0]
+    """Les `nb` premières du bloc « Les 9 plus importantes » de la page Actualité, dans le même ordre.
+    On calcule la liste complète de la page puis on la raccourcit : demander directement `nb` actualités appliquerait
+    une autre limite par rubrique (2 au lieu de 3) et l'accueil s'écarterait de la page."""
+    return a.cinq_plus_importantes(donnees, a.NB_TOP)[0][:nb]
 
 
 def _marque_scenario(it: dict, aujourdhui: dt.date) -> str:
