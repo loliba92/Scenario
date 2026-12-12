@@ -87,7 +87,7 @@
         revised: "Updated topic", spotify: "Listen on Spotify", private: "Private access", close: "Close" }
     : { nav: "Navigation principale", home: "Accueil", archives: "Éditions", search: "Recherche", glossary: "Glossaire", project: "Le projet",
         more: "Plus", press: "Revue de presse", newsletter: "Newsletter", contact: "Contact", follow: "Nous suivre", support: "Soutenir",
-        revised: "Sujet révisé", spotify: "Écouter sur Spotify", private: "Accès privé", close: "Fermer", themes: "Matières", upcoming: "Signaux", news: "Actualité" };
+        revised: "Sujet révisé", spotify: "Écouter sur Spotify", private: "Accès privé", close: "Fermer", themes: "Matières", upcoming: "Signaux", news: "Actualité", climate: "Climat" };
 
   function svg(paths) {
     return '<svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" ' +
@@ -131,7 +131,7 @@
   else if (file === "recherche.html") active = "archives";  // la recherche se lance depuis « Éditions »
   else if (file === "a-venir.html" && LANG === "fr") active = "upcoming";
   else if (file === "actualite.html" && LANG === "fr") active = "news";
-  else if (LANG === "fr" && (file === "le-projet.html" || file === "glossaire.html")) active = "more";
+  else if (LANG === "fr" && (file === "le-projet.html" || file === "glossaire.html" || file === "climat.html")) active = "more";
   else if (file === "le-projet.html") active = "project";
   else if (file === "glossaire.html") active = "glossary";
   else if (file === "newsletter.html" || file === "contact.html" || file === "sources.html") active = "more";
@@ -152,6 +152,7 @@
         { id: "project", href: root + "le-projet.html", label: T.project }
       ];
   var more = [
+    LANG === "fr" ? { id: "climate", href: root + "climat.html", label: T.climate } : null,
     LANG === "fr" ? { id: "glossary", href: root + "glossaire.html", label: T.glossary } : null,
     LANG === "fr" ? { id: "project", href: root + "le-projet.html", label: T.project } : null,
     { id: "press", href: root + "sources.html", label: T.press },

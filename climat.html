@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Le climat des nouvelles : prudence ou appétit — Scénario</title>
+<link rel="canonical" href="https://lesscenarios.fr/climat.html">
+<link rel="alternate" type="application/rss+xml" title="Scénario — L'actualité du jour" href="feed-actualite.xml">
+<link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#10151c">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Scénario">
+<link rel="stylesheet" href="assets/pwa-install.css">
+<meta name="description" content="Un score de 0 à 100 tiré de toutes les actualités des trois derniers jours : les nouvelles poussent-elles à la prudence ou à l&#x27;appétit pour le risque ? Mis à jour chaque jour.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Scénario">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:url" content="https://lesscenarios.fr/climat.html">
+<meta property="og:title" content="Le climat des nouvelles : prudence ou appétit — Scénario">
+<meta property="og:description" content="Un score de 0 à 100 tiré de toutes les actualités des trois derniers jours : les nouvelles poussent-elles à la prudence ou à l&#x27;appétit pour le risque ? Mis à jour chaque jour.">
+<meta property="og:image" content="https://lesscenarios.fr/assets/social/og-image-v2.png">
+<meta property="og:image:width" content="2508">
+<meta property="og:image:height" content="1412">
+<meta property="og:image:alt" content="Scénario — trois scénarios chiffrés pour chaque actualité : favorable, stable, dégradé.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Le climat des nouvelles : prudence ou appétit — Scénario">
+<meta name="twitter:description" content="Un score de 0 à 100 tiré de toutes les actualités des trois derniers jours : les nouvelles poussent-elles à la prudence ou à l&#x27;appétit pour le risque ? Mis à jour chaque jour.">
+<meta name="twitter:image" content="https://lesscenarios.fr/assets/social/og-image-v2.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink: #10151c;
+    --surface: #1a212b;
+    --surface-2: #212a35;
+    --hairline: #2c3644;
+    --paper: #ece7da;
+    --paper-dim: #a9a89c;
+    --gold: #cf9d4c;
+    --favorable: #5e9c78;
+    --stable: #6f8fae;
+    --degrade: #bd6248;
+  }
+
+  *,*::before,*::after{ box-sizing: border-box; }
+
+  html{ scroll-behavior: smooth; }
+
+  body{
+    margin:0;
+    background: var(--ink);
+    color: var(--paper);
+    font-family: "Inter", system-ui, sans-serif;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a{ color: inherit; }
+
+  ::selection{ background: var(--gold); color: var(--ink); }
+
+  :focus-visible{
+    outline: 2px solid var(--gold);
+    outline-offset: 3px;
+  }
+
+  .wrap{
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  header.masthead{
+    border-bottom: 1px solid var(--hairline);
+    padding: 28px 0 22px;
+  }
+
+  .masthead-row{
+    display:flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .wordmark{
+    font-family: "Fraunces", serif;
+    font-weight: 600;
+    font-size: 1.5rem;
+    letter-spacing: 0.01em;
+    text-decoration: none;
+  }
+
+  .wordmark span{ color: var(--gold); }
+
+  .brand-rio{ color: var(--gold); }
+
+  .brand{
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  .brand-row{
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    row-gap: 4px;
+    gap: 11px;
+  }
+
+
+  .brand-mark{
+    width: 30px;
+    height: 30px;
+    display: block;
+    flex: none;
+  }
+
+  nav.topnav{
+    background: var(--surface);
+    border-bottom: 1px solid var(--hairline);
+  }
+
+  nav.topnav .wrap{
+    display: flex;
+    gap: 16px;
+    padding: 12px 24px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  nav.topnav .wrap::-webkit-scrollbar{ display: none; }
+
+  .topnav a{ flex-shrink: 0; }
+
+  .topnav a{
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.76rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--paper-dim);
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    padding-bottom: 2px;
+  }
+
+  .topnav a svg{ display: block; flex-shrink: 0; }
+
+  .topnav a:hover{ color: var(--paper); }
+
+  .topnav a[aria-current="page"]{
+    color: var(--gold);
+    border-bottom-color: var(--gold);
+  }
+
+  .hero{
+    padding: 64px 0 40px;
+    border-bottom: 1px solid var(--hairline);
+  }
+
+  .eyebrow{
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--gold);
+    margin: 0 0 18px;
+  }
+
+  h1{
+    font-family: "Fraunces", serif;
+    font-weight: 600;
+    font-size: clamp(2.1rem, 5vw, 3.4rem);
+    line-height: 1.08;
+    letter-spacing: -0.01em;
+    margin: 0 0 16px;
+  }
+
+  .dek{
+    font-size: 1.1rem;
+    color: var(--paper-dim);
+    max-width: 62ch;
+    margin: 0;
+  }
+
+  section.body-section{ padding: 48px 0; border-bottom: 1px solid var(--hairline); }
+  section.body-section:last-of-type{ border-bottom: none; }
+
+  .section-label{
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--paper-dim);
+    margin: 0 0 8px;
+  }
+
+  .section-title{
+    font-family: "Fraunces", serif;
+    font-size: 1.6rem;
+    font-weight: 600;
+    margin: 0 0 20px;
+  }
+
+  .body-section p{
+    max-width: 62ch;
+    color: var(--paper-dim);
+    margin: 0 0 16px;
+  }
+
+  .body-section p:last-child{ margin-bottom: 0; }
+
+  .body-section strong{ color: var(--paper); font-weight: 500; }
+
+  .rhythm-grid{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 12px;
+    margin: 24px 0 0;
+    max-width: 62ch;
+  }
+
+  .rhythm-item{
+    background: var(--surface);
+    border: 1px solid var(--hairline);
+    border-radius: 6px;
+    padding: 12px 14px;
+  }
+
+  .rhythm-item .day{
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--gold);
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  .rhythm-item .topic{
+    font-size: 0.88rem;
+  }
+
+  .rhythm-item .rhythm-note{
+    display: block;
+    margin-top: 6px;
+    font-size: 0.76rem;
+    color: var(--paper-dim);
+    font-style: italic;
+  }
+
+  .cross-link{
+    display: inline-block;
+    margin-top: 28px;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.82rem;
+    color: var(--gold);
+    text-decoration: none;
+    border-bottom: 1px dotted var(--gold);
+    padding-bottom: 1px;
+  }
+
+  .cross-link:hover{ color: var(--paper); border-bottom-color: var(--paper); }
+
+  .toc{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 22px 0 0;
+  }
+
+  .toc a{
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--paper-dim);
+    text-decoration: none;
+    border: 1px solid var(--hairline);
+    border-radius: 100px;
+    padding: 6px 12px;
+    transition: color .15s, border-color .15s;
+  }
+
+  .toc a:hover{ color: var(--paper); border-color: var(--paper-dim); }
+
+  .perks{
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-width: 62ch;
+    margin: 20px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .perks li{
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    color: var(--paper-dim);
+    font-size: 0.95rem;
+  }
+
+  .perks li::before{
+    content: "✓";
+    color: var(--favorable);
+    font-family: "JetBrains Mono", monospace;
+    flex: none;
+  }
+
+  footer{
+    border-top: 1px solid var(--hairline);
+    padding: 32px 0 48px;
+  }
+
+
+  .legal-links{
+    display: flex;
+    gap: 18px;
+    flex-wrap: wrap;
+    margin: 24px 0 0;
+  }
+
+  .legal-links a{
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.76rem;
+    color: var(--paper-dim);
+    text-decoration: none;
+    border-bottom: 1px dotted transparent;
+  }
+
+  .legal-links a:hover{ color: var(--paper); border-bottom-color: var(--paper-dim); }
+
+  footer .caveat{
+    font-size: 0.84rem;
+    color: var(--paper-dim);
+    max-width: 62ch;
+    margin: 0;
+  }
+
+  /* ---------- Nous suivre (ancre du menu #nous-suivre) ---------- */
+  section.follow-block{
+    padding: 28px 0 32px;
+    border-top: 1px dashed var(--hairline);
+  }
+  .follow-block-label{
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--gold);
+    margin: 0 0 14px;
+  }
+  .follow-block-row{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .follow-btn{
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.74rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    text-decoration: none;
+    color: var(--gold);
+    background: transparent;
+    border: 1px solid var(--gold);
+    border-radius: 100px;
+    padding: 8px 16px;
+    flex-shrink: 0;
+    transition: background .15s, color .15s;
+  }
+  .follow-btn:hover{ background: var(--gold); color: var(--ink); }
+  .follow-btn svg{ display: block; flex-shrink: 0; }
+
+  /* ---------- Graphique de croissance de l'audience (composant .dc-chart-box,
+     voir docs/routine-prompt.md — variante "favorable" : série positive, pas
+     alarmante comme l'usage d'origine sur l'Horloge de l'Apocalypse) ---------- */
+  .dc-chart-box{
+    background: var(--surface);
+    border-left: 3px solid var(--favorable);
+    border-radius: 4px;
+    padding: 20px 22px 18px;
+    margin: 28px 0 0;
+  }
+  .dc-chart-label{
+    display: block;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--favorable);
+    margin: 0 0 8px;
+  }
+  .dc-chart-lead{
+    font-family: "Fraunces", serif;
+    font-size: 1.05rem;
+    font-weight: 500;
+    line-height: 1.35;
+    margin: 0 0 14px;
+    color: var(--paper);
+  }
+  .dc-chart-box svg{ display: block; width: 100%; height: auto; overflow: visible; }
+  .dc-line{ fill: none; stroke: var(--favorable); stroke-width: 2; stroke-linejoin: round; }
+  .dc-dot{ fill: var(--ink); stroke: var(--favorable); stroke-width: 2; }
+  .dc-dot.is-highlight{ fill: var(--favorable); stroke: var(--paper); stroke-width: 1.5; }
+  .dc-gridline{ stroke: var(--hairline); stroke-width: 1; stroke-dasharray: 2 3; }
+  .dc-axis{ stroke: var(--hairline); stroke-width: 1; }
+  .dc-axis-label{
+    font-family: "JetBrains Mono", monospace;
+    font-size: 9.5px;
+    fill: var(--paper-dim);
+  }
+  .dc-point-label{
+    font-family: "JetBrains Mono", monospace;
+    font-size: 10px;
+    font-weight: 700;
+  }
+  .dc-point-label.is-favorable{ fill: var(--favorable); }
+  .dc-chart-caption{
+    font-size: 0.8rem;
+    color: var(--paper-dim);
+    margin: 12px 0 0;
+    padding-top: 12px;
+    border-top: 1px dashed var(--hairline);
+  }
+
+  /* ---- Hero avec photo de fond [AJOUTÉ le 31 août 2026, retour utilisateur :
+     une image tournée vers le futur, "pour rêver le projet"] — .projet-hero
+     s'ajoute à .hero partagé, ne le modifie pas, donc n'affecte aucune autre
+     page. Voie lactée sur silhouette de montagnes (licence Pexels, crédit dans
+     assets/social/pub-photos/credits.json) — déjà très sombre nativement,
+     dégradé plus léger que sur archives.html pour laisser voir les étoiles
+     tout en gardant le texte et les pastilles du sommaire lisibles. */
+  .hero.projet-hero{
+    position: relative;
+    padding: 96px 0 60px;
+    background:
+      linear-gradient(180deg, rgba(16,21,28,0.25) 0%, rgba(16,21,28,0.7) 70%, var(--ink) 100%),
+      url('assets/social/pub-photos/vision-avenir.jpg') center 65% / cover no-repeat;
+  }
+
+  .hero.projet-hero .eyebrow,
+  .hero.projet-hero h1,
+  .hero.projet-hero .dek{
+    position: relative;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.5);
+  }
+
+  .hero.projet-hero .toc a{
+    background: rgba(16,21,28,0.55);
+    border-color: rgba(169,168,156,0.4);
+  }
+
+  @media (max-width: 600px){
+    .hero.projet-hero{ padding: 64px 0 44px; }
+  }
+
+  /* ---- Refonte UX de la page projet ---- */
+  section.body-section{ scroll-margin-top: 64px; }
+  .body-section[id]{ scroll-margin-top: 64px; }
+  nav.toc-sticky{
+    position: sticky; top: 0; z-index: 20;
+    background: rgba(16,21,28,0.92); backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--hairline);
+  }
+  nav.toc-sticky .wrap{ display:flex; gap:8px; margin:0; padding-top:10px; padding-bottom:10px; overflow-x:auto; scrollbar-width:none; }
+  nav.toc-sticky .wrap::-webkit-scrollbar{ display:none; }
+  nav.toc-sticky a{ flex-shrink:0; white-space:nowrap; }
+  nav.toc-sticky a[aria-current="true"]{ background:var(--gold); border-color:var(--gold); color:var(--ink); font-weight:700; }
+
+  .bref{ padding: 40px 0 8px; }
+  .bref-grid{ display:grid; grid-template-columns:repeat(3, 1fr); gap:14px; margin-top:6px; }
+  .bref-card{
+    display:flex; flex-direction:column; gap:6px; text-decoration:none; color:var(--paper-dim);
+    background:var(--surface); border:1px solid var(--hairline); border-radius:10px; padding:18px;
+    transition:border-color .15s, transform .15s; font-size:0.92rem; line-height:1.5;
+  }
+  .bref-card:hover{ border-color:var(--gold); transform:translateY(-1px); }
+  .bref-card strong{ font-family:"Fraunces", serif; font-size:1.1rem; color:var(--paper); font-weight:600; }
+  .bref-n{ font-family:"JetBrains Mono", monospace; font-size:0.72rem; color:var(--gold); }
+  .bref-cta{ display:flex; flex-wrap:wrap; gap:10px; margin-top:18px; }
+  .bref-btn{
+    font-family:"JetBrains Mono", monospace; font-size:0.76rem; text-decoration:none; color:var(--paper);
+    border:1px solid var(--hairline); border-radius:100px; padding:9px 16px;
+  }
+  .bref-btn:hover{ border-color:var(--gold); }
+  .bref-btn.primary{ background:var(--gold); border-color:var(--gold); color:var(--ink); font-weight:700; }
+
+  .trio{ display:grid; grid-template-columns:repeat(3, 1fr); gap:12px; margin:0 0 22px; }
+  .trio-card{
+    background:var(--surface); border:1px solid var(--hairline); border-top:3px solid var(--stable);
+    border-radius:10px; padding:14px 16px; font-size:0.88rem; line-height:1.5; color:var(--paper-dim);
+    display:flex; flex-direction:column; gap:6px;
+  }
+  .trio-card.favorable{ border-top-color:var(--favorable); }
+  .trio-card.degrade{ border-top-color:var(--degrade); }
+  .trio-name{ font-family:"Fraunces", serif; font-weight:600; font-size:1.05rem; color:var(--paper); }
+
+  details.more{ margin: 4px 0 18px; }
+  details.more > summary{
+    list-style:none; cursor:pointer; display:inline-flex; align-items:center; gap:8px;
+    font-family:"JetBrains Mono", monospace; font-size:0.76rem; color:var(--gold);
+    border:1px solid var(--hairline); border-radius:100px; padding:8px 16px; margin-bottom:16px;
+  }
+  details.more > summary::-webkit-details-marker{ display:none; }
+  details.more > summary::after{ content:"+"; font-size:1rem; line-height:1; }
+  details.more[open] > summary::after{ content:"−"; }
+  details.more > summary:hover{ border-color:var(--gold); }
+
+  @media (max-width: 640px){
+    .bref-grid, .trio{ grid-template-columns:1fr; }
+    .bref{ padding-top:28px; }
+  }
+
+  .body-section p.lead{ font-size: 1.05rem; line-height: 1.6; color: var(--paper); max-width: 60ch; }
+  .audiences, .matieres-grid{ display:grid; grid-template-columns:repeat(3, 1fr); gap:12px; margin: 18px 0 20px; }
+  .audience-card, .matiere-card{
+    display:flex; flex-direction:column; gap:6px; background:var(--surface); border:1px solid var(--hairline);
+    border-radius:10px; padding:14px 16px; font-size:0.88rem; line-height:1.5; color:var(--paper-dim); text-decoration:none;
+  }
+  .audience-card strong, .matiere-card strong{ font-family:"Fraunces", serif; font-size:1.02rem; font-weight:600; color:var(--paper); }
+  .matiere-card{ transition:border-color .15s, transform .15s; }
+  .matiere-card:hover{ border-color:var(--gold); transform:translateY(-1px); }
+  .matiere-card strong::after{ content:" →"; color:var(--gold); }
+  @media (max-width: 640px){ .audiences, .matieres-grid{ grid-template-columns:1fr; } }
+
+  /* ---- Devise du site (5 oct. 2026) ---- */
+  .devise-footer{
+    flex: 1 0 100%; margin: 0 0 14px;
+    font-family: "Fraunces", Georgia, serif; font-style: italic; font-size: 1.05rem;
+    color: var(--gold, #cf9d4c);
+  }
+
+  /* ---- Page « L'actualité » : deux niveaux seulement (Sur Scénario en cartes, le reste en liste), on ne signale que ce qui existe ---- */
+  .actu-hero{ padding:28px 0 4px; border-bottom:0; }
+  .nw-rk{ font-family:"JetBrains Mono",monospace; font-size:.58rem; letter-spacing:.05em; text-transform:uppercase; padding:1px 6px; border-radius:4px;
+    border:1px solid var(--paper-dim); color:var(--paper-dim); white-space:nowrap; line-height:1.5; }
+  .nw-rk.rk-on{ border-color:var(--gold); color:var(--gold); }
+  .nw-rk.rk-na{ border-style:dashed; opacity:.75; }
+  .actu-label{ font-family:"JetBrains Mono",monospace; font-size:.72rem; letter-spacing:.1em; text-transform:uppercase; color:var(--gold); font-weight:600; margin:0 0 10px; }
+  .actu-hero h1{ font-family:"Fraunces",Georgia,serif; font-weight:600; font-size:2.2rem; line-height:1.14; margin:0 0 8px; text-wrap:balance; }
+  .actu-sous{ font-size:.95rem; line-height:1.5; margin:0 0 8px; color:var(--paper-dim); text-wrap:pretty; }
+  .actu-maj{ font-family:"JetBrains Mono",monospace; font-size:.72rem; color:var(--paper-dim); margin:0; }
+  .actu-bloc{ padding:20px 0 6px; margin-top:18px; border-top:1px solid var(--hairline); scroll-margin-top:84px; }
+  .actu-une{ border-top:0; margin-top:6px; }
+  .actu-vide{ color:var(--paper-dim); padding:26px 0; text-align:center; }
+  .actu-fen{ color:var(--paper-dim); font-weight:500; }
+  .actu-regle{ margin:2px 0 14px; color:var(--paper-dim); font-size:.9rem; line-height:1.4; max-width:62ch; }
+  .actu-semaine{ border-top:0; margin-top:6px; }
+  .nw-top{ margin-top:18px; }
+  .nw-rang{ display:inline-grid; place-items:center; flex:none; width:34px; height:34px; border-radius:50%; border:1.5px solid var(--gold);
+    background:color-mix(in srgb,var(--gold) 14%,var(--surface)); color:var(--gold); font:600 1.15rem/1 "Fraunces",Georgia,serif; font-variant-numeric:lining-nums; align-self:center; }
+  .nw-une .nw-rang{ width:46px; height:46px; font-size:1.6rem; background:var(--gold); color:var(--ink); }
+  .nw-une .nw-meta, .nw-top .nw-meta{ align-items:center; }
+  .actu-som{ display:flex; gap:8px; margin-top:12px; overflow-x:auto; scrollbar-width:none; }
+  .actu-som a{ flex:none; white-space:nowrap; font-size:.84rem; padding:7px 14px; min-height:36px; display:inline-flex; align-items:center; border:1px solid var(--hairline);
+    border-radius:99px; background:var(--surface); color:var(--paper); text-decoration:none; }
+  .actu-som a:hover, .actu-som a:focus-visible{ border-color:var(--gold); outline:none; }
+
+  /* Filtre par domaine : puces texte ; sur téléphone, la rangée défile dans son cadre (jamais la page) */
+  .filtres{ display:flex; align-items:center; flex-wrap:wrap; gap:10px 16px; margin:0 0 8px; }
+  .puces{ display:flex; gap:8px; min-width:0; max-width:100%; overflow-x:auto; scrollbar-width:none; }
+  .puces::-webkit-scrollbar{ display:none; }
+  .puce, .puce-new{ flex:none; font:inherit; font-size:.84rem; color:var(--paper-dim); background:var(--surface); border:1px solid var(--hairline); border-radius:99px;
+    padding:7px 14px; min-height:36px; cursor:pointer; white-space:nowrap; transition:border-color .15s, color .15s; }
+  .puce:hover, .puce-new:hover{ border-color:var(--gold); color:var(--paper); }
+  .puce[aria-pressed="true"], .puce-new[aria-pressed="true"]{ background:var(--gold); border-color:var(--gold); color:var(--ink); font-weight:600; }
+  .puce:focus-visible, .puce-new:focus-visible{ outline:2px solid var(--gold); outline-offset:2px; }
+  .puce-new:not([aria-pressed="true"]){ border-color:var(--gold); color:var(--gold); }
+  .puce-new .n{ font-family:"JetBrains Mono",monospace; font-size:.72rem; margin-left:4px; opacity:.85; }
+  .puce-new[hidden]{ display:none; }
+  .nw-new{ display:none; font-family:"JetBrains Mono",monospace; font-size:.6rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase;
+    color:var(--ink); background:var(--gold); border-radius:4px; padding:2px 6px; white-space:nowrap; }
+  .nw.is-new .nw-new{ display:inline-block; }
+  .puces{ flex:1 1 100%; }
+  .imp-f{ display:flex; align-items:center; gap:0; flex:none; }
+  .imp-l{ font-family:"JetBrains Mono",monospace; font-size:.66rem; letter-spacing:.08em; text-transform:uppercase; color:var(--paper-dim); margin-right:10px; }
+  .imp-b{ font:inherit; font-size:.8rem; color:var(--paper-dim); background:var(--surface); border:1px solid var(--hairline); margin-left:-1px;
+    padding:6px 12px; min-height:34px; cursor:pointer; white-space:nowrap; transition:color .15s, background .15s; }
+  .imp-b:first-of-type{ border-radius:99px 0 0 99px; margin-left:0; }
+  .imp-b:last-of-type{ border-radius:0 99px 99px 0; }
+  .imp-b .n{ font-family:"JetBrains Mono",monospace; font-size:.66rem; margin-left:6px; opacity:.75; }
+  .imp-b:hover{ color:var(--paper); }
+  .imp-b[aria-pressed="true"]{ background:var(--paper); border-color:var(--paper); color:var(--ink); font-weight:600; position:relative; }
+  .imp-b:focus-visible{ outline:2px solid var(--gold); outline-offset:2px; position:relative; }
+  @media (max-width:480px){ .imp-b{ padding:6px 9px; } .imp-l{ margin-right:8px; } .imp-b .n{ margin-left:4px; } }
+  @media (max-width:380px){ .imp-f{ flex:1 1 100%; flex-wrap:wrap; } .imp-l{ flex-basis:100%; margin:0 0 6px; } .imp-b .n{ display:none; } }
+  .compteur{ margin:0 0 0 auto; font-family:"JetBrains Mono",monospace; font-size:.72rem; color:var(--paper-dim); }
+
+  /* Sections et jours */
+  .actu-sec{ margin-top:22px; scroll-margin-top:84px; }
+  .actu-sec[hidden], .actu-jour[hidden], .nw-ancien[hidden], .nw[hidden], .nw-reste[hidden]{ display:none !important; }
+  .actu-sec-t{ font-family:"JetBrains Mono",monospace; font-size:.72rem; font-weight:600; letter-spacing:.1em; text-transform:uppercase; color:var(--gold); margin:0 0 12px; }
+  .actu-sec-t .n, .actu-jour-t .n{ color:var(--paper-dim); margin-left:6px; font-weight:500; }
+  .actu-jour + .actu-jour{ margin-top:18px; }
+  .nw-ancien{ margin-top:22px; }
+  .nw-ancien > summary{ cursor:pointer; list-style:none; font-family:"JetBrains Mono",monospace; font-size:.72rem; letter-spacing:.1em; text-transform:uppercase;
+    color:var(--gold); border:1px solid var(--hairline); border-radius:10px; padding:11px 14px; display:flex; align-items:center; gap:8px; }
+  .nw-ancien > summary::-webkit-details-marker{ display:none; }
+  .nw-ancien > summary::before{ content:"▸"; }
+  .nw-ancien[open] > summary::before{ content:"▾"; }
+  .nw-ancien > summary:hover{ border-color:var(--gold); }
+  .nw-ancien > summary:focus-visible{ outline:2px solid var(--gold); outline-offset:2px; }
+  .nw-ancien > summary .n{ color:var(--paper-dim); }
+  .nw-ancien[open] > summary{ margin-bottom:16px; }
+  .actu-jour-t{ font-family:"Fraunces",Georgia,serif; font-size:1.1rem; font-weight:600; margin:0 0 6px; }
+  .actu-jour-t .n{ font-family:"JetBrains Mono",monospace; font-size:.7rem; }
+
+  /* Cartes (Sur Scénario, À la une) */
+  .nw-grille{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; align-items:stretch; }
+  .nw{ background:var(--surface); border:1px solid var(--hairline); border-radius:12px; overflow:hidden; display:flex; flex-direction:column;
+    scroll-margin-top:84px; transition:border-color .15s; }
+  .nw > :not(.st){ margin-left:18px; margin-right:18px; }
+  .nw-meta{ display:flex; align-items:baseline; gap:10px; margin-top:16px; margin-bottom:6px; flex-wrap:wrap; }
+  .nw-tag{ font-family:"JetBrains Mono",monospace; font-size:.66rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--gold); white-space:nowrap; }
+  .dm-ic{ width:1.3em; height:1.3em; vertical-align:-.3em; margin-right:.45em; flex:none; }
+  .nw-imp{ margin-left:auto; display:inline-flex; align-items:center; gap:5px; font-family:"JetBrains Mono",monospace; font-size:.62rem;
+    font-weight:600; letter-spacing:.06em; text-transform:uppercase; color:var(--paper-dim); white-space:nowrap; align-self:center; }
+  .nw-imp svg{ width:12px; height:12px; flex:none; fill:currentColor; }
+  .nw-imp svg .vide{ opacity:.25; }
+  .nw-imp.imp-3{ color:var(--gold); }
+  .nw-imp.imp-2{ color:var(--paper); }
+  .nw .visually-hidden{ position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+  .nw-date{ font-family:"JetBrains Mono",monospace; font-size:.68rem; color:var(--paper-dim); }
+  .nw-titre{ font-family:"Fraunces",Georgia,serif; font-weight:600; font-size:1.12rem; line-height:1.3; margin:0; text-wrap:pretty; }
+  .nw-resume{ margin-top:6px; margin-bottom:16px; font-size:.92rem; line-height:1.5; }
+  .nw-titre:last-child, .nw-titre:has(+ .st){ margin-bottom:16px; }
+  .nw-pied2{ display:flex; align-items:center; justify-content:space-between; gap:8px 12px; flex-wrap:nowrap; margin-top:auto; margin-bottom:16px; padding-top:10px; }
+  .nw-src{ display:flex; flex:1 1 0; flex-wrap:wrap; align-items:center; gap:2px 8px; min-width:0; font-size:.8rem; color:var(--paper-dim); }
+  .nw-src-a{ display:inline-flex; align-items:center; gap:6px; color:var(--paper); text-decoration:none; }
+  .nw-src-a b{ font-weight:600; }
+  a.nw-src-a:hover{ color:var(--gold); }
+  .nw-src .ic, .nw-part .ic{ width:15px; height:15px; flex:none; }
+  .nw-src-a .ic{ color:var(--gold); }
+  .nw-aussi{ font-size:.74rem; }
+  .nw-aussi a{ color:var(--paper-dim); text-decoration:none; white-space:nowrap; }
+  .nw-aussi a + a::before{ content:"·"; margin:0 6px; color:var(--hairline); }
+  .nw-aussi a:hover{ color:var(--gold); }
+  .nw-src a:focus-visible, .nw-part:focus-visible{ outline:2px solid var(--gold); outline-offset:2px; }
+  .nw-part{ display:inline-flex; align-items:center; gap:7px; min-height:38px; padding:0 14px; border:1px solid var(--hairline); border-radius:999px; flex:none;
+    background:transparent; color:var(--paper); font:inherit; font-size:.78rem; cursor:pointer; white-space:nowrap; }
+  .nw-part:hover{ border-color:var(--gold); color:var(--gold); }
+  .nw-part.fait{ border-color:var(--gold); color:var(--gold); }
+  .nw[data-statut="publie"]{ box-shadow:inset 3px 0 0 var(--favorable); }
+  .nw[data-statut="prevu"]{ box-shadow:inset 3px 0 0 var(--gold); }
+  .nw[data-etat="file"]{ box-shadow:inset 3px 0 0 var(--stable); }
+  .nw-une{ background:var(--surface-2); }
+  .nw-une > :not(.st){ margin-left:24px; margin-right:24px; }
+  .nw-une .nw-meta{ margin-top:22px; }
+  .nw-une .nw-titre{ font-size:1.9rem; line-height:1.2; max-width:30ch; }
+  .nw-une .nw-resume{ font-size:1.02rem; max-width:62ch; margin-top:10px; }
+  .nw:target{ animation:repere 1.2s ease-out; }
+  @keyframes repere{ from{ outline:2px solid var(--gold); } to{ outline:2px solid transparent; } }
+
+  /* Statut : une ligne d'état (point + libellé) puis la question, en lien quand l'édition existe */
+  .st{ margin-top:auto; padding:12px 18px 14px; border-top:1px solid var(--hairline); display:flex; flex-direction:column; gap:4px; }
+  .nw-une .st{ padding:14px 24px 18px; }
+  .st-l{ display:flex; align-items:center; gap:8px; font-family:"JetBrains Mono",monospace; font-size:.68rem; font-weight:600; letter-spacing:.06em; text-transform:uppercase; color:var(--paper-dim); }
+  .st-l::before{ content:""; flex:none; width:7px; height:7px; border-radius:50%; background:currentColor; }
+  /* Fond du bloc : gris tant que le scénario n'est pas connu (prévu, en préparation, déjà traité, ancien) */
+  .st{ background:color-mix(in srgb,var(--paper-dim) 16%,var(--surface)); border-top-color:color-mix(in srgb,var(--paper-dim) 30%,transparent); }
+  /* Scénario publié : fond teinté selon le scénario le plus probable de l'édition (vert favorable, bleu stable, rouge dégradé) */
+  .st-favorable{ --sc:var(--favorable); } .st-stable{ --sc:var(--stable); } .st-degrade{ --sc:var(--degrade); }
+  .st-publie.st-favorable, .st-publie.st-stable, .st-publie.st-degrade{ background:color-mix(in srgb,var(--sc) 34%,var(--surface)); border-top-color:color-mix(in srgb,var(--sc) 70%,transparent); }
+  .st-publie.st-favorable .st-l, .st-publie.st-stable .st-l, .st-publie.st-degrade .st-l{ color:var(--paper); }
+  .st-publie.st-favorable .st-l::before, .st-publie.st-stable .st-l::before, .st-publie.st-degrade .st-l::before{ background:var(--sc); box-shadow:0 0 0 2px color-mix(in srgb,var(--sc) 35%,transparent); }
+  .st-publie.st-favorable .st-p, .st-publie.st-stable .st-p, .st-publie.st-degrade .st-p{ color:var(--paper); }
+  .st-l{ flex-wrap:wrap; row-gap:2px; } .st-t, .st-p{ white-space:nowrap; } .st-p{ font-weight:700; }
+  .st-p::before{ content:"·"; margin-right:8px; font-weight:400; }
+  .nw[data-kind="favorable"]{ box-shadow:inset 3px 0 0 var(--favorable); } .nw[data-kind="stable"]{ box-shadow:inset 3px 0 0 var(--stable); } .nw[data-kind="degrade"]{ box-shadow:inset 3px 0 0 var(--degrade); }
+  .st-q{ font-family:"Fraunces",Georgia,serif; font-size:.98rem; line-height:1.35; color:var(--paper); text-decoration:none; text-wrap:pretty; }
+  a.st-q::after{ content:"\00a0→"; color:var(--gold); }
+  a.st-q:hover{ color:var(--gold); }
+  a.st-q:focus-visible{ outline:2px solid var(--gold); outline-offset:2px; border-radius:2px; }
+
+  /* Le reste de l'actualité : liste compacte, filets fins, sans cadre */
+  .nw-liste{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:32px; }
+  .nw-liste .nw{ background:none; border:0; border-top:1px solid var(--hairline); border-radius:0; overflow:visible; padding:14px 0 16px; box-shadow:none; }
+  .nw-liste .nw:hover{ border-top-color:var(--gold); }
+  .nw-liste .nw > :not(.st){ margin-left:0; margin-right:0; }
+  .nw-liste .nw-meta{ margin:0 0 4px; }
+  .nw-liste .nw-titre{ font-size:1.02rem; }
+  .nw-liste .nw-resume{ margin-top:4px; margin-bottom:0; font-size:.88rem; color:var(--paper-dim); }
+  .nw-liste .nw-titre{ margin-bottom:0; }
+  .nw-liste .nw-pied2{ margin:8px 0 0; padding-top:0; }
+  .nw-liste .nw-part{ min-height:34px; padding:0 12px; }
+  .nw-liste .st{ border-top:0; padding:8px 12px 10px; margin-top:10px; border-radius:8px; }
+  .nw-liste .st-q{ font-family:inherit; font-size:.84rem; color:var(--paper-dim); }
+
+  /* Photos : celle du média (crédit visible) ou celle de l'édition ; en haut des cartes, en vignette dans la liste */
+  .nw > .nw-fig, .nw-une > .nw-fig{ position:relative; margin:0; background:var(--surface-2); }
+  .nw-fig img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+  /* Visuel de repli (sans photo, ou photo qui ne charge pas) : fond de la matière et son pictogramme, même cadre qu'une photo */
+  .nw-repli{ display:flex; align-items:center; justify-content:center; width:100%; aspect-ratio:16/9; color:var(--gold,#c9a227);
+    background:radial-gradient(120% 120% at 20% 10%,color-mix(in srgb,var(--gold,#c9a227) 16%,var(--surface-2)) 0%,var(--surface-2) 70%); }
+  .nw-repli .dm-ic{ width:34px; height:34px; opacity:.55; }
+  /* Fondu : le bas de la photo se fond dans la carte (courbe douce, sur 70 % de la hauteur) */
+  .nw > .nw-fig::after{ content:""; position:absolute; inset:auto 0 0 0; height:70%; pointer-events:none;
+    background:linear-gradient(180deg,transparent 0%,color-mix(in srgb,var(--surface) 6%,transparent) 15%,color-mix(in srgb,var(--surface) 22%,transparent) 32%,
+      color-mix(in srgb,var(--surface) 50%,transparent) 50%,color-mix(in srgb,var(--surface) 78%,transparent) 70%,color-mix(in srgb,var(--surface) 94%,transparent) 86%,var(--surface) 100%); }
+  .nw > .nw-fig figcaption{ z-index:1; }
+  .nw-liste .nw > .nw-fig::after, .nw-une.avec-photo > .nw-fig::after{ display:none; }
+  .nw-une.avec-photo{ display:grid; grid-template-columns:minmax(0,1fr) 36%; column-gap:8px; align-content:start; }
+  .nw-une.avec-photo > *{ grid-column:1; }
+  .nw-une.avec-photo > .nw-fig{ grid-column:2; grid-row:1 / span 6; margin:24px 24px 0 0; align-self:start; background:none; }
+  .nw-une.avec-photo > .st{ grid-column:1 / -1; margin-top:18px; }
+  .nw-une > .nw-fig img, .nw-une > .nw-fig .nw-repli{ border-radius:10px; }
+  .nw-une > .nw-fig .nw-repli{ aspect-ratio:4/3; }
+  .nw-fig figcaption{ position:absolute; right:8px; bottom:8px; max-width:calc(100% - 16px); overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+    font-family:"JetBrains Mono",monospace; font-size:.56rem; letter-spacing:.04em; color:#fff; background:rgba(0,0,0,.6); padding:2px 6px; border-radius:4px; }
+  /* Liste avec photo : la ligne d'info (rubrique, importance) sur toute la largeur, puis titre + vignette côte à côte,
+     puis résumé, sources et scénario sur toute la largeur : rien ne se chevauche, l'importance reste alignée à droite. */
+  .nw-liste .nw.avec-photo{ display:grid; grid-template-columns:minmax(0,1fr) 104px; column-gap:16px; align-content:start; }
+  .nw-liste .nw.avec-photo > *{ grid-column:1 / -1; }
+  .nw-liste .nw.avec-photo > .nw-meta{ grid-row:1; }
+  .nw-liste .nw.avec-photo > .nw-titre{ grid-column:1; grid-row:2; }
+  .nw-liste .nw.avec-photo > .nw-fig{ grid-column:2; grid-row:2; margin:2px 0 0; align-self:start; background:none; }
+  .nw-liste .nw.avec-photo > .nw-resume{ grid-row:3; }
+  .nw-liste .nw.avec-photo > .nw-pied{ grid-row:4; }
+  .nw-liste .nw.avec-photo > .st{ grid-row:5; }
+  .nw-fig{ --cx:50%; --cy:38%; }                                  /* où placer le sujet de la photo dans le cadre (voir JS_CADRAGE) */
+  .nw-liste .nw-fig{ --cy:42%; }
+  .nw-liste .nw-fig img, .nw-liste .nw-fig .nw-repli{ border-radius:8px; }
+  .nw-liste .nw-fig .nw-repli{ aspect-ratio:4/3; }
+  .nw-liste .nw-fig .dm-ic{ width:26px; height:26px; }
+  .nw-liste .nw-fig figcaption{ left:4px; right:4px; bottom:4px; max-width:none; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; line-height:1.25; font-size:.5rem; padding:2px 4px; border-radius:3px; }
+  .nw-liste .nw-meta{ flex-wrap:nowrap; align-items:center; }
+  .nw-liste .nw-tag{ min-width:0; overflow:hidden; text-overflow:ellipsis; }
+  .nw-liste .nw-date{ white-space:nowrap; }
+  .nw-liste .nw-fig .c-ed{ display:none; }              /* « Image de l'édition » n'est pas un crédit : inutile sur une vignette */
+  .nw-reste{ margin-top:10px; }
+  .nw-reste > summary{ cursor:pointer; list-style:none; font-size:.86rem; font-weight:600; color:var(--gold); border:1px solid var(--hairline);
+    border-radius:8px; padding:10px 14px; text-align:center; margin-bottom:10px; }
+  .nw-reste > summary::-webkit-details-marker{ display:none; }
+  .nw-reste > summary:hover{ border-color:var(--gold); }
+  .nw-reste > summary:focus-visible{ outline:2px solid var(--gold); outline-offset:2px; }
+  .nw-reste[open] > summary{ display:none; }
+
+  @media (max-width: 720px){
+    .actu-hero h1{ font-size:1.75rem; }
+    .nw-rang{ width:32px; height:32px; font-size:1.05rem; } .nw-une .nw-rang{ width:42px; height:42px; font-size:1.45rem; }
+    .nw-grille, .nw-liste{ grid-template-columns:minmax(0,1fr); }
+    .nw-aussi{ flex-basis:100%; }
+    .nw-pied2{ flex-wrap:wrap; }
+    .puces{ flex:1 1 100%; -webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent); mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent); }
+    .compteur{ margin-left:0; }
+    .nw-une > :not(.st){ margin-left:18px; margin-right:18px; }
+    .nw-une .nw-titre{ font-size:1.45rem; }
+    .nw-une .st{ padding:12px 18px 16px; }
+    .nw:not(.nw-liste .nw) .st-p{ flex-basis:100%; padding-left:15px; } .nw:not(.nw-liste .nw) .st-p::before{ display:none; }
+    .nw-une.avec-photo{ display:block; }
+    .nw-une.avec-photo > .nw-fig{ margin:0; }
+    .nw-une > .nw-fig img, .nw-une > .nw-fig .nw-repli{ border-radius:0; }
+    .nw-une > .nw-fig .nw-repli{ aspect-ratio:16/9; }
+    .nw-une.avec-photo > .nw-fig::after{ display:block; }
+    .nw-liste .nw.avec-photo{ grid-template-columns:minmax(0,1fr) 88px; column-gap:12px; }
+  }
+  @media (prefers-reduced-motion: reduce){ .nw:target{ animation:none; outline:2px solid var(--gold); } .puce, .nw{ transition:none; } }
+  /* En-tête de carte sur téléphone : le sens, la matière et l'importance tiennent sur une seule ligne (placé en dernier pour l'emporter) */
+  @media (max-width:520px){ .nw-meta{ gap:4px 6px; } .nw-meta .nw-tag .dm-ic{ display:none; } .nw-meta .nw-tag, .nw-meta .nw-new{ letter-spacing:.03em; }
+    .nw-meta .nw-new{ padding-left:5px; padding-right:5px; } .nw-rk{ padding:0 3px; font-size:.5rem; letter-spacing:.03em; }
+    .nw-une .nw-rang{ width:34px; height:34px; font-size:1.2rem; } .nw-meta .nw-imp{ font-size:.56rem; gap:4px; } }
+  @media (max-width:400px){ .nw-meta .nw-tag, .nw-meta .nw-new{ font-size:.58rem; letter-spacing:.02em; } .nw-meta .nw-rang{ width:28px; height:28px; font-size:.95rem; } }
+  /* ---- Climat des nouvelles ---- */
+  .cl-carte{ background:var(--surface); border:1px solid var(--line,rgba(255,255,255,.08)); border-radius:14px; padding:18px 20px 16px; max-width:760px; }
+  .cl-tete{ display:flex; align-items:baseline; gap:14px; flex-wrap:wrap; }
+  .cl-note b{ font-family:"Fraunces",Georgia,serif; font-size:2.4rem; font-weight:600; line-height:1; color:var(--paper); }
+  .cl-note span{ font-family:"JetBrains Mono",monospace; font-size:.8rem; color:var(--paper-dim); margin-left:3px; }
+  .cl-sens{ color:var(--paper); font-size:1rem; }
+  .cl-ro{ color:var(--paper-dim); }
+  .cl-jauge{ position:relative; display:flex; height:10px; margin:14px 0 6px; border-radius:6px; overflow:hidden; }
+  .cl-zone{ display:block; height:100%; }
+  .cl-z1{ width:40%; background:color-mix(in srgb,var(--paper-dim) 35%,var(--surface-2)); }
+  .cl-z2{ width:20%; background:color-mix(in srgb,var(--paper-dim) 18%,var(--surface-2)); }
+  .cl-z3{ width:40%; background:color-mix(in srgb,var(--gold) 42%,var(--surface-2)); }
+  .cl-repere{ position:absolute; top:-3px; bottom:-3px; width:4px; margin-left:-2px; background:var(--paper); border-radius:2px; box-shadow:0 0 0 2px var(--surface); }
+  .cl-echelle{ display:flex; justify-content:space-between; font-family:"JetBrains Mono",monospace; font-size:.62rem; letter-spacing:.06em; text-transform:uppercase; color:var(--paper-dim); }
+  .cl-q{ font-family:"JetBrains Mono",monospace; font-size:.66rem; letter-spacing:.08em; text-transform:uppercase; color:var(--gold); margin:16px 0 6px; }
+  .cl-svg{ display:block; width:100%; max-width:560px; height:auto; }
+  .cl-g1{ fill:color-mix(in srgb,var(--paper-dim) 22%,transparent); } .cl-g2{ fill:color-mix(in srgb,var(--paper-dim) 10%,transparent); }
+  .cl-g3{ fill:color-mix(in srgb,var(--gold) 20%,transparent); }
+  .cl-gl{ stroke:var(--paper-dim); stroke-width:.5; stroke-dasharray:2 3; opacity:.5; }
+  .cl-gt{ fill:var(--paper-dim); font-family:"JetBrains Mono",monospace; font-size:8.5px; }
+  .cl-ligne{ fill:none; stroke:var(--gold); stroke-width:2; stroke-linejoin:round; stroke-linecap:round; }
+  .cl-pt{ fill:var(--surface); stroke:var(--gold); stroke-width:2; } .cl-der{ fill:var(--gold); }
+  .cl-val{ fill:var(--paper); font-family:"Fraunces",Georgia,serif; font-size:13px; font-weight:600; }
+  .cl-vide{ margin:0; font-size:.85rem; color:var(--paper-dim); }
+  .cl-liste{ list-style:none; margin:0; padding:0; display:grid; gap:6px; }
+  .cl-f{ display:flex; gap:8px; align-items:baseline; }
+  .cl-f a{ color:var(--paper); text-decoration:none; }
+  .cl-f a:hover{ color:var(--gold); }
+  .cl-s{ font-family:"JetBrains Mono",monospace; font-size:.6rem; letter-spacing:.04em; text-transform:uppercase; padding:1px 0; width:4.6rem; text-align:center; border-radius:4px; flex:none; border:1px solid var(--paper-dim); color:var(--paper-dim); }
+  .cl-haut{ border-color:var(--gold); color:var(--gold); }
+  .cl-avert{ margin:14px 0 0; font-size:.78rem; color:var(--paper-dim); line-height:1.45; }
+  @media (max-width:520px){ .cl-carte{ padding:16px 14px 14px; } .cl-note b{ font-size:2rem; } }
+
+  .cl-etapes{ margin:6px 0 14px; padding-left:1.2rem; max-width:70ch; }
+  .cl-etapes li{ margin:0 0 .7rem; color:var(--paper); line-height:1.55; }
+  .cl-nb{ max-width:70ch; color:var(--paper-dim); line-height:1.55; margin:0 0 .8rem; }
+  .cl-nb a{ color:var(--gold); }
+  .actu-som{ flex-wrap:wrap; overflow:visible; }
+  .cl-lues{ list-style:none; margin:0; padding:0; }
+  .cl-lu{ display:grid; grid-template-columns:auto minmax(0,1fr) auto; align-items:baseline; gap:4px 12px; padding:8px 0; border-top:1px dotted var(--hairline,rgba(255,255,255,.12)); }
+  .cl-lu-t{ color:var(--paper); line-height:1.35; }
+  .cl-lu-p{ font-family:"JetBrains Mono",monospace; font-size:.68rem; color:var(--paper-dim); white-space:nowrap; }
+  @media (max-width:520px){ .cl-lu{ grid-template-columns:auto minmax(0,1fr); } .cl-lu-p{ grid-column:2; } }
+
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Le climat des nouvelles", "url": "https://lesscenarios.fr/climat.html", "inLanguage": "fr", "description": "Un score de 0 à 100 tiré de toutes les actualités des trois derniers jours : les nouvelles poussent-elles à la prudence ou à l'appétit pour le risque ? Mis à jour chaque jour.", "dateModified": "2026-12-12", "isPartOf": {"@type": "WebSite", "name": "Scénario", "url": "https://lesscenarios.fr/"}}</script>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="wrap masthead-row">
+    <div class="brand">
+      <div class="brand-row">
+        <img class="brand-mark" src="assets/logo.svg" alt="">
+        <a class="wordmark" href="/">Scéna<span>rio</span></a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<nav class="topnav">
+  <div class="wrap">
+    <a href="/"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11.5 12 4l8 7.5"/><path d="M6 10v9a1 1 0 0 0 1 1h3v-6h4v6h3a1 1 0 0 0 1-1v-9"/></svg> Accueil</a>
+<a href="actualite.html"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4.5" width="16" height="15" rx="2"/><path d="M8 9h8M8 12.5h8M8 16h5"/></svg> Actualité</a>
+<a href="climat.html"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16a8 8 0 0 1 16 0"/><path d="M12 16l4-5"/><circle cx="12" cy="16" r="1.2"/></svg> Climat</a>
+    <a href="archives.html"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4.5" width="16" height="4" rx="1"/><path d="M5 8.5v9.5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8.5"/><line x1="10" y1="13" x2="14" y2="13"/></svg> Éditions</a>
+<a href="a-venir.html"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5.5" width="16" height="14" rx="2"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></svg> Signaux</a>
+    <a href="glossaire.html"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5c-1.6-1.2-3.7-1.7-6-1.7v13c2.3 0 4.4.5 6 1.7 1.6-1.2 3.7-1.7 6-1.7v-13c-2.3 0-4.4.5-6 1.7Z"/><line x1="12" y1="6.5" x2="12" y2="19.5"/></svg> Glossaire</a>
+    <a href="sources.html"><svg aria-hidden="true" fill="none" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24" width="14"><rect height="14" rx="1.5" width="13" x="3.5" y="5.5"></rect><path d="M16.5 8.5h2.5a1.5 1.5 0 0 1 1.5 1.5v9a1.5 1.5 0 0 1-1.5 1.5h-13"></path><line x1="7" x2="13" y1="9.5" y2="9.5"></line><line x1="7" x2="13" y1="13" y2="13"></line><line x1="7" x2="11" y1="16.5" y2="16.5"></line></svg> Revue de presse</a>
+    <a href="le-projet.html"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 8 4.5-8 4.5-8-4.5Z"/><path d="m4 12 8 4.5 8-4.5"/><path d="m4 16.5 8 4.5 8-4.5"/></svg> Le projet</a>
+    <a href="#nous-suivre"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 10.5a6 6 0 0 1 12 0c0 3.2 1 4.7 1.5 5.3H4.5C5 15.2 6 13.7 6 10.5Z"/><path d="M10.3 18.5a1.8 1.8 0 0 0 3.4 0"/></svg> Nous suivre</a>
+  </div>
+</nav>
+
+<main id="contenu">
+<section class="hero actu-hero"><div class="wrap">
+<p class="actu-label">Indicateur</p>
+<h1>Le climat des nouvelles</h1>
+<p class="actu-sous">Un score de 0 à 100 pour dire si les nouvelles du moment poussent à la prudence ou à l'appétit pour le risque.</p>
+<p class="actu-maj"><time datetime="2026-12-12">samedi 12 décembre 2026</time></p>
+<nav class="actu-som" aria-label="Sur cette page"><a href="#climat">Le score ↓</a><a href="#lues">Les actualités lues ↓</a><a href="#methode">Comment il est calculé ↓</a></nav>
+</div></section>
+<section class="actu-bloc cl-bloc" id="climat" aria-labelledby="t-cl"><div class="wrap"><h2 class="actu-label" id="t-cl">Le climat des nouvelles<span class="actu-fen"> · aujourd'hui</span></h2><div class="cl-carte"><div class="cl-tete"><span class="cl-note"><b>34</b><span>/100</span></span><span class="cl-sens"><strong>Prudence</strong> <span class="cl-ro">(risk off)</span> · +1 depuis la veille</span></div><div class="cl-jauge" role="img" aria-label="Score 34 sur 100 : Prudence"><span class="cl-zone cl-z1"></span><span class="cl-zone cl-z2"></span><span class="cl-zone cl-z3"></span><span class="cl-repere" style="left:34%"></span></div><div class="cl-echelle"><span>Prudence</span><span>Neutre</span><span>Appétit</span></div><p class="cl-q">Évolution</p><svg class="cl-svg" viewBox="0 0 360 190" role="img" aria-label="Score du climat des nouvelles par jour. 6 déc. : 23, 8 déc. : 30, 9 déc. : 34, 10 déc. : 33, 11 déc. : 33, 12 déc. : 34"><rect x="30" y="10.0" width="316" height="61.6" class="cl-g3"/><rect x="30" y="71.6" width="316" height="30.8" class="cl-g2"/><rect x="30" y="102.4" width="316" height="61.6" class="cl-g1"/><line x1="30" x2="346" y1="164.0" y2="164.0" class="cl-gl"/><text x="25" y="167.5" class="cl-gt" text-anchor="end">0</text><line x1="30" x2="346" y1="102.4" y2="102.4" class="cl-gl"/><text x="25" y="105.9" class="cl-gt" text-anchor="end">40</text><line x1="30" x2="346" y1="71.6" y2="71.6" class="cl-gl"/><text x="25" y="75.1" class="cl-gt" text-anchor="end">60</text><line x1="30" x2="346" y1="10.0" y2="10.0" class="cl-gl"/><text x="25" y="13.5" class="cl-gt" text-anchor="end">100</text><polyline points="30.0,128.6 135.3,117.8 188.0,111.6 240.7,113.2 293.3,113.2 346.0,111.6" class="cl-ligne"/><circle cx="30.0" cy="128.6" r="3" class="cl-pt"/><circle cx="135.3" cy="117.8" r="3" class="cl-pt"/><circle cx="188.0" cy="111.6" r="3" class="cl-pt"/><circle cx="240.7" cy="113.2" r="3" class="cl-pt"/><circle cx="293.3" cy="113.2" r="3" class="cl-pt"/><circle cx="346.0" cy="111.6" r="4.5" class="cl-pt cl-der"/><text x="334.0" y="101.6" class="cl-val" text-anchor="end">34</text><text x="30.0" y="182" class="cl-gt" text-anchor="start">6 déc.</text><text x="135.3" y="182" class="cl-gt" text-anchor="middle">8 déc.</text><text x="240.7" y="182" class="cl-gt" text-anchor="middle">10 déc.</text><text x="346.0" y="182" class="cl-gt" text-anchor="end">12 déc.</text></svg><p class="cl-q">Ce qui pèse le plus vers la prudence</p><ul class="cl-liste"><li class="cl-f"><span class="cl-s cl-bas">risk off</span><a href="actualite.html#n-etats-unis-deux-morts-et-un-blesse-au-cours-d-une-fusillade-">Etats-Unis : deux morts et un blessé au cours d&#x27;une fusillade dans un centre islamique de Milwaukee</a></li><li class="cl-f"><span class="cl-s cl-bas">risk off</span><a href="actualite.html#n-la-britannique-ethel-caterham-doyenne-de-l-humanite-est-mort">La Britannique Ethel Caterham, doyenne de l&#x27;humanité, est morte à 117 ans</a></li><li class="cl-f"><span class="cl-s cl-bas">risk off</span><a href="actualite.html#n-l-europe-nouvelle-plaque-tournante-du-trafic-de-puces">L&#x27;Europe, nouvelle plaque tournante du trafic de puces ?</a></li></ul><p class="cl-avert">Lecture des nouvelles, pas des cours. Pas un conseil d&#x27;investissement.</p></div></div></section>
+<section class="actu-bloc" id="lues" aria-labelledby="t-lu"><div class="wrap"><h2 class="actu-label" id="t-lu">Les actualités lues<span class="actu-fen"> · 90 sur 3 jours</span></h2><p class="actu-regle">Chaque actualité qui compte dans le score, avec son sens (risk on ou risk off) et son poids, du plus lourd au plus léger.</p><ul class="cl-lues"><li class="cl-lu"><span class="nw-rk rk-off" title="Sens donné par le modèle de lecture (DeepSeek)">risk off</span><span class="cl-lu-t">Etats-Unis : deux morts et un blessé au cours d&#x27;une fusillade dans un centre islamique de Milwaukee</span><span class="cl-lu-p" title="Poids de 0 à 100 dans le score">poids 100</span></li><li class="cl-lu"><span class="nw-rk rk-on" title="Sens donné par le modèle de lecture (DeepSeek)">risk on</span><span class="cl-lu-t">Israël : Eisenkot devient Premier ministre et veut tourner la page Nétanyahou</span><span class="cl-lu-p" title="Poids de 0 à 100 dans le score">poids 88</span></li><li class="cl-lu"><span class="nw-rk rk-on" title="Sens donné par le modèle de lecture (DeepSeek)">risk on</span><span class="cl-lu-t">Poutine et Zelensky acceptent une trêve de Noël en Ukraine après un appel avec Trump</span><span class="cl-lu-p" title="Poids de 0 à 100 dans le score">poids 80</span></li><li class="cl-lu"><span class="nw-rk rk-off" title="Sens donné par le modèle de lecture (DeepSeek)">risk off</span><span class="cl-lu-t">La Britannique Ethel Caterham, doyenne de l&#x27;humanité, est morte à 117 ans</span><span class="cl-lu-p" title="Poids de 0 à 100 dans le score">poids 72</span></li><li class="cl-lu"><span class="nw-rk rk-on" title="Sens donné par le modèle de lecture (DeepSeek)">risk on</span><span class="cl-lu-t">Aux Etats-Unis, le shutdown évité de justesse avant Noël avec l&#x27;adoption au Sénat d&#x27;un budget provisoire</span><span class="cl-lu-p" title="Poids de 0 à 100 dans le score">poids 64</span></li><li class="cl-lu"><span class="nw-rk rk-off" title="Mots-clés : guerre, attentat, frappe">risk off</span><span class="cl-lu-t">Ukraine : des frappes russes font 25 morts à Zaporijia, un attentat tue 4 personnes à Kyiv</span><span class="cl-lu-p" title="Poids de 0 à 100 dans le score">poids 60</span></li><li class="cl-lu"><span class="nw-rk rk-on" title="Sens donné par le modèle de lecture (DeepSeek)">risk on</span><span class="cl-lu-t">En Israël, le nouveau Premier ministre Gadi Eisenkot ouvre la voie à une nouvelle ère</span><span class="cl-lu-p" title="Poids de 0 à 100 dans le score">poids 60</span></li><li class="cl-lu"><span class="nw-rk rk-off" title="Sens donné par le modèle de lecture (DeepSeek)">risk off</span><span class="cl-lu-t">Don McLean, chanteur du tube « American Pie », est mort à 81 ans</span><span class="cl-lu-p" title="Poids de 0 à 100 dans le score">poids 60</span></li><li class="cl-lu"><span class="nw-rk rk-off" title="Sens donné par le modèle de lecture (DeepSeek)">risk off</span><span class="cl-lu-t">L&#x27;Europe, nouvelle plaque tournante du trafic de puces ?</span><span class="cl-lu-p" title="Poids de 0 à 100 dans le score">poids 60</span></li><li class="cl-lu"><span class="nw-rk rk-off" title="Sens donné par le modèle de lecture (DeepSeek)">risk off</span><span class="cl-lu-t">Ginette Kolinka, survivante d&#x27;Auschwitz-Birkenau, est morte</span><span class="cl-lu-p" title="Poids de 0 à 100 dans le score">poids 60</span></li><li class="cl-lu"><span class="nw-rk rk-off" title="Sens donné par le modèle de lecture (DeepSeek)">risk off</span><span class="cl-lu-t">Le président colombien aurait échappé à un attentat au drone visant son hélicoptère</span><span class="cl-lu-p" title="Poids de 0 à 100 dans le score">poids 56</span></li><li class="cl-lu"><span class="nw-rk rk-on" title="Sens donné par le modèle de lecture (DeepSeek)">risk on</span><span class="cl-lu-t">Dario Amodei, patron d&#x27;Anthropic, sacré « personnalité de l&#x27;année » par Time</span><span class="cl-lu-p" title="Poids de 0 à 100 dans le score">poids 52</span></li><li class="cl-lu"><span class="nw-rk rk-on" title="Sens donné par le modèle de lecture (DeepSeek)">risk on</span><span class="cl-lu-t">La revenge dress de Diana vendue aux enchères pour une somme astronomique</span><span class="cl-lu-p" title="Poids de 0 à 100 dans le score">poids 52</span></li><li class="cl-lu"><span class="nw-rk rk-on" title="Sens donné par le modèle de lecture (DeepSeek)">risk on</span><span class="cl-lu-t">Euro numérique : l&#x27;UE ouvre la voie au lancement du concurrent européen de Visa et Mastercard</span><span class="cl-lu-p" title="Poids de 0 à 100 dans le score">poids 48</span></li><li class="cl-lu"><span class="nw-rk rk-off" title="Sens donné par le modèle de lecture (DeepSeek)">risk off</span><span class="cl-lu-t">Une attaque massive ukrainienne fait au moins huit morts et 77 blessés dans le sud de la Russie</span><span class="cl-lu-p" title="Poids de 0 à 100 dans le score">poids 44</span></li><li class="cl-lu"><span class="nw-rk rk-on" title="Sens donné par le modèle de lecture (DeepSeek)">risk on</span><span class="cl-lu-t">Coupe du monde 2027 : les Bleues affronteront l&#x27;Islande, la Jamaïque et le Cameroun</span><span class="cl-lu-p" title="Poids de 0 à 100 dans le score">poids 40</span></li><li class="cl-lu"><span class="nw-rk rk-off" title="Sens donné par le modèle de lecture (DeepSeek)">risk off</span><span class="cl-lu-t">En Allemagne, l&#x27;AfD attaque l&#x27;audiovisuel public dès son arrivée au pouvoir en Saxe-Anhalt</span><span class="cl-lu-p" title="Poids de 0 à 100 dans le score">poids 40</span></li><li class="cl-lu"><span class="nw-rk rk-off" title="Sens donné par le modèle de lecture (DeepSeek)">risk off</span><span class="cl-lu-t">Nvidia va revoir son modèle de vente de puces face aux inquiétudes sur la contrebande</span><span class="cl-lu-p" title="Poids de 0 à 100 dans le score">poids 40</span></li><li class="cl-lu"><span class="nw-rk rk-on" title="Sens donné par le modèle de lecture (DeepSeek)">risk on</span><span class="cl-lu-t">Israël : le Parlement vote jeudi sur le gouvernement d&#x27;Eisenkot</span><span class="cl-lu-p" title="Poids de 0 à 100 dans le score">poids 40</span></li><li class="cl-lu"><span class="nw-rk rk-off" title="Sens donné par le modèle de lecture (DeepSeek)">risk off</span><span class="cl-lu-t">Sébastien Delogu condamné à deux ans de prison avec sursis et une inéligibilité d&#x27;un an sans exécution immédiate</span><span class="cl-lu-p" title="Poids de 0 à 100 dans le score">poids 36</span></li><li class="cl-lu"><span class="nw-rk rk-off" title="Sens donné par le modèle de lecture (DeepSeek)">risk off</span><span class="cl-lu-t">Rubio accuse Zelensky d&#x27;être « ingrat » après ses propos sur l&#x27;engagement américain</span><span class="cl-lu-p" title="Poids de 0 à 100 dans le score">poids 36</span></li><li class="cl-lu"><span class="nw-rk rk-off" title="Sens donné par le modèle de lecture (DeepSeek)">risk off</span><span class="cl-lu-t">Nscale suspend son data center pour Anthropic</span><span class="cl-lu-p" title="Poids de 0 à 100 dans le score">poids 32</span></li><li class="cl-lu"><span class="nw-rk rk-off" title="Sens donné par le modèle de lecture (DeepSeek)">risk off</span><span class="cl-lu-t">Devant la presse russe, Vladimir Poutine refuse de donner une date de fin de la guerre en Ukraine</span><span class="cl-lu-p" title="Poids de 0 à 100 dans le score">poids 32</span></li><li class="cl-lu"><span class="nw-rk rk-on" title="Sens donné par le modèle de lecture (DeepSeek)">risk on</span><span class="cl-lu-t">L&#x27;éviction de Nétanyahou pourrait apaiser une partie de la colère envers Israël à Washington</span><span class="cl-lu-p" title="Poids de 0 à 100 dans le score">poids 32</span></li><li class="cl-lu"><span class="nw-rk rk-off" title="Sens donné par le modèle de lecture (DeepSeek)">risk off</span><span class="cl-lu-t">Les pays de l&#x27;UE adoptent de nouvelles sanctions contre la Russie, qui ciblent notamment les athlètes russes</span><span class="cl-lu-p" title="Poids de 0 à 100 dans le score">poids 28</span></li><li class="cl-lu"><span class="nw-rk rk-off" title="Sens donné par le modèle de lecture (DeepSeek)">risk off</span><span class="cl-lu-t">Le Maryland déclare l&#x27;état d&#x27;urgence après une cyberattaque contre ses systèmes de chômage</span><span class="cl-lu-p" title="Poids de 0 à 100 dans le score">poids 28</span></li><li class="cl-lu"><span class="nw-rk rk-on" title="Sens donné par le modèle de lecture (DeepSeek)">risk on</span><span class="cl-lu-t">NASA : les premières images du cosmos capturées par le nouveau télescope Roman</span><span class="cl-lu-p" title="Poids de 0 à 100 dans le score">poids 28</span></li><li class="cl-lu"><span class="nw-rk rk-off" title="Sens donné par le modèle de lecture (DeepSeek)">risk off</span><span class="cl-lu-t">Gaza, Cisjordanie occupée, isolement international : qu&#x27;attendre du gouvernement Eisenkot ?</span><span class="cl-lu-p" title="Poids de 0 à 100 dans le score">poids 28</span></li><li class="cl-lu"><span class="nw-rk rk-on" title="Sens donné par le modèle de lecture (DeepSeek)">risk on</span><span class="cl-lu-t">Israël : Gadi Eisenkot officiellement élu Premier ministre à la place de Benyamin Nétanyahou</span><span class="cl-lu-p" title="Poids de 0 à 100 dans le score">poids 28</span></li><li class="cl-lu"><span class="nw-rk rk-on" title="Sens donné par le modèle de lecture (DeepSeek)">risk on</span><span class="cl-lu-t">Modi se rend en Europe et au Canada pour des mégas accords commerciaux sous la menace des droits de douane de Trump</span><span class="cl-lu-p" title="Poids de 0 à 100 dans le score">poids 28</span></li><li class="cl-lu"><span class="nw-rk rk-off" title="Sens donné par le modèle de lecture (DeepSeek)">risk off</span><span class="cl-lu-t">L&#x27;Iran annonce une deuxième fermeture samedi face aux pénuries de gaz et à la grippe</span><span class="cl-lu-p" title="Poids de 0 à 100 dans le score">poids 24</span></li><li class="cl-lu"><span class="nw-rk rk-off" title="Sens donné par le modèle de lecture (DeepSeek)">risk off</span><span class="cl-lu-t">La Corée du Nord tire des missiles balistiques pour le deuxième jour consécutif</span><span class="cl-lu-p" title="Poids de 0 à 100 dans le score">poids 24</span></li><li class="cl-lu"><span class="nw-rk rk-off" title="Sens donné par le modèle de lecture (DeepSeek)">risk off</span><span class="cl-lu-t">Réseaux sociaux : un an après, les résultats mitigés de l&#x27;interdiction aux moins de 16 ans en Australie</span><span class="cl-lu-p" title="Poids de 0 à 100 dans le score">poids 24</span></li><li class="cl-lu"><span class="nw-rk rk-off" title="Sens donné par le modèle de lecture (DeepSeek)">risk off</span><span class="cl-lu-t">Double attaque de drones en Colombie : les villes de plus en plus ciblées</span><span class="cl-lu-p" title="Poids de 0 à 100 dans le score">poids 24</span></li><li class="cl-lu"><span class="nw-rk rk-on" title="Sens donné par le modèle de lecture (DeepSeek)">risk on</span><span class="cl-lu-t">Le nouveau dirigeant israélien Eisenkot propose à Trump des ouvertures sur Gaza et l&#x27;Iran</span><span class="cl-lu-p" title="Poids de 0 à 100 dans le score">poids 24</span></li><li class="cl-lu"><span class="nw-rk rk-off" title="Sens donné par le modèle de lecture (DeepSeek)">risk off</span><span class="cl-lu-t">Pas de date pour le retour des achats en ligne chez le plus grand supermarché australien après une cyberattaque</span><span class="cl-lu-p" title="Poids de 0 à 100 dans le score">poids 24</span></li><li class="cl-lu"><span class="nw-rk rk-on" title="Sens donné par le modèle de lecture (DeepSeek)">risk on</span><span class="cl-lu-t">Anthony Joshua bat Tyson Fury par décision et devient champion du monde des poids lourds</span><span class="cl-lu-p" title="Poids de 0 à 100 dans le score">poids 20</span></li><li class="cl-lu"><span class="nw-rk rk-on" title="Sens donné par le modèle de lecture (DeepSeek)">risk on</span><span class="cl-lu-t">La célèbre « revenge dress » de la princesse Diana bientôt exposée à Paris</span><span class="cl-lu-p" title="Poids de 0 à 100 dans le score">poids 20</span></li><li class="cl-lu"><span class="nw-rk rk-off" title="Sens donné par le modèle de lecture (DeepSeek)">risk off</span><span class="cl-lu-t">Punch, le singe devenu star sur Internet pour son amour d&#x27;une peluche, est mort</span><span class="cl-lu-p" title="Poids de 0 à 100 dans le score">poids 20</span></li><li class="cl-lu"><span class="nw-rk rk-off" title="Sens donné par le modèle de lecture (DeepSeek)">risk off</span><span class="cl-lu-t">Gotye poursuit Doechii pour 10 millions de dollars pour un sample non autorisé</span><span class="cl-lu-p" title="Poids de 0 à 100 dans le score">poids 20</span></li><li class="cl-lu"><span class="nw-rk rk-off" title="Sens donné par le modèle de lecture (DeepSeek)">risk off</span><span class="cl-lu-t">Crise migratoire à Ceuta : l&#x27;Espagne suspecte une partie du gouvernement marocain d&#x27;être impliquée</span><span class="cl-lu-p" title="Poids de 0 à 100 dans le score">poids 20</span></li><li class="cl-lu"><span class="nw-rk rk-off" title="Sens donné par le modèle de lecture (DeepSeek)">risk off</span><span class="cl-lu-t">Megaspeed nie tout lien avec l&#x27;homme accusé de détourner des puces Nvidia vers la Chine</span><span class="cl-lu-p" title="Poids de 0 à 100 dans le score">poids 20</span></li><li class="cl-lu"><span class="nw-rk rk-off" title="Sens donné par le modèle de lecture (DeepSeek)">risk off</span><span class="cl-lu-t">Thomas Markle plaide non coupable à Los Angeles pour des accusations de matériel pédopornographique</span><span class="cl-lu-p" title="Poids de 0 à 100 dans le score">poids 20</span></li><li class="cl-lu"><span class="nw-rk rk-off" title="Sens donné par le modèle de lecture (DeepSeek)">risk off</span><span class="cl-lu-t">Sébastien Lecornu déclenche le 49.3 sur le budget de la Sécurité sociale</span><span class="cl-lu-p" title="Poids de 0 à 100 dans le score">poids 20</span></li><li class="cl-lu"><span class="nw-rk rk-on" title="Sens donné par le modèle de lecture (DeepSeek)">risk on</span><span class="cl-lu-t">La Corée du Sud et les États-Unis s&#x27;accordent pour reprendre les discussions sur les sous-marins nucléaires</span><span class="cl-lu-p" title="Poids de 0 à 100 dans le score">poids 16</span></li><li class="cl-lu"><span class="nw-rk rk-off" title="Sens donné par le modèle de lecture (DeepSeek)">risk off</span><span class="cl-lu-t">Soudan: les États-Unis accentuent la pression sur les belligérants</span><span class="cl-lu-p" title="Poids de 0 à 100 dans le score">poids 16</span></li><li class="cl-lu"><span class="nw-rk rk-on" title="Sens donné par le modèle de lecture (DeepSeek)">risk on</span><span class="cl-lu-t">Le Sénat adopte le projet de loi de finances pour 2027</span><span class="cl-lu-p" title="Poids de 0 à 100 dans le score">poids 16</span></li><li class="cl-lu"><span class="nw-rk rk-off" title="Sens donné par le modèle de lecture (DeepSeek)">risk off</span><span class="cl-lu-t">Des spéculations autour d&#x27;un test chinois d&#x27;arme spatiale</span><span class="cl-lu-p" title="Poids de 0 à 100 dans le score">poids 16</span></li><li class="cl-lu"><span class="nw-rk rk-off" title="Sens donné par le modèle de lecture (DeepSeek)">risk off</span><span class="cl-lu-t">Des systèmes d&#x27;assurance chômage américains hors ligne après une cyberattaque</span><span class="cl-lu-p" title="Poids de 0 à 100 dans le score">poids 16</span></li><li class="cl-lu"><span class="nw-rk rk-off" title="Sens donné par le modèle de lecture (DeepSeek)">risk off</span><span class="cl-lu-t">L&#x27;administration Trump retire à l&#x27;American Bar Association le pouvoir d&#x27;accréditer les facultés de droit</span><span class="cl-lu-p" title="Poids de 0 à 100 dans le score">poids 16</span></li><li class="cl-lu"><span class="nw-rk rk-off" title="Sens donné par le modèle de lecture (DeepSeek)">risk off</span><span class="cl-lu-t">Un chercheur expose des failles de sécurité dans les systèmes d&#x27;immigration de six pays</span><span class="cl-lu-p" title="Poids de 0 à 100 dans le score">poids 12</span></li><li class="cl-lu"><span class="nw-rk rk-off" title="Sens donné par le modèle de lecture (DeepSeek)">risk off</span><span class="cl-lu-t">Des cyclones tropicaux jumeaux et rares dans l&#x27;océan Indien</span><span class="cl-lu-p" title="Poids de 0 à 100 dans le score">poids 12</span></li><li class="cl-lu"><span class="nw-rk rk-on" title="Sens donné par le modèle de lecture (DeepSeek)">risk on</span><span class="cl-lu-t">Tesla offre une grosse mise à jour de Noël avec conduite assistée et mode Père Noël</span><span class="cl-lu-p" title="Poids de 0 à 100 dans le score">poids 12</span></li><li class="cl-lu"><span class="nw-rk rk-off" title="Sens donné par le modèle de lecture (DeepSeek)">risk off</span><span class="cl-lu-t">Chine : la guerre contre les contrefaçons se retourne contre ceux qui les dénoncent</span><span class="cl-lu-p" title="Poids de 0 à 100 dans le score">poids 12</span></li><li class="cl-lu"><span class="nw-rk rk-off" title="Sens donné par le modèle de lecture (DeepSeek)">risk off</span><span class="cl-lu-t">Allemagne : que peut faire l&#x27;extrême droite AfD avec son nouveau pouvoir dans l&#x27;Est ?</span><span class="cl-lu-p" title="Poids de 0 à 100 dans le score">poids 12</span></li><li class="cl-lu"><span class="nw-rk rk-off" title="Sens donné par le modèle de lecture (DeepSeek)">risk off</span><span class="cl-lu-t">Data centers : sept questions sur ces infrastructures qui se multiplient en France</span><span class="cl-lu-p" title="Poids de 0 à 100 dans le score">poids 12</span></li><li class="cl-lu"><span class="nw-rk rk-on" title="Sens donné par le modèle de lecture (DeepSeek)">risk on</span><span class="cl-lu-t">Les agences publient des règles définitives pour moderniser le cadre réglementaire des banques</span><span class="cl-lu-p" title="Poids de 0 à 100 dans le score">poids 12</span></li><li class="cl-lu"><span class="nw-rk rk-off" title="Sens donné par le modèle de lecture (DeepSeek)">risk off</span><span class="cl-lu-t">Plus de 50 % des consommateurs n&#x27;ont pas changé ou renégocié leurs factures d&#x27;énergie</span><span class="cl-lu-p" title="Poids de 0 à 100 dans le score">poids 12</span></li><li class="cl-lu"><span class="nw-rk rk-on" title="Sens donné par le modèle de lecture (DeepSeek)">risk on</span><span class="cl-lu-t">Un outil open source français pour auditer la confidentialité des IA</span><span class="cl-lu-p" title="Poids de 0 à 100 dans le score">poids 12</span></li><li class="cl-lu"><span class="nw-rk rk-on" title="Sens donné par le modèle de lecture (DeepSeek)">risk on</span><span class="cl-lu-t">Bitwarden entame sa transition post-quantique et abandonnera RSA en 2027</span><span class="cl-lu-p" title="Poids de 0 à 100 dans le score">poids 12</span></li><li class="cl-lu"><span class="nw-rk rk-off" title="Sens donné par le modèle de lecture (DeepSeek)">risk off</span><span class="cl-lu-t">Le réchauffement climatique franchit pour la première fois le seuil de 2°C sur un mois</span><span class="cl-lu-p" title="Poids de 0 à 100 dans le score">poids 12</span></li><li class="cl-lu"><span class="nw-rk rk-on" title="Sens donné par le modèle de lecture (DeepSeek)">risk on</span><span class="cl-lu-t">Proposition de loi pour une politique nationale d&#x27;adaptation au changement climatique</span><span class="cl-lu-p" title="Poids de 0 à 100 dans le score">poids 12</span></li><li class="cl-lu"><span class="nw-rk rk-off" title="Sens donné par le modèle de lecture (DeepSeek)">risk off</span><span class="cl-lu-t">Michel Bosio, l&#x27;homme qui a giflé Vincent Bolloré, lié à un contentieux ferroviaire</span><span class="cl-lu-p" title="Poids de 0 à 100 dans le score">poids 12</span></li><li class="cl-lu"><span class="nw-rk rk-off" title="Mots-clés : bloque">risk off</span><span class="cl-lu-t">Des parlementaires américains bloquent une réorganisation controversée de la science à la Maison-Blanche</span><span class="cl-lu-p" title="Poids de 0 à 100 dans le score">poids 8</span></li><li class="cl-lu"><span class="nw-rk rk-off" title="Sens donné par le modèle de lecture (DeepSeek)">risk off</span><span class="cl-lu-t">Le nouveau Congrès américain maintiendra le consensus de Washington sur la Chine</span><span class="cl-lu-p" title="Poids de 0 à 100 dans le score">poids 8</span></li><li class="cl-lu"><span class="nw-rk rk-off" title="Sens donné par le modèle de lecture (DeepSeek)">risk off</span><span class="cl-lu-t">La demande d&#x27;indépendance de Bougainville rejetée par le Parlement papou</span><span class="cl-lu-p" title="Poids de 0 à 100 dans le score">poids 8</span></li><li class="cl-lu"><span class="nw-rk rk-off" title="Sens donné par le modèle de lecture (DeepSeek)">risk off</span><span class="cl-lu-t">La pire épidémie d&#x27;Ebola en RDC dépasse les 13 000 cas confirmés</span><span class="cl-lu-p" title="Poids de 0 à 100 dans le score">poids 8</span></li><li class="cl-lu"><span class="nw-rk rk-on" title="Sens donné par le modèle de lecture (DeepSeek)">risk on</span><span class="cl-lu-t">Un trafiquant de drogue recherché expulsé d&#x27;Oman vers l&#x27;Inde</span><span class="cl-lu-p" title="Poids de 0 à 100 dans le score">poids 8</span></li><li class="cl-lu"><span class="nw-rk rk-off" title="Sens donné par le modèle de lecture (DeepSeek)">risk off</span><span class="cl-lu-t">IA : l&#x27;indispensable débat sur l&#x27;implantation des data centers</span><span class="cl-lu-p" title="Poids de 0 à 100 dans le score">poids 8</span></li><li class="cl-lu"><span class="nw-rk rk-on" title="Sens donné par le modèle de lecture (DeepSeek)">risk on</span><span class="cl-lu-t">« Spyro: A Realm Beyond » : le monde du jeu est le plus vaste jamais construit par Toys for Bob</span><span class="cl-lu-p" title="Poids de 0 à 100 dans le score">poids 8</span></li><li class="cl-lu"><span class="nw-rk rk-off" title="Sens donné par le modèle de lecture (DeepSeek)">risk off</span><span class="cl-lu-t">Les espoirs européens de chaînes d&#x27;approvisionnement propres se heurtent au nickel indonésien</span><span class="cl-lu-p" title="Poids de 0 à 100 dans le score">poids 8</span></li><li class="cl-lu"><span class="nw-rk rk-on" title="Sens donné par le modèle de lecture (DeepSeek)">risk on</span><span class="cl-lu-t">La newsletter The Download évoque le retour de la technologie rétro et les problèmes de communication de l&#x27;IA</span><span class="cl-lu-p" title="Poids de 0 à 100 dans le score">poids 8</span></li><li class="cl-lu"><span class="nw-rk rk-off" title="Sens donné par le modèle de lecture (DeepSeek)">risk off</span><span class="cl-lu-t">Emmener ses enfants sur des plages nudistes : quels enseignements ?</span><span class="cl-lu-p" title="Poids de 0 à 100 dans le score">poids 8</span></li><li class="cl-lu"><span class="nw-rk rk-on" title="Sens donné par le modèle de lecture (DeepSeek)">risk on</span><span class="cl-lu-t">Un astronome découvre une candidate planète naine grâce à l&#x27;IA Claude</span><span class="cl-lu-p" title="Poids de 0 à 100 dans le score">poids 8</span></li><li class="cl-lu"><span class="nw-rk rk-on" title="Sens donné par le modèle de lecture (DeepSeek)">risk on</span><span class="cl-lu-t">Google Cloud ouvre son agent Gemini aux modèles d&#x27;Anthropic et d&#x27;OpenAI</span><span class="cl-lu-p" title="Poids de 0 à 100 dans le score">poids 8</span></li><li class="cl-lu"><span class="nw-rk rk-off" title="Sens donné par le modèle de lecture (DeepSeek)">risk off</span><span class="cl-lu-t">42% des Français envisagent d&#x27;utiliser une IA pour choisir leur candidat à la présidentielle</span><span class="cl-lu-p" title="Poids de 0 à 100 dans le score">poids 8</span></li><li class="cl-lu"><span class="nw-rk rk-on" title="Sens donné par le modèle de lecture (DeepSeek)">risk on</span><span class="cl-lu-t">Résumé de l&#x27;épisode du jeudi 10 décembre 2026 d&#x27;Un Si Grand Soleil</span><span class="cl-lu-p" title="Poids de 0 à 100 dans le score">poids 8</span></li><li class="cl-lu"><span class="nw-rk rk-off" title="Sens donné par le modèle de lecture (DeepSeek)">risk off</span><span class="cl-lu-t">Chat Control : l&#x27;UE échoue à s&#x27;entendre sur le scan massif de vos messages privés</span><span class="cl-lu-p" title="Poids de 0 à 100 dans le score">poids 8</span></li><li class="cl-lu"><span class="nw-rk rk-on" title="Sens donné par le modèle de lecture (DeepSeek)">risk on</span><span class="cl-lu-t">La sonde Chandra de la NASA confirme une paire de trous noirs record</span><span class="cl-lu-p" title="Poids de 0 à 100 dans le score">poids 8</span></li><li class="cl-lu"><span class="nw-rk rk-off" title="Sens donné par le modèle de lecture (DeepSeek)">risk off</span><span class="cl-lu-t">Procès Bolloré : à Paris, la bataille d’avocats et le milliardaire qui ne voulait pas être jugé</span><span class="cl-lu-p" title="Poids de 0 à 100 dans le score">poids 8</span></li><li class="cl-lu"><span class="nw-rk rk-off" title="Sens donné par le modèle de lecture (DeepSeek)">risk off</span><span class="cl-lu-t">Annonces de l&#x27;Arcom : Nous ne pouvons accepter cette attaque attentatoire à la liberté éditoriale</span><span class="cl-lu-p" title="Poids de 0 à 100 dans le score">poids 8</span></li><li class="cl-lu"><span class="nw-rk rk-off" title="Sens donné par le modèle de lecture (DeepSeek)">risk off</span><span class="cl-lu-t">Budget 2027 : Sébastien Lecornu finalise son texte avant le recours au 49.3</span><span class="cl-lu-p" title="Poids de 0 à 100 dans le score">poids 0</span></li><li class="cl-lu"><span class="nw-rk rk-off" title="Sens donné par le modèle de lecture (DeepSeek)">risk off</span><span class="cl-lu-t">Donald Trump ordonne un audit des risques cyber et IA sur les systèmes fédéraux</span><span class="cl-lu-p" title="Poids de 0 à 100 dans le score">poids 0</span></li><li class="cl-lu"><span class="nw-rk rk-on" title="Sens donné par le modèle de lecture (DeepSeek)">risk on</span><span class="cl-lu-t">Sébastien Lecornu annonce des mesures surprises sur le logement dans le budget 2027</span><span class="cl-lu-p" title="Poids de 0 à 100 dans le score">poids 0</span></li><li class="cl-lu"><span class="nw-rk rk-on" title="Sens donné par le modèle de lecture (DeepSeek)">risk on</span><span class="cl-lu-t">Budget 2027 : le gouvernement évite la censure grâce à un compromis fiscal</span><span class="cl-lu-p" title="Poids de 0 à 100 dans le score">poids 0</span></li><li class="cl-lu"><span class="nw-rk rk-off" title="Sens donné par le modèle de lecture (DeepSeek)">risk off</span><span class="cl-lu-t">Présidentielle 2027 : retrouvez l&#x27;essentiel de l&#x27;interview de David Lisnard sur France 2</span><span class="cl-lu-p" title="Poids de 0 à 100 dans le score">poids 0</span></li><li class="cl-lu"><span class="nw-rk rk-on" title="Sens donné par le modèle de lecture (DeepSeek)">risk on</span><span class="cl-lu-t">Présidentielle 2027 : les sciences sociales s&#x27;invitent dans la discussion politique</span><span class="cl-lu-p" title="Poids de 0 à 100 dans le score">poids 0</span></li><li class="cl-lu"><span class="nw-rk rk-on" title="Sens donné par le modèle de lecture (DeepSeek)">risk on</span><span class="cl-lu-t">Jensen Huang réduit son salaire à 1 dollar par an après son retour chez Nvidia</span><span class="cl-lu-p" title="Poids de 0 à 100 dans le score">poids 0</span></li><li class="cl-lu"><span class="nw-rk rk-off" title="Sens donné par le modèle de lecture (DeepSeek)">risk off</span><span class="cl-lu-t">Budget 2027 : Lecornu refait ses comptes avant le 49.3, sous pression</span><span class="cl-lu-p" title="Poids de 0 à 100 dans le score">poids 0</span></li><li class="cl-lu"><span class="nw-rk rk-off" title="Sens donné par le modèle de lecture (DeepSeek)">risk off</span><span class="cl-lu-t">Budget 2027 : suivez la journée politique avant l&#x27;examen des motions de censure</span><span class="cl-lu-p" title="Poids de 0 à 100 dans le score">poids 0</span></li></ul></div></section>
+<section class="actu-bloc" id="methode" aria-labelledby="t-me"><div class="wrap"><h2 class="actu-label" id="t-me">Comment le score est calculé</h2><ol class="cl-etapes"><li><strong>On lit toutes les actualités.</strong> Celles du jour et des 2 jours précédents, soit un peu plus de cent sujets. Prendre plusieurs jours évite qu'une seule journée agitée ne fasse tout basculer.</li><li><strong>Un modèle de langage leur donne un sens.</strong> « Risk off » (valeur 0) si la nouvelle pousse à la prudence : guerre, attaque, crise, sanctions. « Risk on » (valeur 1) si elle détend le climat : accord, trêve, baisse des taux, reprise. Une actualité sans lien avec les marchés ni la géopolitique ne compte pas.</li><li><strong>Chaque actualité reçoit un poids de 0 à 100.</strong> Plus un sujet est repris par les médias, plus il pèse (on s'arrête à 25 médias).</li><li><strong>Le score est la moyenne pondérée.</strong> 100 × (somme des poids × sens) ÷ somme des poids. En dessous de 40, c'est la prudence ; au-dessus de 60, l'appétit pour le risque ; entre les deux, un climat neutre.</li></ol><p class="cl-nb"><strong>Ce que ce n'est pas.</strong> Un score de ce type ne lit pas les cours de bourse et ne prédit rien : il décrit le climat des nouvelles, qui peut influencer les décisions des investisseurs. Lecture des nouvelles, pas des cours. Pas un conseil d&#x27;investissement.</p><p class="cl-nb"><a href="actualite.html">Voir les actualités du jour →</a></p></div></section>
+</main>
+
+<section class="follow-block" id="nous-suivre">
+  <div class="wrap">
+    <p class="follow-block-label">Nous suivre</p>
+    <div class="follow-block-row">
+      <a class="follow-btn" href="newsletter.html">Newsletter</a>
+      <a class="follow-btn" href="https://buymeacoffee.com/scenario" target="_blank" rel="noopener noreferrer">Soutenir</a>
+      <a class="follow-btn" href="https://x.com/scenario_fr" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="4" x2="20" y2="20"></line><line x1="20" y1="4" x2="4" y2="20"></line></svg> X</a>
+      <a class="follow-btn" href="https://bsky.app/profile/scenario-actu.bsky.social" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M3.468 1.948C5.303 3.325 7.276 6.118 8 7.616c.725-1.498 2.698-4.29 4.532-5.668C13.855.955 16 .186 16 2.632c0 .489-.28 4.105-.444 4.692-.572 2.04-2.653 2.561-4.504 2.246 3.236.551 4.06 2.375 2.281 4.2-3.376 3.464-4.852-.87-5.23-1.98-.07-.204-.103-.3-.103-.218 0-.081-.033.014-.102.218-.379 1.11-1.855 5.444-5.231 1.98-1.778-1.825-.955-3.65 2.28-4.2-1.85.315-3.932-.205-4.503-2.246C.28 6.737 0 3.12 0 2.632 0 .186 2.145.955 3.468 1.948"></path></svg> Bluesky</a>
+      <a class="follow-btn" href="https://www.linkedin.com/company/136694258/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="4" fill="none" stroke="currentColor" stroke-width="1.6"></rect><circle cx="7.7" cy="7.6" r="1.3" fill="currentColor"></circle><line x1="7.7" y1="10.6" x2="7.7" y2="17.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></line><path d="M11.6 17.3v-4.2c0-1.5 1-2.4 2.3-2.4s2.3.9 2.3 2.4v4.2M11.6 10.6v.1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg> LinkedIn</a>
+      <a class="follow-btn" href="https://www.facebook.com/share/1DZVhe3KtR/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><rect x="1" y="1" width="22" height="22" rx="6" fill="#000" stroke="currentColor" stroke-width="1"></rect><rect x="10.3" y="9.5" width="2.4" height="9" fill="#fff"></rect><rect x="10.3" y="6" width="4.7" height="2.6" rx="1" fill="#fff"></rect><rect x="7.8" y="11.6" width="6.5" height="2" fill="#fff"></rect></svg> Facebook</a>
+      <a class="follow-btn" href="https://www.instagram.com/scenarios.actu/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg> Instagram</a>
+      <a class="follow-btn" href="https://t.me/scenario_fr" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M2 12l19-9-7 19-3-7-6-3z"/></svg> Telegram</a>
+      <a class="follow-btn" href="https://open.spotify.com/show/1eycE00I2egdNO50oqeDFQ" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M6.8 9.4c3.6-1 7.4-.7 10.6 1"></path><path d="M7.4 12.6c3-.8 6-.5 8.6.9"></path><path d="M8 15.6c2.4-.6 4.7-.4 6.6.7"></path></svg> Spotify</a>
+      <a class="follow-btn" href="https://google.com/preferences/source?q=lesscenarios.fr" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.5 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"></path></svg> Source préférée Google</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p class="caveat"><strong>Scéna<span class="brand-rio">rio</span></strong> publie une édition chaque jour. Chaque édition reste figée à sa date de publication.</p>
+    <p class="devise-footer">Rien n'est écrit à l'avance.</p>
+<div class="legal-links">
+      <a href="contact.html">Contact</a>
+      <a href="mentions-legales.html">Mentions légales</a>
+      <a href="politique-de-confidentialite.html">Politique de confidentialité</a>
+      <a href="cookies.html">Politique de cookies</a>
+    </div>
+  </div>
+</footer>
+
+<script data-goatcounter="https://scenario.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+
+<script src="assets/pwa-install.js" defer></script>
+<script src="assets/google-source-banner.js" defer></script>
+<script defer src="assets/bottom-nav.js"></script>
+<script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
+<script>
+  window.OneSignalDeferred = window.OneSignalDeferred || [];
+  OneSignalDeferred.push(function (OneSignal) {
+    OneSignal.init({
+      appId: "1f47412d-5688-4ce7-8288-df1ed44bdad3",
+      serviceWorkerPath: "OneSignalSDKWorker.js",
+    });
+  });
+</script>
+</body>
+</html>

@@ -399,13 +399,17 @@ class EtiquetteClimatTest(unittest.TestCase):
     J = dt.date(2026, 12, 10)
 
     def test_etiquette_risk_off_avec_les_mots_trouves(self):
-        h = d.a.carte(item("a", 3, climat={"sens": "off", "portee": 2, "facteur": "attaque, sanction"}), self.J)
+        h = d.a.etiquette_climat(item("a", 3, climat={"sens": "off", "portee": 2, "facteur": "attaque, sanction"}))
         self.assertIn('<span class="nw-rk rk-off" title="Mots-clés : attaque, sanction">risk off</span>', h)
 
     def test_etiquette_risk_on(self):
-        self.assertIn('class="nw-rk rk-on"', d.a.carte(item("b", 3, climat={"sens": "on", "portee": 1, "facteur": "accord"}), self.J))
+        self.assertIn('class="nw-rk rk-on"', d.a.etiquette_climat(item("b", 3, climat={"sens": "on", "portee": 1, "facteur": "accord"})))
 
     def test_hors_score_quand_aucun_mot_cle(self):
-        h = d.a.carte(item("c", 3), self.J)
+        h = d.a.etiquette_climat(item("c", 3))
         self.assertIn('class="nw-rk rk-na"', h)
         self.assertIn(">hors score</span>", h)
+
+    def test_les_cartes_n_affichent_plus_l_etiquette(self):
+        h = d.a.carte(item("a", 3, climat={"sens": "off", "portee": 2, "facteur": "attaque"}), self.J)
+        self.assertNotIn("nw-rk", h)
