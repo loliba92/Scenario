@@ -1700,6 +1700,16 @@ préférée pour son registre déjà simplifié.*
 
 *Phrase à retenir de l'édition du 2026-12-11 (archives/2026-12-11.html), reprise mot pour mot — voir docs/ARCHITECTURE.md, script scripts/pub/generate_daily_pub.py.*
 
+### chiffre-2026-12-12
+- eyebrow: LE SAVIEZ-VOUS
+- stat: 10 millions d'euros
+- message: En 2026, 28 théâtres publics attendent toujours 10 millions d'euros d'aides alors que le budget 2027 prévoit -4 % pour la création.
+- attribution: — lesscenarios.fr, 12 décembre 2026
+- cta: 👉 Abonne-toi, un chiffre qui marque chaque jour
+- source: https://lesscenarios.fr/archives/2026-12-12.html
+
+*Phrase à retenir de l'édition du 2026-12-12 (archives/2026-12-12.html), reprise mot pour mot — voir docs/ARCHITECTURE.md, script scripts/pub/generate_daily_pub.py.*
+
 ## 6. Soutenez Scénario — Buy Me a Coffee `[repliée dans manifeste le 18 août]`
 
 *Créée le 18 août comme catégorie séparée (samedi), puis repliée le même
