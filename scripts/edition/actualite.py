@@ -1484,15 +1484,15 @@ NB_TOP = 9                       # « Les 9 du jour » et « Les 9 de la semaine
 MIN_JOUR = 5                     # moins d'actualités ce jour-là : le bloc du jour est complété avec celles d'hier
 JOURS_SEMAINE = 7                # fenêtre glissante : aujourd'hui et les 6 jours précédents
 MIN_SEMAINE = 3                  # moins que cela : pas de bloc
-POIDS_NOTE = 0.6                 # part de la note d'importance (1 à 5) dans l'importance ; le reste vient du nombre de médias
+NOTE_MAX = 5
 
 
 def importance_actu(it: dict) -> int:
-    """Importance de 0 à 100 d'une actualité : 60 % la note d'importance du modèle (1 à 5, 3 si absente),
-    40 % le nombre de médias qui la reprennent (plafonné). Sert à classer les deux blocs du haut de la page.
-    Le nombre de médias seul plaçait une doyenne décédée (note 1) devant un shutdown évité (note 3)."""
-    note = min(max(it.get("note") or 3, 1), 5)
-    return round(POIDS_NOTE * (note - 1) / 4 * 100 + (1 - POIDS_NOTE) * couverture_medias(it) / PLAFOND_MEDIAS * 100)
+    """Importance de 0 à 100 d'une actualité : la note d'importance du modèle (1 à 5, 3 si absente) multipliée par
+    le nombre de médias qui la reprennent (plafonné, 1 au minimum), ramenée à 100. Une doyenne décédée (18 médias, note 1) vaut 14 ;
+    un shutdown évité (16 médias, note 3) vaut 38. Le nombre de médias seul les plaçait dans l'ordre inverse."""
+    note = min(max(it.get("note") or 3, 1), NOTE_MAX)
+    return round(100 * note * max(1, couverture_medias(it)) / (NOTE_MAX * PLAFOND_MEDIAS))
 
 
 def actualites_uniques(donnees: dict) -> list[dict]:

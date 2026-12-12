@@ -556,7 +556,7 @@ def lot(n, note_haute=5, date="2026-12-07", domaines=DOMS):
 
 class CompteurTest(unittest.TestCase):
     def test_compteur_dit_combien_ont_un_scenario(self):
-        items = lot(a.NB_TOP + 3)
+        items = lot(2 * a.NB_TOP + 3)      # les 9 du jour, les 9 de la semaine, puis le fil
         items[-1]["couverture"] = {"etat": "prevu", "date": "2026-12-09", "titre": "x"}
         items[-2]["couverture"] = {"etat": "traite", "date": "2026-08-01", "titre": "y"}      # plus de 30 jours : sans scénario
         html = a.rendre_contenu({"genere_le": "2026-12-07", "sources": {}, "jours": {"2026-12-07": items}})
@@ -567,8 +567,8 @@ class CompteurTest(unittest.TestCase):
 
 class RepliTest(unittest.TestCase):
     def donnees(self, n):
-        """n actualités dans le fil, en plus de celles du haut de page."""
-        return {"genere_le": "2026-12-07", "sources": {}, "jours": {"2026-12-07": lot(n + a.NB_TOP)}}
+        """n actualités dans le fil, en plus de celles des deux blocs du haut de page (du jour et de la semaine)."""
+        return {"genere_le": "2026-12-07", "sources": {}, "jours": {"2026-12-07": lot(n + 2 * a.NB_TOP)}}
 
     def test_au_plus_huit_cartes_visibles_le_reste_replie(self):
         html = a.rendre_contenu(self.donnees(11))
@@ -610,37 +610,70 @@ class HautDePageTest(unittest.TestCase):
     def d(*items, jour="2026-12-09"):
         return {"genere_le": jour, "sources": {}, "jours": {jour: list(items)}}
 
-    def test_fenetre_de_trois_jours(self):
-        top, fen = a.cinq_plus_importantes(self.d(self.un("a", "2026-12-09"), self.un("b", "2026-12-08", dom="autre"),
-                                                   self.un("c", "2026-12-07", dom="international"), self.un("vieux", "2026-12-05", note=5)))
-        self.assertEqual((fen, sorted(i["id"] for i in top)), (3, ["a", "b", "c"]))
+    def test_le_bloc_du_jour_ne_contient_que_le_jour(self):
+        jour = [self.un(f"j{n}", "2026-12-09", dom=DOMS[n % 8]) for n in range(6)]
+        anciens = [self.un("hier", "2026-12-08", note=5), self.un("avant", "2026-12-07", note=5)]
+        top, avec_veille = a.les_du_jour(self.d(*jour, *anciens))
+        self.assertEqual((avec_veille, sorted(i["id"] for i in top)), (False, sorted(i["id"] for i in jour)))
 
-    def test_fenetre_elargie_a_sept_jours_si_moins_de_trois(self):
-        top, fen = a.cinq_plus_importantes(self.d(self.un("a", "2026-12-09"), self.un("b", "2026-12-06", dom="autre"),
-                                                   self.un("c", "2026-12-04", dom="international")))
-        self.assertEqual((fen, len(top)), (7, 3))
+    def test_jour_trop_pauvre_complete_avec_hier(self):
+        top, avec_veille = a.les_du_jour(self.d(self.un("a", "2026-12-09"), self.un("b", "2026-12-08", dom="autre"),
+                                                  self.un("c", "2026-12-08", dom="international"), self.un("vieux", "2026-12-05", note=5)))
+        self.assertEqual((avec_veille, sorted(i["id"] for i in top)), (True, ["a", "b", "c"]))      # avant-hier et plus : jamais
 
-    def test_moins_de_trois_meme_en_elargissant_pas_de_bloc(self):
-        don = self.d(self.un("a", "2026-12-09"), self.un("b", "2026-12-06", dom="autre"))
-        self.assertEqual(a.cinq_plus_importantes(don)[0], [])
+    def test_semaine_glissante_sans_celles_du_jour(self):
+        jour = [self.un(f"j{n}", "2026-12-09", dom=DOMS[n % 8]) for n in range(9)]
+        semaine = [self.un("s3", "2026-12-06", note=5), self.un("s2", "2026-12-04", note=4), self.un("s1", "2026-12-03", note=3),
+                   self.un("trop-vieux", "2026-12-02", note=5)]
+        don = self.d(*jour, *semaine)
+        top, _ = a.les_du_jour(don)
+        ids = [i["id"] for i in a.de_la_semaine(don, exclure={i["id"] for i in top})]
+        self.assertEqual(sorted(ids), ["s1", "s2", "s3"])             # 9 décembre − 6 jours = 3 décembre ; le 2 est sorti de la fenêtre
+        self.assertEqual(a.de_la_semaine(self.d(*jour), exclure={i["id"] for i in top}), [])      # moins de 3 : pas de bloc
+
+    def test_pas_de_bloc_sous_le_minimum(self):
+        don = self.d(self.un("a", "2026-12-09"), self.un("b", "2026-12-08", dom="autre"))
+        self.assertEqual(a.les_du_jour(don)[0], [])
         self.assertNotIn('id="a-la-une"', a.rendre_contenu(don))
 
-    def test_trois_par_rubrique_au_plus(self):
-        autres = [d for d in DOMS if d != "sport"][:4]
-        items = [self.un(f"s{n}", "2026-12-09", note=5) for n in range(4)] + [
-            self.un(f"{d}{k}", "2026-12-09", note=1, dom=d) for d in autres for k in range(3)]
-        top, _ = a.cinq_plus_importantes(self.d(*items))
-        self.assertEqual(sum(1 for i in top if i["domaine"] == "sport"), a.MAX_TOP_PAR_RUBRIQUE)
-        self.assertEqual(len(top), a.NB_TOP)
+    def test_la_page_montre_le_bloc_du_jour_puis_celui_de_la_semaine(self):
+        jour = [self.un(f"j{n}", "2026-12-09", note=5, dom=DOMS[n % 8]) for n in range(9)]
+        semaine = [self.un(f"w{n}", "2026-12-06", note=4, dom=DOMS[n % 8]) for n in range(4)]
+        h = a.rendre_contenu(self.d(*jour, *semaine))
+        self.assertIn("Les 9 du jour", h)
+        self.assertIn("mercredi 9 décembre", h)
+        self.assertIn("Les 4 de la semaine", h)
+        self.assertIn("du 3 au 9 décembre", h)                                            # fenêtre glissante de 7 jours
+        self.assertEqual(h.count("Classées de la plus à la moins importante"), 2)         # la règle est dite sur chaque bloc
+        self.assertLess(h.index('id="a-la-une"'), h.index('id="a-la-semaine"'))
+        sem = h.partition('id="a-la-semaine"')[2].partition("</section>")[0]
+        self.assertIn('class="nw-date"', sem)                                              # chaque carte de la semaine porte sa date
+        for it in jour + semaine:
+            self.assertEqual(h.count(f'id="n-{it["id"]}"'), 1)                            # jamais répétée entre les blocs et le fil
 
-    def test_plafond_levee_si_pas_assez_de_choix(self):
-        top, _ = a.cinq_plus_importantes(self.d(*[self.un(f"s{n}", "2026-12-09") for n in range(4)]))
-        self.assertEqual(len(top), 4)          # quatre sujets de sport seulement : on les garde tous plutôt que de réduire le bloc
+    def test_periode_de_la_semaine_a_cheval_sur_deux_mois(self):
+        self.assertEqual(a.periode_semaine(dt.date(2026, 12, 3)), "du 27 novembre au 3 décembre")
+
+    def test_aucune_limite_par_rubrique(self):
+        """Avant : 3 actualités de la même rubrique au plus, et un shutdown noté 3 était écarté au profit de sujets moins importants."""
+        items = [self.un(f"s{n}", "2026-12-09", note=5) for n in range(6)] + [self.un("autre", "2026-12-09", note=1, dom="international")]
+        top, _ = a.les_du_jour(self.d(*items))
+        self.assertEqual(sum(1 for i in top if i["domaine"] == "sport"), 6)
+
+    def test_importance_note_fois_medias(self):
+        """Une doyenne (18 médias, note 1) passe derrière un shutdown évité (16 médias, note 3)."""
+        doyenne = self.un("doyenne", "2026-12-09", note=1, medias=["m"] * 18)
+        shutdown = self.un("shutdown", "2026-12-09", note=3, medias=["m"] * 16, dom="international")
+        eisenkot = self.un("eisenkot", "2026-12-09", note=5, medias=["m"] * 40, dom="politique-institutions")      # plafonné à 25 médias
+        self.assertEqual((a.importance_actu(doyenne), a.importance_actu(shutdown), a.importance_actu(eisenkot)), (14, 38, 100))
+        self.assertEqual(a.importance_actu(self.un("sans-media", "2026-12-09", note=4)), 3)       # 1 média au minimum : la note joue encore
+        top, _ = a.les_du_jour(self.d(doyenne, shutdown, eisenkot, self.un("x1", "2026-12-09", note=1), self.un("x2", "2026-12-09", note=1)))
+        self.assertEqual([i["id"] for i in top[:3]], ["eisenkot", "shutdown", "doyenne"])
 
     def test_une_a_la_une_passe_en_premier_et_sans_resume_exclue(self):
         items = [self.un("a", "2026-12-09", note=5), self.un("b", "2026-12-09", note=2, dom="autre", une=True),
                  self.un("c", "2026-12-09", note=4, dom="international"), self.un("sans", "2026-12-09", note=5, dom="tech-numerique", en_clair="")]
-        top, _ = a.cinq_plus_importantes(self.d(*items))
+        top, _ = a.les_du_jour(self.d(*items))
         self.assertEqual(top[0]["id"], "b")
         self.assertNotIn("sans", [i["id"] for i in top])
 
@@ -670,9 +703,10 @@ class HautDePageTest(unittest.TestCase):
 
     def test_fil_classe_par_date_d_actualite_la_plus_recente_d_abord(self):
         haut = [self.un(f"t{n}", "2026-12-09", note=5, dom=DOMS[n % len(DOMS)]) for n in range(a.NB_TOP)]
+        semaine = [self.un(f"w{n}", "2026-12-08", note=4, dom=DOMS[n % len(DOMS)]) for n in range(a.NB_TOP)]       # remplissent le bloc de la semaine
         fil = [self.un("hier", "2026-12-08", note=1), self.un("auj", "2026-12-09", note=1), self.un("sam", "2026-12-06", note=1)]
         # l'actualité de passage « 9 décembre » peut porter une date plus ancienne : seul compte le jour de l'actualité
-        html = a.rendre_contenu(self.d(*haut, *fil)).partition('id="le-reste"')[2]
+        html = a.rendre_contenu(self.d(*haut, *semaine, *fil)).partition('id="le-reste"')[2]
         self.assertLess(html.index('data-jour="2026-12-09"'), html.index('data-jour="2026-12-08"'))
         self.assertLess(html.index('data-jour="2026-12-08"'), html.index('data-jour="2026-12-06"'))
         self.assertIn("Aujourd", html)
@@ -819,7 +853,7 @@ class RelectureCoherenceTest(unittest.TestCase):
         self.assertFalse(faux["une"])
         self.assertTrue(bon["une"])
         self.assertNotIn("afd", [i["id"] for i in a.actualites_uniques(d)])
-        self.assertNotIn("afd", [i["id"] for i in a.cinq_plus_importantes(d)[0]])
+        self.assertNotIn("afd", [i["id"] for i in a.les_du_jour(d)[0]])
 
     def test_un_seul_article_hors_sujet_est_retire_la_fiche_reste(self):
         f = self.fiche("a", "La Fed relève ses taux", "La banque centrale augmente ses taux.", ["Fed raises rates", "Hausse des prix des API Gemini", "La Fed relève"])

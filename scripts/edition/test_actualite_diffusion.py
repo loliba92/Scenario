@@ -26,7 +26,7 @@ class AccueilTest(unittest.TestCase):
         bloc = d.bloc_accueil(donnees(item("a", 1), item("b", 5, "politique-institutions"), item("c", 4, "sport"), item("e", 3, "economie-entreprises"),
                                       item("f", 3, "culture-divertissement"), item("g", 2, "tech-numerique")))
         self.assertEqual(bloc.count("<li>"), 3)
-        for attendu in ("n-b", "n-c", "n-e", "ach-resume", "Tout voir", "les 3 plus importantes", "<ol"):
+        for attendu in ("n-b", "n-c", "n-e", "ach-resume", "Tout voir", "les 3 du jour", "<ol"):
             self.assertIn(attendu, bloc)
         for absent in ("n-a", "n-f", "n-g"):
             self.assertNotIn(absent, bloc)
@@ -53,7 +53,7 @@ class AccueilTest(unittest.TestCase):
         """Avant : l'accueil limitait à 2 par rubrique, la page à 3 ; la 3e actualité de la page (12 décembre) manquait à l'accueil."""
         donnees_ = donnees(item("a", 5), item("b", 5), item("x", 5), item("c", 4, "sport"), item("e", 3, "economie-entreprises"),
                            item("f", 2, "culture-divertissement"), item("g", 1, "tech-numerique"))
-        page = [it["id"] for it in d.a.cinq_plus_importantes(donnees_, d.a.NB_TOP)[0]]
+        page = [it["id"] for it in d.a.les_du_jour(donnees_)[0]]
         bloc = d.bloc_accueil(donnees_)
         import re
         self.assertEqual(re.findall(r'#n-([\w-]+)"', bloc), page[:3])
@@ -70,7 +70,7 @@ class AccueilTest(unittest.TestCase):
                           recent=f"2026-12-0{hasard.randint(6, 7)}T{hasard.randint(10, 23)}:00:00Z", une=(hasard.random() < 0.1))
                      for n in range(hasard.randint(3, 25))]
             donnees_ = donnees(*items)
-            page = [it["id"] for it in d.a.cinq_plus_importantes(donnees_, d.a.NB_TOP)[0]]
+            page = [it["id"] for it in d.a.les_du_jour(donnees_)[0]]
             bloc = d.bloc_accueil(donnees_)
             if bloc:
                 self.assertEqual(re.findall(r'#n-([\w-]+)"', bloc), page[:3], f"essai {essai}")
@@ -106,7 +106,7 @@ class AccueilTest(unittest.TestCase):
         bloc = d.bloc_accueil(donnees(item("a", 5), item("b", 4, "sport"), item("c", 3, "economie-entreprises")))
         self.assertIn('id="actualite-accueil"', bloc)
         self.assertIn('aria-labelledby="t-ac"', bloc)
-        self.assertIn("les 3 plus importantes", bloc)
+        self.assertIn("les 3 du jour", bloc)
         self.assertEqual(bloc.count("Tout voir"), 1)
 
     def test_jamais_plus_de_trois(self):
@@ -223,7 +223,7 @@ class ImportanceTest(unittest.TestCase):
 
     def test_filtre_importance_et_compteurs(self):
         haut = [item(f"t{n}", 5, ["sport", "international", "economie-entreprises", "autre", "tech-numerique"][n]) for n in range(5)]
-        vieux = lambda *a_, **k: {**item(*a_, **k), "date": "2026-12-01", "recent": "2026-12-01T05:00:00Z"}
+        vieux = lambda *a_, **k: {**item(*a_, **k), "date": "2026-11-20", "recent": "2026-11-20T05:00:00Z"}
         don = {"genere_le": "2026-12-07", "jours": {"2026-12-07": haut + [vieux("a", 5), vieux("b", 4, "sport"), vieux("c", 2, "sport"), vieux("e", 1)]}}
         page = d.a.rendre_contenu(don)
         self.assertIn('role="group" aria-labelledby="t-imp"', page)
@@ -372,7 +372,7 @@ class ScenarioProbableTest(unittest.TestCase):
 
 class ReferencementPageTest(unittest.TestCase):
     def donnees(self):
-        return {"genere_le": "2026-12-10", "sources": {}, "jours": {"2026-12-10": [item(str(i), 3, medias=["m"] * (i + 1),
+        return {"genere_le": "2026-12-10", "sources": {}, "jours": {"2026-12-10": [item(str(i), 3, medias=["m"] * (i + 1), date="2026-12-10", recent="2026-12-10T05:00:00Z",
                 liens=[{"source": "Le Monde", "url": f"https://x.fr/{i}", "titre": "t"}]) for i in range(12)]}}
 
     def test_titre_et_description_courts(self):
