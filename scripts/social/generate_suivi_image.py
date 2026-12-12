@@ -35,6 +35,7 @@ nouvelle) — voir docs/ARCHITECTURE.md pour le format de cet item.
 import argparse
 import base64
 import html
+from typo_fr import fr
 import json
 from pathlib import Path
 
@@ -54,8 +55,8 @@ def main():
     data = json.loads(Path(args.data).read_text(encoding="utf-8"))
     template = Path(args.template).read_text(encoding="utf-8")
 
-    topic_html = html.escape(data["topic"])
-    conclusion_html = html.escape(data["conclusion"])
+    topic_html = html.escape(fr(data["topic"]))
+    conclusion_html = html.escape(fr(data["conclusion"]))
 
     photo_path = Path(args.photo)
     ext = photo_path.suffix.lstrip(".").lower() or "jpeg"

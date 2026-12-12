@@ -31,6 +31,7 @@ pour un message manifeste.
 import argparse
 import base64
 import html
+from typo_fr import fr
 import json
 from pathlib import Path
 
@@ -57,7 +58,7 @@ def main():
     # met le mot en évidence (couleur d'accent) — repris du même besoin
     # que build_delta_badge : un mot-clé sur lequel accrocher le regard.
     def _format_message(raw):
-        escaped = html.escape(raw)
+        escaped = html.escape(fr(raw))
         parts = escaped.split("**")
         out = []
         for idx, part in enumerate(parts):
@@ -79,7 +80,7 @@ def main():
 
     message_html = _format_message(raw_message)
     attribution_html = html.escape(data.get("attribution", ""))
-    cta_html = html.escape(data.get("cta", ""))
+    cta_html = html.escape(fr(data.get("cta", "")))
 
     accent_html = html.escape(data.get("accent", "manifeste"))
     stat_html = html.escape(stat_val)

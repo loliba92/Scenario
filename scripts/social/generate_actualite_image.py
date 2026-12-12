@@ -11,6 +11,7 @@ a.json : {"title": "...", "context": "...", "rubrique": "International", "tag": 
 import argparse
 import base64
 import html
+from typo_fr import fr
 import json
 from pathlib import Path
 
@@ -62,7 +63,7 @@ def composer(data: dict, photo: Path | None) -> str:
         tag_photo, classe = "", "sans-photo"
     credit = f'<div class="credit">Photo : {html.escape(data["credit"])}</div>' if (classe == "" and data.get("credit")) else ""
     return (modele.replace("__PHOTO_TAG__", tag_photo).replace("__CLASSE__", classe).replace("__CREDIT__", credit)
-            .replace("__RUBRIQUE__", html.escape(data.get("rubrique", ""))).replace("__TAG__", html.escape(data.get("tag", ""))).replace("__TITLE__", html.escape(data["title"]))
+            .replace("__RUBRIQUE__", html.escape(data.get("rubrique", ""))).replace("__TAG__", html.escape(data.get("tag", ""))).replace("__TITLE__", html.escape(fr(data["title"])))
             )
 
 

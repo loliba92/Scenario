@@ -66,6 +66,7 @@ blueprints Make tant que ce n'est pas validé sur plusieurs éditions.
 import argparse
 import base64
 import html
+from typo_fr import fr
 import json
 import sys
 from pathlib import Path
@@ -212,7 +213,7 @@ def main():
     data = json.loads(Path(args.data).read_text(encoding="utf-8"))
     template = Path(args.template).read_text(encoding="utf-8")
 
-    title_html = html.escape(data["title"])
+    title_html = html.escape(fr(data["title"]))
 
     final_html = template.replace("__TITLE__", title_html)
 
@@ -224,7 +225,7 @@ def main():
     if "__CONTEXT__" in final_html:
         if "context" not in data:
             sys.exit("ERREUR : le template attend un paragraphe de contexte (__CONTEXT__) mais le JSON n'a pas de champ \"context\".")
-        final_html = final_html.replace("__CONTEXT__", html.escape(data["context"]))
+        final_html = final_html.replace("__CONTEXT__", html.escape(fr(data["context"])))
 
     if "__PHOTO_SRC__" in final_html:
         if not args.photo:
