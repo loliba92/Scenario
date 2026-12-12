@@ -35,6 +35,27 @@ class CouvertureTest(unittest.TestCase):
         r = a.couverture(c, PROCHAINS, ARCHIVES)
         self.assertEqual((r["etat"], r["date"]), ("traite", "2026-12-02"))
 
+    def test_titre_anglais_rattache_au_scenario_une_fois_traduit(self):
+        """Le titre de presse est en anglais : le contrôle de cohérence écarte le doublon, le titre français le rattrape."""
+        ref = "Présidentielle 2027 : la droite et le centre peuvent-ils s'unir ?"
+        c = cand("x", "Right and centre parties seek single candidate for 2027 election", motif="porte 4 : doublon de « " + ref + " »")
+        item = a.construire_item(c, PROCHAINS, ARCHIVES, "2026-12-12")
+        self.assertEqual(item["couverture"]["etat"], "non")
+        self.assertEqual(item["couverture"]["ref_ecartee"], ref)
+        item["titre_fr"] = "Présidentielle 2027 : la droite et le centre cherchent un candidat commun"
+        donnees = {"genere_le": "2026-12-12", "jours": {"2026-12-12": [item]}}
+        self.assertEqual(a.rattacher_scenarios(donnees, PROCHAINS, ARCHIVES), 1)
+        self.assertEqual((item["couverture"]["etat"], item["couverture"]["date"]), ("traite", "2026-12-02"))
+
+    def test_titre_francais_sans_rapport_ne_rattache_rien(self):
+        ref = "Présidentielle 2027 : la droite et le centre peuvent-ils s'unir ?"
+        c = cand("x", "Storm hits the coast", motif="porte 4 : doublon de « " + ref + " »")
+        item = a.construire_item(c, PROCHAINS, ARCHIVES, "2026-12-12")
+        item["titre_fr"] = "Une tempête frappe la côte atlantique"
+        donnees = {"genere_le": "2026-12-12", "jours": {"2026-12-12": [item]}}
+        self.assertEqual(a.rattacher_scenarios(donnees, PROCHAINS, ARCHIVES), 0)
+        self.assertEqual(item["couverture"]["etat"], "non")
+
     def test_doublon_d_un_sujet_en_file_sans_jour(self):
         c = cand("x", "Un sujet validé qui attend sa date", motif="porte 4 : doublon de « Un sujet validé qui attend sa date dans la file »")
         with unittest.mock.patch.object(a, "titres_file", return_value=["Un sujet validé qui attend sa date dans la file"]):
