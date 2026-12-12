@@ -1693,8 +1693,7 @@ def rendre_contenu(donnees: dict, histo_themes: dict | None = None, registre_the
          '<p class="actu-sous">Les sujets du jour en deux phrases. Quand Scénario en tire une édition, vous la trouvez ici.</p>',
          f'<p class="actu-maj"><time datetime="{e(donnees["genere_le"])}">{e(jour_complet(aujourdhui))}</time> · '
          f'{e(f"{int(sources.get("articles_lus") or 0):,}".replace(",", " "))} articles lus</p>',
-         ('<nav class="actu-som" aria-label="Sur cette page"><a href="#themes">Les thèmes du moment ↓</a><a href="#le-fil">Les actualités ↓</a></nav>'
-          if analyse_themes else ""),
+         "@@SOMMAIRE@@",
          "</div></section>"]
     h.append('<div class="wrap th-actif-zone"><p class="th-actif" id="th-actif" role="status" tabindex="-1" hidden>Vous ne voyez que le thème : <strong></strong>'
              '<button type="button" id="th-reset">Tout afficher ✕</button></p></div>')
@@ -1739,6 +1738,14 @@ def rendre_contenu(donnees: dict, histo_themes: dict | None = None, registre_the
                  + jours_html([it for it in tous if it not in avec_sc], cart, jours[0] if jours else "", aujourdhui) + "</section>")
     h.append('<p class="actu-vide" id="filtre-vide" hidden>Aucune actualité pour ce filtre.</p>')
     h.append("</div></section></main>")
+    raccourcis = ([("a-la-une", f"Les {len(top)} du jour")] if top else []) \
+        + ([("a-la-semaine", f"Les {len(semaine)} de la semaine")] if semaine else []) \
+        + ([("themes", "Les thèmes")] if analyse_themes else []) \
+        + ([("sur-scenario", "Sur Scénario")] if avec_sc else []) \
+        + ([("le-reste", "Le reste")] if reste_total else [])
+    sommaire = ('<nav class="actu-som" aria-label="Sur cette page">'
+                + "".join(f'<a href="#{i}">{e(t)} ↓</a>' for i, t in raccourcis) + "</nav>") if len(raccourcis) > 1 else ""
+    h = [x.replace("@@SOMMAIRE@@", sommaire) if x == "@@SOMMAIRE@@" else x for x in h]
     h.append(JS_FILTRE)
     h.append(JS_PARTAGE)
     h.append(JS_CADRAGE)
@@ -2016,10 +2023,11 @@ CSS_PAGE = """
     background:color-mix(in srgb,var(--gold) 14%,var(--surface)); color:var(--gold); font:600 1.15rem/1 "Fraunces",Georgia,serif; font-variant-numeric:lining-nums; align-self:center; }
   .nw-une .nw-rang{ width:46px; height:46px; font-size:1.6rem; background:var(--gold); color:var(--ink); }
   .nw-une .nw-meta, .nw-top .nw-meta{ align-items:center; }
-  .actu-som{ display:flex; gap:8px; margin-top:12px; overflow-x:auto; scrollbar-width:none; }
+  .actu-som{ display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
   .actu-som a{ flex:none; white-space:nowrap; font-size:.84rem; padding:7px 14px; min-height:36px; display:inline-flex; align-items:center; border:1px solid var(--hairline);
     border-radius:99px; background:var(--surface); color:var(--paper); text-decoration:none; }
   .actu-som a:hover, .actu-som a:focus-visible{ border-color:var(--gold); outline:none; }
+  @media (max-width:520px){ .actu-som{ display:grid; grid-template-columns:1fr 1fr; } .actu-som a{ justify-content:center; padding:7px 8px; } .actu-som a:last-child:nth-child(odd){ grid-column:1 / -1; } }
 
   /* Filtre par domaine : puces texte ; sur téléphone, la rangée défile dans son cadre (jamais la page) */
   .filtres{ display:flex; align-items:center; flex-wrap:wrap; gap:10px 16px; margin:0 0 8px; }
