@@ -5,6 +5,8 @@ Site lesscenarios.fr : une édition par jour, un podcast quotidien (flux `podcas
 ## Façon de répondre au propriétaire
 - Vouvoiement, ton naturel et pédagogique, sans familiarité ni gros mots, pas de style « IA ».
 - Ne jamais nommer le sujet de l'édition du 2 octobre.
+- Quand je dis « je vérifierai » (plus tard, ce soir, demain), je pose réellement un rappel (`send_later`) et je donne l'heure ; sans rappel posé, je ne le dis pas. Le rappel ne se déclenche que si la session reste ouverte : le préciser.
+- Typographie : jamais de « : », « ; », « ? » ou « ! » en début de ligne ; espace insécable avant ces signes dans les textes et les images.
 
 ## Éditions
 - Les éditions passées sont figées : on ne change que l'édition du jour et les futures.
