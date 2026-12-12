@@ -1698,7 +1698,6 @@ def rendre_contenu(donnees: dict, histo_themes: dict | None = None, registre_the
          "</div></section>"]
     h.append('<div class="wrap th-actif-zone"><p class="th-actif" id="th-actif" role="status" tabindex="-1" hidden>Vous ne voyez que le thème : <strong></strong>'
              '<button type="button" id="th-reset">Tout afficher ✕</button></p></div>')
-    h.append(climat.bloc_html())
     if top:
         quand = jour_complet(aujourdhui).replace(f" {aujourdhui.year}", "")
         h.append('<section class="actu-bloc actu-une" id="a-la-une" aria-labelledby="t-un"><div class="wrap">'
@@ -2489,6 +2488,8 @@ def main(argv=None) -> int:
         import actualite_diffusion as diffusion
         diffusion.ecrire_flux(donnees)
         diffusion.mettre_a_jour_accueil(donnees)
+        import climat_page
+        climat_page.ecrire(donnees)
         print("Écrit : feed-actualite.xml, encadré « L'actualité » de l'accueil")
     except Exception as err:        # noqa: BLE001
         print(f"Diffusion (flux, accueil) ignorée : {type(err).__name__}: {err}")
