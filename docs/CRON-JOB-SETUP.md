@@ -40,7 +40,6 @@ Request body (JSON):  {"ref": "main"}
 | Generation du Scenario de la semaine | `hebdo.yml` | **12:00** | dimanche | Récap hebdomadaire |
 | Recherche des Sujets Priroitaires | `hot-topics.yml` | **05:00** (heure de Paris ; 04:00 UTC en hiver) | chaque jour | Passage **complet** : file de sujets, échéances fermes, carte « Derniers sujets » et page « L'actualité » |
 | Actualité — rafraîchissement (3 jobs) | `hot-topics.yml` avec `{"ref": "main", "inputs": {"mode": "page"}}` | **08:00**, **13:00** et **18:00** (heure de Paris) | chaque jour | Passage **page seulement** : relit les flux et met à jour la page « L'actualité », l'accueil et le flux RSS, sans toucher à la file de sujets ni créer d'issue |
-| Detection de sujets a réviser | `detection.yml` | **03:00** | lundi | Détection des sujets à suivre |
 
 **Actualité du jour (décision du 12 décembre 2026) :** `hot-topics.yml` tourne désormais
 quatre fois par jour. Le passage de 05:00 est le passage complet, déjà en place : il alimente
