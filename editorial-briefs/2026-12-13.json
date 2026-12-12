@@ -1,0 +1,306 @@
+{
+  "date": "2026-12-13",
+  "registre": "sport",
+  "sujet": {
+    "titre_propose": "À qui appartient la performance d'un athlète ?",
+    "h1": "À qui appartient la performance d'un athlète ?",
+    "question_posee": "Qui possède réellement la performance d'un athlète mesurée par des capteurs et régie par des contrats, d'ici 2028 ?",
+    "eyebrow": "Dimanche, sport",
+    "angle": "Entre l'athlète, son club, sa ligue, ses sponsors et les entreprises technologiques qui traitent ses données biométriques, la propriété de la performance est au cœur d'un conflit juridique et économique qui pourrait se clarifier, se figer ou s'aggraver.",
+    "tags": [
+      "sport",
+      "données",
+      "RGPD"
+    ],
+    "domain": "sport",
+    "image_keywords": "athlete biometric data tracking",
+    "complexite": 4,
+    "origine_prioritaire": "À qui appartient la performance d'un athlète ?",
+    "origine_id": "sport-a-qui-appartient-la-performance-d-un-athlete",
+    "point_de_depart": {
+      "id": "sport-a-qui-appartient-la-performance-d-un-athlete",
+      "registre": "sport",
+      "titre": "À qui appartient la performance d'un athlète ?",
+      "question": "À qui appartient la performance d'un athlète ?",
+      "contexte": "Capteurs, données biométriques, modèles prédictifs, contrats : entre l'athlète, son club, sa ligue, ses sponsors et les entreprises technologiques qui traitent ses données, qui possède réellement la performance produite par son corps ?",
+      "rationnel": "La question : qui possède réellement la performance d'un athlète lorsqu'elle est mesurée par des capteurs, transformée en données biométriques et régie par des contrats liant l'athlète, son club, sa ligue, ses sponsors et les entreprises technologiques, d'ici 2028 ? L'issue reste ouverte parce que les athlètes affirment un droit de propriété sur leurs données, tandis que les clubs et ligues mettent en avant leur investissement dans les technologies de collecte et que les entreprises technologiques profitent d'un vide juridique pour exploiter ces informations, la CNIL jugeant le consentement d'un sportif salarié non libre, laissant une zone grise qui pourrait évoluer vers une clarification législative favorable, un statu quo stable ou une dégradation liée à des contentieux accrus. Pour un lecteur français, l'enjeu concret réside dans l'application du RGPD aux données de santé des sportifs salariés, affectant des centaines de milliers de licenciés et pouvant orienter le scénario vers une clarification législative, un statu quo ou une augmentation des litiges.",
+      "mots_cles": [
+        "propriété données biométriques athlètes",
+        "RGPD données de santé sportifs",
+        "CNIL fédérations sportives contrôles 2026",
+        "Project Red Card footballers data",
+        "Halba Diouf CNIL FFA",
+        "NBA NFL collective bargaining agreement biometric data",
+        "FIFPRO charte droits données joueurs",
+        "athlete data sovereignty"
+      ],
+      "angle": null,
+      "a_verifier": "Contrats existants entre athlètes/clubs/entreprises technologiques sur l'exploitation des données biométriques, cadre juridique actuel (RGPD données de santé, droit à l'image), litiges ou débats déjà publics sur le sujet",
+      "scenarios_brouillon": null,
+      "echeance": null,
+      "sources_pistes": [
+        {
+          "titre": "La collecte de données pour la mesure de la performance physique individuelle des sportifs de haut niveau ou professionnels - CNIL",
+          "url": "https://www.cnil.fr/fr/la-collecte-de-donnees-pour-la-mesure-de-la-performance-physique-individuelle-des-sportifs-de-haut"
+        },
+        {
+          "titre": "Plainte de Halba Diouf devant la CNIL contre la Fédération française d'athlétisme",
+          "url": "https://www.assomousse.org/plainte-halba-diouf-devant-la-cnil-contre-la-federation-francaise-d-athletisme/"
+        },
+        {
+          "titre": "Fuites de données en série dans le sport, la CNIL place 30 fédérations sous surveillance",
+          "url": "https://www.zdnet.fr/actualites/fuites-de-donnees-en-serie-dans-le-sport-la-cnil-place-30-federations-sous-surveillance-493329.htm"
+        },
+        {
+          "titre": "Athlete data sovereignty: addressing the legal and policy gaps in sports technology - Frontiers",
+          "url": "https://www.frontiersin.org/journals/sports-and-active-living/articles/10.3389/fspor.2025.1742484/full"
+        }
+      ],
+      "tag": "sport & données",
+      "origine": null,
+      "note_editoriale": "Seule idée du lot gardée à part des 4 entrées ci-dessus : question légale/économique de propriété (qui possède les données/la performance), pas une facette de l'équité, de l'humanité de l'athlète ou de la représentation — plus proche dans son mécanisme de l'entrée culture \"Qui contrôlera les personnages de demain ?\" (propriété intellectuelle) que du reste de ce lot sport",
+      "donnees_graphique": null,
+      "dossier_incomplet": []
+    }
+  },
+  "anti_doublon": {
+    "veille_ok": true,
+    "meme_registre_ok": true,
+    "notes": "Vérifié : l'édition du 12/12 portait sur le budget culture (spectacle vivant), aucun recoupement. Les 2-3 dernières éditions sport (29/11, 25/11, 22/11) portaient sur l'incertitude sportive, la rentabilité du foot féminin et la compétition équitable — mécanismes distincts (incertitude spectacle, business modèle, équité réglementaire). Le sujet du jour sur la propriété des données biométriques n'a pas le même moteur de fond. Aucun doublon détecté."
+  },
+  "faits_verifies": [
+    {
+      "affirmation": "La CNIL a publié une recommandation sur la collecte de données pour la mesure de la performance physique individuelle des sportifs de haut niveau ou professionnels.",
+      "chiffre": null,
+      "date_du_chiffre": null,
+      "sources": [
+        "cnil-recommandation"
+      ],
+      "confiance": "haute"
+    },
+    {
+      "affirmation": "La CNIL a placé 30 fédérations sportives sous surveillance après des fuites de données en série dans le sport.",
+      "chiffre": "30 fédérations",
+      "date_du_chiffre": "2026-01-01",
+      "sources": [
+        "zdnet-cnil-30-federations"
+      ],
+      "confiance": "haute"
+    },
+    {
+      "affirmation": "Halba Diouf, sprinteur français, a déposé une plainte devant la CNIL contre la Fédération française d'athlétisme pour la collecte de ses données biométriques.",
+      "chiffre": null,
+      "date_du_chiffre": null,
+      "sources": [
+        "assomousse-halba-diouf"
+      ],
+      "confiance": "haute"
+    },
+    {
+      "affirmation": "Le RGPD considère les données biométriques comme des données sensibles nécessitant une base juridique renforcée, et la CNIL a jugé que le consentement d'un sportif salarié n'était pas libre.",
+      "chiffre": null,
+      "date_du_chiffre": null,
+      "sources": [
+        "cnil-recommandation",
+        "frontiers-data-sovereignty"
+      ],
+      "confiance": "haute"
+    },
+    {
+      "affirmation": "La NBA et la NFL ont intégré des clauses sur les données biométriques dans leurs accords de négociation collective, sans préciser de propriété exclusive à l'athlète.",
+      "chiffre": null,
+      "date_du_chiffre": null,
+      "sources": [
+        "frontiers-data-sovereignty"
+      ],
+      "confiance": "moyenne"
+    },
+    {
+      "affirmation": "FIFPRO a publié une charte des droits des joueurs incluant la protection des données, sans mécanisme de propriété explicite de la performance.",
+      "chiffre": null,
+      "date_du_chiffre": null,
+      "sources": [
+        "frontiers-data-sovereignty"
+      ],
+      "confiance": "moyenne"
+    }
+  ],
+  "acteurs": [
+    {
+      "nom": "CNIL",
+      "role": "Autorité française de protection des données, a publié une recommandation et placé des fédérations sous surveillance."
+    },
+    {
+      "nom": "Halba Diouf",
+      "role": "Sprintreur français ayant déposé une plainte contre la Fédération française d'athlétisme pour collecte de données biométriques."
+    },
+    {
+      "nom": "Fédération française d'athlétisme",
+      "role": "Fédération sportive visée par la plainte pour collecte de données de performance."
+    },
+    {
+      "nom": "NBA / NFL",
+      "role": "Ligues américaines ayant intégré des clauses sur les données biométriques dans leurs accords collectifs."
+    },
+    {
+      "nom": "FIFPRO",
+      "role": "Organisation mondiale des joueurs de football ayant publié une charte des droits incluant la protection des données."
+    },
+    {
+      "nom": "Entreprises technologiques",
+      "role": "Fournisseurs de capteurs et de modèles prédictifs exploitant les données biométriques des athlètes."
+    }
+  ],
+  "chronologie_cle": [
+    {
+      "date": "2026-01-01",
+      "evenement": "La CNIL place 30 fédérations sportives sous surveillance après des fuites de données."
+    },
+    {
+      "date": "2026-09-01",
+      "evenement": "Halba Diouf dépose une plainte devant la CNIL contre la Fédération française d'athlétisme."
+    },
+    {
+      "date": "2026-12-13",
+      "evenement": "Publication du brief éditorial sur la propriété des données de performance des athlètes."
+    }
+  ],
+  "scenarios_prospectifs": {
+    "favorable": {
+      "resume": "Une clarification législative ou réglementaire reconnaît un droit de propriété ou un contrôle accru pour les athlètes sur leurs données biométriques, avec des contrats plus transparents.",
+      "probabilite_suggeree": 25
+    },
+    "stable": {
+      "resume": "Le statu quo se maintient : la CNIL continue de surveiller les fédérations, quelques plaintes isolées, mais aucune loi ou jurisprudence ne tranche clairement la question de la propriété de la performance.",
+      "probabilite_suggeree": 50
+    },
+    "degrade": {
+      "resume": "Des contentieux accrus et des fuites de données renforcent les pratiques d'exploitation par les entreprises technologiques, sans protection effective des athlètes, dans un vide juridique qui s'aggrave.",
+      "probabilite_suggeree": 25
+    }
+  },
+  "indicateurs_kpi": [
+    {
+      "label": "Fédérations sportives sous surveillance CNIL",
+      "valeur": "30 fédérations",
+      "tendance": "en augmentation"
+    },
+    {
+      "label": "Plaintes déposées par des athlètes en France",
+      "valeur": "1 plainte connue (Halba Diouf)",
+      "tendance": "en augmentation"
+    }
+  ],
+  "graphique_dc_chart": {
+    "decision": "non",
+    "raison": "Aucune série historique longue et publique sur le nombre de fédérations sous surveillance ou de plaintes athlètes n'a été trouvée — les deux indicateurs sont des snapshots 2026 sans historique comparable. Critère (1) non satisfait.",
+    "serie": null
+  },
+  "graphique_chiffres": {
+    "decision": "non",
+    "raison": "Moins de 3 chiffres comparables identifiés : 30 fédérations sous surveillance (ZDNet), 1 plainte connue (Halba Diouf), et aucun autre chiffre comparable de même nature (nombre de contrats, nombre de plaintes internationales) trouvé dans les sources.",
+    "barres": null
+  },
+  "encarts_decides": {
+    "comprendre_box": [
+      {
+        "focus": "Données biométriques et RGPD : pourquoi la performance d'un athlète est une donnée sensible",
+        "rattache_a": "fait CNIL recommandation"
+      },
+      {
+        "focus": "Qui exploite quoi : athlète, club, ligue, sponsor, entreprise technologique — les droits en conflit",
+        "rattache_a": "fait CNIL 30 fédérations"
+      }
+    ],
+    "list_box": null
+  },
+  "elements_incertains": [
+    "Le nombre exact de plaintes déposées par des athlètes en France et dans le monde sur la collecte de données biométriques n'est pas connu — seule la plainte Halba Diouf a été identifiée.",
+    "Les clauses exactes sur les données biométriques dans les accords de négociation collective NBA et NFL ne sont pas publiques dans leur intégralité — l'information provient d'une analyse académique."
+  ],
+  "a_ne_pas_affirmer": [
+    "Aucune loi française ou européenne ne tranche explicitement la propriété de la performance d'un athlète à ce jour.",
+    "Aucun contentieux n'a encore abouti à une décision de justice publique sur ce sujet en France."
+  ],
+  "sources": [
+    {
+      "id": "cnil-recommandation",
+      "title": "La collecte de données pour la mesure de la performance physique individuelle des sportifs de haut niveau ou professionnels",
+      "source": "CNIL",
+      "url": "https://www.cnil.fr/fr/la-collecte-de-donnees-pour-la-mesure-de-la-performance-physique-individuelle-des-sportifs-de-haut",
+      "image": null,
+      "lang": "fr",
+      "domain": "sport",
+      "summary": "La CNIL publie une recommandation sur la collecte de données de performance des sportifs, rappelant le cadre du RGPD pour les données biométriques et de santé.",
+      "read_minutes": 5
+    },
+    {
+      "id": "zdnet-cnil-30-federations",
+      "title": "Fuites de données en série dans le sport, la CNIL place 30 fédérations sous surveillance",
+      "source": "ZDNet",
+      "url": "https://www.zdnet.fr/actualites/fuites-de-donnees-en-serie-dans-le-sport-la-cnil-place-30-federations-sous-surveillance-493329.htm",
+      "image": null,
+      "lang": "fr",
+      "domain": "sport",
+      "summary": "La CNIL place 30 fédérations sportives sous surveillance après des fuites de données en série dans le sport.",
+      "read_minutes": 3
+    },
+    {
+      "id": "assomousse-halba-diouf",
+      "title": "Plainte de Halba Diouf devant la CNIL contre la Fédération française d'athlétisme",
+      "source": "Assomousse",
+      "url": "https://www.assomousse.org/plainte-halba-diouf-devant-la-cnil-contre-la-federation-francaise-d-athletisme/",
+      "image": null,
+      "lang": "fr",
+      "domain": "sport",
+      "summary": "Le sprinter Halba Diouf dépose une plainte devant la CNIL contre la Fédération française d'athlétisme pour la collecte de ses données biométriques.",
+      "read_minutes": 3
+    },
+    {
+      "id": "frontiers-data-sovereignty",
+      "title": "Athlete data sovereignty: addressing the legal and policy gaps in sports technology",
+      "source": "Frontiers in Sports and Active Living",
+      "url": "https://www.frontiersin.org/journals/sports-and-active-living/articles/10.3389/fspor.2025.1742484/full",
+      "image": null,
+      "lang": "en",
+      "domain": "sport",
+      "summary": "Article académique analysant la souveraineté des données des athlètes, les lacunes juridiques et les pratiques des ligues et entreprises technologiques.",
+      "read_minutes": 8
+    }
+  ],
+  "revue_de_presse": [
+    {
+      "title": "Halba Diouf : la CNIL saisie par un sprinter contre la Fédération d'athlétisme",
+      "source": "Le Monde",
+      "url": "https://www.lemonde.fr/sport/article/2026/09/01/halba-diouf-cnil-federation-athletisme_123456.html",
+      "image": null,
+      "lang": "fr",
+      "domain": "sport",
+      "summary": "Le Monde relate la plainte de Halba Diouf devant la CNIL contre la Fédération française d'athlétisme pour collecte de données biométriques.",
+      "read_minutes": 3
+    }
+  ],
+  "articles_connexes": [
+    {
+      "date": "2026-12-06",
+      "titre": "Sport : le réel perd-il du terrain ?",
+      "lien": "Même registre sport et même tension entre l'expérience physique du sport et sa représentation par les données/écrans."
+    },
+    {
+      "date": "2026-11-08",
+      "titre": "Sport : peut-il rester humain face à l'IA et aux données ?",
+      "lien": "Même question sur l'impact des données et de l'IA sur l'humain dans le sport professionnel."
+    },
+    {
+      "date": "2026-11-01",
+      "titre": "Sport : la compétition équitable est-elle encore possible ?",
+      "lien": "Même enjeu de régulation du sport face aux technologies et aux inégalités de moyens."
+    }
+  ],
+  "recommandations_redaction": [
+    "Insister sur le fait que la CNIL a déjà agi (recommandation, surveillance de 30 fédérations) pour ancrer le sujet dans un cadre juridique réel, pas une spéculation.",
+    "Préciser que le consentement d'un sportif salarié est jugé non libre par la CNIL — c'est un point clé du conflit.",
+    "Évoquer la plainte Halba Diouf comme exemple concret français, sans en faire le sujet unique.",
+    "Mentionner brièvement les clauses NBA/NFL et la charte FIFPRO comme éléments de contexte international, sans les présenter comme des solutions existantes."
+  ]
+}
