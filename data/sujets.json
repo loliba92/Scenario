@@ -1,7 +1,7 @@
 {
   "version": 2,
   "meta": {
-    "md_sha256": "8250d61f9ab87c4382508b72be5a2c821545ba165b282662b6403e9d49d53e3c"
+    "md_sha256": "80665d24a8a64ef9b0b54f091b3556c29fc9760d9c0fedf854bf3a32fc5c7af6"
   },
   "preambule": "# Sujets prioritaires — Scénario\n\nCe fichier pilote le choix des sujets. **Avant l'auto-sélection**, la routine lit ce fichier :\nelle prend le **premier sujet non coché** de la section qui correspond au **registre du jour**,\nle traite (en gardant le format et les restrictions habituelles), puis **coche la case**.\nSi la section du jour est vide ou tout est coché → elle repasse en **auto-sélection normale**.\n\n**Comment l'utiliser :**\n- L'ordre = l'ordre de priorité (le sujet le plus haut est traité en premier).\n- `- [ ]` = à traiter · `- [x]` = déjà publié (la routine coche toute seule).\n- Ajoute / réordonne / supprime des lignes quand tu veux.\n- Une ligne dans « 🔥 Priorité absolue » passe **avant tout**, quel que soit le jour.\n\n> **Règle d'or — ne jamais l'oublier.** Chaque sujet est une **problématique à issue ouverte**, avec **3 scénarios derrière** (favorable / stable / dégradé). L'accroche peut être courte et percutante pour attraper le lecteur, mais la question posée doit **toujours pouvoir se trancher en trois scénarios chiffrés** — sinon, ce n'est pas un sujet pour Scénario.\n\n**Chaque sujet est un DOSSIER** (depuis le 1er octobre 2026) : sous sa ligne, des commentaires étiquetés donnent son\n`id`, son `contexte` (ce qui se passe, à vérifier), son `rationnel` (pourquoi ce sujet, pourquoi l'issue est ouverte),\nses `mots-clés` (de quoi chercher les articles), ses scénarios en brouillon, ses pistes de sources. Quand tu retiens un\nsujet : recopie son `id` exact dans `sujet.origine_id` du brief, lance tes recherches avec ses mots-clés, et vérifie ses\nfaits (jamais recopiés sans confirmation). `python scripts/edition/sujets.py prochain` affiche le dossier du sujet du jour.\n\n---",
   "sections": [
@@ -7673,7 +7673,7 @@
           "titre": "Budget culture 2027 : le spectacle vivant peut-il survivre à une baisse de 4 % des crédits à la création ?",
           "question": null,
           "tag": "culture & budget",
-          "statut": "a_traiter",
+          "statut": "publie",
           "validation": "valide",
           "contexte": "Le 2 octobre 2026, le PLF 2027 prévoit une baisse de 0,6 % du budget global de la Culture (–1,6 % hors annulations en cours d'année), mais de 4 % pour le volet création. La ministre Catherine Pégard promet d'amortir l'impact « au cas par cas ». Pourtant, 28 scènes nationales, théâtres et opéras n'ont toujours pas reçu 13 % de leur subvention 2026 (ex. 233 000 € pour la MAC de Créteil, 600 000 € pour Nanterre-Amandiers). Le Syndeac alerte sur un « démantèlement progressif du service public de la culture sur les territoires ».",
           "rationnel": "La question : face à des subventions 2026 encore impayées et une coupe 2027 structurelle, le réseau du spectacle vivant public (scènes nationales, CDN, pôles cirque, compagnies conventionnées) va-t-il réduire la voilure (moins de créations, moins de tournée, suppressions de postes) ou l'État débloquera-t-il in extremis des fonds d'urgence ? L'issue est ouverte car le gouvernement assume l'effort budgétaire, mais la mobilisation du Festival d'Avignon a déjà obtenu un recul partiel en 2026 ; la trésorerie des structures est exsangue (salaires versés en retard). Pour un lecteur français, c'est l'accès à la culture de proximité qui est en jeu.",
@@ -7712,8 +7712,8 @@
           "note": "Ajouté automatiquement le 2026-10-04 (recherche OpenRouter, voir scripts/edition/generate_hot_topics.py) — à valider avant de passer en priorité.",
           "donnees": "[relevé du 2026-10-09] Subventions d'État 2026 gelées puis débloquées pour le spectacle vivant (unité : euros). MAC de Créteil = 233 000 (2026) ; Nanterre-Amandiers = 600 000 (2026) ; Total 28 structures = 10 000 000 (2026). Sources : https://www.telerama.fr/debats-reportages/budget-de-la-culture-deja-a-l-os-le-spectacle-vivant-s-inquiete-pour-la-survie-de-ses-missions-7033203.php ; https://www.leparisien.fr/culture-loisirs/culture-les-credits-2026-geles-pour-28-structures-du-spectacle-vivant-vont-leur-etre-verses-annonce-le-ministere-21-07-2026-MP66GKGBSNAZ7BDLWO44FXCALI.php ; https://www.lefigaro.fr/culture/spectacle-vivant-les-credits-2026-geles-pour-28-structures-vont-finalement-leur-etre-alloues-20260721",
           "ajoute_le": "2026-10-04",
-          "publie_le": null,
-          "edition": null,
+          "publie_le": "2026-12-12",
+          "edition": "2026-12-12",
           "enrichi_le": "2026-10-09"
         },
         {
