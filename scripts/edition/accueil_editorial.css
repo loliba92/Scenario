@@ -25,8 +25,8 @@
   .hs-actions{ display:flex; flex-wrap:wrap; align-items:center; gap:12px 18px; }
   .hs-cta{ display:inline-block; font-weight:600; font-size:.9rem; color:var(--ink); background:var(--gold); text-decoration:none; border-radius:8px; padding:11px 18px; }
   .hs-cta:hover{ opacity:.9; }
-  .hs-spot{ display:inline-flex; align-items:center; gap:7px; font-weight:600; font-size:.9rem; color:var(--paper); background:none; text-decoration:none; border:1px solid var(--gold); border-radius:8px; padding:10px 14px; }
-  .hs-spot:hover{ background:var(--gold); color:var(--ink); }
+  .hs-spot{ display:inline-flex; align-items:center; gap:8px; font-weight:600; font-size:.9rem; color:var(--ink); background:var(--gold); text-decoration:none; border-radius:8px; padding:11px 18px; }
+  .hs-spot:hover{ opacity:.9; }
   .hs-spot:focus-visible{ outline:2px solid var(--gold); outline-offset:3px; }
   @media (max-width:520px){ .hs-actions{ gap:8px; } .hs-cta, .hs-spot{ font-size:.8rem; padding:10px 8px; flex:1 1 0; min-width:0; white-space:nowrap; justify-content:center; text-align:center; } .hs-spot svg{ width:13px; height:13px; } .hs-dom{ flex-basis:100%; margin-top:4px; } }
   .hs-cta:focus-visible, .hs-titre a:focus-visible, .hs-dom:focus-visible{ outline:2px solid var(--gold); outline-offset:3px; }
