@@ -2,6 +2,31 @@
   "_comment": "Revue de presse — un objet par jour, articles croisés pendant la recherche éditoriale (docs/routine-prompt.md, étape 3), jamais liés au sujet du jour lui-même. Champ 'image' = og:image du média d'origine (hotlink assumé, jamais téléchargée/hébergée chez nous — voir docs/routine-prompt.md pour le choix et ses limites) ; laisser vide si l'article n'a pas d'image exploitable. Régénère sources.html avec scripts/seo/generate_sources_page.py après chaque ajout. Domaines : voir la liste fermée de docs/tags.md.",
   "days": [
     {
+      "date": "2026-12-12",
+      "articles": [
+        {
+          "title": "Culture : le PLF 2027 réduira les crédits de la création de 4 %",
+          "source": "Le Monde",
+          "url": "https://www.lemonde.fr/culture/article/2026/10/02/le-budget-de-la-culture-en-baisse-de-0-6-dans-le-projet-de-loi-de-finances-2027_6787141_3246.html",
+          "image": null,
+          "lang": "fr",
+          "domain": "culture",
+          "summary": "Le projet de loi de finances 2027 pour la Culture prévoit une baisse de 0,6 % du budget global et de 4 % pour la création, avec une promesse de la ministre d'amortir l'impact au cas par cas.",
+          "read_minutes": 3
+        },
+        {
+          "title": "Budget de la culture : le spectacle vivant à l'os",
+          "source": "Télérama",
+          "url": "https://www.telerama.fr/debats-reportages/budget-de-la-culture-deja-a-l-os-le-spectacle-vivant-s-inquiete-pour-la-survie-de-ses-missions-7033203.php",
+          "image": "https://focus.telerama.fr/2026/10/02/993/1700/2800/1867/1200/675/60/0/ba8965c_upload-1-o1t2fk540v2i-hanslucas-hl-mgruss-3312050.jpg",
+          "lang": "fr",
+          "domain": "culture",
+          "summary": "Le spectacle vivant, déjà fragilisé par des subventions 2026 en retard, craint pour sa survie face à la baisse de 4 % des crédits à la création dans le PLF 2027.",
+          "read_minutes": 4
+        }
+      ]
+    },
+    {
       "date": "2026-12-11",
       "articles": [
         {
