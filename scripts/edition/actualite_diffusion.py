@@ -93,10 +93,9 @@ def _ordre(x: dict) -> tuple:
 
 
 def choix_du_jour(donnees: dict, nb: int, aujourdhui: dt.date | None = None) -> list[dict]:
-    """Les `nb` premières du bloc « Les 9 plus importantes » de la page Actualité, dans le même ordre.
-    On calcule la liste complète de la page puis on la raccourcit : demander directement `nb` actualités appliquerait
-    une autre limite par rubrique (2 au lieu de 3) et l'accueil s'écarterait de la page."""
-    return a.cinq_plus_importantes(donnees, a.NB_TOP)[0][:nb]
+    """Les `nb` premières du bloc « Les 9 du jour » de la page Actualité, dans le même ordre : on prend la liste de la
+    page et on la raccourcit, l'accueil ne peut donc pas s'en écarter."""
+    return a.les_du_jour(donnees, a.NB_TOP)[0][:nb]
 
 
 def _marque_scenario(it: dict, aujourdhui: dt.date) -> str:
@@ -134,7 +133,7 @@ def bloc_accueil(donnees: dict) -> str:
                 f'<span class="ach-resume">{a.typo(it["en_clair"])}</span>'
                 + (f'<span class="ach-sc{" sc-" + sp[0] if sp else ""}">{a.e(marque)}</span>' if marque else "") + "</a></li>")
         return (f'{START}\n<section class="ac-home" id="actualite-accueil" aria-labelledby="t-ac"><div class="wrap">\n'
-                f'<div class="ach-entete"><h2 class="section-label" id="t-ac">L\'actualité<span class="ach-sous"> · les {len(items)} plus importantes</span></h2>'
+                f'<div class="ach-entete"><h2 class="section-label" id="t-ac">L\'actualité<span class="ach-sous"> · les {len(items)} du jour</span></h2>'
                 '<a class="ach-tout" href="actualite.html">Tout voir →</a></div>\n'
                 + (a.climat.ligne_accueil() and f'<p class="ach-climat-l">{a.climat.ligne_accueil()}</p>\n') +
                 f'<ol class="ach-liste">{"".join(lis)}</ol>\n</div></section>\n{a.JS_CADRAGE}\n{END}')
