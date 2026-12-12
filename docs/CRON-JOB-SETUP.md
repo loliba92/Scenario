@@ -38,11 +38,24 @@ Request body (JSON):  {"ref": "main"}
 | Mise a Jour SEO Google Search Console | `gsc.yml` | **05:05** | chaque jour | Données Search Console |
 | Signaux | `signaux.yml` | **16:00** | chaque jour | Point quotidien des échéances, résultats vérifiés, page « À venir » |
 | Generation du Scenario de la semaine | `hebdo.yml` | **12:00** | dimanche | Récap hebdomadaire |
-| Recherche des Sujets Priroitaires | `hot-topics.yml` | **05:00** | **dimanche seulement** | Veille des sujets chauds (cartes « Derniers sujets », échéances fermes) |
+| Recherche des Sujets Priroitaires | `hot-topics.yml` | **05:00** (heure de Paris ; 04:00 UTC en hiver) | chaque jour | Passage **complet** : file de sujets, échéances fermes, carte « Derniers sujets » et page « L'actualité » |
+| Actualité — rafraîchissement (3 jobs) | `hot-topics.yml` avec `{"ref": "main", "inputs": {"mode": "page"}}` | **08:00**, **13:00** et **18:00** (heure de Paris) | chaque jour | Passage **page seulement** : relit les flux et met à jour la page « L'actualité », l'accueil et le flux RSS, sans toucher à la file de sujets ni créer d'issue |
 | Detection de sujets a réviser | `detection.yml` | **03:00** | lundi | Détection des sujets à suivre |
 
-**Attention :** `hot-topics.yml` ne tourne que le dimanche. Les sujets chauds et
-les nouvelles échéances fermes ne sont donc mis à jour qu'une fois par semaine.
+**Actualité du jour (décision du 12 décembre 2026) :** `hot-topics.yml` tourne désormais
+quatre fois par jour. Le passage de 05:00 est le passage complet, déjà en place : il alimente
+la file de sujets avant la rédaction de l'édition de 06:00. Les trois autres (08:00, 13:00, 18:00)
+sont trois jobs cron-job.org supplémentaires, réglés comme les autres (même URL, même en-tête),
+avec ce corps de requête, qui sélectionne le mode « page seulement » :
+
+```
+{"ref": "main", "inputs": {"mode": "page"}}
+```
+
+Le mode par défaut (corps `{"ref": "main"}`) reste le passage complet. Les exécutions sont mises
+en file (`concurrency`) : jamais deux en parallèle. Le tableau de bord privé affiche la ligne « Page
+actualité » (sans incident, étapes ignorées, ou aucun bilan récent).
+
 `signaux.yml` tourne à 16h00 UTC, et non à 05h30 comme indiqué auparavant.
 
 Les workflows `enrich-sujets.yml` (chaque soir à 18h23 UTC) et `valider-sujets.yml`

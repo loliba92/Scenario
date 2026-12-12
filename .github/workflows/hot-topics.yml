@@ -31,7 +31,18 @@ name: Alimenter la file de sujets (flux RSS uniquement)
 # Secret requis (déjà présent) : OPENROUTER_API_KEY
 
 on:
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "complet = file de sujets + page actualité (passage de 05:00) ; page = page actualité seulement (passages de 08:00, 13:00 et 18:00)"
+        type: choice
+        options: [complet, page]
+        default: complet
+
+# Un seul passage à la fois : deux exécutions simultanées se disputeraient le push sur main.
+concurrency:
+  group: hot-topics
+  cancel-in-progress: false
 
 permissions:
   contents: write
@@ -89,7 +100,7 @@ jobs:
             echo "=== Essai $attempt/3 ==="
             git fetch origin main
             git reset --hard origin/main
-            python3 scripts/edition/alimenter_depuis_flux.py
+            python3 scripts/edition/alimenter_depuis_flux.py ${{ inputs.mode == 'page' && '--page-seulement' || '' }}
             # Page publique « L'actualité » : mêmes données que les sujets détectés (titres, résumés : DeepSeek + relecture Gemini).
             # Un échec ici ne doit jamais bloquer l'alimentation de la file de sujets.
             # Si le script s'arrête en route, le tableau de bord privé le signale (data/alertes-pipeline.json).

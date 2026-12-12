@@ -311,5 +311,54 @@ class ProvenanceTest(unittest.TestCase):
 
 
 
+class PageSeulementTest(unittest.TestCase):
+    """Les passages de 08:00, 13:00 et 18:00 rafraîchissent la page « L'actualité » sans toucher à la file de sujets."""
+
+    def passage(self, *args):
+        import json
+        import os
+        import tempfile
+        from unittest import mock
+        doc = {"sources": {"articles_lus": 10, "en_panne": [], "configurees": 3}, "candidats": [], "fusions": [], "deja_traites": []}
+        ajoutes = [{"section": "Sport", "accroche": "Un sujet"}]
+        with tempfile.TemporaryDirectory() as d, mock.patch.dict(os.environ, {"OPENROUTER_API_KEY": "x"}), \
+                mock.patch.object(al, "CANDIDATS_JSON", Path(d) / "c.json"), \
+                mock.patch.object(al.sj, "load_synced", return_value=({}, None)), \
+                mock.patch.object(al.cd, "editions_publiees", return_value=[]), \
+                mock.patch.object(al, "perimer", return_value=[]), \
+                mock.patch.object(al, "themes_en_attente", return_value=[]), \
+                mock.patch.object(al, "fiches_existantes", return_value={}), \
+                mock.patch.object(al.sj, "sujets", return_value=[]), \
+                mock.patch.object(al.sj, "titres_retires", return_value=[]), \
+                mock.patch.object(al.sj, "prochains", return_value=[]), \
+                mock.patch.object(al.vf, "themes_recents", return_value=[]), \
+                mock.patch.object(al.vf, "veille", return_value=doc), \
+                mock.patch.object(al.vf, "problematiser"), \
+                mock.patch.object(al, "traiter", return_value=(ajoutes, [])) as traiter, \
+                mock.patch.object(al.sj, "save_both") as sauve, \
+                mock.patch.object(al.ht, "write_run_summary") as resume, \
+                mock.patch.object(al.ht, "update_hot_topics_history", return_value={}) as histo, \
+                mock.patch.object(al.ht, "update_dashboard_card") as carte, \
+                mock.patch.object(al, "ajouter_prochains_au_resume"), mock.patch("builtins.print"):
+            code = al.main(list(args))
+            ecrit = (Path(d) / "c.json").exists()
+        return code, ecrit, traiter, sauve, resume, histo, carte
+
+    def test_page_seulement_relit_la_veille_et_ne_touche_a_rien_d_autre(self):
+        code, ecrit, traiter, sauve, resume, histo, carte = self.passage("--page-seulement")
+        self.assertEqual(code, 0)
+        self.assertTrue(ecrit)                                  # data/veille-candidats.json : c'est lui qui nourrit la page
+        self.assertTrue(traiter.call_args.args[3])              # traiter() en simulation : rien n'est ajouté à la file
+        for appel in (sauve, resume, histo, carte):
+            appel.assert_not_called()
+
+    def test_passage_complet_inchange(self):
+        code, ecrit, traiter, sauve, resume, histo, carte = self.passage()
+        self.assertEqual(code, 0)
+        self.assertFalse(traiter.call_args.args[3])
+        for appel in (sauve, resume, histo, carte):
+            appel.assert_called_once()
+
+
 if __name__ == "__main__":
     unittest.main()

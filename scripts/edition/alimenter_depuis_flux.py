@@ -330,6 +330,9 @@ def ajouter_prochains_au_resume(data, today):
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     p.add_argument("--dry-run", action="store_true", help="n'écrit rien dans la file")
+    p.add_argument("--page-seulement", action="store_true",
+                   help="passage de rafraîchissement de la page « L'actualité » : relit les flux et met à jour data/veille-candidats.json, "
+                        "sans toucher à la file de sujets, à l'historique, au tableau de bord ni à l'issue récapitulative")
     p.add_argument("--model", default=vf.MODELE_PAR_DEFAUT)
     args = p.parse_args(argv)
     cle_api = os.environ.get("OPENROUTER_API_KEY")
@@ -369,7 +372,7 @@ def main(argv=None):
         pass
     vf.problematiser(doc, CANDIDATS_A_EXAMINER, args.model, cle_api, today, existants=existants, connus=precedent)
     print(f"{doc.get('dossiers_reutilises', 0)} dossier(s) repris du passage précédent (pas de nouvel appel au modèle).")
-    ajoutes, journal = traiter(data, doc, today, args.dry_run, ctx)
+    ajoutes, journal = traiter(data, doc, today, args.dry_run or args.page_seulement, ctx)
     par_domaine = {}
     for x in journal:
         par_domaine.setdefault(x["domaine"] or "aucun", []).append(x)
@@ -386,6 +389,9 @@ def main(argv=None):
         print(f"\n--dry-run : {len(ajoutes)} sujet(s) auraient été ajoutés.")
         return 0
     ecrire_candidats(doc, today, data)
+    if args.page_seulement:
+        print("\nMode « page seulement » : veille relue, file de sujets, historique et tableau de bord inchangés.")
+        return 0
     if perimes and not ajoutes:
         sj.save_both(data)
     if ajoutes:
