@@ -118,7 +118,6 @@ ARCHIVES_DIR = ROOT / "archives"
 SUIVI_DIR = ROOT / "suivi"
 GABARIT_PATH = SUIVI_DIR / "_gabarit.html"
 FEED_SUIVI = ROOT / "feed-suivi.xml"
-EN_FEED_SUIVI = ROOT / "en" / "feed-suivi.xml"
 TOPIC_IMAGES_DIR = ROOT / "assets" / "social" / "topic-images"
 PARIS = ZoneInfo("Europe/Paris")
 
@@ -981,9 +980,9 @@ def write_run_summary(today, total_cost, candidats_ce_passage, reportes, signall
     DETECTION_RUN_SUMMARY.write_text("\n".join(lines).rstrip() + "\n", encoding="utf-8")
 
 
-def generate_suivi_social_image(topic, conclusion, photo_path, output_path, en=False):
+def generate_suivi_social_image(topic, conclusion, photo_path, output_path):
     import subprocess
-    template = ROOT / "scripts" / "social" / ("suivi-template-en.html" if en else "suivi-template.html")
+    template = ROOT / "scripts" / "social" / "suivi-template.html"
     data = {"topic": topic, "conclusion": conclusion}
     data_path = output_path.with_suffix(".data.json")
     output_path.parent.mkdir(parents=True, exist_ok=True)
@@ -1293,8 +1292,6 @@ def main():
 
         print(f"Nouvelle page de suivi créée : {winner_cand['h1']} — suivi/{slug}.html")
         print(f"  {social}")
-        print("  ATTENTION : miroir EN (en/feed-suivi.xml) non généré par ce script — "
-              "voir docs/routine-en-prompt.md § « Traduction des mises à jour de suivi », à faire à la main ou en session Claude Code.")
 
     print(f"\nAutres sujets signalés (non retenus ce passage-ci) :")
     for marker, title, note in signalled:

@@ -61,9 +61,7 @@ actualité » (sans incident, étapes ignorées, ou aucun bilan récent).
 Les workflows `enrich-sujets.yml` (chaque soir à 18h23 UTC) et `valider-sujets.yml`
 (manuel) sont déclenchés par GitHub ou à la main, sans job cron-job.org.
 
-La traduction anglaise (`translate-en.yml`) n'a **pas besoin** de job cron :
-elle se déclenche automatiquement dès que `index.html` est publié (push
-trigger), donc elle suit le job #2 sans configuration supplémentaire.
+La version anglaise du site a été retirée en décembre 2026 : il n'y a plus de traduction à déclencher.
 
 ## 3. Configurer chaque job sur cron-job.org
 
@@ -105,8 +103,6 @@ GitHub reçoit un repository_dispatch event (event_type distinct par job)
 │  daily-preview   │    post-edition      │    pub.yml    │   hebdo.yml    │
 │      .yml        │        .yml          │               │                │
 └─────────────────┴──────────────────────┴───────────────┴────────────────┘
-                              ↓ (post-edition publie index.html)
-                    translate-en.yml se déclenche automatiquement (push trigger)
 ```
 
 ## Logs & Monitoring

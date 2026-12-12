@@ -71,7 +71,6 @@ Déclenché par `post-edition.yml` via cron-job.org :
 3. **Post-édition & Réseaux** :
    - Mise à jour des flux `feed.xml`, `sitemap.xml`, `sitemap-news.xml`, `glossaire.html`.
    - Génération de l'image de partage et du post réseaux sociaux (`pub.yml` ➔ `feed-pub.xml` ➔ Make.com).
-   - Traduction miroir anglaise automatique (`translate-en.yml` ➔ `en/index.html` et `en/archives/`).
 
 ### C. Pages Clés de Pilotage & Ligne Éditoriale
 - **`le-projet.html`** : Définit la mission, la promesse, la méthode de calcul et la grille thématique des 7 jours (lundi économie, mardi carte blanche, etc.). À consulter pour toute question de positionnement.
@@ -80,7 +79,7 @@ Déclenché par `post-edition.yml` via cron-job.org :
 ### D. Distribution Multicanale via RSS et Make.com (`assets/make/`)
 Tous les jours à **9h00 Paris**, une automatisation **Make.com** lit les flux RSS du site et publie les contenus sur l'ensemble des canaux sociaux :
 - **Scénario quotidien (`assets/make/scenario-daily.blueprint.json`)** :
-  - **Flux consommés** : `feed.xml` (édition du jour), `feed-suivi.xml` (dossiers en cours), `feed-pub.xml` (posts optimisés réseaux), et leurs miroirs anglais (`en/feed*.xml`).
+  - **Flux consommés** : `feed.xml` (édition du jour), `feed-suivi.xml` (dossiers en cours), `feed-pub.xml` (posts optimisés réseaux).
   - **Réseaux cibles** : Telegram, X/Twitter (via Buffer), Instagram Business, Facebook Pages, LinkedIn, Bluesky, Threads, notifications push OneSignal.
   - **Mécanique** : Téléchargement des visuels générés (`http:DownloadFile`), temporisations (`util:FunctionSleep`) pour respecter les quotas d'API, et tolérance aux pannes (`builtin:Ignore`) sur chaque canal.
 - **Scénario hebdomadaire (`assets/make/scenario-weekly.blueprint.json`)** :

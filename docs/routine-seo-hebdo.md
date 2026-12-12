@@ -24,7 +24,7 @@ Pour la modifier : changer ce fichier (la routine le relit à chaque lancement).
 
 ### 4. Corriger (périmètre autorisé)
 **Autorisé**, avec tests :
-- Générateurs et scripts : `scripts/edition/generate_seo_head.py`, `scripts/en/translate_daily.py`, `scripts/seo/*`, `scripts/edition/suivi_home.py`, `scripts/edition/build_html.py`.
+- Générateurs et scripts : `scripts/edition/generate_seo_head.py`, `scripts/seo/*`, `scripts/edition/suivi_home.py`, `scripts/edition/build_html.py`.
 - Pages vivantes : accueil (`index.html`), Éditions, matières, projet, contact, glossaire, guide, sources ; liens internes pour aider la découverte des éditions récentes ; `sitemap.xml` et `sitemap-news.xml` (dates, structure).
 - **Balises** `title`, `description`, `og:` et `twitter:` (titre et description) des éditions **passées**, uniquement si le rapport les signale hors norme, et en prouvant par comparaison que **rien d'autre** n'a changé dans le fichier.
 - Texte des pages vivantes : sobre, vouvoiement, sans promesse.

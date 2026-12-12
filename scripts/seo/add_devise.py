@@ -39,8 +39,6 @@ def main() -> int:
     n = 0
     for p in sp.pages(args.edition):
         rel = p.relative_to(ROOT).as_posix()
-        if rel.startswith("en/"):
-            continue
         html = p.read_text(encoding="utf-8")
         nouveau = ajouter(html)
         if nouveau != html:

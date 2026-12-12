@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Ajoute la balise <script defer src=".../assets/edition-audio.js"> après celle de scenarios-reader.js
-dans les pages qui chargent la version évolutive de la lecture des scénarios : gabarits (index.html, en/index.html,
+dans les pages qui chargent la version évolutive de la lecture des scénarios : gabarits (index.html,
 preview.html) et dernières éditions. Les nouvelles éditions reprennent la balise du gabarit ; ce script rattrape
 les pages déjà publiées. Idempotent. Les éditions figées (scenarios-reader.v1.js) ne sont pas touchées.
 Utilisation : python3 scripts/seo/add_edition_audio.py [--dry-run]

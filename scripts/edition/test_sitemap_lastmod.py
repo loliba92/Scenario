@@ -14,7 +14,6 @@ class SitemapLastmodTest(unittest.TestCase):
         self.texte = SITEMAP.read_text(encoding="utf-8")
 
     def test_plan_reel_accueil_mis_a_jour(self):
-        # Liens hreflang entre <loc> et <lastmod> de l'accueil.
         out = gp.update_sitemap_xml(self.texte, EDITION)
         self.assertIn(f"<loc>{gp.SITE_URL}/</loc>", out)
         self.assertRegex(
@@ -27,10 +26,6 @@ class SitemapLastmodTest(unittest.TestCase):
             out,
             rf"<loc>{gp.SITE_URL}/archives.html</loc>\s*<lastmod>{EDITION}</lastmod>")
         self.assertIn(f"<loc>{gp.SITE_URL}/archives/{EDITION}.html</loc>", out)
-
-    def test_liens_hreflang_conserves(self):
-        out = gp.update_sitemap_xml(self.texte, EDITION)
-        self.assertIn('hreflang="en" href="https://lesscenarios.fr/en/"', out)
 
     def test_glossaire_seulement_si_demande(self):
         out = gp.update_sitemap_xml(self.texte, EDITION, bump_glossaire=True)

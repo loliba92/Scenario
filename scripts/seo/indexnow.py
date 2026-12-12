@@ -35,8 +35,6 @@ def urls_du_jour(racine):
         return []
     dernier = editions[-1]
     urls = [f"https://{HOST}/", f"https://{HOST}/archives/{dernier}"]
-    if (racine / "en" / "archives" / dernier).exists():
-        urls.append(f"https://{HOST}/en/archives/{dernier}")
     return urls
 
 

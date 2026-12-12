@@ -43,8 +43,6 @@ Limites Phase 1, assumées (voir docs/BACKLOG.md) :
   - `<comments>`/le 1er bloc de la Description reprennent question_text
     seul, sans « accroche » distincte (jamais définie précisément dans
     le brief actuel) ;
-  - pas de en/feed.xml ni sitemap EN (traduction gérée séparément par
-    translate-en.yml, hors périmètre ici).
 
 Par défaut (`--publish` absent) : AUCUN commit, AUCUN push — tout
 s'écrit sous --sandbox-root, jamais dans les vrais fichiers du dépôt.
@@ -600,13 +598,8 @@ def build_feed_item(content, edition_id, read_minutes, ig_image_url, ig_image_si
     # cette chaîne depuis le 14 septembre 2026, contrairement à l'ancienne
     # routine manuelle. Deux consommateurs en dépendent silencieusement :
     # l'Automation Buttondown RSS-to-email de la newsletter quotidienne
-    # (docs/ARCHITECTURE.md, § « Buttondown ») ET
-    # scripts/en/translate_daily.py::collect_feed_segments(), qui construit
-    # l'entrée en/feed.xml (lue par Make pour la publication sociale EN) à
-    # partir de ce même champ — son absence ne fait échouer ni l'un ni
-    # l'autre bruyamment (ils se contentent de sauter silencieusement),
-    # d'où deux jours (14-15 septembre) sans nouvelle entrée en/feed.xml et
-    # potentiellement une newsletter FR incomplète sur la même période.
+    # (docs/ARCHITECTURE.md, § « Buttondown ») : son absence ne fait pas
+    # échouer l'automation bruyamment, la newsletter FR serait incomplète.
     # Toujours exactement 5 paragraphes séparés par une ligne vide — même
     # format que l'ancienne routine, voir docs/BACKLOG.md.
     essentiel_plain = [strip_inline_tags(p).strip() for p in content["essentiel_box"]]
@@ -694,10 +687,7 @@ def update_sitemap_xml(sitemap_text, edition_id, bump_glossaire=False):
     idx = text.index(marker)
     insert_at = text.index("</url>", idx) + len("</url>\n")
     text = text[:insert_at] + new_entry + text[insert_at:]
-    # liens hreflang fr/en (idempotent) : voir scripts/seo/hreflang_sitemap.py
-    sys.path.insert(0, str(REPO_ROOT / "scripts" / "seo"))
-    from hreflang_sitemap import ajouter_hreflang
-    return ajouter_hreflang(text)
+    return text
 
 
 def update_sitemap_news_xml(sitemap_news_text, edition_id, title):
@@ -1414,19 +1404,6 @@ def main():
     # miroir n'aurait alors jamais eu de ligne pour l'édition à slug, et
     # la ligne de l'édition IA aurait porté le titre de l'édition à slug.
     shutil.copy(archive_path, mirror_root / "archives" / f"{edition_id}.html")
-
-    # Bug réel du 14 septembre 2026 (signalé par l'utilisateur : badge EN
-    # disparu sur archives.html, y compris pour des éditions déjà traduites
-    # les jours précédents) : generate_archives_table.py lit lui-même
-    # en/archives/{date}.html sur disque pour décider d'ajouter le badge
-    # EN — mais ce dossier n'était jamais recopié dans ce miroir, donc le
-    # script y voyait TOUJOURS aucune traduction et régénérait
-    # archives.html avec zéro badge, quelle que soit la date. Ce fichier
-    # sans badges était ensuite promu tel quel vers le vrai dépôt via
-    # --publish, effaçant les 20 badges déjà présents. Corrigé en
-    # recopiant aussi en/archives/ dans le miroir.
-    if (REPO_ROOT / "en" / "archives").exists():
-        shutil.copytree(REPO_ROOT / "en" / "archives", mirror_root / "en" / "archives")
 
     mirrored_script_dir = mirror_root / "scripts" / "seo"
     mirrored_script_dir.mkdir(parents=True, exist_ok=True)

@@ -10,14 +10,14 @@ name: Édition — prototype rédaction OpenRouter (Phase 1)
 #   - le trigger Claude Code Remote "Scénario" reste désactivé et n'est
 #     pas touché par ce workflow ;
 #   - rien dans docs/routine-prompt.md ni dans les workflows existants
-#     (translate-en.yml, pub.yml, hebdo.yml, reads.yml, audience.yml)
+#     (pub.yml, hebdo.yml, reads.yml, audience.yml)
 #     n'est modifié par cette chaîne — additif et réversible.
 #
 # La sortie (l'édition de test générée + les logs) est uniquement publiée
 # comme artifact GitHub Actions, à inspecter manuellement pour comparer à
 # une édition produite par l'ancien système.
 #
-# Secret requis (déjà existant, voir translate-en.yml/pub.yml/hebdo.yml) :
+# Secret requis (déjà existant, voir pub.yml/hebdo.yml) :
 #   OPENROUTER_API_KEY
 
 on:

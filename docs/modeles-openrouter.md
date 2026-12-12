@@ -33,7 +33,6 @@ Les modèles sont des constantes en tête de chaque script ; l'historique des d�
 | `post-edition.yml` — rédaction | quotidien, 4h30 et 5h30 UTC | `generate_daily_edition.py` | `google/gemini-3.7-flash` | Oui — input `model` ou variable de dépôt `OPENROUTER_MODEL` (à garder hors Claude) |
 | `post-edition.yml` — repli recherche | tant que le trigger CCR reste désactivé | `generate_fallback_brief.py` | `upstage/solar-pro4` | Oui — même input `model`/`OPENROUTER_MODEL` |
 | `edition.yml` | manuel (prototype, sans publication) | `generate_daily_edition.py` | `google/gemini-3.7-flash` | Non |
-| `translate-en.yml` | manuel + fin de `post-edition.yml` | `translate_daily.py` | `google/gemini-3.7-flash` | Non dans le workflow (`--model` en local) |
 | `detection.yml` | lun/jeu/ven/sam, 1h UTC | `generate_suivi_update.py` | `openai/gpt-5.6-terra` (choix du propriétaire, 21 septembre 2026) | Non |
 | `signaux.yml` | quotidien (cron-job.org) | `scripts/a_venir/verifier_resultats.py` | recherche : `deepseek/deepseek-v4-flash` ; confirmation indépendante : `google/gemini-3.7-flash` | Non — constantes `MODELE` et `MODELE_CONFIRMATION` |
 | `hot-topics.yml` | mar/ven, 19h UTC | `generate_hot_topics.py` | DeepSeek et Gemini (constante `HOT_TOPICS_MODEL`) | Non — `--model` en local |

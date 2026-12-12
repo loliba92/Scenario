@@ -65,7 +65,6 @@ from zoneinfo import ZoneInfo
 ROOT = Path(__file__).resolve().parents[2]
 PUB_MESSAGES = ROOT / "docs" / "pub-messages.md"
 FEED_PUB = ROOT / "feed-pub.xml"
-EN_FEED_PUB = ROOT / "en" / "feed-pub.xml"
 ARCHIVES_DIR = ROOT / "archives"
 PARIS = ZoneInfo("Europe/Paris")
 OPENROUTER_URL = "https://openrouter.ai/api/v1/chat/completions"
@@ -270,10 +269,8 @@ def pick_photo(chiffre_source_date):
 # ---------------------------------------------------------------------------
 # Génération d'image (Playwright, via generate_pub_image.py existant).
 # ---------------------------------------------------------------------------
-def generate_image(fields, output_path, template_name, photo_path, en=False):
-    template = ROOT / "scripts" / "social" / (
-        template_name.replace(".html", "-en.html") if en else template_name
-    )
+def generate_image(fields, output_path, template_name, photo_path):
+    template = ROOT / "scripts" / "social" / template_name
     data = {
         "eyebrow": fields.get("eyebrow", ""),
         "message": fields.get("message", ""),
@@ -364,55 +361,6 @@ def validate_feed_xml(path, expected_new_count):
 
 
 # ---------------------------------------------------------------------------
-# Traduction des champs pour le miroir EN (docs/routine-en-prompt.md,
-# § « Traduction des posts pub ») — un seul appel OpenRouter, jamais une
-# nouvelle rédaction.
-# ---------------------------------------------------------------------------
-def translate_fields(fields, model, api_key):
-    keys = [k for k in ("eyebrow", "message", "attribution", "cta", "cta-image") if fields.get(k)]
-    payload = {k: fields[k] for k in keys}
-    stat_note = ""
-    if fields.get("stat"):
-        # "stat" doit rester l'EXACTE sous-chaîne utilisée dans le "message"
-        # traduit (generate_pub_image.py l'utilise pour repérer où surligner
-        # le chiffre dans le message — voir sa docstring) : "1 400" ne
-        # matche jamais "$1.4 trillion", il faut donc traduire/reformater
-        # "stat" en même temps que "message", jamais le garder tel quel.
-        payload["stat"] = fields["stat"]
-        keys = keys + ["stat"]
-        stat_note = (
-            '\n- "stat" doit être réécrit pour être une sous-chaîne EXACTE et '
-            'littérale du "message" traduit une fois celui-ci écrit (même '
-            'notation numérique, ex. si le message dit "$1.4 trillion", '
-            '"stat" doit valoir exactement "$1.4 trillion" ou "1.4 trillion" '
-            "selon ce qui apparaît réellement dans le message — jamais la "
-            'notation française d\'origine recopiée telle quelle).'
-        )
-    prompt = f"""Traduis ces champs d'un post promotionnel court, du français vers l'anglais
-naturel (jamais mot à mot). Le champ "message" peut contenir des \\n
-(sauts de ligne volontaires, à garder aux mêmes endroits sémantiques,
-pas nécessairement littéraux) et des **mot** (mise en évidence, à garder
-sur le mot équivalent en anglais). N'ajoute aucun commentaire.{stat_note}
-
-Champs (JSON) :
-{json.dumps(payload, ensure_ascii=False)}
-
-Renvoie un JSON unique avec exactement les mêmes clés, valeurs traduites.
-"""
-    result, usage = call_openrouter_json(prompt, model, api_key)
-    translated = dict(fields)
-    for k in keys:
-        if k in result:
-            translated[k] = result[k]
-    if fields.get("stat") and translated.get("stat") not in translated.get("message", ""):
-        raise PubError(
-            f"translate_fields : 'stat' traduit ({translated.get('stat')!r}) n'apparaît pas "
-            f"littéralement dans 'message' traduit — le surlignage automatique échouerait silencieusement."
-        )
-    return translated, usage
-
-
-# ---------------------------------------------------------------------------
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--dry-run", action="store_true")
@@ -471,7 +419,7 @@ def main():
         return 0
 
     fr_image_path = ROOT / "assets" / "social" / "pub" / f"{date_str}.png"
-    fr_image_length = generate_image(fields, fr_image_path, CHIFFRE_TEMPLATE, photo_path, en=False)
+    fr_image_length = generate_image(fields, fr_image_path, CHIFFRE_TEMPLATE, photo_path)
     fr_image_url = f"https://lesscenarios.fr/assets/social/pub/{date_str}.png"
 
     fr_item_xml = build_feed_item(entry_id, fields, date_str, fr_image_url,
@@ -484,22 +432,6 @@ def main():
     new_md = append_chiffre_entry(md_text, entry_id, fields, note)
     PUB_MESSAGES.write_text(new_md, encoding="utf-8")
     print("docs/pub-messages.md : entrée journalisée.")
-
-    # Miroir EN
-    en_fields, usage = translate_fields(fields, args.model, api_key)
-    for k in ("cost", "total_tokens"):
-        usage_total[k] = usage_total.get(k, 0) + (usage.get(k) or 0)
-    en_image_path = ROOT / "en" / "assets" / "social" / "pub" / f"{date_str}.png"
-    en_image_length = generate_image(en_fields, en_image_path, CHIFFRE_TEMPLATE, photo_path, en=True)
-    en_image_url = f"https://lesscenarios.fr/en/assets/social/pub/{date_str}.png"
-    en_feed_items = parse_feed_items(EN_FEED_PUB.read_text(encoding="utf-8")) if EN_FEED_PUB.exists() else []
-    en_item_xml = build_feed_item(entry_id, en_fields, date_str, en_image_url,
-                                   en_image_length, photographer, pexels_url, guid_suffix="-en")
-    en_feed_xml = EN_FEED_PUB.read_text(encoding="utf-8")
-    new_en_feed_xml = insert_item_and_update_build_date(en_feed_xml, en_item_xml)
-    EN_FEED_PUB.write_text(new_en_feed_xml, encoding="utf-8")
-    validate_feed_xml(EN_FEED_PUB, len(en_feed_items) + 1)
-    print("en/feed-pub.xml : item ajouté et validé.")
 
     print(f"\nRésumé : entrée={entry_id}, "
           f"photo={photo_path.name} ({photographer} — {pexels_url}), "

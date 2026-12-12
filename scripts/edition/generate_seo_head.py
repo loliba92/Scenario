@@ -3,7 +3,7 @@ Génère automatiquement le <head> SEO optimisé à partir du brief éditorial.
 
 Intégré à generate_post_edition.py, après génération de l'édition, avant d'écrire index.html.
 Prend le brief JSON (editorial-briefs/{date}.json) et produit un <head> complet :
-  - <title>, meta description, canonical, hreflang
+  - <title>, meta description, canonical
   - Open Graph (og:*), Twitter Cards (twitter:*)
   - Schema.org : NewsArticle, Organization, WebSite, BreadcrumbList
   - Article metadata (author, dates, section, domain)
@@ -398,9 +398,6 @@ def generate_seo_head(brief_dict: Dict[str, Any]) -> str:
         '<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">',
         f"<title>{html.escape(title)}</title>",
         f'<link rel="canonical" href="{canonical}">',
-        f'<link rel="alternate" hreflang="fr" href="{canonical}">',
-        f'<link rel="alternate" hreflang="en" href="{SITE_URL}/en/archives/{date}.html">',
-        f'<link rel="alternate" hreflang="x-default" href="{canonical}">',
         f'<meta name="description" content="{html.escape(description)}">',
         '<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">',
         '<meta name="language" content="fr-FR">',

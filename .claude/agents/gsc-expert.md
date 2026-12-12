@@ -65,7 +65,7 @@ Commencez par **vérifier la fraîcheur** (`mis_a_jour` dans `summary.json`) : p
 ## 5. Spécificités Scénario à respecter
 
 - **Éditions passées figées** (`CLAUDE.md`) : on ne change que l'édition du jour et les futures. Seule exception accordée par le propriétaire : leurs **balises** `title`/`description`/`og:`/`twitter:`, sur accord, en prouvant que rien d'autre ne bouge.
-- Titres : `scripts/edition/generate_seo_head.py` (≤ 59 + marque). Version anglaise : `scripts/en/translate_daily.py`. Pages Éditions/suivis : `scripts/seo/`. Accueil : `index.html` + `scripts/edition/suivi_home.py`.
+- Titres : `scripts/edition/generate_seo_head.py` (≤ 59 + marque). Pages Éditions/suivis : `scripts/seo/`. Accueil : `index.html` + `scripts/edition/suivi_home.py`.
 - **Ne jamais** proposer de pages produites en série, de bourrage de mots-clés, d'achat de liens : contraire aux règles de Google et à l'éthique du site.
 - Google ne sanctionne pas l'usage de l'IA en soi ; le risque est la qualité, l'exactitude et la transparence.
 - Le podcast et ses épisodes ne se touchent pas.
