@@ -1420,7 +1420,7 @@ def pied_carte(item: dict, uniques: list[dict], aujourdhui: dt.date, avec_age: b
 
 
 def etiquette_climat(item: dict) -> str:
-    """Petite étiquette « risk on » / « risk off » d'une actualité (affichée sur la page Climat, plus sur les cartes) (sens retenu par les mots-clés), avec les mots trouvés en infobulle ; « hors score » quand aucun mot-clé ne s'applique."""
+    """Petite étiquette « risk on » / « risk off » d'une carte, reprise aussi sur la page Climat (sens retenu par les mots-clés), avec les mots trouvés en infobulle ; « hors score » quand aucun mot-clé ne s'applique."""
     c = item.get("climat") or {}
     if c.get("sens") not in ("on", "off") and (item.get("climat_ia") or item.get("climat_manuel")):
         return '<span class="nw-rk rk-na" title="Pas d\'effet clair sur les marchés d\'après la lecture : le sujet ne compte pas dans le score">hors score</span>'
@@ -1450,7 +1450,7 @@ def carte(item: dict, aujourdhui: dt.date, une: bool = False, jour: str = "", ra
          f'data-statut="{STATUTS[c["etat"]]}"{couleur} data-sc="{"non" if c["etat"] in SANS_SCENARIO else "oui"}" data-id="{e(item["id"])}" data-date="{e(date)}"{theme_attr} id="n-{e(item["id"])}">',
          fig, '<div class="nw-meta">', (f'<span class="nw-rang"><span class="visually-hidden">n°</span>{rang}</span>' if rang else ""),
          '<span class="nw-new">Nouveau</span>',
-         f'<span class="nw-tag">{picto(dom)}{e(DOMAINES[dom])}</span>']
+         f'<span class="nw-tag">{picto(dom)}{e(DOMAINES[dom])}</span>', etiquette_climat(item)]
     if jour and date and date_longue(date) and date != jour:        # dans la liste, la date n'est rappelée que si elle diffère de celle du groupe
         h.append(f'<time class="nw-date" datetime="{e(date)}">{e(date_sans_annee(date))}</time>')
     h.append(icone_importance(imp))
