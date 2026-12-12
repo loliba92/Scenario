@@ -72,14 +72,14 @@
       "indexation": "INDEXING_ALLOWED"
     },
     {
-      "url": "https://lesscenarios.fr/en/",
-      "verdict": "PASS",
-      "etat": "Envoyée et indexée",
-      "derniere_exploration": "2026-12-09T09:23:48Z",
-      "canonique_google": "https://lesscenarios.fr/en/",
-      "canonique_declaree": "https://lesscenarios.fr/en/",
-      "robots": "ALLOWED",
-      "indexation": "INDEXING_ALLOWED"
+      "url": "https://lesscenarios.fr/archives/2026-12-12.html",
+      "verdict": "NEUTRAL",
+      "etat": "Google ne reconnaît pas cette URL",
+      "derniere_exploration": null,
+      "canonique_google": null,
+      "canonique_declaree": null,
+      "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
+      "indexation": "INDEXING_STATE_UNSPECIFIED"
     },
     {
       "url": "https://lesscenarios.fr/archives/2026-12-11.html",
@@ -268,76 +268,6 @@
       "derniere_exploration": "2026-11-25T00:00:59Z",
       "canonique_google": "https://lesscenarios.fr/archives/2026-11-23.html",
       "canonique_declaree": "https://lesscenarios.fr/archives/2026-11-23.html",
-      "robots": "ALLOWED",
-      "indexation": "INDEXING_ALLOWED"
-    },
-    {
-      "url": "https://lesscenarios.fr/archives/2026-11-22.html",
-      "verdict": "NEUTRAL",
-      "etat": "Google ne reconnaît pas cette URL",
-      "derniere_exploration": null,
-      "canonique_google": null,
-      "canonique_declaree": null,
-      "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
-      "indexation": "INDEXING_STATE_UNSPECIFIED"
-    },
-    {
-      "url": "https://lesscenarios.fr/en/archives/2026-12-07.html",
-      "verdict": "PASS",
-      "etat": "Envoyée et indexée",
-      "derniere_exploration": "2026-12-07T21:27:22Z",
-      "canonique_google": "https://lesscenarios.fr/en/archives/2026-12-07.html",
-      "canonique_declaree": "https://lesscenarios.fr/en/archives/2026-12-07.html",
-      "robots": "ALLOWED",
-      "indexation": "INDEXING_ALLOWED"
-    },
-    {
-      "url": "https://lesscenarios.fr/en/archives/2026-12-06.html",
-      "verdict": "PASS",
-      "etat": "Envoyée et indexée",
-      "derniere_exploration": "2026-12-06T19:34:42Z",
-      "canonique_google": "https://lesscenarios.fr/en/archives/2026-12-06.html",
-      "canonique_declaree": "https://lesscenarios.fr/en/archives/2026-12-06.html",
-      "robots": "ALLOWED",
-      "indexation": "INDEXING_ALLOWED"
-    },
-    {
-      "url": "https://lesscenarios.fr/en/archives/2026-12-05.html",
-      "verdict": "PASS",
-      "etat": "Envoyée et indexée",
-      "derniere_exploration": "2026-12-06T12:11:52Z",
-      "canonique_google": "https://lesscenarios.fr/en/archives/2026-12-05.html",
-      "canonique_declaree": "https://lesscenarios.fr/en/archives/2026-12-05.html",
-      "robots": "ALLOWED",
-      "indexation": "INDEXING_ALLOWED"
-    },
-    {
-      "url": "https://lesscenarios.fr/en/archives/2026-12-04.html",
-      "verdict": "PASS",
-      "etat": "Envoyée et indexée",
-      "derniere_exploration": "2026-12-05T15:08:32Z",
-      "canonique_google": "https://lesscenarios.fr/en/archives/2026-12-04.html",
-      "canonique_declaree": "https://lesscenarios.fr/en/archives/2026-12-04.html",
-      "robots": "ALLOWED",
-      "indexation": "INDEXING_ALLOWED"
-    },
-    {
-      "url": "https://lesscenarios.fr/en/archives/2026-12-03.html",
-      "verdict": "PASS",
-      "etat": "Envoyée et indexée",
-      "derniere_exploration": "2026-12-04T23:44:27Z",
-      "canonique_google": "https://lesscenarios.fr/en/archives/2026-12-03.html",
-      "canonique_declaree": "https://lesscenarios.fr/en/archives/2026-12-03.html",
-      "robots": "ALLOWED",
-      "indexation": "INDEXING_ALLOWED"
-    },
-    {
-      "url": "https://lesscenarios.fr/en/archives/2026-12-02.html",
-      "verdict": "PASS",
-      "etat": "Envoyée et indexée",
-      "derniere_exploration": "2026-12-02T08:03:49Z",
-      "canonique_google": "https://lesscenarios.fr/en/archives/2026-12-02.html",
-      "canonique_declaree": "https://lesscenarios.fr/en/archives/2026-12-02.html",
       "robots": "ALLOWED",
       "indexation": "INDEXING_ALLOWED"
     }

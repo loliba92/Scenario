@@ -2,22 +2,22 @@
 
 Site `sc-domain:lesscenarios.fr` · données Google du 2026-11-12 au 2026-12-09 · synchronisé le 2026-12-12 (les chiffres de Google ont ~3 jours de retard).
 
-**Verdict : CRITIQUE** — 1 édition de plus de 7 jours est inconnue de Google (sur 34 pages inspectées). Demander l'indexation dans Search Console, vérifier un lien interne depuis une page déjà indexée, patienter si la page a moins de 7 jours.
+**Verdict : MOYEN** — Éditions en français : 1 titres trop longs.
 
 ## Chiffres (28 jours)
 
 - 6 clics, 295 impressions, taux de clic 2,0 %, position moyenne 16,8.
-- Pages indexées : 29 sur 34 inspectées ; éditions inconnues de Google : 5 (dont 1 de plus de 7 jours).
+- Pages indexées : 22 sur 27 inspectées ; éditions inconnues de Google : 5 (dont 0 de plus de 7 jours).
 - Requêtes : 22 (dont 7 avec le nom du site).
 - Tendance (14 jours, jusqu'au 2026-12-09) : impressions 134 contre 161, clics 0 contre 6.
 
 ## À résoudre — critique
 
-- 1 édition de plus de 7 jours est inconnue de Google (sur 34 pages inspectées). **Action** : Demander l'indexation dans Search Console, vérifier un lien interne depuis une page déjà indexée, patienter si la page a moins de 7 jours. **Agent à envoyer** : seo-technical + seo-sitemap. **Mission** : Diagnostiquer pourquoi ces éditions restent inconnues de Google : profondeur de clics depuis l'accueil, liens internes vers les éditions récentes, structure et dates du plan du site, robots.txt, vitesse. Rendre un plan correctif chiffré, classé par impact.
+- Rien.
 
 ## À résoudre — important
 
-- Éditions en français : 1 titres trop longs. **Action** : Corriger via les générateurs (voir .claude/seo-routage.md). **Mission** : Correction directe dans les générateurs (generate_seo_head.py, translate_daily.py), puis régénération et tests.
+- Éditions en français : 1 titres trop longs. **Action** : Corriger via les générateurs (voir .claude/seo-routage.md). **Mission** : Correction directe dans les générateurs (generate_seo_head.py), puis régénération et tests.
 
 ## À surveiller
 
@@ -26,16 +26,14 @@ Site `sc-domain:lesscenarios.fr` · données Google du 2026-11-12 au 2026-12-09 
 
 ## Ce qui fonctionne
 
-- 8 pages principales indexées : `/`, `/archives.html`, `/actualite.html`, `/guide-pedagogique.html`, `/le-projet.html`, `/sources.html`.
-- 21 éditions indexées par Google.
+- 7 pages principales indexées : `/`, `/archives.html`, `/actualite.html`, `/guide-pedagogique.html`, `/le-projet.html`, `/sources.html`.
+- 15 éditions indexées par Google.
 - Plan du site `/sitemap.xml` lu par Google sans erreur (286 adresses envoyées).
 - Plan du site `/sitemap-news.xml` lu par Google sans erreur (2 adresses envoyées).
-- Balises des 99 éditions en anglais conformes : titres sans coupure, descriptions de 100 à 160 caractères, un seul titre principal, canonique présente, toutes dans le plan du site.
 
 ## Ce qui ne fonctionne pas
 
 - Presque aucune visite venue de Google : 6 clics en 28 jours.
-- Découverte trop lente : 1 édition publiée depuis plus d’une semaine n’est pas connue de Google.
 
 ## Ce que seul le propriétaire peut faire
 
@@ -151,7 +149,7 @@ Prochain contrôle : 2026-11-23.
 - `/le-projet.html` : ok
 - `/sources.html` : ok
 - `/glossaire.html` : ok
-- `/en/` : ok
+- `/archives/2026-12-12.html` : inconnue (Google ne reconnaît pas cette URL), publiée il y a 0 j
 - `/archives/2026-12-11.html` : inconnue (Google ne reconnaît pas cette URL), publiée il y a 1 j
 - `/archives/2026-12-10.html` : inconnue (Google ne reconnaît pas cette URL), publiée il y a 2 j
 - `/archives/2026-12-09.html` : inconnue (Google ne reconnaît pas cette URL), publiée il y a 3 j
@@ -171,12 +169,5 @@ Prochain contrôle : 2026-11-23.
 - `/archives/2026-11-25.html` : ok, publiée il y a 17 j
 - `/archives/2026-11-24.html` : ok, publiée il y a 18 j
 - `/archives/2026-11-23.html` : ok, publiée il y a 19 j
-- `/archives/2026-11-22.html` : inconnue (Google ne reconnaît pas cette URL), publiée il y a 20 j
-- `/en/archives/2026-12-07.html` : ok, publiée il y a 5 j
-- `/en/archives/2026-12-06.html` : ok, publiée il y a 6 j
-- `/en/archives/2026-12-05.html` : ok, publiée il y a 7 j
-- `/en/archives/2026-12-04.html` : ok, publiée il y a 8 j
-- `/en/archives/2026-12-03.html` : ok, publiée il y a 9 j
-- `/en/archives/2026-12-02.html` : ok, publiée il y a 10 j
 
 Le compteur « indexées » des plans du site n'est pas fiable : l'inspection page par page fait foi.
