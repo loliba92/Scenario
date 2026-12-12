@@ -33,6 +33,7 @@ import sys
 import unicodedata
 from pathlib import Path
 
+import alertes_pipeline
 import climat
 import themes
 
@@ -2188,6 +2189,9 @@ def maj_sitemap(texte: str, jour: str) -> str:
 
 # ---------------------------------------------------------------- programme
 
+ALERTES: list[dict] = []        # étapes ignorées pendant ce passage (voir alertes_pipeline.py)
+
+
 def etape_sans_bloquer(nom: str, etape, *args):
     """Lance une étape qui s'appuie sur un modèle. Si elle échoue, l'erreur est écrite dans le journal et la page
     se met à jour quand même avec ce qui existe : une réponse inattendue du modèle ne doit pas figer le site."""
@@ -2195,6 +2199,7 @@ def etape_sans_bloquer(nom: str, etape, *args):
         return etape(*args)
     except Exception as err:        # noqa: BLE001 — jamais bloquant
         print(f"ATTENTION : étape « {nom} » ignorée — {type(err).__name__}: {str(err)[:160]}")
+        ALERTES.append(alertes_pipeline.alerte(nom, err))      # affichée dans le tableau de bord privé
         return None
 
 
@@ -2240,6 +2245,8 @@ def main(argv=None) -> int:
     print(f"Sujets par jour — {bilan}")
     if args.dry_run:
         return 0
+    if not args.sans_modele:                # un passage sans modèle (essai local) ne dit rien de la chaîne réelle
+        alertes_pipeline.ecrire(ALERTES)
     HISTORIQUE.write_text(json.dumps(donnees, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     SORTIE.write_text(rendre_page(donnees, histo_themes, registre_themes), encoding="utf-8")
     EXPORT.write_text(json.dumps(export_plat(donnees), ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
