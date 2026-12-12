@@ -93,7 +93,25 @@ def donnees_image(it: dict) -> dict:
             "credit": it.get("image_source") or "", "focus": point_focal_de(it)}
 
 
-def generer_images(donnees: dict, generer=None) -> list[tuple[str, dict, Path]]:
+def retenues_du_jour(donnees: dict, etat: dict, jour: str) -> list[dict]:
+    """Actualités à diffuser aujourd'hui : jamais une actualité déjà diffusée un jour précédent, et au plus NB_PAR_JOUR
+    par jour (celles déjà prises plus tôt dans la journée restent, même si leur rang a changé depuis)."""
+    deja = {e["id"] for e in etat.values() if e.get("jour") != jour}
+    du_jour = {e["id"] for e in etat.values() if e.get("jour") == jour}
+    prises = len(du_jour)
+    choix = []
+    for it in diff.choix_du_jour(donnees, a.NB_TOP):
+        if it["id"] in deja:
+            continue
+        if it["id"] in du_jour:
+            choix.append(it)
+        elif prises < NB_PAR_JOUR:
+            choix.append(it)
+            prises += 1
+    return choix
+
+
+def generer_images(donnees: dict, generer=None, etat: dict | None = None) -> list[tuple[str, dict, Path]]:
     """Image de chaque actualité retenue du jour (créée si absente). Retourne (jour, actualité, fichier)."""
     if generer is None:
         sys.path.insert(0, str(ROOT / "scripts" / "social"))
@@ -102,7 +120,7 @@ def generer_images(donnees: dict, generer=None) -> list[tuple[str, dict, Path]]:
     jour = a.date_iso(donnees["genere_le"]).isoformat()
     DOSSIER.mkdir(parents=True, exist_ok=True)
     sortie = []
-    for it in diff.choix_du_jour(donnees, NB_PAR_JOUR):
+    for it in retenues_du_jour(donnees, etat or {}, jour):
         fichier = DOSSIER / nom_image(jour, it)
         if not fichier.exists():
             tmp = DOSSIER / (fichier.stem + ".photo")
@@ -173,8 +191,9 @@ def rendre_flux(etat: dict, par_id: dict[str, dict]) -> str:
 
 def main(donnees: dict | None = None, generer=None) -> int:
     donnees = donnees or json.loads((ROOT / "data" / "actualite.json").read_text(encoding="utf-8"))
-    images = generer_images(donnees, generer)
-    etat = mettre_a_jour_etat(charger_etat(), images, maintenant())
+    etat = charger_etat()
+    images = generer_images(donnees, generer, etat)
+    etat = mettre_a_jour_etat(etat, images, maintenant())
     par_id = {it["id"]: it for j in donnees["jours"].values() for it in j}
     ETAT.parent.mkdir(parents=True, exist_ok=True)
     ETAT.write_text(json.dumps(etat, ensure_ascii=False, indent=1, sort_keys=True) + "\n", encoding="utf-8")

@@ -52,6 +52,18 @@ class FluxTest(unittest.TestCase):
         r.generer_images(self.donnees, self.faux)
         self.assertEqual(len(self.appels), n)
 
+    def test_une_actualite_deja_diffusee_un_jour_precedent_n_est_pas_reprise(self):
+        etat = {"2026-12-11-a.jpg": {"id": "a", "jour": "2026-12-11", "vu": "2026-12-11T09:00:00+00:00"}}
+        imgs = r.generer_images(self.donnees, self.faux, etat)
+        self.assertEqual([it["id"] for _, it, _ in imgs], ["b"])
+
+    def test_au_plus_cinq_par_jour_et_celles_du_matin_restent(self):
+        self.donnees["jours"]["2026-12-12"] = [item(c) for c in "abcdefg"]
+        etat = {"2026-12-12-a.jpg": {"id": "a", "jour": "2026-12-12", "vu": "2026-12-12T05:00:00+00:00"},
+                "2026-12-12-b.jpg": {"id": "b", "jour": "2026-12-12", "vu": "2026-12-12T05:00:00+00:00"}}
+        ids = [it["id"] for _, it, _ in r.generer_images(self.donnees, self.faux, etat)]
+        self.assertEqual(ids, ["a", "b", "c", "d", "e"])
+
     def test_une_erreur_de_generation_ne_bloque_pas_les_autres(self):
         def casse(donnees, sortie, photo=None):
             if donnees["title"] == "Un":
