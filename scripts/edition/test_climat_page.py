@@ -1,0 +1,41 @@
+import unittest
+
+import climat
+import climat_page as p
+
+HISTO = {"jours": {
+    "2026-12-11": {"score": 32, "etiquette": "Prudence", "variation": None, "cote": "off", "facteurs": []},
+    "2026-12-12": {"score": 34, "etiquette": "Prudence", "variation": 2, "cote": "off",
+                   "facteurs": [{"id": "un-sujet", "titre": "Un sujet qui pèse", "sens": "off"}]}}}
+DONNEES = {"genere_le": "2026-12-12", "jours": {}}
+
+
+class ClimatPageTest(unittest.TestCase):
+    def test_liens_vers_les_actualites_portent_la_page(self):
+        h = climat.bloc_html(HISTO, prefixe="actualite.html")
+        self.assertIn('href="actualite.html#n-un-sujet"', h)
+
+    def test_bloc_sans_prefixe_reste_identique(self):
+        self.assertIn('href="#n-un-sujet"', climat.bloc_html(HISTO))
+
+    def test_page_complete(self):
+        h = p.rendre_page(DONNEES, HISTO)
+        for attendu in ("<h1>Le climat des nouvelles</h1>", 'id="climat"', 'id="methode"', "Comment le score est calculé", 'href="climat.html"'):
+            self.assertIn(attendu, h)
+        self.assertNotIn("{{", h)
+
+    def test_sans_score_la_page_le_dit(self):
+        h = p.contenu(DONNEES, {"jours": {}})
+        self.assertIn("Pas assez d'actualités", h)
+
+    def test_sitemap_ajoute_puis_met_a_jour(self):
+        base = "<urlset>\n</urlset>"
+        un = p.maj_sitemap(base, "2026-12-12")
+        self.assertEqual(un.count(p.URL), 1)
+        deux = p.maj_sitemap(un, "2026-12-13")
+        self.assertEqual(deux.count(p.URL), 1)
+        self.assertIn("<lastmod>2026-12-13</lastmod>", deux)
+
+
+if __name__ == "__main__":
+    unittest.main()

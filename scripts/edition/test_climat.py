@@ -351,7 +351,7 @@ class AffichageTest(unittest.TestCase):
         h = c.ligne_accueil(self.HISTO)
         self.assertIn("Climat des nouvelles", h)
         self.assertIn("34/100", h)
-        self.assertIn('href="actualite.html#climat"', h)
+        self.assertIn('href="climat.html"', h)
 
 
 if __name__ == "__main__":

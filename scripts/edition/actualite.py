@@ -211,6 +211,36 @@ def item_coherent(item: dict, ref: str) -> bool:
     return len(set().union(*(mots_cles(t) for t in textes)) & mots_cles(ref)) >= 2
 
 
+def etat_pour_reference(ref: str, prochains: list[dict], archives: list[dict]) -> dict:
+    """Le scénario désigné par ce titre : publié, prévu, en file, ou simplement « déjà abordé »."""
+    for e in archives:
+        if (proche(e.get("titre", ""), ref) or proche(e.get("question", ""), ref)
+                or (e.get("titre_page") and proche(e["titre_page"], ref))):
+            return {"etat": "traite", "date": e["date"], "titre": e.get("titre") or ref}
+    for p in prochains:
+        if meme_titre(p.get("titre", ""), ref) and p.get("date"):
+            return {"etat": "prevu", "date": p.get("date"), "titre": ref}
+    if any(proche(t, ref) for t in titres_file()):
+        return {"etat": "file", "date": None, "titre": ref}
+    # Le pipeline dit « déjà connu » mais l'édition reste introuvable : jamais « à venir » (faux), on dit « déjà abordé ».
+    return {"etat": "deja", "date": None, "titre": ref}
+
+
+def rattacher_scenarios(donnees: dict, prochains: list[dict] | None = None, archives: list[dict] | None = None) -> int:
+    """Rattrape les sujets du jour écartés à tort par le contrôle de cohérence : la veille parle de « doublon », mais le titre
+    de presse était en anglais. Une fois le titre français connu, si deux mots significatifs correspondent au scénario, on le rattache."""
+    prochains = prochains if prochains is not None else (donnees.get("prochains_sujets") or [])
+    archives = archives if archives is not None else charger_archives()
+    n = 0
+    for it in sujets_du_jour(donnees):
+        c = it.get("couverture") or {}
+        ref = c.get("ref_ecartee")
+        if c.get("etat") == "non" and ref and it.get("titre_fr") and item_coherent(it, ref):
+            it["couverture"] = etat_pour_reference(ref, prochains, archives)
+            n += 1
+    return n
+
+
 def couverture(cand: dict, prochains: list[dict], archives: list[dict]) -> dict:
     """Ce que Scénario fait de ce sujet. etat : prevu | traite | file | non."""
     dossier = cand.get("dossier") or {}
@@ -230,18 +260,10 @@ def couverture(cand: dict, prochains: list[dict], archives: list[dict]) -> dict:
     if m:
         ref = titre_complet(m.group(1), prochains, archives)
         if not sujet_coherent(cand, ref):      # la veille a vu un « doublon » là où il n'y a que le même thème : pas de scénario associé
-            return {"etat": "non", "raison": "fait"}
-        for e in archives:
-            if (proche(e.get("titre", ""), ref) or proche(e.get("question", ""), ref)
-                    or (e.get("titre_page") and proche(e["titre_page"], ref))):
-                return {"etat": "traite", "date": e["date"], "titre": e.get("titre") or ref}
-        date = prevu_pour(ref)
-        if date:
-            return {"etat": "prevu", "date": date, "titre": ref}
-        if any(proche(t, ref) for t in titres_file()):
-            return {"etat": "file", "date": None, "titre": ref}
-        # Le pipeline dit « déjà connu » mais l'édition reste introuvable : jamais « à venir » (faux), on dit « déjà abordé ».
-        return {"etat": "deja", "date": None, "titre": ref}
+            # On garde la référence écartée : le titre de presse est souvent anglais, et le titre français, connu plus tard,
+            # peut montrer qu'il s'agissait bien du même sujet (voir rattacher_scenarios).
+            return {"etat": "non", "raison": "fait", "ref_ecartee": ref}
+        return etat_pour_reference(ref, prochains, archives)
     if motif.startswith("porte 1"):
         return {"etat": "non", "raison": "media"}
     if motif.startswith("porte 5"):
@@ -1676,7 +1698,6 @@ def rendre_contenu(donnees: dict, histo_themes: dict | None = None, registre_the
          "</div></section>"]
     h.append('<div class="wrap th-actif-zone"><p class="th-actif" id="th-actif" role="status" tabindex="-1" hidden>Vous ne voyez que le thème : <strong></strong>'
              '<button type="button" id="th-reset">Tout afficher ✕</button></p></div>')
-    h.append(climat.bloc_html())
     if top:
         quand = jour_complet(aujourdhui).replace(f" {aujourdhui.year}", "")
         h.append('<section class="actu-bloc actu-une" id="a-la-une" aria-labelledby="t-un"><div class="wrap">'
@@ -1869,6 +1890,7 @@ JS_FILTRE = """<script>
     each('#a-la-semaine .nw', function (c) { var ok = (!th || duTheme(c)) && (!nouv || c.classList.contains('is-new')); c.hidden = !ok; if (ok) hautSem++; });
     var sem = document.getElementById('a-la-semaine'); if (sem) sem.hidden = (!!th || nouv) && !hautSem;
     document.body.classList.toggle('th-on', !!th);
+    document.body.classList.toggle('filtre-on', !tout);
     if (bloc) bloc.hidden = !!th;       // un thème choisi : les résultats viennent tout de suite sous la pastille
     each('#le-fil .actu-sec', function (s) {
       var v = s.querySelectorAll('.nw:not([hidden])').length, t = s.querySelector('.actu-sec-t .n');
@@ -2206,6 +2228,173 @@ CSS_PAGE = """
   @media (max-width:400px){ .nw-meta .nw-tag, .nw-meta .nw-new{ font-size:.58rem; letter-spacing:.02em; } .nw-meta .nw-rang{ width:28px; height:28px; font-size:.95rem; } }
 """
 
+CSS_JOURNAL = """
+  /* ==== Le journal : identité presse de la page L'actualité (placé en dernier pour l'emporter) ==== */
+  .wrap{ max-width:1200px; }
+  #contenu{
+    --papier:var(--ink); --papier-2:var(--surface-2); --encre:var(--paper); --encre-2:var(--paper-dim); --filet:var(--hairline); --or-encre:var(--gold);
+    --regle:var(--paper-dim);
+    --f-titre:"Newsreader",Georgia,"Times New Roman",serif; --f-meta:"Inter",system-ui,sans-serif;
+    overflow-x:clip; padding-bottom:32px; }
+  /* Manchette */
+  #contenu .actu-hero{ padding:14px 0 0; text-align:center; border-bottom:4px double var(--regle); }
+  #contenu .actu-hero .wrap{ display:flex; flex-direction:column; align-items:center; }
+  #contenu .actu-maj{ order:-1; align-self:stretch; margin:0 0 12px; padding:6px 0; border-top:1px solid var(--regle); border-bottom:1px solid var(--regle);
+    font:600 .68rem/1.4 var(--f-meta); letter-spacing:.1em; text-transform:uppercase; color:var(--encre); }
+  #contenu .actu-hero .actu-label{ margin:0 0 2px; font:700 .68rem/1.3 var(--f-meta); letter-spacing:.16em; color:var(--or-encre); }
+  #contenu .actu-hero h1{ font-family:"UnifrakturMaguntia",var(--f-titre); font-weight:400; font-size:clamp(2.3rem,1.2rem + 4.6vw,4.6rem); line-height:1.02; margin:2px 0 8px; text-wrap:balance; }
+  #contenu .actu-sous{ font:400 clamp(.98rem,.92rem + .25vw,1.1rem)/1.4 var(--f-titre); color:var(--encre-2); max-width:56ch; margin:0 0 10px; }
+  #contenu .actu-som{ align-self:stretch; justify-content:center; flex-wrap:wrap; gap:0; margin:0; overflow:visible; border-top:1px solid var(--regle); }
+  #contenu .actu-som a{ min-height:44px; padding:0 16px; border:0; border-radius:0; background:none; color:var(--encre); font:700 .7rem/1 var(--f-meta); letter-spacing:.1em; text-transform:uppercase; }
+  #contenu .actu-som a + a{ border-left:1px solid var(--filet); }
+  #contenu .actu-som a:hover, #contenu .actu-som a:focus-visible{ color:var(--or-encre); text-decoration:underline; text-underline-offset:4px; }
+  /* Têtes de section */
+  #contenu .actu-bloc{ border-top:0; margin-top:28px; padding:0 0 4px; }
+  #contenu .actu-bloc > .wrap > .actu-label{ margin:0 0 4px; padding-top:8px; border-top:3px solid var(--regle); font:800 .8rem/1.3 var(--f-meta); letter-spacing:.12em; text-transform:uppercase; color:var(--or-encre); }
+  #contenu .actu-fen{ color:var(--encre-2); font-weight:600; letter-spacing:.06em; }
+  #contenu .actu-regle, #contenu .th-intro{ margin:0 0 14px; padding-bottom:10px; border-bottom:1px solid var(--filet); max-width:none; font:400 .84rem/1.4 var(--f-meta); color:var(--encre-2); }
+  /* Articles : plus de cartes, des filets */
+  #contenu .nw{ background:none; border:0; border-radius:0; overflow:visible; box-shadow:none; position:relative; }
+  #contenu .nw > :not(.st){ margin-left:0; margin-right:0; }
+  #contenu .nw > .nw-fig{ order:0; margin:0 0 10px; background:var(--papier-2); }
+  #contenu .nw > .nw-fig::after{ display:none; }
+  #contenu .nw-fig img, #contenu .nw-fig .nw-repli{ border-radius:0; }
+  #contenu .nw-fig img{ inset:0 0 auto 0; height:auto; aspect-ratio:16/9; }
+  #contenu .nw-fig figcaption{ position:static; display:block; max-width:none; margin-top:3px; padding:0; background:none; border-radius:0; text-align:right;
+    font:400 .66rem/1.3 var(--f-meta); letter-spacing:0; color:var(--encre-2); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  #contenu .nw-meta{ order:1; margin:0 0 4px; gap:4px 10px; align-items:center; flex-wrap:wrap; }
+  #contenu .nw-tag{ font:800 .68rem/1.2 var(--f-meta); letter-spacing:.09em; color:var(--or-encre); }
+  #contenu .nw-tag .dm-ic{ display:none; }
+  #contenu .nw-rang, #contenu .nw-une .nw-rang{ width:auto; height:auto; border:0; border-radius:0; background:none; color:var(--encre);
+    font:700 1.35rem/1 var(--f-titre); padding-right:8px; border-right:1px solid var(--filet); }
+  #contenu .nw-une .nw-rang{ font-size:1.8rem; }
+  #contenu .nw-rk, #contenu .nw-new{ border-radius:0; font-family:var(--f-meta); }
+  #contenu .nw-imp, #contenu .nw-date{ font-family:var(--f-meta); }
+  #contenu .nw-date{ text-transform:uppercase; letter-spacing:.06em; }
+  #contenu .nw-titre{ order:2; font-family:var(--f-titre); font-optical-sizing:auto; font-weight:700; font-size:1.1rem; line-height:1.2; letter-spacing:-.005em; color:var(--encre); text-wrap:balance; margin:0; }
+  #contenu .nw-resume{ order:3; font:400 .95rem/1.45 var(--f-titre); color:var(--encre); margin:6px 0 10px; }
+  #contenu .nw-pied2{ order:5; margin:auto 0 10px; padding-top:8px; border-top:1px dotted var(--filet); }
+  #contenu .nw-src{ font:400 .78rem/1.35 var(--f-meta); color:var(--encre-2); }
+  #contenu .nw-src-a{ color:var(--encre); }
+  #contenu .nw-part{ border-radius:0; border:1px solid var(--regle); min-height:36px; padding:0 10px; color:var(--encre); font:700 .66rem/1 var(--f-meta); letter-spacing:.08em; text-transform:uppercase; }
+  #contenu .nw-part:hover{ background:var(--encre); color:var(--papier); }
+  #contenu .st{ order:6; margin:0 0 4px; padding:8px 10px 9px 12px; border:0; border-left:3px solid var(--encre-2); border-radius:0; background:var(--papier-2); }
+  #contenu .st-publie{ border-left-color:var(--sc,var(--favorable)); }
+  #contenu .st-prevu{ border-left-color:var(--or-encre); }
+  #contenu .st-file{ border-left-color:var(--stable); }
+  #contenu .st-publie.st-favorable, #contenu .st-publie.st-stable, #contenu .st-publie.st-degrade{ background:color-mix(in srgb,var(--sc) 16%,var(--papier)); }
+  #contenu .st-l{ font:800 .62rem/1.3 var(--f-meta); letter-spacing:.09em; color:var(--encre); }
+  #contenu .st-q, #contenu .nw-liste .st-q{ font:600 .95rem/1.3 var(--f-titre); color:var(--encre); }
+  /* La Une */
+  #contenu .nw-une, #contenu .nw-une.avec-photo{ display:flex; flex-direction:column; background:none; }
+  #contenu .nw-une .nw-titre{ font-size:clamp(1.75rem,1.05rem + 2.3vw,3rem); line-height:1.06; letter-spacing:-.012em; max-width:none; margin-top:2px; }
+  #contenu .nw-une .nw-resume{ font-size:clamp(1.04rem,.98rem + .3vw,1.2rem); max-width:none; margin:10px 0 0; }
+  #contenu .nw-une > .nw-fig{ order:4; margin:14px 0 6px; }
+  #contenu .nw-une .nw-fig img, #contenu .nw-une .nw-fig .nw-repli{ aspect-ratio:3/2; }
+  #contenu .actu-une .nw-top > .nw:nth-child(-n+2) .nw-titre{ font-size:clamp(1.15rem,1rem + .45vw,1.38rem); line-height:1.18; }
+  @media (min-width:721px){
+    #contenu .nw-grille, #contenu .nw-liste{ column-gap:40px; row-gap:0; background:linear-gradient(var(--filet),var(--filet)) center top / 1px 100% no-repeat; }
+    #contenu .nw-grille > .nw{ padding:14px 0 0; border-top:1px solid var(--filet); }
+    #contenu .nw-grille > .nw:last-child:nth-child(odd){ grid-column:1 / -1; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:40px; align-content:start; }
+    #contenu .nw-grille > .nw:last-child:nth-child(odd) > *{ grid-column:2; }
+    #contenu .nw-grille > .nw:last-child:nth-child(odd) > .nw-fig{ grid-column:1; grid-row:1 / span 6; }
+  }
+  @media (min-width:1000px){
+    body:not(.th-on):not(.filtre-on) #contenu .actu-une > .wrap{ display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); column-gap:28px; align-items:start; }
+    body:not(.th-on):not(.filtre-on) #contenu .actu-une > .wrap > *{ grid-column:1 / -1; }
+    body:not(.th-on):not(.filtre-on) #contenu .actu-une .nw-top{ display:contents; }
+    body:not(.th-on):not(.filtre-on) #contenu .actu-une .nw-une{ grid-column:1 / 5; grid-row:span 2; }
+    body:not(.th-on):not(.filtre-on) #contenu .actu-une .nw-top > .nw{ grid-column:span 2; display:flex; margin-top:18px; padding-top:14px; border-top:1px solid var(--regle); }
+    body:not(.th-on):not(.filtre-on) #contenu .actu-une .nw-top > .nw:nth-child(-n+2){ grid-column:5 / 7; margin-top:0; padding-top:0; border-top:0; }
+    body:not(.th-on):not(.filtre-on) #contenu .actu-une .nw-top > .nw:nth-child(2){ margin-top:16px; padding-top:14px; border-top:1px solid var(--filet); }
+    body:not(.th-on):not(.filtre-on) #contenu .actu-une .nw-top > .nw:nth-child(-n+2)::before,
+    body:not(.th-on):not(.filtre-on) #contenu .actu-une .nw-top > .nw:nth-child(n+3):not(:nth-child(3n))::before{ content:""; position:absolute; top:0; bottom:0; left:-14px; border-left:1px solid var(--filet); }
+    body:not(.th-on):not(.filtre-on) #contenu .actu-une .nw-top > .nw:nth-child(n+6) > .nw-fig{ display:none; }
+    body:not(.th-on):not(.filtre-on) #contenu .actu-une .nw-top > .nw:nth-child(3n):nth-child(n+3):last-child{ grid-column:1 / -1; }
+    body:not(.th-on):not(.filtre-on) #contenu .actu-une .nw-top > .nw:nth-child(3n):nth-child(n+3):nth-last-child(2),
+    body:not(.th-on):not(.filtre-on) #contenu .actu-une .nw-top > .nw:nth-child(3n+1):nth-child(n+4):last-child{ grid-column:span 3; }
+    #contenu .actu-semaine .nw-top{ grid-template-columns:repeat(6,minmax(0,1fr)); column-gap:28px; background:none; }
+    #contenu .actu-semaine .nw-top > .nw{ grid-column:span 2; display:flex; }
+    #contenu .actu-semaine .nw-top > .nw:not(:nth-child(3n+1))::before{ content:""; position:absolute; top:14px; bottom:0; left:-14px; border-left:1px solid var(--filet); }
+    #contenu .actu-semaine .nw-top > .nw:nth-child(n+4) > .nw-fig{ display:none; }
+    #contenu .actu-semaine .nw-top > .nw:nth-child(3n+1):last-child{ grid-column:1 / -1; }
+    #contenu .actu-semaine .nw-top > .nw:nth-child(3n+1):nth-last-child(2),
+    #contenu .actu-semaine .nw-top > .nw:nth-child(3n+2):last-child{ grid-column:span 3; }
+    #contenu .actu-semaine .nw-tag{ letter-spacing:.06em; }
+    #contenu .cl-carte{ display:grid; grid-template-columns:minmax(0,5fr) minmax(0,7fr); column-gap:32px; grid-auto-flow:row dense; }
+    #contenu .cl-carte > *{ grid-column:1; }
+    #contenu .cl-carte > .cl-q:has(+ .cl-svg, + .cl-vide){ grid-column:2; margin-top:0; }
+    #contenu .cl-carte > .cl-svg, #contenu .cl-carte > .cl-vide{ grid-column:2; grid-row:span 3; max-width:none; }
+    #contenu .cl-carte > .cl-q:has(+ .cl-liste), #contenu .cl-carte > .cl-liste, #contenu .cl-carte > .cl-avert{ grid-column:1 / -1; }
+  }
+  @media (max-width:720px){
+    #contenu .nw-une > .nw-fig{ margin:12px -24px 4px; }
+    #contenu .nw-une > .nw-fig figcaption{ padding-right:24px; }
+    #contenu .nw-grille, #contenu .nw-liste{ background:none; }
+    #contenu .nw-grille{ display:block; }
+    #contenu .nw-grille > .nw{ display:grid; grid-template-columns:minmax(0,1fr) 96px; column-gap:12px; align-content:start; padding:12px 0 0; border-top:1px solid var(--filet); }
+    #contenu .nw-grille > .nw > *{ grid-column:1 / -1; }
+    #contenu .nw-grille > .nw > .nw-meta{ grid-row:1; }
+    #contenu .nw-grille > .nw > .nw-titre{ grid-column:1; grid-row:2; }
+    #contenu .nw-grille > .nw > .nw-fig{ grid-column:2; grid-row:2; margin:2px 0 0; align-self:start; }
+    #contenu .nw-grille > .nw > .nw-resume{ grid-row:3; }
+    #contenu .nw-grille .nw-fig img, #contenu .nw-grille .nw-fig .nw-repli{ aspect-ratio:4/3; }
+    #contenu .nw-grille .nw-repli .dm-ic{ width:24px; height:24px; }
+    #contenu .nw-grille .nw-fig figcaption{ font-size:.56rem; }
+    #contenu .nw-part, #contenu .puce, #contenu .puce-new, #contenu .imp-b, #contenu .th-tri-b, #contenu .th-actif button,
+    #contenu .nw-reste > summary, #contenu .nw-ancien > summary{ min-height:44px; }
+  }
+  @media (max-width:400px){ #contenu .nw-tag{ font-size:.62rem; letter-spacing:.04em; } }
+  /* Liste, jours, filtres */
+  #contenu .nw-liste .nw-titre{ font-size:1.04rem; line-height:1.22; }
+  #contenu .nw-liste .nw-resume{ font-size:.9rem; color:var(--encre-2); }
+  #contenu .actu-jour-t{ display:flex; align-items:center; gap:10px; margin:0 0 4px; font:800 .72rem/1.3 var(--f-meta); letter-spacing:.12em; text-transform:uppercase; }
+  #contenu .actu-jour-t::after{ content:""; flex:1; border-top:1px solid var(--regle); }
+  #contenu .actu-jour-t .n, #contenu .actu-sec-t .n{ font-family:var(--f-meta); }
+  #contenu .actu-sec-t{ font:800 .8rem/1.3 var(--f-meta); letter-spacing:.12em; color:var(--or-encre); border-top:2px solid var(--regle); padding-top:6px; }
+  #contenu .nw-ancien > summary, #contenu .nw-reste > summary{ border-radius:0; border:1px solid var(--regle); font-family:var(--f-meta); }
+  #contenu .filtres{ border-top:1px solid var(--regle); border-bottom:1px solid var(--regle); padding:2px 0; gap:4px 16px; }
+  #contenu .puce, #contenu .puce-new, #contenu .imp-b{ border:0; border-radius:0; background:none; min-height:40px; padding:0 10px; color:var(--encre-2);
+    font:700 .72rem/1 var(--f-meta); letter-spacing:.07em; text-transform:uppercase; box-shadow:inset 0 -3px 0 transparent; }
+  #contenu .puce[aria-pressed="true"], #contenu .puce-new[aria-pressed="true"], #contenu .imp-b[aria-pressed="true"]{ background:none; color:var(--encre); box-shadow:inset 0 -3px 0 var(--or-encre); }
+  #contenu .puce-new:not([aria-pressed="true"]){ color:var(--or-encre); }
+  #contenu .imp-l, #contenu .compteur, #contenu .th-tri-l, #contenu .th-entete{ font-family:var(--f-meta); }
+  /* Climat : encadré de cotes */
+  #contenu .cl-carte{ max-width:none; background:var(--papier-2); border:1px solid var(--regle); border-top:4px double var(--regle); border-radius:0; padding:14px 18px 12px; }
+  #contenu .cl-note b{ font:700 clamp(2.4rem,2rem + 1.2vw,3.2rem)/1 var(--f-titre); font-variant-numeric:lining-nums tabular-nums; }
+  #contenu .cl-note span, #contenu .cl-echelle, #contenu .cl-q, #contenu .cl-s, #contenu .cl-gt, #contenu .cl-avert{ font-family:var(--f-meta); }
+  #contenu .cl-sens strong, #contenu .cl-val{ font-family:var(--f-titre); }
+  #contenu .cl-jauge{ height:8px; border-radius:0; outline:1px solid var(--regle); }
+  #contenu .cl-repere, #contenu .cl-s{ border-radius:0; }
+  #contenu .cl-repere{ background:var(--encre); }
+  #contenu .cl-ligne{ stroke:var(--encre); stroke-width:1.6; }
+  #contenu .cl-pt{ stroke:var(--encre); } #contenu .cl-der{ fill:var(--encre); }
+  #contenu .cl-liste{ gap:0; }
+  #contenu .cl-f{ padding:6px 0; border-top:1px dotted var(--encre-2); }
+  #contenu .cl-f a{ font:600 .95rem/1.3 var(--f-titre); }
+  #contenu .cl-avert{ border-top:1px solid var(--filet); padding-top:8px; }
+  /* Thèmes : tableau à filets */
+  #contenu .th-bloc{ background:none; border:0; border-top:2px solid var(--regle); border-bottom:1px solid var(--regle); border-radius:0; }
+  #contenu .th{ border-top:1px dotted var(--encre-2); }
+  #contenu .th-b:hover{ background:var(--papier-2); }
+  #contenu .th-nom{ font:700 1.04rem/1.2 var(--f-titre); }
+  #contenu .th-barre, #contenu .th-barre i, #contenu .th-tend, #contenu .th-tri-b, #contenu .th-voir, #contenu .th-actif, #contenu .th-actif button{ border-radius:0; }
+  #contenu .th-barre i{ background:color-mix(in srgb,var(--encre) 22%,var(--papier-2)); }
+  #contenu .th-barre b, #contenu .th-tend, #contenu .th-det .th-tete{ font-family:var(--f-meta); }
+  /* Correctifs de mise en page (captures 1100 px et 390 px) */
+  #contenu .puces{ flex-wrap:wrap; overflow:visible; gap:0 6px; }
+  #contenu .imp-f{ flex-wrap:wrap; max-width:100%; }
+  @media (min-width:721px){
+    #contenu .nw-grille .nw-fig img, #contenu .nw-grille .nw-fig .nw-repli{ aspect-ratio:21/9; }
+    #contenu .nw-grille > .nw:last-child:nth-child(odd) > .nw-fig{ grid-row:1 / span 4; }
+    #contenu .cl-carte > .cl-svg{ max-height:250px; }
+  }
+  @media (max-width:720px){
+    #contenu .actu-som{ display:grid; grid-template-columns:1fr 1fr; }
+    #contenu .actu-som a{ padding:0 6px; justify-content:center; text-align:center; letter-spacing:.05em; font-size:.64rem; }
+  }
+"""
+
 
 TITRE_PAGE = "L'actualité du jour et ses scénarios — Scénario"      # moins de 60 caractères : Google coupe au-delà
 
@@ -2218,7 +2407,7 @@ def rendre_page(donnees: dict, histo_themes: dict | None = None, registre_themes
     page = gabarit
     for cle, val in (("{{TITRE}}", titre), ("{{DESCRIPTION}}", description), ("{{URL}}", URL)):
         page = page.replace(cle, e(val))
-    page = page.replace("{{CSS_PAGE}}", CSS_PAGE + themes.CSS + climat.CSS).replace("{{JSONLD}}", json_ld(donnees))
+    page = page.replace("{{CSS_PAGE}}", CSS_PAGE + themes.CSS + climat.CSS + CSS_JOURNAL).replace("{{JSONLD}}", json_ld(donnees))
     return page.replace("{{CONTENU}}", rendre_contenu(donnees, histo_themes, registre_themes))
 
 
@@ -2262,6 +2451,7 @@ def main(argv=None) -> int:
         print(f"Explications obtenues : {n or 0}")
     if not args.sans_modele and not args.dry_run:
         etape_sans_bloquer("Contrôle de l'actualité", controler_actualite, donnees)   # cohérence (titre, résumé, articles) et doublons ; « À la une » recalculée
+    rattacher_scenarios(donnees)
     toujours_un_resume(donnees)
     if not args.dry_run:
         appel_climat = None
@@ -2298,6 +2488,8 @@ def main(argv=None) -> int:
         import actualite_diffusion as diffusion
         diffusion.ecrire_flux(donnees)
         diffusion.mettre_a_jour_accueil(donnees)
+        import climat_page
+        climat_page.ecrire(donnees)
         print("Écrit : feed-actualite.xml, encadré « L'actualité » de l'accueil")
     except Exception as err:        # noqa: BLE001
         print(f"Diffusion (flux, accueil) ignorée : {type(err).__name__}: {err}")
