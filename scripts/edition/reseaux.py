@@ -1,0 +1,187 @@
+#!/usr/bin/env python3
+"""Flux RSS pour les réseaux sociaux (Make) : les actualités les plus importantes du jour, chacune avec son image.
+
+- Une image JPEG 1080x1350 par actualité (scripts/social/generate_actualite_image.py), écrite une seule fois dans
+  assets/social/actualite/{jour}-{id}.jpg : elle ne change plus, même si la page change ensuite.
+- Photo de l'article (grande version quand le média la propose) ; sans photo exploitable, l'image est quand même
+  produite (fond sombre, même mise en page) : une entrée du flux a toujours une image.
+- Chaque actualité entre dans le flux au moment où elle est vue pour la première fois (data/reseaux.json) : le flux
+  s'allonge au fil de la journée, les plus récentes en premier. Flux séparé de feed-actualite.xml (un par jour, lu par des abonnés).
+- Jamais bloquant : une erreur (photo, Chromium) laisse l'actualité sans image du jour, le passage suivant réessaie.
+"""
+from __future__ import annotations
+
+import datetime as dt
+import email.utils
+import json
+import re
+import sys
+import urllib.request
+from pathlib import Path
+from xml.sax.saxutils import escape, quoteattr
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import actualite as a  # noqa: E402
+import actualite_diffusion as diff  # noqa: E402
+
+ROOT = a.ROOT
+FLUX = ROOT / "feed-reseaux.xml"
+FLUX_URL = "https://lesscenarios.fr/feed-reseaux.xml"
+ETAT = ROOT / "data" / "reseaux.json"
+DOSSIER = ROOT / "assets" / "social" / "actualite"
+NB_PAR_JOUR = 5
+NB_FLUX = 20
+LARGEUR_MIN = 700          # en dessous, la photo serait floue sur 1080 px : image sans photo
+UA = "Mozilla/5.0 (compatible; ScenarioBot/1.0; +https://lesscenarios.fr)"
+
+
+def photo_grande(url: str) -> str:
+    """Adresse de la grande version quand le média la propose (BBC, Le Monde) ; sinon l'adresse telle quelle."""
+    if not url:
+        return ""
+    url = re.sub(r"(ichef\.bbci\.co\.uk/ace/standard/)\d+/", r"\g<1>1024/", url)
+    if "img.lemde.fr" in url:
+        url = re.sub(r"/\d+/\d+/60/0/", "/1288/644/60/0/", url)
+    return url
+
+
+def telecharger_photo(url: str, dest: Path) -> Path | None:
+    if not url:
+        return None
+    try:
+        req = urllib.request.Request(url, headers={"User-Agent": UA})
+        with urllib.request.urlopen(req, timeout=20) as r:
+            octets = r.read(8_000_000)
+        dest.write_bytes(octets)
+        try:
+            from PIL import Image
+            with Image.open(dest) as im:
+                if im.size[0] < LARGEUR_MIN:
+                    dest.unlink(missing_ok=True)
+                    return None
+        except ImportError:
+            pass
+        return dest
+    except Exception as err:  # noqa: BLE001 — jamais bloquant
+        print(f"[reseaux] photo ignorée ({type(err).__name__}) : {url[:70]}")
+        dest.unlink(missing_ok=True)
+        return None
+
+
+def nom_image(jour: str, it: dict) -> str:
+    return f"{jour}-{re.sub(r'[^a-z0-9-]', '', it['id'])[:60]}.jpg"
+
+
+def point_focal_de(it: dict) -> list | None:
+    """Point focal (x, y en %) de la photo de l'actualité : celui de la page (data/points-focaux.json), calculé s'il manque."""
+    src = it.get("image") or ""
+    if not src:
+        return None
+    try:
+        import point_focal
+        if not point_focal.point(src):
+            point_focal.completer([src], limite=1)
+        p = point_focal.point(src)
+        return list(p) if p else None
+    except Exception as err:  # noqa: BLE001 — jamais bloquant : cadrage par défaut
+        print(f"[reseaux] point focal ignoré ({type(err).__name__})")
+        return None
+
+
+def donnees_image(it: dict) -> dict:
+    return {"title": it.get("titre_fr") or it["titre"], "rubrique": a.DOMAINES[it["domaine"]], "tag": "",
+            "credit": it.get("image_source") or "", "focus": point_focal_de(it)}
+
+
+def generer_images(donnees: dict, generer=None) -> list[tuple[str, dict, Path]]:
+    """Image de chaque actualité retenue du jour (créée si absente). Retourne (jour, actualité, fichier)."""
+    if generer is None:
+        sys.path.insert(0, str(ROOT / "scripts" / "social"))
+        import generate_actualite_image as g
+        generer = g.generer
+    jour = a.date_iso(donnees["genere_le"]).isoformat()
+    DOSSIER.mkdir(parents=True, exist_ok=True)
+    sortie = []
+    for it in diff.choix_du_jour(donnees, NB_PAR_JOUR):
+        fichier = DOSSIER / nom_image(jour, it)
+        if not fichier.exists():
+            tmp = DOSSIER / (fichier.stem + ".photo")
+            photo = telecharger_photo(photo_grande(it.get("image") or ""), tmp)
+            try:
+                d = donnees_image(it)
+                if not photo:
+                    d["credit"] = ""
+                generer(d, fichier, photo)
+            except Exception as err:  # noqa: BLE001
+                print(f"[reseaux] image non produite ({type(err).__name__}) : {it['id'][:50]}")
+            finally:
+                tmp.unlink(missing_ok=True)
+        if fichier.exists():
+            sortie.append((jour, it, fichier))
+    return sortie
+
+
+def charger_etat(chemin: Path = ETAT) -> dict:
+    try:
+        return json.loads(chemin.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+
+
+def maintenant() -> dt.datetime:
+    return dt.datetime.now(dt.timezone.utc).replace(microsecond=0)
+
+
+def mettre_a_jour_etat(etat: dict, images: list[tuple[str, dict, Path]], quand: dt.datetime) -> dict:
+    """Date d'entrée dans le flux : la première fois qu'on voit l'image. Ne change plus ensuite."""
+    for jour, it, fichier in images:
+        etat.setdefault(fichier.name, {"id": it["id"], "jour": jour, "vu": quand.isoformat()})
+    return etat
+
+
+def rendre_flux(etat: dict, par_id: dict[str, dict]) -> str:
+    lignes = sorted(etat.items(), key=lambda kv: kv[1]["vu"], reverse=True)[:NB_FLUX]
+    items = []
+    for nom, e in lignes:
+        it = par_id.get(e["id"])
+        fichier = DOSSIER / nom
+        if not it or not fichier.exists():
+            continue
+        titre = it.get("titre_fr") or it["titre"]
+        url_image = f"{diff.SITE}assets/social/actualite/{nom}"
+        quand = dt.datetime.fromisoformat(e["vu"])
+        texte = (it.get("en_clair") or "").strip()
+        items.append(
+            "    <item>\n"
+            f"      <title>{escape(titre)}</title>\n"
+            f"      <link>{escape(a.URL + '#n-' + it['id'])}</link>\n"
+            f'      <guid isPermaLink="false">reseaux-{escape(nom)}</guid>\n'
+            f"      <pubDate>{email.utils.format_datetime(quand)}</pubDate>\n"
+            f"      <category>{escape(a.DOMAINES[it['domaine']])}</category>\n"
+            f"      <description>{escape(texte)}</description>\n"
+            f"      <enclosure url={quoteattr(url_image)} length=\"{fichier.stat().st_size}\" type=\"image/jpeg\"/>\n"
+            "    </item>")
+    return ('<?xml version="1.0" encoding="UTF-8"?>\n'
+            '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">\n  <channel>\n'
+            "    <title>Scénario — L'actualité pour les réseaux</title>\n"
+            f"    <link>{a.URL}</link>\n"
+            f'    <atom:link href="{FLUX_URL}" rel="self" type="application/rss+xml"/>\n'
+            "    <description>Les actualités les plus importantes du jour, chacune avec son image prête à publier.</description>\n"
+            "    <language>fr</language>\n"
+            + "\n".join(items) + "\n  </channel>\n</rss>\n")
+
+
+def main(donnees: dict | None = None, generer=None) -> int:
+    donnees = donnees or json.loads((ROOT / "data" / "actualite.json").read_text(encoding="utf-8"))
+    images = generer_images(donnees, generer)
+    etat = mettre_a_jour_etat(charger_etat(), images, maintenant())
+    par_id = {it["id"]: it for j in donnees["jours"].values() for it in j}
+    ETAT.parent.mkdir(parents=True, exist_ok=True)
+    ETAT.write_text(json.dumps(etat, ensure_ascii=False, indent=1, sort_keys=True) + "\n", encoding="utf-8")
+    FLUX.write_text(rendre_flux(etat, par_id), encoding="utf-8")
+    print(f"Écrit : feed-reseaux.xml ({len(images)} actualités du jour avec image)")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
