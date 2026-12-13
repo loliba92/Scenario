@@ -91,6 +91,14 @@ class FluxTest(unittest.TestCase):
         xml = r.rendre_flux(etat, {"a": item("a", "Un"), "b": item("b", "Deux")})
         self.assertLess(xml.index("<title>Deux</title>"), xml.index("<title>Un</title>"))
 
+    def test_une_actualite_renommee_reste_dans_le_flux(self):
+        """12-13 décembre : la page a renommé des actualités après la création de leurs images ; les entrées ne disparaissent plus."""
+        imgs = r.generer_images(self.donnees, self.faux)
+        etat = r.mettre_a_jour_etat({}, imgs, dt.datetime(2026, 12, 12, 8, tzinfo=dt.timezone.utc))
+        xml = r.rendre_flux(etat, {})          # plus aucune actualité sous les anciens identifiants
+        self.assertEqual(xml.count("<item>"), 2)
+        self.assertIn("<title>Un</title>", xml)
+
 
 if __name__ == "__main__":
     unittest.main()
