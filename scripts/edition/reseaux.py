@@ -6,8 +6,8 @@
 - Photo de l'article (grande version quand le média la propose) ; sans photo exploitable, l'image est quand même
   produite (fond sombre, même mise en page) : une entrée du flux a toujours une image.
 - Trois créneaux par jour alimentent le flux : le matin (passage de 8 h), le midi (passage de 13 h) et le soir (passage de 18 h). À chacun, les
-  NB_PAR_CRENEAU actualités les plus importantes (note du modèle d'au moins NOTE_MIN) qui n'ont encore jamais été diffusées,
-  ni sous le même identifiant ni avec les mêmes articles sources (la page renomme parfois ses actualités). Soit 6 par jour au plus.
+  NB_PAR_CRENEAU actualités (3 le matin, 2 à midi et le soir) les plus importantes (note du modèle d'au moins NOTE_MIN) qui n'ont encore jamais été diffusées,
+  ni sous le même identifiant ni avec les mêmes articles sources (la page renomme parfois ses actualités). Soit 7 par jour au plus, plus l'édition.
   Le passage de 5 h ne crée rien : la nuit, rien ne bouge et Make n'a rien à publier.
 - Chaque entrée du flux garde son titre et son texte (data/reseaux.json), date d'entrée figée. Flux séparé de
   feed-actualite.xml (un par jour, lu par des abonnés).
@@ -34,7 +34,7 @@ FLUX = ROOT / "feed-reseaux.xml"
 FLUX_URL = "https://lesscenarios.fr/feed-reseaux.xml"
 ETAT = ROOT / "data" / "reseaux.json"
 DOSSIER = ROOT / "assets" / "social" / "actualite"
-NB_PAR_CRENEAU = 2         # actualités ajoutées au flux à chaque créneau (matin, midi, soir) : 6 par jour au plus
+NB_PAR_CRENEAU = {"matin": 3, "midi": 2, "soir": 2}    # actualités ajoutées au flux à chaque créneau : 7 par jour au plus, plus l'édition
 NOTE_MIN = 3               # note du modèle (1 à 5) en dessous de laquelle une actualité n'est pas publiée sur les réseaux
 CRENEAUX = {"matin": range(7, 11), "midi": range(12, 16), "soir": range(17, 21)}    # heures de Paris des passages de 8 h, 13 h et 18 h
 PARIS = ZoneInfo("Europe/Paris")
@@ -113,10 +113,10 @@ def urls_de(it: dict) -> set[str]:
 
 def retenues(donnees: dict, etat: dict, jour: str, creneau: str) -> list[dict]:
     """Les actualités à ajouter à ce créneau : les plus importantes de la page, jamais déjà diffusées (identifiant ou articles
-    sources communs, quel que soit le jour), au plus NB_PAR_CRENEAU moins celles déjà prises à ce créneau."""
+    sources communs, quel que soit le jour), au plus NB_PAR_CRENEAU[créneau] moins celles déjà prises à ce créneau."""
     ids = {e["id"] for e in etat.values()}
     urls = set().union(*(set(e.get("urls") or ()) for e in etat.values())) if etat else set()
-    restant = NB_PAR_CRENEAU - sum(1 for e in etat.values() if e.get("jour") == jour and e.get("creneau") == creneau)
+    restant = NB_PAR_CRENEAU.get(creneau, 2) - sum(1 for e in etat.values() if e.get("jour") == jour and e.get("creneau") == creneau)
     choix = []
     for it in diff.choix_du_jour(donnees, a.NB_TOP):
         if len(choix) >= restant:
@@ -189,11 +189,16 @@ def donnees_image_edition(ed: dict) -> tuple[dict, Path | None]:
              "credit": f"{credit} / Pexels" if credit else "Pexels"}, photo)
 
 
-def ajouter_edition(etat: dict, jour: str, generer=None, feed: Path = FEED_EDITION) -> Path | None:
+AGE_MAX_EDITION = dt.timedelta(hours=5)     # au-delà, l'édition est déjà publiée (Make ignore ce qui a plus de 6 h) : inutile de la remettre dans le flux
+
+
+def ajouter_edition(etat: dict, jour: str, generer=None, feed: Path = FEED_EDITION, quand: dt.datetime | None = None) -> Path | None:
     """Ajoute l'édition du jour au flux des réseaux (une seule fois), avec son image au même format que les actualités.
     Elle garde l'heure de sa publication (6 h) : elle passe donc avant les actualités du matin. Renvoie le fichier image ajouté, ou None."""
     ed = lire_edition(feed)
     if not ed or ed["jour"] != jour or not ed["titre"]:
+        return None
+    if (quand or maintenant()) - ed["quand"] > AGE_MAX_EDITION:        # plus de 5 h : elle ne servirait qu'à occuper un passage de Make
         return None
     fichier = DOSSIER / f"{jour}-scenario-du-jour.jpg"
     if fichier.name in etat:
@@ -284,7 +289,7 @@ def main(donnees: dict | None = None, generer=None, creneau_force: str | None = 
     creneau = creneau_force or creneau_de(quand)
     images = generer_images(donnees, generer, etat, creneau) if creneau else []
     etat = mettre_a_jour_etat(etat, images, quand, creneau)
-    ajoutee = ajouter_edition(etat, a.date_iso(donnees["genere_le"]).isoformat(), generer)
+    ajoutee = ajouter_edition(etat, a.date_iso(donnees["genere_le"]).isoformat(), generer, quand=quand)
     par_id = {it["id"]: it for j in donnees["jours"].values() for it in j}
     ETAT.parent.mkdir(parents=True, exist_ok=True)
     ETAT.write_text(json.dumps(etat, ensure_ascii=False, indent=1, sort_keys=True) + "\n", encoding="utf-8")

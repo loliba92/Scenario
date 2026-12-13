@@ -69,12 +69,15 @@ class FluxTest(unittest.TestCase):
         self.donnees["jours"]["2026-12-12"] = [item("loto", n=1), item("a"), item("b"), item("c"), item("d")]
         ids = [it["id"] for _, it, _ in r.generer_images(self.donnees, self.faux, {}, "soir")]
         self.assertEqual(ids, ["a", "b"])                      # le Loto (note 1) est écarté, puis 2 au plus
+        self.donnees["jours"]["2026-12-12"] = [item(c) for c in "abcd"]
+        ids = [it["id"] for _, it, _ in r.generer_images(self.donnees, self.faux, {}, "matin")]
+        self.assertEqual(ids, ["a", "b", "c"])                 # le matin : 3
 
     def test_celles_deja_prises_au_creneau_comptent(self):
         self.donnees["jours"]["2026-12-12"] = [item(c) for c in "abcd"]
         etat = {"2026-12-12-a.jpg": {"id": "a", "jour": "2026-12-12", "vu": "2026-12-12T07:00:00+00:00", "creneau": "matin"}}
         ids = [it["id"] for _, it, _ in r.generer_images(self.donnees, self.faux, etat, "matin")]
-        self.assertEqual(ids, ["b"])                           # une seule place restait au créneau du matin
+        self.assertEqual(ids, ["b", "c"])                      # 3 places au matin, une déjà prise
 
     def test_creneaux_de_paris(self):
         utc = lambda h: dt.datetime(2026, 12, 12, h, 5, tzinfo=dt.timezone.utc)
@@ -118,6 +121,12 @@ class FluxTest(unittest.TestCase):
         self.assertEqual(xml.count("<item>"), 2)
         self.assertIn("<title>Un</title>", xml)
 
+    t8 = dt.datetime(2026, 12, 13, 7, 10, tzinfo=dt.timezone.utc)          # passage de 8 h : l'édition (6 h 02) a 2 h
+
+    def test_une_edition_deja_publiee_depuis_plus_de_5_h_n_est_pas_remise_dans_le_flux(self):
+        t13 = dt.datetime(2026, 12, 13, 12, 10, tzinfo=dt.timezone.utc)      # passage de 13 h : 7 h
+        self.assertIsNone(r.ajouter_edition({}, "2026-12-13", self.faux, self._feed_edition(), quand=t13))
+
     def _feed_edition(self, jour="2026-12-13"):
         f = self.tmp / "feed-edition.xml"
         f.write_text(f"""<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>x</title>
@@ -129,10 +138,10 @@ class FluxTest(unittest.TestCase):
     def test_l_edition_du_jour_entre_une_fois_dans_le_flux_avant_les_actualites(self):
         feed = self._feed_edition()
         etat = {}
-        f = r.ajouter_edition(etat, "2026-12-13", self.faux, feed)
+        f = r.ajouter_edition(etat, "2026-12-13", self.faux, feed, quand=self.t8)
         self.assertEqual(f.name, "2026-12-13-scenario-du-jour.jpg")
         self.assertEqual(self.appels[0][0], "À qui appartient la performance d'un athlète ?")
-        self.assertIsNone(r.ajouter_edition(etat, "2026-12-13", self.faux, feed))          # une seule fois
+        self.assertIsNone(r.ajouter_edition(etat, "2026-12-13", self.faux, feed, quand=self.t8))          # une seule fois
         imgs = r.generer_images(self.donnees, self.faux)
         etat = r.mettre_a_jour_etat(etat, imgs, dt.datetime(2026, 12, 13, 7, tzinfo=dt.timezone.utc))
         self.assertEqual(etat[f.name]["vu"], "2026-12-13T06:02:02+01:00")           # l'heure de sa publication : plus ancienne que les actualités
@@ -147,7 +156,7 @@ class FluxTest(unittest.TestCase):
     def test_une_actualite_annonce_les_actualites_de_scenario_pas_l_edition(self):
         imgs = r.generer_images(self.donnees, self.faux)
         etat = r.mettre_a_jour_etat({}, imgs, dt.datetime(2026, 12, 12, 8, tzinfo=dt.timezone.utc))
-        r.ajouter_edition(etat, "2026-12-13", self.faux, self._feed_edition())
+        r.ajouter_edition(etat, "2026-12-13", self.faux, self._feed_edition(), quand=self.t8)
         xml = r.rendre_flux(etat, {})
         self.assertEqual(xml.count(r.MENTION_ACTUALITES), 2)          # les 2 actualités, pas l'édition
 
