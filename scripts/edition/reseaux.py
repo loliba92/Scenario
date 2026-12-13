@@ -5,10 +5,10 @@
   assets/social/actualite/{jour}-{id}.jpg : elle ne change plus, même si la page change ensuite.
 - Photo de l'article (grande version quand le média la propose) ; sans photo exploitable, l'image est quand même
   produite (fond sombre, même mise en page) : une entrée du flux a toujours une image.
-- Deux créneaux par jour alimentent le flux : le matin (passage de 8 h) et le soir (passage de 18 h). À chacun, les
+- Trois créneaux par jour alimentent le flux : le matin (passage de 8 h), le midi (passage de 13 h) et le soir (passage de 18 h). À chacun, les
   NB_PAR_CRENEAU actualités les plus importantes (note du modèle d'au moins NOTE_MIN) qui n'ont encore jamais été diffusées,
-  ni sous le même identifiant ni avec les mêmes articles sources (la page renomme parfois ses actualités). Soit 4 par jour au plus.
-  Les autres passages (5 h, 13 h) ne créent rien : la nuit, rien ne bouge et Make n'a rien à publier.
+  ni sous le même identifiant ni avec les mêmes articles sources (la page renomme parfois ses actualités). Soit 6 par jour au plus.
+  Le passage de 5 h ne crée rien : la nuit, rien ne bouge et Make n'a rien à publier.
 - Chaque entrée du flux garde son titre et son texte (data/reseaux.json), date d'entrée figée. Flux séparé de
   feed-actualite.xml (un par jour, lu par des abonnés).
 - Jamais bloquant : une erreur (photo, Chromium) laisse l'actualité sans image du jour, le passage suivant réessaie.
@@ -34,9 +34,9 @@ FLUX = ROOT / "feed-reseaux.xml"
 FLUX_URL = "https://lesscenarios.fr/feed-reseaux.xml"
 ETAT = ROOT / "data" / "reseaux.json"
 DOSSIER = ROOT / "assets" / "social" / "actualite"
-NB_PAR_CRENEAU = 2         # actualités ajoutées au flux à chaque créneau (matin, soir) : 4 par jour au plus
+NB_PAR_CRENEAU = 2         # actualités ajoutées au flux à chaque créneau (matin, midi, soir) : 6 par jour au plus
 NOTE_MIN = 3               # note du modèle (1 à 5) en dessous de laquelle une actualité n'est pas publiée sur les réseaux
-CRENEAUX = {"matin": range(7, 11), "soir": range(17, 21)}    # heures de Paris des passages de 8 h et de 18 h
+CRENEAUX = {"matin": range(7, 11), "midi": range(12, 16), "soir": range(17, 21)}    # heures de Paris des passages de 8 h, 13 h et 18 h
 PARIS = ZoneInfo("Europe/Paris")
 NB_FLUX = 20
 LARGEUR_MIN = 700          # en dessous, la photo serait floue sur 1080 px : image sans photo
@@ -102,7 +102,7 @@ def donnees_image(it: dict) -> dict:
 
 
 def creneau_de(quand: dt.datetime) -> str | None:
-    """Créneau (« matin » ou « soir ») d'un passage, d'après l'heure de Paris ; None pour 5 h, 13 h et la nuit."""
+    """Créneau (« matin », « midi » ou « soir ») d'un passage, d'après l'heure de Paris ; None pour 5 h et la nuit."""
     h = quand.astimezone(PARIS).hour
     return next((nom for nom, heures in CRENEAUX.items() if h in heures), None)
 
