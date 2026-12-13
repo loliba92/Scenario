@@ -1,7 +1,7 @@
 {
   "version": 2,
   "meta": {
-    "md_sha256": "e8ffbfc2be99ff76a8799bbdcec9c037454a3ebecff4bec64c1e47aa97a9b219"
+    "md_sha256": "e94dbe7dc0ada9eaf54ff1e4dbf5b65c730a43812999dbba33574afaaad1b237"
   },
   "preambule": "# Sujets prioritaires — Scénario\n\nCe fichier pilote le choix des sujets. **Avant l'auto-sélection**, la routine lit ce fichier :\nelle prend le **premier sujet non coché** de la section qui correspond au **registre du jour**,\nle traite (en gardant le format et les restrictions habituelles), puis **coche la case**.\nSi la section du jour est vide ou tout est coché → elle repasse en **auto-sélection normale**.\n\n**Comment l'utiliser :**\n- L'ordre = l'ordre de priorité (le sujet le plus haut est traité en premier).\n- `- [ ]` = à traiter · `- [x]` = déjà publié (la routine coche toute seule).\n- Ajoute / réordonne / supprime des lignes quand tu veux.\n- Une ligne dans « 🔥 Priorité absolue » passe **avant tout**, quel que soit le jour.\n\n> **Règle d'or — ne jamais l'oublier.** Chaque sujet est une **problématique à issue ouverte**, avec **3 scénarios derrière** (favorable / stable / dégradé). L'accroche peut être courte et percutante pour attraper le lecteur, mais la question posée doit **toujours pouvoir se trancher en trois scénarios chiffrés** — sinon, ce n'est pas un sujet pour Scénario.\n\n**Chaque sujet est un DOSSIER** (depuis le 1er octobre 2026) : sous sa ligne, des commentaires étiquetés donnent son\n`id`, son `contexte` (ce qui se passe, à vérifier), son `rationnel` (pourquoi ce sujet, pourquoi l'issue est ouverte),\nses `mots-clés` (de quoi chercher les articles), ses scénarios en brouillon, ses pistes de sources. Quand tu retiens un\nsujet : recopie son `id` exact dans `sujet.origine_id` du brief, lance tes recherches avec ses mots-clés, et vérifie ses\nfaits (jamais recopiés sans confirmation). `python scripts/edition/sujets.py prochain` affiche le dossier du sujet du jour.\n\n---",
   "sections": [
@@ -730,6 +730,60 @@
         {
           "type": "commentaire",
           "texte": "Registre scindé le 12 août (retour utilisateur) : la géopolitique dure (conflits, diplomatie, États) et l'économie mondiale (marchés, monnaies, dette, matières premières) partageaient jusque-là le même slot du lundi, ce qui tassait deux blocs très différents dans une seule file. L'économie mondiale a sa propre section dimanche (voir plus bas) — la case libérée vient de la fusion des deux jours culture (française + internationale) en un seul, samedi. **Règle de classement pour les sujets à cheval sur les deux** (ex. guerres commerciales, tarifs douaniers) : si l'enjeu central est un rapport de force entre États (qui menace qui, qui négocie quoi) → géopolitique/lundi ; si l'enjeu central est un indicateur chiffré ou un marché (prix, taux, dette, cours) → économie/dimanche. Cas tranchés le 12 août à titre d'exemple : \"Guerre commerciale USA-Chine\" reste ici (framing État contre État, guerre froide) ; \"Droits de douane de Trump\" part en économie (contenu réel = batailles judiciaires et chiffres de recettes tarifaires, pas un rapport de force diplomatique). Les vieilles éditions déjà publiées gardent leur tag d'origine (`geopolitique`), jamais retaggées rétroactivement — voir docs/tags.md."
+        },
+        {
+          "type": "sujet",
+          "id": "geopolitique-la-mort-d-un-chef-chinois-a-new-york-peut-elle",
+          "titre": "La mort d'un chef chinois à New York peut-elle enflammer les relations sino-américaines ?",
+          "question": "Les manifestations mondiales après la mort de Jacky Liang vont-elles provoquer des tensions diplomatiques entre la Chine et les États-Unis, ou rester un mouvement social sans conséquences bilatérales ?",
+          "tag": "Géopolitique",
+          "statut": "a_traiter",
+          "validation": "valide",
+          "contexte": "Le 12 décembre 2026, des milliers de personnes ont manifesté aux États-Unis, en Europe et en Asie pour honorer Jacky Liang, un chef chinois de 42 ans tué dans le métro de New York. Le 13 décembre a été déclaré 'National Jacky Liang Day' par les organisateurs. La famille de Liang est arrivée aux États-Unis, confirmé par Donald Trump. Les réseaux sociaux chinois exigent que les célébrités condamnent l'attaque, sous peine de sanctions économiques.",
+          "rationnel": "La question : les manifestations mondiales après la mort de Jacky Liang vont-elles provoquer des tensions diplomatiques entre la Chine et les États-Unis, ou rester un mouvement social sans conséquences bilatérales ? L'issue est ouverte car la Chine n'a pas encore réagi officiellement, mais les appels au boycott des produits américains et les pressions sur les célébrités chinoises pourraient forcer Pékin à prendre position. L'enjeu pour un lecteur français est de comprendre si cet incident peut dégrader les relations déjà tendues entre les deux puissances, affectant le commerce et la stabilité mondiale.",
+          "angle": null,
+          "a_verifier": "Réaction officielle de la Chine, nombre exact de manifestants, position des célébrités chinoises, mesures prises par les États-Unis.",
+          "mots_cles": [
+            "Jacky Liang",
+            "Liang Jiecai",
+            "New York subway attack",
+            "Chinese chef killed",
+            "National Jacky Liang Day",
+            "protests USA",
+            "China celebrities boycott",
+            "Sino-US tensions"
+          ],
+          "scenarios": {
+            "favorable": "Pékin condamne l'attaque mais appelle au calme, les manifestations s'apaisent et les relations sino-américaines restent stables, sans mesures de rétorsion.",
+            "stable": "La Chine émet une protestation diplomatique, les États-Unis promettent une enquête approfondie, mais les tensions restent contenues, avec des appels au boycott limités.",
+            "degrade": "Pékin impose des sanctions économiques ou des restrictions de visas en représailles, les manifestations s'intensifient, et les relations bilatérales se dégradent significativement."
+          },
+          "echeance": null,
+          "sources": [
+            {
+              "titre": "Euronews — US: Killing of Chinese chef sparks nationwide protests",
+              "url": "https://www.euronews.com/video/2026/12/13/us-killing-of-chinese-chef-sparks-nationwide-protests"
+            },
+            {
+              "titre": "BBC — 'We don't need cowardly public figures': China celebrities urged to condemn killing of New York chef",
+              "url": "https://www.bbc.co.uk/news/articles/c8vg2e9znv1go?at_medium=RSS&at_campaign=rss"
+            },
+            {
+              "titre": "Washington Post — Rallies worldwide honor Jacky Liang, Chinese chef who was killed on N.Y. subway",
+              "url": "https://www.washingtonpost.com/world/2026/12/12/rallies-worldwide-honor-jacky-liang-chinese-chef-who-was-killed-ny-subway/"
+            },
+            {
+              "titre": "The Hindu — Nationwide rallies honor Chinese immigrant killed by youths in brutal NYC subway attack",
+              "url": "https://www.thehindu.com/news/international/nationwide-rallies-honor-chinese-immigrant-killed-by-youths-in-brutal-nyc-subway-attack/article71809005.ece"
+            }
+          ],
+          "origine": "veille",
+          "note": "Origine : flux RSS du 2026-12-13 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 7 média(s) : ABC Australie, BBC, Euronews, Sky News, The Diplomat, The Hindu, Washington Post. Pays : AU, EU, GB, IN, US. Registre de veille : geopolitique. Score de priorité 100/100 (rang 2). Titre d'origine : « Rallies worldwide honor Jacky Liang, Chinese chef who was killed on N.Y. subway ». Articles de départ : https://www.euronews.com/video/2026/12/13/us-killing-of-chinese-chef-sparks-nationwide-protests | https://www.bbc.co.uk/news/articles/c8vg2e9znv1go?at_medium=RSS&at_campaign=rss | https://www.washingtonpost.com/world/2026/12/12/rallies-worldwide-honor-jacky-liang-chinese-chef-who-was-killed-ny-subway/ | https://www.thehindu.com/news/international/nationwide-rallies-honor-chinese-immigrant-killed-by-youths-in-brutal-nyc-subway-attack/article71809005.ece. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+          "donnees": null,
+          "ajoute_le": "2026-12-13",
+          "publie_le": null,
+          "edition": null,
+          "enrichi_le": null
         },
         {
           "type": "sujet",
@@ -4379,6 +4433,60 @@
       "titre": "Actualité & politique française — mercredi",
       "jour": "mercredi",
       "entrees": [
+        {
+          "type": "sujet",
+          "id": "actualite-francaise-l-archeveque-de-paris-nomme-cardinal-quel",
+          "titre": "L'archevêque de Paris nommé cardinal : quel impact sur l'Église de France et le prochain conclave ?",
+          "question": "La nomination de l'archevêque de Paris comme cardinal par le pape Léon XIV va-t-elle renforcer l'influence de l'Église de France au Vatican, ou rester une décision symbolique sans conséquence majeure ?",
+          "tag": "Actu. française",
+          "statut": "a_traiter",
+          "validation": "valide",
+          "contexte": "Le pape Léon XIV a annoncé le 13 décembre 2026 la nomination de sept nouveaux cardinaux, dont l'archevêque de Paris, pour la première fois depuis son élection en mai 2025. La cérémonie d'installation aura lieu le 22 février 2027. Tous les nouveaux cardinaux sont en âge de voter lors d'un futur conclave.",
+          "rationnel": "La question : la nomination de l'archevêque de Paris comme cardinal par le pape Léon XIV va-t-elle renforcer l'influence de l'Église de France au Vatican, ou rester une décision symbolique sans conséquence majeure ? L'issue est ouverte car les sept nouveaux cardinaux, tous jeunes, pourraient peser dans un futur conclave, mais leur influence dépendra des alliances. L'enjeu pour un lecteur français est de savoir si cette nomination change le poids de la France dans l'Église catholique.",
+          "angle": null,
+          "a_verifier": "Nom exact de l'archevêque de Paris, réactions des autres cardinaux, âge exact des nouveaux cardinaux, contexte de la nomination.",
+          "mots_cles": [
+            "Pape Léon XIV",
+            "cardinaux",
+            "archevêque de Paris",
+            "Vatican",
+            "conclave",
+            "Église catholique",
+            "nomination",
+            "22 février 2027"
+          ],
+          "scenarios": {
+            "favorable": "L'archevêque de Paris devient une figure influente au sein du Collège des cardinaux, renforçant la voix française dans les décisions vaticanes.",
+            "stable": "La nomination est bien accueillie mais n'entraîne pas de changement notable dans l'influence française, les cardinaux restant divisés.",
+            "degrade": "La nomination suscite des controverses internes, affaiblissant la position de l'archevêque et limitant son impact."
+          },
+          "echeance": null,
+          "sources": [
+            {
+              "titre": "Deutsche Welle — Pope Leo XIV appoints 7 new cardinals in first papal picks",
+              "url": "https://www.dw.com/en/pope-leo-xiv-appoints-7-new-cardinals-in-first-papal-picks/a-80212320?maca=en-rss-en-all-1573-rdf"
+            },
+            {
+              "titre": "South China Morning Post — Pope Leo to appoint first 7 cardinals of his papacy, including New York archbishop",
+              "url": "https://www.scmp.com/news/world/europe/article/3377904/pope-leo-appoint-first-7-cardinals-his-papacy-including-new-york-archbishop"
+            },
+            {
+              "titre": "Straits Times — Pope Leo to appoint first seven cardinals of his papacy, including New York archbishop",
+              "url": "https://www.straitstimes.com/world/europe/pope-leo-to-appoint-first-seven-cardinals-of-his-papacy-including-new-york-archbishop"
+            },
+            {
+              "titre": "The Hindu — Pope Leo XIV announces his first new cardinals, adding 7 new 'princes' of the church",
+              "url": "https://www.thehindu.com/news/international/pope-leo-xiv-announces-his-first-new-cardinals-adding-7-new-princes-of-the-church/article71810970.ece"
+            }
+          ],
+          "origine": "veille",
+          "note": "Origine : flux RSS du 2026-12-13 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 11 média(s) : 20 Minutes, BFM TV, Deutsche Welle, France 24, France Info, Le Monde, RFI, South China Morning Post. Pays : CA, DE, FR, HK, IN, SG. Registre de veille : france. Score de priorité 80/100 (rang 11). Titre d'origine : « \"Une profonde reconnaissance\": l'archevêque de Paris \"surpris\" d'être nommé cardinal par le pape Léon XIV ». Articles de départ : https://www.dw.com/en/pope-leo-xiv-appoints-7-new-cardinals-in-first-papal-picks/a-80212320?maca=en-rss-en-all-1573-rdf | https://www.scmp.com/news/world/europe/article/3377904/pope-leo-appoint-first-7-cardinals-his-papacy-including-new-york-archbishop | https://www.straitstimes.com/world/europe/pope-leo-to-appoint-first-seven-cardinals-of-his-papacy-including-new-york-archbishop | https://www.thehindu.com/news/international/pope-leo-xiv-announces-his-first-new-cardinals-adding-7-new-princes-of-the-church/article71810970.ece. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+          "donnees": null,
+          "ajoute_le": "2026-12-13",
+          "publie_le": null,
+          "edition": null,
+          "enrichi_le": null
+        },
         {
           "type": "sujet",
           "id": "actualite-francaise-le-ralliement-des-ecologistes-a-melenchon-peut",
