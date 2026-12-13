@@ -51,7 +51,7 @@ SECTIONS = {
     # Pas de « grand futur » (décision du 30 novembre 2026) : le mardi prend un sujet de ces registres, en rotation
     # (sujets.MARDI_ROTATION), après les suggestions de lecteurs.
 }
-CANDIDATS_A_EXAMINER = 40        # meilleurs sujets du classement global dont le modèle écrit le dossier
+CANDIDATS_A_EXAMINER = 60        # meilleurs sujets du classement global dont le modèle écrit le dossier (40 jusqu'au 13 décembre : Miss France, 41e, était restée dehors)
 MAX_AJOUTS_PAR_REGISTRE = 2      # sujets ajoutés au plus par passage et par domaine
 STOCK_MAX_PAR_SECTION = 8        # au-delà, la section a assez de sujets en attente
 MAX_PAR_THEME = 2                # éditions des 14 jours + sujets en attente, par thème
