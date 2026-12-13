@@ -977,6 +977,24 @@ class DoublonsTest(unittest.TestCase):
         self.assertEqual(len(a1["medias"]), 14 + 9 - 0)       # médias réunis, « Libération » compté une fois
         self.assertEqual([i["id"] for i in a.actualites_uniques(d)], ["k1"])
 
+    def test_la_fiche_gardee_prend_la_date_la_plus_recente_de_ses_doublons(self):
+        """Une explosion reprise le lendemain reste l'actualité du jour (la fiche gardée, plus ancienne, ne doit pas la ranger dans « hier »)."""
+        veille = self.fiche("k1", "Explosion dans une usine d'explosifs en Serbie : plusieurs morts", ["m"] * 20, jour="2026-12-12")
+        jour = self.fiche("k2", "Serbie : 11 morts dans l'explosion d'une usine d'explosifs", ["n"] * 5, jour="2026-12-13")
+        d = {"genere_le": "2026-12-13", "sources": {}, "jours": {"2026-12-12": [veille], "2026-12-13": [jour]}}
+        a.regrouper_doublons(d, appel=lambda p: {"groupes": [["k1", "k2"]]}, journal=lambda *_: None)
+        self.assertEqual(veille["date"], "2026-12-13")
+        self.assertEqual(veille["recent"], "2026-12-13T08:00:00Z")
+        self.assertEqual(jour["date"], "2026-12-13")
+
+    def test_remonter_dates_repare_les_doublons_deja_fusionnes(self):
+        veille = self.fiche("k1", "Explosion en Serbie", ["m"] * 20, jour="2026-12-12")
+        jour = self.fiche("k2", "Serbie : 11 morts", ["n"] * 5, jour="2026-12-13", doublon_de="k1")
+        d = {"genere_le": "2026-12-13", "sources": {}, "jours": {"2026-12-12": [veille], "2026-12-13": [jour]}}
+        self.assertEqual(a.remonter_dates_doublons(d), 1)
+        self.assertEqual(veille["date"], "2026-12-13")
+        self.assertEqual(a.remonter_dates_doublons(d), 0)          # idempotent
+
     def test_le_controle_complet_verifie_coherence_et_doublons_puis_recalcule_la_une(self):
         faux = self.fiche("faux", "L'AfD au pouvoir en Saxe-Anhalt", ["m"] * 20)
         faux["en_clair"] = "Lecornu engage le 49.3."
