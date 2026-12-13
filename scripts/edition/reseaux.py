@@ -155,6 +155,66 @@ def generer_images(donnees: dict, generer=None, etat: dict | None = None, crenea
     return sortie
 
 
+FEED_EDITION = ROOT / "feed.xml"
+PHOTOS_EDITION = ROOT / "assets" / "social" / "topic-images"
+RUBRIQUE_EDITION = "Scénario du jour"
+MENTION_ACTUALITES = "📰 Les dernières actualités sont sur Scénario."
+
+
+def lire_edition(feed: Path = FEED_EDITION) -> dict | None:
+    """Dernière édition publiée dans feed.xml : titre, question posée, lien, date. None si le flux est illisible."""
+    try:
+        import xml.etree.ElementTree as ET
+        item = ET.parse(feed).getroot().find("channel/item")
+        guid = item.findtext("guid") or ""
+        jour = guid.removeprefix("scenario-")
+        dt.date.fromisoformat(jour)
+        return {"jour": jour, "titre": (item.findtext("title") or "").strip(), "question": (item.findtext("comments") or "").strip(),
+                "lien": (item.findtext("link") or a.URL).strip(), "quand": email.utils.parsedate_to_datetime(item.findtext("pubDate"))}
+    except Exception as err:  # noqa: BLE001 — jamais bloquant : le flux garde ses actualités
+        print(f"[reseaux] édition du jour ignorée ({type(err).__name__})")
+        return None
+
+
+def donnees_image_edition(ed: dict) -> tuple[dict, Path | None]:
+    """Mêmes données qu'une actualité (même gabarit, même écriture) : rubrique « Scénario du jour », étiquette dorée, titre."""
+    photo, credit = PHOTOS_EDITION / f"{ed['jour']}.jpg", ""
+    try:
+        credit = json.loads((PHOTOS_EDITION / f"{ed['jour']}.json").read_text(encoding="utf-8")).get("photographer") or ""
+    except (OSError, ValueError):
+        pass
+    if not photo.exists():
+        photo = None
+    return ({"title": ed["titre"], "rubrique": RUBRIQUE_EDITION, "tag": "Le futur en 3 scénarios",
+             "credit": f"{credit} / Pexels" if credit else "Pexels"}, photo)
+
+
+def ajouter_edition(etat: dict, jour: str, generer=None, feed: Path = FEED_EDITION) -> Path | None:
+    """Ajoute l'édition du jour au flux des réseaux (une seule fois), avec son image au même format que les actualités.
+    Elle garde l'heure de sa publication (6 h) : elle passe donc avant les actualités du matin. Renvoie le fichier image ajouté, ou None."""
+    ed = lire_edition(feed)
+    if not ed or ed["jour"] != jour or not ed["titre"]:
+        return None
+    fichier = DOSSIER / f"{jour}-scenario-du-jour.jpg"
+    if fichier.name in etat:
+        return None
+    if not fichier.exists():
+        if generer is None:
+            sys.path.insert(0, str(ROOT / "scripts" / "social"))
+            import generate_actualite_image as g
+            generer = g.generer
+        d, photo = donnees_image_edition(ed)
+        DOSSIER.mkdir(parents=True, exist_ok=True)
+        try:
+            generer(d, fichier, photo)
+        except Exception as err:  # noqa: BLE001
+            print(f"[reseaux] image de l'édition non produite ({type(err).__name__})")
+            return None
+    etat[fichier.name] = {"id": f"edition-{jour}", "jour": jour, "vu": ed["quand"].isoformat(), "creneau": "edition",
+                          "titre": ed["titre"], "texte": ed["question"], "categorie": RUBRIQUE_EDITION, "lien": ed["lien"], "urls": []}
+    return fichier
+
+
 def charger_etat(chemin: Path = ETAT) -> dict:
     try:
         return json.loads(chemin.read_text(encoding="utf-8"))
@@ -193,6 +253,8 @@ def rendre_flux(etat: dict, par_id: dict[str, dict]) -> str:
         if not fiche or not fichier.exists():
             continue
         titre, texte = fiche["titre"], fiche.get("texte", "")
+        if fiche.get("categorie") != RUBRIQUE_EDITION:          # une actualité : on annonce que le site en publie désormais
+            texte = f"{texte}\n\n{MENTION_ACTUALITES}".strip()
         url_image = f"{diff.SITE}assets/social/actualite/{nom}"
         quand = dt.datetime.fromisoformat(e["vu"])
         items.append(
@@ -222,11 +284,12 @@ def main(donnees: dict | None = None, generer=None, creneau_force: str | None = 
     creneau = creneau_force or creneau_de(quand)
     images = generer_images(donnees, generer, etat, creneau) if creneau else []
     etat = mettre_a_jour_etat(etat, images, quand, creneau)
+    ajoutee = ajouter_edition(etat, a.date_iso(donnees["genere_le"]).isoformat(), generer)
     par_id = {it["id"]: it for j in donnees["jours"].values() for it in j}
     ETAT.parent.mkdir(parents=True, exist_ok=True)
     ETAT.write_text(json.dumps(etat, ensure_ascii=False, indent=1, sort_keys=True) + "\n", encoding="utf-8")
     FLUX.write_text(rendre_flux(etat, par_id), encoding="utf-8")
-    print(f"Écrit : feed-reseaux.xml ({len(images)} actualité(s) ajoutée(s), créneau : {creneau or 'aucun, rien à ajouter'})")
+    print(f"Écrit : feed-reseaux.xml ({len(images)} actualité(s) ajoutée(s){", plus l'édition du jour" if ajoutee else ""}, créneau : {creneau or 'aucun, rien à ajouter'})")
     return 0
 
 
