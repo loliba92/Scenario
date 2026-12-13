@@ -1039,7 +1039,31 @@ def absorber(gardee: dict, it: dict) -> None:
     vus = {l.get("url") for l in gardee.get("liens") or []}
     gardee["liens"] = ((gardee.get("liens") or []) + [l for l in it.get("liens") or [] if l.get("url") not in vus])[:MAX_LIENS]
     gardee["note"] = max(gardee.get("note") or 0, it.get("note") or 0) or gardee.get("note")
+    _rafraichir_date(gardee, it)
     it["doublon_de"] = gardee["id"]
+
+
+def _rafraichir_date(gardee: dict, it: dict) -> None:
+    """Le même événement reste d'actualité tant qu'un article récent en parle : la fiche gardée prend la date (et l'heure) la plus récente
+    de ses doublons. Sans cela, l'événement du jour passerait pour celui de la veille et sortirait des « 9 du jour »."""
+    if (it.get("date") or "") > (gardee.get("date") or ""):
+        gardee["date"] = it["date"]
+    if (it.get("recent") or "") > (gardee.get("recent") or ""):
+        gardee["recent"] = it["recent"]
+
+
+def remonter_dates_doublons(donnees: dict) -> int:
+    """Repasse sur les doublons déjà fusionnés (tous jours confondus) et rend à chaque fiche gardée la date la plus récente. Renvoie le nombre de fiches mises à jour."""
+    par_id = {it["id"]: it for j in donnees.get("jours", {}) for it in donnees["jours"][j] if not it.get("doublon_de")}
+    n = 0
+    for j in donnees.get("jours", {}):
+        for it in donnees["jours"][j]:
+            cible = par_id.get(it.get("doublon_de") or "")
+            if cible is not None and cible is not it:
+                avant = (cible.get("date"), cible.get("recent"))
+                _rafraichir_date(cible, it)
+                n += (cible.get("date"), cible.get("recent")) != avant
+    return n
 
 
 def controler_actualite(donnees: dict, appel=None, appel_explication=None, appel_verif=None, journal=print) -> dict:
@@ -1049,6 +1073,7 @@ def controler_actualite(donnees: dict, appel=None, appel_explication=None, appel
     puis « À la une » est recalculée sans les fiches écartées ni les doublons. Renvoie un bilan ; ne lève jamais."""
     bilan = relire_coherence(donnees, appel=appel, appel_explication=appel_explication, appel_verif=appel_verif, journal=journal)
     bilan["doublons"] = regrouper_doublons(donnees, appel=appel, journal=journal)
+    remonter_dates_doublons(donnees)
     marquer_importance(donnees["jours"].get(donnees["genere_le"], []), une_forcee())
     journal(f"Contrôle de l'actualité : {bilan['relues']} fiche(s) relue(s), {bilan['corrigees']} corrigée(s), "
             f"{len(bilan['ecartees'])} écartée(s), {bilan['doublons']} doublon(s) fusionné(s)")
