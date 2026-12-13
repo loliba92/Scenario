@@ -1,7 +1,7 @@
 {
   "version": 2,
   "meta": {
-    "md_sha256": "2584e4cb58e81c65c24ea797763637ab8cd8ea0a45ed6e2b0ba2941be6918701"
+    "md_sha256": "30aa50138559057ddc88d44a40a8337983eedb709f1ea40e54e30c38accdad48"
   },
   "preambule": "# Sujets prioritaires — Scénario\n\nCe fichier pilote le choix des sujets. **Avant l'auto-sélection**, la routine lit ce fichier :\nelle prend le **premier sujet non coché** de la section qui correspond au **registre du jour**,\nle traite (en gardant le format et les restrictions habituelles), puis **coche la case**.\nSi la section du jour est vide ou tout est coché → elle repasse en **auto-sélection normale**.\n\n**Comment l'utiliser :**\n- L'ordre = l'ordre de priorité (le sujet le plus haut est traité en premier).\n- `- [ ]` = à traiter · `- [x]` = déjà publié (la routine coche toute seule).\n- Ajoute / réordonne / supprime des lignes quand tu veux.\n- Une ligne dans « 🔥 Priorité absolue » passe **avant tout**, quel que soit le jour.\n\n> **Règle d'or — ne jamais l'oublier.** Chaque sujet est une **problématique à issue ouverte**, avec **3 scénarios derrière** (favorable / stable / dégradé). L'accroche peut être courte et percutante pour attraper le lecteur, mais la question posée doit **toujours pouvoir se trancher en trois scénarios chiffrés** — sinon, ce n'est pas un sujet pour Scénario.\n\n**Chaque sujet est un DOSSIER** (depuis le 1er octobre 2026) : sous sa ligne, des commentaires étiquetés donnent son\n`id`, son `contexte` (ce qui se passe, à vérifier), son `rationnel` (pourquoi ce sujet, pourquoi l'issue est ouverte),\nses `mots-clés` (de quoi chercher les articles), ses scénarios en brouillon, ses pistes de sources. Quand tu retiens un\nsujet : recopie son `id` exact dans `sujet.origine_id` du brief, lance tes recherches avec ses mots-clés, et vérifie ses\nfaits (jamais recopiés sans confirmation). `python scripts/edition/sujets.py prochain` affiche le dossier du sujet du jour.\n\n---",
   "sections": [
@@ -730,6 +730,110 @@
         {
           "type": "commentaire",
           "texte": "Registre scindé le 12 août (retour utilisateur) : la géopolitique dure (conflits, diplomatie, États) et l'économie mondiale (marchés, monnaies, dette, matières premières) partageaient jusque-là le même slot du lundi, ce qui tassait deux blocs très différents dans une seule file. L'économie mondiale a sa propre section dimanche (voir plus bas) — la case libérée vient de la fusion des deux jours culture (française + internationale) en un seul, samedi. **Règle de classement pour les sujets à cheval sur les deux** (ex. guerres commerciales, tarifs douaniers) : si l'enjeu central est un rapport de force entre États (qui menace qui, qui négocie quoi) → géopolitique/lundi ; si l'enjeu central est un indicateur chiffré ou un marché (prix, taux, dette, cours) → économie/dimanche. Cas tranchés le 12 août à titre d'exemple : \"Guerre commerciale USA-Chine\" reste ici (framing État contre État, guerre froide) ; \"Droits de douane de Trump\" part en économie (contenu réel = batailles judiciaires et chiffres de recettes tarifaires, pas un rapport de force diplomatique). Les vieilles éditions déjà publiées gardent leur tag d'origine (`geopolitique`), jamais retaggées rétroactivement — voir docs/tags.md."
+        },
+        {
+          "type": "sujet",
+          "id": "geopolitique-le-hezbollah-manifeste-au-liban-contre-le",
+          "titre": "Le Hezbollah manifeste au Liban contre le pouvoir : le pays peut-il sombrer dans une nouvelle guerre civile ?",
+          "question": "La mobilisation du Hezbollah contre le gouvernement libanais, avec des affrontements à Beyrouth, peut-elle déstabiliser le pays et mener à un conflit interne d'ici 2027 ?",
+          "tag": "Géopolitique",
+          "statut": "a_traiter",
+          "validation": "valide",
+          "contexte": "Depuis le 12 décembre 2026, le Hezbollah mène des manifestations contre le gouvernement libanais après que treize de ses membres aient été renvoyés devant la Cour de justice pour avoir acheminé clandestinement des explosifs. Des affrontements violents ont eu lieu à Beyrouth, près du Grand Sérail, siège du gouvernement. Le Hezbollah, qui dispose d'une milice armée, conteste la légitimité du pouvoir en place. Le Liban est déjà affaibli par une crise économique et politique depuis 2019.",
+          "rationnel": "La question : la mobilisation du Hezbollah contre le gouvernement libanais, avec des affrontements à Beyrouth, peut-elle déstabiliser le pays et mener à un conflit interne d'ici 2027 ? L'issue est ouverte car le Hezbollah, soutenu par l'Iran, conteste la décision de renvoyer treize de ses membres devant la justice, tandis que le gouvernement libanais, affaibli, tente de maintenir l'ordre. L'enjeu pour un lecteur français est de savoir si le Liban, déjà en crise économique et politique, peut éviter une nouvelle guerre civile qui aurait des répercussions sur la stabilité régionale et les flux migratoires vers l'Europe.",
+          "angle": null,
+          "a_verifier": "Vérifier le nombre exact de manifestants et de blessés lors des affrontements. Confirmer les charges exactes contre les treize membres du Hezbollah. Vérifier la position de l'armée libanaise et des autres factions politiques.",
+          "mots_cles": [
+            "Hezbollah Liban",
+            "manifestations Beyrouth 2026",
+            "affrontements Grand Sérail",
+            "crise politique Liban",
+            "treize membres Hezbollah justice",
+            "explosifs clandestins Liban"
+          ],
+          "scenarios": {
+            "favorable": "Le gouvernement libanais et le Hezbollah parviennent à un compromis, les manifestations s'apaisent et la justice suit son cours sans escalade.",
+            "stable": "Les tensions restent élevées mais sans guerre ouverte, le Hezbollah maintient sa pression tout en évitant un affrontement direct, et le pays reste bloqué.",
+            "degrade": "Les affrontements s'intensifient, le Hezbollah utilise sa milice pour prendre le contrôle de parties de Beyrouth, plongeant le Liban dans une nouvelle guerre civile."
+          },
+          "echeance": null,
+          "sources": [
+            {
+              "titre": "Le Monde — Au Liban, le Hezbollah manifeste contre le pouvoir hors de ses bastions",
+              "url": "https://www.lemonde.fr/international/article/2026/12/11/au-liban-le-hezbollah-manifeste-contre-le-pouvoir-hors-de-ses-bastions_6820707_3210.html"
+            },
+            {
+              "titre": "RFI — Liban: la mobilisation du Hezbollah contre le pouvoir s'étend, violents affrontements à Beyrouth",
+              "url": "https://www.rfi.fr/fr/moyen-orient/20261213-liban-la-mobilisation-du-hezbollah-contre-le-pouvoir-s-%C3%A9tend-violents-affrontements-%C3%A0-beyrouth"
+            },
+            {
+              "titre": "IRIS — Les manifestations du Hezbollah mettent à l’épreuve l’État libanais",
+              "url": "https://www.iris-france.org/les-manifestations-du-hezbollah-mettent-a-lepreuve-letat-libanais/"
+            },
+            {
+              "titre": "Nations unies (en) — DR Congo: Ebola cases top 13,000 as fighting hampers response",
+              "url": "https://news.un.org/feed/view/en/story/2026/12/1168991"
+            }
+          ],
+          "origine": "veille",
+          "note": "Origine : flux RSS du 2026-12-13 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 5 média(s) : Daily Maverick, IRIS, Le Monde, Nations unies, RFI. Pays : FR, INT, ZA. Registre de veille : geopolitique. Score de priorité 84/100 (rang 22). Titre d'origine : « Liban: la mobilisation du Hezbollah contre le pouvoir s'étend, violents affrontements à Beyrouth ». Articles de départ : https://www.lemonde.fr/international/article/2026/12/11/au-liban-le-hezbollah-manifeste-contre-le-pouvoir-hors-de-ses-bastions_6820707_3210.html | https://www.rfi.fr/fr/moyen-orient/20261213-liban-la-mobilisation-du-hezbollah-contre-le-pouvoir-s-%C3%A9tend-violents-affrontements-%C3%A0-beyrouth | https://www.iris-france.org/les-manifestations-du-hezbollah-mettent-a-lepreuve-letat-libanais/ | https://news.un.org/feed/view/en/story/2026/12/1168991. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+          "donnees": null,
+          "ajoute_le": "2026-12-13",
+          "publie_le": null,
+          "edition": null,
+          "enrichi_le": null
+        },
+        {
+          "type": "sujet",
+          "id": "geopolitique-lana-nusseibeh-peut-elle-devenir-secretaire",
+          "titre": "Lana Nusseibeh peut-elle devenir secrétaire générale de l'ONU malgré les critiques sur son rôle dans la guerre au Soudan ?",
+          "question": "La candidature de Lana Nusseibeh au poste de secrétaire général de l'ONU peut-elle aboutir d'ici fin 2027, malgré les controverses sur le rôle des Émirats arabes unis dans la guerre au Soudan ?",
+          "tag": "Géopolitique",
+          "statut": "a_traiter",
+          "validation": "valide",
+          "contexte": "Lana Nusseibeh, diplomate émiratie, est candidate pour succéder à António Guterres au poste de secrétaire général de l'ONU. Les Émirats arabes unis sont impliqués dans la guerre au Soudan, où ils sont accusés de soutenir les Forces de soutien rapide (RSF) dans le conflit qui a débuté en avril 2023. Des articles de Jacobin et Libération critiquent Nusseibeh pour avoir blanchi des crimes de guerre. La campagne pour le poste de secrétaire général se déroule dans un contexte de tensions géopolitiques, avec des échéances électorales à l'ONU en 2027.",
+          "rationnel": "La question : la candidature de Lana Nusseibeh au poste de secrétaire général de l'ONU peut-elle aboutir d'ici fin 2027, malgré les controverses sur le rôle des Émirats arabes unis dans la guerre au Soudan ? L'issue est ouverte car Nusseibeh bénéficie du soutien des Émirats et d'une campagne active, mais son bilan en matière de droits humains et le rôle des Émirats dans le conflit soudanais pourraient faire échouer sa candidature face à l'opposition de certains États membres. L'enjeu pour un lecteur français est de comprendre si l'ONU peut maintenir sa crédibilité en nommant une diplomate issue d'un pays accusé de complicité dans des crimes de guerre, ce qui affecte la perception de l'institution multilatérale.",
+          "angle": null,
+          "a_verifier": "Vérifier les dates exactes de l'élection du secrétaire général de l'ONU (prévue pour 2027). Confirmer les accusations précises contre les Émirats arabes unis dans la guerre au Soudan. Vérifier le nombre de votes nécessaires et les positions des membres du Conseil de sécurité.",
+          "mots_cles": [
+            "Lana Nusseibeh",
+            "secrétaire général ONU",
+            "Émirats arabes unis Soudan",
+            "guerre au Soudan",
+            "candidature ONU 2027",
+            "crimes de guerre Émirats"
+          ],
+          "scenarios": {
+            "favorable": "Nusseibeh obtient le poste grâce au lobbying des Émirats et au soutien de pays non alignés, malgré les critiques. L'ONU adopte une ligne plus pragmatique, mais sa crédibilité est entamée.",
+            "stable": "Nusseibeh reste candidate mais ne parvient pas à obtenir une majorité claire, et le processus de sélection est prolongé ou un compromis est trouvé avec un autre candidat.",
+            "degrade": "Sa candidature est rejetée en raison des preuves de complicité des Émirats dans la guerre au Soudan, et un autre candidat est élu, renforçant les divisions à l'ONU."
+          },
+          "echeance": null,
+          "sources": [
+            {
+              "titre": "Libération — ONU : l’ascension de Lana Nusseibeh, candidate controversée au poste de secrétaire générale",
+              "url": "https://www.liberation.fr/international/moyen-orient/onu-lascension-de-lana-nusseibeh-candidate-controversee-au-poste-de-secretaire-generale-20261210_LS4K634IYBFWPP5S5XAGZ2VIKY/"
+            },
+            {
+              "titre": "Jacobin — Lana Nusseibeh Would Be a Disastrous UN Secretary-General",
+              "url": "https://jacobin.com/2026/12/nusseibeh-un-secretary-general-war-crimes"
+            },
+            {
+              "titre": "The Interpreter (Lowy) — Bougainville independence: PNG parliament says no, Marape says not yet",
+              "url": "https://www.lowyinstitute.org/the-interpreter/bougainville-independence-parliament-says-no-marape-says-not-yet"
+            },
+            {
+              "titre": "The Diplomat — Why Was Bougainville’s Bid for Independence Rejected by the PNG Parliament?",
+              "url": "https://thediplomat.com/2026/12/why-was-bougainvilles-bid-for-independence-rejected-by-the-png-parliament/"
+            }
+          ],
+          "origine": "veille",
+          "note": "Origine : flux RSS du 2026-12-13 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 4 média(s) : Jacobin, Libération, The Diplomat, The Interpreter. Pays : AU, FR, US. Registre de veille : geopolitique. Score de priorité 84/100 (rang 20). Titre d'origine : « ONU : l’ascension de Lana Nusseibeh, candidate controversée au poste de secrétaire générale ». Articles de départ : https://www.liberation.fr/international/moyen-orient/onu-lascension-de-lana-nusseibeh-candidate-controversee-au-poste-de-secretaire-generale-20261210_LS4K634IYBFWPP5S5XAGZ2VIKY/ | https://jacobin.com/2026/12/nusseibeh-un-secretary-general-war-crimes | https://www.lowyinstitute.org/the-interpreter/bougainville-independence-parliament-says-no-marape-says-not-yet | https://thediplomat.com/2026/12/why-was-bougainvilles-bid-for-independence-rejected-by-the-png-parliament/. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+          "donnees": null,
+          "ajoute_le": "2026-12-13",
+          "publie_le": null,
+          "edition": null,
+          "enrichi_le": null
         },
         {
           "type": "sujet",
