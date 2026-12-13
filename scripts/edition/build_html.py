@@ -1387,7 +1387,7 @@ def build_dernier_scenario(article, theme_link_base=None):
 
 
 def build_duo(bloc_actualite, bloc_signaux):
-    """Accueil FR : « L'actualité » et « Calendrier des signaux » côte à côte sur ordinateur, l'un sous l'autre sur téléphone.
+    """Accueil FR : « L'actualité » et « Calendrier des signaux » l'un sous l'autre (actualité d'abord, signaux dessous).
     Chaque encadré garde ses repères : ses scripts le remplacent sur place (actualite_diffusion.py, a_venir/accueil.py)."""
     gauche = bloc_actualite or "<!-- actualite:start -->\n<!-- actualite:end -->"
     droite = bloc_signaux or "<!-- a-venir:start -->\n<!-- a-venir:end -->"
@@ -1714,10 +1714,10 @@ def assemble_home_page(shell, date_str, edition_number, repo_root, today_entry=N
         except Exception as e:  # noqa: BLE001
             print(f"[build_html] bloc « éditions du mois » ignoré : {e}", file=sys.stderr)
 
-    # Ordre : FR éditorial = dernier scénario, actualité | signaux, aussi aujourd'hui, scénarios précédents, puis la présentation
-    # (matières, le projet) ; EN = ancien ordre.
+    # Ordre : FR éditorial = scénario du jour, actualité | signaux, thèmes du moment, matières, aussi aujourd'hui, scénarios précédents
+    # (demande du propriétaire du 13 décembre) ; EN = ancien ordre.
     if editorial:
-        milieu = "\n\n".join(x for x in (build_home_h1(), featured, themes_home, build_home_matieres(), dernier_suivi, also_today, cards) if x)
+        milieu = "\n\n".join(x for x in (build_home_h1(), featured, dernier_suivi, themes_home, build_home_matieres(), also_today, cards) if x)
         style_block = injecter_css_accueil(shell["style_block"])
     else:
         milieu = "\n\n".join(x for x in (featured, dernier_suivi, hero, also_today, cards) if x)
