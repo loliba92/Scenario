@@ -192,6 +192,7 @@ liste à la main (seul l'ordre/l'ajout automatique compte), sauf pour rayer
 un sujet devenu manifestement sans suite (voir marche à suivre dans
 `docs/ARCHITECTURE.md`).
 
+- 13.12.2026 — [À qui appartient la performance d'un athlète ?](../archives/2026-12-13.html)
 - 12.12.2026 — [Budget culture 2027 : le spectacle vivant au bord de la rupture ?](../archives/2026-12-12.html)
 - 11.12.2026 — [Cyberattaques contre les systèmes de chômage américains](../archives/2026-12-11.html)
 - 10.12.2026 — [Extrêmes météo été 2026 : l'UE va-t-elle payer 112 milliards d'euros ?](../archives/2026-12-10.html)
