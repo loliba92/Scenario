@@ -1,24 +1,15 @@
 {
  "version": 2,
- "genere_le": "2026-12-12",
+ "genere_le": "2026-12-13",
  "sources": {
   "configurees": 246,
   "en_panne": [
    "ESPN",
-   "Google News — France",
-   "Google News — divertissement",
-   "Google News — économie"
+   "Inserm"
   ],
-  "articles_lus": 5168
+  "articles_lus": 5138
  },
  "prochains_sujets": [
-  {
-   "date": "2026-12-12",
-   "jour": "samedi",
-   "section": "culture",
-   "titre": "Peut-on encore faire l'expérience d'une œuvre sans savoir qu'elle en est une ?",
-   "origine": "ancien"
-  },
   {
    "date": "2026-12-13",
    "jour": "dimanche",
@@ -30,7 +21,7 @@
    "date": "2026-12-14",
    "jour": "lundi",
    "section": "geopolitique",
-   "titre": "Poutine accepte des trêves en Ukraine pour les fêtes : une paix durable ou une simple pause ?",
+   "titre": "Fusillade dans une mosquée à Milwaukee : les violences antimusulmanes vont-elles s'aggraver aux États-Unis ?",
    "origine": "flux"
   },
   {
@@ -44,14 +35,14 @@
    "date": "2026-12-16",
    "jour": "mercredi",
    "section": "actualite_francaise",
-   "titre": "La condamnation de Sébastien Delogu peut-elle lui coûter son siège de député ?",
+   "titre": "La Belgique sans gouvernement : le Premier ministre démissionne, quel avenir pour le pays ?",
    "origine": "flux"
   },
   {
    "date": "2026-12-17",
    "jour": "jeudi",
    "section": "economie",
-   "titre": "L'Europe peut-elle sécuriser son approvisionnement en nickel sans dépendre de la Chine via l'Indonésie ?",
+   "titre": "L'accord de libre-échange Canada-Inde va-t-il transformer les échanges entre les deux pays ?",
    "origine": "flux"
   },
   {
@@ -60,9 +51,1489 @@
    "section": "sciences",
    "titre": "Le réchauffement dépasse 2°C pour la première fois : peut-on encore limiter la hausse ?",
    "origine": "flux"
+  },
+  {
+   "date": "2026-12-19",
+   "jour": "samedi",
+   "section": "culture",
+   "titre": "Peut-on encore faire l'expérience d'une œuvre sans savoir qu'elle en est une ?",
+   "origine": "ancien"
   }
  ],
  "jours": {
+  "2026-12-13": [
+   {
+    "id": "en-allemagne-des-dizaines-de-milliers-de-personnes-manifeste",
+    "titre": "En Allemagne, des dizaines de milliers de personnes manifestent contre l’arrivée au pouvoir de l’AfD en Saxe-Anhalt",
+    "domaine": "international",
+    "score": 100.0,
+    "medias": [
+     "Euronews",
+     "France 24",
+     "France Info",
+     "Le Monde",
+     "New York Times",
+     "RFI",
+     "RTBF",
+     "RTS",
+     "The Conversation"
+    ],
+    "liens": [
+     {
+      "source": "Le Monde",
+      "url": "https://www.lemonde.fr/international/article/2026/12/12/en-allemagne-des-dizaines-de-milliers-de-personnes-manifestent-contre-l-arrivee-au-pouvoir-de-l-afd-en-saxe-anhalt_6821195_3210.html",
+      "titre": "En Allemagne, des dizaines de milliers de personnes manifestent contre l’arrivée au pouvoir de l’AfD en Saxe-Anhalt"
+     }
+    ],
+    "extraits": [
+     "Pendant sa campagne, Ulrich Siegmund, élu mardi élu à la tête du Land, a promis de multiplier les expulsions d’étrangers, d’instaurer des « patrouilles citoyennes » en plus de la police, de réduire la place du passé nazi"
+    ],
+    "contexte": "",
+    "recent": "2026-12-13T03:57:33+00:00",
+    "date": "2026-12-13",
+    "couverture": {
+     "etat": "non",
+     "raison": "stock"
+    },
+    "note": 3,
+    "image": "https://img.lemde.fr/2026/12/12/837/0/6811/3405/644/322/60/0/ba140e3_ftp-1-w3wtwqdljamb-21b54e329fb74156ac88fda2af58050c-0-ce4341ac60e24310b1300924d27478cf.jpg",
+    "image_source": "Le Monde",
+    "importance": "haute",
+    "une": false,
+    "titre_fr": "En Allemagne, des dizaines de milliers de personnes manifestent contre l’arrivée au pouvoir de l’AfD",
+    "en_clair": "Des dizaines de milliers de personnes manifestent en Allemagne contre l’arrivée au pouvoir du parti AfD dans un Land. Ces protestations montrent la vive opposition d’une partie de la population à la ligne politique du nouveau dirigeant régional.",
+    "matiere_modele": "politique-institutions",
+    "coherence": "467a57dd3377",
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "importance": 36
+    },
+    "theme_v": 3,
+    "theme": "Extrême droite en Europe",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "le-canada-et-l-inde-ont-conclu-les-negociations-sur-un-accor",
+    "titre": "Le Canada et l’Inde ont conclu les négociations sur un accord de libre-échange",
+    "domaine": "economie-entreprises",
+    "score": 100.0,
+    "medias": [
+     "BBC",
+     "Foreign Policy",
+     "Japan Times",
+     "Le Devoir",
+     "Le Monde",
+     "RTS",
+     "Radio-Canada",
+     "The Hindu",
+     "Times of India"
+    ],
+    "liens": [
+     {
+      "source": "Le Monde",
+      "url": "https://www.lemonde.fr/international/article/2026/12/12/mark-carney-recoit-narendra-modi-pour-parachever-la-reconciliation-entre-le-canada-et-l-inde-apres-une-grave-crise-diplomatique_6821132_3210.html",
+      "titre": "Mark Carney reçoit Narendra Modi pour parachever la réconciliation entre le Canada et l’Inde après une grave crise diplomatique"
+     }
+    ],
+    "extraits": [
+     "Les deux dirigeants doivent signer un accord de libre-échange au terme de mois de négociations. Les relations s’étaient détériorées en 2023 lorsque Ottawa avait accusé New Delhi d’avoir orchestré le meurtre à Vancouver d"
+    ],
+    "contexte": "Le 13 décembre 2026, le Premier ministre canadien Mark Carney a reçu son homologue indien Narendra Modi à Ottawa pour signer un accord de libre-échange.",
+    "recent": "2026-12-13T03:31:59+00:00",
+    "date": "2026-12-13",
+    "couverture": {
+     "etat": "prevu",
+     "date": "2026-12-17",
+     "titre": "L'accord de libre-échange Canada-Inde va-t-il transformer les échanges entre les deux pays ?"
+    },
+    "note": 4,
+    "image": "https://img.lemde.fr/2026/12/12/684/0/8192/4096/644/322/60/0/786d17c_ftp-1-1ax2jkgqgpqz-afp-e2ay2fp.jpg",
+    "image_source": "Le Monde",
+    "importance": "haute",
+    "une": false,
+    "titre_fr": "Le Canada et l’Inde ont conclu les négociations sur un accord de libre-échange",
+    "en_clair": "Le Canada et l’Inde ont finalisé les négociations pour un accord de libre-échange. Cet accord vise à renforcer les liens économiques entre les deux pays après une grave crise diplomatique.",
+    "matiere_modele": "economie-entreprises",
+    "coherence": "592c08e5f7d5",
+    "doublon_de": "india-canada-trade-deal-tariffs-on-nearly-100-products-to-be",
+    "theme_v": 3,
+    "theme": "Accord Inde-Canada",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "india-canada-trade-deal-tariffs-on-nearly-100-products-to-be",
+    "titre": "India-Canada trade deal: Tariffs on nearly 100% products to be eliminated",
+    "domaine": "economie-entreprises",
+    "score": 100.0,
+    "medias": [
+     "BBC",
+     "Channel NewsAsia",
+     "Deutsche Welle",
+     "Financial Times",
+     "Foreign Policy",
+     "Investing.com",
+     "Japan Times",
+     "Le Devoir",
+     "Le Monde",
+     "NDTV",
+     "New York Times",
+     "RTS",
+     "Radio-Canada",
+     "South China Morning Post",
+     "The Diplomat",
+     "The Hindu",
+     "Times of India"
+    ],
+    "liens": [
+     {
+      "source": "New York Times",
+      "url": "https://www.nytimes.com/2026/12/12/world/canada/canada-india-trade-deal.html",
+      "titre": "Canada and India Reach Sweeping Trade Deal"
+     },
+     {
+      "source": "Deutsche Welle",
+      "url": "https://www.dw.com/en/india-canada-end-trade-talks-to-cut-tariffs-carney-says/live-80206533?maca=en-rss-en-all-1573-rdf",
+      "titre": "India, Canada end trade talks to cut tariffs, Carney says"
+     },
+     {
+      "source": "South China Morning Post",
+      "url": "https://www.scmp.com/news/world/article/3377858/canada-seals-india-trade-deal-after-china-outreach-trump-tariff-threat-looms",
+      "titre": "Canada seals India trade deal after China outreach, as Trump tariff threat looms"
+     }
+    ],
+    "extraits": [
+     "Prime Minister Mark Carney of Canada said the “historic” trade agreement would decrease or remove tariffs on 95 percent of mutual trade.",
+     "Prime ministers Mark Carney and Narendra Modi announced the conclusion of talks over a free trade agreement that will cut or eliminate tariffs on 95% of trade. DW has more.",
+     "Canada and India have announced a major trade deal as both countries seek closer economic ties while trade negotiations with the United States under Donald Trump remain tense and unresolved. The timing is significant, wi"
+    ],
+    "contexte": "Le 13 décembre 2026, les Premiers ministres Mark Carney (Canada) et Narendra Modi (Inde) ont annoncé la conclusion des négociations pour un accord de libre-échange. L'accord prévoit de réduire ou éliminer les droits de douane sur 95 % du commerce bilatéral.",
+    "recent": "2026-12-13T08:43:42+05:30",
+    "date": "2026-12-13",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait"
+    },
+    "note": 4,
+    "image": "https://static01.nyt.com/images/2026/12/12/multimedia/12int-Canada-Modi-bjhl/12int-Canada-Modi-bjhl-mediumSquareAt3X.jpg",
+    "image_source": "New York Times",
+    "importance": "haute",
+    "une": true,
+    "titre_fr": "Accord commercial Inde-Canada : les droits de douane sur près de 100 % des produits seront supprimés",
+    "en_clair": "L’Inde et le Canada ont conclu un accord de libre-échange qui supprime ou réduit les droits de douane sur 95 % des échanges. Cet accord intervient alors que les négociations commerciales avec les États-Unis restent tendues.",
+    "matiere_modele": "economie-entreprises",
+    "coherence": "afd6c77716f5",
+    "climat_ia": true,
+    "climat": {
+     "sens": "on",
+     "facteur": "avis du modèle",
+     "importance": 68
+    },
+    "theme_v": 3,
+    "theme": "Accord Inde-Canada",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "les-12-meilleurs-livres-de-sciences-a-offrir-pour-noel-2026",
+    "titre": "Les 12 meilleurs livres de sciences à offrir pour Noël 2026",
+    "domaine": "culture-divertissement",
+    "score": 100.0,
+    "medias": [
+     "France Info",
+     "Journal du Geek",
+     "Le Devoir",
+     "Le Figaro",
+     "Le Monde",
+     "Project Syndicate",
+     "Wired"
+    ],
+    "liens": [
+     {
+      "source": "Le Monde",
+      "url": "https://www.lemonde.fr/sciences/article/2026/12/12/les-12-meilleurs-livres-de-sciences-a-offrir-pour-noel-2026_6821190_1650684.html",
+      "titre": "Les 12 meilleurs livres de sciences à offrir pour Noël 2026"
+     },
+     {
+      "source": "Le Monde",
+      "url": "https://www.lemonde.fr/sciences/article/2026/12/10/douze-idees-de-cadeaux-de-noel-scientifiques-a-offrir-ou-a-s-offrir_6820384_1650684.html",
+      "titre": "Douze idées de cadeaux de Noël scientifiques à offrir ou à s’offrir"
+     }
+    ],
+    "extraits": [
+     "Du ciel aux abysses, en passant par l’Egypte antique, l’ornithologie ou les sciences naturelles, notre sélection d’ouvrages à déposer sous le sapin.",
+     "Vignobles urbains ou lieux insolites, cépages corses ou rhum d’outre-mer, cocktails avec ou sans alcool : une sélection par « Le Monde des vins » d’ouvrages gouleyants pour bien terminer l’année – ou la commencer."
+    ],
+    "contexte": "",
+    "recent": "2026-12-12T18:00:08+01:00",
+    "date": "2026-12-12",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait"
+    },
+    "note": 1,
+    "image": "https://img.lemde.fr/2026/12/09/0/0/1007/503/644/322/60/0/21edf76_upload-1-lf4wznjzh4w0-81ziyjhc5nl-sl1500.jpg",
+    "image_source": "Le Monde",
+    "importance": "haute",
+    "une": false,
+    "domaine_revu": true,
+    "titre_fr": "Les 12 meilleurs livres de sciences à offrir pour Noël 2026",
+    "en_clair": "Une sélection de douze livres de sciences est proposée pour les cadeaux de Noël 2026. Ces ouvrages couvrent des sujets variés comme l’astronomie, l’ornithologie ou les sciences naturelles.",
+    "matiere_modele": "culture-divertissement",
+    "coherence": "2fb38852dbd9",
+    "climat_ia": true,
+    "climat": {
+     "sens": "on",
+     "facteur": "avis du modèle",
+     "importance": 28
+    },
+    "theme_v": 3,
+    "theme": "Livres et théâtre",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "des-cyberattaquants-visent-la-direction-generale-du-tresor-e",
+    "titre": "Des cyberattaquants visent la direction générale du Trésor, exploitant une faille Microsoft",
+    "domaine": "politique-institutions",
+    "score": 95.0,
+    "medias": [
+     "France Info",
+     "La Tribune",
+     "Le Figaro",
+     "Libération",
+     "Liens en vrac de Sebsauvage",
+     "Next",
+     "Schneier on Security"
+    ],
+    "liens": [
+     {
+      "source": "Le Figaro",
+      "url": "https://www.lefigaro.fr/conjoncture/piratage-en-serie-a-bercy-apres-le-fisc-la-direction-generale-du-tresor-a-son-tour-victime-d-une-cyberattaque-20261212",
+      "titre": "Piratages en série à Bercy : après le Fisc, la direction générale du Trésor à son tour victime d’une cyberattaque"
+     }
+    ],
+    "extraits": [
+     "«Des services» du système informatique de la direction du Trésor ont été «mis hors ligne de manière préventive pour la durée des investigations»."
+    ],
+    "contexte": "Le 13 décembre 2026, le ministère de l'Économie et des Finances a annoncé une cyberattaque visant la direction générale du Trésor, exploitant une faille Microsoft. Plusieurs services ont été mis hors ligne de manière préventive.",
+    "recent": "2026-12-12T19:40:58+01:00",
+    "date": "2026-12-12",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait",
+     "ref_ecartee": "Les cyberattaques contre les systèmes de chômage américains peuvent-elles paralyser l'écon"
+    },
+    "note": 4,
+    "image": "https://i.f1g.fr/media/cms/orig/2026/12/12/411138ec95a594a47f1bb2e4edff6edfafb9153524a18fdced40a2bd1469c8e2.JPG",
+    "image_source": "Le Figaro",
+    "importance": "haute",
+    "une": false,
+    "titre_fr": "Des cyberattaquants visent la direction générale du Trésor, exploitant une faille Microsoft",
+    "en_clair": "La direction générale du Trésor a été la cible de cyberattaques exploitant une faille Microsoft. Des services informatiques ont été mis hors ligne de manière préventive pendant les investigations.",
+    "matiere_modele": "tech-numerique",
+    "coherence": "b294b7b95e2e",
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "importance": 28
+    },
+    "theme_v": 3,
+    "theme": "",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "ia-l-indispensable-debat-sur-l-implantation-des-data-centers",
+    "titre": "IA : l’indispensable débat sur l’implantation des data centers",
+    "domaine": "sciences-environnement",
+    "score": 95.0,
+    "medias": [
+     "Jacobin",
+     "Le Monde",
+     "MIT Technology Review",
+     "Nature",
+     "OpenAI News",
+     "Project Syndicate",
+     "Scientific American",
+     "The Diplomat",
+     "Usbek & Rica"
+    ],
+    "liens": [
+     {
+      "source": "Le Monde",
+      "url": "https://www.lemonde.fr/idees/article/2026/12/04/ia-l-indispensable-debat-sur-l-implantation-des-data-centers_6818216_3232.html",
+      "titre": "IA : l’indispensable débat sur l’implantation des data centers"
+     }
+    ],
+    "extraits": [
+     "Dans la course à l’intelligence artificielle, les géants de la tech sont peu loquaces sur les ressources nécessaires au fonctionnement des centres de données. Une opacité d’autant moins acceptable que les décisions d’imp"
+    ],
+    "contexte": "La France compte actuellement 343 centres de données et projette d'en construire 82 nouveaux, selon une enquête du Monde avec Investigate Europe, Hubblo et Data for Good.",
+    "recent": "2026-12-11T11:00:00+00:00",
+    "date": "2026-12-11",
+    "couverture": {
+     "etat": "non",
+     "raison": "theme"
+    },
+    "note": 3,
+    "image": "https://img.lemde.fr/2026/12/02/481/0/5780/2890/644/322/60/0/7494368_ftp-1-xikyujjw6sle-afp-d98z6n7.jpg",
+    "image_source": "Le Monde",
+    "importance": "haute",
+    "une": false,
+    "titre_fr": "IA : l’indispensable débat sur l’implantation des data centers",
+    "en_clair": "Un débat est nécessaire sur l’implantation des centres de données nécessaires à l’intelligence artificielle. Les géants de la tech restent peu transparents sur les ressources nécessaires à leur fonctionnement.",
+    "matiere_modele": "sciences-environnement",
+    "coherence": "f39689cffc2e",
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "importance": 36
+    },
+    "theme_v": 3,
+    "theme": "Intelligence artificielle",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "thousands-join-tel-aviv-rallies-for-and-against-new-israeli-",
+    "titre": "Thousands join Tel Aviv rallies for and against new Israeli government",
+    "domaine": "international",
+    "score": 93.0,
+    "medias": [
+     "Al Jazeera",
+     "Channel NewsAsia",
+     "Foreign Policy",
+     "Hindustan Times",
+     "Japan Times",
+     "Korea Times",
+     "RTE",
+     "Straits Times"
+    ],
+    "liens": [
+     {
+      "source": "Al Jazeera",
+      "url": "https://www.aljazeera.com/news/2026/12/13/israelis-hold-rival-rallies-for-and-against-eisenkots-new-government?traffic_source=rss",
+      "titre": "Israelis hold rival rallies for and against Eisenkot’s new government"
+     },
+     {
+      "source": "Japan Times",
+      "url": "https://www.japantimes.co.jp/news/2026/12/13/world/politics/tel-aviv-rallies-israeli-government/",
+      "titre": "Thousands join Tel Aviv rallies for and against new Israeli government"
+     },
+     {
+      "source": "Straits Times",
+      "url": "https://www.straitstimes.com/world/middle-east/thousands-join-tel-aviv-rallies-for-and-against-new-israeli-government",
+      "titre": "Thousands join Tel Aviv rallies for and against new Israeli government"
+     }
+    ],
+    "extraits": [
+     "Thousands-strong demonstrations take place at the end of Gadi Eisenkot's second full day as Israel's new prime minister.",
+     "The demonstrations took place at the end of Gadi Eisenkot's second full day as Israel's new prime minister.",
+     "Ousted leader Benjamin Netanyahu called for people to “make your voices heard”."
+    ],
+    "contexte": "",
+    "recent": "2026-12-13T04:07:03+00:00",
+    "date": "2026-12-13",
+    "couverture": {
+     "etat": "non",
+     "raison": "stock"
+    },
+    "note": 3,
+    "image": "https://www.japantimes.co.jp/japantimes/uploads/images/2026/12/13/thumbs/400x400/578957.jpg",
+    "image_source": "Japan Times",
+    "importance": "haute",
+    "une": false,
+    "titre_fr": "Des milliers de personnes manifestent à Tel Aviv pour et contre le nouveau gouvernement israélien",
+    "en_clair": "Des milliers de personnes ont participé à des rassemblements à Tel Aviv, certains soutenant le nouveau gouvernement et d’autres y étant opposés. L’ancien premier ministre Benjamin Netanyahu a appelé à manifester contre le nouveau gouvernement.",
+    "matiere_modele": "international",
+    "coherence": "003cc69019fe",
+    "doublon_de": "en-israel-apres-des-semaines-d-incertitude-gadi-eisenkot-evi",
+    "theme_v": 3,
+    "theme": "Proche-Orient",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "myanmar-les-cultures-d-opium-explosent-sur-fond-de-guerre",
+    "titre": "Myanmar : les cultures d’opium explosent sur fond de guerre",
+    "domaine": "international",
+    "score": 90.8,
+    "medias": [
+     "France 24",
+     "Le Monde",
+     "Les Jours",
+     "Nations unies",
+     "The Diplomat"
+    ],
+    "liens": [
+     {
+      "source": "Nations unies (fr)",
+      "url": "https://news.un.org/feed/view/fr/story/2026/12/1159989",
+      "titre": "Myanmar : les cultures d’opium explosent sur fond de guerre"
+     },
+     {
+      "source": "Nations unies (en)",
+      "url": "https://news.un.org/feed/view/en/story/2026/12/1168973",
+      "titre": "Myanmar: Families turn to opium cultivation as poverty and displacement deepen"
+     },
+     {
+      "source": "The Diplomat",
+      "url": "https://thediplomat.com/2026/12/opium-poppy-cultivation-in-myanmar-surges-to-21-year-high-un-says/",
+      "titre": "Opium Poppy Cultivation in Myanmar Surges to 21-Year High, UN Says"
+     }
+    ],
+    "extraits": [
+     "Les cultures de pavot à opium ont progressé de 9 % en un an au Myanmar, atteignant 58.100 hectares en 2026, leur plus haut niveau depuis 2003. Selon un rapport des Nations Unies, l’intensification du conflit et les dépla",
+     "Opium poppy cultivation in Myanmar rose by nine per cent to 58,100 hectares in 2026. Cultivation in northern Shan State increased by 48 per cent. Buying food is the main reason farmers give for growing opium.",
+     "The UNODC again highlighted the impact of the 2021 coup, which has inflamed Myanmar’s conflicts and pushed increasing numbers of farmers into the opiate economy."
+    ],
+    "contexte": "Selon un rapport des Nations Unies publié en décembre 2026, les cultures de pavot à opium au Myanmar ont progressé de 9 % en un an, atteignant 58 100 hectares, leur plus haut niveau depuis 2003. La culture dans l'État Shan du Nord a augmenté de 48 %.",
+    "recent": "2026-12-12T05:30:05+01:00",
+    "date": "2026-12-12",
+    "couverture": {
+     "etat": "file",
+     "date": null,
+     "titre": "La culture d'opium explose au Myanmar : peut-elle financer la guerre civile ?"
+    },
+    "note": 4,
+    "image": "https://global.unitednations.entermediadb.net/assets/mediadb/services/module/asset/downloads/preset/Libraries/Production%20Library/12-12-2023-UNODC-opium-poppy.jpg/image560x340cropped.jpg",
+    "image_source": "Nations unies (fr)",
+    "importance": "haute",
+    "une": false,
+    "titre_fr": "Myanmar : les cultures d’opium explosent sur fond de guerre",
+    "en_clair": "Les cultures de pavot à opium ont augmenté de 9 % en un an au Myanmar, atteignant leur plus haut niveau depuis 2003. L’intensification du conflit et les déplacements de population poussent les agriculteurs à se tourner vers cette culture.",
+    "matiere_modele": "international",
+    "coherence": "a52d6c282434",
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "importance": 20
+    },
+    "theme_v": 3,
+    "theme": "",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "roman-telescope-on-decrypte-les-nouvelles-images-devoilees-p",
+    "titre": "ROMAN TÉLÉSCOPE : on décrypte les nouvelles images dévoilées par la Nasa",
+    "domaine": "sciences-environnement",
+    "score": 88.3,
+    "medias": [
+     "France Info",
+     "Gizmodo",
+     "Le Monde",
+     "ScienceDaily",
+     "Scientific American"
+    ],
+    "liens": [
+     {
+      "source": "Le Monde",
+      "url": "https://www.lemonde.fr/sciences/article/2026/12/08/la-nasa-devoile-les-premieres-images-impressionnantes-du-telescope-spatial-roman_6819465_1650684.html",
+      "titre": "La NASA dévoile les premières images impressionnantes du télescope spatial Roman"
+     },
+     {
+      "source": "Le Monde",
+      "url": "https://www.lemonde.fr/sciences/video/2026/12/08/nasa-les-premieres-images-du-cosmos-capturees-par-le-nouveau-telescope-roman_6819437_1650684.html",
+      "titre": "NASA : les premières images du cosmos capturées par le nouveau télescope Roman"
+     },
+     {
+      "source": "France Info",
+      "url": "https://www.franceinfo.fr/sciences/roman-telescope-on-decrypte-les-nouvelles-images-devoilees-par-la-nasa_8325474.html#xtor=RSS-3-%5Bsciences%5D",
+      "titre": "ROMAN TÉLÉSCOPE : on décrypte les nouvelles images dévoilées par la Nasa"
+     }
+    ],
+    "extraits": [
+     "Les sept images publiées lundi, lors de la réunion annuelle de l’Union américaine de géophysique, montrent le potentiel unique du télescope.",
+     "L’appareil, envoyé dans l’espace le 30 août par l’agence spatiale américaine, doit notamment permettre de découvrir des dizaines de milliers d’objets célestes.",
+     "La Nasa a dévoilé, lundi 7 décembre, les premières images de son nouveau télescope spatial Roman. Lancé en août 2026, il a notamment pour mission de cartographier l’Univers. Un astrophysicien du CNRS nous aide à décrypte"
+    ],
+    "contexte": "",
+    "recent": "2026-12-12T15:30:43+00:00",
+    "date": "2026-12-12",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait"
+    },
+    "note": 2,
+    "image": "https://img.lemde.fr/2026/12/08/522/0/1913/956/644/322/60/0/647139c_upload-1-1ptulznpdzfx-ne-buleuse-d-orion-1913x2000.jpg",
+    "image_source": "Le Monde",
+    "importance": "haute",
+    "une": false,
+    "titre_fr": "Télescope Roman : on décrypte les nouvelles images dévoilées par la Nasa",
+    "en_clair": "La Nasa a dévoilé les premières images du nouveau télescope spatial Roman, lancé en août 2026. Ces images montrent le potentiel unique de l’instrument pour cartographier l’Univers et découvrir des objets célestes.",
+    "matiere_modele": "sciences-environnement",
+    "coherence": "23debc2841e7",
+    "doublon_de": "nasa-les-premieres-images-du-cosmos-capturees-par-le-nouveau",
+    "theme_v": 3,
+    "theme": "",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "nouveau-gouvernement-israelien-manifestations-du-hezbollah-e",
+    "titre": "Nouveau gouvernement israélien, manifestations du Hezbollah, examen du budget français",
+    "domaine": "international",
+    "score": 86.0,
+    "medias": [
+     "BBC",
+     "Basta!",
+     "Buenos Aires Times",
+     "Euractiv France",
+     "Euronews",
+     "Eurotopics",
+     "France 24",
+     "L'Express",
+     "Le Figaro",
+     "Le Monde",
+     "Libération",
+     "RFI"
+    ],
+    "liens": [],
+    "extraits": [],
+    "contexte": "",
+    "recent": "2026-12-12T22:19:26+00:00",
+    "date": "2026-12-12",
+    "couverture": {
+     "etat": "non",
+     "raison": "stock"
+    },
+    "note": 3,
+    "importance": "haute",
+    "une": false,
+    "titre_fr": "Nouveau gouvernement israélien, manifestations du Hezbollah, examen du budget français",
+    "en_clair": null,
+    "matiere_modele": "international",
+    "incoherent": "Le titre mentionne plusieurs sujets disparates (manifestations du Hezbollah, budget français) alors que le résumé et l'article portent uniquement sur l'appel à manifester de Benyamin Nétanyahou en Isr",
+    "theme_v": 3,
+    "theme": "Proche-Orient",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "la-premiere-reaction-du-premier-ministre-belge-pousse-a-la-d",
+    "titre": "La première réaction du Premier ministre belge poussé à la démission à cause du budget",
+    "domaine": "politique-institutions",
+    "score": 86.0,
+    "medias": [
+     "BBC",
+     "Challenges",
+     "Courrier international",
+     "Deutsche Welle",
+     "Euractiv",
+     "Euronews",
+     "France 24",
+     "France Info",
+     "Kyiv Independent",
+     "L'Express",
+     "Le Monde",
+     "Libération",
+     "New York Times",
+     "RFI",
+     "RTS",
+     "South China Morning Post",
+     "The Globe and Mail",
+     "The Guardian",
+     "The Hindu",
+     "Toute l'Europe"
+    ],
+    "liens": [
+     {
+      "source": "BBC World",
+      "url": "https://www.bbc.co.uk/news/articles/c9772g3v4ng6o?at_medium=RSS&at_campaign=rss",
+      "titre": "Belgium's prime minister resigns after failed budget negotiations"
+     },
+     {
+      "source": "The Guardian",
+      "url": "https://www.theguardian.com/world/2026/dec/12/belgium-government-resigns-failure-agree-cost-cutting-budget",
+      "titre": "Belgian prime minister resigns after failure to agree cost-cutting budget"
+     },
+     {
+      "source": "New York Times",
+      "url": "https://www.nytimes.com/2026/12/12/world/europe/belgium-prime-minister-bart-de-dewever-resigns.html",
+      "titre": "Belgian Prime Minister Resigns as Budget Woes Topple Government"
+     }
+    ],
+    "extraits": [
+     "Bart De Wever quits after months of failed negotiations over the country's budget.",
+     "Bart De Wever’s five-party coalition was unable to reach a deal on austerity savings The Belgian prime minister, Bart De Wever, has resigned and expressed “profound” disappointment after his five-party coalition governme",
+     "The Belgian king accepted Bart De Wever’s resignation on Saturday afternoon, plunging the country into political turmoil."
+    ],
+    "contexte": "Le Premier ministre belge Bart De Wever a démissionné le 13 décembre 2026 après l'échec des négociations budgétaires au sein de sa coalition de cinq partis.",
+    "recent": "2026-12-12T20:27:57+00:00",
+    "date": "2026-12-12",
+    "couverture": {
+     "etat": "prevu",
+     "date": "2026-12-16",
+     "titre": "La Belgique sans gouvernement : le Premier ministre démissionne, quel avenir pour le pays ?"
+    },
+    "note": 4,
+    "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/1fff/live/a12ce590-f640-11f1-833f-a5afe60d6389.jpg",
+    "image_source": "BBC World",
+    "importance": "haute",
+    "une": false,
+    "titre_fr": "Le Premier ministre belge démissionne après l’échec des négociations budgétaires",
+    "en_clair": "Le Premier ministre belge Bart De Wever a démissionné après l’échec des négociations sur le budget. Le roi a accepté sa démission, plongeant le pays dans une crise politique.",
+    "matiere_modele": "politique-institutions",
+    "coherence": "22b5e7bfd234",
+    "doublon_de": "belgique-le-premier-ministre-conservateur-bart-de-wever-demi",
+    "theme_v": 3,
+    "theme": "Crise politique belge",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "israel-changer-de-premier-ministre-ne-suffit-pas",
+    "titre": "Israël : changer de premier ministre ne suffit pas",
+    "domaine": "international",
+    "score": 85.5,
+    "medias": [
+     "BBC",
+     "Foreign Policy",
+     "France 24",
+     "La Tribune",
+     "Le Monde",
+     "Politis"
+    ],
+    "liens": [
+     {
+      "source": "Le Monde",
+      "url": "https://www.lemonde.fr/international/article/2026/12/11/nous-ne-pouvons-pas-changer-le-passe-ni-effacer-la-douleur-de-la-guerre-mais-nous-pouvons-ecrire-l-avenir-la-mission-reparation-de-gadi-eisenkot-quinzieme-premier-ministre-d-israel_6820444_3210.html",
+      "titre": "« Nous ne pouvons pas changer le passé, ni effacer la douleur de la guerre. Mais nous pouvons écrire l’avenir » : la mission réparation de Gadi Eisenkot, quinzième premier ministre d’Israël"
+     },
+     {
+      "source": "Le Monde",
+      "url": "https://www.lemonde.fr/idees/article/2026/12/11/israel-changer-de-premier-ministre-ne-suffit-pas_6820693_3232.html",
+      "titre": "Israël : changer de premier ministre ne suffit pas"
+     },
+     {
+      "source": "France 24",
+      "url": "https://www.france24.com/fr/%C3%A9missions/le-monde-dans-tous-ses-%C3%A9tats/20261211-isra%C3%ABl-quels-changements-avec-gadi-eisenkot",
+      "titre": "Israël : quels changements avec Gadi Eisenkot ?"
+     }
+    ],
+    "extraits": [
+     "Investi jeudi soir, le successeur de Benyamin Nétanyahou entend restaurer l’Etat de droit et privilégier la diplomatie pour redonner du crédit à Israël sur la scène internationale. Promettant de mettre fin à la politique",
+     "Gadi Eisenkot, le nouveau chef du gouvernement israélien, a réussi à chasser Benyamin Nétanyahou du pouvoir, il reste indifférent aux souffrances des Gazaouis et hostile à la création d’un Etat palestinien. Pour mettre u",
+     "Gadi Eisenkot est le nouveau Premier ministre d'Israël. Pour succéder à Benjamin Netanyahu, il est parvenu à réunir une coalition très large, allant de la gauche et des partis arabes jusqu'aux ultranationalistes et aux r"
+    ],
+    "contexte": "Gadi Eisenkot a été investi Premier ministre d'Israël le 12 décembre 2026, succédant à Benyamin Netanyahu après avoir formé une coalition très large.",
+    "recent": "2026-12-11T17:31:51+00:00",
+    "date": "2026-12-11",
+    "couverture": {
+     "etat": "file",
+     "date": null,
+     "titre": "Après l'arrivée d'Eisenkot au pouvoir, que va devenir Nétanyahou en Israël ?"
+    },
+    "note": 4,
+    "image": "https://img.lemde.fr/2026/12/10/487/0/6000/3000/644/322/60/0/624e940_ftp-1-e2oqrs8147ti-2026-12-10t162131z-713731354-rc225padxtf1-rtrmadp-3-israel-politics.JPG",
+    "image_source": "Le Monde",
+    "importance": "haute",
+    "une": false,
+    "titre_fr": "Israël : changer de premier ministre ne suffit pas",
+    "en_clair": "Gadi Eisenkot est devenu le nouveau Premier ministre d’Israël, succédant à Benjamin Netanyahu. Il promet de restaurer l’État de droit et de privilégier la diplomatie, mais reste hostile à la création d’un État palestinien.",
+    "matiere_modele": "international",
+    "coherence": "64221aba46bf",
+    "doublon_de": "en-israel-apres-des-semaines-d-incertitude-gadi-eisenkot-evi",
+    "theme_v": 3,
+    "theme": "Proche-Orient",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "resultats-loto-fdj-quels-sont-les-numeros-gagnants-de-ce-sam",
+    "titre": "Résultats Loto FDJ : quels sont les numéros gagnants de ce samedi 12 décembre ?",
+    "domaine": "culture-divertissement",
+    "score": 81.7,
+    "medias": [
+     "BFM TV",
+     "France Culture",
+     "OpenAI News",
+     "ZDNet France"
+    ],
+    "liens": [
+     {
+      "source": "BFM TV",
+      "url": "https://www.bfmtv.com/loto/resultats-loto-fdj-le-tirage-du-samedi-12-decembre-2026_AN-202612120029.html",
+      "titre": "Résultats Loto FDJ: le tirage du samedi 12 décembre 2026"
+     },
+     {
+      "source": "Google News",
+      "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNZERZZDlrTklxYjcwbk5oSzBHXzNmeFhpcXJYV1hKNEVJY1VOREdHWVdGNXU1X1ZaNWNZamcwR0tiMWhvNjRqRElvS3VobGNpV0paOG9sR0JwWjNnSGRRcEhNSWEyOU1YalFybVFUdTdoa2lkdzljMWZpSVJTTC1jQVA5OXI2dkFMMlc4RnBtcjlKSXA1eEVOWFdPUEVLSUN1c2tZalZpWWFIbXRYRlFpU21ZUF93WEZSZ2ZtRDhB?oc=5",
+      "titre": "Résultats Loto FDJ : quels sont les numéros gagnants de ce samedi 12 décembre ?"
+     }
+    ],
+    "extraits": [
+     "Voici le troisième tirage du Loto de la semaine, effectué ce samedi 12 décembre 2026, dont les résultats sont consultables ci-dessous."
+    ],
+    "contexte": "",
+    "recent": "2026-12-12T23:06:32+00:00",
+    "date": "2026-12-13",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait"
+    },
+    "note": 1,
+    "image": "https://io-fsly-bfmtv.cdn.nextradiotv.com/jLILeGsU22lAemRjU2ox6ZzNWEE=/6x69:1254x771/800x0/images/Resultats-Loto-du-samedi-1656361.jpg",
+    "image_source": "BFM TV",
+    "importance": "haute",
+    "une": false,
+    "domaine_revu": true,
+    "titre_fr": "Résultats du Loto FDJ : les numéros gagnants du samedi 12 décembre 2026",
+    "en_clair": "Le troisième tirage du Loto de la semaine a eu lieu ce samedi 12 décembre 2026. Les joueurs peuvent consulter les résultats pour savoir s'ils ont gagné.",
+    "matiere_modele": "culture-divertissement",
+    "coherence": "e6da470f8d05",
+    "climat_ia": true,
+    "climat": {
+     "sens": "on",
+     "facteur": "avis du modèle",
+     "importance": 16
+    },
+    "theme_v": 3,
+    "theme": "",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "global-rallies-honour-chinese-chef-jacky-liang-killed-in-new",
+    "titre": "Global rallies honour Chinese chef Jacky Liang killed in New York subway attack",
+    "domaine": "international",
+    "score": 80.0,
+    "medias": [
+     "Channel NewsAsia",
+     "Hindustan Times",
+     "Korea Times",
+     "Sky News",
+     "South China Morning Post",
+     "Straits Times",
+     "The Globe and Mail",
+     "The Hindu",
+     "Washington Post"
+    ],
+    "liens": [
+     {
+      "source": "Washington Post",
+      "url": "https://www.washingtonpost.com/world/2026/12/12/rallies-worldwide-honor-jacky-liang-chinese-chef-who-was-killed-ny-subway/",
+      "titre": "Rallies worldwide honor Jacky Liang, Chinese chef who was killed on N.Y. subway"
+     },
+     {
+      "source": "South China Morning Post",
+      "url": "https://www.scmp.com/news/us/article/3377856/global-rallies-honour-chinese-chef-jacky-liang-killed-new-york-subway-attack",
+      "titre": "Global rallies honour Chinese chef Jacky Liang killed in New York subway attack"
+     },
+     {
+      "source": "The Hindu",
+      "url": "https://www.thehindu.com/news/international/nationwide-rallies-honor-chinese-immigrant-killed-by-youths-in-brutal-nyc-subway-attack/article71809005.ece",
+      "titre": "Nationwide rallies honor Chinese immigrant killed by youths in brutal NYC subway attack"
+     }
+    ],
+    "extraits": [
+     "The protests and marches on what has been declared “National Jacky Liang Day” spanned from coast to coast, as well as in Europe and Asia.",
+     "Thousands of people rallied worldwide on Saturday, chanting, singing and waving signs following the late-night murder of Chinese chef Jacky Liang Jiecai, age 42, in the New York City subway system two weeks ago. Dubbed N",
+     "More than 100 events are planned in communities from Anchorage, Alaska, to Brooklyn, New York, where Liang Jiecai was beaten the day before Thanksgiving"
+    ],
+    "contexte": "Jacky Liang, un chef chinois de 42 ans, a été battu à mort dans le métro de New York le 27 novembre 2026.",
+    "recent": "2026-12-13T04:07:03+00:00",
+    "date": "2026-12-13",
+    "couverture": {
+     "etat": "non",
+     "raison": "stock"
+    },
+    "note": 3,
+    "image": "https://th-i.thgim.com/public/incoming/vvle77/article71809006.ece/alternates/LANDSCAPE_1200/New_York_Subway_Attack_44835.jpg",
+    "image_source": "The Hindu",
+    "importance": "haute",
+    "une": false,
+    "titre_fr": "Des rassemblements mondiaux en hommage au chef chinois Jacky Liang tué dans le métro de New York",
+    "en_clair": "Des milliers de personnes ont manifesté dans le monde entier pour honorer Jacky Liang, un chef chinois tué dans le métro de New York. Ces rassemblements, organisés lors d'une journée déclarée « National Jacky Liang Day », ont eu lieu sur plusieurs continents.",
+    "matiere_modele": "international",
+    "coherence": "7a6861002779",
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "importance": 36
+    },
+    "theme_v": 3,
+    "theme": "",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "vance-tells-u-s-executives-at-g20-era-of-globalism-is-over",
+    "titre": "Vance tells U.S. executives at G20 ‘era of globalism is over’",
+    "domaine": "international",
+    "score": 80.0,
+    "medias": [
+     "Axios",
+     "BBC",
+     "Dawn",
+     "Hindustan Times",
+     "Japan Times",
+     "RTE",
+     "South China Morning Post",
+     "Straits Times",
+     "The Globe and Mail",
+     "The Hindu"
+    ],
+    "liens": [
+     {
+      "source": "South China Morning Post",
+      "url": "https://www.scmp.com/news/us/politics/article/3377859/globalism-over-vance-says-vice-president-sets-tone-us-hosting-g20",
+      "titre": "‘Globalism is over’, Vance says as vice-president sets tone for US hosting G20"
+     },
+     {
+      "source": "Japan Times",
+      "url": "https://www.japantimes.co.jp/news/2026/12/13/world/politics/vance-us-executives-g20-globalism/",
+      "titre": "Vance tells U.S. executives at G20 ‘era of globalism is over’"
+     },
+     {
+      "source": "Straits Times",
+      "url": "https://www.straitstimes.com/world/united-states/era-of-globalism-is-over-vance-to-tell-ceos-ahead-of-g20",
+      "titre": "‘Era of globalism is over,’ Vance tells CEOs ahead of G20"
+     }
+    ],
+    "extraits": [
+     "US Vice-President J.D. Vance declared on Saturday that “the era of globalism is over”, setting an assertive tone for Washington’s economic priorities as leaders of the world’s largest economies and partner nations prepar",
+     "Vance warned corporate leaders that sending jobs and factories oversees was no longer celebrated as \"efficiency\" and was instead a liability.",
+     "He urged business leaders to back policies that put American workers first."
+    ],
+    "contexte": "Le vice-président américain J.D. Vance a déclaré le 12 décembre 2026 lors du G20 que 'l'ère du globalisme est finie', avertissant les dirigeants d'entreprises que délocaliser des emplois n'est plus une efficacité mais un risque.",
+    "recent": "2026-12-13T09:17:23+05:30",
+    "date": "2026-12-13",
+    "couverture": {
+     "etat": "file",
+     "date": null,
+     "titre": "L'ère du globalisme est finie : la déclaration de Vance au G20 va-t-elle changer le commerce mondial ?"
+    },
+    "note": 4,
+    "image": "https://www.japantimes.co.jp/japantimes/uploads/images/2026/12/13/thumbs/400x400/578956.jpg",
+    "image_source": "Japan Times",
+    "importance": "haute",
+    "une": false,
+    "titre_fr": "Vance déclare aux dirigeants américains au G20 que l'ère du mondialisme est terminée",
+    "en_clair": "Le vice-président américain J.D. Vance a annoncé la fin de l'ère du mondialisme lors d'une réunion avec des chefs d'entreprise avant le G20. Cette déclaration fixe le ton des priorités économiques de Washington.",
+    "matiere_modele": "international",
+    "coherence": "2a56a643274a",
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "importance": 40
+    },
+    "theme_v": 3,
+    "theme": "Trump et États-Unis",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "two-dead-three-critical-after-sydney-music-festival",
+    "titre": "Two dead, three critical after Sydney music festival",
+    "domaine": "international",
+    "score": 80.0,
+    "medias": [
+     "ABC Australie",
+     "Deutsche Welle",
+     "Hindustan Times",
+     "Japan Times",
+     "New York Times",
+     "RTE",
+     "Straits Times",
+     "Stuff",
+     "Sydney Morning Herald",
+     "The Globe and Mail",
+     "The Guardian",
+     "The Hindu",
+     "Times of India"
+    ],
+    "liens": [],
+    "extraits": [],
+    "contexte": "",
+    "recent": "2026-12-13T02:51:10+00:00",
+    "date": "2026-12-13",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait"
+    },
+    "note": 1,
+    "importance": "haute",
+    "une": false,
+    "titre_fr": "Deux morts, trois dans un état critique après un festival de musique à Sydney",
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "importance": 52
+    },
+    "theme_v": 3,
+    "theme": "Musique",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "11-killed-over-1-600-injured-in-huge-blast-at-serbian-explos",
+    "titre": "11 killed, over 1,600 injured in huge blast at Serbian explosives factory",
+    "domaine": "international",
+    "score": 80.0,
+    "medias": [
+     "BBC",
+     "Dawn",
+     "Deutsche Welle",
+     "Euractiv",
+     "Euronews",
+     "Hindustan Times",
+     "Japan Times",
+     "Kyiv Independent",
+     "NPR",
+     "New York Times",
+     "Politico Europe",
+     "The Globe and Mail",
+     "The Guardian",
+     "The Hindu",
+     "Times of India",
+     "Wall Street Journal",
+     "Washington Post"
+    ],
+    "liens": [
+     {
+      "source": "Euronews",
+      "url": "https://www.euronews.com/2026/12/12/major-explosion-in-serbia-hundreds-injured-village-evacuated",
+      "titre": "At least eleven killed, more than 1,700 injured in Serbian factory blast"
+     },
+     {
+      "source": "BBC News",
+      "url": "https://www.bbc.co.uk/news/articles/c6vg2xje8mz2o?at_medium=RSS&at_campaign=rss",
+      "titre": "Blast at Serbia explosives factory devastates town, killing 11 and injuring more than 1,700"
+     }
+    ],
+    "extraits": [
+     "The prime minister in Serbia’s caretaker government, Djuro Macut, said 1,772 people have sought help for medical injuries so far. Macut has declared three days of mourning across Serbia.",
+     "The country's Seismological Survey says it recorded more than 10 detonations within a 15-minute time span in the area."
+    ],
+    "contexte": "Le 12 décembre 2026, une série d'explosions dans une usine d'explosifs à Baric, près de Belgrade, a tué au moins 11 personnes et blessé plus de 1 700. Le Premier ministre par intérim Djuro Macut a déclaré trois jours de deuil.",
+    "recent": "2026-12-13T02:09:38+00:00",
+    "date": "2026-12-13",
+    "couverture": {
+     "etat": "file",
+     "date": null,
+     "titre": "Explosion meurtrière en Serbie : l'enquête peut-elle révéler un sabotage et changer la donne régionale ?"
+    },
+    "note": 4,
+    "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/3991/live/2af04c00-f64a-11f1-a177-cdd300155b36.jpg",
+    "image_source": "BBC News",
+    "importance": "haute",
+    "une": false,
+    "titre_fr": "11 morts et plus de 1 600 blessés dans une explosion dans une usine d'explosifs en Serbie",
+    "en_clair": "Une énorme explosion dans une usine d'explosifs en Serbie a tué au moins onze personnes et blessé plus de 1 600 autres. Le gouvernement a décrété trois jours de deuil national.",
+    "matiere_modele": "international",
+    "coherence": "dbb927c39fa8",
+    "doublon_de": "une-violente-deflagration-dans-une-usine-d-explosifs-en-serb",
+    "theme_v": 3,
+    "theme": "",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "aerial-video-shows-damage-in-serbia-after-an-explosion-kills",
+    "titre": "Aerial video shows damage in Serbia after an explosion kills at least 11",
+    "domaine": "international",
+    "score": 80.0,
+    "medias": [
+     "BBC",
+     "Euronews",
+     "RTE",
+     "Straits Times",
+     "Sydney Morning Herald",
+     "The Guardian"
+    ],
+    "liens": [
+     {
+      "source": "Euronews",
+      "url": "https://www.euronews.com/video/2026/12/12/video-shows-smoke-and-damaged-homes-after-huge-blast-at-serbian-explosives-factory",
+      "titre": "Video shows smoke and damaged homes after huge blast at Serbian explosives factory"
+     },
+     {
+      "source": "BBC World",
+      "url": "https://www.bbc.co.uk/news/videos/c9772gv4elk3o?at_medium=RSS&at_campaign=rss",
+      "titre": "'It's a catastrophe': Moment blast rips through Serbia explosives factory"
+     },
+     {
+      "source": "The Guardian",
+      "url": "https://www.theguardian.com/world/2026/dec/12/huge-blast-at-serbian-explosives-factory-injures-hundreds-and-rips-through-industrial-area",
+      "titre": "Huge blast at Serbian explosives factory kills at least 11 people"
+     }
+    ],
+    "extraits": [
+     "A series of explosions at an explosives factory near Belgrade damaged much of the surrounding town and forced residents to evacuate, with officials reporting many injured and fearing deaths.",
+     "A number of people are dead and hundreds injured, local officials say.",
+     "More than 1,700 injured after explosion rips through homes in industrial area near Belgrade A powerful blast at a Serbian explosives factory has killed at least 11 people and injured more than 1,700, ripping through home"
+    ],
+    "contexte": "",
+    "recent": "2026-12-13T12:55:44+11:00",
+    "date": "2026-12-13",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait"
+    },
+    "note": 4,
+    "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/9c57/live/a1d117d0-f61f-11f1-a11e-7d1d67700488.jpg",
+    "image_source": "BBC World",
+    "importance": "haute",
+    "une": false,
+    "titre_fr": "Des images aériennes montrent les dégâts en Serbie après une explosion qui a tué au moins 11 personnes",
+    "en_clair": "Une série d'explosions dans une usine d'explosifs près de Belgrade a endommagé une grande partie de la ville environnante. Les autorités craignent un bilan plus lourd et des centaines de blessés sont signalés.",
+    "matiere_modele": "international",
+    "coherence": "d0c19ca2a7e5",
+    "doublon_de": "une-violente-deflagration-dans-une-usine-d-explosifs-en-serb",
+    "theme_v": 3,
+    "theme": "",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "etats-unis-un-tireur-a-fait-un-mort-et-un-blesse-dans-un-cen",
+    "titre": "Etats-Unis : un tireur a fait un mort et un blessé dans un centre islamique de Milwaukee",
+    "domaine": "international",
+    "score": 80.0,
+    "medias": [
+     "BBC",
+     "France Info",
+     "Haaretz",
+     "Le Monde",
+     "Libération",
+     "Mediapart",
+     "RTS",
+     "The Globe and Mail",
+     "The Hindu"
+    ],
+    "liens": [
+     {
+      "source": "Le Monde",
+      "url": "https://www.lemonde.fr/international/article/2026/12/12/etats-unis-deux-morts-et-un-blesse-dans-une-fusillade-au-centre-islamique-de-milwaukee_6820807_3210.html",
+      "titre": "Etats-Unis : un tireur a fait un mort et un blessé dans un centre islamique de Milwaukee"
+     },
+     {
+      "source": "Libération",
+      "url": "https://www.liberation.fr/international/amerique/etats-unis-une-fusillade-dans-un-centre-islamique-fait-au-moins-un-mort-dans-le-wisconsin-20261211_QEXT3UHYFJCTBJMCBONEMCA4XM/",
+      "titre": "Etats-Unis : une fusillade dans un centre islamique fait au moins un mort dans le Wisconsin"
+     },
+     {
+      "source": "France Info",
+      "url": "https://www.franceinfo.fr/replay-jt/france-2/20-heures/un-gilet-pare-balles-avec-une-croix-gammee-un-tireur-fait-un-mort-devant-une-mosquee-aux-etats-unis-avant-d-etre-abattu_8327049.html#xtor=RSS-3-%5Bmonde%5D",
+      "titre": "\"Un gilet pare-balles avec une croix gammée\" : un tireur fait un mort devant une mosquée aux États-Unis avant d'être abattu"
+     }
+    ],
+    "extraits": [
+     "L’homme, qui portait une croix gammée sur son gilet pare-balles, a visé, vendredi, selon la police et les témoins, la communauté musulmane. Il a été abattu par un individu armé qui assistait à la scène.",
+     "La police est intervenue ce vendredi 11 décembre après qu’un homme a ouvert le feu dans une mosquée de Dawa, à Milwaukee. Selon ABC News, l’assaillant est mort.",
+     "Aux États-Unis, un homme arborant une croix gammée a ouvert le feu à Milwaukee. Les faits se sont déroulés aux abords d’un centre islamique. Le bilan est d’un mort et d’un blessé. L’assaillant a été abattu."
+    ],
+    "contexte": "Le 11 décembre 2026, un homme de 19 ans portant un gilet pare-balles avec une croix gammée a ouvert le feu devant un centre islamique à Milwaukee, tuant une personne et en blessant une autre. Il a été abattu par un témoin armé.",
+    "recent": "2026-12-12T23:49:45+01:00",
+    "date": "2026-12-12",
+    "couverture": {
+     "etat": "prevu",
+     "date": "2026-12-14",
+     "titre": "Fusillade dans une mosquée à Milwaukee : les violences antimusulmanes vont-elles s'aggraver aux États-Unis ?"
+    },
+    "note": 4,
+    "image": "https://img.lemde.fr/2026/12/11/563/0/3376/1688/644/322/60/0/c970bd6_ftp-1-rizpxcbmd0qi-daf84e20c4c141e49b95c3e3f3f3d341-0-e048e114b1cb4ec6a88878a760bbc182.jpg",
+    "image_source": "Le Monde",
+    "importance": "haute",
+    "une": false,
+    "titre_fr": "États-Unis : un tireur fait un mort et un blessé dans un centre islamique de Milwaukee",
+    "en_clair": "Un homme portant une croix gammée a ouvert le feu près d'un centre islamique à Milwaukee, tuant une personne et en blessant une autre. L'assaillant a été abattu par un témoin armé.",
+    "matiere_modele": "international",
+    "coherence": "e4ab4d322837",
+    "doublon_de": "etats-unis-un-tireur-de-19-ans-fait-un-mort-et-un-blesse-dev",
+    "theme_v": 3,
+    "theme": "",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "serbia-must-dare-to-see-its-democratic-experiment-through",
+    "titre": "Serbia Must Dare to See Its Democratic Experiment Through",
+    "domaine": "international",
+    "score": 78.2,
+    "medias": [
+     "Jacobin",
+     "Noema",
+     "The Economist",
+     "The Interpreter"
+    ],
+    "liens": [
+     {
+      "source": "Noema",
+      "url": "https://www.noemamag.com/serbias-experiment-combining-democracy-meritocracy",
+      "titre": "Serbia’s Experiment: Combining Democracy & Meritocracy"
+     }
+    ],
+    "extraits": [
+     "The post Serbia’s Experiment: Combining Democracy & Meritocracy appeared first on NOEMA ."
+    ],
+    "contexte": "Il y a six semaines, la Student List a remporté une victoire électorale écrasante en Serbie. Le mouvement cherche à approfondir les structures démocratiques et à remplacer les responsables gouvernementaux.",
+    "recent": "2026-12-11T13:00:00+11:00",
+    "date": "2026-12-11",
+    "couverture": {
+     "etat": "non",
+     "raison": "stock"
+    },
+    "note": 3,
+    "image": "https://noemamag.imgix.net/2026/11/Serbia_Color_V2-scaled.jpg?fm=pjpg&ixlib=php-3.3.1&s=7556ce231340fa0a0354795259e7a0c3",
+    "image_source": "Noema",
+    "importance": "normale",
+    "une": false,
+    "titre_fr": "La Serbie doit oser mener à bien son expérience démocratique",
+    "en_clair": "Un article appelle la Serbie à poursuivre son expérience de démocratie mêlée de méritocratie. L'enjeu est de savoir si le pays parviendra à concilier ces deux principes.",
+    "matiere_modele": "international",
+    "coherence": "87bb20b2fb8f",
+    "climat_ia": true,
+    "climat": {
+     "sens": "on",
+     "facteur": "avis du modèle",
+     "importance": 16
+    },
+    "theme_v": 3,
+    "theme": "",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "trump-announces-ukraine-ceasefire-over-russia-s-christmas-af",
+    "titre": "Trump Announces Ukraine Ceasefire Over Russia’s Christmas After Putin Call",
+    "domaine": "international",
+    "score": 73.0,
+    "medias": [
+     "Al Jazeera",
+     "Deutsche Welle",
+     "Financial Times",
+     "France 24",
+     "France Culture",
+     "Hindustan Times",
+     "Japan Times",
+     "Korea Times",
+     "Kyiv Independent",
+     "Le Nouvel Obs",
+     "New York Times",
+     "Straits Times",
+     "The Globe and Mail",
+     "The Guardian",
+     "Wall Street Journal",
+     "Washington Post"
+    ],
+    "liens": [
+     {
+      "source": "New York Times",
+      "url": "https://www.nytimes.com/2026/12/11/world/europe/trump-putin-russian-journalist-ceasefire.html",
+      "titre": "Trump and Putin Announce Holiday Cease-Fire in Ukraine War"
+     },
+     {
+      "source": "Washington Post",
+      "url": "https://www.washingtonpost.com/world/2026/12/11/russia-agrees-holiday-ceasefire-ukraine-after-trump-putin-call/",
+      "titre": "Russia agrees to holiday ceasefire in Ukraine after Trump-Putin call"
+     },
+     {
+      "source": "Straits Times",
+      "url": "https://www.straitstimes.com/world/europe/zelensky-renews-invitation-for-trump-to-visit-ukraine-as-holiday-ceasefires-are-set",
+      "titre": "Zelensky renews invitation for Trump to visit Ukraine as holiday ceasefires are set"
+     }
+    ],
+    "extraits": [
+     "The Kremlin and President Trump also announced a temporary holiday cease-fire in Ukraine and details of a large prisoner swap. Ukraine’s president, Volodymyr Zelensky, said he supports the pause in fighting.",
+     "Ukrainian President Volodymyr Zelensky confirmed a temporary ceasefire and a prisoner exchange after his own call with President Donald Trump on Friday.",
+     "Trump has not visited Ukraine during either of his terms as US president."
+    ],
+    "contexte": "Le 12 décembre 2026, le président américain Donald Trump a annoncé une trêve de Noël entre la Russie et l'Ukraine après un appel avec Vladimir Poutine. Le président ukrainien Volodymyr Zelensky a soutenu la pause et un échange de prisonniers.",
+    "recent": "2026-12-13T04:07:03+00:00",
+    "date": "2026-12-13",
+    "couverture": {
+     "etat": "file",
+     "date": null,
+     "titre": "Poutine accepte des trêves en Ukraine pour les fêtes : une paix durable ou une simple pause ?"
+    },
+    "note": 5,
+    "image": "https://static01.nyt.com/images/2026/12/11/multimedia/11int-putin-trump-jhkl/11int-putin-trump-jhkl-mediumSquareAt3X.jpg",
+    "image_source": "New York Times",
+    "importance": "haute",
+    "une": false,
+    "titre_fr": "Trump annonce un cessez-le-feu en Ukraine pour Noël après un appel avec Poutine",
+    "en_clair": "Le président Trump et le Kremlin ont annoncé une trêve temporaire pour les fêtes en Ukraine, ainsi qu'un échange de prisonniers. Le président ukrainien Zelensky a soutenu cette pause dans les combats.",
+    "matiere_modele": "international",
+    "coherence": "fac834c83ef6",
+    "climat_ia": true,
+    "climat": {
+     "sens": "on",
+     "facteur": "avis du modèle",
+     "importance": 64
+    },
+    "theme_v": 3,
+    "theme": "Ukraine et Russie",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "ukrainian-general-among-4-dead-in-central-kyiv-car-blast",
+    "titre": "Ukrainian general among 4 dead in central Kyiv car blast",
+    "domaine": "international",
+    "score": 73.0,
+    "medias": [
+     "BBC",
+     "Deutsche Welle",
+     "Euronews",
+     "Japan Times",
+     "NPR",
+     "Politico Europe",
+     "RTE",
+     "The Globe and Mail",
+     "Wall Street Journal",
+     "Washington Post"
+    ],
+    "liens": [],
+    "extraits": [],
+    "contexte": "",
+    "recent": "2026-12-13T10:54:00+09:00",
+    "date": "2026-12-13",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait"
+    },
+    "note": 1,
+    "importance": "normale",
+    "une": false,
+    "titre_fr": "Un général ukrainien parmi les 4 morts dans l’explosion d’une voiture dans le centre de Kyiv",
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "importance": 40
+    },
+    "theme_v": 3,
+    "theme": "Ukraine et Russie",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "eisenkot-trump-et-les-relations-entre-israel-et-les-etats-un",
+    "titre": "Eisenkot, Trump et les relations entre Israël et les Etats-Unis, un chantier titanesque",
+    "domaine": "international",
+    "score": 73.0,
+    "medias": [
+     "Axios",
+     "Challenges",
+     "France 24",
+     "France Info",
+     "Haaretz",
+     "L'Express",
+     "Le Figaro",
+     "Le Monde",
+     "Libération",
+     "RFI",
+     "RTS",
+     "The Hindu"
+    ],
+    "liens": [
+     {
+      "source": "Le Monde",
+      "url": "https://www.lemonde.fr/international/article/2026/12/12/l-ambassadeur-d-israel-aux-etats-unis-demissionne-apres-l-arrivee-du-nouveau-premier-ministre-gadi-eisenkot_6820906_3210.html",
+      "titre": "L’ambassadeur d’Israël aux Etats-Unis démissionne après l’arrivée du nouveau premier ministre Gadi Eisenkot"
+     },
+     {
+      "source": "Le Monde",
+      "url": "https://www.lemonde.fr/idees/article/2026/12/11/israel-changer-de-premier-ministre-ne-suffit-pas_6820693_3232.html",
+      "titre": "Israël : changer de premier ministre ne suffit pas"
+     },
+     {
+      "source": "Le Monde",
+      "url": "https://www.lemonde.fr/international/video/2026/12/10/en-images-gadi-eisenkot-devient-premier-ministre-d-israel-apres-avoir-ete-officiellement-investi_6820395_3210.html",
+      "titre": "En images, Gadi Eisenkot devient premier ministre d’Israël après avoir été officiellement investi"
+     }
+    ],
+    "extraits": [
+     "Yechiel Leiter, proche de Benyamin Nétanyahou, a déclaré à son successeur « comprendre la nécessité de disposer d’un homme de confiance à un poste aussi sensible », alors que son pays tente de redorer son image auprès de",
+     "Gadi Eisenkot, le nouveau chef du gouvernement israélien, a réussi à chasser Benyamin Nétanyahou du pouvoir, il reste indifférent aux souffrances des Gazaouis et hostile à la création d’un Etat palestinien. Pour mettre u",
+     "Après un vote de confiance, Gadi Eisenkot accède au poste de premier ministre d’Israël. Il forme un « gouvernement d’urgence » pour remplacer celui du premier ministre sortant."
+    ],
+    "contexte": "Gadi Eisenkot a été investi Premier ministre d'Israël le 10 décembre 2026, après un vote de confiance, formant un gouvernement d'urgence.",
+    "recent": "2026-12-12T19:29:10+00:00",
+    "date": "2026-12-12",
+    "couverture": {
+     "etat": "non",
+     "raison": "stock"
+    },
+    "note": 4,
+    "image": "https://img.lemde.fr/2026/12/12/90/0/2979/1489/644/322/60/0/cedf8b6_upload-1-4nnf7xrvixku-afp-20260604-b4xf4du-v1-highres-usisraellebanonpoliticsdiplomacy.jpg",
+    "image_source": "Le Monde",
+    "importance": "haute",
+    "une": false,
+    "titre_fr": "Gadi Eisenkot devient premier ministre d'Israël et doit gérer les relations avec les États-Unis",
+    "en_clair": "Gadi Eisenkot a été investi premier ministre d'Israël après un vote de confiance et forme un gouvernement d'urgence. L'ambassadeur israélien aux États-Unis a démissionné, ce qui souligne l'ampleur des défis diplomatiques à venir.",
+    "matiere_modele": "international",
+    "coherence": "85c2fd7cdb93",
+    "doublon_de": "en-israel-apres-des-semaines-d-incertitude-gadi-eisenkot-evi",
+    "theme_v": 3,
+    "theme": "Proche-Orient",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "what-the-world-s-fastest-growing-bacteria-are-teaching-biolo",
+    "titre": "What the world’s fastest growing bacteria are teaching biologists about evolution",
+    "domaine": "sciences-environnement",
+    "score": 71.5,
+    "medias": [
+     "Deutsche Welle",
+     "Nature",
+     "Science"
+    ],
+    "liens": [
+     {
+      "source": "Nature",
+      "url": "https://www.nature.com/articles/d41586-026-04030-x",
+      "titre": "What the world’s fastest growing bacteria are teaching biologists about evolution"
+     }
+    ],
+    "extraits": [],
+    "contexte": "",
+    "recent": "2026-12-10T10:25:00+00:00",
+    "date": "2026-12-10",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait"
+    },
+    "note": 1,
+    "importance": "normale",
+    "une": false,
+    "titre_fr": "Ce que les bactéries à la croissance la plus rapide du monde apprennent aux biologistes sur l’évolution",
+    "coherence": "3fec1dc09f8d",
+    "climat_ia": true,
+    "climat": {
+     "sens": "on",
+     "facteur": "avis du modèle",
+     "importance": 12
+    },
+    "theme_v": 3,
+    "theme": "",
+    "theme_origine": "modele",
+    "image": "https://media.nature.com/lw1200/magazine-assets/d41586-026-04030-x/d41586-026-04030-x_54078618.jpg",
+    "image_source": "Nature"
+   },
+   {
+    "id": "ibou-le-moteur-de-recherche-fran-ais-est-enfin-ouvert",
+    "titre": "ibou - Le moteur de recherche français est enfin ouvert !",
+    "domaine": "sciences-environnement",
+    "score": 67.5,
+    "medias": [
+     "Korben",
+     "Liens en vrac de Sebsauvage",
+     "Next"
+    ],
+    "liens": [
+     {
+      "source": "Korben",
+      "url": "https://korben.info/ibou-moteur-recherche-ouvert-test.html?utm_source=rss&utm_medium=feed&utm_campaign=flux-principal",
+      "titre": "ibou - Le moteur de recherche français est enfin ouvert !"
+     }
+    ],
+    "extraits": [
+     "Le moteur de recherche français ibou est ouvert à tous depuis le 7 décembre. Je l'ai essayé : synthèse IA sourcée qu'on peut couper, filtres par date, mais surtout francophone et sans images pour l'instant."
+    ],
+    "contexte": "",
+    "recent": "2026-12-11T15:56:16+01:00",
+    "date": "2026-12-11",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait"
+    },
+    "note": 1,
+    "image": "https://korben.info/ibou-moteur-recherche-ouvert-test/ibou-moteur-recherche-ouvert-test-1.png",
+    "image_source": "Korben",
+    "importance": "normale",
+    "une": false,
+    "titre_fr": "Ibou, le moteur de recherche français, est enfin ouvert à tous",
+    "en_clair": "Le moteur de recherche français ibou est accessible depuis le 7 décembre, avec une synthèse IA sourcée et des filtres par date. Il se distingue par son orientation francophone et l'absence d'images pour l'instant.",
+    "matiere_modele": "tech-numerique",
+    "coherence": "121a4fd1a5cc",
+    "climat_ia": true,
+    "climat": {
+     "sens": "on",
+     "facteur": "avis du modèle",
+     "importance": 12
+    },
+    "theme_v": 3,
+    "theme": "",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "trois-jours-de-deuil-national-en-serbie-apres-la-deflagratio",
+    "titre": "Trois jours de deuil national en Serbie après la déflagration qui a fait onze morts et près de 1800 blessés",
+    "domaine": "international",
+    "score": 66.3,
+    "medias": [
+     "Euronews",
+     "France 24",
+     "France Info",
+     "RTBF",
+     "RTS"
+    ],
+    "liens": [
+     {
+      "source": "France Info",
+      "url": "https://www.franceinfo.fr/monde/direct-explosions-dans-une-usine-en-serbie-l-union-europeenne-est-prete-a-apporter-toute-l-aide-necessaire-promet-ursula-von-der-leyen_8326452.html#xtor=RSS-3-[lestitres]",
+      "titre": "Explosions dans une usine en Serbie : le gouvernement décrète trois jours de deuil national, au moins 11 morts selon le dernier bilan"
+     },
+     {
+      "source": "France Info",
+      "url": "https://www.franceinfo.fr/replay-jt/france-2/20-heures/l-explosion-devastatrice-d-une-usine-en-serbie-fait-au-moins-11-morts-et-1-700-blesses_8327022.html#xtor=RSS-3-%5Bmonde%5D",
+      "titre": "L'explosion dévastatrice d'une usine en Serbie fait au moins 11 morts et 1 700 blessés"
+     },
+     {
+      "source": "France 24",
+      "url": "https://www.france24.com/fr/vid%C3%A9o/20261212-explosions-en-serbie-le-pays-d%C3%A9cr%C3%A8te-trois-jours-de-deuil-national",
+      "titre": "Explosions en Serbie : le pays décrète trois jours de deuil national"
+     }
+    ],
+    "extraits": [
+     "Une série de déflagrations a eu lieu dans une usine d'explosifs, à une trentaine de kilomètres de Belgrade, dans la nuit de vendredi à samedi.",
+     "Dans la ville de Baric, en Serbie, une immense explosion a ravagé des centaines d’habitations ce samedi 12 décembre. C’est une usine d’armement et de munitions qui a été touchée, provoquant une intense déflagration. Le b",
+     "La Serbie décrète trois jours de deuil national après la mort d'une dizaine de personnes et des milliers de blessés à la suite d'explosions dans une usine à Baric. Nous en parlons avec notre chroniqueur Antoine Mariotti."
+    ],
+    "contexte": "",
+    "recent": "2026-12-12T23:03:31+01:00",
+    "date": "2026-12-12",
+    "couverture": {
+     "etat": "non",
+     "raison": "stock"
+    },
+    "note": 3,
+    "image": "https://www.franceinfo.fr/pictures/au5JMNEQFW9j1G2dbb60GaWf6m4/0x54:1200x729/432x243/filters:format(jpg)/2026/12/12/6b1da60a13413479913110.jpg",
+    "image_source": "France Info",
+    "importance": "normale",
+    "une": false,
+    "titre_fr": "Trois jours de deuil national en Serbie après l'explosion qui a fait onze morts et près de 1800 blessés",
+    "en_clair": "Une série d'explosions dans une usine d'armement à Baric a ravagé des centaines d'habitations. Le gouvernement serbe a décrété trois jours de deuil national.",
+    "matiere_modele": "international",
+    "coherence": "52b1b152e7f3",
+    "doublon_de": "une-violente-deflagration-dans-une-usine-d-explosifs-en-serb",
+    "theme_v": 3,
+    "theme": "",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "manifestation-contre-cnews-a-paris-plusieurs-milliers-de-personnes-demandent-a-l",
+    "titre": "Manifestation contre CNews : à Paris, plusieurs milliers de personnes demandent à l’Arcom de « débrancher » la chaîne de Vincent Bolloré",
+    "domaine": "politique-institutions",
+    "score": 0.0,
+    "medias": [],
+    "liens": [],
+    "recent": "",
+    "date": "2026-12-13",
+    "couverture": {
+     "etat": "traite",
+     "date": "2026-11-17",
+     "titre": "CNews : la pétition de 1 million de signatures peut-elle faire plier la chaîne ?"
+    },
+    "importance": "normale",
+    "une": false,
+    "titre_fr": "Manifestation contre CNews : à Paris, plusieurs milliers de personnes demandent à l'Arcom de débrancher la chaîne de Vincent Bolloré",
+    "en_clair": "Plusieurs milliers de personnes manifestent à Paris pour demander à l'Arcom de débrancher CNews, la chaîne de Vincent Bolloré.",
+    "matiere_modele": "culture-divertissement",
+    "coherence": "8dea39cc24dd",
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "importance": 0
+    },
+    "theme_v": 3,
+    "theme": "",
+    "theme_origine": "modele"
+   }
+  ],
   "2026-12-12": [
    {
     "id": "une-violente-deflagration-dans-une-usine-d-explosifs-en-serb",
@@ -139,7 +1610,7 @@
      "etat": "non",
      "raison": "stock"
     },
-    "note": 2,
+    "note": 4,
     "image": "https://img.20mn.fr/qIkxA3FTS8aXerzLnS-F4yk/1200x768_12-decembre-2026-obrenovac-serbie-apres-l-explosion-survenue-a-l-usine-prva-iskra-namenska-a-baric-un-grand-nombre-de-batiments-ont-ete-endommages-a-mala-mostanica-a-3-8-km-de-baric-photo-antonio-ahel-ata-images-pixsell-pix-sell-261212-pxl-explosion-serbia099-credit-t-k-ata-images-pix-sell-sipa-2612121322",
     "image_source": "20 Minutes",
     "importance": "haute",
@@ -148,7 +1619,6 @@
     "en_clair": "Une violente déflagration dans une usine d'explosifs en Serbie a fait plusieurs morts et des centaines de blessés. La piste du sabotage n'est pas exclue par les autorités.",
     "matiere_modele": "international",
     "coherence": "151670c5b75f",
-    "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
@@ -156,7 +1626,8 @@
     },
     "theme_v": 3,
     "theme": "",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "climat_ia": true
    },
    {
     "id": "belgique-le-premier-ministre-conservateur-bart-de-wever-demi",
@@ -185,6 +1656,7 @@
      "RTS",
      "South China Morning Post",
      "The Globe and Mail",
+     "The Guardian",
      "The Hindu",
      "Toute l'Europe"
     ],
@@ -193,6 +1665,16 @@
       "source": "Le Monde",
       "url": "https://www.lemonde.fr/international/article/2026/12/12/belgique-le-premier-ministre-conservateur-bart-de-wever-demissionne-sur-fond-de-crise-budgetaire_6821174_3210.html",
       "titre": "Belgique : le premier ministre conservateur, Bart De Wever, démissionne, sur fond de crise budgétaire"
+     },
+     {
+      "source": "BBC World",
+      "url": "https://www.bbc.co.uk/news/articles/c9772g3v4ng6o?at_medium=RSS&at_campaign=rss",
+      "titre": "Belgium's prime minister resigns after failed budget negotiations"
+     },
+     {
+      "source": "The Guardian",
+      "url": "https://www.theguardian.com/world/2026/dec/12/belgium-government-resigns-failure-agree-cost-cutting-budget",
+      "titre": "Belgian prime minister resigns after failure to agree cost-cutting budget"
      }
     ],
     "extraits": [
@@ -205,7 +1687,7 @@
      "etat": "non",
      "raison": "fait"
     },
-    "note": 2,
+    "note": 4,
     "image": "https://img.lemde.fr/2026/12/12/248/0/2979/1489/644/322/60/0/3894601_ftp-1-znsber4mawvm-564d339d0bbb4167b924b89d0e469bf1-0-181e046ff4f44a5496a51f9266d7b86e.jpg",
     "image_source": "Le Monde",
     "importance": "haute",
@@ -214,15 +1696,15 @@
     "en_clair": "Le Premier ministre conservateur belge, Bart De Wever, a présenté sa démission au roi en raison de divergences sur le budget. Le souverain avait refusé une première demande de démission début novembre.",
     "matiere_modele": "politique-institutions",
     "coherence": "f94dde55216d",
-    "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
-     "importance": 92
+     "importance": 96
     },
     "theme_v": 3,
     "theme": "Budget de la France",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "climat_ia": true
    },
    {
     "id": "en-israel-apres-des-semaines-d-incertitude-gadi-eisenkot-evi",
@@ -237,6 +1719,7 @@
      "Basta!",
      "Buenos Aires Times",
      "Challenges",
+     "Channel NewsAsia",
      "Daily Maverick",
      "Dawn",
      "Euractiv France",
@@ -248,6 +1731,8 @@
      "France Info",
      "Haaretz",
      "Hindustan Times",
+     "Japan Times",
+     "Korea Times",
      "L'Express",
      "La Tribune",
      "Le Devoir",
@@ -306,7 +1791,6 @@
     "en_clair": "Gadi Eisenkot a été élu Premier ministre par les parlementaires israéliens, remplaçant Benyamin Netanyahou. Ce changement de pouvoir ouvre une période de tensions politiques, Netanyahou appelant à des manifestations contre le nouveau gouvernement.",
     "matiere_modele": "politique-institutions",
     "coherence": "31d78d92b899",
-    "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
@@ -314,7 +1798,8 @@
     },
     "theme_v": 3,
     "theme": "Proche-Orient",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "climat_ia": true
    },
    {
     "id": "douze-idees-de-cadeaux-de-noel-scientifiques-a-offrir-ou-a-s",
@@ -370,7 +1855,8 @@
     },
     "theme_v": 3,
     "theme": "",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "doublon_de": "les-12-meilleurs-livres-de-sciences-a-offrir-pour-noel-2026"
    },
    {
     "id": "ryanair-data-breach-exposes-personal-details-of-500-000-pass",
@@ -417,7 +1903,6 @@
     "en_clair": "Ryanair a subi une fuite de données touchant environ 500 000 passagers, avec des informations personnelles compromises. Cet incident rappelle les risques de cybersécurité auxquels sont exposées les compagnies aériennes et leurs clients.",
     "matiere_modele": "tech-numerique",
     "coherence": "e9999841fe91",
-    "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
@@ -425,7 +1910,8 @@
     },
     "theme_v": 3,
     "theme": "",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "climat_ia": true
    },
    {
     "id": "baby-monkey-punch-global-internet-sensation-dies-in-japan-zo",
@@ -483,7 +1969,6 @@
     "en_clair": "Punch, un jeune macaque devenu célèbre sur Internet, est mort dans un zoo près de Tokyo. Sa disparition a provoqué une vague d'émotion et de nombreux hommages de la part de ses fans au Japon et dans le monde.",
     "matiere_modele": "culture-divertissement",
     "coherence": "b9281f793a67",
-    "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
@@ -491,7 +1976,8 @@
     },
     "theme_v": 3,
     "theme": "",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "climat_ia": true
    },
    {
     "id": "de-retour-en-espagne-carles-puigdemont-appelle-a-relancer-le",
@@ -550,7 +2036,6 @@
     "en_clair": "Carles Puigdemont, leader indépendantiste catalan, est revenu en Espagne après neuf ans d'exil et appelle à relancer le mouvement séparatiste. Ce retour relance les tensions politiques autour de l'indépendance de la Catalogne.",
     "matiere_modele": "politique-institutions",
     "coherence": "a05247355caf",
-    "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
@@ -558,7 +2043,8 @@
     },
     "theme_v": 3,
     "theme": "",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "climat_ia": true
    },
    {
     "id": "etats-unis-un-tireur-de-19-ans-fait-un-mort-et-un-blesse-dev",
@@ -597,6 +2083,11 @@
       "source": "New York Times",
       "url": "https://www.nytimes.com/2026/12/11/us/milwaukee-islamic-center-shooting-mosque.html",
       "titre": "One Killed in ‘Targeted Attack’ at Milwaukee Mosque, Police Say"
+     },
+     {
+      "source": "Le Monde",
+      "url": "https://www.lemonde.fr/international/article/2026/12/12/etats-unis-deux-morts-et-un-blesse-dans-une-fusillade-au-centre-islamique-de-milwaukee_6820807_3210.html",
+      "titre": "Etats-Unis : un tireur a fait un mort et un blessé dans un centre islamique de Milwaukee"
      }
     ],
     "extraits": [
@@ -610,7 +2101,7 @@
      "etat": "non",
      "raison": "stock"
     },
-    "note": 2,
+    "note": 4,
     "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/74f1/live/53fd1ac0-f5b8-11f1-a0b3-dd947cb09e37.jpg",
     "image_source": "BBC World",
     "importance": "haute",
@@ -619,7 +2110,6 @@
     "en_clair": "Un jeune homme de 19 ans a ouvert le feu devant une mosquée à Milwaukee, tuant une personne et en blessant une autre. L'assaillant, qui portait un symbole nazi, a été abattu, et cet acte est considéré comme une attaque ciblée contre la communauté musulmane.",
     "matiere_modele": "international",
     "coherence": "077ff33b4add",
-    "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
@@ -627,7 +2117,8 @@
     },
     "theme_v": 3,
     "theme": "",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "climat_ia": true
    },
    {
     "id": "ethel-caterham-world-s-oldest-person-dies-at-117",
@@ -685,7 +2176,6 @@
     "en_clair": "Ethel Caterham, la personne la plus âgée du monde, est décédée à 117 ans dans une maison de retraite en Angleterre. Sa longévité exceptionnelle a marqué les esprits, puisqu'elle était la dernière personne à avoir vécu sous le règne du roi Édouard VII.",
     "matiere_modele": "international",
     "coherence": "179fc61f7a46",
-    "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
@@ -693,7 +2183,8 @@
     },
     "theme_v": 3,
     "theme": "",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "climat_ia": true
    },
    {
     "id": "etats-unis-le-congres-americain-adopte-un-budget-et-evite-la",
@@ -758,7 +2249,6 @@
     "en_clair": "Le Congrès des États-Unis a adopté un budget de court terme pour financer les agences fédérales jusqu'en mars, évitant une paralysie de l'État. Ce vote de dernière minute permet d'éviter une fermeture des services publics juste avant Noël.",
     "matiere_modele": "politique-institutions",
     "coherence": "21735dba92a4",
-    "climat_ia": true,
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
@@ -766,7 +2256,8 @@
     },
     "theme_v": 3,
     "theme": "Trump et États-Unis",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "climat_ia": true
    },
    {
     "id": "who-are-the-leaders-of-germany-s-1st-far-right-state-governm",
@@ -810,7 +2301,7 @@
     "doublon_de": "allemagne-l-afd-a-peine-au-pouvoir-en-saxe-anhalt-attaque-l-",
     "importance": "haute",
     "une": false,
-    "coherence": "50cd18d360e2",
+    "coherence": "089b6583dc64",
     "en_clair": "The election of an Alternative für Deutschland government in Saxony-Anhalt a watershed moment for German politics.",
     "resume_source": true
    },
@@ -860,7 +2351,6 @@
     "en_clair": "Anthony Joshua a battu Tyson Fury par décision majoritaire lors d'un combat très attendu. Cette victoire lui permet de remporter la ceinture WBA des poids lourds et de s'imposer dans la rivalité anglaise.",
     "matiere_modele": "sport",
     "coherence": "d5172f7673ad",
-    "climat_ia": true,
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
@@ -868,7 +2358,8 @@
     },
     "theme_v": 3,
     "theme": "Autres sports",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "climat_ia": true
    },
    {
     "id": "sex-drugs-and-security-clearances-the-trouble-with-nationali",
@@ -913,7 +2404,6 @@
     "en_clair": "Des responsables américains explorent une « nationalisation douce » de l'intelligence artificielle. Le mode de vie de nombreux chercheurs de la Silicon Valley pourrait les empêcher d'obtenir les habilitations de sécurité nécessaires.",
     "matiere_modele": "tech-numerique",
     "coherence": "cb0eab0be66d",
-    "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
@@ -921,7 +2411,8 @@
     },
     "theme_v": 3,
     "theme": "Intelligence artificielle",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "climat_ia": true
    },
    {
     "id": "trump-xi-jinping-to-have-dinner-after-g20-summit-in-miami-wh",
@@ -973,7 +2464,6 @@
     "en_clair": "Le président américain Donald Trump organisera un dîner bilatéral avec son homologue chinois Xi Jinping en marge du sommet du G20 à Miami. Aucune annonce majeure n'est attendue à l'issue de cette rencontre.",
     "matiere_modele": "international",
     "coherence": "c415c6036f30",
-    "climat_ia": true,
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
@@ -981,7 +2471,8 @@
     },
     "theme_v": 3,
     "theme": "Trump et États-Unis",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "climat_ia": true
    },
    {
     "id": "au-yemen-55-morts-dans-le-bombardement-d-une-prison-selon-le",
@@ -1024,7 +2515,6 @@
     "en_clair": "Le bombardement d'une prison au Yémen a fait 55 morts, d'après le ministère de la santé houthiste. Une explosion a également été signalée dans la capitale Sanaa après des tirs de missiles.",
     "matiere_modele": "international",
     "coherence": "e520c2fcd5a5",
-    "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
@@ -1032,7 +2522,8 @@
     },
     "theme_v": 3,
     "theme": "Proche-Orient",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "climat_ia": true
    },
    {
     "id": "gaza-doctors-deliver-baby-after-israeli-strike-kills-pregnan",
@@ -1081,7 +2572,6 @@
     "en_clair": "Des médecins à Gaza ont réussi à sauver un bébé par césarienne après que sa mère enceinte a été tuée par une frappe israélienne. L'opération a été possible car les signes vitaux du fœtus ont été détectés à l'arrivée du corps à l'hôpital.",
     "matiere_modele": "international",
     "coherence": "28d8af8e45ce",
-    "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
@@ -1089,7 +2579,8 @@
     },
     "theme_v": 3,
     "theme": "Proche-Orient",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "climat_ia": true
    },
    {
     "id": "trump-putin-and-zelenskyy-agree-to-ukraine-holiday-ceasefire",
@@ -1153,7 +2644,8 @@
     },
     "theme_v": 3,
     "theme": "Ukraine et Russie",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "doublon_de": "trump-announces-ukraine-ceasefire-over-russia-s-christmas-af"
    },
    {
     "id": "onu-l-ascension-de-lana-nusseibeh-candidate-controversee-au-",
@@ -1196,7 +2688,6 @@
     "en_clair": "La diplomate émiratie Lana Nusseibeh est candidate pour succéder à António Guterres comme secrétaire générale de l'ONU. Sa candidature est controversée en raison du rôle des Émirats arabes unis dans la guerre au Soudan.",
     "matiere_modele": "international",
     "coherence": "8b1b5e3518cd",
-    "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
@@ -1204,7 +2695,8 @@
     },
     "theme_v": 3,
     "theme": "",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "climat_ia": true
    },
    {
     "id": "what-did-china-get-out-of-the-jensen-huang-affair-the-loomin",
@@ -1247,7 +2739,6 @@
     "en_clair": "Le PDG de Nvidia, Jensen Huang, a de nouveau été interrogé par le Sénat américain dans le cadre d'une affaire d'espionnage. Les réponses restent floues, révélant la fragilité des relations entre les États-Unis et la Chine.",
     "matiere_modele": "tech-numerique",
     "coherence": "05d782c5fd66",
-    "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
@@ -1255,7 +2746,8 @@
     },
     "theme_v": 3,
     "theme": "Intelligence artificielle",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "climat_ia": true
    },
    {
     "id": "the-best-gifts-for-book-lovers-2026-e-readers-handy-accessor",
@@ -1293,7 +2785,6 @@
     "en_clair": "Une sélection de cadeaux pour les passionnés de lecture est proposée, incluant liseuses, accessoires et coffrets de livres. Ces idées visent à faire plaisir à tout amateur de livres.",
     "matiere_modele": "culture-divertissement",
     "coherence": "16b739dfaf0b",
-    "climat_ia": true,
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
@@ -1301,7 +2792,8 @@
     },
     "theme_v": 3,
     "theme": "Livres et théâtre",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "climat_ia": true
    },
    {
     "id": "ebola-en-rdc-face-a-une-epidemie-hors-de-contr-le-l-oms-recl",
@@ -1345,7 +2837,6 @@
     "en_clair": "L'Organisation mondiale de la santé demande une cessation des hostilités d'au moins six mois en République démocratique du Congo. L'épidémie d'Ebola y est hors de contrôle, avec plus de 13 000 cas.",
     "matiere_modele": "sciences-environnement",
     "coherence": "2be34054857a",
-    "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
@@ -1353,7 +2844,8 @@
     },
     "theme_v": 3,
     "theme": "Épidémie Ebola en RDC",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "climat_ia": true
    },
    {
     "id": "mark-carney-re-oit-narendra-modi-pour-parachever-la-reconcil",
@@ -1398,7 +2890,8 @@
     },
     "theme_v": 3,
     "theme": "",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "doublon_de": "india-canada-trade-deal-tariffs-on-nearly-100-products-to-be"
    },
    {
     "id": "us-lawmakers-block-controversial-white-house-science-overhau",
@@ -1436,14 +2929,14 @@
     "en_clair": "Des parlementaires américains ont bloqué un projet de réorganisation de la politique scientifique de la Maison Blanche. Ce projet était controversé.",
     "matiere_modele": "politique-institutions",
     "coherence": "a89a1edda04b",
-    "climat_ia": true,
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
      "importance": 8
     },
     "image": "https://media.nature.com/lw1200/magazine-assets/d41586-026-04068-x/d41586-026-04068-x_54086318.jpg",
-    "image_source": "Nature"
+    "image_source": "Nature",
+    "climat_ia": true
    },
    {
     "id": "watch-researcher-tells-bbc-why-he-wanted-to-expose-security-",
@@ -1489,12 +2982,12 @@
     "en_clair": "Un analyste en cybersécurité a révélé des vulnérabilités dans les systèmes d'immigration de six pays. Cette affaire souligne les préoccupations croissantes concernant les risques informatiques à l'ère de l'intelligence artificielle.",
     "matiere_modele": "tech-numerique",
     "coherence": "81e7ce9c8cbe",
-    "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
      "importance": 8
-    }
+    },
+    "climat_ia": true
    },
    {
     "id": "almost-1-500-myanmar-nationals-sent-back-by-malaysia-return-",
@@ -1545,7 +3038,6 @@
     "en_clair": "Près de 1 500 migrants birmans sont arrivés samedi en Birmanie, renvoyés par la Malaisie par voie maritime. Ce rapatriement suscite des inquiétudes sur leur sort dans un pays en guerre.",
     "matiere_modele": "international",
     "coherence": "7fdb7044378a",
-    "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
@@ -1553,7 +3045,8 @@
     },
     "theme_v": 3,
     "theme": "",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "climat_ia": true
    },
    {
     "id": "gotye-sues-doechii-for-10-million-over-anxiety-sample",
@@ -1599,7 +3092,6 @@
     "en_clair": "Gotye a intenté un procès à Doechii pour l'utilisation non autorisée d'un extrait de sa chanson. Il affirme n'avoir reçu aucun dollar pour ce sample utilisé dans le titre de la rappeuse.",
     "matiere_modele": "culture-divertissement",
     "coherence": "5d91ecd8f607",
-    "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
@@ -1607,7 +3099,8 @@
     },
     "theme_v": 3,
     "theme": "Musique",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "climat_ia": true
    },
    {
     "id": "england-drawn-with-morocco-for-2027-women-s-world-cup",
@@ -1659,7 +3152,6 @@
     "en_clair": "L'Angleterre a été placée dans le même groupe que le Maroc, le Danemark et la Colombie pour le Mondial 2027. Ce tirage au sort détermine les premiers adversaires des équipes en lice.",
     "matiere_modele": "sport",
     "coherence": "fac0f2707162",
-    "climat_ia": true,
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
@@ -1667,7 +3159,8 @@
     },
     "theme_v": 3,
     "theme": "Football",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "climat_ia": true
    },
    {
     "id": "reseaux-sociaux-interdits-aux-ados-apres-6-mois-la-loi-austr",
@@ -1720,7 +3213,8 @@
     },
     "theme_v": 3,
     "theme": "",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "doublon_de": "reseaux-sociaux-un-an-apres-les-resultats-mitiges-de-l-inter"
    },
    {
     "id": "emission-du-12-decembre-2026",
@@ -1759,15 +3253,15 @@
     "en_clair": "L'émission du 12 décembre 2026 a reçu plusieurs invités, dont des dirigeants d'entreprises et des experts. Ce programme aborde des sujets d'actualité économique et scientifique.",
     "matiere_modele": "economie-entreprises",
     "coherence": "542433160ed2",
-    "climat_ia": true,
     "climat": {
-     "sens": "off",
+     "sens": "on",
      "facteur": "avis du modèle",
      "importance": 8
     },
     "theme_v": 3,
     "theme": "",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "climat_ia": true
    },
    {
     "id": "tomb-raider-s-status-as-an-all-time-classic-video-game-owes-",
@@ -1803,7 +3297,6 @@
     "en_clair": "Une équation mathématique gravée sur un pont en 1843 a contribué à la création du jeu Tomb Raider. Ce lien inattendu montre comment les mathématiques influencent la conception des jeux vidéo.",
     "matiere_modele": "culture-divertissement",
     "coherence": "5db10491badf",
-    "climat_ia": true,
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
@@ -1813,7 +3306,8 @@
     "theme": "",
     "theme_origine": "modele",
     "image": "https://static.scientificamerican.com/dam/asset/9df86c72-0390-4915-9aa4-78810a9bf768/Tomb-Raider.jpg?m=1796661290.738&w=1200",
-    "image_source": "Scientific American"
+    "image_source": "Scientific American",
+    "climat_ia": true
    },
    {
     "id": "this-triple-star-system-is-so-odd-that-astronomers-are-surpr",
@@ -1848,7 +3342,6 @@
     "en_clair": "Un système stellaire composé d'une naine rouge et de deux naines blanches a été découvert. Sa configuration inhabituelle surprend les astronomes.",
     "matiere_modele": "sciences-environnement",
     "coherence": "249682bf7218",
-    "climat_ia": true,
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
@@ -1856,7 +3349,8 @@
     },
     "theme_v": 3,
     "theme": "",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "climat_ia": true
    },
    {
     "id": "centres-de-donnees-enquete-sur-ces-bombes-a-retardement-ecol",
@@ -1899,7 +3393,6 @@
     "en_clair": "Une enquête internationale menée par quatorze médias établit l'empreinte énergétique des data centers en Europe. Ces infrastructures, qui se multiplient, posent un problème environnemental.",
     "matiere_modele": "sciences-environnement",
     "coherence": "a506b97fe5c9",
-    "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
@@ -1907,7 +3400,8 @@
     },
     "theme_v": 3,
     "theme": "Énergie et nucléaire",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "climat_ia": true
    },
    {
     "id": "openai-really-wants-you-to-know-its-new-model-doesn-t-suck",
@@ -1945,7 +3439,6 @@
     "en_clair": "OpenAI tente de regagner la confiance des utilisateurs après les critiques sévères reçues par son précédent modèle. L'entreprise communique pour rassurer sur la qualité de sa nouvelle version.",
     "matiere_modele": "tech-numerique",
     "coherence": "b679346ffd1d",
-    "climat_ia": true,
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
@@ -1953,7 +3446,8 @@
     },
     "theme_v": 3,
     "theme": "Intelligence artificielle",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "climat_ia": true
    },
    {
     "id": "carte-vitale-d-o-viennent-les-milliards-d-euros-d-economies-",
@@ -1991,7 +3485,6 @@
     "en_clair": "L'équipe du candidat David Lisnard cible le maintien des droits à l'Assurance-maladie après la fin d'un contrat de travail. Le montant des économies potentielles n'a pas été précisé.",
     "matiere_modele": "politique-institutions",
     "coherence": "268b40523aed",
-    "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
@@ -1999,7 +3492,8 @@
     },
     "theme_v": 3,
     "theme": "Présidentielle 2027",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "climat_ia": true
    },
    {
     "id": "ukraine-peut-etre-plus-de-3-400-prisonniers-echanges-et-2-co",
@@ -2058,7 +3552,8 @@
     },
     "theme_v": 3,
     "theme": "Ukraine et Russie",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "doublon_de": "trump-announces-ukraine-ceasefire-over-russia-s-christmas-af"
    },
    {
     "id": "fusion-nucleaire-le-soleil-artificiel-fran-ais-pulverise-son",
@@ -2096,7 +3591,6 @@
     "en_clair": "Le tokamak WEST du CEA a maintenu un plasma de fusion pendant près de 39 minutes, battant son précédent record. Cette performance repousse les limites de la recherche sur la fusion.",
     "matiere_modele": "sciences-environnement",
     "coherence": "7eb5b667f454",
-    "climat_ia": true,
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
@@ -2106,7 +3600,8 @@
     "theme": "Énergie et nucléaire",
     "theme_origine": "modele",
     "image": "https://img.numerama.com/www.numerama.com/wp-content/uploads/2025/02/tokamak-west-hall.jpg?resize=1600,900&key=dc45d9a8",
-    "image_source": "Numerama"
+    "image_source": "Numerama",
+    "climat_ia": true
    },
    {
     "id": "en-ukraine-sur-la-piste-des-dronistes-russes-traques-pour-cr",
@@ -2145,7 +3640,6 @@
     "en_clair": "Des opérateurs de drones russes sont traqués en Ukraine pour des crimes de guerre. Moscou intensifie son offensive en ciblant les civils avec ces engins.",
     "matiere_modele": "international",
     "coherence": "aa6eda203dcd",
-    "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
@@ -2153,7 +3647,8 @@
     },
     "theme_v": 3,
     "theme": "Ukraine et Russie",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "climat_ia": true
    },
    {
     "id": "presidentielle-2027-david-lisnard-un-vieux-routier-du-libera",
@@ -2195,10 +3690,9 @@
     "image_source": "Le Monde",
     "importance": "haute",
     "une": false,
-    "coherence": "f349ff81a699",
+    "coherence": "0677c2943a83",
     "en_clair": "L’aspiration des Français à une réforme sociétale profonde sera sans aucun doute l’un des enjeux du scrutin du printemps 2027.",
     "resume_source": true,
-    "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
@@ -2206,7 +3700,8 @@
     },
     "theme_v": 3,
     "theme": "Présidentielle 2027",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "climat_ia": true
    },
    {
     "id": "why-was-bougainville-s-bid-for-independence-rejected-by-the-",
@@ -2252,12 +3747,12 @@
     "importance": "normale",
     "une": false,
     "coherence": "360b7cfa17e6",
-    "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
      "importance": 8
-    }
+    },
+    "climat_ia": true
    },
    {
     "id": "budget-de-la-secu-sebastien-lecornu-enclenche-le-49-3-sur-la-partie-recettes-et-",
@@ -2306,12 +3801,12 @@
     "importance": "normale",
     "une": false,
     "coherence": "3aa5db952dbc",
-    "climat_ia": true,
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
      "importance": 0
-    }
+    },
+    "climat_ia": true
    },
    {
     "id": "cyberattaques-et-ia-donald-trump-ordonne-un-audit-des-risques-sur-les-systemes-f",
@@ -2335,12 +3830,12 @@
     "importance": "normale",
     "une": false,
     "coherence": "3ef132ecc8c2",
-    "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
      "importance": 0
-    }
+    },
+    "climat_ia": true
    },
    {
     "id": "la-coree-du-nord-tire-des-missiles-balistiques-pour-le-deuxieme-jour-de-suite-an",
@@ -2875,6 +4370,11 @@
       "source": "Libération",
       "url": "https://www.liberation.fr/economie/economie-numerique/un-an-apres-linterdiction-des-reseaux-sociaux-aux-moins-de-16-ans-en-australie-un-bilan-plus-que-mitige-20261210_7K6VF4SE3FEK5EQJ2LGDKVH3UY/",
       "titre": "Un an après l’interdiction des réseaux sociaux aux moins de 16 ans en Australie, un bilan plus que mitigé"
+     },
+     {
+      "source": "Next (ex-Next INpact)",
+      "url": "https://next.ink/273361/reseaux-sociaux-interdits-aux-ados-apres-6-mois-la-loi-australienne-peu-efficace/",
+      "titre": "Réseaux sociaux interdits aux ados : après 6 mois, la loi australienne peu efficace"
      }
     ],
     "extraits": [
@@ -2915,9 +4415,11 @@
     "medias": [
      "El País",
      "France Info",
+     "Gizmodo",
      "Le Monde",
      "Libération",
      "New York Times",
+     "ScienceDaily",
      "Sciences et Avenir",
      "Scientific American"
     ],
@@ -2964,7 +4466,7 @@
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
-     "importance": 28
+     "importance": 36
     },
     "coherence": "dc8eec33ab2c",
     "climat_ia": true

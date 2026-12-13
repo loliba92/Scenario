@@ -1,6 +1,6 @@
 {
  "version": 1,
- "genere_le": "2026-12-12",
+ "genere_le": "2026-12-13",
  "jours": {
   "2026-11-26": {
    "total": 1,
@@ -181,49 +181,66 @@
    }
   },
   "2026-12-11": {
-   "total": 20,
+   "total": 23,
    "themes": {
+    "Intelligence artificielle": 7,
     "Football": 1,
-    "Intelligence artificielle": 6,
     "Présidentielle 2027": 3,
     "Ukraine et Russie": 1,
     "Musique": 1
    },
    "medias": {
+    "Intelligence artificielle": 41,
     "Football": 4,
-    "Intelligence artificielle": 32,
     "Présidentielle 2027": 2,
     "Ukraine et Russie": 8,
     "Musique": 15
    }
   },
   "2026-12-12": {
-   "total": 34,
+   "total": 33,
    "themes": {
+    "Livres et théâtre": 2,
     "Budget de la France": 2,
     "Proche-Orient": 3,
     "Trump et États-Unis": 4,
     "Autres sports": 1,
     "Intelligence artificielle": 2,
-    "Ukraine et Russie": 3,
-    "Livres et théâtre": 1,
     "Épidémie Ebola en RDC": 1,
     "Musique": 1,
     "Énergie et nucléaire": 2,
+    "Ukraine et Russie": 1,
     "Présidentielle 2027": 1
    },
    "medias": {
-    "Budget de la France": 23,
-    "Proche-Orient": 50,
+    "Livres et théâtre": 9,
+    "Budget de la France": 24,
+    "Proche-Orient": 53,
     "Trump et États-Unis": 25,
     "Autres sports": 6,
     "Intelligence artificielle": 5,
-    "Ukraine et Russie": 14,
-    "Livres et théâtre": 2,
     "Épidémie Ebola en RDC": 2,
     "Musique": 4,
     "Énergie et nucléaire": 5,
+    "Ukraine et Russie": 3,
     "Présidentielle 2027": 4
+   }
+  },
+  "2026-12-13": {
+   "total": 9,
+   "themes": {
+    "Extrême droite en Europe": 1,
+    "Accord Inde-Canada": 1,
+    "Trump et États-Unis": 1,
+    "Musique": 1,
+    "Ukraine et Russie": 2
+   },
+   "medias": {
+    "Extrême droite en Europe": 9,
+    "Accord Inde-Canada": 17,
+    "Trump et États-Unis": 10,
+    "Musique": 13,
+    "Ukraine et Russie": 26
    }
   }
  }
