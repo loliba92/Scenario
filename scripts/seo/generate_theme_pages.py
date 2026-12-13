@@ -67,6 +67,9 @@ ENTRY_RE = re.compile(r'<tr data-domain="([a-z-]*)"[^>]*>(.*?)</tr>', re.DOTALL)
 # : display_date la découpe par position fixe (les 10 premiers
 # caractères sont toujours AAAA-MM-JJ), et href en a besoin en entier
 # pour pointer vers le bon fichier.
+# Tout lien du menu ou du pied de page vers une page de la racine (actualite.html, climat.html, a-venir.html,
+# sources.html, newsletter.html, cookies.html…) : themes/ est un cran plus profond, il faut donc « ../ ».
+RACINE_HTML_RE = re.compile(r'href="(?![a-z]+:|/|\.\./|#)([A-Za-z0-9_-]+\.html)((?:[?#][^"]*)?")')
 TITLE_RE = re.compile(r'<a href="archives/(\d{4}-\d{2}-\d{2}(?:-[a-z0-9-]+)?)\.html"([^>]*)>([^<]+)</a>')
 QUESTION_RE = re.compile(r'title="([^"]*)"')
 KIND_RE = re.compile(r'<span class="eval-badge[^"]*" data-kind="([a-z]+)"')
@@ -312,22 +315,14 @@ def render_page(domain, entries, style_block, masthead_nav, follow_footer, tail_
     # Les liens du masthead/nav pointent vers la racine (index.html, archives.html…)
     # depuis glossaire.html (profondeur 0) ; themes/ est un cran plus profond, donc
     # préfixer chaque lien relatif de "../" comme le fait déjà archives/{date}.html.
-    masthead_nav_rel = re.sub(
-        r'href="(index\.html|archives\.html|glossaire\.html|le-projet\.html|recherche\.html|newsletter\.html|contact\.html)',
-        r'href="../\1',
-        masthead_nav,
-    )
+    masthead_nav_rel = re.sub(RACINE_HTML_RE, r'href="../\1\2', masthead_nav)
     masthead_nav_rel = masthead_nav_rel.replace('src="assets/logo.svg"', 'src="../assets/logo.svg"')
     # La page thème courante n'est pas dans le nav (voir docs/strategie-anglais.md
     # précédent pour guide-pedagogique.html) : retire l'aria-current="page" hérité
     # du lien Glossaire.
     masthead_nav_rel = masthead_nav_rel.replace(' aria-current="page"', "")
 
-    follow_footer_rel = re.sub(
-        r'href="(mentions-legales\.html|politique-de-confidentialite\.html)"',
-        r'href="../\1"',
-        follow_footer,
-    )
+    follow_footer_rel = re.sub(RACINE_HTML_RE, r'href="../\1\2', follow_footer)
 
     tail_scripts_rel = tail_scripts.replace(
         'src="assets/pwa-install.js"', 'src="../assets/pwa-install.js"'
