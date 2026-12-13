@@ -52,17 +52,36 @@ class FluxTest(unittest.TestCase):
         r.generer_images(self.donnees, self.faux)
         self.assertEqual(len(self.appels), n)
 
-    def test_une_actualite_deja_diffusee_un_jour_precedent_n_est_pas_reprise(self):
-        etat = {"2026-12-11-a.jpg": {"id": "a", "jour": "2026-12-11", "vu": "2026-12-11T09:00:00+00:00"}}
+    def test_une_actualite_deja_diffusee_n_est_pas_reprise(self):
+        etat = {"2026-12-11-a.jpg": {"id": "a", "jour": "2026-12-11", "vu": "2026-12-11T09:00:00+00:00", "creneau": "matin"}}
         imgs = r.generer_images(self.donnees, self.faux, etat)
         self.assertEqual([it["id"] for _, it, _ in imgs], ["b"])
 
-    def test_au_plus_cinq_par_jour_et_celles_du_matin_restent(self):
-        self.donnees["jours"]["2026-12-12"] = [item(c) for c in "abcdefg"]
-        etat = {"2026-12-12-a.jpg": {"id": "a", "jour": "2026-12-12", "vu": "2026-12-12T05:00:00+00:00"},
-                "2026-12-12-b.jpg": {"id": "b", "jour": "2026-12-12", "vu": "2026-12-12T05:00:00+00:00"}}
+    def test_meme_article_source_sous_un_autre_identifiant_n_est_pas_repris(self):
+        """La page renomme parfois une actualité : mêmes articles sources, nouvel identifiant."""
+        etat = {"2026-12-12-a.jpg": {"id": "ancien", "jour": "2026-12-12", "vu": "2026-12-12T08:00:00+00:00",
+                                     "creneau": "matin", "urls": ["https://x.fr/1"]}}
+        self.donnees["jours"]["2026-12-12"] = [dict(item("nouveau", "Renommée"), liens=[{"url": "https://x.fr/1"}]), item("autre")]
         ids = [it["id"] for _, it, _ in r.generer_images(self.donnees, self.faux, etat)]
-        self.assertEqual(ids, ["a", "b", "c", "d", "e"])
+        self.assertEqual(ids, ["autre"])
+
+    def test_deux_par_creneau_et_note_minimale(self):
+        self.donnees["jours"]["2026-12-12"] = [item("loto", n=1), item("a"), item("b"), item("c"), item("d")]
+        ids = [it["id"] for _, it, _ in r.generer_images(self.donnees, self.faux, {}, "soir")]
+        self.assertEqual(ids, ["a", "b"])                      # le Loto (note 1) est écarté, puis 2 au plus
+
+    def test_celles_deja_prises_au_creneau_comptent(self):
+        self.donnees["jours"]["2026-12-12"] = [item(c) for c in "abcd"]
+        etat = {"2026-12-12-a.jpg": {"id": "a", "jour": "2026-12-12", "vu": "2026-12-12T07:00:00+00:00", "creneau": "matin"}}
+        ids = [it["id"] for _, it, _ in r.generer_images(self.donnees, self.faux, etat, "matin")]
+        self.assertEqual(ids, ["b"])                           # une seule place restait au créneau du matin
+
+    def test_creneaux_de_paris(self):
+        utc = lambda h: dt.datetime(2026, 12, 12, h, 5, tzinfo=dt.timezone.utc)
+        self.assertEqual(r.creneau_de(utc(7)), "matin")        # 8 h à Paris
+        self.assertEqual(r.creneau_de(utc(17)), "soir")        # 18 h à Paris
+        self.assertIsNone(r.creneau_de(utc(4)))                # 5 h
+        self.assertIsNone(r.creneau_de(utc(12)))               # 13 h
 
     def test_une_erreur_de_generation_ne_bloque_pas_les_autres(self):
         def casse(donnees, sortie, photo=None):

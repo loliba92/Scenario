@@ -5,8 +5,12 @@
   assets/social/actualite/{jour}-{id}.jpg : elle ne change plus, même si la page change ensuite.
 - Photo de l'article (grande version quand le média la propose) ; sans photo exploitable, l'image est quand même
   produite (fond sombre, même mise en page) : une entrée du flux a toujours une image.
-- Chaque actualité entre dans le flux au moment où elle est vue pour la première fois (data/reseaux.json) : le flux
-  s'allonge au fil de la journée, les plus récentes en premier. Flux séparé de feed-actualite.xml (un par jour, lu par des abonnés).
+- Deux créneaux par jour alimentent le flux : le matin (passage de 8 h) et le soir (passage de 18 h). À chacun, les
+  NB_PAR_CRENEAU actualités les plus importantes (note du modèle d'au moins NOTE_MIN) qui n'ont encore jamais été diffusées,
+  ni sous le même identifiant ni avec les mêmes articles sources (la page renomme parfois ses actualités). Soit 4 par jour au plus.
+  Les autres passages (5 h, 13 h) ne créent rien : la nuit, rien ne bouge et Make n'a rien à publier.
+- Chaque entrée du flux garde son titre et son texte (data/reseaux.json), date d'entrée figée. Flux séparé de
+  feed-actualite.xml (un par jour, lu par des abonnés).
 - Jamais bloquant : une erreur (photo, Chromium) laisse l'actualité sans image du jour, le passage suivant réessaie.
 """
 from __future__ import annotations
@@ -18,6 +22,7 @@ import re
 import sys
 import urllib.request
 from pathlib import Path
+from zoneinfo import ZoneInfo
 from xml.sax.saxutils import escape, quoteattr
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -29,7 +34,10 @@ FLUX = ROOT / "feed-reseaux.xml"
 FLUX_URL = "https://lesscenarios.fr/feed-reseaux.xml"
 ETAT = ROOT / "data" / "reseaux.json"
 DOSSIER = ROOT / "assets" / "social" / "actualite"
-NB_PAR_JOUR = 5
+NB_PAR_CRENEAU = 2         # actualités ajoutées au flux à chaque créneau (matin, soir) : 4 par jour au plus
+NOTE_MIN = 3               # note du modèle (1 à 5) en dessous de laquelle une actualité n'est pas publiée sur les réseaux
+CRENEAUX = {"matin": range(7, 11), "soir": range(17, 21)}    # heures de Paris des passages de 8 h et de 18 h
+PARIS = ZoneInfo("Europe/Paris")
 NB_FLUX = 20
 LARGEUR_MIN = 700          # en dessous, la photo serait floue sur 1080 px : image sans photo
 UA = "Mozilla/5.0 (compatible; ScenarioBot/1.0; +https://lesscenarios.fr)"
@@ -93,26 +101,34 @@ def donnees_image(it: dict) -> dict:
             "credit": it.get("image_source") or "", "focus": point_focal_de(it)}
 
 
-def retenues_du_jour(donnees: dict, etat: dict, jour: str) -> list[dict]:
-    """Actualités à diffuser aujourd'hui : jamais une actualité déjà diffusée un jour précédent, et au plus NB_PAR_JOUR
-    par jour (celles déjà prises plus tôt dans la journée restent, même si leur rang a changé depuis)."""
-    deja = {e["id"] for e in etat.values() if e.get("jour") != jour}
-    du_jour = {e["id"] for e in etat.values() if e.get("jour") == jour}
-    prises = len(du_jour)
+def creneau_de(quand: dt.datetime) -> str | None:
+    """Créneau (« matin » ou « soir ») d'un passage, d'après l'heure de Paris ; None pour 5 h, 13 h et la nuit."""
+    h = quand.astimezone(PARIS).hour
+    return next((nom for nom, heures in CRENEAUX.items() if h in heures), None)
+
+
+def urls_de(it: dict) -> set[str]:
+    return {l["url"] for l in (it.get("liens") or []) if l.get("url")}
+
+
+def retenues(donnees: dict, etat: dict, jour: str, creneau: str) -> list[dict]:
+    """Les actualités à ajouter à ce créneau : les plus importantes de la page, jamais déjà diffusées (identifiant ou articles
+    sources communs, quel que soit le jour), au plus NB_PAR_CRENEAU moins celles déjà prises à ce créneau."""
+    ids = {e["id"] for e in etat.values()}
+    urls = set().union(*(set(e.get("urls") or ()) for e in etat.values())) if etat else set()
+    restant = NB_PAR_CRENEAU - sum(1 for e in etat.values() if e.get("jour") == jour and e.get("creneau") == creneau)
     choix = []
     for it in diff.choix_du_jour(donnees, a.NB_TOP):
-        if it["id"] in deja:
+        if len(choix) >= restant:
+            break
+        if it["id"] in ids or (urls_de(it) & urls) or (it.get("note") or 0) < NOTE_MIN:
             continue
-        if it["id"] in du_jour:
-            choix.append(it)
-        elif prises < NB_PAR_JOUR:
-            choix.append(it)
-            prises += 1
+        choix.append(it)
     return choix
 
 
-def generer_images(donnees: dict, generer=None, etat: dict | None = None) -> list[tuple[str, dict, Path]]:
-    """Image de chaque actualité retenue du jour (créée si absente). Retourne (jour, actualité, fichier)."""
+def generer_images(donnees: dict, generer=None, etat: dict | None = None, creneau: str = "matin") -> list[tuple[str, dict, Path]]:
+    """Image de chaque actualité retenue à ce créneau (créée si absente). Retourne (jour, actualité, fichier)."""
     if generer is None:
         sys.path.insert(0, str(ROOT / "scripts" / "social"))
         import generate_actualite_image as g
@@ -120,7 +136,7 @@ def generer_images(donnees: dict, generer=None, etat: dict | None = None) -> lis
     jour = a.date_iso(donnees["genere_le"]).isoformat()
     DOSSIER.mkdir(parents=True, exist_ok=True)
     sortie = []
-    for it in retenues_du_jour(donnees, etat or {}, jour):
+    for it in retenues(donnees, etat or {}, jour, creneau):
         fichier = DOSSIER / nom_image(jour, it)
         if not fichier.exists():
             tmp = DOSSIER / (fichier.stem + ".photo")
@@ -150,10 +166,10 @@ def maintenant() -> dt.datetime:
     return dt.datetime.now(dt.timezone.utc).replace(microsecond=0)
 
 
-def mettre_a_jour_etat(etat: dict, images: list[tuple[str, dict, Path]], quand: dt.datetime) -> dict:
+def mettre_a_jour_etat(etat: dict, images: list[tuple[str, dict, Path]], quand: dt.datetime, creneau: str | None = None) -> dict:
     """Date d'entrée dans le flux : la première fois qu'on voit l'image. Ne change plus ensuite."""
     for jour, it, fichier in images:
-        e = etat.setdefault(fichier.name, {"id": it["id"], "jour": jour, "vu": quand.isoformat()})
+        e = etat.setdefault(fichier.name, {"id": it["id"], "jour": jour, "vu": quand.isoformat(), "creneau": creneau})
         if "titre" not in e:
             e.update(fiche_de(it))
     return etat
@@ -163,7 +179,8 @@ def fiche_de(it: dict) -> dict:
     """Ce qu'il faut pour écrire l'entrée du flux, gardé avec l'image : la page regroupe et renomme parfois ses actualités
     d'un passage à l'autre (12 décembre) et l'entrée ne doit pas disparaître avec l'ancien identifiant."""
     return {"titre": it.get("titre_fr") or it["titre"], "texte": (it.get("en_clair") or "").strip(),
-            "categorie": a.DOMAINES.get(it.get("domaine"), ""), "lien": a.URL + "#n-" + it["id"]}
+            "categorie": a.DOMAINES.get(it.get("domaine"), ""), "lien": a.URL + "#n-" + it["id"],
+            "urls": sorted(urls_de(it))}
 
 
 def rendre_flux(etat: dict, par_id: dict[str, dict]) -> str:
@@ -198,18 +215,23 @@ def rendre_flux(etat: dict, par_id: dict[str, dict]) -> str:
             + "\n".join(items) + "\n  </channel>\n</rss>\n")
 
 
-def main(donnees: dict | None = None, generer=None) -> int:
+def main(donnees: dict | None = None, generer=None, creneau_force: str | None = None) -> int:
     donnees = donnees or json.loads((ROOT / "data" / "actualite.json").read_text(encoding="utf-8"))
     etat = charger_etat()
-    images = generer_images(donnees, generer, etat)
-    etat = mettre_a_jour_etat(etat, images, maintenant())
+    quand = maintenant()
+    creneau = creneau_force or creneau_de(quand)
+    images = generer_images(donnees, generer, etat, creneau) if creneau else []
+    etat = mettre_a_jour_etat(etat, images, quand, creneau)
     par_id = {it["id"]: it for j in donnees["jours"].values() for it in j}
     ETAT.parent.mkdir(parents=True, exist_ok=True)
     ETAT.write_text(json.dumps(etat, ensure_ascii=False, indent=1, sort_keys=True) + "\n", encoding="utf-8")
     FLUX.write_text(rendre_flux(etat, par_id), encoding="utf-8")
-    print(f"Écrit : feed-reseaux.xml ({len(images)} actualités du jour avec image)")
+    print(f"Écrit : feed-reseaux.xml ({len(images)} actualité(s) ajoutée(s), créneau : {creneau or 'aucun, rien à ajouter'})")
     return 0
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    import argparse
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("--creneau", choices=sorted(CRENEAUX), help="forcer le créneau (relance manuelle) ; sinon déduit de l'heure de Paris")
+    raise SystemExit(main(creneau_force=ap.parse_args().creneau))
