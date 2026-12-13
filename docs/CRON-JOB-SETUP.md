@@ -32,7 +32,7 @@ Request body (JSON):  {"ref": "main"}
 |---|---|---|---|---|
 | Generation du Preview | `daily-preview.yml` | **13:15** | chaque jour | Génère le brief et `preview.html` pour DEMAIN |
 | Redaction et publication | `post-edition.yml` | **06:00** | chaque jour | Publie l'édition du jour (index, archives, flux) |
-| Pub | `pub.yml` | **08:00** | chaque jour | Post sur les réseaux, après la mise en ligne |
+| ~~Pub~~ | `pub.yml` | ~~08:00~~ | désactivé le 13 décembre 2026 | Post « Le saviez-vous » retiré : plus de déclencheur automatique, travail cron-job.org à supprimer |
 | Dashboard / Mise a jour audience | `audience.yml` | **08:00** et **12:00** | chaque jour | Tableau de bord, données d'audience |
 | Mise a jour audience (reads) | `reads.yml` | **11:00** et **12:00** | chaque jour | Lectures par édition |
 | Mise a Jour SEO Google Search Console | `gsc.yml` | **05:05** | chaque jour | Données Search Console |
