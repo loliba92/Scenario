@@ -44,7 +44,7 @@ Les modèles sont des constantes en tête de chaque script ; l'historique des d�
 | veille par flux — problématique (`--dossiers`) | manuel pour l'instant (`veille_flux.py`) | `veille_flux.py` | `deepseek/deepseek-v4-flash` | Oui — `--model` |
 | `hebdo.yml` | dimanche, 12h UTC | `generate_weekly_recap.py` | `google/gemini-3.7-flash` | Oui — input `model` |
 | `daily-preview.yml` — critique | quotidien, après le preview | `critique_preview.py` | `google/gemini-3.7-flash` | `--model` en local |
-| `pub.yml` | quotidien, 2h UTC | `generate_daily_pub.py` | `deepseek/deepseek-v4-flash` | Non |
+| `pub.yml` (désactivé le 13 décembre 2026) | aucun (lancement manuel seulement) | `generate_daily_pub.py` | `deepseek/deepseek-v4-flash` | Non |
 | revue de presse | quotidien | `revue_de_presse.py` | `upstage/solar-pro4` | `--model` |
 | podcast | quotidien | `generate_podcast.py` | modèles gratuits en relais ; en tout dernier recours `deepseek/deepseek-v4-flash` (plus de Claude : décision du propriétaire, 10 novembre 2026) | `--modele` |
 | `audience.yml`, `reads.yml` | quotidien, horaire | — | aucun modèle | — |

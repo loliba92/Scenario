@@ -22,9 +22,10 @@ name: Daily pub post
 # Secret requis (déjà présent) :
 #   OPENROUTER_API_KEY
 
+# DÉSACTIVÉ le 13 décembre 2026 (décision du propriétaire) : le post « Le saviez-vous » n'est plus publié sur les réseaux.
+# Make ne lit plus feed-pub.xml (un seul flux, feed-reseaux.xml). Le déclencheur automatique `trigger-pub` est retiré :
+# le travail du service cron-job.org n'a plus d'effet. Seul le lancement manuel reste possible.
 on:
-  repository_dispatch:
-    types: [trigger-pub]
   workflow_dispatch: {}
 
 permissions:
