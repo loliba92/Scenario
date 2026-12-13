@@ -81,7 +81,7 @@ class FluxTest(unittest.TestCase):
         self.assertEqual(r.creneau_de(utc(7)), "matin")        # 8 h à Paris
         self.assertEqual(r.creneau_de(utc(17)), "soir")        # 18 h à Paris
         self.assertIsNone(r.creneau_de(utc(4)))                # 5 h
-        self.assertIsNone(r.creneau_de(utc(12)))               # 13 h
+        self.assertEqual(r.creneau_de(utc(12)), "midi")        # 13 h à Paris
 
     def test_une_erreur_de_generation_ne_bloque_pas_les_autres(self):
         def casse(donnees, sortie, photo=None):
