@@ -212,6 +212,14 @@ class ImportanceTest(unittest.TestCase):
         self.assertEqual(n({"une": True, "note": 1}), 3)
         self.assertEqual(n({}), 1)
 
+    def test_note_basse_l_emporte_sur_l_etiquette_haute(self):
+        n = d.a.niveau_importance
+        # Loto du 12 décembre : note 1 du modèle, mais score de reprise 81,7 donc « haute » en interne : reste Courant
+        self.assertEqual(n({"note": 1, "score": 81.7, "importance": "haute", "couverture": {"etat": "non"}}), 1)
+        self.assertEqual(n({"note": 2, "score": 90, "importance": "haute"}), 1)
+        # lié à un scénario publié ou en préparation : l'étiquette haute compte encore
+        self.assertEqual(n({"note": 1, "importance": "haute", "couverture": {"etat": "prevu"}, "liens": [{"u": 1}]}), 2)
+
     def test_carte_icone_et_libelle(self):
         h = d.a.carte(item("z", 5, "sport"), self.J)
         self.assertIn('data-imp="3"', h)

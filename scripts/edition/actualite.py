@@ -1325,8 +1325,14 @@ def niveau_importance(item: dict) -> int:
     note = item.get("note") or 0
     if item.get("une") or note >= 5 or (not note and (item.get("score") or 0) >= 85):
         return 3
-    if note >= 3 or item.get("importance") == "haute":
+    if note >= 3:
         return 2
+    if item.get("importance") == "haute":
+        # « haute » vient aussi d'un score de reprise élevé (80 et plus), que beaucoup de médias suffisent à atteindre.
+        # Quand le modèle a noté le sujet bas (1 ou 2), son avis prime, sauf lien avec un scénario prévu ou publié.
+        lie = (item.get("couverture") or {}).get("etat") in ("prevu", "traite") and bool(item.get("liens"))
+        if not note or lie:
+            return 2
     return 1
 
 
