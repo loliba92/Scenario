@@ -1387,7 +1387,7 @@ def build_dernier_scenario(article, theme_link_base=None):
 
 
 def build_duo(bloc_actualite, bloc_signaux):
-    """Accueil FR : « L'actualité » et « Calendrier des signaux » côte à côte sur ordinateur, l'un sous l'autre sur téléphone.
+    """Accueil FR : « L'actualité » et « Calendrier des signaux » l'un sous l'autre (actualité d'abord, signaux dessous).
     Chaque encadré garde ses repères : ses scripts le remplacent sur place (actualite_diffusion.py, a_venir/accueil.py)."""
     gauche = bloc_actualite or "<!-- actualite:start -->\n<!-- actualite:end -->"
     droite = bloc_signaux or "<!-- a-venir:start -->\n<!-- a-venir:end -->"
