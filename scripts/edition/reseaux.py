@@ -153,29 +153,38 @@ def maintenant() -> dt.datetime:
 def mettre_a_jour_etat(etat: dict, images: list[tuple[str, dict, Path]], quand: dt.datetime) -> dict:
     """Date d'entrée dans le flux : la première fois qu'on voit l'image. Ne change plus ensuite."""
     for jour, it, fichier in images:
-        etat.setdefault(fichier.name, {"id": it["id"], "jour": jour, "vu": quand.isoformat()})
+        e = etat.setdefault(fichier.name, {"id": it["id"], "jour": jour, "vu": quand.isoformat()})
+        if "titre" not in e:
+            e.update(fiche_de(it))
     return etat
+
+
+def fiche_de(it: dict) -> dict:
+    """Ce qu'il faut pour écrire l'entrée du flux, gardé avec l'image : la page regroupe et renomme parfois ses actualités
+    d'un passage à l'autre (12 décembre) et l'entrée ne doit pas disparaître avec l'ancien identifiant."""
+    return {"titre": it.get("titre_fr") or it["titre"], "texte": (it.get("en_clair") or "").strip(),
+            "categorie": a.DOMAINES.get(it.get("domaine"), ""), "lien": a.URL + "#n-" + it["id"]}
 
 
 def rendre_flux(etat: dict, par_id: dict[str, dict]) -> str:
     lignes = sorted(etat.items(), key=lambda kv: kv[1]["vu"], reverse=True)[:NB_FLUX]
     items = []
     for nom, e in lignes:
-        it = par_id.get(e["id"])
         fichier = DOSSIER / nom
-        if not it or not fichier.exists():
+        it = par_id.get(e["id"])
+        fiche = e if "titre" in e else (fiche_de(it) if it else None)    # l'actualité peut avoir été renommée depuis
+        if not fiche or not fichier.exists():
             continue
-        titre = it.get("titre_fr") or it["titre"]
+        titre, texte = fiche["titre"], fiche.get("texte", "")
         url_image = f"{diff.SITE}assets/social/actualite/{nom}"
         quand = dt.datetime.fromisoformat(e["vu"])
-        texte = (it.get("en_clair") or "").strip()
         items.append(
             "    <item>\n"
             f"      <title>{escape(titre)}</title>\n"
-            f"      <link>{escape(a.URL + '#n-' + it['id'])}</link>\n"
+            f"      <link>{escape(fiche.get('lien') or a.URL)}</link>\n"
             f'      <guid isPermaLink="false">reseaux-{escape(nom)}</guid>\n'
             f"      <pubDate>{email.utils.format_datetime(quand)}</pubDate>\n"
-            f"      <category>{escape(a.DOMAINES[it['domaine']])}</category>\n"
+            f"      <category>{escape(fiche.get('categorie') or '')}</category>\n"
             f"      <description>{escape(texte)}</description>\n"
             f"      <enclosure url={quoteattr(url_image)} length=\"{fichier.stat().st_size}\" type=\"image/jpeg\"/>\n"
             "    </item>")
