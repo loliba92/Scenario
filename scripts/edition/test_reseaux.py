@@ -118,6 +118,32 @@ class FluxTest(unittest.TestCase):
         self.assertEqual(xml.count("<item>"), 2)
         self.assertIn("<title>Un</title>", xml)
 
+    def _feed_edition(self, jour="2026-12-13"):
+        f = self.tmp / "feed-edition.xml"
+        f.write_text(f"""<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>x</title>
+<item><title>À qui appartient la performance d'un athlète ?</title><link>https://lesscenarios.fr/archives/{jour}.html</link>
+<guid isPermaLink="false">scenario-{jour}</guid><pubDate>Sun, 13 Dec 2026 06:02:02 +0100</pubDate>
+<comments>Qui possède la performance d'un athlète ?</comments></item></channel></rss>""", encoding="utf-8")
+        return f
+
+    def test_l_edition_du_jour_entre_une_fois_dans_le_flux_avant_les_actualites(self):
+        feed = self._feed_edition()
+        etat = {}
+        f = r.ajouter_edition(etat, "2026-12-13", self.faux, feed)
+        self.assertEqual(f.name, "2026-12-13-scenario-du-jour.jpg")
+        self.assertEqual(self.appels[0][0], "À qui appartient la performance d'un athlète ?")
+        self.assertIsNone(r.ajouter_edition(etat, "2026-12-13", self.faux, feed))          # une seule fois
+        imgs = r.generer_images(self.donnees, self.faux)
+        etat = r.mettre_a_jour_etat(etat, imgs, dt.datetime(2026, 12, 13, 7, tzinfo=dt.timezone.utc))
+        self.assertEqual(etat[f.name]["vu"], "2026-12-13T06:02:02+01:00")           # l'heure de sa publication : plus ancienne que les actualités
+        xml = r.rendre_flux(etat, {})
+        self.assertIn("<category>Scénario du jour</category>", xml)
+        self.assertIn("Qui possède la performance", xml)
+
+    def test_une_edition_d_un_autre_jour_n_est_pas_ajoutee(self):
+        self.assertIsNone(r.ajouter_edition({}, "2026-12-14", self.faux, self._feed_edition("2026-12-13")))
+        self.assertIsNone(r.ajouter_edition({}, "2026-12-13", self.faux, self.tmp / "absent.xml"))
+
 
 if __name__ == "__main__":
     unittest.main()
