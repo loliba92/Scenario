@@ -158,6 +158,7 @@ def generer_images(donnees: dict, generer=None, etat: dict | None = None, crenea
 FEED_EDITION = ROOT / "feed.xml"
 PHOTOS_EDITION = ROOT / "assets" / "social" / "topic-images"
 RUBRIQUE_EDITION = "Scénario du jour"
+MENTION_ACTUALITES = "📰 Les dernières actualités sont sur Scénario."
 
 
 def lire_edition(feed: Path = FEED_EDITION) -> dict | None:
@@ -252,6 +253,8 @@ def rendre_flux(etat: dict, par_id: dict[str, dict]) -> str:
         if not fiche or not fichier.exists():
             continue
         titre, texte = fiche["titre"], fiche.get("texte", "")
+        if fiche.get("categorie") != RUBRIQUE_EDITION:          # une actualité : on annonce que le site en publie désormais
+            texte = f"{texte}\n\n{MENTION_ACTUALITES}".strip()
         url_image = f"{diff.SITE}assets/social/actualite/{nom}"
         quand = dt.datetime.fromisoformat(e["vu"])
         items.append(

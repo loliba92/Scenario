@@ -144,6 +144,13 @@ class FluxTest(unittest.TestCase):
         self.assertIsNone(r.ajouter_edition({}, "2026-12-14", self.faux, self._feed_edition("2026-12-13")))
         self.assertIsNone(r.ajouter_edition({}, "2026-12-13", self.faux, self.tmp / "absent.xml"))
 
+    def test_une_actualite_annonce_les_actualites_de_scenario_pas_l_edition(self):
+        imgs = r.generer_images(self.donnees, self.faux)
+        etat = r.mettre_a_jour_etat({}, imgs, dt.datetime(2026, 12, 12, 8, tzinfo=dt.timezone.utc))
+        r.ajouter_edition(etat, "2026-12-13", self.faux, self._feed_edition())
+        xml = r.rendre_flux(etat, {})
+        self.assertEqual(xml.count(r.MENTION_ACTUALITES), 2)          # les 2 actualités, pas l'édition
+
 
 if __name__ == "__main__":
     unittest.main()
