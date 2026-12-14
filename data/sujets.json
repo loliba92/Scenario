@@ -1,7 +1,7 @@
 {
   "version": 2,
   "meta": {
-    "md_sha256": "879fe9825c0902e03897e2c62d0de30e6a19cece3eef55aa8e73287e01bf0066"
+    "md_sha256": "e0b8032d14beaacb95d765d336a8d01fbaa65a569dcf9702955fc45302cce5dd"
   },
   "preambule": "# Sujets prioritaires — Scénario\n\nCe fichier pilote le choix des sujets. **Avant l'auto-sélection**, la routine lit ce fichier :\nelle prend le **premier sujet non coché** de la section qui correspond au **registre du jour**,\nle traite (en gardant le format et les restrictions habituelles), puis **coche la case**.\nSi la section du jour est vide ou tout est coché → elle repasse en **auto-sélection normale**.\n\n**Comment l'utiliser :**\n- L'ordre = l'ordre de priorité (le sujet le plus haut est traité en premier).\n- `- [ ]` = à traiter · `- [x]` = déjà publié (la routine coche toute seule).\n- Ajoute / réordonne / supprime des lignes quand tu veux.\n- Une ligne dans « 🔥 Priorité absolue » passe **avant tout**, quel que soit le jour.\n\n> **Règle d'or — ne jamais l'oublier.** Chaque sujet est une **problématique à issue ouverte**, avec **3 scénarios derrière** (favorable / stable / dégradé). L'accroche peut être courte et percutante pour attraper le lecteur, mais la question posée doit **toujours pouvoir se trancher en trois scénarios chiffrés** — sinon, ce n'est pas un sujet pour Scénario.\n\n**Chaque sujet est un DOSSIER** (depuis le 1er octobre 2026) : sous sa ligne, des commentaires étiquetés donnent son\n`id`, son `contexte` (ce qui se passe, à vérifier), son `rationnel` (pourquoi ce sujet, pourquoi l'issue est ouverte),\nses `mots-clés` (de quoi chercher les articles), ses scénarios en brouillon, ses pistes de sources. Quand tu retiens un\nsujet : recopie son `id` exact dans `sujet.origine_id` du brief, lance tes recherches avec ses mots-clés, et vérifie ses\nfaits (jamais recopiés sans confirmation). `python scripts/edition/sujets.py prochain` affiche le dossier du sujet du jour.\n\n---",
   "sections": [
@@ -730,6 +730,56 @@
         {
           "type": "commentaire",
           "texte": "Registre scindé le 12 août (retour utilisateur) : la géopolitique dure (conflits, diplomatie, États) et l'économie mondiale (marchés, monnaies, dette, matières premières) partageaient jusque-là le même slot du lundi, ce qui tassait deux blocs très différents dans une seule file. L'économie mondiale a sa propre section dimanche (voir plus bas) — la case libérée vient de la fusion des deux jours culture (française + internationale) en un seul, samedi. **Règle de classement pour les sujets à cheval sur les deux** (ex. guerres commerciales, tarifs douaniers) : si l'enjeu central est un rapport de force entre États (qui menace qui, qui négocie quoi) → géopolitique/lundi ; si l'enjeu central est un indicateur chiffré ou un marché (prix, taux, dette, cours) → économie/dimanche. Cas tranchés le 12 août à titre d'exemple : \"Guerre commerciale USA-Chine\" reste ici (framing État contre État, guerre froide) ; \"Droits de douane de Trump\" part en économie (contenu réel = batailles judiciaires et chiffres de recettes tarifaires, pas un rapport de force diplomatique). Les vieilles éditions déjà publiées gardent leur tag d'origine (`geopolitique`), jamais retaggées rétroactivement — voir docs/tags.md."
+        },
+        {
+          "type": "sujet",
+          "id": "geopolitique-les-sanctions-de-l-ue-contre-l-iran-peuvent",
+          "titre": "Les sanctions de l'UE contre l'Iran peuvent-elles stopper les cyberattaques contre la France ?",
+          "question": "Les sanctions de l'UE contre l'Iran, imposées le 14 décembre 2026 en réponse aux cyberattaques d'octobre, peuvent-elles dissuader Téhéran de nouvelles attaques contre la France et l'Europe ?",
+          "tag": "Géopolitique",
+          "statut": "a_traiter",
+          "validation": "valide",
+          "contexte": "Le 14 décembre 2026, l'Union européenne annonce des sanctions contre trois individus et une entité iraniens, en réponse aux cyberattaques d'octobre 2026 ayant visé des réfrigérateurs en France et dans plusieurs autres pays. Le ministre français des affaires étrangères Jean-Noël Barrot s'est félicité de ces sanctions. Les autorités françaises avaient attribué ces attaques à Téhéran.",
+          "rationnel": "La question : les sanctions de l'UE contre l'Iran, imposées le 14 décembre 2026 en réponse aux cyberattaques d'octobre, peuvent-elles dissuader Téhéran de nouvelles attaques contre la France et l'Europe ? L'issue est ouverte car les sanctions visent trois individus et une entité, mais l'Iran n'a pas réagi officiellement. Les autorités françaises avaient attribué les cyberattaques d'octobre à Téhéran. L'enjeu pour un lecteur français est la protection des infrastructures critiques et la crédibilité de la réponse européenne.",
+          "angle": null,
+          "a_verifier": "Confirmer les noms des trois individus et de l'entité sanctionnés, la date exacte des cyberattaques d'octobre, et la réaction officielle de l'Iran.",
+          "mots_cles": [
+            "UE",
+            "sanctions",
+            "Iran",
+            "cyberattaques",
+            "octobre 2026",
+            "réfrigérateurs",
+            "France",
+            "Jean-Noël Barrot"
+          ],
+          "scenarios": {
+            "favorable": "Les sanctions dissuadent l'Iran ; aucune nouvelle cyberattaque majeure contre la France ou l'UE en 2027, la coopération en cybersécurité s'intensifie.",
+            "stable": "L'Iran ignore les sanctions et mène des attaques de faible intensité ; l'UE renforce progressivement ses mesures sans escalade.",
+            "degrade": "L'Iran riposte par une cyberattaque majeure contre des infrastructures françaises ou européennes en 2027, provoquant une crise diplomatique et des dommages économiques."
+          },
+          "echeance": null,
+          "sources": [
+            {
+              "titre": "Le Monde — L’UE impose des sanctions à l’Iran en réponse aux cyberattaques ayant visé des réfrigérateurs en France",
+              "url": "https://www.lemonde.fr/international/article/2026/12/14/l-ue-impose-des-sanctions-a-l-iran-en-reponse-aux-cyberattaques-ayant-vise-des-refrigerateurs-en-france_6821568_3210.html"
+            },
+            {
+              "titre": "France Info — L'Union européenne sanctionne l'Iran après les cyberattaques ayant visé des réfrigérateurs en France et dans plusieurs autres pays",
+              "url": "https://www.franceinfo.fr/internet/securite-sur-internet/cyberattaques/l-union-europeenne-sanctionne-l-iran-apres-les-cyberattaques-ayant-vise-des-refrigerateurs-en-france-et-dans-plusieurs-autres-pays_8328717.html#xtor=RSS-3-[lestitres]"
+            },
+            {
+              "titre": "France 24 — 🔴 L'UE sanctionne l'Iran après les cyberattaques contre des réfrigérateurs en France",
+              "url": "https://www.france24.com/fr/europe/20261214-ue-sanctionne-iran-apr%C3%A8s-cyberattaques-contre-r%C3%A9frig%C3%A9rateurs-france"
+            }
+          ],
+          "origine": "veille",
+          "note": "Origine : flux RSS du 2026-12-14 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 6 média(s) : Euractiv, Euractiv France, France 24, France Info, Le Monde, South China Morning Post. Pays : EU, FR, HK. Registre de veille : geopolitique. Score de priorité 70/100 (rang 21). Titre d'origine : « L’UE impose des sanctions à l’Iran en réponse aux cyberattaques ayant visé des réfrigérateurs en France ». Articles de départ : https://www.lemonde.fr/international/article/2026/12/14/l-ue-impose-des-sanctions-a-l-iran-en-reponse-aux-cyberattaques-ayant-vise-des-refrigerateurs-en-france_6821568_3210.html | https://www.franceinfo.fr/internet/securite-sur-internet/cyberattaques/l-union-europeenne-sanctionne-l-iran-apres-les-cyberattaques-ayant-vise-des-refrigerateurs-en-france-et-dans-plusieurs-autres-pays_8328717.html#xtor=RSS-3-[lestitres] | https://www.france24.com/fr/europe/20261214-ue-sanctionne-iran-apr%C3%A8s-cyberattaques-contre-r%C3%A9frig%C3%A9rateurs-france. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+          "donnees": null,
+          "ajoute_le": "2026-12-14",
+          "publie_le": null,
+          "edition": null,
+          "enrichi_le": null
         },
         {
           "type": "sujet",
@@ -4744,6 +4794,107 @@
       "titre": "Actualité & politique française — mercredi",
       "jour": "mercredi",
       "entrees": [
+        {
+          "type": "sujet",
+          "id": "actualite-francaise-david-lisnard-peut-il-reduire-la-depense",
+          "titre": "David Lisnard peut-il réduire la dépense publique de 200 milliards d'euros par an ?",
+          "question": "David Lisnard, candidat Nouvelle Energie, peut-il réduire la dépense publique de 200 milliards d'euros par an d'ici 2032, et quelles seraient les conséquences pour les services publics ?",
+          "tag": "Actu. française",
+          "statut": "a_traiter",
+          "validation": "valide",
+          "contexte": "Le 14 décembre 2026, l'économiste Gabriel Zucman déclare sur franceinfo que David Lisnard veut réduire la dépense publique de 200 milliards d'euros par an, après son meeting à Lyon. Le Monde indique que l'équipe de Lisnard cible le maintien des droits à l'Assurance-maladie après la fin d'un contrat de travail, mais le montant économisé n'est pas précisé. Lisnard est candidat à la présidentielle 2027 pour Nouvelle Energie.",
+          "rationnel": "La question : David Lisnard, candidat Nouvelle Energie, peut-il réduire la dépense publique de 200 milliards d'euros par an d'ici 2032, et quelles seraient les conséquences pour les services publics ? L'issue est ouverte car l'économiste Gabriel Zucman estime que Lisnard veut cette réduction, mais le montant exact des économies possibles (notamment via la Carte Vitale) n'est pas chiffré par son équipe. Les forces en présence incluent le camp de Lisnard, les économistes critiques, et les syndicats. L'enjeu pour un lecteur français est l'impact sur les services publics, les impôts et le déficit.",
+          "angle": null,
+          "a_verifier": "Confirmer le montant exact de 200 milliards cité par Zucman, vérifier les chiffres d'économies sur la Carte Vitale, et l'horizon temporel (2032 ?).",
+          "mots_cles": [
+            "David Lisnard",
+            "dépense publique",
+            "200 milliards",
+            "Gabriel Zucman",
+            "Nouvelle Energie",
+            "présidentielle 2027",
+            "Assurance-maladie",
+            "Carte Vitale"
+          ],
+          "scenarios": {
+            "favorable": "Lisnard parvient à imposer une réduction de 200 milliards d'ici 2032 via des coupes ciblées, sans provoquer de crise sociale ; le déficit public diminue significativement.",
+            "stable": "Lisnard réduit la dépense de 100 à 150 milliards, avec des compromis ; les services publics subissent des coupes modérées, le déficit reste élevé.",
+            "degrade": "Les mesures de Lisnard provoquent une forte opposition sociale et des grèves, la réduction n'atteint que 50 milliards ; le déficit se creuse sous l'effet des concessions."
+          },
+          "echeance": null,
+          "sources": [
+            {
+              "titre": "Le Monde — Carte Vitale : d’où viennent les milliards d’euros d’économies espérés par le camp de David Lisnard ?",
+              "url": "https://www.lemonde.fr/les-decodeurs/article/2026/12/07/carte-vitale-d-ou-viennent-les-milliards-d-euros-d-economies-esperes-par-le-camp-de-david-lisnard_6819148_4355770.html"
+            },
+            {
+              "titre": "France Info — \"David Lisnard veut réduire la dépense publique de 200 milliards d'euros par an\" estime l'économiste Gabriel Zucman",
+              "url": "https://www.franceinfo.fr/elections/david-lisnard-veut-reduire-la-depense-publique-de-200-mds-d-euros-an-gabirel-zucman-professeur-d-economie-a-l-ens_8328687.html#xtor=RSS-3-%5Beconomie%5D"
+            },
+            {
+              "titre": "Blast — David Lisnard, une campagne sous influence israélienne",
+              "url": "https://www.blast-info.fr/articles/2026/david-lisnard-une-campagne-sous-influence-israelienne-8qlG6wi2TYeZySdoSTT8-Q"
+            }
+          ],
+          "origine": "veille",
+          "note": "Origine : flux RSS du 2026-12-14 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 3 média(s) : Blast, France Info, Le Monde. Pays : FR. Registre de veille : france. Score de priorité 72/100 (rang 20). Titre d'origine : « \"David Lisnard veut réduire la dépense publique de 200 milliards d'euros par an\" estime l'économiste Gabriel Zucman ». Articles de départ : https://www.lemonde.fr/les-decodeurs/article/2026/12/07/carte-vitale-d-ou-viennent-les-milliards-d-euros-d-economies-esperes-par-le-camp-de-david-lisnard_6819148_4355770.html | https://www.franceinfo.fr/elections/david-lisnard-veut-reduire-la-depense-publique-de-200-mds-d-euros-an-gabirel-zucman-professeur-d-economie-a-l-ens_8328687.html#xtor=RSS-3-%5Beconomie%5D | https://www.blast-info.fr/articles/2026/david-lisnard-une-campagne-sous-influence-israelienne-8qlG6wi2TYeZySdoSTT8-Q. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+          "donnees": null,
+          "ajoute_le": "2026-12-14",
+          "publie_le": null,
+          "edition": null,
+          "enrichi_le": null
+        },
+        {
+          "type": "sujet",
+          "id": "actualite-francaise-interdiction-des-reseaux-sociaux-aux-moins-de",
+          "titre": "Interdiction des réseaux sociaux aux moins de 15 ans : la France va-t-elle légiférer ?",
+          "question": "La France va-t-elle adopter une loi interdisant les réseaux sociaux aux moins de 15 ans d'ici fin 2027, et avec quels effets sur la protection des mineurs et les libertés numériques ?",
+          "tag": "Actu. française",
+          "statut": "a_traiter",
+          "validation": "valide",
+          "contexte": "Le 14 décembre 2026, la Commission européenne a annoncé qu'elle laissait la voie libre à la France pour interdire les réseaux sociaux aux moins de 15 ans, alors qu'un moratoire d'un an avait été établi pour les autres États membres. La France avait soumis un projet de loi en ce sens, qui n'était pas concerné par ce moratoire. Le projet vise à protéger les mineurs des risques liés aux réseaux sociaux (harcèlement, contenus inappropriés).",
+          "rationnel": "La question : la France va-t-elle adopter une loi interdisant les réseaux sociaux aux moins de 15 ans d'ici fin 2027, et avec quels effets sur la protection des mineurs et les libertés numériques ? L'issue est ouverte car la Commission européenne a laissé la voie libre à la France pour appliquer son projet de loi, mais le texte doit encore être voté par le Parlement français et pourrait être contesté au nom des libertés numériques ou de la faisabilité technique. Le scénario favorable verrait une adoption rapide et une baisse mesurable de l'exposition des mineurs ; le scénario stable verrait une loi adoptée mais contournée ou peu appliquée ; le scénario dégradé verrait le projet abandonné ou censuré par le Conseil constitutionnel. L'enjeu pour un lecteur français est direct : il concerne la sécurité en ligne de ses enfants et l'équilibre entre protection et liberté d'accès à l'information.",
+          "angle": null,
+          "a_verifier": "Texte exact du projet de loi français, calendrier parlementaire, position des groupes politiques, avis du Conseil d'État.",
+          "mots_cles": [
+            "interdiction réseaux sociaux mineurs France",
+            "projet de loi France moins de 15 ans",
+            "Commission européenne moratoire réseaux sociaux",
+            "protection mineurs numérique France",
+            "loi réseaux sociaux 2027"
+          ],
+          "scenarios": {
+            "favorable": "La loi est adoptée avant fin 2027, avec des sanctions effectives contre les plateformes, et une baisse de 30 % du temps d'écran des 11-14 ans est mesurée dans les deux ans.",
+            "stable": "La loi est votée mais son application est partielle : les plateformes mettent en place des vérifications d'âge faciles à contourner, et le nombre de mineurs inscrits ne baisse que de 10 %.",
+            "degrade": "Le projet de loi est abandonné après un avis négatif du Conseil d'État ou une censure du Conseil constitutionnel, et aucun autre texte n'est présenté avant la présidentielle de 2027."
+          },
+          "echeance": null,
+          "sources": [
+            {
+              "titre": "Le Monde — Interdiction des réseaux sociaux aux moins de 15 ans : la Commission européenne laisse la voie libre à la France pour appliquer son projet de loi",
+              "url": "https://www.lemonde.fr/pixels/article/2026/12/14/interdiction-des-reseaux-sociaux-aux-moins-de-15-ans-la-commission-europeenne-laisse-la-voie-libre-a-la-france-pour-appliquer-son-projet-de-loi_6821566_4408996.html"
+            },
+            {
+              "titre": "Le Figaro — Bruxelles donne son feu vert à la France pour interdire les réseaux sociaux aux moins de 15 ans",
+              "url": "https://www.lefigaro.fr/secteur/high-tech/bruxelles-donne-son-feu-vert-a-la-france-pour-interdire-les-reseaux-sociaux-aux-moins-de-15-ans-20261214"
+            },
+            {
+              "titre": "Libération — Bruxelles laisse la voie libre à la France pour interdire les réseaux sociaux aux moins de 15 ans",
+              "url": "https://www.liberation.fr/societe/familles/bruxelles-laisse-la-voie-libre-a-la-france-pour-interdire-les-reseaux-sociaux-aux-moins-de-15-ans-20261214_Z2AT4EUDGBGC7P2PHOW7ND2VAE/"
+            },
+            {
+              "titre": "France Info — Interdiction des réseaux sociaux aux moins de 15 ans : la Commission européenne laisse la voie libre à la France pour légiférer",
+              "url": "https://www.franceinfo.fr/internet/reseaux-sociaux/la-commission-europeenne-laisse-la-voie-libre-a-la-france-pour-interdire-les-reseaux-sociaux-aux-moins-de-15-ans_8328723.html#xtor=RSS-3-[lestitres]"
+            }
+          ],
+          "origine": "veille",
+          "note": "Origine : flux RSS du 2026-12-14 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 14 média(s) : 20 Minutes, ABC Australie, BBC, Dawn, Euractiv France, Euronews, France Info, Le Figaro. Pays : AU, EU, FR, GB, IN, PK. Registre de veille : france. Score de priorité 100/100 (rang 1). Titre d'origine : « Bruxelles laisse la voie libre à la France pour interdire les réseaux sociaux aux moins de 15 ans ». Articles de départ : https://www.lemonde.fr/pixels/article/2026/12/14/interdiction-des-reseaux-sociaux-aux-moins-de-15-ans-la-commission-europeenne-laisse-la-voie-libre-a-la-france-pour-appliquer-son-projet-de-loi_6821566_4408996.html | https://www.lefigaro.fr/secteur/high-tech/bruxelles-donne-son-feu-vert-a-la-france-pour-interdire-les-reseaux-sociaux-aux-moins-de-15-ans-20261214 | https://www.liberation.fr/societe/familles/bruxelles-laisse-la-voie-libre-a-la-france-pour-interdire-les-reseaux-sociaux-aux-moins-de-15-ans-20261214_Z2AT4EUDGBGC7P2PHOW7ND2VAE/ | https://www.franceinfo.fr/internet/reseaux-sociaux/la-commission-europeenne-laisse-la-voie-libre-a-la-france-pour-interdire-les-reseaux-sociaux-aux-moins-de-15-ans_8328723.html#xtor=RSS-3-[lestitres]. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+          "donnees": null,
+          "ajoute_le": "2026-12-14",
+          "publie_le": null,
+          "edition": null,
+          "enrichi_le": null
+        },
         {
           "type": "sujet",
           "id": "actualite-francaise-cyberattaques-sur-trois-ministeres-l-etat-peut",
@@ -9615,6 +9766,97 @@
         {
           "type": "commentaire",
           "texte": "Faire tourner les sous-thèmes : marchés financiers, monnaies (dollar, or, bitcoin), dette et taux d'intérêt, matières premières (pétrole, énergie), entreprises et secteurs à l'échelle mondiale, inégalités, démographie économique, luxe et consommation… Nouveau registre créé le 12 août (retour utilisateur), scindé de l'ancien slot \"Géopolitique / international — lundi\" qui mélangeait géopolitique dure et économie mondiale — voir la note dans la section Géopolitique — lundi pour la règle de classement des sujets à cheval sur les deux."
+        },
+        {
+          "type": "sujet",
+          "id": "economie-l-europe-peut-elle-resister-au-second-choc",
+          "titre": "L'Europe peut-elle résister au second choc chinois sur son industrie ?",
+          "question": "L'Union européenne peut-elle protéger son industrie (automobile, agroalimentaire, biens d'équipement) face à la nouvelle offensive commerciale chinoise d'ici 2030 ?",
+          "tag": "Économie & finance",
+          "statut": "a_traiter",
+          "validation": "valide",
+          "contexte": "Le 14 décembre 2026, le New York Times et Foreign Policy alertent sur un second 'China shock' : la Chine conquiert des parts de marché en Europe dans l'automobile, l'agroalimentaire (frites) et les biens d'équipement (cercueils). Bruxelles cherche des réponses, mais l'Allemagne, dépendante de l'industrie auto, est divisée.",
+          "rationnel": "La question : l'Union européenne peut-elle protéger son industrie (automobile, agroalimentaire, biens d'équipement) face à la nouvelle offensive commerciale chinoise d'ici 2030 ? L'issue est ouverte car la Chine gagne des parts de marché dans des secteurs clés (voitures électriques, frites surgelées, cercueils), et Bruxelles hésite entre droits de douane, subventions et réindustrialisation. L'enjeu pour un lecteur français est l'emploi industriel et la souveraineté économique.",
+          "angle": null,
+          "a_verifier": "Parts de marché exactes de la Chine en Europe par secteur. Mesures annoncées par la Commission européenne. Position de l'Allemagne.",
+          "mots_cles": [
+            "Chine",
+            "Europe",
+            "industrie",
+            "automobile",
+            "voiture électrique",
+            "China shock",
+            "droits de douane",
+            "Bruxelles"
+          ],
+          "scenarios": {
+            "favorable": "L'UE impose des droits de douane ciblés et lance un plan de réindustrialisation, limitant la pénétration chinoise d'ici 2030.",
+            "stable": "L'UE adopte des mesures modestes, la concurrence chinoise progresse mais sans effondrement des industries européennes.",
+            "degrade": "L'UE échoue à s'entendre, les importations chinoises explosent, provoquant des fermetures d'usines et une crise industrielle majeure."
+          },
+          "echeance": null,
+          "sources": [
+            {
+              "titre": "New York Times — Fries, Coffins, Cars: A Second ‘China Shock’ Alarms Europe",
+              "url": "https://www.nytimes.com/2026/12/14/world/europe/europe-china-shock-fries-coffins-cars.html"
+            },
+            {
+              "titre": "Foreign Policy — Europe’s ‘China Shock’ Is Really a German Malaise",
+              "url": "https://foreignpolicy.com/2026/12/14/europe-germany-china-shock-eu-economy-electric-cars-quotas-trade/"
+            }
+          ],
+          "origine": "veille",
+          "note": "Origine : flux RSS du 2026-12-14 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 2 média(s) : Foreign Policy, New York Times. Pays : US. Registre de veille : economie. Score de priorité 66/100 (rang 42). Titre d'origine : « Fries, Coffins, Cars: A Second ‘China Shock’ Alarms Europe ». Articles de départ : https://www.nytimes.com/2026/12/14/world/europe/europe-china-shock-fries-coffins-cars.html | https://foreignpolicy.com/2026/12/14/europe-germany-china-shock-eu-economy-electric-cars-quotas-trade/. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+          "donnees": null,
+          "ajoute_le": "2026-12-14",
+          "publie_le": null,
+          "edition": null,
+          "enrichi_le": null
+        },
+        {
+          "type": "sujet",
+          "id": "economie-la-chine-peut-elle-stabiliser-ses-marches-avec",
+          "titre": "La Chine peut-elle stabiliser ses marchés avec son équipe nationale d'acheteurs ?",
+          "question": "La stratégie chinoise de soutien au marché actions via l'équipe nationale d'acheteurs publics peut-elle stabiliser durablement les indices boursiers d'ici fin 2027 ?",
+          "tag": "Économie & finance",
+          "statut": "a_traiter",
+          "validation": "valide",
+          "contexte": "Le 14 décembre 2026, la Chine a annoncé un renforcement du soutien à son marché actions, via un rôle accru de l'équipe nationale d'acheteurs publics (fonds d'État). Cette annonce s'inscrit dans une stratégie plus large de stabilisation des marchés, alors que Pékin considère les cours boursiers comme un test de légitimité de sa performance. Aucun chiffre précis n'est donné dans les articles.",
+          "rationnel": "La question : la stratégie chinoise de soutien au marché actions via l'équipe nationale d'acheteurs publics peut-elle stabiliser durablement les indices boursiers d'ici fin 2027 ? L'issue est ouverte car Pékin a annoncé un renforcement du rôle des fonds d'État pour soutenir les cours, mais cette intervention peut créer une dépendance artificielle, ne pas convaincre les investisseurs privés, ou au contraire restaurer la confiance si elle est crédible et massive. L'enjeu pour un lecteur français est indirect mais important : la Chine est le deuxième marché mondial et un krach chinois affecterait les chaînes d'approvisionnement et les marchés européens.",
+          "angle": null,
+          "a_verifier": "Montant exact des achats prévus par l'équipe nationale. Évolution des indices boursiers chinois (CSI 300, Shanghai Composite). Réaction des investisseurs étrangers.",
+          "mots_cles": [
+            "Chine",
+            "marché actions",
+            "équipe nationale",
+            "fonds d'État",
+            "stabilisation",
+            "Pékin",
+            "bourse"
+          ],
+          "scenarios": {
+            "favorable": "L'intervention massive des fonds d'État stabilise les indices et attire les investisseurs privés, permettant une reprise durable d'ici fin 2027.",
+            "stable": "Les achats publics limitent la baisse mais ne suffisent pas à relancer la confiance ; les indices oscillent sans tendance claire.",
+            "degrade": "L'annonce est jugée insuffisante ou contre-productive, les marchés chinois continuent de chuter, provoquant des pertes pour les investisseurs étrangers."
+          },
+          "echeance": null,
+          "sources": [
+            {
+              "titre": "South China Morning Post — China signals stronger support for stock market through ‘national team’ of buyers",
+              "url": "https://www.scmp.com/business/china-business/article/3378041/china-signals-stronger-support-stock-market-through-national-team-buyers"
+            },
+            {
+              "titre": "The Economist — China’s communists have too much faith in the stock market",
+              "url": "https://www.economist.com/finance-and-economics/2026/12/01/chinas-communists-have-too-much-faith-in-the-stock-market"
+            }
+          ],
+          "origine": "veille",
+          "note": "Origine : flux RSS du 2026-12-14 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 2 média(s) : South China Morning Post, The Economist. Pays : GB, HK. Registre de veille : economie. Score de priorité 68/100 (rang 28). Titre d'origine : « China signals stronger support for stock market through ‘national team’ of buyers ». Articles de départ : https://www.scmp.com/business/china-business/article/3378041/china-signals-stronger-support-stock-market-through-national-team-buyers | https://www.economist.com/finance-and-economics/2026/12/01/chinas-communists-have-too-much-faith-in-the-stock-market. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+          "donnees": null,
+          "ajoute_le": "2026-12-14",
+          "publie_le": null,
+          "edition": null,
+          "enrichi_le": null
         },
         {
           "type": "sujet",
