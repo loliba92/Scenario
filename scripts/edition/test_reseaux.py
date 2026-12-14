@@ -265,5 +265,26 @@ class FluxTest(unittest.TestCase):
         self.assertIsNotNone(r.ajouter_pub_spotify(etat, self.soir, "soir", self.faux))
 
 
+class LieuTest(unittest.TestCase):
+    def test_lieu_cite_dans_le_titre(self):
+        self.assertEqual(r.lieu_de({"titre_fr": "Serbie : le bilan des explosions monte à 13 morts"}), "Serbie")
+        self.assertEqual(r.lieu_de({"titre_fr": "La Corée du Nord tire des missiles balistiques"}), "Corée du Nord")
+
+    def test_le_premier_lieu_cite_l_emporte(self):
+        self.assertEqual(r.lieu_de({"titre_fr": "Macron insiste auprès de Trump sur le soutien à l'Ukraine"}), "États-Unis")
+        self.assertEqual(r.lieu_de({"titre_fr": "Le Vietnam dévoile un projet de tour Trump à Hanoï"}), "Vietnam")
+
+    def test_sans_lieu_le_theme_puis_rien(self):
+        self.assertEqual(r.lieu_de({"titre_fr": "Un accord surprise sur le climat", "theme": "Climat et météo"}), "Climat et météo")
+        self.assertEqual(r.lieu_de({"titre_fr": "Un accord surprise"}), "")
+
+    def test_image_internationale_precisee_les_autres_non(self):
+        it = item("x", "Serbie : explosion dans une usine")
+        self.assertEqual(r.donnees_image(it)["tag"], "Serbie")
+        self.assertEqual(r.donnees_image(it)["rubrique"], "International")
+        it["domaine"] = "sport"
+        self.assertEqual(r.donnees_image(it)["tag"], "")
+
+
 if __name__ == "__main__":
     unittest.main()
