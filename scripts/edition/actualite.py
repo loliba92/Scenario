@@ -1043,13 +1043,35 @@ def absorber(gardee: dict, it: dict) -> None:
     it["doublon_de"] = gardee["id"]
 
 
+def _instant(texte: str | None) -> dt.datetime | None:
+    """Date et heure d'une fiche comme un instant comparable (les décalages horaires diffèrent d'un média à l'autre)."""
+    try:
+        d = dt.datetime.fromisoformat(texte or "")
+    except ValueError:
+        return None
+    return d if d.tzinfo else d.replace(tzinfo=dt.timezone.utc)
+
+
+def _plus_recent(it: dict, gardee: dict) -> bool:
+    a, b = _instant(it.get("recent")), _instant(gardee.get("recent"))
+    if a and b:
+        return a > b
+    return (it.get("recent") or "") > (gardee.get("recent") or "")
+
+
 def _rafraichir_date(gardee: dict, it: dict) -> None:
     """Le même événement reste d'actualité tant qu'un article récent en parle : la fiche gardée prend la date (et l'heure) la plus récente
-    de ses doublons. Sans cela, l'événement du jour passerait pour celui de la veille et sortirait des « 9 du jour »."""
+    de ses doublons. Sans cela, l'événement du jour passerait pour celui de la veille et sortirait des « 9 du jour ».
+    Elle prend aussi le titre et le résumé du doublon le plus récent : le résumé dit les faits les plus à jour (bilan, décision…),
+    pas ceux de la veille."""
     if (it.get("date") or "") > (gardee.get("date") or ""):
         gardee["date"] = it["date"]
-    if (it.get("recent") or "") > (gardee.get("recent") or ""):
+    if _plus_recent(it, gardee):
         gardee["recent"] = it["recent"]
+        if it.get("en_clair") and not it.get("incoherent") and not it.get("resume_source"):
+            for cle in ("titre", "titre_fr", "en_clair"):
+                if it.get(cle):
+                    gardee[cle] = it[cle]
 
 
 def remonter_dates_doublons(donnees: dict) -> int:
@@ -1579,11 +1601,31 @@ def date_de(it: dict, defaut: str = "") -> str:
     return it.get("date") or defaut
 
 
-def _classees(items: list[dict], dernier: str) -> list[dict]:
-    """Du plus important au moins important : la « Une » forcée du dernier passage d'abord, puis l'importance,
-    puis le nombre de médias, puis la plus récente."""
+FACTEUR_AGE = {0: 1.0, 1: 0.3}     # poids de l'importance selon l'âge de l'histoire (jours depuis sa première apparition) : nouveauté 1, hier 0,3…
+FACTEUR_AGE_DEFAUT = 0.15          # …deux jours ou plus : 0,15. Une grosse histoire qui dure reste visible, mais cède la place aux nouveautés.
+
+
+def _ages(donnees: dict) -> dict[str, int]:
+    """Âge de chaque histoire en jours : de sa première apparition (le plus ancien jour où elle figure) au jour de génération."""
+    ages: dict[str, int] = {}
+    try:
+        fin = date_iso(donnees["genere_le"])
+        for j, items in donnees["jours"].items():
+            for it in items:
+                age = (fin - date_iso(j)).days
+                ages[it["id"]] = max(ages.get(it["id"], 0), age)
+    except (ValueError, TypeError, KeyError):
+        return {}
+    return ages
+
+
+def _classees(items: list[dict], dernier: str, ages: dict[str, int] | None = None) -> list[dict]:
+    """Du plus important au moins important : la « Une » forcée du dernier passage d'abord, puis l'importance pondérée par la nouveauté
+    (FACTEUR_AGE), puis le nombre de médias, puis la plus récente."""
+    ages = ages or {}
+    poids = lambda x: FACTEUR_AGE.get(ages.get(x["id"], 0), FACTEUR_AGE_DEFAUT)
     out = sorted(items, key=lambda x: x.get("recent") or "", reverse=True)
-    return sorted(out, key=lambda x: (0 if x.get("une") and x.get("date") == dernier else 1, -importance_actu(x), -couverture_medias(x)))
+    return sorted(out, key=lambda x: (0 if x.get("une") and x.get("date") == dernier else 1, -importance_actu(x) * poids(x), -couverture_medias(x)))
 
 
 def _eligibles(donnees: dict) -> list[dict]:
@@ -1598,7 +1640,8 @@ def _ecart_jours(donnees: dict, it: dict) -> int | None:
 
 
 def les_du_jour(donnees: dict, nb: int = NB_TOP) -> tuple[list[dict], bool]:
-    """Les `nb` actualités les plus importantes d'aujourd'hui, de la plus à la moins importante, et si le bloc a dû
+    """Les `nb` actualités les plus importantes d'aujourd'hui, de la plus à la moins importante (les nouveautés pèsent plus : voir
+    FACTEUR_AGE), et si le bloc a dû
     être complété avec la veille (jour trop pauvre : moins de MIN_JOUR actualités). Aucune limite par rubrique."""
     if not donnees.get("jours"):
         return [], False
@@ -1609,7 +1652,7 @@ def les_du_jour(donnees: dict, nb: int = NB_TOP) -> tuple[list[dict], bool]:
         jour += [it for it in pool if _ecart_jours(donnees, it) == 1 and it not in jour]
     if len(jour) < MIN_SEMAINE:
         return [], False
-    return _classees(jour, donnees["genere_le"])[:nb], avec_veille
+    return _classees(jour, donnees["genere_le"], _ages(donnees))[:nb], avec_veille
 
 
 def de_la_semaine(donnees: dict, nb: int = NB_TOP, exclure: set | None = None) -> list[dict]:
