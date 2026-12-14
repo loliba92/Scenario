@@ -45,12 +45,14 @@ UA = "Mozilla/5.0 (compatible; ScenarioBot/1.0; +https://lesscenarios.fr)"
 
 
 def photo_grande(url: str) -> str:
-    """Adresse de la grande version quand le média la propose (BBC, Le Monde) ; sinon l'adresse telle quelle."""
+    """Adresse de la grande version quand le média la propose (BBC, Le Monde, Japan Times) ; sinon l'adresse telle quelle."""
     if not url:
         return ""
     url = re.sub(r"(ichef\.bbci\.co\.uk/ace/standard/)\d+/", r"\g<1>1024/", url)
     if "img.lemde.fr" in url:
         url = re.sub(r"/\d+/\d+/60/0/", "/1288/644/60/0/", url)
+    if "japantimes.co.jp" in url:       # la miniature (400 px) est trop petite : l'original est juste sans « /thumbs/400x400 »
+        url = re.sub(r"/thumbs/\d+x\d+/", "/", url)
     return url
 
 
@@ -112,41 +114,51 @@ def urls_de(it: dict) -> set[str]:
     return {l["url"] for l in (it.get("liens") or []) if l.get("url")}
 
 
-def retenues(donnees: dict, etat: dict, jour: str, creneau: str) -> list[dict]:
-    """Les actualités à ajouter à ce créneau : les plus importantes de la page, jamais déjà diffusées (identifiant ou articles
-    sources communs, quel que soit le jour), au plus NB_PAR_CRENEAU[créneau] moins celles déjà prises à ce créneau."""
+def candidates(donnees: dict, etat: dict) -> list[dict]:
+    """Les actualités diffusables, de la plus à la moins importante : jamais déjà diffusées (identifiant ou articles sources
+    communs, quel que soit le jour) et de note suffisante."""
     ids = {e["id"] for e in etat.values()}
     urls = set().union(*(set(e.get("urls") or ()) for e in etat.values())) if etat else set()
-    restant = NB_PAR_CRENEAU.get(creneau, 2) - sum(1 for e in etat.values() if e.get("jour") == jour and e.get("creneau") == creneau)
-    choix = []
-    for it in diff.choix_du_jour(donnees, a.NB_TOP):
-        if len(choix) >= restant:
-            break
-        if it["id"] in ids or (urls_de(it) & urls) or (it.get("note") or 0) < NOTE_MIN:
-            continue
-        choix.append(it)
-    return choix
+    return [it for it in diff.choix_du_jour(donnees, a.NB_TOP)
+            if it["id"] not in ids and not (urls_de(it) & urls) and (it.get("note") or 0) >= NOTE_MIN]
+
+
+def places(etat: dict, jour: str, creneau: str) -> int:
+    """Combien d'actualités ce créneau peut encore ajouter : NB_PAR_CRENEAU moins celles déjà prises à ce créneau."""
+    return NB_PAR_CRENEAU.get(creneau, 2) - sum(1 for e in etat.values() if e.get("jour") == jour and e.get("creneau") == creneau)
+
+
+def retenues(donnees: dict, etat: dict, jour: str, creneau: str) -> list[dict]:
+    """Les actualités à ajouter à ce créneau (avant contrôle de la photo) : les plus importantes, au plus `places`."""
+    return candidates(donnees, etat)[:max(places(etat, jour, creneau), 0)]
 
 
 def generer_images(donnees: dict, generer=None, etat: dict | None = None, creneau: str = "matin") -> list[tuple[str, dict, Path]]:
-    """Image de chaque actualité retenue à ce créneau (créée si absente). Retourne (jour, actualité, fichier)."""
+    """Image de chaque actualité retenue à ce créneau (créée si absente). Retourne (jour, actualité, fichier).
+
+    Contrôle : une actualité sans photo exploitable n'est pas diffusée (la photo manquante donnerait une image vide sur Facebook et
+    Instagram). Elle laisse sa place à la suivante, et sera retentée au passage suivant."""
     if generer is None:
         sys.path.insert(0, str(ROOT / "scripts" / "social"))
         import generate_actualite_image as g
         generer = g.generer
+    etat = etat or {}
     jour = a.date_iso(donnees["genere_le"]).isoformat()
     DOSSIER.mkdir(parents=True, exist_ok=True)
+    restant = max(places(etat, jour, creneau), 0)
     sortie = []
-    for it in retenues(donnees, etat or {}, jour, creneau):
+    for it in candidates(donnees, etat):
+        if len(sortie) >= restant:
+            break
         fichier = DOSSIER / nom_image(jour, it)
         if not fichier.exists():
             tmp = DOSSIER / (fichier.stem + ".photo")
             photo = telecharger_photo(photo_grande(it.get("image") or ""), tmp)
+            if not photo:
+                print(f"[reseaux] sans photo exploitable, non diffusée (retentée au prochain passage) : {it['id'][:50]}")
+                continue
             try:
-                d = donnees_image(it)
-                if not photo:
-                    d["credit"] = ""
-                generer(d, fichier, photo)
+                generer(donnees_image(it), fichier, photo)
             except Exception as err:  # noqa: BLE001
                 print(f"[reseaux] image non produite ({type(err).__name__}) : {it['id'][:50]}")
             finally:
