@@ -1601,8 +1601,8 @@ def date_de(it: dict, defaut: str = "") -> str:
     return it.get("date") or defaut
 
 
-FACTEUR_AGE = {0: 1.0, 1: 0.5}     # poids de l'importance selon l'âge de l'histoire (jours depuis sa première apparition) : nouveauté 1, hier 0,5…
-FACTEUR_AGE_DEFAUT = 0.25          # …deux jours ou plus : 0,25. Une grosse histoire qui dure reste visible, mais cède la place aux nouveautés.
+FACTEUR_AGE = {0: 1.0, 1: 0.3}     # poids de l'importance selon l'âge de l'histoire (jours depuis sa première apparition) : nouveauté 1, hier 0,3…
+FACTEUR_AGE_DEFAUT = 0.15          # …deux jours ou plus : 0,15. Une grosse histoire qui dure reste visible, mais cède la place aux nouveautés.
 
 
 def _ages(donnees: dict) -> dict[str, int]:
