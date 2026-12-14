@@ -9,7 +9,15 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import reseaux as r  # noqa: E402
 
 
-def item(i, titre="Titre", image="https://x.fr/p.jpg", n=3):
+# Des titres vraiment différents : deux actualités au titre voisin passent pour le même sujet (une seule est diffusée).
+TITRES = {"a": "Un séisme meurtrier frappe le nord-ouest de la Chine", "b": "Le Sénat adopte le budget de l'État après un long débat",
+          "c": "Grève nationale dans les transports avant les fêtes", "d": "Le Brésil remporte la finale du tournoi de rugby",
+          "e": "Découverte d'une nouvelle espèce de grenouille en Amazonie", "loto": "Le Loto du week-end remis en jeu",
+          "sans": "Une exposition sur Matisse ouvre à Nice"}
+
+
+def item(i, titre=None, image="https://x.fr/p.jpg", n=3):
+    titre = titre or TITRES.get(i, f"Sujet sans rapport numéro {i}")
     return {"id": i, "titre": titre, "titre_fr": titre, "domaine": "international", "date": "2026-12-12", "note": n,
             "medias": ["A", "B"], "couverture_medias": 2, "en_clair": "Résumé court.", "image": image, "image_source": "Média"}
 
@@ -189,6 +197,35 @@ class FluxTest(unittest.TestCase):
         xml = r.rendre_flux(etat, {})
         self.assertEqual(xml.count(r.MENTION_ACTUALITES), 2)          # les 2 actualités, pas l'édition
 
+
+    def _publie(self, jour, titre, i="x"):
+        return {"id": i, "jour": jour, "vu": f"{jour}T07:00:00+00:00", "creneau": "matin", "titre": titre, "texte": "", "categorie": "International", "lien": "", "urls": []}
+
+    def test_un_sujet_deja_publie_sous_un_autre_titre_n_est_pas_republie(self):
+        self.donnees["genere_le"] = "2026-12-14"
+        self.donnees["jours"]["2026-12-12"] = [item("nouvelle", "Israël : le nouveau Premier ministre Eisenkot approuve une commission d'enquête sur le 7 Octobre", n=4),
+                                               item("autre", "Un séisme fait des dizaines de morts en Chine", n=4)]
+        etat = {"a.jpg": self._publie("2026-12-14", "Gadi Eisenkot va lancer une commission d'enquête sur le 7-Octobre")}
+        self.assertEqual([it["id"] for it in r.candidates(self.donnees, etat)], ["autre"])
+
+    def test_un_sujet_publie_il_y_a_plus_de_trois_jours_peut_revenir(self):
+        self.donnees["genere_le"] = "2026-12-14"
+        self.donnees["jours"]["2026-12-12"] = [item("nouvelle", "Israël : le nouveau Premier ministre Eisenkot approuve une commission d'enquête sur le 7 Octobre", n=4)]
+        etat = {"a.jpg": self._publie("2026-12-10", "Gadi Eisenkot va lancer une commission d'enquête sur le 7-Octobre")}
+        self.assertEqual([it["id"] for it in r.candidates(self.donnees, etat)], ["nouvelle"])
+
+    def test_deux_actualites_voisines_du_meme_lot_ne_passent_pas_ensemble(self):
+        self.donnees["genere_le"] = "2026-12-14"
+        self.donnees["jours"]["2026-12-12"] = [item("a", "Gadi Eisenkot va lancer une commission d'enquête sur le 7-Octobre", n=4),
+                                               item("b", "Israël : le nouveau Premier ministre Eisenkot approuve une commission d'enquête sur le 7 Octobre", n=4),
+                                               item("c", "Un séisme fait des dizaines de morts en Chine", n=4)]
+        self.assertEqual([it["id"] for it in r.candidates(self.donnees, {})], ["a", "c"])
+
+    def test_l_edition_du_jour_compte_parmi_les_titres_deja_publies(self):
+        self.donnees["genere_le"] = "2026-12-14"
+        self.donnees["jours"]["2026-12-12"] = [item("a", "Israël : Netanyahu peut-il renverser Eisenkot ?", n=4)]
+        etat = {"e.jpg": self._publie("2026-12-14", "Israël : Netanyahu peut-il renverser Eisenkot ?", "edition-2026-12-14")}
+        self.assertEqual(r.candidates(self.donnees, etat), [])
 
     soir = dt.datetime(2026, 12, 15, 17, 5, tzinfo=dt.timezone.utc)         # passage de 18 h (Paris)
 
