@@ -190,5 +190,43 @@ class FluxTest(unittest.TestCase):
         self.assertEqual(xml.count(r.MENTION_ACTUALITES), 2)          # les 2 actualités, pas l'édition
 
 
+    soir = dt.datetime(2026, 12, 15, 17, 5, tzinfo=dt.timezone.utc)         # passage de 18 h (Paris)
+
+    def test_pub_spotify_une_fois_par_mois_au_passage_du_soir(self):
+        etat = {}
+        self.assertIsNone(r.ajouter_pub_spotify(etat, self.soir, "matin", self.faux))          # pas le matin
+        self.assertIsNone(r.ajouter_pub_spotify(etat, self.soir, "midi", self.faux))           # ni à midi
+        f = r.ajouter_pub_spotify(etat, self.soir, "soir", self.faux)
+        self.assertEqual(f.name, "2026-12-15-ecoutez-scenario-spotify.jpg")
+        self.assertEqual(self.appels[-1], ("Écoutez Scénario sur Spotify", r.PHOTO_PUB))      # photo libre de droits en fond
+        self.assertEqual(etat[f.name]["id"], "spotify-2026-12")
+        self.assertIsNone(r.ajouter_pub_spotify(etat, self.soir + dt.timedelta(days=3), "soir", self.faux))      # déjà faite ce mois-ci
+        janvier = dt.datetime(2027, 1, 4, 17, 5, tzinfo=dt.timezone.utc)
+        self.assertEqual(r.ajouter_pub_spotify(etat, janvier, "soir", self.faux).name, "2027-01-04-ecoutez-scenario-spotify.jpg")
+
+    def test_pub_spotify_dans_le_flux_avec_son_lien_et_sans_mention_actualites(self):
+        etat = {}
+        r.ajouter_pub_spotify(etat, self.soir, "soir", self.faux)
+        xml = r.rendre_flux(etat, {}, "2026-12-15")
+        self.assertIn("<category>Le podcast</category>", xml)
+        self.assertIn("<link>https://open.spotify.com/show/1eycE00I2egdNO50oqeDFQ</link>", xml)
+        self.assertIn("lien aussi dans la bio", xml)
+        self.assertNotIn(r.MENTION_ACTUALITES, xml)
+        self.assertNotIn("<item>", r.rendre_flux(etat, {}, "2026-12-16"))          # le flux ne garde que les entrées du jour
+
+    def test_pub_spotify_ne_prend_la_place_d_aucune_actualite(self):
+        etat = {}
+        r.ajouter_pub_spotify(etat, self.soir, "soir", self.faux)
+        self.assertEqual(r.places(etat, "2026-12-15", "soir"), r.NB_PAR_CRENEAU["soir"])
+
+    def test_pub_spotify_image_non_produite_reessayee_au_passage_suivant(self):
+        def casse(*a_, **k):
+            raise RuntimeError("Chromium")
+        etat = {}
+        self.assertIsNone(r.ajouter_pub_spotify(etat, self.soir, "soir", casse))
+        self.assertEqual(etat, {})
+        self.assertIsNotNone(r.ajouter_pub_spotify(etat, self.soir, "soir", self.faux))
+
+
 if __name__ == "__main__":
     unittest.main()
