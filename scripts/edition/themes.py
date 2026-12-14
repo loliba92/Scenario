@@ -60,7 +60,7 @@ THEMES: list[tuple[str, str, str]] = [
      r"nasa|télescope|astronomes?\b|astronomie\b|galaxie|trous? noirs?|exoplanète|système solaire|cosmos|\bsonde\b|\bfusée"),
     ("Cybersécurité", "Les piratages, les failles de sécurité, les fuites de données et la protection des échanges en ligne.",
      r"cyber|\bfailles?\b|piratage|fuite de données|zero-day|cryptograph|post-quantique|ransomware|rançongiciel|hacker"),
-    ("Réseaux sociaux et régulation", "Les règles imposées aux réseaux sociaux et aux grandes plateformes : âge minimum, amendes, surveillance des messages.",
+    ("Réseaux sociaux", "Les réseaux sociaux et les règles qui leur sont imposées : âge minimum, amendes, surveillance des messages.",
      r"réseaux sociaux|tiktok|instagram|facebook|chat control|moins de 1[56] ans|plateformes? numérique"),
     ("Télévision", "Les chaînes, les émissions, leurs règles et leurs polémiques, y compris les décisions de l'Arcom.",
      r"cnews|arcom|télévision|\btv\b|chaîne|émission|journal de \d|miss france|tf1|\bm6\b|canal\+|france 2"),
