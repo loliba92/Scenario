@@ -398,7 +398,7 @@ def bloc_html(donnees_analyse: dict | None, items: list[dict], titre_de, registr
     return (f'<section class="actu-bloc actu-themes" id="themes" data-debut="{debut}" aria-labelledby="t-th"><div class="wrap">'
             f'<h2 class="actu-label" id="t-th">Les thèmes du moment<span class="actu-fen"> · {nb_j} derniers jours</span></h2>'
             '<p class="th-intro">Les actualités qui reviennent le plus dans la presse. Touchez un thème pour comprendre de quoi il s\'agit.</p>'
-            '<div class="th-tri" role="group" aria-label="Trier les thèmes"><span class="th-tri-l">Trier :</span>'
+            '<div class="th-tri" role="group" aria-label="Trier les thèmes"><span class="th-tri-l">Trier&nbsp;:</span>'
             '<button type="button" class="th-tri-b" data-tri="poids" aria-pressed="true">Les plus gros</button>'
             '<button type="button" class="th-tri-b" data-tri="hausse" aria-pressed="false">Les plus en hausse</button></div>'
             f'<div class="th-bloc"><div class="th-entete" aria-hidden="true"><span>Thème</span><span>{"Médias" if po else "Actualités"}</span><span>Évolution</span><span>Tendance</span></div>'
@@ -436,11 +436,13 @@ CSS = """
   .th-sous{ margin:10px 0 0; color:var(--paper-dim); font-size:.9rem; font-style:italic; }
   .th-sub{ flex:1 1 100%; order:3; font:400 .72rem "Inter",system-ui,sans-serif; color:var(--paper-dim); }
   .th-nom{ flex-wrap:wrap; }
-  .th-tri{ display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin:0 0 10px; }
+  .th-tri{ display:flex; align-items:center; gap:8px; flex-wrap:nowrap; margin:0 0 10px; }
   .th-tri-l{ font:.72rem "JetBrains Mono",monospace; letter-spacing:.08em; text-transform:uppercase; color:var(--paper-dim); }
   .th-tri-b{ appearance:none; background:none; border:1px solid var(--hairline); border-radius:999px; color:var(--paper); font:inherit; font-size:.85rem; padding:6px 14px; min-height:36px; cursor:pointer; }
   .th-tri-b[aria-pressed="true"]{ background:var(--gold); border-color:var(--gold); color:var(--ink); font-weight:600; }
   .th-tri-b:focus-visible{ outline:2px solid var(--gold); outline-offset:2px; }
+  .th-tri-b{ white-space:nowrap; }
+  @media (max-width:480px){ .th-tri{ gap:6px; } .th-tri-b{ font-size:.78rem; padding:6px 10px; } }
   .th-nom::after{ content:"▾"; flex:none; font-size:.8em; color:var(--paper-dim); display:inline-block; transition:transform .15s; }
   .th-b[aria-expanded="true"] .th-nom::after{ transform:rotate(180deg); }
   .th-plus{ border-top:1px solid var(--hairline); }
