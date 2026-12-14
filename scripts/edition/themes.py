@@ -35,7 +35,7 @@ CONSERVATION_JOURS = 90
 LOT = 25
 VERSION_CLASSEMENT = 3     # 3 : le fond l'emporte sur le décor (culture et sport) ; les sujets légers déplacés ou sans thème sont revus une fois
 DOMAINES_LARGES = ("culture-divertissement", "sport")
-THEMES_LARGES = ("Cinéma et séries", "Musique", "Livres et théâtre", "Football", "Autres sports")
+THEMES_LARGES = ("Cinéma et séries", "Jeux vidéo", "Musique", "Livres et théâtre", "Football", "Autres sports")
 
 # Thèmes de départ (libellé, explication, mots-clés de repli sans modèle). Les autres thèmes naissent de l'actualité.
 THEMES: list[tuple[str, str, str]] = [
@@ -73,6 +73,8 @@ THEMES: list[tuple[str, str, str]] = [
      r"\bfilms?\b|cinéma|série|netflix|réalisateur|comédien|comics|bande dessinée|festival de"),
     ("Musique", "Les chanteurs, les concerts, les albums et l'opéra.",
      r"chanson|chanteu|chanteuse|concert|album|opéra|musique|lyrique|rappeu"),
+    ("Jeux vidéo", "Les jeux, les consoles, les studios et leurs annonces.",
+     r"jeux? vidéo|\bjoueurs?\b|console|playstation|xbox|nintendo|\bsega\b|tomb raider|spyro|\bsteam\b"),
     ("Livres et théâtre", "Les romans, les écrivains, les pièces et le spectacle vivant.",
      r"\blivre|roman|écrivain|autrice|auteur|littérature|goncourt|théâtre|théâtral|pièce de|spectacle"),
     ("Football", "Les championnats, les clubs et les grands matchs de football.",
@@ -171,7 +173,7 @@ def prompt_themes(lot: list[dict], reg: dict[str, dict] | None = None) -> str:
         "« Démission de Jensen Huang »), jamais une rubrique : « Santé », « Éducation », « Société », « Sciences » ou « Économie » "
         "sont interdits, tout comme leurs variantes (« Santé publique », « Sciences et société »). Les thèmes déjà connus, eux, se réutilisent toujours. Si tu ne peux pas nommer l'histoire précise, "
         "réponds \"aucun\".\n"
-        "3. Culture et sport : si le sujet relève d'un thème large connu (cinéma et séries, musique, livres et théâtre, football, autres sports), renvoie ce thème. "
+        "3. Culture et sport : si le sujet relève d'un thème large connu (cinéma et séries, jeux vidéo, musique, livres et théâtre, football, autres sports), renvoie ce thème. "
         "Le fond l'emporte sur le décor : un sujet dont le fond est la justice, le racisme, la violence ou la politique (même s'il a lieu dans un stade ou "
         "dans le monde du spectacle) ne va jamais dans ces thèmes de culture ou de sport ; classe-le dans un thème de société ou de politique, ou réponds \"aucun\". "
         "Pour un fait vraiment isolé qui n'entre dans aucun thème (fait divers local, personnalité sans rapport avec ces thèmes), réponds \"aucun\".\n"
