@@ -1488,7 +1488,7 @@ def etiquette_climat(item: dict) -> str:
     return f'<span class="nw-rk rk-{c["sens"]}" title="{e(mots)}">risk {c["sens"]}</span>'
 
 
-def carte(item: dict, aujourdhui: dt.date, une: bool = False, jour: str = "", rang: int = 0, passage: str = "", dernier: str = "") -> str:
+def carte(item: dict, aujourdhui: dt.date, une: bool = False, jour: str = "", rang: int = 0, passage: str = "", dernier: str = "", ancre: bool = True) -> str:
     dom = item["domaine"]
     c = verdict(item, aujourdhui)
     titre = item.get("titre_fr") or item["titre"]
@@ -1500,7 +1500,7 @@ def carte(item: dict, aujourdhui: dt.date, une: bool = False, jour: str = "", ra
     theme_attr = f' data-theme="{themes.slug(item["theme"])}"' if item.get("theme") else ""
     nouveau = bool(passage) and passage == dernier       # vue pour la première fois au dernier passage de la veille (le navigateur affine selon la dernière visite)
     h = [f'<article class="nw{" nw-une" if une else ""}{" avec-photo"}{" is-new" if nouveau else ""}" data-passage="{e(passage)}" data-domaine="{e(dom)}" data-imp="{imp}" data-etat="{e(c["etat"])}" '
-         f'data-statut="{STATUTS[c["etat"]]}"{couleur} data-sc="{"non" if c["etat"] in SANS_SCENARIO else "oui"}" data-id="{e(item["id"])}" data-date="{e(date)}"{theme_attr} id="n-{e(item["id"])}">',
+         f'data-statut="{STATUTS[c["etat"]]}"{couleur} data-sc="{"non" if c["etat"] in SANS_SCENARIO else "oui"}" data-id="{e(item["id"])}" data-date="{e(date)}"{theme_attr}{f' id="n-{e(item["id"])}"' if ancre else ""}>',
          fig, '<div class="nw-meta">', (f'<span class="nw-rang"><span class="visually-hidden">n°</span>{rang}</span>' if rang else ""),
          '<span class="nw-new">Nouveau</span>',
          f'<span class="nw-tag">{picto(dom)}{e(DOMAINES[dom])}</span>', etiquette_climat(item)]
@@ -1667,6 +1667,21 @@ def de_la_semaine(donnees: dict, nb: int = NB_TOP, exclure: set | None = None) -
     return _classees(semaine, donnees["genere_le"])[:nb] if len(semaine) >= MIN_SEMAINE else []
 
 
+NB_PAGE = 20                     # cartes visibles dans la liste des 7 jours ; le bouton « Voir les suivantes » en ajoute autant
+JOUR_LISTE = "liste"             # valeur passée à carte() pour une liste à plat : la date de chaque actualité est toujours rappelée
+
+
+def la_semaine(donnees: dict) -> list[dict]:
+    """Toutes les actualités des JOURS_SEMAINE derniers jours (aujourd'hui compris), de la plus à la moins importante.
+    L'importance seule compte ici (pas de bonus de nouveauté : c'est l'onglet « Aujourd'hui » qui met les nouveautés en avant)."""
+    out = []
+    for it in actualites_uniques(donnees):
+        ecart = _ecart_jours(donnees, it)
+        if ecart is None or ecart < JOURS_SEMAINE:
+            out.append(it)
+    return _classees(out, donnees["genere_le"])
+
+
 ORDRE_STATUT = {"traite": 0, "prevu": 1, "file": 2, "deja": 3}
 
 
@@ -1749,12 +1764,12 @@ def rendre_contenu(donnees: dict, histo_themes: dict | None = None, registre_the
         return carte(it, aujourdhui, passage=passage_de.get(it["id"], ""), dernier=dernier, **kw)
 
     top, avec_veille = les_du_jour(donnees)
-    semaine = de_la_semaine(donnees, exclure={it["id"] for it in top})
-    ids_top = {it["id"] for it in top} | {it["id"] for it in semaine}
-    tous = [it for it in actualites_uniques(donnees) if it["id"] not in ids_top]
-    avec_sc = [it for it in tous if verdict(it, aujourdhui)["etat"] not in SANS_SCENARIO]
-    total, avec = len(tous), len(avec_sc)
-    presents = {it["domaine"] for it in tous}
+    ids_top = {it["id"] for it in top}
+    semaine = la_semaine(donnees)
+    avec_sc = [it for it in semaine if verdict(it, aujourdhui)["etat"] not in SANS_SCENARIO]
+    total, avec = len(semaine), len(avec_sc)
+    presents = {it["domaine"] for it in semaine}
+    onglets = bool(top and semaine)          # sans « du jour » (jour trop pauvre), la liste des 7 jours est seule : pas d'onglets
 
     puces = '<button type="button" class="puce" data-dom="tous" aria-pressed="true">Tout</button>' \
             '<button type="button" class="puce-new" id="f-nouv" aria-pressed="false" hidden>Nouveautés <span class="n"></span></button>' + "".join(
@@ -1767,59 +1782,58 @@ def rendre_contenu(donnees: dict, histo_themes: dict | None = None, registre_the
          '<p class="actu-sous">Les sujets du jour en deux phrases. Quand Scénario en tire une édition, vous la trouvez ici.</p>',
          f'<p class="actu-maj"><time datetime="{e(donnees["genere_le"])}">{e(jour_complet(aujourdhui))}</time> · '
          f'{e(f"{int(sources.get("articles_lus") or 0):,}".replace(",", " "))} articles lus</p>',
-         "@@SOMMAIRE@@",
          "</div></section>"]
     h.append('<div class="wrap th-actif-zone"><p class="th-actif" id="th-actif" role="status" tabindex="-1" hidden>Vous ne voyez que le thème : <strong></strong>'
              '<button type="button" id="th-reset">Tout afficher ✕</button></p></div>')
+
+    niveaux = [niveau_importance(it) for it in semaine]
+    imp_btn = "".join(
+        f'<button type="button" class="imp-b" data-imp="{v}" aria-pressed="{"true" if v == 1 else "false"}">{libelle}'
+        f'<span class="n">{sum(1 for x in niveaux if x >= v)}</span></button>' for v, libelle in FILTRES_IMPORTANCE)
+    init_sem = texte_compteur(total, avec)
+    init_jour = f"{len(top)} actualité{'s' if len(top) > 1 else ''} du jour"
+    barre = ['<section class="actu-barre" id="actu-vues"><div class="wrap">']
+    if onglets:
+        barre.append('<div class="onglets" role="tablist" aria-label="Période affichée">'
+                     f'<button type="button" role="tab" class="onglet" id="tab-jour" aria-controls="a-la-une" aria-selected="true" data-vue="jour">Aujourd’hui <span class="n">{len(top)}</span></button>'
+                     f'<button type="button" role="tab" class="onglet" id="tab-sem" aria-controls="le-fil" aria-selected="false" data-vue="sem">Les 7 jours <span class="n">{total}</span></button></div>')
+    barre.append('<div class="filtres" role="search" aria-label="Filtrer les actualités par domaine et par importance">'
+                 f'<div class="puces" role="group" aria-label="Domaine">{puces}</div>'
+                 f'<div class="imp-f" role="group" aria-labelledby="t-imp"><span class="imp-l" id="t-imp">Importance</span>{imp_btn}</div>'
+                 '<button type="button" class="puce-new puce-sc" id="f-sc" aria-pressed="false">Sur Scénario seulement</button>'
+                 f'<p class="compteur" id="compteur" aria-live="polite" data-total="{total}" data-total-jour="{len(top)}" '
+                 f'data-init-sem="{e(init_sem)}" data-init-jour="{e(init_jour)}">{e(init_sem if not top else init_jour)}</p></div>')
+    barre.append("</div></section>")
+    h.append("".join(barre))
+
     if top:
         quand = jour_complet(aujourdhui).replace(f" {aujourdhui.year}", "")
-        h.append('<section class="actu-bloc actu-une" id="a-la-une" aria-labelledby="t-un"><div class="wrap">'
+        h.append('<section class="actu-bloc actu-vue actu-une" id="a-la-une" role="tabpanel" aria-labelledby="t-un"><div class="wrap">'
                  f'<h2 class="actu-label" id="t-un">Les {len(top)} du jour<span class="actu-fen"> · {e(quand)}</span></h2>'
-                 f'<p class="actu-regle">{e(REGLE_CLASSEMENT)}'
+                 f'<p class="actu-regle">{e(REGLE_CLASSEMENT)} Les nouveautés passent avant les sujets déjà vus les jours précédents.'
                  + (" Peu d'actualités ce jour : les plus importantes d'hier complètent la liste, avec leur date." if avec_veille else "")
                  + "</p>"
                  + cart(top[0], une=True, rang=1, jour=dernier if avec_veille else "")
                  + ('<div class="nw-grille nw-top">' + "".join(cart(it, rang=n, jour=dernier if avec_veille else "") for n, it in enumerate(top[1:], 2)) + "</div>" if len(top) > 1 else "")
+                 + '<p class="actu-vide" id="filtre-vide-jour" hidden>Aucune actualité du jour pour ce filtre.</p>'
                  + "</div></section>")
-    if semaine:
-        h.append('<section class="actu-bloc actu-semaine" id="a-la-semaine" aria-labelledby="t-sem"><div class="wrap">'
-                 f'<h2 class="actu-label" id="t-sem">Les {len(semaine)} de la semaine<span class="actu-fen"> · {e(periode_semaine(aujourdhui))}</span></h2>'
-                 f'<p class="actu-regle">Les plus importantes des {JOURS_SEMAINE} derniers jours, sans celles du jour. {e(REGLE_CLASSEMENT)}</p>'
-                 + '<div class="nw-grille nw-top">' + "".join(cart(it, rang=n, jour=dernier) for n, it in enumerate(semaine, 1)) + "</div>"
-                 + "</div></section>")
-
-    h.append(themes.bloc_html(analyse_themes, actualites_uniques(donnees), lambda it: it.get("titre_fr") or it["titre"], registre_themes, ids_top))
-    h.append('<section class="actu-bloc" id="le-fil" aria-labelledby="t-fil"><div class="wrap">')
-    h.append('<h2 class="actu-label" id="t-fil">Les autres actualités</h2>')
-    niveaux = [niveau_importance(it) for it in tous]
-    imp_btn = "".join(
-        f'<button type="button" class="imp-b" data-imp="{v}" aria-pressed="{"true" if v == 1 else "false"}">{libelle}'
-        f'<span class="n">{sum(1 for x in niveaux if x >= v)}</span></button>' for v, libelle in FILTRES_IMPORTANCE)
-    h.append('<div class="filtres" role="search" aria-label="Filtrer les actualités par domaine et par importance">'
-             f'<div class="puces" role="group" aria-label="Domaine">{puces}</div>'
-             f'<div class="imp-f" role="group" aria-labelledby="t-imp"><span class="imp-l" id="t-imp">Importance</span>{imp_btn}</div>'
-             f'<p class="compteur" id="compteur" aria-live="polite" data-total="{total}">{e(texte_compteur(total, avec))}</p></div>')
+    h.append('<section class="actu-bloc actu-vue" id="le-fil" role="tabpanel" aria-labelledby="t-fil"><div class="wrap">'
+             # anciennes adresses de la page : elles arrivent ici, au début de la liste
+             '<span class="alias" id="sur-scenario"></span><span class="alias" id="le-reste"></span><span class="alias" id="a-la-semaine"></span>'
+             f'<h2 class="actu-label" id="t-fil">Les {JOURS_SEMAINE} derniers jours<span class="actu-fen"> · {e(periode_semaine(aujourdhui))}</span></h2>'
+             f'<p class="actu-regle">Toutes les actualités de la semaine. {e(REGLE_CLASSEMENT)}</p>')
     if not total:
         h.append('<p class="actu-vide">Aucune actualité pour le moment.</p>')
-    if avec_sc:
-        h.append('<section class="actu-sec" id="sur-scenario">' + titre_section("Sur Scénario", avec, "t-sc")
-                 + jours_html(avec_sc, cart, jours[0] if jours else "", aujourdhui,
-                              tri=lambda x: (ORDRE_STATUT.get(verdict(x, aujourdhui)["etat"], 9), -(x.get("note") or 0)),
-                              classe="nw-grille") + "</section>")
-    reste_total = total - avec
-    if reste_total:
-        h.append('<section class="actu-sec" id="le-reste">' + titre_section("Le reste de l'actualité", reste_total, "t-reste")
-                 + jours_html([it for it in tous if it not in avec_sc], cart, jours[0] if jours else "", aujourdhui) + "</section>")
+    else:
+        h.append('<div class="nw-liste" id="liste-semaine">'
+                 + "".join(cart(it, jour=JOUR_LISTE, ancre=it["id"] not in ids_top) for it in semaine) + "</div>")
     h.append('<p class="actu-vide" id="filtre-vide" hidden>Aucune actualité pour ce filtre.</p>')
-    h.append("</div></section></main>")
-    raccourcis = ([("a-la-une", f"Les {len(top)} du jour")] if top else []) \
-        + ([("a-la-semaine", f"Les {len(semaine)} de la semaine")] if semaine else []) \
-        + ([("themes", "Les thèmes")] if analyse_themes else []) \
-        + ([("sur-scenario", "Sur Scénario")] if avec_sc else []) \
-        + ([("le-reste", "Le reste")] if reste_total else [])
-    sommaire = ('<nav class="actu-som" aria-label="Sur cette page">'
-                + "".join(f'<a href="#{i}">{e(t)} ↓</a>' for i, t in raccourcis) + "</nav>") if len(raccourcis) > 1 else ""
-    h = [x.replace("@@SOMMAIRE@@", sommaire) if x == "@@SOMMAIRE@@" else x for x in h]
+    h.append(f'<p class="voir-plus-z"><button type="button" class="voir-plus" id="voir-plus" data-pas="{NB_PAGE}" hidden></button></p>')
+    h.append("</div></section>")
+    h.append(themes.bloc_html(analyse_themes, actualites_uniques(donnees), lambda it: it.get("titre_fr") or it["titre"], registre_themes, ids_top))
+    h.append("</main>")
+    if onglets:
+        h.append('<noscript><style>.onglets{ display:none; }</style></noscript>')
     h.append(JS_FILTRE)
     h.append(JS_HAUT)
     h.append(JS_PARTAGE)
@@ -1950,62 +1964,79 @@ JS_FILTRE = """<script>
     localStorage.setItem('scenario-actualite-vu', JSON.stringify(m));
     avant = m.avant || '';
   } catch (err) { avant = ''; }
-  var nbNouv = 0;
+  var vus = {};
   each('.nw', function (c) {
     var j = c.getAttribute('data-passage') || '', nouveau = !!j && (avant ? j > avant : j === dernier);
     c.classList.toggle('is-new', nouveau);
+    if (nouveau) vus[c.getAttribute('data-id')] = 1;        // une actualité présente dans les deux onglets ne compte qu'une fois
   });
-  each('#le-fil .nw.is-new, #a-la-une .nw.is-new, #a-la-semaine .nw.is-new', function () { nbNouv++; });
+  var nbNouv = Object.keys(vus).length;
   var bNouv = document.getElementById('f-nouv'), nouv = false;
   if (bNouv && nbNouv) { bNouv.hidden = false; bNouv.querySelector('.n').textContent = nbNouv; }
-  // Arrivée par une ancre (accueil, flux RSS) : ouvrir le repli qui contient la carte, puis la placer en haut de l'écran.
+  var panJour = document.getElementById('a-la-une'), panSem = document.getElementById('le-fil');
+  var tabJour = document.getElementById('tab-jour'), tabSem = document.getElementById('tab-sem');
+  var onglets = !!(tabJour && tabSem && panJour && panSem);
+  var vue = onglets ? 'jour' : 'sem', limite = 20;
+  var voirPlus = document.getElementById('voir-plus'), pas = voirPlus ? +voirPlus.getAttribute('data-pas') || 20 : 20;
+  var ANCIENNES = { 'le-fil': 'sem', 'sur-scenario': 'sem', 'le-reste': 'sem', 'a-la-semaine': 'sem', 'a-la-une': 'jour' };
+  // Arrivée par une ancre (accueil, flux RSS, anciennes adresses) : ouvrir le bon onglet et le repli qui contient la carte, puis la placer en haut de l'écran.
   function viserAncre() {
     var id = decodeURIComponent((location.hash || '').slice(1)), c = id && document.getElementById(id);
     if (!c) return;
+    if (onglets) {
+      var p = ANCIENNES[id] || (c.closest('#le-fil') ? 'sem' : c.closest('#a-la-une') ? 'jour' : '');
+      if (p && p !== vue) montrer(p, false);
+    }
+    if (c.hidden && c.closest('#le-fil')) { limite = 1e9; filtrer(); }        // carte derrière « Voir les suivantes »
     var d = c.closest('details'); while (d) { d.open = true; d = d.parentElement && d.parentElement.closest('details'); }
     var aller = function () { c.scrollIntoView({ block: 'start' }); };
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(aller); else aller();
   }
   if (!cpt || !puces.length) { viserAncre(); return; }
-  var total = +cpt.getAttribute('data-total'), initial = cpt.textContent, dom = 'tous', imp = 1, th = '', debut = '';
+  var total = +cpt.getAttribute('data-total'), totalJour = +cpt.getAttribute('data-total-jour') || 0;
+  var dom = 'tous', imp = 1, th = '', sc = false;
   var bloc = document.getElementById('themes'), debutThemes = (bloc && bloc.getAttribute('data-debut')) || '';
   // Un thème ne compte que les actualités des jours de sa barre : barre, bouton et filtre disent le même nombre.
   var duTheme = function (c) { return c.getAttribute('data-theme') === th && (!debutThemes || (c.getAttribute('data-date') || '') >= debutThemes); };
   var actif = document.getElementById('th-actif');
   var imps = Array.prototype.slice.call(document.querySelectorAll('.imp-b'));
+  var bSc = document.getElementById('f-sc');
+  var ok = function (c) {
+    return (dom === 'tous' || c.getAttribute('data-domaine') === dom) && +(c.getAttribute('data-imp') || 1) >= imp && (!th || duTheme(c))
+      && (!nouv || c.classList.contains('is-new')) && (!sc || c.getAttribute('data-sc') === 'oui');
+  };
   function filtrer() {
-    var n = 0, haut = 0, tout = dom === 'tous' && imp === 1 && !th && !nouv;
-    each('#le-fil .nw', function (c) {
-      var ok = (dom === 'tous' || c.getAttribute('data-domaine') === dom) && +(c.getAttribute('data-imp') || 1) >= imp && (!th || duTheme(c)) && (!nouv || c.classList.contains('is-new'));
-      c.hidden = !ok; if (ok) n++;
+    var tout = dom === 'tous' && imp === 1 && !th && !nouv && !sc, nJour = 0, nSem = 0, montres = 0;
+    each('#a-la-une .nw', function (c) { var o = ok(c); c.hidden = !o; if (o) nJour++; });
+    each('#le-fil .nw', function (c) {        // liste des 7 jours : seules les `limite` premières cartes retenues sont montrées
+      var o = ok(c); if (o) nSem++;
+      c.hidden = !o || nSem > limite; if (!c.hidden) montres++;
     });
-    each('#a-la-une .nw', function (c) { var ok = (!th || duTheme(c)) && (!nouv || c.classList.contains('is-new')); c.hidden = !ok; if (ok) haut++; });
-    var une = document.getElementById('a-la-une'); if (une) une.hidden = (!!th || nouv) && !haut;
-    var hautSem = 0;
-    each('#a-la-semaine .nw', function (c) { var ok = (!th || duTheme(c)) && (!nouv || c.classList.contains('is-new')); c.hidden = !ok; if (ok) hautSem++; });
-    var sem = document.getElementById('a-la-semaine'); if (sem) sem.hidden = (!!th || nouv) && !hautSem;
+    var ici = vue === 'jour' ? nJour : nSem;
     document.body.classList.toggle('th-on', !!th);
     if (bloc) bloc.hidden = !!th;       // un thème choisi : les résultats viennent tout de suite sous la pastille
-    each('#le-fil .actu-sec', function (s) {
-      var v = s.querySelectorAll('.nw:not([hidden])').length, t = s.querySelector('.actu-sec-t .n');
-      s.hidden = !v; if (t) t.textContent = v;
-    });
-    each('#le-fil .actu-jour', function (j) {
-      var v = j.querySelectorAll('.nw:not([hidden])').length, t = j.querySelector('.actu-jour-t .n');
-      j.hidden = !v; if (t) t.textContent = v;
-    });
-    each('#le-fil details.nw-ancien', function (d) {
-      var v = d.querySelectorAll('.nw:not([hidden])').length, t = d.querySelector('summary .n');
-      d.hidden = !v; if (t) t.textContent = v;
-      if (!tout && v) d.open = true;       // un filtre est actif : on montre aussi les résultats plus anciens
-    });
-    each('#le-fil details.nw-reste', function (d) {
-      var v = d.querySelectorAll('.nw:not([hidden])').length;
-      d.hidden = !v;
-      d.querySelector('summary').textContent = v > 1 ? 'Voir les ' + v + ' autres actualités' : 'Voir l\u2019autre actualité';
-    });
-    cpt.textContent = tout ? initial : nouv && !th && dom === 'tous' && imp === 1 ? (n + haut) + ' nouvelle' + pl(n + haut) + ' actualité' + pl(n + haut) : th ? (n + haut) + ' actualité' + pl(n + haut) + ' sur ce thème' : n + ' sur ' + total + ' actualité' + pl(total);
-    var vide = document.getElementById('filtre-vide'); if (vide) vide.hidden = n > 0;
+    if (voirPlus) {
+      var reste = nSem - montres;
+      voirPlus.hidden = vue !== 'sem' || reste <= 0;
+      voirPlus.textContent = reste === 1 ? 'Voir la suivante' : 'Voir les ' + Math.min(pas, reste) + ' suivantes';
+    }
+    var ref = vue === 'jour' ? totalJour : total;
+    cpt.textContent = tout ? cpt.getAttribute(vue === 'jour' ? 'data-init-jour' : 'data-init-sem')
+      : th ? ici + ' actualité' + pl(ici) + ' sur ce thème'
+      : nouv && dom === 'tous' && imp === 1 && !sc ? ici + ' nouvelle' + pl(ici) + ' actualité' + pl(ici)
+      : ici + ' sur ' + ref + ' actualité' + pl(ref);
+    var vide = document.getElementById('filtre-vide'); if (vide) vide.hidden = vue !== 'sem' || nSem > 0;
+    var videJour = document.getElementById('filtre-vide-jour'); if (videJour) videJour.hidden = vue !== 'jour' || nJour > 0;
+  }
+  function montrer(v, garder) {
+    vue = onglets ? v : 'sem';
+    if (onglets) {
+      panJour.hidden = vue !== 'jour'; panSem.hidden = vue !== 'sem';
+      tabJour.setAttribute('aria-selected', vue === 'jour' ? 'true' : 'false'); tabSem.setAttribute('aria-selected', vue === 'sem' ? 'true' : 'false');
+      tabJour.tabIndex = vue === 'jour' ? 0 : -1; tabSem.tabIndex = vue === 'sem' ? 0 : -1;
+    }
+    filtrer();
+    if (garder) memoriser();
   }
   function memoriser() {
     if (!history.replaceState) return;
@@ -2013,37 +2044,46 @@ JS_FILTRE = """<script>
     if (dom === 'tous') u.searchParams.delete('domaine'); else u.searchParams.set('domaine', dom);
     if (!th) u.searchParams.delete('theme'); else u.searchParams.set('theme', th);
     if (!nouv) u.searchParams.delete('nouveau'); else u.searchParams.set('nouveau', '1');
+    if (!sc) u.searchParams.delete('scenario'); else u.searchParams.set('scenario', '1');
     if (imp === 1) u.searchParams.delete('importance'); else u.searchParams.set('importance', imp === 3 ? 'majeures' : 'importantes');
+    if (!onglets || vue === 'jour') u.searchParams.delete('vue'); else u.searchParams.set('vue', 'semaine');
     history.replaceState(null, '', u.pathname + u.search + u.hash);
   }
-  function marquerPuces() {      // « Tout » n'est allumé que si rien n'est filtré ; « Nouveautés » reste combinable avec une rubrique
-    puces.forEach(function (x) { var d = x.getAttribute('data-dom'); x.setAttribute('aria-pressed', d === dom && !(d === 'tous' && nouv) ? 'true' : 'false'); });
+  function marquerPuces() {      // « Tout » n'est allumé que si rien n'est filtré ; « Nouveautés » et « Sur Scénario » restent combinables avec une rubrique
+    puces.forEach(function (x) { var d = x.getAttribute('data-dom'); x.setAttribute('aria-pressed', d === dom && !(d === 'tous' && (nouv || sc)) ? 'true' : 'false'); });
     if (bNouv) bNouv.setAttribute('aria-pressed', nouv ? 'true' : 'false');
+    if (bSc) bSc.setAttribute('aria-pressed', sc ? 'true' : 'false');
   }
   function choisir(valeur, garder) {
-    dom = valeur;
-    if (dom === 'tous') nouv = false;        // « Tout » remet tout à zéro
+    dom = valeur; limite = pas;
+    if (dom === 'tous') { nouv = false; sc = false; }        // « Tout » remet tout à zéro
     marquerPuces();
     filtrer();
     if (garder) memoriser();
   }
   function nouveautes(valeur, garder) {
-    nouv = !!valeur;
+    nouv = !!valeur; limite = pas;
+    marquerPuces();
+    filtrer();
+    if (garder) memoriser();
+  }
+  function surScenario(valeur, garder) {
+    sc = !!valeur; limite = pas;
     marquerPuces();
     filtrer();
     if (garder) memoriser();
   }
   function niveau(valeur, garder) {
-    imp = valeur;
+    imp = valeur; limite = pas;
     imps.forEach(function (x) { x.setAttribute('aria-pressed', +x.getAttribute('data-imp') === imp ? 'true' : 'false'); });
     filtrer();
     if (garder) memoriser();
   }
   function theme(valeur, libelle, garder) {
-    th = valeur || '';
+    th = valeur || ''; limite = pas;
     if (actif) { actif.hidden = !th; var f = actif.querySelector('strong'); if (f) f.textContent = libelle || '';
       if (th) { actif.classList.remove('flash'); void actif.offsetWidth; actif.classList.add('flash'); } }
-    filtrer();
+    if (th && onglets) montrer('sem', false); else filtrer();        // les résultats d'un thème sont dans la liste des 7 jours
     if (garder) memoriser();
   }
   each('.th-b', function (b) {
@@ -2070,21 +2110,33 @@ JS_FILTRE = """<script>
       tous.forEach(function (li, i) { if (i < 6 || !reste) main.insertBefore(li, plus || null); else reste.appendChild(li); });
     });
   });
-  each('.actu-som a[href="#themes"]', function (a) { a.addEventListener('click', function () { if (th) theme('', '', true); }); });
   var rz = document.getElementById('th-reset'); if (rz) rz.addEventListener('click', function () { theme('', '', true); });
   puces.forEach(function (b) { b.addEventListener('click', function () { choisir(b.getAttribute('data-dom'), true); }); });
   imps.forEach(function (b) { b.addEventListener('click', function () { niveau(+b.getAttribute('data-imp'), true); }); });
   if (bNouv) bNouv.addEventListener('click', function () { nouveautes(!nouv, true); });
+  if (bSc) bSc.addEventListener('click', function () { surScenario(!sc, true); });
+  if (voirPlus) voirPlus.addEventListener('click', function () { limite += pas; filtrer(); });
+  if (onglets) {
+    [tabJour, tabSem].forEach(function (t) {
+      t.addEventListener('click', function () { montrer(t.getAttribute('data-vue'), true); });
+      t.addEventListener('keydown', function (ev) {        // flèches gauche et droite : on passe d'un onglet à l'autre
+        if (ev.key !== 'ArrowLeft' && ev.key !== 'ArrowRight') return;
+        var autre = t === tabJour ? tabSem : tabJour; montrer(autre.getAttribute('data-vue'), true); autre.focus(); ev.preventDefault();
+      });
+    });
+  }
   var q = new URLSearchParams(location.search), demande = q.get('domaine'), dImp = { importantes: 2, majeures: 3 }[q.get('importance')];
   if (dImp) niveau(dImp, false);
   if (q.get('nouveau') === '1' && nbNouv) nouveautes(true, false);
+  if (q.get('scenario') === '1') surScenario(true, false);
+  if (demande && puces.some(function (x) { return x.getAttribute('data-dom') === demande; })) choisir(demande, false);
+  montrer(q.get('vue') === 'semaine' ? 'sem' : vue, false);
   var dTh = q.get('theme'), bTh = dTh && document.querySelector('.th-b[data-theme="' + dTh + '"]');
   if (bTh) {
     theme(dTh, bTh.getAttribute('data-libelle'), false);
     var vers = function () { if (actif && !location.hash) actif.scrollIntoView({ block: 'start' }); };
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(vers); else vers();
   }
-  if (demande && puces.some(function (x) { return x.getAttribute('data-dom') === demande; })) choisir(demande, false);
   viserAncre();
 })();
 </script>"""
@@ -2319,6 +2371,21 @@ CSS_PAGE = """
     .nw-une.avec-photo > .nw-fig::after{ display:block; }
     .nw-liste .nw.avec-photo{ grid-template-columns:minmax(0,1fr) 88px; column-gap:12px; }
   }
+  /* Deux vues : « Aujourd'hui » (les 9 du jour) et « Les 7 jours » (liste unique, filtrable, par pages de 20) */
+  .actu-barre{ padding:6px 0 0; margin-top:14px; border-top:1px solid var(--hairline); scroll-margin-top:84px; }
+  .onglets{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0; margin:14px 0 14px; border:1px solid var(--hairline); border-radius:12px; padding:4px; background:var(--surface); }
+  .onglet{ font:inherit; font-weight:600; font-size:.95rem; color:var(--paper-dim); background:none; border:0; border-radius:9px; min-height:44px; padding:8px 10px; cursor:pointer;
+    display:inline-flex; align-items:center; justify-content:center; gap:8px; white-space:nowrap; transition:background .15s, color .15s; }
+  .onglet .n{ font-family:"JetBrains Mono",monospace; font-size:.74rem; font-weight:500; opacity:.85; }
+  .onglet:hover{ color:var(--paper); }
+  .onglet[aria-selected="true"]{ background:var(--gold); color:var(--ink); }
+  .onglet:focus-visible{ outline:2px solid var(--gold); outline-offset:2px; }
+  .actu-vue{ border-top:0; margin-top:2px; padding-top:14px; }
+  .alias{ display:block; height:0; scroll-margin-top:84px; }
+  .voir-plus-z{ text-align:center; margin:18px 0 6px; }
+  .voir-plus{ font:inherit; font-weight:600; font-size:.92rem; color:var(--gold); background:var(--surface); border:1px solid var(--gold); border-radius:99px; min-height:44px; padding:10px 26px; cursor:pointer; }
+  .voir-plus:hover, .voir-plus:focus-visible{ background:var(--gold); color:var(--ink); outline:none; }
+  .voir-plus[hidden], .actu-vue[hidden]{ display:none !important; }
   @media (prefers-reduced-motion: reduce){ .nw:target{ animation:none; outline:2px solid var(--gold); } .puce, .nw{ transition:none; } }
   /* En-tête de carte sur téléphone : le sens, la matière et l'importance tiennent sur une seule ligne (placé en dernier pour l'emporter) */
   @media (max-width:520px){ .nw-meta{ gap:4px 6px; } .nw-meta .nw-tag .dm-ic{ display:none; } .nw-meta .nw-tag, .nw-meta .nw-new{ letter-spacing:.03em; }

@@ -231,15 +231,18 @@ class ImportanceTest(unittest.TestCase):
 
     def test_filtre_importance_et_compteurs(self):
         haut = [item(f"t{n}", 5, ["sport", "international", "economie-entreprises", "autre", "tech-numerique"][n]) for n in range(5)]
-        vieux = lambda *a_, **k: {**item(*a_, **k), "date": "2026-11-20", "recent": "2026-11-20T05:00:00Z"}
+        vieux = lambda *a_, **k: {**item(*a_, **k), "date": "2026-12-04", "recent": "2026-12-04T05:00:00Z"}
         don = {"genere_le": "2026-12-07", "jours": {"2026-12-07": haut + [vieux("a", 5), vieux("b", 4, "sport"), vieux("c", 2, "sport"), vieux("e", 1)]}}
         page = d.a.rendre_contenu(don)
         self.assertIn('role="group" aria-labelledby="t-imp"', page)
-        self.assertRegex(page, r'data-imp="1" aria-pressed="true">Toutes<span class="n">4</span>')
-        self.assertRegex(page, r'data-imp="2" aria-pressed="false">Importantes<span class="n">2</span>')
-        self.assertRegex(page, r'data-imp="3" aria-pressed="false">Majeures<span class="n">1</span>')
+        # la liste des 7 jours compte tout : les 5 du jour et les 4 plus anciennes
+        self.assertRegex(page, r'data-imp="1" aria-pressed="true">Toutes<span class="n">9</span>')
+        self.assertRegex(page, r'data-imp="2" aria-pressed="false">Importantes<span class="n">7</span>')
+        self.assertRegex(page, r'data-imp="3" aria-pressed="false">Majeures<span class="n">6</span>')
         self.assertIn("importance", d.a.JS_FILTRE)
         self.assertIn("Aucune actualité pour ce filtre.", page)
+        ancien = {**don, "genere_le": "2026-12-14"}                 # le 4 décembre sort de la semaine glissante : rien ne reste
+        self.assertNotIn('data-id="a"', d.a.rendre_contenu(ancien))
 
 
 class PhotoTest(unittest.TestCase):

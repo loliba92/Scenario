@@ -272,25 +272,20 @@ class RenduTest(unittest.TestCase):
     def test_drapeaux_et_blocs(self):
         page = a.rendre_page(self.donnees())
         self.assertNotIn("Pas de scénario", page)          # on ne signale que ce qui existe
-        for attendu in ("Scénario en préparation pour le mercredi 9 décembre", "Sur Scénario", "Le reste de l&#x27;actualité",
+        for attendu in ("Scénario en préparation pour le mercredi 9 décembre", "Sur Scénario", "Les 7 derniers jours",
                         "À la une", "Un test d&#x27;explication", 'rel="canonical" href="https://lesscenarios.fr/actualite.html"',
-                        "CollectionPage", "BreadcrumbList", '<h4 class="actu-jour-t">Aujourd&#x27;hui',
+                        "CollectionPage", "BreadcrumbList", 'id="liste-semaine"',
                         'class="puce" data-dom="tous"', 'data-sc="oui"', 'data-sc="non"', 'id="compteur"', "<main"):
             self.assertIn(attendu, page)
 
-    def test_les_actualites_sont_groupees_par_jour_et_les_anciennes_repliees(self):
+    def test_au_dela_de_sept_jours_rien_n_est_affiche(self):
         d = self.donnees()
-        d["genere_le"] = "2026-12-12"
+        d["genere_le"] = "2026-12-12"                       # l'actualité du 6 décembre a 6 jours : encore dans la semaine glissante
+        self.assertIn('data-date="2026-12-06"', a.rendre_page(d))
+        d["genere_le"] = "2026-12-13"                       # 7 jours : sortie de la fenêtre, sans repli « Plus ancien »
         page = a.rendre_page(d)
-        self.assertIn('<details class="nw-ancien"><summary>Plus ancien', page)        # le 6 décembre a plus de 3 jours
-        i = page.index('class="nw-ancien"')
-        self.assertIn("dimanche 6 décembre 2026", page[i:])                           # …et il est sous « Plus ancien »
-
-    def test_un_jour_recent_n_est_pas_replie(self):
-        d = self.donnees()
-        d["genere_le"] = "2026-12-07"
-        page = a.rendre_page(d)
-        self.assertNotIn('class="nw-ancien"', page)
+        self.assertNotIn('data-date="2026-12-06"', page)
+        self.assertNotIn("Plus ancien", page)
 
     def test_badge_nouveau_et_filtre(self):
         d = self.donnees()
@@ -577,13 +572,13 @@ def lot(n, note_haute=5, date="2026-12-07", domaines=DOMS):
 
 class CompteurTest(unittest.TestCase):
     def test_compteur_dit_combien_ont_un_scenario(self):
-        items = lot(2 * a.NB_TOP + 3)      # les 9 du jour, les 9 de la semaine, puis le fil
+        items = lot(2 * a.NB_TOP + 3)      # toutes du jour : les 9 premières sont aussi dans l'onglet « Aujourd'hui »
         items[-1]["couverture"] = {"etat": "prevu", "date": "2026-12-09", "titre": "x"}
         items[-2]["couverture"] = {"etat": "traite", "date": "2026-08-01", "titre": "y"}      # plus de 30 jours : sans scénario
         html = a.rendre_contenu({"genere_le": "2026-12-07", "sources": {}, "jours": {"2026-12-07": items}})
-        self.assertIn("3 actualités, dont 1 sur Scénario", html)
-        self.assertIn('Sur Scénario <span class="n">1</span>', html)
-        self.assertIn('Le reste de l&#x27;actualité <span class="n">2</span>', html)
+        self.assertIn(f"{2 * a.NB_TOP + 3} actualités, dont 1 sur Scénario", html)
+        self.assertIn(f'Les 7 jours <span class="n">{2 * a.NB_TOP + 3}</span>', html)
+        self.assertIn('Aujourd\u2019hui <span class="n">9</span>', html)
 
 
 class RepliTest(unittest.TestCase):
@@ -591,16 +586,13 @@ class RepliTest(unittest.TestCase):
         """n actualités dans le fil, en plus de celles des deux blocs du haut de page (du jour et de la semaine)."""
         return {"genere_le": "2026-12-07", "sources": {}, "jours": {"2026-12-07": lot(n + 2 * a.NB_TOP)}}
 
-    def test_au_plus_huit_cartes_visibles_le_reste_replie(self):
+    def test_la_liste_des_sept_jours_est_complete_et_paginee_par_le_navigateur(self):
         html = a.rendre_contenu(self.donnees(11))
-        fil = html.partition('id="le-reste"')[2]
-        avant, _, apres = fil.partition('<details class="nw-reste">')
-        self.assertEqual(avant.count('<article class="nw'), a.MAX_PAR_JOUR)
-        self.assertEqual(apres.count('<article class="nw'), 3)
-        self.assertIn("Voir les 3 autres actualités", html)
-
-    def test_pas_de_repli_sous_la_limite(self):
-        self.assertNotIn("nw-reste", a.rendre_contenu(self.donnees(5)).split("<script>")[0])
+        liste = html.partition('id="liste-semaine"')[2].partition("</section>")[0]
+        self.assertEqual(liste.count('<article class="nw'), 11 + 2 * a.NB_TOP)         # tout est dans la page : rien n'est perdu sans JavaScript
+        self.assertIn('id="voir-plus"', html)
+        self.assertIn(f'data-pas="{a.NB_PAGE}"', html)
+        self.assertEqual(a.NB_PAGE, 20)
 
     def test_plus_importante_en_premier(self):
         html = a.rendre_contenu(self.donnees(4))
@@ -671,20 +663,33 @@ class HautDePageTest(unittest.TestCase):
         self.assertEqual(a.les_du_jour(don)[0], [])
         self.assertNotIn('id="a-la-une"', a.rendre_contenu(don))
 
-    def test_la_page_montre_le_bloc_du_jour_puis_celui_de_la_semaine(self):
+    def test_la_page_a_deux_onglets_du_jour_et_des_sept_jours(self):
         jour = [self.un(f"j{n}", "2026-12-09", note=5, dom=DOMS[n % 8]) for n in range(9)]
         semaine = [self.un(f"w{n}", "2026-12-06", note=4, dom=DOMS[n % 8]) for n in range(4)]
         h = a.rendre_contenu(self.d(*jour, *semaine))
         self.assertIn("Les 9 du jour", h)
         self.assertIn("mercredi 9 décembre", h)
-        self.assertIn("Les 4 de la semaine", h)
+        self.assertIn("Les 7 derniers jours", h)
         self.assertIn("du 3 au 9 décembre", h)                                            # fenêtre glissante de 7 jours
-        self.assertEqual(h.count("Classées de la plus à la moins importante"), 2)         # la règle est dite sur chaque bloc
-        self.assertLess(h.index('id="a-la-une"'), h.index('id="a-la-semaine"'))
-        sem = h.partition('id="a-la-semaine"')[2].partition("</section>")[0]
-        self.assertIn('class="nw-date"', sem)                                              # chaque carte de la semaine porte sa date
+        self.assertIn('id="tab-jour"', h)
+        self.assertIn('id="tab-sem"', h)
+        self.assertLess(h.index('id="a-la-une"'), h.index('id="le-fil"'))
+        sem = h.partition('id="liste-semaine"')[2].partition("</section>")[0]
+        self.assertIn('class="nw-date"', sem)                                              # chaque carte de la liste porte sa date
+        self.assertEqual(sem.count('<article class="nw'), 13)                               # la semaine est complète…
         for it in jour + semaine:
-            self.assertEqual(h.count(f'id="n-{it["id"]}"'), 1)                            # jamais répétée entre les blocs et le fil
+            self.assertEqual(h.count(f'id="n-{it["id"]}"'), 1)                            # …mais une ancre n'existe qu'une fois
+            self.assertEqual(h.count(f'data-id="{it["id"]}"'), 2 if it in jour else 1)
+        for ancienne in ("sur-scenario", "le-reste", "a-la-semaine"):
+            self.assertIn(f'id="{ancienne}"', h)                                           # les anciennes adresses arrivent toujours quelque part
+
+    def test_la_liste_des_sept_jours_est_triee_par_importance_seule(self):
+        vieille_majeure = self.un("vieille", "2026-12-04", note=5, medias=["m"] * 10)
+        du_jour_banale = self.un("banale", "2026-12-09", note=2, medias=["m"] * 2)
+        don = self.d(vieille_majeure, du_jour_banale, self.un("autre", "2026-12-08", note=3, medias=["m"] * 4))
+        self.assertEqual([i["id"] for i in a.la_semaine(don)], ["vieille", "autre", "banale"])      # l'âge ne pèse pas dans cet onglet
+        hors = self.d(self.un("trop-vieille", "2026-12-02", note=5), du_jour_banale)
+        self.assertEqual([i["id"] for i in a.la_semaine(hors)], ["banale"])                     # 7 jours révolus : sortie de la fenêtre
 
     def test_periode_de_la_semaine_a_cheval_sur_deux_mois(self):
         self.assertEqual(a.periode_semaine(dt.date(2026, 12, 3)), "du 27 novembre au 3 décembre")
@@ -736,17 +741,13 @@ class HautDePageTest(unittest.TestCase):
         for it in items:
             self.assertLessEqual(html.count(f'id="n-{it["id"]}"'), 1)
 
-    def test_fil_classe_par_date_d_actualite_la_plus_recente_d_abord(self):
-        haut = [self.un(f"t{n}", "2026-12-09", note=5, dom=DOMS[n % len(DOMS)]) for n in range(a.NB_TOP)]
-        semaine = [self.un(f"w{n}", "2026-12-08", note=4, dom=DOMS[n % len(DOMS)]) for n in range(a.NB_TOP)]       # remplissent le bloc de la semaine
-        fil = [self.un("hier", "2026-12-08", note=1), self.un("auj", "2026-12-09", note=1), self.un("sam", "2026-12-06", note=1)]
-        # l'actualité de passage « 9 décembre » peut porter une date plus ancienne : seul compte le jour de l'actualité
-        html = a.rendre_contenu(self.d(*haut, *semaine, *fil)).partition('id="le-reste"')[2]
-        self.assertLess(html.index('data-jour="2026-12-09"'), html.index('data-jour="2026-12-08"'))
-        self.assertLess(html.index('data-jour="2026-12-08"'), html.index('data-jour="2026-12-06"'))
-        self.assertIn("Aujourd", html)
-        self.assertIn("Hier", html)
-        self.assertIn("dimanche 6 décembre", html)
+    def test_la_liste_montre_la_date_de_chaque_actualite(self):
+        items = [self.un(f"t{n}", "2026-12-09", note=5, dom=DOMS[n % len(DOMS)]) for n in range(a.NB_TOP)] + \
+                [self.un("hier", "2026-12-08", note=1), self.un("sam", "2026-12-06", note=1)]
+        liste = a.rendre_contenu(self.d(*items)).partition('id="liste-semaine"')[2]
+        self.assertIn('datetime="2026-12-08"', liste)
+        self.assertIn('datetime="2026-12-06"', liste)
+        self.assertNotIn("Plus ancien", liste)
 
 
 class DoublonsTest(unittest.TestCase):

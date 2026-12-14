@@ -209,10 +209,10 @@ class PageTest(unittest.TestCase):
             x["theme"] = themes_[k % 7]
         return {"genere_le": "2026-12-08", "sources": {}, "jours": {"2026-12-08": items}}
 
-    def test_bloc_dans_la_page_avant_le_fil(self):
+    def test_bloc_dans_la_page_apres_la_liste(self):
         h = a.rendre_contenu(self.donnees())
         self.assertIn('id="themes"', h)
-        self.assertLess(h.index('id="themes"'), h.index('id="le-fil"'))
+        self.assertGreater(h.index('id="themes"'), h.index('id="le-fil"'))
         self.assertIn("Les thèmes du moment", h)
         self.assertIn('data-theme="budget-de-la-france"', h)           # chaque carte porte son thème
         self.assertIn("De quoi parle-t-on ?", h)
