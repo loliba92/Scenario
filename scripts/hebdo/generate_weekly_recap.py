@@ -705,6 +705,8 @@ def build_hebdo_page(template_path, sunday, title, dek, meta_description,
                       week_conclusion_html, week_days_html):
     text = template_path.read_text(encoding="utf-8")
     text = ensure_week_days_css(text)
+    # Le lien d'accueil est « / » : Google ne doit pas découvrir /index.html (audit SEO du 14 décembre 2026).
+    text = text.replace('href="../index.html"', 'href="/"')
     date_str = sunday.isoformat()
     full_title = f"{title} — Scénario"
     published_time = f"{date_str}T14:00:00+02:00"
