@@ -102,8 +102,41 @@ def point_focal_de(it: dict) -> list | None:
         return None
 
 
+# Lieux reconnus dans un titre international : (étiquette, motif). L'étiquette dorée de l'image précise la rubrique « International ».
+LIEUX: list[tuple[str, str]] = [
+    ("Israël", r"isra[ëe]l|isra[ée]lien"), ("Gaza", r"\bgaza\b"), ("Cisjordanie", r"cisjordanie"), ("Liban", r"\bliban"),
+    ("Iran", r"\biran"), ("Syrie", r"\bsyri"), ("Yémen", r"y[ée]m[ée]n"), ("Irak", r"\birak"), ("Turquie", r"turquie|turc\b|turque"),
+    ("Arabie saoudite", r"arabie saoudite|saoudien|riyad"), ("Émirats", r"[ée]mirats|abou dhabi|duba[ïi]"), ("Qatar", r"\bqatar"),
+    ("Ukraine", r"ukrain|kiev|kyiv"), ("Russie", r"\brussie|\brusse|kremlin|poutine"), ("Biélorussie", r"bi[ée]lorussie"),
+    ("Serbie", r"serbie|serbe|belgrade"), ("Allemagne", r"allemagne|allemand|berlin|saxe"), ("Espagne", r"espagne|espagnol|catalogne|madrid"),
+    ("Italie", r"\bitali|meloni"), ("Royaume-Uni", r"royaume-uni|britannique|londres|angleterre|\bprince "), ("Irlande", r"irlande|irlandais"),
+    ("Pologne", r"pologne|polonais"), ("Hongrie", r"hongrie|hongrois|orb[áa]n"), ("Belgique", r"belgique|belge|bruxelles"),
+    ("Suisse", r"\bsuisse"), ("Grèce", r"gr[èe]ce|grec\b|grecque"), ("Union européenne", r"union europ[ée]enne|commission europ[ée]enne|\bue\b"),
+    ("États-Unis", r"[ée]tats-unis|am[ée]ricain|washington|maison-blanche|\btrump|new york|los angeles|milwaukee|\bnasa\b"),
+    ("Canada", r"canad|ottawa|carney"), ("Mexique", r"mexi"), ("Colombie", r"colombi"), ("Venezuela", r"v[ée]n[ée]zu[ée]la"),
+    ("Brésil", r"br[ée]sil"), ("Argentine", r"argentin"), ("Cuba", r"\bcuba|la havane"), ("Haïti", r"ha[ïi]ti"),
+    ("Chine", r"\bchin|p[ée]kin|hong kong|ta[ïi]wan"), ("Japon", r"japon|tokyo"), ("Corée du Nord", r"cor[ée]e du nord|nord-cor[ée]en|pyongyang"),
+    ("Corée du Sud", r"cor[ée]e du sud|sud-cor[ée]en|s[ée]oul"), ("Inde", r"\binde\b|indien|new delhi|modi\b"), ("Pakistan", r"pakistan"),
+    ("Bangladesh", r"bangladesh"), ("Birmanie", r"birman|myanmar"), ("Indonésie", r"indon[ée]si"), ("Philippines", r"philippin"),
+    ("Australie", r"australi"), ("Vietnam", r"vietnam|hano[ïi]"), ("Papouasie", r"papou|bougainville"),
+    ("Soudan", r"soudan"), ("Éthiopie", r"[ée]thiopi|addis"), ("Somalie", r"somali"), ("RD Congo", r"\brdc\b|congo"), ("Nigeria", r"nig[ée]ria"),
+    ("Afrique du Sud", r"afrique du sud|sud-africain"), ("Maroc", r"\bmaroc|marocain"), ("Algérie", r"alg[ée]ri"), ("Égypte", r"[ée]gypt"),
+    ("Mali", r"\bmali\b|sahel"), ("ONU", r"\bonu\b|nations unies|unicef"),
+]
+
+
+def lieu_de(it: dict) -> str:
+    """Le lieu cité le plus tôt dans le titre (« Serbie », « Corée du Nord »), sinon le thème du sujet, sinon rien. Précise « International »."""
+    titre = (it.get("titre_fr") or it.get("titre") or "").lower()
+    trouve = [(m.start(), nom) for nom, motif in LIEUX if (m := re.search(motif, titre))]
+    if trouve:
+        return min(trouve)[1]
+    return it.get("theme") or ""
+
+
 def donnees_image(it: dict) -> dict:
-    return {"title": it.get("titre_fr") or it["titre"], "rubrique": a.DOMAINES[it["domaine"]], "tag": "",
+    precis = lieu_de(it) if it.get("domaine") == "international" else ""
+    return {"title": it.get("titre_fr") or it["titre"], "rubrique": a.DOMAINES[it["domaine"]], "tag": precis,
             "credit": it.get("image_source") or "", "focus": point_focal_de(it)}
 
 
