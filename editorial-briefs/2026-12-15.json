@@ -1,0 +1,223 @@
+{
+  "date": "2026-12-15",
+  "registre": "carte_blanche",
+  "sujet": {
+    "titre_propose": "Ulrich Siegmund élu en Saxe-Anhalt : l'extrême droite allemande au pouvoir",
+    "h1": "Allemagne : l'extrême droite gouverne-t-elle un Land pour la première fois depuis 1945 ?",
+    "question_posee": "L'élection d'Ulrich Siegmund (AfD) à la tête de la Saxe-Anhalt ouvre-t-elle la voie à une participation de l'extrême droite dans d'autres gouvernements régionaux allemands d'ici les élections fédérales de 2029 ?",
+    "eyebrow": "Mardi, carte blanche",
+    "angle": "Une première depuis 1945 : un parti d'extrême droite prend la tête d'un Land allemand. Le cordon sanitaire des autres partis reste fort ailleurs, mais l'élection de Siegmund interroge sur la capacité de l'AfD à modérer son discours et à trouver des partenaires de coalition, et sur la résistance du système politique allemand à une contagion régionale.",
+    "tags": [
+      "géopolitique",
+      "europe",
+      "extrême-droite",
+      "allemagne"
+    ],
+    "domain": "international",
+    "image_keywords": "german state parliament building, political protest, flag",
+    "complexite": 3,
+    "origine_prioritaire": "Ulrich Siegmund élu en Saxe-Anhalt : l'extrême droite allemande va-t-elle gouverner ?",
+    "origine_id": "geopolitique-ulrich-siegmund-elu-en-saxe-anhalt-l-extreme",
+    "point_de_depart": {
+      "id": "geopolitique-ulrich-siegmund-elu-en-saxe-anhalt-l-extreme",
+      "registre": "carte_blanche",
+      "titre": "Ulrich Siegmund élu en Saxe-Anhalt : l'extrême droite allemande va-t-elle gouverner ?",
+      "question": "L'élection d'Ulrich Siegmund (AfD) à la tête de la Saxe-Anhalt va-t-elle ouvrir la voie à une participation de l'extrême droite dans d'autres gouvernements régionaux allemands d'ici les élections fédérales de 2029 ?",
+      "contexte": "Le 8 décembre 2026, Ulrich Siegmund, candidat du parti d'extrême droite Alternative für Deutschland (AfD), a été élu ministre-président du Land de Saxe-Anhalt au deuxième tour de vote avec 44 voix. C'est la première fois depuis 1945 qu'un parti d'extrême droite prend la tête d'un gouvernement régional en Allemagne. Siegmund était arrivé en tête lors des élections régionales du 6 septembre 2026.",
+      "rationnel": "La question : L'élection d'Ulrich Siegmund (AfD) à la tête de la Saxe-Anhalt va-t-elle ouvrir la voie à une participation de l'extrême droite dans d'autres gouvernements régionaux allemands d'ici les élections fédérales de 2029 ? L'issue est ouverte car c'est une première depuis 1945, mais le cordon sanitaire des autres partis (CDU, SPD, Verts) reste fort dans le reste du pays. Le scénario favorable (normalisation et alliances) dépend de la capacité de l'AfD à modérer son discours et à trouver des partenaires de coalition ; le scénario stable (isolement maintenu) repose sur le maintien du cordon sanitaire ; le scénario dégradé (contagion à d'autres Länder) pourrait survenir si l'AfD gagne d'autres élections régionales. Pour un lecteur français, cela indique un basculement possible de l'équilibre politique allemand, avec des conséquences sur les politiques européennes.",
+      "mots_cles": [
+        "Ulrich Siegmund",
+        "AfD",
+        "Saxe-Anhalt",
+        "extrême droite allemande",
+        "ministre-président",
+        "élections régionales 2026",
+        "cordon sanitaire"
+      ],
+      "angle": null,
+      "a_verifier": "Vérifier le nombre exact de voix au premier tour, la composition du parlement régional de Saxe-Anhalt, et les réactions officielles des autres partis (CDU, SPD, Verts).",
+      "scenarios_brouillon": {
+        "favorable": "L'AfD réussit à former une coalition avec un parti traditionnel (CDU ou FDP) dans un autre Land d'ici 2028, normalisant sa participation au pouvoir. Un sondage national donne l'AfD à plus de 25 % des intentions de vote.",
+        "stable": "L'AfD reste isolée dans les autres Länder, et le cordon sanitaire tient. Siegmund gouverne seul ou avec une coalition fragile, sans élargir son influence au-delà de la Saxe-Anhalt.",
+        "degrade": "L'AfD remporte une élection régionale dans un autre Land (ex : Brandebourg, Thuringe) d'ici 2028, et un parti traditionnel accepte de coaliser, brisant le cordon sanitaire à l'échelle nationale."
+      },
+      "echeance": null,
+      "sources_pistes": [
+        {
+          "titre": "Le Monde — Saxe-Anhalt : Ulrich Siegmund, candidat du parti d’extrême droite AfD, élu à la tête du Land, une première en Allemagne depuis 1945",
+          "url": "https://www.lemonde.fr/international/article/2026/12/08/saxe-anhalt-ulrich-siegmund-candidat-du-parti-d-extreme-droite-afd-elu-a-la-tete-du-land-une-premiere-en-allemagne-depuis-1945_6819455_3211.html"
+        },
+        {
+          "titre": "Libération — Ulrich Siegmund, le visage de l’extrême droite au pouvoir en Allemagne",
+          "url": "https://www.liberation.fr/international/europe/ulrich-siegmund-le-visage-de-lextreme-droite-au-pouvoir-en-allemagne-20261208_HCXVDYAVT5F55N64L5UIH4QKWE/"
+        }
+      ],
+      "tag": "Géopolitique",
+      "origine": "veille",
+      "note_editoriale": "Origine : flux RSS du 2026-12-08 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 20 média(s) : 20 Minutes, Al Jazeera, BBC, BFM TV, Deutsche Welle, Financial Times, France 24, France Info. Pays : DE, EU, FR, GB, HK, IN, JP, QA, SG, US. Registre de veille : geopolitique. Score de priorité 100/100 (rang 1). Titre d'origine : « 10 choses à savoir sur Ulrich Siegmund, le populiste d’extrême droite allemand élu à la tête de la Saxe-Anhalt ». Articles de départ : https://www.lemonde.fr/international/article/2026/12/08/saxe-anhalt-ulrich-siegmund-candidat-du-parti-d-extreme-droite-afd-elu-a-la-tete-du-land-une-premiere-en-allemagne-depuis-1945_6819455_3211.html | https://www.liberation.fr/international/europe/ulrich-siegmund-le-visage-de-lextreme-droite-au-pouvoir-en-allemagne-20261208_HCXVDYAVT5F55N64L5UIH4QKWE/. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+      "donnees_graphique": null,
+      "dossier_incomplet": []
+    }
+  },
+  "anti_doublon": {
+    "veille_ok": true,
+    "meme_registre_ok": true,
+    "notes": "Veille (14/12 : Israël/Netanyahu) sans recoupement. Registre carte_blanche non récurrent, pas de comparaison de registre. Vérifié dans archives.html et sujets-a-suivre.md : aucun sujet sur l'AfD ou la Saxe-Anhalt dans les éditions récentes."
+  },
+  "faits_verifies": [
+    {
+      "affirmation": "Ulrich Siegmund, candidat de l'AfD, a été élu ministre-président de la Saxe-Anhalt le 8 décembre 2026 au deuxième tour avec 44 voix.",
+      "chiffre": "44 voix",
+      "date_du_chiffre": "2026-12-08",
+      "sources": [
+        "lemonde-saxe-anhalt"
+      ],
+      "confiance": "haute"
+    },
+    {
+      "affirmation": "C'est la première fois depuis 1945 qu'un parti d'extrême droite prend la tête d'un gouvernement régional en Allemagne.",
+      "chiffre": null,
+      "date_du_chiffre": null,
+      "sources": [
+        "lemonde-saxe-anhalt"
+      ],
+      "confiance": "haute"
+    },
+    {
+      "affirmation": "Siegmund était arrivé en tête lors des élections régionales de Saxe-Anhalt du 6 septembre 2026.",
+      "chiffre": null,
+      "date_du_chiffre": "2026-09-06",
+      "sources": [
+        "lemonde-saxe-anhalt"
+      ],
+      "confiance": "haute"
+    }
+  ],
+  "acteurs": [
+    {
+      "nom": "Ulrich Siegmund",
+      "role": "Ministre-président élu de la Saxe-Anhalt, candidat de l'AfD"
+    },
+    {
+      "nom": "AfD (Alternative für Deutschland)",
+      "role": "Parti d'extrême droite allemand, premier au Land de Saxe-Anhalt"
+    },
+    {
+      "nom": "CDU (Union chrétienne-démocrate)",
+      "role": "Parti traditionnel allemand, principal partenaire potentiel de coalition, maintient le cordon sanitaire"
+    },
+    {
+      "nom": "SPD (Parti social-démocrate)",
+      "role": "Parti traditionnel allemand, opposé à toute coalition avec l'AfD"
+    },
+    {
+      "nom": "Verts (Bündnis 90/Die Grünen)",
+      "role": "Parti écologiste allemand, opposé à toute coalition avec l'AfD"
+    }
+  ],
+  "chronologie_cle": [
+    {
+      "date": "2026-09-06",
+      "evenement": "Élections régionales en Saxe-Anhalt : l'AfD arrive en tête"
+    },
+    {
+      "date": "2026-12-08",
+      "evenement": "Ulrich Siegmund (AfD) élu ministre-président de la Saxe-Anhalt au deuxième tour (44 voix)"
+    }
+  ],
+  "scenarios_prospectifs": {
+    "favorable": {
+      "resume": "L'AfD réussit à former une coalition avec un parti traditionnel (CDU ou FDP) dans un autre Land d'ici 2028, normalisant sa participation au pouvoir. Un sondage national donne l'AfD à plus de 25 % des intentions de vote.",
+      "probabilite_suggeree": 25
+    },
+    "stable": {
+      "resume": "L'AfD reste isolée dans les autres Länder, et le cordon sanitaire tient. Siegmund gouverne seul ou avec une coalition fragile en Saxe-Anhalt, sans élargir son influence au-delà de ce Land.",
+      "probabilite_suggeree": 50
+    },
+    "degrade": {
+      "resume": "L'AfD remporte une élection régionale dans un autre Land (Brandebourg, Thuringe) d'ici 2028, et un parti traditionnel accepte de coaliser, brisant le cordon sanitaire à l'échelle nationale.",
+      "probabilite_suggeree": 25
+    }
+  },
+  "indicateurs_kpi": [
+    {
+      "label": "Voix obtenues par Siegmund au deuxième tour",
+      "valeur": "44 voix",
+      "tendance": "Majorité relative, coalition à négocier"
+    },
+    {
+      "label": "Date des prochaines élections fédérales allemandes",
+      "valeur": "2029",
+      "tendance": "Échéance fixe, horizon des scénarios"
+    }
+  ],
+  "graphique_dc_chart": {
+    "decision": "non",
+    "raison": "Aucune série historique longue et publique disponible sur la participation de l'extrême droite au gouvernement régional allemand : le sujet est une première depuis 1945, donc pas d'historique comparable. Critère (1) non satisfait.",
+    "serie": null
+  },
+  "graphique_chiffres": {
+    "decision": "non",
+    "raison": "Moins de 3 chiffres comparables identifiés : le sujet est une première historique, les seuls chiffres disponibles (44 voix, date d'élection) ne forment pas une comparaison pertinente entre plusieurs acteurs ou dates.",
+    "barres": null
+  },
+  "encarts_decides": {
+    "comprendre_box": [
+      {
+        "focus": "Le cordon sanitaire en Allemagne : pourquoi les autres partis refusent-ils de coaliser avec l'AfD",
+        "rattache_a": "fait sur la première élection d'un extrême droite au pouvoir depuis 1945"
+      },
+      {
+        "focus": "La structure des Länder allemands : ce qu'un ministre-président de Land peut et ne peut pas décider",
+        "rattache_a": "fait sur l'élection de Siegmund en Saxe-Anhalt"
+      }
+    ],
+    "list_box": null
+  },
+  "elements_incertains": [
+    "La composition exacte du parlement régional de Saxe-Anhalt et la possibilité de former une coalition majoritaire pour Siegmund.",
+    "Les réactions officielles détaillées des autres partis (CDU, SPD, Verts) à cette élection.",
+    "Les intentions de vote actuelles pour l'AfD au niveau national."
+  ],
+  "a_ne_pas_affirmer": [
+    "Que l'AfD formerait une coalition dans un autre Land d'ici 2028 (scénario prospectif, pas un fait).",
+    "Que Siegmund gouvernerait seul ou avec une coalition spécifique en Saxe-Anhalt (négociations en cours)."
+  ],
+  "sources": [
+    {
+      "id": "lemonde-saxe-anhalt",
+      "title": "Saxe-Anhalt : Ulrich Siegmund, candidat du parti d'extrême droite AfD, élu à la tête du Land, une première en Allemagne depuis 1945",
+      "source": "Le Monde",
+      "url": "https://www.lemonde.fr/international/article/2026/12/08/saxe-anhalt-ulrich-siegmund-candidat-du-parti-d-extreme-droite-afd-elu-a-la-tete-du-land-une-premiere-en-allemagne-depuis-1945_6819455_3211.html",
+      "image": null,
+      "lang": "fr",
+      "domain": "international",
+      "summary": "Ulrich Siegmund, candidat de l'AfD, a été élu ministre-président de la Saxe-Anhalt le 8 décembre 2026 au deuxième tour avec 44 voix. C'est la première fois depuis 1945 qu'un parti d'extrême droite prend la tête d'un gouvernement régional en Allemagne. Siegmund était arrivé en tête lors des élections régionales du 6 septembre 2026.",
+      "read_minutes": 4
+    }
+  ],
+  "revue_de_presse": [],
+  "articles_connexes": [
+    {
+      "date": "2026-12-07",
+      "titre": "Espagne : la droite radicale à la manœuvre",
+      "lien": "Droite radicale au pouvoir en Europe : la coalition PP-Vox en Espagne et l'élection d'un AfD à la tête d'un Land allemand interrogent tous deux sur l'influence croissante des droites radicales dans les gouvernements européens."
+    },
+    {
+      "date": "2026-11-30",
+      "titre": "Ormuz : la mer sous clé iranienne",
+      "lien": "Géopolitique européenne et équilibre des pouvoirs : le verrouillage iranien du détroit d'Ormuz et l'élection d'un extrême droite en Allemagne touchent tous deux à la stabilité géopolitique européenne et à la capacité de l'UE à faire face à des crises simultanées."
+    },
+    {
+      "date": "2026-12-08",
+      "titre": "Ukraine-Russie : les pourparlers d'Abou Dhabi peuvent-ils aboutir à un accord de paix ?",
+      "lien": "Contexte géopolitique européen : les pourparlers de paix en Ukraine et l'élection d'un extrême droite en Allemagne se déroulent dans un même contexte de tension géopolitique en Europe, où la position de l'Allemagne est déterminante pour les décisions de l'UE et de l'OTAN."
+    }
+  ],
+  "recommandations_redaction": [
+    "Expliquer clairement ce qu'est un Land allemand et le rôle du ministre-président pour un lecteur français.",
+    "Préciser ce qu'est le cordon sanitaire en politique allemande et pourquoi il a été maintenu jusqu'à présent.",
+    "Mettre en perspective avec la situation en Espagne (coalition PP-Vox) pour montrer la dynamique européenne.",
+    "Insister sur le fait que c'est une première historique depuis 1945, sans tomber dans le sensationnalisme."
+  ]
+}
