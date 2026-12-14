@@ -2,6 +2,31 @@
   "_comment": "Revue de presse — un objet par jour, articles croisés pendant la recherche éditoriale (docs/routine-prompt.md, étape 3), jamais liés au sujet du jour lui-même. Champ 'image' = og:image du média d'origine (hotlink assumé, jamais téléchargée/hébergée chez nous — voir docs/routine-prompt.md pour le choix et ses limites) ; laisser vide si l'article n'a pas d'image exploitable. Régénère sources.html avec scripts/seo/generate_sources_page.py après chaque ajout. Domaines : voir la liste fermée de docs/tags.md.",
   "days": [
     {
+      "date": "2026-12-14",
+      "articles": [
+        {
+          "title": "Netanyahu vows to fight Israel's new government. It might be his last stand.",
+          "source": "Japan Times",
+          "url": "https://www.japantimes.co.jp/news/2026/12/13/world/politics/netanyahu-israel-new-government/",
+          "image": "https://www.japantimes.co.jp/japantimes/uploads/images/2026/12/13/578966.jpg?v=3.1",
+          "lang": "en",
+          "domain": "geopolitique",
+          "summary": "Article du Japan Times daté du 13 décembre 2026 reprenant la déclaration de Netanyahu et le contexte de son éviction, avec des détails sur la réaction du Likoud.",
+          "read_minutes": 2
+        },
+        {
+          "title": "Trump congratulates Israel's new PM Eisenkot",
+          "source": "Daily Maverick",
+          "url": "https://www.dailymaverick.co.za/article/2026-12-11-trump-congratulates-israels-new-pm-eisenkot/",
+          "image": "https://cdn.dailymaverick.co.za/i/bLfA94nzlqO88UIwp-fCdFiCRH4=/800x0/smart/filters:strip_exif()/file/attachments/orphans/14511903_647012.jpg",
+          "lang": "en",
+          "domain": "geopolitique",
+          "summary": "Article du Daily Maverick daté du 11 décembre 2026 sur les félicitations de Trump à Eisenkot et l'invitation à la Maison-Blanche.",
+          "read_minutes": 2
+        }
+      ]
+    },
+    {
       "date": "2026-12-13",
       "articles": [
         {
