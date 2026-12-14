@@ -5,20 +5,19 @@
   "configurees": 246,
   "en_panne": [
    "ESPN",
-   "Google News — France",
+   "Google News — divertissement",
    "Google News — monde",
-   "Google News — sport",
-   "Google News — technologie",
-   "Hacker News"
+   "Google News — science",
+   "Yonhap (Corée du Sud)"
   ],
-  "articles_lus": 4613
+  "articles_lus": 4675
  },
  "prochains_sujets": [
   {
    "date": "2026-12-14",
    "jour": "lundi",
    "section": "geopolitique",
-   "titre": "Le parapluie nucléaire américain peut-il rassurer le Japon et la Corée du Sud ?",
+   "titre": "Les sanctions de l'UE contre l'Iran peuvent-elles stopper les cyberattaques contre la France ?",
    "origine": "flux"
   },
   {
@@ -32,14 +31,14 @@
    "date": "2026-12-16",
    "jour": "mercredi",
    "section": "actualite_francaise",
-   "titre": "Cyberattaques sur trois ministères : l'État peut-il protéger les données publiques ?",
+   "titre": "David Lisnard peut-il réduire la dépense publique de 200 milliards d'euros par an ?",
    "origine": "flux"
   },
   {
    "date": "2026-12-17",
    "jour": "jeudi",
    "section": "economie",
-   "titre": "L'accord de libre-échange Canada-Inde va-t-il transformer les échanges entre les deux pays ?",
+   "titre": "L'Europe peut-elle résister au second choc chinois sur son industrie ?",
    "origine": "flux"
   },
   {
@@ -67,207 +66,173 @@
  "jours": {
   "2026-12-14": [
    {
-    "id": "a-miami-xi-jinping-et-donald-trump-tentent-de-maintenir-a-fl",
-    "titre": "À Miami, Xi Jinping et Donald Trump tentent de maintenir à flot la fragile détente sino-américaine",
-    "domaine": "international",
+    "id": "bruxelles-laisse-la-voie-libre-a-la-france-pour-interdire-le",
+    "titre": "Bruxelles laisse la voie libre à la France pour interdire les réseaux sociaux aux moins de 15 ans",
+    "domaine": "politique-institutions",
     "score": 100.0,
     "medias": [
-     "Euractiv",
+     "20 Minutes",
+     "ABC Australie",
+     "BBC",
+     "Dawn",
+     "Euractiv France",
      "Euronews",
-     "Hindustan Times",
-     "Japan Times",
-     "Korea Times",
-     "La Libre",
+     "France Info",
      "Le Figaro",
      "Le Monde",
-     "Straits Times",
-     "The Globe and Mail",
+     "Libération",
+     "NDTV",
      "The Guardian",
-     "The Hindu",
-     "Times of India",
      "Toute l'Europe",
-     "Wall Street Journal"
+     "Usbek & Rica"
     ],
-    "liens": [],
-    "extraits": [],
-    "contexte": "",
-    "recent": "2026-12-14T11:57:03+00:00",
+    "liens": [
+     {
+      "source": "Le Monde",
+      "url": "https://www.lemonde.fr/pixels/article/2026/12/14/interdiction-des-reseaux-sociaux-aux-moins-de-15-ans-la-commission-europeenne-laisse-la-voie-libre-a-la-france-pour-appliquer-son-projet-de-loi_6821566_4408996.html",
+      "titre": "Interdiction des réseaux sociaux aux moins de 15 ans : la Commission européenne laisse la voie libre à la France pour appliquer son projet de loi"
+     }
+    ],
+    "extraits": [
+     "Si Bruxelles avait établi un moratoire d’un an à l’application de tout projet de loi nationale visant à interdire les réseaux sociaux aux mineurs, la France n’était pas concernée et avait soumis un projet de loi à la Com"
+    ],
+    "contexte": "Le 14 décembre 2026, la Commission européenne a annoncé qu'elle laissait la voie libre à la France pour interdire les réseaux sociaux aux moins de 15 ans, alors qu'un moratoire d'un an avait été établi pour les autres États membres.",
+    "recent": "2026-12-14T16:56:58+01:00",
     "date": "2026-12-14",
     "couverture": {
      "etat": "file",
      "date": null,
-     "titre": "Le dîner Trump-Xi à Miami peut-il prolonger la trêve commerciale au-delà du 10 janvier ?"
+     "titre": "Interdiction des réseaux sociaux aux moins de 15 ans : la France va-t-elle légiférer ?"
     },
-    "note": 5,
+    "note": 4,
+    "image": "https://img.lemde.fr/2026/01/29/250/0/3000/1500/644/322/60/0/ff12775_upload-1-wptcnwlgvbhl-fond-3.jpg",
+    "image_source": "Le Monde",
     "importance": "haute",
     "une": false,
-    "titre_fr": "À Miami, Xi Jinping et Donald Trump tentent de maintenir la détente sino-américaine",
-    "en_clair": null,
-    "matiere_modele": "international",
-    "incoherent": "Le titre et le résumé portent sur la rencontre bilatérale entre Xi Jinping et Donald Trump pour maintenir la détente sino-américaine, alors que les articles portent sur les Européens face à Trump au G",
+    "titre_fr": "Bruxelles laisse la France libre d'interdire les réseaux sociaux aux moins de 15 ans",
+    "en_clair": "La Commission européenne a donné son feu vert à la France pour interdire les réseaux sociaux aux moins de 15 ans. Cela signifie que le projet de loi français peut désormais être appliqué sans attendre un moratoire européen.",
+    "matiere_modele": "politique-institutions",
+    "coherence": "e2b6e05a4bd4",
+    "climat_ia": true,
+    "climat": {
+     "sens": "on",
+     "facteur": "avis du modèle",
+     "importance": 56
+    },
     "theme_v": 3,
-    "theme": "Trump et États-Unis",
+    "theme": "Régulation des réseaux sociaux",
     "theme_origine": "modele"
    },
    {
-    "id": "serbie-une-explosion-dans-une-usine-d-explosifs-fait-onze-mo",
-    "titre": "Serbie : une explosion dans une usine d'explosifs fait onze morts et plus de 1 600 blessés",
+    "id": "ce-que-l-on-sait-de-la-deflagration-meurtriere-dans-une-usin",
+    "titre": "Ce que l'on sait de la déflagration meurtrière dans une usine d'explosifs en Serbie",
     "domaine": "international",
     "score": 100.0,
     "medias": [
      "BBC",
      "Daily Maverick",
      "Deutsche Welle",
-     "Euractiv",
      "Euronews",
      "Eurotopics",
      "France 24",
-     "L'Express",
-     "Le Devoir",
-     "Le Monde",
      "Libération",
+     "Nations unies",
      "New York Times",
      "RTE",
-     "RTS",
-     "Radio-Canada",
      "The Globe and Mail",
      "The Hindu",
-     "Toute l'Europe",
      "Wall Street Journal",
      "Washington Post"
     ],
     "liens": [
      {
-      "source": "Le Monde",
-      "url": "https://www.lemonde.fr/international/article/2026/12/13/explosion-dans-une-usine-en-serbie-le-bilan-passe-a-14-morts-apres-la-decouverte-de-nouveaux-corps-le-pays-entame-trois-jours-de-deuil-national_6821355_3211.html",
-      "titre": "Explosion dans une usine en Serbie : le bilan passe à 14 morts après la découverte de nouveaux corps ; le pays entame trois jours de deuil national"
+      "source": "Euronews",
+      "url": "https://www.euronews.com/video/2026/12/13/serbia-volunteer-vets-care-for-dogs-rescued-after-deadly-factory-blasts",
+      "titre": "Serbia: Volunteer vets care for dogs rescued after deadly factory blasts"
      },
      {
-      "source": "France 24",
-      "url": "https://www.france24.com/fr/vid%C3%A9o/20261213-serbie-deuil-national-de-trois-jours-apr%C3%A8s-l-explosion-meurtri%C3%A8re",
-      "titre": "Serbie : deuil national de trois jours après l'explosion meurtrière"
+      "source": "New York Times",
+      "url": "https://www.nytimes.com/2026/12/13/world/europe/serbia-explosion-russia-ukraine.html",
+      "titre": "Serbian Factory Blasts Fit a Pattern of Mayhem"
      },
      {
-      "source": "L'Express",
-      "url": "https://www.lexpress.fr/monde/europe/serbie-une-puissante-explosion-retentit-a-proximite-dune-usine-dexplosifs-pres-de-300-blesses-admis-SHZGHD2H4JCAHLNJ4DUKCHVKAY/",
-      "titre": "Serbie : une explosion dans une usine d'explosifs fait onze morts et plus de 1 600 blessés"
+      "source": "Nations unies (en)",
+      "url": "https://news.un.org/feed/view/en/story/2026/12/1168995",
+      "titre": "Serbia: UN official calls for investigation after deadly blast"
      }
     ],
     "extraits": [
-     "L’usine est spécialisée dans la fabrication d’explosifs à usages militaire et civil. Il est impossible à ce stade « de dire avec certitude s’il s’agit d’un acte de sabotage, d’un accident isolé ou encore d’une erreur hum",
-     "La Serbie entame dimanche un deuil national de trois jours, au lendemain de l'explosion cataclysmique dans une usine près de Belgrade qui a fait au moins 11 morts, près de 1 800 blessés et pulvérisé des dizaines de maiso"
+     "Volunteer veterinarians and veterinary students were caring for dogs rescued from the disaster-stricken town of Barič on Sunday 13 December 2026, a day after explosions at the Prva Iskra explosives factory killed 13 peop",
+     "But investigators have no answers yet as to what caused the explosions at an explosives site or the fire at a military vehicle plant.",
+     "Senior United Nations officials have expressed solidarity with Serbia in the wake of the deadly blast at a military explosives factory near the capital, Belgrade, this past weekend, offering emergency assistance and call"
     ],
-    "contexte": "Le 12 décembre 2026, une explosion cataclysmique dans une usine d'explosifs près de Belgrade a fait 14 morts et près de 1 800 blessés. La Serbie a entamé trois jours de deuil national le 13 décembre. L'usine fabrique des explosifs à usages militaire et civil.",
-    "recent": "2026-12-14T11:43:50+00:00",
-    "date": "2026-12-14",
-    "couverture": {
-     "etat": "file",
-     "date": null,
-     "titre": "Explosion meurtrière en Serbie : l'enquête peut-elle révéler un sabotage et changer la donne régionale ?"
-    },
-    "note": 4,
-    "image": "https://img.lemde.fr/2026/12/12/112/0/5116/2558/644/322/60/0/e715bb4_ftp-1-47kdfx9apnqb-75f6f50c25ea47229fc26246eb853b2b-0-3a86937d2cea4905b7f1ff1984fb58fa.jpg",
-    "image_source": "Le Monde",
-    "importance": "haute",
-    "une": false,
-    "titre_fr": "Serbie : une explosion dans une usine d'explosifs fait onze morts et plus de 1 600 blessés",
-    "en_clair": "Une explosion dans une usine d'explosifs en Serbie a tué onze personnes et blessé plus de 1 600 autres. Le pays observe trois jours de deuil national, tandis que les causes de l'accident restent inconnues.",
-    "matiere_modele": "international",
-    "coherence": "f020fb5bd301",
-    "doublon_de": "une-violente-deflagration-dans-une-usine-d-explosifs-en-serb",
-    "theme_v": 3,
-    "theme": "",
-    "theme_origine": "modele"
-   },
-   {
-    "id": "nous-ne-savons-pas-ce-qu-il-se-passe-a-l-interieur-des-ia-di",
-    "titre": "\"Nous ne savons pas ce qu'il se passe à l'intérieur\" des IA, dit le patron d'Anthropic",
-    "domaine": "sciences-environnement",
-    "score": 100.0,
-    "medias": [
-     "BFM TV",
-     "France Info",
-     "Jacobin",
-     "La Libre",
-     "Le Monde",
-     "Nature",
-     "OpenAI News",
-     "Sciences et Avenir",
-     "Scientific American",
-     "The Diplomat",
-     "Usbek & Rica"
-    ],
-    "liens": [],
-    "extraits": [],
     "contexte": "",
-    "recent": "2026-12-14T11:28:17+00:00",
+    "recent": "2026-12-14T12:00:00+00:00",
     "date": "2026-12-14",
     "couverture": {
      "etat": "non",
-     "raison": "fait"
+     "raison": "stock"
     },
-    "note": 2,
+    "note": 3,
+    "image": "https://static01.nyt.com/images/2026/12/13/multimedia/13int-serbia-explosions-cqpt/13int-serbia-explosions-cqpt-mediumSquareAt3X.jpg",
+    "image_source": "New York Times",
     "importance": "haute",
     "une": false,
-    "titre_fr": "Le patron d'Anthropic déclare ne pas savoir ce qui se passe à l'intérieur des IA",
-    "en_clair": null,
-    "matiere_modele": "tech-numerique",
-    "incoherent": "Le titre et le résumé portent sur les déclarations du patron d'Anthropic concernant l'opacité interne des IA, alors que les articles proposés traitent d'un recueil de nouvelles (Zachary Mason) et d'un",
+    "titre_fr": "Ce que l'on sait de la déflagration meurtrière dans une usine d'explosifs en Serbie",
+    "en_clair": "Une explosion dans une usine d'explosifs en Serbie a fait plusieurs morts et blessés. Les causes de l'accident restent inconnues et une enquête est en cours.",
+    "matiere_modele": "international",
+    "coherence": "6972a7de32ce",
+    "doublon_de": "une-violente-deflagration-dans-une-usine-d-explosifs-en-serb",
     "theme_v": 3,
-    "theme": "Intelligence artificielle",
+    "theme": "Explosion en Serbie",
     "theme_origine": "modele"
    },
    {
-    "id": "race-to-find-survivors-as-dozens-feared-trapped-in-india-coa",
-    "titre": "Race to find survivors as dozens feared trapped in India coal mine",
-    "domaine": "international",
-    "score": 100.0,
+    "id": "il-n-y-a-plus-le-droit-a-l-erreur-sur-l-antisemitisme-lance-",
+    "titre": "«Il n’y a plus le droit à l’erreur» sur l’antisémitisme, lance Marine Tondelier à Jean-Luc Mélenchon",
+    "domaine": "politique-institutions",
+    "score": 97.5,
     "medias": [
-     "Al Jazeera",
-     "Asia Times",
-     "BBC",
-     "Daily Maverick",
-     "Deutsche Welle",
-     "The Diplomat"
+     "20 Minutes",
+     "Le Monde",
+     "Libération",
+     "Public Sénat",
+     "RTS",
+     "Toute l'Europe"
     ],
     "liens": [
      {
-      "source": "BBC World",
-      "url": "https://www.bbc.co.uk/news/articles/c32l5875vrpqo?at_medium=RSS&at_campaign=rss",
-      "titre": "Race to find survivors as dozens feared trapped in India coal mine"
+      "source": "Le Monde",
+      "url": "https://www.lemonde.fr/politique/live/2026/12/14/en-direct-budget-2027-sebastien-lecornu-declenche-un-nouveau-49-3-sur-la-partie-depenses-du-budget-de-l-etat_6821351_823448.html",
+      "titre": "EN DIRECT, présidentielle 2027 | Antisémitisme : Jean-Luc Mélenchon déclare que « l’erreur est humaine » après la mise en garde de Marine Tondelier"
      },
      {
-      "source": "Al Jazeera",
-      "url": "https://www.aljazeera.com/video/newsfeed/2026/12/14/search-underway-for-dozens-trapped-by-india-mine-blast?traffic_source=rss",
-      "titre": "Search underway for dozens trapped by India mine blast"
-     },
-     {
-      "source": "Deutsche Welle",
-      "url": "https://www.dw.com/en/dozens-feared-trapped-after-deadly-coal-mine-explosion-in-india/a-80217375?maca=en-rss-en-all-1573-rdf",
-      "titre": "Dozens feared trapped after deadly coal mine explosion in India"
+      "source": "Libération",
+      "url": "https://www.liberation.fr/politique/il-ny-a-plus-le-droit-a-lerreur-sur-lantisemitisme-lance-marine-tondelier-a-jean-luc-melenchon-20261214_F4UIVHJ6WVAZLD2JC3Z33KLFDA/",
+      "titre": "«Il n’y a plus le droit à l’erreur» sur l’antisémitisme, lance Marine Tondelier à Jean-Luc Mélenchon"
      }
     ],
     "extraits": [
-     "More than 50 workers are feared trapped underground after an explosion at a coal mine in West Bengal.",
-     "At least two workers have died and dozens remain trapped after a coal mine explosion in India's West Bengal state.",
-     "A preliminary probe suggests the explosion was due to a methane gas buildup during coal extraction. A 1958 explosion at the same mine left at least 175 people killed."
+     "« Il n’y a plus le droit à l’erreur » sur la question de l’antisémitisme, a estimé lundi la secrétaire nationale des Ecologistes, qui vient de retirer sa candidature dans la course à l’Elysée au profit du leader « insoum",
+     "Réuni en congrès, samedi 12 décembre, le FLNKS a officialisé son soutien au leader de LFI pour la présidentielle. Porté par une nouvelle génération de militants, ce changement d’alliance est critiqué par des figures hist",
+     "Au lendemain du large vote des adhérents du parti écologiste en faveur de l’accord de coalition avec les insoumis, la cheffe des verts a appelé son homologue à avoir des «mots forts, justes et sincères» sur l’antisémitis"
     ],
     "contexte": "",
-    "recent": "2026-12-14T10:06:00+00:00",
+    "recent": "2026-12-14T16:30:05+00:00",
     "date": "2026-12-14",
     "couverture": {
      "etat": "non",
-     "raison": "fait"
+     "raison": "stock"
     },
-    "note": 2,
-    "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/1336/live/6afb3cb0-f78f-11f1-9763-ff4dc6fa8c92.jpg",
-    "image_source": "BBC World",
+    "note": 3,
+    "image": "https://img.lemde.fr/2026/12/13/310/0/4553/2276/644/322/60/0/7ab1873_ftp-1-0kvyr0y5lr9c-afp-e2d96yf.jpg",
+    "image_source": "Le Monde",
     "importance": "haute",
     "une": false,
-    "titre_fr": "Course contre la montre pour retrouver des dizaines de personnes piégées dans une mine en Inde",
-    "en_clair": "Une explosion dans une mine de charbon en Inde a fait au moins deux morts et des dizaines de personnes sont portées disparues. Les secours tentent de retrouver les survivants sous terre.",
-    "matiere_modele": "international",
-    "coherence": "ba418419c208",
+    "titre_fr": "Marine Tondelier met en garde Jean-Luc Mélenchon sur l'antisémitisme",
+    "en_clair": "La secrétaire nationale des Ecologistes a déclaré qu'il n'y a plus le droit à l'erreur sur la question de l'antisémitisme. Jean-Luc Mélenchon a répondu que l'erreur est humaine.",
+    "matiere_modele": "politique-institutions",
+    "coherence": "6f2b6c140e90",
     "climat_ia": true,
     "climat": {
      "sens": "off",
@@ -279,559 +244,241 @@
     "theme_origine": "modele"
    },
    {
-    "id": "nithya-raman-the-socialist-immigrant-taking-on-ice-becomes-m",
-    "titre": "Nithya Raman, the socialist immigrant taking on ICE, becomes mayor of Los Angeles",
+    "id": "la-solidarite-s-organise-en-serbie-toujours-sous-le-choc-de-",
+    "titre": "La solidarité s’organise en Serbie, toujours sous le choc de l’explosion dans une usine",
     "domaine": "international",
-    "score": 100.0,
+    "score": 97.5,
     "medias": [
-     "Al Jazeera",
-     "El País",
-     "Euronews",
-     "Hindustan Times",
-     "The Diplomat",
-     "The Hindu",
-     "Times of India",
-     "Variety",
-     "Washington Post"
+     "Courrier international",
+     "France 24",
+     "France Info",
+     "Le Devoir",
+     "RFI",
+     "Toute l'Europe"
     ],
     "liens": [
      {
-      "source": "Al Jazeera",
-      "url": "https://www.aljazeera.com/news/2026/12/14/nithya-raman-sworn-in-as-los-angeles-mayor?traffic_source=rss",
-      "titre": "Nithya Raman sworn in as Los Angeles mayor"
+      "source": "France Info",
+      "url": "https://www.franceinfo.fr/monde/europe/explosion-meurtriere-dans-une-usine-en-serbie/reportage-tout-s-est-mis-a-voler-autour-de-moi-en-serbie-les-habitants-de-baric-sous-le-choc-apres-les-explosions-meurtrieres-dans-une-usine-d-armement_8328243.html#xtor=RSS-3-%5Bmonde%5D",
+      "titre": "REPORTAGE. \"Tout s'est mis à voler autour de moi\" : en Serbie, les habitants de Baric sous le choc après les explosions meurtrières dans une usine d'armement"
      },
      {
-      "source": "The Hindu",
-      "url": "https://www.thehindu.com/news/international/indian-born-nithya-raman-sworn-in-as-los-angeles-mayor/article71812730.ece",
-      "titre": "India-born Nithya Raman sworn in as Los Angeles Mayor"
+      "source": "France 24",
+      "url": "https://www.france24.com/fr/vid%C3%A9o/20261214-la-serbie-toujours-sous-le-choc-apr%C3%A8s-l-explosion-meurtri%C3%A8re-d-une-usine-%C3%A0-baric",
+      "titre": "La Serbie toujours sous le choc après l'explosion meurtrière d'une usine à Baric"
      },
      {
-      "source": "Variety",
-      "url": "https://variety.com/2026/politics/news/nithya-raman-los-angeles-cynicism-1236973623/",
-      "titre": "Nithya Raman Urges Los Angeles to Drop Its Cynicism as She Becomes City’s 44th Mayor"
+      "source": "France 24",
+      "url": "https://www.france24.com/fr/europe/20261213-sous-le-choc-apr%C3%A8s-une-explosion-meurtri%C3%A8re-la-serbie-entre-en-deuil-national",
+      "titre": "Sous le choc après une explosion meurtrière, la Serbie entame un deuil national"
      }
     ],
     "extraits": [
-     "Raman says the US city is suffering from a 'crisis of spirit' and urges residents to 'raise your expectations'.",
-     "Nithya Raman, 45, who ousted Los Angeles' incumbent Mayor, was sworn in to steer the city away from its “crisis of spirit” by making city government more functional",
-     "Nithya Raman took the oath on Sunday to become Los Angeles’ 44th mayor, and urged Angelenos to set aside their cynicism and ask more from City Hall. In her inaugural address, Raman touched on issues like homelessness, af"
+     "Deux jours après les explosions dans une usine d'armement qui ont fait au moins 14 morts et près de 1 800 blessés, les rescapés du village de Baric, près de Belgrade, racontent une nuit de cauchemar.",
+     "La solidarité s'organise en Serbie, toujours sous le choc lundi 14 décembre de l'impressionnante déflagration d'origine indéterminée qui a rasé une usine d'explosifs près de Belgrade, causant au moins 14 morts et près de",
+     "La Serbie observe trois jours de deuil national, de dimanche à mardi, au lendemain la déflagration meurtrière survenue dans une usine d'explosifs à Baric, près de Belgrade. Au moins 14 personnes sont mortes et près de 1"
     ],
     "contexte": "",
-    "recent": "2026-12-14T15:09:02+05:30",
+    "recent": "2026-12-14T10:19:00-05:00",
     "date": "2026-12-14",
     "couverture": {
      "etat": "non",
-     "raison": "fait"
+     "raison": "stock"
     },
-    "note": 1,
-    "image": "https://th-i.thgim.com/public/incoming/qz0c9k/article71812742.ece/alternates/LANDSCAPE_1200/2026-12-14T030319Z_402579640_RC2B7PAAUDP7_RTRMADP_3_USA-ELECTION-LOS-ANGELES-MAYOR.JPG",
-    "image_source": "The Hindu",
+    "note": 3,
+    "image": "https://www.franceinfo.fr/pictures/VE7ljSqMT50MTWbHILb73RNMi_0/0x343:6600x4056/432x243/filters:format(jpg)/2026/12/14/6b1f8c57088e7137792353.jpg",
+    "image_source": "France Info",
     "importance": "haute",
     "une": false,
-    "titre_fr": "Nithya Raman, une immigrée socialiste, devient maire de Los Angeles",
-    "en_clair": "Nithya Raman a prêté serment comme 44e maire de Los Angeles, appelant la ville à surmonter sa crise de l'esprit. Elle entend rendre l'administration municipale plus fonctionnelle face aux défis locaux.",
+    "titre_fr": "La solidarité s'organise en Serbie après l'explosion meurtrière dans une usine",
+    "en_clair": "La Serbie est sous le choc après une explosion dans une usine d'armement qui a fait au moins 14 morts et près de 1 800 blessés. Un deuil national de trois jours a été décrété et la solidarité s'organise pour les victimes.",
     "matiere_modele": "international",
-    "coherence": "7e3004aca38c",
-    "climat_ia": true,
-    "climat": {
-     "sens": "on",
-     "facteur": "avis du modèle",
-     "importance": 36
-    },
+    "coherence": "ac3b2b1ced2c",
+    "doublon_de": "une-violente-deflagration-dans-une-usine-d-explosifs-en-serb",
     "theme_v": 3,
-    "theme": "Trump et États-Unis",
+    "theme": "Explosion en Serbie",
     "theme_origine": "modele"
    },
    {
-    "id": "a-gaza-dix-morts-dans-des-bombardements-israeliens-au-lendem",
-    "titre": "A Gaza, dix morts dans des bombardements israéliens, au lendemain de l’investiture de Gadi Eisenkot",
+    "id": "israel-le-nouveau-premier-ministre-eisenkot-approuve-une-com",
+    "titre": "Israël : le nouveau Premier ministre Eisenkot approuve une commission d’enquête sur le 7 Octobre",
     "domaine": "international",
     "score": 93.0,
     "medias": [
-     "Al Jazeera",
-     "Axios",
-     "BBC",
-     "Euronews",
-     "Foreign Policy",
-     "France 24",
-     "France Info",
-     "Haaretz",
-     "Hindustan Times",
-     "IRIS",
-     "Le Figaro",
-     "Le Monde",
-     "Libération",
-     "RFI",
-     "RTE",
-     "RTS",
-     "Straits Times",
-     "The Conversation",
-     "The Globe and Mail",
-     "The Hindu",
-     "Wall Street Journal",
-     "Washington Post"
-    ],
-    "liens": [],
-    "extraits": [],
-    "contexte": "",
-    "recent": "2026-12-14T11:33:32+00:00",
-    "date": "2026-12-14",
-    "couverture": {
-     "etat": "non",
-     "raison": "fait",
-     "ref_ecartee": "Le nouveau chef de la diplomatie israélienne peut-il changer la politique à Gaza ?"
-    },
-    "note": 4,
-    "importance": "haute",
-    "une": false,
-    "titre_fr": "Dix morts à Gaza dans des bombardements israéliens après l'investiture de Gadi Eisenkot",
-    "en_clair": null,
-    "matiere_modele": "international",
-    "incoherent": "Le titre et le résumé traitent de bombardements israéliens faisant dix morts à Gaza, alors que les articles proposés portent sur la démission de l'ambassadeur israélien, les premiers pas politiques de",
-    "theme_v": 3,
-    "theme": "Proche-Orient",
-    "theme_origine": "modele"
-   },
-   {
-    "id": "des-cyberattaques-sur-le-systeme-energetique-europeen-la-rus",
-    "titre": "Des cyberattaques sur le système énergétique européen : la Russie fait face à de graves accusations",
-    "domaine": "international",
-    "score": 93.0,
-    "medias": [
-     "20 Minutes",
      "ABC Australie",
      "Al Jazeera",
+     "Asia Times",
      "BBC",
-     "Channel NewsAsia",
-     "Deutsche Welle",
-     "Euractiv",
-     "Foreign Policy",
+     "Dawn",
+     "Euronews",
      "France 24",
-     "France Info",
-     "Kyiv Independent",
-     "Le Figaro",
+     "Haaretz",
+     "Hindustan Times",
+     "L'Express",
+     "Le Devoir",
      "Le Monde",
+     "Le Nouvel Obs",
      "Libération",
-     "Next",
-     "Presse-Citron",
+     "NPR",
+     "New York Times",
      "RFI",
-     "South China Morning Post",
+     "RTE",
+     "Rappler",
+     "Straits Times",
+     "The Globe and Mail",
      "The Guardian",
      "The Hindu"
     ],
     "liens": [
      {
-      "source": "Le Monde",
-      "url": "https://www.lemonde.fr/international/article/2026/12/14/le-royaume-uni-accuse-la-russie-d-une-cyberattaque-inedite-contre-son-secteur-energetique-menee-en-juin_6821554_3210.html",
-      "titre": "Le Royaume-Uni accuse la Russie d’une cyberattaque inédite contre son secteur énergétique, menée en juin"
+      "source": "Euronews",
+      "url": "https://www.euronews.com/2026/12/14/israels-government-backs-state-inquiry-into-october-7-security-failures",
+      "titre": "Israel's government backs state inquiry into 7 October 2023 security failures"
+     },
+     {
+      "source": "BBC News",
+      "url": "https://www.bbc.co.uk/news/articles/cm930evq1nv1o?at_medium=RSS&at_campaign=rss",
+      "titre": "Israel's new cabinet approves inquiry into 7 October 2023 attack"
      }
     ],
     "extraits": [
-     "Avec un impact « limité » mais une « intension hostile manifeste », cette attaque menée en juin par les services de sécurité russes pourrait en appeler d’autres plus intenses en 2027, selon Londres. Le Kremlin qualifie c"
+     "The move reverses the position of Benjamin Netanyahu, who had refused to set up such an investigation while he was prime minister.",
+     "It is the first time Israel will investigate the authorities' failures which enabled the deadly Hamas-led attack."
     ],
-    "contexte": "Le Royaume-Uni accuse la Russie d'une cyberattaque inédite contre son secteur énergétique, menée en juin 2026. L'impact est qualifié de 'limité' mais l'intention 'hostile manifeste'.",
-    "recent": "2026-12-14T11:02:14+00:00",
+    "contexte": "Le 14 décembre 2026, le nouveau gouvernement israélien dirigé par Gadi Eisenkot a approuvé la création d'une commission d'enquête d'État sur les attaques du 7-Octobre 2023.",
+    "recent": "2026-12-14T16:03:02+00:00",
     "date": "2026-12-14",
     "couverture": {
      "etat": "file",
      "date": null,
-     "titre": "La cyberattaque russe contre le secteur énergétique britannique peut-elle se répéter en Europe ?"
+     "titre": "La commission d'enquête sur le 7-Octobre peut-elle réformer Israël en profondeur ?"
     },
     "note": 4,
-    "image": "https://img.lemde.fr/2026/12/13/606/0/7276/3638/644/322/60/0/91ca134_ftp-1-wm2ccdx1byat-2026-12-13t203948z-1006712671-rc287pa68zcy-rtrmadp-3-g20-summit.JPG",
-    "image_source": "Le Monde",
+    "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/c9f7/live/de9fe650-f7d2-11f1-8195-9b194497d3ab.jpg",
+    "image_source": "BBC News",
     "importance": "haute",
-    "une": false,
-    "titre_fr": "La Russie accusée de cyberattaques contre le système énergétique européen",
-    "en_clair": "Le Royaume-Uni accuse la Russie d'une cyberattaque inédite contre son secteur énergétique, menée en juin. L'impact a été limité, mais Londres craint des attaques plus intenses à l'avenir.",
+    "une": true,
+    "titre_fr": "Israël : le nouveau Premier ministre Eisenkot approuve une commission d'enquête sur le 7 Octobre",
+    "en_clair": "Le nouveau gouvernement israélien a approuvé la création d'une commission d'enquête d'État sur les attaques du 7 octobre 2023. C'est la première fois qu'Israël enquêtera officiellement sur les défaillances des autorités lors de cette attaque.",
     "matiere_modele": "international",
-    "coherence": "9b24defb2db0",
+    "coherence": "7caac9b4777e",
     "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
-     "importance": 80
-    },
-    "theme_v": 3,
-    "theme": "Ukraine et Russie",
-    "theme_origine": "modele"
-   },
-   {
-    "id": "une-tragedie-humaine-a-gaza-avec-son-nouveau-gouvernement-la",
-    "titre": "\"Une tragédie humaine\" à Gaza : avec son nouveau gouvernement, la diplomatie israélienne change de ton",
-    "domaine": "international",
-    "score": 93.0,
-    "medias": [
-     "20 Minutes",
-     "BBC",
-     "Dawn",
-     "France 24",
-     "Haaretz",
-     "Le Devoir",
-     "Le Monde",
-     "Libération",
-     "Nations unies",
-     "RFI"
-    ],
-    "liens": [
-     {
-      "source": "Le Monde",
-      "url": "https://www.lemonde.fr/international/article/2026/12/13/changement-de-ton-de-la-diplomatie-israelienne-sous-l-impulsion-du-nouveau-gouvernement-qui-reconnait-la-tragedie-humaine-a-gaza_6821417_3210.html",
-      "titre": "Gaza : changement de ton de la diplomatie israélienne sous l’impulsion du nouveau gouvernement, qui qualifie « la souffrance » des Gazaouis de « tragédie humaine »"
-     },
-     {
-      "source": "Le Monde",
-      "url": "https://www.lemonde.fr/international/article/2026/12/13/les-souffrances-des-habitants-de-gaza-constituent-une-tragedie-humaine-le-virage-diplomatique-du-gouvernement-eisenkot_6821416_3210.html",
-      "titre": "« Les souffrances des habitants de Gaza constituent une tragédie humaine » : le virage diplomatique du gouvernement Eisenkot"
-     },
-     {
-      "source": "Libération",
-      "url": "https://www.liberation.fr/international/moyen-orient/en-israel-le-nouveau-chef-de-la-diplomatie-qualifie-le-sort-des-palestiniens-de-gaza-de-tragedie-humaine-20261213_D2QBTEBOFJGKVKLMBPN7J5KS4M/",
-      "titre": "En Israël, le nouveau chef de la diplomatie qualifie le sort des Palestiniens de Gaza de «tragédie humaine»"
-     }
-    ],
-    "extraits": [
-     "Le nouveau gouvernement nommé jeudi 10 décembre veut trancher dans le domaine diplomatique avec le gouvernement de Benyamin Nétanyahou. Il a d’ores et déjà annoncé le retour de ses ambassadeurs en Irlande et en Espagne,",
-     "Dans son premier discours en tant que nouveau ministre des affaires étrangères, Yaïr Lapid s’est clairement démarqué de la politique de son prédécesseur, reconnaissant les souffrances infligées aux habitants de Gaza et l",
-     "Lors d’une cérémonie de passation de pouvoir, Yaïr Lapid a promis ce dimanche 13 décembre, de remédier à la gestion «catastrophique» de la diplomatie de son pays. Il a déploré les violences en Cisjordanie tout en excluan"
-    ],
-    "contexte": "",
-    "recent": "2026-12-14T10:30:35+00:00",
-    "date": "2026-12-14",
-    "couverture": {
-     "etat": "non",
-     "raison": "fait"
-    },
-    "note": 4,
-    "image": "https://img.lemde.fr/2026/12/13/44/0/3000/1500/644/322/60/0/91f913c_ftp-1-8an9rlmawcl9-b8aee3b2646040f08c928e7697fb6bc2-0-ee0a5806204940febf32acf24e6173eb.jpg",
-    "image_source": "Le Monde",
-    "importance": "haute",
-    "une": false,
-    "titre_fr": "La diplomatie israélienne qualifie la situation à Gaza de « tragédie humaine »",
-    "en_clair": "Le nouveau ministre des Affaires étrangères israélien a reconnu les souffrances des Gazaouis comme une tragédie humaine. Ce changement de ton marque une rupture avec la politique de l'ancien gouvernement.",
-    "matiere_modele": "international",
-    "coherence": "9abe7e8145ae",
-    "climat_ia": true,
-    "climat": {
-     "sens": "on",
-     "facteur": "avis du modèle",
-     "importance": 40
+     "importance": 92
     },
     "theme_v": 3,
     "theme": "Proche-Orient",
     "theme_origine": "modele"
    },
    {
-    "id": "g20-qu-espere-encore-donald-trump-en-ukraine",
-    "titre": "G20 : qu'espère encore Donald Trump en Ukraine ?",
+    "id": "israel-a-gaza-les-palestiniens-prudents-apres-l-arrivee-au-p",
+    "titre": "Israël: à Gaza, les Palestiniens prudents après l'arrivée au pouvoir de Gadi Eisenkot",
     "domaine": "international",
-    "score": 93.0,
+    "score": 90.5,
     "medias": [
-     "20 Minutes",
-     "Dawn",
-     "Euronews",
-     "France Culture",
+     "Axios",
      "France Info",
-     "Hindustan Times",
+     "IRIS",
+     "Le Figaro",
      "Le Monde",
-     "Libération",
-     "South China Morning Post",
-     "Straits Times",
+     "RFI",
      "The Hindu"
     ],
     "liens": [
      {
-      "source": "Le Monde",
-      "url": "https://www.lemonde.fr/idees/article/2026/12/14/l-ukraine-l-autre-echec-de-donald-trump_6821553_3232.html",
-      "titre": "L’Ukraine, l’autre échec de Donald Trump"
+      "source": "France Info",
+      "url": "https://www.franceinfo.fr/monde/proche-orient/israel-palestine/le-nouveau-premier-ministre-israelien-gadi-eisenkot-promet-que-le-hamas-sera-detruit-ou-desarme-d-ici-un-an-et-demi_8328183.html#xtor=RSS-3-%5Bmonde%5D",
+      "titre": "Le Premier ministre israélien Gadi Eisenkot promet que le Hamas sera \"détruit ou désarmé\" d'ici un an et demi"
      }
     ],
     "extraits": [
-     "L’Iran n’est pas le seul dossier dans lequel s’est empêtré le président des Etats-Unis. Le conflit en Ukraine constitue une autre manifestation de l’impuissance américaine, qui en dit long sur la prétention de faire la p"
+     "Yechiel Leiter, proche de Benyamin Nétanyahou, a déclaré à son successeur « comprendre la nécessité de disposer d’un homme de confiance à un poste aussi sensible », alors que son pays tente de redorer son image auprès de",
+     "DÉCRYPTAGE - Investi jeudi soir, le nouveau premier ministre veut restaurer les institutions et faire la lumière sur le 7 Octobre. Mais les concessions aux ultraorthodoxes limitent déjà sa promesse d’égalité devant le se",
+     "Le nouveau gouvernement a par ailleurs approuvé la création d'une commission d'enquête d'Etat sur les attaques du 7-Octobre."
     ],
-    "contexte": "Le G20 se tient à Miami les 14 et 15 décembre 2026. Donald Trump a invité Vladimir Poutine mais pas Volodymyr Zelensky. Emmanuel Macron a appelé Trump pour insister sur le soutien à l'Ukraine et demander l'invitation de Zelensky, sans succès.",
-    "recent": "2026-12-14T11:30:06+01:00",
+    "contexte": "Le 14 décembre 2026, Gadi Eisenkot, investi Premier ministre israélien, a promis que le Hamas serait « détruit ou désarmé » d'ici un an et demi. Il dirige une coalition regroupant des partis de gauche à droite, après 19 ans de pouvoir de Benjamin Netanyahu.",
+    "recent": "2026-12-14T11:10:00+00:00",
     "date": "2026-12-14",
     "couverture": {
-     "etat": "file",
-     "date": null,
-     "titre": "Trump invite Poutine au G20 sans Zelensky : la paix en Ukraine est-elle possible ?"
+     "etat": "non",
+     "raison": "fait"
     },
     "note": 4,
-    "image": "https://img.lemde.fr/2026/12/14/499/0/2953/1476/644/322/60/0/20c8b3e_upload-1-uoo6ayuz9qnf-2026-12-13-heg-ukraine-0287.JPG",
-    "image_source": "Le Monde",
     "importance": "haute",
     "une": false,
-    "titre_fr": "G20 : qu'espère encore Donald Trump en Ukraine ?",
-    "en_clair": "Le conflit en Ukraine constitue un échec pour le président américain Donald Trump. Cela illustre les limites de sa capacité à résoudre les crises internationales.",
+    "titre_fr": "À Gaza, les Palestiniens prudents après l'arrivée de Gadi Eisenkot",
+    "en_clair": "Les Palestiniens de Gaza se montrent prudents après l'arrivée au pouvoir du nouveau Premier ministre israélien Gadi Eisenkot. Ce dernier a promis que le Hamas serait détruit ou désarmé d'ici un an et demi.",
     "matiere_modele": "international",
-    "coherence": "6b3ec6c06cc7",
+    "coherence": "7092b45f988e",
     "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
-     "importance": 44
+     "importance": 28
     },
     "theme_v": 3,
-    "theme": "Ukraine et Russie",
-    "theme_origine": "modele"
+    "theme": "Proche-Orient",
+    "theme_origine": "modele",
+    "image": "https://www.franceinfo.fr/pictures/o1ePzw1JNGojMjgUCtLkja3bnIs/0x54:1200x729/1500x843/2026/12/14/6b1fbc359cbe5549907539.jpg",
+    "image_source": "France Info"
    },
    {
-    "id": "kuwait-condemns-iranian-drone-and-missile-attacks-as-flagran",
-    "titre": "Kuwait condemns Iranian drone and missile attacks as ‘flagrant violation’",
-    "domaine": "international",
-    "score": 93.0,
+    "id": "le-navigateur-kevin-escoffier-condamne-a-deux-ans-de-prison-",
+    "titre": "Le navigateur Kevin Escoffier condamné à deux ans de prison avec sursis pour agressions sexuelles",
+    "domaine": "politique-institutions",
+    "score": 80.0,
     "medias": [
+     "20 Minutes",
+     "ABC Australie",
      "ANSA",
      "Al Jazeera",
-     "Euronews",
-     "Kyiv Independent",
-     "South China Morning Post",
-     "Straits Times",
-     "The Diplomat",
-     "The Hindu"
-    ],
-    "liens": [],
-    "extraits": [],
-    "contexte": "",
-    "recent": "2026-12-14T09:06:21+00:00",
-    "date": "2026-12-14",
-    "couverture": {
-     "etat": "non",
-     "raison": "fait"
-    },
-    "note": 4,
-    "importance": "haute",
-    "une": false,
-    "titre_fr": "Le Koweït condamne les attaques de drones et missiles iraniens comme une violation flagrante",
-    "en_clair": null,
-    "matiere_modele": "international",
-    "incoherent": "Le titre et le résumé portent sur la condamnation par le Koweït d'attaques de drones et missiles iraniens, tandis que l'article porte sur l'invitation du ministre israélien des Affaires étrangères à s",
-    "theme_v": 3,
-    "theme": "Proche-Orient",
-    "theme_origine": "modele"
-   },
-   {
-    "id": "dans-les-coulisses-du-retour-de-carles-puigdemont-dans-une-c",
-    "titre": "Dans les coulisses du retour de Carles Puigdemont dans une Catalogne qui a changé sans lui",
-    "domaine": "politique-institutions",
-    "score": 92.5,
-    "medias": [
+     "BFM TV",
+     "Challenges",
      "France 24",
-     "L'Express",
-     "La Tribune",
-     "Le Figaro",
+     "France Info",
+     "Le Monde",
      "Libération",
-     "RTS",
-     "Toute l'Europe"
+     "Ouest-France",
+     "RMC Sport",
+     "Stuff"
     ],
     "liens": [],
     "extraits": [],
     "contexte": "",
-    "recent": "2026-12-13T12:08:08+01:00",
-    "date": "2026-12-13",
-    "couverture": {
-     "etat": "non",
-     "raison": "fait"
-    },
-    "note": 1,
-    "importance": "haute",
-    "une": false,
-    "doublon_de": "de-retour-en-espagne-carles-puigdemont-appelle-a-relancer-le",
-    "theme_v": 3,
-    "theme": "",
-    "theme_origine": "modele"
-   },
-   {
-    "id": "climate-management-practices-why-financial-markets-practical",
-    "titre": "Climate management practices—why financial markets practically never reward them",
-    "domaine": "economie-entreprises",
-    "score": 86.7,
-    "medias": [
-     "Phys.org",
-     "The Conversation",
-     "The Economist",
-     "The Interpreter"
-    ],
-    "liens": [
-     {
-      "source": "The Conversation Europe",
-      "url": "https://theconversation.com/climate-management-practices-why-financial-markets-practically-never-reward-them-298612",
-      "titre": "Climate management practices – why financial markets practically never reward them"
-     }
-    ],
-    "extraits": [
-     "A study of 298 large companies shows that only the most ambitious climate objectives go hand in hand with better financial performance on the stock market."
-    ],
-    "contexte": "",
-    "recent": "2026-12-13T14:00:01-05:00",
-    "date": "2026-12-13",
+    "recent": "2026-12-14T17:54:48+01:00",
+    "date": "2026-12-14",
     "couverture": {
      "etat": "non",
      "raison": "fait"
     },
     "note": 2,
-    "titre_fr": "Les pratiques de gestion climatique ne sont quasiment jamais récompensées par les marchés financiers",
-    "theme": "Climat et météo",
-    "theme_origine": "modele",
-    "theme_v": 3,
-    "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/the-palais-brongniart.jpg",
-    "image_source": "Phys.org",
     "importance": "haute",
     "une": false,
-    "en_clair": "Une étude sur 298 grandes entreprises montre que les marchés financiers ne récompensent quasiment jamais les pratiques de gestion climatique. Seuls les objectifs climatiques les plus ambitieux sont associés à de meilleures performances boursières.",
-    "matiere_modele": "economie-entreprises",
-    "coherence": "ef6f301bb00e",
-    "climat_ia": true,
-    "climat": {
-     "sens": "off",
-     "facteur": "avis du modèle",
-     "importance": 16
-    }
-   },
-   {
-    "id": "can-eisenkot-end-israel-s-collision-course-with-arab-states",
-    "titre": "Can Eisenkot end Israel's collision course with Arab states?",
-    "domaine": "international",
-    "score": 86.3,
-    "medias": [
-     "Asia Times",
-     "Deutsche Welle",
-     "Euronews",
-     "Haaretz",
-     "New York Times"
-    ],
-    "liens": [],
-    "extraits": [],
-    "contexte": "",
-    "recent": "2026-12-14T11:57:13+00:00",
-    "date": "2026-12-14",
-    "couverture": {
-     "etat": "non",
-     "raison": "fait"
-    },
-    "note": 4,
-    "importance": "haute",
-    "une": false,
-    "titre_fr": "Eisenkot peut-il mettre fin à la trajectoire de collision d'Israël avec les États arabes ?",
+    "titre_fr": "Le navigateur Kevin Escoffier condamné à deux ans de prison avec sursis pour agressions sexuelles",
     "en_clair": null,
-    "matiere_modele": "international",
-    "incoherent": "Le titre et le résumé portent sur les relations d'Israël avec les États arabes sous Eisenkot, alors que tous les articles proposés traitent du lancement d'une commission d'enquête sur les attaques du ",
+    "matiere_modele": "culture-divertissement",
+    "incoherent": "L'article 1 traite du départ de Frédéric Vasseur de Ferrari en Formule 1 au lieu de la condamnation de Kevin Escoffier.",
     "theme_v": 3,
-    "theme": "Proche-Orient",
+    "theme": "Autres sports",
     "theme_origine": "modele"
    },
    {
-    "id": "au-liban-le-hezbollah-manifeste-contre-le-pouvoir-hors-de-se",
-    "titre": "Au Liban, le Hezbollah manifeste contre le pouvoir hors de ses bastions",
+    "id": "des-cameras-filment-la-violence-du-seisme-dans-le-nord-ouest",
+    "titre": "Des caméras filment la violence du séisme dans le nord-ouest de la Chine",
     "domaine": "international",
-    "score": 81.3,
-    "medias": [
-     "Euronews",
-     "France Culture",
-     "IRIS",
-     "Le Monde",
-     "RFI"
-    ],
-    "liens": [
-     {
-      "source": "Le Monde",
-      "url": "https://www.lemonde.fr/international/article/2026/12/11/au-liban-le-hezbollah-manifeste-contre-le-pouvoir-hors-de-ses-bastions_6820707_3210.html",
-      "titre": "Au Liban, le Hezbollah manifeste contre le pouvoir hors de ses bastions"
-     },
-     {
-      "source": "RFI",
-      "url": "https://www.rfi.fr/fr/moyen-orient/20261213-liban-la-mobilisation-du-hezbollah-contre-le-pouvoir-s-%C3%A9tend-violents-affrontements-%C3%A0-beyrouth",
-      "titre": "Liban: la mobilisation du Hezbollah contre le pouvoir s'étend, violents affrontements à Beyrouth"
-     }
-    ],
-    "extraits": [
-     "Pour le onzième jour d’affilée, le Hezbollah poursuit sa mobilisation contre le gouvernement. Vendredi, après la prière hebdomadaire, des partisans se sont massés devant au moins deux mosquées de la banlieue nord de Beyr"
-    ],
-    "contexte": "",
-    "recent": "2026-12-14T08:52:59+01:00",
-    "date": "2026-12-14",
-    "couverture": {
-     "etat": "non",
-     "raison": "fait"
-    },
-    "note": 4,
-    "image": "https://img.lemde.fr/2026/12/11/676/0/8109/4054/644/322/60/0/34d87a2_ftp-1-zfgkpfgix4bm-afp-e28k833.jpg",
-    "image_source": "Le Monde",
-    "importance": "haute",
-    "une": false,
-    "titre_fr": "Au Liban, le Hezbollah manifeste contre le pouvoir hors de ses bastions",
-    "en_clair": "Le Hezbollah poursuit sa mobilisation contre le gouvernement libanais pour le onzième jour d'affilée. Vendredi, des partisans se sont massés devant des mosquées de la banlieue nord de Beyrouth.",
-    "matiere_modele": "international",
-    "coherence": "43528a58dc30",
-    "climat_ia": true,
-    "climat": {
-     "sens": "off",
-     "facteur": "avis du modèle",
-     "importance": 20
-    },
-    "theme_v": 3,
-    "theme": "Proche-Orient",
-    "theme_origine": "modele"
-   },
-   {
-    "id": "budget-de-la-securite-sociale-les-deux-motions-de-censure-de",
-    "titre": "Budget de la Sécurité sociale: les deux motions de censure de la gauche rejetées, un nouveau 49.3 activé",
-    "domaine": "politique-institutions",
-    "score": 81.0,
-    "medias": [
-     "Arrêt sur images",
-     "BFM TV",
-     "Euronews",
-     "France 24",
-     "France Culture",
-     "France Info",
-     "L'Express",
-     "LCP",
-     "Le Nouvel Obs",
-     "Libération",
-     "Mediapart",
-     "RMC Sport"
-    ],
-    "liens": [],
-    "extraits": [],
-    "contexte": "",
-    "recent": "2026-12-14T11:48:16+00:00",
-    "date": "2026-12-14",
-    "couverture": {
-     "etat": "non",
-     "raison": "fait"
-    },
-    "note": 4,
-    "importance": "haute",
-    "une": false,
-    "titre_fr": "Budget de la Sécurité sociale : les motions de censure de la gauche rejetées, un nouveau 49.3 activé",
-    "en_clair": null,
-    "matiere_modele": "politique-institutions",
-    "incoherent": "L'article 1 concerne un meeting politique de David Lisnard et non le rejet des motions de censure sur le budget de la Sécurité sociale.",
-    "theme_v": 3,
-    "theme": "Budget de la France",
-    "theme_origine": "modele"
-   },
-   {
-    "id": "un-seisme-fait-61-morts-et-une-centaine-de-blesses-dans-le-n",
-    "titre": "Un séisme fait 61 morts et une centaine de blessés dans le nord-ouest de la Chine",
-    "domaine": "sciences-environnement",
     "score": 80.0,
     "medias": [
-     "20 Minutes",
      "Al Jazeera",
      "BBC",
      "Bangkok Post",
-     "Courrier international",
      "Daily Maverick",
      "Dawn",
      "Euronews",
      "France 24",
      "France Info",
      "Hindustan Times",
-     "Japan Times",
-     "Korea Times",
      "La Libre",
      "Le Devoir",
      "Le Monde",
@@ -843,14 +490,13 @@
      "Radio-Canada",
      "The Globe and Mail",
      "The Guardian",
-     "The Hindu",
      "Washington Post"
     ],
     "liens": [
      {
       "source": "Euronews",
       "url": "https://www.euronews.com/2026/12/14/powerful-58-magnitude-earthquake-kills-at-least-39-people-in-chinas-northwestern-gansu-pro",
-      "titre": "Powerful 5.8 magnitude earthquake kills at least 61 people in China's northwestern Gansu province"
+      "titre": "Powerful 5.8 magnitude earthquake kills at least 62 people in China's northwestern Gansu province"
      },
      {
       "source": "New York Times",
@@ -864,141 +510,243 @@
      }
     ],
     "extraits": [
-     "The United States Geological Survey put the magnitude of the quake, which also shook the Ningxia region, at 5.4 and the depth at 10 kilometres.",
+     "The United States Geological Survey put the magnitude of the quake, which also shook the Ningxia region, at 5.4 and the depth at 10 kilometres. China's Xinhua state news agency reported the magnitude as measuring 5.8.",
      "Rescuers struggled in icy conditions after a 5.4-magnitude quake struck the remote Gansu Province, damaging thousands of homes.",
      "The 5.4-magnitude quake struck in Gansu province, injuring at least 120. Rescuers searched for survivors in freezing temperatures, according to state media."
     ],
     "contexte": "",
-    "recent": "2026-12-14T11:57:03+00:00",
+    "recent": "2026-12-14T15:03:43+00:00",
     "date": "2026-12-14",
     "couverture": {
      "etat": "non",
-     "raison": "fait"
+     "raison": "stock"
     },
     "note": 3,
     "image": "https://static01.nyt.com/images/2026/12/14/multimedia/14int-china-quake-zkgm/14int-china-quake-zkgm-mediumSquareAt3X.jpg",
     "image_source": "New York Times",
     "importance": "haute",
-    "une": true,
-    "titre_fr": "Un séisme fait 61 morts et une centaine de blessés dans le nord-ouest de la Chine",
-    "en_clair": "Un séisme de magnitude 5,4 a frappé la province du Gansu, faisant au moins 61 morts et une centaine de blessés. Les secours cherchent des survivants dans des conditions glaciales, ce qui complique les opérations.",
-    "matiere_modele": "sciences-environnement",
-    "coherence": "44b1d222a5d3",
+    "une": false,
+    "titre_fr": "Un séisme dans le nord-ouest de la Chine fait au moins 62 morts",
+    "en_clair": "Un séisme de magnitude 5,4 a frappé la province chinoise du Gansu, tuant au moins 62 personnes et en blessant plus de 120. Les secours recherchent des survivants dans des conditions glaciales.",
+    "matiere_modele": "international",
+    "coherence": "9104f4086360",
     "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
-     "importance": 100
+     "importance": 84
     },
     "theme_v": 3,
     "theme": "Climat et météo",
     "theme_origine": "modele"
    },
    {
-    "id": "whatsapp-instagram-messenger-les-services-de-meta-touches-pa",
-    "titre": "WhatsApp, Instagram, Messenger… Les services de Meta touchés par une panne massive ce lundi",
-    "domaine": "tech-numerique",
-    "score": 80.0,
+    "id": "david-lisnard-chouchou-d-extreme-droite-prefere-de-la-tele",
+    "titre": "David Lisnard, chouchou d'extrême droite préféré de la télé",
+    "domaine": "politique-institutions",
+    "score": 79.2,
     "medias": [
-     "01net",
-     "20 Minutes",
-     "ABC Australie",
-     "BBC",
-     "Dawn",
-     "Euronews",
-     "France 24",
-     "France Info",
-     "Hindustan Times",
-     "Journal du Geek",
-     "Le Figaro",
-     "Le Monde",
-     "RTE",
-     "South China Morning Post",
-     "Stuff",
-     "The Guardian"
+     "Arrêt sur images",
+     "BFM TV",
+     "Libération",
+     "Mediapart"
     ],
     "liens": [
      {
-      "source": "BBC News",
-      "url": "https://www.bbc.co.uk/news/articles/ckedq7xpxql7o?at_medium=RSS&at_campaign=rss",
-      "titre": "Meta resolves outage after Instagram, Facebook and WhatsApp go down"
+      "source": "Libération",
+      "url": "https://www.liberation.fr/politique/david-lisnard-le-candidat-extreme-limite-20261214_KD7U4NS3EBDPDBEUX57A2VRAVI/",
+      "titre": "David Lisnard, le candidat extrême limite"
+     },
+     {
+      "source": "BFM TV",
+      "url": "https://www.bfmtv.com/replay-emissions/bfm-story/video-marschall-truchot-david-lisnard-flirte-t-il-avec-l-extreme-droite-14-12_VN-202612140662.html",
+      "titre": "Marschall Truchot : David Lisnard flirte-t-il avec l'extrême droite ? - 14/12"
      }
     ],
     "extraits": [
-     "A Meta spokesperson says it resolved the issues \"as quickly as possible\" and apologised to users."
+     "Le maire de Cannes prétend être le «meilleur antidote aux extrêmes». D’accord, mais lesquels ? Plutôt l’un que l’autre…",
+     "Marschall Truchot, du lundi au jeudi de 17h à 18h45 avec Olivier Truchot & Alain Marschall. Deux heures pour faire un tour complet de l’actualité en présence d’invités pour expliquer et débattre sur les grands sujets qui"
     ],
     "contexte": "",
-    "recent": "2026-12-14T11:20:45+00:00",
+    "recent": "2026-12-14T16:51:21+00:00",
     "date": "2026-12-14",
     "couverture": {
      "etat": "non",
-     "raison": "fait"
+     "raison": "stock"
     },
     "note": 2,
-    "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/f97a/live/4956e470-f7a2-11f1-b770-bfef53247cca.jpg",
-    "image_source": "BBC News",
-    "importance": "haute",
+    "image": "https://io-fsly-bfmtv.cdn.nextradiotv.com/QMXE71tKXerIfQNygjapvFXJEEY=/0x0:1280x720/800x0/images/Marschall-Truchot-David-Lisnard-flirte-t-il-avec-l-extreme-droite-14-12-2401531.jpg",
+    "image_source": "BFM TV",
+    "importance": "normale",
     "une": false,
-    "titre_fr": "WhatsApp, Instagram et Messenger touchés par une panne massive ce lundi",
-    "en_clair": "Les services de Meta, WhatsApp, Instagram et Messenger, ont été touchés par une panne massive ce lundi. L'entreprise a indiqué avoir résolu les problèmes et présenté ses excuses aux utilisateurs.",
-    "matiere_modele": "tech-numerique",
-    "coherence": "e3318a3095e0",
+    "titre_fr": "David Lisnard, chouchou d'extrême droite préféré de la télé",
+    "en_clair": "David Lisnard, maire de Cannes, est présenté comme le chouchou de l'extrême droite à la télévision. Il se présente pourtant comme le meilleur antidote aux extrêmes.",
+    "matiere_modele": "politique-institutions",
+    "coherence": "6831a30cb616",
     "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
-     "importance": 64
+     "importance": 16
     },
     "theme_v": 3,
-    "theme": "",
+    "theme": "Présidentielle 2027",
     "theme_origine": "modele"
    },
    {
-    "id": "en-f1-frederic-vasseur-demissionne-de-son-poste-de-directeur",
-    "titre": "En F1, Frédéric Vasseur démissionne de son poste de directeur de Ferrari pour « raisons personnelles »",
-    "domaine": "sport",
+    "id": "india-us-likely-to-sign-trade-deal-on-monday-afternoon-ani-r",
+    "titre": "India, US likely to sign trade deal on Monday afternoon, ANI reports",
+    "domaine": "economie-entreprises",
     "score": 77.5,
     "medias": [
-     "Euronews",
+     "Investing.com",
+     "New York Times",
+     "The Globe and Mail",
+     "The Hindu",
+     "Times of India",
+     "Washington Post"
+    ],
+    "liens": [
+     {
+      "source": "The Hindu",
+      "url": "https://www.thehindu.com/news/international/getting-very-close-with-india-donald-trump-on-trade-deal/article71812616.ece",
+      "titre": "Getting very close with India: Donald Trump on trade deal"
+     }
+    ],
+    "extraits": [
+     "Prime Minister Mark Carney of Canada said the “historic” trade agreement would decrease or remove tariffs on 95 percent of mutual trade.",
+     "Canada’s Mark Carney said the agreement also aims to more than double trade between the two by 2030 as their relations thaw amid the United States’ global trade war.",
+     "PM Modi is likely to meet Mr. Trump on the margins of the two-day G20 Summit held at the Trump National Doral golf resort from Monday"
+    ],
+    "contexte": "Le 14 décembre 2026, l'agence ANI rapporte que l'Inde et les États-Unis sont sur le point de signer un accord commercial. Le Premier ministre indien Narendra Modi doit rencontrer Donald Trump en marge du G20 à Miami.",
+    "recent": "2026-12-14T16:37:17+00:00",
+    "date": "2026-12-14",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait",
+     "ref_ecartee": "Accords commerciaux USA-Vietnam et Inde : le G20 peut-il sceller la fin de la guerre tarifaire ?"
+    },
+    "note": 4,
+    "importance": "haute",
+    "une": false,
+    "titre_fr": "L'Inde et les États-Unis devraient signer un accord commercial lundi",
+    "en_clair": "L'Inde et les États-Unis devraient signer un accord commercial lundi après-midi, selon l'agence ANI. Le Premier ministre indien Narendra Modi doit rencontrer Donald Trump en marge du sommet du G20.",
+    "matiere_modele": "economie-entreprises",
+    "coherence": "fb8170db06e2",
+    "climat_ia": true,
+    "climat": {
+     "sens": "on",
+     "facteur": "avis du modèle",
+     "importance": 24
+    },
+    "theme_v": 3,
+    "theme": "Trump et États-Unis",
+    "theme_origine": "modele",
+    "image": "https://th-i.thgim.com/public/incoming/oebyvp/article71812682.ece/alternates/LANDSCAPE_1200/2026-11-17T113925Z_146504484_RC2NPOA6LQ3H_RTRMADP_3_ASEAN-SUMMIT-TRUMP.JPG",
+    "image_source": "The Hindu"
+   },
+   {
+    "id": "trump-s-g20-arrives-with-notable-absences-and-low-expectatio",
+    "titre": "Trump’s G20 arrives with notable absences and low expectations",
+    "domaine": "international",
+    "score": 77.5,
+    "medias": [
+     "Asia Times",
+     "Hindustan Times",
+     "NPR"
+    ],
+    "liens": [
+     {
+      "source": "NPR",
+      "url": "https://www.npr.org/2026/12/14/nx-s1-6073806/trump-g20-global-summit",
+      "titre": "Trump's Florida G20 summit begins Monday with some notable absences"
+     },
+     {
+      "source": "Hindustan Times",
+      "url": "https://www.hindustantimes.com/world-news/us-news/trumps-florida-g20-summit-to-have-a-mar-a-lago-dinner-party-101797233103371.html",
+      "titre": "Trump's Florida G20 summit to have a Mar-a-Lago dinner party"
+     },
+     {
+      "source": "Asia Times",
+      "url": "https://asiatimes.com/2026/12/trumps-g20-arrives-with-notable-absences-and-low-expectations/",
+      "titre": "Trump’s G20 arrives with notable absences and low expectations"
+     }
+    ],
+    "extraits": [
+     "The Saudi Crown Prince is missing this year's summit. Russian President Vladimir Putin will only attend virtually, while Trump has barred South Africa's President Cyril Ramaphosa.",
+     "The G20 summit in Florida brings discussions on Ukraine, trade and AI amid tensions over Putin’s invitation and Zelenskyy’s exclusion.",
+     "Leaders of the world’s largest economies are gathering in Miami today, Dec. 14, 2026, for the start of a two-day summit that has sparked controversy before it has even kicked off. The G20 summit in Florida marks the end"
+    ],
+    "contexte": "Le 14 décembre 2026, le G20 s'ouvre à Miami, en Floride, sous la présidence de Donald Trump. Plusieurs dirigeants sont absents : le prince héritier saoudien, Vladimir Poutine (qui participe en visioconférence), et Cyril Ramaphosa a été exclu.",
+    "recent": "2026-12-14T14:15:48+00:00",
+    "date": "2026-12-14",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait",
+     "ref_ecartee": "Le G20 à Miami peut-il relancer la coopération mondiale ou accentuer les fractures ?"
+    },
+    "note": 4,
+    "importance": "haute",
+    "une": false,
+    "titre_fr": "Le G20 de Trump arrive avec des absences notables et peu d'attentes",
+    "en_clair": "Le sommet du G20 en Floride s'ouvre avec l'absence de plusieurs dirigeants, dont le prince héritier saoudien et le président russe. Les attentes sont faibles en raison des tensions et des absences.",
+    "matiere_modele": "international",
+    "coherence": "555120153ffe",
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "importance": 12
+    },
+    "theme_v": 3,
+    "theme": "Trump et États-Unis",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "omar-sy-l-acteur-condamne-a-1-000-euros-d-amende-pour-outrag",
+    "titre": "Omar Sy : l’acteur condamné à 1 000 euros d’amende pour outrage envers un contrôleur SNCF",
+    "domaine": "politique-institutions",
+    "score": 75.0,
+    "medias": [
+     "20 Minutes",
+     "BFM TV",
      "France Info",
      "La Libre",
      "Le Monde",
-     "Libération",
-     "RTBF"
+     "Libération"
     ],
     "liens": [
      {
       "source": "Le Monde",
-      "url": "https://www.lemonde.fr/sport/article/2026/12/14/en-f1-frederic-vasseur-demissionne-de-son-poste-de-directeur-de-ferrari-pour-raisons-personnelles_6821549_3242.html",
-      "titre": "En F1, Frédéric Vasseur démissionne de son poste de directeur de Ferrari pour « raisons personnelles »"
+      "url": "https://www.lemonde.fr/societe/article/2026/12/14/omar-sy-l-acteur-condamne-a-1-000-euros-d-amende-pour-outrage-envers-un-controleur-sncf_6821581_3224.html",
+      "titre": "Omar Sy : l’acteur condamné à 1 000 euros d’amende pour outrage envers un contrôleur SNCF"
      },
      {
-      "source": "France Info",
-      "url": "https://www.franceinfo.fr/sports/auto-moto/formule-1/frederic-vasseur-demissionne-de-son-poste-de-team-principal-de-ferrari_8328483.html#xtor=RSS-3-%5Bsports%5D",
-      "titre": "F1 : Frédéric Vasseur démissionne de son poste de directeur d'équipe chez Ferrari"
+      "source": "Libération",
+      "url": "https://www.liberation.fr/societe/police-justice/omar-sy-condamne-a-1-000-euros-damende-pour-outrage-contre-un-controleur-sncf-20261214_YCLJP4BTWZEEHPIAOXBSR5XKMU/",
+      "titre": "Omar Sy condamné à 1 000 euros d’amende pour outrage contre un contrôleur SNCF"
      }
     ],
     "extraits": [
-     "Après quatre saisons, le Français a décidé de mettre un terme à son aventure au sein de l’écurie italienne. Les tensions entre ses pilotes, Lewis Hamilton et Charles Leclerc, ont rythmé sa dernière année en fonction.",
-     "L'écurie italienne a annoncé le départ de son team principal français lundi, après une saison 2026 mouvementée."
+     "L’altercation avec un contrôleur ferroviaire s’était déroulée en 2025 sur un quai de la gare de Lyon, à Paris. Lundi, le tribunal correctionnel de Paris a condamné Omar Sy à une amende, mais l’a relaxé des faits de menac",
+     "L’acteur de 48 ans était jugé pour outrage, menaces et violences après une dispute avec un agent ferroviaire qui lui avait reproché de ne pas avoir muselé son chien."
     ],
     "contexte": "",
-    "recent": "2026-12-14T10:33:52+00:00",
+    "recent": "2026-12-14T16:33:03+00:00",
     "date": "2026-12-14",
     "couverture": {
      "etat": "non",
-     "raison": "fait"
+     "raison": "stock"
     },
     "note": 2,
-    "image": "https://img.lemde.fr/2026/11/21/264/0/5860/2930/644/322/60/0/bd9d3c1_ftp-1-e2oc4ekv6ewl-2026-11-21t002015z-366237451-up1embl00xptz-rtrmadp-3-motor-f1-lasvegas.JPG",
+    "image": "https://img.lemde.fr/2026/12/11/363/0/4728/2364/644/322/60/0/11ab851_ftp-1-ukgimikrbjce-afp-e28h7kg.jpg",
     "image_source": "Le Monde",
     "importance": "normale",
     "une": false,
-    "domaine_revu": true,
-    "titre_fr": "Frédéric Vasseur démissionne de son poste de directeur de Ferrari pour raisons personnelles",
-    "en_clair": "Frédéric Vasseur a démissionné de son poste de directeur de l'écurie Ferrari pour raisons personnelles. Son départ intervient après une saison 2026 mouvementée marquée par des tensions entre ses pilotes.",
-    "matiere_modele": "sport",
-    "coherence": "8254586fda3c",
+    "titre_fr": "Omar Sy condamné à 1 000 euros d'amende pour outrage envers un contrôleur SNCF",
+    "en_clair": "L'acteur Omar Sy a été condamné à 1 000 euros d'amende pour outrage envers un contrôleur SNCF. Il a en revanche été relaxé des faits de menaces et de violences.",
+    "matiere_modele": "culture-divertissement",
+    "coherence": "15d9000cff86",
     "climat_ia": true,
     "climat": {
      "sens": "off",
@@ -1006,104 +754,149 @@
      "importance": 24
     },
     "theme_v": 3,
-    "theme": "Autres sports",
+    "theme": "Cinéma et séries",
     "theme_origine": "modele"
    },
    {
-    "id": "can-the-us-reassure-japan-and-south-korea-about-its-nuclear-",
-    "titre": "Can the US Reassure Japan and South Korea About Its Nuclear Umbrella?",
-    "domaine": "international",
-    "score": 77.2,
+    "id": "donald-trump-revient-a-la-charge-contre-lisa-cook-la-respons",
+    "titre": "Donald Trump revient à la charge contre Lisa Cook: la responsable de la Fed est auditionnée par la commission ad hoc qu'il a spécialement créée (son principal conseiller économique y siège)",
+    "domaine": "economie-entreprises",
+    "score": 75.0,
     "medias": [
-     "Al Jazeera",
-     "The Conversation",
-     "The Diplomat",
-     "Wall Street Journal"
+     "BFM",
+     "BFM TV",
+     "The Economist"
     ],
     "liens": [
      {
-      "source": "The Diplomat",
-      "url": "https://thediplomat.com/2026/12/can-the-us-reassure-japan-and-south-korea-about-its-nuclear-umbrella/",
-      "titre": "Can the US Reassure Japan and South Korea About Its Nuclear Umbrella?"
+      "source": "BFM TV",
+      "url": "https://www.bfmtv.com/economie/international/donald-trump-revient-a-la-charge-contre-lisa-cook-la-responsable-de-la-fed-est-auditionnee-par-la-commission-ad-hoc-qu-il-a-specialement-creee-son-principal-conseiller-economique-y-siege_AD-202612140626.html",
+      "titre": "Donald Trump revient à la charge contre Lisa Cook: la responsable de la Fed est auditionnée par la commission ad hoc qu'il a spécialement créée (son principal conseiller économique y siège)"
      }
     ],
     "extraits": [
-     "What will be on the agenda as the East Asian nations with a combined GDP of more than $28 trillion attend the summit.",
-     "In Tokyo, a senior U.S. official pointed to new military capabilities and arms control as ways to reassure allies, as a planned nuclear cruise missile raises questions about Japan’s non-nuclear principles."
+     "L'audition de lundi vise à entendre la gouverneure de la Fed, mais son avocat a dit dimanche qu'elle n'entendait pas participer à cet événement à huis clos.",
+     "His economic advisers have gone missing after a bruising midterm defeat"
     ],
-    "contexte": "Le 14 décembre 2026, un haut responsable américain a déclaré à Tokyo que les États-Unis envisagent de nouvelles capacités militaires et des mesures de contrôle des armements pour rassurer le Japon et la Corée du Sud sur la crédibilité de leur parapluie…",
-    "recent": "2026-12-14T09:41:33+00:00",
+    "contexte": "",
+    "recent": "2026-12-14T16:18:29+00:00",
     "date": "2026-12-14",
     "couverture": {
-     "etat": "prevu",
-     "date": "2026-12-14",
-     "titre": "Le parapluie nucléaire américain peut-il rassurer le Japon et la Corée du Sud ?"
+     "etat": "non",
+     "raison": "stock"
     },
-    "note": 4,
-    "image": "https://images.thediplomat.com/v1/td-list-l-2/2026/12/thediplomat_2026-12-10-222042.jpg",
-    "image_source": "The Diplomat",
-    "importance": "haute",
+    "note": 3,
+    "image": "https://io-fsly-bfmtv.cdn.nextradiotv.com/k0WvOJje6ceWs4PczOzw3lMfQ0I=/0x0:1920x1080/800x0/images/Lisa-Cook-Donald-Trump-2128520.jpg",
+    "image_source": "BFM TV",
+    "importance": "normale",
     "une": false,
-    "titre_fr": "Les États-Unis peuvent-ils rassurer le Japon et la Corée du Sud sur leur parapluie nucléaire ?",
-    "en_clair": "Un haut responsable américain a évoqué de nouvelles capacités militaires et le contrôle des armements pour rassurer les alliés asiatiques. La question se pose alors qu'un missile de croisière nucléaire prévu interroge les principes non nucléaires du Japon.",
-    "matiere_modele": "international",
-    "coherence": "2bfddcf318e7",
+    "titre_fr": "Donald Trump relance les critiques contre Lisa Cook, gouverneure de la Fed",
+    "en_clair": "Une commission créée spécialement par Donald Trump auditionne Lisa Cook, qui ne compte pas y participer selon son avocat.",
+    "matiere_modele": "politique-institutions",
+    "coherence": "b313d236ab32",
     "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
-     "importance": 16
+     "importance": 12
     },
     "theme_v": 3,
     "theme": "Trump et États-Unis",
     "theme_origine": "modele"
    },
    {
-    "id": "what-the-world-s-fastest-growing-bacteria-are-teaching-biolo",
-    "titre": "What the world’s fastest growing bacteria are teaching biologists about evolution",
+    "id": "quel-est-l-impact-ecologique-des-data-centers-comprendre-en-",
+    "titre": "Quel est l’impact écologique des data centers ? Comprendre en trois minutes",
     "domaine": "sciences-environnement",
-    "score": 76.7,
+    "score": 75.0,
     "medias": [
-     "Nature",
-     "Phys.org",
-     "Science",
-     "Scientific American"
+     "Jacobin",
+     "Le Monde",
+     "New York Times"
     ],
     "liens": [
      {
-      "source": "Nature",
-      "url": "https://www.nature.com/articles/d41586-026-04030-x",
-      "titre": "What the world’s fastest growing bacteria are teaching biologists about evolution"
+      "source": "Le Monde",
+      "url": "https://www.lemonde.fr/comprendre-en-3-minutes/video/2026/12/04/quel-est-l-impact-ecologique-des-data-centers-comprendre-en-trois-minutes_6818182_6176283.html",
+      "titre": "Quel est l’impact écologique des data centers ? Comprendre en trois minutes"
      }
     ],
     "extraits": [
-     "Marine microbes double previous speed record and move like a school of fish"
+     "La France compte 343 centres de données et projette d’en faire construire 82 nouveaux, d’après une enquête du « Monde » menée avec Investigate Europe, Hubblo et Data for Good. De nouvelles constructions qui interrogent s"
     ],
     "contexte": "",
-    "recent": "2026-12-12T12:30:01-05:00",
-    "date": "2026-12-12",
+    "recent": "2026-12-14T16:04:09+00:00",
+    "date": "2026-12-14",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait"
+    },
+    "note": 2,
+    "image": "https://img.lemde.fr/2026/12/03/60/0/1920/960/644/322/60/0/32aedcb_upload-1-pdeg1uvbjgey-tile-2.jpg",
+    "image_source": "Le Monde",
+    "importance": "normale",
+    "une": false,
+    "titre_fr": "L'impact écologique des data centers expliqué en trois minutes",
+    "en_clair": "La France compte 343 centres de données et prévoit d'en construire 82 nouveaux. Ces infrastructures posent la question de leur consommation énergétique et de leur empreinte environnementale.",
+    "matiere_modele": "sciences-environnement",
+    "coherence": "d82b64632c09",
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "importance": 12
+    },
+    "theme_v": 3,
+    "theme": "Intelligence artificielle",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "les-pronos-hippiques-du-mardi-15-decembre-2026",
+    "titre": "Les pronos hippiques du mardi 15 décembre 2026",
+    "domaine": "sport",
+    "score": 75.0,
+    "medias": [
+     "BFM TV",
+     "NASA",
+     "RMC Sport"
+    ],
+    "liens": [
+     {
+      "source": "RMC Sport",
+      "url": "https://rmcsport.bfmtv.com/paris-hippique/les-pronos-hippiques-du-mardi-15-decembre-2026_AN-202612140555.html",
+      "titre": "Les pronos hippiques du mardi 15 décembre 2026"
+     }
+    ],
+    "extraits": [
+     "Les prévisions météo du moment par l'équipe météo de BFMTV.",
+     "Le Quinté+ du mardi 15 décembre est programmé sur l’hippodrome de Pau dans la discipline de l'obstacle. Retrouvez ci-dessous nos pronostics pour cette course ainsi que notre pari du jour et notre pari de folie dans deux"
+    ],
+    "contexte": "",
+    "recent": "2026-12-14T15:54:02+00:00",
+    "date": "2026-12-14",
     "couverture": {
      "etat": "non",
      "raison": "fait"
     },
     "note": 1,
-    "titre_fr": "Ce que les bactéries à la croissance la plus rapide apprennent aux biologistes sur l'évolution",
-    "theme": "",
-    "theme_origine": "modele",
-    "theme_v": 3,
-    "image": "https://media.nature.com/lw1200/magazine-assets/d41586-026-04030-x/d41586-026-04030-x_54078618.jpg",
-    "image_source": "Nature",
     "importance": "normale",
     "une": false,
-    "en_clair": "Les bactéries à la croissance la plus rapide du monde enseignent aux biologistes des leçons sur l'évolution.",
-    "matiere_modele": "sciences-environnement",
-    "coherence": "612a4374f6fa",
+    "domaine_revu": true,
+    "titre_fr": "Pronostics hippiques pour le mardi 15 décembre 2026",
+    "en_clair": "Le Quinté+ du mardi 15 décembre se court sur l'hippodrome de Pau dans la discipline de l'obstacle. Des pronostics sont proposés pour cette course.",
+    "matiere_modele": "sport",
+    "coherence": "1be594c064e5",
     "climat_ia": true,
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
-     "importance": 16
-    }
+     "importance": 12
+    },
+    "theme_v": 3,
+    "theme": "Autres sports",
+    "theme_origine": "modele",
+    "image": "https://io-fsly-bfmtv.cdn.nextradiotv.com/xYZUrSL_cwUSKDO9fJMe3LOgx3g=/4x51:468x312/images/Les-pronos-hippiques-du-11-novembre-2026-2381705.jpg",
+    "image_source": "RMC Sport"
    },
    {
     "id": "a-year-on-from-bondi-shooting-a-divided-australia-looks-for-",
@@ -1144,13 +937,13 @@
     "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/b255/live/2ffc3a50-f78b-11f1-a177-cdd300155b36.jpg",
     "image_source": "BBC World",
     "titre_fr": "Un an après la fusillade de Bondi, une Australie divisée cherche l'espoir",
-    "theme": "",
+    "en_clair": "Des centaines de sauveteurs se sont rassemblés à l'aube sur Bondi Beach pour commémorer la fusillade de masse, un an après. L'image d'une nation harmonieuse et sûre reste brisée par cette tragédie.",
+    "matiere_modele": "international",
     "theme_origine": "modele",
+    "theme": "",
     "theme_v": 3,
     "importance": "normale",
     "une": false,
-    "en_clair": "Des centaines de sauveteurs se sont rassemblés à l'aube sur Bondi Beach pour commémorer la fusillade de masse, un an après. L'image d'une nation harmonieuse et sûre reste brisée par cette tragédie.",
-    "matiere_modele": "international",
     "coherence": "4f4cd7447815",
     "climat_ia": true,
     "climat": {
@@ -1158,6 +951,529 @@
      "facteur": "avis du modèle",
      "importance": 20
     }
+   },
+   {
+    "id": "le-royaume-uni-accuse-la-russie-d-une-cyberattaque-ayant-vis",
+    "titre": "Le Royaume-Uni accuse la Russie d'une cyberattaque ayant visé son secteur énergétique en juin",
+    "domaine": "international",
+    "score": 73.0,
+    "medias": [
+     "20 Minutes",
+     "ABC Australie",
+     "Al Jazeera",
+     "Deutsche Welle",
+     "Euractiv",
+     "Euronews",
+     "France 24",
+     "France Info",
+     "Kyiv Independent",
+     "Le Monde",
+     "Libération",
+     "New York Times",
+     "Next",
+     "Presse-Citron",
+     "RFI",
+     "South China Morning Post",
+     "Sydney Morning Herald",
+     "The Guardian",
+     "The Hindu",
+     "Wall Street Journal"
+    ],
+    "liens": [
+     {
+      "source": "Le Monde",
+      "url": "https://www.lemonde.fr/international/article/2026/12/14/le-royaume-uni-accuse-la-russie-d-une-cyberattaque-inedite-contre-son-secteur-energetique-menee-en-juin_6821554_3210.html",
+      "titre": "Le Royaume-Uni accuse la Russie d’une cyberattaque inédite contre son secteur énergétique, menée en juin"
+     },
+     {
+      "source": "Libération",
+      "url": "https://www.liberation.fr/international/europe/le-royaume-uni-accuse-la-russie-dune-recente-cyberattaque-contre-son-secteur-energetique-20261214_UGEKAVQAORDC5L7DELMULZPF3A/",
+      "titre": "Le Royaume-Uni accuse la Russie d’une récente cyberattaque contre son secteur énergétique"
+     }
+    ],
+    "extraits": [
+     "Avec un impact « limité » mais une « intension hostile manifeste », cette attaque menée en juin par les services de sécurité russes pourrait en appeler d’autres plus intenses en 2027, selon Londres. Le Kremlin qualifie c",
+     "En complément de ces accusations - que le Kremlin a démenties -, le Premier ministre britannique Andy Burnham a présenté de nouvelles sanctions contre les renseignements russes, tout en mettant en garde contre toute esca"
+    ],
+    "contexte": "Le 14 décembre 2026, le Royaume-Uni accuse officiellement la Russie d'une cyberattaque menée en juin 2026 contre son secteur énergétique.",
+    "recent": "2026-12-14T16:38:52+00:00",
+    "date": "2026-12-14",
+    "couverture": {
+     "etat": "file",
+     "date": null,
+     "titre": "La cyberattaque russe contre le secteur énergétique britannique peut-elle se répéter en Europe ?"
+    },
+    "note": 4,
+    "image": "https://img.lemde.fr/2026/12/13/606/0/7276/3638/644/322/60/0/91ca134_ftp-1-wm2ccdx1byat-2026-12-13t203948z-1006712671-rc287pa68zcy-rtrmadp-3-g20-summit.JPG",
+    "image_source": "Le Monde",
+    "importance": "haute",
+    "une": false,
+    "titre_fr": "Le Royaume-Uni accuse la Russie d'une cyberattaque contre son secteur énergétique",
+    "en_clair": "Londres accuse les services de sécurité russes d'avoir mené une cyberattaque contre son secteur énergétique en juin. Le Kremlin a démenti, mais le Royaume-Uni met en garde contre d'éventuelles attaques plus intenses.",
+    "matiere_modele": "international",
+    "coherence": "a162c5242d1d",
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "importance": 80
+    },
+    "theme_v": 3,
+    "theme": "Ukraine et Russie",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "trump-is-preparing-to-host-new-israeli-leader-at-mar-a-lago-",
+    "titre": "Trump Is Preparing to Host New Israeli Leader at Mar-a-Lago Next Week",
+    "domaine": "international",
+    "score": 73.0,
+    "medias": [
+     "BBC",
+     "NPR",
+     "Straits Times",
+     "The Hindu",
+     "Wall Street Journal",
+     "Washington Post"
+    ],
+    "liens": [
+     {
+      "source": "BBC World",
+      "url": "https://www.bbc.co.uk/news/articles/cqn7046m1k77o?at_medium=RSS&at_campaign=rss",
+      "titre": "Trump to host new Israeli PM in Florida next week"
+     },
+     {
+      "source": "Washington Post",
+      "url": "https://www.washingtonpost.com/world/2026/12/13/new-israeli-leader-gadi-eisenkot-set-meet-trump-mar-a-lago-next-week/",
+      "titre": "New Israeli leader Gadi Eisenkot set to meet Trump at Mar-a-Lago next week"
+     }
+    ],
+    "extraits": [
+     "It will be the first meeting with Trump the since the former military chief won enough support from Israeli MPs to form a government on Thursday.",
+     "Plans for the meeting follow Eisenkot's victory, after which he called the alliance with the United States the \"central pillar\" of Israel's national security."
+    ],
+    "contexte": "Le 14 décembre 2026, Donald Trump s'apprête à recevoir à Mar-a-Lago le nouveau Premier ministre israélien Gadi Eisenkot, ancien chef d'état-major. Eisenkot a obtenu le soutien de la Knesset le 10 décembre pour former un gouvernement.",
+    "recent": "2026-12-14T21:08:23+08:00",
+    "date": "2026-12-14",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait",
+     "ref_ecartee": "La Belgique sans gouvernement : le Premier ministre démissionne, quel avenir pour le pays ?"
+    },
+    "note": 4,
+    "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/2853/live/989cc370-f779-11f1-ba1c-cb8c1304de57.jpg",
+    "image_source": "BBC World",
+    "importance": "haute",
+    "une": false,
+    "titre_fr": "Trump s'apprête à recevoir le nouveau dirigeant israélien à Mar-a-Lago",
+    "en_clair": "Donald Trump va rencontrer le nouveau Premier ministre israélien Gadi Eisenkot à Mar-a-Lago la semaine prochaine. Il s'agit de la première rencontre entre les deux hommes depuis la formation du gouvernement israélien.",
+    "matiere_modele": "international",
+    "coherence": "b898ab43d4c8",
+    "climat_ia": true,
+    "climat": {
+     "sens": "on",
+     "facteur": "avis du modèle",
+     "importance": 24
+    },
+    "theme_v": 3,
+    "theme": "Trump et États-Unis",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "david-lisnard-veut-reduire-la-depense-publique-de-200-millia",
+    "titre": "\"David Lisnard veut réduire la dépense publique de 200 milliards d'euros par an\" estime l'économiste Gabriel Zucman",
+    "domaine": "politique-institutions",
+    "score": 72.5,
+    "medias": [
+     "Blast",
+     "France Info",
+     "Le Monde"
+    ],
+    "liens": [
+     {
+      "source": "Le Monde",
+      "url": "https://www.lemonde.fr/les-decodeurs/article/2026/12/07/carte-vitale-d-ou-viennent-les-milliards-d-euros-d-economies-esperes-par-le-camp-de-david-lisnard_6819148_4355770.html",
+      "titre": "Carte Vitale : d’où viennent les milliards d’euros d’économies espérés par le camp de David Lisnard ?"
+     },
+     {
+      "source": "France Info",
+      "url": "https://www.franceinfo.fr/elections/david-lisnard-veut-reduire-la-depense-publique-de-200-mds-d-euros-an-gabirel-zucman-professeur-d-economie-a-l-ens_8328687.html#xtor=RSS-3-%5Beconomie%5D",
+      "titre": "\"David Lisnard veut réduire la dépense publique de 200 milliards d'euros par an\" estime l'économiste Gabriel Zucman"
+     },
+     {
+      "source": "France Info",
+      "url": "https://www.franceinfo.fr/elections/david-lisnard-veut-reduire-la-depense-publique-de-200-mds-d-euros-an-gabirel-zucman-professeur-d-economie-a-l-ens_8328687.html#xtor=RSS-3-%5Bpolitique%5D",
+      "titre": "\"David Lisnard veut réduire la dépense publique de 200 milliards d'euros par an\" estime l'économiste Gabriel Zucman"
+     }
+    ],
+    "extraits": [
+     "L’équipe du candidat Nouvelle Energie cible le maintien des droits à l’Assurance-maladie après la fin d’un contrat de travail ou un départ à l’étranger. Le montant qui pourrait être économisé n’a cependant jamais été pré",
+     "L'économiste Gabriel Zucman revient dans le 8.30 franceinfo sur l’une des annonces phares de David Lisnard, après son meeting à Lyon. Le maire de Cannes veut réduire la dépense publique de 200 mds d’euros/an…"
+    ],
+    "contexte": "Le 14 décembre 2026, l'économiste Gabriel Zucman déclare sur franceinfo que David Lisnard veut réduire la dépense publique de 200 milliards d'euros par an, après son meeting à Lyon.",
+    "recent": "2026-12-14T12:38:34+01:00",
+    "date": "2026-12-14",
+    "couverture": {
+     "etat": "prevu",
+     "date": "2026-12-16",
+     "titre": "David Lisnard peut-il réduire la dépense publique de 200 milliards d'euros par an ?"
+    },
+    "note": 4,
+    "image": "https://img.lemde.fr/2026/12/07/414/0/5000/2500/644/322/60/0/fdc507e_upload-1-k6jzxfmejeci-afp-20241205-hl-souzounoff-2597428-v1-highres-francesaintouenpharmacydrugshealt.jpg",
+    "image_source": "Le Monde",
+    "importance": "haute",
+    "une": false,
+    "titre_fr": "David Lisnard veut réduire la dépense publique de 200 milliards d'euros par an",
+    "en_clair": "Le candidat Nouvelle Energie David Lisnard propose de réduire la dépense publique de 200 milliards d'euros par an. Cette annonce, reprise par l'économiste Gabriel Zucman, suscite des débats sur les économies possibles.",
+    "matiere_modele": "politique-institutions",
+    "coherence": "c6503aee20b0",
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "importance": 12
+    },
+    "theme_v": 3,
+    "theme": "Budget de la France",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "l-ue-impose-des-sanctions-a-l-iran-en-reponse-aux-cyberattaq",
+    "titre": "L’UE impose des sanctions à l’Iran en réponse aux cyberattaques ayant visé des réfrigérateurs en France",
+    "domaine": "international",
+    "score": 70.5,
+    "medias": [
+     "Euractiv",
+     "Euractiv France",
+     "France 24",
+     "France Info",
+     "Le Monde",
+     "South China Morning Post"
+    ],
+    "liens": [
+     {
+      "source": "Le Monde",
+      "url": "https://www.lemonde.fr/international/article/2026/12/14/l-ue-impose-des-sanctions-a-l-iran-en-reponse-aux-cyberattaques-ayant-vise-des-refrigerateurs-en-france_6821568_3210.html",
+      "titre": "L’UE impose des sanctions à l’Iran en réponse aux cyberattaques ayant visé des réfrigérateurs en France"
+     }
+    ],
+    "extraits": [
+     "L’Union européenne a annoncé lundi avoir imposé des sanctions à trois individus et une entité en Iran. Le ministre des affaires étrangères, Jean-Noël Barrot, s’est félicité de ces sanctions, décidées moins de deux mois a"
+    ],
+    "contexte": "Le 14 décembre 2026, l'Union européenne annonce des sanctions contre trois individus et une entité iraniens, en réponse aux cyberattaques d'octobre 2026 ayant visé des réfrigérateurs en France et dans plusieurs autres pays.",
+    "recent": "2026-12-14T14:24:23+01:00",
+    "date": "2026-12-14",
+    "couverture": {
+     "etat": "prevu",
+     "date": "2026-12-14",
+     "titre": "Les sanctions de l'UE contre l'Iran peuvent-elles stopper les cyberattaques contre la France ?"
+    },
+    "note": 4,
+    "image": "https://img.lemde.fr/2026/12/14/500/0/6000/3000/644/322/60/0/d0a3b20_upload-1-3qoh6pdhaarx-afp-20261012-d3247kh-v3-highres-topshotfranceeconomyretailfoodcyber.jpg",
+    "image_source": "Le Monde",
+    "importance": "haute",
+    "une": false,
+    "titre_fr": "L'UE impose des sanctions à l'Iran pour des cyberattaques visant des réfrigérateurs en France",
+    "en_clair": "L'Union européenne a sanctionné trois individus et une entité iraniens après des cyberattaques ayant ciblé des réfrigérateurs en France. Le ministre français des Affaires étrangères s'est félicité de ces mesures.",
+    "matiere_modele": "international",
+    "coherence": "19b71b17eb42",
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "importance": 24
+    },
+    "theme_v": 3,
+    "theme": "Proche-Orient",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "journal-de-18h-emission-du-lundi-14-decembre-2026",
+    "titre": "JOURNAL DE 18H, émission du lundi 14 décembre 2026",
+    "domaine": "politique-institutions",
+    "score": 68.3,
+    "medias": [
+     "Euronews",
+     "France Culture"
+    ],
+    "liens": [
+     {
+      "source": "France Culture",
+      "url": "https://www.radiofrance.fr/franceculture/podcasts/journal-de-18h/journal-de-18h-emission-du-lundi-14-decembre-2026-3395037",
+      "titre": "JOURNAL DE 18H, émission du lundi 14 décembre 2026"
+     }
+    ],
+    "extraits": [
+     "Suivez les derniers développements de l'actualité en Europe et dans le monde en ce 14 décembre 2026. Retrouvez les dernières infos sur la politique, l'économie, la culture et le divertissement."
+    ],
+    "contexte": "",
+    "recent": "2026-12-14T17:00:00+00:00",
+    "date": "2026-12-14",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait"
+    },
+    "note": 1,
+    "image": "https://www.radiofrance.fr/pikapi/images/85aeffd9-3421-4bd2-831a-998d04771af8/720x405?webp=false",
+    "image_source": "France Culture",
+    "importance": "normale",
+    "une": false,
+    "titre_fr": "Journal de 18h du lundi 14 décembre 2026",
+    "en_clair": "Le journal de 18h présente les derniers développements de l'actualité en Europe et dans le monde. Il couvre la politique, l'économie, la culture et le divertissement.",
+    "matiere_modele": "culture-divertissement",
+    "coherence": "63ee5cff93cc",
+    "climat_ia": true,
+    "climat": {
+     "sens": "on",
+     "facteur": "avis du modèle",
+     "importance": 8
+    },
+    "theme_v": 3,
+    "theme": "",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "la-nasa-vient-de-reveler-de-nouveaux-details-surprenants-sur",
+    "titre": "La NASA vient de révéler de nouveaux détails surprenants sur l’immense « bouclier » qui protège notre Système solaire",
+    "domaine": "sciences-environnement",
+    "score": 68.3,
+    "medias": [
+     "Journal du Geek",
+     "Scientific American"
+    ],
+    "liens": [
+     {
+      "source": "Scientific American",
+      "url": "https://www.scientificamerican.com/article/nasa-reveals-shocking-new-details-about-the-force-field-that-protects-our-solar-system/",
+      "titre": "NASA reveals shocking new details about the force field that protects our solar system"
+     },
+     {
+      "source": "Journal du Geek",
+      "url": "https://www.journaldugeek.com/2026/12/14/nasa-reveler-nouveaux-details-surprenants-limmense-bouclier-protege-systeme-solaire/",
+      "titre": "La NASA vient de révéler de nouveaux détails surprenants sur l’immense « bouclier » qui protège notre Système solaire"
+     }
+    ],
+    "extraits": [
+     "The heliosphere is all around us—but scientists still don’t know very much about it",
+     "La sonde IMAP (Interstellar Mapping and Acceleration Probe) de la NASA vient à peine d'achever ses six premiers mois d'observations, mais elle nous a déjà appris plus sur la frontière du Système solaire que près de vingt"
+    ],
+    "contexte": "",
+    "recent": "2026-12-14T16:32:38+00:00",
+    "date": "2026-12-14",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait"
+    },
+    "note": 2,
+    "image": "https://www.journaldugeek.com/app/uploads/2026/12/Bouclier-systeme-solaire-1280x853.jpg",
+    "image_source": "Journal du Geek",
+    "importance": "normale",
+    "une": false,
+    "titre_fr": "La NASA révèle de nouveaux détails sur le bouclier qui protège notre Système solaire",
+    "en_clair": "La sonde IMAP de la NASA a fourni de nouvelles informations sur l'héliosphère, le bouclier qui entoure notre Système solaire. Ces observations permettent de mieux comprendre cette frontière encore mal connue.",
+    "matiere_modele": "sciences-environnement",
+    "coherence": "ba3bc78dcc38",
+    "climat_ia": true,
+    "climat": {
+     "sens": "on",
+     "facteur": "avis du modèle",
+     "importance": 8
+    },
+    "theme_v": 3,
+    "theme": "",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "a-l-onu-la-question-soudanaise-empeche-t-elle-la-nomination-",
+    "titre": "À l’ONU, la question soudanaise empêche-t-elle la nomination du prochain secrétaire général ?",
+    "domaine": "international",
+    "score": 68.3,
+    "medias": [
+     "Courrier international",
+     "The Interpreter"
+    ],
+    "liens": [
+     {
+      "source": "Courrier international",
+      "url": "https://www.courrierinternational.com/article/geopolitique-a-l-onu-la-question-soudanaise-empeche-t-elle-la-nomination-du-prochain-secretaire-general_293876",
+      "titre": "À l’ONU, la question soudanaise empêche-t-elle la nomination du prochain secrétaire général ?"
+     },
+     {
+      "source": "The Interpreter (Lowy)",
+      "url": "https://www.lowyinstitute.org/the-interpreter/asking-who-will-be-the-next-un-secretary-general-is-the-wrong-question",
+      "titre": "Asking “who will be the next UN Secretary-General” is the wrong question"
+     }
+    ],
+    "extraits": [
+     "Dix tours de scrutin informels au sein du Conseil de sécurité n’ont pas permis de dégager un consensus pour élire le prochain secrétaire général de l’ONU. L’organisation pourrait se retrouver sans dirigeant, ce 31 décemb",
+     "The Security Council deadlock isn’t so much about Guterres’s successor as about what the five powers want the job to be."
+    ],
+    "contexte": "Le 14 décembre 2026, Courrier international rapporte que dix tours de scrutin informels au Conseil de sécurité n'ont pas permis de dégager un consensus pour élire le prochain secrétaire général de l'ONU.",
+    "recent": "2026-12-14T17:16:13+01:00",
+    "date": "2026-12-14",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait",
+     "ref_ecartee": "Lana Nusseibeh peut-elle devenir secrétaire générale de l'ONU malgré les critiques sur son rôle dans la guerre au Soudan ?"
+    },
+    "note": 4,
+    "image": "https://focus.courrierinternational.com/2026/12/10/0/0/4320/2880/644/0/60/0/aa52693_ftp-1-7mmq7jmdinob-2026-12-10t180002z-1259565000-rc2v0maatoeu-rtrmadp-3-un-secretarygeneral.JPG",
+    "image_source": "Courrier international",
+    "importance": "haute",
+    "une": false,
+    "titre_fr": "À l'ONU, la question soudanaise bloque-t-elle la nomination du prochain secrétaire général ?",
+    "en_clair": "Dix tours de scrutin informels au Conseil de sécurité n'ont pas permis de désigner le prochain secrétaire général de l'ONU. Le blocage reflète des désaccords entre les grandes puissances sur le rôle du poste.",
+    "matiere_modele": "international",
+    "coherence": "8d1dbfa2d081",
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "importance": 8
+    },
+    "theme_v": 3,
+    "theme": "",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "tour-eiffel-isabelle-knafou-devient-nouvelle-directrice-gene",
+    "titre": "Tour Eiffel : Isabelle Knafou devient nouvelle directrice générale, après l’affaire de l’éviction d’employées qui avait embarrassé son prédécesseur",
+    "domaine": "politique-institutions",
+    "score": 68.3,
+    "medias": [
+     "BFM TV",
+     "Euronews",
+     "Le Figaro",
+     "Le Monde",
+     "Libération"
+    ],
+    "liens": [
+     {
+      "source": "Le Monde",
+      "url": "https://www.lemonde.fr/economie/article/2026/12/14/tour-eiffel-isabelle-knafou-devient-nouvelle-directrice-generale-apres-l-affaire-de-l-eviction-d-employees-qui-avait-embarrassee-son-predecesseur_6821558_3234.html",
+      "titre": "Tour Eiffel : Isabelle Knafou devient nouvelle directrice générale, après l’affaire de l’éviction d’employées qui avait embarrassé son prédécesseur"
+     }
+    ],
+    "extraits": [
+     "Isabelle Knafou prendra ses fonctions en janvier 2027, en remplacement de Patrick Branco Ruivo, en poste depuis 2018, qui avait annoncé en septembre son départ dans le sillage de l’affaire des salariées évincées de la vi"
+    ],
+    "contexte": "",
+    "recent": "2026-12-14T16:05:48+00:00",
+    "date": "2026-12-14",
+    "couverture": {
+     "etat": "non",
+     "raison": "stock"
+    },
+    "note": 2,
+    "image": "https://img.lemde.fr/2026/12/14/389/0/4668/2334/644/322/60/0/e92e4d9_upload-1-zstikd6dteax-afp-20260401-a4mc9wf-v1-highres-francecultureheritagecatacombs.jpg",
+    "image_source": "Le Monde",
+    "importance": "normale",
+    "une": false,
+    "titre_fr": "Isabelle Knafou nommée directrice générale de la Tour Eiffel",
+    "en_clair": "Isabelle Knafou devient directrice générale de la Tour Eiffel à partir de janvier 2027. Elle remplace Patrick Branco Ruivo, qui avait annoncé son départ après une affaire d'éviction d'employées.",
+    "matiere_modele": "culture-divertissement",
+    "coherence": "38ba662372f6",
+    "climat_ia": true,
+    "climat": {
+     "sens": "on",
+     "facteur": "avis du modèle",
+     "importance": 20
+    },
+    "theme_v": 3,
+    "theme": "",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "livret-de-developpement-durable-quelles-evolutions-proposees",
+    "titre": "Livret de développement durable : quelles évolutions proposées par la Cour des comptes ?",
+    "domaine": "economie-entreprises",
+    "score": 68.3,
+    "medias": [
+     "Toute l'Europe",
+     "Vie-publique"
+    ],
+    "liens": [
+     {
+      "source": "Vie-publique",
+      "url": "https://www.vie-publique.fr/en-bref/305721-ldds-quelles-evolutions-pour-ce-livret-depargne?egn-publisher=dila_vp&egn-name=informer_rss_actualites",
+      "titre": "Livret de développement durable : quelles évolutions proposées par la Cour des comptes ?"
+     }
+    ],
+    "extraits": [
+     "Après le livret A et le plan d'épargne logement (PEL), le livret de développement durable et solidaire (LDDS) est le troisième support en volume pour l'épargne réglementée. Un rapport de la Cour des comptes publié le 4 d"
+    ],
+    "contexte": "Le 14 décembre 2026, la Cour des comptes a publié un rapport sur le livret de développement durable et solidaire (LDDS), troisième support d'épargne réglementée en France après le livret A et le PEL.",
+    "recent": "2026-12-14T14:31:53+00:00",
+    "date": "2026-12-14",
+    "couverture": {
+     "etat": "non",
+     "raison": "stock"
+    },
+    "note": 3,
+    "importance": "normale",
+    "une": false,
+    "titre_fr": "La Cour des comptes propose des évolutions pour le livret de développement durable",
+    "en_clair": "La Cour des comptes a publié un rapport proposant des changements pour le livret de développement durable et solidaire. Ce produit d'épargne réglementée est le troisième en volume après le livret A et le PEL.",
+    "matiere_modele": "economie-entreprises",
+    "coherence": "9497f85ba1b6",
+    "climat_ia": true,
+    "climat": {
+     "sens": "on",
+     "facteur": "avis du modèle",
+     "importance": 8
+    },
+    "theme_v": 3,
+    "theme": "Budget de la France",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "china-signals-stronger-support-for-stock-market-through-nati",
+    "titre": "China signals stronger support for stock market through ‘national team’ of buyers",
+    "domaine": "economie-entreprises",
+    "score": 68.3,
+    "medias": [
+     "South China Morning Post",
+     "The Economist"
+    ],
+    "liens": [
+     {
+      "source": "South China Morning Post",
+      "url": "https://www.scmp.com/business/china-business/article/3378041/china-signals-stronger-support-stock-market-through-national-team-buyers",
+      "titre": "China signals stronger support for stock market through ‘national team’ of buyers"
+     },
+     {
+      "source": "The Economist",
+      "url": "https://www.economist.com/finance-and-economics/2026/12/01/chinas-communists-have-too-much-faith-in-the-stock-market",
+      "titre": "China’s communists have too much faith in the stock market"
+     }
+    ],
+    "extraits": [
+     "China has pledged to strengthen its support for the stock market, calling for a larger role for the so-called “national team” of state-backed buyers as Beijing pursues a broader strategy to stabilise capital markets, acc",
+     "They see share prices as a test of their “performance legitimacy”"
+    ],
+    "contexte": "Le 14 décembre 2026, la Chine a annoncé un renforcement du soutien à son marché actions, via un rôle accru de l'équipe nationale d'acheteurs publics (fonds d'État).",
+    "recent": "2026-12-14T13:20:24+00:00",
+    "date": "2026-12-14",
+    "couverture": {
+     "etat": "file",
+     "date": null,
+     "titre": "La Chine peut-elle stabiliser ses marchés avec son équipe nationale d'acheteurs ?"
+    },
+    "note": 4,
+    "importance": "haute",
+    "une": false,
+    "titre_fr": "La Chine renforce son soutien au marché boursier via des acheteurs publics",
+    "en_clair": "Pékin a promis d'accroître le rôle des fonds publics pour stabiliser les marchés financiers. Cette décision montre que le gouvernement considère les cours boursiers comme un test de sa légitimité.",
+    "matiere_modele": "economie-entreprises",
+    "coherence": "a9da41db93fd",
+    "climat_ia": true,
+    "climat": {
+     "sens": "on",
+     "facteur": "avis du modèle",
+     "importance": 8
+    },
+    "theme_v": 3,
+    "theme": "",
+    "theme_origine": "modele"
    },
    {
     "id": "myanmar-s-21-year-opium-poppy-high-is-a-warning-sign-for-ind",
@@ -1194,112 +1510,21 @@
     "note": 3,
     "image": "https://c.ndtvimg.com/2026-12/6d2lzjt3e_myanmar_625x300_14_December_26.jpg?im=FeatureCrop,algorithm=dnn,width=1280,height=720",
     "image_source": "NDTV (Inde)",
-    "importance": "normale",
-    "une": false,
     "titre_fr": "La culture du pavot en Birmanie atteint un sommet sur 21 ans, un avertissement pour l'Inde",
     "en_clair": "Les surfaces cultivées en pavot près de la frontière indienne ont augmenté, selon un rapport de l'ONU. Le coup d'État de 2021 a exacerbé les conflits et poussé les agriculteurs vers l'économie de l'opium.",
     "matiere_modele": "international",
+    "theme_origine": "modele",
+    "theme": "",
+    "theme_v": 3,
+    "importance": "normale",
+    "une": false,
     "coherence": "49c706728100",
     "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
      "importance": 8
-    },
-    "theme_v": 3,
-    "theme": "",
-    "theme_origine": "modele"
-   },
-   {
-    "id": "european-shares-edge-off-two-week-lows-as-central-bank-super",
-    "titre": "European shares edge off two-week lows as central bank ’super week’ looms",
-    "domaine": "economie-entreprises",
-    "score": 68.3,
-    "medias": [
-     "Investing.com",
-     "The Economist"
-    ],
-    "liens": [
-     {
-      "source": "Investing.com",
-      "url": "https://www.investing.com/news/stock-market-news/european-shares-edge-off-twoweek-lows-as-central-bank-super-week-looms-5084543",
-      "titre": "European shares edge off two-week lows as central bank ’super week’ looms"
-     }
-    ],
-    "extraits": [
-     "A Spaniard, a German and a Frenchwoman"
-    ],
-    "contexte": "",
-    "recent": "2026-12-14T11:34:49+00:00",
-    "date": "2026-12-14",
-    "couverture": {
-     "etat": "non",
-     "raison": "fait"
-    },
-    "note": 2,
-    "image": "https://content-media.investing.com/news/moved_LYNXMPEHA40IP_L.jpg",
-    "image_source": "Investing.com",
-    "importance": "normale",
-    "une": false,
-    "titre_fr": "Les actions européennes remontent des plus bas de deux semaines avant la semaine des banques centrales",
-    "en_clair": "Les actions européennes sont remontées des plus bas de deux semaines, alors que s'annonce une semaine chargée pour les banques centrales. Cette remontée intervient avant des décisions très attendues.",
-    "matiere_modele": "economie-entreprises",
-    "coherence": "552aa4cbfcba",
-    "climat_ia": true,
-    "climat": {
-     "sens": "on",
-     "facteur": "avis du modèle",
-     "importance": 8
-    },
-    "theme_v": 3,
-    "theme": "",
-    "theme_origine": "modele"
-   },
-   {
-    "id": "bill-ackman-is-steering-clear-of-nvidia-s-stock-and-says-the",
-    "titre": "Bill Ackman is steering clear of Nvidia’s stock — and says these three tech giants are much easier to bet on",
-    "domaine": "economie-entreprises",
-    "score": 68.3,
-    "medias": [
-     "Asia Times",
-     "MarketWatch"
-    ],
-    "liens": [
-     {
-      "source": "MarketWatch",
-      "url": "https://www.marketwatch.com/story/bill-ackman-is-steering-clear-of-nvidias-stock-and-says-these-three-tech-giants-are-much-easier-to-bet-on-d4c0de1c?mod=mw_rss_topstories",
-      "titre": "Bill Ackman is steering clear of Nvidia’s stock — and says these three tech giants are much easier to bet on"
-     }
-    ],
-    "extraits": [
-     "The billionaire hedge fund manager said predicting Nvidia’s gross margin over the next five years is likely to become challenging.",
-     "Many things in the drama surrounding the American chip giant Nvidia and its boss Jensen Huang are clear. It is clear Huang broke the company’s code of conduct through his affairs with a customer and with subordinates. It"
-    ],
-    "contexte": "",
-    "recent": "2026-12-14T11:15:00+00:00",
-    "date": "2026-12-14",
-    "couverture": {
-     "etat": "non",
-     "raison": "fait"
-    },
-    "note": 2,
-    "image": "https://images.mktw.net/im-78843152",
-    "image_source": "MarketWatch",
-    "importance": "normale",
-    "une": false,
-    "titre_fr": "Bill Ackman évite l'action Nvidia et mise sur trois autres géants technologiques",
-    "en_clair": "Le gestionnaire de fonds spéculatifs Bill Ackman estime que prévoir la marge brute de Nvidia sur cinq ans est difficile. Il préfère se concentrer sur d'autres valeurs technologiques jugées plus faciles à évaluer.",
-    "matiere_modele": "economie-entreprises",
-    "coherence": "4973f7835b14",
-    "climat_ia": true,
-    "climat": {
-     "sens": "off",
-     "facteur": "avis du modèle",
-     "importance": 8
-    },
-    "theme_v": 3,
-    "theme": "Intelligence artificielle",
-    "theme_origine": "modele"
+    }
    },
    {
     "id": "projet-de-loi-portant-diverses-dispositions-d-adaptation-au-",
@@ -1329,67 +1554,21 @@
      "raison": "stock"
     },
     "note": 2,
-    "importance": "normale",
-    "une": false,
-    "titre_fr": "Projet de loi d'adaptation au droit européen en matière économique, financière et énergétique",
-    "en_clair": "Un projet de loi prévoit de mettre en conformité le droit français avec plusieurs directives et règlements européens. Il concerne les domaines de l'économie, de la finance, de l'énergie, de la consommation, de la santé et du travail.",
-    "matiere_modele": "politique-institutions",
-    "coherence": "a3a6d94f3a31",
-    "climat_ia": true,
-    "climat": {
-     "sens": "on",
-     "facteur": "avis du modèle",
-     "importance": 8
-    },
-    "theme_v": 3,
+    "titre_fr": "Un projet de loi adapte le droit français à plusieurs directives européennes",
     "theme": "Budget de la France",
-    "theme_origine": "modele"
-   },
-   {
-    "id": "toronto-film-critics-association-picks-you-can-see-everythin",
-    "titre": "Toronto Film Critics Association Picks ‘You Can See Everything’ as Best Film of 2026",
-    "domaine": "culture-divertissement",
-    "score": 68.3,
-    "medias": [
-     "Nature",
-     "The Hollywood Reporter"
-    ],
-    "liens": [
-     {
-      "source": "The Hollywood Reporter",
-      "url": "https://www.hollywoodreporter.com/movies/movie-news/toronto-film-critics-association-2-1236775806/",
-      "titre": "Toronto Film Critics Association Picks ‘You Can See Everything’ as Best Film of 2026"
-     }
-    ],
-    "extraits": [
-     "Canadian Nathan Fielder and Lance Oppenheimer’s celebrity tell-all documentary won three other prizes, including best supporting performance for Amanda Seyfried."
-    ],
-    "contexte": "",
-    "recent": "2026-12-14T09:45:21+00:00",
-    "date": "2026-12-14",
-    "couverture": {
-     "etat": "non",
-     "raison": "fait"
-    },
-    "note": 1,
+    "theme_origine": "modele",
+    "theme_v": 3,
     "importance": "normale",
     "une": false,
-    "titre_fr": "L’Association des critiques de cinéma de Toronto choisit « You Can See Everything » comme meilleur film de 2026",
-    "domaine_revu": true,
-    "coherence": "c139e50c403d",
-    "en_clair": "Canadian Nathan Fielder and Lance Oppenheimer’s celebrity tell-all documentary won three other prizes, including best supporting performance for Amanda Seyfried.",
-    "resume_source": true,
+    "en_clair": "Le projet de loi prévoit de mettre en conformité le droit français avec plusieurs directives et règlements européens. Il concerne les domaines de l'économie, de la finance, du numérique et de la coopération.",
+    "matiere_modele": "politique-institutions",
+    "coherence": "4b06dc83e4ca",
     "climat_ia": true,
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
      "importance": 8
-    },
-    "theme_v": 3,
-    "theme": "Cinéma et séries",
-    "theme_origine": "modele",
-    "image": "https://www.hollywoodreporter.com/wp-content/uploads/2026/11/FotoJet-2026-11-23T125604.423.jpg?w=1440&h=810&crop=1",
-    "image_source": "The Hollywood Reporter"
+    }
    },
    {
     "id": "the-world-can-change-children-take-centre-stage-as-unicef-tu",
@@ -1421,21 +1600,66 @@
     "note": 1,
     "image": "https://global.unitednations.entermediadb.net/assets/mediadb/services/module/asset/downloads/preset/Collections/Production%20Library/2026/12/11-12-2026-UNNews-UNICEF-80-Event.png/image560x340cropped.jpg",
     "image_source": "Nations unies (en)",
-    "titre_fr": "L'UNICEF fête ses 80 ans en mettant les enfants au centre des discussions",
+    "titre_fr": "Les enfants au centre des célébrations des 80 ans de l'UNICEF",
     "theme": "",
     "theme_origine": "modele",
     "theme_v": 3,
     "importance": "normale",
     "une": false,
-    "en_clair": "L'UNICEF a célébré son 80e anniversaire en donnant la parole aux enfants. Cet événement rappelle l'importance de protéger les droits des enfants dans le monde.",
+    "en_clair": "L'UNICEF a mis les enfants au centre de son 80e anniversaire, avec des questions sur l'accès à l'école et à la nourriture. L'organisation a souligné que les enfants souffrent de guerres qu'ils ne peuvent arrêter.",
     "matiere_modele": "international",
-    "coherence": "45f98dddabfd",
+    "coherence": "ca04d8c52f4c",
     "climat_ia": true,
     "climat": {
-     "sens": "on",
+     "sens": "off",
      "facteur": "avis du modèle",
      "importance": 8
     }
+   },
+   {
+    "id": "fin-du-on-prem-atlassian-comment-les-dsi-fran-aises-preparen",
+    "titre": "Fin du on-prem Atlassian : comment les DSI françaises préparent la sortie avec l’open source",
+    "domaine": "sciences-environnement",
+    "score": 68.3,
+    "medias": [
+     "Ploum.net",
+     "ZDNet France"
+    ],
+    "liens": [
+     {
+      "source": "ZDNet France",
+      "url": "https://www.zdnet.fr/actualites/fin-du-on-prem-atlassian-comment-les-dsi-francaises-preparent-la-sortie-avec-lopen-source-510082.htm#xtor=RSS-1",
+      "titre": "Fin du on-prem Atlassian : comment les DSI françaises préparent la sortie avec l’open source"
+     }
+    ],
+    "extraits": [
+     "L’éditeur Atlassian a prévenu : l’on-premise s’arrêtera en 2029. Pour se libérer de leur dépendance, les entreprises, dont le Cigref et le Tosit, préparent leur migration sur l’open source en collaboration avec OpenProje"
+    ],
+    "contexte": "",
+    "recent": "2026-12-14T04:12:36+00:00",
+    "date": "2026-12-14",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait"
+    },
+    "note": 1,
+    "image": "https://www.zdnet.fr/wp-content/uploads/zdnet/2026/12/open-source_classeur.jpg",
+    "image_source": "ZDNet France",
+    "importance": "normale",
+    "une": false,
+    "titre_fr": "Les DSI françaises préparent la migration vers l'open source après la fin de l'offre d'Atlassian",
+    "en_clair": "L'éditeur Atlassian a annoncé l'arrêt de ses solutions installées sur site en 2029. Des entreprises et groupes professionnels collaborent avec OpenProject pour anticiper cette transition.",
+    "matiere_modele": "tech-numerique",
+    "coherence": "4f50bb3f07bc",
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "importance": 8
+    },
+    "theme_v": 3,
+    "theme": "",
+    "theme_origine": "modele"
    },
    {
     "id": "beyond-marie-sk-odowska-curie-women-in-science-need-more-tha",
@@ -1464,69 +1688,114 @@
      "raison": "fait"
     },
     "note": 2,
+    "titre_fr": "Les femmes dans les sciences ont besoin de plus d'un modèle, au-delà de Marie Curie",
+    "theme": "",
+    "theme_origine": "modele",
+    "theme_v": 3,
     "importance": "normale",
     "une": false,
-    "titre_fr": "Les femmes en science ont besoin de plus qu'un seul modèle comme Marie Curie",
-    "en_clair": "Un article souligne que les femmes en science ne peuvent pas se contenter d'un seul modèle comme Marie Curie. Cela montre qu'il faut davantage de visibilité pour encourager les vocations scientifiques féminines.",
+    "en_clair": "Selon un article, les femmes dans les sciences ne peuvent pas se contenter d'un seul modèle comme Marie Skłodowska-Curie.",
     "matiere_modele": "sciences-environnement",
-    "coherence": "3e9c543ddd32",
+    "coherence": "6eb376868aab",
     "climat_ia": true,
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
      "importance": 8
     },
-    "theme_v": 3,
-    "theme": "",
-    "theme_origine": "modele",
     "image": "https://media.nature.com/lw1200/magazine-assets/d41586-026-03458-5/d41586-026-03458-5_53997390.jpg",
     "image_source": "Nature"
    },
    {
-    "id": "italy-japan-160-years-of-relations-over-300-events-in-2026",
-    "titre": "Italy-Japan: ‘160 Years of Relations,’ Over 300 Events in 2026",
-    "domaine": "international",
-    "score": 68.3,
+    "id": "presidentielle-2027-qui-sont-les-principaux-candidats-deja-d",
+    "titre": "Présidentielle 2027 : qui sont les principaux candidats déjà déclarés ?",
+    "domaine": "politique-institutions",
+    "score": 67.7,
     "medias": [
-     "ANSA",
-     "The Diplomat"
+     "Arrêt sur images",
+     "France 24",
+     "Le Monde",
+     "Toute l'Europe"
+    ],
+    "liens": [],
+    "extraits": [],
+    "contexte": "",
+    "recent": "2026-12-14T15:44:39+00:00",
+    "date": "2026-12-14",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait",
+     "ref_ecartee": "Présidentielle 2027 : qui affrontera le RN au second tour — ou le RN sera-t-il écarté ?"
+    },
+    "note": 5,
+    "importance": "haute",
+    "une": false,
+    "titre_fr": "Plusieurs candidats se sont déjà déclarés pour la présidentielle de 2027",
+    "en_clair": null,
+    "matiere_modele": "politique-institutions",
+    "incoherent": "Aucun des deux articles ne traite de la liste des candidats déclarés pour 2027 : l'article 1 est une tribune sur la neutralité climatique et l'article 2 traite d'un déplacement de campagne en Outre-me",
+    "theme_v": 3,
+    "theme": "Présidentielle 2027",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "royaume-uni-des-parlementaires-demandent-de-revoir-en-urgenc",
+    "titre": "Royaume-Uni : des parlementaires demandent de revoir en urgence la sécurité du prince Harry",
+    "domaine": "international",
+    "score": 66.7,
+    "medias": [
+     "BBC",
+     "La Libre",
+     "South China Morning Post",
+     "Washington Post"
     ],
     "liens": [
      {
-      "source": "ANSA (Italie, en anglais)",
-      "url": "https://www.ansa.it/english/news/news_from_embassies/2026/12/13/italy-japan-160-years-of-relations-over-300-events-in-2026_e335a107-363c-4a1f-b0ff-d55c7f861369.html",
-      "titre": "Italy-Japan: ‘160 Years of Relations,’ Over 300 Events in 2026"
+      "source": "BBC News",
+      "url": "https://www.bbc.co.uk/news/articles/cm1j645ed4z0o?at_medium=RSS&at_campaign=rss",
+      "titre": "MPs urge home secretary to 'urgently review' Prince Harry's family security"
+     },
+     {
+      "source": "Washington Post",
+      "url": "https://www.washingtonpost.com/world/2026/12/14/uk-lawmakers-urge-review-prince-harrys-security-british-media-report/",
+      "titre": "U.K. lawmakers urge review of Prince Harry’s security, British media report"
+     },
+     {
+      "source": "South China Morning Post",
+      "url": "https://www.scmp.com/news/world/europe/article/3378057/uk-lawmakers-urge-review-after-prince-harry-denied-state-funded-security",
+      "titre": "UK lawmakers urge review after Prince Harry denied state-funded security"
      }
     ],
     "extraits": [
-     "(ANSA) - TOKYO, 13 DIC - Over 300 events across the archipelago, more than four million people reached, and bilateral relations elevated to a Special Strategic Partnership. These are the figures for a year considered a t",
-     "Attention has been focused on the snubs the Japanese PM endured; there may be more to the story."
+     "The group argue the Duke of Sussex's protection should be considered as he is \"one of the most recognisable people in the world\".",
+     "In a letter, the lawmakers described Harry as “one of the most recognisable people in the world” and raised concerns about his safety, British reports said.",
+     "A group of UK lawmakers urged the interior minister on Monday to “personally and urgently” review security for Prince Harry and his wife Meghan after they were denied state-funded police protection. The couple, known for"
     ],
     "contexte": "",
-    "recent": "2026-12-14T08:29:00+09:00",
+    "recent": "2026-12-14T16:56:13+00:00",
     "date": "2026-12-14",
     "couverture": {
      "etat": "non",
      "raison": "stock"
     },
     "note": 1,
-    "image": "https://www.ansa.it/webimages/img_457x/2026/12/13/6a40265c7d5b45822022213b75bde77f.jpg",
-    "image_source": "ANSA (Italie, en anglais)",
-    "titre_fr": "Italie et Japon célèbrent 160 ans de relations avec plus de 300 événements en 2026",
-    "theme": "",
-    "theme_origine": "modele",
-    "theme_v": 3,
+    "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/2818/live/8f5ae6c0-f7b0-11f1-a177-cdd300155b36.jpg",
+    "image_source": "BBC News",
     "importance": "normale",
     "une": false,
-    "en_clair": "L'Italie et le Japon organisent plus de 300 événements pour marquer 160 ans de relations bilatérales. Cette programmation dense souligne l'importance du partenariat stratégique entre les deux pays.",
+    "titre_fr": "Des députés britanniques demandent une révision urgente de la sécurité du prince Harry",
+    "en_clair": "Un groupe de parlementaires a écrit au ministre de l'Intérieur pour qu'il examine personnellement la protection du prince Harry. Ils estiment que sa notoriété mondiale justifie une sécurité financée par l'État.",
     "matiere_modele": "international",
-    "coherence": "d6faafea2347",
+    "coherence": "63e3fe54d12d",
     "climat_ia": true,
     "climat": {
-     "sens": "on",
+     "sens": "off",
      "facteur": "avis du modèle",
-     "importance": 8
-    }
+     "importance": 16
+    },
+    "theme_v": 3,
+    "theme": "",
+    "theme_origine": "modele"
    },
    {
     "id": "paul-martin-canadian-prime-minister-in-the-2000s-dies-at-88",
@@ -1571,20 +1840,433 @@
     "note": 2,
     "image": "https://i.guim.co.uk/img/media/dea255f9f9656077c1466126d5cc16183c6ac478/0_28_2200_1759/master/2200.jpg?width=140&quality=85&auto=format&fit=max&s=c448753fb04b1b68609929b694697e67",
     "image_source": "The Guardian",
-    "importance": "normale",
-    "une": false,
     "titre_fr": "Paul Martin, ancien Premier ministre canadien des années 2000, est mort à 88 ans",
     "en_clair": "Paul Martin, qui fut Premier ministre du Canada de 2003 à 2006, est décédé à l'âge de 88 ans. Il restera comme l'un des artisans de la création du G20.",
     "matiere_modele": "international",
+    "theme_origine": "modele",
+    "theme": "",
+    "theme_v": 3,
+    "importance": "normale",
+    "une": false,
     "coherence": "fb64c1de89bc",
     "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
      "importance": 16
+    }
+   },
+   {
+    "id": "burnham-will-confront-putin-at-g20-and-risk-showdown-with-tr",
+    "titre": "Burnham will confront Putin at G20 and risk showdown with Trump",
+    "domaine": "international",
+    "score": 66.3,
+    "medias": [
+     "Euronews",
+     "Hindustan Times",
+     "Japan Times",
+     "The Globe and Mail",
+     "The Hindu"
+    ],
+    "liens": [
+     {
+      "source": "Japan Times",
+      "url": "https://www.japantimes.co.jp/news/2026/12/14/world/politics/burnham-putin-g20-trump/",
+      "titre": "Burnham will confront Putin at G20 and risk showdown with Trump"
+     }
+    ],
+    "extraits": [
+     "Trump also announced that Putin would be joining the upcoming G20 leaders’ summit in Miami via Zoom.",
+     "The U.K. prime minister is less concerned than his predecessor about upsetting the U.S. president.",
+     "The ceasefire announcement came as Ukrainian President Volodymyr Zelensky condemned insane Russian strikes on two buses in the southern city of Zaporizhzhia on Friday that killed at least 25 people"
+    ],
+    "contexte": "Le 14 décembre 2026, le Premier ministre britannique Andy Burnham annonce qu'il confrontera Vladimir Poutine lors du G20 de Miami, refusant de quitter la salle. Donald Trump a invité Poutine à participer par Zoom.",
+    "recent": "2026-12-14T22:12:23+05:30",
+    "date": "2026-12-14",
+    "couverture": {
+     "etat": "file",
+     "date": null,
+     "titre": "Burnham au G20 : peut-il isoler Poutine sur l'Ukraine ?"
+    },
+    "note": 4,
+    "image": "https://www.japantimes.co.jp/japantimes/uploads/images/2026/12/14/thumbs/400x400/579031.jpg",
+    "image_source": "Japan Times",
+    "importance": "haute",
+    "une": false,
+    "titre_fr": "Le Premier ministre britannique va confronter Poutine au G20",
+    "en_clair": "Le Premier ministre britannique Burnham va confronter Vladimir Poutine au G20, au risque d'une confrontation avec Donald Trump. Trump a annoncé que Poutine participerait au sommet via Zoom.",
+    "matiere_modele": "international",
+    "coherence": "216e144fbae4",
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "importance": 20
+    },
+    "theme_v": 3,
+    "theme": "Ukraine et Russie",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "russia-confirms-three-christmas-and-new-year-ceasefires-in-u",
+    "titre": "Russia confirms three Christmas and New Year ceasefires in Ukraine",
+    "domaine": "international",
+    "score": 66.3,
+    "medias": [
+     "Deutsche Welle",
+     "Hindustan Times",
+     "Kyiv Independent",
+     "Straits Times",
+     "The Globe and Mail"
+    ],
+    "liens": [
+     {
+      "source": "Deutsche Welle",
+      "url": "https://www.dw.com/en/russia-confirms-three-christmas-and-new-year-ceasefires-in-ukraine/a-80222328?maca=en-rss-en-all-1573-rdf",
+      "titre": "Russia confirms three Christmas and New Year ceasefires in Ukraine"
+     },
+     {
+      "source": "Straits Times",
+      "url": "https://www.straitstimes.com/world/europe/russia-says-it-will-observe-ukraine-ceasefire-for-western-christmas-on-december-24-25",
+      "titre": "Russia says it will observe Ukraine ceasefire for Western Christmas on December 24-25"
+     },
+     {
+      "source": "Kyiv Independent",
+      "url": "https://kyivindependent.com/russia-confirms-ceasefire-for-christmas-new-year-holidays/",
+      "titre": "Russia confirms ceasefire for Christmas, New Year holidays"
+     }
+    ],
+    "extraits": [
+     "Russia's military has said it will pause its invasion of Ukraine during the Christmas and New Year holidays. Moscow's campaign is approaching its fifth year, with no end in sight as it flounders on the battlefield.",
+     "MOSCOW, Dec 14 - Russia's Defence Ministry said on Monday that it would observe a ceasefire with Ukraine from 00:01 Moscow time on December 24 to 00:01 on December 26, to coincide with Western Christmas.",
+     "The ceasefire is set to take effect during both the Catholic and Orthodox Christmas holidays, according to Russia's Defense Ministry."
+    ],
+    "contexte": "Le 14 décembre 2026, la Russie confirme trois cessez-le-feu en Ukraine : pour Noël catholique (24-25 décembre), le Nouvel An (31 décembre-2 janvier) et Noël orthodoxe (6-8 janvier).",
+    "recent": "2026-12-14T16:26:00+00:00",
+    "date": "2026-12-14",
+    "couverture": {
+     "etat": "file",
+     "date": null,
+     "titre": "Poutine accepte des trêves en Ukraine pour les fêtes : une paix durable ou une simple pause ?"
+    },
+    "note": 5,
+    "image": "https://assets.kyivindependent.com/content/images/2026/11/GettyImages-2301882971_20261104-172111.jpg",
+    "image_source": "Kyiv Independent",
+    "importance": "haute",
+    "une": false,
+    "titre_fr": "La Russie confirme des trêves de Noël et du Nouvel An en Ukraine",
+    "en_clair": "Moscou a annoncé une pause dans les combats du 24 au 26 décembre pour le Noël occidental. Cette trêve intervient alors que le conflit approche de sa cinquième année sans issue.",
+    "matiere_modele": "international",
+    "coherence": "11e767957cda",
+    "climat_ia": true,
+    "climat": {
+     "sens": "on",
+     "facteur": "avis du modèle",
+     "importance": 20
+    },
+    "theme_v": 3,
+    "theme": "Ukraine et Russie",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "race-to-find-survivors-as-dozens-feared-trapped-in-india-coa",
+    "titre": "Race to find survivors as dozens feared trapped in India coal mine",
+    "domaine": "international",
+    "score": 66.3,
+    "medias": [
+     "Al Jazeera",
+     "BBC",
+     "Daily Maverick",
+     "Deutsche Welle",
+     "New York Times"
+    ],
+    "liens": [
+     {
+      "source": "BBC World",
+      "url": "https://www.bbc.co.uk/news/articles/c32l5875vrpqo?at_medium=RSS&at_campaign=rss",
+      "titre": "Race to find survivors as dozens feared trapped in India coal mine"
+     },
+     {
+      "source": "New York Times",
+      "url": "https://www.nytimes.com/2026/12/14/world/asia/india-coal-mine-explosion.html",
+      "titre": "Dozens of Miners Missing After Deadly Blast in India"
+     },
+     {
+      "source": "Al Jazeera",
+      "url": "https://www.aljazeera.com/news/2026/12/14/indias-latest-coal-tragedy-why-do-its-miners-keep-getting-trapped?traffic_source=rss",
+      "titre": "India’s latest coal tragedy: Why do its miners keep getting trapped?"
+     }
+    ],
+    "extraits": [
+     "More than 50 workers are feared trapped underground after an explosion at a coal mine in West Bengal.",
+     "Carbon monoxide levels have prevented rescuers from reaching workers trapped underground after an explosion, officials said.",
+     "Relatives gather near the coal mine as anger and anxiety grow with no contact 24 hours after the explosion."
+    ],
+    "contexte": "",
+    "recent": "2026-12-14T13:59:25+00:00",
+    "date": "2026-12-14",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait"
+    },
+    "note": 2,
+    "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/1336/live/6afb3cb0-f78f-11f1-9763-ff4dc6fa8c92.jpg",
+    "image_source": "BBC World",
+    "titre_fr": "Course contre la montre pour retrouver des mineurs piégés en Inde",
+    "theme": "",
+    "theme_origine": "modele",
+    "theme_v": 3,
+    "importance": "normale",
+    "une": false,
+    "en_clair": "Plus de 50 travailleurs sont piégés après une explosion dans une mine de charbon au Bengale-Occidental. Les secours sont entravés par des niveaux élevés de monoxyde de carbone.",
+    "matiere_modele": "international",
+    "coherence": "14b81f68569c",
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "importance": 20
+    }
+   },
+   {
+    "id": "l-europe-du-nord-met-un-coup-de-frein-sur-les-data-centers",
+    "titre": "L’Europe du Nord met un coup de frein sur les data centers",
+    "domaine": "sciences-environnement",
+    "score": 65.8,
+    "medias": [
+     "Le Monde",
+     "Ouest-France"
+    ],
+    "liens": [
+     {
+      "source": "Le Monde",
+      "url": "https://www.lemonde.fr/economie/article/2026/12/12/l-europe-du-nord-met-un-coup-de-frein-sur-les-data-centers_6821125_3234.html",
+      "titre": "L’Europe du Nord met un coup de frein sur les data centers"
+     }
+    ],
+    "extraits": [
+     "Pour justifier les moratoires et les restrictions mises en place, les autorités des pays nordiques évoquent la nécessité de garantir la stabilité du réseau électrique, ainsi que l’intérêt stratégique de ces infrastructur"
+    ],
+    "contexte": "Le 14 décembre 2026, plusieurs pays d'Europe du Nord (Suède, Norvège, Finlande, Danemark) mettent en place des moratoires ou restrictions sur les nouveaux data centers, justifiés par la nécessité de garantir la stabilité du réseau électrique et l'intérêt…",
+    "recent": "2026-12-14T16:44:43+00:00",
+    "date": "2026-12-14",
+    "couverture": {
+     "etat": "non",
+     "raison": "theme"
+    },
+    "note": 3,
+    "image": "https://img.lemde.fr/2026/12/11/746/0/8640/4320/644/322/60/0/db26261_upload-1-4tfyoxybgrlw-2026-11-07t145925z-1945229862-rc21joar54s1-rtrmadp-3-ai-europe-datacenters.JPG",
+    "image_source": "Le Monde",
+    "importance": "normale",
+    "une": false,
+    "titre_fr": "Les pays nordiques freinent l'implantation de data centers",
+    "en_clair": "Les autorités nordiques imposent des moratoires et restrictions sur les centres de données. Elles justifient ces mesures par la nécessité de protéger la stabilité du réseau électrique.",
+    "matiere_modele": "tech-numerique",
+    "coherence": "296e531c53d0",
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "importance": 8
+    },
+    "theme_v": 3,
+    "theme": "Énergie et nucléaire",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "bagayoko-fedorova-cnews-sommee-de-payer-la-plus-importante-a",
+    "titre": "Bagayoko, Fedorova... : CNews sommée de payer la plus importante amende de son histoire",
+    "domaine": "politique-institutions",
+    "score": 65.8,
+    "medias": [
+     "Le Nouvel Obs",
+     "Liens en vrac de Sebsauvage"
+    ],
+    "liens": [
+     {
+      "source": "Le Nouvel Obs",
+      "url": "https://www.nouvelobs.com/medias/20261214.OBS229614/bally-bagayoko-xenia-fedorova-cnews-sommee-de-payer-la-plus-importante-amende-de-son-histoire.html",
+      "titre": "Bagayoko, Fedorova... : CNews sommée de payer la plus importante amende de son histoire"
+     }
+    ],
+    "extraits": [
+     "La chaîne d’extrême droite a été mise à l’amende par le gendarme de l’audiovisuel pour des manquements concernant Xenia Fedorova, ou encore des propos de Michel Onfray concernant Bally Bagayoko",
+     "CNews, la chaîne qui n'est pas honnête, qui incite à la haine et à la discrimination. (C'est dans le jugement.) Bonnes nouvelles, même si j'imagine que pour Bolloré ces amendes c'est rien du tout, et qu'il va lutter pour"
+    ],
+    "contexte": "Le 14 décembre 2026, l'Arcom inflige à CNews la plus importante amende de son histoire, pour des manquements liés à des propos tenus sur Xenia Fedorova et Michel Onfray concernant Bally Bagayoko. Le montant exact n'est pas précisé dans les articles.",
+    "recent": "2026-12-14T17:26:13+01:00",
+    "date": "2026-12-14",
+    "couverture": {
+     "etat": "non",
+     "raison": "stock"
+    },
+    "note": 3,
+    "image": "https://focus.nouvelobs.com/2025/12/17/0/0/6000/4000/0/0/60/0/f2e5fc0_upload-1-xjajg3drgzek-080-hl-jmbarrere-2959891.jpg",
+    "image_source": "Le Nouvel Obs",
+    "importance": "normale",
+    "une": false,
+    "titre_fr": "CNews condamnée à la plus lourde amende de son histoire",
+    "en_clair": "Le gendarme de l'audiovisuel a infligé à CNews la plus importante amende de son histoire. La chaîne est sanctionnée pour des manquements concernant Xenia Fedorova et des propos de Michel Onfray sur Bally Bagayoko.",
+    "matiere_modele": "culture-divertissement",
+    "coherence": "a80d2afcac74",
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "importance": 8
     },
     "theme_v": 3,
     "theme": "",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "fries-coffins-cars-a-second-china-shock-alarms-europe",
+    "titre": "Fries, Coffins, Cars: A Second ‘China Shock’ Alarms Europe",
+    "domaine": "economie-entreprises",
+    "score": 65.8,
+    "medias": [
+     "Foreign Policy",
+     "New York Times"
+    ],
+    "liens": [
+     {
+      "source": "New York Times",
+      "url": "https://www.nytimes.com/2026/12/14/world/europe/europe-china-shock-fries-coffins-cars.html",
+      "titre": "Fries, Coffins, Cars: A Second ‘China Shock’ Alarms Europe"
+     },
+     {
+      "source": "Foreign Policy",
+      "url": "https://foreignpolicy.com/2026/12/14/europe-germany-china-shock-eu-economy-electric-cars-quotas-trade/",
+      "titre": "Europe’s ‘China Shock’ Is Really a German Malaise"
+     }
+    ],
+    "extraits": [
+     "As China bites into European industry, Brussels is racing to keep the continent in business.",
+     "An economy betting the house on cars isn’t ready to compete in future markets."
+    ],
+    "contexte": "Le 14 décembre 2026, le New York Times et Foreign Policy alertent sur un second 'China shock' : la Chine conquiert des parts de marché en Europe dans l'automobile, l'agroalimentaire (frites) et les biens d'équipement (cercueils).",
+    "recent": "2026-12-14T15:26:24+00:00",
+    "date": "2026-12-14",
+    "couverture": {
+     "etat": "prevu",
+     "date": "2026-12-17",
+     "titre": "L'Europe peut-elle résister au second choc chinois sur son industrie ?"
+    },
+    "note": 4,
+    "image": "https://static01.nyt.com/images/2026/12/11/multimedia/11int-europe-china-01-qtwc/11int-europe-china-01-qtwc-mediumSquareAt3X.jpg",
+    "image_source": "New York Times",
+    "importance": "haute",
+    "une": false,
+    "titre_fr": "L'Europe s'inquiète d'un nouveau choc chinois sur son industrie",
+    "en_clair": "La concurrence chinoise inquiète l'industrie européenne, notamment automobile. Bruxelles tente de maintenir la compétitivité du continent face à cette menace.",
+    "matiere_modele": "economie-entreprises",
+    "coherence": "7627d9ce25ec",
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "importance": 8
+    },
+    "theme_v": 3,
+    "theme": "",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "all-l-arcom-votre-boussole-ne-pointe-plus-le-nord",
+    "titre": "Allô, l’Arcom ? Votre boussole ne pointe plus le nord !",
+    "domaine": "politique-institutions",
+    "score": 65.8,
+    "medias": [
+     "Arrêt sur images",
+     "Politis"
+    ],
+    "liens": [
+     {
+      "source": "Politis",
+      "url": "https://www.politis.fr/api/proxy/?articleID=538461",
+      "titre": "Allô, l’Arcom ? Votre boussole ne pointe plus le nord !"
+     },
+     {
+      "source": "Arrêt sur images",
+      "url": "https://www.arretsurimages.net/chroniques/sur-le-gril/allo-larcom-votre-boussole-ne-pointe-plus-le-nord",
+      "titre": "Allô l'Arcom, votre boussole ne pointe plus le nord !"
+     }
+    ],
+    "extraits": [
+     "L‘Autorité de régulation de la communication audiovisuelle et numérique a annoncé que ses règles sur le pluralisme s’appliqueraient désormais à certain·es créateur·ices de contenus. En voulant faire appliquer des règles",
+     "Tous les samedis, l'édito médias envoyé dans notre newsletter hebdomadaire gratuite, Aux petits oignons : abonnez-vous !"
+    ],
+    "contexte": "",
+    "recent": "2026-12-14T15:19:54+00:00",
+    "date": "2026-12-14",
+    "couverture": {
+     "etat": "non",
+     "raison": "stock"
+    },
+    "note": 2,
+    "image": "https://www.politis.fr/wp-content/uploads/2026/12/1000100513-383x257.jpg",
+    "image_source": "Politis",
+    "importance": "normale",
+    "une": false,
+    "titre_fr": "L'Arcom étend ses règles de pluralisme aux créateurs de contenus",
+    "en_clair": "L'autorité de régulation audiovisuelle applique désormais ses règles de pluralisme à certains créateurs de contenus. Cela élargit le champ de son contrôle sur les médias en ligne.",
+    "matiere_modele": "politique-institutions",
+    "coherence": "2e5f0eb63d83",
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "importance": 8
+    },
+    "theme_v": 3,
+    "theme": "Régulation des réseaux sociaux",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "netflix-prepare-une-serie-de-science-fiction-qui-reprend-l-i",
+    "titre": "Netflix prépare une série de science-fiction qui reprend l'idée la plus sombre de Dune et qui s'annonce grandiose",
+    "domaine": "culture-divertissement",
+    "score": 65.8,
+    "medias": [
+     "Allociné",
+     "The Conversation"
+    ],
+    "liens": [
+     {
+      "source": "Allociné",
+      "url": "https://www.allocine.fr/article/fichearticle_gen_carticle=1000237120.html",
+      "titre": "Netflix prépare une série de science-fiction qui reprend l'idée la plus sombre de Dune et qui s'annonce grandiose"
+     }
+    ],
+    "extraits": [
+     "C'est un projet d'envergure que prépare Netflix. La plateforme est en cours de tournage d'une série de science-fiction, qui n'est pas sans rappeler \"Dune\".",
+     "Le roman de Frank Herbert et son adaptation au cinéma en font l’œuvre la plus emblématique de l’orientalisme en science-fiction, même s’il est aussi ancré dans l’anticolonialisme."
+    ],
+    "contexte": "",
+    "recent": "2026-12-14T15:50:12+01:00",
+    "date": "2026-12-14",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait"
+    },
+    "note": 1,
+    "image": "https://fr.web.img3.acsta.net/img/75/d0/75d03ed1477a5198295cee9444eb5283.jpg",
+    "image_source": "Allociné",
+    "importance": "normale",
+    "une": false,
+    "domaine_revu": true,
+    "titre_fr": "Netflix tourne une série de science-fiction inspirée de Dune",
+    "en_clair": "Netflix prépare une série de science-fiction qui reprend l'idée la plus sombre de Dune. Le projet s'annonce grandiose et rappelle l'univers du roman.",
+    "matiere_modele": "culture-divertissement",
+    "coherence": "0947c7930ae0",
+    "climat_ia": true,
+    "climat": {
+     "sens": "on",
+     "facteur": "avis du modèle",
+     "importance": 8
+    },
+    "theme_v": 3,
+    "theme": "Cinéma et séries",
     "theme_origine": "modele"
    },
    {
@@ -1605,7 +2287,7 @@
     ],
     "extraits": [
      "Alors que la fin de l’année approche, l’heure est à la fête, mais aussi aux bilans. Nous vous proposons de réaliser un classement des œuvres parues cette année qui vous ont le plus marqué.",
-     "Le service cinéma de “Télérama” a dévoilé son traditionnel top de fin d’année. Et vous, quel est le film que vous avez adoré cette année au cinéma ? À vous de choisir en votant parmi notre liste de soixante-cinq longs mé"
+     "Le service Cinéma de “Télérama” a dévoilé son traditionnel top de fin d’année. Et vous, quel est le film que vous avez adoré cette année au cinéma ? À vous de choisir en votant parmi notre liste de soixante-cinq longs mé"
     ],
     "contexte": "",
     "recent": "2026-12-14T11:03:29+01:00",
@@ -1617,21 +2299,67 @@
     "note": 1,
     "image": "https://img.lemde.fr/2026/12/08/250/0/3000/1500/644/322/60/0/d22459c_upload-1-8qjm98dufpqz-vote-ge-ne-ral-1.jpg",
     "image_source": "Le Monde",
+    "titre_fr": "Lecteurs du Monde : votez pour vos œuvres préférées de 2026",
+    "domaine_revu": true,
+    "theme": "Cinéma et séries",
+    "theme_origine": "modele",
+    "theme_v": 3,
     "importance": "normale",
     "une": false,
-    "domaine_revu": true,
-    "titre_fr": "Le Monde invite ses lecteurs à voter pour leurs œuvres préférées de 2026",
-    "en_clair": "Le journal Le Monde propose à ses lecteurs de voter pour leurs romans, films et jeux vidéo favoris de l'année. Ce vote permet de connaître les goûts du public et de faire un bilan culturel.",
+    "en_clair": "Le Monde propose à ses lecteurs de voter pour leurs romans, films et jeux vidéo préférés de l'année. Ce classement participatif permet de mettre en avant les œuvres marquantes de 2026.",
     "matiere_modele": "culture-divertissement",
-    "coherence": "d77a555ef587",
+    "coherence": "10fed98a7dcf",
     "climat_ia": true,
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
      "importance": 8
+    }
+   },
+   {
+    "id": "privately-held-start-ups-like-openai-are-making-investors-ri",
+    "titre": "Privately Held Start-Ups Like OpenAI Are Making Investors Rich. Few Can Participate.",
+    "domaine": "economie-entreprises",
+    "score": 65.8,
+    "medias": [
+     "New York Times",
+     "OpenAI News"
+    ],
+    "liens": [
+     {
+      "source": "New York Times",
+      "url": "https://www.nytimes.com/2026/12/14/technology/private-market-start-up-ipo.html",
+      "titre": "Privately Held Start-Ups Like OpenAI Are Making Investors Rich. Few Can Participate."
+     }
+    ],
+    "extraits": [
+     "Privately held start-ups have matured into a major investment arena with trillion-dollar companies like OpenAI. But only the wealthy can access them.",
+     "OpenAI and AWS are expanding their partnership to help enterprises strengthen cyber defenses and bring AI into production."
+    ],
+    "contexte": "",
+    "recent": "2026-12-14T10:01:39+00:00",
+    "date": "2026-12-14",
+    "couverture": {
+     "etat": "non",
+     "raison": "stock"
+    },
+    "note": 2,
+    "image": "https://static01.nyt.com/images/2026/12/04/business/00private-markets/00private-markets-mediumSquareAt3X.png",
+    "image_source": "New York Times",
+    "importance": "normale",
+    "une": false,
+    "titre_fr": "Les start-up privées comme OpenAI enrichissent surtout les investisseurs fortunés",
+    "en_clair": "Les start-up privées, dont certaines valent des milliers de milliards, génèrent des profits pour leurs investisseurs. Mais seuls les plus riches peuvent y participer, limitant l'accès à ces marchés.",
+    "matiere_modele": "economie-entreprises",
+    "coherence": "088d8c271c98",
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "importance": 8
     },
     "theme_v": 3,
-    "theme": "Cinéma et séries",
+    "theme": "Intelligence artificielle",
     "theme_origine": "modele"
    },
    {
@@ -1648,6 +2376,11 @@
       "source": "Business Insider",
       "url": "https://www.businessinsider.com/ai-encryption-cybersecurity-quantum-computing-cryptography-nsa-interview-2026-12",
       "titre": "Have you asked your bank about post-quantum security? Maybe you should, a cryptography pioneer says"
+     },
+     {
+      "source": "Schneier on Security",
+      "url": "https://www.schneier.com/blog/archives/2026/12/nsa-urging-transition-to-post-quantum-cryptography.html",
+      "titre": "NSA Urging Rapid Transition to Post-Quantum Cryptography"
      }
     ],
     "extraits": [
@@ -1665,72 +2398,104 @@
     "note": 4,
     "image": "https://i.insider.com/6b1c5f3eefeedefff8b7bd4a?format=jpeg",
     "image_source": "Business Insider",
-    "importance": "haute",
-    "une": false,
-    "titre_fr": "Un pionnier de la cryptographie conseille d'interroger sa banque sur la sécurité post-quantique",
-    "en_clair": "Un expert en cryptographie recommande de se renseigner auprès de sa banque sur la sécurité face aux futurs ordinateurs quantiques. Cette question devient cruciale pour protéger les données financières.",
-    "matiere_modele": "tech-numerique",
-    "coherence": "3bce97ebb0e9",
-    "climat_ia": true,
-    "climat": {
-     "sens": "off",
-     "facteur": "avis du modèle",
-     "importance": 8
-    },
-    "theme_v": 3,
-    "theme": "",
-    "theme_origine": "modele"
-   },
-   {
-    "id": "ce-qu-il-faut-retenir-de-l-actualite-du-week-end-des-12-et-1",
-    "titre": "Ce qu’il faut retenir de l’actualité du week-end des 12 et 13 décembre",
-    "domaine": "politique-institutions",
-    "score": 65.8,
-    "medias": [
-     "Le Monde",
-     "Libération"
-    ],
-    "liens": [
-     {
-      "source": "Le Monde",
-      "url": "https://www.lemonde.fr/les-decodeurs/article/2026/12/13/ce-qu-il-faut-retenir-de-l-actualite-du-week-end-des-12-et-13-decembre_6821399_4355770.html",
-      "titre": "Ce qu’il faut retenir de l’actualité du week-end des 12 et 13 décembre"
-     },
-     {
-      "source": "Libération",
-      "url": "https://www.liberation.fr/international/europe/explosion-en-serbie-alliance-ecolos-melenchon-le-pen-a-mayotte-lactu-de-ce-week-end-des-12-et-13-decembre-20261213_75UB76GRPBBE5GFTOZAQHFXURA/",
-      "titre": "Explosion en Serbie, alliance écolos-Mélenchon, Le Pen à Mayotte… L’actu de ce week-end des 12 et 13 décembre"
-     }
-    ],
-    "extraits": [
-     "Vous n’avez pas suivi l’actualité ces derniers jours ? Voici ce qu’il s’est passé pendant ces dernières quarante-huit heures.",
-     "La rédaction de «Libération» récapitule les principales actualités du week-end."
-    ],
-    "contexte": "",
-    "recent": "2026-12-13T17:18:29+00:00",
-    "date": "2026-12-13",
-    "couverture": {
-     "etat": "non",
-     "raison": "fait"
-    },
-    "note": 1,
-    "image": "https://img.lemde.fr/2026/12/13/310/0/3000/1500/644/322/60/0/26e458d_ftp-1-aas9qgaq5ona-afp-e2dg8t9.jpg",
-    "image_source": "Le Monde",
-    "titre_fr": "Ce qu'il faut retenir de l'actualité du week-end des 12 et 13 décembre",
+    "titre_fr": "Un pionnier de la cryptographie appelle à se préparer à la sécurité post-quantique",
     "theme": "",
     "theme_origine": "modele",
     "theme_v": 3,
-    "importance": "normale",
+    "importance": "haute",
     "une": false,
-    "coherence": "2099377a6802",
-    "en_clair": "Vous n’avez pas suivi l’actualité ces derniers jours ? Voici ce qu’il s’est passé pendant ces dernières quarante-huit heures.",
-    "resume_source": true,
+    "en_clair": "Un expert en cryptographie recommande d'interroger sa banque sur sa sécurité face aux futurs ordinateurs quantiques. Les autorités appellent les organisations à mettre à jour leur protection numérique.",
+    "matiere_modele": "tech-numerique",
+    "coherence": "3a8d185c906e",
     "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
      "importance": 8
     }
+   },
+   {
+    "id": "emmanuel-macron-dit-avoir-insiste-aupres-de-donald-trump-sur",
+    "titre": "Emmanuel Macron dit avoir insisté auprès de Donald Trump sur le \"soutien\" à l'Ukraine en amont du G20",
+    "domaine": "international",
+    "score": 65.5,
+    "medias": [
+     "BFM TV",
+     "France Info",
+     "Le Monde"
+    ],
+    "liens": [],
+    "extraits": [],
+    "contexte": "",
+    "recent": "2026-12-14T16:40:24+00:00",
+    "date": "2026-12-14",
+    "couverture": {
+     "etat": "non",
+     "raison": "stock"
+    },
+    "note": 3,
+    "importance": "normale",
+    "une": false,
+    "titre_fr": "Macron dit avoir insisté auprès de Trump sur le soutien à l'Ukraine avant le G20",
+    "en_clair": null,
+    "matiere_modele": "international",
+    "incoherent": "Les articles proposés sont des analyses de la politique de Donald Trump sur l'Ukraine et ne traitent pas des déclarations d'Emmanuel Macron.",
+    "theme_v": 3,
+    "theme": "Ukraine et Russie",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "a-gaza-dix-morts-dans-des-bombardements-israeliens-au-lendem",
+    "titre": "A Gaza, dix morts dans des bombardements israéliens, au lendemain de l’investiture de Gadi Eisenkot",
+    "domaine": "international",
+    "score": 65.5,
+    "medias": [
+     "Le Monde",
+     "Libération",
+     "The Conversation"
+    ],
+    "liens": [
+     {
+      "source": "Le Monde",
+      "url": "https://www.lemonde.fr/international/article/2026/12/13/l-ue-est-prete-a-relancer-les-relations-avec-israel-affirme-ursula-von-der-leyen-apres-l-investiture-de-gadi-eisenkot_6821408_3210.html",
+      "titre": "L’UE est « prête à relancer » les relations avec Israël, affirme Ursula von der Leyen, après l’investiture de Gadi Eisenkot"
+     },
+     {
+      "source": "Le Monde",
+      "url": "https://www.lemonde.fr/international/article/2026/12/11/a-gaza-huit-morts-dans-des-frappes-israeliennes-au-lendemain-de-l-investiture-de-gadi-eisenkot_6820749_3210.html",
+      "titre": "A Gaza, dix morts dans des bombardements israéliens, au lendemain de l’investiture de Gadi Eisenkot"
+     },
+     {
+      "source": "Libération",
+      "url": "https://www.liberation.fr/international/moyen-orient/en-israel-apres-la-victoire-deisenkot-lespoir-dune-reparation-20261213_HDDHBDWPLVCNPDOXBHULXCP5JY/",
+      "titre": "En Israël, après la victoire d’Eisenkot, l’espoir d’une réparation"
+     }
+    ],
+    "extraits": [
+     "Sous le mandat de Benyamin Nétanyahou, les relations entre les Vingt-Sept et Israël ont été mises à rude épreuve par la guerre à Gaza et la recrudescence des actes de violence commis par les colons en Cisjordanie.",
+     "Interrogée par l’Agence France-Presse, l’armée israélienne a affirmé avoir « visé un terroriste du Hamas » dans le nord du territoire palestinien ainsi que deux « combattants » plus au sud, sans préciser leur affiliation",
+     "Le Premier ministre, qui est parvenu à faire chuter Benyamin Nétanyahou jeudi 10 décembre, suscite beaucoup d’attentes dans une société fracturée. Une bouffée d’air, dont notre correspondante à Tel-Aviv mesure les effets"
+    ],
+    "contexte": "Gadi Eisenkot est investi Premier ministre d'Israël le 10 décembre 2026, remplaçant Benyamin Netanyahu. Le 13 décembre, des bombardements israéliens font 10 morts à Gaza. Eisenkot promet que le Hamas sera 'détruit ou désarmé' d'ici un an et demi.",
+    "recent": "2026-12-13T18:55:06+01:00",
+    "date": "2026-12-13",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait",
+     "ref_ecartee": "Le nouveau chef de la diplomatie israélienne peut-il changer la politique à Gaza ?"
+    },
+    "note": 4,
+    "image": "https://img.lemde.fr/2026/12/09/332/0/6000/3000/644/322/60/0/ea13d76_ftp-1-sl3731omeaje-2026-12-09t080921z-1894970895-rc284pazkux2-rtrmadp-3-eu-commission.JPG",
+    "image_source": "Le Monde",
+    "titre_fr": "Dix morts à Gaza dans des bombardements israéliens après l'investiture d'Eisenkot",
+    "theme": "Proche-Orient",
+    "theme_origine": "modele",
+    "theme_v": 3,
+    "incoherent": "Le titre et le résumé traitent de bombardements israéliens faisant dix morts à Gaza, alors que les articles proposés portent sur la démission de l'ambassadeur israélien, les premiers pas politiques de",
+    "importance": "haute",
+    "une": false,
+    "en_clair": "Des bombardements israéliens ont fait dix morts à Gaza, au lendemain de l'investiture du nouveau Premier ministre israélien. L'Union européenne se dit prête à relancer les relations avec Israël.",
+    "matiere_modele": "international"
    },
    {
     "id": "somalia-s-national-airline-takes-off-again-after-35-years-on",
@@ -1745,7 +2510,7 @@
     ],
     "liens": [
      {
-      "source": "BBC World",
+      "source": "BBC",
       "url": "https://www.bbc.co.uk/news/articles/cq39gmrkx92do?at_medium=RSS&at_campaign=rss",
       "titre": "Somalia's national airline takes off again after 35 years on the ground"
      },
@@ -1768,52 +2533,162 @@
     },
     "note": 3,
     "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/f5cc/live/7b4faba0-f771-11f1-808f-110ab1dd92db.jpg",
-    "image_source": "BBC World",
-    "importance": "normale",
-    "une": false,
+    "image_source": "BBC",
     "titre_fr": "La compagnie aérienne nationale somalienne redécolle après 35 ans d'arrêt",
     "en_clair": "La compagnie Somali Airlines a repris ses vols, 35 ans après le début de la guerre civile. Ce retour participe à la reconstruction des infrastructures de transport du pays.",
     "matiere_modele": "international",
+    "theme_origine": "modele",
+    "theme": "",
+    "theme_v": 3,
+    "importance": "normale",
+    "une": false,
     "coherence": "4f3c42463081",
     "climat_ia": true,
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
      "importance": 16
-    },
-    "theme_v": 3,
-    "theme": "",
-    "theme_origine": "modele"
+    }
    },
    {
-    "id": "en-direct-budget-2027-sebastien-lecornu-degaine-un-nouveau-49-3-sur-la-partie-de",
-    "titre": "EN DIRECT, budget 2027 : Sébastien Lecornu dégaine un nouveau 49.3 sur la partie « dépenses » du budget de la Sécurité sociale",
-    "domaine": "politique-institutions",
-    "score": 0.0,
-    "medias": [],
-    "liens": [],
-    "recent": "",
-    "date": "2026-12-14",
+    "id": "ia-l-indispensable-debat-sur-l-implantation-des-data-centers",
+    "titre": "IA : l’indispensable débat sur l’implantation des data centers",
+    "domaine": "sciences-environnement",
+    "score": 62.3,
+    "medias": [
+     "Le Monde",
+     "The Diplomat"
+    ],
+    "liens": [
+     {
+      "source": "Le Monde",
+      "url": "https://www.lemonde.fr/idees/article/2026/12/04/ia-l-indispensable-debat-sur-l-implantation-des-data-centers_6818216_3232.html",
+      "titre": "IA : l’indispensable débat sur l’implantation des data centers"
+     }
+    ],
+    "extraits": [
+     "Dans la course à l’intelligence artificielle, les géants de la tech sont peu loquaces sur les ressources nécessaires au fonctionnement des centres de données. Une opacité d’autant moins acceptable que les décisions d’imp"
+    ],
+    "contexte": "Le Monde publie un article le 14 décembre 2026 sur l'opacité des géants de la tech concernant les ressources nécessaires aux data centers d'IA. The Diplomat évoque un possible backlash aux États-Unis et une opportunité pour l'Inde.",
+    "recent": "2026-12-11T16:53:00+09:00",
+    "date": "2026-12-11",
     "couverture": {
-     "etat": "traite",
-     "date": "2026-09-13",
-     "titre": "Budget 2027 : le gouvernement Lecornu va-t-il tenir cet automne ?"
+     "etat": "non",
+     "raison": "theme"
     },
+    "note": 3,
+    "image": "https://img.lemde.fr/2026/12/02/481/0/5780/2890/644/322/60/0/7494368_ftp-1-xikyujjw6sle-afp-d98z6n7.jpg",
+    "image_source": "Le Monde",
     "importance": "normale",
     "une": false,
-    "titre_fr": "Budget 2027 : Sébastien Lecornu dégaine un nouveau 49.3 sur la partie dépenses de la Sécurité sociale",
-    "en_clair": "Sébastien Lecornu a utilisé un nouveau 49.3 sur la partie dépenses du budget de la Sécurité sociale pour 2027.",
-    "matiere_modele": "politique-institutions",
-    "coherence": "f9a864e7f4cb",
+    "titre_fr": "Débat nécessaire sur l'implantation des data centers pour l'IA",
+    "en_clair": "Les géants de la tech restent peu transparents sur les ressources nécessaires aux data centers pour l'intelligence artificielle. Cette opacité rend indispensable un débat public sur leur implantation.",
+    "matiere_modele": "sciences-environnement",
+    "coherence": "cc0defaeb2ce",
     "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
-     "importance": 0
+     "importance": 8
     },
     "theme_v": 3,
-    "theme": "Budget de la France",
+    "theme": "Intelligence artificielle",
     "theme_origine": "modele"
+   },
+   {
+    "id": "what-the-world-s-fastest-growing-bacteria-are-teaching-biolo",
+    "titre": "What the world’s fastest growing bacteria are teaching biologists about evolution",
+    "domaine": "sciences-environnement",
+    "score": 62.3,
+    "medias": [
+     "Nature",
+     "Science"
+    ],
+    "liens": [
+     {
+      "source": "Nature",
+      "url": "https://www.nature.com/articles/d41586-026-04030-x",
+      "titre": "What the world’s fastest growing bacteria are teaching biologists about evolution"
+     }
+    ],
+    "extraits": [
+     "Marine microbes double previous speed record and move like a school of fish"
+    ],
+    "contexte": "",
+    "recent": "2026-12-10T00:00:00+00:00",
+    "date": "2026-12-10",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait"
+    },
+    "note": 1,
+    "titre_fr": "Ce que les bactéries à la croissance la plus rapide apprennent aux biologistes sur l'évolution",
+    "theme": "",
+    "theme_origine": "modele",
+    "theme_v": 3,
+    "image": "https://media.nature.com/lw1200/magazine-assets/d41586-026-04030-x/d41586-026-04030-x_54078618.jpg",
+    "image_source": "Nature",
+    "importance": "normale",
+    "une": false,
+    "coherence": "75e3656ce330",
+    "en_clair": "Marine microbes double previous speed record and move like a school of…",
+    "resume_source": true,
+    "climat_ia": true,
+    "climat": {
+     "sens": "on",
+     "facteur": "avis du modèle",
+     "importance": 8
+    }
+   },
+   {
+    "id": "daily-briefing-how-much-water-does-ai-really-consume",
+    "titre": "Daily briefing: How much water does AI really consume?",
+    "domaine": "sciences-environnement",
+    "score": 62.3,
+    "medias": [
+     "Nature",
+     "OpenAI News"
+    ],
+    "liens": [
+     {
+      "source": "Nature",
+      "url": "https://www.nature.com/articles/d41586-026-04049-0",
+      "titre": "Daily briefing: How much water does AI really consume?"
+     },
+     {
+      "source": "OpenAI News",
+      "url": "https://openai.com/index/how-much-water-and-electricity-does-ai-use",
+      "titre": "How much water and electricity does AI use?"
+     }
+    ],
+    "extraits": [
+     "New research estimates the energy, water and emissions used to answer ChatGPT and Codex queries. Explore the findings, methodology and limits."
+    ],
+    "contexte": "",
+    "recent": "2026-12-09T09:00:00+00:00",
+    "date": "2026-12-09",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait"
+    },
+    "note": 2,
+    "importance": "normale",
+    "une": false,
+    "titre_fr": "Quelle quantité d'eau l'intelligence artificielle consomme-t-elle vraiment ?",
+    "en_clair": "Une nouvelle recherche estime l'énergie, l'eau et les émissions liées aux requêtes sur ChatGPT et Codex. Ces données permettent de mieux comprendre l'impact environnemental de l'IA.",
+    "matiere_modele": "sciences-environnement",
+    "coherence": "4781427d5809",
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "importance": 8
+    },
+    "theme_v": 3,
+    "theme": "Intelligence artificielle",
+    "theme_origine": "modele",
+    "image": "https://media.nature.com/lw1200/magazine-assets/d41586-026-04049-0/d41586-026-04049-0_54082414.png",
+    "image_source": "Nature"
    },
    {
     "id": "presidentielle-2027-a-lyon-la-vague-david-lisnard-a-deferle-avec-un-discours-de-",
@@ -2254,7 +3129,7 @@
     "matiere_modele": "politique-institutions",
     "coherence": "e8dc26fa68ee",
     "climat": {
-     "sens": "off",
+     "sens": "on",
      "facteur": "avis du modèle",
      "importance": 52
     },
@@ -3059,7 +3934,7 @@
     "matiere_modele": "tech-numerique",
     "coherence": "d05ac5ee8642",
     "climat": {
-     "sens": "on",
+     "sens": "off",
      "facteur": "avis du modèle",
      "importance": 12
     },
@@ -4037,7 +4912,7 @@
     "en_clair": "Alors que le Comité consultatif national d’éthique a rendu public, lundi, son avis sur ce sujet dans le cadre de la révision de la loi de bioéthique, la France et l’Europe doivent se saisir sans délai de cette…",
     "resume_source": true,
     "climat": {
-     "sens": "on",
+     "sens": "off",
      "facteur": "avis du modèle",
      "importance": 8
     },
@@ -4659,7 +5534,7 @@
     "matiere_modele": "politique-institutions",
     "coherence": "c186eec6bde3",
     "climat": {
-     "sens": "on",
+     "sens": "off",
      "facteur": "avis du modèle",
      "importance": 8
     },
@@ -4952,7 +5827,7 @@
   "2026-12-12": [
    {
     "id": "une-violente-deflagration-dans-une-usine-d-explosifs-en-serb",
-    "titre": "Serbie : une explosion dans une usine d'explosifs fait onze morts et plus de 1 600 blessés",
+    "titre": "La solidarité s’organise en Serbie, toujours sous le choc de l’explosion dans une usine",
     "domaine": "international",
     "score": 100.0,
     "medias": [
@@ -4988,6 +5863,7 @@
      "Mediapart",
      "NDTV",
      "NPR",
+     "Nations unies",
      "New York Times",
      "Politico Europe",
      "RFI",
@@ -5030,7 +5906,7 @@
      "Dans la nuit de vendredi à samedi, des déflagrations dans une usine d’explosifs située près de Belgrade ont fait 7 morts et au moins 1 300 blessés."
     ],
     "contexte": "",
-    "recent": "2026-12-14T11:43:50+00:00",
+    "recent": "2026-12-14T10:19:00-05:00",
     "date": "2026-12-14",
     "couverture": {
      "etat": "non",
@@ -5041,10 +5917,10 @@
     "image_source": "20 Minutes",
     "importance": "haute",
     "une": false,
-    "titre_fr": "Serbie : une explosion dans une usine d'explosifs fait onze morts et plus de 1 600 blessés",
-    "en_clair": "Une explosion dans une usine d'explosifs en Serbie a tué onze personnes et blessé plus de 1 600 autres. Le pays observe trois jours de deuil national, tandis que les causes de l'accident restent inconnues.",
+    "titre_fr": "La solidarité s'organise en Serbie après l'explosion meurtrière dans une usine",
+    "en_clair": "La Serbie est sous le choc après une explosion dans une usine d'armement qui a fait au moins 14 morts et près de 1 800 blessés. Un deuil national de trois jours a été décrété et la solidarité s'organise pour les victimes.",
     "matiere_modele": "international",
-    "coherence": "151670c5b75f",
+    "coherence": "63400b1a6881",
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
