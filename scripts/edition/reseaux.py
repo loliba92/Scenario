@@ -8,6 +8,7 @@
 - Trois créneaux par jour alimentent le flux : le matin (passage de 8 h), le midi (passage de 13 h) et le soir (passage de 18 h). À chacun, les
   NB_PAR_CRENEAU actualités (3 le matin, 2 à midi et le soir) les plus importantes (note du modèle d'au moins NOTE_MIN) qui n'ont encore jamais été diffusées,
   ni sous le même identifiant ni avec les mêmes articles sources (la page renomme parfois ses actualités). Soit 7 par jour au plus, plus l'édition.
+  Le flux ne contient que les entrées du jour (heure de Paris) : rien de la veille ni d'avant n'est relu par Make, publié ou non.
   Le passage de 5 h ne crée rien : la nuit, rien ne bouge et Make n'a rien à publier.
 - Chaque entrée du flux garde son titre et son texte (data/reseaux.json), date d'entrée figée. Flux séparé de
   feed-actualite.xml (un par jour, lu par des abonnés).
@@ -248,8 +249,16 @@ def fiche_de(it: dict) -> dict:
             "urls": sorted(urls_de(it))}
 
 
-def rendre_flux(etat: dict, par_id: dict[str, dict]) -> str:
-    lignes = sorted(etat.items(), key=lambda kv: kv[1]["vu"], reverse=True)[:NB_FLUX]
+def date_paris(e: dict) -> str:
+    """Jour (heure de Paris) où l'entrée est arrivée dans le flux."""
+    return dt.datetime.fromisoformat(e["vu"]).astimezone(PARIS).date().isoformat()
+
+
+def rendre_flux(etat: dict, par_id: dict[str, dict], aujourdhui: str | None = None) -> str:
+    """Le flux. Avec `aujourdhui` (AAAA-MM-JJ, heure de Paris), seules les entrées du jour y figurent : ce qui est arrivé la
+    veille ou avant n'est jamais relu par Make, même s'il n'avait pas encore été publié. L'état, lui, garde tout (pas de doublon)."""
+    entrees = [kv for kv in etat.items() if aujourdhui is None or date_paris(kv[1]) == aujourdhui]
+    lignes = sorted(entrees, key=lambda kv: kv[1]["vu"], reverse=True)[:NB_FLUX]
     items = []
     for nom, e in lignes:
         fichier = DOSSIER / nom
@@ -293,7 +302,7 @@ def main(donnees: dict | None = None, generer=None, creneau_force: str | None = 
     par_id = {it["id"]: it for j in donnees["jours"].values() for it in j}
     ETAT.parent.mkdir(parents=True, exist_ok=True)
     ETAT.write_text(json.dumps(etat, ensure_ascii=False, indent=1, sort_keys=True) + "\n", encoding="utf-8")
-    FLUX.write_text(rendre_flux(etat, par_id), encoding="utf-8")
+    FLUX.write_text(rendre_flux(etat, par_id, quand.astimezone(PARIS).date().isoformat()), encoding="utf-8")
     print(f"Écrit : feed-reseaux.xml ({len(images)} actualité(s) ajoutée(s){", plus l'édition du jour" if ajoutee else ""}, créneau : {creneau or 'aucun, rien à ajouter'})")
     return 0
 
