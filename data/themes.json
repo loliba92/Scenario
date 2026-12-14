@@ -1,6 +1,6 @@
 {
  "version": 1,
- "genere_le": "2026-12-13",
+ "genere_le": "2026-12-14",
  "jours": {
   "2026-11-26": {
    "total": 1,
@@ -22,20 +22,12 @@
    }
   },
   "2026-12-04": {
-   "total": 5,
+   "total": 1,
    "themes": {
-    "Ukraine et Russie": 1,
-    "Climat et météo": 1,
-    "Intelligence artificielle": 1,
-    "Trump et États-Unis": 1,
-    "Affaire libyenne": 1
+    "Ukraine et Russie": 1
    },
    "medias": {
-    "Ukraine et Russie": 2,
-    "Climat et météo": 2,
-    "Intelligence artificielle": 2,
-    "Trump et États-Unis": 2,
-    "Affaire libyenne": 2
+    "Ukraine et Russie": 2
    }
   },
   "2026-12-05": {
@@ -181,16 +173,16 @@
    }
   },
   "2026-12-11": {
-   "total": 22,
+   "total": 24,
    "themes": {
-    "Intelligence artificielle": 7,
+    "Intelligence artificielle": 8,
     "Football": 1,
     "Présidentielle 2027": 3,
     "Musique": 1,
     "Trump et États-Unis": 1
    },
    "medias": {
-    "Intelligence artificielle": 34,
+    "Intelligence artificielle": 36,
     "Football": 4,
     "Présidentielle 2027": 2,
     "Musique": 15,
@@ -198,13 +190,13 @@
    }
   },
   "2026-12-12": {
-   "total": 28,
+   "total": 29,
    "themes": {
+    "Proche-Orient": 2,
     "Présidentielle 2027": 2,
     "Intelligence artificielle": 3,
     "Autres sports": 1,
     "Trump et États-Unis": 3,
-    "Proche-Orient": 1,
     "Livres et théâtre": 1,
     "Épidémie Ebola en RDC": 1,
     "Énergie et nucléaire": 2,
@@ -213,11 +205,11 @@
     "Extrême droite en Europe": 1
    },
    "medias": {
+    "Proche-Orient": 11,
     "Présidentielle 2027": 6,
     "Intelligence artificielle": 7,
     "Autres sports": 6,
     "Trump et États-Unis": 7,
-    "Proche-Orient": 6,
     "Livres et théâtre": 2,
     "Épidémie Ebola en RDC": 3,
     "Énergie et nucléaire": 5,
@@ -227,14 +219,15 @@
    }
   },
   "2026-12-13": {
-   "total": 42,
+   "total": 53,
    "themes": {
-    "Trump et États-Unis": 5,
-    "Proche-Orient": 4,
+    "Proche-Orient": 9,
+    "Trump et États-Unis": 6,
+    "Projet Starmind": 1,
+    "Cinéma et séries": 2,
     "Ukraine et Russie": 1,
     "Présidentielle 2027": 3,
     "Autres sports": 1,
-    "Cinéma et séries": 1,
     "Intelligence artificielle": 3,
     "Musique": 1,
     "Livres et théâtre": 1,
@@ -242,17 +235,35 @@
     "Budget de la France": 1
    },
    "medias": {
-    "Trump et États-Unis": 58,
-    "Proche-Orient": 71,
+    "Proche-Orient": 98,
+    "Trump et États-Unis": 61,
+    "Projet Starmind": 2,
+    "Cinéma et séries": 18,
     "Ukraine et Russie": 15,
     "Présidentielle 2027": 17,
     "Autres sports": 4,
-    "Cinéma et séries": 16,
     "Intelligence artificielle": 8,
     "Musique": 4,
     "Livres et théâtre": 2,
     "Extrême droite en Europe": 4,
-    "Budget de la France": 24
+    "Budget de la France": 25
+   }
+  },
+  "2026-12-14": {
+   "total": 16,
+   "themes": {
+    "Présidentielle 2027": 1,
+    "Climat et météo": 1,
+    "Ukraine et Russie": 2,
+    "Trump et États-Unis": 4,
+    "Intelligence artificielle": 1
+   },
+   "medias": {
+    "Présidentielle 2027": 9,
+    "Climat et météo": 14,
+    "Ukraine et Russie": 16,
+    "Trump et États-Unis": 20,
+    "Intelligence artificielle": 2
    }
   }
  }
