@@ -190,7 +190,8 @@ def analyser(dir_=DATA, today=None, root=ROOT):
                                 "seo-cluster", "Proposer des axes thématiques (matières, sujets récurrents) et un maillage interne pour élargir les requêtes, sans produire de pages en série."))
     pages = summary.get("pages", [])
     A["pages"] = sorted(pages, key=lambda p: (-p["impressions"], -p["clicks"]))[:8]
-    sans_clic = [p for p in pages if p["impressions"] >= 10 and p["clicks"] == 0 and p["position"] <= 10]
+    # La version anglaise a été retirée en décembre 2026 : ses anciennes adresses ne se réécrivent plus.
+    sans_clic = [p for p in pages if "/en/" not in chemin(p["page"]) and p["impressions"] >= 10 and p["clicks"] == 0 and p["position"] <= 10]
     if sans_clic:
         A["surveiller"].append(("Pages en première page de Google sans aucun clic : " + ", ".join(f"`{chemin(p['page'])}`" for p in sans_clic[:5]) + ".",
                                 "Titre ou description à rendre plus incitatif.",
@@ -334,7 +335,7 @@ def _conclusions_md(A):
     L = []
     for a in _audits(A):
         L += ["", f"## Conclusions des agents — {date_fr(a.get('date'))} : {a.get('titre', '')}", "",
-              f"**Verdict** : {a.get('verdict', '')}", f"**Agents** : {', '.join(a.get('agents', []))}.", ""]
+              f"**Verdict** : {a.get('verdict', '')}", f"**Agents** : {a['agents'] if isinstance(a.get('agents'), str) else ', '.join(a.get('agents') or [])}.", ""]
         for c in a.get("constats", []):
             L.append(f"- [{STATUTS.get(c.get('statut'), ('?', ''))[0]}] **{c.get('titre')}** ({c.get('certitude', '')}) — {c.get('cause', '')} **Action** : {c.get('action', '')}")
         for cle, titre in (("proprietaire", "À faire par le propriétaire"), ("inconnu", "Ce que l'on ne sait pas encore")):

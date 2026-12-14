@@ -1,6 +1,52 @@
 {
   "audits": [
     {
+      "date": "2026-12-14",
+      "titre": "pas de blocage ; version anglaise retirée, liens vers /index.html d'origine trouvée",
+      "verdict": "Aucun problème critique. Les pages anglaises du rapport n'existent plus (version anglaise retirée en décembre) : elles expliquent une part des impressions en baisse. L'adresse /index.html est découverte par des liens internes : l'origine est trouvée (gabarits hebdo et suivi, et le menu du bas assets/bottom-nav.js) ; les gabarits sont corrigés. Le titre de 87 caractères de l'édition du 8 décembre vient d'une règle du générateur qui garde en entier les titres de 60 à 90 caractères ; la règle est à arbitrer par le propriétaire.",
+      "agents": "gsc-expert, seo-technical, seo-content",
+      "constats": [
+        {
+          "titre": "Pages anglaises du rapport supprimées",
+          "certitude": "certain (documentation du dépôt)",
+          "cause": "La version anglaise a été retirée ; le rapport comptait encore ses adresses. Une relecture des éditions françaises de mêmes dates par seo-content a été écartée (mauvaises pages).",
+          "statut": "corrige",
+          "action": "Le rapport ignore désormais les adresses /en/ dans « sans clic » (gsc_report.py)."
+        },
+        {
+          "titre": "Liens vers /index.html",
+          "certitude": "certain (code lu)",
+          "cause": "hebdo et suivi recopient un gabarit avec ../index.html ; assets/bottom-nav.js (199 pages) pointe aussi vers index.html.",
+          "statut": "corrige",
+          "action": "Gabarit suivi et générateur hebdo corrigés (« / »). bottom-nav.js non modifié : fichier partagé, comportement de l'application installée et onglet anglais à décider."
+        },
+        {
+          "titre": "Titre de 87 caractères (édition du 8 décembre)",
+          "certitude": "certain (mesuré)",
+          "cause": "titre_depuis_h1 garde entier un h1 de 71 à 90 caractères, sans la marque ; le rapport signale au-delà de 82.",
+          "statut": "proprietaire",
+          "action": "Non modifié : choix de règle à faire par le propriétaire (titre court rédigé à part ou titre long). Proposition pour le 8 décembre : « Ukraine-Russie : un accord de paix à Abou Dhabi ? — Scénario »."
+        },
+        {
+          "titre": "Légende « Agents » illisible dans le rapport",
+          "certitude": "certain",
+          "cause": "Chaîne traitée comme une liste.",
+          "statut": "corrige",
+          "action": "Corrigé dans gsc_report.py."
+        }
+      ],
+      "proprietaire": [
+        "Dans Search Console, demander l'indexation de /archives.html puis de l'édition du jour ; inspecter /archives/2026-11-22.html.",
+        "Décider de la règle des titres (59 caractères avec la marque, ou titres longs) et du titre de l'édition du 8 décembre.",
+        "Décider si le menu du bas (bottom-nav.js) doit pointer vers « / » ; confirmer que les récapitulatifs hebdomadaires du 22 novembre au 6 décembre manquants étaient voulus."
+      ],
+      "inconnu": [
+        "Date exacte du retrait de l'anglais et part de la baisse qui lui revient.",
+        "État d'indexation de l'édition du 22 novembre (hors échantillon)."
+      ],
+      "prochain_controle": "2026-12-21"
+    },
+    {
       "date": "2026-12-07",
       "titre": "une seule édition ancienne inconnue de Google (22 novembre), sans blocage technique",
       "verdict": "L'édition du 22 novembre (15 jours) n'a jamais été traitée par Google, alors que ses voisines des 21 et 23 sont indexées. Rien ne l'explique côté site : même gabarit, canonique correcte, présente dans le plan du site, à un clic de l'accueil et de la page Éditions, aucune consigne de blocage. La cause la plus probable est la rareté des explorations d'un site jeune. Aucune correction n'est justifiée ; seule une demande d'indexation dans Search Console peut débloquer la situation.",
@@ -148,76 +194,6 @@
         "Quelle description anglaise le rapport automatique signalait exactement (celle du 16 novembre est la seule trouvée hors norme)."
       ],
       "prochain_controle": "2026-11-30"
-    },
-    {
-      "date": "2026-11-16",
-      "titre": "traduction anglaise en panne depuis le 11 novembre ; français toujours peu exploré",
-      "verdict": "Les éditions françaises de plus de 7 jours restent inconnues de Google (12 sur 33 pages inspectées), alors que les éditions anglaises sont indexées le jour même : le maillage, le plan du site et les balises sont pourtant identiques, donc attendre ne suffit plus. Une panne du site a de plus été trouvée et corrigée : la traduction anglaise échouait chaque jour depuis le 11 novembre.",
-      "agents": "gsc-expert, seo-technical, seo-content.",
-      "constats": [
-        {
-          "titre": "Traduction anglaise en échec du 11 au 16 novembre (6 éditions anglaises manquantes)",
-          "certitude": "certain (journal du workflow lu, correctif testé)",
-          "statut": "corrige",
-          "cause": "Les liens de langue (hreflang) ajoutés au bloc /en/ du plan du site se trouvaient entre <loc> et <lastmod> ; le script de traduction ne retrouvait plus ce bloc et s'arrêtait avant d'enregistrer. Conséquences : plus de page anglaise, liens de langue des éditions françaises du 11 au 16 novembre vers des pages absentes, bouton EN renvoyant à l'accueil anglais.",
-          "action": "Fait (PR 491) : l'expression tolère ces liens, test ajouté, traduction relancée pour l'édition du jour. Les éditions anglaises du 11 au 15 novembre ne sont pas rattrapées : voir « à décider »."
-        },
-        {
-          "titre": "Six descriptions de moins de 100 caractères (1 FR, 5 EN)",
-          "certitude": "certain (code lu, pages mesurées)",
-          "statut": "corrige",
-          "cause": "La question seule servait de description ; la traduction anglaise, plus courte, tombait sous 100 caractères sans contrôle.",
-          "action": "Fait (PR 492) : les deux générateurs complètent une description trop courte ; les 6 pages corrigées (description, og, twitter, données structurées ; texte visible inchangé, vérifié ligne à ligne)."
-        },
-        {
-          "titre": "Éditions françaises inconnues de Google (12 de plus de 7 jours : du 27 octobre au 8 novembre sauf le 3)",
-          "certitude": "mesuré ; cause probable, non prouvée",
-          "statut": "proprietaire",
-          "cause": "Rien ne bloque côté site (robots, canoniques, plan du site lu sans erreur, liens à un clic de l'accueil). Google semble explorer l'anglais en priorité. /archives.html n'a pas été relue depuis le 21 octobre.",
-          "action": "Seul le propriétaire peut agir : demandes d'indexation, lecture de « Page de provenance » dans Search Console, liens venant d'autres sites."
-        },
-        {
-          "titre": "/guide-pedagogique.html « détectée, non indexée »",
-          "certitude": "moyenne",
-          "statut": "a_faire",
-          "cause": "Contenu qui recoupe fortement le-projet.html, exemple fictif, aucun lien depuis archives.html, titre peu parlant.",
-          "action": "Page vivante, modifiable : exemple réel (budget 2027), liste d'éditions pour la classe, titre « Lire une probabilité et un scénario : guide pour la classe ». Non fait ce jour (réécriture de contenu : à valider)."
-        },
-        {
-          "titre": "Liens de langue incomplets sur 12 éditions de septembre (13 au 24)",
-          "certitude": "certain (relu par l'agent)",
-          "statut": "proprietaire",
-          "cause": "12 éditions anglaises n'ont pas la balise hreflang vers elles-mêmes ; l'édition française du 13 septembre ne déclare pas sa version anglaise. Le plan du site est complet.",
-          "action": "Éditions figées : ces balises sortent de l'exception autorisée. À décider par le propriétaire."
-        },
-        {
-          "titre": "Liens vers /index.html dans les gabarits hebdo et suivi",
-          "certitude": "certain",
-          "statut": "a_faire",
-          "cause": "hebdo/*.html et suivi/_gabarit.html pointent encore vers ../index.html ; la canonique de l'accueil est correcte, donc impact faible.",
-          "action": "Non fait ce jour (origine du gabarit hebdomadaire à confirmer)."
-        },
-        {
-          "titre": "Titres des trois pages anglaises sans clic (13 et 24 septembre, 17 octobre)",
-          "certitude": "faible (72 impressions)",
-          "statut": "ecarte",
-          "cause": "Trop peu de données pour conclure ; la première est déjà réécrite le 12 octobre.",
-          "action": "Rien à changer maintenant ; propositions de l'agent conservées pour un prochain contrôle."
-        }
-      ],
-      "proprietaire": [
-        "Dans Search Console, demander l'indexation de /archives.html (non relue depuis le 21 octobre), puis de quelques éditions françaises récentes par jour (en commençant par le 8 novembre), puis de /guide-pedagogique.html.",
-        "Inspecter /en/archives/2026-11-10.html et lire « Pages de provenance » : cela dira comment Google découvre l'anglais et pas le français.",
-        "Décider du rattrapage des éditions anglaises du 11 au 15 novembre (nouvelles pages ; liens de langue à ajouter sur les éditions françaises correspondantes).",
-        "Décider d'ajouter les liens de langue manquants sur les éditions de septembre (13 au 24).",
-        "Partager publiquement des éditions françaises : quelques liens extérieurs pèsent plus que tout réglage."
-      ],
-      "inconnu": [
-        "Pourquoi Google découvre l'anglais en quelques heures et le français non.",
-        "Si les demandes d'indexation recommandées en octobre ont été faites.",
-        "L'effet des titres réécrits le 12 octobre : 4 clics sur 426 impressions, trop peu pour conclure."
-      ],
-      "prochain_controle": "2026-11-23"
     }
   ]
 }

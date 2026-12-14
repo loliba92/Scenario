@@ -47,3 +47,11 @@
 - À décider par le propriétaire : récapitulatifs hebdomadaires absents depuis le 15 novembre (voulu ou panne ?) ; liens de redirection dans les sources des éditions des 12, 22 et 25 novembre (figées) ; alléger le plan du site (changefreq, priority) et aligner quelques dates lastmod ; liens /index.html des gabarits hebdo et suivi ; titre et description de l'accueil.
 - Pour le propriétaire (Search Console) : demander l'indexation de /archives.html (non relue depuis le 17 novembre), de /archives/2026-11-22.html puis de l'édition du jour.
 - Prochain contrôle : lundi 14 décembre.
+
+## 2026-12-14 — verdict : à améliorer
+- Chiffres : 6 clics, 299 impressions (28 j) ; 21 pages indexées sur 27 inspectées ; éditions inconnues > 7 j : 0.
+- Agents envoyés : gsc-expert, seo-technical, seo-content (mission anglaise écartée : ces pages n'existent plus).
+- Corrigé : liens d'accueil du gabarit de suivi et du générateur hebdo (« / » au lieu de index.html) ; rapport automatique (légende des agents, pages anglaises retirées exclues). Test ajouté.
+- À décider par le propriétaire : règle des titres (édition du 8 décembre à 87 caractères) ; menu du bas assets/bottom-nav.js vers « / » ; hebdos manquants du 22 novembre au 6 décembre ; plan du site (changefreq, priority).
+- Pour le propriétaire (Search Console) : demander l'indexation de /archives.html et de l'édition du jour ; inspecter /archives/2026-11-22.html.
+- Prochain contrôle : lundi 21 décembre.
