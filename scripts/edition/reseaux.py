@@ -7,7 +7,8 @@
   produite (fond sombre, même mise en page) : une entrée du flux a toujours une image.
 - Trois créneaux par jour alimentent le flux : le matin (passage de 7 h), le midi (passage de 13 h) et le soir (passage de 18 h). À chacun, les
   NB_PAR_CRENEAU actualités (3 le matin, 2 à midi et le soir) les plus importantes (note du modèle d'au moins NOTE_MIN) qui n'ont encore jamais été diffusées,
-  ni sous le même identifiant ni avec les mêmes articles sources (la page renomme parfois ses actualités). Soit 7 par jour au plus, plus l'édition.
+  ni sous le même identifiant ni avec les mêmes articles sources (la page renomme parfois ses actualités), ni sur un sujet déjà publié
+  dans les 3 derniers jours sous un autre titre (JOURS_MEMOIRE). Soit 7 par jour au plus, plus l'édition.
   Le flux ne contient que les entrées du jour (heure de Paris) : rien de la veille ni d'avant n'est relu par Make, publié ou non.
   Le passage de 5 h ne crée rien : la nuit, rien ne bouge et Make n'a rien à publier.
 - Une fois par mois, au premier passage du soir (18 h), une publication invite à écouter le podcast sur Spotify (ajouter_pub_spotify) :
@@ -116,13 +117,36 @@ def urls_de(it: dict) -> set[str]:
     return {l["url"] for l in (it.get("liens") or []) if l.get("url")}
 
 
+JOURS_MEMOIRE = 3          # un sujet déjà publié dans les 3 derniers jours (édition comprise) n'est pas republié sous un autre titre
+
+
+def titres_recents(donnees: dict, etat: dict) -> list[str]:
+    """Titres de ce qui est déjà sorti dans le flux (actualités et édition) pendant les JOURS_MEMOIRE derniers jours."""
+    try:
+        debut = (a.date_iso(donnees["genere_le"]) - dt.timedelta(days=JOURS_MEMOIRE - 1)).isoformat()
+    except (ValueError, TypeError, KeyError):
+        return []
+    return [e["titre"] for e in etat.values() if e.get("titre") and e.get("vu") and date_paris(e) >= debut]
+
+
 def candidates(donnees: dict, etat: dict) -> list[dict]:
     """Les actualités diffusables, de la plus à la moins importante : jamais déjà diffusées (identifiant ou articles sources
-    communs, quel que soit le jour) et de note suffisante."""
+    communs, quel que soit le jour), de note suffisante, et qui ne reprennent pas un sujet déjà publié récemment sous un autre
+    titre (même événement : « va lancer une commission d'enquête » puis « approuve une commission d'enquête »). Deux actualités
+    voisines du même lot ne passent pas non plus ensemble : la plus importante garde la place."""
     ids = {e["id"] for e in etat.values()}
     urls = set().union(*(set(e.get("urls") or ()) for e in etat.values())) if etat else set()
-    return [it for it in diff.choix_du_jour(donnees, a.NB_TOP)
-            if it["id"] not in ids and not (urls_de(it) & urls) and (it.get("note") or 0) >= NOTE_MIN]
+    vus = titres_recents(donnees, etat)
+    out = []
+    for it in diff.choix_du_jour(donnees, a.NB_TOP):
+        if it["id"] in ids or (urls_de(it) & urls) or (it.get("note") or 0) < NOTE_MIN:
+            continue
+        titre = it.get("titre_fr") or it["titre"]
+        if any(a.proche(titre, t) for t in vus):
+            continue
+        vus.append(titre)
+        out.append(it)
+    return out
 
 
 def places(etat: dict, jour: str, creneau: str) -> int:
