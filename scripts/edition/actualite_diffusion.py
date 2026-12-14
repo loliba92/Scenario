@@ -62,6 +62,8 @@ CSS_ACCUEIL = """  /* ---- Accueil : « L'actualité », les 5 plus importantes 
   .ac-home .dm-ic{ width:1.3em; height:1.3em; vertical-align:-.3em; margin-right:.45em; }
   .ac-home .ach-liste a:has(> .nw-fig){ padding-right:calc(38% + 14px); min-height:156px; }
   .ac-home .nw-fig{ position:absolute; z-index:0; inset:0 0 0 auto; width:38%; margin:0; --cx:72%; --cy:36%; }   /* sujet dans la moitié nette (le fondu couvre la moitié gauche) */
+  .ac-home .nw-fig .nw-repli{ position:absolute; inset:0; z-index:-1; display:flex; align-items:center; justify-content:center; color:var(--gold); }   /* repli (icône de la matière) : derrière la photo, jamais dans le flux */
+  .ac-home .nw-fig .nw-repli .dm-ic{ width:34px; height:34px; margin:0; opacity:.55; }
   .ac-home .nw-fig img{ display:block; width:100%; height:100%; object-fit:cover; object-position:16% 20%; }   /* visages : plutôt en haut et à gauche */
   .ac-home .nw-fig::after{ content:""; position:absolute; inset:0; background:linear-gradient(90deg, rgba(26,33,43,1.000) 0%, rgba(26,33,43,0.976) 5%, rgba(26,33,43,0.905) 10%, rgba(26,33,43,0.794) 15%, rgba(26,33,43,0.655) 20%, rgba(26,33,43,0.500) 25%, rgba(26,33,43,0.345) 30%, rgba(26,33,43,0.206) 35%, rgba(26,33,43,0.095) 40%, rgba(26,33,43,0.024) 45%, rgba(26,33,43,0.000) 50%, rgba(26,33,43,0) 100%); }
   .ac-home .nw-fig figcaption{ position:absolute; z-index:1; right:8px; bottom:8px; max-width:calc(100% - 16px); overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
