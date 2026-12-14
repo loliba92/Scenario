@@ -9,7 +9,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import reseaux as r  # noqa: E402
 
 
-def item(i, titre="Titre", image="", n=3):
+def item(i, titre="Titre", image="https://x.fr/p.jpg", n=3):
     return {"id": i, "titre": titre, "titre_fr": titre, "domaine": "international", "date": "2026-12-12", "note": n,
             "medias": ["A", "B"], "couverture_medias": 2, "en_clair": "Résumé court.", "image": image, "image_source": "Média"}
 
@@ -18,6 +18,10 @@ class PhotoGrandeTest(unittest.TestCase):
     def test_bbc_et_le_monde_passent_en_grande_taille(self):
         self.assertIn("/standard/1024/", r.photo_grande("https://ichef.bbci.co.uk/ace/standard/240/x/y.jpg"))
         self.assertIn("/1288/644/60/0/", r.photo_grande("https://img.lemde.fr/2026/12/12/90/0/2979/1489/644/322/60/0/a.jpg"))
+
+    def test_japan_times_passe_de_la_miniature_a_l_original(self):
+        self.assertEqual(r.photo_grande("https://www.japantimes.co.jp/japantimes/uploads/images/2026/12/13/thumbs/400x400/578990.jpg"),
+                         "https://www.japantimes.co.jp/japantimes/uploads/images/2026/12/13/578990.jpg")
 
     def test_autre_adresse_inchangee_et_vide_accepte(self):
         self.assertEqual(r.photo_grande("https://exemple.fr/a.jpg"), "https://exemple.fr/a.jpg")
@@ -31,6 +35,12 @@ class FluxTest(unittest.TestCase):
         r.FLUX = self.tmp / "feed.xml"
         r.ETAT = self.tmp / "etat.json"
         self.appels = []
+        self._tel = r.telecharger_photo
+        r.telecharger_photo = lambda url, dest: (dest.write_bytes(b"JPG") or dest) if url else None       # pas de réseau : une adresse = une photo
+        self.addCleanup(lambda: setattr(r, "telecharger_photo", self._tel))
+        self._pf = r.point_focal_de
+        r.point_focal_de = lambda it: None                     # pas de réseau non plus pour le point focal
+        self.addCleanup(lambda: setattr(r, "point_focal_de", self._pf))
         self._choix = r.diff.choix_du_jour
         r.diff.choix_du_jour = lambda donnees, nb, aujourdhui=None: list(donnees["jours"]["2026-12-12"])[:nb]
         self.addCleanup(lambda: setattr(r.diff, "choix_du_jour", self._choix))
@@ -41,10 +51,16 @@ class FluxTest(unittest.TestCase):
         self.faux = faux
         self.donnees = {"genere_le": "2026-12-12", "jours": {"2026-12-12": [item("a", "Un"), item("b", "Deux")]}}
 
-    def test_une_image_est_produite_meme_sans_photo(self):
+    def test_une_image_est_produite_avec_sa_photo(self):
         imgs = r.generer_images(self.donnees, self.faux)
         self.assertEqual(len(imgs), 2)
-        self.assertTrue(all(p is None for _, p in self.appels))
+        self.assertTrue(all(p is not None for _, p in self.appels))
+
+    def test_sans_photo_l_actualite_n_est_pas_diffusee_et_laisse_sa_place(self):
+        self.donnees["jours"]["2026-12-12"] = [item("sans", image=""), item("a"), item("b"), item("c"), item("d")]
+        ids = [it["id"] for _, it, _ in r.generer_images(self.donnees, self.faux, {}, "soir")]
+        self.assertEqual(ids, ["a", "b"])                      # « sans » est écartée, les deux places vont aux suivantes
+        self.assertFalse((r.DOSSIER / "2026-12-12-sans.jpg").exists())
 
     def test_une_image_deja_ecrite_n_est_pas_refaite(self):
         r.generer_images(self.donnees, self.faux)
