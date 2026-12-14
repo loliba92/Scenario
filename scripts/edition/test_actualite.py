@@ -637,6 +637,20 @@ class HautDePageTest(unittest.TestCase):
         top, avec_veille = a.les_du_jour(self.d(*jour, *anciens))
         self.assertEqual((avec_veille, sorted(i["id"] for i in top)), (False, sorted(i["id"] for i in jour)))
 
+    def test_une_histoire_deja_la_hier_pese_moins_que_les_nouveautes(self):
+        neuves = [self.un(f"j{n}", "2026-12-09", dom=DOMS[n % 8]) for n in range(9)]
+        ancienne = self.un("hier-relancee", "2026-12-09", note=5)           # rafraîchie par un doublon d'aujourd'hui, née hier
+        don = {"genere_le": "2026-12-09", "sources": {}, "jours": {"2026-12-09": neuves, "2026-12-08": [ancienne]}}
+        top, _ = a.les_du_jour(don)
+        self.assertNotIn("hier-relancee", [i["id"] for i in top])             # 9 nouveautés : la plus importante d'hier cède la place
+
+    def test_une_histoire_d_hier_reste_si_le_jour_est_pauvre(self):
+        neuves = [self.un(f"j{n}", "2026-12-09", dom=DOMS[n % 8]) for n in range(5)]
+        ancienne = self.un("hier-relancee", "2026-12-09", note=5)
+        don = {"genere_le": "2026-12-09", "sources": {}, "jours": {"2026-12-09": neuves, "2026-12-08": [ancienne]}}
+        ids = [i["id"] for i in a.les_du_jour(don)[0]]
+        self.assertEqual((len(ids), ids[-1]), (6, "hier-relancee"))            # présente, mais après les nouveautés
+
     def test_jour_trop_pauvre_complete_avec_hier(self):
         top, avec_veille = a.les_du_jour(self.d(self.un("a", "2026-12-09"), self.un("b", "2026-12-08", dom="autre"),
                                                   self.un("c", "2026-12-08", dom="international"), self.un("vieux", "2026-12-05", note=5)))
@@ -965,6 +979,21 @@ class DoublonsTest(unittest.TestCase):
         return {"id": id_, "titre": titre, "titre_fr": titre, "domaine": "culture-divertissement", "score": 90.0, "medias": medias, "date": jour,
                 "recent": f"{jour}T08:00:00Z", "note": 3, "en_clair": "Un résumé.", "extraits": [], "liens": [{"source": "S", "url": f"https://x.fr/{id_}", "titre": titre}],
                 "couverture": {"etat": "non", "raison": "fait"}, **kw}
+
+    def test_la_fiche_gardee_prend_le_resume_du_doublon_le_plus_recent(self):
+        ancienne = self.fiche("k1", "Explosion en Serbie : 7 morts", ["A"], jour="2026-12-12", en_clair="7 morts.", recent="2026-12-14T13:00:52+11:00")    # = 02 h UTC
+        recente = self.fiche("k2", "Serbie : onze morts, trois jours de deuil", ["B"], jour="2026-12-14", en_clair="Onze morts. Trois jours de deuil.", recent="2026-12-14T06:48:53+00:00")
+        recente["doublon_de"] = "k1"
+        d = {"genere_le": "2026-12-14", "sources": {}, "jours": {"2026-12-12": [ancienne], "2026-12-14": [recente]}}
+        self.assertEqual(a.remonter_dates_doublons(d), 1)
+        self.assertEqual((ancienne["en_clair"], ancienne["titre"]), ("Onze morts. Trois jours de deuil.", "Serbie : onze morts, trois jours de deuil"))
+        self.assertEqual(a.remonter_dates_doublons(d), 0)             # sans effet la seconde fois
+
+    def test_un_doublon_plus_ancien_ne_change_pas_le_resume(self):
+        gardee = self.fiche("k1", "Titre récent", ["A"], jour="2026-12-14", en_clair="Résumé à jour.", recent="2026-12-14T08:00:00Z")
+        vieux = self.fiche("k2", "Titre ancien", ["B"], jour="2026-12-13", en_clair="Résumé d'hier.", recent="2026-12-13T08:00:00Z")
+        a.absorber(gardee, vieux)
+        self.assertEqual(gardee["en_clair"], "Résumé à jour.")
 
     def test_meme_fait_titre_deux_fois_est_fusionne(self):
         a1 = self.fiche("k1", "Ginette Kolinka, survivante d'Auschwitz-Birkenau, est morte", ["Le Monde", "Libération"] + [f"m{i}" for i in range(11)])
