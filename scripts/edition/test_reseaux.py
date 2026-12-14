@@ -210,7 +210,7 @@ class FluxTest(unittest.TestCase):
         xml = r.rendre_flux(etat, {}, "2026-12-15")
         self.assertIn("<category>Le podcast</category>", xml)
         self.assertIn("<link>https://open.spotify.com/show/1eycE00I2egdNO50oqeDFQ</link>", xml)
-        self.assertIn("lien aussi dans la bio", xml)
+        self.assertEqual(xml.count("open.spotify.com"), 1)          # le lien n'est dit qu'une fois : Make ajoute « Lire : lien » sur Facebook
         self.assertNotIn(r.MENTION_ACTUALITES, xml)
         self.assertNotIn("<item>", r.rendre_flux(etat, {}, "2026-12-16"))          # le flux ne garde que les entrées du jour
 

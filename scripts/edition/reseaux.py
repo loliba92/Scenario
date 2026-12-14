@@ -210,8 +210,10 @@ PUB_TITRE = "Écoutez Scénario sur Spotify"
 PHOTO_PUB = ROOT / "assets" / "social" / "pub-spotify-photo.jpg"      # photo libre (Pexels, Burst) : une personne qui écoute, casque sur les oreilles
 CREDIT_PUB = "Burst / Pexels"
 NBSP = "\u00a0"
+# Make ajoute lui-même la fin du message : « 👉 Lire : {lien de l'entrée} » sur Facebook (le lien Spotify, cliquable) et
+# « Lien en bio pour tout lire sur lesscenarios.fr » sur Instagram. Le texte ne répète donc pas l'adresse.
 PUB_TEXTE = ("Chaque jour, une question d'actualité et trois évolutions possibles, racontées en quelques minutes. "
-             f"🎧 Le podcast Scénario est sur Spotify{NBSP}: {SPOTIFY_URL} (lien aussi dans la bio).")
+             "🎧 Le podcast Scénario est sur Spotify.")
 
 
 def ajouter_pub_spotify(etat: dict, quand: dt.datetime, creneau: str | None, generer=None) -> Path | None:
