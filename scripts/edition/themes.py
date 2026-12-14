@@ -35,7 +35,7 @@ CONSERVATION_JOURS = 90
 LOT = 25
 VERSION_CLASSEMENT = 3     # 3 : le fond l'emporte sur le décor (culture et sport) ; les sujets légers déplacés ou sans thème sont revus une fois
 DOMAINES_LARGES = ("culture-divertissement", "sport")
-THEMES_LARGES = ("Cinéma et séries", "Musique", "Livres et théâtre", "Football", "Autres sports")
+THEMES_LARGES = ("Cinéma et séries", "Jeux vidéo", "Musique", "Livres et théâtre", "Football", "Autres sports")
 
 # Thèmes de départ (libellé, explication, mots-clés de repli sans modèle). Les autres thèmes naissent de l'actualité.
 THEMES: list[tuple[str, str, str]] = [
@@ -56,6 +56,14 @@ THEMES: list[tuple[str, str, str]] = [
      r"\bia\b|intelligence artificielle|openai|nvidia|chatgpt|anthropic|semi-conducteur|puces?\b"),
     ("Asie", "L'actualité de la Chine, des deux Corées, du Japon, de l'Inde et de leurs voisins. Le Proche-Orient et la Russie n'en font pas partie.",
      r"chine|chinois|pékin|hong kong|taïwan|corée|pyongyang|séoul|japon|tokyo|\binde\b|indien|pakistan|bangladesh|birman|myanmar|indonésie|vietnam|philippin"),
+    ("Espace et astronomie", "Les télescopes, les sondes, les missions spatiales et les découvertes sur l'univers.",
+     r"nasa|télescope|astronomes?\b|astronomie\b|galaxie|trous? noirs?|exoplanète|système solaire|cosmos|\bsonde\b|\bfusée"),
+    ("Cybersécurité", "Les piratages, les failles de sécurité, les fuites de données et la protection des échanges en ligne.",
+     r"cyber|\bfailles?\b|piratage|fuite de données|zero-day|cryptograph|post-quantique|ransomware|rançongiciel|hacker"),
+    ("Réseaux sociaux et régulation", "Les règles imposées aux réseaux sociaux et aux grandes plateformes : âge minimum, amendes, surveillance des messages.",
+     r"réseaux sociaux|tiktok|instagram|facebook|chat control|moins de 1[56] ans|plateformes? numérique"),
+    ("Télévision", "Les chaînes, les émissions, leurs règles et leurs polémiques, y compris les décisions de l'Arcom.",
+     r"cnews|arcom|télévision|\btv\b|chaîne|émission|journal de \d|miss france|tf1|\bm6\b|canal\+|france 2"),
     ("Énergie et nucléaire", "Les centrales, le pétrole, le gaz et l'électricité.",
      r"nucléaire|epr\d?|réacteur|énergie|pétrole|gaz\b|électricité|edf|renouvelable"),
     ("Climat et météo", "Le réchauffement, les événements extrêmes et leur coût.",
@@ -65,6 +73,8 @@ THEMES: list[tuple[str, str, str]] = [
      r"\bfilms?\b|cinéma|série|netflix|réalisateur|comédien|comics|bande dessinée|festival de"),
     ("Musique", "Les chanteurs, les concerts, les albums et l'opéra.",
      r"chanson|chanteu|chanteuse|concert|album|opéra|musique|lyrique|rappeu"),
+    ("Jeux vidéo", "Les jeux, les consoles, les studios et leurs annonces.",
+     r"jeux? vidéo|\bjoueurs?\b|console|playstation|xbox|nintendo|\bsega\b|tomb raider|spyro|\bsteam\b"),
     ("Livres et théâtre", "Les romans, les écrivains, les pièces et le spectacle vivant.",
      r"\blivre|roman|écrivain|autrice|auteur|littérature|goncourt|théâtre|théâtral|pièce de|spectacle"),
     ("Football", "Les championnats, les clubs et les grands matchs de football.",
@@ -160,10 +170,10 @@ def prompt_themes(lot: list[dict], reg: dict[str, dict] | None = None) -> str:
         "un mouvement social, une technologie, un événement scientifique…), crée un NOUVEAU thème : un nom court de 2 à 5 mots, précis "
         "(par exemple « Mouvement lycéen » plutôt que « Société »), et ajoute \"explication\" : une phrase simple de 120 caractères au plus, "
         "sans jargon, qui dit de quoi parle ce thème. Un thème désigne UNE histoire ou UN débat précis (par exemple « Mouvement lycéen », « Projet Starmind », « Réacteurs EPR2 », "
-        "« Démission de Jensen Huang »), jamais une rubrique : « Santé », « Espace », « Éducation », « Société », « Sciences » ou « Économie » "
-        "sont interdits, tout comme leurs variantes (« Santé publique », « Espace et astronomie »). Si tu ne peux pas nommer l'histoire précise, "
+        "« Démission de Jensen Huang »), jamais une rubrique : « Santé », « Éducation », « Société », « Sciences » ou « Économie » "
+        "sont interdits, tout comme leurs variantes (« Santé publique », « Sciences et société »). Les thèmes déjà connus, eux, se réutilisent toujours. Si tu ne peux pas nommer l'histoire précise, "
         "réponds \"aucun\".\n"
-        "3. Culture et sport : si le sujet relève d'un thème large connu (cinéma et séries, musique, livres et théâtre, football, autres sports), renvoie ce thème. "
+        "3. Culture et sport : si le sujet relève d'un thème large connu (cinéma et séries, jeux vidéo, musique, livres et théâtre, football, autres sports), renvoie ce thème. "
         "Le fond l'emporte sur le décor : un sujet dont le fond est la justice, le racisme, la violence ou la politique (même s'il a lieu dans un stade ou "
         "dans le monde du spectacle) ne va jamais dans ces thèmes de culture ou de sport ; classe-le dans un thème de société ou de politique, ou réponds \"aucun\". "
         "Pour un fait vraiment isolé qui n'entre dans aucun thème (fait divers local, personnalité sans rapport avec ces thèmes), réponds \"aucun\".\n"
