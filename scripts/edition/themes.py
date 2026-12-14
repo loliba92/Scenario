@@ -54,6 +54,8 @@ THEMES: list[tuple[str, str, str]] = [
      r"trump|maison-blanche|congrès américain|washington"),
     ("Intelligence artificielle", "Les machines qui écrivent ou décident, et les grandes entreprises qui les fabriquent.",
      r"\bia\b|intelligence artificielle|openai|nvidia|chatgpt|anthropic|semi-conducteur|puces?\b"),
+    ("Asie", "L'actualité de la Chine, des deux Corées, du Japon, de l'Inde et de leurs voisins. Le Proche-Orient et la Russie n'en font pas partie.",
+     r"chine|chinois|pékin|hong kong|taïwan|corée|pyongyang|séoul|japon|tokyo|\binde\b|indien|pakistan|bangladesh|birman|myanmar|indonésie|vietnam|philippin"),
     ("Énergie et nucléaire", "Les centrales, le pétrole, le gaz et l'électricité.",
      r"nucléaire|epr\d?|réacteur|énergie|pétrole|gaz\b|électricité|edf|renouvelable"),
     ("Climat et météo", "Le réchauffement, les événements extrêmes et leur coût.",
