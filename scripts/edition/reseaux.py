@@ -207,7 +207,8 @@ def donnees_image_edition(ed: dict) -> tuple[dict, Path | None]:
 RUBRIQUE_PUB = "Le podcast"
 SPOTIFY_URL = "https://open.spotify.com/show/1eycE00I2egdNO50oqeDFQ"
 PUB_TITRE = "Écoutez Scénario sur Spotify"
-COUVERTURE_PODCAST = ROOT / "assets" / "social" / "pochette-podcast-sans-titre.jpg"      # la pochette du podcast (sans son titre : le logo est déjà en haut de l'image)
+PHOTO_PUB = ROOT / "assets" / "social" / "pub-spotify-photo.jpg"      # photo libre (Pexels, Burst) : une personne qui écoute, casque sur les oreilles
+CREDIT_PUB = "Burst / Pexels"
 NBSP = "\u00a0"
 PUB_TEXTE = ("Chaque jour, une question d'actualité et trois évolutions possibles, racontées en quelques minutes. "
              f"🎧 Le podcast Scénario est sur Spotify{NBSP}: {SPOTIFY_URL} (lien aussi dans la bio).")
@@ -231,8 +232,8 @@ def ajouter_pub_spotify(etat: dict, quand: dt.datetime, creneau: str | None, gen
             generer = g.generer
         DOSSIER.mkdir(parents=True, exist_ok=True)
         try:
-            generer({"title": PUB_TITRE, "rubrique": RUBRIQUE_PUB, "tag": "Chaque matin", "credit": "", "focus": [50, 40]}, fichier,
-                    COUVERTURE_PODCAST if COUVERTURE_PODCAST.exists() else None)
+            generer({"title": PUB_TITRE, "rubrique": RUBRIQUE_PUB, "tag": "Chaque matin", "icone": "spotify", "credit": CREDIT_PUB,
+                     "focus": [50, 33]}, fichier, PHOTO_PUB if PHOTO_PUB.exists() else None)
         except Exception as err:  # noqa: BLE001
             print(f"[reseaux] image Spotify non produite ({type(err).__name__})")
             return None

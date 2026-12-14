@@ -198,7 +198,7 @@ class FluxTest(unittest.TestCase):
         self.assertIsNone(r.ajouter_pub_spotify(etat, self.soir, "midi", self.faux))           # ni à midi
         f = r.ajouter_pub_spotify(etat, self.soir, "soir", self.faux)
         self.assertEqual(f.name, "2026-12-15-ecoutez-scenario-spotify.jpg")
-        self.assertEqual(self.appels[-1], ("Écoutez Scénario sur Spotify", r.COUVERTURE_PODCAST))      # la pochette du podcast sert de visuel
+        self.assertEqual(self.appels[-1], ("Écoutez Scénario sur Spotify", r.PHOTO_PUB))      # photo libre de droits en fond
         self.assertEqual(etat[f.name]["id"], "spotify-2026-12")
         self.assertIsNone(r.ajouter_pub_spotify(etat, self.soir + dt.timedelta(days=3), "soir", self.faux))      # déjà faite ce mois-ci
         janvier = dt.datetime(2027, 1, 4, 17, 5, tzinfo=dt.timezone.utc)

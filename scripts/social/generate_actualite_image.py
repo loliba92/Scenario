@@ -52,6 +52,22 @@ def cadrage_css(photo: Path, focus) -> str:
     return f"left:{left:.0f}px;top:{top:.0f}px;width:{Wz:.0f}px;height:{Hz:.0f}px"
 
 
+# Icône de Spotify (cercle vert, trois arcs) : « icone: "spotify" » dans les données l'ajoute au-dessus de l'étiquette.
+ICONE_SPOTIFY = ('<svg class="ic-spotify" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path fill="#1DB954" d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 '
+                 '12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 '
+                 '4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 '
+                 '9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 '
+                 '15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg>')
+ICONES = {"spotify": ICONE_SPOTIFY}
+
+
+def bloc_tag(data: dict) -> str:
+    """L'étiquette dorée ; avec une icône, elle est placée à sa gauche, sur la même ligne."""
+    tag = f'<div class="tag">{html.escape(data.get("tag", ""))}</div>'
+    icone = ICONES.get(data.get("icone", ""), "")
+    return f'<div class="ligne">{icone}{tag}</div>' if icone else tag
+
+
 def composer(data: dict, photo: Path | None) -> str:
     modele = GABARIT.read_text(encoding="utf-8")
     if photo and photo.exists():
@@ -62,7 +78,7 @@ def composer(data: dict, photo: Path | None) -> str:
     else:
         tag_photo, classe = "", "sans-photo"
     credit = f'<div class="credit">Photo : {html.escape(data["credit"])}</div>' if (classe == "" and data.get("credit")) else ""
-    return (modele.replace("__PHOTO_TAG__", tag_photo).replace("__CLASSE__", classe).replace("__CREDIT__", credit)
+    return (modele.replace("__PHOTO_TAG__", tag_photo).replace("__CLASSE__", classe).replace("__CREDIT__", credit).replace("__TAG_BLOC__", bloc_tag(data))
             .replace("__RUBRIQUE__", html.escape(data.get("rubrique", ""))).replace("__TAG__", html.escape(data.get("tag", ""))).replace("__TITLE__", html.escape(fr(data["title"])))
             )
 
