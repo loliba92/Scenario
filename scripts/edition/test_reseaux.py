@@ -105,6 +105,19 @@ class FluxTest(unittest.TestCase):
         self.assertIn('type="image/jpeg"', xml)
         self.assertIn("assets/social/actualite/2026-12-12-a.jpg", xml)
 
+    def test_le_flux_ne_garde_que_les_entrees_du_jour(self):
+        imgs = r.generer_images(self.donnees, self.faux)
+        etat = {}
+        hier = dt.datetime(2026, 12, 12, 17, 0, tzinfo=dt.timezone.utc)
+        for k, (jour, it, f) in enumerate(imgs):
+            r.mettre_a_jour_etat(etat, [(jour, it, f)], hier + dt.timedelta(hours=14 * k))    # la 2e entre le lendemain à 7 h
+        par_id = {"a": item("a", "Un"), "b": item("b", "Deux")}
+        xml = r.rendre_flux(etat, par_id, "2026-12-13")
+        self.assertEqual(xml.count("<item>"), 1)
+        self.assertIn("<title>Deux</title>", xml)
+        self.assertNotIn("<title>Un</title>", xml)
+        self.assertEqual(r.rendre_flux(etat, par_id).count("<item>"), 2)    # sans jour : tout, comme avant
+
     def test_les_plus_recentes_en_premier(self):
         imgs = r.generer_images(self.donnees, self.faux)
         etat = {}
