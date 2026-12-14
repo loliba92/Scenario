@@ -1,39 +1,62 @@
 [
  {
-  "id": "un-nouveau-bilan-fait-etat-de-14-morts-apres-l-explosion-de-",
-  "titre": "Un nouveau bilan fait état de 14 morts après l'explosion de l'usine près de la capitale serbe",
-  "titre_presse": "Un nouveau bilan fait état de 14 morts après l'explosion de l'usine près de la capitale serbe",
-  "domaine": "International",
-  "domaine_slug": "international",
-  "date": "2026-12-14",
-  "resume": "L'explosion d'une usine près de Belgrade, en Serbie, a fait 14 morts et plus de 1 700 blessés. La cause de l'accident reste inconnue, et les autorités mettent en garde contre les spéculations.",
-  "source": "Al Jazeera, BBC, Daily Maverick",
-  "liens": [
-   "https://www.bbc.co.uk/news/articles/cm4gn5dd5w29o?at_medium=RSS&at_campaign=rss"
-  ],
-  "une": false,
-  "importance": "haute",
-  "importance_note": 4,
-  "scenario_existe": false,
-  "scenario_url": null,
-  "scenario_statut": "veille",
-  "scenario_date": null
- },
- {
   "id": "donald-trump-se-dit-confiant-dans-le-fait-que-vladimir-pouti",
-  "titre": "Trump se dit confiant que Poutine va cesser d'intensifier la guerre en Ukraine",
+  "titre": "Trump se dit confiant que Poutine cessera d'intensifier la guerre en Ukraine",
   "titre_presse": "Donald Trump se dit confiant dans le fait que Vladimir Poutine va cesser d’intensifier la guerre en Ukraine - Ouest-France",
   "domaine": "International",
   "domaine_slug": "international",
   "date": "2026-12-14",
-  "resume": "Donald Trump a déclaré être confiant que Vladimir Poutine va arrêter d'intensifier la guerre en Ukraine. Cette déclaration soulève la question de l'évolution du conflit et des possibles négociations à venir.",
-  "source": "Euronews, Japan Times, New York Times",
+  "resume": "Donald Trump a exprimé sa confiance dans le fait que Vladimir Poutine mettra fin à l'escalade du conflit en Ukraine. Cette déclaration intervient alors que le président russe doit participer par visioconférence au sommet du G20.",
+  "source": "Euronews, Japan Times, The Globe and Mail",
   "liens": [
    "https://www.euronews.com/2026/12/13/trump-confident-putin-will-stop-escalating-ukraine-war"
   ],
   "une": false,
   "importance": "haute",
   "importance_note": 5,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
+  "id": "instagram-whatsapp-facebook-plusieurs-services-du-groupe-met",
+  "titre": "Instagram, WhatsApp, Facebook : plusieurs services du groupe Meta touchés par une panne mondiale",
+  "titre_presse": "Instagram, WhatsApp, Facebook... Plusieurs services du groupe Meta affectés par une panne",
+  "domaine": "Sciences",
+  "domaine_slug": "sciences-environnement",
+  "date": "2026-12-14",
+  "resume": "Des milliers d'utilisateurs aux États-Unis, en Australie et à Hong Kong ont signalé des difficultés d'accès à Facebook, Instagram, WhatsApp et l'application Muse.",
+  "source": "Channel NewsAsia, Dawn, Euronews",
+  "liens": [
+   "https://www.theguardian.com/technology/2026/dec/14/meta-down-instagram-facebook-whatsapp-outage-reported-us-australia",
+   "https://www.scmp.com/news/hong-kong/society/article/3377964/global-meta-outage-hits-whatsapp-facebook-and-muse-disrupting-users-hong-kong",
+   "https://www.rte.ie/news/world/2026/1214/1602796-social-media-outages/"
+  ],
+  "une": false,
+  "importance": "haute",
+  "importance_note": 2,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
+  "id": "trump-is-preparing-to-host-new-israeli-leader-at-mar-a-lago-",
+  "titre": "Trump prépare une rencontre avec le nouveau Premier ministre israélien",
+  "titre_presse": "Trump Is Preparing to Host New Israeli Leader at Mar-a-Lago Next Week",
+  "domaine": "International",
+  "domaine_slug": "international",
+  "date": "2026-12-14",
+  "resume": "Donald Trump va recevoir le nouveau Premier ministre israélien Gadi Eisenkot à Mar-a-Lago la semaine prochaine. Cette rencontre vise à renforcer les liens entre les deux alliés.",
+  "source": "Al Jazeera, BBC, Haaretz",
+  "liens": [
+   "https://www.bbc.co.uk/news/articles/cqn7046m1k77o?at_medium=RSS&at_campaign=rss",
+   "https://www.washingtonpost.com/world/2026/12/13/new-israeli-leader-gadi-eisenkot-set-meet-trump-mar-a-lago-next-week/"
+  ],
+  "une": false,
+  "importance": "haute",
+  "importance_note": 4,
   "scenario_existe": false,
   "scenario_url": null,
   "scenario_statut": "veille",
@@ -47,7 +70,7 @@
   "domaine_slug": "politique-institutions",
   "date": "2026-12-14",
   "resume": "Un an après la fusillade de Bondi, l'image d'une Australie harmonieuse et sûre reste brisée. Le pays, divisé, cherche encore des raisons d'espérer.",
-  "source": "Al Jazeera, BBC, Hindustan Times",
+  "source": "Al Jazeera, BBC, Japan Times",
   "liens": [
    "https://www.bbc.co.uk/news/articles/c3dx1e4l99yno?at_medium=RSS&at_campaign=rss"
   ],
@@ -60,16 +83,62 @@
   "scenario_date": null
  },
  {
-  "id": "why-china-s-wealthy-are-falling-out-of-love-with-luxury-labe",
-  "titre": "Les riches Chinois se détournent des grandes marques de luxe",
-  "titre_presse": "Why China’s wealthy are falling out of love with luxury labels",
-  "domaine": "Économie",
-  "domaine_slug": "economie-entreprises",
+  "id": "netanyahu-vows-we-ve-only-just-begun-as-protests-against-new",
+  "titre": "Netanyahu promet de continuer après des heurts lors de manifestations",
+  "titre_presse": "Netanyahu vows ‘we’ve only just begun’ as protests against new government turn violent",
+  "domaine": "International",
+  "domaine_slug": "international",
   "date": "2026-12-14",
-  "resume": "Les consommateurs chinois aisés privilégient désormais les expériences, les plaisirs discrets et de nouveaux signes de statut social. Les géants européens du luxe, de Gucci à Louis Vuitton, ont du mal à conserver leur attrait auprès de cette clientèle.",
-  "source": "Channel NewsAsia, The Economist",
+  "resume": "L'ancien Premier ministre Benjamin Netanyahu a salué des manifestations de ses partisans devenues violentes à Tel Aviv. Il affirme que le mouvement ne fait que commencer.",
+  "source": "Daily Maverick, Hindustan Times, RTE",
   "liens": [
-   "https://www.channelnewsasia.com/luxury/obsessions/china-wealthy-luxury-brands-changing-consumer-tastes-6713696"
+   "https://www.straitstimes.com/world/middle-east/netanyahu-says-weve-only-just-begun-after-protest-ends-in-violence",
+   "https://news.sky.com/story/netanyahu-proud-of-demonstrators-after-violent-clashes-in-tel-aviv-13623301",
+   "https://www.rte.ie/news/world/2026/1213/1602731-israel-protests/"
+  ],
+  "une": false,
+  "importance": "haute",
+  "importance_note": 4,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "publie",
+  "scenario_date": null
+ },
+ {
+  "id": "eisenkot-trump-et-les-relations-entre-israel-et-les-etats-un",
+  "titre": "Eisenkot et Trump face au chantier des relations israélo-américaines",
+  "titre_presse": "Eisenkot, Trump et les relations entre Israël et les Etats-Unis, un chantier titanesque",
+  "domaine": "International",
+  "domaine_slug": "international",
+  "date": "2026-12-14",
+  "resume": "Le nouveau Premier ministre israélien Gadi Eisenkot doit restaurer les liens avec les États-Unis après le départ de Netanyahu. L'ambassadeur israélien à Washington a démissionné.",
+  "source": "Axios, Le Figaro, Le Monde",
+  "liens": [
+   "https://www.lemonde.fr/international/article/2026/12/12/l-ambassadeur-d-israel-aux-etats-unis-demissionne-apres-l-arrivee-du-nouveau-premier-ministre-gadi-eisenkot_6820906_3210.html",
+   "https://www.lemonde.fr/idees/article/2026/12/11/israel-changer-de-premier-ministre-ne-suffit-pas_6820693_3232.html",
+   "https://www.lefigaro.fr/international/les-premiers-pas-du-nouveau-premier-ministre-gadi-eisenkot-pour-reparer-israel-20261211"
+  ],
+  "une": false,
+  "importance": "haute",
+  "importance_note": 4,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
+  "id": "india-coal-mine-explosion-kills-two-and-leaves-at-least-53-w",
+  "titre": "Explosion dans une mine de charbon en Inde : deux morts et au moins 53 mineurs piégés",
+  "titre_presse": "India coal mine explosion kills two and leaves at least 53 workers trapped",
+  "domaine": "International",
+  "domaine_slug": "international",
+  "date": "2026-12-14",
+  "resume": "Une explosion dans une mine de charbon au Bengale-Occidental a tué deux personnes et piégé au moins 53 mineurs. Les secours sont mobilisés pour tenter de sauver les travailleurs bloqués sous terre.",
+  "source": "Al Jazeera, Channel NewsAsia, Daily Maverick",
+  "liens": [
+   "https://www.aljazeera.com/news/2026/12/14/forty-indian-coal-miners-feared-trapped-after-mine-explosion?traffic_source=rss",
+   "https://www.scmp.com/news/asia/south-asia/article/3377935/indian-air-force-joins-rescue-after-west-bengal-coal-mine-blast-traps-40-workers",
+   "https://www.channelnewsasia.com/asia/india-coal-mine-explosion-west-bengal-6714236"
   ],
   "une": false,
   "importance": "normale",
@@ -81,12 +150,12 @@
  },
  {
   "id": "italy-japan-160-years-of-relations-over-300-events-in-2026",
-  "titre": "Italie-Japon : 160 ans de relations, plus de 300 événements en 2026",
+  "titre": "Plus de 300 événements prévus pour les 160 ans de relations Italie-Japon en 2026",
   "titre_presse": "Italy-Japan: ‘160 Years of Relations,’ Over 300 Events in 2026",
   "domaine": "International",
   "domaine_slug": "international",
   "date": "2026-12-14",
-  "resume": "L'Italie et le Japon célèbrent 160 ans de relations diplomatiques avec plus de 300 événements prévus en 2026. Ce programme vise à renforcer le partenariat stratégique spécial entre les deux pays.",
+  "resume": "L'Italie et le Japon célébreront leurs 160 ans de relations diplomatiques avec plus de 300 événements en 2026. Cette programmation dense souligne la volonté des deux pays de renforcer leur partenariat stratégique.",
   "source": "ANSA, The Diplomat",
   "liens": [
    "https://www.ansa.it/english/news/news_from_embassies/2026/12/13/italy-japan-160-years-of-relations-over-300-events-in-2026_e335a107-363c-4a1f-b0ff-d55c7f861369.html"
@@ -121,13 +190,55 @@
   "scenario_date": null
  },
  {
-  "id": "un-seisme-de-magnitude-5-8-fait-au-moins-39-morts-dans-le-no",
-  "titre": "Un séisme de magnitude 5,8 fait au moins 39 morts dans le nord-ouest de la Chine",
-  "titre_presse": "Un séisme de magnitude 5,8 fait au moins 39 morts dans le nord-ouest de la Chine",
+  "id": "world-news-in-brief-deadly-floods-in-gaza-human-rights-under",
+  "titre": "Inondations meurtrières à Gaza et droits humains menacés selon l'ONU",
+  "titre_presse": "World News in Brief: Deadly floods in Gaza, human rights under attack, famine risk in Yemen",
   "domaine": "International",
   "domaine_slug": "international",
   "date": "2026-12-14",
-  "resume": "Un tremblement de terre de magnitude 5,8 a frappé le nord-ouest de la Chine, faisant au moins 39 morts. Les autorités locales mettent en garde contre d'éventuelles répliques et appellent à la prudence.",
+  "resume": "De fortes pluies frappent Gaza, où des personnes sont tuées, blessées et déplacées dans des conditions dangereuses. L'ONU alerte aussi sur les atteintes aux droits humains et le risque de famine au Yémen.",
+  "source": "Dawn, Nations unies",
+  "liens": [
+   "https://news.un.org/feed/view/en/story/2026/12/1168981"
+  ],
+  "une": false,
+  "importance": "normale",
+  "importance_note": 3,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
+  "id": "trump-floats-daughter-ivanka-for-un-envoy-post-she-swiftly-r",
+  "titre": "Trump propose sa fille Ivanka comme ambassadrice à l'ONU, elle refuse",
+  "titre_presse": "Trump floats daughter Ivanka for UN envoy post, she swiftly rules it out",
+  "domaine": "International",
+  "domaine_slug": "international",
+  "date": "2026-12-14",
+  "resume": "Le président américain Donald Trump a suggéré que sa fille Ivanka devienne ambassadrice des États-Unis à l'ONU. Elle a rapidement décliné l'offre sur les réseaux sociaux.",
+  "source": "Euronews, Hindustan Times, NDTV",
+  "liens": [
+   "https://www.euronews.com/2026/12/14/donald-trump-floats-daughter-ivanka-as-next-ambassador-to-the-un-she-declines",
+   "https://www.scmp.com/news/world/united-states-canada/article/3377954/trump-muses-about-daughter-ivanka-un-ambassador-she-says-no",
+   "https://www.straitstimes.com/world/united-states/trump-floats-daughter-ivanka-as-next-un-ambassador-she-declines"
+  ],
+  "une": false,
+  "importance": "haute",
+  "importance_note": 2,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
+  "id": "un-seisme-de-magnitude-5-8-fait-des-dizaines-de-morts-dans-l",
+  "titre": "Un séisme de magnitude 5,8 fait des dizaines de morts dans le nord-ouest de la Chine",
+  "titre_presse": "Un séisme de magnitude 5,8 fait des dizaines de morts dans le nord-ouest de la Chine",
+  "domaine": "Sciences",
+  "domaine_slug": "sciences-environnement",
+  "date": "2026-12-14",
+  "resume": "Un tremblement de terre de magnitude 5,8 a frappé le nord-ouest de la Chine, causant la mort de dizaines de personnes. La secousse a également été ressentie dans une région voisine.",
   "source": "20 Minutes, ABC Australie, Al Jazeera",
   "liens": [
    "https://www.euronews.com/2026/12/14/powerful-58-magnitude-earthquake-kills-at-least-39-people-in-chinas-northwestern-gansu-pro"
@@ -141,18 +252,40 @@
   "scenario_date": null
  },
  {
-  "id": "british-pm-burnham-vows-to-call-out-putin-over-ukraine-at-g2",
-  "titre": "Le Premier ministre britannique Burnham promet de dénoncer Poutine sur l'Ukraine au G20",
-  "titre_presse": "British PM Burnham vows to call out Putin over Ukraine at G20",
+  "id": "world-leaders-arrive-for-trump-hosted-g20-putin-to-join-on-z",
+  "titre": "Les dirigeants mondiaux arrivent au G20, Poutine participera par Zoom",
+  "titre_presse": "World leaders arrive for Trump-hosted G20, Putin to join on Zoom",
   "domaine": "International",
   "domaine_slug": "international",
   "date": "2026-12-14",
-  "resume": "Le Premier ministre britannique Andy Burnham a promis de dénoncer Vladimir Poutine au sujet de l'Ukraine lors du sommet du G20. Il estime que cette démarche est plus forte qu'un geste de protestation symbolique.",
-  "source": "Daily Maverick, South China Morning Post, Straits Times",
+  "resume": "Le président russe Vladimir Poutine se joindra par visioconférence au sommet du G20 organisé par Donald Trump. Les tensions commerciales et le conflit en Ukraine devraient dominer les discussions.",
+  "source": "Euractiv, Japan Times, Korea Times",
   "liens": [
-   "https://www.scmp.com/news/world/united-states-canada/article/3377920/uks-andy-burnham-arrives-g20-miami-ai-aims-challenge-putin",
-   "https://www.straitstimes.com/world/europe/uks-burnham-vows-to-call-out-putin-over-ukraine-at-g20",
-   "https://www.thehindu.com/news/international/uks-burnham-vows-to-call-out-putin-over-ukraine-at-g20/article71811828.ece"
+   "https://www.japantimes.co.jp/news/2026/12/13/world/politics/trump-putin-zoom-g20-zelenskyy/",
+   "https://www.straitstimes.com/world/united-states/world-leaders-arrive-for-trump-hosted-g20-putin-to-join-on-zoom",
+   "https://www.thehindu.com/news/international/world-leaders-arrive-for-trump-hosted-g20-putin-to-join-on-zoom/article71811961.ece"
+  ],
+  "une": false,
+  "importance": "haute",
+  "importance_note": 5,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
+  "id": "en-israel-gadi-eisenkot-sur-le-point-de-lancer-une-commissio",
+  "titre": "Gadi Eisenkot va lancer une commission d'enquête sur le 7-Octobre",
+  "titre_presse": "En Israël, Gadi Eisenkot sur le point de lancer une commission d'enquête sur le 7-Octobre",
+  "domaine": "International",
+  "domaine_slug": "international",
+  "date": "2026-12-14",
+  "resume": "Le nouveau Premier ministre israélien Gadi Eisenkot a promis une enquête indépendante sur l'attaque du 7 octobre. Cette décision marque un changement après le refus de son prédécesseur d'ouvrir une telle commission.",
+  "source": "Asia Times, Deutsche Welle, Euronews",
+  "liens": [
+   "https://www.euronews.com/2026/12/13/israeli-pm-eisenkot-moves-to-establish-state-commission-of-inquiry-into-7-october-attacks",
+   "https://www.dw.com/en/israeli-pm-eisenkot-to-launch-independent-probe-into-october-7-attacks/a-80213057?maca=en-rss-en-all-1573-rdf",
+   "https://asiatimes.com/2026/12/eisenkot-heralds-a-kinder-gentler-status-quo-in-israel/"
   ],
   "une": false,
   "importance": "haute",
@@ -163,22 +296,61 @@
   "scenario_date": null
  },
  {
-  "id": "les-dirigeants-du-g20-arrivent-a-miami-poutine-attendu-en-vi",
-  "titre": "Les dirigeants du G20 arrivent à Miami, Poutine attendu en visioconférence",
-  "titre_presse": "Les dirigeants du G20 arrivent à Miami, Poutine attendu en visioconférence",
-  "domaine": "International",
-  "domaine_slug": "international",
+  "id": "ce-que-l-on-sait-des-cyberattaques-sur-trois-ministeres",
+  "titre": "Trois ministères français victimes de cyberattaques, dont Bercy",
+  "titre_presse": "Ce que l’on sait des cyberattaques sur trois ministères",
+  "domaine": "Politique",
+  "domaine_slug": "politique-institutions",
   "date": "2026-12-14",
-  "resume": "Les dirigeants du G20 se réunissent à Miami, tandis que Vladimir Poutine participera par visioconférence. Les tensions commerciales et le conflit en Ukraine devraient dominer les discussions.",
-  "source": "Euractiv, France 24, Japan Times",
+  "resume": "Des cyberattaques ont visé trois ministères français, dont celui de l'Économie. Des services informatiques ont été mis hors ligne par précaution pendant les enquêtes.",
+  "source": "BFM, BFM TV, Challenges",
   "liens": [
-   "https://www.japantimes.co.jp/news/2026/12/13/world/politics/trump-putin-zoom-g20-zelenskyy/",
-   "https://www.straitstimes.com/world/united-states/world-leaders-arrive-for-trump-hosted-g20-putin-to-join-on-zoom",
-   "https://www.thehindu.com/news/international/world-leaders-arrive-for-trump-hosted-g20-putin-to-join-on-zoom/article71811961.ece"
+   "https://www.lefigaro.fr/conjoncture/piratage-en-serie-a-bercy-apres-le-fisc-la-direction-generale-du-tresor-a-son-tour-victime-d-une-cyberattaque-20261212"
   ],
   "une": false,
   "importance": "haute",
-  "importance_note": 5,
+  "importance_note": 4,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "prevu",
+  "scenario_date": "2026-12-16"
+ },
+ {
+  "id": "trois-jours-de-deuil-national-en-serbie-apres-la-deflagratio",
+  "titre": "Trois jours de deuil national en Serbie après une explosion meurtrière",
+  "titre_presse": "Trois jours de deuil national en Serbie après la déflagration qui a fait onze morts et près de 1800 blessés",
+  "domaine": "International",
+  "domaine_slug": "international",
+  "date": "2026-12-14",
+  "resume": "Une explosion dans une usine d'explosifs en Serbie a fait onze morts et près de 1800 blessés. Le pays observe trois jours de deuil national.",
+  "source": "BBC, Daily Maverick, Deutsche Welle",
+  "liens": [
+   "https://www.lemonde.fr/international/article/2026/12/13/explosion-dans-une-usine-en-serbie-le-bilan-passe-a-14-morts-apres-la-decouverte-de-nouveaux-corps-le-pays-entame-trois-jours-de-deuil-national_6821355_3211.html",
+   "https://www.lexpress.fr/monde/europe/serbie-une-puissante-explosion-retentit-a-proximite-dune-usine-dexplosifs-pres-de-300-blesses-admis-SHZGHD2H4JCAHLNJ4DUKCHVKAY/"
+  ],
+  "une": false,
+  "importance": "haute",
+  "importance_note": 4,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
+  "id": "the-world-can-change-children-take-centre-stage-as-unicef-tu",
+  "titre": "Les enfants au centre des célébrations des 80 ans de l'UNICEF",
+  "titre_presse": "‘The world can change’: Children take centre stage as UNICEF turns 80",
+  "domaine": "International",
+  "domaine_slug": "international",
+  "date": "2026-12-14",
+  "resume": "L'UNICEF a mis les enfants à l'honneur pour son 80e anniversaire. Cela rappelle l'importance de protéger les droits des enfants dans le monde.",
+  "source": "Nations unies, RTE",
+  "liens": [
+   "https://news.un.org/feed/view/en/story/2026/12/1168992"
+  ],
+  "une": false,
+  "importance": "normale",
+  "importance_note": 1,
   "scenario_existe": false,
   "scenario_url": null,
   "scenario_statut": "veille",
@@ -227,121 +399,13 @@
   "scenario_date": null
  },
  {
-  "id": "israel-eisenkot-lance-une-commission-d-enquete-d-etat-sur-l-",
-  "titre": "Israël : Eisenkot lance une commission d’enquête d’État sur l’attaque du 7-Octobre",
-  "titre_presse": "Israël : Eisenkot lance une commission d’enquête d’État sur l’attaque du 7-Octobre",
-  "domaine": "International",
-  "domaine_slug": "international",
-  "date": "2026-12-13",
-  "resume": "Eisenkot, who has vowed to \"write a new chapter for Israel,\" has said the public \"deserves to know what happened before, during and after\" the Hamas-led attacks.",
-  "source": "Asia Times, Deutsche Welle, Euronews",
-  "liens": [
-   "https://www.euronews.com/2026/12/13/israeli-pm-eisenkot-moves-to-establish-state-commission-of-inquiry-into-7-october-attacks",
-   "https://www.dw.com/en/israeli-pm-eisenkot-to-launch-independent-probe-into-october-7-attacks/a-80213057?maca=en-rss-en-all-1573-rdf",
-   "https://asiatimes.com/2026/12/eisenkot-heralds-a-kinder-gentler-status-quo-in-israel/"
-  ],
-  "une": false,
-  "importance": "haute",
-  "importance_note": 4,
-  "scenario_existe": false,
-  "scenario_url": null,
-  "scenario_statut": "veille",
-  "scenario_date": null
- },
- {
-  "id": "presidentielle-2027-premier-grand-meeting-a-lyon-et-premier-",
-  "titre": "Présidentielle 2027 : premier grand meeting à Lyon et premier grand test pour David Lisnard",
-  "titre_presse": "Présidentielle 2027 : premier grand meeting à Lyon et premier grand test pour David Lisnard",
-  "domaine": "Politique",
-  "domaine_slug": "politique-institutions",
-  "date": "2026-12-14",
-  "resume": "David Lisnard a tenu son premier grand meeting de campagne à Lyon, devant des sympathisants enthousiastes. Ce rassemblement vise à tester sa popularité en vue de la présidentielle de 2027.",
-  "source": "BFM TV, Euronews, France 24",
-  "liens": [
-   "https://www.franceinfo.fr/politique/david-lisnard/david-lisnard-se-presente-en-candidat-du-bon-sens-et-se-voit-deja-au-second-tour-de-la-presidentielle-devant-jean-luc-melenchon-lors-de-son-premier-meeting-de-campagne-a-lyon_8327898.html#xtor=RSS-3-%5Bpolitique%5D",
-   "https://www.france24.com/fr/vid%C3%A9o/20261213-replay-premier-meeting-de-david-lisnard-un-vent-d-espoir-se-l%C3%A8ve",
-   "https://www.rfi.fr/fr/france/20261213-pr%C3%A9sidentielle-en-france-%C3%A0-lyon-david-lisnard-teste-sa-popularit%C3%A9-et-cible-l-extr%C3%AAme-gauche"
-  ],
-  "une": false,
-  "importance": "haute",
-  "importance_note": 4,
-  "scenario_existe": false,
-  "scenario_url": null,
-  "scenario_statut": "publie",
-  "scenario_date": null
- },
- {
-  "id": "this-snowflake-hides-a-mathematical-mystery-can-you-solve-it",
-  "titre": "Un flocon de neige cache un mystère mathématique à résoudre",
-  "titre_presse": "This snowflake hides a mathematical mystery. Can you solve it?",
-  "domaine": "Sciences",
-  "domaine_slug": "sciences-environnement",
-  "date": "2026-12-14",
-  "resume": "Un flocon de neige renferme une énigme mathématique que les lecteurs sont invités à résoudre. Ce défi illustre comment des phénomènes naturels peuvent cacher des problèmes mathématiques complexes.",
-  "source": "Hacker News, Scientific American",
-  "liens": [
-   "https://www.scientificamerican.com/article/math-puzzle-cut-snowflakes/"
-  ],
-  "une": false,
-  "importance": "normale",
-  "importance_note": 1,
-  "scenario_existe": false,
-  "scenario_url": null,
-  "scenario_statut": "veille",
-  "scenario_date": null
- },
- {
-  "id": "us-judge-blocks-trump-s-plans-to-redevelop-east-potomac-golf",
-  "titre": "Un juge américain bloque les projets de Trump pour le terrain de golf d'East Potomac",
-  "titre_presse": "US judge blocks Trump’s plans to redevelop East Potomac golf course",
-  "domaine": "Politique",
-  "domaine_slug": "politique-institutions",
-  "date": "2026-12-14",
-  "resume": "Un juge fédéral a bloqué indéfiniment le plan de Donald Trump visant à fermer un espace de loisirs pour le transformer en golf de championnat. Cette décision est le dernier obstacle aux projets de rénovation de la capitale par le président.",
-  "source": "Al Jazeera, Financial Times, RTE",
-  "liens": [
-   "https://www.aljazeera.com/news/2026/12/13/us-judge-blocks-trumps-plans-to-redevelop-east-potomac-golf-course?traffic_source=rss",
-   "https://www.thehindu.com/news/international/judge-blocks-us-president-trumps-dc-golf-course-redo-in-latest-setback-for-his-washington-revamp/article71810150.ece",
-   "https://www.rte.ie/news/2026/1213/1602744-trump-golf-course/"
-  ],
-  "une": false,
-  "importance": "normale",
-  "importance_note": 3,
-  "scenario_existe": false,
-  "scenario_url": null,
-  "scenario_statut": "veille",
-  "scenario_date": null
- },
- {
-  "id": "trump-to-meet-israel-s-eisenkot-at-mar-a-lago-as-he-weighs-i",
-  "titre": "Trump va rencontrer le nouveau Premier ministre israélien Eisenkot à Mar-a-Lago",
-  "titre_presse": "Trump to meet Israel's Eisenkot at Mar-a-Lago as he weighs Iran strikes",
-  "domaine": "International",
-  "domaine_slug": "international",
-  "date": "2026-12-14",
-  "resume": "Donald Trump accueillera Gadi Eisenkot, nouveau Premier ministre israélien, à Mar-a-Lago pour des discussions. Cette rencontre permettra d'aborder les tensions autour de l'Iran et de Gaza, alors que l'alliance américano-israélienne est scrutée.",
-  "source": "Al Jazeera, Axios, Haaretz",
-  "liens": [
-   "https://www.washingtonpost.com/world/2026/12/13/new-israeli-leader-gadi-eisenkot-set-meet-trump-mar-a-lago-next-week/",
-   "https://www.aljazeera.com/news/2026/12/14/trump-to-host-israeli-prime-minister-gadi-eisenkot-at-mar-a-lago-next-week?traffic_source=rss",
-   "https://www.scmp.com/news/world/middle-east/article/3377916/israels-eisenkot-expected-meet-trump-florida-month-official-says"
-  ],
-  "une": false,
-  "importance": "haute",
-  "importance_note": 4,
-  "scenario_existe": false,
-  "scenario_url": null,
-  "scenario_statut": "veille",
-  "scenario_date": null
- },
- {
   "id": "pourquoi-les-compagnies-minieres-hesitent-a-investir-a-long-",
-  "titre": "Pourquoi les compagnies minières hésitent à investir à long terme",
+  "titre": "Les compagnies minières hésitent à investir à long terme",
   "titre_presse": "Pourquoi les compagnies minières hésitent à investir à long terme",
   "domaine": "Économie",
   "domaine_slug": "economie-entreprises",
   "date": "2026-12-14",
-  "resume": "Les compagnies minières montrent des réticences à s'engager dans des investissements à long terme. Cette hésitation a des conséquences sur la sécurisation de l'approvisionnement en minéraux critiques.",
+  "resume": "Les compagnies minières sont réticentes à s'engager dans des investissements à long terme. Cette hésitation freine les efforts de nombreux pays pour réduire leur dépendance à la Chine en minéraux critiques.",
   "source": "RFI, Usbek & Rica",
   "liens": [
    "https://www.rfi.fr/fr/podcasts/chronique-des-mati%C3%A8res-premi%C3%A8res/20261213-pourquoi-les-compagnies-mini%C3%A8res-h%C3%A9sitent-%C3%A0-investir-%C3%A0-long-terme"
@@ -355,35 +419,13 @@
   "scenario_date": null
  },
  {
-  "id": "les-plus-belles-etoiles-filantes-de-l-annee-s-offrent-a-vous",
-  "titre": "Les plus belles étoiles filantes de l'année visibles dans la nuit de dimanche à lundi",
-  "titre_presse": "Les plus belles étoiles filantes de l’année s’offrent à vous dans la nuit de dimanche à lundi",
-  "domaine": "Sciences",
-  "domaine_slug": "sciences-environnement",
-  "date": "2026-12-13",
-  "resume": "Une pluie d'étoiles filantes, les Géminides, sera observable dans la nuit de dimanche à lundi. Ce phénomène offre un spectacle céleste remarquable pour les amateurs d'astronomie.",
-  "source": "Le Monde, Ouest-France",
-  "liens": [
-   "https://www.lemonde.fr/sciences/article/2026/12/13/les-plus-belles-etoiles-filantes-de-l-annee-s-offrent-a-vous-dans-la-nuit-de-dimanche-a-lundi_6821342_1650684.html",
-   "https://www.ouest-france.fr/sciences/espace/une-pluie-detoiles-filantes-les-geminides-sera-visible-ce-dimanche-soir-89b76950-f63e-11f1-a42a-9e0dd52ecb90?utm_source=fluxpublicactu&utm_medium=fluxrss&utm_campaign=banquedecontenu",
-   "https://news.google.com/rss/articles/CBMi-AFBVV95cUxONTFFR1B4R3lsR2lBUnJQUEVQVnZRZDJfS25sLTFrRjhVLUY3SnYtQ2NhSGpXQmQtQ1dId2lLbWVBa2h5OWxXX0tQTE9IN2NLMi0wVThWOUFCTUozV3V6Mi1uTWY4eXByZ2RXZHZKYTBnY2F1NnU3UFU5emhKR2ZyLTdVSVU1QWNCX1UyVXhJVnFLck1XMnBIMnhlS0s2RU1EVGNlVkpUcEd3NzlDaW5iaVV5ZmtialE0VXJsWUpwWXBOWk9vSFc4VnpQa1pXX0UydHFFM3E4X3hQSm8wbzg5TjlsamxkMGlkTW5IVW5vWWhySFI5ZUpQLQ?oc=5"
-  ],
-  "une": false,
-  "importance": "normale",
-  "importance_note": 1,
-  "scenario_existe": false,
-  "scenario_url": null,
-  "scenario_statut": "veille",
-  "scenario_date": null
- },
- {
   "id": "en-israel-le-nouveau-chef-de-la-diplomatie-qualifie-le-sort-",
-  "titre": "En Israël, le nouveau chef de la diplomatie qualifie le sort des Palestiniens de Gaza de «tragédie humaine»",
+  "titre": "Le nouveau chef de la diplomatie israélienne dénonce la tragédie humaine à Gaza",
   "titre_presse": "En Israël, le nouveau chef de la diplomatie qualifie le sort des Palestiniens de Gaza de «tragédie humaine»",
   "domaine": "International",
   "domaine_slug": "international",
   "date": "2026-12-13",
-  "resume": "Lors d’une cérémonie de passation de pouvoir, Yaïr Lapid a promis ce dimanche 13 décembre, de remédier à la gestion «catastrophique» de la diplomatie de son pays.",
+  "resume": "Yaïr Lapid, nouveau ministre des Affaires étrangères d'Israël, a qualifié la situation des Palestiniens de Gaza de tragédie humaine. Il promet un changement de cap diplomatique.",
   "source": "BBC, Haaretz, La Libre",
   "liens": [
    "https://www.liberation.fr/international/moyen-orient/en-israel-le-nouveau-chef-de-la-diplomatie-qualifie-le-sort-des-palestiniens-de-gaza-de-tragedie-humaine-20261213_D2QBTEBOFJGKVKLMBPN7J5KS4M/",
@@ -394,17 +436,17 @@
   "importance_note": 4,
   "scenario_existe": false,
   "scenario_url": null,
-  "scenario_statut": "prevu",
-  "scenario_date": "2026-12-14"
+  "scenario_statut": "veille",
+  "scenario_date": null
  },
  {
   "id": "israel-to-return-ambassador-to-spain-as-eisenkot-government-",
-  "titre": "Israël renvoie son ambassadeur en Espagne et rouvre son ambassade à Dublin",
+  "titre": "Israël renvoie son ambassadeur en Espagne pour renouer les liens",
   "titre_presse": "Israel to return ambassador to Spain as Eisenkot government seeks to mend ties",
   "domaine": "International",
   "domaine_slug": "international",
   "date": "2026-12-13",
-  "resume": "Le nouveau gouvernement de Gadi Eisenkot annonce le retour de l'ambassadeur israélien à Madrid et la réouverture de l'ambassade à Dublin. Cette décision vise à réparer les relations diplomatiques tendues sous l'ère précédente.",
+  "resume": "Le gouvernement d'Eisenkot annonce le retour de l'ambassadeur à Madrid et la réouverture de l'ambassade à Dublin. Cette décision vise à apaiser les tensions liées à la guerre à Gaza.",
   "source": "Euronews, Foreign Policy, The Globe and Mail",
   "liens": [
    "https://www.euronews.com/2026/12/13/israel-to-return-ambassador-to-spain-as-eisenkot-government-seeks-to-mend-ties"
@@ -418,63 +460,22 @@
   "scenario_date": null
  },
  {
-  "id": "leon-xiv-annonce-la-creation-de-sept-nouveaux-cardinaux-dont",
-  "titre": "Léon XIV annonce la création de sept nouveaux cardinaux, dont l’archevêque de Paris",
-  "titre_presse": "Léon XIV annonce la création de sept nouveaux cardinaux, dont l’archevêque de Paris",
-  "domaine": "Culture",
-  "domaine_slug": "culture-divertissement",
-  "date": "2026-12-13",
-  "resume": "Le pape Léon XIV a nommé sept nouveaux cardinaux, dont les archevêques de New York, Paris et Londres. Il s'agit des premières nominations cardinalices de son pontificat.",
-  "source": "20 Minutes, BFM TV, Deutsche Welle",
-  "liens": [
-   "https://www.dw.com/en/pope-leo-xiv-appoints-7-new-cardinals-in-first-papal-picks/a-80212320?maca=en-rss-en-all-1573-rdf",
-   "https://www.scmp.com/news/world/europe/article/3377904/pope-leo-appoint-first-7-cardinals-his-papacy-including-new-york-archbishop",
-   "https://www.straitstimes.com/world/europe/pope-leo-to-appoint-first-seven-cardinals-of-his-papacy-including-new-york-archbishop"
-  ],
-  "une": false,
-  "importance": "haute",
-  "importance_note": 3,
-  "scenario_existe": false,
-  "scenario_url": null,
-  "scenario_statut": "prevu",
-  "scenario_date": "2026-12-16"
- },
- {
-  "id": "une-association-de-journalistes-appelle-gadi-eisenkot-a-auto",
-  "titre": "Une association de journalistes appelle Gadi Eisenkot à autoriser la presse à accéder à la bande de Gaza",
-  "titre_presse": "Une association de journalistes appelle Gadi Eisenkot à autoriser la presse à accéder à la bande de Gaza",
+  "id": "pope-leo-xiv-announces-his-first-new-cardinals-adding-7-new-",
+  "titre": "Le pape Léon XIV nomme ses sept premiers cardinaux",
+  "titre_presse": "Pope Leo XIV announces his first new cardinals, adding 7 new 'princes' of the church",
   "domaine": "International",
   "domaine_slug": "international",
   "date": "2026-12-13",
-  "resume": "\"Laissez-nous entrer dans Gaza. Il est grand temps\", écrit l'Association de la presse étrangère au nouveau Premier ministre israélien.",
-  "source": "France Info, Straits Times, The Conversation",
+  "resume": "Le pape Léon XIV a annoncé la nomination de sept nouveaux cardinaux, dont les archevêques de New York, Paris et Londres. Cette première promotion cardinalice marque une étape importante de son pontificat.",
+  "source": "Deutsche Welle, Straits Times, The Globe and Mail",
   "liens": [
-   "https://www.franceinfo.fr/monde/palestine/gaza/une-association-de-journalistes-appelle-gadi-eisenkot-a-autoriser-la-presse-a-acceder-a-gaza_8327544.html#xtor=RSS-3-%5Bmonde%5D",
-   "https://www.franceinfo.fr/monde/palestine/gaza/une-association-de-journalistes-appelle-gadi-eisenkot-a-autoriser-la-presse-a-acceder-a-gaza_8327544.html#xtor=RSS-3-%5Beconomie%5D"
+   "https://www.dw.com/en/pope-leo-xiv-appoints-7-new-cardinals-in-first-papal-picks/a-80212320?maca=en-rss-en-all-1573-rdf",
+   "https://www.straitstimes.com/world/europe/pope-leo-to-appoint-first-seven-cardinals-of-his-papacy-including-new-york-archbishop",
+   "https://www.thehindu.com/news/international/pope-leo-xiv-announces-his-first-new-cardinals-adding-7-new-princes-of-the-church/article71810970.ece"
   ],
   "une": false,
   "importance": "normale",
   "importance_note": 2,
-  "scenario_existe": false,
-  "scenario_url": null,
-  "scenario_statut": "veille",
-  "scenario_date": null
- },
- {
-  "id": "a-la-tv-ce-soir-3-films-a-regarder-ce-dimanche-13-decembre-2",
-  "titre": "Trois films à regarder à la télévision ce dimanche 13 décembre",
-  "titre_presse": "À la TV ce soir : 3 films à regarder ce dimanche 13 décembre 2026",
-  "domaine": "Culture",
-  "domaine_slug": "culture-divertissement",
-  "date": "2026-12-13",
-  "resume": "Une sélection de trois films est proposée pour la soirée du dimanche 13 décembre à la télévision. Ce guide aide les téléspectateurs à choisir leur programme pour la soirée.",
-  "source": "France Culture, Journal du Geek",
-  "liens": [
-   "https://www.journaldugeek.com/2026/12/13/a-la-tv-ce-soir-3-films-a-regarder-ce-dimanche-13-decembre-2026/"
-  ],
-  "une": false,
-  "importance": "normale",
-  "importance_note": 1,
   "scenario_existe": false,
   "scenario_url": null,
   "scenario_statut": "veille",
@@ -487,11 +488,10 @@
   "domaine": "Politique",
   "domaine_slug": "politique-institutions",
   "date": "2026-12-13",
-  "resume": "Un récapitulatif des principaux événements survenus pendant le week-end des 12 et 13 décembre est proposé. Ce résumé permet de rattraper les informations marquantes des dernières quarante-huit heures.",
+  "resume": "Un récapitulatif des événements marquants du week-end des 12 et 13 décembre. Ce format permet aux lecteurs de rattraper les informations essentielles des dernières quarante-huit heures.",
   "source": "Le Monde, Libération",
   "liens": [
-   "https://www.lemonde.fr/les-decodeurs/article/2026/12/13/ce-qu-il-faut-retenir-de-l-actualite-du-week-end-des-12-et-13-decembre_6821399_4355770.html",
-   "https://www.liberation.fr/international/europe/explosion-en-serbie-alliance-ecolos-melenchon-le-pen-a-mayotte-lactu-de-ce-week-end-des-12-et-13-decembre-20261213_75UB76GRPBBE5GFTOZAQHFXURA/"
+   "https://www.lemonde.fr/les-decodeurs/article/2026/12/13/ce-qu-il-faut-retenir-de-l-actualite-du-week-end-des-12-et-13-decembre_6821399_4355770.html"
   ],
   "une": false,
   "importance": "normale",
@@ -502,20 +502,85 @@
   "scenario_date": null
  },
  {
-  "id": "ces-femmes-en-ont-assez-d-acheter-elles-memes-les-cadeaux-de",
-  "titre": "Ces femmes en ont assez d'acheter elles-mêmes les cadeaux de Noël que leur offre leur mari",
-  "titre_presse": "Ces femmes en ont assez d’acheter elles-mêmes les cadeaux de Noël que leur offre leur mari",
-  "domaine": "Culture",
-  "domaine_slug": "culture-divertissement",
+  "id": "what-spain-s-political-shift-means-for-vox-and-europe-s-far-",
+  "titre": "Ce que le virage à droite en Espagne change pour Vox et l'extrême droite européenne",
+  "titre_presse": "What Spain’s political shift means for Vox and Europe’s far-right axis",
+  "domaine": "International",
+  "domaine_slug": "international",
   "date": "2026-12-13",
-  "resume": "De nombreuses femmes dénoncent le fait de devoir acheter elles-mêmes les cadeaux de Noël que leurs maris leur offrent. Ce phénomène met en lumière la charge mentale et les inégalités dans la préparation des fêtes.",
-  "source": "Courrier international, Le Monde",
+  "resume": "L'extrême droite est sortie grande gagnante des élections espagnoles. Ce basculement pourrait peser sur la politique migratoire de l'Union européenne et sur les rapports entre les mouvements nationalistes.",
+  "source": "The Conversation, Wall Street Journal",
   "liens": [
-   "https://www.courrierinternational.com/article/societe-ces-femmes-en-ont-assez-d-acheter-elles-memes-les-cadeaux-de-noel-que-leur-offre-leur-mari_294132"
+   "https://theconversation.com/how-spains-shift-to-the-right-could-reshape-the-european-unions-migration-policy-298575",
+   "https://theconversation.com/what-spains-political-shift-means-for-vox-and-europes-far-right-axis-297901"
+  ],
+  "une": false,
+  "importance": "haute",
+  "importance_note": 4,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "publie",
+  "scenario_date": null
+ },
+ {
+  "id": "new-york-subway-killing-sparks-a-debate-over-chinese-immigra",
+  "titre": "Un meurtre dans le métro de New York relance le débat sur la place des immigrés chinois",
+  "titre_presse": "New York Subway Killing Sparks a Debate Over Chinese Immigrants’ Place in America",
+  "domaine": "Politique",
+  "domaine_slug": "politique-institutions",
+  "date": "2026-12-13",
+  "resume": "La mort d'un immigré chinois dans le métro de New York a provoqué des manifestations et des débats. Cet événement interroge le sentiment d'appartenance des immigrés chinois aux États-Unis.",
+  "source": "Euronews, The Diplomat",
+  "liens": [
+   "https://www.euronews.com/video/2026/12/13/us-killing-of-chinese-chef-sparks-nationwide-protests",
+   "https://thediplomat.com/2026/12/new-york-subway-killing-sparks-a-debate-over-chinese-immigrants-place-in-america/"
   ],
   "une": false,
   "importance": "normale",
-  "importance_note": 1,
+  "importance_note": 3,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
+  "id": "climate-management-practices-why-financial-markets-practical",
+  "titre": "Pratiques de gestion climatique – pourquoi les marchés financiers ne les récompensent pratiquement jamais",
+  "titre_presse": "Climate management practices – why financial markets practically never reward them",
+  "domaine": "Économie",
+  "domaine_slug": "economie-entreprises",
+  "date": "2026-12-13",
+  "resume": "A study of 298 large companies shows that only the most ambitious climate objectives go hand in hand with better financial performance on the stock market.",
+  "source": "Phys.org, The Conversation",
+  "liens": [
+   "https://theconversation.com/climate-management-practices-why-financial-markets-practically-never-reward-them-298612",
+   "https://phys.org/news/2026-12-climate-financial-reward.html"
+  ],
+  "une": false,
+  "importance": "normale",
+  "importance_note": 2,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
+  "id": "espagne-de-retour-d-exil-carles-puigdemont-promet-de-relance",
+  "titre": "Carles Puigdemont revient d'exil et veut relancer l'indépendantisme catalan",
+  "titre_presse": "Espagne : de retour d'exil, Carles Puigdemont promet de relancer le mouvement indépendantiste catalan",
+  "domaine": "International",
+  "domaine_slug": "international",
+  "date": "2026-12-13",
+  "resume": "Après neuf ans en Belgique, le dirigeant indépendantiste est rentré à Barcelone et appelle à relancer le mouvement. Son retour intervient peu avant l'arrivée de la droite au pouvoir à Madrid.",
+  "source": "L'Express, Le Figaro, Libération",
+  "liens": [
+   "https://www.lefigaro.fr/international/dans-les-coulisses-du-retour-de-carles-puigdemont-dans-une-catalogne-qui-a-change-sans-lui-20261212",
+   "https://www.liberation.fr/international/europe/lindependantiste-catalan-carles-puigdemont-est-rentre-en-espagne-apres-presque-une-decennie-dexil-20261212_4AWBXH64PJE2TDHKHANU2LWZEI/",
+   "https://www.lexpress.fr/monde/europe/espagne-de-retour-dexil-carles-puigdemont-promet-de-relancer-le-mouvement-independantiste-catalan-IATB24MWSBG3BPIVHLXBEME2PY/"
+  ],
+  "une": false,
+  "importance": "haute",
+  "importance_note": 4,
   "scenario_existe": false,
   "scenario_url": null,
   "scenario_statut": "veille",
@@ -542,38 +607,18 @@
   "scenario_date": null
  },
  {
-  "id": "sommet-du-g20-donald-trump-choisit-de-ne-pas-inviter-zelensk",
-  "titre": "Trump choisit de ne pas inviter Zelensky au sommet du G20, malgré la présence de Poutine",
-  "titre_presse": "Sommet du G20 : Donald Trump choisit de ne pas inviter Zelensky, malgré la présence de Poutine en visio",
-  "domaine": "International",
-  "domaine_slug": "international",
-  "date": "2026-12-13",
-  "resume": "Donald Trump a décidé de ne pas inviter le président ukrainien Volodymyr Zelensky au sommet du G20, alors que Vladimir Poutine y participera en visioconférence. Ce choix interroge sur la place de l'Ukraine dans les discussions diplomatiques internationales.",
-  "source": "Kyiv Independent, La Libre, Libération",
-  "liens": [
-   "https://www.liberation.fr/international/europe/sommet-du-g20-donald-trump-choisit-de-ne-pas-inviter-zelensky-malgre-labsence-de-poutine-20261211_UNVHPBKQJFCZLNTI3EHA6NL7W4/"
-  ],
-  "une": false,
-  "importance": "haute",
-  "importance_note": 5,
-  "scenario_existe": false,
-  "scenario_url": null,
-  "scenario_statut": "veille",
-  "scenario_date": null
- },
- {
   "id": "belgique-faute-d-accord-sur-le-budget-le-premier-ministre-ba",
-  "titre": "Belgique : faute d'accord sur le budget, le Premier ministre Bart De Wever démissionne",
+  "titre": "Le Premier ministre belge Bart De Wever démissionne sur fond de crise budgétaire",
   "titre_presse": "Belgique : faute d'accord sur le budget, le Premier ministre Bart De Wever jette l'éponge",
   "domaine": "International",
   "domaine_slug": "international",
   "date": "2026-12-13",
-  "resume": "Bart De Wever a présenté sa démission, acceptée par le roi Philippe, après l'échec des négociations budgétaires au sein de sa coalition. Ce départ laisse le pays sans accord sur son budget, un dossier central pour les finances publiques.",
-  "source": "Challenges, France 24, L'Express",
+  "resume": "Bart De Wever a remis sa démission au roi Philippe après l'échec des négociations budgétaires. Cette chute ouvre une période d'instabilité politique à deux ans et demi de la fin de la législature.",
+  "source": "La Tribune, Libération, RTS",
   "liens": [
-   "https://www.lemonde.fr/international/article/2026/12/12/belgique-le-premier-ministre-conservateur-bart-de-wever-demissionne-sur-fond-de-crise-budgetaire_6821174_3210.html",
    "https://www.liberation.fr/international/europe/en-belgique-le-premier-ministre-nationaliste-demissionne-sur-fond-de-crise-budgetaire-20261212_VBSQM6P7ZFEX5JEJPXTLPR52GY/",
-   "https://www.france24.com/fr/europe/20261212-belgique-le-premier-ministre-d%C3%A9missionne-faute-d-accord-sur-le-budget"
+   "https://www.latribune.fr/article/economie/international/45483692642512/belgique-faute-daccord-sur-le-budget-le-premier-ministre-bart-de-wever-jette-leponge",
+   "https://www.touteleurope.eu/vie-politique-des-etats-membres/belgique-le-roi-accepte-la-demission-du-premier-ministre-bart-de-wever-sur-fond-de-crise-budgetaire/"
   ],
   "une": false,
   "importance": "haute",
@@ -584,83 +629,20 @@
   "scenario_date": null
  },
  {
-  "id": "elon-musk-prevoit-de-construire-un-mur-antibruit-de-pres-de-",
-  "titre": "Elon Musk prévoit de construire un mur antibruit de près de 20 mètres de haut pour atténuer les nuisances sonores de son gigantesque centre de données IA",
-  "titre_presse": "Elon Musk prévoit de construire un mur antibruit de près de 20 mètres de haut pour atténuer les nuisances sonores de son gigantesque centre de données IA",
+  "id": "spacex-pour-mettre-fin-aux-nuisances-sonores-de-ses-data-cen",
+  "titre": "SpaceX veut construire un mur pour réduire les nuisances sonores de ses data centers",
+  "titre_presse": "SpaceX : pour mettre fin aux nuisances sonores de ses data centers, la société d'Elon Musk veut construire... un mur",
   "domaine": "Sciences",
   "domaine_slug": "sciences-environnement",
-  "date": "2026-12-13",
-  "resume": "SpaceX veut répondre aux plaintes des locaux quant aux nuisances créées par ses installations du Mississippi. Et ça va passer par un mur !",
+  "date": "2026-12-12",
+  "resume": "SpaceX prévoit d'ériger un mur pour atténuer les nuisances sonores de ses installations dans le Mississippi. Cette initiative vise à répondre aux plaintes des riverains.",
   "source": "Clubic, Jacobin",
   "liens": [
-   "https://www.clubic.com/actualite-644107-spacex-pour-mettre-fin-aux-nuisances-sonores-de-ses-data-centers-la-societe-d-elon-musk-veut-construire-un-mur.html",
-   "https://news.google.com/rss/articles/CBMixAJBVV95cUxOM3Y1dF9kaWdQanFCNjktTVktaGttRnBZOE94eUxSSThNMTZrN3hOcnBjYi1NdUxnS3R4d2M0TFVKcXBtd0lYQmllQVlMcklLQjdxRDMwX1poOEQ4MTViZ3V5WkVnNEZEWHhFOXgxREx0aDVMMW9pSHVCbU9DWDczRmJMcVRHeXFSUVd1dnJGbHJsdWZ6dlRxVm16VVNIbmNjdDhiYlpqRjk2YnU3Y2JSVEJXRUo5VVBUazloRnYtRDMyM2cwQUNtS0t0SjB0SGt3M0hPXzBTRGJ0U1RjU3B2SGh4alZRSElZWEN3LVdhTUhfSnZVcHM5TWlXLUVWUTgtbXNwLVVQellFY09Pck5faHVraG5kWnFkTEkwVjlWb05WRkl3ZTVpdHk0SVBiQXoybG53VE5ZNTZVUFczckNmVzNzVi0?oc=5"
+   "https://www.clubic.com/actualite-644107-spacex-pour-mettre-fin-aux-nuisances-sonores-de-ses-data-centers-la-societe-d-elon-musk-veut-construire-un-mur.html"
   ],
   "une": false,
   "importance": "normale",
   "importance_note": 1,
-  "scenario_existe": false,
-  "scenario_url": null,
-  "scenario_statut": "veille",
-  "scenario_date": null
- },
- {
-  "id": "israel-entre-benyamin-netanyahou-et-gadi-eisenkot-la-guerre-",
-  "titre": "Israël : entre Benyamin Netanyahou et Gadi Eisenkot, la guerre ne fait que commencer",
-  "titre_presse": "Israël : entre Benyamin Netanyahou et Gadi Eisenkot, la guerre ne fait que commencer",
-  "domaine": "International",
-  "domaine_slug": "international",
-  "date": "2026-12-13",
-  "resume": "Dans la soirée, les partisans du nouveau premier ministre, Gadi Eisenkot, se sont réunis par milliers sur la place des Otages, tandis que ceux de son prédécesseur se rassemblaient rue Kaplan, à quelques pâtés de…",
-  "source": "Eurotopics, France 24, L'Express",
-  "liens": [
-   "https://www.lemonde.fr/international/article/2026/12/13/israel-manifestations-rivales-a-tel-aviv-entre-partisans-de-gadi-eisenkot-et-de-benyamin-netanyahou_6821341_3210.html",
-   "https://www.france24.com/fr/moyen-orient/20261212-isra%C3%ABl-manifestations-rivales-%C3%A0-tel-aviv-entre-soutiens-d-einsekot-et-de-netanyahu",
-   "https://www.france24.com/fr/%C3%A9missions/on-va-plus-loin/20261211-isra%C3%ABl-eisenkot-remplace-netanyahu"
-  ],
-  "une": false,
-  "importance": "haute",
-  "importance_note": 4,
-  "scenario_existe": false,
-  "scenario_url": null,
-  "scenario_statut": "veille",
-  "scenario_date": null
- },
- {
-  "id": "geminides-2026-la-pluie-de-meteores-bien-visible-en-decembre",
-  "titre": "Géminides 2026 : la pluie de météores bien visible en décembre en Europe",
-  "titre_presse": "Géminides 2026 : la pluie de météores bien visible en décembre en Europe",
-  "domaine": "Sciences",
-  "domaine_slug": "sciences-environnement",
-  "date": "2026-12-13",
-  "resume": "L'essaim des Géminides atteint son pic dans la nuit du 13 au 14 décembre, avec une visibilité particulièrement bonne cette année. Les amateurs d'étoiles filantes pourront en profiter dans des conditions favorables.",
-  "source": "Euronews, NASA",
-  "liens": [
-   "https://fr.euronews.com/2026/12/13/geminides-2026-la-pluie-de-meteores-bien-visible-en-decembre-en-europe"
-  ],
-  "une": false,
-  "importance": "normale",
-  "importance_note": 1,
-  "scenario_existe": false,
-  "scenario_url": null,
-  "scenario_statut": "veille",
-  "scenario_date": null
- },
- {
-  "id": "israel-a-gaza-les-palestiniens-prudents-apres-l-arrivee-au-p",
-  "titre": "Israël: à Gaza, les Palestiniens prudents après l'arrivée au pouvoir de Gadi Eisenkot",
-  "titre_presse": "Israël: à Gaza, les Palestiniens prudents après l'arrivée au pouvoir de Gadi Eisenkot",
-  "domaine": "International",
-  "domaine_slug": "international",
-  "date": "2026-12-12",
-  "resume": "Les Palestiniens de Gaza se montrent prudents après l'arrivée au pouvoir du nouveau Premier ministre israélien Gadi Eisenkot. Malgré le changement de dirigeant, les positions sur le conflit et la question palestinienne restent inchangées.",
-  "source": "Axios, Le Figaro, Le Monde",
-  "liens": [
-   "https://www.lemonde.fr/idees/article/2026/12/11/israel-changer-de-premier-ministre-ne-suffit-pas_6820693_3232.html"
-  ],
-  "une": false,
-  "importance": "haute",
-  "importance_note": 4,
   "scenario_existe": false,
   "scenario_url": null,
   "scenario_statut": "veille",
@@ -709,6 +691,87 @@
   "scenario_date": null
  },
  {
+  "id": "the-download-ai-maps-the-world-and-reverse-game-theory",
+  "titre": "IA : une carte du monde et une théorie des jeux inversée",
+  "titre_presse": "The Download: AI maps the world, and reverse game theory",
+  "domaine": "Sciences",
+  "domaine_slug": "sciences-environnement",
+  "date": "2026-12-10",
+  "resume": "Le créateur de Pokémon Go a développé un modèle d'intelligence artificielle qui reproduit le monde réel. Par ailleurs, la théorie des jeux rappelle que les politiques publiques ne doivent pas présumer du comportement des acteurs.",
+  "source": "MIT Technology Review, Project Syndicate",
+  "liens": [
+   "https://www.technologyreview.com/2026/12/09/1151930/the-download-pokemon-go-ai-map-reverse-game-theory/"
+  ],
+  "une": false,
+  "importance": "normale",
+  "importance_note": 1,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
+  "id": "what-the-world-s-fastest-growing-bacteria-are-teaching-biolo",
+  "titre": "Ce que les bactéries à la croissance la plus rapide du monde apprennent aux biologistes sur l’évolution",
+  "titre_presse": "What the world’s fastest growing bacteria are teaching biologists about evolution",
+  "domaine": "Sciences",
+  "domaine_slug": "sciences-environnement",
+  "date": "2026-12-10",
+  "resume": "Marine microbes double previous speed record and move like a school of…",
+  "source": "Nature, Science",
+  "liens": [
+   "https://www.nature.com/articles/d41586-026-04030-x"
+  ],
+  "une": false,
+  "importance": "normale",
+  "importance_note": 1,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
+  "id": "daily-briefing-how-much-water-does-ai-really-consume",
+  "titre": "Quelle quantité d'eau l'intelligence artificielle consomme-t-elle ?",
+  "titre_presse": "Daily briefing: How much water does AI really consume?",
+  "domaine": "Sciences",
+  "domaine_slug": "sciences-environnement",
+  "date": "2026-12-09",
+  "resume": "Une nouvelle recherche estime l'énergie, l'eau et les émissions liées aux requêtes sur ChatGPT et Codex. Ces données permettent d'évaluer l'empreinte environnementale de l'IA.",
+  "source": "Nature, OpenAI News",
+  "liens": [
+   "https://www.nature.com/articles/d41586-026-04049-0",
+   "https://openai.com/index/how-much-water-and-electricity-does-ai-use"
+  ],
+  "une": false,
+  "importance": "normale",
+  "importance_note": 1,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
+  "id": "post-quantique-ou-post-ia-retour-sur-une-semaine-agitee-pour",
+  "titre": "Cryptographie : une semaine agitée entre post-quantique et post-IA",
+  "titre_presse": "« Post-quantique » ou « post-IA » ? Retour sur une semaine agitée pour la cryptographie | Blog d'Éric Freyssinet",
+  "domaine": "Sciences",
+  "domaine_slug": "sciences-environnement",
+  "date": "2026-12-06",
+  "resume": "Un billet de blog revient sur les récents communiqués qui ont semé le trouble dans le domaine de la cryptographie. Il propose une explication posée de cette actualité complexe.",
+  "source": "Liens en vrac de Sebsauvage, Schneier on Security",
+  "liens": [
+   "https://eric.freyssi.net/blog/post-quantique-ou-post-ia-une-semaine-agitee-pour-la-cryptographie/"
+  ],
+  "une": false,
+  "importance": "haute",
+  "importance_note": 4,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
   "id": "presidentielle-2027-a-lyon-la-vague-david-lisnard-a-deferle-avec-un-discours-de-",
   "titre": "À Lyon, la « vague » David Lisnard déferle avec un discours de droite affirmé",
   "titre_presse": "Présidentielle 2027 : à Lyon, la « vague » David Lisnard a déferlé avec un discours de droite affirmé",
@@ -726,6 +789,46 @@
   "scenario_statut": "veille",
   "scenario_date": null,
   "scenario_precedent_url": "archives/2026-12-02.html"
+ },
+ {
+  "id": "israel-manifestations-rivales-a-tel-aviv-entre-partisans-de-gadi-eisenkot-et-de-",
+  "titre": "Israël : manifestations rivales à Tel-Aviv entre partisans de Gadi Eisenkot et de Benyamin Nétanyahou",
+  "titre_presse": "Israël : manifestations rivales à Tel-Aviv entre partisans de Gadi Eisenkot et de Benyamin Nétanyahou",
+  "domaine": "International",
+  "domaine_slug": "international",
+  "date": "2026-12-14",
+  "resume": "Des partisans de Gadi Eisenkot et de Benyamin Nétanyahou ont manifesté de manière opposée à Tel-Aviv.",
+  "source": "",
+  "liens": [],
+  "une": false,
+  "importance": "normale",
+  "importance_note": null,
+  "scenario_existe": true,
+  "scenario_url": "archives/2026-12-14.html",
+  "scenario_statut": "publie",
+  "scenario_date": "2026-12-14"
+ },
+ {
+  "id": "donald-trump-annonce-que-vladimir-poutine-participera-au-g20",
+  "titre": "Donald Trump annonce la participation de Vladimir Poutine au G20 par visioconférence",
+  "titre_presse": "Donald Trump annonce que Vladimir Poutine participera au G20 par visioconférence",
+  "domaine": "International",
+  "domaine_slug": "international",
+  "date": "2026-12-14",
+  "resume": "Donald Trump a annoncé que Vladimir Poutine participera au sommet du G20 par visioconférence. Cette décision intervient alors que la guerre en Ukraine se poursuit et que Trump cherche à montrer son influence sur la scène internationale.",
+  "source": "Euractiv, France 24, France Info",
+  "liens": [
+   "https://www.japantimes.co.jp/news/2026/12/13/world/politics/trump-putin-zoom-g20-zelenskyy/",
+   "https://www.straitstimes.com/world/united-states/trumps-g20-to-feature-putin-on-zoom-dinner-with-xi",
+   "https://www.thehindu.com/news/international/trumps-g20-to-feature-putin-on-zoom-dinner-with-xi/article71810040.ece"
+  ],
+  "une": false,
+  "importance": "haute",
+  "importance_note": 5,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
  },
  {
   "id": "death-toll-from-serbian-blasts-rises-to-13-government-seeks-",
@@ -1005,7 +1108,7 @@
   "titre_presse": "Israël : deux manifestations rivales des soutiens d'Einsekot et de Netanyahu à Tel-Aviv",
   "domaine": "International",
   "domaine_slug": "international",
-  "date": "2026-12-13",
+  "date": "2026-12-14",
   "resume": "Dans la soirée, les partisans du nouveau premier ministre, Gadi Eisenkot, se sont réunis par milliers sur la place des Otages, tandis que ceux de son prédécesseur se rassemblaient rue Kaplan, à quelques pâtés de…",
   "source": "BBC, Buenos Aires Times, Eurotopics",
   "liens": [
@@ -1120,28 +1223,6 @@
   "une": false,
   "importance": "normale",
   "importance_note": 3,
-  "scenario_existe": false,
-  "scenario_url": null,
-  "scenario_statut": "veille",
-  "scenario_date": null
- },
- {
-  "id": "donald-trump-annonce-que-vladimir-poutine-participera-au-g20",
-  "titre": "Donald Trump annonce la participation de Vladimir Poutine au G20 par visioconférence",
-  "titre_presse": "Donald Trump annonce que Vladimir Poutine participera au G20 par visioconférence",
-  "domaine": "International",
-  "domaine_slug": "international",
-  "date": "2026-12-13",
-  "resume": "Donald Trump a annoncé que Vladimir Poutine participera au sommet du G20 par visioconférence. Cette décision intervient alors que la guerre en Ukraine se poursuit et que Trump cherche à montrer son influence sur la scène internationale.",
-  "source": "Euractiv, France 24, France Info",
-  "liens": [
-   "https://www.japantimes.co.jp/news/2026/12/13/world/politics/trump-putin-zoom-g20-zelenskyy/",
-   "https://www.straitstimes.com/world/united-states/trumps-g20-to-feature-putin-on-zoom-dinner-with-xi",
-   "https://www.thehindu.com/news/international/trumps-g20-to-feature-putin-on-zoom-dinner-with-xi/article71810040.ece"
-  ],
-  "une": false,
-  "importance": "haute",
-  "importance_note": 4,
   "scenario_existe": false,
   "scenario_url": null,
   "scenario_statut": "veille",
@@ -1292,8 +1373,8 @@
   "importance_note": 4,
   "scenario_existe": false,
   "scenario_url": null,
-  "scenario_statut": "prevu",
-  "scenario_date": "2026-12-14"
+  "scenario_statut": "veille",
+  "scenario_date": null
  },
  {
   "id": "netanyahu-vows-to-fight-israel-s-new-government-it-might-be-",
@@ -2024,7 +2105,7 @@
   ],
   "une": false,
   "importance": "haute",
-  "importance_note": 3,
+  "importance_note": 4,
   "scenario_existe": false,
   "scenario_url": null,
   "scenario_statut": "veille",
@@ -2409,8 +2490,8 @@
   "importance_note": 4,
   "scenario_existe": false,
   "scenario_url": null,
-  "scenario_statut": "prevu",
-  "scenario_date": "2026-12-14"
+  "scenario_statut": "veille",
+  "scenario_date": null
  },
  {
   "id": "what-did-china-get-out-of-the-jensen-huang-affair-the-loomin",
@@ -3533,8 +3614,8 @@
   "importance_note": 4,
   "scenario_existe": false,
   "scenario_url": null,
-  "scenario_statut": "prevu",
-  "scenario_date": "2026-12-14"
+  "scenario_statut": "veille",
+  "scenario_date": null
  },
  {
   "id": "soudan-les-etats-unis-accentuent-la-pression-sur-les-bellige",
@@ -4156,8 +4237,8 @@
   "importance_note": 4,
   "scenario_existe": false,
   "scenario_url": null,
-  "scenario_statut": "prevu",
-  "scenario_date": "2026-12-14"
+  "scenario_statut": "veille",
+  "scenario_date": null
  },
  {
   "id": "state-unemployment-systems-go-offline-as-officials-probe-cyb",
@@ -5247,8 +5328,8 @@
   "importance_note": 4,
   "scenario_existe": false,
   "scenario_url": null,
-  "scenario_statut": "prevu",
-  "scenario_date": "2026-12-14"
+  "scenario_statut": "veille",
+  "scenario_date": null
  },
  {
   "id": "pourquoi-les-cryptomonnaies-s-effondrent-face-aux-menaces-de",
@@ -5581,8 +5662,8 @@
   "importance_note": 4,
   "scenario_existe": false,
   "scenario_url": null,
-  "scenario_statut": "prevu",
-  "scenario_date": "2026-12-14"
+  "scenario_statut": "veille",
+  "scenario_date": null
  },
  {
   "id": "subway-killing-of-chinese-chef-sparks-anger-in-new-york-and-",
