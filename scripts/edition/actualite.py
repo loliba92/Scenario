@@ -757,7 +757,8 @@ def expliquer(donnees: dict, appel=None, appel_verif=None, journal=print) -> int
     """Remplit titre_fr / en_clair des sujets qui n'en ont pas, après relecture par un second modèle.
     Renvoie le nombre de sujets expliqués. Ne lève jamais : un échec, ou une explication non confirmée,
     laisse simplement le titre de presse. Rien n'est publié sans la confirmation du second modèle."""
-    a_faire = [it for it in sujets_du_jour(donnees) if not it.get("en_clair") and (it.get("liens") or it.get("couverture", {}).get("etat") in ("traite", "deja"))]
+    retirer_resumes_anglais(donnees)
+    a_faire = [it for it in sujets_a_expliquer(donnees) if not it.get("en_clair") and (it.get("liens") or it.get("couverture", {}).get("etat") in ("traite", "deja"))]
     if not a_faire:
         return 0
     if appel is None or appel_verif is None:
@@ -1153,16 +1154,43 @@ def fin_propre(t: str) -> str:
     return t.rsplit(" ", 1)[0].rstrip(",;:") + "…"
 
 
+def retirer_resumes_anglais(donnees: dict) -> int:
+    """Retire des fiches (tous jours confondus) un résumé de secours resté en anglais : l'extrait du média avait été recopié tel quel.
+    La fiche repart sans résumé, et le modèle le rédige en français au prochain passage (voir sujets_a_expliquer). Renvoie le nombre de fiches."""
+    n = 0
+    for jour in donnees.get("jours", {}).values():
+        for it in jour:
+            if it.get("resume_source") and it.get("en_clair") and est_anglais(it["en_clair"]):
+                it.pop("en_clair", None)
+                it.pop("resume_source", None)
+                n += 1
+    return n
+
+
+def sujets_a_expliquer(donnees: dict) -> list[dict]:
+    """Sujets que le modèle doit expliquer : ceux du jour, et ceux des jours encore affichés (la semaine glissante) restés sans résumé.
+    Sans cela, un sujet dont le modèle avait échoué le jour même restait sans résumé, ou avec celui du média, jusqu'à sa sortie de la page."""
+    out = list(sujets_du_jour(donnees))
+    try:
+        fin = date_iso(donnees["genere_le"])
+        for j, items in donnees["jours"].items():
+            if j != donnees["genere_le"] and 0 < (fin - date_iso(j)).days < JOURS_SEMAINE:
+                out += [it for it in items if not it.get("en_clair") and not it.get("incoherent") and not it.get("doublon_de")]
+    except (ValueError, TypeError, KeyError):
+        pass
+    return out
+
+
 def resume_de_secours(it: dict) -> str:
     """Dernier recours, sans modèle : le début de l'extrait de l'article (texte du média lui-même, jamais réécrit),
     coupé à la fin d'une phrase. Vide s'il n'y a aucun extrait exploitable."""
     for x in it.get("extraits") or []:
         t = re.sub(r"\s+", " ", x).strip()
-        if len(t) < 40:
+        if len(t) < 40 or est_anglais(t):          # un extrait en anglais n'est jamais montré tel quel : mieux vaut pas de résumé que le mauvais
             continue
         return fin_propre(coupe_phrase(t, RESUME_MAX))
     ctx = re.sub(r"\s+", " ", it.get("contexte") or "").strip()       # contexte écrit par la veille à partir des mêmes articles
-    if len(ctx) >= 40:
+    if len(ctx) >= 40 and not est_anglais(ctx):
         return fin_propre(coupe_phrase(ctx, RESUME_MAX))
     if (it.get("couverture") or {}).get("etat") in ("traite", "deja") and not it.get("liens"):
         return "Une édition de Scénario traite déjà ce sujet de fond."
@@ -1173,6 +1201,7 @@ def toujours_un_resume(donnees: dict, journal=print) -> int:
     """Chaque carte du jour doit porter un résumé. Après les essais du modèle, on retombe sur l'extrait du média ;
     à défaut, sur la question ou le contexte du dossier de la veille. Renvoie le nombre de sujets encore sans résumé."""
     sans = 0
+    retirer_resumes_anglais(donnees)
     for jour in donnees["jours"].values():                      # un résumé de repli déjà coupé en plein mot est raccourci proprement
         for it in jour:
             if it.get("resume_source") and it.get("en_clair"):

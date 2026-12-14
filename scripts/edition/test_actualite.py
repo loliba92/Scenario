@@ -202,6 +202,42 @@ class ExplicationsTest(unittest.TestCase):
         self.assertNotIn("en_clair", d["jours"]["2026-12-06"][0])
         self.assertEqual(appels["ecriture"], 3)   # deux nouveaux essais, le dernier en une phrase prudente
 
+    def test_un_sujet_de_la_veille_sans_resume_est_retente(self):
+        d = self.donnees()
+        d["genere_le"] = "2026-12-07"                      # le sujet « fr » date du 6 : il est resté sans résumé, le modèle le retente
+        appel, verif, _ = self.fausses(True)
+        self.assertEqual(a.expliquer(d, appel, verif, journal=lambda *_: None), 1)
+        self.assertEqual(d["jours"]["2026-12-06"][0]["en_clair"], self.CLAIR)
+
+    def test_un_sujet_sorti_de_la_semaine_n_est_plus_retente(self):
+        d = self.donnees()
+        d["genere_le"] = "2026-12-13"                      # 7 jours : hors de la page, donc plus d'appel payant
+        appel, verif, appels = self.fausses(True)
+        self.assertEqual(a.expliquer(d, appel, verif, journal=lambda *_: None), 0)
+        self.assertEqual(appels["ecriture"], 0)
+
+    def test_un_resume_de_secours_anglais_est_retire_puis_refait_en_francais(self):
+        d = self.donnees()
+        it = d["jours"]["2026-12-06"][0]
+        it["en_clair"], it["resume_source"] = "Prime Minister Mark Carney of Canada said the historic trade agreement would remove tariffs on most of the trade.", True
+        appel, verif, _ = self.fausses(True)
+        self.assertEqual(a.expliquer(d, appel, verif, journal=lambda *_: None), 1)
+        self.assertEqual(it["en_clair"], self.CLAIR)
+        self.assertNotIn("resume_source", it)
+
+    def test_un_resume_de_secours_francais_est_garde(self):
+        d = self.donnees()
+        it = d["jours"]["2026-12-06"][0]
+        it["en_clair"], it["resume_source"] = "Le Premier ministre a annoncé un accord commercial avec le Canada pour la semaine prochaine.", True
+        self.assertEqual(a.retirer_resumes_anglais(d), 0)
+        self.assertTrue(it["en_clair"])
+
+    def test_le_repli_ne_recopie_jamais_un_extrait_anglais(self):
+        en = "Prime Minister Mark Carney of Canada said the historic trade agreement would decrease or remove tariffs on most trade."
+        self.assertEqual(a.resume_de_secours({"extraits": [en]}), "")
+        fr = "Le Premier ministre canadien a déclaré que cet accord commercial historique supprimerait les droits de douane sur la plupart des échanges."
+        self.assertTrue(a.resume_de_secours({"extraits": [en, fr]}).startswith("Le Premier ministre"))
+
     def test_sans_cle_rien_n_est_ecrit(self):
         import os
         d = self.donnees()
