@@ -10,6 +10,8 @@
   ni sous le même identifiant ni avec les mêmes articles sources (la page renomme parfois ses actualités). Soit 7 par jour au plus, plus l'édition.
   Le flux ne contient que les entrées du jour (heure de Paris) : rien de la veille ni d'avant n'est relu par Make, publié ou non.
   Le passage de 5 h ne crée rien : la nuit, rien ne bouge et Make n'a rien à publier.
+- Une fois par mois, au premier passage du soir (18 h), une publication invite à écouter le podcast sur Spotify (ajouter_pub_spotify) :
+  image au même format, lien vers l'émission. Elle ne prend la place d'aucune actualité.
 - Chaque entrée du flux garde son titre et son texte (data/reseaux.json), date d'entrée figée. Flux séparé de
   feed-actualite.xml (un par jour, lu par des abonnés).
 - Jamais bloquant : une erreur (photo, Chromium) laisse l'actualité sans image du jour, le passage suivant réessaie.
@@ -202,6 +204,43 @@ def donnees_image_edition(ed: dict) -> tuple[dict, Path | None]:
              "credit": f"{credit} / Pexels" if credit else "Pexels"}, photo)
 
 
+RUBRIQUE_PUB = "Le podcast"
+SPOTIFY_URL = "https://open.spotify.com/show/1eycE00I2egdNO50oqeDFQ"
+PUB_TITRE = "Écoutez Scénario sur Spotify"
+COUVERTURE_PODCAST = ROOT / "assets" / "social" / "pochette-podcast-sans-titre.jpg"      # la pochette du podcast (sans son titre : le logo est déjà en haut de l'image)
+NBSP = "\u00a0"
+PUB_TEXTE = ("Chaque jour, une question d'actualité et trois évolutions possibles, racontées en quelques minutes. "
+             f"🎧 Le podcast Scénario est sur Spotify{NBSP}: {SPOTIFY_URL} (lien aussi dans la bio).")
+
+
+def ajouter_pub_spotify(etat: dict, quand: dt.datetime, creneau: str | None, generer=None) -> Path | None:
+    """Une publication par mois qui invite à écouter le podcast sur Spotify : au premier passage du soir du mois, une seule fois
+    (l'état se souvient du mois). Image au même format que les actualités, sur fond sombre ; elle ne compte dans aucun créneau.
+    Renvoie le fichier image ajouté, ou None."""
+    if creneau != "soir":
+        return None
+    local = quand.astimezone(PARIS)
+    mois, jour = local.strftime("%Y-%m"), local.date().isoformat()
+    if any(e.get("id") == f"spotify-{mois}" for e in etat.values()):
+        return None
+    fichier = DOSSIER / f"{jour}-ecoutez-scenario-spotify.jpg"
+    if not fichier.exists():
+        if generer is None:
+            sys.path.insert(0, str(ROOT / "scripts" / "social"))
+            import generate_actualite_image as g
+            generer = g.generer
+        DOSSIER.mkdir(parents=True, exist_ok=True)
+        try:
+            generer({"title": PUB_TITRE, "rubrique": RUBRIQUE_PUB, "tag": "Chaque matin", "credit": "", "focus": [50, 40]}, fichier,
+                    COUVERTURE_PODCAST if COUVERTURE_PODCAST.exists() else None)
+        except Exception as err:  # noqa: BLE001
+            print(f"[reseaux] image Spotify non produite ({type(err).__name__})")
+            return None
+    etat[fichier.name] = {"id": f"spotify-{mois}", "jour": jour, "vu": quand.isoformat(), "creneau": "pub",
+                          "titre": PUB_TITRE, "texte": PUB_TEXTE, "categorie": RUBRIQUE_PUB, "lien": SPOTIFY_URL, "urls": []}
+    return fichier
+
+
 AGE_MAX_EDITION = dt.timedelta(hours=5)     # au-delà, l'édition est déjà publiée (Make ignore ce qui a plus de 6 h) : inutile de la remettre dans le flux
 
 
@@ -279,7 +318,7 @@ def rendre_flux(etat: dict, par_id: dict[str, dict], aujourdhui: str | None = No
         if not fiche or not fichier.exists():
             continue
         titre, texte = fiche["titre"], fiche.get("texte", "")
-        if fiche.get("categorie") != RUBRIQUE_EDITION:          # une actualité : on annonce que le site en publie désormais
+        if fiche.get("categorie") not in (RUBRIQUE_EDITION, RUBRIQUE_PUB):          # une actualité : on annonce que le site en publie désormais
             texte = f"{texte}\n\n{MENTION_ACTUALITES}".strip()
         url_image = f"{diff.SITE}assets/social/actualite/{nom}"
         quand = dt.datetime.fromisoformat(e["vu"])
@@ -311,11 +350,12 @@ def main(donnees: dict | None = None, generer=None, creneau_force: str | None = 
     images = generer_images(donnees, generer, etat, creneau) if creneau else []
     etat = mettre_a_jour_etat(etat, images, quand, creneau)
     ajoutee = ajouter_edition(etat, a.date_iso(donnees["genere_le"]).isoformat(), generer, quand=quand)
+    pub = ajouter_pub_spotify(etat, quand, creneau, generer)
     par_id = {it["id"]: it for j in donnees["jours"].values() for it in j}
     ETAT.parent.mkdir(parents=True, exist_ok=True)
     ETAT.write_text(json.dumps(etat, ensure_ascii=False, indent=1, sort_keys=True) + "\n", encoding="utf-8")
     FLUX.write_text(rendre_flux(etat, par_id, quand.astimezone(PARIS).date().isoformat()), encoding="utf-8")
-    print(f"Écrit : feed-reseaux.xml ({len(images)} actualité(s) ajoutée(s){", plus l'édition du jour" if ajoutee else ""}, créneau : {creneau or 'aucun, rien à ajouter'})")
+    print(f"Écrit : feed-reseaux.xml ({len(images)} actualité(s) ajoutée(s){", plus l'édition du jour" if ajoutee else ""}{", plus la publication Spotify du mois" if pub else ""}, créneau : {creneau or 'aucun, rien à ajouter'})")
     return 0
 
 
