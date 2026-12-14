@@ -274,9 +274,18 @@ class LieuTest(unittest.TestCase):
         self.assertEqual(r.lieu_de({"titre_fr": "Macron insiste auprès de Trump sur le soutien à l'Ukraine"}), "États-Unis")
         self.assertEqual(r.lieu_de({"titre_fr": "Le Vietnam dévoile un projet de tour Trump à Hanoï"}), "Vietnam")
 
-    def test_sans_lieu_le_theme_puis_rien(self):
-        self.assertEqual(r.lieu_de({"titre_fr": "Un accord surprise sur le climat", "theme": "Climat et météo"}), "Climat et météo")
-        self.assertEqual(r.lieu_de({"titre_fr": "Un accord surprise"}), "")
+    def test_sans_lieu_rien(self):
+        self.assertEqual(r.lieu_de({"titre_fr": "Un accord surprise", "theme": "Proche-Orient"}), "")
+
+    def test_etiquette_theme_durable_avant_le_lieu(self):
+        self.assertEqual(r.etiquette_de({"titre_fr": "Eisenkot reçu à Mar-a-Lago", "theme": "Proche-Orient"}), "Proche-Orient")
+
+    def test_etiquette_fait_isole_garde_son_lieu(self):
+        self.assertEqual(r.etiquette_de({"titre_fr": "Explosion en Serbie", "theme": "Explosion en Serbie"}), "Serbie")
+
+    def test_etiquette_theme_trop_large_ecarte(self):
+        self.assertEqual(r.etiquette_de({"titre_fr": "Un séisme fait 62 morts en Chine", "theme": "Climat et météo"}), "Chine")
+        self.assertEqual(r.etiquette_de({"titre_fr": "Un accord surprise", "theme": "Climat et météo"}), "")
 
     def test_image_internationale_precisee_les_autres_non(self):
         it = item("x", "Serbie : explosion dans une usine")
