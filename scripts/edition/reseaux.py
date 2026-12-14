@@ -5,7 +5,7 @@
   assets/social/actualite/{jour}-{id}.jpg : elle ne change plus, même si la page change ensuite.
 - Photo de l'article (grande version quand le média la propose) ; sans photo exploitable, l'image est quand même
   produite (fond sombre, même mise en page) : une entrée du flux a toujours une image.
-- Trois créneaux par jour alimentent le flux : le matin (passage de 8 h), le midi (passage de 13 h) et le soir (passage de 18 h). À chacun, les
+- Trois créneaux par jour alimentent le flux : le matin (passage de 7 h), le midi (passage de 13 h) et le soir (passage de 18 h). À chacun, les
   NB_PAR_CRENEAU actualités (3 le matin, 2 à midi et le soir) les plus importantes (note du modèle d'au moins NOTE_MIN) qui n'ont encore jamais été diffusées,
   ni sous le même identifiant ni avec les mêmes articles sources (la page renomme parfois ses actualités). Soit 7 par jour au plus, plus l'édition.
   Le flux ne contient que les entrées du jour (heure de Paris) : rien de la veille ni d'avant n'est relu par Make, publié ou non.
