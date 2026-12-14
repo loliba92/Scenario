@@ -32,6 +32,7 @@ from xml.sax.saxutils import escape, quoteattr
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import actualite as a  # noqa: E402
 import actualite_diffusion as diff  # noqa: E402
+import themes  # noqa: E402
 
 ROOT = a.ROOT
 FLUX = ROOT / "feed-reseaux.xml"
@@ -125,17 +126,26 @@ LIEUX: list[tuple[str, str]] = [
 ]
 
 
+THEMES_DURABLES = [t for t in themes.LIBELLES if t not in themes.THEMES_LARGES and t != "Climat et météo"]
+
+
 def lieu_de(it: dict) -> str:
-    """Le lieu cité le plus tôt dans le titre (« Serbie », « Corée du Nord »), sinon le thème du sujet, sinon rien. Précise « International »."""
+    """Le lieu cité le plus tôt dans le titre (« Serbie », « Corée du Nord »), sinon rien."""
     titre = (it.get("titre_fr") or it.get("titre") or "").lower()
     trouve = [(m.start(), nom) for nom, motif in LIEUX if (m := re.search(motif, titre))]
-    if trouve:
-        return min(trouve)[1]
-    return it.get("theme") or ""
+    return min(trouve)[1] if trouve else ""
+
+
+def etiquette_de(it: dict) -> str:
+    """Étiquette dorée d'une image internationale, pour préciser « International » : le thème du sujet quand c'est un vrai thème
+    durable de la page (« Proche-Orient », « Ukraine et Russie » : même mot que sur la page), sinon le lieu (« Serbie »). Un fait
+    isolé n'est pas un thème : il n'a que son lieu. Les thèmes trop larges (« Climat et météo », culture, sport) ne servent pas."""
+    theme = it.get("theme") or ""
+    return theme if theme in THEMES_DURABLES else lieu_de(it)
 
 
 def donnees_image(it: dict) -> dict:
-    precis = lieu_de(it) if it.get("domaine") == "international" else ""
+    precis = etiquette_de(it) if it.get("domaine") == "international" else ""
     return {"title": it.get("titre_fr") or it["titre"], "rubrique": a.DOMAINES[it["domaine"]], "tag": precis,
             "credit": it.get("image_source") or "", "focus": point_focal_de(it)}
 
