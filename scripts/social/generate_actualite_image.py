@@ -70,6 +70,25 @@ def bloc_tag(data: dict) -> str:
     return f'<div class="ligne">{icone}{tag}</div>' if icone else tag
 
 
+def couleur_risque(p: int) -> str:
+    """Couleur de la bande à la position p (0 = bleu, risk off ; 100 = rouge, risk on)."""
+    bleu, rouge = (47, 111, 224), (224, 68, 58)
+    return "rgb({},{},{})".format(*(round(b + (r - b) * p / 100) for b, r in zip(bleu, rouge)))
+
+
+def bloc_risque(position) -> str:
+    """Bande fine bleue (risk off) → rouge (risk on) avec un point lumineux à la position de l'actualité ; le libellé du côté où elle penche
+    est en couleur, l'autre est pâle. Rien si l'actualité ne compte pas dans le climat."""
+    if position is None:
+        return ""
+    p = max(0, min(100, int(position)))
+    c = couleur_risque(p)
+    actif_off, actif_on = (" actif", "") if p < 50 else ("", " actif")
+    halo = c.replace("rgb", "rgba").replace(")", ",.3)")
+    return (f'<div class="risque"><div class="barre"><div class="point" style="left:{p}%;background:{c};box-shadow:0 0 0 7px {halo},0 0 28px {c}"></div></div>'
+            f'<div class="libelles"><span class="off{actif_off}">RISK OFF</span><span class="on{actif_on}">RISK ON</span></div></div>')
+
+
 def composer(data: dict, photo: Path | None) -> str:
     actu = data.get("style") == "actu"
     modele = (GABARIT_ACTU if actu else GABARIT).read_text(encoding="utf-8")
@@ -85,7 +104,7 @@ def composer(data: dict, photo: Path | None) -> str:
     credit = f'<div class="credit">Photo : {html.escape(data["credit"])}</div>' if (classe == "" and data.get("credit")) else ""
     return (modele.replace("__PHOTO_TAG__", tag_photo).replace("__CLASSE__", classe).replace("__CREDIT__", credit).replace("__TAG_BLOC__", bloc_tag(data))
             .replace("__RUBRIQUE__", html.escape(data.get("rubrique", ""))).replace("__TAG__", html.escape(data.get("tag", ""))).replace("__TITLE__", html.escape(fr(data["title"])))
-            .replace("__LONG__", "long" if len(data["title"]) > 70 else "").replace("__RESUME__", html.escape(fr(data.get("resume") or "")))
+            .replace("__LONG__", "long" if len(data["title"]) > 70 else "").replace("__RESUME__", html.escape(fr(data.get("resume") or ""))).replace("__RISQUE__", bloc_risque(data.get("risque")))
             )
 
 

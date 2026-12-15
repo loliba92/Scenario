@@ -345,5 +345,81 @@ class ImageActualiteTest(unittest.TestCase):
         self.assertEqual(r.photo_de(it, lire=lambda u: None), "https://x.fr/europe.jpg")
 
 
+class RisqueTest(unittest.TestCase):
+    def avec(self, sens, force=2):
+        it = item("x", "Un titre quelconque pour le test")
+        it["climat"] = {"sens": sens, "importance": 50}
+        if force:
+            it["climat"]["force"] = force
+        return it
+
+    def test_le_point_suit_le_sens_et_la_force_du_modele(self):
+        import climat
+        self.assertEqual([climat.position_risque(self.avec("off", f)) for f in (1, 2, 3)], [40, 27, 12])
+        self.assertEqual([climat.position_risque(self.avec("on", f)) for f in (1, 2, 3)], [60, 73, 88])
+
+    def test_sans_force_connue_pas_de_bande_ni_de_commentaire(self):
+        import climat
+        it = self.avec("on", force=None)
+        self.assertIsNone(climat.position_risque(it))
+        self.assertEqual(r.commentaire_risque(it), "")
+        self.assertEqual(r.donnees_image(it)["risque"], None)
+        self.assertNotIn("Risk on", r.fiche_de(it)["texte"])
+
+    def test_sans_climat_pas_de_bande(self):
+        import climat
+        self.assertIsNone(climat.position_risque(item("x")))
+
+    def test_commentaire_court_avec_le_sens_de_l_actualite(self):
+        it = self.avec("off")
+        c = r.commentaire_risque(it)
+        self.assertIn("Ici\u00a0: risk off", c)
+        self.assertLess(len(c), 260)
+        self.assertTrue(r.fiche_de(it)["texte"].endswith(c))
+
+    def test_bande_dans_l_image(self):
+        sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "social"))
+        import generate_actualite_image as g
+        self.assertEqual(g.bloc_risque(None), "")
+        html_ = g.bloc_risque(73)
+        self.assertIn("left:73%", html_)
+        self.assertIn("RISK OFF", html_)
+        self.assertIn("RISK ON", html_)
+
+
+class ForceClimatTest(unittest.TestCase):
+    def test_le_modele_donne_sens_et_force_et_le_sens_deja_connu_ne_change_pas(self):
+        import climat
+        a = {"id": "a", "titre": "Un accord de paix est signé", "titre_fr": "Un accord de paix est signé", "en_clair": "Résumé."}
+        b = {"id": "b", "titre": "Une guerre éclate", "titre_fr": "Une guerre éclate", "en_clair": "Résumé."}
+        cache = {"b": {"empreinte": climat._empreinte(b), "sens": "off", "v": climat.VERSION_AVIS}}      # sens connu, force absente
+        appel = lambda prompt: {"items": [{"id": "a", "sens": "on", "force": 3}, {"id": "b", "sens": "on", "force": 2}]}
+        self.assertEqual(climat.trancher([b, a], cache, appel, journal=lambda *_: None), 2)
+        self.assertEqual((cache["a"]["sens"], cache["a"]["force"]), ("on", 3))
+        self.assertEqual((cache["b"]["sens"], cache["b"]["force"]), ("off", 2))       # le sens de la page n'a pas bougé
+        fiches = [a, b]
+        climat.classer(fiches, cache)
+        self.assertEqual(climat.position_risque(a), 88)
+        self.assertEqual(climat.position_risque(b), 27)
+
+    def test_la_force_n_est_demandee_qu_une_fois(self):
+        import climat
+        a = {"id": "a", "titre": "Un accord est signé", "titre_fr": "Un accord est signé", "en_clair": "Résumé."}
+        cache = {"a": {"empreinte": climat._empreinte(a), "sens": "on", "v": climat.VERSION_AVIS}}
+        appels = []
+        def appel(prompt):
+            appels.append(1)
+            return {"items": [{"id": "a", "sens": "on"}]}        # le modèle ne donne pas de force
+        climat.trancher([a], cache, appel, journal=lambda *_: None)
+        climat.trancher([a], cache, appel, journal=lambda *_: None)
+        self.assertEqual(len(appels), 1)
+
+    def test_force_invalide_ignoree(self):
+        import climat
+        self.assertIsNone(climat._force("5"))
+        self.assertIsNone(climat._force(None))
+        self.assertEqual(climat._force("2"), 2)
+
+
 if __name__ == "__main__":
     unittest.main()
