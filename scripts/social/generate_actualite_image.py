@@ -70,13 +70,24 @@ def bloc_tag(data: dict) -> str:
     return f'<div class="ligne">{icone}{tag}</div>' if icone else tag
 
 
+def couleur_risque(p: int) -> str:
+    """Couleur de la bande à la position p (0 = bleu, risk off ; 100 = rouge, risk on)."""
+    bleu, rouge = (47, 111, 224), (224, 68, 58)
+    return "rgb({},{},{})".format(*(round(b + (r - b) * p / 100) for b, r in zip(bleu, rouge)))
+
+
 def bloc_risque(position) -> str:
-    """Bande bleue (risk off) → rouge (risk on) avec un point à la position de l'actualité ; rien si elle ne compte pas dans le climat."""
+    """Bande bleue (risk off) → rouge (risk on) avec un point lumineux à la position de l'actualité, le verdict en pastille et deux
+    libellés explicites ; rien si elle ne compte pas dans le climat."""
     if position is None:
         return ""
     p = max(0, min(100, int(position)))
-    return (f'<div class="risque"><div class="barre"><div class="point" style="left:{p}%"></div></div>'
-            '<div class="libelles"><span class="off">RISK OFF</span><span class="on">RISK ON</span></div></div>')
+    c = couleur_risque(p)
+    verdict, classe = ("RISK OFF", "off") if p < 50 else ("RISK ON", "on")
+    return (f'<div class="risque"><div class="entete"><span class="titre-r">CLIMAT DES NOUVELLES</span>'
+            f'<span class="verdict {classe}" style="background:{c}">{verdict}</span></div>'
+            f'<div class="barre"><div class="point" style="left:{p}%;box-shadow:0 0 0 6px {c.replace("rgb", "rgba").replace(")", ",.35)")},0 0 26px {c}"></div></div>'
+            '<div class="libelles"><span class="off"><b>RISK OFF</b> prudence</span><span class="on"><b>RISK ON</b> appétit</span></div></div>')
 
 
 def composer(data: dict, photo: Path | None) -> str:
