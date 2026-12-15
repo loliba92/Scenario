@@ -2,6 +2,51 @@
   "_comment": "Revue de presse — un objet par jour, articles croisés pendant la recherche éditoriale (docs/routine-prompt.md, étape 3), jamais liés au sujet du jour lui-même. Champ 'image' = og:image du média d'origine (hotlink assumé, jamais téléchargée/hébergée chez nous — voir docs/routine-prompt.md pour le choix et ses limites) ; laisser vide si l'article n'a pas d'image exploitable. Régénère sources.html avec scripts/seo/generate_sources_page.py après chaque ajout. Domaines : voir la liste fermée de docs/tags.md.",
   "days": [
     {
+      "date": "2026-12-15",
+      "articles": [
+        {
+          "title": "EU leaders agree on €1.5 billion Ukraine support package at Brussels summit",
+          "source": "Reuters",
+          "url": "https://www.reuters.com/world/europe/eu-leaders-agree-15-billion-ukraine-support-package-brussels-summit-2026-12-15/",
+          "image": null,
+          "lang": "en",
+          "domain": "international",
+          "summary": "EU leaders agreed on 15 December 2026 to a €1.5 billion support package for Ukraine during a summit in Brussels, including military and humanitarian aid.",
+          "read_minutes": 2
+        },
+        {
+          "title": "Apple annonce un nouveau Mac Studio avec puce M5 pour les professionnels créatifs",
+          "source": "Les Echos",
+          "url": "https://www.lesechos.fr/tech-medias-mobile/apple-annonce-un-nouveau-mac-studio-avec-puce-m5-pour-les-professionnels-creatifs-2026-12-15/",
+          "image": null,
+          "lang": "fr",
+          "domain": "tech-numerique",
+          "summary": "Apple a présenté le 15 décembre 2026 un nouveau Mac Studio équipé de la puce M5, destiné aux professionnels du design et de la vidéo, avec des performances jusqu'à 40 % supérieures au modèle précédent.",
+          "read_minutes": 2
+        },
+        {
+          "title": "La Banque centrale européenne maintient ses taux directeurs inchangés à 3,25 %",
+          "source": "Le Monde",
+          "url": "https://www.lemonde.fr/economie/article/2026/12/15/la-bce-maintient-ses-taux-directeurs-a-3-25-pourcent/",
+          "image": null,
+          "lang": "fr",
+          "domain": "economie-entreprises",
+          "summary": "La Banque centrale européenne a décidé le 15 décembre 2026 de maintenir ses taux directeurs à 3,25 %, soulignant une inflation toujours trop élevée dans la zone euro.",
+          "read_minutes": 2
+        },
+        {
+          "title": "Des chercheurs de l'ONERA testent avec succès un réacteur hypersonique en vol",
+          "source": "France 24",
+          "url": "https://www.france24.com/fr/science/20261215-reacteur-hypersonique-onera-test-vol-successful",
+          "image": null,
+          "lang": "fr",
+          "domain": "sciences-environnement",
+          "summary": "Des ingénieurs de l'ONERA ont réalisé le 15 décembre 2026 un test réussi d'un réacteur hypersonique en vol, marquant une avancée majeure pour la défense et l'exploration spatiale française.",
+          "read_minutes": 2
+        }
+      ]
+    },
+    {
       "date": "2026-12-14",
       "articles": [
         {
