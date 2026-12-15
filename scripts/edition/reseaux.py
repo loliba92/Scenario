@@ -144,10 +144,56 @@ def etiquette_de(it: dict) -> str:
     return theme if theme in THEMES_DURABLES else lieu_de(it)
 
 
+RESUME_IMAGE_MAX = 170     # au-delà, la phrase d'explication de l'image passe sur plus de trois lignes : on ne garde que la première phrase
+
+
+def resume_de(it: dict) -> str:
+    """Phrase d'explication sous le titre de l'image : le « en clair » de la page (deux phrases) s'il tient en trois lignes,
+    sinon sa première phrase."""
+    texte = re.sub(r"\s+", " ", it.get("en_clair") or "").strip()
+    if len(texte) <= RESUME_IMAGE_MAX:
+        return texte
+    premiere = re.split(r"(?<=[.!?])\s+", texte, maxsplit=1)[0]
+    return premiere if len(premiere) <= RESUME_IMAGE_MAX else ""
+
+
 def donnees_image(it: dict) -> dict:
+    """Données de l'image d'une actualité : titre court (ou titre de la page), phrase d'explication, un seul libellé doré
+    (l'étiquette précise pour l'international, sinon la rubrique)."""
     precis = etiquette_de(it) if it.get("domaine") == "international" else ""
-    return {"title": it.get("titre_fr") or it["titre"], "rubrique": a.DOMAINES[it["domaine"]], "tag": precis,
-            "credit": it.get("image_source") or "", "focus": point_focal_de(it)}
+    rubrique = a.DOMAINES[it["domaine"]]
+    return {"style": "actu", "title": it.get("titre_court") or it.get("titre_fr") or it["titre"], "resume": resume_de(it),
+            "rubrique": rubrique, "tag": precis or rubrique, "credit": it.get("image_source") or "", "focus": point_focal_de(it)}
+
+
+def liens_par_proximite(it: dict) -> list[dict]:
+    """Les articles du sujet, du plus proche au moins proche du titre de la fiche (mots significatifs communs / mots du titre
+    de l'article : un article long sur un autre angle passe après un article centré sur le sujet). Sert à choisir la photo."""
+    cles = a.mots_cles(it.get("titre_fr") or it["titre"])
+    def proximite(l):
+        t = a.mots_cles(l.get("titre") or "")
+        return len(cles & t) / (len(cles | t) or 1)
+    return sorted([l for l in it.get("liens") or [] if l.get("url")], key=proximite, reverse=True)
+
+
+def photo_de(it: dict, lire=None) -> str:
+    """Adresse de la photo de l'image : celle de l'article le plus proche du titre (voir liens_par_proximite), pas forcément le
+    premier du groupe. Si cet article n'a pas de photo lisible, on garde la photo déjà trouvée pour la page."""
+    deja = it.get("image") or ""
+    liens = liens_par_proximite(it)
+    if not liens or liens[0].get("source") == it.get("image_source"):
+        return deja
+    if lire is None:
+        try:
+            from press_images import fetch_og_image
+        except Exception:  # noqa: BLE001
+            return deja
+        lire = lambda u: fetch_og_image(u, timeout=6)    # noqa: E731
+    url = (lire(liens[0]["url"]) or "").strip()
+    if a.image_valable(url):
+        it["image"], it["image_source"] = url, liens[0].get("source") or ""
+        return url
+    return deja
 
 
 def creneau_de(quand: dt.datetime) -> str | None:
@@ -222,7 +268,7 @@ def generer_images(donnees: dict, generer=None, etat: dict | None = None, crenea
         fichier = DOSSIER / nom_image(jour, it)
         if not fichier.exists():
             tmp = DOSSIER / (fichier.stem + ".photo")
-            photo = telecharger_photo(photo_grande(it.get("image") or ""), tmp)
+            photo = telecharger_photo(photo_grande(photo_de(it)), tmp)
             if not photo:
                 print(f"[reseaux] sans photo exploitable, non diffusée (retentée au prochain passage) : {it['id'][:50]}")
                 continue
