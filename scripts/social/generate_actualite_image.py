@@ -17,6 +17,8 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 GABARIT = HERE / "actualite-template.html"
+GABARIT_ACTU = HERE / "actualite-news-template.html"     # actualités : titre court + phrase d'explication ; l'édition et la pub gardent GABARIT
+HAUTEUR_PHOTO_ACTU = 820                                   # la photo occupe le haut du cadre, le texte repose sur le noir en dessous
 
 
 LARGEUR, HAUTEUR = 1080, 1350
@@ -69,10 +71,13 @@ def bloc_tag(data: dict) -> str:
 
 
 def composer(data: dict, photo: Path | None) -> str:
-    modele = GABARIT.read_text(encoding="utf-8")
+    actu = data.get("style") == "actu"
+    modele = (GABARIT_ACTU if actu else GABARIT).read_text(encoding="utf-8")
     if photo and photo.exists():
         ext = {"jpg": "jpeg"}.get(photo.suffix.lstrip(".").lower(), photo.suffix.lstrip(".").lower() or "jpeg")
-        style = cadrage_css(photo, data.get("focus"))
+        fx, fy = ((data.get("focus") or (50, 30))[:2])
+        style = (f"left:0;top:0;width:{LARGEUR}px;height:{HAUTEUR_PHOTO_ACTU}px;object-fit:cover;object-position:{fx}% {fy}%" if actu
+                 else cadrage_css(photo, data.get("focus")))
         tag_photo = f'<img class="photo" style="{style}" src="data:image/{ext};base64,{base64.b64encode(photo.read_bytes()).decode()}">'
         classe = ""
     else:
@@ -80,6 +85,7 @@ def composer(data: dict, photo: Path | None) -> str:
     credit = f'<div class="credit">Photo : {html.escape(data["credit"])}</div>' if (classe == "" and data.get("credit")) else ""
     return (modele.replace("__PHOTO_TAG__", tag_photo).replace("__CLASSE__", classe).replace("__CREDIT__", credit).replace("__TAG_BLOC__", bloc_tag(data))
             .replace("__RUBRIQUE__", html.escape(data.get("rubrique", ""))).replace("__TAG__", html.escape(data.get("tag", ""))).replace("__TITLE__", html.escape(fr(data["title"])))
+            .replace("__LONG__", "long" if len(data["title"]) > 70 else "").replace("__RESUME__", html.escape(fr(data.get("resume") or "")))
             )
 
 

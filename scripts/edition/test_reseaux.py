@@ -292,7 +292,57 @@ class LieuTest(unittest.TestCase):
         self.assertEqual(r.donnees_image(it)["tag"], "Serbie")
         self.assertEqual(r.donnees_image(it)["rubrique"], "International")
         it["domaine"] = "sport"
+        self.assertEqual((r.donnees_image(it)["tag"], r.donnees_image(it)["rubrique"]), ("", "Sport"))
+
+
+class ImageActualiteTest(unittest.TestCase):
+    def test_le_theme_dore_existe_aussi_hors_international(self):
+        it = item("x", "Google lance son agent Gemini gratuit")
+        it["domaine"], it["theme"] = "sciences-environnement", "Intelligence artificielle"
+        self.assertEqual(r.donnees_image(it)["tag"], "Intelligence artificielle")
+        it["theme"] = "Climat et météo"          # thème trop large : pas d'étiquette
         self.assertEqual(r.donnees_image(it)["tag"], "")
+
+    def test_titre_court_et_phrase_d_explication(self):
+        it = item("x", "Le gouvernement israélien est marqué par l'attaque du 7 octobre, selon plusieurs médias")
+        it["titre_court"] = "La coalition d'Eisenkot marquée par le 7 octobre"
+        it["en_clair"] = "Le nouveau gouvernement est façonné par l'attaque. L'Union européenne veut relancer ses relations."
+        d = r.donnees_image(it)
+        self.assertEqual((d["style"], d["title"]), ("actu", "La coalition d'Eisenkot marquée par le 7 octobre"))
+        self.assertEqual(d["resume"], it["en_clair"])
+
+    def test_sans_titre_court_on_garde_le_titre_de_la_page(self):
+        self.assertEqual(r.donnees_image(item("a"))["title"], TITRES["a"])
+
+    def test_resume_long_reduit_a_la_premiere_phrase(self):
+        it = item("x")
+        premiere = "Le Sénat adopte le budget après un long débat."
+        it["en_clair"] = premiere + " " + "Cela change beaucoup de choses pour les ménages et les entreprises du pays. " * 3
+        self.assertEqual(r.resume_de(it), premiere)
+
+    def test_premiere_phrase_trop_longue_coupee_au_dernier_mot(self):
+        it = item("x")
+        it["en_clair"] = "Google a ajouté un onglet « Agent » à son application Gemini, permettant de gérer des tâches comme des résumés matinaux ou des alertes de factures, gratuitement."
+        res = r.resume_de(it)
+        self.assertTrue(res.endswith("…") and len(res) <= r.RESUME_IMAGE_MAX)
+        self.assertNotIn("  ", res)
+
+    def test_la_photo_vient_de_l_article_le_plus_proche_du_titre(self):
+        it = item("x", "Israël : la coalition de Gadi Eisenkot marquée par le 7 octobre")
+        it["image"], it["image_source"] = "https://x.fr/europe.jpg", "Le Monde"
+        it["liens"] = [
+            {"source": "Le Monde", "url": "https://lm/a", "titre": "L'UE est prête à relancer les relations avec Israël, affirme la présidente de la Commission, après l'investiture de Gadi Eisenkot"},
+            {"source": "L'Express", "url": "https://ex/b", "titre": "Israël : le tournant diplomatique de Gadi Eisenkot et sa coalition"},
+        ]
+        self.assertEqual(r.liens_par_proximite(it)[0]["source"], "L'Express")
+        self.assertEqual(r.photo_de(it, lire=lambda u: "https://ex/photo.jpg"), "https://ex/photo.jpg")
+        self.assertEqual(it["image_source"], "L'Express")
+
+    def test_sans_photo_lisible_on_garde_la_photo_de_la_page(self):
+        it = item("x", "Israël : la coalition de Gadi Eisenkot marquée par le 7 octobre")
+        it["image"], it["image_source"] = "https://x.fr/europe.jpg", "Le Monde"
+        it["liens"] = [{"source": "L'Express", "url": "https://ex/b", "titre": "Israël : la coalition de Gadi Eisenkot"}]
+        self.assertEqual(r.photo_de(it, lire=lambda u: None), "https://x.fr/europe.jpg")
 
 
 if __name__ == "__main__":

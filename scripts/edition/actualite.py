@@ -401,7 +401,7 @@ def fusionner(histo: dict, veille: dict, archives: list[dict] | None = None) -> 
                 if ancien.get("titre_fr") and not it.get("titre_fr"):
                     it["titre_fr"] = ancien["titre_fr"]
             elif ancien.get("en_clair") and len(ancien["en_clair"]) <= RESUME_MAX and memes_liens:
-                for cle in ("titre_fr", "en_clair", "matiere_modele", "theme", "theme_origine"):
+                for cle in ("titre_fr", "titre_court", "en_clair", "matiere_modele", "theme", "theme_origine"):
                     if ancien.get(cle):
                         it[cle] = ancien[cle]
             elif ancien.get("titre_fr") and not it.get("titre_fr"):     # titre traduit seul, sans explication
@@ -531,7 +531,8 @@ def prompt_explications(lot: list[dict], retours: dict | None = None, prudent: b
     return (
         "Tu rédiges les fiches d'une page d'actualité française, lue par un public non spécialiste.\n"
         "Pour chaque sujet ci-dessous, tu reçois des titres de presse (parfois en anglais) et, souvent, des extraits d'articles. Tu renvoies :\n"
-        "- \"titre\" : un titre français clair et factuel, 110 caractères au plus ;\n" + forme +
+        "- \"titre\" : un titre français clair et factuel, 110 caractères au plus ;\n"
+        "- \"titre_court\" : le même titre en 6 à 9 mots, 60 caractères au plus, pour une image : qui fait quoi, sans point final ;\n" + forme +
         "- \"matiere\" : la rubrique du sujet, UNE valeur parmi : international, politique-institutions, economie-entreprises, "
         "sciences-environnement, tech-numerique, culture-divertissement, sport.\n\n"
         "Règles strictes :\n"
@@ -787,10 +788,13 @@ def expliquer(donnees: dict, appel=None, appel_verif=None, journal=print) -> int
                 journal(f"Explications : lot ignoré ({type(err).__name__}: {str(err)[:120]})")
                 continue
             par_id = {str(e.get("id")): e for e in elements_reponse(res)}
-            propositions = []
+            propositions, courts = [], {}
             for it in lot:
                 e = par_id.get(it["id"])
                 if e and explication_valide(e):
+                    court = re.sub(r"\s+", " ", str(e.get("titre_court") or "")).strip().rstrip(".")
+                    if 12 <= len(court) <= 75:
+                        courts[it["id"]] = court
                     propositions.append((it, re.sub(r"\s+", " ", e["titre"]).strip(), re.sub(r"\s+", " ", e["en_clair"]).strip()))
             if not propositions:
                 continue
@@ -805,6 +809,8 @@ def expliquer(donnees: dict, appel=None, appel_verif=None, journal=print) -> int
                 v = ok.get(it["id"])
                 if v and v.get("ok") is True:
                     it["titre_fr"], it["en_clair"] = t, c
+                    if it["id"] in courts:
+                        it["titre_court"] = courts[it["id"]]
                     m = (par_id.get(it["id"]) or {}).get("matiere")
                     if m in DOMAINES and m != "autre":
                         it["matiere_modele"] = m
