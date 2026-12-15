@@ -423,3 +423,37 @@ class ForceClimatTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TitresEtPrioriteTest(unittest.TestCase):
+    def test_les_notes_hautes_passent_avant_les_notes_moyennes(self):
+        donnees = {"genere_le": "2026-12-12"}
+        etat = {}
+        import actualite_diffusion as diff
+        lot = [item("a", n=3), item("b", n=5), item("c", n=4), item("d", n=3)]
+        ancien = diff.choix_du_jour
+        diff.choix_du_jour = lambda d, nb: lot
+        try:
+            ordre = [it["id"] for it in r.candidates(donnees, etat)]
+        finally:
+            diff.choix_du_jour = ancien
+        self.assertEqual(ordre, ["b", "c", "a", "d"])
+
+    def test_un_intitule_d_emission_n_est_pas_diffuse(self):
+        import actualite as a
+        for t in ("Journal de 18h du lundi 14 décembre 2026", "Émission du 12 décembre 2026", "Consultation entre parents et professeurs"):
+            self.assertTrue(a.hors_actualite(t), t)
+        for t in ("Le journal de la Bourse s'effondre à Tokyo", "Émission spéciale après l'attentat de Strasbourg"):
+            self.assertFalse(a.hors_actualite(t), t)
+
+    def test_le_titre_d_une_actualite_diffusee_ne_change_plus(self):
+        import actualite as a
+        gardee = {"id": "x", "titre": "Ancien", "titre_fr": "Ancien titre", "en_clair": "Ancien résumé.", "date": "2026-12-12", "recent": "2026-12-12T08:00"}
+        autre = {"id": "y", "titre": "Nouveau", "titre_fr": "Nouveau titre", "en_clair": "Nouveau résumé.", "date": "2026-12-12", "recent": "2026-12-12T12:00"}
+        ancien = a.ids_diffuses
+        a.ids_diffuses = lambda: {"x"}
+        try:
+            a._rafraichir_date(gardee, autre)
+        finally:
+            a.ids_diffuses = ancien
+        self.assertEqual((gardee["titre_fr"], gardee["en_clair"]), ("Ancien titre", "Nouveau résumé."))
