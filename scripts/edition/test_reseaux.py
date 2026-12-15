@@ -345,5 +345,41 @@ class ImageActualiteTest(unittest.TestCase):
         self.assertEqual(r.photo_de(it, lire=lambda u: None), "https://x.fr/europe.jpg")
 
 
+class RisqueTest(unittest.TestCase):
+    def avec(self, sens, titre="Le gouvernement annonce un accord de paix et une reprise"):
+        it = item("x", titre)
+        it["climat"] = {"sens": sens, "importance": 50}
+        return it
+
+    def test_le_point_reste_du_bon_cote(self):
+        import climat
+        self.assertLessEqual(climat.position_risque(self.avec("off")), 42)       # même si les mots disent le contraire
+        self.assertGreaterEqual(climat.position_risque(self.avec("on")), 58)
+
+    def test_sans_climat_pas_de_bande_ni_de_commentaire(self):
+        import climat
+        it = item("x")
+        self.assertIsNone(climat.position_risque(it))
+        self.assertEqual(r.commentaire_risque(it), "")
+        self.assertNotIn("Risk on", r.fiche_de(it)["texte"])
+        self.assertEqual(r.donnees_image(it)["risque"], None)
+
+    def test_commentaire_court_avec_le_sens_de_l_actualite(self):
+        it = self.avec("off")
+        c = r.commentaire_risque(it)
+        self.assertIn("Ici\u00a0: risk off", c)
+        self.assertLess(len(c), 260)
+        self.assertTrue(r.fiche_de(it)["texte"].endswith(c))
+
+    def test_bande_dans_l_image(self):
+        sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "social"))
+        import generate_actualite_image as g
+        self.assertEqual(g.bloc_risque(None), "")
+        html_ = g.bloc_risque(73)
+        self.assertIn("left:73%", html_)
+        self.assertIn("RISK OFF", html_)
+        self.assertIn("RISK ON", html_)
+
+
 if __name__ == "__main__":
     unittest.main()

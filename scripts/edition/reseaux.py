@@ -32,6 +32,7 @@ from xml.sax.saxutils import escape, quoteattr
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import actualite as a  # noqa: E402
 import actualite_diffusion as diff  # noqa: E402
+import climat  # noqa: E402
 import themes  # noqa: E402
 
 ROOT = a.ROOT
@@ -159,6 +160,16 @@ def resume_de(it: dict) -> str:
     return premiere[:RESUME_IMAGE_MAX - 1].rsplit(" ", 1)[0].rstrip(" ,;:") + "…"     # première phrase trop longue : coupée au dernier mot entier
 
 
+COMMENTAIRE_RISQUE = ("Risk on, risk off\u00a0: quand les nouvelles inquiètent, les investisseurs se protègent (risk off). "
+                      "Quand elles rassurent, ils reprennent des risques (risk on). Ici\u00a0: {sens}. Pas un conseil d'investissement.")
+
+
+def commentaire_risque(it: dict) -> str:
+    """Petite explication pédagogique ajoutée sous la publication, avec le sens de cette actualité ; vide si elle ne compte pas dans le climat."""
+    sens = (it.get("climat") or {}).get("sens")
+    return COMMENTAIRE_RISQUE.format(sens=f"risk {sens}") if sens in ("on", "off") else ""
+
+
 def donnees_image(it: dict) -> dict:
     """Données de l'image d'une actualité : titre court (ou titre de la page), phrase d'explication, rubrique en blanc en haut à gauche,
     étiquette dorée `tag` : le thème (ou le lieu pour l'international)."""
@@ -166,7 +177,8 @@ def donnees_image(it: dict) -> dict:
     precis = etiquette_de(it) if it.get("domaine") == "international" else theme     # hors international : le thème seul, jamais un lieu
     rubrique = a.DOMAINES[it["domaine"]]
     return {"style": "actu", "title": it.get("titre_court") or it.get("titre_fr") or it["titre"], "resume": resume_de(it),
-            "rubrique": rubrique, "tag": precis, "credit": it.get("image_source") or "", "focus": point_focal_de(it)}
+            "rubrique": rubrique, "tag": precis, "credit": it.get("image_source") or "", "focus": point_focal_de(it),
+            "risque": climat.position_risque(it)}
 
 
 def liens_par_proximite(it: dict) -> list[dict]:
@@ -414,7 +426,10 @@ def mettre_a_jour_etat(etat: dict, images: list[tuple[str, dict, Path]], quand: 
 def fiche_de(it: dict) -> dict:
     """Ce qu'il faut pour écrire l'entrée du flux, gardé avec l'image : la page regroupe et renomme parfois ses actualités
     d'un passage à l'autre (12 décembre) et l'entrée ne doit pas disparaître avec l'ancien identifiant."""
-    return {"titre": it.get("titre_fr") or it["titre"], "texte": (it.get("en_clair") or "").strip(),
+    texte = (it.get("en_clair") or "").strip()
+    if commentaire_risque(it):
+        texte += "\n\n" + commentaire_risque(it)
+    return {"titre": it.get("titre_fr") or it["titre"], "texte": texte,
             "categorie": a.DOMAINES.get(it.get("domaine"), ""), "lien": a.URL + "#n-" + it["id"],
             "urls": sorted(urls_de(it))}
 

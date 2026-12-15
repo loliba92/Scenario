@@ -227,6 +227,20 @@ def _sens_mots_cles(it: dict) -> dict | None:
     return {"sens": sens, "facteur": ", ".join((lu["mots_on"] if sens == "on" else lu["mots_off"])[:3])}
 
 
+def position_risque(it: dict) -> int | None:
+    """Où placer le point d'une actualité sur la bande bleue (risk off, 0) → rouge (risk on, 100) de son image.
+    Le sens (on / off) vient de `classer` ; le degré, de l'équilibre des mots-clés du titre et du résumé (autant de mots de détente que
+    d'inquiétude : milieu). Toujours du bon côté : « off » reste sous 45, « on » au-dessus de 55, jamais aux extrémités. None si l'actualité ne compte pas."""
+    sens_retenu = (it.get("climat") or {}).get("sens")
+    if sens_retenu not in ("on", "off"):
+        return None
+    lu = _lire(it.get("titre_fr") or it.get("titre") or "", it.get("en_clair") or "", it.get("domaine") or "")
+    total = lu["n_on"] + lu["n_off"]
+    pos = round(100 * lu["n_on"] / total) if total else 50
+    pos = max(8, min(92, pos))
+    return min(pos, 42) if sens_retenu == "off" else max(pos, 58)
+
+
 def classer(fiches: list[dict], cache: dict | None = None, corrections: dict | None = None) -> int:
     """Pose `climat` ({sens, importance, facteur}) sur chaque fiche. Priorité : correction manuelle, puis avis du modèle (`cache`), puis mots-clés
     en secours. Une correction « neutre » retire le sujet du calcul. Renvoie le nombre de fiches classées."""

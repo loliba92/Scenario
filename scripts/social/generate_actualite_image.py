@@ -70,6 +70,15 @@ def bloc_tag(data: dict) -> str:
     return f'<div class="ligne">{icone}{tag}</div>' if icone else tag
 
 
+def bloc_risque(position) -> str:
+    """Bande bleue (risk off) → rouge (risk on) avec un point à la position de l'actualité ; rien si elle ne compte pas dans le climat."""
+    if position is None:
+        return ""
+    p = max(0, min(100, int(position)))
+    return (f'<div class="risque"><div class="barre"><div class="point" style="left:{p}%"></div></div>'
+            '<div class="libelles"><span class="off">RISK OFF</span><span class="on">RISK ON</span></div></div>')
+
+
 def composer(data: dict, photo: Path | None) -> str:
     actu = data.get("style") == "actu"
     modele = (GABARIT_ACTU if actu else GABARIT).read_text(encoding="utf-8")
@@ -85,7 +94,7 @@ def composer(data: dict, photo: Path | None) -> str:
     credit = f'<div class="credit">Photo : {html.escape(data["credit"])}</div>' if (classe == "" and data.get("credit")) else ""
     return (modele.replace("__PHOTO_TAG__", tag_photo).replace("__CLASSE__", classe).replace("__CREDIT__", credit).replace("__TAG_BLOC__", bloc_tag(data))
             .replace("__RUBRIQUE__", html.escape(data.get("rubrique", ""))).replace("__TAG__", html.escape(data.get("tag", ""))).replace("__TITLE__", html.escape(fr(data["title"])))
-            .replace("__LONG__", "long" if len(data["title"]) > 70 else "").replace("__RESUME__", html.escape(fr(data.get("resume") or "")))
+            .replace("__LONG__", "long" if len(data["title"]) > 70 else "").replace("__RESUME__", html.escape(fr(data.get("resume") or ""))).replace("__RISQUE__", bloc_risque(data.get("risque")))
             )
 
 
