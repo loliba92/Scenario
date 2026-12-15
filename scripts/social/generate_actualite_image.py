@@ -77,17 +77,16 @@ def couleur_risque(p: int) -> str:
 
 
 def bloc_risque(position) -> str:
-    """Bande bleue (risk off) → rouge (risk on) avec un point lumineux à la position de l'actualité, le verdict en pastille et deux
-    libellés explicites ; rien si elle ne compte pas dans le climat."""
+    """Bande fine bleue (risk off) → rouge (risk on) avec un point lumineux à la position de l'actualité ; le libellé du côté où elle penche
+    est en couleur, l'autre est pâle. Rien si l'actualité ne compte pas dans le climat."""
     if position is None:
         return ""
     p = max(0, min(100, int(position)))
     c = couleur_risque(p)
-    verdict, classe = ("RISK OFF", "off") if p < 50 else ("RISK ON", "on")
-    return (f'<div class="risque"><div class="entete"><span class="titre-r">CLIMAT DES NOUVELLES</span>'
-            f'<span class="verdict {classe}" style="background:{c}">{verdict}</span></div>'
-            f'<div class="barre"><div class="point" style="left:{p}%;box-shadow:0 0 0 6px {c.replace("rgb", "rgba").replace(")", ",.35)")},0 0 26px {c}"></div></div>'
-            '<div class="libelles"><span class="off"><b>RISK OFF</b> prudence</span><span class="on"><b>RISK ON</b> appétit</span></div></div>')
+    actif_off, actif_on = (" actif", "") if p < 50 else ("", " actif")
+    halo = c.replace("rgb", "rgba").replace(")", ",.3)")
+    return (f'<div class="risque"><div class="barre"><div class="point" style="left:{p}%;background:{c};box-shadow:0 0 0 7px {halo},0 0 28px {c}"></div></div>'
+            f'<div class="libelles"><span class="off{actif_off}">RISK OFF</span><span class="on{actif_on}">RISK ON</span></div></div>')
 
 
 def composer(data: dict, photo: Path | None) -> str:
