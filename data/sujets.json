@@ -1,7 +1,7 @@
 {
   "version": 2,
   "meta": {
-    "md_sha256": "b0e75d094b5c316e49cba52a28defc224d9e78242b398a5183f1bce062e8f89d"
+    "md_sha256": "14774a6665e8240e807772234bba97d1f3da780e4d2ed3ed362571c3b54dbf78"
   },
   "preambule": "# Sujets prioritaires — Scénario\n\nCe fichier pilote le choix des sujets. **Avant l'auto-sélection**, la routine lit ce fichier :\nelle prend le **premier sujet non coché** de la section qui correspond au **registre du jour**,\nle traite (en gardant le format et les restrictions habituelles), puis **coche la case**.\nSi la section du jour est vide ou tout est coché → elle repasse en **auto-sélection normale**.\n\n**Comment l'utiliser :**\n- L'ordre = l'ordre de priorité (le sujet le plus haut est traité en premier).\n- `- [ ]` = à traiter · `- [x]` = déjà publié (la routine coche toute seule).\n- Ajoute / réordonne / supprime des lignes quand tu veux.\n- Une ligne dans « 🔥 Priorité absolue » passe **avant tout**, quel que soit le jour.\n\n> **Règle d'or — ne jamais l'oublier.** Chaque sujet est une **problématique à issue ouverte**, avec **3 scénarios derrière** (favorable / stable / dégradé). L'accroche peut être courte et percutante pour attraper le lecteur, mais la question posée doit **toujours pouvoir se trancher en trois scénarios chiffrés** — sinon, ce n'est pas un sujet pour Scénario.\n\n**Chaque sujet est un DOSSIER** (depuis le 1er octobre 2026) : sous sa ligne, des commentaires étiquetés donnent son\n`id`, son `contexte` (ce qui se passe, à vérifier), son `rationnel` (pourquoi ce sujet, pourquoi l'issue est ouverte),\nses `mots-clés` (de quoi chercher les articles), ses scénarios en brouillon, ses pistes de sources. Quand tu retiens un\nsujet : recopie son `id` exact dans `sujet.origine_id` du brief, lance tes recherches avec ses mots-clés, et vérifie ses\nfaits (jamais recopiés sans confirmation). `python scripts/edition/sujets.py prochain` affiche le dossier du sujet du jour.\n\n---",
   "sections": [
@@ -730,6 +730,51 @@
         {
           "type": "commentaire",
           "texte": "Registre scindé le 12 août (retour utilisateur) : la géopolitique dure (conflits, diplomatie, États) et l'économie mondiale (marchés, monnaies, dette, matières premières) partageaient jusque-là le même slot du lundi, ce qui tassait deux blocs très différents dans une seule file. L'économie mondiale a sa propre section dimanche (voir plus bas) — la case libérée vient de la fusion des deux jours culture (française + internationale) en un seul, samedi. **Règle de classement pour les sujets à cheval sur les deux** (ex. guerres commerciales, tarifs douaniers) : si l'enjeu central est un rapport de force entre États (qui menace qui, qui négocie quoi) → géopolitique/lundi ; si l'enjeu central est un indicateur chiffré ou un marché (prix, taux, dette, cours) → économie/dimanche. Cas tranchés le 12 août à titre d'exemple : \"Guerre commerciale USA-Chine\" reste ici (framing État contre État, guerre froide) ; \"Droits de douane de Trump\" part en économie (contenu réel = batailles judiciaires et chiffres de recettes tarifaires, pas un rapport de force diplomatique). Les vieilles éditions déjà publiées gardent leur tag d'origine (`geopolitique`), jamais retaggées rétroactivement — voir docs/tags.md."
+        },
+        {
+          "type": "sujet",
+          "id": "geopolitique-soudan-l-escalade-au-nil-bleu-peut-elle",
+          "titre": "Soudan : l'escalade au Nil Bleu peut-elle déstabiliser toute la région ?",
+          "question": "L'escalade militaire au Nil Bleu va-t-elle déboucher sur un cessez-le-feu, un conflit régionalisé ou une aggravation humanitaire d'ici fin 2027 ?",
+          "tag": "Géopolitique",
+          "statut": "a_traiter",
+          "validation": "valide",
+          "contexte": "Le 14 décembre 2026, le Pakistan et sept autres pays expriment leur grave préoccupation face à l'escalade militaire au Soudan, en particulier dans la région du Nil Bleu, et signalent des renforcements militaires le long de la frontière. L'UNICEF indique que la violence a déplacé plus de 257 000 personnes cette année, dont environ la moitié sont des enfants. L'ONU et ses partenaires lancent un appel de 2 milliards de dollars pour l'aide au Myanmar en 2027.",
+          "rationnel": "La question : L'escalade militaire au Nil Bleu va-t-elle déboucher sur un cessez-le-feu, un conflit régionalisé ou une aggravation humanitaire d'ici fin 2027 ? L'issue est ouverte car les forces en présence (armée soudanaise, RSF, acteurs régionaux) n'ont pas trouvé d'accord, et la communauté internationale (Pakistan, 7 autres pays, ONU) exprime des préoccupations sans imposer de solution. L'enjeu pour un lecteur français est la stabilité régionale et les flux migratoires potentiels.",
+          "angle": null,
+          "a_verifier": "Recouper le nombre exact de déplacés au Nil Bleu, les pays signataires de la déclaration, et les positions des belligérants.",
+          "mots_cles": [
+            "Soudan",
+            "Nil Bleu",
+            "déplacés 257000",
+            "Pakistan",
+            "ONU",
+            "escalade militaire",
+            "UNICEF"
+          ],
+          "scenarios": {
+            "favorable": "Un cessez-le-feu est signé sous médiation internationale d'ici mi-2027, permettant le retour de 100 000 déplacés et une baisse des violences.",
+            "stable": "Les combats se poursuivent à basse intensité, avec un nombre de déplacés atteignant 300 000 fin 2027, sans extension régionale majeure.",
+            "degrade": "Le conflit s'étend aux pays voisins (Éthiopie, Soudan du Sud), provoquant une crise régionale avec plus de 500 000 déplacés et une intervention de l'Union africaine."
+          },
+          "echeance": null,
+          "sources": [
+            {
+              "titre": "Nations unies (en) — Escalating violence in Sudan’s Blue Nile displaces thousands",
+              "url": "https://news.un.org/feed/view/en/story/2026/12/1168997"
+            },
+            {
+              "titre": "Dawn (Pakistan) — Pakistan, seven other countries express concern over military escalation in Sudan's Blue Nile region",
+              "url": "https://www.dawn.com/news/2051377/pakistan-seven-other-countries-express-concern-over-military-escalation-in-sudans-blue-nile-region"
+            }
+          ],
+          "origine": "veille",
+          "note": "Origine : flux RSS du 2026-12-15 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 2 média(s) : Dawn, Nations unies. Pays : INT, PK. Registre de veille : geopolitique. Score de priorité 68/100 (rang 23). Titre d'origine : « Pakistan, seven other countries express concern over military escalation in Sudan's Blue Nile region ». Articles de départ : https://news.un.org/feed/view/en/story/2026/12/1168997 | https://www.dawn.com/news/2051377/pakistan-seven-other-countries-express-concern-over-military-escalation-in-sudans-blue-nile-region. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+          "donnees": null,
+          "ajoute_le": "2026-12-15",
+          "publie_le": null,
+          "edition": null,
+          "enrichi_le": null
         },
         {
           "type": "sujet",
@@ -4794,6 +4839,58 @@
       "titre": "Actualité & politique française — mercredi",
       "jour": "mercredi",
       "entrees": [
+        {
+          "type": "sujet",
+          "id": "actualite-francaise-presidentielle-2027-tondelier-met-la-pression",
+          "titre": "Présidentielle 2027 : Tondelier met la pression sur Mélenchon pour l'antisémitisme",
+          "question": "L'appel de Marine Tondelier à Jean-Luc Mélenchon sur l'antisémitisme peut-il renforcer ou fragiliser l'alliance des gauches pour la présidentielle 2027 ?",
+          "tag": "Actu. française",
+          "statut": "a_traiter",
+          "validation": "valide",
+          "contexte": "Le 14 décembre 2026, Marine Tondelier déclare que Jean-Luc Mélenchon n'a 'plus le droit à l'erreur' sur l'antisémitisme, au lendemain du vote des adhérents écologistes en faveur de l'accord de coalition avec LFI. Mélenchon répond que 'l'erreur est humaine'. La présidentielle de 2027 se profile, avec la gauche unie derrière Mélenchon.",
+          "rationnel": "La question : L'appel de Marine Tondelier à Jean-Luc Mélenchon sur l'antisémitisme peut-il renforcer ou fragiliser l'alliance des gauches pour la présidentielle 2027 ? L'issue est ouverte car la cheffe des Écologistes exige des mots forts, tandis que Mélenchon répond que 'l'erreur est humaine', ce qui peut diviser l'électorat de gauche. L'enjeu pour un lecteur français est l'unité de la gauche et la crédibilité de son candidat.",
+          "angle": null,
+          "a_verifier": "Recouper les déclarations exactes de Tondelier et Mélenchon, et les sondages post-événement.",
+          "mots_cles": [
+            "Tondelier",
+            "Mélenchon",
+            "antisémitisme",
+            "présidentielle 2027",
+            "gauche",
+            "alliance"
+          ],
+          "scenarios": {
+            "favorable": "Mélenchon prononce des mots forts contre l'antisémitisme, l'alliance se renforce, et la gauche gagne 5 points dans les sondages.",
+            "stable": "La polémique s'apaise sans conséquences majeures, l'alliance tient mais sans dynamique électorale.",
+            "degrade": "Les tensions s'aggravent, une partie des écologistes se désolidarise, et l'alliance se fragilise avant le premier tour."
+          },
+          "echeance": null,
+          "sources": [
+            {
+              "titre": "Libération — «Il n’y a plus le droit à l’erreur» sur l’antisémitisme, lance Marine Tondelier à Jean-Luc Mélenchon",
+              "url": "https://www.liberation.fr/politique/il-ny-a-plus-le-droit-a-lerreur-sur-lantisemitisme-lance-marine-tondelier-a-jean-luc-melenchon-20261214_F4UIVHJ6WVAZLD2JC3Z33KLFDA/"
+            },
+            {
+              "titre": "France Info — \"Il n'y a plus le droit à l'erreur\" : Marine Tondelier appelle Jean-Luc Mélenchon à avoir des \"mots forts\" contre l'antisémitisme",
+              "url": "https://www.franceinfo.fr/elections/il-n-y-a-plus-le-droit-a-l-erreur-marine-tondelier-appelle-jean-luc-melenchon-a-avoir-des-mots-forts-contre-l-antisemitisme_8328945.html#xtor=RSS-3-%5Bpolitique%5D"
+            },
+            {
+              "titre": "RFI — Présidentielle en France: Tondelier estime que Mélenchon «n'a plus le droit à l'erreur» sur l'antisémitisme",
+              "url": "https://www.rfi.fr/fr/france/20261214-pr%C3%A9sidentielle-en-france-tondelier-estime-que-m%C3%A9lenchon-n-a-plus-le-droit-%C3%A0-l-erreur-sur-l-antis%C3%A9mitisme"
+            },
+            {
+              "titre": "20 Minutes — EN DIRECT Présidentielle 2027 : Sur l’antisémitisme, Mélenchon répond à Tondelier que « l’erreur est humaine »…",
+              "url": "https://www.20minutes.fr/politique/4270106-20261215-direct-presidentielle-2027-antisemitisme-melenchon-repond-tondelier-erreur-humaine?at_medium=display&at_campaign=149"
+            }
+          ],
+          "origine": "veille",
+          "note": "Origine : flux RSS du 2026-12-15 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 9 média(s) : 20 Minutes, BFM TV, France Info, LCP, La Libre, Libération, Public Sénat, RFI. Pays : BE, CH, FR. Registre de veille : france. Score de priorité 64/100 (rang 36). Titre d'origine : « «Il n’y a plus le droit à l’erreur» sur l’antisémitisme, lance Marine Tondelier à Jean-Luc Mélenchon ». Articles de départ : https://www.liberation.fr/politique/il-ny-a-plus-le-droit-a-lerreur-sur-lantisemitisme-lance-marine-tondelier-a-jean-luc-melenchon-20261214_F4UIVHJ6WVAZLD2JC3Z33KLFDA/ | https://www.franceinfo.fr/elections/il-n-y-a-plus-le-droit-a-l-erreur-marine-tondelier-appelle-jean-luc-melenchon-a-avoir-des-mots-forts-contre-l-antisemitisme_8328945.html#xtor=RSS-3-%5Bpolitique%5D | https://www.rfi.fr/fr/france/20261214-pr%C3%A9sidentielle-en-france-tondelier-estime-que-m%C3%A9lenchon-n-a-plus-le-droit-%C3%A0-l-erreur-sur-l-antis%C3%A9mitisme | https://www.20minutes.fr/politique/4270106-20261215-direct-presidentielle-2027-antisemitisme-melenchon-repond-tondelier-erreur-humaine?at_medium=display&at_campaign=149. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+          "donnees": null,
+          "ajoute_le": "2026-12-15",
+          "publie_le": null,
+          "edition": null,
+          "enrichi_le": null
+        },
         {
           "type": "sujet",
           "id": "actualite-francaise-david-lisnard-peut-il-reduire-la-depense",

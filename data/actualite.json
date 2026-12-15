@@ -4,40 +4,28 @@
  "sources": {
   "configurees": 246,
   "en_panne": [
-   "Bangkok Post (Thaïlande)",
-   "Blogs du Monde diplomatique",
-   "Dawn (Pakistan)",
-   "France Info",
-   "France Info — culture",
-   "France Info — monde",
-   "France Info — politique",
-   "France Info — sciences",
-   "France Info — sports",
-   "France Info — économie",
-   "Inserm",
-   "La Quadrature du Net",
-   "Le Monde diplomatique",
-   "Politis",
-   "Reflets.info",
-   "StreetPress",
-   "Toute l'Europe",
-   "Variety"
+   "ESPN",
+   "Google News — France",
+   "Google News — science",
+   "Google News — technologie",
+   "Google News — économie",
+   "NASA"
   ],
-  "articles_lus": 4652
+  "articles_lus": 4701
  },
  "prochains_sujets": [
   {
    "date": "2026-12-15",
    "jour": "mardi",
    "section": "carte_blanche",
-   "titre": "Ulrich Siegmund élu en Saxe-Anhalt : l'extrême droite allemande va-t-elle gouverner ?",
+   "titre": "Super El Niño : ses effets vont-ils durer jusqu'en mars 2027 ?",
    "origine": "flux"
   },
   {
    "date": "2026-12-16",
    "jour": "mercredi",
    "section": "actualite_francaise",
-   "titre": "David Lisnard peut-il réduire la dépense publique de 200 milliards d'euros par an ?",
+   "titre": "Présidentielle 2027 : Tondelier met la pression sur Mélenchon pour l'antisémitisme",
    "origine": "flux"
   },
   {
@@ -72,7 +60,7 @@
    "date": "2026-12-21",
    "jour": "lundi",
    "section": "geopolitique",
-   "titre": "Les sanctions de l'UE contre l'Iran peuvent-elles stopper les cyberattaques contre la France ?",
+   "titre": "Soudan : l'escalade au Nil Bleu peut-elle déstabiliser toute la région ?",
    "origine": "flux"
   }
  ],
@@ -104,7 +92,7 @@
      "Naizaya Gaddist will be tried as an adult in criminal court, while the other two suspects, aged 13 and 15, will face charges in family court."
     ],
     "contexte": "",
-    "recent": "2026-12-15T04:07:03+00:00",
+    "recent": "2026-12-15T05:57:03+00:00",
     "date": "2026-12-15",
     "couverture": {
      "etat": "non",
@@ -113,204 +101,37 @@
     "note": 1,
     "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/7534/live/c2bdb2b0-f7d6-11f1-81eb-0b0948ae7bf8.jpg",
     "image_source": "BBC News",
-    "importance": "haute",
-    "une": false,
     "titre_fr": "Un adolescent plaide non coupable du meurtre dans le métro de New York",
     "en_clair": "Un jeune de 17 ans a plaidé non coupable du meurtre de Jacky Liang dans une attaque du métro new-yorkais. Il sera jugé comme un adulte, tandis que deux autres suspects de 13 et 15 ans répondront devant un tribunal pour mineurs.",
     "matiere_modele": "international",
+    "theme_origine": "modele",
+    "theme": "",
+    "theme_v": 3,
+    "importance": "haute",
+    "une": false,
     "coherence": "5e7e27b38e62",
-    "theme_v": 3,
-    "theme": "",
-    "theme_origine": "modele"
-   },
-   {
-    "id": "tensions-over-ukraine-war-dominate-opening-of-trump-s-g20-su",
-    "titre": "Tensions over Ukraine war dominate opening of Trump's G20 summit",
-    "domaine": "international",
-    "score": 100.0,
-    "medias": [
-     "ABC Australie",
-     "Asia Times",
-     "Buenos Aires Times",
-     "Channel NewsAsia",
-     "Daily Maverick",
-     "Financial Times",
-     "Hindustan Times",
-     "Korea Times",
-     "NPR",
-     "South China Morning Post",
-     "The Hindu"
-    ],
-    "liens": [
-     {
-      "source": "South China Morning Post",
-      "url": "https://www.scmp.com/news/us/diplomacy/article/3377918/g20-miami-summit-opens-xi-jinping-and-donald-trump-prepare-meet-again",
-      "titre": "Trump hosts Xi, world leaders at Mar-a-Lago to cap first day of G20 – as it happened"
-     },
-     {
-      "source": "Financial Times",
-      "url": "https://www.ft.com/content/7d55e808-1d68-4d2e-85e1-c3288b8e4f08?syn-25a6b1a6=1",
-      "titre": "Trump hosts G20 leaders at Mar-a-Lago banquet"
-     },
-     {
-      "source": "Channel NewsAsia (Singapour)",
-      "url": "https://www.channelnewsasia.com/world/donald-trump-hosts-g20-leaders-teach-moguls-dinner-6716676",
-      "titre": "Trump hosts G20 leaders, tech moguls for Mar-a-Lago dinner"
-     }
-    ],
-    "extraits": [
-     "This live article is freely available to our registered users. Please log in or create an account. World leaders have begun arriving at US President Donald Trump’s Mar-a-Lago estate in Palm Beach, Florida, for a formal d",
-     "UK PM warns world ‘possibly weeks away’ from dangerous AI incident"
-    ],
-    "contexte": "Le 15 décembre 2026, le président américain Donald Trump accueille les dirigeants du G20 à son domaine de Mar-a-Lago en Floride.",
-    "recent": "2026-12-15T04:07:03+00:00",
-    "date": "2026-12-15",
-    "couverture": {
-     "etat": "non",
-     "raison": "fait",
-     "ref_ecartee": "Le G20 à Miami peut-il relancer la coopération mondiale ou accentuer les fractures ?"
-    },
-    "note": 4,
-    "image": "https://images.ft.com/v3/image/raw/https%3A%2F%2Fd1e00ek4ebabms.cloudfront.net%2Fproduction%2Fe94b98f7-1b1a-415a-95b3-d54e5251e51d.jpg?source=next-home-page&dpr=2&width=580&fit=scale-down",
-    "image_source": "Financial Times",
-    "importance": "haute",
-    "une": false,
-    "titre_fr": "Les tensions sur la guerre en Ukraine dominent l'ouverture du sommet du G20 de Trump",
-    "en_clair": "Les tensions liées à la guerre en Ukraine ont dominé l'ouverture du sommet du G20 organisé par Donald Trump à Mar-a-Lago.",
-    "matiere_modele": "international",
-    "coherence": "a20e999e44d1",
+    "climat_ia": true,
     "climat": {
      "sens": "off",
-     "facteur": "guerre, tension",
-     "importance": 44
-    },
-    "theme_v": 3,
-    "theme": "Trump et États-Unis",
-    "theme_origine": "modele"
+     "facteur": "avis du modèle",
+     "importance": 32
+    }
    },
    {
-    "id": "trump-and-vietnam-s-lam-sign-trade-document-at-florida-g20-s",
-    "titre": "Trump and Vietnam’s Lam sign trade document at Florida G20 summit",
-    "domaine": "economie-entreprises",
-    "score": 100.0,
-    "medias": [
-     "Al Jazeera",
-     "BBC",
-     "Japan Times",
-     "NDTV",
-     "New York Times",
-     "Straits Times",
-     "The Globe and Mail",
-     "The Hindu",
-     "The Interpreter",
-     "Times of India",
-     "Washington Post"
-    ],
-    "liens": [
-     {
-      "source": "BBC",
-      "url": "https://www.bbc.co.uk/news/articles/cm62pex2d7q0o?at_medium=RSS&at_campaign=rss",
-      "titre": "US signs trade deals with Vietnam and India at G20"
-     }
-    ],
-    "extraits": [
-     "Trump says the agreements would lower tariffs on US exports and boost American agriculture, defence and aerospace.",
-     "Prime Minister Mark Carney of Canada said the “historic” trade agreement would decrease or remove tariffs on 95 percent of mutual trade."
-    ],
-    "contexte": "Le 15 décembre 2026, en marge du G20 à Mar-a-Lago, le président américain Donald Trump signe des accords commerciaux avec le Vietnam et l'Inde.",
-    "recent": "2026-12-15T04:05:57+00:00",
-    "date": "2026-12-15",
-    "couverture": {
-     "etat": "non",
-     "raison": "fait",
-     "ref_ecartee": "Accords commerciaux USA-Vietnam et Inde : le G20 peut-il sceller la fin de la guerre tarifaire ?"
-    },
-    "note": 4,
-    "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/917f/live/339ca9a0-f83b-11f1-aa6e-fb4b04ba0b85.jpg",
-    "image_source": "BBC",
-    "importance": "haute",
-    "une": false,
-    "titre_fr": "Trump et le Vietnam signent un accord commercial au sommet du G20 en Floride",
-    "en_clair": "Donald Trump et le dirigeant vietnamien ont signé un document commercial lors du sommet du G20 en Floride. L'accord vise à réduire les droits de douane sur les exportations américaines et à soutenir l'agriculture, la défense et l'aérospatiale.",
-    "matiere_modele": "economie-entreprises",
-    "coherence": "a806fbac61a6",
-    "climat": {
-     "sens": "off",
-     "facteur": "droits de douane",
-     "importance": 44
-    },
-    "theme_v": 3,
-    "theme": "Trump et États-Unis",
-    "theme_origine": "modele"
-   },
-   {
-    "id": "venezuela-la-presidente-par-interim-delcy-rodriguez-gracie-1",
-    "titre": "Venezuela : la présidente par intérim Delcy Rodriguez gracie 1 200 personnes, dont des prisonniers politiques",
+    "id": "le-chef-indigene-raoni-defenseur-emblematique-de-l-amazonie-",
+    "titre": "Le chef indigène Raoni, défenseur emblématique de l'Amazonie, est mort à 94 ans",
     "domaine": "international",
-    "score": 100.0,
-    "medias": [
-     "Al Jazeera",
-     "France 24",
-     "Hacker News",
-     "Le Monde",
-     "Ouest-France",
-     "Radio-Canada",
-     "Vie-publique"
-    ],
-    "liens": [
-     {
-      "source": "Le Monde",
-      "url": "https://www.lemonde.fr/international/article/2026/12/15/venezuela-la-presidente-par-interim-delcy-rodriguez-gracie-1-200-personnes-dont-des-prisonniers-politiques_6821698_3210.html",
-      "titre": "Venezuela : la présidente par intérim Delcy Rodriguez gracie 1 200 personnes, dont des prisonniers politiques"
-     },
-     {
-      "source": "France 24",
-      "url": "https://www.france24.com/fr/am%C3%A9riques/20261215-venezuela-grace-1-200-personnes-prisonniers-politiques-delcy-rodriguez",
-      "titre": "Le Venezuela gracie 1 200 personnes, dont des prisonniers politiques"
-     }
-    ],
-    "extraits": [
-     "La liste des personnes graciées n’a pas été communiquée mais des militaires en font partie. Environ 300 sont en prison, les autres sont soumis à des mesures de liberté surveillée.",
-     "Près d'un an après la capture de Nicolas Maduro, la présidente par intérim du Venezuela, Delcy Rodriguez, a annoncé lundi la grâce de 1 200 personnes poursuivies ou condamnées pour des actes de violence et de déstabilisa"
-    ],
-    "contexte": "Près d'un an après la capture et la destitution de Nicolás Maduro, la présidente par intérim Delcy Rodriguez a annoncé le 14 décembre 2026 la grâce de 1 200 personnes poursuivies ou condamnées pour des actes de violence, dont des prisonniers politiques.",
-    "recent": "2026-12-15T03:44:15+00:00",
-    "date": "2026-12-15",
-    "couverture": {
-     "etat": "non",
-     "raison": "stock"
-    },
-    "note": 3,
-    "image": "https://img.lemde.fr/2026/12/15/306/0/3667/1833/644/322/60/0/711128f_ftp-1-8lkt8grp0kpc-d28d4b88aa4447278c1a469dbd5add93-0-3fe17906252d49a6a7a9b405ebe9476a.jpg",
-    "image_source": "Le Monde",
-    "importance": "haute",
-    "une": false,
-    "titre_fr": "Venezuela : la présidente par intérim gracie 1 200 personnes",
-    "en_clair": "La présidente par intérim du Venezuela, Delcy Rodriguez, a annoncé la grâce de 1 200 personnes poursuivies ou condamnées. La liste des graciés n'a pas été communiquée mais inclut des militaires et des prisonniers politiques.",
-    "matiere_modele": "international",
-    "coherence": "a78c88f88418",
-    "theme_v": 3,
-    "theme": "",
-    "theme_origine": "modele"
-   },
-   {
-    "id": "bresil-le-cacique-raoni-defenseur-emblematique-de-l-amazonie",
-    "titre": "Brésil: le cacique Raoni, défenseur emblématique de l'Amazonie, est décédé",
-    "domaine": "sciences-environnement",
     "score": 100.0,
     "medias": [
      "20 Minutes",
+     "BBC",
      "Courrier international",
      "Deutsche Welle",
-     "Euronews",
-     "France 24",
      "France Culture",
-     "Hindustan Times",
+     "France Info",
      "La Libre",
-     "NDTV",
      "NPR",
-     "RFI",
-     "RTE",
+     "New York Times",
      "RTS",
      "Radio-Canada",
      "Reporterre",
@@ -320,148 +141,576 @@
     ],
     "liens": [
      {
-      "source": "France Culture",
-      "url": "https://www.radiofrance.fr/franceculture/podcasts/l-info-de-france-culture/raoni-voix-protectrice-de-l-amazonie-et-leader-indigene-emblematique-du-bresil-est-mort-2913414",
-      "titre": "Raoni, voix protectrice de l'Amazonie et leader indigène emblématique du Brésil, est mort"
+      "source": "France Info",
+      "url": "https://www.franceinfo.fr/monde/ameriques/amazonie/le-cacique-raoni-celebre-defenseur-de-l-amazonie-et-des-peuples-autochtones-est-mort-a-l-age-de-94-ans_8062043.html#xtor=RSS-3-[lestitres]",
+      "titre": "Le cacique Raoni, célèbre défenseur de l'Amazonie et des peuples autochtones, est mort à l'âge de 94 ans"
      },
      {
-      "source": "Reporterre",
-      "url": "https://reporterre.net/Raoni-Metuktire-voix-de-l-Amazonie-est-mort",
-      "titre": "Raoni Metuktire, voix de l'Amazonie, est mort"
+      "source": "France Info",
+      "url": "https://www.franceinfo.fr/monde/ameriques/amazonie/mort-de-raoni-emblematique-defenseur-de-l-amazonie_8329368.html#xtor=RSS-3-%5Bmonde%5D",
+      "titre": "Mort de Raoni, emblématique défenseur de l'Amazonie"
      },
      {
-      "source": "RTS (Suisse)",
-      "url": "https://www.rts.ch/info/monde/2026/article/chef-raoni-le-defenseur-de-l-amazonie-est-mort-a-94-ans-29448203.html?rts_source=rss_t",
-      "titre": "Le chef indigène Raoni, défenseur emblématique de l'Amazonie, est mort à 94 ans"
+      "source": "France Info",
+      "url": "https://www.franceinfo.fr/monde/bresil/raoni-metuktire-defenseur-de-l-amazonie-et-des-peuples-autochtones-est-mort-a-94-ans_8329296.html#xtor=RSS-3-%5Bmonde%5D",
+      "titre": "Raoni Metuktire, défenseur de l'Amazonie et des peuples autochtones, est mort à 94 ans"
      }
     ],
     "extraits": [
-     "Le Cacique du peuple Kayapo est décédé ce lundi à 94 ans, a annoncé son petit-fils Roiti Metuktire à l'AFP. Il avait fait des tournées internationales très médiatisées, plaidant la cause de la forêt amazonienne et des co",
-     "Le cacique Raoni Metuktire, figure emblématique de la lutte pour la préservation de l'Amazonie et pour les droits autochtones, est mort le 14 décembre 2026. Retour sur une vie de lutte. Rio de Janeiro (Brésil), correspon",
-     "Raoni Metuktire, leader indigène emblématique du Brésil et défenseur de la préservation de l'Amazonie, est décédé lundi à 94 ans, a annoncé son petit-fils. Le président Lula a décrété un deuil national de trois jours."
+     "Reconnaissable à son grand plateau labial, le chef du peuple Kayapo a consacré sa vie à sensibiliser le monde à la déforestation et aux menaces qui pèsent sur les terres et les peuples indigènes.",
+     "Raoni Metuktire, leader indigène emblématique du Brésil et défenseur de la préservation de l'Amazonie, est mort lundi à 94 ans.",
+     "Le cacique Raoni, célèbre défenseur de l’Amazonie et des peuples autochtones, s’est éteint lundi 14 décembre à l’âge de 94 ans. Le chef du peuple Kayapo a consacré sa vie à sensibiliser le monde à la déforestation et aux"
     ],
     "contexte": "",
-    "recent": "2026-12-15T02:27:05+00:00",
+    "recent": "2026-12-15T04:14:31+00:00",
     "date": "2026-12-15",
     "couverture": {
      "etat": "non",
-     "raison": "fait"
+     "raison": "stock"
     },
-    "note": 2,
-    "image": "https://www.radiofrance.fr/pikapi/images/5d8397a7-5fe3-4362-a716-fbe4d6c96a2b/720x405?webp=false",
-    "image_source": "France Culture",
+    "note": 3,
+    "image": "https://www.franceinfo.fr/pictures/xK5B1o50qsddXxGlMzoXnLpdkMs/0x281:4506x2815/432x243/filters:format(jpg)/2026/06/15/6a30183a670d6892040104.jpg",
+    "image_source": "France Info",
     "importance": "haute",
     "une": true,
-    "titre_fr": "Le cacique Raoni, défenseur emblématique de l'Amazonie, est décédé",
-    "en_clair": "Raoni Metuktire, leader indigène et défenseur de l'Amazonie, est mort à 94 ans. Sa disparition marque la perte d'une voix majeure pour la préservation de la forêt et les droits autochtones.",
-    "matiere_modele": "sciences-environnement",
-    "coherence": "5daa091823a2",
+    "titre_fr": "Le chef indigène Raoni, défenseur emblématique de l'Amazonie, est mort à 94 ans",
+    "en_clair": "Le chef du peuple Kayapo, Raoni Metuktire, est mort à 94 ans. Il avait consacré sa vie à sensibiliser le monde à la déforestation et aux menaces pesant sur les peuples indigènes.",
+    "matiere_modele": "international",
+    "coherence": "e4e7cb2b4f4f",
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "importance": 60
+    },
     "theme_v": 3,
     "theme": "",
     "theme_origine": "modele"
    },
    {
-    "id": "billionaire-warren-buffett-leaves-millions-for-longtime-empl",
-    "titre": "Billionaire Warren Buffett leaves millions for longtime employees",
-    "domaine": "economie-entreprises",
-    "score": 100.0,
+    "id": "a-lyon-david-lisnard-celebre-le-vent-de-la-liberte-et-se-voi",
+    "titre": "A Lyon, David Lisnard célèbre le \"vent de la liberté\" et se voit éliminer Jean-Luc Mélenchon",
+    "domaine": "politique-institutions",
+    "score": 97.5,
     "medias": [
-     "BBC",
-     "Business Insider",
-     "Foreign Policy",
-     "Hindustan Times",
-     "New York Times",
-     "The Globe and Mail"
+     "Arrêt sur images",
+     "Challenges",
+     "France Culture",
+     "France Info",
+     "L'Express",
+     "LCP",
+     "Le Figaro",
+     "Le Monde",
+     "RTS",
+     "Toute l'Europe"
     ],
     "liens": [
      {
-      "source": "BBC News",
-      "url": "https://www.bbc.co.uk/news/articles/cmz9dzz9jzzyo?at_medium=RSS&at_campaign=rss",
-      "titre": "Billionaire Warren Buffett leaves millions for longtime employees"
+      "source": "Le Monde",
+      "url": "https://www.lemonde.fr/idees/article/2026/12/15/presidentielle-2027-david-lisnard-en-developpant-un-discours-simpliste-mais-positif-autour-de-la-baisse-des-normes-bouscule-le-jeu-politique_6821781_3232.html",
+      "titre": "Présidentielle 2027 : « David Lisnard, en développant un discours simpliste mais positif autour de la baisse des normes, bouscule le jeu politique »"
+     },
+     {
+      "source": "Le Monde",
+      "url": "https://www.lemonde.fr/les-decodeurs/article/2026/12/13/presidentielle-2027-david-lisnard-le-candidat-est-il-plus-liberal-que-david-lisnard-le-maire-de-cannes_6821337_4355770.html",
+      "titre": "Présidentielle 2027 : David Lisnard, le candidat, est-il plus libéral que David Lisnard, le maire de Cannes ?"
      }
     ],
     "extraits": [
-     "The legendary philanthropist's wife gets $100m and each of his three children will inherit $20m - less than 1% of his estimated wealth."
+     "Le candidat libéral disputerait la deuxième place à Jean-Luc Mélenchon, derrière Marine Le Pen. Le centre se retrouve orphelin, mais plusieurs personnalités, comme François Hollande ou Xavier Bertrand, pourraient se dévo",
+     "Figure montante de la course à l’Elysée, le président de Nouvelle Energie promet de libérer l’économie des entraves administratives. Dans la ville dont il est maire depuis 2014, plusieurs de ses décisions ont pourtant re"
     ],
-    "contexte": "",
-    "recent": "2026-12-15T00:22:51+00:00",
+    "contexte": "Le 14 décembre 2026, David Lisnard, maire de Cannes et président de Nouvelle Energie, est donné par plusieurs sondages en mesure de disputer la deuxième place à Jean-Luc Mélenchon pour la présidentielle 2027, derrière Marine Le Pen.",
+    "recent": "2026-12-15T06:05:30+01:00",
     "date": "2026-12-15",
     "couverture": {
      "etat": "non",
-     "raison": "stock"
+     "raison": "fait",
+     "ref_ecartee": "Présidentielle 2027 : qui affrontera le RN au second tour — ou le RN sera-t-il écarté ?"
     },
-    "note": 1,
-    "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/d1bd/live/c2a01060-f809-11f1-906d-7944bd3fb881.jpg",
-    "image_source": "BBC News",
+    "note": 4,
+    "image": "https://img.lemde.fr/2026/12/14/575/0/4767/2383/644/322/60/0/6904394_upload-1-5v4cijh8wll7-dsc-7559.jpg",
+    "image_source": "Le Monde",
     "importance": "haute",
     "une": false,
-    "titre_fr": "Warren Buffett lègue des millions à ses employés de longue date",
-    "en_clair": "Le milliardaire Warren Buffett a légué des millions de dollars à ses employés de longue date. Sa femme reçoit 100 millions de dollars et chacun de ses trois enfants hérite de 20 millions.",
-    "matiere_modele": "economie-entreprises",
-    "coherence": "e09a71ed9cc4",
-    "theme_v": 3,
-    "theme": "",
-    "theme_origine": "modele"
-   },
-   {
-    "id": "rima-hassan-sanctionnee-par-le-parlement-europeen-pour-avoir",
-    "titre": "Rima Hassan sanctionnée par le Parlement européen pour avoir décroché un drapeau israélien",
-    "domaine": "politique-institutions",
-    "score": 100.0,
-    "medias": [
-     "20 Minutes",
-     "Euractiv",
-     "Euronews",
-     "France 24",
-     "La Libre",
-     "Le Devoir",
-     "Le Monde",
-     "Libération",
-     "RFI",
-     "Télérama"
-    ],
-    "liens": [],
-    "extraits": [],
-    "contexte": "",
-    "recent": "2026-12-14T19:05:00-05:00",
-    "date": "2026-12-15",
-    "couverture": {
-     "etat": "non",
-     "raison": "stock"
-    },
-    "note": 2,
-    "importance": "haute",
-    "une": false,
+    "titre_fr": "David Lisnard célèbre le « vent de la liberté » et bouscule le jeu politique pour 2027",
+    "en_clair": "David Lisnard, candidat libéral à la présidentielle, développe un discours simpliste mais positif autour de la baisse des normes. Il disputerait la deuxième place à Jean-Luc Mélenchon, derrière Marine Le Pen.",
+    "matiere_modele": "politique-institutions",
+    "coherence": "ef2b055dfe0d",
+    "climat_ia": true,
     "climat": {
-     "sens": "off",
-     "facteur": "sanction",
+     "sens": "on",
+     "facteur": "avis du modèle",
      "importance": 40
     },
     "theme_v": 3,
-    "theme": "Proche-Orient",
+    "theme": "Présidentielle 2027",
     "theme_origine": "modele"
    },
    {
     "id": "les-futurs-billets-en-euros-devoiles-des-oiseaux-des-riviere",
     "titre": "Les futurs billets en euros dévoilés : des oiseaux, des rivières et des institutions européennes",
     "domaine": "politique-institutions",
-    "score": 97.5,
+    "score": 95.0,
     "medias": [
      "20 Minutes",
      "BFM",
+     "BFM TV",
      "Challenges",
-     "Euractiv France",
      "Euronews",
+     "France Info",
      "Le Figaro",
      "Le Monde",
      "Libération",
-     "RTBF",
-     "Usbek & Rica"
+     "Toute l'Europe"
+    ],
+    "liens": [
+     {
+      "source": "Le Monde",
+      "url": "https://www.lemonde.fr/economie/article/2026/12/14/les-futurs-billets-en-euros-devoiles-des-oiseaux-des-rivieres-et-des-institutions-europeennes_6821625_3234.html",
+      "titre": "Les futurs billets en euros dévoilés : des oiseaux, des rivières et des institutions européennes"
+     }
+    ],
+    "extraits": [
+     "Après cinq années de comités et de consultations, la Banque centrale européenne a suivi l’avis du grand public et rejeté l’idée de faire figurer des personnalités sur les nouveaux billets de banque, présentés lundi, qui"
+    ],
+    "contexte": "",
+    "recent": "2026-12-15T05:55:14+00:00",
+    "date": "2026-12-15",
+    "couverture": {
+     "etat": "non",
+     "raison": "stock"
+    },
+    "note": 3,
+    "image": "https://img.lemde.fr/2026/12/14/0/0/5808/2904/644/322/60/0/a8b651b_upload-1-0jvzlm6pao9z-20261214-banknotes-design-reveal-fxa2564.jpg",
+    "image_source": "Le Monde",
+    "theme": "",
+    "theme_origine": "modele",
+    "theme_v": 3,
+    "importance": "haute",
+    "une": false,
+    "titre_fr": "Les futurs billets en euros dévoilés : des oiseaux, des rivières et des institutions européennes",
+    "en_clair": "La Banque centrale européenne a présenté les nouveaux billets de banque, après cinq années de comités et de consultations. Le grand public a rejeté l'idée de faire figurer des personnalités.",
+    "matiere_modele": "economie-entreprises",
+    "coherence": "a8c752ae60c5",
+    "climat_ia": true,
+    "climat": {
+     "sens": "on",
+     "facteur": "avis du modèle",
+     "importance": 40
+    }
+   },
+   {
+    "id": "candidature-de-lana-nusseibeh-a-l-onu-le-conseil-de-securite",
+    "titre": "Candidature de Lana Nusseibeh à l’ONU : « Le Conseil de sécurité est à nouveau sur le point de trahir les femmes soudanaises »",
+    "domaine": "international",
+    "score": 93.3,
+    "medias": [
+     "Courrier international",
+     "El País",
+     "Le Monde",
+     "The Guardian",
+     "The Interpreter"
+    ],
+    "liens": [
+     {
+      "source": "Le Monde",
+      "url": "https://www.lemonde.fr/idees/article/2026/12/14/candidature-de-lana-nusseibeh-a-l-onu-le-conseil-de-securite-est-a-nouveau-sur-le-point-de-trahir-les-femmes-soudanaises_6821615_3232.html",
+      "titre": "Candidature de Lana Nusseibeh à l’ONU : « Le Conseil de sécurité est à nouveau sur le point de trahir les femmes soudanaises »"
+     }
+    ],
+    "extraits": [
+     "L’activiste soudanaise Mayada Adil s’insurge, dans une tribune au « Monde », contre le profil de la candidate émiratie en raison de l’implication d’Abou Dhabi dans la guerre au Soudan, et dénonce le double discours de la"
+    ],
+    "contexte": "",
+    "recent": "2026-12-14T19:00:08+01:00",
+    "date": "2026-12-14",
+    "couverture": {
+     "etat": "non",
+     "raison": "stock"
+    },
+    "note": 3,
+    "image": "https://img.lemde.fr/2026/02/25/125/0/1500/750/644/322/60/0/3203262_upload-1-5au9xz3hmb61-frame-1402.jpg",
+    "image_source": "Le Monde",
+    "titre_fr": "La candidature de Lana Nusseibeh à l'ONU critiquée pour son impact sur les femmes soudanaises",
+    "en_clair": "Une activiste soudanaise dénonce la candidature de Lana Nusseibeh à l'ONU en raison de l'implication des Émirats dans la guerre au Soudan. Cette controverse met en lumière le double discours des membres du Conseil de sécurité.",
+    "matiere_modele": "international",
+    "theme_origine": "modele",
+    "theme": "",
+    "theme_v": 3,
+    "importance": "haute",
+    "une": false,
+    "coherence": "a9a6f98cc02a",
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "importance": 20
+    }
+   },
+   {
+    "id": "tensions-over-ukraine-war-dominate-opening-of-trump-s-g20-su",
+    "titre": "Tensions over Ukraine war dominate opening of Trump’s G20 summit",
+    "domaine": "international",
+    "score": 93.0,
+    "medias": [
+     "Al Jazeera",
+     "Asia Times",
+     "BBC",
+     "Buenos Aires Times",
+     "Daily Maverick",
+     "Dawn",
+     "El País",
+     "Euronews",
+     "Investing.com",
+     "Japan Times",
+     "Korea Times",
+     "Kyiv Independent",
+     "NDTV",
+     "NPR",
+     "New York Times",
+     "RTE",
+     "Straits Times",
+     "The Globe and Mail",
+     "The Hindu",
+     "Times of India",
+     "Wall Street Journal",
+     "Washington Post"
+    ],
+    "liens": [],
+    "extraits": [],
+    "contexte": "Le 15 décembre 2026, le président américain Donald Trump accueille les dirigeants du G20 à son domaine de Mar-a-Lago en Floride.",
+    "recent": "2026-12-15T05:57:03+00:00",
+    "date": "2026-12-15",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait",
+     "ref_ecartee": "Le G20 à Miami peut-il relancer la coopération mondiale ou accentuer les fractures ?"
+    },
+    "note": 4,
+    "titre_fr": "Les tensions sur la guerre en Ukraine dominent l'ouverture du sommet du G20 de Trump",
+    "theme": "Trump et États-Unis",
+    "theme_origine": "modele",
+    "theme_v": 3,
+    "image": "https://images.ft.com/v3/image/raw/https%3A%2F%2Fd1e00ek4ebabms.cloudfront.net%2Fproduction%2Fe94b98f7-1b1a-415a-95b3-d54e5251e51d.jpg?source=next-home-page&dpr=2&width=580&fit=scale-down",
+    "image_source": "Financial Times",
+    "importance": "haute",
+    "une": false,
+    "en_clair": "Le 15 décembre 2026, le président américain Donald Trump accueille les dirigeants du G20 à son domaine de Mar-a-Lago en Floride.",
+    "resume_source": true,
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "importance": 88
+    }
+   },
+   {
+    "id": "emission-speciale-israel-gadi-eisenkot-investi-premier-minis",
+    "titre": "Émission spéciale - Israël : Gadi Eisenkot investi Premier ministre",
+    "domaine": "international",
+    "score": 93.0,
+    "medias": [
+     "BBC",
+     "Euronews",
+     "France Info",
+     "Haaretz",
+     "IRIS",
+     "Japan Times",
+     "L'Express",
+     "Le Monde",
+     "Libération",
+     "RFI",
+     "Straits Times",
+     "The Conversation",
+     "The Guardian"
     ],
     "liens": [],
     "extraits": [],
     "contexte": "",
-    "recent": "2026-12-14T20:05:01+01:00",
+    "recent": "2026-12-15T06:03:03+01:00",
+    "date": "2026-12-15",
+    "couverture": {
+     "etat": "file",
+     "date": null,
+     "titre": "Gadi Eisenkot devient Premier ministre d'Israël : peut-il restaurer l'État de droit et la paix ?"
+    },
+    "note": 5,
+    "importance": "haute",
+    "une": false,
+    "titre_fr": "Gadi Eisenkot investi Premier ministre en Israël",
+    "en_clair": null,
+    "matiere_modele": "international",
+    "incoherent": "Le titre porte sur l'investiture de Gadi Eisenkot comme Premier ministre en Israël, tandis que les articles portent sur la nomination par le Maroc de sa première ambassadrice en Israël.",
+    "theme_v": 3,
+    "theme": "Proche-Orient",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "cnews-combien-de-sanctions-l-arcom-a-t-elle-prononcees-contr",
+    "titre": "CNews : combien de sanctions l’Arcom a-t-elle prononcées contre la chaîne ?",
+    "domaine": "politique-institutions",
+    "score": 92.5,
+    "medias": [
+     "20 Minutes",
+     "Arrêt sur images",
+     "France 24",
+     "Le Monde",
+     "Libération",
+     "Politis",
+     "RFI"
+    ],
+    "liens": [
+     {
+      "source": "Le Monde",
+      "url": "https://www.lemonde.fr/economie/article/2026/12/14/cnews-l-arcom-prononce-de-nouvelles-sanctions-record_6821588_3234.html",
+      "titre": "CNews : l’Arcom prononce de nouvelles sanctions record"
+     },
+     {
+      "source": "Le Monde",
+      "url": "https://www.lemonde.fr/les-decodeurs/article/2026/12/14/cnews-combien-de-sanctions-l-arcom-a-t-elle-prononcees-contre-la-chaine_6821606_4355770.html",
+      "titre": "CNews : combien de sanctions l’Arcom a-t-elle prononcées contre la chaîne ?"
+     }
+    ],
+    "extraits": [
+     "L’Autorité de régulation de la communication audiovisuelle et numérique a annoncé, lundi, deux nouvelles amendes contre la chaîne du groupe Bolloré, pour un montant total de 650 000 euros. Un communiqué devra être lu à l",
+     "La chaîne d’information en continu du groupe Bolloré a reçu un nombre record de 17 sanctions et rappels à l’ordre en 2026, dont six au plus haut niveau de gravité prévu par le gendarme de l’audiovisuel."
+    ],
+    "contexte": "L'Arcom a annoncé le 14 décembre 2026 deux nouvelles amendes contre CNews pour un montant total de 650 000 euros, portant à 17 le nombre de sanctions et rappels à l'ordre en 2026, dont six au plus haut niveau de gravité.",
+    "recent": "2026-12-14T17:26:48+00:00",
+    "date": "2026-12-14",
+    "couverture": {
+     "etat": "non",
+     "raison": "stock"
+    },
+    "note": 3,
+    "image": "https://img.lemde.fr/2026/12/14/957/0/6816/3408/644/322/60/0/3dadd04_upload-1-0lkelgk22yrc-afp-20261213-linke-demonstr261212-npmfa-v1-highres-demonstrationagainstfarright.jpg",
+    "image_source": "Le Monde",
+    "importance": "haute",
+    "une": false,
+    "coherence": "1bb715dbf7c6",
+    "en_clair": "L’Autorité de régulation de la communication audiovisuelle et numérique a annoncé, lundi, deux nouvelles amendes contre la chaîne du groupe Bolloré, pour un montant total de 650 000 euros.",
+    "resume_source": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "sanction, sanctions!",
+     "importance": 28
+    },
+    "theme_v": 3,
+    "theme": "Télévision",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "judge-dismisses-classified-leak-case-against-ex-fbi-director",
+    "titre": "Judge dismisses classified leak case against ex-FBI director James Comey",
+    "domaine": "international",
+    "score": 80.0,
+    "medias": [
+     "ABC Australie",
+     "Al Jazeera",
+     "Axios",
+     "Hindustan Times",
+     "Japan Times",
+     "New York Times",
+     "Straits Times"
+    ],
+    "liens": [
+     {
+      "source": "Al Jazeera",
+      "url": "https://www.aljazeera.com/news/2026/12/14/judge-tosses-trumps-classified-leak-case-against-ex-fbi-head-james-comey?traffic_source=rss",
+      "titre": "Judge tosses Trump’s classified leak case against ex-FBI head James Comey"
+     },
+     {
+      "source": "Japan Times",
+      "url": "https://www.japantimes.co.jp/news/2026/12/15/world/politics/judge-doj-leak-fbi-comey/",
+      "titre": "Judge tosses DOJ leak case against ex-FBI chief James Comey"
+     },
+     {
+      "source": "Straits Times",
+      "url": "https://www.straitstimes.com/world/united-states/us-judge-dismisses-case-against-trump-critic-james-comey",
+      "titre": "US judge dismisses case against Trump critic James Comey"
+     }
+    ],
+    "extraits": [
+     "Comey has denounced the case as an abuse of power, while Trump has pledged to refile the charges.",
+     "The ruling represents another blow to efforts to investigate and prosecute U.S. President Donald Trump's perceived political enemies.",
+     "This is the second failed attempt by the Trump Justice Department to bring Comey to trial."
+    ],
+    "contexte": "",
+    "recent": "2026-12-15T05:21:39+00:00",
+    "date": "2026-12-15",
+    "couverture": {
+     "etat": "non",
+     "raison": "stock"
+    },
+    "note": 2,
+    "image": "https://www.japantimes.co.jp/japantimes/uploads/images/2026/12/15/thumbs/400x400/579152.jpg",
+    "image_source": "Japan Times",
+    "importance": "haute",
+    "une": false,
+    "titre_fr": "Un juge rejette les poursuites pour fuite classifiée contre l'ex-directeur du FBI James Comey",
+    "en_clair": "Un juge a rejeté les poursuites engagées par l'administration Trump contre James Comey pour fuite classifiée. Cette décision représente un nouvel échec des tentatives de poursuivre les opposants politiques perçus de Donald Trump.",
+    "matiere_modele": "international",
+    "coherence": "e335b0df4fdf",
+    "climat_ia": true,
+    "climat": {
+     "sens": "on",
+     "facteur": "avis du modèle",
+     "importance": 28
+    },
+    "theme_v": 3,
+    "theme": "Trump et États-Unis",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "gemini-google-lance-un-nouvel-agent-qui-gere-tout-seul-les-m",
+    "titre": "Gemini : Google lance un nouvel agent qui gère tout seul les mails, les appels et même le budget",
+    "domaine": "sciences-environnement",
+    "score": 80.0,
+    "medias": [
+     "9to5Google",
+     "Business Insider",
+     "Engadget",
+     "Frandroid",
+     "Gizmodo",
+     "Le Monde Informatique",
+     "NDTV",
+     "TechCrunch",
+     "TechRadar",
+     "The Verge",
+     "Wired"
+    ],
+    "liens": [
+     {
+      "source": "Le Monde Informatique",
+      "url": "https://www.lemondeinformatique.fr/donnees-ia/google-etend-mondialement-son-agent-gemini-aux-entreprises",
+      "titre": "Google étend mondialement son agent Gemini aux entreprises"
+     },
+     {
+      "source": "Wired",
+      "url": "https://www.wired.com/story/google-takes-on-metas-muse-with-gemini-agent/",
+      "titre": "Google Takes on Meta’s Muse With Gemini Agent"
+     },
+     {
+      "source": "Frandroid",
+      "url": "https://www.frandroid.com/marques/3364781_gemini-google-lance-un-nouvel-agent-qui-gere-tout-seul-les-mails-les-appels-et-meme-le-budget",
+      "titre": "Gemini : Google lance un nouvel agent qui gère tout seul les mails, les appels et même le budget"
+     }
+    ],
+    "extraits": [
+     "Intégré à Workspace et connecté aux principales applications métiers, il doit automatiser des processus complexes. Le groupe introduit également des agents spécialisés, baptisés minis, et prévoit d'intégrer des modèles c",
+     "Gemini Agent is free, lives in a continuous thread, and taps you on the shoulder before you ask—marking the end of the traditional chatbot era.",
+     "Google a lancé ce lundi 14 décembre un nouvel agent avec un fil de discussion unique dans lequel son IA gère l'agenda, les mails, les achats et même des appels téléphoniques. Il n'est disponible pour l'instant qu'aux Éta"
+    ],
+    "contexte": "Le 14 décembre 2026, Google lance un nouvel agent Gemini gratuit, capable de gérer l'agenda, les mails, les achats et les appels téléphoniques via un fil de discussion unique. Il est disponible aux États-Unis, Canada, Australie et Corée du Sud.",
+    "recent": "2026-12-15T10:16:54+05:30",
+    "date": "2026-12-15",
+    "couverture": {
+     "etat": "non",
+     "raison": "theme"
+    },
+    "note": 3,
+    "image": "https://cdn.overlord.media/Capture_d_ecran_2026_12_14_a_10_48_17_667e86b173.png",
+    "image_source": "Le Monde Informatique",
+    "importance": "haute",
+    "une": false,
+    "titre_fr": "Google lance Gemini, un agent qui gère tout seul les mails, les appels et le budget",
+    "en_clair": "Google a lancé un nouvel agent d'intelligence artificielle intégré à Workspace, capable de gérer l'agenda, les mails et les achats. Il marque la fin de l'ère des chatbots traditionnels en automatisant des processus complexes.",
+    "matiere_modele": "tech-numerique",
+    "coherence": "89801ec44107",
+    "climat_ia": true,
+    "climat": {
+     "sens": "on",
+     "facteur": "avis du modèle",
+     "importance": 44
+    },
+    "theme_v": 3,
+    "theme": "Intelligence artificielle",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "la-commission-d-enquete-sur-l-attaque-du-7-octobre-approuvee",
+    "titre": "La commission d'enquête sur l'attaque du 7 octobre approuvée par le nouveau gouvernement israélien",
+    "domaine": "international",
+    "score": 80.0,
+    "medias": [
+     "Al Jazeera",
+     "BBC",
+     "Euronews",
+     "France 24",
+     "France Info",
+     "Haaretz",
+     "La Libre",
+     "Le Figaro",
+     "Le Monde",
+     "Libération",
+     "NDTV",
+     "NPR",
+     "RFI",
+     "RTS",
+     "The Globe and Mail",
+     "The Guardian",
+     "The Hindu"
+    ],
+    "liens": [
+     {
+      "source": "Le Monde",
+      "url": "https://www.lemonde.fr/international/article/2026/12/14/en-israel-la-gestion-des-otages-au-c-ur-de-la-commission-d-enquete-sur-le-7-octobre_6821617_3210.html",
+      "titre": "En Israël, la gestion des otages au cœur de la commission d’enquête sur le 7-Octobre"
+     },
+     {
+      "source": "Le Monde",
+      "url": "https://www.lemonde.fr/international/video/2026/12/14/israel-un-premier-pas-gadi-eisenkot-approuve-une-commission-d-enquete-independante-sur-le-7-octobre_6821559_3210.html",
+      "titre": "Israël : « Un premier pas », Gadi Eisenkot approuve une commission d’enquête indépendante sur le 7-Octobre"
+     }
+    ],
+    "extraits": [
+     "Attendue depuis trois ans par les familles, l’enquête d’Etat ne concerne pas seulement les failles sécuritaires qui ont permis au Hamas de lancer son attaque sur le territoire hébreu. Elle devrait aussi jeter une lumière",
+     "Lors de son premier conseil des ministres, le nouveau premier ministre israélien a annoncé « mettre en place une commission d’enquête d’Etat indépendante et professionnelle » pour faire la lumière sur les défaillances sé"
+    ],
+    "contexte": "Le 15 décembre 2026, le nouveau Premier ministre israélien Gadi Eisenkot approuve une commission d'enquête d'État indépendante sur l'attaque du 7-Octobre, lors de son premier conseil des ministres.",
+    "recent": "2026-12-15T09:40:08+05:30",
+    "date": "2026-12-15",
+    "couverture": {
+     "etat": "file",
+     "date": null,
+     "titre": "La commission d'enquête sur le 7-Octobre peut-elle réformer Israël en profondeur ?"
+    },
+    "note": 5,
+    "image": "https://img.lemde.fr/2025/11/01/443/0/5318/2659/644/322/60/0/f0775ee_ftp-import-images-1-hmwo1fn355ro-5328440-01-06.jpg",
+    "image_source": "Le Monde",
+    "importance": "haute",
+    "une": false,
+    "titre_fr": "La commission d'enquête sur l'attaque du 7 octobre approuvée par le nouveau gouvernement israélien",
+    "en_clair": "Le nouveau Premier ministre israélien a annoncé la mise en place d'une commission d'enquête d'État indépendante sur l'attaque du 7 octobre. Elle examinera les failles sécuritaires et la gestion des otages.",
+    "matiere_modele": "international",
+    "coherence": "a4bc5011fbb1",
+    "doublon_de": "israel-le-nouveau-premier-ministre-eisenkot-approuve-une-com",
+    "theme_v": 3,
+    "theme": "Proche-Orient",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "china-earthquake-kills-61-as-rescuers-search-for-survivors-i",
+    "titre": "China earthquake kills 61 as rescuers search for survivors in freezing weather",
+    "domaine": "international",
+    "score": 80.0,
+    "medias": [
+     "BBC",
+     "Deutsche Welle",
+     "Euronews",
+     "NPR",
+     "New York Times",
+     "RTE",
+     "The Globe and Mail",
+     "The Guardian",
+     "Wall Street Journal",
+     "Washington Post"
+    ],
+    "liens": [],
+    "extraits": [],
+    "contexte": "",
+    "recent": "2026-12-14T18:31:39+00:00",
     "date": "2026-12-14",
     "couverture": {
      "etat": "non",
@@ -470,133 +719,403 @@
     "note": 3,
     "importance": "haute",
     "une": false,
+    "titre_fr": "Un séisme en Chine fait 61 morts, les secours cherchent des survivants dans le froid",
+    "en_clair": null,
+    "matiere_modele": "international",
+    "incoherent": "Le titre et le résumé traitent d'un séisme en Chine, alors que les articles proposés traitent d'un accident minier en Inde.",
     "theme_v": 3,
     "theme": "",
     "theme_origine": "modele"
    },
    {
-    "id": "en-israel-gadi-eisenkot-approuve-une-commission-d-enquete-su",
-    "titre": "En Israël, Gadi Eisenkot approuve une commission d’enquête sur les massacres du 7 Octobre",
+    "id": "rima-hassan-sanctionnee-par-le-parlement-europeen-pour-avoir",
+    "titre": "Rima Hassan sanctionnée par le Parlement européen pour avoir perturbé une exposition sur le 7-Octobre",
+    "domaine": "politique-institutions",
+    "score": 77.5,
+    "medias": [
+     "BFM TV",
+     "Euractiv",
+     "Euronews",
+     "France Info",
+     "La Libre",
+     "Libération"
+    ],
+    "liens": [
+     {
+      "source": "Libération",
+      "url": "https://www.liberation.fr/international/europe/rima-hassan-sanctionnee-par-le-parlement-europeen-pour-avoir-perturbe-une-exposition-sur-le-7-octobre-20261214_FGAKDQH77FDP5FJ3VZSRNVLJDU/",
+      "titre": "Rima Hassan sanctionnée par le Parlement européen pour avoir décroché un drapeau israélien"
+     },
+     {
+      "source": "France Info",
+      "url": "https://www.franceinfo.fr/monde/europe/union-europeenne/rima-hassan-sanctionnee-par-le-parlement-europeen-pour-avoir-perturbe-une-exposition-sur-le-7-octobre_8329230.html#xtor=RSS-3-%5Bmonde%5D",
+      "titre": "Rima Hassan sanctionnée par le Parlement européen pour avoir perturbé une exposition sur le 7-Octobre"
+     }
+    ],
+    "extraits": [
+     "Pour ce geste, qui s’est produit lors d’une exposition sur le 7 Octobre, l’élue LFI sera privée de son indemnité d’eurodéputée pendant 15 jours et aura l’interdiction de représenter le Parlement européen pendant deux moi",
+     "L'eurodéputée La France insoumise est accusée d'avoir renversé des drapeaux israélien et européen lors de cette exposition, début octobre. Elle ne pourra pas représenter le Parlement européen dans toute instance interins"
+    ],
+    "contexte": "",
+    "recent": "2026-12-15T05:34:49+00:00",
+    "date": "2026-12-15",
+    "couverture": {
+     "etat": "non",
+     "raison": "stock"
+    },
+    "note": 2,
+    "image": "https://www.franceinfo.fr/pictures/jOKrCfUAZSqHeaw_C0auTQsJkU0/0x0:1024x576/432x243/filters:format(jpg)/2026/12/14/6b203eeb14db0799872740.jpg",
+    "image_source": "France Info",
+    "theme": "Proche-Orient",
+    "theme_origine": "modele",
+    "theme_v": 3,
+    "importance": "normale",
+    "une": false,
+    "titre_fr": "Rima Hassan sanctionnée par le Parlement européen pour avoir perturbé une exposition sur le 7-Octobre",
+    "en_clair": "L'eurodéputée Rima Hassan a été sanctionnée pour avoir décroché un drapeau israélien lors d'une exposition sur le 7 octobre. Elle sera privée de son indemnité pendant 15 jours et ne pourra pas représenter le Parlement européen pendant deux mois.",
+    "matiere_modele": "politique-institutions",
+    "coherence": "6397a2f07433",
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "importance": 24
+    }
+   },
+   {
+    "id": "paris-un-policier-blesse-dans-une-fusillade-en-plein-paris-l",
+    "titre": "Paris : Un policier blessé dans une fusillade en plein Paris, le tireur s’est suicidé",
+    "domaine": "politique-institutions",
+    "score": 75.0,
+    "medias": [
+     "20 Minutes",
+     "BFM TV",
+     "France Info",
+     "La Libre",
+     "Le Monde",
+     "Ouest-France"
+    ],
+    "liens": [
+     {
+      "source": "Le Monde",
+      "url": "https://www.lemonde.fr/societe/article/2026/12/14/policier-blesse-par-balles-a-paris-le-tireur-presume-retourne-l-arme-contre-lui_6821631_3224.html",
+      "titre": "Un policier blessé par balles à Paris, le tireur s’est suicidé"
+     },
+     {
+      "source": "France Info",
+      "url": "https://www.franceinfo.fr/faits-divers/un-homme-se-suicide-apres-avoir-tire-sur-sa-compagne-puis-sur-des-policiers_8329431.html#xtor=RSS-3-[lestitres]",
+      "titre": "Un homme se suicide après avoir tiré sur sa compagne puis sur des policiers"
+     }
+    ],
+    "extraits": [
+     "L’enquête privilégie la piste d’un différend conjugal, écartant pour l’instant toute motivation terroriste.",
+     "L'un des policiers est en urgence relative après avoir été touché par les coups de feu d'un homme dans le 10e arrondissement de Paris."
+    ],
+    "contexte": "",
+    "recent": "2026-12-15T05:17:21+00:00",
+    "date": "2026-12-15",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait"
+    },
+    "note": 1,
+    "image": "https://img.lemde.fr/2026/12/14/423/0/5080/2540/644/322/60/0/d0b74f8_ftp-1-7k2ly71wwwpl-afp-e2hy8j6.jpg",
+    "image_source": "Le Monde",
+    "titre_fr": "Un policier blessé dans une fusillade à Paris, le tireur s'est suicidé",
+    "theme": "",
+    "theme_origine": "modele",
+    "theme_v": 3,
+    "importance": "normale",
+    "une": false,
+    "en_clair": "Un policier a été blessé par balles dans le 10e arrondissement de Paris, et le tireur s'est suicidé. L'enquête privilégie la piste d'un différend conjugal, écartant pour l'instant toute motivation terroriste.",
+    "matiere_modele": "politique-institutions",
+    "coherence": "919a91209b59",
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "importance": 24
+    }
+   },
+   {
+    "id": "colombia-cuts-ties-with-cuba-and-nicaragua-orders-diplomats-",
+    "titre": "Colombia cuts ties with Cuba and Nicaragua, orders diplomats to leave",
     "domaine": "international",
-    "score": 93.0,
+    "score": 73.3,
     "medias": [
      "Al Jazeera",
-     "BBC",
+     "Hindustan Times",
+     "Straits Times",
+     "The Hindu",
+     "Wall Street Journal"
+    ],
+    "liens": [
+     {
+      "source": "Al Jazeera",
+      "url": "https://www.aljazeera.com/news/2026/12/15/colombia-cuts-ties-with-cuba-and-nicaragua-orders-diplomats-to-leave?traffic_source=rss",
+      "titre": "Colombia cuts ties with Cuba and Nicaragua, orders diplomats to leave"
+     },
+     {
+      "source": "Straits Times",
+      "url": "https://www.straitstimes.com/world/colombia-cuts-spending-amid-widening-deficit-severs-ties-with-cuba-and-nicaragua",
+      "titre": "Colombia cuts spending amid widening deficit, severs ties with Cuba and Nicaragua"
+     },
+     {
+      "source": "The Hindu",
+      "url": "https://www.thehindu.com/news/international/colombia-severs-diplomatic-ties-with-cuba-and-nicaragua-president/article71816367.ece",
+      "titre": "Colombia severs diplomatic ties with Cuba and Nicaragua: President"
+     }
+    ],
+    "extraits": [
+     "De la Espriella fulfils a campaign promise to cut ties with Cuba and Nicaragua as he expels their diplomats.",
+     "Dec 14 - Colombian President Abelardo De La Espriella said on Monday he has signed a decree to reduce public spending by 3.2 trillion pesos ($910 million) to contain a widening deficit while also announcing the severing",
+     "The hard-right leader denounced alleged human rights violations in the two leftist-led countries and gave Cuban and Nicaraguan diplomatic personnel a 24-hour deadline to leave Colombia"
+    ],
+    "contexte": "Le 14 décembre 2026, le président colombien Abelardo De La Espriella annonce la rupture des relations diplomatiques avec Cuba et Nicaragua, dénonçant des violations des droits de l'homme. Il donne 24 heures aux diplomates de ces pays pour quitter la Colombie.",
+    "recent": "2026-12-15T04:33:19+00:00",
+    "date": "2026-12-15",
+    "couverture": {
+     "etat": "non",
+     "raison": "stock"
+    },
+    "note": 3,
+    "image": "https://th-i.thgim.com/public/incoming/wqb504/article71816366.ece/alternates/LANDSCAPE_1200/Colombia_Police_1_3_1.jpg",
+    "image_source": "The Hindu",
+    "importance": "normale",
+    "une": false,
+    "titre_fr": "La Colombie rompt ses liens avec Cuba et le Nicaragua et ordonne aux diplomates de partir",
+    "en_clair": "Le président colombien a annoncé la rupture des relations diplomatiques avec Cuba et le Nicaragua, dénonçant des violations des droits humains. Il a également signé un décret pour réduire les dépenses publiques face au déficit croissant.",
+    "matiere_modele": "international",
+    "coherence": "a88bfc1fd540",
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "importance": 20
+    },
+    "theme_v": 3,
+    "theme": "",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "le-royaume-uni-accuse-la-russie-d-une-cyberattaque-contre-so",
+    "titre": "Le Royaume-Uni accuse la Russie d'une cyberattaque contre son secteur énergétique en juin",
+    "domaine": "international",
+    "score": 73.0,
+    "medias": [
+     "Deutsche Welle",
+     "Euractiv",
      "Euronews",
      "France 24",
-     "Haaretz",
-     "L'Express",
-     "La Libre",
-     "Le Figaro",
+     "Kyiv Independent",
      "Le Monde",
      "Libération",
-     "NPR",
-     "RFI",
-     "RTS",
-     "Sydney Morning Herald",
-     "The Conversation",
-     "The Globe and Mail",
+     "New York Times",
+     "Next",
+     "Presse-Citron",
      "The Guardian",
-     "The Hindu"
+     "The Hindu",
+     "Wall Street Journal"
     ],
-    "liens": [],
-    "extraits": [],
-    "contexte": "",
-    "recent": "2026-12-15T04:03:46+00:00",
-    "date": "2026-12-15",
+    "liens": [
+     {
+      "source": "Le Monde",
+      "url": "https://www.lemonde.fr/international/article/2026/12/14/le-royaume-uni-accuse-la-russie-d-une-cyberattaque-inedite-contre-son-secteur-energetique-menee-en-juin_6821554_3210.html",
+      "titre": "Le Royaume-Uni accuse la Russie d’une cyberattaque inédite contre son secteur énergétique, menée en juin"
+     },
+     {
+      "source": "Libération",
+      "url": "https://www.liberation.fr/international/europe/le-royaume-uni-accuse-la-russie-dune-recente-cyberattaque-contre-son-secteur-energetique-20261214_UGEKAVQAORDC5L7DELMULZPF3A/",
+      "titre": "Le Royaume-Uni accuse la Russie d’une récente cyberattaque contre son secteur énergétique"
+     }
+    ],
+    "extraits": [
+     "Avec un impact « limité » mais une « intension hostile manifeste », cette attaque menée en juin par les services de sécurité russes pourrait en appeler d’autres plus intenses en 2027, selon Londres. Le Kremlin qualifie c",
+     "En complément de ces accusations - que le Kremlin a démenties -, le Premier ministre britannique Andy Burnham a présenté de nouvelles sanctions contre les renseignements russes, tout en mettant en garde contre toute esca"
+    ],
+    "contexte": "Le 14 décembre 2026, le Royaume-Uni accuse la Russie d'avoir mené une cyberattaque contre son secteur énergétique en juin 2026. Le Premier ministre Andy Burnham qualifie l'incident d''inédit' et annonce des sanctions contre une unité du FSB. La Russie dément.",
+    "recent": "2026-12-14T18:46:08+00:00",
+    "date": "2026-12-14",
     "couverture": {
      "etat": "file",
      "date": null,
-     "titre": "La commission d'enquête sur le 7-Octobre peut-elle réformer Israël en profondeur ?"
+     "titre": "La cyberattaque russe contre le secteur énergétique britannique peut-elle se répéter en Europe ?"
+    },
+    "note": 4,
+    "image": "https://img.lemde.fr/2026/12/13/606/0/7276/3638/644/322/60/0/91ca134_ftp-1-wm2ccdx1byat-2026-12-13t203948z-1006712671-rc287pa68zcy-rtrmadp-3-g20-summit.JPG",
+    "image_source": "Le Monde",
+    "importance": "haute",
+    "une": false,
+    "titre_fr": "Le Royaume-Uni accuse la Russie d'une cyberattaque contre son secteur énergétique",
+    "en_clair": "Le Royaume-Uni accuse la Russie d'avoir mené une cyberattaque contre son secteur énergétique en juin. Cette accusation alerte sur les risques d'escalade des cyberattaques visant les infrastructures critiques.",
+    "matiere_modele": "international",
+    "coherence": "9ed351617637",
+    "doublon_de": "le-royaume-uni-accuse-la-russie-d-une-cyberattaque-ayant-vis",
+    "theme_v": 3,
+    "theme": "Cybersécurité",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "how-do-jellyfish-mosquitoes-and-hummingbirds-taste-food-with",
+    "titre": "How do jellyfish, mosquitoes and hummingbirds taste food without a vertebrate tongue?",
+    "domaine": "sciences-environnement",
+    "score": 70.8,
+    "medias": [
+     "Phys.org",
+     "The Conversation"
+    ],
+    "liens": [
+     {
+      "source": "The Conversation France",
+      "url": "https://theconversation.com/how-do-jellyfish-mosquitoes-and-hummingbirds-taste-food-without-a-vertebrate-tongue-294963",
+      "titre": "How do jellyfish, mosquitoes and hummingbirds taste food without a vertebrate tongue?"
+     },
+     {
+      "source": "Phys.org",
+      "url": "https://phys.org/news/2026-12-jellyfish-mosquitoes-hummingbirds-food.html",
+      "titre": "How do jellyfish, mosquitoes and hummingbirds taste food?"
+     }
+    ],
+    "extraits": [
+     "Taste is a matter that extends far beyond lingual papillae found on the human tongue: in the animal kingdom, species rely on it to maintain a constant chemical exchange with the world around them.",
+     "Brainless jellyfish can pretty much spot their dinner in an instant; mosquitoes can taste your skin even before they bite you, ready to turn around in a fraction of a second; and last but not least, hummingbirds detect s"
+    ],
+    "contexte": "",
+    "recent": "2026-12-14T15:40:01-05:00",
+    "date": "2026-12-14",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait"
+    },
+    "note": 1,
+    "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/hummingbird-1.jpg",
+    "image_source": "Phys.org",
+    "importance": "normale",
+    "une": false,
+    "titre_fr": "Comment les méduses, moustiques et colibris goûtent-ils sans langue ?",
+    "en_clair": "Des scientifiques expliquent comment des animaux sans langue vertébrée perçoivent le goût. Ces mécanismes montrent la diversité des sens dans le règne animal.",
+    "matiere_modele": "sciences-environnement",
+    "coherence": "33605bcaa383",
+    "climat_ia": true,
+    "climat": {
+     "sens": "on",
+     "facteur": "avis du modèle",
+     "importance": 8
+    },
+    "theme_v": 3,
+    "theme": "",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "pakistan-seven-other-countries-express-concern-over-military",
+    "titre": "Pakistan, seven other countries express concern over military escalation in Sudan's Blue Nile region",
+    "domaine": "international",
+    "score": 68.3,
+    "medias": [
+     "Dawn",
+     "Nations unies"
+    ],
+    "liens": [
+     {
+      "source": "Dawn (Pakistan)",
+      "url": "https://www.dawn.com/news/2051377/pakistan-seven-other-countries-express-concern-over-military-escalation-in-sudans-blue-nile-region",
+      "titre": "Pakistan, seven other countries express concern over military escalation in Sudan's Blue Nile region"
+     }
+    ],
+    "extraits": [
+     "Insecurity in Sudan’s Blue Nile state has displaced more than 257,000 people this year, roughly half of them children, the UN Children’s Fund, UNICEF, said on Monday in an update.",
+     "The UN and partners launched a $2 billion appeal to provide life-saving assistance and protection to 11.1 million people in Myanmar in 2027.",
+     "Pakistan and seven other countries have expressed grave concern over the recent military escalation in Sudan, particularly in the Blue Nile region, and reports of military build-ups along the country’s eastern borders. I"
+    ],
+    "contexte": "Le 14 décembre 2026, le Pakistan et sept autres pays expriment leur grave préoccupation face à l'escalade militaire au Soudan, en particulier dans la région du Nil Bleu, et signalent des renforcements militaires le long de la frontière.",
+    "recent": "2026-12-15T10:03:13+05:00",
+    "date": "2026-12-15",
+    "couverture": {
+     "etat": "prevu",
+     "date": "2026-12-21",
+     "titre": "Soudan : l'escalade au Nil Bleu peut-elle déstabiliser toute la région ?"
     },
     "note": 4,
     "importance": "haute",
     "une": false,
-    "titre_fr": "En Israël, Gadi Eisenkot approuve une commission d'enquête sur les massacres du 7 Octobre",
-    "en_clair": null,
-    "matiere_modele": "politique-institutions",
-    "incoherent": "Les articles proposés portent sur l'investiture et la victoire de Gadi Eisenkot au poste de Premier ministre, et non sur l'approbation d'une commission d'enquête sur le 7 Octobre.",
+    "titre_fr": "Huit pays s'inquiètent de l'escalade militaire au Soudan",
+    "en_clair": "Le Pakistan et sept autres pays expriment leur inquiétude face à l'escalade militaire dans la région du Nil Bleu au Soudan. Cette prise de position internationale souligne les risques d'aggravation du conflit.",
+    "matiere_modele": "international",
+    "coherence": "5140c990466e",
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "importance": 8
+    },
     "theme_v": 3,
-    "theme": "Proche-Orient",
-    "theme_origine": "modele"
+    "theme": "",
+    "theme_origine": "modele",
+    "image": "https://i.dawn.com/large/2025/11/06093818077ecbe.webp",
+    "image_source": "Dawn (Pakistan)"
    },
    {
-    "id": "russia-confirms-ceasefire-for-christmas-new-year-holidays",
-    "titre": "Russia confirms ceasefire for Christmas, New Year holidays",
-    "domaine": "international",
-    "score": 93.0,
+    "id": "loi-du-27-novembre-2026-visant-a-lutter-contre-la-vie-chere-",
+    "titre": "Loi du 27 novembre 2026 visant à lutter contre la vie chère en renforçant le droit de la concurrence et de la régulation économique outre-mer",
+    "domaine": "politique-institutions",
+    "score": 68.3,
     "medias": [
-     "Deutsche Welle",
-     "Euronews",
-     "Foreign Affairs",
-     "Hindustan Times",
-     "Kyiv Independent",
-     "RTE",
-     "Straits Times",
-     "The Globe and Mail",
-     "The Hindu"
+     "Hacker News",
+     "Vie-publique"
     ],
     "liens": [
      {
-      "source": "Straits Times",
-      "url": "https://www.straitstimes.com/world/united-states/putin-says-russia-is-ready-to-work-with-ukraine-us-and-europe-on-peace-settlement",
-      "titre": "Putin says Russia is ready to work with Ukraine, US and Europe on peace settlement"
-     },
-     {
-      "source": "The Hindu",
-      "url": "https://www.thehindu.com/news/international/putin-tells-g20-that-russia-is-open-to-peace-with-ukraine-but-european-leaders-hit-back-hard/article71815561.ece",
-      "titre": "Putin tells G20 that Russia is open to peace with Ukraine, but European leaders hit back hard"
-     },
-     {
-      "source": "Foreign Affairs",
-      "url": "https://www.foreignaffairs.com/ukraine/europes-path-peace-russia-shapiro",
-      "titre": "Europe’s Path to Peace With Russia"
+      "source": "Vie-publique",
+      "url": "https://www.vie-publique.fr/loi/297577-lutter-contre-la-vie-chere-en-outre-mer-loi-lurel-27-novembre-2026?egn-publisher=dila_vp&egn-name=informer_rss_lois",
+      "titre": "Loi du 27 novembre 2026 visant à lutter contre la vie chère en renforçant le droit de la concurrence et de la régulation économique outre-mer"
      }
     ],
     "extraits": [
-     "Speaking to the G20 summit, he defended Russia’s campaign in Ukraine as a move to uphold the rights of Russians and Russian speakers in Ukraine.",
-     "Speaking from the Valdai presidential residence in northwestern Russia, Putin rejected the Western criticism of Moscow's military actions in Ukraine as an unprovoked act of aggression",
-     "A new security architecture for after the Ukraine war."
+     "La loi a pour objectif de lutter contre la vie chère dans les outre-mer, en renforçant la transparence comptable des entreprises et en luttant contre la concurrence déloyale entre les grands groupes en situation de monop"
     ],
-    "contexte": "Le 15 décembre 2026, le ministère russe de la Défense confirme un cessez-le-feu pour les fêtes de Noël et du Nouvel An, après que le président américain Donald Trump a annoncé un appel avec Vladimir Poutine et que ce dernier a accepté une 'trêve de Noël'.",
-    "recent": "2026-12-15T02:05:49+05:30",
+    "contexte": "La loi du 27 novembre 2026 vise à lutter contre la vie chère dans les outre-mer en renforçant la transparence comptable des entreprises et en luttant contre la concurrence déloyale entre les grands groupes.",
+    "recent": "2026-12-15T01:41:33+00:00",
     "date": "2026-12-15",
     "couverture": {
-     "etat": "file",
-     "date": null,
-     "titre": "La trêve de Noël en Ukraine peut-elle durer au-delà des fêtes et ouvrir des négociations ?"
+     "etat": "non",
+     "raison": "stock"
     },
-    "note": 5,
-    "image": "https://th-i.thgim.com/public/incoming/f03361/article71815563.ece/alternates/LANDSCAPE_1200/2026-12-14T175813Z_2079218722_RC2L7PAKOV6G_RTRMADP_3_G20-SUMMIT.JPG",
-    "image_source": "The Hindu",
-    "importance": "haute",
+    "note": 3,
+    "importance": "normale",
     "une": false,
-    "titre_fr": "La Russie confirme un cessez-le-feu pour les fêtes de Noël et du Nouvel An",
-    "en_clair": "La Russie a confirmé un cessez-le-feu pour les vacances de Noël et du Nouvel An. Vladimir Poutine a également déclaré que la Russie était prête à travailler avec l'Ukraine, les États-Unis et l'Europe sur un règlement de paix.",
-    "matiere_modele": "international",
-    "coherence": "d63a97e1860f",
+    "titre_fr": "Une loi renforce la concurrence pour lutter contre la vie chère outre-mer",
+    "en_clair": "Une loi vise à lutter contre la vie chère dans les outre-mer en renforçant la transparence comptable des entreprises. Elle cherche à limiter les monopoles et la concurrence déloyale.",
+    "matiere_modele": "economie-entreprises",
+    "coherence": "4c5859d57dd9",
+    "climat_ia": true,
     "climat": {
      "sens": "on",
-     "facteur": "paix, cessez-le-feu",
-     "importance": 36
+     "facteur": "avis du modèle",
+     "importance": 8
     },
     "theme_v": 3,
-    "theme": "Ukraine et Russie",
+    "theme": "",
     "theme_origine": "modele"
    },
    {
     "id": "votre-film-prefere-en-dit-beaucoup-plus-que-vous-ne-le-pense",
     "titre": "Votre film préféré en dit beaucoup plus que vous ne le pensez sur votre personnalité, affirme une étude",
     "domaine": "sciences-environnement",
-    "score": 86.7,
+    "score": 68.3,
     "medias": [
-     "Phys.org",
      "Slate.fr",
-     "The Conversation",
      "The Economist"
     ],
-    "liens": [],
-    "extraits": [],
+    "liens": [
+     {
+      "source": "Slate.fr",
+      "url": "https://www.slate.fr/societe/film-prefere-trait-personnalite-science-fiction-horreur-anxieux-aimable-organise-psychologie",
+      "titre": "Votre film préféré en dit beaucoup plus que vous ne le pensez sur votre personnalité, affirme une étude"
+     }
+    ],
+    "extraits": [
+     "Science-fiction, films d'horreur, romances ou univers surréalistes: nos goûts cinématographiques seraient étroitement liés à certains traits de caractère. Une étude portant sur près d'un million d'utilisateurs de Faceboo"
+    ],
     "contexte": "",
     "recent": "2026-12-14T21:55:02+01:00",
     "date": "2026-12-14",
@@ -605,206 +1124,135 @@
      "raison": "fait"
     },
     "note": 1,
-    "importance": "haute",
-    "une": false,
-    "titre_fr": "Votre film préféré en dit beaucoup sur votre personnalité, selon une étude",
-    "en_clair": null,
-    "matiere_modele": "culture-divertissement",
-    "incoherent": "Les articles traitent du sens du goût chez les animaux (méduses, moustiques, colibris) au lieu du lien entre film préféré et personnalité.",
-    "theme_v": 3,
+    "image": "https://cdn.slate.fr/uploads/store/story_274202/original_274202.jpg",
+    "image_source": "Slate.fr",
+    "titre_fr": "Votre film préféré en dit long sur votre personnalité, selon une étude",
     "theme": "Cinéma et séries",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "theme_v": 3,
+    "incoherent": "Les articles traitent du sens du goût chez les animaux (méduses, moustiques, colibris) au lieu du lien entre film préféré et personnalité.",
+    "importance": "normale",
+    "une": false,
+    "en_clair": "Une étude affirme que les goûts cinématographiques sont liés à des traits de caractère. Cela révèle comment nos choix culturels reflètent notre personnalité.",
+    "matiere_modele": "culture-divertissement"
    },
    {
-    "id": "a-l-onu-la-question-soudanaise-empeche-t-elle-l-election-du-",
-    "titre": "À l’ONU, la question soudanaise empêche-t-elle la nomination du prochain secrétaire général ?",
-    "domaine": "international",
-    "score": 86.7,
+    "id": "that-synthetic-technological-sensibility-is-quite-persistent",
+    "titre": "‘That synthetic, technological sensibility is quite persistent’ — how the sounds of SHD Tech, degrading VHS tape loops, and physical deterioration influenced and shaped The Division 2 Echoes of Central park’s music",
+    "domaine": "culture-divertissement",
+    "score": 68.3,
     "medias": [
-     "Courrier international",
-     "Nations unies",
-     "RTE",
-     "The Interpreter"
+     "MIT Technology Review",
+     "TechRadar"
     ],
     "liens": [
      {
-      "source": "Courrier international",
-      "url": "https://www.courrierinternational.com/article/geopolitique-a-l-onu-la-question-soudanaise-empeche-t-elle-la-nomination-du-prochain-secretaire-general_293876",
-      "titre": "À l’ONU, la question soudanaise empêche-t-elle l’élection du prochain secrétaire général ?"
-     },
-     {
-      "source": "The Interpreter (Lowy)",
-      "url": "https://www.lowyinstitute.org/the-interpreter/asking-who-will-be-the-next-un-secretary-general-is-the-wrong-question",
-      "titre": "Asking “who will be the next UN Secretary-General” is the wrong question"
+      "source": "TechRadar",
+      "url": "https://www.techradar.com/gaming/that-synthetic-technological-sensibility-is-quite-persistent-how-the-sounds-of-shd-tech-degrading-vhs-tape-loops-and-physical-deterioration-influenced-and-shaped-the-division-2-echoes-of-central-parks-music",
+      "titre": "‘That synthetic, technological sensibility is quite persistent’ — how the sounds of SHD Tech, degrading VHS tape loops, and physical deterioration influenced and shaped The Division 2 Echoes of Central park’s music"
      }
     ],
     "extraits": [
-     "Dix tours de scrutin informels au sein du Conseil de sécurité n’ont pas permis de dégager un consensus pour élire le prochain secrétaire général de l’ONU. L’organisation pourrait se retrouver sans dirigeant, ce 31 décemb",
-     "The Security Council deadlock isn’t so much about Guterres’s successor as about what the five powers want the job to be."
+     "Every year, our newsroom produces a list of 10 Breakthrough Technologies. It’s one of our favorite projects, and one we put a lot of thought into. We hope it helps our audience know which advances are really worth your a",
+     "The Division 2's music is imbued with SHD Tech and Echoes of Central Park composer Cody Matthew Johnson explored those synthetic foundations for the DLC score."
     ],
-    "contexte": "Dix tours de scrutin informels au sein du Conseil de sécurité n'ont pas permis de dégager un consensus pour élire le prochain secrétaire général de l'ONU, selon Courrier international.",
-    "recent": "2026-12-14T17:16:13+01:00",
+    "contexte": "",
+    "recent": "2026-12-14T17:41:30+00:00",
     "date": "2026-12-14",
     "couverture": {
      "etat": "non",
-     "raison": "stock"
+     "raison": "fait"
     },
-    "note": 4,
-    "image": "https://focus.courrierinternational.com/2026/12/10/0/0/4320/2880/644/0/60/0/aa52693_ftp-1-7mmq7jmdinob-2026-12-10t180002z-1259565000-rc2v0maatoeu-rtrmadp-3-un-secretarygeneral.JPG",
-    "image_source": "Courrier international",
-    "importance": "haute",
+    "note": 1,
+    "image": "https://cdn.mos.cms.futurecdn.net/izSYQTicW7kDiPbGPCrfkj-1920-80.jpg",
+    "image_source": "TechRadar",
+    "importance": "normale",
     "une": false,
-    "titre_fr": "À l'ONU, la question soudanaise bloque-t-elle la nomination du prochain secrétaire général ?",
-    "en_clair": "Dix tours de scrutin informels au Conseil de sécurité n'ont pas permis de désigner le prochain secrétaire général de l'ONU. Le blocage reflète des désaccords entre les grandes puissances sur le rôle du poste.",
-    "matiere_modele": "international",
-    "coherence": "b2478976410e",
+    "domaine_revu": true,
+    "titre_fr": "La musique de The Division 2 influencée par les sons technologiques",
+    "en_clair": "Le compositeur de The Division 2 a utilisé des sons synthétiques et de dégradation de bandes VHS pour la musique du DLC. Cette approche montre comment la technologie influence la création musicale dans les jeux vidéo.",
+    "matiere_modele": "culture-divertissement",
+    "coherence": "47711a10a0f8",
+    "climat_ia": true,
     "climat": {
-     "sens": "off",
-     "facteur": "bloque, blocage",
-     "importance": 16
+     "sens": "on",
+     "facteur": "avis du modèle",
+     "importance": 8
     },
     "theme_v": 3,
-    "theme": "",
+    "theme": "Jeux vidéo",
     "theme_origine": "modele"
    },
    {
-    "id": "en-france-le-gouvernement-encha-ne-les-passages-en-force-de-",
-    "titre": "En France, le gouvernement enchaîne les passages en force de budgets et esquive les censures",
+    "id": "france-lecornu-esquive-les-motions-de-censure-et-encha-ne-le",
+    "titre": "France: Lecornu esquive les motions de censure et enchaîne les 49.3 pour faire passer le budget de l'État",
     "domaine": "politique-institutions",
-    "score": 83.5,
+    "score": 67.7,
     "medias": [
-     "Le Devoir",
+     "Euronews",
      "Le Nouvel Obs",
      "Les Jours",
-     "Ploum.net",
-     "RFI",
-     "ZDNet France"
+     "RFI"
     ],
     "liens": [
      {
       "source": "RFI",
       "url": "https://www.rfi.fr/fr/france/20261214-france-lecornu-esquive-les-motions-de-censure-et-encha%C3%AEne-les-49-3-pour-faire-passer-le-budget-de-l-%C3%A9tat",
       "titre": "France: Lecornu esquive les motions de censure et enchaîne les 49.3 pour faire passer le budget de l'État"
+     },
+     {
+      "source": "Le Nouvel Obs",
+      "url": "https://www.nouvelobs.com/politique/20261214.OBS226995/budget-quatre-motions-de-censure-pour-le-prix-d-une-deux-nouveaux-49-3-lecornu-attendu-ce-lundi-sur-les-depenses.html",
+      "titre": "Budget : Lecornu résiste à quatre motions de censure, les « recettes » de l’Etat et de la Sécurité sociale adoptées"
+     },
+     {
+      "source": "Euronews (fr)",
+      "url": "https://fr.euronews.com/2026/12/14/france-les-deux-premieres-motions-de-censure-du-jour-rejetees-par-les-deputes",
+      "titre": "Budget français : les quatre motions de censure du jour rejetées par les députés"
      }
     ],
     "extraits": [
-     "La journée marathon de Sébastien Lecornu à l'Assemblée nationale se poursuit. Après avoir réchappé à deux nouvelles motions de censure de la gauche, lundi 14 décembre, le Premier ministre français a aussitôt déclenché un"
+     "La journée marathon de Sébastien Lecornu à l'Assemblée nationale se poursuit. Après avoir réchappé à deux nouvelles motions de censure de la gauche, lundi 14 décembre, le Premier ministre français a aussitôt déclenché un",
+     "Les députés ont rejeté ce lundi, en l’espace de quelques heures, quatre motions de censure venues de la gauche sur le budget. La partie « recettes » des budgets de l’Etat et de la Sécurité sociale du texte est donc désor",
+     "Sébastien Lecornu a échappé lundi à quatre motions de censure visant les volets recettes des budgets de la Sécurité sociale et de l'État. De nouvelles motions seront examinées mercredi, après le recours à l'article 49.3"
     ],
-    "contexte": "Le lundi 14 décembre 2026, le Premier ministre Sébastien Lecornu a enchaîné les 49.3 à l'Assemblée nationale pour faire passer le budget de l'État. Il a réchappé à deux nouvelles motions de censure de la gauche, puis à quatre au total dans la journée.",
-    "recent": "2026-12-14T10:49:00-05:00",
-    "date": "2026-12-14",
+    "contexte": "Le 14 décembre 2026, Sébastien Lecornu a échappé à quatre motions de censure déposées par la gauche sur les volets recettes des budgets de l'État et de la Sécurité sociale. Il a utilisé le 49.3 pour faire adopter ces textes.",
+    "recent": "2026-12-14T15:47:28+00:00",
+    "date": "2026-12-15",
     "couverture": {
-     "etat": "traite",
-     "date": "2026-11-11",
-     "titre": "Gel du point d'indice des fonctionnaires : Lecornu peut-il tenir sans crise ?"
+     "etat": "non",
+     "raison": "fait",
+     "ref_ecartee": "Le sport peut-il survivre à la disparition de l'incertitude, d'ici la Coupe du Monde 2030 ?"
     },
     "note": 4,
     "image": "https://s.rfi.fr/media/display/6d113be4-f7cb-11f1-9b3b-79671445f994/w:1024/p:16x9/AP26345329659132.jpg",
     "image_source": "RFI",
     "importance": "haute",
     "une": false,
-    "titre_fr": "En France, le gouvernement enchaîne les passages en force des budgets",
-    "en_clair": "Le gouvernement français a enchaîné les passages en force pour faire adopter les budgets, esquivant les motions de censure. Le Premier ministre Sébastien Lecornu a déclenché un nouveau 49.3 après avoir survécu à deux motions de censure.",
+    "titre_fr": "Lecornu survit à quatre motions de censure et utilise le 49.3",
+    "en_clair": "Le Premier ministre Sébastien Lecornu a échappé à quatre motions de censure sur le budget de l'État. Il a ensuite déclenché l'article 49.3 pour faire adopter les recettes des budgets.",
     "matiere_modele": "politique-institutions",
-    "coherence": "a8cb765d2666",
+    "coherence": "aa67b58cf287",
+    "climat_ia": true,
     "climat": {
      "sens": "off",
-     "facteur": "49.3, censure",
-     "importance": 24
+     "facteur": "avis du modèle",
+     "importance": 16
     },
     "theme_v": 3,
     "theme": "Budget de la France",
     "theme_origine": "modele"
    },
    {
-    "id": "unplug-the-best-way-to-resist-the-rise-of-the-artificial-sta",
-    "titre": "‘Unplug’ — the best way to resist the rise of the artificial state",
-    "domaine": "tech-numerique",
-    "score": 81.7,
-    "medias": [
-     "ESPN",
-     "Investing.com",
-     "Nature",
-     "The Economist"
-    ],
-    "liens": [
-     {
-      "source": "Nature",
-      "url": "https://www.nature.com/articles/d41586-026-04038-3",
-      "titre": "‘Unplug’ — the best way to resist the rise of the artificial state"
-     }
-    ],
-    "extraits": [],
-    "contexte": "",
-    "recent": "2026-12-15T03:44:05+00:00",
-    "date": "2026-12-15",
-    "couverture": {
-     "etat": "non",
-     "raison": "fait"
-    },
-    "note": 1,
-    "importance": "haute",
-    "une": false,
-    "titre_fr": "« Débrancher » : la meilleure façon de résister à la montée de l'État artificiel",
-    "en_clair": "Un article intitulé « Débrancher » présente cette action comme la meilleure façon de résister à la montée de l'État artificiel. Il s'agit d'une réflexion sur les moyens de résistance face à cette évolution.",
-    "matiere_modele": "tech-numerique",
-    "coherence": "7d5894c47548",
-    "theme_v": 3,
-    "theme": "Intelligence artificielle",
-    "theme_origine": "modele",
-    "image": "https://media.nature.com/lw1200/magazine-assets/d41586-026-04038-3/d41586-026-04038-3_54058438.jpg",
-    "image_source": "Nature"
-   },
-   {
-    "id": "presidentielle-2027-les-ecolos-se-rallient-massivement-a-mel",
-    "titre": "Présidentielle 2027 : les écolos se rallient massivement à Mélenchon, mais pas en totale sérénité",
+    "id": "town-s-entire-police-force-resigns-after-70-year-old-woman-t",
+    "titre": "Town's entire police force resigns after 70-year-old woman tasered in traffic stop",
     "domaine": "politique-institutions",
-    "score": 81.0,
-    "medias": [
-     "BFM TV",
-     "Challenges",
-     "France Culture",
-     "L'Express",
-     "Le Monde",
-     "Libération",
-     "Public Sénat",
-     "RTS"
-    ],
-    "liens": [],
-    "extraits": [],
-    "contexte": "",
-    "recent": "2026-12-14T17:20:00+00:00",
-    "date": "2026-12-14",
-    "couverture": {
-     "etat": "file",
-     "date": null,
-     "titre": "Le ralliement des Écologistes à Mélenchon peut-il unir la gauche pour 2027 ?"
-    },
-    "note": 4,
-    "importance": "haute",
-    "une": false,
-    "titre_fr": "Présidentielle 2027 : les écologistes se rallient massivement à Mélenchon",
-    "en_clair": null,
-    "matiere_modele": "politique-institutions",
-    "incoherent": "L'article proposé traite du meeting de David Lisnard à Lyon et non du ralliement des écologistes à Jean-Luc Mélenchon.",
-    "theme_v": 3,
-    "theme": "Présidentielle 2027",
-    "theme_origine": "modele"
-   },
-   {
-    "id": "entire-police-department-resigns-after-70-year-old-woman-is-",
-    "titre": "Entire police department resigns after 70-year-old woman is tasered",
-    "domaine": "international",
-    "score": 80.0,
+    "score": 66.7,
     "medias": [
      "ABC Australie",
      "Al Jazeera",
      "BBC",
-     "Deutsche Welle",
-     "Euronews",
-     "New York Times",
-     "Straits Times",
-     "Wall Street Journal"
+     "Straits Times"
     ],
     "liens": [
      {
@@ -838,188 +1286,86 @@
     "note": 1,
     "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/3a22/live/00b1db90-f80f-11f1-b1fc-3d2ba3261f7b.jpg",
     "image_source": "BBC News",
-    "importance": "haute",
+    "importance": "normale",
     "une": false,
-    "titre_fr": "Tout un commissariat démissionne après qu'une femme de 70 ans a été électrocutée au taser",
-    "en_clair": "L'ensemble des effectifs d'un commissariat de l'Oklahoma a démissionné après qu'une femme de 70 ans a été gazée et électrocutée au taser lors d'un contrôle routier.",
-    "matiere_modele": "politique-institutions",
-    "coherence": "be4bb9af7901",
+    "titre_fr": "Toute la police d'une ville démissionne après le Taser sur une femme de 70 ans",
+    "en_clair": "L'ensemble du département de police d'une petite ville de l'Oklahoma a démissionné après qu'une femme de 70 ans a été aspergée de gaz lacrymogène et électrocutée au Taser. Cet incident soulève des questions sur l'usage de la force par les forces de l'ordre.",
+    "matiere_modele": "international",
+    "coherence": "90330dc09f50",
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "importance": 16
+    },
     "theme_v": 3,
     "theme": "",
     "theme_origine": "modele"
    },
    {
-    "id": "etats-unis-la-justice-rejette-les-poursuites-contre-james-co",
-    "titre": "Etats-Unis : la justice rejette les poursuites contre James Comey, ex-directeur du FBI et bête noire de Donald Trump",
-    "domaine": "international",
-    "score": 80.0,
-    "medias": [
-     "Al Jazeera",
-     "Axios",
-     "France 24",
-     "Hindustan Times",
-     "Japan Times",
-     "Le Devoir",
-     "Le Figaro",
-     "Le Monde",
-     "New York Times",
-     "Straits Times"
-    ],
-    "liens": [
-     {
-      "source": "Al Jazeera",
-      "url": "https://www.aljazeera.com/news/2026/12/14/judge-tosses-trumps-classified-leak-case-against-ex-fbi-head-james-comey?traffic_source=rss",
-      "titre": "Judge tosses Trump’s classified leak case against ex-FBI head James Comey"
-     },
-     {
-      "source": "Japan Times",
-      "url": "https://www.japantimes.co.jp/news/2026/12/15/world/politics/judge-doj-leak-fbi-comey/",
-      "titre": "Judge tosses DOJ leak case against ex-FBI chief James Comey"
-     },
-     {
-      "source": "Straits Times",
-      "url": "https://www.straitstimes.com/world/united-states/us-judge-dismisses-case-against-trump-critic-james-comey",
-      "titre": "US judge dismisses case against Trump critic James Comey"
-     }
-    ],
-    "extraits": [
-     "Comey has denounced the case as an abuse of power, while Trump has pledged to refile the charges.",
-     "The ruling represents another blow to efforts to investigate and prosecute U.S. President Donald Trump's perceived political enemies.",
-     "This is the second failed attempt by the Trump Justice Department to bring Comey to trial."
-    ],
-    "contexte": "Un juge fédéral a rejeté lundi les charges contre l'ancien directeur du FBI James Comey, dans une affaire de fuite de documents classifiés remontant à 2016. Le juge a estimé que les procureurs avaient attendu trop longtemps pour engager les poursuites.",
-    "recent": "2026-12-15T08:51:19+05:30",
-    "date": "2026-12-15",
-    "couverture": {
-     "etat": "non",
-     "raison": "fait"
-    },
-    "note": 4,
-    "image": "https://www.japantimes.co.jp/japantimes/uploads/images/2026/12/15/thumbs/400x400/579152.jpg",
-    "image_source": "Japan Times",
-    "importance": "haute",
-    "une": false,
-    "titre_fr": "La justice américaine rejette les poursuites contre l'ex-directeur du FBI James Comey",
-    "en_clair": "Un juge a annulé les poursuites pour fuite de documents classifiés intentées par Donald Trump contre James Comey. Cette décision affaiblit les efforts pour enquêter sur les opposants politiques du président.",
-    "matiere_modele": "international",
-    "coherence": "5f533a4a8551",
-    "theme_v": 3,
-    "theme": "Trump et États-Unis",
-    "theme_origine": "modele"
-   },
-   {
-    "id": "un-seisme-de-magnitude-5-8-fait-au-moins-61-morts-dans-le-no",
-    "titre": "Un séisme de magnitude 5,8 fait au moins 61 morts dans le nord-ouest de la Chine",
+    "id": "je-ne-suis-pas-folle-de-penser-que-c-est-terrible-face-au-pe",
+    "titre": "« Je ne suis pas folle de penser que c'est terrible » : face au péril écologique, les groupes de parole se multiplient",
     "domaine": "sciences-environnement",
-    "score": 80.0,
+    "score": 65.8,
     "medias": [
-     "BBC",
-     "Euronews",
-     "France 24",
-     "Hindustan Times",
-     "Japan Times",
-     "La Libre",
-     "Le Monde",
-     "Libération",
-     "NPR",
-     "New York Times",
-     "RTE",
-     "The Globe and Mail",
-     "The Guardian",
-     "Washington Post"
+     "France Culture",
+     "Reporterre"
     ],
     "liens": [
      {
-      "source": "Euronews",
-      "url": "https://www.euronews.com/2026/12/14/powerful-58-magnitude-earthquake-kills-at-least-39-people-in-chinas-northwestern-gansu-pro",
-      "titre": "Powerful 5.8 magnitude earthquake kills at least 62 people in China's northwestern Gansu province"
+      "source": "Reporterre",
+      "url": "https://reporterre.net/Je-ne-suis-pas-folle-de-penser-que-c-est-terrible-face-au-peril-ecologique-les-groupes-de",
+      "titre": "« Je ne suis pas folle de penser que c'est terrible » : face au péril écologique, les groupes de parole se multiplient"
      }
     ],
     "extraits": [
-     "The United States Geological Survey put the magnitude of the quake, which also shook the Ningxia region, at 5.4 and the depth at 10 kilometres. China's Xinhua state news agency reported the magnitude as measuring 5.8."
+     "Face à l'afflux de demandes de suivis pour écoanxiété, une psychologue nantaise anime des ateliers collectifs. Elle les estime plus salvatrices que les consultations individuelles. Nantes (Loire Atlantique), reportage La"
     ],
     "contexte": "",
-    "recent": "2026-12-15T12:10:00+09:00",
+    "recent": "2026-12-15T06:00:00+00:00",
     "date": "2026-12-15",
     "couverture": {
      "etat": "non",
      "raison": "fait"
     },
     "note": 2,
-    "importance": "haute",
-    "une": false,
-    "titre_fr": "Un séisme de magnitude 5,8 fait au moins 61 morts dans le nord-ouest de la Chine",
-    "en_clair": "Un séisme de magnitude 5,8 a frappé le nord-ouest de la Chine, faisant au moins 61 morts. L'USGS a estimé la magnitude à 5,4 tandis que l'agence Xinhua l'a mesurée à 5,8.",
-    "matiere_modele": "international",
-    "coherence": "2466f108b4fa",
-    "doublon_de": "des-cameras-filment-la-violence-du-seisme-dans-le-nord-ouest",
-    "theme_v": 3,
-    "theme": "Asie",
-    "theme_origine": "modele",
-    "image": "https://images.euronews.com/articles/stories/10/03/29/73/1200x675_cmsv2_4ce4b66a-d401-548a-944c-e0b8ca5388d4-10032973.jpg",
-    "image_source": "Euronews"
-   },
-   {
-    "id": "promettant-la-fin-de-la-na-vete-les-eurodeputes-vont-plus-lo",
-    "titre": "Promettant la \"fin de la naïveté\", les eurodéputés vont plus loin que la Commission en proposant de limiter l'accès des pays partenaires à la \"préférence européenne\"",
-    "domaine": "international",
-    "score": 79.7,
-    "medias": [
-     "BFM",
-     "Phys.org",
-     "Ploum.net",
-     "Project Syndicate"
-    ],
-    "liens": [
-     {
-      "source": "BFM",
-      "url": "https://www.bfmtv.com/economie/economie-social/union-europeenne/promettant-la-fin-de-la-naivete-les-eurodeputes-vont-plus-loin-que-la-commission-en-proposant-de-limiter-l-acces-des-pays-partenaires-a-la-preference-europeenne_AD-202612140813.html",
-      "titre": "Promettant la \"fin de la naïveté\", les eurodéputés vont plus loin que la Commission en proposant de limiter l'accès des pays partenaires à la \"préférence européenne\""
-     }
-    ],
-    "extraits": [
-     "Selon le compromis trouvé par les députés, le dispositif serait strictement réservé à l'UE, plus les quatre pays de l'Association européenne de libre-échange (dont la Norvège et la Suisse), ainsi que le Royaume-Uni, auxq"
-    ],
-    "contexte": "Les eurodéputés ont trouvé un compromis qui va plus loin que la Commission sur la « préférence européenne », en promettant la « fin de la naïveté ».",
-    "recent": "2026-12-14T15:20:06-05:00",
-    "date": "2026-12-14",
-    "couverture": {
-     "etat": "non",
-     "raison": "stock"
-    },
-    "note": 3,
-    "image": "https://io-fsly-bfmtv.cdn.nextradiotv.com/J_7P4uOLuJwXutSxpMcFdYznEy0=/2x48:898x552/800x0/images/1256827.jpg",
-    "image_source": "BFM",
+    "image": "https://reporterre.net/local/cache-vignettes/L700xH467/reporterre-ecoanxieux-378ed.jpg?1797314400",
+    "image_source": "Reporterre",
     "importance": "normale",
     "une": false,
-    "titre_fr": "Les eurodéputés veulent limiter l'accès à la préférence européenne",
-    "en_clair": "Les députés européens proposent de restreindre le dispositif de préférence européenne aux seuls pays de l'UE et à quelques partenaires proches. Cette mesure vise à protéger les intérêts européens face aux pays tiers.",
-    "matiere_modele": "politique-institutions",
-    "coherence": "41cda0232815",
+    "titre_fr": "Les groupes de parole contre l'écoanxiété se multiplient",
+    "en_clair": "Face à l'afflux de demandes pour l'écoanxiété, une psychologue anime des ateliers collectifs. Ces groupes sont jugés plus efficaces que les consultations individuelles pour faire face au péril écologique.",
+    "matiere_modele": "sciences-environnement",
+    "coherence": "4cb16f94b5b1",
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "importance": 8
+    },
     "theme_v": 3,
     "theme": "",
     "theme_origine": "modele"
    },
    {
-    "id": "noel-nos-idees-de-cadeaux-de-derniere-minute-pour-faire-plai",
-    "titre": "Noël : nos idées de cadeaux de dernière minute pour faire plaisir à ses proches avec élégance et originalité",
+    "id": "o-revoir-dune-1-et-2-en-streaming-avant-la-sortie-de-dune-3-",
+    "titre": "Où revoir Dune 1 et 2 en streaming avant la sortie de Dune 3 ? Attention, ces chefs-d'œuvre de la science-fiction ne sont pas sur les mêmes plateformes",
     "domaine": "culture-divertissement",
-    "score": 79.2,
+    "score": 65.8,
     "medias": [
      "Allociné",
-     "Challenges",
-     "Le Monde",
      "The Conversation"
     ],
     "liens": [
      {
-      "source": "Le Monde",
-      "url": "https://www.lemonde.fr/sciences/article/2026/12/10/douze-idees-de-cadeaux-de-noel-scientifiques-a-offrir-ou-a-s-offrir_6820384_1650684.html",
-      "titre": "Douze idées de cadeaux de Noël scientifiques à offrir ou à s’offrir"
+      "source": "Allociné",
+      "url": "https://www.allocine.fr/article/fichearticle_gen_carticle=1000237168.html",
+      "titre": "Où revoir Dune 1 et 2 en streaming avant la sortie de Dune 3 ? Attention, ces chefs-d'œuvre de la science-fiction ne sont pas sur les mêmes plateformes"
      }
     ],
     "extraits": [
-     "Jouer à Marie Curie ou au cryptographe, créer sa propre sphère armillaire, obtenir un pixel de l’espace ou encore fabriquer un microscope : vous devriez trouver votre bonheur dans la liste proposée par les journalistes d"
+     "Ce mercredi 16 décembre 2026, c'est la très attendue sortie au cinéma de Dune : Troisième Partie ! Pour découvrir ce final dans un contexte optimal, voici où (re)voir les deux premiers volets de la saga à succès en strea",
+     "Le roman de Frank Herbert et son adaptation au cinéma en font l’œuvre la plus emblématique de l’orientalisme en science-fiction, même s’il est aussi ancré dans l’anticolonialisme."
     ],
     "contexte": "",
     "recent": "2026-12-14T18:05:36+01:00",
@@ -1029,29 +1375,138 @@
      "raison": "fait"
     },
     "note": 1,
-    "image": "https://img.lemde.fr/2026/12/07/576/0/4608/2304/644/322/60/0/fbef515_upload-1-am4zclrpgws7-components-in-wingspan-board-game.jpg",
-    "image_source": "Le Monde",
+    "image": "https://fr.web.img3.acsta.net/img/e6/1e/e61e463d0eb594b99b7cc64fd2bfcc0e.png",
+    "image_source": "Allociné",
     "importance": "normale",
     "une": false,
     "domaine_revu": true,
-    "titre_fr": "Idées de cadeaux de dernière minute pour Noël",
-    "en_clair": "Des suggestions de cadeaux de Noël sont proposées pour faire plaisir avec élégance et originalité. Ces idées aident les lecteurs à trouver des présents adaptés aux goûts de leurs proches.",
+    "titre_fr": "Où revoir Dune 1 et 2 en streaming avant la sortie de Dune 3 ?",
+    "en_clair": "Les deux premiers volets de Dune ne sont pas disponibles sur les mêmes plateformes de streaming. Cette situation complique la préparation des spectateurs avant la sortie du troisième film.",
     "matiere_modele": "culture-divertissement",
-    "coherence": "910cba2ee120",
+    "coherence": "21fec620c974",
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "importance": 8
+    },
     "theme_v": 3,
-    "theme": "",
+    "theme": "Cinéma et séries",
     "theme_origine": "modele"
+   },
+   {
+    "id": "noel-nos-idees-de-cadeaux-de-derniere-minute-pour-faire-plai",
+    "titre": "Noël : nos idées de cadeaux de dernière minute pour faire plaisir à ses proches avec élégance et originalité",
+    "domaine": "culture-divertissement",
+    "score": 65.8,
+    "medias": [
+     "Challenges",
+     "Le Monde"
+    ],
+    "liens": [
+     {
+      "source": "Le Monde",
+      "url": "https://www.lemonde.fr/sciences/article/2026/12/10/douze-idees-de-cadeaux-de-noel-scientifiques-a-offrir-ou-a-s-offrir_6820384_1650684.html",
+      "titre": "Douze idées de cadeaux de Noël scientifiques à offrir ou à s’offrir"
+     },
+     {
+      "source": "Challenges",
+      "url": "https://www.challenges.fr/luxe/noel-nos-idees-de-cadeaux-de-derniere-minute-pour-faire-plaisir-a-ses-proches-avec-elegance-et-originalite_647572",
+      "titre": "Noël : nos idées de cadeaux de dernière minute pour faire plaisir à ses proches avec élégance et originalité"
+     }
+    ],
+    "extraits": [
+     "Jouer à Marie Curie ou au cryptographe, créer sa propre sphère armillaire, obtenir un pixel de l’espace ou encore fabriquer un microscope : vous devriez trouver votre bonheur dans la liste proposée par les journalistes d",
+     "Noël approche et votre liste de cadeaux n’est pas bouclée ? Il n’est pas trop tard. Voici douze idées faciles à dénicher en boutiques ou en ligne, pour gâter vos proches. Sans stress."
+    ],
+    "contexte": "",
+    "recent": "2026-12-14T17:00:00+00:00",
+    "date": "2026-12-14",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait"
+    },
+    "note": 1,
+    "image": "https://img.lemde.fr/2026/12/07/576/0/4608/2304/644/322/60/0/fbef515_upload-1-am4zclrpgws7-components-in-wingspan-board-game.jpg",
+    "image_source": "Le Monde",
+    "titre_fr": "Idées de cadeaux de dernière minute pour Noël",
+    "domaine_revu": true,
+    "theme": "",
+    "theme_origine": "modele",
+    "theme_v": 3,
+    "importance": "normale",
+    "une": false,
+    "en_clair": "Des journalistes proposent des idées de cadeaux de Noël à dénicher en boutiques ou en ligne. Ces suggestions visent à aider les retardataires à faire plaisir à leurs proches.",
+    "matiere_modele": "culture-divertissement",
+    "coherence": "086d772d993a",
+    "climat_ia": true,
+    "climat": {
+     "sens": "on",
+     "facteur": "avis du modèle",
+     "importance": 8
+    }
+   },
+   {
+    "id": "venezuela-la-presidente-par-interim-delcy-rodriguez-gracie-1",
+    "titre": "Venezuela : la présidente par intérim Delcy Rodriguez gracie 1 200 personnes, dont des prisonniers politiques",
+    "domaine": "international",
+    "score": 64.2,
+    "medias": [
+     "Al Jazeera",
+     "France 24",
+     "Le Monde",
+     "Radio-Canada"
+    ],
+    "liens": [
+     {
+      "source": "Le Monde",
+      "url": "https://www.lemonde.fr/international/article/2026/12/15/venezuela-la-presidente-par-interim-delcy-rodriguez-gracie-1-200-personnes-dont-des-prisonniers-politiques_6821698_3210.html",
+      "titre": "Venezuela : la présidente par intérim Delcy Rodriguez gracie 1 200 personnes, dont des prisonniers politiques"
+     },
+     {
+      "source": "France 24",
+      "url": "https://www.france24.com/fr/am%C3%A9riques/20261215-venezuela-grace-1-200-personnes-prisonniers-politiques-delcy-rodriguez",
+      "titre": "Le Venezuela gracie 1 200 personnes, dont des prisonniers politiques"
+     }
+    ],
+    "extraits": [
+     "La liste des personnes graciées n’a pas été communiquée mais des militaires en font partie. Environ 300 sont en prison, les autres sont soumis à des mesures de liberté surveillée.",
+     "Près d'un an après la capture de Nicolas Maduro, la présidente par intérim du Venezuela, Delcy Rodriguez, a annoncé lundi la grâce de 1 200 personnes poursuivies ou condamnées pour des actes de violence et de déstabilisa"
+    ],
+    "contexte": "Près d'un an après la capture et la destitution de Nicolás Maduro, la présidente par intérim Delcy Rodriguez a annoncé le 14 décembre 2026 la grâce de 1 200 personnes poursuivies ou condamnées pour des actes de violence, dont des prisonniers politiques.",
+    "recent": "2026-12-15T03:44:15+00:00",
+    "date": "2026-12-15",
+    "couverture": {
+     "etat": "non",
+     "raison": "stock"
+    },
+    "note": 3,
+    "image": "https://img.lemde.fr/2026/12/15/306/0/3667/1833/644/322/60/0/711128f_ftp-1-8lkt8grp0kpc-d28d4b88aa4447278c1a469dbd5add93-0-3fe17906252d49a6a7a9b405ebe9476a.jpg",
+    "image_source": "Le Monde",
+    "titre_fr": "Venezuela : la présidente par intérim gracie 1 200 personnes",
+    "en_clair": "La présidente par intérim du Venezuela, Delcy Rodriguez, a annoncé la grâce de 1 200 personnes poursuivies ou condamnées. La liste des graciés n'a pas été communiquée mais inclut des militaires et des prisonniers politiques.",
+    "matiere_modele": "international",
+    "theme_origine": "modele",
+    "theme": "",
+    "theme_v": 3,
+    "importance": "normale",
+    "une": false,
+    "coherence": "a78c88f88418",
+    "climat_ia": true,
+    "climat": {
+     "sens": "on",
+     "facteur": "avis du modèle",
+     "importance": 16
+    }
    },
    {
     "id": "what-spain-s-political-shift-means-for-vox-and-europe-s-far-",
     "titre": "What Spain’s political shift means for Vox and Europe’s far-right axis",
     "domaine": "international",
-    "score": 78.2,
+    "score": 62.3,
     "medias": [
-     "Asia Times",
      "The Conversation",
-     "Wall Street Journal",
-     "War on the Rocks"
+     "Wall Street Journal"
     ],
     "liens": [
      {
@@ -1072,20 +1527,21 @@
      "raison": "stock"
     },
     "note": 3,
-    "importance": "normale",
-    "une": false,
     "titre_fr": "Ce que le virage politique espagnol signifie pour Vox et l'extrême droite européenne",
-    "en_clair": "La victoire conservatrice en Espagne a des implications pour le parti Vox et le mouvement nationaliste européen. Ce changement politique pourrait influencer les alliances entre les partis d'extrême droite sur le continent.",
-    "matiere_modele": "international",
-    "coherence": "bcad395d1afd",
-    "climat": {
-     "sens": "off",
-     "facteur": "extreme droite",
-     "importance": 16
-    },
-    "theme_v": 3,
     "theme": "Extrême droite en Europe",
     "theme_origine": "modele",
+    "theme_v": 3,
+    "importance": "normale",
+    "une": false,
+    "en_clair": "Un politologue analyse ce que la victoire conservatrice en Espagne signifie pour le parti Vox et le mouvement nationaliste européen. Ce virage pourrait influencer l'axe des droites radicales en Europe.",
+    "matiere_modele": "politique-institutions",
+    "coherence": "df29ef96ac76",
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "importance": 8
+    },
     "image": "https://images.theconversation.com/files/775069/original/file-20261130-62-w3ga3d.jpg?ixlib=rb-4.1.1&rect=0%2C371%2C4000%2C2000&q=45&auto=format&w=1356&h=668&fit=crop",
     "image_source": "The Conversation Europe"
    },
@@ -1093,11 +1549,9 @@
     "id": "myanmar-les-cultures-d-opium-explosent-sur-fond-de-guerre",
     "titre": "Myanmar : les cultures d’opium explosent sur fond de guerre",
     "domaine": "international",
-    "score": 78.2,
+    "score": 62.3,
     "medias": [
      "Nations unies",
-     "Nature",
-     "Science",
      "The Diplomat"
     ],
     "liens": [
@@ -1132,180 +1586,280 @@
     "note": 3,
     "image": "https://global.unitednations.entermediadb.net/assets/mediadb/services/module/asset/downloads/preset/Libraries/Production%20Library/12-12-2023-UNODC-opium-poppy.jpg/image560x340cropped.jpg",
     "image_source": "Nations unies (fr)",
-    "importance": "normale",
-    "une": false,
     "titre_fr": "Les cultures d'opium explosent au Myanmar sur fond de guerre",
     "en_clair": "La culture du pavot à opium a augmenté de 9 % en un an au Myanmar, atteignant son plus haut niveau depuis 2003. L'intensification du conflit pousse les agriculteurs à se tourner vers cette culture pour survivre.",
     "matiere_modele": "international",
+    "theme": "Asie",
+    "theme_origine": "modele",
+    "importance": "normale",
+    "une": false,
     "coherence": "6242e5357fb5",
+    "climat_ia": true,
     "climat": {
      "sens": "off",
-     "facteur": "guerre, conflit",
-     "importance": 16
-    },
-    "theme_v": 3,
-    "theme": "Asie",
-    "theme_origine": "modele"
+     "facteur": "avis du modèle",
+     "importance": 8
+    }
    },
    {
-    "id": "paris-un-policier-blesse-dans-une-fusillade-en-plein-paris-l",
-    "titre": "Paris : Un policier blessé dans une fusillade en plein Paris, le tireur s’est suicidé",
-    "domaine": "politique-institutions",
-    "score": 77.5,
+    "id": "instagram-messenger-facebook-et-whatsapp-pourquoi-le-reseau-",
+    "titre": "Instagram, Messenger, Facebook et Whatsapp : pourquoi le réseau Meta était en panne ce lundi ?",
+    "domaine": "economie-entreprises",
+    "score": 61.7,
     "medias": [
-     "20 Minutes",
-     "BFM TV",
-     "Business Insider",
-     "Engadget",
-     "Frandroid",
-     "La Libre",
-     "Le Monde",
-     "Ouest-France",
-     "TechCrunch",
-     "The Verge"
+     "01net",
+     "BBC",
+     "Journal du Geek",
+     "The Guardian"
     ],
     "liens": [
      {
-      "source": "Le Monde",
-      "url": "https://www.lemonde.fr/societe/article/2026/12/14/policier-blesse-par-balles-a-paris-le-tireur-presume-retourne-l-arme-contre-lui_6821631_3224.html",
-      "titre": "Policier blessé par balles à Paris, le tireur s’est suicidé"
+      "source": "BBC",
+      "url": "https://www.bbc.co.uk/news/articles/ckedq7xpxql7o?at_medium=RSS&at_campaign=rss",
+      "titre": "Meta resolves outage after Instagram, Facebook and WhatsApp go down"
      },
      {
-      "source": "20 Minutes",
-      "url": "https://www.20minutes.fr/faits_divers/faits-divers-paris/4270084-20261215-paris-policier-blesse-fusillade-plein-paris-tireur-suicide?at_medium=display&at_campaign=149",
-      "titre": "Paris : Un policier blessé dans une fusillade en plein Paris, le tireur s’est suicidé"
-     },
-     {
-      "source": "Ouest-France",
-      "url": "https://www.ouest-france.fr/ile-de-france/paris-75000/paris-un-homme-se-suicide-dans-son-vehicule-apres-avoir-menace-sa-compagne-et-tire-sur-un-policier-34260c16-f80b-11f1-a42a-9e0dd52ecb90?utm_source=fluxpublicactu&utm_medium=fluxrss&utm_campaign=banquedecontenu",
-      "titre": "Paris. Un homme se suicide dans son véhicule, après avoir menacé sa compagne et tiré sur un policier"
+      "source": "The Guardian",
+      "url": "https://www.theguardian.com/technology/2026/dec/14/meta-down-instagram-facebook-whatsapp-outage-reported-us-australia",
+      "titre": "Instagram, Facebook and WhatsApp access problems fixed, says Meta"
      }
     ],
     "extraits": [
-     "L’enquête privilégie la piste d’un différend conjugal, écartant pour l’instant toute motivation terroriste.",
-     "Un policier a été blessé par balle ce lundi soir dans le 10e arrondissement de Paris. Le tireur, qui aurait voulu tuer avec sa compagne avant les faits, s’est suicidé dans sa voiture",
-     "Un homme a mis fin à ses jours dans le Xe arrondissement de Paris, après avoir menacé de tuer sa femme et avoir pris pour cible les policiers qui tentaient d’intervenir."
+     "A Meta spokesperson says it resolved the issues \"as quickly as possible\" and apologised to users.",
+     "More than 40,000 people reported issues accessing platforms, according to outage tracker Downdetector Business live – latest updates Meta has said an issue that left tens of thousands of users across the globe struggling"
     ],
     "contexte": "",
-    "recent": "2026-12-14T23:02:04+00:00",
-    "date": "2026-12-15",
-    "couverture": {
-     "etat": "non",
-     "raison": "fait"
-    },
-    "note": 1,
-    "image": "https://img.lemde.fr/2026/12/14/423/0/5080/2540/644/322/60/0/d0b74f8_ftp-1-7k2ly71wwwpl-afp-e2hy8j6.jpg",
-    "image_source": "Le Monde",
-    "importance": "normale",
-    "une": false,
-    "titre_fr": "Un policier blessé par balle à Paris, le tireur s'est suicidé",
-    "en_clair": "Un homme a tiré sur un policier avant de se suicider dans le 10e arrondissement de Paris. L'enquête privilégie la piste d'un différend conjugal et écarte une motivation terroriste.",
-    "matiere_modele": "politique-institutions",
-    "coherence": "6e5d8252209b",
-    "theme_v": 3,
-    "theme": "",
-    "theme_origine": "modele"
-   },
-   {
-    "id": "instagram-whatsapp-et-facebook-ont-plante-ce-matin-ce-que-l-",
-    "titre": "Instagram, WhatsApp et Facebook ont planté ce matin, ce que l’on sait de la panne de Meta",
-    "domaine": "tech-numerique",
-    "score": 77.5,
-    "medias": [
-     "01net",
-     "20 Minutes",
-     "BBC",
-     "Euronews",
-     "Journal du Geek",
-     "Le Monde",
-     "Libération",
-     "The Guardian"
-    ],
-    "liens": [],
-    "extraits": [],
-    "contexte": "",
-    "recent": "2026-12-14T19:09:39+01:00",
+    "recent": "2026-12-14T12:53:07+00:00",
     "date": "2026-12-14",
     "couverture": {
      "etat": "non",
-     "raison": "fait"
+     "raison": "stock"
     },
-    "note": 1,
+    "note": 2,
+    "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/f97a/live/4956e470-f7a2-11f1-b770-bfef53247cca.jpg",
+    "image_source": "BBC",
     "importance": "normale",
     "une": false,
+    "titre_fr": "Meta résout la panne mondiale d'Instagram, Facebook et WhatsApp",
+    "en_clair": "Meta a résolu une panne qui a touché Instagram, Facebook et WhatsApp lundi. L'entreprise s'est excusée auprès des utilisateurs après que des dizaines de milliers de personnes ont signalé des problèmes d'accès.",
+    "matiere_modele": "tech-numerique",
+    "coherence": "ac6ec5914199",
+    "climat_ia": true,
+    "climat": {
+     "sens": "on",
+     "facteur": "avis du modèle",
+     "importance": 16
+    },
     "theme_v": 3,
     "theme": "Réseaux sociaux",
     "theme_origine": "modele"
    },
    {
-    "id": "candidature-de-lana-nusseibeh-a-l-onu-le-conseil-de-securite",
-    "titre": "Candidature de Lana Nusseibeh à l’ONU : « Le Conseil de sécurité est à nouveau sur le point de trahir les femmes soudanaises »",
+    "id": "l-agenda-europeen-les-principaux-evenements-prevus-du-14-au-",
+    "titre": "L'agenda européen : les principaux événements prévus du 14 au 20 décembre 2026",
     "domaine": "international",
-    "score": 77.5,
+    "score": 61.3,
     "medias": [
-     "El País",
-     "Le Monde",
-     "The Guardian"
+     "BFM TV",
+     "Toute l'Europe"
     ],
     "liens": [
      {
-      "source": "Le Monde",
-      "url": "https://www.lemonde.fr/idees/article/2026/12/14/candidature-de-lana-nusseibeh-a-l-onu-le-conseil-de-securite-est-a-nouveau-sur-le-point-de-trahir-les-femmes-soudanaises_6821615_3232.html",
-      "titre": "Candidature de Lana Nusseibeh à l’ONU : « Le Conseil de sécurité est à nouveau sur le point de trahir les femmes soudanaises »"
+      "source": "Toute l'Europe",
+      "url": "https://www.touteleurope.eu/economie-et-social/l-agenda-europeen-les-principaux-evenements-prevus-du-14-au-20-decembre-2026/",
+      "titre": "L'agenda européen : les principaux événements prévus du 14 au 20 décembre 2026"
      }
     ],
     "extraits": [
-     "L’activiste soudanaise Mayada Adil s’insurge, dans une tribune au « Monde », contre le profil de la candidate émiratie en raison de l’implication d’Abou Dhabi dans la guerre au Soudan, et dénonce le double discours de la"
+     "La météo du jour et du lendemain par l'équipe météo de BFMTV.",
+     "Lundi 14 décembre Réunis à Bruxelles depuis 8h45 ce lundi, les ministres des Affaires étrangères des Vingt-Sept doivent donner leur feu vert politique à un 22e paquet de sanctions contre la Russie. Selon la cheffe de la"
     ],
     "contexte": "",
-    "recent": "2026-12-14T19:00:08+01:00",
+    "recent": "2026-12-15T05:58:00+00:00",
+    "date": "2026-12-15",
+    "couverture": {
+     "etat": "non",
+     "raison": "stock"
+    },
+    "note": 1,
+    "importance": "normale",
+    "une": false,
+    "titre_fr": "Les ministres des Affaires étrangères de l'UE examinent un 22e paquet de sanctions contre la Russie",
+    "en_clair": "Les ministres des Affaires étrangères des Vingt-Sept, réunis à Bruxelles, doivent donner leur feu vert politique à un 22e paquet de sanctions contre la Russie.",
+    "matiere_modele": "international",
+    "coherence": "e27dbdf39a7e",
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "importance": 8
+    },
+    "theme_v": 3,
+    "theme": "Ukraine et Russie",
+    "theme_origine": "modele",
+    "image": "https://www.touteleurope.eu/wp-content/uploads/2026/12/agenda-europeen-14-decembre-2026.png",
+    "image_source": "Toute l'Europe"
+   },
+   {
+    "id": "the-uk-land-use-paradox-demanding-more-could-mean-achieving-",
+    "titre": "The UK land use paradox: Demanding more could mean achieving less for climate, nature and food",
+    "domaine": "sciences-environnement",
+    "score": 61.3,
+    "medias": [
+     "Phys.org",
+     "Project Syndicate"
+    ],
+    "liens": [
+     {
+      "source": "Phys.org",
+      "url": "https://phys.org/news/2026-12-uk-paradox-demanding-climate-nature.html",
+      "titre": "The UK land use paradox: Demanding more could mean achieving less for climate, nature and food"
+     }
+    ],
+    "extraits": [
+     "The United Kingdom risks missing climate, nature and food goals unless rival visions for the countryside find common ground, researchers warn."
+    ],
+    "contexte": "",
+    "recent": "2026-12-14T15:20:06-05:00",
+    "date": "2026-12-14",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait"
+    },
+    "note": 2,
+    "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/uk-landscape.jpg",
+    "image_source": "Phys.org",
+    "importance": "normale",
+    "une": false,
+    "coherence": "88d9b24692cb",
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "importance": 8
+    },
+    "theme_v": 3,
+    "theme": "",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "promettant-la-fin-de-la-na-vete-les-eurodeputes-vont-plus-lo",
+    "titre": "Promettant la \"fin de la naïveté\", les eurodéputés vont plus loin que la Commission en proposant de limiter l'accès des pays partenaires à la \"préférence européenne\"",
+    "domaine": "international",
+    "score": 61.3,
+    "medias": [
+     "BFM",
+     "Ploum.net"
+    ],
+    "liens": [
+     {
+      "source": "BFM",
+      "url": "https://www.bfmtv.com/economie/economie-social/union-europeenne/promettant-la-fin-de-la-naivete-les-eurodeputes-vont-plus-loin-que-la-commission-en-proposant-de-limiter-l-acces-des-pays-partenaires-a-la-preference-europeenne_AD-202612140813.html",
+      "titre": "Promettant la \"fin de la naïveté\", les eurodéputés vont plus loin que la Commission en proposant de limiter l'accès des pays partenaires à la \"préférence européenne\""
+     }
+    ],
+    "extraits": [
+     "Selon le compromis trouvé par les députés, le dispositif serait strictement réservé à l'UE, plus les quatre pays de l'Association européenne de libre-échange (dont la Norvège et la Suisse), ainsi que le Royaume-Uni, auxq"
+    ],
+    "contexte": "Les eurodéputés ont trouvé un compromis qui va plus loin que la Commission sur la « préférence européenne », en promettant la « fin de la naïveté ».",
+    "recent": "2026-12-14T19:42:58+00:00",
     "date": "2026-12-14",
     "couverture": {
      "etat": "non",
      "raison": "stock"
     },
     "note": 3,
-    "image": "https://img.lemde.fr/2026/02/25/125/0/1500/750/644/322/60/0/3203262_upload-1-5au9xz3hmb61-frame-1402.jpg",
-    "image_source": "Le Monde",
+    "image": "https://io-fsly-bfmtv.cdn.nextradiotv.com/J_7P4uOLuJwXutSxpMcFdYznEy0=/2x48:898x552/800x0/images/1256827.jpg",
+    "image_source": "BFM",
+    "titre_fr": "Les eurodéputés veulent limiter l'accès à la préférence européenne",
+    "en_clair": "Les députés européens proposent de restreindre le dispositif de préférence européenne aux seuls pays de l'UE et à quelques partenaires proches. Cette mesure vise à protéger les intérêts européens face aux pays tiers.",
+    "matiere_modele": "politique-institutions",
+    "theme_origine": "modele",
+    "theme": "",
+    "theme_v": 3,
     "importance": "normale",
     "une": false,
-    "titre_fr": "La candidature de Lana Nusseibeh à l'ONU critiquée pour son impact sur les femmes soudanaises",
-    "en_clair": "Une activiste soudanaise dénonce la candidature de Lana Nusseibeh à l'ONU en raison de l'implication des Émirats dans la guerre au Soudan. Cette controverse met en lumière le double discours des membres du Conseil de sécurité.",
-    "matiere_modele": "international",
-    "coherence": "a9a6f98cc02a",
+    "coherence": "41cda0232815",
     "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
-     "importance": 12
+     "importance": 8
+    }
+   },
+   {
+    "id": "eu-foreign-policy-chief-boycotted-by-netanyahu-government-to",
+    "titre": "EU foreign policy chief, boycotted by Netanyahu government, to visit Israel Monday night",
+    "domaine": "international",
+    "score": 61.3,
+    "medias": [
+     "Foreign Affairs",
+     "Haaretz"
+    ],
+    "liens": [
+     {
+      "source": "Haaretz (Israël)",
+      "url": "https://www.haaretz.com/israel-news/israel-politics/2026-12-14/ty-article/.premium/eu-foreign-policy-chief-boycotted-by-netanyahu-government-visits-israel-monday/000001a2-751d-d2a0-a7f3-7fbd14320000",
+      "titre": "EU foreign policy chief, boycotted by Netanyahu government, to visit Israel Monday night"
+     }
+    ],
+    "extraits": [
+     "How Eisenkot can make a deal with Damascus.",
+     "Kallas cited early progress on Gaza, settler violence and accountability as positive signs from Eisenkot's new government. But outgoing Foreign Minister Gideon Sa'ar urged his successor to demand that she retract her all"
+    ],
+    "contexte": "",
+    "recent": "2026-12-14T17:42:13+02:00",
+    "date": "2026-12-14",
+    "couverture": {
+     "etat": "non",
+     "raison": "stock"
+    },
+    "note": 3,
+    "image": "https://img.haarets.co.il/bs/000001a2-74fd-d04e-adbf-75ff17d80000/05/1b/c08b05c748dd8e33f43c3692d9df/491463.jpg?width=108&height=81",
+    "image_source": "Haaretz (Israël)",
+    "importance": "normale",
+    "une": false,
+    "titre_fr": "La cheffe de la diplomatie européenne, boycottée par le gouvernement Netanyahu, se rend en Israël",
+    "en_clair": "La cheffe de la diplomatie européenne, boycottée par le gouvernement Netanyahu, doit se rendre en Israël lundi soir.",
+    "matiere_modele": "international",
+    "coherence": "7cfbea9a1a8d",
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "importance": 8
     },
     "theme_v": 3,
-    "theme": "",
+    "theme": "Proche-Orient",
     "theme_origine": "modele"
    },
    {
     "id": "to-end-the-iran-war-congress-needs-to-cut-funding-for-trump-",
     "titre": "To End the Iran War, Congress Needs to Cut Funding for Trump’s Blockade",
     "domaine": "international",
-    "score": 77.2,
+    "score": 61.3,
     "medias": [
      "Asia Times",
-     "Foreign Affairs",
-     "Foreign Policy",
-     "Haaretz"
+     "Foreign Policy"
     ],
     "liens": [
      {
       "source": "Foreign Policy",
       "url": "https://foreignpolicy.com/2026/12/10/iran-war-congress-trump-blockade/",
       "titre": "To End the Iran War, Congress Needs to Cut Funding for Trump’s Blockade"
+     },
+     {
+      "source": "Asia Times",
+      "url": "https://asiatimes.com/2026/12/government-funding-bill-signed-trump-threatens-new-iran-assault/",
+      "titre": "Government funding bill signed, Trump threatens new Iran assault"
      }
     ],
     "extraits": [
-     "An imperfect peace is better than the risk of near-certain escalation."
+     "An imperfect peace is better than the risk of near-certain escalation.",
+     "US President Donald Trump on Sunday threatened to launch a new offensive against Iran, just a day after signing into law a government funding package that included no restrictions on his illegal war. “We may go offensive"
     ],
     "contexte": "Un paquet budgétaire gouvernemental a été signé sans aucune restriction sur la guerre menée contre l'Iran. Le président Trump a menacé, le dimanche suivant, de lancer une nouvelle offensive contre l'Iran.",
-    "recent": "2026-12-14T17:42:13+02:00",
+    "recent": "2026-12-14T13:15:34+00:00",
     "date": "2026-12-14",
     "couverture": {
      "etat": "non",
@@ -1314,141 +1868,167 @@
     "note": 4,
     "image": "https://foreignpolicy.com/wp-content/uploads/2026/12/iran-war-congress-trump-blockade-2271031669-e1796930455255.jpg",
     "image_source": "Foreign Policy",
+    "titre_fr": "Trump menace une nouvelle offensive contre l'Iran après avoir signé le budget",
+    "theme": "Trump et États-Unis",
+    "theme_origine": "modele",
+    "theme_v": 3,
     "importance": "haute",
     "une": false,
-    "titre_fr": "Pour mettre fin à la guerre en Iran, le Congrès doit couper les fonds du blocus de Trump",
-    "en_clair": "Une analyse suggère que le Congrès américain doit cesser de financer le blocus de Trump contre l'Iran pour éviter une escalade. Une paix imparfaite est préférable au risque d'une guerre certaine.",
+    "en_clair": "Le président américain Donald Trump a menacé de lancer une nouvelle offensive contre l'Iran, un jour après avoir signé une loi de financement du gouvernement. Le Congrès est appelé à couper les fonds pour éviter une escalade militaire.",
     "matiere_modele": "international",
-    "coherence": "03993bac9a94",
+    "coherence": "4c0bdaf7cc3a",
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "importance": 8
+    }
+   },
+   {
+    "id": "nasa-s-roman-space-telescope-reveals-the-stunning-aftermath-",
+    "titre": "NASA’s Roman Space Telescope reveals the stunning aftermath of a galactic collision",
+    "domaine": "sciences-environnement",
+    "score": 59.8,
+    "medias": [
+     "ScienceDaily",
+     "Scientific American"
+    ],
+    "liens": [
+     {
+      "source": "ScienceDaily",
+      "url": "https://www.sciencedaily.com/releases/2026/12/261212012815.htm",
+      "titre": "NASA’s Roman Space Telescope reveals the stunning aftermath of a galactic collision"
+     },
+     {
+      "source": "Scientific American",
+      "url": "https://www.scientificamerican.com/article/first-images-from-nasas-roman-space-telescope-kick-off-new-astronomical-era/",
+      "titre": "First images from NASA’s Roman Space Telescope kick off new astronomical era"
+     }
+    ],
+    "extraits": [
+     "NASA’s Roman Space Telescope has unveiled the spectacular wreckage of an ongoing galactic merger, revealing streams of displaced stars, a torn-apart dwarf galaxy, and an active supermassive black hole. Captured in just n",
+     "NASA’s newest observatory showcases unprecedented views of bright stars, stellar nurseries, the Milky Way’s heart and countless numbers of far-distant galaxies"
+    ],
+    "contexte": "",
+    "recent": "2026-12-12T08:10:49-05:00",
+    "date": "2026-12-12",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait"
+    },
+    "note": 2,
+    "importance": "normale",
+    "une": false,
+    "titre_fr": "Le télescope spatial Roman de la NASA dévoile les débris d'une collision galactique",
+    "en_clair": "Le télescope spatial Roman de la NASA a révélé les restes spectaculaires d'une fusion de galaxies, avec des étoiles déplacées et un trou noir actif. Ces images marquent le début d'une nouvelle ère pour l'astronomie.",
+    "matiere_modele": "sciences-environnement",
+    "coherence": "25af208ad405",
+    "climat_ia": true,
+    "climat": {
+     "sens": "on",
+     "facteur": "avis du modèle",
+     "importance": 8
+    },
+    "theme_v": 3,
+    "theme": "Espace et astronomie",
+    "theme_origine": "modele",
+    "image": "https://www.sciencedaily.com/images/1920/roman-fornax-a.webp",
+    "image_source": "ScienceDaily"
+   },
+   {
+    "id": "russia-confirms-ceasefire-for-christmas-new-year-holidays",
+    "titre": "Russia confirms ceasefire for Christmas, New Year holidays",
+    "domaine": "international",
+    "score": 59.7,
+    "medias": [
+     "Deutsche Welle",
+     "Euronews",
+     "Kyiv Independent",
+     "The Globe and Mail"
+    ],
+    "liens": [
+     {
+      "source": "Euronews",
+      "url": "https://www.euronews.com/2026/12/14/russian-defence-ministry-confirms-holiday-ceasefires",
+      "titre": "Russian defence ministry confirms holiday ceasefires"
+     },
+     {
+      "source": "Deutsche Welle",
+      "url": "https://www.dw.com/en/russia-confirms-three-christmas-and-new-year-ceasefires-in-ukraine/a-80222328?maca=en-rss-en-all-1573-rdf",
+      "titre": "Russia confirms three Christmas and New Year ceasefires in Ukraine"
+     },
+     {
+      "source": "Kyiv Independent",
+      "url": "https://kyivindependent.com/ukraine-war-latest-russia-confirms-ceasefire-for-christmas-new-year-holidays/",
+      "titre": "Ukraine war latest: Russia confirms ceasefire for Christmas, New Year holidays"
+     }
+    ],
+    "extraits": [
+     "US President Donald Trump announced on Friday that he had held a call with Putin and that the Russian leader had agreed to a \"holiday ceasefire.\" Kyiv signalled its support for the proposal.",
+     "Russia's military has said it will pause its invasion of Ukraine during the Christmas and New Year holidays. Moscow's campaign is approaching its fifth year, with no end in sight as it flounders on the battlefield.",
+     "Key developments on Dec. 14: * Russia confirms ceasefire for Christmas, New Year holidays * General Staff confirms Ukrainian attack on Russian Taganrog drone factory * First-ever drone evacuation brings former service me"
+    ],
+    "contexte": "Le 15 décembre 2026, le ministère russe de la Défense confirme un cessez-le-feu pour les fêtes de Noël et du Nouvel An, après que le président américain Donald Trump a annoncé un appel avec Vladimir Poutine et que ce dernier a accepté une 'trêve de Noël'.",
+    "recent": "2026-12-14T20:54:11+02:00",
+    "date": "2026-12-15",
+    "couverture": {
+     "etat": "file",
+     "date": null,
+     "titre": "La trêve de Noël en Ukraine peut-elle durer au-delà des fêtes et ouvrir des négociations ?"
+    },
+    "note": 4,
+    "image": "https://assets.kyivindependent.com/content/images/2026/12/GettyImages-2309874923_20261214-182531.jpg",
+    "image_source": "Kyiv Independent",
+    "titre_fr": "La Russie confirme un cessez-le-feu pour les fêtes de Noël et du Nouvel An en Ukraine",
+    "theme": "Ukraine et Russie",
+    "theme_origine": "modele",
+    "theme_v": 3,
+    "importance": "haute",
+    "une": false,
+    "en_clair": "La Russie a annoncé une trêve de ses opérations militaires en Ukraine pendant les vacances de Noël et du Nouvel An. Kiev a soutenu cette proposition, mais le conflit dure depuis près de cinq ans sans issue.",
+    "matiere_modele": "international",
+    "coherence": "573a3e48fdb2",
     "climat_ia": true,
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
      "importance": 16
-    },
-    "theme_v": 3,
-    "theme": "Trump et États-Unis",
-    "theme_origine": "modele"
+    }
    },
    {
-    "id": "le-canada-et-l-inde-signent-un-accord-de-libre-echange-histo",
-    "titre": "Le Canada et l’Inde signent un accord de libre-échange « historique »",
-    "domaine": "economie-entreprises",
-    "score": 73.0,
-    "medias": [
-     "Axios",
-     "BBC",
-     "Haaretz",
-     "Japan Times",
-     "Journal du Geek",
-     "La Libre",
-     "La Tribune",
-     "Le Monde",
-     "NDTV",
-     "RTS",
-     "Straits Times",
-     "The Guardian"
-    ],
-    "liens": [],
-    "extraits": [],
-    "contexte": "",
-    "recent": "2026-12-15T11:56:00+09:00",
-    "date": "2026-12-15",
-    "couverture": {
-     "etat": "non",
-     "raison": "stock"
-    },
-    "note": 2,
-    "importance": "normale",
-    "une": false,
-    "titre_fr": "Le Canada et l'Inde signent un accord de libre-échange « historique »",
-    "en_clair": null,
-    "matiere_modele": "economie-entreprises",
-    "incoherent": "Les articles proposés portent sur la nomination du premier ambassadeur du Maroc en Israël, alors que le titre concerne un accord de libre-échange entre le Canada et l'Inde.",
-    "theme_v": 3,
-    "theme": "Asie",
-    "theme_origine": "modele"
-   },
-   {
-    "id": "this-is-the-math-problem-that-has-the-nsa-and-ai-start-ups-w",
-    "titre": "This is the math problem that has the NSA and AI start-ups worried",
+    "id": "new-study-allowing-children-to-taste-alcohol-may-make-them-m",
+    "titre": "New study: Allowing children to taste alcohol may make them more likely to drink later",
     "domaine": "sciences-environnement",
-    "score": 72.5,
+    "score": 59.2,
     "medias": [
-     "New York Times",
-     "Phys.org",
-     "Scientific American"
+     "Phys.org"
     ],
     "liens": [
      {
-      "source": "Scientific American",
-      "url": "https://www.scientificamerican.com/article/how-elliptic-curve-cryptography-works-and-why-ai-could-break-it/",
-      "titre": "This is the math problem that has the NSA and AI start-ups worried"
+      "source": "Phys.org",
+      "url": "https://phys.org/news/2026-12-children-alcohol.html",
+      "titre": "New study: Allowing children to taste alcohol may make them more likely to drink later"
      }
     ],
     "extraits": [
-     "The NSA is urging developers to adopt quantum-resistant encryption. But the more immediate threat is AI"
+     "Some parents feel it is harmless—even potentially beneficial—to offer children a small sip or taste of alcohol in a safe context to satisfy their curiosity. But doing so is linked to a greater risk of unsupervised drinki"
     ],
-    "contexte": "La NSA exhorte les développeurs à adopter un chiffrement résistant aux ordinateurs quantiques. Scientific American souligne que la menace la plus immédiate n'est pas quantique mais liée à l'IA.",
-    "recent": "2026-12-14T22:40:04-05:00",
+    "contexte": "",
+    "recent": "2026-12-15T01:00:01-05:00",
     "date": "2026-12-15",
     "couverture": {
      "etat": "non",
      "raison": "fait"
     },
-    "note": 3,
+    "note": 2,
+    "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/allowing-children-to-t.jpg",
+    "image_source": "Phys.org",
     "importance": "normale",
     "une": false,
-    "titre_fr": "Un problème mathématique inquiète la NSA et les start-up d'IA",
-    "en_clair": "La NSA pousse les développeurs à adopter un chiffrement résistant aux ordinateurs quantiques. L'enjeu est que l'IA représente une menace plus immédiate pour la sécurité des données.",
-    "matiere_modele": "tech-numerique",
-    "coherence": "fae35c290238",
-    "climat_ia": true,
-    "climat": {
-     "sens": "off",
-     "facteur": "avis du modèle",
-     "importance": 12
-    },
-    "theme_v": 3,
-    "theme": "Cybersécurité",
-    "theme_origine": "modele",
-    "image": "https://static.scientificamerican.com/dam/asset/597bfe92-e45b-4e9f-90c8-ed25ac4d99cb/parabola_graphic_d2_TEXT.png?m=1796912059.262&w=1200",
-    "image_source": "Scientific American"
-   },
-   {
-    "id": "germany-and-the-afd-when-the-firewall-collapses",
-    "titre": "Germany and the AfD: When the firewall collapses",
-    "domaine": "international",
-    "score": 59.2,
-    "medias": [
-     "The Interpreter"
-    ],
-    "liens": [
-     {
-      "source": "The Interpreter (Lowy)",
-      "url": "https://www.lowyinstitute.org/the-interpreter/germany-and-the-afd-when-the-firewall-collapses",
-      "titre": "Germany and the AfD: When the firewall collapses"
-     }
-    ],
-    "extraits": [
-     "Saxony-Anhalt shows the far right can now win power in Germany, with lessons to be absorbed the world over."
-    ],
-    "contexte": "",
-    "recent": "2026-12-15T13:00:00+11:00",
-    "date": "2026-12-15",
-    "couverture": {
-     "etat": "non",
-     "raison": "stock"
-    },
-    "note": 3,
-    "image": "https://cdn.sanity.io/images/5dcouzig/production/ff185008645201b08af8d207cc7ddc8f2a43dcc4-5511x3674.jpg?rect=0,391,5511,2893&w=1200&h=630&fm=webp&q=85&fit=crop",
-    "image_source": "The Interpreter (Lowy)",
-    "importance": "normale",
-    "une": false,
-    "titre_fr": "Allemagne : le « mur de feu » contre l'extrême droite s'effondre",
-    "en_clair": "En Saxe-Anhalt, l'extrême droite peut désormais accéder au pouvoir en Allemagne. Cela montre que la barrière politique qui l'en empêchait jusqu'ici est en train de céder.",
-    "matiere_modele": "politique-institutions",
-    "coherence": "70c9d5f6241b",
+    "titre_fr": "Faire goûter de l'alcool aux enfants augmenterait leur risque de boire plus tard",
+    "en_clair": "Une étude établit un lien entre le fait de donner une petite gorgée d'alcool à un enfant et un risque accru de consommation non supervisée plus tard. Certains parents pensent pourtant que cette pratique est inoffensive.",
+    "matiere_modele": "sciences-environnement",
+    "coherence": "20158ce0efe6",
     "climat_ia": true,
     "climat": {
      "sens": "off",
@@ -1456,12 +2036,56 @@
      "importance": 4
     },
     "theme_v": 3,
-    "theme": "Extrême droite en Europe",
+    "theme": "",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "comment-le-tardigrade-resiste-t-il-a-la-deshydratation",
+    "titre": "Comment le tardigrade résiste-t-il à la déshydratation ?",
+    "domaine": "sciences-environnement",
+    "score": 59.2,
+    "medias": [
+     "France Culture"
+    ],
+    "liens": [
+     {
+      "source": "France Culture",
+      "url": "https://www.radiofrance.fr/franceculture/podcasts/avec-sciences/comment-le-tardigrade-resiste-t-il-a-la-deshydratation-2531214",
+      "titre": "Comment le tardigrade résiste-t-il à la déshydratation ?"
+     }
+    ],
+    "extraits": [
+     "Ce serait grâce à une organisation spécifique de ses cellules que le tardigrade, surnommé « ourson d'eau », pourrait supporter la déshydratation sur de longues périodes."
+    ],
+    "contexte": "",
+    "recent": "2026-12-15T05:54:00+00:00",
+    "date": "2026-12-15",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait"
+    },
+    "note": 1,
+    "image": "https://www.radiofrance.fr/pikapi/images/c7730625-15aa-4376-b9b5-38e78f36484d/720x405?webp=false",
+    "image_source": "France Culture",
+    "importance": "normale",
+    "une": false,
+    "titre_fr": "Le tardigrade résiste à la déshydratation grâce à l'organisation de ses cellules",
+    "en_clair": "Le tardigrade, surnommé « ourson d'eau », résiste à la déshydratation sur de longues périodes grâce à une organisation spécifique de ses cellules.",
+    "matiere_modele": "sciences-environnement",
+    "coherence": "44f4664b2742",
+    "climat_ia": true,
+    "climat": {
+     "sens": "on",
+     "facteur": "avis du modèle",
+     "importance": 4
+    },
+    "theme_v": 3,
+    "theme": "",
     "theme_origine": "modele"
    },
    {
     "id": "en-direct-guerre-en-ukraine-la-russie-et-l-ukraine-confirment-des-cessez-le-feu-",
-    "titre": "EN DIRECT, guerre en Ukraine : La Russie et l’Ukraine confirment des cessez-le-feu pendant les fêtes",
+    "titre": "EN DIRECT, guerre en Ukraine : la Russie et l’Ukraine confirment des cessez-le-feu pendant les fêtes",
     "domaine": "international",
     "score": 0.0,
     "medias": [],
@@ -1473,15 +2097,39 @@
      "date": "2026-11-09",
      "titre": "Ukraine : la guerre des raffineries peut-elle faire basculer le conflit ?"
     },
-    "importance": "normale",
-    "une": false,
     "titre_fr": "La Russie et l'Ukraine confirment des cessez-le-feu pendant les fêtes",
     "en_clair": "La Russie et l'Ukraine ont confirmé des cessez-le-feu pendant les fêtes.",
     "matiere_modele": "international",
-    "coherence": "56408678353a",
-    "doublon_de": "russia-confirms-ceasefire-for-christmas-new-year-holidays",
-    "theme_v": 3,
     "theme": "Ukraine et Russie",
+    "theme_origine": "modele",
+    "doublon_de": "russia-confirms-ceasefire-for-christmas-new-year-holidays",
+    "importance": "normale",
+    "une": false,
+    "coherence": "6bffb8804742"
+   },
+   {
+    "id": "le-gouvernement-lecornu-peut-il-resister-a-la-censure-apres-avoir-declenche-l-ar",
+    "titre": "Le gouvernement Lecornu peut-il résister à la censure après avoir déclenché l’article 49.3 sur le budget de la « Sécu » ? Explorez les différents scénarios avec notre simulateur",
+    "domaine": "politique-institutions",
+    "score": 0.0,
+    "medias": [],
+    "liens": [],
+    "recent": "",
+    "date": "2026-12-15",
+    "couverture": {
+     "etat": "traite",
+     "date": "2026-09-13",
+     "titre": "Budget 2027 : le gouvernement Lecornu va-t-il tenir cet automne ?"
+    },
+    "importance": "normale",
+    "une": false,
+    "titre_fr": "Le gouvernement Lecornu sous menace de censure après avoir utilisé le 49.3 sur le budget de la Sécu",
+    "en_clair": "Le gouvernement a déclenché l'article 49.3 pour faire adopter le budget de la Sécurité sociale, s'exposant à une motion de censure. L'issue de ce vote déterminera la survie de l'exécutif.",
+    "matiere_modele": "politique-institutions",
+    "coherence": "17f5add35589",
+    "doublon_de": "france-lecornu-esquive-les-motions-de-censure-et-encha-ne-le",
+    "theme_v": 3,
+    "theme": "Budget de la France",
     "theme_origine": "modele"
    }
   ],
@@ -1722,7 +2370,7 @@
    },
    {
     "id": "israel-le-nouveau-premier-ministre-eisenkot-approuve-une-com",
-    "titre": "Israël : le nouveau Premier ministre Eisenkot approuve une commission d’enquête sur le 7 Octobre",
+    "titre": "La commission d'enquête sur l'attaque du 7 octobre approuvée par le nouveau gouvernement israélien",
     "domaine": "international",
     "score": 93.0,
     "medias": [
@@ -1733,17 +2381,22 @@
      "Dawn",
      "Euronews",
      "France 24",
+     "France Info",
      "Haaretz",
      "Hindustan Times",
      "L'Express",
+     "La Libre",
      "Le Devoir",
+     "Le Figaro",
      "Le Monde",
      "Le Nouvel Obs",
      "Libération",
+     "NDTV",
      "NPR",
      "New York Times",
      "RFI",
      "RTE",
+     "RTS",
      "Rappler",
      "Straits Times",
      "The Globe and Mail",
@@ -1760,6 +2413,11 @@
       "source": "BBC News",
       "url": "https://www.bbc.co.uk/news/articles/cm930evq1nv1o?at_medium=RSS&at_campaign=rss",
       "titre": "Israel's new cabinet approves inquiry into 7 October 2023 attack"
+     },
+     {
+      "source": "Le Monde",
+      "url": "https://www.lemonde.fr/international/article/2026/12/14/en-israel-la-gestion-des-otages-au-c-ur-de-la-commission-d-enquete-sur-le-7-octobre_6821617_3210.html",
+      "titre": "En Israël, la gestion des otages au cœur de la commission d’enquête sur le 7-Octobre"
      }
     ],
     "extraits": [
@@ -1767,26 +2425,26 @@
      "It is the first time Israel will investigate the authorities' failures which enabled the deadly Hamas-led attack."
     ],
     "contexte": "Le 14 décembre 2026, le nouveau gouvernement israélien dirigé par Gadi Eisenkot a approuvé la création d'une commission d'enquête d'État sur les attaques du 7-Octobre 2023.",
-    "recent": "2026-12-14T16:03:02+00:00",
-    "date": "2026-12-14",
+    "recent": "2026-12-15T09:40:08+05:30",
+    "date": "2026-12-15",
     "couverture": {
      "etat": "file",
      "date": null,
      "titre": "La commission d'enquête sur le 7-Octobre peut-elle réformer Israël en profondeur ?"
     },
-    "note": 4,
+    "note": 5,
     "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/c9f7/live/de9fe650-f7d2-11f1-8195-9b194497d3ab.jpg",
     "image_source": "BBC News",
     "importance": "haute",
     "une": true,
-    "titre_fr": "Israël : le nouveau Premier ministre Eisenkot approuve une commission d'enquête sur le 7 Octobre",
-    "en_clair": "Le nouveau gouvernement israélien a approuvé la création d'une commission d'enquête d'État sur les attaques du 7 octobre 2023. C'est la première fois qu'Israël enquêtera officiellement sur les défaillances des autorités lors de cette attaque.",
+    "titre_fr": "La commission d'enquête sur l'attaque du 7 octobre approuvée par le nouveau gouvernement israélien",
+    "en_clair": "Le nouveau Premier ministre israélien a annoncé la mise en place d'une commission d'enquête d'État indépendante sur l'attaque du 7 octobre. Elle examinera les failles sécuritaires et la gestion des otages.",
     "matiere_modele": "international",
     "coherence": "7caac9b4777e",
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
-     "importance": 92
+     "importance": 100
     },
     "theme_v": 3,
     "theme": "Proche-Orient",
@@ -1951,7 +2609,7 @@
     "titre_fr": "Un séisme de magnitude 5,8 fait au moins 61 morts dans le nord-ouest de la Chine",
     "en_clair": "Un séisme de magnitude 5,8 a frappé le nord-ouest de la Chine, faisant au moins 61 morts. L'USGS a estimé la magnitude à 5,4 tandis que l'agence Xinhua l'a mesurée à 5,8.",
     "matiere_modele": "international",
-    "coherence": "9104f4086360",
+    "coherence": "80c49ace2b58",
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
@@ -2376,7 +3034,7 @@
    },
    {
     "id": "le-royaume-uni-accuse-la-russie-d-une-cyberattaque-ayant-vis",
-    "titre": "Le Royaume-Uni accuse la Russie d'une cyberattaque ayant visé son secteur énergétique en juin",
+    "titre": "Le Royaume-Uni accuse la Russie d'une cyberattaque contre son secteur énergétique en juin",
     "domaine": "international",
     "score": 73.0,
     "medias": [
@@ -2418,7 +3076,7 @@
      "En complément de ces accusations - que le Kremlin a démenties -, le Premier ministre britannique Andy Burnham a présenté de nouvelles sanctions contre les renseignements russes, tout en mettant en garde contre toute esca"
     ],
     "contexte": "Le 14 décembre 2026, le Royaume-Uni accuse officiellement la Russie d'une cyberattaque menée en juin 2026 contre son secteur énergétique.",
-    "recent": "2026-12-14T16:38:52+00:00",
+    "recent": "2026-12-14T18:46:08+00:00",
     "date": "2026-12-14",
     "couverture": {
      "etat": "file",
@@ -2431,7 +3089,7 @@
     "importance": "haute",
     "une": false,
     "titre_fr": "Le Royaume-Uni accuse la Russie d'une cyberattaque contre son secteur énergétique",
-    "en_clair": "Londres accuse les services de sécurité russes d'avoir mené une cyberattaque contre son secteur énergétique en juin. Le Kremlin a démenti, mais le Royaume-Uni met en garde contre d'éventuelles attaques plus intenses.",
+    "en_clair": "Le Royaume-Uni accuse la Russie d'avoir mené une cyberattaque contre son secteur énergétique en juin. Cette accusation alerte sur les risques d'escalade des cyberattaques visant les infrastructures critiques.",
     "matiere_modele": "international",
     "coherence": "a162c5242d1d",
     "climat": {
@@ -2549,7 +3207,7 @@
     "matiere_modele": "politique-institutions",
     "coherence": "c6503aee20b0",
     "climat": {
-     "sens": "off",
+     "sens": "on",
      "facteur": "avis du modèle",
      "importance": 12
     },
@@ -3075,7 +3733,7 @@
     "matiere_modele": "tech-numerique",
     "coherence": "4f50bb3f07bc",
     "climat": {
-     "sens": "off",
+     "sens": "on",
      "facteur": "avis du modèle",
      "importance": 8
     },
@@ -3121,7 +3779,7 @@
     "matiere_modele": "sciences-environnement",
     "coherence": "6eb376868aab",
     "climat": {
-     "sens": "on",
+     "sens": "off",
      "facteur": "avis du modèle",
      "importance": 8
     },
@@ -4663,7 +5321,7 @@
     "matiere_modele": "sport",
     "coherence": "3af5947bb1a4",
     "climat": {
-     "sens": "off",
+     "sens": "on",
      "facteur": "avis du modèle",
      "importance": 16
     },
@@ -5305,7 +5963,7 @@
     "matiere_modele": "culture-divertissement",
     "coherence": "99a7cc426711",
     "climat": {
-     "sens": "off",
+     "sens": "on",
      "facteur": "avis du modèle",
      "importance": 12
     },
@@ -5707,7 +6365,7 @@
     "matiere_modele": "international",
     "coherence": "09d9cc9b6807",
     "climat": {
-     "sens": "off",
+     "sens": "on",
      "facteur": "avis du modèle",
      "importance": 12
     },
@@ -7185,7 +7843,8 @@
     "theme_v": 3,
     "theme": "Présidentielle 2027",
     "theme_origine": "modele",
-    "climat_ia": true
+    "climat_ia": true,
+    "doublon_de": "les-militants-des-ecologistes-approuvent-a-67-le-ralliement-"
    },
    {
     "id": "manifestation-contre-cnews-a-paris-plusieurs-milliers-de-personnes-demandent-a-l",
