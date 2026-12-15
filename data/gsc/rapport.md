@@ -1,15 +1,15 @@
 # Rapport Search Console
 
-Site `sc-domain:lesscenarios.fr` · données Google du 2026-11-14 au 2026-12-11 · synchronisé le 2026-12-14 (les chiffres de Google ont ~3 jours de retard).
+Site `sc-domain:lesscenarios.fr` · données Google du 2026-11-15 au 2026-12-12 · synchronisé le 2026-12-15 (les chiffres de Google ont ~3 jours de retard).
 
 **Verdict : MOYEN** — Éditions en français : 1 titres trop longs.
 
 ## Chiffres (28 jours)
 
-- 6 clics, 299 impressions, taux de clic 2,0 %, position moyenne 17,7.
-- Pages indexées : 21 sur 27 inspectées ; éditions inconnues de Google : 6 (dont 0 de plus de 7 jours).
+- 6 clics, 301 impressions, taux de clic 2,0 %, position moyenne 17,5.
+- Pages indexées : 20 sur 27 inspectées ; éditions inconnues de Google : 7 (dont 0 de plus de 7 jours).
 - Requêtes : 24 (dont 8 avec le nom du site).
-- Tendance (14 jours, jusqu'au 2026-12-11) : impressions 128 contre 171, clics 0 contre 6.
+- Tendance (14 jours, jusqu'au 2026-12-12) : impressions 121 contre 180, clics 0 contre 6.
 
 ## À résoudre — critique
 
@@ -21,29 +21,50 @@ Site `sc-domain:lesscenarios.fr` · données Google du 2026-11-14 au 2026-12-11 
 
 ## À surveiller
 
-- Pages en première page de Google sans aucun clic : `/en/archives/2026-08-30.html`, `/en/archives/2026-10-07.html`, `/en/archives/2026-10-17.html`. **Action** : Titre ou description à rendre plus incitatif. **Agent à envoyer** : seo-content. **Mission** : Réécrire titre et description de ces pages (liste dans le rapport), puis vérifier la cohérence avec le contenu.
 - L'adresse `/index.html` apparaît dans Google en plus de `/`. **Action** : Vérifier la balise canonique de l'accueil. **Agent à envoyer** : seo-technical. **Mission** : Vérifier la canonique de l'accueil, les redirections et les liens internes qui pointent vers /index.html.
 
 ## Ce qui fonctionne
 
 - 7 pages principales indexées : `/`, `/archives.html`, `/actualite.html`, `/guide-pedagogique.html`, `/le-projet.html`, `/sources.html`.
-- 14 éditions indexées par Google.
-- Plan du site `/sitemap.xml` lu par Google sans erreur (190 adresses envoyées).
+- 13 éditions indexées par Google.
+- Plan du site `/sitemap.xml` lu par Google sans erreur (191 adresses envoyées).
 - Plan du site `/sitemap-news.xml` lu par Google sans erreur (2 adresses envoyées).
 
 ## Ce qui ne fonctionne pas
 
 - Presque aucune visite venue de Google : 6 clics en 28 jours.
+- Visibilité en baisse : 121 impressions sur 14 jours contre 180 avant.
 
 ## Ce que seul le propriétaire peut faire
 
 - Dans Search Console, collez l'adresse de l'édition du jour dans la barre du haut, puis « Demander une indexation » (quota limité par jour) ; répétez pour les éditions inconnues les plus récentes.
 - Relisez les recommandations des agents avant de valider tout changement de titres ou de contenu.
 
+## Conclusions des agents — 14 décembre 2026 : pas de blocage ; version anglaise retirée, liens vers /index.html d'origine trouvée
+
+**Verdict** : Aucun problème critique. Les pages anglaises du rapport n'existent plus (version anglaise retirée en décembre) : elles expliquent une part des impressions en baisse. L'adresse /index.html est découverte par des liens internes : l'origine est trouvée (gabarits hebdo et suivi, et le menu du bas assets/bottom-nav.js) ; les gabarits sont corrigés. Le titre de 87 caractères de l'édition du 8 décembre vient d'une règle du générateur qui garde en entier les titres de 60 à 90 caractères ; la règle est à arbitrer par le propriétaire.
+**Agents** : gsc-expert, seo-technical, seo-content.
+
+- [Corrigé] **Pages anglaises du rapport supprimées** (certain (documentation du dépôt)) — La version anglaise a été retirée ; le rapport comptait encore ses adresses. Une relecture des éditions françaises de mêmes dates par seo-content a été écartée (mauvaises pages). **Action** : Le rapport ignore désormais les adresses /en/ dans « sans clic » (gsc_report.py).
+- [Corrigé] **Liens vers /index.html** (certain (code lu)) — hebdo et suivi recopient un gabarit avec ../index.html ; assets/bottom-nav.js (199 pages) pointe aussi vers index.html. **Action** : Gabarit suivi et générateur hebdo corrigés (« / »). bottom-nav.js non modifié : fichier partagé, comportement de l'application installée et onglet anglais à décider.
+- [Vous] **Titre de 87 caractères (édition du 8 décembre)** (certain (mesuré)) — titre_depuis_h1 garde entier un h1 de 71 à 90 caractères, sans la marque ; le rapport signale au-delà de 82. **Action** : Non modifié : choix de règle à faire par le propriétaire (titre court rédigé à part ou titre long). Proposition pour le 8 décembre : « Ukraine-Russie : un accord de paix à Abou Dhabi ? — Scénario ».
+- [Corrigé] **Légende « Agents » illisible dans le rapport** (certain) — Chaîne traitée comme une liste. **Action** : Corrigé dans gsc_report.py.
+
+À faire par le propriétaire :
+- Dans Search Console, demander l'indexation de /archives.html puis de l'édition du jour ; inspecter /archives/2026-11-22.html.
+- Décider de la règle des titres (59 caractères avec la marque, ou titres longs) et du titre de l'édition du 8 décembre.
+- Décider si le menu du bas (bottom-nav.js) doit pointer vers « / » ; confirmer que les récapitulatifs hebdomadaires du 22 novembre au 6 décembre manquants étaient voulus.
+
+Ce que l'on ne sait pas encore :
+- Date exacte du retrait de l'anglais et part de la baisse qui lui revient.
+- État d'indexation de l'édition du 22 novembre (hors échantillon).
+
+Prochain contrôle : 2026-12-21.
+
 ## Conclusions des agents — 7 décembre 2026 : une seule édition ancienne inconnue de Google (22 novembre), sans blocage technique
 
 **Verdict** : L'édition du 22 novembre (15 jours) n'a jamais été traitée par Google, alors que ses voisines des 21 et 23 sont indexées. Rien ne l'explique côté site : même gabarit, canonique correcte, présente dans le plan du site, à un clic de l'accueil et de la page Éditions, aucune consigne de blocage. La cause la plus probable est la rareté des explorations d'un site jeune. Aucune correction n'est justifiée ; seule une demande d'indexation dans Search Console peut débloquer la situation.
-**Agents** : g, s, c, -, e, x, p, e, r, t, ,,  , s, e, o, -, t, e, c, h, n, i, c, a, l, ,,  , s, e, o, -, s, i, t, e, m, a, p.
+**Agents** : gsc-expert, seo-technical, seo-sitemap.
 
 - [Vous] **Édition du 22 novembre inconnue de Google (« Google ne reconnaît pas cette URL »)** (mesuré ; cause probable, non prouvée) — Aucun défaut relevé : balises, canonique, plan du site, liens internes et poids identiques aux éditions voisines indexées. Exploration rare d'un site jeune et peu cité. **Action** : Demande d'indexation dans Search Console (édition figée, rien à modifier sur la page).
 - [Écarté] **Édition du 5 décembre inconnue de Google** (mesuré) — Publiée il y a deux jours : délai normal. **Action** : Rien ; à revérifier au prochain contrôle.
@@ -68,7 +89,7 @@ Prochain contrôle : 2026-12-14.
 ## Conclusions des agents — 23 novembre 2026 : éditions françaises enfin explorées ; baisse des impressions due à la panne de traduction
 
 **Verdict** : Les 12 éditions françaises du 4 au 15 novembre sont maintenant indexées : le blocage signalé le 16 novembre est levé. Le creux d'impressions du 11 au 16 novembre coïncide avec la panne de la traduction anglaise ; depuis le 17, le niveau est remonté. Le faible taux de clic (6 clics, 410 impressions) repose sur trop peu de données pour justifier de réécrire des titres. Une seule description anglaise hors norme a été trouvée et corrigée (16 novembre).
-**Agents** : g, s, c, -, e, x, p, e, r, t, ,,  , s, e, o, -, c, o, n, t, e, n, t.
+**Agents** : gsc-expert, seo-content.
 
 - [Écarté] **Éditions françaises du 4 au 15 novembre indexées** (mesuré (cause non prouvée)) — Google les a explorées le 16 novembre au soir, probablement après des demandes d'indexation. **Action** : Rien à faire côté site. Il reste inconnu pour les éditions du 27 octobre au 2 novembre (hors de l'échantillon inspecté).
 - [Écarté] **Baisse des impressions (168 contre 242)** (moyenne) — Creux de 3 à 9 impressions par jour du 11 au 16 novembre, pendant la panne de traduction anglaise ; 19 à 27 par jour du 17 au 20. **Action** : Revérifier le 30 novembre.
@@ -91,40 +112,13 @@ Ce que l'on ne sait pas encore :
 
 Prochain contrôle : 2026-11-30.
 
-## Conclusions des agents — 16 novembre 2026 : traduction anglaise en panne depuis le 11 novembre ; français toujours peu exploré
-
-**Verdict** : Les éditions françaises de plus de 7 jours restent inconnues de Google (12 sur 33 pages inspectées), alors que les éditions anglaises sont indexées le jour même : le maillage, le plan du site et les balises sont pourtant identiques, donc attendre ne suffit plus. Une panne du site a de plus été trouvée et corrigée : la traduction anglaise échouait chaque jour depuis le 11 novembre.
-**Agents** : g, s, c, -, e, x, p, e, r, t, ,,  , s, e, o, -, t, e, c, h, n, i, c, a, l, ,,  , s, e, o, -, c, o, n, t, e, n, t, ..
-
-- [Corrigé] **Traduction anglaise en échec du 11 au 16 novembre (6 éditions anglaises manquantes)** (certain (journal du workflow lu, correctif testé)) — Les liens de langue (hreflang) ajoutés au bloc /en/ du plan du site se trouvaient entre <loc> et <lastmod> ; le script de traduction ne retrouvait plus ce bloc et s'arrêtait avant d'enregistrer. Conséquences : plus de page anglaise, liens de langue des éditions françaises du 11 au 16 novembre vers des pages absentes, bouton EN renvoyant à l'accueil anglais. **Action** : Fait (PR 491) : l'expression tolère ces liens, test ajouté, traduction relancée pour l'édition du jour. Les éditions anglaises du 11 au 15 novembre ne sont pas rattrapées : voir « à décider ».
-- [Corrigé] **Six descriptions de moins de 100 caractères (1 FR, 5 EN)** (certain (code lu, pages mesurées)) — La question seule servait de description ; la traduction anglaise, plus courte, tombait sous 100 caractères sans contrôle. **Action** : Fait (PR 492) : les deux générateurs complètent une description trop courte ; les 6 pages corrigées (description, og, twitter, données structurées ; texte visible inchangé, vérifié ligne à ligne).
-- [Vous] **Éditions françaises inconnues de Google (12 de plus de 7 jours : du 27 octobre au 8 novembre sauf le 3)** (mesuré ; cause probable, non prouvée) — Rien ne bloque côté site (robots, canoniques, plan du site lu sans erreur, liens à un clic de l'accueil). Google semble explorer l'anglais en priorité. /archives.html n'a pas été relue depuis le 21 octobre. **Action** : Seul le propriétaire peut agir : demandes d'indexation, lecture de « Page de provenance » dans Search Console, liens venant d'autres sites.
-- [À faire] **/guide-pedagogique.html « détectée, non indexée »** (moyenne) — Contenu qui recoupe fortement le-projet.html, exemple fictif, aucun lien depuis archives.html, titre peu parlant. **Action** : Page vivante, modifiable : exemple réel (budget 2027), liste d'éditions pour la classe, titre « Lire une probabilité et un scénario : guide pour la classe ». Non fait ce jour (réécriture de contenu : à valider).
-- [Vous] **Liens de langue incomplets sur 12 éditions de septembre (13 au 24)** (certain (relu par l'agent)) — 12 éditions anglaises n'ont pas la balise hreflang vers elles-mêmes ; l'édition française du 13 septembre ne déclare pas sa version anglaise. Le plan du site est complet. **Action** : Éditions figées : ces balises sortent de l'exception autorisée. À décider par le propriétaire.
-- [À faire] **Liens vers /index.html dans les gabarits hebdo et suivi** (certain) — hebdo/*.html et suivi/_gabarit.html pointent encore vers ../index.html ; la canonique de l'accueil est correcte, donc impact faible. **Action** : Non fait ce jour (origine du gabarit hebdomadaire à confirmer).
-- [Écarté] **Titres des trois pages anglaises sans clic (13 et 24 septembre, 17 octobre)** (faible (72 impressions)) — Trop peu de données pour conclure ; la première est déjà réécrite le 12 octobre. **Action** : Rien à changer maintenant ; propositions de l'agent conservées pour un prochain contrôle.
-
-À faire par le propriétaire :
-- Dans Search Console, demander l'indexation de /archives.html (non relue depuis le 21 octobre), puis de quelques éditions françaises récentes par jour (en commençant par le 8 novembre), puis de /guide-pedagogique.html.
-- Inspecter /en/archives/2026-11-10.html et lire « Pages de provenance » : cela dira comment Google découvre l'anglais et pas le français.
-- Décider du rattrapage des éditions anglaises du 11 au 15 novembre (nouvelles pages ; liens de langue à ajouter sur les éditions françaises correspondantes).
-- Décider d'ajouter les liens de langue manquants sur les éditions de septembre (13 au 24).
-- Partager publiquement des éditions françaises : quelques liens extérieurs pèsent plus que tout réglage.
-
-Ce que l'on ne sait pas encore :
-- Pourquoi Google découvre l'anglais en quelques heures et le français non.
-- Si les demandes d'indexation recommandées en octobre ont été faites.
-- L'effet des titres réécrits le 12 octobre : 4 clics sur 426 impressions, trop peu pour conclure.
-
-Prochain contrôle : 2026-11-23.
-
 ## Requêtes principales
 
 - « lilia hassaine ia » : 2 clic(s), 4 impression(s), position 14,2
 - « eu new solvency requirements 2025 » : 0 clic(s), 8 impression(s), position 78,6
+- « les scénarios » : 0 clic(s), 6 impression(s), position 25,7
 - « scenarii » : 0 clic(s), 6 impression(s), position 94,8
 - « scénarios email » : 0 clic(s), 6 impression(s), position 87,3
-- « les scénarios » : 0 clic(s), 5 impression(s), position 29
 - « lilia hassaine pangram » : 0 clic(s), 4 impression(s), position 8,5
 - « fair sports » : 0 clic(s), 3 impression(s), position 35,3
 - « droite et centre 2027 » : 0 clic(s), 2 impression(s), position 87
@@ -134,8 +128,8 @@ Prochain contrôle : 2026-11-23.
 - `/le-projet.html` : 32 impressions, 0 clic(s), position 17,5
 - `/en/archives/2026-11-21.html` : 20 impressions, 2 clic(s), position 5
 - `/archives/2026-11-14.html` : 19 impressions, 1 clic(s), position 7,4
-- `/en/archives/2026-10-17.html` : 17 impressions, 0 clic(s), position 4,5
 - `/` : 16 impressions, 0 clic(s), position 56,4
+- `/en/archives/2026-10-17.html` : 16 impressions, 0 clic(s), position 4,6
 - `/en/archives/2026-08-30.html` : 12 impressions, 0 clic(s), position 8,1
 - `/en/archives/2026-10-07.html` : 12 impressions, 0 clic(s), position 3,9
 - `/archives/2026-11-13.html` : 10 impressions, 1 clic(s), position 6,3
@@ -149,25 +143,25 @@ Prochain contrôle : 2026-11-23.
 - `/le-projet.html` : ok
 - `/sources.html` : ok
 - `/glossaire.html` : ok
-- `/archives/2026-12-13.html` : inconnue (Google ne reconnaît pas cette URL), publiée il y a 1 j
-- `/archives/2026-12-12.html` : inconnue (Google ne reconnaît pas cette URL), publiée il y a 2 j
-- `/archives/2026-12-11.html` : inconnue (Google ne reconnaît pas cette URL), publiée il y a 3 j
-- `/archives/2026-12-10.html` : inconnue (Google ne reconnaît pas cette URL), publiée il y a 4 j
-- `/archives/2026-12-09.html` : inconnue (Google ne reconnaît pas cette URL), publiée il y a 5 j
-- `/archives/2026-12-08.html` : inconnue (Google ne reconnaît pas cette URL), publiée il y a 6 j
-- `/archives/2026-12-07.html` : ok, publiée il y a 7 j
-- `/archives/2026-12-06.html` : ok, publiée il y a 8 j
-- `/archives/2026-12-05.html` : ok, publiée il y a 9 j
-- `/archives/2026-12-04.html` : ok, publiée il y a 10 j
-- `/archives/2026-12-03.html` : ok, publiée il y a 11 j
-- `/archives/2026-12-02.html` : ok, publiée il y a 12 j
-- `/archives/2026-12-01.html` : ok, publiée il y a 13 j
-- `/archives/2026-11-30.html` : ok, publiée il y a 14 j
-- `/archives/2026-11-29.html` : ok, publiée il y a 15 j
-- `/archives/2026-11-28.html` : ok, publiée il y a 16 j
-- `/archives/2026-11-27.html` : ok, publiée il y a 17 j
-- `/archives/2026-11-26.html` : ok, publiée il y a 18 j
-- `/archives/2026-11-25.html` : ok, publiée il y a 19 j
-- `/archives/2026-11-24.html` : ok, publiée il y a 20 j
+- `/archives/2026-12-14.html` : inconnue (Google ne reconnaît pas cette URL), publiée il y a 1 j
+- `/archives/2026-12-13.html` : inconnue (Google ne reconnaît pas cette URL), publiée il y a 2 j
+- `/archives/2026-12-12.html` : inconnue (Google ne reconnaît pas cette URL), publiée il y a 3 j
+- `/archives/2026-12-11.html` : inconnue (Google ne reconnaît pas cette URL), publiée il y a 4 j
+- `/archives/2026-12-10.html` : inconnue (Google ne reconnaît pas cette URL), publiée il y a 5 j
+- `/archives/2026-12-09.html` : inconnue (Google ne reconnaît pas cette URL), publiée il y a 6 j
+- `/archives/2026-12-08.html` : inconnue (Google ne reconnaît pas cette URL), publiée il y a 7 j
+- `/archives/2026-12-07.html` : ok, publiée il y a 8 j
+- `/archives/2026-12-06.html` : ok, publiée il y a 9 j
+- `/archives/2026-12-05.html` : ok, publiée il y a 10 j
+- `/archives/2026-12-04.html` : ok, publiée il y a 11 j
+- `/archives/2026-12-03.html` : ok, publiée il y a 12 j
+- `/archives/2026-12-02.html` : ok, publiée il y a 13 j
+- `/archives/2026-12-01.html` : ok, publiée il y a 14 j
+- `/archives/2026-11-30.html` : ok, publiée il y a 15 j
+- `/archives/2026-11-29.html` : ok, publiée il y a 16 j
+- `/archives/2026-11-28.html` : ok, publiée il y a 17 j
+- `/archives/2026-11-27.html` : ok, publiée il y a 18 j
+- `/archives/2026-11-26.html` : ok, publiée il y a 19 j
+- `/archives/2026-11-25.html` : ok, publiée il y a 20 j
 
 Le compteur « indexées » des plans du site n'est pas fiable : l'inspection page par page fait foi.
