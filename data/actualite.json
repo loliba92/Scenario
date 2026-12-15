@@ -1,25 +1,31 @@
 {
  "version": 2,
- "genere_le": "2026-12-14",
+ "genere_le": "2026-12-15",
  "sources": {
   "configurees": 246,
   "en_panne": [
-   "ESPN",
-   "Google News — divertissement",
-   "Google News — monde",
-   "Google News — science",
-   "Yonhap (Corée du Sud)"
+   "Bangkok Post (Thaïlande)",
+   "Blogs du Monde diplomatique",
+   "Dawn (Pakistan)",
+   "France Info",
+   "France Info — culture",
+   "France Info — monde",
+   "France Info — politique",
+   "France Info — sciences",
+   "France Info — sports",
+   "France Info — économie",
+   "Inserm",
+   "La Quadrature du Net",
+   "Le Monde diplomatique",
+   "Politis",
+   "Reflets.info",
+   "StreetPress",
+   "Toute l'Europe",
+   "Variety"
   ],
-  "articles_lus": 4675
+  "articles_lus": 4652
  },
  "prochains_sujets": [
-  {
-   "date": "2026-12-14",
-   "jour": "lundi",
-   "section": "geopolitique",
-   "titre": "Les sanctions de l'UE contre l'Iran peuvent-elles stopper les cyberattaques contre la France ?",
-   "origine": "flux"
-  },
   {
    "date": "2026-12-15",
    "jour": "mardi",
@@ -61,9 +67,1424 @@
    "section": null,
    "titre": null,
    "origine": null
+  },
+  {
+   "date": "2026-12-21",
+   "jour": "lundi",
+   "section": "geopolitique",
+   "titre": "Les sanctions de l'UE contre l'Iran peuvent-elles stopper les cyberattaques contre la France ?",
+   "origine": "flux"
   }
  ],
  "jours": {
+  "2026-12-15": [
+   {
+    "id": "17-year-old-pleads-not-guilty-to-murder-in-nyc-subway-attack",
+    "titre": "17-Year-Old Pleads Not Guilty to Murder in NYC Subway Attack on Jacky Liang",
+    "domaine": "international",
+    "score": 100.0,
+    "medias": [
+     "BBC",
+     "Korea Times",
+     "NDTV",
+     "New York Times",
+     "RTE",
+     "South China Morning Post",
+     "Straits Times",
+     "The Diplomat"
+    ],
+    "liens": [
+     {
+      "source": "BBC News",
+      "url": "https://www.bbc.co.uk/news/articles/cjlyd4pxkg47o?at_medium=RSS&at_campaign=rss",
+      "titre": "Teenager pleads not guilty to murder of Liang Jie Cai in New York subway attack"
+     }
+    ],
+    "extraits": [
+     "Naizaya Gaddist will be tried as an adult in criminal court, while the other two suspects, aged 13 and 15, will face charges in family court."
+    ],
+    "contexte": "",
+    "recent": "2026-12-15T04:07:03+00:00",
+    "date": "2026-12-15",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait"
+    },
+    "note": 1,
+    "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/7534/live/c2bdb2b0-f7d6-11f1-81eb-0b0948ae7bf8.jpg",
+    "image_source": "BBC News",
+    "importance": "haute",
+    "une": false,
+    "titre_fr": "Un adolescent plaide non coupable du meurtre dans le métro de New York",
+    "en_clair": "Un jeune de 17 ans a plaidé non coupable du meurtre de Jacky Liang dans une attaque du métro new-yorkais. Il sera jugé comme un adulte, tandis que deux autres suspects de 13 et 15 ans répondront devant un tribunal pour mineurs.",
+    "matiere_modele": "international",
+    "coherence": "5e7e27b38e62",
+    "theme_v": 3,
+    "theme": "",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "tensions-over-ukraine-war-dominate-opening-of-trump-s-g20-su",
+    "titre": "Tensions over Ukraine war dominate opening of Trump's G20 summit",
+    "domaine": "international",
+    "score": 100.0,
+    "medias": [
+     "ABC Australie",
+     "Asia Times",
+     "Buenos Aires Times",
+     "Channel NewsAsia",
+     "Daily Maverick",
+     "Financial Times",
+     "Hindustan Times",
+     "Korea Times",
+     "NPR",
+     "South China Morning Post",
+     "The Hindu"
+    ],
+    "liens": [
+     {
+      "source": "South China Morning Post",
+      "url": "https://www.scmp.com/news/us/diplomacy/article/3377918/g20-miami-summit-opens-xi-jinping-and-donald-trump-prepare-meet-again",
+      "titre": "Trump hosts Xi, world leaders at Mar-a-Lago to cap first day of G20 – as it happened"
+     },
+     {
+      "source": "Financial Times",
+      "url": "https://www.ft.com/content/7d55e808-1d68-4d2e-85e1-c3288b8e4f08?syn-25a6b1a6=1",
+      "titre": "Trump hosts G20 leaders at Mar-a-Lago banquet"
+     },
+     {
+      "source": "Channel NewsAsia (Singapour)",
+      "url": "https://www.channelnewsasia.com/world/donald-trump-hosts-g20-leaders-teach-moguls-dinner-6716676",
+      "titre": "Trump hosts G20 leaders, tech moguls for Mar-a-Lago dinner"
+     }
+    ],
+    "extraits": [
+     "This live article is freely available to our registered users. Please log in or create an account. World leaders have begun arriving at US President Donald Trump’s Mar-a-Lago estate in Palm Beach, Florida, for a formal d",
+     "UK PM warns world ‘possibly weeks away’ from dangerous AI incident"
+    ],
+    "contexte": "Le 15 décembre 2026, le président américain Donald Trump accueille les dirigeants du G20 à son domaine de Mar-a-Lago en Floride.",
+    "recent": "2026-12-15T04:07:03+00:00",
+    "date": "2026-12-15",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait",
+     "ref_ecartee": "Le G20 à Miami peut-il relancer la coopération mondiale ou accentuer les fractures ?"
+    },
+    "note": 4,
+    "image": "https://images.ft.com/v3/image/raw/https%3A%2F%2Fd1e00ek4ebabms.cloudfront.net%2Fproduction%2Fe94b98f7-1b1a-415a-95b3-d54e5251e51d.jpg?source=next-home-page&dpr=2&width=580&fit=scale-down",
+    "image_source": "Financial Times",
+    "importance": "haute",
+    "une": false,
+    "titre_fr": "Les tensions sur la guerre en Ukraine dominent l'ouverture du sommet du G20 de Trump",
+    "en_clair": "Les tensions liées à la guerre en Ukraine ont dominé l'ouverture du sommet du G20 organisé par Donald Trump à Mar-a-Lago.",
+    "matiere_modele": "international",
+    "coherence": "a20e999e44d1",
+    "climat": {
+     "sens": "off",
+     "facteur": "guerre, tension",
+     "importance": 44
+    },
+    "theme_v": 3,
+    "theme": "Trump et États-Unis",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "trump-and-vietnam-s-lam-sign-trade-document-at-florida-g20-s",
+    "titre": "Trump and Vietnam’s Lam sign trade document at Florida G20 summit",
+    "domaine": "economie-entreprises",
+    "score": 100.0,
+    "medias": [
+     "Al Jazeera",
+     "BBC",
+     "Japan Times",
+     "NDTV",
+     "New York Times",
+     "Straits Times",
+     "The Globe and Mail",
+     "The Hindu",
+     "The Interpreter",
+     "Times of India",
+     "Washington Post"
+    ],
+    "liens": [
+     {
+      "source": "BBC",
+      "url": "https://www.bbc.co.uk/news/articles/cm62pex2d7q0o?at_medium=RSS&at_campaign=rss",
+      "titre": "US signs trade deals with Vietnam and India at G20"
+     }
+    ],
+    "extraits": [
+     "Trump says the agreements would lower tariffs on US exports and boost American agriculture, defence and aerospace.",
+     "Prime Minister Mark Carney of Canada said the “historic” trade agreement would decrease or remove tariffs on 95 percent of mutual trade."
+    ],
+    "contexte": "Le 15 décembre 2026, en marge du G20 à Mar-a-Lago, le président américain Donald Trump signe des accords commerciaux avec le Vietnam et l'Inde.",
+    "recent": "2026-12-15T04:05:57+00:00",
+    "date": "2026-12-15",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait",
+     "ref_ecartee": "Accords commerciaux USA-Vietnam et Inde : le G20 peut-il sceller la fin de la guerre tarifaire ?"
+    },
+    "note": 4,
+    "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/917f/live/339ca9a0-f83b-11f1-aa6e-fb4b04ba0b85.jpg",
+    "image_source": "BBC",
+    "importance": "haute",
+    "une": false,
+    "titre_fr": "Trump et le Vietnam signent un accord commercial au sommet du G20 en Floride",
+    "en_clair": "Donald Trump et le dirigeant vietnamien ont signé un document commercial lors du sommet du G20 en Floride. L'accord vise à réduire les droits de douane sur les exportations américaines et à soutenir l'agriculture, la défense et l'aérospatiale.",
+    "matiere_modele": "economie-entreprises",
+    "coherence": "a806fbac61a6",
+    "climat": {
+     "sens": "off",
+     "facteur": "droits de douane",
+     "importance": 44
+    },
+    "theme_v": 3,
+    "theme": "Trump et États-Unis",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "venezuela-la-presidente-par-interim-delcy-rodriguez-gracie-1",
+    "titre": "Venezuela : la présidente par intérim Delcy Rodriguez gracie 1 200 personnes, dont des prisonniers politiques",
+    "domaine": "international",
+    "score": 100.0,
+    "medias": [
+     "Al Jazeera",
+     "France 24",
+     "Hacker News",
+     "Le Monde",
+     "Ouest-France",
+     "Radio-Canada",
+     "Vie-publique"
+    ],
+    "liens": [
+     {
+      "source": "Le Monde",
+      "url": "https://www.lemonde.fr/international/article/2026/12/15/venezuela-la-presidente-par-interim-delcy-rodriguez-gracie-1-200-personnes-dont-des-prisonniers-politiques_6821698_3210.html",
+      "titre": "Venezuela : la présidente par intérim Delcy Rodriguez gracie 1 200 personnes, dont des prisonniers politiques"
+     },
+     {
+      "source": "France 24",
+      "url": "https://www.france24.com/fr/am%C3%A9riques/20261215-venezuela-grace-1-200-personnes-prisonniers-politiques-delcy-rodriguez",
+      "titre": "Le Venezuela gracie 1 200 personnes, dont des prisonniers politiques"
+     }
+    ],
+    "extraits": [
+     "La liste des personnes graciées n’a pas été communiquée mais des militaires en font partie. Environ 300 sont en prison, les autres sont soumis à des mesures de liberté surveillée.",
+     "Près d'un an après la capture de Nicolas Maduro, la présidente par intérim du Venezuela, Delcy Rodriguez, a annoncé lundi la grâce de 1 200 personnes poursuivies ou condamnées pour des actes de violence et de déstabilisa"
+    ],
+    "contexte": "Près d'un an après la capture et la destitution de Nicolás Maduro, la présidente par intérim Delcy Rodriguez a annoncé le 14 décembre 2026 la grâce de 1 200 personnes poursuivies ou condamnées pour des actes de violence, dont des prisonniers politiques.",
+    "recent": "2026-12-15T03:44:15+00:00",
+    "date": "2026-12-15",
+    "couverture": {
+     "etat": "non",
+     "raison": "stock"
+    },
+    "note": 3,
+    "image": "https://img.lemde.fr/2026/12/15/306/0/3667/1833/644/322/60/0/711128f_ftp-1-8lkt8grp0kpc-d28d4b88aa4447278c1a469dbd5add93-0-3fe17906252d49a6a7a9b405ebe9476a.jpg",
+    "image_source": "Le Monde",
+    "importance": "haute",
+    "une": false,
+    "titre_fr": "Venezuela : la présidente par intérim gracie 1 200 personnes",
+    "en_clair": "La présidente par intérim du Venezuela, Delcy Rodriguez, a annoncé la grâce de 1 200 personnes poursuivies ou condamnées. La liste des graciés n'a pas été communiquée mais inclut des militaires et des prisonniers politiques.",
+    "matiere_modele": "international",
+    "coherence": "a78c88f88418",
+    "theme_v": 3,
+    "theme": "",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "bresil-le-cacique-raoni-defenseur-emblematique-de-l-amazonie",
+    "titre": "Brésil: le cacique Raoni, défenseur emblématique de l'Amazonie, est décédé",
+    "domaine": "sciences-environnement",
+    "score": 100.0,
+    "medias": [
+     "20 Minutes",
+     "Courrier international",
+     "Deutsche Welle",
+     "Euronews",
+     "France 24",
+     "France Culture",
+     "Hindustan Times",
+     "La Libre",
+     "NDTV",
+     "NPR",
+     "RFI",
+     "RTE",
+     "RTS",
+     "Radio-Canada",
+     "Reporterre",
+     "Straits Times",
+     "The Guardian",
+     "Washington Post"
+    ],
+    "liens": [
+     {
+      "source": "France Culture",
+      "url": "https://www.radiofrance.fr/franceculture/podcasts/l-info-de-france-culture/raoni-voix-protectrice-de-l-amazonie-et-leader-indigene-emblematique-du-bresil-est-mort-2913414",
+      "titre": "Raoni, voix protectrice de l'Amazonie et leader indigène emblématique du Brésil, est mort"
+     },
+     {
+      "source": "Reporterre",
+      "url": "https://reporterre.net/Raoni-Metuktire-voix-de-l-Amazonie-est-mort",
+      "titre": "Raoni Metuktire, voix de l'Amazonie, est mort"
+     },
+     {
+      "source": "RTS (Suisse)",
+      "url": "https://www.rts.ch/info/monde/2026/article/chef-raoni-le-defenseur-de-l-amazonie-est-mort-a-94-ans-29448203.html?rts_source=rss_t",
+      "titre": "Le chef indigène Raoni, défenseur emblématique de l'Amazonie, est mort à 94 ans"
+     }
+    ],
+    "extraits": [
+     "Le Cacique du peuple Kayapo est décédé ce lundi à 94 ans, a annoncé son petit-fils Roiti Metuktire à l'AFP. Il avait fait des tournées internationales très médiatisées, plaidant la cause de la forêt amazonienne et des co",
+     "Le cacique Raoni Metuktire, figure emblématique de la lutte pour la préservation de l'Amazonie et pour les droits autochtones, est mort le 14 décembre 2026. Retour sur une vie de lutte. Rio de Janeiro (Brésil), correspon",
+     "Raoni Metuktire, leader indigène emblématique du Brésil et défenseur de la préservation de l'Amazonie, est décédé lundi à 94 ans, a annoncé son petit-fils. Le président Lula a décrété un deuil national de trois jours."
+    ],
+    "contexte": "",
+    "recent": "2026-12-15T02:27:05+00:00",
+    "date": "2026-12-15",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait"
+    },
+    "note": 2,
+    "image": "https://www.radiofrance.fr/pikapi/images/5d8397a7-5fe3-4362-a716-fbe4d6c96a2b/720x405?webp=false",
+    "image_source": "France Culture",
+    "importance": "haute",
+    "une": true,
+    "titre_fr": "Le cacique Raoni, défenseur emblématique de l'Amazonie, est décédé",
+    "en_clair": "Raoni Metuktire, leader indigène et défenseur de l'Amazonie, est mort à 94 ans. Sa disparition marque la perte d'une voix majeure pour la préservation de la forêt et les droits autochtones.",
+    "matiere_modele": "sciences-environnement",
+    "coherence": "5daa091823a2",
+    "theme_v": 3,
+    "theme": "",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "billionaire-warren-buffett-leaves-millions-for-longtime-empl",
+    "titre": "Billionaire Warren Buffett leaves millions for longtime employees",
+    "domaine": "economie-entreprises",
+    "score": 100.0,
+    "medias": [
+     "BBC",
+     "Business Insider",
+     "Foreign Policy",
+     "Hindustan Times",
+     "New York Times",
+     "The Globe and Mail"
+    ],
+    "liens": [
+     {
+      "source": "BBC News",
+      "url": "https://www.bbc.co.uk/news/articles/cmz9dzz9jzzyo?at_medium=RSS&at_campaign=rss",
+      "titre": "Billionaire Warren Buffett leaves millions for longtime employees"
+     }
+    ],
+    "extraits": [
+     "The legendary philanthropist's wife gets $100m and each of his three children will inherit $20m - less than 1% of his estimated wealth."
+    ],
+    "contexte": "",
+    "recent": "2026-12-15T00:22:51+00:00",
+    "date": "2026-12-15",
+    "couverture": {
+     "etat": "non",
+     "raison": "stock"
+    },
+    "note": 1,
+    "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/d1bd/live/c2a01060-f809-11f1-906d-7944bd3fb881.jpg",
+    "image_source": "BBC News",
+    "importance": "haute",
+    "une": false,
+    "titre_fr": "Warren Buffett lègue des millions à ses employés de longue date",
+    "en_clair": "Le milliardaire Warren Buffett a légué des millions de dollars à ses employés de longue date. Sa femme reçoit 100 millions de dollars et chacun de ses trois enfants hérite de 20 millions.",
+    "matiere_modele": "economie-entreprises",
+    "coherence": "e09a71ed9cc4",
+    "theme_v": 3,
+    "theme": "",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "rima-hassan-sanctionnee-par-le-parlement-europeen-pour-avoir",
+    "titre": "Rima Hassan sanctionnée par le Parlement européen pour avoir décroché un drapeau israélien",
+    "domaine": "politique-institutions",
+    "score": 100.0,
+    "medias": [
+     "20 Minutes",
+     "Euractiv",
+     "Euronews",
+     "France 24",
+     "La Libre",
+     "Le Devoir",
+     "Le Monde",
+     "Libération",
+     "RFI",
+     "Télérama"
+    ],
+    "liens": [],
+    "extraits": [],
+    "contexte": "",
+    "recent": "2026-12-14T19:05:00-05:00",
+    "date": "2026-12-15",
+    "couverture": {
+     "etat": "non",
+     "raison": "stock"
+    },
+    "note": 2,
+    "importance": "haute",
+    "une": false,
+    "climat": {
+     "sens": "off",
+     "facteur": "sanction",
+     "importance": 40
+    },
+    "theme_v": 3,
+    "theme": "Proche-Orient",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "les-futurs-billets-en-euros-devoiles-des-oiseaux-des-riviere",
+    "titre": "Les futurs billets en euros dévoilés : des oiseaux, des rivières et des institutions européennes",
+    "domaine": "politique-institutions",
+    "score": 97.5,
+    "medias": [
+     "20 Minutes",
+     "BFM",
+     "Challenges",
+     "Euractiv France",
+     "Euronews",
+     "Le Figaro",
+     "Le Monde",
+     "Libération",
+     "RTBF",
+     "Usbek & Rica"
+    ],
+    "liens": [],
+    "extraits": [],
+    "contexte": "",
+    "recent": "2026-12-14T20:05:01+01:00",
+    "date": "2026-12-14",
+    "couverture": {
+     "etat": "non",
+     "raison": "stock"
+    },
+    "note": 3,
+    "importance": "haute",
+    "une": false,
+    "theme_v": 3,
+    "theme": "",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "en-israel-gadi-eisenkot-approuve-une-commission-d-enquete-su",
+    "titre": "En Israël, Gadi Eisenkot approuve une commission d’enquête sur les massacres du 7 Octobre",
+    "domaine": "international",
+    "score": 93.0,
+    "medias": [
+     "Al Jazeera",
+     "BBC",
+     "Euronews",
+     "France 24",
+     "Haaretz",
+     "L'Express",
+     "La Libre",
+     "Le Figaro",
+     "Le Monde",
+     "Libération",
+     "NPR",
+     "RFI",
+     "RTS",
+     "Sydney Morning Herald",
+     "The Conversation",
+     "The Globe and Mail",
+     "The Guardian",
+     "The Hindu"
+    ],
+    "liens": [],
+    "extraits": [],
+    "contexte": "",
+    "recent": "2026-12-15T04:03:46+00:00",
+    "date": "2026-12-15",
+    "couverture": {
+     "etat": "file",
+     "date": null,
+     "titre": "La commission d'enquête sur le 7-Octobre peut-elle réformer Israël en profondeur ?"
+    },
+    "note": 4,
+    "importance": "haute",
+    "une": false,
+    "titre_fr": "En Israël, Gadi Eisenkot approuve une commission d'enquête sur les massacres du 7 Octobre",
+    "en_clair": null,
+    "matiere_modele": "politique-institutions",
+    "incoherent": "Les articles proposés portent sur l'investiture et la victoire de Gadi Eisenkot au poste de Premier ministre, et non sur l'approbation d'une commission d'enquête sur le 7 Octobre.",
+    "theme_v": 3,
+    "theme": "Proche-Orient",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "russia-confirms-ceasefire-for-christmas-new-year-holidays",
+    "titre": "Russia confirms ceasefire for Christmas, New Year holidays",
+    "domaine": "international",
+    "score": 93.0,
+    "medias": [
+     "Deutsche Welle",
+     "Euronews",
+     "Foreign Affairs",
+     "Hindustan Times",
+     "Kyiv Independent",
+     "RTE",
+     "Straits Times",
+     "The Globe and Mail",
+     "The Hindu"
+    ],
+    "liens": [
+     {
+      "source": "Straits Times",
+      "url": "https://www.straitstimes.com/world/united-states/putin-says-russia-is-ready-to-work-with-ukraine-us-and-europe-on-peace-settlement",
+      "titre": "Putin says Russia is ready to work with Ukraine, US and Europe on peace settlement"
+     },
+     {
+      "source": "The Hindu",
+      "url": "https://www.thehindu.com/news/international/putin-tells-g20-that-russia-is-open-to-peace-with-ukraine-but-european-leaders-hit-back-hard/article71815561.ece",
+      "titre": "Putin tells G20 that Russia is open to peace with Ukraine, but European leaders hit back hard"
+     },
+     {
+      "source": "Foreign Affairs",
+      "url": "https://www.foreignaffairs.com/ukraine/europes-path-peace-russia-shapiro",
+      "titre": "Europe’s Path to Peace With Russia"
+     }
+    ],
+    "extraits": [
+     "Speaking to the G20 summit, he defended Russia’s campaign in Ukraine as a move to uphold the rights of Russians and Russian speakers in Ukraine.",
+     "Speaking from the Valdai presidential residence in northwestern Russia, Putin rejected the Western criticism of Moscow's military actions in Ukraine as an unprovoked act of aggression",
+     "A new security architecture for after the Ukraine war."
+    ],
+    "contexte": "Le 15 décembre 2026, le ministère russe de la Défense confirme un cessez-le-feu pour les fêtes de Noël et du Nouvel An, après que le président américain Donald Trump a annoncé un appel avec Vladimir Poutine et que ce dernier a accepté une 'trêve de Noël'.",
+    "recent": "2026-12-15T02:05:49+05:30",
+    "date": "2026-12-15",
+    "couverture": {
+     "etat": "file",
+     "date": null,
+     "titre": "La trêve de Noël en Ukraine peut-elle durer au-delà des fêtes et ouvrir des négociations ?"
+    },
+    "note": 5,
+    "image": "https://th-i.thgim.com/public/incoming/f03361/article71815563.ece/alternates/LANDSCAPE_1200/2026-12-14T175813Z_2079218722_RC2L7PAKOV6G_RTRMADP_3_G20-SUMMIT.JPG",
+    "image_source": "The Hindu",
+    "importance": "haute",
+    "une": false,
+    "titre_fr": "La Russie confirme un cessez-le-feu pour les fêtes de Noël et du Nouvel An",
+    "en_clair": "La Russie a confirmé un cessez-le-feu pour les vacances de Noël et du Nouvel An. Vladimir Poutine a également déclaré que la Russie était prête à travailler avec l'Ukraine, les États-Unis et l'Europe sur un règlement de paix.",
+    "matiere_modele": "international",
+    "coherence": "d63a97e1860f",
+    "climat": {
+     "sens": "on",
+     "facteur": "paix, cessez-le-feu",
+     "importance": 36
+    },
+    "theme_v": 3,
+    "theme": "Ukraine et Russie",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "votre-film-prefere-en-dit-beaucoup-plus-que-vous-ne-le-pense",
+    "titre": "Votre film préféré en dit beaucoup plus que vous ne le pensez sur votre personnalité, affirme une étude",
+    "domaine": "sciences-environnement",
+    "score": 86.7,
+    "medias": [
+     "Phys.org",
+     "Slate.fr",
+     "The Conversation",
+     "The Economist"
+    ],
+    "liens": [],
+    "extraits": [],
+    "contexte": "",
+    "recent": "2026-12-14T21:55:02+01:00",
+    "date": "2026-12-14",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait"
+    },
+    "note": 1,
+    "importance": "haute",
+    "une": false,
+    "titre_fr": "Votre film préféré en dit beaucoup sur votre personnalité, selon une étude",
+    "en_clair": null,
+    "matiere_modele": "culture-divertissement",
+    "incoherent": "Les articles traitent du sens du goût chez les animaux (méduses, moustiques, colibris) au lieu du lien entre film préféré et personnalité.",
+    "theme_v": 3,
+    "theme": "Cinéma et séries",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "a-l-onu-la-question-soudanaise-empeche-t-elle-l-election-du-",
+    "titre": "À l’ONU, la question soudanaise empêche-t-elle la nomination du prochain secrétaire général ?",
+    "domaine": "international",
+    "score": 86.7,
+    "medias": [
+     "Courrier international",
+     "Nations unies",
+     "RTE",
+     "The Interpreter"
+    ],
+    "liens": [
+     {
+      "source": "Courrier international",
+      "url": "https://www.courrierinternational.com/article/geopolitique-a-l-onu-la-question-soudanaise-empeche-t-elle-la-nomination-du-prochain-secretaire-general_293876",
+      "titre": "À l’ONU, la question soudanaise empêche-t-elle l’élection du prochain secrétaire général ?"
+     },
+     {
+      "source": "The Interpreter (Lowy)",
+      "url": "https://www.lowyinstitute.org/the-interpreter/asking-who-will-be-the-next-un-secretary-general-is-the-wrong-question",
+      "titre": "Asking “who will be the next UN Secretary-General” is the wrong question"
+     }
+    ],
+    "extraits": [
+     "Dix tours de scrutin informels au sein du Conseil de sécurité n’ont pas permis de dégager un consensus pour élire le prochain secrétaire général de l’ONU. L’organisation pourrait se retrouver sans dirigeant, ce 31 décemb",
+     "The Security Council deadlock isn’t so much about Guterres’s successor as about what the five powers want the job to be."
+    ],
+    "contexte": "Dix tours de scrutin informels au sein du Conseil de sécurité n'ont pas permis de dégager un consensus pour élire le prochain secrétaire général de l'ONU, selon Courrier international.",
+    "recent": "2026-12-14T17:16:13+01:00",
+    "date": "2026-12-14",
+    "couverture": {
+     "etat": "non",
+     "raison": "stock"
+    },
+    "note": 4,
+    "image": "https://focus.courrierinternational.com/2026/12/10/0/0/4320/2880/644/0/60/0/aa52693_ftp-1-7mmq7jmdinob-2026-12-10t180002z-1259565000-rc2v0maatoeu-rtrmadp-3-un-secretarygeneral.JPG",
+    "image_source": "Courrier international",
+    "importance": "haute",
+    "une": false,
+    "titre_fr": "À l'ONU, la question soudanaise bloque-t-elle la nomination du prochain secrétaire général ?",
+    "en_clair": "Dix tours de scrutin informels au Conseil de sécurité n'ont pas permis de désigner le prochain secrétaire général de l'ONU. Le blocage reflète des désaccords entre les grandes puissances sur le rôle du poste.",
+    "matiere_modele": "international",
+    "coherence": "b2478976410e",
+    "climat": {
+     "sens": "off",
+     "facteur": "bloque, blocage",
+     "importance": 16
+    },
+    "theme_v": 3,
+    "theme": "",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "en-france-le-gouvernement-encha-ne-les-passages-en-force-de-",
+    "titre": "En France, le gouvernement enchaîne les passages en force de budgets et esquive les censures",
+    "domaine": "politique-institutions",
+    "score": 83.5,
+    "medias": [
+     "Le Devoir",
+     "Le Nouvel Obs",
+     "Les Jours",
+     "Ploum.net",
+     "RFI",
+     "ZDNet France"
+    ],
+    "liens": [
+     {
+      "source": "RFI",
+      "url": "https://www.rfi.fr/fr/france/20261214-france-lecornu-esquive-les-motions-de-censure-et-encha%C3%AEne-les-49-3-pour-faire-passer-le-budget-de-l-%C3%A9tat",
+      "titre": "France: Lecornu esquive les motions de censure et enchaîne les 49.3 pour faire passer le budget de l'État"
+     }
+    ],
+    "extraits": [
+     "La journée marathon de Sébastien Lecornu à l'Assemblée nationale se poursuit. Après avoir réchappé à deux nouvelles motions de censure de la gauche, lundi 14 décembre, le Premier ministre français a aussitôt déclenché un"
+    ],
+    "contexte": "Le lundi 14 décembre 2026, le Premier ministre Sébastien Lecornu a enchaîné les 49.3 à l'Assemblée nationale pour faire passer le budget de l'État. Il a réchappé à deux nouvelles motions de censure de la gauche, puis à quatre au total dans la journée.",
+    "recent": "2026-12-14T10:49:00-05:00",
+    "date": "2026-12-14",
+    "couverture": {
+     "etat": "traite",
+     "date": "2026-11-11",
+     "titre": "Gel du point d'indice des fonctionnaires : Lecornu peut-il tenir sans crise ?"
+    },
+    "note": 4,
+    "image": "https://s.rfi.fr/media/display/6d113be4-f7cb-11f1-9b3b-79671445f994/w:1024/p:16x9/AP26345329659132.jpg",
+    "image_source": "RFI",
+    "importance": "haute",
+    "une": false,
+    "titre_fr": "En France, le gouvernement enchaîne les passages en force des budgets",
+    "en_clair": "Le gouvernement français a enchaîné les passages en force pour faire adopter les budgets, esquivant les motions de censure. Le Premier ministre Sébastien Lecornu a déclenché un nouveau 49.3 après avoir survécu à deux motions de censure.",
+    "matiere_modele": "politique-institutions",
+    "coherence": "a8cb765d2666",
+    "climat": {
+     "sens": "off",
+     "facteur": "49.3, censure",
+     "importance": 24
+    },
+    "theme_v": 3,
+    "theme": "Budget de la France",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "unplug-the-best-way-to-resist-the-rise-of-the-artificial-sta",
+    "titre": "‘Unplug’ — the best way to resist the rise of the artificial state",
+    "domaine": "tech-numerique",
+    "score": 81.7,
+    "medias": [
+     "ESPN",
+     "Investing.com",
+     "Nature",
+     "The Economist"
+    ],
+    "liens": [
+     {
+      "source": "Nature",
+      "url": "https://www.nature.com/articles/d41586-026-04038-3",
+      "titre": "‘Unplug’ — the best way to resist the rise of the artificial state"
+     }
+    ],
+    "extraits": [],
+    "contexte": "",
+    "recent": "2026-12-15T03:44:05+00:00",
+    "date": "2026-12-15",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait"
+    },
+    "note": 1,
+    "importance": "haute",
+    "une": false,
+    "titre_fr": "« Débrancher » : la meilleure façon de résister à la montée de l'État artificiel",
+    "en_clair": "Un article intitulé « Débrancher » présente cette action comme la meilleure façon de résister à la montée de l'État artificiel. Il s'agit d'une réflexion sur les moyens de résistance face à cette évolution.",
+    "matiere_modele": "tech-numerique",
+    "coherence": "7d5894c47548",
+    "theme_v": 3,
+    "theme": "Intelligence artificielle",
+    "theme_origine": "modele",
+    "image": "https://media.nature.com/lw1200/magazine-assets/d41586-026-04038-3/d41586-026-04038-3_54058438.jpg",
+    "image_source": "Nature"
+   },
+   {
+    "id": "presidentielle-2027-les-ecolos-se-rallient-massivement-a-mel",
+    "titre": "Présidentielle 2027 : les écolos se rallient massivement à Mélenchon, mais pas en totale sérénité",
+    "domaine": "politique-institutions",
+    "score": 81.0,
+    "medias": [
+     "BFM TV",
+     "Challenges",
+     "France Culture",
+     "L'Express",
+     "Le Monde",
+     "Libération",
+     "Public Sénat",
+     "RTS"
+    ],
+    "liens": [],
+    "extraits": [],
+    "contexte": "",
+    "recent": "2026-12-14T17:20:00+00:00",
+    "date": "2026-12-14",
+    "couverture": {
+     "etat": "file",
+     "date": null,
+     "titre": "Le ralliement des Écologistes à Mélenchon peut-il unir la gauche pour 2027 ?"
+    },
+    "note": 4,
+    "importance": "haute",
+    "une": false,
+    "titre_fr": "Présidentielle 2027 : les écologistes se rallient massivement à Mélenchon",
+    "en_clair": null,
+    "matiere_modele": "politique-institutions",
+    "incoherent": "L'article proposé traite du meeting de David Lisnard à Lyon et non du ralliement des écologistes à Jean-Luc Mélenchon.",
+    "theme_v": 3,
+    "theme": "Présidentielle 2027",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "entire-police-department-resigns-after-70-year-old-woman-is-",
+    "titre": "Entire police department resigns after 70-year-old woman is tasered",
+    "domaine": "international",
+    "score": 80.0,
+    "medias": [
+     "ABC Australie",
+     "Al Jazeera",
+     "BBC",
+     "Deutsche Welle",
+     "Euronews",
+     "New York Times",
+     "Straits Times",
+     "Wall Street Journal"
+    ],
+    "liens": [
+     {
+      "source": "BBC News",
+      "url": "https://www.bbc.co.uk/news/articles/cm5y15nqgyx4o?at_medium=RSS&at_campaign=rss",
+      "titre": "Town's entire police force resigns after 70-year-old woman tasered in traffic stop"
+     },
+     {
+      "source": "Al Jazeera",
+      "url": "https://www.aljazeera.com/video/newsfeed/2026/12/15/entire-police-department-resigns-after-70-year-old-woman-is-tasered?traffic_source=rss",
+      "titre": "Entire police department resigns after 70-year-old woman is tasered"
+     },
+     {
+      "source": "Straits Times",
+      "url": "https://www.straitstimes.com/world/united-states/citation-thrown-out-against-oklahoma-woman-shocked-3-times-by-taser-in-traffic-stop",
+      "titre": "Citation thrown out against 70-year-old US woman Tasered 3 times in traffic stop; police force quits"
+     }
+    ],
+    "extraits": [
+     "A tiny Oklahoma town is grappling with the fallout after an elderly woman was pepper-sprayed and tasered.",
+     "An entire Oklahoma police department has resigned after an officer pepper-sprayed and tasered a 70-year-old woman.",
+     "The woman was initially stopped for driving 64 kmh in a 40 kmh zone."
+    ],
+    "contexte": "",
+    "recent": "2026-12-15T03:37:37+00:00",
+    "date": "2026-12-15",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait"
+    },
+    "note": 1,
+    "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/3a22/live/00b1db90-f80f-11f1-b1fc-3d2ba3261f7b.jpg",
+    "image_source": "BBC News",
+    "importance": "haute",
+    "une": false,
+    "titre_fr": "Tout un commissariat démissionne après qu'une femme de 70 ans a été électrocutée au taser",
+    "en_clair": "L'ensemble des effectifs d'un commissariat de l'Oklahoma a démissionné après qu'une femme de 70 ans a été gazée et électrocutée au taser lors d'un contrôle routier.",
+    "matiere_modele": "politique-institutions",
+    "coherence": "be4bb9af7901",
+    "theme_v": 3,
+    "theme": "",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "etats-unis-la-justice-rejette-les-poursuites-contre-james-co",
+    "titre": "Etats-Unis : la justice rejette les poursuites contre James Comey, ex-directeur du FBI et bête noire de Donald Trump",
+    "domaine": "international",
+    "score": 80.0,
+    "medias": [
+     "Al Jazeera",
+     "Axios",
+     "France 24",
+     "Hindustan Times",
+     "Japan Times",
+     "Le Devoir",
+     "Le Figaro",
+     "Le Monde",
+     "New York Times",
+     "Straits Times"
+    ],
+    "liens": [
+     {
+      "source": "Al Jazeera",
+      "url": "https://www.aljazeera.com/news/2026/12/14/judge-tosses-trumps-classified-leak-case-against-ex-fbi-head-james-comey?traffic_source=rss",
+      "titre": "Judge tosses Trump’s classified leak case against ex-FBI head James Comey"
+     },
+     {
+      "source": "Japan Times",
+      "url": "https://www.japantimes.co.jp/news/2026/12/15/world/politics/judge-doj-leak-fbi-comey/",
+      "titre": "Judge tosses DOJ leak case against ex-FBI chief James Comey"
+     },
+     {
+      "source": "Straits Times",
+      "url": "https://www.straitstimes.com/world/united-states/us-judge-dismisses-case-against-trump-critic-james-comey",
+      "titre": "US judge dismisses case against Trump critic James Comey"
+     }
+    ],
+    "extraits": [
+     "Comey has denounced the case as an abuse of power, while Trump has pledged to refile the charges.",
+     "The ruling represents another blow to efforts to investigate and prosecute U.S. President Donald Trump's perceived political enemies.",
+     "This is the second failed attempt by the Trump Justice Department to bring Comey to trial."
+    ],
+    "contexte": "Un juge fédéral a rejeté lundi les charges contre l'ancien directeur du FBI James Comey, dans une affaire de fuite de documents classifiés remontant à 2016. Le juge a estimé que les procureurs avaient attendu trop longtemps pour engager les poursuites.",
+    "recent": "2026-12-15T08:51:19+05:30",
+    "date": "2026-12-15",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait"
+    },
+    "note": 4,
+    "image": "https://www.japantimes.co.jp/japantimes/uploads/images/2026/12/15/thumbs/400x400/579152.jpg",
+    "image_source": "Japan Times",
+    "importance": "haute",
+    "une": false,
+    "titre_fr": "La justice américaine rejette les poursuites contre l'ex-directeur du FBI James Comey",
+    "en_clair": "Un juge a annulé les poursuites pour fuite de documents classifiés intentées par Donald Trump contre James Comey. Cette décision affaiblit les efforts pour enquêter sur les opposants politiques du président.",
+    "matiere_modele": "international",
+    "coherence": "5f533a4a8551",
+    "theme_v": 3,
+    "theme": "Trump et États-Unis",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "un-seisme-de-magnitude-5-8-fait-au-moins-61-morts-dans-le-no",
+    "titre": "Un séisme de magnitude 5,8 fait au moins 61 morts dans le nord-ouest de la Chine",
+    "domaine": "sciences-environnement",
+    "score": 80.0,
+    "medias": [
+     "BBC",
+     "Euronews",
+     "France 24",
+     "Hindustan Times",
+     "Japan Times",
+     "La Libre",
+     "Le Monde",
+     "Libération",
+     "NPR",
+     "New York Times",
+     "RTE",
+     "The Globe and Mail",
+     "The Guardian",
+     "Washington Post"
+    ],
+    "liens": [
+     {
+      "source": "Euronews",
+      "url": "https://www.euronews.com/2026/12/14/powerful-58-magnitude-earthquake-kills-at-least-39-people-in-chinas-northwestern-gansu-pro",
+      "titre": "Powerful 5.8 magnitude earthquake kills at least 62 people in China's northwestern Gansu province"
+     }
+    ],
+    "extraits": [
+     "The United States Geological Survey put the magnitude of the quake, which also shook the Ningxia region, at 5.4 and the depth at 10 kilometres. China's Xinhua state news agency reported the magnitude as measuring 5.8."
+    ],
+    "contexte": "",
+    "recent": "2026-12-15T12:10:00+09:00",
+    "date": "2026-12-15",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait"
+    },
+    "note": 2,
+    "importance": "haute",
+    "une": false,
+    "titre_fr": "Un séisme de magnitude 5,8 fait au moins 61 morts dans le nord-ouest de la Chine",
+    "en_clair": "Un séisme de magnitude 5,8 a frappé le nord-ouest de la Chine, faisant au moins 61 morts. L'USGS a estimé la magnitude à 5,4 tandis que l'agence Xinhua l'a mesurée à 5,8.",
+    "matiere_modele": "international",
+    "coherence": "2466f108b4fa",
+    "doublon_de": "des-cameras-filment-la-violence-du-seisme-dans-le-nord-ouest",
+    "theme_v": 3,
+    "theme": "Asie",
+    "theme_origine": "modele",
+    "image": "https://images.euronews.com/articles/stories/10/03/29/73/1200x675_cmsv2_4ce4b66a-d401-548a-944c-e0b8ca5388d4-10032973.jpg",
+    "image_source": "Euronews"
+   },
+   {
+    "id": "promettant-la-fin-de-la-na-vete-les-eurodeputes-vont-plus-lo",
+    "titre": "Promettant la \"fin de la naïveté\", les eurodéputés vont plus loin que la Commission en proposant de limiter l'accès des pays partenaires à la \"préférence européenne\"",
+    "domaine": "international",
+    "score": 79.7,
+    "medias": [
+     "BFM",
+     "Phys.org",
+     "Ploum.net",
+     "Project Syndicate"
+    ],
+    "liens": [
+     {
+      "source": "BFM",
+      "url": "https://www.bfmtv.com/economie/economie-social/union-europeenne/promettant-la-fin-de-la-naivete-les-eurodeputes-vont-plus-loin-que-la-commission-en-proposant-de-limiter-l-acces-des-pays-partenaires-a-la-preference-europeenne_AD-202612140813.html",
+      "titre": "Promettant la \"fin de la naïveté\", les eurodéputés vont plus loin que la Commission en proposant de limiter l'accès des pays partenaires à la \"préférence européenne\""
+     }
+    ],
+    "extraits": [
+     "Selon le compromis trouvé par les députés, le dispositif serait strictement réservé à l'UE, plus les quatre pays de l'Association européenne de libre-échange (dont la Norvège et la Suisse), ainsi que le Royaume-Uni, auxq"
+    ],
+    "contexte": "Les eurodéputés ont trouvé un compromis qui va plus loin que la Commission sur la « préférence européenne », en promettant la « fin de la naïveté ».",
+    "recent": "2026-12-14T15:20:06-05:00",
+    "date": "2026-12-14",
+    "couverture": {
+     "etat": "non",
+     "raison": "stock"
+    },
+    "note": 3,
+    "image": "https://io-fsly-bfmtv.cdn.nextradiotv.com/J_7P4uOLuJwXutSxpMcFdYznEy0=/2x48:898x552/800x0/images/1256827.jpg",
+    "image_source": "BFM",
+    "importance": "normale",
+    "une": false,
+    "titre_fr": "Les eurodéputés veulent limiter l'accès à la préférence européenne",
+    "en_clair": "Les députés européens proposent de restreindre le dispositif de préférence européenne aux seuls pays de l'UE et à quelques partenaires proches. Cette mesure vise à protéger les intérêts européens face aux pays tiers.",
+    "matiere_modele": "politique-institutions",
+    "coherence": "41cda0232815",
+    "theme_v": 3,
+    "theme": "",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "noel-nos-idees-de-cadeaux-de-derniere-minute-pour-faire-plai",
+    "titre": "Noël : nos idées de cadeaux de dernière minute pour faire plaisir à ses proches avec élégance et originalité",
+    "domaine": "culture-divertissement",
+    "score": 79.2,
+    "medias": [
+     "Allociné",
+     "Challenges",
+     "Le Monde",
+     "The Conversation"
+    ],
+    "liens": [
+     {
+      "source": "Le Monde",
+      "url": "https://www.lemonde.fr/sciences/article/2026/12/10/douze-idees-de-cadeaux-de-noel-scientifiques-a-offrir-ou-a-s-offrir_6820384_1650684.html",
+      "titre": "Douze idées de cadeaux de Noël scientifiques à offrir ou à s’offrir"
+     }
+    ],
+    "extraits": [
+     "Jouer à Marie Curie ou au cryptographe, créer sa propre sphère armillaire, obtenir un pixel de l’espace ou encore fabriquer un microscope : vous devriez trouver votre bonheur dans la liste proposée par les journalistes d"
+    ],
+    "contexte": "",
+    "recent": "2026-12-14T18:05:36+01:00",
+    "date": "2026-12-14",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait"
+    },
+    "note": 1,
+    "image": "https://img.lemde.fr/2026/12/07/576/0/4608/2304/644/322/60/0/fbef515_upload-1-am4zclrpgws7-components-in-wingspan-board-game.jpg",
+    "image_source": "Le Monde",
+    "importance": "normale",
+    "une": false,
+    "domaine_revu": true,
+    "titre_fr": "Idées de cadeaux de dernière minute pour Noël",
+    "en_clair": "Des suggestions de cadeaux de Noël sont proposées pour faire plaisir avec élégance et originalité. Ces idées aident les lecteurs à trouver des présents adaptés aux goûts de leurs proches.",
+    "matiere_modele": "culture-divertissement",
+    "coherence": "910cba2ee120",
+    "theme_v": 3,
+    "theme": "",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "what-spain-s-political-shift-means-for-vox-and-europe-s-far-",
+    "titre": "What Spain’s political shift means for Vox and Europe’s far-right axis",
+    "domaine": "international",
+    "score": 78.2,
+    "medias": [
+     "Asia Times",
+     "The Conversation",
+     "Wall Street Journal",
+     "War on the Rocks"
+    ],
+    "liens": [
+     {
+      "source": "The Conversation Europe",
+      "url": "https://theconversation.com/what-spains-political-shift-means-for-vox-and-europes-far-right-axis-297901",
+      "titre": "What Spain’s political shift means for Vox and Europe’s far-right axis"
+     }
+    ],
+    "extraits": [
+     "A political scientist looks at what Spain’s conservative victory signals both at home and within the scheme of Europe’s broader nationalist movement.",
+     "Giorgia Meloni and Marine Le Pen have long had a tense relationship. A rapprochement between the two could shape Europe’s political future."
+    ],
+    "contexte": "Une victoire conservatrice a eu lieu en Espagne, dont The Conversation analyse les conséquences pour Vox et l'axe des droites radicales en Europe.",
+    "recent": "2026-12-13T00:00:00+00:00",
+    "date": "2026-12-13",
+    "couverture": {
+     "etat": "non",
+     "raison": "stock"
+    },
+    "note": 3,
+    "importance": "normale",
+    "une": false,
+    "titre_fr": "Ce que le virage politique espagnol signifie pour Vox et l'extrême droite européenne",
+    "en_clair": "La victoire conservatrice en Espagne a des implications pour le parti Vox et le mouvement nationaliste européen. Ce changement politique pourrait influencer les alliances entre les partis d'extrême droite sur le continent.",
+    "matiere_modele": "international",
+    "coherence": "bcad395d1afd",
+    "climat": {
+     "sens": "off",
+     "facteur": "extreme droite",
+     "importance": 16
+    },
+    "theme_v": 3,
+    "theme": "Extrême droite en Europe",
+    "theme_origine": "modele",
+    "image": "https://images.theconversation.com/files/775069/original/file-20261130-62-w3ga3d.jpg?ixlib=rb-4.1.1&rect=0%2C371%2C4000%2C2000&q=45&auto=format&w=1356&h=668&fit=crop",
+    "image_source": "The Conversation Europe"
+   },
+   {
+    "id": "myanmar-les-cultures-d-opium-explosent-sur-fond-de-guerre",
+    "titre": "Myanmar : les cultures d’opium explosent sur fond de guerre",
+    "domaine": "international",
+    "score": 78.2,
+    "medias": [
+     "Nations unies",
+     "Nature",
+     "Science",
+     "The Diplomat"
+    ],
+    "liens": [
+     {
+      "source": "Nations unies (fr)",
+      "url": "https://news.un.org/feed/view/fr/story/2026/12/1159989",
+      "titre": "Myanmar : les cultures d’opium explosent sur fond de guerre"
+     },
+     {
+      "source": "Nations unies (en)",
+      "url": "https://news.un.org/feed/view/en/story/2026/12/1168973",
+      "titre": "Myanmar: Families turn to opium cultivation as poverty and displacement deepen"
+     },
+     {
+      "source": "The Diplomat",
+      "url": "https://thediplomat.com/2026/12/opium-poppy-cultivation-in-myanmar-surges-to-21-year-high-un-says/",
+      "titre": "Opium Poppy Cultivation in Myanmar Surges to 21-Year High, UN Says"
+     }
+    ],
+    "extraits": [
+     "Les cultures de pavot à opium ont progressé de 9 % en un an au Myanmar, atteignant 58.100 hectares en 2026, leur plus haut niveau depuis 2003. Selon un rapport des Nations Unies, l’intensification du conflit et les dépla",
+     "Opium poppy cultivation in Myanmar rose by nine per cent to 58,100 hectares in 2026. Cultivation in northern Shan State increased by 48 per cent. Buying food is the main reason farmers give for growing opium.",
+     "The UNODC again highlighted the impact of the 2021 coup, which has inflamed Myanmar’s conflicts and pushed increasing numbers of farmers into the opiate economy."
+    ],
+    "contexte": "Selon un rapport des Nations unies, les cultures de pavot à opium ont progressé de 9 % en un an au Myanmar, atteignant 58 100 hectares en 2026, leur plus haut niveau depuis 2003. La culture a augmenté de 48 % dans l'État du Shan Nord.",
+    "recent": "2026-12-11T10:57:00+09:00",
+    "date": "2026-12-11",
+    "couverture": {
+     "etat": "non",
+     "raison": "stock"
+    },
+    "note": 3,
+    "image": "https://global.unitednations.entermediadb.net/assets/mediadb/services/module/asset/downloads/preset/Libraries/Production%20Library/12-12-2023-UNODC-opium-poppy.jpg/image560x340cropped.jpg",
+    "image_source": "Nations unies (fr)",
+    "importance": "normale",
+    "une": false,
+    "titre_fr": "Les cultures d'opium explosent au Myanmar sur fond de guerre",
+    "en_clair": "La culture du pavot à opium a augmenté de 9 % en un an au Myanmar, atteignant son plus haut niveau depuis 2003. L'intensification du conflit pousse les agriculteurs à se tourner vers cette culture pour survivre.",
+    "matiere_modele": "international",
+    "coherence": "6242e5357fb5",
+    "climat": {
+     "sens": "off",
+     "facteur": "guerre, conflit",
+     "importance": 16
+    },
+    "theme_v": 3,
+    "theme": "Asie",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "paris-un-policier-blesse-dans-une-fusillade-en-plein-paris-l",
+    "titre": "Paris : Un policier blessé dans une fusillade en plein Paris, le tireur s’est suicidé",
+    "domaine": "politique-institutions",
+    "score": 77.5,
+    "medias": [
+     "20 Minutes",
+     "BFM TV",
+     "Business Insider",
+     "Engadget",
+     "Frandroid",
+     "La Libre",
+     "Le Monde",
+     "Ouest-France",
+     "TechCrunch",
+     "The Verge"
+    ],
+    "liens": [
+     {
+      "source": "Le Monde",
+      "url": "https://www.lemonde.fr/societe/article/2026/12/14/policier-blesse-par-balles-a-paris-le-tireur-presume-retourne-l-arme-contre-lui_6821631_3224.html",
+      "titre": "Policier blessé par balles à Paris, le tireur s’est suicidé"
+     },
+     {
+      "source": "20 Minutes",
+      "url": "https://www.20minutes.fr/faits_divers/faits-divers-paris/4270084-20261215-paris-policier-blesse-fusillade-plein-paris-tireur-suicide?at_medium=display&at_campaign=149",
+      "titre": "Paris : Un policier blessé dans une fusillade en plein Paris, le tireur s’est suicidé"
+     },
+     {
+      "source": "Ouest-France",
+      "url": "https://www.ouest-france.fr/ile-de-france/paris-75000/paris-un-homme-se-suicide-dans-son-vehicule-apres-avoir-menace-sa-compagne-et-tire-sur-un-policier-34260c16-f80b-11f1-a42a-9e0dd52ecb90?utm_source=fluxpublicactu&utm_medium=fluxrss&utm_campaign=banquedecontenu",
+      "titre": "Paris. Un homme se suicide dans son véhicule, après avoir menacé sa compagne et tiré sur un policier"
+     }
+    ],
+    "extraits": [
+     "L’enquête privilégie la piste d’un différend conjugal, écartant pour l’instant toute motivation terroriste.",
+     "Un policier a été blessé par balle ce lundi soir dans le 10e arrondissement de Paris. Le tireur, qui aurait voulu tuer avec sa compagne avant les faits, s’est suicidé dans sa voiture",
+     "Un homme a mis fin à ses jours dans le Xe arrondissement de Paris, après avoir menacé de tuer sa femme et avoir pris pour cible les policiers qui tentaient d’intervenir."
+    ],
+    "contexte": "",
+    "recent": "2026-12-14T23:02:04+00:00",
+    "date": "2026-12-15",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait"
+    },
+    "note": 1,
+    "image": "https://img.lemde.fr/2026/12/14/423/0/5080/2540/644/322/60/0/d0b74f8_ftp-1-7k2ly71wwwpl-afp-e2hy8j6.jpg",
+    "image_source": "Le Monde",
+    "importance": "normale",
+    "une": false,
+    "titre_fr": "Un policier blessé par balle à Paris, le tireur s'est suicidé",
+    "en_clair": "Un homme a tiré sur un policier avant de se suicider dans le 10e arrondissement de Paris. L'enquête privilégie la piste d'un différend conjugal et écarte une motivation terroriste.",
+    "matiere_modele": "politique-institutions",
+    "coherence": "6e5d8252209b",
+    "theme_v": 3,
+    "theme": "",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "instagram-whatsapp-et-facebook-ont-plante-ce-matin-ce-que-l-",
+    "titre": "Instagram, WhatsApp et Facebook ont planté ce matin, ce que l’on sait de la panne de Meta",
+    "domaine": "tech-numerique",
+    "score": 77.5,
+    "medias": [
+     "01net",
+     "20 Minutes",
+     "BBC",
+     "Euronews",
+     "Journal du Geek",
+     "Le Monde",
+     "Libération",
+     "The Guardian"
+    ],
+    "liens": [],
+    "extraits": [],
+    "contexte": "",
+    "recent": "2026-12-14T19:09:39+01:00",
+    "date": "2026-12-14",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait"
+    },
+    "note": 1,
+    "importance": "normale",
+    "une": false,
+    "theme_v": 3,
+    "theme": "Réseaux sociaux",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "candidature-de-lana-nusseibeh-a-l-onu-le-conseil-de-securite",
+    "titre": "Candidature de Lana Nusseibeh à l’ONU : « Le Conseil de sécurité est à nouveau sur le point de trahir les femmes soudanaises »",
+    "domaine": "international",
+    "score": 77.5,
+    "medias": [
+     "El País",
+     "Le Monde",
+     "The Guardian"
+    ],
+    "liens": [
+     {
+      "source": "Le Monde",
+      "url": "https://www.lemonde.fr/idees/article/2026/12/14/candidature-de-lana-nusseibeh-a-l-onu-le-conseil-de-securite-est-a-nouveau-sur-le-point-de-trahir-les-femmes-soudanaises_6821615_3232.html",
+      "titre": "Candidature de Lana Nusseibeh à l’ONU : « Le Conseil de sécurité est à nouveau sur le point de trahir les femmes soudanaises »"
+     }
+    ],
+    "extraits": [
+     "L’activiste soudanaise Mayada Adil s’insurge, dans une tribune au « Monde », contre le profil de la candidate émiratie en raison de l’implication d’Abou Dhabi dans la guerre au Soudan, et dénonce le double discours de la"
+    ],
+    "contexte": "",
+    "recent": "2026-12-14T19:00:08+01:00",
+    "date": "2026-12-14",
+    "couverture": {
+     "etat": "non",
+     "raison": "stock"
+    },
+    "note": 3,
+    "image": "https://img.lemde.fr/2026/02/25/125/0/1500/750/644/322/60/0/3203262_upload-1-5au9xz3hmb61-frame-1402.jpg",
+    "image_source": "Le Monde",
+    "importance": "normale",
+    "une": false,
+    "titre_fr": "La candidature de Lana Nusseibeh à l'ONU critiquée pour son impact sur les femmes soudanaises",
+    "en_clair": "Une activiste soudanaise dénonce la candidature de Lana Nusseibeh à l'ONU en raison de l'implication des Émirats dans la guerre au Soudan. Cette controverse met en lumière le double discours des membres du Conseil de sécurité.",
+    "matiere_modele": "international",
+    "coherence": "a9a6f98cc02a",
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "importance": 12
+    },
+    "theme_v": 3,
+    "theme": "",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "to-end-the-iran-war-congress-needs-to-cut-funding-for-trump-",
+    "titre": "To End the Iran War, Congress Needs to Cut Funding for Trump’s Blockade",
+    "domaine": "international",
+    "score": 77.2,
+    "medias": [
+     "Asia Times",
+     "Foreign Affairs",
+     "Foreign Policy",
+     "Haaretz"
+    ],
+    "liens": [
+     {
+      "source": "Foreign Policy",
+      "url": "https://foreignpolicy.com/2026/12/10/iran-war-congress-trump-blockade/",
+      "titre": "To End the Iran War, Congress Needs to Cut Funding for Trump’s Blockade"
+     }
+    ],
+    "extraits": [
+     "An imperfect peace is better than the risk of near-certain escalation."
+    ],
+    "contexte": "Un paquet budgétaire gouvernemental a été signé sans aucune restriction sur la guerre menée contre l'Iran. Le président Trump a menacé, le dimanche suivant, de lancer une nouvelle offensive contre l'Iran.",
+    "recent": "2026-12-14T17:42:13+02:00",
+    "date": "2026-12-14",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait"
+    },
+    "note": 4,
+    "image": "https://foreignpolicy.com/wp-content/uploads/2026/12/iran-war-congress-trump-blockade-2271031669-e1796930455255.jpg",
+    "image_source": "Foreign Policy",
+    "importance": "haute",
+    "une": false,
+    "titre_fr": "Pour mettre fin à la guerre en Iran, le Congrès doit couper les fonds du blocus de Trump",
+    "en_clair": "Une analyse suggère que le Congrès américain doit cesser de financer le blocus de Trump contre l'Iran pour éviter une escalade. Une paix imparfaite est préférable au risque d'une guerre certaine.",
+    "matiere_modele": "international",
+    "coherence": "03993bac9a94",
+    "climat_ia": true,
+    "climat": {
+     "sens": "on",
+     "facteur": "avis du modèle",
+     "importance": 16
+    },
+    "theme_v": 3,
+    "theme": "Trump et États-Unis",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "le-canada-et-l-inde-signent-un-accord-de-libre-echange-histo",
+    "titre": "Le Canada et l’Inde signent un accord de libre-échange « historique »",
+    "domaine": "economie-entreprises",
+    "score": 73.0,
+    "medias": [
+     "Axios",
+     "BBC",
+     "Haaretz",
+     "Japan Times",
+     "Journal du Geek",
+     "La Libre",
+     "La Tribune",
+     "Le Monde",
+     "NDTV",
+     "RTS",
+     "Straits Times",
+     "The Guardian"
+    ],
+    "liens": [],
+    "extraits": [],
+    "contexte": "",
+    "recent": "2026-12-15T11:56:00+09:00",
+    "date": "2026-12-15",
+    "couverture": {
+     "etat": "non",
+     "raison": "stock"
+    },
+    "note": 2,
+    "importance": "normale",
+    "une": false,
+    "titre_fr": "Le Canada et l'Inde signent un accord de libre-échange « historique »",
+    "en_clair": null,
+    "matiere_modele": "economie-entreprises",
+    "incoherent": "Les articles proposés portent sur la nomination du premier ambassadeur du Maroc en Israël, alors que le titre concerne un accord de libre-échange entre le Canada et l'Inde.",
+    "theme_v": 3,
+    "theme": "Asie",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "this-is-the-math-problem-that-has-the-nsa-and-ai-start-ups-w",
+    "titre": "This is the math problem that has the NSA and AI start-ups worried",
+    "domaine": "sciences-environnement",
+    "score": 72.5,
+    "medias": [
+     "New York Times",
+     "Phys.org",
+     "Scientific American"
+    ],
+    "liens": [
+     {
+      "source": "Scientific American",
+      "url": "https://www.scientificamerican.com/article/how-elliptic-curve-cryptography-works-and-why-ai-could-break-it/",
+      "titre": "This is the math problem that has the NSA and AI start-ups worried"
+     }
+    ],
+    "extraits": [
+     "The NSA is urging developers to adopt quantum-resistant encryption. But the more immediate threat is AI"
+    ],
+    "contexte": "La NSA exhorte les développeurs à adopter un chiffrement résistant aux ordinateurs quantiques. Scientific American souligne que la menace la plus immédiate n'est pas quantique mais liée à l'IA.",
+    "recent": "2026-12-14T22:40:04-05:00",
+    "date": "2026-12-15",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait"
+    },
+    "note": 3,
+    "importance": "normale",
+    "une": false,
+    "titre_fr": "Un problème mathématique inquiète la NSA et les start-up d'IA",
+    "en_clair": "La NSA pousse les développeurs à adopter un chiffrement résistant aux ordinateurs quantiques. L'enjeu est que l'IA représente une menace plus immédiate pour la sécurité des données.",
+    "matiere_modele": "tech-numerique",
+    "coherence": "fae35c290238",
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "importance": 12
+    },
+    "theme_v": 3,
+    "theme": "Cybersécurité",
+    "theme_origine": "modele",
+    "image": "https://static.scientificamerican.com/dam/asset/597bfe92-e45b-4e9f-90c8-ed25ac4d99cb/parabola_graphic_d2_TEXT.png?m=1796912059.262&w=1200",
+    "image_source": "Scientific American"
+   },
+   {
+    "id": "germany-and-the-afd-when-the-firewall-collapses",
+    "titre": "Germany and the AfD: When the firewall collapses",
+    "domaine": "international",
+    "score": 59.2,
+    "medias": [
+     "The Interpreter"
+    ],
+    "liens": [
+     {
+      "source": "The Interpreter (Lowy)",
+      "url": "https://www.lowyinstitute.org/the-interpreter/germany-and-the-afd-when-the-firewall-collapses",
+      "titre": "Germany and the AfD: When the firewall collapses"
+     }
+    ],
+    "extraits": [
+     "Saxony-Anhalt shows the far right can now win power in Germany, with lessons to be absorbed the world over."
+    ],
+    "contexte": "",
+    "recent": "2026-12-15T13:00:00+11:00",
+    "date": "2026-12-15",
+    "couverture": {
+     "etat": "non",
+     "raison": "stock"
+    },
+    "note": 3,
+    "image": "https://cdn.sanity.io/images/5dcouzig/production/ff185008645201b08af8d207cc7ddc8f2a43dcc4-5511x3674.jpg?rect=0,391,5511,2893&w=1200&h=630&fm=webp&q=85&fit=crop",
+    "image_source": "The Interpreter (Lowy)",
+    "importance": "normale",
+    "une": false,
+    "titre_fr": "Allemagne : le « mur de feu » contre l'extrême droite s'effondre",
+    "en_clair": "En Saxe-Anhalt, l'extrême droite peut désormais accéder au pouvoir en Allemagne. Cela montre que la barrière politique qui l'en empêchait jusqu'ici est en train de céder.",
+    "matiere_modele": "politique-institutions",
+    "coherence": "70c9d5f6241b",
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "importance": 4
+    },
+    "theme_v": 3,
+    "theme": "Extrême droite en Europe",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "en-direct-guerre-en-ukraine-la-russie-et-l-ukraine-confirment-des-cessez-le-feu-",
+    "titre": "EN DIRECT, guerre en Ukraine : La Russie et l’Ukraine confirment des cessez-le-feu pendant les fêtes",
+    "domaine": "international",
+    "score": 0.0,
+    "medias": [],
+    "liens": [],
+    "recent": "",
+    "date": "2026-12-15",
+    "couverture": {
+     "etat": "traite",
+     "date": "2026-11-09",
+     "titre": "Ukraine : la guerre des raffineries peut-elle faire basculer le conflit ?"
+    },
+    "importance": "normale",
+    "une": false,
+    "titre_fr": "La Russie et l'Ukraine confirment des cessez-le-feu pendant les fêtes",
+    "en_clair": "La Russie et l'Ukraine ont confirmé des cessez-le-feu pendant les fêtes.",
+    "matiere_modele": "international",
+    "coherence": "56408678353a",
+    "doublon_de": "russia-confirms-ceasefire-for-christmas-new-year-holidays",
+    "theme_v": 3,
+    "theme": "Ukraine et Russie",
+    "theme_origine": "modele"
+   }
+  ],
   "2026-12-14": [
    {
     "id": "bruxelles-laisse-la-voie-libre-a-la-france-pour-interdire-le",
@@ -113,15 +1534,15 @@
     "en_clair": "La Commission européenne a donné son feu vert à la France pour interdire les réseaux sociaux aux moins de 15 ans. Cela signifie que le projet de loi français peut désormais être appliqué sans attendre un moratoire européen.",
     "matiere_modele": "politique-institutions",
     "coherence": "e2b6e05a4bd4",
-    "climat_ia": true,
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
      "importance": 56
     },
     "theme_v": 3,
-    "theme": "Régulation des réseaux sociaux",
-    "theme_origine": "modele"
+    "theme": "Réseaux sociaux",
+    "theme_origine": "modele",
+    "climat_ia": true
    },
    {
     "id": "ce-que-l-on-sait-de-la-deflagration-meurtriere-dans-une-usin",
@@ -184,7 +1605,7 @@
     "coherence": "6972a7de32ce",
     "doublon_de": "une-violente-deflagration-dans-une-usine-d-explosifs-en-serb",
     "theme_v": 3,
-    "theme": "Explosion en Serbie",
+    "theme": "",
     "theme_origine": "modele"
    },
    {
@@ -233,7 +1654,6 @@
     "en_clair": "La secrétaire nationale des Ecologistes a déclaré qu'il n'y a plus le droit à l'erreur sur la question de l'antisémitisme. Jean-Luc Mélenchon a répondu que l'erreur est humaine.",
     "matiere_modele": "politique-institutions",
     "coherence": "6f2b6c140e90",
-    "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
@@ -241,7 +1661,8 @@
     },
     "theme_v": 3,
     "theme": "",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "climat_ia": true
    },
    {
     "id": "la-solidarite-s-organise-en-serbie-toujours-sous-le-choc-de-",
@@ -296,7 +1717,7 @@
     "coherence": "ac3b2b1ced2c",
     "doublon_de": "une-violente-deflagration-dans-une-usine-d-explosifs-en-serb",
     "theme_v": 3,
-    "theme": "Explosion en Serbie",
+    "theme": "",
     "theme_origine": "modele"
    },
    {
@@ -362,7 +1783,6 @@
     "en_clair": "Le nouveau gouvernement israélien a approuvé la création d'une commission d'enquête d'État sur les attaques du 7 octobre 2023. C'est la première fois qu'Israël enquêtera officiellement sur les défaillances des autorités lors de cette attaque.",
     "matiere_modele": "international",
     "coherence": "7caac9b4777e",
-    "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
@@ -370,7 +1790,8 @@
     },
     "theme_v": 3,
     "theme": "Proche-Orient",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "climat_ia": true
    },
    {
     "id": "israel-a-gaza-les-palestiniens-prudents-apres-l-arrivee-au-p",
@@ -412,7 +1833,6 @@
     "en_clair": "Les Palestiniens de Gaza se montrent prudents après l'arrivée au pouvoir du nouveau Premier ministre israélien Gadi Eisenkot. Ce dernier a promis que le Hamas serait détruit ou désarmé d'ici un an et demi.",
     "matiere_modele": "international",
     "coherence": "7092b45f988e",
-    "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
@@ -422,7 +1842,8 @@
     "theme": "Proche-Orient",
     "theme_origine": "modele",
     "image": "https://www.franceinfo.fr/pictures/o1ePzw1JNGojMjgUCtLkja3bnIs/0x54:1200x729/1500x843/2026/12/14/6b1fbc359cbe5549907539.jpg",
-    "image_source": "France Info"
+    "image_source": "France Info",
+    "climat_ia": true
    },
    {
     "id": "le-navigateur-kevin-escoffier-condamne-a-deux-ans-de-prison-",
@@ -466,7 +1887,7 @@
    },
    {
     "id": "des-cameras-filment-la-violence-du-seisme-dans-le-nord-ouest",
-    "titre": "Des caméras filment la violence du séisme dans le nord-ouest de la Chine",
+    "titre": "Un séisme de magnitude 5,8 fait au moins 61 morts dans le nord-ouest de la Chine",
     "domaine": "international",
     "score": 80.0,
     "medias": [
@@ -479,6 +1900,7 @@
      "France 24",
      "France Info",
      "Hindustan Times",
+     "Japan Times",
      "La Libre",
      "Le Devoir",
      "Le Monde",
@@ -515,8 +1937,8 @@
      "The 5.4-magnitude quake struck in Gansu province, injuring at least 120. Rescuers searched for survivors in freezing temperatures, according to state media."
     ],
     "contexte": "",
-    "recent": "2026-12-14T15:03:43+00:00",
-    "date": "2026-12-14",
+    "recent": "2026-12-15T12:10:00+09:00",
+    "date": "2026-12-15",
     "couverture": {
      "etat": "non",
      "raison": "stock"
@@ -526,19 +1948,19 @@
     "image_source": "New York Times",
     "importance": "haute",
     "une": false,
-    "titre_fr": "Un séisme dans le nord-ouest de la Chine fait au moins 62 morts",
-    "en_clair": "Un séisme de magnitude 5,4 a frappé la province chinoise du Gansu, tuant au moins 62 personnes et en blessant plus de 120. Les secours recherchent des survivants dans des conditions glaciales.",
+    "titre_fr": "Un séisme de magnitude 5,8 fait au moins 61 morts dans le nord-ouest de la Chine",
+    "en_clair": "Un séisme de magnitude 5,8 a frappé le nord-ouest de la Chine, faisant au moins 61 morts. L'USGS a estimé la magnitude à 5,4 tandis que l'agence Xinhua l'a mesurée à 5,8.",
     "matiere_modele": "international",
     "coherence": "9104f4086360",
-    "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
-     "importance": 84
+     "importance": 88
     },
     "theme_v": 3,
     "theme": "Climat et météo",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "climat_ia": true
    },
    {
     "id": "david-lisnard-chouchou-d-extreme-droite-prefere-de-la-tele",
@@ -583,7 +2005,6 @@
     "en_clair": "David Lisnard, maire de Cannes, est présenté comme le chouchou de l'extrême droite à la télévision. Il se présente pourtant comme le meilleur antidote aux extrêmes.",
     "matiere_modele": "politique-institutions",
     "coherence": "6831a30cb616",
-    "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
@@ -591,7 +2012,8 @@
     },
     "theme_v": 3,
     "theme": "Présidentielle 2027",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "climat_ia": true
    },
    {
     "id": "india-us-likely-to-sign-trade-deal-on-monday-afternoon-ani-r",
@@ -633,7 +2055,6 @@
     "en_clair": "L'Inde et les États-Unis devraient signer un accord commercial lundi après-midi, selon l'agence ANI. Le Premier ministre indien Narendra Modi doit rencontrer Donald Trump en marge du sommet du G20.",
     "matiere_modele": "economie-entreprises",
     "coherence": "fb8170db06e2",
-    "climat_ia": true,
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
@@ -643,7 +2064,8 @@
     "theme": "Trump et États-Unis",
     "theme_origine": "modele",
     "image": "https://th-i.thgim.com/public/incoming/oebyvp/article71812682.ece/alternates/LANDSCAPE_1200/2026-11-17T113925Z_146504484_RC2NPOA6LQ3H_RTRMADP_3_ASEAN-SUMMIT-TRUMP.JPG",
-    "image_source": "The Hindu"
+    "image_source": "The Hindu",
+    "climat_ia": true
    },
    {
     "id": "trump-s-g20-arrives-with-notable-absences-and-low-expectatio",
@@ -692,7 +2114,6 @@
     "en_clair": "Le sommet du G20 en Floride s'ouvre avec l'absence de plusieurs dirigeants, dont le prince héritier saoudien et le président russe. Les attentes sont faibles en raison des tensions et des absences.",
     "matiere_modele": "international",
     "coherence": "555120153ffe",
-    "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
@@ -700,7 +2121,8 @@
     },
     "theme_v": 3,
     "theme": "Trump et États-Unis",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "climat_ia": true
    },
    {
     "id": "omar-sy-l-acteur-condamne-a-1-000-euros-d-amende-pour-outrag",
@@ -747,7 +2169,6 @@
     "en_clair": "L'acteur Omar Sy a été condamné à 1 000 euros d'amende pour outrage envers un contrôleur SNCF. Il a en revanche été relaxé des faits de menaces et de violences.",
     "matiere_modele": "culture-divertissement",
     "coherence": "15d9000cff86",
-    "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
@@ -755,7 +2176,8 @@
     },
     "theme_v": 3,
     "theme": "Cinéma et séries",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "climat_ia": true
    },
    {
     "id": "donald-trump-revient-a-la-charge-contre-lisa-cook-la-respons",
@@ -794,7 +2216,6 @@
     "en_clair": "Une commission créée spécialement par Donald Trump auditionne Lisa Cook, qui ne compte pas y participer selon son avocat.",
     "matiere_modele": "politique-institutions",
     "coherence": "b313d236ab32",
-    "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
@@ -802,7 +2223,8 @@
     },
     "theme_v": 3,
     "theme": "Trump et États-Unis",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "climat_ia": true
    },
    {
     "id": "quel-est-l-impact-ecologique-des-data-centers-comprendre-en-",
@@ -840,7 +2262,6 @@
     "en_clair": "La France compte 343 centres de données et prévoit d'en construire 82 nouveaux. Ces infrastructures posent la question de leur consommation énergétique et de leur empreinte environnementale.",
     "matiere_modele": "sciences-environnement",
     "coherence": "d82b64632c09",
-    "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
@@ -848,7 +2269,8 @@
     },
     "theme_v": 3,
     "theme": "Intelligence artificielle",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "climat_ia": true
    },
    {
     "id": "les-pronos-hippiques-du-mardi-15-decembre-2026",
@@ -886,7 +2308,6 @@
     "en_clair": "Le Quinté+ du mardi 15 décembre se court sur l'hippodrome de Pau dans la discipline de l'obstacle. Des pronostics sont proposés pour cette course.",
     "matiere_modele": "sport",
     "coherence": "1be594c064e5",
-    "climat_ia": true,
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
@@ -896,7 +2317,8 @@
     "theme": "Autres sports",
     "theme_origine": "modele",
     "image": "https://io-fsly-bfmtv.cdn.nextradiotv.com/xYZUrSL_cwUSKDO9fJMe3LOgx3g=/4x51:468x312/images/Les-pronos-hippiques-du-11-novembre-2026-2381705.jpg",
-    "image_source": "RMC Sport"
+    "image_source": "RMC Sport",
+    "climat_ia": true
    },
    {
     "id": "a-year-on-from-bondi-shooting-a-divided-australia-looks-for-",
@@ -945,12 +2367,12 @@
     "importance": "normale",
     "une": false,
     "coherence": "4f4cd7447815",
-    "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
      "importance": 20
-    }
+    },
+    "climat_ia": true
    },
    {
     "id": "le-royaume-uni-accuse-la-russie-d-une-cyberattaque-ayant-vis",
@@ -1012,7 +2434,6 @@
     "en_clair": "Londres accuse les services de sécurité russes d'avoir mené une cyberattaque contre son secteur énergétique en juin. Le Kremlin a démenti, mais le Royaume-Uni met en garde contre d'éventuelles attaques plus intenses.",
     "matiere_modele": "international",
     "coherence": "a162c5242d1d",
-    "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
@@ -1020,7 +2441,8 @@
     },
     "theme_v": 3,
     "theme": "Ukraine et Russie",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "climat_ia": true
    },
    {
     "id": "trump-is-preparing-to-host-new-israeli-leader-at-mar-a-lago-",
@@ -1068,7 +2490,6 @@
     "en_clair": "Donald Trump va rencontrer le nouveau Premier ministre israélien Gadi Eisenkot à Mar-a-Lago la semaine prochaine. Il s'agit de la première rencontre entre les deux hommes depuis la formation du gouvernement israélien.",
     "matiere_modele": "international",
     "coherence": "b898ab43d4c8",
-    "climat_ia": true,
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
@@ -1076,7 +2497,8 @@
     },
     "theme_v": 3,
     "theme": "Trump et États-Unis",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "climat_ia": true
    },
    {
     "id": "david-lisnard-veut-reduire-la-depense-publique-de-200-millia",
@@ -1126,7 +2548,6 @@
     "en_clair": "Le candidat Nouvelle Energie David Lisnard propose de réduire la dépense publique de 200 milliards d'euros par an. Cette annonce, reprise par l'économiste Gabriel Zucman, suscite des débats sur les économies possibles.",
     "matiere_modele": "politique-institutions",
     "coherence": "c6503aee20b0",
-    "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
@@ -1134,7 +2555,8 @@
     },
     "theme_v": 3,
     "theme": "Budget de la France",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "climat_ia": true
    },
    {
     "id": "l-ue-impose-des-sanctions-a-l-iran-en-reponse-aux-cyberattaq",
@@ -1176,15 +2598,15 @@
     "en_clair": "L'Union européenne a sanctionné trois individus et une entité iraniens après des cyberattaques ayant ciblé des réfrigérateurs en France. Le ministre français des Affaires étrangères s'est félicité de ces mesures.",
     "matiere_modele": "international",
     "coherence": "19b71b17eb42",
-    "climat_ia": true,
     "climat": {
-     "sens": "off",
+     "sens": "on",
      "facteur": "avis du modèle",
      "importance": 24
     },
     "theme_v": 3,
     "theme": "Proche-Orient",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "climat_ia": true
    },
    {
     "id": "journal-de-18h-emission-du-lundi-14-decembre-2026",
@@ -1221,7 +2643,6 @@
     "en_clair": "Le journal de 18h présente les derniers développements de l'actualité en Europe et dans le monde. Il couvre la politique, l'économie, la culture et le divertissement.",
     "matiere_modele": "culture-divertissement",
     "coherence": "63ee5cff93cc",
-    "climat_ia": true,
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
@@ -1229,7 +2650,8 @@
     },
     "theme_v": 3,
     "theme": "",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "climat_ia": true
    },
    {
     "id": "la-nasa-vient-de-reveler-de-nouveaux-details-surprenants-sur",
@@ -1272,7 +2694,6 @@
     "en_clair": "La sonde IMAP de la NASA a fourni de nouvelles informations sur l'héliosphère, le bouclier qui entoure notre Système solaire. Ces observations permettent de mieux comprendre cette frontière encore mal connue.",
     "matiere_modele": "sciences-environnement",
     "coherence": "ba3bc78dcc38",
-    "climat_ia": true,
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
@@ -1280,7 +2701,8 @@
     },
     "theme_v": 3,
     "theme": "",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "climat_ia": true
    },
    {
     "id": "a-l-onu-la-question-soudanaise-empeche-t-elle-la-nomination-",
@@ -1332,7 +2754,8 @@
     },
     "theme_v": 3,
     "theme": "",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "doublon_de": "a-l-onu-la-question-soudanaise-empeche-t-elle-l-election-du-"
    },
    {
     "id": "tour-eiffel-isabelle-knafou-devient-nouvelle-directrice-gene",
@@ -1372,7 +2795,6 @@
     "en_clair": "Isabelle Knafou devient directrice générale de la Tour Eiffel à partir de janvier 2027. Elle remplace Patrick Branco Ruivo, qui avait annoncé son départ après une affaire d'éviction d'employées.",
     "matiere_modele": "culture-divertissement",
     "coherence": "38ba662372f6",
-    "climat_ia": true,
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
@@ -1380,7 +2802,8 @@
     },
     "theme_v": 3,
     "theme": "",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "climat_ia": true
    },
    {
     "id": "livret-de-developpement-durable-quelles-evolutions-proposees",
@@ -1415,7 +2838,6 @@
     "en_clair": "La Cour des comptes a publié un rapport proposant des changements pour le livret de développement durable et solidaire. Ce produit d'épargne réglementée est le troisième en volume après le livret A et le PEL.",
     "matiere_modele": "economie-entreprises",
     "coherence": "9497f85ba1b6",
-    "climat_ia": true,
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
@@ -1423,7 +2845,8 @@
     },
     "theme_v": 3,
     "theme": "Budget de la France",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "climat_ia": true
    },
    {
     "id": "china-signals-stronger-support-for-stock-market-through-nati",
@@ -1465,7 +2888,6 @@
     "en_clair": "Pékin a promis d'accroître le rôle des fonds publics pour stabiliser les marchés financiers. Cette décision montre que le gouvernement considère les cours boursiers comme un test de sa légitimité.",
     "matiere_modele": "economie-entreprises",
     "coherence": "a9da41db93fd",
-    "climat_ia": true,
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
@@ -1473,7 +2895,8 @@
     },
     "theme_v": 3,
     "theme": "",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "climat_ia": true
    },
    {
     "id": "myanmar-s-21-year-opium-poppy-high-is-a-warning-sign-for-ind",
@@ -1519,12 +2942,12 @@
     "importance": "normale",
     "une": false,
     "coherence": "49c706728100",
-    "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
      "importance": 8
-    }
+    },
+    "climat_ia": true
    },
    {
     "id": "projet-de-loi-portant-diverses-dispositions-d-adaptation-au-",
@@ -1563,12 +2986,12 @@
     "en_clair": "Le projet de loi prévoit de mettre en conformité le droit français avec plusieurs directives et règlements européens. Il concerne les domaines de l'économie, de la finance, du numérique et de la coopération.",
     "matiere_modele": "politique-institutions",
     "coherence": "4b06dc83e4ca",
-    "climat_ia": true,
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
      "importance": 8
-    }
+    },
+    "climat_ia": true
    },
    {
     "id": "the-world-can-change-children-take-centre-stage-as-unicef-tu",
@@ -1609,12 +3032,12 @@
     "en_clair": "L'UNICEF a mis les enfants au centre de son 80e anniversaire, avec des questions sur l'accès à l'école et à la nourriture. L'organisation a souligné que les enfants souffrent de guerres qu'ils ne peuvent arrêter.",
     "matiere_modele": "international",
     "coherence": "ca04d8c52f4c",
-    "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
      "importance": 8
-    }
+    },
+    "climat_ia": true
    },
    {
     "id": "fin-du-on-prem-atlassian-comment-les-dsi-fran-aises-preparen",
@@ -1651,7 +3074,6 @@
     "en_clair": "L'éditeur Atlassian a annoncé l'arrêt de ses solutions installées sur site en 2029. Des entreprises et groupes professionnels collaborent avec OpenProject pour anticiper cette transition.",
     "matiere_modele": "tech-numerique",
     "coherence": "4f50bb3f07bc",
-    "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
@@ -1659,7 +3081,8 @@
     },
     "theme_v": 3,
     "theme": "",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "climat_ia": true
    },
    {
     "id": "beyond-marie-sk-odowska-curie-women-in-science-need-more-tha",
@@ -1697,14 +3120,14 @@
     "en_clair": "Selon un article, les femmes dans les sciences ne peuvent pas se contenter d'un seul modèle comme Marie Skłodowska-Curie.",
     "matiere_modele": "sciences-environnement",
     "coherence": "6eb376868aab",
-    "climat_ia": true,
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
      "importance": 8
     },
     "image": "https://media.nature.com/lw1200/magazine-assets/d41586-026-03458-5/d41586-026-03458-5_53997390.jpg",
-    "image_source": "Nature"
+    "image_source": "Nature",
+    "climat_ia": true
    },
    {
     "id": "presidentielle-2027-qui-sont-les-principaux-candidats-deja-d",
@@ -1787,7 +3210,6 @@
     "en_clair": "Un groupe de parlementaires a écrit au ministre de l'Intérieur pour qu'il examine personnellement la protection du prince Harry. Ils estiment que sa notoriété mondiale justifie une sécurité financée par l'État.",
     "matiere_modele": "international",
     "coherence": "63e3fe54d12d",
-    "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
@@ -1795,7 +3217,8 @@
     },
     "theme_v": 3,
     "theme": "",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "climat_ia": true
    },
    {
     "id": "paul-martin-canadian-prime-minister-in-the-2000s-dies-at-88",
@@ -1849,12 +3272,12 @@
     "importance": "normale",
     "une": false,
     "coherence": "fb64c1de89bc",
-    "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
      "importance": 16
-    }
+    },
+    "climat_ia": true
    },
    {
     "id": "burnham-will-confront-putin-at-g20-and-risk-showdown-with-tr",
@@ -1897,7 +3320,6 @@
     "en_clair": "Le Premier ministre britannique Burnham va confronter Vladimir Poutine au G20, au risque d'une confrontation avec Donald Trump. Trump a annoncé que Poutine participerait au sommet via Zoom.",
     "matiere_modele": "international",
     "coherence": "216e144fbae4",
-    "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
@@ -1905,7 +3327,8 @@
     },
     "theme_v": 3,
     "theme": "Ukraine et Russie",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "climat_ia": true
    },
    {
     "id": "russia-confirms-three-christmas-and-new-year-ceasefires-in-u",
@@ -1966,7 +3389,8 @@
     },
     "theme_v": 3,
     "theme": "Ukraine et Russie",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "doublon_de": "russia-confirms-ceasefire-for-christmas-new-year-holidays"
    },
    {
     "id": "race-to-find-survivors-as-dozens-feared-trapped-in-india-coa",
@@ -2021,12 +3445,12 @@
     "en_clair": "Plus de 50 travailleurs sont piégés après une explosion dans une mine de charbon au Bengale-Occidental. Les secours sont entravés par des niveaux élevés de monoxyde de carbone.",
     "matiere_modele": "international",
     "coherence": "14b81f68569c",
-    "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
      "importance": 20
-    }
+    },
+    "climat_ia": true
    },
    {
     "id": "l-europe-du-nord-met-un-coup-de-frein-sur-les-data-centers",
@@ -2063,7 +3487,6 @@
     "en_clair": "Les autorités nordiques imposent des moratoires et restrictions sur les centres de données. Elles justifient ces mesures par la nécessité de protéger la stabilité du réseau électrique.",
     "matiere_modele": "tech-numerique",
     "coherence": "296e531c53d0",
-    "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
@@ -2071,7 +3494,8 @@
     },
     "theme_v": 3,
     "theme": "Énergie et nucléaire",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "climat_ia": true
    },
    {
     "id": "bagayoko-fedorova-cnews-sommee-de-payer-la-plus-importante-a",
@@ -2109,7 +3533,6 @@
     "en_clair": "Le gendarme de l'audiovisuel a infligé à CNews la plus importante amende de son histoire. La chaîne est sanctionnée pour des manquements concernant Xenia Fedorova et des propos de Michel Onfray sur Bally Bagayoko.",
     "matiere_modele": "culture-divertissement",
     "coherence": "a80d2afcac74",
-    "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
@@ -2117,7 +3540,8 @@
     },
     "theme_v": 3,
     "theme": "",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "climat_ia": true
    },
    {
     "id": "fries-coffins-cars-a-second-china-shock-alarms-europe",
@@ -2161,7 +3585,6 @@
     "en_clair": "La concurrence chinoise inquiète l'industrie européenne, notamment automobile. Bruxelles tente de maintenir la compétitivité du continent face à cette menace.",
     "matiere_modele": "economie-entreprises",
     "coherence": "7627d9ce25ec",
-    "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
@@ -2169,7 +3592,8 @@
     },
     "theme_v": 3,
     "theme": "",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "climat_ia": true
    },
    {
     "id": "all-l-arcom-votre-boussole-ne-pointe-plus-le-nord",
@@ -2212,15 +3636,15 @@
     "en_clair": "L'autorité de régulation audiovisuelle applique désormais ses règles de pluralisme à certains créateurs de contenus. Cela élargit le champ de son contrôle sur les médias en ligne.",
     "matiere_modele": "politique-institutions",
     "coherence": "2e5f0eb63d83",
-    "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
      "importance": 8
     },
     "theme_v": 3,
-    "theme": "Régulation des réseaux sociaux",
-    "theme_origine": "modele"
+    "theme": "Télévision",
+    "theme_origine": "modele",
+    "climat_ia": true
    },
    {
     "id": "netflix-prepare-une-serie-de-science-fiction-qui-reprend-l-i",
@@ -2259,7 +3683,6 @@
     "en_clair": "Netflix prépare une série de science-fiction qui reprend l'idée la plus sombre de Dune. Le projet s'annonce grandiose et rappelle l'univers du roman.",
     "matiere_modele": "culture-divertissement",
     "coherence": "0947c7930ae0",
-    "climat_ia": true,
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
@@ -2267,7 +3690,8 @@
     },
     "theme_v": 3,
     "theme": "Cinéma et séries",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "climat_ia": true
    },
    {
     "id": "lecteurs-du-monde-romans-films-jeux-video-votez-pour-vos-uvr",
@@ -2309,12 +3733,12 @@
     "en_clair": "Le Monde propose à ses lecteurs de voter pour leurs romans, films et jeux vidéo préférés de l'année. Ce classement participatif permet de mettre en avant les œuvres marquantes de 2026.",
     "matiere_modele": "culture-divertissement",
     "coherence": "10fed98a7dcf",
-    "climat_ia": true,
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
      "importance": 8
-    }
+    },
+    "climat_ia": true
    },
    {
     "id": "privately-held-start-ups-like-openai-are-making-investors-ri",
@@ -2352,7 +3776,6 @@
     "en_clair": "Les start-up privées, dont certaines valent des milliers de milliards, génèrent des profits pour leurs investisseurs. Mais seuls les plus riches peuvent y participer, limitant l'accès à ces marchés.",
     "matiere_modele": "economie-entreprises",
     "coherence": "088d8c271c98",
-    "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
@@ -2360,7 +3783,8 @@
     },
     "theme_v": 3,
     "theme": "Intelligence artificielle",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "climat_ia": true
    },
    {
     "id": "have-you-asked-your-bank-about-post-quantum-security-maybe-y",
@@ -2407,12 +3831,12 @@
     "en_clair": "Un expert en cryptographie recommande d'interroger sa banque sur sa sécurité face aux futurs ordinateurs quantiques. Les autorités appellent les organisations à mettre à jour leur protection numérique.",
     "matiere_modele": "tech-numerique",
     "coherence": "3a8d185c906e",
-    "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
      "importance": 8
-    }
+    },
+    "climat_ia": true
    },
    {
     "id": "emmanuel-macron-dit-avoir-insiste-aupres-de-donald-trump-sur",
@@ -2543,12 +3967,12 @@
     "importance": "normale",
     "une": false,
     "coherence": "4f3c42463081",
-    "climat_ia": true,
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
      "importance": 16
-    }
+    },
+    "climat_ia": true
    },
    {
     "id": "ia-l-indispensable-debat-sur-l-implantation-des-data-centers",
@@ -2585,7 +4009,6 @@
     "en_clair": "Les géants de la tech restent peu transparents sur les ressources nécessaires aux data centers pour l'intelligence artificielle. Cette opacité rend indispensable un débat public sur leur implantation.",
     "matiere_modele": "sciences-environnement",
     "coherence": "cc0defaeb2ce",
-    "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
@@ -2593,7 +4016,8 @@
     },
     "theme_v": 3,
     "theme": "Intelligence artificielle",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "climat_ia": true
    },
    {
     "id": "what-the-world-s-fastest-growing-bacteria-are-teaching-biolo",
@@ -2622,7 +4046,7 @@
      "raison": "fait"
     },
     "note": 1,
-    "titre_fr": "Ce que les bactéries à la croissance la plus rapide apprennent aux biologistes sur l'évolution",
+    "titre_fr": "Les bactéries les plus rapides du monde enseignent l'évolution",
     "theme": "",
     "theme_origine": "modele",
     "theme_v": 3,
@@ -2630,15 +4054,15 @@
     "image_source": "Nature",
     "importance": "normale",
     "une": false,
-    "coherence": "75e3656ce330",
-    "en_clair": "Marine microbes double previous speed record and move like a school of…",
-    "resume_source": true,
-    "climat_ia": true,
+    "coherence": "99376e464f35",
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
      "importance": 8
-    }
+    },
+    "en_clair": "Des microbes marins doublent le record de vitesse de croissance et se déplacent comme un banc de poissons. Leur étude permet de mieux comprendre les mécanismes de l'évolution.",
+    "matiere_modele": "sciences-environnement",
+    "climat_ia": true
    },
    {
     "id": "daily-briefing-how-much-water-does-ai-really-consume",
@@ -2678,7 +4102,6 @@
     "en_clair": "Une nouvelle recherche estime l'énergie, l'eau et les émissions liées aux requêtes sur ChatGPT et Codex. Ces données permettent de mieux comprendre l'impact environnemental de l'IA.",
     "matiere_modele": "sciences-environnement",
     "coherence": "4781427d5809",
-    "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
@@ -2688,7 +4111,8 @@
     "theme": "Intelligence artificielle",
     "theme_origine": "modele",
     "image": "https://media.nature.com/lw1200/magazine-assets/d41586-026-04049-0/d41586-026-04049-0_54082414.png",
-    "image_source": "Nature"
+    "image_source": "Nature",
+    "climat_ia": true
    },
    {
     "id": "presidentielle-2027-a-lyon-la-vague-david-lisnard-a-deferle-avec-un-discours-de-",
@@ -2797,20 +4221,20 @@
     "note": 4,
     "image": "https://static01.nyt.com/images/2026/12/12/multimedia/12int-Canada-Modi-bjhl/12int-Canada-Modi-bjhl-mediumSquareAt3X.jpg",
     "image_source": "New York Times",
-    "titre_fr": "Narendra Modi reçu au Canada pour signer un accord de libre-échange ambitieux",
+    "titre_fr": "Narendra Modi signe un accord de libre-échange ambitieux avec le Canada",
     "theme": "Trump et États-Unis",
     "theme_origine": "modele",
     "theme_v": 3,
     "importance": "haute",
     "une": true,
-    "coherence": "27e4c602cd39",
-    "en_clair": "Prime Minister Mark Carney of Canada said the “historic” trade agreement would decrease or remove tariffs on 95 percent of mutual trade.",
-    "resume_source": true,
+    "coherence": "d69b6da86b87",
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
      "importance": 68
     },
+    "en_clair": "L'Inde et le Canada ont conclu un accord commercial qui supprime ou réduit les droits de douane sur 95 % des échanges. L'objectif est de doubler le commerce bilatéral d'ici 2030.",
+    "matiere_modele": "economie-entreprises",
     "climat_ia": true
    },
    {
@@ -3239,7 +4663,7 @@
     "matiere_modele": "sport",
     "coherence": "3af5947bb1a4",
     "climat": {
-     "sens": "on",
+     "sens": "off",
      "facteur": "avis du modèle",
      "importance": 16
     },
@@ -3832,7 +5256,7 @@
     "matiere_modele": "economie-entreprises",
     "coherence": "040fc9e8135b",
     "climat": {
-     "sens": "off",
+     "sens": "on",
      "facteur": "avis du modèle",
      "importance": 12
     },
@@ -3934,7 +5358,7 @@
     "matiere_modele": "tech-numerique",
     "coherence": "d05ac5ee8642",
     "climat": {
-     "sens": "off",
+     "sens": "on",
      "facteur": "avis du modèle",
      "importance": 12
     },
@@ -4912,7 +6336,7 @@
     "en_clair": "Alors que le Comité consultatif national d’éthique a rendu public, lundi, son avis sur ce sujet dans le cadre de la révision de la loi de bioéthique, la France et l’Europe doivent se saisir sans délai de cette…",
     "resume_source": true,
     "climat": {
-     "sens": "off",
+     "sens": "on",
      "facteur": "avis du modèle",
      "importance": 8
     },
@@ -6624,9 +8048,7 @@
     "doublon_de": "allemagne-l-afd-a-peine-au-pouvoir-en-saxe-anhalt-attaque-l-",
     "importance": "haute",
     "une": false,
-    "coherence": "089b6583dc64",
-    "en_clair": "The election of an Alternative für Deutschland government in Saxony-Anhalt a watershed moment for German politics.",
-    "resume_source": true
+    "coherence": "089b6583dc64"
    },
    {
     "id": "boxe-anthony-joshua-bat-tyson-fury-aux-points-au-terme-d-une",
@@ -8970,20 +10392,20 @@
     "note": 4,
     "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/b6f5/live/64cd4970-f4d6-11f1-9160-45f9eb3457b6.jpg",
     "image_source": "BBC News",
-    "titre_fr": "Nvidia va revoir son modèle de vente de puces face aux inquiétudes sur la contrebande",
+    "titre_fr": "Nvidia va revoir son modèle de vente de puces face à la contrebande",
     "theme": "Intelligence artificielle",
     "theme_origine": "modele",
     "theme_v": 3,
     "importance": "haute",
     "une": false,
-    "en_clair": "Huang's remarks to US lawmakers come just days after he admitted that the firm's AI chips were smuggled into China, fuelling concerns over national security.",
-    "resume_source": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
      "importance": 40
     },
     "coherence": "4d0bebac0028",
+    "en_clair": "Le PDG de Nvidia a admis que ses puces d'IA étaient introduites en contrebande en Chine, suscitant des inquiétudes pour la sécurité nationale. L'entreprise doit donc changer sa façon de vendre.",
+    "matiere_modele": "tech-numerique",
     "climat_ia": true
    },
    {
@@ -9422,20 +10844,20 @@
     "note": 2,
     "image": "https://images.wsj.net/im-87556004",
     "image_source": "Wall Street Journal",
-    "titre_fr": "Chine : la guerre contre les contrefaçons se retourne contre ceux qui les dénoncent",
+    "titre_fr": "Chine : la guerre contre les faux produits vise désormais ceux qui les dénoncent",
     "theme": "",
     "theme_origine": "modele",
     "theme_v": 3,
     "importance": "normale",
     "une": false,
-    "en_clair": "Beijing accuses professional fake-busters of extortion and “provoking trouble,” while the U.S. had complained about a rising tide of counterfeits.",
-    "resume_source": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
      "importance": 12
     },
     "coherence": "d1859d246686",
+    "en_clair": "Pékin accuse les professionnels de la traque aux contrefaçons d'extorsion et de provocation. Cela change la donne dans la lutte contre la contrefaçon, en retournant l'accusation contre les lanceurs d'alerte.",
+    "matiere_modele": "international",
     "climat_ia": true
    },
    {
@@ -10166,14 +11588,14 @@
     "theme_v": 3,
     "importance": "normale",
     "une": false,
-    "en_clair": "Australia’s science agency once more finds electricity from solar and wind is the cheapest option – but the data is yet again being cherrypicked Sign up for climate and environment editor Adam Morton’s free Clear Air…",
-    "resume_source": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
      "importance": 12
     },
     "coherence": "d60d4e523db4",
+    "en_clair": "Plus de la moitié des consommateurs n'ont pas changé ou renégocié leurs factures d'énergie.",
+    "matiere_modele": "economie-entreprises",
     "climat_ia": true
    },
    {
@@ -10258,21 +11680,21 @@
     "note": 1,
     "image": "https://cdn.mos.cms.futurecdn.net/X6KcsuJAas2ckz8KuTNCkN-1920-80.jpg",
     "image_source": "TechRadar",
-    "titre_fr": "« Spyro: A Realm Beyond » : le monde du jeu est le plus vaste jamais construit par Toys for Bob",
+    "titre_fr": "Spyro: A Realm Beyond aura un monde « immense », plus grand que jamais",
     "domaine_revu": true,
     "theme": "",
     "theme_origine": "modele",
     "theme_v": 3,
     "importance": "normale",
     "une": false,
-    "en_clair": "Niantic Spatial has unveiled Vega, an AI model that can turn photos and sensor data into an accurate 3D map of the real world much faster than previously possible.",
-    "resume_source": true,
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
      "importance": 8
     },
     "coherence": "6ec46115b300",
+    "en_clair": "Le nouveau jeu Spyro propose un monde ouvert bien plus vaste que tous les niveaux du premier opus réunis. L'enjeu est de donner aux joueurs un espace d'exploration sans précédent.",
+    "matiere_modele": "culture-divertissement",
     "climat_ia": true
    },
    {
@@ -10355,20 +11777,20 @@
      "raison": "fait"
     },
     "note": 1,
-    "titre_fr": "La newsletter The Download évoque le retour de la technologie rétro et les problèmes de communication de l'IA",
+    "titre_fr": "Le renouveau de la technologie rétro et le problème de communication de l'IA",
     "theme": "Intelligence artificielle",
     "theme_origine": "modele",
     "theme_v": 3,
     "importance": "normale",
     "une": false,
-    "en_clair": "This is today’s edition of The Download, our weekday newsletter that provides a daily dose of what’s going on in the world of technology.",
-    "resume_source": true,
     "climat": {
-     "sens": "on",
+     "sens": "off",
      "facteur": "avis du modèle",
      "importance": 8
     },
     "coherence": "b42007992298",
+    "en_clair": "Le renouveau de la technologie rétro et le problème de communication de l'intelligence artificielle sont au menu de l'actualité tech.",
+    "matiere_modele": "tech-numerique",
     "climat_ia": true
    },
    {
@@ -13704,8 +15126,6 @@
     "image_source": "The Diplomat",
     "importance": "normale",
     "une": false,
-    "en_clair": "For companies attempting to diversify out of China, it might be easier to find new suppliers than to find new repair providers.",
-    "resume_source": true,
     "theme_v": 3,
     "theme": "Intelligence artificielle",
     "theme_origine": "modele",
@@ -13715,6 +15135,9 @@
      "facteur": "avis du modèle",
      "importance": 8
     },
+    "titre_fr": "Clients américains, propriétaires chinois : l'angle mort des partenaires de Nvidia",
+    "en_clair": "Nvidia a un angle mort concernant ses partenaires, qui ont des clients américains mais des propriétaires chinois.",
+    "matiere_modele": "economie-entreprises",
     "climat_ia": true
    },
    {
@@ -13796,9 +15219,7 @@
     "image_source": "BBC World",
     "importance": "normale",
     "une": false,
-    "titre_fr": "TikTok, première entreprise à être condamnée à une amende en vertu de l'interdiction des réseaux sociaux en Australie",
-    "en_clair": "The company is fined £184,000 after the government accuses it of breaching restrictions for under-16s.",
-    "resume_source": true,
+    "titre_fr": "TikTok première entreprise sanctionnée par l'interdiction des réseaux sociaux en Australie",
     "theme_v": 3,
     "theme": "",
     "theme_origine": "modele",
@@ -13808,6 +15229,8 @@
      "facteur": "avis du modèle",
      "importance": 16
     },
+    "en_clair": "TikTok a été condamné à une amende pour avoir enfreint les restrictions d'accès pour les moins de 16 ans. C'est la première application de cette loi australienne.",
+    "matiere_modele": "tech-numerique",
     "climat_ia": true
    },
    {
@@ -14516,2018 +15939,6 @@
     "theme": "Budget de la France",
     "theme_origine": "modele",
     "coherence": "e64704fd2d71",
-    "climat": {
-     "sens": "off",
-     "facteur": "avis du modèle",
-     "importance": 0
-    },
-    "climat_ia": true
-   }
-  ],
-  "2026-12-08": [
-   {
-    "id": "10-choses-a-savoir-sur-ulrich-siegmund-le-populiste-d-extrem",
-    "titre": "10 choses à savoir sur Ulrich Siegmund, le populiste d’extrême droite allemand élu à la tête de la Saxe-Anhalt",
-    "domaine": "international",
-    "score": 100.0,
-    "medias": [
-     "20 Minutes",
-     "Al Jazeera",
-     "Axios",
-     "BBC",
-     "BFM TV",
-     "Deutsche Welle",
-     "Euractiv France",
-     "Eurotopics",
-     "Financial Times",
-     "France 24",
-     "France Info",
-     "Jacobin",
-     "Japan Times",
-     "La Tribune",
-     "Le Monde",
-     "Le Nouvel Obs",
-     "Libération",
-     "Mediapart",
-     "NPR",
-     "New York Times",
-     "Public Sénat",
-     "RFI",
-     "RTBF",
-     "RTS",
-     "Science",
-     "Sky News",
-     "South China Morning Post",
-     "Straits Times",
-     "The Conversation",
-     "The Globe and Mail",
-     "The Guardian",
-     "The Hindu",
-     "Toute l'Europe",
-     "Wall Street Journal"
-    ],
-    "liens": [
-     {
-      "source": "Le Monde",
-      "url": "https://www.lemonde.fr/international/article/2026/12/08/saxe-anhalt-ulrich-siegmund-candidat-du-parti-d-extreme-droite-afd-elu-a-la-tete-du-land-une-premiere-en-allemagne-depuis-1945_6819455_3211.html",
-      "titre": "Saxe-Anhalt : Ulrich Siegmund, candidat du parti d’extrême droite AfD, élu à la tête du Land ; une première en Allemagne depuis 1945"
-     },
-     {
-      "source": "Le Monde",
-      "url": "https://www.lemonde.fr/international/video/2026/12/08/l-election-d-ulrich-siegmund-candidat-du-parti-d-extreme-droite-afd-premier-ministre-president-d-un-land-depuis-1945_6819492_3210.html",
-      "titre": "L’élection d’Ulrich Siegmund, candidat du parti d’extrême droite AfD, premier ministre-président d’un Land depuis 1945"
-     },
-     {
-      "source": "The Conversation Europe",
-      "url": "https://theconversation.com/afd-takes-power-in-saxony-heres-what-first-far-right-victory-since-1945-means-for-germany-and-europe-298644",
-      "titre": "AfD takes power in Saxony: here’s what first far-right victory since 1945 means for Germany and Europe"
-     }
-    ],
-    "extraits": [
-     "Au deuxième tour de vote, le candidat du parti d’extrême droite allemand a obtenu 44 votes, après avoir échoué de justesse au premier tour."
-    ],
-    "contexte": "Le 8 décembre 2026, Ulrich Siegmund, candidat du parti d'extrême droite Alternative für Deutschland (AfD), a été élu ministre-président du Land de Saxe-Anhalt au deuxième tour de vote avec 44 voix.",
-    "recent": "2026-12-10T00:26:50+00:00",
-    "date": "2026-12-10",
-    "couverture": {
-     "etat": "file",
-     "date": null,
-     "titre": "Ulrich Siegmund élu en Saxe-Anhalt : l'extrême droite allemande va-t-elle gouverner ?"
-    },
-    "note": 5,
-    "image": "https://img.lemde.fr/2026/12/08/350/0/4199/2099/644/322/60/0/89e6e45_ftp-1-jscz47acj1zc-53f1075b98eb44609ba0815e419426b7-0-330955d7aa7f4d81822cce247d810796.jpg",
-    "image_source": "Le Monde",
-    "titre_fr": "Un populiste d'extrême droite élu à la tête d'un Land allemand pour la première fois depuis 1945",
-    "en_clair": "Ulrich Siegmund, candidat du parti d'extrême droite AfD, a été élu ministre-président de la Saxe-Anhalt. Cette élection est une première dans un Land allemand depuis 1945.",
-    "matiere_modele": "politique-institutions",
-    "importance": "haute",
-    "une": false,
-    "theme": "Extrême droite en Europe",
-    "theme_origine": "modele",
-    "coherence": "0268c224bd2b",
-    "climat": {
-     "sens": "off",
-     "facteur": "avis du modèle",
-     "importance": 100
-    },
-    "climat_ia": true
-   },
-   {
-    "id": "la-nasa-devoile-les-premieres-images-du-telescope-roman-char",
-    "titre": "La Nasa dévoile les premières images du télescope Roman, chargé de cartographier le cosmos",
-    "domaine": "sciences-environnement",
-    "score": 93.0,
-    "medias": [
-     "Al Jazeera",
-     "BBC",
-     "El País",
-     "France 24",
-     "France Info",
-     "Futura Sciences",
-     "Le Monde",
-     "Libération",
-     "NASA",
-     "Nature",
-     "New Scientist",
-     "New York Times",
-     "Phys.org",
-     "Sciences et Avenir",
-     "Scientific American",
-     "The Guardian",
-     "The Verge",
-     "Wired"
-    ],
-    "liens": [
-     {
-      "source": "Le Monde",
-      "url": "https://www.lemonde.fr/sciences/article/2026/12/08/la-nasa-devoile-les-premieres-images-impressionnantes-du-telescope-spatial-roman_6819465_1650684.html",
-      "titre": "La NASA dévoile les premières images impressionnantes du télescope spatial Roman"
-     },
-     {
-      "source": "Le Monde",
-      "url": "https://www.lemonde.fr/sciences/video/2026/12/08/nasa-les-premieres-images-du-cosmos-capturees-par-le-nouveau-telescope-roman_6819437_1650684.html",
-      "titre": "NASA : les premières images du cosmos capturées par le nouveau télescope Roman"
-     },
-     {
-      "source": "Libération",
-      "url": "https://www.liberation.fr/sciences/espace/captivant-et-magique-la-nasa-devoile-les-premieres-images-prises-par-son-nouveau-telescope-spatial-20261208_Z4KANCNYWZHRDKBRIBMZ25JSE4/",
-      "titre": "«Captivant» et «magique» : la Nasa dévoile les premières images prises par son nouveau télescope spatial"
-     }
-    ],
-    "extraits": [
-     "Les sept images publiées lundi, lors de la réunion annuelle de l’Union américaine de géophysique, montrent le potentiel unique du télescope.",
-     "L’appareil, envoyé dans l’espace le 30 août par l’agence spatiale américaine, doit notamment permettre de découvrir des dizaines de milliers d’objets célestes.",
-     "Publiés lundi 7 décembre par l’agence spatiale des Etats-Unis, ces clichés panoramiques du télescope «Nancy Grace Roman» illustrent l’étendue de son champ d’observation, bien supérieur à celui de Hubble."
-    ],
-    "contexte": "",
-    "recent": "2026-12-09T07:14:51+01:00",
-    "date": "2026-12-09",
-    "couverture": {
-     "etat": "non",
-     "raison": "stock"
-    },
-    "note": 3,
-    "image": "https://img.lemde.fr/2026/12/08/522/0/1913/956/644/322/60/0/647139c_upload-1-1ptulznpdzfx-ne-buleuse-d-orion-1913x2000.jpg",
-    "image_source": "Le Monde",
-    "titre_fr": "La Nasa dévoile les premières images du télescope spatial Roman",
-    "en_clair": "La Nasa a publié les premières images prises par son nouveau télescope spatial Roman. L'appareil doit cartographier le cosmos avec un champ d'observation supérieur à celui de Hubble.",
-    "matiere_modele": "sciences-environnement",
-    "importance": "haute",
-    "une": false,
-    "theme": "",
-    "theme_origine": "modele",
-    "coherence": "b2c077e81a88",
-    "climat": {
-     "sens": "on",
-     "facteur": "avis du modèle",
-     "importance": 72
-    },
-    "climat_ia": true
-   },
-   {
-    "id": "watch-what-hurdles-remain-before-a-new-israeli-government-fo",
-    "titre": "Watch: What hurdles remain before a new Israeli government forms?",
-    "domaine": "international",
-    "score": 93.0,
-    "medias": [
-     "BBC",
-     "Euronews",
-     "Foreign Policy",
-     "NPR",
-     "New York Times",
-     "The Hindu",
-     "Washington Post"
-    ],
-    "liens": [
-     {
-      "source": "Euronews",
-      "url": "https://www.euronews.com/2026/12/07/israelis-react-as-eisenkot-forms-new-government-to-replace-netanyahu",
-      "titre": "Israelis react as Eisenkot forms new government to replace Netanyahu"
-     },
-     {
-      "source": "BBC",
-      "url": "https://www.bbc.co.uk/news/videos/cmx2rveez66ko?at_medium=RSS&at_campaign=rss",
-      "titre": "Watch: What hurdles remain before a new Israeli government forms?"
-     },
-     {
-      "source": "New York Times",
-      "url": "https://www.nytimes.com/2026/12/06/world/middleeast/israel-government-gadi-eisenkot-prime-minister-netanyahu.html",
-      "titre": "Gadi Eisenkot Says He Is Ready to Form New Government in Israel"
-     }
-    ],
-    "extraits": [
-     "Jerusalem residents have given mixed reactions after opposition leader Gadi Eisenkot said he had formed a coalition to replace Prime Minister Benjamin Netanyahu. The proposed government still needs parliamentary approval",
-     "Gadi Eisenkot told Israel's President Isaac Herzog he is ready to form a government. The BBC's Jon Donnison explains what hurdles remain.",
-     "The opposition leader could replace Prime Minister Benjamin Netanyahu within days if he can keep a fragile coalition together for a parliamentary vote."
-    ],
-    "contexte": "Le 8 décembre 2026, le chef de l'opposition israélienne Gadi Eisenkot a annoncé au président Isaac Herzog qu'il était prêt à former un gouvernement pour remplacer le Premier ministre Benjamin Netanyahu.",
-    "recent": "2026-12-07T21:42:47+00:00",
-    "date": "2026-12-07",
-    "couverture": {
-     "etat": "file",
-     "date": null,
-     "titre": "Gadi Eisenkot peut-il former un gouvernement en Israël avant la date butoir ?"
-    },
-    "note": 4,
-    "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/7db6/live/b28a6dc0-f209-11f1-a094-5fdc692f3e33.png",
-    "image_source": "BBC",
-    "titre_fr": "Quels obstacles avant la formation d'un nouveau gouvernement israélien ?",
-    "en_clair": "Le chef de l'opposition Gadi Eisenkot a annoncé avoir formé une coalition pour remplacer le Premier ministre Benjamin Netanyahu. Ce nouveau gouvernement doit encore obtenir l'approbation du Parlement.",
-    "matiere_modele": "international",
-    "importance": "haute",
-    "une": false,
-    "theme": "Proche-Orient",
-    "theme_origine": "modele",
-    "coherence": "8e37413eeb15",
-    "climat": {
-     "sens": "off",
-     "facteur": "avis du modèle",
-     "importance": 28
-    },
-    "climat_ia": true
-   },
-   {
-    "id": "rencontre-a-rome-entre-marine-le-pen-et-giorgia-meloni-je-t-",
-    "titre": "Rencontre à Rome : entre Marine Le Pen et Giorgia Meloni, je t’extrême moi non plus",
-    "domaine": "politique-institutions",
-    "score": 88.0,
-    "medias": [
-     "Euractiv France",
-     "France Info",
-     "Le Figaro",
-     "Le Monde",
-     "Le Nouvel Obs",
-     "Libération",
-     "Toute l'Europe"
-    ],
-    "liens": [
-     {
-      "source": "Le Monde",
-      "url": "https://www.lemonde.fr/international/article/2026/12/06/entre-marine-le-pen-et-giorgia-meloni-un-rapprochement-sans-effusions_6818859_3210.html",
-      "titre": "Entre Marine Le Pen et Giorgia Meloni, un rapprochement sans effusions"
-     },
-     {
-      "source": "Le Figaro",
-      "url": "https://www.lefigaro.fr/elections/presidentielles/a-rome-marine-le-pen-et-giorgia-meloni-mettent-en-scene-leur-rapprochement-20261206",
-      "titre": "À Rome, Marine Le Pen et Giorgia Meloni mettent en scène leur rapprochement"
-     },
-     {
-      "source": "Libération",
-      "url": "https://www.liberation.fr/politique/elections/entre-marine-le-pen-et-giorgia-meloni-je-textreme-moi-non-plus-20261206_LUWV4UEKOFDUZFLNMTWPRGS6FU/",
-      "titre": "Rencontre à Rome : entre Marine Le Pen et Giorgia Meloni, je t’extrême moi non plus"
-     }
-    ],
-    "extraits": [
-     "Malgré un déjeuner et un discours de la candidate du RN à l’élection présidentielle 2027 à la fête du parti de la présidente du conseil italien, les deux figures d’extrême droite n’ont pas mis en scène leur rencontre, ce",
-     "RÉCIT - La candidate du RN cultive sa stature internationale en soignant son alliance avec la première ministre italienne. À cinq mois de la présidentielle, les deux femmes rêvent de l’émergence d’un « arc latin » capabl",
-     "En déplacement à Rome ce dimanche 6 décembre, la candidate d’extrême droite a rencontré la présidente du Conseil italien à l’occasion du grand raout de Fratelli d’Italia, semé de références fascisantes. Elle y a préfigur"
-    ],
-    "contexte": "",
-    "recent": "2026-12-08T11:01:41+00:00",
-    "date": "2026-12-08",
-    "couverture": {
-     "etat": "non",
-     "raison": "fait"
-    },
-    "note": 2,
-    "image": "https://img.lemde.fr/2026/12/06/124/0/3000/1500/644/322/60/0/a016b31_ftp-1-qx81dygyysqr-57662e18afad430cbf78a0624d6e9bfc-0-43e4312274104c46abb41dacaf50d171.jpg",
-    "image_source": "Le Monde",
-    "titre_fr": "Marine Le Pen et Giorgia Meloni mettent en scène leur rapprochement à Rome",
-    "en_clair": "Marine Le Pen a rencontré la présidente du Conseil italien Giorgia Meloni à Rome. Les deux figures d'extrême droite soignent leur alliance en vue de l'émergence d'un « arc latin ».",
-    "matiere_modele": "politique-institutions",
-    "importance": "haute",
-    "une": false,
-    "theme": "Extrême droite en Europe",
-    "theme_origine": "modele",
-    "coherence": "1c608afe670b",
-    "climat": {
-     "sens": "off",
-     "facteur": "avis du modèle",
-     "importance": 28
-    },
-    "climat_ia": true
-   },
-   {
-    "id": "chute-de-bachar-el-assad-deux-ans-plus-tard-la-place-de-la-s",
-    "titre": "Chute de Bachar el-Assad: deux ans plus tard, la place de la Syrie à l’international n’est plus disputée",
-    "domaine": "international",
-    "score": 85.5,
-    "medias": [
-     "Courrier international",
-     "France 24",
-     "France Culture",
-     "France Info",
-     "Le Figaro",
-     "Le Nouvel Obs",
-     "Mediapart",
-     "RFI"
-    ],
-    "liens": [
-     {
-      "source": "Le Figaro",
-      "url": "https://www.lefigaro.fr/conjoncture/deux-ans-apres-la-chute-de-bachar-el-assad-en-syrie-pourquoi-les-investisseurs-etrangers-tardent-a-affluer-20261207",
-      "titre": "Deux ans après la chute de Bachar el-Assad en Syrie, pourquoi les investisseurs étrangers tardent à affluer"
-     },
-     {
-      "source": "France Info",
-      "url": "https://www.franceinfo.fr/replay-radio/le-choix-franceinfo/reportage-le-nouveau-gouvernement-a-herite-d-une-situation-economique-catastrophique-la-syrie-peine-toujours-a-se-reconstruire-deux-ans-apres-la-chute-de-bachar-al-assad_8296944.html#xtor=RSS-3-[lestitres]",
-      "titre": "\"Le nouveau gouvernement a hérité d'une situation économique catastrophique\" : la Syrie peine toujours à se reconstruire, deux ans après la chute de Bachar al-Assad"
-     },
-     {
-      "source": "France 24",
-      "url": "https://www.france24.com/fr/moyen-orient/20261208-pr%C3%A9sident-charaa-s-engage-reconstruire-syrie-deux-ans-apr%C3%A8s-chute-assad",
-      "titre": "Le président Charaa s'engage à reconstruire la Syrie deux ans après la chute d'Assad"
-     }
-    ],
-    "extraits": [
-     "DÉCRYPTAGE - Les autorités de transition espéraient une ruée des capitaux étrangers pour reconstruire leur pays. Les entreprises restent frileuses à investir en raison du manque de transparence et de l’instabilité sécuri",
-     "Depuis l'effondrement du régime de Bachar al-Assad, il y a deux ans, l'ancien chef jihadiste, Ahmed al-Charaa, dirige toujours un gouvernement de transition. Mardi, les Syriens sont attendus dans les rues pour célébrer l",
-     "À l'occasion du deuxième anniversaire de la destitution de Bachar al-Assad, le président syrien Ahmed al-Charaa s'est engagé à reconstruire le pays \"à la hauteur des sacrifices consentis\"."
-    ],
-    "contexte": "Deux ans après la chute de Bachar el-Assad le 8 décembre 2024, le président syrien Ahmed al-Charaa s'est engagé à reconstruire le pays.",
-    "recent": "2026-12-08T13:06:44+01:00",
-    "date": "2026-12-08",
-    "couverture": {
-     "etat": "non",
-     "raison": "stock"
-    },
-    "note": 3,
-    "image": "https://i.f1g.fr/media/cms/3000x1687_crop/2026/12/07/7aa786d6149da8df129b3f3d00cb94fc7fce9fcda7729e7cc4cd60b288c83608.jpg",
-    "image_source": "Le Figaro",
-    "titre_fr": "Deux ans après la chute d'Assad, la Syrie peine à se reconstruire",
-    "en_clair": "Deux ans après la chute de Bachar el-Assad, la Syrie est toujours dirigée par un gouvernement de transition. Les investisseurs étrangers tardent à affluer en raison du manque de transparence et de l'instabilité sécuritaire.",
-    "matiere_modele": "international",
-    "importance": "haute",
-    "une": false,
-    "theme": "Proche-Orient",
-    "theme_origine": "modele",
-    "coherence": "4d498bb335f5",
-    "climat": {
-     "sens": "off",
-     "facteur": "avis du modèle",
-     "importance": 32
-    },
-    "climat_ia": true
-   },
-   {
-    "id": "trump-threatens-troops-and-ukraine-aid-cuts-if-government-sh",
-    "titre": "Trump threatens troops and Ukraine aid cuts if government shuts down",
-    "domaine": "international",
-    "score": 80.0,
-    "medias": [
-     "Al Jazeera",
-     "BBC",
-     "Deutsche Welle",
-     "Euronews",
-     "Japan Times",
-     "Washington Post"
-    ],
-    "liens": [
-     {
-      "source": "Euronews",
-      "url": "https://www.euronews.com/2026/12/07/trump-threatens-troop-and-ukraine-cuts-if-us-government-shuts-down",
-      "titre": "Trump threatens troop and Ukraine cuts if US government shuts down"
-     },
-     {
-      "source": "BBC News",
-      "url": "https://www.bbc.co.uk/news/articles/cmn503dlkgezo?at_medium=RSS&at_campaign=rss",
-      "titre": "Pentagon prepares to pull troops from Europe and halt Ukraine aid if US government shuts down"
-     }
-    ],
-    "extraits": [
-     "Speaking at the Reagan National Defense Forum on Friday, Trump called on US lawmakers to \"finish the job\" and pass what he called the \"most sweeping investment in America's military ever.\"",
-     "The move is intended to pressure Democrats and Republicans to come to an agreement on a budget by the 11 December deadline."
-    ],
-    "contexte": "Le 5 décembre 2026, lors du Reagan National Defense Forum, Donald Trump a menacé de retirer des troupes américaines d'Europe, d'Asie et d'Afrique et de couper l'aide à l'Ukraine si le Congrès ne vote pas un budget avant la date limite du 11 décembre 2026.",
-    "recent": "2026-12-08T12:34:12+00:00",
-    "date": "2026-12-08",
-    "couverture": {
-     "etat": "prevu",
-     "date": "2026-12-14",
-     "titre": "Trump menace de couper l'aide à l'Ukraine : le shutdown américain va-t-il tout bloquer ?"
-    },
-    "note": 4,
-    "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/cd74/live/645c62c0-f2b3-11f1-b322-8b3f15e5dce3.jpg",
-    "image_source": "BBC News",
-    "titre_fr": "Trump menace de couper l'aide à l'Ukraine et de retirer des troupes en cas de shutdown",
-    "en_clair": "Donald Trump a menacé de réduire l'aide à l'Ukraine et de retirer des troupes américaines si le gouvernement américain venait à fermer. Cette menace vise à faire pression sur les parlementaires pour qu'ils adoptent un budget.",
-    "matiere_modele": "international",
-    "importance": "haute",
-    "une": true,
-    "theme": "Trump et États-Unis",
-    "theme_origine": "modele",
-    "coherence": "9fb4d0de8f9f",
-    "climat": {
-     "sens": "off",
-     "facteur": "avis du modèle",
-     "importance": 24
-    },
-    "climat_ia": true
-   },
-   {
-    "id": "en-rdc-l-oms-alerte-sur-l-impossibilite-de-contenir-ebola-fa",
-    "titre": "En RDC, l’OMS alerte sur l’impossibilité de contenir Ebola face à l’intensification des violences armées",
-    "domaine": "international",
-    "score": 75.0,
-    "medias": [
-     "Le Monde",
-     "Nations unies",
-     "Sciences et Avenir"
-    ],
-    "liens": [
-     {
-      "source": "Le Monde",
-      "url": "https://www.lemonde.fr/afrique/article/2026/12/06/en-rdc-l-oms-alerte-sur-l-impossibilite-de-contenir-ebola-face-a-l-intensification-des-violences-armees_6818805_3212.html",
-      "titre": "En RDC, l’OMS alerte sur l’impossibilité de contenir Ebola face à l’intensification des violences armées"
-     },
-     {
-      "source": "Sciences et Avenir",
-      "url": "https://www.sciencesetavenir.fr/sante/rdc-l-escalade-de-la-violence-rend-presque-impossible-la-lutte-contre-ebola_196706?xtor=RSS-16",
-      "titre": "RDC : l'escalade de la violence rend \"presque impossible\" la lutte contre Ebola"
-     }
-    ],
-    "extraits": [
-     "La recrudescence des affrontements dans l’Est « perturbe grandement la réponse à Ebola en Ituri, au Haut-Uele et au Nord-Kivu », l’épicentre de l’épidémie où plus de 95 % des nouveaux cas sont signalés, a déclaré, dimanc",
-     "Avec la recrudescence des affrontements en République démocratique du Congo, le contrôle de l'épidémie d'Ebola devient très difficile. A tel point que si le conflit ne cesse pas, contenir le virus deviendra vite \"impossi"
-    ],
-    "contexte": "Le 8 décembre 2026, l'OMS a alerté sur l'impossibilité de contenir l'épidémie d'Ebola en RDC en raison de la recrudescence des affrontements armés dans l'Est (Ituri, Haut-Uele, Nord-Kivu). Plus de 95 % des nouveaux cas sont signalés dans ces zones.",
-    "recent": "2026-12-08T13:27:00+00:00",
-    "date": "2026-12-08",
-    "couverture": {
-     "etat": "prevu",
-     "date": "2026-12-08",
-     "titre": "Ebola en RDC : les violences armées vont-elles rendre l'épidémie incontrôlable ?"
-    },
-    "note": 4,
-    "image": "https://img.lemde.fr/2026/12/01/337/0/6240/3120/644/322/60/0/711b417_ftp-1-sj3jni4dfarp-2026-12-01t132550z-268236242-rc28uoaerd0t-rtrmadp-3-congo-security.JPG",
-    "image_source": "Le Monde",
-    "titre_fr": "L'OMS alerte sur l'impossibilité de contenir Ebola en RDC face aux violences",
-    "en_clair": "L'OMS a alerté sur le fait que l'escalade de la violence en RDC rend « presque impossible » la lutte contre l'épidémie d'Ebola. Si le conflit ne cesse pas, contenir le virus deviendra impossible.",
-    "matiere_modele": "international",
-    "importance": "haute",
-    "une": false,
-    "theme": "Épidémie Ebola en RDC",
-    "theme_origine": "modele",
-    "coherence": "c4f86c16a5a0",
-    "doublon_de": "rdc-l-escalade-de-la-violence-rend-presque-impossible-la-lut"
-   },
-   {
-    "id": "presidentielle-2027-selon-un-sondage-odoxa-david-lisnard-l-e",
-    "titre": "Présidentielle 2027 : selon un sondage Odoxa, David Lisnard l'emporterait au second tour face à Marine Le Pen",
-    "domaine": "politique-institutions",
-    "score": 74.7,
-    "medias": [
-     "BFM TV",
-     "France Info",
-     "Le Nouvel Obs",
-     "Toute l'Europe"
-    ],
-    "liens": [
-     {
-      "source": "France Info",
-      "url": "https://www.franceinfo.fr/elections/direct-presidentielle-2027-un-sondage-odoxa-donne-david-lisnard-vainqueur-au-second-tour-face-a-marine-le-pen-le-premier-depuis-mars-a-donner-le-rn-potentiellement-perdant_8319396.html#xtor=RSS-3-[lestitres]",
-      "titre": "Présidentielle 2027 : selon un sondage Odoxa, David Lisnard l'emporterait au second tour face à Marine Le Pen"
-     },
-     {
-      "source": "France Info",
-      "url": "https://www.franceinfo.fr/elections/direct-presidentielle-2027-un-sondage-odoxa-donne-david-lisnard-vainqueur-au-second-tour-face-a-marine-le-pen-le-premier-depuis-mars-a-donner-le-rn-potentiellement-perdant_8319396.html#xtor=RSS-3-%5Bpolitique%5D",
-      "titre": "Présidentielle 2027 : selon un sondage Odoxa, David Lisnard l'emporterait au second tour face à Marine Le Pen"
-     },
-     {
-      "source": "Le Nouvel Obs",
-      "url": "https://www.nouvelobs.com/politique/20261208.OBS172070/presidentielle-2027-selon-notre-sondage-exclusif-lisnard-depasserait-le-pen-au-second-tour.html",
-      "titre": "Présidentielle 2027 : selon notre sondage exclusif, Lisnard dépasserait Le Pen au second tour"
-     }
-    ],
-    "extraits": [
-     "C'est le premier sondage depuis mars à donner le Rassemblement national potentiellement perdant. Encore faudrait-il que le maire de Cannes se qualifie pour le second tour.",
-     "Le dernier sondage Odoxa pour la presse régionale, Public Sénat et « le Nouvel Obs » confirme l’ascension du candidat « libéral sécuritaire » qui prend des points à Edouard Philippe comme à Marine Le Pen."
-    ],
-    "contexte": "",
-    "recent": "2026-12-08T13:13:16+00:00",
-    "date": "2026-12-08",
-    "couverture": {
-     "etat": "non",
-     "raison": "fait"
-    },
-    "note": 2,
-    "image": "https://www.franceinfo.fr/pictures/EM2wtFzMNEBovtSFSsHauvnCPpQ/0x103:1200x778/432x243/filters:format(jpg)/2026/12/08/6b179716a3f7e094934191.jpg",
-    "image_source": "France Info",
-    "titre_fr": "Sondage : David Lisnard l'emporterait au second tour de la présidentielle 2027 face à Marine Le Pen",
-    "en_clair": "Un sondage Odoxa donne David Lisnard vainqueur au second tour de la présidentielle 2027 face à Marine Le Pen. C'est le premier sondage depuis mars à donner le Rassemblement national potentiellement perdant.",
-    "matiere_modele": "politique-institutions",
-    "importance": "normale",
-    "une": false,
-    "theme": "Présidentielle 2027",
-    "theme_origine": "modele",
-    "coherence": "85a4c2a4d6ee",
-    "climat": {
-     "sens": "on",
-     "facteur": "avis du modèle",
-     "importance": 16
-    },
-    "climat_ia": true
-   },
-   {
-    "id": "belgian-murderer-escapes-prison-by-swapping-clothes-with-tee",
-    "titre": "Belgian murderer escapes prison by swapping clothes with teen daughter",
-    "domaine": "international",
-    "score": 73.3,
-    "medias": [
-     "Al Jazeera",
-     "BBC",
-     "Deutsche Welle",
-     "New York Times",
-     "Straits Times"
-    ],
-    "liens": [
-     {
-      "source": "BBC World",
-      "url": "https://www.bbc.co.uk/news/articles/cw23j99l87y8o?at_medium=RSS&at_campaign=rss",
-      "titre": "Belgian murderer swaps clothes with daughter to escape prison"
-     },
-     {
-      "source": "New York Times",
-      "url": "https://www.nytimes.com/2026/12/07/world/europe/daughter-swap-prison-escape-belgium.html",
-      "titre": "Woman Escapes Prison by Swapping Clothes With Her Teen Daughter"
-     },
-     {
-      "source": "Al Jazeera",
-      "url": "https://www.aljazeera.com/news/2026/12/8/belgian-prison-break-how-did-a-murderer-escape-dressed-as-her-daughter?traffic_source=rss",
-      "titre": "Belgian prison break: How did a murderer escape dressed as her daughter?"
-     }
-    ],
-    "extraits": [
-     "Jessica Lancini was serving 30 years in prison near Brussels for the murder of her ex-husband in 2019.",
-     "Jessica Lancini, convicted of murdering her husband, escaped a Belgian prison on Sunday after a private visit with her daughter, who stayed in the facility.",
-     "Jessica Lancini, serving 30 years for killing her ex-husband, swapped places with her daughter during a prison visit."
-    ],
-    "contexte": "",
-    "recent": "2026-12-08T13:23:37+00:00",
-    "date": "2026-12-08",
-    "couverture": {
-     "etat": "non",
-     "raison": "fait"
-    },
-    "note": 1,
-    "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/2528/live/f7916510-f25c-11f1-a094-5fdc692f3e33.png",
-    "image_source": "BBC World",
-    "titre_fr": "Une meurtrière belge s'évade de prison en échangeant ses vêtements avec sa fille",
-    "en_clair": "Jessica Lancini, condamnée à 30 ans de prison pour le meurtre de son ex-mari, s'est évadée en échangeant ses vêtements avec sa fille adolescente lors d'une visite. Sa fille est restée dans la prison.",
-    "matiere_modele": "international",
-    "importance": "normale",
-    "une": false,
-    "theme": "",
-    "theme_origine": "modele",
-    "coherence": "d013d3510fe2",
-    "climat": {
-     "sens": "off",
-     "facteur": "avis du modèle",
-     "importance": 20
-    },
-    "climat_ia": true
-   },
-   {
-    "id": "like-a-giant-sponge-restoring-uk-temperate-rainforests-may-r",
-    "titre": "‘Like a giant sponge’: restoring UK temperate rainforests may reduce downstream flood risk",
-    "domaine": "sciences-environnement",
-    "score": 68.3,
-    "medias": [
-     "Phys.org",
-     "The Guardian"
-    ],
-    "liens": [
-     {
-      "source": "The Guardian",
-      "url": "https://www.theguardian.com/environment/2026/dec/08/restoring-uk-temperate-rainforests-reduce-downstream-flood-risk",
-      "titre": "‘Like a giant sponge’: restoring UK temperate rainforests may reduce downstream flood risk"
-     },
-     {
-      "source": "Phys.org",
-      "url": "https://phys.org/news/2026-12-britain-lost-rainforests.html",
-      "titre": "Britain's lost rainforests could dramatically reduce flooding"
-     }
-    ],
-    "extraits": [
-     "Study highlights role of mosses and lichens in slowly releasing rainwater, potentially lowering flood peaks by up to 40% Restoring temperate rainforests in the British uplands could reduce the flood risk for communities",
-     "If restored fully, temperate rainforests could reduce flooding downstream by up to 40%, according to a University of Leeds study, the first of its kind in the U.K."
-    ],
-    "contexte": "",
-    "recent": "2026-12-08T07:40:01-05:00",
-    "date": "2026-12-08",
-    "couverture": {
-     "etat": "non",
-     "raison": "stock"
-    },
-    "note": 2,
-    "image": "https://i.guim.co.uk/img/media/fd99920302e710c38df691f79541ca8407516899/629_0_5600_4480/master/5600.jpg?width=140&quality=85&auto=format&fit=max&s=370f4c36a8bf4bd44dc8daba41e4c2da",
-    "image_source": "The Guardian",
-    "titre_fr": "Restaurer les forêts tempérées du Royaume-Uni pourrait réduire les risques d'inondation",
-    "en_clair": "Une étude de l'Université de Leeds montre que la restauration des forêts tempérées pourrait réduire les inondations en aval jusqu'à 40%. Les mousses et lichens de ces forêts agissent comme une éponge en retenant l'eau de pluie.",
-    "matiere_modele": "sciences-environnement",
-    "importance": "normale",
-    "une": false,
-    "theme": "Climat et météo",
-    "theme_origine": "modele",
-    "coherence": "2f77b67fd134",
-    "climat": {
-     "sens": "on",
-     "facteur": "avis du modèle",
-     "importance": 8
-    },
-    "climat_ia": true
-   },
-   {
-    "id": "central-tokyo-breaks-annual-rainfall-record-for-first-time-i",
-    "titre": "Central Tokyo breaks annual rainfall record for first time in 88 years",
-    "domaine": "sciences-environnement",
-    "score": 68.3,
-    "medias": [
-     "Japan Times",
-     "Phys.org"
-    ],
-    "liens": [
-     {
-      "source": "Japan Times",
-      "url": "https://www.japantimes.co.jp/news/2026/12/08/japan/tokyo-rainfall-record/",
-      "titre": "Central Tokyo breaks annual rainfall record for first time in 88 years"
-     },
-     {
-      "source": "Phys.org",
-      "url": "https://phys.org/news/2026-12-central-tokyo-annual-rainfall.html",
-      "titre": "Central Tokyo logs record annual rainfall"
-     }
-    ],
-    "extraits": [
-     "The area logged 2,230 millimeters of rainfall, beating the 2,229.6 mm recorded in 1938 by a slim margin.",
-     "A record amount of rainfall has pounded central Tokyo in 2026, Japan's weather agency said on Tuesday, surpassing the previous high set in 1938."
-    ],
-    "contexte": "",
-    "recent": "2026-12-08T05:40:01-05:00",
-    "date": "2026-12-08",
-    "couverture": {
-     "etat": "non",
-     "raison": "stock"
-    },
-    "note": 2,
-    "image": "https://www.japantimes.co.jp/japantimes/uploads/images/2026/12/08/thumbs/400x400/578175.jpg",
-    "image_source": "Japan Times",
-    "titre_fr": "Tokyo bat son record annuel de précipitations pour la première fois en 88 ans",
-    "en_clair": "Le centre de Tokyo a enregistré un record de précipitations annuelles, dépassant le précédent record datant de 1938. L'agence météorologique japonaise a annoncé ce nouveau record.",
-    "matiere_modele": "sciences-environnement",
-    "importance": "normale",
-    "une": false,
-    "theme": "Climat et météo",
-    "theme_origine": "modele",
-    "coherence": "ddf36c211c39",
-    "climat": {
-     "sens": "off",
-     "facteur": "avis du modèle",
-     "importance": 8
-    },
-    "climat_ia": true
-   },
-   {
-    "id": "november-just-shattered-another-dire-temperature-record-the-",
-    "titre": "November just ‘shattered’ another dire temperature record—the first month above 2 degrees C of warming",
-    "domaine": "sciences-environnement",
-    "score": 68.3,
-    "medias": [
-     "Scientific American",
-     "South China Morning Post"
-    ],
-    "liens": [
-     {
-      "source": "Scientific American",
-      "url": "https://www.scientificamerican.com/article/november-just-shattered-another-dire-temperature-record-the-first-month-above-2-degrees-c-of-warming/",
-      "titre": "November just ‘shattered’ another dire temperature record—the first month above 2 degrees C of warming"
-     }
-    ],
-    "extraits": [
-     "Hong Kong temperatures will drop to around 16 degrees Celsius (60.8 Fahrenheit) on Thursday and Friday under the influence of a cold front, following two unusually warm, record-breaking minimum readings in December. The",
-     "The planet has surpassed two degrees Celsius above preindustrial levels for the first time on record, a milestone driven by El Niño"
-    ],
-    "contexte": "",
-    "recent": "2026-12-08T10:14:34+00:00",
-    "date": "2026-12-08",
-    "couverture": {
-     "etat": "non",
-     "raison": "stock"
-    },
-    "note": 3,
-    "titre_fr": "Novembre franchit pour la première fois le seuil de 2°C de réchauffement",
-    "en_clair": "Novembre a été le premier mois à dépasser 2°C au-dessus des niveaux préindustriels. Ce record est lié au phénomène El Niño.",
-    "matiere_modele": "sciences-environnement",
-    "importance": "normale",
-    "une": false,
-    "theme": "Climat et météo",
-    "theme_origine": "modele",
-    "coherence": "2119403d896f",
-    "doublon_de": "global-warming-breaches-2c-for-first-time-in-monthly-record"
-   },
-   {
-    "id": "rba-interest-rates-reserve-bank-governor-says-difficult-year",
-    "titre": "RBA interest rates: Reserve Bank governor says ‘difficult year’ ahead despite board decision to keep cash rate on hold",
-    "domaine": "economie-entreprises",
-    "score": 68.3,
-    "medias": [
-     "Banque centrale européenne",
-     "The Guardian"
-    ],
-    "liens": [
-     {
-      "source": "The Guardian",
-      "url": "https://www.theguardian.com/australia-news/2026/dec/08/reserve-bank-australia-rba-interest-rates-decision-december-2026",
-      "titre": "RBA interest rates: Reserve Bank governor says ‘difficult year’ ahead despite board decision to keep cash rate on hold"
-     }
-    ],
-    "extraits": [
-     "At final meeting of 2026, Reserve Bank of Australia board held its official cash rate at 4.85%, avoiding a sixth rate hike in a year Get our breaking news email , free app or daily news podcast The Reserve Bank has held"
-    ],
-    "contexte": "",
-    "recent": "2026-12-08T09:26:48+00:00",
-    "date": "2026-12-08",
-    "couverture": {
-     "etat": "non",
-     "raison": "fait"
-    },
-    "note": 2,
-    "image": "https://i.guim.co.uk/img/media/a2c798ad4ad83fbc95cfdf2c00d1bbc6f6d9275d/250_0_2500_2000/master/2500.jpg?width=140&quality=85&auto=format&fit=max&s=c99f6775784872d006685d31ff60421c",
-    "image_source": "The Guardian",
-    "titre_fr": "La banque centrale australienne maintient son taux directeur à 4,85 %",
-    "en_clair": "La Reserve Bank of Australia a maintenu son taux directeur à 4,85 %, évitant une sixième hausse en un an. Le gouverneur prévoit une année difficile, ce qui pèse sur les perspectives économiques du pays.",
-    "matiere_modele": "economie-entreprises",
-    "importance": "normale",
-    "une": false,
-    "theme": "",
-    "theme_origine": "modele",
-    "coherence": "e126e6398a68",
-    "climat": {
-     "sens": "off",
-     "facteur": "avis du modèle",
-     "importance": 8
-    },
-    "climat_ia": true
-   },
-   {
-    "id": "philip-lane-chef-economiste-de-la-bce-une-intervention-de-la",
-    "titre": "Philip Lane, chef économiste de la BCE : « Une intervention de la Banque centrale européenne ne se justifie pas si le problème est une absence de plan budgétaire solide en France »",
-    "domaine": "economie-entreprises",
-    "score": 68.3,
-    "medias": [
-     "Banque centrale européenne",
-     "Le Monde"
-    ],
-    "liens": [
-     {
-      "source": "Le Monde",
-      "url": "https://www.lemonde.fr/economie/article/2026/12/08/une-intervention-de-la-banque-centrale-europeenne-ne-se-justifie-pas-en-cas-d-absence-de-plan-budgetaire-solide-en-france-estime-philip-lane-chef-economiste-de-la-bce_6819427_3234.html",
-      "titre": "Philip Lane, chef économiste de la BCE : « Une intervention de la Banque centrale européenne ne se justifie pas si le problème est une absence de plan budgétaire solide en France »"
-     }
-    ],
-    "extraits": [
-     "Le numéro deux de la Banque centrale européenne, et ancien gouverneur de la banque centrale d’Irlande, confirme, dans un entretien au « Monde », qu’une hausse des taux d’intérêt est presque certaine le 17 décembre et aff"
-    ],
-    "contexte": "",
-    "recent": "2026-12-08T08:30:00+01:00",
-    "date": "2026-12-08",
-    "couverture": {
-     "etat": "non",
-     "raison": "fait"
-    },
-    "note": 2,
-    "image": "https://img.lemde.fr/2026/12/08/237/0/3000/1500/644/322/60/0/957db6d_upload-1-yznaqheobuov-39317982.jpg",
-    "image_source": "Le Monde",
-    "titre_fr": "Philip Lane juge inutile une intervention de la BCE en France",
-    "en_clair": "Le chef économiste de la BCE estime qu'une hausse des taux est presque certaine le 17 décembre. Il précise qu'une intervention de la banque centrale ne se justifie pas en l'absence d'un plan budgétaire solide en France.",
-    "matiere_modele": "economie-entreprises",
-    "importance": "normale",
-    "une": false,
-    "theme": "",
-    "theme_origine": "modele",
-    "coherence": "7a104c74c711",
-    "climat": {
-     "sens": "off",
-     "facteur": "avis du modèle",
-     "importance": 8
-    },
-    "climat_ia": true
-   },
-   {
-    "id": "openai-claims-breakthrough-on-century-old-mathematics-questi",
-    "titre": "OpenAI claims breakthrough on century-old mathematics question",
-    "domaine": "sciences-environnement",
-    "score": 68.0,
-    "medias": [
-     "Nature",
-     "Scientific American",
-     "The Guardian"
-    ],
-    "liens": [
-     {
-      "source": "The Guardian",
-      "url": "https://www.theguardian.com/technology/2026/dec/08/openai-claims-century-old-mathematics-question-breakthrough",
-      "titre": "OpenAI claims breakthrough on century-old mathematics question"
-     },
-     {
-      "source": "Nature",
-      "url": "https://www.nature.com/articles/d41586-026-03994-0",
-      "titre": "OpenAI claims another maths breakthrough as Poincaré conjecture falls to AI"
-     },
-     {
-      "source": "Scientific American",
-      "url": "https://www.scientificamerican.com/article/openais-new-math-breakthrough-might-yield-better-ai-someday/",
-      "titre": "OpenAI’s new math breakthrough might yield better AI—someday"
-     }
-    ],
-    "extraits": [
-     "The tech company claimed to have disproven the smooth four-dimensional Poincaré conjecture, the latest in a series of advances in theoretical math via AI’s assistance OpenAI claims to have made another breakthrough that",
-     "Mathematicians have struggled for generations to set bounds on a fundamental operation called matrix multiplication. Artificial intelligence has now delivered a surprisingly elegant answer"
-    ],
-    "contexte": "",
-    "recent": "2026-12-08T11:00:48+00:00",
-    "date": "2026-12-08",
-    "couverture": {
-     "etat": "non",
-     "raison": "stock"
-    },
-    "note": 2,
-    "image": "https://i.guim.co.uk/img/media/3155e988839103aea4d0ad63e63777c21a8c45a4/484_0_4840_3872/master/4840.jpg?width=140&quality=85&auto=format&fit=max&s=e354c932bc30d0f9b471a0e15dac6b87",
-    "image_source": "The Guardian",
-    "titre_fr": "OpenAI affirme avoir résolu un problème mathématique centenaire",
-    "en_clair": "OpenAI prétend avoir réfuté la conjecture de Poincaré en dimension quatre, une avancée en mathématiques théoriques grâce à l'IA. Cette percée pourrait à terme améliorer les capacités des intelligences artificielles.",
-    "matiere_modele": "sciences-environnement",
-    "importance": "normale",
-    "une": false,
-    "theme": "Intelligence artificielle",
-    "theme_origine": "modele",
-    "coherence": "a754b280cf7f",
-    "climat": {
-     "sens": "on",
-     "facteur": "avis du modèle",
-     "importance": 12
-    },
-    "climat_ia": true
-   },
-   {
-    "id": "conflits-epidemies-climat-l-onu-sollicite-37-milliards-de-do",
-    "titre": "Conflits, épidémies, climat : l’ONU sollicite 37 milliards de dollars pour l’aide humanitaire en 2027",
-    "domaine": "international",
-    "score": 68.0,
-    "medias": [
-     "BFM",
-     "France 24",
-     "Nations unies"
-    ],
-    "liens": [
-     {
-      "source": "France 24",
-      "url": "https://www.france24.com/fr/europe/20261207-onu-lance-lev%C3%A9e-fonds-37-milliards-dollars-pour-aide-humanitaire-2027",
-      "titre": "L'ONU lance une levée de fonds de 37 milliards de dollars pour l'aide humanitaire en 2027"
-     },
-     {
-      "source": "Nations unies (fr)",
-      "url": "https://news.un.org/feed/view/fr/story/2026/12/1159962",
-      "titre": "Conflits, épidémies, climat : l’ONU sollicite 37 milliards de dollars pour l’aide humanitaire en 2027"
-     }
-    ],
-    "extraits": [
-     "Pour faire face aux souffrances liées aux conflits, aux urgences climatiques et aux épidémies, l'ONU demande une aide de 37 milliards de dollars pour venir en aide à 148 millions de personnes en 2027.",
-     "La barre des 5 milliards de passagers sera une nouvelle fois passée, estime l'Iata, le lobby des compagnies aériennes.",
-     "Face aux conflits, aux crises climatiques et aux épidémies, l’ONU et ses partenaires sollicitent 37 milliards de dollars pour financer l’aide humanitaire en 2027 à travers le monde. Cette enveloppe, en hausse de 4 millia"
-    ],
-    "contexte": "",
-    "recent": "2026-12-08T10:32:33+00:00",
-    "date": "2026-12-08",
-    "couverture": {
-     "etat": "non",
-     "raison": "stock"
-    },
-    "note": 2,
-    "image": "https://s.france24.com/media/display/23e77eca-f207-11f1-92b7-39135063a4e7/w:1024/p:16x9/AP26319787625044.jpg",
-    "image_source": "France 24",
-    "titre_fr": "L'ONU demande 37 milliards de dollars pour l'aide humanitaire en 2027",
-    "en_clair": "L'ONU sollicite 37 milliards de dollars pour venir en aide à 148 millions de personnes touchées par les conflits, le climat et les épidémies. Cette enveloppe en hausse montre l'aggravation des besoins humanitaires mondiaux.",
-    "matiere_modele": "international",
-    "importance": "normale",
-    "une": false,
-    "theme": "",
-    "theme_origine": "modele",
-    "coherence": "ae5b8370175c",
-    "climat": {
-     "sens": "off",
-     "facteur": "avis du modèle",
-     "importance": 12
-    },
-    "climat_ia": true
-   },
-   {
-    "id": "trump-doj-memo-justifies-using-tiktok-settlement-funds-to-pa",
-    "titre": "Trump DOJ memo justifies using TikTok settlement funds to pay for triumphal arch",
-    "domaine": "international",
-    "score": 66.7,
-    "medias": [
-     "BBC",
-     "Euronews",
-     "Straits Times",
-     "The Hindu"
-    ],
-    "liens": [
-     {
-      "source": "Euronews",
-      "url": "https://www.euronews.com/2026/12/08/trump-to-use-300mn-tiktok-settlement-to-fund-construction-of-triumphal-arch-in-washington",
-      "titre": "Trump to use $300mn TikTok settlement to fund construction of triumphal arch in Washington"
-     },
-     {
-      "source": "BBC World",
-      "url": "https://www.bbc.co.uk/news/articles/cwj05vd72g18o?at_medium=RSS&at_campaign=rss",
-      "titre": "White House uses $300m in settlement funds for Trump's DC projects"
-     },
-     {
-      "source": "Straits Times",
-      "url": "https://www.straitstimes.com/world/united-states/trump-doj-memo-justifies-using-tiktok-settlement-funds-to-pay-for-triumphal-arch",
-      "titre": "Trump DOJ memo justifies using TikTok settlement funds to pay for triumphal arch"
-     }
-    ],
-    "extraits": [
-     "Trump has launched multiple projects without seeking approval or funding from Congress as he tries to remake the nation’s capital, including a proposed 76-metre triumphal arch.",
-     "Vice-President JD Vance says the money is being used to \"benefit\" the American people but some experts are questioning the move.",
-     "He said he was “entitled to use it for the enhancement of Washington”."
-    ],
-    "contexte": "",
-    "recent": "2026-12-08T05:40:52+01:00",
-    "date": "2026-12-08",
-    "couverture": {
-     "etat": "non",
-     "raison": "stock"
-    },
-    "note": 2,
-    "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/35c3/live/f12802f0-f276-11f1-99b6-a35a62fa4264.jpg",
-    "image_source": "BBC World",
-    "titre_fr": "La Maison Blanche utilise 300 millions de dollars d'un accord TikTok",
-    "en_clair": "Le département de la Justice justifie l'utilisation de 300 millions de dollars issus d'un accord avec TikTok pour financer un arc de triomphe à Washington. Des experts contestent cette décision, qui contourne l'approbation du Congrès.",
-    "matiere_modele": "politique-institutions",
-    "importance": "normale",
-    "une": false,
-    "theme": "Trump et États-Unis",
-    "theme_origine": "modele",
-    "coherence": "10b3079c1293",
-    "climat": {
-     "sens": "off",
-     "facteur": "avis du modèle",
-     "importance": 16
-    },
-    "climat_ia": true
-   },
-   {
-    "id": "faut-il-defier-trump-ou-chercher-un-compromis-le-dilemme-des",
-    "titre": "Faut-il défier Trump ou chercher un compromis ? Le dilemme des Occidentaux pour la survie de la Cour pénale internationale",
-    "domaine": "international",
-    "score": 65.8,
-    "medias": [
-     "Challenges",
-     "IRIS"
-    ],
-    "liens": [
-     {
-      "source": "Challenges",
-      "url": "https://www.challenges.fr/monde/faut-il-defier-trump-ou-chercher-un-compromis-le-dilemme-des-occidentaux-pour-la-survie-de-la-cour-penale-internationale_647449",
-      "titre": "Faut-il défier Trump ou chercher un compromis ? Le dilemme des Occidentaux pour la survie de la Cour pénale internationale"
-     },
-     {
-      "source": "IRIS",
-      "url": "https://www.iris-france.org/la-cour-penale-internationale-face-a-lultimatum-americain/",
-      "titre": "La Cour pénale internationale face à l’ultimatum américain"
-     }
-    ],
-    "extraits": [
-     "Première juridiction permanente de l’ONU destinée à juger les responsables des crimes de masse les plus graves, la Cour pénale internationale est menacée dans son existence même par l’administration Trump, décidée à la d",
-     "Du 30 novembre au 7 décembre 2026 s’est tenue à La Haye la 25e Assemblée des États parties au statut de Rome dans un climat inédit : jamais la Cour pénale internationale (CPI) n’a été exposée à un tel risque d’entrave à"
-    ],
-    "contexte": "",
-    "recent": "2026-12-08T11:04:02+00:00",
-    "date": "2026-12-08",
-    "couverture": {
-     "etat": "non",
-     "raison": "stock"
-    },
-    "note": 3,
-    "image": "https://www.challenges.fr/_ipx/f_jpg&s_1200x630&enlarge_true/cha%2Fstatic%2F2026-12%2F66089.HR_0.jpg%3FVersionId%3DmhKU4LOz7nNZDN0xnMI4tV0heY3nM5Pc",
-    "image_source": "Challenges",
-    "titre_fr": "La Cour pénale internationale menacée par l'administration Trump",
-    "en_clair": "La CPI est confrontée à un ultimatum américain qui met en danger son existence même. Les États parties doivent choisir entre défier Washington ou chercher un compromis pour sauver la juridiction.",
-    "matiere_modele": "international",
-    "importance": "normale",
-    "une": false,
-    "theme": "Trump et États-Unis",
-    "theme_origine": "modele",
-    "coherence": "7acafd2790eb",
-    "climat": {
-     "sens": "off",
-     "facteur": "avis du modèle",
-     "importance": 8
-    },
-    "climat_ia": true
-   },
-   {
-    "id": "alexandria-ocasio-cortez-to-run-for-us-senate-in-2028",
-    "titre": "Alexandria Ocasio-Cortez to run for US Senate in 2028",
-    "domaine": "international",
-    "score": 64.2,
-    "medias": [
-     "BBC",
-     "Financial Times",
-     "Straits Times",
-     "The Hindu"
-    ],
-    "liens": [
-     {
-      "source": "BBC News",
-      "url": "https://www.bbc.co.uk/news/articles/c6rmgpnrznwmo?at_medium=RSS&at_campaign=rss",
-      "titre": "Alexandria Ocasio-Cortez to run for Senate in 2028"
-     },
-     {
-      "source": "Straits Times",
-      "url": "https://www.straitstimes.com/world/united-states/progressive-alexandria-ocasio-cortez-launches-bid-to-succeed-schumer-in-us-senate",
-      "titre": "Progressive Alexandria Ocasio-Cortez launches bid to succeed Schumer in US Senate"
-     }
-    ],
-    "extraits": [
-     "The announcement comes after Senate Minority Leader Chuck Schumer announced he will retire.",
-     "She said she would formally launch a campaign in the new year."
-    ],
-    "contexte": "",
-    "recent": "2026-12-08T14:18:38+00:00",
-    "date": "2026-12-08",
-    "couverture": {
-     "etat": "non",
-     "raison": "stock"
-    },
-    "note": 2,
-    "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/ffd3/live/be2fceb0-f30b-11f1-99b6-a35a62fa4264.jpg",
-    "image_source": "BBC News",
-    "titre_fr": "Alexandria Ocasio-Cortez candidate au Sénat américain en 2028",
-    "en_clair": "Alexandria Ocasio-Cortez a annoncé sa candidature au Sénat pour 2028. Elle lancera officiellement sa campagne au début de l'année prochaine.",
-    "matiere_modele": "politique-institutions",
-    "importance": "normale",
-    "une": false,
-    "theme": "Trump et États-Unis",
-    "theme_origine": "modele",
-    "coherence": "c24380df7666",
-    "doublon_de": "la-figure-de-la-gauche-americaine-alexandria-ocasio-cortez-c"
-   },
-   {
-    "id": "wall-street-s-biggest-stock-markets-introduce-round-the-cloc",
-    "titre": "Wall Street’s Biggest Stock Markets Introduce Round-the-Clock Trading",
-    "domaine": "economie-entreprises",
-    "score": 64.2,
-    "medias": [
-     "Al Jazeera",
-     "BBC",
-     "New York Times",
-     "The Guardian"
-    ],
-    "liens": [
-     {
-      "source": "BBC",
-      "url": "https://www.bbc.co.uk/news/articles/cm7025epy6n3o?at_medium=RSS&at_campaign=rss",
-      "titre": "New 23-hour-a-day Wall Street trading kicks off"
-     },
-     {
-      "source": "The Guardian",
-      "url": "https://www.theguardian.com/business/2026/dec/06/wall-street-23-hour-trading-begins",
-      "titre": "Wall Street’s opening bell sounds a different tune as 23 hours-a-day trading begins"
-     }
-    ],
-    "extraits": [
-     "Investors in key Asian financial hubs can now more easily trade US shares during their own working day.",
-     "Move prompted by popularity of global retail trading apps and 24-hour dealing in assets such as crypto and FX The ringing of the opening and closing bell has marked the start and end of trading on Wall Street for more th"
-    ],
-    "contexte": "",
-    "recent": "2026-12-08T09:19:49+00:00",
-    "date": "2026-12-08",
-    "couverture": {
-     "etat": "non",
-     "raison": "fait"
-    },
-    "note": 2,
-    "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/7dff/live/17848fb0-f1ee-11f1-8a6a-99a06e0f920d.png",
-    "image_source": "BBC",
-    "titre_fr": "Les marchés boursiers de Wall Street passent au trading continu",
-    "en_clair": "Les plus grandes Bourses de Wall Street introduisent des séances de trading de 23 heures sur 24. Cette évolution facilite l'accès des investisseurs asiatiques aux actions américaines pendant leur journée de travail.",
-    "matiere_modele": "economie-entreprises",
-    "importance": "normale",
-    "une": false,
-    "theme": "",
-    "theme_origine": "modele",
-    "coherence": "d46c8ef085af",
-    "climat": {
-     "sens": "on",
-     "facteur": "avis du modèle",
-     "importance": 16
-    },
-    "climat_ia": true
-   },
-   {
-    "id": "vietnam-seeking-a-trade-deal-unveils-plans-for-919-million-t",
-    "titre": "Vietnam, Seeking a Trade Deal, Unveils Plans for $919 Million Trump Tower",
-    "domaine": "international",
-    "score": 64.2,
-    "medias": [
-     "New York Times",
-     "The Guardian",
-     "The Hindu",
-     "Washington Post"
-    ],
-    "liens": [
-     {
-      "source": "The Guardian",
-      "url": "https://www.theguardian.com/world/2026/dec/08/vietnam-unveils-plans-for-an-86-storey-trump-tower-in-hanoi-making-it-the-citys-tallest-skyscraper",
-      "titre": "Vietnam unveils plans for an 86-storey Trump Tower in Hanoi, making it the city’s tallest skyscraper"
-     },
-     {
-      "source": "New York Times",
-      "url": "https://www.nytimes.com/2026/12/07/world/asia/vietnam-trump-tower-hanoi.html",
-      "titre": "Vietnam, Seeking a Trade Deal, Unveils Plans for $919 Million Trump Tower"
-     },
-     {
-      "source": "Washington Post",
-      "url": "https://www.washingtonpost.com/world/2026/12/07/vietnam-announces-new-86-story-trump-tower-hanoi/",
-      "titre": "Vietnam announces new 86-story Trump Tower in Hanoi"
-     }
-    ],
-    "extraits": [
-     "At 360 metres, the 86-storey skyscraper was announced as the country attempts to secure a new trade deal with the US to avoid latest round of tariffs Vietnam’s government has unveiled plans for the construction of an 86-",
-     "Facing steep U.S. tariffs again, Vietnam is favoring a project in Hanoi that enriches the Trump family, on land linked to the developer of a Trump golf course.",
-     "The mammoth project comes as the U.S. and Vietnam work toward a trade deal."
-    ],
-    "contexte": "",
-    "recent": "2026-12-08T01:19:54+00:00",
-    "date": "2026-12-08",
-    "couverture": {
-     "etat": "non",
-     "raison": "stock"
-    },
-    "note": 2,
-    "image": "https://i.guim.co.uk/img/media/207473417d6d31e17acb61090ab7c19bab0bdbe1/502_0_4933_3946/master/4933.jpg?width=140&quality=85&auto=format&fit=max&s=c91e96be005068fa84e2af0ffabc1b79",
-    "image_source": "The Guardian",
-    "titre_fr": "Le Vietnam dévoile un projet de tour Trump de 86 étages à Hanoï",
-    "en_clair": "Le Vietnam annonce la construction d'une tour Trump de 919 millions de dollars, la plus haute de la ville. Ce projet vise à obtenir un accord commercial avec les États-Unis et à éviter de nouveaux droits de douane.",
-    "matiere_modele": "international",
-    "importance": "normale",
-    "une": false,
-    "theme": "Trump et États-Unis",
-    "theme_origine": "modele",
-    "coherence": "0ae1a5f0daea",
-    "climat": {
-     "sens": "on",
-     "facteur": "avis du modèle",
-     "importance": 16
-    },
-    "climat_ia": true
-   },
-   {
-    "id": "why-europe-s-progressive-parties-should-use-strategic-foresi",
-    "titre": "Why Europe’s progressive parties should use strategic foresight to reclaim the future",
-    "domaine": "politique-institutions",
-    "score": 61.7,
-    "medias": [
-     "The Conversation"
-    ],
-    "liens": [
-     {
-      "source": "The Conversation France",
-      "url": "https://theconversation.com/why-europes-progressive-parties-should-use-strategic-foresight-to-reclaim-the-future-297560",
-      "titre": "Why Europe’s progressive parties should use strategic foresight to reclaim the future"
-     }
-    ],
-    "extraits": [
-     "Europe’s dense run of national elections is underway, but its progressive parties are approaching them without a compelling vision of the future. Can foresight help close that gap?"
-    ],
-    "contexte": "",
-    "recent": "2026-12-07T15:28:31+00:00",
-    "date": "2026-12-07",
-    "couverture": {
-     "etat": "non",
-     "raison": "media"
-    },
-    "note": 1,
-    "titre_fr": "Les partis progressistes européens invités à utiliser la prospective",
-    "en_clair": "Un article suggère que les partis progressistes européens manquent d'une vision d'avenir convaincante. La prospective stratégique pourrait les aider à combler ce déficit et à reconquérir l'avenir politique.",
-    "matiere_modele": "politique-institutions",
-    "image": "https://images.theconversation.com/files/776491/original/file-20261206-62-cwhze0.jpg?ixlib=rb-4.1.1&rect=7%2C0%2C5721%2C2860&q=45&auto=format&w=1356&h=668&fit=crop",
-    "image_source": "The Conversation France",
-    "importance": "normale",
-    "une": false,
-    "theme": "Extrême droite en Europe",
-    "theme_origine": "modele",
-    "coherence": "b95c404376fd",
-    "climat": {
-     "sens": "off",
-     "facteur": "avis du modèle",
-     "importance": 4
-    },
-    "climat_ia": true
-   },
-   {
-    "id": "projet-starmind-les-scientifiques-s-organisent-pour-empecher",
-    "titre": "Projet Starmind : les scientifiques s'organisent pour empêcher SpaceX de lancer 1 million de satellites IA",
-    "domaine": "sciences-environnement",
-    "score": 61.3,
-    "medias": [
-     "Clubic",
-     "Scientific American"
-    ],
-    "liens": [
-     {
-      "source": "Clubic",
-      "url": "https://www.clubic.com/actualite-643345-projet-starmind-les-scientifiques-s-organisent-pour-empecher-spacex-de-lancer-1-million-de-satellites-ia.html",
-      "titre": "Projet Starmind : les scientifiques s'organisent pour empêcher SpaceX de lancer 1 million de satellites IA"
-     },
-     {
-      "source": "Scientific American",
-      "url": "https://www.scientificamerican.com/article/astronomers-are-aghast-at-spacexs-one-million-satellite-starmind-plan/",
-      "titre": "Astronomers are aghast at SpaceX’s one-million-satellite ‘Starmind’ plan"
-     }
-    ],
-    "extraits": [
-     "Le feu vert est donné mais la bataille ne fait que commencer. Face au projet Starmind, des scientifiques cherchent désormais la faille qui pourrait clouer au sol le million de satellites de SpaceX, dont les possibles rép",
-     "Soaring numbers of satellites are already causing major problems for space science, but some experts say a newly approved proposal for a million more poses an existential threat"
-    ],
-    "contexte": "Le 8 décembre 2026, SpaceX a reçu l'autorisation de lancer jusqu'à un million de satellites dans le cadre du projet Starmind.",
-    "recent": "2026-12-08T13:21:00+00:00",
-    "date": "2026-12-08",
-    "couverture": {
-     "etat": "prevu",
-     "date": "2026-12-11",
-     "titre": "Le projet Starmind de SpaceX va-t-il asphyxier l'astronomie mondiale ?"
-    },
-    "note": 4,
-    "image": "https://pic.clubic.com/v1/images/2455003/raw",
-    "image_source": "Clubic",
-    "titre_fr": "Des scientifiques s'opposent au projet Starmind de SpaceX",
-    "en_clair": "Des scientifiques cherchent à empêcher SpaceX de lancer un million de satellites, approuvé mais contesté. Ce projet menace gravement l'astronomie et la recherche spatiale par la multiplication des objets en orbite.",
-    "matiere_modele": "sciences-environnement",
-    "importance": "haute",
-    "une": false,
-    "theme": "Projet Starmind",
-    "theme_origine": "modele",
-    "coherence": "d7eb463b3d03",
-    "climat": {
-     "sens": "off",
-     "facteur": "avis du modèle",
-     "importance": 8
-    },
-    "climat_ia": true
-   },
-   {
-    "id": "elizabeth-warren-is-back-and-ready-to-take-on-trump-and-corp",
-    "titre": "Elizabeth Warren Is Back and Ready to Take On Trump and Corporate America",
-    "domaine": "international",
-    "score": 61.3,
-    "medias": [
-     "New York Times",
-     "Project Syndicate"
-    ],
-    "liens": [
-     {
-      "source": "New York Times",
-      "url": "https://www.nytimes.com/2026/12/07/us/politics/elizabeth-warren-banking-committee-trump-huang.html",
-      "titre": "Elizabeth Warren Is Back and Ready to Take On Trump and Corporate America"
-     }
-    ],
-    "extraits": [
-     "The Democrat from Massachusetts is poised to lead the powerful Senate Banking Committee and dig into the risks of A.I. and the Trump administration’s rollback of regulations.",
-     "President Donald Trump’s efforts to reinstate Nvidia CEO Jensen Huang call into question whose interests the managers and directors of US firms are supposed to serve. The moment CEOs start looking to politicians for job"
-    ],
-    "contexte": "",
-    "recent": "2026-12-07T18:24:16+00:00",
-    "date": "2026-12-07",
-    "couverture": {
-     "etat": "non",
-     "raison": "stock"
-    },
-    "note": 2,
-    "image": "https://static01.nyt.com/images/2026/12/07/multimedia/07dc-warren-01-lvbc/07dc-warren-01-lvbc-mediumSquareAt3X.jpg",
-    "image_source": "New York Times",
-    "titre_fr": "Elizabeth Warren prête à diriger la commission bancaire du Sénat",
-    "en_clair": "La sénatrice démocrate du Massachusetts devrait prendre la tête de la puissante commission bancaire. Elle compte s'attaquer aux risques de l'IA et au recul des régulations sous l'administration Trump.",
-    "matiere_modele": "politique-institutions",
-    "importance": "normale",
-    "une": false,
-    "theme": "Trump et États-Unis",
-    "theme_origine": "modele",
-    "coherence": "2e05e45e10de",
-    "climat": {
-     "sens": "off",
-     "facteur": "avis du modèle",
-     "importance": 8
-    },
-    "climat_ia": true
-   },
-   {
-    "id": "metro-boulot-compulsions-alimentaires-le-travail-nous-pousse",
-    "titre": "Métro, boulot… compulsions alimentaires : Le travail nous pousse-t-il à manger des aliments trop caloriques, gras ou sucrés ?",
-    "domaine": "sciences-environnement",
-    "score": 60.8,
-    "medias": [
-     "Le Nouvel Obs",
-     "The Conversation"
-    ],
-    "liens": [
-     {
-      "source": "Le Nouvel Obs",
-      "url": "https://www.nouvelobs.com/opinions/20261207.OBS165443/le-travail-nous-pousse-t-il-a-manger-des-aliments-trop-caloriques-gras-ou-sucres.html",
-      "titre": "Le travail nous pousse‑t‑il à manger des aliments trop caloriques, gras ou sucrés ?"
-     },
-     {
-      "source": "The Conversation France",
-      "url": "https://theconversation.com/metro-boulot-compulsions-alimentaires-le-travail-nous-pousse-t-il-a-manger-des-aliments-trop-caloriques-gras-ou-sucres-297942",
-      "titre": "Métro, boulot… compulsions alimentaires : Le travail nous pousse-t-il à manger des aliments trop caloriques, gras ou sucrés ?"
-     }
-    ],
-    "extraits": [
-     "Certaines contraintes au travail pourraient influencer les comportements alimentaires. En générant du stress ou, à l’inverse, de l’ennui, elles favoriseraient une quête de réconfort ou de récompense, qui pourrait passer",
-     "Certaines contraintes de travail peuvent influencer les comportements alimentaires et favoriser le recours à des aliments riches en gras et/ou en sucres. On fait le point sur les mécanismes impliqués."
-    ],
-    "contexte": "",
-    "recent": "2026-12-07T12:30:22+01:00",
-    "date": "2026-12-07",
-    "couverture": {
-     "etat": "non",
-     "raison": "stock"
-    },
-    "note": 1,
-    "titre_fr": "Le travail pousse-t-il à manger des aliments trop caloriques ?",
-    "en_clair": "Certaines contraintes de travail peuvent influencer les comportements alimentaires et favoriser le recours à des aliments riches en gras ou en sucres. Cela soulève la question de l'impact des conditions de travail sur la santé.",
-    "matiere_modele": "sciences-environnement",
-    "importance": "normale",
-    "une": false,
-    "theme": "",
-    "theme_origine": "modele",
-    "coherence": "eedb88eed75e",
-    "climat": {
-     "sens": "off",
-     "facteur": "avis du modèle",
-     "importance": 8
-    },
-    "climat_ia": true
-   },
-   {
-    "id": "plut-t-que-de-pourchasser-les-oligarques-nous-devons-nous-de",
-    "titre": "« Plutôt que de pourchasser les oligarques, nous devons nous demander comment ces fortunes colossales se constituent, puis modifier les règles qui les permettent »",
-    "domaine": "economie-entreprises",
-    "score": 60.8,
-    "medias": [
-     "Le Monde",
-     "Libération"
-    ],
-    "liens": [
-     {
-      "source": "Le Monde",
-      "url": "https://www.lemonde.fr/idees/article/2026/12/06/plutot-que-de-pourchasser-les-oligarques-nous-devons-nous-demander-comment-ces-fortunes-colossales-se-constituent-puis-modifier-les-regles-qui-les-permettent_6818814_3232.html",
-      "titre": "« Plutôt que de pourchasser les oligarques, nous devons nous demander comment ces fortunes colossales se constituent, puis modifier les règles qui les permettent »"
-     }
-    ],
-    "extraits": [
-     "La fiscalité sur les milliardaires n’est pas suffisante pour corriger les inégalités extrêmes, affirme l’économiste Mariana Mazzucato, dans une tribune au « Monde ». Elle appelle à une « pré-distribution » afin que, en a",
-     "Indiscrétions piquantes, maladresses vaches ou douces confessions : chaque jour, retrouvez les brèves qui auscultent le monde politique."
-    ],
-    "contexte": "",
-    "recent": "2026-12-07T10:32:25+00:00",
-    "date": "2026-12-07",
-    "couverture": {
-     "etat": "non",
-     "raison": "fait"
-    },
-    "note": 1,
-    "image": "https://img.lemde.fr/2026/02/25/125/0/1500/750/644/322/60/0/373b59e_upload-1-poskrjrwnpsg-frame-819.jpg",
-    "image_source": "Le Monde",
-    "titre_fr": "Plutôt que de pourchasser les oligarques, il faut modifier les règles",
-    "en_clair": "Une économiste appelle à une « pré-distribution » pour corriger les inégalités extrêmes, plutôt que de se focaliser sur la fiscalité des milliardaires. L'enjeu est de repenser les règles qui permettent la constitution de ces fortunes.",
-    "matiere_modele": "economie-entreprises",
-    "importance": "normale",
-    "une": false,
-    "theme": "",
-    "theme_origine": "modele",
-    "coherence": "b69de14e1965",
-    "climat": {
-     "sens": "on",
-     "facteur": "avis du modèle",
-     "importance": 8
-    },
-    "climat_ia": true
-   },
-   {
-    "id": "russia-cites-fake-phone-call-to-nix-european-role-in-peace-t",
-    "titre": "Russia Cites Fake Phone Call to Nix European Role in Peace Talks",
-    "domaine": "international",
-    "score": 59.8,
-    "medias": [
-     "Foreign Affairs",
-     "Foreign Policy"
-    ],
-    "liens": [
-     {
-      "source": "Foreign Policy",
-      "url": "https://foreignpolicy.com/2026/12/04/burnham-macron-fake-phone-call-ukraine-russia-peace-talks/",
-      "titre": "Russia Cites Fake Phone Call to Nix European Role in Peace Talks"
-     }
-    ],
-    "extraits": [
-     "A new security architecture for after the Ukraine war.",
-     "Experts believe a conversation between Burnham and Macron was likely fabricated."
-    ],
-    "contexte": "Le 8 décembre 2026, la Russie a invoqué un faux appel téléphonique entre le Premier ministre britannique Burnham et le président français Macron pour refuser la participation européenne aux pourparlers de paix sur l'Ukraine.",
-    "recent": "2026-12-04T22:24:32+00:00",
-    "date": "2026-12-04",
-    "couverture": {
-     "etat": "non",
-     "raison": "stock"
-    },
-    "note": 4,
-    "image": "https://foreignpolicy.com/wp-content/uploads/2026/12/RussiaUKFrance-GettyImages-2307543163.jpg",
-    "image_source": "Foreign Policy",
-    "titre_fr": "La Russie invoque un faux appel téléphonique pour écarter l'Europe des pourparlers de paix",
-    "en_clair": "La Russie cite un appel téléphonique entre des responsables européens, que des experts jugent probablement fabriqué, pour exclure l'Europe des négociations de paix. Cela remet en question le rôle de l'Europe dans la résolution du conflit.",
-    "matiere_modele": "international",
-    "importance": "haute",
-    "une": false,
-    "theme": "Ukraine et Russie",
-    "theme_origine": "modele",
-    "coherence": "2b8897f7b11f",
-    "climat": {
-     "sens": "off",
-     "facteur": "avis du modèle",
-     "importance": 8
-    },
-    "climat_ia": true
-   },
-   {
-    "id": "subway-killing-of-chinese-chef-sparks-anger-in-new-york-and-",
-    "titre": "Subway killing of Chinese chef sparks anger in New York and Beijing",
-    "domaine": "international",
-    "score": 59.7,
-    "medias": [
-     "BBC",
-     "Deutsche Welle",
-     "South China Morning Post",
-     "The Hindu"
-    ],
-    "liens": [
-     {
-      "source": "BBC World",
-      "url": "https://www.bbc.co.uk/news/articles/cj5y175vxe9ko?at_medium=RSS&at_campaign=rss",
-      "titre": "What we know about New York subway killing of chef Liang Jie Cai"
-     },
-     {
-      "source": "Deutsche Welle",
-      "url": "https://www.dw.com/en/china-condemns-killing-of-immigrant-chef-liang-jie-cai-in-new-york/a-80161349?maca=en-rss-en-all-1573-rdf",
-      "titre": "China condemns killing of immigrant chef Liang Jie Cai in New York"
-     }
-    ],
-    "extraits": [
-     "Three teenagers have been charged over the fatal beating of the Chinese immigrant on a subway platform.",
-     "Liang, also known as Jacky, was allegedly attacked by youths in New York's subway while coming home from a restaurant shift. Beijing has called for justice for the 42-year-old Chinese citizen."
-    ],
-    "contexte": "",
-    "recent": "2026-12-08T12:30:12+00:00",
-    "date": "2026-12-08",
-    "couverture": {
-     "etat": "non",
-     "raison": "stock"
-    },
-    "note": 2,
-    "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/21c1/live/ceea5c40-f25a-11f1-96a0-edd3735fea89.jpg",
-    "image_source": "BBC World",
-    "titre_fr": "Meurtre d'un chef chinois dans le métro de New York suscite la colère",
-    "en_clair": "Trois adolescents ont été inculpés pour le passage à tabac mortel d'un immigré chinois sur un quai de métro. Pékin a demandé justice pour la victime.",
-    "matiere_modele": "international",
-    "importance": "normale",
-    "une": false,
-    "theme": "",
-    "theme_origine": "modele",
-    "coherence": "0a0d5efa18bc",
-    "climat": {
-     "sens": "off",
-     "facteur": "avis du modèle",
-     "importance": 16
-    },
-    "climat_ia": true
-   },
-   {
-    "id": "consultation-parent-prof",
-    "titre": "Consultation parent/prof",
-    "domaine": "politique-institutions",
-    "score": 59.2,
-    "medias": [
-     "Le Monde"
-    ],
-    "liens": [
-     {
-      "source": "Le Monde",
-      "url": "https://www.lemonde.fr/une-annee-au-lycee/article/2026/12/08/consultation-parent-prof_6819493_6567162.html",
-      "titre": "Consultation parent/prof"
-     }
-    ],
-    "extraits": [],
-    "contexte": "",
-    "recent": "2026-12-08T15:22:06+01:00",
-    "date": "2026-12-08",
-    "couverture": {
-     "etat": "non",
-     "raison": "media"
-    },
-    "note": 1,
-    "image": "https://img.lemde.fr/2026/12/08/63/0/1296/648/644/322/60/0/dca0f9f_upload-1-ydas8un7beza-erre-lyceeblog-108-couleur-copie.jpg",
-    "image_source": "Le Monde",
-    "titre_fr": "Consultation entre parents et professeurs",
-    "en_clair": "Une consultation est organisée entre parents et professeurs.",
-    "matiere_modele": "politique-institutions",
-    "importance": "normale",
-    "une": false,
-    "theme": "",
-    "theme_origine": "modele",
-    "coherence": "017f4fb8dd5b",
-    "climat": {
-     "sens": "on",
-     "facteur": "avis du modèle",
-     "importance": 4
-    },
-    "climat_ia": true
-   },
-   {
-    "id": "play-and-plain-language-are-among-six-ways-volunteers-suppor",
-    "titre": "Play and plain language are among six ways volunteers support grieving children",
-    "domaine": "sciences-environnement",
-    "score": 59.2,
-    "medias": [
-     "Phys.org"
-    ],
-    "liens": [
-     {
-      "source": "Phys.org",
-      "url": "https://phys.org/news/2026-12-play-plain-language-ways-volunteers.html",
-      "titre": "Play and plain language are among six ways volunteers support grieving children"
-     }
-    ],
-    "extraits": [
-     "Nearly 1 in 13 children in the United States will experience the death of a parent or sibling by the age of 18, and the extent to which children learn to manage their grief can have implications for the rest of their liv"
-    ],
-    "contexte": "",
-    "recent": "2026-12-08T09:20:05-05:00",
-    "date": "2026-12-08",
-    "couverture": {
-     "etat": "non",
-     "raison": "stock"
-    },
-    "note": 1,
-    "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/talk-to-child.jpg",
-    "image_source": "Phys.org",
-    "titre_fr": "Six façons dont les bénévoles aident les enfants en deuil",
-    "en_clair": "Le jeu et un langage simple font partie des six méthodes utilisées par des bénévoles pour soutenir les enfants endeuillés. Cela compte car près d'un enfant sur treize aux États-Unis perd un parent ou un frère ou une sœur avant 18 ans.",
-    "matiere_modele": "sciences-environnement",
-    "importance": "normale",
-    "une": false,
-    "theme": "",
-    "theme_origine": "modele",
-    "coherence": "2041cd995a43",
-    "climat": {
-     "sens": "on",
-     "facteur": "avis du modèle",
-     "importance": 4
-    },
-    "climat_ia": true
-   },
-   {
-    "id": "vaccine-shows-promise-in-helping-dogs-fight-silent-killer",
-    "titre": "Vaccine shows promise in helping dogs fight 'silent killer'",
-    "domaine": "sciences-environnement",
-    "score": 59.2,
-    "medias": [
-     "Phys.org"
-    ],
-    "liens": [
-     {
-      "source": "Phys.org",
-      "url": "https://phys.org/news/2026-12-vaccine-dogs-silent-killer.html",
-      "titre": "Vaccine shows promise in helping dogs fight 'silent killer'"
-     }
-    ],
-    "extraits": [
-     "Most dog owners have never heard of it. Veterinarians have no reliable way of diagnosing it. Yet Chagas disease affects more than 10% of dogs in parts of the southern U.S., silently causing damage that can lead to heart"
-    ],
-    "contexte": "",
-    "recent": "2026-12-08T09:20:01-05:00",
-    "date": "2026-12-08",
-    "couverture": {
-     "etat": "non",
-     "raison": "stock"
-    },
-    "note": 1,
-    "image": "https://scx1.b-cdn.net/csz/news/tmb/2021/dog-owner.jpg",
-    "image_source": "Phys.org",
-    "titre_fr": "Un vaccin prometteur pour aider les chiens à lutter contre un tueur silencieux",
-    "en_clair": "Un vaccin montre des résultats prometteurs contre la maladie de Chagas, qui touche plus de 10 % des chiens dans certaines régions du sud des États-Unis. L'enjeu est de mieux diagnostiquer et traiter cette maladie méconnue des propriétaires.",
-    "matiere_modele": "sciences-environnement",
-    "importance": "normale",
-    "une": false,
-    "theme": "",
-    "theme_origine": "modele",
-    "coherence": "48758e03081f",
-    "climat": {
-     "sens": "on",
-     "facteur": "avis du modèle",
-     "importance": 4
-    },
-    "climat_ia": true
-   },
-   {
-    "id": "a-sent-le-sarrasin-quatre-mois-de-prison-avec-sursis-pour-le",
-    "titre": "« Ça sent le sarrasin »… Quatre mois de prison avec sursis pour les deux Niçois auteurs de propos racistes au Vélodrome",
-    "domaine": "politique-institutions",
-    "score": 59.2,
-    "medias": [
-     "20 Minutes",
-     "BFM TV",
-     "Libération",
-     "RMC Sport"
-    ],
-    "liens": [
-     {
-      "source": "Libération",
-      "url": "https://www.liberation.fr/sports/football/ca-sent-le-sarrasin-un-salarie-de-logc-nice-et-un-autre-homme-interpelles-apres-des-propos-racistes-20261207_5T6DJIH3SBBDZJRUSSQFD5FSBU/",
-      "titre": "«Ça sent le sarrasin» : les deux collaborateurs de l’OGC Nice qui ont tenu des propos racistes condamnés à de la prison avec sursis"
-     },
-     {
-      "source": "20 Minutes",
-      "url": "https://www.20minutes.fr/sport/football/ligue-1/4268610-20261208-om-nice-deux-nicois-auteurs-propos-racistes-velodrome-vires-club-azureen?at_medium=display&at_campaign=149",
-      "titre": "« Ça sent le sarrasin »… Quatre mois de prison avec sursis pour les deux Niçois auteurs de propos racistes au Vélodrome"
-     },
-     {
-      "source": "BFM TV",
-      "url": "https://rmcsport.bfmtv.com/football/ligue-1/om-nice-les-deux-auteurs-de-propos-racistes-au-velodrome-condamnes-a-quatre-mois-de-prison-avec-sursis_AV-202612080484.html",
-      "titre": "OM-Nice: les deux auteurs de propos racistes au Vélodrome condamnés à quatre mois de prison avec sursis"
-     }
-    ],
-    "extraits": [
-     "Le référent supporteurs du club et une seconde personne avaient été filmés puis interpellés en marge d’un match de Ligue 1 à Marseille, dimanche 6 décembre. «Ils ne font plus partie de l’organisation», a annoncé l’OGC Ni",
-     "Frédéric Braquet, référent supporters de l’OGC Nice, et Patrick Vallauri, responsable d’une société de sécurité privée, ne font plus partie de l’organisation de l’OGCN",
-     "Moins de deux jours après avoir tenu des propos racistes au stade Vélodrome en marge du match de Ligue 1 entre l'OM et Nice (1-0), les Niçois Frédéric Braquet et Patrick Vallauri ont été condamnés ce mardi à quatre mois"
-    ],
-    "contexte": "",
-    "recent": "2026-12-08T14:15:25+00:00",
-    "date": "2026-12-08",
-    "couverture": {
-     "etat": "non",
-     "raison": "fait"
-    },
-    "note": 2,
-    "image": "https://img.20mn.fr/VMrI0WjlRDanCJWzftbnlCk/1200x768_igor-paixao-de-l-om-elye-wahi-de-nice-nayef-aguerd-de-l-om-marseille-france-6-decembre-2026-l-olympique-de-marseille-a-battu-l-ogc-nice-1-a-0-au-cepac-velodrome-lors-de-la-13e-journee-de-ligue-1-mc-donald-s-pierre-emile-h-jbjerg-a-marque-le-but-decisif-a-la-90e-4-minutes-neirdaprod-sipa-2h5a5343-credit-adrien-pictore-sipa-2612070908",
-    "image_source": "20 Minutes",
-    "titre_fr": "Quatre mois de prison avec sursis pour des propos racistes au Vélodrome",
-    "en_clair": "Deux collaborateurs de l'OGC Nice ont été condamnés à quatre mois de prison avec sursis pour des propos racistes tenus au stade Vélodrome. Ils ne font plus partie de l'organisation du club, ce qui montre les conséquences disciplinaires et judiciaires.",
-    "matiere_modele": "sport",
-    "importance": "normale",
-    "une": false,
-    "theme": "",
-    "theme_origine": "modele",
-    "theme_v": 3,
-    "domaine_revu": true,
-    "coherence": "75115f22d4eb",
-    "climat": {
-     "sens": "on",
-     "facteur": "avis du modèle",
-     "importance": 16
-    },
-    "climat_ia": true
-   },
-   {
-    "id": "cold-air-pool-at-senj-gahara-in-oku-nikko-reverses-typical-e",
-    "titre": "Cold-air pool at Senjōgahara in Oku-Nikko reverses typical elevational patterns in forest phenology",
-    "domaine": "sciences-environnement",
-    "score": 59.2,
-    "medias": [
-     "Phys.org"
-    ],
-    "liens": [
-     {
-      "source": "Phys.org",
-      "url": "https://phys.org/news/2026-12-cold-air-pool-senjgahara-oku.html",
-      "titre": "Cold-air pool at Senjōgahara in Oku-Nikko reverses typical elevational patterns in forest phenology"
-     }
-    ],
-    "extraits": [
-     "Temperature exerts a strong impact on the timing of spring leaf emergence and autumn leaf coloration. In mountainous regions, temperatures generally decrease with increasing elevation, causing later spring leaf emergence"
-    ],
-    "contexte": "",
-    "recent": "2026-12-08T09:00:05-05:00",
-    "date": "2026-12-08",
-    "couverture": {
-     "etat": "non",
-     "raison": "stock"
-    },
-    "note": 1,
-    "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/cold-air-pool-at-senjg.jpg",
-    "image_source": "Phys.org",
-    "titre_fr": "Une poche d'air froid inverse les schémas de phénologie forestière",
-    "en_clair": "Une poche d'air froid à Senjōgahara, dans la région d'Oku-Nikko, inverse les schémas typiques de la phénologie forestière liés à l'altitude. Cela remet en question les modèles habituels de l'impact de la température sur les saisons.",
-    "matiere_modele": "sciences-environnement",
-    "importance": "normale",
-    "une": false,
-    "theme": "Climat et météo",
-    "theme_origine": "modele",
-    "coherence": "aeb4a2ad27d7",
-    "climat": {
-     "sens": "off",
-     "facteur": "avis du modèle",
-     "importance": 4
-    },
-    "climat_ia": true
-   },
-   {
-    "id": "yasmina-reza-l-enfance-a-la-troisieme-personne",
-    "titre": "Yasmina Reza : l'enfance à la troisième personne",
-    "domaine": "culture-divertissement",
-    "score": 59.2,
-    "medias": [
-     "France Culture"
-    ],
-    "liens": [
-     {
-      "source": "France Culture",
-      "url": "https://www.radiofrance.fr/franceculture/podcasts/le-book-club/yasmina-reza-l-enfance-a-la-troisieme-personne-4737906",
-      "titre": "Yasmina Reza : l'enfance à la troisième personne"
-     }
-    ],
-    "extraits": [
-     "Dans Nos divertissements sont terminés (Flammarion), Yasmina Reza retrace avec humour acide et mélancolie une histoire familiale marquée par l’exil et les non-dits. Elle dresse le portrait de ses parents et se raconte à"
-    ],
-    "contexte": "",
-    "recent": "2026-12-08T14:00:00+00:00",
-    "date": "2026-12-08",
-    "couverture": {
-     "etat": "non",
-     "raison": "media"
-    },
-    "note": 1,
-    "image": "https://www.radiofrance.fr/pikapi/images/ac9e4e68-42c3-4f36-a958-46ad5664845c/720x405?webp=false",
-    "image_source": "France Culture",
-    "titre_fr": "Yasmina Reza : l'enfance à la troisième personne",
-    "en_clair": "Dans son livre « Nos divertissements sont terminés », Yasmina Reza retrace une histoire familiale marquée par l'exil et les non-dits. Elle dresse le portrait de ses parents et se raconte avec humour acide et mélancolie.",
-    "matiere_modele": "culture-divertissement",
-    "importance": "normale",
-    "une": false,
-    "theme": "Livres et théâtre",
-    "theme_origine": "modele",
-    "theme_v": 2,
-    "domaine_revu": true,
-    "coherence": "9beae4744231",
-    "climat": {
-     "sens": "on",
-     "facteur": "avis du modèle",
-     "importance": 4
-    },
-    "climat_ia": true
-   },
-   {
-    "id": "mother-of-pearl-gives-colorful-clues-to-its-origin",
-    "titre": "Mother-of-pearl gives colorful clues to its origin",
-    "domaine": "sciences-environnement",
-    "score": 59.2,
-    "medias": [
-     "Phys.org"
-    ],
-    "liens": [
-     {
-      "source": "Phys.org",
-      "url": "https://phys.org/news/2026-12-mother-pearl-clues.html",
-      "titre": "Mother-of-pearl gives colorful clues to its origin"
-     }
-    ],
-    "extraits": [
-     "Mother-of-pearl, also known as nacre, has been used to decorate furniture, jewelry, lacquered items and sacred objects around the world for thousands of years. Researchers at the University Museum of the University of To"
-    ],
-    "contexte": "",
-    "recent": "2026-12-08T08:40:01-05:00",
-    "date": "2026-12-08",
-    "couverture": {
-     "etat": "non",
-     "raison": "stock"
-    },
-    "note": 1,
-    "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/mother-of-pearl-gives.jpg",
-    "image_source": "Phys.org",
-    "titre_fr": "La nacre donne des indices colorés sur son origine",
-    "en_clair": "La nacre, utilisée depuis des millénaires pour décorer objets et meubles, fait l'objet de recherches à l'Université de Tokyo. L'enjeu est de comprendre comment cette matière précieuse se forme et d'où elle provient.",
-    "matiere_modele": "sciences-environnement",
-    "importance": "normale",
-    "une": false,
-    "theme": "",
-    "theme_origine": "modele",
-    "coherence": "a39301c9670d",
-    "climat": {
-     "sens": "on",
-     "facteur": "avis du modèle",
-     "importance": 4
-    },
-    "climat_ia": true
-   },
-   {
-    "id": "your-brain-has-a-hidden-filter-that-helps-decide-which-memor",
-    "titre": "Your brain has a hidden filter that helps decide which memories to keep",
-    "domaine": "sciences-environnement",
-    "score": 59.2,
-    "medias": [
-     "ScienceDaily"
-    ],
-    "liens": [
-     {
-      "source": "ScienceDaily",
-      "url": "https://www.sciencedaily.com/releases/2026/12/261202080920.htm",
-      "titre": "Your brain has a hidden filter that helps decide which memories to keep"
-     }
-    ],
-    "extraits": [
-     "Scientists have discovered that the amygdala acts as a powerful memory filter, helping the brain decide which experiences to preserve and which to forget. The breakthrough challenges long-standing assumptions about how m"
-    ],
-    "contexte": "",
-    "recent": "2026-12-08T08:25:08-05:00",
-    "date": "2026-12-08",
-    "couverture": {
-     "etat": "non",
-     "raison": "stock"
-    },
-    "note": 1,
-    "titre_fr": "Le cerveau a un filtre caché pour décider quels souvenirs garder",
-    "en_clair": "Des scientifiques ont découvert que l'amygdale agit comme un filtre de mémoire, aidant le cerveau à choisir quelles expériences conserver. Cette découverte remet en question les hypothèses de longue date sur le fonctionnement de la mémoire.",
-    "matiere_modele": "sciences-environnement",
-    "image": "https://www.sciencedaily.com/images/1920/human-brain-anatomy-amygdala.webp",
-    "image_source": "ScienceDaily",
-    "importance": "normale",
-    "une": false,
-    "theme": "",
-    "theme_origine": "modele",
-    "coherence": "dc80f7badcad",
-    "climat": {
-     "sens": "on",
-     "facteur": "avis du modèle",
-     "importance": 4
-    },
-    "climat_ia": true
-   },
-   {
-    "id": "sanctions-against-russia-s-shadow-fleet-are-working",
-    "titre": "Sanctions against Russia's shadow fleet are working",
-    "domaine": "international",
-    "score": 59.2,
-    "medias": [
-     "Phys.org"
-    ],
-    "liens": [
-     {
-      "source": "Phys.org",
-      "url": "https://phys.org/news/2026-12-sanctions-russia-shadow-fleet.html",
-      "titre": "Sanctions against Russia's shadow fleet are working"
-     }
-    ],
-    "extraits": [
-     "Since Russia's invasion of Ukraine, Western countries have imposed thousands of sanctions, including against entities linked to the so-called shadow fleet. Nevertheless, Russia has continued to export large quantities of"
-    ],
-    "contexte": "",
-    "recent": "2026-12-08T08:20:02-05:00",
-    "date": "2026-12-08",
-    "couverture": {
-     "etat": "non",
-     "raison": "stock"
-    },
-    "note": 2,
-    "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/oil-ships.jpg",
-    "image_source": "Phys.org",
-    "titre_fr": "Les sanctions contre la flotte fantôme russe fonctionnent",
-    "en_clair": "Les sanctions occidentales contre la flotte fantôme russe sont efficaces.",
-    "matiere_modele": "international",
-    "importance": "normale",
-    "une": false,
-    "theme": "Ukraine et Russie",
-    "theme_origine": "modele",
-    "coherence": "08b76ca242e0",
-    "climat": {
-     "sens": "on",
-     "facteur": "avis du modèle",
-     "importance": 4
-    },
-    "climat_ia": true
-   },
-   {
-    "id": "presidentielle-2027-david-lisnard-rebat-les-cartes-de-la-primaire-sauvage-a-droi",
-    "titre": "Présidentielle 2027 : David Lisnard rebat les cartes de la « primaire sauvage » à droite et au centre",
-    "domaine": "politique-institutions",
-    "score": 0.0,
-    "medias": [],
-    "liens": [],
-    "recent": "",
-    "date": "2026-12-08",
-    "couverture": {
-     "etat": "traite",
-     "date": "2026-12-02",
-     "titre": "Présidentielle 2027 : la droite et le centre peuvent-ils s'unir ?"
-    },
-    "titre_fr": "David Lisnard rebat les cartes de la primaire sauvage à droite et au centre",
-    "en_clair": "David Lisnard modifie la donne dans la course à la présidentielle de 2027. Sa démarche concerne la primaire informelle à droite et au centre.",
-    "matiere_modele": "politique-institutions",
-    "importance": "normale",
-    "une": false,
-    "theme": "Présidentielle 2027",
-    "theme_origine": "modele",
-    "coherence": "63ca94ffc0e9",
-    "climat": {
-     "sens": "off",
-     "facteur": "avis du modèle",
-     "importance": 0
-    },
-    "climat_ia": true
-   },
-   {
-    "id": "budget-2027-sebastien-lecornu-en-passe-d-enclencher-une-serie-de-49-3-avec-le-so",
-    "titre": "Budget 2027 : Sébastien Lecornu en passe d’enclencher une série de 49.3 avec le soutien tacite du RN",
-    "domaine": "politique-institutions",
-    "score": 0.0,
-    "medias": [],
-    "liens": [],
-    "recent": "",
-    "date": "2026-12-08",
-    "couverture": {
-     "etat": "traite",
-     "date": "2026-09-13",
-     "titre": "Budget 2027 : le gouvernement Lecornu va-t-il tenir cet automne ?"
-    },
-    "titre_fr": "Sébastien Lecornu pourrait utiliser le 49.3 pour le budget 2027 avec le soutien tacite du RN",
-    "en_clair": "Sébastien Lecornu s'apprête à déclencher une série de 49.3 sur le budget 2027. Il bénéficierait du soutien tacite du Rassemblement national.",
-    "matiere_modele": "politique-institutions",
-    "importance": "normale",
-    "une": false,
-    "theme": "Budget de la France",
-    "theme_origine": "modele",
-    "coherence": "7190380a2ae0",
-    "climat": {
-     "sens": "off",
-     "facteur": "avis du modèle",
-     "importance": 0
-    },
-    "climat_ia": true
-   },
-   {
-    "id": "le-rn-ne-censurera-probablement-pas-le-budget-2027-les-discussions-entre-le-ps-e",
-    "titre": "Le RN ne censurera probablement pas le budget 2027 ; les discussions entre le PS et le gouvernement dans l’impasse : revivez la journée politique du lundi 7 décembre.",
-    "domaine": "politique-institutions",
-    "score": 0.0,
-    "medias": [],
-    "liens": [],
-    "recent": "",
-    "date": "2026-12-08",
-    "couverture": {
-     "etat": "traite",
-     "date": "2026-09-13",
-     "titre": "Budget 2027 : le gouvernement Lecornu va-t-il tenir cet automne ?"
-    },
-    "titre_fr": "Le RN ne censurera probablement pas le budget 2027 ; discussions PS-gouvernement dans l'impasse",
-    "en_clair": "Le Rassemblement national ne devrait pas censurer le budget 2027. Les discussions entre le Parti socialiste et le gouvernement sont bloquées.",
-    "matiere_modele": "politique-institutions",
-    "importance": "normale",
-    "une": false,
-    "theme": "Budget de la France",
-    "theme_origine": "modele",
-    "coherence": "ca929e1f81a5",
-    "climat": {
-     "sens": "on",
-     "facteur": "avis du modèle",
-     "importance": 0
-    },
-    "climat_ia": true
-   },
-   {
-    "id": "mouvement-lyceen-de-paris-a-grenoble-les-derniers-foyers-de-mobilisation-sous-ha",
-    "titre": "Mouvement lycéen : de Paris à Grenoble, les derniers foyers de mobilisation sous haute tension",
-    "domaine": "politique-institutions",
-    "score": 0.0,
-    "medias": [],
-    "liens": [],
-    "recent": "",
-    "date": "2026-12-08",
-    "couverture": {
-     "etat": "traite",
-     "date": "2026-10-20",
-     "titre": "Mobilisation lycéenne : le mouvement peut-il arracher une refonte de Parcoursup ?"
-    },
-    "titre_fr": "Mouvement lycéen : de Paris à Grenoble, les derniers foyers de mobilisation sous haute tension",
-    "en_clair": "Les derniers foyers de mobilisation lycéenne sont sous haute tension, de Paris à Grenoble. La situation reste tendue dans ces villes.",
-    "matiere_modele": "politique-institutions",
-    "importance": "normale",
-    "une": false,
-    "theme": "Mouvement lycéen",
-    "theme_origine": "modele",
-    "coherence": "0a90af6c9933",
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
