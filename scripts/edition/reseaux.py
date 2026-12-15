@@ -182,14 +182,14 @@ def candidates(donnees: dict, etat: dict) -> list[dict]:
     vus = titres_recents(donnees, etat)
     out = []
     for it in diff.choix_du_jour(donnees, a.NB_TOP):
-        if it["id"] in ids or (urls_de(it) & urls) or (it.get("note") or 0) < NOTE_MIN:
+        if it["id"] in ids or (urls_de(it) & urls) or (it.get("note") or 0) < NOTE_MIN or a.hors_actualite(it.get("titre_fr") or it["titre"]):
             continue
         titre = it.get("titre_fr") or it["titre"]
         if any(a.proche(titre, t) for t in vus):
             continue
         vus.append(titre)
         out.append(it)
-    return out
+    return sorted(out, key=lambda x: -(x.get("note") or 0))     # les notes 4 et 5 d'abord ; à note égale, l'ordre de la page est gardé
 
 
 def places(etat: dict, jour: str, creneau: str) -> int:

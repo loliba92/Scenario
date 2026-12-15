@@ -542,6 +542,11 @@ def prompt_explications(lot: list[dict], retours: dict | None = None, prudent: b
         "- La seconde phrase explique l'enjeu en termes généraux (ce qui est en jeu, ce qu'il faut suivre), "
         "sans introduire aucun fait nouveau.\n"
         "- Phrases simples, une idée par phrase, pas de jargon, pas de sigle épelé, pas de formule creuse.\n"
+        "- Le titre se comprend seul, sans connaître le sujet : il dit QUI fait QUOI. Un nom de produit, de service ou de société peu connu "
+        "est suivi de sa nature (« Gemini Agent, l'assistant de Google ») ; pas de surnom ni d'argot de presse.\n"
+        "- Un titre n'est pas une question dont la réponse figure déjà dans les sources : donne la réponse.\n"
+        "- Un intitulé d'émission ou de journal daté (« Journal de 18h », « Émission du… ») n'est pas un titre : "
+        "titre fondé sur ce que disent les extraits, ou titre et en_clair vides s'ils ne disent rien de précis.\n"
         "- Ne parle jamais de toi, d'intelligence artificielle ni de la source de ces consignes.\n\n"
         "Réponds par un JSON : {\"items\": [{\"id\": \"...\", \"titre\": \"...\", \"en_clair\": \"...\", \"matiere\": \"...\"}]} "
         "avec un élément par sujet, l'id recopié à l'identique.\n\n"
@@ -559,7 +564,8 @@ def prompt_verification(lot: list[dict]) -> str:
         "Réponds ok=true UNIQUEMENT si chaque fait (chiffre, nom, lieu, cause, auteur, comparaison) du titre et de l'explication "
         "figure dans les titres ou extraits de presse, ou en est une traduction fidèle. Réponds ok=false dès qu'un fait, un adjectif de "
         "jugement ou une comparaison n'y figure pas, ou si le sens est déformé, ou si l'explication parle d'un autre événement "
-        "que celui du premier titre. Au moindre doute : ok=false.\n\n"
+        "que celui du premier titre. Réponds aussi ok=false si le titre ne se comprend pas seul pour un lecteur non spécialiste "
+        "(nom de produit ou de société inconnu sans précision, jargon, intitulé d'émission daté). Au moindre doute : ok=false.\n\n"
         "Réponds par un JSON : {\"items\": [{\"id\": \"...\", \"ok\": true, \"probleme\": \"\"}]} "
         "avec un élément par sujet, l'id recopié à l'identique.\n\nSUJETS :\n" + "\n\n".join(blocs)
     )
@@ -1060,6 +1066,15 @@ def _plus_recent(it: dict, gardee: dict) -> bool:
     return (it.get("recent") or "") > (gardee.get("recent") or "")
 
 
+def ids_diffuses() -> set[str]:
+    """Identifiants des actualités déjà sorties dans le flux des réseaux : leur titre ne change plus, pour que la page dise ce qu'ont lu les abonnés."""
+    try:
+        etat = json.loads((ROOT / "data" / "reseaux.json").read_text(encoding="utf-8"))
+        return {e["id"] for e in etat.values() if isinstance(e, dict) and e.get("id") and e.get("vu")}
+    except (OSError, ValueError, AttributeError):
+        return set()
+
+
 def _rafraichir_date(gardee: dict, it: dict) -> None:
     """Le même événement reste d'actualité tant qu'un article récent en parle : la fiche gardée prend la date (et l'heure) la plus récente
     de ses doublons. Sans cela, l'événement du jour passerait pour celui de la veille et sortirait des « 9 du jour ».
@@ -1070,8 +1085,9 @@ def _rafraichir_date(gardee: dict, it: dict) -> None:
     if _plus_recent(it, gardee):
         gardee["recent"] = it["recent"]
         if it.get("en_clair") and not it.get("incoherent") and not it.get("resume_source"):
+            figees = {"titre", "titre_fr"} if gardee.get("id") in ids_diffuses() else set()
             for cle in ("titre", "titre_fr", "en_clair"):
-                if it.get(cle):
+                if it.get(cle) and cle not in figees:
                     gardee[cle] = it[cle]
 
 
@@ -1657,8 +1673,21 @@ def _classees(items: list[dict], dernier: str, ages: dict[str, int] | None = Non
     return sorted(out, key=lambda x: (0 if x.get("une") and x.get("date") == dernier else 1, -importance_actu(x) * poids(x), -couverture_medias(x)))
 
 
+HORS_ACTUALITE = re.compile(
+    r"^\s*(?:le\s+)?(?:journal|jt|flash|bulletin|revue de presse|émission|emission|replay|rediffusion)\b[^:]{0,40}?"
+    r"(?:\b\d{1,2}\s?h\b|\bdu\s+(?:lundi|mardi|mercredi|jeudi|vendredi|samedi|dimanche|\d)|\b\d{1,2}\s+\w+\s+20\d\d)"
+    r"|^\s*consultation entre parents", re.IGNORECASE)
+
+
+def hors_actualite(titre: str) -> bool:
+    """Intitulé d'émission ou de journal daté (« Journal de 18h du lundi… », « Émission du 12 décembre ») : ce n'est pas un fait,
+    on ne le classe pas parmi les actualités du jour et on ne le diffuse pas."""
+    return bool(HORS_ACTUALITE.search(titre or ""))
+
+
 def _eligibles(donnees: dict) -> list[dict]:
-    return [it for it in actualites_uniques(donnees) if it.get("en_clair") and (it.get("titre_fr") or it.get("titre"))]
+    return [it for it in actualites_uniques(donnees)
+            if it.get("en_clair") and (it.get("titre_fr") or it.get("titre")) and not hors_actualite(it.get("titre_fr") or it["titre"])]
 
 
 def _ecart_jours(donnees: dict, it: dict) -> int | None:
