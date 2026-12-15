@@ -161,8 +161,9 @@ def resume_de(it: dict) -> str:
 
 def donnees_image(it: dict) -> dict:
     """Données de l'image d'une actualité : titre court (ou titre de la page), phrase d'explication, rubrique en blanc en haut à gauche,
-    étiquette dorée `tag` (thème ou lieu) pour l'international."""
-    precis = etiquette_de(it) if it.get("domaine") == "international" else ""
+    étiquette dorée `tag` : le thème (ou le lieu pour l'international)."""
+    theme = it.get("theme") if it.get("theme") in THEMES_DURABLES else ""
+    precis = etiquette_de(it) if it.get("domaine") == "international" else theme     # hors international : le thème seul, jamais un lieu
     rubrique = a.DOMAINES[it["domaine"]]
     return {"style": "actu", "title": it.get("titre_court") or it.get("titre_fr") or it["titre"], "resume": resume_de(it),
             "rubrique": rubrique, "tag": precis, "credit": it.get("image_source") or "", "focus": point_focal_de(it)}

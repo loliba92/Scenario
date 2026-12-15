@@ -296,6 +296,13 @@ class LieuTest(unittest.TestCase):
 
 
 class ImageActualiteTest(unittest.TestCase):
+    def test_le_theme_dore_existe_aussi_hors_international(self):
+        it = item("x", "Google lance son agent Gemini gratuit")
+        it["domaine"], it["theme"] = "sciences-environnement", "Intelligence artificielle"
+        self.assertEqual(r.donnees_image(it)["tag"], "Intelligence artificielle")
+        it["theme"] = "Climat et météo"          # thème trop large : pas d'étiquette
+        self.assertEqual(r.donnees_image(it)["tag"], "")
+
     def test_titre_court_et_phrase_d_explication(self):
         it = item("x", "Le gouvernement israélien est marqué par l'attaque du 7 octobre, selon plusieurs médias")
         it["titre_court"] = "La coalition d'Eisenkot marquée par le 7 octobre"
