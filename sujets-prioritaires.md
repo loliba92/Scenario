@@ -167,7 +167,7 @@ faits (jamais recopiés sans confirmation). `python scripts/edition/sujets.py pr
   <!-- origine: veille -->
   <!-- enrichi: 2026-11-10 -->
   <!-- note: Ajouté automatiquement le 2026-11-10 (recherche OpenRouter, voir scripts/edition/generate_hot_topics.py) — à valider avant de passer en priorité. -->
-- [ ] Ulrich Siegmund élu en Saxe-Anhalt : l'extrême droite allemande va-t-elle gouverner ? [Géopolitique]
+- [x] Ulrich Siegmund élu en Saxe-Anhalt : l'extrême droite allemande va-t-elle gouverner ? [Géopolitique]
   <!-- id: geopolitique-ulrich-siegmund-elu-en-saxe-anhalt-l-extreme -->
   <!-- question: L'élection d'Ulrich Siegmund (AfD) à la tête de la Saxe-Anhalt va-t-elle ouvrir la voie à une participation de l'extrême droite dans d'autres gouvernements régionaux allemands d'ici les élections fédérales de 2029 ? -->
   <!-- contexte: Le 8 décembre 2026, Ulrich Siegmund, candidat du parti d'extrême droite Alternative für Deutschland (AfD), a été élu ministre-président du Land de Saxe-Anhalt au deuxième tour de vote avec 44 voix. C'est la première fois depuis 1945 qu'un parti d'extrême droite prend la tête d'un gouvernement régional en Allemagne. Siegmund était arrivé en tête lors des élections régionales du 6 septembre 2026. -->
