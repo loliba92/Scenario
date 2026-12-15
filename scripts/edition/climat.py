@@ -181,9 +181,11 @@ def prompt_ia(lot: list[dict]) -> str:
     blocs = "\n".join(f'- id={it["id"]} | {it.get("titre_fr") or it["titre"]} | {(it.get("en_clair") or "")[:300]}' for it in lot)
     return ("Pour chaque sujet d'actualité ci-dessous, dis si la nouvelle est plutôt rassurante et favorable (\"on\" : appétit pour le risque ; "
             "détente, accord, croissance, bonne nouvelle) ou plutôt inquiétante (\"off\" : prudence ; conflit, tension, crise, violence, deuil, "
-            "mauvaise nouvelle économique). Tranche toujours : une seule réponse, \"on\" ou \"off\". En cas de doute, réponds \"off\".\n\n"
+            "mauvaise nouvelle économique). Tranche toujours : une seule réponse, \"on\" ou \"off\". En cas de doute, réponds \"off\".\n"
+            "Donne aussi la \"force\" du sens choisi : 1 = léger (la nouvelle penche à peine de ce côté), 2 = net, 3 = fort "
+            "(la nouvelle est franchement rassurante ou franchement alarmante pour les investisseurs).\n\n"
             "Sujets :\n" + blocs +
-            '\n\nRéponds uniquement en JSON : {"items":[{"id":"…","sens":"on|off"}]} avec l\'id recopié à l\'identique.')
+            '\n\nRéponds uniquement en JSON : {"items":[{"id":"…","sens":"on|off","force":1}]} avec l\'id recopié à l\'identique.')
 
 
 def _avis_valide(cache: dict, it: dict) -> bool:
@@ -191,16 +193,29 @@ def _avis_valide(cache: dict, it: dict) -> bool:
     return a.get("empreinte") == _empreinte(it) and a.get("v") == VERSION_AVIS and a.get("sens") in ("on", "off")
 
 
+def _force(x) -> int | None:
+    try:
+        f = int(x)
+    except (TypeError, ValueError):
+        return None
+    return f if f in (1, 2, 3) else None
+
+
 def trancher(fiches: list[dict], cache: dict, appel, journal=print) -> int:
-    """Demande au modèle le sens (« on » ou « off ») des sujets encore inconnus, une seule fois par sujet : le verdict est gardé dans `cache`.
-    Renvoie le nombre de verdicts obtenus. Ne lève jamais : un échec laisse la lecture par mots-clés."""
-    vus, a_faire = set(), []
-    for it in fiches:
-        if it["id"] in vus or _avis_valide(cache, it):
+    """Demande au modèle le sens (« on » ou « off ») et la force (1 à 3) des sujets encore inconnus, une seule fois par sujet : le verdict est
+    gardé dans `cache`. Un sujet dont le sens est déjà connu mais sans force est requestionné pour sa seule force (son sens ne change pas : les
+    étiquettes de la page restent stables). Les plus récents passent d'abord. Renvoie le nombre de verdicts obtenus. Ne lève jamais : un échec
+    laisse la lecture par mots-clés."""
+    vus, inconnus, sans_force = set(), [], []
+    for it in reversed(fiches):                       # les fiches arrivent du plus ancien au plus récent
+        if it["id"] in vus:
             continue
         vus.add(it["id"])
-        a_faire.append(it)
-    a_faire = a_faire[:MAX_PAR_PASSAGE]
+        if not _avis_valide(cache, it):
+            inconnus.append(it)
+        elif _force(cache[it["id"]].get("force")) is None and not cache[it["id"]].get("force_demandee"):
+            sans_force.append(it)
+    a_faire = (inconnus + sans_force)[:MAX_PAR_PASSAGE]
     obtenus = 0
     for debut in range(0, len(a_faire), TAILLE_LOT):
         lot = a_faire[debut:debut + TAILLE_LOT]
@@ -211,9 +226,17 @@ def trancher(fiches: list[dict], cache: dict, appel, journal=print) -> int:
             continue
         par_id = {str(x.get("id")): x for x in _elements(res)}
         for it in lot:
-            sens = str((par_id.get(it["id"]) or {}).get("sens", "")).lower()
-            if sens in ("on", "off"):
-                cache[it["id"]] = {"empreinte": _empreinte(it), "sens": sens, "v": VERSION_AVIS}
+            rep = par_id.get(it["id"]) or {}
+            sens, force = str(rep.get("sens", "")).lower(), _force(rep.get("force"))
+            if _avis_valide(cache, it):                # sens déjà retenu : on n'ajoute que la force
+                cache[it["id"]]["force_demandee"] = True       # demandée une seule fois, même sans réponse exploitable (pas de relance à chaque passage)
+                if force is not None:
+                    cache[it["id"]]["force"] = force
+                    obtenus += 1
+            elif sens in ("on", "off"):
+                cache[it["id"]] = {"empreinte": _empreinte(it), "sens": sens, "v": VERSION_AVIS, "force_demandee": True}
+                if force is not None:
+                    cache[it["id"]]["force"] = force
                 obtenus += 1
     return obtenus
 
@@ -227,18 +250,18 @@ def _sens_mots_cles(it: dict) -> dict | None:
     return {"sens": sens, "facteur": ", ".join((lu["mots_on"] if sens == "on" else lu["mots_off"])[:3])}
 
 
+POSITIONS = {"off": {1: 40, 2: 27, 3: 12}, "on": {1: 60, 2: 73, 3: 88}}     # point de la bande : plus la force est grande, plus il s'éloigne du milieu
+
+
 def position_risque(it: dict) -> int | None:
-    """Où placer le point d'une actualité sur la bande bleue (risk off, 0) → rouge (risk on, 100) de son image.
-    Le sens (on / off) vient de `classer` ; le degré, de l'équilibre des mots-clés du titre et du résumé (autant de mots de détente que
-    d'inquiétude : milieu). Toujours du bon côté : « off » reste sous 45, « on » au-dessus de 55, jamais aux extrémités. None si l'actualité ne compte pas."""
-    sens_retenu = (it.get("climat") or {}).get("sens")
-    if sens_retenu not in ("on", "off"):
+    """Où placer le point d'une actualité sur la bande bleue (risk off, 0) → rouge (risk on, 100) de son image : d'après le sens ET la force
+    (1 à 3) donnés par le modèle de lecture. None si l'actualité ne compte pas ou si la force n'est pas connue : mieux vaut pas de bande
+    qu'un point sans mesure."""
+    c = it.get("climat") or {}
+    force = _force(c.get("force"))
+    if c.get("sens") not in ("on", "off") or force is None:
         return None
-    lu = _lire(it.get("titre_fr") or it.get("titre") or "", it.get("en_clair") or "", it.get("domaine") or "")
-    total = lu["n_on"] + lu["n_off"]
-    pos = round(100 * lu["n_on"] / total) if total else 50
-    pos = max(8, min(92, pos))
-    return min(pos, 42) if sens_retenu == "off" else max(pos, 58)
+    return POSITIONS[c["sens"]][force]
 
 
 def classer(fiches: list[dict], cache: dict | None = None, corrections: dict | None = None) -> int:
@@ -255,6 +278,8 @@ def classer(fiches: list[dict], cache: dict | None = None, corrections: dict | N
         elif _avis_valide(cache or {}, it):
             it["climat_ia"] = True
             r = {"sens": cache[it["id"]]["sens"], "facteur": "avis du modèle"}
+            if _force(cache[it["id"]].get("force")):
+                r["force"] = cache[it["id"]]["force"]
         else:
             r = _sens_mots_cles(it)
         if r:

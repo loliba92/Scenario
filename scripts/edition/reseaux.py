@@ -167,7 +167,7 @@ COMMENTAIRE_RISQUE = ("Risk on, risk off\u00a0: quand les nouvelles inquiètent,
 def commentaire_risque(it: dict) -> str:
     """Petite explication pédagogique ajoutée sous la publication, avec le sens de cette actualité ; vide si elle ne compte pas dans le climat."""
     sens = (it.get("climat") or {}).get("sens")
-    return COMMENTAIRE_RISQUE.format(sens=f"risk {sens}") if sens in ("on", "off") else ""
+    return COMMENTAIRE_RISQUE.format(sens=f"risk {sens}") if sens in ("on", "off") and climat.position_risque(it) is not None else ""
 
 
 def donnees_image(it: dict) -> dict:
