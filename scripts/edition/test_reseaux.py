@@ -292,10 +292,7 @@ class LieuTest(unittest.TestCase):
         self.assertEqual(r.donnees_image(it)["tag"], "Serbie")
         self.assertEqual(r.donnees_image(it)["rubrique"], "International")
         it["domaine"] = "sport"
-        self.assertEqual(r.donnees_image(it)["tag"], "Sport")      # un seul libellé doré : la rubrique quand il n'y a pas d'étiquette précise
-        it["domaine"] = "international"
-        it["titre_fr"] = it["titre"] = "Un sommet s'ouvre à Genève"
-        self.assertEqual(r.donnees_image(it)["tag"], "International")
+        self.assertEqual((r.donnees_image(it)["tag"], r.donnees_image(it)["rubrique"]), ("", "Sport"))
 
 
 class ImageActualiteTest(unittest.TestCase):

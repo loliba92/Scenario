@@ -158,12 +158,12 @@ def resume_de(it: dict) -> str:
 
 
 def donnees_image(it: dict) -> dict:
-    """Données de l'image d'une actualité : titre court (ou titre de la page), phrase d'explication, un seul libellé doré
-    (l'étiquette précise pour l'international, sinon la rubrique)."""
+    """Données de l'image d'une actualité : titre court (ou titre de la page), phrase d'explication, libellé doré en haut à gauche
+    (étiquette `tag` : thème ou lieu pour l'international, sinon la rubrique)."""
     precis = etiquette_de(it) if it.get("domaine") == "international" else ""
     rubrique = a.DOMAINES[it["domaine"]]
     return {"style": "actu", "title": it.get("titre_court") or it.get("titre_fr") or it["titre"], "resume": resume_de(it),
-            "rubrique": rubrique, "tag": precis or rubrique, "credit": it.get("image_source") or "", "focus": point_focal_de(it)}
+            "rubrique": rubrique, "tag": precis, "credit": it.get("image_source") or "", "focus": point_focal_de(it)}
 
 
 def liens_par_proximite(it: dict) -> list[dict]:
