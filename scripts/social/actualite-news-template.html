@@ -25,15 +25,14 @@
   .ic-spotify{ width:84px; height:84px; flex:none; filter:drop-shadow(0 3px 14px rgba(0,0,0,.55)); }
   .url{ margin-top:10px; font-family:"JetBrains Mono",monospace; font-size:22px; letter-spacing:.08em; text-transform:uppercase; color:rgba(236,231,218,.7); }
 
-  /* Mise en page des actualités : titre court + phrase d'explication, photo large en haut, un seul libellé doré en haut à gauche : le thème (ou le lieu), à défaut la rubrique */
+  /* Mise en page des actualités : titre court + phrase d'explication, photo large en haut, rubrique en blanc en haut à gauche et étiquette dorée (thème ou lieu) au-dessus du titre, comme avant */
   .photo{ object-fit:cover; }
-  .rubrique{ color:var(--gold); text-shadow:0 2px 16px rgba(0,0,0,.85), 0 0 3px rgba(0,0,0,.6); }
-  .ligne, .tag{ display:none; }
+  .rubrique{ text-shadow:0 2px 16px rgba(0,0,0,.85), 0 0 3px rgba(0,0,0,.6); }
   .scrim{ background:linear-gradient(180deg,rgba(0,0,0,.72) 0%,rgba(0,0,0,.3) 12%,rgba(0,0,0,0) 24%,rgba(0,0,0,0) 30%,rgba(0,0,0,.55) 40%,rgba(0,0,0,.9) 52%,#000 57.5%); }
   .sans-photo .scrim{ background:linear-gradient(180deg,#232d3a 0%,#10151c 60%,#000 100%); }
   .headline{ font-size:72px; line-height:1.08; -webkit-line-clamp:4; }
   .headline.long{ font-size:62px; }
-  .resume{ font-family:"Inter",sans-serif; font-weight:800; font-size:35px; line-height:1.25; color:#fff; max-width:920px; text-shadow:0 2px 10px rgba(0,0,0,.6); display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; }
+  .resume{ font-family:"Inter",sans-serif; font-weight:800; font-size:36px; line-height:1.25; color:#fff; max-width:952px; text-shadow:0 2px 10px rgba(0,0,0,.6); display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; }
   .resume:empty{ display:none; }
   .content{ gap:20px; }
 </style></head>

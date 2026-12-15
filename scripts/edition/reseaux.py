@@ -144,7 +144,7 @@ def etiquette_de(it: dict) -> str:
     return theme if theme in THEMES_DURABLES else lieu_de(it)
 
 
-RESUME_IMAGE_MAX = 170     # au-delà, la phrase d'explication de l'image passe sur plus de trois lignes : on ne garde que la première phrase
+RESUME_IMAGE_MAX = 150     # au-delà, la phrase d'explication de l'image passe sur plus de trois lignes : on ne garde que la première phrase
 
 
 def resume_de(it: dict) -> str:
@@ -154,12 +154,14 @@ def resume_de(it: dict) -> str:
     if len(texte) <= RESUME_IMAGE_MAX:
         return texte
     premiere = re.split(r"(?<=[.!?])\s+", texte, maxsplit=1)[0]
-    return premiere if len(premiere) <= RESUME_IMAGE_MAX else ""
+    if len(premiere) <= RESUME_IMAGE_MAX:
+        return premiere
+    return premiere[:RESUME_IMAGE_MAX - 1].rsplit(" ", 1)[0].rstrip(" ,;:") + "…"     # première phrase trop longue : coupée au dernier mot entier
 
 
 def donnees_image(it: dict) -> dict:
-    """Données de l'image d'une actualité : titre court (ou titre de la page), phrase d'explication, libellé doré en haut à gauche
-    (étiquette `tag` : thème ou lieu pour l'international, sinon la rubrique)."""
+    """Données de l'image d'une actualité : titre court (ou titre de la page), phrase d'explication, rubrique en blanc en haut à gauche,
+    étiquette dorée `tag` (thème ou lieu) pour l'international."""
     precis = etiquette_de(it) if it.get("domaine") == "international" else ""
     rubrique = a.DOMAINES[it["domaine"]]
     return {"style": "actu", "title": it.get("titre_court") or it.get("titre_fr") or it["titre"], "resume": resume_de(it),

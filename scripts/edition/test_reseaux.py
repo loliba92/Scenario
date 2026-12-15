@@ -313,6 +313,13 @@ class ImageActualiteTest(unittest.TestCase):
         it["en_clair"] = premiere + " " + "Cela change beaucoup de choses pour les ménages et les entreprises du pays. " * 3
         self.assertEqual(r.resume_de(it), premiere)
 
+    def test_premiere_phrase_trop_longue_coupee_au_dernier_mot(self):
+        it = item("x")
+        it["en_clair"] = "Google a ajouté un onglet « Agent » à son application Gemini, permettant de gérer des tâches comme des résumés matinaux ou des alertes de factures, gratuitement."
+        res = r.resume_de(it)
+        self.assertTrue(res.endswith("…") and len(res) <= r.RESUME_IMAGE_MAX)
+        self.assertNotIn("  ", res)
+
     def test_la_photo_vient_de_l_article_le_plus_proche_du_titre(self):
         it = item("x", "Israël : la coalition de Gadi Eisenkot marquée par le 7 octobre")
         it["image"], it["image_source"] = "https://x.fr/europe.jpg", "Le Monde"
