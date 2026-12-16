@@ -191,11 +191,17 @@ def liens_par_proximite(it: dict) -> list[dict]:
     return sorted([l for l in it.get("liens") or [] if l.get("url")], key=proximite, reverse=True)
 
 
+def est_revue_de_presse(lien: dict) -> bool:
+    """Site de revue de presse (Eurotopics…) : sa photo illustre un débat, pas le sujet. On ne la prend jamais pour l'image."""
+    source = (lien.get("source") or "").lower()
+    return "eurotopics" in source or "revue de presse" in source
+
+
 def photo_de(it: dict, lire=None) -> str:
     """Adresse de la photo de l'image : celle de l'article le plus proche du titre (voir liens_par_proximite), pas forcément le
     premier du groupe. Si cet article n'a pas de photo lisible, on garde la photo déjà trouvée pour la page."""
     deja = it.get("image") or ""
-    liens = liens_par_proximite(it)
+    liens = [l for l in liens_par_proximite(it) if not est_revue_de_presse(l)]
     if not liens or liens[0].get("source") == it.get("image_source"):
         return deja
     if lire is None:

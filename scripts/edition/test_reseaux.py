@@ -512,3 +512,25 @@ class FranceEditionTest(unittest.TestCase):
         self.assertIn("on actif", g.bloc_france(0.5))
         self.assertEqual(g.bloc_france(None), "")
         self.assertEqual(g.bloc_france("abc"), "")
+
+
+class PhotoRevueDePresseTest(unittest.TestCase):
+    def fiche(self):
+        return {"titre": "L'UE impose des sanctions contre les sportifs russes", "titre_fr": "L'UE impose des sanctions contre les sportifs russes",
+                "image": "https://img.japantimes/x.jpg", "image_source": "Japan Times",
+                "liens": [{"source": "Eurotopics (revue de presse européenne)", "titre": "Débat : UE : des sanctions contre les sportifs russes", "url": "https://eurotopics.net/a"},
+                          {"source": "Japan Times", "titre": "EU sanctions Russian sports teams", "url": "https://japantimes.co.jp/a"}]}
+
+    def test_la_photo_d_une_revue_de_presse_n_est_jamais_choisie(self):
+        it = self.fiche()
+        lus = []
+        photo = r.photo_de(it, lire=lambda u: lus.append(u) or "https://eurotopics.net/patineuse.jpg")
+        self.assertEqual(lus, [])                                   # son adresse n'est même pas lue
+        self.assertEqual(photo, "https://img.japantimes/x.jpg")
+
+    def test_une_vraie_source_plus_proche_reste_choisie(self):
+        it = self.fiche()
+        it["image_source"] = "Autre"
+        it["liens"].append({"source": "Le Monde", "titre": "L'UE impose des sanctions contre les sportifs russes", "url": "https://lemonde.fr/a"})
+        r.photo_de(it, lire=lambda u: "https://lemonde.fr/photo.jpg")
+        self.assertEqual(it["image_source"], "Le Monde")
