@@ -89,6 +89,27 @@ def bloc_risque(position) -> str:
             f'<div class="libelles"><span class="off{actif_off}">RISK OFF</span><span class="on{actif_on}">RISK ON</span></div></div>')
 
 
+def couleur_france(score: float) -> str:
+    """Rouge si l'impact pour la France est négatif, vert s'il est positif."""
+    return "#e0443a" if score < 0 else "#3fae6a"
+
+
+def bloc_france(score) -> str:
+    """Bande de l'édition : défavorable (rouge) → favorable (vert) pour la France, avec un point au score de l'édition (de -1 à +1).
+    Rien si l'édition n'a pas de score."""
+    if score is None:
+        return ""
+    try:
+        s = max(-1.0, min(1.0, float(score)))
+    except (TypeError, ValueError):
+        return ""
+    p = max(4, min(96, round((s + 1) / 2 * 100)))          # le point reste dans la bande, même pour un score extrême
+    c = couleur_france(s)
+    actif_off, actif_on = (" actif", "") if s < 0 else ("", " actif")
+    return (f'<div class="risque france"><div class="barre"><div class="point" style="left:{p}%;background:{c};box-shadow:0 0 0 7px rgba(255,255,255,.18),0 0 24px {c}"></div></div>'
+            f'<div class="libelles"><span class="off{actif_off}">DÉFAVORABLE</span><span class="mid">POUR LA FRANCE</span><span class="on{actif_on}">FAVORABLE</span></div></div>')
+
+
 def composer(data: dict, photo: Path | None) -> str:
     actu = data.get("style") == "actu"
     modele = (GABARIT_ACTU if actu else GABARIT).read_text(encoding="utf-8")
@@ -104,7 +125,7 @@ def composer(data: dict, photo: Path | None) -> str:
     credit = f'<div class="credit">Photo : {html.escape(data["credit"])}</div>' if (classe == "" and data.get("credit")) else ""
     return (modele.replace("__PHOTO_TAG__", tag_photo).replace("__CLASSE__", classe).replace("__CREDIT__", credit).replace("__TAG_BLOC__", bloc_tag(data))
             .replace("__RUBRIQUE__", html.escape(data.get("rubrique", ""))).replace("__TAG__", html.escape(data.get("tag", ""))).replace("__TITLE__", html.escape(fr(data["title"])))
-            .replace("__LONG__", "long" if len(data["title"]) > 70 else "").replace("__RESUME__", html.escape(fr(data.get("resume") or ""))).replace("__RISQUE__", bloc_risque(data.get("risque")))
+            .replace("__LONG__", "long" if len(data["title"]) > 70 else "").replace("__RESUME__", html.escape(fr(data.get("resume") or ""))).replace("__RISQUE__", bloc_france(data["france"]) if data.get("france") is not None else bloc_risque(data.get("risque")))
             )
 
 

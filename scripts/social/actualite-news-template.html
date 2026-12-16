@@ -45,6 +45,13 @@
   .libelles{ display:flex; justify-content:space-between; margin-top:18px; font-family:"Inter",sans-serif; font-weight:900; font-size:30px; letter-spacing:.06em; }
   .libelles .off{ color:#5b8ff2; opacity:.7; } .libelles .on{ color:#f2635a; opacity:.7; }
   .libelles .off.actif{ color:#6fa0ff; opacity:1; } .libelles .on.actif{ color:#ff6a5e; opacity:1; }
+  /* Bande de l'édition : défavorable (rouge) → favorable (vert) pour la France */
+  .france .barre{ background:linear-gradient(90deg,#e0443a 0%,#d9a441 50%,#3fae6a 100%); }
+  .france .barre::before{ border-right-color:#e0443a; } .france .barre::after{ border-left-color:#3fae6a; }
+  .france .libelles{ position:relative; }
+  .france .libelles .off{ color:#ff6a5e; opacity:.7; } .france .libelles .on{ color:#5fd08a; opacity:.7; }
+  .france .libelles .off.actif, .france .libelles .on.actif{ opacity:1; }
+  .france .libelles .mid{ position:absolute; left:50%; transform:translateX(-50%); top:6px; font-size:22px; letter-spacing:.14em; color:var(--gold); }
 </style></head>
 <body class="__CLASSE__">
   __PHOTO_TAG__
