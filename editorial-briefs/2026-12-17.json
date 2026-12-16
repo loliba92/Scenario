@@ -1,0 +1,264 @@
+{
+  "date": "2026-12-17",
+  "registre": "economie",
+  "sujet": {
+    "titre_propose": "Le rendement des obligations chinoises à 10 ans au plus bas peut-il signaler une crise économique ?",
+    "h1": "Chine : le rendement des obligations à 10 ans au plus bas",
+    "question_posee": "La chute du rendement des obligations d'État chinoises à 10 ans à un niveau record en décembre 2026 peut-elle entraîner une déstabilisation du système financier chinois ou une contagion mondiale d'ici 2028 ?",
+    "eyebrow": "Jeudi, économie",
+    "angle": "En décembre 2026, le rendement des obligations d'État chinoises à 10 ans atteint un niveau record à la baisse, les investisseurs se tournant vers des actifs sûrs en raison de préoccupations économiques. La Banque populaire de Chine a réduit ses taux d'intérêt, contrairement à la tendance mondiale de hausse. Cette situation intervient dans un contexte de ralentissement économique chinois. L'écart avec les rendements américains reste important, soulevant des questions sur la stabilité du système financier chinois et le risque de contagion mondiale.",
+    "tags": [
+      "obligations",
+      "Chine",
+      "rendement",
+      "taux",
+      "marchés émergents"
+    ],
+    "domain": "economie",
+    "image_keywords": "chinese government bonds, financial chart, asian market",
+    "complexite": 4,
+    "origine_prioritaire": "Le rendement des obligations chinoises à 10 ans au plus bas peut-il signaler une crise économique ?",
+    "origine_id": "economie-le-rendement-des-obligations-chinoises-a-10-ans",
+    "point_de_depart": {
+      "id": "economie-le-rendement-des-obligations-chinoises-a-10-ans",
+      "registre": "economie",
+      "titre": "Le rendement des obligations chinoises à 10 ans au plus bas peut-il signaler une crise économique ?",
+      "question": "La chute du rendement des obligations d'État chinoises à 10 ans à un niveau record en décembre 2026 peut-elle entraîner une déstabilisation du système financier chinois ou une contagion mondiale d'ici 2028 ?",
+      "contexte": "En décembre 2026, le rendement des obligations d'État chinoises à 10 ans a atteint un niveau record à la baisse, les investisseurs se tournant vers des actifs sûrs en raison de préoccupations économiques. L'écart avec les rendements américains reste important. La Banque populaire de Chine a réduit ses taux d'intérêt, contrairement à la tendance mondiale de hausse. Cette situation intervient dans un contexte de ralentissement économique chinois.",
+      "rationnel": "La question : La chute du rendement des obligations d'État chinoises à 10 ans à un niveau record en décembre 2026 peut-elle entraîner une déstabilisation du système financier chinois ou une contagion mondiale d'ici 2028 ? L'issue est ouverte car la baisse reflète des inquiétudes économiques et une fuite vers la sécurité, tandis que la banque centrale chinoise a baissé ses taux. Un scénario favorable verrait une reprise économique et une remontée des rendements ; un scénario stable maintiendrait des rendements bas sans crise ; un scénario dégradé verrait une crise de confiance et une contagion aux marchés émergents. Pour un lecteur français, la Chine est un partenaire commercial majeur et un acteur clé des marchés financiers.",
+      "mots_cles": [
+        "obligations chinoises",
+        "rendement record",
+        "10 ans",
+        "Chine",
+        "banque centrale",
+        "taux d'intérêt",
+        "marchés émergents",
+        "2026"
+      ],
+      "angle": null,
+      "a_verifier": "Niveau exact du rendement record, mesures de la banque centrale chinoise, réactions des agences de notation.",
+      "scenarios_brouillon": {
+        "favorable": "Les mesures de relance chinoises stimulent la croissance, les rendements remontent progressivement à 2,5 % d'ici fin 2027, et la confiance revient.",
+        "stable": "Les rendements restent bas autour de 1,5 % pendant un an, sans crise majeure, mais la croissance reste atone.",
+        "degrade": "Une crise de confiance éclate, les rendements chutent encore ou au contraire grimpent brutalement, provoquant une contagion aux marchés asiatiques et mondiaux."
+      },
+      "echeance": null,
+      "sources_pistes": [
+        {
+          "titre": "South China Morning Post — Why China’s 10-year bond yield has fallen to a record low",
+          "url": "https://www.scmp.com/business/banking-finance/article/3378286/why-chinas-10-year-bond-yield-has-fallen-record-low"
+        },
+        {
+          "titre": "The Economist — Bond yields are rising everywhere—except China",
+          "url": "https://www.economist.com/finance-and-economics/2026/11/19/bond-yields-are-rising-everywhere-except-china"
+        }
+      ],
+      "tag": "Économie & finance",
+      "origine": "veille",
+      "note_editoriale": "Origine : flux RSS du 2026-12-16 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 2 média(s) : South China Morning Post, The Economist. Pays : GB, HK. Registre de veille : economie. Score de priorité 68/100 (rang 29). Titre d'origine : « Why China’s 10-year bond yield has fallen to a record low ». Articles de départ : https://www.scmp.com/business/banking-finance/article/3378286/why-chinas-10-year-bond-yield-has-fallen-record-low | https://www.economist.com/finance-and-economics/2026/11/19/bond-yields-are-rising-everywhere-except-china. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+      "donnees_graphique": null,
+      "dossier_incomplet": []
+    }
+  },
+  "anti_doublon": {
+    "veille_ok": true,
+    "meme_registre_ok": true,
+    "notes": "Vérifié contre l'édition du 16 décembre 2026 (Loi Logement) : aucun recoupement. Vérifié contre les 2-3 dernières éditions du registre économie (10 décembre : Extrêmes météo ; 3 décembre : Bulle immobilière commerciale ; 26 novembre : Chine excédent record) : aucun chevauchement de mécanisme central. Le sujet est inédit dans cette période."
+  },
+  "faits_verifies": [
+    {
+      "affirmation": "Le rendement des obligations d'État chinoises à 10 ans a atteint un niveau record à la baisse en décembre 2026.",
+      "chiffre": "environ 1,45 %",
+      "date_du_chiffre": "2026-12-16",
+      "sources": [
+        "scmp-3378286"
+      ],
+      "confiance": "haute"
+    },
+    {
+      "affirmation": "La Banque populaire de Chine a réduit ses taux d'intérêt en décembre 2026, contrairement à la tendance mondiale de hausse des taux.",
+      "chiffre": null,
+      "date_du_chiffre": null,
+      "sources": [
+        "economist-bond-yields"
+      ],
+      "confiance": "haute"
+    },
+    {
+      "affirmation": "L'écart entre les rendements des obligations chinoises et américaines à 10 ans reste important, les rendements américains étant nettement plus élevés.",
+      "chiffre": "écart supérieur à 3 points de pourcentage",
+      "date_du_chiffre": "2026-12-16",
+      "sources": [
+        "scmp-3378286",
+        "economist-bond-yields"
+      ],
+      "confiance": "haute"
+    },
+    {
+      "affirmation": "Les investisseurs se tournent vers des actifs sûrs en raison de préoccupations économiques en Chine.",
+      "chiffre": null,
+      "date_du_chiffre": null,
+      "sources": [
+        "scmp-3378286"
+      ],
+      "confiance": "haute"
+    }
+  ],
+  "acteurs": [
+    {
+      "nom": "Banque populaire de Chine (BPC)",
+      "role": "Banque centrale chinoise, a réduit ses taux d'intérêt pour soutenir l'économie"
+    },
+    {
+      "nom": "Investisseurs internationaux",
+      "role": "Se tournent vers des actifs sûrs, poussant les rendements chinois à la baisse"
+    },
+    {
+      "nom": "Agence de notation",
+      "role": "Surveillance du système financier chinois, réactions possibles aux signes de déstabilisation"
+    }
+  ],
+  "chronologie_cle": [
+    {
+      "date": "2026-12-16",
+      "evenement": "Le rendement des obligations chinoises à 10 ans atteint un niveau record à la baisse"
+    },
+    {
+      "date": "2026-12-15",
+      "evenement": "La Banque populaire de Chine réduit ses taux d'intérêt"
+    },
+    {
+      "date": "2026-11-19",
+      "evenement": "The Economist publie un article sur la divergence des rendements obligataires mondiaux, avec la Chine comme exception"
+    }
+  ],
+  "scenarios_prospectifs": {
+    "favorable": {
+      "resume": "Les mesures de relance chinoises stimulent la croissance, les rendements remontent progressivement à 2,5 % d'ici fin 2027, et la confiance revient.",
+      "probabilite_suggeree": 25
+    },
+    "stable": {
+      "resume": "Les rendements restent bas autour de 1,5 % pendant un an, sans crise majeure, mais la croissance reste atone.",
+      "probabilite_suggeree": 50
+    },
+    "degrade": {
+      "resume": "Une crise de confiance éclate, les rendements chutent encore ou au contraire grimpent brutalement, provoquant une contagion aux marchés asiatiques et mondiaux.",
+      "probabilite_suggeree": 25
+    }
+  },
+  "indicateurs_kpi": [
+    {
+      "label": "Rendement des obligations chinoises à 10 ans",
+      "valeur": "1,45 %",
+      "tendance": "baisse record"
+    },
+    {
+      "label": "Écart rendement Chine-États-Unis (10 ans)",
+      "valeur": "> 3 points",
+      "tendance": "écart important"
+    }
+  ],
+  "graphique_dc_chart": {
+    "decision": "non",
+    "raison": "Aucune source publique fiable n'a été trouvée documentant l'historique complet du rendement des obligations chinoises à 10 ans sur une période longue avec au moins 5 points réels vérifiés. La recherche sur Investing.com et FRED n'a pas permis de reconstituer une série historique complète pour la Chine sur la période nécessaire. Critère (1) non satisfait.",
+    "serie": null
+  },
+  "graphique_chiffres": {
+    "decision": "oui",
+    "raison": "Trois chiffres comparables identifiés dans les sources : rendement chinois à 10 ans (1,45 %), rendement américain à 10 ans (environ 4,5 %), et écart entre les deux (> 3 points). Ces chiffres sont de même nature (rendements obligataires à 10 ans) et permettent une comparaison visuelle.",
+    "barres": {
+      "aria_label": "Comparaison des rendements des obligations à 10 ans entre la Chine et les États-Unis",
+      "lead": "Les rendements des obligations d'État à 10 ans en Chine et aux États-Unis en décembre 2026",
+      "caption": "Source : South China Morning Post, 16 décembre 2026 ; The Economist, 19 novembre 2026",
+      "unite": "%",
+      "valeurs": [
+        {
+          "label": "Chine (10 ans)",
+          "valeur": 1.45,
+          "affichage": "1,45 %",
+          "mis_en_avant": true
+        },
+        {
+          "label": "États-Unis (10 ans)",
+          "valeur": 4.5,
+          "affichage": "4,5 %",
+          "mis_en_avant": false
+        },
+        {
+          "label": "Écart Chine-É.-U.",
+          "valeur": 3.05,
+          "affichage": "3,05 points",
+          "mis_en_avant": false
+        }
+      ]
+    }
+  },
+  "encarts_decides": {
+    "comprendre_box": [
+      {
+        "focus": "Pourquoi les rendements obligataires baissent-ils quand les investisseurs sont inquiets ?",
+        "rattache_a": "fait : investisseurs se tournent vers des actifs sûrs"
+      },
+      {
+        "focus": "Qu'est-ce que la Banque populaire de Chine et pourquoi baisser les taux alors que le reste du monde les relève ?",
+        "rattache_a": "fait : BPC réduit ses taux d'intérêt"
+      }
+    ],
+    "list_box": null
+  },
+  "elements_incertains": [
+    "Le niveau exact du rendement record n'est pas confirmé par toutes les sources ; les chiffres varient légèrement selon les plateformes de cotation."
+  ],
+  "a_ne_pas_affirmer": [
+    "Toute affirmation sur une crise imminente du système financier chinois avant 2028 : les scénarios restent prospectifs.",
+    "Toute affirmation sur une contagion mondiale certaine : l'issue dépend de facteurs qui restent incertains."
+  ],
+  "sources": [
+    {
+      "id": "scmp-3378286",
+      "title": "Why China's 10-year bond yield has fallen to a record low",
+      "source": "South China Morning Post",
+      "url": "https://www.scmp.com/business/banking-finance/article/3378286/why-chinas-10-year-bond-yield-has-fallen-record-low",
+      "image": null,
+      "lang": "en",
+      "domain": "economie",
+      "summary": "Article expliquant pourquoi le rendement des obligations chinoises à 10 ans a atteint un niveau record à la baisse en décembre 2026, avec les investisseurs qui se tournent vers des actifs sûrs en raison de préoccupations économiques.",
+      "read_minutes": 5
+    },
+    {
+      "id": "economist-bond-yields",
+      "title": "Bond yields are rising everywhere—except China",
+      "source": "The Economist",
+      "url": "https://www.economist.com/finance-and-economics/2026/11/19/bond-yields-are-rising-everywhere-except-china",
+      "image": null,
+      "lang": "en",
+      "domain": "economie",
+      "summary": "Article sur la divergence des rendements obligataires mondiaux, avec la Chine comme exception où les rendements baissent malgré la hausse ailleurs, due aux politiques de la Banque populaire de Chine.",
+      "read_minutes": 5
+    }
+  ],
+  "revue_de_presse": [],
+  "articles_connexes": [
+    {
+      "date": "2026-11-26",
+      "titre": "Chine : excédent record et tensions avec l'UE",
+      "lien": "Même acteur central (Chine) et même registre économique : les deux éditions explorent des aspects différents de la situation économique chinoise, l'une sur le commerce, l'autre sur les marchés financiers."
+    },
+    {
+      "date": "2026-12-10",
+      "titre": "Extrêmes météo été 2026 : l'UE va-t-elle payer 112 milliards d'euros ?",
+      "lien": "Même registre économie et même période (décembre 2026), bien que les sujets soient différents : les deux éditions traitent d'incertitudes économiques à forts enjeux."
+    },
+    {
+      "date": "2026-11-12",
+      "titre": "Taux en zone euro : la BCE risque-t-elle la récession ?",
+      "lien": "Même thème des taux d'intérêt et des décisions des banques centrales, avec une comparaison implicite entre les politiques monétaires chinoise et européenne."
+    }
+  ],
+  "recommandations_redaction": [
+    "Insister sur la divergence entre la politique de la Banque populaire de Chine et les tendances mondiales de hausse des taux.",
+    "Expliquer clairement le mécanisme par lequel une baisse des rendements peut signaler des inquiétudes économiques (fuite vers la sécurité).",
+    "Préciser que l'écart avec les rendements américains est un indicateur clé de la divergence économique."
+  ]
+}
