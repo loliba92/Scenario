@@ -797,6 +797,19 @@ class LecteursExistantsTest(unittest.TestCase):
             self.assertRegex(js, rf"{const}\s*=\s*{val}\b")
 
 
+class ChampsTexteDuFichierReelTest(unittest.TestCase):
+    """La page de la file lit ces champs comme du texte : une liste dans l'un d'eux faisait planter toute la liste (16 décembre 2026)."""
+
+    def test_les_champs_texte_des_fiches_sont_des_textes(self):
+        import json as _json
+        d = _json.loads((ROOT / "data" / "sujets.json").read_text(encoding="utf-8"))
+        for sec in d["sections"]:
+            for e in sec.get("entrees", []):
+                for champ in ("question", "titre", "contexte", "rationnel", "angle", "a_verifier", "tag"):
+                    v = e.get(champ)
+                    self.assertTrue(v is None or isinstance(v, str), f"{e.get('id')} : « {champ} » doit être un texte, pas {type(v).__name__}")
+
+
 class PointDeDepartTest(unittest.TestCase):
     """Le dossier du sujet est le point de départ du brief (en JSON), et l'identifiant est fixé par le code."""
 

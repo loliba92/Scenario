@@ -362,3 +362,15 @@ class PageSeulementTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TexteAVerifierTest(unittest.TestCase):
+    def test_une_liste_du_modele_devient_un_texte(self):
+        self.assertEqual(al.texte_a_verifier(["Nombre exact de prisonniers.", "Calendrier précis", ""]),
+                         "Nombre exact de prisonniers ; Calendrier précis")
+
+    def test_un_texte_reste_un_texte_et_le_reste_est_ignore(self):
+        self.assertEqual(al.texte_a_verifier("  À chiffrer  "), "À chiffrer")
+        for vide in (None, "", "   ", [], [""], 12, {"a": 1}):
+            self.assertIsNone(al.texte_a_verifier(vide))
+

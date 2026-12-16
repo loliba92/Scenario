@@ -110,6 +110,18 @@
   .action-statut.erreur{ border-color: var(--degrade); color: var(--degrade); }
   .vide-liste{ text-align: center; color: var(--paper-dim); padding: 36px 0; }
   .pied{ margin: 34px 0 60px; padding-top: 18px; border-top: 1px solid var(--hairline); font-size: .86rem; color: var(--paper-dim); }
+  .titre-section{ font-family: "JetBrains Mono", monospace; font-size: .76rem; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--gold); margin: 26px 0 8px; }
+  .afaire{ margin-bottom: 6px; }
+  .afaire ul{ list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+  .afaire li{ background: var(--surface); border: 1px solid var(--hairline); border-left: 4px solid var(--gold); border-radius: 10px; padding: 12px 14px; line-height: 1.5; }
+  .afaire li.ok{ border-left-color: var(--favorable); }
+  .afaire li .btn{ margin-top: 8px; display: inline-block; }
+  .fige{ background: var(--surface); border: 1px solid var(--favorable); border-radius: 12px; margin: 0 0 10px; padding: 14px 16px; }
+  details.plus{ margin-top: 16px; border-top: 1px solid var(--hairline); padding-top: 4px; }
+  details.plus > summary{ cursor: pointer; padding: 10px 0; color: var(--paper-dim); font-size: .92rem; }
+  details.plus[open] > summary{ color: var(--paper); }
+  details.plus .controls{ margin-top: 6px; }
+  details.plus p{ font-size: .9rem; line-height: 1.55; }
   @media (max-width: 560px){ h1{ font-size: 1.65rem; } .wrap{ padding: 0 16px; } }
 </style>
 </head>
@@ -126,51 +138,61 @@
 <main id="app" hidden>
   <div class="wrap">
     <a class="back" href="dashboard.html">← Tableau de bord</a>
-    <h1>File de sujets</h1>
-    <p class="lead">Tous les sujets en attente et déjà publiés, avec leur dossier : question, contexte, rationnel, mots-clés pour chercher les articles. Lecture seule — la source est <code>data/sujets.json</code>.</p>
+    <h1>Prochains sujets</h1>
+    <p class="lead">Ce que Scénario publiera dans les prochains jours, et ce que vous avez à faire.</p>
 
-    <section aria-label="Résumé">
-      <div class="stats" id="stats"></div>
-      <div class="bar" aria-hidden="true"><i id="barre" style="width:0"></i></div>
-      <p class="bar-note" id="barre-note"></p>
-      <div class="table-scroll">
-        <table class="registres" id="registres"></table>
-      </div>
+    <section class="afaire" aria-label="Ce que vous avez à faire">
+      <h2 class="titre-section">Ce que vous avez à faire</h2>
+      <ul id="afaire-liste"></ul>
     </section>
 
-    <section class="controls" aria-label="Filtres">
-      <input type="search" id="q" placeholder="Chercher un sujet, un mot du contexte, un mot-clé…" aria-label="Rechercher dans la file de sujets" autocomplete="off">
-      <div class="row">
-        <select id="f-registre" aria-label="Registre"></select>
-        <select id="f-statut" aria-label="Statut">
-          <option value="a_traiter">À traiter</option>
-          <option value="prochains">10 prochains</option>
-          <option value="publie">Publiés</option>
-          <option value="tous">Tous</option>
-        </select>
-        <select id="f-dossier" aria-label="Dossier">
-          <option value="tous">Dossiers : tous</option>
-          <option value="incomplet">Incomplets seulement</option>
-          <option value="complet">Complets seulement</option>
-          <option value="a_valider">À valider (🔍)</option>
-        </select>
-      </div>
-    </section>
+    <h2 class="titre-section" id="prochains-titre">Les prochains jours</h2>
+    <p class="note" id="prochains-note">Le sujet déjà préparé est définitif. Les suivants sont prévus d'après la file et peuvent encore changer.</p>
 
     <p class="count" id="compte" aria-live="polite"></p>
     <p class="action-statut" id="action-statut" role="status" aria-live="polite" hidden></p>
     <div id="liste"></div>
 
-    <div class="pied">
-      <p><strong>Compléter les dossiers incomplets :</strong> lancer le workflow
-      <a href="https://github.com/loliba92/Scenario/actions/workflows/enrich-sujets.yml" rel="noopener">« Enrichir les dossiers de sujets »</a>
-      (GitHub Actions, bouton « Run workflow »). Il remplit ce qui manque, par lots, sans jamais écraser un champ déjà écrit.</p>
-      <p><strong>Valider ou reprioriser un sujet :</strong> les boutons de chaque fiche (« ✓ Valider ce sujet » pour un sujet 🔍,
-      « ⬆ Passer en tête de son registre », « Retirer de la priorité ») lancent le workflow
+    <details class="plus" id="plus">
+      <summary>Chercher ou voir tous les sujets</summary>
+      <section class="controls" aria-label="Filtres">
+        <input type="search" id="q" placeholder="Chercher un sujet, un mot du contexte, un mot-clé…" aria-label="Rechercher dans la file de sujets" autocomplete="off">
+        <div class="row">
+          <select id="f-registre" aria-label="Registre"></select>
+          <select id="f-statut" aria-label="Statut">
+            <option value="prochains" selected>Prochains jours</option>
+            <option value="a_traiter">Tous ceux en attente</option>
+            <option value="publie">Déjà publiés</option>
+            <option value="tous">Tous</option>
+          </select>
+          <select id="f-dossier" aria-label="Dossier">
+            <option value="tous">Dossiers : tous</option>
+            <option value="incomplet">Incomplets seulement</option>
+            <option value="complet">Complets seulement</option>
+            <option value="a_valider">À valider (🔍)</option>
+          </select>
+        </div>
+      </section>
+    </details>
+
+    <details class="plus" aria-label="Réserve par jour">
+      <summary>Combien de sujets prêts, jour par jour</summary>
+      <div class="table-scroll"><table class="registres" id="registres"></table></div>
+      <p class="note">« Prêts » = sujets validés qui attendent leur tour. En rouge : 2 ou moins.</p>
+    </details>
+
+    <details class="plus">
+      <summary>Comment valider ou compléter un sujet</summary>
+      <p><strong>Valider ou reprioriser un sujet :</strong> ouvrez la fiche du sujet, puis appuyez sur « ✓ Valider ce sujet » (sujet 🔍),
+      « ⬆ Passer en tête de son registre » ou « Retirer de la priorité ». Cela lance le workflow
       <a href="https://github.com/loliba92/Scenario/actions/workflows/valider-sujets.yml" rel="noopener">« Valider ou prioriser des sujets »</a>.
       La première fois, un jeton GitHub personnel vous est demandé ; il reste dans ce navigateur uniquement.
       <span id="jeton-zone" hidden>Un jeton est enregistré ici — <button type="button" class="btn" id="oublier-jeton">l'effacer</button></span></p>
-    </div>
+      <p><strong>Compléter les dossiers incomplets :</strong> lancez le workflow
+      <a href="https://github.com/loliba92/Scenario/actions/workflows/enrich-sujets.yml" rel="noopener">« Enrichir les dossiers de sujets »</a>
+      (GitHub Actions, bouton « Run workflow »). Il remplit ce qui manque, sans jamais écraser un champ déjà écrit.</p>
+      <p class="note">La source de tout est <code>data/sujets.json</code>. Page en lecture seule.</p>
+    </details>
   </div>
 </main>
 
