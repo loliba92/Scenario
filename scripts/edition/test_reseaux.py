@@ -476,6 +476,19 @@ class FranceEditionTest(unittest.TestCase):
         d, _ = r.donnees_image_edition({"jour": "2026-12-16", "titre": "Loi Logement : le texte peut-il débloquer le marché ?", "question": "?"})
         self.assertEqual((d["style"], d["france"], d["resume"]), ("actu", -0.1, "L'Assemblée examine une loi remaniée."))
 
+    def test_l_etiquette_doree_est_la_matiere_de_l_edition(self):
+        import tempfile
+        dossier = Path(tempfile.mkdtemp())
+        (dossier / "2026-12-16.html").write_text('<head><meta name="domain" content="politique-institutions"></head>', encoding="utf-8")
+        (dossier / "2026-12-17.html").write_text("<head></head>", encoding="utf-8")
+        ancien, r.ARCHIVES_EDITION = r.ARCHIVES_EDITION, dossier
+        self.addCleanup(setattr, r, "ARCHIVES_EDITION", ancien)
+        self.assertEqual(r.matiere_edition("2026-12-16"), "Politique")
+        self.assertEqual(r.matiere_edition("2026-12-17"), "")      # balise absente : pas d'étiquette
+        self.assertEqual(r.matiere_edition("2026-12-18"), "")      # page absente : pas d'étiquette
+        self.avec_contenu(self.CONTENU)
+        self.assertEqual(r.donnees_image_edition({"jour": "2026-12-16", "titre": "T", "question": "?"})[0]["tag"], "Politique")
+
     def test_sans_evaluation_pas_de_bande_ni_de_commentaire(self):
         self.avec_contenu(None)
         ed = {"jour": "2026-12-16", "titre": "T", "question": "Une question ?"}

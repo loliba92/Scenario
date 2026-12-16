@@ -324,6 +324,23 @@ EXPLICATION_FRANCE = ("Le point sur la bande indique si les scénarios les plus 
                       "à la France. C'est une évaluation éditoriale, pas une certitude.")
 
 
+# Matière de l'édition (balise <meta name="domain"> de sa page) → libellé court, le même que sur les cartes et la page Éditions.
+MATIERES_EDITION = {"economie-entreprises": "Économie", "economie-mondiale": "Économie", "politique-institutions": "Politique",
+                    "international": "International", "sciences-environnement": "Sciences", "sciences": "Sciences",
+                    "tech-numerique": "Tech", "culture-divertissement": "Culture", "culture": "Culture", "sport": "Sport"}
+ARCHIVES_EDITION = ROOT / "archives"
+
+
+def matiere_edition(jour: str) -> str:
+    """Matière de l'édition (Politique, Économie…), lue dans sa page d'archive ; vide si la page ou la balise manque."""
+    try:
+        texte = (ARCHIVES_EDITION / f"{jour}.html").read_text(encoding="utf-8")
+    except OSError:
+        return ""
+    m = re.search(r'<meta name="domain" content="([^"]+)"', texte)
+    return MATIERES_EDITION.get(m.group(1), "") if m else ""
+
+
 def contenu_edition(jour: str) -> dict:
     """Contenu de l'édition du jour (editorial-previews/{jour}.content.json) ; vide s'il est absent ou illisible."""
     try:
@@ -369,7 +386,7 @@ def donnees_image_edition(ed: dict) -> tuple[dict, Path | None]:
     contenu = contenu_edition(ed["jour"])
     impact = impact_france(contenu)
     resume = re.sub(r"\s+", " ", str((contenu.get("enjeu_en_clair") or {}).get("lead") or "")).strip()
-    donnees = {"style": "actu", "title": ed["titre"], "rubrique": RUBRIQUE_EDITION, "tag": "Le futur en 3 scénarios",
+    donnees = {"style": "actu", "title": ed["titre"], "rubrique": RUBRIQUE_EDITION, "tag": matiere_edition(ed["jour"]),
                "resume": resume, "credit": f"{credit} / Pexels" if credit else "Pexels"}
     if impact:
         donnees["france"] = impact["score"]
