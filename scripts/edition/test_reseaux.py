@@ -457,3 +457,45 @@ class TitresEtPrioriteTest(unittest.TestCase):
         finally:
             a.ids_diffuses = ancien
         self.assertEqual((gardee["titre_fr"], gardee["en_clair"]), ("Ancien titre", "Nouveau résumé."))
+
+
+class FranceEditionTest(unittest.TestCase):
+    CONTENU = {"enjeu_en_clair": {"lead": "L'Assemblée examine une loi remaniée."},
+               "delta_france": {"kind": "negatif", "score": -0.1, "word": "léger négatif", "text": "parce que le risque reste élevé."}}
+
+    def avec_contenu(self, contenu):
+        import tempfile
+        dossier = Path(tempfile.mkdtemp())
+        if contenu is not None:
+            (dossier / "2026-12-16.content.json").write_text(json.dumps(contenu), encoding="utf-8")
+        ancien, r.APERCUS_EDITION = r.APERCUS_EDITION, dossier
+        self.addCleanup(setattr, r, "APERCUS_EDITION", ancien)
+
+    def test_l_image_de_l_edition_porte_le_score_et_la_phrase(self):
+        self.avec_contenu(self.CONTENU)
+        d, _ = r.donnees_image_edition({"jour": "2026-12-16", "titre": "Loi Logement : le texte peut-il débloquer le marché ?", "question": "?"})
+        self.assertEqual((d["style"], d["france"], d["resume"]), ("actu", -0.1, "L'Assemblée examine une loi remaniée."))
+
+    def test_sans_evaluation_pas_de_bande_ni_de_commentaire(self):
+        self.avec_contenu(None)
+        ed = {"jour": "2026-12-16", "titre": "T", "question": "Une question ?"}
+        self.assertNotIn("france", r.donnees_image_edition(ed)[0])
+        self.assertEqual(r.texte_edition(ed), "Une question ?")
+        self.avec_contenu({"delta_france": {"score": "abc", "word": "x"}})       # score illisible : même résultat
+        self.assertIsNone(r.impact_france(r.contenu_edition("2026-12-16")))
+
+    def test_le_commentaire_donne_l_evaluation_puis_explique_la_bande(self):
+        self.avec_contenu(self.CONTENU)
+        texte = r.texte_edition({"jour": "2026-12-16", "titre": "T", "question": "Une question ?"})
+        self.assertTrue(texte.startswith("Une question ?\n\nNotre évaluation pour la France\u00a0: léger négatif, parce que le risque reste élevé."))
+        self.assertIn("pas une certitude", texte)
+
+    def test_la_bande_france_place_le_point_selon_le_score(self):
+        sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "social"))
+        import generate_actualite_image as g
+        self.assertIn("left:45%", g.bloc_france(-0.1))
+        self.assertIn("left:96%", g.bloc_france(5))          # un score hors bande reste dans la bande
+        self.assertIn("off actif", g.bloc_france(-0.5))
+        self.assertIn("on actif", g.bloc_france(0.5))
+        self.assertEqual(g.bloc_france(None), "")
+        self.assertEqual(g.bloc_france("abc"), "")

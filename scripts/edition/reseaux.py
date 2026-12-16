@@ -319,8 +319,46 @@ def lire_edition(feed: Path = FEED_EDITION) -> dict | None:
         return None
 
 
+APERCUS_EDITION = ROOT / "editorial-previews"
+EXPLICATION_FRANCE = ("Le point sur la bande indique si les scénarios les plus probables sont plutôt favorables ou défavorables "
+                      "à la France. C'est une évaluation éditoriale, pas une certitude.")
+
+
+def contenu_edition(jour: str) -> dict:
+    """Contenu de l'édition du jour (editorial-previews/{jour}.content.json) ; vide s'il est absent ou illisible."""
+    try:
+        return json.loads((APERCUS_EDITION / f"{jour}.content.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+
+
+def impact_france(contenu: dict) -> dict | None:
+    """Évaluation de l'impact pour la France ({score de -1 à +1, word, text}) ; None si elle manque ou si le score est illisible."""
+    d = contenu.get("delta_france") or {}
+    try:
+        return {"score": float(d["score"]), "word": str(d.get("word") or "").strip(), "text": str(d.get("text") or "").strip()}
+    except (KeyError, TypeError, ValueError):
+        return None
+
+
+def commentaire_france(impact: dict | None) -> str:
+    """Paragraphe ajouté sous la publication de l'édition : l'évaluation de l'édition, puis ce que veut dire la bande ; vide sans évaluation."""
+    if not impact or not impact["word"]:
+        return ""
+    phrase = f"Notre évaluation pour la France{NBSP}: {impact['word']}"
+    suite = impact["text"]
+    if suite[:6].lower() == "parce ":                  # « …: léger négatif, parce que… » : la raison se lit dans la même phrase
+        phrase += f", {suite}"
+    else:
+        phrase += "." + (f" {suite[0].upper()}{suite[1:]}" if suite else "")
+    if not phrase.endswith("."):
+        phrase += "."
+    return f"{phrase}\n\n{EXPLICATION_FRANCE}"
+
+
 def donnees_image_edition(ed: dict) -> tuple[dict, Path | None]:
-    """Mêmes données qu'une actualité (même gabarit, même écriture) : rubrique « Scénario du jour », étiquette dorée, titre."""
+    """Mêmes données qu'une actualité (même gabarit, même écriture) : rubrique « Scénario du jour », étiquette dorée, titre, phrase
+    d'explication de l'édition, et la bande « pour la France » à la place de la bande risk on / risk off."""
     photo, credit = PHOTOS_EDITION / f"{ed['jour']}.jpg", ""
     try:
         credit = json.loads((PHOTOS_EDITION / f"{ed['jour']}.json").read_text(encoding="utf-8")).get("photographer") or ""
@@ -328,8 +366,14 @@ def donnees_image_edition(ed: dict) -> tuple[dict, Path | None]:
         pass
     if not photo.exists():
         photo = None
-    return ({"title": ed["titre"], "rubrique": RUBRIQUE_EDITION, "tag": "Le futur en 3 scénarios",
-             "credit": f"{credit} / Pexels" if credit else "Pexels"}, photo)
+    contenu = contenu_edition(ed["jour"])
+    impact = impact_france(contenu)
+    resume = re.sub(r"\s+", " ", str((contenu.get("enjeu_en_clair") or {}).get("lead") or "")).strip()
+    donnees = {"style": "actu", "title": ed["titre"], "rubrique": RUBRIQUE_EDITION, "tag": "Le futur en 3 scénarios",
+               "resume": resume, "credit": f"{credit} / Pexels" if credit else "Pexels"}
+    if impact:
+        donnees["france"] = impact["score"]
+    return donnees, photo
 
 
 RUBRIQUE_PUB = "Le podcast"
@@ -375,6 +419,12 @@ def ajouter_pub_spotify(etat: dict, quand: dt.datetime, creneau: str | None, gen
 AGE_MAX_EDITION = dt.timedelta(hours=5)     # au-delà, l'édition est déjà publiée (Make ignore ce qui a plus de 6 h) : inutile de la remettre dans le flux
 
 
+def texte_edition(ed: dict) -> str:
+    """Texte de la publication : la question de l'édition, puis l'évaluation pour la France."""
+    suite = commentaire_france(impact_france(contenu_edition(ed["jour"])))
+    return f"{ed['question']}\n\n{suite}" if suite else ed["question"]
+
+
 def ajouter_edition(etat: dict, jour: str, generer=None, feed: Path = FEED_EDITION, quand: dt.datetime | None = None) -> Path | None:
     """Ajoute l'édition du jour au flux des réseaux (une seule fois), avec son image au même format que les actualités.
     Elle garde l'heure de sa publication (6 h) : elle passe donc avant les actualités du matin. Renvoie le fichier image ajouté, ou None."""
@@ -399,7 +449,7 @@ def ajouter_edition(etat: dict, jour: str, generer=None, feed: Path = FEED_EDITI
             print(f"[reseaux] image de l'édition non produite ({type(err).__name__})")
             return None
     etat[fichier.name] = {"id": f"edition-{jour}", "jour": jour, "vu": ed["quand"].isoformat(), "creneau": "edition",
-                          "titre": ed["titre"], "texte": ed["question"], "categorie": RUBRIQUE_EDITION, "lien": ed["lien"], "urls": []}
+                          "titre": ed["titre"], "texte": texte_edition(ed), "categorie": RUBRIQUE_EDITION, "lien": ed["lien"], "urls": []}
     return fichier
 
 
