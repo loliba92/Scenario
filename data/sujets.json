@@ -1,7 +1,7 @@
 {
   "version": 2,
   "meta": {
-    "md_sha256": "02f65b43df25fd5439b18f60b25b5c666afc4bff4fa6955af7f321cc2384b3b8"
+    "md_sha256": "22dad60e570b6b85498b50202ae36b80c3420447e2417629562bffbc25590d55"
   },
   "preambule": "# Sujets prioritaires — Scénario\n\nCe fichier pilote le choix des sujets. **Avant l'auto-sélection**, la routine lit ce fichier :\nelle prend le **premier sujet non coché** de la section qui correspond au **registre du jour**,\nle traite (en gardant le format et les restrictions habituelles), puis **coche la case**.\nSi la section du jour est vide ou tout est coché → elle repasse en **auto-sélection normale**.\n\n**Comment l'utiliser :**\n- L'ordre = l'ordre de priorité (le sujet le plus haut est traité en premier).\n- `- [ ]` = à traiter · `- [x]` = déjà publié (la routine coche toute seule).\n- Ajoute / réordonne / supprime des lignes quand tu veux.\n- Une ligne dans « 🔥 Priorité absolue » passe **avant tout**, quel que soit le jour.\n\n> **Règle d'or — ne jamais l'oublier.** Chaque sujet est une **problématique à issue ouverte**, avec **3 scénarios derrière** (favorable / stable / dégradé). L'accroche peut être courte et percutante pour attraper le lecteur, mais la question posée doit **toujours pouvoir se trancher en trois scénarios chiffrés** — sinon, ce n'est pas un sujet pour Scénario.\n\n**Chaque sujet est un DOSSIER** (depuis le 1er octobre 2026) : sous sa ligne, des commentaires étiquetés donnent son\n`id`, son `contexte` (ce qui se passe, à vérifier), son `rationnel` (pourquoi ce sujet, pourquoi l'issue est ouverte),\nses `mots-clés` (de quoi chercher les articles), ses scénarios en brouillon, ses pistes de sources. Quand tu retiens un\nsujet : recopie son `id` exact dans `sujet.origine_id` du brief, lance tes recherches avec ses mots-clés, et vérifie ses\nfaits (jamais recopiés sans confirmation). `python scripts/edition/sujets.py prochain` affiche le dossier du sujet du jour.\n\n---",
   "sections": [
@@ -730,6 +730,220 @@
         {
           "type": "commentaire",
           "texte": "Registre scindé le 12 août (retour utilisateur) : la géopolitique dure (conflits, diplomatie, États) et l'économie mondiale (marchés, monnaies, dette, matières premières) partageaient jusque-là le même slot du lundi, ce qui tassait deux blocs très différents dans une seule file. L'économie mondiale a sa propre section dimanche (voir plus bas) — la case libérée vient de la fusion des deux jours culture (française + internationale) en un seul, samedi. **Règle de classement pour les sujets à cheval sur les deux** (ex. guerres commerciales, tarifs douaniers) : si l'enjeu central est un rapport de force entre États (qui menace qui, qui négocie quoi) → géopolitique/lundi ; si l'enjeu central est un indicateur chiffré ou un marché (prix, taux, dette, cours) → économie/dimanche. Cas tranchés le 12 août à titre d'exemple : \"Guerre commerciale USA-Chine\" reste ici (framing État contre État, guerre froide) ; \"Droits de douane de Trump\" part en économie (contenu réel = batailles judiciaires et chiffres de recettes tarifaires, pas un rapport de force diplomatique). Les vieilles éditions déjà publiées gardent leur tag d'origine (`geopolitique`), jamais retaggées rétroactivement — voir docs/tags.md."
+        },
+        {
+          "type": "sujet",
+          "id": "geopolitique-zelensky-pret-a-demissionner-si-la-russie",
+          "titre": "Zelensky prêt à démissionner si la Russie arrête la guerre : un tournant ou un piège diplomatique ?",
+          "question": "La déclaration de Volodymyr Zelensky le 16 décembre 2026, se disant prêt à quitter le pouvoir si la Russie arrête la guerre, peut-elle débloquer les négociations de paix ou au contraire affaiblir la position ukrainienne face à Poutine ?",
+          "tag": "Géopolitique",
+          "statut": "a_traiter",
+          "validation": "valide",
+          "contexte": "Le 16 décembre 2026, le président ukrainien Volodymyr Zelensky a déclaré être prêt à démissionner et à ne pas se représenter si cela pouvait mettre fin à la guerre avec la Russie. Il a accusé Vladimir Poutine d'envoyer des « messages fous » sur la légitimité de son gouvernement pour éviter les pourparlers. La veille, au G20 de Miami, Poutine avait affirmé que l'Ukraine avait besoin d'un gouvernement légitime avant tout traité de paix, tandis que Trump estimait que Poutine « veut un accord » contrairement à Zelensky.",
+          "rationnel": "La question : la déclaration de Volodymyr Zelensky le 16 décembre 2026, se disant prêt à quitter le pouvoir si la Russie arrête la guerre, peut-elle débloquer les négociations de paix ou au contraire affaiblir la position ukrainienne face à Poutine ? L'issue est ouverte car Zelensky répond directement à l'exigence de Poutine, qui a déclaré au G20 que l'Ukraine avait besoin d'un « gouvernement légitime » avant tout traité. Cette offre peut soit forcer Poutine à accepter des pourparlers (car il perd son prétexte), soit être utilisée par Moscou pour exiger des concessions supplémentaires. Un scénario favorable verrait Poutine accepter un cessez-le-feu en échange de la démission de Zelensky, un scénario stable verrait Poutine ignorer l'offre et continuer la guerre, un scénario dégradé verrait Zelensky perdre le soutien de ses alliés et de son opinion publique, affaiblissant l'Ukraine. Pour un lecteur français, l'enjeu est la crédibilité de l'engagement occidental et l'avenir de la démocratie ukrainienne.",
+          "angle": null,
+          "a_verifier": "Confirmer les propos exacts de Zelensky (date, contexte, formulation) ; vérifier la réaction de Poutine et du Kremlin ; recouper la position des alliés occidentaux (États-Unis, UE) sur cette offre.",
+          "mots_cles": [
+            "Zelensky",
+            "démission",
+            "paix Ukraine",
+            "Poutine",
+            "gouvernement légitime",
+            "G20 Miami",
+            "négociations",
+            "cessez-le-feu"
+          ],
+          "scenarios": {
+            "favorable": "Poutine accepte l'offre de Zelensky et annonce un cessez-le-feu immédiat en échange d'une transition politique en Ukraine ; des élections anticipées sont organisées sous supervision internationale, ouvrant la voie à un traité de paix.",
+            "stable": "Poutine ignore la déclaration de Zelensky, estimant qu'elle n'est pas sincère ou insuffisante ; les combats continuent, et Zelensky reste au pouvoir sans changement de stratégie.",
+            "degrade": "L'offre de Zelensky divise la classe politique ukrainienne et ses alliés occidentaux, certains y voyant une faiblesse ; Poutine exige des concessions territoriales supplémentaires, et l'Ukraine se retrouve isolée diplomatiquement, forçant Zelensky à reculer ou à démissionner sans garantie de paix."
+          },
+          "echeance": null,
+          "sources": [
+            {
+              "titre": "Japan Times — Zelenskyy says he is ready to step down if Russia stops the war",
+              "url": "https://www.japantimes.co.jp/news/2026/12/16/world/politics/zelenskyy-step-down-russia-war/"
+            },
+            {
+              "titre": "Straits Times — Ukraine’s Zelensky ready to step down if Russia stops the war",
+              "url": "https://www.straitstimes.com/world/europe/ukraines-zelensky-ready-to-step-down-if-russia-stops-the-war"
+            },
+            {
+              "titre": "Korea Times — Zelenskyy says he is ready to step down if Russia stops the war",
+              "url": "https://www.koreatimes.co.kr/world/20261216/zelenskyy-says-he-is-ready-to-step-down-if-russia-stops-the-war?utm_source=rss"
+            },
+            {
+              "titre": "Channel NewsAsia (Singapour) — Zelenskyy says he would be willing to step down if Russia ends the war",
+              "url": "https://www.channelnewsasia.com/world/volodymyr-zelenskyy-vladimir-putin-russia-ends-war-ukraine-6719471"
+            }
+          ],
+          "origine": "veille",
+          "note": "Origine : flux RSS du 2026-12-16 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 5 média(s) : Channel NewsAsia, Hindustan Times, Japan Times, Korea Times, Straits Times. Pays : IN, JP, KR, SG. Registre de veille : geopolitique. Score de priorité 66/100 (rang 47). Titre d'origine : « Zelenskyy says he is ready to step down if Russia stops the war ». Articles de départ : https://www.japantimes.co.jp/news/2026/12/16/world/politics/zelenskyy-step-down-russia-war/ | https://www.straitstimes.com/world/europe/ukraines-zelensky-ready-to-step-down-if-russia-stops-the-war | https://www.koreatimes.co.kr/world/20261216/zelenskyy-says-he-is-ready-to-step-down-if-russia-stops-the-war?utm_source=rss | https://www.channelnewsasia.com/world/volodymyr-zelenskyy-vladimir-putin-russia-ends-war-ukraine-6719471. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+          "donnees": null,
+          "ajoute_le": "2026-12-16",
+          "publie_le": null,
+          "edition": null,
+          "enrichi_le": null
+        },
+        {
+          "type": "sujet",
+          "id": "geopolitique-g20-de-miami-declaration-muette-sur-l-ukraine",
+          "titre": "G20 de Miami : déclaration muette sur l'Ukraine, le Brésil refuse de signer. Quel avenir pour le multilatéralisme ?",
+          "question": "L'absence de mention de la guerre en Ukraine dans la déclaration finale du G20 de Miami, le 15 décembre 2026, et le refus du Brésil de la signer, annoncent-ils un affaiblissement durable du multilatéralisme ou une recomposition des alliances ?",
+          "tag": "Géopolitique",
+          "statut": "a_traiter",
+          "validation": "valide",
+          "contexte": "Le sommet du G20 organisé par Donald Trump à Doral (Miami) les 14 et 15 décembre 2026 s'est achevé sur une déclaration finale qui ne mentionne pas la guerre en Ukraine. Le Brésil, seul pays, a refusé de signer ce texte. Poutine a participé à distance, et Trump a estimé que le président russe « veut un accord » contrairement à Zelensky. Les Européens ont fait front commun pour soutenir l'Ukraine, mais sans parvenir à inscrire le conflit dans la déclaration.",
+          "rationnel": "La question : l'absence de mention de la guerre en Ukraine dans la déclaration finale du G20 de Miami, le 15 décembre 2026, et le refus du Brésil de la signer, annoncent-ils un affaiblissement durable du multilatéralisme ou une recomposition des alliances ? L'issue est ouverte car le G20, forum des principales puissances économiques, n'a pas réussi à s'accorder sur le conflit majeur en cours, et le Brésil a fait cavalier seul. Cela peut soit précipiter une fragmentation des instances internationales (G7, ONU, BRICS), soit pousser à une réforme du multilatéralisme. Un scénario favorable verrait un nouveau consensus émerger autour d'un G20 élargi aux puissances émergentes, un scénario stable maintiendrait le statu quo avec des déclarations de plus en plus vides, un scénario dégradé verrait le G20 perdre toute pertinence et les conflits se régler par des alliances ad hoc. Pour un lecteur français, l'enjeu est la place de la France et de l'UE dans un monde où les grandes puissances (États-Unis, Russie, Chine, Brésil) ne partagent plus les mêmes règles.",
+          "angle": null,
+          "a_verifier": "Confirmer les termes exacts de la déclaration finale du G20 ; vérifier la position du Brésil et des autres membres des BRICS ; recouper les réactions des grandes puissances (Chine, Inde) à cet échec.",
+          "mots_cles": [
+            "G20 Miami",
+            "déclaration finale",
+            "Ukraine absente",
+            "Brésil refuse",
+            "multilatéralisme",
+            "Trump",
+            "Poutine",
+            "BRICS"
+          ],
+          "scenarios": {
+            "favorable": "Le refus brésilien et l'échec du G20 poussent à une réforme du multilatéralisme : un nouveau sommet des BRICS+ élargi à l'Inde et à l'Indonésie produit une feuille de route pour la paix en Ukraine, que l'UE et les États-Unis finissent par rejoindre.",
+            "stable": "Le G20 continue de se réunir sans parvenir à des positions communes sur les conflits ; chaque grande puissance mène sa propre diplomatie, et les instances multilatérales existantes (ONU, G7) restent affaiblies mais fonctionnelles.",
+            "degrade": "Le G20 devient une coquille vide, les grandes puissances se retirent des forums multilatéraux, et les conflits (Ukraine, Soudan, Yémen) s'aggravent faute de médiation internationale crédible, tandis que des alliances bilatérales ad hoc se multiplient."
+          },
+          "echeance": null,
+          "sources": [
+            {
+              "titre": "Le Figaro — «Mettez fin à la guerre que vous avez déclenchée» : au G20 de Miami, les Européens font front face à Vladimir Poutine",
+              "url": "https://www.lefigaro.fr/international/au-g20-de-miami-l-ombre-de-vladimir-poutine-plane-sur-le-sommet-malgre-son-absence-20261214"
+            },
+            {
+              "titre": "France 24 — Face à Poutine, l'Union européenne fait front commun au G20",
+              "url": "https://www.france24.com/fr/vid%C3%A9o/20261215-face-%C3%A0-poutine-l-union-europ%C3%A9enne-fait-front-commun-au-g20"
+            },
+            {
+              "titre": "RFI — Sommet du G20: les dirigeants européens exhortent Vladimir Poutine à mettre fin à la guerre en Ukraine",
+              "url": "https://www.rfi.fr/fr/%C3%A9conomie/20261214-direct-sommet-du-g20-aux-%C3%A9tats-unis-donald-trump-re%C3%A7oit-en-floride-les-dirigeants-mondiaux-sur-fond-de-multiples-tensions"
+            },
+            {
+              "titre": "Toute l'Europe — Au G20, Vladimir Poutine défend sa guerre en Ukraine, les Européens lui opposent un front uni",
+              "url": "https://www.touteleurope.eu/l-ue-dans-le-monde/au-g20-vladimir-poutine-defend-sa-guerre-en-ukraine-les-europeens-lui-opposent-un-front-uni/"
+            }
+          ],
+          "origine": "veille",
+          "note": "Origine : flux RSS du 2026-12-16 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 14 média(s) : 20 Minutes, Courrier international, Dawn, Deutsche Welle, France 24, LCP, La Libre, Le Figaro. Pays : BE, CH, DE, EU, FR, GB, PK. Registre de veille : geopolitique. Score de priorité 93/100 (rang 8). Titre d'origine : « Au G20 de Miami, une déclaration finale muette sur l’Ukraine, que le Brésil refuse de signer ». Articles de départ : https://www.lefigaro.fr/international/au-g20-de-miami-l-ombre-de-vladimir-poutine-plane-sur-le-sommet-malgre-son-absence-20261214 | https://www.france24.com/fr/vid%C3%A9o/20261215-face-%C3%A0-poutine-l-union-europ%C3%A9enne-fait-front-commun-au-g20 | https://www.rfi.fr/fr/%C3%A9conomie/20261214-direct-sommet-du-g20-aux-%C3%A9tats-unis-donald-trump-re%C3%A7oit-en-floride-les-dirigeants-mondiaux-sur-fond-de-multiples-tensions | https://www.touteleurope.eu/l-ue-dans-le-monde/au-g20-vladimir-poutine-defend-sa-guerre-en-ukraine-les-europeens-lui-opposent-un-front-uni/. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+          "donnees": null,
+          "ajoute_le": "2026-12-16",
+          "publie_le": null,
+          "edition": null,
+          "enrichi_le": null
+        },
+        {
+          "type": "sujet",
+          "id": "geopolitique-qui-regulera-l-ia-apres-le-rejet-de-trump-au-g20",
+          "titre": "Qui régulera l'IA après le rejet de Trump au G20 ?",
+          "question": "Le rejet catégorique par Donald Trump de toute régulation mondiale de l'IA au G20 de Miami le 15 décembre 2026 peut-il conduire à une régulation fragmentée entre États-Unis, Chine et Europe d'ici 2028 ?",
+          "tag": "Géopolitique",
+          "statut": "a_traiter",
+          "validation": "valide",
+          "contexte": "Le 15 décembre 2026, au dernier jour du G20 à Miami, Donald Trump a exclu toute régulation 'mondialiste' de l'IA, estimant que cette tâche revenait aux pays leaders, États-Unis et Chine. Emmanuel Macron a préconisé de ne 'pas attendre la catastrophe' pour réguler. Plusieurs dirigeants appellent à une régulation de l'intelligence artificielle.",
+          "rationnel": "La question : le rejet catégorique par Donald Trump de toute régulation mondiale de l'IA au G20 de Miami le 15 décembre 2026 peut-il conduire à une régulation fragmentée entre États-Unis, Chine et Europe d'ici 2028 ? L'issue est ouverte car Trump refuse une régulation mondiale mais se dit prêt à coopérer avec les États-Unis et la Chine, tandis que la France et d'autres pays européens appellent à une régulation. Le scénario favorable verrait un accord entre les grandes puissances, le stable une fragmentation avec des normes différentes, le dégradé une absence totale de régulation et une course à l'IA sans règles. L'enjeu pour un lecteur français est la sécurité, l'éthique et la compétitivité de l'IA en Europe.",
+          "angle": null,
+          "a_verifier": "Vérifier les déclarations exactes de Trump et les réactions des autres pays du G20, notamment la Chine et l'UE.",
+          "mots_cles": [
+            "Donald Trump",
+            "G20 Miami",
+            "régulation IA",
+            "intelligence artificielle",
+            "Emmanuel Macron",
+            "États-Unis",
+            "Chine"
+          ],
+          "scenarios": {
+            "favorable": "D'ici 2028, un accord trilatéral USA-Chine-UE établit des normes communes de régulation de l'IA, avec des mécanismes de contrôle.",
+            "stable": "Les États-Unis et la Chine coopèrent bilatéralement, tandis que l'UE adopte ses propres règles, créant trois blocs réglementaires distincts.",
+            "degrade": "Aucune régulation internationale n'émerge, chaque pays adopte des règles minimales, favorisant une course à l'IA sans garde-fous."
+          },
+          "echeance": null,
+          "sources": [
+            {
+              "titre": "Le Figaro — G20 : Trump «rejette catégoriquement» toute régulation internationale de l'IA, Macron préconise de ne «pas attendre la catastrophe»",
+              "url": "https://www.lefigaro.fr/secteur/high-tech/au-g20-trump-rejette-categoriquement-tout-systeme-international-de-regulation-de-l-ia-20261215"
+            },
+            {
+              "titre": "France 24 — G20 : Donald Trump rejette \"catégoriquement\" toute forme de régulation mondiale de l'IA",
+              "url": "https://www.france24.com/fr/%C3%A9co-tech/20261215-g20-donald-trump-rejette-cat%C3%A9goriquement-toute-forme-de-r%C3%A9gulation-mondiale-de-l-ia"
+            },
+            {
+              "titre": "BFM TV — Au G20 de Miami, Donald Trump dit \"rejeter catégoriquement\" toute forme de régulation mondiale de l'intelligence artificielle",
+              "url": "https://www.bfmtv.com/replay-emissions/bfm-premiere/video-au-g20-de-miami-donald-trump-dit-rejeter-categoriquement-toute-forme-de-regulation-mondiale-de-l-intelligence-artificielle_VN-202612160109.html"
+            },
+            {
+              "titre": "Challenges — Au G20 de Miami, Trump rejette « catégoriquement » toute forme de régulation mondiale de l’IA",
+              "url": "https://www.challenges.fr/monde/au-g20-de-miami-trump-rejette-categoriquement-toute-forme-de-regulation-mondiale-de-lia_647622"
+            }
+          ],
+          "origine": "veille",
+          "note": "Origine : flux RSS du 2026-12-16 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 7 média(s) : Asia Times, BFM TV, Challenges, France 24, Hindustan Times, La Libre, Le Figaro. Pays : BE, FR, HK, IN. Registre de veille : geopolitique. Score de priorité 100/100 (rang 2). Titre d'origine : « Au G20 de Miami, Trump rejette « catégoriquement » toute forme de régulation mondiale de l’IA ». Articles de départ : https://www.lefigaro.fr/secteur/high-tech/au-g20-trump-rejette-categoriquement-tout-systeme-international-de-regulation-de-l-ia-20261215 | https://www.france24.com/fr/%C3%A9co-tech/20261215-g20-donald-trump-rejette-cat%C3%A9goriquement-toute-forme-de-r%C3%A9gulation-mondiale-de-l-ia | https://www.bfmtv.com/replay-emissions/bfm-premiere/video-au-g20-de-miami-donald-trump-dit-rejeter-categoriquement-toute-forme-de-regulation-mondiale-de-l-intelligence-artificielle_VN-202612160109.html | https://www.challenges.fr/monde/au-g20-de-miami-trump-rejette-categoriquement-toute-forme-de-regulation-mondiale-de-lia_647622. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+          "donnees": null,
+          "ajoute_le": "2026-12-16",
+          "publie_le": null,
+          "edition": null,
+          "enrichi_le": null
+        },
+        {
+          "type": "sujet",
+          "id": "geopolitique-la-cooperation-usa-chine-sur-les-puces-peut",
+          "titre": "La coopération USA-Chine sur les puces peut-elle durer ?",
+          "question": "L'accord de coopération sur les semi-conducteurs entre Xi Jinping et Donald Trump, annoncé le 15 décembre 2026, peut-il aboutir à une levée des restrictions américaines et à une normalisation des échanges technologiques d'ici 2028 ?",
+          "tag": "Géopolitique",
+          "statut": "a_traiter",
+          "validation": "valide",
+          "contexte": "Le 15 décembre 2026, en marge du sommet du G20 à Miami, le président américain Donald Trump et le président chinois Xi Jinping ont convenu d'engager une coopération dans le secteur des semi-conducteurs. Depuis 2022, Washington multiplie les restrictions à l'exportation de puces de pointe vers la Chine. Les semi-conducteurs sont au cœur de la rivalité technologique entre les deux premières puissances mondiales.",
+          "rationnel": "La question : l'accord de coopération sur les semi-conducteurs entre Xi Jinping et Donald Trump, annoncé le 15 décembre 2026, peut-il aboutir à une levée des restrictions américaines et à une normalisation des échanges technologiques d'ici 2028 ? L'issue est ouverte car les deux présidents ont annoncé une coopération, mais les restrictions américaines en vigueur depuis 2022 et la rivalité technologique profonde entre les deux pays créent une tension. Le scénario favorable verrait une levée progressive des restrictions et une coopération accrue, le stable un maintien des restrictions avec des exceptions ciblées, le dégradé un échec de la coopération et un durcissement des sanctions. L'enjeu pour un lecteur français est l'impact sur les chaînes d'approvisionnement mondiales, les prix des biens électroniques et la position de l'Europe dans la compétition technologique.",
+          "angle": null,
+          "a_verifier": "Vérifier les termes exacts de l'accord annoncé, les réactions des entreprises américaines de semi-conducteurs, et la position de l'UE sur cette coopération.",
+          "mots_cles": [
+            "Xi Jinping",
+            "Donald Trump",
+            "semi-conducteurs",
+            "coopération",
+            "G20 Miami",
+            "restrictions exportations",
+            "puces électroniques"
+          ],
+          "scenarios": {
+            "favorable": "D'ici fin 2027, les deux pays lèvent progressivement les restrictions et signent un accord-cadre de coopération technologique, permettant un retour à des échanges normaux de puces.",
+            "stable": "Les restrictions américaines restent en place mais des exceptions sont accordées pour des projets communs, sans changement majeur dans la rivalité technologique.",
+            "degrade": "Les négociations échouent, Washington durcit ses restrictions et Pékin riposte par des mesures de rétorsion, aggravant la guerre technologique."
+          },
+          "echeance": null,
+          "sources": [
+            {
+              "titre": "Ouest-France — Xi Jinping et Donald Trump s’engagent à coopérer dans les puces électroniques",
+              "url": "https://www.ouest-france.fr/monde/etats-unis/xi-jinping-et-donald-trump-sengagent-a-cooperer-dans-les-puces-electroniques-12273b36-f913-11f1-bc35-f5b0b2963f67?utm_source=fluxpublicactu&utm_medium=fluxrss&utm_campaign=banquedecontenu"
+            },
+            {
+              "titre": "BFM TV — Un résultat \"gagnant-gagnant\" selon Pékin: malgré les restrictions imposées par Washington, Donald Trump et Xi Jinping affirment qu'ils vont coopérer dans le secteur des puces électroniques",
+              "url": "https://www.bfmtv.com/economie/international/un-resultat-gagnant-gagnant-selon-pekin-malgre-les-restrictions-imposees-par-washington-donald-trump-et-xi-jinping-affirment-qu-ils-vont-cooperer-dans-le-secteur-des-puces-electroniques_AD-202612160103.html"
+            },
+            {
+              "titre": "BFM — Un résultat \"gagnant-gagnant\" selon Pékin: malgré les restrictions imposées par Washington, Donald Trump et Xi Jinping affirment qu'ils vont coopérer dans le secteur des puces électroniques",
+              "url": "https://www.bfmtv.com/economie/international/un-resultat-gagnant-gagnant-selon-pekin-malgre-les-restrictions-imposees-par-washington-donald-trump-et-xi-jinping-affirment-qu-ils-vont-cooperer-dans-le-secteur-des-puces-electroniques_AD-202612160103.html"
+            },
+            {
+              "titre": "RTBF (Belgique) — Xi et Trump conviennent de coopérer pour les puces électroniques, selon la Chine",
+              "url": "https://www.rtbf.be/article/xi-et-trump-conviennent-de-cooperer-pour-les-puces-electroniques-selon-la-chine-11830826"
+            }
+          ],
+          "origine": "veille",
+          "note": "Origine : flux RSS du 2026-12-16 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 7 média(s) : BFM, BFM TV, Foreign Policy, Ouest-France, RTBF, Radio-Canada, Times of India. Pays : BE, CA, FR, IN, US. Registre de veille : geopolitique. Score de priorité 100/100 (rang 1). Titre d'origine : « Xi et Trump conviennent de coopérer pour les puces électroniques, selon la Chine ». Articles de départ : https://www.ouest-france.fr/monde/etats-unis/xi-jinping-et-donald-trump-sengagent-a-cooperer-dans-les-puces-electroniques-12273b36-f913-11f1-bc35-f5b0b2963f67?utm_source=fluxpublicactu&utm_medium=fluxrss&utm_campaign=banquedecontenu | https://www.bfmtv.com/economie/international/un-resultat-gagnant-gagnant-selon-pekin-malgre-les-restrictions-imposees-par-washington-donald-trump-et-xi-jinping-affirment-qu-ils-vont-cooperer-dans-le-secteur-des-puces-electroniques_AD-202612160103.html | https://www.bfmtv.com/economie/international/un-resultat-gagnant-gagnant-selon-pekin-malgre-les-restrictions-imposees-par-washington-donald-trump-et-xi-jinping-affirment-qu-ils-vont-cooperer-dans-le-secteur-des-puces-electroniques_AD-202612160103.html | https://www.rtbf.be/article/xi-et-trump-conviennent-de-cooperer-pour-les-puces-electroniques-selon-la-chine-11830826. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+          "donnees": null,
+          "ajoute_le": "2026-12-16",
+          "publie_le": null,
+          "edition": null,
+          "enrichi_le": null
         },
         {
           "type": "sujet",
@@ -6993,6 +7207,60 @@
       "titre": "Sciences — vendredi (climat & écologie, espace, IA, médecine, énergie…)",
       "jour": "vendredi",
       "entrees": [
+        {
+          "type": "sujet",
+          "id": "sciences-meta-lance-muse-en-inde-les-agents-ia-vont-ils",
+          "titre": "Meta lance Muse en Inde : les agents IA vont-ils dominer les messageries ?",
+          "question": "Le lancement de Muse en Inde et les décisions réglementaires au Royaume-Uni et dans l'UE vont-ils permettre à Meta de verrouiller WhatsApp aux seuls agents IA autorisés, ou les régulateurs imposeront-ils une ouverture à la concurrence d'ici fin 2027 ?",
+          "tag": "Sciences",
+          "statut": "a_traiter",
+          "validation": "valide",
+          "contexte": "Le 16 décembre 2026, Meta a lancé son agent IA Muse en Inde, disponible uniquement sur iOS. Quelques jours plus tôt, Meta avait forcé l'agent rival Instinct hors de WhatsApp. Le Royaume-Uni a ordonné à Meta de permettre des agents IA rivaux sur WhatsApp, utilisant un pouvoir intérimaire similaire à une action déjà menée dans l'UE.",
+          "rationnel": "La question : Le lancement de Muse en Inde et les décisions réglementaires au Royaume-Uni et dans l'UE vont-ils permettre à Meta de verrouiller WhatsApp aux seuls agents IA autorisés, ou les régulateurs imposeront-ils une ouverture à la concurrence d'ici fin 2027 ? L'issue est ouverte car Meta a lancé Muse en Inde après avoir forcé l'agent rival Instinct hors de WhatsApp, tandis que le Royaume-Uni a ordonné à Meta de permettre des agents rivaux, suivant l'exemple de l'UE. L'enjeu pour un lecteur français est de savoir si les messageries deviendront des plateformes fermées dominées par un seul acteur ou resteront ouvertes à l'innovation concurrente.",
+          "angle": null,
+          "a_verifier": "Détails de la décision du régulateur britannique (date exacte, portée). Réaction de Meta à l'ordre britannique. Calendrier des procédures européennes.",
+          "mots_cles": [
+            "Meta",
+            "Muse",
+            "WhatsApp",
+            "Inde",
+            "agents IA",
+            "régulation",
+            "Royaume-Uni",
+            "UE"
+          ],
+          "scenarios": {
+            "favorable": "Les régulateurs britannique et européen imposent à Meta d'ouvrir WhatsApp aux agents IA tiers, créant un marché concurrentiel. D'ici fin 2027, plusieurs agents rivaux sont disponibles, stimulant l'innovation et le choix des utilisateurs.",
+            "stable": "Meta conserve un contrôle partiel : Muse domine en Inde, mais quelques agents rivaux sont autorisés sous conditions strictes. Le marché reste fragmenté, sans basculement net vers l'ouverture ou le verrouillage.",
+            "degrade": "Meta parvient à verrouiller WhatsApp à ses seuls agents IA, évinçant durablement les concurrents. Les régulateurs n'imposent pas de sanctions efficaces, et d'ici fin 2027, le modèle de plateforme fermée s'étend à d'autres messageries."
+          },
+          "echeance": null,
+          "sources": [
+            {
+              "titre": "Investing.com — Meta launches Muse AI agent in India, days after booting rival agents off WhatsApp",
+              "url": "https://www.investing.com/news/stock-market-news/meta-launches-muse-ai-agent-in-india-days-after-booting-rival-agents-off-whatsapp-5088938"
+            },
+            {
+              "titre": "TechCrunch — Meta brings Muse to India after forcing Instinct off WhatsApp",
+              "url": "https://techcrunch.com/2026/12/15/meta-brings-muse-to-india-after-forcing-instinct-off-whatsapp/"
+            },
+            {
+              "titre": "Euractiv — UK orders Meta to allow rival AI agents on WhatsApp",
+              "url": "https://www.rapporteur.com/news/uk-orders-meta-to-allow-rival-ai-agents-on-whatsapp/"
+            },
+            {
+              "titre": "Channel NewsAsia (Singapour) — Meta launches Muse AI agent in India, days after booting rival agents off WhatsApp",
+              "url": "https://www.channelnewsasia.com/business/meta-launches-muse-ai-agent-in-india-days-after-booting-rival-agents-whatsapp-6719701"
+            }
+          ],
+          "origine": "veille",
+          "note": "Origine : flux RSS du 2026-12-16 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 4 média(s) : Channel NewsAsia, Euractiv, Investing.com, TechCrunch. Pays : EU, SG, US. Registre de veille : sciences. Score de priorité 64/100 (rang 59). Titre d'origine : « Meta launches Muse AI agent in India, days after booting rival agents off WhatsApp ». Articles de départ : https://www.investing.com/news/stock-market-news/meta-launches-muse-ai-agent-in-india-days-after-booting-rival-agents-off-whatsapp-5088938 | https://techcrunch.com/2026/12/15/meta-brings-muse-to-india-after-forcing-instinct-off-whatsapp/ | https://www.rapporteur.com/news/uk-orders-meta-to-allow-rival-ai-agents-on-whatsapp/ | https://www.channelnewsasia.com/business/meta-launches-muse-ai-agent-in-india-days-after-booting-rival-agents-whatsapp-6719701. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+          "donnees": null,
+          "ajoute_le": "2026-12-16",
+          "publie_le": null,
+          "edition": null,
+          "enrichi_le": null
+        },
         {
           "type": "sujet",
           "id": "sciences-vol-spatial-habite-autonome-l-europe-va-t-elle",

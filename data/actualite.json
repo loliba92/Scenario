@@ -4,11 +4,12 @@
  "sources": {
   "configurees": 246,
   "en_panne": [
+   "ESPN",
    "Google News — divertissement",
-   "Google News — technologie",
-   "Rappler (Philippines)"
+   "Google News — monde",
+   "Google News — à la une"
   ],
-  "articles_lus": 5007
+  "articles_lus": 4952
  },
  "prochains_sujets": [
   {
@@ -29,7 +30,7 @@
    "date": "2026-12-18",
    "jour": "vendredi",
    "section": "sciences",
-   "titre": "Vol spatial habité autonome : l'Europe va-t-elle enfin envoyer ses astronautes ?",
+   "titre": "Meta lance Muse en Inde : les agents IA vont-ils dominer les messageries ?",
    "origine": "flux"
   },
   {
@@ -50,7 +51,7 @@
    "date": "2026-12-21",
    "jour": "lundi",
    "section": "geopolitique",
-   "titre": "Haïti : l'offensive contre les gangs peut-elle rétablir l'État ou aggraver la crise ?",
+   "titre": "Zelensky prêt à démissionner si la Russie arrête la guerre : un tournant ou un piège diplomatique ?",
    "origine": "flux"
   },
   {
@@ -64,15 +65,244 @@
  "jours": {
   "2026-12-16": [
    {
-    "id": "comment-david-lisnard-recycle-une-vieille-recette-de-la-droi",
-    "titre": "Comment David Lisnard recycle une vieille recette de la droite française pour tenter de s'imposer en 2027",
+    "id": "xi-et-trump-conviennent-de-cooperer-pour-les-puces-electroni",
+    "titre": "Xi et Trump conviennent de coopérer pour les puces électroniques, selon la Chine",
+    "domaine": "international",
+    "score": 100.0,
+    "medias": [
+     "BFM",
+     "BFM TV",
+     "Foreign Policy",
+     "Ouest-France",
+     "RTBF",
+     "Radio-Canada",
+     "Times of India"
+    ],
+    "liens": [
+     {
+      "source": "Ouest-France",
+      "url": "https://www.ouest-france.fr/monde/etats-unis/xi-jinping-et-donald-trump-sengagent-a-cooperer-dans-les-puces-electroniques-12273b36-f913-11f1-bc35-f5b0b2963f67?utm_source=fluxpublicactu&utm_medium=fluxrss&utm_campaign=banquedecontenu",
+      "titre": "Xi Jinping et Donald Trump s’engagent à coopérer dans les puces électroniques"
+     },
+     {
+      "source": "BFM TV",
+      "url": "https://www.bfmtv.com/economie/international/un-resultat-gagnant-gagnant-selon-pekin-malgre-les-restrictions-imposees-par-washington-donald-trump-et-xi-jinping-affirment-qu-ils-vont-cooperer-dans-le-secteur-des-puces-electroniques_AD-202612160103.html",
+      "titre": "Un résultat \"gagnant-gagnant\" selon Pékin: malgré les restrictions imposées par Washington, Donald Trump et Xi Jinping affirment qu'ils vont coopérer dans le secteur des puces électroniques"
+     }
+    ],
+    "extraits": [
+     "À la suite d’un dîner entre les deux présidents, la Chine et les États-Unis se sont entendus pour coopérer dans le secteur des semi-conducteurs au cours des prochaines années.",
+     "Lors d'une rencontre en marge du sommet du G20, le président américain et le président chinois ont assuré convenu \"d'engager une coopération\" dans le secteur des semiconducteurs, au coeur de la rivalité technologique ent"
+    ],
+    "contexte": "Le 15 décembre 2026, en marge du sommet du G20 à Miami, le président américain Donald Trump et le président chinois Xi Jinping ont convenu d'engager une coopération dans le secteur des semi-conducteurs.",
+    "recent": "2026-12-16T06:54:21+01:00",
+    "date": "2026-12-16",
+    "couverture": {
+     "etat": "file",
+     "date": null,
+     "titre": "La coopération USA-Chine sur les puces peut-elle durer ?"
+    },
+    "note": 4,
+    "image": "https://media.ouest-france.fr/v1/pictures/MjAyNjEyZDA3ODU3ZTYwYTNiZGFlYmI4OGU2ODgzYWRiM2YyMDE?width=320&height=240&focuspoint=50%2C25&cropresize=1&client_id=bpeditorial&sign=181c969ae747575d81dd0fbb66111d9f75da071ed20fdef0677d38d7c7e04e63",
+    "image_source": "Ouest-France",
+    "importance": "haute",
+    "une": false,
+    "titre_fr": "Xi Jinping et Donald Trump conviennent de coopérer dans les puces électroniques",
+    "en_clair": "Les présidents chinois et américain se sont entendus pour coopérer dans le secteur des semi-conducteurs. Cette entente intervient dans un domaine clé de la rivalité technologique entre les deux pays.",
+    "titre_court": "Xi et Trump coopèrent sur les puces",
+    "matiere_modele": "international",
+    "coherence": "c6a4e2353fd9",
+    "climat_ia": true,
+    "climat": {
+     "sens": "on",
+     "facteur": "avis du modèle",
+     "force": 2,
+     "importance": 28
+    },
+    "theme_v": 3,
+    "theme": "Trump et États-Unis",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "au-g20-de-miami-trump-rejette-categoriquement-toute-forme-de",
+    "titre": "Au G20 de Miami, Trump rejette « catégoriquement » toute forme de régulation mondiale de l’IA",
+    "domaine": "international",
+    "score": 100.0,
+    "medias": [
+     "Asia Times",
+     "BFM TV",
+     "Challenges",
+     "France 24",
+     "Hindustan Times",
+     "La Libre",
+     "Le Figaro"
+    ],
+    "liens": [
+     {
+      "source": "Le Figaro",
+      "url": "https://www.lefigaro.fr/secteur/high-tech/au-g20-trump-rejette-categoriquement-tout-systeme-international-de-regulation-de-l-ia-20261215",
+      "titre": "G20 : Trump «rejette catégoriquement» toute régulation internationale de l'IA, Macron préconise de ne «pas attendre la catastrophe»"
+     },
+     {
+      "source": "France 24",
+      "url": "https://www.france24.com/fr/%C3%A9co-tech/20261215-g20-donald-trump-rejette-cat%C3%A9goriquement-toute-forme-de-r%C3%A9gulation-mondiale-de-l-ia",
+      "titre": "G20 : Donald Trump rejette \"catégoriquement\" toute forme de régulation mondiale de l'IA"
+     }
+    ],
+    "extraits": [
+     "Le président américain assure toutefois qu’une régulation de l’IA pouvait être réalisée «avec un ou deux pays qui sont vraiment leaders» dans la maîtrise de la technologie, à savoir les États-Unis et la Chine.",
+     "Donald Trump a exclu, mardi au dernier jour du G20, toute régulation \"mondialiste\" de l'IA, estimant que cette tâche revenait aux pays leaders, États-Unis et Chine, avant de se dire prêt à soutenir des \"garde-fous\" si Pé"
+    ],
+    "contexte": "Le 15 décembre 2026, au dernier jour du G20 à Miami, Donald Trump a exclu toute régulation 'mondialiste' de l'IA, estimant que cette tâche revenait aux pays leaders, États-Unis et Chine.",
+    "recent": "2026-12-16T05:48:35+00:00",
+    "date": "2026-12-16",
+    "couverture": {
+     "etat": "file",
+     "date": null,
+     "titre": "Qui régulera l'IA après le rejet de Trump au G20 ?"
+    },
+    "note": 4,
+    "image": "https://i.f1g.fr/media/cms/orig/2026/12/15/41f04339e777b01a3f96cb05164375564e1b3e056cefd6b9e9c39bc7a198b793.JPG",
+    "image_source": "Le Figaro",
+    "importance": "haute",
+    "une": false,
+    "titre_fr": "Donald Trump rejette toute régulation mondiale de l'intelligence artificielle au G20",
+    "en_clair": "Le président américain a exclu toute régulation internationale de l'intelligence artificielle lors du G20. Il estime que seuls les États-Unis et la Chine doivent encadrer cette technologie.",
+    "titre_court": "Trump refuse toute régulation mondiale de l'IA",
+    "matiere_modele": "tech-numerique",
+    "coherence": "d20d999c9592",
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "force": 2,
+     "importance": 28
+    },
+    "theme_v": 3,
+    "theme": "Intelligence artificielle",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "un-agent-federal-americain-inculpe-pour-le-meurtre-d-un-mani",
+    "titre": "Un agent fédéral américain inculpé pour le meurtre d'un manifestant à Minneapolis en janvier",
+    "domaine": "international",
+    "score": 100.0,
+    "medias": [
+     "20 Minutes",
+     "ANSA",
+     "Al Jazeera",
+     "Axios",
+     "BBC",
+     "Channel NewsAsia",
+     "Deutsche Welle",
+     "Euronews",
+     "La Libre",
+     "Le Devoir",
+     "Le Monde",
+     "Libération",
+     "New York Times",
+     "RFI",
+     "RTBF",
+     "RTE",
+     "Radio-Canada",
+     "Rolling Stone",
+     "South China Morning Post",
+     "Straits Times",
+     "The Diplomat",
+     "The Globe and Mail",
+     "The Guardian",
+     "Wired"
+    ],
+    "liens": [],
+    "extraits": [],
+    "contexte": "",
+    "recent": "2026-12-16T05:47:00+00:00",
+    "date": "2026-12-16",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait"
+    },
+    "note": 2,
+    "titre_fr": "Un agent fédéral américain inculpé pour le meurtre d'un manifestant à Minneapolis",
+    "theme": "Trump et États-Unis",
+    "theme_origine": "modele",
+    "theme_v": 3,
+    "importance": "haute",
+    "une": false,
+    "en_clair": null,
+    "titre_court": "Agent fédéral inculpé pour meurtre",
+    "matiere_modele": "politique-institutions",
+    "incoherent": "Les articles proposés traitent de cyberattaques contre des enseignes commerciales au lieu de l'inculpation d'un agent fédéral à Minneapolis."
+   },
+   {
+    "id": "la-commission-d-enquete-sur-l-attaque-du-7-octobre-approuvee",
+    "titre": "La commission d'enquête sur l'attaque du 7 octobre approuvée par le nouveau gouvernement israélien",
+    "domaine": "international",
+    "score": 100.0,
+    "medias": [
+     "BBC",
+     "Courrier international",
+     "Euractiv France",
+     "France 24",
+     "Haaretz",
+     "IRIS",
+     "Le Figaro",
+     "Le Monde",
+     "Libération",
+     "RFI",
+     "RTS"
+    ],
+    "liens": [
+     {
+      "source": "Le Monde",
+      "url": "https://www.lemonde.fr/international/article/2026/12/14/en-israel-la-gestion-des-otages-au-c-ur-de-la-commission-d-enquete-sur-le-7-octobre_6821617_3210.html",
+      "titre": "En Israël, la gestion des otages au cœur de la commission d’enquête sur le 7-Octobre"
+     },
+     {
+      "source": "Le Monde",
+      "url": "https://www.lemonde.fr/international/video/2026/12/14/israel-un-premier-pas-gadi-eisenkot-approuve-une-commission-d-enquete-independante-sur-le-7-octobre_6821559_3210.html",
+      "titre": "Israël : « Un premier pas », Gadi Eisenkot approuve une commission d’enquête indépendante sur le 7-Octobre"
+     },
+     {
+      "source": "Le Monde",
+      "url": "https://www.lemonde.fr/guerre-au-proche-orient/article/2026/12/14/israel-le-nouveau-gouvernement-approuve-une-commission-d-enquete-independante-sur-le-7-octobre_6821550_6325529.html",
+      "titre": "Israël : le nouveau gouvernement approuve l’établissement d’une commission d’enquête indépendante sur le 7-Octobre"
+     }
+    ],
+    "extraits": [
+     "Attendue depuis trois ans par les familles, l’enquête d’Etat ne concerne pas seulement les failles sécuritaires qui ont permis au Hamas de lancer son attaque sur le territoire hébreu. Elle devrait aussi jeter une lumière",
+     "Lors de son premier conseil des ministres, le nouveau premier ministre israélien a annoncé « mettre en place une commission d’enquête d’Etat indépendante et professionnelle » pour faire la lumière sur les défaillances sé",
+     "La décision a été prise lors du premier conseil des ministres du gouvernement du nouveau premier ministre, Gadi Eisenkot, qui avait fait de cette commission d’enquête l’une de ses promesses de campagne."
+    ],
+    "contexte": "",
+    "recent": "2026-12-15T18:27:38+02:00",
+    "date": "2026-12-15",
+    "couverture": {
+     "etat": "non",
+     "raison": "stock"
+    },
+    "note": 3,
+    "image": "https://img.lemde.fr/2025/11/01/443/0/5318/2659/644/322/60/0/f0775ee_ftp-import-images-1-hmwo1fn355ro-5328440-01-06.jpg",
+    "image_source": "Le Monde",
+    "importance": "haute",
+    "une": false,
+    "titre_fr": "Le nouveau gouvernement israélien approuve une commission d'enquête sur l'attaque du 7 octobre",
+    "en_clair": "Le nouveau gouvernement israélien a approuvé la création d'une commission d'enquête indépendante sur l'attaque du 7 octobre. Cette enquête doit faire la lumière sur les défaillances sécuritaires et la gestion des otages.",
+    "titre_court": "Israël lance une enquête sur le 7 octobre",
+    "matiere_modele": "international",
+    "coherence": "94295ee5ab22",
+    "doublon_de": "israel-le-nouveau-premier-ministre-eisenkot-approuve-une-com",
+    "theme_v": 3,
+    "theme": "Proche-Orient",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "presidentielle-2027-david-lisnard-se-met-en-reserve-de-l-ass",
+    "titre": "Présidentielle 2027 : David Lisnard se met « en réserve » de l’Association des maires de France",
     "domaine": "politique-institutions",
     "score": 97.5,
     "medias": [
-     "20 Minutes",
-     "BFM TV",
      "Eurotopics",
-     "L'Express",
      "LCP",
      "Le Figaro",
      "Le Monde",
@@ -90,78 +320,80 @@
       "source": "Le Monde",
       "url": "https://www.lemonde.fr/idees/article/2026/12/15/presidentielle-2027-david-lisnard-se-reclame-de-georges-pompidou-mais-c-est-a-pierre-poujade-qu-il-emprunte-son-vocabulaire_6821868_3232.html",
       "titre": "Présidentielle 2027 : « David Lisnard se réclame de Georges Pompidou, mais c’est à Pierre Poujade qu’il emprunte son vocabulaire »"
+     },
+     {
+      "source": "Le Monde",
+      "url": "https://www.lemonde.fr/idees/article/2026/12/15/presidentielle-2027-david-lisnard-en-developpant-un-discours-simpliste-mais-positif-autour-de-la-baisse-des-normes-bouscule-le-jeu-politique_6821781_3232.html",
+      "titre": "Présidentielle 2027 : « David Lisnard, en développant un discours simpliste mais positif autour de la baisse des normes, bouscule le jeu politique »"
      }
     ],
     "extraits": [
      "La décision, entérinée le 15 décembre par le bureau de l’AMF, avait été annoncée lors du congrès de novembre. Les opposants de celui qui est aussi candidat à la présidentielle réclamaient sa mise en retrait de l’associat",
-     "Le discours politique du candidat Nouvelle Energie ne s’inscrit pas dans l’héritage libéral des Lumières, analyse le journaliste Pascal Riché dans sa chronique au « Monde ». Il emprunte au contraire les codes du populism"
+     "Le discours politique du candidat Nouvelle Energie ne s’inscrit pas dans l’héritage libéral des Lumières, analyse le journaliste Pascal Riché dans sa chronique au « Monde ». Il emprunte au contraire les codes du populism",
+     "Le candidat libéral disputerait la deuxième place à Jean-Luc Mélenchon, derrière Marine Le Pen. Le centre se retrouve orphelin, mais plusieurs personnalités, comme François Hollande ou Xavier Bertrand, pourraient se dévo"
     ],
-    "contexte": "David Lisnard, maire de Cannes et président de Nouvelle Energie, a annoncé sa candidature à la présidentielle de 2027. Le 15 décembre 2026, le bureau de l'Association des maires de France a entériné sa mise en réserve, annoncée en novembre.",
-    "recent": "2026-12-15T22:16:25+00:00",
+    "contexte": "Le 15 décembre 2026, le bureau de l'Association des maires de France (AMF) a entériné la mise en réserve de David Lisnard, maire de Cannes et candidat à la présidentielle 2027. La décision avait été annoncée lors du congrès de novembre.",
+    "recent": "2026-12-15T21:51:20+01:00",
     "date": "2026-12-15",
     "couverture": {
      "etat": "non",
-     "raison": "fait",
-     "ref_ecartee": "Présidentielle 2027 : Tondelier met la pression sur Mélenchon pour l'antisémitisme"
+     "raison": "fait"
     },
     "note": 4,
     "image": "https://img.lemde.fr/2026/12/14/896/0/5392/2696/644/322/60/0/96ea15e_upload-1-hhocjflfecol-dsc-7700.jpg",
     "image_source": "Le Monde",
     "importance": "haute",
     "une": false,
-    "titre_fr": "David Lisnard se met en retrait de l'Association des maires de France pour préparer sa candidature à la présidentielle de 2027",
-    "en_clair": "David Lisnard, candidat à la présidentielle de 2027, a annoncé son retrait de l'Association des maires de France. Cette décision suscite des critiques, certains estimant que son discours emprunte au populisme.",
-    "titre_court": "David Lisnard se met en retrait de l'AMF pour 2027",
+    "titre_fr": "David Lisnard se met en retrait de l'Association des maires de France pour la présidentielle",
+    "en_clair": "David Lisnard, candidat à la présidentielle de 2027, s'est mis en réserve de l'Association des maires de France. Cette décision répond aux demandes de ses opposants qui réclamaient son retrait.",
+    "titre_court": "David Lisnard quitte l'AMF pour la présidentielle",
     "matiere_modele": "politique-institutions",
-    "coherence": "8380c331bc43",
+    "coherence": "3321a3b9ae23",
     "climat_ia": true,
     "climat": {
-     "sens": "off",
+     "sens": "on",
      "facteur": "avis du modèle",
      "force": 1,
-     "importance": 40
+     "importance": 28
     },
     "theme_v": 3,
     "theme": "Présidentielle 2027",
     "theme_origine": "modele"
    },
    {
-    "id": "guerre-en-ukraine-poutine-veut-un-accord-pour-mettre-fin-au-",
-    "titre": "Guerre en Ukraine : Poutine « veut un accord » pour mettre fin au conflit, mais pas Zelensky, affirme Trump",
+    "id": "guerre-en-ukraine-donald-trump-estime-que-vladimir-poutine-v",
+    "titre": "Guerre en Ukraine: Donald Trump estime que Vladimir Poutine \"veut un accord\" contrairement à Volodymyr Zelensky",
     "domaine": "international",
     "score": 93.0,
     "medias": [
      "20 Minutes",
-     "Hindustan Times",
-     "Japan Times",
-     "Korea Times",
-     "Le Monde",
-     "NDTV",
+     "BBC",
+     "BFM TV",
+     "Eurotopics",
+     "Kyiv Independent",
      "RFI",
      "Radio-Canada",
-     "Straits Times",
-     "The Economist",
      "Times of India",
-     "Toute l'Europe"
+     "Wall Street Journal"
     ],
     "liens": [
-     {
-      "source": "Le Monde",
-      "url": "https://www.lemonde.fr/international/live/2026/12/16/en-direct-guerre-en-ukraine-vladimir-poutine-veut-conclure-un-accord-mais-pas-volodymyr-zelensky-selon-donald-trump_6821338_3210.html",
-      "titre": "EN DIRECT, guerre en Ukraine : Vladimir Poutine « veut conclure un accord » mais pas Volodymyr Zelensky, selon Donald Trump"
-     },
      {
       "source": "RFI",
       "url": "https://www.rfi.fr/fr/%C3%A9conomie/20261215-sommet-du-g20-les-dirigeants-se-retrouvent-pour-une-deuxi%C3%A8me-journ%C3%A9e-des-accords-commerciaux-attendus",
       "titre": "Sommet du G20: Trump estime que Poutine «veut un accord» pour mettre fin à la guerre en Ukraine, contrairement à Zelensky"
+     },
+     {
+      "source": "20 Minutes",
+      "url": "https://www.20minutes.fr/monde/ukraine/4270351-20261216-guerre-ukraine-trump-encense-attitude-poutine-charge-encore-fois-zelensky?at_medium=display&at_campaign=149",
+      "titre": "Guerre en Ukraine : Trump encense l’attitude de Poutine et charge encore une fois Zelensky"
      }
     ],
     "extraits": [
-     "Le président américain a aussi estimé, lors du sommet du G20, que son homologue ukrainien, dont le mandat a expiré en 2024, devrait organiser sans attendre une élection présidentielle. Par ailleurs, sept personnes ont ét",
-     "Le sommet du G20 organisé par Donald Trump à Doral, près de Miami, en Floride, s'est achevé mardi 15 décembre sur une déclaration finale qui ne mentionne pas la guerre en Ukraine. Le Brésil, seul pays à ne pas avoir sign"
+     "Le sommet du G20 organisé par Donald Trump à Doral, près de Miami, en Floride, s'est achevé mardi 15 décembre sur une déclaration finale qui ne mentionne pas la guerre en Ukraine. Le Brésil, seul pays à ne pas avoir sign",
+     "Après le G20, Donald Trump pense que Vladimir Poutine « veut un accord » pour la paix en Ukraine tout en doutant de la volonté de Volodymyr Zelensky de s’entendre avec la Russie"
     ],
-    "contexte": "Lors du sommet du G20 organisé par Donald Trump à Doral, en Floride, les 14-15 décembre 2026, Trump a déclaré que Vladimir Poutine 'veut conclure un accord' pour mettre fin à la guerre en Ukraine, mais que Volodymyr Zelensky ne le veut pas.",
-    "recent": "2026-12-16T04:07:03+00:00",
+    "contexte": "Le 15 décembre 2026, au sommet du G20 organisé par Donald Trump à Doral (Miami), le président américain a déclaré que Vladimir Poutine « veut un accord » pour mettre fin à la guerre en Ukraine, contrairement selon lui à Volodymyr Zelensky.",
+    "recent": "2026-12-16T05:53:15+00:00",
     "date": "2026-12-16",
     "couverture": {
      "etat": "file",
@@ -169,15 +401,77 @@
      "titre": "Trump invite Poutine au G20 sans Zelensky : la paix en Ukraine est-elle possible ?"
     },
     "note": 5,
-    "image": "https://img.lemde.fr/2026/12/15/520/0/6240/3120/644/322/60/0/70f92ab_ftp-1-ybncmyic4pu9-7cf39545490d47cd807473781e3a50e0-0-677ed179b961471eaa838a0b61a8a5bf.jpg",
-    "image_source": "Le Monde",
+    "image": "https://s.rfi.fr/media/display/ba25f6d8-f8e1-11f1-b159-dda51d11c6f2/w:1024/p:16x9/AP26349834145028.jpg",
+    "image_source": "RFI",
     "importance": "haute",
     "une": false,
-    "titre_fr": "Donald Trump affirme que Vladimir Poutine veut un accord pour mettre fin à la guerre en Ukraine, contrairement à Volodymyr Zelensky",
-    "en_clair": "Lors du sommet du G20, Donald Trump a déclaré que Vladimir Poutine souhaitait un accord de paix, mais pas Volodymyr Zelensky. Le président américain a également estimé que l'Ukraine devrait organiser une élection présidentielle.",
-    "titre_court": "Trump dit que Poutine veut un accord, pas Zelensky",
+    "titre_fr": "Donald Trump estime que Vladimir Poutine veut un accord pour l'Ukraine, contrairement à Zelensky",
+    "en_clair": "Donald Trump a déclaré que Vladimir Poutine souhaite un accord de paix en Ukraine, contrairement à Volodymyr Zelensky. Cette prise de position marque une divergence dans le conflit.",
+    "titre_court": "Trump : Poutine veut un accord, pas Zelensky",
     "matiere_modele": "international",
-    "coherence": "7e8dcfff4f70",
+    "coherence": "90920df1942b",
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "force": 2,
+     "importance": 36
+    },
+    "theme_v": 3,
+    "theme": "Ukraine et Russie",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "au-g20-de-miami-les-europeens-defient-poutine-et-affichent-l",
+    "titre": "Au G20 de Miami, les Européens défient Poutine et affichent leurs divergences avec Trump",
+    "domaine": "international",
+    "score": 93.0,
+    "medias": [
+     "BFM TV",
+     "Euronews",
+     "Hindustan Times",
+     "Japan Times",
+     "Le Figaro",
+     "Le Monde",
+     "Libération",
+     "Nations unies",
+     "The Diplomat",
+     "The Economist",
+     "The Globe and Mail",
+     "The Hindu"
+    ],
+    "liens": [
+     {
+      "source": "Le Monde",
+      "url": "https://www.lemonde.fr/international/article/2026/12/16/au-g20-de-miami-donald-trump-fait-etalage-de-sa-proximite-avec-vladimir-poutine_6822135_3210.html",
+      "titre": "Au G20 de Miami, Donald Trump fait étalage de sa proximité avec Vladimir Poutine, au grand dam des Européens"
+     },
+     {
+      "source": "Japan Times",
+      "url": "https://www.japantimes.co.jp/news/2026/12/14/world/politics/burnham-putin-g20-trump/",
+      "titre": "Burnham will confront Putin at G20 and risk showdown with Trump"
+     }
+    ],
+    "extraits": [
+     "Après avoir offert une tribune au chef du Kremlin lors du rendez-vous des puissances économiques, le président américain a clôturé « son » sommet, mardi, en clouant au pilori son homologue ukrainien, Volodymyr Zelensky,"
+    ],
+    "contexte": "Lors du G20 de Miami les 14 et 15 décembre 2026, les dirigeants européens ont vivement exhorté Vladimir Poutine à mettre fin à la guerre en Ukraine, en l'absence de l'Ukraine et face à un Donald Trump qui a offert une tribune au président russe.",
+    "recent": "2026-12-16T05:19:32+00:00",
+    "date": "2026-12-16",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait"
+    },
+    "note": 4,
+    "image": "https://img.lemde.fr/2026/12/14/219/0/5616/2808/644/322/60/0/365f9a5_ftp-1-t1rilmbg1l2r-2dea5a1875254e1c97bb9a4ba8716674-1-bbd23ac51cab4ecc90db2389e5b24e05.jpg",
+    "image_source": "Le Monde",
+    "importance": "haute",
+    "une": true,
+    "titre_fr": "Au G20 de Miami, les Européens défient Poutine et affichent leurs divergences avec Trump",
+    "en_clair": "Lors du G20 de Miami, les dirigeants européens ont affiché leur opposition à Vladimir Poutine et leurs divergences avec Donald Trump. Cette situation illustre les tensions au sein du sommet.",
+    "titre_court": "Européens défient Poutine au G20",
+    "matiere_modele": "international",
+    "coherence": "d99380911ac5",
     "climat_ia": true,
     "climat": {
      "sens": "off",
@@ -190,23 +484,62 @@
     "theme_origine": "modele"
    },
    {
-    "id": "le-rn-impose-sa-presence-a-l-hommage-national-a-ginette-koli",
-    "titre": "Le RN impose sa présence à l’hommage national à Ginette Kolinka : quels sont les précédents ?",
+    "id": "au-g20-de-miami-une-declaration-finale-muette-sur-l-ukraine-",
+    "titre": "Au G20 de Miami, une déclaration finale muette sur l’Ukraine, que le Brésil refuse de signer",
+    "domaine": "international",
+    "score": 93.0,
+    "medias": [
+     "20 Minutes",
+     "Courrier international",
+     "Dawn",
+     "Deutsche Welle",
+     "France 24",
+     "LCP",
+     "La Libre",
+     "Le Figaro",
+     "Politico Europe",
+     "RFI",
+     "RTBF",
+     "RTS",
+     "The Guardian",
+     "Toute l'Europe"
+    ],
+    "liens": [],
+    "extraits": [],
+    "contexte": "",
+    "recent": "2026-12-16T09:57:36+05:00",
+    "date": "2026-12-16",
+    "couverture": {
+     "etat": "file",
+     "date": null,
+     "titre": "G20 de Miami : déclaration muette sur l'Ukraine, le Brésil refuse de signer. Quel avenir pour le multilatéralisme ?"
+    },
+    "note": 4,
+    "importance": "haute",
+    "une": false,
+    "titre_fr": "Au G20 de Miami, une déclaration finale muette sur l'Ukraine que le Brésil refuse de signer",
+    "en_clair": null,
+    "titre_court": "Déclaration du G20 muette sur l'Ukraine",
+    "matiere_modele": "international",
+    "incoherent": "Les articles proposés portent sur la confrontation entre les Européens et Vladimir Poutine au G20 plutôt que sur la déclaration finale et le refus du Brésil de la signer.",
+    "theme_v": 3,
+    "theme": "Ukraine et Russie",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "hommage-national-a-ginette-kolinka-le-rn-maintient-sa-partic",
+    "titre": "Hommage national à Ginette Kolinka: le RN maintient sa participation malgré l'opposition de la famille",
     "domaine": "politique-institutions",
     "score": 92.5,
     "medias": [
-     "20 Minutes",
      "BFM TV",
      "France 24",
      "France Culture",
      "France Info",
      "LCP",
-     "Le Figaro",
      "Le Monde",
      "Libération",
      "Liens en vrac de Sebsauvage",
-     "Mediapart",
-     "Ouest-France",
      "RFI"
     ],
     "liens": [
@@ -219,11 +552,6 @@
       "source": "Libération",
       "url": "https://www.liberation.fr/politique/les-proches-de-ginette-kolinka-sopposent-a-la-venue-du-rn-a-lhommage-national-20261214_HOJDL5QZSJBONAPFJB2M2N6BEQ/",
       "titre": "Hommage national à Ginette Kolinka : le RN s’impose, les proches de la survivante d’Auschwitz envisagent de ne pas venir"
-     },
-     {
-      "source": "Libération",
-      "url": "https://www.liberation.fr/checknews/le-rn-impose-sa-presence-a-lhommage-national-a-ginette-kolinka-quels-sont-les-precedents-20261215_LMN2M3ADBJBQRI3XSNYH2ABIWI/",
-      "titre": "Le RN impose sa présence à l’hommage national à Ginette Kolinka : quels sont les précédents ?"
      }
     ],
     "extraits": [
@@ -231,7 +559,7 @@
      "La république française rendra hommage le 17 décembre à cette survivante de la Shoah, qui avait régulièrement témoigné de son rejet de l’extrême droite. Ses représentants n’ont pour le moment pas prévu d’annuler."
     ],
     "contexte": "",
-    "recent": "2026-12-16T00:21:08+00:00",
+    "recent": "2026-12-16T05:42:57+00:00",
     "date": "2026-12-16",
     "couverture": {
      "etat": "non",
@@ -240,35 +568,93 @@
     "note": 2,
     "importance": "haute",
     "une": false,
-    "titre_fr": "Le Rassemblement national s'impose à l'hommage national à Ginette Kolinka, survivante d'Auschwitz, malgré l'opposition de ses proches",
-    "en_clair": "Le Rassemblement national sera présent à l'hommage national rendu à Ginette Kolinka aux Invalides, malgré l'opposition de sa famille. La survivante d'Auschwitz avait régulièrement exprimé son rejet de l'extrême droite.",
-    "titre_court": "Le RN s'impose à l'hommage à Ginette Kolinka",
+    "titre_fr": "Hommage national à Ginette Kolinka : le RN maintient sa participation malgré l'opposition de la famille",
+    "en_clair": "Le Rassemblement national a confirmé sa présence à l'hommage national à Ginette Kolinka, malgré l'opposition de sa famille. Cette décision suscite une controverse autour de la cérémonie.",
+    "titre_court": "RN maintient sa participation à l'hommage",
     "matiere_modele": "politique-institutions",
-    "coherence": "73f60df0cbdb",
+    "coherence": "025d66491795",
     "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
      "force": 2,
-     "importance": 52
+     "importance": 36
     },
     "theme_v": 3,
     "theme": "Extrême droite en Europe",
     "theme_origine": "modele"
    },
    {
-    "id": "why-india-s-new-us-trade-deal-is-sparking-warnings-of-a-one-",
-    "titre": "Why India’s new US trade deal is sparking warnings of a ‘one-sided’ bargain",
+    "id": "pourquoi-l-emiratie-lana-nusseibeh-l-une-des-favorites-pour-",
+    "titre": "Pourquoi l'Emiratie Lana Nusseibeh, l'une des favorites pour succéder à Antonio Guterres au secrétariat général de l'ONU, est-elle décriée ?",
+    "domaine": "international",
+    "score": 84.2,
+    "medias": [
+     "France Info",
+     "Jacobin",
+     "L'Express",
+     "The Guardian"
+    ],
+    "liens": [
+     {
+      "source": "France Info",
+      "url": "https://www.franceinfo.fr/monde/onu/pourquoi-l-emiratie-lana-nusseibeh-l-une-des-favorites-pour-succeder-a-antonio-guterres-au-secretariat-general-de-l-onu-est-elle-decriee_8328504.html#xtor=RSS-3-[lestitres]",
+      "titre": "Pourquoi l'Emiratie Lana Nusseibeh, l'une des favorites pour succéder à Antonio Guterres au secrétariat général de l'ONU, est-elle décriée ?"
+     },
+     {
+      "source": "France Info",
+      "url": "https://www.franceinfo.fr/monde/onu/pourquoi-l-emiratie-lana-nusseibeh-l-une-des-favorites-pour-succeder-a-antonio-guterres-au-secretariat-general-de-l-onu-est-elle-decriee_8328504.html#xtor=RSS-3-%5Bmonde%5D",
+      "titre": "Pourquoi l'Emiratie Lana Nusseibeh, l'une des favorites pour succéder à Antonio Guterres au secrétariat général de l'ONU, est-elle décriée ?"
+     },
+     {
+      "source": "L'Express",
+      "url": "https://www.lexpress.fr/monde/succession-dantonio-guterres-le-risque-grandissant-dune-onu-sans-secretaire-general-5B6U2YCO4RGTRKIULUX2EIM54A/",
+      "titre": "Succession d’Antonio Guterres : le risque grandissant d’une ONU sans secrétaire général"
+     }
+    ],
+    "extraits": [
+     "Le Conseil de sécurité de l'Organisation des Nations unies ne s'est toujours pas mis d'accord sur le nom du prochain secrétaire général. Le temps presse : le mandat du Portugais prend fin le 31 décembre."
+    ],
+    "contexte": "",
+    "recent": "2026-12-16T06:04:12+01:00",
+    "date": "2026-12-16",
+    "couverture": {
+     "etat": "non",
+     "raison": "stock"
+    },
+    "note": 3,
+    "image": "https://www.franceinfo.fr/pictures/gzknegVe1TB1bh543YpZE-6OIBY/0x0:1200x675/432x243/filters:format(jpg)/2026/12/14/6b2005bb1a471234566350.jpg",
+    "image_source": "France Info",
+    "importance": "haute",
+    "une": false,
+    "titre_fr": "L'Émiratie Lana Nusseibeh est favorite pour succéder à Antonio Guterres à l'ONU",
+    "en_clair": "Lana Nusseibeh, des Émirats arabes unis, est l'une des favorites pour devenir secrétaire général de l'ONU. Le Conseil de sécurité n'est pas encore parvenu à un accord sur le successeur d'Antonio Guterres.",
+    "titre_court": "Lana Nusseibeh favorite pour l'ONU",
+    "matiere_modele": "international",
+    "coherence": "9685df54c45b",
+    "climat_ia": true,
+    "climat": {
+     "sens": "on",
+     "facteur": "avis du modèle",
+     "force": 1,
+     "importance": 16
+    },
+    "theme_v": 3,
+    "theme": "Asie",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "modi-in-brussels-what-s-on-the-agenda-as-eu-india-set-to-sig",
+    "titre": "Modi in Brussels: What’s on the agenda as EU, India set to sign trade deal?",
     "domaine": "economie-entreprises",
     "score": 80.0,
     "medias": [
+     "Al Jazeera",
      "BBC",
      "Daily Maverick",
-     "Dawn",
      "Deutsche Welle",
      "Euractiv",
      "South China Morning Post",
-     "The Diplomat",
      "The Globe and Mail",
      "The Hindu",
      "Times of India",
@@ -276,126 +662,42 @@
     ],
     "liens": [
      {
-      "source": "BBC",
-      "url": "https://www.bbc.co.uk/news/articles/cm62pex2d7q0o?at_medium=RSS&at_campaign=rss",
-      "titre": "US signs trade deals with Vietnam and India at G20"
-     },
-     {
-      "source": "The Hindu",
-      "url": "https://www.thehindu.com/news/international/pm-modi-donald-trump-g20-leaders-summit-meet-miami/article71815376.ece",
-      "titre": "G20 summit updates: Industry bodies cheer 'substantial conclusion' of interim agreement"
+      "source": "Al Jazeera",
+      "url": "https://www.aljazeera.com/economy/2026/12/16/modi-in-brussels-whats-on-the-agenda-as-eu-india-set-to-sign-trade-deal?traffic_source=rss",
+      "titre": "Modi in Brussels: What’s on the agenda as EU, India set to sign trade deal?"
      }
     ],
     "extraits": [
      "Trump says the agreements would lower tariffs on US exports and boost American agriculture, defence and aerospace.",
-     "Indian Prime Minister Narendra Modi is set to sign a historic trade deal with the 27-nation EU that could transform how India and Europe do business. But can Indian businesses seize the opportunity?"
+     "Talks for the agreement started in 2007, but several disagreements led to their suspension and delay."
     ],
-    "contexte": "Lors du G20 à Doral, les États-Unis ont signé un accord commercial intérimaire avec l'Inde, visant à porter le commerce bilatéral à 500 milliards de dollars d'ici 2030.",
-    "recent": "2026-12-16T09:27:17+05:30",
+    "contexte": "Le Premier ministre indien Narendra Modi est à Bruxelles pour signer un accord de libre-échange avec l'UE. Les négociations ont débuté en 2007 mais ont été suspendues en raison de désaccords.",
+    "recent": "2026-12-16T05:09:41+00:00",
     "date": "2026-12-16",
     "couverture": {
      "etat": "non",
      "raison": "fait",
-     "ref_ecartee": "L'accord commercial USA-Inde peut-il atteindre 500 milliards de dollars d'échanges d'ici 2030 ?"
+     "ref_ecartee": "Accords commerciaux USA-Vietnam et Inde : le G20 peut-il sceller la fin de la guerre tarifaire ?"
     },
     "note": 4,
-    "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/917f/live/339ca9a0-f83b-11f1-aa6e-fb4b04ba0b85.jpg",
-    "image_source": "BBC",
     "importance": "haute",
     "une": false,
-    "titre_fr": "Les États-Unis signent des accords commerciaux avec l'Inde et le Vietnam lors du G20",
-    "en_clair": "Donald Trump a annoncé des accords commerciaux avec l'Inde et le Vietnam lors du sommet du G20. Ces accords visent à réduire les droits de douane sur les exportations américaines et à soutenir l'agriculture, la défense et l'aérospatiale.",
-    "titre_court": "Les États-Unis signent des accords avec l'Inde et le Vietnam",
-    "matiere_modele": "economie-entreprises",
-    "coherence": "46d0136780bf",
+    "titre_fr": "L'UE et l'Inde s'apprêtent à signer un accord commercial lors de la visite de Modi à Bruxelles",
+    "en_clair": "Le Premier ministre indien Narendra Modi est à Bruxelles pour finaliser un accord commercial entre l'UE et l'Inde. Les négociations avaient débuté en 2007 mais avaient été suspendues.",
+    "titre_court": "UE et Inde signent un accord commercial",
+    "matiere_modele": "international",
+    "coherence": "0fb02a4d322f",
     "climat_ia": true,
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
      "force": 2,
-     "importance": 44
+     "importance": 40
     },
     "theme_v": 3,
-    "theme": "Trump et États-Unis",
-    "theme_origine": "modele"
-   },
-   {
-    "id": "un-agent-federal-americain-inculpe-pour-le-meurtre-d-un-mani",
-    "titre": "Un agent fédéral américain inculpé pour le meurtre d'un manifestant à Minneapolis en janvier",
-    "domaine": "international",
-    "score": 80.0,
-    "medias": [
-     "20 Minutes",
-     "Al Jazeera",
-     "Axios",
-     "BBC",
-     "Euronews",
-     "Financial Times",
-     "Hindustan Times",
-     "La Libre",
-     "Le Devoir",
-     "Le Monde",
-     "Libération",
-     "New York Times",
-     "Ouest-France",
-     "RTBF",
-     "RTE",
-     "Radio-Canada",
-     "Rolling Stone",
-     "South China Morning Post",
-     "Straits Times",
-     "The Globe and Mail",
-     "Times of India",
-     "Wired"
-    ],
-    "liens": [
-     {
-      "source": "Al Jazeera",
-      "url": "https://www.aljazeera.com/video/newsfeed/2026/12/16/us-border-patrol-agent-charged-with-murder-of-alex-pretti?traffic_source=rss",
-      "titre": "US Border Patrol agent charged with murder of Alex Pretti"
-     },
-     {
-      "source": "Al Jazeera",
-      "url": "https://www.aljazeera.com/news/2026/12/15/us-immigration-agent-who-shot-alex-pretti-charged-with-second-degree-murder?traffic_source=rss",
-      "titre": "US immigration agent who shot Alex Pretti charged with second-degree murder"
-     },
-     {
-      "source": "Straits Times",
-      "url": "https://www.straitstimes.com/world/united-states/us-border-patrol-agent-charged-in-death-of-minnesota-protester",
-      "titre": "US Border Patrol agent charged in death of Minnesota protester"
-     }
-    ],
-    "extraits": [
-     "US Border Patrol agent Jesus Ochoa, has been charged with the murder of Alex Pretti, an intensive care nurse shot dead.",
-     "Jesus Ochoa, 44, is accused of firing eight times at Pretti, a nurse who was observing immigration agents.",
-     "Jesus Ochoa, 44, is facing two second-degree murder charges for the Jan 24 death of Alex Pretti."
-    ],
-    "contexte": "",
-    "recent": "2026-12-16T03:30:53+00:00",
-    "date": "2026-12-16",
-    "couverture": {
-     "etat": "non",
-     "raison": "fait"
-    },
-    "note": 2,
-    "importance": "haute",
-    "une": true,
-    "titre_fr": "Un agent de la patrouille frontalière américaine inculpé pour le meurtre d'un manifestant à Minneapolis",
-    "en_clair": "Jesus Ochoa, agent de la patrouille frontalière américaine, a été inculpé pour le meurtre d'Alex Pretti, un infirmier tué par balle. Il est accusé d'avoir tiré huit fois sur la victime qui observait des agents de l'immigration.",
-    "titre_court": "Un agent américain inculpé pour meurtre à Minneapolis",
-    "matiere_modele": "international",
-    "coherence": "18a7f9a5ce1b",
-    "climat_ia": true,
-    "climat": {
-     "sens": "off",
-     "facteur": "avis du modèle",
-     "force": 3,
-     "importance": 88
-    },
-    "theme_v": 3,
-    "theme": "Trump et États-Unis",
+    "theme": "Asie",
     "theme_origine": "modele",
-    "image": "https://www.aljazeera.com/wp-content/uploads/2026/12/image-1797389684.jpg?resize=1620%2C1080&quality=80",
+    "image": "https://www.aljazeera.com/wp-content/uploads/2026/12/afp_6b1d15d32e84-1797068243.jpg?resize=1200%2C675",
     "image_source": "Al Jazeera"
    },
    {
@@ -443,25 +745,331 @@
     "note": 3,
     "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/e087/live/97c2eb10-f872-11f1-a11e-7d1d67700488.jpg",
     "image_source": "BBC World",
+    "titre_fr": "Le Venezuela annonce la grâce présidentielle de plus de 1 000 personnes, dont des prisonniers politiques",
+    "titre_court": "Le Venezuela gracie plus de 1 000 personnes",
+    "en_clair": "La présidente par intérim du Venezuela, Delcy Rodríguez, a annoncé la grâce de plus de 1 000 personnes, dont des prisonniers politiques. Plus de 141 prisonniers ont été libérés, mais des défenseurs des droits alertent sur le maintien du système répressif.",
+    "matiere_modele": "international",
+    "theme_origine": "modele",
+    "theme": "",
+    "theme_v": 3,
+    "doublon_de": "le-gouvernement-du-venezuela-gracie-1200-personnes-dont-des-",
     "importance": "haute",
     "une": false,
-    "titre_fr": "Le Venezuela annonce la grâce présidentielle de plus de 1 000 personnes, dont des prisonniers politiques",
-    "en_clair": "La présidente par intérim du Venezuela, Delcy Rodríguez, a annoncé la grâce de plus de 1 000 personnes, dont des prisonniers politiques. Plus de 141 prisonniers ont été libérés, mais des défenseurs des droits alertent sur le maintien du système répressif.",
-    "titre_court": "Le Venezuela gracie plus de 1 000 personnes",
-    "matiere_modele": "international",
-    "coherence": "1c76e511aabc",
-    "doublon_de": "le-gouvernement-du-venezuela-gracie-1200-personnes-dont-des-",
-    "theme_v": 3,
+    "coherence": "1c76e511aabc"
+   },
+   {
+    "id": "europe-s-banks-measure-up-to-america-s-better-than-you-might",
+    "titre": "Europe’s banks measure up to America’s better than you might think",
+    "domaine": "economie-entreprises",
+    "score": 77.5,
+    "medias": [
+     "Hindustan Times",
+     "MIT Technology Review",
+     "The Economist"
+    ],
+    "liens": [
+     {
+      "source": "The Economist",
+      "url": "https://www.economist.com/finance-and-economics/2026/12/15/europes-banks-measure-up-to-americas-better-than-you-might-think",
+      "titre": "Europe’s banks measure up to America’s better than you might think"
+     },
+     {
+      "source": "Hindustan Times",
+      "url": "https://www.hindustantimes.com/world-news/europes-banks-measure-up-to-america-s-better-than-you-might-think-101797389131914.html",
+      "titre": "Europe’s banks measure up to America’s better than you might think"
+     }
+    ],
+    "extraits": [
+     "Their Wall St envy is misplaced",
+     "This story originally appeared in The Algorithm, our weekly newsletter on AI. To get stories like this in your inbox first, sign up here. In October, I had a lovely yet unsettling phone call with Brian Michel, a semi-ret"
+    ],
+    "contexte": "",
+    "recent": "2026-12-16T08:29:14+05:30",
+    "date": "2026-12-16",
+    "couverture": {
+     "etat": "non",
+     "raison": "stock"
+    },
+    "note": 2,
+    "titre_fr": "Les banques européennes rivalisent mieux avec les américaines qu'on ne le pense",
     "theme": "",
+    "theme_origine": "modele",
+    "theme_v": 3,
+    "importance": "normale",
+    "une": false,
+    "en_clair": "Selon une analyse, les banques européennes se mesurent mieux aux banques américaines que ce que l'on pourrait croire. Leur envie envers Wall Street serait mal placée.",
+    "titre_court": "Banques européennes à la hauteur des américaines",
+    "matiere_modele": "economie-entreprises",
+    "coherence": "13a64ea9a8bf",
+    "climat_ia": true,
+    "climat": {
+     "sens": "on",
+     "facteur": "avis du modèle",
+     "force": 2,
+     "importance": 12
+    }
+   },
+   {
+    "id": "how-russian-operators-used-ai-to-lure-foreigners-into-war-in",
+    "titre": "How Russian Operators Used AI to Lure Foreigners Into War in Ukraine",
+    "domaine": "international",
+    "score": 77.5,
+    "medias": [
+     "Euractiv",
+     "Nations unies",
+     "New York Times"
+    ],
+    "liens": [
+     {
+      "source": "New York Times",
+      "url": "https://www.nytimes.com/2026/12/15/us/politics/russia-ukraine-war-ai-recruitment-foreign-soldiers.html",
+      "titre": "How Russian Operators Used AI to Lure Foreigners Into War in Ukraine"
+     }
+    ],
+    "extraits": [
+     "Russia forced its school curriculum – including patriotic and military education – on Ukrainian children in occupied areas of the country, committing the crime against humanity of persecution, an independent UN inquiry s",
+     "Anthropic, OpenAI and Meta said recruiters in Russia were using their platforms to trick young men in Africa and elsewhere to fight in Ukraine."
+    ],
+    "contexte": "",
+    "recent": "2026-12-15T17:46:42+00:00",
+    "date": "2026-12-15",
+    "couverture": {
+     "etat": "non",
+     "raison": "stock"
+    },
+    "note": 3,
+    "titre_fr": "Comment des opérateurs russes ont utilisé l’IA pour attirer des étrangers dans la guerre en Ukraine",
+    "theme": "Intelligence artificielle",
+    "theme_origine": "modele",
+    "theme_v": 3,
+    "importance": "normale",
+    "une": false,
+    "coherence": "4d0dd5c10265",
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "force": 3,
+     "importance": 12
+    }
+   },
+   {
+    "id": "avengers-doomsday-un-deluge-de-super-heros-pour-magnifier-le",
+    "titre": "Avengers Doomsday : un déluge de super-héros pour magnifier le Docteur Doom",
+    "domaine": "culture-divertissement",
+    "score": 75.0,
+    "medias": [
+     "France Info",
+     "Gizmodo",
+     "Le Figaro",
+     "Le Monde",
+     "Le Nouvel Obs",
+     "Rolling Stone"
+    ],
+    "liens": [
+     {
+      "source": "Le Monde",
+      "url": "https://www.lemonde.fr/culture/article/2026/12/16/avengers-doomsday-embouteillage-de-super-heros-dans-l-univers-marvel_6821919_3246.html",
+      "titre": "« Avengers : Doomsday », embouteillage de super-héros dans l’univers Marvel"
+     },
+     {
+      "source": "Le Figaro",
+      "url": "https://www.lefigaro.fr/cinema/avengers-doomsday-un-deluge-de-super-heros-pour-magnifier-le-docteur-doom-20261215",
+      "titre": "Avengers Doomsday : un déluge de super-héros pour magnifier le Docteur Doom"
+     }
+    ],
+    "extraits": [
+     "Le cinquième épisode de la saga voit les personnages des autres films venir prêter main-forte pour vaincre le projet d’un docteur-sorcier mégalomaniaque.",
+     "CRITIQUE - Anthony et Joe Russo livrent un blockbuster crépusculaire, qui offre un dernier tour de piste aux X-Men, Quatre Fantastique et Avengers face à l’inexpugnable méchant incarné par un impérial Robert Downey Jr."
+    ],
+    "contexte": "",
+    "recent": "2026-12-16T06:00:07+01:00",
+    "date": "2026-12-16",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait"
+    },
+    "note": 2,
+    "image": "https://img.lemde.fr/2026/12/10/22/0/4096/2048/644/322/60/0/986d5fa_upload-1-5hlyeczczvo7-xft2760-comp-ilm-v0008-1027.jpeg",
+    "image_source": "Le Monde",
+    "importance": "normale",
+    "une": false,
+    "domaine_revu": true,
+    "coherence": "69c3cdca2a23",
+    "en_clair": "Le cinquième épisode de la saga voit les personnages des autres films venir prêter main-forte pour vaincre le projet d’un docteur-sorcier mégalomaniaque.",
+    "resume_source": true,
+    "climat_ia": true,
+    "climat": {
+     "sens": "on",
+     "facteur": "avis du modèle",
+     "force": 1,
+     "importance": 24
+    },
+    "theme_v": 3,
+    "theme": "Cinéma et séries",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "kaja-kallas-en-visite-en-israel-demande-que-les-palestiniens",
+    "titre": "Kaja Kallas, en visite en Israël, demande que les Palestiniens « voient la différence sur le terrain » après le départ du gouvernement Nétanyahou",
+    "domaine": "international",
+    "score": 74.7,
+    "medias": [
+     "France 24",
+     "Le Monde",
+     "RFI",
+     "Toute l'Europe"
+    ],
+    "liens": [
+     {
+      "source": "Le Monde",
+      "url": "https://www.lemonde.fr/international/article/2026/12/15/le-nouveau-gouvernement-d-israel-promet-d-agir-contre-les-violences-des-colons-en-cisjordanie-occupee-un-phenomene-qui-nous-fait-honte-kaja-kallas-attend-des-actes_6821834_3211.html",
+      "titre": "Kaja Kallas, en visite en Israël, demande que les Palestiniens « voient la différence sur le terrain » après le départ du gouvernement Nétanyahou"
+     }
+    ],
+    "extraits": [
+     "Le ministre des affaires étrangères israélien, Yaïr Lapid, a promis de mettre fin aux nombreuses violences de colons commises envers les Palestiniens en Cisjordanie occupée, en affirmant que ceux qui les avaient critiqué"
+    ],
+    "contexte": "Kaja Kallas, chef de la diplomatie européenne, est en visite en Israël le 15 décembre 2026. Elle a demandé que les Palestiniens 'voient la différence sur le terrain' après le départ du gouvernement Netanyahu.",
+    "recent": "2026-12-15T18:38:51+01:00",
+    "date": "2026-12-15",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait",
+     "ref_ecartee": "Le nouveau chef de la diplomatie israélienne peut-il changer la politique à Gaza ?"
+    },
+    "note": 4,
+    "image": "https://img.lemde.fr/2026/12/15/241/0/2900/1450/644/322/60/0/7860560_ftp-1-ivhpa8xy44uk-0c57abdc4cd94257809f79c10ac6dbf7-1-b28834ccb9e744cbae48dffa8fc70088.jpg",
+    "image_source": "Le Monde",
+    "theme": "Proche-Orient",
+    "theme_origine": "modele",
+    "theme_v": 3,
+    "importance": "haute",
+    "une": false,
+    "coherence": "16c9445bd715",
+    "en_clair": "Le ministre des affaires étrangères israélien, Yaïr Lapid, a promis de mettre fin aux nombreuses violences de colons commises envers les Palestiniens en Cisjordanie occupée, en affirmant que ceux qui les avaient…",
+    "resume_source": true,
+    "climat_ia": true,
+    "climat": {
+     "sens": "on",
+     "facteur": "avis du modèle",
+     "force": 2,
+     "importance": 16
+    }
+   },
+   {
+    "id": "ukraine-russie-3-404-militaires-liberes-dans-le-plus-grand-e",
+    "titre": "Ukraine-Russie : 3 404 militaires libérés dans le plus grand échange de prisonniers",
+    "domaine": "international",
+    "score": 73.0,
+    "medias": [
+     "20 Minutes",
+     "BBC",
+     "BFM TV",
+     "Euronews",
+     "France 24",
+     "France Info",
+     "L'Express",
+     "La Libre",
+     "Le Devoir",
+     "Le Monde",
+     "RTS",
+     "Radio-Canada",
+     "Straits Times"
+    ],
+    "liens": [
+     {
+      "source": "Le Monde",
+      "url": "https://www.lemonde.fr/international/article/2026/12/15/en-ukraine-des-familles-attendent-de-retrouver-leurs-proches-a-l-occasion-du-plus-large-echange-de-prisonniers-depuis-le-debut-de-la-guerre-tout-tremble-autour-de-moi-j-ai-meme-oublie-mon-prenom_6821913_3210.html",
+      "titre": "En Ukraine, après quatre ans sans nouvelles, des femmes retrouvent leur mari lors du plus large échange de prisonniers depuis le début de la guerre : « Tout tremble autour de moi, j’ai même oublié mon prénom »"
+     }
+    ],
+    "extraits": [
+     "Plus de 3 000 détenus, russes et ukrainiens, doivent être échangés entre mardi 15 et mercredi 16 décembre, dans la région de Tchernihiv, dans le nord de l’Ukraine. Une partie d’entre eux est arrivée en car, mardi soir, a"
+    ],
+    "contexte": "Les 15 et 16 décembre 2026, la Russie et l'Ukraine ont entamé le plus vaste échange de prisonniers depuis le début de la guerre, avec 500 militaires libérés de chaque camp dans une première phase, pour un total de 3 404 hommes (1 700 de chaque côté).",
+    "recent": "2026-12-16T05:55:47+00:00",
+    "date": "2026-12-16",
+    "couverture": {
+     "etat": "file",
+     "date": null,
+     "titre": "Ukraine-Russie : l'échange record de 3 404 prisonniers peut-il ouvrir la voie à la paix ?"
+    },
+    "note": 4,
+    "image": "https://img.lemde.fr/2026/12/15/713/0/2953/1476/644/322/60/0/89093ef_upload-1-uqusv6mektfb-2026-12-15-heg-ukraine-0275.JPG",
+    "image_source": "Le Monde",
+    "importance": "haute",
+    "une": false,
+    "titre_fr": "Ukraine-Russie : 3 404 militaires libérés dans le plus grand échange de prisonniers",
+    "en_clair": "Plus de 3 000 détenus russes et ukrainiens ont été échangés dans la région de Tchernihiv, dans le nord de l'Ukraine. Cet échange, le plus important depuis le début de la guerre, permet à des familles de retrouver leurs proches après des années de séparation.",
+    "titre_court": "Plus de 3 400 militaires échangés entre Ukraine et Russie",
+    "matiere_modele": "international",
+    "coherence": "b17bb9287fe7",
+    "doublon_de": "guerre-en-ukraine-kiev-et-moscou-preparent-un-echange-record",
+    "theme_v": 3,
+    "theme": "Ukraine et Russie",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "l-europe-dit-oui-a-la-conduite-assistee-de-votre-tesla-il-ne",
+    "titre": "L’Europe dit oui à la conduite assistée de votre Tesla, il ne reste plus qu’une signature avant de l’activer",
+    "domaine": "economie-entreprises",
+    "score": 73.0,
+    "medias": [
+     "BFM TV",
+     "Deutsche Welle",
+     "Engadget",
+     "Euronews",
+     "France 24",
+     "France Info",
+     "Libération",
+     "PhonAndroid",
+     "TechCrunch",
+     "Wall Street Journal",
+     "Wired"
+    ],
+    "liens": [
+     {
+      "source": "Libération",
+      "url": "https://www.liberation.fr/economie/transports/conduite-assistee-les-vingt-sept-ouvrent-la-voie-a-tesla-pour-deployer-sa-technologie-en-france-et-dans-le-reste-de-leurope-20261215_SY4J5GJUP5HUZKZ6JXRU7AC2E4/",
+      "titre": "Conduite assistée : l’UE ouvre la voie à Tesla pour déployer sa technologie en France et dans le reste de l’Europe"
+     }
+    ],
+    "extraits": [
+     "Ce 15 décembre, les Vingt-Sept ont voté en faveur de la généralisation de l’option de la firme américaine qui, même avec des garde-fous, pose des questions de sécurité. La Commission européenne doit encore l’approuver en"
+    ],
+    "contexte": "Le 15 décembre 2026, les Vingt-Sept États membres de l'UE ont voté en faveur de la généralisation de l'option de conduite assistée de Tesla. La Commission européenne doit encore publier son approbation pour que le déploiement commence.",
+    "recent": "2026-12-16T05:37:25+00:00",
+    "date": "2026-12-16",
+    "couverture": {
+     "etat": "non",
+     "raison": "stock"
+    },
+    "note": 3,
+    "importance": "normale",
+    "une": false,
+    "titre_fr": "L'Europe ouvre la voie à Tesla pour déployer sa conduite assistée en France",
+    "en_clair": "Les Vingt-Sept ont voté en faveur de la généralisation de l'option de conduite assistée de Tesla, qui doit encore être approuvée par la Commission européenne. Cette décision pose des questions de sécurité malgré les garde-fous prévus.",
+    "titre_court": "L'UE approuve la conduite assistée de Tesla",
+    "matiere_modele": "economie-entreprises",
+    "coherence": "2a731e1b08de",
+    "climat_ia": true,
+    "climat": {
+     "sens": "on",
+     "facteur": "avis du modèle",
+     "force": 1,
+     "importance": 44
+    },
+    "theme_v": 3,
+    "theme": "Intelligence artificielle",
     "theme_origine": "modele"
    },
    {
     "id": "interdiction-des-reseaux-sociaux-aux-moins-de-15-ans-le-nouv",
     "titre": "Interdiction des réseaux sociaux aux moins de 15 ans : le nouveau projet de loi sera examiné en janvier à l’Assemblée",
     "domaine": "politique-institutions",
-    "score": 79.2,
+    "score": 72.5,
     "medias": [
-     "01net",
      "Le Monde",
      "Libération",
      "Usbek & Rica"
@@ -498,561 +1106,354 @@
     "note": 3,
     "image": "https://img.lemde.fr/2026/01/29/250/0/3000/1500/644/322/60/0/ff12775_upload-1-wptcnwlgvbhl-fond-3.jpg",
     "image_source": "Le Monde",
+    "theme": "Réseaux sociaux",
+    "theme_origine": "modele",
+    "theme_v": 3,
+    "doublon_de": "bruxelles-laisse-la-voie-libre-a-la-france-pour-interdire-le",
     "importance": "normale",
     "une": false,
     "coherence": "8060429ff014",
-    "doublon_de": "bruxelles-laisse-la-voie-libre-a-la-france-pour-interdire-le",
     "en_clair": "Le Conseil constitutionnel a considéré, cet été, que le premier projet de loi constituait une « atteinte disproportionnée à la liberté d’expression » des jeunes.",
-    "resume_source": true,
-    "theme_v": 3,
-    "theme": "Réseaux sociaux",
-    "theme_origine": "modele"
+    "resume_source": true
    },
    {
-    "id": "europe-s-banks-measure-up-to-america-s-better-than-you-might",
-    "titre": "Europe’s banks measure up to America’s better than you might think",
-    "domaine": "economie-entreprises",
-    "score": 77.5,
+    "id": "timothy-busfield-child-sex-abuse-charges-refiled-in-new-mexi",
+    "titre": "Timothy Busfield Child Sex Abuse Charges Refiled in New Mexico",
+    "domaine": "international",
+    "score": 70.8,
     "medias": [
      "Hindustan Times",
-     "MIT Technology Review",
-     "The Economist"
+     "Rolling Stone",
+     "South China Morning Post",
+     "The Hollywood Reporter",
+     "Variety"
     ],
     "liens": [
      {
-      "source": "The Economist",
-      "url": "https://www.economist.com/finance-and-economics/2026/12/15/europes-banks-measure-up-to-americas-better-than-you-might-think",
-      "titre": "Europe’s banks measure up to America’s better than you might think"
+      "source": "South China Morning Post",
+      "url": "https://www.scmp.com/news/world/united-states-canada/article/3378265/us-prosecutors-refile-child-sex-contact-charges-against-west-wing-actor-timothy-busfield",
+      "titre": "US prosecutors refile child sex contact charges against ‘West Wing’ actor Timothy Busfield"
      },
      {
-      "source": "Hindustan Times",
-      "url": "https://www.hindustantimes.com/world-news/europes-banks-measure-up-to-america-s-better-than-you-might-think-101797389131914.html",
-      "titre": "Europe’s banks measure up to America’s better than you might think"
+      "source": "Variety",
+      "url": "https://variety.com/2026/tv/news/timothy-busfield-sex-abuse-case-refiled-1236976160/",
+      "titre": "Timothy Busfield Faces Renewed Charges in Child Sex Abuse Case"
+     },
+     {
+      "source": "The Hollywood Reporter",
+      "url": "https://www.hollywoodreporter.com/news/general-news/timothy-busfield-child-sex-abuse-charges-refiled-1236777882/",
+      "titre": "Timothy Busfield Child Sex Abuse Charges Refiled"
      }
     ],
     "extraits": [
-     "Their Wall St envy is misplaced",
-     "This story originally appeared in The Algorithm, our weekly newsletter on AI. To get stories like this in your inbox first, sign up here. In October, I had a lovely yet unsettling phone call with Brian Michel, a semi-ret"
+     "New Mexico prosecutors have refiled charges accusing actor Timothy Busfield of criminal sexual contact with a child, months after a judge dismissed an indictment against him. The actor, known for The West Wing, Field of",
+     "New Mexico prosecutors have refiled a child sex abuse case against Timothy Busfield, two months after a judge dismissed the charges. Busfield was charged with five counts, including four counts of criminal sexual contact",
+     "Across the case, the actor has denied the allegations."
     ],
     "contexte": "",
-    "recent": "2026-12-16T08:29:14+05:30",
+    "recent": "2026-12-16T05:01:15+00:00",
     "date": "2026-12-16",
     "couverture": {
      "etat": "non",
-     "raison": "stock"
+     "raison": "fait"
     },
-    "note": 2,
+    "note": 1,
+    "image": "https://variety.com/wp-content/uploads/2026/01/Timothy-Busfield-2.jpg",
+    "image_source": "Variety",
     "importance": "normale",
     "une": false,
-    "titre_fr": "Les banques européennes se comparent favorablement aux banques américaines",
-    "en_clair": "Une analyse suggère que les banques européennes sont plus performantes qu'on ne le pense par rapport à leurs concurrentes américaines. L'envie envers Wall Street serait donc mal placée.",
-    "titre_court": "Les banques européennes rivalisent avec les américaines",
-    "matiere_modele": "economie-entreprises",
-    "coherence": "47f1d6e137b1",
+    "titre_fr": "Des accusations d'abus sexuels sur mineur relancées contre l'acteur Timothy Busfield",
+    "en_clair": "Des procureurs du Nouveau-Mexique ont relancé des accusations de contacts sexuels avec un enfant contre l'acteur Timothy Busfield, connu pour la série The West Wing. L'acteur a nié les allégations, qui avaient été rejetées par un juge deux mois plus tôt.",
+    "titre_court": "Accusations d'abus sexuels relancées contre Timothy Busfield",
+    "matiere_modele": "culture-divertissement",
+    "coherence": "8c3b2e1d880f",
     "climat_ia": true,
     "climat": {
-     "sens": "on",
+     "sens": "off",
      "facteur": "avis du modèle",
      "force": 2,
-     "importance": 12
+     "importance": 20
     },
     "theme_v": 3,
     "theme": "",
     "theme_origine": "modele"
    },
    {
-    "id": "how-russian-operators-used-ai-to-lure-foreigners-into-war-in",
-    "titre": "How Russian Operators Used AI to Lure Foreigners Into War in Ukraine",
-    "domaine": "international",
-    "score": 77.5,
+    "id": "avec-skydive-openai-permet-de-piloter-son-mac-a-la-voix-depu",
+    "titre": "Avec Skydive, OPENAI permet de piloter son Mac à la voix depuis ChatGPT",
+    "domaine": "sciences-environnement",
+    "score": 70.8,
     "medias": [
-     "Euractiv",
-     "Nations unies",
-     "New York Times"
+     "FrenchWeb",
+     "NDTV",
+     "Next",
+     "Straits Times",
+     "ZDNet France"
     ],
     "liens": [
      {
-      "source": "New York Times",
-      "url": "https://www.nytimes.com/2026/12/15/us/politics/russia-ukraine-war-ai-recruitment-foreign-soldiers.html",
-      "titre": "How Russian Operators Used AI to Lure Foreigners Into War in Ukraine"
+      "source": "ZDNet France",
+      "url": "https://www.zdnet.fr/actualites/openai-devoile-skydive-un-chatgpt-qui-clique-pour-vous-au-rythme-de-la-voix-510116.htm#xtor=RSS-1",
+      "titre": "OpenAI dévoile Skydive, un ChatGPT qui clique pour vous au rythme de la voix"
+     },
+     {
+      "source": "Straits Times",
+      "url": "https://www.straitstimes.com/world/what-is-openais-skydive-and-how-does-it-let-chatgpt-run-your-computer",
+      "titre": "What is OpenAI’s Skydive, and how does it let ChatGPT run your computer?"
+     },
+     {
+      "source": "Next (ex-Next INpact)",
+      "url": "https://next.ink/274021/avec-skydive-chatgpt-peut-piloter-un-mac-a-la-voix/",
+      "titre": "Avec Skydive, ChatGPT peut piloter un Mac à la voix"
      }
     ],
     "extraits": [
-     "Russia forced its school curriculum – including patriotic and military education – on Ukrainian children in occupied areas of the country, committing the crime against humanity of persecution, an independent UN inquiry s",
-     "Anthropic, OpenAI and Meta said recruiters in Russia were using their platforms to trick young men in Africa and elsewhere to fight in Ukraine."
+     "Skydive est une interface où ChatGPT suit l'écran en flux vidéo continu et la voix de l'utilisateur pour piloter souris et clavier.",
+     "For now, Skydive is limited to Mac users on premium plans, with weekly caps on how long it can be used.",
+     "Voudriez-vous confier votre Mac à OpenAI ? Avec Skydive, le créateur de ChatGPT peut prendre le contrôle de l’ordinateur et réaliser les actions demandées vocalement par l’utilisateur. L’agent peut même commencer à cliqu"
     ],
     "contexte": "",
-    "recent": "2026-12-15T17:46:42+00:00",
-    "date": "2026-12-15",
+    "recent": "2026-12-16T10:04:26+05:30",
+    "date": "2026-12-16",
     "couverture": {
      "etat": "non",
-     "raison": "stock"
+     "raison": "fait"
     },
-    "note": 3,
+    "note": 2,
+    "image": "https://www.zdnet.fr/wp-content/uploads/zdnet/2026/12/skydive.jpg",
+    "image_source": "ZDNet France",
     "importance": "normale",
     "une": false,
-    "titre_fr": "Comment des opérateurs russes ont utilisé l’IA pour attirer des étrangers dans la guerre en Ukraine",
-    "coherence": "4d0dd5c10265",
+    "coherence": "2d2fc4ee7b7f",
+    "en_clair": "Skydive est une interface où ChatGPT suit l'écran en flux vidéo continu et la voix de l'utilisateur pour piloter souris et clavier.",
+    "resume_source": true,
+    "climat_ia": true,
+    "climat": {
+     "sens": "on",
+     "facteur": "avis du modèle",
+     "force": 1,
+     "importance": 20
+    },
+    "theme_v": 3,
+    "theme": "Intelligence artificielle",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "the-chinese-military-has-developed-an-insatiable-appetite-fo",
+    "titre": "The Chinese Military Has Developed an Insatiable Appetite for Nvidia Chips",
+    "domaine": "international",
+    "score": 70.8,
+    "medias": [
+     "Deutsche Welle",
+     "Hindustan Times",
+     "TechCrunch",
+     "The Hindu",
+     "Wall Street Journal"
+    ],
+    "liens": [
+     {
+      "source": "Deutsche Welle",
+      "url": "https://www.dw.com/en/can-the-us-stop-nvidia-s-ai-chips-reaching-china/a-80187471?maca=en-rss-en-all-1573-rdf",
+      "titre": "Can the US stop Nvidia's AI chips reaching China?"
+     },
+     {
+      "source": "The Hindu",
+      "url": "https://www.thehindu.com/news/international/chinese-executive-resigns-from-lettall-days-after-us-nvidia-chip-indictment/article71819017.ece",
+      "titre": "Chinese executive resigns from Lettall days after U.S. Nvidia-chip indictment"
+     },
+     {
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/12/15/nvidia-reportedly-pauses-ai-chip-shipments-to-china/",
+      "titre": "Nvidia reportedly pauses AI chip shipments to China"
+     }
+    ],
+    "extraits": [
+     "How do Nvidia's advanced AI chips reach China despite US export controls? DW examines supply chain weaknesses, chip smuggling and Washington's efforts to restrict remote access.",
+     "Megaspeed is at the ⁠centre of a chip-smuggling scandal that led to the resignation of Nvidia CEO Jensen Huang last month before he was reinstated",
+     "Nvidia is pausing shipments of several AI chips to China, even though it is technically permitted to sell these chips under current U.S. export-control laws."
+    ],
+    "contexte": "Le 16 décembre 2026, le Wall Street Journal rapporte que l'armée chinoise a développé un appétit insatiable pour les puces Nvidia, utilisées pour les robots, le ciblage et l'IA, malgré les restrictions américaines.",
+    "recent": "2026-12-16T09:51:06+05:30",
+    "date": "2026-12-16",
+    "couverture": {
+     "etat": "file",
+     "date": null,
+     "titre": "Les puces Nvidia vers la Chine : le contrôle américain peut-il tenir ?"
+    },
+    "note": 4,
+    "image": "https://th-i.thgim.com/public/incoming/9p5j11/article71819270.ece/alternates/LANDSCAPE_1200/iStock-1412721464.jpg",
+    "image_source": "The Hindu",
+    "titre_fr": "L'armée chinoise développe un appétit insatiable pour les puces Nvidia",
+    "titre_court": "L'armée chinoise convoite les puces Nvidia",
+    "en_clair": "L'armée chinoise développe un appétit insatiable pour les puces Nvidia, malgré les contrôles américains à l'exportation. Nvidia a suspendu ses livraisons de certaines puces d'IA vers la Chine, même celles techniquement autorisées.",
+    "matiere_modele": "international",
+    "theme": "Asie",
+    "theme_origine": "modele",
+    "importance": "haute",
+    "une": false,
+    "coherence": "a0eebf393e12",
     "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
      "force": 3,
-     "importance": 12
-    },
-    "theme_v": 3,
-    "theme": "Intelligence artificielle",
-    "theme_origine": "modele"
+     "importance": 20
+    }
    },
    {
-    "id": "hacker-attack-on-mondo-convenienza-stores-customer-order-dat",
-    "titre": "Hacker attack on Mondo Convenienza stores, customer order data accessed",
-    "domaine": "tech-numerique",
-    "score": 77.5,
+    "id": "l-union-europeenne-veut-interdire-aux-employeurs-de-se-repos",
+    "titre": "L'Union européenne veut interdire aux employeurs de se reposer sur l'IA pour licencier ou sanctionner des salariés",
+    "domaine": "politique-institutions",
+    "score": 68.3,
     "medias": [
-     "ANSA",
-     "The Diplomat",
-     "The Guardian"
-    ],
-    "liens": [
-     {
-      "source": "ANSA (Italie, en anglais)",
-      "url": "https://www.ansa.it/english/news/general_news/2026/12/15/hacker-attack-on-mondo-convenienza-stores-customer-order-data-accessed_9e09d68a-1672-42ba-bd63-80f8d03ceb3e.html",
-      "titre": "Hacker attack on Mondo Convenienza stores, customer order data accessed"
-     },
-     {
-      "source": "ANSA (Italie, en anglais)",
-      "url": "https://www.ansa.it/english/news/2026/12/15/hacker-attack-on-mondo-convenienza-stores-customer-order-data-accessed_638e6de3-4c6e-4204-a629-0a3a9747962c.html",
-      "titre": "Hacker attack on Mondo Convenienza stores, customer order data accessed"
-     }
-    ],
-    "extraits": [
-     "UK’s second biggest supermarket chain says breach linked to specialist site used to pre-order Christmas food Sainsbury’s has become the latest large retailer to be hit by a cyber-attack, with thousands of customers’ pers",
-     "(ANSA) - ROME, 15 DIC - The Mondo Convenienza home furnishings chain of stores said Tuesday it was hit by a hacker attack on November 29, resulting in the unauthorized acquisition of data related to customer orders, incl"
-    ],
-    "contexte": "",
-    "recent": "2026-12-15T18:38:03+01:00",
-    "date": "2026-12-15",
-    "couverture": {
-     "etat": "non",
-     "raison": "fait"
-    },
-    "note": 1,
-    "importance": "normale",
-    "une": false,
-    "titre_fr": "Attaque de pirates sur les magasins Mondo Convenienza, accès aux données des commandes clients",
-    "coherence": "cdbde806c0b5",
-    "climat_ia": true,
-    "climat": {
-     "sens": "off",
-     "facteur": "avis du modèle",
-     "force": 2,
-     "importance": 12
-    },
-    "theme_v": 3,
-    "theme": "Cybersécurité",
-    "theme_origine": "modele",
-    "image": "https://www.ansa.it/webimages/img_1280x720/2026/1/3/3cc9f7364b9b9d2ea1150812cacfbc80.jpg",
-    "image_source": "ANSA (Italie, en anglais)"
-   },
-   {
-    "id": "avengers-doomsday-embouteillage-de-super-heros-dans-l-univer",
-    "titre": "« Avengers : Doomsday », embouteillage de super-héros dans l’univers Marvel",
-    "domaine": "culture-divertissement",
-    "score": 75.0,
-    "medias": [
-     "ESPN",
-     "Gizmodo",
-     "Le Figaro",
-     "Le Monde",
-     "Le Nouvel Obs",
-     "Rolling Stone"
-    ],
-    "liens": [
-     {
-      "source": "Le Monde",
-      "url": "https://www.lemonde.fr/culture/article/2026/12/16/avengers-doomsday-embouteillage-de-super-heros-dans-l-univers-marvel_6821919_3246.html",
-      "titre": "« Avengers : Doomsday », embouteillage de super-héros dans l’univers Marvel"
-     },
-     {
-      "source": "Le Figaro",
-      "url": "https://www.lefigaro.fr/cinema/avengers-doomsday-un-deluge-de-super-heros-pour-magnifier-le-docteur-doom-20261215",
-      "titre": "Avengers Doomsday : un déluge de super-héros pour magnifier le Docteur Doom"
-     }
-    ],
-    "extraits": [
-     "Le cinquième épisode de la saga voit les personnages des autres films venir prêter main-forte pour vaincre le projet d’un docteur-sorcier mégalomaniaque.",
-     "CRITIQUE - Anthony et Joe Russo livrent un blockbuster crépusculaire, qui offre un dernier tour de piste aux X-Men, Quatre Fantastique et Avengers face à l’inexpugnable méchant incarné par un impérial Robert Downey Jr."
-    ],
-    "contexte": "",
-    "recent": "2026-12-16T00:05:10+01:00",
-    "date": "2026-12-16",
-    "couverture": {
-     "etat": "non",
-     "raison": "fait"
-    },
-    "note": 2,
-    "image": "https://img.lemde.fr/2026/12/10/22/0/4096/2048/644/322/60/0/986d5fa_upload-1-5hlyeczczvo7-xft2760-comp-ilm-v0008-1027.jpeg",
-    "image_source": "Le Monde",
-    "importance": "normale",
-    "une": false,
-    "domaine_revu": true,
-    "titre_fr": "« Avengers : Doomsday » réunit une multitude de super-héros pour affronter le Docteur Doom",
-    "en_clair": "Le cinquième film de la saga Avengers voit les personnages des autres films Marvel s'unir pour vaincre le Docteur Doom. Ce blockbuster crépusculaire offre un dernier tour de piste aux X-Men, aux Quatre Fantastiques et aux Avengers.",
-    "titre_court": "Avengers Doomsday réunit les super-héros contre Docteur Doom",
-    "matiere_modele": "culture-divertissement",
-    "coherence": "e0bce4218fbb",
-    "climat_ia": true,
-    "climat": {
-     "sens": "on",
-     "facteur": "avis du modèle",
-     "force": 1,
-     "importance": 24
-    },
-    "theme_v": 3,
-    "theme": "Cinéma et séries",
-    "theme_origine": "modele"
-   },
-   {
-    "id": "kaja-kallas-en-visite-en-israel-demande-que-les-palestiniens",
-    "titre": "Kaja Kallas, en visite en Israël, demande que les Palestiniens « voient la différence sur le terrain » après le départ du gouvernement Nétanyahou",
-    "domaine": "international",
-    "score": 74.7,
-    "medias": [
-     "Euractiv",
-     "Euractiv France",
-     "France 24",
-     "Le Monde",
-     "RFI",
+     "France Info",
      "Toute l'Europe"
     ],
     "liens": [
      {
-      "source": "Le Monde",
-      "url": "https://www.lemonde.fr/international/article/2026/12/15/le-nouveau-gouvernement-d-israel-promet-d-agir-contre-les-violences-des-colons-en-cisjordanie-occupee-un-phenomene-qui-nous-fait-honte-kaja-kallas-attend-des-actes_6821834_3211.html",
-      "titre": "Kaja Kallas, en visite en Israël, demande que les Palestiniens « voient la différence sur le terrain » après le départ du gouvernement Nétanyahou"
+      "source": "France Info",
+      "url": "https://www.franceinfo.fr/internet/intelligence-artificielle/seul-un-etre-humain-pourra-decider-de-licencier-l-union-europeenne-veut-interdire-les-licenciements-decides-par-intelligence-artificielle_8331306.html#xtor=RSS-3-[lestitres]",
+      "titre": "\"Seul un être humain pourra décider de licencier\" : l'Union européenne veut interdire les licenciements décidés par intelligence artificielle"
      },
      {
-      "source": "France 24",
-      "url": "https://www.france24.com/fr/moyen-orient/20261215-kaja-kallas-en-isra%C3%ABl-pour-relancer-les-relations-entre-l-ue-et-le-gouvernement-post-netanyahu",
-      "titre": "Kaja Kallas en Israël pour relancer les relations entre l'UE et le gouvernement post-Netanyahu"
-     },
-     {
-      "source": "Euractiv France",
-      "url": "https://www.rapporteur.com/fr/news/kallas-et-lapid-reparent-les-relations-ue-israel/",
-      "titre": "Kallas et Lapid réparent les relations UE-Israël"
+      "source": "France Info",
+      "url": "https://www.franceinfo.fr/internet/intelligence-artificielle/l-union-europeenne-veut-interdire-aux-employeurs-de-se-reposer-sur-l-ia-pour-licencier-ou-sanctionner-des-salaries_8330487.html#xtor=RSS-3-%5Bmonde%5D",
+      "titre": "L'Union européenne veut interdire aux employeurs de se reposer sur l'IA pour licencier ou sanctionner des salariés"
      }
     ],
     "extraits": [
-     "Le ministre des affaires étrangères israélien, Yaïr Lapid, a promis de mettre fin aux nombreuses violences de colons commises envers les Palestiniens en Cisjordanie occupée, en affirmant que ceux qui les avaient critiqué"
+     "Selon la Commission européenne, qui a dévoilé ce projet mardi, 48 millions de travailleurs dans le monde sont soumis à une gestion par algorithme.",
+     "Ce texte vise à encadrer le \"management algorithmique\", à savoir l'utilisation de l'intelligence artificielle pour gérer les employés au sein des entreprises.",
+     "Quel point commun entre l’accord de libre-échange avec le Mercosur, les sanctions contre la Russie et le règlement européen contre la déforestation ? Aucune de ces décisions n’aurait pu être prise sans le Conseil de l'Un"
     ],
-    "contexte": "Kaja Kallas, chef de la diplomatie européenne, est en visite en Israël le 15 décembre 2026. Elle a demandé que les Palestiniens 'voient la différence sur le terrain' après le départ du gouvernement Netanyahu.",
-    "recent": "2026-12-15T18:38:51+01:00",
-    "date": "2026-12-15",
+    "contexte": "Le 16 décembre 2026, la Commission européenne a dévoilé un projet de texte visant à interdire les licenciements décidés par intelligence artificielle. Selon la Commission, 48 millions de travailleurs dans le monde sont soumis à une gestion par algorithme.",
+    "recent": "2026-12-16T06:13:45+01:00",
+    "date": "2026-12-16",
     "couverture": {
      "etat": "non",
-     "raison": "fait",
-     "ref_ecartee": "Le nouveau chef de la diplomatie israélienne peut-il changer la politique à Gaza ?"
+     "raison": "stock"
     },
-    "note": 4,
-    "image": "https://img.lemde.fr/2026/12/15/241/0/2900/1450/644/322/60/0/7860560_ftp-1-ivhpa8xy44uk-0c57abdc4cd94257809f79c10ac6dbf7-1-b28834ccb9e744cbae48dffa8fc70088.jpg",
-    "image_source": "Le Monde",
-    "importance": "haute",
+    "note": 3,
+    "image": "https://www.franceinfo.fr/pictures/KlLP8uK9B8sOsryLlklyuIGac3A/0x0:5338x3002/432x243/filters:format(jpg)/2026/12/16/6b221d7e5baf4006123312.jpg",
+    "image_source": "France Info",
+    "importance": "normale",
     "une": false,
-    "coherence": "16c9445bd715",
-    "en_clair": "Le ministre des affaires étrangères israélien, Yaïr Lapid, a promis de mettre fin aux nombreuses violences de colons commises envers les Palestiniens en Cisjordanie occupée, en affirmant que ceux qui les avaient…",
+    "coherence": "178c14b64902",
+    "en_clair": "Selon la Commission européenne, qui a dévoilé ce projet mardi, 48 millions de travailleurs dans le monde sont soumis à une gestion par algorithme.",
     "resume_source": true,
     "climat_ia": true,
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
      "force": 2,
-     "importance": 24
-    },
-    "theme_v": 3,
-    "theme": "Proche-Orient",
-    "theme_origine": "modele"
-   },
-   {
-    "id": "guerre-en-ukraine-un-echange-record-de-prisonniers-est-en-co",
-    "titre": "Guerre en Ukraine : un échange record de prisonniers est en cours entre Kiev et Moscou",
-    "domaine": "international",
-    "score": 73.0,
-    "medias": [
-     "20 Minutes",
-     "BBC",
-     "France 24",
-     "France Info",
-     "Japan Times",
-     "L'Express",
-     "La Libre",
-     "Le Devoir",
-     "Le Monde",
-     "New York Times",
-     "RTE",
-     "RTS",
-     "South China Morning Post"
-    ],
-    "liens": [
-     {
-      "source": "Le Monde",
-      "url": "https://www.lemonde.fr/international/article/2026/12/15/en-ukraine-des-familles-attendent-de-retrouver-leurs-proches-a-l-occasion-du-plus-large-echange-de-prisonniers-depuis-le-debut-de-la-guerre-tout-tremble-autour-de-moi-j-ai-meme-oublie-mon-prenom_6821913_3210.html",
-      "titre": "En Ukraine, après quatre ans sans nouvelles, des femmes retrouvent leurs maris lors du plus large échange de prisonniers depuis le début de la guerre : « Tout tremble autour de moi, j’ai même oublié mon prénom »"
-     }
-    ],
-    "extraits": [
-     "Plus de trois mille détenus, Russes et Ukrainiens, doivent être échangés entre mardi 15 et mercredi 16 décembre, dans la région de Tchernihiv, au nord de l’Ukraine. Une partie d’entre eux est arrivée en car, mardi soir,"
-    ],
-    "contexte": "Le 15 décembre 2026, un échange de 3400 prisonniers (1700 de chaque côté) a commencé entre l'Ukraine et la Russie, le plus large depuis le début de la guerre en février 2022.",
-    "recent": "2026-12-16T03:53:46+00:00",
-    "date": "2026-12-16",
-    "couverture": {
-     "etat": "file",
-     "date": null,
-     "titre": "Ukraine-Russie : l'échange record de 3 404 prisonniers peut-il ouvrir la voie à la paix ?"
-    },
-    "note": 4,
-    "image": "https://img.lemde.fr/2026/12/15/713/0/2953/1476/644/322/60/0/89093ef_upload-1-uqusv6mektfb-2026-12-15-heg-ukraine-0275.JPG",
-    "image_source": "Le Monde",
-    "importance": "haute",
-    "une": false,
-    "titre_fr": "Guerre en Ukraine : un échange record de prisonniers est en cours entre Kiev et Moscou",
-    "en_clair": "Plus de trois mille prisonniers russes et ukrainiens sont échangés entre mardi 15 et mercredi 16 décembre. Cet échange, le plus large depuis le début de la guerre, permet à des familles de retrouver leurs proches après des années sans nouvelles.",
-    "titre_court": "Échange record de prisonniers entre Kiev et Moscou",
-    "matiere_modele": "international",
-    "coherence": "18f842fea04b",
-    "doublon_de": "guerre-en-ukraine-kiev-et-moscou-preparent-un-echange-record",
-    "theme_v": 3,
-    "theme": "Ukraine et Russie",
-    "theme_origine": "modele"
-   },
-   {
-    "id": "meloni-says-several-chances-to-speak-with-trump-atmosphere-w",
-    "titre": "Meloni says several chances to speak with Trump, atmosphere was positive",
-    "domaine": "international",
-    "score": 73.0,
-    "medias": [
-     "ANSA",
-     "Al Jazeera",
-     "Dawn",
-     "NDTV",
-     "Straits Times",
-     "The Hindu"
-    ],
-    "liens": [],
-    "extraits": [],
-    "contexte": "",
-    "recent": "2026-12-16T07:33:37+05:30",
-    "date": "2026-12-16",
-    "couverture": {
-     "etat": "non",
-     "raison": "stock"
-    },
-    "note": 2,
-    "importance": "normale",
-    "une": false,
-    "titre_fr": "Meloni dit avoir eu plusieurs occasions de parler avec Trump, l'atmosphère était positive",
-    "en_clair": null,
-    "titre_court": "Meloni dit avoir parlé avec Trump",
-    "matiere_modele": "international",
-    "incoherent": "Aucun des articles proposés ne concerne les échanges entre Giorgia Meloni et Donald Trump.",
-    "theme_v": 3,
-    "theme": "Trump et États-Unis",
-    "theme_origine": "modele"
-   },
-   {
-    "id": "tesla-fsd-l-europe-dit-enfin-oui-la-conduite-assistee-pourra",
-    "titre": "Tesla FSD : l'Europe dit enfin oui, la conduite assistée pourra rouler en France et dans toute l'UE",
-    "domaine": "sciences-environnement",
-    "score": 73.0,
-    "medias": [
-     "20 Minutes",
-     "BBC",
-     "Clubic",
-     "Engadget",
-     "Euronews",
-     "France 24",
-     "France Info",
-     "Gizmodo",
-     "La Libre",
-     "Le Figaro",
-     "Le Monde",
-     "Libération",
-     "Next",
-     "PhonAndroid",
-     "RTBF",
-     "RTE",
-     "Wall Street Journal"
-    ],
-    "liens": [
-     {
-      "source": "Libération",
-      "url": "https://www.liberation.fr/economie/transports/conduite-assistee-les-vingt-sept-ouvrent-la-voie-a-tesla-pour-deployer-sa-technologie-en-france-et-dans-le-reste-de-leurope-20261215_SY4J5GJUP5HUZKZ6JXRU7AC2E4/",
-      "titre": "Conduite assistée : l’UE ouvre la voie à Tesla pour déployer sa technologie en France et dans le reste de l’Europe"
-     },
-     {
-      "source": "Le Monde",
-      "url": "https://www.lemonde.fr/economie/article/2026/12/15/l-ue-autorise-le-systeme-de-conduite-assistee-de-tesla_6821828_3234.html",
-      "titre": "L’UE autorise le système de conduite assistée de Tesla"
-     },
-     {
-      "source": "Le Figaro",
-      "url": "https://www.lefigaro.fr/societes/les-pays-de-l-ue-autorisent-la-conduite-assistee-sur-les-vehicules-tesla-20261215",
-      "titre": "Les pays de l’UE autorisent la conduite assistée sur les véhicules Tesla"
-     }
-    ],
-    "extraits": [
-     "Ce 15 décembre, les Vingt-Sept ont voté en faveur de la généralisation de l’option de la firme américaine qui, même avec des garde-fous, pose des questions de sécurité. La Commission européenne doit encore l’approuver en"
-    ],
-    "contexte": "Le 15 décembre 2026, les Vingt-Sept ont voté en faveur de la généralisation de l'option de conduite assistée de Tesla dans l'UE. La Commission européenne doit encore publier son approbation formelle.",
-    "recent": "2026-12-15T21:06:00+00:00",
-    "date": "2026-12-15",
-    "couverture": {
-     "etat": "non",
-     "raison": "fait",
-     "ref_ecartee": "La percée d'OpenAI sur la théorie de Yang-Mills va-t-elle révolutionner la physique ?"
-    },
-    "note": 4,
-    "importance": "haute",
-    "une": false,
-    "titre_fr": "Tesla FSD : l'Europe dit oui, la conduite assistée pourra rouler en France et dans toute l'UE",
-    "en_clair": "Les Vingt-Sept ont voté en faveur de la généralisation de la technologie de conduite assistée de Tesla en Europe. La Commission européenne doit encore approuver cette décision, qui pose des questions de sécurité malgré des garde-fous.",
-    "titre_court": "L'UE ouvre la voie à la conduite assistée de Tesla",
-    "matiere_modele": "tech-numerique",
-    "coherence": "ed7f1ca8e37d",
-    "climat_ia": true,
-    "climat": {
-     "sens": "on",
-     "facteur": "avis du modèle",
-     "force": 2,
-     "importance": 68
+     "importance": 8
     },
     "theme_v": 3,
     "theme": "Intelligence artificielle",
     "theme_origine": "modele"
    },
    {
-    "id": "noel-nos-idees-de-cadeaux-de-derniere-minute-pour-faire-plai",
-    "titre": "Noël : nos idées de cadeaux de dernière minute pour faire plaisir à ses proches avec élégance et originalité",
-    "domaine": "culture-divertissement",
-    "score": 72.5,
+    "id": "trempe-tes-levres-dans-le-champagne-avant-les-fetes-une-etud",
+    "titre": "\"Trempe tes lèvres dans le champagne !\" : avant les fêtes, une étude alerte de nouveau sur les risques de laisser les enfants goûter de l'alcool",
+    "domaine": "sciences-environnement",
+    "score": 68.3,
     "medias": [
-     "Challenges",
-     "Le Figaro",
-     "Le Monde"
+     "France Info",
+     "Nations unies"
     ],
     "liens": [
      {
-      "source": "Le Monde",
-      "url": "https://www.lemonde.fr/sciences/article/2026/12/10/douze-idees-de-cadeaux-de-noel-scientifiques-a-offrir-ou-a-s-offrir_6820384_1650684.html",
-      "titre": "Douze idées de cadeaux de Noël scientifiques à offrir ou à s’offrir"
-     },
-     {
-      "source": "Le Figaro",
-      "url": "https://www.lefigaro.fr/bons-plans/les-internautes-se-ruent-sur-la-nouvelle-collection-legami-de-noel-idees-cadeau-ou-deco-tout-le-monde-trouve-son-bonheur-20261215",
-      "titre": "Les internautes se ruent sur la nouvelle collection Legami de Noël : idées cadeau ou déco, tout le monde trouve son bonheur"
-     },
-     {
-      "source": "Challenges",
-      "url": "https://www.challenges.fr/luxe/noel-nos-idees-de-cadeaux-de-derniere-minute-pour-faire-plaisir-a-ses-proches-avec-elegance-et-originalite_647572",
-      "titre": "Noël : nos idées de cadeaux de dernière minute pour faire plaisir à ses proches avec élégance et originalité"
+      "source": "France Info",
+      "url": "https://www.franceinfo.fr/sante/drogue-addictions/trempe-tes-levres-dans-le-champagne-avant-les-fetes-une-etude-alerte-de-nouveau-sur-les-risques-de-laisser-les-enfants-gouter-de-l-alcool_8330064.html#xtor=RSS-3-[lestitres]",
+      "titre": "\"Trempe tes lèvres dans le champagne !\" : avant les fêtes, une étude alerte de nouveau sur les risques de laisser les enfants goûter de l'alcool"
      }
     ],
     "extraits": [
-     "Jouer à Marie Curie ou au cryptographe, créer sa propre sphère armillaire, obtenir un pixel de l’espace ou encore fabriquer un microscope : vous devriez trouver votre bonheur dans la liste proposée par les journalistes d",
-     "Chaque année, Legami décore la papeterie et les petits accessoires en véritables objets de collection pleins de bonne humeur. Des éditions limitées hivernales aux décorations moelleuses pour le sapin, cette sélection de",
-     "Noël approche et votre liste de cadeaux n’est pas bouclée ? Il n’est pas trop tard. Voici douze idées faciles à dénicher en boutiques ou en ligne, pour gâter vos proches. Sans stress."
+     "Laisser son enfant goûter de l'alcool pendant les fêtes n'est pas sans risque. Selon une étude américaine, cette pratique favoriserait une consommation d'alcool non autorisée par les parents au cours des années suivantes",
+     "Face à la multiplication des conflits armés, à la montée des discours de haine et aux risques liés à l’intelligence artificielle (IA), la prévention du génocide doit devenir une priorité internationale, a averti un haut"
     ],
     "contexte": "",
-    "recent": "2026-12-15T20:31:00+01:00",
-    "date": "2026-12-15",
+    "recent": "2026-12-16T06:04:18+01:00",
+    "date": "2026-12-16",
     "couverture": {
      "etat": "non",
      "raison": "fait"
     },
     "note": 1,
-    "image": "https://img.lemde.fr/2026/12/07/576/0/4608/2304/644/322/60/0/fbef515_upload-1-am4zclrpgws7-components-in-wingspan-board-game.jpg",
-    "image_source": "Le Monde",
+    "image": "https://www.franceinfo.fr/pictures/p87rx99qYPBqGeWS-qhiHWGoo0w/0x242:4647x2855/432x243/filters:format(jpg)/2026/12/15/6b2140b572a24135645087.jpg",
+    "image_source": "France Info",
     "importance": "normale",
     "une": false,
-    "domaine_revu": true,
-    "titre_fr": "Noël : des idées de cadeaux de dernière minute pour faire plaisir à ses proches",
-    "en_clair": "Plusieurs médias proposent des listes de cadeaux de Noël à dénicher en boutiques ou en ligne. Ces suggestions aident les retardataires à trouver des présents originaux sans stress.",
-    "titre_court": "Idées de cadeaux de Noël de dernière minute",
-    "matiere_modele": "culture-divertissement",
-    "coherence": "3b12d09c9cd1",
+    "coherence": "f79c098b4a15",
+    "en_clair": "Laisser son enfant goûter de l'alcool pendant les fêtes n'est pas sans risque.",
+    "resume_source": true,
     "climat_ia": true,
     "climat": {
-     "sens": "on",
+     "sens": "off",
      "facteur": "avis du modèle",
-     "force": 1,
-     "importance": 12
+     "force": 2,
+     "importance": 8
     },
     "theme_v": 3,
     "theme": "",
     "theme_origine": "modele"
    },
    {
-    "id": "israel-comment-l-attaque-du-7-octobre-imprime-de-sa-marque-l",
-    "titre": "Israël: comment l'attaque du 7-Octobre imprime de sa marque la coalition de Gadi Eisenkot",
-    "domaine": "international",
-    "score": 70.5,
+    "id": "the-u-s-just-approved-galleri-the-first-blood-test-of-its-ki",
+    "titre": "The U.S. just approved Galleri, the first blood test of its kind to screen for multiple cancers",
+    "domaine": "sciences-environnement",
+    "score": 68.3,
     "medias": [
-     "France 24",
-     "Haaretz",
-     "Le Figaro",
-     "Le Monde",
-     "Libération",
-     "RFI",
-     "RTS"
+     "Scientific American",
+     "Straits Times"
     ],
     "liens": [
      {
-      "source": "Le Monde",
-      "url": "https://www.lemonde.fr/international/article/2026/12/14/en-israel-la-gestion-des-otages-au-c-ur-de-la-commission-d-enquete-sur-le-7-octobre_6821617_3210.html",
-      "titre": "En Israël, la gestion des otages au cœur de la commission d’enquête sur le 7-Octobre"
+      "source": "Straits Times",
+      "url": "https://www.straitstimes.com/world/united-states/us-fda-approves-blood-test-that-can-look-for-cancer-in-healthy-people",
+      "titre": "US FDA approves blood test that can look for cancer in healthy people"
      },
      {
-      "source": "Le Monde",
-      "url": "https://www.lemonde.fr/international/video/2026/12/14/israel-un-premier-pas-gadi-eisenkot-approuve-une-commission-d-enquete-independante-sur-le-7-octobre_6821559_3210.html",
-      "titre": "Israël : « Un premier pas », Gadi Eisenkot approuve une commission d’enquête indépendante sur le 7-Octobre"
-     },
-     {
-      "source": "Le Monde",
-      "url": "https://www.lemonde.fr/guerre-au-proche-orient/article/2026/12/14/israel-le-nouveau-gouvernement-approuve-une-commission-d-enquete-independante-sur-le-7-octobre_6821550_6325529.html",
-      "titre": "Israël : le nouveau gouvernement approuve l’établissement d’une commission d’enquête indépendante sur le 7-Octobre"
+      "source": "Scientific American",
+      "url": "https://www.scientificamerican.com/article/the-u-s-just-approved-galleri-the-first-blood-test-of-its-kind-to-screen-for-multiple-cancers/",
+      "titre": "The U.S. just approved Galleri, the first blood test of its kind to screen for multiple cancers"
      }
     ],
     "extraits": [
-     "Attendue depuis trois ans par les familles, l’enquête d’Etat ne concerne pas seulement les failles sécuritaires qui ont permis au Hamas de lancer son attaque sur le territoire hébreu. Elle devrait aussi jeter une lumière",
-     "Lors de son premier conseil des ministres, le nouveau premier ministre israélien a annoncé « mettre en place une commission d’enquête d’Etat indépendante et professionnelle » pour faire la lumière sur les défaillances sé",
-     "La décision a été prise lors du premier conseil des ministres du gouvernement du nouveau premier ministre, Gadi Eisenkot, qui avait fait de cette commission d’enquête l’une de ses promesses de campagne."
+     "It is the first blood test for many cancers in healthy adults aged 50 and over.",
+     "The test, Galleri, screens for dozens of forms of cancer, including many that have no other routine assay"
     ],
-    "contexte": "Le 14 décembre 2026, le nouveau Premier ministre israélien Gadi Eisenkot a approuvé la mise en place d'une commission d'enquête d'État indépendante sur l'attaque du 7-Octobre 2023, qui a fait environ 1200 morts en Israël.",
-    "recent": "2026-12-15T18:27:38+02:00",
-    "date": "2026-12-15",
+    "contexte": "Le 16 décembre 2026, la FDA américaine a approuvé le test Galleri, développé par Grail, qui détecte des fragments d'ADN tumoral dans le sang pour dépister plusieurs dizaines de cancers, dont certains sans test de routine. Le test coûte 800 dollars.",
+    "recent": "2026-12-16T12:14:00+08:00",
+    "date": "2026-12-16",
     "couverture": {
      "etat": "non",
-     "raison": "fait"
+     "raison": "theme"
     },
-    "note": 4,
-    "image": "https://img.lemde.fr/2025/11/01/443/0/5318/2659/644/322/60/0/f0775ee_ftp-import-images-1-hmwo1fn355ro-5328440-01-06.jpg",
-    "image_source": "Le Monde",
-    "importance": "haute",
-    "une": false,
-    "titre_fr": "Israël : le nouveau gouvernement approuve une commission d'enquête indépendante sur le 7-Octobre",
-    "en_clair": "Le nouveau gouvernement israélien a approuvé la mise en place d'une commission d'enquête d'État indépendante sur l'attaque du 7-Octobre. Cette enquête, attendue par les familles, doit faire la lumière sur les défaillances sécuritaires et la gestion des otages.",
-    "titre_court": "Israël approuve une commission d'enquête sur le 7-Octobre",
-    "matiere_modele": "international",
-    "coherence": "8b88524fe7b1",
-    "doublon_de": "israel-le-nouveau-premier-ministre-eisenkot-approuve-une-com",
+    "note": 3,
+    "titre_fr": "Les États-Unis approuvent Galleri, le premier test sanguin de dépistage de plusieurs cancers",
+    "theme": "",
+    "theme_origine": "modele",
     "theme_v": 3,
-    "theme": "Proche-Orient",
-    "theme_origine": "modele"
+    "image": "https://cdn.arstechnica.net/wp-content/uploads/2019/08/GettyImages-129376388-1152x648.jpg",
+    "image_source": "Ars Technica",
+    "importance": "normale",
+    "une": false,
+    "en_clair": "L'agence américaine du médicament a approuvé Galleri, le premier test sanguin capable de dépister plusieurs formes de cancer chez les adultes en bonne santé âgés de 50 ans et plus. Ce test permet de détecter des cancers qui n'ont pas d'autre examen de routine.",
+    "titre_court": "Premier test sanguin approuvé pour dépister plusieurs cancers",
+    "matiere_modele": "sciences-environnement",
+    "coherence": "91085826869c",
+    "climat_ia": true,
+    "climat": {
+     "sens": "on",
+     "facteur": "avis du modèle",
+     "force": 3,
+     "importance": 8
+    }
    },
    {
-    "id": "as-trump-disrupts-the-world-order-china-sees-its-chance",
-    "titre": "As Trump disrupts the world order, China sees its chance",
+    "id": "china-sees-its-chance-as-trump-disrupts-the-world-order",
+    "titre": "China sees its chance as Trump disrupts the world order",
     "domaine": "international",
     "score": 68.3,
     "medias": [
@@ -1068,7 +1469,7 @@
      {
       "source": "ABC Australie",
       "url": "https://www.abc.net.au/news/2026-12-16/stark-contrasts-emerge-among-trump-xi-at-g20-summit/107506056",
-      "titre": "As Trump disrupts the world order, China sees its chance"
+      "titre": "China sees its chance as Trump disrupts the world order"
      }
     ],
     "extraits": [
@@ -1087,11 +1488,11 @@
     "image_source": "ABC Australie",
     "importance": "normale",
     "une": false,
-    "titre_fr": "Alors que Trump perturbe l'ordre mondial, la Chine voit sa chance",
-    "en_clair": "La réunion du G20 révèle les différences marquées entre les visions de Donald Trump et de Xi Jinping pour l'avenir. La fragmentation de l'ordre mondial dominé par les États-Unis pourrait ouvrir la voie à une influence accrue de la Chine.",
-    "titre_court": "La Chine voit sa chance alors que Trump perturbe l'ordre mondial",
+    "titre_fr": "La Chine voit son opportunité alors que Trump perturbe l'ordre mondial",
+    "en_clair": "La Chine voit une opportunité alors que les actions du président américain Donald Trump fragmentent l'ordre mondial établi après la guerre. Cette situation soulève des questions sur l'émergence d'un futur ordre mondial dominé par la Chine.",
+    "titre_court": "La Chine profite des perturbations de l'ordre mondial",
     "matiere_modele": "international",
-    "coherence": "4d92c196fa00",
+    "coherence": "2ef1aef6c40e",
     "climat_ia": true,
     "climat": {
      "sens": "off",
@@ -1133,23 +1534,23 @@
     "note": 1,
     "image": "https://www.japantimes.co.jp/japantimes/uploads/images/2026/12/16/thumbs/400x400/579405.jpg",
     "image_source": "Japan Times",
+    "titre_fr": "Un investisseur acquitté pour avoir traité des dirigeants de Mercari d'incompétents",
+    "theme": "",
+    "theme_origine": "modele",
+    "theme_v": 3,
     "importance": "normale",
     "une": false,
-    "titre_fr": "Un investisseur acquitté après avoir traité des responsables de Mercari d'incompétents",
-    "en_clair": "Un investisseur a été acquitté des accusations d'insulte après avoir qualifié des responsables de la plateforme Mercari d'incompétents sur X. Le juge a estimé que ses commentaires ne dépassaient pas le cadre d'une critique légitime.",
-    "titre_court": "Investisseur acquitté pour avoir insulté des responsables de Mercari",
-    "matiere_modele": "economie-entreprises",
-    "coherence": "caa1ec9857d5",
+    "en_clair": "Un investisseur a été acquitté de poursuites pour insulte après avoir qualifié des dirigeants de la plateforme Mercari d'incompétents sur le réseau social X. Le juge a estimé que ses propos relevaient d'un commentaire légitime et non d'une insulte.",
+    "titre_court": "Investisseur acquitté pour insulte en ligne",
+    "matiere_modele": "tech-numerique",
+    "coherence": "dddc21f9a8c7",
     "climat_ia": true,
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
      "force": 1,
      "importance": 8
-    },
-    "theme_v": 3,
-    "theme": "",
-    "theme_origine": "modele"
+    }
    },
    {
     "id": "as-xi-and-trump-meet-again-china-exports-to-the-world-are-up",
@@ -1179,78 +1580,25 @@
      "raison": "fait"
     },
     "note": 4,
-    "importance": "haute",
-    "une": false,
-    "titre_fr": "Xi et Trump se rencontrent à nouveau, les exportations chinoises augmentent de 30 %",
-    "en_clair": "Les présidents américain et chinois doivent se rencontrer en marge du G20, alors que les exportations chinoises ont augmenté de 30 %. Cette rencontre intervient dans un contexte de tensions commerciales et de rivalité technologique.",
-    "titre_court": "Xi et Trump se rencontrent, les exportations chinoises augmentent",
-    "matiere_modele": "international",
-    "coherence": "fdb3f6ea662f",
-    "climat_ia": true,
-    "climat": {
-     "sens": "off",
-     "facteur": "avis du modèle",
-     "force": 1,
-     "importance": 8
-    },
-    "theme_v": 3,
+    "titre_fr": "Les exportations chinoises augmentent de 30 % alors que Xi et Trump se rencontrent",
     "theme": "Asie",
     "theme_origine": "modele",
+    "theme_v": 3,
     "image": "https://asiatimes.com/wp-content/uploads/2026/12/file-20261213-62-w8z8h0-copy-e1797348276964.jpg",
-    "image_source": "Asia Times"
-   },
-   {
-    "id": "fossil-found-in-taiwan-could-be-world-s-oldest-saltwater-cro",
-    "titre": "Fossil found in Taiwan could be world's oldest saltwater crocodile",
-    "domaine": "sciences-environnement",
-    "score": 68.3,
-    "medias": [
-     "ABC Australie",
-     "New Scientist"
-    ],
-    "liens": [
-     {
-      "source": "New Scientist",
-      "url": "https://www.newscientist.com/article/2604577-worlds-oldest-saltwater-crocodile-fossil-found-in-taiwan/?utm_campaign=RSS|NSNS&utm_content=home&utm_medium=RSS&utm_source=NSNS",
-      "titre": "World’s oldest saltwater crocodile fossil found in Taiwan"
-     },
-     {
-      "source": "ABC Australie",
-      "url": "https://www.abc.net.au/news/science/2026-12-16/suspected-saltwater-crocodile-fossil-found-in-taiwan/107497034",
-      "titre": "Fossil found in Taiwan could be world's oldest saltwater crocodile"
-     }
-    ],
-    "extraits": [
-     "A fragment of jawbone matching modern saltwater crocodiles pushes back the known history of the species to more than 400,000 years ago and extends its range to the north",
-     "A fossilised lower jaw bone, suspected to be from a saltwater crocodile, is estimated to be between 800,000 and 400,000 years old."
-    ],
-    "contexte": "",
-    "recent": "2026-12-16T00:08:56+00:00",
-    "date": "2026-12-16",
-    "couverture": {
-     "etat": "non",
-     "raison": "fait"
-    },
-    "note": 1,
-    "image": "https://www.newscientist.com/wp-content/uploads/2026/12/SEI_324213717.jpg",
-    "image_source": "New Scientist",
-    "importance": "normale",
+    "image_source": "Asia Times",
+    "importance": "haute",
     "une": false,
-    "titre_fr": "Un fossile découvert à Taïwan pourrait être le plus vieux crocodile d'eau salée au monde",
-    "en_clair": "Un fragment de mâchoire inférieure fossile, estimé entre 800 000 et 400 000 ans, a été découvert à Taïwan. Cette découverte repousse l'histoire connue de l'espèce et étend son aire de répartition vers le nord.",
-    "titre_court": "Fossile de crocodile d'eau salée découvert à Taïwan",
-    "matiere_modele": "sciences-environnement",
-    "coherence": "adc3a656e027",
+    "en_clair": "Les exportations de la Chine vers le monde ont augmenté de 30 %, alors que les présidents Xi Jinping et Donald Trump se rencontrent au G20. Cette hausse intervient dans un contexte de tensions commerciales.",
+    "titre_court": "Exportations chinoises en hausse de 30 %",
+    "matiere_modele": "international",
+    "coherence": "20b958423dee",
     "climat_ia": true,
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
-     "force": 1,
+     "force": 2,
      "importance": 8
-    },
-    "theme_v": 3,
-    "theme": "",
-    "theme_origine": "modele"
+    }
    },
    {
     "id": "naked-mole-rats-can-breathe-through-their-skin",
@@ -1287,12 +1635,15 @@
     "note": 1,
     "image": "https://www.newscientist.com/wp-content/uploads/2026/12/SEI_324208296.jpg",
     "image_source": "New Scientist",
+    "titre_fr": "Les rats-taupes nus peuvent respirer à travers leur peau",
+    "titre_court": "Les rats-taupes nus respirent par la peau",
+    "en_clair": "Des expériences en laboratoire montrent que les rats-taupes nus peuvent réaliser jusqu'à un cinquième de leur respiration à travers leur peau ridée. Cette capacité, rare chez les mammifères, interroge sur les adaptations physiologiques de cette espèce.",
+    "matiere_modele": "sciences-environnement",
+    "theme_origine": "modele",
+    "theme": "",
+    "theme_v": 3,
     "importance": "normale",
     "une": false,
-    "titre_fr": "Les rats-taupes nus peuvent respirer à travers leur peau",
-    "en_clair": "Des expériences en laboratoire montrent que les rats-taupes nus peuvent réaliser jusqu'à un cinquième de leur respiration à travers leur peau ridée. Cette capacité, rare chez les mammifères, interroge sur les adaptations physiologiques de cette espèce.",
-    "titre_court": "Les rats-taupes nus respirent par la peau",
-    "matiere_modele": "sciences-environnement",
     "coherence": "8ec9c28d5db4",
     "climat_ia": true,
     "climat": {
@@ -1300,63 +1651,11 @@
      "facteur": "avis du modèle",
      "force": 1,
      "importance": 8
-    },
-    "theme_v": 3,
-    "theme": "",
-    "theme_origine": "modele"
+    }
    },
    {
-    "id": "state-of-the-nl-east-best-move-biggest-need-who-s-on-the-ris",
-    "titre": "State of the NL East: Best move, biggest need, who's on the rise and more",
-    "domaine": "sport",
-    "score": 68.3,
-    "medias": [
-     "ESPN",
-     "Nature"
-    ],
-    "liens": [
-     {
-      "source": "ESPN",
-      "url": "https://www.espn.com/mlb/story/_/id/50753616/nl-east-state-mets-phillies-braves-marlins-nationals",
-      "titre": "State of the NL East: Best move, biggest need, who's on the rise and more"
-     }
-    ],
-    "extraits": [
-     "Our weeklong state-of-the-division series continues with a division full of up-and-coming stars -- including the reigning champions.",
-     "To kick off our weeklong state of the division series, we break down MLB's most star-studded division."
-    ],
-    "contexte": "",
-    "recent": "2026-12-15T17:18:50-05:00",
-    "date": "2026-12-15",
-    "couverture": {
-     "etat": "non",
-     "raison": "fait"
-    },
-    "note": 1,
-    "importance": "normale",
-    "une": false,
-    "titre_fr": "La série sur l'état des divisions de la MLB se poursuit avec la NL East",
-    "domaine_revu": true,
-    "en_clair": "Une série d'articles sur l'état des divisions de la MLB se poursuit avec la NL East, une division pleine de jeunes stars, dont les champions en titre.",
-    "titre_court": "Série sur l'état de la NL East",
-    "matiere_modele": "sport",
-    "coherence": "f3dec4886358",
-    "climat_ia": true,
-    "climat": {
-     "sens": "on",
-     "facteur": "avis du modèle",
-     "force": 1,
-     "importance": 8
-    },
-    "theme_v": 3,
-    "theme": "Autres sports",
-    "theme_origine": "modele",
-    "image": "https://a.espncdn.com/combiner/i?img=%2Fphoto%2F2026%2F1211%2Fr1758761_1296x729_16%2D9.jpg",
-    "image_source": "ESPN"
-   },
-   {
-    "id": "l-agence-spatiale-europeenne-met-le-cap-sur-le-vol-spatial-h",
-    "titre": "L’Agence spatiale européenne met le cap sur le vol spatial habité autonome",
+    "id": "soucieuse-de-combler-son-retard-l-europe-avance-dans-son-pro",
+    "titre": "Soucieuse de combler son retard, l'Europe avance dans son projet de vols spatiaux habités",
     "domaine": "sciences-environnement",
     "score": 68.3,
     "medias": [
@@ -1365,37 +1664,29 @@
     ],
     "liens": [
      {
-      "source": "Le Monde",
-      "url": "https://www.lemonde.fr/sciences/article/2026/12/15/l-agence-spatiale-europeenne-met-le-cap-sur-le-vol-spatial-habite-autonome_6821898_1650684.html",
-      "titre": "L’Agence spatiale européenne met le cap sur le vol spatial habité autonome"
-     },
-     {
-      "source": "Google News",
-      "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxOU1Q4YzJNOTA2Y2ZCUTdfNnY2S0xsdm9CU1ZyMlNCU3Y3MGJtOElpZTlXS0N6U3NOWFUtVUMxc1ZCTUh3dEhqaENwUkZGTDdBcUs5eUQyWHpOX05UREFtUTltaEdIRklzandCVXN4TXdWQzZsS0t3VUR0YUo0ZFRPajhYdmtDSDA4V2VSZDFBQWRKYzVwS1NRVVR6UXAyejU0OGZ3VGdmY0RRR3hPUjcxaWxhVFZYSHFFQXVLc2VYdW5HZkxJX0VKeUI1WGlmenFWQ0o0NFFOQ1l6bXlPd29j?oc=5",
-      "titre": "L’Agence spatiale européenne met le cap sur le vol spatial habité autonome"
+      "source": "RTS (Suisse)",
+      "url": "https://www.rts.ch/info/monde/2026/article/espace-l-europe-lance-son-projet-de-vols-habites-29448981.html?rts_source=rss_t",
+      "titre": "Soucieuse de combler son retard, l'Europe avance dans son projet de vols spatiaux habités"
      }
     ],
     "extraits": [
-     "Réunis à Rome, mardi 15 décembre, les Etats membres de l’ESA ont approuvé le lancement immédiat de travaux préparatoires pour que l’agence fasse voler elle-même ses astronautes. La décision finale interviendra à la fin d"
+     "Les Européens ont débloqué mardi à Rome une première enveloppe pour leur futur programme de vol habité, dans un contexte marqué par la fin annoncée des moyens américains actuels de transport spatial et les incertitudes g"
     ],
-    "contexte": "Le 15 décembre 2026, à Rome, les États membres de l'ESA ont approuvé le lancement immédiat de travaux préparatoires pour un vol spatial habité autonome. Une première enveloppe a été débloquée.",
+    "contexte": "",
     "recent": "2026-12-15T20:33:46+00:00",
     "date": "2026-12-15",
     "couverture": {
-     "etat": "prevu",
-     "date": "2026-12-18",
-     "titre": "Vol spatial habité autonome : l'Europe va-t-elle enfin envoyer ses astronautes ?"
+     "etat": "non",
+     "raison": "fait"
     },
-    "note": 4,
-    "image": "https://img.lemde.fr/2026/12/15/553/0/8024/4012/644/322/60/0/38f9dcc_upload-1-esiylpaebmk1-afp-20261124-d8ft4qd-v1-highres-franceoverseasspacesatelliteamazonleo.jpg",
-    "image_source": "Le Monde",
-    "importance": "haute",
+    "note": 3,
+    "importance": "normale",
     "une": false,
-    "titre_fr": "L'Agence spatiale européenne met le cap sur le vol spatial habité autonome",
-    "en_clair": "Les États membres de l'ESA ont approuvé le lancement immédiat de travaux préparatoires pour que l'agence fasse voler elle-même ses astronautes. La décision finale sera prise à la fin de l'année, marquant une étape vers l'autonomie spatiale européenne.",
-    "titre_court": "L'ESA lance des travaux pour un vol spatial habité autonome",
+    "titre_fr": "L'Europe avance dans son projet de vols spatiaux habités pour combler son retard",
+    "en_clair": "Les Européens ont débloqué une première enveloppe pour leur futur programme de vol habité. Ce projet intervient alors que les moyens américains actuels de transport spatial touchent à leur fin.",
+    "titre_court": "Europe avance sur les vols habités",
     "matiere_modele": "sciences-environnement",
-    "coherence": "bf0b09e263a2",
+    "coherence": "c952b025e8a6",
     "climat_ia": true,
     "climat": {
      "sens": "on",
@@ -1405,7 +1696,9 @@
     },
     "theme_v": 3,
     "theme": "Espace et astronomie",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "image": "https://img.rts.ch/articles/2026/image/d0e1ccae-29449574.image?w=1200&h=630",
+    "image_source": "RTS (Suisse)"
    },
    {
     "id": "le-film-espagnol-la-bola-negra-pre-selectionne-aux-oscars-20",
@@ -1442,14 +1735,65 @@
     "note": 2,
     "image": "https://media.jacobin.com/images/2026/12/309355233223.png",
     "image_source": "Jacobin",
+    "titre_fr": "Le film espagnol « La bola negra » pré-sélectionné aux Oscars 2027 dans cinq catégories",
+    "titre_court": "« La bola negra » pré-sélectionné aux Oscars",
+    "en_clair": "Le film espagnol « La bola negra » a été pré-sélectionné aux Oscars 2027 dans cinq catégories. Cette sélection montre l'ambition du film, présenté comme « le Titanic gay », de séduire un large public.",
+    "matiere_modele": "culture-divertissement",
+    "theme": "Cinéma et séries",
+    "theme_origine": "modele",
+    "domaine_revu": true,
     "importance": "normale",
     "une": false,
-    "domaine_revu": true,
-    "titre_fr": "Le film espagnol « La bola negra » pré-sélectionné aux Oscars 2027 dans cinq catégories",
-    "en_clair": "Le film espagnol « La bola negra » a été pré-sélectionné aux Oscars 2027 dans cinq catégories. Cette sélection montre l'ambition du film, présenté comme « le Titanic gay », de séduire un large public.",
-    "titre_court": "« La bola negra » pré-sélectionné aux Oscars",
-    "matiere_modele": "culture-divertissement",
     "coherence": "93eac1427210",
+    "climat_ia": true,
+    "climat": {
+     "sens": "on",
+     "facteur": "avis du modèle",
+     "force": 1,
+     "importance": 8
+    }
+   },
+   {
+    "id": "il-y-a-2-6-millions-d-annees-ils-depe-aient-un-elephant-gean",
+    "titre": "Il y a 2,6 millions d’années, ils dépeçaient un éléphant géant : les chercheurs ont reconstitué la plus ancienne scène de boucherie d’éléphant connue",
+    "domaine": "sciences-environnement",
+    "score": 68.3,
+    "medias": [
+     "Futura Sciences",
+     "Scientific American"
+    ],
+    "liens": [
+     {
+      "source": "Futura Sciences",
+      "url": "https://www.futura-sciences.com/sciences/actualites/prehistoire-il-y-26-millions-annees-ils-depecaient-elephant-geant-chercheurs-ont-reconstitue-plus-ancienne-scene-boucherie-elephant-connue-140192/#xtor%3DRSS-8",
+      "titre": "Il y a 2,6 millions d’années, ils dépeçaient un éléphant géant : les chercheurs ont reconstitué la plus ancienne scène de boucherie d’éléphant connue"
+     },
+     {
+      "source": "Google News",
+      "url": "https://news.google.com/rss/articles/CBMipAJBVV95cUxONXhrZEozNVdXWXB3Q1JraHJsZE9WR3VBQnc0YXpxQkN2ZFlOd0NTQlc5MVhWSG5fT3NEckl0UmkyOHNjUDhqQmhRcXdzcGtpSTN4cW8zTzJxd1JJdzMzZUpaaVBfTURxUEJxdUs5bmJyWTM2MjhhdXJncWpmQ0lNbzJsc3ZYc3lDeGRYXzE5Q2ozRy1qRGZsQVN5dHliWU9CVWt2UEw1dGJKTndCTURoQ2VLdTh3Z1ZESElJSW9VSVBNMGw5aGNpT19GSWI4QVQxUUhQRDBFQks5YWl3VDVodDlnaTU5MkRVcG1IcU1QaFpkcUh0ZTZ4ampoRUNoYUt5a3NzRnY4YWljOVUwOGNaZ0ZyT04zSG5vb2ZXUHZlVmxVel9E?oc=5",
+      "titre": "Il y a 2,6 millions d’années, ils dépeçaient un éléphant géant : les chercheurs ont reconstitué la plus ancienne scène de boucherie d’éléphant connue"
+     }
+    ],
+    "extraits": [
+     "Des outils en pierre, des os géants portant des traces de découpe… En Éthiopie, des chercheurs ont fait une découverte exceptionnelle qui révèle comment nos très lointains ancêtres exploitaient déjà les grands animaux, i"
+    ],
+    "contexte": "",
+    "recent": "2026-12-15T12:38:22+01:00",
+    "date": "2026-12-15",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait"
+    },
+    "note": 1,
+    "image": "https://cdn8.futura-sciences.com/buildsv6/images/wide1920/5/1/f/51f2a8869b_50264814_australopitheque-bipede.jpg",
+    "image_source": "Futura Sciences",
+    "importance": "normale",
+    "une": false,
+    "titre_fr": "Des chercheurs reconstituent la plus ancienne scène de boucherie d'éléphant connue",
+    "en_clair": "Des chercheurs ont découvert en Éthiopie des outils en pierre et des os d'éléphant géant portant des traces de découpe, datant de 2,6 millions d'années. Cette découverte révèle comment nos très lointains ancêtres exploitaient déjà les grands animaux.",
+    "titre_court": "Plus ancienne boucherie d'éléphant reconstituée",
+    "matiere_modele": "sciences-environnement",
+    "coherence": "db799bbb0ad1",
     "climat_ia": true,
     "climat": {
      "sens": "on",
@@ -1458,51 +1802,8 @@
      "importance": 8
     },
     "theme_v": 3,
-    "theme": "Cinéma et séries",
+    "theme": "",
     "theme_origine": "modele"
-   },
-   {
-    "id": "g20-summit-updates-industry-bodies-cheer-substantial-conclus",
-    "titre": "G20 summit updates: Industry bodies cheer 'substantial conclusion' of interim agreement",
-    "domaine": "international",
-    "score": 68.3,
-    "medias": [
-     "The Diplomat",
-     "The Hindu"
-    ],
-    "liens": [
-     {
-      "source": "The Hindu",
-      "url": "https://www.thehindu.com/news/international/pm-modi-donald-trump-g20-leaders-summit-meet-miami/article71815376.ece",
-      "titre": "G20 summit updates: Industry bodies cheer 'substantial conclusion' of interim agreement"
-     }
-    ],
-    "extraits": [
-     "Industry bodies in India and the U.S. welcomed the announcement of a \"substantial conclusion\" of an Interim Bilateral Trade Agreement, saying it would give exporters certainty",
-     "The signing marks an apparent end to 18 months of sometimes thorny negotiations, although Hanoi's final tariff rate has yet to be determined."
-    ],
-    "contexte": "Le 16 décembre 2026, au G20 de Miami, les États-Unis ont annoncé une « conclusion substantielle » d'un accord commercial intérimaire avec l'Inde, visant 500 milliards de dollars d'échanges d'ici 2030.",
-    "recent": "2026-12-15T23:12:29+05:30",
-    "date": "2026-12-15",
-    "couverture": {
-     "etat": "non",
-     "raison": "fait",
-     "ref_ecartee": "Accords commerciaux USA-Vietnam et Inde : le G20 peut-il sceller la fin de la guerre tarifaire ?"
-    },
-    "note": 4,
-    "importance": "haute",
-    "une": false,
-    "titre_fr": "Accord commercial intérimaire entre l'Inde et les États-Unis salué par les industriels",
-    "en_clair": "Les organisations patronales indiennes et américaines ont salué la conclusion substantielle d'un accord commercial bilatéral intérimaire. Cet accord vise à donner de la certitude aux exportateurs des deux pays.",
-    "titre_court": "Accord Inde-États-Unis salué par les industriels",
-    "matiere_modele": "economie-entreprises",
-    "coherence": "626c2c5d266e",
-    "doublon_de": "why-india-s-new-us-trade-deal-is-sparking-warnings-of-a-one-",
-    "theme_v": 3,
-    "theme": "Asie",
-    "theme_origine": "modele",
-    "image": "https://th-i.thgim.com/public/incoming/38io4q/article71816342.ece/alternates/LANDSCAPE_1200/2026-12-15T001530Z_598011734_RC2X7PA77NN5_RTRMADP_3_G20-SUMMIT.JPG",
-    "image_source": "The Hindu"
    },
    {
     "id": "india-canada-relations-can-new-agreements-put-past-tensions-",
@@ -1539,22 +1840,81 @@
     "note": 3,
     "image": "https://th-i.thgim.com/public/incoming/mrh21y/article71817679.ece/alternates/LANDSCAPE_1200/Trinamool%20Congress%20ECI.png",
     "image_source": "The Hindu",
+    "titre_fr": "L'Inde et le Canada signent des accords pour une relance diplomatique majeure",
+    "titre_court": "Inde et Canada signent des accords de relance",
+    "en_clair": "L'Inde et le Canada ont signé plusieurs accords couvrant le commerce, la défense et l'énergie, marquant une relance diplomatique. L'opinion publique canadienne reste toutefois sceptique quant à un rapprochement durable.",
+    "matiere_modele": "international",
+    "theme": "Asie",
+    "theme_origine": "modele",
     "importance": "normale",
     "une": false,
-    "titre_fr": "L'Inde et le Canada signent des accords pour une relance diplomatique majeure",
-    "en_clair": "L'Inde et le Canada ont signé plusieurs accords couvrant le commerce, la défense et l'énergie, marquant une relance diplomatique. L'opinion publique canadienne reste toutefois sceptique quant à un rapprochement durable.",
-    "titre_court": "Inde et Canada signent des accords de relance",
-    "matiere_modele": "international",
     "coherence": "5adea93394b4",
     "climat_ia": true,
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
-     "force": 2,
+     "force": 1,
      "importance": 8
+    }
+   },
+   {
+    "id": "man-faces-29-counts-of-manslaughter-over-2010-new-zealand-mi",
+    "titre": "Man faces 29 counts of manslaughter over 2010 New Zealand mining disaster",
+    "domaine": "international",
+    "score": 66.7,
+    "medias": [
+     "ABC Australie",
+     "Al Jazeera",
+     "BBC",
+     "Channel NewsAsia"
+    ],
+    "liens": [
+     {
+      "source": "BBC",
+      "url": "https://www.bbc.co.uk/news/articles/ckx27depy2p6o?at_medium=RSS&at_campaign=rss",
+      "titre": "New Zealand lays manslaughter charges over Pike River mine disaster"
+     },
+     {
+      "source": "Al Jazeera",
+      "url": "https://www.aljazeera.com/news/2026/12/16/man-faces-29-manslaughter-charges-over-2010-new-zealand-mine-disaster?traffic_source=rss",
+      "titre": "Man faces 29 manslaughter charges over 2010 New Zealand mine disaster"
+     },
+     {
+      "source": "Channel NewsAsia (Singapour)",
+      "url": "https://www.channelnewsasia.com/world/2010-new-zealand-pike-river-mine-disaster-manslaughter-charges-6719511",
+      "titre": "Man faces 29 counts of manslaughter over 2010 New Zealand mining disaster"
+     }
+    ],
+    "extraits": [
+     "Police say a man has been arrested overseas and is awaiting extradition to face 29 manslaughter charges.",
+     "Police seek extradition of unnamed suspect arrested abroad on Tuesday."
+    ],
+    "contexte": "",
+    "recent": "2026-12-16T06:00:47+00:00",
+    "date": "2026-12-16",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait"
+    },
+    "note": 1,
+    "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/d0d2/live/af340450-f8ef-11f1-8a7e-61ae51f7b93a.png",
+    "image_source": "BBC",
+    "importance": "normale",
+    "une": false,
+    "titre_fr": "Un homme inculpé pour 29 homicides involontaires après la catastrophe minière de 2010 en Nouvelle-Zélande",
+    "en_clair": "Un homme a été arrêté à l'étranger et fait face à 29 chefs d'homicide involontaire pour la catastrophe de la mine Pike River en 2010. Il attend son extradition vers la Nouvelle-Zélande.",
+    "titre_court": "Inculpation pour la catastrophe minière de 2010",
+    "matiere_modele": "international",
+    "coherence": "e284ea4e6b1a",
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "force": 2,
+     "importance": 16
     },
     "theme_v": 3,
-    "theme": "Asie",
+    "theme": "",
     "theme_origine": "modele"
    },
    {
@@ -1600,9 +1960,12 @@
     "note": 2,
     "image": "https://static01.nyt.com/images/2026/03/23/multimedia/15met-laguardia-atc/15met-laguardia-atc-mediumSquareAt3X.jpg",
     "image_source": "New York Times",
+    "titre_fr": "Deux contrôleurs de LaGuardia ont été licenciés pour être partis tôt le soir où un jet a heurté un camion, selon une note",
+    "theme": "",
+    "theme_origine": "modele",
+    "theme_v": 3,
     "importance": "normale",
     "une": false,
-    "titre_fr": "Deux contrôleurs de LaGuardia ont été licenciés pour être partis tôt le soir où un jet a heurté un camion, selon une note",
     "coherence": "8bc003635a49",
     "climat_ia": true,
     "climat": {
@@ -1610,161 +1973,161 @@
      "facteur": "avis du modèle",
      "force": 2,
      "importance": 16
-    },
-    "theme_v": 3,
-    "theme": "",
-    "theme_origine": "modele"
+    }
    },
    {
-    "id": "new-german-far-right-state-premier-unveils-plans-for-remigra",
-    "titre": "New German far-right state premier unveils plans for ‘remigration’ office",
+    "id": "zelenskyy-says-he-is-ready-to-step-down-if-russia-stops-the-",
+    "titre": "Zelenskyy says he is ready to step down if Russia stops the war",
     "domaine": "international",
-    "score": 66.7,
+    "score": 66.3,
     "medias": [
-     "BBC",
-     "Deutsche Welle",
+     "Channel NewsAsia",
+     "Hindustan Times",
      "Japan Times",
-     "The Hindu"
+     "Korea Times",
+     "Straits Times"
     ],
     "liens": [
-     {
-      "source": "BBC World",
-      "url": "https://www.bbc.co.uk/news/articles/c64gn10x8v3go?at_medium=RSS&at_campaign=rss",
-      "titre": "AfD premier plans office to organise 'remigration' from eastern German state"
-     },
-     {
-      "source": "Deutsche Welle",
-      "url": "https://www.dw.com/en/saxony-anhalt-afd-premier-to-establish-remigration-office/live-80226710?maca=en-rss-en-all-1573-rdf",
-      "titre": "Saxony-Anhalt: AfD premier to establish 'remigration office'"
-     },
      {
       "source": "Japan Times",
-      "url": "https://www.japantimes.co.jp/news/2026/12/16/world/german-premier-remigration-office/",
-      "titre": "New German far-right state premier unveils plans for ‘remigration’ office"
-     }
-    ],
-    "extraits": [
-     "Ulrich Siegmund announces a string of policies including the highly contentious migrant plan in first speech as Saxony-Anhalt leader.",
-     "Ulrich Siegmund, the first state premier from the far-right AfD, has presented his government's agenda in Saxony-Anhalt. DW followed events in Magdeburg as they unfolded.",
-     "Under a 10-point program, Ulrich Siegmund promised to deport people with no legal right to remain in Germany \"from the first minute.\""
-    ],
-    "contexte": "Le 16 décembre 2026, Ulrich Siegmund, premier ministre-président d'un Land allemand issu de l'AfD (Saxe-Anhalt), a présenté son programme en 10 points, incluant la création d'un 'bureau de coordination pour la remigration' et des expulsions dès le premier…",
-    "recent": "2026-12-16T10:35:00+09:00",
-    "date": "2026-12-16",
-    "couverture": {
-     "etat": "traite",
-     "date": "2026-12-15",
-     "titre": "Saxe-Anhalt : l'extrême droite peut-elle gouverner d'autres régions allemandes d'ici 2029 ?"
-    },
-    "note": 4,
-    "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/71bf/live/c873c620-f887-11f1-9640-53a78e398cb4.jpg",
-    "image_source": "BBC World",
-    "importance": "haute",
-    "une": false,
-    "titre_fr": "Le nouveau dirigeant d'un Land allemand d'extrême droite annonce un bureau pour la « remigration »",
-    "en_clair": "Ulrich Siegmund, premier dirigeant d'un Land issu de l'extrême droite allemande, a annoncé la création d'un bureau chargé d'organiser la « remigration ». Ce projet prévoit d'expulser dès le premier jour les personnes sans droit de séjour.",
-    "titre_court": "Un dirigeant d'extrême droite allemand crée un bureau de « remigration »",
-    "matiere_modele": "international",
-    "coherence": "5c6593e16d30",
-    "doublon_de": "german-far-right-state-leader-to-establish-remigration-offic",
-    "theme_v": 3,
-    "theme": "Extrême droite en Europe",
-    "theme_origine": "modele"
-   },
-   {
-    "id": "thc-drinks-are-everywhere-and-about-to-become-illegal-here-s",
-    "titre": "THC drinks are everywhere—and about to become illegal. Here’s what to know",
-    "domaine": "sciences-environnement",
-    "score": 65.8,
-    "medias": [
-     "ESPN",
-     "Scientific American"
-    ],
-    "liens": [
-     {
-      "source": "Scientific American",
-      "url": "https://www.scientificamerican.com/article/thc-drinks-are-everywhere-and-about-to-become-illegal-heres-what-to-know/",
-      "titre": "THC drinks are everywhere—and about to become illegal. Here’s what to know"
-     }
-    ],
-    "extraits": [
-     "Experts say we need more research and regulation of these beverages, but the drinks are here to stay"
-    ],
-    "contexte": "",
-    "recent": "2026-12-15T19:09:07-05:00",
-    "date": "2026-12-16",
-    "couverture": {
-     "etat": "non",
-     "raison": "fait"
-    },
-    "note": 1,
-    "importance": "normale",
-    "une": false,
-    "titre_fr": "Les boissons au THC, en pleine expansion, s'apprêtent à devenir illégales",
-    "en_clair": "Les boissons contenant du THC, très répandues, s'apprêtent à devenir illégales. Les experts appellent à davantage de recherche et de régulation, mais estiment que ces boissons sont là pour durer.",
-    "titre_court": "Les boissons au THC bientôt interdites",
-    "matiere_modele": "sciences-environnement",
-    "coherence": "acc44286cd46",
-    "climat_ia": true,
-    "climat": {
-     "sens": "off",
-     "facteur": "avis du modèle",
-     "force": 1,
-     "importance": 8
-    },
-    "theme_v": 3,
-    "theme": "",
-    "theme_origine": "modele",
-    "image": "https://static.scientificamerican.com/dam/asset/2e5d24c0-708f-4a30-a9e9-ec6544a31ca1/thc-beverages.jpg?m=1796918333.927&w=1200",
-    "image_source": "Scientific American"
-   },
-   {
-    "id": "the-u-s-just-approved-galleri-the-first-blood-test-of-its-ki",
-    "titre": "The U.S. just approved Galleri, the first blood test of its kind to screen for multiple cancers",
-    "domaine": "sciences-environnement",
-    "score": 65.8,
-    "medias": [
-     "Ars Technica",
-     "Scientific American"
-    ],
-    "liens": [
-     {
-      "source": "Scientific American",
-      "url": "https://www.scientificamerican.com/article/the-u-s-just-approved-galleri-the-first-blood-test-of-its-kind-to-screen-for-multiple-cancers/",
-      "titre": "The U.S. just approved Galleri, the first blood test of its kind to screen for multiple cancers"
+      "url": "https://www.japantimes.co.jp/news/2026/12/16/world/politics/zelenskyy-step-down-russia-war/",
+      "titre": "Zelenskyy says he is ready to step down if Russia stops the war"
      },
      {
-      "source": "Ars Technica",
-      "url": "https://arstechnica.com/health/2026/12/fda-approves-unproven-blood-test-for-multiple-cancers-experts-wary/",
-      "titre": "FDA approves unproven blood test for multiple cancers; experts wary"
+      "source": "Straits Times",
+      "url": "https://www.straitstimes.com/world/europe/ukraines-zelensky-ready-to-step-down-if-russia-stops-the-war",
+      "titre": "Ukraine’s Zelensky ready to step down if Russia stops the war"
+     },
+     {
+      "source": "Korea Times",
+      "url": "https://www.koreatimes.co.kr/world/20261216/zelenskyy-says-he-is-ready-to-step-down-if-russia-stops-the-war?utm_source=rss",
+      "titre": "Zelenskyy says he is ready to step down if Russia stops the war"
      }
     ],
     "extraits": [
-     "The test, Galleri, screens for dozens of forms of cancer, including many that have no other routine assay",
-     "The $800 test raises concerns about scary false positives and dangerous false negatives."
+     "The Ukrainian president accused ⁠Russia's leader of sending \"crazy messages\" about his government's legitimacy as a distraction to avoid peace talks.",
+     "Zelensky said Russian leader Vladimir Putin was trying to avoid peace talks.",
+     "KYIV — Ukrainian President Volodymyr Zelenskyy said on Tuesday he would be willing to step down and not seek re-election if it would help end the war with Russia, but accused Kremlin leader Vladimir Putin of raising ques"
     ],
-    "contexte": "Le 16 décembre 2026, la FDA américaine a approuvé le test Galleri, développé par Grail, qui détecte des fragments d'ADN tumoral dans le sang pour dépister plusieurs dizaines de cancers, dont certains sans test de routine. Le test coûte 800 dollars.",
-    "recent": "2026-12-15T23:33:33+00:00",
+    "contexte": "Le 16 décembre 2026, le président ukrainien Volodymyr Zelensky a déclaré être prêt à démissionner et à ne pas se représenter si cela pouvait mettre fin à la guerre avec la Russie.",
+    "recent": "2026-12-16T05:57:03+00:00",
     "date": "2026-12-16",
     "couverture": {
-     "etat": "non",
-     "raison": "theme"
+     "etat": "prevu",
+     "date": "2026-12-21",
+     "titre": "Zelensky prêt à démissionner si la Russie arrête la guerre : un tournant ou un piège diplomatique ?"
     },
-    "note": 3,
-    "image": "https://cdn.arstechnica.net/wp-content/uploads/2019/08/GettyImages-129376388-1152x648.jpg",
-    "image_source": "Ars Technica",
-    "importance": "normale",
+    "note": 4,
+    "image": "https://www.japantimes.co.jp/japantimes/uploads/images/2026/12/16/thumbs/400x400/579346.jpg",
+    "image_source": "Japan Times",
+    "importance": "haute",
     "une": false,
-    "titre_fr": "Les États-Unis approuvent Galleri, le premier test sanguin de dépistage de plusieurs cancers",
-    "en_clair": "Les États-Unis ont approuvé Galleri, le premier test sanguin capable de dépister plusieurs formes de cancer. Ce test à 800 dollars suscite des inquiétudes quant aux faux positifs et aux faux négatifs.",
-    "titre_court": "Les États-Unis approuvent le test sanguin Galleri",
-    "matiere_modele": "sciences-environnement",
-    "coherence": "02a28440bef0",
+    "titre_fr": "Zelensky se dit prêt à quitter le pouvoir si la Russie arrête la guerre",
+    "en_clair": "Le président ukrainien Volodymyr Zelensky a déclaré qu'il serait prêt à démissionner et à ne pas se représenter si cela permettait de mettre fin à la guerre avec la Russie. Il accuse le président russe de chercher à éviter des négociations de paix.",
+    "titre_court": "Zelensky prêt à démissionner pour la paix",
+    "matiere_modele": "international",
+    "coherence": "2a471700b5b7",
     "climat_ia": true,
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
      "force": 1,
+     "importance": 20
+    },
+    "theme_v": 3,
+    "theme": "Ukraine et Russie",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "proposition-de-loi-visant-a-garantir-l-information-et-la-pro",
+    "titre": "Proposition de loi visant à garantir l'information et la protection effective des victimes de violences sexistes et sexuelles lors de la libération de leur agresseur",
+    "domaine": "politique-institutions",
+    "score": 65.8,
+    "medias": [
+     "Slate.fr",
+     "Vie-publique"
+    ],
+    "liens": [
+     {
+      "source": "Vie-publique",
+      "url": "https://www.vie-publique.fr/loi/303206-violences-sexuelles-information-victimes-liberation-proposition-de-loi?egn-publisher=dila_vp&egn-name=informer_rss_lois",
+      "titre": "Proposition de loi visant à garantir l'information et la protection effective des victimes de violences sexistes et sexuelles lors de la libération de leur agresseur"
+     }
+    ],
+    "extraits": [
+     "Après avoir dénoncé une célébrité pour violences sexuelles, sexistes ou conjugales, la médiatisation et le traitement de la plainte d'une victime peut devenir un vrai chemin de croix. Nous avons échangé avec deux d'entre",
+     "La proposition de loi impose à la justice d'informer les victimes de violences sexuelles et sexistes de la libération de l'auteur condamné ou mis en cause. Le dispositif du téléphone grave danger (TGD) est élargi afin de"
+    ],
+    "contexte": "Une proposition de loi a été déposée pour imposer à la justice d'informer les victimes de violences sexuelles et sexistes de la libération de l'auteur condamné ou mis en cause.",
+    "recent": "2026-12-16T06:55:04+01:00",
+    "date": "2026-12-16",
+    "couverture": {
+     "etat": "non",
+     "raison": "stock"
+    },
+    "note": 3,
+    "importance": "normale",
+    "une": false,
+    "titre_fr": "Une proposition de loi vise à mieux informer et protéger les victimes de violences sexuelles lors de la libération de leur agresseur",
+    "en_clair": "Une proposition de loi impose à la justice d'informer les victimes de violences sexuelles et sexistes de la libération de l'auteur condamné. Le dispositif du téléphone grave danger est également élargi pour renforcer leur protection.",
+    "titre_court": "Proposition de loi pour protéger les victimes de violences sexuelles",
+    "matiere_modele": "politique-institutions",
+    "coherence": "958dc60b1d1a",
+    "climat_ia": true,
+    "climat": {
+     "sens": "on",
+     "facteur": "avis du modèle",
+     "force": 2,
+     "importance": 8
+    },
+    "theme_v": 3,
+    "theme": "",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "bollore-s-est-juste-servi-de-la-structure-pour-se-faire-mous",
+    "titre": "«Bolloré s’est juste servi de la structure pour se faire mousser» : derrière la gifle de Michel Bosio, l’abandon d’un projet ferroviaire en Afrique",
+    "domaine": "international",
+    "score": 65.8,
+    "medias": [
+     "Arrêt sur images",
+     "Libération"
+    ],
+    "liens": [
+     {
+      "source": "Libération",
+      "url": "https://www.liberation.fr/societe/police-justice/bollore-sest-juste-servi-de-la-structure-pour-se-faire-mousser-derriere-la-gifle-de-michel-bosio-labandon-dun-projet-ferroviaire-en-afrique-20261216_SXANTJ5YGVDZZKOWNWTCWCHI5Y/",
+      "titre": "«Bolloré s’est juste servi de la structure pour se faire mousser» : derrière la gifle de Michel Bosio, l’abandon d’un projet ferroviaire en Afrique"
+     },
+     {
+      "source": "Arrêt sur images",
+      "url": "https://www.arretsurimages.net/emissions/le-7-8-la-matinale-dasi/7-8-9-decembre-bollore-en-afrique-derriere-la-gifle",
+      "titre": "Le 7/8 du 9 décembre. Bolloré en Afrique : derrière la gifle..."
+     }
+    ],
+    "extraits": [
+     "L’entrepreneur qui a giflé le patron de Vivendi à l’ouverture de son procès était l’ardent promoteur d’une boucle de chemin de fer de 2 700 km sur le continent africain au début des années 2000. Rencontré par «Libération"
+    ],
+    "contexte": "",
+    "recent": "2026-12-16T05:09:00+00:00",
+    "date": "2026-12-16",
+    "couverture": {
+     "etat": "non",
+     "raison": "stock"
+    },
+    "note": 2,
+    "importance": "normale",
+    "une": false,
+    "titre_fr": "L'homme qui a giflé Vincent Bolloré défendait un projet ferroviaire abandonné",
+    "en_clair": "L'entrepreneur qui a giflé Vincent Bolloré à l'ouverture de son procès était un ardent promoteur d'une boucle de chemin de fer en Afrique au début des années 2000. Ce geste met en lumière les tensions autour de projets économiques abandonnés sur le continent.",
+    "titre_court": "Gifle contre Bolloré : le projet ferroviaire oublié",
+    "matiere_modele": "economie-entreprises",
+    "coherence": "a5088cabe485",
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "force": 2,
      "importance": 8
     },
     "theme_v": 3,
@@ -1806,23 +2169,22 @@
     "note": 3,
     "image": "https://gizmodo.com/app/uploads/2026/01/FMTpills-1280x853.jpg",
     "image_source": "Gizmodo",
+    "titre_fr": "Une start-up d'IA affirme que des centaines d'articles scientifiques ont utilisé des générateurs de nombres aléatoires",
+    "titre_court": "Une start-up d'IA détecte des données fabriquées dans des articles",
+    "en_clair": "Une start-up d'intelligence artificielle affirme avoir repéré des centaines d'articles scientifiques dont les données ont été générées par des générateurs de nombres aléatoires. Cette découverte touche des revues prestigieuses et un prix Nobel.",
+    "matiere_modele": "sciences-environnement",
+    "theme": "Intelligence artificielle",
+    "theme_origine": "modele",
     "importance": "normale",
     "une": false,
-    "titre_fr": "Une start-up d'IA affirme que des centaines d'articles scientifiques ont utilisé des générateurs de nombres aléatoires",
-    "en_clair": "Une start-up d'intelligence artificielle affirme avoir repéré des centaines d'articles scientifiques dont les données ont été générées par des générateurs de nombres aléatoires. Cette découverte touche des revues prestigieuses et un prix Nobel.",
-    "titre_court": "Une start-up d'IA détecte des données fabriquées dans des articles",
-    "matiere_modele": "sciences-environnement",
     "coherence": "010fedf40ffc",
     "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
-     "force": 2,
+     "force": 3,
      "importance": 8
-    },
-    "theme_v": 3,
-    "theme": "Intelligence artificielle",
-    "theme_origine": "modele"
+    }
    },
    {
     "id": "pour-renforcer-les-capacites-de-calcul-souveraines-en-europe",
@@ -1852,13 +2214,16 @@
      "raison": "stock"
     },
     "note": 3,
+    "titre_fr": "Mistral annonce un financement de 229 millions d'euros pour son centre de calcul en Essonne",
+    "theme": "Intelligence artificielle",
+    "theme_origine": "modele",
+    "theme_v": 3,
     "importance": "normale",
     "une": false,
-    "titre_fr": "Mistral annonce un financement de 229 millions d'euros pour son centre de calcul en Essonne",
-    "en_clair": "Mistral a annoncé un financement de 229 millions d'euros pour son centre de calcul dans l'Essonne, soutenu par l'État français via Bpifrance. Ce projet vise à renforcer les capacités de calcul souveraines en Europe.",
+    "en_clair": "La start-up Mistral a annoncé un financement de 229 millions d'euros pour son centre de données en Essonne, soutenu par l'État français via Bpifrance. Ce projet vise à renforcer les capacités de calcul souveraines en Europe.",
     "titre_court": "Mistral obtient 229 millions pour son centre de calcul",
     "matiere_modele": "tech-numerique",
-    "coherence": "77138a713046",
+    "coherence": "92ca1d4cf907",
     "climat_ia": true,
     "climat": {
      "sens": "on",
@@ -1866,9 +2231,6 @@
      "force": 2,
      "importance": 8
     },
-    "theme_v": 3,
-    "theme": "Intelligence artificielle",
-    "theme_origine": "modele",
     "image": "https://io-fsly-bfmtv.cdn.nextradiotv.com/KPhkfWQdTr8zeyowAASBK-kRFPo=/0x105:2048x1257/2048x0/images/Mistral-AI-2323305.jpg",
     "image_source": "BFM"
    },
@@ -1907,6 +2269,8 @@
     "note": 3,
     "image": "https://img.lemde.fr/2026/12/01/500/0/6000/3000/644/322/60/0/d67bf43_ftp-1-6gaumd2q7imp-2026-12-01t145449z-2022924119-rc22zoa96ork-rtrmadp-3-france-politics-media.JPG",
     "image_source": "Le Monde",
+    "theme": "Télévision",
+    "theme_origine": "modele",
     "importance": "normale",
     "une": false,
     "coherence": "9633f8c45c5e",
@@ -1919,60 +2283,119 @@
      "force": 2,
      "importance": 8
     },
-    "theme": "Télévision",
-    "theme_origine": "mots-cles"
+    "theme_v": 3
    },
    {
-    "id": "the-chinese-military-has-developed-an-insatiable-appetite-fo",
-    "titre": "The Chinese Military Has Developed an Insatiable Appetite for Nvidia Chips",
-    "domaine": "international",
+    "id": "mackenzie-scott-donates-1bn-to-feeding-america-her-biggest-d",
+    "titre": "MacKenzie Scott donates $1bn to Feeding America; her biggest disclosed gift yet",
+    "domaine": "economie-entreprises",
     "score": 64.2,
     "medias": [
-     "Deutsche Welle",
-     "TechCrunch",
-     "The Hindu",
-     "Wall Street Journal"
+     "Hacker News",
+     "Korea Times",
+     "New York Times",
+     "Times of India"
     ],
     "liens": [
      {
-      "source": "Deutsche Welle",
-      "url": "https://www.dw.com/en/can-the-us-stop-nvidia-s-ai-chips-reaching-china/a-80187471?maca=en-rss-en-all-1573-rdf",
-      "titre": "Can the US stop Nvidia's AI chips reaching China?"
+      "source": "New York Times",
+      "url": "https://www.nytimes.com/2026/12/15/us/feeding-america-mackenzie-scott-donation.html",
+      "titre": "MacKenzie Scott Gives Record $1 Billion to Feeding America"
      },
      {
-      "source": "The Hindu",
-      "url": "https://www.thehindu.com/news/international/chinese-executive-resigns-from-lettall-days-after-us-nvidia-chip-indictment/article71819017.ece",
-      "titre": "Chinese executive resigns from Lettall days after U.S. Nvidia-chip indictment"
+      "source": "Hacker News",
+      "url": "https://abcnews.com/GMA/News/mackenzie-scott-donates-1b-feeding-america/story?id=138954756",
+      "titre": "MacKenzie Scott donates $1B to Feeding America"
      },
      {
-      "source": "TechCrunch",
-      "url": "https://techcrunch.com/2026/12/15/nvidia-reportedly-pauses-ai-chip-shipments-to-china/",
-      "titre": "Nvidia reportedly pauses AI chip shipments to China"
+      "source": "Korea Times",
+      "url": "https://www.koreatimes.co.kr/world/20261216/mackenzie-scott-donates-1-bil-to-feeding-america-her-largest-publicly-disclosed-gift?utm_source=rss",
+      "titre": "MacKenzie Scott donates $1 bil. to Feeding America, her largest publicly disclosed gift"
      }
     ],
     "extraits": [
-     "How do Nvidia's advanced AI chips reach China despite US export controls? DW examines supply chain weaknesses, chip smuggling and Washington's efforts to restrict remote access.",
-     "Megaspeed is at the ⁠centre of a chip-smuggling scandal that led to the resignation of Nvidia CEO Jensen Huang last month before he was reinstated",
-     "Nvidia is pausing shipments of several AI chips to China, even though it is technically permitted to sell these chips under current U.S. export-control laws."
+     "The philanthropist’s gift is the largest donation ever received by the hunger relief and food rescue organization, which is seeing rising demand for food assistance.",
+     "Article URL: https://abcnews.com/GMA/News/mackenzie-scott-donates-1b-feeding-america/story?id=138954756 Comments URL: https://news.ycombinator.com/item?id=50914597 Points: 72 # Comments: 38",
+     "NEW YORK — Feeding America, the largest domestic network of hunger-relief groups in the United States, announced Tuesday a $1 billion gift from billionaire philanthropist MacKenzie Scott. The grant is the biggest donatio"
     ],
-    "contexte": "Le 16 décembre 2026, le Wall Street Journal rapporte que l'armée chinoise a développé un appétit insatiable pour les puces Nvidia, utilisées pour les robots, le ciblage et l'IA, malgré les restrictions américaines.",
-    "recent": "2026-12-16T02:00:00+00:00",
+    "contexte": "",
+    "recent": "2026-12-16T05:57:03+00:00",
     "date": "2026-12-16",
     "couverture": {
-     "etat": "file",
-     "date": null,
-     "titre": "Les puces Nvidia vers la Chine : le contrôle américain peut-il tenir ?"
+     "etat": "non",
+     "raison": "stock"
+    },
+    "note": 2,
+    "image": "https://static01.nyt.com/images/2026/12/15/multimedia/15xp-donation-vhwj/15xp-donation-vhwj-mediumSquareAt3X.jpg",
+    "image_source": "New York Times",
+    "importance": "normale",
+    "une": false,
+    "titre_fr": "MacKenzie Scott fait don d'un milliard de dollars à Feeding America, son plus gros don public",
+    "en_clair": "La philanthrope MacKenzie Scott a fait don d'un milliard de dollars à l'organisation Feeding America, le plus gros don jamais reçu par cette association de lutte contre la faim. Ce don intervient alors que la demande d'aide alimentaire augmente aux États-Unis.",
+    "titre_court": "MacKenzie Scott donne un milliard à Feeding America",
+    "matiere_modele": "international",
+    "coherence": "79bcc7c1587b",
+    "climat_ia": true,
+    "climat": {
+     "sens": "on",
+     "facteur": "avis du modèle",
+     "force": 2,
+     "importance": 16
+    },
+    "theme_v": 3,
+    "theme": "Trump et États-Unis",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "meta-launches-muse-ai-agent-in-india-days-after-booting-riva",
+    "titre": "Meta launches Muse AI agent in India, days after booting rival agents off WhatsApp",
+    "domaine": "sciences-environnement",
+    "score": 64.2,
+    "medias": [
+     "Channel NewsAsia",
+     "Euractiv",
+     "Investing.com",
+     "TechCrunch"
+    ],
+    "liens": [
+     {
+      "source": "Investing.com",
+      "url": "https://www.investing.com/news/stock-market-news/meta-launches-muse-ai-agent-in-india-days-after-booting-rival-agents-off-whatsapp-5088938",
+      "titre": "Meta launches Muse AI agent in India, days after booting rival agents off WhatsApp"
+     },
+     {
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/12/15/meta-brings-muse-to-india-after-forcing-instinct-off-whatsapp/",
+      "titre": "Meta brings Muse to India after forcing Instinct off WhatsApp"
+     },
+     {
+      "source": "Euractiv",
+      "url": "https://www.rapporteur.com/news/uk-orders-meta-to-allow-rival-ai-agents-on-whatsapp/",
+      "titre": "UK orders Meta to allow rival AI agents on WhatsApp"
+     }
+    ],
+    "extraits": [
+     "Muse app will be available only on iOS in India at launch",
+     "Use of interim power to stop Meta blocking rivals follows similar action in the EU"
+    ],
+    "contexte": "Le 16 décembre 2026, Meta a lancé son agent IA Muse en Inde, disponible uniquement sur iOS. Quelques jours plus tôt, Meta avait forcé l'agent rival Instinct hors de WhatsApp.",
+    "recent": "2026-12-16T05:42:26+00:00",
+    "date": "2026-12-16",
+    "couverture": {
+     "etat": "prevu",
+     "date": "2026-12-18",
+     "titre": "Meta lance Muse en Inde : les agents IA vont-ils dominer les messageries ?"
     },
     "note": 4,
-    "image": "https://th-i.thgim.com/public/incoming/9p5j11/article71819270.ece/alternates/LANDSCAPE_1200/iStock-1412721464.jpg",
-    "image_source": "The Hindu",
+    "image": "https://content-media.investing.com/trkd-images/LYNXNPEMBF0F6_L.jpg",
+    "image_source": "Investing.com",
     "importance": "haute",
     "une": false,
-    "titre_fr": "L'armée chinoise développe un appétit insatiable pour les puces Nvidia",
-    "en_clair": "L'armée chinoise développe un appétit insatiable pour les puces Nvidia, malgré les contrôles américains à l'exportation. Nvidia a suspendu ses livraisons de certaines puces d'IA vers la Chine, même celles techniquement autorisées.",
-    "titre_court": "L'armée chinoise convoite les puces Nvidia",
-    "matiere_modele": "international",
-    "coherence": "a0eebf393e12",
+    "titre_fr": "Meta lance son assistant Muse en Inde après avoir bloqué des rivaux sur WhatsApp",
+    "en_clair": "Meta a lancé son agent d'intelligence artificielle Muse en Inde, uniquement sur iOS. Le Royaume-Uni a ordonné à Meta de laisser des agents rivaux sur WhatsApp, après une action similaire dans l'UE.",
+    "titre_court": "Meta lance Muse en Inde sur WhatsApp",
+    "matiere_modele": "tech-numerique",
+    "coherence": "8e9bc7383b07",
     "climat_ia": true,
     "climat": {
      "sens": "off",
@@ -1981,94 +2404,63 @@
      "importance": 16
     },
     "theme_v": 3,
-    "theme": "Asie",
+    "theme": "Intelligence artificielle",
     "theme_origine": "modele"
    },
    {
-    "id": "israel-le-nouveau-premier-ministre-n-est-pas-un-homme-de-pai",
-    "titre": "Israël : le nouveau Premier ministre n’est pas un homme de paix",
-    "domaine": "international",
-    "score": 63.0,
+    "id": "comment-marvel-nous-prend-en-otage-depuis-avengers-endgame",
+    "titre": "Comment Marvel nous prend en otage depuis Avengers Endgame",
+    "domaine": "culture-divertissement",
+    "score": 64.2,
     "medias": [
-     "Euractiv France",
-     "IRIS",
-     "Le Monde"
+     "BBC",
+     "Journal du Geek",
+     "Numerama",
+     "The Hollywood Reporter"
     ],
     "liens": [
      {
-      "source": "Le Monde",
-      "url": "https://www.lemonde.fr/international/article/2026/12/14/en-israel-yair-golan-le-nouveau-ministre-de-la-securite-nationale-face-au-lourd-heritage-securitaire-de-l-extreme-droite_6821583_3210.html",
-      "titre": "En Israël, Yaïr Golan, le nouveau ministre de la sécurité nationale, face au lourd héritage sécuritaire de l’extrême droite"
+      "source": "Numerama",
+      "url": "https://www.numerama.com/pop-culture/2402539-on-a-vu-avengers-doomsday-le-meilleur-marvel-depuis-endgame-est-quand-meme-un-desastre-critique-sans-spoilers.html",
+      "titre": "On a vu Avengers Doomsday : le meilleur Marvel depuis Endgame est quand même un désastre (critique sans spoilers)"
      },
      {
-      "source": "IRIS",
-      "url": "https://www.iris-france.org/israel-le-nouveau-premier-ministre-nest-pas-un-homme-de-paix/",
-      "titre": "Israël : le nouveau Premier ministre n’est pas un homme de paix"
+      "source": "BBC News",
+      "url": "https://www.bbc.co.uk/news/articles/cvkg5k91lj10o?at_medium=RSS&at_campaign=rss",
+      "titre": "Doomsday for Doomsday: Critics pan Marvel's Avengers reunion"
      }
     ],
     "extraits": [
-     "Le chef de file de la gauche sioniste hérite d’un appareil profondément torpillé par quatre années de tutelle d’Itamar Ben Gvir, son antipode idéologique. L’ancien général entend dépolitiser l’institution et restaurer la",
-     "Après plusieurs semaines de tractations secrètes, de débauchages et de reniements multiples, Gadi Eisenkot a été intronisé Premier ministre de l’État d’Israël le 10 décembre 2026, par 58 voix de députés pour, 50 contre."
+     "Comme le laissaient présager les bandes-annonces et les commentaires des uns et des autres, Avengers: Doomsday est un immense naufrage. Il est la preuve ultime que le Marvel Cinematic Universe n'a jamais su rebondir aprè",
+     "Critics have questioned if Marvel's multiverse crossover blockbuster is the worst ever film from the franchise."
     ],
-    "contexte": "Le 10 décembre 2026, Gadi Eisenkot a été intronisé Premier ministre d'Israël par 58 voix de députés, après plusieurs semaines de tractations.",
-    "recent": "2026-12-14T16:00:07+01:00",
+    "contexte": "",
+    "recent": "2026-12-16T04:54:22+00:00",
     "date": "2026-12-16",
     "couverture": {
      "etat": "non",
-     "raison": "fait",
-     "ref_ecartee": "Le nouveau chef de la diplomatie israélienne peut-il changer la politique à Gaza ?"
+     "raison": "fait"
     },
-    "note": 4,
-    "image": "https://img.lemde.fr/2026/12/13/14/0/5500/2750/644/322/60/0/e6c2bfc_ftp-1-flngvlsaxotu-2026-12-13t124149z-732191723-rc207pax2mkn-rtrmadp-3-israel-politics.JPG",
-    "image_source": "Le Monde",
-    "importance": "haute",
-    "une": false,
-    "titre_fr": "Israël : Gadi Eisenkot devient Premier ministre, Yaïr Golan nommé ministre de la Sécurité nationale",
-    "en_clair": "Gadi Eisenkot a été intronisé Premier ministre d'Israël le 10 décembre 2026, tandis que Yaïr Golan devient ministre de la Sécurité nationale. Ce dernier hérite d'un appareil sécuritaire affaibli par quatre années de tutelle d'Itamar Ben Gvir.",
-    "titre_court": "Eisenkot Premier ministre, Golan à la Sécurité",
-    "matiere_modele": "politique-institutions",
-    "coherence": "a895cd3a9c4f",
-    "climat_ia": true,
-    "climat": {
-     "sens": "off",
-     "facteur": "avis du modèle",
-     "force": 1,
-     "importance": 12
-    },
-    "theme_v": 3,
-    "theme": "Proche-Orient",
-    "theme_origine": "modele"
-   },
-   {
-    "id": "en-direct-g20-de-miami-intelligence-artificielle-guerre-en-ukraine-soupcons-de-c",
-    "titre": "EN DIRECT, G20 de Miami : intelligence artificielle, guerre en Ukraine, soupçons de corruption… Donald Trump balaie de nombreux sujets lors de sa conférence de presse de clôture",
-    "domaine": "international",
-    "score": 0.0,
-    "medias": [],
-    "liens": [],
-    "recent": "",
-    "date": "2026-12-16",
-    "couverture": {
-     "etat": "traite",
-     "date": "2026-11-09",
-     "titre": "Ukraine : la guerre des raffineries peut-elle faire basculer le conflit ?"
-    },
+    "note": 2,
+    "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/9831/live/634ec630-f8fc-11f1-8195-9b194497d3ab.jpg",
+    "image_source": "BBC News",
     "importance": "normale",
     "une": false,
-    "titre_fr": "Donald Trump aborde de nombreux sujets lors de sa conférence de presse de clôture du G20 de Miami",
-    "en_clair": "Lors de sa conférence de presse de clôture du G20 de Miami, Donald Trump a évoqué l'intelligence artificielle, la guerre en Ukraine et des soupçons de corruption. Cette intervention couvre un large éventail de thèmes internationaux.",
-    "titre_court": "Trump aborde de nombreux sujets au G20 de Miami",
-    "matiere_modele": "international",
-    "coherence": "a55fb7f47c18",
+    "domaine_revu": true,
+    "titre_fr": "Avengers Doomsday : un désastre pour la critique, pire film Marvel ?",
+    "en_clair": "Le nouveau film Avengers Doomsday est jugé comme un immense naufrage par les critiques, certains le qualifiant de pire film de la franchise. Cet échec confirme que le Marvel Cinematic Universe peine à retrouver son élan depuis Avengers Endgame.",
+    "titre_court": "Avengers Doomsday critiqué comme un désastre",
+    "matiere_modele": "culture-divertissement",
+    "coherence": "07998afe2014",
     "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
-     "force": 1,
-     "importance": 0
+     "force": 3,
+     "importance": 16
     },
     "theme_v": 3,
-    "theme": "Trump et États-Unis",
+    "theme": "Cinéma et séries",
     "theme_origine": "modele"
    },
    {
@@ -2085,17 +2477,16 @@
      "date": "2026-12-14",
      "titre": "Israël : Netanyahu peut-il renverser Eisenkot ?"
     },
+    "titre_fr": "Israël : avec Gadi Eisenkot, la fin de l'ère Nétanyahou",
+    "titre_court": "Avec Eisenkot, fin de l'ère Nétanyahou",
+    "en_clair": "Un titre de presse évoque la fin de l'ère de Benjamin Nétanyahou en Israël avec la figure de Gadi Eisenkot.",
+    "matiere_modele": "politique-institutions",
+    "theme": "Proche-Orient",
+    "theme_origine": "modele",
+    "doublon_de": "israel-le-nouveau-premier-ministre-n-est-pas-un-homme-de-pai",
     "importance": "normale",
     "une": false,
-    "titre_fr": "Israël : avec Gadi Eisenkot, la fin de l'ère Nétanyahou",
-    "en_clair": "Un titre de presse évoque la fin de l'ère de Benjamin Nétanyahou en Israël avec la figure de Gadi Eisenkot.",
-    "titre_court": "Avec Eisenkot, fin de l'ère Nétanyahou",
-    "matiere_modele": "politique-institutions",
-    "coherence": "89eb43caf062",
-    "doublon_de": "israel-le-nouveau-premier-ministre-n-est-pas-un-homme-de-pai",
-    "theme_v": 3,
-    "theme": "Proche-Orient",
-    "theme_origine": "modele"
+    "coherence": "89eb43caf062"
    }
   ],
   "2026-12-15": [
@@ -2148,7 +2539,7 @@
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
-     "force": 3,
+     "force": 2,
      "importance": 28
     },
     "theme_v": 3,
@@ -2211,7 +2602,7 @@
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
-     "force": 3,
+     "force": 2,
      "importance": 28
     },
     "theme_v": 3,
@@ -2420,7 +2811,7 @@
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
-     "force": 2,
+     "force": 1,
      "importance": 20
     },
     "theme_v": 3,
@@ -2888,7 +3279,7 @@
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
-     "force": 2,
+     "force": 1,
      "importance": 16
     },
     "climat_ia": true
@@ -3099,7 +3490,7 @@
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
-     "force": 2,
+     "force": 1,
      "importance": 12
     },
     "theme_v": 3,
@@ -3271,7 +3662,7 @@
     "titre_fr": "Le nouveau dirigeant d'un Land allemand d'extrême droite annonce un bureau pour la « remigration »",
     "en_clair": "Ulrich Siegmund, premier dirigeant d'un Land issu de l'extrême droite allemande, a annoncé la création d'un bureau chargé d'organiser la « remigration ». Ce projet prévoit d'expulser dès le premier jour les personnes sans droit de séjour.",
     "matiere_modele": "politique-institutions",
-    "coherence": "dc7a5f470f3a",
+    "coherence": "8dd9720c8552",
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
@@ -3307,6 +3698,7 @@
      "New York Times",
      "RTE",
      "RTS",
+     "Radio-Canada",
      "South China Morning Post",
      "Straits Times",
      "The Guardian"
@@ -3327,7 +3719,7 @@
      "Moscou a annoncé, mardi après-midi, un premier échange de 500 prisonniers de guerre avec Kiev. L’opération, qui a lieu jusqu’à mercredi en Biélorussie, doit permettre la libération de 3 404 prisonniers, soit 1 702 de cha"
     ],
     "contexte": "Moscou a annoncé mardi après-midi un premier échange de 500 prisonniers de guerre avec Kiev, dans le cadre d'une opération qui se déroule jusqu'à mercredi en Biélorussie. L'opération doit permettre la libération de 3 404 prisonniers au total, selon Le Monde.",
-    "recent": "2026-12-16T03:53:46+00:00",
+    "recent": "2026-12-16T05:55:47+00:00",
     "date": "2026-12-16",
     "couverture": {
      "etat": "file",
@@ -3340,14 +3732,14 @@
     "importance": "haute",
     "une": true,
     "titre_fr": "Kiev et Moscou préparent un échange record de prisonniers",
-    "en_clair": "Plus de trois mille prisonniers russes et ukrainiens sont échangés entre mardi 15 et mercredi 16 décembre. Cet échange, le plus large depuis le début de la guerre, permet à des familles de retrouver leurs proches après des années sans nouvelles.",
+    "en_clair": "Plus de 3 000 détenus russes et ukrainiens ont été échangés dans la région de Tchernihiv, dans le nord de l'Ukraine. Cet échange, le plus important depuis le début de la guerre, permet à des familles de retrouver leurs proches après des années de séparation.",
     "matiere_modele": "international",
-    "coherence": "301a921564fc",
+    "coherence": "2c92b5146171",
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
      "force": 2,
-     "importance": 84
+     "importance": 88
     },
     "theme_v": 3,
     "theme": "Ukraine et Russie",
@@ -3588,7 +3980,7 @@
     "matiere_modele": "international",
     "coherence": "06bb7007db6c",
     "climat": {
-     "sens": "on",
+     "sens": "off",
      "facteur": "avis du modèle",
      "force": 1,
      "importance": 8
@@ -3777,7 +4169,7 @@
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
-     "force": 2,
+     "force": 1,
      "importance": 8
     },
     "climat_ia": true
@@ -3867,7 +4259,7 @@
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
-     "force": 2,
+     "force": 1,
      "importance": 12
     },
     "theme_v": 3,
@@ -3973,17 +4365,20 @@
     "image_source": "Phys.org",
     "importance": "normale",
     "une": false,
-    "titre_fr": "Un rare panda géant blanc défie les pronostics pour survivre jusqu’à l’âge adulte dans les régions sauvages de Chine",
-    "coherence": "a01eff7f8562",
+    "titre_fr": "Un panda géant blanc rare survit jusqu'à l'âge adulte dans la nature en Chine",
+    "coherence": "9a3dd2513830",
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
-     "force": 1,
+     "force": 2,
      "importance": 8
     },
     "theme_v": 3,
     "theme": "Asie",
     "theme_origine": "modele",
+    "en_clair": "Un panda géant entièrement blanc a été observé adulte dans la nature en Chine, alors qu'on craignait pour sa survie. Cette découverte suggère que la mutation génétique responsable de l'albinisme pourrait être plus fréquente qu'on ne le pensait.",
+    "titre_court": "Panda blanc rare survit dans la nature",
+    "matiere_modele": "sciences-environnement",
     "climat_ia": true
    },
    {
@@ -4310,7 +4705,7 @@
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
-     "force": 2,
+     "force": 1,
      "importance": 12
     },
     "theme_v": 3,
@@ -4408,7 +4803,7 @@
     "matiere_modele": "politique-institutions",
     "coherence": "df5acd618c60",
     "climat": {
-     "sens": "on",
+     "sens": "off",
      "facteur": "avis du modèle",
      "force": 1,
      "importance": 4
@@ -4564,7 +4959,7 @@
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
-     "force": 2,
+     "force": 1,
      "importance": 8
     },
     "theme_v": 3,
@@ -4690,7 +5085,7 @@
     "titre_fr": "Bruxelles laisse la France libre d'interdire les réseaux sociaux aux moins de 15 ans",
     "en_clair": "La Commission européenne a donné son feu vert à la France pour interdire les réseaux sociaux aux moins de 15 ans. Cela signifie que le projet de loi français peut désormais être appliqué sans attendre un moratoire européen.",
     "matiere_modele": "politique-institutions",
-    "coherence": "e2b6e05a4bd4",
+    "coherence": "d576e0f690ee",
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
@@ -4889,14 +5284,17 @@
      "Al Jazeera",
      "Asia Times",
      "BBC",
+     "Courrier international",
      "Dawn",
      "Deutsche Welle",
+     "Euractiv France",
      "Euronews",
      "Foreign Affairs",
      "France 24",
      "France Info",
      "Haaretz",
      "Hindustan Times",
+     "IRIS",
      "L'Express",
      "La Libre",
      "Le Devoir",
@@ -4953,11 +5351,11 @@
     "titre_fr": "Israël : le nouveau gouvernement lance une enquête sur les failles du 7 octobre",
     "en_clair": "Le nouveau gouvernement israélien a approuvé la mise en place d'une commission d'enquête d'État indépendante sur l'attaque du 7-Octobre. Cette enquête, attendue par les familles, doit faire la lumière sur les défaillances sécuritaires et la gestion des otages.",
     "matiere_modele": "international",
-    "coherence": "6accfe41352d",
+    "coherence": "2cef337455f4",
     "climat": {
-     "sens": "off",
+     "sens": "on",
      "facteur": "avis du modèle",
-     "force": 1,
+     "force": 2,
      "importance": 100
     },
     "theme_v": 3,
@@ -5349,7 +5747,7 @@
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
-     "force": 2,
+     "force": 1,
      "importance": 24
     },
     "theme_v": 3,
@@ -5489,7 +5887,7 @@
     "matiere_modele": "sport",
     "coherence": "1be594c064e5",
     "climat": {
-     "sens": "off",
+     "sens": "on",
      "facteur": "avis du modèle",
      "force": 1,
      "importance": 12
@@ -5679,9 +6077,9 @@
     "matiere_modele": "international",
     "coherence": "b898ab43d4c8",
     "climat": {
-     "sens": "off",
+     "sens": "on",
      "facteur": "avis du modèle",
-     "force": 1,
+     "force": 2,
      "importance": 24
     },
     "theme_v": 3,
@@ -6033,7 +6431,7 @@
     "matiere_modele": "economie-entreprises",
     "coherence": "9497f85ba1b6",
     "climat": {
-     "sens": "on",
+     "sens": "off",
      "facteur": "avis du modèle",
      "force": 1,
      "importance": 8
@@ -6274,7 +6672,7 @@
     "matiere_modele": "tech-numerique",
     "coherence": "4f50bb3f07bc",
     "climat": {
-     "sens": "on",
+     "sens": "off",
      "facteur": "avis du modèle",
      "force": 2,
      "importance": 8
@@ -6532,7 +6930,8 @@
     "theme_v": 3,
     "theme": "Ukraine et Russie",
     "theme_origine": "modele",
-    "climat_ia": true
+    "climat_ia": true,
+    "doublon_de": "au-g20-de-miami-les-europeens-defient-poutine-et-affichent-l"
    },
    {
     "id": "russia-confirms-three-christmas-and-new-year-ceasefires-in-u",
@@ -7046,7 +7445,7 @@
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
-     "force": 2,
+     "force": 1,
      "importance": 8
     },
     "climat_ia": true
@@ -7226,7 +7625,7 @@
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
-     "force": 2,
+     "force": 1,
      "importance": 8
     },
     "theme_v": 3,
@@ -7273,7 +7672,7 @@
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
-     "force": 2,
+     "force": 1,
      "importance": 8
     },
     "en_clair": "Des microbes marins doublent le record de vitesse de croissance et se déplacent comme un banc de poissons. Leur étude permet de mieux comprendre les mécanismes de l'évolution.",
@@ -7448,7 +7847,7 @@
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
-     "force": 2,
+     "force": 3,
      "importance": 68
     },
     "en_clair": "L'Inde et le Canada ont conclu un accord commercial qui supprime ou réduit les droits de douane sur 95 % des échanges. L'objectif est de doubler le commerce bilatéral d'ici 2030.",
@@ -7968,7 +8367,7 @@
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
-     "force": 1,
+     "force": 2,
      "importance": 64
     },
     "theme_v": 3,
@@ -8903,7 +9302,7 @@
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
-     "force": 1,
+     "force": 2,
      "importance": 24
     },
     "climat_ia": true
@@ -8945,7 +9344,7 @@
     "matiere_modele": "international",
     "coherence": "09d9cc9b6807",
     "climat": {
-     "sens": "on",
+     "sens": "off",
      "facteur": "avis du modèle",
      "force": 1,
      "importance": 12
@@ -10060,7 +10459,7 @@
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
-     "force": 3,
+     "force": 2,
      "importance": 16
     },
     "climat_ia": true
@@ -11962,7 +12361,7 @@
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
-     "force": 1,
+     "force": 2,
      "importance": 8
     },
     "image": "https://media.nature.com/lw1200/magazine-assets/d41586-026-04068-x/d41586-026-04068-x_54086318.jpg",
@@ -12073,7 +12472,7 @@
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
-     "force": 2,
+     "force": 3,
      "importance": 16
     },
     "theme_v": 3,
@@ -12481,7 +12880,7 @@
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
-     "force": 1,
+     "force": 2,
      "importance": 8
     },
     "theme_v": 3,
@@ -12528,7 +12927,7 @@
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
-     "force": 1,
+     "force": 2,
      "importance": 8
     },
     "theme_v": 3,
@@ -12635,7 +13034,7 @@
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
-     "force": 2,
+     "force": 3,
      "importance": 12
     },
     "theme_v": 3,
@@ -13455,7 +13854,7 @@
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
-     "force": 2,
+     "force": 1,
      "importance": 24
     },
     "coherence": "7a09c4d7ebd1",
@@ -14160,7 +14559,7 @@
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
-     "force": 2,
+     "force": 3,
      "importance": 12
     },
     "coherence": "d1859d246686",
@@ -15099,7 +15498,7 @@
     "importance": "normale",
     "une": false,
     "climat": {
-     "sens": "off",
+     "sens": "on",
      "facteur": "avis du modèle",
      "force": 1,
      "importance": 8
@@ -15331,7 +15730,7 @@
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
-     "force": 1,
+     "force": 2,
      "importance": 28
     },
     "climat_ia": true
@@ -16013,7 +16412,7 @@
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
-     "force": 2,
+     "force": 3,
      "importance": 60
     },
     "climat_ia": true
@@ -16232,7 +16631,7 @@
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
-     "force": 3,
+     "force": 2,
      "importance": 16
     },
     "climat_ia": true
@@ -16546,7 +16945,6 @@
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
-     "force": 2,
      "importance": 12
     },
     "climat_ia": true
@@ -16968,7 +17366,7 @@
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
-     "force": 1,
+     "force": 2,
      "importance": 8
     },
     "climat_ia": true
