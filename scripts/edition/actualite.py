@@ -287,23 +287,47 @@ def mots_cles(titre: str) -> set[str]:
     return {m for m in norm(titre).split() if len(m) >= 5}
 
 
+# Mots courants (surtout anglais) de 5 lettres et plus, qui ne disent rien du sujet : « after » ne rapproche pas deux articles.
+MOTS_COURANTS = frozenset("after about their there which would could other these those where while still every under between because "
+                          "through during before against around within without call calls calling official officials".split())
+RACINES_PAYS = (("chin", "chine"), ("russ", "russi"), ("ukra", "ukrai"))     # « chinois », « Chinese » et « China » désignent le même pays
+
+
+def racines(titre: str) -> set[str]:
+    """Racines des mots significatifs d'un titre : 5 premières lettres (« sportifs » et « sports » se rejoignent), mots courants écartés,
+    sigles à chiffre gardés (« G20 »). Sert à reconnaître un même sujet d'une langue à l'autre."""
+    out = set()
+    for m in norm(titre).split():
+        if m in MOTS_COURANTS:
+            continue
+        if len(m) >= 5:
+            out.add(next((r for debut, r in RACINES_PAYS if m.startswith(debut)), m[:5]))
+        elif len(m) >= 3 and any(c.isdigit() for c in m) and not re.fullmatch(r"\d{4}", m):
+            out.add(m)
+    return out
+
+
+def en_commun(a_: str, b_: str) -> int:
+    return len(racines(a_) & racines(b_))
+
+
 def articles_du_sujet(cand: dict) -> list[dict]:
-    """La veille regroupe parfois deux événements sans rapport : on ne garde que l'article d'origine du titre
-    et les articles qui partagent au moins un mot significatif (nom propre, lieu…) avec lui."""
+    """La veille regroupe parfois deux événements sans rapport (ex. un article sur Proton rangé sous un titre sur l'open source) : on ne garde
+    que l'article d'origine du titre et les articles qui ont au moins deux racines de mots en commun avec lui (une seule si son titre
+    n'en a qu'une). Un seul mot partagé (« Ukraine », « source », « après ») ne suffit pas."""
     brut = (cand.get("titre_brut") or "").strip()
-    cles = mots_cles(brut)
+    besoin = max(1, min(2, len(racines(brut))))
     gardes = []
     for a in cand.get("articles", []):
         t = (a.get("titre") or "").strip()
-        if t == brut or (cles & mots_cles(t)):
+        if t == brut or en_commun(brut, t) >= besoin:
             gardes.append(a)
     if not gardes:
         # Titre de la veille en français, articles en anglais : aucun mot en commun. On garde alors le premier article du
         # groupe (celui dont vient le sujet) et ceux qui partagent un mot significatif avec lui, plutôt que de ne montrer aucun lien.
         arts = [a for a in cand.get("articles", []) if (a.get("titre") or "").strip()]
         if arts and est_anglais(arts[0]["titre"]) and not est_anglais(brut):
-            ref = mots_cles(arts[0]["titre"])
-            gardes = [arts[0]] + [a for a in arts[1:] if ref & mots_cles(a["titre"])]
+            gardes = [arts[0]] + [a for a in arts[1:] if len(racines(arts[0]["titre"]) & racines(a["titre"])) >= max(1, min(2, len(racines(arts[0]["titre"]))))]
         elif arts:
             # Même langue et aucun mot en commun : le groupe de la veille mêle deux événements (ex. un titre sur l'AfD
             # avec des articles sur le budget de la Sécu). On ne garde que ce qui partage un mot d'au moins 4 lettres
