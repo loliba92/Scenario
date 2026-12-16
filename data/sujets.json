@@ -1,7 +1,7 @@
 {
   "version": 2,
   "meta": {
-    "md_sha256": "22dad60e570b6b85498b50202ae36b80c3420447e2417629562bffbc25590d55"
+    "md_sha256": "985581bf23d6d1381f7d41ea4d69cf87d1a2434edb1eb33c6f7436618832b698"
   },
   "preambule": "# Sujets prioritaires — Scénario\n\nCe fichier pilote le choix des sujets. **Avant l'auto-sélection**, la routine lit ce fichier :\nelle prend le **premier sujet non coché** de la section qui correspond au **registre du jour**,\nle traite (en gardant le format et les restrictions habituelles), puis **coche la case**.\nSi la section du jour est vide ou tout est coché → elle repasse en **auto-sélection normale**.\n\n**Comment l'utiliser :**\n- L'ordre = l'ordre de priorité (le sujet le plus haut est traité en premier).\n- `- [ ]` = à traiter · `- [x]` = déjà publié (la routine coche toute seule).\n- Ajoute / réordonne / supprime des lignes quand tu veux.\n- Une ligne dans « 🔥 Priorité absolue » passe **avant tout**, quel que soit le jour.\n\n> **Règle d'or — ne jamais l'oublier.** Chaque sujet est une **problématique à issue ouverte**, avec **3 scénarios derrière** (favorable / stable / dégradé). L'accroche peut être courte et percutante pour attraper le lecteur, mais la question posée doit **toujours pouvoir se trancher en trois scénarios chiffrés** — sinon, ce n'est pas un sujet pour Scénario.\n\n**Chaque sujet est un DOSSIER** (depuis le 1er octobre 2026) : sous sa ligne, des commentaires étiquetés donnent son\n`id`, son `contexte` (ce qui se passe, à vérifier), son `rationnel` (pourquoi ce sujet, pourquoi l'issue est ouverte),\nses `mots-clés` (de quoi chercher les articles), ses scénarios en brouillon, ses pistes de sources. Quand tu retiens un\nsujet : recopie son `id` exact dans `sujet.origine_id` du brief, lance tes recherches avec ses mots-clés, et vérifie ses\nfaits (jamais recopiés sans confirmation). `python scripts/edition/sujets.py prochain` affiche le dossier du sujet du jour.\n\n---",
   "sections": [
@@ -5214,6 +5214,51 @@
       "entrees": [
         {
           "type": "sujet",
+          "id": "actualite-francaise-la-gestion-des-dechets-en-france-peut-elle-etre",
+          "titre": "La gestion des déchets en France peut-elle être réformée malgré les conflits d'intérêts ?",
+          "question": "Le modèle français des filières à responsabilité élargie du producteur (REP) sera-t-il refondu d'ici 2028 pour résoudre les conflits d'intérêts et le manque d'efficacité pointés par l'Autorité de la concurrence ?",
+          "tag": "Actu. française",
+          "statut": "a_traiter",
+          "validation": "valide",
+          "contexte": "L'Autorité de la concurrence a rendu un avis le 16 décembre 2026 alertant sur les « conflits d'intérêts » et le « manque d'efficacité » du modèle français de gestion des déchets, notamment les filières à responsabilité élargie du producteur (REP). Le régulateur appelle à une refonte en profondeur du système. La France compte 343 centres de données et projette d'en construire 82 nouveaux, selon une enquête du Monde.",
+          "rationnel": "La question : Le modèle français des filières à responsabilité élargie du producteur (REP) sera-t-il refondu d'ici 2028 pour résoudre les conflits d'intérêts et le manque d'efficacité pointés par l'Autorité de la concurrence ? L'issue est ouverte car l'avis du régulateur, rendu le 16 décembre 2026, appelle à une refonte en profondeur, mais les filières REP impliquent des acteurs économiques puissants (producteurs, éco-organismes) qui peuvent résister au changement. Le gouvernement devra arbitrer entre le statu quo, une réforme partielle ou une refonte complète. L'enjeu pour un lecteur français est direct : le coût et l'efficacité du recyclage et du traitement des déchets, qui pèsent sur les finances publiques et l'environnement.",
+          "angle": null,
+          "a_verifier": "Détails précis de l'avis de l'Autorité de la concurrence (date exacte, chiffres sur les coûts), réactions du gouvernement et des filières REP.",
+          "mots_cles": [
+            "Autorité de la concurrence",
+            "déchets",
+            "filières REP",
+            "conflits d'intérêts",
+            "refonte",
+            "16 décembre 2026",
+            "France"
+          ],
+          "scenarios": {
+            "favorable": "Le gouvernement engage une refonte complète des filières REP d'ici 2028, avec séparation stricte des rôles et mise en concurrence, réduisant les coûts de 15 % pour les collectivités.",
+            "stable": "Des ajustements partiels sont votés, mais les conflits d'intérêts persistent, avec une amélioration modeste de l'efficacité (5 % de réduction des coûts).",
+            "degrade": "Aucune réforme significative n'est adoptée, les défaillances perdurent, entraînant une hausse des coûts de 10 % pour les contribuables et des sanctions européennes."
+          },
+          "echeance": null,
+          "sources": [
+            {
+              "titre": "Le Monde — « Conflits d’intérêts », « manque d’efficacité » : l’Autorité de la concurrence alerte sur les défaillances du modèle français de gestion des déchets",
+              "url": "https://www.lemonde.fr/planete/article/2026/12/16/conflits-d-interets-manque-d-efficacite-l-autorite-de-la-concurrence-alerte-sur-les-defaillances-du-modele-francais-de-gestion-des-dechets_6822179_3244.html"
+            },
+            {
+              "titre": "Acrimed — À France Inter, la modération à sens unique",
+              "url": "https://www.acrimed.org/A-France-Inter-la-moderation-a-sens-unique"
+            }
+          ],
+          "origine": "veille",
+          "note": "Origine : flux RSS du 2026-12-16 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 2 média(s) : Acrimed, Le Monde. Pays : FR. Registre de veille : france. Score de priorité 66/100 (rang 39). Titre d'origine : « « Conflits d’intérêts », « manque d’efficacité » : l’Autorité de la concurrence alerte sur les défaillances du modèle français de gestion de ». Articles de départ : https://www.lemonde.fr/planete/article/2026/12/16/conflits-d-interets-manque-d-efficacite-l-autorite-de-la-concurrence-alerte-sur-les-defaillances-du-modele-francais-de-gestion-des-dechets_6822179_3244.html | https://www.acrimed.org/A-France-Inter-la-moderation-a-sens-unique. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+          "donnees": null,
+          "ajoute_le": "2026-12-16",
+          "publie_le": null,
+          "edition": null,
+          "enrichi_le": null
+        },
+        {
+          "type": "sujet",
           "id": "actualite-francaise-presidentielle-2027-tondelier-met-la-pression",
           "titre": "Présidentielle 2027 : Tondelier met la pression sur Mélenchon pour l'antisémitisme",
           "question": "L'appel de Marine Tondelier à Jean-Luc Mélenchon sur l'antisémitisme peut-il renforcer ou fragiliser l'alliance des gauches pour la présidentielle 2027 ?",
@@ -7207,6 +7252,52 @@
       "titre": "Sciences — vendredi (climat & écologie, espace, IA, médecine, énergie…)",
       "jour": "vendredi",
       "entrees": [
+        {
+          "type": "sujet",
+          "id": "sciences-l-impact-ecologique-des-data-centers-peut-il",
+          "titre": "L'impact écologique des data centers peut-il être maîtrisé face à leur explosion en France ?",
+          "question": "La France parviendra-t-elle à concilier la construction de 82 nouveaux data centers d'ici 2030 avec ses objectifs climatiques, malgré leur consommation énergétique et en eau croissante ?",
+          "tag": "Sciences",
+          "statut": "a_traiter",
+          "validation": "valide",
+          "contexte": "La France compte 343 centres de données et projette d'en faire construire 82 nouveaux, d'après une enquête du Monde menée avec Investigate Europe, Hubblo et Data for Good. Les data centers sont de gros consommateurs d'énergie et d'eau, et leur impact écologique est croissant. Le New York Times rapporte des défis de financement pour les entreprises d'IA, dites « neoclouds ».",
+          "rationnel": "La question : La France parviendra-t-elle à concilier la construction de 82 nouveaux data centers d'ici 2030 avec ses objectifs climatiques, malgré leur consommation énergétique et en eau croissante ? L'issue est ouverte car la France compte déjà 343 centres de données et projette d'en construire 82 nouveaux, selon une enquête du Monde. Les data centers sont de gros consommateurs d'électricité et d'eau, ce qui entre en conflit avec les objectifs de réduction des émissions de CO2. Le gouvernement devra arbitrer entre développement numérique, transition écologique et acceptabilité locale. L'enjeu pour un lecteur français est la soutenabilité du numérique et l'impact sur sa facture d'électricité.",
+          "angle": null,
+          "a_verifier": "Chiffres précis de l'enquête du Monde (consommation actuelle, projections), réactions du gouvernement et des opérateurs.",
+          "mots_cles": [
+            "data centers",
+            "impact écologique",
+            "France",
+            "343 centres",
+            "82 nouveaux",
+            "consommation énergie",
+            "climat",
+            "2030"
+          ],
+          "scenarios": {
+            "favorable": "La France impose des normes strictes d'efficacité énergétique et de refroidissement, réduisant de 30 % la consommation des nouveaux data centers d'ici 2030.",
+            "stable": "Des mesures partielles sont adoptées, la consommation des data centers augmente de 10 % malgré les progrès techniques.",
+            "degrade": "Aucune régulation contraignante, la consommation électrique des data centers double d'ici 2030, compromettant les objectifs climatiques français."
+          },
+          "echeance": null,
+          "sources": [
+            {
+              "titre": "Le Monde — Quel est l’impact écologique des data centers ? Comprendre en trois minutes",
+              "url": "https://www.lemonde.fr/comprendre-en-3-minutes/video/2026/12/04/quel-est-l-impact-ecologique-des-data-centers-comprendre-en-trois-minutes_6818182_6176283.html"
+            },
+            {
+              "titre": "New York Times — The Deepening Challenges Facing A.I. Data Center Companies",
+              "url": "https://www.nytimes.com/2026/12/14/technology/ai-data-center-companies-financing.html"
+            }
+          ],
+          "origine": "veille",
+          "note": "Origine : flux RSS du 2026-12-16 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 2 média(s) : Le Monde, New York Times. Pays : FR, US. Registre de veille : sciences. Score de priorité 63/100 (rang 49). Titre d'origine : « Quel est l’impact écologique des data centers ? Comprendre en trois minutes ». Articles de départ : https://www.lemonde.fr/comprendre-en-3-minutes/video/2026/12/04/quel-est-l-impact-ecologique-des-data-centers-comprendre-en-trois-minutes_6818182_6176283.html | https://www.nytimes.com/2026/12/14/technology/ai-data-center-companies-financing.html. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+          "donnees": null,
+          "ajoute_le": "2026-12-16",
+          "publie_le": null,
+          "edition": null,
+          "enrichi_le": null
+        },
         {
           "type": "sujet",
           "id": "sciences-meta-lance-muse-en-inde-les-agents-ia-vont-ils",
@@ -10389,6 +10480,52 @@
         {
           "type": "commentaire",
           "texte": "Faire tourner les sous-thèmes : marchés financiers, monnaies (dollar, or, bitcoin), dette et taux d'intérêt, matières premières (pétrole, énergie), entreprises et secteurs à l'échelle mondiale, inégalités, démographie économique, luxe et consommation… Nouveau registre créé le 12 août (retour utilisateur), scindé de l'ancien slot \"Géopolitique / international — lundi\" qui mélangeait géopolitique dure et économie mondiale — voir la note dans la section Géopolitique — lundi pour la règle de classement des sujets à cheval sur les deux."
+        },
+        {
+          "type": "sujet",
+          "id": "economie-le-rendement-des-obligations-chinoises-a-10-ans",
+          "titre": "Le rendement des obligations chinoises à 10 ans au plus bas peut-il signaler une crise économique ?",
+          "question": "La chute du rendement des obligations d'État chinoises à 10 ans à un niveau record en décembre 2026 peut-elle entraîner une déstabilisation du système financier chinois ou une contagion mondiale d'ici 2028 ?",
+          "tag": "Économie & finance",
+          "statut": "a_traiter",
+          "validation": "valide",
+          "contexte": "En décembre 2026, le rendement des obligations d'État chinoises à 10 ans a atteint un niveau record à la baisse, les investisseurs se tournant vers des actifs sûrs en raison de préoccupations économiques. L'écart avec les rendements américains reste important. La Banque populaire de Chine a réduit ses taux d'intérêt, contrairement à la tendance mondiale de hausse. Cette situation intervient dans un contexte de ralentissement économique chinois.",
+          "rationnel": "La question : La chute du rendement des obligations d'État chinoises à 10 ans à un niveau record en décembre 2026 peut-elle entraîner une déstabilisation du système financier chinois ou une contagion mondiale d'ici 2028 ? L'issue est ouverte car la baisse reflète des inquiétudes économiques et une fuite vers la sécurité, tandis que la banque centrale chinoise a baissé ses taux. Un scénario favorable verrait une reprise économique et une remontée des rendements ; un scénario stable maintiendrait des rendements bas sans crise ; un scénario dégradé verrait une crise de confiance et une contagion aux marchés émergents. Pour un lecteur français, la Chine est un partenaire commercial majeur et un acteur clé des marchés financiers.",
+          "angle": null,
+          "a_verifier": "Niveau exact du rendement record, mesures de la banque centrale chinoise, réactions des agences de notation.",
+          "mots_cles": [
+            "obligations chinoises",
+            "rendement record",
+            "10 ans",
+            "Chine",
+            "banque centrale",
+            "taux d'intérêt",
+            "marchés émergents",
+            "2026"
+          ],
+          "scenarios": {
+            "favorable": "Les mesures de relance chinoises stimulent la croissance, les rendements remontent progressivement à 2,5 % d'ici fin 2027, et la confiance revient.",
+            "stable": "Les rendements restent bas autour de 1,5 % pendant un an, sans crise majeure, mais la croissance reste atone.",
+            "degrade": "Une crise de confiance éclate, les rendements chutent encore ou au contraire grimpent brutalement, provoquant une contagion aux marchés asiatiques et mondiaux."
+          },
+          "echeance": null,
+          "sources": [
+            {
+              "titre": "South China Morning Post — Why China’s 10-year bond yield has fallen to a record low",
+              "url": "https://www.scmp.com/business/banking-finance/article/3378286/why-chinas-10-year-bond-yield-has-fallen-record-low"
+            },
+            {
+              "titre": "The Economist — Bond yields are rising everywhere—except China",
+              "url": "https://www.economist.com/finance-and-economics/2026/11/19/bond-yields-are-rising-everywhere-except-china"
+            }
+          ],
+          "origine": "veille",
+          "note": "Origine : flux RSS du 2026-12-16 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 2 média(s) : South China Morning Post, The Economist. Pays : GB, HK. Registre de veille : economie. Score de priorité 68/100 (rang 29). Titre d'origine : « Why China’s 10-year bond yield has fallen to a record low ». Articles de départ : https://www.scmp.com/business/banking-finance/article/3378286/why-chinas-10-year-bond-yield-has-fallen-record-low | https://www.economist.com/finance-and-economics/2026/11/19/bond-yields-are-rising-everywhere-except-china. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+          "donnees": null,
+          "ajoute_le": "2026-12-16",
+          "publie_le": null,
+          "edition": null,
+          "enrichi_le": null
         },
         {
           "type": "sujet",
