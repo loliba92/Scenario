@@ -26,7 +26,10 @@
 
   // ---- règle de complétude (miroir de sujets.py) ----
   var MIN_CONTEXTE = 80, MIN_RATIONNEL = 60, MIN_MOTS_CLES = 3;
-  function txt(v) { return (v || "").trim(); }
+  function txt(v) {   // un champ mal formé (liste, nombre…) ne doit jamais faire planter la page
+    if (Array.isArray(v)) v = v.join(" ; ");
+    return typeof v === "string" ? v.trim() : "";
+  }
   function manquants(e) {
     var m = [];
     if (!(txt(e.question) || txt(e.titre).slice(-1) === "?")) m.push("question");
@@ -235,34 +238,18 @@
     }
   }
 
-  // ---- résumé ----
+  // ---- réserve par jour et « ce que vous avez à faire » ----
   function rendreResume() {
-    var aTraiter = sujets.filter(function (s) { return s.e.statut === "a_traiter"; });
-    var complets = aTraiter.filter(function (s) { return !s.manque.length; });
-    var aValider = aTraiter.filter(function (s) { return s.e.validation === "a_valider"; });
-    var publies = sujets.filter(function (s) { return s.e.statut === "publie"; });
-    document.getElementById("stats").innerHTML =
-      '<div class="stat"><b>' + aTraiter.length + "</b><span>à traiter</span></div>" +
-      '<div class="stat"><b>' + complets.length + "</b><span>dossiers complets</span></div>" +
-      '<div class="stat"><b>' + aValider.length + "</b><span>à valider 🔍</span></div>" +
-      '<div class="stat"><b>' + publies.length + "</b><span>publiés</span></div>";
-    var pct = aTraiter.length ? Math.round(100 * complets.length / aTraiter.length) : 100;
-    document.getElementById("barre").style.width = pct + "%";
-    document.getElementById("barre-note").textContent =
-      complets.length + " sujet(s) à traiter sur " + aTraiter.length + " ont un dossier complet (" + pct + " %). " +
-      (aTraiter.length - complets.length ? "Les autres attendent d'être enrichis." : "Tout est prêt.");
-
-    var lignes = ['<tr><th>Registre</th><th>À traiter</th><th>Complets</th><th>À valider</th><th>Publiés</th><th>Dernier</th></tr>'];
+    var lignes = ['<tr><th>Jour</th><th>Prêts</th><th>À valider</th><th>Dernier publié</th></tr>'];
     sections.forEach(function (sec) {
       var s = sujets.filter(function (x) { return x.sec === sec; });
       var at = s.filter(function (x) { return x.e.statut === "a_traiter"; });
       var pub = s.filter(function (x) { return x.e.statut === "publie"; });
       var dernier = pub.map(function (x) { return x.e.edition || ""; }).sort().pop() || "";
-      var cplt = at.filter(function (x) { return !x.manque.length; }).length;
-      var tension = at.filter(function (x) { return x.e.validation === "valide"; }).length <= 2 && sec.cle !== "priorite_absolue";
-      lignes.push("<tr><td>" + esc(nomSection(sec)) + "</td><td" + (tension ? ' class="bad"' : "") + ">" + at.length + "</td><td>" + cplt +
-        "</td><td>" + at.filter(function (x) { return x.e.validation === "a_valider"; }).length + "</td><td>" + pub.length +
-        "</td><td>" + esc(dernier ? fmtDate(dernier) : "—") + "</td></tr>");
+      var prets = at.filter(function (x) { return x.e.validation === "valide"; }).length;
+      var tension = prets <= 2 && sec.cle !== "priorite_absolue";
+      lignes.push("<tr><td>" + esc(nomSection(sec)) + "</td><td" + (tension ? ' class="bad"' : "") + ">" + prets + "</td><td>" +
+        at.filter(function (x) { return x.e.validation === "a_valider"; }).length + "</td><td>" + esc(dernier ? fmtDate(dernier) : "—") + "</td></tr>");
     });
     document.getElementById("registres").innerHTML = lignes.join("");
 
@@ -272,6 +259,51 @@
       return '<option value="' + esc(sec.cle) + '">' + esc(nomSection(sec)) + "</option>";
     }).join("");
     sel.value = choisi;
+  }
+
+  // Les actions utiles, dans l'ordre : sujets à valider, dossiers incomplets, jours qui n'ont presque plus de sujets prêts.
+  function rendreAFaire() {
+    var items = [];
+    var aTraiter = sujets.filter(function (s) { return s.e.statut === "a_traiter"; });
+    var aValider = aTraiter.filter(function (s) { return s.e.validation === "a_valider"; });
+    var incomplets = aTraiter.filter(function (s) { return s.manque.length; });
+    if (aValider.length) {
+      items.push("<li><b>" + plur(aValider.length, "sujet") + " à valider.</b> Ouvrez la fiche, lisez-la, puis appuyez sur « ✓ Valider ce sujet ».<br>" +
+        '<button type="button" class="btn" data-voir="a_valider">Voir ' + (aValider.length > 1 ? "ces sujets" : "ce sujet") + "</button></li>");
+    }
+    if (incomplets.length) {
+      items.push("<li><b>" + plur(incomplets.length, "dossier") + " incomplet" + (incomplets.length > 1 ? "s" : "") + ".</b> Lancez le workflow " +
+        '<a href="https://github.com/loliba92/Scenario/actions/workflows/enrich-sujets.yml" rel="noopener">« Enrichir les dossiers de sujets »</a>.</li>');
+    }
+    sections.forEach(function (sec) {
+      if (sec.cle === "priorite_absolue") return;
+      var prets = aTraiter.filter(function (s) { return s.sec === sec && s.e.validation === "valide"; }).length;
+      if (prets > 2) return;
+      var jour = prochaineEdition(sec.cle);
+      items.push("<li><b>" + esc(nomCourt(sec)) + " : " + (prets ? "plus que " + plur(prets, "sujet") + " prêt" + (prets > 1 ? "s" : "") : "plus aucun sujet prêt") + ".</b> " +
+        "Prochain jour concerné\u00a0: " + esc(jour) + (/\.$/.test(jour) ? "" : ".") + " " +
+        (prets ? "" : "Sans sujet prêt, la routine en choisit un toute seule dans l'actualité. ") +
+        "Pour imposer un sujet, demandez-le à Claude dans la conversation.</li>");
+    });
+    if (!items.length) items.push('<li class="ok"><b>Rien à faire.</b> Tous les jours ont des sujets prêts.</li>');
+    document.getElementById("afaire-liste").innerHTML = items.join("");
+  }
+
+  // Sujets déjà préparés (editorial-briefs/AAAA-MM-JJ.json) : définitifs, contrairement aux sujets prévus d'après la file.
+  var briefs = {};
+  function chargerBriefs() {
+    var jour = new Date(), taches = [];
+    jour.setHours(12, 0, 0, 0);
+    for (var k = 0; k < 4; k++) {
+      (function (d) {
+        var cle = iso(d);
+        taches.push(fetch("editorial-briefs/" + cle + ".json?v=" + Date.now()).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+          var sj = j && j.sujet;
+          if (sj && (sj.h1 || sj.titre_propose)) briefs[cle] = { titre: sj.h1 || sj.titre_propose, id: sj.origine_id || "" };
+        }).catch(function () {}));
+      })(new Date(jour.getTime() + k * 86400000));
+    }
+    return Promise.all(taches);
   }
 
   // ---- carte d'un sujet ----
@@ -290,11 +322,11 @@
     if (s.manque.length && e.statut === "a_traiter") badges += '<span class="badge inc">Incomplet · ' + esc(s.manque.join(", ")) + "</span>";
 
     var corps = "";
-    if (txt(e.question) && txt(e.question) !== e.titre) corps += champ("Question à issue ouverte", "<p>" + esc(e.question) + "</p>");
-    corps += champ("Contexte — ce qui se passe", txt(e.contexte) ? "<p>" + esc(e.contexte) + "</p>" : "");
-    corps += champ("Problématique — la question que Scénario cherche à trancher", txt(e.rationnel) ? "<p>" + esc(e.rationnel) + "</p>" : "");
-    if (txt(e.angle)) corps += champ("Angle", "<p>" + esc(e.angle) + "</p>");
-    if (txt(e.a_verifier)) corps += champ("À vérifier avant rédaction", "<p>" + esc(e.a_verifier) + "</p>");
+    if (txt(e.question) && txt(e.question) !== e.titre) corps += champ("Question à issue ouverte", "<p>" + esc(txt(e.question)) + "</p>");
+    corps += champ("Contexte — ce qui se passe", txt(e.contexte) ? "<p>" + esc(txt(e.contexte)) + "</p>" : "");
+    corps += champ("Problématique — la question que Scénario cherche à trancher", txt(e.rationnel) ? "<p>" + esc(txt(e.rationnel)) + "</p>" : "");
+    if (txt(e.angle)) corps += champ("Angle", "<p>" + esc(txt(e.angle)) + "</p>");
+    if (txt(e.a_verifier)) corps += champ("À vérifier avant rédaction", "<p>" + esc(txt(e.a_verifier)) + "</p>");
     corps += champ("Mots-clés pour chercher les articles", (e.mots_cles || []).length ?
       '<div class="chips">' + e.mots_cles.map(function (k) {
         return '<a class="chip" target="_blank" rel="noopener" href="https://news.google.com/search?hl=fr&gl=FR&ceid=FR:fr&q=' + encodeURIComponent(k) + '">' + esc(k) + "</a>";
@@ -349,9 +381,7 @@
   function nomCourt(sec) { return nomSection(sec).replace(/ \(.*\)$/, ""); }
   // Prochaine édition d'un registre (même point de départ que prochainsSujets : on part de demain si l'édition du jour est déjà publiée).
   function prochaineEdition(cle) {
-    var jour = new Date();
-    jour.setHours(12, 0, 0, 0);
-    if (sujets.some(function (s) { return s.e.edition === iso(jour); })) jour.setDate(jour.getDate() + 1);
+    var jour = departJour();
     for (var k = 0; k < 8; k++, jour.setDate(jour.getDate() + 1)) {
       if (REGISTRE_DU_JOUR[(jour.getDay() + 6) % 7] === cle) return JOURS[jour.getDay()] + " " + jour.getDate() + "\u00a0" + MOIS[jour.getMonth()];
     }
@@ -359,13 +389,24 @@
   }
   function iso(d) { return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
   function eligible(s) { return s.e.statut === "a_traiter" && s.e.validation === "valide"; }
-  function prochainsSujets(n) {
+  // Point de départ : aujourd'hui, ou demain si l'édition du jour est déjà publiée (sujet marqué publié, ou brief du jour déjà préparé).
+  function departJour() {
     var jour = new Date();
     jour.setHours(12, 0, 0, 0);
-    // Édition du jour déjà publiée : on part de demain.
-    if (sujets.some(function (s) { return s.e.edition === iso(jour); })) jour.setDate(jour.getDate() + 1);
+    if (sujets.some(function (s) { return s.e.edition === iso(jour); }) || briefs[iso(jour)]) jour.setDate(jour.getDate() + 1);
+    return jour;
+  }
+  function prochainsSujets(n) {
+    var jour = departJour();
     var pris = {}, res = [];
+    Object.keys(briefs).forEach(function (cle) { if (briefs[cle].id) pris[briefs[cle].id] = true; });
     for (var k = 0; k < 60 && res.length < n; k++, jour.setDate(jour.getDate() + 1)) {
+      var libelle = JOURS[jour.getDay()] + " " + jour.getDate() + " " + MOIS[jour.getMonth()];
+      var brief = briefs[iso(jour)];
+      if (brief) {   // sujet déjà préparé : définitif, il passe avant ce que la file laisse prévoir
+        res.push({ brief: brief, jour: libelle });
+        continue;
+      }
       var rub = REGISTRE_DU_JOUR[(jour.getDay() + 6) % 7];
       var choix = null;
       var cles = ["priorite_absolue", rub].concat(rub === "carte_blanche" ? rotationMardi(jour) : []);
@@ -383,6 +424,22 @@
     return res;
   }
 
+  function ligneBrief(x) {
+    return '<div class="fige"><div class="badges"><span class="badge next">' + esc(x.jour) + '</span><span class="badge ok">Sujet déjà préparé</span></div>' +
+      '<div class="titre">' + typo(x.brief.titre) + "</div></div>";
+  }
+
+  // « Voir ces sujets » : ouvre la liste des sujets à valider
+  function voir(quoi) {
+    if (quoi === "a_valider") {
+      document.getElementById("f-statut").value = "a_traiter";
+      document.getElementById("f-dossier").value = "a_valider";
+      document.getElementById("f-registre").value = "";
+    }
+    filtrer();
+    document.getElementById("prochains-titre").scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
   // ---- liste filtrée ----
   var prochainsOrdre = [];   // identifiants des 10 prochains, dans l'ordre de parution
   function filtrer() {
@@ -391,12 +448,15 @@
     var st = document.getElementById("f-statut").value;
     var dos = document.getElementById("f-dossier").value;
 
-    var dates = null;
+    var dates = null, seq = [];
     if (st === "prochains") {
       dates = {};
       prochainsOrdre = [];
-      prochainsSujets(10).forEach(function (x) { dates[x.s.e.id] = x.jour; prochainsOrdre.push(x.s.e.id); });
+      seq = prochainsSujets(10);
+      seq.forEach(function (x) { if (x.s) { dates[x.s.e.id] = x.jour; prochainsOrdre.push(x.s.e.id); } });
     }
+    var avecBriefs = dates && !q && !reg && dos === "tous";   // les sujets déjà préparés n'ont ni registre ni dossier à filtrer
+    var nbBriefs = avecBriefs ? seq.filter(function (x) { return x.brief; }).length : 0;
     var liste = sujets.filter(function (s) {
       if (reg && s.sec.cle !== reg) return false;
       if (dates) { if (!dates[s.e.id]) return false; s.jourPrevu = dates[s.e.id]; }
@@ -417,12 +477,25 @@
         .sort(function (a, b) { return rang[sujets.indexOf(a)] - rang[sujets.indexOf(b)]; });
     }
 
-    document.getElementById("compte").textContent = plur(ordonne.length, "sujet") +
+    document.getElementById("compte").textContent = plur(ordonne.length + nbBriefs, "sujet") +
       (q ? " pour « " + q + " »" : "");
+    var titre = document.getElementById("prochains-titre"), note = document.getElementById("prochains-note");
+    titre.textContent = st === "prochains" ? "Les prochains jours" : st === "publie" ? "Déjà publiés" : st === "a_traiter" ? "Tous les sujets en attente" : "Tous les sujets";
+    note.hidden = st !== "prochains";
     var zone = document.getElementById("liste");
-    if (!ordonne.length) { zone.innerHTML = '<p class="vide-liste">Aucun sujet ne correspond.</p>'; return; }
+    if (!ordonne.length && !nbBriefs) { zone.innerHTML = '<p class="vide-liste">Aucun sujet ne correspond.</p>'; return; }
 
     var html = "", dernier = null;
+    if (dates && !q) {   // dans l'ordre des jours : sujets déjà préparés (définitifs) et sujets prévus d'après la file
+      var gardes = {};
+      ordonne.forEach(function (s) { gardes[s.e.id] = s; });
+      seq.forEach(function (x) {
+        if (x.brief) { if (avecBriefs) html += ligneBrief(x); }
+        else if (gardes[x.s.e.id]) html += carte(x.s);
+      });
+      zone.innerHTML = html;
+      return;
+    }
     ordonne.forEach(function (s) {
       if (dates) { html += carte(s); return; }
       if (!q && s.sec !== dernier) {
@@ -437,6 +510,8 @@
 
   // ---- actions ----
   document.addEventListener("click", function (ev) {
+    var vo = ev.target.closest("[data-voir]");
+    if (vo) { voir(vo.getAttribute("data-voir")); return; }
     var v = ev.target.closest("[data-action]");
     if (v) { agir(v.getAttribute("data-action"), v.getAttribute("data-id"), v); return; }
     if (ev.target.closest("#oublier-jeton")) { ecrire(JETON_KEY, null); majPied(); message("Jeton effacé de ce navigateur."); return; }
@@ -455,9 +530,13 @@
     return tags.then(function (t) { if (t && t.ordre && t.mots) registresTags = t; return data; });
   }).then(function (data) {
     preparer(data);
+    return chargerBriefs();
+  }).then(function () {
     rendreResume();
+    rendreAFaire();
     filtrer();
-  }).catch(function () {
-    document.getElementById("compte").textContent = "Impossible de charger data/sujets.json.";
+  }).catch(function (err) {
+    document.getElementById("compte").textContent = "La page n'a pas pu s'afficher" + (err && err.message ? " (" + err.message + ")" : "") + ".";
+    if (window.console) console.error(err);
   });
 })();

@@ -66,6 +66,14 @@ PREFIXE_PROVENANCE = "Origine : flux RSS"
 REGISTRES_OU_LE_FOND_SUFFIT = {vf.SCIENCES}
 
 
+
+def texte_a_verifier(v):
+    """Le modèle répond parfois par une liste de points : le champ « à vérifier » d'une fiche est toujours un texte (la page de la file
+    de sujets et l'enrichissement attendent du texte). Une liste devient une suite de points séparés par « ; »."""
+    if isinstance(v, (list, tuple)):
+        v = " ; ".join(str(x).strip().rstrip(".") for x in v if str(x).strip())
+    return v.strip() or None if isinstance(v, str) else None
+
 def _mots(liste):
     return {vf._plier(m) for m in vf.liste_mots_cles(liste)}
 
@@ -283,7 +291,7 @@ def traiter(data, doc, today, dry_run, ctx):
                 e = sj.ajouter(data, cle, d["accroche"].strip(), tag=libelle, validation="valide", origine="veille",
                                ajoute_le=today.isoformat(), note=provenance(c, final, today),
                                question=d.get("question") or None, contexte=d["contexte"].strip(),
-                               rationnel=d["rationnel"].strip(), a_verifier=d.get("a_verifier") or None,
+                               rationnel=d["rationnel"].strip(), a_verifier=texte_a_verifier(d.get("a_verifier")),
                                mots_cles=vf.liste_mots_cles(d["mots_cles"]),
                                scenarios=d["scenarios"], sources=sources_de_depart(c))
                 entree["id"] = e["id"]
