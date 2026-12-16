@@ -1009,6 +1009,34 @@ class ArticlesDuSujetTest(unittest.TestCase):
                       "What can Germany's far-right AfD do with its new power in the east?")
         self.assertEqual(len(a.articles_du_sujet(c)), 2)
 
+    def titres_gardes(self, c):
+        return [x["titre"] for x in a.articles_du_sujet(c)]
+
+    def test_un_seul_mot_en_commun_ne_suffit_pas(self):
+        c = self.cand("Dix morts à Gaza dans des bombardements israéliens après l'investiture d'Eisenkot",
+                      "A Gaza, dix morts dans des bombardements israéliens, au lendemain de l'investiture d'Eisenkot",
+                      "L'UE est « prête à relancer » les relations avec Israël, affirme Ursula von der Leyen")
+        self.assertEqual(self.titres_gardes(c), ["A Gaza, dix morts dans des bombardements israéliens, au lendemain de l'investiture d'Eisenkot"])
+
+    def test_un_mot_courant_anglais_ne_rapproche_pas_deux_articles(self):
+        origine = "Investor acquitted of insult charges after calling Mercari officials incompetent"
+        c = self.cand(origine, origine, "Serbia: UN official calls for investigation after deadly blast")
+        self.assertEqual(self.titres_gardes(c), [origine])
+
+    def test_sportifs_et_sports_chine_et_china_se_rejoignent(self):
+        c = self.cand("Débat : l'UE sanctionne les sportifs russes", "EU sanctions bar Russia's flag and anthem at sports events")
+        self.assertEqual(len(a.articles_du_sujet(c)), 1)
+        c = self.cand("L'armée chinoise veut des puces Nvidia", "Nvidia reportedly pauses AI chip shipments to China")
+        self.assertEqual(len(a.articles_du_sujet(c)), 1)
+
+    def test_titre_a_un_seul_mot_significatif_garde_un_mot_en_commun(self):
+        c = self.cand("Eisenkot investi", "Portrait d'Eisenkot, nouveau Premier ministre")
+        self.assertEqual(len(a.articles_du_sujet(c)), 1)
+
+    def test_l_article_d_origine_est_toujours_garde(self):
+        c = self.cand("Titre sans rapport avec le reste", "Titre sans rapport avec le reste", "Autre chose")
+        self.assertEqual(self.titres_gardes(c), ["Titre sans rapport avec le reste"])
+
 
 class DoublonsTest(unittest.TestCase):
     @staticmethod
