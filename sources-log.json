@@ -2,6 +2,31 @@
   "_comment": "Revue de presse — un objet par jour, articles croisés pendant la recherche éditoriale (docs/routine-prompt.md, étape 3), jamais liés au sujet du jour lui-même. Champ 'image' = og:image du média d'origine (hotlink assumé, jamais téléchargée/hébergée chez nous — voir docs/routine-prompt.md pour le choix et ses limites) ; laisser vide si l'article n'a pas d'image exploitable. Régénère sources.html avec scripts/seo/generate_sources_page.py après chaque ajout. Domaines : voir la liste fermée de docs/tags.md.",
   "days": [
     {
+      "date": "2026-12-16",
+      "articles": [
+        {
+          "title": "Énergie, Sécurité sociale, opérateurs de l'Etat... Les derniers arbitrages budgétaires de Lecornu",
+          "source": "France 24",
+          "url": "https://www.france24.com/fr/info-en-continu/20261214-%C3%A9nergie-s%C3%A9curit%C3%A9-sociale-op%C3%A9rateurs-de-l-etat-les-derniers-arbitrages-budg%C3%A9taires-de-lecornu",
+          "image": "https://s.france24.com/media/display/d30e202c-f7f5-11f1-8b7f-51ed6efca356/w:1280/p:16x9/f17b1c6706cfe62aafe50ae7cf2d2290097c505c.jpg",
+          "lang": "fr",
+          "domain": "politique-institutions",
+          "summary": "Le gouvernement finalise ses arbitrages pour maintenir sa cible de déficit à 5 % du PIB en 2027.",
+          "read_minutes": 4
+        },
+        {
+          "title": "France: Lecornu esquive les motions de censure et enchaîne les 49.3 pour faire passer le budget de l'État",
+          "source": "RFI",
+          "url": "https://www.rfi.fr/fr/france/20261214-france-lecornu-esquive-les-motions-de-censure-et-encha%C3%AEne-les-49-3-pour-faire-passer-le-budget-de-l-%C3%A9tat",
+          "image": "https://s.rfi.fr/media/display/6d113be4-f7cb-11f1-9b3b-79671445f994/w:1280/p:16x9/AP26345329659132.jpg",
+          "lang": "fr",
+          "domain": "politique-institutions",
+          "summary": "Rejet des quatre motions de censure à l'Assemblée nationale permettant l'adoption du volet recettes du budget.",
+          "read_minutes": 3
+        }
+      ]
+    },
+    {
       "date": "2026-12-15",
       "articles": [
         {
