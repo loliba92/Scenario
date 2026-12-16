@@ -1,7 +1,7 @@
 {
   "version": 2,
   "meta": {
-    "md_sha256": "32a0914a71722e4c06f7a2009e42759fbe5fd83c589bc3d0c4156854a93a3d92"
+    "md_sha256": "02f65b43df25fd5439b18f60b25b5c666afc4bff4fa6955af7f321cc2384b3b8"
   },
   "preambule": "# Sujets prioritaires — Scénario\n\nCe fichier pilote le choix des sujets. **Avant l'auto-sélection**, la routine lit ce fichier :\nelle prend le **premier sujet non coché** de la section qui correspond au **registre du jour**,\nle traite (en gardant le format et les restrictions habituelles), puis **coche la case**.\nSi la section du jour est vide ou tout est coché → elle repasse en **auto-sélection normale**.\n\n**Comment l'utiliser :**\n- L'ordre = l'ordre de priorité (le sujet le plus haut est traité en premier).\n- `- [ ]` = à traiter · `- [x]` = déjà publié (la routine coche toute seule).\n- Ajoute / réordonne / supprime des lignes quand tu veux.\n- Une ligne dans « 🔥 Priorité absolue » passe **avant tout**, quel que soit le jour.\n\n> **Règle d'or — ne jamais l'oublier.** Chaque sujet est une **problématique à issue ouverte**, avec **3 scénarios derrière** (favorable / stable / dégradé). L'accroche peut être courte et percutante pour attraper le lecteur, mais la question posée doit **toujours pouvoir se trancher en trois scénarios chiffrés** — sinon, ce n'est pas un sujet pour Scénario.\n\n**Chaque sujet est un DOSSIER** (depuis le 1er octobre 2026) : sous sa ligne, des commentaires étiquetés donnent son\n`id`, son `contexte` (ce qui se passe, à vérifier), son `rationnel` (pourquoi ce sujet, pourquoi l'issue est ouverte),\nses `mots-clés` (de quoi chercher les articles), ses scénarios en brouillon, ses pistes de sources. Quand tu retiens un\nsujet : recopie son `id` exact dans `sujet.origine_id` du brief, lance tes recherches avec ses mots-clés, et vérifie ses\nfaits (jamais recopiés sans confirmation). `python scripts/edition/sujets.py prochain` affiche le dossier du sujet du jour.\n\n---",
   "sections": [
@@ -6993,6 +6993,54 @@
       "titre": "Sciences — vendredi (climat & écologie, espace, IA, médecine, énergie…)",
       "jour": "vendredi",
       "entrees": [
+        {
+          "type": "sujet",
+          "id": "sciences-vol-spatial-habite-autonome-l-europe-va-t-elle",
+          "titre": "Vol spatial habité autonome : l'Europe va-t-elle enfin envoyer ses astronautes ?",
+          "question": "L'approbation par les États membres de l'ESA, le 15 décembre 2026, de travaux préparatoires pour un vol spatial habité autonome va-t-elle aboutir à un programme opérationnel d'ici 2035, ou rester au stade des études ?",
+          "tag": "Sciences",
+          "statut": "a_traiter",
+          "validation": "valide",
+          "contexte": "Le 15 décembre 2026, à Rome, les États membres de l'ESA ont approuvé le lancement immédiat de travaux préparatoires pour un vol spatial habité autonome. Une première enveloppe a été débloquée. La décision finale d'aller vers un programme opérationnel n'est pas encore prise. Le contexte est marqué par la fin annoncée des moyens américains actuels de transport spatial.",
+          "rationnel": "La question : l'approbation par les États membres de l'ESA, le 15 décembre 2026, de travaux préparatoires pour un vol spatial habité autonome va-t-elle aboutir à un programme opérationnel d'ici 2035, ou rester au stade des études ? L'issue est ouverte car la décision finale n'est pas prise, le financement n'est que partiel, et des divergences entre États membres persistent. L'enjeu pour un lecteur français est l'indépendance spatiale de l'Europe, avec des implications technologiques, industrielles et de souveraineté.",
+          "angle": null,
+          "a_verifier": "Montant exact de l'enveloppe débloquée ; calendrier précis des prochaines étapes ; positions des principaux États membres (France, Allemagne, Italie).",
+          "mots_cles": [
+            "ESA",
+            "vol spatial habité",
+            "autonomie",
+            "Rome 15 décembre 2026",
+            "astronautes",
+            "Europe"
+          ],
+          "scenarios": {
+            "favorable": "Un programme opérationnel est lancé d'ici 2028, avec un premier vol habité européen autonome d'ici 2035, renforçant la souveraineté spatiale.",
+            "stable": "Les études avancent mais le financement complet n'est pas voté, repoussant l'échéance après 2035 sans décision ferme.",
+            "degrade": "Les divisions entre États membres bloquent le projet, qui reste au stade des études sans perspective de réalisation."
+          },
+          "echeance": null,
+          "sources": [
+            {
+              "titre": "Le Monde — L’Agence spatiale européenne met le cap sur le vol spatial habité autonome",
+              "url": "https://www.lemonde.fr/sciences/article/2026/12/15/l-agence-spatiale-europeenne-met-le-cap-sur-le-vol-spatial-habite-autonome_6821898_1650684.html"
+            },
+            {
+              "titre": "RTS (Suisse) — Soucieuse de combler son retard, l'Europe avance dans son projet de vols spatiaux habités",
+              "url": "https://www.rts.ch/info/monde/2026/article/espace-l-europe-lance-son-projet-de-vols-habites-29448981.html?rts_source=rss_t"
+            },
+            {
+              "titre": "Google News — L’Agence spatiale européenne met le cap sur le vol spatial habité autonome",
+              "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxOU1Q4YzJNOTA2Y2ZCUTdfNnY2S0xsdm9CU1ZyMlNCU3Y3MGJtOElpZTlXS0N6U3NOWFUtVUMxc1ZCTUh3dEhqaENwUkZGTDdBcUs5eUQyWHpOX05UREFtUTltaEdIRklzandCVXN4TXdWQzZsS0t3VUR0YUo0ZFRPajhYdmtDSDA4V2VSZDFBQWRKYzVwS1NRVVR6UXAyejU0OGZ3VGdmY0RRR3hPUjcxaWxhVFZYSHFFQXVLc2VYdW5HZkxJX0VKeUI1WGlmenFWQ0o0NFFOQ1l6bXlPd29j?oc=5"
+            }
+          ],
+          "origine": "veille",
+          "note": "Origine : flux RSS du 2026-12-16 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 2 média(s) : Le Monde, RTS. Pays : CH, FR. Registre de veille : sciences. Score de priorité 68/100 (rang 33). Titre d'origine : « L’Agence spatiale européenne met le cap sur le vol spatial habité autonome ». Articles de départ : https://www.lemonde.fr/sciences/article/2026/12/15/l-agence-spatiale-europeenne-met-le-cap-sur-le-vol-spatial-habite-autonome_6821898_1650684.html | https://www.rts.ch/info/monde/2026/article/espace-l-europe-lance-son-projet-de-vols-habites-29448981.html?rts_source=rss_t | https://news.google.com/rss/articles/CBMi3wFBVV95cUxOU1Q4YzJNOTA2Y2ZCUTdfNnY2S0xsdm9CU1ZyMlNCU3Y3MGJtOElpZTlXS0N6U3NOWFUtVUMxc1ZCTUh3dEhqaENwUkZGTDdBcUs5eUQyWHpOX05UREFtUTltaEdIRklzandCVXN4TXdWQzZsS0t3VUR0YUo0ZFRPajhYdmtDSDA4V2VSZDFBQWRKYzVwS1NRVVR6UXAyejU0OGZ3VGdmY0RRR3hPUjcxaWxhVFZYSHFFQXVLc2VYdW5HZkxJX0VKeUI1WGlmenFWQ0o0NFFOQ1l6bXlPd29j?oc=5. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+          "donnees": null,
+          "ajoute_le": "2026-12-16",
+          "publie_le": null,
+          "edition": null,
+          "enrichi_le": null
+        },
         {
           "type": "sujet",
           "id": "sciences-la-cryptographie-post-quantique-va-t-elle",
