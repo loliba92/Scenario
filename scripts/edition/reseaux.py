@@ -157,7 +157,24 @@ def resume_de(it: dict) -> str:
     premiere = re.split(r"(?<=[.!?])\s+", texte, maxsplit=1)[0]
     if len(premiere) <= RESUME_IMAGE_MAX:
         return premiere
-    return premiere[:RESUME_IMAGE_MAX - 1].rsplit(" ", 1)[0].rstrip(" ,;:") + "…"     # première phrase trop longue : coupée au dernier mot entier
+    return coupe_propre(premiere)
+
+
+ARTICULATIONS = (", ", " pour que ", " afin de ", " afin que ", " alors que ", " tandis que ", " tout en ", " mais ", " puis ", " et ", " après ", " avant ", " avec ")
+MOTS_FAIBLES = frozenset("le la les l' un une des du de d' à au aux en et ou pour par sur dans que qui ont est a".split())
+RESUME_IMAGE_MIN = 50
+
+
+def coupe_propre(phrase: str) -> str:
+    """Première phrase trop longue pour l'image : on la coupe à une articulation (virgule, « pour que », « afin de »…) et on la termine par
+    un point, jamais par « … » au milieu d'une idée. À défaut d'articulation, au dernier mot entier qui ne soit pas un mot faible."""
+    zone = phrase[:RESUME_IMAGE_MAX]
+    coupes = [i for mot in ARTICULATIONS for i in [zone.rfind(mot)] if i >= RESUME_IMAGE_MIN]
+    debut = phrase[:max(coupes)] if coupes else zone.rsplit(" ", 1)[0]
+    mots = debut.rstrip(" ,;:").split(" ")
+    while len(mots) > 3 and mots[-1].lower().rstrip("'’") in MOTS_FAIBLES | {m.rstrip("'") for m in MOTS_FAIBLES}:
+        mots.pop()
+    return " ".join(mots).rstrip(" ,;:") + "."
 
 
 COMMENTAIRE_RISQUE = ("Risk on, risk off\u00a0: quand les nouvelles inquiètent, les investisseurs se protègent (risk off). "
