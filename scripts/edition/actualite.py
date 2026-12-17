@@ -1933,6 +1933,9 @@ def rendre_contenu(donnees: dict, histo_themes: dict | None = None, registre_the
          '<p class="actu-sous">Les sujets du jour en deux phrases. Quand Scénario en tire une édition, vous la trouvez ici.</p>',
          f'<p class="actu-maj"><time datetime="{e(donnees["genere_le"])}">{e(jour_complet(aujourdhui))}</time> · '
          f'{e(f"{int(sources.get("articles_lus") or 0):,}".replace(",", " "))} articles lus</p>',
+         '<p class="lect-zone"><button type="button" class="lect-ouvrir" id="lect-ouvrir" aria-haspopup="dialog" hidden>'
+         '<span class="lect-ico" aria-hidden="true">▶</span> Lire les actualités une par une</button>'
+         '<span class="lect-aide" id="lect-aide" hidden>Les plus importantes des 7 jours, une à la fois.</span></p>',
          "</div></section>"]
     h.append('<div class="wrap th-actif-zone"><p class="th-actif" id="th-actif" role="status" tabindex="-1" hidden>Vous ne voyez que le thème : <strong></strong>'
              '<button type="button" id="th-reset">Tout afficher ✕</button></p></div>')
@@ -1988,6 +1991,7 @@ def rendre_contenu(donnees: dict, histo_themes: dict | None = None, registre_the
     h.append(JS_FILTRE)
     h.append(JS_HAUT)
     h.append(JS_PARTAGE)
+    h.append(JS_LECTEUR)
     h.append(JS_CADRAGE)
     return "\n".join(x for x in h if x)
 
@@ -2094,6 +2098,92 @@ JS_PARTAGE = """<script>
     if (navigator.share) {
       navigator.share({ title: titre, text: titre, url: url }).catch(function (err) { if (!err || err.name !== 'AbortError') copier(url, b); });
     } else { copier(url, b); }
+  });
+})();
+</script>"""
+
+JS_LECTEUR = """<script>
+(function () {
+  // Mode lecture : les actualités importantes des 7 jours, une par une, dans l'ordre de la liste (déjà classée par importance).
+  var ouvrir = document.getElementById('lect-ouvrir'), aide = document.getElementById('lect-aide'), liste = document.getElementById('liste-semaine');
+  if (!ouvrir || !liste) return;
+  var MAX = 60, cartes = [], i = 0, couche = null, avant = null, x0 = null, y0 = null;
+  function recolter() {
+    var tout = Array.prototype.slice.call(liste.querySelectorAll('article.nw')), r = [];
+    tout.forEach(function (c) { if (parseInt(c.getAttribute('data-imp') || '1', 10) >= 2 && r.length < MAX) r.push(c); });
+    return r;
+  }
+  cartes = recolter();
+  if (cartes.length < 3) return;
+  ouvrir.hidden = false; if (aide) aide.hidden = false;
+  function construire() {
+    couche = document.createElement('div');
+    couche.className = 'lect'; couche.setAttribute('role', 'dialog'); couche.setAttribute('aria-modal', 'true'); couche.setAttribute('aria-label', 'Lecture des actualités une par une');
+    couche.innerHTML =
+      '<div class="lect-haut"><p class="lect-cpt" aria-live="polite"></p><button type="button" class="lect-fermer">Fermer <span aria-hidden="true">✕</span></button></div>' +
+      '<div class="lect-barre" aria-hidden="true"><span></span></div>' +
+      '<div class="lect-scene" tabindex="-1"></div>' +
+      '<div class="lect-bas"><button type="button" class="lect-prec"><span aria-hidden="true">←</span> Précédente</button>' +
+      '<button type="button" class="lect-suiv">Suivante <span aria-hidden="true">→</span></button></div>';
+    document.body.appendChild(couche);
+    couche.querySelector('.lect-fermer').addEventListener('click', fermer);
+    couche.querySelector('.lect-prec').addEventListener('click', function () { aller(i - 1); });
+    couche.querySelector('.lect-suiv').addEventListener('click', function () { aller(i + 1); });
+    var sc = couche.querySelector('.lect-scene');
+    sc.addEventListener('touchstart', function (ev) { var t = ev.changedTouches[0]; x0 = t.clientX; y0 = t.clientY; }, { passive: true });
+    sc.addEventListener('touchend', function (ev) {
+      if (x0 === null) return;
+      var t = ev.changedTouches[0], dx = t.clientX - x0, dy = t.clientY - y0; x0 = null;
+      if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) aller(dx < 0 ? i + 1 : i - 1);
+    }, { passive: true });
+  }
+  function carteFinale() {
+    return '<div class="lect-fin"><p class="actu-label">Vous avez tout lu</p><h2>Voilà les ' + cartes.length + ' actualités importantes des 7 jours.</h2>' +
+      '<p>Chaque jour, Scénario en tire une édition\u00a0: ce qui peut se passer ensuite, avec des probabilités.</p>' +
+      '<p class="lect-fin-b"><a class="lect-lien" href="archives.html">Lire les scénarios</a>' +
+      '<button type="button" class="lect-rejouer">Recommencer</button></p></div>';
+  }
+  function afficher() {
+    var sc = couche.querySelector('.lect-scene'), fin = i >= cartes.length;
+    sc.innerHTML = '';
+    if (fin) { sc.innerHTML = carteFinale(); sc.querySelector('.lect-rejouer').addEventListener('click', function () { aller(0); }); }
+    else {
+      var c = cartes[i].cloneNode(true);
+      c.removeAttribute('id'); c.removeAttribute('hidden'); c.classList.add('lect-carte');
+      Array.prototype.forEach.call(c.querySelectorAll('[id]'), function (n) { n.removeAttribute('id'); });
+      sc.appendChild(c);
+    }
+    couche.querySelector('.lect-cpt').textContent = fin ? 'Terminé' : (i + 1) + ' sur ' + cartes.length;
+    couche.querySelector('.lect-barre span').style.width = Math.round(100 * Math.min(i + 1, cartes.length) / cartes.length) + '%';
+    couche.querySelector('.lect-prec').disabled = i === 0;
+    couche.querySelector('.lect-suiv').disabled = fin;
+    sc.scrollTop = 0;
+  }
+  function aller(n) { i = Math.max(0, Math.min(cartes.length, n)); afficher(); }
+  function ouvrirLecteur() {
+    cartes = recolter(); avant = document.activeElement;
+    if (!couche) construire();
+    couche.hidden = false; document.documentElement.classList.add('lect-ouvert');
+    i = 0; afficher(); couche.querySelector('.lect-scene').focus({ preventScroll: true });
+  }
+  function fermer() {
+    if (!couche) return;
+    couche.hidden = true; document.documentElement.classList.remove('lect-ouvert');
+    if (avant && avant.focus) avant.focus();
+  }
+  ouvrir.addEventListener('click', ouvrirLecteur);
+  document.addEventListener('keydown', function (ev) {
+    if (!couche || couche.hidden) return;
+    if (ev.key === 'Escape') fermer();
+    else if (ev.key === 'ArrowRight') aller(i + 1);
+    else if (ev.key === 'ArrowLeft') aller(i - 1);
+    else if (ev.key === 'Tab') {
+      var f = Array.prototype.filter.call(couche.querySelectorAll('button:not([disabled]), a[href]'), function (n) { return n.offsetParent !== null; });
+      if (!f.length) return;
+      var a = f[0], z = f[f.length - 1];
+      if (ev.shiftKey && document.activeElement === a) { ev.preventDefault(); z.focus(); }
+      else if (!ev.shiftKey && document.activeElement === z) { ev.preventDefault(); a.focus(); }
+    }
   });
 })();
 </script>"""
@@ -2293,6 +2383,38 @@ JS_FILTRE = """<script>
 </script>"""
 
 CSS_PAGE = """
+
+  /* ---- Mode lecture : une actualité à la fois ---- */
+  .lect-zone{ margin:14px 0 0; display:flex; flex-wrap:wrap; align-items:center; gap:8px 14px; }
+  .lect-ouvrir{ font:inherit; font-weight:600; font-size:.92rem; color:#14110c; background:var(--gold); border:0; border-radius:999px; padding:10px 18px; cursor:pointer; }
+  .lect-ouvrir:hover{ filter:brightness(1.08); }
+  .lect-ouvrir[hidden], .lect-aide[hidden]{ display:none; }
+  .lect-ico{ font-size:.75em; margin-right:4px; }
+  .lect-aide{ font-size:.85rem; color:var(--paper-dim); }
+  html.lect-ouvert{ overflow:hidden; }
+  .lect{ position:fixed; inset:0; z-index:99000; background:var(--ink,#0e0c09); display:flex; flex-direction:column; align-items:center; }
+  .lect[hidden]{ display:none; }
+  .lect > *{ width:100%; max-width:640px; }
+  .lect-haut{ display:flex; align-items:center; justify-content:space-between; padding:14px 18px 8px; }
+  .lect-cpt{ margin:0; font-family:"JetBrains Mono",monospace; font-size:.78rem; letter-spacing:.08em; text-transform:uppercase; color:var(--gold); font-weight:600; }
+  .lect-fermer{ font:inherit; font-size:.85rem; color:var(--paper); background:none; border:1px solid var(--hairline); border-radius:999px; padding:6px 14px; cursor:pointer; }
+  .lect-barre{ height:3px; background:var(--hairline); margin:0 18px; width:calc(100% - 36px); border-radius:2px; overflow:hidden; }
+  .lect-barre span{ display:block; height:100%; background:var(--gold); transition:width .2s; }
+  .lect-scene{ flex:1 1 auto; overflow-y:auto; padding:16px 18px; outline:0; overscroll-behavior:contain; }
+  .lect-carte{ margin:0; }
+  .lect-carte .nw-titre{ font-size:1.3rem; }
+  .lect-carte .nw-resume{ font-size:1rem; }
+  .lect-bas{ display:flex; gap:12px; padding:12px 18px 18px; border-top:1px solid var(--hairline); }
+  .lect-bas button{ flex:1 1 0; font:inherit; font-weight:600; font-size:.95rem; border-radius:999px; padding:12px 14px; cursor:pointer; border:1px solid var(--hairline); background:none; color:var(--paper); }
+  .lect-suiv{ background:var(--gold) !important; color:#14110c !important; border-color:var(--gold) !important; }
+  .lect-bas button:disabled{ opacity:.35; cursor:default; }
+  .lect-fin{ padding:24px 0; }
+  .lect-fin h2{ font-family:"Fraunces",Georgia,serif; font-size:1.5rem; line-height:1.25; margin:0 0 12px; text-wrap:balance; }
+  .lect-fin p{ color:var(--paper-dim); line-height:1.5; }
+  .lect-fin-b{ display:flex; flex-wrap:wrap; gap:12px; margin-top:18px; }
+  .lect-lien, .lect-rejouer{ font:inherit; font-weight:600; font-size:.95rem; border-radius:999px; padding:11px 18px; cursor:pointer; text-decoration:none; }
+  .lect-lien{ background:var(--gold); color:#14110c; border:1px solid var(--gold); }
+  .lect-rejouer{ background:none; color:var(--paper); border:1px solid var(--hairline); }
   /* ---- Page « L'actualité » : deux niveaux seulement (Sur Scénario en cartes, le reste en liste), on ne signale que ce qui existe ---- */
   .actu-hero{ padding:28px 0 4px; border-bottom:0; }
   .nw-rk{ font-family:"JetBrains Mono",monospace; font-size:.58rem; letter-spacing:.05em; text-transform:uppercase; padding:1px 6px; border-radius:4px;

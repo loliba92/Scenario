@@ -1244,6 +1244,17 @@ faits (jamais recopiés sans confirmation). `python scripts/edition/sujets.py pr
 
 
 ## Actualité & politique française — mercredi
+- [ ] Marine Le Pen : après le rejet de sa QPC, sera-t-elle fixée sur son sort judiciaire avant le premier tour de la présidentielle ? [actualité française & justice]
+  <!-- id: actualite-francaise-marine-le-pen-apres-le-rejet-de-sa-qpc-sera-t -->
+  <!-- question: Après le rejet de sa question prioritaire de constitutionnalité, Marine Le Pen saura-t-elle début avril si elle peut se présenter, quelques jours avant le premier tour ? -->
+  <!-- contexte: Selon La Montagne (publication Facebook du 17 décembre 2026), Marine Le Pen devrait être fixée sur son sort judiciaire début avril, à quelques jours du premier tour de l'élection présidentielle, après le rejet de sa QPC. Le titre associé évoque plusieurs issues : rejet du pourvoi, nouveau procès, désistement. -->
+  <!-- rationnel: L'issue reste ouverte : la décision tombe très près du scrutin, ce qui fait de la date autant que du fond un enjeu pour la candidate, son camp et les autres partis. -->
+  <!-- angle: Un calendrier judiciaire qui se superpose au calendrier électoral : que change une décision rendue à quelques jours du vote ? -->
+  <!-- à vérifier: Les faits exacts de la décision sur la QPC. La date précise de la décision attendue début avril. Les issues possibles (rejet du pourvoi, nouveau procès, désistement) et leurs effets sur la candidature. Lien avec le sujet du 16 décembre sur l'inéligibilité (même dossier, étape suivante). La date du premier tour. -->
+  <!-- mots-clés: Marine Le Pen ; QPC ; Cour de cassation ; inéligibilité ; présidentielle 2027 ; procès -->
+  <!-- sources: La Montagne — Rejet du pourvoi, nouveau procès, désistement… Les scénarios qui attendent Marine Le Pen avant la présidentielle <https://l.lamontagne.fr/ROX> -->
+  <!-- origine: veille -->
+  <!-- note: Origine : article de presse (La Montagne) signalé par le propriétaire en session le 2026-12-17 et validé par lui le jour même, ajouté sans score de priorité. Même dossier que le sujet du 16 décembre « Marine Le Pen peut-elle être déclarée inéligible… » : étape suivante, après le rejet de la QPC. Les faits restent à recouper avant rédaction (champ « à vérifier »). -->
 - [ ] La France, pays le plus dangereux pour les journalistes en manif : peut-elle inverser la tendance ? [Actu. française]
   <!-- id: actualite-francaise-la-france-pays-le-plus-dangereux-pour-les -->
   <!-- question: Le classement de la France comme pays le plus dangereux au monde pour les journalistes couvrant des manifestations en 2026 peut-il conduire à des réformes législatives ou policières, ou va-t-il dégrader durablement l'image de la démocratie française ? -->
