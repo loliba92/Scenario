@@ -192,6 +192,7 @@ liste à la main (seul l'ordre/l'ajout automatique compte), sauf pour rayer
 un sujet devenu manifestement sans suite (voir marche à suivre dans
 `docs/ARCHITECTURE.md`).
 
+- 17.12.2026 — [Chine : le rendement des obligations à 10 ans au plus bas](../archives/2026-12-17.html)
 - 16.12.2026 — [Loi Logement : le texte peut-il débloquer le marché ?](../archives/2026-12-16.html)
 - 15.12.2026 — [Saxe-Anhalt : l'extrême droite peut-elle gouverner d'autres régions allemandes d'ici 2029 ?](../archives/2026-12-15.html)
 - 14.12.2026 — [Israël : Netanyahu peut-il renverser Eisenkot ?](../archives/2026-12-14.html)
