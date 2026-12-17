@@ -348,7 +348,7 @@ EXPLICATION_FRANCE = ("Le point sur la bande indique si les scénarios les plus 
 
 
 # Matière de l'édition (balise <meta name="domain"> de sa page) → libellé court, le même que sur les cartes et la page Éditions.
-MATIERES_EDITION = {"economie-entreprises": "Économie", "economie-mondiale": "Économie", "politique-institutions": "Politique",
+MATIERES_EDITION = {"economie-entreprises": "Économie", "economie-mondiale": "Économie", "economie": "Économie", "geopolitique": "Géopolitique", "politique-institutions": "Politique",
                     "international": "International", "sciences-environnement": "Sciences", "sciences": "Sciences",
                     "tech-numerique": "Tech", "culture-divertissement": "Culture", "culture": "Culture", "sport": "Sport"}
 ARCHIVES_EDITION = ROOT / "archives"
