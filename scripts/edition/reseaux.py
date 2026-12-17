@@ -177,14 +177,14 @@ def coupe_propre(phrase: str) -> str:
     return " ".join(mots).rstrip(" ,;:") + "."
 
 
-COMMENTAIRE_RISQUE = ("Risk on, risk off\u00a0: quand les nouvelles inquiètent, les investisseurs se protègent (risk off). "
-                      "Quand elles rassurent, ils reprennent des risques (risk on). Ici\u00a0: {sens}. Pas un conseil d'investissement.")
+COMMENTAIRE_RISQUE = {"off": "Risk off\u00a0: les nouvelles inquiètent, les investisseurs se protègent. Pas un conseil d'investissement.",
+                      "on": "Risk on\u00a0: les nouvelles rassurent, les investisseurs reprennent des risques. Pas un conseil d'investissement."}
 
 
 def commentaire_risque(it: dict) -> str:
     """Petite explication pédagogique ajoutée sous la publication, avec le sens de cette actualité ; vide si elle ne compte pas dans le climat."""
     sens = (it.get("climat") or {}).get("sens")
-    return COMMENTAIRE_RISQUE.format(sens=f"risk {sens}") if sens in ("on", "off") and climat.position_risque(it) is not None else ""
+    return COMMENTAIRE_RISQUE[sens] if sens in ("on", "off") and climat.position_risque(it) is not None else ""
 
 
 def donnees_image(it: dict) -> dict:

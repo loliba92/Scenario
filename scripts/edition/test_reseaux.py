@@ -384,8 +384,8 @@ class RisqueTest(unittest.TestCase):
     def test_commentaire_court_avec_le_sens_de_l_actualite(self):
         it = self.avec("off")
         c = r.commentaire_risque(it)
-        self.assertIn("Ici\u00a0: risk off", c)
-        self.assertLess(len(c), 260)
+        self.assertTrue(c.startswith("Risk off\u00a0:"))
+        self.assertLess(len(c), 130)               # court : Facebook replie les textes longs
         self.assertTrue(r.fiche_de(it)["texte"].endswith(c))
 
     def test_bande_dans_l_image(self):
@@ -545,3 +545,30 @@ class PhotoRevueDePresseTest(unittest.TestCase):
         it["liens"].append({"source": "Le Monde", "titre": "L'UE impose des sanctions contre les sportifs russes", "url": "https://lemonde.fr/a"})
         r.photo_de(it, lire=lambda u: "https://lemonde.fr/photo.jpg")
         self.assertEqual(it["image_source"], "Le Monde")
+
+
+class CadrageImageTest(unittest.TestCase):
+    def setUp(self):
+        sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "social"))
+        import generate_actualite_image as g
+        self.g = g
+        from PIL import Image
+        self.tmp = Path(tempfile.mkdtemp())
+        self.large, self.haute = self.tmp / "large.png", self.tmp / "haute.png"
+        Image.new("RGB", (1600, 900)).save(self.large)
+        Image.new("RGB", (1000, 2000)).save(self.haute)
+
+    def test_photo_large_sans_jeu_vertical_inchangee(self):
+        self.assertEqual(self.g.y_sans_texte(self.large, 50, 60), 60)
+
+    def test_photo_haute_le_visage_remonte_au_dessus_du_texte(self):
+        y = self.g.y_sans_texte(self.haute, 50, 70)
+        haut = 2000 * 1080 / 1000
+        jeu = haut - self.g.HAUTEUR_PHOTO_ACTU
+        self.assertAlmostEqual(haut * 0.70 - jeu * y / 100, self.g.VISAGE_MAX_Y, delta=1)
+
+    def test_visage_deja_haut_inchange(self):
+        self.assertEqual(self.g.y_sans_texte(self.haute, 50, 20), 20)
+
+    def test_photo_illisible_cadrage_demande(self):
+        self.assertEqual(self.g.y_sans_texte(self.tmp / "absente.png", 50, 40), 40)
