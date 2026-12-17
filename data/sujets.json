@@ -1,7 +1,7 @@
 {
   "version": 2,
   "meta": {
-    "md_sha256": "5faa75d7814359b48aa6294ccfce04853f758d1624b8392d1304cc6734d8b090"
+    "md_sha256": "280c25918be455dd51795d6057fcfd6a2640cdb8257db443d9df7e85a794145b"
   },
   "preambule": "# Sujets prioritaires — Scénario\n\nCe fichier pilote le choix des sujets. **Avant l'auto-sélection**, la routine lit ce fichier :\nelle prend le **premier sujet non coché** de la section qui correspond au **registre du jour**,\nle traite (en gardant le format et les restrictions habituelles), puis **coche la case**.\nSi la section du jour est vide ou tout est coché → elle repasse en **auto-sélection normale**.\n\n**Comment l'utiliser :**\n- L'ordre = l'ordre de priorité (le sujet le plus haut est traité en premier).\n- `- [ ]` = à traiter · `- [x]` = déjà publié (la routine coche toute seule).\n- Ajoute / réordonne / supprime des lignes quand tu veux.\n- Une ligne dans « 🔥 Priorité absolue » passe **avant tout**, quel que soit le jour.\n\n> **Règle d'or — ne jamais l'oublier.** Chaque sujet est une **problématique à issue ouverte**, avec **3 scénarios derrière** (favorable / stable / dégradé). L'accroche peut être courte et percutante pour attraper le lecteur, mais la question posée doit **toujours pouvoir se trancher en trois scénarios chiffrés** — sinon, ce n'est pas un sujet pour Scénario.\n\n**Chaque sujet est un DOSSIER** (depuis le 1er octobre 2026) : sous sa ligne, des commentaires étiquetés donnent son\n`id`, son `contexte` (ce qui se passe, à vérifier), son `rationnel` (pourquoi ce sujet, pourquoi l'issue est ouverte),\nses `mots-clés` (de quoi chercher les articles), ses scénarios en brouillon, ses pistes de sources. Quand tu retiens un\nsujet : recopie son `id` exact dans `sujet.origine_id` du brief, lance tes recherches avec ses mots-clés, et vérifie ses\nfaits (jamais recopiés sans confirmation). `python scripts/edition/sujets.py prochain` affiche le dossier du sujet du jour.\n\n---",
   "sections": [
@@ -5780,6 +5780,42 @@
       "titre": "Actualité & politique française — mercredi",
       "jour": "mercredi",
       "entrees": [
+        {
+          "type": "sujet",
+          "id": "actualite-francaise-marine-le-pen-apres-le-rejet-de-sa-qpc-sera-t",
+          "titre": "Marine Le Pen : après le rejet de sa QPC, sera-t-elle fixée sur son sort judiciaire avant le premier tour de la présidentielle ?",
+          "question": "Après le rejet de sa question prioritaire de constitutionnalité, Marine Le Pen saura-t-elle début avril si elle peut se présenter, quelques jours avant le premier tour ?",
+          "tag": "actualité française & justice",
+          "statut": "a_traiter",
+          "validation": "valide",
+          "contexte": "Selon La Montagne (publication Facebook du 17 décembre 2026), Marine Le Pen devrait être fixée sur son sort judiciaire début avril, à quelques jours du premier tour de l'élection présidentielle, après le rejet de sa QPC. Le titre associé évoque plusieurs issues : rejet du pourvoi, nouveau procès, désistement.",
+          "rationnel": "L'issue reste ouverte : la décision tombe très près du scrutin, ce qui fait de la date autant que du fond un enjeu pour la candidate, son camp et les autres partis.",
+          "angle": "Un calendrier judiciaire qui se superpose au calendrier électoral : que change une décision rendue à quelques jours du vote ?",
+          "a_verifier": "Les faits exacts de la décision sur la QPC. La date précise de la décision attendue début avril. Les issues possibles (rejet du pourvoi, nouveau procès, désistement) et leurs effets sur la candidature. Lien avec le sujet du 16 décembre sur l'inéligibilité (même dossier, étape suivante). La date du premier tour.",
+          "mots_cles": [
+            "Marine Le Pen",
+            "QPC",
+            "Cour de cassation",
+            "inéligibilité",
+            "présidentielle 2027",
+            "procès"
+          ],
+          "scenarios": null,
+          "echeance": null,
+          "sources": [
+            {
+              "titre": "La Montagne — Rejet du pourvoi, nouveau procès, désistement… Les scénarios qui attendent Marine Le Pen avant la présidentielle",
+              "url": "https://l.lamontagne.fr/ROX"
+            }
+          ],
+          "origine": "veille",
+          "note": "Origine : article de presse (La Montagne) signalé par le propriétaire en session le 2026-12-17 et validé par lui le jour même, ajouté sans score de priorité. Même dossier que le sujet du 16 décembre « Marine Le Pen peut-elle être déclarée inéligible… » : étape suivante, après le rejet de la QPC. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+          "donnees": null,
+          "ajoute_le": "2026-12-17",
+          "publie_le": null,
+          "edition": null,
+          "enrichi_le": null
+        },
         {
           "type": "sujet",
           "id": "actualite-francaise-la-france-pays-le-plus-dangereux-pour-les",

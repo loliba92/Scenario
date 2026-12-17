@@ -305,6 +305,16 @@ class RenduTest(unittest.TestCase):
         self.assertIn("&lt;script&gt;", page)
         self.assertNotIn("{{", page)
 
+    def test_mode_lecture_present_et_sans_doublon_de_contenu(self):
+        page = a.rendre_page(self.donnees())
+        self.assertIn('id="lect-ouvrir"', page)
+        self.assertIn("Lire les actualités une par une", page)
+        self.assertEqual(page.count('id="liste-semaine"'), 1)      # le lecteur clone à l'exécution : rien n'est dupliqué dans le HTML
+        for libelle in ("Précédente", "Suivante", "Recommencer"):
+            self.assertIn(libelle, page)
+        self.assertIn("ArrowRight", page)
+        self.assertIn("Escape", page)
+
     def test_drapeaux_et_blocs(self):
         page = a.rendre_page(self.donnees())
         self.assertNotIn("Pas de scénario", page)          # on ne signale que ce qui existe
