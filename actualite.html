@@ -569,12 +569,21 @@
   .lect-quand{ font-size:.9rem; color:var(--paper-dim); }
   .lect-quand strong{ color:var(--paper); font-weight:600; display:inline-block; }
   .lect-quand strong::first-letter{ text-transform:uppercase; }
-  .lect-imp{ margin-left:auto; display:inline-flex; align-items:center; gap:6px; font-family:"JetBrains Mono",monospace; font-size:.68rem; font-weight:600;
+  .lect-droite{ margin-left:auto; display:inline-flex; align-items:center; gap:10px; flex-wrap:wrap; }
+  .lect-rk{ font-family:"JetBrains Mono",monospace; font-size:.62rem; letter-spacing:.05em; text-transform:uppercase; padding:1px 7px; border-radius:4px; border:1px solid var(--paper-dim); color:var(--paper-dim); white-space:nowrap; line-height:1.6; }
+  .lect-rk.rk-on{ border-color:var(--gold); color:var(--gold); }
+  .lect-carte .nw-rk{ display:none; }
+  .lect-imp{ margin-left:0; display:inline-flex; align-items:center; gap:6px; font-family:"JetBrains Mono",monospace; font-size:.68rem; font-weight:600;
     letter-spacing:.06em; text-transform:uppercase; color:var(--paper); white-space:nowrap; }
   .lect-imp svg{ width:12px; height:12px; fill:currentColor; flex:none; }
   .lect-imp svg .vide{ opacity:.25; }
   .lect-imp.imp-3{ color:var(--gold); }
   .lect-carte .nw-imp{ display:none; }
+  .lect-sens{ display:flex; justify-content:space-between; margin:2px 0 0; font-size:.68rem; color:var(--paper-dim); letter-spacing:.04em; }
+  .lect-aide-geste{ margin:6px 0 0; font-size:.8rem; color:var(--gold); }
+  .lect-scene.rebond{ animation:lect-rebond .28s ease-out; }
+  @keyframes lect-rebond{ 0%{ transform:translateX(0); } 35%{ transform:translateX(-14px); } 100%{ transform:translateX(0); } }
+  @media (prefers-reduced-motion: reduce){ .lect-scene.rebond{ animation:none; } }
   .lect-rail{ list-style:none; margin:0; padding:0; display:flex; position:relative; }
   .lect-rail::before{ content:""; position:absolute; left:calc(100% / 14); right:calc(100% / 14); top:10px; height:2px; background:var(--hairline); }
   .lect-rail li{ flex:1 1 0; display:flex; position:relative; color:var(--paper-dim); }
@@ -1274,7 +1283,7 @@
     sc.addEventListener('touchend', function (ev) {
       if (x0 === null) return;
       var t = ev.changedTouches[0], dx = t.clientX - x0, dy = t.clientY - y0; x0 = null;
-      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.2) aller(dx < 0 ? i + 1 : i - 1);   // choix du propriétaire : balayer vers la gauche recule dans le temps
+      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.2) aller(dx > 0 ? i + 1 : i - 1);   // choix du propriétaire : frise du récent (gauche) à l'ancien (droite), pouce de gauche à droite = plus ancien
     }, { passive: true });
   }
   function carteFinale() {
@@ -1285,7 +1294,7 @@
   }
   function jourTexte(iso, opt) { var p = iso.split('-'); return new Date(Date.UTC(+p[0], +p[1] - 1, +p[2], 12)).toLocaleDateString('fr-FR', Object.assign({ timeZone: 'UTC' }, opt)); }
   function indexDuJour(d) { for (var k = 0; k < cartes.length; k++) { if (cartes[k].getAttribute('data-date') === d) return k; } return -1; }
-  function frise(iso, imp) {
+  function frise(iso, imp, nouveau, carte) {
     // Frise des 7 jours : le jour de l'actualité affichée est en doré, les autres jours restent discrets.
     var jours = [];
     Array.prototype.forEach.call(liste.querySelectorAll('article.nw'), function (c) { var d = c.getAttribute('data-date'); if (d && jours.indexOf(d) < 0) jours.push(d); });
@@ -1293,6 +1302,8 @@
     var dernier = jours[jours.length - 1]; jours.reverse();   // frise : le plus récent à gauche, le plus ancien à droite
     var ecart = iso ? Math.round((Date.parse(dernier) - Date.parse(iso)) / 86400000) : 0;
     var quand = !iso ? '' : ecart <= 0 ? 'Aujourd’hui' : ecart === 1 ? 'Hier' : 'Il y a ' + ecart + ' jours';
+    var rk = carte && carte.querySelector('.nw-rk.rk-on, .nw-rk.rk-off'), risque = '';
+    if (rk) { var on = rk.classList.contains('rk-on'); risque = '<span class="lect-rk ' + (on ? 'rk-on' : 'rk-off') + '" title="' + (rk.getAttribute('title') || '').replace(/"/g, '&quot;') + '">' + (on ? 'Risk on' : 'Risk off') + '</span>'; }
     var el = document.createElement('div'); el.className = 'lect-temps';
     var rail = jours.map(function (d) {
       var premier = indexDuJour(d), ok = premier >= 0;
@@ -1302,8 +1313,9 @@
     }).join('');
     el.innerHTML = '<p class="lect-rew"><span class="actu-label">On rembobine</span>' + (iso ? '<span class="lect-quand"><strong>' + jourTexte(iso, { weekday: 'long', day: 'numeric', month: 'long' }) +
       '</strong> · ' + quand + '</span>' : '') +
-      '<span class="lect-imp imp-' + imp + '"><svg viewBox="0 0 12 12" aria-hidden="true"><rect x="0" y="7" width="3" height="5" rx="1"' + (imp >= 1 ? '' : ' class="vide"') + '/><rect x="4.5" y="4" width="3" height="8" rx="1"' + (imp >= 2 ? '' : ' class="vide"') +
-      '/><rect x="9" y="0" width="3" height="12" rx="1"' + (imp >= 3 ? '' : ' class="vide"') + '/></svg>' + (imp >= 3 ? 'Majeure' : 'Importante') + '</span></p><ol class="lect-rail" aria-label="Les 7 derniers jours">' + rail + '</ol>';
+      '<span class="lect-droite">' + risque + '<span class="lect-imp imp-' + imp + '"><svg viewBox="0 0 12 12" aria-hidden="true"><rect x="0" y="7" width="3" height="5" rx="1"' + (imp >= 1 ? '' : ' class="vide"') + '/><rect x="4.5" y="4" width="3" height="8" rx="1"' + (imp >= 2 ? '' : ' class="vide"') +
+      '/><rect x="9" y="0" width="3" height="12" rx="1"' + (imp >= 3 ? '' : ' class="vide"') + '/></svg>' + (imp >= 3 ? 'Majeure' : 'Importante') + '</span></span></p><ol class="lect-rail" aria-label="Les 7 derniers jours">' + rail + '</ol><p class="lect-sens"><span>← Récent</span><span>Ancien →</span></p>' +
+      (nouveau ? '<p class="lect-aide-geste">Faites glisser le doigt vers la droite pour passer à l’actualité plus ancienne.</p>' : '');
     el.querySelector('.lect-rail').addEventListener('click', function (ev) {
       var b = ev.target.closest ? ev.target.closest('.lect-jour') : null;
       if (b && !b.disabled) aller(indexDuJour(b.getAttribute('data-jour')));
@@ -1315,7 +1327,7 @@
     sc.innerHTML = '';
     if (fin) { sc.innerHTML = carteFinale(); sc.querySelector('.lect-rejouer').addEventListener('click', function () { aller(0); }); }
     else {
-      sc.appendChild(frise(cartes[i].getAttribute('data-date'), parseInt(cartes[i].getAttribute('data-imp') || '1', 10)));
+      sc.appendChild(frise(cartes[i].getAttribute('data-date'), parseInt(cartes[i].getAttribute('data-imp') || '1', 10), i === 0, cartes[i]));
       var c = cartes[i].cloneNode(true);
       c.removeAttribute('id'); c.removeAttribute('hidden'); c.classList.add('lect-carte');
       Array.prototype.forEach.call(c.querySelectorAll('[id]'), function (n) { n.removeAttribute('id'); });
@@ -1327,7 +1339,13 @@
     couche.querySelector('.lect-suiv').disabled = fin;
     sc.scrollTop = 0;
   }
-  function aller(n) { i = Math.max(0, Math.min(cartes.length, n)); afficher(); }
+  function aller(n) {
+    var m = Math.max(0, Math.min(cartes.length, n));
+    if (m === i && couche) {          // butée : petit rebond pour montrer que le geste est reconnu
+      var sc = couche.querySelector('.lect-scene'); sc.classList.remove('rebond'); void sc.offsetWidth; sc.classList.add('rebond'); return;
+    }
+    i = m; afficher();
+  }
   function ouvrirLecteur() {
     cartes = recolter(); avant = document.activeElement;
     if (!couche) construire();
@@ -1343,8 +1361,8 @@
   document.addEventListener('keydown', function (ev) {
     if (!couche || couche.hidden) return;
     if (ev.key === 'Escape') fermer();
-    else if (ev.key === 'ArrowLeft') aller(i + 1);
-    else if (ev.key === 'ArrowRight') aller(i - 1);
+    else if (ev.key === 'ArrowRight') aller(i + 1);
+    else if (ev.key === 'ArrowLeft') aller(i - 1);
     else if (ev.key === 'Tab') {
       var f = Array.prototype.filter.call(couche.querySelectorAll('button:not([disabled]), a[href]'), function (n) { return n.offsetParent !== null; });
       if (!f.length) return;
