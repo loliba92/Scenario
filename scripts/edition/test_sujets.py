@@ -228,7 +228,9 @@ class MardiEtProchainsTest(unittest.TestCase):
         p = sj.prochains(d, date(2026, 11, 30), 7)
         self.assertEqual(p[0]["origine"], "flux")
         self.assertEqual(p[0]["section"], "geopolitique")
-        self.assertEqual(p[6]["section"], "sport")
+        # les jours sans sujet dans leur domaine se replient sur un autre domaine (ici le sport, seul restant)
+        self.assertIn("sport", [x["section"] for x in p])
+        self.assertTrue(all(x["repli"] for x in p if x["section"] == "sport"))
         self.assertEqual(len(p), 7)
 
     def test_prochains_ne_repete_pas_un_sujet(self):
@@ -685,6 +687,30 @@ class SujetDuJourTest(unittest.TestCase):
         for _, e in sj.sujets(d):
             e["statut"] = "publie"
         self.assertIsNone(sj.sujet_du_jour(d, jour=datetime.date(2026, 10, 3)))
+
+    def test_repli_quand_le_domaine_du_jour_est_vide(self):
+        d = sj.parse_md(mini_md())
+        for _, e in sj.sujets(d):
+            if _["cle"] == "culture":
+                e["statut"] = "publie"
+        samedi = datetime.date(2026, 10, 3)
+        r = sj.sujet_du_jour(d, jour=samedi, veille="geopolitique")
+        self.assertIsNotNone(r, "plus de sujet de culture : repli sur un autre domaine")
+        self.assertEqual(r[0]["cle"], "economie")
+        # le domaine de la veille est évité tant qu'un autre domaine a des sujets
+        d["sections"].append({"cle": "sciences", "titre": "sciences", "entrees": [
+            dict(e, id="sc-1", titre="Un sujet de sciences") for e in d["sections"][-1]["entrees"][:1]]})
+        autre = sj.sujet_du_jour(d, jour=samedi, veille="economie")
+        self.assertEqual(autre[0]["cle"], "sciences")
+        # un registre imposé en ligne de commande ne se replie jamais
+        self.assertIsNone(sj.sujet_du_jour(d, "culture", jour=samedi))
+
+    def test_registre_de_la_veille_lit_le_brief(self):
+        tmp = Path(tempfile.mkdtemp())
+        (tmp / "editorial-briefs").mkdir()
+        (tmp / "editorial-briefs" / "2026-10-02.json").write_text('{"registre": "sciences"}', encoding="utf-8")
+        self.assertEqual(sj.registre_de_la_veille(datetime.date(2026, 10, 3), tmp), "sciences")
+        self.assertEqual(sj.registre_de_la_veille(datetime.date(2026, 10, 4), tmp), "culture", "sans brief : la grille")
 
     def test_dossier_texte(self):
         d = sj.parse_md(mini_md())

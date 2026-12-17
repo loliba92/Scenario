@@ -224,7 +224,7 @@ def dossier_du_jour(date_str):
                 + _candidats_flux(date_str))
     return (
         "Le script a déjà appliqué l'Étape 0 : voici, en JSON, LE sujet retenu pour aujourd'hui "
-        "(priorité absolue d'abord, sinon registre du jour). C'est le POINT DE DÉPART de ton brief : "
+        "(priorité absolue d'abord, sinon registre du jour, sinon — domaine du jour vide — repli sur le domaine le mieux fourni, jamais celui de la veille ; le champ « registre » du dossier dit lequel). C'est le POINT DE DÉPART de ton brief : "
         "traite CE sujet, sauf si une restriction de l'Étape 0 l'interdit explicitement — alors "
         "applique l'Étape 1 et mets sujet.origine_id à null.\n\n"
         + json.dumps(sj.dossier_json(*choisi), ensure_ascii=False, indent=2) + "\n\n"

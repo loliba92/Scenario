@@ -883,13 +883,52 @@ def registre_du_mardi(jour: date) -> list[str]:
     return list(MARDI_ROTATION[n:] + MARDI_ROTATION[:n])
 
 
-def sujet_du_jour(data: dict, registre: str | None = None, jour: date | None = None):
+def registre_de_la_veille(jour: date, racine: Path | None = None) -> str:
+    """Registre de l'édition de la veille : celui de son brief s'il existe (il peut avoir été un repli),
+    sinon celui que la grille hebdomadaire prévoyait ce jour-là."""
+    veille = jour - timedelta(days=1)
+    f = (racine or ROOT) / "editorial-briefs" / f"{veille.isoformat()}.json"
+    try:
+        r = json.loads(f.read_text(encoding="utf-8")).get("registre")
+        if isinstance(r, str) and r:
+            return r
+    except (OSError, ValueError, AttributeError):
+        pass
+    return REGISTRE_DU_JOUR[veille.weekday()]
+
+
+def _eligibles(sec: dict, pris: set | None = None) -> list[dict]:
+    return [e for e in sec["entrees"]
+            if e["type"] == "sujet" and eligible(e) and e["id"] not in (pris or ())]
+
+
+def sujet_de_repli(data: dict, exclure=(), pris: set | None = None):
+    """Repli quand le domaine du jour est vide : le premier sujet éligible de la section d'un AUTRE domaine
+    qui en a le plus en réserve (les files les plus pleines sont vidées en premier ; à égalité, l'ordre du
+    fichier). `exclure` : domaines à ne pas prendre (celui de la veille). « Priorité absolue » et
+    « carte blanche » ne servent pas de repli. None si rien."""
+    meilleur = None
+    for sec in data["sections"]:
+        if sec["cle"] in ("priorite_absolue", "carte_blanche") or sec["cle"] in exclure:
+            continue
+        liste = _eligibles(sec, pris)
+        if liste and (meilleur is None or len(liste) > meilleur[0]):
+            meilleur = (len(liste), sec, liste[0])
+    return (meilleur[1], meilleur[2]) if meilleur else None
+
+
+def sujet_du_jour(data: dict, registre: str | None = None, jour: date | None = None,
+                  veille: str | None = None, pris: set | None = None):
     """(section, sujet) que la routine doit traiter : d'abord le premier sujet éligible de
     « Priorité absolue », sinon le premier éligible de la section du registre du jour
     (`registre`, ou celle du jour de la semaine). Le mardi : les suggestions de lecteurs
     (carte blanche) d'abord, sinon une section d'actualité en rotation (MARDI_ROTATION).
+    Quand le registre n'est pas imposé (`registre=None`) et que son domaine est vide, repli sur un autre
+    domaine (`sujet_de_repli`), jamais celui de la veille (`veille`, lu dans les briefs si absent) ni, si possible, celui de demain :
+    le jour reste attaché à un domaine, sans jamais rester sans sujet.
     None si rien n'est éligible."""
     jour = jour or date.today()
+    impose = registre is not None
     if registre is None:
         registre = REGISTRE_DU_JOUR[jour.weekday()]
     cles = ["priorite_absolue", registre]
@@ -898,10 +937,18 @@ def sujet_du_jour(data: dict, registre: str | None = None, jour: date | None = N
     for cle in cles:
         sec = next((s for s in data["sections"] if s["cle"] == cle), None)
         if sec:
-            for e in sec["entrees"]:
-                if e["type"] == "sujet" and eligible(e):
-                    return sec, e
-    return None
+            liste = _eligibles(sec, pris)
+            if liste:
+                return sec, liste[0]
+    if impose:
+        return None
+    if veille is None:
+        veille = registre_de_la_veille(jour)
+    # On évite aussi le domaine prévu demain, pour ne pas le servir deux jours de suite.
+    demain = REGISTRE_DU_JOUR[(jour + timedelta(days=1)).weekday()]
+    return (sujet_de_repli(data, exclure={veille, demain}, pris=pris)
+            or sujet_de_repli(data, exclure={veille}, pris=pris)
+            or sujet_de_repli(data, pris=pris))
 
 
 PREFIXE_FLUX = "Origine : flux RSS"
@@ -918,25 +965,22 @@ def prochains(data: dict, debut: date | None = None, nombre: int = 7) -> list[di
     debut = debut or date.today()
     # Un sujet n'est pris qu'une fois : on simule en marquant publiés ceux déjà désignés.
     pris, out = set(), []
+    veille = None
     for k in range(nombre):
         jour = debut + timedelta(days=k)
-        r = None
-        cles = ["priorite_absolue", REGISTRE_DU_JOUR[jour.weekday()]]
-        if cles[1] == "carte_blanche":
-            cles += registre_du_mardi(jour)
-        for cle in cles:
-            sec = next((x for x in data["sections"] if x["cle"] == cle), None)
-            r = next(((sec, e) for e in (sec["entrees"] if sec else [])
-                      if e["type"] == "sujet" and eligible(e) and e["id"] not in pris), None)
-            if r:
-                break
+        r = sujet_du_jour(data, jour=jour, veille=veille or registre_de_la_veille(jour), pris=pris)
         if r:
             pris.add(r[1]["id"])
+            veille = r[0]["cle"]
+            reg_prevu = REGISTRE_DU_JOUR[jour.weekday()]
             out.append({"date": jour.isoformat(), "jour": _JOURS[jour.weekday()], "section": r[0]["cle"],
-                        "titre": r[1]["titre"], "origine": origine_du_sujet(r[1])})
+                        "titre": r[1]["titre"], "origine": origine_du_sujet(r[1]),
+                        "repli": r[0]["cle"] not in ("priorite_absolue", reg_prevu)
+                        and not (reg_prevu == "carte_blanche" and r[0]["cle"] in MARDI_ROTATION)})
         else:
+            veille = None
             out.append({"date": jour.isoformat(), "jour": _JOURS[jour.weekday()], "section": None,
-                        "titre": None, "origine": None})
+                        "titre": None, "origine": None, "repli": False})
     return out
 
 
@@ -1234,7 +1278,7 @@ def _main(argv=None) -> int:
         data, _ = load_synced()
         liste = prochains(data)
         for p_ in liste:
-            print(f"{p_['date']} {p_['jour']:9s} {str(p_['section'] or '-'):20s} [{str(p_['origine'] or '-'):6s}] {p_['titre'] or '(aucun sujet : auto-sélection)'}")
+            print(f"{p_['date']} {p_['jour']:9s} {str(p_['section'] or '-'):20s} [{str(p_['origine'] or '-'):6s}] {'(repli) ' if p_.get('repli') else ''}{p_['titre'] or '(aucun sujet : auto-sélection)'}")
         nb = sum(1 for p_ in liste if p_["origine"] == "flux")
         print(f"\n{nb} sujet(s) sur {len(liste)} viennent des flux RSS, {sum(1 for p_ in liste if p_['origine'] == 'ancien')} sont des anciens.")
         return 0
