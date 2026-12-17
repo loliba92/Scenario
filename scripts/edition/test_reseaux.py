@@ -572,3 +572,20 @@ class CadrageImageTest(unittest.TestCase):
 
     def test_photo_illisible_cadrage_demande(self):
         self.assertEqual(self.g.y_sans_texte(self.tmp / "absente.png", 50, 40), 40)
+
+
+class MatiereEditionTest(unittest.TestCase):
+    def test_toutes_les_matieres_des_archives_ont_un_libelle(self):
+        """Une matière sans libellé donnait une image sans pavé doré (édition du 17 décembre : « economie » manquait)."""
+        import re
+        manquantes = set()
+        for f in (r.ARCHIVES_EDITION).glob("20*.html"):
+            m = re.search(r'<meta name="domain" content="([^"]+)"', f.read_text(encoding="utf-8")[:40000])
+            if m and m.group(1) not in r.MATIERES_EDITION:
+                manquantes.add(m.group(1))
+        self.assertEqual(manquantes, set())
+
+    def test_economie_et_geopolitique(self):
+        self.assertEqual(r.MATIERES_EDITION["economie"], "Économie")
+        self.assertEqual(r.MATIERES_EDITION["geopolitique"], "Géopolitique")
+
