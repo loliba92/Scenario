@@ -314,6 +314,7 @@ class RenduTest(unittest.TestCase):
             self.assertIn(libelle, page)
         self.assertIn("ArrowRight", page)
         self.assertIn("Escape", page)
+        self.assertIn("lect-rk", page)                           # risk on / risk off repris dans le bandeau
         self.assertIn("lect-jour", page)                         # dates de la frise cliquables
         self.assertIn("lect-imp", page)                          # niveau d'importance affiché, lecture par date
         self.assertIn("On rembobine", page)                       # frise des 7 jours au-dessus de chaque actualité lue
