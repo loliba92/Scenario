@@ -1288,7 +1288,8 @@
     var jours = [];
     Array.prototype.forEach.call(liste.querySelectorAll('article.nw'), function (c) { var d = c.getAttribute('data-date'); if (d && jours.indexOf(d) < 0) jours.push(d); });
     jours.sort(); jours = jours.slice(-7);
-    var dernier = jours[jours.length - 1], ecart = iso ? Math.round((Date.parse(dernier) - Date.parse(iso)) / 86400000) : 0;
+    var dernier = jours[jours.length - 1]; jours.reverse();   // frise : le plus récent à gauche, le plus ancien à droite
+    var ecart = iso ? Math.round((Date.parse(dernier) - Date.parse(iso)) / 86400000) : 0;
     var quand = !iso ? '' : ecart <= 0 ? 'Aujourd’hui' : ecart === 1 ? 'Hier' : 'Il y a ' + ecart + ' jours';
     var el = document.createElement('div'); el.className = 'lect-temps';
     var rail = jours.map(function (d) {
@@ -1340,8 +1341,8 @@
   document.addEventListener('keydown', function (ev) {
     if (!couche || couche.hidden) return;
     if (ev.key === 'Escape') fermer();
-    else if (ev.key === 'ArrowLeft') aller(i + 1);
-    else if (ev.key === 'ArrowRight') aller(i - 1);
+    else if (ev.key === 'ArrowRight') aller(i + 1);
+    else if (ev.key === 'ArrowLeft') aller(i - 1);
     else if (ev.key === 'Tab') {
       var f = Array.prototype.filter.call(couche.querySelectorAll('button:not([disabled]), a[href]'), function (n) { return n.offsetParent !== null; });
       if (!f.length) return;
