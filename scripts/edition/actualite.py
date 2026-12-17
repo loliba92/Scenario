@@ -1935,7 +1935,7 @@ def rendre_contenu(donnees: dict, histo_themes: dict | None = None, registre_the
          f'{e(f"{int(sources.get("articles_lus") or 0):,}".replace(",", " "))} articles lus</p>',
          '<p class="lect-zone"><button type="button" class="lect-ouvrir" id="lect-ouvrir" aria-haspopup="dialog" hidden>'
          '<span class="lect-ico" aria-hidden="true">▶</span> Lire les actualités une par une</button>'
-         '<span class="lect-aide" id="lect-aide" hidden>Les plus importantes des 7 jours, jour par jour, du plus récent au plus ancien.</span></p>',
+         '<span class="lect-aide" id="lect-aide" hidden>Les plus importantes des 7 jours, jour par jour, du plus récent au plus ancien. Touchez une date pour y aller.</span></p>',
          "</div></section>"]
     h.append('<div class="wrap th-actif-zone"><p class="th-actif" id="th-actif" role="status" tabindex="-1" hidden>Vous ne voyez que le thème : <strong></strong>'
              '<button type="button" id="th-reset">Tout afficher ✕</button></p></div>')
@@ -2129,8 +2129,8 @@ JS_LECTEUR = """<script>
       '<div class="lect-haut"><p class="lect-cpt" aria-live="polite"></p><button type="button" class="lect-fermer">Fermer <span aria-hidden="true">✕</span></button></div>' +
       '<div class="lect-barre" aria-hidden="true"><span></span></div>' +
       '<div class="lect-scene" tabindex="-1"></div>' +
-      '<div class="lect-bas"><button type="button" class="lect-prec"><span aria-hidden="true">←</span> Précédente</button>' +
-      '<button type="button" class="lect-suiv">Suivante <span aria-hidden="true">→</span></button></div>';
+      '<div class="lect-bas"><button type="button" class="lect-prec">Précédente</button>' +
+      '<button type="button" class="lect-suiv">Suivante</button></div>';
     document.body.appendChild(couche);
     couche.querySelector('.lect-fermer').addEventListener('click', fermer);
     couche.querySelector('.lect-prec').addEventListener('click', function () { aller(i - 1); });
@@ -2140,7 +2140,7 @@ JS_LECTEUR = """<script>
     sc.addEventListener('touchend', function (ev) {
       if (x0 === null) return;
       var t = ev.changedTouches[0], dx = t.clientX - x0, dy = t.clientY - y0; x0 = null;
-      if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) aller(dx < 0 ? i + 1 : i - 1);
+      if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) aller(dx > 0 ? i + 1 : i - 1);
     }, { passive: true });
   }
   function carteFinale() {
@@ -2150,6 +2150,7 @@ JS_LECTEUR = """<script>
       '<button type="button" class="lect-rejouer">Recommencer</button></p></div>';
   }
   function jourTexte(iso, opt) { var p = iso.split('-'); return new Date(Date.UTC(+p[0], +p[1] - 1, +p[2], 12)).toLocaleDateString('fr-FR', Object.assign({ timeZone: 'UTC' }, opt)); }
+  function indexDuJour(d) { for (var k = 0; k < cartes.length; k++) { if (cartes[k].getAttribute('data-date') === d) return k; } return -1; }
   function frise(iso, imp) {
     // Frise des 7 jours : le jour de l'actualité affichée est en doré, les autres jours restent discrets.
     var jours = [];
@@ -2159,13 +2160,19 @@ JS_LECTEUR = """<script>
     var quand = !iso ? '' : ecart <= 0 ? 'Aujourd\u2019hui' : ecart === 1 ? 'Hier' : 'Il y a ' + ecart + ' jours';
     var el = document.createElement('div'); el.className = 'lect-temps';
     var rail = jours.map(function (d) {
-      return '<li class="' + (d === iso ? 'ici' : '') + '"' + (d === iso ? ' aria-current="date"' : '') + '><span class="pt"></span><b>' + (+d.slice(8)) + '</b><i>' +
-        jourTexte(d, { weekday: 'short' }).replace('.', '') + '</i></li>';
+      var premier = indexDuJour(d), ok = premier >= 0;
+      return '<li class="' + (d === iso ? 'ici' : '') + '"><button type="button" class="lect-jour" data-jour="' + d + '"' + (d === iso ? ' aria-current="date"' : '') + (ok ? '' : ' disabled') +
+        ' aria-label="' + (ok ? 'Aller au ' : 'Aucune actualité importante le ') + jourTexte(d, { weekday: 'long', day: 'numeric', month: 'long' }) + '"><span class="pt"></span><b>' + (+d.slice(8)) + '</b><i>' +
+        jourTexte(d, { weekday: 'short' }).replace('.', '') + '</i></button></li>';
     }).join('');
     el.innerHTML = '<p class="lect-rew"><span class="actu-label">On rembobine</span>' + (iso ? '<span class="lect-quand"><strong>' + jourTexte(iso, { weekday: 'long', day: 'numeric', month: 'long' }) +
       '</strong> \u00b7 ' + quand + '</span>' : '') +
       '<span class="lect-imp imp-' + imp + '"><svg viewBox="0 0 12 12" aria-hidden="true"><rect x="0" y="7" width="3" height="5" rx="1"' + (imp >= 1 ? '' : ' class="vide"') + '/><rect x="4.5" y="4" width="3" height="8" rx="1"' + (imp >= 2 ? '' : ' class="vide"') +
       '/><rect x="9" y="0" width="3" height="12" rx="1"' + (imp >= 3 ? '' : ' class="vide"') + '/></svg>' + (imp >= 3 ? 'Majeure' : 'Importante') + '</span></p><ol class="lect-rail" aria-label="Les 7 derniers jours">' + rail + '</ol>';
+    el.querySelector('.lect-rail').addEventListener('click', function (ev) {
+      var b = ev.target.closest ? ev.target.closest('.lect-jour') : null;
+      if (b && !b.disabled) aller(indexDuJour(b.getAttribute('data-jour')));
+    });
     return el;
   }
   function afficher() {
@@ -2201,8 +2208,8 @@ JS_LECTEUR = """<script>
   document.addEventListener('keydown', function (ev) {
     if (!couche || couche.hidden) return;
     if (ev.key === 'Escape') fermer();
-    else if (ev.key === 'ArrowRight') aller(i + 1);
-    else if (ev.key === 'ArrowLeft') aller(i - 1);
+    else if (ev.key === 'ArrowLeft') aller(i + 1);
+    else if (ev.key === 'ArrowRight') aller(i - 1);
     else if (ev.key === 'Tab') {
       var f = Array.prototype.filter.call(couche.querySelectorAll('button:not([disabled]), a[href]'), function (n) { return n.offsetParent !== null; });
       if (!f.length) return;
@@ -2440,8 +2447,11 @@ CSS_PAGE = """
   .lect-imp.imp-3{ color:var(--gold); }
   .lect-carte .nw-imp{ display:none; }
   .lect-rail{ list-style:none; margin:0; padding:0; display:flex; position:relative; }
-  .lect-rail::before{ content:""; position:absolute; left:calc(100% / 14); right:calc(100% / 14); top:5px; height:2px; background:var(--hairline); }
-  .lect-rail li{ flex:1 1 0; display:flex; flex-direction:column; align-items:center; gap:2px; position:relative; color:var(--paper-dim); }
+  .lect-rail::before{ content:""; position:absolute; left:calc(100% / 14); right:calc(100% / 14); top:10px; height:2px; background:var(--hairline); }
+  .lect-rail li{ flex:1 1 0; display:flex; position:relative; color:var(--paper-dim); }
+  .lect-jour{ flex:1 1 auto; display:flex; flex-direction:column; align-items:center; gap:2px; font:inherit; color:inherit; background:none; border:0; padding:4px 0 6px; cursor:pointer; }
+  .lect-jour:disabled{ opacity:.4; cursor:default; }
+  .lect-jour:not(:disabled):hover .pt{ border-color:var(--gold); }
   .lect-rail .pt{ width:12px; height:12px; border-radius:50%; background:var(--ink,#0e0c09); border:2px solid var(--hairline); box-sizing:border-box; }
   .lect-rail b{ font-family:"JetBrains Mono",monospace; font-size:.74rem; font-weight:600; }
   .lect-rail i{ font-style:normal; font-size:.62rem; text-transform:uppercase; letter-spacing:.05em; }
