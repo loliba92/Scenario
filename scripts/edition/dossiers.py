@@ -1,0 +1,380 @@
+#!/usr/bin/env python3
+"""Dossiers : une page durable par thème de l'actualité (dossiers/<thème>.html).
+
+Un thème (voir themes.py : « Présidentielle 2027 », « Ukraine et Russie »…) regroupe les actualités d'une même affaire. La page
+« L'actualité » ne garde que 7 jours et change chaque jour ; un dossier, lui, a une adresse fixe et une chronologie qui s'allonge :
+c'est la page que l'on partage, et celle que Google et les moteurs de réponse peuvent classer.
+
+- data/dossiers.json garde, par thème, les actualités déjà vues (90 jours, 200 au plus), avec le résumé « En clair » et les liens
+  des médias. Rien n'est recopié des articles : ce sont nos résumés et des liens.
+- Une page n'est créée qu'à partir de MIN_ENTREES actualités sur MIN_JOURS jours : jamais de page mince.
+- Une suite de la même affaire garde sa fiche d'origine (étape datée) : la chronologie montre chaque étape.
+- Les pages sont ajoutées au plan du site (sitemap.xml). Les éditions que Scénario a consacrées au thème sont liées.
+
+Lancement seul : `python3 scripts/edition/dossiers.py` (relit data/actualite.json, jamais de modèle ni de réseau).
+"""
+from __future__ import annotations
+
+import datetime as dt
+import html
+import json
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+HISTORIQUE = ROOT / "data" / "dossiers.json"
+DOSSIERS = ROOT / "dossiers"
+GABARIT = Path(__file__).with_name("actualite_gabarit.html")
+SITEMAP = ROOT / "sitemap.xml"
+SITE = "https://lesscenarios.fr"
+URL_ACTUALITE = f"{SITE}/actualite.html"
+
+MIN_ENTREES = 5            # actualités au minimum pour qu'un thème ait sa page
+MIN_JOURS = 2              # …réparties sur au moins deux jours (un jour chargé ne fait pas un dossier)
+CONSERVATION_JOURS = 90
+MAX_ENTREES = 200
+MAX_LIENS = 2              # liens de médias gardés par actualité
+AUTRES_MAX = 8             # autres dossiers proposés en bas de page
+DIRECTEUR = "Olivier Bertrand"     # éditeur et directeur de la publication (mentions-legales.html) : signature des pages, comme les éditions
+
+JOURS = ["lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche"]
+MOIS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"]
+NBSP = "\u00a0"
+
+
+def e(s) -> str:
+    return html.escape(str(s if s is not None else ""), quote=True)
+
+
+def typo(s) -> str:
+    """Échappe et colle « ? ! : ; » » à ce qui précède (espace insécable) : jamais seuls en début de ligne."""
+    return re.sub(r" (?=[?!:;»])", "&nbsp;", e(s)).replace("« ", "«&nbsp;")
+
+
+def slug(libelle: str) -> str:
+    import themes
+    return themes.slug(libelle)
+
+
+def _date(iso: str) -> dt.date | None:
+    try:
+        return dt.date.fromisoformat(iso)
+    except (ValueError, TypeError):
+        return None
+
+
+def jour_long(iso: str, annee: bool = False) -> str:
+    d = _date(iso)
+    if not d:
+        return ""
+    t = f"{JOURS[d.weekday()]} {'1er' if d.day == 1 else d.day} {MOIS[d.month - 1]}"
+    return f"{t} {d.year}" if annee else t
+
+
+# ---------------------------------------------------------------- historique
+
+def liens_uniques(liens: list[dict]) -> list[dict]:
+    """Un média n'est cité qu'une fois (son premier article), MAX_LIENS au plus ; seuls les liens sécurisés sont gardés."""
+    vus, out = set(), []
+    for l in liens:
+        src, url = (l.get("source") or "").strip(), str(l.get("url") or "")
+        if url.startswith("https://") and src not in vus:
+            vus.add(src)
+            out.append({"source": src, "url": url})
+    return out[:MAX_LIENS]
+
+
+def entree_depuis(it: dict, jour: str) -> dict:
+    c = it.get("couverture") or {}
+    edition = {"date": c["date"], "titre": c.get("titre") or ""} if c.get("etat") == "traite" and c.get("date") else None
+    return {
+        "id": it["id"],
+        "date": it.get("date") or jour,
+        "titre": (it.get("titre_fr") or it.get("titre") or "").strip(),
+        "en_clair": (it.get("en_clair") or "").strip(),
+        "liens": liens_uniques(it.get("liens") or []),
+        "medias": len(it.get("medias") or []),
+        "note": it.get("note") or 0,
+        "edition": edition,
+    }
+
+
+def _eligible(it: dict) -> bool:
+    return bool(it.get("theme") and it.get("en_clair") and (it.get("titre_fr") or it.get("titre"))
+                and not it.get("doublon_de") and not it.get("incoherent"))
+
+
+def mettre_a_jour_historique(donnees: dict, histo: dict | None) -> dict:
+    """Ajoute (ou met à jour) les actualités rangées dans un thème. Une fiche devenue doublon d'une autre le MÊME jour disparaît ;
+    si les dates diffèrent, elle reste : c'est une étape de l'affaire."""
+    histo = histo if isinstance(histo, dict) and isinstance(histo.get("themes"), dict) else {"version": 1, "themes": {}}
+    themes_h = histo["themes"]
+    actuels = {it["id"]: it for items in donnees["jours"].values() for it in items}
+    for jour, items in donnees["jours"].items():
+        for it in items:
+            if not _eligible(it):
+                continue
+            th = themes_h.setdefault(it["theme"], {"entrees": []})
+            e_new = entree_depuis(it, jour)
+            for i, ancienne in enumerate(th["entrees"]):
+                if ancienne["id"] == it["id"]:
+                    th["entrees"][i] = e_new
+                    break
+            else:
+                th["entrees"].append(e_new)
+    limite = (_date(donnees["genere_le"]) or dt.date.today()) - dt.timedelta(days=CONSERVATION_JOURS)
+    for nom in list(themes_h):
+        gardees = []
+        for en in themes_h[nom].get("entrees", []):
+            src = actuels.get(en["id"])
+            cible = actuels.get((src or {}).get("doublon_de") or "")
+            if cible is not None and (cible.get("date") or "") == en.get("date"):
+                continue                                   # même nouvelle, même jour : la fiche gardée suffit
+            if (_date(en.get("date")) or limite) < limite:
+                continue
+            gardees.append(en)
+        gardees.sort(key=lambda x: (x["date"], x.get("note") or 0), reverse=True)
+        if gardees:
+            themes_h[nom]["entrees"] = gardees[:MAX_ENTREES]
+        else:
+            del themes_h[nom]
+    histo["genere_le"] = donnees["genere_le"]
+    return histo
+
+
+def qualifies(histo: dict) -> list[str]:
+    """Thèmes qui ont assez de matière pour leur page, du plus fourni au moins fourni."""
+    out = []
+    for nom, th in histo.get("themes", {}).items():
+        ens = th.get("entrees", [])
+        if len(ens) >= MIN_ENTREES and len({x["date"] for x in ens}) >= MIN_JOURS:
+            out.append(nom)
+    return sorted(out, key=lambda n: (-len(histo["themes"][n]["entrees"]), n))
+
+
+# ---------------------------------------------------------------- rendu
+
+CSS = """
+  /* ---- Dossiers : une page durable par thème (scripts/edition/dossiers.py) ---- */
+  .dos-corps{ max-width:820px; }
+  .dos-jour{ font-family:"JetBrains Mono",monospace; font-size:.72rem; letter-spacing:.1em; text-transform:uppercase; color:var(--paper-dim); font-weight:600; margin:24px 0 10px; }
+  .dos-jour:first-of-type{ margin-top:6px; }
+  .dos-liste{ list-style:none; margin:0; padding:0; display:grid; gap:12px; }
+  .dos-it{ background:var(--surface); border:1px solid var(--hairline); border-radius:14px; padding:14px 16px 12px; }
+  .dos-titre{ font-family:"Fraunces",Georgia,serif; font-weight:600; font-size:1.08rem; line-height:1.28; margin:0 0 6px; text-wrap:balance; }
+  .dos-resume{ margin:0 0 8px; font-size:.95rem; line-height:1.5; text-wrap:pretty; }
+  .dos-src{ margin:0; font-size:.8rem; color:var(--paper-dim); }
+  .dos-src a{ color:var(--gold); text-decoration:none; border-bottom:1px solid rgba(207,157,76,.4); }
+  .dos-src a:hover{ border-bottom-color:var(--gold); }
+  .dos-eds{ list-style:none; margin:0; padding:0; display:grid; gap:8px; }
+  .dos-eds a{ color:var(--paper); text-decoration:none; border-bottom:1px solid var(--hairline); }
+  .dos-eds a:hover{ border-bottom-color:var(--gold); }
+  .dos-eds time{ font-family:"JetBrains Mono",monospace; font-size:.72rem; color:var(--paper-dim); margin-right:8px; }
+  .dos-autres{ display:flex; flex-wrap:wrap; gap:8px; margin:0; padding:0; list-style:none; }
+  .dos-autres a{ display:inline-block; padding:6px 12px; border:1px solid var(--hairline); border-radius:999px; color:var(--paper); text-decoration:none; font-size:.85rem; }
+  .dos-autres a:hover{ border-color:var(--gold); color:var(--gold); }
+  .dos-signature a, .dos-editeur a{ color:var(--gold); text-decoration:none; border-bottom:1px solid rgba(207,157,76,.4); }
+  .dos-editeur{ margin:0; font-size:.9rem; line-height:1.55; color:var(--paper-dim); max-width:70ch; text-wrap:pretty; }
+  .dos-signature{ margin-top:4px; }
+  .dos-retour{ margin:22px 0 4px; font-size:.9rem; }
+  .dos-retour a{ color:var(--gold); text-decoration:none; }
+  @media (max-width:520px){ .dos-it{ padding:12px 14px 10px; } }
+"""
+
+_RELATIF = re.compile(r'(\b(?:href|src)=")(?!https?:|//|/|#|\.\./|data:|mailto:|tel:|javascript:)')
+
+
+def en_sous_dossier(page: str) -> str:
+    """La page est un cran plus profonde (dossiers/…) : tout lien relatif du gabarit remonte d'un niveau."""
+    page = _RELATIF.sub(r"\1../", page)
+    return page.replace('serviceWorkerPath: "OneSignalSDKWorker.js"', 'serviceWorkerPath: "../OneSignalSDKWorker.js"')
+
+
+def titre_page(lib: str) -> str:
+    return f"{lib}{NBSP}: l'actualité jour après jour — Scénario"
+
+
+def description_page(lib: str, explication: str, maj: str) -> str:
+    base = f"{explication.strip()} Chaque étape datée, avec les médias et, quand il existe, le scénario de Scénario. Mis à jour le {jour_long(maj, True)}."
+    return base if len(base) <= 160 else f"{explication.strip()[:90].rstrip(' ,;.')}… Chaque étape datée et les scénarios de Scénario. Mis à jour le {jour_long(maj, True)}."
+
+
+def _lien_source(l: dict) -> str:
+    return f'<a href="{e(l["url"])}" target="_blank" rel="noopener noreferrer">{e(l["source"] or "Article")}</a>'
+
+
+def _bloc_jours(entrees: list[dict]) -> str:
+    par_jour: dict[str, list[dict]] = {}
+    for en in entrees:
+        par_jour.setdefault(en["date"], []).append(en)
+    h = []
+    for jour in sorted(par_jour, reverse=True):
+        lis = []
+        for en in sorted(par_jour[jour], key=lambda x: -(x.get("note") or 0)):
+            medias = f"Repris par {en['medias']}{NBSP}médias" if en.get("medias", 0) > 1 else "Un média"
+            liens = ", ".join(_lien_source(l) for l in en.get("liens", []))
+            lis.append(f'<li class="dos-it"><h3 class="dos-titre">{typo(en["titre"])}</h3>'
+                       f'<p class="dos-resume">{typo(en["en_clair"])}</p>'
+                       f'<p class="dos-src">{e(medias)}{" · " + liens if liens else ""}</p></li>')
+        h.append(f'<h3 class="dos-jour"><time datetime="{e(jour)}">{e(jour_long(jour))}</time></h3><ul class="dos-liste">{"".join(lis)}</ul>')
+    return "".join(h)
+
+
+def _editions(entrees: list[dict]) -> list[dict]:
+    vues: dict[str, dict] = {}
+    for en in entrees:
+        ed = en.get("edition")
+        if ed and ed.get("date") and ed["date"] not in vues:
+            vues[ed["date"]] = ed
+    return [vues[d] for d in sorted(vues, reverse=True)]
+
+
+def json_ld(lib: str, url: str, entrees: list[dict], maj: str) -> str:
+    items = [{"@type": "ListItem", "position": n, "name": en["titre"], "url": (en["liens"][0]["url"] if en.get("liens") else url)}
+             for n, en in enumerate(entrees[:10], 1)]
+    debut = min((en["date"] for en in entrees), default=maj)
+    page = {"@type": "CollectionPage", "name": titre_page(lib), "url": url, "inLanguage": "fr",
+            "datePublished": debut, "dateModified": maj,
+            "author": {"@type": "Person", "name": DIRECTEUR},
+            "publisher": {"@type": "Organization", "name": "Scénario", "url": SITE + "/",
+                          "logo": {"@type": "ImageObject", "url": f"{SITE}/assets/logo-512.png", "width": 512, "height": 512}},
+            "isPartOf": {"@type": "WebSite", "name": "Scénario", "url": SITE + "/"},
+            "mainEntity": {"@type": "ItemList", "itemListElement": items}}
+    fil = {"@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Accueil", "item": SITE + "/"},
+        {"@type": "ListItem", "position": 2, "name": "L'actualité", "item": URL_ACTUALITE},
+        {"@type": "ListItem", "position": 3, "name": lib, "item": url}]}
+    return '<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@graph": [page, fil]},
+                                                              ensure_ascii=False).replace("</", "<\\/") + "</script>"
+
+
+OG_DEFAUT = f"{SITE}/assets/social/og-image-v2.png"
+
+
+def avec_image(page: str, lib: str, chemin_image: str) -> str:
+    """Image de partage propre au dossier (1200x630) à la place de l'image générale du site."""
+    url = f"{SITE}/{chemin_image}"
+    page = page.replace(f'content="{OG_DEFAUT}"', f'content="{url}"')
+    page = page.replace('<meta property="og:image:width" content="2508">', '<meta property="og:image:width" content="1200">')
+    page = page.replace('<meta property="og:image:height" content="1412">', '<meta property="og:image:height" content="630">')
+    return re.sub(r'(<meta property="og:image:alt" content=")[^"]*(">)',
+                  lambda m: m.group(1) + e(f"Scénario — dossier : {lib}") + m.group(2), page, count=1)
+
+
+def rendre_page(lib: str, entrees: list[dict], explication: str, autres: list[str], maj: str, css_page: str, image: str = "") -> str:
+    url = f"{SITE}/dossiers/{slug(lib)}.html"
+    gabarit = GABARIT.read_text(encoding="utf-8")
+    page = gabarit
+    for cle, val in (("{{TITRE}}", titre_page(lib)), ("{{DESCRIPTION}}", description_page(lib, explication, maj)), ("{{URL}}", url)):
+        page = page.replace(cle, e(val))
+    page = page.replace("{{CSS_PAGE}}", css_page + CSS).replace("{{JSONLD}}", json_ld(lib, url, entrees, maj))
+    debut = min(en["date"] for en in entrees)
+    medias = sum(en.get("medias", 0) for en in entrees)
+    editions = _editions(entrees)
+    h = ['<main id="contenu">', '<section class="hero actu-hero"><div class="wrap dos-corps">',
+         '<p class="actu-label">Dossier</p>', f"<h1>{typo(lib)}</h1>",
+         f'<p class="actu-sous">{typo(explication)}</p>',
+         f'<p class="actu-maj">Mis à jour le <time datetime="{e(maj)}">{e(jour_long(maj, True))}</time> · '
+         f'{len(entrees)}{NBSP}actualités depuis le {e(jour_long(debut))}</p>',
+         f'<p class="actu-maj dos-signature">Publié par <a href="le-projet.html">Scénario</a> · Directeur de la publication{NBSP}: {e(DIRECTEUR)}</p>',
+         "</div></section>"]
+    if editions:
+        lis = "".join(f'<li><time datetime="{e(x["date"])}">{e(jour_long(x["date"], True))}</time>'
+                      f'<a href="archives/{e(x["date"])}.html">{typo(x["titre"] or "Édition du " + x["date"])}</a></li>' for x in editions[:6])
+        h.append('<section class="actu-bloc" id="scenarios"><div class="wrap dos-corps"><h2 class="actu-label">Ce que Scénario en dit</h2>'
+                 f'<ul class="dos-eds">{lis}</ul></div></section>')
+    h.append('<section class="actu-bloc" id="chronologie"><div class="wrap dos-corps"><h2 class="actu-label">Jour après jour</h2>'
+             + _bloc_jours(entrees) + "</div></section>")
+    h.append('<section class="actu-bloc" id="editeur"><div class="wrap dos-corps"><h2 class="actu-label">Qui publie ce dossier</h2>'
+             f'<p class="dos-editeur">Ce dossier est publié par <a href="le-projet.html">Scénario</a>, site édité par {e(DIRECTEUR)}, directeur de la publication '
+             '(<a href="mentions-legales.html">mentions légales</a>). Les résumés « En clair » sont rédigés avec l\'aide d\'une intelligence artificielle, '
+             'sous supervision humaine ; chaque actualité renvoie vers les articles des médias cités, qui restent la source. '
+             'Une erreur à signaler&nbsp;? <a href="contact.html">Écrivez-nous</a>.</p></div></section>')
+    liens = "".join(f'<li><a href="/dossiers/{slug(n)}.html">{typo(n)}</a></li>' for n in autres[:AUTRES_MAX] if n != lib)
+    pied = ['<section class="actu-bloc" id="autres-dossiers"><div class="wrap dos-corps">']
+    if liens:
+        pied.append(f'<h2 class="actu-label">Autres dossiers</h2><ul class="dos-autres">{liens}</ul>')
+    pied.append('<p class="dos-retour"><a href="actualite.html">← L\'actualité du jour</a></p></div></section>')
+    h.append("".join(pied))
+    h.append("</main>")
+    page = page.replace("{{CONTENU}}", "\n".join(h))
+    if image:
+        page = avec_image(page, lib, image)
+    return en_sous_dossier(page)
+
+
+# ---------------------------------------------------------------- plan du site
+
+def maj_sitemap(texte: str, pages: dict[str, str]) -> str:
+    """Ajoute ou met à jour une entrée par dossier (slug -> date). Le reste du plan du site n'est pas touché."""
+    for sl, jour in sorted(pages.items()):
+        loc = f"{SITE}/dossiers/{sl}.html"
+        motif = re.compile(r"(<loc>" + re.escape(loc) + r"</loc>\s*<lastmod>)[^<]*(</lastmod>)")
+        if motif.search(texte):
+            texte = motif.sub(lambda m: m.group(1) + jour + m.group(2), texte, count=1)
+        else:
+            bloc = (f"  <url>\n    <loc>{loc}</loc>\n    <lastmod>{jour}</lastmod>\n"
+                    "    <changefreq>daily</changefreq>\n    <priority>0.5</priority>\n  </url>\n")
+            texte = texte.replace("</urlset>", bloc + "</urlset>", 1)
+    return texte
+
+
+# ---------------------------------------------------------------- programme
+
+def image_du_dossier(lib: str, explication: str, racine: Path = ROOT) -> str:
+    """Chemin (depuis la racine du site) de l'image de partage du dossier ; elle est créée si besoin (une seule fois par thème).
+    Chaîne vide si elle n'existe pas et ne peut pas être créée (pas de navigateur) : la page garde alors l'image générale."""
+    chemin = f"assets/social/dossiers/{slug(lib)}.png"
+    if not (racine / chemin).exists():
+        try:
+            sys.path.insert(0, str(ROOT / "scripts" / "social"))
+            from generate_dossier_image import generer_si_absent
+            generer_si_absent(lib, explication, racine / chemin)
+        except Exception as err:        # noqa: BLE001 — jamais bloquant
+            print(f"Image de dossier ignorée ({lib}) : {type(err).__name__}: {str(err)[:100]}")
+    return chemin if (racine / chemin).exists() else ""
+
+
+def ecrire(donnees: dict, registre: dict | None, css_page: str, racine: Path = ROOT) -> list[str]:
+    """Met l'historique à jour, écrit les pages des thèmes qui en ont assez et le plan du site. Renvoie les thèmes publiés."""
+    chemin = racine / "data" / "dossiers.json"
+    try:
+        ancien = json.loads(chemin.read_text(encoding="utf-8")) if chemin.exists() else None
+    except (OSError, ValueError):
+        ancien = None
+    histo = mettre_a_jour_historique(donnees, ancien)
+    chemin.write_text(json.dumps(histo, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    publies = qualifies(histo)
+    sortie = racine / "dossiers"
+    sortie.mkdir(exist_ok=True)
+    maj = donnees["genere_le"]
+    pages: dict[str, str] = {}
+    for nom in publies:
+        ens = histo["themes"][nom]["entrees"]
+        explication = ((registre or {}).get(nom) or {}).get("explication") or ""
+        if not explication:
+            import themes
+            explication = themes.explication_de(nom, registre)
+        image = image_du_dossier(nom, explication, racine)
+        (sortie / f"{slug(nom)}.html").write_text(rendre_page(nom, ens, explication, publies, maj, css_page, image), encoding="utf-8")
+        pages[slug(nom)] = max(en["date"] for en in ens)
+    plan = racine / "sitemap.xml"
+    if pages and plan.exists():
+        plan.write_text(maj_sitemap(plan.read_text(encoding="utf-8"), pages), encoding="utf-8")
+    return publies
+
+
+def main() -> int:
+    sys.path.insert(0, str(Path(__file__).parent))
+    import actualite as a
+    import themes
+    donnees = json.loads((ROOT / "data" / "actualite.json").read_text(encoding="utf-8"))
+    registre = themes.charger_registre()
+    publies = ecrire(donnees, registre, a.CSS_PAGE + themes.CSS)
+    print(f"Dossiers publiés : {len(publies)} ({', '.join(publies)})")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
