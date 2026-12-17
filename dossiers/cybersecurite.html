@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Cybersécurité : l&#x27;actualité jour après jour — Scénario</title>
+<link rel="canonical" href="https://lesscenarios.fr/dossiers/cybersecurite.html">
+<link rel="alternate" type="application/rss+xml" title="Scénario — L'actualité du jour" href="../feed-actualite.xml">
+<link rel="icon" type="image/svg+xml" href="../assets/logo.svg">
+<link rel="manifest" href="../manifest.webmanifest">
+<meta name="theme-color" content="#10151c">
+<link rel="apple-touch-icon" href="../assets/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Scénario">
+<link rel="stylesheet" href="../assets/pwa-install.css">
+<meta name="description" content="Les piratages, les failles de sécurité, les fuites de données et la protection des échange… Chaque étape datée et les scénarios de Scénario. Mis à jour le jeudi 17 décembre 2026.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Scénario">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:url" content="https://lesscenarios.fr/dossiers/cybersecurite.html">
+<meta property="og:title" content="Cybersécurité : l&#x27;actualité jour après jour — Scénario">
+<meta property="og:description" content="Les piratages, les failles de sécurité, les fuites de données et la protection des échange… Chaque étape datée et les scénarios de Scénario. Mis à jour le jeudi 17 décembre 2026.">
+<meta property="og:image" content="https://lesscenarios.fr/assets/social/dossiers/cybersecurite.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Scénario — dossier : Cybersécurité">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Cybersécurité : l&#x27;actualité jour après jour — Scénario">
+<meta name="twitter:description" content="Les piratages, les failles de sécurité, les fuites de données et la protection des échange… Chaque étape datée et les scénarios de Scénario. Mis à jour le jeudi 17 décembre 2026.">
+<meta name="twitter:image" content="https://lesscenarios.fr/assets/social/dossiers/cybersecurite.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink: #10151c;
+    --surface: #1a212b;
+    --surface-2: #212a35;
+    --hairline: #2c3644;
+    --paper: #ece7da;
+    --paper-dim: #a9a89c;
+    --gold: #cf9d4c;
+    --favorable: #5e9c78;
+    --stable: #6f8fae;
+    --degrade: #bd6248;
+  }
+
+  *,*::before,*::after{ box-sizing: border-box; }
+
+  html{ scroll-behavior: smooth; }
+
+  body{
+    margin:0;
+    background: var(--ink);
+    color: var(--paper);
+    font-family: "Inter", system-ui, sans-serif;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a{ color: inherit; }
+
+  ::selection{ background: var(--gold); color: var(--ink); }
+
+  :focus-visible{
+    outline: 2px solid var(--gold);
+    outline-offset: 3px;
+  }
+
+  .wrap{
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  header.masthead{
+    border-bottom: 1px solid var(--hairline);
+    padding: 28px 0 22px;
+  }
+
+  .masthead-row{
+    display:flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .wordmark{
+    font-family: "Fraunces", serif;
+    font-weight: 600;
+    font-size: 1.5rem;
+    letter-spacing: 0.01em;
+    text-decoration: none;
+  }
+
+  .wordmark span{ color: var(--gold); }
+
+  .brand-rio{ color: var(--gold); }
+
+  .brand{
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  .brand-row{
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    row-gap: 4px;
+    gap: 11px;
+  }
+
+
+  .brand-mark{
+    width: 30px;
+    height: 30px;
+    display: block;
+    flex: none;
+  }
+
+  nav.topnav{
+    background: var(--surface);
+    border-bottom: 1px solid var(--hairline);
+  }
+
+  nav.topnav .wrap{
+    display: flex;
+    gap: 16px;
+    padding: 12px 24px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  nav.topnav .wrap::-webkit-scrollbar{ display: none; }
+
+  .topnav a{ flex-shrink: 0; }
+
+  .topnav a{
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.76rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--paper-dim);
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    padding-bottom: 2px;
+  }
+
+  .topnav a svg{ display: block; flex-shrink: 0; }
+
+  .topnav a:hover{ color: var(--paper); }
+
+  .topnav a[aria-current="page"]{
+    color: var(--gold);
+    border-bottom-color: var(--gold);
+  }
+
+  .hero{
+    padding: 64px 0 40px;
+    border-bottom: 1px solid var(--hairline);
+  }
+
+  .eyebrow{
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--gold);
+    margin: 0 0 18px;
+  }
+
+  h1{
+    font-family: "Fraunces", serif;
+    font-weight: 600;
+    font-size: clamp(2.1rem, 5vw, 3.4rem);
+    line-height: 1.08;
+    letter-spacing: -0.01em;
+    margin: 0 0 16px;
+  }
+
+  .dek{
+    font-size: 1.1rem;
+    color: var(--paper-dim);
+    max-width: 62ch;
+    margin: 0;
+  }
+
+  section.body-section{ padding: 48px 0; border-bottom: 1px solid var(--hairline); }
+  section.body-section:last-of-type{ border-bottom: none; }
+
+  .section-label{
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--paper-dim);
+    margin: 0 0 8px;
+  }
+
+  .section-title{
+    font-family: "Fraunces", serif;
+    font-size: 1.6rem;
+    font-weight: 600;
+    margin: 0 0 20px;
+  }
+
+  .body-section p{
+    max-width: 62ch;
+    color: var(--paper-dim);
+    margin: 0 0 16px;
+  }
+
+  .body-section p:last-child{ margin-bottom: 0; }
+
+  .body-section strong{ color: var(--paper); font-weight: 500; }
+
+  .rhythm-grid{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 12px;
+    margin: 24px 0 0;
+    max-width: 62ch;
+  }
+
+  .rhythm-item{
+    background: var(--surface);
+    border: 1px solid var(--hairline);
+    border-radius: 6px;
+    padding: 12px 14px;
+  }
+
+  .rhythm-item .day{
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--gold);
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  .rhythm-item .topic{
+    font-size: 0.88rem;
+  }
+
+  .rhythm-item .rhythm-note{
+    display: block;
+    margin-top: 6px;
+    font-size: 0.76rem;
+    color: var(--paper-dim);
+    font-style: italic;
+  }
+
+  .cross-link{
+    display: inline-block;
+    margin-top: 28px;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.82rem;
+    color: var(--gold);
+    text-decoration: none;
+    border-bottom: 1px dotted var(--gold);
+    padding-bottom: 1px;
+  }
+
+  .cross-link:hover{ color: var(--paper); border-bottom-color: var(--paper); }
+
+  .toc{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 22px 0 0;
+  }
+
+  .toc a{
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--paper-dim);
+    text-decoration: none;
+    border: 1px solid var(--hairline);
+    border-radius: 100px;
+    padding: 6px 12px;
+    transition: color .15s, border-color .15s;
+  }
+
+  .toc a:hover{ color: var(--paper); border-color: var(--paper-dim); }
+
+  .perks{
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-width: 62ch;
+    margin: 20px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .perks li{
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    color: var(--paper-dim);
+    font-size: 0.95rem;
+  }
+
+  .perks li::before{
+    content: "✓";
+    color: var(--favorable);
+    font-family: "JetBrains Mono", monospace;
+    flex: none;
+  }
+
+  footer{
+    border-top: 1px solid var(--hairline);
+    padding: 32px 0 48px;
+  }
+
+
+  .legal-links{
+    display: flex;
+    gap: 18px;
+    flex-wrap: wrap;
+    margin: 24px 0 0;
+  }
+
+  .legal-links a{
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.76rem;
+    color: var(--paper-dim);
+    text-decoration: none;
+    border-bottom: 1px dotted transparent;
+  }
+
+  .legal-links a:hover{ color: var(--paper); border-bottom-color: var(--paper-dim); }
+
+  footer .caveat{
+    font-size: 0.84rem;
+    color: var(--paper-dim);
+    max-width: 62ch;
+    margin: 0;
+  }
+
+  /* ---------- Nous suivre (ancre du menu #nous-suivre) ---------- */
+  section.follow-block{
+    padding: 28px 0 32px;
+    border-top: 1px dashed var(--hairline);
+  }
+  .follow-block-label{
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--gold);
+    margin: 0 0 14px;
+  }
+  .follow-block-row{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .follow-btn{
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.74rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    text-decoration: none;
+    color: var(--gold);
+    background: transparent;
+    border: 1px solid var(--gold);
+    border-radius: 100px;
+    padding: 8px 16px;
+    flex-shrink: 0;
+    transition: background .15s, color .15s;
+  }
+  .follow-btn:hover{ background: var(--gold); color: var(--ink); }
+  .follow-btn svg{ display: block; flex-shrink: 0; }
+
+  /* ---------- Graphique de croissance de l'audience (composant .dc-chart-box,
+     voir docs/routine-prompt.md — variante "favorable" : série positive, pas
+     alarmante comme l'usage d'origine sur l'Horloge de l'Apocalypse) ---------- */
+  .dc-chart-box{
+    background: var(--surface);
+    border-left: 3px solid var(--favorable);
+    border-radius: 4px;
+    padding: 20px 22px 18px;
+    margin: 28px 0 0;
+  }
+  .dc-chart-label{
+    display: block;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--favorable);
+    margin: 0 0 8px;
+  }
+  .dc-chart-lead{
+    font-family: "Fraunces", serif;
+    font-size: 1.05rem;
+    font-weight: 500;
+    line-height: 1.35;
+    margin: 0 0 14px;
+    color: var(--paper);
+  }
+  .dc-chart-box svg{ display: block; width: 100%; height: auto; overflow: visible; }
+  .dc-line{ fill: none; stroke: var(--favorable); stroke-width: 2; stroke-linejoin: round; }
+  .dc-dot{ fill: var(--ink); stroke: var(--favorable); stroke-width: 2; }
+  .dc-dot.is-highlight{ fill: var(--favorable); stroke: var(--paper); stroke-width: 1.5; }
+  .dc-gridline{ stroke: var(--hairline); stroke-width: 1; stroke-dasharray: 2 3; }
+  .dc-axis{ stroke: var(--hairline); stroke-width: 1; }
+  .dc-axis-label{
+    font-family: "JetBrains Mono", monospace;
+    font-size: 9.5px;
+    fill: var(--paper-dim);
+  }
+  .dc-point-label{
+    font-family: "JetBrains Mono", monospace;
+    font-size: 10px;
+    font-weight: 700;
+  }
+  .dc-point-label.is-favorable{ fill: var(--favorable); }
+  .dc-chart-caption{
+    font-size: 0.8rem;
+    color: var(--paper-dim);
+    margin: 12px 0 0;
+    padding-top: 12px;
+    border-top: 1px dashed var(--hairline);
+  }
+
+  /* ---- Hero avec photo de fond [AJOUTÉ le 31 août 2026, retour utilisateur :
+     une image tournée vers le futur, "pour rêver le projet"] — .projet-hero
+     s'ajoute à .hero partagé, ne le modifie pas, donc n'affecte aucune autre
+     page. Voie lactée sur silhouette de montagnes (licence Pexels, crédit dans
+     assets/social/pub-photos/credits.json) — déjà très sombre nativement,
+     dégradé plus léger que sur archives.html pour laisser voir les étoiles
+     tout en gardant le texte et les pastilles du sommaire lisibles. */
+  .hero.projet-hero{
+    position: relative;
+    padding: 96px 0 60px;
+    background:
+      linear-gradient(180deg, rgba(16,21,28,0.25) 0%, rgba(16,21,28,0.7) 70%, var(--ink) 100%),
+      url('assets/social/pub-photos/vision-avenir.jpg') center 65% / cover no-repeat;
+  }
+
+  .hero.projet-hero .eyebrow,
+  .hero.projet-hero h1,
+  .hero.projet-hero .dek{
+    position: relative;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.5);
+  }
+
+  .hero.projet-hero .toc a{
+    background: rgba(16,21,28,0.55);
+    border-color: rgba(169,168,156,0.4);
+  }
+
+  @media (max-width: 600px){
+    .hero.projet-hero{ padding: 64px 0 44px; }
+  }
+
+  /* ---- Refonte UX de la page projet ---- */
+  section.body-section{ scroll-margin-top: 64px; }
+  .body-section[id]{ scroll-margin-top: 64px; }
+  nav.toc-sticky{
+    position: sticky; top: 0; z-index: 20;
+    background: rgba(16,21,28,0.92); backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--hairline);
+  }
+  nav.toc-sticky .wrap{ display:flex; gap:8px; margin:0; padding-top:10px; padding-bottom:10px; overflow-x:auto; scrollbar-width:none; }
+  nav.toc-sticky .wrap::-webkit-scrollbar{ display:none; }
+  nav.toc-sticky a{ flex-shrink:0; white-space:nowrap; }
+  nav.toc-sticky a[aria-current="true"]{ background:var(--gold); border-color:var(--gold); color:var(--ink); font-weight:700; }
+
+  .bref{ padding: 40px 0 8px; }
+  .bref-grid{ display:grid; grid-template-columns:repeat(3, 1fr); gap:14px; margin-top:6px; }
+  .bref-card{
+    display:flex; flex-direction:column; gap:6px; text-decoration:none; color:var(--paper-dim);
+    background:var(--surface); border:1px solid var(--hairline); border-radius:10px; padding:18px;
+    transition:border-color .15s, transform .15s; font-size:0.92rem; line-height:1.5;
+  }
+  .bref-card:hover{ border-color:var(--gold); transform:translateY(-1px); }
+  .bref-card strong{ font-family:"Fraunces", serif; font-size:1.1rem; color:var(--paper); font-weight:600; }
+  .bref-n{ font-family:"JetBrains Mono", monospace; font-size:0.72rem; color:var(--gold); }
+  .bref-cta{ display:flex; flex-wrap:wrap; gap:10px; margin-top:18px; }
+  .bref-btn{
+    font-family:"JetBrains Mono", monospace; font-size:0.76rem; text-decoration:none; color:var(--paper);
+    border:1px solid var(--hairline); border-radius:100px; padding:9px 16px;
+  }
+  .bref-btn:hover{ border-color:var(--gold); }
+  .bref-btn.primary{ background:var(--gold); border-color:var(--gold); color:var(--ink); font-weight:700; }
+
+  .trio{ display:grid; grid-template-columns:repeat(3, 1fr); gap:12px; margin:0 0 22px; }
+  .trio-card{
+    background:var(--surface); border:1px solid var(--hairline); border-top:3px solid var(--stable);
+    border-radius:10px; padding:14px 16px; font-size:0.88rem; line-height:1.5; color:var(--paper-dim);
+    display:flex; flex-direction:column; gap:6px;
+  }
+  .trio-card.favorable{ border-top-color:var(--favorable); }
+  .trio-card.degrade{ border-top-color:var(--degrade); }
+  .trio-name{ font-family:"Fraunces", serif; font-weight:600; font-size:1.05rem; color:var(--paper); }
+
+  details.more{ margin: 4px 0 18px; }
+  details.more > summary{
+    list-style:none; cursor:pointer; display:inline-flex; align-items:center; gap:8px;
+    font-family:"JetBrains Mono", monospace; font-size:0.76rem; color:var(--gold);
+    border:1px solid var(--hairline); border-radius:100px; padding:8px 16px; margin-bottom:16px;
+  }
+  details.more > summary::-webkit-details-marker{ display:none; }
+  details.more > summary::after{ content:"+"; font-size:1rem; line-height:1; }
+  details.more[open] > summary::after{ content:"−"; }
+  details.more > summary:hover{ border-color:var(--gold); }
+
+  @media (max-width: 640px){
+    .bref-grid, .trio{ grid-template-columns:1fr; }
+    .bref{ padding-top:28px; }
+  }
+
+  .body-section p.lead{ font-size: 1.05rem; line-height: 1.6; color: var(--paper); max-width: 60ch; }
+  .audiences, .matieres-grid{ display:grid; grid-template-columns:repeat(3, 1fr); gap:12px; margin: 18px 0 20px; }
+  .audience-card, .matiere-card{
+    display:flex; flex-direction:column; gap:6px; background:var(--surface); border:1px solid var(--hairline);
+    border-radius:10px; padding:14px 16px; font-size:0.88rem; line-height:1.5; color:var(--paper-dim); text-decoration:none;
+  }
+  .audience-card strong, .matiere-card strong{ font-family:"Fraunces", serif; font-size:1.02rem; font-weight:600; color:var(--paper); }
+  .matiere-card{ transition:border-color .15s, transform .15s; }
+  .matiere-card:hover{ border-color:var(--gold); transform:translateY(-1px); }
+  .matiere-card strong::after{ content:" →"; color:var(--gold); }
+  @media (max-width: 640px){ .audiences, .matieres-grid{ grid-template-columns:1fr; } }
+
+  /* ---- Devise du site (5 oct. 2026) ---- */
+  .devise-footer{
+    flex: 1 0 100%; margin: 0 0 14px;
+    font-family: "Fraunces", Georgia, serif; font-style: italic; font-size: 1.05rem;
+    color: var(--gold, #cf9d4c);
+  }
+
+  /* ---- Page « L'actualité » : deux niveaux seulement (Sur Scénario en cartes, le reste en liste), on ne signale que ce qui existe ---- */
+  .actu-hero{ padding:28px 0 4px; border-bottom:0; }
+  .nw-rk{ font-family:"JetBrains Mono",monospace; font-size:.58rem; letter-spacing:.05em; text-transform:uppercase; padding:1px 6px; border-radius:4px;
+    border:1px solid var(--paper-dim); color:var(--paper-dim); white-space:nowrap; line-height:1.5; }
+  .nw-rk.rk-on{ border-color:var(--gold); color:var(--gold); }
+  .nw-rk.rk-na{ border-style:dashed; opacity:.75; }
+  .actu-label{ font-family:"JetBrains Mono",monospace; font-size:.72rem; letter-spacing:.1em; text-transform:uppercase; color:var(--gold); font-weight:600; margin:0 0 10px; }
+  .actu-hero h1{ font-family:"Fraunces",Georgia,serif; font-weight:600; font-size:2.2rem; line-height:1.14; margin:0 0 8px; text-wrap:balance; }
+  .actu-sous{ font-size:.95rem; line-height:1.5; margin:0 0 8px; color:var(--paper-dim); text-wrap:pretty; }
+  .actu-maj{ font-family:"JetBrains Mono",monospace; font-size:.72rem; color:var(--paper-dim); margin:0; }
+  .actu-bloc{ padding:20px 0 6px; margin-top:18px; border-top:1px solid var(--hairline); scroll-margin-top:84px; }
+  .actu-une{ border-top:0; margin-top:6px; }
+  .actu-vide{ color:var(--paper-dim); padding:26px 0; text-align:center; }
+  .actu-fen{ color:var(--paper-dim); font-weight:500; }
+  .actu-regle{ margin:2px 0 14px; color:var(--paper-dim); font-size:.9rem; line-height:1.4; max-width:62ch; }
+  .actu-semaine{ border-top:0; margin-top:6px; }
+  .nw-top{ margin-top:18px; }
+  .nw-rang{ display:inline-grid; place-items:center; flex:none; width:34px; height:34px; border-radius:50%; border:1.5px solid var(--gold);
+    background:color-mix(in srgb,var(--gold) 14%,var(--surface)); color:var(--gold); font:600 1.15rem/1 "Fraunces",Georgia,serif; font-variant-numeric:lining-nums; align-self:center; }
+  .nw-une .nw-rang{ width:46px; height:46px; font-size:1.6rem; background:var(--gold); color:var(--ink); }
+  .nw-une .nw-meta, .nw-top .nw-meta{ align-items:center; }
+  .actu-som{ display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
+  .actu-som a{ flex:none; white-space:nowrap; font-size:.84rem; padding:7px 14px; min-height:36px; display:inline-flex; align-items:center; border:1px solid var(--hairline);
+    border-radius:99px; background:var(--surface); color:var(--paper); text-decoration:none; }
+  .actu-som a:hover, .actu-som a:focus-visible{ border-color:var(--gold); outline:none; }
+  .haut{ position:fixed; right:16px; bottom:24px; z-index:8900; display:inline-flex; align-items:center; gap:7px; font:inherit; font-weight:600; font-size:.84rem; color:var(--paper); background:var(--ink-2,#1a212b); border:1px solid var(--gold); border-radius:999px; padding:9px 14px; cursor:pointer; box-shadow:0 4px 14px rgba(0,0,0,.45); }
+  .haut[hidden]{ display:none; }
+  .haut:hover, .haut:focus-visible{ background:var(--gold); color:var(--ink); outline:none; }
+  html.has-bottom-nav .haut{ bottom:calc(96px + var(--bn-safe,0px)); }
+  @media (max-width:520px){ .actu-som{ display:grid; grid-template-columns:1fr 1fr; } .actu-som a{ justify-content:center; padding:7px 8px; } .actu-som a:last-child:nth-child(odd){ grid-column:1 / -1; } }
+
+  /* Filtre par domaine : puces texte ; sur téléphone, la rangée défile dans son cadre (jamais la page) */
+  .filtres{ display:flex; align-items:center; flex-wrap:wrap; gap:10px 16px; margin:0 0 8px; }
+  .puces{ display:flex; gap:8px; min-width:0; max-width:100%; overflow-x:auto; scrollbar-width:none; }
+  .puces::-webkit-scrollbar{ display:none; }
+  .puce, .puce-new{ flex:none; font:inherit; font-size:.84rem; color:var(--paper-dim); background:var(--surface); border:1px solid var(--hairline); border-radius:99px;
+    padding:7px 14px; min-height:36px; cursor:pointer; white-space:nowrap; transition:border-color .15s, color .15s; }
+  .puce:hover, .puce-new:hover{ border-color:var(--gold); color:var(--paper); }
+  .puce[aria-pressed="true"], .puce-new[aria-pressed="true"]{ background:var(--gold); border-color:var(--gold); color:var(--ink); font-weight:600; }
+  .puce:focus-visible, .puce-new:focus-visible{ outline:2px solid var(--gold); outline-offset:2px; }
+  .puce-new:not([aria-pressed="true"]){ border-color:var(--gold); color:var(--gold); }
+  .puce-new .n{ font-family:"JetBrains Mono",monospace; font-size:.72rem; margin-left:4px; opacity:.85; }
+  .puce-new[hidden]{ display:none; }
+  .nw-new{ display:none; font-family:"JetBrains Mono",monospace; font-size:.6rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase;
+    color:var(--ink); background:var(--gold); border-radius:4px; padding:2px 6px; white-space:nowrap; }
+  .nw.is-new .nw-new{ display:inline-block; }
+  .nw-suite{ font-family:"JetBrains Mono",monospace; font-size:.6rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--gold); white-space:nowrap; }
+  .puces{ flex:1 1 100%; }
+  .imp-f{ display:flex; align-items:center; gap:0; flex:none; }
+  .imp-l{ font-family:"JetBrains Mono",monospace; font-size:.66rem; letter-spacing:.08em; text-transform:uppercase; color:var(--paper-dim); margin-right:10px; }
+  .imp-b{ font:inherit; font-size:.8rem; color:var(--paper-dim); background:var(--surface); border:1px solid var(--hairline); margin-left:-1px;
+    padding:6px 12px; min-height:34px; cursor:pointer; white-space:nowrap; transition:color .15s, background .15s; }
+  .imp-b:first-of-type{ border-radius:99px 0 0 99px; margin-left:0; }
+  .imp-b:last-of-type{ border-radius:0 99px 99px 0; }
+  .imp-b .n{ font-family:"JetBrains Mono",monospace; font-size:.66rem; margin-left:6px; opacity:.75; }
+  .imp-b:hover{ color:var(--paper); }
+  .imp-b[aria-pressed="true"]{ background:var(--paper); border-color:var(--paper); color:var(--ink); font-weight:600; position:relative; }
+  .imp-b:focus-visible{ outline:2px solid var(--gold); outline-offset:2px; position:relative; }
+  @media (max-width:480px){ .imp-b{ padding:6px 9px; } .imp-l{ margin-right:8px; } .imp-b .n{ margin-left:4px; } }
+  @media (max-width:380px){ .imp-f{ flex:1 1 100%; flex-wrap:wrap; } .imp-l{ flex-basis:100%; margin:0 0 6px; } .imp-b .n{ display:none; } }
+  .compteur{ margin:0 0 0 auto; font-family:"JetBrains Mono",monospace; font-size:.72rem; color:var(--paper-dim); }
+
+  /* Sections et jours */
+  .actu-sec{ margin-top:22px; scroll-margin-top:84px; }
+  .actu-sec[hidden], .actu-jour[hidden], .nw-ancien[hidden], .nw[hidden], .nw-reste[hidden]{ display:none !important; }
+  .actu-sec-t{ font-family:"JetBrains Mono",monospace; font-size:.72rem; font-weight:600; letter-spacing:.1em; text-transform:uppercase; color:var(--gold); margin:0 0 12px; }
+  .actu-sec-t .n, .actu-jour-t .n{ color:var(--paper-dim); margin-left:6px; font-weight:500; }
+  .actu-jour + .actu-jour{ margin-top:18px; }
+  .nw-ancien{ margin-top:22px; }
+  .nw-ancien > summary{ cursor:pointer; list-style:none; font-family:"JetBrains Mono",monospace; font-size:.72rem; letter-spacing:.1em; text-transform:uppercase;
+    color:var(--gold); border:1px solid var(--hairline); border-radius:10px; padding:11px 14px; display:flex; align-items:center; gap:8px; }
+  .nw-ancien > summary::-webkit-details-marker{ display:none; }
+  .nw-ancien > summary::before{ content:"▸"; }
+  .nw-ancien[open] > summary::before{ content:"▾"; }
+  .nw-ancien > summary:hover{ border-color:var(--gold); }
+  .nw-ancien > summary:focus-visible{ outline:2px solid var(--gold); outline-offset:2px; }
+  .nw-ancien > summary .n{ color:var(--paper-dim); }
+  .nw-ancien[open] > summary{ margin-bottom:16px; }
+  .actu-jour-t{ font-family:"Fraunces",Georgia,serif; font-size:1.1rem; font-weight:600; margin:0 0 6px; }
+  .actu-jour-t .n{ font-family:"JetBrains Mono",monospace; font-size:.7rem; }
+
+  /* Cartes (Sur Scénario, À la une) */
+  .nw-grille{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; align-items:stretch; }
+  .nw{ background:var(--surface); border:1px solid var(--hairline); border-radius:12px; overflow:hidden; display:flex; flex-direction:column;
+    scroll-margin-top:84px; transition:border-color .15s; }
+  .nw > :not(.st){ margin-left:18px; margin-right:18px; }
+  .nw-meta{ display:flex; align-items:baseline; gap:10px; margin-top:16px; margin-bottom:6px; flex-wrap:wrap; }
+  .nw-tag{ font-family:"JetBrains Mono",monospace; font-size:.66rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--gold); white-space:nowrap; }
+  .dm-ic{ width:1.3em; height:1.3em; vertical-align:-.3em; margin-right:.45em; flex:none; }
+  .nw-imp{ margin-left:auto; display:inline-flex; align-items:center; gap:5px; font-family:"JetBrains Mono",monospace; font-size:.62rem;
+    font-weight:600; letter-spacing:.06em; text-transform:uppercase; color:var(--paper-dim); white-space:nowrap; align-self:center; }
+  .nw-imp svg{ width:12px; height:12px; flex:none; fill:currentColor; }
+  .nw-imp svg .vide{ opacity:.25; }
+  .nw-imp.imp-3{ color:var(--gold); }
+  .nw-imp.imp-2{ color:var(--paper); }
+  .nw .visually-hidden{ position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+  .nw-date{ font-family:"JetBrains Mono",monospace; font-size:.68rem; color:var(--paper-dim); }
+  .nw-titre{ font-family:"Fraunces",Georgia,serif; font-weight:600; font-size:1.12rem; line-height:1.3; margin:0; text-wrap:pretty; }
+  .nw-resume{ margin-top:6px; margin-bottom:16px; font-size:.92rem; line-height:1.5; }
+  .nw-titre:last-child, .nw-titre:has(+ .st){ margin-bottom:16px; }
+  .nw-pied2{ display:flex; align-items:center; justify-content:space-between; gap:8px 12px; flex-wrap:nowrap; margin-top:auto; margin-bottom:16px; padding-top:10px; }
+  .nw-src{ display:flex; flex:1 1 0; flex-wrap:wrap; align-items:center; gap:2px 8px; min-width:0; font-size:.8rem; color:var(--paper-dim); }
+  .nw-src-a{ display:inline-flex; align-items:center; gap:6px; color:var(--paper); text-decoration:none; }
+  .nw-src-a b{ font-weight:600; }
+  a.nw-src-a:hover{ color:var(--gold); }
+  .nw-src .ic, .nw-part .ic{ width:15px; height:15px; flex:none; }
+  .nw-src-a .ic{ color:var(--gold); }
+  .nw-aussi{ font-size:.74rem; }
+  .nw-aussi a{ color:var(--paper-dim); text-decoration:none; white-space:nowrap; }
+  .nw-aussi a + a::before{ content:"·"; margin:0 6px; color:var(--hairline); }
+  .nw-aussi a:hover{ color:var(--gold); }
+  .nw-src a:focus-visible, .nw-part:focus-visible{ outline:2px solid var(--gold); outline-offset:2px; }
+  .nw-part{ display:inline-flex; align-items:center; gap:7px; min-height:38px; padding:0 14px; border:1px solid var(--hairline); border-radius:999px; flex:none;
+    background:transparent; color:var(--paper); font:inherit; font-size:.78rem; cursor:pointer; white-space:nowrap; }
+  .nw-part:hover{ border-color:var(--gold); color:var(--gold); }
+  .nw-part.fait{ border-color:var(--gold); color:var(--gold); }
+  .nw[data-statut="publie"]{ box-shadow:inset 3px 0 0 var(--favorable); }
+  .nw[data-statut="prevu"]{ box-shadow:inset 3px 0 0 var(--gold); }
+  .nw[data-etat="file"]{ box-shadow:inset 3px 0 0 var(--stable); }
+  .nw-une{ background:var(--surface-2); }
+  .nw-une > :not(.st){ margin-left:24px; margin-right:24px; }
+  .nw-une .nw-meta{ margin-top:22px; }
+  .nw-une .nw-titre{ font-size:1.9rem; line-height:1.2; max-width:30ch; }
+  .nw-une .nw-resume{ font-size:1.02rem; max-width:62ch; margin-top:10px; }
+  .nw:target{ animation:repere 1.2s ease-out; }
+  @keyframes repere{ from{ outline:2px solid var(--gold); } to{ outline:2px solid transparent; } }
+
+  /* Statut : une ligne d'état (point + libellé) puis la question, en lien quand l'édition existe */
+  .st{ margin-top:auto; padding:12px 18px 14px; border-top:1px solid var(--hairline); display:flex; flex-direction:column; gap:4px; }
+  .nw-une .st{ padding:14px 24px 18px; }
+  .st-l{ display:flex; align-items:center; gap:8px; font-family:"JetBrains Mono",monospace; font-size:.68rem; font-weight:600; letter-spacing:.06em; text-transform:uppercase; color:var(--paper-dim); }
+  .st-l::before{ content:""; flex:none; width:7px; height:7px; border-radius:50%; background:currentColor; }
+  /* Fond du bloc : gris tant que le scénario n'est pas connu (prévu, en préparation, déjà traité, ancien) */
+  .st{ background:color-mix(in srgb,var(--paper-dim) 16%,var(--surface)); border-top-color:color-mix(in srgb,var(--paper-dim) 30%,transparent); }
+  /* Scénario publié : fond teinté selon le scénario le plus probable de l'édition (vert favorable, bleu stable, rouge dégradé) */
+  .st-favorable{ --sc:var(--favorable); } .st-stable{ --sc:var(--stable); } .st-degrade{ --sc:var(--degrade); }
+  .st-publie.st-favorable, .st-publie.st-stable, .st-publie.st-degrade{ background:color-mix(in srgb,var(--sc) 34%,var(--surface)); border-top-color:color-mix(in srgb,var(--sc) 70%,transparent); }
+  .st-publie.st-favorable .st-l, .st-publie.st-stable .st-l, .st-publie.st-degrade .st-l{ color:var(--paper); }
+  .st-publie.st-favorable .st-l::before, .st-publie.st-stable .st-l::before, .st-publie.st-degrade .st-l::before{ background:var(--sc); box-shadow:0 0 0 2px color-mix(in srgb,var(--sc) 35%,transparent); }
+  .st-publie.st-favorable .st-p, .st-publie.st-stable .st-p, .st-publie.st-degrade .st-p{ color:var(--paper); }
+  .st-l{ flex-wrap:wrap; row-gap:2px; } .st-t, .st-p{ white-space:nowrap; } .st-p{ font-weight:700; }
+  .st-p::before{ content:"·"; margin-right:8px; font-weight:400; }
+  .nw[data-kind="favorable"]{ box-shadow:inset 3px 0 0 var(--favorable); } .nw[data-kind="stable"]{ box-shadow:inset 3px 0 0 var(--stable); } .nw[data-kind="degrade"]{ box-shadow:inset 3px 0 0 var(--degrade); }
+  .st-q{ font-family:"Fraunces",Georgia,serif; font-size:.98rem; line-height:1.35; color:var(--paper); text-decoration:none; text-wrap:pretty; }
+  a.st-q::after{ content:"\00a0→"; color:var(--gold); }
+  a.st-q:hover{ color:var(--gold); }
+  a.st-q:focus-visible{ outline:2px solid var(--gold); outline-offset:2px; border-radius:2px; }
+
+  /* Le reste de l'actualité : liste compacte, filets fins, sans cadre */
+  .nw-liste{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:32px; }
+  .nw-liste .nw{ background:none; border:0; border-top:1px solid var(--hairline); border-radius:0; overflow:visible; padding:14px 0 16px; box-shadow:none; }
+  .nw-liste .nw:hover{ border-top-color:var(--gold); }
+  .nw-liste .nw > :not(.st){ margin-left:0; margin-right:0; }
+  .nw-liste .nw-meta{ margin:0 0 4px; }
+  .nw-liste .nw-titre{ font-size:1.02rem; }
+  .nw-liste .nw-resume{ margin-top:4px; margin-bottom:0; font-size:.88rem; color:var(--paper-dim); }
+  .nw-liste .nw-titre{ margin-bottom:0; }
+  .nw-liste .nw-pied2{ margin:8px 0 0; padding-top:0; }
+  .nw-liste .nw-part{ min-height:34px; padding:0 12px; }
+  .nw-liste .st{ border-top:0; padding:8px 12px 10px; margin-top:10px; border-radius:8px; }
+  .nw-liste .st-q{ font-family:inherit; font-size:.84rem; color:var(--paper-dim); }
+
+  /* Photos : celle du média (crédit visible) ou celle de l'édition ; en haut des cartes, en vignette dans la liste */
+  .nw > .nw-fig, .nw-une > .nw-fig{ position:relative; margin:0; background:var(--surface-2); }
+  .nw-fig img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+  /* Visuel de repli (sans photo, ou photo qui ne charge pas) : fond de la matière et son pictogramme, même cadre qu'une photo */
+  .nw-repli{ display:flex; align-items:center; justify-content:center; width:100%; aspect-ratio:16/9; color:var(--gold,#c9a227);
+    background:radial-gradient(120% 120% at 20% 10%,color-mix(in srgb,var(--gold,#c9a227) 16%,var(--surface-2)) 0%,var(--surface-2) 70%); }
+  .nw-repli .dm-ic{ width:34px; height:34px; opacity:.55; }
+  /* Fondu : le bas de la photo se fond dans la carte (courbe douce, sur 70 % de la hauteur) */
+  .nw > .nw-fig::after{ content:""; position:absolute; inset:auto 0 0 0; height:70%; pointer-events:none;
+    background:linear-gradient(180deg,transparent 0%,color-mix(in srgb,var(--surface) 6%,transparent) 15%,color-mix(in srgb,var(--surface) 22%,transparent) 32%,
+      color-mix(in srgb,var(--surface) 50%,transparent) 50%,color-mix(in srgb,var(--surface) 78%,transparent) 70%,color-mix(in srgb,var(--surface) 94%,transparent) 86%,var(--surface) 100%); }
+  .nw > .nw-fig figcaption{ z-index:1; }
+  .nw-liste .nw > .nw-fig::after, .nw-une.avec-photo > .nw-fig::after{ display:none; }
+  .nw-une.avec-photo{ display:grid; grid-template-columns:minmax(0,1fr) 36%; column-gap:8px; align-content:start; }
+  .nw-une.avec-photo > *{ grid-column:1; }
+  .nw-une.avec-photo > .nw-fig{ grid-column:2; grid-row:1 / span 6; margin:24px 24px 0 0; align-self:start; background:none; }
+  .nw-une.avec-photo > .st{ grid-column:1 / -1; margin-top:18px; }
+  .nw-une > .nw-fig img, .nw-une > .nw-fig .nw-repli{ border-radius:10px; }
+  .nw-une > .nw-fig .nw-repli{ aspect-ratio:4/3; }
+  .nw-fig figcaption{ position:absolute; right:8px; bottom:8px; max-width:calc(100% - 16px); overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+    font-family:"JetBrains Mono",monospace; font-size:.56rem; letter-spacing:.04em; color:#fff; background:rgba(0,0,0,.6); padding:2px 6px; border-radius:4px; }
+  /* Liste avec photo : la ligne d'info (rubrique, importance) sur toute la largeur, puis titre + vignette côte à côte,
+     puis résumé, sources et scénario sur toute la largeur : rien ne se chevauche, l'importance reste alignée à droite. */
+  .nw-liste .nw.avec-photo{ display:grid; grid-template-columns:minmax(0,1fr) 104px; column-gap:16px; align-content:start; }
+  .nw-liste .nw.avec-photo > *{ grid-column:1 / -1; }
+  .nw-liste .nw.avec-photo > .nw-meta{ grid-row:1; }
+  .nw-liste .nw.avec-photo > .nw-titre{ grid-column:1; grid-row:2; }
+  .nw-liste .nw.avec-photo > .nw-fig{ grid-column:2; grid-row:2; margin:2px 0 0; align-self:start; background:none; }
+  .nw-liste .nw.avec-photo > .nw-resume{ grid-row:3; }
+  .nw-liste .nw.avec-photo > .nw-pied{ grid-row:4; }
+  .nw-liste .nw.avec-photo > .st{ grid-row:5; }
+  .nw-fig{ --cx:50%; --cy:38%; }                                  /* où placer le sujet de la photo dans le cadre (voir JS_CADRAGE) */
+  .nw-liste .nw-fig{ --cy:42%; }
+  .nw-liste .nw-fig img, .nw-liste .nw-fig .nw-repli{ border-radius:8px; }
+  .nw-liste .nw-fig .nw-repli{ aspect-ratio:4/3; }
+  .nw-liste .nw-fig .dm-ic{ width:26px; height:26px; }
+  .nw-liste .nw-fig figcaption{ left:4px; right:4px; bottom:4px; max-width:none; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; line-height:1.25; font-size:.5rem; padding:2px 4px; border-radius:3px; }
+  .nw-liste .nw-meta{ flex-wrap:nowrap; align-items:center; }
+  .nw-liste .nw-tag{ min-width:0; overflow:hidden; text-overflow:ellipsis; }
+  .nw-liste .nw-date{ white-space:nowrap; }
+  .nw-liste .nw-fig .c-ed{ display:none; }              /* « Image de l'édition » n'est pas un crédit : inutile sur une vignette */
+  .nw-reste{ margin-top:10px; }
+  .nw-reste > summary{ cursor:pointer; list-style:none; font-size:.86rem; font-weight:600; color:var(--gold); border:1px solid var(--hairline);
+    border-radius:8px; padding:10px 14px; text-align:center; margin-bottom:10px; }
+  .nw-reste > summary::-webkit-details-marker{ display:none; }
+  .nw-reste > summary:hover{ border-color:var(--gold); }
+  .nw-reste > summary:focus-visible{ outline:2px solid var(--gold); outline-offset:2px; }
+  .nw-reste[open] > summary{ display:none; }
+
+  @media (max-width: 720px){
+    .actu-hero h1{ font-size:1.75rem; }
+    .nw-rang{ width:32px; height:32px; font-size:1.05rem; } .nw-une .nw-rang{ width:42px; height:42px; font-size:1.45rem; }
+    .nw-grille, .nw-liste{ grid-template-columns:minmax(0,1fr); }
+    .nw-aussi{ flex-basis:100%; }
+    .nw-pied2{ flex-wrap:wrap; }
+    .puces{ flex:1 1 100%; -webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent); mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent); }
+    .compteur{ margin-left:0; }
+    .nw-une > :not(.st){ margin-left:18px; margin-right:18px; }
+    .nw-une .nw-titre{ font-size:1.45rem; }
+    .nw-une .st{ padding:12px 18px 16px; }
+    .nw:not(.nw-liste .nw) .st-p{ flex-basis:100%; padding-left:15px; } .nw:not(.nw-liste .nw) .st-p::before{ display:none; }
+    .nw-une.avec-photo{ display:block; }
+    .nw-une.avec-photo > .nw-fig{ margin:0; }
+    .nw-une > .nw-fig img, .nw-une > .nw-fig .nw-repli{ border-radius:0; }
+    .nw-une > .nw-fig .nw-repli{ aspect-ratio:16/9; }
+    .nw-une.avec-photo > .nw-fig::after{ display:block; }
+    .nw-liste .nw.avec-photo{ grid-template-columns:minmax(0,1fr) 88px; column-gap:12px; }
+  }
+  /* Deux vues : « Aujourd'hui » (les 9 du jour) et « Les 7 jours » (liste unique, filtrable, par pages de 20) */
+  .actu-barre{ padding:6px 0 0; margin-top:14px; border-top:1px solid var(--hairline); scroll-margin-top:84px; }
+  .onglets{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0; margin:14px 0 14px; border:1px solid var(--hairline); border-radius:12px; padding:4px; background:var(--surface); }
+  .onglet{ font:inherit; font-weight:600; font-size:.95rem; color:var(--paper-dim); background:none; border:0; border-radius:9px; min-height:44px; padding:8px 10px; cursor:pointer;
+    display:inline-flex; align-items:center; justify-content:center; gap:8px; white-space:nowrap; transition:background .15s, color .15s; }
+  .onglet .n{ font-family:"JetBrains Mono",monospace; font-size:.74rem; font-weight:500; opacity:.85; }
+  .onglet:hover{ color:var(--paper); }
+  .onglet[aria-selected="true"]{ background:var(--gold); color:var(--ink); }
+  .onglet:focus-visible{ outline:2px solid var(--gold); outline-offset:2px; }
+  .actu-vue{ border-top:0; margin-top:2px; padding-top:14px; }
+  .alias{ display:block; height:0; scroll-margin-top:84px; }
+  .voir-plus-z{ text-align:center; margin:18px 0 6px; }
+  .voir-plus{ font:inherit; font-weight:600; font-size:.92rem; color:var(--gold); background:var(--surface); border:1px solid var(--gold); border-radius:99px; min-height:44px; padding:10px 26px; cursor:pointer; }
+  .voir-plus:hover, .voir-plus:focus-visible{ background:var(--gold); color:var(--ink); outline:none; }
+  .voir-plus[hidden], .actu-vue[hidden]{ display:none !important; }
+  @media (prefers-reduced-motion: reduce){ .nw:target{ animation:none; outline:2px solid var(--gold); } .puce, .nw{ transition:none; } }
+  /* En-tête de carte sur téléphone : le sens, la matière et l'importance tiennent sur une seule ligne (placé en dernier pour l'emporter) */
+  @media (max-width:520px){ .nw-meta{ gap:4px 6px; } .nw-meta .nw-tag .dm-ic{ display:none; } .nw-meta .nw-tag, .nw-meta .nw-new{ letter-spacing:.03em; }
+    .nw-meta .nw-new{ padding-left:5px; padding-right:5px; } .nw-rk{ padding:0 3px; font-size:.5rem; letter-spacing:.03em; }
+    .nw-une .nw-rang{ width:34px; height:34px; font-size:1.2rem; } .nw-meta .nw-imp{ font-size:.56rem; gap:4px; } }
+  @media (max-width:400px){ .nw-meta .nw-tag, .nw-meta .nw-new{ font-size:.58rem; letter-spacing:.02em; } .nw-meta .nw-rang{ width:28px; height:28px; font-size:.95rem; } }
+
+  /* Thèmes du moment */
+  .th-intro{ color:var(--paper-dim); font-size:.95rem; margin:0 0 14px; }
+  .th-bloc{ background:var(--surface); border:1px solid var(--hairline); border-radius:14px; overflow:hidden; }
+  .th-entete, .th-b{ display:grid; grid-template-columns:250px minmax(0,1fr) 110px 108px; gap:14px; align-items:center; }
+  .th-entete{ padding:10px 18px 8px; font:.68rem "JetBrains Mono",monospace; letter-spacing:.08em; text-transform:uppercase; color:var(--paper-dim); }
+  .th-liste{ list-style:none; margin:0; padding:0; }
+  .th{ border-top:1px solid var(--hairline); }
+  .th-b{ appearance:none; background:none; border:0; color:inherit; font:inherit; text-align:left; cursor:pointer; width:100%; padding:12px 18px; }
+  .th-b:hover{ background:var(--surface-2); }
+  .th-b:focus-visible, .th-voir:focus-visible{ outline:2px solid var(--gold); outline-offset:-2px; }
+  .th-nom{ font-family:"Fraunces",Georgia,serif; font-weight:600; font-size:1rem; line-height:1.25; display:flex; align-items:baseline; gap:8px; }
+  .th-barre{ position:relative; display:block; height:20px; background:var(--surface-2); border-radius:5px; overflow:hidden; }
+  .th-barre i{ position:absolute; inset:0 auto 0 0; width:calc((100% - 92px) * var(--w,1)); min-width:4px; background:color-mix(in srgb,var(--gold) 55%,var(--surface-2)); border-radius:5px; }
+  .th-barre b{ position:absolute; right:8px; top:0; line-height:20px; font:700 .78rem "JetBrains Mono",monospace; }
+  .th-sp{ width:110px; height:30px; } .th-sp.monte{ color:var(--favorable); } .th-sp.baisse{ color:var(--degrade); } .th-sp.stable, .th-sp.tot{ color:var(--stable); }
+  .th-tend{ font:700 .72rem "JetBrains Mono",monospace; letter-spacing:.04em; text-transform:uppercase; padding:4px 8px; border-radius:6px; text-align:center; white-space:nowrap; color:var(--paper); }
+  .th-tend.monte{ background:color-mix(in srgb,var(--favorable) 40%,var(--surface)); }
+  .th-tend.baisse{ background:color-mix(in srgb,var(--degrade) 40%,var(--surface)); }
+  .th-tend.stable, .th-tend.tot{ background:color-mix(in srgb,var(--stable) 35%,var(--surface)); }
+  .th-det{ padding:2px 18px 16px; background:var(--surface-2); }
+  .th-det p{ margin:10px 0 4px; } .th-med{ color:var(--paper-dim); font-size:.9rem; }
+  .th-det ul{ margin:8px 0 12px; padding-left:18px; } .th-det li{ margin:3px 0; font-size:.95rem; }
+  .th-det .th-tete{ margin:12px 0 2px; font:700 .72rem "JetBrains Mono",monospace; letter-spacing:.08em; text-transform:uppercase; color:var(--gold); }
+  .th-voir{ appearance:none; display:inline-flex; align-items:center; gap:8px; background:var(--gold); color:var(--ink); border:0; border-radius:99px;
+    padding:10px 18px; min-height:40px; font:inherit; font-weight:600; font-size:.9rem; cursor:pointer; margin-top:2px; }
+  .th-actions{ display:flex; flex-wrap:wrap; gap:10px; margin-top:4px; }
+  .th-dossier{ display:inline-flex; align-items:center; gap:8px; border:1px solid var(--gold); color:var(--gold); background:transparent; border-radius:99px;
+    padding:9px 18px; min-height:40px; font:inherit; font-weight:600; font-size:.9rem; text-decoration:none; margin-top:2px; }
+  .th-dossier:hover{ background:rgba(207,157,76,.14); }
+  .th-dossier:focus-visible{ outline:2px solid var(--gold); outline-offset:2px; }
+  .th-voir:hover{ background:color-mix(in srgb,var(--gold) 85%,var(--paper)); }
+  .th-sous{ margin:10px 0 0; color:var(--paper-dim); font-size:.9rem; font-style:italic; }
+  .th-sub{ flex:1 1 100%; order:3; font:400 .72rem "Inter",system-ui,sans-serif; color:var(--paper-dim); }
+  .th-nom{ flex-wrap:wrap; }
+  .th-tri{ display:flex; align-items:center; gap:8px; flex-wrap:nowrap; margin:0 0 10px; }
+  .th-tri-l{ font:.72rem "JetBrains Mono",monospace; letter-spacing:.08em; text-transform:uppercase; color:var(--paper-dim); }
+  .th-tri-b{ appearance:none; background:none; border:1px solid var(--hairline); border-radius:999px; color:var(--paper); font:inherit; font-size:.85rem; padding:6px 14px; min-height:36px; cursor:pointer; }
+  .th-tri-b[aria-pressed="true"]{ background:var(--gold); border-color:var(--gold); color:var(--ink); font-weight:600; }
+  .th-tri-b:focus-visible{ outline:2px solid var(--gold); outline-offset:2px; }
+  .th-tri-b{ white-space:nowrap; }
+  @media (max-width:480px){ .th-tri{ gap:6px; } .th-tri-b{ font-size:.78rem; padding:6px 10px; } }
+  .th-nom::after{ content:"▾"; flex:none; font-size:.8em; color:var(--paper-dim); display:inline-block; transition:transform .15s; }
+  .th-b[aria-expanded="true"] .th-nom::after{ transform:rotate(180deg); }
+  .th-plus{ border-top:1px solid var(--hairline); }
+  .th-reste > summary{ cursor:pointer; list-style:none; padding:12px 18px; font-size:.9rem; font-weight:600; color:var(--gold); }
+  .th-reste > summary::-webkit-details-marker{ display:none; }
+  .th-reste > summary::before{ content:"+"; display:inline-block; width:1.1em; }
+  .th-reste[open] > summary::before{ content:"−"; }
+  .th-reste > summary:focus-visible{ outline:2px solid var(--gold); outline-offset:-2px; }
+  .th-actif{ flex:1 1 100%; display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin:0 0 4px; padding:10px 14px; font-size:.92rem;
+    border:1px solid var(--gold); border-radius:10px; background:color-mix(in srgb,var(--gold) 14%,var(--surface)); }
+  .th-actif[hidden]{ display:none; }
+  .th-actif{ scroll-margin-top:124px; }
+  .th-actif-zone{ padding-top:0; }
+  .th-on #a-la-une .actu-label, .th-on #a-la-semaine .actu-label{ display:none; }
+  .actu-themes[hidden]{ display:none !important; }
+  @media (max-width:720px){ .th-actif{ scroll-margin-top:16px; } }
+  .th-actif button{ margin-left:auto; min-height:32px; border-color:var(--gold); }
+  .th-actif.flash{ animation:thflash 1.2s ease-out; }
+  @keyframes thflash{ from{ background:color-mix(in srgb,var(--gold) 38%,var(--surface)); } to{ background:color-mix(in srgb,var(--gold) 14%,var(--surface)); } }
+  @media (prefers-reduced-motion:reduce){ .th-actif.flash{ animation:none; } }
+  .th-note{ color:var(--paper-dim); font-size:.82rem; margin:10px 4px 0; }
+  .th-actif strong{ color:var(--gold); }
+  .th-actif button{ appearance:none; background:none; border:1px solid var(--hairline); border-radius:999px; color:var(--paper); font:inherit; font-size:.8rem; padding:3px 12px; cursor:pointer; }
+  @media (max-width:720px){
+    .th-entete{ display:none; }
+    .th-b{ grid-template-columns:minmax(0,1fr) 96px; grid-template-areas:"nom tend" "barre spark"; gap:8px 12px; padding:12px 16px; }
+    .th-nom{ grid-area:nom; } .th-tend{ grid-area:tend; } .th-barre{ grid-area:barre; } .th-sp{ grid-area:spark; width:96px; height:28px; }
+    .th-voir, .th-dossier{ width:100%; justify-content:center; }
+    .th-reste > summary{ padding:12px 16px; }
+  }
+
+  /* ---- Dossiers : une page durable par thème (scripts/edition/dossiers.py) ---- */
+  .dos-corps{ max-width:820px; }
+  .dos-jour{ font-family:"JetBrains Mono",monospace; font-size:.72rem; letter-spacing:.1em; text-transform:uppercase; color:var(--paper-dim); font-weight:600; margin:24px 0 10px; }
+  .dos-jour:first-of-type{ margin-top:6px; }
+  .dos-liste{ list-style:none; margin:0; padding:0; display:grid; gap:12px; }
+  .dos-it{ background:var(--surface); border:1px solid var(--hairline); border-radius:14px; padding:14px 16px 12px; }
+  .dos-titre{ font-family:"Fraunces",Georgia,serif; font-weight:600; font-size:1.08rem; line-height:1.28; margin:0 0 6px; text-wrap:balance; }
+  .dos-resume{ margin:0 0 8px; font-size:.95rem; line-height:1.5; text-wrap:pretty; }
+  .dos-src{ margin:0; font-size:.8rem; color:var(--paper-dim); }
+  .dos-src a{ color:var(--gold); text-decoration:none; border-bottom:1px solid rgba(207,157,76,.4); }
+  .dos-src a:hover{ border-bottom-color:var(--gold); }
+  .dos-eds{ list-style:none; margin:0; padding:0; display:grid; gap:8px; }
+  .dos-eds a{ color:var(--paper); text-decoration:none; border-bottom:1px solid var(--hairline); }
+  .dos-eds a:hover{ border-bottom-color:var(--gold); }
+  .dos-eds time{ font-family:"JetBrains Mono",monospace; font-size:.72rem; color:var(--paper-dim); margin-right:8px; }
+  .dos-autres{ display:flex; flex-wrap:wrap; gap:8px; margin:0; padding:0; list-style:none; }
+  .dos-autres a{ display:inline-block; padding:6px 12px; border:1px solid var(--hairline); border-radius:999px; color:var(--paper); text-decoration:none; font-size:.85rem; }
+  .dos-autres a:hover{ border-color:var(--gold); color:var(--gold); }
+  .dos-signature a, .dos-editeur a{ color:var(--gold); text-decoration:none; border-bottom:1px solid rgba(207,157,76,.4); }
+  .dos-editeur{ margin:0; font-size:.9rem; line-height:1.55; color:var(--paper-dim); max-width:70ch; text-wrap:pretty; }
+  .dos-signature{ margin-top:4px; }
+  .dos-retour{ margin:22px 0 4px; font-size:.9rem; }
+  .dos-retour a{ color:var(--gold); text-decoration:none; }
+  @media (max-width:520px){ .dos-it{ padding:12px 14px 10px; } }
+
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "CollectionPage", "name": "Cybersécurité : l'actualité jour après jour — Scénario", "url": "https://lesscenarios.fr/dossiers/cybersecurite.html", "inLanguage": "fr", "datePublished": "2026-12-15", "dateModified": "2026-12-17", "author": {"@type": "Person", "name": "Olivier Bertrand"}, "publisher": {"@type": "Organization", "name": "Scénario", "url": "https://lesscenarios.fr/", "logo": {"@type": "ImageObject", "url": "https://lesscenarios.fr/assets/logo-512.png", "width": 512, "height": 512}}, "isPartOf": {"@type": "WebSite", "name": "Scénario", "url": "https://lesscenarios.fr/"}, "mainEntity": {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Redis, un logiciel de base de données, confirme une fuite de 8,4 Mo de sauvegardes de 26 bases clients", "url": "https://redis.io/blog/security-incident-redis-development-systems-122026/"}, {"@type": "ListItem", "position": 2, "name": "Des jeux vidéo utilisés pour piéger et ralentir des agents d'intelligence artificielle malveillants", "url": "https://next.ink/274077/des-jeux-video-pour-bloquer-des-agents-ia-attaquants/"}, {"@type": "ListItem", "position": 3, "name": "OpenAI utilise une technique de programmation dynamique pour évaluer une faille de sécurité dans NGINX", "url": "https://openai.com/index/dynamic-weird-machine-programming/"}, {"@type": "ListItem", "position": 4, "name": "Les clients de KBC devront changer leurs habitudes bancaires en 2027 contre la fraude", "url": "https://www.lalibre.be/economie/digital/2026/12/16/kbc-va-imposer-un-delai-pour-certains-virements-ce-qui-va-changer-pour-ses-clients-OJJZIB6KFVB3JBEO2N3IMUWXR4/"}, {"@type": "ListItem", "position": 5, "name": "Des pirates accèdent aux données personnelles des clients de Sainsbury's", "url": "https://www.theguardian.com/business/2026/dec/15/hackers-access-sainsburys-customers-personal-data-after-cyber-attack"}, {"@type": "ListItem", "position": 6, "name": "Votre MacBook peut sentir ce que vous tapez via son capteur de mouvement", "url": "https://github.com/ds-kimi/keytremor"}]}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://lesscenarios.fr/"}, {"@type": "ListItem", "position": 2, "name": "L'actualité", "item": "https://lesscenarios.fr/actualite.html"}, {"@type": "ListItem", "position": 3, "name": "Cybersécurité", "item": "https://lesscenarios.fr/dossiers/cybersecurite.html"}]}]}</script>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="wrap masthead-row">
+    <div class="brand">
+      <div class="brand-row">
+        <img class="brand-mark" src="../assets/logo.svg" alt="">
+        <a class="wordmark" href="/">Scéna<span>rio</span></a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<nav class="topnav">
+  <div class="wrap">
+    <a href="/"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11.5 12 4l8 7.5"/><path d="M6 10v9a1 1 0 0 0 1 1h3v-6h4v6h3a1 1 0 0 0 1-1v-9"/></svg> Accueil</a>
+<a href="../actualite.html"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4.5" width="16" height="15" rx="2"/><path d="M8 9h8M8 12.5h8M8 16h5"/></svg> Actualité</a>
+<a href="../climat.html"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16a8 8 0 0 1 16 0"/><path d="M12 16l4-5"/><circle cx="12" cy="16" r="1.2"/></svg> Climat</a>
+    <a href="../archives.html"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4.5" width="16" height="4" rx="1"/><path d="M5 8.5v9.5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8.5"/><line x1="10" y1="13" x2="14" y2="13"/></svg> Éditions</a>
+<a href="../a-venir.html"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5.5" width="16" height="14" rx="2"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></svg> Signaux</a>
+    <a href="../glossaire.html"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5c-1.6-1.2-3.7-1.7-6-1.7v13c2.3 0 4.4.5 6 1.7 1.6-1.2 3.7-1.7 6-1.7v-13c-2.3 0-4.4.5-6 1.7Z"/><line x1="12" y1="6.5" x2="12" y2="19.5"/></svg> Glossaire</a>
+    <a href="../sources.html"><svg aria-hidden="true" fill="none" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24" width="14"><rect height="14" rx="1.5" width="13" x="3.5" y="5.5"></rect><path d="M16.5 8.5h2.5a1.5 1.5 0 0 1 1.5 1.5v9a1.5 1.5 0 0 1-1.5 1.5h-13"></path><line x1="7" x2="13" y1="9.5" y2="9.5"></line><line x1="7" x2="13" y1="13" y2="13"></line><line x1="7" x2="11" y1="16.5" y2="16.5"></line></svg> Revue de presse</a>
+    <a href="../le-projet.html"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 8 4.5-8 4.5-8-4.5Z"/><path d="m4 12 8 4.5 8-4.5"/><path d="m4 16.5 8 4.5 8-4.5"/></svg> Le projet</a>
+    <a href="#nous-suivre"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 10.5a6 6 0 0 1 12 0c0 3.2 1 4.7 1.5 5.3H4.5C5 15.2 6 13.7 6 10.5Z"/><path d="M10.3 18.5a1.8 1.8 0 0 0 3.4 0"/></svg> Nous suivre</a>
+  </div>
+</nav>
+
+<main id="contenu">
+<section class="hero actu-hero"><div class="wrap dos-corps">
+<p class="actu-label">Dossier</p>
+<h1>Cybersécurité</h1>
+<p class="actu-sous">Les piratages, les failles de sécurité, les fuites de données et la protection des échanges en ligne.</p>
+<p class="actu-maj">Mis à jour le <time datetime="2026-12-17">jeudi 17 décembre 2026</time> · 6 actualités depuis le mardi 15 décembre</p>
+<p class="actu-maj dos-signature">Publié par <a href="../le-projet.html">Scénario</a> · Directeur de la publication : Olivier Bertrand</p>
+</div></section>
+<section class="actu-bloc" id="chronologie"><div class="wrap dos-corps"><h2 class="actu-label">Jour après jour</h2><h3 class="dos-jour"><time datetime="2026-12-16">mercredi 16 décembre</time></h3><ul class="dos-liste"><li class="dos-it"><h3 class="dos-titre">Redis, un logiciel de base de données, confirme une fuite de 8,4 Mo de sauvegardes de 26 bases clients</h3><p class="dos-resume">Redis, un logiciel de base de données, confirme qu&#x27;une fuite a permis de dérober 8,4 Mo de sauvegardes provenant de 26 bases de données clients.</p><p class="dos-src">Repris par 2 médias · <a href="https://redis.io/blog/security-incident-redis-development-systems-122026/" target="_blank" rel="noopener noreferrer">Hacker News</a></p></li><li class="dos-it"><h3 class="dos-titre">Des jeux vidéo utilisés pour piéger et ralentir des agents d&#x27;intelligence artificielle malveillants</h3><p class="dos-resume">Tracebit, une entreprise de sécurité, a testé des jeux vidéo pour ralentir ou bloquer des agents d&#x27;intelligence artificielle qui infiltrent des machines. Cette technique fonctionne de manière inégale selon les IA, mais montre une nouvelle piste de défense.</p><p class="dos-src">Repris par 2 médias · <a href="https://next.ink/274077/des-jeux-video-pour-bloquer-des-agents-ia-attaquants/" target="_blank" rel="noopener noreferrer">Next (ex-Next INpact)</a></p></li><li class="dos-it"><h3 class="dos-titre">OpenAI utilise une technique de programmation dynamique pour évaluer une faille de sécurité dans NGINX</h3><p class="dos-resume">OpenAI a employé une méthode appelée «&nbsp;programmation dynamique de machine étrange&nbsp;» pour analyser une vulnérabilité du serveur web NGINX. Cette approche suggère que certaines failles pourraient être exploitées de manière plus fiable qu&#x27;on ne le pensait.</p><p class="dos-src">Repris par 2 médias · <a href="https://openai.com/index/dynamic-weird-machine-programming/" target="_blank" rel="noopener noreferrer">Hacker News</a>, <a href="https://openai.com/index/dynamic-weird-machine-programming" target="_blank" rel="noopener noreferrer">OpenAI News</a></p></li><li class="dos-it"><h3 class="dos-titre">Les clients de KBC devront changer leurs habitudes bancaires en 2027 contre la fraude</h3><p class="dos-resume">La banque KBC a annoncé des mesures contre la fraude en ligne, dont un abaissement du plafond journalier des virements. Les clients devront adapter leurs pratiques bancaires à partir de 2027.</p><p class="dos-src">Repris par 2 médias · <a href="https://www.lalibre.be/economie/digital/2026/12/16/kbc-va-imposer-un-delai-pour-certains-virements-ce-qui-va-changer-pour-ses-clients-OJJZIB6KFVB3JBEO2N3IMUWXR4/" target="_blank" rel="noopener noreferrer">La Libre (Belgique)</a></p></li></ul><h3 class="dos-jour"><time datetime="2026-12-15">mardi 15 décembre</time></h3><ul class="dos-liste"><li class="dos-it"><h3 class="dos-titre">Des pirates accèdent aux données personnelles des clients de Sainsbury&#x27;s</h3><p class="dos-resume">Des pirates ont accédé aux données personnelles de clients de la chaîne de supermarchés britannique Sainsbury&#x27;s. L&#x27;incident est lié à un site spécialisé utilisé pour précommander des aliments de Noël.</p><p class="dos-src">Repris par 3 médias · <a href="https://www.theguardian.com/business/2026/dec/15/hackers-access-sainsburys-customers-personal-data-after-cyber-attack" target="_blank" rel="noopener noreferrer">The Guardian</a>, <a href="https://www.channelnewsasia.com/business/uks-sainsburys-says-customer-data-exposed-in-cyberattack-6717856" target="_blank" rel="noopener noreferrer">Channel NewsAsia (Singapour)</a></p></li><li class="dos-it"><h3 class="dos-titre">Votre MacBook peut sentir ce que vous tapez via son capteur de mouvement</h3><p class="dos-resume">Un outil nommé Keytremor lit les frappes au clavier d&#x27;un MacBook en utilisant son capteur de vibration interne. Ce capteur est accessible à toutes les applications sans autorisation préalable.</p><p class="dos-src">Repris par 2 médias · <a href="https://github.com/ds-kimi/keytremor" target="_blank" rel="noopener noreferrer">Hacker News</a></p></li></ul></div></section>
+<section class="actu-bloc" id="editeur"><div class="wrap dos-corps"><h2 class="actu-label">Qui publie ce dossier</h2><p class="dos-editeur">Ce dossier est publié par <a href="../le-projet.html">Scénario</a>, site édité par Olivier Bertrand, directeur de la publication (<a href="../mentions-legales.html">mentions légales</a>). Les résumés « En clair » sont rédigés avec l'aide d'une intelligence artificielle, sous supervision humaine ; chaque actualité renvoie vers les articles des médias cités, qui restent la source. Une erreur à signaler&nbsp;? <a href="../contact.html">Écrivez-nous</a>.</p></div></section>
+<section class="actu-bloc" id="autres-dossiers"><div class="wrap dos-corps"><h2 class="actu-label">Autres dossiers</h2><ul class="dos-autres"><li><a href="/dossiers/intelligence-artificielle.html">Intelligence artificielle</a></li><li><a href="/dossiers/trump-et-etats-unis.html">Trump et États-Unis</a></li><li><a href="/dossiers/presidentielle-2027.html">Présidentielle 2027</a></li><li><a href="/dossiers/asie.html">Asie</a></li><li><a href="/dossiers/proche-orient.html">Proche-Orient</a></li><li><a href="/dossiers/extreme-droite-en-europe.html">Extrême droite en Europe</a></li><li><a href="/dossiers/ukraine-et-russie.html">Ukraine et Russie</a></li><li><a href="/dossiers/budget-de-la-france.html">Budget de la France</a></li></ul><p class="dos-retour"><a href="../actualite.html">← L'actualité du jour</a></p></div></section>
+</main>
+
+<section class="follow-block" id="nous-suivre">
+  <div class="wrap">
+    <p class="follow-block-label">Nous suivre</p>
+    <div class="follow-block-row">
+      <a class="follow-btn" href="../newsletter.html">Newsletter</a>
+      <a class="follow-btn" href="https://buymeacoffee.com/scenario" target="_blank" rel="noopener noreferrer">Soutenir</a>
+      <a class="follow-btn" href="https://x.com/scenario_fr" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="4" x2="20" y2="20"></line><line x1="20" y1="4" x2="4" y2="20"></line></svg> X</a>
+      <a class="follow-btn" href="https://bsky.app/profile/scenario-actu.bsky.social" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M3.468 1.948C5.303 3.325 7.276 6.118 8 7.616c.725-1.498 2.698-4.29 4.532-5.668C13.855.955 16 .186 16 2.632c0 .489-.28 4.105-.444 4.692-.572 2.04-2.653 2.561-4.504 2.246 3.236.551 4.06 2.375 2.281 4.2-3.376 3.464-4.852-.87-5.23-1.98-.07-.204-.103-.3-.103-.218 0-.081-.033.014-.102.218-.379 1.11-1.855 5.444-5.231 1.98-1.778-1.825-.955-3.65 2.28-4.2-1.85.315-3.932-.205-4.503-2.246C.28 6.737 0 3.12 0 2.632 0 .186 2.145.955 3.468 1.948"></path></svg> Bluesky</a>
+      <a class="follow-btn" href="https://www.linkedin.com/company/136694258/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="4" fill="none" stroke="currentColor" stroke-width="1.6"></rect><circle cx="7.7" cy="7.6" r="1.3" fill="currentColor"></circle><line x1="7.7" y1="10.6" x2="7.7" y2="17.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></line><path d="M11.6 17.3v-4.2c0-1.5 1-2.4 2.3-2.4s2.3.9 2.3 2.4v4.2M11.6 10.6v.1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg> LinkedIn</a>
+      <a class="follow-btn" href="https://www.facebook.com/share/1DZVhe3KtR/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><rect x="1" y="1" width="22" height="22" rx="6" fill="#000" stroke="currentColor" stroke-width="1"></rect><rect x="10.3" y="9.5" width="2.4" height="9" fill="#fff"></rect><rect x="10.3" y="6" width="4.7" height="2.6" rx="1" fill="#fff"></rect><rect x="7.8" y="11.6" width="6.5" height="2" fill="#fff"></rect></svg> Facebook</a>
+      <a class="follow-btn" href="https://www.instagram.com/scenarios.actu/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg> Instagram</a>
+      <a class="follow-btn" href="https://t.me/scenario_fr" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M2 12l19-9-7 19-3-7-6-3z"/></svg> Telegram</a>
+      <a class="follow-btn" href="https://open.spotify.com/show/1eycE00I2egdNO50oqeDFQ" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M6.8 9.4c3.6-1 7.4-.7 10.6 1"></path><path d="M7.4 12.6c3-.8 6-.5 8.6.9"></path><path d="M8 15.6c2.4-.6 4.7-.4 6.6.7"></path></svg> Spotify</a>
+      <a class="follow-btn" href="https://google.com/preferences/source?q=lesscenarios.fr" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.5 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"></path></svg> Source préférée Google</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p class="caveat"><strong>Scéna<span class="brand-rio">rio</span></strong> publie une édition chaque jour. Chaque édition reste figée à sa date de publication.</p>
+    <p class="devise-footer">Rien n'est écrit à l'avance.</p>
+<div class="legal-links">
+      <a href="../contact.html">Contact</a>
+      <a href="../mentions-legales.html">Mentions légales</a>
+      <a href="../politique-de-confidentialite.html">Politique de confidentialité</a>
+      <a href="../cookies.html">Politique de cookies</a>
+    </div>
+  </div>
+</footer>
+
+<script data-goatcounter="https://scenario.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+
+<script src="../assets/pwa-install.js" defer></script>
+<script src="../assets/google-source-banner.js" defer></script>
+<script defer src="../assets/bottom-nav.js"></script>
+<script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
+<script>
+  window.OneSignalDeferred = window.OneSignalDeferred || [];
+  OneSignalDeferred.push(function (OneSignal) {
+    OneSignal.init({
+      appId: "1f47412d-5688-4ce7-8288-df1ed44bdad3",
+      serviceWorkerPath: "../OneSignalSDKWorker.js",
+    });
+  });
+</script>
+</body>
+</html>

@@ -341,6 +341,13 @@ def _phrase(t: dict, suffisant: bool) -> str:
     return f"{r} % des sujets sur 2 jours, contre {a} % avant."
 
 
+def lien_dossier(lib: str) -> str:
+    """Lien vers la page durable du thème (dossiers/<thème>.html), seulement si elle existe (voir dossiers.py)."""
+    if not (ROOT / "dossiers" / f"{slug(lib)}.html").exists():
+        return ""
+    return (f'<a class="th-dossier" href="dossiers/{slug(lib)}.html">Ouvrir la page du thème <span aria-hidden="true">→</span></a>')
+
+
 def bloc_html(donnees_analyse: dict | None, items: list[dict], titre_de, registre: dict | None = None, exclus: set | None = None) -> str:
     """Section « Les thèmes du moment ». `titre_de(item)` donne le titre à afficher ; `items` : sujets uniques classés ;
     `exclus` n'est plus utilisé (le filtre par thème couvre aussi les 5 plus importantes) ; il reste pour ne pas casser les appels."""
@@ -382,7 +389,7 @@ def bloc_html(donnees_analyse: dict | None, items: list[dict], titre_de, registr
             f'<div class="th-det" id="th-d{i}" hidden><p class="th-sens"><strong>De quoi parle-t-on ?</strong> {e(explication_de(lib, registre))}</p>'
             f'<p class="th-med">{e(_phrase(t, donnees_analyse["suffisant"]))}{part_medias}</p>'
             f'<p class="th-tete">{tete}</p><ul>{titres}</ul>'
-            f'{bouton}</div></li>')
+            f'<div class="th-actions">{bouton}{lien_dossier(lib)}</div></div></li>')
     visibles_n = 6
     if len(lignes) > visibles_n + 1:
         reste = lignes[visibles_n:]
@@ -432,6 +439,11 @@ CSS = """
   .th-det .th-tete{ margin:12px 0 2px; font:700 .72rem "JetBrains Mono",monospace; letter-spacing:.08em; text-transform:uppercase; color:var(--gold); }
   .th-voir{ appearance:none; display:inline-flex; align-items:center; gap:8px; background:var(--gold); color:var(--ink); border:0; border-radius:99px;
     padding:10px 18px; min-height:40px; font:inherit; font-weight:600; font-size:.9rem; cursor:pointer; margin-top:2px; }
+  .th-actions{ display:flex; flex-wrap:wrap; gap:10px; margin-top:4px; }
+  .th-dossier{ display:inline-flex; align-items:center; gap:8px; border:1px solid var(--gold); color:var(--gold); background:transparent; border-radius:99px;
+    padding:9px 18px; min-height:40px; font:inherit; font-weight:600; font-size:.9rem; text-decoration:none; margin-top:2px; }
+  .th-dossier:hover{ background:rgba(207,157,76,.14); }
+  .th-dossier:focus-visible{ outline:2px solid var(--gold); outline-offset:2px; }
   .th-voir:hover{ background:color-mix(in srgb,var(--gold) 85%,var(--paper)); }
   .th-sous{ margin:10px 0 0; color:var(--paper-dim); font-size:.9rem; font-style:italic; }
   .th-sub{ flex:1 1 100%; order:3; font:400 .72rem "Inter",system-ui,sans-serif; color:var(--paper-dim); }
@@ -470,7 +482,7 @@ CSS = """
     .th-entete{ display:none; }
     .th-b{ grid-template-columns:minmax(0,1fr) 96px; grid-template-areas:"nom tend" "barre spark"; gap:8px 12px; padding:12px 16px; }
     .th-nom{ grid-area:nom; } .th-tend{ grid-area:tend; } .th-barre{ grid-area:barre; } .th-sp{ grid-area:spark; width:96px; height:28px; }
-    .th-voir{ width:100%; justify-content:center; }
+    .th-voir, .th-dossier{ width:100%; justify-content:center; }
     .th-reste > summary{ padding:12px 16px; }
   }
 """
