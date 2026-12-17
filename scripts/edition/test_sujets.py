@@ -223,15 +223,28 @@ class MardiEtProchainsTest(unittest.TestCase):
         self.assertEqual(sj.origine_du_sujet({"note": "Ajouté automatiquement (recherche OpenRouter)"}), "ancien")
         self.assertEqual(sj.origine_du_sujet({}), "ancien")
 
-    def test_prochains_montre_les_sujets_des_flux_en_tete(self):
-        d = self.donnees(geopolitique=["Origine : flux RSS du 2026-11-30", None], sport=[None])
-        p = sj.prochains(d, date(2026, 11, 30), 7)
-        self.assertEqual(p[0]["origine"], "flux")
-        self.assertEqual(p[0]["section"], "geopolitique")
-        # les jours sans sujet dans leur domaine se replient sur un autre domaine (ici le sport, seul restant)
-        self.assertIn("sport", [x["section"] for x in p])
-        self.assertTrue(all(x["repli"] for x in p if x["section"] == "sport"))
-        self.assertEqual(len(p), 7)
+    def test_prochains_prend_le_plus_fort_tous_domaines(self):
+        note = lambda n: f"Origine : flux RSS du 2026-11-30. Score de priorité {n}/100 (rang 1)."
+        d = self.donnees(geopolitique=[note(60)], sport=[note(95)], culture=[note(80)])
+        for _, e in sj.sujets(d):
+            e["ajoute_le"] = "2026-11-30"
+        p = sj.prochains(d, date(2026, 11, 30), 3)
+        self.assertEqual([x["section"] for x in p], ["sport", "culture", "geopolitique"])  # l'ordre de la force, pas des jours
+        self.assertEqual(p[0]["force"], 95)
+
+    def test_la_force_baisse_avec_l_age_et_l_ancien_a_une_valeur_neutre(self):
+        e = {"note": "Score de priorité 100/100 (rang 1).", "ajoute_le": "2026-12-10"}
+        self.assertEqual(sj.force(e, date(2026, 12, 10)), 100)
+        self.assertEqual(sj.force(e, date(2026, 12, 13)), 100 - 3 * sj.DECROISSANCE_PAR_JOUR)
+        self.assertEqual(sj.force(e, date(2027, 3, 1)), 0)
+        self.assertEqual(sj.force({"note": None}, date(2026, 12, 13)), sj.SCORE_ANCIEN)
+
+    def test_un_sujet_recent_moyen_passe_apres_un_fort_mais_avant_un_ancien_sans_score(self):
+        d = self.donnees(geopolitique=["Origine : flux RSS. Score de priorité 70/100."], economie=[None])
+        d["sections"][2]["entrees"][0]["ajoute_le"] = "2026-12-01"
+        self.assertEqual(sj.sujet_du_jour(d, jour=date(2026, 12, 1))[0]["cle"], "geopolitique")
+        # six jours plus tard : 70 - 48 = 22 < 40, l'ancien sujet passe devant
+        self.assertEqual(sj.sujet_du_jour(d, jour=date(2026, 12, 7))[0]["cle"], "economie")
 
     def test_prochains_ne_repete_pas_un_sujet(self):
         d = self.donnees(economie=[None])  # un seul sujet économie : mardi (rotation) puis jeudi ne peuvent pas le reprendre deux fois
@@ -882,10 +895,10 @@ class PointDeDepartTest(unittest.TestCase):
 
     def test_brief_de_secours_donne_le_json_et_ancre_l_identifiant(self):
         import generate_fallback_brief as gfb
-        texte = gfb.dossier_du_jour("2026-10-03")           # samedi : culture, d'après les vraies données
+        texte = gfb.dossier_du_jour("2026-10-03")           # d'après les vraies données : le sujet le plus fort
         debut = texte.index("{")
         dossier, _ = json.JSONDecoder().raw_decode(texte[debut:])
-        self.assertEqual(dossier["registre"], "culture")
+        self.assertTrue(dossier["registre"])
         self.assertIn("POINT DE DÉPART", texte)
         self.assertIn("mots_cles", texte)
         # 1) le modèle cite le bon identifiant

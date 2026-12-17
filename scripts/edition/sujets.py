@@ -902,53 +902,68 @@ def _eligibles(sec: dict, pris: set | None = None) -> list[dict]:
             if e["type"] == "sujet" and eligible(e) and e["id"] not in (pris or ())]
 
 
-def sujet_de_repli(data: dict, exclure=(), pris: set | None = None):
-    """Repli quand le domaine du jour est vide : le premier sujet éligible de la section d'un AUTRE domaine
-    qui en a le plus en réserve (les files les plus pleines sont vidées en premier ; à égalité, l'ordre du
-    fichier). `exclure` : domaines à ne pas prendre (celui de la veille). « Priorité absolue » et
-    « carte blanche » ne servent pas de repli. None si rien."""
+# --- Force d'un sujet : ce qui décide du sujet du jour (décision du propriétaire, 17 décembre 2026).
+# Le domaine ne pilote plus : on prend le sujet le plus fort, c'est-à-dire une information importante dont l'issue
+# est ouverte. La force vient du score de priorité (0-100) donné par la veille, qui mesure couverture, diversité
+# des pays, profondeur, fraîcheur et nouveauté ; une actualité vieillit vite, d'où la décroissance par jour.
+SCORE_ANCIEN = 40          # sujet de l'ancienne file, sans score : valeur neutre, ne passe qu'en l'absence d'un sujet fort
+DECROISSANCE_PAR_JOUR = 8  # points perdus par jour depuis l'ajout dans la file
+PENALITE_MEME_DOMAINE = 10  # léger coup de pouce à la variété : même domaine que la veille
+_SCORE_RE = re.compile(r"Score de priorité (\d+)\s*/\s*100")
+
+
+def force(e: dict, jour: date | None = None) -> float:
+    """Force d'un sujet à la date `jour` : score de priorité moins l'âge (0 au minimum). Sans score, SCORE_ANCIEN."""
+    m = _SCORE_RE.search(str(e.get("note") or ""))
+    if not m:
+        return float(SCORE_ANCIEN)
+    base = float(m.group(1))
+    try:
+        age = ((jour or date.today()) - date.fromisoformat(str(e.get("ajoute_le"))[:10])).days
+    except ValueError:
+        age = 0
+    return max(0.0, base - DECROISSANCE_PAR_JOUR * max(0, age))
+
+
+def sujet_le_plus_fort(data: dict, jour: date | None = None, veille: str | None = None, pris: set | None = None):
+    """(section, sujet) de plus grande force parmi tous les domaines. « Priorité absolue » et « carte blanche »
+    n'y entrent pas (ils ont leur propre passage ; un sujet de flux rangé en carte blanche, lui, concourt). À force égale : le plus récemment ajouté, puis l'ordre du fichier."""
+    jour = jour or date.today()
     meilleur = None
     for sec in data["sections"]:
-        if sec["cle"] in ("priorite_absolue", "carte_blanche") or sec["cle"] in exclure:
+        if sec["cle"] == "priorite_absolue":
             continue
-        liste = _eligibles(sec, pris)
-        if liste and (meilleur is None or len(liste) > meilleur[0]):
-            meilleur = (len(liste), sec, liste[0])
+        for rang, e in enumerate(_eligibles(sec, pris)):
+            if sec["cle"] == "carte_blanche" and origine_du_sujet(e) != "flux":
+                continue          # une vraie suggestion de lecteur a son passage (le mardi), pas la compétition
+            f = force(e, jour) - (PENALITE_MEME_DOMAINE if sec["cle"] == veille else 0)
+            cle = (f, str(e.get("ajoute_le") or ""), -rang)
+            if meilleur is None or cle > meilleur[0]:
+                meilleur = (cle, sec, e)
     return (meilleur[1], meilleur[2]) if meilleur else None
 
 
 def sujet_du_jour(data: dict, registre: str | None = None, jour: date | None = None,
                   veille: str | None = None, pris: set | None = None):
-    """(section, sujet) que la routine doit traiter : d'abord le premier sujet éligible de
-    « Priorité absolue », sinon le premier éligible de la section du registre du jour
-    (`registre`, ou celle du jour de la semaine). Le mardi : les suggestions de lecteurs
-    (carte blanche) d'abord, sinon une section d'actualité en rotation (MARDI_ROTATION).
-    Quand le registre n'est pas imposé (`registre=None`) et que son domaine est vide, repli sur un autre
-    domaine (`sujet_de_repli`), jamais celui de la veille (`veille`, lu dans les briefs si absent) ni, si possible, celui de demain :
-    le jour reste attaché à un domaine, sans jamais rester sans sujet.
+    """(section, sujet) que la routine doit traiter.
+    - `registre` imposé (ligne de commande) : « Priorité absolue » d'abord, sinon le premier éligible de ce domaine.
+    - Sinon : « Priorité absolue » d'abord ; le mardi, les suggestions de lecteurs (carte blanche) ; puis le sujet
+      le plus fort tous domaines confondus (`sujet_le_plus_fort`), avec un léger malus pour le domaine de la veille
+      (`veille`, lu dans le brief de la veille si absent).
     None si rien n'est éligible."""
     jour = jour or date.today()
-    impose = registre is not None
-    if registre is None:
-        registre = REGISTRE_DU_JOUR[jour.weekday()]
-    cles = ["priorite_absolue", registre]
-    if registre == "carte_blanche":
-        cles += registre_du_mardi(jour)
+    cles = ["priorite_absolue"] + ([registre] if registre else (["carte_blanche"] if jour.weekday() == 1 else []))
     for cle in cles:
         sec = next((s for s in data["sections"] if s["cle"] == cle), None)
-        if sec:
-            liste = _eligibles(sec, pris)
-            if liste:
-                return sec, liste[0]
-    if impose:
+        liste = [e for e in (_eligibles(sec, pris) if sec else [])
+                 if cle != "carte_blanche" or origine_du_sujet(e) != "flux"]
+        if liste:
+            return sec, liste[0]
+    if registre:
         return None
     if veille is None:
         veille = registre_de_la_veille(jour)
-    # On évite aussi le domaine prévu demain, pour ne pas le servir deux jours de suite.
-    demain = REGISTRE_DU_JOUR[(jour + timedelta(days=1)).weekday()]
-    return (sujet_de_repli(data, exclure={veille, demain}, pris=pris)
-            or sujet_de_repli(data, exclure={veille}, pris=pris)
-            or sujet_de_repli(data, pris=pris))
+    return sujet_le_plus_fort(data, jour, veille, pris)
 
 
 PREFIXE_FLUX = "Origine : flux RSS"
@@ -972,15 +987,13 @@ def prochains(data: dict, debut: date | None = None, nombre: int = 7) -> list[di
         if r:
             pris.add(r[1]["id"])
             veille = r[0]["cle"]
-            reg_prevu = REGISTRE_DU_JOUR[jour.weekday()]
             out.append({"date": jour.isoformat(), "jour": _JOURS[jour.weekday()], "section": r[0]["cle"],
-                        "titre": r[1]["titre"], "origine": origine_du_sujet(r[1]),
-                        "repli": r[0]["cle"] not in ("priorite_absolue", reg_prevu)
-                        and not (reg_prevu == "carte_blanche" and r[0]["cle"] in MARDI_ROTATION)})
+                        "titre": r[1]["titre"], "origine": origine_du_sujet(r[1]), "force": round(force(r[1], jour)),
+                        "repli": False})
         else:
             veille = None
             out.append({"date": jour.isoformat(), "jour": _JOURS[jour.weekday()], "section": None,
-                        "titre": None, "origine": None, "repli": False})
+                        "titre": None, "origine": None, "force": None, "repli": False})
     return out
 
 
@@ -1278,7 +1291,7 @@ def _main(argv=None) -> int:
         data, _ = load_synced()
         liste = prochains(data)
         for p_ in liste:
-            print(f"{p_['date']} {p_['jour']:9s} {str(p_['section'] or '-'):20s} [{str(p_['origine'] or '-'):6s}] {'(repli) ' if p_.get('repli') else ''}{p_['titre'] or '(aucun sujet : auto-sélection)'}")
+            print(f"{p_['date']} {p_['jour']:9s} {str(p_['section'] or '-'):20s} [{str(p_['origine'] or '-'):6s}] {('[force ' + str(p_['force']) + '] ') if p_.get('force') is not None else ''}{p_['titre'] or '(aucun sujet : auto-sélection)'}")
         nb = sum(1 for p_ in liste if p_["origine"] == "flux")
         print(f"\n{nb} sujet(s) sur {len(liste)} viennent des flux RSS, {sum(1 for p_ in liste if p_['origine'] == 'ancien')} sont des anciens.")
         return 0
