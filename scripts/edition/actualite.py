@@ -2141,7 +2141,7 @@ JS_LECTEUR = """<script>
     sc.addEventListener('touchend', function (ev) {
       if (x0 === null) return;
       var t = ev.changedTouches[0], dx = t.clientX - x0, dy = t.clientY - y0; x0 = null;
-      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.2) aller(dx > 0 ? i + 1 : i - 1);
+      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.2) aller(dx < 0 ? i + 1 : i - 1);   // choix du propriétaire : balayer vers la gauche recule dans le temps
     }, { passive: true });
   }
   function carteFinale() {
@@ -2210,8 +2210,8 @@ JS_LECTEUR = """<script>
   document.addEventListener('keydown', function (ev) {
     if (!couche || couche.hidden) return;
     if (ev.key === 'Escape') fermer();
-    else if (ev.key === 'ArrowRight') aller(i + 1);
-    else if (ev.key === 'ArrowLeft') aller(i - 1);
+    else if (ev.key === 'ArrowLeft') aller(i + 1);
+    else if (ev.key === 'ArrowRight') aller(i - 1);
     else if (ev.key === 'Tab') {
       var f = Array.prototype.filter.call(couche.querySelectorAll('button:not([disabled]), a[href]'), function (n) { return n.offsetParent !== null; });
       if (!f.length) return;
