@@ -314,6 +314,7 @@ class RenduTest(unittest.TestCase):
             self.assertIn(libelle, page)
         self.assertIn("ArrowRight", page)
         self.assertIn("Escape", page)
+        self.assertIn("On rembobine", page)                       # frise des 7 jours au-dessus de chaque actualité lue
 
     def test_drapeaux_et_blocs(self):
         page = a.rendre_page(self.donnees())

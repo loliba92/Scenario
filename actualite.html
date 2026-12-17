@@ -562,6 +562,20 @@
   .lect-barre{ height:3px; background:var(--hairline); margin:0 18px; width:calc(100% - 36px); border-radius:2px; overflow:hidden; }
   .lect-barre span{ display:block; height:100%; background:var(--gold); transition:width .2s; }
   .lect-scene{ flex:1 1 auto; overflow-y:auto; padding:16px 18px; outline:0; overscroll-behavior:contain; }
+  .lect-temps{ margin:0 0 14px; }
+  .lect-rew{ display:flex; flex-wrap:wrap; align-items:baseline; gap:2px 12px; margin:0 0 10px; }
+  .lect-rew .actu-label{ margin:0; }
+  .lect-quand{ font-size:.9rem; color:var(--paper-dim); }
+  .lect-quand strong{ color:var(--paper); font-weight:600; display:inline-block; }
+  .lect-quand strong::first-letter{ text-transform:uppercase; }
+  .lect-rail{ list-style:none; margin:0; padding:0; display:flex; position:relative; }
+  .lect-rail::before{ content:""; position:absolute; left:calc(100% / 14); right:calc(100% / 14); top:5px; height:2px; background:var(--hairline); }
+  .lect-rail li{ flex:1 1 0; display:flex; flex-direction:column; align-items:center; gap:2px; position:relative; color:var(--paper-dim); }
+  .lect-rail .pt{ width:12px; height:12px; border-radius:50%; background:var(--ink,#0e0c09); border:2px solid var(--hairline); box-sizing:border-box; }
+  .lect-rail b{ font-family:"JetBrains Mono",monospace; font-size:.74rem; font-weight:600; }
+  .lect-rail i{ font-style:normal; font-size:.62rem; text-transform:uppercase; letter-spacing:.05em; }
+  .lect-rail li.ici{ color:var(--gold); }
+  .lect-rail li.ici .pt{ background:var(--gold); border-color:var(--gold); box-shadow:0 0 0 4px rgba(214,168,86,.22); }
   .lect-carte{ margin:0; }
   .lect-carte .nw-titre{ font-size:1.3rem; }
   .lect-carte .nw-resume{ font-size:1rem; }
@@ -1252,11 +1266,29 @@
       '<p class="lect-fin-b"><a class="lect-lien" href="archives.html">Lire les scénarios</a>' +
       '<button type="button" class="lect-rejouer">Recommencer</button></p></div>';
   }
+  function jourTexte(iso, opt) { var p = iso.split('-'); return new Date(Date.UTC(+p[0], +p[1] - 1, +p[2], 12)).toLocaleDateString('fr-FR', Object.assign({ timeZone: 'UTC' }, opt)); }
+  function frise(iso) {
+    // Frise des 7 jours : le jour de l'actualité affichée est en doré, les autres jours restent discrets.
+    var jours = [];
+    Array.prototype.forEach.call(liste.querySelectorAll('article.nw'), function (c) { var d = c.getAttribute('data-date'); if (d && jours.indexOf(d) < 0) jours.push(d); });
+    jours.sort(); jours = jours.slice(-7);
+    var dernier = jours[jours.length - 1], ecart = iso ? Math.round((Date.parse(dernier) - Date.parse(iso)) / 86400000) : 0;
+    var quand = !iso ? '' : ecart <= 0 ? 'Aujourd’hui' : ecart === 1 ? 'Hier' : 'Il y a ' + ecart + ' jours';
+    var el = document.createElement('div'); el.className = 'lect-temps';
+    var rail = jours.map(function (d) {
+      return '<li class="' + (d === iso ? 'ici' : '') + '"' + (d === iso ? ' aria-current="date"' : '') + '><span class="pt"></span><b>' + (+d.slice(8)) + '</b><i>' +
+        jourTexte(d, { weekday: 'short' }).replace('.', '') + '</i></li>';
+    }).join('');
+    el.innerHTML = '<p class="lect-rew"><span class="actu-label">On rembobine</span>' + (iso ? '<span class="lect-quand"><strong>' + jourTexte(iso, { weekday: 'long', day: 'numeric', month: 'long' }) +
+      '</strong> · ' + quand + '</span>' : '') + '</p><ol class="lect-rail" aria-label="Les 7 derniers jours">' + rail + '</ol>';
+    return el;
+  }
   function afficher() {
     var sc = couche.querySelector('.lect-scene'), fin = i >= cartes.length;
     sc.innerHTML = '';
     if (fin) { sc.innerHTML = carteFinale(); sc.querySelector('.lect-rejouer').addEventListener('click', function () { aller(0); }); }
     else {
+      sc.appendChild(frise(cartes[i].getAttribute('data-date')));
       var c = cartes[i].cloneNode(true);
       c.removeAttribute('id'); c.removeAttribute('hidden'); c.classList.add('lect-carte');
       Array.prototype.forEach.call(c.querySelectorAll('[id]'), function (n) { n.removeAttribute('id'); });
