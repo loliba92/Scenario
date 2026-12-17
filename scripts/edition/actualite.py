@@ -1935,7 +1935,7 @@ def rendre_contenu(donnees: dict, histo_themes: dict | None = None, registre_the
          f'{e(f"{int(sources.get("articles_lus") or 0):,}".replace(",", " "))} articles lus</p>',
          '<p class="lect-zone"><button type="button" class="lect-ouvrir" id="lect-ouvrir" aria-haspopup="dialog" hidden>'
          '<span class="lect-ico" aria-hidden="true">▶</span> Lire les actualités une par une</button>'
-         '<span class="lect-aide" id="lect-aide" hidden>Les plus importantes des 7 jours, une à la fois.</span></p>',
+         '<span class="lect-aide" id="lect-aide" hidden>Les plus importantes des 7 jours, jour par jour, du plus récent au plus ancien.</span></p>',
          "</div></section>"]
     h.append('<div class="wrap th-actif-zone"><p class="th-actif" id="th-actif" role="status" tabindex="-1" hidden>Vous ne voyez que le thème : <strong></strong>'
              '<button type="button" id="th-reset">Tout afficher ✕</button></p></div>')
@@ -2111,7 +2111,13 @@ JS_LECTEUR = """<script>
   function recolter() {
     var tout = Array.prototype.slice.call(liste.querySelectorAll('article.nw')), r = [];
     tout.forEach(function (c) { if (parseInt(c.getAttribute('data-imp') || '1', 10) >= 2 && r.length < MAX) r.push(c); });
-    return r;
+    // Lecture par date, du plus récent au plus ancien ; dans un même jour, les plus importantes d'abord.
+    return r.map(function (c, k) { return [c, k]; }).sort(function (a, b) {
+      var da = a[0].getAttribute('data-date') || '', db = b[0].getAttribute('data-date') || '';
+      if (da !== db) return da < db ? 1 : -1;
+      var ia = parseInt(a[0].getAttribute('data-imp') || '1', 10), ib = parseInt(b[0].getAttribute('data-imp') || '1', 10);
+      return ia !== ib ? ib - ia : a[1] - b[1];
+    }).map(function (x) { return x[0]; });
   }
   cartes = recolter();
   if (cartes.length < 3) return;
@@ -2144,7 +2150,7 @@ JS_LECTEUR = """<script>
       '<button type="button" class="lect-rejouer">Recommencer</button></p></div>';
   }
   function jourTexte(iso, opt) { var p = iso.split('-'); return new Date(Date.UTC(+p[0], +p[1] - 1, +p[2], 12)).toLocaleDateString('fr-FR', Object.assign({ timeZone: 'UTC' }, opt)); }
-  function frise(iso) {
+  function frise(iso, imp) {
     // Frise des 7 jours : le jour de l'actualité affichée est en doré, les autres jours restent discrets.
     var jours = [];
     Array.prototype.forEach.call(liste.querySelectorAll('article.nw'), function (c) { var d = c.getAttribute('data-date'); if (d && jours.indexOf(d) < 0) jours.push(d); });
@@ -2157,7 +2163,9 @@ JS_LECTEUR = """<script>
         jourTexte(d, { weekday: 'short' }).replace('.', '') + '</i></li>';
     }).join('');
     el.innerHTML = '<p class="lect-rew"><span class="actu-label">On rembobine</span>' + (iso ? '<span class="lect-quand"><strong>' + jourTexte(iso, { weekday: 'long', day: 'numeric', month: 'long' }) +
-      '</strong> \u00b7 ' + quand + '</span>' : '') + '</p><ol class="lect-rail" aria-label="Les 7 derniers jours">' + rail + '</ol>';
+      '</strong> \u00b7 ' + quand + '</span>' : '') +
+      '<span class="lect-imp imp-' + imp + '"><svg viewBox="0 0 12 12" aria-hidden="true"><rect x="0" y="7" width="3" height="5" rx="1"' + (imp >= 1 ? '' : ' class="vide"') + '/><rect x="4.5" y="4" width="3" height="8" rx="1"' + (imp >= 2 ? '' : ' class="vide"') +
+      '/><rect x="9" y="0" width="3" height="12" rx="1"' + (imp >= 3 ? '' : ' class="vide"') + '/></svg>' + (imp >= 3 ? 'Majeure' : 'Importante') + '</span></p><ol class="lect-rail" aria-label="Les 7 derniers jours">' + rail + '</ol>';
     return el;
   }
   function afficher() {
@@ -2165,7 +2173,7 @@ JS_LECTEUR = """<script>
     sc.innerHTML = '';
     if (fin) { sc.innerHTML = carteFinale(); sc.querySelector('.lect-rejouer').addEventListener('click', function () { aller(0); }); }
     else {
-      sc.appendChild(frise(cartes[i].getAttribute('data-date')));
+      sc.appendChild(frise(cartes[i].getAttribute('data-date'), parseInt(cartes[i].getAttribute('data-imp') || '1', 10)));
       var c = cartes[i].cloneNode(true);
       c.removeAttribute('id'); c.removeAttribute('hidden'); c.classList.add('lect-carte');
       Array.prototype.forEach.call(c.querySelectorAll('[id]'), function (n) { n.removeAttribute('id'); });
@@ -2425,6 +2433,12 @@ CSS_PAGE = """
   .lect-quand{ font-size:.9rem; color:var(--paper-dim); }
   .lect-quand strong{ color:var(--paper); font-weight:600; display:inline-block; }
   .lect-quand strong::first-letter{ text-transform:uppercase; }
+  .lect-imp{ margin-left:auto; display:inline-flex; align-items:center; gap:6px; font-family:"JetBrains Mono",monospace; font-size:.68rem; font-weight:600;
+    letter-spacing:.06em; text-transform:uppercase; color:var(--paper); white-space:nowrap; }
+  .lect-imp svg{ width:12px; height:12px; fill:currentColor; flex:none; }
+  .lect-imp svg .vide{ opacity:.25; }
+  .lect-imp.imp-3{ color:var(--gold); }
+  .lect-carte .nw-imp{ display:none; }
   .lect-rail{ list-style:none; margin:0; padding:0; display:flex; position:relative; }
   .lect-rail::before{ content:""; position:absolute; left:calc(100% / 14); right:calc(100% / 14); top:5px; height:2px; background:var(--hairline); }
   .lect-rail li{ flex:1 1 0; display:flex; flex-direction:column; align-items:center; gap:2px; position:relative; color:var(--paper-dim); }
