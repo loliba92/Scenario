@@ -4,13 +4,11 @@
  "sources": {
   "configurees": 246,
   "en_panne": [
-   "Bangkok Post (Thaïlande)",
-   "Dawn (Pakistan)",
-   "Google News — France",
-   "Google News — technologie",
-   "Inserm"
+   "ESPN",
+   "Google News — monde",
+   "Google News — technologie"
   ],
-  "articles_lus": 5199
+  "articles_lus": 5208
  },
  "prochains_sujets": [
   {
@@ -66,90 +64,288 @@
  "jours": {
   "2026-12-17": [
    {
-    "id": "xi-says-trump-told-him-us-could-export-more-computing-chips-",
-    "titre": "Xi says Trump told him US could export more computing chips to China",
+    "id": "syrie-au-moins-quatre-casques-bleus-de-l-onu-tues-dans-une-f",
+    "titre": "Syrie: au moins quatre Casques bleus de l'ONU tués dans une frappe accidentelle d'Israël",
     "domaine": "international",
-    "score": 100.0,
+    "score": 93.0,
     "medias": [
-     "Ars Technica",
-     "Asia Times",
-     "Foreign Policy",
-     "Hindustan Times",
-     "Japan Times",
-     "Korea Times",
-     "NDTV",
-     "South China Morning Post",
+     "20 Minutes",
+     "BBC",
+     "Courrier international",
+     "Dawn",
+     "Deutsche Welle",
+     "Euronews",
+     "France 24",
+     "France Info",
+     "Haaretz",
+     "Le Devoir",
+     "Le Monde",
+     "Libération",
+     "Nations unies",
+     "New York Times",
+     "Ouest-France",
+     "RFI",
+     "RTE",
+     "RTS",
+     "Radio-Canada",
      "Straits Times",
-     "Stuff",
+     "The Globe and Mail",
      "The Guardian",
-     "The Hindu"
+     "The Hindu",
+     "Washington Post"
     ],
     "liens": [
      {
-      "source": "The Guardian",
-      "url": "https://www.theguardian.com/world/2026/dec/16/trump-xi-g20-miami-ai-safety-guardrails-china",
-      "titre": "Trump says US attitude to AI guardrails depends on China as he meets Xi at close of G20"
+      "source": "Euronews",
+      "url": "https://www.euronews.com/2026/12/16/israeli-strike-on-un-site-in-syria-kills-two-nepalese-peacekeepers-and-injures-a-dozen-oth",
+      "titre": "Israeli strike on UN site in Syria kills three Nepalese peacekeepers and injures a dozen others"
+     },
+     {
+      "source": "Deutsche Welle",
+      "url": "https://www.dw.com/en/several-un-peacekeepers-from-nepal-killed-in-israeli-strike-in-syria/a-80243384?maca=en-rss-en-all-1573-rdf",
+      "titre": "Several UN peacekeepers from Nepal killed in Israeli strike in Syria"
      },
      {
       "source": "Straits Times",
-      "url": "https://www.straitstimes.com/world/united-states/trump-says-taiwan-wasnt-discussed-much-in-his-meeting-with-chinas-xi",
-      "titre": "Trump says Taiwan wasn’t discussed much in his meeting with China’s Xi"
-     },
-     {
-      "source": "Asia Times",
-      "url": "https://asiatimes.com/2026/12/as-xi-and-trump-meet-again-china-exports-to-the-world-are-up-30/",
-      "titre": "As Xi and Trump meet again, China exports to the world are up 30%"
+      "url": "https://www.straitstimes.com/world/middle-east/israel-kills-4-un-peacekeepers-in-syria-voices-regret",
+      "titre": "Israel kills 4 UN peacekeepers in Syria, voices regret"
      }
     ],
     "extraits": [
-     "The US president has chafed against global AI regulation but shown openness to a light-touch approach led by Washington and Beijing The future of AI safety will depend on Beijing’s actions, Donald Trump said, as he sat d",
-     "China's readout of their meeting this week cited the US leader as talking about Taiwan's president.",
-     "US President Donald Trump and China’s President Xi Jinping are due to meet on the sidelines of the G20 meeting of leaders of the world’s largest economies in Miami on Tuesday, just a week after fresh data showed China’s"
+     "The attack comes amid a wider dispute over Israel's military presence in a UN-monitored buffer zone, established under a 1974 agreement with Syria.",
+     "Israel's military confirmed that an artillery shell hit a UN facility in southern Syria, expressing regret over the \"unintended hit\" that it says killed four people. Syria has called the strike a \"blatant attack.\"",
+     "The killing of the peacekeepers took place in an area of southern Syria occupied by Israel."
+    ],
+    "contexte": "Une frappe d'artillerie israélienne a touché une installation de l'ONU dans le sud de la Syrie, tuant quatre Casques bleus népalais et blessant une douzaine de personnes.",
+    "recent": "2026-12-17T05:59:01+00:00",
+    "date": "2026-12-17",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait"
+    },
+    "note": 4,
+    "titre_fr": "Israël tue accidentellement quatre Casques bleus de l'ONU en Syrie",
+    "theme": "Proche-Orient",
+    "theme_origine": "modele",
+    "theme_v": 3,
+    "image": "https://images.euronews.com/articles/stories/10/03/80/99/1200x675_cmsv2_05e6f9fe-951d-5c2b-84d0-b147e16d47f6-10038099.jpg",
+    "image_source": "Euronews",
+    "importance": "haute",
+    "une": true,
+    "en_clair": "Une frappe israélienne a tué quatre Casques bleus de l'ONU en Syrie. Cet incident aggrave les tensions autour de la présence militaire israélienne dans une zone tampon sous contrôle onusien.",
+    "titre_court": "Israël tue quatre Casques bleus en Syrie",
+    "matiere_modele": "international",
+    "coherence": "64d9657576e0",
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "force": 3,
+     "importance": 96
+    }
+   },
+   {
+    "id": "u-s-envoys-kushner-witkoff-confront-limits-of-diplomacy-in-u",
+    "titre": "U.S. envoys Kushner, Witkoff confront limits of diplomacy in Ukraine",
+    "domaine": "international",
+    "score": 93.0,
+    "medias": [
+     "BBC",
+     "Dawn",
+     "Foreign Policy",
+     "New York Times",
+     "Straits Times",
+     "The Globe and Mail",
+     "The Hindu",
+     "Wall Street Journal"
+    ],
+    "liens": [
+     {
+      "source": "BBC World",
+      "url": "https://www.bbc.co.uk/news/articles/cwdr18prkzj2o?at_medium=RSS&at_campaign=rss",
+      "titre": "US envoys Kushner and Witkoff attend largest Ukraine-Russia prisoner swap"
+     },
+     {
+      "source": "New York Times",
+      "url": "https://www.nytimes.com/2026/12/16/world/europe/russia-ukraine-prisoner-swap-witkoff-kushner-belarus.html",
+      "titre": "Trump’s Envoys, Witkoff and Kushner, Observe Russia-Ukraine Prisoner Swap"
+     }
+    ],
+    "extraits": [
+     "Over 2,000 prisoners-of-war were swapped between Tuesday and Wednesday in Belarus - the largest exchange of its kind since the start of Russia's war.",
+     "The two American envoys are seeking to show results in peace talks after criticism that they have been too soft on Russia."
+    ],
+    "contexte": "Le 16 décembre 2026, la Russie et l'Ukraine ont procédé au plus grand échange de prisonniers de guerre depuis le début du conflit, avec 3 404 soldats libérés des deux côtés.",
+    "recent": "2026-12-17T08:34:12+05:00",
+    "date": "2026-12-17",
+    "couverture": {
+     "etat": "file",
+     "date": null,
+     "titre": "Ukraine-Russie : l'échange record de 3 404 prisonniers peut-il ouvrir la voie à la paix ?"
+    },
+    "note": 4,
+    "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/cb67/live/7908c820-f94e-11f1-a11e-7d1d67700488.jpg",
+    "image_source": "BBC World",
+    "importance": "haute",
+    "une": false,
+    "titre_fr": "Les émissaires américains Kushner et Witkoff assistent à un échange de prisonniers Ukraine-Russie",
+    "en_clair": "Les émissaires américains Kushner et Witkoff ont observé le plus grand échange de prisonniers de guerre entre l'Ukraine et la Russie. Leur présence vise à montrer des avancées dans les pourparlers de paix, critiqués pour leur indulgence envers Moscou.",
+    "titre_court": "Émissaires américains à un échange de prisonniers",
+    "matiere_modele": "international",
+    "coherence": "29576618955a",
+    "doublon_de": "guerre-en-ukraine-kiev-et-moscou-preparent-un-echange-record",
+    "theme_v": 3,
+    "theme": "Ukraine et Russie",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "qpc-soulevee-par-marine-le-pen-rejetee-par-la-cour-de-cassat",
+    "titre": "QPC soulevée par Marine Le Pen rejetée par la Cour de cassation: quelles suites pour la candidate RN à la présidentielle?",
+    "domaine": "politique-institutions",
+    "score": 88.0,
+    "medias": [
+     "20 Minutes",
+     "BFM TV",
+     "Euronews",
+     "France Info",
+     "LCP",
+     "Le Monde",
+     "Libération"
+    ],
+    "liens": [
+     {
+      "source": "Le Monde",
+      "url": "https://www.lemonde.fr/politique/live/2026/12/17/en-direct-presidentielle-2027-jean-luc-melenchon-se-dit-tres-surpris-par-le-calendrier-judiciaire-apres-la-decision-de-la-cour-de-cassation-de-rejeter-la-qpc-de-marine-le-pen_6821351_823448.html",
+      "titre": "EN DIRECT, présidentielle 2027 : Jean-Luc Mélenchon se dit « très surpris par le calendrier » judiciaire après la décision de la Cour de cassation de rejeter la QPC de Marine Le Pen"
+     },
+     {
+      "source": "Le Monde",
+      "url": "https://www.lemonde.fr/les-decodeurs/article/2026/12/16/presidentielle-2027-un-schema-pour-comprendre-le-calendrier-judiciaire-de-marine-le-pen-et-les-implications-sur-sa-campagne_6822147_4355770.html",
+      "titre": "Présidentielle 2027 : un schéma pour comprendre le calendrier judiciaire de Marine Le Pen et les implications sur sa campagne"
+     },
+     {
+      "source": "Libération",
+      "url": "https://www.liberation.fr/politique/en-direct-hommage-a-ginette-kolinka-le-rn-sentete-macron-appelle-a-lesprit-de-decence-20261216_YIBSGXQTIFH3FOIF47L2W4FQT4/",
+      "titre": "Présidentielle 2027 : la Cour de cassation rejette la QPC de Marine Le Pen"
+     }
+    ],
+    "extraits": [
+     "La Cour de cassation a refusé, mercredi, de transmettre au Conseil constitutionnel une question prioritaire de constitutionnalité que lui avait soumise Marine Le Pen. En conséquence, l’examen des pourvois en cassation fo",
+     "La Cour de cassation doit se prononcer d’ici début avril sur le pourvoi de la candidate du RN, soit quelques jours avant le premier tour de la présidentielle. Plusieurs scénarios sont possibles, avec des conséquences pot",
+     "Le pourvoi de la candidate d’extrême droite sera donc examiné le 4 mars et la décision définitive rendue un mois plus tard début avril, juste avant le premier tour de l’élection."
+    ],
+    "contexte": "Le 17 décembre, la Cour de cassation a rejeté la question prioritaire de constitutionnalité soulevée par Marine Le Pen.",
+    "recent": "2026-12-17T05:55:04+00:00",
+    "date": "2026-12-17",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait",
+     "ref_ecartee": "Présidentielle 2027 : qui affrontera le RN au second tour — ou le RN sera-t-il écarté ?"
+    },
+    "note": 4,
+    "image": "https://img.lemde.fr/2026/12/16/321/0/5378/2689/644/322/60/0/dd00dbe_ftp-1-wcymlo93my4o-afp-e2mt9we.jpg",
+    "image_source": "Le Monde",
+    "importance": "haute",
+    "une": false,
+    "titre_fr": "La Cour de cassation rejette la QPC de Marine Le Pen, sa candidature à la présidentielle en suspens",
+    "en_clair": "La Cour de cassation a refusé de transmettre au Conseil constitutionnel la question prioritaire de constitutionnalité de Marine Le Pen. La décision sur son pourvoi, attendue début avril, pourrait affecter sa candidature à l'élection présidentielle.",
+    "titre_court": "QPC de Marine Le Pen rejetée par la Cour de cassation",
+    "matiere_modele": "politique-institutions",
+    "coherence": "c01a74932a9a",
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "force": 2,
+     "importance": 28
+    },
+    "theme_v": 3,
+    "theme": "Présidentielle 2027",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "hommage-national-a-ginette-kolinka-sa-famille-assistera-a-la",
+    "titre": "Hommage national à Ginette Kolinka : sa famille assistera à la cérémonie malgré la présence du RN",
+    "domaine": "politique-institutions",
+    "score": 88.0,
+    "medias": [
+     "20 Minutes",
+     "BFM TV",
+     "Courrier international",
+     "France Culture",
+     "France Info",
+     "LCP",
+     "Le Monde",
+     "Libération",
+     "RFI",
+     "RTS"
+    ],
+    "liens": [
+     {
+      "source": "Le Monde",
+      "url": "https://www.lemonde.fr/societe/article/2026/12/16/hommage-national-a-ginette-kolinka-sa-famille-assistera-a-la-ceremonie-malgre-la-presence-du-rn_6822240_3224.html",
+      "titre": "Hommage national à Ginette Kolinka : sa famille assistera à la cérémonie malgré la présence du RN"
+     }
+    ],
+    "extraits": [
+     "Les proches de l’ancienne déportée, qui s’opposaient à la venue du Rassemblement national, avaient envisagé de ne pas assister à la cérémonie, qui sera présidée par Emmanuel Macron jeudi matin, si leur souhait n’était pa"
     ],
     "contexte": "",
-    "recent": "2026-12-17T04:07:04+00:00",
+    "recent": "2026-12-17T05:42:00+00:00",
     "date": "2026-12-17",
     "couverture": {
      "etat": "non",
      "raison": "stock"
     },
-    "note": 4,
-    "image": "https://i.guim.co.uk/img/media/b66fe537ddf2dc842bded63d8b2bb4d56bd89c04/397_0_3729_2984/master/3729.jpg?width=140&quality=85&auto=format&fit=max&s=89fa4c2c7129a21adc72174e3ba0d670",
-    "image_source": "The Guardian",
+    "note": 2,
+    "image": "https://img.lemde.fr/2026/12/09/40/0/7488/3744/644/322/60/0/a10eb71_ftp-1-1mtfu8ra2hin-afp-d9zz79e.jpg",
+    "image_source": "Le Monde",
+    "theme": "",
+    "theme_origine": "modele",
+    "theme_v": 3,
+    "doublon_de": "hommage-a-ginette-kolinka-aux-appels-a-la-decence-le-rn-oppo",
     "importance": "haute",
     "une": false,
-    "titre_fr": "Xi affirme que Trump lui a dit que les États-Unis pourraient exporter plus de puces vers la Chine",
-    "en_clair": "Xi Jinping affirme que Donald Trump lui a dit que les États-Unis pourraient exporter davantage de puces informatiques vers la Chine. Les deux dirigeants se sont aussi entretenus de l'intelligence artificielle lors du G20.",
-    "titre_court": "Xi dit que Trump évoque plus de puces vers la Chine",
-    "matiere_modele": "international",
-    "coherence": "8f68693ddeca",
-    "climat_ia": true,
-    "climat": {
-     "sens": "on",
-     "facteur": "avis du modèle",
-     "force": 2,
-     "importance": 48
-    },
-    "theme_v": 3,
-    "theme": "Trump et États-Unis",
-    "theme_origine": "modele"
+    "titre_fr": "La famille de Ginette Kolinka assistera à l'hommage national malgré la présence du RN",
+    "en_clair": "Les proches de l'ancienne déportée Ginette Kolinka ont accepté d'assister à la cérémonie d'hommage national présidée par Emmanuel Macron. Ils avaient menacé de boycotter l'événement si le Rassemblement national y était présent.",
+    "titre_court": "Famille de Ginette Kolinka à l'hommage national",
+    "matiere_modele": "politique-institutions",
+    "coherence": "e3b08796e21b"
    },
    {
-    "id": "la-dominance-budgetaire-n-est-pas-une-option-l-avertissement",
-    "titre": "«La dominance budgétaire n’est pas une option» : l’avertissement du futur président de la Banque centrale européenne à la France",
+    "id": "spanish-banking-veteran-de-cos-appointed-new-head-of-europea",
+    "titre": "Spanish banking veteran de Cos appointed new head of European Central Bank",
     "domaine": "economie-entreprises",
-    "score": 100.0,
+    "score": 86.7,
     "medias": [
      "Deutsche Welle",
-     "Le Figaro",
      "Straits Times",
      "The Economist",
-     "The Globe and Mail",
-     "Vie-publique"
+     "The Globe and Mail"
     ],
-    "liens": [],
-    "extraits": [],
-    "contexte": "",
+    "liens": [
+     {
+      "source": "Deutsche Welle",
+      "url": "https://www.dw.com/en/eu-appoints-de-cos-new-head-of-european-central-bank/a-80246297?maca=en-rss-en-all-1573-rdf",
+      "titre": "EU appoints de Cos new head of European Central Bank"
+     },
+     {
+      "source": "Straits Times",
+      "url": "https://www.straitstimes.com/world/europe/de-cos-gets-eu-leaders-green-light-to-succeed-lagarde-at-european-central-bank",
+      "titre": "De Cos gets EU leaders’ green light to succeed Lagarde at European Central Bank"
+     },
+     {
+      "source": "The Economist",
+      "url": "https://www.economist.com/finance-and-economics/2026/11/18/meet-the-european-central-banks-new-squad",
+      "titre": "Meet the European Central Bank’s new squad"
+     }
+    ],
+    "extraits": [
+     "Spanish economist Pablo Hernandez de Cos will replace the departing Christine Lagarde as ECB president in February. De Cos is considered an advocate of a relatively loose monetary policy with lower interest rates.",
+     "He has signalled he will pursue a very similar approach to outgoing chief Christine Lagarde.",
+     "A Spaniard, a German and a Frenchwoman"
+    ],
+    "contexte": "Pablo Hernández de Cos, économiste espagnol, a reçu le feu vert des dirigeants de l'UE pour succéder à Christine Lagarde à la présidence de la BCE. Il prendra ses fonctions en février, Lagarde quittant son poste le 7 février.",
     "recent": "2026-12-17T00:38:00+00:00",
     "date": "2026-12-17",
     "couverture": {
@@ -159,20 +355,427 @@
     "note": 4,
     "importance": "haute",
     "une": false,
-    "titre_fr": "Le futur président de la BCE avertit la France que la dominance budgétaire n'est pas une option",
-    "en_clair": null,
-    "titre_court": "Le futur président de la BCE avertit la France",
+    "titre_fr": "L'Espagnol Pablo Hernandez de Cos nommé président de la Banque centrale européenne",
+    "en_clair": "L'économiste espagnol Pablo Hernandez de Cos a été choisi par les dirigeants de l'UE pour succéder à Christine Lagarde à la tête de la Banque centrale européenne. Il est considéré comme favorable à une politique monétaire souple, avec des taux d'intérêt bas.",
+    "titre_court": "Pablo Hernandez de Cos nommé président de la BCE",
     "matiere_modele": "economie-entreprises",
-    "incoherent": "Les articles proposés traitent de la nomination et de la confirmation de Pablo Hernandez de Cos à la tête de la BCE, et non de son avertissement à la France sur la dominance budgétaire.",
+    "coherence": "b153c890d47c",
+    "climat_ia": true,
+    "climat": {
+     "sens": "on",
+     "facteur": "avis du modèle",
+     "force": 2,
+     "importance": 16
+    },
     "theme_v": 3,
     "theme": "Budget de la France",
+    "theme_origine": "modele",
+    "image": "https://static.dw.com/image/80066036_6.jpg",
+    "image_source": "Deutsche Welle"
+   },
+   {
+    "id": "interdiction-des-reseaux-sociaux-aux-moins-de-15-ans-le-gouv",
+    "titre": "Interdiction des réseaux sociaux aux moins de 15 ans : le gouvernement souhaite une entrée en vigueur le 1er avril",
+    "domaine": "politique-institutions",
+    "score": 85.5,
+    "medias": [
+     "20 Minutes",
+     "BFM TV",
+     "France Info",
+     "Le Monde",
+     "Libération",
+     "Usbek & Rica"
+    ],
+    "liens": [
+     {
+      "source": "Le Monde",
+      "url": "https://www.lemonde.fr/pixels/article/2026/12/16/interdiction-des-reseaux-sociaux-aux-moins-de-15-ans-le-gouvernement-souhaite-une-entree-en-vigueur-le-1er-avril_6822251_4408996.html",
+      "titre": "Interdiction des réseaux sociaux aux moins de 15 ans : le gouvernement souhaite une entrée en vigueur le 1er avril"
+     },
+     {
+      "source": "Libération",
+      "url": "https://www.liberation.fr/economie/economie-numerique/interdiction-des-reseaux-sociaux-aux-moins-de-15-ans-emmanuel-macron-veut-une-entree-en-vigueur-des-le-1er-avril-2027-20261216_4X4UGHZKEJCF7DBNSMPXQ2D5KI/",
+      "titre": "Interdiction des réseaux sociaux aux moins de 15 ans : Emmanuel Macron veut une entrée en vigueur dès le 1er avril 2027"
+     }
+    ],
+    "extraits": [
+     "Le texte inscrit à l’ordre du jour de l’Assemblée nationale les 18 et 19 janvier pourrait ainsi entrer en vigueur avant la fin du second quinquennat d’Emmanuel Macron.",
+     "Le nouveau texte ne prévoit plus une interdiction générale mais cible les plateformes présentant au moins une fonctionnalité jugée addictive. Le projet de loi doit être présenté jeudi 17 décembre en Conseil des ministres"
+    ],
+    "contexte": "Le gouvernement souhaite une entrée en vigueur de l'interdiction des réseaux sociaux aux moins de 15 ans le 1er avril 2027.",
+    "recent": "2026-12-17T05:21:53+00:00",
+    "date": "2026-12-17",
+    "couverture": {
+     "etat": "non",
+     "raison": "stock"
+    },
+    "note": 3,
+    "image": "https://img.lemde.fr/2026/12/16/677/0/8121/4060/644/322/60/0/b8251fc_upload-1-aqrqkhijbhfr-afp-20260114-92pp6k6-v1-highres-franceeducationschool.jpg",
+    "image_source": "Le Monde",
+    "importance": "haute",
+    "une": false,
+    "titre_fr": "Le gouvernement veut interdire les réseaux sociaux aux moins de 15 ans dès le 1er avril 2027",
+    "en_clair": "Le gouvernement souhaite que l'interdiction des réseaux sociaux pour les moins de 15 ans entre en vigueur le 1er avril 2027. Le texte cible les plateformes présentant des fonctionnalités jugées addictives.",
+    "titre_court": "Interdiction des réseaux sociaux aux moins de 15 ans dès avril 2027",
+    "matiere_modele": "tech-numerique",
+    "coherence": "acdb78e52777",
+    "climat_ia": true,
+    "climat": {
+     "sens": "on",
+     "facteur": "avis du modèle",
+     "force": 2,
+     "importance": 24
+    },
+    "theme_v": 3,
+    "theme": "Réseaux sociaux",
     "theme_origine": "modele"
    },
    {
-    "id": "proces-bollore-quatre-ans-de-prison-avec-sursis-requis-contr",
-    "titre": "Procès Bolloré: quatre ans de prison avec sursis requis contre le milliardaire pour corruption au Togo",
+    "id": "howard-lutnick-secretaire-au-commerce-de-l-administration-am",
+    "titre": "Howard Lutnick, secrétaire au commerce de l’administration américaine, dans le cyclone de l’affaire Nvidia",
+    "domaine": "economie-entreprises",
+    "score": 84.2,
+    "medias": [
+     "Asia Times",
+     "BBC",
+     "Le Figaro",
+     "Le Monde"
+    ],
+    "liens": [
+     {
+      "source": "Le Monde",
+      "url": "https://www.lemonde.fr/international/article/2026/12/17/howard-lutnick-secretaire-au-commerce-de-l-administration-americaine-dans-le-cyclone-de-l-affaire-nvidia_6822495_3210.html",
+      "titre": "Howard Lutnick, secrétaire au commerce de l’administration américaine, dans le cyclone de l’affaire Nvidia"
+     }
+    ],
+    "extraits": [
+     "Attendu le 17 décembre devant une commission parlementaire, le financier proche de Donald Trump doit répondre du contournement des restrictions imposées aux entreprises américaines, en matière d’exportation de puces dern"
+    ],
+    "contexte": "Howard Lutnick, secrétaire au commerce de l'administration Trump, est attendu le 17 décembre devant une commission parlementaire.",
+    "recent": "2026-12-17T06:15:00+01:00",
+    "date": "2026-12-17",
+    "couverture": {
+     "etat": "non",
+     "raison": "stock"
+    },
+    "note": 3,
+    "image": "https://img.lemde.fr/2026/12/10/40/0/3929/1964/644/322/60/0/ae2aaec_ftp-1-wkwyl0bzzqij-1b2f5e310e3b4d1882ce07673fbee801-0-aff3bad5635d4fd2824495f13505d320.jpg",
+    "image_source": "Le Monde",
+    "importance": "haute",
+    "une": false,
+    "titre_fr": "Howard Lutnick, secrétaire au Commerce américain, convoqué au Parlement pour l'affaire Nvidia",
+    "en_clair": "Le secrétaire au Commerce Howard Lutnick doit répondre devant une commission parlementaire du contournement des restrictions américaines sur l'exportation de puces. Il est proche de Donald Trump.",
+    "titre_court": "Howard Lutnick convoqué au Parlement pour l'affaire Nvidia",
+    "matiere_modele": "economie-entreprises",
+    "coherence": "00db1735226d",
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "force": 2,
+     "importance": 16
+    },
+    "theme_v": 3,
+    "theme": "Trump et États-Unis",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "affaire-epstein-donald-trump-met-son-veto-au-dernier-moment-",
+    "titre": "Affaire Epstein : Donald Trump met son veto au dernier moment pour bloquer une loi pour la transparence",
+    "domaine": "international",
+    "score": 80.0,
+    "medias": [
+     "ABC Australie",
+     "Al Jazeera",
+     "Axios",
+     "BBC",
+     "BFM TV",
+     "Channel NewsAsia",
+     "Dawn",
+     "France 24",
+     "France Info",
+     "Hindustan Times",
+     "Japan Times",
+     "Le Monde",
+     "New York Times",
+     "RTBF",
+     "Radio-Canada",
+     "South China Morning Post",
+     "Straits Times",
+     "Sydney Morning Herald",
+     "The Globe and Mail",
+     "Times of India"
+    ],
+    "liens": [
+     {
+      "source": "BBC News",
+      "url": "https://www.bbc.co.uk/news/articles/c6x2wvzz2ez1o?at_medium=RSS&at_campaign=rss",
+      "titre": "Trump vetoes Epstein files bill minutes before deadline"
+     },
+     {
+      "source": "Al Jazeera",
+      "url": "https://www.aljazeera.com/news/2026/12/17/trump-vetos-epstein-bill?traffic_source=rss",
+      "titre": "Trump vetoes Epstein Bill minutes before midnight deadline"
+     }
+    ],
+    "extraits": [
+     "The bill would have become a law compelling his administration to release more files connected to the late sex offender.",
+     "The bill would have allowed victims of Epstein the right to obtain full records about themselves, including FBI reports."
+    ],
+    "contexte": "Donald Trump a opposé son veto à la loi sur la transparence des fichiers Epstein quelques minutes avant l'échéance de minuit. Le texte aurait été promulgué automatiquement sans action présidentielle.",
+    "recent": "2026-12-17T05:58:59+00:00",
+    "date": "2026-12-17",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait"
+    },
+    "note": 4,
+    "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/056a/live/0519ce00-f9da-11f1-830b-53a5094f355f.jpg",
+    "image_source": "BBC News",
+    "importance": "haute",
+    "une": false,
+    "titre_fr": "Donald Trump oppose son veto à une loi exigeant la transparence sur l'affaire Epstein",
+    "en_clair": "Donald Trump a bloqué au dernier moment une loi qui aurait obligé son administration à publier davantage de documents liés à l'affaire Epstein. Cette loi aurait permis aux victimes d'obtenir des rapports du FBI les concernant.",
+    "titre_court": "Trump oppose son veto à une loi sur l'affaire Epstein",
+    "matiere_modele": "politique-institutions",
+    "coherence": "5e3251c7d0e0",
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "force": 2,
+     "importance": 80
+    },
+    "theme_v": 3,
+    "theme": "Trump et États-Unis",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "over-200m-worth-of-stolen-nvidia-chips-found-in-two-trucks-i",
+    "titre": "Over $200m worth of stolen Nvidia chips found in two trucks in California",
+    "domaine": "economie-entreprises",
+    "score": 80.0,
+    "medias": [
+     "Al Jazeera",
+     "Deutsche Welle",
+     "Korea Times",
+     "South China Morning Post",
+     "The Guardian",
+     "The Hindu"
+    ],
+    "liens": [
+     {
+      "source": "The Guardian",
+      "url": "https://www.theguardian.com/us-news/2026/dec/16/stolen-nvidia-chips-california",
+      "titre": "Over $200m worth of stolen Nvidia chips found in two trucks in California"
+     },
+     {
+      "source": "Al Jazeera",
+      "url": "https://www.aljazeera.com/news/2026/12/17/california-police-recover-200m-in-stolen-nvidia-chips-in-freeway-chase?traffic_source=rss",
+      "titre": "California police recover $200m in stolen Nvidia chips in freeway chase"
+     },
+     {
+      "source": "Deutsche Welle",
+      "url": "https://www.dw.com/en/200-million-of-nvidia-chips-found-in-stolen-trucks-in-california/a-80246488?maca=en-rss-en-all-1573-rdf",
+      "titre": "$200 million of Nvidia chips found in stolen trucks in California"
+     }
+    ],
+    "extraits": [
+     "Investigators said the allegedly swiped trucks were loaded with merchandise and parked in truck yards Authorities in California have recovered an estimated $200m worth of stolen Nvidia computing chips after responding to",
+     "Police say they are investigating if cases of Nvidia chips going missing in California are related.",
+     "Two men have been arrested in connection with the haul uncovered near Los Angeles earlier in December. It's not the first time an Nvidia chip shipment has gone missing in California."
+    ],
+    "contexte": "",
+    "recent": "2026-12-17T05:57:03+00:00",
+    "date": "2026-12-17",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait"
+    },
+    "note": 1,
+    "image": "https://i.guim.co.uk/img/media/4d2f46cb73e869174dbbe9bb140d67ea4497db23/646_0_6829_5464/master/6829.jpg?width=140&quality=85&auto=format&fit=max&s=bade19e95373b0caa6d8cb7d310d3f89",
+    "image_source": "The Guardian",
+    "titre_fr": "200 millions de dollars de puces Nvidia volées retrouvées dans deux camions en Californie",
+    "theme": "",
+    "theme_origine": "modele",
+    "theme_v": 3,
+    "importance": "haute",
+    "une": false,
+    "en_clair": "La police californienne a récupéré environ 200 millions de dollars de puces Nvidia volées, trouvées dans deux camions. Deux hommes ont été arrêtés et les autorités enquêtent sur d'autres disparitions de cargaisons de puces.",
+    "titre_court": "200 millions de dollars de puces Nvidia volées retrouvées",
+    "matiere_modele": "sciences-environnement",
+    "coherence": "a8469565e84b",
+    "climat_ia": true,
+    "climat": {
+     "sens": "on",
+     "facteur": "avis du modèle",
+     "force": 2,
+     "importance": 24
+    }
+   },
+   {
+    "id": "five-dead-after-eating-anthrax-infected-hippo-meat-in-kenya",
+    "titre": "Five dead after eating anthrax-infected hippo meat in Kenya",
+    "domaine": "sciences-environnement",
+    "score": 80.0,
+    "medias": [
+     "BBC",
+     "Deutsche Welle",
+     "Euronews",
+     "South China Morning Post",
+     "Straits Times",
+     "The Hindu"
+    ],
+    "liens": [
+     {
+      "source": "Euronews",
+      "url": "https://www.euronews.com/2026/12/16/anthrax-infected-hippo-meat-kills-five-people-and-sends-23-to-hospital-in-kenya",
+      "titre": "Anthrax-infected hippo meat kills five people and sends 23 to hospital in Kenya"
+     },
+     {
+      "source": "BBC World",
+      "url": "https://www.bbc.co.uk/news/articles/c6205rz9np0ro?at_medium=RSS&at_campaign=rss",
+      "titre": "Five dead after eating anthrax-infected hippo meat in Kenya"
+     }
+    ],
+    "extraits": [
+     "Anthrax, which spreads through bacteria in soil, commonly infects grazing livestock and wild animals but can kill humans with symptoms including skin lesions, blisters and swollen lymph nodes.",
+     "Authorities are urging people to avoid slaughtering livestock at home and have announced quarantine measures."
+    ],
+    "contexte": "",
+    "recent": "2026-12-17T07:56:00+08:00",
+    "date": "2026-12-17",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait"
+    },
+    "note": 1,
+    "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/044f/live/6ed0cf40-f90f-11f1-aa03-45dfc36afd8b.jpg",
+    "image_source": "BBC World",
+    "importance": "haute",
+    "une": false,
+    "titre_fr": "Cinq morts au Kenya après avoir mangé de la viande d'hippopotame contaminée par l'anthrax",
+    "en_clair": "Cinq personnes sont mortes et 23 ont été hospitalisées au Kenya après avoir consommé de la viande d'hippopotame infectée par l'anthrax. Les autorités appellent à ne pas abattre le bétail à domicile et ont mis en place des mesures de quarantaine.",
+    "titre_court": "Cinq morts après avoir mangé de la viande d'hippopotame contaminée",
+    "matiere_modele": "sciences-environnement",
+    "coherence": "552347b30bac",
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "force": 3,
+     "importance": 24
+    },
+    "theme_v": 3,
+    "theme": "",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "le-president-algerien-relance-la-france-sur-l-indemnisation-",
+    "titre": "Le président algérien relance la France sur l’indemnisation des victimes des essais nucléaires",
+    "domaine": "international",
+    "score": 78.8,
+    "medias": [
+     "20 Minutes",
+     "France 24",
+     "Le Monde",
+     "Reporterre",
+     "Vie-publique"
+    ],
+    "liens": [
+     {
+      "source": "Le Monde",
+      "url": "https://www.lemonde.fr/afrique/article/2026/12/17/le-president-algerien-relance-la-france-sur-l-indemnisation-des-victimes-des-essais-nucleaires_6822391_3212.html",
+      "titre": "Le président algérien relance la France sur l’indemnisation des victimes des essais nucléaires"
+     }
+    ],
+    "extraits": [
+     "La France « doit payer, qu’elle le veuille ou non, et nettoyer » les sites contaminés, a déclaré Abdelmadjid Tebboune, mercredi, alors que le gouvernement français a saisi le Conseil constitutionnel après l’adoption d’un"
+    ],
+    "contexte": "Le 16 décembre 2026, le président algérien Abdelmadjid Tebboune a déclaré que la France « doit payer, qu'elle le veuille ou non, et nettoyer » les sites contaminés par les essais nucléaires menés en Algérie.",
+    "recent": "2026-12-17T05:43:22+00:00",
+    "date": "2026-12-17",
+    "couverture": {
+     "etat": "prevu",
+     "date": "2026-12-21",
+     "titre": "Essais nucléaires en Algérie : la France devra-t-elle indemniser les victimes ?"
+    },
+    "note": 4,
+    "image": "https://img.lemde.fr/2026/11/29/928/0/5568/2784/644/322/60/0/f4bfc65_ftp-1-7gdrj3jrh9eg-6c7af113466c4d6092ce5d0558d50493-0-9936066a1bd54bc9bc9eee326cf00e7e.jpg",
+    "image_source": "Le Monde",
+    "titre_fr": "Le président algérien réclame à la France l'indemnisation des victimes des essais nucléaires",
+    "titre_court": "Alger réclame des indemnisations à la France",
+    "en_clair": "Abdelmadjid Tebboune a déclaré que la France doit payer et nettoyer les sites contaminés par les essais nucléaires. Le gouvernement français a saisi le Conseil constitutionnel après l'adoption d'un texte.",
+    "matiere_modele": "international",
+    "theme_origine": "modele",
+    "theme": "",
+    "theme_v": 3,
+    "importance": "haute",
+    "une": false,
+    "coherence": "4608b31eb529",
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "force": 2,
+     "importance": 20
+    }
+   },
+   {
+    "id": "trump-says-taiwan-wasn-t-discussed-much-in-his-meeting-with-",
+    "titre": "Trump says Taiwan wasn’t discussed much in his meeting with China’s Xi",
+    "domaine": "international",
+    "score": 77.5,
+    "medias": [
+     "Asia Times",
+     "Straits Times",
+     "The Guardian"
+    ],
+    "liens": [
+     {
+      "source": "Straits Times",
+      "url": "https://www.straitstimes.com/world/united-states/trump-says-taiwan-wasnt-discussed-much-in-his-meeting-with-chinas-xi",
+      "titre": "Trump says Taiwan wasn’t discussed much in his meeting with China’s Xi"
+     }
+    ],
+    "extraits": [
+     "The US president has chafed against global AI regulation but shown openness to a light-touch approach led by Washington and Beijing The future of AI safety will depend on Beijing’s actions, Donald Trump said, as he sat d",
+     "China's readout of their meeting this week cited the US leader as talking about Taiwan's president.",
+     "US President Donald Trump and China’s President Xi Jinping are due to meet on the sidelines of the G20 meeting of leaders of the world’s largest economies in Miami on Tuesday, just a week after fresh data showed China’s"
+    ],
+    "contexte": "",
+    "recent": "2026-12-17T09:52:20+08:00",
+    "date": "2026-12-17",
+    "couverture": {
+     "etat": "non",
+     "raison": "stock"
+    },
+    "note": 3,
+    "importance": "normale",
+    "une": false,
+    "titre_fr": "Trump affirme que Taïwan n'a pas été un sujet majeur lors de sa rencontre avec Xi Jinping",
+    "en_clair": "Donald Trump a déclaré que Taïwan n'avait pas été beaucoup abordé lors de sa rencontre avec le président chinois Xi Jinping. La position américaine sur l'IA et la régulation dépendra des actions de la Chine.",
+    "titre_court": "Taïwan peu discuté lors de la rencontre Trump-Xi",
+    "matiere_modele": "international",
+    "coherence": "90f801eed0a2",
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "force": 1,
+     "importance": 12
+    },
+    "theme_v": 3,
+    "theme": "Asie",
+    "theme_origine": "modele",
+    "image": "https://cassette.sphdigital.com.sg/image/straitstimes/8335a533369ed93597c9283eecbcd8692ec919921c4f73d55107b568f7029045?t=og",
+    "image_source": "Straits Times"
+   },
+   {
+    "id": "quatre-ans-de-prison-requis-contre-vincent-bollore-pour-des-",
+    "titre": "Quatre ans de prison requis contre Vincent Bolloré pour des faits qui «ont été niés avec une mauvaise foi évidente»",
     "domaine": "politique-institutions",
-    "score": 95.0,
+    "score": 75.0,
     "medias": [
      "Arrêt sur images",
      "France 24",
@@ -204,7 +807,7 @@
      "Les procureurs ont également demandé cinq ans d’interdiction de gérer des sociétés avec exécution provisoire, ce mercredi 16 décembre. L’homme d’affaires nie les griefs reprochés. Mais si le jugement suit ces réquisition",
      "Dans cette affaire dite des \"ports africains\", le milliardaire conservateur est soupçonné d'avoir corrompu le président togolais, Faure Gnassingbé, pour obtenir la gestion du port de la capitale, Lomé."
     ],
-    "contexte": "Le Parquet national financier a requis, le mercredi 16 décembre, quatre ans de prison avec sursis et cinq ans d'interdiction de gérer des sociétés avec exécution provisoire contre Vincent Bolloré.",
+    "contexte": "Le Parquet national financier a requis, le 16 décembre, quatre ans de prison avec sursis contre Vincent Bolloré et cinq ans d'interdiction de gérer des sociétés avec exécution provisoire.",
     "recent": "2026-12-16T23:46:21+00:00",
     "date": "2026-12-17",
     "couverture": {
@@ -214,11 +817,13 @@
     "note": 3,
     "image": "https://www.franceinfo.fr/pictures/snSgoe1GCaA3KPdcJ3tCBKsuK7s/0x0:6247x3513/432x243/filters:format(jpg)/2026/12/16/6b22c9c3e95a5756625785.jpg",
     "image_source": "France Info",
-    "importance": "haute",
+    "importance": "normale",
     "une": false,
-    "coherence": "2c0e93181a26",
-    "en_clair": "Les procureurs ont également demandé cinq ans d’interdiction de gérer des sociétés avec exécution provisoire, ce mercredi 16 décembre. L’homme d’affaires nie les griefs reprochés.",
-    "resume_source": true,
+    "titre_fr": "Quatre ans de prison avec sursis requis contre Vincent Bolloré pour corruption",
+    "en_clair": "Les procureurs ont requis quatre ans de prison avec sursis et cinq ans d'interdiction de gérer des sociétés contre Vincent Bolloré. Le milliardaire est soupçonné d'avoir corrompu le président togolais pour obtenir la gestion du port de Lomé.",
+    "titre_court": "Quatre ans de prison requis contre Vincent Bolloré",
+    "matiere_modele": "economie-entreprises",
+    "coherence": "cfdbb85fa524",
     "climat_ia": true,
     "climat": {
      "sens": "off",
@@ -227,482 +832,20 @@
      "importance": 32
     },
     "theme_v": 3,
-    "theme": "",
+    "theme": "Affaire libyenne",
     "theme_origine": "modele"
    },
    {
-    "id": "l-accord-de-libre-echange-avec-l-inde-un-instrument-dans-la-",
-    "titre": "L'accord de libre-échange avec l’Inde : un instrument dans la lutte d’influence de l’Union européenne contre la Russie",
+    "id": "philippine-senate-set-to-issue-verdict-in-sara-duterte-s-imp",
+    "titre": "Philippine Senate set to issue verdict in Sara Duterte’s impeachment trial",
     "domaine": "international",
-    "score": 93.0,
-    "medias": [
-     "20 Minutes",
-     "Al Jazeera",
-     "Deutsche Welle",
-     "Euronews",
-     "La Libre",
-     "Politico Europe",
-     "RTBF",
-     "Times of India",
-     "Toute l'Europe",
-     "Wall Street Journal"
-    ],
-    "liens": [
-     {
-      "source": "Deutsche Welle",
-      "url": "https://www.dw.com/en/european-union-and-india-sign-landmark-trade-deal/live-80235556?maca=en-rss-en-all-1573-rdf",
-      "titre": "European Union and India sign 'landmark' trade deal"
-     }
-    ],
-    "extraits": [
-     "The agreement signed between India and the EU will regulate free trade among approximately 2 billion people, accounting for about 25% of the global GDP."
-    ],
-    "contexte": "L'Union européenne et l'Inde ont signé un accord de libre-échange qualifié de « landmark » couvrant environ 2 milliards de personnes, soit environ 25 % du PIB mondial.",
-    "recent": "2026-12-17T03:35:09+00:00",
-    "date": "2026-12-17",
-    "couverture": {
-     "etat": "file",
-     "date": null,
-     "titre": "L'accord de libre-échange Canada-Inde va-t-il transformer les échanges entre les deux pays ?"
-    },
-    "note": 4,
-    "importance": "haute",
-    "une": false,
-    "titre_fr": "L'Union européenne signe un accord de libre-échange avec l'Inde",
-    "en_clair": "L'Union européenne et l'Inde ont signé un accord de libre-échange. Il encadre les échanges entre environ deux milliards de personnes, soit près d'un quart du PIB mondial.",
-    "titre_court": "L'UE signe un accord de libre-échange avec l'Inde",
-    "matiere_modele": "international",
-    "coherence": "961afce1e78c",
-    "doublon_de": "l-ue-et-l-inde-signent-un-accord-commercial-creant-la-plus-g",
-    "theme_v": 3,
-    "theme": "Asie",
-    "theme_origine": "modele",
-    "image": "https://static.dw.com/image/80243881_6.jpg",
-    "image_source": "Deutsche Welle"
-   },
-   {
-    "id": "s-il-y-a-un-pays-qui-veut-la-paix-c-est-l-ukraine-emmanuel-m",
-    "titre": "« S’il y a un pays qui veut la paix, c’est l’Ukraine » : Emmanuel Macron répond à Donald Trump",
-    "domaine": "international",
-    "score": 93.0,
-    "medias": [
-     "20 Minutes",
-     "BBC",
-     "Euronews",
-     "Foreign Policy",
-     "France 24",
-     "France Info",
-     "Hindustan Times",
-     "Kyiv Independent",
-     "La Libre",
-     "Le Devoir",
-     "Le Monde",
-     "Libération",
-     "NPR",
-     "New York Times",
-     "Public Sénat",
-     "RTE",
-     "RTS",
-     "The Hindu",
-     "Times of India"
-    ],
-    "liens": [
-     {
-      "source": "20 Minutes",
-      "url": "https://www.20minutes.fr/monde/ukraine/4270462-20261216-guerre-ukraine-macron-monte-creneau-repondre-trump-nouveaux-prisonniers-liberes?at_medium=display&at_campaign=149",
-      "titre": "Guerre en Ukraine : Macron monte au créneau pour répondre à Trump, de nouveaux prisonniers libérés"
-     }
-    ],
-    "extraits": [
-     "« 20 Minutes » fait le point pour vous tous les soirs sur le conflit. Ce mercredi, le président français a reçu à Paris Volodymyr Zelensky et l’a vivement défendu, au lendemain des critiques de Donald Trump"
-    ],
-    "contexte": "",
-    "recent": "2026-12-17T05:17:45+02:00",
-    "date": "2026-12-17",
-    "couverture": {
-     "etat": "non",
-     "raison": "stock"
-    },
-    "note": 3,
-    "image": "https://img.20mn.fr/RLT91x5dQQSiK-yY9r8Exik/1200x768_conference-de-presse-le-president-francais-emmanuel-macron-rencontre-le-president-ukrainien-volodymyr-zelensky-au-palais-de-l-elysee-a-paris-en-france-le-16-decembre-2026-pour-une-reunion-de-la-coalition-anti-balistique-sipa-sipa0019-credit-eric-tschaen-pool-sipa-2612161426",
-    "image_source": "20 Minutes",
-    "importance": "haute",
-    "une": false,
-    "titre_fr": "Macron répond à Trump en affirmant que l'Ukraine veut la paix",
-    "en_clair": "Emmanuel Macron a répondu à Donald Trump en déclarant que s'il y a un pays qui veut la paix, c'est l'Ukraine. Il a reçu Volodymyr Zelensky à Paris et l'a défendu après les critiques du président américain.",
-    "titre_court": "Macron répond à Trump sur l'Ukraine",
-    "matiere_modele": "international",
-    "coherence": "1e95366f205f",
-    "climat_ia": true,
-    "climat": {
-     "sens": "on",
-     "facteur": "avis du modèle",
-     "force": 1,
-     "importance": 76
-    },
-    "theme_v": 3,
-    "theme": "Ukraine et Russie",
-    "theme_origine": "modele"
-   },
-   {
-    "id": "syrie-au-moins-quatre-casques-bleus-de-l-onu-tues-dans-une-f",
-    "titre": "Syrie: au moins quatre Casques bleus de l'ONU tués dans une frappe accidentelle d'Israël",
-    "domaine": "international",
-    "score": 93.0,
-    "medias": [
-     "20 Minutes",
-     "Al Jazeera",
-     "BBC",
-     "BFM TV",
-     "Deutsche Welle",
-     "Euronews",
-     "France 24",
-     "France Info",
-     "Haaretz",
-     "Le Monde",
-     "Libération",
-     "Nations unies",
-     "New York Times",
-     "RFI",
-     "RTE",
-     "RTS",
-     "Radio-Canada",
-     "South China Morning Post",
-     "Straits Times",
-     "The Globe and Mail",
-     "The Guardian",
-     "The Hindu",
-     "Times of India",
-     "Washington Post"
-    ],
-    "liens": [
-     {
-      "source": "Euronews",
-      "url": "https://www.euronews.com/2026/12/16/israeli-strike-on-un-site-in-syria-kills-two-nepalese-peacekeepers-and-injures-a-dozen-oth",
-      "titre": "Israeli strike on UN site in Syria kills three Nepalese peacekeepers and injures a dozen others"
-     },
-     {
-      "source": "Washington Post",
-      "url": "https://www.washingtonpost.com/world/2026/12/16/israeli-military-says-it-inadvertently-struck-un-facility-syria/",
-      "titre": "Four peacekeepers killed by Israeli strike on U.N. facility in Syria"
-     },
-     {
-      "source": "Al Jazeera",
-      "url": "https://www.aljazeera.com/video/newsfeed/2026/12/17/outrage-after-israeli-strike-on-un-facility-in-syria-kills-four?traffic_source=rss",
-      "titre": "Outrage after Israeli strike on UN facility in Syria kills four"
-     }
-    ],
-    "extraits": [
-     "The attack comes amid a wider dispute over Israel's military presence in a UN-monitored buffer zone, established under a 1974 agreement with Syria.",
-     "The Syrian Foreign Ministry condemned the incident and called for the withdrawal of Israeli forces from Syrian territory.",
-     "An Israeli artillery strike on a UN facility in southern Syria has killed four Nepalese peacekeepers."
-    ],
-    "contexte": "Une frappe d'artillerie israélienne a touché une installation de l'ONU dans le sud de la Syrie, tuant quatre Casques bleus népalais et blessant une douzaine de personnes.",
-    "recent": "2026-12-17T07:57:17+05:30",
-    "date": "2026-12-17",
-    "couverture": {
-     "etat": "non",
-     "raison": "fait"
-    },
-    "note": 4,
-    "importance": "haute",
-    "une": true,
-    "titre_fr": "Au moins quatre Casques bleus tués en Syrie par une frappe israélienne",
-    "en_clair": "Une frappe d'artillerie israélienne sur une installation de l'ONU dans le sud de la Syrie a tué au moins quatre Casques bleus népalais. La Syrie a condamné l'incident et réclamé le retrait des forces israéliennes.",
-    "titre_court": "Quatre Casques bleus tués en Syrie",
-    "matiere_modele": "international",
-    "coherence": "b221eca673bd",
-    "climat_ia": true,
-    "climat": {
-     "sens": "off",
-     "facteur": "avis du modèle",
-     "force": 3,
-     "importance": 96
-    },
-    "theme_v": 3,
-    "theme": "Proche-Orient",
-    "theme_origine": "modele",
-    "image": "https://images.euronews.com/articles/stories/10/03/80/99/1200x675_cmsv2_05e6f9fe-951d-5c2b-84d0-b147e16d47f6-10038099.jpg",
-    "image_source": "Euronews"
-   },
-   {
-    "id": "presidentielle-2027-ce-que-marine-le-pen-peut-esperer-de-la-",
-    "titre": "Présidentielle 2027: ce que Marine Le Pen peut espérer de la Cour de cassation ce mercredi",
-    "domaine": "politique-institutions",
-    "score": 90.5,
-    "medias": [
-     "20 Minutes",
-     "Arrêt sur images",
-     "BFM TV",
-     "Euronews",
-     "France Culture",
-     "France Info",
-     "LCP",
-     "Le Monde",
-     "Libération",
-     "RTS"
-    ],
-    "liens": [
-     {
-      "source": "Le Monde",
-      "url": "https://www.lemonde.fr/politique/live/2026/12/16/en-direct-presidentielle-2027-l-examen-des-dernieres-motions-de-censure-debutera-vendredi-a-16-heures_6821351_823448.html",
-      "titre": "EN DIRECT, présidentielle 2027 : Jean-Luc Mélenchon se dit « très surpris par le calendrier » juridique après la décision de la Cour de cassation de rejeter la QPC de Marine Le Pen"
-     },
-     {
-      "source": "Libération",
-      "url": "https://www.liberation.fr/politique/en-direct-hommage-a-ginette-kolinka-le-rn-sentete-macron-appelle-a-lesprit-de-decence-20261216_YIBSGXQTIFH3FOIF47L2W4FQT4/",
-      "titre": "Présidentielle 2027 : la Cour de cassation rejette la QPC de Marine Le Pen"
-     },
-     {
-      "source": "Libération",
-      "url": "https://www.liberation.fr/politique/elections/marine-le-pen-menacee-par-lineligibilite-la-cour-de-cassation-se-penche-sur-le-recours-de-la-candidate-20261215_QPQRI7NYMVD6DK2TPAWH5R6K5Y/",
-      "titre": "Marine Le Pen menacée par l’inéligibilité : la Cour de cassation se penche sur le recours de la candidate"
-     }
-    ],
-    "extraits": [
-     "Le refus, mercredi, de la Cour de cassation de transmettre au Conseil constitutionnel une question prioritaire de constitutionnalité que lui avait soumise la candidate du Rassemblement national signifie que l’examen des",
-     "Le pourvoi de la candidate d’extrême droite sera donc examiné le 4 mars et la décision définitive rendue un mois plus tard début avril, juste avant le premier tour de l’élection."
-    ],
-    "contexte": "La Cour de cassation a rejeté, le mercredi 16 décembre, les questions prioritaires de constitutionnalité (QPC) formulées par Marine Le Pen dans l'affaire des assistants parlementaires du FN, les jugeant « non nouvelles ou non sérieuses ».",
-    "recent": "2026-12-16T22:46:23+00:00",
-    "date": "2026-12-16",
-    "couverture": {
-     "etat": "non",
-     "raison": "fait",
-     "ref_ecartee": "Présidentielle 2027 : qui affrontera le RN au second tour — ou le RN sera-t-il écarté ?"
-    },
-    "note": 5,
-    "image": "https://img.lemde.fr/2026/12/16/321/0/5378/2689/644/322/60/0/dd00dbe_ftp-1-wcymlo93my4o-afp-e2mt9we.jpg",
-    "image_source": "Le Monde",
-    "importance": "haute",
-    "une": false,
-    "coherence": "671eefcc6dab",
-    "en_clair": "Le refus, mercredi, de la Cour de cassation de transmettre au Conseil constitutionnel une question prioritaire de constitutionnalité que lui avait soumise la candidate du Rassemblement national signifie que l’examen…",
-    "resume_source": true,
-    "climat_ia": true,
-    "climat": {
-     "sens": "off",
-     "facteur": "avis du modèle",
-     "force": 2,
-     "importance": 40
-    },
-    "theme_v": 3,
-    "theme": "Présidentielle 2027",
-    "theme_origine": "modele"
-   },
-   {
-    "id": "hommage-national-a-ginette-kolinka-sa-famille-assistera-a-la",
-    "titre": "Hommage national à Ginette Kolinka : sa famille assistera à la cérémonie malgré la présence du RN",
-    "domaine": "politique-institutions",
-    "score": 88.0,
-    "medias": [
-     "20 Minutes",
-     "Courrier international",
-     "France Culture",
-     "France Info",
-     "LCP",
-     "Le Monde",
-     "Libération",
-     "RFI",
-     "RTS"
-    ],
-    "liens": [
-     {
-      "source": "Le Monde",
-      "url": "https://www.lemonde.fr/societe/article/2026/12/16/hommage-national-a-ginette-kolinka-sa-famille-assistera-a-la-ceremonie-malgre-la-presence-du-rn_6822240_3224.html",
-      "titre": "Hommage national à Ginette Kolinka : sa famille assistera à la cérémonie malgré la présence du RN"
-     },
-     {
-      "source": "Le Monde",
-      "url": "https://www.lemonde.fr/idees/article/2026/12/16/hommage-national-a-ginette-kolinka-le-rn-parti-de-la-memoire-outragee_6822175_3232.html",
-      "titre": "Hommage national à Ginette Kolinka : le RN, parti de l’outrage à la mémoire"
-     }
-    ],
-    "extraits": [
-     "Les proches de l’ancienne déportée, qui s’opposaient à la venue du Rassemblement national, avaient envisagé de ne pas assister à la cérémonie, qui sera présidée par Emmanuel Macron jeudi matin, si leur souhait n’était pa",
-     "Le parti de Marine Le Pen, fondé par d’anciens membres de la Waffen-SS, s’obstine à rejeter la demande de la famille Kolinka que ses représentants ne soient pas présents à la cérémonie aux Invalides, jeudi."
-    ],
-    "contexte": "",
-    "recent": "2026-12-17T03:47:25+00:00",
-    "date": "2026-12-17",
-    "couverture": {
-     "etat": "non",
-     "raison": "stock"
-    },
-    "note": 2,
-    "image": "https://img.lemde.fr/2026/12/09/40/0/7488/3744/644/322/60/0/a10eb71_ftp-1-1mtfu8ra2hin-afp-d9zz79e.jpg",
-    "image_source": "Le Monde",
-    "importance": "haute",
-    "une": false,
-    "coherence": "764f2e2c1b5f",
-    "doublon_de": "hommage-a-ginette-kolinka-aux-appels-a-la-decence-le-rn-oppo",
-    "en_clair": "Les proches de l’ancienne déportée, qui s’opposaient à la venue du Rassemblement national, avaient envisagé de ne pas assister à la cérémonie, qui sera présidée par Emmanuel Macron jeudi matin, si leur souhait n’était…",
-    "resume_source": true,
-    "theme_v": 3,
-    "theme": "",
-    "theme_origine": "modele"
-   },
-   {
-    "id": "au-g20-donald-trump-impose-ses-termes-dans-l-ombre-de-vladim",
-    "titre": "Au G20, Donald Trump impose ses termes dans l’ombre de Vladimir Poutine",
-    "domaine": "international",
-    "score": 83.8,
-    "medias": [
-     "Foreign Policy",
-     "Le Monde",
-     "Libération",
-     "The Economist",
-     "The Guardian"
-    ],
-    "liens": [
-     {
-      "source": "Le Monde",
-      "url": "https://www.lemonde.fr/international/article/2026/12/16/au-g20-de-miami-donald-trump-fait-etalage-de-sa-proximite-avec-vladimir-poutine_6822135_3210.html",
-      "titre": "Au G20 de Miami, Donald Trump fait étalage de sa proximité avec Vladimir Poutine, au grand dam des Européens"
-     },
-     {
-      "source": "Libération",
-      "url": "https://www.liberation.fr/international/amerique/au-g20-donald-trump-impose-ses-termes-dans-lombre-de-vladimir-poutine-20261216_2ZMYI7S5E5G33J7G6P73AJLY7A/",
-      "titre": "Au G20, Donald Trump impose ses termes dans l’ombre de Vladimir Poutine"
-     },
-     {
-      "source": "Libération",
-      "url": "https://www.liberation.fr/international/amerique/a-miami-donald-trump-organise-un-g20-a-son-image-20261214_5NVL3TGDYZHAXBJGC6PIIQ4NLM/",
-      "titre": "A Miami, Donald Trump organise un G20 à son image"
-     }
-    ],
-    "extraits": [
-     "Après avoir offert une tribune au chef du Kremlin lors du rendez-vous des puissances économiques, le président américain a clôturé « son » sommet, mardi, en accusant le président ukrainien, Volodymyr Zelensky, de faire o",
-     "Le sommet qui s’est tenu à Doral, en Floride, de lundi 14 à mardi 15 décembre, s’est conclu par une déclaration fade dans un style très trumpien. La guerre en Ukraine, pourtant au cœur du sommet, n’y est même pas évoquée",
-     "Le président des Etats-Unis accueille les dirigeants des principales économies mondiales à grand renfort de faste, faute d’annonces concrètes. Pendant ce temps, l’intervention de Vladimir Poutine en visioconférence embar"
-    ],
-    "contexte": "",
-    "recent": "2026-12-16T21:49:17+00:00",
-    "date": "2026-12-16",
-    "couverture": {
-     "etat": "non",
-     "raison": "stock"
-    },
-    "note": 3,
-    "image": "https://img.lemde.fr/2026/12/14/219/0/5616/2808/644/322/60/0/365f9a5_ftp-1-t1rilmbg1l2r-2dea5a1875254e1c97bb9a4ba8716674-1-bbd23ac51cab4ecc90db2389e5b24e05.jpg",
-    "image_source": "Le Monde",
-    "importance": "haute",
-    "une": false,
-    "coherence": "1ce5e0dfad02",
-    "en_clair": "Après avoir offert une tribune au chef du Kremlin lors du rendez-vous des puissances économiques, le président américain a clôturé « son » sommet, mardi, en accusant le président ukrainien, Volodymyr Zelensky, de faire…",
-    "resume_source": true,
-    "climat_ia": true,
-    "climat": {
-     "sens": "off",
-     "facteur": "avis du modèle",
-     "force": 2,
-     "importance": 20
-    },
-    "theme_v": 3,
-    "theme": "Trump et États-Unis",
-    "theme_origine": "modele"
-   },
-   {
-    "id": "jensen-huang-nvidia-ceo-admitted-sex-with-more-foreign-women",
-    "titre": "Jensen Huang, Nvidia CEO, Admitted Sex With More Foreign Women, Prompting Concerns",
-    "domaine": "international",
-    "score": 80.0,
-    "medias": [
-     "BBC",
-     "Engadget",
-     "Korea Times",
-     "New York Times",
-     "Straits Times",
-     "The Guardian",
-     "The Hindu"
-    ],
-    "liens": [
-     {
-      "source": "BBC News",
-      "url": "https://www.bbc.co.uk/news/articles/crly5ke0gx7eo?at_medium=RSS&at_campaign=rss",
-      "titre": "Nvidia boss Huang admitted more sexual encounters with foreigners to members of US Congress"
-     }
-    ],
-    "extraits": [
-     "It is likely to intensify scrutiny of Huang just weeks after he was reinstated as the AI giant's chief executive."
-    ],
-    "contexte": "",
-    "recent": "2026-12-17T04:07:04+00:00",
-    "date": "2026-12-17",
-    "couverture": {
-     "etat": "non",
-     "raison": "fait"
-    },
-    "note": 2,
-    "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/f5f2/live/afc53d00-f98d-11f1-9271-195d8410df2e.jpg",
-    "image_source": "BBC News",
-    "importance": "haute",
-    "une": false,
-    "titre_fr": "Jensen Huang, PDG de Nvidia, a admis avoir eu des relations sexuelles avec plusieurs femmes étrangères, suscitant des inquiétudes",
-    "domaine_revu": true,
-    "coherence": "6b41ac2fdfb9",
-    "climat_ia": true,
-    "climat": {
-     "sens": "off",
-     "facteur": "avis du modèle",
-     "force": 3,
-     "importance": 28
-    },
-    "theme_v": 3,
-    "theme": "",
-    "theme_origine": "modele"
-   },
-   {
-    "id": "over-200m-worth-of-stolen-nvidia-chips-found-in-two-trucks-i",
-    "titre": "Over $200m worth of stolen Nvidia chips found in two trucks in California",
-    "domaine": "economie-entreprises",
-    "score": 80.0,
-    "medias": [
-     "BBC",
-     "Deutsche Welle",
-     "Euronews",
-     "Korea Times",
-     "South China Morning Post",
-     "Straits Times",
-     "The Guardian",
-     "The Hindu"
-    ],
-    "liens": [],
-    "extraits": [],
-    "contexte": "",
-    "recent": "2026-12-17T04:07:04+00:00",
-    "date": "2026-12-17",
-    "couverture": {
-     "etat": "non",
-     "raison": "fait"
-    },
-    "note": 1,
-    "importance": "haute",
-    "une": false,
-    "titre_fr": "Plus de 200 millions de dollars de puces Nvidia volées retrouvées dans deux camions en Californie",
-    "climat_ia": true,
-    "climat": {
-     "sens": "off",
-     "facteur": "avis du modèle",
-     "force": 2,
-     "importance": 32
-    },
-    "theme_v": 3,
-    "theme": "",
-    "theme_origine": "modele"
-   },
-   {
-    "id": "will-philippines-impeachment-voting-on-sara-duterte-see-last",
-    "titre": "Will Philippines’ impeachment voting on Sara Duterte see last-minute drama?",
-    "domaine": "international",
-    "score": 80.0,
+    "score": 73.3,
     "medias": [
      "Al Jazeera",
      "BBC",
      "New York Times",
      "Rappler",
-     "South China Morning Post",
-     "Times of India"
+     "South China Morning Post"
     ],
     "liens": [
      {
@@ -726,8 +869,8 @@
      "Vice-President Sara Duterte's hopes of becoming president will end if she is convicted.",
      "Sara Duterte, a front-runner to be the country’s next president, is facing a lifelong ban from office as a feud between two political dynasties intensifies."
     ],
-    "contexte": "Le Sénat philippin doit voter jeudi sur la destitution de la vice-présidente Sara Duterte, accusée d'avoir amassé une richesse non expliquée.",
-    "recent": "2026-12-17T12:02:48+08:00",
+    "contexte": "Le Sénat philippin doit voter sur la destitution de la vice-présidente Sara Duterte, favorite à la prochaine présidentielle. Elle est accusée d'avoir amassé une fortune inexpliquée.",
+    "recent": "2026-12-17T13:46:42+08:00",
     "date": "2026-12-17",
     "couverture": {
      "etat": "non",
@@ -736,254 +879,83 @@
     "note": 3,
     "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/d0fc/live/cd3c04b0-f918-11f1-8195-9b194497d3ab.jpg",
     "image_source": "BBC",
-    "importance": "haute",
+    "importance": "normale",
     "une": false,
-    "titre_fr": "La vice-présidente des Philippines Sara Duterte fait face à un vote de destitution au Sénat",
-    "en_clair": "Le Sénat philippin va voter sur la destitution de la vice-présidente Sara Duterte, accusée d'avoir des richesses inexpliquées. Si elle est condamnée, elle sera bannie à vie de la vie politique et ne pourra pas se présenter à la présidentielle.",
-    "titre_court": "Sara Duterte face à un vote de destitution",
-    "matiere_modele": "international",
-    "coherence": "efcc52e97628",
+    "titre_fr": "Le Sénat philippin va se prononcer sur la destitution de la vice-présidente Sara Duterte",
+    "en_clair": "Le Sénat philippin doit voter sur la destitution de la vice-présidente Sara Duterte, accusée de posséder des richesses inexpliquées. Si elle est condamnée, elle perdrait son espoir de devenir présidente et serait bannie à vie de la vie politique.",
+    "titre_court": "Le Sénat vote la destitution de Sara Duterte",
+    "matiere_modele": "politique-institutions",
+    "coherence": "c7b61328a441",
     "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
      "force": 2,
-     "importance": 24
+     "importance": 20
     },
     "theme_v": 3,
     "theme": "Asie",
     "theme_origine": "modele"
    },
    {
-    "id": "scotus-takes-up-trump-s-bid-to-overturn-e-jean-carroll-defam",
-    "titre": "SCOTUS takes up Trump's bid to overturn E. Jean Carroll defamation judgment",
-    "domaine": "politique-institutions",
-    "score": 80.0,
+    "id": "l-ukraine-et-la-russie-echangent-des-centaines-de-prisonnier",
+    "titre": "L’Ukraine et la Russie échangent des centaines de prisonniers sous l’œil des émissaires américains",
+    "domaine": "international",
+    "score": 73.0,
     "medias": [
-     "Al Jazeera",
-     "Axios",
-     "BBC",
      "Deutsche Welle",
-     "New York Times",
-     "South China Morning Post",
-     "Stuff",
+     "Euronews",
+     "France Info",
+     "Kyiv Independent",
+     "L'Express",
+     "Le Devoir",
+     "Libération",
+     "NPR",
+     "RTS",
      "The Globe and Mail"
     ],
     "liens": [
      {
-      "source": "BBC World",
-      "url": "https://www.bbc.co.uk/news/articles/c52e8997z3zwo?at_medium=RSS&at_campaign=rss",
-      "titre": "US Supreme Court to review E Jean Carroll judgement against Trump"
+      "source": "Euronews",
+      "url": "https://www.euronews.com/video/2026/12/16/russia-ukraine-prisoner-exchange-continues-with-3404-releases-planned",
+      "titre": "Russia-Ukraine prisoner exchange continues with 3,404 releases planned"
      },
      {
-      "source": "Al Jazeera",
-      "url": "https://www.aljazeera.com/news/2026/12/16/us-supreme-court-to-review-doj-push-to-shield-trump-from-defamation-verdict?traffic_source=rss",
-      "titre": "US Supreme Court to review DOJ push to shield Trump from defamation verdict"
+      "source": "NPR",
+      "url": "https://www.npr.org/2026/12/16/nx-s1-6080847/russia-ukraine-prisoner-swap",
+      "titre": "Russia and Ukraine say they've exchanged 500 prisoners from each side"
      },
      {
       "source": "Deutsche Welle",
-      "url": "https://www.dw.com/en/us-supreme-court-to-hear-trump-appeal-in-e-jean-carroll-case/a-80245201?maca=en-rss-en-all-1573-rdf",
-      "titre": "US Supreme Court to hear Trump appeal in E. Jean Carroll case"
+      "url": "https://www.dw.com/en/ukraine-us-hails-record-prisoner-swap-as-russia-s-strikes-continue/live-80238867?maca=en-rss-en-all-1573-rdf",
+      "titre": "Ukraine: US hails record prisoner swap as Russia's strikes continue"
      }
     ],
     "extraits": [
-     "The US president was ordered in 2024 to pay $83m (£66m) to writer E Jean Carroll for defaming her.",
-     "High court has agreed to hear DOJ bid to scrap $83.3m E Jean Carroll defamation ruling over sexual assault allegations.",
-     "The US president was ordered to pay $83 million in damages for defaming the writer by denying her claim that he had sexually assaulted her."
+     "Freed Russian soldiers celebrated their return to Moscow as Ukrainian prisoners of war arrived in Belarus. The operation is expected to secure the release of 3,404 servicemen from both sides.",
+     "Ukraine and Russia exchanged 500 prisoners of war from each side on Tuesday, in the first stage of what is expected to be the largest such swap of captives in the nearly 5-year-old war.",
+     "US envoys visiting Belarus hailed a record Russia-Ukraine prisoner swap as a breakthrough. Meanwhile, deadly missile strikes underscored how far the two sides remain from peace."
     ],
-    "contexte": "",
-    "recent": "2026-12-16T21:50:42+00:00",
-    "date": "2026-12-16",
-    "couverture": {
-     "etat": "non",
-     "raison": "stock"
-    },
-    "note": 2,
-    "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/6f3c/live/131b85e0-f965-11f1-86f1-6bc2a33d8627.jpg",
-    "image_source": "BBC World",
-    "importance": "haute",
-    "une": false,
-    "titre_fr": "La Cour suprême examine la demande de Trump d'annuler le jugement pour diffamation d'E. Jean Carroll",
-    "coherence": "3bcfd70c6568",
-    "climat_ia": true,
-    "climat": {
-     "sens": "off",
-     "facteur": "avis du modèle",
-     "force": 2,
-     "importance": 32
-    },
-    "theme_v": 3,
-    "theme": "Trump et États-Unis",
-    "theme_origine": "modele"
-   },
-   {
-    "id": "le-president-algerien-relance-la-france-sur-l-indemnisation-",
-    "titre": "Le président algérien relance la France sur l’indemnisation des victimes des essais nucléaires",
-    "domaine": "international",
-    "score": 78.8,
-    "medias": [
-     "France 24",
-     "Le Monde",
-     "Ouest-France",
-     "Reporterre",
-     "Vie-publique"
-    ],
-    "liens": [
-     {
-      "source": "Le Monde",
-      "url": "https://www.lemonde.fr/afrique/article/2026/12/17/le-president-algerien-relance-la-france-sur-l-indemnisation-des-victimes-des-essais-nucleaires_6822391_3212.html",
-      "titre": "Le président algérien relance la France sur l’indemnisation des victimes des essais nucléaires"
-     }
-    ],
-    "extraits": [
-     "La France « doit payer, qu’elle le veuille ou non, et nettoyer » les sites contaminés, a déclaré Abdelmadjid Tebboune, mercredi, alors que le gouvernement français a saisi le Conseil constitutionnel après l’adoption d’un"
-    ],
-    "contexte": "Le 16 décembre 2026, le président algérien Abdelmadjid Tebboune a déclaré que la France « doit payer, qu'elle le veuille ou non, et nettoyer » les sites contaminés par les essais nucléaires menés en Algérie.",
-    "recent": "2026-12-17T03:02:15+00:00",
-    "date": "2026-12-17",
-    "couverture": {
-     "etat": "prevu",
-     "date": "2026-12-21",
-     "titre": "Essais nucléaires en Algérie : la France devra-t-elle indemniser les victimes ?"
-    },
-    "note": 4,
-    "image": "https://img.lemde.fr/2026/11/29/928/0/5568/2784/644/322/60/0/f4bfc65_ftp-1-7gdrj3jrh9eg-6c7af113466c4d6092ce5d0558d50493-0-9936066a1bd54bc9bc9eee326cf00e7e.jpg",
-    "image_source": "Le Monde",
-    "importance": "haute",
-    "une": false,
-    "titre_fr": "Le président algérien réclame à la France l'indemnisation des victimes des essais nucléaires",
-    "en_clair": "Abdelmadjid Tebboune a déclaré que la France doit payer et nettoyer les sites contaminés par les essais nucléaires. Le gouvernement français a saisi le Conseil constitutionnel après l'adoption d'un texte.",
-    "titre_court": "Alger réclame des indemnisations à la France",
-    "matiere_modele": "international",
-    "coherence": "4608b31eb529",
-    "climat_ia": true,
-    "climat": {
-     "sens": "off",
-     "facteur": "avis du modèle",
-     "force": 2,
-     "importance": 20
-    },
-    "theme_v": 3,
-    "theme": "",
-    "theme_origine": "modele"
-   },
-   {
-    "id": "interdiction-des-reseaux-sociaux-aux-moins-de-15-ans-emmanue",
-    "titre": "Interdiction des réseaux sociaux aux moins de 15 ans : Emmanuel Macron veut une entrée en vigueur dès le 1er avril 2027",
-    "domaine": "politique-institutions",
-    "score": 78.8,
-    "medias": [
-     "20 Minutes",
-     "France Info",
-     "Le Monde",
-     "Libération",
-     "Usbek & Rica"
-    ],
-    "liens": [
-     {
-      "source": "Le Monde",
-      "url": "https://www.lemonde.fr/pixels/article/2026/12/16/interdiction-des-reseaux-sociaux-aux-moins-de-15-ans-le-gouvernement-souhaite-une-entree-en-vigueur-le-1er-avril_6822251_4408996.html",
-      "titre": "Interdiction des réseaux sociaux aux moins de 15 ans : le gouvernement souhaite une entrée en vigueur le 1er avril"
-     },
-     {
-      "source": "Libération",
-      "url": "https://www.liberation.fr/economie/economie-numerique/interdiction-des-reseaux-sociaux-aux-moins-de-15-ans-emmanuel-macron-veut-une-entree-en-vigueur-des-le-1er-avril-2027-20261216_4X4UGHZKEJCF7DBNSMPXQ2D5KI/",
-      "titre": "Interdiction des réseaux sociaux aux moins de 15 ans : Emmanuel Macron veut une entrée en vigueur dès le 1er avril 2027"
-     }
-    ],
-    "extraits": [
-     "Le texte inscrit à l’ordre du jour de l’Assemblée nationale les 18 et 19 janvier pourrait ainsi entrer en vigueur avant la fin du second quinquennat d’Emmanuel Macron.",
-     "Le nouveau texte ne prévoit plus une interdiction générale mais cible les plateformes présentant au moins une fonctionnalité jugée addictive. Le projet de loi doit être présenté jeudi 17 décembre en Conseil des ministres"
-    ],
-    "contexte": "Le gouvernement présente jeudi 17 décembre 2026 un projet de loi retravaillé après la censure d'une précédente version par le Conseil constitutionnel cet été.",
-    "recent": "2026-12-16T20:59:08+00:00",
+    "contexte": "Le 16 décembre 2026, la Russie et l'Ukraine ont procédé au plus grand échange de prisonniers de guerre depuis le début du conflit, avec 3 404 soldats libérés des deux côtés.",
+    "recent": "2026-12-17T00:53:09+02:00",
     "date": "2026-12-16",
     "couverture": {
      "etat": "file",
      "date": null,
-     "titre": "Interdiction des réseaux sociaux aux moins de 15 ans : la France va-t-elle légiférer ?"
+     "titre": "Ukraine-Russie : l'échange record de 3 404 prisonniers peut-il ouvrir la voie à la paix ?"
     },
     "note": 4,
-    "image": "https://img.lemde.fr/2026/12/16/677/0/8121/4060/644/322/60/0/b8251fc_upload-1-aqrqkhijbhfr-afp-20260114-92pp6k6-v1-highres-franceeducationschool.jpg",
-    "image_source": "Le Monde",
     "importance": "haute",
     "une": false,
-    "titre_fr": "Emmanuel Macron veut interdire les réseaux sociaux aux moins de 15 ans dès le 1er avril 2027",
-    "en_clair": "Le gouvernement souhaite une entrée en vigueur de l'interdiction des réseaux sociaux pour les moins de 15 ans au 1er avril 2027. Le texte cible les plateformes aux fonctionnalités addictives et sera présenté en Conseil des ministres le 17 décembre.",
-    "titre_court": "Macron veut interdire les réseaux sociaux aux moins de 15 ans",
-    "matiere_modele": "politique-institutions",
-    "coherence": "ec4fed1e6791",
-    "climat_ia": true,
-    "climat": {
-     "sens": "on",
-     "facteur": "avis du modèle",
-     "force": 1,
-     "importance": 20
-    },
-    "theme_v": 3,
-    "theme": "Réseaux sociaux",
-    "theme_origine": "modele"
-   },
-   {
-    "id": "google-will-let-schools-switch-off-ai-in-search-after-1b-ftc",
-    "titre": "Google will let schools switch off AI in Search after $1B FTC settlement",
-    "domaine": "economie-entreprises",
-    "score": 73.3,
-    "medias": [
-     "Ars Technica",
-     "Korea Times",
-     "NDTV",
-     "Straits Times",
-     "TechCrunch"
-    ],
-    "liens": [
-     {
-      "source": "Straits Times",
-      "url": "https://www.straitstimes.com/world/united-states/google-to-pay-us1-billion-penalty-let-schools-turn-off-ai-search-features",
-      "titre": "Google to pay US$1 billion penalty, let schools turn off AI search features"
-     },
-     {
-      "source": "Ars Technica",
-      "url": "https://arstechnica.com/tech-policy/2026/12/google-will-pay-1b-ftc-settlement-let-kids-opt-out-of-ai-in-schools/",
-      "titre": "Google’s hard stance on AI search in schools just cost it $1 billion"
-     },
-     {
-      "source": "TechCrunch",
-      "url": "https://techcrunch.com/2026/12/16/google-will-let-schools-switch-off-ai-in-search-after-1b-ftc-settlement/",
-      "titre": "Google will let schools switch off AI in Search after $1B FTC settlement"
-     }
-    ],
-    "extraits": [
-     "Google had been criticised for pushing AI tools onto young users.",
-     "FTC gets Google to cave to parents’ demands on AI search in schools.",
-     "Google previously claimed that AI and Search were too deeply integrated to allow schools to disable AI features without losing access to Search."
-    ],
-    "contexte": "Google a accepté de payer 1 milliard de dollars dans un accord avec la Federal Trade Commission. L'entreprise permettra aux écoles utilisant son outil de recherche de désactiver les fonctionnalités d'intelligence artificielle.",
-    "recent": "2026-12-17T04:07:04+00:00",
-    "date": "2026-12-17",
-    "couverture": {
-     "etat": "non",
-     "raison": "stock"
-    },
-    "note": 3,
-    "image": "https://cdn.arstechnica.net/wp-content/uploads/2026/11/Win-win-1152x648.jpeg",
-    "image_source": "Ars Technica",
-    "importance": "normale",
-    "une": false,
-    "titre_fr": "Google permettra aux écoles de désactiver l'IA dans la recherche après un accord de 1 milliard de dollars avec la FTC",
-    "coherence": "42353a05d477",
-    "en_clair": "Google a accepté de payer 1 milliard de dollars dans un accord avec la Federal Trade Commission. L'entreprise permettra aux écoles utilisant son outil de recherche de désactiver les fonctionnalités d'intelligence artificielle.",
+    "coherence": "3a22134d4364",
+    "doublon_de": "guerre-en-ukraine-kiev-et-moscou-preparent-un-echange-record",
+    "en_clair": "Le 16 décembre 2026, la Russie et l'Ukraine ont procédé au plus grand échange de prisonniers de guerre depuis le début du conflit, avec 3 404 soldats libérés des deux côtés.",
     "resume_source": true,
-    "climat_ia": true,
-    "climat": {
-     "sens": "on",
-     "facteur": "avis du modèle",
-     "force": 2,
-     "importance": 20
-    },
     "theme_v": 3,
-    "theme": "Intelligence artificielle",
-    "theme_origine": "modele"
+    "theme": "Ukraine et Russie",
+    "theme_origine": "modele",
+    "image": "https://images.euronews.com/articles/stories/10/03/74/96/1200x675_cmsv2_2c7a31a9-9366-5a3a-ae92-1a54c1e4f796-10037496.jpg",
+    "image_source": "Euronews"
    },
    {
     "id": "a-new-test-screens-for-cancer-in-the-blood-but-will-it-save-",
@@ -992,7 +964,6 @@
     "score": 72.5,
     "medias": [
      "Ars Technica",
-     "Hindustan Times",
      "New York Times",
      "Scientific American"
     ],
@@ -1028,23 +999,23 @@
     "note": 3,
     "image": "https://cdn.arstechnica.net/wp-content/uploads/2019/08/GettyImages-129376388-1152x648.jpg",
     "image_source": "Ars Technica",
+    "titre_fr": "Un test sanguin de dépistage de plusieurs cancers approuvé aux États-Unis suscite des doutes",
+    "titre_court": "Test sanguin anticancer approuvé mais controversé",
+    "en_clair": "Les autorités sanitaires américaines ont approuvé le test Galleri, qui détecte des dizaines de cancers dans le sang. Des experts s'inquiètent de faux positifs et de faux négatifs, et doutent que ce test sauve des vies.",
+    "matiere_modele": "sciences-environnement",
+    "theme_origine": "modele",
+    "theme": "",
+    "theme_v": 3,
     "importance": "normale",
     "une": false,
-    "titre_fr": "Un test sanguin de dépistage de plusieurs cancers approuvé aux États-Unis suscite des doutes",
-    "en_clair": "Les autorités sanitaires américaines ont approuvé le test Galleri, qui détecte des dizaines de cancers dans le sang. Des experts s'inquiètent de faux positifs et de faux négatifs, et doutent que ce test sauve des vies.",
-    "titre_court": "Test sanguin anticancer approuvé mais controversé",
-    "matiere_modele": "sciences-environnement",
     "coherence": "f00977cae0ae",
     "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
      "force": 2,
-     "importance": 16
-    },
-    "theme_v": 3,
-    "theme": "",
-    "theme_origine": "modele"
+     "importance": 12
+    }
    },
    {
     "id": "les-3-combats-historiques-du-chef-raoni-defenseur-emblematiq",
@@ -1091,76 +1062,340 @@
     "note": 2,
     "image": "https://www.sciencesetavenir.fr/assets/img/2026/12/14/cover-r4x3w1200-6b203e57b80af-b310d73748a0c1caaadadab5a3d33370be163329-jpg.jpg",
     "image_source": "Sciences et Avenir",
+    "titre_fr": "Le chef indigène Raoni, icône de la défense de l'Amazonie, est mort à 94 ans",
+    "titre_court": "Le chef Raoni, défenseur de l'Amazonie, est mort",
+    "en_clair": "Le cacique kayapo Raoni Metuktire, figure emblématique de la lutte pour l'Amazonie et les peuples autochtones, est mort ce lundi 14 décembre à 94 ans. Le président brésilien Lula a décrété trois jours de deuil national.",
+    "matiere_modele": "international",
+    "theme_origine": "modele",
+    "theme": "",
+    "theme_v": 3,
+    "doublon_de": "c-est-une-perte-pour-tout-le-bresil-la-mort-du-chef-raoni-em",
     "importance": "normale",
     "une": false,
-    "titre_fr": "Le chef indigène Raoni, icône de la défense de l'Amazonie, est mort à 94 ans",
-    "en_clair": "Le cacique kayapo Raoni Metuktire, figure emblématique de la lutte pour l'Amazonie et les peuples autochtones, est mort ce lundi 14 décembre à 94 ans. Le président brésilien Lula a décrété trois jours de deuil national.",
-    "titre_court": "Le chef Raoni, défenseur de l'Amazonie, est mort",
+    "coherence": "821777bdb76a"
+   },
+   {
+    "id": "confiscating-the-commons-part-2-the-androidification-of-open",
+    "titre": "Confiscating the Commons, part 2: The Androidification of Open Source",
+    "domaine": "sciences-environnement",
+    "score": 70.0,
+    "medias": [
+     "Le Monde Informatique",
+     "Ploum.net",
+     "ZDNet France"
+    ],
+    "liens": [
+     {
+      "source": "Ploum.net",
+      "url": "https://ploum.net/2026-11-24-androidification.html",
+      "titre": "Confiscating the Commons, part 2: The Androidification of Open Source"
+     }
+    ],
+    "extraits": [
+     "Proton s'est lancé dans la course aux agents de codage, mais certains pourraient encore avoir des doutes quant à la sécurité."
+    ],
+    "contexte": "",
+    "recent": "2026-12-15T14:15:51+00:00",
+    "date": "2026-12-15",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait"
+    },
+    "note": 2,
+    "importance": "normale",
+    "une": false,
+    "titre_fr": "Un article sur la confiscation des communs et l'androidification de l'open source",
+    "en_clair": "Un article intitulé « Confiscating the Commons, part 2: The Androidification of Open Source » traite de la confiscation des communs dans l'open source.",
+    "titre_court": "Un article sur l'open source",
+    "matiere_modele": "tech-numerique",
+    "coherence": "c610616d78e7",
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "force": 1,
+     "importance": 12
+    },
+    "theme_v": 3,
+    "theme": "",
+    "theme_origine": "modele",
+    "image": "https://ploum.net/files/android_steal.jpg",
+    "image_source": "Ploum.net"
+   },
+   {
+    "id": "trump-talks-deals-pm-modi-seals-them-how-2026-became-india-s",
+    "titre": "Trump Talks Deals, PM Modi Seals Them: How 2026 Became India's Big Trade Year",
+    "domaine": "economie-entreprises",
+    "score": 68.3,
+    "medias": [
+     "Foreign Policy",
+     "NDTV"
+    ],
+    "liens": [
+     {
+      "source": "NDTV (Inde)",
+      "url": "https://www.ndtv.com/business-news/trump-talks-deals-pm-modi-seals-them-how-2026-became-india-big-trade-year-12476275#publisher=newsstand",
+      "titre": "Trump Talks Deals, PM Modi Seals Them: How 2026 Became India's Big Trade Year"
+     }
+    ],
+    "extraits": [
+     "Pressure to toughen U.S. export controls could hurt efforts to extend their tariff truce.",
+     "After nearly two decades of negotiations, India and the European Union reached a political agreement on their FTA in January and signed it on December 16."
+    ],
+    "contexte": "Après près de deux décennies de négociations, l'Inde et l'Union européenne ont conclu un accord politique sur leur accord de libre-échange en janvier, signé le 16 décembre.",
+    "recent": "2026-12-17T11:22:31+05:30",
+    "date": "2026-12-17",
+    "couverture": {
+     "etat": "non",
+     "raison": "stock"
+    },
+    "note": 3,
+    "importance": "normale",
+    "une": false,
+    "titre_fr": "L'Inde et l'Union européenne signent un accord de libre-échange après près de vingt ans de négociations",
+    "en_clair": "L'Inde et l'Union européenne ont conclu un accord de libre-échange en janvier, signé le 16 décembre. Cet accord pourrait faire de 2026 une grande année commerciale pour l'Inde.",
+    "titre_court": "Inde et UE signent un accord de libre-échange",
+    "matiere_modele": "economie-entreprises",
+    "coherence": "d5d8008f1287",
+    "doublon_de": "l-ue-et-l-inde-signent-un-accord-commercial-creant-la-plus-g",
+    "theme_v": 3,
+    "theme": "Asie",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "china-seeks-stability-in-north-korea-after-kim-jong-il-s-dea",
+    "titre": "China seeks stability in North Korea after Kim Jong-il’s death in 2011 – SCMP archive",
+    "domaine": "international",
+    "score": 68.3,
+    "medias": [
+     "South China Morning Post",
+     "The Diplomat"
+    ],
+    "liens": [
+     {
+      "source": "South China Morning Post",
+      "url": "https://www.scmp.com/news/china/diplomacy/article/3378261/china-seeks-stability-north-korea-after-kim-jong-ils-death-2011-scmp-archive",
+      "titre": "China seeks stability in North Korea after Kim Jong-il’s death in 2011 – SCMP archive"
+     }
+    ],
+    "extraits": [
+     "This article was first published on December 20, 2011. NORTH KOREA CAN STAY UNITED – BEIJING Following the death of Kim Jong-il from a heart attack, unconfirmed reports say President Hu Jintao will attend the funeral in",
+     "For Kim Jong Un, the differences between North Korea and China can be helpful or harmful, depending on the context."
+    ],
+    "contexte": "",
+    "recent": "2026-12-17T05:30:07+00:00",
+    "date": "2026-12-17",
+    "couverture": {
+     "etat": "non",
+     "raison": "stock"
+    },
+    "note": 1,
+    "importance": "normale",
+    "une": false,
+    "titre_fr": "La Chine cherche la stabilité en Corée du Nord après la mort de Kim Jong-il en 2011",
+    "en_clair": "Après la mort de Kim Jong-il, la Chine cherche à maintenir la stabilité en Corée du Nord. Les différences entre les deux pays peuvent être utiles ou nuisibles pour Kim Jong-un selon le contexte.",
+    "titre_court": "Chine cherche stabilité après mort de Kim Jong-il",
     "matiere_modele": "international",
-    "coherence": "821777bdb76a",
-    "doublon_de": "c-est-une-perte-pour-tout-le-bresil-la-mort-du-chef-raoni-em",
+    "coherence": "b045db8d9e94",
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "force": 1,
+     "importance": 8
+    },
+    "theme_v": 3,
+    "theme": "Asie",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "programmes-de-la-presidentielle-2027-l-europe-souveraine-de-",
+    "titre": "Programmes de la présidentielle 2027 : l'Europe souveraine de Gabriel Attal",
+    "domaine": "politique-institutions",
+    "score": 68.3,
+    "medias": [
+     "L'Express",
+     "Toute l'Europe"
+    ],
+    "liens": [
+     {
+      "source": "L'Express",
+      "url": "https://www.lexpress.fr/politique/elections/la-presidentielle-2027-vue-deurope-LQI5XJMTOJGHRHZL2HRZHIQFUE/",
+      "titre": "La présidentielle 2027 vue d'Europe"
+     },
+     {
+      "source": "Toute l'Europe",
+      "url": "https://www.touteleurope.eu/vie-politique-des-etats-membres/programmes-de-la-presidentielle-2027-l-europe-souveraine-dans-le-programme-de-gabriel-attal/",
+      "titre": "Programmes de la présidentielle 2027 : l'Europe souveraine de Gabriel Attal"
+     }
+    ],
+    "extraits": [
+     "Protection du marché européen face à la concurrence chinoise, investissements communs dans les technologies d'avenir, réduction des dépendances industrielles… les propositions de campagne de Gabriel Attal (Renaissance),"
+    ],
+    "contexte": "Gabriel Attal porte dans la campagne de 2027 une ligne d'« Europe souveraine » détaillée par Toute l'Europe.",
+    "recent": "2026-12-17T05:21:00+00:00",
+    "date": "2026-12-17",
+    "couverture": {
+     "etat": "non",
+     "raison": "stock"
+    },
+    "note": 3,
+    "image": "https://www.lexpress.fr/resizer/v2/SPZQLLE2YJARXGE256LD5MPGTA.jpg?auth=b2820332fb15d07ebe56510966fde196fe41886ffd2c26f45b6138232c1389ba&smart=true&width=3031&height=1923",
+    "image_source": "L'Express",
+    "importance": "normale",
+    "une": false,
+    "titre_fr": "Gabriel Attal propose une Europe souveraine pour la présidentielle 2027",
+    "en_clair": "Gabriel Attal (Renaissance) propose de protéger le marché européen face à la concurrence chinoise et d'investir dans les technologies d'avenir. Ces propositions visent à réduire les dépendances industrielles de l'Europe.",
+    "titre_court": "Gabriel Attal propose une Europe souveraine",
+    "matiere_modele": "politique-institutions",
+    "coherence": "a11352ee3509",
+    "climat_ia": true,
+    "climat": {
+     "sens": "on",
+     "facteur": "avis du modèle",
+     "force": 2,
+     "importance": 8
+    },
+    "theme_v": 3,
+    "theme": "Présidentielle 2027",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "godsend-or-old-age-gamble-why-southeast-asia-s-gig-workers-s",
+    "titre": "‘Godsend’ or old-age gamble? Why Southeast Asia’s gig workers stay on the road",
+    "domaine": "economie-entreprises",
+    "score": 68.3,
+    "medias": [
+     "South China Morning Post",
+     "The Interpreter"
+    ],
+    "liens": [
+     {
+      "source": "South China Morning Post",
+      "url": "https://www.scmp.com/week-asia/people/article/3378419/godsend-or-old-age-gamble-why-southeast-asias-gig-workers-stay-road",
+      "titre": "‘Godsend’ or old-age gamble? Why Southeast Asia’s gig workers stay on the road"
+     }
+    ],
+    "extraits": [
+     "In Southeast Asia, the gig economy has become a stopgap for strained social safety nets, pulling older Malaysians out of retirement while trapping younger Filipinos in low-margin platform work with no pension in sight. G"
+    ],
+    "contexte": "",
+    "recent": "2026-12-17T05:14:12+00:00",
+    "date": "2026-12-17",
+    "couverture": {
+     "etat": "non",
+     "raison": "stock"
+    },
+    "note": 1,
+    "importance": "normale",
+    "une": false,
+    "titre_fr": "« Bénédiction » ou pari sur la vieillesse ? Pourquoi les travailleurs des plateformes d'Asie du Sud-Est restent sur la route",
+    "coherence": "453c72c7bdc1",
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "force": 1,
+     "importance": 8
+    },
     "theme_v": 3,
     "theme": "",
     "theme_origine": "modele"
    },
    {
-    "id": "u-s-justice-department-targeted-by-ai-powered-cyberattacks-f",
-    "titre": "U.S. Justice Department targeted by AI-powered cyberattacks, Forbes reports",
-    "domaine": "sciences-environnement",
-    "score": 70.8,
+    "id": "proposition-de-loi-visant-a-ameliorer-les-moyens-d-action-de",
+    "titre": "Proposition de loi visant à améliorer les moyens d'action de l'Agence de gestion et de recouvrement des avoirs saisis et confisqués et à faciliter l'exercice des missions d'expert judiciaire",
+    "domaine": "politique-institutions",
+    "score": 68.3,
     "medias": [
-     "Engadget",
-     "Hindustan Times",
-     "NDTV",
-     "The Globe and Mail",
-     "Times of India"
+     "Le Devoir",
+     "Vie-publique"
     ],
     "liens": [
      {
-      "source": "Engadget",
-      "url": "https://www.engadget.com/2348824/justice-department-targeted-ai-powered-cyberattack/",
-      "titre": "The Justice Department was targeted in an AI-powered cyberattack"
-     },
-     {
-      "source": "Times of India",
-      "url": "https://timesofindia.indiatimes.com/world/us/hackers-target-us-justice-department-in-ai-powered-cyberattack-wave-sensitive-data-stolen-report/articleshow/136806740.cms",
-      "titre": "Hackers target US DOJ in AI-powered cyberattack wave, sensitive data stolen: Report"
-     },
-     {
-      "source": "Hindustan Times",
-      "url": "https://www.hindustantimes.com/world-news/us-news/us-justice-department-hit-by-wave-of-ai-powered-cyberattacks-exploiting-microsoft-vulnerability-101797470698025.html",
-      "titre": "US Justice Department hit by wave of AI-powered cyberattacks exploiting Microsoft vulnerability"
+      "source": "Vie-publique",
+      "url": "https://www.vie-publique.fr/loi/301655-moyens-daction-de-lagrasc-et-expert-judiciaire-proposition-de-loi?egn-publisher=dila_vp&egn-name=informer_rss_lois",
+      "titre": "Proposition de loi visant à améliorer les moyens d'action de l'Agence de gestion et de recouvrement des avoirs saisis et confisqués et à faciliter l'exercice des missions d'expert judiciaire"
      }
     ],
     "extraits": [
-     "The Department of Justice has confirmed that it suffered a breach affecting a 'legacy system that was being decommissioned.'",
-     "Hackers are believed to have accessed databases that apparently contained phone numbers and text communications of government employees."
+     "Destruction ou revente anticipée des biens saisis (dont les véhicules et les crypto-actifs), renforcement des mécanismes de confiscation des avoirs criminels, meilleure restitution des sommes saisies aux victimes d'escro"
     ],
-    "contexte": "Le ministère américain de la Justice a confirmé une intrusion affectant un « système hérité en cours de décommissionnement ».",
-    "recent": "2026-12-17T07:48:27+05:30",
+    "contexte": "Une proposition de loi vise à améliorer les moyens d'action de l'Agence de gestion et de recouvrement des avoirs saisis et confisqués. Elle prévoit la destruction ou la revente anticipée des biens saisis, dont les véhicules et les crypto-actifs.",
+    "recent": "2026-12-17T00:00:00-05:00",
+    "date": "2026-12-17",
+    "couverture": {
+     "etat": "non",
+     "raison": "stock"
+    },
+    "note": 3,
+    "importance": "normale",
+    "une": false,
+    "coherence": "915e1891b477",
+    "en_clair": "Destruction ou revente anticipée des biens saisis (dont les véhicules et les crypto-actifs), renforcement des mécanismes de confiscation des avoirs criminels, meilleure restitution des sommes saisies aux victimes…",
+    "resume_source": true,
+    "climat_ia": true,
+    "climat": {
+     "sens": "on",
+     "facteur": "avis du modèle",
+     "force": 2,
+     "importance": 8
+    },
+    "theme_v": 3,
+    "theme": "",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "beijing-distorting-us-position-on-taiwan-after-trump-xi-meet",
+    "titre": "Beijing ‘distorting’ US position on Taiwan after Trump-Xi meeting, Taipei claims",
+    "domaine": "international",
+    "score": 68.3,
+    "medias": [
+     "The Diplomat",
+     "The Guardian"
+    ],
+    "liens": [
+     {
+      "source": "The Guardian",
+      "url": "https://www.theguardian.com/world/2026/dec/17/beijing-distorting-us-position-on-taiwan-after-trump-xi-meeting-taipei-claims",
+      "titre": "Beijing ‘distorting’ US position on Taiwan after Trump-Xi meeting, Taipei claims"
+     },
+     {
+      "source": "The Diplomat",
+      "url": "https://thediplomat.com/2026/12/after-china-us-summit-beijing-speaks-for-trump-on-taiwan/",
+      "titre": "After China-US Summit, Beijing Speaks for Trump on Taiwan"
+     }
+    ],
+    "extraits": [
+     "Comments come after China claimed the US ‘does not support the views and actions of the leader of the Taiwan region’ Taiwan has accused Beijing of “deliberately distorting the facts” regarding US policy on the self-gover",
+     "Washington’s silence on Taiwan has kept U.S. policy ambiguous, but it has also handed Beijing the narrative."
+    ],
+    "contexte": "Taipei accuse Pékin d'avoir « déformé délibérément les faits » sur la politique américaine concernant Taïwan après la rencontre Trump-Xi. La Chine a affirmé que les États-Unis « ne soutiennent pas les vues et actions du dirigeant de la région de Taïwan ».",
+    "recent": "2026-12-17T04:40:14+00:00",
     "date": "2026-12-17",
     "couverture": {
      "etat": "non",
      "raison": "fait"
     },
-    "note": 3,
-    "image": "https://www.engadget.com/img/gallery/the-justice-department-was-targeted-in-an-ai-powered-cyberattack/l-intro-1797471313.jpg",
-    "image_source": "Engadget",
-    "importance": "normale",
+    "note": 4,
+    "image": "https://i.guim.co.uk/img/media/cc945e30e77e65d9dfadc579c65284346c9b9aa8/192_0_1641_1313/master/1641.jpg?width=140&quality=85&auto=format&fit=max&s=ec097d2d57d0bf693b2b60be9f1161a9",
+    "image_source": "The Guardian",
+    "importance": "haute",
     "une": false,
-    "titre_fr": "Le ministère américain de la Justice ciblé par des cyberattaques alimentées par l'IA, rapporte Forbes",
-    "coherence": "c824129c5ad0",
-    "en_clair": "Le ministère américain de la Justice a confirmé une intrusion affectant un « système hérité en cours de décommissionnement ».",
-    "resume_source": true,
+    "titre_fr": "Taïwan accuse Pékin de déformer la position américaine sur Taïwan après la rencontre Trump-Xi",
+    "en_clair": "Taïwan accuse Pékin de déformer les faits concernant la politique américaine sur Taïwan après le sommet Trump-Xi. Le silence de Washington sur Taïwan laisse la politique américaine ambiguë et donne à Pékin l'avantage narratif.",
+    "titre_court": "Taïwan accuse Pékin de déformer la position américaine",
+    "matiere_modele": "international",
+    "coherence": "5de3771f6a9b",
     "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
      "force": 2,
-     "importance": 20
+     "importance": 8
     },
     "theme_v": 3,
-    "theme": "Cybersécurité",
+    "theme": "Asie",
     "theme_origine": "modele"
    },
    {
@@ -1193,9 +1428,12 @@
     "note": 3,
     "image": "https://static.toiimg.com/photo/msid-136808669,imgsize-204923.cms",
     "image_source": "Times of India",
+    "titre_fr": "Au conclave du quartier général de la Défense : le chef de la diplomatie de l'UE présentera la vision de l'Europe pour l'Inde en tant que partenaire stratégique",
+    "theme": "Asie",
+    "theme_origine": "modele",
+    "theme_v": 3,
     "importance": "normale",
     "une": false,
-    "titre_fr": "Au conclave du quartier général de la Défense : le chef de la diplomatie de l'UE présentera la vision de l'Europe pour l'Inde en tant que partenaire stratégique",
     "coherence": "4b15da08e8b9",
     "en_clair": "L'Inde et l'Union européenne ont signé un accord commercial soutenant la coopération bilatérale en matière de défense et de technologie. Le pacte relie des marchés représentant deux milliards de personnes et couvre des échanges de 180 milliards.",
     "resume_source": true,
@@ -1205,10 +1443,7 @@
      "facteur": "avis du modèle",
      "force": 2,
      "importance": 8
-    },
-    "theme_v": 3,
-    "theme": "Asie",
-    "theme_origine": "modele"
+    }
    },
    {
     "id": "a-woman-buried-in-france-23-000-years-ago-carried-siberian-d",
@@ -1238,12 +1473,17 @@
      "raison": "fait"
     },
     "note": 1,
+    "titre_fr": "Une femme enterrée en France il y a 23 000 ans avait de l'ADN sibérien, preuve de contacts lointains",
+    "titre_court": "ADN sibérien découvert chez une femme préhistorique en France",
+    "en_clair": "L'analyse génétique d'une femme enterrée en France il y a 23 000 ans a révélé la présence d'ADN sibérien. Cette découverte montre que des populations humaines très éloignées se sont mélangées au plus fort de la dernière période glaciaire.",
+    "matiere_modele": "sciences-environnement",
+    "theme_origine": "modele",
+    "theme": "",
+    "theme_v": 3,
+    "image": "https://images.theconversation.com/files/777837/original/file-20261210-62-dcp9xy.jpg?ixlib=rb-4.1.1&rect=0%2C1170%2C8192%2C4096&q=45&auto=format&w=1356&h=668&fit=crop",
+    "image_source": "The Conversation Europe",
     "importance": "normale",
     "une": false,
-    "titre_fr": "Une femme enterrée en France il y a 23 000 ans avait de l'ADN sibérien, preuve de contacts lointains",
-    "en_clair": "L'analyse génétique d'une femme enterrée en France il y a 23 000 ans a révélé la présence d'ADN sibérien. Cette découverte montre que des populations humaines très éloignées se sont mélangées au plus fort de la dernière période glaciaire.",
-    "titre_court": "ADN sibérien découvert chez une femme préhistorique en France",
-    "matiere_modele": "sciences-environnement",
     "coherence": "a9beaef1c48f",
     "climat_ia": true,
     "climat": {
@@ -1251,66 +1491,7 @@
      "facteur": "avis du modèle",
      "force": 1,
      "importance": 8
-    },
-    "theme_v": 3,
-    "theme": "",
-    "theme_origine": "modele",
-    "image": "https://images.theconversation.com/files/777837/original/file-20261210-62-dcp9xy.jpg?ixlib=rb-4.1.1&rect=0%2C1170%2C8192%2C4096&q=45&auto=format&w=1356&h=668&fit=crop",
-    "image_source": "The Conversation Europe"
-   },
-   {
-    "id": "cna-now-a-new-chapter-in-singapore-canada-relations-plus-oth",
-    "titre": "CNA Now: A new chapter in Singapore-Canada relations, plus other news as it happens",
-    "domaine": "international",
-    "score": 68.3,
-    "medias": [
-     "Channel NewsAsia",
-     "The Diplomat",
-     "The Hindu"
-    ],
-    "liens": [
-     {
-      "source": "The Diplomat",
-      "url": "https://thediplomat.com/2026/12/a-new-chapter-in-india-canada-relations-opens/",
-      "titre": "A New Chapter in India-Canada Relations Opens"
-     },
-     {
-      "source": "The Hindu",
-      "url": "https://www.thehindu.com/videos/india-canada-relations-can-new-agreements-put-past-tensions-to-rest-the-hindu-editorial/article71817685.ece",
-      "titre": "India-Canada relations: Can new agreements put past tensions to rest? | The Hindu Editorial"
-     }
-    ],
-    "extraits": [
-     "Stay on top of the day's biggest stories with CNA Now, which brings you breaking news and major developments from Singapore and around the world.",
-     "Several pacts signed during Modi’s visit to Canada indicate that the 2023 rupture is history. But Canadian public opinion is skeptical of stronger ties with India."
-    ],
-    "contexte": "",
-    "recent": "2026-12-17T09:25:00+08:00",
-    "date": "2026-12-17",
-    "couverture": {
-     "etat": "non",
-     "raison": "stock"
-    },
-    "note": 3,
-    "importance": "normale",
-    "une": false,
-    "titre_fr": "Plusieurs accords signés entre l'Inde et le Canada lors de la visite de Narendra Modi",
-    "en_clair": "Plusieurs accords ont été signés entre l'Inde et le Canada lors de la visite du Premier ministre indien Narendra Modi, marquant la fin de la rupture de 2023.",
-    "titre_court": "Accords Inde-Canada lors de visite Modi",
-    "matiere_modele": "international",
-    "coherence": "b335023ddad6",
-    "climat_ia": true,
-    "climat": {
-     "sens": "on",
-     "facteur": "avis du modèle",
-     "force": 2,
-     "importance": 12
-    },
-    "theme_v": 3,
-    "theme": "Asie",
-    "theme_origine": "modele",
-    "image": "https://thediplomat.com/wp-content/uploads/2026/12/sizes/td-story-s-2/thediplomat_2026-12-15-180702.jpg",
-    "image_source": "The Diplomat"
+    }
    },
    {
     "id": "supersun-a-high-density-source-of-ultracold-neutrons-for-low",
@@ -1341,20 +1522,23 @@
     "note": 1,
     "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/supersun-a-high-densit.jpg",
     "image_source": "Phys.org",
+    "titre_fr": "SuperSUN, nouvelle source dense de neutrons ultrafroids pour la physique des particules",
+    "theme": "",
+    "theme_origine": "modele",
+    "theme_v": 3,
     "importance": "normale",
     "une": false,
-    "titre_fr": "SuperSUN : une source à haute densité de neutrons ultrafroids pour les expériences de physique des particules à basse énergie",
-    "coherence": "929988330cd7",
+    "en_clair": "SuperSUN est une nouvelle source de neutrons ultrafroids développée à l'Institut Laue-Langevin. Sa densité de stockage de 273 neutrons par cm3 est la plus élevée jamais atteinte.",
+    "titre_court": "SuperSUN, source dense de neutrons ultrafroids",
+    "matiere_modele": "sciences-environnement",
+    "coherence": "85cedcd39d26",
     "climat_ia": true,
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
-     "force": 1,
+     "force": 2,
      "importance": 8
-    },
-    "theme_v": 3,
-    "theme": "",
-    "theme_origine": "modele"
+    }
    },
    {
     "id": "shakespeare-s-early-financial-troubles-revealed-in-newly-dis",
@@ -1386,24 +1570,24 @@
     "note": 1,
     "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/shakespeare-debt-1-nat.jpg",
     "image_source": "Phys.org",
-    "importance": "normale",
-    "une": false,
     "titre_fr": "Des documents d'archives révèlent les difficultés financières de Shakespeare au début de sa carrière",
     "domaine_revu": true,
-    "en_clair": "Des registres judiciaires du XVIe siècle, récemment découverts, montrent que William Shakespeare a été poursuivi en justice pour dettes au début de sa carrière. Ces documents inédits éclairent les débuts difficiles du dramaturge.",
+    "theme": "Livres et théâtre",
+    "theme_origine": "modele",
+    "theme_v": 3,
+    "importance": "normale",
+    "une": false,
+    "en_clair": "Des documents judiciaires du XVIe siècle montrent que Shakespeare a été poursuivi en justice pour dettes au début de sa carrière. Ces archives inconnues jusqu'alors éclairent les débuts difficiles du dramaturge.",
     "titre_court": "Documents révèlent les dettes de Shakespeare",
     "matiere_modele": "culture-divertissement",
-    "coherence": "31c9b7d165c6",
+    "coherence": "b15e8030cbf8",
     "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
      "force": 1,
      "importance": 8
-    },
-    "theme_v": 3,
-    "theme": "Livres et théâtre",
-    "theme_origine": "modele"
+    }
    },
    {
     "id": "new-gas-powered-us-datacenters-could-add-equivalent-emission",
@@ -1434,9 +1618,12 @@
     "note": 3,
     "image": "https://i.guim.co.uk/img/media/9975a179887b4f45b8facbe7d96f408e7235b509/440_0_4400_3520/master/4400.jpg?width=140&quality=85&auto=format&fit=max&s=c5eb9c266a2f368fca5a507ff59436c0",
     "image_source": "The Guardian",
+    "titre_fr": "Les nouveaux centres de données américains alimentés au gaz pourraient ajouter des émissions équivalentes à la quantité annuelle de l'Allemagne, selon une étude",
+    "theme": "Énergie et nucléaire",
+    "theme_origine": "modele",
+    "theme_v": 3,
     "importance": "normale",
     "une": false,
-    "titre_fr": "Les nouveaux centres de données américains alimentés au gaz pourraient ajouter des émissions équivalentes à la quantité annuelle de l'Allemagne, selon une étude",
     "coherence": "9dc202864df6",
     "en_clair": "Selon The Guardian, au moins 130 centrales à gaz sont prévues aux États-Unis pour répondre aux besoins énergétiques croissants des data centers d'IA, avec un potentiel de 864 millions de tonnes de gaz à effet de serre par an.",
     "resume_source": true,
@@ -1444,70 +1631,60 @@
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
-     "force": 3,
+     "force": 2,
      "importance": 8
-    },
-    "theme_v": 3,
-    "theme": "Énergie et nucléaire",
-    "theme_origine": "modele"
+    }
    },
    {
-    "id": "high-temperature-superconductivity-a-virtuous-cooperation-in",
-    "titre": "High-temperature superconductivity: A virtuous cooperation in 3-layer systems",
-    "domaine": "sciences-environnement",
+    "id": "trump-s-side-hustles-turn-g20-into-deal-making-bazaar-focuse",
+    "titre": "Trump’s side hustles turn G20 into deal-making bazaar focused on US interests",
+    "domaine": "international",
     "score": 68.3,
     "medias": [
-     "New Scientist",
-     "Phys.org",
-     "South China Morning Post"
+     "Foreign Policy",
+     "The Guardian"
     ],
     "liens": [
      {
-      "source": "South China Morning Post",
-      "url": "https://www.scmp.com/news/china/science/article/3378351/scientists-could-be-one-step-closer-high-temperature-superconductors",
-      "titre": "Scientists could be one step closer to high-temperature superconductors"
+      "source": "The Guardian",
+      "url": "https://www.theguardian.com/world/2026/dec/15/trump-side-hustles-turn-g20-deal-making-bazaar-us-interests",
+      "titre": "Trump’s side hustles turn G20 into deal-making bazaar focused on US interests"
      },
      {
-      "source": "Phys.org",
-      "url": "https://phys.org/news/2026-12-high-temperature-superconductivity-virtuous-cooperation.html",
-      "titre": "High-temperature superconductivity: A virtuous cooperation in 3-layer systems"
-     },
-     {
-      "source": "New Scientist",
-      "url": "https://www.newscientist.com/article/2604891-superconductor-discovered-that-works-at-highest-temperature-yet/?utm_campaign=RSS|NSNS&utm_content=home&utm_medium=RSS&utm_source=NSNS",
-      "titre": "Superconductor discovered that works at highest temperature yet"
+      "source": "Foreign Policy",
+      "url": "https://foreignpolicy.com/2026/12/16/us-india-trade-deal-modi-trump-g20-summit/",
+      "titre": "Trump and Modi Announce ‘Interim’ Trade Deal"
      }
     ],
     "extraits": [
-     "Researchers in China and Germany have created a superconductor that brings physicists a step closer to their holy grail – a material that lets electricity flow with zero resistance at room temperature. Two groups at Jili",
-     "Far enough apart to retain their individual properties, yet close enough to interact positively—this delicate balance between layers, based on a kind of \"one for all and all for one\" at the atomic scale, could be the key"
+     "Instead of joint communiques, multilateral declarations or policies, this summit was largely a commercial transaction Away from the video call with Vladimir Putin denying he had ever invaded Ukraine and the insistence by",
+     "The agreement signed on the sidelines of the G-20 summit may not be final, but it is an accomplishment."
     ],
-    "contexte": "",
-    "recent": "2026-12-16T17:00:03-05:00",
+    "contexte": "Le G20 de Miami a été largement transformé en transactions commerciales plutôt qu'en communiqués communs ou déclarations multilatérales. Trump et Modi ont annoncé un accord commercial intérimaire en marge du sommet.",
+    "recent": "2026-12-16T21:49:17+00:00",
     "date": "2026-12-16",
     "couverture": {
      "etat": "non",
      "raison": "fait"
     },
-    "note": 2,
-    "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/high-temperature-super.jpg",
-    "image_source": "Phys.org",
-    "importance": "normale",
+    "note": 4,
+    "image": "https://i.guim.co.uk/img/media/afc1e9f92d3c9a44fbacdfa22b88e38571778bce/470_0_6472_5178/master/6472.jpg?width=140&quality=85&auto=format&fit=max&s=4a8541d48d633b7682705cca8eca541b",
+    "image_source": "The Guardian",
+    "importance": "haute",
     "une": false,
-    "titre_fr": "Des chercheurs créent un supraconducteur qui se rapproche du zéro résistance à température ambiante",
-    "en_clair": "Des chercheurs en Chine et en Allemagne ont créé un supraconducteur qui se rapproche du zéro résistance à température ambiante. Cette avancée pourrait permettre de transporter l'électricité sans perte d'énergie.",
-    "titre_court": "Un pas de plus vers la supraconductivité à température ambiante",
-    "matiere_modele": "sciences-environnement",
-    "coherence": "76727b71b82d",
+    "titre_fr": "Les activités parallèles de Trump transforment le G20 en bazar de concluants d'accords axé sur les intérêts américains",
+    "coherence": "2a4a36b843d8",
+    "en_clair": "Le G20 de Miami a été largement transformé en transactions commerciales plutôt qu'en communiqués communs ou déclarations multilatérales. Trump et Modi ont annoncé un accord commercial intérimaire en marge du sommet.",
+    "resume_source": true,
     "climat_ia": true,
     "climat": {
-     "sens": "on",
+     "sens": "off",
      "facteur": "avis du modèle",
-     "force": 3,
-     "importance": 12
+     "force": 2,
+     "importance": 8
     },
     "theme_v": 3,
-    "theme": "",
+    "theme": "Trump et États-Unis",
     "theme_origine": "modele"
    },
    {
@@ -1538,13 +1715,16 @@
      "raison": "stock"
     },
     "note": 2,
+    "titre_fr": "Google double le prix de ses API pour les modèles de codage Gemini",
+    "theme": "Intelligence artificielle",
+    "theme_origine": "modele",
+    "theme_v": 3,
     "importance": "normale",
     "une": false,
-    "titre_fr": "Google double les prix de ses modèles de codage Gemini",
-    "en_clair": "Google a doublé les prix de ses modèles de codage Gemini. Cette hausse pourrait annoncer une tendance à l'augmentation des coûts des intelligences artificielles.",
-    "titre_court": "Google double les prix de Gemini",
+    "en_clair": "Google a doublé les tarifs d'accès à ses modèles de codage Gemini via ses interfaces de programmation. Cette hausse pourrait annoncer une tendance générale à l'augmentation des coûts des intelligences artificielles.",
+    "titre_court": "Google double le prix des API Gemini",
     "matiere_modele": "tech-numerique",
-    "coherence": "09c1fa380a1f",
+    "coherence": "f920e206d110",
     "climat_ia": true,
     "climat": {
      "sens": "off",
@@ -1552,9 +1732,8 @@
      "force": 2,
      "importance": 8
     },
-    "theme_v": 3,
-    "theme": "Intelligence artificielle",
-    "theme_origine": "modele"
+    "image": "https://image.theregister.com/248218.jpg?imageId=248218&x=0&y=8.88&cropw=100&croph=84.87&panox=0&panoy=8.88&panow=100&panoh=84.87&width=1200&height=683",
+    "image_source": "Liens en vrac de Sebsauvage"
    },
    {
     "id": "afd-takes-power-in-saxony-anhalt-here-s-what-first-far-right",
@@ -1591,12 +1770,14 @@
     "note": 4,
     "image": "https://static01.nyt.com/images/2026/12/16/multimedia/16int-Germany-AfD-kbmc/16int-Germany-AfD-kbmc-mediumSquareAt3X.jpg",
     "image_source": "New York Times",
+    "titre_fr": "L'extrême droite allemande remporte une élection régionale pour la première fois depuis 1945",
+    "titre_court": "L'extrême droite remporte une région allemande",
+    "en_clair": "Le parti d'extrême droite AfD a remporté une élection régionale en Saxe-Anhalt, une première depuis 1945. Ce résultat pourrait modifier l'équilibre politique en Allemagne et en Europe.",
+    "matiere_modele": "politique-institutions",
+    "theme": "Extrême droite en Europe",
+    "theme_origine": "modele",
     "importance": "haute",
     "une": false,
-    "titre_fr": "L'extrême droite allemande remporte une élection régionale pour la première fois depuis 1945",
-    "en_clair": "Le parti d'extrême droite AfD a remporté une élection régionale en Saxe-Anhalt, une première depuis 1945. Ce résultat pourrait modifier l'équilibre politique en Allemagne et en Europe.",
-    "titre_court": "L'extrême droite remporte une région allemande",
-    "matiere_modele": "politique-institutions",
     "coherence": "c7f3624ebd9f",
     "climat_ia": true,
     "climat": {
@@ -1604,10 +1785,7 @@
      "facteur": "avis du modèle",
      "force": 3,
      "importance": 8
-    },
-    "theme_v": 3,
-    "theme": "Extrême droite en Europe",
-    "theme_origine": "modele"
+    }
    },
    {
     "id": "serbia-rescuers-comb-through-shattered-homes-after-deadly-fa",
@@ -1644,17 +1822,17 @@
     "note": 3,
     "image": "https://global.unitednations.entermediadb.net/assets/mediadb/services/module/asset/downloads/preset/Collections/Production%20Library/2026/12/14-12-2026-Serbia-WHO-01.jpg/image560x340cropped.jpg",
     "image_source": "Nations unies (en)",
+    "titre_fr": "Au moins 14 morts dans des explosions d'usine en Serbie",
+    "titre_court": "Explosions d'usine en Serbie font 14 morts",
+    "en_clair": "Des explosions dans une usine d'explosifs militaires près de Belgrade ont tué au moins 14 personnes. Les survivants risquent de se retrouver sans abri alors que l'hiver approche.",
+    "matiere_modele": "international",
+    "theme_origine": "modele",
+    "theme": "",
+    "theme_v": 3,
+    "doublon_de": "serbian-factory-held-explosives-above-permitted-limit-before",
     "importance": "normale",
     "une": false,
-    "titre_fr": "Au moins 14 morts dans des explosions d'usine en Serbie",
-    "en_clair": "Des explosions dans une usine d'explosifs militaires près de Belgrade ont tué au moins 14 personnes. Les survivants risquent de se retrouver sans abri alors que l'hiver approche.",
-    "titre_court": "Explosions d'usine en Serbie font 14 morts",
-    "matiere_modele": "international",
-    "coherence": "fddba945d7cf",
-    "doublon_de": "serbian-factory-held-explosives-above-permitted-limit-before",
-    "theme_v": 3,
-    "theme": "",
-    "theme_origine": "modele"
+    "coherence": "fddba945d7cf"
    },
    {
     "id": "neanderthals-removed-the-flesh-of-their-dead-but-probably-no",
@@ -1691,23 +1869,23 @@
     "note": 1,
     "image": "https://www.newscientist.com/wp-content/uploads/2026/12/SEI_324403294.jpg",
     "image_source": "New Scientist",
+    "titre_fr": "Les Néandertaliens retiraient la chair de leurs morts, mais pas pour se nourrir",
+    "titre_court": "Néandertaliens retiraient la chair des morts",
+    "en_clair": "Des analyses d'ossements néandertaliens en France suggèrent que le traitement des corps n'était pas motivé par la nutrition. Cette découverte remet en cause l'hypothèse de cannibalisme chez Néandertal.",
+    "matiere_modele": "sciences-environnement",
+    "theme_origine": "modele",
+    "theme": "",
+    "theme_v": 3,
     "importance": "normale",
     "une": false,
-    "titre_fr": "Les Néandertaliens retiraient la chair de leurs morts, mais pas pour se nourrir",
-    "en_clair": "Des analyses d'ossements néandertaliens en France suggèrent que le traitement des corps n'était pas motivé par la nutrition. Cette découverte remet en cause l'hypothèse de cannibalisme chez Néandertal.",
-    "titre_court": "Néandertaliens retiraient la chair des morts",
-    "matiere_modele": "sciences-environnement",
     "coherence": "9620405c8cf0",
     "climat_ia": true,
     "climat": {
-     "sens": "on",
+     "sens": "off",
      "facteur": "avis du modèle",
      "force": 1,
      "importance": 8
-    },
-    "theme_v": 3,
-    "theme": "",
-    "theme_origine": "modele"
+    }
    },
    {
     "id": "expanding-ai-access-for-california-s-public-servants",
@@ -1736,12 +1914,16 @@
      "raison": "fait"
     },
     "note": 1,
+    "titre_fr": "OpenAI élargit l'accès à ChatGPT pour les agents publics californiens",
+    "titre_court": "OpenAI offre ChatGPT aux agents californiens",
+    "en_clair": "OpenAI propose ChatGPT Enterprise sans frais mensuels et avec 50 % de réduction aux agences californiennes éligibles. Cette initiative pourrait accélérer l'adoption de l'IA dans le secteur public.",
+    "matiere_modele": "tech-numerique",
+    "theme": "Intelligence artificielle",
+    "theme_origine": "modele",
+    "image": "https://images.ctfassets.net/kftzwdyauwt9/6wcHLEkeEtCghCAbtZsWQS/f4328839de693e50df949dce0aeb57d9/expanding-ai-access-california-public-servants-social.png?w=1600&h=900&fit=fill",
+    "image_source": "OpenAI News",
     "importance": "normale",
     "une": false,
-    "titre_fr": "OpenAI élargit l'accès à ChatGPT pour les agents publics californiens",
-    "en_clair": "OpenAI propose ChatGPT Enterprise sans frais mensuels et avec 50 % de réduction aux agences californiennes éligibles. Cette initiative pourrait accélérer l'adoption de l'IA dans le secteur public.",
-    "titre_court": "OpenAI offre ChatGPT aux agents californiens",
-    "matiere_modele": "tech-numerique",
     "coherence": "f1bdc52f0505",
     "climat_ia": true,
     "climat": {
@@ -1749,134 +1931,438 @@
      "facteur": "avis du modèle",
      "force": 2,
      "importance": 8
-    },
-    "theme_v": 3,
-    "theme": "Intelligence artificielle",
-    "theme_origine": "modele",
-    "image": "https://images.ctfassets.net/kftzwdyauwt9/6wcHLEkeEtCghCAbtZsWQS/f4328839de693e50df949dce0aeb57d9/expanding-ai-access-california-public-servants-social.png?w=1600&h=900&fit=fill",
-    "image_source": "OpenAI News"
+    }
    },
    {
-    "id": "argentina-s-congress-scraps-presidential-primaries-in-win-fo",
-    "titre": "Argentina's Congress scraps presidential primaries in win for Milei",
-    "domaine": "international",
-    "score": 66.7,
+    "id": "les-dessous-de-l-accord-commercial-historique-signe-entre-l-",
+    "titre": "Les dessous de l'accord commercial «historique» signé entre l'Union européenne et l'Inde",
+    "domaine": "economie-entreprises",
+    "score": 68.0,
     "medias": [
-     "Al Jazeera",
-     "Buenos Aires Times",
-     "Financial Times",
-     "Straits Times"
+     "France 24",
+     "France Info",
+     "La Libre",
+     "Le Monde",
+     "RFI",
+     "RTBF"
     ],
     "liens": [
      {
-      "source": "Al Jazeera",
-      "url": "https://www.aljazeera.com/news/2026/12/17/argentina-suspends-2027-primaries-boosting-mileis-reelection-prospects?traffic_source=rss",
-      "titre": "Argentina suspends 2027 primaries, boosting Milei’s re-election prospects"
-     },
-     {
-      "source": "Straits Times",
-      "url": "https://www.straitstimes.com/world/argentinas-congress-scraps-presidential-primaries-in-win-for-milei",
-      "titre": "Argentina's Congress scraps presidential primaries in win for Milei"
-     },
-     {
-      "source": "Financial Times",
-      "url": "https://www.ft.com/content/e8ebf4a9-e296-4b8d-a351-bdad5a1823ec?syn-25a6b1a6=1",
-      "titre": "Argentina cancels 2027 primary elections in boost to Milei"
+      "source": "Le Monde",
+      "url": "https://www.lemonde.fr/international/article/2026/12/16/l-union-europeenne-celebre-son-accord-du-siecle-avec-l-inde_6822252_3210.html",
+      "titre": "L’Union européenne célèbre son « accord du siècle » avec l’Inde"
      }
     ],
     "extraits": [
-     "Critics say the suspension could help Milei by shielding him from early backlash ahead of the October general election.",
-     "BUENOS AIRES, Dec 16 - Argentina's lower house of Congress on Wednesday approved a bill suspending the country's primary elections in a victory for President Javier Milei that analysts say could bolster his 2027 reelecti",
-     "Congress suspends contest as free-market leader seeks to avoid market turmoil ahead of October’s presidential vote"
+     "Après vingt ans d’âpres négociations, la Commission européenne a paraphé, mercredi 16 décembre, le premier traité de libre-échange avec le gouvernement indien, en présence du premier ministre indien, Narendra Modi.",
+     "La publication de la liste des pays où l’UE continuera d’envoyer des déchets métalliques a été retardée de plusieurs semaines, ayant suscité de nombreuses discussions à Bruxelles ; elle se heurtait en particulier à une l"
     ],
-    "contexte": "Le 16 décembre 2026, la chambre basse du Congrès argentin a approuvé par 139 voix contre 113 un texte suspendant les primaires présidentielles, une victoire pour Javier Milei selon le Straits Times.",
-    "recent": "2026-12-17T02:38:57+00:00",
-    "date": "2026-12-17",
+    "contexte": "La Commission européenne a paraphé le mercredi 16 décembre le premier traité de libre-échange avec l'Inde, après vingt ans de négociations, en présence du premier ministre indien Narendra Modi.",
+    "recent": "2026-12-16T22:28:47+00:00",
+    "date": "2026-12-16",
     "couverture": {
      "etat": "non",
-     "raison": "stock"
+     "raison": "fait"
     },
-    "note": 3,
-    "image": "https://images.ft.com/v3/image/raw/https%3A%2F%2Fd1e00ek4ebabms.cloudfront.net%2Fproduction%2Fba674637-367f-4113-a500-b679888c4072.jpg?source=next-home-page&dpr=2&width=580&fit=scale-down",
-    "image_source": "Financial Times",
-    "importance": "normale",
+    "note": 4,
+    "image": "https://img.lemde.fr/2026/12/16/0/0/6686/3343/644/322/60/0/373ad8b_ftp-1-7s8p8czg9csl-afp-e2pl99k.jpg",
+    "image_source": "Le Monde",
+    "importance": "haute",
     "une": false,
-    "titre_fr": "Le Congrès argentin supprime les primaires présidentielles, une victoire pour Milei",
-    "en_clair": "Le Congrès argentin a approuvé la suspension des primaires présidentielles de 2027. Cette décision pourrait renforcer les chances de réélection du président Milei en le protégeant d'un mécontentement précoce.",
-    "titre_court": "L'Argentine supprime ses primaires présidentielles",
-    "matiere_modele": "politique-institutions",
-    "coherence": "fc2b1dd88c34",
-    "climat_ia": true,
-    "climat": {
-     "sens": "on",
-     "facteur": "avis du modèle",
-     "force": 2,
-     "importance": 16
-    },
+    "titre_fr": "L'Union européenne signe un accord commercial avec l'Inde après vingt ans de négociations",
+    "en_clair": "La Commission européenne a signé un traité de libre-échange avec l'Inde, en présence de Narendra Modi. Cet accord conclut vingt ans de négociations.",
+    "titre_court": "L'UE signe un accord commercial avec l'Inde",
+    "matiere_modele": "international",
+    "coherence": "af053b57e0ed",
+    "doublon_de": "l-ue-et-l-inde-signent-un-accord-commercial-creant-la-plus-g",
     "theme_v": 3,
-    "theme": "",
+    "theme": "Asie",
     "theme_origine": "modele"
    },
    {
-    "id": "israel-approves-advancement-of-new-settlement-plans-in-occup",
-    "titre": "Israel Approves Advancement Of New Settlement Plans In Occupied West Bank",
+    "id": "au-g20-donald-trump-impose-ses-termes-dans-l-ombre-de-vladim",
+    "titre": "Au G20, Donald Trump impose ses termes dans l’ombre de Vladimir Poutine",
     "domaine": "international",
-    "score": 66.3,
+    "score": 68.0,
     "medias": [
-     "Haaretz",
-     "NDTV",
-     "Straits Times",
-     "The Globe and Mail",
-     "The Guardian"
+     "Le Monde",
+     "Libération",
+     "The Economist"
     ],
     "liens": [
      {
-      "source": "The Guardian",
-      "url": "https://www.theguardian.com/world/2026/dec/16/israel-settlement-expansion-west-bank-eisenkot-government",
-      "titre": "Israel approves new settlement expansion in occupied West Bank"
+      "source": "Le Monde",
+      "url": "https://www.lemonde.fr/international/article/2026/12/16/au-g20-de-miami-donald-trump-fait-etalage-de-sa-proximite-avec-vladimir-poutine_6822135_3210.html",
+      "titre": "Au G20 de Miami, Donald Trump fait étalage de sa proximité avec Vladimir Poutine, au grand dam des Européens"
      },
      {
-      "source": "Straits Times",
-      "url": "https://www.straitstimes.com/world/middle-east/israel-approves-the-advancement-of-new-settlement-plans-in-occupied-west-bank",
-      "titre": "Israel approves the advancement of new settlement plans in occupied West Bank"
+      "source": "Libération",
+      "url": "https://www.liberation.fr/international/amerique/au-g20-donald-trump-impose-ses-termes-dans-lombre-de-vladimir-poutine-20261216_2ZMYI7S5E5G33J7G6P73AJLY7A/",
+      "titre": "Au G20, Donald Trump impose ses termes dans l’ombre de Vladimir Poutine"
      },
      {
-      "source": "NDTV (Inde)",
-      "url": "https://www.ndtv.com/world-news/israel-approves-advancement-of-new-settlement-plans-in-occupied-west-bank-12475301#publisher=newsstand",
-      "titre": "Israel Approves Advancement Of New Settlement Plans In Occupied West Bank"
+      "source": "Libération",
+      "url": "https://www.liberation.fr/international/amerique/a-miami-donald-trump-organise-un-g20-a-son-image-20261214_5NVL3TGDYZHAXBJGC6PIIQ4NLM/",
+      "titre": "A Miami, Donald Trump organise un G20 à son image"
      }
     ],
     "extraits": [
-     "Eisenkot administration welcomes plan for construction of thousands of homes as council grants official status to three ‘outposts’ Israel has approved the construction of thousands of homes in the occupied West Bank and",
-     "The move is likely to spark global ire at Israel's new government.",
-     "UN bodies, Palestinians and most countries view the settlements as illegal under international conventions - a stance disputed by Israel - and a primary obstacle to peace."
+     "Après avoir offert une tribune au chef du Kremlin lors du rendez-vous des puissances économiques, le président américain a clôturé « son » sommet, mardi, en accusant le président ukrainien, Volodymyr Zelensky, de faire o",
+     "Le sommet qui s’est tenu à Doral, en Floride, de lundi 14 à mardi 15 décembre, s’est conclu par une déclaration fade dans un style très trumpien. La guerre en Ukraine, pourtant au cœur du sommet, n’y est même pas évoquée",
+     "Le président des Etats-Unis accueille les dirigeants des principales économies mondiales à grand renfort de faste, faute d’annonces concrètes. Pendant ce temps, l’intervention de Vladimir Poutine en visioconférence embar"
     ],
-    "contexte": "Selon The Guardian, le gouvernement israélien a approuvé la construction de milliers de logements dans les colonies de Cisjordanie occupée et le conseil a accordé un statut officiel à trois « avant-postes ».",
-    "recent": "2026-12-17T02:19:54+05:30",
+    "contexte": "",
+    "recent": "2026-12-16T06:22:46+00:00",
     "date": "2026-12-16",
     "couverture": {
      "etat": "non",
      "raison": "stock"
     },
     "note": 3,
-    "image": "https://i.guim.co.uk/img/media/55d911f9e8f2de2d60cd7a84dcc83535d444aea3/731_181_6439_5152/master/6439.jpg?width=140&quality=85&auto=format&fit=max&s=9b5328ded7b535b1025f3d36555db619",
-    "image_source": "The Guardian",
+    "image": "https://img.lemde.fr/2026/12/14/219/0/5616/2808/644/322/60/0/365f9a5_ftp-1-t1rilmbg1l2r-2dea5a1875254e1c97bb9a4ba8716674-1-bbd23ac51cab4ecc90db2389e5b24e05.jpg",
+    "image_source": "Le Monde",
+    "theme": "Trump et États-Unis",
+    "theme_origine": "modele",
+    "theme_v": 3,
     "importance": "normale",
     "une": false,
-    "titre_fr": "Israël approuve de nouveaux plans de colonisation en Cisjordanie occupée",
-    "en_clair": "Israël a approuvé la construction de milliers de logements dans des colonies en Cisjordanie occupée. Cette décision risque de provoquer des tensions internationales, les colonies étant considérées comme illégales par l'ONU.",
-    "titre_court": "Israël approuve des colonies en Cisjordanie",
+    "titre_fr": "Au G20, Donald Trump impose ses termes aux côtés de Vladimir Poutine",
+    "en_clair": "Lors du sommet du G20 à Miami, Donald Trump a mis en avant sa proximité avec Vladimir Poutine, au détriment des Européens. La déclaration finale a éludé la guerre en Ukraine, montrant l'influence du président américain sur l'agenda.",
+    "titre_court": "Trump impose ses termes au G20 avec Poutine",
     "matiere_modele": "international",
-    "coherence": "cf38275a00fb",
+    "coherence": "6af9fac0980c",
     "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
      "force": 2,
-     "importance": 20
+     "importance": 12
+    }
+   },
+   {
+    "id": "xi-says-trump-told-him-us-could-export-more-computing-chips-",
+    "titre": "Xi says Trump told him US could export more computing chips to China",
+    "domaine": "international",
+    "score": 66.7,
+    "medias": [
+     "Ars Technica",
+     "Japan Times",
+     "Korea Times",
+     "The Hindu"
+    ],
+    "liens": [
+     {
+      "source": "Japan Times",
+      "url": "https://www.japantimes.co.jp/news/2026/12/17/world/politics/china-trump-chips-xi-dinner/",
+      "titre": "China says Trump vowed to ‘cooperate’ on chips at dinner with Xi"
+     },
+     {
+      "source": "The Hindu",
+      "url": "https://www.thehindu.com/news/international/china-us-agree-to-cooperate-on-chips-in-xi-trump-talks/article71824229.ece",
+      "titre": "China, U.S. agree to cooperate on chips in Xi-Trump talks"
+     },
+     {
+      "source": "Ars Technica",
+      "url": "https://arstechnica.com/tech-policy/2026/12/china-says-donald-trump-and-xi-jinping-agreed-to-cooperate-on-chips/",
+      "titre": "China says Donald Trump and Xi Jinping agreed to \"cooperate\" on chips"
+     }
+    ],
+    "extraits": [
+     "Vows of cooperation between U.S. President Donald Trump and Chinese leader Xi Jinping contrast Congress working to tighten export restrictions.",
+     "The two countries should respect each other’s core interests and major concerns, and “remain committed to their constructive relationship of strategic stability”, Xinhua quoted Chinese President Xi Jinping as saying",
+     "US president offered to export more semiconductors despite scrutiny over Nvidia scandal."
+    ],
+    "contexte": "",
+    "recent": "2026-12-17T05:57:03+00:00",
+    "date": "2026-12-17",
+    "couverture": {
+     "etat": "non",
+     "raison": "stock"
+    },
+    "note": 3,
+    "image": "https://www.japantimes.co.jp/japantimes/uploads/images/2026/12/17/thumbs/400x400/579582.jpg",
+    "image_source": "Japan Times",
+    "titre_fr": "Xi Jinping affirme que Trump a promis d'exporter plus de puces vers la Chine",
+    "theme": "Trump et États-Unis",
+    "theme_origine": "modele",
+    "theme_v": 3,
+    "importance": "normale",
+    "une": false,
+    "en_clair": "Le président chinois Xi Jinping a déclaré que Donald Trump lui avait proposé d'exporter davantage de semi-conducteurs vers la Chine. Cette promesse contraste avec les efforts du Congrès américain pour restreindre ces exportations.",
+    "titre_court": "Trump promet plus de puces à la Chine",
+    "matiere_modele": "international",
+    "coherence": "84b510a46932",
+    "climat_ia": true,
+    "climat": {
+     "sens": "on",
+     "facteur": "avis du modèle",
+     "force": 1,
+     "importance": 16
+    }
+   },
+   {
+    "id": "cuba-pardons-709-prisoners-amid-mounting-us-pressure",
+    "titre": "Cuba pardons 709 prisoners amid mounting US pressure",
+    "domaine": "international",
+    "score": 66.7,
+    "medias": [
+     "Deutsche Welle",
+     "El País",
+     "Financial Times",
+     "NPR"
+    ],
+    "liens": [
+     {
+      "source": "NPR",
+      "url": "https://www.npr.org/2026/12/16/nx-s1-6081167/cuba-frees-700-prisoners-as-trump-turns-up-pressure",
+      "titre": "Cuba frees 700 prisoners as Trump turns up pressure"
+     }
+    ],
+    "extraits": [
+     "Cuba has pardoned over 700 prisoners, including political detainees, in a major government clemency move amid increasing US political pressure and military threats"
+    ],
+    "contexte": "Cuba a gracié plus de 700 prisonniers, dont des détenus politiques, selon NPR et El País.",
+    "recent": "2026-12-17T05:00:17+00:00",
+    "date": "2026-12-17",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait"
+    },
+    "note": 4,
+    "importance": "haute",
+    "une": false,
+    "titre_fr": "Cuba gracie 709 prisonniers sous la pression des États-Unis",
+    "en_clair": "Cuba a gracié plus de 700 prisonniers, dont des détenus politiques. Cette décision intervient alors que la pression politique et les menaces militaires américaines s'intensifient.",
+    "titre_court": "Cuba gracie 709 prisonniers sous pression",
+    "matiere_modele": "international",
+    "coherence": "b08a7c9d1c3d",
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "force": 2,
+     "importance": 16
+    },
+    "theme_v": 3,
+    "theme": "Trump et États-Unis",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "scotus-takes-up-trump-s-bid-to-overturn-e-jean-carroll-defam",
+    "titre": "SCOTUS takes up Trump's bid to overturn E. Jean Carroll defamation judgment",
+    "domaine": "politique-institutions",
+    "score": 66.7,
+    "medias": [
+     "Axios",
+     "BBC",
+     "Deutsche Welle",
+     "The Globe and Mail"
+    ],
+    "liens": [
+     {
+      "source": "BBC World",
+      "url": "https://www.bbc.co.uk/news/articles/c52e8997z3zwo?at_medium=RSS&at_campaign=rss",
+      "titre": "US Supreme Court to review E Jean Carroll judgement against Trump"
+     },
+     {
+      "source": "Deutsche Welle",
+      "url": "https://www.dw.com/en/us-supreme-court-to-hear-trump-appeal-in-e-jean-carroll-case/a-80245201?maca=en-rss-en-all-1573-rdf",
+      "titre": "US Supreme Court to hear Trump appeal in E. Jean Carroll case"
+     },
+     {
+      "source": "Axios",
+      "url": "https://www.axios.com/2026/12/16/supreme-court-trump-e-jean-carroll-appeal",
+      "titre": "SCOTUS takes up Trump's bid to overturn E. Jean Carroll defamation judgment"
+     }
+    ],
+    "extraits": [
+     "The US president was ordered in 2024 to pay $83m (£66m) to writer E Jean Carroll for defaming her.",
+     "The US president was ordered to pay $83 million in damages for defaming the writer by denying her claim that he had sexually assaulted her.",
+     "The Supreme Court will hear the Justice Department's appeal in President Trump's bid to overturn the $83.3 million defamation judgment he was ordered to pay to writer E. Jean Carroll. Why it matters: The decision could l"
+    ],
+    "contexte": "",
+    "recent": "2026-12-16T21:50:42+00:00",
+    "date": "2026-12-16",
+    "couverture": {
+     "etat": "non",
+     "raison": "stock"
+    },
+    "note": 2,
+    "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/6f3c/live/131b85e0-f965-11f1-86f1-6bc2a33d8627.jpg",
+    "image_source": "BBC World",
+    "titre_fr": "La Cour suprême examine la demande de Trump d'annuler le jugement pour diffamation d'E. Jean Carroll",
+    "theme": "Trump et États-Unis",
+    "theme_origine": "modele",
+    "theme_v": 3,
+    "importance": "normale",
+    "une": false,
+    "coherence": "fea8e7f4250e",
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "force": 2,
+     "importance": 16
+    }
+   },
+   {
+    "id": "israel-pm-condemns-racist-attacks-on-arabs-at-anti-governmen",
+    "titre": "Israel PM condemns 'racist' attacks on Arabs at anti-government protest",
+    "domaine": "international",
+    "score": 66.3,
+    "medias": [
+     "Al Jazeera",
+     "BBC",
+     "Hindustan Times",
+     "New York Times",
+     "Rappler",
+     "Straits Times",
+     "The Globe and Mail",
+     "The Hindu"
+    ],
+    "liens": [
+     {
+      "source": "BBC World",
+      "url": "https://www.bbc.co.uk/news/articles/ckj05l606jggo?at_medium=RSS&at_campaign=rss",
+      "titre": "Israel PM condemns 'racist' attacks on Arabs at anti-government protest"
+     },
+     {
+      "source": "New York Times",
+      "url": "https://www.nytimes.com/2026/12/16/world/middleeast/eisenkot-israel-anti-arab-protests.html",
+      "titre": "Eisenkot Condemns Attacks on Arabs in Anti-Government Protests in Israel"
+     }
+    ],
+    "extraits": [
+     "Gadi Eisenkot says demonstrators in Jerusalem crossed a \"red line\" by attacking passers-by and motorists.",
+     "Prime Minister Gadi Eisenkot blamed the Tuesday violence in Jerusalem on “poisonous incitement.” His predecessor, Benjamin Netanyahu, has spent weeks demonizing Arab-led parties."
+    ],
+    "contexte": "Le Premier ministre israélien Gadi Eisenkot a condamné des attaques « racistes » contre des Arabes lors de manifestations anti-gouvernementales à Jérusalem.",
+    "recent": "2026-12-17T04:17:18+00:00",
+    "date": "2026-12-17",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait"
+    },
+    "note": 4,
+    "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/fdbd/live/945e3830-f962-11f1-8195-9b194497d3ab.jpg",
+    "image_source": "BBC World",
+    "importance": "haute",
+    "une": false,
+    "titre_fr": "Le Premier ministre israélien condamne des attaques racistes contre des Arabes",
+    "en_clair": "Le Premier ministre israélien Gadi Eisenkot a dénoncé des violences racistes contre des Arabes lors d'une manifestation antigouvernementale à Jérusalem. Il a imputé ces actes à une « incitation empoisonnée », pointant du doigt son prédécesseur.",
+    "titre_court": "Israël condamne des attaques racistes contre des Arabes",
+    "matiere_modele": "international",
+    "coherence": "77258f44bad0",
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "force": 2,
+     "importance": 32
     },
     "theme_v": 3,
     "theme": "Proche-Orient",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "ici-tout-commence-ce-qui-vous-attend-dans-l-episode-1591-du-",
+    "titre": "Ici tout commence : ce qui vous attend dans l'épisode 1591 du jeudi 17 décembre 2026 [SPOILERS]",
+    "domaine": "culture-divertissement",
+    "score": 65.8,
+    "medias": [
+     "Allociné",
+     "France Culture"
+    ],
+    "liens": [
+     {
+      "source": "Allociné",
+      "url": "https://www.allocine.fr/article/fichearticle_gen_carticle=1000236709.html",
+      "titre": "Ici tout commence : ce qui vous attend dans l'épisode 1591 du jeudi 17 décembre 2026 [SPOILERS]"
+     }
+    ],
+    "extraits": [
+     "Dans le prochain épisode de \"Demain nous appartient\"... Au tribunal, Florent provoque Gabriel, qui tombe dans le piège. L'emménagement de Bruno chez Soizic réserve quelques surprises. Michèle détourne Nordine de ses plan",
+     "Dans le prochain épisode d'\"Ici tout commence\"... Pour Bianca, les efforts commencent à payer. Avec la sollicitude de Gaspard et Zoé, Coline se met des œillères. Derrière les fourneaux, Ferdinand découvre enfin sa vraie",
+     "Dans les prochains épisodes de \"Un Si Grand Soleil\"... La police enquête sur le cambriolage du Midi Libre. Marc est convaincu que Vernet est derrière tout ça."
+    ],
+    "contexte": "",
+    "recent": "2026-12-17T06:00:00+00:00",
+    "date": "2026-12-17",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait"
+    },
+    "note": 1,
+    "image": "https://fr.web.img6.acsta.net/img/3c/8d/3c8dbce276ec4e22a61d503c0b6801d6.png",
+    "image_source": "Allociné",
+    "importance": "normale",
+    "une": false,
+    "domaine_revu": true,
+    "coherence": "d894c76c088e",
+    "en_clair": "Dans le prochain épisode de \"Demain nous appartient\"... Au tribunal, Florent provoque Gabriel, qui tombe dans le piège. L'emménagement de Bruno chez Soizic réserve quelques surprises.",
+    "resume_source": true,
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "force": 1,
+     "importance": 8
+    },
+    "theme_v": 3,
+    "theme": "Télévision",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "mariages-le-parlement-s-apprete-a-mettre-fin-au-devoir-conju",
+    "titre": "Mariages: le Parlement s'apprête à mettre fin au \"devoir conjugal\"",
+    "domaine": "politique-institutions",
+    "score": 65.8,
+    "medias": [
+     "BFM TV",
+     "Vie-publique"
+    ],
+    "liens": [
+     {
+      "source": "BFM TV",
+      "url": "https://www.bfmtv.com/replay-emissions/bfm-premiere/video-mariages-le-parlement-s-apprete-a-mettre-fin-au-devoir-conjugal_VN-202612170107.html",
+      "titre": "Mariages: le Parlement s'apprête à mettre fin au \"devoir conjugal\""
+     },
+     {
+      "source": "Vie-publique",
+      "url": "https://www.vie-publique.fr/loi/301841-proposition-de-loi-visant-mettre-fin-au-devoir-conjugal?egn-publisher=dila_vp&egn-name=informer_rss_lois",
+      "titre": "Proposition de loi visant à mettre fin au devoir conjugal"
+     }
+    ],
+    "extraits": [
+     "Le Parlement s'apprête ce jeudi à mettre fin au \"devoir conjugal\", en inscrivant dans le code civil que le mariage n'implique aucune obligation d'avoir des relations sexuelles, près de deux ans après une condamnation de",
+     "La proposition de loi modifie le code civil en précisant que la communauté de vie entre époux n'impose pas d'avoir des relations sexuelles."
+    ],
+    "contexte": "Le Parlement s'apprête à mettre fin au « devoir conjugal » en inscrivant dans le code civil que le mariage n'implique aucune obligation d'avoir des relations sexuelles.",
+    "recent": "2026-12-17T05:50:39+00:00",
+    "date": "2026-12-17",
+    "couverture": {
+     "etat": "non",
+     "raison": "stock"
+    },
+    "note": 3,
+    "image": "https://io-fsly-bfmtv.cdn.nextradiotv.com/6s6v5RafoTOrBIdXxicA1Ak85zs=/0x0:1280x720/800x0/images/Mariages-le-Parlement-s-apprete-a-mettre-fin-au-devoir-conjugal-2403110.jpg",
+    "image_source": "BFM TV",
+    "importance": "normale",
+    "une": false,
+    "titre_fr": "Le Parlement s'apprête à supprimer le devoir conjugal du code civil",
+    "en_clair": "Le Parlement doit examiner une proposition de loi supprimant le devoir conjugal. Le texte précise que la communauté de vie entre époux n'impose pas de relations sexuelles.",
+    "titre_court": "Le Parlement va supprimer le devoir conjugal",
+    "matiere_modele": "politique-institutions",
+    "coherence": "60fdab18e752",
+    "climat_ia": true,
+    "climat": {
+     "sens": "on",
+     "facteur": "avis du modèle",
+     "force": 1,
+     "importance": 8
+    },
+    "theme_v": 3,
+    "theme": "",
     "theme_origine": "modele"
    },
    {
@@ -1902,7 +2388,7 @@
     ],
     "extraits": [
      "The Miipʉvʉch i shrew, previously unknown to biology, has been hiding out in the mountains of Colorado",
-     "Article URL: https://www.colorado.edu/today/2026/12/15/cu-scientists-discover-first-new-land-mammal-us-8-decades Comments URL: https://news.ycombinator.com/item?id=50927987 Points: 55 # Comments: 4"
+     "Article URL: https://www.colorado.edu/today/2026/12/15/cu-scientists-discover-first-new-land-mammal-us-8-decades Comments URL: https://news.ycombinator.com/item?id=50927987 Points: 63 # Comments: 6"
     ],
     "contexte": "",
     "recent": "2026-12-16T23:45:36+00:00",
@@ -1912,25 +2398,25 @@
      "raison": "fait"
     },
     "note": 1,
+    "titre_fr": "Découverte d'une nouvelle musaraigne, premier mammifère terrestre américain en 80 ans",
+    "titre_court": "Nouveau mammifère terrestre découvert aux États-Unis",
+    "en_clair": "Des scientifiques ont découvert une nouvelle espèce de musaraigne dans les montagnes du Colorado. Il s'agit du premier mammifère terrestre identifié aux États-Unis depuis huit décennies.",
+    "matiere_modele": "sciences-environnement",
+    "theme_origine": "modele",
+    "theme": "",
+    "theme_v": 3,
+    "image": "https://static.scientificamerican.com/dam/asset/46e4e881-a1ff-42a3-b5db-6261d92633d1/Screenshot-2026-12-16-at-7-55-28-AM.png?m=1797433846.106&w=1200",
+    "image_source": "Scientific American",
     "importance": "normale",
     "une": false,
-    "titre_fr": "Découverte d'une nouvelle musaraigne, premier mammifère terrestre américain en 80 ans",
-    "en_clair": "Des scientifiques ont découvert une nouvelle espèce de musaraigne dans les montagnes du Colorado. Il s'agit du premier mammifère terrestre identifié aux États-Unis depuis huit décennies.",
-    "titre_court": "Nouveau mammifère terrestre découvert aux États-Unis",
-    "matiere_modele": "sciences-environnement",
     "coherence": "8beb723a94a7",
     "climat_ia": true,
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
-     "force": 1,
+     "force": 2,
      "importance": 8
-    },
-    "theme_v": 3,
-    "theme": "",
-    "theme_origine": "modele",
-    "image": "https://static.scientificamerican.com/dam/asset/46e4e881-a1ff-42a3-b5db-6261d92633d1/Screenshot-2026-12-16-at-7-55-28-AM.png?m=1797433846.106&w=1200",
-    "image_source": "Scientific American"
+    }
    },
    {
     "id": "study-reveals-widespread-microbial-carbon-limitation-in-nort",
@@ -1962,23 +2448,23 @@
     "note": 1,
     "image": "https://scx1.b-cdn.net/csz/news/tmb/2025/china-dryland.jpg",
     "image_source": "Phys.org",
+    "titre_fr": "Une étude révèle une limitation généralisée du carbone pour les microbes dans les terres arides du nord-ouest de la Chine",
+    "theme": "",
+    "theme_origine": "modele",
+    "theme_v": 3,
     "importance": "normale",
     "une": false,
-    "titre_fr": "Une étude révèle une limitation microbienne en carbone dans les terres arides du nord-ouest de la Chine",
-    "en_clair": "Des scientifiques ont constaté que les communautés microbiennes des terres arides peu productives du nord-ouest de la Chine sont largement limitées par l'apport en carbone. L'azote et le phosphore complètent ce diagnostic de limitation.",
-    "titre_court": "Le carbone limite les microbes des terres arides chinoises",
+    "en_clair": "Une étude révèle que les communautés microbiennes des terres arides du nord-ouest de la Chine sont largement limitées par l'approvisionnement en carbone.",
+    "titre_court": "Microbes limités en carbone dans les terres arides chinoises",
     "matiere_modele": "sciences-environnement",
-    "coherence": "599f0c209058",
+    "coherence": "918891a07ca7",
     "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
      "force": 1,
      "importance": 8
-    },
-    "theme_v": 3,
-    "theme": "",
-    "theme_origine": "modele"
+    }
    },
    {
     "id": "spacex-s-tennessee-data-center-emits-far-more-pollutants-tha",
@@ -2015,12 +2501,15 @@
     "note": 2,
     "image": "https://gizmodo.com/app/uploads/2026/05/Colossus-2-1280x853.jpg",
     "image_source": "Gizmodo",
+    "titre_fr": "Le centre de données de SpaceX dans le Tennessee émet plus de polluants que déclaré",
+    "titre_court": "SpaceX émet plus de polluants que déclaré",
+    "en_clair": "Des relevés satellites montrent que le centre de données de SpaceX dans le Tennessee émet bien plus de polluants que ce qui a été rapporté. L'une de ses turbines a dépassé les limites de pollution à l'oxyde d'azote pendant au moins six jours.",
+    "matiere_modele": "sciences-environnement",
+    "theme_origine": "modele",
+    "theme": "",
+    "theme_v": 3,
     "importance": "normale",
     "une": false,
-    "titre_fr": "Le centre de données de SpaceX dans le Tennessee émet plus de polluants que déclaré",
-    "en_clair": "Des relevés satellites montrent que le centre de données de SpaceX dans le Tennessee émet bien plus de polluants que ce qui a été rapporté. L'une de ses turbines a dépassé les limites de pollution à l'oxyde d'azote pendant au moins six jours.",
-    "titre_court": "SpaceX émet plus de polluants que déclaré",
-    "matiere_modele": "sciences-environnement",
     "coherence": "77b1f589ad45",
     "climat_ia": true,
     "climat": {
@@ -2028,10 +2517,53 @@
      "facteur": "avis du modèle",
      "force": 2,
      "importance": 8
+    }
+   },
+   {
+    "id": "proces-bollore-derriere-les-affaires-la-grande-razzia-du-mil",
+    "titre": "Procès Bolloré : derrière les affaires, la grande razzia du milliardaire sur les ports africains",
+    "domaine": "politique-institutions",
+    "score": 65.8,
+    "medias": [
+     "Arrêt sur images",
+     "Jeune Afrique"
+    ],
+    "liens": [
+     {
+      "source": "Jeune Afrique",
+      "url": "https://www.jeuneafrique.com/1871516/politique/proces-bollore-derriere-les-affaires-la-grande-razzia-du-milliardaire-sur-les-ports-africains/",
+      "titre": "Procès Bolloré : derrière les affaires, la grande razzia du milliardaire sur les ports africains"
+     },
+     {
+      "source": "Arrêt sur images",
+      "url": "https://www.arretsurimages.net/emissions/le-7-8-la-matinale-dasi/7-8-9-decembre-bollore-en-afrique-derriere-la-gifle",
+      "titre": "Le 7/8 du 9 décembre. Bolloré en Afrique : derrière la gifle..."
+     }
+    ],
+    "extraits": [
+     "Le procès de Vincent Bolloré et ses ex-collaborateurs Gilles Alix et Jean-Philippe Dorent touche à sa fin alors que le parquet a requis contre le milliardaire quatre ans de prison avec sursis et cinq ans d’interdiction d"
+    ],
+    "contexte": "Le procès de Vincent Bolloré et de ses ex-collaborateurs Gilles Alix et Jean-Philippe Dorent touche à sa fin. Le parquet a requis contre le milliardaire quatre ans de prison avec sursis et cinq ans d'inéligibilité.",
+    "recent": "2026-12-16T19:53:00+00:00",
+    "date": "2026-12-16",
+    "couverture": {
+     "etat": "non",
+     "raison": "stock"
     },
+    "note": 3,
+    "importance": "normale",
+    "une": false,
+    "titre_fr": "Au procès Bolloré, le parquet requiert quatre ans de prison avec sursis",
+    "en_clair": "Le procès de Vincent Bolloré et de deux ex-collaborateurs touche à sa fin. Le parquet a requis quatre ans de prison avec sursis et cinq ans d'interdiction contre le milliardaire.",
+    "titre_court": "Procès Bolloré : quatre ans avec sursis requis",
+    "matiere_modele": "economie-entreprises",
+    "coherence": "785e286ac91c",
+    "doublon_de": "quatre-ans-de-prison-requis-contre-vincent-bollore-pour-des-",
     "theme_v": 3,
-    "theme": "",
-    "theme_origine": "modele"
+    "theme": "Affaire libyenne",
+    "theme_origine": "modele",
+    "image": "https://prod.cdn-medias.jeuneafrique.com/cdn-cgi/image/q=auto,f=auto,metadata=none,width=1280,height=720,fit=cover/https://prod.cdn-medias.jeuneafrique.com/medias/2026/12/16/jad20261216-proces-bollore.jpg",
+    "image_source": "Jeune Afrique"
    },
    {
     "id": "redis-confirms-breach-8-4-mb-of-backups-from-26-customer-dat",
@@ -2051,7 +2583,7 @@
     ],
     "extraits": [
      "The internet has never been busier, but at the same time it feels awfully lonely out there. That might be because bots now outnumber humans for the first time. That’s the headline finding from the latest yearly review pu",
-     "Article URL: https://redis.io/blog/security-incident-redis-development-systems-122026/ Comments URL: https://news.ycombinator.com/item?id=50923985 Points: 298 # Comments: 79"
+     "Article URL: https://redis.io/blog/security-incident-redis-development-systems-122026/ Comments URL: https://news.ycombinator.com/item?id=50923985 Points: 317 # Comments: 83"
     ],
     "contexte": "",
     "recent": "2026-12-16T18:45:47+00:00",
@@ -2061,193 +2593,65 @@
      "raison": "fait"
     },
     "note": 2,
+    "titre_fr": "Redis, un logiciel de base de données, confirme une fuite de 8,4 Mo de sauvegardes de 26 bases clients",
+    "theme": "Cybersécurité",
+    "theme_origine": "modele",
+    "theme_v": 3,
+    "image": "https://cdn.sanity.io/images/sy1jschh/production/bda4a9c6461b0d88c3f1e02386debdc8627e0725-1200x628.png?w=1200&h=630&fit=crop",
+    "image_source": "Hacker News",
     "importance": "normale",
     "une": false,
-    "titre_fr": "Redis confirme une fuite de données touchant 26 bases clients",
-    "en_clair": "Redis a confirmé qu'une brèche a permis le vol de 8,4 Mo de sauvegardes provenant de 26 bases de données clients. Cet incident souligne les risques de sécurité auxquels sont exposées les entreprises technologiques.",
-    "titre_court": "Redis confirme une fuite de données",
+    "en_clair": "Redis, un logiciel de base de données, confirme qu'une fuite a permis de dérober 8,4 Mo de sauvegardes provenant de 26 bases de données clients.",
+    "titre_court": "Redis confirme une fuite de données de 26 bases clients",
     "matiere_modele": "tech-numerique",
-    "coherence": "ca804b8011bb",
+    "coherence": "d6851ab1a311",
     "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
      "force": 2,
      "importance": 8
-    },
-    "theme_v": 3,
-    "theme": "Cybersécurité",
-    "theme_origine": "modele",
-    "image": "https://cdn.sanity.io/images/sy1jschh/production/bda4a9c6461b0d88c3f1e02386debdc8627e0725-1200x628.png?w=1200&h=630&fit=crop",
-    "image_source": "Hacker News"
+    }
    },
    {
-    "id": "epargne-salariale-quelle-est-cette-proposition-de-loi-qui-pe",
-    "titre": "Épargne salariale : quelle est cette proposition de loi qui permettrait un déblocage exceptionnel jusqu’à 7500 euros ?",
-    "domaine": "politique-institutions",
-    "score": 65.5,
+    "id": "la-dominance-budgetaire-n-est-pas-une-option-l-avertissement",
+    "titre": "«La dominance budgétaire n’est pas une option» : l’avertissement du futur président de la Banque centrale européenne à la France",
+    "domaine": "economie-entreprises",
+    "score": 65.8,
     "medias": [
      "Le Figaro",
-     "Libération",
      "Vie-publique"
     ],
     "liens": [
      {
       "source": "Le Figaro",
-      "url": "https://www.lefigaro.fr/conjoncture/epargne-salariale-quelle-est-cette-proposition-de-loi-qui-permettrait-un-deblocage-exceptionnel-jusqu-a-7500-euros-20261216",
-      "titre": "Épargne salariale : quelle est cette proposition de loi qui permettrait un déblocage exceptionnel jusqu’à 7500 euros ?"
-     },
-     {
-      "source": "Libération",
-      "url": "https://www.liberation.fr/economie/conso/les-salaries-devraient-pouvoir-debloquer-jusqua-7-500-euros-de-leur-epargne-salariale-en-2027-20261216_EQFLJYQKM5ERXOHWWKCSSWIXFU/",
-      "titre": "Les salariés devraient pouvoir débloquer jusqu’à 7 500 euros de leur épargne salariale en 2027"
+      "url": "https://www.lefigaro.fr/conjoncture/la-dominance-budgetaire-n-est-pas-une-option-l-avertissement-du-futur-president-de-la-banque-centrale-europeenne-a-la-france-20261216",
+      "titre": "«La dominance budgétaire n’est pas une option» : l’avertissement du futur président de la Banque centrale européenne à la France"
      }
     ],
     "extraits": [
-     "Adoptée en deuxième lecture par l’Assemblée nationale le 15 décembre, la proposition de loi visant au renforcement de l’attractivité de l’épargne salariale et à la mise en œuvre d’une procédure de déblocage exceptionnell",
-     "La proposition de loi a été définitivement adoptée à l’Assemblée nationale mardi 15 décembre avant un ultime vote au Sénat jeudi. L’objectif est de faire de ces économies un levier de pouvoir d’achat."
+     "DÉCRYPTAGE - Auditionné par les députés européens, Pablo Hernandez de Cos a expliqué que la politique monétaire de la BCE ne pouvait pas être dictée par les intérêts des États les plus endettés."
     ],
-    "contexte": "La proposition de loi visant au renforcement de l'attractivité de l'épargne salariale et à la mise en œuvre d'une procédure de déblocage exceptionnelle a été adoptée en deuxième lecture par l'Assemblée nationale le 15 décembre 2026.",
-    "recent": "2026-12-16T17:52:17+01:00",
+    "contexte": "Pablo Hernandez de Cos, économiste espagnol, a été désigné par les dirigeants de l'UE pour remplacer Christine Lagarde à la présidence de la BCE à partir du 7 février.",
+    "recent": "2026-12-16T19:20:00+01:00",
     "date": "2026-12-16",
-    "couverture": {
-     "etat": "non",
-     "raison": "stock"
-    },
-    "note": 3,
-    "image": "https://i.f1g.fr/media/cms/3000x2143_crop/2026/12/16/990614a82d032bd992ed976ce0db742f33870a27b729cf29b004926928f24975.jpg",
-    "image_source": "Le Figaro",
-    "importance": "normale",
-    "une": false,
-    "titre_fr": "Épargne salariale : un déblocage exceptionnel jusqu'à 7 500 euros adopté",
-    "en_clair": "Une proposition de loi adoptée par l'Assemblée nationale permet aux salariés de débloquer jusqu'à 7 500 euros de leur épargne salariale en 2027. Cette mesure vise à soutenir le pouvoir d'achat des ménages.",
-    "titre_court": "Déblocage exceptionnel de l'épargne salariale adopté",
-    "matiere_modele": "economie-entreprises",
-    "coherence": "569181f958ed",
-    "climat_ia": true,
-    "climat": {
-     "sens": "on",
-     "facteur": "avis du modèle",
-     "force": 2,
-     "importance": 12
-    },
-    "theme_v": 3,
-    "theme": "",
-    "theme_origine": "modele"
-   },
-   {
-    "id": "canada-spy-chief-says-threats-rising-from-russia-iran-and-ch",
-    "titre": "Canada spy chief says threats rising from Russia, Iran and China, without naming India",
-    "domaine": "international",
-    "score": 64.2,
-    "medias": [
-     "Japan Times",
-     "Straits Times",
-     "The Hindu",
-     "Times of India"
-    ],
-    "liens": [
-     {
-      "source": "Japan Times",
-      "url": "https://www.japantimes.co.jp/news/2026/12/17/world/politics/canada-spy-russia-iran-china-india/",
-      "titre": "Canada spy chief says threats rising from Russia, Iran and China, without naming India"
-     },
-     {
-      "source": "Straits Times",
-      "url": "https://www.straitstimes.com/world/canada-spy-chief-says-threats-rising-from-russia-iran-and-china-does-not-list-india",
-      "titre": "Canada spy chief says threats rising from Russia, Iran and China; does not list India"
-     },
-     {
-      "source": "The Hindu",
-      "url": "https://www.thehindu.com/news/international/canada-spy-chief-says-threats-rising-from-russia-iran-and-china-does-not-list-india/article71824684.ece",
-      "titre": "Canada spy chief says threats rising from Russia, Iran and China; does not list India"
-     }
-    ],
-    "extraits": [
-     "Former Prime Minister Justin Trudeau alleged India was involved in assassinating a Canadian Sikh separatist in 2023.",
-     "OTTAWA, Dec 16 - The director of Canada's spy agency said on Wednesday that the country is facing increasing security threats from Russia, Iran and China, but he did not name India, which former Prime Minister Justin Tru",
-     "Dan Rogers, director of the Canadian Security Intelligence Service, in an ‌annual speech said while Canada has been less directly affected by hybrid ‌attacks ⁠Russia has conducted in Europe"
-    ],
-    "contexte": "",
-    "recent": "2026-12-17T10:09:00+09:00",
-    "date": "2026-12-17",
-    "couverture": {
-     "etat": "non",
-     "raison": "stock"
-    },
-    "note": 2,
-    "image": "https://www.japantimes.co.jp/japantimes/uploads/images/2026/12/17/thumbs/400x400/579592.jpg",
-    "image_source": "Japan Times",
-    "importance": "normale",
-    "une": false,
-    "titre_fr": "Le patron du renseignement canadien alerte sur les menaces russes, iraniennes et chinoises",
-    "en_clair": "Le directeur du renseignement canadien a déclaré que les menaces de la Russie, de l'Iran et de la Chine augmentent. Il n'a pas mentionné l'Inde, alors que l'ancien premier ministre Justin Trudeau avait accusé ce pays en 2023.",
-    "titre_court": "Le renseignement canadien alerte sur trois pays",
-    "matiere_modele": "international",
-    "coherence": "20552041e739",
-    "climat_ia": true,
-    "climat": {
-     "sens": "off",
-     "facteur": "avis du modèle",
-     "force": 2,
-     "importance": 16
-    },
-    "theme_v": 3,
-    "theme": "",
-    "theme_origine": "modele"
-   },
-   {
-    "id": "il-y-a-2-6-millions-d-annees-ils-depe-aient-un-elephant-gean",
-    "titre": "Il y a 2,6 millions d’années, ils dépeçaient un éléphant géant : les chercheurs ont reconstitué la plus ancienne scène de boucherie d’éléphant connue",
-    "domaine": "sciences-environnement",
-    "score": 63.3,
-    "medias": [
-     "Futura Sciences",
-     "Scientific American"
-    ],
-    "liens": [
-     {
-      "source": "Futura Sciences",
-      "url": "https://www.futura-sciences.com/sciences/actualites/prehistoire-il-y-26-millions-annees-ils-depecaient-elephant-geant-chercheurs-ont-reconstitue-plus-ancienne-scene-boucherie-elephant-connue-140192/#xtor%3DRSS-8",
-      "titre": "Il y a 2,6 millions d’années, ils dépeçaient un éléphant géant : les chercheurs ont reconstitué la plus ancienne scène de boucherie d’éléphant connue"
-     },
-     {
-      "source": "Scientific American",
-      "url": "https://www.scientificamerican.com/article/2-6-million-years-ago-ancient-humans-feasted-on-elephants/",
-      "titre": "2.6 million years ago, ancient humans feasted on elephants"
-     }
-    ],
-    "extraits": [
-     "Des outils en pierre, des os géants portant des traces de découpe… En Éthiopie, des chercheurs ont fait une découverte exceptionnelle qui révèle comment nos très lointains ancêtres exploitaient déjà les grands animaux, i",
-     "Stone tools and ancient elephant bones at a site in Ethiopia reveal evidence of butchery"
-    ],
-    "contexte": "",
-    "recent": "2026-12-15T12:38:22+01:00",
-    "date": "2026-12-15",
     "couverture": {
      "etat": "non",
      "raison": "fait"
     },
-    "note": 1,
-    "image": "https://cdn8.futura-sciences.com/buildsv6/images/wide1920/5/1/f/51f2a8869b_50264814_australopitheque-bipede.jpg",
-    "image_source": "Futura Sciences",
-    "importance": "normale",
-    "une": false,
-    "titre_fr": "Il y a 2,6 millions d'années, des humains dépeçaient un éléphant géant en Éthiopie",
-    "en_clair": "Des chercheurs ont retrouvé en Éthiopie des outils en pierre et des os d'éléphant portant des traces de découpe, vieux de 2,6 millions d'années. Cette découverte montre que nos lointains ancêtres exploitaient déjà de grands animaux.",
-    "titre_court": "Plus ancienne boucherie d'éléphant découverte",
-    "matiere_modele": "sciences-environnement",
-    "coherence": "4b46f67c1316",
-    "climat_ia": true,
-    "climat": {
-     "sens": "on",
-     "facteur": "avis du modèle",
-     "force": 1,
-     "importance": 8
-    },
+    "note": 4,
+    "image": "https://i.f1g.fr/media/cms/2850x1604_crop/2026/12/16/bf54e4e21ce1912a6dd6d62841b6405c6c38db3d8eaf5f3f2b0c64467c032f84.jpg",
+    "image_source": "Le Figaro",
+    "titre_fr": "Le futur président de la BCE avertit la France sur la dominance budgétaire",
+    "theme": "Budget de la France",
+    "theme_origine": "modele",
     "theme_v": 3,
-    "theme": "",
-    "theme_origine": "modele"
+    "incoherent": "Les articles proposés traitent de la nomination et de la confirmation de Pablo Hernandez de Cos à la tête de la BCE, et non de son avertissement à la France sur la dominance budgétaire.",
+    "importance": "haute",
+    "une": false,
+    "en_clair": "Auditionné par les députés européens, Pablo Hernandez de Cos a déclaré que la dominance budgétaire n'est pas une option. Il a expliqué que la politique monétaire de la BCE ne peut pas être dictée par les intérêts des États les plus endettés.",
+    "titre_court": "Le futur président de la BCE avertit la France",
+    "matiere_modele": "economie-entreprises"
    },
    {
     "id": "presidentielle-comment-la-droite-et-le-centre-se-sont-enlises",
@@ -2263,12 +2667,14 @@
      "date": "2026-12-02",
      "titre": "Présidentielle 2027 : la droite et le centre peuvent-ils s'unir ?"
     },
+    "titre_fr": "La droite et le centre se sont enlisés dans la campagne présidentielle française",
+    "titre_court": "Droite et centre enlisés dans présidentielle",
+    "en_clair": "La droite et le centre se sont enlisés dans la campagne pour l'élection présidentielle française.",
+    "matiere_modele": "politique-institutions",
+    "theme": "Présidentielle 2027",
+    "theme_origine": "modele",
     "importance": "normale",
     "une": false,
-    "titre_fr": "La droite et le centre se sont enlisés dans la campagne présidentielle française",
-    "en_clair": "La droite et le centre se sont enlisés dans la campagne pour l'élection présidentielle française.",
-    "titre_court": "Droite et centre enlisés dans présidentielle",
-    "matiere_modele": "politique-institutions",
     "coherence": "c9f631b2c109",
     "climat_ia": true,
     "climat": {
@@ -2276,10 +2682,7 @@
      "facteur": "avis du modèle",
      "force": 2,
      "importance": 0
-    },
-    "theme_v": 3,
-    "theme": "Présidentielle 2027",
-    "theme_origine": "modele"
+    }
    },
    {
     "id": "en-allemagne-l-extreme-droite-va-resilier-les-accords-sur-l-audiovisuel-public-d",
@@ -2295,12 +2698,14 @@
      "date": "2026-12-15",
      "titre": "Saxe-Anhalt : l'extrême droite peut-elle gouverner d'autres régions allemandes d'ici 2029 ?"
     },
+    "titre_fr": "En Allemagne, l'extrême droite va résilier les accords sur l'audiovisuel public en Saxe-Anhalt",
+    "titre_court": "L'extrême droite cible l'audiovisuel public en Saxe-Anhalt",
+    "en_clair": "En Allemagne, l'extrême droite va résilier les accords sur l'audiovisuel public dans le Land de Saxe-Anhalt. Cette décision concerne le cadre régional de l'audiovisuel public.",
+    "matiere_modele": "politique-institutions",
+    "theme": "Extrême droite en Europe",
+    "theme_origine": "modele",
     "importance": "normale",
     "une": false,
-    "titre_fr": "En Allemagne, l'extrême droite va résilier les accords sur l'audiovisuel public en Saxe-Anhalt",
-    "en_clair": "En Allemagne, l'extrême droite va résilier les accords sur l'audiovisuel public dans le Land de Saxe-Anhalt. Cette décision concerne le cadre régional de l'audiovisuel public.",
-    "titre_court": "L'extrême droite cible l'audiovisuel public en Saxe-Anhalt",
-    "matiere_modele": "politique-institutions",
     "coherence": "affc394eae6b",
     "climat_ia": true,
     "climat": {
@@ -2308,10 +2713,7 @@
      "facteur": "avis du modèle",
      "force": 2,
      "importance": 0
-    },
-    "theme_v": 3,
-    "theme": "Extrême droite en Europe",
-    "theme_origine": "modele"
+    }
    }
   ],
   "2026-12-16": [
@@ -2436,7 +2838,7 @@
    },
    {
     "id": "l-ue-et-l-inde-signent-un-accord-commercial-creant-la-plus-g",
-    "titre": "L'accord de libre-échange avec l’Inde : un instrument dans la lutte d’influence de l’Union européenne contre la Russie",
+    "titre": "Trump Talks Deals, PM Modi Seals Them: How 2026 Became India's Big Trade Year",
     "domaine": "economie-entreprises",
     "score": 93.0,
     "medias": [
@@ -2447,11 +2849,14 @@
      "Deutsche Welle",
      "Euractiv",
      "Euronews",
+     "Foreign Policy",
      "France 24",
      "France Info",
      "La Libre",
+     "Le Monde",
      "NDTV",
      "Politico Europe",
+     "RFI",
      "RTBF",
      "The Globe and Mail",
      "Times of India",
@@ -2480,7 +2885,7 @@
      "En déplacement officiel à Bruxelles pour deux jours dès ce mercredi 16 décembre, Narendra Modi a scellé un traité de libre-échange majeur, qualifié par l'Union européenne de plus important accord commercial jamais négoci"
     ],
     "contexte": "Le 16 décembre 2026, l'Union européenne et l'Inde ont signé un accord de libre-échange à Bruxelles, qualifié de 'plus important accord commercial' par l'UE et de 'mère de tous les accords' par Ursula von der Leyen.",
-    "recent": "2026-12-17T03:35:09+00:00",
+    "recent": "2026-12-17T11:22:31+05:30",
     "date": "2026-12-17",
     "couverture": {
      "etat": "file",
@@ -2492,16 +2897,16 @@
     "image_source": "France Info",
     "importance": "haute",
     "une": true,
-    "titre_fr": "L'Union européenne signe un accord de libre-échange avec l'Inde",
-    "en_clair": "L'Union européenne et l'Inde ont signé un accord de libre-échange. Il encadre les échanges entre environ deux milliards de personnes, soit près d'un quart du PIB mondial.",
+    "titre_fr": "L'Inde et l'Union européenne signent un accord de libre-échange après près de vingt ans de négociations",
+    "en_clair": "L'Inde et l'Union européenne ont conclu un accord de libre-échange en janvier, signé le 16 décembre. Cet accord pourrait faire de 2026 une grande année commerciale pour l'Inde.",
     "titre_court": "UE et Inde signent un accord commercial",
     "matiere_modele": "economie-entreprises",
-    "coherence": "a87df618dab5",
+    "coherence": "ef53a8ed47ba",
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
      "force": 3,
-     "importance": 68
+     "importance": 80
     },
     "theme_v": 3,
     "theme": "Asie",
@@ -2674,7 +3079,7 @@
      "Malgré la volonté de la famille Kolinka et l’appel à la « décence » d’Emmanuel Macron, le parti d’extrême droite affirme vouloir représenter ses électeurs lors de l’hommage national à cette figure de la mémoire de la Sho"
     ],
     "contexte": "",
-    "recent": "2026-12-17T03:47:25+00:00",
+    "recent": "2026-12-17T05:42:00+00:00",
     "date": "2026-12-17",
     "couverture": {
      "etat": "non",
@@ -2686,7 +3091,7 @@
     "importance": "haute",
     "une": false,
     "titre_fr": "Le RN maintient sa présence à l'hommage national à Ginette Kolinka",
-    "en_clair": "Le Rassemblement national refuse de renoncer à sa participation à l'hommage national à Ginette Kolinka, malgré l'opposition de la famille de l'ancienne déportée. Le parti d'extrême droite invoque sa légitimité républicaine pour justifier sa présence.",
+    "en_clair": "Les proches de l'ancienne déportée Ginette Kolinka ont accepté d'assister à la cérémonie d'hommage national présidée par Emmanuel Macron. Ils avaient menacé de boycotter l'événement si le Rassemblement national y était présent.",
     "titre_court": "Le RN maintient sa présence à l'hommage",
     "matiere_modele": "politique-institutions",
     "coherence": "3b06e7b714cf",
@@ -2756,7 +3161,7 @@
     "matiere_modele": "international",
     "coherence": "839e62bf150e",
     "climat": {
-     "sens": "on",
+     "sens": "off",
      "facteur": "avis du modèle",
      "force": 2,
      "importance": 32
@@ -3889,7 +4294,7 @@
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
-     "force": 2,
+     "force": 1,
      "importance": 8
     },
     "climat_ia": true
@@ -4145,7 +4550,8 @@
     "theme_v": 3,
     "theme": "Proche-Orient",
     "theme_origine": "modele",
-    "climat_ia": true
+    "climat_ia": true,
+    "doublon_de": "israel-pm-condemns-racist-attacks-on-arabs-at-anti-governmen"
    },
    {
     "id": "le-probleme-c-est-moi-zelensky-fait-une-proposition-pour-rep",
@@ -4261,7 +4667,7 @@
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
-     "force": 1,
+     "force": 2,
      "importance": 8
     },
     "theme_v": 3,
@@ -4371,7 +4777,7 @@
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
-     "force": 2,
+     "force": 1,
      "importance": 8
     },
     "theme_v": 3,
@@ -5265,7 +5671,7 @@
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
-     "force": 3,
+     "force": 2,
      "importance": 0
     },
     "climat_ia": true
@@ -5348,7 +5754,7 @@
     "titre_fr": "Au moins 14 morts dans des explosions d'usine en Serbie",
     "en_clair": "Des explosions dans une usine d'explosifs militaires près de Belgrade ont tué au moins 14 personnes. Les survivants risquent de se retrouver sans abri alors que l'hiver approche.",
     "matiere_modele": "international",
-    "coherence": "8def4b760299",
+    "coherence": "a5ebf19fb4d2",
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
@@ -5771,7 +6177,7 @@
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
-     "force": 2,
+     "force": 1,
      "importance": 52
     },
     "theme_v": 3,
@@ -6164,7 +6570,7 @@
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
-     "force": 2,
+     "force": 3,
      "importance": 12
     },
     "theme_v": 3,
@@ -6521,9 +6927,11 @@
      "Al Jazeera",
      "BBC",
      "BFM TV",
+     "Dawn",
      "Deutsche Welle",
      "El País",
      "Euronews",
+     "Foreign Policy",
      "France 24",
      "France Info",
      "Japan Times",
@@ -6571,8 +6979,8 @@
      "Moscou a annoncé, mardi après-midi, un premier échange de 500 prisonniers de guerre avec Kiev. L’opération, qui a lieu jusqu’à mercredi en Biélorussie, doit permettre la libération de 3 404 prisonniers, soit 1 702 de cha"
     ],
     "contexte": "Moscou a annoncé mardi après-midi un premier échange de 500 prisonniers de guerre avec Kiev, dans le cadre d'une opération qui se déroule jusqu'à mercredi en Biélorussie. L'opération doit permettre la libération de 3 404 prisonniers au total, selon Le Monde.",
-    "recent": "2026-12-16T16:39:42+00:00",
-    "date": "2026-12-16",
+    "recent": "2026-12-17T08:34:12+05:00",
+    "date": "2026-12-17",
     "couverture": {
      "etat": "file",
      "date": null,
@@ -6584,7 +6992,7 @@
     "importance": "haute",
     "une": true,
     "titre_fr": "Kiev et Moscou préparent un échange record de prisonniers",
-    "en_clair": "L'Ukraine et la Russie ont échangé 502 prisonniers de guerre en présence d'émissaires américains. L'opération doit se poursuivre jusqu'aux fêtes de Noël avec la libération de milliers d'autres détenus.",
+    "en_clair": "Les émissaires américains Kushner et Witkoff ont observé le plus grand échange de prisonniers de guerre entre l'Ukraine et la Russie. Leur présence vise à montrer des avancées dans les pourparlers de paix, critiqués pour leur indulgence envers Moscou.",
     "matiere_modele": "international",
     "coherence": "a9a18fd1ec1f",
     "climat": {
@@ -6834,7 +7242,7 @@
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
-     "force": 2,
+     "force": 1,
      "importance": 8
     },
     "theme_v": 3,
@@ -7175,7 +7583,7 @@
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
-     "force": 2,
+     "force": 3,
      "importance": 20
     },
     "climat_ia": true
@@ -7222,7 +7630,7 @@
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
-     "force": 1,
+     "force": 2,
      "importance": 8
     },
     "theme_v": 3,
@@ -7555,7 +7963,7 @@
     "en_clair": "Plusieurs pays de l'Otan ont commandé des missiles intercepteurs d'origine américaine d'une valeur de 2,67 milliards de dollars auprès d'une usine en Allemagne, qui les fabriquera.",
     "resume_source": true,
     "climat": {
-     "sens": "off",
+     "sens": "on",
      "facteur": "avis du modèle",
      "force": 2,
      "importance": 12
@@ -7811,7 +8219,7 @@
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
-     "force": 1,
+     "force": 2,
      "importance": 8
     },
     "theme_v": 3,
@@ -7941,7 +8349,7 @@
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
-     "force": 1,
+     "force": 2,
      "importance": 60
     },
     "theme_v": 3,
@@ -8062,7 +8470,7 @@
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
-     "force": 1,
+     "force": 2,
      "importance": 24
     },
     "theme_v": 3,
@@ -8207,7 +8615,7 @@
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
-     "force": 1,
+     "force": 2,
      "importance": 100
     },
     "theme_v": 3,
@@ -8432,7 +8840,7 @@
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
-     "force": 1,
+     "force": 2,
      "importance": 16
     },
     "theme_v": 3,
@@ -8599,7 +9007,7 @@
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
-     "force": 1,
+     "force": 2,
      "importance": 24
     },
     "theme_v": 3,
@@ -8739,7 +9147,7 @@
     "matiere_modele": "sport",
     "coherence": "1be594c064e5",
     "climat": {
-     "sens": "on",
+     "sens": "off",
      "facteur": "avis du modèle",
      "force": 1,
      "importance": 12
@@ -8801,7 +9209,7 @@
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
-     "force": 2,
+     "force": 3,
      "importance": 20
     },
     "climat_ia": true
@@ -8874,7 +9282,7 @@
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
-     "force": 2,
+     "force": 3,
      "importance": 80
     },
     "theme_v": 3,
@@ -8929,7 +9337,7 @@
     "matiere_modele": "international",
     "coherence": "b898ab43d4c8",
     "climat": {
-     "sens": "on",
+     "sens": "off",
      "facteur": "avis du modèle",
      "force": 1,
      "importance": 24
@@ -8988,9 +9396,9 @@
     "matiere_modele": "politique-institutions",
     "coherence": "c6503aee20b0",
     "climat": {
-     "sens": "off",
+     "sens": "on",
      "facteur": "avis du modèle",
-     "force": 1,
+     "force": 2,
      "importance": 12
     },
     "theme_v": 3,
@@ -9524,7 +9932,7 @@
     "matiere_modele": "tech-numerique",
     "coherence": "4f50bb3f07bc",
     "climat": {
-     "sens": "off",
+     "sens": "on",
      "facteur": "avis du modèle",
      "force": 2,
      "importance": 8
@@ -10524,7 +10932,7 @@
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
-     "force": 1,
+     "force": 2,
      "importance": 8
     },
     "en_clair": "Des microbes marins doublent le record de vitesse de croissance et se déplacent comme un banc de poissons. Leur étude permet de mieux comprendre les mécanismes de l'évolution.",
@@ -10760,7 +11168,7 @@
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
-     "force": 2,
+     "force": 3,
      "importance": 32
     },
     "theme_v": 3,
@@ -11687,7 +12095,7 @@
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
-     "force": 1,
+     "force": 2,
      "importance": 28
     },
     "theme_v": 3,
@@ -11738,7 +12146,7 @@
     "matiere_modele": "economie-entreprises",
     "coherence": "040fc9e8135b",
     "climat": {
-     "sens": "on",
+     "sens": "off",
      "facteur": "avis du modèle",
      "force": 2,
      "importance": 12
@@ -12093,7 +12501,7 @@
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
-     "force": 1,
+     "force": 3,
      "importance": 12
     },
     "theme_v": 3,
@@ -12198,7 +12606,7 @@
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
-     "force": 1,
+     "force": 2,
      "importance": 12
     },
     "theme_v": 3,
@@ -12305,7 +12713,7 @@
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
-     "force": 1,
+     "force": 2,
      "importance": 8
     },
     "image": "https://media.wired.com/photos/6b1c78dd7cebfaba95c78c08/191:100/w_1280,c_limit/Origin-of-Life-cr.Mark-Belan-Lede.jpg",
@@ -12352,7 +12760,7 @@
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
-     "force": 2,
+     "force": 3,
      "importance": 8
     },
     "image": "https://asiatimes.com/wp-content/uploads/2026/12/India-Drone-1.jpg",
@@ -12405,7 +12813,7 @@
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
-     "force": 1,
+     "force": 2,
      "importance": 16
     },
     "theme_v": 3,
@@ -12582,7 +12990,7 @@
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
-     "force": 2,
+     "force": 3,
      "importance": 16
     },
     "theme_v": 3,
@@ -12788,7 +13196,7 @@
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
-     "force": 1,
+     "force": 2,
      "importance": 8
     },
     "theme_v": 3,
@@ -12834,7 +13242,7 @@
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
-     "force": 1,
+     "force": 2,
      "importance": 8
     },
     "theme_v": 3,
@@ -13248,7 +13656,14 @@
     "coherence": "361fd3b738ba",
     "theme_v": 3,
     "theme": "",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "force": 3,
+     "importance": 16
+    }
    },
    {
     "id": "trump-downplays-reports-of-cuba-attack-planning-as-havana-bo",
@@ -13304,7 +13719,7 @@
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
-     "force": 2,
+     "force": 3,
      "importance": 16
     },
     "climat_ia": true
@@ -13507,7 +13922,7 @@
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
-     "force": 2,
+     "force": 3,
      "importance": 8
     },
     "climat_ia": true
@@ -13650,7 +14065,7 @@
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
-     "force": 1,
+     "force": 2,
      "importance": 8
     },
     "theme_v": 3,
@@ -13715,7 +14130,7 @@
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
-     "force": 1,
+     "force": 2,
      "importance": 0
     },
     "climat_ia": true
@@ -13744,7 +14159,7 @@
     "une": false,
     "coherence": "e38a8d1437e3",
     "climat": {
-     "sens": "off",
+     "sens": "on",
      "facteur": "avis du modèle",
      "force": 1,
      "importance": 0
@@ -15317,7 +15732,7 @@
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
-     "force": 2,
+     "force": 3,
      "importance": 16
     },
     "theme_v": 3,
@@ -15725,7 +16140,7 @@
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
-     "force": 2,
+     "force": 1,
      "importance": 8
     },
     "theme_v": 3,
@@ -15983,7 +16398,7 @@
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
-     "force": 1,
+     "force": 2,
      "importance": 16
     },
     "theme_v": 3,
@@ -16093,7 +16508,7 @@
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
-     "force": 2,
+     "force": 1,
      "importance": 0
     },
     "climat_ia": true
@@ -16455,7 +16870,6 @@
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
-     "force": 2,
      "importance": 40
     },
     "coherence": "6fee59540726",
@@ -16525,7 +16939,6 @@
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
-     "force": 2,
      "importance": 52
     },
     "coherence": "da13112bf894",
@@ -16697,7 +17110,6 @@
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
-     "force": 2,
      "importance": 24
     },
     "coherence": "7a09c4d7ebd1",
@@ -16762,7 +17174,6 @@
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
-     "force": 3,
      "importance": 36
     },
     "coherence": "dc8eec33ab2c",
@@ -17017,7 +17428,7 @@
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
-     "force": 2,
+     "force": 1,
      "importance": 60
     },
     "coherence": "d11a419d7ca8",
