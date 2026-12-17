@@ -1,7 +1,7 @@
 {
   "version": 2,
   "meta": {
-    "md_sha256": "3159576ce0e76d5e0bb15c95dde0d1771ceedf1aa7c540fd560ae096248330bd"
+    "md_sha256": "7841357e0fda1c89eda403a14f2833956d7d62a8829a6a2741fa61c6d7dd76a3"
   },
   "preambule": "# Sujets prioritaires — Scénario\n\nCe fichier pilote le choix des sujets. **Avant l'auto-sélection**, la routine lit ce fichier :\nelle prend le **premier sujet non coché** de la section qui correspond au **registre du jour**,\nle traite (en gardant le format et les restrictions habituelles), puis **coche la case**.\nSi la section du jour est vide ou tout est coché → elle repasse en **auto-sélection normale**.\n\n**Comment l'utiliser :**\n- L'ordre = l'ordre de priorité (le sujet le plus haut est traité en premier).\n- `- [ ]` = à traiter · `- [x]` = déjà publié (la routine coche toute seule).\n- Ajoute / réordonne / supprime des lignes quand tu veux.\n- Une ligne dans « 🔥 Priorité absolue » passe **avant tout**, quel que soit le jour.\n\n> **Règle d'or — ne jamais l'oublier.** Chaque sujet est une **problématique à issue ouverte**, avec **3 scénarios derrière** (favorable / stable / dégradé). L'accroche peut être courte et percutante pour attraper le lecteur, mais la question posée doit **toujours pouvoir se trancher en trois scénarios chiffrés** — sinon, ce n'est pas un sujet pour Scénario.\n\n**Chaque sujet est un DOSSIER** (depuis le 1er octobre 2026) : sous sa ligne, des commentaires étiquetés donnent son\n`id`, son `contexte` (ce qui se passe, à vérifier), son `rationnel` (pourquoi ce sujet, pourquoi l'issue est ouverte),\nses `mots-clés` (de quoi chercher les articles), ses scénarios en brouillon, ses pistes de sources. Quand tu retiens un\nsujet : recopie son `id` exact dans `sujet.origine_id` du brief, lance tes recherches avec ses mots-clés, et vérifie ses\nfaits (jamais recopiés sans confirmation). `python scripts/edition/sujets.py prochain` affiche le dossier du sujet du jour.\n\n---",
   "sections": [
@@ -10962,26 +10962,27 @@
         {
           "type": "sujet",
           "id": "economie-l-accord-commercial-usa-inde-peut-il-atteindre",
-          "titre": "L'accord commercial USA-Inde peut-il atteindre 500 milliards de dollars d'échanges d'ici 2030 ?",
-          "question": "L'accord commercial entre les États-Unis et l'Inde, signé au G20 de Miami, peut-il permettre d'atteindre l'objectif de 500 milliards de dollars d'échanges bilatéraux d'ici 2030, malgré les tensions commerciales mondiales ?",
+          "titre": "Accords avec les États-Unis, l'UE et le Canada : l'Inde peut-elle devenir un pôle commercial majeur d'ici 2030 ?",
+          "question": "Avec les accords commerciaux signés en décembre 2026 avec les États-Unis, l'Union européenne et le Canada, l'Inde peut-elle s'imposer d'ici 2030 comme un pôle commercial et industriel majeur, alternatif à la Chine, malgré les tensions commerciales mondiales ?",
           "tag": "Économie & finance",
           "statut": "a_traiter",
           "validation": "valide",
-          "contexte": "Lors du sommet du G20 à Miami, les États-Unis ont signé des accords commerciaux avec l'Inde et le Vietnam. L'accord USA-Inde vise à réduire les tarifs douaniers et à porter les échanges bilatéraux à 500 milliards de dollars d'ici 2030. Parallèlement, le Canada a également conclu un accord commercial avec l'Inde, visant à éliminer les droits de douane sur 95 % des échanges.",
-          "rationnel": "La question : L'accord commercial entre les États-Unis et l'Inde, signé au G20 de Miami, peut-il permettre d'atteindre l'objectif de 500 milliards de dollars d'échanges bilatéraux d'ici 2030, malgré les tensions commerciales mondiales ? L'issue est ouverte car l'accord prévoit une baisse des tarifs douaniers et une hausse des exportations américaines, mais la guerre commerciale lancée par Trump avec la Chine et d'autres pays pourrait perturber les chaînes d'approvisionnement. L'Inde doit aussi gérer ses relations avec d'autres partenaires. Pour un lecteur français, l'enjeu est la redéfinition du commerce mondial et ses conséquences sur l'économie européenne.",
+          "contexte": "En décembre 2026, l'Inde a signé trois grands accords commerciaux. Avec les États-Unis, au sommet du G20 à Miami : baisse des tarifs douaniers et objectif de 500 milliards de dollars d'échanges bilatéraux d'ici 2030. Avec l'Union européenne : un accord de libre-échange « historique », décrit comme une zone reliant deux milliards d'habitants, après près de vingt ans de négociations. Avec le Canada : un accord visant à éliminer les droits de douane sur 95 % des échanges.",
+          "rationnel": "L'issue est ouverte : trois accords en quelques jours placent l'Inde au centre du commerce mondial, mais leur mise en œuvre (ratification, calendrier de baisse des droits de douane, normes) et la guerre commerciale lancée par les États-Unis peuvent en retarder ou en réduire les effets. Pour un lecteur français, l'enjeu est direct : l'accord avec l'Union européenne ouvre un très grand marché aux entreprises européennes et redessine les chaînes d'approvisionnement face à la Chine. La question remplace celle, plus étroite, sur le seul accord États-Unis–Inde, que la presse présente désormais avec les deux autres.",
           "angle": null,
-          "a_verifier": "Vérifier les détails de l'accord (calendrier de baisse des tarifs, secteurs concernés) et les réactions des autres partenaires commerciaux.",
+          "a_verifier": "Vérifier le calendrier de ratification et d'entrée en vigueur des trois accords, les secteurs concernés, et les réactions des autres partenaires commerciaux de l'Inde.",
           "mots_cles": [
-            "accord commercial USA-Inde",
-            "G20 Miami",
+            "accords commerciaux Inde",
+            "accord UE-Inde libre-échange",
+            "accord USA-Inde",
+            "accord Canada-Inde",
             "500 milliards dollars",
-            "guerre commerciale",
-            "Trump"
+            "Modi"
           ],
           "scenarios": {
-            "favorable": "Les échanges USA-Inde progressent rapidement, atteignant 400 milliards de dollars dès 2028, grâce à la baisse des tarifs et à la diversification des chaînes d'approvisionnement. L'Inde devient un hub de production alternatif à la Chine.",
-            "stable": "L'accord est mis en œuvre, mais les échanges n'atteignent que 300 milliards de dollars en 2030, en raison de lourdeurs administratives et de tensions persistantes avec d'autres partenaires.",
-            "degrade": "La guerre commerciale USA-Chine s'intensifie, et l'Inde est prise dans la tourmente. Les échanges stagnent autour de 200 milliards de dollars, et l'accord est partiellement remis en cause."
+            "favorable": "Les trois accords entrent en vigueur sans retard. Les échanges avec les États-Unis approchent l'objectif de 500 milliards de dollars et l'Inde devient un site de production alternatif à la Chine pour les entreprises européennes et nord-américaines.",
+            "stable": "Les accords sont appliqués, mais lentement (ratification, normes, lourdeurs administratives). Les échanges progressent sans atteindre les objectifs : environ 300 milliards de dollars avec les États-Unis en 2030, et peu de déplacements de production depuis la Chine.",
+            "degrade": "La guerre commerciale s'intensifie et les accords sont partiellement appliqués ou remis en cause. Les échanges avec les États-Unis stagnent autour de 200 milliards de dollars et l'Inde reste en marge des chaînes d'approvisionnement mondiales."
           },
           "echeance": null,
           "sources": [
@@ -11000,10 +11001,18 @@
             {
               "titre": "Washington Post — Canada and India reach trade deal to eliminate almost all tariffs",
               "url": "https://www.washingtonpost.com/world/2026/12/13/canada-carney-hails-historic-trade-deal-with-india/"
+            },
+            {
+              "titre": "France Info — L'Union européenne et l'Inde signent un accord commercial « historique »",
+              "url": "https://www.franceinfo.fr/monde/europe/union-europeenne/l-union-europeenne-et-l-inde-signent-un-accord-commercial-historique-etablissant-une-zone-de-libre-echange-reliant-deux-milliards-d-habitants_8332182.html"
+            },
+            {
+              "titre": "France 24 — Inde : Narendra Modi signe un traité de libre-échange majeur avec l'Union européenne",
+              "url": "https://www.france24.com/fr/vid%C3%A9o/20261216-inde-narendra-modi-signe-un-trait%C3%A9-de-libre-%C3%A9change-majeur-avec-l-union-europ%C3%A9enne"
             }
           ],
           "origine": "veille",
-          "note": "Origine : flux RSS du 2026-12-15 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 14 média(s) : Al Jazeera, BBC, Daily Maverick, Dawn, Deutsche Welle, NDTV, New York Times, South China Morning Post. Pays : CA, DE, GB, HK, IN, PK, QA, SG, US, ZA. Registre de veille : economie. Score de priorité 80/100 (rang 13). Titre d'origine : « India-US agree to trade deal, targeting US$500 billion trade by 2030 ». Articles de départ : https://www.bbc.co.uk/news/articles/cm62pex2d7q0o?at_medium=RSS&at_campaign=rss | https://www.bbc.co.uk/news/articles/cm62pex2d7q0o?at_medium=RSS&at_campaign=rss | https://www.nytimes.com/2026/12/12/world/canada/canada-india-trade-deal.html | https://www.washingtonpost.com/world/2026/12/13/canada-carney-hails-historic-trade-deal-with-india/. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+          "note": "Origine : flux RSS du 2026-12-15 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 14 média(s) : Al Jazeera, BBC, Daily Maverick, Dawn, Deutsche Welle, NDTV, New York Times, South China Morning Post. Pays : CA, DE, GB, HK, IN, PK, QA, SG, US, ZA. Registre de veille : economie. Score de priorité 80/100 (rang 13). Titre d'origine : « India-US agree to trade deal, targeting US$500 billion trade by 2030 ». Articles de départ : https://www.bbc.co.uk/news/articles/cm62pex2d7q0o?at_medium=RSS&at_campaign=rss | https://www.bbc.co.uk/news/articles/cm62pex2d7q0o?at_medium=RSS&at_campaign=rss | https://www.nytimes.com/2026/12/12/world/canada/canada-india-trade-deal.html | https://www.washingtonpost.com/world/2026/12/13/canada-carney-hails-historic-trade-deal-with-india/. Les faits restent à recouper avant rédaction (champ « à vérifier »). Élargi le 2026-12-17 à la demande du propriétaire : de l'accord États-Unis–Inde seul aux trois accords de l'Inde (États-Unis, Union européenne, Canada).",
           "donnees": null,
           "ajoute_le": "2026-12-15",
           "publie_le": null,
