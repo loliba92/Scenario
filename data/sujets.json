@@ -1,7 +1,7 @@
 {
   "version": 2,
   "meta": {
-    "md_sha256": "58987ca947af3089a674765745adbb469e764404fbed90749b2b1945d1951fbd"
+    "md_sha256": "e79c440f75344f1834c3336227232a91374f4c61cc5758d2f4f09af24012c878"
   },
   "preambule": "# Sujets prioritaires — Scénario\n\nCe fichier pilote le choix des sujets. **Avant l'auto-sélection**, la routine lit ce fichier :\nelle prend le **premier sujet non coché** de la section qui correspond au **registre du jour**,\nle traite (en gardant le format et les restrictions habituelles), puis **coche la case**.\nSi la section du jour est vide ou tout est coché → elle repasse en **auto-sélection normale**.\n\n**Comment l'utiliser :**\n- L'ordre = l'ordre de priorité (le sujet le plus haut est traité en premier).\n- `- [ ]` = à traiter · `- [x]` = déjà publié (la routine coche toute seule).\n- Ajoute / réordonne / supprime des lignes quand tu veux.\n- Une ligne dans « 🔥 Priorité absolue » passe **avant tout**, quel que soit le jour.\n\n> **Règle d'or — ne jamais l'oublier.** Chaque sujet est une **problématique à issue ouverte**, avec **3 scénarios derrière** (favorable / stable / dégradé). L'accroche peut être courte et percutante pour attraper le lecteur, mais la question posée doit **toujours pouvoir se trancher en trois scénarios chiffrés** — sinon, ce n'est pas un sujet pour Scénario.\n\n**Chaque sujet est un DOSSIER** (depuis le 1er octobre 2026) : sous sa ligne, des commentaires étiquetés donnent son\n`id`, son `contexte` (ce qui se passe, à vérifier), son `rationnel` (pourquoi ce sujet, pourquoi l'issue est ouverte),\nses `mots-clés` (de quoi chercher les articles), ses scénarios en brouillon, ses pistes de sources. Quand tu retiens un\nsujet : recopie son `id` exact dans `sujet.origine_id` du brief, lance tes recherches avec ses mots-clés, et vérifie ses\nfaits (jamais recopiés sans confirmation). `python scripts/edition/sujets.py prochain` affiche le dossier du sujet du jour.\n\n---",
   "sections": [
@@ -730,6 +730,57 @@
         {
           "type": "commentaire",
           "texte": "Registre scindé le 12 août (retour utilisateur) : la géopolitique dure (conflits, diplomatie, États) et l'économie mondiale (marchés, monnaies, dette, matières premières) partageaient jusque-là le même slot du lundi, ce qui tassait deux blocs très différents dans une seule file. L'économie mondiale a sa propre section dimanche (voir plus bas) — la case libérée vient de la fusion des deux jours culture (française + internationale) en un seul, samedi. **Règle de classement pour les sujets à cheval sur les deux** (ex. guerres commerciales, tarifs douaniers) : si l'enjeu central est un rapport de force entre États (qui menace qui, qui négocie quoi) → géopolitique/lundi ; si l'enjeu central est un indicateur chiffré ou un marché (prix, taux, dette, cours) → économie/dimanche. Cas tranchés le 12 août à titre d'exemple : \"Guerre commerciale USA-Chine\" reste ici (framing État contre État, guerre froide) ; \"Droits de douane de Trump\" part en économie (contenu réel = batailles judiciaires et chiffres de recettes tarifaires, pas un rapport de force diplomatique). Les vieilles éditions déjà publiées gardent leur tag d'origine (`geopolitique`), jamais retaggées rétroactivement — voir docs/tags.md."
+        },
+        {
+          "type": "sujet",
+          "id": "geopolitique-essais-nucleaires-en-algerie-la-france-devra-t",
+          "titre": "Essais nucléaires en Algérie : la France devra-t-elle indemniser les victimes ?",
+          "question": "D'ici 2030, la France acceptera-t-elle d'indemniser les victimes algériennes des essais nucléaires et de décontaminer les sites, ou le contentieux restera-t-il bloqué ?",
+          "tag": "Géopolitique",
+          "statut": "a_traiter",
+          "validation": "valide",
+          "contexte": "Le 16 décembre 2026, le président algérien Abdelmadjid Tebboune a déclaré que la France « doit payer, qu'elle le veuille ou non, et nettoyer » les sites contaminés par les essais nucléaires menés en Algérie. Le gouvernement français a saisi le Conseil constitutionnel après l'adoption d'une loi, ce qui crispe le dossier. Tebboune assure que « le temps viendra où l'indemnisation aura lieu ». Les essais français au Sahara ont contaminé des sites et des populations dont les victimes réclament réparation.",
+          "rationnel": "La question : d'ici 2030, la France acceptera-t-elle d'indemniser les victimes algériennes des essais nucléaires et de décontaminer les sites, ou le contentieux restera-t-il bloqué ? L'issue est ouverte car Tebboune relance publiquement l'exigence le 16 décembre 2026, tandis que Paris a saisi le Conseil constitutionnel après l'adoption d'une loi mémorielle, ce qui durcit le climat bilatéral. Un accord indemnitaire ferait pencher vers le scénario favorable ; un bras de fer juridique et mémoriel prolongé vers le dégradé. L'enjeu pour un lecteur français : le coût budgétaire, la relation avec Alger et la mémoire des essais au Sahara.",
+          "angle": null,
+          "a_verifier": "Contenu exact de la loi contestée et de la saisine du Conseil constitutionnel ; montants évoqués ; nombre de victimes recensées ; calendrier de la décision du Conseil.",
+          "mots_cles": [
+            "Tebboune indemnisation essais nucléaires",
+            "essais nucléaires Algérie France Conseil constitutionnel",
+            "victimes essais nucléaires Sahara",
+            "décontamination sites nucléaires Algérie",
+            "loi mémorielle Algérie France 2026"
+          ],
+          "scenarios": {
+            "favorable": "Paris ouvre une négociation indemnitaire et un plan de décontamination avant 2030, avec un accord bilatéral chiffré.",
+            "stable": "Le dossier reste juridique et mémoriel, sans accord ni rupture, la saisine du Conseil constitutionnel prolongeant l'incertitude.",
+            "degrade": "Le bras de fer s'installe, la relation franco-algérienne se dégrade et aucune indemnisation n'est versée d'ici 2030."
+          },
+          "echeance": null,
+          "sources": [
+            {
+              "titre": "Le Monde — Le président algérien relance la France sur l’indemnisation des victimes des essais nucléaires",
+              "url": "https://www.lemonde.fr/afrique/article/2026/12/17/le-president-algerien-relance-la-france-sur-l-indemnisation-des-victimes-des-essais-nucleaires_6822391_3212.html"
+            },
+            {
+              "titre": "France 24 — Essais nucléaires en Algérie : Abdelmadjid Tebboune relance la France sur les indemnisations",
+              "url": "https://www.france24.com/fr/france/20261217-algerie-essais-nucleaires-abdelmadjid-tebboune-relance-france-indemnisations-decontamination"
+            },
+            {
+              "titre": "Ouest-France — Essais nucléaires en Algérie : le président algérien Abdelmadjid Tebboune exige de nouveau que la France indemnise les victimes",
+              "url": "https://www.ouest-france.fr/environnement/nucleaire/essais-nucleaires-en-algerie-le-president-algerien-abdelmadjid-tebboune-exige-de-nouveau-que-la-france-indemnise-les-victimes-d5e7d2bc-f9c0-11f1-bc35-f5b0b2963f67?utm_source=fluxpublicactu&utm_medium=fluxrss&utm_campaign=banquedecontenu"
+            },
+            {
+              "titre": "Reporterre — Le Premier ministre retarde l'indemnisation des victimes d'essais nucléaires en saisissant le Conseil constitutionnel",
+              "url": "https://reporterre.net/Le-Premier-ministre-retarde-l-indemnisation-des-victimes-d-essais-nucleaires-en-saisissant-le-Conseil-constitutionnel"
+            }
+          ],
+          "origine": "veille",
+          "note": "Origine : flux RSS du 2026-12-17 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 5 média(s) : France 24, Le Monde, Ouest-France, Reporterre, Vie-publique. Pays : FR. Registre de veille : geopolitique. Score de priorité 79/100 (rang 15). Titre d'origine : « Le président algérien relance la France sur l’indemnisation des victimes des essais nucléaires ». Articles de départ : https://www.lemonde.fr/afrique/article/2026/12/17/le-president-algerien-relance-la-france-sur-l-indemnisation-des-victimes-des-essais-nucleaires_6822391_3212.html | https://www.france24.com/fr/france/20261217-algerie-essais-nucleaires-abdelmadjid-tebboune-relance-france-indemnisations-decontamination | https://www.ouest-france.fr/environnement/nucleaire/essais-nucleaires-en-algerie-le-president-algerien-abdelmadjid-tebboune-exige-de-nouveau-que-la-france-indemnise-les-victimes-d5e7d2bc-f9c0-11f1-bc35-f5b0b2963f67?utm_source=fluxpublicactu&utm_medium=fluxrss&utm_campaign=banquedecontenu | https://reporterre.net/Le-Premier-ministre-retarde-l-indemnisation-des-victimes-d-essais-nucleaires-en-saisissant-le-Conseil-constitutionnel. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+          "donnees": null,
+          "ajoute_le": "2026-12-17",
+          "publie_le": null,
+          "edition": null,
+          "enrichi_le": null
         },
         {
           "type": "sujet",
@@ -5360,6 +5411,55 @@
       "titre": "Actualité & politique française — mercredi",
       "jour": "mercredi",
       "entrees": [
+        {
+          "type": "sujet",
+          "id": "actualite-francaise-la-france-pays-le-plus-dangereux-pour-les",
+          "titre": "La France, pays le plus dangereux pour les journalistes en manif : peut-elle inverser la tendance ?",
+          "question": "Le classement de la France comme pays le plus dangereux au monde pour les journalistes couvrant des manifestations en 2026 peut-il conduire à des réformes législatives ou policières, ou va-t-il dégrader durablement l'image de la démocratie française ?",
+          "tag": "Actu. française",
+          "statut": "a_traiter",
+          "validation": "valide",
+          "contexte": "Selon un rapport de Reporters sans frontières (RSF) publié en 2026, la France est classée comme le pays le plus dangereux au monde pour les journalistes couvrant des manifestations. Le classement s'appuie sur le nombre d'agressions, d'arrestations et d'entraves à la liberté de la presse lors des mouvements sociaux récents. Le Télégramme et d'autres médias ont relayé cette information le 16 décembre 2026.",
+          "rationnel": "La question : le classement de la France comme pays le plus dangereux au monde pour les journalistes couvrant des manifestations en 2026 peut-il conduire à des réformes législatives ou policières, ou va-t-il dégrader durablement l'image de la démocratie française ? L'issue est ouverte car le rapport de RSF, une ONG de référence, crée une pression médiatique et politique, mais le gouvernement peut choisir d'ignorer ou de contester le classement. Un scénario favorable verrait des mesures concrètes (formation des forces de l'ordre, modification des lois sur l'ordre public) ; un scénario stable, un débat sans changement ; un scénario dégradé, une baisse de l'attractivité pour les médias étrangers et une détérioration de la réputation internationale. L'enjeu pour un lecteur français est la liberté de la presse et l'image de la France à l'étranger.",
+          "angle": null,
+          "a_verifier": "Obtenir le rapport complet de RSF, les chiffres exacts (nombre d'incidents, classement précédent), et les réactions officielles du gouvernement français.",
+          "mots_cles": [
+            "RSF",
+            "France",
+            "journalistes",
+            "manifestations",
+            "liberté de la presse",
+            "violences policières",
+            "classement"
+          ],
+          "scenarios": {
+            "favorable": "Le gouvernement français annonce un plan d'action pour la protection des journalistes, incluant la formation des forces de l'ordre et la révision des lois sur l'ordre public, d'ici fin 2027.",
+            "stable": "Le classement suscite un débat médiatique mais aucune réforme législative majeure n'est adoptée, la France restant dans le haut du classement.",
+            "degrade": "De nouveaux incidents violents lors de manifestations en 2027 confirment le classement, entraînant une condamnation internationale et une baisse de l'attractivité de la France pour les médias étrangers."
+          },
+          "echeance": null,
+          "sources": [
+            {
+              "titre": "Télérama — Les dix meilleurs épisodes de séries en 2026, selon “Télérama”",
+              "url": "https://www.telerama.fr/series-tv/les-dix-meilleurs-episodes-de-series-en-2026-selon-telerama-7034375.php"
+            },
+            {
+              "titre": "Liens en vrac de Sebsauvage — La France, le pays le plus dangereux au monde en 2026 pour les journalistes couvrant des manifestations, selon RSF | Le Télégramme",
+              "url": "https://www.letelegramme.fr/france/la-france-le-pays-le-plus-dangereux-au-monde-en-2026-pour-les-journalistes-couvrant-des-manifestations-selon-rsf-7175669.php"
+            },
+            {
+              "titre": "Google News — Plus belle la vie en avance : Apolline quitte Marseille, Sophie lui avoue toute la vérité lors de son mariage... Le résumé de l'épisode 737 du mercredi 16 décembre 2026 - Télé-Loisirs",
+              "url": "https://news.google.com/rss/articles/CBMiugJBVV95cUxOTk43QVFKOGpQa1plY2hkOF9jRDVua1ZqQkJ0QkN3WXZ3MUtyNmVkUW83cXgyRy1EZ0Z5TEl0R28tNzAzMFZ5RHpoQ0d4cUFYeWtlWDVSckJGNVBmQ1I1ZjdHSzg4QnpjSnpwdHA1UFlQNDg0WWRFOWxKTW96V3NUaWRBaFY5SmpUd0d1RldPSG5uZHdUc00zUUktUzl3dkkybXo3NFNPcGJJZXpweS14RFZ4MTJiMHdUZTFhZ0dzbHJncVN5WkhWdGRqTXpvUXA2b2N6a3ZVTVB5cjZKbXRPbWQzQml0Ni1KOXE4UmRyMkRBVnQ1R2QwalFqSnB3cGpSZm80VVRFa1RnNGgtU2Fkd0QyTHJIUVhaTTBNR2xCTFkxU24zWWNkZ2V2Tm9KYUoxS0QzbUZfUXhXQQ?oc=5"
+            }
+          ],
+          "origine": "veille",
+          "note": "Origine : flux RSS du 2026-12-17 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 2 média(s) : Liens en vrac de Sebsauvage, Télérama. Pays : FR. Registre de veille : france. Score de priorité 66/100 (rang 47). Titre d'origine : « La France, le pays le plus dangereux au monde en 2026 pour les journalistes couvrant des manifestations, selon RSF | Le Télégramme ». Articles de départ : https://www.telerama.fr/series-tv/les-dix-meilleurs-episodes-de-series-en-2026-selon-telerama-7034375.php | https://www.letelegramme.fr/france/la-france-le-pays-le-plus-dangereux-au-monde-en-2026-pour-les-journalistes-couvrant-des-manifestations-selon-rsf-7175669.php | https://news.google.com/rss/articles/CBMiugJBVV95cUxOTk43QVFKOGpQa1plY2hkOF9jRDVua1ZqQkJ0QkN3WXZ3MUtyNmVkUW83cXgyRy1EZ0Z5TEl0R28tNzAzMFZ5RHpoQ0d4cUFYeWtlWDVSckJGNVBmQ1I1ZjdHSzg4QnpjSnpwdHA1UFlQNDg0WWRFOWxKTW96V3NUaWRBaFY5SmpUd0d1RldPSG5uZHdUc00zUUktUzl3dkkybXo3NFNPcGJJZXpweS14RFZ4MTJiMHdUZTFhZ0dzbHJncVN5WkhWdGRqTXpvUXA2b2N6a3ZVTVB5cjZKbXRPbWQzQml0Ni1KOXE4UmRyMkRBVnQ1R2QwalFqSnB3cGpSZm80VVRFa1RnNGgtU2Fkd0QyTHJIUVhaTTBNR2xCTFkxU24zWWNkZ2V2Tm9KYUoxS0QzbUZfUXhXQQ?oc=5. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+          "donnees": null,
+          "ajoute_le": "2026-12-17",
+          "publie_le": null,
+          "edition": null,
+          "enrichi_le": null
+        },
         {
           "type": "sujet",
           "id": "actualite-francaise-heritiers-macron-en-difficulte-philippe-et",
