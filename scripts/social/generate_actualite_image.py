@@ -110,12 +110,37 @@ def bloc_france(score) -> str:
             f'<div class="libelles"><span class="off{actif_off}">DÉFAVORABLE</span><span class="mid">POUR LA FRANCE</span><span class="on{actif_on}">FAVORABLE</span></div></div>')
 
 
+VISAGE_MAX_Y = 430      # px depuis le haut : sous cette ligne, le texte (étiquette, titre) recouvre la photo
+
+
+def y_sans_texte(photo: Path, fx: float, fy: float) -> float:
+    """Position verticale (%) du cadrage pour que le point focal reste au-dessus du texte. Seule une photo plus haute que le cadre peut
+    glisser ; une photo large (cas le plus courant) n'a pas de jeu vertical : le point reste alors où il est."""
+    try:
+        from PIL import Image
+        with Image.open(photo) as im:
+            l, h = im.size
+    except Exception:  # noqa: BLE001 — jamais bloquant : cadrage demandé tel quel
+        return fy
+    haut = max(HAUTEUR_PHOTO_ACTU, h * LARGEUR / l)           # hauteur de la photo mise à la largeur du cadre (object-fit: cover)
+    jeu = haut - HAUTEUR_PHOTO_ACTU
+    if jeu < 1:
+        return fy
+    visage = haut * fy / 100 - jeu * fy / 100                  # position du point dans le cadre pour ce cadrage
+    if visage <= VISAGE_MAX_Y:
+        return fy
+    voulu = (haut * fy / 100 - VISAGE_MAX_Y) / jeu * 100       # cadrage qui ramène le point à la ligne limite
+    return max(0.0, min(100.0, voulu))
+
+
 def composer(data: dict, photo: Path | None) -> str:
     actu = data.get("style") == "actu"
     modele = (GABARIT_ACTU if actu else GABARIT).read_text(encoding="utf-8")
     if photo and photo.exists():
         ext = {"jpg": "jpeg"}.get(photo.suffix.lstrip(".").lower(), photo.suffix.lstrip(".").lower() or "jpeg")
         fx, fy = ((data.get("focus") or (50, 30))[:2])
+        if actu:
+            fy = y_sans_texte(photo, fx, fy)
         style = (f"left:0;top:0;width:{LARGEUR}px;height:{HAUTEUR_PHOTO_ACTU}px;object-fit:cover;object-position:{fx}% {fy}%" if actu
                  else cadrage_css(photo, data.get("focus")))
         tag_photo = f'<img class="photo" style="{style}" src="data:image/{ext};base64,{base64.b64encode(photo.read_bytes()).decode()}">'
