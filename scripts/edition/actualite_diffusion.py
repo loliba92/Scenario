@@ -97,7 +97,10 @@ def _ordre(x: dict) -> tuple:
 def choix_du_jour(donnees: dict, nb: int, aujourdhui: dt.date | None = None) -> list[dict]:
     """Les `nb` premières du bloc « Les 9 du jour » de la page Actualité, dans le même ordre : on prend la liste de la
     page et on la raccourcit, l'accueil ne peut donc pas s'en écarter."""
-    return a.les_du_jour(donnees, a.NB_TOP)[0][:nb]
+    rangs = a._rangs_suite(donnees)
+    liste = [it for it in a.les_du_jour(donnees, a.NB_TOP)[0]
+             if not a.est_suite(it, rangs) or (it.get("note") or 0) >= a.NOTE_SUIVI_ACCUEIL]      # une suite n'est pas une nouveauté : pas sur l'accueil
+    return liste[:nb]
 
 
 def _marque_scenario(it: dict, aujourdhui: dt.date) -> str:

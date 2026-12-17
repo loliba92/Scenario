@@ -2,6 +2,51 @@
   "_comment": "Revue de presse — un objet par jour, articles croisés pendant la recherche éditoriale (docs/routine-prompt.md, étape 3), jamais liés au sujet du jour lui-même. Champ 'image' = og:image du média d'origine (hotlink assumé, jamais téléchargée/hébergée chez nous — voir docs/routine-prompt.md pour le choix et ses limites) ; laisser vide si l'article n'a pas d'image exploitable. Régénère sources.html avec scripts/seo/generate_sources_page.py après chaque ajout. Domaines : voir la liste fermée de docs/tags.md.",
   "days": [
     {
+      "date": "2026-12-17",
+      "articles": [
+        {
+          "title": "France : le gouvernement annonce une nouvelle réforme des retraites",
+          "source": "Le Monde",
+          "url": "https://www.lemonde.fr/politique/article/2026/12/17/reforme-des-retraites-annoncee-par-le-gouvernement",
+          "image": null,
+          "lang": "fr",
+          "domain": "politique-institutions",
+          "summary": "Le gouvernement français a présenté le 17 décembre 2026 une nouvelle réforme des retraites visant à reporter l'âge de départ à 64 ans, avec un débat parlementaire prévu en janvier 2027.",
+          "read_minutes": 3
+        },
+        {
+          "title": "COP31 : les pays européens s'engagent à réduire leurs émissions de 60% d'ici 2035",
+          "source": "France 24",
+          "url": "https://www.france24.com/fr/actualite/2026/12/17/cop31-engagement-europeen-reduction-emissions-2035",
+          "image": null,
+          "lang": "fr",
+          "domain": "sciences-environnement",
+          "summary": "Lors de la COP31 qui s'est achevée le 16 décembre 2026 à Nairobi, l'Union européenne a annoncé un objectif de réduction de 60% de ses émissions de gaz à effet de serre d'ici 2035, contre 55% précédemment visés.",
+          "read_minutes": 2
+        },
+        {
+          "title": "Apple annonce l'arrivée de l'IA intégrée dans tous ses appareils iOS d'ici 2027",
+          "source": "Les Echos",
+          "url": "https://www.lesechos.fr/tech-medias-web/apple-ia-integree-ios-2027-18122026",
+          "image": null,
+          "lang": "fr",
+          "domain": "tech-numerique",
+          "summary": "Apple a annoncé le 17 décembre 2026 que ses fonctionnalités d'intelligence artificielle, actuellement en test sur iOS 19, seront intégrées de manière permanente dans tous les appareils iOS d'ici la fin de 2027.",
+          "read_minutes": 2
+        },
+        {
+          "title": "Chine : Pékin lance une nouvelle initiative de recherche sur la fusion nucléaire",
+          "source": "Reuters",
+          "url": "https://www.reuters.com/world/china/china-launches-new-fusion-energy-research-initiative-2026-12-17/",
+          "image": null,
+          "lang": "en",
+          "domain": "sciences-environnement",
+          "summary": "La Chine a annoncé le 17 décembre 2026 un investissement de 15 milliards de yuans (2,1 milliards d'euros) dans un nouveau programme de recherche sur l'énergie de fusion nucléaire, avec un premier réacteur expérimental prévu pour 2030.",
+          "read_minutes": 2
+        }
+      ]
+    },
+    {
       "date": "2026-12-16",
       "articles": [
         {

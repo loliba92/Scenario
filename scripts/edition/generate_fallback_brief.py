@@ -189,18 +189,14 @@ def choisir_sujet(date_str):
 
 def _candidats_flux(date_str):
     """Candidats issus des flux RSS pour le jour (texte pour le prompt), jamais une recherche web. Le classement est
-    global ; on met en tête ceux dont les rubriques des médias correspondent au registre du jour (indice)."""
+    global, sans domaine : on prend le sujet le plus fort (couverture, diversité, profondeur, fraîcheur)."""
     try:
         import veille_flux as vf
         import sujets as _sj
         from datetime import datetime as _dt
         jour = _dt.strptime(date_str, "%Y-%m-%d").date()
-        cle = (_sj.registre_du_mardi(jour)[0] if jour.weekday() == 1 else _sj.REGISTRE_DU_JOUR[jour.weekday()])
-        registre = {"geopolitique": vf.GEO, "actualite_francaise": vf.FRANCE, "economie": vf.ECO, "sciences": vf.SCIENCES,
-                    "culture": vf.CULTURE, "sport": vf.SPORT}[cle]
         doc = vf.veille(jour, limite=40)
-        doc["candidats"].sort(key=lambda c: registre not in c["registres_probables"])
-        return (f"Registre du jour : {registre}.\n" + vf.bloc_prompt(doc, limite=12)) if doc["candidats"] else "(aucun candidat dans les flux)"
+        return ("Classement par force (tous domaines confondus).\n" + vf.bloc_prompt(doc, limite=12)) if doc["candidats"] else "(aucun candidat dans les flux)"
     except Exception as e:  # noqa: BLE001
         return f"(flux indisponibles : {e})"
 
@@ -224,7 +220,7 @@ def dossier_du_jour(date_str):
                 + _candidats_flux(date_str))
     return (
         "Le script a déjà appliqué l'Étape 0 : voici, en JSON, LE sujet retenu pour aujourd'hui "
-        "(priorité absolue d'abord, sinon registre du jour). C'est le POINT DE DÉPART de ton brief : "
+        "(priorité absolue d'abord, sinon le sujet le plus fort tous domaines confondus ; le champ « registre » du dossier donne son domaine). C'est le POINT DE DÉPART de ton brief : "
         "traite CE sujet, sauf si une restriction de l'Étape 0 l'interdit explicitement — alors "
         "applique l'Étape 1 et mets sujet.origine_id à null.\n\n"
         + json.dumps(sj.dossier_json(*choisi), ensure_ascii=False, indent=2) + "\n\n"

@@ -223,13 +223,28 @@ class MardiEtProchainsTest(unittest.TestCase):
         self.assertEqual(sj.origine_du_sujet({"note": "Ajouté automatiquement (recherche OpenRouter)"}), "ancien")
         self.assertEqual(sj.origine_du_sujet({}), "ancien")
 
-    def test_prochains_montre_les_sujets_des_flux_en_tete(self):
-        d = self.donnees(geopolitique=["Origine : flux RSS du 2026-11-30", None], sport=[None])
-        p = sj.prochains(d, date(2026, 11, 30), 7)
-        self.assertEqual(p[0]["origine"], "flux")
-        self.assertEqual(p[0]["section"], "geopolitique")
-        self.assertEqual(p[6]["section"], "sport")
-        self.assertEqual(len(p), 7)
+    def test_prochains_prend_le_plus_fort_tous_domaines(self):
+        note = lambda n: f"Origine : flux RSS du 2026-11-30. Score de priorité {n}/100 (rang 1)."
+        d = self.donnees(geopolitique=[note(60)], sport=[note(95)], culture=[note(80)])
+        for _, e in sj.sujets(d):
+            e["ajoute_le"] = "2026-11-30"
+        p = sj.prochains(d, date(2026, 11, 30), 3)
+        self.assertEqual([x["section"] for x in p], ["sport", "culture", "geopolitique"])  # l'ordre de la force, pas des jours
+        self.assertEqual(p[0]["force"], 95)
+
+    def test_la_force_baisse_avec_l_age_et_l_ancien_a_une_valeur_neutre(self):
+        e = {"note": "Score de priorité 100/100 (rang 1).", "ajoute_le": "2026-12-10"}
+        self.assertEqual(sj.force(e, date(2026, 12, 10)), 100)
+        self.assertEqual(sj.force(e, date(2026, 12, 13)), 100 - 3 * sj.DECROISSANCE_PAR_JOUR)
+        self.assertEqual(sj.force(e, date(2027, 3, 1)), 0)
+        self.assertEqual(sj.force({"note": None}, date(2026, 12, 13)), sj.SCORE_ANCIEN)
+
+    def test_un_sujet_recent_moyen_passe_apres_un_fort_mais_avant_un_ancien_sans_score(self):
+        d = self.donnees(geopolitique=["Origine : flux RSS. Score de priorité 70/100."], economie=[None])
+        d["sections"][2]["entrees"][0]["ajoute_le"] = "2026-12-01"
+        self.assertEqual(sj.sujet_du_jour(d, jour=date(2026, 12, 1))[0]["cle"], "geopolitique")
+        # six jours plus tard : 70 - 48 = 22 < 40, l'ancien sujet passe devant
+        self.assertEqual(sj.sujet_du_jour(d, jour=date(2026, 12, 7))[0]["cle"], "economie")
 
     def test_prochains_ne_repete_pas_un_sujet(self):
         d = self.donnees(economie=[None])  # un seul sujet économie : mardi (rotation) puis jeudi ne peuvent pas le reprendre deux fois
@@ -686,6 +701,30 @@ class SujetDuJourTest(unittest.TestCase):
             e["statut"] = "publie"
         self.assertIsNone(sj.sujet_du_jour(d, jour=datetime.date(2026, 10, 3)))
 
+    def test_repli_quand_le_domaine_du_jour_est_vide(self):
+        d = sj.parse_md(mini_md())
+        for _, e in sj.sujets(d):
+            if _["cle"] == "culture":
+                e["statut"] = "publie"
+        samedi = datetime.date(2026, 10, 3)
+        r = sj.sujet_du_jour(d, jour=samedi, veille="geopolitique")
+        self.assertIsNotNone(r, "plus de sujet de culture : repli sur un autre domaine")
+        self.assertEqual(r[0]["cle"], "economie")
+        # le domaine de la veille est évité tant qu'un autre domaine a des sujets
+        d["sections"].append({"cle": "sciences", "titre": "sciences", "entrees": [
+            dict(e, id="sc-1", titre="Un sujet de sciences") for e in d["sections"][-1]["entrees"][:1]]})
+        autre = sj.sujet_du_jour(d, jour=samedi, veille="economie")
+        self.assertEqual(autre[0]["cle"], "sciences")
+        # un registre imposé en ligne de commande ne se replie jamais
+        self.assertIsNone(sj.sujet_du_jour(d, "culture", jour=samedi))
+
+    def test_registre_de_la_veille_lit_le_brief(self):
+        tmp = Path(tempfile.mkdtemp())
+        (tmp / "editorial-briefs").mkdir()
+        (tmp / "editorial-briefs" / "2026-10-02.json").write_text('{"registre": "sciences"}', encoding="utf-8")
+        self.assertEqual(sj.registre_de_la_veille(datetime.date(2026, 10, 3), tmp), "sciences")
+        self.assertEqual(sj.registre_de_la_veille(datetime.date(2026, 10, 4), tmp), "culture", "sans brief : la grille")
+
     def test_dossier_texte(self):
         d = sj.parse_md(mini_md())
         sec, e = sj.sujet_du_jour(d, "culture")
@@ -797,6 +836,19 @@ class LecteursExistantsTest(unittest.TestCase):
             self.assertRegex(js, rf"{const}\s*=\s*{val}\b")
 
 
+class ChampsTexteDuFichierReelTest(unittest.TestCase):
+    """La page de la file lit ces champs comme du texte : une liste dans l'un d'eux faisait planter toute la liste (16 décembre 2026)."""
+
+    def test_les_champs_texte_des_fiches_sont_des_textes(self):
+        import json as _json
+        d = _json.loads((ROOT / "data" / "sujets.json").read_text(encoding="utf-8"))
+        for sec in d["sections"]:
+            for e in sec.get("entrees", []):
+                for champ in ("question", "titre", "contexte", "rationnel", "angle", "a_verifier", "tag"):
+                    v = e.get(champ)
+                    self.assertTrue(v is None or isinstance(v, str), f"{e.get('id')} : « {champ} » doit être un texte, pas {type(v).__name__}")
+
+
 class PointDeDepartTest(unittest.TestCase):
     """Le dossier du sujet est le point de départ du brief (en JSON), et l'identifiant est fixé par le code."""
 
@@ -843,10 +895,10 @@ class PointDeDepartTest(unittest.TestCase):
 
     def test_brief_de_secours_donne_le_json_et_ancre_l_identifiant(self):
         import generate_fallback_brief as gfb
-        texte = gfb.dossier_du_jour("2026-10-03")           # samedi : culture, d'après les vraies données
+        texte = gfb.dossier_du_jour("2026-10-03")           # d'après les vraies données : le sujet le plus fort
         debut = texte.index("{")
         dossier, _ = json.JSONDecoder().raw_decode(texte[debut:])
-        self.assertEqual(dossier["registre"], "culture")
+        self.assertTrue(dossier["registre"])
         self.assertIn("POINT DE DÉPART", texte)
         self.assertIn("mots_cles", texte)
         # 1) le modèle cite le bon identifiant

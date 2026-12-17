@@ -338,6 +338,13 @@ def articles_du_sujet(cand: dict) -> list[dict]:
 
 
 IMAGE_GENERIQUE = re.compile(r"logo|placeholder|default|favicon|sprite|avatar", re.I)
+# Un direct (« EN DIRECT », « LIVE ») montre la personne qu'il suit à cet instant, pas forcément celle du sujet
+# (ex. direct sur Mélenchon rangé sous la QPC de Marine Le Pen) : sa photo n'illustre jamais un sujet.
+TITRE_DIRECT = re.compile(r"^\W*(en direct|direct|live|[a-z ]*\blive\b)\b", re.I)
+
+
+def est_direct(titre: str) -> bool:
+    return bool(TITRE_DIRECT.search((titre or "").strip()))
 
 
 def image_valable(url: str) -> bool:
@@ -348,7 +355,7 @@ def construire_item(cand: dict, prochains: list[dict], archives: list[dict] | No
     archives = archives or []
     liens, vus, extraits, image = [], set(), [], {}
     for a in articles_du_sujet(cand):
-        if not image and image_valable((a.get("image") or "").strip()) and lien_sur(a.get("lien")):
+        if not image and not est_direct(a.get("titre") or "") and image_valable((a.get("image") or "").strip()) and lien_sur(a.get("lien")):
             image = {"image": a["image"].strip(), "image_source": (a.get("source") or "").split(" — ")[0].strip()}
         u = a.get("lien")
         r = re.sub(r"\s+", " ", a.get("resume") or "").strip()
@@ -472,12 +479,13 @@ def completer_images(donnees: dict, limite: int = 30, lire=None) -> int:
         lire = lambda u: fetch_og_image(u, timeout=6)    # noqa: E731
     ajout = essais = 0
     for it in donnees["jours"].get(donnees.get("genere_le"), []):
-        if it.get("image") or not it.get("liens") or essais >= limite:
+        lien = next((l for l in it.get("liens") or [] if not est_direct(l.get("titre") or "")), None)
+        if it.get("image") or not lien or essais >= limite:
             continue
         essais += 1
-        url = (lire(it["liens"][0]["url"]) or "").strip()
+        url = (lire(lien["url"]) or "").strip()
         if image_valable(url):
-            it["image"], it["image_source"] = url, it["liens"][0]["source"]
+            it["image"], it["image_source"] = url, lien["source"]
             ajout += 1
     return ajout
 
@@ -1563,7 +1571,7 @@ def etiquette_climat(item: dict) -> str:
     return f'<span class="nw-rk rk-{c["sens"]}" title="{e(mots)}">risk {c["sens"]}</span>'
 
 
-def carte(item: dict, aujourdhui: dt.date, une: bool = False, jour: str = "", rang: int = 0, passage: str = "", dernier: str = "", ancre: bool = True) -> str:
+def carte(item: dict, aujourdhui: dt.date, une: bool = False, jour: str = "", rang: int = 0, passage: str = "", dernier: str = "", ancre: bool = True, suite: int = 0) -> str:
     dom = item["domaine"]
     c = verdict(item, aujourdhui)
     titre = item.get("titre_fr") or item["titre"]
@@ -1573,11 +1581,12 @@ def carte(item: dict, aujourdhui: dt.date, une: bool = False, jour: str = "", ra
     sp = scenario_probable(c["date"]) if c["etat"] == "traite" and c.get("date") else None
     couleur = f' data-kind="{sp[0]}"' if sp else ""
     theme_attr = f' data-theme="{themes.slug(item["theme"])}"' if item.get("theme") else ""
-    nouveau = bool(passage) and passage == dernier       # vue pour la première fois au dernier passage de la veille (le navigateur affine selon la dernière visite)
+    nouveau = suite < 2 and bool(passage) and passage == dernier       # vue pour la première fois au dernier passage de la veille (le navigateur affine selon la dernière visite)
     h = [f'<article class="nw{" nw-une" if une else ""}{" avec-photo"}{" is-new" if nouveau else ""}" data-passage="{e(passage)}" data-domaine="{e(dom)}" data-imp="{imp}" data-etat="{e(c["etat"])}" '
          f'data-statut="{STATUTS[c["etat"]]}"{couleur} data-sc="{"non" if c["etat"] in SANS_SCENARIO else "oui"}" data-id="{e(item["id"])}" data-date="{e(date)}"{theme_attr}{f' id="n-{e(item["id"])}"' if ancre else ""}>',
          fig, '<div class="nw-meta">', (f'<span class="nw-rang"><span class="visually-hidden">n°</span>{rang}</span>' if rang else ""),
          '<span class="nw-new">Nouveau</span>',
+         (f'<span class="nw-suite" title="Affaire déjà montrée les jours précédents : {suite}e jour">Suite<span class="nw-suite-j">\u00a0· {suite}e\u00a0jour</span></span>' if suite >= 2 else ""),
          f'<span class="nw-tag">{picto(dom)}{e(DOMAINES[dom])}</span>', etiquette_climat(item)]
     if jour and date and date_longue(date) and date != jour:        # dans la liste, la date n'est rappelée que si elle diffère de celle du groupe
         h.append(f'<time class="nw-date" datetime="{e(date)}">{e(date_sans_annee(date))}</time>')
@@ -1689,9 +1698,59 @@ def _ages(donnees: dict) -> dict[str, int]:
             for it in items:
                 age = (fin - date_iso(j)).days
                 ages[it["id"]] = max(ages.get(it["id"], 0), age)
+        for items in donnees["jours"].values():          # la fiche gardée hérite de l'âge de ses doublons : une affaire née il y a trois jours
+            for it in items:                             # n'est pas une nouveauté parce que sa fiche la plus récente date d'aujourd'hui
+                cible = it.get("doublon_de")
+                if cible in ages:
+                    ages[cible] = max(ages[cible], ages.get(it["id"], 0))
     except (ValueError, TypeError, KeyError):
         return {}
     return ages
+
+
+MAX_SUIVIS = 2            # affaires déjà montrées un jour précédent admises dans « Les 9 du jour »
+MIN_MEDIAS_SUIVI = 5      # …et seulement si elles sont reprises par au moins 5 médias, ou notées 4 et plus par la veille
+NOTE_SUIVI_ACCUEIL = 5    # sur l'accueil, une suite n'entre qu'avec la note maximale
+
+
+def _rangs_suite(donnees: dict) -> dict[str, int]:
+    """Jour de l'affaire pour chaque fiche qui est une suite : 2 pour sa deuxième journée dans l'actualité, 3 pour la troisième…
+    Une fiche est une suite quand sa date dépasse celle de la première apparition de l'affaire (la sienne ou celle d'un doublon
+    qu'elle a absorbé). Une actualité ordinaire de la veille n'en est pas une : elle est seulement plus ancienne."""
+    premiere: dict[str, str] = {}
+    try:
+        for j, items in donnees["jours"].items():
+            for it in items:
+                cible = it.get("doublon_de") or it["id"]
+                premiere[cible] = min(premiere.get(cible, j), j)
+        rangs: dict[str, int] = {}
+        for items in donnees["jours"].values():
+            for it in items:
+                if it.get("doublon_de"):
+                    continue
+                ecart = (date_iso(date_de(it)) - date_iso(premiere.get(it["id"], date_de(it)))).days
+                if ecart >= 1:
+                    rangs[it["id"]] = max(rangs.get(it["id"], 0), ecart + 1)
+        return rangs
+    except (ValueError, TypeError, KeyError):
+        return {}
+
+
+def est_suite(it: dict, rangs: dict[str, int]) -> bool:
+    return rangs.get(it["id"], 0) >= 2
+
+
+def jour_de_suite(it: dict, rangs: dict[str, int]) -> int:
+    """Rang du jour de l'affaire (2, 3…), 0 si la fiche n'est pas une suite."""
+    return rangs.get(it["id"], 0)
+
+
+def limiter_suites(jour: list[dict], rangs: dict[str, int]) -> list[dict]:
+    """Une affaire déjà montrée un jour précédent n'entre dans le bloc du jour que si elle est assez reprise (MIN_MEDIAS_SUIVI médias
+    ou note 4 et plus), dans la limite de MAX_SUIVIS. Les autres restent dans la liste des 7 jours."""
+    suites = [it for it in jour if est_suite(it, rangs) and (couverture_medias(it) >= MIN_MEDIAS_SUIVI or (it.get("note") or 0) >= 4)]
+    gardees = {it["id"] for it in sorted(suites, key=lambda x: (-couverture_medias(x), -(x.get("note") or 0)))[:MAX_SUIVIS]}
+    return [it for it in jour if not est_suite(it, rangs) or it["id"] in gardees]
 
 
 def _classees(items: list[dict], dernier: str, ages: dict[str, int] | None = None) -> list[dict]:
@@ -1734,13 +1793,15 @@ def les_du_jour(donnees: dict, nb: int = NB_TOP) -> tuple[list[dict], bool]:
     if not donnees.get("jours"):
         return [], False
     pool = _eligibles(donnees)
+    ages = _ages(donnees)
     jour = [it for it in pool if _ecart_jours(donnees, it) == 0 or (it.get("une") and it.get("date") == donnees["genere_le"])]
+    jour = limiter_suites(jour, _rangs_suite(donnees))
     avec_veille = len(jour) < MIN_JOUR
     if avec_veille:
         jour += [it for it in pool if _ecart_jours(donnees, it) == 1 and it not in jour]
     if len(jour) < MIN_SEMAINE:
         return [], False
-    return _classees(jour, donnees["genere_le"], _ages(donnees))[:nb], avec_veille
+    return _classees(jour, donnees["genere_le"], ages)[:nb], avec_veille
 
 
 def de_la_semaine(donnees: dict, nb: int = NB_TOP, exclure: set | None = None) -> list[dict]:
@@ -1848,8 +1909,10 @@ def rendre_contenu(donnees: dict, histo_themes: dict | None = None, registre_the
     dernier = donnees["genere_le"]
     nb_nouvelles = len({i for i, j in passage_de.items() if j == dernier})
 
+    rangs_suite = _rangs_suite(donnees)
+
     def cart(it, **kw):
-        return carte(it, aujourdhui, passage=passage_de.get(it["id"], ""), dernier=dernier, **kw)
+        return carte(it, aujourdhui, passage=passage_de.get(it["id"], ""), dernier=dernier, suite=jour_de_suite(it, rangs_suite), **kw)
 
     top, avec_veille = les_du_jour(donnees)
     ids_top = {it["id"] for it in top}
@@ -2054,7 +2117,7 @@ JS_FILTRE = """<script>
   } catch (err) { avant = ''; }
   var vus = {};
   each('.nw', function (c) {
-    var j = c.getAttribute('data-passage') || '', nouveau = !!j && (avant ? j > avant : j === dernier);
+    var j = c.getAttribute('data-passage') || '', nouveau = !c.querySelector('.nw-suite') && !!j && (avant ? j > avant : j === dernier);
     c.classList.toggle('is-new', nouveau);
     if (nouveau) vus[c.getAttribute('data-id')] = 1;        // une actualité présente dans les deux onglets ne compte qu'une fois
   });
@@ -2276,6 +2339,7 @@ CSS_PAGE = """
   .nw-new{ display:none; font-family:"JetBrains Mono",monospace; font-size:.6rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase;
     color:var(--ink); background:var(--gold); border-radius:4px; padding:2px 6px; white-space:nowrap; }
   .nw.is-new .nw-new{ display:inline-block; }
+  .nw-suite{ font-family:"JetBrains Mono",monospace; font-size:.6rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--gold); white-space:nowrap; }
   .puces{ flex:1 1 100%; }
   .imp-f{ display:flex; align-items:center; gap:0; flex:none; }
   .imp-l{ font-family:"JetBrains Mono",monospace; font-size:.66rem; letter-spacing:.08em; text-transform:uppercase; color:var(--paper-dim); margin-right:10px; }
@@ -2476,7 +2540,7 @@ CSS_PAGE = """
   .voir-plus[hidden], .actu-vue[hidden]{ display:none !important; }
   @media (prefers-reduced-motion: reduce){ .nw:target{ animation:none; outline:2px solid var(--gold); } .puce, .nw{ transition:none; } }
   /* En-tête de carte sur téléphone : le sens, la matière et l'importance tiennent sur une seule ligne (placé en dernier pour l'emporter) */
-  @media (max-width:520px){ .nw-meta{ gap:4px 6px; } .nw-meta .nw-tag .dm-ic{ display:none; } .nw-meta .nw-tag, .nw-meta .nw-new{ letter-spacing:.03em; }
+  @media (max-width:520px){ .nw-suite-j{ display:none; } .nw-meta{ gap:4px 6px; } .nw-meta .nw-tag .dm-ic{ display:none; } .nw-meta .nw-tag, .nw-meta .nw-new{ letter-spacing:.03em; }
     .nw-meta .nw-new{ padding-left:5px; padding-right:5px; } .nw-rk{ padding:0 3px; font-size:.5rem; letter-spacing:.03em; }
     .nw-une .nw-rang{ width:34px; height:34px; font-size:1.2rem; } .nw-meta .nw-imp{ font-size:.56rem; gap:4px; } }
   @media (max-width:400px){ .nw-meta .nw-tag, .nw-meta .nw-new{ font-size:.58rem; letter-spacing:.02em; } .nw-meta .nw-rang{ width:28px; height:28px; font-size:.95rem; } }
@@ -2566,6 +2630,11 @@ def main(argv=None) -> int:
     if not args.sans_modele:                # un passage sans modèle (essai local) ne dit rien de la chaîne réelle
         alertes_pipeline.ecrire(ALERTES)
     HISTORIQUE.write_text(json.dumps(donnees, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    try:                                   # pages durables par thème (dossiers/) : avant la page, qui y renvoie ; jamais bloquant
+        import dossiers
+        print(f"Dossiers publiés : {len(dossiers.ecrire(donnees, registre_themes, CSS_PAGE + themes.CSS))}")
+    except Exception as err:        # noqa: BLE001
+        print(f"Dossiers ignorés : {type(err).__name__}: {err}")
     SORTIE.write_text(rendre_page(donnees, histo_themes, registre_themes), encoding="utf-8")
     EXPORT.write_text(json.dumps(export_plat(donnees), ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     if SITEMAP.exists():
