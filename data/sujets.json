@@ -1,7 +1,7 @@
 {
   "version": 2,
   "meta": {
-    "md_sha256": "ac190d1aab42ac042778ecaf7c1618cc5ce0fd2b9c45ec9531f805962e9f157f"
+    "md_sha256": "b7d986934239eb1a534413ead8d0c82722f37f05374c4fbae1f977b0a17557db"
   },
   "preambule": "# Sujets prioritaires — Scénario\n\nCe fichier pilote le choix des sujets. **Avant l'auto-sélection**, la routine lit ce fichier :\nelle prend le **premier sujet non coché** de la section qui correspond au **registre du jour**,\nle traite (en gardant le format et les restrictions habituelles), puis **coche la case**.\nSi la section du jour est vide ou tout est coché → elle repasse en **auto-sélection normale**.\n\n**Comment l'utiliser :**\n- L'ordre = l'ordre de priorité (le sujet le plus haut est traité en premier).\n- `- [ ]` = à traiter · `- [x]` = déjà publié (la routine coche toute seule).\n- Ajoute / réordonne / supprime des lignes quand tu veux.\n- Une ligne dans « 🔥 Priorité absolue » passe **avant tout**, quel que soit le jour.\n\n> **Règle d'or — ne jamais l'oublier.** Chaque sujet est une **problématique à issue ouverte**, avec **3 scénarios derrière** (favorable / stable / dégradé). L'accroche peut être courte et percutante pour attraper le lecteur, mais la question posée doit **toujours pouvoir se trancher en trois scénarios chiffrés** — sinon, ce n'est pas un sujet pour Scénario.\n\n**Chaque sujet est un DOSSIER** (depuis le 1er octobre 2026) : sous sa ligne, des commentaires étiquetés donnent son\n`id`, son `contexte` (ce qui se passe, à vérifier), son `rationnel` (pourquoi ce sujet, pourquoi l'issue est ouverte),\nses `mots-clés` (de quoi chercher les articles), ses scénarios en brouillon, ses pistes de sources. Quand tu retiens un\nsujet : recopie son `id` exact dans `sujet.origine_id` du brief, lance tes recherches avec ses mots-clés, et vérifie ses\nfaits (jamais recopiés sans confirmation). `python scripts/edition/sujets.py prochain` affiche le dossier du sujet du jour.\n\n---",
   "sections": [
@@ -730,6 +730,51 @@
         {
           "type": "commentaire",
           "texte": "Registre scindé le 12 août (retour utilisateur) : la géopolitique dure (conflits, diplomatie, États) et l'économie mondiale (marchés, monnaies, dette, matières premières) partageaient jusque-là le même slot du lundi, ce qui tassait deux blocs très différents dans une seule file. L'économie mondiale a sa propre section dimanche (voir plus bas) — la case libérée vient de la fusion des deux jours culture (française + internationale) en un seul, samedi. **Règle de classement pour les sujets à cheval sur les deux** (ex. guerres commerciales, tarifs douaniers) : si l'enjeu central est un rapport de force entre États (qui menace qui, qui négocie quoi) → géopolitique/lundi ; si l'enjeu central est un indicateur chiffré ou un marché (prix, taux, dette, cours) → économie/dimanche. Cas tranchés le 12 août à titre d'exemple : \"Guerre commerciale USA-Chine\" reste ici (framing État contre État, guerre froide) ; \"Droits de douane de Trump\" part en économie (contenu réel = batailles judiciaires et chiffres de recettes tarifaires, pas un rapport de force diplomatique). Les vieilles éditions déjà publiées gardent leur tag d'origine (`geopolitique`), jamais retaggées rétroactivement — voir docs/tags.md."
+        },
+        {
+          "type": "sujet",
+          "id": "geopolitique-l-avenir-de-la-regulation-de-l-ia-dependra-t-il",
+          "titre": "L'avenir de la régulation de l'IA dépendra-t-il d'un accord USA-Chine après le G20 ?",
+          "question": "La position américaine sur les garde-fous de l'IA, conditionnée par Trump aux actions de la Chine lors du G20 de Miami, peut-elle aboutir à un cadre de régulation bilatéral ou mondial d'ici fin 2027 ?",
+          "tag": "Géopolitique",
+          "statut": "a_traiter",
+          "validation": "valide",
+          "contexte": "Le 15 décembre 2026, en marge du G20 de Miami, Donald Trump déclare que l'attitude des États-Unis envers les garde-fous de l'IA dépendra des actions de la Chine. Il rencontre Xi Jinping en clôture du sommet. Trump s'est montré hostile à la régulation globale de l'IA mais ouvert à une approche légère menée par Washington et Pékin.",
+          "rationnel": "La question : La position américaine sur les garde-fous de l'IA, conditionnée par Trump aux actions de la Chine lors du G20 de Miami, peut-elle aboutir à un cadre de régulation bilatéral ou mondial d'ici fin 2027 ? L'issue est ouverte car Trump a montré une hostilité à la régulation globale mais une ouverture à un accord léger USA-Chine, tandis que Pékin peut choisir de coopérer ou de poursuivre son propre développement sans contraintes. Le scénario favorable verrait un accord USA-Chine sur des normes minimales de sécurité de l'IA d'ici 2027, le stable verrait des discussions sans accord contraignant, le dégradé verrait une fragmentation réglementaire avec des risques de course aux armements en IA. L'enjeu pour un lecteur français est l'impact sur la sécurité des systèmes d'IA utilisés en Europe et la position de l'UE dans ce rapport de force.",
+          "angle": null,
+          "a_verifier": "Contenu exact des déclarations de Trump, réactions officielles de la Chine, position de l'UE sur le sujet.",
+          "mots_cles": [
+            "Trump",
+            "Xi Jinping",
+            "G20 Miami",
+            "IA garde-fous",
+            "régulation IA",
+            "USA-Chine",
+            "sécurité IA"
+          ],
+          "scenarios": {
+            "favorable": "Les États-Unis et la Chine signent un accord-cadre sur la sécurité de l'IA d'ici décembre 2027, fixant des normes minimales de test et de transparence, rejoignant progressivement l'UE.",
+            "stable": "Les discussions se poursuivent sans accord contraignant, chaque pays maintenant ses propres règles, avec une coopération technique limitée sur des cas précis.",
+            "degrade": "Aucun accord n'émerge, la Chine et les États-Unis développent des systèmes d'IA sans garde-fous communs, augmentant les risques de défaillances ou d'utilisation malveillante."
+          },
+          "echeance": null,
+          "sources": [
+            {
+              "titre": "The Guardian — Trump says US attitude to AI guardrails depends on China as he meets Xi at close of G20",
+              "url": "https://www.theguardian.com/world/2026/dec/16/trump-xi-g20-miami-ai-safety-guardrails-china"
+            },
+            {
+              "titre": "Asia Times — As Xi and Trump meet again, China exports to the world are up 30%",
+              "url": "https://asiatimes.com/2026/12/as-xi-and-trump-meet-again-china-exports-to-the-world-are-up-30/"
+            }
+          ],
+          "origine": "veille",
+          "note": "Origine : flux RSS du 2026-12-18 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 2 média(s) : Asia Times, The Guardian. Pays : GB, HK. Registre de veille : geopolitique. Score de priorité 62/100 (rang 55). Titre d'origine : « Trump says US attitude to AI guardrails depends on China as he meets Xi at close of G20 ». Articles de départ : https://www.theguardian.com/world/2026/dec/16/trump-xi-g20-miami-ai-safety-guardrails-china | https://asiatimes.com/2026/12/as-xi-and-trump-meet-again-china-exports-to-the-world-are-up-30/. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+          "donnees": null,
+          "ajoute_le": "2026-12-18",
+          "publie_le": null,
+          "edition": null,
+          "enrichi_le": null
         },
         {
           "type": "sujet",
@@ -11421,6 +11466,57 @@
         {
           "type": "commentaire",
           "texte": "Faire tourner les sous-thèmes : marchés financiers, monnaies (dollar, or, bitcoin), dette et taux d'intérêt, matières premières (pétrole, énergie), entreprises et secteurs à l'échelle mondiale, inégalités, démographie économique, luxe et consommation… Nouveau registre créé le 12 août (retour utilisateur), scindé de l'ancien slot \"Géopolitique / international — lundi\" qui mélangeait géopolitique dure et économie mondiale — voir la note dans la section Géopolitique — lundi pour la règle de classement des sujets à cheval sur les deux."
+        },
+        {
+          "type": "sujet",
+          "id": "economie-l-accord-ue-inde-peut-il-redessiner-le-commerce",
+          "titre": "L'accord UE-Inde peut-il redessiner le commerce mondial face aux droits de douane américains ?",
+          "question": "L'accord de libre-échange entre l'UE et l'Inde, signé en décembre 2026, sera-t-il ratifié par le Parlement européen et entrera-t-il en vigueur d'ici 2028, ou restera-t-il lettre morte face aux obstacles politiques et aux tensions avec les États-Unis ?",
+          "tag": "Économie & finance",
+          "statut": "a_traiter",
+          "validation": "valide",
+          "contexte": "Le 18 décembre 2026, l'Inde et l'Union européenne ont signé un accord de libre-échange qualifié de « mère de tous les accords » par plusieurs médias. L'accord prévoit la suppression ou la réduction des droits de douane sur la majorité des produits échangés entre les deux régions. Il intervient dans un contexte de guerre tarifaire menée par le président américain Donald Trump, qui a imposé des droits de douane élevés sur les importations chinoises et menace d'en faire de même avec l'UE et l'Inde. L'accord doit encore être ratifié par le Parlement européen et les États membres. Le commerce bilatéral UE-Inde s'élevait à environ 120 milliards d'euros en 2025.",
+          "rationnel": "La question : l'accord de libre-échange entre l'UE et l'Inde, signé en décembre 2026, sera-t-il ratifié par le Parlement européen et entrera-t-il en vigueur d'ici 2028, ou restera-t-il lettre morte face aux obstacles politiques et aux tensions avec les États-Unis ? L'issue est ouverte car l'accord doit encore être approuvé par le Parlement européen, où des oppositions peuvent émerger (agriculture, normes). Par ailleurs, la politique tarifaire de Trump peut soit pousser les deux parties à accélérer la ratification pour créer un bloc alternatif, soit au contraire provoquer des représailles américaines qui fragilisent l'accord. Enfin, les intérêts divergents entre secteurs exportateurs indiens et protectionnistes européens peuvent faire capoter le texte. Pour un lecteur français, l'enjeu est l'impact sur les prix des biens importés d'Inde (textile, numérique) et la capacité de l'UE à maintenir son influence commerciale face aux États-Unis.",
+          "angle": null,
+          "a_verifier": "Date exacte de signature, contenu précis des réductions tarifaires, position des principaux groupes politiques au Parlement européen, réaction officielle de l'administration Trump.",
+          "mots_cles": [
+            "Inde UE accord libre-échange 2026",
+            "ratification Parlement européen",
+            "droits de douane Trump",
+            "commerce UE-Inde",
+            "guerre commerciale États-Unis"
+          ],
+          "scenarios": {
+            "favorable": "Le Parlement européen ratifie l'accord d'ici fin 2027, les droits de douane baissent de 90 % d'ici 2028, le commerce bilatéral augmente de 30 % en trois ans.",
+            "stable": "La ratification est obtenue en 2028 avec des exemptions sectorielles (agriculture, acier), le commerce progresse de 10 à 15 % sur cinq ans.",
+            "degrade": "Le Parlement européen rejette l'accord ou le reporte sine die sous la pression des agriculteurs et des tensions avec Washington ; le commerce stagne ou recule."
+          },
+          "echeance": null,
+          "sources": [
+            {
+              "titre": "BBC — India and EU sign 'mother of all deals' as Trump reshapes global trade",
+              "url": "https://www.bbc.co.uk/news/articles/c61wrrqwve1do?at_medium=RSS&at_campaign=rss"
+            },
+            {
+              "titre": "Project Syndicate — Why Are Countries Still Cutting Trade Deals with Trump?",
+              "url": "https://www.project-syndicate.org/commentary/trump-has-less-leverage-over-his-trading-partners-than-they-think-by-jayati-ghosh-2026-12?utm_source=rss&utm_medium=feed&utm_campaign=main&utm_content=en"
+            },
+            {
+              "titre": "Foreign Policy — Trump and Modi Announce ‘Interim’ Trade Deal",
+              "url": "https://foreignpolicy.com/2026/12/16/us-india-trade-deal-modi-trump-g20-summit/"
+            },
+            {
+              "titre": "Wall Street Journal — EU, India Sign ‘Mother of All Deals’ to Boost Trade",
+              "url": "https://www.wsj.com/world/europe/eu-india-sign-mother-of-all-deals-to-boost-trade-f3f5fda5?mod=rss_worldnews"
+            }
+          ],
+          "origine": "veille",
+          "note": "Origine : flux RSS du 2026-12-18 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 7 média(s) : BBC, Foreign Policy, Hindustan Times, NDTV, Project Syndicate, Times of India, Wall Street Journal. Pays : GB, IN, INT, US. Registre de veille : economie. Score de priorité 100/100 (rang 3). Titre d'origine : « India and EU sign 'mother of all deals' as Trump reshapes global trade ». Articles de départ : https://www.bbc.co.uk/news/articles/c61wrrqwve1do?at_medium=RSS&at_campaign=rss | https://www.project-syndicate.org/commentary/trump-has-less-leverage-over-his-trading-partners-than-they-think-by-jayati-ghosh-2026-12?utm_source=rss&utm_medium=feed&utm_campaign=main&utm_content=en | https://foreignpolicy.com/2026/12/16/us-india-trade-deal-modi-trump-g20-summit/ | https://www.wsj.com/world/europe/eu-india-sign-mother-of-all-deals-to-boost-trade-f3f5fda5?mod=rss_worldnews. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+          "donnees": null,
+          "ajoute_le": "2026-12-18",
+          "publie_le": null,
+          "edition": null,
+          "enrichi_le": null
         },
         {
           "type": "sujet",
