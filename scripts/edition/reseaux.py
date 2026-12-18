@@ -129,6 +129,9 @@ LIEUX: list[tuple[str, str]] = [
 
 THEMES_DURABLES = [t for t in themes.LIBELLES if t not in themes.THEMES_LARGES and t != "Climat et météo"]
 
+# Pays qui relèvent du thème « Asie » (mêmes pays que sa définition dans themes.py).
+PAYS_ASIE = frozenset({"Chine", "Japon", "Corée du Nord", "Corée du Sud", "Inde", "Pakistan", "Bangladesh", "Birmanie", "Indonésie", "Philippines", "Vietnam"})
+
 
 def lieu_de(it: dict) -> str:
     """Le lieu cité le plus tôt dans le titre (« Serbie », « Corée du Nord »), sinon rien."""
@@ -192,6 +195,8 @@ def donnees_image(it: dict) -> dict:
     étiquette dorée `tag` : le thème (ou le lieu pour l'international)."""
     theme = it.get("theme") if it.get("theme") in THEMES_DURABLES else ""
     precis = etiquette_de(it) if it.get("domaine") == "international" else theme     # hors international : le thème seul, jamais un lieu
+    if not precis and it.get("domaine") != "international" and "Asie" in themes.LIBELLES and lieu_de(it) in PAYS_ASIE:
+        precis = "Asie"      # le classement n'a pas posé de thème, mais le titre est dans un pays d'Asie (ex. la Banque du Japon)
     rubrique = a.DOMAINES[it["domaine"]]
     return {"style": "actu", "title": it.get("titre_court") or it.get("titre_fr") or it["titre"], "resume": resume_de(it),
             "rubrique": rubrique, "tag": precis, "credit": it.get("image_source") or "", "focus": point_focal_de(it),
