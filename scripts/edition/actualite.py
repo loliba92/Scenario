@@ -2471,7 +2471,7 @@ CSS_PAGE = """
   .lect-barre{ height:3px; background:var(--hairline); margin:0 18px; width:calc(100% - 36px); border-radius:2px; overflow:hidden; }
   .lect-barre span{ display:block; height:100%; background:var(--gold); transition:width .2s; }
   .lect-scene{ flex:1 1 auto; overflow-y:auto; padding:16px 18px; outline:0; overscroll-behavior:contain; }
-  .lect-temps{ margin:0 0 12px; }
+  .lect-temps{ position:sticky; top:-16px; z-index:5; margin:-16px -18px 12px; padding:16px 18px 6px; background:var(--ink,#0e0c09); }   /* l'en-tête reste visible quand on fait défiler le texte */
   .lect-rew{ display:flex; flex-wrap:wrap; align-items:baseline; gap:2px 12px; margin:0 0 10px; }
   .lect-rew .actu-label{ margin:0; }
   .lect-quand{ font-size:.9rem; color:var(--paper-dim); }
