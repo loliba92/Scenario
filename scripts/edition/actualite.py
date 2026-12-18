@@ -2136,14 +2136,14 @@ JS_LECTEUR = """<script>
     couche.querySelector('.lect-prec').addEventListener('click', function () { aller(i - 1); });
     couche.querySelector('.lect-suiv').addEventListener('click', function () { aller(i + 1); });
     // Balayage : écouté sur toute la couche et déclenché dès que le doigt a assez bougé (sans attendre qu'il se lève :
-    // certains téléphones annulent le geste en cours de route). Pouce de gauche à droite = actualité plus ancienne.
+    // certains téléphones annulent le geste en cours de route). Pouce vers la gauche = actualité plus ancienne (sens validé par le propriétaire sur son téléphone).
     var fait = false;
     function debut(ev) { var t = ev.touches ? ev.touches[0] : ev; x0 = t.clientX; y0 = t.clientY; fait = false; }
     function mouvement(ev) {
       if (x0 === null || fait) return;
       var t = ev.touches ? ev.touches[0] : ev; if (!t) return;
       var dx = t.clientX - x0, dy = t.clientY - y0;
-      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.2) { fait = true; aller(dx > 0 ? i + 1 : i - 1); }
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.2) { fait = true; aller(dx < 0 ? i + 1 : i - 1); }
     }
     function fin() { x0 = null; }
     couche.addEventListener('touchstart', debut, { passive: true });
@@ -2185,7 +2185,7 @@ JS_LECTEUR = """<script>
       '</strong> \u00b7 ' + quand + '</span>' : '') +
       '<span class="lect-droite">' + risque + '<span class="lect-imp imp-' + imp + '"><svg viewBox="0 0 12 12" aria-hidden="true"><rect x="0" y="7" width="3" height="5" rx="1"' + (imp >= 1 ? '' : ' class="vide"') + '/><rect x="4.5" y="4" width="3" height="8" rx="1"' + (imp >= 2 ? '' : ' class="vide"') +
       '/><rect x="9" y="0" width="3" height="12" rx="1"' + (imp >= 3 ? '' : ' class="vide"') + '/></svg>' + (imp >= 3 ? 'Majeure' : 'Importante') + '</span></span></p><ol class="lect-rail" aria-label="Les 7 derniers jours">' + rail + '</ol><p class="lect-sens"><span>\u2190 Récent</span><span>Ancien \u2192</span></p>' +
-      (nouveau ? '<p class="lect-aide-geste">Faites glisser le doigt vers la droite pour passer à l\u2019actualité plus ancienne.</p>' : '');
+      (nouveau ? '<p class="lect-aide-geste">Faites glisser le doigt vers la gauche pour passer à l\u2019actualité plus ancienne.</p>' : '');
     el.querySelector('.lect-rail').addEventListener('click', function (ev) {
       var b = ev.target.closest ? ev.target.closest('.lect-jour') : null;
       if (b && !b.disabled) aller(indexDuJour(b.getAttribute('data-jour')));
@@ -2231,8 +2231,8 @@ JS_LECTEUR = """<script>
   document.addEventListener('keydown', function (ev) {
     if (!couche || couche.hidden) return;
     if (ev.key === 'Escape') fermer();
-    else if (ev.key === 'ArrowRight') aller(i + 1);
-    else if (ev.key === 'ArrowLeft') aller(i - 1);
+    else if (ev.key === 'ArrowLeft') aller(i + 1);
+    else if (ev.key === 'ArrowRight') aller(i - 1);
     else if (ev.key === 'Tab') {
       var f = Array.prototype.filter.call(couche.querySelectorAll('button:not([disabled]), a[href]'), function (n) { return n.offsetParent !== null; });
       if (!f.length) return;
@@ -2477,7 +2477,7 @@ CSS_PAGE = """
   .lect-sens{ display:flex; justify-content:space-between; margin:2px 0 0; font-size:.68rem; color:var(--paper-dim); letter-spacing:.04em; }
   .lect-aide-geste{ margin:6px 0 0; font-size:.8rem; color:var(--gold); }
   .lect-scene.rebond{ animation:lect-rebond .28s ease-out; }
-  @keyframes lect-rebond{ 0%{ transform:translateX(0); } 35%{ transform:translateX(-14px); } 100%{ transform:translateX(0); } }
+  @keyframes lect-rebond{ 0%{ transform:translateX(0); } 35%{ transform:translateX(14px); } 100%{ transform:translateX(0); } }
   @media (prefers-reduced-motion: reduce){ .lect-scene.rebond{ animation:none; } }
   .lect-rail{ list-style:none; margin:0; padding:0; display:flex; position:relative; }
   .lect-rail::before{ content:""; position:absolute; left:calc(100% / 14); right:calc(100% / 14); top:10px; height:2px; background:var(--hairline); }
