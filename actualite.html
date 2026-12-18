@@ -563,7 +563,7 @@
   .lect-barre{ height:3px; background:var(--hairline); margin:0 18px; width:calc(100% - 36px); border-radius:2px; overflow:hidden; }
   .lect-barre span{ display:block; height:100%; background:var(--gold); transition:width .2s; }
   .lect-scene{ flex:1 1 auto; overflow-y:auto; padding:16px 18px; outline:0; overscroll-behavior:contain; }
-  .lect-temps{ margin:0 0 14px; }
+  .lect-temps{ margin:0 0 12px; }
   .lect-rew{ display:flex; flex-wrap:wrap; align-items:baseline; gap:2px 12px; margin:0 0 10px; }
   .lect-rew .actu-label{ margin:0; }
   .lect-quand{ font-size:.9rem; color:var(--paper-dim); }
@@ -580,24 +580,63 @@
   .lect-imp.imp-3{ color:var(--gold); }
   .lect-carte .nw-imp{ display:none; }
   .lect-sens{ display:flex; justify-content:space-between; margin:2px 0 0; font-size:.68rem; color:var(--paper-dim); letter-spacing:.04em; }
-  .lect-aide-geste{ margin:6px 0 0; font-size:.8rem; color:var(--gold); }
+  .lect-aide-geste{ margin:4px 0 0; font-size:.78rem; color:var(--gold); }
   .lect-scene.rebond{ animation:lect-rebond .28s ease-out; }
   @keyframes lect-rebond{ 0%{ transform:translateX(0); } 35%{ transform:translateX(14px); } 100%{ transform:translateX(0); } }
   @media (prefers-reduced-motion: reduce){ .lect-scene.rebond{ animation:none; } }
   .lect-rail{ list-style:none; margin:0; padding:0; display:flex; position:relative; }
-  .lect-rail::before{ content:""; position:absolute; left:calc(100% / 14); right:calc(100% / 14); top:10px; height:2px; background:var(--hairline); }
+  .lect-rail::before{ content:""; position:absolute; left:calc(100% / 14); right:calc(100% / 14); top:9px; height:2px; background:var(--hairline); }
   .lect-rail li{ flex:1 1 0; display:flex; position:relative; color:var(--paper-dim); }
-  .lect-jour{ flex:1 1 auto; display:flex; flex-direction:column; align-items:center; gap:2px; font:inherit; color:inherit; background:none; border:0; padding:4px 0 6px; cursor:pointer; }
+  .lect-jour{ flex:1 1 auto; display:flex; flex-direction:column; align-items:center; gap:2px; font:inherit; color:inherit; background:none; border:0; padding:2px 0 2px; cursor:pointer; }
   .lect-jour:disabled{ opacity:.4; cursor:default; }
   .lect-jour:not(:disabled):hover .pt{ border-color:var(--gold); }
-  .lect-rail .pt{ width:12px; height:12px; border-radius:50%; background:var(--ink,#0e0c09); border:2px solid var(--hairline); box-sizing:border-box; }
+  .lect-rail .pt{ width:10px; height:10px; border-radius:50%; background:var(--ink,#0e0c09); border:2px solid var(--hairline); box-sizing:border-box; }
   .lect-rail b{ font-family:"JetBrains Mono",monospace; font-size:.74rem; font-weight:600; }
   .lect-rail i{ font-style:normal; font-size:.62rem; text-transform:uppercase; letter-spacing:.05em; }
   .lect-rail li.ici{ color:var(--gold); }
   .lect-rail li.ici .pt{ background:var(--gold); border-color:var(--gold); box-shadow:0 0 0 4px rgba(214,168,86,.22); }
-  .lect-carte{ margin:0; }
-  .lect-carte .nw-titre{ font-size:1.3rem; }
-  .lect-carte .nw-resume{ font-size:1rem; }
+  /* Carte de lecture : grande photo, domaine posé dessus, titre large, texte aéré, actions en boutons */
+  .lect{ background:radial-gradient(120% 60% at 50% -10%, rgba(214,168,86,.14), transparent 60%), var(--ink,#0e0c09); }
+  .lect-scene .lect-carte{ margin:0; background:none; border:0; border-radius:0; overflow:visible; display:block; box-shadow:none !important; }
+  .lect-scene .lect-carte > :not(.st){ margin-left:0; margin-right:0; }
+  .lect-carte.vers-ancien{ animation:lect-entre-d .3s cubic-bezier(.2,.7,.2,1); }
+  .lect-carte.vers-recent{ animation:lect-entre-g .3s cubic-bezier(.2,.7,.2,1); }
+  @keyframes lect-entre-d{ from{ opacity:0; transform:translateX(34px); } to{ opacity:1; transform:none; } }
+  @keyframes lect-entre-g{ from{ opacity:0; transform:translateX(-34px); } to{ opacity:1; transform:none; } }
+  @media (prefers-reduced-motion: reduce){ .lect-carte.vers-ancien, .lect-carte.vers-recent{ animation:none; } }
+  .lect-scene .lect-carte > .nw-fig{ position:relative; margin:0 0 18px; border-radius:18px; overflow:hidden; aspect-ratio:16/10; background:var(--surface-2,#1b1813);
+    box-shadow:0 14px 34px rgba(0,0,0,.45); }
+  .lect-scene .lect-carte > .nw-fig::after{ display:block; content:""; position:absolute; inset:auto 0 0 0; height:55%; pointer-events:none;
+    background:linear-gradient(to top, rgba(10,8,5,.82), transparent); }
+  .lect-scene .lect-carte .nw-repli{ position:absolute; inset:0; width:100%; height:100%; aspect-ratio:auto; background:linear-gradient(145deg, rgba(214,168,86,.22), rgba(214,168,86,.04)); }
+  .lect-scene .lect-carte .nw-repli .dm-ic{ width:54px; height:54px; opacity:.7; }
+  .lect-scene .lect-carte .nw-fig img{ border-radius:0; }
+  .lect-scene .lect-carte .lect-tag{ position:absolute; z-index:2; left:14px; bottom:14px; display:inline-flex; align-items:center; font-size:.72rem; letter-spacing:.08em;
+    color:#14110c; background:var(--gold); padding:6px 12px; border-radius:999px; }
+  .lect-scene .lect-carte .lect-tag .dm-ic{ width:1.15em; height:1.15em; margin-right:.5em; vertical-align:-.25em; }
+  .lect-scene .lect-carte .nw-fig figcaption{ z-index:2; right:10px; bottom:12px; }
+  .lect-scene .lect-carte .nw-meta{ margin:0 0 10px; gap:8px; }
+  .lect-scene .lect-carte .nw-date{ display:none; }
+  .lect-scene .lect-carte .nw-suite{ border:1px solid var(--gold); border-radius:999px; padding:3px 10px; font-size:.64rem; }
+  .lect-scene .lect-carte .nw-new{ border-radius:999px; padding:3px 10px; font-size:.64rem; }
+  .lect-scene .lect-carte .nw-titre{ font-size:1.72rem; line-height:1.18; letter-spacing:-.005em; margin:0 0 14px; text-wrap:balance; }
+  .lect-scene .lect-carte .nw-resume{ font-size:1.08rem; line-height:1.68; margin:0 0 22px; max-width:60ch; color:color-mix(in srgb,var(--paper) 92%,transparent); }
+  .lect-scene .lect-carte .nw-pied2{ display:flex; flex-wrap:nowrap; align-items:flex-start; justify-content:space-between; gap:10px 12px; margin:0 0 18px; padding:0; }
+  .lect-scene .lect-carte .nw-src{ display:flex; flex:1 1 0; min-width:0; flex-wrap:wrap; align-items:center; gap:8px 12px; }
+  .lect-scene .lect-carte .nw-src-a{ border:1px solid var(--gold); color:var(--gold); padding:9px 16px; border-radius:999px; font-size:.92rem; }
+  .lect-scene .lect-carte .nw-src-a:hover{ background:var(--gold); color:#14110c; }
+  .lect-scene .lect-carte .nw-aussi{ font-size:.8rem; }
+  .lect-scene .lect-carte .nw-part{ flex:none; margin-left:0; }
+  .lect-scene .lect-carte > .st{ margin:0; border:1px solid color-mix(in srgb,var(--gold) 45%,transparent); border-left:4px solid var(--gold); border-radius:14px;
+    background:color-mix(in srgb,var(--gold) 9%,var(--surface,#14110c)); padding:14px 16px 16px; gap:6px; }
+  .lect-scene .lect-carte > .st .st-l{ color:var(--gold); }
+  .lect-scene .lect-carte > .st .st-q{ font-size:1.12rem; line-height:1.35; }
+  @media (min-width:700px){
+    .lect > *{ max-width:720px; }
+    .lect-scene .lect-carte > .nw-fig{ aspect-ratio:16/8.5; }
+    .lect-scene .lect-carte .nw-titre{ font-size:2.1rem; }
+    .lect-scene .lect-carte .nw-resume{ font-size:1.14rem; }
+  }
   .lect-bas{ display:flex; gap:12px; padding:12px 18px 18px; border-top:1px solid var(--hairline); }
   .lect-bas button{ flex:1 1 0; font:inherit; font-weight:600; font-size:.95rem; border-radius:999px; padding:12px 14px; cursor:pointer; border:1px solid var(--hairline); background:none; color:var(--paper); }
   .lect-suiv{ background:var(--gold) !important; color:#14110c !important; border-color:var(--gold) !important; }
@@ -1249,7 +1288,7 @@
   // Mode lecture : les actualités importantes des 7 jours, une par une, dans l'ordre de la liste (déjà classée par importance).
   var ouvrir = document.getElementById('lect-ouvrir'), aide = document.getElementById('lect-aide'), liste = document.getElementById('liste-semaine');
   if (!ouvrir || !liste) return;
-  var MAX = 60, cartes = [], i = 0, couche = null, avant = null, x0 = null, y0 = null;
+  var MAX = 60, sens = 0, cartes = [], i = 0, couche = null, avant = null, x0 = null, y0 = null;
   function recolter() {
     var tout = Array.prototype.slice.call(liste.querySelectorAll('article.nw')), r = [];
     tout.forEach(function (c) { if (parseInt(c.getAttribute('data-imp') || '1', 10) >= 2 && r.length < MAX) r.push(c); });
@@ -1327,7 +1366,7 @@
       '</strong> · ' + quand + '</span>' : '') +
       '<span class="lect-droite">' + risque + '<span class="lect-imp imp-' + imp + '"><svg viewBox="0 0 12 12" aria-hidden="true"><rect x="0" y="7" width="3" height="5" rx="1"' + (imp >= 1 ? '' : ' class="vide"') + '/><rect x="4.5" y="4" width="3" height="8" rx="1"' + (imp >= 2 ? '' : ' class="vide"') +
       '/><rect x="9" y="0" width="3" height="12" rx="1"' + (imp >= 3 ? '' : ' class="vide"') + '/></svg>' + (imp >= 3 ? 'Majeure' : 'Importante') + '</span></span></p><ol class="lect-rail" aria-label="Les 7 derniers jours">' + rail + '</ol><p class="lect-sens"><span>← Récent</span><span>Ancien →</span></p>' +
-      (nouveau ? '<p class="lect-aide-geste">Faites glisser le doigt vers la gauche pour passer à l’actualité plus ancienne.</p>' : '');
+      (nouveau ? '<p class="lect-aide-geste">Glissez le doigt vers la gauche pour reculer dans le temps.</p>' : '');
     el.querySelector('.lect-rail').addEventListener('click', function (ev) {
       var b = ev.target.closest ? ev.target.closest('.lect-jour') : null;
       if (b && !b.disabled) aller(indexDuJour(b.getAttribute('data-jour')));
@@ -1342,6 +1381,9 @@
       sc.appendChild(frise(cartes[i].getAttribute('data-date'), parseInt(cartes[i].getAttribute('data-imp') || '1', 10), i === 0, cartes[i]));
       var c = cartes[i].cloneNode(true);
       c.removeAttribute('id'); c.removeAttribute('hidden'); c.classList.add('lect-carte');
+      if (sens) c.classList.add(sens > 0 ? 'vers-ancien' : 'vers-recent');
+      var fig = c.querySelector('.nw-fig'), tag = c.querySelector('.nw-tag');
+      if (fig && tag) { tag.classList.add('lect-tag'); fig.appendChild(tag); }      // le domaine se pose sur la photo
       Array.prototype.forEach.call(c.querySelectorAll('[id]'), function (n) { n.removeAttribute('id'); });
       sc.appendChild(c);
     }
@@ -1356,7 +1398,7 @@
     if (m === i && couche) {          // butée : petit rebond pour montrer que le geste est reconnu
       var sc = couche.querySelector('.lect-scene'); sc.classList.remove('rebond'); void sc.offsetWidth; sc.classList.add('rebond'); return;
     }
-    i = m; afficher();
+    sens = m > i ? 1 : -1; i = m; afficher();
   }
   function ouvrirLecteur() {
     cartes = recolter(); avant = document.activeElement;
