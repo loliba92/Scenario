@@ -2239,6 +2239,8 @@ JS_LECTEUR = """<script>
     if (avant && avant.focus) avant.focus();
   }
   ouvrir.addEventListener('click', ouvrirLecteur);
+  // Lien « On rembobine » de l'accueil : ouvre directement le lecteur.
+  if (/[?&]rembobine=1/.test(location.search)) { ouvrirLecteur(); if (history.replaceState) history.replaceState(null, '', location.pathname + location.hash); }
   document.addEventListener('keydown', function (ev) {
     if (!couche || couche.hidden) return;
     if (ev.key === 'Escape') fermer();
