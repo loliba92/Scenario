@@ -14,20 +14,20 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Scénario">
 <link rel="stylesheet" href="../assets/pwa-install.css">
-<meta name="description" content="Les romans, les écrivains, les pièces et le spectacle vivant… Chaque étape datée et les scénarios de Scénario. Mis à jour le jeudi 17 décembre 2026.">
+<meta name="description" content="Les romans, les écrivains, les pièces et le spectacle vivant… Chaque étape datée et les scénarios de Scénario. Mis à jour le vendredi 18 décembre 2026.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Scénario">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:url" content="https://lesscenarios.fr/dossiers/livres-et-theatre.html">
 <meta property="og:title" content="Livres et théâtre : l&#x27;actualité jour après jour — Scénario">
-<meta property="og:description" content="Les romans, les écrivains, les pièces et le spectacle vivant… Chaque étape datée et les scénarios de Scénario. Mis à jour le jeudi 17 décembre 2026.">
+<meta property="og:description" content="Les romans, les écrivains, les pièces et le spectacle vivant… Chaque étape datée et les scénarios de Scénario. Mis à jour le vendredi 18 décembre 2026.">
 <meta property="og:image" content="https://lesscenarios.fr/assets/social/dossiers/livres-et-theatre.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Scénario — dossier : Livres et théâtre">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Livres et théâtre : l&#x27;actualité jour après jour — Scénario">
-<meta name="twitter:description" content="Les romans, les écrivains, les pièces et le spectacle vivant… Chaque étape datée et les scénarios de Scénario. Mis à jour le jeudi 17 décembre 2026.">
+<meta name="twitter:description" content="Les romans, les écrivains, les pièces et le spectacle vivant… Chaque étape datée et les scénarios de Scénario. Mis à jour le vendredi 18 décembre 2026.">
 <meta name="twitter:image" content="https://lesscenarios.fr/assets/social/dossiers/livres-et-theatre.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -544,6 +544,71 @@
     color: var(--gold, #cf9d4c);
   }
 
+
+  /* ---- Mode lecture : une actualité à la fois ---- */
+  .lect-zone{ margin:14px 0 0; display:flex; flex-wrap:wrap; align-items:center; gap:8px 14px; }
+  .lect-ouvrir{ font:inherit; font-weight:600; font-size:.92rem; color:#14110c; background:var(--gold); border:0; border-radius:999px; padding:10px 18px; cursor:pointer; }
+  .lect-ouvrir:hover{ filter:brightness(1.08); }
+  .lect-ouvrir[hidden], .lect-aide[hidden]{ display:none; }
+  .lect-ico{ font-size:.75em; margin-right:4px; }
+  .lect-aide{ font-size:.85rem; color:var(--paper-dim); }
+  html.lect-ouvert{ overflow:hidden; overscroll-behavior-x:none; }
+  .lect-scene{ touch-action:pan-y; }  /* le navigateur ne garde que le défilement vertical : le balayage horizontal revient à la lecture */
+  .lect{ position:fixed; inset:0; z-index:99000; background:var(--ink,#0e0c09); display:flex; flex-direction:column; align-items:center; }
+  .lect[hidden]{ display:none; }
+  .lect > *{ width:100%; max-width:640px; }
+  .lect-haut{ display:flex; align-items:center; justify-content:space-between; padding:14px 18px 8px; }
+  .lect-cpt{ margin:0; font-family:"JetBrains Mono",monospace; font-size:.78rem; letter-spacing:.08em; text-transform:uppercase; color:var(--gold); font-weight:600; }
+  .lect-fermer{ font:inherit; font-size:.85rem; color:var(--paper); background:none; border:1px solid var(--hairline); border-radius:999px; padding:6px 14px; cursor:pointer; }
+  .lect-barre{ height:3px; background:var(--hairline); margin:0 18px; width:calc(100% - 36px); border-radius:2px; overflow:hidden; }
+  .lect-barre span{ display:block; height:100%; background:var(--gold); transition:width .2s; }
+  .lect-scene{ flex:1 1 auto; overflow-y:auto; padding:16px 18px; outline:0; overscroll-behavior:contain; }
+  .lect-temps{ margin:0 0 14px; }
+  .lect-rew{ display:flex; flex-wrap:wrap; align-items:baseline; gap:2px 12px; margin:0 0 10px; }
+  .lect-rew .actu-label{ margin:0; }
+  .lect-quand{ font-size:.9rem; color:var(--paper-dim); }
+  .lect-quand strong{ color:var(--paper); font-weight:600; display:inline-block; }
+  .lect-quand strong::first-letter{ text-transform:uppercase; }
+  .lect-droite{ margin-left:auto; display:inline-flex; align-items:center; gap:10px; flex-wrap:wrap; }
+  .lect-rk{ font-family:"JetBrains Mono",monospace; font-size:.62rem; letter-spacing:.05em; text-transform:uppercase; padding:1px 7px; border-radius:4px; border:1px solid var(--paper-dim); color:var(--paper-dim); white-space:nowrap; line-height:1.6; }
+  .lect-rk.rk-on{ border-color:var(--gold); color:var(--gold); }
+  .lect-carte .nw-rk{ display:none; }
+  .lect-imp{ margin-left:0; display:inline-flex; align-items:center; gap:6px; font-family:"JetBrains Mono",monospace; font-size:.68rem; font-weight:600;
+    letter-spacing:.06em; text-transform:uppercase; color:var(--paper); white-space:nowrap; }
+  .lect-imp svg{ width:12px; height:12px; fill:currentColor; flex:none; }
+  .lect-imp svg .vide{ opacity:.25; }
+  .lect-imp.imp-3{ color:var(--gold); }
+  .lect-carte .nw-imp{ display:none; }
+  .lect-sens{ display:flex; justify-content:space-between; margin:2px 0 0; font-size:.68rem; color:var(--paper-dim); letter-spacing:.04em; }
+  .lect-aide-geste{ margin:6px 0 0; font-size:.8rem; color:var(--gold); }
+  .lect-scene.rebond{ animation:lect-rebond .28s ease-out; }
+  @keyframes lect-rebond{ 0%{ transform:translateX(0); } 35%{ transform:translateX(-14px); } 100%{ transform:translateX(0); } }
+  @media (prefers-reduced-motion: reduce){ .lect-scene.rebond{ animation:none; } }
+  .lect-rail{ list-style:none; margin:0; padding:0; display:flex; position:relative; }
+  .lect-rail::before{ content:""; position:absolute; left:calc(100% / 14); right:calc(100% / 14); top:10px; height:2px; background:var(--hairline); }
+  .lect-rail li{ flex:1 1 0; display:flex; position:relative; color:var(--paper-dim); }
+  .lect-jour{ flex:1 1 auto; display:flex; flex-direction:column; align-items:center; gap:2px; font:inherit; color:inherit; background:none; border:0; padding:4px 0 6px; cursor:pointer; }
+  .lect-jour:disabled{ opacity:.4; cursor:default; }
+  .lect-jour:not(:disabled):hover .pt{ border-color:var(--gold); }
+  .lect-rail .pt{ width:12px; height:12px; border-radius:50%; background:var(--ink,#0e0c09); border:2px solid var(--hairline); box-sizing:border-box; }
+  .lect-rail b{ font-family:"JetBrains Mono",monospace; font-size:.74rem; font-weight:600; }
+  .lect-rail i{ font-style:normal; font-size:.62rem; text-transform:uppercase; letter-spacing:.05em; }
+  .lect-rail li.ici{ color:var(--gold); }
+  .lect-rail li.ici .pt{ background:var(--gold); border-color:var(--gold); box-shadow:0 0 0 4px rgba(214,168,86,.22); }
+  .lect-carte{ margin:0; }
+  .lect-carte .nw-titre{ font-size:1.3rem; }
+  .lect-carte .nw-resume{ font-size:1rem; }
+  .lect-bas{ display:flex; gap:12px; padding:12px 18px 18px; border-top:1px solid var(--hairline); }
+  .lect-bas button{ flex:1 1 0; font:inherit; font-weight:600; font-size:.95rem; border-radius:999px; padding:12px 14px; cursor:pointer; border:1px solid var(--hairline); background:none; color:var(--paper); }
+  .lect-suiv{ background:var(--gold) !important; color:#14110c !important; border-color:var(--gold) !important; }
+  .lect-bas button:disabled{ opacity:.35; cursor:default; }
+  .lect-fin{ padding:24px 0; }
+  .lect-fin h2{ font-family:"Fraunces",Georgia,serif; font-size:1.5rem; line-height:1.25; margin:0 0 12px; text-wrap:balance; }
+  .lect-fin p{ color:var(--paper-dim); line-height:1.5; }
+  .lect-fin-b{ display:flex; flex-wrap:wrap; gap:12px; margin-top:18px; }
+  .lect-lien, .lect-rejouer{ font:inherit; font-weight:600; font-size:.95rem; border-radius:999px; padding:11px 18px; cursor:pointer; text-decoration:none; }
+  .lect-lien{ background:var(--gold); color:#14110c; border:1px solid var(--gold); }
+  .lect-rejouer{ background:none; color:var(--paper); border:1px solid var(--hairline); }
   /* ---- Page « L'actualité » : deux niveaux seulement (Sur Scénario en cartes, le reste en liste), on ne signale que ce qui existe ---- */
   .actu-hero{ padding:28px 0 4px; border-bottom:0; }
   .nw-rk{ font-family:"JetBrains Mono",monospace; font-size:.58rem; letter-spacing:.05em; text-transform:uppercase; padding:1px 6px; border-radius:4px;
@@ -894,7 +959,7 @@
   @media (max-width:520px){ .dos-it{ padding:12px 14px 10px; } }
 
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "CollectionPage", "name": "Livres et théâtre : l'actualité jour après jour — Scénario", "url": "https://lesscenarios.fr/dossiers/livres-et-theatre.html", "inLanguage": "fr", "datePublished": "2026-12-12", "dateModified": "2026-12-17", "author": {"@type": "Person", "name": "Olivier Bertrand"}, "publisher": {"@type": "Organization", "name": "Scénario", "url": "https://lesscenarios.fr/", "logo": {"@type": "ImageObject", "url": "https://lesscenarios.fr/assets/logo-512.png", "width": 512, "height": 512}}, "isPartOf": {"@type": "WebSite", "name": "Scénario", "url": "https://lesscenarios.fr/"}, "mainEntity": {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Le site de téléchargement illégal Anna's Archive a été désactivé", "url": "https://www.lemonde.fr/pixels/article/2026/12/17/la-fin-d-anna-s-archive-l-un-des-plus-gros-sites-de-telechargement-illegal-de-livres-et-de-documents_6822580_4408996.html"}, {"@type": "ListItem", "position": 2, "name": "Lucie Rico remporte le Prix Roman des étudiants France Culture 2026", "url": "https://www.franceinfo.fr/culture/livres/prix-litteraires/l-ecrivaine-lucie-rico-remporte-le-prix-roman-des-etudiants-france-culture_8331648.html#xtor=RSS-3-%5Bculture%5D"}, {"@type": "ListItem", "position": 3, "name": "Des documents révèlent les difficultés financières de Shakespeare", "url": "https://phys.org/news/2026-12-shakespeare-early-financial-revealed-newly.html"}, {"@type": "ListItem", "position": 4, "name": "Les 12 meilleurs livres de sciences à offrir pour Noël 2026", "url": "https://www.lemonde.fr/sciences/article/2026/12/12/les-12-meilleurs-livres-de-sciences-a-offrir-pour-noel-2026_6821190_1650684.html"}, {"@type": "ListItem", "position": 5, "name": "Les meilleurs cadeaux pour les amoureux des livres en 2026", "url": "https://www.wired.com/story/gifts-for-book-lovers/"}]}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://lesscenarios.fr/"}, {"@type": "ListItem", "position": 2, "name": "L'actualité", "item": "https://lesscenarios.fr/actualite.html"}, {"@type": "ListItem", "position": 3, "name": "Livres et théâtre", "item": "https://lesscenarios.fr/dossiers/livres-et-theatre.html"}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "CollectionPage", "name": "Livres et théâtre : l'actualité jour après jour — Scénario", "url": "https://lesscenarios.fr/dossiers/livres-et-theatre.html", "inLanguage": "fr", "datePublished": "2026-12-12", "dateModified": "2026-12-18", "author": {"@type": "Person", "name": "Olivier Bertrand"}, "publisher": {"@type": "Organization", "name": "Scénario", "url": "https://lesscenarios.fr/", "logo": {"@type": "ImageObject", "url": "https://lesscenarios.fr/assets/logo-512.png", "width": 512, "height": 512}}, "isPartOf": {"@type": "WebSite", "name": "Scénario", "url": "https://lesscenarios.fr/"}, "mainEntity": {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Le site de téléchargement illégal Anna's Archive a été désactivé", "url": "https://www.lemonde.fr/pixels/article/2026/12/17/la-fin-d-anna-s-archive-l-un-des-plus-gros-sites-de-telechargement-illegal-de-livres-et-de-documents_6822580_4408996.html"}, {"@type": "ListItem", "position": 2, "name": "Lucie Rico remporte le Prix Roman des étudiants France Culture 2026", "url": "https://www.franceinfo.fr/culture/livres/prix-litteraires/l-ecrivaine-lucie-rico-remporte-le-prix-roman-des-etudiants-france-culture_8331648.html#xtor=RSS-3-%5Bculture%5D"}, {"@type": "ListItem", "position": 3, "name": "Des documents révèlent les difficultés financières de Shakespeare", "url": "https://phys.org/news/2026-12-shakespeare-early-financial-revealed-newly.html"}, {"@type": "ListItem", "position": 4, "name": "Les 12 meilleurs livres de sciences à offrir pour Noël 2026", "url": "https://www.lemonde.fr/sciences/article/2026/12/12/les-12-meilleurs-livres-de-sciences-a-offrir-pour-noel-2026_6821190_1650684.html"}, {"@type": "ListItem", "position": 5, "name": "Les meilleurs cadeaux pour les amoureux des livres en 2026", "url": "https://www.wired.com/story/gifts-for-book-lovers/"}]}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://lesscenarios.fr/"}, {"@type": "ListItem", "position": 2, "name": "L'actualité", "item": "https://lesscenarios.fr/actualite.html"}, {"@type": "ListItem", "position": 3, "name": "Livres et théâtre", "item": "https://lesscenarios.fr/dossiers/livres-et-theatre.html"}]}]}</script>
 </head>
 <body>
 
@@ -928,12 +993,12 @@
 <p class="actu-label">Dossier</p>
 <h1>Livres et théâtre</h1>
 <p class="actu-sous">Les romans, les écrivains, les pièces et le spectacle vivant.</p>
-<p class="actu-maj">Mis à jour le <time datetime="2026-12-17">jeudi 17 décembre 2026</time> · 5 actualités depuis le samedi 12 décembre</p>
+<p class="actu-maj">Mis à jour le <time datetime="2026-12-18">vendredi 18 décembre 2026</time> · 5 actualités depuis le samedi 12 décembre</p>
 <p class="actu-maj dos-signature">Publié par <a href="../le-projet.html">Scénario</a> · Directeur de la publication : Olivier Bertrand</p>
 </div></section>
-<section class="actu-bloc" id="chronologie"><div class="wrap dos-corps"><h2 class="actu-label">Jour après jour</h2><h3 class="dos-jour"><time datetime="2026-12-17">jeudi 17 décembre</time></h3><ul class="dos-liste"><li class="dos-it"><h3 class="dos-titre">Le site de téléchargement illégal Anna&#x27;s Archive a été désactivé</h3><p class="dos-resume">Anna&#x27;s Archive, l&#x27;un des plus gros sites de téléchargement illégal de livres, a été désactivé mercredi. Le portail rassemblait des centaines de millions d&#x27;ouvrages et de fichiers textes.</p><p class="dos-src">Repris par 3 médias · <a href="https://www.lemonde.fr/pixels/article/2026/12/17/la-fin-d-anna-s-archive-l-un-des-plus-gros-sites-de-telechargement-illegal-de-livres-et-de-documents_6822580_4408996.html" target="_blank" rel="noopener noreferrer">Le Monde</a></p></li></ul><h3 class="dos-jour"><time datetime="2026-12-16">mercredi 16 décembre</time></h3><ul class="dos-liste"><li class="dos-it"><h3 class="dos-titre">Lucie Rico remporte le Prix Roman des étudiants France Culture 2026</h3><p class="dos-resume">Lucie Rico a reçu le Prix Roman des étudiants France Culture 2026 pour son roman «&nbsp;Mais que fait ce sang sur le pull de Jennifer&nbsp;?&nbsp;». Le jury de 2 500 étudiants a récompensé cette réflexion sur le trauma et la mémoire.</p><p class="dos-src">Repris par 2 médias · <a href="https://www.franceinfo.fr/culture/livres/prix-litteraires/l-ecrivaine-lucie-rico-remporte-le-prix-roman-des-etudiants-france-culture_8331648.html#xtor=RSS-3-%5Bculture%5D" target="_blank" rel="noopener noreferrer">France Info</a>, <a href="https://www.radiofrance.fr/franceculture/podcasts/le-book-club/le-book-club-emission-du-mercredi-16-decembre-2026-9579628" target="_blank" rel="noopener noreferrer">France Culture</a></p></li><li class="dos-it"><h3 class="dos-titre">Des documents révèlent les difficultés financières de Shakespeare</h3><p class="dos-resume">Des documents judiciaires du XVIe siècle montrent que William Shakespeare a été poursuivi en justice pour dettes au début de sa carrière. Ces archives inédites éclairent les débuts difficiles du dramaturge.</p><p class="dos-src">Repris par 2 médias · <a href="https://phys.org/news/2026-12-shakespeare-early-financial-revealed-newly.html" target="_blank" rel="noopener noreferrer">Phys.org</a></p></li></ul><h3 class="dos-jour"><time datetime="2026-12-13">dimanche 13 décembre</time></h3><ul class="dos-liste"><li class="dos-it"><h3 class="dos-titre">Les 12 meilleurs livres de sciences à offrir pour Noël 2026</h3><p class="dos-resume">Le Monde a publié sa sélection des 12 meilleurs livres de sciences à offrir pour Noël 2026. Cette liste permet aux lecteurs de trouver des idées de cadeaux scientifiques pour les fêtes.</p><p class="dos-src">Repris par 2 médias · <a href="https://www.lemonde.fr/sciences/article/2026/12/12/les-12-meilleurs-livres-de-sciences-a-offrir-pour-noel-2026_6821190_1650684.html" target="_blank" rel="noopener noreferrer">Le Monde</a></p></li></ul><h3 class="dos-jour"><time datetime="2026-12-12">samedi 12 décembre</time></h3><ul class="dos-liste"><li class="dos-it"><h3 class="dos-titre">Les meilleurs cadeaux pour les amoureux des livres en 2026</h3><p class="dos-resume">Une sélection de cadeaux pour les passionnés de lecture est proposée, incluant liseuses, accessoires et coffrets de livres. Ces idées visent à faire plaisir à tout amateur de livres.</p><p class="dos-src">Repris par 2 médias · <a href="https://www.wired.com/story/gifts-for-book-lovers/" target="_blank" rel="noopener noreferrer">Wired</a></p></li></ul></div></section>
+<section class="actu-bloc" id="chronologie"><div class="wrap dos-corps"><h2 class="actu-label">Jour après jour</h2><h3 class="dos-jour"><time datetime="2026-12-17">jeudi 17 décembre</time></h3><ul class="dos-liste"><li class="dos-it"><h3 class="dos-titre">Le site de téléchargement illégal Anna&#x27;s Archive a été désactivé</h3><p class="dos-resume">Anna&#x27;s Archive, l&#x27;un des plus gros sites de téléchargement illégal de livres, a été désactivé mercredi. Le portail rassemblait des centaines de millions d&#x27;ouvrages et de fichiers textes.</p><p class="dos-src">Repris par 3 médias · <a href="https://www.lemonde.fr/pixels/article/2026/12/17/la-fin-d-anna-s-archive-l-un-des-plus-gros-sites-de-telechargement-illegal-de-livres-et-de-documents_6822580_4408996.html" target="_blank" rel="noopener noreferrer">Le Monde</a>, <a href="https://www.engadget.com/2348992/shadow-library-search-engine-annas-archive-goes-offline-after-an-apparent-enforcement-action/" target="_blank" rel="noopener noreferrer">Engadget</a></p></li></ul><h3 class="dos-jour"><time datetime="2026-12-16">mercredi 16 décembre</time></h3><ul class="dos-liste"><li class="dos-it"><h3 class="dos-titre">Lucie Rico remporte le Prix Roman des étudiants France Culture 2026</h3><p class="dos-resume">Lucie Rico a reçu le Prix Roman des étudiants France Culture 2026 pour son roman «&nbsp;Mais que fait ce sang sur le pull de Jennifer&nbsp;?&nbsp;». Le jury de 2 500 étudiants a récompensé cette réflexion sur le trauma et la mémoire.</p><p class="dos-src">Repris par 2 médias · <a href="https://www.franceinfo.fr/culture/livres/prix-litteraires/l-ecrivaine-lucie-rico-remporte-le-prix-roman-des-etudiants-france-culture_8331648.html#xtor=RSS-3-%5Bculture%5D" target="_blank" rel="noopener noreferrer">France Info</a>, <a href="https://www.radiofrance.fr/franceculture/podcasts/le-book-club/le-book-club-emission-du-mercredi-16-decembre-2026-9579628" target="_blank" rel="noopener noreferrer">France Culture</a></p></li><li class="dos-it"><h3 class="dos-titre">Des documents révèlent les difficultés financières de Shakespeare</h3><p class="dos-resume">Des documents judiciaires du XVIe siècle montrent que William Shakespeare a été poursuivi en justice pour dettes au début de sa carrière. Ces archives inédites éclairent les débuts difficiles du dramaturge.</p><p class="dos-src">Repris par 2 médias · <a href="https://phys.org/news/2026-12-shakespeare-early-financial-revealed-newly.html" target="_blank" rel="noopener noreferrer">Phys.org</a></p></li></ul><h3 class="dos-jour"><time datetime="2026-12-13">dimanche 13 décembre</time></h3><ul class="dos-liste"><li class="dos-it"><h3 class="dos-titre">Les 12 meilleurs livres de sciences à offrir pour Noël 2026</h3><p class="dos-resume">Le Monde a publié sa sélection des 12 meilleurs livres de sciences à offrir pour Noël 2026. Cette liste permet aux lecteurs de trouver des idées de cadeaux scientifiques pour les fêtes.</p><p class="dos-src">Repris par 2 médias · <a href="https://www.lemonde.fr/sciences/article/2026/12/12/les-12-meilleurs-livres-de-sciences-a-offrir-pour-noel-2026_6821190_1650684.html" target="_blank" rel="noopener noreferrer">Le Monde</a></p></li></ul><h3 class="dos-jour"><time datetime="2026-12-12">samedi 12 décembre</time></h3><ul class="dos-liste"><li class="dos-it"><h3 class="dos-titre">Les meilleurs cadeaux pour les amoureux des livres en 2026</h3><p class="dos-resume">Une sélection de cadeaux pour les passionnés de lecture est proposée, incluant liseuses, accessoires et coffrets de livres. Ces idées visent à faire plaisir à tout amateur de livres.</p><p class="dos-src">Repris par 2 médias · <a href="https://www.wired.com/story/gifts-for-book-lovers/" target="_blank" rel="noopener noreferrer">Wired</a></p></li></ul></div></section>
 <section class="actu-bloc" id="editeur"><div class="wrap dos-corps"><h2 class="actu-label">Qui publie ce dossier</h2><p class="dos-editeur">Ce dossier est publié par <a href="../le-projet.html">Scénario</a>, site édité par Olivier Bertrand, directeur de la publication (<a href="../mentions-legales.html">mentions légales</a>). Les résumés « En clair » sont rédigés avec l'aide d'une intelligence artificielle, sous supervision humaine ; chaque actualité renvoie vers les articles des médias cités, qui restent la source. Une erreur à signaler&nbsp;? <a href="../contact.html">Écrivez-nous</a>.</p></div></section>
-<section class="actu-bloc" id="autres-dossiers"><div class="wrap dos-corps"><h2 class="actu-label">Autres dossiers</h2><ul class="dos-autres"><li><a href="/dossiers/intelligence-artificielle.html">Intelligence artificielle</a></li><li><a href="/dossiers/trump-et-etats-unis.html">Trump et États-Unis</a></li><li><a href="/dossiers/asie.html">Asie</a></li><li><a href="/dossiers/presidentielle-2027.html">Présidentielle 2027</a></li><li><a href="/dossiers/proche-orient.html">Proche-Orient</a></li><li><a href="/dossiers/cinema-et-series.html">Cinéma et séries</a></li><li><a href="/dossiers/cybersecurite.html">Cybersécurité</a></li><li><a href="/dossiers/extreme-droite-en-europe.html">Extrême droite en Europe</a></li></ul><p class="dos-retour"><a href="../actualite.html">← L'actualité du jour</a></p></div></section>
+<section class="actu-bloc" id="autres-dossiers"><div class="wrap dos-corps"><h2 class="actu-label">Autres dossiers</h2><ul class="dos-autres"><li><a href="/dossiers/intelligence-artificielle.html">Intelligence artificielle</a></li><li><a href="/dossiers/trump-et-etats-unis.html">Trump et États-Unis</a></li><li><a href="/dossiers/asie.html">Asie</a></li><li><a href="/dossiers/presidentielle-2027.html">Présidentielle 2027</a></li><li><a href="/dossiers/proche-orient.html">Proche-Orient</a></li><li><a href="/dossiers/cinema-et-series.html">Cinéma et séries</a></li><li><a href="/dossiers/extreme-droite-en-europe.html">Extrême droite en Europe</a></li><li><a href="/dossiers/cybersecurite.html">Cybersécurité</a></li></ul><p class="dos-retour"><a href="../actualite.html">← L'actualité du jour</a></p></div></section>
 </main>
 
 <section class="follow-block" id="nous-suivre">
