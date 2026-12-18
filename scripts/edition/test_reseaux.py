@@ -303,6 +303,13 @@ class ImageActualiteTest(unittest.TestCase):
         it["theme"] = "Climat et météo"          # thème trop large : pas d'étiquette
         self.assertEqual(r.donnees_image(it)["tag"], "")
 
+    def test_pays_d_asie_sans_theme_donne_l_etiquette_asie(self):
+        it = item("x", "La Banque du Japon relève ses taux à leur plus haut niveau depuis 31 ans")
+        it["domaine"], it["theme"] = "economie-entreprises", ""
+        self.assertEqual(r.donnees_image(it)["tag"], "Asie")
+        it["titre_fr"] = "La Banque centrale européenne relève ses taux"        # aucun pays d'Asie : pas d'étiquette inventée
+        self.assertEqual(r.donnees_image(it)["tag"], "")
+
     def test_titre_court_et_phrase_d_explication(self):
         it = item("x", "Le gouvernement israélien est marqué par l'attaque du 7 octobre, selon plusieurs médias")
         it["titre_court"] = "La coalition d'Eisenkot marquée par le 7 octobre"
