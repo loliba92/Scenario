@@ -1931,7 +1931,7 @@ def rendre_contenu(donnees: dict, histo_themes: dict | None = None, registre_the
          f'<p class="actu-label"><time datetime="{e(donnees["genere_le"])}">{e(jour_complet(aujourdhui).replace(f" {aujourdhui.year}", ""))}</time> · '
          f'{e(f"{int(sources.get("articles_lus") or 0):,}".replace(",", "\u00a0"))}\u00a0articles lus</p>',
          "<h1>L'actualité par Scénario</h1>",
-         '<p class="actu-sous">Les nouvelles qui comptent, résumées en deux phrases. Quand Scénario en fait une édition, le lien est sur la carte.</p>',
+         '<p class="actu-sous">Tout scénario part de l’actualité.</p>',
          '<p class="lect-zone"><button type="button" class="lect-ouvrir" id="lect-ouvrir" aria-haspopup="dialog" hidden>'
          '<svg class="lect-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11 6v12L2.5 12zM21.5 6v12L13 12z"/></svg>On rembobine</button>'
          '<span class="lect-aide" id="lect-aide" hidden>Les temps forts des 7 derniers jours, un par un.</span></p>',
