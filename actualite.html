@@ -553,7 +553,7 @@
   .lect-ico{ font-size:.75em; margin-right:4px; }
   .lect-aide{ font-size:.85rem; color:var(--paper-dim); }
   html.lect-ouvert{ overflow:hidden; overscroll-behavior-x:none; }
-  .lect-scene{ touch-action:pan-y; }  /* le navigateur ne garde que le défilement vertical : le balayage horizontal revient à la lecture */
+  .lect, .lect-scene{ touch-action:pan-y; }  /* le navigateur ne garde que le défilement vertical : le balayage horizontal revient à la lecture */
   .lect{ position:fixed; inset:0; z-index:99000; background:var(--ink,#0e0c09); display:flex; flex-direction:column; align-items:center; }
   .lect[hidden]{ display:none; }
   .lect > *{ width:100%; max-width:640px; }
@@ -1277,14 +1277,26 @@
     couche.querySelector('.lect-fermer').addEventListener('click', fermer);
     couche.querySelector('.lect-prec').addEventListener('click', function () { aller(i - 1); });
     couche.querySelector('.lect-suiv').addEventListener('click', function () { aller(i + 1); });
-    var sc = couche.querySelector('.lect-scene');
-    sc.addEventListener('touchstart', function (ev) { var t = ev.changedTouches[0]; x0 = t.clientX; y0 = t.clientY; }, { passive: true });
-    sc.addEventListener('touchcancel', function () { x0 = null; }, { passive: true });
-    sc.addEventListener('touchend', function (ev) {
-      if (x0 === null) return;
-      var t = ev.changedTouches[0], dx = t.clientX - x0, dy = t.clientY - y0; x0 = null;
-      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.2) aller(dx > 0 ? i + 1 : i - 1);   // choix du propriétaire : frise du récent (gauche) à l'ancien (droite), pouce de gauche à droite = plus ancien
-    }, { passive: true });
+    // Balayage : écouté sur toute la couche et déclenché dès que le doigt a assez bougé (sans attendre qu'il se lève :
+    // certains téléphones annulent le geste en cours de route). Pouce de gauche à droite = actualité plus ancienne.
+    var fait = false;
+    function debut(ev) { var t = ev.touches ? ev.touches[0] : ev; x0 = t.clientX; y0 = t.clientY; fait = false; }
+    function mouvement(ev) {
+      if (x0 === null || fait) return;
+      var t = ev.touches ? ev.touches[0] : ev; if (!t) return;
+      var dx = t.clientX - x0, dy = t.clientY - y0;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.2) { fait = true; aller(dx > 0 ? i + 1 : i - 1); }
+    }
+    function fin() { x0 = null; }
+    couche.addEventListener('touchstart', debut, { passive: true });
+    couche.addEventListener('touchmove', mouvement, { passive: true });
+    couche.addEventListener('touchend', fin, { passive: true });
+    couche.addEventListener('touchcancel', fin, { passive: true });
+    if (window.PointerEvent) {          // souris et stylet (ordinateur) : glisser avec le bouton enfoncé
+      couche.addEventListener('pointerdown', function (ev) { if (ev.pointerType === 'mouse' && ev.button === 0 && !ev.target.closest('button, a')) debut(ev); });
+      couche.addEventListener('pointermove', function (ev) { if (ev.pointerType === 'mouse' && ev.buttons === 1) mouvement(ev); });
+      couche.addEventListener('pointerup', fin);
+    }
   }
   function carteFinale() {
     return '<div class="lect-fin"><p class="actu-label">Vous avez tout lu</p><h2>Voilà les ' + cartes.length + ' actualités importantes des 7 jours.</h2>' +
