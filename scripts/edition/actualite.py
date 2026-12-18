@@ -1930,7 +1930,7 @@ def rendre_contenu(donnees: dict, histo_themes: dict | None = None, registre_the
          '<section class="hero actu-hero"><div class="wrap">',
          '<p class="actu-label">Ce que dit la presse</p>',
          "<h1>L'actualité par Scénario</h1>",
-         '<p class="actu-sous">Les sujets du jour en deux phrases. Quand Scénario en tire une édition, vous la trouvez ici.</p>',
+         '<p class="actu-sous">Les nouvelles qui comptent, résumées en deux phrases. Quand Scénario en fait une édition, le lien est sur la carte.</p>',
          f'<p class="actu-maj"><time datetime="{e(donnees["genere_le"])}">{e(jour_complet(aujourdhui))}</time> · '
          f'{e(f"{int(sources.get("articles_lus") or 0):,}".replace(",", " "))} articles lus</p>',
          '<p class="lect-zone"><button type="button" class="lect-ouvrir" id="lect-ouvrir" aria-haspopup="dialog" hidden>'
