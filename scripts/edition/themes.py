@@ -101,6 +101,13 @@ def _texte(it: dict) -> str:
     return " ".join(str(it.get(c) or "") for c in ("titre_fr", "titre", "en_clair")).lower()
 
 
+def theme_asie(it: dict) -> bool:
+    """Vrai si le TITRE cite un pays d'Asie (mêmes mots que le thème « Asie »). Le résumé ne compte pas : trop de faux positifs."""
+    motif = next((m for lib, _e, m in THEMES if lib == "Asie"), None)
+    titre = " ".join(str(it.get(c) or "") for c in ("titre_fr", "titre")).lower()
+    return bool(motif and re.search(motif, titre))
+
+
 def theme_local(it: dict) -> str:
     """Repli sans modèle : le premier thème dont un mot-clé figure dans le titre ou le résumé."""
     t = _texte(it)
@@ -229,6 +236,9 @@ def attribuer(items: list[dict], appel=None, journal=print, registre: dict | Non
                 continue
             it["theme"], it["theme_origine"] = theme_local(it), "mots-cles"
             bilan["mots_cles"] += 1
+    for it in items:
+        if not it.get("theme") and theme_asie(it):
+            it["theme"] = "Asie"        # le classement n'a posé aucun thème, mais le titre est dans un pays d'Asie
     return bilan
 
 
