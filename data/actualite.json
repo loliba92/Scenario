@@ -381,7 +381,11 @@
     "doublon_de": "aux-philippines-la-vice-presidente-sara-duterte-destituee-le",
     "theme_v": 3,
     "theme": "Asie",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "titre_fr": "Le Sénat philippin destitue et rend inéligible la vice-présidente Sara Duterte",
+    "en_clair": "Le Sénat philippin a destitué la vice-présidente Sara Duterte, la rendant inéligible à toute fonction publique. Elle ne pourra plus jamais se présenter à une élection.",
+    "titre_court": "Sara Duterte destituée et bannie de la vie politique",
+    "matiere_modele": "international"
    },
    {
     "id": "l-ue-inflige-une-amende-de-deux-milliards-a-tiktok-pour-avoi",
@@ -568,7 +572,7 @@
     "note": 3,
     "importance": "haute",
     "une": false,
-    "titre_fr": "Pourquoi les pays continuent-ils de conclure des accords commerciaux avec Trump ?",
+    "titre_fr": "L'Inde et l'UE signent un accord commercial majeur malgré les droits de douane de Trump",
     "coherence": "a02cadff8932",
     "climat_ia": true,
     "climat": {
@@ -581,7 +585,10 @@
     "theme": "Trump et États-Unis",
     "theme_origine": "modele",
     "image": "https://webapi.project-syndicate.org/library/7afbbeea1ccd304e223b9a6f5e5f67cd.2-1-super.1.jpg?v=a8343148",
-    "image_source": "Project Syndicate"
+    "image_source": "Project Syndicate",
+    "en_clair": "L'Inde et l'Union européenne ont signé un accord commercial qui ouvre leurs marchés et redessine leurs relations. Cet accord intervient alors que le président américain Donald Trump mène une guerre tarifaire mondiale.",
+    "titre_court": "Inde et UE signent un accord commercial",
+    "matiere_modele": "international"
    },
    {
     "id": "la-france-rend-hommage-a-ginette-kolinka-dans-une-ceremonie-",
@@ -749,7 +756,11 @@
     },
     "theme_v": 3,
     "theme": "Trump et États-Unis",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "titre_fr": "Howard Lutnick exaspère les sénateurs lors de son témoignage sur l'affaire Nvidia",
+    "en_clair": "Le secrétaire au Commerce américain Howard Lutnick a exaspéré les sénateurs lors de son témoignage sur le scandale Nvidia. Les sénateurs veulent savoir quand son département a découvert que des puces avancées de Nvidia parvenaient en Chine.",
+    "titre_court": "Lutnick interrogé sur les puces Nvidia en Chine",
+    "matiere_modele": "economie-entreprises"
    },
    {
     "id": "over-200m-worth-of-stolen-nvidia-chips-found-in-two-trucks-i",
@@ -1584,7 +1595,7 @@
     "image_source": "Japan Times",
     "importance": "normale",
     "une": false,
-    "titre_fr": "Sous leur aile : les « mères » humaines qui ont mené une odyssée d’ibis",
+    "titre_fr": "Des « mères » humaines guident des ibis menacés vers la vie sauvage en Espagne",
     "coherence": "b98e91c43472",
     "climat_ia": true,
     "climat": {
@@ -1595,7 +1606,10 @@
     },
     "theme_v": 3,
     "theme": "",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "en_clair": "Un groupe de conservation a relâché 15 ibis chauves dans la nature en Espagne, après les avoir élevés avec des « mères » adoptives humaines. L'espèce avait disparu d'Europe il y a plus de 300 ans à cause de la chasse.",
+    "titre_court": "Des humaines guident des ibis vers la vie sauvage",
+    "matiere_modele": "sciences-environnement"
    },
    {
     "id": "readying-contingency-plans-for-potential-us-strikes-cuba-mil",
@@ -1932,7 +1946,7 @@
     "image_source": "The Hindu",
     "importance": "normale",
     "une": false,
-    "titre_fr": "14 femmes et enfants se noient alors qu’un bateau de migrants heurte des rochers au large de Lampedusa",
+    "titre_fr": "14 migrants, dont six enfants, se noient après le naufrage de leur canot près de Lampedusa",
     "coherence": "ded6074ba12e",
     "climat_ia": true,
     "climat": {
@@ -1943,7 +1957,10 @@
     },
     "theme_v": 3,
     "theme": "",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "en_clair": "Un canot pneumatique transportant des migrants a heurté des rochers près de l'île italienne de Lampedusa, tuant 14 personnes dont six enfants. Trente-deux autres migrants ont été secourus par les autorités italiennes.",
+    "titre_court": "14 migrants meurent au large de Lampedusa",
+    "matiere_modele": "international"
    },
    {
     "id": "elizabeth-holmes-seeks-to-overturn-fraud-conviction-saying-e",
@@ -2096,7 +2113,10 @@
     "theme": "Proche-Orient",
     "theme_origine": "modele",
     "image": "https://cassette.sphdigital.com.sg/image/straitstimes/7b76ff1c9adc87fb48efc54f3eefaa1b3db47be1b743b4ad26f1f867d8acff0a?t=og",
-    "image_source": "Straits Times"
+    "image_source": "Straits Times",
+    "en_clair": "Israël s'est engagé à protéger les médias après que des manifestants de droite ont agressé une équipe de télévision à Jérusalem. Cette promesse vise à garantir la sécurité des journalistes dans un climat de tensions politiques.",
+    "titre_court": "Israël promet de protéger les médias",
+    "matiere_modele": "politique-institutions"
    },
    {
     "id": "israel-approves-advancement-of-plans-for-new-settlements-in-",
@@ -4255,7 +4275,7 @@
      "importance": 20
     },
     "theme_v": 3,
-    "theme": "",
+    "theme": "Asie",
     "theme_origine": "modele",
     "climat_ia": true
    },
@@ -7791,7 +7811,7 @@
      "importance": 8
     },
     "theme_v": 3,
-    "theme": "",
+    "theme": "Asie",
     "theme_origine": "modele",
     "image": "https://www.sciencedaily.com/images/1920/crystals-in-bone.webp",
     "image_source": "ScienceDaily",
@@ -9148,7 +9168,7 @@
      "importance": 44
     },
     "theme_v": 3,
-    "theme": "",
+    "theme": "Asie",
     "theme_origine": "modele",
     "climat_ia": true
    },
@@ -10222,7 +10242,7 @@
     },
     "note": 4,
     "titre_fr": "Huit pays expriment leur inquiétude face à l'escalade militaire au Soudan",
-    "theme": "",
+    "theme": "Asie",
     "theme_origine": "modele",
     "theme_v": 3,
     "importance": "haute",
@@ -12597,7 +12617,7 @@
      "importance": 8
     },
     "theme_v": 3,
-    "theme": "",
+    "theme": "Asie",
     "theme_origine": "modele",
     "climat_ia": true
    },
@@ -12640,7 +12660,7 @@
     "en_clair": "Les surfaces cultivées en pavot près de la frontière indienne ont augmenté, selon un rapport de l'ONU. Le coup d'État de 2021 a exacerbé les conflits et poussé les agriculteurs vers l'économie de l'opium.",
     "matiere_modele": "international",
     "theme_origine": "modele",
-    "theme": "",
+    "theme": "Asie",
     "theme_v": 3,
     "importance": "normale",
     "une": false,
@@ -13149,7 +13169,7 @@
     "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/1336/live/6afb3cb0-f78f-11f1-9763-ff4dc6fa8c92.jpg",
     "image_source": "BBC World",
     "titre_fr": "Course contre la montre pour retrouver des mineurs piégés en Inde",
-    "theme": "",
+    "theme": "Asie",
     "theme_origine": "modele",
     "theme_v": 3,
     "importance": "normale",
@@ -13307,7 +13327,7 @@
      "importance": 8
     },
     "theme_v": 3,
-    "theme": "",
+    "theme": "Asie",
     "theme_origine": "modele",
     "climat_ia": true
    },
@@ -14021,7 +14041,7 @@
      "importance": 32
     },
     "theme_v": 3,
-    "theme": "",
+    "theme": "Asie",
     "theme_origine": "modele",
     "image": "https://images.euronews.com/articles/stories/10/03/25/65/1200x675_cmsv2_598c3697-9128-566e-89bb-97fd5afdd14a-10032565.jpg",
     "image_source": "Euronews",
@@ -15001,7 +15021,7 @@
      "importance": 12
     },
     "theme_v": 3,
-    "theme": "",
+    "theme": "Asie",
     "theme_origine": "modele",
     "climat_ia": true
    },
@@ -15178,7 +15198,7 @@
     "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/632f/live/8acd1ec0-f693-11f1-8f90-d52a49eac251.jpg",
     "image_source": "BBC World",
     "titre_fr": "Un tigre évadé capturé vivant en Inde après une semaine de cavale",
-    "theme": "",
+    "theme": "Asie",
     "theme_origine": "modele",
     "theme_v": 3,
     "importance": "normale",
@@ -15459,7 +15479,7 @@
      "importance": 12
     },
     "theme_v": 3,
-    "theme": "",
+    "theme": "Asie",
     "theme_origine": "modele",
     "image": "https://thediplomat.com/wp-content/uploads/2026/12/sizes/td-story-s-2/thediplomat_2026-12-12-003324.jpg",
     "image_source": "The Diplomat",
@@ -15598,7 +15618,7 @@
     },
     "note": 2,
     "titre_fr": "Oiseaux ou drones : une politique dangereuse à la frontière entre l'Inde et le Bangladesh",
-    "theme": "",
+    "theme": "Asie",
     "theme_origine": "modele",
     "theme_v": 3,
     "importance": "normale",
@@ -16504,7 +16524,7 @@
     "matiere_modele": "international",
     "coherence": "361fd3b738ba",
     "theme_v": 3,
-    "theme": "",
+    "theme": "Asie",
     "theme_origine": "modele",
     "climat": {
      "sens": "off",
@@ -17456,7 +17476,7 @@
     "matiere_modele": "culture-divertissement",
     "coherence": "b9281f793a67",
     "theme_v": 3,
-    "theme": "",
+    "theme": "Asie",
     "theme_origine": "modele"
    },
    {
@@ -18391,7 +18411,7 @@
      "importance": 8
     },
     "theme_v": 3,
-    "theme": "",
+    "theme": "Asie",
     "theme_origine": "modele",
     "doublon_de": "india-canada-trade-deal-tariffs-on-nearly-100-products-to-be"
    },
@@ -18549,7 +18569,7 @@
      "importance": 16
     },
     "theme_v": 3,
-    "theme": "",
+    "theme": "Asie",
     "theme_origine": "modele",
     "climat_ia": true
    },
@@ -19375,7 +19395,7 @@
     "coherence": "9760e745cfe1",
     "doublon_de": "north-korea-fires-ballistic-missiles-into-sea-for-second-str",
     "theme_v": 3,
-    "theme": "",
+    "theme": "Asie",
     "theme_origine": "modele"
    }
   ]
