@@ -1,7 +1,7 @@
 {
   "version": 2,
   "meta": {
-    "md_sha256": "7210812d2de045dae3b8dac56dfebba6b1dd063abcae875b88c03a9a9871b870"
+    "md_sha256": "b9f61220351ace73d6954ccaafe0fd43611a590495277fcc03912f2b027c04d2"
   },
   "preambule": "# Sujets prioritaires — Scénario\n\nCe fichier pilote le choix des sujets. **Avant l'auto-sélection**, la routine lit ce fichier :\nelle prend le **premier sujet non coché** de la section qui correspond au **registre du jour**,\nle traite (en gardant le format et les restrictions habituelles), puis **coche la case**.\nSi la section du jour est vide ou tout est coché → elle repasse en **auto-sélection normale**.\n\n**Comment l'utiliser :**\n- L'ordre = l'ordre de priorité (le sujet le plus haut est traité en premier).\n- `- [ ]` = à traiter · `- [x]` = déjà publié (la routine coche toute seule).\n- Ajoute / réordonne / supprime des lignes quand tu veux.\n- Une ligne dans « 🔥 Priorité absolue » passe **avant tout**, quel que soit le jour.\n\n> **Règle d'or — ne jamais l'oublier.** Chaque sujet est une **problématique à issue ouverte**, avec **3 scénarios derrière** (favorable / stable / dégradé). L'accroche peut être courte et percutante pour attraper le lecteur, mais la question posée doit **toujours pouvoir se trancher en trois scénarios chiffrés** — sinon, ce n'est pas un sujet pour Scénario.\n\n**Chaque sujet est un DOSSIER** (depuis le 1er octobre 2026) : sous sa ligne, des commentaires étiquetés donnent son\n`id`, son `contexte` (ce qui se passe, à vérifier), son `rationnel` (pourquoi ce sujet, pourquoi l'issue est ouverte),\nses `mots-clés` (de quoi chercher les articles), ses scénarios en brouillon, ses pistes de sources. Quand tu retiens un\nsujet : recopie son `id` exact dans `sujet.origine_id` du brief, lance tes recherches avec ses mots-clés, et vérifie ses\nfaits (jamais recopiés sans confirmation). `python scripts/edition/sujets.py prochain` affiche le dossier du sujet du jour.\n\n---",
   "sections": [
@@ -730,6 +730,57 @@
         {
           "type": "commentaire",
           "texte": "Registre scindé le 12 août (retour utilisateur) : la géopolitique dure (conflits, diplomatie, États) et l'économie mondiale (marchés, monnaies, dette, matières premières) partageaient jusque-là le même slot du lundi, ce qui tassait deux blocs très différents dans une seule file. L'économie mondiale a sa propre section dimanche (voir plus bas) — la case libérée vient de la fusion des deux jours culture (française + internationale) en un seul, samedi. **Règle de classement pour les sujets à cheval sur les deux** (ex. guerres commerciales, tarifs douaniers) : si l'enjeu central est un rapport de force entre États (qui menace qui, qui négocie quoi) → géopolitique/lundi ; si l'enjeu central est un indicateur chiffré ou un marché (prix, taux, dette, cours) → économie/dimanche. Cas tranchés le 12 août à titre d'exemple : \"Guerre commerciale USA-Chine\" reste ici (framing État contre État, guerre froide) ; \"Droits de douane de Trump\" part en économie (contenu réel = batailles judiciaires et chiffres de recettes tarifaires, pas un rapport de force diplomatique). Les vieilles éditions déjà publiées gardent leur tag d'origine (`geopolitique`), jamais retaggées rétroactivement — voir docs/tags.md."
+        },
+        {
+          "type": "sujet",
+          "id": "geopolitique-l-ukraine-et-la-moldavie-peuvent-elles-adherer",
+          "titre": "L'Ukraine et la Moldavie peuvent-elles adhérer à l'UE avant 2030 malgré les obstacles ?",
+          "question": "D'ici 2030, l'Ukraine et la Moldavie parviendront-elles à finaliser les négociations d'adhésion à l'UE, ou le processus restera-t-il bloqué par les réformes internes et les vetos ?",
+          "tag": "Géopolitique",
+          "statut": "a_traiter",
+          "validation": "valide",
+          "contexte": "Le 18 décembre 2026, l'Ukraine et la Moldavie ont obtenu l'ouverture de l'ensemble des chapitres de négociation en vue de leur adhésion à l'UE. Les Vingt-Sept donnent des gages à Kiev, mais de nombreux obstacles demeurent. Le processus d'adhésion débute lorsque les États membres accordent le statut de candidat.",
+          "rationnel": "La question : D'ici 2030, l'Ukraine et la Moldavie parviendront-elles à finaliser les négociations d'adhésion à l'UE, ou le processus restera-t-il bloqué par les réformes internes et les vetos ? L'issue est ouverte car l'ouverture de tous les chapitres de négociation est une étape clé, mais de nombreux obstacles demeurent : réformes judiciaires, corruption, guerre en Ukraine, vetos potentiels (Hongrie, Slovaquie). L'enjeu pour un lecteur français : l'élargissement de l'UE modifie les équilibres politiques et budgétaires, et l'ancrage de l'Ukraine à l'UE est crucial pour la sécurité européenne.",
+          "angle": null,
+          "a_verifier": "Calendrier précis des chapitres ouverts, positions de la Hongrie et de la Slovaquie, avancement des réformes en Ukraine et Moldavie.",
+          "mots_cles": [
+            "Ukraine adhésion UE",
+            "Moldavie UE négociations",
+            "élargissement Union européenne",
+            "chapitres négociation",
+            "Hongrie veto"
+          ],
+          "scenarios": {
+            "favorable": "Les négociations avancent rapidement, l'Ukraine et la Moldavie finalisent les réformes exigées et adhèrent à l'UE d'ici 2030.",
+            "stable": "Les négociations progressent lentement, sans date butoir, et les deux pays restent candidats sans adhésion avant 2030.",
+            "degrade": "Un ou plusieurs États membres opposent leur veto, ou la guerre en Ukraine bloque le processus, et l'adhésion est reportée sine die."
+          },
+          "echeance": null,
+          "sources": [
+            {
+              "titre": "Le Figaro — L’Union européenne ouvre un peu plus la porte à l’adhésion de l’Ukraine",
+              "url": "https://www.lefigaro.fr/international/l-union-europeenne-ouvre-un-peu-plus-la-porte-a-l-adhesion-de-l-ukraine-20261217"
+            },
+            {
+              "titre": "France 24 — Adhésion à l'Union européenne : l'Ukraine et la Moldavie franchissent une étape clé",
+              "url": "https://www.france24.com/fr/europe/20261218-adh%C3%A9sion-ue-union-europ%C3%A9enne-ukraine-moldavie-franchissent-%C3%A9tape-cl%C3%A9"
+            },
+            {
+              "titre": "Toute l'Europe — Turquie, Monténégro, Ukraine… : quels pays sont les plus avancés pour rejoindre l'Union européenne ?",
+              "url": "https://www.touteleurope.eu/fonctionnement-de-l-ue/turquie-montenegro-ukraine-quels-pays-sont-les-plus-avances-pour-rejoindre-l-union-europeenne/"
+            },
+            {
+              "titre": "Google News — L’Union européenne ouvre un peu plus la porte à l’adhésion de l’Ukraine",
+              "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNWThuckhOclM2NlhEOWhiYVVrUEZjM3JXM0pDT1FOQUZzZzJacFVMLWt5RHJzeGRxOEFMd2daQUhXbWZYS2ZMNU9pam5Tcm1kQ1Zvcm5yRkRyN0NneU5oU1RXV1lsSDBfZURoSzZxTUJncUZMbF83cWoyX21OZlNxR3VQbFVmSzYxRC1hdXhHRVVIenktU29uSGdwT1ZEYmN0QzhwMTNfNHJIU1p0TnFXc25ZZmg4QlBiekE?oc=5"
+            }
+          ],
+          "origine": "veille",
+          "note": "Origine : flux RSS du 2026-12-18 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 3 média(s) : France 24, Le Figaro, Toute l'Europe. Pays : EU, FR. Registre de veille : geopolitique. Score de priorité 68/100 (rang 45). Titre d'origine : « Adhésion à l'Union européenne : l'Ukraine et la Moldavie franchissent une étape clé ». Articles de départ : https://www.lefigaro.fr/international/l-union-europeenne-ouvre-un-peu-plus-la-porte-a-l-adhesion-de-l-ukraine-20261217 | https://www.france24.com/fr/europe/20261218-adh%C3%A9sion-ue-union-europ%C3%A9enne-ukraine-moldavie-franchissent-%C3%A9tape-cl%C3%A9 | https://www.touteleurope.eu/fonctionnement-de-l-ue/turquie-montenegro-ukraine-quels-pays-sont-les-plus-avances-pour-rejoindre-l-union-europeenne/ | https://news.google.com/rss/articles/CBMiugFBVV95cUxNWThuckhOclM2NlhEOWhiYVVrUEZjM3JXM0pDT1FOQUZzZzJacFVMLWt5RHJzeGRxOEFMd2daQUhXbWZYS2ZMNU9pam5Tcm1kQ1Zvcm5yRkRyN0NneU5oU1RXV1lsSDBfZURoSzZxTUJncUZMbF83cWoyX21OZlNxR3VQbFVmSzYxRC1hdXhHRVVIenktU29uSGdwT1ZEYmN0QzhwMTNfNHJIU1p0TnFXc25ZZmg4QlBiekE?oc=5. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+          "donnees": null,
+          "ajoute_le": "2026-12-18",
+          "publie_le": null,
+          "edition": null,
+          "enrichi_le": null
         },
         {
           "type": "sujet",
