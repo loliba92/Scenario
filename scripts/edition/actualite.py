@@ -1931,7 +1931,7 @@ def rendre_contenu(donnees: dict, histo_themes: dict | None = None, registre_the
          f'<p class="actu-label"><time datetime="{e(donnees["genere_le"])}">{e(jour_complet(aujourdhui).replace(f" {aujourdhui.year}", ""))}</time> · '
          f'{e(f"{int(sources.get("articles_lus") or 0):,}".replace(",", "\u00a0"))}\u00a0articles lus</p>',
          "<h1>L'actualité par Scénario</h1>",
-         '<p class="actu-sous">Tout scénario part de l’actualité.</p>',
+         '<p class="actu-sous"><span>Ce qui s’est passé est écrit.</span> <span>Ce qui suit ne l’est pas.</span></p>',
          '<p class="lect-zone"><button type="button" class="lect-ouvrir" id="lect-ouvrir" aria-haspopup="dialog" hidden>'
          '<svg class="lect-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11 6v12L2.5 12zM21.5 6v12L13 12z"/></svg>On rembobine</button>'
          '<span class="lect-aide" id="lect-aide" hidden>Les temps forts des 7 derniers jours, un par un.</span></p>',
@@ -2555,6 +2555,7 @@ CSS_PAGE = """
   .actu-label{ font-family:"JetBrains Mono",monospace; font-size:.72rem; letter-spacing:.1em; text-transform:uppercase; color:var(--gold); font-weight:600; margin:0 0 10px; }
   .actu-hero h1{ font-family:"Fraunces",Georgia,serif; font-weight:600; font-size:2.2rem; line-height:1.14; margin:0 0 8px; text-wrap:balance; }
   .actu-sous{ font-size:.95rem; line-height:1.5; margin:0 0 8px; color:var(--paper-dim); text-wrap:pretty; }
+  @media (max-width:699px){ .actu-sous span{ display:block; } }   /* une phrase par ligne sur téléphone : pas de « l'est pas » isolé */
   .actu-maj{ font-family:"JetBrains Mono",monospace; font-size:.72rem; color:var(--paper-dim); margin:0; }
   .actu-bloc{ padding:20px 0 6px; margin-top:18px; border-top:1px solid var(--hairline); scroll-margin-top:84px; }
   .actu-une{ border-top:0; margin-top:6px; }
