@@ -1934,8 +1934,8 @@ def rendre_contenu(donnees: dict, histo_themes: dict | None = None, registre_the
          f'<p class="actu-maj"><time datetime="{e(donnees["genere_le"])}">{e(jour_complet(aujourdhui))}</time> · '
          f'{e(f"{int(sources.get("articles_lus") or 0):,}".replace(",", " "))} articles lus</p>',
          '<p class="lect-zone"><button type="button" class="lect-ouvrir" id="lect-ouvrir" aria-haspopup="dialog" hidden>'
-         '<span class="lect-ico" aria-hidden="true">▶</span> Lire les actualités une par une</button>'
-         '<span class="lect-aide" id="lect-aide" hidden>Les plus importantes des 7 jours, jour par jour, du plus récent au plus ancien. Touchez une date pour y aller.</span></p>',
+         '<svg class="lect-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11 6v12L2.5 12zM21.5 6v12L13 12z"/></svg>On rembobine</button>'
+         '<span class="lect-aide" id="lect-aide" hidden>Les temps forts des 7 derniers jours, un par un.</span></p>',
          "</div></section>"]
     h.append('<div class="wrap th-actif-zone"><p class="th-actif" id="th-actif" role="status" tabindex="-1" hidden>Vous ne voyez que le thème : <strong></strong>'
              '<button type="button" id="th-reset">Tout afficher ✕</button></p></div>')
@@ -2448,7 +2448,7 @@ CSS_PAGE = """
   .lect-ouvrir{ font:inherit; font-weight:600; font-size:.92rem; color:#14110c; background:var(--gold); border:0; border-radius:999px; padding:10px 18px; cursor:pointer; }
   .lect-ouvrir:hover{ filter:brightness(1.08); }
   .lect-ouvrir[hidden], .lect-aide[hidden]{ display:none; }
-  .lect-ico{ font-size:.75em; margin-right:4px; }
+  .lect-ico{ width:1.05em; height:1.05em; fill:currentColor; vertical-align:-.17em; margin-right:8px; }
   .lect-aide{ font-size:.85rem; color:var(--paper-dim); }
   html.lect-ouvert{ overflow:hidden; overscroll-behavior-x:none; }
   .lect, .lect-scene{ touch-action:pan-y; }  /* le navigateur ne garde que le défilement vertical : le balayage horizontal revient à la lecture */
