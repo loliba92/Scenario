@@ -314,6 +314,7 @@ class RenduTest(unittest.TestCase):
             self.assertIn(libelle, page)
         self.assertIn("ArrowRight", page)
         self.assertIn("Escape", page)
+        self.assertIn("lect-nav-suiv", page)                     # flèches cliquables sur la photo (ordinateur)
         self.assertIn("lect-rk", page)                           # risk on / risk off repris dans le bandeau
         self.assertIn("lect-jour", page)                         # dates de la frise cliquables
         self.assertIn("lect-imp", page)                          # niveau d'importance affiché, lecture par date

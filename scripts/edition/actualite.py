@@ -2202,9 +2202,19 @@ JS_LECTEUR = """<script>
       else if (indice) { c.classList.add('indice'); indice = false; }
       var fig = c.querySelector('.nw-fig'), tag = c.querySelector('.nw-tag');
       if (fig && tag) { tag.classList.add('lect-tag'); fig.appendChild(tag); }      // le domaine se pose sur la photo
+      if (fig) {                                                                     // ordinateur : flèches cliquables sur la photo
+        var fl = function (cls, label, d, n) {
+          var b = document.createElement('button'); b.type = 'button'; b.className = 'lect-nav ' + cls; b.setAttribute('aria-label', label);
+          b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="' + d + '"/></svg>';
+          b.addEventListener('click', function () { aller(n); }); return b;
+        };
+        if (i > 0) fig.appendChild(fl('lect-nav-prec', 'Actualité précédente (plus récente)', 'M15 5l-7 7 7 7', i - 1));
+        fig.appendChild(fl('lect-nav-suiv', 'Actualité suivante (plus ancienne)', 'M9 5l7 7-7 7', i + 1));
+      }
       Array.prototype.forEach.call(c.querySelectorAll('[id]'), function (n) { n.removeAttribute('id'); });
       sc.appendChild(c);
     }
+    couche.classList.toggle('est-fin', fin);
     couche.querySelector('.lect-cpt').textContent = fin ? 'Terminé' : (i + 1) + ' sur ' + cartes.length;
     couche.querySelector('.lect-barre span').style.width = Math.round(100 * Math.min(i + 1, cartes.length) / cartes.length) + '%';
     couche.querySelector('.lect-prec').disabled = i === 0;
@@ -2233,8 +2243,8 @@ JS_LECTEUR = """<script>
   document.addEventListener('keydown', function (ev) {
     if (!couche || couche.hidden) return;
     if (ev.key === 'Escape') fermer();
-    else if (ev.key === 'ArrowLeft') aller(i + 1);
-    else if (ev.key === 'ArrowRight') aller(i - 1);
+    else if (ev.key === 'ArrowRight') aller(i + 1);
+    else if (ev.key === 'ArrowLeft') aller(i - 1);
     else if (ev.key === 'Tab') {
       var f = Array.prototype.filter.call(couche.querySelectorAll('button:not([disabled]), a[href]'), function (n) { return n.offsetParent !== null; });
       if (!f.length) return;
@@ -2529,6 +2539,17 @@ CSS_PAGE = """
     background:color-mix(in srgb,var(--gold) 9%,var(--surface,#14110c)); padding:14px 16px 16px; gap:6px; }
   .lect-scene .lect-carte > .st .st-l{ color:var(--gold); }
   .lect-scene .lect-carte > .st .st-q{ font-size:1.12rem; line-height:1.35; }
+  .lect-nav{ display:none; }
+  @media (min-width:700px) and (hover:hover) and (pointer:fine){
+    .lect-nav{ display:flex; position:absolute; z-index:3; top:50%; transform:translateY(-50%); width:48px; height:48px; align-items:center; justify-content:center; padding:0;
+      border-radius:50%; border:1px solid rgba(255,255,255,.28); background:rgba(14,12,9,.55); -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px); color:#fff; cursor:pointer;
+      transition:background .15s, transform .15s; }
+    .lect-nav svg{ width:22px; height:22px; fill:none; stroke:currentColor; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round; }
+    .lect-nav:hover{ background:var(--gold); color:#14110c; border-color:var(--gold); transform:translateY(-50%) scale(1.06); }
+    .lect-nav:focus-visible{ outline:2px solid var(--gold); outline-offset:3px; }
+    .lect-nav-prec{ left:14px; } .lect-nav-suiv{ right:14px; }
+    .lect:not(.est-fin) .lect-bas{ display:none; }          /* les flèches de la photo remplacent la barre du bas : pas de doublon */
+  }
   @media (min-width:700px){
     .lect > *{ max-width:720px; }
     .lect-scene .lect-carte > .nw-fig{ aspect-ratio:16/8.5; }
