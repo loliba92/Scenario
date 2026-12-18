@@ -137,8 +137,6 @@
     "importance": "haute",
     "une": true,
     "coherence": "d3bf7abb0431",
-    "en_clair": "Alors que la future majorité démocrate promet de redoubler d’efforts dans ce dossier, le Sénat et la Chambre, par deux votes bipartisans quasi unanimes, ont donné force de loi à un texte visant à surmonter les entraves…",
-    "resume_source": true,
     "climat_ia": true,
     "climat": {
      "sens": "on",
@@ -148,7 +146,9 @@
     },
     "theme_v": 3,
     "theme": "Trump et États-Unis",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "en_clair": "Alors que la future majorité démocrate promet de redoubler d’efforts dans ce dossier, le Sénat et la Chambre, par deux votes bipartisans quasi unanimes, ont donné force de loi à un texte visant à surmonter les entraves…",
+    "resume_source": true
    },
    {
     "id": "succession-d-antonio-guterres-a-l-onu-une-alarmante-impasse",
@@ -193,8 +193,6 @@
     "importance": "haute",
     "une": false,
     "coherence": "592009e6475a",
-    "en_clair": "Un onzième scrutin, le 16 décembre, n’a pas permis de dégager une candidature au sein du Conseil de sécurité.",
-    "resume_source": true,
     "climat_ia": true,
     "climat": {
      "sens": "off",
@@ -204,7 +202,11 @@
     },
     "theme_v": 3,
     "theme": "",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "titre_fr": "L'ONU dans l'impasse après un onzième vote sans successeur pour Guterres",
+    "en_clair": "Le Conseil de sécurité de l'ONU n'est pas parvenu à désigner un successeur à Antonio Guterres après un onzième vote. Cette paralysie menace le fonctionnement de l'organisation faute de consensus entre les membres permanents.",
+    "titre_court": "ONU : onzième scrutin sans successeur désigné",
+    "matiere_modele": "international"
    },
    {
     "id": "ia-anthropic-publie-des-pistes-de-decouvertes-en-biologie-mo",
@@ -251,15 +253,15 @@
     "importance": "haute",
     "une": false,
     "coherence": "b7c351eb689a",
-    "en_clair": "Le 17 décembre 2026, la start-up Anthropic publie 270 « conjectures » en biologie moléculaire, générées par son modèle Claude.",
-    "resume_source": true,
     "climat_ia": true,
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
      "force": 2,
      "importance": 24
-    }
+    },
+    "en_clair": "Le 17 décembre 2026, la start-up Anthropic publie 270 « conjectures » en biologie moléculaire, générées par son modèle Claude.",
+    "resume_source": true
    },
    {
     "id": "calendrier-serre-pour-le-projet-de-loi-sur-l-interdiction-de",
@@ -313,8 +315,6 @@
     "importance": "haute",
     "une": false,
     "coherence": "f27d3665907e",
-    "en_clair": "Après la censure du Conseil constitutionnel, en août, le gouvernement a présenté, jeudi, une nouvelle mouture du texte réduisant le périmètre de l’interdiction et listant des fonctionnalités néfastes comme le…",
-    "resume_source": true,
     "climat_ia": true,
     "climat": {
      "sens": "off",
@@ -324,7 +324,9 @@
     },
     "theme_v": 3,
     "theme": "Réseaux sociaux",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "en_clair": "Après la censure du Conseil constitutionnel, en août, le gouvernement a présenté, jeudi, une nouvelle mouture du texte réduisant le périmètre de l’interdiction et listant des fonctionnalités néfastes comme le…",
+    "resume_source": true
    },
    {
     "id": "le-senat-philippin-destitue-et-rend-ineligible-la-vice-presi",
@@ -438,11 +440,11 @@
     "une": false,
     "coherence": "ed512764c1ef",
     "doublon_de": "l-union-europeenne-inflige-une-amende-de-pres-de-2-milliards",
-    "en_clair": "Dans une sanction publiée jeudi, l’exécutif communautaire reproche au réseau social chinois l’impact néfaste de son modèle sur « le bien-être physique et mental des utilisateurs, en particulier des mineurs et des…",
-    "resume_source": true,
     "theme_v": 3,
     "theme": "Réseaux sociaux",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "en_clair": "Dans une sanction publiée jeudi, l’exécutif communautaire reproche au réseau social chinois l’impact néfaste de son modèle sur « le bien-être physique et mental des utilisateurs, en particulier des mineurs et des…",
+    "resume_source": true
    },
    {
     "id": "nepalis-demand-israel-answer-for-the-attack-after-un-peaceke",
@@ -498,11 +500,11 @@
     "titre_fr": "Les Népalais demandent à Israël de « répondre de l’attaque » après la mort de casques bleus de l’ONU en Syrie",
     "coherence": "1fa20748d18f",
     "doublon_de": "syrie-au-moins-quatre-casques-bleus-de-l-onu-tues-dans-une-f",
-    "en_clair": "Le 16 décembre 2026, une frappe de l'armée israélienne a tué quatre casques bleus népalais dans le Golan, une zone démilitarisée entre Israël et la Syrie.",
-    "resume_source": true,
     "theme_v": 3,
     "theme": "Proche-Orient",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "en_clair": "Le 16 décembre 2026, une frappe de l'armée israélienne a tué quatre casques bleus népalais dans le Golan, une zone démilitarisée entre Israël et la Syrie.",
+    "resume_source": true
    },
    {
     "id": "presidentielle-2027-le-calendrier-judiciaire-de-marine-le-pe",
@@ -635,8 +637,6 @@
     "importance": "haute",
     "une": false,
     "coherence": "d5a332028326",
-    "en_clair": "Emmanuel Macron présidait, ce jeudi, la cérémonie nationale d'hommage à Ginette Kolinka, l'une des dernières rescapées des camps de la mort nazis décédée la semaine dernière, à laquelle participent des représentants du…",
-    "resume_source": true,
     "climat_ia": true,
     "climat": {
      "sens": "off",
@@ -646,7 +646,9 @@
     },
     "theme_v": 3,
     "theme": "",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "en_clair": "Emmanuel Macron présidait, ce jeudi, la cérémonie nationale d'hommage à Ginette Kolinka, l'une des dernières rescapées des camps de la mort nazis décédée la semaine dernière, à laquelle participent des représentants du…",
+    "resume_source": true
    },
    {
     "id": "windows-11-reinstaller-via-windows-update-vous-permet-de-gar",
@@ -694,8 +696,6 @@
     "importance": "haute",
     "une": false,
     "coherence": "86f73c39dd61",
-    "en_clair": "La mise à jour de décembre de Windows 11 échoue sur certains PC avec l'erreur 0x800f081f. La réinstallation proposée par Microsoft garde applications, fichiers et paramètres.",
-    "resume_source": true,
     "climat_ia": true,
     "climat": {
      "sens": "on",
@@ -705,7 +705,9 @@
     },
     "theme_v": 3,
     "theme": "",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "en_clair": "La mise à jour de décembre de Windows 11 échoue sur certains PC avec l'erreur 0x800f081f. La réinstallation proposée par Microsoft garde applications, fichiers et paramètres.",
+    "resume_source": true
    },
    {
     "id": "howard-lutnick-exaspere-les-senateurs-avec-son-temoignage-da",
@@ -1413,15 +1415,15 @@
     "importance": "haute",
     "une": false,
     "coherence": "0c54cbab9e32",
-    "en_clair": "Quatre procureurs généraux d'États américains ont déposé une plainte fédérale contre OpenAI, Anthropic et Google, les accusant de développer des produits dangereux sans mesures de sécurité adéquates.",
-    "resume_source": true,
     "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
      "force": 2,
      "importance": 12
-    }
+    },
+    "en_clair": "Quatre procureurs généraux d'États américains ont déposé une plainte fédérale contre OpenAI, Anthropic et Google, les accusant de développer des produits dangereux sans mesures de sécurité adéquates.",
+    "resume_source": true
    },
    {
     "id": "figure-technology-stock-rating-reiterated-buy-by-needham-on-",
@@ -2053,8 +2055,6 @@
     "importance": "normale",
     "une": false,
     "coherence": "288540dab384",
-    "en_clair": "Lors de cet appel téléphonique, le dirigeant israélien \"a dit souhaiter poursuivre le développement des relations entre Israël et l'Ukraine et promouvoir la coopération entre les deux pays\", selon un communiqué de son…",
-    "resume_source": true,
     "climat_ia": true,
     "climat": {
      "sens": "on",
@@ -2064,7 +2064,11 @@
     },
     "theme_v": 3,
     "theme": "Proche-Orient",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "titre_fr": "Le Premier ministre israélien Gadi Eisenkot et le président ukrainien Zelensky conviennent de se rencontrer",
+    "en_clair": "Le Premier ministre israélien Gadi Eisenkot et le président ukrainien Volodymyr Zelensky ont convenu au téléphone de se rencontrer prochainement. Cette rencontre pourrait renforcer la coopération bilatérale sur les questions de sécurité.",
+    "titre_court": "Eisenkot et Zelensky conviennent de se rencontrer",
+    "matiere_modele": "international"
    },
    {
     "id": "israel-vows-to-protect-media-after-attacks-in-right-wing-pro",
@@ -2170,8 +2174,6 @@
     "une": false,
     "titre_fr": "Israël approuve l’avancement de plans pour de nouvelles colonies en Cisjordanie occupée",
     "coherence": "83ce5e3f91f1",
-    "en_clair": "Le 18 décembre 2026, le gouvernement israélien dirigé par Gadi Eisenkot a approuvé la construction de 3 000 logements dans les colonies de Cisjordanie occupée et a accordé un statut officiel à trois avant-postes jusqu'alors illégaux.",
-    "resume_source": true,
     "climat_ia": true,
     "climat": {
      "sens": "off",
@@ -2181,7 +2183,9 @@
     },
     "theme_v": 3,
     "theme": "Proche-Orient",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "en_clair": "Le 18 décembre 2026, le gouvernement israélien dirigé par Gadi Eisenkot a approuvé la construction de 3 000 logements dans les colonies de Cisjordanie occupée et a accordé un statut officiel à trois avant-postes jusqu'alors illégaux.",
+    "resume_source": true
    },
    {
     "id": "mort-de-serge-moati-le-jour-o-le-journaliste-a-perdu-fran-oi",
@@ -2333,15 +2337,16 @@
     "importance": "normale",
     "une": false,
     "coherence": "fcfec6e592ad",
-    "en_clair": "Le géant de l’e-commerce prévoit d’étendre la livraison de produits frais à d’autres grandes villes françaises dès 2027.",
-    "resume_source": true,
     "climat_ia": true,
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
      "force": 2,
      "importance": 20
-    }
+    },
+    "en_clair": "Amazon a lancé la livraison de produits frais en Île-de-France et a mis fin à son partenariat avec Monoprix. Le service devrait être étendu à d'autres grandes villes françaises à partir de 2027.",
+    "titre_court": "Amazon livre des produits frais en Île-de-France",
+    "matiere_modele": "economie-entreprises"
    },
    {
     "id": "au-proces-de-vincent-bollore-la-defense-plaide-l-absence-d-o",
@@ -2491,8 +2496,6 @@
     "une": false,
     "domaine_revu": true,
     "coherence": "293b4c107acf",
-    "en_clair": "Anna's Archive a perdu la main sur ses serveurs et ses données après ce qui ressemble, selon ses gestionnaires, à une intervention des autorités.",
-    "resume_source": true,
     "climat_ia": true,
     "climat": {
      "sens": "on",
@@ -2502,7 +2505,9 @@
     },
     "theme_v": 3,
     "theme": "Cybersécurité",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "en_clair": "Anna's Archive a perdu la main sur ses serveurs et ses données après ce qui ressemble, selon ses gestionnaires, à une intervention des autorités.",
+    "resume_source": true
    },
    {
     "id": "japan-s-moon-lander-has-found-a-rock-from-the-lunar-mantle-f",
@@ -2627,7 +2632,7 @@
      "raison": "stock"
     },
     "note": 2,
-    "titre_fr": "Les agences publient des règles définitives pour moderniser le cadre des fonds propres réglementaires et maintenir la solidité du système bancaire",
+    "titre_fr": "Des agences publient des règles finales pour moderniser le cadre réglementaire des banques",
     "theme": "",
     "theme_origine": "modele",
     "theme_v": 3,
@@ -2640,7 +2645,10 @@
      "facteur": "avis du modèle",
      "force": 2,
      "importance": 8
-    }
+    },
+    "en_clair": "Des agences ont publié des règles finales visant à moderniser le cadre réglementaire des banques. Ces règles visent à maintenir la solidité du système bancaire.",
+    "titre_court": "Règles finales pour moderniser le cadre bancaire",
+    "matiere_modele": "economie-entreprises"
    },
    {
     "id": "l-europe-se-lance-dans-un-programme-de-vols-spatiaux-habites",
@@ -2683,21 +2691,22 @@
     "note": 4,
     "image": "https://img.lemde.fr/2026/12/15/553/0/8024/4012/644/322/60/0/38f9dcc_upload-1-esiylpaebmk1-afp-20261124-d8ft4qd-v1-highres-franceoverseasspacesatelliteamazonleo.jpg",
     "image_source": "Le Monde",
-    "titre_fr": "L'Agence spatiale européenne lance des travaux préparatoires pour des vols habités autonomes",
+    "titre_fr": "L'Agence spatiale européenne lance un programme de vols spatiaux habités autonomes",
     "theme": "Espace et astronomie",
     "theme_origine": "modele",
     "importance": "haute",
     "une": false,
     "coherence": "e42509404b89",
-    "en_clair": "Réunis à Rome, mardi, les Etats membres de l’ESA ont approuvé le lancement immédiat de travaux préparatoires pour que l’agence fasse voler elle-même ses astronautes. La décision finale interviendra à la fin de 2028.",
-    "resume_source": true,
     "climat_ia": true,
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
      "force": 2,
      "importance": 8
-    }
+    },
+    "en_clair": "Les États membres de l'Agence spatiale européenne ont approuvé le lancement de travaux préparatoires pour des vols spatiaux habités autonomes. La décision finale est attendue pour fin 2028, afin de ne plus dépendre d'acteurs américains.",
+    "titre_court": "L'Europe lance un programme de vols habités",
+    "matiere_modele": "sciences-environnement"
    },
    {
     "id": "william-sheller-chanteur-et-compositeur-a-l-eclectisme-delic",
@@ -2796,10 +2805,8 @@
     "image_source": "New York Times",
     "importance": "haute",
     "une": false,
-    "titre_fr": "L’AfD prend le pouvoir en Saxe-Anhalt : voici ce que signifie la première victoire d’extrême droite depuis 1945 pour l’Allemagne et l’Europe",
+    "titre_fr": "L'extrême droite allemande remporte une victoire historique en Saxe-Anhalt et cible les médias publics",
     "coherence": "1f5d3e771f14",
-    "en_clair": "Le 18 décembre 2026, l'Alternative für Deutschland (AfD) a pris le pouvoir en Saxe-Anhalt, une première pour un parti d'extrême droite dans un Land allemand depuis 1945.",
-    "resume_source": true,
     "climat_ia": true,
     "climat": {
      "sens": "off",
@@ -2809,7 +2816,10 @@
     },
     "theme_v": 3,
     "theme": "Extrême droite en Europe",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "en_clair": "Le parti d'extrême droite AfD a remporté une élection régionale en Saxe-Anhalt, une première depuis 1945. Dans son premier geste, il a voté la résiliation d'un contrat avec les diffuseurs publics, qu'il accuse de partialité.",
+    "titre_court": "L'extrême droite gagne en Saxe-Anhalt",
+    "matiere_modele": "politique-institutions"
    },
    {
     "id": "manifestation-du-19-decembre-un-dispositif-policier-massif-d",
@@ -4424,8 +4434,6 @@
     "une": false,
     "titre_fr": "Les premiers fonds pour pertes et dommages climatiques remis à cinq pays",
     "coherence": "603a14e8d010",
-    "en_clair": "Le 17 décembre 2026, le fonds de l'ONU pour les pertes et dommages climatiques a versé les premières aides à cinq pays : Arménie, Côte d'Ivoire, Jamaïque, Somalie et Vanuatu. Ces pays ont été sélectionnés parmi 119 éligibles.",
-    "resume_source": true,
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
@@ -4525,10 +4533,8 @@
     "image_source": "Nations unies (en)",
     "importance": "haute",
     "une": false,
-    "titre_fr": "Le chef des droits de l'homme de l'ONU met en garde contre une catastrophe humanitaire dans la ville assiégée de Taïz au Yémen",
+    "titre_fr": "Le chef des droits de l'homme de l'ONU met en garde contre une catastrophe humanitaire à Taïz",
     "coherence": "165fa984df59",
-    "en_clair": "Le 17 décembre 2026, le chef des droits de l'homme de l'ONU, Volker Türk, a averti qu'une catastrophe humanitaire se déroule à Taïz, au Yémen, où un million de personnes sont piégées dans une zone de guerre.",
-    "resume_source": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
@@ -4538,7 +4544,10 @@
     "theme_v": 3,
     "theme": "Proche-Orient",
     "theme_origine": "modele",
-    "climat_ia": true
+    "climat_ia": true,
+    "en_clair": "Le chef des droits de l'homme de l'ONU a averti qu'une catastrophe humanitaire pourrait survenir dans la ville assiégée de Taïz au Yémen. Cette situation menace un million de civils piégés dans une zone de guerre.",
+    "titre_court": "L'ONU alerte sur une catastrophe humanitaire à Taïz",
+    "matiere_modele": "international"
    },
    {
     "id": "south-korea-wants-to-be-a-global-soft-power-politics-is-now-",
@@ -4862,8 +4871,6 @@
     "une": false,
     "titre_fr": "« Visages différents, mêmes politiques » : comment Israël a approuvé 3 000 logements en Cisjordanie",
     "coherence": "aa89006aee8d",
-    "en_clair": "Le gouvernement Eisenkot a approuvé la construction de 3 028 nouveaux logements dans les colonies de Cisjordanie. Un comité de planification a officialisé trois avant-postes. L'ONU et la plupart des pays considèrent les colonies comme illégales.",
-    "resume_source": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
@@ -5173,8 +5180,6 @@
     "une": false,
     "titre_fr": "Trump dit que l'attitude américaine envers les garde-fous de l'IA dépend de la Chine alors qu'il rencontre Xi à la clôture du G20",
     "coherence": "919ca1593193",
-    "en_clair": "Lors du G20, Trump a déclaré que l'avenir de la sécurité de l'IA dépendra des actions de la Chine. Il s'est opposé à une régulation mondiale contraignante mais s'est dit ouvert à une approche légère menée par Washington et Pékin.",
-    "resume_source": true,
     "climat_ia": true,
     "climat": {
      "sens": "off",
@@ -6637,8 +6642,6 @@
     "une": false,
     "titre_fr": "Les pays de l'UE sortent de l'impasse sur les quotas de pêche pour 2027",
     "coherence": "8f35a0c88444",
-    "en_clair": "Le 16 décembre 2026, les pays de l'UE sont parvenus à un accord sur les quotas de pêche pour 2027, après un blocage. La Commission européenne a qualifié l'accord de 'responsable'.",
-    "resume_source": true,
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
@@ -6648,7 +6651,10 @@
     "theme_v": 3,
     "theme": "",
     "theme_origine": "modele",
-    "climat_ia": true
+    "climat_ia": true,
+    "en_clair": "Les pays de l'Union européenne ont surmonté leur blocage et se sont mis d'accord sur les quotas de pêche pour 2027. La Commission a salué un accord « responsable ».",
+    "titre_court": "L'UE trouve un accord sur les quotas de pêche 2027",
+    "matiere_modele": "international"
    },
    {
     "id": "us-vietnam-conclude-trade-agreement-on-sidelines-of-g20-summ",
@@ -6683,10 +6689,8 @@
     "note": 4,
     "importance": "haute",
     "une": false,
-    "titre_fr": "Les États-Unis et le Vietnam concluent un accord commercial en marge du sommet du G20",
+    "titre_fr": "Les États-Unis et le Vietnam concluent un accord commercial en marge du G20",
     "coherence": "70cadcf9cb38",
-    "en_clair": "Le 16 décembre 2026, les États-Unis et le Vietnam ont signé un accord commercial en marge du sommet du G20, mettant fin à 18 mois de négociations. Le tarif final appliqué par Hanoi n'a pas encore été divulgué.",
-    "resume_source": true,
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
@@ -6698,7 +6702,10 @@
     "theme_origine": "modele",
     "image": "https://thediplomat.com/wp-content/uploads/2026/12/sizes/td-story-s-2/thediplomat_2026-12-15-132319.jpg",
     "image_source": "The Diplomat",
-    "climat_ia": true
+    "climat_ia": true,
+    "en_clair": "Les États-Unis et le Vietnam ont signé un accord commercial en marge du sommet du G20. Cet accord met fin à 18 mois de négociations tendues, mais le tarif final du Vietnam reste à déterminer.",
+    "titre_court": "Accord commercial États-Unis-Vietnam au G20",
+    "matiere_modele": "international"
    },
    {
     "id": "surprise-find-of-pristine-galaxy-promises-insights-into-firs",
@@ -6936,8 +6943,6 @@
     "importance": "haute",
     "une": false,
     "coherence": "48ce339ff558",
-    "en_clair": "Sans qu’ils ne réussissent ni à trouver la bonne posture vis-à-vis du bilan du chef de l’Etat ni à susciter l’enthousiasme autour de leurs candidatures, les deux anciens premiers ministres pâtissent de cette proximité…",
-    "resume_source": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
@@ -6947,7 +6952,11 @@
     "theme_v": 3,
     "theme": "Présidentielle 2027",
     "theme_origine": "modele",
-    "climat_ia": true
+    "climat_ia": true,
+    "titre_fr": "Édouard Philippe et Gabriel Attal pâtissent de leur statut d'héritiers de Macron",
+    "en_clair": "Édouard Philippe et Gabriel Attal sont pénalisés par leur proximité avec Emmanuel Macron en vue de la présidentielle 2027. Ils peinent à trouver la bonne posture face au bilan du chef de l'État et à susciter l'enthousiasme.",
+    "titre_court": "Philippe et Attal héritiers de Macron",
+    "matiere_modele": "politique-institutions"
    },
    {
     "id": "lutte-contre-la-fraude-les-clients-de-kbc-vont-devoir-change",
@@ -7852,8 +7861,6 @@
     "une": false,
     "domaine_revu": true,
     "coherence": "e6e4376e9207",
-    "en_clair": "Supra-popularisée par les films de Denis Villeneuve, la saga \"Dune\" marque toute une nouvelle génération, mais c'est depuis sa création dans les années 60 par Frank Herbert, qu'elle est une source d'influence majeure.",
-    "resume_source": true,
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
@@ -7865,7 +7872,11 @@
     "theme_origine": "modele",
     "image": "https://usbeketrica.com/uploads/media/1200x628/02/135212-dunesday000.jpg?v=2-0",
     "image_source": "Usbek & Rica",
-    "climat_ia": true
+    "climat_ia": true,
+    "titre_fr": "« Dune : Troisième partie » et « Avengers : Doomsday » sortent en salles ce mercredi",
+    "en_clair": "Deux blockbusters de science-fiction, « Dune : Troisième partie » et « Avengers : Doomsday », sortent simultanément en salles. La saga Dune, créée dans les années 1960, est une source d'influence majeure.",
+    "titre_court": "Dune et Avengers sortent en salles ce mercredi",
+    "matiere_modele": "culture-divertissement"
    },
    {
     "id": "conflits-d-interets-manque-d-efficacite-l-autorite-de-la-con",
@@ -7897,22 +7908,23 @@
     "note": 4,
     "image": "https://img.lemde.fr/2026/12/15/500/0/6000/3000/644/322/60/0/fa2637c_upload-1-a3atx6agd523-afp-20251130-86883ld-v1-highres-franceenvironmentwaste-1.jpg",
     "image_source": "Le Monde",
-    "titre_fr": "L'Autorité de la concurrence alerte sur la gestion des déchets en France",
+    "titre_fr": "L'Autorité de la concurrence alerte sur le modèle français de gestion des déchets",
     "theme": "",
     "theme_origine": "modele",
     "theme_v": 3,
     "importance": "haute",
     "une": false,
     "coherence": "10e4c11ef4ef",
-    "en_clair": "Dans un avis rendu mercredi 16 décembre, le régulateur appelle à une refonte en profondeur des filières à responsabilité élargie du producteur.",
-    "resume_source": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
      "force": 2,
      "importance": 8
     },
-    "climat_ia": true
+    "climat_ia": true,
+    "en_clair": "L'Autorité de la concurrence dénonce des conflits d'intérêts et un manque d'efficacité dans le modèle français de gestion des déchets. Le régulateur appelle à une refonte des filières à responsabilité élargie du producteur.",
+    "titre_court": "Alerte sur la gestion des déchets",
+    "matiere_modele": "economie-entreprises"
    },
    {
     "id": "proposition-de-loi-visant-a-garantir-l-information-et-la-pro",
@@ -8228,8 +8240,6 @@
     "importance": "haute",
     "une": false,
     "coherence": "c5838b69df63",
-    "en_clair": "Le 16 décembre 2026, quatre États américains (Rhode Island, Kentucky, New Mexico, New Hampshire) intentent une action en justice contre OpenAI, Anthropic, Meta, Google et des entreprises chinoises d'IA, demandant un blocage des développements et un contrôle…",
-    "resume_source": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
@@ -8239,7 +8249,11 @@
     "theme_v": 3,
     "theme": "Intelligence artificielle",
     "theme_origine": "modele",
-    "climat_ia": true
+    "climat_ia": true,
+    "titre_fr": "Quatre États américains poursuivent des géants de l'IA pour des risques de sécurité",
+    "en_clair": "Quatre États américains ont poursuivi en justice OpenAI, Anthropic, Meta, Google et d'autres entreprises d'IA. Ils réclament une surveillance indépendante de la sécurité, comparant les risques de l'IA à ceux des armes nucléaires.",
+    "titre_court": "Quatre États américains attaquent des géants de l'IA",
+    "matiere_modele": "tech-numerique"
    },
    {
     "id": "who-warren-buffett-named-in-his-will-from-his-family-to-berk",
@@ -8870,8 +8884,6 @@
     "importance": "haute",
     "une": false,
     "coherence": "6b9a955c1f0f",
-    "en_clair": "Le parti sera présent aux Invalides à Paris, jeudi 17 décembre, en dépit de l’opposition des proches de celle qui, de son vivant, «ne voulait pas entendre parler» de l’extrême droite, dixit sa belle-fille.",
-    "resume_source": true,
     "climat_ia": true,
     "climat": {
      "sens": "off",
@@ -10241,15 +10253,13 @@
      "titre": "Soudan : l'escalade au Nil Bleu peut-elle déstabiliser toute la région ?"
     },
     "note": 4,
-    "titre_fr": "Huit pays expriment leur inquiétude face à l'escalade militaire au Soudan",
+    "titre_fr": "Huit pays s'inquiètent de l'escalade militaire au Soudan",
     "theme": "Asie",
     "theme_origine": "modele",
     "theme_v": 3,
     "importance": "haute",
     "une": false,
     "coherence": "8bf4b8022392",
-    "en_clair": "Le 14 décembre 2026, le Pakistan et sept autres pays expriment leur grave préoccupation face à l'escalade militaire au Soudan, en particulier dans la région du Nil Bleu, et signalent des renforcements militaires le long de la frontière.",
-    "resume_source": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
@@ -10258,7 +10268,10 @@
     },
     "image": "https://i.dawn.com/large/2025/11/06093818077ecbe.webp",
     "image_source": "Dawn (Pakistan)",
-    "climat_ia": true
+    "climat_ia": true,
+    "en_clair": "Le Pakistan et sept autres pays ont exprimé leur grave préoccupation face à l'escalade militaire au Soudan, notamment dans la région du Nil Bleu. Les combats ont déplacé plus de 257 000 personnes cette année, dont la moitié sont des enfants.",
+    "titre_court": "Huit pays inquiets de l'escalade au Soudan",
+    "matiere_modele": "international"
    },
    {
     "id": "are-america-s-supply-chains-really-more-vulnerable-than-chin",
@@ -10383,8 +10396,6 @@
     "une": false,
     "titre_fr": "Interdire les centres de données peut se retourner contre les factures d’électricité, disent les économistes",
     "coherence": "0d4ed96ccafd",
-    "en_clair": "Des économistes cités par Gizmodo affirment que les interdictions de data centers dans un seul État peuvent déplacer le développement vers des zones à mix énergétique coûteux et polluant, augmentant les factures et les émissions au niveau national.",
-    "resume_source": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
@@ -10543,8 +10554,6 @@
     "importance": "normale",
     "une": false,
     "coherence": "bf7eb0726cc9",
-    "en_clair": "Les jouets dotés d’intelligence artificielle créent une emprise sur l’enfant et entravent le développement de sa pensée, alerte, dans une tribune au « Monde », à l’approche de Noël, un collectif de médecins et de…",
-    "resume_source": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
@@ -10554,7 +10563,11 @@
     "theme_v": 3,
     "theme": "Intelligence artificielle",
     "theme_origine": "modele",
-    "climat_ia": true
+    "climat_ia": true,
+    "titre_fr": "Des médecins alertent sur les jouets dotés d'intelligence artificielle",
+    "en_clair": "Un collectif de médecins et de spécialistes alerte sur les jouets équipés d'intelligence artificielle, qu'ils qualifient de « parent de substitution artificiel ». Selon eux, ces jouets créent une emprise sur l'enfant et entravent le développement de sa pensée.",
+    "titre_court": "Alerte sur les jouets IA pour enfants",
+    "matiere_modele": "sciences-environnement"
    },
    {
     "id": "astrazeneca-rachete-le-specialiste-de-l-obesite-rhythm-pharm",
@@ -10588,8 +10601,6 @@
     "importance": "normale",
     "une": false,
     "coherence": "a2d2c60f47fd",
-    "en_clair": "L’américain Rhythm Pharmaceuticals développe des traitements pour des formes rares d’obésité. Son acquisition par le groupe pharmaceutique britannique AstraZeneca doit être bouclée au premier semestre 2027.",
-    "resume_source": true,
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
@@ -10599,7 +10610,11 @@
     "theme_v": 3,
     "theme": "",
     "theme_origine": "modele",
-    "climat_ia": true
+    "climat_ia": true,
+    "titre_fr": "AstraZeneca rachète le spécialiste de l'obésité Rhythm Pharmaceuticals",
+    "en_clair": "Le groupe pharmaceutique britannique AstraZeneca acquiert l'américain Rhythm Pharmaceuticals pour plus de 10 milliards de dollars. Rhythm développe des traitements pour des formes rares d'obésité, et l'acquisition doit être finalisée au premier semestre 2027.",
+    "titre_court": "AstraZeneca rachète Rhythm Pharmaceuticals",
+    "matiere_modele": "economie-entreprises"
    },
    {
     "id": "quel-est-le-meilleur-film-de-2026-chers-lecteurs-de-telerama",
@@ -10829,8 +10844,6 @@
     "importance": "normale",
     "une": false,
     "coherence": "332e22f2f9b8",
-    "en_clair": "Plusieurs pays de l'Otan ont commandé des missiles intercepteurs d'origine américaine d'une valeur de 2,67 milliards de dollars auprès d'une usine en Allemagne, qui les fabriquera.",
-    "resume_source": true,
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
@@ -10840,7 +10853,11 @@
     "theme_v": 3,
     "theme": "Ukraine et Russie",
     "theme_origine": "modele",
-    "climat_ia": true
+    "climat_ia": true,
+    "titre_fr": "Des pays de l'Otan commandent des missiles Patriot pour 2,5 milliards d'euros",
+    "en_clair": "Plusieurs pays de l'Otan ont commandé des missiles intercepteurs Patriot d'une valeur de 2,67 milliards de dollars. Ces missiles seront fabriqués dans une nouvelle usine en Allemagne.",
+    "titre_court": "Commande de missiles Patriot par l'Otan",
+    "matiere_modele": "international"
    },
    {
     "id": "myanmar-les-cultures-d-opium-explosent-sur-fond-de-guerre",
@@ -10886,8 +10903,6 @@
     "importance": "normale",
     "une": false,
     "coherence": "7e14fa1fe2b4",
-    "en_clair": "Les cultures de pavot à opium ont progressé de 9 % en un an au Myanmar, atteignant 58.100 hectares en 2026, leur plus haut niveau depuis 2003.",
-    "resume_source": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
@@ -10897,7 +10912,11 @@
     "theme_v": 3,
     "theme": "Asie",
     "theme_origine": "modele",
-    "climat_ia": true
+    "climat_ia": true,
+    "titre_fr": "Les cultures d'opium au Myanmar atteignent leur plus haut niveau depuis 2003",
+    "en_clair": "Les cultures de pavot à opium au Myanmar ont augmenté de 9 % en un an, atteignant 58 100 hectares en 2026. L'intensification du conflit et les déplacements poussent les agriculteurs à se tourner vers cette culture pour acheter de la nourriture.",
+    "titre_court": "Cultures d'opium en hausse au Myanmar",
+    "matiere_modele": "international"
    },
    {
     "id": "pourquoi-les-partis-progressistes-europeens-devraient-miser-",
@@ -11038,8 +11057,6 @@
     "importance": "haute",
     "une": false,
     "coherence": "101fb5ff0c1a",
-    "en_clair": "L’Union européenne a approuvé ce mardi une trajectoire moins ambitieuse de réduction des émissions de CO2 des voitures en Europe, en renonçant à interdire la vente de voitures neuves à moteur thermique à partir de…",
-    "resume_source": true,
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
@@ -11049,7 +11066,11 @@
     "theme_v": 3,
     "theme": "",
     "theme_origine": "modele",
-    "climat_ia": true
+    "climat_ia": true,
+    "titre_fr": "Les eurodéputés renoncent à interdire les voitures thermiques neuves en 2035",
+    "en_clair": "Le Parlement européen a approuvé une trajectoire moins ambitieuse de réduction des émissions de CO2, renonçant à l'interdiction des voitures neuves à moteur thermique en 2035. Cette décision assouplit les objectifs climatiques pour l'automobile en Europe.",
+    "titre_court": "Eurodéputés abandonnent l'interdiction des voitures thermiques",
+    "matiere_modele": "politique-institutions"
    },
    {
     "id": "delivery-hero-s-journey-from-start-up-to-scale-up-what-europ",
@@ -14173,8 +14194,6 @@
     "importance": "haute",
     "une": false,
     "coherence": "ec9b0d31073e",
-    "en_clair": "Dans la soirée, les partisans du nouveau premier ministre, Gadi Eisenkot, se sont réunis par milliers sur la place des Otages, tandis que ceux de son prédécesseur se rassemblaient rue Kaplan, à quelques pâtés de…",
-    "resume_source": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
@@ -14184,7 +14203,11 @@
     "theme_v": 3,
     "theme": "Proche-Orient",
     "theme_origine": "modele",
-    "climat_ia": true
+    "climat_ia": true,
+    "titre_fr": "Manifestations rivales à Tel-Aviv entre partisans d'Eisenkot et de Netanyahu",
+    "en_clair": "Des milliers de partisans du nouveau Premier ministre Gadi Eisenkot et de son prédécesseur Benyamin Netanyahu ont manifesté séparément à Tel-Aviv. Ces rassemblements illustrent les tensions politiques en Israël après l'alternance au pouvoir.",
+    "titre_court": "Manifestations rivales à Tel-Aviv pour Eisenkot et Netanyahu",
+    "matiere_modele": "international"
    },
    {
     "id": "la-guerre-en-ukraine-la-faute-a-l-europe-dit-poutine-lors-de",
@@ -16106,8 +16129,6 @@
     "importance": "normale",
     "une": false,
     "coherence": "1cc6ddf1d3a7",
-    "en_clair": "Alors que le Comité consultatif national d’éthique a rendu public, lundi, son avis sur ce sujet dans le cadre de la révision de la loi de bioéthique, la France et l’Europe doivent se saisir sans délai de cette…",
-    "resume_source": true,
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
@@ -16117,7 +16138,11 @@
     "theme_v": 3,
     "theme": "",
     "theme_origine": "modele",
-    "climat_ia": true
+    "climat_ia": true,
+    "titre_fr": "La xénotransplantation est un enjeu de santé publique et de souveraineté scientifique",
+    "en_clair": "Le Comité consultatif national d'éthique a rendu un avis sur la xénotransplantation dans le cadre de la révision de la loi de bioéthique. La France et l'Europe doivent se saisir de cette technologie sans délai.",
+    "titre_court": "La xénotransplantation, enjeu de santé publique",
+    "matiere_modele": "sciences-environnement"
    },
    {
     "id": "gerard-filoche-ancienne-figure-de-l-aile-gauche-du-parti-soc",
@@ -19226,8 +19251,6 @@
     "importance": "haute",
     "une": false,
     "coherence": "0677c2943a83",
-    "en_clair": "L’aspiration des Français à une réforme sociétale profonde sera sans aucun doute l’un des enjeux du scrutin du printemps 2027.",
-    "resume_source": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
@@ -19237,7 +19260,11 @@
     "theme_v": 3,
     "theme": "Présidentielle 2027",
     "theme_origine": "modele",
-    "climat_ia": true
+    "climat_ia": true,
+    "titre_fr": "David Lisnard, candidat à la présidentielle 2027, présente un discours libéral",
+    "en_clair": "David Lisnard, maire de Cannes et candidat de Nouvelle Energie, propose un programme libéral pour la présidentielle de 2027. Son discours, jugé flou et démagogique par certains, entend répondre à l'aspiration des Français à une réforme sociétale profonde.",
+    "titre_court": "David Lisnard candidat libéral pour 2027",
+    "matiere_modele": "politique-institutions"
    },
    {
     "id": "why-was-bougainville-s-bid-for-independence-rejected-by-the-",
