@@ -1,7 +1,7 @@
 {
   "version": 2,
   "meta": {
-    "md_sha256": "b7d986934239eb1a534413ead8d0c82722f37f05374c4fbae1f977b0a17557db"
+    "md_sha256": "7210812d2de045dae3b8dac56dfebba6b1dd063abcae875b88c03a9a9871b870"
   },
   "preambule": "# Sujets prioritaires — Scénario\n\nCe fichier pilote le choix des sujets. **Avant l'auto-sélection**, la routine lit ce fichier :\nelle prend le **premier sujet non coché** de la section qui correspond au **registre du jour**,\nle traite (en gardant le format et les restrictions habituelles), puis **coche la case**.\nSi la section du jour est vide ou tout est coché → elle repasse en **auto-sélection normale**.\n\n**Comment l'utiliser :**\n- L'ordre = l'ordre de priorité (le sujet le plus haut est traité en premier).\n- `- [ ]` = à traiter · `- [x]` = déjà publié (la routine coche toute seule).\n- Ajoute / réordonne / supprime des lignes quand tu veux.\n- Une ligne dans « 🔥 Priorité absolue » passe **avant tout**, quel que soit le jour.\n\n> **Règle d'or — ne jamais l'oublier.** Chaque sujet est une **problématique à issue ouverte**, avec **3 scénarios derrière** (favorable / stable / dégradé). L'accroche peut être courte et percutante pour attraper le lecteur, mais la question posée doit **toujours pouvoir se trancher en trois scénarios chiffrés** — sinon, ce n'est pas un sujet pour Scénario.\n\n**Chaque sujet est un DOSSIER** (depuis le 1er octobre 2026) : sous sa ligne, des commentaires étiquetés donnent son\n`id`, son `contexte` (ce qui se passe, à vérifier), son `rationnel` (pourquoi ce sujet, pourquoi l'issue est ouverte),\nses `mots-clés` (de quoi chercher les articles), ses scénarios en brouillon, ses pistes de sources. Quand tu retiens un\nsujet : recopie son `id` exact dans `sujet.origine_id` du brief, lance tes recherches avec ses mots-clés, et vérifie ses\nfaits (jamais recopiés sans confirmation). `python scripts/edition/sujets.py prochain` affiche le dossier du sujet du jour.\n\n---",
   "sections": [
@@ -730,6 +730,113 @@
         {
           "type": "commentaire",
           "texte": "Registre scindé le 12 août (retour utilisateur) : la géopolitique dure (conflits, diplomatie, États) et l'économie mondiale (marchés, monnaies, dette, matières premières) partageaient jusque-là le même slot du lundi, ce qui tassait deux blocs très différents dans une seule file. L'économie mondiale a sa propre section dimanche (voir plus bas) — la case libérée vient de la fusion des deux jours culture (française + internationale) en un seul, samedi. **Règle de classement pour les sujets à cheval sur les deux** (ex. guerres commerciales, tarifs douaniers) : si l'enjeu central est un rapport de force entre États (qui menace qui, qui négocie quoi) → géopolitique/lundi ; si l'enjeu central est un indicateur chiffré ou un marché (prix, taux, dette, cours) → économie/dimanche. Cas tranchés le 12 août à titre d'exemple : \"Guerre commerciale USA-Chine\" reste ici (framing État contre État, guerre froide) ; \"Droits de douane de Trump\" part en économie (contenu réel = batailles judiciaires et chiffres de recettes tarifaires, pas un rapport de force diplomatique). Les vieilles éditions déjà publiées gardent leur tag d'origine (`geopolitique`), jamais retaggées rétroactivement — voir docs/tags.md."
+        },
+        {
+          "type": "sujet",
+          "id": "geopolitique-israel-approuve-3-000-logements-en-cisjordanie",
+          "titre": "Israël approuve 3 000 logements en Cisjordanie : la colonisation va-t-elle s'accélérer ?",
+          "question": "L'approbation de 3 000 logements et la légalisation de trois avant-postes en Cisjordanie par le gouvernement Eisenkot vont-elles entraîner une accélération de la colonisation, un statu quo sous pression internationale, ou un recul sous sanctions ?",
+          "tag": "Géopolitique",
+          "statut": "a_traiter",
+          "validation": "valide",
+          "contexte": "Le 18 décembre 2026, le gouvernement israélien dirigé par Gadi Eisenkot a approuvé la construction de 3 000 logements dans les colonies de Cisjordanie occupée et a accordé un statut officiel à trois avant-postes jusqu'alors illégaux. Cette décision intervient après que le nouveau gouvernement avait promis d'améliorer la position internationale d'Israël. Les colonies sont considérées comme illégales par l'ONU, l'UE et la plupart des pays, et la Pakistan a averti au Conseil de sécurité qu'elles rendent la solution à deux États « géographiquement impossible ».",
+          "rationnel": "La question : l'approbation de 3 000 logements et la légalisation de trois avant-postes en Cisjordanie par le gouvernement Eisenkot vont-elles entraîner une accélération de la colonisation, un statu quo sous pression internationale, ou un recul sous sanctions ? L'issue est ouverte car le nouveau gouvernement israélien, dirigé par Gadi Eisenkot, a fait des promesses d'amélioration des relations internationales, mais a immédiatement approuvé des milliers de logements et officialisé des avant-postes illégaux. La pression de l'UE, des États-Unis et de l'ONU (qui considèrent les colonies comme illégales) pourrait contraindre Israël à ralentir, tandis que la droite israélienne pousse à l'expansion. L'enjeu pour un lecteur français est la stabilité régionale et le respect du droit international, avec des conséquences sur la politique étrangère française et européenne.",
+          "angle": null,
+          "a_verifier": "Nombre exact de logements approuvés (3 000 ?), date de la décision, réaction officielle de l'UE et des États-Unis, existence de sanctions en préparation.",
+          "mots_cles": [
+            "Eisenkot",
+            "Cisjordanie",
+            "colonisation",
+            "3 000 logements",
+            "avant-postes",
+            "ONU",
+            "solution à deux États",
+            "colonies illégales"
+          ],
+          "scenarios": {
+            "favorable": "Sous la pression internationale, Israël gèle les nouvelles constructions et entame des négociations avec l'Autorité palestinienne ; le nombre de logements approuvés en 2027 tombe sous la barre des 1 000.",
+            "stable": "Le rythme de colonisation se maintient autour de 3 000 logements par an, avec des condamnations diplomatiques mais sans sanctions économiques majeures.",
+            "degrade": "Israël accélère la colonisation (plus de 5 000 logements en 2027), officialise tous les avant-postes, et l'UE ou les États-Unis imposent des sanctions ciblées, provoquant une crise diplomatique."
+          },
+          "echeance": null,
+          "sources": [
+            {
+              "titre": "The Guardian — Israel approves new settlement expansion in occupied West Bank",
+              "url": "https://www.theguardian.com/world/2026/dec/16/israel-settlement-expansion-west-bank-eisenkot-government"
+            },
+            {
+              "titre": "Sky News — Israel approves new West Bank settler plans - but orders illegal homes evacuation",
+              "url": "https://news.sky.com/story/israel-approves-new-west-bank-settler-plans-but-also-orders-illegal-homes-evacuation-13625105"
+            },
+            {
+              "titre": "RTE (Irlande) — Israel advances approval for 3,000 West Bank settler home",
+              "url": "https://www.rte.ie/news/middle-east/2026/1217/1603287-west-bank/"
+            },
+            {
+              "titre": "Dawn (Pakistan) — At UNSC, Pakistan warns Israeli settlements in West Bank are making two-state solution a 'geographical impossibility'",
+              "url": "https://www.dawn.com/news/2052110/at-unsc-pakistan-warns-israeli-settlements-in-west-bank-are-making-two-state-solution-a-geographical-impossibility"
+            }
+          ],
+          "origine": "veille",
+          "note": "Origine : flux RSS du 2026-12-18 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 5 média(s) : Dawn, RTE, Sky News, The Globe and Mail, The Guardian. Pays : CA, GB, IE, PK. Registre de veille : geopolitique. Score de priorité 66/100 (rang 45). Titre d'origine : « Israel approves advancement of plans for new settlements in occupied West Bank ». Articles de départ : https://www.theguardian.com/world/2026/dec/16/israel-settlement-expansion-west-bank-eisenkot-government | https://news.sky.com/story/israel-approves-new-west-bank-settler-plans-but-also-orders-illegal-homes-evacuation-13625105 | https://www.rte.ie/news/middle-east/2026/1217/1603287-west-bank/ | https://www.dawn.com/news/2052110/at-unsc-pakistan-warns-israeli-settlements-in-west-bank-are-making-two-state-solution-a-geographical-impossibility. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+          "donnees": null,
+          "ajoute_le": "2026-12-18",
+          "publie_le": null,
+          "edition": null,
+          "enrichi_le": null
+        },
+        {
+          "type": "sujet",
+          "id": "geopolitique-la-frappe-ukrainienne-sur-le-pont-de-crimee",
+          "titre": "La frappe ukrainienne sur le pont de Crimée peut-elle couper la logistique russe ?",
+          "question": "La frappe ukrainienne du 18 décembre 2026 sur le pont de Crimée peut-elle rendre le pont inutilisable à long terme et couper la logistique russe vers la Crimée ?",
+          "tag": "Géopolitique",
+          "statut": "a_traiter",
+          "validation": "valide",
+          "contexte": "Le 18 décembre 2026, l'Ukraine a frappé le pont de Crimée (pont de Kertch), qui relie la Russie à la Crimée annexée. Les services ferroviaires ont été temporairement suspendus. L'étendue des dégâts n'est pas claire, et Kiev n'a pas revendiqué l'attaque. La Russie a intercepté 341 drones ukrainiens la même nuit.",
+          "rationnel": "La question : la frappe ukrainienne du 18 décembre 2026 sur le pont de Crimée peut-elle rendre le pont inutilisable à long terme et couper la logistique russe vers la Crimée ? L'issue est ouverte car l'étendue des dégâts n'est pas encore connue, la Russie peut réparer rapidement ou renforcer ses défenses, et l'Ukraine peut multiplier les frappes. Les forces en présence sont les capacités de réparation russes, les défenses aériennes, et la disponibilité de missiles ukrainiens. L'enjeu pour un lecteur français est la possibilité d'un changement stratégique dans la guerre en Ukraine, affectant la sécurité européenne.",
+          "angle": null,
+          "a_verifier": "Étendue exacte des dégâts, durée de la suspension ferroviaire, déclarations officielles russes et ukrainiennes.",
+          "mots_cles": [
+            "pont de Crimée",
+            "Kertch",
+            "Ukraine",
+            "Russie",
+            "logistique",
+            "frappe",
+            "2026"
+          ],
+          "scenarios": {
+            "favorable": "Le pont est gravement endommagé et reste inutilisable pendant des mois, forçant la Russie à utiliser des voies terrestres plus longues, affaiblissant son ravitaillement.",
+            "stable": "Le pont est partiellement endommagé mais réparé en quelques semaines, le trafic reprend, et la situation logistique reste inchangée.",
+            "degrade": "Le pont est rapidement réparé et renforcé, la Russie améliore ses défenses, et l'Ukraine n'a plus la capacité de le frapper à nouveau."
+          },
+          "echeance": null,
+          "sources": [
+            {
+              "titre": "BBC News — Ukraine strikes Russian bridge to Crimea, Moscow-installed official says",
+              "url": "https://www.bbc.co.uk/news/articles/cvglrr7804rro?at_medium=RSS&at_campaign=rss"
+            },
+            {
+              "titre": "BBC World — Ukraine strikes Russian bridge to Crimea, Moscow-installed official says",
+              "url": "https://www.bbc.co.uk/news/articles/cvglrr7804rro?at_medium=RSS&at_campaign=rss"
+            },
+            {
+              "titre": "Al Jazeera — Ukraine strikes key bridge that connects Russia with Crimea",
+              "url": "https://www.aljazeera.com/news/2026/12/18/ukraine-strikes-key-bridge-that-connects-russia-with-crimea?traffic_source=rss"
+            },
+            {
+              "titre": "Straits Times — Ukraine hits Crimea bridge to Russia with fresh strike",
+              "url": "https://www.straitstimes.com/world/europe/ukraine-attacks-crimean-bridge-moscow-installed-official-says"
+            }
+          ],
+          "origine": "veille",
+          "note": "Origine : flux RSS du 2026-12-18 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 7 média(s) : ABC Australie, Al Jazeera, BBC, Euractiv, Hindustan Times, Straits Times, Stuff. Pays : AU, EU, GB, IN, NZ, QA, SG. Registre de veille : geopolitique. Score de priorité 73/100 (rang 20). Titre d'origine : « Ukraine strikes Russian bridge to Crimea, Moscow-installed official says ». Articles de départ : https://www.bbc.co.uk/news/articles/cvglrr7804rro?at_medium=RSS&at_campaign=rss | https://www.bbc.co.uk/news/articles/cvglrr7804rro?at_medium=RSS&at_campaign=rss | https://www.aljazeera.com/news/2026/12/18/ukraine-strikes-key-bridge-that-connects-russia-with-crimea?traffic_source=rss | https://www.straitstimes.com/world/europe/ukraine-attacks-crimean-bridge-moscow-installed-official-says. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+          "donnees": null,
+          "ajoute_le": "2026-12-18",
+          "publie_le": null,
+          "edition": null,
+          "enrichi_le": null
         },
         {
           "type": "sujet",
