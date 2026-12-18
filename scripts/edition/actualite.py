@@ -2107,7 +2107,7 @@ JS_LECTEUR = """<script>
   // Mode lecture : les actualités importantes des 7 jours, une par une, dans l'ordre de la liste (déjà classée par importance).
   var ouvrir = document.getElementById('lect-ouvrir'), aide = document.getElementById('lect-aide'), liste = document.getElementById('liste-semaine');
   if (!ouvrir || !liste) return;
-  var MAX = 60, sens = 0, cartes = [], i = 0, couche = null, avant = null, x0 = null, y0 = null;
+  var MAX = 60, sens = 0, indice = false, cartes = [], i = 0, couche = null, avant = null, x0 = null, y0 = null;
   function recolter() {
     var tout = Array.prototype.slice.call(liste.querySelectorAll('article.nw')), r = [];
     tout.forEach(function (c) { if (parseInt(c.getAttribute('data-imp') || '1', 10) >= 2 && r.length < MAX) r.push(c); });
@@ -2164,7 +2164,7 @@ JS_LECTEUR = """<script>
   }
   function jourTexte(iso, opt) { var p = iso.split('-'); return new Date(Date.UTC(+p[0], +p[1] - 1, +p[2], 12)).toLocaleDateString('fr-FR', Object.assign({ timeZone: 'UTC' }, opt)); }
   function indexDuJour(d) { for (var k = 0; k < cartes.length; k++) { if (cartes[k].getAttribute('data-date') === d) return k; } return -1; }
-  function frise(iso, imp, nouveau, carte) {
+  function frise(iso, imp, carte) {
     // Frise des 7 jours : le jour de l'actualité affichée est en doré, les autres jours restent discrets.
     var jours = [];
     Array.prototype.forEach.call(liste.querySelectorAll('article.nw'), function (c) { var d = c.getAttribute('data-date'); if (d && jours.indexOf(d) < 0) jours.push(d); });
@@ -2184,8 +2184,7 @@ JS_LECTEUR = """<script>
     el.innerHTML = '<p class="lect-rew"><span class="actu-label">On rembobine</span>' + (iso ? '<span class="lect-quand"><strong>' + jourTexte(iso, { weekday: 'long', day: 'numeric', month: 'long' }) +
       '</strong> \u00b7 ' + quand + '</span>' : '') +
       '<span class="lect-droite">' + risque + '<span class="lect-imp imp-' + imp + '"><svg viewBox="0 0 12 12" aria-hidden="true"><rect x="0" y="7" width="3" height="5" rx="1"' + (imp >= 1 ? '' : ' class="vide"') + '/><rect x="4.5" y="4" width="3" height="8" rx="1"' + (imp >= 2 ? '' : ' class="vide"') +
-      '/><rect x="9" y="0" width="3" height="12" rx="1"' + (imp >= 3 ? '' : ' class="vide"') + '/></svg>' + (imp >= 3 ? 'Majeure' : 'Importante') + '</span></span></p><ol class="lect-rail" aria-label="Les 7 derniers jours">' + rail + '</ol><p class="lect-sens"><span>\u2190 Récent</span><span>Ancien \u2192</span></p>' +
-      (nouveau ? '<p class="lect-aide-geste">Glissez le doigt vers la gauche pour reculer dans le temps.</p>' : '');
+      '/><rect x="9" y="0" width="3" height="12" rx="1"' + (imp >= 3 ? '' : ' class="vide"') + '/></svg>' + (imp >= 3 ? 'Majeure' : 'Importante') + '</span></span></p><ol class="lect-rail" aria-label="Les 7 derniers jours">' + rail + '</ol><p class="lect-sens"><span>\u2190 Récent</span><span>Ancien \u2192</span></p>';
     el.querySelector('.lect-rail').addEventListener('click', function (ev) {
       var b = ev.target.closest ? ev.target.closest('.lect-jour') : null;
       if (b && !b.disabled) aller(indexDuJour(b.getAttribute('data-jour')));
@@ -2197,10 +2196,11 @@ JS_LECTEUR = """<script>
     sc.innerHTML = '';
     if (fin) { sc.innerHTML = carteFinale(); sc.querySelector('.lect-rejouer').addEventListener('click', function () { aller(0); }); }
     else {
-      sc.appendChild(frise(cartes[i].getAttribute('data-date'), parseInt(cartes[i].getAttribute('data-imp') || '1', 10), i === 0, cartes[i]));
+      sc.appendChild(frise(cartes[i].getAttribute('data-date'), parseInt(cartes[i].getAttribute('data-imp') || '1', 10), cartes[i]));
       var c = cartes[i].cloneNode(true);
       c.removeAttribute('id'); c.removeAttribute('hidden'); c.classList.add('lect-carte');
       if (sens) c.classList.add(sens > 0 ? 'vers-ancien' : 'vers-recent');
+      else if (indice) { c.classList.add('indice'); indice = false; }
       var fig = c.querySelector('.nw-fig'), tag = c.querySelector('.nw-tag');
       if (fig && tag) { tag.classList.add('lect-tag'); fig.appendChild(tag); }      // le domaine se pose sur la photo
       Array.prototype.forEach.call(c.querySelectorAll('[id]'), function (n) { n.removeAttribute('id'); });
@@ -2223,7 +2223,7 @@ JS_LECTEUR = """<script>
     cartes = recolter(); avant = document.activeElement;
     if (!couche) construire();
     couche.hidden = false; document.documentElement.classList.add('lect-ouvert');
-    i = 0; afficher(); couche.querySelector('.lect-scene').focus({ preventScroll: true });
+    i = 0; sens = 0; indice = true; afficher(); couche.querySelector('.lect-scene').focus({ preventScroll: true });
   }
   function fermer() {
     if (!couche) return;
@@ -2478,7 +2478,6 @@ CSS_PAGE = """
   .lect-imp.imp-3{ color:var(--gold); }
   .lect-carte .nw-imp{ display:none; }
   .lect-sens{ display:flex; justify-content:space-between; margin:2px 0 0; font-size:.68rem; color:var(--paper-dim); letter-spacing:.04em; }
-  .lect-aide-geste{ margin:4px 0 0; font-size:.78rem; color:var(--gold); }
   .lect-scene.rebond{ animation:lect-rebond .28s ease-out; }
   @keyframes lect-rebond{ 0%{ transform:translateX(0); } 35%{ transform:translateX(14px); } 100%{ transform:translateX(0); } }
   @media (prefers-reduced-motion: reduce){ .lect-scene.rebond{ animation:none; } }
@@ -2501,7 +2500,9 @@ CSS_PAGE = """
   .lect-carte.vers-recent{ animation:lect-entre-g .3s cubic-bezier(.2,.7,.2,1); }
   @keyframes lect-entre-d{ from{ opacity:0; transform:translateX(34px); } to{ opacity:1; transform:none; } }
   @keyframes lect-entre-g{ from{ opacity:0; transform:translateX(-34px); } to{ opacity:1; transform:none; } }
-  @media (prefers-reduced-motion: reduce){ .lect-carte.vers-ancien, .lect-carte.vers-recent{ animation:none; } }
+  .lect-carte.indice{ animation:lect-indice 1s ease-in-out .6s 1; }
+  @keyframes lect-indice{ 0%,100%{ transform:none; } 35%{ transform:translateX(-18px); } 65%{ transform:translateX(-18px); } }
+  @media (prefers-reduced-motion: reduce){ .lect-carte.vers-ancien, .lect-carte.vers-recent, .lect-carte.indice{ animation:none; } }
   .lect-scene .lect-carte > .nw-fig{ position:relative; margin:0 0 18px; border-radius:18px; overflow:hidden; aspect-ratio:16/10; background:var(--surface-2,#1b1813);
     box-shadow:0 14px 34px rgba(0,0,0,.45); }
   .lect-scene .lect-carte > .nw-fig::after{ display:block; content:""; position:absolute; inset:auto 0 0 0; height:55%; pointer-events:none;
