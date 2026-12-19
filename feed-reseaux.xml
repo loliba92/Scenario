@@ -6,6 +6,14 @@
     <atom:link href="https://lesscenarios.fr/feed-reseaux.xml" rel="self" type="application/rss+xml"/>
     <description>Les actualités les plus importantes du jour, chacune avec son image prête à publier.</description>
     <language>fr</language>
-
+    <item>
+      <title>Nouveau : On rembobine, une nouvelle façon de découvrir l'actualité</title>
+      <link>https://lesscenarios.fr/actualite.html?rembobine=1</link>
+      <guid isPermaLink="false">reseaux-2026-12-19-on-rembobine.jpg</guid>
+      <pubDate>Sat, 19 Dec 2026 06:04:11 +0000</pubDate>
+      <category>Nouveauté</category>
+      <description>Les temps forts des 7 derniers jours, une carte à la fois. Faites défiler pour remonter le temps. Ni de droite, ni de gauche : ce qui compte, expliqué simplement.</description>
+      <enclosure url="https://lesscenarios.fr/assets/social/actualite/2026-12-19-on-rembobine.jpg" length="161534" type="image/jpeg"/>
+    </item>
   </channel>
 </rss>

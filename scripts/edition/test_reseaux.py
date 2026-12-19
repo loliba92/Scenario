@@ -251,6 +251,22 @@ class FluxTest(unittest.TestCase):
         self.assertNotIn(r.MENTION_ACTUALITES, xml)
         self.assertNotIn("<item>", r.rendre_flux(etat, {}, "2026-12-16"))          # le flux ne garde que les entrées du jour
 
+    def test_annonce_rembobine_une_fois_le_jour_prevu_sans_prendre_de_place(self):
+        jour = dt.datetime(2026, 12, 19, 6, 4, tzinfo=dt.timezone.utc)
+        etat = {}
+        self.assertIsNone(r.ajouter_annonce_rembobine(etat, jour))                                  # sans image faite, rien n'est ajouté
+        r.DOSSIER.mkdir(parents=True, exist_ok=True)
+        (r.DOSSIER / "2026-12-19-on-rembobine.jpg").write_bytes(b"JPG")
+        self.assertIsNone(r.ajouter_annonce_rembobine(etat, jour - dt.timedelta(days=1)))          # pas avant le jour prévu
+        f = r.ajouter_annonce_rembobine(etat, jour)
+        self.assertEqual(f.name, "2026-12-19-on-rembobine.jpg")
+        self.assertIsNone(r.ajouter_annonce_rembobine(etat, jour))                                  # une seule fois
+        xml = r.rendre_flux(etat, {}, "2026-12-19")
+        self.assertIn("<link>https://lesscenarios.fr/actualite.html?rembobine=1</link>", xml)
+        self.assertIn("<category>Nouveauté</category>", xml)
+        self.assertNotIn(r.MENTION_ACTUALITES, xml)
+        self.assertEqual(r.places(etat, "2026-12-19", "matin"), r.NB_PAR_CRENEAU["matin"])
+
     def test_pub_spotify_ne_prend_la_place_d_aucune_actualite(self):
         etat = {}
         r.ajouter_pub_spotify(etat, self.soir, "soir", self.faux)

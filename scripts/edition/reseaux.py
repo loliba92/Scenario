@@ -461,6 +461,28 @@ def ajouter_pub_spotify(etat: dict, quand: dt.datetime, creneau: str | None, gen
     return fichier
 
 
+RUBRIQUE_ANNONCE = "Nouveauté"
+ANNONCE_REMBOBINE = {"id": "annonce-rembobine", "jour": "2026-12-19", "fichier": "2026-12-19-on-rembobine.jpg",
+                     "titre": "Nouveau : On rembobine, une nouvelle façon de découvrir l'actualité",
+                     "texte": ("Les temps forts des 7 derniers jours, une carte à la fois. Faites défiler pour remonter le temps. "
+                               "Ni de droite, ni de gauche\u00a0: ce qui compte, expliqué simplement."),
+                     "lien": "https://lesscenarios.fr/actualite.html?rembobine=1"}
+
+
+def ajouter_annonce_rembobine(etat: dict, quand: dt.datetime) -> Path | None:
+    """Annonce de « On rembobine » : une seule fois, le jour prévu (l'état se souvient de l'identifiant). L'image est faite à part
+    (scripts/social/generate_annonce_rembobine.py) ; sans elle, rien n'est ajouté. Renvoie le fichier image, ou None."""
+    an = ANNONCE_REMBOBINE
+    if quand.astimezone(PARIS).date().isoformat() != an["jour"] or any(e.get("id") == an["id"] for e in etat.values()):
+        return None
+    fichier = DOSSIER / an["fichier"]
+    if not fichier.exists():
+        return None
+    etat[fichier.name] = {"id": an["id"], "jour": an["jour"], "vu": quand.isoformat(), "creneau": "pub", "titre": an["titre"], "texte": an["texte"],
+                          "categorie": RUBRIQUE_ANNONCE, "lien": an["lien"], "urls": []}
+    return fichier
+
+
 AGE_MAX_EDITION = dt.timedelta(hours=5)     # au-delà, l'édition est déjà publiée (Make ignore ce qui a plus de 6 h) : inutile de la remettre dans le flux
 
 
@@ -547,7 +569,7 @@ def rendre_flux(etat: dict, par_id: dict[str, dict], aujourdhui: str | None = No
         if not fiche or not fichier.exists():
             continue
         titre, texte = fiche["titre"], fiche.get("texte", "")
-        if fiche.get("categorie") not in (RUBRIQUE_EDITION, RUBRIQUE_PUB):          # une actualité : on annonce que le site en publie désormais
+        if fiche.get("categorie") not in (RUBRIQUE_EDITION, RUBRIQUE_PUB, RUBRIQUE_ANNONCE):          # une actualité : on annonce que le site en publie désormais
             texte = f"{texte}\n\n{MENTION_ACTUALITES}".strip()
         url_image = f"{diff.SITE}assets/social/actualite/{nom}"
         quand = dt.datetime.fromisoformat(e["vu"])
@@ -580,6 +602,7 @@ def main(donnees: dict | None = None, generer=None, creneau_force: str | None = 
     etat = mettre_a_jour_etat(etat, images, quand, creneau)
     ajoutee = ajouter_edition(etat, a.date_iso(donnees["genere_le"]).isoformat(), generer, quand=quand)
     pub = ajouter_pub_spotify(etat, quand, creneau, generer)
+    ajouter_annonce_rembobine(etat, quand)
     par_id = {it["id"]: it for j in donnees["jours"].values() for it in j}
     ETAT.parent.mkdir(parents=True, exist_ok=True)
     ETAT.write_text(json.dumps(etat, ensure_ascii=False, indent=1, sort_keys=True) + "\n", encoding="utf-8")
