@@ -329,7 +329,8 @@ def generer_images(donnees: dict, generer=None, etat: dict | None = None, crenea
 FEED_EDITION = ROOT / "feed.xml"
 PHOTOS_EDITION = ROOT / "assets" / "social" / "topic-images"
 RUBRIQUE_EDITION = "Scénario du jour"
-MENTION_ACTUALITES = "📰 Les dernières actualités sont sur Scénario."
+MENTION_ACTUALITES = ("📰 Scénario\u00a0: l'actualité du jour, expliquée simplement. "
+                       "🔙 Avec On rembobine, remontez les temps forts de la semaine, une carte à la fois.")
 
 
 def lire_edition(feed: Path = FEED_EDITION) -> dict | None:
