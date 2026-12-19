@@ -329,8 +329,20 @@ def generer_images(donnees: dict, generer=None, etat: dict | None = None, crenea
 FEED_EDITION = ROOT / "feed.xml"
 PHOTOS_EDITION = ROOT / "assets" / "social" / "topic-images"
 RUBRIQUE_EDITION = "Scénario du jour"
-MENTION_ACTUALITES = ("📰 Scénario\u00a0: l'actualité du jour, expliquée simplement. "
-                       "🔙 Avec On rembobine, remontez les temps forts de la semaine, une carte à la fois.")
+MENTIONS_ACTUALITES = (
+    "🔙 Nouveau\u00a0: On rembobine. Les temps forts de la semaine, une carte à la fois.",
+    "🎯 Chaque jour, un scénario. Trois suites possibles, chacune avec sa probabilité.",
+    "📈 Chaque actualité dit si elle rassure ou inquiète les marchés.",
+    "🎧 Le podcast Scénario, chaque matin sur Spotify. Quelques minutes pour comprendre la journée.",
+    "⚖️ Ni de droite, ni de gauche. Ce qui compte, expliqué simplement.",
+)
+
+
+def mention_actualites(etat: dict, nom: str) -> str:
+    """Une des phrases, à tour de rôle : le rang de l'actualité dans l'état (par ordre d'arrivée) ne change jamais."""
+    autres = (RUBRIQUE_EDITION, RUBRIQUE_PUB, RUBRIQUE_ANNONCE)
+    ordre = sorted((n for n in etat if etat[n].get("categorie") not in autres), key=lambda n: (etat[n]["vu"], n))
+    return MENTIONS_ACTUALITES[ordre.index(nom) % len(MENTIONS_ACTUALITES)]
 
 
 def lire_edition(feed: Path = FEED_EDITION) -> dict | None:
@@ -571,7 +583,7 @@ def rendre_flux(etat: dict, par_id: dict[str, dict], aujourdhui: str | None = No
             continue
         titre, texte = fiche["titre"], fiche.get("texte", "")
         if fiche.get("categorie") not in (RUBRIQUE_EDITION, RUBRIQUE_PUB, RUBRIQUE_ANNONCE):          # une actualité : on annonce que le site en publie désormais
-            texte = f"{texte}\n\n{MENTION_ACTUALITES}".strip()
+            texte = f"{texte}\n\n{mention_actualites(etat, nom)}".strip()
         url_image = f"{diff.SITE}assets/social/actualite/{nom}"
         quand = dt.datetime.fromisoformat(e["vu"])
         items.append(

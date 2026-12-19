@@ -195,7 +195,8 @@ class FluxTest(unittest.TestCase):
         etat = r.mettre_a_jour_etat({}, imgs, dt.datetime(2026, 12, 12, 8, tzinfo=dt.timezone.utc))
         r.ajouter_edition(etat, "2026-12-13", self.faux, self._feed_edition(), quand=self.t8)
         xml = r.rendre_flux(etat, {})
-        self.assertEqual(xml.count(r.MENTION_ACTUALITES), 2)          # les 2 actualités, pas l'édition
+        self.assertEqual(sum(xml.count(m) for m in r.MENTIONS_ACTUALITES), 2)          # les 2 actualités, pas l'édition
+        self.assertEqual(len(set(m for m in r.MENTIONS_ACTUALITES if m in xml)), 2)          # deux phrases différentes à la suite
 
 
     def _publie(self, jour, titre, i="x"):
@@ -248,7 +249,7 @@ class FluxTest(unittest.TestCase):
         self.assertIn("<category>Le podcast</category>", xml)
         self.assertIn("<link>https://open.spotify.com/show/1eycE00I2egdNO50oqeDFQ</link>", xml)
         self.assertEqual(xml.count("open.spotify.com"), 1)          # le lien n'est dit qu'une fois : Make ajoute « Lire : lien » sur Facebook
-        self.assertNotIn(r.MENTION_ACTUALITES, xml)
+        self.assertFalse(any(m in xml for m in r.MENTIONS_ACTUALITES))
         self.assertNotIn("<item>", r.rendre_flux(etat, {}, "2026-12-16"))          # le flux ne garde que les entrées du jour
 
     def test_annonce_rembobine_une_fois_le_jour_prevu_sans_prendre_de_place(self):
@@ -264,7 +265,7 @@ class FluxTest(unittest.TestCase):
         xml = r.rendre_flux(etat, {}, "2026-12-19")
         self.assertIn("<link>https://lesscenarios.fr/actualite.html?rembobine=1</link>", xml)
         self.assertIn("<category>Nouveauté</category>", xml)
-        self.assertNotIn(r.MENTION_ACTUALITES, xml)
+        self.assertFalse(any(m in xml for m in r.MENTIONS_ACTUALITES))
         self.assertEqual(r.places(etat, "2026-12-19", "matin"), r.NB_PAR_CRENEAU["matin"])
 
     def test_pub_spotify_ne_prend_la_place_d_aucune_actualite(self):
