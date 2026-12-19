@@ -2186,7 +2186,7 @@ JS_LECTEUR = """<script>
         ' aria-label="' + (ok ? 'Aller au ' : 'Aucune actualité importante le ') + jourTexte(d, { weekday: 'long', day: 'numeric', month: 'long' }) + '"><span class="pt"></span><b>' + (+d.slice(8)) + '</b><i>' +
         jourTexte(d, { weekday: 'short' }).replace('.', '') + '</i></button></li>';
     }).join('');
-    el.innerHTML = '<p class="lect-rew"><span class="actu-label">On rembobine</span>' + (iso ? '<span class="lect-quand"><strong>' + jourTexte(iso, { weekday: 'long', day: 'numeric', month: 'long' }) +
+    el.innerHTML = '<p class="lect-rew">' + (iso ? '<span class="lect-quand"><strong>' + jourTexte(iso, { weekday: 'long', day: 'numeric', month: 'long' }) +
       '</strong> \u00b7 ' + quand + '</span>' : '') +
       '<span class="lect-droite">' + risque + '<span class="lect-imp imp-' + imp + '"><svg viewBox="0 0 12 12" aria-hidden="true"><rect x="0" y="7" width="3" height="5" rx="1"' + (imp >= 1 ? '' : ' class="vide"') + '/><rect x="4.5" y="4" width="3" height="8" rx="1"' + (imp >= 2 ? '' : ' class="vide"') +
       '/><rect x="9" y="0" width="3" height="12" rx="1"' + (imp >= 3 ? '' : ' class="vide"') + '/></svg>' + (imp >= 3 ? 'Majeure' : 'Importante') + '</span></span></p><ol class="lect-rail" aria-label="Les 7 derniers jours">' + rail + '</ol><p class="lect-sens"><span>\u2190 Récent</span><span>Ancien \u2192</span></p>';
@@ -2233,6 +2233,8 @@ JS_LECTEUR = """<script>
       if (tel) {                                                                     // téléphone : domaine, « Suite » et crédit photo sur une seule ligne, sous la photo
         var cap = c.querySelector('.nw-fig figcaption'), meta = c.querySelector('.nw-meta');
         if (cap && meta) { cap.classList.add('lect-cred'); meta.appendChild(cap); }
+        var imp = sc.querySelector('.lect-temps .lect-imp'), dom = meta && meta.querySelector('.nw-tag');
+        if (imp && dom) dom.parentNode.insertBefore(imp, dom.nextSibling);          // l'importance suit le domaine : une ligne de gagnée en haut
       } else if (fig && tag) { tag.classList.add('lect-tag'); fig.appendChild(tag); }      // ordinateur : le domaine se pose sur la photo
       if (fig) {                                                                     // ordinateur : flèches cliquables sur la photo
         var fl = function (cls, label, d, n) {
@@ -2278,7 +2280,7 @@ JS_LECTEUR = """<script>
       serrer(sc);
     }
     couche.classList.toggle('est-fin', fin);
-    couche.querySelector('.lect-cpt').textContent = fin ? 'Terminé' : (i + 1) + ' sur ' + cartes.length;
+    couche.querySelector('.lect-cpt').innerHTML = '<span class="actu-label">On rembobine</span><span class="lect-cpt-n">' + (fin ? 'Terminé' : (i + 1) + ' sur ' + cartes.length) + '</span>';
     couche.querySelector('.lect-barre span').style.width = Math.round(100 * Math.min(i + 1, cartes.length) / cartes.length) + '%';
     couche.querySelector('.lect-prec').disabled = i === 0;
     couche.querySelector('.lect-suiv').disabled = fin;
@@ -2530,14 +2532,15 @@ CSS_PAGE = """
   .lect[hidden]{ display:none; }
   .lect > *{ width:100%; max-width:640px; }
   .lect-haut{ display:flex; align-items:center; justify-content:space-between; padding:14px 18px 8px; }
-  .lect-cpt{ margin:0; font-family:"JetBrains Mono",monospace; font-size:.78rem; letter-spacing:.08em; text-transform:uppercase; color:var(--gold); font-weight:600; }
+  .lect-cpt{ display:flex; align-items:baseline; margin:0; font-family:"JetBrains Mono",monospace; font-size:.78rem; letter-spacing:.08em; text-transform:uppercase; color:var(--gold); font-weight:600; }
   .lect-fermer{ font:inherit; font-size:.85rem; color:var(--paper); background:none; border:1px solid var(--hairline); border-radius:999px; padding:6px 14px; cursor:pointer; }
   .lect-barre{ height:3px; background:var(--hairline); margin:0 18px; width:calc(100% - 36px); border-radius:2px; overflow:hidden; }
   .lect-barre span{ display:block; height:100%; background:var(--gold); transition:width .2s; }
   .lect-scene{ flex:1 1 auto; overflow-y:auto; padding:16px 18px; outline:0; overscroll-behavior:contain; }
   .lect-temps{ position:sticky; top:-16px; z-index:5; margin:-16px -18px 12px; padding:16px 18px 6px; background:var(--ink,#0e0c09); }   /* l'en-tête reste visible quand on fait défiler le texte */
   .lect-rew{ display:flex; flex-wrap:wrap; align-items:baseline; gap:2px 12px; margin:0 0 10px; }
-  .lect-rew .actu-label{ margin:0; }
+  .lect-cpt .actu-label{ margin:0; font-size:inherit; }
+  .lect-cpt-n::before{ content:"\\00b7"; margin:0 9px; color:var(--paper-dim); }
   .lect-quand{ font-size:.9rem; color:var(--paper-dim); }
   .lect-quand strong{ color:var(--paper); font-weight:600; display:inline-block; }
   .lect-quand strong::first-letter{ text-transform:uppercase; }
@@ -2671,15 +2674,16 @@ CSS_PAGE = """
     .lect-scene{ padding:8px 16px 10px; }
     .lect-temps{ top:-8px; margin:-8px -16px 8px; padding:8px 16px 4px; }
     .lect-rew{ display:grid; grid-template-columns:1fr auto; align-items:center; gap:2px 10px; margin:0 0 6px; }
-    .lect-rew .lect-quand{ grid-column:1 / -1; grid-row:2; }
+    .lect-rew .lect-quand{ grid-column:1; grid-row:1; }
     .lect-droite{ grid-column:2; grid-row:1; margin:0; }
+    .lect-scene .lect-carte .nw-meta .lect-imp{ order:-1; flex:none; }
     .lect-sens{ margin:0; }
     .lect-rail-bas{ flex:none; margin:8px 0 0; }
-    .lect-scene .lect-carte .nw-meta{ flex-wrap:nowrap; align-items:center; }
+    .lect-scene .lect-carte .nw-meta{ flex-wrap:wrap; align-items:center; row-gap:4px; }
     .lect-scene .lect-carte .nw-meta .nw-tag{ order:-1; flex:none; }
     .lect-scene .lect-carte .nw-meta .nw-tag{ padding:3px 10px; border-radius:999px; background:var(--gold); color:#14110c; font-weight:700; font-size:.62rem; letter-spacing:.07em; line-height:1.4; }
     .lect-scene .lect-carte .nw-meta .nw-tag .dm-ic{ display:inline-block; width:1.1em; height:1.1em; margin-right:.45em; vertical-align:-.2em; }
-    .lect-scene .lect-carte .nw-meta .lect-cred{ position:static; order:9; flex:1 1 0; min-width:0; margin-left:auto; padding:0; background:none; border-radius:0; text-align:right; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+    .lect-scene .lect-carte .nw-meta .lect-cred{ position:static; order:9; flex:0 1 auto; max-width:100%; margin-left:auto; padding:0; background:none; border-radius:0; text-align:right; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
       font-family:"JetBrains Mono",monospace; font-size:.58rem; letter-spacing:.03em; color:var(--paper-dim); text-shadow:0 1px 8px rgba(0,0,0,.8); }
     .lect-rail-bas .lect-sens{ margin:3px 0 0; }
     .lect-scene .lect-carte > .nw-fig{ aspect-ratio:auto; height:clamp(100px, 20dvh, 230px); margin:0 0 8px; border-radius:14px; }
