@@ -7,7 +7,7 @@ Site `sc-domain:lesscenarios.fr` · données Google du 2026-11-19 au 2026-12-16 
 ## Chiffres (28 jours)
 
 - 4 clics, 277 impressions, taux de clic 1,4 %, position moyenne 18,9.
-- Pages indexées : 19 sur 27 inspectées ; éditions inconnues de Google : 8 (dont 4 de plus de 7 jours).
+- Pages indexées : 18 sur 27 inspectées ; éditions inconnues de Google : 9 (dont 4 de plus de 7 jours).
 - Requêtes : 22 (dont 7 avec le nom du site).
 - Tendance (14 jours, jusqu'au 2026-12-16) : impressions 112 contre 165, clics 1 contre 3.
 
@@ -26,7 +26,7 @@ Site `sc-domain:lesscenarios.fr` · données Google du 2026-11-19 au 2026-12-16 
 ## Ce qui fonctionne
 
 - 7 pages principales indexées : `/`, `/archives.html`, `/actualite.html`, `/guide-pedagogique.html`, `/le-projet.html`, `/sources.html`.
-- 12 éditions indexées par Google.
+- 11 éditions indexées par Google.
 - Plan du site `/sitemap.xml` lu par Google sans erreur (212 adresses envoyées).
 - Plan du site `/sitemap-news.xml` lu par Google sans erreur (2 adresses envoyées).
 
@@ -144,6 +144,7 @@ Prochain contrôle : 2026-11-30.
 - `/le-projet.html` : ok
 - `/sources.html` : ok
 - `/glossaire.html` : ok
+- `/archives/2026-12-19.html` : inconnue (Google ne reconnaît pas cette URL), publiée il y a 0 j
 - `/archives/2026-12-18.html` : inconnue (Google ne reconnaît pas cette URL), publiée il y a 1 j
 - `/archives/2026-12-17.html` : inconnue (Google ne reconnaît pas cette URL), publiée il y a 2 j
 - `/archives/2026-12-16.html` : inconnue (Google ne reconnaît pas cette URL), publiée il y a 3 j
@@ -163,6 +164,5 @@ Prochain contrôle : 2026-11-30.
 - `/archives/2026-12-02.html` : ok, publiée il y a 17 j
 - `/archives/2026-12-01.html` : ok, publiée il y a 18 j
 - `/archives/2026-11-30.html` : ok, publiée il y a 19 j
-- `/archives/2026-11-29.html` : ok, publiée il y a 20 j
 
 Le compteur « indexées » des plans du site n'est pas fiable : l'inspection page par page fait foi.
