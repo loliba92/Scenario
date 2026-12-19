@@ -1,0 +1,384 @@
+{
+  "date": "2026-12-20",
+  "registre": "geopolitique",
+  "sujet": {
+    "titre_propose": "Israël va-t-il retirer ses troupes de Syrie après la mort de casques bleus ?",
+    "h1": "Syrie : Israël va-t-il évacuer la zone tampon du Golan ?",
+    "question_posee": "Israël va-t-il retirer ses forces de la zone tampon syrienne d'ici fin 2027 après la frappe meurtrière contre des casques bleus de l'ONU ?",
+    "eyebrow": "Dimanche, géopolitique",
+    "angle": "Après un tir d'artillerie israélien ayant tué quatre casques bleus népalais le 16 décembre 2026, l'ONU exige le rétablissement strict de l'accord de désengagement de 1974 alors que Tsahal maintient des positions dans la zone tampon au nom de la prévention des infiltrations.",
+    "tags": [
+      "israel",
+      "syrie",
+      "onu",
+      "golan",
+      "geopolitique"
+    ],
+    "domain": "geopolitique",
+    "image_keywords": "united nations peacekeepers golan heights military base",
+    "complexite": 3,
+    "origine_prioritaire": "Israël va-t-il retirer ses troupes de Syrie après la mort de casques bleus ?",
+    "origine_id": "geopolitique-israel-va-t-il-retirer-ses-troupes-de-syrie",
+    "point_de_depart": {
+      "id": "geopolitique-israel-va-t-il-retirer-ses-troupes-de-syrie",
+      "registre": "geopolitique",
+      "titre": "Israël va-t-il retirer ses troupes de Syrie après la mort de casques bleus ?",
+      "question": "Israël va-t-il retirer ses forces de la zone tampon syrienne d'ici fin 2027 après la frappe meurtrière contre des casques bleus ?",
+      "contexte": "Le 17 décembre 2026, une frappe israélienne sur un site de l'ONU en Syrie tue quatre casques bleus népalais et en blesse une douzaine d'autres. Le Conseil de sécurité de l'ONU prolonge le mandat de l'UNDOF et des envoyés de l'ONU exigent le retrait des troupes israéliennes du sud de la Syrie. Israël conteste et maintient sa présence dans la zone tampon.",
+      "rationnel": "La question : Israël va-t-il retirer ses forces de la zone tampon syrienne d'ici fin 2027 après la frappe meurtrière contre des casques bleus ? L'issue est ouverte car l'ONU et plusieurs pays (Népal, Inde) exigent le retrait, mais Israël maintient sa présence militaire dans la zone démilitarisée établie en 1974. Le scénario favorable verrait un retrait israélien sous pression diplomatique ; le stable verrait un statu quo avec des incidents sporadiques ; le dégradé verrait une escalade militaire entre Israël et les forces de l'ONU ou la Syrie. Pour un lecteur français, l'enjeu est la stabilité au Moyen-Orient et le rôle de l'ONU.",
+      "mots_cles": [
+        "Israël",
+        "Syrie",
+        "ONU",
+        "UNDOF",
+        "casques bleus",
+        "Népal",
+        "zone tampon",
+        "1974",
+        "retrait"
+      ],
+      "angle": null,
+      "a_verifier": "Vérifier le nombre exact de victimes (4 morts, 12 blessés) ; recouper les positions officielles d'Israël et de l'ONU sur le retrait.",
+      "scenarios_brouillon": {
+        "favorable": "Sous la pression du Conseil de sécurité, Israël retire ses troupes de la zone tampon d'ici mi-2027, et le cessez-le-feu de 1974 est rétabli.",
+        "stable": "Israël maintient sa présence mais accepte un mécanisme de coordination avec l'UNDOF, réduisant les incidents sans retrait.",
+        "degrade": "Israël refuse tout retrait, une nouvelle frappe touche des civils syriens, et la Syrie riposte militairement, provoquant une escalade régionale."
+      },
+      "echeance": null,
+      "sources_pistes": [
+        {
+          "titre": "Euronews — Israeli strike on UN site in Syria kills three Nepalese peacekeepers and injures a dozen others",
+          "url": "https://www.euronews.com/2026/12/16/israeli-strike-on-un-site-in-syria-kills-two-nepalese-peacekeepers-and-injures-a-dozen-oth"
+        },
+        {
+          "titre": "New York Times — Nepal Seeks Answers After Israeli Strike Killed 4 Peacekeepers",
+          "url": "https://www.nytimes.com/2026/12/17/world/asia/nepal-peacekeepers-killed-israel-syria.html"
+        },
+        {
+          "titre": "Washington Post — Four peacekeepers killed by Israeli strike on U.N. facility in Syria",
+          "url": "https://www.washingtonpost.com/world/2026/12/16/israeli-military-says-it-inadvertently-struck-un-facility-syria/"
+        },
+        {
+          "titre": "Al Jazeera — UN envoys demand Israeli withdrawal from Syria after peacekeepers killed",
+          "url": "https://www.aljazeera.com/news/2026/12/17/un-envoys-demand-israeli-withdrawal-from-syria-after-peacekeepers-killed?traffic_source=rss"
+        }
+      ],
+      "tag": "Géopolitique",
+      "origine": "veille",
+      "note_editoriale": "Origine : flux RSS du 2026-12-18 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 7 média(s) : Al Jazeera, Euronews, Nations unies, New York Times, RTE, The Hindu, Washington Post. Pays : EU, IE, IN, INT, QA, US. Registre de veille : geopolitique. Score de priorité 93/100 (rang 9). Titre d'origine : « UN envoys demand Israeli withdrawal from Syria after peacekeepers killed ». Articles de départ : https://www.euronews.com/2026/12/16/israeli-strike-on-un-site-in-syria-kills-two-nepalese-peacekeepers-and-injures-a-dozen-oth | https://www.nytimes.com/2026/12/17/world/asia/nepal-peacekeepers-killed-israel-syria.html | https://www.washingtonpost.com/world/2026/12/16/israeli-military-says-it-inadvertently-struck-un-facility-syria/ | https://www.aljazeera.com/news/2026/12/17/un-envoys-demand-israeli-withdrawal-from-syria-after-peacekeepers-killed?traffic_source=rss. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+      "donnees_graphique": null,
+      "dossier_incomplet": []
+    }
+  },
+  "anti_doublon": {
+    "veille_ok": true,
+    "meme_registre_ok": true,
+    "notes": "Aucun chevauchement direct : l'édition de la veille (2026-12-19) traitait de l'accord commercial UE-Inde face aux tarifs américains. La dernière édition du registre géopolitique (2026-12-14) portait sur la politique intérieure israélienne (Netanyahu face à Eisenkot), et celle du 2026-11-30 sur le détroit d'Ormuz. Le présent sujet traite spécifiquement des opérations militaires israéliennes dans la zone tampon syrienne et du mandat de la FNUOD/UNDOF."
+  },
+  "faits_verifies": [
+    {
+      "affirmation": "Une frappe d'artillerie israélienne a touché la position permanente Alpha 12 de la FNUOD au mont Hermon dans le sud-ouest de la Syrie, tuant 4 casques bleus népalais et en blessant 11 autres.",
+      "chiffre": "4 morts et 11 blessés",
+      "date_du_chiffre": "2026-12-16",
+      "sources": [
+        "un-press-guterres-2026",
+        "aljazeera-strike-2026",
+        "ap-israel-strike-2026"
+      ],
+      "confiance": "haute"
+    },
+    {
+      "affirmation": "Le Conseil de sécurité de l'ONU a renouvelé à l'unanimité par la résolution 2842 le mandat de la FNUOD pour six mois jusqu'au 30 juin 2027, rappelant l'obligation de respecter l'accord de 1974.",
+      "chiffre": "Résolution 2842 (2026)",
+      "date_du_chiffre": "2026-12-17",
+      "sources": [
+        "un-sc-res-2842",
+        "xinhua-undof-renew"
+      ],
+      "confiance": "haute"
+    },
+    {
+      "affirmation": "L'accord de désengagement de 1974 entre Israël et la Syrie a instauré une zone de séparation démilitarisée de plus de 75 km où aucune force militaire autre que l'ONU n'est autorisée.",
+      "chiffre": "75 km",
+      "date_du_chiffre": "2026-12-16",
+      "sources": [
+        "aljazeera-explainer-undof",
+        "lorient-undof-2026"
+      ],
+      "confiance": "haute"
+    },
+    {
+      "affirmation": "Le Népal est le premier pays contributeur de troupes à la mission de l'ONU dans le Golan, fournissant 247 soldats sur un effectif total déployé d'environ 1 070 personnels.",
+      "chiffre": "247 soldats",
+      "date_du_chiffre": "2026-12-17",
+      "sources": [
+        "lorient-undof-2026",
+        "aljazeera-explainer-undof"
+      ],
+      "confiance": "haute"
+    },
+    {
+      "affirmation": "L'armée israélienne affirme que le tir était accidentel, résultant d'une déviation balistique lors d'une opération préventive visant à bloquer des routes d'infiltrations armées vers le Golan.",
+      "chiffre": null,
+      "date_du_chiffre": "2026-12-18",
+      "sources": [
+        "ap-israel-strike-2026",
+        "aljazeera-strike-2026"
+      ],
+      "confiance": "haute"
+    }
+  ],
+  "acteurs": [
+    {
+      "nom": "Gadi Eisenkot",
+      "role": "Premier ministre d'Israël, dont le gouvernement supervise les opérations militaires le long des frontières nord"
+    },
+    {
+      "nom": "António Guterres",
+      "role": "Secrétaire général de l'ONU, qui a fermement condamné la frappe et exigé le respect de l'accord de 1974"
+    },
+    {
+      "nom": "Asaad Hassan al-Shaibani",
+      "role": "Ministre des Affaires étrangères syrien, dénonçant une politique d'incursion délibérée d'Israël"
+    },
+    {
+      "nom": "Gouvernement du Népal",
+      "role": "Premier pourvoyeur de troupes de la FNUOD, exigeant une enquête indépendante et des comptes sur la mort de ses soldats"
+    }
+  ],
+  "chronologie_cle": [
+    {
+      "date": "1974-05-31",
+      "evenement": "Signature de l'accord de désengagement entre Israël et la Syrie et création de la FNUOD par le Conseil de sécurité."
+    },
+    {
+      "date": "2026-12-14",
+      "evenement": "Prise de fonction du gouvernement de Gadi Eisenkot en Israël."
+    },
+    {
+      "date": "2026-12-16",
+      "evenement": "Un obus d'artillerie israélien frappe le poste Alpha 12 de la FNUOD, tuant 4 casques bleus népalais et en blessant 11."
+    },
+    {
+      "date": "2026-12-17",
+      "evenement": "Le Conseil de sécurité de l'ONU vote à l'unanimité la résolution 2842 prolongeant le mandat de la FNUOD jusqu'au 30 juin 2027."
+    }
+  ],
+  "scenarios_prospectifs": {
+    "favorable": {
+      "resume": "Sous la pression conjointe du Conseil de sécurité, des États-Unis et des pays contributeurs, Israël retire ses troupes terrestres de la zone tampon et rétablit le protocole de 1974 avec des patrouilles onusiennes renforcées.",
+      "probabilite_suggeree": 35
+    },
+    "stable": {
+      "resume": "Israël maintient ses positions tactiques avancées en Syrie tout en suspendant les tirs d'artillerie lourde et en créant un canal de déconfliction d'urgence avec la FNUOD pour éviter de nouveaux incidents.",
+      "probabilite_suggeree": 50
+    },
+    "degrade": {
+      "resume": "Israël refuse tout retrait et intensifie ses incursions face aux menaces d'infiltrations, provoquant des frictions armées avec les forces syriennes et une crise majeure avec les pays contributeurs de l'ONU.",
+      "probabilite_suggeree": 15
+    }
+  },
+  "indicateurs_kpi": [
+    {
+      "label": "Bilan de la frappe du 16 décembre",
+      "valeur": "4 casques bleus tués",
+      "tendance": "Pire incident mortel pour la FNUOD depuis plusieurs décennies"
+    },
+    {
+      "label": "Effectifs déployés de la FNUOD",
+      "valeur": "1 070 personnels",
+      "tendance": "Mandat renouvelé à l'unanimité jusqu'au 30 juin 2027"
+    }
+  ],
+  "graphique_dc_chart": {
+    "decision": "non",
+    "raison": "Aucune série chronologique longue et homogène (au moins 5 points documentés sur une source publique unique) n'est disponible sur le volume annuel d'incidents frontaliers dans le Golan sans reconstruction spéculative.",
+    "serie": null
+  },
+  "graphique_chiffres": {
+    "decision": "oui",
+    "raison": "Comparaison directe des contingents militaires déployés par les principaux pays contributeurs de troupes à la mission FNUOD en 2026.",
+    "barres": {
+      "aria_label": "Effectifs militaires des principaux pays contributeurs à la mission FNUOD dans le Golan en 2026",
+      "lead": "Principaux pays contributeurs de troupes à la force des Nations unies dans le Golan (FNUOD)",
+      "caption": "Nations unies / L'Orient Today, décembre 2026",
+      "unite": "soldats",
+      "valeurs": [
+        {
+          "label": "Népal",
+          "valeur": 247,
+          "affichage": "247 soldats",
+          "mis_en_avant": true
+        },
+        {
+          "label": "Uruguay",
+          "valeur": 213,
+          "affichage": "213 soldats",
+          "mis_en_avant": false
+        },
+        {
+          "label": "Inde",
+          "valeur": 175,
+          "affichage": "175 soldats",
+          "mis_en_avant": false
+        },
+        {
+          "label": "Fidji",
+          "valeur": 149,
+          "affichage": "149 soldats",
+          "mis_en_avant": false
+        },
+        {
+          "label": "Kazakhstan",
+          "valeur": 142,
+          "affichage": "142 soldats",
+          "mis_en_avant": false
+        }
+      ]
+    }
+  },
+  "encarts_decides": {
+    "comprendre_box": [
+      {
+        "focus": "L'accord de désengagement de 1974 et le fonctionnement de la zone tampon de la FNUOD",
+        "rattache_a": "Zone de séparation de 75 km et mandat de surveillance internationale"
+      },
+      {
+        "focus": "La doctrine israélienne de la 'zone de sécurité' face aux risques d'infiltrations armées",
+        "rattache_a": "Opérations préventives de Tsahal et déconfliction militaire"
+      }
+    ],
+    "list_box": null
+  },
+  "elements_incertains": [
+    "Les conclusions définitives de la commission d'enquête israélienne sur la chaîne de commandement et le réglage de l'artillerie.",
+    "La volonté du gouvernement syrien d'exercer des représailles asymétriques ou de s'en tenir à la voie diplomatique onusienne."
+  ],
+  "a_ne_pas_affirmer": [
+    "Ne pas affirmer que la frappe israélienne ciblait délibérément l'ONU : Israël plaide l'erreur de calcul balistique, tandis que l'ONU demande des comptes et une enquête impartiale.",
+    "Ne pas affirmer que la mission de la FNUOD est interrompue : son mandat a été officiellement prorogé jusqu'au 30 juin 2027 par le Conseil de sécurité dès le 17 décembre."
+  ],
+  "sources": [
+    {
+      "id": "un-press-guterres-2026",
+      "title": "Secretary-General Strongly Condemns Incident in Golan Killing Four Nepali Peacekeepers",
+      "source": "Nations unies",
+      "url": "https://press.un.org/en/2026/sgsm23417.doc.htm",
+      "image": null,
+      "lang": "en",
+      "domain": "geopolitique",
+      "summary": "Déclaration officielle du porte-parole du Secrétaire général de l'ONU condamnant la frappe du 16 décembre ayant fait 4 morts et 11 blessés parmi les casques bleus népalais.",
+      "read_minutes": 2
+    },
+    {
+      "id": "un-sc-res-2842",
+      "title": "Security Council Renews United Nations Disengagement Observer Force Mandate as Delegates Demand Accountability for Deaths of Four Nepali Peacekeepers",
+      "source": "Nations unies",
+      "url": "https://press.un.org/en/2026/sc16545.doc.htm",
+      "image": null,
+      "lang": "en",
+      "domain": "geopolitique",
+      "summary": "Compte rendu de l'adoption à l'unanimité de la résolution 2842 (2026) prorogeant le mandat de la FNUOD pour 6 mois et appelant au respect de l'accord de désengagement de 1974.",
+      "read_minutes": 4
+    },
+    {
+      "id": "aljazeera-strike-2026",
+      "title": "Israel strike on peacekeepers in Syria: What the investigation shows so far",
+      "source": "Al Jazeera",
+      "url": "https://www.aljazeera.com/news/2026/12/18/israel-strike-on-peacekeepers-in-syria-what-the-investigation-shows-so-far",
+      "image": null,
+      "lang": "en",
+      "domain": "geopolitique",
+      "summary": "Analyse des premiers résultats de l'enquête israélienne évoquant une erreur de saisie de données et un tir d'obusier ayant dévié de sa trajectoire.",
+      "read_minutes": 3
+    },
+    {
+      "id": "aljazeera-explainer-undof",
+      "title": "Israeli strike kills four UN peacekeepers in Syria: What we know",
+      "source": "Al Jazeera",
+      "url": "https://www.aljazeera.com/news/2026/12/16/israeli-strike-kills-four-un-peacekeepers-in-syria-what-we-know",
+      "image": null,
+      "lang": "en",
+      "domain": "geopolitique",
+      "summary": "Présentation détaillée du mandat de la FNUOD créée en 1974, de la frappe contre le poste Alpha 12 et de la composition du contingent népalais.",
+      "read_minutes": 4
+    },
+    {
+      "id": "ap-israel-strike-2026",
+      "title": "Israel says error in 'preventive firing' aimed at infiltration routes caused deadly Syria strike",
+      "source": "Associated Press",
+      "url": "https://apnews.com/article/israel-syria-united-nations-d7721e942494a73ffb3611967e407815",
+      "image": null,
+      "lang": "en",
+      "domain": "geopolitique",
+      "summary": "Compte rendu des explications de l'armée israélienne sur l'erreur de tir survenue lors d'une opération préventive contre des routes d'infiltration en Syrie.",
+      "read_minutes": 3
+    },
+    {
+      "id": "lorient-undof-2026",
+      "title": "UN peacekeepers killed in Israeli strike: What is UNDOF, the UN mission in the Golan Heights?",
+      "source": "L'Orient Today",
+      "url": "https://today.lorientlejour.com/article/1558106/un-peacekeepers-killed-in-israeli-strike-what-is-undof-the-un-mission-in-the-golan-heights.html",
+      "image": null,
+      "lang": "en",
+      "domain": "geopolitique",
+      "summary": "Détail des effectifs et des pays contributeurs de troupes de la FNUOD (Népal, Uruguay, Inde, Fidji, Kazakhstan) déployés dans le Golan.",
+      "read_minutes": 3
+    },
+    {
+      "id": "xinhua-undof-renew",
+      "title": "UN Security Council extends mandate of peacekeeping force in Golan Heights",
+      "source": "Xinhua",
+      "url": "https://english.news.cn/20261218/031f213aab37425cbcd9233c10bf92be/c.html",
+      "image": null,
+      "lang": "en",
+      "domain": "geopolitique",
+      "summary": "Dépêche sur l'adoption de la résolution 2842 prolongeant la mission de la FNUOD jusqu'au 30 juin 2027.",
+      "read_minutes": 2
+    }
+  ],
+  "revue_de_presse": [
+    {
+      "title": "EN DIRECT, G20 de Miami | Vladimir Poutine et les tensions autour de la guerre en Ukraine dominent l’ouverture du sommet",
+      "source": "Le Monde",
+      "url": "https://www.lemonde.fr/international/live/2026/12/14/en-direct-g20-de-miami-vladimir-poutine-et-les-tensions-autour-de-la-guerre-en-ukraine-dominent-l-ouverture-du-sommet_6821562_3210.html",
+      "image": null,
+      "lang": "fr",
+      "domain": "geopolitique",
+      "summary": "Le sommet du G20 à Miami a été marqué par des échanges tendus sur la régulation de l'IA et l'intervention de Vladimir Poutine sur la guerre en Ukraine.",
+      "read_minutes": 4
+    },
+    {
+      "title": "Monde - Actualité, infos et vidéos en direct - page 2",
+      "source": "franceinfo",
+      "url": "https://www.franceinfo.fr/monde/2.html",
+      "image": null,
+      "lang": "fr",
+      "domain": "geopolitique",
+      "summary": "Point sur l'actualité internationale, incluant les discussions entre l'État libanais et le Hezbollah et la transition diplomatique à l'ONU avant le départ d'António Guterres.",
+      "read_minutes": 3
+    }
+  ],
+  "articles_connexes": [
+    {
+      "date": "2026-12-14",
+      "titre": "Israël : Netanyahu peut-il renverser Eisenkot ?",
+      "lien": "Politique intérieure israélienne — nouveau gouvernement de Gadi Eisenkot et conduite des opérations sécuritaires."
+    },
+    {
+      "date": "2026-11-30",
+      "titre": "Ormuz : la mer sous clé iranienne",
+      "lien": "Géopolitique régionale — équilibres de sécurité et risques d'escalade militaire au Moyen-Orient."
+    },
+    {
+      "date": "2026-08-04",
+      "titre": "Gaza : la paix qui reste sur le papier",
+      "lien": "Conflit israélo-arabe — fragilité des mécanismes de cessez-le-feu et rôle des médiations internationales."
+    }
+  ],
+  "recommandations_redaction": [
+    "Expliquer clairement la distinction entre les hauteurs du Golan occupées/annexées et la zone tampon démilitarisée (Area of Separation) créée en 1974.",
+    "Mentionner le contexte politique récent en Israël avec l'arrivée récente de Gadi Eisenkot au poste de Premier ministre.",
+    "Veiller à articuler les 2 encarts 'Comprendre' : le premier sur le cadre juridique de 1974 et le mandat de l'ONU, le second sur les impératifs militaires avancés par Tsahal."
+  ]
+}

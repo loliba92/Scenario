@@ -1,0 +1,179 @@
+{
+  "h1": "Syrie : Israël va-t-il évacuer la zone tampon du Golan ?",
+  "question_text": "Israël va-t-il retirer ses forces de la zone tampon syrienne d'ici fin 2027 après la frappe meurtrière contre des casques bleus de l'ONU ?",
+  "section_title": "Trois scénarios pour l'avenir de la zone tampon du Golan",
+  "dek": [
+    "Le 16 décembre 2026, un tir d'artillerie de l'armée israélienne a touché la base militaire Alpha 12 de l'ONU au mont Hermon, dans le sud-ouest de la Syrie. Cette frappe a causé la mort de <strong>4 casques bleus népalais</strong> et blessé 11 autres soldats de la paix. L'incident représente le bilan le plus lourd subi par la force onusienne dans cette région depuis plusieurs décennies. Le gouvernement israélien, dirigé par le Premier ministre Gadi Eisenkot, a exprimé ses regrets et évoqué une erreur technique de tir lors d'une opération préventive. Cet événement tragique remet brutalement en lumière la présence militaire d'Israël au-delà de ses frontières reconnues.",
+    "Pour comprendre la gravité de la crise, il faut remonter à l'accord de désengagement signé le 31 mai 1974 entre la Syrie et Israël. Ce texte historique a créé une bande de terre démilitarisée de <strong>75 kilomètres de long</strong> le long du plateau du Golan. Seule la FNUOD<a class=\"lex-ref\" href=\"#lex-fnuod\" aria-label=\"Voir la définition dans le lexique\">*</a>, la mission d'observation des Nations unies, a le droit légal d'y circuler pour vérifier le cessez-le-feu. Or, depuis la chute du régime de Bachar al-Assad en décembre 2024, les troupes israéliennes ont franchi cette ligne de séparation pour installer des avant-postes, affirmant vouloir empêcher des groupes armés hostiles de s'approcher de leur frontière.",
+    "La Syrie et l'Organisation des Nations unies dénoncent une occupation illégale qui viole ouvertement le droit international. Le ministre syrien des Affaires étrangères, Asaad Hassan al-Shaibani, exige le départ immédiat et sans condition de tous les soldats israéliens. Le 17 décembre 2026, le Conseil de sécurité des Nations unies a renouvelé à l'unanimité le mandat de la mission de paix pour six mois, jusqu'au 30 juin 2027, par la <strong>résolution 2842</strong>. Les grandes puissances mondiales ont formellement rappelé l'interdiction stricte de toute activité militaire dans la zone tampon, accentuant la pression diplomatique sur le gouvernement israélien.",
+    "La situation militaire sur le terrain reste pourtant très tendue et bloquée. Israël justifie ses incursions terrestres par la nécessité de surveiller des routes de montagne escarpées et de bloquer les infiltrations. L'armée israélienne considère que le nouveau pouvoir à Damas ne contrôle pas encore l'ensemble de son territoire dans le Sud. Pour l'état-major israélien, quitter ces positions défensives reviendrait à laisser un vide sécuritaire dangereux à quelques kilomètres de ses villages du nord. Cette logique de précaution militaire heurte de plein fouet les principes de souveraineté défendus par la communauté internationale.",
+    "Le drame du 16 décembre a provoqué une vive émotion internationale, en particulier au Népal, qui est le premier pourvoyeur de troupes de la mission avec <strong>247 soldats déployés</strong> sur place. À Katmandou, des manifestations réclament des sanctions et une enquête impartiale sur la chaîne de commandement de Tsahal<a class=\"lex-ref\" href=\"#lex-tsahal\" aria-label=\"Voir la définition dans le lexique\">*</a>. Les pays contributeurs de troupes préviennent qu'ils ne toléreront pas de nouvelles frappes contre leurs personnels. L'ONU tente de rétablir des mécanismes de sécurité pour protéger ses soldats tout en évitant une escalade armée directe entre Israël et la Syrie.",
+    "L'issue de ce face-à-face demeure profondément incertaine d'ici la fin de l'année 2027. Le Premier ministre israélien Gadi Eisenkot doit arbitrer entre les exigences de sécurité de son état-major et le risque d'un isolement diplomatique majeur. Trois voies se dessinent pour les prochains mois : un retrait militaire sous garantie internationale, un maintien des positions israéliennes encadré par des règles strictes, ou un refus d'évacuation débouchant sur des accrochages réguliers."
+  ],
+  "enjeu_en_clair": {
+    "lead": "Après la mort de quatre casques bleus, l'ONU exige le départ des troupes israéliennes de la zone tampon syrienne.",
+    "text": "L'accord de paix de 1974 interdit toute présence armée dans cette bande de terre séparant Israël et la Syrie. Israël y maintient pourtant des soldats depuis fin 2024 pour sécuriser sa frontière contre des infiltrations. L'enjeu est d'éviter une reprise des combats ou le départ forcé des forces de paix de l'ONU."
+  },
+  "stakes_branches": {
+    "favorable": "Israël évacue la zone tampon et confie la surveillance exclusive à une mission de l'ONU renforcée.",
+    "stable": "Israël garde ses avant-postes en Syrie mais suspend les tirs lourds via une ligne directe avec l'ONU.",
+    "degrade": "Israël refuse tout départ et multiplie les incursions, provoquant des heurts armés avec la Syrie."
+  },
+  "comprendre_box": [
+    {
+      "lead": "La zone tampon fonctionne comme un couloir neutre entre deux voisins rivaux.",
+      "text": "Après la guerre de 1973, Israël et la Syrie ont accepté de reculer leurs armées de part et d'autre d'une bande de 75 kilomètres. Les casques bleus sont les seuls arbitres autorisés dans cet espace pour signaler toute arme ou soldat interdit.",
+      "apres_dek_index": 1
+    },
+    {
+      "lead": "La doctrine de la zone de sécurité consiste à repousser le danger hors de ses frontières.",
+      "text": "Pour empêcher des tirs ou des attaques surprises sur son sol, une armée choisit parfois de s'installer préventivement sur le territoire voisin. Cette méthode crée toutefois un risque permanent de bavure contre des civils ou des observateurs neutres.",
+      "apres_dek_index": 3
+    }
+  ],
+  "list_box": null,
+  "indicators": [
+    {
+      "label": "Bilan de la frappe du 16 décembre",
+      "value": "4 casques bleus tués",
+      "delta": "Pire incident mortel pour la FNUOD depuis plusieurs décennies"
+    },
+    {
+      "label": "Effectifs déployés de la FNUOD",
+      "value": "1 070 personnels",
+      "delta": "Mandat renouvelé à l'unanimité jusqu'au 30 juin 2027"
+    }
+  ],
+  "cards": {
+    "favorable": {
+      "pct": 35,
+      "gauge_word": "Probable",
+      "h3": "Israël retire ses troupes terrestres et rétablit le protocole de 1974",
+      "why": [
+        "Dans ce premier scénario, le gouvernement de Gadi Eisenkot cède à la pression diplomatique conjointe des États-Unis, de l'ONU et des pays contributeurs comme le Népal et l'Inde. L'armée israélienne démantèle ses postes avancés situés en territoire syrien et rapatrie ses unités derrière la ligne de cessez-le-feu. En échange, le Conseil de sécurité vote un renforcement des équipements de surveillance de la FNUOD, avec des drones et des radars au sol. Les casques bleus reprennent leurs patrouilles quotidiennes sans entrave le long des 75 kilomètres de la zone tampon.",
+        "Cette option constitue le seul dénouement conforme au droit international et permet de rétablir une confiance minimale entre les acteurs régionaux. Par rapport au statu quo ou à l'escalade, elle élimine le risque de frappes accidentelles contre le personnel international. Le gouvernement israélien accepterait de déléguer la sécurité de sa lisière à une force internationale élargie pour préserver ses alliances stratégiques. Le retour au cadre strict de 1974 pourrait ainsi stabiliser durablement le plateau du Golan d'ici la fin de l'année 2027."
+      ],
+      "indicateurs_touches": [
+        {
+          "field_name": "Bilan de la frappe du 16 décembre",
+          "evo_current": "0 nouvel incident mortel",
+          "evo_arrow": "down",
+          "evo_prev": "4 casques bleus tués"
+        },
+        {
+          "field_name": "Effectifs déployés de la FNUOD",
+          "evo_current": "1 400 personnels",
+          "evo_arrow": "up",
+          "evo_prev": "1 070 personnels"
+        }
+      ],
+      "france_line": "Rétablissement du droit international et sécurisation des missions de paix de l'ONU.",
+      "france_impact": "favorable"
+    },
+    "stable": {
+      "pct": 50,
+      "gauge_word": "Probable",
+      "h3": "Israël maintient ses positions mais gèle l'artillerie lourde",
+      "why": [
+        "Dans ce deuxième scénario, Israël refuse d'évacuer ses avant-postes en Syrie mais modifie en profondeur ses règles d'engagement militaire pour éviter toute nouvelle bavure. L'armée israélienne suspend l'usage de l'artillerie lourde et des frappes d'obusiers à proximité immédiate des positions onusiennes. Un canal de déconfliction<a class=\"lex-ref\" href=\"#lex-deconfliction\" aria-label=\"Voir la définition dans le lexique\">*</a> direct et permanent est mis en place entre l'état-major de Tsahal et le commandement de la force de paix pour échanger les coordonnées des patrouilles en temps réel.",
+        "Cette trajectoire intermédiaire apparaît comme la plus réaliste à court terme car elle répond aux craintes sécuritaires immédiates de l'opinion israélienne. Contrairement au scénario de retrait complet, Israël conserve ses capacités de renseignement et de contrôle physique des collines stratégiques. Contrairement au scénario de rupture, ce compromis limite la colère des chancelleries occidentales en écartant les tirs à risque. La zone tampon resterait sous contrôle militaire partagé sans provoquer d'embrasement diplomatique généralisé."
+      ],
+      "indicateurs_touches": [
+        {
+          "field_name": "Bilan de la frappe du 16 décembre",
+          "evo_current": "Trêve respectée sans victime",
+          "evo_arrow": "flat",
+          "evo_prev": "4 casques bleus tués"
+        },
+        {
+          "field_name": "Effectifs déployés de la FNUOD",
+          "evo_current": "1 070 personnels",
+          "evo_arrow": "flat",
+          "evo_prev": "1 070 personnels"
+        }
+      ],
+      "france_line": "Maintien d'une zone grise juridique fragilisant l'autorité des résolutions de l'ONU.",
+      "france_impact": "degrade"
+    },
+    "degrade": {
+      "pct": 15,
+      "gauge_word": "Peu probable",
+      "h3": "Israël intensifie ses incursions et s'accroche avec les forces syriennes",
+      "why": [
+        "Dans ce troisième scénario, l'armée israélienne décide d'élargir unilatéralement son périmètre de sécurité face à la multiplication présumée de cellules hostiles dans le sud de la Syrie. Les incursions terrestres se multiplient au-delà de la ligne de séparation, provoquant des échanges de tirs directs avec les forces régulières syriennes et les groupes armés locaux. Face au danger extrême et au refus israélien de coopérer, plusieurs pays contributeurs retirent leurs contingents nationaux, paralysant le fonctionnement quotidien de la mission de paix.",
+        "Cette hypothèse de crise ouverte entraînerait une dégradation sévère du climat géopolitique au Proche-Orient. Contrairement aux deux autres scénarios, elle détruirait définitivement le cadre juridique instauré en 1974 et transformerait le sud syrien en champ de bataille actif. La Syrie porterait l'affaire devant la Cour internationale de Justice et solliciterait l'appui de puissances régionales. Une telle confrontation prolongée risquerait d'enfermer durablement la région dans une spirale d'escalade militaire incontrôlable."
+      ],
+      "indicateurs_touches": [
+        {
+          "field_name": "Bilan de la frappe du 16 décembre",
+          "evo_current": "Accrochages armés récurrents",
+          "evo_arrow": "up",
+          "evo_prev": "4 casques bleus tués"
+        },
+        {
+          "field_name": "Effectifs déployés de la FNUOD",
+          "evo_current": "650 personnels",
+          "evo_arrow": "down",
+          "evo_prev": "1 070 personnels"
+        }
+      ],
+      "france_line": "Risque d'escalade régionale incontrôlée et mise en péril de la sécurité collective.",
+      "france_impact": "degrade"
+    }
+  },
+  "essentiel_box": [
+    "Israël va-t-il évacuer ses troupes de la zone tampon syrienne d'ici fin 2027 après le tir meurtrier contre la base de l'ONU ?",
+    "Le 16 décembre 2026, un obus israélien a tué 4 casques bleus népalais sur le mont Hermon, violant la zone démilitarisée de 75 kilomètres créée par l'accord de 1974.",
+    "Non, un retrait total paraît peu probable à court terme : notre scénario central (50 %) prévoit qu'Israël maintiendra ses avant-postes en Syrie tout en gelant ses tirs lourds pour calmer l'ONU, face à deux alternatives : le retrait complet (35 %) ou l'escalade militaire (15 %).",
+    "Signal à surveiller : les conclusions officielles de l'enquête militaire israélienne et le renouvellement du mandat de la mission le 30 juin 2027."
+  ],
+  "delta_france": {
+    "kind": "negatif",
+    "score": -0.3,
+    "word": "léger négatif",
+    "text": "La persistance probable d'une occupation militaire israélienne dans la zone tampon (50 %) fragilise le cadre multilatéral de l'ONU soutenu par la diplomatie française."
+  },
+  "phrase_a_retenir": "Le tir d'artillerie israélien ayant fait 4 casques bleus tués dans le Golan relance la crise sur le respect de l'accord de désengagement de 1974.",
+  "phrase_a_retenir_stat": "4 casques bleus tués",
+  "lexique": [
+    {
+      "slug": "fnuod",
+      "terme": "FNUOD",
+      "definition": "Force des Nations unies chargée d'observer le désengagement, déployée depuis 1974 pour surveiller le cessez-le-feu entre Israël et la Syrie dans le Golan."
+    },
+    {
+      "slug": "tsahal",
+      "terme": "Tsahal",
+      "definition": "Nom usuel de l'armée de défense d'Israël, responsable de la conduite de l'ensemble des opérations militaires terrestres, aériennes et navales du pays."
+    },
+    {
+      "slug": "deconfliction",
+      "terme": "déconfliction",
+      "definition": "Procédure de communication directe entre forces armées distinctes pour échanger leurs positions et éviter des tirs accidentels ou des collisions."
+    }
+  ],
+  "sources_html": [
+    "<a href=\"https://press.un.org/en/2026/sgsm23417.doc.htm\" target=\"_blank\" rel=\"noopener noreferrer\">Nations unies — Secretary-General Strongly Condemns Incident in Golan Killing Four Nepali Peacekeepers ↗</a>",
+    "<a href=\"https://press.un.org/en/2026/sc16545.doc.htm\" target=\"_blank\" rel=\"noopener noreferrer\">Nations unies — Security Council Renews United Nations Disengagement Observer Force Mandate as Delegates Demand Accountability for Deaths of Four Nepali Peacekeepers ↗</a>",
+    "<a href=\"https://www.aljazeera.com/news/2026/12/18/israel-strike-on-peacekeepers-in-syria-what-the-investigation-shows-so-far\" target=\"_blank\" rel=\"noopener noreferrer\">Al Jazeera — Israel strike on peacekeepers in Syria: What the investigation shows so far ↗</a>",
+    "<a href=\"https://www.aljazeera.com/news/2026/12/16/israeli-strike-kills-four-un-peacekeepers-in-syria-what-we-know\" target=\"_blank\" rel=\"noopener noreferrer\">Al Jazeera — Israeli strike kills four UN peacekeepers in Syria: What we know ↗</a>",
+    "<a href=\"https://apnews.com/article/israel-syria-united-nations-d7721e942494a73ffb3611967e407815\" target=\"_blank\" rel=\"noopener noreferrer\">Associated Press — Israel says error in 'preventive firing' aimed at infiltration routes caused deadly Syria strike ↗</a>",
+    "<a href=\"https://today.lorientlejour.com/article/1558106/un-peacekeepers-killed-in-israeli-strike-what-is-undof-the-un-mission-in-the-golan-heights.html\" target=\"_blank\" rel=\"noopener noreferrer\">L'Orient Today — UN peacekeepers killed in Israeli strike: What is UNDOF, the UN mission in the Golan Heights? ↗</a>",
+    "<a href=\"https://english.news.cn/20261218/031f213aab37425cbcd9233c10bf92be/c.html\" target=\"_blank\" rel=\"noopener noreferrer\">Xinhua — UN Security Council extends mandate of peacekeeping force in Golan Heights ↗</a>"
+  ],
+  "meta": {
+    "title": "Syrie : Israël va-t-il évacuer la zone tampon du Golan ? — Scénario",
+    "meta_description": "Syrie : Israël va-t-il évacuer la zone tampon du Golan ? Enjeux géopolitiques et scénarios prospectifs.",
+    "og_image_alt": "Casques bleus des Nations unies en patrouille dans la zone tampon du plateau du Golan à la frontière syrienne",
+    "keywords": [
+      "Syrie",
+      "alliances",
+      "Golan",
+      "international",
+      "tensions",
+      "géopolitique"
+    ],
+    "seo_newsarticle_json": "{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"NewsArticle\",\n  \"mainEntityOfPage\": {\n    \"@type\": \"WebPage\",\n    \"@id\": \"https://lesscenarios.fr/archives/2026-12-20.html\"\n  },\n  \"headline\": \"Syrie : Israël va-t-il évacuer la zone tampon du Golan ? — Scénario\",\n  \"description\": \"Syrie : Israël va-t-il évacuer la zone tampon du Golan ? Enjeux géopolitiques et scénarios prospectifs.\",\n  \"image\": [\n    \"https://lesscenarios.fr/assets/social/instagram/2026-12-20.png\"\n  ],\n  \"datePublished\": \"2026-12-20T00:00:00\",\n  \"dateModified\": \"2026-12-20T00:00:00\",\n  \"inLanguage\": \"fr-FR\",\n  \"keywords\": \"Syrie, alliances, Golan, international, tensions, géopolitique\",\n  \"author\": {\n    \"@type\": \"Person\",\n    \"name\": \"Olivier Bertrand\"\n  },\n  \"publisher\": {\n    \"@type\": \"Organization\",\n    \"name\": \"Scénario\",\n    \"logo\": {\n      \"@type\": \"ImageObject\",\n      \"url\": \"https://lesscenarios.fr/assets/logo-512.png\",\n      \"width\": 512,\n      \"height\": 512\n    }\n  },\n  \"articleSection\": \"Géopolitique\"\n}",
+    "seo_breadcrumb_json": "{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"BreadcrumbList\",\n  \"itemListElement\": [\n    {\n      \"@type\": \"ListItem\",\n      \"position\": 1,\n      \"name\": \"Scénario\",\n      \"item\": \"https://lesscenarios.fr/\"\n    },\n    {\n      \"@type\": \"ListItem\",\n      \"position\": 2,\n      \"name\": \"Archives\",\n      \"item\": \"https://lesscenarios.fr/archives.html\"\n    },\n    {\n      \"@type\": \"ListItem\",\n      \"position\": 3,\n      \"name\": \"Syrie : Israël va-t-il évacuer la zone tampon du Golan ?\",\n      \"item\": \"https://lesscenarios.fr/archives/2026-12-20.html\"\n    }\n  ]\n}"
+  }
+}
