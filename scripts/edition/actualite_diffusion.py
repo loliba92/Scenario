@@ -42,11 +42,6 @@ CSS_ACCUEIL = """  /* ---- Accueil : « L'actualité », les 5 plus importantes 
   .ac-home .ach-tout{ white-space:nowrap; font-family:"JetBrains Mono",monospace; font-size:.68rem; letter-spacing:.06em; text-transform:uppercase;
     color:var(--paper-dim); text-decoration:none; }
   .ac-home .ach-tout:hover{ color:var(--gold); }
-  .ac-home .ach-liens{ display:flex; align-items:center; gap:14px; white-space:nowrap; }
-  .ac-home .ach-rembobine{ display:inline-flex; align-items:center; gap:6px; font-weight:600; font-size:.78rem; color:#14110c; background:var(--gold);
-    border-radius:999px; padding:5px 12px; text-decoration:none; }
-  .ac-home .ach-rembobine svg{ width:13px; height:13px; fill:currentColor; }
-  .ac-home .ach-rembobine:hover{ filter:brightness(1.08); }
   @media (max-width:760px){ .ac-home .ach-sous{ display:none; } }
   .ac-home .ach-climat-l{ margin:0 0 10px; font-size:.82rem; }
   .ac-home .ach-climat{ color:var(--paper-dim); text-decoration:none; }
@@ -144,9 +139,7 @@ def bloc_accueil(donnees: dict) -> str:
                 + (f'<span class="ach-sc{" sc-" + sp[0] if sp else ""}">{a.e(marque)}</span>' if marque else "") + "</a></li>")
         return (f'{START}\n<section class="ac-home" id="actualite-accueil" aria-labelledby="t-ac"><div class="wrap">\n'
                 f'<div class="ach-entete"><h2 class="section-label" id="t-ac">L\'actualité<span class="ach-sous"> · les {len(items)} du jour</span></h2>'
-                '<span class="ach-liens"><a class="ach-rembobine" href="actualite.html?rembobine=1">'
-                '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11 6v12L2.5 12zM21.5 6v12L13 12z"/></svg>On rembobine</a>'
-                '<a class="ach-tout" href="actualite.html">Tout voir →</a></span></div>\n'
+                '<a class="ach-tout" href="actualite.html">Tout voir →</a></div>\n'
                 + (a.climat.ligne_accueil() and f'<p class="ach-climat-l">{a.climat.ligne_accueil()}</p>\n') +
                 f'<ol class="ach-liste">{"".join(lis)}</ol>\n</div></section>\n{a.JS_CADRAGE}\n{END}')
     except Exception as err:  # noqa: BLE001 — l'accueil ne doit jamais dépendre de ce bloc
