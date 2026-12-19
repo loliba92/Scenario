@@ -1,6 +1,6 @@
 {
  "version": 1,
- "genere_le": "2026-12-18",
+ "genere_le": "2026-12-19",
  "jours": {
   "2026-11-26": {
    "total": 1,
@@ -93,82 +93,56 @@
    "medias": {}
   },
   "2026-12-11": {
-   "total": 9,
+   "total": 4,
    "themes": {
     "Asie": 1,
-    "Intelligence artificielle": 3,
-    "Football": 1,
-    "Présidentielle 2027": 1
+    "Intelligence artificielle": 2
    },
    "medias": {
     "Asie": 2,
-    "Intelligence artificielle": 6,
-    "Football": 4,
-    "Présidentielle 2027": 2
+    "Intelligence artificielle": 4
    }
   },
   "2026-12-12": {
-   "total": 24,
+   "total": 3,
    "themes": {
-    "Présidentielle 2027": 2,
-    "Intelligence artificielle": 3,
-    "Autres sports": 1,
-    "Trump et États-Unis": 3,
-    "Proche-Orient": 1,
-    "Livres et théâtre": 1,
-    "Épidémie Ebola en RDC": 1,
-    "Asie": 1,
-    "Énergie et nucléaire": 2,
-    "Ukraine et Russie": 1,
-    "Budget de la France": 1
+    "Présidentielle 2027": 1,
+    "Intelligence artificielle": 1
    },
    "medias": {
-    "Présidentielle 2027": 6,
-    "Intelligence artificielle": 7,
-    "Autres sports": 6,
-    "Trump et États-Unis": 7,
-    "Proche-Orient": 6,
-    "Livres et théâtre": 2,
-    "Épidémie Ebola en RDC": 3,
-    "Asie": 4,
-    "Énergie et nucléaire": 5,
-    "Ukraine et Russie": 3,
-    "Budget de la France": 0
+    "Présidentielle 2027": 2,
+    "Intelligence artificielle": 2
    }
   },
   "2026-12-13": {
-   "total": 34,
+   "total": 28,
    "themes": {
     "Trump et États-Unis": 3,
     "Ukraine et Russie": 1,
     "Présidentielle 2027": 2,
     "Autres sports": 1,
     "Cinéma et séries": 1,
-    "Asie": 6,
+    "Asie": 5,
     "Intelligence artificielle": 3,
     "Musique": 1,
     "Livres et théâtre": 1,
-    "Extrême droite en Europe": 1,
-    "Budget de la France": 1,
-    "Proche-Orient": 2
+    "Extrême droite en Europe": 1
    },
    "medias": {
-    "Trump et États-Unis": 43,
+    "Trump et États-Unis": 25,
     "Ukraine et Russie": 15,
     "Présidentielle 2027": 17,
     "Autres sports": 4,
     "Cinéma et séries": 16,
-    "Asie": 29,
+    "Asie": 17,
     "Intelligence artificielle": 8,
     "Musique": 4,
     "Livres et théâtre": 2,
-    "Extrême droite en Europe": 4,
-    "Budget de la France": 25,
-    "Proche-Orient": 51
+    "Extrême droite en Europe": 4
    }
   },
   "2026-12-14": {
-   "total": 36,
+   "total": 35,
    "themes": {
     "Proche-Orient": 3,
     "Présidentielle 2027": 1,
@@ -300,40 +274,59 @@
    }
   },
   "2026-12-18": {
-   "total": 49,
+   "total": 57,
    "themes": {
-    "Trump et États-Unis": 2,
-    "Proche-Orient": 3,
+    "Proche-Orient": 5,
+    "Asie": 3,
+    "Extrême droite en Europe": 1,
+    "Climat et météo": 2,
+    "Musique": 2,
     "Intelligence artificielle": 6,
     "Réseaux sociaux": 3,
     "Présidentielle 2027": 1,
-    "Musique": 1,
+    "Trump et États-Unis": 1,
     "Espace et astronomie": 3,
     "Ukraine et Russie": 2,
-    "Climat et météo": 2,
     "Épidémie Ebola en RDC": 1,
     "Cinéma et séries": 2,
     "Autres sports": 1,
-    "Extrême droite en Europe": 1,
-    "Budget de la France": 1,
-    "Asie": 2
+    "Budget de la France": 1
    },
    "medias": {
-    "Trump et États-Unis": 28,
-    "Proche-Orient": 36,
+    "Proche-Orient": 44,
+    "Asie": 28,
+    "Extrême droite en Europe": 5,
+    "Climat et météo": 4,
+    "Musique": 10,
     "Intelligence artificielle": 27,
     "Réseaux sociaux": 53,
     "Présidentielle 2027": 8,
-    "Musique": 6,
+    "Trump et États-Unis": 9,
     "Espace et astronomie": 7,
-    "Ukraine et Russie": 19,
-    "Climat et météo": 7,
+    "Ukraine et Russie": 20,
     "Épidémie Ebola en RDC": 2,
     "Cinéma et séries": 11,
     "Autres sports": 2,
-    "Extrême droite en Europe": 4,
-    "Budget de la France": 0,
-    "Asie": 45
+    "Budget de la France": 0
+   }
+  },
+  "2026-12-19": {
+   "total": 18,
+   "themes": {
+    "Présidentielle 2027": 2,
+    "Trump et États-Unis": 4,
+    "Asie": 3,
+    "Climat et météo": 2,
+    "Proche-Orient": 1,
+    "Budget de la France": 3
+   },
+   "medias": {
+    "Présidentielle 2027": 5,
+    "Trump et États-Unis": 40,
+    "Asie": 35,
+    "Climat et météo": 14,
+    "Proche-Orient": 6,
+    "Budget de la France": 0
    }
   }
  }

@@ -1,7 +1,7 @@
 {
   "version": 2,
   "meta": {
-    "md_sha256": "b9f61220351ace73d6954ccaafe0fd43611a590495277fcc03912f2b027c04d2"
+    "md_sha256": "c5e227037e36cc8e9fb7a56e8e5fe8279b543ebad017431bb2cd14dfcb851b25"
   },
   "preambule": "# Sujets prioritaires — Scénario\n\nCe fichier pilote le choix des sujets. **Avant l'auto-sélection**, la routine lit ce fichier :\nelle prend le **premier sujet non coché** de la section qui correspond au **registre du jour**,\nle traite (en gardant le format et les restrictions habituelles), puis **coche la case**.\nSi la section du jour est vide ou tout est coché → elle repasse en **auto-sélection normale**.\n\n**Comment l'utiliser :**\n- L'ordre = l'ordre de priorité (le sujet le plus haut est traité en premier).\n- `- [ ]` = à traiter · `- [x]` = déjà publié (la routine coche toute seule).\n- Ajoute / réordonne / supprime des lignes quand tu veux.\n- Une ligne dans « 🔥 Priorité absolue » passe **avant tout**, quel que soit le jour.\n\n> **Règle d'or — ne jamais l'oublier.** Chaque sujet est une **problématique à issue ouverte**, avec **3 scénarios derrière** (favorable / stable / dégradé). L'accroche peut être courte et percutante pour attraper le lecteur, mais la question posée doit **toujours pouvoir se trancher en trois scénarios chiffrés** — sinon, ce n'est pas un sujet pour Scénario.\n\n**Chaque sujet est un DOSSIER** (depuis le 1er octobre 2026) : sous sa ligne, des commentaires étiquetés donnent son\n`id`, son `contexte` (ce qui se passe, à vérifier), son `rationnel` (pourquoi ce sujet, pourquoi l'issue est ouverte),\nses `mots-clés` (de quoi chercher les articles), ses scénarios en brouillon, ses pistes de sources. Quand tu retiens un\nsujet : recopie son `id` exact dans `sujet.origine_id` du brief, lance tes recherches avec ses mots-clés, et vérifie ses\nfaits (jamais recopiés sans confirmation). `python scripts/edition/sujets.py prochain` affiche le dossier du sujet du jour.\n\n---",
   "sections": [
@@ -730,6 +730,259 @@
         {
           "type": "commentaire",
           "texte": "Registre scindé le 12 août (retour utilisateur) : la géopolitique dure (conflits, diplomatie, États) et l'économie mondiale (marchés, monnaies, dette, matières premières) partageaient jusque-là le même slot du lundi, ce qui tassait deux blocs très différents dans une seule file. L'économie mondiale a sa propre section dimanche (voir plus bas) — la case libérée vient de la fusion des deux jours culture (française + internationale) en un seul, samedi. **Règle de classement pour les sujets à cheval sur les deux** (ex. guerres commerciales, tarifs douaniers) : si l'enjeu central est un rapport de force entre États (qui menace qui, qui négocie quoi) → géopolitique/lundi ; si l'enjeu central est un indicateur chiffré ou un marché (prix, taux, dette, cours) → économie/dimanche. Cas tranchés le 12 août à titre d'exemple : \"Guerre commerciale USA-Chine\" reste ici (framing État contre État, guerre froide) ; \"Droits de douane de Trump\" part en économie (contenu réel = batailles judiciaires et chiffres de recettes tarifaires, pas un rapport de force diplomatique). Les vieilles éditions déjà publiées gardent leur tag d'origine (`geopolitique`), jamais retaggées rétroactivement — voir docs/tags.md."
+        },
+        {
+          "type": "sujet",
+          "id": "geopolitique-sheikh-hasina-annonce-son-retour-au-bangladesh",
+          "titre": "Sheikh Hasina annonce son retour au Bangladesh : le pays peut-il éviter une guerre civile ?",
+          "question": "Le retour annoncé de l'ex-Première ministre Sheikh Hasina, condamnée à mort par contumace, va-t-il provoquer une déstabilisation violente du Bangladesh, un blocage politique durable, ou un apaisement sous médiation internationale d'ici fin 2027 ?",
+          "tag": "Géopolitique",
+          "statut": "a_traiter",
+          "validation": "valide",
+          "contexte": "Le 18 décembre 2026, Sheikh Hasina, ex-Première ministre du Bangladesh chassée par la révolte étudiante en 2024, a annoncé son retour depuis l'Inde où elle est exilée. Elle a été condamnée à mort par contumace pour crimes contre l'humanité, notamment pour avoir ordonné de tirer sur des manifestants. Les articles rapportent qu'elle continue de semer le chaos et que son ombre menace de déstabiliser le pays.",
+          "rationnel": "La question : Le retour annoncé de l'ex-Première ministre Sheikh Hasina, condamnée à mort par contumace, va-t-il provoquer une déstabilisation violente du Bangladesh, un blocage politique durable, ou un apaisement sous médiation internationale d'ici fin 2027 ? L'issue est ouverte car Hasina, en exil en Inde, conserve un réseau et une capacité de mobilisation, tandis que le gouvernement issu de la révolte étudiante de 2024 est fragile et divisé. Un retour forcé pourrait déclencher des affrontements entre ses partisans et les forces de l'ordre ; un statu quo maintiendrait une menace latente ; une médiation (Inde, ONU) pourrait aboutir à un accord d'exil. L'enjeu pour un lecteur français est la stabilité d'un pays de 170 millions d'habitants, partenaire commercial de l'UE et source de main-d'œuvre textile.",
+          "angle": null,
+          "a_verifier": "Date précise du retour annoncé ; nombre de partisans encore actifs ; position officielle de l'Inde ; existence d'une médiation en cours.",
+          "mots_cles": [
+            "Sheikh Hasina",
+            "Bangladesh",
+            "retour exil",
+            "condamnation mort",
+            "déstabilisation",
+            "révolte étudiante 2024",
+            "Inde"
+          ],
+          "scenarios": {
+            "favorable": "Une médiation internationale (Inde, ONU) aboutit à un accord garantissant l'exil d'Hasina en échange de la levée des poursuites ; le Bangladesh se stabilise et organise des élections en 2027.",
+            "stable": "Hasina reste en Inde sans action directe, mais ses partisans multiplient les manifestations et les grèves ; le gouvernement tient mais la situation politique reste tendue sans violence majeure.",
+            "degrade": "Hasina tente un retour forcé, soutenue par des milices ; des affrontements armés éclatent entre ses partisans et les forces gouvernementales, faisant des centaines de morts et plongeant le pays dans une guerre civile localisée."
+          },
+          "echeance": null,
+          "sources": [
+            {
+              "titre": "Le Monde — Comment Sheikh Hasina, ex-dirigeante honnie, menace de déstabiliser le Bangladesh",
+              "url": "https://www.lemonde.fr/idees/article/2026/12/17/comment-sheikh-hasina-ex-dirigeante-honnie-menace-de-destabiliser-le-bangladesh_6822519_3232.html"
+            },
+            {
+              "titre": "Libération — Au Bangladesh, l’ombre grandissante de Sheikh Hasina, dirigeante déchue : «Elle continue de semer le chaos»",
+              "url": "https://www.liberation.fr/international/asie-pacifique/au-bangladesh-lombre-grandissante-de-sheikh-hasina-dirigeante-dechue-elle-continue-de-semer-le-chaos-20261218_C62RPG57ZZH4VFA4V42OB5Q7OI/"
+            }
+          ],
+          "origine": "veille",
+          "note": "Origine : flux RSS du 2026-12-19 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 2 média(s) : Le Monde, Libération. Pays : FR. Registre de veille : geopolitique. Score de priorité 66/100 (rang 43). Titre d'origine : « Au Bangladesh, l’ombre grandissante de Sheikh Hasina, dirigeante déchue : «Elle continue de semer le chaos» ». Articles de départ : https://www.lemonde.fr/idees/article/2026/12/17/comment-sheikh-hasina-ex-dirigeante-honnie-menace-de-destabiliser-le-bangladesh_6822519_3232.html | https://www.liberation.fr/international/asie-pacifique/au-bangladesh-lombre-grandissante-de-sheikh-hasina-dirigeante-dechue-elle-continue-de-semer-le-chaos-20261218_C62RPG57ZZH4VFA4V42OB5Q7OI/. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+          "donnees": null,
+          "ajoute_le": "2026-12-19",
+          "publie_le": null,
+          "edition": null,
+          "enrichi_le": null
+        },
+        {
+          "type": "sujet",
+          "id": "geopolitique-allemagne-12-lander-veulent-explorer-une",
+          "titre": "Allemagne : 12 Länder veulent explorer une interdiction de l'AfD, la procédure peut-elle aboutir ?",
+          "question": "La procédure d'interdiction du parti AfD en Allemagne peut-elle aboutir à une dissolution ou à une privation de financement public d'ici 2028 ?",
+          "tag": "Géopolitique",
+          "statut": "a_traiter",
+          "validation": "valide",
+          "contexte": "Le 18 décembre 2026, le Bundesrat (chambre haute allemande) vote la création d'un groupe de travail pour examiner les bases juridiques d'une interdiction du parti Alternative für Deutschland (AfD) ou d'une coupure de son financement public. Douze des seize Länder soutiennent la motion. La décision est non contraignante et doit être suivie d'une procédure formelle devant la Cour constitutionnelle. Le parti a connu des succès électoraux récents.",
+          "rationnel": "La question : la procédure d'interdiction du parti AfD en Allemagne peut-elle aboutir à une dissolution ou à une privation de financement public d'ici 2028 ? L'issue est ouverte car 12 des 16 Länder ont voté pour une commission d'évaluation, mais la procédure est politiquement controversée et certains opposants craignent un effet boomerang. Le scénario favorable serait une interdiction totale ; le stable, une privation de financement sans dissolution ; le dégradé, un échec de la procédure renforçant l'AfD. L'enjeu pour un lecteur français est le précédent pour la lutte contre l'extrême droite en Europe.",
+          "angle": null,
+          "a_verifier": "Date de la prochaine étape procédurale, avis de la Cour constitutionnelle, réactions des partis politiques.",
+          "mots_cles": [
+            "AfD",
+            "interdiction",
+            "Allemagne",
+            "Bundesrat",
+            "financement public",
+            "Cour constitutionnelle",
+            "2026"
+          ],
+          "scenarios": {
+            "favorable": "La Cour constitutionnelle interdit l'AfD pour atteinte à l'ordre constitutionnel, le parti est dissous et ses biens confisqués.",
+            "stable": "La procédure aboutit à une privation de financement public sans dissolution, l'AfD continue d'exister mais affaiblie.",
+            "degrade": "La procédure échoue ou est rejetée par la Cour, l'AfD capitalise sur la tentative d'interdiction et gagne des soutiens."
+          },
+          "echeance": null,
+          "sources": [
+            {
+              "titre": "BBC World — German states back commission to assess possible ban on far-right AfD",
+              "url": "https://www.bbc.co.uk/news/articles/cm7022219kl4o?at_medium=RSS&at_campaign=rss"
+            },
+            {
+              "titre": "New York Times — German States Vote to Explore a Ban on the Far-Right AfD Party",
+              "url": "https://www.nytimes.com/2026/12/18/world/europe/germany-afd-far-right.html"
+            },
+            {
+              "titre": "Deutsche Welle — German states approve commission to explore banning far-right AfD",
+              "url": "https://www.dw.com/en/german-states-approve-commission-to-explore-banning-far-right-afd/a-80261448?maca=en-rss-en-all-1573-rdf"
+            },
+            {
+              "titre": "Sky News — German states back motion which could lead to ban of far-right AfD party",
+              "url": "https://news.sky.com/story/german-states-back-motion-which-could-lead-to-ban-of-far-right-afd-party-13625362"
+            }
+          ],
+          "origine": "veille",
+          "note": "Origine : flux RSS du 2026-12-19 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 5 média(s) : BBC, Deutsche Welle, New York Times, Politico Europe, Sky News. Pays : DE, EU, GB, US. Registre de veille : geopolitique. Score de priorité 73/100 (rang 23). Titre d'origine : « German states approve commission to explore banning far-right AfD ». Articles de départ : https://www.bbc.co.uk/news/articles/cm7022219kl4o?at_medium=RSS&at_campaign=rss | https://www.nytimes.com/2026/12/18/world/europe/germany-afd-far-right.html | https://www.dw.com/en/german-states-approve-commission-to-explore-banning-far-right-afd/a-80261448?maca=en-rss-en-all-1573-rdf | https://news.sky.com/story/german-states-back-motion-which-could-lead-to-ban-of-far-right-afd-party-13625362. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+          "donnees": null,
+          "ajoute_le": "2026-12-19",
+          "publie_le": null,
+          "edition": null,
+          "enrichi_le": null
+        },
+        {
+          "type": "sujet",
+          "id": "geopolitique-japon-revise-sa-politique-de-defense-la-coree",
+          "titre": "Japon révise sa politique de défense : la Corée du Sud peut-elle obtenir un alignement sur la constitution pacifiste ?",
+          "question": "La révision de la politique de défense japonaise peut-elle être alignée sur la constitution pacifiste sous la pression sud-coréenne, d'ici 2027 ?",
+          "tag": "Géopolitique",
+          "statut": "a_traiter",
+          "validation": "valide",
+          "contexte": "Le 18 décembre 2026, le Japon approuve une refonte de sa politique de sécurité, évoquant un 'fort sentiment de crise' pour protéger ses intérêts. La Corée du Sud convoque un responsable de l'ambassade japonaise pour protester contre les revendications sur les îles Dokdo dans le document révisé. Séoul appelle Tokyo à aligner sa défense sur la constitution pacifiste. Les médias sud-coréens rapportent que le ministère de la Défense a également convoqué un diplomate japonais.",
+          "rationnel": "La question : la révision de la politique de défense japonaise peut-elle être alignée sur la constitution pacifiste sous la pression sud-coréenne, d'ici 2027 ? L'issue est ouverte car le Japon a approuvé une refonte majeure de sa sécurité, citant un 'fort sentiment de crise', tandis que Séoul appelle au respect de la constitution pacifiste et proteste contre les revendications sur Dokdo. Le scénario favorable serait un compromis avec des garde-fous constitutionnels ; le stable, un statu quo avec tensions diplomatiques ; le dégradé, une escalade des différends territoriaux et une course aux armements régionale. L'enjeu pour un lecteur français est la stabilité en Asie de l'Est, région clé pour le commerce et la sécurité mondiale.",
+          "angle": null,
+          "a_verifier": "Contenu exact de la révision japonaise, date de la prochaine réunion bilatérale, réaction américaine.",
+          "mots_cles": [
+            "Japon",
+            "révision défense",
+            "Corée du Sud",
+            "Dokdo",
+            "constitution pacifiste",
+            "sécurité",
+            "2026"
+          ],
+          "scenarios": {
+            "favorable": "Le Japon accepte des consultations bilatérales et modifie sa doctrine pour exclure toute action offensive ; les tensions sur Dokdo s'apaisent.",
+            "stable": "Le Japon maintient sa révision sans changement, la Corée du Sud continue ses protestations diplomatiques sans escalade militaire.",
+            "degrade": "Le Japon renforce sa posture militaire, la Corée du Sud répond par des exercices conjoints avec les États-Unis, risque d'incident en mer du Japon."
+          },
+          "echeance": null,
+          "sources": [
+            {
+              "titre": "Japan Times — Japan approves sweeping overhaul of its security policy",
+              "url": "https://www.japantimes.co.jp/news/2026/12/18/japan/politics/japan-revises-national-security-documents/"
+            },
+            {
+              "titre": "Yonhap (Corée du Sud) — (2nd LD) S. Korea calls on Japan to align defense policy with war-renouncing constitution after security document revisions",
+              "url": "https://en.yna.co.kr/view/AEN20261218007152315"
+            },
+            {
+              "titre": "The Diplomat — Japan Overhauls Its Security and Defense Strategy for a Changing World Order",
+              "url": "https://thediplomat.com/2026/12/japan-overhauls-its-security-and-defense-strategy-for-a-changing-world-order/"
+            }
+          ],
+          "origine": "veille",
+          "note": "Origine : flux RSS du 2026-12-19 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 3 média(s) : Japan Times, The Diplomat, Yonhap. Pays : JP, KR, US. Registre de veille : geopolitique. Score de priorité 78/100 (rang 20). Titre d'origine : « (LEAD) S. Korea calls on Japan to align defense policy with war-renouncing constitution after security document revisions ». Articles de départ : https://www.japantimes.co.jp/news/2026/12/18/japan/politics/japan-revises-national-security-documents/ | https://en.yna.co.kr/view/AEN20261218007152315 | https://thediplomat.com/2026/12/japan-overhauls-its-security-and-defense-strategy-for-a-changing-world-order/. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+          "donnees": null,
+          "ajoute_le": "2026-12-19",
+          "publie_le": null,
+          "edition": null,
+          "enrichi_le": null
+        },
+        {
+          "type": "sujet",
+          "id": "geopolitique-cuba-sous-blocus-americain-l-economie-peut-elle",
+          "titre": "Cuba sous blocus américain : l'économie peut-elle survivre à une chute du PIB de 12 % ?",
+          "question": "L'économie cubaine peut-elle éviter un effondrement humanitaire durable face au durcissement des sanctions américaines et à la crise énergétique, d'ici fin 2027 ?",
+          "tag": "Géopolitique",
+          "statut": "a_traiter",
+          "validation": "valide",
+          "contexte": "Le 18 décembre 2026, plusieurs médias rapportent que l'économie cubaine est en crise sévère sous le blocus américain. Le PIB devrait reculer de 12 % en 2026, soit plus que pendant la pandémie de Covid-19. Près d'un Cubain sur dix souffre d'insécurité alimentaire urgente, selon les Nations unies. Les pénuries de carburant paralysent une partie des services publics. La Havane et Washington traversent leur plus grave crise diplomatique depuis des décennies.",
+          "rationnel": "La question : l'économie cubaine peut-elle éviter un effondrement humanitaire durable face au durcissement des sanctions américaines et à la crise énergétique, d'ici fin 2027 ? L'issue est ouverte car le PIB chute de 12 % en 2026, pire que pendant le Covid, et près d'un Cubain sur dix souffre d'insécurité alimentaire urgente. Le scénario favorable serait une levée partielle des sanctions ou une aide internationale massive ; le stable, une stabilisation à bas niveau avec maintien de l'aide humanitaire ; le dégradé, un effondrement sanitaire et social aggravé par les pénuries de carburant. L'enjeu pour un lecteur français est la stabilité régionale des Caraïbes et le précédent diplomatique d'un blocus américain durci.",
+          "angle": null,
+          "a_verifier": "Chiffre exact du PIB 2026 (12 %), source ONU sur l'insécurité alimentaire, date de la prochaine échéance diplomatique (ex. renouvellement de sanctions).",
+          "mots_cles": [
+            "Cuba",
+            "blocus américain",
+            "PIB -12%",
+            "insécurité alimentaire",
+            "crise énergétique",
+            "sanctions",
+            "2026"
+          ],
+          "scenarios": {
+            "favorable": "Levée partielle des sanctions américaines ou aide humanitaire massive de l'UE et de l'ONU ; le PIB se stabilise autour de -3 % en 2027 et l'insécurité alimentaire recule à 5 % de la population.",
+            "stable": "Maintien du blocus et aide humanitaire minimale ; le PIB continue de baisser de 5 à 7 % en 2027, l'insécurité alimentaire touche 8 à 10 % des Cubains.",
+            "degrade": "Durcissement des sanctions et effondrement des infrastructures ; le PIB chute de 15 % supplémentaires, l'insécurité alimentaire atteint 20 % de la population, crise humanitaire ouverte."
+          },
+          "echeance": null,
+          "sources": [
+            {
+              "titre": "Ouest-France — Sous pression américaine et en pleine crise sociale et énergétique, Cuba vit un recul économique pire que pendant le Covid",
+              "url": "https://www.ouest-france.fr/monde/cuba/sous-pression-americaine-et-en-pleine-crise-sociale-et-energetique-cuba-vit-un-recul-economique-pire-que-pendant-le-covid-9567b11a-fb2a-11f1-ac39-07ca3283b1bc?utm_source=fluxpublicactu&utm_medium=fluxrss&utm_campaign=banquedecontenu"
+            },
+            {
+              "titre": "Nations unies (fr) — À Cuba, la crise économique vire à l’urgence humanitaire",
+              "url": "https://news.un.org/feed/view/fr/story/2026/12/1160023"
+            },
+            {
+              "titre": "Le Devoir (Québec) — Cuba crée un recul économique pire que pendant la COVID-19",
+              "url": "https://www.ledevoir.com/monde/ameriques/1033739/cuba-cree-recul-economique-pire-pendant-covid-19"
+            },
+            {
+              "titre": "Google News — Cuba : sous pression américaine, un recul économique pire que pendant le Covid",
+              "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQaGo5aXRvWGJLdmNfakpMNUUycWNQcnJRVG1HTVo1SEJfOVQwSjQxejRwT19GMmhFNWUwXzBzV0VkWURuaDZvU0thS0lWZGt1ZjVWdFNKendFMlNpMXdYcEdEc1JyMVdKVktfTENoYnZnS2ZSM0taSGVzU0czN19XRF9tTGgzMkRqa0pFN0N2Q2YydWwyRF9vSGlYeEthWkxOVG1xQTBkSl85WWFoVFFQTHQ5VlpjUUx4S3NZTTFjZHZvZw?oc=5"
+            }
+          ],
+          "origine": "veille",
+          "note": "Origine : flux RSS du 2026-12-19 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 3 média(s) : Le Devoir, Nations unies, Ouest-France. Pays : CA, FR, INT. Registre de veille : geopolitique. Score de priorité 78/100 (rang 19). Titre d'origine : « Cuba : sous pression américaine, un recul économique pire que pendant le Covid ». Articles de départ : https://www.ouest-france.fr/monde/cuba/sous-pression-americaine-et-en-pleine-crise-sociale-et-energetique-cuba-vit-un-recul-economique-pire-que-pendant-le-covid-9567b11a-fb2a-11f1-ac39-07ca3283b1bc?utm_source=fluxpublicactu&utm_medium=fluxrss&utm_campaign=banquedecontenu | https://news.un.org/feed/view/fr/story/2026/12/1160023 | https://www.ledevoir.com/monde/ameriques/1033739/cuba-cree-recul-economique-pire-pendant-covid-19 | https://news.google.com/rss/articles/CBMiwgFBVV95cUxQaGo5aXRvWGJLdmNfakpMNUUycWNQcnJRVG1HTVo1SEJfOVQwSjQxejRwT19GMmhFNWUwXzBzV0VkWURuaDZvU0thS0lWZGt1ZjVWdFNKendFMlNpMXdYcEdEc1JyMVdKVktfTENoYnZnS2ZSM0taSGVzU0czN19XRF9tTGgzMkRqa0pFN0N2Q2YydWwyRF9vSGlYeEthWkxOVG1xQTBkSl85WWFoVFFQTHQ5VlpjUUx4S3NZTTFjZHZvZw?oc=5. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+          "donnees": null,
+          "ajoute_le": "2026-12-19",
+          "publie_le": null,
+          "edition": null,
+          "enrichi_le": null
+        },
+        {
+          "type": "sujet",
+          "id": "geopolitique-trump-annonce-une-rencontre-avec-kim-jong-un-en",
+          "titre": "Trump annonce une rencontre avec Kim Jong-un en 2027 : la Corée du Nord va-t-elle négocier ou durcir sa position ?",
+          "question": "La rencontre annoncée entre Donald Trump et Kim Jong-un en 2027 peut-elle aboutir à un accord de dénucléarisation, rester sans résultat concret, ou échouer et provoquer une escalade militaire ?",
+          "tag": "Géopolitique",
+          "statut": "a_traiter",
+          "validation": "valide",
+          "contexte": "Le 18 décembre 2026, Donald Trump annonce lors d'une réunion avec le président sud-coréen Lee Jae Myung qu'il prévoit une rencontre avec Kim Jong-un en 2027. Il menace de retirer les troupes américaines de Corée du Sud si le déficit commercial n'est pas réduit. Trump affirme avoir 'une très bonne relation' avec Kim.",
+          "rationnel": "La question : la rencontre annoncée entre Donald Trump et Kim Jong-un en 2027 peut-elle aboutir à un accord de dénucléarisation, rester sans résultat concret, ou échouer et provoquer une escalade militaire ? L'issue est ouverte car Trump a une relation personnelle avec Kim mais menace de retirer les troupes américaines de Corée du Sud si Séoul ne paie pas plus, ce qui peut soit ouvrir la voie à un accord, soit renforcer la méfiance. L'enjeu pour un lecteur français est la stabilité régionale et les conséquences sur les alliances américaines en Asie.",
+          "angle": null,
+          "a_verifier": "Date exacte de la rencontre annoncée ; position officielle de la Corée du Nord ; détails sur la menace de retrait des troupes.",
+          "mots_cles": [
+            "Trump",
+            "Kim Jong-un",
+            "rencontre 2027",
+            "Corée du Nord",
+            "troupes américaines",
+            "Corée du Sud",
+            "dénucléarisation"
+          ],
+          "scenarios": {
+            "favorable": "Un accord de dénucléarisation partiel est signé, avec un calendrier de vérification et une levée progressive des sanctions, stabilisant la péninsule.",
+            "stable": "La rencontre a lieu mais n'aboutit à aucun accord concret ; le statu quo se maintient avec des tensions intermittentes.",
+            "degrade": "Les négociations échouent, Trump retire une partie des troupes américaines, et la Corée du Nord reprend ses essais nucléaires, provoquant une crise régionale."
+          },
+          "echeance": null,
+          "sources": [
+            {
+              "titre": "South China Morning Post — Trump says meeting with North Korea’s Kim Jong-un will be scheduled next year",
+              "url": "https://www.scmp.com/news/world/united-states-canada/article/3378683/trump-says-meeting-north-koreas-kim-jong-un-will-be-scheduled-next-year"
+            },
+            {
+              "titre": "Straits Times — Trump says a meeting with North Korean leader will be scheduled in 2027",
+              "url": "https://www.straitstimes.com/world/united-states/trump-says-a-meeting-with-north-korean-leader-will-be-scheduled-next-year"
+            },
+            {
+              "titre": "New York Times — Trump Says He Plans to Meet North Korea’s Kim Jong-un ‘Sometime Next Year’",
+              "url": "https://www.nytimes.com/2026/12/18/us/politics/trump-north-south-korea-nuclear-troops.html"
+            },
+            {
+              "titre": "Yonhap (Corée du Sud) — (2nd LD) Trump says he may meet Kim Jong-un next year, calls trade with S. Korea 'unfair'",
+              "url": "https://en.yna.co.kr/view/AEN20261219001352315"
+            }
+          ],
+          "origine": "veille",
+          "note": "Origine : flux RSS du 2026-12-19 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 7 média(s) : Channel NewsAsia, Hindustan Times, NDTV, New York Times, South China Morning Post, Straits Times, Yonhap. Pays : HK, IN, KR, SG, US. Registre de veille : geopolitique. Score de priorité 80/100 (rang 13). Titre d'origine : « Trump says meeting with North Korea’s Kim Jong-un will be scheduled next year ». Articles de départ : https://www.scmp.com/news/world/united-states-canada/article/3378683/trump-says-meeting-north-koreas-kim-jong-un-will-be-scheduled-next-year | https://www.straitstimes.com/world/united-states/trump-says-a-meeting-with-north-korean-leader-will-be-scheduled-next-year | https://www.nytimes.com/2026/12/18/us/politics/trump-north-south-korea-nuclear-troops.html | https://en.yna.co.kr/view/AEN20261219001352315. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+          "donnees": null,
+          "ajoute_le": "2026-12-19",
+          "publie_le": null,
+          "edition": null,
+          "enrichi_le": null
         },
         {
           "type": "sujet",
@@ -6177,6 +6430,59 @@
       "entrees": [
         {
           "type": "sujet",
+          "id": "actualite-francaise-meurtre-de-thomas-a-crepol-la-circonstance",
+          "titre": "Meurtre de Thomas à Crépol : la circonstance aggravante de racisme anti-Blancs peut-elle conduire à la perpétuité ?",
+          "question": "La confirmation de la circonstance aggravante de racisme dans l'affaire Crépol peut-elle aboutir à des condamnations à la perpétuité et modifier la jurisprudence sur le racisme anti-Blancs en France ?",
+          "tag": "Actu. française",
+          "statut": "a_traiter",
+          "validation": "valide",
+          "contexte": "Le 18 décembre 2026, la justice confirme le renvoi de onze jeunes hommes devant les assises pour le meurtre de Thomas Perotto à Crépol, avec la circonstance aggravante de discrimination envers 'la race blanche et la nation française'. Cette décision va à l'encontre du réquisitoire du parquet de Valence. Les accusés encourent la perpétuité. 19 témoins ont rapporté des propos racistes.",
+          "rationnel": "La question : la confirmation de la circonstance aggravante de racisme dans l'affaire Crépol peut-elle aboutir à des condamnations à la perpétuité et modifier la jurisprudence sur le racisme anti-Blancs en France ? L'issue est ouverte car la justice a retenu cette circonstance contre l'avis du parquet, et les accusés encourent la perpétuité. Le scénario favorable serait une condamnation exemplaire ; le stable, des peines lourdes mais sans perpétuité ; le dégradé, un acquittement ou une annulation en appel. L'enjeu pour un lecteur français est la reconnaissance judiciaire du racisme anti-Blancs et ses conséquences sociétales.",
+          "angle": null,
+          "a_verifier": "Date du procès aux assises, décision du parquet, réactions des parties civiles.",
+          "mots_cles": [
+            "Crépol",
+            "Thomas Perotto",
+            "racisme anti-Blancs",
+            "circonstance aggravante",
+            "assises",
+            "perpétuité",
+            "2026"
+          ],
+          "scenarios": {
+            "favorable": "Les accusés sont condamnés à la perpétuité, la circonstance aggravante est confirmée en appel, créant un précédent judiciaire.",
+            "stable": "Les accusés sont condamnés à de lourdes peines (20-30 ans) sans perpétuité, la circonstance aggravante est maintenue.",
+            "degrade": "Les accusés sont acquittés ou la circonstance aggravante est annulée en appel, provoquant des tensions sociales."
+          },
+          "echeance": null,
+          "sources": [
+            {
+              "titre": "Le Monde — Meurtre de Thomas Perotto à Crépol : la justice confirme que la circonstance aggravante de racisme est retenue contre les onze accusés",
+              "url": "https://www.lemonde.fr/societe/article/2026/12/18/meurtre-de-thomas-perotto-a-crepol-la-justice-confirme-que-la-circonstance-aggravante-de-racisme-est-retenue-contre-les-onze-accuses_6822812_3224.html"
+            },
+            {
+              "titre": "Libération — Affaire Crépol : la circonstance aggravante de racisme contre «la race blanche et la nation française» retenue par la justice",
+              "url": "https://www.liberation.fr/societe/police-justice/meurtre-de-thomas-perotto-a-crepol-la-circonstance-aggravante-de-racisme-contre-la-race-blanche-et-la-nation-francaise-retenue-par-la-justice-20261218_36IUROV7RBBW7GXLPA3V77KALI/"
+            },
+            {
+              "titre": "France Info — Meurtre de Thomas à Crépol : \"C'est une satisfaction\", réagit l'avocat de parties civiles, alors que la justice a validé la circonstance aggravante de racisme anti-Blancs",
+              "url": "https://www.franceinfo.fr/faits-divers/meurtre-de-thomas-a-crepol/meurtre-de-thomas-a-crepol-c-est-une-satisfaction-reagit-l-avocat-de-parties-civiles-alors-que-la-justice-a-valide-la-circonstance-aggravante-de-racisme-anti-blancs_8335695.html#xtor=RSS-3-[lestitres]"
+            },
+            {
+              "titre": "20 Minutes — Meurtre de Thomas à Crépol : La circonstance aggravante de racisme contre « la race blanche » retenue par la justice",
+              "url": "https://www.20minutes.fr/faits_divers/4270900-20261218-meurtre-thomas-crepol-circonstance-aggravante-racisme-contre-race-blanche-retenue-justice?at_medium=display&at_campaign=149"
+            }
+          ],
+          "origine": "veille",
+          "note": "Origine : flux RSS du 2026-12-19 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 5 média(s) : 20 Minutes, BFM TV, France Info, Le Monde, Libération. Pays : FR. Registre de veille : france. Score de priorité 66/100 (rang 41). Titre d'origine : « Affaire Crépol : la circonstance aggravante de racisme contre «la race blanche et la nation française» retenue par la justice ». Articles de départ : https://www.lemonde.fr/societe/article/2026/12/18/meurtre-de-thomas-perotto-a-crepol-la-justice-confirme-que-la-circonstance-aggravante-de-racisme-est-retenue-contre-les-onze-accuses_6822812_3224.html | https://www.liberation.fr/societe/police-justice/meurtre-de-thomas-perotto-a-crepol-la-circonstance-aggravante-de-racisme-contre-la-race-blanche-et-la-nation-francaise-retenue-par-la-justice-20261218_36IUROV7RBBW7GXLPA3V77KALI/ | https://www.franceinfo.fr/faits-divers/meurtre-de-thomas-a-crepol/meurtre-de-thomas-a-crepol-c-est-une-satisfaction-reagit-l-avocat-de-parties-civiles-alors-que-la-justice-a-valide-la-circonstance-aggravante-de-racisme-anti-blancs_8335695.html#xtor=RSS-3-[lestitres] | https://www.20minutes.fr/faits_divers/4270900-20261218-meurtre-thomas-crepol-circonstance-aggravante-racisme-contre-race-blanche-retenue-justice?at_medium=display&at_campaign=149. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+          "donnees": null,
+          "ajoute_le": "2026-12-19",
+          "publie_le": null,
+          "edition": null,
+          "enrichi_le": null
+        },
+        {
+          "type": "sujet",
           "id": "actualite-francaise-marine-le-pen-apres-le-rejet-de-sa-qpc-sera-t",
           "titre": "Marine Le Pen : après le rejet de sa QPC, sera-t-elle fixée sur son sort judiciaire avant le premier tour de la présidentielle ?",
           "question": "Après le rejet de sa question prioritaire de constitutionnalité, Marine Le Pen saura-t-elle début avril si elle peut se présenter, quelques jours avant le premier tour ?",
@@ -8396,6 +8702,59 @@
       "titre": "Sciences — vendredi (climat & écologie, espace, IA, médecine, énergie…)",
       "jour": "vendredi",
       "entrees": [
+        {
+          "type": "sujet",
+          "id": "sciences-seisme-de-magnitude-7-2-au-japon-le-risque-d-un",
+          "titre": "Séisme de magnitude 7,2 au Japon : le risque d'un mégaséisme de magnitude 8 peut-il se réaliser dans la semaine ?",
+          "question": "Le séisme de magnitude 7,2 au large d'Hokkaido peut-il être suivi d'un mégaséisme de magnitude 8 dans la semaine, et quelles seront les conséquences pour la région ?",
+          "tag": "Sciences",
+          "statut": "a_traiter",
+          "validation": "valide",
+          "contexte": "Le 18 décembre 2026, un séisme de magnitude 7,2 se produit au large d'Hokkaido, au Japon. Les autorités mettent en garde contre un possible séisme majeur de magnitude 8 dans la semaine, dont la probabilité est estimée à 1 % (contre 0,1 % habituellement). Le Premier ministre japonais appelle à la vigilance. Aucun tsunami n'est signalé. L'agence météorologique japonaise suit l'évolution.",
+          "rationnel": "La question : le séisme de magnitude 7,2 au large d'Hokkaido peut-il être suivi d'un mégaséisme de magnitude 8 dans la semaine, et quelles seront les conséquences pour la région ? L'issue est ouverte car les autorités japonaises estiment que la probabilité d'un séisme de magnitude 8 dans la semaine est passée de 0,1 % à 1 %, soit une multiplication par 10. Le scénario favorable serait l'absence de réplique majeure ; le stable, des répliques modérées sans dégâts majeurs ; le dégradé, un mégaséisme dévastateur. L'enjeu pour un lecteur français est la compréhension des risques sismiques et la préparation aux catastrophes.",
+          "angle": null,
+          "a_verifier": "Données de l'agence météorologique japonaise, suivi des répliques, mesures de prévention prises.",
+          "mots_cles": [
+            "Japon",
+            "séisme",
+            "Hokkaido",
+            "magnitude 7,2",
+            "alerte",
+            "mégaséisme",
+            "probabilité 1%"
+          ],
+          "scenarios": {
+            "favorable": "Aucun séisme majeur ne se produit dans la semaine, l'alerte est levée, la vie reprend normalement.",
+            "stable": "Des répliques de magnitude 5 à 6 se produisent, causant des dégâts mineurs et des perturbations temporaires.",
+            "degrade": "Un séisme de magnitude 8 ou plus frappe Hokkaido, provoquant des destructions massives, des tsunamis et des pertes humaines."
+          },
+          "echeance": null,
+          "sources": [
+            {
+              "titre": "Euronews — Magnitude 7.2 earthquake strikes off northern Japan",
+              "url": "https://www.euronews.com/2026/12/18/magnitude-72-earthquake-strikes-off-northern-japan"
+            },
+            {
+              "titre": "The Hindu — Japan warns of possible major earthquake after magnitude 7.2 quake off Hokkaido",
+              "url": "https://www.thehindu.com/news/international/japan-warns-of-possible-major-earthquake-after-magnitude-72-quake-off-hokkaido/article71832802.ece"
+            },
+            {
+              "titre": "Korea Times — Japan warns of possible major earthquake after magnitude 7.2 quake off Hokkaido",
+              "url": "https://www.koreatimes.co.kr/world/20261219/japan-warns-of-possible-major-earthquake-after-magnitude-72-quake-off-hokkaido?utm_source=rss"
+            },
+            {
+              "titre": "Channel NewsAsia (Singapour) — Japan warns of possible major earthquakes after magnitude 7.2 tremor off Hokkaido",
+              "url": "https://www.channelnewsasia.com/east-asia/japan-earthquake-hokkaido-warning-advisory-6726611"
+            }
+          ],
+          "origine": "veille",
+          "note": "Origine : flux RSS du 2026-12-19 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 4 média(s) : Channel NewsAsia, Euronews, Korea Times, The Hindu. Pays : EU, IN, KR, SG. Registre de veille : sciences. Score de priorité 67/100 (rang 37). Titre d'origine : « Japan warns of possible major earthquake after magnitude 7.2 quake off Hokkaido ». Articles de départ : https://www.euronews.com/2026/12/18/magnitude-72-earthquake-strikes-off-northern-japan | https://www.thehindu.com/news/international/japan-warns-of-possible-major-earthquake-after-magnitude-72-quake-off-hokkaido/article71832802.ece | https://www.koreatimes.co.kr/world/20261219/japan-warns-of-possible-major-earthquake-after-magnitude-72-quake-off-hokkaido?utm_source=rss | https://www.channelnewsasia.com/east-asia/japan-earthquake-hokkaido-warning-advisory-6726611. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+          "donnees": null,
+          "ajoute_le": "2026-12-19",
+          "publie_le": null,
+          "edition": null,
+          "enrichi_le": null
+        },
         {
           "type": "sujet",
           "id": "sciences-l-impact-ecologique-des-data-centers-peut-il",
