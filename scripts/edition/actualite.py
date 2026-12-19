@@ -2573,7 +2573,8 @@ CSS_PAGE = """
   .lect-rail li.ici{ color:var(--gold); }
   .lect-rail li.ici .lect-jour{ background:rgba(214,168,86,.18); }
   .lect-rail li.ici i{ color:var(--gold); }
-  .lect-rail li.ici .pt{ background:var(--gold); border-color:var(--gold); box-shadow:0 0 0 4px rgba(214,168,86,.3); }
+  .lect-rail li.ici .pt{ position:relative; background:none; border-color:transparent; box-shadow:none; }      /* le jour affiché : un petit soleil discret à la place du point */
+  .lect-rail li.ici .pt::before{ content:""; position:absolute; left:50%; top:50%; width:26px; height:26px; transform:translate(-50%,-50%); background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg stroke='%23dca94f' stroke-width='1.9' stroke-linecap='round'%3E%3Cpath d='M12 1.6v3M12 19.4v3M1.6 12h3M19.4 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1'/%3E%3C/g%3E%3Ccircle cx='12' cy='12' r='5' fill='%23dca94f'/%3E%3C/svg%3E") center/contain no-repeat; filter:drop-shadow(0 0 5px rgba(220,169,79,.55)); }
   /* Carte de lecture : grande photo, domaine posé dessus, titre large, texte aéré, actions en boutons */
   .lect{ background:radial-gradient(120% 60% at 50% -10%, rgba(214,168,86,.14), transparent 60%), var(--ink,#0e0c09); }
   .lect-scene .lect-carte{ margin:0; background:none; border:0; border-radius:0; overflow:visible; display:block; box-shadow:none !important; }
