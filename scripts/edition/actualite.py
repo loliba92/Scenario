@@ -1581,9 +1581,11 @@ def carte(item: dict, aujourdhui: dt.date, une: bool = False, jour: str = "", ra
     sp = scenario_probable(c["date"]) if c["etat"] == "traite" and c.get("date") else None
     couleur = f' data-kind="{sp[0]}"' if sp else ""
     theme_attr = f' data-theme="{themes.slug(item["theme"])}"' if item.get("theme") else ""
+    pos_rk = climat.position_risque(item)
+    risque_attr = f' data-risque="{pos_rk}"' if pos_rk is not None else ""
     nouveau = suite < 2 and bool(passage) and passage == dernier       # vue pour la première fois au dernier passage de la veille (le navigateur affine selon la dernière visite)
     h = [f'<article class="nw{" nw-une" if une else ""}{" avec-photo"}{" is-new" if nouveau else ""}" data-passage="{e(passage)}" data-domaine="{e(dom)}" data-imp="{imp}" data-etat="{e(c["etat"])}" '
-         f'data-statut="{STATUTS[c["etat"]]}"{couleur} data-sc="{"non" if c["etat"] in SANS_SCENARIO else "oui"}" data-id="{e(item["id"])}" data-date="{e(date)}"{theme_attr}{f' id="n-{e(item["id"])}"' if ancre else ""}>',
+         f'data-statut="{STATUTS[c["etat"]]}"{couleur} data-sc="{"non" if c["etat"] in SANS_SCENARIO else "oui"}" data-id="{e(item["id"])}" data-date="{e(date)}"{theme_attr}{risque_attr}{f' id="n-{e(item["id"])}"' if ancre else ""}>',
          fig, '<div class="nw-meta">', (f'<span class="nw-rang"><span class="visually-hidden">n°</span>{rang}</span>' if rang else ""),
          '<span class="nw-new">Nouveau</span>',
          (f'<span class="nw-suite" title="Affaire déjà montrée les jours précédents : {suite}e jour">Suite<span class="nw-suite-j">\u00a0· {suite}e\u00a0jour</span></span>' if suite >= 2 else ""),
@@ -1934,7 +1936,7 @@ def rendre_contenu(donnees: dict, histo_themes: dict | None = None, registre_the
          '<p class="actu-sous"><span>Ce qui s’est passé est écrit.</span> <span>Ce qui suit ne l’est pas.</span></p>',
          '<p class="lect-zone"><button type="button" class="lect-ouvrir" id="lect-ouvrir" aria-haspopup="dialog" hidden>'
          '<svg class="lect-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11 6v12L2.5 12zM21.5 6v12L13 12z"/></svg>On rembobine</button>'
-         '<span class="lect-aide" id="lect-aide" hidden>Les temps forts des 7 derniers jours, un par un.</span></p>',
+         '<span class="lect-aide" id="lect-aide" hidden>Les temps forts de l’actualité.</span></p>',
          "</div></section>"]
     h.append('<div class="wrap th-actif-zone"><p class="th-actif" id="th-actif" role="status" tabindex="-1" hidden>Vous ne voyez que le thème : <strong></strong>'
              '<button type="button" id="th-reset">Tout afficher ✕</button></p></div>')
@@ -2173,7 +2175,8 @@ JS_LECTEUR = """<script>
     var ecart = iso ? Math.round((Date.parse(dernier) - Date.parse(iso)) / 86400000) : 0;
     var quand = !iso ? '' : ecart <= 0 ? 'Aujourd\u2019hui' : ecart === 1 ? 'Hier' : 'Il y a ' + ecart + ' jours';
     var rk = carte && carte.querySelector('.nw-rk.rk-on, .nw-rk.rk-off'), risque = '';
-    if (rk) { var on = rk.classList.contains('rk-on'); risque = '<span class="lect-rk ' + (on ? 'rk-on' : 'rk-off') + '" title="' + (rk.getAttribute('title') || '').replace(/"/g, '&quot;') + '">' + (on ? 'Risk on' : 'Risk off') + '</span>'; }
+    if (rk && !carte.getAttribute('data-risque')) { var on = rk.classList.contains('rk-on');   // la bande du bas la remplace quand elle existe
+      risque = '<span class="lect-rk ' + (on ? 'rk-on' : 'rk-off') + '" title="' + (rk.getAttribute('title') || '').replace(/"/g, '&quot;') + '">' + (on ? 'Risk on' : 'Risk off') + '</span>'; }
     var el = document.createElement('div'); el.className = 'lect-temps';
     var rail = jours.map(function (d) {
       var premier = indexDuJour(d), ok = premier >= 0;
@@ -2191,6 +2194,12 @@ JS_LECTEUR = """<script>
     });
     return el;
   }
+  // Les médias donnent souvent une vignette (BBC 240 px, Le Monde 644 px) : on demande la même photo en grand (essai testé : BBC 976 px, Le Monde 1288 px).
+  // Si le média refuse, on retombe sur la vignette d'origine.
+  function agrandir(u) {
+    return (u || '').replace(/(ichef\\.bbci\\.co\\.uk\\/ace\\/standard\\/)\\d+(\\/)/, '$1976$2')
+      .replace(/(img\\.lemde\\.fr\\/(?:[^\\/]+\\/){7})644\\/322\\/\\d+(\\/)/, '$11288/644/80$2');
+  }
   function serrer(sc) {
     couche.classList.remove('serre1', 'serre2');
     if (window.matchMedia && window.matchMedia('(max-width:699px)').matches) {
@@ -2204,8 +2213,12 @@ JS_LECTEUR = """<script>
     fond.innerHTML = ''; couche.classList.toggle('avec-fond', !!photo);
     if (photo) {
       var g = new Image(); g.alt = ''; g.referrerPolicy = 'no-referrer'; g.decoding = 'async'; g.style.objectPosition = photo.style.objectPosition || '50% 40%';
-      g.addEventListener('error', function () { couche.classList.remove('avec-fond'); fond.innerHTML = ''; serrer(sc); });
-      g.src = photo.currentSrc || photo.src; fond.appendChild(g);
+      var orig = photo.currentSrc || photo.src, grand = agrandir(orig);
+      g.addEventListener('error', function () {
+        if (grand !== orig && g.getAttribute('src') === grand) { g.src = orig; return; }      // le média refuse la grande version : vignette d'origine
+        couche.classList.remove('avec-fond'); fond.innerHTML = ''; serrer(sc);
+      });
+      g.src = grand; fond.appendChild(g);
     }
     if (fin) { sc.innerHTML = carteFinale(); sc.querySelector('.lect-rejouer').addEventListener('click', function () { aller(0); }); }
     else {
@@ -2223,6 +2236,26 @@ JS_LECTEUR = """<script>
         };
         if (i > 0) fig.appendChild(fl('lect-nav-prec', 'Actualité précédente (plus récente)', 'M15 5l-7 7 7 7', i - 1));
         fig.appendChild(fl('lect-nav-suiv', 'Actualité suivante (plus ancienne)', 'M9 5l7 7-7 7', i + 1));
+      }
+      var im = c.querySelector('.nw-fig img');                                       // ordinateur : la photo de la carte aussi en grand
+      if (im && im.getAttribute('src')) {
+        var o2 = im.getAttribute('src'), gr2 = agrandir(o2);
+        if (gr2 !== o2) {
+          im.removeAttribute('onerror'); im.removeAttribute('loading');
+          im.addEventListener('error', function () {
+            if (im.getAttribute('src') === gr2) { im.src = o2; return; }
+            var f2 = im.parentNode, cap = f2 && f2.querySelector('figcaption'); if (cap) cap.remove(); im.remove();
+          });
+          im.src = gr2;
+        }
+      }
+      var pr = c.getAttribute('data-risque');                                        // bande risk off -> risk on, comme sur les images Instagram et Facebook
+      if (pr !== null && pr !== '') {
+        var p = Math.max(0, Math.min(100, parseInt(pr, 10))), bleu = [47, 111, 224], rouge = [224, 68, 58];
+        var col = 'rgb(' + bleu.map(function (b, k) { return Math.round(b + (rouge[k] - b) * p / 100); }).join(',') + ')';
+        var bd = document.createElement('div'); bd.className = 'lect-risque';
+        bd.innerHTML = '<span class="lr-off' + (p < 50 ? ' actif' : '') + '">Risk off</span><span class="lr-barre"><i style="left:' + p + '%;background:' + col + '"></i></span><span class="lr-on' + (p < 50 ? '' : ' actif') + '">Risk on</span>';
+        bd.title = 'Effet probable de cette actualité sur le climat des marchés'; c.appendChild(bd);
       }
       Array.prototype.forEach.call(c.querySelectorAll('[id]'), function (n) { n.removeAttribute('id'); });
       sc.appendChild(c);
@@ -2496,6 +2529,12 @@ CSS_PAGE = """
   .lect-droite{ margin-left:auto; display:inline-flex; align-items:center; gap:10px; flex-wrap:wrap; }
   .lect-rk{ font-family:"JetBrains Mono",monospace; font-size:.62rem; letter-spacing:.05em; text-transform:uppercase; padding:1px 7px; border-radius:4px; border:1px solid var(--paper-dim); color:var(--paper-dim); white-space:nowrap; line-height:1.6; }
   .lect-rk.rk-on{ border-color:var(--gold); color:var(--gold); }
+  .lect-risque{ display:flex; align-items:center; gap:10px; margin-top:12px; padding-top:10px; border-top:1px solid var(--hairline); font-family:"JetBrains Mono",monospace; font-size:.62rem; letter-spacing:.06em; text-transform:uppercase; white-space:nowrap; }
+  .lect-risque .lr-off, .lect-risque .lr-on{ opacity:.55; font-weight:600; }
+  .lect-risque .lr-off{ color:#6fa0ff; } .lect-risque .lr-on{ color:#ff6a5e; }
+  .lect-risque .actif{ opacity:1; }
+  .lect-risque .lr-barre{ position:relative; flex:1 1 auto; height:5px; border-radius:3px; background:linear-gradient(90deg,#2f6fe0 0%,#7b5bb0 50%,#e0443a 100%); }
+  .lect-risque .lr-barre i{ position:absolute; top:50%; width:13px; height:13px; border-radius:50%; border:2px solid #fff; transform:translate(-50%,-50%); box-shadow:0 0 10px rgba(255,255,255,.35); }
   .lect-carte .nw-rk{ display:none; }
   .lect-imp{ margin-left:0; display:inline-flex; align-items:center; gap:6px; font-family:"JetBrains Mono",monospace; font-size:.68rem; font-weight:600;
     letter-spacing:.06em; text-transform:uppercase; color:var(--paper); white-space:nowrap; }
@@ -2646,6 +2685,8 @@ CSS_PAGE = """
     .lect-bas button{ padding:8px 12px; }
   }
   @media (max-width:699px){
+    .lect-scene .lect-carte > .st .st-l{ white-space:nowrap; font-size:.6rem; letter-spacing:.02em; gap:6px; }      /* le libellé du scénario tient sur une seule ligne */
+    .lect-scene .lect-carte .nw-aussi{ font-size:.72rem; white-space:nowrap; }
     .lect:not(.avec-fond) .lect-scene .lect-carte > .nw-fig{ height:clamp(70px, 16dvh, 150px); }     /* sans photo : bandeau plus bas */
     .lect.serre1 .lect-scene .lect-carte > .nw-fig{ min-height:24px; }
     .lect.serre1 .lect-scene .lect-carte .nw-titre{ font-size:1.2rem; margin-bottom:6px; }
