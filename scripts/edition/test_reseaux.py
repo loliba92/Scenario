@@ -42,6 +42,7 @@ class FluxTest(unittest.TestCase):
         r.DOSSIER = self.tmp / "img"
         r.FLUX = self.tmp / "feed.xml"
         r.ETAT = self.tmp / "etat.json"
+        r.CARROUSEL_JSON, r.DOSSIER_CARROUSEL = self.tmp / "carrousel.json", self.tmp / "carrousel"
         self.appels = []
         self._tel = r.telecharger_photo
         r.telecharger_photo = lambda url, dest: (dest.write_bytes(b"JPG") or dest) if url else None       # pas de réseau : une adresse = une photo
@@ -267,6 +268,31 @@ class FluxTest(unittest.TestCase):
         self.assertIn("<category>Nouveauté</category>", xml)
         self.assertFalse(any(m in xml for m in r.MENTIONS_ACTUALITES))
         self.assertEqual(r.places(etat, "2026-12-19", "matin"), r.NB_PAR_CRENEAU["matin"])
+
+    def test_carrousel_du_dimanche_premier_du_soir_et_prend_une_place(self):
+        soir = dt.datetime(2026, 12, 20, 17, 10, tzinfo=dt.timezone.utc)        # 18 h 10 à Paris
+        etat = {}
+        self.assertIsNone(r.ajouter_carrousel(etat, soir, "soir"))                  # pas de carrousel.json
+        r.CARROUSEL_JSON.write_text(json.dumps({"date": "2026-12-20", "titres": list("abcdefgh"),
+                                                "legende": "On rembobine\u00a0: les 8 actus. 👉 Lien en bio"}), encoding="utf-8")
+        self.assertIsNone(r.ajouter_carrousel(etat, soir, "soir"))                  # pas encore d'images
+        (r.DOSSIER_CARROUSEL / "2026-12-20").mkdir(parents=True)
+        (r.DOSSIER_CARROUSEL / "2026-12-20" / "00-couverture.jpg").write_bytes(b"JPG")
+        self.assertIsNone(r.ajouter_carrousel(etat, soir, "midi"))                  # seulement au passage du soir
+        self.assertIsNone(r.ajouter_carrousel(etat, soir + dt.timedelta(days=1), "soir"))   # carrousel.json d'un autre jour
+        f = r.ajouter_carrousel(etat, soir, "soir")
+        self.assertEqual(f.name, "2026-12-20-carrousel.jpg")
+        self.assertIsNone(r.ajouter_carrousel(etat, soir, "soir"))                  # une seule fois
+        self.assertEqual(r.places(etat, "2026-12-20", "soir"), r.NB_PAR_CRENEAU["soir"] - 1)
+        etat["autre.jpg"] = {"id": "x", "jour": "2026-12-20", "vu": soir.isoformat(), "creneau": "soir", "titre": "T", "texte": "",
+                             "categorie": "Économie", "lien": ""}
+        (r.DOSSIER / "autre.jpg").write_bytes(b"JPG")
+        xml = r.rendre_flux(etat, {}, "2026-12-20")
+        self.assertLess(xml.index("autre.jpg"), xml.index("2026-12-20-carrousel.jpg"))   # plus ancien : Make le prend en premier
+        self.assertIn("<category>Carrousel</category>", xml)
+        self.assertIn("On rembobine\u00a0: les 8 actus de la semaine", xml)
+        self.assertNotIn("Lien en bio", xml)
+        self.assertEqual(sum(xml.count(m) for m in r.MENTIONS_ACTUALITES), 1)       # la phrase tournante va à l'actualité seulement
 
     def test_pub_spotify_ne_prend_la_place_d_aucune_actualite(self):
         etat = {}

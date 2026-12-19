@@ -339,7 +339,7 @@ MENTIONS_ACTUALITES = (
 
 def mention_actualites(etat: dict, nom: str) -> str:
     """Une des phrases, à tour de rôle : le rang de l'actualité dans l'état (par ordre d'arrivée) ne change jamais."""
-    autres = (RUBRIQUE_EDITION, RUBRIQUE_PUB, RUBRIQUE_ANNONCE)
+    autres = (RUBRIQUE_EDITION, RUBRIQUE_PUB, RUBRIQUE_ANNONCE, RUBRIQUE_CARROUSEL)
     ordre = sorted((n for n in etat if etat[n].get("categorie") not in autres), key=lambda n: (etat[n]["vu"], n))
     return MENTIONS_ACTUALITES[ordre.index(nom) % len(MENTIONS_ACTUALITES)]
 
@@ -495,6 +495,35 @@ def ajouter_annonce_rembobine(etat: dict, quand: dt.datetime) -> Path | None:
     return fichier
 
 
+RUBRIQUE_CARROUSEL = "Carrousel"     # Make reconnaît cette rubrique et publie le carrousel (carrousel.json) au lieu d'une seule photo
+CARROUSEL_JSON = ROOT / "carrousel.json"
+DOSSIER_CARROUSEL = ROOT / "assets" / "social" / "carrousel"
+
+
+def ajouter_carrousel(etat: dict, quand: dt.datetime, creneau: str | None) -> Path | None:
+    """Le carrousel « On rembobine » du dimanche (fabriqué juste avant par carrousel.py) : une entrée au créneau du soir, la
+    plus ancienne du créneau pour que Make la prenne au premier passage du soir. Elle occupe une des places du soir.
+    Sa photo est la couverture du carrousel. Renvoie le fichier image, ou None."""
+    jour = quand.astimezone(PARIS).date().isoformat()
+    if creneau != "soir" or not CARROUSEL_JSON.exists():
+        return None
+    car = json.loads(CARROUSEL_JSON.read_text(encoding="utf-8"))
+    ident = f"carrousel-{jour}"
+    if car.get("date") != jour or any(e.get("id") == ident for e in etat.values()):
+        return None
+    couverture = DOSSIER_CARROUSEL / jour / "00-couverture.jpg"
+    if not couverture.exists():
+        return None
+    fichier = DOSSIER / f"{jour}-carrousel.jpg"
+    DOSSIER.mkdir(parents=True, exist_ok=True)
+    fichier.write_bytes(couverture.read_bytes())
+    texte = car.get("legende", "").split(" 👉")[0].strip()
+    etat[fichier.name] = {"id": ident, "jour": jour, "vu": (quand - dt.timedelta(seconds=1)).isoformat(), "creneau": creneau,
+                          "titre": f"On rembobine\u00a0: les {len(car.get('titres', []))} actus de la semaine", "texte": texte,
+                          "categorie": RUBRIQUE_CARROUSEL, "lien": a.URL + "?rembobine=1", "urls": []}
+    return fichier
+
+
 AGE_MAX_EDITION = dt.timedelta(hours=5)     # au-delà, l'édition est déjà publiée (Make ignore ce qui a plus de 6 h) : inutile de la remettre dans le flux
 
 
@@ -581,7 +610,7 @@ def rendre_flux(etat: dict, par_id: dict[str, dict], aujourdhui: str | None = No
         if not fiche or not fichier.exists():
             continue
         titre, texte = fiche["titre"], fiche.get("texte", "")
-        if fiche.get("categorie") not in (RUBRIQUE_EDITION, RUBRIQUE_PUB, RUBRIQUE_ANNONCE):          # une actualité : on annonce que le site en publie désormais
+        if fiche.get("categorie") not in (RUBRIQUE_EDITION, RUBRIQUE_PUB, RUBRIQUE_ANNONCE, RUBRIQUE_CARROUSEL):          # une actualité : on annonce que le site en publie désormais
             texte = f"{texte}\n\n{mention_actualites(etat, nom)}".strip()
         url_image = f"{diff.SITE}assets/social/actualite/{nom}"
         quand = dt.datetime.fromisoformat(e["vu"])
@@ -610,6 +639,7 @@ def main(donnees: dict | None = None, generer=None, creneau_force: str | None = 
     etat = charger_etat()
     quand = maintenant()
     creneau = creneau_force or creneau_de(quand)
+    carrousel = ajouter_carrousel(etat, quand, creneau)         # avant les actualités : il prend une des places du soir
     images = generer_images(donnees, generer, etat, creneau) if creneau else []
     etat = mettre_a_jour_etat(etat, images, quand, creneau)
     ajoutee = ajouter_edition(etat, a.date_iso(donnees["genere_le"]).isoformat(), generer, quand=quand)
@@ -619,7 +649,7 @@ def main(donnees: dict | None = None, generer=None, creneau_force: str | None = 
     ETAT.parent.mkdir(parents=True, exist_ok=True)
     ETAT.write_text(json.dumps(etat, ensure_ascii=False, indent=1, sort_keys=True) + "\n", encoding="utf-8")
     FLUX.write_text(rendre_flux(etat, par_id, quand.astimezone(PARIS).date().isoformat()), encoding="utf-8")
-    print(f"Écrit : feed-reseaux.xml ({len(images)} actualité(s) ajoutée(s){", plus l'édition du jour" if ajoutee else ""}{", plus la publication Spotify du mois" if pub else ""}, créneau : {creneau or 'aucun, rien à ajouter'})")
+    print(f"Écrit : feed-reseaux.xml ({len(images)} actualité(s) ajoutée(s){", plus l'édition du jour" if ajoutee else ""}{", plus la publication Spotify du mois" if pub else ""}{", plus le carrousel de la semaine" if carrousel else ""}, créneau : {creneau or 'aucun, rien à ajouter'})")
     return 0
 
 
