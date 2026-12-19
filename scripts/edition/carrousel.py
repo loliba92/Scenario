@@ -207,6 +207,7 @@ def main(argv: list[str] | None = None) -> int:
         "date": jour.isoformat(), "legende": LEGENDE,
         "titres": [fiche(it)["titre"] for it in choix],
         "files": [{"media_type": "IMAGE", "image_url": url + nom} for nom, _ in pages],
+        "photos": [{"url": url + nom, "type": "url"} for nom, _ in pages],          # même liste au format de Facebook
     }, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print(f"Carrousel du {jour.isoformat()} : {len(pages)} images.")
     return 0
