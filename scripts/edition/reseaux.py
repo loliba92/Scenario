@@ -334,7 +334,6 @@ MENTIONS_ACTUALITES = (
     "🎯 Chaque jour, un scénario. Trois suites possibles, chacune avec sa probabilité.",
     "📈 Chaque actualité dit si elle rassure ou inquiète les marchés.",
     "🎧 Le podcast Scénario, chaque matin sur Spotify. Quelques minutes pour comprendre la journée.",
-    "⚖️ Ni de droite, ni de gauche. Ce qui compte, expliqué simplement.",
 )
 
 
