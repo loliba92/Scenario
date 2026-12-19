@@ -1508,7 +1508,7 @@ HOME_H1 = "Une actualité par jour, trois scénarios chiffrés : favorable, stab
 HOME_REMBOBINE = (
     '<a class="home-rembobine" href="actualite.html?rembobine=1">'
     '<span class="hr-ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M11 6v12L2.5 12zM21.5 6v12L13 12z"/></svg></span>'
-    '<span class="hr-txt"><strong>On rembobine</strong><span>Les temps forts des 7 derniers jours, un par un</span></span>'
+    '<span class="hr-txt"><strong>On rembobine</strong><span>Les temps forts de l’actualité</span></span>'
     '<span class="hr-go" aria-hidden="true">→</span></a>')
 
 
