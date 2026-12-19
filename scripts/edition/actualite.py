@@ -2261,6 +2261,11 @@ JS_LECTEUR = """<script>
       }
       Array.prototype.forEach.call(c.querySelectorAll('[id]'), function (n) { n.removeAttribute('id'); });
       sc.appendChild(c);
+      var tp = sc.querySelector('.lect-temps');
+      if (photo && window.matchMedia('(max-width:699px)').matches && tp) {           // téléphone : la frise des jours descend sous le texte, pour laisser voir toute la photo
+        var bas = document.createElement('div'); bas.className = 'lect-rail-bas';
+        bas.appendChild(tp.querySelector('.lect-rail')); bas.appendChild(tp.querySelector('.lect-sens')); sc.appendChild(bas);
+      }
       // Téléphone : si la carte déborde, on serre d'abord un peu les textes puis les espaces, avant de laisser défiler.
       serrer(sc);
     }
@@ -2659,6 +2664,8 @@ CSS_PAGE = """
     .lect-rew .lect-quand{ grid-column:1 / -1; grid-row:2; }
     .lect-droite{ grid-column:2; grid-row:1; margin:0; }
     .lect-sens{ margin:0; }
+    .lect-rail-bas{ flex:none; margin:8px 0 0; }
+    .lect-rail-bas .lect-sens{ margin:3px 0 0; }
     .lect-scene .lect-carte > .nw-fig{ aspect-ratio:auto; height:clamp(100px, 20dvh, 230px); margin:0 0 8px; border-radius:14px; }
     .lect-scene .lect-carte .nw-meta{ margin:0 0 6px; }
     .lect-scene .lect-carte .nw-titre{ font-size:1.36rem; line-height:1.2; margin:0 0 6px; }
