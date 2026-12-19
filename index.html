@@ -1837,6 +1837,15 @@
   /* Titre d'accueil sur une ligne */
   .home-h1{ padding: 28px 0 8px; }
   .home-h1 h1{ margin: 0; font-family: "Fraunces", serif; font-weight: 500; font-size: clamp(1.15rem, 2.2vw, 1.5rem); line-height: 1.35; color: var(--paper); max-width: 60rem; }
+  .home-rembobine{ display:flex; align-items:center; gap:14px; margin:16px 0 0; max-width:34rem; padding:14px 18px; border-radius:16px; text-decoration:none; color:var(--paper);
+    border:1px solid var(--gold); background:linear-gradient(135deg, rgba(214,168,86,.24), rgba(214,168,86,.07)); box-shadow:0 6px 22px rgba(214,168,86,.12); }
+  .home-rembobine:hover{ background:linear-gradient(135deg, rgba(214,168,86,.34), rgba(214,168,86,.12)); }
+  .home-rembobine .hr-ico{ flex:none; width:44px; height:44px; border-radius:50%; background:var(--gold); color:#14110c; display:flex; align-items:center; justify-content:center; }
+  .home-rembobine .hr-ico svg{ width:20px; height:20px; fill:currentColor; }
+  .home-rembobine .hr-txt{ display:flex; flex-direction:column; gap:2px; min-width:0; flex:1 1 auto; }
+  .home-rembobine strong{ font-family:"Fraunces",Georgia,serif; font-size:1.2rem; font-weight:600; color:var(--gold); line-height:1.2; }
+  .home-rembobine .hr-txt span{ font-size:.88rem; line-height:1.35; color:var(--paper-dim); }
+  .home-rembobine .hr-go{ flex:none; font-size:1.4rem; color:var(--gold); }
 
   /* ---------- Articles connexes ---------- */
 
@@ -2479,11 +2488,6 @@
   .ac-home .ach-tout{ white-space:nowrap; font-family:"JetBrains Mono",monospace; font-size:.68rem; letter-spacing:.06em; text-transform:uppercase;
     color:var(--paper-dim); text-decoration:none; }
   .ac-home .ach-tout:hover{ color:var(--gold); }
-  .ac-home .ach-liens{ display:flex; align-items:center; gap:14px; white-space:nowrap; }
-  .ac-home .ach-rembobine{ display:inline-flex; align-items:center; gap:6px; font-weight:600; font-size:.78rem; color:#14110c; background:var(--gold);
-    border-radius:999px; padding:5px 12px; text-decoration:none; }
-  .ac-home .ach-rembobine svg{ width:13px; height:13px; fill:currentColor; }
-  .ac-home .ach-rembobine:hover{ filter:brightness(1.08); }
   @media (max-width:760px){ .ac-home .ach-sous{ display:none; } }
   .ac-home .ach-climat-l{ margin:0 0 10px; font-size:.82rem; }
   .ac-home .ach-climat{ color:var(--paper-dim); text-decoration:none; }
@@ -2677,7 +2681,8 @@
 </div>
 </div>
 
-<section class="home-h1" aria-label="Présentation"><div class="wrap"><h1>Une actualité par jour, trois scénarios chiffrés : favorable, stable, dégradé.</h1></div></section>
+<section class="home-h1" aria-label="Présentation"><div class="wrap"><h1>Une actualité par jour, trois scénarios chiffrés : favorable, stable, dégradé.</h1>
+<a class="home-rembobine" href="actualite.html?rembobine=1"><span class="hr-ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M11 6v12L2.5 12zM21.5 6v12L13 12z"/></svg></span><span class="hr-txt"><strong>On rembobine</strong><span>Les temps forts des 7 derniers jours, un par un</span></span><span class="hr-go" aria-hidden="true">→</span></a></div></section>
 
 <section class="featured-article" id="dernier-scenario">
   <div class="wrap hs-une">
@@ -2698,7 +2703,7 @@
 <div class="home-duo-col">
 <!-- actualite:start -->
 <section class="ac-home" id="actualite-accueil" aria-labelledby="t-ac"><div class="wrap">
-<div class="ach-entete"><h2 class="section-label" id="t-ac">L'actualité<span class="ach-sous"> · les 3 du jour</span></h2><span class="ach-liens"><a class="ach-rembobine" href="actualite.html?rembobine=1"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11 6v12L2.5 12zM21.5 6v12L13 12z"/></svg>On rembobine</a><a class="ach-tout" href="actualite.html">Tout voir →</a></span></div>
+<div class="ach-entete"><h2 class="section-label" id="t-ac">L'actualité<span class="ach-sous"> · les 3 du jour</span></h2><a class="ach-tout" href="actualite.html">Tout voir →</a></div>
 <p class="ach-climat-l"><a class="ach-climat" href="climat.html"><span class="ach-cl-l">Climat des nouvelles</span> <strong>Prudence</strong> <span class="ach-cl-n">34/100</span></a></p>
 <ol class="ach-liste"><li><a href="actualite.html#n-trump-says-meeting-with-north-korea-s-kim-jong-un-will-be-sc"><figure class="nw-fig"><span class="nw-repli" aria-hidden="true"><svg class="dm-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17"/><path d="M12 3.5c2.5 2.5 3.5 5.5 3.5 8.5s-1 6-3.5 8.5c-2.5-2.5-3.5-5.5-3.5-8.5s1-6 3.5-8.5Z"/></svg></span><img src="https://static01.nyt.com/images/2026/12/18/multimedia/18dc-prexy-fvgz/18dc-prexy-fvgz-mediumSquareAt3X.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-fx="62" data-fy="29" style="object-position:62% 29%" onerror="var f=this.parentNode,c=f.querySelector('figcaption');if(c)c.remove();this.remove()"><figcaption>Photo&nbsp;: New York Times</figcaption></figure><span class="ach-tag"><svg class="dm-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17"/><path d="M12 3.5c2.5 2.5 3.5 5.5 3.5 8.5s-1 6-3.5 8.5c-2.5-2.5-3.5-5.5-3.5-8.5s1-6 3.5-8.5Z"/></svg>International</span><span class="ach-titre">Trump dit qu&#x27;une rencontre avec Kim Jong-un de Corée du Nord sera programmée l&#x27;année prochaine</span><span class="ach-resume">Le 18 décembre 2026, Donald Trump annonce lors d&#x27;une réunion avec le président sud-coréen Lee Jae Myung qu&#x27;il prévoit une rencontre avec Kim Jong-un en 2027.</span><span class="ach-sc">Scénario en préparation pour le 22 décembre</span></a></li><li><a href="actualite.html#n-trump-tells-south-korean-president-us-troops-will-be-pulled-"><figure class="nw-fig"><span class="nw-repli" aria-hidden="true"><svg class="dm-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17"/><path d="M12 3.5c2.5 2.5 3.5 5.5 3.5 8.5s-1 6-3.5 8.5c-2.5-2.5-3.5-5.5-3.5-8.5s1-6 3.5-8.5Z"/></svg></span><img src="https://i.guim.co.uk/img/media/e0018e5b32435840e823cc01d5950dd5867598d9/229_0_3339_2672/master/3339.jpg?width=140&amp;quality=85&amp;auto=format&amp;fit=max&amp;s=3b36015f74147d91b08914053d50c828" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-fx="70" data-fy="19" style="object-position:70% 19%" onerror="var f=this.parentNode,c=f.querySelector('figcaption');if(c)c.remove();this.remove()"><figcaption>Photo&nbsp;: The Guardian</figcaption></figure><span class="ach-tag"><svg class="dm-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17"/><path d="M12 3.5c2.5 2.5 3.5 5.5 3.5 8.5s-1 6-3.5 8.5c-2.5-2.5-3.5-5.5-3.5-8.5s1-6 3.5-8.5Z"/></svg>International</span><span class="ach-titre">Trump menace de retirer les troupes américaines de Corée du Sud</span><span class="ach-resume">Donald Trump a averti le président sud-coréen qu&#x27;il retirerait les troupes américaines si le déficit commercial n&#x27;était pas réduit. Cette menace relance la demande de longue date de Trump que les alliés paient davantage pour les déploiements américains.</span></a></li><li><a href="actualite.html#n-des-eleves-fran-ais-en-stage-sur-des-bases-israeliennes-le-m"><figure class="nw-fig"><span class="nw-repli" aria-hidden="true"><svg class="dm-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 9 12 4l9 5"/><path d="M5 10v8M9.5 10v8M14.5 10v8M19 10v8"/><path d="M3 20h18"/></svg></span><img src="https://img.lemde.fr/2026/12/17/0/0/5863/2931/644/322/60/0/090dadc_ftp-1-hetywdrkx66z-afp-e2t67jb.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-fx="50" data-fy="23" style="object-position:50% 23%" onerror="var f=this.parentNode,c=f.querySelector('figcaption');if(c)c.remove();this.remove()"><figcaption>Photo&nbsp;: Le Monde</figcaption></figure><span class="ach-tag"><svg class="dm-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 9 12 4l9 5"/><path d="M5 10v8M9.5 10v8M14.5 10v8M19 10v8"/><path d="M3 20h18"/></svg>Politique</span><span class="ach-titre">Des élèves français en stage sur des bases israéliennes&nbsp;? Le ministre de l’Éducation nationale ouvre une enquête</span><span class="ach-resume">L’enquête portera sur la participation de quelque 150 élèves de lycées privés sous contrat à une journée de volontariat sur une base israélienne lors de voyages scolaires.</span></a></li></ol>
 </div></section>

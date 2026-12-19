@@ -1503,10 +1503,19 @@ def build_home_hero():
 
 HOME_H1 = "Une actualité par jour, trois scénarios chiffrés : favorable, stable, dégradé."
 
+# Bandeau d'accès au lecteur « On rembobine » (page L'actualité), sous la phrase d'accroche de l'accueil.
+# Son CSS (.home-rembobine) vit dans le <style> de index.html, repris tel quel à chaque génération.
+HOME_REMBOBINE = (
+    '<a class="home-rembobine" href="actualite.html?rembobine=1">'
+    '<span class="hr-ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M11 6v12L2.5 12zM21.5 6v12L13 12z"/></svg></span>'
+    '<span class="hr-txt"><strong>On rembobine</strong><span>Les temps forts des 7 derniers jours, un par un</span></span>'
+    '<span class="hr-go" aria-hidden="true">→</span></a>')
+
 
 def build_home_h1():
     """Accueil FR : l'unique <h1> de la page, sur une ligne (le grand bloc de slogans a été retiré le 9 décembre 2026)."""
-    return f'<section class="home-h1" aria-label="Présentation"><div class="wrap"><h1>{HOME_H1}</h1></div></section>'
+    return (f'<section class="home-h1" aria-label="Présentation"><div class="wrap"><h1>{HOME_H1}</h1>\n'
+            f'{HOME_REMBOBINE}</div></section>')
 
 
 def build_home_matieres():
