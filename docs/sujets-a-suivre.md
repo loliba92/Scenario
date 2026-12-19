@@ -192,6 +192,7 @@ liste à la main (seul l'ordre/l'ajout automatique compte), sauf pour rayer
 un sujet devenu manifestement sans suite (voir marche à suivre dans
 `docs/ARCHITECTURE.md`).
 
+- 19.12.2026 — [UE-Inde : l'accord de libre-échange face aux droits de douane américains](../archives/2026-12-19.html)
 - 18.12.2026 — [IA : la régulation se fragmente-t-elle après le G20 de Miami ?](../archives/2026-12-18.html)
 - 17.12.2026 — [Chine : le rendement des obligations à 10 ans au plus bas](../archives/2026-12-17.html)
 - 16.12.2026 — [Loi Logement : le texte peut-il débloquer le marché ?](../archives/2026-12-16.html)

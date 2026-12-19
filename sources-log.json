@@ -2,6 +2,31 @@
   "_comment": "Revue de presse — un objet par jour, articles croisés pendant la recherche éditoriale (docs/routine-prompt.md, étape 3), jamais liés au sujet du jour lui-même. Champ 'image' = og:image du média d'origine (hotlink assumé, jamais téléchargée/hébergée chez nous — voir docs/routine-prompt.md pour le choix et ses limites) ; laisser vide si l'article n'a pas d'image exploitable. Régénère sources.html avec scripts/seo/generate_sources_page.py après chaque ajout. Domaines : voir la liste fermée de docs/tags.md.",
   "days": [
     {
+      "date": "2026-12-19",
+      "articles": [
+        {
+          "title": "India and EU sign 'mother of all deals' as Trump reshapes global trade",
+          "source": "BBC",
+          "url": "https://www.bbc.co.uk/news/articles/c61wrrqwve1do?at_medium=RSS&at_campaign=rss",
+          "image": "https://ichef.bbci.co.uk/ace/branded_news/1200/cpsprodpb/b1dd/live/5387bf90-f9dd-11f1-84f5-b94b3c47d8c3.jpg",
+          "lang": "en",
+          "domain": "economie",
+          "summary": "Signature de l'accord de libre-échange UE-Inde le 18 décembre 2026, qualifié de « mère de tous les accords ». Contexte de guerre tarifaire américaine.",
+          "read_minutes": 4
+        },
+        {
+          "title": "Why Are Countries Still Cutting Trade Deals with Trump?",
+          "source": "Project Syndicate",
+          "url": "https://www.project-syndicate.org/commentary/trump-has-less-leverage-over-his-trading-partners-than-they-think-by-jayati-ghosh-2026-12?utm_source=rss&utm_medium=feed&utm_campaign=main&utm_content=en",
+          "image": "https://webapi.project-syndicate.org/library/7afbbeea1ccd304e223b9a6f5e5f67cd.2-1-super.1.jpg?v=a8343148",
+          "lang": "en",
+          "domain": "economie",
+          "summary": "Analyse sur la persistance des accords commerciaux malgré la politique tarifaire de Trump.",
+          "read_minutes": 5
+        }
+      ]
+    },
+    {
       "date": "2026-12-18",
       "articles": [
         {
