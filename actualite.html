@@ -1408,7 +1408,17 @@
   var MAX = 60, sens = 0, cartes = [], i = 0, couche = null, avant = null, x0 = null, y0 = null;
   function recolter() {
     var tout = Array.prototype.slice.call(liste.querySelectorAll('article.nw')), r = [];
-    tout.forEach(function (c) { if (parseInt(c.getAttribute('data-imp') || '1', 10) >= 2 && r.length < MAX) r.push(c); });
+    // Peu de répétitions : au plus 2 suites (affaires déjà vues les jours précédents) et 2 cartes d'un même thème par jour.
+    var suites = {}, themes = {};
+    tout.forEach(function (c) {
+      if (parseInt(c.getAttribute('data-imp') || '1', 10) < 2 || r.length >= MAX) return;
+      var d = c.getAttribute('data-date') || '', th = d + '|' + (c.getAttribute('data-theme') || '');
+      if (c.querySelector('.nw-suite')) { if ((suites[d] || 0) >= 2) return; }
+      if (c.getAttribute('data-theme')) { if ((themes[th] || 0) >= 2) return; }
+      if (c.querySelector('.nw-suite')) suites[d] = (suites[d] || 0) + 1;
+      if (c.getAttribute('data-theme')) themes[th] = (themes[th] || 0) + 1;
+      r.push(c);
+    });
     // Lecture par date, du plus récent au plus ancien ; dans un même jour, les plus importantes d'abord.
     return r.map(function (c, k) { return [c, k]; }).sort(function (a, b) {
       var da = a[0].getAttribute('data-date') || '', db = b[0].getAttribute('data-date') || '';
