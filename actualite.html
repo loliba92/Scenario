@@ -701,6 +701,12 @@
     .lect-droite{ grid-column:2; grid-row:1; margin:0; }
     .lect-sens{ margin:0; }
     .lect-rail-bas{ flex:none; margin:8px 0 0; }
+    .lect-scene .lect-carte .nw-meta{ flex-wrap:nowrap; align-items:center; }
+    .lect-scene .lect-carte .nw-meta .nw-tag{ order:-1; flex:none; }
+    .lect-scene .lect-carte .nw-meta .nw-tag{ padding:3px 10px; border-radius:999px; background:var(--gold); color:#14110c; font-weight:700; font-size:.62rem; letter-spacing:.07em; line-height:1.4; }
+    .lect-scene .lect-carte .nw-meta .nw-tag .dm-ic{ display:inline-block; width:1.1em; height:1.1em; margin-right:.45em; vertical-align:-.2em; }
+    .lect-scene .lect-carte .nw-meta .lect-cred{ position:static; order:9; flex:1 1 0; min-width:0; margin-left:auto; padding:0; background:none; border-radius:0; text-align:right; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+      font-family:"JetBrains Mono",monospace; font-size:.58rem; letter-spacing:.03em; color:var(--paper-dim); text-shadow:0 1px 8px rgba(0,0,0,.8); }
     .lect-rail-bas .lect-sens{ margin:3px 0 0; }
     .lect-scene .lect-carte > .nw-fig{ aspect-ratio:auto; height:clamp(100px, 20dvh, 230px); margin:0 0 8px; border-radius:14px; }
     .lect-scene .lect-carte .nw-meta{ margin:0 0 6px; }
@@ -1516,7 +1522,11 @@
       c.removeAttribute('id'); c.removeAttribute('hidden'); c.classList.add('lect-carte');
       if (sens) c.classList.add(sens > 0 ? 'vers-ancien' : 'vers-recent');
       var fig = c.querySelector('.nw-fig'), tag = c.querySelector('.nw-tag');
-      if (fig && tag) { tag.classList.add('lect-tag'); fig.appendChild(tag); }      // le domaine se pose sur la photo
+      var tel = !!photo && window.matchMedia('(max-width:699px)').matches;
+      if (tel) {                                                                     // téléphone : domaine, « Suite » et crédit photo sur une seule ligne, sous la photo
+        var cap = c.querySelector('.nw-fig figcaption'), meta = c.querySelector('.nw-meta');
+        if (cap && meta) { cap.classList.add('lect-cred'); meta.appendChild(cap); }
+      } else if (fig && tag) { tag.classList.add('lect-tag'); fig.appendChild(tag); }      // ordinateur : le domaine se pose sur la photo
       if (fig) {                                                                     // ordinateur : flèches cliquables sur la photo
         var fl = function (cls, label, d, n) {
           var b = document.createElement('button'); b.type = 'button'; b.className = 'lect-nav ' + cls; b.setAttribute('aria-label', label);
