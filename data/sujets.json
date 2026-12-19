@@ -1,7 +1,7 @@
 {
   "version": 2,
   "meta": {
-    "md_sha256": "640afb74d7981e3bdd927d1f7c0812e750f4985918139d87a27c27ccf41b4990"
+    "md_sha256": "8ce6ec13ff487d8025ba5519744d9c6eac5ea68720cbf66ad0d1e003fdea8560"
   },
   "preambule": "# Sujets prioritaires — Scénario\n\nCe fichier pilote le choix des sujets. **Avant l'auto-sélection**, la routine lit ce fichier :\nelle prend le **premier sujet non coché** de la section qui correspond au **registre du jour**,\nle traite (en gardant le format et les restrictions habituelles), puis **coche la case**.\nSi la section du jour est vide ou tout est coché → elle repasse en **auto-sélection normale**.\n\n**Comment l'utiliser :**\n- L'ordre = l'ordre de priorité (le sujet le plus haut est traité en premier).\n- `- [ ]` = à traiter · `- [x]` = déjà publié (la routine coche toute seule).\n- Ajoute / réordonne / supprime des lignes quand tu veux.\n- Une ligne dans « 🔥 Priorité absolue » passe **avant tout**, quel que soit le jour.\n\n> **Règle d'or — ne jamais l'oublier.** Chaque sujet est une **problématique à issue ouverte**, avec **3 scénarios derrière** (favorable / stable / dégradé). L'accroche peut être courte et percutante pour attraper le lecteur, mais la question posée doit **toujours pouvoir se trancher en trois scénarios chiffrés** — sinon, ce n'est pas un sujet pour Scénario.\n\n**Chaque sujet est un DOSSIER** (depuis le 1er octobre 2026) : sous sa ligne, des commentaires étiquetés donnent son\n`id`, son `contexte` (ce qui se passe, à vérifier), son `rationnel` (pourquoi ce sujet, pourquoi l'issue est ouverte),\nses `mots-clés` (de quoi chercher les articles), ses scénarios en brouillon, ses pistes de sources. Quand tu retiens un\nsujet : recopie son `id` exact dans `sujet.origine_id` du brief, lance tes recherches avec ses mots-clés, et vérifie ses\nfaits (jamais recopiés sans confirmation). `python scripts/edition/sujets.py prochain` affiche le dossier du sujet du jour.\n\n---",
   "sections": [
@@ -730,6 +730,213 @@
         {
           "type": "commentaire",
           "texte": "Registre scindé le 12 août (retour utilisateur) : la géopolitique dure (conflits, diplomatie, États) et l'économie mondiale (marchés, monnaies, dette, matières premières) partageaient jusque-là le même slot du lundi, ce qui tassait deux blocs très différents dans une seule file. L'économie mondiale a sa propre section dimanche (voir plus bas) — la case libérée vient de la fusion des deux jours culture (française + internationale) en un seul, samedi. **Règle de classement pour les sujets à cheval sur les deux** (ex. guerres commerciales, tarifs douaniers) : si l'enjeu central est un rapport de force entre États (qui menace qui, qui négocie quoi) → géopolitique/lundi ; si l'enjeu central est un indicateur chiffré ou un marché (prix, taux, dette, cours) → économie/dimanche. Cas tranchés le 12 août à titre d'exemple : \"Guerre commerciale USA-Chine\" reste ici (framing État contre État, guerre froide) ; \"Droits de douane de Trump\" part en économie (contenu réel = batailles judiciaires et chiffres de recettes tarifaires, pas un rapport de force diplomatique). Les vieilles éditions déjà publiées gardent leur tag d'origine (`geopolitique`), jamais retaggées rétroactivement — voir docs/tags.md."
+        },
+        {
+          "type": "sujet",
+          "id": "geopolitique-le-retrait-des-casques-bleus-du-liban-quel",
+          "titre": "Le retrait des Casques bleus du Liban : quel avenir pour la sécurité du Sud-Liban ?",
+          "question": "Le retrait de la FINUL du Sud-Liban, achevé d'ici fin 2026, va-t-il laisser un vide sécuritaire comblé par le Hezbollah et Israël, ou un accord de cessez-le-feu durable peut-il émerger ?",
+          "tag": "Géopolitique",
+          "statut": "a_traiter",
+          "validation": "valide",
+          "contexte": "Le 18 décembre 2026, le Conseil de sécurité de l'ONU a adopté une résolution française fixant les conditions du retrait de la FINUL (Force intérimaire des Nations unies au Liban), présente depuis 48 ans dans le sud du Liban. Le mandat expire le 31 décembre 2026. La résolution autorise la FINUL à escorter des convois humanitaires pendant le retrait. 640 militaires français sont concernés par le rapatriement. Aucun accord n'a été trouvé sur l'après-FINUL.",
+          "rationnel": "La question : Le retrait de la FINUL du Sud-Liban, achevé d'ici fin 2026, va-t-il laisser un vide sécuritaire comblé par le Hezbollah et Israël, ou un accord de cessez-le-feu durable peut-il émerger ? L'issue est ouverte car le mandat expire le 31 décembre 2026, les 640 militaires français doivent être rapatriés, et aucune force de remplacement n'est prévue. Le Hezbollah et Israël pourraient exploiter le vide, mais une médiation internationale (France, ONU) pourrait aboutir à un accord de stabilisation. L'enjeu pour un lecteur français est direct : la France est le principal contributeur européen de la FINUL, et un effondrement sécuritaire au Liban pourrait provoquer une nouvelle crise migratoire et des tensions régionales.",
+          "angle": null,
+          "a_verifier": "Date exacte de fin du retrait (31 décembre 2026 ?), nombre exact de Casques bleus français (640), existence d'un plan de remplacement civil ou militaire, réactions officielles du Hezbollah et d'Israël.",
+          "mots_cles": [
+            "FINUL",
+            "retrait Casques bleus Liban",
+            "ONU résolution 18 décembre 2026",
+            "militaires français Liban",
+            "sud Liban sécurité",
+            "Hezbollah Israël vide"
+          ],
+          "scenarios": {
+            "favorable": "Un accord de cessez-le-feu est signé entre le Liban et Israël sous médiation française et onusienne, avec déploiement de l'armée libanaise et d'observateurs civils. Le retrait se fait sans incident d'ici fin 2026.",
+            "stable": "Le retrait s'achève sans heurts majeurs, mais le sud du Liban reste une zone de tensions intermittentes entre le Hezbollah et Israël, sans affrontement généralisé. La France maintient une présence diplomatique renforcée.",
+            "degrade": "Le Hezbollah prend le contrôle des zones évacuées, Israël mène des frappes préventives, et une escalade militaire régionale éclate. Le rapatriement des troupes françaises est perturbé par les combats."
+          },
+          "echeance": null,
+          "sources": [
+            {
+              "titre": "Libération — Au Liban, quel avenir pour les Casques bleus français de la Finul ?",
+              "url": "https://www.liberation.fr/international/moyen-orient/au-liban-quel-avenir-pour-les-casques-bleus-francais-de-la-finul-20261217_A2WB74AQGRCNBDHCHNSYFCQXB4/"
+            },
+            {
+              "titre": "Nations unies (fr) — Liban : l’ONU aménage le retrait des Casques bleus sans trancher l’après-FINUL",
+              "url": "https://news.un.org/feed/view/fr/story/2026/12/1160041"
+            },
+            {
+              "titre": "Radio-Canada — L’ONU approuve les conditions du retrait des Casques bleus du Liban",
+              "url": "https://ici.radio-canada.ca/article/info/2308402/onu-liban-conditions-retrait-casques-bleus"
+            }
+          ],
+          "origine": "veille",
+          "note": "Origine : flux RSS du 2026-12-19 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 3 média(s) : Libération, Nations unies, Radio-Canada. Pays : CA, FR, INT. Registre de veille : geopolitique. Score de priorité 70/100 (rang 25). Titre d'origine : « L’ONU approuve les conditions du retrait des Casques bleus du Liban ». Articles de départ : https://www.liberation.fr/international/moyen-orient/au-liban-quel-avenir-pour-les-casques-bleus-francais-de-la-finul-20261217_A2WB74AQGRCNBDHCHNSYFCQXB4/ | https://news.un.org/feed/view/fr/story/2026/12/1160041 | https://ici.radio-canada.ca/article/info/2308402/onu-liban-conditions-retrait-casques-bleus. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+          "donnees": null,
+          "ajoute_le": "2026-12-19",
+          "publie_le": null,
+          "edition": null,
+          "enrichi_le": null
+        },
+        {
+          "type": "sujet",
+          "id": "geopolitique-vente-d-armes-a-israel-la-guerre-a-gaza-va-t",
+          "titre": "Vente d'armes à Israël : la guerre à Gaza va-t-elle s'intensifier ?",
+          "question": "La livraison de près de 7 milliards de dollars d'armes américaines à Israël va-t-elle intensifier les frappes sur Gaza et compromettre le cessez-le-feu fragile, d'ici fin 2027 ?",
+          "tag": "Géopolitique",
+          "statut": "a_traiter",
+          "validation": "valide",
+          "contexte": "Le 18 décembre 2026, l'administration Trump a approuvé la vente d'armes à Israël pour près de 7 milliards de dollars, dont 40 000 bombes de 907 kg, en contournant l'approbation du Congrès. La sénatrice démocrate Jeanne Shaheen a condamné cette décision. Depuis le cessez-le-feu, Israël continue de frapper Gaza, tuant au moins 1 735 Palestiniens.",
+          "rationnel": "La question : La livraison de près de 7 milliards de dollars d'armes américaines à Israël va-t-elle intensifier les frappes sur Gaza et compromettre le cessez-le-feu fragile, d'ici fin 2027 ? L'issue est ouverte car l'administration Trump a contourné le Congrès pour approuver la vente, malgré l'opposition de sénateurs démocrates, tandis qu'Israël continue de frapper Gaza. Le scénario favorable verrait une utilisation limitée des armes et un maintien du cessez-le-feu, le stable une escalade modérée, le dégradé une reprise massive des hostilités. Pour un lecteur français, cela affecte la stabilité au Moyen-Orient et les flux migratoires.",
+          "angle": null,
+          "a_verifier": "Vérifier le calendrier de livraison, les conditions du cessez-le-feu, et les réactions des pays arabes.",
+          "mots_cles": [
+            "vente d'armes",
+            "Israël",
+            "Trump",
+            "Gaza",
+            "bombes 907 kg",
+            "Jeanne Shaheen",
+            "cessez-le-feu"
+          ],
+          "scenarios": {
+            "favorable": "Israël utilise les armes avec retenue, le cessez-le-feu tient et des négociations de paix s'engagent.",
+            "stable": "Les frappes se poursuivent à un rythme modéré, sans effondrement du cessez-le-feu mais sans progrès diplomatique.",
+            "degrade": "Israël lance une offensive majeure sur Gaza, rompant le cessez-le-feu et provoquant une crise humanitaire et régionale."
+          },
+          "echeance": null,
+          "sources": [
+            {
+              "titre": "Euronews — Trump administration advances nearly $7 billion in arms sales to Israel",
+              "url": "https://www.euronews.com/2026/12/19/trump-administration-advances-nearly-7-billion-in-arms-sales-to-israel"
+            },
+            {
+              "titre": "South China Morning Post — United States approves US$6 billion in arms sales to Israel",
+              "url": "https://www.scmp.com/news/world/united-states-canada/article/3378699/united-states-approves-us6-billion-arms-sales-israel"
+            },
+            {
+              "titre": "Straits Times — Trump administration bypasses Congress to advance nearly US$7 billion in arms to Israel",
+              "url": "https://www.straitstimes.com/world/united-states/trump-administration-bypasses-congress-to-advance-nearly-us7-billion-in-arms-to-israel"
+            },
+            {
+              "titre": "The Hindu — U.S. approves $6 billion in arms sales to Israel",
+              "url": "https://www.thehindu.com/news/international/us-approves-6-billion-in-arms-sales-to-israel/article71834187.ece"
+            }
+          ],
+          "origine": "veille",
+          "note": "Origine : flux RSS du 2026-12-19 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 13 média(s) : Dawn, Euronews, France Info, Haaretz, Hindustan Times, La Libre, Le Figaro, Le Monde. Pays : BE, CA, EU, FR, HK, IL, IN, PK, SG. Registre de veille : geopolitique. Score de priorité 73/100 (rang 21). Titre d'origine : « L’administration Trump approuve la vente d’armes à Israël pour près de 7 milliards de dollars ». Articles de départ : https://www.euronews.com/2026/12/19/trump-administration-advances-nearly-7-billion-in-arms-sales-to-israel | https://www.scmp.com/news/world/united-states-canada/article/3378699/united-states-approves-us6-billion-arms-sales-israel | https://www.straitstimes.com/world/united-states/trump-administration-bypasses-congress-to-advance-nearly-us7-billion-in-arms-to-israel | https://www.thehindu.com/news/international/us-approves-6-billion-in-arms-sales-to-israel/article71834187.ece. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+          "donnees": null,
+          "ajoute_le": "2026-12-19",
+          "publie_le": null,
+          "edition": null,
+          "enrichi_le": null
+        },
+        {
+          "type": "sujet",
+          "id": "geopolitique-drones-russes-contre-navires-marchands-en-mer",
+          "titre": "Drones russes contre navires marchands en mer Noire : l'UE va-t-elle durcir ses sanctions ?",
+          "question": "Après les attaques de drones russes contre trois navires marchands près des côtes roumaines le 19 décembre 2026, l'UE peut-elle imposer de nouvelles sanctions à la Russie, se contenter d'une condamnation diplomatique, ou laisser la Roumanie agir seule ?",
+          "tag": "Géopolitique",
+          "statut": "a_traiter",
+          "validation": "valide",
+          "contexte": "Le 19 décembre 2026, trois navires marchands sont frappés par des drones en mer Noire près des côtes roumaines, provoquant un incendie à bord de l'un d'eux et la disparition de son capitaine. La Roumanie accuse la Russie. Emmanuel Macron et le président du Conseil européen Antonio Costa condamnent les frappes. L'UE qualifie ces actions d'« irresponsables ».",
+          "rationnel": "La question : après les attaques de drones russes contre trois navires marchands près des côtes roumaines le 19 décembre 2026, l'UE peut-elle imposer de nouvelles sanctions à la Russie, se contenter d'une condamnation diplomatique, ou laisser la Roumanie agir seule ? L'issue est ouverte car l'UE a condamné les frappes, mais les divisions internes sur les sanctions sont fortes. Le scénario favorable serait un nouveau paquet de sanctions ; le stable, une condamnation sans mesures concrètes ; le dégradé, une escalade militaire régionale. L'enjeu pour un lecteur français est la sécurité des routes maritimes et l'unité européenne face à la Russie.",
+          "angle": null,
+          "a_verifier": "Nombre exact de navires touchés ; identité des navires ; réaction officielle de la Russie ; position des États membres de l'UE.",
+          "mots_cles": [
+            "mer Noire",
+            "drones russes",
+            "navires marchands",
+            "Roumanie",
+            "UE sanctions",
+            "Macron",
+            "Costa"
+          ],
+          "scenarios": {
+            "favorable": "L'UE adopte un 16e paquet de sanctions ciblant le secteur énergétique russe, et renforce la surveillance en mer Noire.",
+            "stable": "L'UE se contente d'une déclaration de condamnation, la Roumanie renforce seule sa défense côtière.",
+            "degrade": "La Russie intensifie ses attaques, la Roumanie demande l'activation de l'article 5 de l'OTAN, provoquant une crise majeure."
+          },
+          "echeance": null,
+          "sources": [
+            {
+              "titre": "Le Monde — La Roumanie accuse la Russie d’attaques de drones en mer Noire, l’UE condamne « ces actions irresponsables »",
+              "url": "https://www.lemonde.fr/international/article/2026/12/19/la-roumanie-accuse-la-russie-d-attaques-de-drones-en-mer-noire-l-ue-condamne-ces-actions-irresponsables_6823436_3210.html"
+            },
+            {
+              "titre": "France Info — Trois navires marchands attaqués par des drones en mer Noire, la Roumanie accuse Moscou",
+              "url": "https://www.franceinfo.fr/monde/europe/trois-navires-marchands-attaques-par-des-drones-en-mer-noire-la-roumanie-accuse-moscou_8336589.html#xtor=RSS-3-[lestitres]"
+            },
+            {
+              "titre": "France 24 — La Roumanie accuse la Russie d'avoir attaqué des navires marchands en mer Noire, l'UE condamne",
+              "url": "https://www.france24.com/fr/europe/20261219-la-roumanie-accuse-la-russie-d-avoir-attaqu%C3%A9-des-navires-marchands-en-mer-noire-l-ue-condamne"
+            },
+            {
+              "titre": "RFI — La Roumanie accuse la Russie après des frappes de drones contre trois navires marchands en mer Noire",
+              "url": "https://www.rfi.fr/fr/europe/20261219-la-roumanie-accuse-la-russie-apr%C3%A8s-des-frappes-de-drones-contre-trois-navires-marchands-en-mer-noire"
+            }
+          ],
+          "origine": "veille",
+          "note": "Origine : flux RSS du 2026-12-19 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 12 média(s) : Euractiv, Euronews, France 24, France Info, Kyiv Independent, Le Monde, Politico Europe, RFI. Pays : CA, EU, FR, IE, IN, SG, UA. Registre de veille : geopolitique. Score de priorité 73/100 (rang 20). Titre d'origine : « La Roumanie accuse Moscou après des attaques de drones contre trois navires marchands en mer Noire ». Articles de départ : https://www.lemonde.fr/international/article/2026/12/19/la-roumanie-accuse-la-russie-d-attaques-de-drones-en-mer-noire-l-ue-condamne-ces-actions-irresponsables_6823436_3210.html | https://www.franceinfo.fr/monde/europe/trois-navires-marchands-attaques-par-des-drones-en-mer-noire-la-roumanie-accuse-moscou_8336589.html#xtor=RSS-3-[lestitres] | https://www.france24.com/fr/europe/20261219-la-roumanie-accuse-la-russie-d-avoir-attaqu%C3%A9-des-navires-marchands-en-mer-noire-l-ue-condamne | https://www.rfi.fr/fr/europe/20261219-la-roumanie-accuse-la-russie-apr%C3%A8s-des-frappes-de-drones-contre-trois-navires-marchands-en-mer-noire. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+          "donnees": null,
+          "ajoute_le": "2026-12-19",
+          "publie_le": null,
+          "edition": null,
+          "enrichi_le": null
+        },
+        {
+          "type": "sujet",
+          "id": "geopolitique-trump-menace-de-retirer-les-troupes-americaines",
+          "titre": "Trump menace de retirer les troupes américaines de Corée du Sud : Séoul va-t-elle céder ?",
+          "question": "La menace de Donald Trump de retirer les troupes américaines de Corée du Sud si Séoul ne réduit pas son déficit commercial et ne paie pas davantage pour leur stationnement peut-elle aboutir à un accord, à un retrait partiel, ou à une rupture de l'alliance ?",
+          "tag": "Géopolitique",
+          "statut": "a_traiter",
+          "validation": "valide",
+          "contexte": "Le 19 décembre 2026, lors d'une réunion à Mar-a-Lago, Donald Trump menace le président sud-coréen Lee Jae Myung de retirer les troupes américaines si Séoul ne réduit pas son déficit commercial et ne paie pas davantage pour le stationnement des 28 500 soldats américains. Les deux dirigeants conviennent de poursuivre les discussions. Trump annonce également son intention de rencontrer Kim Jong-un en 2027.",
+          "rationnel": "La question : la menace de Donald Trump de retirer les troupes américaines de Corée du Sud si Séoul ne réduit pas son déficit commercial et ne paie pas davantage pour leur stationnement peut-elle aboutir à un accord, à un retrait partiel, ou à une rupture de l'alliance ? L'issue est ouverte car les deux présidents ont convenu de poursuivre les discussions, mais Trump a fixé un ultimatum. Le scénario favorable serait un accord sur le partage des coûts ; le stable, un retrait symbolique de quelques centaines de soldats ; le dégradé, un retrait massif remettant en cause la dissuasion. L'enjeu pour un lecteur français est la stabilité en Asie de l'Est et le signal envoyé aux alliés des États-Unis.",
+          "angle": null,
+          "a_verifier": "Montant exact du déficit commercial USA-Corée du Sud ; coût actuel du stationnement ; réaction de la Corée du Nord et de la Chine.",
+          "mots_cles": [
+            "Trump Corée du Sud",
+            "retrait troupes américaines",
+            "déficit commercial",
+            "coût stationnement",
+            "Lee Jae Myung",
+            "Mar-a-Lago",
+            "Kim Jong-un"
+          ],
+          "scenarios": {
+            "favorable": "Séoul accepte de payer 50 % de plus pour le stationnement et réduit son excédent commercial de 10 %, Trump maintient les troupes.",
+            "stable": "Un accord partiel est trouvé, mais 5 000 soldats sont rapatriés, l'alliance reste solide.",
+            "degrade": "Aucun accord n'est trouvé, Trump ordonne le retrait de 20 000 soldats, provoquant une crise de sécurité en Asie."
+          },
+          "echeance": null,
+          "sources": [
+            {
+              "titre": "Euronews — Trump threatens to withdraw US troops from South Korea over trade and defence costs",
+              "url": "https://www.euronews.com/2026/12/19/trump-threatens-to-withdraw-us-troops-from-south-korea-over-trade-and-defence-costs"
+            },
+            {
+              "titre": "The Guardian — Trump tells South Korean president US troops will be pulled unless trade deficit reduced",
+              "url": "https://www.theguardian.com/world/2026/dec/19/trump-tells-south-korean-president-us-troops-will-be-pulled-unless-trade-deficit-reduced"
+            },
+            {
+              "titre": "South China Morning Post — Trump ties future of US troops in South Korea to trade deficit",
+              "url": "https://www.scmp.com/news/asia/east-asia/article/3378696/trump-ties-future-us-troops-south-korea-trade-deficit"
+            },
+            {
+              "titre": "Japan Times — Trump threatens to pull U.S. troops from South Korea over trade deficit",
+              "url": "https://www.japantimes.co.jp/news/2026/12/19/asia-pacific/politics/trump-us-troops-south-korea/"
+            }
+          ],
+          "origine": "veille",
+          "note": "Origine : flux RSS du 2026-12-19 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 7 média(s) : Dawn, Euronews, Japan Times, South China Morning Post, Straits Times, The Guardian, The Hindu. Pays : EU, GB, HK, IN, JP, PK, SG. Registre de veille : geopolitique. Score de priorité 80/100 (rang 11). Titre d'origine : « Trump threatens to pull troops from South Korea, presses Seoul on trade gap ». Articles de départ : https://www.euronews.com/2026/12/19/trump-threatens-to-withdraw-us-troops-from-south-korea-over-trade-and-defence-costs | https://www.theguardian.com/world/2026/dec/19/trump-tells-south-korean-president-us-troops-will-be-pulled-unless-trade-deficit-reduced | https://www.scmp.com/news/asia/east-asia/article/3378696/trump-ties-future-us-troops-south-korea-trade-deficit | https://www.japantimes.co.jp/news/2026/12/19/asia-pacific/politics/trump-us-troops-south-korea/. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+          "donnees": null,
+          "ajoute_le": "2026-12-19",
+          "publie_le": null,
+          "edition": null,
+          "enrichi_le": null
         },
         {
           "type": "sujet",
