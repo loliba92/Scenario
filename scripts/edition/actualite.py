@@ -2255,6 +2255,10 @@ JS_LECTEUR = """<script>
           im.src = gr2;
         }
       }
+      Array.prototype.forEach.call(c.querySelectorAll('.st-prevu, .st-file'), function (b) {   // scénario en préparation : juste l'étiquette, sans titre ni date (plus simple)
+        var q = b.querySelector('.st-q'), l = b.querySelector('.st-l');
+        if (q) q.remove(); if (l) l.textContent = 'Scénario en préparation'; b.classList.add('st-simple');
+      });
       var pr = c.getAttribute('data-risque');                                        // bande risk off -> risk on, comme sur les images Instagram et Facebook
       if (pr !== null && pr !== '') {
         var p = Math.max(0, Math.min(100, parseInt(pr, 10))), bleu = [47, 111, 224], rouge = [224, 68, 58];
@@ -2645,6 +2649,7 @@ CSS_PAGE = """
     .lect-fond img{ width:100%; height:100%; object-fit:cover; display:block; }
     .lect-fond::after{ content:""; position:absolute; inset:0; background:linear-gradient(to bottom, rgba(14,12,9,.8) 0, rgba(14,12,9,.35) 30%, rgba(14,12,9,.3) 100%); }
     .lect.avec-fond .lect-temps{ background:linear-gradient(to bottom, rgba(14,12,9,.55) 60%, rgba(14,12,9,0)); }
+    .lect.avec-fond .lect-scene .lect-carte{ background:linear-gradient(to bottom, rgba(10,8,6,0) 0, rgba(10,8,6,.5) 32%, rgba(10,8,6,.78) 62%); margin:0 -16px; padding:0 16px; }   /* fondu noir sous le titre : il ressort mieux de la photo */
     .lect.avec-fond .lect-scene .lect-carte > .nw-fig{ background:none; box-shadow:none; border-radius:0; height:clamp(52px, 10dvh, 150px); margin:0 0 6px; overflow:visible; }
     .lect.avec-fond .lect-scene .lect-carte > .nw-fig::after, .lect.avec-fond .lect-scene .lect-carte .nw-repli{ display:none; }
     .lect.avec-fond .lect-scene .lect-carte > .nw-fig img{ visibility:hidden; }
