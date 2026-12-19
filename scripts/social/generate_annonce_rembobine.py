@@ -51,7 +51,7 @@ h1 em{font-style:normal;color:#b8862f}
 </body></html>"""
 
 SOUS = "Une nouvelle façon de découvrir l'actualité."
-PASTILLES = ["7 derniers jours", "Ni de droite, ni de gauche", "Du bout du pouce"]
+PASTILLES = ["7 derniers jours", "Ni de droite, ni de gauche", "Une carte à la fois"]
 
 
 def composer() -> str:
