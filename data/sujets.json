@@ -1,7 +1,7 @@
 {
   "version": 2,
   "meta": {
-    "md_sha256": "c5e227037e36cc8e9fb7a56e8e5fe8279b543ebad017431bb2cd14dfcb851b25"
+    "md_sha256": "384824d8bb6f52ee05c5c35381bcc46849b955c33623631ad42a1423513d1884"
   },
   "preambule": "# Sujets prioritaires — Scénario\n\nCe fichier pilote le choix des sujets. **Avant l'auto-sélection**, la routine lit ce fichier :\nelle prend le **premier sujet non coché** de la section qui correspond au **registre du jour**,\nle traite (en gardant le format et les restrictions habituelles), puis **coche la case**.\nSi la section du jour est vide ou tout est coché → elle repasse en **auto-sélection normale**.\n\n**Comment l'utiliser :**\n- L'ordre = l'ordre de priorité (le sujet le plus haut est traité en premier).\n- `- [ ]` = à traiter · `- [x]` = déjà publié (la routine coche toute seule).\n- Ajoute / réordonne / supprime des lignes quand tu veux.\n- Une ligne dans « 🔥 Priorité absolue » passe **avant tout**, quel que soit le jour.\n\n> **Règle d'or — ne jamais l'oublier.** Chaque sujet est une **problématique à issue ouverte**, avec **3 scénarios derrière** (favorable / stable / dégradé). L'accroche peut être courte et percutante pour attraper le lecteur, mais la question posée doit **toujours pouvoir se trancher en trois scénarios chiffrés** — sinon, ce n'est pas un sujet pour Scénario.\n\n**Chaque sujet est un DOSSIER** (depuis le 1er octobre 2026) : sous sa ligne, des commentaires étiquetés donnent son\n`id`, son `contexte` (ce qui se passe, à vérifier), son `rationnel` (pourquoi ce sujet, pourquoi l'issue est ouverte),\nses `mots-clés` (de quoi chercher les articles), ses scénarios en brouillon, ses pistes de sources. Quand tu retiens un\nsujet : recopie son `id` exact dans `sujet.origine_id` du brief, lance tes recherches avec ses mots-clés, et vérifie ses\nfaits (jamais recopiés sans confirmation). `python scripts/edition/sujets.py prochain` affiche le dossier du sujet du jour.\n\n---",
   "sections": [
@@ -11990,7 +11990,7 @@
           "titre": "L'accord UE-Inde peut-il redessiner le commerce mondial face aux droits de douane américains ?",
           "question": "L'accord de libre-échange entre l'UE et l'Inde, signé en décembre 2026, sera-t-il ratifié par le Parlement européen et entrera-t-il en vigueur d'ici 2028, ou restera-t-il lettre morte face aux obstacles politiques et aux tensions avec les États-Unis ?",
           "tag": "Économie & finance",
-          "statut": "a_traiter",
+          "statut": "publie",
           "validation": "valide",
           "contexte": "Le 18 décembre 2026, l'Inde et l'Union européenne ont signé un accord de libre-échange qualifié de « mère de tous les accords » par plusieurs médias. L'accord prévoit la suppression ou la réduction des droits de douane sur la majorité des produits échangés entre les deux régions. Il intervient dans un contexte de guerre tarifaire menée par le président américain Donald Trump, qui a imposé des droits de douane élevés sur les importations chinoises et menace d'en faire de même avec l'UE et l'Inde. L'accord doit encore être ratifié par le Parlement européen et les États membres. Le commerce bilatéral UE-Inde s'élevait à environ 120 milliards d'euros en 2025.",
           "rationnel": "La question : l'accord de libre-échange entre l'UE et l'Inde, signé en décembre 2026, sera-t-il ratifié par le Parlement européen et entrera-t-il en vigueur d'ici 2028, ou restera-t-il lettre morte face aux obstacles politiques et aux tensions avec les États-Unis ? L'issue est ouverte car l'accord doit encore être approuvé par le Parlement européen, où des oppositions peuvent émerger (agriculture, normes). Par ailleurs, la politique tarifaire de Trump peut soit pousser les deux parties à accélérer la ratification pour créer un bloc alternatif, soit au contraire provoquer des représailles américaines qui fragilisent l'accord. Enfin, les intérêts divergents entre secteurs exportateurs indiens et protectionnistes européens peuvent faire capoter le texte. Pour un lecteur français, l'enjeu est l'impact sur les prix des biens importés d'Inde (textile, numérique) et la capacité de l'UE à maintenir son influence commerciale face aux États-Unis.",
@@ -12031,8 +12031,8 @@
           "note": "Origine : flux RSS du 2026-12-18 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 7 média(s) : BBC, Foreign Policy, Hindustan Times, NDTV, Project Syndicate, Times of India, Wall Street Journal. Pays : GB, IN, INT, US. Registre de veille : economie. Score de priorité 100/100 (rang 3). Titre d'origine : « India and EU sign 'mother of all deals' as Trump reshapes global trade ». Articles de départ : https://www.bbc.co.uk/news/articles/c61wrrqwve1do?at_medium=RSS&at_campaign=rss | https://www.project-syndicate.org/commentary/trump-has-less-leverage-over-his-trading-partners-than-they-think-by-jayati-ghosh-2026-12?utm_source=rss&utm_medium=feed&utm_campaign=main&utm_content=en | https://foreignpolicy.com/2026/12/16/us-india-trade-deal-modi-trump-g20-summit/ | https://www.wsj.com/world/europe/eu-india-sign-mother-of-all-deals-to-boost-trade-f3f5fda5?mod=rss_worldnews. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
           "donnees": null,
           "ajoute_le": "2026-12-18",
-          "publie_le": null,
-          "edition": null,
+          "publie_le": "2026-12-19",
+          "edition": "2026-12-19",
           "enrichi_le": null
         },
         {
