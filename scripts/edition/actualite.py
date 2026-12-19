@@ -2125,6 +2125,7 @@ JS_LECTEUR = """<script>
     couche = document.createElement('div');
     couche.className = 'lect'; couche.setAttribute('role', 'dialog'); couche.setAttribute('aria-modal', 'true'); couche.setAttribute('aria-label', 'Lecture des actualités une par une');
     couche.innerHTML =
+      '<div class="lect-fond" aria-hidden="true"></div>' +
       '<div class="lect-haut"><p class="lect-cpt" aria-live="polite"></p><button type="button" class="lect-fermer">Fermer <span aria-hidden="true">✕</span></button></div>' +
       '<div class="lect-barre" aria-hidden="true"><span></span></div>' +
       '<div class="lect-scene" tabindex="-1"></div>' +
@@ -2193,6 +2194,13 @@ JS_LECTEUR = """<script>
   function afficher() {
     var sc = couche.querySelector('.lect-scene'), fin = i >= cartes.length;
     sc.innerHTML = '';
+    var fond = couche.querySelector('.lect-fond'), photo = !fin && cartes[i].querySelector('.nw-fig img');   // téléphone : la photo passe en fond, fondue vers le noir
+    fond.innerHTML = ''; couche.classList.toggle('avec-fond', !!photo && !(photo.complete && !photo.naturalWidth));
+    if (photo && couche.classList.contains('avec-fond')) {
+      var g = new Image(); g.alt = ''; g.referrerPolicy = 'no-referrer'; g.decoding = 'async'; g.style.objectPosition = photo.style.objectPosition || '50% 40%';
+      g.addEventListener('error', function () { couche.classList.remove('avec-fond'); fond.innerHTML = ''; });
+      g.src = photo.currentSrc || photo.src; fond.appendChild(g);
+    }
     if (fin) { sc.innerHTML = carteFinale(); sc.querySelector('.lect-rejouer').addEventListener('click', function () { aller(0); }); }
     else {
       sc.appendChild(frise(cartes[i].getAttribute('data-date'), parseInt(cartes[i].getAttribute('data-imp') || '1', 10), cartes[i]));
@@ -2566,6 +2574,23 @@ CSS_PAGE = """
   .lect-lien, .lect-rejouer{ font:inherit; font-weight:600; font-size:.95rem; border-radius:999px; padding:11px 18px; cursor:pointer; text-decoration:none; }
   .lect-lien{ background:var(--gold); color:#14110c; border:1px solid var(--gold); }
   .lect-rejouer{ background:none; color:var(--paper); border:1px solid var(--hairline); }
+  .lect-fond{ display:none; }
+  /* Téléphone : la photo est le fond de la carte, fondue vers le noir ; le titre et le résumé sont posés sur la partie sombre. */
+  @media (max-width:699px){
+    .lect > *{ position:relative; z-index:1; }
+    .lect > .lect-fond{ position:absolute; z-index:0; top:0; left:0; right:0; width:100%; max-width:none; height:50dvh; pointer-events:none;
+      -webkit-mask-image:linear-gradient(to bottom, #000 38%, transparent 100%); mask-image:linear-gradient(to bottom, #000 38%, transparent 100%); }
+    .lect.avec-fond > .lect-fond{ display:block; }
+    .lect-fond img{ width:100%; height:100%; object-fit:cover; display:block; }
+    .lect-fond::after{ content:""; position:absolute; inset:0; background:linear-gradient(to bottom, rgba(14,12,9,.8) 0, rgba(14,12,9,.35) 30%, rgba(14,12,9,.3) 100%); }
+    .lect.avec-fond .lect-temps{ background:linear-gradient(to bottom, rgba(14,12,9,.55) 60%, rgba(14,12,9,0)); }
+    .lect.avec-fond .lect-scene .lect-carte > .nw-fig{ background:none; box-shadow:none; border-radius:0; height:clamp(70px, 15dvh, 180px); margin:0 0 6px; overflow:visible; }
+    .lect.avec-fond .lect-scene .lect-carte > .nw-fig::after, .lect.avec-fond .lect-scene .lect-carte .nw-repli{ display:none; }
+    .lect.avec-fond .lect-scene .lect-carte > .nw-fig img{ visibility:hidden; }
+    .lect.avec-fond .lect-scene .lect-carte .nw-titre{ text-shadow:0 1px 14px rgba(0,0,0,.65); }
+    .lect.avec-fond .lect-scene .lect-carte .nw-resume{ color:var(--paper); }
+    .lect.avec-fond .lect-bas{ background:var(--ink,#0e0c09); }
+  }
   /* Téléphone : la carte doit tenir sur un seul écran, sans défiler (la photo suit la hauteur de l'écran) ; défiler reste possible si le texte est très long. */
   @media (max-width:699px){
     .lect-haut{ padding:10px 16px 6px; }
