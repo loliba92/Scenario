@@ -2578,8 +2578,8 @@ CSS_PAGE = """
   /* Téléphone : la photo est le fond de la carte, fondue vers le noir ; le titre et le résumé sont posés sur la partie sombre. */
   @media (max-width:699px){
     .lect > *{ position:relative; z-index:1; }
-    .lect > .lect-fond{ position:absolute; z-index:0; top:0; left:0; right:0; width:100%; max-width:none; height:50dvh; pointer-events:none;
-      -webkit-mask-image:linear-gradient(to bottom, #000 38%, transparent 100%); mask-image:linear-gradient(to bottom, #000 38%, transparent 100%); }
+    .lect > .lect-fond{ position:absolute; z-index:0; top:0; left:0; right:0; width:100%; max-width:none; height:62dvh; pointer-events:none;
+      -webkit-mask-image:linear-gradient(to bottom, #000 42%, transparent 100%); mask-image:linear-gradient(to bottom, #000 42%, transparent 100%); }
     .lect.avec-fond > .lect-fond{ display:block; }
     .lect-fond img{ width:100%; height:100%; object-fit:cover; display:block; }
     .lect-fond::after{ content:""; position:absolute; inset:0; background:linear-gradient(to bottom, rgba(14,12,9,.8) 0, rgba(14,12,9,.35) 30%, rgba(14,12,9,.3) 100%); }
@@ -2587,6 +2587,11 @@ CSS_PAGE = """
     .lect.avec-fond .lect-scene .lect-carte > .nw-fig{ background:none; box-shadow:none; border-radius:0; height:clamp(52px, 10dvh, 150px); margin:0 0 6px; overflow:visible; }
     .lect.avec-fond .lect-scene .lect-carte > .nw-fig::after, .lect.avec-fond .lect-scene .lect-carte .nw-repli{ display:none; }
     .lect.avec-fond .lect-scene .lect-carte > .nw-fig img{ visibility:hidden; }
+    .lect.avec-fond .lect-scene{ display:flex; flex-direction:column; }
+    .lect.avec-fond .lect-scene .lect-temps{ flex:none; }
+    .lect.avec-fond .lect-scene .lect-carte{ flex:1 1 auto; display:flex; flex-direction:column; }
+    .lect.avec-fond .lect-scene .lect-carte > *{ flex:none; }
+    .lect.avec-fond .lect-scene .lect-carte > .nw-fig{ flex:1 1 auto; height:auto; min-height:52px; }   /* la place libre va à la photo : le texte descend, posé sur le noir */
     .lect.avec-fond .lect-scene .lect-carte .nw-titre{ text-shadow:0 1px 14px rgba(0,0,0,.65); }
     .lect.avec-fond .lect-scene .lect-carte .nw-resume{ color:var(--paper); }
     .lect.avec-fond .lect-bas{ background:var(--ink,#0e0c09); }
@@ -2616,7 +2621,11 @@ CSS_PAGE = """
   @media (max-width:699px) and (min-height:900px){          /* grand téléphone : on rend de la place à la photo et au texte */
     .lect-scene .lect-carte > .nw-fig{ height:clamp(160px, 27dvh, 300px); margin-bottom:12px; }
     .lect-scene .lect-carte .nw-titre{ font-size:1.62rem; margin-bottom:10px; }
-    .lect-scene .lect-carte .nw-resume{ font-size:1.14rem; line-height:1.55; margin-bottom:14px; }
+    .lect-scene .lect-carte .nw-resume{ font-size:1.14rem; line-height:1.6; margin-bottom:20px; }
+    .lect-scene .lect-carte .nw-meta{ margin-bottom:10px; }
+    .lect-scene .lect-carte .nw-pied2{ margin-bottom:12px; }
+    .lect-scene{ padding-bottom:18px; }
+    .lect-temps{ padding-bottom:10px; }
   }
   @media (max-width:699px) and (max-height:830px){
     .lect-scene .lect-carte > .nw-fig{ height:clamp(90px, 16dvh, 230px); }
