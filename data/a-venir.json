@@ -215,7 +215,45 @@
       "nature": "Sortie commerciale en salles",
       "officiel": false,
       "calendrier": "date_fixee",
-      "source": "sujets"
+      "source": "sujets",
+      "resultat": {
+        "statut": "arrive",
+        "date": "2026-12-19",
+        "reponse": "Avengers: Doomsday est sorti en salles le 18 décembre 2026 aux États-Unis (et le 16 décembre 2026 en France), distribué par Walt Disney Studios Motion Pictures, et a battu le record de previews avec 75 millions de dollars dès le premier jour.",
+        "scenario": "favorable",
+        "sources": [
+          {
+            "titre": "Avengers: Doomsday | Disney Movies",
+            "url": "https://movies.disney.com/avengers-doomsday"
+          },
+          {
+            "titre": "Box Office: 'Doomsday' Bound for $360M-$380M All-Time Opening Record",
+            "url": "https://deadline.com/2026/12/box-office-avengers-doomsday-dune-3-1237254065/"
+          },
+          {
+            "titre": "Everything to Know About ‘Avengers: Doomsday’ | Marvel",
+            "url": "https://www.marvel.com/articles/movies/avengers-doomsday-everything-to-know"
+          }
+        ],
+        "chiffres": [
+          {
+            "libelle": "Record de previews domestiques",
+            "valeur": "75 millions de dollars"
+          },
+          {
+            "libelle": "Prévisions d'ouverture weekend (domestique)",
+            "valeur": "360 à 380 millions de dollars"
+          }
+        ],
+        "controle": {
+          "date": "2026-12-19",
+          "modeles": [
+            "deepseek/deepseek-v4-flash",
+            "google/gemini-3.7-flash"
+          ],
+          "sources_verifiees": 3
+        }
+      }
     },
     {
       "id": "evt-entree-en-application-de-solvabilite-ii-revisee-2027-01-30",
