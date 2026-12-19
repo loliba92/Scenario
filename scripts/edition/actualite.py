@@ -1280,7 +1280,7 @@ def e(s) -> str:
 
 def typo(s) -> str:
     """Échappe et colle « ? ! : ; » » à ce qui précède (espace insécable) : jamais seuls en début de ligne."""
-    return re.sub(r" (?=[?!:;»])", "&nbsp;", e(s)).replace("« ", "«&nbsp;")
+    return re.sub(r"(?<=\d) (?=\d{3}(?!\d))", "&nbsp;", re.sub(r" (?=[?!:;»])", "&nbsp;", e(s)).replace("« ", "«&nbsp;"))   # et « 3 000 » reste d'un bloc
 
 
 def date_iso(s: str) -> dt.date:

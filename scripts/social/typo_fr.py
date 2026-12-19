@@ -5,10 +5,12 @@ import re
 NBSP = " "
 _AVANT = re.compile(r"(?<=\S)[  ]+([:;?!»])")
 _GUILLEMET = re.compile(r"(«)[  ]+")
+_MILLIERS = re.compile("(?<=\\d)[\u00a0\u202f ](?=\\d{3}(?!\\d))")     # « 3 000 » ne se coupe jamais entre deux lignes
 
 
 def fr(texte: str) -> str:
-    """Remplace l'espace avant : ; ? ! » (et après «) par une espace insécable."""
+    """Remplace l'espace avant : ; ? ! » (et après «) et celle des milliers (3 000) par une espace insécable."""
     if not texte:
         return texte
+    texte = _MILLIERS.sub(NBSP, texte)
     return _GUILLEMET.sub("\\1" + NBSP, _AVANT.sub(NBSP + "\\1", texte))
