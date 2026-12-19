@@ -2132,8 +2132,10 @@ JS_LECTEUR = """<script>
       '<div class="lect-barre" aria-hidden="true"><span></span></div>' +
       '<div class="lect-scene" tabindex="-1"></div>' +
       '<div class="lect-bas"><button type="button" class="lect-prec">Précédente</button>' +
-      '<button type="button" class="lect-suiv">Suivante</button></div>';
+      '<button type="button" class="lect-suiv">Suivante</button></div>' +
+      '<p class="lect-geste" aria-hidden="true"><span>\u2190</span> Glissez pour changer d\u2019actualité <span>\u2192</span></p>';
     document.body.appendChild(couche);
+    try { if (localStorage.getItem('lect-geste')) couche.classList.add('geste-vu'); } catch (x) {}     // l'indication disparaît pour de bon après un premier balayage
     couche.querySelector('.lect-fermer').addEventListener('click', fermer);
     couche.querySelector('.lect-prec').addEventListener('click', function () { aller(i - 1); });
     couche.querySelector('.lect-suiv').addEventListener('click', function () { aller(i + 1); });
@@ -2145,7 +2147,7 @@ JS_LECTEUR = """<script>
       if (x0 === null || fait) return;
       var t = ev.touches ? ev.touches[0] : ev; if (!t) return;
       var dx = t.clientX - x0, dy = t.clientY - y0;
-      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.2) { fait = true; aller(dx < 0 ? i + 1 : i - 1); }
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.2) { fait = true; aller(dx < 0 ? i + 1 : i - 1); couche.classList.add('geste-vu'); try { localStorage.setItem('lect-geste', '1'); } catch (x) {} }
     }
     function fin() { x0 = null; }
     couche.addEventListener('touchstart', debut, { passive: true });
@@ -2612,6 +2614,7 @@ CSS_PAGE = """
     .lect-scene .lect-carte .nw-titre{ font-size:2.1rem; }
     .lect-scene .lect-carte .nw-resume{ font-size:1.14rem; }
   }
+  .lect-geste{ display:none; }
   .lect-bas{ display:flex; gap:12px; padding:12px 18px 18px; border-top:1px solid var(--hairline); }
   .lect-bas button{ flex:1 1 0; font:inherit; font-weight:600; font-size:.95rem; border-radius:999px; padding:12px 14px; cursor:pointer; border:1px solid var(--hairline); background:none; color:var(--paper); }
   .lect-suiv{ background:var(--gold) !important; color:#14110c !important; border-color:var(--gold) !important; }
@@ -2666,7 +2669,16 @@ CSS_PAGE = """
     .lect-scene .lect-carte .nw-src-a{ padding:6px 14px; font-size:.88rem; }
     .lect-bas{ padding:8px 16px 12px; }
     .lect-bas button{ padding:9px 12px; }
+    /* Téléphone : on balaie, les boutons ne servent plus à l'œil. Ils restent pour le clavier et les lecteurs d'écran, invisibles ; une petite indication les remplace jusqu'au premier balayage. */
+    .lect:not(.est-fin) .lect-bas{ position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0 0 0 0); border:0; white-space:nowrap; }
+    .lect-geste{ display:block; margin:0; padding:6px 16px 12px; text-align:center; font-size:.74rem; letter-spacing:.03em; color:var(--paper-dim); opacity:.8; }
+    .lect-geste span{ display:inline-block; color:var(--gold); animation:lect-pulse 1.8s ease-in-out infinite; }
+    .lect-geste span:last-child{ animation-delay:.9s; }
+    .lect.geste-vu .lect-geste, .lect.est-fin .lect-geste{ display:none; }
+    @keyframes lect-pulse{ 0%,100%{ transform:translateX(0); opacity:.55; } 50%{ transform:translateX(3px); opacity:1; } }
+    .lect-geste span:first-child{ animation-name:lect-pulse-g; } @keyframes lect-pulse-g{ 0%,100%{ transform:translateX(0); opacity:.55; } 50%{ transform:translateX(-3px); opacity:1; } }
   }
+  @media (prefers-reduced-motion:reduce){ .lect-geste span{ animation:none !important; } }
   @media (max-width:699px) and (min-height:900px){          /* grand téléphone : on rend de la place à la photo et au texte */
     .lect-scene .lect-carte > .nw-fig{ height:clamp(160px, 27dvh, 300px); margin-bottom:12px; }
     .lect-scene .lect-carte .nw-titre{ font-size:1.62rem; margin-bottom:10px; }
