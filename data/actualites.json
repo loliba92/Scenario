@@ -1,13 +1,78 @@
 [
  {
-  "id": "apres-l-echec-de-son-veto-sur-l-affaire-epstein-trump-face-a",
-  "titre": "Le Congrès américain contourne le veto de Trump sur l'affaire Epstein",
-  "titre_presse": "Après l’échec de son veto sur l’affaire Epstein, Trump face à son impuissance",
+  "id": "whitecaps-capture-first-mls-cup-title-amid-uncertainty-about",
+  "titre": "Les Vancouver Whitecaps remportent la première MLS Cup de leur histoire",
+  "titre_presse": "Whitecaps capture first MLS Cup title amid uncertainty about team’s future",
+  "domaine": "Sport",
+  "domaine_slug": "sport",
+  "date": "2026-12-19",
+  "resume": "Les Vancouver Whitecaps ont battu le New England 1-0 pour remporter la MLS Cup, leur premier titre dans la ligue. Ils deviennent la deuxième équipe canadienne à soulever le trophée, après Toronto FC en 2017.",
+  "source": "Al Jazeera, Channel NewsAsia, Japan Times",
+  "liens": [
+   "https://www.aljazeera.com/sports/2026/12/19/mls-cup-final-vancouver-whitecaps-new-england-revolution-laborda-soccer?traffic_source=rss",
+   "https://www.japantimes.co.jp/sports/2026/12/19/soccer/whitecaps-win-mls-cup/"
+  ],
+  "une": false,
+  "importance": "normale",
+  "importance_note": 1,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
+  "id": "trump-says-meeting-with-north-korea-s-kim-jong-un-will-be-sc",
+  "titre": "Trump annonce une rencontre avec Kim Jong-un prévue en 2027",
+  "titre_presse": "Trump says meeting with North Korea’s Kim Jong-un will be scheduled next year",
   "domaine": "International",
   "domaine_slug": "international",
   "date": "2026-12-19",
-  "resume": "Le Congrès américain a annulé par un vote massif le veto de Donald Trump sur une loi visant à rendre publics les dossiers Epstein. Ce revers cinglant montre que le président ne peut plus bloquer seul des mesures de transparence.",
-  "source": "Axios, BFM TV, Daily Maverick",
+  "resume": "Donald Trump a déclaré qu'une rencontre avec le dirigeant nord-coréen Kim Jong-un serait programmée en 2027. Il a affirmé entretenir une très bonne relation avec lui, sans préciser le lieu de l'entretien.",
+  "source": "Channel NewsAsia, Hindustan Times, Japan Times",
+  "liens": [
+   "https://www.scmp.com/news/world/united-states-canada/article/3378683/trump-says-meeting-north-koreas-kim-jong-un-will-be-scheduled-next-year",
+   "https://www.japantimes.co.jp/news/2026/12/19/asia-pacific/politics/trump-north-korea-kim-next-year/",
+   "https://www.straitstimes.com/world/united-states/trump-says-a-meeting-with-north-korean-leader-will-be-scheduled-next-year"
+  ],
+  "une": false,
+  "importance": "haute",
+  "importance_note": 4,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "prevu",
+  "scenario_date": "2026-12-21"
+ },
+ {
+  "id": "trump-threatens-to-pull-u-s-troops-from-south-korea-over-tra",
+  "titre": "Trump menace de retirer les troupes américaines de Corée du Sud en raison du déficit commercial",
+  "titre_presse": "Trump threatens to pull U.S. troops from South Korea over trade deficit",
+  "domaine": "International",
+  "domaine_slug": "international",
+  "date": "2026-12-19",
+  "resume": "Donald Trump a menacé le président sud-coréen de retirer les troupes américaines si le déficit commercial n'était pas réduit. Les deux dirigeants ont convenu de poursuivre les discussions sur le déséquilibre commercial et le coût du stationnement des troupes.",
+  "source": "Al Jazeera, Channel NewsAsia, Hindustan Times",
+  "liens": [
+   "https://www.theguardian.com/world/2026/dec/19/trump-tells-south-korean-president-us-troops-will-be-pulled-unless-trade-deficit-reduced",
+   "https://www.aljazeera.com/video/newsfeed/2026/12/19/trump-threatens-to-pull-us-troops-in-meeting-with-south-korean-leader?traffic_source=rss",
+   "https://www.scmp.com/news/asia/east-asia/article/3378696/trump-ties-future-us-troops-south-korea-trade-deficit"
+  ],
+  "une": false,
+  "importance": "haute",
+  "importance_note": 4,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
+  "id": "affaire-epstein-le-congres-inflige-un-camouflet-a-donald-tru",
+  "titre": "Affaire Epstein : le Congrès américain surmonte le veto de Trump et impose la transparence",
+  "titre_presse": "Affaire Epstein : le Congrès inflige un camouflet à Donald Trump en surmontant son veto",
+  "domaine": "International",
+  "domaine_slug": "international",
+  "date": "2026-12-19",
+  "resume": "Le Congrès américain a annulé par un vote massif le veto du président Trump sur une loi visant à ouvrir les dossiers Epstein. Le Sénat et la Chambre ont adopté le texte à une large majorité bipartisane.",
+  "source": "Axios, Daily Maverick, Deutsche Welle",
   "liens": [
    "https://www.lemonde.fr/international/article/2026/12/18/affaire-epstein-le-congres-inflige-une-humiliation-a-donald-trump-en-surmontant-son-veto-et-impose-plus-de-transparence_6822758_3210.html",
    "https://www.lefigaro.fr/international/affaire-epstein-donald-trump-subit-un-revers-cinglant-face-au-congres-20261217",
@@ -22,40 +87,16 @@
   "scenario_date": null
  },
  {
-  "id": "trump-tells-south-korean-president-us-troops-will-be-pulled-",
-  "titre": "Trump menace de retirer les troupes américaines de Corée du Sud",
-  "titre_presse": "Trump tells South Korean president US troops will be pulled unless trade deficit reduced",
-  "domaine": "International",
-  "domaine_slug": "international",
-  "date": "2026-12-19",
-  "resume": "Donald Trump a averti le président sud-coréen qu'il retirerait les troupes américaines si le déficit commercial n'était pas réduit. Cette menace relance la demande de longue date de Trump que les alliés paient davantage pour les déploiements américains.",
-  "source": "Al Jazeera, Hindustan Times, Straits Times",
-  "liens": [
-   "https://www.theguardian.com/world/2026/dec/19/trump-tells-south-korean-president-us-troops-will-be-pulled-unless-trade-deficit-reduced",
-   "https://www.aljazeera.com/video/newsfeed/2026/12/19/trump-threatens-to-pull-us-troops-in-meeting-with-south-korean-leader?traffic_source=rss",
-   "https://www.straitstimes.com/world/united-states/trump-threatens-to-pull-troops-from-south-korea-unless-seoul-pays-more"
-  ],
-  "une": false,
-  "importance": "haute",
-  "importance_note": 4,
-  "scenario_existe": false,
-  "scenario_url": null,
-  "scenario_statut": "veille",
-  "scenario_date": null
- },
- {
   "id": "luigi-mangione-condamne-a-35-ans-de-prison-pour-avoir-planif",
-  "titre": "Luigi Mangione condamné à 35 ans de prison pour le meurtre d'un patron d'assurance",
+  "titre": "Luigi Mangione condamné à 35 ans de prison pour le meurtre planifié d'un patron d'assurance",
   "titre_presse": "Luigi Mangione condamné à 35 ans de prison pour avoir planifié le meurtre d'un patron d'assurance",
   "domaine": "International",
   "domaine_slug": "international",
   "date": "2026-12-19",
-  "resume": "Luigi Mangione a été condamné à plus de 35 ans de prison pour avoir planifié et tué Brian Thompson, un dirigeant d'assurance. La famille de la victime a témoigné lors de l'audience où Mangione a présenté des excuses.",
+  "resume": "Luigi Mangione a été condamné à plus de 35 ans de prison pour avoir planifié le meurtre d'un dirigeant d'assurance. La famille de la victime a témoigné lors de l'audience, et Mangione a présenté des excuses détaillées.",
   "source": "20 Minutes, Al Jazeera, Axios",
   "liens": [
-   "https://www.bbc.co.uk/news/articles/ck1l00re22gyo?at_medium=RSS&at_campaign=rss",
-   "https://www.thehindu.com/news/international/luigi-mangione-set-to-be-sentenced-on-federal-charges-in-killing-of-unitedhealthcare-ceo/article71830078.ece",
-   "https://www.rte.ie/news/us/2026/1218/1603320-luigi-mangione-sentencing/"
+   "https://www.bbc.co.uk/news/articles/ck1l00re22gyo?at_medium=RSS&at_campaign=rss"
   ],
   "une": true,
   "importance": "haute",
@@ -88,6 +129,70 @@
   "scenario_date": null
  },
  {
+  "id": "un-immense-gachis-le-bhv-s-achemine-vers-une-liquidation-jud",
+  "titre": "Le BHV, emblématique grand magasin parisien, s'achemine vers une liquidation judiciaire",
+  "titre_presse": "«Un immense gâchis» : le BHV s’achemine vers une liquidation judiciaire, après 170 ans d’existence",
+  "domaine": "Économie",
+  "domaine_slug": "economie-entreprises",
+  "date": "2026-12-19",
+  "resume": "Le BHV, grand magasin parisien de 170 ans, se dirige vers une liquidation judiciaire après l'échec des offres de reprise. Cette fermeture entraînerait le licenciement de 660 salariés et la disparition d'une enseigne historique du commerce parisien.",
+  "source": "20 Minutes, BFM, BFM TV",
+  "liens": [
+   "https://www.lefigaro.fr/societes/le-bhv-s-achemine-vers-une-liquidation-judiciaire-apres-170-ans-d-existence-20261218",
+   "https://www.20minutes.fr/economie/4271044-20261218-paris-redressement-magasin-bhv-file-vers-liquidation-judiciaire-apres-170-ans-existence?at_medium=display&at_campaign=149",
+   "https://www.bfmtv.com/economie/video-le-bhv-se-dirige-vers-une-liquidation-judiciaire-660-salaries-licencies_VN-202612190076.html"
+  ],
+  "une": false,
+  "importance": "normale",
+  "importance_note": 3,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
+  "id": "un-militaire-americain-reconnu-coupable-de-fraude-pour-avoir",
+  "titre": "Un militaire américain reconnu coupable de fraude pour avoir parié sur la capture de Maduro",
+  "titre_presse": "Un militaire américain reconnu coupable de fraude pour avoir misé sur la chute de Nicolas Maduro, tout en étant impliqué dans sa capture",
+  "domaine": "International",
+  "domaine_slug": "international",
+  "date": "2026-12-19",
+  "resume": "Un soldat américain a été reconnu coupable de fraude pour avoir utilisé des informations privilégiées afin de parier sur la capture du président vénézuélien Nicolas Maduro. Il a ainsi gagné plus de 400 000 dollars sur la plateforme Polymarket.",
+  "source": "ABC Australie, BBC, BFM TV",
+  "liens": [
+   "https://www.dw.com/en/us-soldier-convicted-of-fraud-for-polymarket-bets-on-maduro-s-capture/a-80265434?maca=en-rss-en-all-1573-rdf",
+   "https://www.straitstimes.com/world/united-states/us-soldier-convicted-of-wire-fraud-in-case-involving-bets-on-maduros-ouster-in-venezuela",
+   "https://www.ft.com/content/3178036f-87d0-46f1-a764-baf274cf7a27?syn-25a6b1a6=1"
+  ],
+  "une": false,
+  "importance": "haute",
+  "importance_note": 2,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
+  "id": "manifestation-du-19-decembre-le-parcours-republique-nation-i",
+  "titre": "Le parcours de manifestation République-Nation interdit à Paris, 70 000 policiers mobilisés",
+  "titre_presse": "Manifestation du 19 décembre : le parcours République-Nation interdit à Paris ; 70 000 policiers et gendarmes mobilisés dans tout le pays",
+  "domaine": "Politique",
+  "domaine_slug": "politique-institutions",
+  "date": "2026-12-19",
+  "resume": "La justice a confirmé l'interdiction du défilé entre République et Nation à Paris pour la manifestation du 19 décembre. Les autorités redoutent des tensions et mobilisent 70 000 policiers et gendarmes dans tout le pays.",
+  "source": "BFM TV, France 24, France Info",
+  "liens": [
+   "https://www.lemonde.fr/societe/article/2026/12/18/manifestations-du-19-decembre-la-justice-confirme-l-interdiction-du-defile-entre-republique-et-nation-a-paris_6822887_3224.html"
+  ],
+  "une": false,
+  "importance": "haute",
+  "importance_note": 4,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
   "id": "us-to-deport-4-400-somali-refugees-rubio-cites-terror-fraud-",
   "titre": "Les États-Unis vont expulser 4 400 réfugiés somaliens, invoquant terrorisme et fraude",
   "titre_presse": "US to deport 4,400 Somali refugees; Rubio cites terror, fraud and failure to integrate",
@@ -111,15 +216,15 @@
  },
  {
   "id": "presidentielle-2027-la-candidature-de-david-lisnard-rebat-le",
-  "titre": "La candidature de David Lisnard rebat les cartes dans la fonction publique",
+  "titre": "David Lisnard candidat à la présidentielle 2027 : ses positions internationales jugées floues",
   "titre_presse": "Présidentielle 2027 : la candidature de David Lisnard rebat les cartes dans la fonction publique",
   "domaine": "Politique",
   "domaine_slug": "politique-institutions",
   "date": "2026-12-19",
-  "resume": "La candidature de David Lisnard à la présidentielle de 2027 rebat les cartes dans la fonction publique, selon les médias.",
+  "resume": "Le candidat de Nouvelle Energie David Lisnard présente des positions floues et changeantes sur les questions européennes et internationales. Une analyse électorale suggère qu'il pourrait devenir un concurrent pour d'autres candidats.",
   "source": "Challenges, LCP, Le Monde",
   "liens": [
-   "https://www.lemonde.fr/politique/article/2026/12/19/presidentielle-2027-la-candidature-de-david-lisnard-rebat-les-cartes-dans-la-fonction-publique_6823051_823448.html"
+   "https://www.lemonde.fr/politique/article/2026/12/19/presidentielle-2027-david-lisnard-une-vision-du-monde-a-geometrie-variable_6823150_823448.html"
   ],
   "une": false,
   "importance": "haute",
@@ -130,68 +235,24 @@
   "scenario_date": null
  },
  {
-  "id": "attentat-de-la-rue-copernic-le-canada-refuse-d-extrader-en-f",
-  "titre": "Le Canada refuse d'extrader Hassan Diab, condamné en France pour l'attentat de la rue Copernic",
-  "titre_presse": "Attentat de la rue Copernic : le Canada refuse d’extrader en France Hassan Diab, condamné à perpétuité en 2023 : « On a le coupable et on ne veut pas qu’il paie pour ses actes ? »",
+  "id": "la-france-va-t-elle-accepter-de-se-laisser-rabrouer-comme-un",
+  "titre": "Le Canada refuse d'extrader vers la France l'auteur de l'attentat de la rue Copernic",
+  "titre_presse": "« La France va-t-elle accepter de se laisser rabrouer comme une écolière ? » : le Canada refuse d’extrader vers la France le coupable de l’attentat de la rue de Copernic",
   "domaine": "International",
   "domaine_slug": "international",
   "date": "2026-12-19",
-  "resume": "Le Canada a refusé d'extrader Hassan Diab, condamné en France à la perpétuité pour l'attentat de la rue Copernic en 1980 qui avait fait quatre morts. Ce refus empêche l'exécution de la peine en France.",
-  "source": "Le Monde, Libération, RFI",
+  "resume": "Le Canada a refusé d'extrader vers la France Hassan Diab, condamné à perpétuité en 2023 pour l'attentat de la rue Copernic. L'explosion d'une bombe en 1980 avait fait quatre morts et plusieurs dizaines de blessés.",
+  "source": "Le Devoir, Le Monde, Libération",
   "liens": [
    "https://www.lemonde.fr/societe/article/2026/12/18/attentat-de-la-rue-copernic-le-canada-refuse-d-extrader-en-france-hassan-diab-condamne-a-perpetuite-en-2023-on-a-le-coupable-et-on-ne-veut-pas-qu-il-paie-pour-ses-actes_6822871_3224.html"
   ],
   "une": false,
-  "importance": "haute",
-  "importance_note": 4,
+  "importance": "normale",
+  "importance_note": 3,
   "scenario_existe": false,
   "scenario_url": null,
   "scenario_statut": "veille",
   "scenario_date": null
- },
- {
-  "id": "u-s-soldier-convicted-of-wire-fraud-over-polymarket-bets-on-",
-  "titre": "Un soldat américain reconnu coupable de fraude électronique pour des paris sur Polymarket concernant l'éviction de Maduro",
-  "titre_presse": "U.S. soldier convicted of wire fraud over Polymarket bets on Maduro’s ouster",
-  "domaine": "International",
-  "domaine_slug": "international",
-  "date": "2026-12-19",
-  "resume": "",
-  "source": "ABC Australie, BBC, Deutsche Welle",
-  "liens": [
-   "https://www.dw.com/en/us-soldier-convicted-of-fraud-over-polymarket-bets-on-maduro-s-capture/a-80265434?maca=en-rss-en-all-1573-rdf",
-   "https://www.straitstimes.com/world/united-states/us-soldier-convicted-of-wire-fraud-in-case-involving-bets-on-maduros-ouster-in-venezuela",
-   "https://www.ft.com/content/3178036f-87d0-46f1-a764-baf274cf7a27?syn-25a6b1a6=1"
-  ],
-  "une": false,
-  "importance": "haute",
-  "importance_note": 2,
-  "scenario_existe": false,
-  "scenario_url": null,
-  "scenario_statut": "veille",
-  "scenario_date": null
- },
- {
-  "id": "trump-says-meeting-with-north-korea-s-kim-jong-un-will-be-sc",
-  "titre": "Trump dit qu'une rencontre avec Kim Jong-un de Corée du Nord sera programmée l'année prochaine",
-  "titre_presse": "Trump says meeting with North Korea’s Kim Jong-un will be scheduled next year",
-  "domaine": "International",
-  "domaine_slug": "international",
-  "date": "2026-12-19",
-  "resume": "Le 18 décembre 2026, Donald Trump annonce lors d'une réunion avec le président sud-coréen Lee Jae Myung qu'il prévoit une rencontre avec Kim Jong-un en 2027.",
-  "source": "Channel NewsAsia, Hindustan Times, NDTV",
-  "liens": [
-   "https://www.scmp.com/news/world/united-states-canada/article/3378683/trump-says-meeting-north-koreas-kim-jong-un-will-be-scheduled-next-year",
-   "https://www.straitstimes.com/world/united-states/trump-says-a-meeting-with-north-korean-leader-will-be-scheduled-next-year",
-   "https://www.nytimes.com/2026/12/18/us/politics/trump-north-south-korea-nuclear-troops.html"
-  ],
-  "une": false,
-  "importance": "haute",
-  "importance_note": 4,
-  "scenario_existe": false,
-  "scenario_url": null,
-  "scenario_statut": "prevu",
-  "scenario_date": "2026-12-22"
  },
  {
   "id": "mudslide-in-peruvian-andes-causes-death-and-destruction",
@@ -210,49 +271,6 @@
   "une": false,
   "importance": "haute",
   "importance_note": 2,
-  "scenario_existe": false,
-  "scenario_url": null,
-  "scenario_statut": "veille",
-  "scenario_date": null
- },
- {
-  "id": "un-security-council-backs-phased-unifil-exit-from-lebanon",
-  "titre": "Le Conseil de sécurité de l'ONU approuve un retrait progressif de la FINUL du Liban",
-  "titre_presse": "UN Security Council backs phased UNIFIL exit from Lebanon",
-  "domaine": "International",
-  "domaine_slug": "international",
-  "date": "2026-12-18",
-  "resume": "Le Conseil de sécurité de l'ONU a adopté une résolution prévoyant le retrait des Casques bleus de la FINUL du Liban en 2027, après près de cinquante ans de présence. La résolution ne fixe pas de dispositif de sécurité précis pour l'après-retrait.",
-  "source": "Haaretz, Hindustan Times, RTE",
-  "liens": [
-   "https://www.straitstimes.com/world/middle-east/un-security-council-backs-phased-unifil-exit-from-lebanon",
-   "https://www.rte.ie/news/world/2026/1218/1603450-unifil-lebanon/",
-   "https://www.hindustantimes.com/world-news/us-news/un-security-council-backs-phased-unifil-exit-from-lebanon-101797620200741.html"
-  ],
-  "une": false,
-  "importance": "haute",
-  "importance_note": 4,
-  "scenario_existe": false,
-  "scenario_url": null,
-  "scenario_statut": "veille",
-  "scenario_date": null
- },
- {
-  "id": "cuba-sous-pression-americaine-un-recul-economique-pire-que-p",
-  "titre": "Cuba subit un recul économique pire que pendant le Covid sous la pression américaine",
-  "titre_presse": "Cuba : sous pression américaine, un recul économique pire que pendant le Covid",
-  "domaine": "International",
-  "domaine_slug": "international",
-  "date": "2026-12-19",
-  "resume": "Cuba connaît un recul économique plus grave que pendant la pandémie de Covid-19. Ce plongeon aggrave la crise sociale et énergétique que traverse le pays.",
-  "source": "Le Devoir, Nations unies, Ouest-France",
-  "liens": [
-   "https://www.ouest-france.fr/monde/cuba/sous-pression-americaine-et-en-pleine-crise-sociale-et-energetique-cuba-vit-un-recul-economique-pire-que-pendant-le-covid-9567b11a-fb2a-11f1-ac39-07ca3283b1bc?utm_source=fluxpublicactu&utm_medium=fluxrss&utm_campaign=banquedecontenu",
-   "https://www.ledevoir.com/monde/ameriques/1033739/cuba-cree-recul-economique-pire-pendant-covid-19"
-  ],
-  "une": false,
-  "importance": "haute",
-  "importance_note": 4,
   "scenario_existe": false,
   "scenario_url": null,
   "scenario_statut": "veille",
@@ -281,6 +299,27 @@
   "scenario_date": null
  },
  {
+  "id": "stage-de-hamza-la-douane-dans-les-cuisines-presidentielles-l",
+  "titre": "Stage d'Hamza « la Douane » à l'Élysée : l'institution confirme la rencontre avec Macron",
+  "titre_presse": "Stage de Hamza «la Douane» dans les cuisines présidentielles : l’Elysée confirme la rencontre avec Macron et calme le jeu",
+  "domaine": "Politique",
+  "domaine_slug": "politique-institutions",
+  "date": "2026-12-18",
+  "resume": "L'Élysée a confirmé qu'Hamza, connu pour avoir arrosé la foule pendant la canicule, effectuera un stage dans les cuisines présidentielles après avoir croisé Emmanuel Macron. La présidence assure que l'adolescent n'a bénéficié d'aucun passe-droit.",
+  "source": "20 Minutes, France Info, Le Monde",
+  "liens": [
+   "https://www.lemonde.fr/politique/article/2026/12/18/emmanuel-macron-a-t-il-promis-un-stage-a-hamza-la-douane-l-elysee-repond-a-la-polemique-et-assure-que-l-adolescent-connu-des-reseaux-sociaux-n-a-aucun-passe-droit_6822894_823448.html",
+   "https://www.liberation.fr/politique/stage-de-hamza-la-douane-dans-les-cuisines-presidentielles-lelysee-calme-le-jeu-20261218_G36V5Q7MOFAWRCGTTJSVY2G3HE/"
+  ],
+  "une": false,
+  "importance": "haute",
+  "importance_note": 1,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
   "id": "des-eleves-fran-ais-en-stage-sur-des-bases-israeliennes-le-m",
   "titre": "Des élèves français en stage sur des bases israéliennes ? Le ministre de l’Éducation nationale ouvre une enquête",
   "titre_presse": "Des élèves français en stage sur des bases israéliennes ? Le ministre de l’Éducation nationale ouvre une enquête",
@@ -296,28 +335,6 @@
   "une": false,
   "importance": "normale",
   "importance_note": 3,
-  "scenario_existe": false,
-  "scenario_url": null,
-  "scenario_statut": "veille",
-  "scenario_date": null
- },
- {
-  "id": "sir-ranulph-fiennes-wife-has-power-of-attorney-suspended-ove",
-  "titre": "La procuration de l'épouse de l'explorateur Sir Ranulph Fiennes suspendue pour inquiétudes sur son bien-être",
-  "titre_presse": "Sir Ranulph Fiennes' wife has power of attorney suspended over 'welfare concerns'",
-  "domaine": "International",
-  "domaine_slug": "international",
-  "date": "2026-12-19",
-  "resume": "Un tribunal britannique a suspendu la procuration de l'épouse de Sir Ranulph Fiennes, 82 ans, après des inquiétudes de proches sur son bien-être. La justice estime que ces préoccupations justifient une enquête approfondie.",
-  "source": "BBC, New York Times, Straits Times",
-  "liens": [
-   "https://www.bbc.co.uk/news/articles/cr4gngq496nyo?at_medium=RSS&at_campaign=rss",
-   "https://www.theguardian.com/uk-news/2026/dec/18/ranulph-fiennes-wife-power-of-attorney-suspended",
-   "https://www.nytimes.com/2026/12/18/world/europe/ranulph-fiennes-uk.html"
-  ],
-  "une": false,
-  "importance": "normale",
-  "importance_note": 1,
   "scenario_existe": false,
   "scenario_url": null,
   "scenario_statut": "veille",
@@ -342,65 +359,44 @@
   "importance_note": 4,
   "scenario_existe": false,
   "scenario_url": null,
+  "scenario_statut": "prevu",
+  "scenario_date": "2026-12-22"
+ },
+ {
+  "id": "l-independante-et-indomptable-actrice-genevieve-bujold-a-ren",
+  "titre": "L'actrice Geneviève Bujold, nommée aux Oscars, est morte à 84 ans",
+  "titre_presse": "L’indépendante et indomptable actrice Geneviève Bujold a rendu l’âme",
+  "domaine": "Culture",
+  "domaine_slug": "culture-divertissement",
+  "date": "2026-12-18",
+  "resume": "Geneviève Bujold, actrice québécoise nommée aux Oscars pour 'Anne des mille jours', est décédée à 84 ans. Elle laisse une carrière internationale marquée par des rôles dans 'Dead Ringers', 'Coma' et 'Earthquake'.",
+  "source": "Gizmodo, Le Devoir, Radio-Canada",
+  "liens": [
+   "https://www.rollingstone.com/tv-movies/tv-movie-news/genevieve-bujold-dead-ringers-actress-dead-obituary-1235679715/",
+   "https://gizmodo.com/genevieve-bujold-star-of-david-cronenbergs-dead-ringers-has-died-2000854372",
+   "https://www.ledevoir.com/culture/cinema/1033601/mort-genevieve-bujold-actrice-quebecoise"
+  ],
+  "une": false,
+  "importance": "normale",
+  "importance_note": 2,
+  "scenario_existe": false,
+  "scenario_url": null,
   "scenario_statut": "veille",
   "scenario_date": null
  },
  {
   "id": "le-president-algerien-relance-la-france-sur-l-indemnisation-",
-  "titre": "Le président algérien relance la France sur l’indemnisation des victimes des essais nucléaires",
-  "titre_presse": "Le président algérien relance la France sur l’indemnisation des victimes des essais nucléaires",
+  "titre": "Le président algérien relance la France sur l'indemnisation des victimes des essais nucléaires",
+  "titre_presse": "Le président algérien relance la France sur l'indemnisation des victimes des essais nucléaires",
   "domaine": "International",
   "domaine_slug": "international",
   "date": "2026-12-18",
-  "resume": "La France « doit payer, qu’elle le veuille ou non, et nettoyer » les sites contaminés, a déclaré Abdelmadjid Tebboune, mercredi, alors que le gouvernement français a saisi le Conseil constitutionnel après l’adoption…",
+  "resume": "Le président algérien Abdelmadjid Tebboune a déclaré que la France « doit payer » des indemnisations pour les essais nucléaires menés dans le Sahara dans les années 1960. Il exige également le nettoyage des sites contaminés.",
   "source": "France Info, Jeune Afrique, Le Monde",
   "liens": [
    "https://www.lemonde.fr/afrique/article/2026/12/17/le-president-algerien-relance-la-france-sur-l-indemnisation-des-victimes-des-essais-nucleaires_6822391_3212.html",
    "https://www.franceinfo.fr/monde/afrique/algerie/le-president-algerien-relance-la-france-sur-l-indemnisation-des-victimes-des-essais-nucleaires_8335791.html#xtor=RSS-3-%5Bmonde%5D",
    "https://www.franceinfo.fr/monde/afrique/algerie/le-president-algerien-abdelmadjid-tebboune-relance-la-france-sur-l-indemnisation-des-victimes-des-essais-nucleaires-dans-le-sahara_8334852.html#xtor=RSS-3-%5Bmonde%5D"
-  ],
-  "une": false,
-  "importance": "haute",
-  "importance_note": 3,
-  "scenario_existe": false,
-  "scenario_url": null,
-  "scenario_statut": "veille",
-  "scenario_date": null
- },
- {
-  "id": "affaire-crepol-la-circonstance-aggravante-de-racisme-contre-",
-  "titre": "La justice retient la circonstance aggravante de racisme dans l'affaire Crépol",
-  "titre_presse": "Affaire Crépol : la circonstance aggravante de racisme contre «la race blanche et la nation française» retenue par la justice",
-  "domaine": "Politique",
-  "domaine_slug": "politique-institutions",
-  "date": "2026-12-18",
-  "resume": "La justice a validé la circonstance aggravante de discrimination envers « la race blanche et la nation française » pour les onze accusés du meurtre de Thomas Perotto. Cette décision, qui va à l'encontre du parquet, expose les accusés à la perpétuité.",
-  "source": "20 Minutes, BFM TV, France Info",
-  "liens": [
-   "https://www.lemonde.fr/societe/article/2026/12/18/meurtre-de-thomas-perotto-a-crepol-la-justice-confirme-que-la-circonstance-aggravante-de-racisme-est-retenue-contre-les-onze-accuses_6822812_3224.html",
-   "https://www.liberation.fr/societe/police-justice/meurtre-de-thomas-perotto-a-crepol-la-circonstance-aggravante-de-racisme-contre-la-race-blanche-et-la-nation-francaise-retenue-par-la-justice-20261218_36IUROV7RBBW7GXLPA3V77KALI/",
-   "https://www.franceinfo.fr/faits-divers/meurtre-de-thomas-a-crepol/meurtre-de-thomas-a-crepol-c-est-une-satisfaction-reagit-l-avocat-de-parties-civiles-alors-que-la-justice-a-valide-la-circonstance-aggravante-de-racisme-anti-blancs_8335695.html#xtor=RSS-3-[lestitres]"
-  ],
-  "une": false,
-  "importance": "haute",
-  "importance_note": 4,
-  "scenario_existe": false,
-  "scenario_url": null,
-  "scenario_statut": "veille",
-  "scenario_date": null
- },
- {
-  "id": "ukraine-le-pont-de-crimee-de-nouveau-frappe-par-l-armee-ukra",
-  "titre": "Ukraine : le pont de Crimée de nouveau frappé par l'armée ukrainienne",
-  "titre_presse": "Ukraine : le pont de Crimée de nouveau frappé par l'armée ukrainienne",
-  "domaine": "International",
-  "domaine_slug": "international",
-  "date": "2026-12-18",
-  "resume": "L'armée ukrainienne a de nouveau frappé le pont de Crimée. Les services ferroviaires ont été temporairement suspendus, mais l'étendue des dégâts reste inconnue.",
-  "source": "BBC, Euractiv, Euronews",
-  "liens": [
-   "https://www.euronews.com/2026/12/18/three-killed-in-ukrainian-strike-on-occupied-territory-as-explosions-heard-near-crimean-br",
-   "https://www.bbc.co.uk/news/articles/cvglrr7804rro?at_medium=RSS&at_campaign=rss"
   ],
   "une": false,
   "importance": "normale",
@@ -434,12 +430,12 @@
  },
  {
   "id": "des-cars-vers-l-espagne-pour-lutter-contre-la-vie-chere",
-  "titre": "Des cars vers l'Espagne pour lutter contre la vie chère : des Français parcourent dix heures pour faire leurs courses",
+  "titre": "Des cars vers l'Espagne pour lutter contre la vie chère",
   "titre_presse": "Des cars vers l'Espagne pour lutter contre la vie chère",
   "domaine": "Économie",
   "domaine_slug": "economie-entreprises",
   "date": "2026-12-18",
-  "resume": "De plus en plus de Français font dix heures de car pour aller faire leurs courses dans les supermarchés espagnols, aux prix très attractifs. Ce phénomène illustre les difficultés liées à la vie chère en France.",
+  "resume": "Pour faire face à la vie chère, des Français parcourent dix heures en car pour faire leurs courses dans des supermarchés espagnols aux prix attractifs.",
   "source": "France Info, Vie-publique",
   "liens": [
    "https://www.franceinfo.fr/economie/des-cars-vers-l-espagne-pour-lutter-contre-la-vie-chere_8335536.html#xtor=RSS-3-%5Bmonde%5D",
@@ -448,27 +444,6 @@
   "une": false,
   "importance": "normale",
   "importance_note": 1,
-  "scenario_existe": false,
-  "scenario_url": null,
-  "scenario_statut": "veille",
-  "scenario_date": null
- },
- {
-  "id": "au-bangladesh-l-ombre-grandissante-de-sheikh-hasina-dirigean",
-  "titre": "Sheikh Hasina, ex-dirigeante du Bangladesh condamnée à mort, menace de déstabiliser le pays",
-  "titre_presse": "Au Bangladesh, l’ombre grandissante de Sheikh Hasina, dirigeante déchue : «Elle continue de semer le chaos»",
-  "domaine": "International",
-  "domaine_slug": "international",
-  "date": "2026-12-18",
-  "resume": "L'ancienne première ministre du Bangladesh, condamnée à mort pour crimes contre l'humanité, a annoncé son retour depuis l'Inde où elle est exilée. Cette annonce attise les tensions dans un pays déjà en pleine crise politique.",
-  "source": "Le Monde, Libération",
-  "liens": [
-   "https://www.lemonde.fr/idees/article/2026/12/17/comment-sheikh-hasina-ex-dirigeante-honnie-menace-de-destabiliser-le-bangladesh_6822519_3232.html",
-   "https://www.liberation.fr/international/asie-pacifique/au-bangladesh-lombre-grandissante-de-sheikh-hasina-dirigeante-dechue-elle-continue-de-semer-le-chaos-20261218_C62RPG57ZZH4VFA4V42OB5Q7OI/"
-  ],
-  "une": false,
-  "importance": "haute",
-  "importance_note": 4,
   "scenario_existe": false,
   "scenario_url": null,
   "scenario_statut": "veille",
@@ -520,13 +495,13 @@
  },
  {
   "id": "tiktok-la-presse-europeenne-reagit-a-l-amende-record-inflige",
-  "titre": "TikTok : la presse européenne réagit à l'amende record infligée par la Commission européenne",
+  "titre": "L'UE inflige une amende record de près de 2 milliards d'euros à TikTok",
   "titre_presse": "TikTok : la presse européenne réagit à l'amende record infligée par la Commission européenne",
   "domaine": "Économie",
   "domaine_slug": "economie-entreprises",
   "date": "2026-12-18",
-  "resume": "Dans une sanction publiée jeudi, l’exécutif communautaire reproche au réseau social chinois l’impact néfaste de son modèle sur « le bien-être physique et mental des utilisateurs, en particulier des mineurs et des…",
-  "source": "Challenges, Euractiv France, France Info",
+  "resume": "La Commission européenne a infligé une amende de près de 2 milliards d'euros à TikTok pour la conception addictive de sa plateforme. Bruxelles reproche au réseau social d'avoir nui au bien-être des utilisateurs, notamment des mineurs.",
+  "source": "Challenges, Euractiv France, France 24",
   "liens": [
    "https://www.lemonde.fr/pixels/article/2026/12/17/la-commission-europeenne-inflige-a-tiktok-une-amende-record-de-1-91-milliard-d-euros_6822530_4408996.html",
    "https://www.liberation.fr/economie/economie-numerique/tiktok-lue-inflige-une-amende-d19-milliard-deuros-a-la-plateforme-pour-atteinte-au-bien-etre-des-utilisateurs-20261217_C3MDQWU4JFHXDJRSIU7ZGFJN3Y/",
@@ -569,7 +544,7 @@
   "domaine": "Politique",
   "domaine_slug": "politique-institutions",
   "date": "2026-12-18",
-  "resume": "Une nouvelle loi améliore les moyens d'action de l'Agence de gestion et de recouvrement des avoirs saisis et confisqués. Elle prévoit notamment la destruction ou revente anticipée des biens saisis et un meilleur remboursement des victimes d'escroqueries.",
+  "resume": "Les experts remettent en question la règle historique des 19 °C. De nouvelles études révèlent qu’une approche plus nuancée du chauffage domestique permettrait d’optimiser à la fois le confort et les économies d’énergie.",
   "source": "Presse-Citron, Vie-publique",
   "liens": [
    "https://www.vie-publique.fr/loi/301655-moyens-daction-de-lagrasc-et-expert-judiciaire-loi-du-16-decembre-2026?egn-publisher=dila_vp&egn-name=informer_rss_lois"
@@ -589,7 +564,7 @@
   "domaine": "Politique",
   "domaine_slug": "politique-institutions",
   "date": "2026-12-18",
-  "resume": "La loi du 11 décembre 2026 inscrit le Plan national d'adaptation au changement climatique dans le code de l'environnement. Elle remplace le principe de reconstruction à l'identique après une catastrophe naturelle par une nouvelle approche.",
+  "resume": "La loi consacre notamment le Plan national d'adaptation au changement climatique (PNACC) dans le code de l'environnement.",
   "source": "Phys.org, Vie-publique",
   "liens": [
    "https://www.vie-publique.fr/loi/302753-politique-dadaptation-au-changement-climatique-loi-du-11-decembre-2026?egn-publisher=dila_vp&egn-name=informer_rss_lois"
@@ -604,17 +579,17 @@
  },
  {
   "id": "nepal-minister-to-visit-syria-israel-amid-protests-over-idf-",
-  "titre": "Le Népal envoie son ministre en Syrie et Israël après la mort de ses Casques bleus",
+  "titre": "Le Népal envoie son ministre en Syrie et en Israël après la mort de quatre Casques bleus",
   "titre_presse": "Nepal minister to visit Syria, Israel amid protests over IDF killing of peacekeepers",
   "domaine": "International",
   "domaine_slug": "international",
   "date": "2026-12-18",
-  "resume": "Le ministre népalais des Affaires étrangères se rend en Israël et en Syrie après qu'une frappe israélienne a tué quatre Casques bleus népalais dans le Golan. Israël a ordonné une enquête et exprimé ses regrets pour ce tir qualifié d'involontaire.",
+  "resume": "Le ministre népalais des Affaires étrangères se rendra en Israël et en Syrie après qu'une frappe israélienne a tué quatre Casques bleus népalais. Israël a exprimé ses regrets et ordonné une enquête sur cet incident.",
   "source": "Haaretz, Nations unies, New York Times",
   "liens": [
    "https://www.nytimes.com/2026/12/17/world/asia/nepal-peacekeepers-killed-israel-syria.html",
-   "https://www.thehindu.com/news/international/nepalis-protest-at-israeli-embassy-against-strike-that-killed-peacekeepers/article71830081.ece",
-   "https://news.un.org/feed/view/en/story/2026/12/1169017"
+   "https://www.thehindu.com/news/international/nepal-foreign-minister-to-visit-syria-israel-after-four-peacekeepers-killed-in-strike/article71830257.ece",
+   "https://www.thehindu.com/news/international/nepalis-protest-at-israeli-embassy-against-strike-that-killed-peacekeepers/article71830081.ece"
   ],
   "une": false,
   "importance": "normale",
@@ -626,12 +601,12 @@
  },
  {
   "id": "colonies-en-cisjordanie-l-autorisation-d-israel-pour-3-000-n",
-  "titre": "Israël autorise 3 000 logements en Cisjordanie, la France s'inquiète",
+  "titre": "Israël autorise 3 000 logements en Cisjordanie, la France juge le signal « préoccupant »",
   "titre_presse": "Colonies en Cisjordanie : l’autorisation d’Israël pour 3 000 nouveaux logements jugé « préoccupant » par le Quai d’Orsay",
   "domaine": "International",
   "domaine_slug": "international",
   "date": "2026-12-18",
-  "resume": "Le gouvernement israélien a validé la construction de 3 000 logements dans des colonies en Cisjordanie occupée. La France juge ce signal « préoccupant » alors que le nouveau gouvernement israélien promettait d'agir contre les violences de colons.",
+  "resume": "Le gouvernement israélien a validé la construction de 3 000 logements dans des colonies en Cisjordanie occupée. La France a qualifié cette décision de signal préoccupant et attend un changement de cap.",
   "source": "France 24, France Info, Le Monde",
   "liens": [
    "https://www.lemonde.fr/international/article/2026/12/17/colonies-en-cisjordanie-le-feu-vert-d-israel-pour-3-000-nouveaux-logements-juge-preoccupant-par-le-quai-d-orsay_6822562_3210.html",

@@ -4,19 +4,22 @@
  "sources": {
   "configurees": 246,
   "en_panne": [
-   "Les Jours",
-   "RTS (Suisse)"
+   "ESPN",
+   "Google News — divertissement",
+   "Google News — science",
+   "Google News — sport",
+   "Les Jours"
   ],
-  "articles_lus": 5367
+  "articles_lus": 5232
  },
  "prochains_sujets": [
   {
    "date": "2026-12-19",
    "jour": "samedi",
    "section": "economie",
-   "titre": "L'accord UE-Inde peut-il redessiner le commerce mondial face aux droits de douane américains ?",
+   "titre": "L'amende record de TikTok va-t-elle changer la régulation des réseaux sociaux ?",
    "origine": "flux",
-   "force": 92,
+   "force": 85,
    "repli": false
   },
   {
@@ -31,19 +34,19 @@
   {
    "date": "2026-12-21",
    "jour": "lundi",
-   "section": "economie",
-   "titre": "L'amende record de TikTok va-t-elle changer la régulation des réseaux sociaux ?",
+   "section": "geopolitique",
+   "titre": "Trump annonce une rencontre avec Kim Jong-un en 2027 : la Corée du Nord va-t-elle négocier ou durcir sa position ?",
    "origine": "flux",
-   "force": 69,
+   "force": 64,
    "repli": false
   },
   {
    "date": "2026-12-22",
    "jour": "mardi",
    "section": "geopolitique",
-   "titre": "Trump annonce une rencontre avec Kim Jong-un en 2027 : la Corée du Nord va-t-elle négocier ou durcir sa position ?",
+   "titre": "Japon révise sa politique de défense : la Corée du Sud peut-elle obtenir un alignement sur la constitution pacifiste ?",
    "origine": "flux",
-   "force": 56,
+   "force": 54,
    "repli": false
   },
   {
@@ -76,12 +79,13 @@
  ],
  "fusions_du_modele": [
   [
-   "Après l’échec de son veto sur l’affaire Epstein, Trump face à son impuissance",
-   "Epstein files fight enters a new phase after Trump's veto defeat"
+   "Luigi Mangione jailed for more than 35 years for killing health insurance CEO",
+   "Luigi Mangione condamné à 35 ans de prison pour avoir planifié le meurtre d'un patron d'assurance"
   ],
   [
-   "Luigi Mangione Sentenced To 35 Years In Jail For Killing Health Insurance CEO",
-   "Luigi Mangione condamné à 35 ans de prison pour avoir planifié le meurtre d'un patron d'assurance"
+   "U.S. soldier convicted of wire fraud over Polymarket bets on Maduro’s ouster",
+   "US soldier who bet over $400k on Maduro's capture found guilty of wire fraud",
+   "Un militaire américain reconnu coupable de fraude pour avoir misé sur la chute de Nicolas Maduro, tout en étant impliqué dans sa capture"
   ],
   [
    "Sara Duterte Impeached, Barred From Running in the Philippines’ 2028 Election",
@@ -90,16 +94,20 @@
   [
    "UK PM details plan to reduce House of Lords by ‘at least half’",
    "Révolution constitutionnelle au Royaume-Uni : Andy Burnham veut abolir la Chambre des lords",
-   "Burnham’s Plan to Abolish the House of Lords Has Run Into a Problem: King Charles",
+   "Burnham says no royal rift with King Charles over plan to abolish UK House of Lords",
    "U.K.’s Burnham seeks to replace 700-year-old House of Lords with elected senate"
   ],
   [
    "Ukraine hits Crimea bridge to Russia with fresh strike",
-   "Ukraine : le pont de Crimée de nouveau frappé par l'armée ukrainienne"
+   "Guerre en Ukraine : le pont de Crimée de nouveau frappé par Kiev"
   ],
   [
-   "U.S. soldier convicted of wire fraud over Polymarket bets on Maduro’s ouster",
-   "Soldier Who Bet on Maduro Is Guilty of Wire Fraud, but Acquitted of Most Charges"
+   "Affaire Epstein : le Congrès inflige un camouflet à Donald Trump en surmontant son veto",
+   "Epstein files fight enters a new phase after Trump's veto defeat"
+  ],
+  [
+   "TikTok : la presse européenne réagit à l'amende record infligée par la Commission européenne",
+   "L'UE inflige une amende de deux milliards à TikTok pour avoir nui au bien-être de ses utilisateurs"
   ],
   [
    "UN Security Council agrees on temporary caretaker after failure to pick new secretary-general",
@@ -108,8 +116,121 @@
  ],
  "candidats": [
   {
-   "id": "succession-d-antonio-guterres-a-l-onu-une-alarmante-impasse",
+   "id": "revolution-constitutionnelle-au-royaume-uni-andy-burnham-veu",
    "rang": 1,
+   "titre_brut": "Révolution constitutionnelle au Royaume-Uni : Andy Burnham veut abolir la Chambre des lords",
+   "score": {
+    "couverture": 40.0,
+    "diversite": 10.0,
+    "profondeur": 20,
+    "fraicheur": 15,
+    "nouveaute": 15,
+    "total": 100.0
+   },
+   "theme": null,
+   "saturation_theme": {
+    "theme": null,
+    "editions_14j": 0
+   },
+   "registres_probables": [
+    "geopolitique",
+    "economie",
+    "sciences"
+   ],
+   "medias": [
+    "ABC Australie",
+    "BBC",
+    "Dawn",
+    "Deutsche Welle",
+    "Eurotopics",
+    "France 24",
+    "Le Figaro",
+    "Le Monde",
+    "New York Times",
+    "RTE",
+    "South China Morning Post",
+    "The Globe and Mail",
+    "The Guardian",
+    "The Hindu",
+    "Wall Street Journal",
+    "Washington Post"
+   ],
+   "pays": [
+    "AU",
+    "CA",
+    "DE",
+    "EU",
+    "FR",
+    "GB",
+    "HK",
+    "IE",
+    "IN",
+    "PK",
+    "US"
+   ],
+   "familles": [
+    "actu",
+    "fond"
+   ],
+   "date_la_plus_recente": "2026-12-19T04:37:52+00:00",
+   "articles": [
+    {
+     "source": "BBC — économie",
+     "titre": "House of Lords to be scrapped in Burnham's 10-year plan as Palace seeks assurances on details",
+     "lien": "https://www.bbc.co.uk/news/articles/c50mddrpy3j4o?at_medium=RSS&at_campaign=rss",
+     "resume": "The PM says he is confident he can address concerns raised by Buckingham Palace about plans to replace the Lords with an indirectly elected senate.",
+     "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/5cc2/live/d69890a0-fa26-11f1-857b-116d6e26972c.jpg"
+    },
+    {
+     "source": "The Guardian — environnement",
+     "titre": "Ben Jennings on Andy Burnham’s 10-year plan – cartoon",
+     "lien": "https://www.theguardian.com/commentisfree/picture/2026/dec/17/ben-jennings-andy-burnham-10-year-plan-cartoon",
+     "resume": "Continue reading...",
+     "image": "https://i.guim.co.uk/img/media/ec54a07e08b603d906518c180d32fa4f63c7a601/0_0_5000_4000/master/5000.jpg?width=140&quality=85&auto=format&fit=max&s=c2587a231cad8ce84f0675538c8b6e97"
+    },
+    {
+     "source": "The Hindu — international",
+     "titre": "U.K. PM Burnham details plan to reduce House of Lords by 'at least half'",
+     "lien": "https://www.thehindu.com/news/international/uk-pm-burnham-details-plan-to-reduce-house-of-lords-by-at-least-half/article71831893.ece",
+     "resume": "The proposed reform, which could set up a lengthy battle in Parliament, triggered a rare intervention from Buckingham Palace",
+     "image": "https://th-i.thgim.com/public/incoming/kt88vo/article71831931.ece/alternates/LANDSCAPE_1200/2026-12-13T000008Z_209685285_RC2M5PADK3BV_RTRMADP_3_G20-SUMMIT-BRITAIN.JPG"
+    }
+   ],
+   "dossier": {
+    "contexte": "Le 17 décembre 2026, le Premier ministre britannique Andy Burnham a présenté un « plan à dix ans » pour « redresser la Grande-Bretagne », incluant la suppression de la Chambre des lords, la construction de logements sociaux, et des investissements publics massifs dans l'IA et l'environnement. Il ne s'est pas prononcé sur la future relation avec l'UE. Le plan doit être débattu au Parlement.",
+    "doublon_de": null,
+    "accroche": "Le Royaume-Uni peut-il abolir la Chambre des lords d'ici 2030 ?",
+    "scenarios": {
+     "favorable": "Le Parlement adopte le plan dans son intégralité d'ici 2028, la Chambre des lords est abolie et remplacée par une chambre élue, et les investissements publics sont lancés.",
+     "stable": "Le plan est adopté partiellement : la Chambre des lords est réformée mais pas abolie, et les investissements sont réduits, maintenant l'essentiel du système actuel.",
+     "degrade": "Le plan est rejeté ou considérablement vidé de sa substance, Burnham perd sa majorité, et le Royaume-Uni reste sans réforme constitutionnelle majeure."
+    },
+    "registre": "geopolitique",
+    "horizon": "moyen",
+    "rationnel": "La question : Le plan décennal d'Andy Burnham pour abolir la Chambre des lords et investir massivement sera-t-il adopté par le Parlement britannique d'ici 2028 ? L'issue est ouverte car le Premier ministre a présenté un projet de réforme constitutionnelle radicale, mais il doit obtenir une majorité parlementaire et faire face à l'opposition des Lords eux-mêmes et d'une partie de son camp. L'enjeu pour un lecteur français est de savoir si le Royaume-Uni, allié clé, va connaître une transformation institutionnelle majeure qui pourrait influencer les équilibres politiques en Europe.",
+    "importance": 4,
+    "motif_ecart": "",
+    "a_verifier": "Date exacte du débat parlementaire ; texte législatif déposé ; réactions des partis d'opposition et des Lords.",
+    "note_enjeu": 4,
+    "mots_cles": [
+     "Andy Burnham",
+     "Chambre des lords",
+     "abolition",
+     "plan décennal",
+     "Royaume-Uni",
+     "réforme constitutionnelle",
+     "logements sociaux"
+    ],
+    "retenu": true,
+    "question": "Le plan décennal d'Andy Burnham pour abolir la Chambre des lords et investir massivement sera-t-il adopté par le Parlement britannique d'ici 2028 ?"
+   },
+   "decision": "écarté",
+   "motif": "porte 4 : doublon de « Le Royaume-Uni peut-il abolir la Chambre des lords avant 2030 ? »",
+   "domaine": "geopolitique"
+  },
+  {
+   "id": "succession-d-antonio-guterres-a-l-onu-une-alarmante-impasse",
+   "rang": 2,
    "titre_brut": "Succession d’Antonio Guterres à l’ONU : une alarmante impasse",
    "score": {
     "couverture": 40.0,
@@ -126,8 +247,8 @@
    },
    "registres_probables": [
     "geopolitique",
-    "france",
-    "economie"
+    "economie",
+    "france"
    ],
    "medias": [
     "Al Jazeera",
@@ -203,122 +324,9 @@
    "domaine": "geopolitique"
   },
   {
-   "id": "revolution-constitutionnelle-au-royaume-uni-andy-burnham-veu",
-   "rang": 2,
-   "titre_brut": "Révolution constitutionnelle au Royaume-Uni : Andy Burnham veut abolir la Chambre des lords",
-   "score": {
-    "couverture": 40.0,
-    "diversite": 10.0,
-    "profondeur": 20,
-    "fraicheur": 15,
-    "nouveaute": 15,
-    "total": 100.0
-   },
-   "theme": null,
-   "saturation_theme": {
-    "theme": null,
-    "editions_14j": 0
-   },
-   "registres_probables": [
-    "geopolitique",
-    "economie",
-    "sciences"
-   ],
-   "medias": [
-    "Al Jazeera",
-    "BBC",
-    "Dawn",
-    "Deutsche Welle",
-    "Eurotopics",
-    "France 24",
-    "Le Figaro",
-    "Le Monde",
-    "NDTV",
-    "New York Times",
-    "RTE",
-    "South China Morning Post",
-    "The Globe and Mail",
-    "The Guardian",
-    "The Hindu",
-    "Wall Street Journal",
-    "Washington Post"
-   ],
-   "pays": [
-    "CA",
-    "DE",
-    "EU",
-    "FR",
-    "GB",
-    "HK",
-    "IE",
-    "IN",
-    "PK",
-    "QA",
-    "US"
-   ],
-   "familles": [
-    "actu",
-    "fond"
-   ],
-   "date_la_plus_recente": "2026-12-19T07:49:48+05:00",
-   "articles": [
-    {
-     "source": "BBC — économie",
-     "titre": "House of Lords to be scrapped in Burnham's 10-year plan as Palace seeks assurances on details",
-     "lien": "https://www.bbc.co.uk/news/articles/c50mddrpy3j4o?at_medium=RSS&at_campaign=rss",
-     "resume": "The PM says he is confident he can address concerns raised by Buckingham Palace about plans to replace the Lords with an indirectly elected senate.",
-     "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/5cc2/live/d69890a0-fa26-11f1-857b-116d6e26972c.jpg"
-    },
-    {
-     "source": "The Guardian — environnement",
-     "titre": "Ben Jennings on Andy Burnham’s 10-year plan – cartoon",
-     "lien": "https://www.theguardian.com/commentisfree/picture/2026/dec/17/ben-jennings-andy-burnham-10-year-plan-cartoon",
-     "resume": "Continue reading...",
-     "image": "https://i.guim.co.uk/img/media/ec54a07e08b603d906518c180d32fa4f63c7a601/0_0_5000_4000/master/5000.jpg?width=140&quality=85&auto=format&fit=max&s=c2587a231cad8ce84f0675538c8b6e97"
-    },
-    {
-     "source": "Al Jazeera",
-     "titre": "How tricky will it be to scrap the House of Lords?",
-     "lien": "https://www.aljazeera.com/video/inside-story/2026/12/18/how-tricky-will-it-be-to-scrap-the-house-of-lords?traffic_source=rss",
-     "resume": "UK PM Andy Burnham's surprise announcement raises rare royal reaction to political question."
-    }
-   ],
-   "dossier": {
-    "contexte": "Le 17 décembre 2026, le Premier ministre britannique Andy Burnham a présenté un « plan à dix ans » pour « redresser la Grande-Bretagne », incluant la suppression de la Chambre des lords, la construction de logements sociaux, et des investissements publics massifs dans l'IA et l'environnement. Il ne s'est pas prononcé sur la future relation avec l'UE. Le plan doit être débattu au Parlement.",
-    "doublon_de": null,
-    "accroche": "Le Royaume-Uni peut-il abolir la Chambre des lords d'ici 2030 ?",
-    "scenarios": {
-     "favorable": "Le Parlement adopte le plan dans son intégralité d'ici 2028, la Chambre des lords est abolie et remplacée par une chambre élue, et les investissements publics sont lancés.",
-     "stable": "Le plan est adopté partiellement : la Chambre des lords est réformée mais pas abolie, et les investissements sont réduits, maintenant l'essentiel du système actuel.",
-     "degrade": "Le plan est rejeté ou considérablement vidé de sa substance, Burnham perd sa majorité, et le Royaume-Uni reste sans réforme constitutionnelle majeure."
-    },
-    "registre": "geopolitique",
-    "horizon": "moyen",
-    "rationnel": "La question : Le plan décennal d'Andy Burnham pour abolir la Chambre des lords et investir massivement sera-t-il adopté par le Parlement britannique d'ici 2028 ? L'issue est ouverte car le Premier ministre a présenté un projet de réforme constitutionnelle radicale, mais il doit obtenir une majorité parlementaire et faire face à l'opposition des Lords eux-mêmes et d'une partie de son camp. L'enjeu pour un lecteur français est de savoir si le Royaume-Uni, allié clé, va connaître une transformation institutionnelle majeure qui pourrait influencer les équilibres politiques en Europe.",
-    "importance": 4,
-    "motif_ecart": "",
-    "a_verifier": "Date exacte du débat parlementaire ; texte législatif déposé ; réactions des partis d'opposition et des Lords.",
-    "note_enjeu": 4,
-    "mots_cles": [
-     "Andy Burnham",
-     "Chambre des lords",
-     "abolition",
-     "plan décennal",
-     "Royaume-Uni",
-     "réforme constitutionnelle",
-     "logements sociaux"
-    ],
-    "retenu": true,
-    "question": "Le plan décennal d'Andy Burnham pour abolir la Chambre des lords et investir massivement sera-t-il adopté par le Parlement britannique d'ici 2028 ?"
-   },
-   "decision": "écarté",
-   "motif": "porte 4 : doublon de « Le Royaume-Uni peut-il abolir la Chambre des lords avant 2030 ? »",
-   "domaine": "geopolitique"
-  },
-  {
-   "id": "apres-l-echec-de-son-veto-sur-l-affaire-epstein-trump-face-a",
+   "id": "affaire-epstein-le-congres-inflige-un-camouflet-a-donald-tru",
    "rang": 3,
-   "titre_brut": "Après l’échec de son veto sur l’affaire Epstein, Trump face à son impuissance",
+   "titre_brut": "Affaire Epstein : le Congrès inflige un camouflet à Donald Trump en surmontant son veto",
    "score": {
     "couverture": 40.0,
     "diversite": 10.0,
@@ -338,7 +346,6 @@
    ],
    "medias": [
     "Axios",
-    "BFM TV",
     "Daily Maverick",
     "Deutsche Welle",
     "Euronews",
@@ -347,16 +354,17 @@
     "Hindustan Times",
     "Japan Times",
     "L'Express",
-    "Le Devoir",
     "Le Figaro",
     "Le Monde",
     "Libération",
     "RTE",
+    "RTS",
     "Radio-Canada",
     "The Globe and Mail"
    ],
    "pays": [
     "CA",
+    "CH",
     "DE",
     "EU",
     "FR",
@@ -394,33 +402,32 @@
     }
    ],
    "dossier": {
-    "accroche": "Affaire Epstein : le Congrès contourne le veto de Trump. Quelles conséquences pour l'ancien président ?",
-    "horizon": "court",
-    "scenarios": {
-     "favorable": "Les documents sont publiés rapidement, révélant des liens compromettants pour Trump et d'autres personnalités, ce qui affaiblit sa position politique et judiciaire.",
-     "stable": "La publication est partielle et étalée sur plusieurs mois, sans révélation majeure, et l'affaire reste un enjeu politique sans conséquence immédiate.",
-     "degrade": "Le département de la Justice retarde ou bloque la publication par des recours, et la loi reste largement inappliquée, renforçant l'impunité perçue de Trump."
-    },
-    "contexte": "Le 17 décembre 2026, le Congrès américain a annulé le veto de Donald Trump sur une loi exigeant la publication de documents liés à l'affaire Epstein. Le vote a été quasi unanime au Sénat et à la Chambre. Trump avait opposé son veto le 16 décembre. La future majorité démocrate promet de redoubler d'efforts dans ce dossier.",
     "mots_cles": [
      "Epstein",
-     "Trump",
+     "Congrès américain",
      "veto",
-     "Congrès",
+     "Trump",
      "transparence",
-     "documents",
-     "justice",
-     "États-Unis"
+     "département de la Justice",
+     "documents classifiés"
     ],
-    "a_verifier": "Délai exact de publication prévu par la loi ; nombre de documents concernés ; réactions des avocats de Trump ; position de la future majorité démocrate.",
-    "retenu": true,
-    "motif_ecart": "",
-    "rationnel": "La question : le contournement du veto de Trump sur la transparence des dossiers Epstein va-t-il entraîner des révélations compromettantes pour lui, ou la loi restera-t-elle lettre morte ? L'issue est ouverte car le Congrès a imposé une transparence accrue, mais le département de la Justice, sous contrôle de l'administration Trump, peut ralentir la publication. Les démocrates promettent d'intensifier les investigations, mais les procédures judiciaires et les recours possibles pourraient bloquer les documents. Pour un lecteur français, l'affaire Epstein implique des réseaux internationaux et la crédibilité de la justice américaine.",
+    "scenarios": {
+     "favorable": "Le département de la Justice publie l'intégralité des dossiers Epstein d'ici mars 2027, révélant des noms et des réseaux, ce qui relance les enquêtes internationales.",
+     "stable": "La publication est partielle ou étalée sur plusieurs mois, avec des caviardages contestés en justice, sans nouvelle révélation majeure.",
+     "degrade": "Le département de la Justice oppose une résistance administrative ou judiciaire, retardant la publication au-delà de 2027, ou ne publie que des documents déjà connus."
+    },
     "doublon_de": null,
-    "question": "Le contournement du veto de Trump sur la transparence des dossiers Epstein va-t-il entraîner des révélations compromettantes pour lui, ou la loi restera-t-elle lettre morte ?",
-    "registre": "geopolitique",
+    "question": "Le Congrès américain parviendra-t-il à imposer la publication complète des dossiers Epstein d'ici la fin de la présidence Trump, ou le département de la Justice résistera-t-il ?",
+    "accroche": "Affaire Epstein : le Congrès américain peut-il imposer la transparence malgré le veto de Trump ?",
+    "horizon": "court",
+    "rationnel": "La question : Le Congrès américain parviendra-t-il à imposer la publication complète des dossiers Epstein d'ici la fin de la présidence Trump, ou le département de la Justice résistera-t-il ? L'issue est ouverte car le Congrès a surmonté le veto présidentiel par un vote bipartisan quasi unanime, mais la mise en œuvre dépend du département de la Justice, dirigé par un allié de Trump. Le scénario favorable serait une publication rapide et exhaustive ; le stable, une publication partielle ou retardée ; le dégradé, une obstruction administrative ou judiciaire. L'enjeu pour un lecteur français est la transparence judiciaire et les implications sur les réseaux pédocriminels internationaux.",
+    "motif_ecart": "",
+    "note_enjeu": 4,
+    "contexte": "Le 16 décembre 2026, Donald Trump a opposé son veto à une loi exigeant la publication de documents liés au scandale Epstein. Le 17 décembre, le Congrès américain (Sénat et Chambre) a surmonté ce veto par un vote bipartisan quasi unanime, infligeant un revers cinglant au président. La loi vise à contraindre le département de la Justice à rendre publics des dossiers sur le pédocriminel mort en 2019. La future majorité démocrate promet de redoubler d'efforts dans ce dossier.",
+    "a_verifier": "Date exacte du vote final au Congrès ; contenu précis de la loi ; réaction officielle du département de la Justice ; position de la future majorité démocrate.",
     "importance": 4,
-    "note_enjeu": 4
+    "retenu": true,
+    "registre": "geopolitique"
    },
    "decision": "écarté",
    "motif": "porte 4 : doublon de « Le veto de Trump sur les fichiers Epstein peut-il être contourné par le Congrès ? »",
@@ -534,11 +541,11 @@
    "titre_brut": "TikTok : la presse européenne réagit à l'amende record infligée par la Commission européenne",
    "score": {
     "couverture": 40.0,
-    "diversite": 7.5,
+    "diversite": 10.0,
     "profondeur": 20,
     "fraicheur": 15,
     "nouveaute": 8,
-    "total": 90.5
+    "total": 93.0
    },
    "theme": "chine",
    "saturation_theme": {
@@ -553,6 +560,7 @@
    "medias": [
     "Challenges",
     "Euractiv France",
+    "France 24",
     "France Info",
     "Le Monde",
     "Le Monde Informatique",
@@ -561,10 +569,12 @@
     "New York Times",
     "Next",
     "PhonAndroid",
+    "RTS",
     "Toute l'Europe",
     "Wired"
    ],
    "pays": [
+    "CH",
     "EU",
     "FR",
     "US"
@@ -617,104 +627,20 @@
     "note_enjeu": 1
    },
    "decision": "écarté",
-   "motif": "porte 6 : section « Économie & finance » déjà approvisionnée (13 sujets en attente)",
+   "motif": "porte 6 : section « Économie & finance » déjà approvisionnée (12 sujets en attente)",
    "domaine": "economie"
   },
   {
-   "id": "le-president-algerien-relance-la-france-sur-l-indemnisation-",
-   "rang": 6,
-   "titre_brut": "Le président algérien relance la France sur l’indemnisation des victimes des essais nucléaires",
-   "score": {
-    "couverture": 40.0,
-    "diversite": 2.5,
-    "profondeur": 20,
-    "fraicheur": 15,
-    "nouveaute": 8,
-    "total": 85.5
-   },
-   "theme": "politique-france",
-   "saturation_theme": {
-    "theme": "politique-france",
-    "editions_14j": 1
-   },
-   "registres_probables": [
-    "geopolitique",
-    "france"
-   ],
-   "medias": [
-    "France Info",
-    "Jeune Afrique",
-    "Le Monde",
-    "Politis",
-    "RFI",
-    "Vie-publique"
-   ],
-   "pays": [
-    "FR"
-   ],
-   "familles": [
-    "actu",
-    "fond"
-   ],
-   "date_la_plus_recente": "2026-12-18T22:00:02+01:00",
-   "articles": [
-    {
-     "source": "Le Monde — Afrique",
-     "titre": "Le président algérien relance la France sur l’indemnisation des victimes des essais nucléaires",
-     "lien": "https://www.lemonde.fr/afrique/article/2026/12/17/le-president-algerien-relance-la-france-sur-l-indemnisation-des-victimes-des-essais-nucleaires_6822391_3212.html",
-     "resume": "La France « doit payer, qu’elle le veuille ou non, et nettoyer » les sites contaminés, a déclaré Abdelmadjid Tebboune, mercredi, alors que le gouvernement français a saisi le Conseil constitutionnel après l’adoption d’un",
-     "image": "https://img.lemde.fr/2026/11/29/928/0/5568/2784/644/322/60/0/f4bfc65_ftp-1-7gdrj3jrh9eg-6c7af113466c4d6092ce5d0558d50493-0-9936066a1bd54bc9bc9eee326cf00e7e.jpg"
-    },
-    {
-     "source": "France Info — monde",
-     "titre": "Le président algérien relance la France sur l'indemnisation des victimes des essais nucléaires",
-     "lien": "https://www.franceinfo.fr/monde/afrique/algerie/le-president-algerien-relance-la-france-sur-l-indemnisation-des-victimes-des-essais-nucleaires_8335791.html#xtor=RSS-3-%5Bmonde%5D",
-     "resume": "La France “doit payer [des indemnisations] qu’elle le veuille ou non”, a estimé le président algérien Abdelmadjid Tebboune, le 16 décembre, au sujet des 17 essais nucléaires français menés dans les années 1960 dans le Sa",
-     "image": "https://www.franceinfo.fr/pictures/mE5nLGWlLn1NQrhpyjjn1N_6AKU/0x0:1080x1920/fit-in/432x243/filters:upscale():fill(blur):format(jpg)/2026/12/18/6b2596f3c8b66120100850.jpg"
-    },
-    {
-     "source": "France Info — monde",
-     "titre": "Le président algérien Abdelmadjid Tebboune relance la France sur l'indemnisation des victimes des essais nucléaires dans le Sahara",
-     "lien": "https://www.franceinfo.fr/monde/afrique/algerie/le-president-algerien-abdelmadjid-tebboune-relance-la-france-sur-l-indemnisation-des-victimes-des-essais-nucleaires-dans-le-sahara_8334852.html#xtor=RSS-3-%5Bmonde%5D",
-     "resume": "La France \"doit payer qu'elle le veuille ou non\", a estimé le dirigeant, au sujet des 17 essais menés dans les années 1960 dans le Sahara algérien.",
-     "image": "https://www.franceinfo.fr/pictures/fpYyh98FvEVG24f_9_7GweNSDxM/0x0:5760x3240/432x243/filters:format(jpg)/2026/12/18/6b2506b0b835f806802719.jpg"
-    }
-   ],
-   "dossier": {
-    "accroche": "",
-    "horizon": "",
-    "scenarios": {
-     "favorable": "",
-     "stable": "",
-     "degrade": ""
-    },
-    "contexte": "",
-    "mots_cles": [],
-    "a_verifier": "",
-    "retenu": false,
-    "motif_ecart": "La déclaration de Tebboune est une relance politique, mais l'issue (indemnisation) est déjà en cours via une proposition de loi et un recours au Conseil constitutionnel ; pas d'issue ouverte à trancher en trois scénarios.",
-    "rationnel": "",
-    "doublon_de": null,
-    "question": "",
-    "registre": "geopolitique",
-    "importance": 3,
-    "note_enjeu": 1
-   },
-   "decision": "écarté",
-   "motif": "porte 6 : section « Géopolitique » déjà approvisionnée (69 sujets en attente)",
-   "domaine": "geopolitique"
-  },
-  {
    "id": "calendrier-serre-pour-le-projet-de-loi-sur-l-interdiction-de",
-   "rang": 7,
+   "rang": 6,
    "titre_brut": "Calendrier serré pour le projet de loi sur l’interdiction des réseaux sociaux aux mineurs",
    "score": {
     "couverture": 40.0,
-    "diversite": 2.5,
+    "diversite": 5.0,
     "profondeur": 20,
     "fraicheur": 15,
     "nouveaute": 8,
-    "total": 85.5
+    "total": 88.0
    },
    "theme": "politique-france",
    "saturation_theme": {
@@ -723,18 +649,19 @@
    },
    "registres_probables": [
     "sciences",
-    "france",
-    "geopolitique"
+    "geopolitique",
+    "france"
    ],
    "medias": [
     "France 24",
     "LCP",
     "Le Monde",
     "Next",
-    "Usbek & Rica",
+    "RTS",
     "Vie-publique"
    ],
    "pays": [
+    "CH",
     "FR"
    ],
    "familles": [
@@ -786,7 +713,89 @@
     "question": ""
    },
    "decision": "écarté",
-   "motif": "porte 6 : section « Actu. française » déjà approvisionnée (17 sujets en attente)",
+   "motif": "porte 6 : section « Actu. française » déjà approvisionnée (18 sujets en attente)",
+   "domaine": "france"
+  },
+  {
+   "id": "stage-de-hamza-la-douane-dans-les-cuisines-presidentielles-l",
+   "rang": 7,
+   "titre_brut": "Stage de Hamza «la Douane» dans les cuisines présidentielles : l’Elysée confirme la rencontre avec Macron et calme le jeu",
+   "score": {
+    "couverture": 40.0,
+    "diversite": 2.5,
+    "profondeur": 20,
+    "fraicheur": 15,
+    "nouveaute": 8,
+    "total": 85.5
+   },
+   "theme": "politique-france",
+   "saturation_theme": {
+    "theme": "politique-france",
+    "editions_14j": 1
+   },
+   "registres_probables": [
+    "france"
+   ],
+   "medias": [
+    "20 Minutes",
+    "France Info",
+    "Le Monde",
+    "Le Nouvel Obs",
+    "Libération",
+    "Usbek & Rica"
+   ],
+   "pays": [
+    "FR"
+   ],
+   "familles": [
+    "actu",
+    "fond"
+   ],
+   "date_la_plus_recente": "2026-12-18T23:27:44+01:00",
+   "articles": [
+    {
+     "source": "Le Monde — une",
+     "titre": "Emmanuel Macron a-t-il promis un stage à Hamza « la douane » ? L’Elysée répond à la polémique et assure que l’adolescent, connu des réseaux sociaux, n’a « aucun passe-droit »",
+     "lien": "https://www.lemonde.fr/politique/article/2026/12/18/emmanuel-macron-a-t-il-promis-un-stage-a-hamza-la-douane-l-elysee-repond-a-la-polemique-et-assure-que-l-adolescent-connu-des-reseaux-sociaux-n-a-aucun-passe-droit_6822894_823448.html",
+     "resume": "Invité jeudi soir sur BFM-TV, le collégien a raconté avoir obtenu un rendez-vous à l’Elysée le 22 décembre après avoir croisé Emmanuel et Brigitte Macron sur les Champs-Elysées, aux abords du marché de Noël.",
+     "image": "https://img.lemde.fr/2026/12/17/547/0/5354/2677/644/322/60/0/63d3909_ftp-1-maffop8hrwg6-afp-e2tj6zr.jpg"
+    },
+    {
+     "source": "Le Monde — politique",
+     "titre": "Emmanuel Macron a-t-il promis un stage à Hamza « la douane » ? L’Elysée répond à la polémique et assure que l’adolescent, connu des réseaux sociaux, n’a « aucun passe-droit »",
+     "lien": "https://www.lemonde.fr/politique/article/2026/12/18/emmanuel-macron-a-t-il-promis-un-stage-a-hamza-la-douane-l-elysee-repond-a-la-polemique-et-assure-que-l-adolescent-connu-des-reseaux-sociaux-n-a-aucun-passe-droit_6822894_823448.html",
+     "resume": "Invité jeudi soir sur BFM-TV, le collégien a raconté avoir obtenu un rendez-vous à l’Elysée le 22 décembre après avoir croisé Emmanuel et Brigitte Macron sur les Champs-Elysées, aux abords du marché de Noël.",
+     "image": "https://img.lemde.fr/2026/12/17/547/0/5354/2677/644/322/60/0/63d3909_ftp-1-maffop8hrwg6-afp-e2tj6zr.jpg"
+    },
+    {
+     "source": "Libération",
+     "titre": "Stage de Hamza «la Douane» dans les cuisines présidentielles : l’Elysée confirme la rencontre avec Macron et calme le jeu",
+     "lien": "https://www.liberation.fr/politique/stage-de-hamza-la-douane-dans-les-cuisines-presidentielles-lelysee-calme-le-jeu-20261218_G36V5Q7MOFAWRCGTTJSVY2G3HE/",
+     "resume": "Au lendemain de l’annonce d’un stage dans les cuisines présidentielles décroché par le collégien, connu pour avoir arrosé la foule du canal Saint-Martin pendant la canicule cet été, la présidence assure ce vendredi 18 dé"
+    }
+   ],
+   "dossier": {
+    "mots_cles": [],
+    "scenarios": {
+     "favorable": "",
+     "stable": "",
+     "degrade": ""
+    },
+    "doublon_de": null,
+    "question": "",
+    "accroche": "",
+    "horizon": "",
+    "rationnel": "",
+    "motif_ecart": "Fait divers sans enjeu de fond : polémique sur un stage individuel, sans mécanisme chiffrable ni conséquence politique durable.",
+    "note_enjeu": 0,
+    "contexte": "",
+    "a_verifier": "",
+    "importance": 1,
+    "retenu": false,
+    "registre": "france"
+   },
+   "decision": "écarté",
+   "motif": "porte 6 : section « Actu. française » déjà approvisionnée (18 sujets en attente)",
    "domaine": "france"
   },
   {
@@ -953,7 +962,7 @@
     "note_enjeu": 1
    },
    "decision": "écarté",
-   "motif": "porte 6 : section « Actu. française » déjà approvisionnée (17 sujets en attente)",
+   "motif": "porte 6 : section « Actu. française » déjà approvisionnée (18 sujets en attente)",
    "domaine": "france"
   },
   {
@@ -1067,8 +1076,8 @@
     "Axios",
     "BBC",
     "BFM TV",
+    "Courrier international",
     "Deutsche Welle",
-    "El País",
     "Financial Times",
     "France 24",
     "France Info",
@@ -1097,7 +1106,6 @@
     "BE",
     "CA",
     "DE",
-    "ES",
     "FR",
     "GB",
     "HK",
@@ -1112,7 +1120,7 @@
    "familles": [
     "actu"
    ],
-   "date_la_plus_recente": "2026-12-19T04:07:03+00:00",
+   "date_la_plus_recente": "2026-12-19T05:57:03+00:00",
    "articles": [
     {
      "source": "BBC News",
@@ -1160,9 +1168,110 @@
    "domaine": null
   },
   {
-   "id": "u-s-soldier-convicted-of-wire-fraud-over-polymarket-bets-on-",
+   "id": "trump-threatens-to-pull-u-s-troops-from-south-korea-over-tra",
    "rang": 12,
-   "titre_brut": "U.S. soldier convicted of wire fraud over Polymarket bets on Maduro’s ouster",
+   "titre_brut": "Trump threatens to pull U.S. troops from South Korea over trade deficit",
+   "score": {
+    "couverture": 40.0,
+    "diversite": 10.0,
+    "profondeur": 0,
+    "fraicheur": 15,
+    "nouveaute": 15,
+    "total": 80.0
+   },
+   "theme": "etats-unis",
+   "saturation_theme": {
+    "theme": "etats-unis",
+    "editions_14j": 0
+   },
+   "registres_probables": [
+    "geopolitique",
+    "economie"
+   ],
+   "medias": [
+    "Al Jazeera",
+    "Channel NewsAsia",
+    "Hindustan Times",
+    "Investing.com",
+    "Japan Times",
+    "South China Morning Post",
+    "Straits Times",
+    "The Guardian",
+    "The Hindu",
+    "Times of India"
+   ],
+   "pays": [
+    "GB",
+    "HK",
+    "IN",
+    "JP",
+    "QA",
+    "SG",
+    "US"
+   ],
+   "familles": [
+    "actu"
+   ],
+   "date_la_plus_recente": "2026-12-19T13:33:55+08:00",
+   "articles": [
+    {
+     "source": "The Guardian — monde",
+     "titre": "Trump tells South Korean president US troops will be pulled unless trade deficit reduced",
+     "lien": "https://www.theguardian.com/world/2026/dec/19/trump-tells-south-korean-president-us-troops-will-be-pulled-unless-trade-deficit-reduced",
+     "resume": "In his Mar-a-Lago meeting with Lee Jae Myung, the US president also said he planned to meet with North Korea’s Kim Jong-un ‘sometime next year’ Donald Trump warned South Korea’s president that he would pull American troo",
+     "image": "https://i.guim.co.uk/img/media/e0018e5b32435840e823cc01d5950dd5867598d9/229_0_3339_2672/master/3339.jpg?width=140&quality=85&auto=format&fit=max&s=3b36015f74147d91b08914053d50c828"
+    },
+    {
+     "source": "Al Jazeera",
+     "titre": "Trump threatens to pull US troops in meeting with South Korean leader",
+     "lien": "https://www.aljazeera.com/video/newsfeed/2026/12/19/trump-threatens-to-pull-us-troops-in-meeting-with-south-korean-leader?traffic_source=rss",
+     "resume": "Trump threatens to pull US troops in meeting with South Korean leader"
+    },
+    {
+     "source": "South China Morning Post",
+     "titre": "Trump ties future of US troops in South Korea to trade deficit",
+     "lien": "https://www.scmp.com/news/asia/east-asia/article/3378696/trump-ties-future-us-troops-south-korea-trade-deficit",
+     "resume": "US President Donald Trump pressed South Korean President Lee Jae Myung on Friday over the countries’ trade imbalance and the cost of stationing US troops in South Korea, ‌with Seoul saying the two leaders agreed to conti",
+     "image": "https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/19/f36033e4-bf11-49e9-b35f-a6989f133246_01fbedaf.jpg?itok=73T2J8kY&v=1797657410"
+    }
+   ],
+   "dossier": {
+    "mots_cles": [
+     "Trump",
+     "Corée du Sud",
+     "troupes américaines",
+     "déficit commercial",
+     "Lee Jae Myung",
+     "Mar-a-Lago",
+     "Kim Jong-un",
+     "partage des coûts"
+    ],
+    "scenarios": {
+     "favorable": "Séoul accepte de payer davantage et de réduire le déficit commercial, les troupes restent et un sommet USA-Corée du Nord est organisé en 2027.",
+     "stable": "Les négociations traînent, le statu quo militaire se maintient mais les relations bilatérales se tendent, sans retrait effectif.",
+     "degrade": "Trump ordonne un retrait partiel des troupes d'ici fin 2027, affaiblissant la dissuasion face à la Corée du Nord et provoquant une crise diplomatique."
+    },
+    "doublon_de": null,
+    "question": "Le retrait des troupes américaines de Corée du Sud sera-t-il effectif d'ici fin 2027, ou un accord sur le partage des coûts et le déficit commercial sera-t-il trouvé ?",
+    "accroche": "Trump menace de retirer les troupes US de Corée du Sud : le stationnement va-t-il être renégocié ?",
+    "horizon": "moyen",
+    "rationnel": "La question : Le retrait des troupes américaines de Corée du Sud sera-t-il effectif d'ici fin 2027, ou un accord sur le partage des coûts et le déficit commercial sera-t-il trouvé ? L'issue est ouverte car Trump a lié le stationnement des 28 500 soldats US à la réduction du déficit commercial et au paiement de Séoul, mais la Corée du Sud et le Pentagone peuvent négocier. Le scénario favorable serait un accord renforçant l'alliance ; le stable, un statu quo avec des tensions ; le dégradé, un retrait partiel ou total. L'enjeu pour un lecteur français est la stabilité de la péninsule coréenne et la crédibilité des alliances américaines.",
+    "motif_ecart": "",
+    "note_enjeu": 4,
+    "contexte": "Le 19 décembre 2026, lors d'une réunion à Mar-a-Lago, Donald Trump a menacé le président sud-coréen Lee Jae Myung de retirer les troupes américaines si le déficit commercial des États-Unis avec la Corée du Sud n'était pas réduit. Trump a également évoqué une rencontre avec Kim Jong-un en 2027. Les 28 500 soldats américains stationnés en Corée du Sud sont un pilier de la défense contre la Corée du Nord. Séoul paie déjà une partie des coûts, mais Trump exige une augmentation.",
+    "a_verifier": "Nombre exact de soldats US en Corée du Sud ; montant actuel de la contribution sud-coréenne ; échéance des négociations ; réaction officielle de Séoul et du Pentagone.",
+    "importance": 4,
+    "retenu": true,
+    "registre": "geopolitique"
+   },
+   "decision": "écarté",
+   "motif": "porte 4 : mêmes mots-clés que « Trump annonce une rencontre avec Kim Jong-un en 2027 : la Corée du Nord va-t-elle négocier »",
+   "domaine": "geopolitique"
+  },
+  {
+   "id": "un-militaire-americain-reconnu-coupable-de-fraude-pour-avoir",
+   "rang": 13,
+   "titre_brut": "Un militaire américain reconnu coupable de fraude pour avoir misé sur la chute de Nicolas Maduro, tout en étant impliqué dans sa capture",
    "score": {
     "couverture": 40.0,
     "diversite": 10.0,
@@ -1178,24 +1287,31 @@
    },
    "registres_probables": [
     "geopolitique",
-    "economie"
+    "economie",
+    "sciences"
    ],
    "medias": [
     "ABC Australie",
     "BBC",
+    "BFM TV",
     "Deutsche Welle",
     "Financial Times",
+    "Gizmodo",
     "Hindustan Times",
-    "NDTV",
+    "Le Monde",
     "New York Times",
+    "RTS",
+    "Radio-Canada",
+    "Sky News",
     "Straits Times",
-    "The Globe and Mail",
-    "Times of India"
+    "The Globe and Mail"
    ],
    "pays": [
     "AU",
     "CA",
+    "CH",
     "DE",
+    "FR",
     "GB",
     "IN",
     "SG",
@@ -1204,13 +1320,13 @@
    "familles": [
     "actu"
    ],
-   "date_la_plus_recente": "2026-12-19T01:54:00+00:00",
+   "date_la_plus_recente": "2026-12-19T05:28:03+00:00",
    "articles": [
     {
      "source": "Deutsche Welle",
-     "titre": "US soldier convicted of fraud over Polymarket bets on Maduro's capture",
-     "lien": "https://www.dw.com/en/us-soldier-convicted-of-fraud-over-polymarket-bets-on-maduro-s-capture/a-80265434?maca=en-rss-en-all-1573-rdf",
-     "resume": "A US soldier was accused of using his knowledge of plans to capture former Venezuelan President Nicolas Maduro to make over $400,000 on Polymarket."
+     "titre": "US soldier convicted of fraud for Polymarket bets on Maduro's capture",
+     "lien": "https://www.dw.com/en/us-soldier-convicted-of-fraud-for-polymarket-bets-on-maduro-s-capture/a-80265434?maca=en-rss-en-all-1573-rdf",
+     "resume": "A US soldier was accused of using his knowledge of plans to capture Venezuelan President Nicolas Maduro to make over $400,000 on Polymarket."
     },
     {
      "source": "Straits Times",
@@ -1227,32 +1343,32 @@
     }
    ],
    "dossier": {
-    "accroche": "",
-    "horizon": "",
+    "mots_cles": [],
     "scenarios": {
      "favorable": "",
      "stable": "",
      "degrade": ""
     },
-    "contexte": "",
-    "mots_cles": [],
-    "a_verifier": "",
-    "retenu": false,
-    "motif_ecart": "Fait divers judiciaire : la condamnation est prononcée, l'issue est close ; pas de problématique à issue ouverte.",
-    "rationnel": "",
     "doublon_de": null,
     "question": "",
-    "registre": "geopolitique",
+    "accroche": "",
+    "horizon": "",
+    "rationnel": "",
+    "motif_ecart": "Fait divers judiciaire individuel : condamnation d'un soldat pour délit d'initié, sans conséquence géopolitique ou économique large.",
+    "note_enjeu": 1,
+    "contexte": "",
+    "a_verifier": "",
     "importance": 2,
-    "note_enjeu": 0
+    "retenu": false,
+    "registre": "geopolitique"
    },
    "decision": "écarté",
-   "motif": "porte 6 : section « Géopolitique » déjà approvisionnée (69 sujets en attente)",
+   "motif": "porte 6 : section « Géopolitique » déjà approvisionnée (70 sujets en attente)",
    "domaine": "geopolitique"
   },
   {
    "id": "trump-says-meeting-with-north-korea-s-kim-jong-un-will-be-sc",
-   "rang": 13,
+   "rang": 14,
    "titre_brut": "Trump says meeting with North Korea’s Kim Jong-un will be scheduled next year",
    "score": {
     "couverture": 40.0,
@@ -1273,7 +1389,7 @@
    "medias": [
     "Channel NewsAsia",
     "Hindustan Times",
-    "NDTV",
+    "Japan Times",
     "New York Times",
     "South China Morning Post",
     "Straits Times",
@@ -1282,6 +1398,7 @@
    "pays": [
     "HK",
     "IN",
+    "JP",
     "KR",
     "SG",
     "US"
@@ -1289,7 +1406,7 @@
    "familles": [
     "actu"
    ],
-   "date_la_plus_recente": "2026-12-19T01:48:46+00:00",
+   "date_la_plus_recente": "2026-12-19T13:55:00+09:00",
    "articles": [
     {
      "source": "South China Morning Post",
@@ -1299,17 +1416,17 @@
      "image": "https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/19/c492e573-7e6a-400b-a67c-dd969f61ae49_ced27178.jpg?itok=G14TiO1m&v=1797632531"
     },
     {
+     "source": "Japan Times",
+     "titre": "Trump says to meet North Korea’s Kim ‘sometime next year’",
+     "lien": "https://www.japantimes.co.jp/news/2026/12/19/asia-pacific/politics/trump-north-korea-kim-next-year/",
+     "resume": "The U.S. president said \"I don't know\" where the meeting with Kim Jong Un would be held.",
+     "image": "https://www.japantimes.co.jp/japantimes/uploads/images/2026/12/19/thumbs/400x400/580049.jpg"
+    },
+    {
      "source": "Straits Times",
      "titre": "Trump says a meeting with North Korean leader will be scheduled in 2027",
      "lien": "https://www.straitstimes.com/world/united-states/trump-says-a-meeting-with-north-korean-leader-will-be-scheduled-next-year",
      "resume": "He also said he would want South Korea to be able to speak with North Korea."
-    },
-    {
-     "source": "New York Times — une",
-     "titre": "Trump Says He Plans to Meet North Korea’s Kim Jong-un ‘Sometime Next Year’",
-     "lien": "https://www.nytimes.com/2026/12/18/us/politics/trump-north-south-korea-nuclear-troops.html",
-     "resume": "During a meeting with South Korea’s president, Mr. Trump threatened to remove U.S. troops if the South did not spend more on its defense.",
-     "image": "https://static01.nyt.com/images/2026/12/18/multimedia/18dc-prexy-fvgz/18dc-prexy-fvgz-mediumSquareAt3X.jpg"
     }
    ],
    "dossier": {
@@ -1340,99 +1457,8 @@
     "importance": 4,
     "note_enjeu": 4
    },
-   "decision": "ajouté",
-   "motif": "",
-   "domaine": "geopolitique"
-  },
-  {
-   "id": "trump-tells-south-korean-president-us-troops-will-be-pulled-",
-   "rang": 14,
-   "titre_brut": "Trump tells South Korean president US troops will be pulled unless trade deficit reduced",
-   "score": {
-    "couverture": 40.0,
-    "diversite": 10.0,
-    "profondeur": 0,
-    "fraicheur": 15,
-    "nouveaute": 15,
-    "total": 80.0
-   },
-   "theme": "etats-unis",
-   "saturation_theme": {
-    "theme": "etats-unis",
-    "editions_14j": 0
-   },
-   "registres_probables": [
-    "geopolitique"
-   ],
-   "medias": [
-    "Al Jazeera",
-    "Hindustan Times",
-    "Straits Times",
-    "The Guardian",
-    "The Hindu",
-    "Times of India"
-   ],
-   "pays": [
-    "GB",
-    "IN",
-    "QA",
-    "SG"
-   ],
-   "familles": [
-    "actu"
-   ],
-   "date_la_plus_recente": "2026-12-19T07:18:24+05:30",
-   "articles": [
-    {
-     "source": "The Guardian — monde",
-     "titre": "Trump tells South Korean president US troops will be pulled unless trade deficit reduced",
-     "lien": "https://www.theguardian.com/world/2026/dec/19/trump-tells-south-korean-president-us-troops-will-be-pulled-unless-trade-deficit-reduced",
-     "resume": "In his Mar-a-Lago meeting with Lee Jae Myung, the US president also said he planned to meet with North Korea’s Kim Jong-un ‘sometime next year’ Donald Trump warned South Korea’s president that he would pull American troo",
-     "image": "https://i.guim.co.uk/img/media/e0018e5b32435840e823cc01d5950dd5867598d9/229_0_3339_2672/master/3339.jpg?width=140&quality=85&auto=format&fit=max&s=3b36015f74147d91b08914053d50c828"
-    },
-    {
-     "source": "Al Jazeera",
-     "titre": "Trump threatens to pull US troops in meeting with South Korean leader",
-     "lien": "https://www.aljazeera.com/video/newsfeed/2026/12/19/trump-threatens-to-pull-us-troops-in-meeting-with-south-korean-leader?traffic_source=rss",
-     "resume": "Trump threatens to pull US troops in meeting with South Korean leader"
-    },
-    {
-     "source": "Straits Times",
-     "titre": "Trump threatens to pull troops from South Korea unless Seoul pays more",
-     "lien": "https://www.straitstimes.com/world/united-states/trump-threatens-to-pull-troops-from-south-korea-unless-seoul-pays-more",
-     "resume": "The remarks revive Trump’s longstanding demand that allies shoulder more of the cost of US deployments."
-    }
-   ],
-   "dossier": {
-    "accroche": "Trump menace de retirer les troupes US de Corée du Sud : Séoul va-t-il céder ?",
-    "horizon": "court",
-    "scenarios": {
-     "favorable": "Séoul accepte de réduire le déficit commercial par des concessions, et les troupes restent, renforçant l'alliance.",
-     "stable": "Les deux parties entament des négociations prolongées, sans retrait ni accord définitif, maintenant le statu quo.",
-     "degrade": "Aucun accord n'est trouvé et Trump ordonne un retrait partiel des troupes, affaiblissant la dissuasion face à la Corée du Nord."
-    },
-    "contexte": "Le 18 décembre 2026, Donald Trump a menacé le président sud-coréen Lee Jae Myung de retirer les troupes américaines si le déficit commercial n'est pas réduit. Trump a également dit prévoir une rencontre avec Kim Jong-un l'année prochaine. La rencontre a eu lieu à Mar-a-Lago.",
-    "mots_cles": [
-     "Trump",
-     "Corée du Sud",
-     "troupes US",
-     "déficit commercial",
-     "Lee Jae Myung",
-     "Kim Jong-un",
-     "alliance"
-    ],
-    "a_verifier": "Montant exact du déficit commercial ; réaction officielle de Séoul ; calendrier de la rencontre avec Kim Jong-un ; position du Pentagone.",
-    "retenu": true,
-    "motif_ecart": "",
-    "rationnel": "La question : la menace de Trump de retirer les troupes américaines de Corée du Sud si le déficit commercial n'est pas réduit va-t-elle aboutir à un accord, ou à un retrait effectif ? L'issue est ouverte car Trump lie sécurité et commerce, mais Séoul peut négocier ou résister. La Corée du Sud dépend des troupes US face à la Corée du Nord, mais Trump a déjà menacé de les retirer par le passé. Pour un lecteur français, cela affecte l'équilibre stratégique en Asie et la crédibilité des alliances américaines.",
-    "doublon_de": null,
-    "question": "La menace de Trump de retirer les troupes américaines de Corée du Sud si le déficit commercial n'est pas réduit va-t-elle aboutir à un accord, ou à un retrait effectif ?",
-    "registre": "geopolitique",
-    "importance": 4,
-    "note_enjeu": 4
-   },
    "decision": "écarté",
-   "motif": "porte 4 : mêmes mots-clés que « Trump annonce une rencontre avec Kim Jong-un en 2027 : la Corée du Nord va-t-elle négocier »",
+   "motif": "porte 4 : doublon de « Trump annonce une rencontre avec Kim Jong-un en 2027 : la Corée du Nord va-t-elle négocier »",
    "domaine": "geopolitique"
   },
   {
@@ -1523,93 +1549,8 @@
    "domaine": null
   },
   {
-   "id": "australia-s-bondi-inquiry-says-hanukkah-shooting-may-not-hav",
-   "rang": 16,
-   "titre_brut": "Australia's Bondi inquiry says Hanukkah shooting may not have been preventable",
-   "score": {
-    "couverture": 40.0,
-    "diversite": 10.0,
-    "profondeur": 0,
-    "fraicheur": 15,
-    "nouveaute": 15,
-    "total": 80.0
-   },
-   "theme": null,
-   "saturation_theme": {
-    "theme": null,
-    "editions_14j": 0
-   },
-   "registres_probables": [
-    "geopolitique"
-   ],
-   "medias": [
-    "Euronews",
-    "Haaretz",
-    "Japan Times",
-    "RTE",
-    "Sky News",
-    "The Telegraph"
-   ],
-   "pays": [
-    "EU",
-    "GB",
-    "IE",
-    "IL",
-    "JP"
-   ],
-   "familles": [
-    "actu"
-   ],
-   "date_la_plus_recente": "2026-12-18T11:04:08+01:00",
-   "articles": [
-    {
-     "source": "Euronews",
-     "titre": "Australian inquiry on antisemitism finds no intelligence failures before Bondi Hanukkah shooting",
-     "lien": "https://www.euronews.com/2026/12/18/australian-inquiry-on-antisemitism-finds-no-intelligence-failures-before-bondi-hanukkah-sh",
-     "resume": "A royal commission into antisemitism in Australia found \"no reasonable basis\" to say intelligence failures led to the Bondi Beach attack, but warned there was an enduring threat to Jewish Australians."
-    },
-    {
-     "source": "Japan Times",
-     "titre": "Jewish Australians still at risk after Bondi attacks, inquiry finds",
-     "lien": "https://www.japantimes.co.jp/news/2026/12/18/world/crime-legal/bondi-attacks-inquiry/",
-     "resume": "The killings stirred widespread anger over the failure to shield Jewish Australians from harm.",
-     "image": "https://www.japantimes.co.jp/japantimes/uploads/images/2026/12/18/thumbs/400x400/579910.jpg"
-    },
-    {
-     "source": "The Telegraph",
-     "titre": "Intelligence failings not to blame for Bondi terror, inquiry finds",
-     "lien": "https://www.telegraph.co.uk/world-news/2026/12/18/bondi-beach-terror-antisemitism-royal-commission-report/",
-     "resume": "Jewish Australians face ‘significant and continuing’ threat, royal commission into deadly shooting reveals",
-     "image": "https://www.telegraph.co.uk/content/dam/world-news/2026/12/18/TELEMMGLPICT000515279674_17975652673520_trans_NvBQzQNjv4BqpVlberWd9EgFPZtcLiMQf0Rf_Wk3V23H2268P_XkPxc.jpeg"
-    }
-   ],
-   "dossier": {
-    "rationnel": "",
-    "note_enjeu": 0,
-    "registre": "geopolitique",
-    "contexte": "",
-    "a_verifier": "",
-    "motif_ecart": "L'enquête est déjà rendue, l'issue est tranchée (pas de défaillance), et il n'y a pas de problématique ouverte à scénariser.",
-    "retenu": false,
-    "horizon": "",
-    "importance": 2,
-    "mots_cles": [],
-    "accroche": "",
-    "scenarios": {
-     "favorable": "",
-     "stable": "",
-     "degrade": ""
-    },
-    "doublon_de": null,
-    "question": ""
-   },
-   "decision": "écarté",
-   "motif": "porte 6 : section « Géopolitique » déjà approvisionnée (69 sujets en attente)",
-   "domaine": "geopolitique"
-  },
-  {
    "id": "nepal-minister-to-visit-syria-israel-amid-protests-over-idf-",
-   "rang": 17,
+   "rang": 16,
    "titre_brut": "Nepal minister to visit Syria, Israel amid protests over IDF killing of peacekeepers",
    "score": {
     "couverture": 26.7,
@@ -1654,17 +1595,17 @@
     },
     {
      "source": "The Hindu — international",
+     "titre": "Nepal Foreign Minister to visit Syria, Israel after four peacekeepers killed in strike",
+     "lien": "https://www.thehindu.com/news/international/nepal-foreign-minister-to-visit-syria-israel-after-four-peacekeepers-killed-in-strike/article71830257.ece",
+     "resume": "United Nations Disengagement Observer Force monitors the ceasefire between Israel and Syria in the Golan Heights; its peacekeeping personnel come from several countries, including Nepal, India, Fiji and Uruguay",
+     "image": "https://th-i.thgim.com/public/incoming/6rxpwb/article71830291.ece/alternates/LANDSCAPE_1200/PTI11_23_2026_000396B.jpg"
+    },
+    {
+     "source": "The Hindu — international",
      "titre": "Nepalis protest at Israeli embassy against strike that killed peacekeepers",
      "lien": "https://www.thehindu.com/news/international/nepalis-protest-at-israeli-embassy-against-strike-that-killed-peacekeepers/article71830081.ece",
      "resume": "Israel has ordered an investigation and its military ⁠has expressed regret over a strike it said was unintended",
      "image": "https://th-i.thgim.com/public/incoming/92tkqe/article71830095.ece/alternates/LANDSCAPE_1200/Nepal_Israel_UN_Peackeepers_22658.jpg"
-    },
-    {
-     "source": "Nations unies (en)",
-     "titre": "Four Nepalese peacekeepers killed after Israeli military strikes UN position in the Golan",
-     "lien": "https://news.un.org/feed/view/en/story/2026/12/1169017",
-     "resume": "Four Nepalese peacekeepers were killed early on Wednesday when their position in the Golan – a demilitarised zone along the Israel-Syria border – was struck by fire from the Israel Defence Forces.",
-     "image": "https://global.unitednations.entermediadb.net/assets/mediadb/services/module/asset/downloads/preset/Collections/Embargoed/29-07-2024-Unsplash-Golan-Heights-04.jpg/image560x340cropped.jpg"
     }
    ],
    "dossier": {
@@ -1688,12 +1629,12 @@
     "note_enjeu": 0
    },
    "decision": "écarté",
-   "motif": "porte 6 : section « Géopolitique » déjà approvisionnée (69 sujets en attente)",
+   "motif": "porte 6 : section « Géopolitique » déjà approvisionnée (70 sujets en attente)",
    "domaine": "geopolitique"
   },
   {
    "id": "why-are-countries-still-cutting-trade-deals-with-trump",
-   "rang": 18,
+   "rang": 17,
    "titre_brut": "Why Are Countries Still Cutting Trade Deals with Trump?",
    "score": {
     "couverture": 26.7,
@@ -1772,101 +1713,95 @@
     "question": ""
    },
    "decision": "écarté",
-   "motif": "porte 6 : section « Géopolitique » déjà approvisionnée (69 sujets en attente)",
+   "motif": "porte 6 : section « Géopolitique » déjà approvisionnée (70 sujets en attente)",
    "domaine": "geopolitique"
   },
   {
-   "id": "cuba-sous-pression-americaine-un-recul-economique-pire-que-p",
-   "rang": 19,
-   "titre_brut": "Cuba : sous pression américaine, un recul économique pire que pendant le Covid",
+   "id": "le-president-algerien-relance-la-france-sur-l-indemnisation-",
+   "rang": 18,
+   "titre_brut": "Le président algérien relance la France sur l'indemnisation des victimes des essais nucléaires",
    "score": {
-    "couverture": 20.0,
-    "diversite": 7.5,
+    "couverture": 33.3,
+    "diversite": 2.5,
     "profondeur": 20,
     "fraicheur": 15,
-    "nouveaute": 15,
-    "total": 77.5
+    "nouveaute": 8,
+    "total": 78.8
    },
-   "theme": "etats-unis",
+   "theme": "politique-france",
    "saturation_theme": {
-    "theme": "etats-unis",
-    "editions_14j": 0
+    "theme": "politique-france",
+    "editions_14j": 1
    },
    "registres_probables": [
-    "geopolitique"
+    "geopolitique",
+    "france"
    ],
    "medias": [
-    "Le Devoir",
-    "Nations unies",
-    "Ouest-France"
+    "France Info",
+    "Jeune Afrique",
+    "Le Monde",
+    "Politis",
+    "Vie-publique"
    ],
    "pays": [
-    "CA",
-    "FR",
-    "INT"
+    "FR"
    ],
    "familles": [
     "actu",
-    "recherche"
+    "fond"
    ],
-   "date_la_plus_recente": "2026-12-19T00:17:16+00:00",
+   "date_la_plus_recente": "2026-12-18T22:00:02+01:00",
    "articles": [
     {
-     "source": "Ouest-France",
-     "titre": "Sous pression américaine et en pleine crise sociale et énergétique, Cuba vit un recul économique pire que pendant le Covid",
-     "lien": "https://www.ouest-france.fr/monde/cuba/sous-pression-americaine-et-en-pleine-crise-sociale-et-energetique-cuba-vit-un-recul-economique-pire-que-pendant-le-covid-9567b11a-fb2a-11f1-ac39-07ca3283b1bc?utm_source=fluxpublicactu&utm_medium=fluxrss&utm_campaign=banquedecontenu",
-     "resume": "Sous blocus économique américain, Cuba étouffe. L’économie devrait fortement reculer en 2026, avec un plongeon du produit intérieur brut estimé à 12 %, soit davantage que durant la pandémie de Covid-19.",
-     "image": "https://media.ouest-france.fr/v1/pictures/MjAyNjEyYmUzODE0MWE1Nzg0MjIwMmRlMDM5ZDM2OGMzNjQ1MmY?width=320&height=240&focuspoint=50%2C25&cropresize=1&client_id=bpeditorial&sign=e9ed1137c51d948740f57f432ee2a0e3854fbc43b250a5099a8d88c138fec1bf"
+     "source": "Le Monde — Afrique",
+     "titre": "Le président algérien relance la France sur l’indemnisation des victimes des essais nucléaires",
+     "lien": "https://www.lemonde.fr/afrique/article/2026/12/17/le-president-algerien-relance-la-france-sur-l-indemnisation-des-victimes-des-essais-nucleaires_6822391_3212.html",
+     "resume": "La France « doit payer, qu’elle le veuille ou non, et nettoyer » les sites contaminés, a déclaré Abdelmadjid Tebboune, mercredi, alors que le gouvernement français a saisi le Conseil constitutionnel après l’adoption d’un",
+     "image": "https://img.lemde.fr/2026/11/29/928/0/5568/2784/644/322/60/0/f4bfc65_ftp-1-7gdrj3jrh9eg-6c7af113466c4d6092ce5d0558d50493-0-9936066a1bd54bc9bc9eee326cf00e7e.jpg"
     },
     {
-     "source": "Nations unies (fr)",
-     "titre": "À Cuba, la crise économique vire à l’urgence humanitaire",
-     "lien": "https://news.un.org/feed/view/fr/story/2026/12/1160023",
-     "resume": "Près d’un Cubain sur dix souffre d’un niveau urgent d’insécurité alimentaire. Dans une île où les pénuries de carburant paralysent une partie des services publics, le durcissement des sanctions américaines a plongé une é",
-     "image": "https://global.unitednations.entermediadb.net/assets/mediadb/services/module/asset/downloads/preset/Collections/Embargoed/2026/10/29-10-2026-Adobe-Stock-Cuba-Havana-03.jpg/image560x340cropped.jpg"
+     "source": "France Info — monde",
+     "titre": "Le président algérien relance la France sur l'indemnisation des victimes des essais nucléaires",
+     "lien": "https://www.franceinfo.fr/monde/afrique/algerie/le-president-algerien-relance-la-france-sur-l-indemnisation-des-victimes-des-essais-nucleaires_8335791.html#xtor=RSS-3-%5Bmonde%5D",
+     "resume": "La France “doit payer [des indemnisations] qu’elle le veuille ou non”, a estimé le président algérien Abdelmadjid Tebboune, le 16 décembre, au sujet des 17 essais nucléaires français menés dans les années 1960 dans le Sa",
+     "image": "https://www.franceinfo.fr/pictures/mE5nLGWlLn1NQrhpyjjn1N_6AKU/0x0:1080x1920/fit-in/432x243/filters:upscale():fill(blur):format(jpg)/2026/12/18/6b2596f3c8b66120100850.jpg"
     },
     {
-     "source": "Le Devoir (Québec)",
-     "titre": "Cuba crée un recul économique pire que pendant la COVID-19",
-     "lien": "https://www.ledevoir.com/monde/ameriques/1033739/cuba-cree-recul-economique-pire-pendant-covid-19",
-     "resume": "La Havane et Washington traversent leur plus grave crise diplomatique depuis des décennies."
+     "source": "France Info — monde",
+     "titre": "Le président algérien Abdelmadjid Tebboune relance la France sur l'indemnisation des victimes des essais nucléaires dans le Sahara",
+     "lien": "https://www.franceinfo.fr/monde/afrique/algerie/le-president-algerien-abdelmadjid-tebboune-relance-la-france-sur-l-indemnisation-des-victimes-des-essais-nucleaires-dans-le-sahara_8334852.html#xtor=RSS-3-%5Bmonde%5D",
+     "resume": "La France \"doit payer qu'elle le veuille ou non\", a estimé le dirigeant, au sujet des 17 essais menés dans les années 1960 dans le Sahara algérien.",
+     "image": "https://www.franceinfo.fr/pictures/fpYyh98FvEVG24f_9_7GweNSDxM/0x0:5760x3240/432x243/filters:format(jpg)/2026/12/18/6b2506b0b835f806802719.jpg"
     }
    ],
    "dossier": {
-    "accroche": "Cuba sous blocus américain : l'économie peut-elle survivre à une chute du PIB de 12 % ?",
-    "horizon": "court",
+    "accroche": "",
+    "horizon": "",
     "scenarios": {
-     "favorable": "Levée partielle des sanctions américaines ou aide humanitaire massive de l'UE et de l'ONU ; le PIB se stabilise autour de -3 % en 2027 et l'insécurité alimentaire recule à 5 % de la population.",
-     "stable": "Maintien du blocus et aide humanitaire minimale ; le PIB continue de baisser de 5 à 7 % en 2027, l'insécurité alimentaire touche 8 à 10 % des Cubains.",
-     "degrade": "Durcissement des sanctions et effondrement des infrastructures ; le PIB chute de 15 % supplémentaires, l'insécurité alimentaire atteint 20 % de la population, crise humanitaire ouverte."
+     "favorable": "",
+     "stable": "",
+     "degrade": ""
     },
-    "contexte": "Le 18 décembre 2026, plusieurs médias rapportent que l'économie cubaine est en crise sévère sous le blocus américain. Le PIB devrait reculer de 12 % en 2026, soit plus que pendant la pandémie de Covid-19. Près d'un Cubain sur dix souffre d'insécurité alimentaire urgente, selon les Nations unies. Les pénuries de carburant paralysent une partie des services publics. La Havane et Washington traversent leur plus grave crise diplomatique depuis des décennies.",
-    "mots_cles": [
-     "Cuba",
-     "blocus américain",
-     "PIB -12%",
-     "insécurité alimentaire",
-     "crise énergétique",
-     "sanctions",
-     "2026"
-    ],
-    "a_verifier": "Chiffre exact du PIB 2026 (12 %), source ONU sur l'insécurité alimentaire, date de la prochaine échéance diplomatique (ex. renouvellement de sanctions).",
-    "retenu": true,
-    "motif_ecart": "",
-    "rationnel": "La question : l'économie cubaine peut-elle éviter un effondrement humanitaire durable face au durcissement des sanctions américaines et à la crise énergétique, d'ici fin 2027 ? L'issue est ouverte car le PIB chute de 12 % en 2026, pire que pendant le Covid, et près d'un Cubain sur dix souffre d'insécurité alimentaire urgente. Le scénario favorable serait une levée partielle des sanctions ou une aide internationale massive ; le stable, une stabilisation à bas niveau avec maintien de l'aide humanitaire ; le dégradé, un effondrement sanitaire et social aggravé par les pénuries de carburant. L'enjeu pour un lecteur français est la stabilité régionale des Caraïbes et le précédent diplomatique d'un blocus américain durci.",
+    "contexte": "",
+    "mots_cles": [],
+    "a_verifier": "",
+    "retenu": false,
+    "motif_ecart": "La déclaration de Tebboune est une relance politique, mais l'issue (indemnisation) est déjà en cours via une proposition de loi et un recours au Conseil constitutionnel ; pas d'issue ouverte à trancher en trois scénarios.",
+    "rationnel": "",
     "doublon_de": null,
-    "question": "L'économie cubaine peut-elle éviter un effondrement humanitaire durable face au durcissement des sanctions américaines et à la crise énergétique, d'ici fin 2027 ?",
+    "question": "",
     "registre": "geopolitique",
-    "importance": 4,
-    "note_enjeu": 4
+    "importance": 3,
+    "note_enjeu": 1
    },
-   "decision": "ajouté",
-   "motif": "",
+   "decision": "écarté",
+   "motif": "porte 6 : section « Géopolitique » déjà approvisionnée (70 sujets en attente)",
    "domaine": "geopolitique"
   },
   {
    "id": "lead-s-korea-calls-on-japan-to-align-defense-policy-with-war",
-   "rang": 20,
+   "rang": 19,
    "titre_brut": "(LEAD) S. Korea calls on Japan to align defense policy with war-renouncing constitution after security document revisions",
    "score": {
     "couverture": 20.0,
@@ -1950,102 +1885,13 @@
     "importance": 4,
     "note_enjeu": 4
    },
-   "decision": "ajouté",
-   "motif": "",
+   "decision": "écarté",
+   "motif": "porte 4 : doublon de « Japon révise sa politique de défense : la Corée du Sud peut-elle obtenir un alignement sur »",
    "domaine": "geopolitique"
   },
   {
-   "id": "u-k-inflation-holds-steady-as-boe-officials-decide-on-key-ra",
-   "rang": 21,
-   "titre_brut": "U.K. Inflation Holds Steady as BOE Officials Decide on Key Rate",
-   "score": {
-    "couverture": 20.0,
-    "diversite": 5.0,
-    "profondeur": 20,
-    "fraicheur": 15,
-    "nouveaute": 15,
-    "total": 75.0
-   },
-   "theme": "marches-taux",
-   "saturation_theme": {
-    "theme": "marches-taux",
-    "editions_14j": 0
-   },
-   "registres_probables": [
-    "economie",
-    "sciences",
-    "geopolitique"
-   ],
-   "medias": [
-    "BBC",
-    "ScienceDaily",
-    "Wall Street Journal"
-   ],
-   "pays": [
-    "GB",
-    "US"
-   ],
-   "familles": [
-    "actu",
-    "recherche"
-   ],
-   "date_la_plus_recente": "2026-12-17T23:48:39-05:00",
-   "articles": [
-    {
-     "source": "BBC — économie",
-     "titre": "UK inflation rate holds steady as cheaper fuel offsets higher food costs",
-     "lien": "https://www.bbc.co.uk/news/articles/ck1ewx698w3qo?at_medium=RSS&at_campaign=rss",
-     "resume": "Lower prices for diesel and petrol have helped offset higher inflation in food and clothing, the Office for National Statistics said.",
-     "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/811b/live/09501600-f91c-11f1-82c0-4df17a7fd7e0.jpg"
-    },
-    {
-     "source": "ScienceDaily",
-     "titre": "A few days of high-fat eating could fuel inflammation for weeks",
-     "lien": "https://www.sciencedaily.com/releases/2026/12/261215075919.htm",
-     "resume": "Just a few days of eating a high-fat diet can dramatically amplify inflammation in mice and leave the immune system primed to overreact weeks later. The discovery suggests that recent dietary choices may influence inflam"
-    },
-    {
-     "source": "Wall Street Journal — monde",
-     "titre": "U.K. Inflation Holds Steady as BOE Officials Decide on Key Rate",
-     "lien": "https://www.wsj.com/world/uk/u-k-inflation-holds-steady-raising-chances-of-boe-rate-hold-c09e11b3?mod=rss_worldnews",
-     "resume": "The data is the latest in a series of indicators to suggest price pressures are weaker than feared as officials at the Bank of England meet to decide on borrowing costs.",
-     "image": "https://images.wsj.net/im-49680951"
-    }
-   ],
-   "dossier": {
-    "contexte": "Le 18 décembre 2026, l'Office for National Statistics britannique annonce que l'inflation au Royaume-Uni est restée stable, les prix des carburants (diesel et essence) ayant baissé, compensant la hausse des prix de l'alimentation et de l'habillement. Cette publication intervient alors que les responsables de la Banque d'Angleterre (BOE) se réunissent pour décider du taux directeur. L'inflation sous-jacente et celle des services restent surveillées de près.",
-    "doublon_de": null,
-    "accroche": "L'inflation britannique stable : la Banque d'Angleterre va-t-elle baisser ses taux ?",
-    "scenarios": {
-     "favorable": "La BOE abaisse son taux directeur de 25 points de base d'ici mars 2027, l'inflation sous-jacente passant sous 2 %. Le marché anticipe une détente monétaire, stimulant la consommation et l'investissement.",
-     "stable": "La BOE maintient son taux inchangé jusqu'à fin 2027, l'inflation globale oscillant entre 2 % et 2,5 % sans signal clair de baisse durable. Les prix des services restent rigides.",
-     "degrade": "La BOE relève son taux de 25 points de base d'ici juin 2027, l'inflation des services dépassant 4 % malgré la baisse des carburants, provoquant un ralentissement économique et une hausse du chômage."
-    },
-    "registre": "economie",
-    "horizon": "court",
-    "rationnel": "La question : la Banque d'Angleterre va-t-elle abaisser son taux directeur d'ici fin 2027, le maintenir, ou le relever face à une inflation qui reste stable mais dont les composantes divergent ? L'issue est ouverte car l'inflation globale (IPC) est stable, mais les prix des carburants baissent tandis que ceux de l'alimentation et de l'habillement augmentent, créant des signaux contradictoires pour les décideurs. Les marchés financiers et les analystes divergent sur la prochaine décision de taux, qui dépendra de l'évolution de l'inflation sous-jacente et des services. Pour un lecteur français, cette décision influence les taux d'intérêt en zone euro par contagion et les perspectives de récession ou de reprise au Royaume-Uni, partenaire commercial majeur.",
-    "importance": 4,
-    "motif_ecart": "",
-    "a_verifier": "Vérifier le taux d'inflation exact publié (IPC global et sous-jacent), les minutes de la réunion de la BOE du 18 décembre, les prévisions de croissance du PIB britannique pour 2027.",
-    "note_enjeu": 4,
-    "mots_cles": [
-     "Royaume-Uni inflation décembre 2026",
-     "Banque d'Angleterre taux directeur",
-     "BOE décision taux décembre 2026",
-     "inflation alimentation Royaume-Uni",
-     "prix carburants Royaume-Uni",
-     "Office for National Statistics UK"
-    ],
-    "retenu": true,
-    "question": "La Banque d'Angleterre va-t-elle abaisser son taux directeur d'ici fin 2027, le maintenir, ou le relever face à une inflation qui reste stable mais dont les composantes divergent ?"
-   },
-   "decision": "écarté",
-   "motif": "porte 4 : doublon de « Taux d'intérêt : les banques centrales peuvent-elles baisser durablement les taux ? »",
-   "domaine": "economie"
-  },
-  {
    "id": "affaire-des-assistants-du-rn-le-pen-ne-voit-aucune-raison-po",
-   "rang": 22,
+   "rang": 20,
    "titre_brut": "Affaire des assistants du RN : Le Pen ne voit « aucune raison pour l’instant » de retirer son pourvoi en cassation",
    "score": {
     "couverture": 26.7,
@@ -2062,8 +1908,8 @@
    },
    "registres_probables": [
     "france",
-    "geopolitique",
-    "sciences"
+    "sciences",
+    "economie"
    ],
    "medias": [
     "20 Minutes",
@@ -2135,7 +1981,7 @@
   },
   {
    "id": "german-states-approve-commission-to-explore-banning-far-righ",
-   "rang": 23,
+   "rang": 21,
    "titre_brut": "German states approve commission to explore banning far-right AfD",
    "score": {
     "couverture": 33.3,
@@ -2221,14 +2067,97 @@
     "importance": 4,
     "note_enjeu": 4
    },
-   "decision": "ajouté",
-   "motif": "",
+   "decision": "écarté",
+   "motif": "porte 4 : doublon de « Allemagne : 12 Länder veulent explorer une interdiction de l'AfD, la procédure peut-elle a »",
    "domaine": "geopolitique"
   },
   {
-   "id": "ukraine-le-pont-de-crimee-de-nouveau-frappe-par-l-armee-ukra",
-   "rang": 24,
-   "titre_brut": "Ukraine : le pont de Crimée de nouveau frappé par l'armée ukrainienne",
+   "id": "australia-s-bondi-inquiry-says-hanukkah-shooting-may-not-hav",
+   "rang": 22,
+   "titre_brut": "Australia's Bondi inquiry says Hanukkah shooting may not have been preventable",
+   "score": {
+    "couverture": 33.3,
+    "diversite": 10.0,
+    "profondeur": 0,
+    "fraicheur": 15,
+    "nouveaute": 15,
+    "total": 73.3
+   },
+   "theme": null,
+   "saturation_theme": {
+    "theme": null,
+    "editions_14j": 0
+   },
+   "registres_probables": [
+    "geopolitique"
+   ],
+   "medias": [
+    "Euronews",
+    "Haaretz",
+    "RTE",
+    "Sky News",
+    "The Telegraph"
+   ],
+   "pays": [
+    "EU",
+    "GB",
+    "IE",
+    "IL"
+   ],
+   "familles": [
+    "actu"
+   ],
+   "date_la_plus_recente": "2026-12-18T11:04:08+01:00",
+   "articles": [
+    {
+     "source": "Euronews",
+     "titre": "Australian inquiry on antisemitism finds no intelligence failures before Bondi Hanukkah shooting",
+     "lien": "https://www.euronews.com/2026/12/18/australian-inquiry-on-antisemitism-finds-no-intelligence-failures-before-bondi-hanukkah-sh",
+     "resume": "A royal commission into antisemitism in Australia found \"no reasonable basis\" to say intelligence failures led to the Bondi Beach attack, but warned there was an enduring threat to Jewish Australians."
+    },
+    {
+     "source": "The Telegraph",
+     "titre": "Intelligence failings not to blame for Bondi terror, inquiry finds",
+     "lien": "https://www.telegraph.co.uk/world-news/2026/12/18/bondi-beach-terror-antisemitism-royal-commission-report/",
+     "resume": "Jewish Australians face ‘significant and continuing’ threat, royal commission into deadly shooting reveals",
+     "image": "https://www.telegraph.co.uk/content/dam/world-news/2026/12/18/TELEMMGLPICT000515279674_17975652673520_trans_NvBQzQNjv4BqpVlberWd9EgFPZtcLiMQf0Rf_Wk3V23H2268P_XkPxc.jpeg"
+    },
+    {
+     "source": "Sky News — monde",
+     "titre": "Bondi inquiry finds no intelligence failure before deadly attack on Jewish event",
+     "lien": "https://news.sky.com/story/bondi-beach-shooting-inquiry-finds-no-intelligence-failure-before-attack-on-jewish-hanukkah-event-13625223",
+     "resume": "An inquiry into the mass shooting at Bondi Beach has found \"no reasonable basis\" that intelligence agencies or more police could have prevented it.",
+     "image": "https://e3.365dm.com/25/12/1920x1080/skynews-bondi-beach-shooting_7109666.jpg?20261218101213"
+    }
+   ],
+   "dossier": {
+    "rationnel": "",
+    "note_enjeu": 0,
+    "registre": "geopolitique",
+    "contexte": "",
+    "a_verifier": "",
+    "motif_ecart": "L'enquête est déjà rendue, l'issue est tranchée (pas de défaillance), et il n'y a pas de problématique ouverte à scénariser.",
+    "retenu": false,
+    "horizon": "",
+    "importance": 2,
+    "mots_cles": [],
+    "accroche": "",
+    "scenarios": {
+     "favorable": "",
+     "stable": "",
+     "degrade": ""
+    },
+    "doublon_de": null,
+    "question": ""
+   },
+   "decision": "écarté",
+   "motif": "porte 6 : section « Géopolitique » déjà approvisionnée (70 sujets en attente)",
+   "domaine": "geopolitique"
+  },
+  {
+   "id": "guerre-en-ukraine-le-pont-de-crimee-de-nouveau-frappe-par-ki",
+   "rang": 23,
+   "titre_brut": "Guerre en Ukraine : le pont de Crimée de nouveau frappé par Kiev",
    "score": {
     "couverture": 40.0,
     "diversite": 10.0,
@@ -2267,7 +2196,7 @@
    "familles": [
     "actu"
    ],
-   "date_la_plus_recente": "2026-12-18T21:45:15+00:00",
+   "date_la_plus_recente": "2026-12-19T05:13:33+00:00",
    "articles": [
     {
      "source": "Euronews",
@@ -2291,32 +2220,41 @@
     }
    ],
    "dossier": {
-    "accroche": "",
-    "horizon": "",
+    "mots_cles": [
+     "pont de Crimée",
+     "Ukraine",
+     "frappe",
+     "logistique russe",
+     "Kiev",
+     "Crimée",
+     "effondrement",
+     "trafic ferroviaire"
+    ],
     "scenarios": {
-     "favorable": "",
-     "stable": "",
-     "degrade": ""
+     "favorable": "Les frappes ukrainiennes rendent le pont inutilisable pendant plusieurs mois, obligeant la Russie à utiliser des voies terrestres plus longues et vulnérables.",
+     "stable": "La Russie répare les dégâts en quelques semaines et le pont reste opérationnel, mais sous menace constante de nouvelles frappes.",
+     "degrade": "La Russie intensifie ses représailles contre les infrastructures ukrainiennes, et le pont est définitivement sécurisé par un bouclier antiaérien renforcé."
     },
-    "contexte": "",
-    "mots_cles": [],
-    "a_verifier": "",
-    "retenu": false,
-    "motif_ecart": "Événement militaire ponctuel, sans mécanisme de fond clair pour trois scénarios chiffrables ; l'issue est déjà tranchée par la frappe.",
-    "rationnel": "",
     "doublon_de": null,
-    "question": "",
-    "registre": "geopolitique",
-    "importance": 3,
-    "note_enjeu": 2
+    "question": "Les frappes ukrainiennes répétées sur le pont de Crimée peuvent-elles le rendre inutilisable d'ici fin 2027, ou la Russie parviendra-t-elle à le maintenir opérationnel ?",
+    "accroche": "Pont de Crimée de nouveau frappé : l'Ukraine peut-elle couper la logistique russe vers le front sud ?",
+    "horizon": "court",
+    "rationnel": "La question : Les frappes ukrainiennes répétées sur le pont de Crimée peuvent-elles le rendre inutilisable d'ici fin 2027, ou la Russie parviendra-t-elle à le maintenir opérationnel ? L'issue est ouverte car Kiev a frappé les sections routière et ferroviaire en novembre 2026, provoquant un effondrement partiel, mais Moscou répare rapidement et renforce la défense antiaérienne. Le scénario favorable serait une coupure durable ; le stable, des dommages réparés ; le dégradé, une escalade russe en représailles. L'enjeu pour un lecteur français est l'évolution du conflit ukrainien et la sécurité en Europe.",
+    "motif_ecart": "",
+    "note_enjeu": 4,
+    "contexte": "En novembre 2026, les forces ukrainiennes ont mené des frappes majeures contre le pont de Crimée, touchant les sections routière et ferroviaire et provoquant un effondrement partiel. Le trafic ferroviaire a été suspendu plusieurs heures avant de reprendre. Le pont, achevé en 2018, est une artère logistique cruciale pour l'armée russe dans le sud de l'Ukraine. Trois civils ont été tués dans une frappe distincte à Louhansk.",
+    "a_verifier": "Date précise des frappes de novembre 2026 ; état actuel du pont ; capacité de réparation russe ; nombre de frappes précédentes.",
+    "importance": 4,
+    "retenu": true,
+    "registre": "geopolitique"
    },
    "decision": "écarté",
-   "motif": "porte 6 : section « Géopolitique » déjà approvisionnée (69 sujets en attente)",
+   "motif": "porte 4 : doublon de « La frappe ukrainienne sur le pont de Crimée peut-elle couper la logistique russe ? »",
    "domaine": "geopolitique"
   },
   {
    "id": "des-eleves-fran-ais-en-stage-sur-des-bases-israeliennes-le-m",
-   "rang": 25,
+   "rang": 24,
    "titre_brut": "Des élèves français en stage sur des bases israéliennes ? Le ministre de l’Éducation nationale ouvre une enquête",
    "score": {
     "couverture": 40.0,
@@ -2401,12 +2339,283 @@
     "note_enjeu": 3
    },
    "decision": "écarté",
-   "motif": "porte 6 : section « Actu. française » déjà approvisionnée (17 sujets en attente)",
+   "motif": "porte 6 : section « Actu. française » déjà approvisionnée (18 sujets en attente)",
    "domaine": "france"
   },
   {
-   "id": "loi-du-11-decembre-2026-visant-a-reconna-tre-une-politique-n",
+   "id": "u-k-inflation-holds-steady-as-boe-officials-decide-on-key-ra",
+   "rang": 25,
+   "titre_brut": "U.K. Inflation Holds Steady as BOE Officials Decide on Key Rate",
+   "score": {
+    "couverture": 20.0,
+    "diversite": 5.0,
+    "profondeur": 20,
+    "fraicheur": 10,
+    "nouveaute": 15,
+    "total": 70.0
+   },
+   "theme": "marches-taux",
+   "saturation_theme": {
+    "theme": "marches-taux",
+    "editions_14j": 0
+   },
+   "registres_probables": [
+    "economie",
+    "sciences",
+    "geopolitique"
+   ],
+   "medias": [
+    "BBC",
+    "ScienceDaily",
+    "Wall Street Journal"
+   ],
+   "pays": [
+    "GB",
+    "US"
+   ],
+   "familles": [
+    "actu",
+    "recherche"
+   ],
+   "date_la_plus_recente": "2026-12-17T23:48:39-05:00",
+   "articles": [
+    {
+     "source": "BBC — économie",
+     "titre": "UK inflation rate holds steady as cheaper fuel offsets higher food costs",
+     "lien": "https://www.bbc.co.uk/news/articles/ck1ewx698w3qo?at_medium=RSS&at_campaign=rss",
+     "resume": "Lower prices for diesel and petrol have helped offset higher inflation in food and clothing, the Office for National Statistics said.",
+     "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/811b/live/09501600-f91c-11f1-82c0-4df17a7fd7e0.jpg"
+    },
+    {
+     "source": "ScienceDaily",
+     "titre": "A few days of high-fat eating could fuel inflammation for weeks",
+     "lien": "https://www.sciencedaily.com/releases/2026/12/261215075919.htm",
+     "resume": "Just a few days of eating a high-fat diet can dramatically amplify inflammation in mice and leave the immune system primed to overreact weeks later. The discovery suggests that recent dietary choices may influence inflam"
+    },
+    {
+     "source": "Wall Street Journal — monde",
+     "titre": "U.K. Inflation Holds Steady as BOE Officials Decide on Key Rate",
+     "lien": "https://www.wsj.com/world/uk/u-k-inflation-holds-steady-raising-chances-of-boe-rate-hold-c09e11b3?mod=rss_worldnews",
+     "resume": "The data is the latest in a series of indicators to suggest price pressures are weaker than feared as officials at the Bank of England meet to decide on borrowing costs.",
+     "image": "https://images.wsj.net/im-49680951"
+    }
+   ],
+   "dossier": {
+    "contexte": "Le 18 décembre 2026, l'Office for National Statistics britannique annonce que l'inflation au Royaume-Uni est restée stable, les prix des carburants (diesel et essence) ayant baissé, compensant la hausse des prix de l'alimentation et de l'habillement. Cette publication intervient alors que les responsables de la Banque d'Angleterre (BOE) se réunissent pour décider du taux directeur. L'inflation sous-jacente et celle des services restent surveillées de près.",
+    "doublon_de": null,
+    "accroche": "L'inflation britannique stable : la Banque d'Angleterre va-t-elle baisser ses taux ?",
+    "scenarios": {
+     "favorable": "La BOE abaisse son taux directeur de 25 points de base d'ici mars 2027, l'inflation sous-jacente passant sous 2 %. Le marché anticipe une détente monétaire, stimulant la consommation et l'investissement.",
+     "stable": "La BOE maintient son taux inchangé jusqu'à fin 2027, l'inflation globale oscillant entre 2 % et 2,5 % sans signal clair de baisse durable. Les prix des services restent rigides.",
+     "degrade": "La BOE relève son taux de 25 points de base d'ici juin 2027, l'inflation des services dépassant 4 % malgré la baisse des carburants, provoquant un ralentissement économique et une hausse du chômage."
+    },
+    "registre": "economie",
+    "horizon": "court",
+    "rationnel": "La question : la Banque d'Angleterre va-t-elle abaisser son taux directeur d'ici fin 2027, le maintenir, ou le relever face à une inflation qui reste stable mais dont les composantes divergent ? L'issue est ouverte car l'inflation globale (IPC) est stable, mais les prix des carburants baissent tandis que ceux de l'alimentation et de l'habillement augmentent, créant des signaux contradictoires pour les décideurs. Les marchés financiers et les analystes divergent sur la prochaine décision de taux, qui dépendra de l'évolution de l'inflation sous-jacente et des services. Pour un lecteur français, cette décision influence les taux d'intérêt en zone euro par contagion et les perspectives de récession ou de reprise au Royaume-Uni, partenaire commercial majeur.",
+    "importance": 4,
+    "motif_ecart": "",
+    "a_verifier": "Vérifier le taux d'inflation exact publié (IPC global et sous-jacent), les minutes de la réunion de la BOE du 18 décembre, les prévisions de croissance du PIB britannique pour 2027.",
+    "note_enjeu": 4,
+    "mots_cles": [
+     "Royaume-Uni inflation décembre 2026",
+     "Banque d'Angleterre taux directeur",
+     "BOE décision taux décembre 2026",
+     "inflation alimentation Royaume-Uni",
+     "prix carburants Royaume-Uni",
+     "Office for National Statistics UK"
+    ],
+    "retenu": true,
+    "question": "La Banque d'Angleterre va-t-elle abaisser son taux directeur d'ici fin 2027, le maintenir, ou le relever face à une inflation qui reste stable mais dont les composantes divergent ?"
+   },
+   "decision": "écarté",
+   "motif": "porte 4 : doublon de « Taux d'intérêt : les banques centrales peuvent-elles baisser durablement les taux ? »",
+   "domaine": "economie"
+  },
+  {
+   "id": "un-immense-gachis-le-bhv-s-achemine-vers-une-liquidation-jud",
    "rang": 26,
+   "titre_brut": "«Un immense gâchis» : le BHV s’achemine vers une liquidation judiciaire, après 170 ans d’existence",
+   "score": {
+    "couverture": 33.3,
+    "diversite": 5.0,
+    "profondeur": 0,
+    "fraicheur": 15,
+    "nouveaute": 15,
+    "total": 68.3
+   },
+   "theme": null,
+   "saturation_theme": {
+    "theme": null,
+    "editions_14j": 0
+   },
+   "registres_probables": [
+    "economie"
+   ],
+   "medias": [
+    "20 Minutes",
+    "BFM",
+    "BFM TV",
+    "La Libre",
+    "Le Figaro"
+   ],
+   "pays": [
+    "BE",
+    "FR"
+   ],
+   "familles": [
+    "actu"
+   ],
+   "date_la_plus_recente": "2026-12-19T05:37:54+00:00",
+   "articles": [
+    {
+     "source": "Le Figaro — économie",
+     "titre": "«Un immense gâchis» : le BHV s’achemine vers une liquidation judiciaire, après 170 ans d’existence",
+     "lien": "https://www.lefigaro.fr/societes/le-bhv-s-achemine-vers-une-liquidation-judiciaire-apres-170-ans-d-existence-20261218",
+     "resume": "Le tribunal des activités économiques de Paris examinait ce vendredi les projets de reprise du grand magasin parisien, placé en redressement judiciaire depuis début novembre."
+    },
+    {
+     "source": "20 Minutes",
+     "titre": "Paris : « Un immense gâchis »… Le magasin BHV file vers la liquidation judiciaire après 170 ans d’existence",
+     "lien": "https://www.20minutes.fr/economie/4271044-20261218-paris-redressement-magasin-bhv-file-vers-liquidation-judiciaire-apres-170-ans-existence?at_medium=display&at_campaign=149",
+     "resume": "Le Bazar de l’Hôtel de Ville avait fait l’objet de trois offres de reprise qui ne sont pas parvenues à remplir toutes les conditions nécessaires",
+     "image": "https://img.20mn.fr/LQ7J20tnRCGYx979Tba1HSk/1200x768_le-bhv-marais-rouvre-ses-portes-apres-sa-fermeture-a-paris-avec-des-rayons-bien-vide-the-bhv-marais-reopens-its-doors-after-its-closure-in-paris-with-very-empty-shelves-paris-france-06-12-2026-sebaphoto-bhv-seba-028-credit-seba-sipa-2612070905"
+    },
+    {
+     "source": "BFM TV",
+     "titre": "Le BHV se dirige vers une liquidation judiciaire, 660 salariés licenciés",
+     "lien": "https://www.bfmtv.com/economie/video-le-bhv-se-dirige-vers-une-liquidation-judiciaire-660-salaries-licencies_VN-202612190076.html",
+     "resume": "Après 170 ans d’existence, le BHV, emblématique grand magasin parisien, placé en redressement judiciaire début novembre, s’achemine vers une liquidation judiciaire. À l’appel de l’intersyndicale, une centaine de salariés",
+     "image": "https://io-fsly-bfmtv.cdn.nextradiotv.com/qHCbSFcyGPV7QqzOAPCVeHrlSI4=/0x0:1280x720/800x0/images/Le-BHV-se-dirige-vers-une-liquidation-judiciaire-660-salaries-licencies-2404643.jpg"
+    }
+   ],
+   "dossier": {
+    "mots_cles": [
+     "BHV",
+     "liquidation judiciaire",
+     "Paris",
+     "660 salariés",
+     "redressement judiciaire",
+     "tribunal des activités économiques",
+     "reprise"
+    ],
+    "scenarios": {
+     "favorable": "Une offre de reprise est acceptée in extremis par le tribunal, sauvant une partie des emplois et le nom BHV.",
+     "stable": "Le tribunal prononce la liquidation, mais un repreneur rachète une partie des actifs et réembauche une fraction des salariés.",
+     "degrade": "Liquidation totale, fermeture définitive du magasin, licenciement des 660 salariés et disparition de l'enseigne."
+    },
+    "doublon_de": null,
+    "question": "Le BHV sera-t-il liquidé d'ici fin janvier 2027, ou une offre de reprise de dernière minute peut-elle sauver l'emblématique grand magasin parisien ?",
+    "accroche": "BHV vers la liquidation judiciaire : 660 salariés licenciés, le grand magasin parisien peut-il être sauvé ?",
+    "horizon": "court",
+    "rationnel": "La question : Le BHV sera-t-il liquidé d'ici fin janvier 2027, ou une offre de reprise de dernière minute peut-elle sauver l'emblématique grand magasin parisien ? L'issue est ouverte car le tribunal des activités économiques de Paris examine les offres de reprise ce 19 décembre 2026, mais aucune n'a rempli toutes les conditions. Le scénario favorable serait une reprise in extremis ; le stable, une liquidation avec reprise partielle ; le dégradé, une liquidation totale et la fermeture. L'enjeu pour un lecteur français est l'emploi (660 salariés) et la préservation d'un patrimoine commercial parisien.",
+    "motif_ecart": "",
+    "note_enjeu": 4,
+    "contexte": "Le BHV (Bazar de l'Hôtel de Ville), grand magasin parisien fondé il y a 170 ans, est placé en redressement judiciaire depuis début novembre 2026. Le tribunal des activités économiques de Paris examine ce 19 décembre les trois offres de reprise, mais aucune ne remplit les conditions nécessaires. L'intersyndicale appelle à la mobilisation. En cas de liquidation, 660 salariés seraient licenciés.",
+    "a_verifier": "Décision du tribunal ce 19 décembre 2026 ; détails des offres de reprise ; nombre exact de salariés ; échéance de la liquidation.",
+    "importance": 3,
+    "retenu": true,
+    "registre": "economie"
+   },
+   "decision": "écarté",
+   "motif": "porte 6 : section « Économie & finance » déjà approvisionnée (12 sujets en attente)",
+   "domaine": "economie"
+  },
+  {
+   "id": "la-france-va-t-elle-accepter-de-se-laisser-rabrouer-comme-un",
+   "rang": 27,
+   "titre_brut": "« La France va-t-elle accepter de se laisser rabrouer comme une écolière ? » : le Canada refuse d’extrader vers la France le coupable de l’attentat de la rue de Copernic",
+   "score": {
+    "couverture": 33.3,
+    "diversite": 5.0,
+    "profondeur": 0,
+    "fraicheur": 15,
+    "nouveaute": 15,
+    "total": 68.3
+   },
+   "theme": null,
+   "saturation_theme": {
+    "theme": null,
+    "editions_14j": 0
+   },
+   "registres_probables": [
+    "geopolitique",
+    "france",
+    "economie"
+   ],
+   "medias": [
+    "Le Devoir",
+    "Le Monde",
+    "Libération",
+    "RFI",
+    "Radio-Canada"
+   ],
+   "pays": [
+    "CA",
+    "FR"
+   ],
+   "familles": [
+    "actu"
+   ],
+   "date_la_plus_recente": "2026-12-19T03:07:33+00:00",
+   "articles": [
+    {
+     "source": "Le Monde — société",
+     "titre": "Attentat de la rue Copernic : le Canada refuse d’extrader en France Hassan Diab, condamné à perpétuité en 2023 : « On a le coupable et on ne veut pas qu’il paie pour ses actes ? »",
+     "lien": "https://www.lemonde.fr/societe/article/2026/12/18/attentat-de-la-rue-copernic-le-canada-refuse-d-extrader-en-france-hassan-diab-condamne-a-perpetuite-en-2023-on-a-le-coupable-et-on-ne-veut-pas-qu-il-paie-pour-ses-actes_6822871_3224.html",
+     "resume": "Le 3 octobre 1980, l’explosion d’une bombe posée sur une moto à proximité de la synagogue de la rue Copernic, à Paris, avait fait quatre morts et plusieurs dizaines de blessés.",
+     "image": "https://img.lemde.fr/2026/12/18/182/0/2500/1250/644/322/60/0/5bfb8f1_upload-1-bheihx7abgma-afp-20000920-app2000092055621-v3-highres-franceattentatcopernic.jpg"
+    },
+    {
+     "source": "Le Monde — international",
+     "titre": "Attentat de la rue Copernic : le Canada refuse d’extrader en France Hassan Diab, condamné à perpétuité en 2023 : « On a le coupable et on ne veut pas qu’il paie pour ses actes ? »",
+     "lien": "https://www.lemonde.fr/societe/article/2026/12/18/attentat-de-la-rue-copernic-le-canada-refuse-d-extrader-en-france-hassan-diab-condamne-a-perpetuite-en-2023-on-a-le-coupable-et-on-ne-veut-pas-qu-il-paie-pour-ses-actes_6822871_3224.html",
+     "resume": "Le 3 octobre 1980, l’explosion d’une bombe posée sur une moto à proximité de la synagogue de la rue Copernic, à Paris, avait fait quatre morts et plusieurs dizaines de blessés.",
+     "image": "https://img.lemde.fr/2026/12/18/182/0/2500/1250/644/322/60/0/5bfb8f1_upload-1-bheihx7abgma-afp-20000920-app2000092055621-v3-highres-franceattentatcopernic.jpg"
+    },
+    {
+     "source": "Le Monde — Europe",
+     "titre": "Attentat de la rue Copernic : le Canada refuse d’extrader en France Hassan Diab, condamné à perpétuité en 2023 : « On a le coupable et on ne veut pas qu’il paie pour ses actes ? »",
+     "lien": "https://www.lemonde.fr/societe/article/2026/12/18/attentat-de-la-rue-copernic-le-canada-refuse-d-extrader-en-france-hassan-diab-condamne-a-perpetuite-en-2023-on-a-le-coupable-et-on-ne-veut-pas-qu-il-paie-pour-ses-actes_6822871_3224.html",
+     "resume": "Le 3 octobre 1980, l’explosion d’une bombe posée sur une moto à proximité de la synagogue de la rue Copernic, à Paris, avait fait quatre morts et plusieurs dizaines de blessés.",
+     "image": "https://img.lemde.fr/2026/12/18/182/0/2500/1250/644/322/60/0/5bfb8f1_upload-1-bheihx7abgma-afp-20000920-app2000092055621-v3-highres-franceattentatcopernic.jpg"
+    }
+   ],
+   "dossier": {
+    "mots_cles": [
+     "attentat rue Copernic",
+     "Hassan Diab",
+     "extradition",
+     "Canada",
+     "France",
+     "condamnation par contumace",
+     "1980",
+     "synagogue"
+    ],
+    "scenarios": {
+     "favorable": "La France obtient l'extradition d'Hassan Diab après un recours judiciaire ou diplomatique, et il est incarcéré en France.",
+     "stable": "Le Canada maintient son refus, mais les deux pays poursuivent les discussions sans avancée majeure.",
+     "degrade": "Le Canada refuse définitivement, la France dénonce l'impunité et les relations bilatérales se dégradent."
+    },
+    "doublon_de": null,
+    "question": "La France parviendra-t-elle à obtenir l'extradition d'Hassan Diab, condamné par contumace pour l'attentat de la rue Copernic, d'ici fin 2027, ou le Canada maintiendra-t-il son refus ?",
+    "accroche": "Canada refuse d'extrader l'auteur de l'attentat de la rue Copernic : la France peut-elle obtenir justice ?",
+    "horizon": "moyen",
+    "rationnel": "La question : La France parviendra-t-elle à obtenir l'extradition d'Hassan Diab, condamné par contumace pour l'attentat de la rue Copernic, d'ici fin 2027, ou le Canada maintiendra-t-il son refus ? L'issue est ouverte car le Canada a refusé l'extradition, mais la France peut engager des recours diplomatiques ou juridiques. Le scénario favorable serait une extradition ; le stable, un statu quo avec des tensions diplomatiques ; le dégradé, une rupture des relations judiciaires. L'enjeu pour un lecteur français est la lutte contre l'impunité terroriste et la coopération judiciaire internationale.",
+    "motif_ecart": "",
+    "note_enjeu": 3,
+    "contexte": "Le 3 octobre 1980, une bombe explose près de la synagogue de la rue Copernic à Paris, faisant quatre morts et plusieurs dizaines de blessés. Hassan Diab, condamné à perpétuité par contumace en 2023, vit libre au Canada. Le Canada a refusé son extradition vers la France, provoquant l'indignation des victimes et des autorités françaises. La décision canadienne est motivée par des doutes sur les preuves.",
+    "a_verifier": "Date exacte du refus canadien ; motifs juridiques invoqués ; recours possibles pour la France ; réaction officielle des deux gouvernements.",
+    "importance": 3,
+    "retenu": true,
+    "registre": "geopolitique"
+   },
+   "decision": "écarté",
+   "motif": "porte 6 : section « Géopolitique » déjà approvisionnée (70 sujets en attente)",
+   "domaine": "geopolitique"
+  },
+  {
+   "id": "loi-du-11-decembre-2026-visant-a-reconna-tre-une-politique-n",
+   "rang": 28,
    "titre_brut": "Loi du 11 décembre 2026 visant à reconnaître une politique nationale d'adaptation au changement climatique et à adapter les mécanismes d'assurance",
    "score": {
     "couverture": 13.3,
@@ -2481,12 +2690,12 @@
     "note_enjeu": 4
    },
    "decision": "écarté",
-   "motif": "porte 6 : section « Actu. française » déjà approvisionnée (17 sujets en attente)",
+   "motif": "porte 6 : section « Actu. française » déjà approvisionnée (18 sujets en attente)",
    "domaine": "france"
   },
   {
    "id": "anna-s-archive-shuts-down-following-apparent-enforcement-act",
-   "rang": 27,
+   "rang": 29,
    "titre_brut": "Anna's Archive Shuts Down Following Apparent Enforcement Action * TorrentFreak",
    "score": {
     "couverture": 13.3,
@@ -2522,7 +2731,7 @@
      "source": "Hacker News",
      "titre": "Anna's Archive Torrent Swarm Triage",
      "lien": "https://project-elyx.github.io/ATor/",
-     "resume": "Article URL: https://project-elyx.github.io/ATor/ Comments URL: https://news.ycombinator.com/item?id=50955002 Points: 945 # Comments: 288"
+     "resume": "Article URL: https://project-elyx.github.io/ATor/ Comments URL: https://news.ycombinator.com/item?id=50955002 Points: 1004 # Comments: 293"
     },
     {
      "source": "Hacker News",
@@ -2562,8 +2771,89 @@
    "domaine": "culture"
   },
   {
+   "id": "est-de-la-rdc-a-minembwe-la-crise-humanitaire-vire-au-bras-d",
+   "rang": 30,
+   "titre_brut": "Est de la RDC : à Minembwe, la crise humanitaire vire au bras de fer diplomatique",
+   "score": {
+    "couverture": 13.3,
+    "diversite": 5.0,
+    "profondeur": 20,
+    "fraicheur": 15,
+    "nouveaute": 15,
+    "total": 68.3
+   },
+   "theme": null,
+   "saturation_theme": {
+    "theme": null,
+    "editions_14j": 0
+   },
+   "registres_probables": [
+    "geopolitique"
+   ],
+   "medias": [
+    "Jeune Afrique",
+    "Nations unies"
+   ],
+   "pays": [
+    "FR",
+    "INT"
+   ],
+   "familles": [
+    "actu",
+    "recherche"
+   ],
+   "date_la_plus_recente": "2026-12-18T17:58:47+00:00",
+   "articles": [
+    {
+     "source": "Nations unies (fr)",
+     "titre": "À Cuba, la crise économique vire à l’urgence humanitaire",
+     "lien": "https://news.un.org/feed/view/fr/story/2026/12/1160023",
+     "resume": "Près d’un Cubain sur dix souffre d’un niveau urgent d’insécurité alimentaire. Dans une île où les pénuries de carburant paralysent une partie des services publics, le durcissement des sanctions américaines a plongé une é",
+     "image": "https://global.unitednations.entermediadb.net/assets/mediadb/services/module/asset/downloads/preset/Collections/Embargoed/2026/10/29-10-2026-Adobe-Stock-Cuba-Havana-03.jpg/image560x340cropped.jpg"
+    },
+    {
+     "source": "Jeune Afrique",
+     "titre": "Est de la RDC : à Minembwe, la crise humanitaire vire au bras de fer diplomatique",
+     "lien": "https://www.jeuneafrique.com/1872507/politique/est-de-la-rdc-a-minembwe-la-crise-humanitaire-vire-au-bras-de-fer-diplomatique/",
+     "resume": "La situation humanitaire sur les Hauts-Plateaux dans le Sud-Kivu fait l’objet d’une passe d’armes diplomatique entre la RDC et le Rwanda et d’une bataille de récits entre belligérants. Chacun s’accuse d’aggraver la crise"
+    }
+   ],
+   "dossier": {
+    "mots_cles": [
+     "RDC",
+     "Rwanda",
+     "Minembwe",
+     "Sud-Kivu",
+     "crise humanitaire",
+     "groupes armés",
+     "Hauts-Plateaux",
+     "conflit diplomatique"
+    ],
+    "scenarios": {
+     "favorable": "Un médiateur international (UA, ONU) obtient un cessez-le-feu et un couloir humanitaire, réduisant les tensions.",
+     "stable": "Les accusations mutuelles persistent, la violence locale continue, mais sans escalade majeure entre les deux États.",
+     "degrade": "Un incident frontalier déclenche des combats directs entre armées rwandaise et congolaise, plongeant la région dans la guerre."
+    },
+    "doublon_de": null,
+    "question": "La crise humanitaire dans l'est de la RDC, à Minembwe, peut-elle déboucher sur un conflit armé direct entre la RDC et le Rwanda d'ici fin 2027 ?",
+    "accroche": "RDC-Rwanda : la crise humanitaire à Minembwe peut-elle dégénérer en conflit ouvert ?",
+    "horizon": "moyen",
+    "rationnel": "La question : La crise humanitaire dans l'est de la RDC, à Minembwe, peut-elle déboucher sur un conflit armé direct entre la RDC et le Rwanda d'ici fin 2027 ? L'issue est ouverte car les deux pays s'accusent mutuellement de soutenir des groupes armés, et la situation humanitaire se dégrade. Le scénario favorable serait une désescalade diplomatique ; le stable, un statu quo avec des affrontements locaux ; le dégradé, une guerre ouverte. L'enjeu pour un lecteur français est la stabilité régionale en Afrique centrale et les intérêts français (notamment miniers).",
+    "motif_ecart": "",
+    "note_enjeu": 3,
+    "contexte": "Dans la région de Minembwe, sur les Hauts-Plateaux du Sud-Kivu, la situation humanitaire se détériore. La RDC et le Rwanda s'accusent mutuellement de soutenir des groupes armés, dans une bataille de récits diplomatique. Les Nations unies et les ONG alertent sur les déplacements de population et l'insécurité alimentaire. La région est riche en ressources minières.",
+    "a_verifier": "Nombre de déplacés à Minembwe ; position officielle de la RDC et du Rwanda ; rôle des groupes armés locaux ; implication des Nations unies.",
+    "importance": 3,
+    "retenu": true,
+    "registre": "geopolitique"
+   },
+   "decision": "écarté",
+   "motif": "porte 6 : section « Géopolitique » déjà approvisionnée (70 sujets en attente)",
+   "domaine": "geopolitique"
+  },
+  {
    "id": "qu-ils-le-veuillent-ou-non-les-partisans-du-moins-d-europe-p",
-   "rang": 28,
+   "rang": 31,
    "titre_brut": "« Qu’ils le veuillent ou non, les partisans du “moins d’Europe” programment sa destruction »",
    "score": {
     "couverture": 13.3,
@@ -2598,13 +2888,6 @@
    "date_la_plus_recente": "2026-12-18T18:00:04+01:00",
    "articles": [
     {
-     "source": "Le Monde — politique",
-     "titre": "« Qu’ils le veuillent ou non, les partisans du “moins d’Europe” programment sa destruction »",
-     "lien": "https://www.lemonde.fr/idees/article/2026/12/18/qu-ils-le-veuillent-ou-non-les-partisans-du-moins-d-europe-programment-sa-destruction_6822864_3232.html",
-     "resume": "Face aux divers périls qui la menacent, la France n’a pas les moyens d’agir seule, et seul l’échelon européen est en mesure de fournir des réponses efficaces, affirme, dans une tribune au « Monde », un collectif d’intell",
-     "image": "https://img.lemde.fr/2026/02/25/125/0/1500/750/644/322/60/0/3677534_upload-1-wgsxggfi1hbc-frame-1359.jpg"
-    },
-    {
      "source": "Le Monde — international",
      "titre": "« Qu’ils le veuillent ou non, les partisans du “moins d’Europe” programment sa destruction »",
      "lien": "https://www.lemonde.fr/idees/article/2026/12/18/qu-ils-le-veuillent-ou-non-les-partisans-du-moins-d-europe-programment-sa-destruction_6822864_3232.html",
@@ -2613,6 +2896,13 @@
     },
     {
      "source": "Le Monde — Europe",
+     "titre": "« Qu’ils le veuillent ou non, les partisans du “moins d’Europe” programment sa destruction »",
+     "lien": "https://www.lemonde.fr/idees/article/2026/12/18/qu-ils-le-veuillent-ou-non-les-partisans-du-moins-d-europe-programment-sa-destruction_6822864_3232.html",
+     "resume": "Face aux divers périls qui la menacent, la France n’a pas les moyens d’agir seule, et seul l’échelon européen est en mesure de fournir des réponses efficaces, affirme, dans une tribune au « Monde », un collectif d’intell",
+     "image": "https://img.lemde.fr/2026/02/25/125/0/1500/750/644/322/60/0/3677534_upload-1-wgsxggfi1hbc-frame-1359.jpg"
+    },
+    {
+     "source": "Le Monde — idées",
      "titre": "« Qu’ils le veuillent ou non, les partisans du “moins d’Europe” programment sa destruction »",
      "lien": "https://www.lemonde.fr/idees/article/2026/12/18/qu-ils-le-veuillent-ou-non-les-partisans-du-moins-d-europe-programment-sa-destruction_6822864_3232.html",
      "resume": "Face aux divers périls qui la menacent, la France n’a pas les moyens d’agir seule, et seul l’échelon européen est en mesure de fournir des réponses efficaces, affirme, dans une tribune au « Monde », un collectif d’intell",
@@ -2640,12 +2930,12 @@
     "question": ""
    },
    "decision": "écarté",
-   "motif": "porte 6 : section « Actu. française » déjà approvisionnée (17 sujets en attente)",
+   "motif": "porte 6 : section « Actu. française » déjà approvisionnée (18 sujets en attente)",
    "domaine": "france"
   },
   {
    "id": "scientists-made-glow-in-the-dark-wood-using-fungus-and-it-li",
-   "rang": 29,
+   "rang": 32,
    "titre_brut": "Scientists Made Glow-in-the-Dark Wood Using Fungus—and It Lights Up for Years",
    "score": {
     "couverture": 13.3,
@@ -2718,7 +3008,7 @@
   },
   {
    "id": "science-in-2027-the-discoveries-to-watch-for-in-the-coming-y",
-   "rang": 30,
+   "rang": 33,
    "titre_brut": "Science in 2027: the discoveries to watch for in the coming year",
    "score": {
     "couverture": 13.3,
@@ -2788,7 +3078,7 @@
   },
   {
    "id": "edirpa-is-successful-and-we-should-build-on-it-commission-sa",
-   "rang": 31,
+   "rang": 34,
    "titre_brut": "EDIRPA is successful and we should build on it, Commission says",
    "score": {
     "couverture": 13.3,
@@ -2862,12 +3152,12 @@
     "question": "Le programme EDIRPA (300 millions d'euros pour les achats conjoints de défense) peut-il, d'ici 2028, être transformé en instrument permanent, rester un programme pilote sans suite, ou être abandonné faute de consensus entre États membres ?"
    },
    "decision": "écarté",
-   "motif": "porte 6 : section « Géopolitique » déjà approvisionnée (69 sujets en attente)",
+   "motif": "porte 6 : section « Géopolitique » déjà approvisionnée (70 sujets en attente)",
    "domaine": "geopolitique"
   },
   {
    "id": "science-rules-out-possibility-that-the-star-of-bethlehem-was",
-   "rang": 32,
+   "rang": 35,
    "titre_brut": "Science rules out possibility that the Star of Bethlehem was an astronomical phenomenon: ‘It is inconsistent with a natural celestial object’",
    "score": {
     "couverture": 13.3,
@@ -2939,7 +3229,7 @@
   },
   {
    "id": "presidentielle-2027-qui-sont-les-principaux-candidats-deja-d",
-   "rang": 33,
+   "rang": 36,
    "titre_brut": "Présidentielle 2027 : qui sont les principaux candidats déjà déclarés ?",
    "score": {
     "couverture": 20.0,
@@ -2956,8 +3246,8 @@
    },
    "registres_probables": [
     "france",
-    "geopolitique",
-    "economie"
+    "economie",
+    "geopolitique"
    ],
    "medias": [
     "Arrêt sur images",
@@ -3016,12 +3306,12 @@
     "note_enjeu": 1
    },
    "decision": "écarté",
-   "motif": "porte 6 : section « Actu. française » déjà approvisionnée (17 sujets en attente)",
+   "motif": "porte 6 : section « Actu. française » déjà approvisionnée (18 sujets en attente)",
    "domaine": "france"
   },
   {
    "id": "adhesion-a-l-union-europeenne-l-ukraine-et-la-moldavie-franc",
-   "rang": 34,
+   "rang": 37,
    "titre_brut": "Adhésion à l'Union européenne : l'Ukraine et la Moldavie franchissent une étape clé",
    "score": {
     "couverture": 20.0,
@@ -3109,7 +3399,7 @@
   },
   {
    "id": "science-s-2026-breakthrough-of-the-year-ai-transforms-math",
-   "rang": 35,
+   "rang": 38,
    "titre_brut": "Science ’s 2026 Breakthrough of the Year: AI transforms math",
    "score": {
     "couverture": 20.0,
@@ -3187,98 +3477,8 @@
    "domaine": "sciences"
   },
   {
-   "id": "presidentielle-2027-ce-boulet-judiciaire-que-marine-le-pen-p",
-   "rang": 36,
-   "titre_brut": "Présidentielle 2027 : ce boulet judiciaire que Marine Le Pen pourrait tenter d’alléger pendant sa campagne",
-   "score": {
-    "couverture": 26.7,
-    "diversite": 2.5,
-    "profondeur": 20,
-    "fraicheur": 10,
-    "nouveaute": 8,
-    "total": 67.2
-   },
-   "theme": "politique-france",
-   "saturation_theme": {
-    "theme": "politique-france",
-    "editions_14j": 1
-   },
-   "registres_probables": [
-    "france",
-    "economie"
-   ],
-   "medias": [
-    "Challenges",
-    "L'Express",
-    "LCP",
-    "Le Monde"
-   ],
-   "pays": [
-    "FR"
-   ],
-   "familles": [
-    "actu",
-    "fond"
-   ],
-   "date_la_plus_recente": "2026-12-17T17:00:00+00:00",
-   "articles": [
-    {
-     "source": "Le Monde — Décodeurs",
-     "titre": "Présidentielle 2027 : un schéma pour comprendre le calendrier judiciaire de Marine Le Pen et les implications sur sa campagne",
-     "lien": "https://www.lemonde.fr/les-decodeurs/article/2026/12/16/presidentielle-2027-un-schema-pour-comprendre-le-calendrier-judiciaire-de-marine-le-pen-et-les-implications-sur-sa-campagne_6822147_4355770.html",
-     "resume": "La Cour de cassation a estimé que les 11 QPC déposées par la candidate du RN et les députés européens de son parti n’étaient pas « sérieuses » et n’avaient pas à être transmises au Conseil constitutionnel.",
-     "image": "https://img.lemde.fr/2026/12/11/243/0/2922/1461/644/322/60/0/30323b6_upload-1-0swjc81cqcib-afp-20260707-b9gr6cv-v2-highres-topshotfrancepoliticsjusticetrialrn.jpg"
-    },
-    {
-     "source": "L'Express",
-     "titre": "Présidentielle 2027 : le calendrier judiciaire de Marine Le Pen inquiète jusqu'à Jean-Luc Mélenchon",
-     "lien": "https://www.lexpress.fr/politique/elections/presidentielle-2027-le-calendrier-judiciaire-de-marine-le-pen-inquiete-jusqua-jean-luc-melenchon-NHJCFHW3UZEQLKAJFO4X2HNY7U/",
-     "resume": "",
-     "image": "https://www.lexpress.fr/resizer/v2/O7Q7JOGWXVCQNF2NVP4C46QLYM.JPG?auth=f6ebb2a922718f9239a80f27e22e5bfb083d914a8dfb903a2c509f8032b304e2&smart=true&width=5244&height=3496"
-    },
-    {
-     "source": "Challenges",
-     "titre": "Présidentielle 2027 : ce boulet judiciaire que Marine Le Pen pourrait tenter d’alléger pendant sa campagne",
-     "lien": "https://www.challenges.fr/politique/presidentielle-2027-ce-boulet-judiciaire-que-marine-le-pen-pourrait-tenter-dalleger-pendant-sa-campagne_647675",
-     "resume": "Pour éviter une déconvenue judiciaire à quinze jours du premier tour, la candidate du RN pourrait renoncer à son pourvoi en cassation. Elle deviendrait alors la première candidate à la présidentielle de la Ve République ",
-     "image": "https://www.challenges.fr/_ipx/f_jpg&s_1200x630&enlarge_true/cha%2Fstatic%2F2026-12%2F66725.HR_0.jpg%3FVersionId%3DGcZ3nDwWa4JvRSobYj.pT6dSWkQ1eObe"
-    }
-   ],
-   "dossier": {
-    "contexte": "Le 17 décembre 2026, la Cour de cassation a estimé que les 11 QPC déposées par Marine Le Pen n'étaient « pas sérieuses » et ne devaient pas être transmises au Conseil constitutionnel. Son pourvoi sera examiné le 4 mars 2027, et la décision définitive rendue début avril 2027, avant le premier tour de la présidentielle. Marine Le Pen a déclaré ne voir « aucune raison pour l'instant » de retirer son pourvoi, mais pourrait y renoncer pour éviter une condamnation.",
-    "doublon_de": null,
-    "accroche": "Marine Le Pen sera-t-elle fixée sur son inéligibilité avant le premier tour de 2027 ?",
-    "scenarios": {
-     "favorable": "La Cour de cassation annule la condamnation ou reporte la décision après l'élection, permettant à Marine Le Pen de se présenter sans entrave.",
-     "stable": "La Cour confirme l'inéligibilité mais avec un délai qui permet à Marine Le Pen de faire appel ou de trouver une solution de dernière minute, maintenant l'incertitude jusqu'au scrutin.",
-     "degrade": "La Cour confirme l'inéligibilité immédiate, Marine Le Pen est exclue de la présidentielle, provoquant une crise politique au RN et un bouleversement de la campagne."
-    },
-    "registre": "france",
-    "horizon": "court",
-    "rationnel": "La question : La Cour de cassation rendra-t-elle sa décision définitive sur l'inéligibilité de Marine Le Pen avant le premier tour de la présidentielle 2027, et si oui, la candidate du RN pourra-t-elle se présenter ? L'issue est ouverte car la Cour de cassation a rejeté les QPC de Marine Le Pen, et son pourvoi sera examiné le 4 mars 2027, avec une décision attendue début avril, soit juste avant le premier tour. La candidate pourrait aussi renoncer à son pourvoi pour éviter une décision défavorable. L'enjeu pour un lecteur français est capital : l'inéligibilité de la candidate du RN changerait radicalement le paysage de la présidentielle 2027.",
-    "importance": 5,
-    "motif_ecart": "",
-    "a_verifier": "Date exacte de la décision de la Cour de cassation ; possibilité de recours supplémentaires ; réaction officielle du RN.",
-    "note_enjeu": 5,
-    "mots_cles": [
-     "Marine Le Pen",
-     "Cour de cassation",
-     "inéligibilité",
-     "présidentielle 2027",
-     "pourvoi",
-     "QPC",
-     "assistants d'eurodéputés"
-    ],
-    "retenu": true,
-    "question": "La Cour de cassation rendra-t-elle sa décision définitive sur l'inéligibilité de Marine Le Pen avant le premier tour de la présidentielle 2027, et si oui, la candidate du RN pourra-t-elle se présenter ?"
-   },
-   "decision": "écarté",
-   "motif": "porte 4 : doublon de « Marine Le Pen : après le rejet de sa QPC, sera-t-elle fixée sur son sort judiciaire avant  »",
-   "domaine": "france"
-  },
-  {
    "id": "japan-warns-of-possible-major-earthquake-after-magnitude-7-2",
-   "rang": 37,
+   "rang": 39,
    "titre_brut": "Japan warns of possible major earthquake after magnitude 7.2 quake off Hokkaido",
    "score": {
     "couverture": 26.7,
@@ -3311,7 +3511,7 @@
    "familles": [
     "actu"
    ],
-   "date_la_plus_recente": "2026-12-19T04:07:03+00:00",
+   "date_la_plus_recente": "2026-12-19T05:57:03+00:00",
    "articles": [
     {
      "source": "Euronews",
@@ -3362,14 +3562,14 @@
     "importance": 3,
     "note_enjeu": 4
    },
-   "decision": "ajouté",
-   "motif": "",
+   "decision": "écarté",
+   "motif": "porte 6 : section « Sciences » déjà approvisionnée (8 sujets en attente)",
    "domaine": "sciences"
   },
   {
-   "id": "un-security-council-backs-phased-unifil-exit-from-lebanon",
-   "rang": 38,
-   "titre_brut": "UN Security Council backs phased UNIFIL exit from Lebanon",
+   "id": "whitecaps-capture-first-mls-cup-title-amid-uncertainty-about",
+   "rang": 40,
+   "titre_brut": "Whitecaps capture first MLS Cup title amid uncertainty about team’s future",
    "score": {
     "couverture": 26.7,
     "diversite": 10.0,
@@ -3384,82 +3584,74 @@
     "editions_14j": 0
    },
    "registres_probables": [
-    "geopolitique"
+    "geopolitique",
+    "sciences"
    ],
    "medias": [
-    "Haaretz",
-    "Hindustan Times",
-    "RTE",
-    "Straits Times"
+    "Al Jazeera",
+    "Channel NewsAsia",
+    "Japan Times",
+    "TechRadar"
    ],
    "pays": [
-    "IE",
-    "IL",
-    "IN",
+    "GB",
+    "JP",
+    "QA",
     "SG"
    ],
    "familles": [
     "actu"
    ],
-   "date_la_plus_recente": "2026-12-19T00:26:40+05:30",
+   "date_la_plus_recente": "2026-12-19T14:48:00+09:00",
    "articles": [
     {
-     "source": "Straits Times",
-     "titre": "UN Security Council backs phased UNIFIL exit from Lebanon",
-     "lien": "https://www.straitstimes.com/world/middle-east/un-security-council-backs-phased-unifil-exit-from-lebanon",
-     "resume": "The resolution does not set in stone any future security arrangement after the withdrawal."
+     "source": "Al Jazeera",
+     "titre": "MLS Cup: Vancouver Whitecaps beat New England 1-0 to win first title",
+     "lien": "https://www.aljazeera.com/sports/2026/12/19/mls-cup-final-vancouver-whitecaps-new-england-revolution-laborda-soccer?traffic_source=rss",
+     "resume": "Defender Mathias Laborda scores in the ‌second half as the Vancouver Whitecaps win the 31st MLS Cup."
     },
     {
-     "source": "RTE (Irlande)",
-     "titre": "UN Security Council backs phased UNIFIL exit from Lebanon",
-     "lien": "https://www.rte.ie/news/world/2026/1218/1603450-unifil-lebanon/",
-     "resume": "The UN Security Council has adopted a resolution setting ⁠out how UNIFIL peacekeepers will withdraw from Lebanon during 2027 after nearly five decades.",
-     "image": "https://www.rte.ie/images/00258bbc-800.jpg"
+     "source": "Japan Times",
+     "titre": "Whitecaps capture first MLS Cup title amid uncertainty about team’s future",
+     "lien": "https://www.japantimes.co.jp/sports/2026/12/19/soccer/whitecaps-win-mls-cup/",
+     "resume": "The Whitecaps are just the second Canadian side to lift the trophy after Toronto FC won in 2017.",
+     "image": "https://www.japantimes.co.jp/japantimes/uploads/images/2026/12/19/thumbs/400x400/580052.jpg"
     },
     {
-     "source": "Hindustan Times — monde",
-     "titre": "UN Security Council backs phased UNIFIL exit from Lebanon",
-     "lien": "https://www.hindustantimes.com/world-news/us-news/un-security-council-backs-phased-unifil-exit-from-lebanon-101797620200741.html",
-     "resume": "UN-LEBANON-PEACEKEEPERS:UN Security Council backs phased UNIFIL exit from Lebanon",
-     "image": "https://www.hindustantimes.com/ht-img/img/2025/12/30/1600x900/logo/US_News_1767090888271_1767090921295.png"
+     "source": "TechRadar",
+     "titre": "How to watch Vancouver Whitecaps vs New England Revolution: Free Live Streams, TV channels, kick-off time for MLS Cup Final 2026",
+     "lien": "https://www.techradar.com/entertainment/football/watch-vancouver-whitecaps-vs-new-england-revolution-mls-cup-final-2026-free",
+     "resume": "How you can watch Vancouver vs New England in the MLS Cup Final for free online from anywhere in the world with TV channels, kick-off time included.",
+     "image": "https://cdn.mos.cms.futurecdn.net/cksosoSptMgECkN6qsVLgn-1920-80.jpg"
     }
    ],
    "dossier": {
-    "accroche": "L'ONU vote le retrait progressif de la FINUL du Liban d'ici 2027 : qui assurera la sécurité après ?",
-    "horizon": "moyen",
+    "mots_cles": [],
     "scenarios": {
-     "favorable": "Un accord de sécurité est trouvé entre le Liban et Israël, avec le déploiement de l'armée libanaise et une force internationale réduite.",
-     "stable": "La FINUL se retire progressivement, mais un mécanisme de coordination informel maintient le calme, sans accord formel.",
-     "degrade": "Le retrait crée un vide sécuritaire, le Hezbollah reprend ses activités, des affrontements éclatent avec Israël."
+     "favorable": "",
+     "stable": "",
+     "degrade": ""
     },
-    "contexte": "Le 18 décembre 2026, le Conseil de sécurité de l'ONU adopte une résolution prévoyant le retrait progressif des casques bleus de la FINUL du Liban d'ici fin 2027, après près de 50 ans de présence. La résolution ne précise pas les arrangements de sécurité futurs. La France a proposé un plan où la FINUL conserve un rôle de coordination entre l'armée israélienne et l'armée libanaise jusqu'au retrait complet.",
-    "mots_cles": [
-     "FINUL",
-     "Liban",
-     "ONU",
-     "retrait",
-     "sécurité",
-     "Israël",
-     "France",
-     "2027"
-    ],
-    "a_verifier": "Détails de la résolution, réactions du Liban et d'Israël, calendrier précis du retrait.",
-    "retenu": true,
-    "motif_ecart": "",
-    "rationnel": "La question : le retrait progressif de la FINUL du Liban d'ici fin 2027 peut-il être remplacé par un dispositif de sécurité stable, ou le vide sécuritaire va-t-il provoquer une escalade ? L'issue est ouverte car la résolution ne fixe pas d'arrangement de sécurité futur, et la FINUL conserve un rôle de coordination jusqu'à son départ. Le scénario favorable serait un accord entre le Liban et Israël ; le stable, un maintien partiel de la coordination ; le dégradé, une reprise des hostilités. L'enjeu pour un lecteur français est la stabilité au Proche-Orient et le rôle de la France dans la proposition.",
     "doublon_de": null,
-    "question": "Le retrait progressif de la FINUL du Liban d'ici fin 2027 peut-il être remplacé par un dispositif de sécurité stable, ou le vide sécuritaire va-t-il provoquer une escalade ?",
-    "registre": "geopolitique",
-    "importance": 4,
-    "note_enjeu": 4
+    "question": "",
+    "accroche": "",
+    "horizon": "",
+    "rationnel": "",
+    "motif_ecart": "Résultat sportif sans enjeu de fond : victoire en finale de MLS, l'incertitude sur l'avenir de l'équipe est trop vague pour un scénario.",
+    "note_enjeu": 0,
+    "contexte": "",
+    "a_verifier": "",
+    "importance": 1,
+    "retenu": false,
+    "registre": "sport"
    },
    "decision": "écarté",
-   "motif": "porte 4 : mêmes mots-clés que « Israël va-t-il retirer ses troupes de Syrie après la mort de casques bleus ? »",
-   "domaine": "geopolitique"
+   "motif": "porte 2 : Résultat sportif sans enjeu de fond : victoire en finale de MLS, l'incertitude sur l'avenir de l'équipe est trop vague pour un scénario.",
+   "domaine": "sport"
   },
   {
    "id": "justin-timberlake-alleges-childhood-sexual-abuse-by-daycare-",
-   "rang": 39,
+   "rang": 41,
    "titre_brut": "Justin Timberlake Alleges Childhood Sexual Abuse by Daycare Worker",
    "score": {
     "couverture": 26.7,
@@ -3543,7 +3735,7 @@
   },
   {
    "id": "trump-s-board-of-peace-and-egypt-sign-deal-to-train-new-gaza",
-   "rang": 40,
+   "rang": 42,
    "titre_brut": "Trump’s Board of Peace and Egypt Sign Deal to Train New Gaza Police Force",
    "score": {
     "couverture": 33.3,
@@ -3632,9 +3824,9 @@
    "domaine": "geopolitique"
   },
   {
-   "id": "affaire-crepol-la-circonstance-aggravante-de-racisme-contre-",
-   "rang": 41,
-   "titre_brut": "Affaire Crépol : la circonstance aggravante de racisme contre «la race blanche et la nation française» retenue par la justice",
+   "id": "manifestation-du-19-decembre-le-parcours-republique-nation-i",
+   "rang": 43,
+   "titre_brut": "Manifestation du 19 décembre : le parcours République-Nation interdit à Paris ; 70 000 policiers et gendarmes mobilisés dans tout le pays",
    "score": {
     "couverture": 33.3,
     "diversite": 2.5,
@@ -3649,14 +3841,15 @@
     "editions_14j": 0
    },
    "registres_probables": [
-    "france"
+    "france",
+    "economie"
    ],
    "medias": [
-    "20 Minutes",
     "BFM TV",
+    "France 24",
     "France Info",
-    "Le Monde",
-    "Libération"
+    "Le Figaro",
+    "Le Monde"
    ],
    "pays": [
     "FR"
@@ -3664,56 +3857,58 @@
    "familles": [
     "actu"
    ],
-   "date_la_plus_recente": "2026-12-18T21:49:12+00:00",
+   "date_la_plus_recente": "2026-12-19T05:09:41+00:00",
    "articles": [
     {
+     "source": "Le Monde — une",
+     "titre": "Manifestations du 19 décembre : la justice confirme l’interdiction du défilé entre République et Nation, à Paris, alors que les autorités craignent un samedi sous haute tension",
+     "lien": "https://www.lemonde.fr/societe/article/2026/12/18/manifestations-du-19-decembre-la-justice-confirme-l-interdiction-du-defile-entre-republique-et-nation-a-paris_6822887_3224.html",
+     "resume": "La préfecture de police avait interdit jeudi le parcours déclaré par la coordination nationale des gilets jaunes, l’Interfac et des organisations lycéennes et étudiantes ainsi que le syndicat CGT-Paris, proposant un rass",
+     "image": "https://img.lemde.fr/2026/12/15/354/0/5792/2896/644/322/60/0/91bcd94_ftp-1-ry4xlkfntsjs-2026-12-15t070019z-2058791873-rc205oaq9rzp-rtrmadp-3-france-protest-tear-gas-women.JPG"
+    },
+    {
+     "source": "Le Monde — politique",
+     "titre": "Manifestations du 19 décembre : la justice confirme l’interdiction du défilé entre République et Nation, à Paris, alors que les autorités craignent un samedi sous haute tension",
+     "lien": "https://www.lemonde.fr/societe/article/2026/12/18/manifestations-du-19-decembre-la-justice-confirme-l-interdiction-du-defile-entre-republique-et-nation-a-paris_6822887_3224.html",
+     "resume": "La préfecture de police avait interdit jeudi le parcours déclaré par la coordination nationale des gilets jaunes, l’Interfac et des organisations lycéennes et étudiantes ainsi que le syndicat CGT-Paris, proposant un rass",
+     "image": "https://img.lemde.fr/2026/12/15/354/0/5792/2896/644/322/60/0/91bcd94_ftp-1-ry4xlkfntsjs-2026-12-15t070019z-2058791873-rc205oaq9rzp-rtrmadp-3-france-protest-tear-gas-women.JPG"
+    },
+    {
      "source": "Le Monde — société",
-     "titre": "Meurtre de Thomas Perotto à Crépol : la justice confirme que la circonstance aggravante de racisme est retenue contre les onze accusés",
-     "lien": "https://www.lemonde.fr/societe/article/2026/12/18/meurtre-de-thomas-perotto-a-crepol-la-justice-confirme-que-la-circonstance-aggravante-de-racisme-est-retenue-contre-les-onze-accuses_6822812_3224.html",
-     "resume": "La circonstance aggravante de discrimination envers « la race blanche et la nation française », fondée sur des propos rapportés par 19 témoins, expose les accusés à une condamnation à la perpétuité.",
-     "image": "https://img.lemde.fr/2026/12/18/150/0/1800/900/644/322/60/0/b059147_upload-1-ak7ayqeayqoj-afp-20231122-344e4nt-v1-midres-francecrimeviolencepoliticsjusticeinquiry.jpg"
-    },
-    {
-     "source": "Libération",
-     "titre": "Affaire Crépol : la circonstance aggravante de racisme contre «la race blanche et la nation française» retenue par la justice",
-     "lien": "https://www.liberation.fr/societe/police-justice/meurtre-de-thomas-perotto-a-crepol-la-circonstance-aggravante-de-racisme-contre-la-race-blanche-et-la-nation-francaise-retenue-par-la-justice-20261218_36IUROV7RBBW7GXLPA3V77KALI/",
-     "resume": "Cette décision, relayée par des avocats ce vendredi 18 décembre, va à l’encontre du réquisitoire du parquet de Valence. Dans cette affaire, onze jeunes hommes sont donc renvoyés devant les assises pour meurtre et tentati"
-    },
-    {
-     "source": "France Info",
-     "titre": "Meurtre de Thomas à Crépol : \"C'est une satisfaction\", réagit l'avocat de parties civiles, alors que la justice a validé la circonstance aggravante de racisme anti-Blancs",
-     "lien": "https://www.franceinfo.fr/faits-divers/meurtre-de-thomas-a-crepol/meurtre-de-thomas-a-crepol-c-est-une-satisfaction-reagit-l-avocat-de-parties-civiles-alors-que-la-justice-a-valide-la-circonstance-aggravante-de-racisme-anti-blancs_8335695.html#xtor=RSS-3-[lestitres]",
-     "resume": "\"La justice sacralise, par cet arrêt, non pas la notion de racisme anti-Blancs, mais le fait que des propos racistes à l'égard de blancs et de la nation française\" ont été tenus, rappelle Denis Dreyfus, vendredi sur fran",
-     "image": "https://www.franceinfo.fr/pictures/QN2gDJlnMiU4uwIb0Xv3w8_Y6NQ/0x117:1800x1130/432x243/filters:format(jpg)/2026/12/18/6b25792a378e1105878190.jpg"
+     "titre": "Manifestations du 19 décembre : la justice confirme l’interdiction du défilé entre République et Nation, à Paris, alors que les autorités craignent un samedi sous haute tension",
+     "lien": "https://www.lemonde.fr/societe/article/2026/12/18/manifestations-du-19-decembre-la-justice-confirme-l-interdiction-du-defile-entre-republique-et-nation-a-paris_6822887_3224.html",
+     "resume": "La préfecture de police avait interdit jeudi le parcours déclaré par la coordination nationale des gilets jaunes, l’Interfac et des organisations lycéennes et étudiantes ainsi que le syndicat CGT-Paris, proposant un rass",
+     "image": "https://img.lemde.fr/2026/12/15/354/0/5792/2896/644/322/60/0/91bcd94_ftp-1-ry4xlkfntsjs-2026-12-15t070019z-2058791873-rc205oaq9rzp-rtrmadp-3-france-protest-tear-gas-women.JPG"
     }
    ],
    "dossier": {
-    "accroche": "Meurtre de Thomas à Crépol : la circonstance aggravante de racisme anti-Blancs peut-elle conduire à la perpétuité ?",
-    "horizon": "moyen",
-    "scenarios": {
-     "favorable": "Les accusés sont condamnés à la perpétuité, la circonstance aggravante est confirmée en appel, créant un précédent judiciaire.",
-     "stable": "Les accusés sont condamnés à de lourdes peines (20-30 ans) sans perpétuité, la circonstance aggravante est maintenue.",
-     "degrade": "Les accusés sont acquittés ou la circonstance aggravante est annulée en appel, provoquant des tensions sociales."
-    },
-    "contexte": "Le 18 décembre 2026, la justice confirme le renvoi de onze jeunes hommes devant les assises pour le meurtre de Thomas Perotto à Crépol, avec la circonstance aggravante de discrimination envers 'la race blanche et la nation française'. Cette décision va à l'encontre du réquisitoire du parquet de Valence. Les accusés encourent la perpétuité. 19 témoins ont rapporté des propos racistes.",
     "mots_cles": [
-     "Crépol",
-     "Thomas Perotto",
-     "racisme anti-Blancs",
-     "circonstance aggravante",
-     "assises",
-     "perpétuité",
-     "2026"
+     "manifestation 19 décembre",
+     "Paris",
+     "République-Nation",
+     "interdiction",
+     "70 000 policiers",
+     "gilets jaunes",
+     "CGT",
+     "violences urbaines"
     ],
-    "a_verifier": "Date du procès aux assises, décision du parquet, réactions des parties civiles.",
-    "retenu": true,
-    "motif_ecart": "",
-    "rationnel": "La question : la confirmation de la circonstance aggravante de racisme dans l'affaire Crépol peut-elle aboutir à des condamnations à la perpétuité et modifier la jurisprudence sur le racisme anti-Blancs en France ? L'issue est ouverte car la justice a retenu cette circonstance contre l'avis du parquet, et les accusés encourent la perpétuité. Le scénario favorable serait une condamnation exemplaire ; le stable, des peines lourdes mais sans perpétuité ; le dégradé, un acquittement ou une annulation en appel. L'enjeu pour un lecteur français est la reconnaissance judiciaire du racisme anti-Blancs et ses conséquences sociétales.",
+    "scenarios": {
+     "favorable": "La manifestation se déroule sans incident majeur, les forces de l'ordre dispersent les groupes violents rapidement.",
+     "stable": "Des heurts éclatent entre manifestants et police, avec des dégradations limitées, mais sans extension nationale.",
+     "degrade": "Des émeutes urbaines éclatent à Paris et dans plusieurs villes, avec des blessés graves et des dégâts matériels importants, provoquant une crise politique."
+    },
     "doublon_de": null,
-    "question": "La confirmation de la circonstance aggravante de racisme dans l'affaire Crépol peut-elle aboutir à des condamnations à la perpétuité et modifier la jurisprudence sur le racisme anti-Blancs en France ?",
-    "registre": "france",
+    "question": "La manifestation du 19 décembre 2026 à Paris, interdite mais maintenue par les organisateurs, peut-elle déboucher sur des violences urbaines majeures et un tournant social en France ?",
+    "accroche": "Manifestation du 19 décembre interdite à Paris : 70 000 policiers mobilisés, le mouvement peut-il dégénérer ?",
+    "horizon": "court",
+    "rationnel": "La question : La manifestation du 19 décembre 2026 à Paris, interdite mais maintenue par les organisateurs, peut-elle déboucher sur des violences urbaines majeures et un tournant social en France ? L'issue est ouverte car le gouvernement a interdit le parcours et mobilisé 70 000 forces de l'ordre, mais les appels à la mobilisation sont forts et le contexte social tendu. Le scénario favorable serait un calme relatif ; le stable, des heurts localisés ; le dégradé, des émeutes généralisées. L'enjeu pour un lecteur français est l'ordre public et la capacité du gouvernement à gérer la contestation.",
+    "motif_ecart": "",
+    "note_enjeu": 4,
+    "contexte": "Le 19 décembre 2026, une manifestation est prévue à Paris, avec un parcours République-Nation déclaré par des collectifs (gilets jaunes, Interfac, organisations lycéennes, CGT). La préfecture de police interdit le parcours, confirmée par la justice. Le ministre de l'intérieur Laurent Nuñez évoque des appels à tonalité insurrectionnelle sur les réseaux sociaux. 70 000 policiers et gendarmes sont mobilisés dans tout le pays, avec le Raid, le GIGN et les BRI en renfort.",
+    "a_verifier": "Nombre exact de manifestants ; bilan des violences ; réactions politiques ; décision de justice sur l'interdiction.",
     "importance": 4,
-    "note_enjeu": 4
+    "retenu": true,
+    "registre": "france"
    },
    "decision": "ajouté",
    "motif": "",
@@ -3721,7 +3916,7 @@
   },
   {
    "id": "l-auteur-de-l-attentat-de-la-basilique-de-nice-qui-a-fait-tr",
-   "rang": 42,
+   "rang": 44,
    "titre_brut": "L’auteur de l’attentat de la basilique de Nice, qui a fait trois morts, condamné en appel à la perpétuité réelle",
    "score": {
     "couverture": 33.3,
@@ -3800,96 +3995,8 @@
    "domaine": "france"
   },
   {
-   "id": "au-bangladesh-l-ombre-grandissante-de-sheikh-hasina-dirigean",
-   "rang": 43,
-   "titre_brut": "Au Bangladesh, l’ombre grandissante de Sheikh Hasina, dirigeante déchue : «Elle continue de semer le chaos»",
-   "score": {
-    "couverture": 13.3,
-    "diversite": 2.5,
-    "profondeur": 20,
-    "fraicheur": 15,
-    "nouveaute": 15,
-    "total": 65.8
-   },
-   "theme": null,
-   "saturation_theme": {
-    "theme": null,
-    "editions_14j": 0
-   },
-   "registres_probables": [
-    "geopolitique",
-    "france",
-    "economie"
-   ],
-   "medias": [
-    "Le Monde",
-    "Libération"
-   ],
-   "pays": [
-    "FR"
-   ],
-   "familles": [
-    "actu",
-    "fond"
-   ],
-   "date_la_plus_recente": "2026-12-18T19:29:22+00:00",
-   "articles": [
-    {
-     "source": "Le Monde — Asie-Pacifique",
-     "titre": "Comment Sheikh Hasina, ex-dirigeante honnie, menace de déstabiliser le Bangladesh",
-     "lien": "https://www.lemonde.fr/idees/article/2026/12/17/comment-sheikh-hasina-ex-dirigeante-honnie-menace-de-destabiliser-le-bangladesh_6822519_3232.html",
-     "resume": "Reconnue coupable de crimes contre l’humanité et condamnée à mort pour avoir ordonné à ses forces de sécurité d’ouvrir le feu sur des manifestants, l’ancienne première ministre bangladaise avait été chassée du pouvoir en",
-     "image": "https://img.lemde.fr/2026/12/16/344/0/8123/4061/644/322/60/0/a5a1ec9_upload-1-yro91xroljsu-afp-20261129-d8y232b-v1-highres-bangladeshpoliticsunrest.jpg"
-    },
-    {
-     "source": "Le Monde — idées",
-     "titre": "Comment Sheikh Hasina, ex-dirigeante honnie, menace de déstabiliser le Bangladesh",
-     "lien": "https://www.lemonde.fr/idees/article/2026/12/17/comment-sheikh-hasina-ex-dirigeante-honnie-menace-de-destabiliser-le-bangladesh_6822519_3232.html",
-     "resume": "Reconnue coupable de crimes contre l’humanité et condamnée à mort pour avoir ordonné à ses forces de sécurité d’ouvrir le feu sur des manifestants, l’ancienne première ministre bangladaise avait été chassée du pouvoir en",
-     "image": "https://img.lemde.fr/2026/12/16/344/0/8123/4061/644/322/60/0/a5a1ec9_upload-1-yro91xroljsu-afp-20261129-d8y232b-v1-highres-bangladeshpoliticsunrest.jpg"
-    },
-    {
-     "source": "Libération",
-     "titre": "Au Bangladesh, l’ombre grandissante de Sheikh Hasina, dirigeante déchue : «Elle continue de semer le chaos»",
-     "lien": "https://www.liberation.fr/international/asie-pacifique/au-bangladesh-lombre-grandissante-de-sheikh-hasina-dirigeante-dechue-elle-continue-de-semer-le-chaos-20261218_C62RPG57ZZH4VFA4V42OB5Q7OI/",
-     "resume": "Chassée par les étudiants il y a deux ans, l’ex-Première ministre en exil en Inde, condamnée à mort par contumace pour «crimes contre l’humanité», a annoncé son retour, attisant les tensions dans un pays en pleine crise "
-    }
-   ],
-   "dossier": {
-    "accroche": "Sheikh Hasina annonce son retour au Bangladesh : le pays peut-il éviter une guerre civile ?",
-    "horizon": "court",
-    "scenarios": {
-     "favorable": "Une médiation internationale (Inde, ONU) aboutit à un accord garantissant l'exil d'Hasina en échange de la levée des poursuites ; le Bangladesh se stabilise et organise des élections en 2027.",
-     "stable": "Hasina reste en Inde sans action directe, mais ses partisans multiplient les manifestations et les grèves ; le gouvernement tient mais la situation politique reste tendue sans violence majeure.",
-     "degrade": "Hasina tente un retour forcé, soutenue par des milices ; des affrontements armés éclatent entre ses partisans et les forces gouvernementales, faisant des centaines de morts et plongeant le pays dans une guerre civile localisée."
-    },
-    "contexte": "Le 18 décembre 2026, Sheikh Hasina, ex-Première ministre du Bangladesh chassée par la révolte étudiante en 2024, a annoncé son retour depuis l'Inde où elle est exilée. Elle a été condamnée à mort par contumace pour crimes contre l'humanité, notamment pour avoir ordonné de tirer sur des manifestants. Les articles rapportent qu'elle continue de semer le chaos et que son ombre menace de déstabiliser le pays.",
-    "mots_cles": [
-     "Sheikh Hasina",
-     "Bangladesh",
-     "retour exil",
-     "condamnation mort",
-     "déstabilisation",
-     "révolte étudiante 2024",
-     "Inde"
-    ],
-    "a_verifier": "Date précise du retour annoncé ; nombre de partisans encore actifs ; position officielle de l'Inde ; existence d'une médiation en cours.",
-    "retenu": true,
-    "motif_ecart": "",
-    "rationnel": "La question : Le retour annoncé de l'ex-Première ministre Sheikh Hasina, condamnée à mort par contumace, va-t-il provoquer une déstabilisation violente du Bangladesh, un blocage politique durable, ou un apaisement sous médiation internationale d'ici fin 2027 ? L'issue est ouverte car Hasina, en exil en Inde, conserve un réseau et une capacité de mobilisation, tandis que le gouvernement issu de la révolte étudiante de 2024 est fragile et divisé. Un retour forcé pourrait déclencher des affrontements entre ses partisans et les forces de l'ordre ; un statu quo maintiendrait une menace latente ; une médiation (Inde, ONU) pourrait aboutir à un accord d'exil. L'enjeu pour un lecteur français est la stabilité d'un pays de 170 millions d'habitants, partenaire commercial de l'UE et source de main-d'œuvre textile.",
-    "doublon_de": null,
-    "question": "Le retour annoncé de l'ex-Première ministre Sheikh Hasina, condamnée à mort par contumace, va-t-il provoquer une déstabilisation violente du Bangladesh, un blocage politique durable, ou un apaisement sous médiation internationale d'ici fin 2027 ?",
-    "registre": "geopolitique",
-    "importance": 4,
-    "note_enjeu": 4
-   },
-   "decision": "ajouté",
-   "motif": "",
-   "domaine": "geopolitique"
-  },
-  {
    "id": "des-cars-vers-l-espagne-pour-lutter-contre-la-vie-chere",
-   "rang": 44,
+   "rang": 45,
    "titre_brut": "Des cars vers l'Espagne pour lutter contre la vie chère",
    "score": {
     "couverture": 13.3,
@@ -3964,12 +4071,12 @@
     "note_enjeu": 0
    },
    "decision": "écarté",
-   "motif": "porte 6 : section « Économie & finance » déjà approvisionnée (13 sujets en attente)",
+   "motif": "porte 6 : section « Économie & finance » déjà approvisionnée (12 sujets en attente)",
    "domaine": "economie"
   },
   {
    "id": "amazon-lance-la-livraison-de-produits-frais-en-ile-de-france",
-   "rang": 45,
+   "rang": 46,
    "titre_brut": "Amazon lance la livraison de produits frais en Ile-de-France et met fin à son partenariat avec Monoprix",
    "score": {
     "couverture": 33.3,
@@ -4004,13 +4111,6 @@
    "date_la_plus_recente": "2026-12-18T18:45:00+01:00",
    "articles": [
     {
-     "source": "Le Monde — économie",
-     "titre": "Amazon lance la livraison de produits frais en Ile-de-France et met fin à son partenariat avec Monoprix",
-     "lien": "https://www.lemonde.fr/economie/article/2026/12/18/amazon-lance-la-livraison-de-produits-frais-en-ile-de-france-et-met-fin-a-son-partenariat-avec-monoprix_6822761_3234.html",
-     "resume": "Le géant de l’e-commerce prévoit d’étendre la livraison de produits frais à d’autres grandes villes françaises dès 2027.",
-     "image": "https://img.lemde.fr/2026/12/18/0/0/2292/1146/644/322/60/0/502b0e2_upload-1-kz10b9eq2bxt-afp-20261009-d2qv49e-v1-highres-franceeconomyretail.jpg"
-    },
-    {
      "source": "Le Monde — entreprises",
      "titre": "Amazon lance la livraison de produits frais en Ile-de-France et met fin à son partenariat avec Monoprix",
      "lien": "https://www.lemonde.fr/economie/article/2026/12/18/amazon-lance-la-livraison-de-produits-frais-en-ile-de-france-et-met-fin-a-son-partenariat-avec-monoprix_6822761_3234.html",
@@ -4023,6 +4123,13 @@
      "lien": "https://www.lefigaro.fr/conso/livrer-des-produits-frais-et-surgeles-en-quatre-heures-comment-amazon-veut-relever-ce-defi-logistique-en-ile-de-france-20261218",
      "resume": "Le géant américain a annoncé ce vendredi se lancer dans la livraison de produits alimentaires frais et surgelés, en son nom propre. Une nouvelle étape pour la plateforme américaine de commerce en ligne, qui entend releve",
      "image": "https://i.f1g.fr/media/cms/3000x2001_crop/2026/12/18/6d357681003253345212b45dd0eaa694326b38c31e4a77bdef8d59f39e6d50db.jpg"
+    },
+    {
+     "source": "France Info — économie",
+     "titre": "Amazon se lance dans les produits frais",
+     "lien": "https://www.franceinfo.fr/internet/amazon/amazon-se-lance-dans-les-produits-frais_8335584.html#xtor=RSS-3-%5Beconomie%5D",
+     "resume": "Amazon a annoncé se lancer dans la livraison de produits frais (fruits, légumes, lait, viande...) en Île-de-France.",
+     "image": "https://www.franceinfo.fr/pictures/pgCCb2dEjcSYs4Kll7qtjS62mUc/0x0:1080x1920/fit-in/432x243/filters:upscale():fill(blur):format(jpg)/2026/12/18/6b25661b15508960182284.jpg"
     }
    ],
    "dossier": {
@@ -4054,12 +4161,12 @@
     "contexte": "Le 18 décembre 2026, Amazon annonce le lancement de la livraison de produits frais (fruits, légumes, viande, œufs, surgelés) en Île-de-France, mettant fin à son partenariat avec Monoprix. Le géant américain prévoit d'étendre ce service à d'autres grandes villes françaises dès 2027. Amazon livre déjà des produits frais aux États-Unis et en Angleterre."
    },
    "decision": "écarté",
-   "motif": "porte 6 : section « Économie & finance » déjà approvisionnée (13 sujets en attente)",
+   "motif": "porte 6 : section « Économie & finance » déjà approvisionnée (12 sujets en attente)",
    "domaine": "economie"
   },
   {
    "id": "loi-du-16-decembre-2026-visant-a-ameliorer-les-moyens-d-acti",
-   "rang": 46,
+   "rang": 47,
    "titre_brut": "Loi du 16 décembre 2026 visant à améliorer les moyens d'action de l'Agence de gestion et de recouvrement des avoirs saisis et confisqués et à faciliter l'exercice des missions d'expert judiciaire",
    "score": {
     "couverture": 13.3,
@@ -4075,8 +4182,8 @@
     "editions_14j": 0
    },
    "registres_probables": [
-    "sciences",
     "economie",
+    "sciences",
     "france"
    ],
    "medias": [
@@ -4127,12 +4234,12 @@
     "note_enjeu": 0
    },
    "decision": "écarté",
-   "motif": "porte 6 : section « Actu. française » déjà approvisionnée (17 sujets en attente)",
+   "motif": "porte 6 : section « Actu. française » déjà approvisionnée (18 sujets en attente)",
    "domaine": "france"
   },
   {
    "id": "desert-exoplanets-like-arrakis-in-dune-are-more-common-than-",
-   "rang": 47,
+   "rang": 48,
    "titre_brut": "Desert exoplanets like Arrakis in Dune are more common than you might think",
    "score": {
     "couverture": 13.3,
@@ -4203,7 +4310,7 @@
   },
   {
    "id": "top-14-plus-jeune-je-regardais-les-classiques-au-stade-de-fr",
-   "rang": 48,
+   "rang": 49,
    "titre_brut": "Top 14 - \"Plus jeune, je regardais les Classiques au Stade de France avec ma famille\", se rappelle Santiago Chocobares (Toulouse) avant de défier le Stade Français",
    "score": {
     "couverture": 13.3,
@@ -4220,8 +4327,8 @@
    },
    "registres_probables": [
     "sport",
-    "france",
-    "geopolitique"
+    "sciences",
+    "economie"
    ],
    "medias": [
     "Rugbyrama",
@@ -4276,7 +4383,7 @@
   },
   {
    "id": "the-costs-of-lutnick-s-blame-game-defense",
-   "rang": 49,
+   "rang": 50,
    "titre_brut": "The Costs of Lutnick’s Blame-Game Defense",
    "score": {
     "couverture": 13.3,
@@ -4344,12 +4451,12 @@
     "question": ""
    },
    "decision": "écarté",
-   "motif": "porte 6 : section « Économie & finance » déjà approvisionnée (13 sujets en attente)",
+   "motif": "porte 6 : section « Économie & finance » déjà approvisionnée (12 sujets en attente)",
    "domaine": "economie"
   },
   {
    "id": "icc-seeks-venezuelan-military-officials-over-alleged-crimes-",
-   "rang": 50,
+   "rang": 51,
    "titre_brut": "ICC seeks Venezuelan military officials over alleged crimes against humanity",
    "score": {
     "couverture": 33.3,
@@ -4432,12 +4539,12 @@
     "horizon": "moyen"
    },
    "decision": "écarté",
-   "motif": "porte 6 : section « Géopolitique » déjà approvisionnée (69 sujets en attente)",
+   "motif": "porte 4 : doublon de « Les mandats d'arrêt de la CPI contre deux officiers vénézuéliens peuvent-ils aboutir à des »",
    "domaine": "geopolitique"
   },
   {
    "id": "us-to-deport-4-400-somali-refugees-rubio-cites-terror-fraud-",
-   "rang": 51,
+   "rang": 52,
    "titre_brut": "US to deport 4,400 Somali refugees; Rubio cites terror, fraud and failure to integrate",
    "score": {
     "couverture": 26.7,
@@ -4521,176 +4628,13 @@
     "importance": 4,
     "note_enjeu": 4
    },
-   "decision": "écarté",
-   "motif": "porte 6 : section « Géopolitique » déjà approvisionnée (69 sujets en attente)",
-   "domaine": "geopolitique"
-  },
-  {
-   "id": "sir-ranulph-fiennes-wife-has-power-of-attorney-suspended-ove",
-   "rang": 52,
-   "titre_brut": "Sir Ranulph Fiennes' wife has power of attorney suspended over 'welfare concerns'",
-   "score": {
-    "couverture": 26.7,
-    "diversite": 7.5,
-    "profondeur": 0,
-    "fraicheur": 15,
-    "nouveaute": 15,
-    "total": 64.2
-   },
-   "theme": null,
-   "saturation_theme": {
-    "theme": null,
-    "editions_14j": 0
-   },
-   "registres_probables": [
-    "geopolitique"
-   ],
-   "medias": [
-    "BBC",
-    "New York Times",
-    "Straits Times",
-    "The Guardian"
-   ],
-   "pays": [
-    "GB",
-    "SG",
-    "US"
-   ],
-   "familles": [
-    "actu"
-   ],
-   "date_la_plus_recente": "2026-12-18T23:02:44+00:00",
-   "articles": [
-    {
-     "source": "BBC News",
-     "titre": "Sir Ranulph Fiennes' wife has power of attorney suspended over 'welfare concerns'",
-     "lien": "https://www.bbc.co.uk/news/articles/cr4gngq496nyo?at_medium=RSS&at_campaign=rss",
-     "resume": "Concerns had been raised by relatives about the welfare of the 82-year-old British explorer.",
-     "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/90b5/live/5fbc0b80-fb0a-11f1-b462-6bbda1ac84cb.jpg"
-    },
-    {
-     "source": "The Guardian — monde",
-     "titre": "Ranulph Fiennes’s wife has lasting power of attorney suspended",
-     "lien": "https://www.theguardian.com/uk-news/2026/dec/18/ranulph-fiennes-wife-power-of-attorney-suspended",
-     "resume": "Judge says concerns raised by family and friends over 82-year-old explorer’s wellbeing justify further investigation The wife of Sir Ranulph Fiennes has had her lasting power of attorney over him suspended by a judge, am",
-     "image": "https://i.guim.co.uk/img/media/b5bd23ad3d881c7aba42ef75f98506e178a8882d/898_155_4808_3845/master/4808.jpg?width=140&quality=85&auto=format&fit=max&s=ac83313d6b76bd7f55458c073c5f1d3e"
-    },
-    {
-     "source": "New York Times — monde",
-     "titre": "U.K. Court Suspends Wife’s Power of Attorney Over British Explorer Ranulph Fiennes",
-     "lien": "https://www.nytimes.com/2026/12/18/world/europe/ranulph-fiennes-uk.html",
-     "resume": "Friends and relatives of Sir Ranulph Fiennes, 82, a national figure diagnosed with Parkinson’s, had accused his wife of concealing his whereabouts.",
-     "image": "https://static01.nyt.com/images/2026/12/18/multimedia/18int-uk-ranulph-fiennes-court-1-wmqf/18int-uk-ranulph-fiennes-court-1-wmqf-mediumSquareAt3X.jpg"
-    }
-   ],
-   "dossier": {
-    "accroche": "",
-    "horizon": "",
-    "scenarios": {
-     "favorable": "",
-     "stable": "",
-     "degrade": ""
-    },
-    "contexte": "",
-    "mots_cles": [],
-    "a_verifier": "",
-    "retenu": false,
-    "motif_ecart": "Fait divers relevant de la vie privée, sans enjeu de fond ni issue ouverte à trancher en trois scénarios.",
-    "rationnel": "",
-    "doublon_de": null,
-    "question": "",
-    "registre": "aucun",
-    "importance": 1,
-    "note_enjeu": 0
-   },
-   "decision": "écarté",
-   "motif": "porte 2 : ne relève d'aucun de nos domaines (« aucun »)",
-   "domaine": null
-  },
-  {
-   "id": "italie-plusieurs-personnes-migrantes-sont-mortes-dans-un-nau",
-   "rang": 53,
-   "titre_brut": "Italie : plusieurs personnes migrantes sont mortes dans un naufrage près de Lampedusa",
-   "score": {
-    "couverture": 26.7,
-    "diversite": 7.5,
-    "profondeur": 0,
-    "fraicheur": 15,
-    "nouveaute": 15,
-    "total": 64.2
-   },
-   "theme": null,
-   "saturation_theme": {
-    "theme": null,
-    "editions_14j": 0
-   },
-   "registres_probables": [
-    "geopolitique"
-   ],
-   "medias": [
-    "Euronews",
-    "France 24",
-    "Libération",
-    "The Hindu"
-   ],
-   "pays": [
-    "EU",
-    "FR",
-    "IN"
-   ],
-   "familles": [
-    "actu"
-   ],
-   "date_la_plus_recente": "2026-12-18T15:53:15+00:00",
-   "articles": [
-    {
-     "source": "Libération — international",
-     "titre": "Italie : au moins 14 personnes tuées dans le naufrage d’une embarcation de migrants au large de Lampedusa",
-     "lien": "https://www.liberation.fr/international/europe/italie-au-moins-14-personnes-tuees-dans-le-naufrage-dune-embarcation-de-migrants-au-large-de-lampedusa-20261218_VAUFCBXCIBGAXD7NDKT62IGX34/",
-     "resume": "Le drame survenu ce vendredi 18 décembre, Journée internationale des migrants, s’est produit après que l’embarcation a heurté des rochers en abordant l’île italienne. Six enfants figurent parmi les victimes."
-    },
-    {
-     "source": "France 24 — Europe",
-     "titre": "Italie : au moins 15 personnes morts dans le naufrage d'une embarcation",
-     "lien": "https://www.france24.com/fr/vid%C3%A9o/20261218-italie-au-moins-15-personnes-morts-dans-le-naufrage-d-une-embarcation",
-     "resume": "Huit femmes et sept enfants sont morts après que leur embarcation ait percuté des rochers près de l'île de Lampedusa durant la nuit de jeudi 17 au vendredi 18 décembre. Les migrants, partis mercredi 16 décembre de Libye ",
-     "image": "https://s.france24.com/media/display/ac2dbad0-faf7-11f1-835a-b345180e84f4/w:1024/p:16x9/FR-20261218-143640-144002-CS-01.jpg"
-    },
-    {
-     "source": "The Hindu — international",
-     "titre": "14 migrants drown in shipwreck off Italy’s Lampedusa, 32 rescued",
-     "lien": "https://www.thehindu.com/news/international/14-migrants-drown-in-shipwreck-off-italys-lampedusa-32-rescued/article71830578.ece",
-     "resume": "The rubber dinghy hit rocks as it neared Cala Maluk on the south side of the rocky Mediterranean island",
-     "image": "https://th-i.thgim.com/public/incoming/ofzooe/article71830595.ece/alternates/LANDSCAPE_1200/Europe_Migrants_41926.jpg-db842.jpg"
-    }
-   ],
-   "dossier": {
-    "contexte": "",
-    "doublon_de": null,
-    "accroche": "",
-    "scenarios": {
-     "favorable": "",
-     "stable": "",
-     "degrade": ""
-    },
-    "registre": "geopolitique",
-    "horizon": "",
-    "rationnel": "",
-    "importance": 2,
-    "motif_ecart": "Fait divers tragique mais sans mécanisme de fond ni issue ouverte : le naufrage est un événement ponctuel, les suites (enquête, secours) ne constituent pas un enjeu scénarisable à l'échelle du site.",
-    "a_verifier": "",
-    "note_enjeu": 0,
-    "mots_cles": [],
-    "retenu": false,
-    "question": ""
-   },
-   "decision": "écarté",
-   "motif": "porte 6 : section « Géopolitique » déjà approvisionnée (69 sujets en attente)",
+   "decision": "ajouté",
+   "motif": "",
    "domaine": "geopolitique"
   },
   {
    "id": "elizabeth-holmes-files-motion-to-vacate-theranos-fraud-convi",
-   "rang": 54,
+   "rang": 53,
    "titre_brut": "Elizabeth Holmes Files Motion to Vacate Theranos Fraud Conviction",
    "score": {
     "couverture": 26.7,
@@ -4768,8 +4712,102 @@
     "question": ""
    },
    "decision": "écarté",
-   "motif": "porte 6 : section « Économie & finance » déjà approvisionnée (13 sujets en attente)",
+   "motif": "porte 6 : section « Économie & finance » déjà approvisionnée (12 sujets en attente)",
    "domaine": "economie"
+  },
+  {
+   "id": "affaire-nvidia-le-secretaire-au-commerce-lutnick-se-dedouane",
+   "rang": 54,
+   "titre_brut": "Affaire Nvidia : le secrétaire au Commerce Lutnick se dédouane de toute responsabilité",
+   "score": {
+    "couverture": 33.3,
+    "diversite": 7.5,
+    "profondeur": 0,
+    "fraicheur": 15,
+    "nouveaute": 8,
+    "total": 63.8
+   },
+   "theme": "ia",
+   "saturation_theme": {
+    "theme": "ia",
+    "editions_14j": 1
+   },
+   "registres_probables": [
+    "sciences",
+    "economie",
+    "geopolitique"
+   ],
+   "medias": [
+    "BBC",
+    "RTE",
+    "Radio-Canada",
+    "The Globe and Mail",
+    "The Guardian"
+   ],
+   "pays": [
+    "CA",
+    "GB",
+    "IE"
+   ],
+   "familles": [
+    "actu"
+   ],
+   "date_la_plus_recente": "2026-12-18T08:14:12+00:00",
+   "articles": [
+    {
+     "source": "BBC — technologie",
+     "titre": "The key questions US Commerce Secretary Lutnick could face over Nvidia scandal",
+     "lien": "https://www.bbc.co.uk/news/articles/cm742kd8j9qyo?at_medium=RSS&at_campaign=rss",
+     "resume": "Senators are expected to press Lutnick, a close Trump ally, on when his department first became aware that Nvidia's advanced chips were reaching China.",
+     "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/2f1a/live/0af01aa0-f7cd-11f1-9602-df1e2a6c7f07.jpg"
+    },
+    {
+     "source": "The Guardian — économie",
+     "titre": "US commerce secretary faces furious bipartisan grilling over Nvidia chips in China",
+     "lien": "https://www.theguardian.com/us-news/2026/dec/17/howard-lutnick-senate-questioning-family-ties-nvidia",
+     "resume": "Trump ally Howard Lutnick also faced questions at Senate hearing over personal conflicts of interest with his firm Lutnick testifies to Senate committee – follow live Howard Lutnick , the US commerce secretary and a key ",
+     "image": "https://i.guim.co.uk/img/media/1f52d4114eae1e2baaf762573c06598e5cdd2cb4/268_0_6035_4827/master/6035.jpg?width=140&quality=85&auto=format&fit=max&s=138be425c7ba5f67ba3556bdfbce3613"
+    },
+    {
+     "source": "The Guardian — technologie",
+     "titre": "US commerce secretary faces furious bipartisan grilling over Nvidia chips in China",
+     "lien": "https://www.theguardian.com/us-news/2026/dec/17/howard-lutnick-senate-questioning-family-ties-nvidia",
+     "resume": "Trump ally Howard Lutnick also faced questions at Senate hearing over personal conflicts of interest with his firm Lutnick testifies to Senate committee – follow live Howard Lutnick , the US commerce secretary and a key ",
+     "image": "https://i.guim.co.uk/img/media/1f52d4114eae1e2baaf762573c06598e5cdd2cb4/268_0_6035_4827/master/6035.jpg?width=140&quality=85&auto=format&fit=max&s=138be425c7ba5f67ba3556bdfbce3613"
+    }
+   ],
+   "dossier": {
+    "mots_cles": [
+     "Nvidia",
+     "Howard Lutnick",
+     "Commerce",
+     "Chine",
+     "puces",
+     "Sénat",
+     "scandale",
+     "sécurité nationale"
+    ],
+    "scenarios": {
+     "favorable": "Le Congrès impose des contrôles plus stricts et des sanctions, et Lutnick démissionne ou est limogé.",
+     "stable": "Lutnick reste en poste, des mesures correctives sont annoncées mais les fuites persistent.",
+     "degrade": "Les restrictions sont assouplies sous pression de l'industrie, et la Chine continue d'accéder aux puces avancées."
+    },
+    "doublon_de": null,
+    "question": "Le contrôle américain sur l'exportation des puces Nvidia vers la Chine peut-il être maintenu après le scandale et les auditions de Howard Lutnick au Sénat ?",
+    "accroche": "Affaire Nvidia : le secrétaire au Commerce Lutnick mis en cause, le contrôle des puces vers la Chine peut-il tenir ?",
+    "horizon": "court",
+    "rationnel": "La question : Le contrôle américain sur l'exportation des puces Nvidia vers la Chine peut-il être maintenu après le scandale et les auditions de Howard Lutnick au Sénat ? L'issue est ouverte car le secrétaire au Commerce a tenté de se dédouaner, mais le Congrès bipartite le presse. Le scénario favorable serait un renforcement des contrôles ; le stable, un statu quo avec des failles ; le dégradé, un affaiblissement des restrictions. L'enjeu pour un lecteur français est la sécurité nationale et la compétitivité technologique.",
+    "motif_ecart": "",
+    "note_enjeu": 4,
+    "contexte": "Howard Lutnick, secrétaire au Commerce de Trump, a été auditionné par le Sénat américain le 19 décembre 2026 dans le cadre du scandale Nvidia. Des puces avancées de Nvidia ont été détournées vers la Chine, malgré les restrictions. Lutnick a cherché à rejeter la responsabilité sur ses services, mais les sénateurs républicains et démocrates l'ont pressé de questions. Le scandale implique des enjeux de sécurité nationale et de conflits d'intérêts personnels.",
+    "a_verifier": "Date exacte de l'audition ; conclusions de la commission ; mesures annoncées ; réaction de Nvidia.",
+    "importance": 4,
+    "retenu": true,
+    "registre": "geopolitique"
+   },
+   "decision": "écarté",
+   "motif": "porte 4 : doublon de « Les puces Nvidia vers la Chine : le contrôle américain peut-il tenir ? »",
+   "domaine": "geopolitique"
   },
   {
    "id": "you-can-now-speed-up-or-slow-down-gemini-live-s-voice-on-and",
@@ -4843,82 +4881,8 @@
    "domaine": "sciences"
   },
   {
-   "id": "early-modern-humans-expanding-out-of-africa-stalled-in-oman-",
-   "rang": 56,
-   "titre_brut": "Early modern humans expanding out of Africa 'stalled' in Oman 100,000 years ago",
-   "score": {
-    "couverture": 13.3,
-    "diversite": 5.0,
-    "profondeur": 20,
-    "fraicheur": 10,
-    "nouveaute": 15,
-    "total": 63.3
-   },
-   "theme": null,
-   "saturation_theme": {
-    "theme": null,
-    "editions_14j": 0
-   },
-   "registres_probables": [
-    "sciences",
-    "geopolitique"
-   ],
-   "medias": [
-    "Haaretz",
-    "New Scientist"
-   ],
-   "pays": [
-    "GB",
-    "IL"
-   ],
-   "familles": [
-    "actu",
-    "recherche"
-   ],
-   "date_la_plus_recente": "2026-12-17T21:00:03+02:00",
-   "articles": [
-    {
-     "source": "New Scientist",
-     "titre": "Early migration out of Africa may have stalled as the climate got drier",
-     "lien": "https://www.newscientist.com/article/2605121-early-migration-out-of-africa-may-have-stalled-as-the-climate-got-drier/?utm_campaign=RSS|NSNS&utm_content=home&utm_medium=RSS&utm_source=NSNS",
-     "resume": "Stone tools found in Oman appear to be remnants of Homo sapiens groups that dispersed out of Africa around 100,000 years ago, but left no descendants",
-     "image": "https://www.newscientist.com/wp-content/uploads/2026/12/SEI_324505028.jpg"
-    },
-    {
-     "source": "Haaretz (Israël)",
-     "titre": "Early modern humans expanding out of Africa 'stalled' in Oman 100,000 years ago",
-     "lien": "https://www.haaretz.com/archaeology/2026-12-17/ty-article-magazine/early-modern-humans-expanding-out-of-africa-stalled-in-oman-100-000-years-ago/000001a2-7f3e-df23-afba-7ffe283e0000",
-     "resume": "New paper validates evidence of multiple Homo sapiens dispersals out of Africa and into Arabia of all places, and a stay in Oman lasting 14,000 years",
-     "image": "https://img.haarets.co.il/bs/000001a2-8305-df23-afba-dbfded530000/d1/f3/b7e582d8453c8cd2a647cb4081b3/519375.jpg?width=108&height=81"
-    }
-   ],
-   "dossier": {
-    "note_enjeu": 1,
-    "question": "",
-    "registre": "sciences",
-    "doublon_de": null,
-    "importance": 2,
-    "accroche": "",
-    "contexte": "",
-    "mots_cles": [],
-    "retenu": false,
-    "rationnel": "",
-    "scenarios": {
-     "favorable": "",
-     "stable": "",
-     "degrade": ""
-    },
-    "a_verifier": "",
-    "motif_ecart": "Résultat de recherche déjà établi (migration humaine ancienne), pas d'issue ouverte à trancher en trois scénarios.",
-    "horizon": ""
-   },
-   "decision": "écarté",
-   "motif": "porte 6 : section « Sciences » déjà approvisionnée (8 sujets en attente)",
-   "domaine": "sciences"
-  },
-  {
    "id": "trump-could-delay-jan-1-tariff-deadline-if-trade-talks-progr",
-   "rang": 57,
+   "rang": 56,
    "titre_brut": "Trump could delay Jan. 1 tariff deadline if trade talks progress, U.S. Ambassador says",
    "score": {
     "couverture": 13.3,
@@ -4993,12 +4957,12 @@
     "rationnel": "La question : les négociations commerciales entre les États-Unis et ses partenaires peuvent-elles aboutir à un report des droits de douane prévus pour le 1er janvier 2027 ? L'issue est ouverte car l'ambassadeur américain a évoqué un possible délai si les discussions progressent, mais les pressions pour durcir les contrôles à l'exportation pourraient compromettre la trêve. L'enjeu pour un lecteur français est l'impact sur le commerce mondial et les prix des biens importés."
    },
    "decision": "écarté",
-   "motif": "porte 6 : section « Géopolitique » déjà approvisionnée (69 sujets en attente)",
+   "motif": "porte 4 : doublon de « Trump pourrait repousser la date limite des droits de douane : la guerre commerciale va-t- »",
    "domaine": "geopolitique"
   },
   {
    "id": "serbia-residents-return-to-devastated-homes-after-deadly-fac",
-   "rang": 58,
+   "rang": 57,
    "titre_brut": "Serbia: Residents return to devastated homes after deadly factory blasts",
    "score": {
     "couverture": 13.3,
@@ -5067,6 +5031,87 @@
    "decision": "écarté",
    "motif": "porte 2 : ne relève d'aucun de nos domaines (« aucun »)",
    "domaine": null
+  },
+  {
+   "id": "la-france-rend-hommage-a-ginette-kolinka-dans-une-ceremonie-",
+   "rang": 58,
+   "titre_brut": "La France rend hommage à Ginette Kolinka dans une cérémonie nationale",
+   "score": {
+    "couverture": 20.0,
+    "diversite": 5.0,
+    "profondeur": 20,
+    "fraicheur": 10,
+    "nouveaute": 8,
+    "total": 63.0
+   },
+   "theme": "politique-france",
+   "saturation_theme": {
+    "theme": "politique-france",
+    "editions_14j": 1
+   },
+   "registres_probables": [
+    "france",
+    "geopolitique",
+    "sciences"
+   ],
+   "medias": [
+    "Liens en vrac de Sebsauvage",
+    "Public Sénat",
+    "RTS"
+   ],
+   "pays": [
+    "CH",
+    "FR"
+   ],
+   "familles": [
+    "actu",
+    "fond"
+   ],
+   "date_la_plus_recente": "2026-12-17T12:27:03+00:00",
+   "articles": [
+    {
+     "source": "Public Sénat",
+     "titre": "Hommage national à Ginette Kolinka : Emmanuel Macron dénonce « l’offense insupportable » de ceux qui ont voulu réduire « les chambres à gaz des camps d’extermination nazis à un point de détail de l’histoire »",
+     "lien": "https://www.publicsenat.fr/actualites/politique/hommage-national-a-ginette-kolinka-emmanuel-macron-denonce-loffense-insupportable-de-ceux-qui-ont-voulu-reduire-les-chambres-a-gaz-des-camps-dextermination-nazis-a-un",
+     "resume": "Emmanuel Macron présidait, ce jeudi, la cérémonie nationale d'hommage à Ginette Kolinka, l'une des dernières rescapées des camps de la mort nazis décédée la semaine dernière, à laquelle participent des représentants du R",
+     "image": "https://img.youtube.com/vi/EEhW1jN5KaE/maxresdefault.jpg"
+    },
+    {
+     "source": "RTS (Suisse)",
+     "titre": "La France rend hommage à Ginette Kolinka dans une cérémonie nationale",
+     "lien": "https://www.rts.ch/info/monde/2026/article/ginette-kolinka-la-france-rend-hommage-a-la-rescapee-d-auschwitz-29451175.html?rts_source=rss_t",
+     "resume": "\"Une voix contre l'oubli\" et contre les \"assassins de mémoire\": Emmanuel Macron a rendu un hommage national jeudi à Ginette Kolinka, une des dernières survivantes des camps de la mort décédée le 9 décembre. La cérémonie "
+    },
+    {
+     "source": "Liens en vrac de Sebsauvage",
+     "titre": "Hommage national: L’honneur de Macron à la trappe | Le Média",
+     "lien": "https://www.lemediatv.fr/articles/2026/hommage-national-lhonneur-de-macron-a-la-trappe-uHpUe3eaRlmiEkzJgynDqg",
+     "resume": "Inviter un parti fondé par des nazis à l'hommage d'une victime du nazisme, CONTRE SA VOLONTÉ ET CELLE DE SA FAMILLE, c'est un choix politique. ( Permalink )"
+    }
+   ],
+   "dossier": {
+    "mots_cles": [],
+    "scenarios": {
+     "favorable": "",
+     "stable": "",
+     "degrade": ""
+    },
+    "doublon_de": null,
+    "question": "",
+    "accroche": "",
+    "horizon": "",
+    "rationnel": "",
+    "motif_ecart": "Cérémonie d'hommage sans enjeu ouvert : événement commémoratif, pas de décision ou de conséquence à venir.",
+    "note_enjeu": 0,
+    "contexte": "",
+    "a_verifier": "",
+    "importance": 2,
+    "retenu": false,
+    "registre": "france"
+   },
+   "decision": "écarté",
+   "motif": "porte 6 : section « Actu. française » déjà approvisionnée (18 sujets en attente)",
+   "domaine": "france"
   },
   {
    "id": "states-sue-openai-anthropic-other-labs-to-halt-frontier-ai-d",
@@ -5156,9 +5201,9 @@
    "domaine": "sciences"
   },
   {
-   "id": "attentat-de-la-rue-copernic-le-canada-refuse-d-extrader-en-f",
+   "id": "l-independante-et-indomptable-actrice-genevieve-bujold-a-ren",
    "rang": 60,
-   "titre_brut": "Attentat de la rue Copernic : le Canada refuse d’extrader en France Hassan Diab, condamné à perpétuité en 2023 : « On a le coupable et on ne veut pas qu’il paie pour ses actes ? »",
+   "titre_brut": "L’indépendante et indomptable actrice Geneviève Bujold a rendu l’âme",
    "score": {
     "couverture": 26.7,
     "diversite": 5.0,
@@ -5173,78 +5218,67 @@
     "editions_14j": 0
    },
    "registres_probables": [
-    "geopolitique",
-    "france",
-    "economie"
+    "culture",
+    "sciences"
    ],
    "medias": [
-    "Le Monde",
-    "Libération",
-    "RFI",
-    "Radio-Canada"
+    "Gizmodo",
+    "Le Devoir",
+    "Radio-Canada",
+    "Rolling Stone"
    ],
    "pays": [
     "CA",
-    "FR"
+    "US"
    ],
    "familles": [
     "actu"
    ],
-   "date_la_plus_recente": "2026-12-19T03:07:33+00:00",
+   "date_la_plus_recente": "2026-12-18T22:15:38+00:00",
    "articles": [
     {
-     "source": "Le Monde — société",
-     "titre": "Attentat de la rue Copernic : le Canada refuse d’extrader en France Hassan Diab, condamné à perpétuité en 2023 : « On a le coupable et on ne veut pas qu’il paie pour ses actes ? »",
-     "lien": "https://www.lemonde.fr/societe/article/2026/12/18/attentat-de-la-rue-copernic-le-canada-refuse-d-extrader-en-france-hassan-diab-condamne-a-perpetuite-en-2023-on-a-le-coupable-et-on-ne-veut-pas-qu-il-paie-pour-ses-actes_6822871_3224.html",
-     "resume": "Le 3 octobre 1980, l’explosion d’une bombe posée sur une moto à proximité de la synagogue de la rue Copernic, à Paris, avait fait quatre morts et plusieurs dizaines de blessés.",
-     "image": "https://img.lemde.fr/2026/12/18/182/0/2500/1250/644/322/60/0/5bfb8f1_upload-1-bheihx7abgma-afp-20000920-app2000092055621-v3-highres-franceattentatcopernic.jpg"
+     "source": "Rolling Stone",
+     "titre": "Geneviève Bujold, Oscar-Nominated ‘Dead Ringers’ Actress, Dead at 84",
+     "lien": "https://www.rollingstone.com/tv-movies/tv-movie-news/genevieve-bujold-dead-ringers-actress-dead-obituary-1235679715/",
+     "resume": "Canadian actress also starred in Coma , Tightrope , and was Academy Award-nominated for Anne of the Thousand Days"
     },
     {
-     "source": "Le Monde — international",
-     "titre": "Attentat de la rue Copernic : le Canada refuse d’extrader en France Hassan Diab, condamné à perpétuité en 2023 : « On a le coupable et on ne veut pas qu’il paie pour ses actes ? »",
-     "lien": "https://www.lemonde.fr/societe/article/2026/12/18/attentat-de-la-rue-copernic-le-canada-refuse-d-extrader-en-france-hassan-diab-condamne-a-perpetuite-en-2023-on-a-le-coupable-et-on-ne-veut-pas-qu-il-paie-pour-ses-actes_6822871_3224.html",
-     "resume": "Le 3 octobre 1980, l’explosion d’une bombe posée sur une moto à proximité de la synagogue de la rue Copernic, à Paris, avait fait quatre morts et plusieurs dizaines de blessés.",
-     "image": "https://img.lemde.fr/2026/12/18/182/0/2500/1250/644/322/60/0/5bfb8f1_upload-1-bheihx7abgma-afp-20000920-app2000092055621-v3-highres-franceattentatcopernic.jpg"
+     "source": "Gizmodo",
+     "titre": "Geneviève Bujold, Star of David Cronenberg’s ‘Dead Ringers,’ Has Died",
+     "lien": "https://gizmodo.com/genevieve-bujold-star-of-david-cronenbergs-dead-ringers-has-died-2000854372",
+     "resume": "The Oscar-nominated Canadian actress also appeared in the Michael Crichton-directed 'Coma' and the disaster epic 'Earthquake.'",
+     "image": "https://gizmodo.com/app/uploads/2026/12/Genevieve-Bujold-Earthquake-1280x853.jpg"
     },
     {
-     "source": "Le Monde — Europe",
-     "titre": "Attentat de la rue Copernic : le Canada refuse d’extrader en France Hassan Diab, condamné à perpétuité en 2023 : « On a le coupable et on ne veut pas qu’il paie pour ses actes ? »",
-     "lien": "https://www.lemonde.fr/societe/article/2026/12/18/attentat-de-la-rue-copernic-le-canada-refuse-d-extrader-en-france-hassan-diab-condamne-a-perpetuite-en-2023-on-a-le-coupable-et-on-ne-veut-pas-qu-il-paie-pour-ses-actes_6822871_3224.html",
-     "resume": "Le 3 octobre 1980, l’explosion d’une bombe posée sur une moto à proximité de la synagogue de la rue Copernic, à Paris, avait fait quatre morts et plusieurs dizaines de blessés.",
-     "image": "https://img.lemde.fr/2026/12/18/182/0/2500/1250/644/322/60/0/5bfb8f1_upload-1-bheihx7abgma-afp-20000920-app2000092055621-v3-highres-franceattentatcopernic.jpg"
+     "source": "Le Devoir (Québec)",
+     "titre": "L’indépendante et indomptable actrice Geneviève Bujold a rendu l’âme",
+     "lien": "https://www.ledevoir.com/culture/cinema/1033601/mort-genevieve-bujold-actrice-quebecoise",
+     "resume": "La sublime artiste québécoise, nommée aux Oscar, fit une carrière internationale aussi variée qu’impressionnante."
     }
    ],
    "dossier": {
-    "accroche": "Le Canada refuse d'extrader Hassan Diab, condamné en France pour l'attentat de la rue Copernic : quel avenir ?",
-    "horizon": "moyen",
+    "mots_cles": [],
     "scenarios": {
-     "favorable": "Le Canada et la France négocient un accord permettant un procès au Canada sous supervision française ; Diab est jugé et condamné, les victimes obtiennent justice.",
-     "stable": "Le Canada maintient son refus, la France proteste diplomatiquement mais sans sanction ; Diab reste libre au Canada, le dossier reste ouvert sans avancée.",
-     "degrade": "La France impose des sanctions diplomatiques (rappel d'ambassadeur, gel de coopération) ; le Canada réplique, créant une crise bilatérale sans précédent, et Diab reste inexpulsable."
+     "favorable": "",
+     "stable": "",
+     "degrade": ""
     },
-    "contexte": "Le 18 décembre 2026, le Canada a refusé d'extrader Hassan Diab, condamné par contumace en France à la perpétuité en 2023 pour l'attentat de la rue Copernic (Paris, 3 octobre 1980, 4 morts). Diab est libre au Canada. Les articles rapportent l'indignation des parties civiles françaises.",
-    "mots_cles": [
-     "Hassan Diab",
-     "attentat rue Copernic",
-     "Canada",
-     "extradition refusée",
-     "perpétuité",
-     "1980",
-     "Paris"
-    ],
-    "a_verifier": "Motifs exacts du refus canadien ; existence d'une procédure d'appel ou de recours ; réaction officielle de la France ; position des parties civiles.",
-    "retenu": true,
-    "motif_ecart": "",
-    "rationnel": "La question : Le refus du Canada d'extrader Hassan Diab, condamné par contumace à la perpétuité en France pour l'attentat de la rue Copernic (1980), va-t-il aboutir à un blocage diplomatique durable, à une solution négociée (procès au Canada), ou à une extradition forcée d'ici fin 2028 ? L'issue est ouverte car le Canada invoque des doutes sur les preuves et refuse l'extradition, tandis que la France maintient sa demande et la condamnation. Les deux pays sont alliés, ce qui rend une crise improbable mais un statu quo possible. Une solution négociée (procès au Canada) est envisageable. L'enjeu pour un lecteur français est la mémoire d'un attentat antisémite majeur et la crédibilité de la justice française à l'international.",
     "doublon_de": null,
-    "question": "Le refus du Canada d'extrader Hassan Diab, condamné par contumace à la perpétuité en France pour l'attentat de la rue Copernic (1980), va-t-il aboutir à un blocage diplomatique durable, à une solution négociée (procès au Canada), ou à une extradition forcée d'ici fin 2028 ?",
-    "registre": "geopolitique",
-    "importance": 4,
-    "note_enjeu": 4
+    "question": "",
+    "accroche": "",
+    "horizon": "",
+    "rationnel": "",
+    "motif_ecart": "Il s'agit d'un décès, un événement clos sans issue ouverte ni mécanisme de fond à scénariser.",
+    "note_enjeu": 0,
+    "contexte": "",
+    "a_verifier": "",
+    "importance": 2,
+    "retenu": false,
+    "registre": "culture"
    },
    "decision": "écarté",
-   "motif": "porte 6 : section « Géopolitique » déjà approvisionnée (69 sujets en attente)",
-   "domaine": "geopolitique"
+   "motif": "porte 2 : Il s'agit d'un décès, un événement clos sans issue ouverte ni mécanisme de fond à scénariser.",
+   "domaine": "culture"
   }
  ],
  "deja_traites": [

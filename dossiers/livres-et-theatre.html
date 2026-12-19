@@ -572,6 +572,12 @@
   .lect-droite{ margin-left:auto; display:inline-flex; align-items:center; gap:10px; flex-wrap:wrap; }
   .lect-rk{ font-family:"JetBrains Mono",monospace; font-size:.62rem; letter-spacing:.05em; text-transform:uppercase; padding:1px 7px; border-radius:4px; border:1px solid var(--paper-dim); color:var(--paper-dim); white-space:nowrap; line-height:1.6; }
   .lect-rk.rk-on{ border-color:var(--gold); color:var(--gold); }
+  .lect-risque{ display:flex; align-items:center; gap:10px; margin-top:12px; padding-top:10px; border-top:1px solid var(--hairline); font-family:"JetBrains Mono",monospace; font-size:.62rem; letter-spacing:.06em; text-transform:uppercase; white-space:nowrap; }
+  .lect-risque .lr-off, .lect-risque .lr-on{ opacity:.55; font-weight:600; }
+  .lect-risque .lr-off{ color:#6fa0ff; } .lect-risque .lr-on{ color:#ff6a5e; }
+  .lect-risque .actif{ opacity:1; }
+  .lect-risque .lr-barre{ position:relative; flex:1 1 auto; height:5px; border-radius:3px; background:linear-gradient(90deg,#2f6fe0 0%,#7b5bb0 50%,#e0443a 100%); }
+  .lect-risque .lr-barre i{ position:absolute; top:50%; width:13px; height:13px; border-radius:50%; border:2px solid #fff; transform:translate(-50%,-50%); box-shadow:0 0 10px rgba(255,255,255,.35); }
   .lect-carte .nw-rk{ display:none; }
   .lect-imp{ margin-left:0; display:inline-flex; align-items:center; gap:6px; font-family:"JetBrains Mono",monospace; font-size:.68rem; font-weight:600;
     letter-spacing:.06em; text-transform:uppercase; color:var(--paper); white-space:nowrap; }
@@ -583,17 +589,19 @@
   .lect-scene.rebond{ animation:lect-rebond .28s ease-out; }
   @keyframes lect-rebond{ 0%{ transform:translateX(0); } 35%{ transform:translateX(14px); } 100%{ transform:translateX(0); } }
   @media (prefers-reduced-motion: reduce){ .lect-scene.rebond{ animation:none; } }
-  .lect-rail{ list-style:none; margin:0; padding:0; display:flex; position:relative; }
-  .lect-rail::before{ content:""; position:absolute; left:calc(100% / 14); right:calc(100% / 14); top:9px; height:2px; background:var(--hairline); }
-  .lect-rail li{ flex:1 1 0; display:flex; position:relative; color:var(--paper-dim); }
-  .lect-jour{ flex:1 1 auto; display:flex; flex-direction:column; align-items:center; gap:2px; font:inherit; color:inherit; background:none; border:0; padding:2px 0 2px; cursor:pointer; }
+  .lect-rail{ list-style:none; margin:0; padding:6px 2px 4px; display:flex; position:relative; background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.16); border-radius:14px; }
+  .lect-rail::before{ content:""; position:absolute; left:calc(100% / 14); right:calc(100% / 14); top:19px; height:2px; background:rgba(255,255,255,.35); }
+  .lect-rail li{ flex:1 1 0; display:flex; position:relative; color:var(--paper); }
+  .lect-jour{ flex:1 1 auto; display:flex; flex-direction:column; align-items:center; gap:2px; font:inherit; color:inherit; background:none; border:0; padding:4px 0 4px; border-radius:10px; cursor:pointer; }
   .lect-jour:disabled{ opacity:.4; cursor:default; }
   .lect-jour:not(:disabled):hover .pt{ border-color:var(--gold); }
-  .lect-rail .pt{ width:10px; height:10px; border-radius:50%; background:var(--ink,#0e0c09); border:2px solid var(--hairline); box-sizing:border-box; }
-  .lect-rail b{ font-family:"JetBrains Mono",monospace; font-size:.74rem; font-weight:600; }
-  .lect-rail i{ font-style:normal; font-size:.62rem; text-transform:uppercase; letter-spacing:.05em; }
+  .lect-rail .pt{ width:14px; height:14px; border-radius:50%; background:var(--ink,#0e0c09); border:2px solid rgba(255,255,255,.7); box-sizing:border-box; }
+  .lect-rail b{ font-family:"JetBrains Mono",monospace; font-size:.95rem; font-weight:700; }
+  .lect-rail i{ font-style:normal; font-size:.64rem; text-transform:uppercase; letter-spacing:.05em; color:var(--paper-dim); }
   .lect-rail li.ici{ color:var(--gold); }
-  .lect-rail li.ici .pt{ background:var(--gold); border-color:var(--gold); box-shadow:0 0 0 4px rgba(214,168,86,.22); }
+  .lect-rail li.ici .lect-jour{ background:rgba(214,168,86,.18); }
+  .lect-rail li.ici i{ color:var(--gold); }
+  .lect-rail li.ici .pt{ background:var(--gold); border-color:var(--gold); box-shadow:0 0 0 4px rgba(214,168,86,.3); }
   /* Carte de lecture : grande photo, domaine posé dessus, titre large, texte aéré, actions en boutons */
   .lect{ background:radial-gradient(120% 60% at 50% -10%, rgba(214,168,86,.14), transparent 60%), var(--ink,#0e0c09); }
   .lect-scene .lect-carte{ margin:0; background:none; border:0; border-radius:0; overflow:visible; display:block; box-shadow:none !important; }
@@ -647,6 +655,7 @@
     .lect-scene .lect-carte .nw-titre{ font-size:2.1rem; }
     .lect-scene .lect-carte .nw-resume{ font-size:1.14rem; }
   }
+  .lect-geste{ display:none; }
   .lect-bas{ display:flex; gap:12px; padding:12px 18px 18px; border-top:1px solid var(--hairline); }
   .lect-bas button{ flex:1 1 0; font:inherit; font-weight:600; font-size:.95rem; border-radius:999px; padding:12px 14px; cursor:pointer; border:1px solid var(--hairline); background:none; color:var(--paper); }
   .lect-suiv{ background:var(--gold) !important; color:#14110c !important; border-color:var(--gold) !important; }
@@ -658,6 +667,100 @@
   .lect-lien, .lect-rejouer{ font:inherit; font-weight:600; font-size:.95rem; border-radius:999px; padding:11px 18px; cursor:pointer; text-decoration:none; }
   .lect-lien{ background:var(--gold); color:#14110c; border:1px solid var(--gold); }
   .lect-rejouer{ background:none; color:var(--paper); border:1px solid var(--hairline); }
+  .lect-fond{ display:none; }
+  /* Téléphone : la photo est le fond de la carte, fondue vers le noir ; le titre et le résumé sont posés sur la partie sombre. */
+  @media (max-width:699px){
+    .lect > *{ position:relative; z-index:1; }
+    .lect > .lect-fond{ position:absolute; z-index:0; top:0; left:0; right:0; width:100%; max-width:none; height:62dvh; pointer-events:none;
+      -webkit-mask-image:linear-gradient(to bottom, #000 42%, transparent 100%); mask-image:linear-gradient(to bottom, #000 42%, transparent 100%); }
+    .lect.avec-fond > .lect-fond{ display:block; }
+    .lect-fond img{ width:100%; height:100%; object-fit:cover; display:block; }
+    .lect-fond::after{ content:""; position:absolute; inset:0; background:linear-gradient(to bottom, rgba(14,12,9,.8) 0, rgba(14,12,9,.35) 30%, rgba(14,12,9,.3) 100%); }
+    .lect.avec-fond .lect-temps{ background:linear-gradient(to bottom, rgba(14,12,9,.55) 60%, rgba(14,12,9,0)); }
+    .lect.avec-fond .lect-scene .lect-carte > .nw-fig{ background:none; box-shadow:none; border-radius:0; height:clamp(52px, 10dvh, 150px); margin:0 0 6px; overflow:visible; }
+    .lect.avec-fond .lect-scene .lect-carte > .nw-fig::after, .lect.avec-fond .lect-scene .lect-carte .nw-repli{ display:none; }
+    .lect.avec-fond .lect-scene .lect-carte > .nw-fig img{ visibility:hidden; }
+    .lect.avec-fond .lect-scene{ display:flex; flex-direction:column; }
+    .lect.avec-fond .lect-scene .lect-temps{ flex:none; }
+    .lect.avec-fond .lect-scene .lect-carte{ flex:1 1 auto; display:flex; flex-direction:column; }
+    .lect.avec-fond .lect-scene .lect-carte > *{ flex:none; }
+    .lect.avec-fond .lect-scene .lect-carte > .nw-fig{ flex:1 1 auto; height:auto; min-height:52px; }   /* la place libre va à la photo : le texte descend, posé sur le noir */
+    .lect.avec-fond .lect-scene .lect-carte .nw-titre{ text-shadow:0 1px 14px rgba(0,0,0,.65); }
+    .lect.avec-fond .lect-scene .lect-carte .nw-resume{ color:var(--paper); }
+    .lect.avec-fond .lect-bas{ background:var(--ink,#0e0c09); }
+  }
+  /* Téléphone : la carte doit tenir sur un seul écran, sans défiler (la photo suit la hauteur de l'écran) ; défiler reste possible si le texte est très long. */
+  @media (max-width:699px){
+    .lect-haut{ padding:10px 16px 6px; }
+    .lect-fermer{ padding:4px 12px; }
+    .lect-barre{ margin:0 16px; width:calc(100% - 32px); }
+    .lect-scene{ padding:8px 16px 10px; }
+    .lect-temps{ top:-8px; margin:-8px -16px 8px; padding:8px 16px 4px; }
+    .lect-rew{ display:grid; grid-template-columns:1fr auto; align-items:center; gap:2px 10px; margin:0 0 6px; }
+    .lect-rew .lect-quand{ grid-column:1 / -1; grid-row:2; }
+    .lect-droite{ grid-column:2; grid-row:1; margin:0; }
+    .lect-sens{ margin:0; }
+    .lect-rail-bas{ flex:none; margin:8px 0 0; }
+    .lect-scene .lect-carte .nw-meta{ flex-wrap:nowrap; align-items:center; }
+    .lect-scene .lect-carte .nw-meta .nw-tag{ order:-1; flex:none; }
+    .lect-scene .lect-carte .nw-meta .nw-tag{ padding:3px 10px; border-radius:999px; background:var(--gold); color:#14110c; font-weight:700; font-size:.62rem; letter-spacing:.07em; line-height:1.4; }
+    .lect-scene .lect-carte .nw-meta .nw-tag .dm-ic{ display:inline-block; width:1.1em; height:1.1em; margin-right:.45em; vertical-align:-.2em; }
+    .lect-scene .lect-carte .nw-meta .lect-cred{ position:static; order:9; flex:1 1 0; min-width:0; margin-left:auto; padding:0; background:none; border-radius:0; text-align:right; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+      font-family:"JetBrains Mono",monospace; font-size:.58rem; letter-spacing:.03em; color:var(--paper-dim); text-shadow:0 1px 8px rgba(0,0,0,.8); }
+    .lect-rail-bas .lect-sens{ margin:3px 0 0; }
+    .lect-scene .lect-carte > .nw-fig{ aspect-ratio:auto; height:clamp(100px, 20dvh, 230px); margin:0 0 8px; border-radius:14px; }
+    .lect-scene .lect-carte .nw-meta{ margin:0 0 6px; }
+    .lect-scene .lect-carte .nw-titre{ font-size:1.36rem; line-height:1.2; margin:0 0 6px; }
+    .lect-scene .lect-carte .nw-resume{ font-size:1.04rem; line-height:1.45; margin:0 0 10px; }
+    .lect-scene .lect-carte > .st{ padding:8px 12px 10px; gap:2px; border-radius:12px; }
+    .lect-scene .lect-carte > .st .st-q{ font-size:.95rem; line-height:1.3; }
+    .lect-scene .lect-carte .nw-pied2{ margin:0 0 6px; }
+    .lect-scene .lect-carte .nw-src-a{ padding:6px 14px; font-size:.88rem; }
+    .lect-bas{ padding:8px 16px 12px; }
+    .lect-bas button{ padding:9px 12px; }
+    /* Téléphone : on balaie, les boutons ne servent plus à l'œil. Ils restent pour le clavier et les lecteurs d'écran, invisibles ; une petite indication les remplace jusqu'au premier balayage. */
+    .lect:not(.est-fin) .lect-bas{ position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0 0 0 0); border:0; white-space:nowrap; }
+    .lect-geste{ display:block; margin:0; padding:6px 16px 12px; text-align:center; font-size:.74rem; letter-spacing:.03em; color:var(--paper-dim); opacity:.8; }
+    .lect-geste span{ display:inline-block; color:var(--gold); animation:lect-pulse 1.8s ease-in-out infinite; }
+    .lect-geste span:last-child{ animation-delay:.9s; }
+    .lect.geste-vu .lect-geste, .lect.est-fin .lect-geste{ display:none; }
+    @keyframes lect-pulse{ 0%,100%{ transform:translateX(0); opacity:.55; } 50%{ transform:translateX(3px); opacity:1; } }
+    .lect-geste span:first-child{ animation-name:lect-pulse-g; } @keyframes lect-pulse-g{ 0%,100%{ transform:translateX(0); opacity:.55; } 50%{ transform:translateX(-3px); opacity:1; } }
+  }
+  @media (prefers-reduced-motion:reduce){ .lect-geste span{ animation:none !important; } }
+  @media (max-width:699px) and (min-height:900px){          /* grand téléphone : on rend de la place à la photo et au texte */
+    .lect-scene .lect-carte > .nw-fig{ height:clamp(160px, 27dvh, 300px); margin-bottom:12px; }
+    .lect-scene .lect-carte .nw-titre{ font-size:1.62rem; margin-bottom:10px; }
+    .lect-scene .lect-carte .nw-resume{ font-size:1.14rem; line-height:1.6; margin-bottom:20px; }
+    .lect-scene .lect-carte .nw-meta{ margin-bottom:10px; }
+    .lect-scene .lect-carte .nw-pied2{ margin-bottom:12px; }
+    .lect-scene{ padding-bottom:18px; }
+    .lect-temps{ padding-bottom:6px; }
+  }
+  @media (max-width:699px) and (max-height:830px){
+    .lect-scene .lect-carte > .nw-fig{ height:clamp(90px, 16dvh, 230px); }
+    .lect-haut{ padding-top:8px; padding-bottom:4px; }
+    .lect-scene .lect-carte .nw-titre{ font-size:1.3rem; }
+    .lect-scene .lect-carte .nw-resume{ font-size:1rem; line-height:1.42; }
+    .lect-bas{ padding-top:6px; padding-bottom:10px; }
+    .lect-bas button{ padding:8px 12px; }
+  }
+  @media (max-width:699px){
+    .lect-scene .lect-carte > .st .st-l{ white-space:nowrap; font-size:.6rem; letter-spacing:.02em; gap:6px; }      /* le libellé du scénario tient sur une seule ligne */
+    .lect-scene .lect-carte .nw-aussi{ font-size:.72rem; white-space:nowrap; }
+    .lect:not(.avec-fond) .lect-scene .lect-carte > .nw-fig{ height:clamp(70px, 16dvh, 150px); }     /* sans photo : bandeau plus bas */
+    .lect.serre1 .lect-scene .lect-carte > .nw-fig{ min-height:24px; }
+    .lect.serre1 .lect-scene .lect-carte .nw-titre{ font-size:1.2rem; margin-bottom:6px; }
+    .lect.serre1 .lect-scene .lect-carte .nw-resume{ font-size:.95rem; line-height:1.4; margin-bottom:10px; }
+    .lect.serre1 .lect-scene .lect-carte .nw-pied2{ margin-bottom:6px; }
+    .lect.serre2 .lect-scene .lect-carte > .nw-fig{ min-height:8px; }
+    .lect.serre2 .lect-scene .lect-carte .nw-titre{ font-size:1.1rem; line-height:1.18; }
+    .lect.serre2 .lect-scene .lect-carte .nw-resume{ font-size:.88rem; line-height:1.36; margin-bottom:8px; }
+    .lect.serre2 .lect-scene .lect-carte .nw-meta{ margin-bottom:4px; }
+    .lect.serre2 .lect-scene .lect-carte > .st .st-q{ font-size:.88rem; }
+    .lect.serre2 .lect-sens{ display:none; }
+    .lect.serre2 .lect-bas{ padding-top:4px; padding-bottom:8px; }
+  }
   /* ---- Page « L'actualité » : deux niveaux seulement (Sur Scénario en cartes, le reste en liste), on ne signale que ce qui existe ---- */
   .actu-hero{ padding:28px 0 4px; border-bottom:0; }
   .nw-rk{ font-family:"JetBrains Mono",monospace; font-size:.58rem; letter-spacing:.05em; text-transform:uppercase; padding:1px 6px; border-radius:4px;
@@ -1048,7 +1151,7 @@
 </div></section>
 <section class="actu-bloc" id="chronologie"><div class="wrap dos-corps"><h2 class="actu-label">Jour après jour</h2><h3 class="dos-jour"><time datetime="2026-12-17">jeudi 17 décembre</time></h3><ul class="dos-liste"><li class="dos-it"><h3 class="dos-titre">Le site de téléchargement illégal Anna&#x27;s Archive a été désactivé</h3><p class="dos-resume">Anna&#x27;s Archive, l&#x27;un des plus gros sites de téléchargement illégal de livres, a été désactivé mercredi. Le portail rassemblait des centaines de millions d&#x27;ouvrages et de fichiers textes.</p><p class="dos-src">Repris par 3 médias · <a href="https://www.lemonde.fr/pixels/article/2026/12/17/la-fin-d-anna-s-archive-l-un-des-plus-gros-sites-de-telechargement-illegal-de-livres-et-de-documents_6822580_4408996.html" target="_blank" rel="noopener noreferrer">Le Monde</a>, <a href="https://www.engadget.com/2348992/shadow-library-search-engine-annas-archive-goes-offline-after-an-apparent-enforcement-action/" target="_blank" rel="noopener noreferrer">Engadget</a></p></li></ul><h3 class="dos-jour"><time datetime="2026-12-16">mercredi 16 décembre</time></h3><ul class="dos-liste"><li class="dos-it"><h3 class="dos-titre">Lucie Rico remporte le Prix Roman des étudiants France Culture 2026</h3><p class="dos-resume">Lucie Rico a reçu le Prix Roman des étudiants France Culture 2026 pour son roman «&nbsp;Mais que fait ce sang sur le pull de Jennifer&nbsp;?&nbsp;». Le jury de 2 500 étudiants a récompensé cette réflexion sur le trauma et la mémoire.</p><p class="dos-src">Repris par 2 médias · <a href="https://www.franceinfo.fr/culture/livres/prix-litteraires/l-ecrivaine-lucie-rico-remporte-le-prix-roman-des-etudiants-france-culture_8331648.html#xtor=RSS-3-%5Bculture%5D" target="_blank" rel="noopener noreferrer">France Info</a>, <a href="https://www.radiofrance.fr/franceculture/podcasts/le-book-club/le-book-club-emission-du-mercredi-16-decembre-2026-9579628" target="_blank" rel="noopener noreferrer">France Culture</a></p></li><li class="dos-it"><h3 class="dos-titre">Des documents révèlent les difficultés financières de Shakespeare</h3><p class="dos-resume">Des documents judiciaires du XVIe siècle montrent que William Shakespeare a été poursuivi en justice pour dettes au début de sa carrière. Ces archives inédites éclairent les débuts difficiles du dramaturge.</p><p class="dos-src">Repris par 2 médias · <a href="https://phys.org/news/2026-12-shakespeare-early-financial-revealed-newly.html" target="_blank" rel="noopener noreferrer">Phys.org</a></p></li></ul><h3 class="dos-jour"><time datetime="2026-12-13">dimanche 13 décembre</time></h3><ul class="dos-liste"><li class="dos-it"><h3 class="dos-titre">Les 12 meilleurs livres de sciences à offrir pour Noël 2026</h3><p class="dos-resume">Le Monde a publié sa sélection des 12 meilleurs livres de sciences à offrir pour Noël 2026. Cette liste permet aux lecteurs de trouver des idées de cadeaux scientifiques pour les fêtes.</p><p class="dos-src">Repris par 2 médias · <a href="https://www.lemonde.fr/sciences/article/2026/12/12/les-12-meilleurs-livres-de-sciences-a-offrir-pour-noel-2026_6821190_1650684.html" target="_blank" rel="noopener noreferrer">Le Monde</a></p></li></ul><h3 class="dos-jour"><time datetime="2026-12-12">samedi 12 décembre</time></h3><ul class="dos-liste"><li class="dos-it"><h3 class="dos-titre">Les meilleurs cadeaux pour les amoureux des livres en 2026</h3><p class="dos-resume">Une sélection de cadeaux pour les passionnés de lecture est proposée, incluant liseuses, accessoires et coffrets de livres. Ces idées visent à faire plaisir à tout amateur de livres.</p><p class="dos-src">Repris par 2 médias · <a href="https://www.wired.com/story/gifts-for-book-lovers/" target="_blank" rel="noopener noreferrer">Wired</a></p></li></ul></div></section>
 <section class="actu-bloc" id="editeur"><div class="wrap dos-corps"><h2 class="actu-label">Qui publie ce dossier</h2><p class="dos-editeur">Ce dossier est publié par <a href="../le-projet.html">Scénario</a>, site édité par Olivier Bertrand, directeur de la publication (<a href="../mentions-legales.html">mentions légales</a>). Les résumés « En clair » sont rédigés avec l'aide d'une intelligence artificielle, sous supervision humaine ; chaque actualité renvoie vers les articles des médias cités, qui restent la source. Une erreur à signaler&nbsp;? <a href="../contact.html">Écrivez-nous</a>.</p></div></section>
-<section class="actu-bloc" id="autres-dossiers"><div class="wrap dos-corps"><h2 class="actu-label">Autres dossiers</h2><ul class="dos-autres"><li><a href="/dossiers/intelligence-artificielle.html">Intelligence artificielle</a></li><li><a href="/dossiers/trump-et-etats-unis.html">Trump et États-Unis</a></li><li><a href="/dossiers/asie.html">Asie</a></li><li><a href="/dossiers/proche-orient.html">Proche-Orient</a></li><li><a href="/dossiers/presidentielle-2027.html">Présidentielle 2027</a></li><li><a href="/dossiers/budget-de-la-france.html">Budget de la France</a></li><li><a href="/dossiers/cinema-et-series.html">Cinéma et séries</a></li><li><a href="/dossiers/cybersecurite.html">Cybersécurité</a></li></ul><p class="dos-retour"><a href="../actualite.html">← L'actualité du jour</a></p></div></section>
+<section class="actu-bloc" id="autres-dossiers"><div class="wrap dos-corps"><h2 class="actu-label">Autres dossiers</h2><ul class="dos-autres"><li><a href="/dossiers/intelligence-artificielle.html">Intelligence artificielle</a></li><li><a href="/dossiers/trump-et-etats-unis.html">Trump et États-Unis</a></li><li><a href="/dossiers/asie.html">Asie</a></li><li><a href="/dossiers/proche-orient.html">Proche-Orient</a></li><li><a href="/dossiers/presidentielle-2027.html">Présidentielle 2027</a></li><li><a href="/dossiers/cinema-et-series.html">Cinéma et séries</a></li><li><a href="/dossiers/budget-de-la-france.html">Budget de la France</a></li><li><a href="/dossiers/cybersecurite.html">Cybersécurité</a></li></ul><p class="dos-retour"><a href="../actualite.html">← L'actualité du jour</a></p></div></section>
 </main>
 
 <section class="follow-block" id="nous-suivre">

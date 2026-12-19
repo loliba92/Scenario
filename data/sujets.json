@@ -1,7 +1,7 @@
 {
   "version": 2,
   "meta": {
-    "md_sha256": "384824d8bb6f52ee05c5c35381bcc46849b955c33623631ad42a1423513d1884"
+    "md_sha256": "9d1af671a4209e54e0e80568f08c07b5b6ec5cc4bb2e4be94b1189077875555a"
   },
   "preambule": "# Sujets prioritaires — Scénario\n\nCe fichier pilote le choix des sujets. **Avant l'auto-sélection**, la routine lit ce fichier :\nelle prend le **premier sujet non coché** de la section qui correspond au **registre du jour**,\nle traite (en gardant le format et les restrictions habituelles), puis **coche la case**.\nSi la section du jour est vide ou tout est coché → elle repasse en **auto-sélection normale**.\n\n**Comment l'utiliser :**\n- L'ordre = l'ordre de priorité (le sujet le plus haut est traité en premier).\n- `- [ ]` = à traiter · `- [x]` = déjà publié (la routine coche toute seule).\n- Ajoute / réordonne / supprime des lignes quand tu veux.\n- Une ligne dans « 🔥 Priorité absolue » passe **avant tout**, quel que soit le jour.\n\n> **Règle d'or — ne jamais l'oublier.** Chaque sujet est une **problématique à issue ouverte**, avec **3 scénarios derrière** (favorable / stable / dégradé). L'accroche peut être courte et percutante pour attraper le lecteur, mais la question posée doit **toujours pouvoir se trancher en trois scénarios chiffrés** — sinon, ce n'est pas un sujet pour Scénario.\n\n**Chaque sujet est un DOSSIER** (depuis le 1er octobre 2026) : sous sa ligne, des commentaires étiquetés donnent son\n`id`, son `contexte` (ce qui se passe, à vérifier), son `rationnel` (pourquoi ce sujet, pourquoi l'issue est ouverte),\nses `mots-clés` (de quoi chercher les articles), ses scénarios en brouillon, ses pistes de sources. Quand tu retiens un\nsujet : recopie son `id` exact dans `sujet.origine_id` du brief, lance tes recherches avec ses mots-clés, et vérifie ses\nfaits (jamais recopiés sans confirmation). `python scripts/edition/sujets.py prochain` affiche le dossier du sujet du jour.\n\n---",
   "sections": [
@@ -730,6 +730,60 @@
         {
           "type": "commentaire",
           "texte": "Registre scindé le 12 août (retour utilisateur) : la géopolitique dure (conflits, diplomatie, États) et l'économie mondiale (marchés, monnaies, dette, matières premières) partageaient jusque-là le même slot du lundi, ce qui tassait deux blocs très différents dans une seule file. L'économie mondiale a sa propre section dimanche (voir plus bas) — la case libérée vient de la fusion des deux jours culture (française + internationale) en un seul, samedi. **Règle de classement pour les sujets à cheval sur les deux** (ex. guerres commerciales, tarifs douaniers) : si l'enjeu central est un rapport de force entre États (qui menace qui, qui négocie quoi) → géopolitique/lundi ; si l'enjeu central est un indicateur chiffré ou un marché (prix, taux, dette, cours) → économie/dimanche. Cas tranchés le 12 août à titre d'exemple : \"Guerre commerciale USA-Chine\" reste ici (framing État contre État, guerre froide) ; \"Droits de douane de Trump\" part en économie (contenu réel = batailles judiciaires et chiffres de recettes tarifaires, pas un rapport de force diplomatique). Les vieilles éditions déjà publiées gardent leur tag d'origine (`geopolitique`), jamais retaggées rétroactivement — voir docs/tags.md."
+        },
+        {
+          "type": "sujet",
+          "id": "geopolitique-les-etats-unis-veulent-expulser-4-400-somaliens",
+          "titre": "Les États-Unis veulent expulser 4 400 Somaliens : la décision de Rubio va-t-elle tenir ?",
+          "question": "La décision du secrétaire d'État Marco Rubio de déclarer expulsables 4 400 réfugiés somaliens sans carte verte va-t-elle aboutir à des expulsions massives, être bloquée par la justice, ou se heurter à l'absence de pays d'accueil d'ici fin 2027 ?",
+          "tag": "Géopolitique",
+          "statut": "a_traiter",
+          "validation": "valide",
+          "contexte": "Le 18 décembre 2026, le secrétaire d'État américain Marco Rubio a déterminé que 4 400 réfugiés somaliens admis sous statut humanitaire spécial sans carte verte constituent une menace et sont sujets à expulsion. La décision cite des motifs de terrorisme, fraude et défaut d'intégration. Les articles précisent que ces personnes pourraient être forcées de quitter le pays.",
+          "rationnel": "La question : La décision du secrétaire d'État Marco Rubio de déclarer expulsables 4 400 réfugiés somaliens sans carte verte va-t-elle aboutir à des expulsions massives, être bloquée par la justice, ou se heurter à l'absence de pays d'accueil d'ici fin 2027 ? L'issue est ouverte car la décision administrative peut être contestée devant les tribunaux (procès en cours), et la Somalie n'a pas signé d'accord de réadmission. Le motif invoqué (terrorisme, fraude, défaut d'intégration) est contesté par des ONG. L'enjeu pour un lecteur français est le précédent que cela créerait pour le droit d'asile et les relations USA-Somalie, ainsi que l'impact sur les politiques migratoires européennes.",
+          "angle": null,
+          "a_verifier": "Nombre exact de personnes concernées (4 400) ; existence d'un accord de réadmission avec la Somalie ; recours en justice déposés ; date de début des expulsions.",
+          "mots_cles": [
+            "Marco Rubio",
+            "Somalie",
+            "réfugiés",
+            "expulsion",
+            "4 400",
+            "carte verte",
+            "terrorisme",
+            "droit d'asile"
+          ],
+          "scenarios": {
+            "favorable": "La justice américaine suspend la décision pour vice de procédure ; les 4 400 réfugiés obtiennent un réexamen individuel de leur dossier, et la plupart conservent leur statut.",
+            "stable": "Quelques centaines de personnes sont expulsées vers la Somalie après accord bilatéral, mais la majorité reste aux États-Unis en attente de décisions de justice qui s'étalent sur plusieurs années.",
+            "degrade": "Les expulsions massives commencent, mais la Somalie refuse de les accueillir ; les réfugiés sont placés dans des centres de rétention ou renvoyés vers des pays tiers sans garantie, provoquant une crise humanitaire et diplomatique."
+          },
+          "echeance": null,
+          "sources": [
+            {
+              "titre": "Straits Times — Rubio lays groundwork to deport Somali refugees from US",
+              "url": "https://www.straitstimes.com/world/rubio-lays-groundwork-to-deport-somali-refugees-from-us"
+            },
+            {
+              "titre": "New York Times — State Dept. Moves to Deport Thousands of Somali Refugees, Calling Them a Threat",
+              "url": "https://www.nytimes.com/2026/12/18/us/politics/trump-somalis-deportations.html"
+            },
+            {
+              "titre": "Times of India — US to deport 4,400 Somali refugees, Rubio cites terror, fraud and failure to integrate",
+              "url": "https://timesofindia.indiatimes.com/world/us/us-to-deport-4400-somali-refugees-rubio-cites-terror-fraud-and-failure-to-integrate/articleshow/136868062.cms"
+            },
+            {
+              "titre": "Hindustan Times — Marco Rubio clears path for deportation of Somali refugees without US permanent residency",
+              "url": "https://www.hindustantimes.com/world-news/us-news/marco-rubio-clears-path-for-deportation-of-somali-refugees-without-us-permanent-residency-101797643352322.html"
+            }
+          ],
+          "origine": "veille",
+          "note": "Origine : flux RSS du 2026-12-19 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 4 média(s) : Hindustan Times, New York Times, Straits Times, Times of India. Pays : IN, SG, US. Registre de veille : geopolitique. Score de priorité 64/100 (rang 52). Titre d'origine : « US to deport 4,400 Somali refugees; Rubio cites terror, fraud and failure to integrate ». Articles de départ : https://www.straitstimes.com/world/rubio-lays-groundwork-to-deport-somali-refugees-from-us | https://www.nytimes.com/2026/12/18/us/politics/trump-somalis-deportations.html | https://timesofindia.indiatimes.com/world/us/us-to-deport-4400-somali-refugees-rubio-cites-terror-fraud-and-failure-to-integrate/articleshow/136868062.cms | https://www.hindustantimes.com/world-news/us-news/marco-rubio-clears-path-for-deportation-of-somali-refugees-without-us-permanent-residency-101797643352322.html. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+          "donnees": null,
+          "ajoute_le": "2026-12-19",
+          "publie_le": null,
+          "edition": null,
+          "enrichi_le": null
         },
         {
           "type": "sujet",
@@ -6428,6 +6482,60 @@
       "titre": "Actualité & politique française — mercredi",
       "jour": "mercredi",
       "entrees": [
+        {
+          "type": "sujet",
+          "id": "actualite-francaise-manifestation-du-19-decembre-interdite-a-paris",
+          "titre": "Manifestation du 19 décembre interdite à Paris : 70 000 policiers mobilisés, le mouvement peut-il dégénérer ?",
+          "question": "La manifestation du 19 décembre 2026 à Paris, interdite mais maintenue par les organisateurs, peut-elle déboucher sur des violences urbaines majeures et un tournant social en France ?",
+          "tag": "Actu. française",
+          "statut": "a_traiter",
+          "validation": "valide",
+          "contexte": "Le 19 décembre 2026, une manifestation est prévue à Paris, avec un parcours République-Nation déclaré par des collectifs (gilets jaunes, Interfac, organisations lycéennes, CGT). La préfecture de police interdit le parcours, confirmée par la justice. Le ministre de l'intérieur Laurent Nuñez évoque des appels à tonalité insurrectionnelle sur les réseaux sociaux. 70 000 policiers et gendarmes sont mobilisés dans tout le pays, avec le Raid, le GIGN et les BRI en renfort.",
+          "rationnel": "La question : La manifestation du 19 décembre 2026 à Paris, interdite mais maintenue par les organisateurs, peut-elle déboucher sur des violences urbaines majeures et un tournant social en France ? L'issue est ouverte car le gouvernement a interdit le parcours et mobilisé 70 000 forces de l'ordre, mais les appels à la mobilisation sont forts et le contexte social tendu. Le scénario favorable serait un calme relatif ; le stable, des heurts localisés ; le dégradé, des émeutes généralisées. L'enjeu pour un lecteur français est l'ordre public et la capacité du gouvernement à gérer la contestation.",
+          "angle": null,
+          "a_verifier": "Nombre exact de manifestants ; bilan des violences ; réactions politiques ; décision de justice sur l'interdiction.",
+          "mots_cles": [
+            "manifestation 19 décembre",
+            "Paris",
+            "République-Nation",
+            "interdiction",
+            "70 000 policiers",
+            "gilets jaunes",
+            "CGT",
+            "violences urbaines"
+          ],
+          "scenarios": {
+            "favorable": "La manifestation se déroule sans incident majeur, les forces de l'ordre dispersent les groupes violents rapidement.",
+            "stable": "Des heurts éclatent entre manifestants et police, avec des dégradations limitées, mais sans extension nationale.",
+            "degrade": "Des émeutes urbaines éclatent à Paris et dans plusieurs villes, avec des blessés graves et des dégâts matériels importants, provoquant une crise politique."
+          },
+          "echeance": null,
+          "sources": [
+            {
+              "titre": "Le Monde — Manifestations du 19 décembre : la justice confirme l’interdiction du défilé entre République et Nation, à Paris, alors que les autorités craignent un samedi sous haute tension",
+              "url": "https://www.lemonde.fr/societe/article/2026/12/18/manifestations-du-19-decembre-la-justice-confirme-l-interdiction-du-defile-entre-republique-et-nation-a-paris_6822887_3224.html"
+            },
+            {
+              "titre": "Le Figaro — Manifestations du 19 décembre : la France sous haute surveillance, les commerçants sur le qui-vive",
+              "url": "https://www.lefigaro.fr/actualite-france/manifestations-du-19-decembre-la-france-sous-haute-surveillance-les-commercants-sur-le-qui-vive-20261218"
+            },
+            {
+              "titre": "France Info — Mobilisation du samedi 19 décembre : la justice confirme l'interdiction du parcours entre République et Nation à Paris",
+              "url": "https://www.franceinfo.fr/societe/manifestations/mobilisation-du-samedi-19-decembre-la-justice-confirme-l-interdiction-du-parcours-entre-republique-et-nation-a-paris_8335875.html#xtor=RSS-3-[lestitres]"
+            },
+            {
+              "titre": "France 24 — Manifestation à Paris : le recours contre l'interdiction du parcours République-Nation rejeté",
+              "url": "https://www.france24.com/fr/france/20261218-manifestation-samedi-paris-recours-contre-interdiction-parcours-r%C3%A9publique-nation-rejet%C3%A9-cours-vincennes-19-d%C3%A9cembre"
+            }
+          ],
+          "origine": "veille",
+          "note": "Origine : flux RSS du 2026-12-19 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 5 média(s) : BFM TV, France 24, France Info, Le Figaro, Le Monde. Pays : FR. Registre de veille : france. Score de priorité 66/100 (rang 43). Titre d'origine : « Manifestation du 19 décembre : le parcours République-Nation interdit à Paris ; 70 000 policiers et gendarmes mobilisés dans tout le pays ». Articles de départ : https://www.lemonde.fr/societe/article/2026/12/18/manifestations-du-19-decembre-la-justice-confirme-l-interdiction-du-defile-entre-republique-et-nation-a-paris_6822887_3224.html | https://www.lefigaro.fr/actualite-france/manifestations-du-19-decembre-la-france-sous-haute-surveillance-les-commercants-sur-le-qui-vive-20261218 | https://www.franceinfo.fr/societe/manifestations/mobilisation-du-samedi-19-decembre-la-justice-confirme-l-interdiction-du-parcours-entre-republique-et-nation-a-paris_8335875.html#xtor=RSS-3-[lestitres] | https://www.france24.com/fr/france/20261218-manifestation-samedi-paris-recours-contre-interdiction-parcours-r%C3%A9publique-nation-rejet%C3%A9-cours-vincennes-19-d%C3%A9cembre. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+          "donnees": null,
+          "ajoute_le": "2026-12-19",
+          "publie_le": null,
+          "edition": null,
+          "enrichi_le": null
+        },
         {
           "type": "sujet",
           "id": "actualite-francaise-meurtre-de-thomas-a-crepol-la-circonstance",
