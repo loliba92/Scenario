@@ -1,7 +1,7 @@
 {
   "version": 2,
   "meta": {
-    "md_sha256": "21492de55a3f47542c23db43d91981d77ae166c8af59abbb19e3cbb64114fcad"
+    "md_sha256": "70389f56b462b22713383d123cf862035b01bbdd93e227e2488c6b667faca8aa"
   },
   "preambule": "# Sujets prioritaires — Scénario\n\nCe fichier pilote le choix des sujets. **Avant l'auto-sélection**, la routine lit ce fichier :\nelle prend le **premier sujet non coché** de la section qui correspond au **registre du jour**,\nle traite (en gardant le format et les restrictions habituelles), puis **coche la case**.\nSi la section du jour est vide ou tout est coché → elle repasse en **auto-sélection normale**.\n\n**Comment l'utiliser :**\n- L'ordre = l'ordre de priorité (le sujet le plus haut est traité en premier).\n- `- [ ]` = à traiter · `- [x]` = déjà publié (la routine coche toute seule).\n- Ajoute / réordonne / supprime des lignes quand tu veux.\n- Une ligne dans « 🔥 Priorité absolue » passe **avant tout**, quel que soit le jour.\n\n> **Règle d'or — ne jamais l'oublier.** Chaque sujet est une **problématique à issue ouverte**, avec **3 scénarios derrière** (favorable / stable / dégradé). L'accroche peut être courte et percutante pour attraper le lecteur, mais la question posée doit **toujours pouvoir se trancher en trois scénarios chiffrés** — sinon, ce n'est pas un sujet pour Scénario.\n\n**Chaque sujet est un DOSSIER** (depuis le 1er octobre 2026) : sous sa ligne, des commentaires étiquetés donnent son\n`id`, son `contexte` (ce qui se passe, à vérifier), son `rationnel` (pourquoi ce sujet, pourquoi l'issue est ouverte),\nses `mots-clés` (de quoi chercher les articles), ses scénarios en brouillon, ses pistes de sources. Quand tu retiens un\nsujet : recopie son `id` exact dans `sujet.origine_id` du brief, lance tes recherches avec ses mots-clés, et vérifie ses\nfaits (jamais recopiés sans confirmation). `python scripts/edition/sujets.py prochain` affiche le dossier du sujet du jour.\n\n---",
   "sections": [
@@ -1636,7 +1636,7 @@
           "titre": "Israël va-t-il retirer ses troupes de Syrie après la mort de casques bleus ?",
           "question": "Israël va-t-il retirer ses forces de la zone tampon syrienne d'ici fin 2027 après la frappe meurtrière contre des casques bleus ?",
           "tag": "Géopolitique",
-          "statut": "a_traiter",
+          "statut": "publie",
           "validation": "valide",
           "contexte": "Le 17 décembre 2026, une frappe israélienne sur un site de l'ONU en Syrie tue quatre casques bleus népalais et en blesse une douzaine d'autres. Le Conseil de sécurité de l'ONU prolonge le mandat de l'UNDOF et des envoyés de l'ONU exigent le retrait des troupes israéliennes du sud de la Syrie. Israël conteste et maintient sa présence dans la zone tampon.",
           "rationnel": "La question : Israël va-t-il retirer ses forces de la zone tampon syrienne d'ici fin 2027 après la frappe meurtrière contre des casques bleus ? L'issue est ouverte car l'ONU et plusieurs pays (Népal, Inde) exigent le retrait, mais Israël maintient sa présence militaire dans la zone démilitarisée établie en 1974. Le scénario favorable verrait un retrait israélien sous pression diplomatique ; le stable verrait un statu quo avec des incidents sporadiques ; le dégradé verrait une escalade militaire entre Israël et les forces de l'ONU ou la Syrie. Pour un lecteur français, l'enjeu est la stabilité au Moyen-Orient et le rôle de l'ONU.",
@@ -1681,8 +1681,8 @@
           "note": "Origine : flux RSS du 2026-12-18 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 7 média(s) : Al Jazeera, Euronews, Nations unies, New York Times, RTE, The Hindu, Washington Post. Pays : EU, IE, IN, INT, QA, US. Registre de veille : geopolitique. Score de priorité 93/100 (rang 9). Titre d'origine : « UN envoys demand Israeli withdrawal from Syria after peacekeepers killed ». Articles de départ : https://www.euronews.com/2026/12/16/israeli-strike-on-un-site-in-syria-kills-two-nepalese-peacekeepers-and-injures-a-dozen-oth | https://www.nytimes.com/2026/12/17/world/asia/nepal-peacekeepers-killed-israel-syria.html | https://www.washingtonpost.com/world/2026/12/16/israeli-military-says-it-inadvertently-struck-un-facility-syria/ | https://www.aljazeera.com/news/2026/12/17/un-envoys-demand-israeli-withdrawal-from-syria-after-peacekeepers-killed?traffic_source=rss. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
           "donnees": null,
           "ajoute_le": "2026-12-18",
-          "publie_le": null,
-          "edition": null,
+          "publie_le": "2026-12-20",
+          "edition": "2026-12-20",
           "enrichi_le": null
         },
         {
