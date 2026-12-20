@@ -4,13 +4,13 @@ Le site recadre chaque photo dans un cadre de forme variable (bandeau, vignette,
 souvent le visage ; avec le point focal, le navigateur place le sujet au bon endroit de chaque cadre (voir JS_CADRAGE
 dans actualite.py).
 
-- Calcul : un modèle de vision (OpenRouter, Gemini par défaut) donne le centre du visage ; à défaut (pas de clé,
-  erreur, réponse invalide), un repli local sans modèle (zone la plus contrastée, plutôt en haut de l'image).
+- Calcul : par défaut, local et gratuit, sans modèle (zone la plus contrastée, plutôt en haut de l'image).
+  Avec POINT_FOCAL_MODELE=1, un modèle de vision (OpenRouter) donne le centre du visage, et le calcul local sert de repli.
 - Une seule fois par photo : le résultat est gardé dans data/points-focaux.json (clé = adresse de l'image).
   Seules des coordonnées sont conservées : l'image reste chez le média, elle n'est ni enregistrée ni republiée.
 - Jamais bloquant : sans point focal, la photo garde le cadrage par défaut.
 
-Modèle : google/gemini-3.7-flash (ou OPENROUTER_MODEL_FOCAL), voir docs/modeles-openrouter.md.
+Modèle, seulement avec POINT_FOCAL_MODELE=1 : google/gemini-3.7-flash (ou OPENROUTER_MODEL_FOCAL), voir docs/modeles-openrouter.md.
 """
 from __future__ import annotations
 
@@ -140,7 +140,8 @@ def calculer(src: str, cle: str | None = None, lire=telecharger, demander=demand
 def completer(sources: list[str], limite: int = 60, cle: str | None = None, **kw) -> int:
     """Calcule le point focal des images qui n'en ont pas (ou seulement un point de repli, si une clé est disponible)
     et écrit le cache. Renvoie le nombre d'images traitées."""
-    cle = cle if cle is not None else os.environ.get("OPENROUTER_API_KEY")
+    if cle is None and os.environ.get("POINT_FOCAL_MODELE") == "1":      # modèle sur demande seulement (20 décembre 2026 : calcul local
+        cle = os.environ.get("OPENROUTER_API_KEY")                        # gratuit par défaut, le modèle coûtait 0,15 à 0,25 $ par jour)
     memoire = charger()
     faits = 0
     for src in dict.fromkeys(sources):

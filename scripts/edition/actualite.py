@@ -482,6 +482,7 @@ def fusionner(histo: dict, veille: dict, archives: list[dict] | None = None) -> 
         "sources": veille.get("sources") or {},
         "prochains_sujets": prochains,
         "jours": {j: jours[j] for j in gardes},
+        "doublons_vus": histo.get("doublons_vus") or "",
     }
 
 
@@ -595,6 +596,9 @@ def prompt_explications(lot: list[dict], retours: dict | None = None, prudent: b
         "- Le titre se comprend seul, sans connaître le sujet : il dit QUI fait QUOI. Un nom de produit, de service ou de société peu connu "
         "est suivi de sa nature (« Gemini Agent, l'assistant de Google ») ; pas de surnom ni d'argot de presse.\n"
         "- Un titre n'est pas une question dont la réponse figure déjà dans les sources : donne la réponse.\n"
+        "- Sujet de sport : le titre commence par le nom du sport (« Cricket : … », « Rugby : … ») dès que le titre ne le dit pas déjà ; "
+        "il se déduit des titres et extraits (runs, test-match, essai, set…). Un terme propre à un sport peu suivi en France "
+        "est expliqué en quelques mots dans en_clair.\n"
         "- Un intitulé d'émission ou de journal daté (« Journal de 18h », « Émission du… ») n'est pas un titre : "
         "titre fondé sur ce que disent les extraits, ou titre et en_clair vides s'ils ne disent rien de précis.\n"
         "- Ne parle jamais de toi, d'intelligence artificielle ni de la source de ces consignes.\n\n"
@@ -614,7 +618,8 @@ def prompt_verification(lot: list[dict]) -> str:
         "Réponds ok=true UNIQUEMENT si chaque fait (chiffre, nom, lieu, cause, auteur, comparaison) du titre et de l'explication "
         "figure dans les titres ou extraits de presse, ou en est une traduction fidèle. Réponds ok=false dès qu'un fait, un adjectif de "
         "jugement ou une comparaison n'y figure pas, ou si le sens est déformé, ou si l'explication parle d'un autre événement "
-        "que celui du premier titre. Réponds aussi ok=false si le titre ne se comprend pas seul pour un lecteur non spécialiste "
+        "que celui du premier titre. Nommer le sport d'un sujet sportif, ou expliquer un terme de ce sport, n'est pas un fait ajouté ; "
+        "réponds ok=false si un titre de sport ne dit pas de quel sport il s'agit. Réponds aussi ok=false si le titre ne se comprend pas seul pour un lecteur non spécialiste "
         "(nom de produit ou de société inconnu sans précision, jargon, intitulé d'émission daté). Au moindre doute : ok=false.\n\n"
         "Réponds par un JSON : {\"items\": [{\"id\": \"...\", \"ok\": true, \"probleme\": \"\"}]} "
         "avec un élément par sujet, l'id recopié à l'identique.\n\nSUJETS :\n" + "\n\n".join(blocs)
@@ -646,7 +651,8 @@ def prompt_traduction(lot: list[dict]) -> str:
     blocs = "\n".join(f'- id={it["id"]} | {it["titre"]}' for it in lot)
     return ("Traduis en français ces titres de presse. Règles : traduction fidèle et naturelle, sans rien ajouter ni retirer, "
             "sans commentaire ; garde les noms propres ; mets les unités et les chiffres tels quels ; une seule phrase, "
-            "sans point final inutile.\n\nTitres :\n" + blocs +
+            "sans point final inutile. Seule exception : un titre de sport qui ne nomme pas son sport commence par ce sport "
+            "(« Cricket : … »), déduit du titre (runs, test-match, essai, set…).\n\nTitres :\n" + blocs +
             '\n\nRéponds uniquement en JSON : {"items":[{"id":"…","titre":"…"}]}')
 
 
@@ -1044,10 +1050,11 @@ def regrouper_doublons(donnees: dict, appel=None, journal=print) -> int:
     """Une même nouvelle titrée de deux façons (« La Fed… » / « La Réserve fédérale… ») ne compte qu'une fois : la fiche la plus reprise
     est gardée et reçoit les médias et les articles des autres ; les autres sont marquées `doublon_de` et ne sont plus montrées ni comptées.
     Garde : deux titres regroupés doivent partager au moins un mot de 4 lettres. Renvoie le nombre de fiches fusionnées ; ne lève jamais."""
-    jours = sorted(donnees["jours"], reverse=True)[:JOURS_RELUS]
-    cible = [it for j in jours for it in donnees["jours"][j] if not it.get("incoherent") and not it.get("doublon_de") and (it.get("titre_fr") or it.get("titre"))]
+    cible = fiches_a_comparer(donnees)
     if len(cible) < 2:
         return 0
+    if donnees.get("doublons_vus") == empreinte_doublons(cible):
+        return 0                             # mêmes fiches qu'au passage précédent : rien de nouveau à comparer (appel payant évité)
     if appel is None:
         cle = os.environ.get("OPENROUTER_API_KEY")
         if not cle:
@@ -1091,8 +1098,18 @@ def regrouper_doublons(donnees: dict, appel=None, journal=print) -> int:
             absorber(gardee, it)
             fusionnees += 1
             journal(f"Doublon fusionné : {(it.get('titre_fr') or it['titre'])[:60]} → {(gardee.get('titre_fr') or gardee['titre'])[:60]}")
+    donnees["doublons_vus"] = empreinte_doublons(fiches_a_comparer(donnees))      # après fusion : le passage suivant n'a rien à refaire
     journal(f"Doublons : {fusionnees} fiche(s) fusionnée(s)")
     return fusionnees
+
+
+def fiches_a_comparer(donnees: dict) -> list[dict]:
+    jours = sorted(donnees["jours"], reverse=True)[:JOURS_RELUS]
+    return [it for j in jours for it in donnees["jours"][j] if not it.get("incoherent") and not it.get("doublon_de") and (it.get("titre_fr") or it.get("titre"))]
+
+
+def empreinte_doublons(cible: list[dict]) -> str:
+    return hashlib.sha1("|".join(sorted(f"{it['id']}:{it.get('titre_fr') or it.get('titre')}" for it in cible)).encode()).hexdigest()[:12]
 
 
 def absorber(gardee: dict, it: dict) -> None:
@@ -1158,6 +1175,18 @@ def remonter_dates_doublons(donnees: dict) -> int:
                 _rafraichir_date(cible, it)
                 n += (cible.get("date"), cible.get("recent")) != avant
     return n
+
+
+def passage_avec_relecture(maintenant: dt.datetime | None = None) -> bool:
+    """Les étapes relues par le second modèle (explications, cohérence, doublons), les plus coûteuses, ne tournent qu'aux passages
+    de 5 h et 13 h (heure de Paris). Les passages de 7 h et 18 h mettent la page à jour sans elles (décision du 20 décembre 2026).
+    ACTUALITE_RELECTURE=1 ou 0 force le choix (lancement à la main)."""
+    force = os.environ.get("ACTUALITE_RELECTURE", "").strip()
+    if force in ("0", "1"):
+        return force == "1"
+    from zoneinfo import ZoneInfo
+    h = (maintenant or dt.datetime.now(ZoneInfo("Europe/Paris"))).hour
+    return not (7 <= h < 12 or h >= 17)
 
 
 def controler_actualite(donnees: dict, appel=None, appel_explication=None, appel_verif=None, journal=print) -> dict:
@@ -3089,12 +3118,16 @@ def main(argv=None) -> int:
         print("data/veille-candidats.json introuvable ou illisible : rien à faire.", file=sys.stderr)
         return 1
     donnees = fusionner(charger_json(HISTORIQUE, {}), veille)
+    relecture = passage_avec_relecture()
     if not args.sans_modele and not args.dry_run:
         for nom, etape in (("Titres traduits", traduire_titres), ("Rubriques", classer_domaines), ("Revue des rubriques", revoir_domaines)):
             etape_sans_bloquer(nom, etape, donnees)
-        n = etape_sans_bloquer("Explications", expliquer, donnees)
-        print(f"Explications obtenues : {n or 0}")
-    if not args.sans_modele and not args.dry_run:
+        if relecture:
+            n = etape_sans_bloquer("Explications", expliquer, donnees)
+            print(f"Explications obtenues : {n or 0}")
+        else:
+            print("Passage sans relecture (7 h, 18 h) : explications et contrôle au prochain passage de 5 h ou 13 h.")
+    if not args.sans_modele and not args.dry_run and relecture:
         etape_sans_bloquer("Contrôle de l'actualité", controler_actualite, donnees)   # cohérence (titre, résumé, articles) et doublons ; « À la une » recalculée
     rattacher_scenarios(donnees)
     toujours_un_resume(donnees)
