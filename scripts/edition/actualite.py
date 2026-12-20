@@ -1585,7 +1585,7 @@ def carte(item: dict, aujourdhui: dt.date, une: bool = False, jour: str = "", ra
     risque_attr = f' data-risque="{pos_rk}"' if pos_rk is not None else ""
     nouveau = suite < 2 and bool(passage) and passage == dernier       # vue pour la première fois au dernier passage de la veille (le navigateur affine selon la dernière visite)
     h = [f'<article class="nw{" nw-une" if une else ""}{" avec-photo"}{" is-new" if nouveau else ""}" data-passage="{e(passage)}" data-domaine="{e(dom)}" data-imp="{imp}" data-etat="{e(c["etat"])}" '
-         f'data-statut="{STATUTS[c["etat"]]}"{couleur} data-sc="{"non" if c["etat"] in SANS_SCENARIO else "oui"}" data-id="{e(item["id"])}" data-date="{e(date)}"{theme_attr}{risque_attr}{f' id="n-{e(item["id"])}"' if ancre else ""}>',
+         f'data-statut="{STATUTS[c["etat"]]}"{couleur} data-sc="{"non" if c["etat"] in SANS_SCENARIO else "oui"}" data-id="{e(item["id"])}" data-date="{e(date)}" data-poids="{importance_actu(item)}"{theme_attr}{risque_attr}{f' id="n-{e(item["id"])}"' if ancre else ""}>',
          fig, '<div class="nw-meta">', (f'<span class="nw-rang"><span class="visually-hidden">n°</span>{rang}</span>' if rang else ""),
          '<span class="nw-new">Nouveau</span>',
          (f'<span class="nw-suite" title="Affaire déjà montrée les jours précédents : {suite}e jour">Suite<span class="nw-suite-j">\u00a0· {suite}e\u00a0jour</span></span>' if suite >= 2 else ""),
@@ -2108,26 +2108,44 @@ JS_LECTEUR = """<script>
   // Mode lecture : les actualités importantes des 7 jours, une par une, dans l'ordre de la liste (déjà classée par importance).
   var ouvrir = document.getElementById('lect-ouvrir'), aide = document.getElementById('lect-aide'), liste = document.getElementById('liste-semaine');
   if (!ouvrir || !liste) return;
-  var MAX = 100, sens = 0, cartes = [], i = 0, couche = null, avant = null, x0 = null, y0 = null;
+  var MAX = 120, MIN_JOUR = 10, sens = 0, cartes = [], i = 0, couche = null, avant = null, x0 = null, y0 = null;
+  // Dégressif : tout le jour même, puis un seuil d'importance (indice de 0 à 100 : note du modèle × médias) qui monte avec
+  // l'ancienneté. Chaque jour garde au moins MIN_JOUR cartes (les plus importantes), même sous le seuil.
+  var SEUILS = [0, 5, 10, 15, 15, 20, 20];
   function recolter() {
     var tout = Array.prototype.slice.call(liste.querySelectorAll('article.nw')), r = [];
+    var dates = tout.map(function (c) { return c.getAttribute('data-date') || ''; }).filter(Boolean).sort();
+    var ref = Date.parse(dates[dates.length - 1] || '');
+    function age(d) { var t = Date.parse(d); return isNaN(t) || isNaN(ref) ? 99 : Math.round((ref - t) / 864e5); }
+    function poids(c) { return parseInt(c.getAttribute('data-poids') || '0', 10); }
     // Peu de répétitions : au plus 2 suites (affaires déjà vues les jours précédents) et 2 cartes d'un même thème par jour.
-    var suites = {}, themes = {};
-    tout.forEach(function (c) {
-      if (parseInt(c.getAttribute('data-imp') || '1', 10) < 2 || r.length >= MAX) return;
+    var suites = {}, themes = {}, parJour = {}, prises = [];
+    function prendre(c) {
       var d = c.getAttribute('data-date') || '', th = d + '|' + (c.getAttribute('data-theme') || '');
-      if (c.querySelector('.nw-suite')) { if ((suites[d] || 0) >= 2) return; }
-      if (c.getAttribute('data-theme')) { if ((themes[th] || 0) >= 2) return; }
+      if (c.querySelector('.nw-suite') && (suites[d] || 0) >= 2) return;
+      if (c.getAttribute('data-theme') && (themes[th] || 0) >= 2) return;
       if (c.querySelector('.nw-suite')) suites[d] = (suites[d] || 0) + 1;
       if (c.getAttribute('data-theme')) themes[th] = (themes[th] || 0) + 1;
-      r.push(c);
+      parJour[d] = (parJour[d] || 0) + 1; prises.push(c); r.push(c);
+    }
+    tout.forEach(function (c) {                                  // 1. au-dessus du seuil du jour
+      var a = age(c.getAttribute('data-date') || '');
+      if (a < SEUILS.length && poids(c) >= SEUILS[a]) prendre(c);
     });
+    tout.forEach(function (c) {                                  // 2. complément jusqu'au minimum, les plus importantes d'abord
+      var d = c.getAttribute('data-date') || '';
+      if (age(d) < SEUILS.length && (parJour[d] || 0) < MIN_JOUR && prises.indexOf(c) < 0) prendre(c);
+    });
+    r = r.map(function (c, k) { return [c, k]; }).sort(function (a, b) {           // les plus récentes d'abord si l'on dépasse MAX
+      var aa = age(a[0].getAttribute('data-date') || ''), ab = age(b[0].getAttribute('data-date') || '');
+      return aa !== ab ? aa - ab : poids(b[0]) - poids(a[0]) || a[1] - b[1];
+    }).slice(0, MAX).map(function (x) { return x[0]; });
     // Lecture par date, du plus récent au plus ancien ; dans un même jour, les plus importantes d'abord.
     return r.map(function (c, k) { return [c, k]; }).sort(function (a, b) {
       var da = a[0].getAttribute('data-date') || '', db = b[0].getAttribute('data-date') || '';
       if (da !== db) return da < db ? 1 : -1;
       var ia = parseInt(a[0].getAttribute('data-imp') || '1', 10), ib = parseInt(b[0].getAttribute('data-imp') || '1', 10);
-      return ia !== ib ? ib - ia : a[1] - b[1];
+      return ia !== ib ? ib - ia : poids(b[0]) - poids(a[0]) || a[1] - b[1];
     }).map(function (x) { return x[0]; });
   }
   cartes = recolter();
