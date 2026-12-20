@@ -2,6 +2,31 @@
   "_comment": "Revue de presse — un objet par jour, articles croisés pendant la recherche éditoriale (docs/routine-prompt.md, étape 3), jamais liés au sujet du jour lui-même. Champ 'image' = og:image du média d'origine (hotlink assumé, jamais téléchargée/hébergée chez nous — voir docs/routine-prompt.md pour le choix et ses limites) ; laisser vide si l'article n'a pas d'image exploitable. Régénère sources.html avec scripts/seo/generate_sources_page.py après chaque ajout. Domaines : voir la liste fermée de docs/tags.md.",
   "days": [
     {
+      "date": "2026-12-20",
+      "articles": [
+        {
+          "title": "EN DIRECT, G20 de Miami | Vladimir Poutine et les tensions autour de la guerre en Ukraine dominent l’ouverture du sommet",
+          "source": "Le Monde",
+          "url": "https://www.lemonde.fr/international/live/2026/12/14/en-direct-g20-de-miami-vladimir-poutine-et-les-tensions-autour-de-la-guerre-en-ukraine-dominent-l-ouverture-du-sommet_6821562_3210.html",
+          "image": null,
+          "lang": "fr",
+          "domain": "geopolitique",
+          "summary": "Le sommet du G20 à Miami a été marqué par des échanges tendus sur la régulation de l'IA et l'intervention de Vladimir Poutine sur la guerre en Ukraine.",
+          "read_minutes": 4
+        },
+        {
+          "title": "Monde - Actualité, infos et vidéos en direct - page 2",
+          "source": "franceinfo",
+          "url": "https://www.franceinfo.fr/monde/2.html",
+          "image": null,
+          "lang": "fr",
+          "domain": "geopolitique",
+          "summary": "Point sur l'actualité internationale, incluant les discussions entre l'État libanais et le Hezbollah et la transition diplomatique à l'ONU avant le départ d'António Guterres.",
+          "read_minutes": 3
+        }
+      ]
+    },
+    {
       "date": "2026-12-19",
       "articles": [
         {
