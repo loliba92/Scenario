@@ -27,26 +27,22 @@ def e(x) -> str:
 
 
 def methode() -> str:
-    """Explication courte et lisible de la façon dont le score est calculé."""
+    """Méthode, en quatre lignes."""
+    n = "\u00a0"
     return (
         '<section class="actu-bloc" id="methode" aria-labelledby="t-me"><div class="wrap">'
-        '<h2 class="actu-label" id="t-me">Comment le score est calculé</h2>'
-        '<ol class="cl-etapes">'
-        f'<li><strong>On lit toutes les actualités.</strong> Celles du jour et des {climat.FENETRE_JOURS - 1} jours précédents, '
-        'soit un peu plus de cent sujets. Prendre plusieurs jours évite qu\'une seule journée agitée ne fasse tout basculer.</li>'
-        '<li><strong>Un modèle de langage leur donne un sens.</strong> « Risk off » (valeur 0) si la nouvelle pousse à la prudence : '
-        'guerre, attaque, crise, sanctions. « Risk on » (valeur 1) si elle détend le climat : accord, trêve, baisse des taux, reprise. '
-        'Une actualité sans lien avec les marchés ni la géopolitique ne compte pas.</li>'
-        f'<li><strong>Chaque actualité reçoit un poids de 0 à 100.</strong> Plus un sujet est repris par les médias, plus il pèse '
-        f'(on s\'arrête à {climat.PLAFOND_MEDIAS} médias).</li>'
-        '<li><strong>Le score est la moyenne pondérée.</strong> 100 × (somme des poids × sens) ÷ somme des poids. '
-        f'En dessous de {climat.SEUIL_PRUDENCE}, c\'est la prudence ; au-dessus de {climat.SEUIL_APPETIT}, l\'appétit pour le risque ; entre les deux, un climat neutre.</li>'
-        '</ol>'
-        '<p class="cl-nb"><strong>Ce que ce n\'est pas.</strong> Un score de ce type ne lit pas les cours de bourse et ne prédit rien : '
-        'il décrit le climat des nouvelles, qui peut influencer les décisions des investisseurs. '
-        f'{e(climat.AVERTISSEMENT)}</p>'
-        '<p class="cl-nb"><a href="actualite.html">Voir les actualités du jour →</a></p>'
+        '<h2 class="actu-label" id="t-me">Méthode</h2>'
+        '<dl class="cl-met">'
+        f'<dt>Périmètre</dt><dd>Les actualités des {climat.FENETRE_JOURS} derniers jours liées aux marchés ou à la géopolitique.</dd>'
+        '<dt>Sens</dt><dd>Un modèle de langage classe chaque sujet risk off (0) ou risk on (1).</dd>'
+        f'<dt>Poids</dt><dd>Selon le nombre de médias qui le reprennent, plafonné à {climat.PLAFOND_MEDIAS}.</dd>'
+        f'<dt>Score</dt><dd>Moyenne pondérée, de 0 à 100. Risk off sous {climat.SEUIL_PRUDENCE}, risk on au-dessus de {climat.SEUIL_APPETIT}.</dd>'
+        '</dl>'
+        f'<p class="cl-nb">{e(climat.AVERTISSEMENT)}</p>'
         '</div></section>')
+
+
+MAX_LUS_VISIBLES = 15       # au-delà, les sujets sont repliés
 
 
 def actualites_lues(donnees: dict) -> str:
@@ -64,13 +60,18 @@ def actualites_lues(donnees: dict) -> str:
     if not lignes:
         return ""
     lignes.sort(key=lambda x: -x[0])
-    items = "".join(
-        f'<li class="cl-lu">{a.etiquette_climat(it)}<span class="cl-lu-t">{e(it.get("titre_fr") or it["titre"])}</span>'
-        f'<span class="cl-lu-p" title="Poids de 0 à 100 dans le score">poids {poids}</span></li>' for poids, it in lignes)
+    def li(poids, it):
+        return (f'<li class="cl-lu">{a.etiquette_climat(it)}<span class="cl-lu-t">{e(it.get("titre_fr") or it["titre"])}</span>'
+                f'<span class="cl-lu-p" title="Poids de 0 à 100 dans le score">{poids}</span></li>')
+    items = f'<ul class="cl-lues">{"".join(li(p_, it) for p_, it in lignes[:MAX_LUS_VISIBLES])}</ul>'
+    reste = lignes[MAX_LUS_VISIBLES:]
+    if reste:
+        items += (f'<details class="cl-plus"><summary>Les {len(reste)} autres</summary>'
+                  f'<ul class="cl-lues">{"".join(li(p_, it) for p_, it in reste)}</ul></details>')
     return ('<section class="actu-bloc" id="lues" aria-labelledby="t-lu"><div class="wrap">'
-            f'<h2 class="actu-label" id="t-lu">Les actualités lues<span class="actu-fen"> · {len(lignes)} sur {climat.FENETRE_JOURS} jours</span></h2>'
-            '<p class="actu-regle">Chaque actualité qui compte dans le score, avec son sens (risk on ou risk off) et son poids, du plus lourd au plus léger.</p>'
-            f'<ul class="cl-lues">{items}</ul></div></section>')
+            f'<h2 class="actu-label" id="t-lu">Sujets lus<span class="actu-fen"> · {len(lignes)} · {climat.FENETRE_JOURS} jours</span></h2>'
+            '<p class="actu-regle">Classés par poids dans le score (0 à 100).</p>'
+            f'{items}</div></section>')
 
 
 MIN_PAR_THEME = 5          # en dessous, le score d'un thème ne voudrait rien dire
@@ -158,9 +159,9 @@ def contenu(donnees: dict, histo: dict | None = None) -> str:
         '<section class="hero actu-hero"><div class="wrap">',
         '<p class="actu-label">Indicateur</p>',
         "<h1>Le climat des nouvelles</h1>",
-        '<p class="actu-sous">Un score de 0 à 100 pour dire si les nouvelles du moment poussent à la prudence ou à l\'appétit pour le risque.</p>',
+        '<p class="actu-sous">L\'humeur de l\'actualité, de 0 (risk off) à 100 (risk on).</p>',
         f'<p class="actu-maj"><time datetime="{e(donnees["genere_le"])}">{e(a.jour_complet(d))}</time></p>',
-        '<nav class="actu-som" aria-label="Sur cette page"><a href="#climat">Le score ↓</a><a href="#themes">Par thème ↓</a><a href="#lues">Les actualités lues ↓</a><a href="#methode">Comment il est calculé ↓</a></nav>',
+        '<nav class="actu-som" aria-label="Sur cette page"><a href="#climat">Score ↓</a><a href="#themes">Thèmes ↓</a><a href="#lues">Sujets ↓</a><a href="#methode">Méthode ↓</a></nav>',
         "</div></section>",
         bloc,
         par_theme(donnees),
@@ -177,6 +178,11 @@ def json_ld(donnees: dict) -> str:
 
 
 CSS = """
+  .cl-plus summary{ cursor:pointer; font-family:"JetBrains Mono",monospace; font-size:.72rem; letter-spacing:.06em; text-transform:uppercase; color:var(--gold); margin:10px 0 4px; }
+  .cl-met{ display:grid; grid-template-columns:max-content 1fr; gap:8px 22px; max-width:760px; margin:6px 0 14px; }
+  .cl-met dt{ font-family:"JetBrains Mono",monospace; font-size:.68rem; letter-spacing:.08em; text-transform:uppercase; color:var(--paper-dim); padding-top:3px; }
+  .cl-met dd{ margin:0; color:var(--paper); }
+  @media (max-width:640px){ .cl-met{ grid-template-columns:1fr; gap:2px; } .cl-met dd{ margin-bottom:10px; } }
   .cl-etapes{ margin:6px 0 14px; padding-left:1.2rem; max-width:70ch; }
   .cl-etapes li{ margin:0 0 .7rem; color:var(--paper); line-height:1.55; }
   .cl-nb{ max-width:70ch; color:var(--paper-dim); line-height:1.55; margin:0 0 .8rem; }

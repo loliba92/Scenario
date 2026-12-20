@@ -332,14 +332,14 @@ class AffichageTest(unittest.TestCase):
         h = c.bloc_html(self.HISTO)
         self.assertIn('id="climat"', h)
         self.assertIn("<b>34</b>", h)
-        self.assertIn("Prudence", h)
-        self.assertIn("risk off", h)
-        self.assertIn("−6 depuis la veille", h)
+        self.assertIn("Risk off", h)
+        self.assertNotIn("Prudence", h)                        # un seul vocabulaire : risk off / neutre / risk on
+        self.assertIn("▼ 6", h)
         self.assertIn("Conflit &amp; sanctions", h)
         self.assertIn("risk off", h)
         self.assertNotIn("sujets liés", h)                     # pas de décompte ni de phrase d'explication
         self.assertNotIn("%</li>", h)
-        self.assertIn("vers la prudence", h)
+        self.assertIn("Moteurs du jour", h)
         self.assertIn("Pas un conseil d&#x27;investissement", h)
         self.assertIn('style="left:34%"', h)
 
