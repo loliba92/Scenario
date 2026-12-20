@@ -4,6 +4,44 @@
   "Proche-Orient": {
    "entrees": [
     {
+     "id": "une-manifestation-pro-netanyahou-degenere-en-israel-43-polic",
+     "date": "2026-12-20",
+     "titre": "Une manifestation pro-Netanyahou dégénère à Tel-Aviv, 43 policiers blessés",
+     "en_clair": "Une manifestation de partisans de l'ancien Premier ministre Netanyahu a dégénéré à Tel-Aviv, faisant 43 policiers blessés et plusieurs interpellations. Ces heurts d'une intensité inhabituelle illustrent les tensions politiques autour du nouveau gouvernement.",
+     "liens": [
+      {
+       "source": "Euronews (fr)",
+       "url": "https://fr.euronews.com/2026/12/20/au-moins-29-policiers-blesses-lors-de-manifestations-contre-le-gouvernement-a-tel-aviv"
+      },
+      {
+       "source": "RTBF (Belgique)",
+       "url": "https://www.rtbf.be/article/israel-une-manifestation-pro-netanyahou-degenere-a-tel-aviv-45-personnes-interpelees-et-43-policiers-blesses-11832895"
+      }
+     ],
+     "medias": 10,
+     "note": 4,
+     "edition": null
+    },
+    {
+     "id": "hezbollah-supporters-stream-into-beirut-in-biggest-anti-gove",
+     "date": "2026-12-20",
+     "titre": "Des partisans du Hezbollah manifestent à Beyrouth contre le gouvernement",
+     "en_clair": "Des partisans du Hezbollah ont manifesté près du siège du gouvernement à Beyrouth, déclenchant un incendie. Cette mobilisation aggrave la lutte de pouvoir au Liban et fragilise l'exécutif.",
+     "liens": [
+      {
+       "source": "Euronews",
+       "url": "https://www.euronews.com/video/2026/12/18/fire-breaks-out-near-lebanese-government-hq-as-hezbollah-supporters-protest-in-beirut"
+      },
+      {
+       "source": "New York Times",
+       "url": "https://www.nytimes.com/2026/12/20/world/middleeast/lebanon-hezbollah-beirut-protests.html"
+      }
+     ],
+     "medias": 4,
+     "note": 4,
+     "edition": null
+    },
+    {
      "id": "police-officers-injured-as-israel-anti-government-protests-t",
      "date": "2026-12-20",
      "titre": "Une manifestation pro-Netanyahou dégénère à Tel Aviv, 29 policiers blessés",
@@ -80,6 +118,38 @@
      "edition": null
     },
     {
+     "id": "jordan-executes-three-men-over-deadly-church-shooting",
+     "date": "2026-12-20",
+     "titre": "La Jordanie exécute trois hommes pour une attaque meurtrière dans une église",
+     "en_clair": "La Jordanie a exécuté trois hommes responsables d’une attaque dans une église de Karak qui avait tué neuf personnes. Ils ont été exécutés avec six autres condamnés, dans la plus grande exécution de masse du pays depuis près de dix ans.",
+     "liens": [
+      {
+       "source": "BBC News",
+       "url": "https://www.bbc.co.uk/news/articles/cw144zz42exeo?at_medium=RSS&at_campaign=rss"
+      },
+      {
+       "source": "Straits Times",
+       "url": "https://www.straitstimes.com/world/middle-east/jordan-to-execute-three-men-over-deadly-church-attack-state-media-says"
+      }
+     ],
+     "medias": 4,
+     "note": 2,
+     "edition": null
+    },
+    {
+     "id": "israel-gadi-eisenkot-appelle-l-opposition-a-se-montrer-responsable-apres-une-mob",
+     "date": "2026-12-20",
+     "titre": "Gadi Eisenkot appelle l'opposition à la responsabilité après une mobilisation violente",
+     "en_clair": "Gadi Eisenkot a appelé l'opposition à se montrer responsable après une mobilisation violente contre le gouvernement de Benyamin Nétanyahou. Cette situation accentue les tensions politiques en Israël.",
+     "liens": [],
+     "medias": 0,
+     "note": 0,
+     "edition": {
+      "date": "2026-12-14",
+      "titre": "Israël : Netanyahu peut-il renverser Eisenkot ?"
+     }
+    },
+    {
      "id": "cisjordanie-occupee-le-gouvernement-eisenkot-valide-de-nouve",
      "date": "2026-12-19",
      "titre": "Israël valide la construction de 3 000 logements dans des colonies en Cisjordanie",
@@ -150,6 +220,28 @@
      "medias": 2,
      "note": 4,
      "edition": null
+    },
+    {
+     "id": "golan-syrien-la-mort-de-quatre-casques-bleus-ravive-les-tens",
+     "date": "2026-12-19",
+     "titre": "Golan syrien : la mort de quatre Casques bleus ravive les tensions autour de la présence militaire israélienne",
+     "en_clair": "Le 16 décembre 2026, des tirs de l'armée israélienne ont frappé une position de l'ONU dans la zone démilitarisée du Golan, tuant quatre Casques bleus népalais.",
+     "liens": [
+      {
+       "source": "New York Times",
+       "url": "https://www.nytimes.com/2026/12/17/world/asia/nepal-peacekeepers-killed-israel-syria.html"
+      },
+      {
+       "source": "Straits Times",
+       "url": "https://www.straitstimes.com/world/middle-east/syria-nepal-push-for-independent-un-probe-of-israeli-fire-that-killed-four-peacekeepers"
+      }
+     ],
+     "medias": 6,
+     "note": 4,
+     "edition": {
+      "date": "2026-12-20",
+      "titre": "Syrie : Israël va-t-il évacuer la zone tampon du Golan ?"
+     }
     },
     {
      "id": "des-eleves-fran-ais-en-stage-sur-des-bases-israeliennes-le-m",
@@ -548,6 +640,21 @@
   "Présidentielle 2027": {
    "entrees": [
     {
+     "id": "presidentielle-2027-d-edouard-philippe-a-david-lisnard-l-err",
+     "date": "2026-12-20",
+     "titre": "Les patrons du CAC 40 peinent à trouver un candidat libéral pour la présidentielle de 2027",
+     "en_clair": "Les dirigeants du CAC 40 cherchent depuis un an une option libérale pour éviter un duel Le Pen-Mélenchon à la présidentielle de 2027. Edouard Philippe a déçu et Jordan Bardella a été testé, sans succès.",
+     "liens": [
+      {
+       "source": "Le Monde",
+       "url": "https://www.lemonde.fr/economie/article/2026/12/20/presidentielle-2027-d-edouard-philippe-a-david-lisnard-l-errance-des-patrons-en-quete-de-leur-champion_6823681_3234.html"
+      }
+     ],
+     "medias": 6,
+     "note": 4,
+     "edition": null
+    },
+    {
      "id": "presidentielle-2027-francois-hollande-la-strategie-du-centre-pour-esperer-evince",
      "date": "2026-12-20",
      "titre": "François Hollande vise le centre pour évincer Raphaël Glucksmann en 2027",
@@ -563,8 +670,8 @@
     {
      "id": "presidentielle-2027-david-lisnard-surjoue-l-ecolophobie-en-sacrifiant-aux-mises-",
      "date": "2026-12-20",
-     "titre": "Présidentielle 2027 : « David Lisnard surjoue l’écolophobie en sacrifiant aux mises en scène caractéristiques des droites extrêmes »",
-     "en_clair": "Une édition de Scénario traite déjà ce sujet de fond.",
+     "titre": "David Lisnard accusé de surjouer l'écolophobie pour la présidentielle 2027",
+     "en_clair": "Un article accuse David Lisnard de surjouer l'écolophobie en adoptant des mises en scène des droites extrêmes. Cela interroge ses intentions dans la course à la présidentielle de 2027.",
      "liens": [],
      "medias": 0,
      "note": 0,
@@ -1173,6 +1280,25 @@
   "Réseaux sociaux": {
    "entrees": [
     {
+     "id": "tiktok-la-presse-europeenne-reagit-a-l-amende-record-inflige",
+     "date": "2026-12-19",
+     "titre": "L'UE inflige une amende record de 1,91 milliard d'euros à TikTok",
+     "en_clair": "La Commission européenne a infligé à TikTok une amende de 1,91 milliard d'euros pour la conception addictive de son application. Cette sanction record oblige l'entreprise à modifier sa plateforme pour les utilisateurs européens.",
+     "liens": [
+      {
+       "source": "Euractiv France",
+       "url": "https://www.rapporteur.com/fr/news/lue-inflige-une-amende-de-191-milliard-deuros-a-tiktok-pour-la-conception-addictive-de-son-application/"
+      },
+      {
+       "source": "Toute l'Europe",
+       "url": "https://www.touteleurope.eu/societe/tiktok-la-presse-europeenne-reagit-a-l-amende-record-infligee-par-la-commission-europeenne/"
+      }
+     ],
+     "medias": 12,
+     "note": 3,
+     "edition": null
+    },
+    {
      "id": "l-union-europeenne-inflige-une-amende-de-pres-de-2-milliards",
      "date": "2026-12-18",
      "titre": "L'UE inflige une amende record de deux milliards d'euros à TikTok",
@@ -1321,6 +1447,25 @@
   "Trump et États-Unis": {
    "entrees": [
     {
+     "id": "l-administration-trump-approuve-la-vente-d-armes-a-israel-po",
+     "date": "2026-12-20",
+     "titre": "L'administration Trump approuve la vente d'armes à Israël pour près de 7 milliards de dollars",
+     "en_clair": "L'administration Trump a avancé près de 7 milliards de dollars de ventes d'armes à Israël. Cette décision, qui inclut d'autres pays, suscite des critiques aux États-Unis en raison de la poursuite des frappes israéliennes à Gaza.",
+     "liens": [
+      {
+       "source": "Euronews",
+       "url": "https://www.euronews.com/2026/12/19/trump-administration-advances-nearly-7-billion-in-arms-sales-to-israel"
+      },
+      {
+       "source": "South China Morning Post",
+       "url": "https://www.scmp.com/news/world/united-states-canada/article/3378699/united-states-approves-us6-billion-arms-sales-israel"
+      }
+     ],
+     "medias": 15,
+     "note": 4,
+     "edition": null
+    },
+    {
      "id": "cuban-president-vows-hell-on-earth-if-attacked-after-trump-c",
      "date": "2026-12-20",
      "titre": "Le président cubain promet « l'enfer sur Terre » à quiconque attaquerait Cuba",
@@ -1361,19 +1506,34 @@
     {
      "id": "vance-calls-out-hecklers-as-he-s-booed-at-conservative-confe",
      "date": "2026-12-20",
-     "titre": "Le vice-président américain JD Vance hué lors d'une conférence conservatrice",
-     "en_clair": "Le vice-président américain JD Vance a été hué et interrompu par des jeunes lors d'une conférence conservatrice. Ces tensions à droite pourraient compliquer son avenir comme candidat potentiel à la présidence.",
+     "titre": "Le vice-président américain JD Vance hué lors d’une conférence conservatrice en Arizona",
+     "en_clair": "Le vice-président américain JD Vance a été hué et interpellé lors de la conférence conservatrice AmericaFest en Arizona. Il a répondu en interpellant les perturbateurs.",
      "liens": [
       {
-       "source": "Al Jazeera",
-       "url": "https://www.aljazeera.com/news/2026/12/20/us-vice-president-jd-vance-jeered-at-conservative-convention?traffic_source=rss"
+       "source": "BBC News",
+       "url": "https://www.bbc.co.uk/news/articles/c933g3k08dd7o?at_medium=RSS&at_campaign=rss"
       },
       {
-       "source": "Straits Times",
-       "url": "https://www.straitstimes.com/world/united-states/us-v-p-vance-jeered-during-speech-at-conservative-conference"
+       "source": "Al Jazeera",
+       "url": "https://www.aljazeera.com/video/newsfeed/2026/12/20/jd-vance-booed-and-heckled-at-conservative-conference-in-arizona?traffic_source=rss"
       }
      ],
-     "medias": 7,
+     "medias": 12,
+     "note": 2,
+     "edition": null
+    },
+    {
+     "id": "three-people-survive-strike-on-drug-boat-in-pacific-u-s-mili",
+     "date": "2026-12-20",
+     "titre": "L'armée américaine frappe un bateau de drogue dans le Pacifique, trois survivants",
+     "en_clair": "L'armée américaine a frappé un navire impliqué dans le trafic de drogue dans l'est du Pacifique, faisant trois survivants. Cette action s'inscrit dans la lutte contre les cartels, mais son efficacité est questionnée.",
+     "liens": [
+      {
+       "source": "Straits Times",
+       "url": "https://www.straitstimes.com/world/three-people-survive-strike-on-drug-boat-in-pacific-us-military-says"
+      }
+     ],
+     "medias": 6,
      "note": 2,
      "edition": null
     },
@@ -1408,6 +1568,25 @@
       }
      ],
      "medias": 5,
+     "note": 1,
+     "edition": null
+    },
+    {
+     "id": "a-new-rule-bans-sexual-relations-between-u-s-senators-and-st",
+     "date": "2026-12-20",
+     "titre": "Le Sénat américain interdit les relations sexuelles entre sénateurs et employés",
+     "en_clair": "Le Sénat américain a approuvé à l’unanimité une nouvelle règle interdisant les relations sexuelles entre sénateurs et membres de leur personnel. Le sénateur Adam Schiff a qualifié ce changement de longtemps attendu.",
+     "liens": [
+      {
+       "source": "Straits Times",
+       "url": "https://www.straitstimes.com/world/united-states/a-new-rule-bans-sexual-relations-between-us-senators-and-staff"
+      },
+      {
+       "source": "The Hindu",
+       "url": "https://www.thehindu.com/news/international/a-new-rule-bans-sexual-relations-between-us-senators-and-staff/article71837864.ece"
+      }
+     ],
+     "medias": 4,
      "note": 1,
      "edition": null
     },
@@ -1499,25 +1678,6 @@
       }
      ],
      "medias": 7,
-     "note": 4,
-     "edition": null
-    },
-    {
-     "id": "l-administration-trump-approuve-la-vente-d-armes-a-israel-po",
-     "date": "2026-12-19",
-     "titre": "L'administration Trump approuve la vente d'armes à Israël pour près de 7 milliards de dollars",
-     "en_clair": "L'administration américaine a avancé près de 7 milliards de dollars de ventes d'armes à Israël. Cette décision suscite des critiques sur le soutien américain à Israël malgré les frappes en cours à Gaza.",
-     "liens": [
-      {
-       "source": "Euronews",
-       "url": "https://www.euronews.com/2026/12/19/trump-administration-advances-nearly-7-billion-in-arms-sales-to-israel"
-      },
-      {
-       "source": "South China Morning Post",
-       "url": "https://www.scmp.com/news/world/united-states-canada/article/3378699/united-states-approves-us6-billion-arms-sales-israel"
-      }
-     ],
-     "medias": 15,
      "note": 4,
      "edition": null
     },
@@ -2305,6 +2465,25 @@
      "edition": null
     },
     {
+     "id": "8-killed-scores-injured-in-bangladesh-as-protests-intensify-",
+     "date": "2026-12-20",
+     "titre": "Plusieurs morts dans des affrontements au Bangladesh autour du retour d'Hasina",
+     "en_clair": "Des affrontements entre forces de sécurité et partisans de l'ancienne Première ministre Sheikh Hasina ont fait plusieurs morts et des dizaines de blessés au Bangladesh. Les tensions montent alors que son parti interdit réclame son retour d'exil en Inde.",
+     "liens": [
+      {
+       "source": "Deutsche Welle",
+       "url": "https://www.dw.com/en/bangladesh-6-killed-in-clashes-with-supporters-of-ousted-pm-hasina/a-80266899?maca=en-rss-en-all-1573-rdf"
+      },
+      {
+       "source": "South China Morning Post",
+       "url": "https://www.scmp.com/news/asia/south-asia/article/3378727/4-die-bangladesh-clashes-between-ex-pm-hasina-supporters-and-police"
+      }
+     ],
+     "medias": 7,
+     "note": 4,
+     "edition": null
+    },
+    {
      "id": "clashes-between-ex-pm-sheikh-hasina-supporters-police-kill-4",
      "date": "2026-12-20",
      "titre": "Des affrontements entre la police et des partisans de l'ex-Première ministre Sheikh Hasina font plusieurs morts au Bangladesh",
@@ -2321,6 +2500,25 @@
      ],
      "medias": 7,
      "note": 3,
+     "edition": null
+    },
+    {
+     "id": "india-summons-senior-pak-diplomat-protests-cross-border-infi",
+     "date": "2026-12-20",
+     "titre": "L’Inde convoque un diplomate pakistanais après une tentative d’infiltration à la frontière",
+     "en_clair": "L’Inde a convoqué un diplomate pakistanais pour protester contre une tentative d’infiltration à la frontière dans le Pendjab. Le Pakistan rejette ces accusations et affirme que les forces indiennes ont tiré sur un civil non armé.",
+     "liens": [
+      {
+       "source": "Al Jazeera",
+       "url": "https://www.aljazeera.com/news/2026/12/20/pakistan-and-india-summon-diplomats-over-border-incident?traffic_source=rss"
+      },
+      {
+       "source": "The Hindu",
+       "url": "https://www.thehindu.com/news/national/ministry-of-external-affairs-india-summons-pakistan-diplomat-cross-border-infiltration-ferozepur-border-security/article71837751.ece"
+      }
+     ],
+     "medias": 5,
+     "note": 2,
      "edition": null
     },
     {
@@ -2619,6 +2817,25 @@
       }
      ],
      "medias": 3,
+     "note": 3,
+     "edition": null
+    },
+    {
+     "id": "sara-duterte-impeached-barred-from-running-in-the-philippine",
+     "date": "2026-12-17",
+     "titre": "Sara Duterte destituée et interdite de se présenter à l'élection présidentielle philippine de 2028",
+     "en_clair": "La vice-présidente philippine Sara Duterte a été destituée et interdite de se présenter à l'élection présidentielle de 2028. Ce verdict élimine la principale candidate potentielle pour la prochaine course à la présidence.",
+     "liens": [
+      {
+       "source": "BBC",
+       "url": "https://www.bbc.co.uk/news/videos/cr20vvnp85nzo?at_medium=RSS&at_campaign=rss"
+      },
+      {
+       "source": "The Diplomat",
+       "url": "https://thediplomat.com/2026/12/sara-duterte-impeached-barred-from-running-in-the-philippines-2028-election/"
+      }
+     ],
+     "medias": 2,
      "note": 3,
      "edition": null
     },
@@ -3098,6 +3315,25 @@
      "edition": null
     },
     {
+     "id": "fran-ois-walthery-auteur-de-bande-dessinee-et-pere-de-natach",
+     "date": "2026-12-20",
+     "titre": "François Walthéry, créateur de la BD « Natacha », est mort à 80 ans",
+     "en_clair": "Le dessinateur belge François Walthéry, créateur du personnage d'hôtesse de l'air Natacha, est mort à l'âge de 80 ans. Figure majeure du journal Spirou, il a marqué la bande dessinée franco-belge pendant plus de cinquante ans.",
+     "liens": [
+      {
+       "source": "Le Monde",
+       "url": "https://www.lemonde.fr/disparitions/article/2026/12/19/francois-walthery-auteur-de-bande-dessinee-et-pere-de-natacha-est-mort_6823441_3382.html"
+      },
+      {
+       "source": "France Info",
+       "url": "https://www.franceinfo.fr/culture/bd/le-dessinateur-francois-walthery-createur-de-natacha-et-figure-majeure-de-l-histoire-du-journal-spirou-est-mort-a-l-age-de-80-ans_8336715.html#xtor=RSS-3-%5Bculture%5D"
+      }
+     ],
+     "medias": 5,
+     "note": 3,
+     "edition": null
+    },
+    {
      "id": "pierre-lemaitre-ecrit-aux-boomeurs-la-jeunesse-est-en-grande",
      "date": "2026-12-20",
      "titre": "Pierre Lemaitre appelle les boomeurs à soutenir la jeunesse révoltée",
@@ -3106,6 +3342,21 @@
       {
        "source": "Le Monde",
        "url": "https://www.lemonde.fr/idees/article/2026/12/20/pierre-lemaitre-ecrit-aux-boomeurs-la-jeunesse-est-en-grande-partie-revoltee-contre-le-monde-que-nous-avons-fabrique_6823678_3232.html"
+      }
+     ],
+     "medias": 1,
+     "note": 2,
+     "edition": null
+    },
+    {
+     "id": "les-deux-memoires-de-leopold-sedar-senghor-en-france-et-au-s",
+     "date": "2026-12-20",
+     "titre": "Les mémoires de Senghor divergent entre France et Sénégal",
+     "en_clair": "Une chercheuse souligne que les mémoires de Léopold Sédar Senghor ne se superposent pas entre la France et le Sénégal. Cela interroge la célébration du poète-président face à son passé autoritaire.",
+     "liens": [
+      {
+       "source": "Le Monde",
+       "url": "https://www.lemonde.fr/idees/article/2026/12/20/les-deux-memoires-de-leopold-sedar-senghor-en-france-et-au-senegal-ne-se-superposent-pas-et-s-ignorent-superbement_6823735_3232.html"
       }
      ],
      "medias": 1,
@@ -3236,8 +3487,8 @@
     {
      "id": "banning-data-centers-can-backfire-on-power-bills-economists-",
      "date": "2026-12-15",
-     "titre": "Interdire les centres de données peut se retourner contre les factures d’électricité, disent les économistes",
-     "en_clair": "Des économistes cités par Gizmodo affirment que les interdictions de data centers dans un seul État peuvent déplacer le développement vers des zones à mix énergétique coûteux et polluant, augmentant les factures et les émissions au niveau national.",
+     "titre": "Interdire les centres de données peut augmenter les factures d'électricité",
+     "en_clair": "Des économistes affirment que l'interdiction des centres de données peut faire grimper les factures d'électricité et les émissions de CO2. L'enjeu est de ne pas déplacer ces infrastructures vers des zones énergivores.",
      "liens": [
       {
        "source": "Phys.org",
@@ -3320,6 +3571,21 @@
   },
   "Intelligence artificielle": {
    "entrees": [
+    {
+     "id": "vous-ne-devriez-pas-avoir-a-accepter-un-grand-modele-pour-al",
+     "date": "2026-12-20",
+     "titre": "L'Open Home Foundation défend la confidentialité dans la maison connectée",
+     "en_clair": "L'Open Home Foundation, organisation à but non lucratif, défend la confidentialité et le choix dans la maison connectée. Cela compte car elle protège des projets open source face aux grands modèles imposés.",
+     "liens": [
+      {
+       "source": "Clubic",
+       "url": "https://www.clubic.com/dossier-643603-vous-ne-devriez-pas-avoir-a-accepter-un-grand-modele-pour-allumer-une-lumiere---interview-open-home-foundation.html"
+      }
+     ],
+     "medias": 2,
+     "note": 1,
+     "edition": null
+    },
     {
      "id": "states-sue-openai-anthropic-other-labs-to-halt-frontier-ai-d",
      "date": "2026-12-18",
@@ -4427,6 +4693,25 @@
   "Cybersécurité": {
    "entrees": [
     {
+     "id": "un-braquage-d-un-genre-nouveau-le-prejudice-du-piratage-de-c",
+     "date": "2026-12-20",
+     "titre": "«Un braquage d’un genre nouveau» : le préjudice du piratage de Crédit Mutuel Arkéa estimé à 220 millions d’euros, plus du double de l’estimation initiale",
+     "en_clair": "Une information judiciaire a été ouverte vendredi pour diverses infractions liées au piratage, mais aussi vol en bande organisée et association de malfaiteurs, ainsi que blanchiment, a précisé le parquet de Paris.",
+     "liens": [
+      {
+       "source": "Le Figaro",
+       "url": "https://www.lefigaro.fr/societes/un-braquage-d-un-genre-nouveau-le-prejudice-du-piratage-de-credit-mutuel-arkea-estime-a-220-millions-d-euros-plus-du-double-de-l-estimation-initiale-20261220"
+      },
+      {
+       "source": "France Info",
+       "url": "https://www.franceinfo.fr/internet/securite-sur-internet/cyberattaques/piratage-du-credit-mutuel-arkea-neuf-personnes-mises-en-examen-pour-association-de-malfaiteurs-et-blanchiment-aggrave_8336640.html#xtor=RSS-3-[lestitres]"
+      }
+     ],
+     "medias": 4,
+     "note": 4,
+     "edition": null
+    },
+    {
      "id": "cyberattack-hits-online-services-at-australia-s-home-affairs",
      "date": "2026-12-20",
      "titre": "Le ministère australien de l’Intérieur touché par une cyberattaque",
@@ -4458,6 +4743,25 @@
       {
        "source": "The Guardian",
        "url": "https://www.theguardian.com/australia-news/2026/dec/20/home-affairs-aldi-kmart-among-latest-affected-by-cyber-attacks-as-australia-braces-for-more"
+      }
+     ],
+     "medias": 8,
+     "note": 2,
+     "edition": null
+    },
+    {
+     "id": "australia-s-department-for-national-security-hit-by-cyber-at",
+     "date": "2026-12-20",
+     "titre": "Le ministère australien de la Sécurité intérieure victime d'une cyberattaque",
+     "en_clair": "Le ministère australien de la Sécurité intérieure a été touché par une cyberattaque. Cet incident s'inscrit dans une vague récente de piratages visant des organisations australiennes.",
+     "liens": [
+      {
+       "source": "Euronews",
+       "url": "https://www.euronews.com/2026/12/20/australias-home-affairs-department-hit-by-cyberattack"
+      },
+      {
+       "source": "BBC News",
+       "url": "https://www.bbc.co.uk/news/articles/cqp8686d0k52o?at_medium=RSS&at_campaign=rss"
       }
      ],
      "medias": 8,
@@ -4708,9 +5012,9 @@
    "entrees": [
     {
      "id": "mort-de-william-sheller-six-titres-inoubliables-de-l-orfevre",
-     "date": "2026-12-18",
-     "titre": "Le chanteur et compositeur William Sheller est mort à 80 ans",
-     "en_clair": "William Sheller, chanteur et compositeur français connu pour avoir mêlé variété et musique classique, est mort à l'âge de 80 ans. Il laisse des titres comme \"Un homme heureux\" et \"Le Carnet à spirale\".",
+     "date": "2026-12-20",
+     "titre": "Le chanteur William Sheller, figure de la chanson française, est mort à 80 ans",
+     "en_clair": "Le chanteur et compositeur William Sheller, connu pour des titres comme « Rock’n’Dollars », est mort à l'âge de 80 ans. Il laisse une œuvre qui a mêlé variété et musique classique.",
      "liens": [
       {
        "source": "Le Monde",
@@ -4867,9 +5171,9 @@
     },
     {
      "id": "guerre-en-ukraine-le-pont-de-crimee-de-nouveau-frappe-par-ki",
-     "date": "2026-12-19",
-     "titre": "L'Ukraine mène une nouvelle frappe contre le pont de Crimée",
-     "en_clair": "L'Ukraine a mené une nouvelle frappe contre le pont reliant la Crimée à la Russie, provoquant une suspension temporaire du trafic ferroviaire. L'étendue des dégâts n'est pas encore clairement établie.",
+     "date": "2026-12-20",
+     "titre": "Le pont de Crimée de nouveau attaqué par l'Ukraine, selon la Russie",
+     "en_clair": "La Russie a annoncé une nouvelle attaque ukrainienne visant le pont de Crimée, deux jours après une précédente frappe. Cet ouvrage stratégique est une cible récurrente qui perturbe les liaisons entre la Russie et la Crimée.",
      "liens": [
       {
        "source": "Euronews",
@@ -4880,8 +5184,65 @@
        "url": "https://www.bbc.co.uk/news/articles/cvglrr7804rro?at_medium=RSS&at_campaign=rss"
       }
      ],
-     "medias": 17,
+     "medias": 22,
      "note": 4,
+     "edition": null
+    },
+    {
+     "id": "explosion-dans-une-usine-en-serbie-le-renseignement-americai",
+     "date": "2026-12-20",
+     "titre": "Les renseignements américains attribuent à la Russie l'explosion meurtrière dans une usine serbe",
+     "en_clair": "Selon le New York Times, les renseignements américains attribuent aux services secrets russes l'explosion dans une usine d'armement en Serbie, qui a fait 16 morts et 1700 blessés. Cette accusation intervient à une semaine de l'élection présidentielle serbe.",
+     "liens": [
+      {
+       "source": "Le Monde",
+       "url": "https://www.lemonde.fr/international/article/2026/12/19/les-renseignements-americains-attribuent-aux-services-secrets-russes-les-explosions-meurtrieres-dans-une-usine-serbe-selon-le-new-york-times_6823446_3210.html"
+      },
+      {
+       "source": "Le Figaro",
+       "url": "https://www.lefigaro.fr/international/les-renseignements-americains-attribuent-a-la-russie-les-explosions-dans-une-usine-d-armement-en-serbie-qui-ont-fait-16-morts-et-1700-blesses-20261219"
+      }
+     ],
+     "medias": 13,
+     "note": 4,
+     "edition": null
+    },
+    {
+     "id": "la-roumanie-accuse-la-russie-apres-des-frappes-de-drones-con",
+     "date": "2026-12-20",
+     "titre": "La Roumanie accuse la Russie de frappes de drones contre trois navires en mer Noire",
+     "en_clair": "Le président roumain a accusé la Russie d’avoir mené des frappes de drones contre trois navires marchands en mer Noire. Dix-huit navires ont été touchés au large de la Roumanie et de la Bulgarie depuis octobre 2026.",
+     "liens": [
+      {
+       "source": "Straits Times",
+       "url": "https://www.straitstimes.com/world/europe/romanian-president-blames-russia-for-drone-strikes-on-ships-in-the-black-sea"
+      },
+      {
+       "source": "The Hindu",
+       "url": "https://www.thehindu.com/news/international/romanian-president-blames-russia-for-drone-attacks-against-3-ships-in-black-sea/article71836070.ece"
+      }
+     ],
+     "medias": 15,
+     "note": 3,
+     "edition": null
+    },
+    {
+     "id": "kaliningrad-russia-s-plan-for-military-buildup-needs-to-be-t",
+     "date": "2026-12-20",
+     "titre": "Le projet de renforcement militaire russe à Kaliningrad est à relativiser",
+     "en_clair": "Un article estime que le projet de renforcement militaire russe à Kaliningrad doit être pris avec prudence. L'enjeu est de ne pas surévaluer les intentions réelles de Moscou dans cette région stratégique.",
+     "liens": [
+      {
+       "source": "The Conversation Europe",
+       "url": "https://theconversation.com/kaliningrad-russias-plan-for-military-buildup-needs-to-be-taken-with-a-pinch-of-salt-299133"
+      },
+      {
+       "source": "Hindustan Times",
+       "url": "https://www.hindustantimes.com/world-news/us-news/kaliningrad-russia-s-plan-for-military-buildup-needs-to-be-taken-with-a-pinch-of-salt-101797755649263.html"
+      }
+     ],
+     "medias": 2,
+     "note": 3,
      "edition": null
     },
     {
@@ -6038,6 +6399,25 @@
      ],
      "medias": 3,
      "note": 2,
+     "edition": null
+    }
+   ]
+  },
+  "Jeux vidéo": {
+   "entrees": [
+    {
+     "id": "iran-bans-gta-vi-over-violence-nudity-gaming-regulator",
+     "date": "2026-12-20",
+     "titre": "L’Iran interdit la vente de GTA VI pour violence et nudité",
+     "en_clair": "Le régulateur des jeux vidéo en Iran a interdit la vente de GTA VI en raison de sa violence, de sa nudité et de relations jugées non conventionnelles. La décision vise à protéger les enfants de contenus inappropriés.",
+     "liens": [
+      {
+       "source": "BBC News",
+       "url": "https://www.bbc.co.uk/news/articles/ckddd77d0769o?at_medium=RSS&at_campaign=rss"
+      }
+     ],
+     "medias": 6,
+     "note": 1,
      "edition": null
     }
    ]

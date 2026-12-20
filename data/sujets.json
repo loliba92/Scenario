@@ -1,7 +1,7 @@
 {
   "version": 2,
   "meta": {
-    "md_sha256": "70389f56b462b22713383d123cf862035b01bbdd93e227e2488c6b667faca8aa"
+    "md_sha256": "fdbcfbef6cf4a4691476c3e6aa91d815d3dfc878353d8bb1758dd12826257b68"
   },
   "preambule": "# Sujets prioritaires — Scénario\n\nCe fichier pilote le choix des sujets. **Avant l'auto-sélection**, la routine lit ce fichier :\nelle prend le **premier sujet non coché** de la section qui correspond au **registre du jour**,\nle traite (en gardant le format et les restrictions habituelles), puis **coche la case**.\nSi la section du jour est vide ou tout est coché → elle repasse en **auto-sélection normale**.\n\n**Comment l'utiliser :**\n- L'ordre = l'ordre de priorité (le sujet le plus haut est traité en premier).\n- `- [ ]` = à traiter · `- [x]` = déjà publié (la routine coche toute seule).\n- Ajoute / réordonne / supprime des lignes quand tu veux.\n- Une ligne dans « 🔥 Priorité absolue » passe **avant tout**, quel que soit le jour.\n\n> **Règle d'or — ne jamais l'oublier.** Chaque sujet est une **problématique à issue ouverte**, avec **3 scénarios derrière** (favorable / stable / dégradé). L'accroche peut être courte et percutante pour attraper le lecteur, mais la question posée doit **toujours pouvoir se trancher en trois scénarios chiffrés** — sinon, ce n'est pas un sujet pour Scénario.\n\n**Chaque sujet est un DOSSIER** (depuis le 1er octobre 2026) : sous sa ligne, des commentaires étiquetés donnent son\n`id`, son `contexte` (ce qui se passe, à vérifier), son `rationnel` (pourquoi ce sujet, pourquoi l'issue est ouverte),\nses `mots-clés` (de quoi chercher les articles), ses scénarios en brouillon, ses pistes de sources. Quand tu retiens un\nsujet : recopie son `id` exact dans `sujet.origine_id` du brief, lance tes recherches avec ses mots-clés, et vérifie ses\nfaits (jamais recopiés sans confirmation). `python scripts/edition/sujets.py prochain` affiche le dossier du sujet du jour.\n\n---",
   "sections": [
@@ -730,6 +730,112 @@
         {
           "type": "commentaire",
           "texte": "Registre scindé le 12 août (retour utilisateur) : la géopolitique dure (conflits, diplomatie, États) et l'économie mondiale (marchés, monnaies, dette, matières premières) partageaient jusque-là le même slot du lundi, ce qui tassait deux blocs très différents dans une seule file. L'économie mondiale a sa propre section dimanche (voir plus bas) — la case libérée vient de la fusion des deux jours culture (française + internationale) en un seul, samedi. **Règle de classement pour les sujets à cheval sur les deux** (ex. guerres commerciales, tarifs douaniers) : si l'enjeu central est un rapport de force entre États (qui menace qui, qui négocie quoi) → géopolitique/lundi ; si l'enjeu central est un indicateur chiffré ou un marché (prix, taux, dette, cours) → économie/dimanche. Cas tranchés le 12 août à titre d'exemple : \"Guerre commerciale USA-Chine\" reste ici (framing État contre État, guerre froide) ; \"Droits de douane de Trump\" part en économie (contenu réel = batailles judiciaires et chiffres de recettes tarifaires, pas un rapport de force diplomatique). Les vieilles éditions déjà publiées gardent leur tag d'origine (`geopolitique`), jamais retaggées rétroactivement — voir docs/tags.md."
+        },
+        {
+          "type": "sujet",
+          "id": "geopolitique-le-hezbollah-peut-il-faire-tomber-le",
+          "titre": "Le Hezbollah peut-il faire tomber le gouvernement libanais par la rue ?",
+          "question": "La mobilisation du Hezbollah peut-elle contraindre le gouvernement libanais à céder sur l'affaire des explosifs, jusqu'à provoquer une crise politique majeure ?",
+          "tag": "Géopolitique",
+          "statut": "a_traiter",
+          "validation": "valide",
+          "contexte": "Le 20 décembre 2026, des milliers de partisans du Hezbollah manifestent à Beyrouth, la plus grande protestation en semaines, contre le gouvernement libanais. Ils exigent la restitution d'un chargement d'explosifs saisi, que le Hezbollah dit destiné à combattre les troupes israéliennes dans le sud du Liban. Des affrontements éclatent près du Grand Sérail, siège du gouvernement, avec des tirs de feux d'artifice et un incendie. Le secrétaire général du Hezbollah, Naim Qassem, doit s'adresser à la nation.",
+          "rationnel": "La question : la mobilisation du Hezbollah peut-elle contraindre le gouvernement libanais à céder sur l'affaire des explosifs, jusqu'à provoquer une crise politique majeure ? L'issue est ouverte car le Hezbollah, soutenu par l'Iran, dispose d'une capacité de mobilisation massive (plus grande manifestation en semaines) et d'une branche armée, mais le gouvernement libanais, affaibli par la crise économique, tient encore grâce à des soutiens internationaux et à une partie de la classe politique. L'enjeu pour un lecteur français est la stabilité du Liban, pays où la France a des intérêts historiques et diplomatiques, et le risque d'un nouveau conflit au Proche-Orient.",
+          "angle": null,
+          "a_verifier": "Nombre exact de manifestants, bilan des affrontements, position de l'armée libanaise, réaction des alliés du gouvernement (États-Unis, France, Arabie saoudite).",
+          "mots_cles": [
+            "Hezbollah",
+            "Beyrouth",
+            "manifestation",
+            "explosifs",
+            "Naim Qassem",
+            "Grand Sérail",
+            "Liban",
+            "Iran"
+          ],
+          "scenarios": {
+            "favorable": "Le gouvernement cède et restitue les explosifs, apaisant la rue mais renforçant le Hezbollah. La crise s'éteint en quelques semaines.",
+            "stable": "Le gouvernement tient bon, la mobilisation s'essouffle sans incident majeur. Le statu quo se prolonge, avec des tensions larvées.",
+            "degrade": "Les affrontements s'intensifient, le Hezbollah tente de prendre le contrôle de quartiers clés. Le gouvernement démissionne ou appelle l'armée, risquant une guerre civile."
+          },
+          "echeance": null,
+          "sources": [
+            {
+              "titre": "Euronews — Fire breaks out near Lebanese government HQ as Hezbollah supporters protest in Beirut",
+              "url": "https://www.euronews.com/video/2026/12/18/fire-breaks-out-near-lebanese-government-hq-as-hezbollah-supporters-protest-in-beirut"
+            },
+            {
+              "titre": "New York Times — Hezbollah Supporters Protest Lebanese Government in Beirut",
+              "url": "https://www.nytimes.com/2026/12/20/world/middleeast/lebanon-hezbollah-beirut-protests.html"
+            },
+            {
+              "titre": "Al Jazeera — Hezbollah rallies near government HQ as Lebanon power struggle intensifies",
+              "url": "https://www.aljazeera.com/news/2026/12/20/hezbollah-rallies-near-government-hq-as-lebanon-power-struggle-intensifies?traffic_source=rss"
+            },
+            {
+              "titre": "Stuff (Nouvelle-Zélande) — Hezbollah supporters stream into Beirut in biggest anti-government protest in weeks",
+              "url": "https://www.stuff.co.nz/world-news/361073272/hezbollah-supporters-stream-beirut-biggest-antigover"
+            }
+          ],
+          "origine": "veille",
+          "note": "Origine : flux RSS du 2026-12-20 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 4 média(s) : Al Jazeera, Euronews, New York Times, Stuff. Pays : EU, NZ, QA, US. Registre de veille : geopolitique. Score de priorité 60/100 (rang 56). Titre d'origine : « Hezbollah supporters stream into Beirut in biggest anti-government protest in weeks ». Articles de départ : https://www.euronews.com/video/2026/12/18/fire-breaks-out-near-lebanese-government-hq-as-hezbollah-supporters-protest-in-beirut | https://www.nytimes.com/2026/12/20/world/middleeast/lebanon-hezbollah-beirut-protests.html | https://www.aljazeera.com/news/2026/12/20/hezbollah-rallies-near-government-hq-as-lebanon-power-struggle-intensifies?traffic_source=rss | https://www.stuff.co.nz/world-news/361073272/hezbollah-supporters-stream-beirut-biggest-antigover. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+          "donnees": null,
+          "ajoute_le": "2026-12-20",
+          "publie_le": null,
+          "edition": null,
+          "enrichi_le": null
+        },
+        {
+          "type": "sujet",
+          "id": "geopolitique-serbie-l-attribution-a-la-russie-de-l-explosion",
+          "titre": "Serbie : l'attribution à la Russie de l'explosion d'usine peut-elle déclencher une crise diplomatique ?",
+          "question": "L'attribution par les renseignements américains de l'explosion meurtrière en Serbie à la Russie peut-elle entraîner des sanctions internationales ou un conflit régional d'ici fin 2027 ?",
+          "tag": "Géopolitique",
+          "statut": "a_traiter",
+          "validation": "valide",
+          "contexte": "Le 12 décembre 2026, une explosion dans une usine d'armement près de Belgrade a fait 16 morts et 1700 blessés. Le New York Times rapporte que les renseignements américains attribuent l'attaque aux services secrets russes (GRU). Le président serbe par intérim Aleksandar Cupic a annoncé que Belgrade allait solliciter une enquête internationale. L'explosion survient une semaine avant l'élection présidentielle serbe.",
+          "rationnel": "La question : l'attribution par les renseignements américains de l'explosion meurtrière en Serbie à la Russie peut-elle entraîner des sanctions internationales ou un conflit régional d'ici fin 2027 ? L'issue est ouverte car la Serbie, qui sollicite une enquête de l'ONU, doit choisir entre une réponse diplomatique mesurée et une escalade avec Moscou, tandis que les États-Unis et l'UE peuvent durcir leurs sanctions contre la Russie. Pour un lecteur français, l'enjeu est la stabilité des Balkans et la crédibilité de l'OTAN face à des sabotages présumés.",
+          "angle": null,
+          "a_verifier": "Rapport officiel serbe, confirmation par les services de renseignement européens, réaction de la Russie, résultats de l'élection présidentielle serbe.",
+          "mots_cles": [
+            "explosion usine Serbie",
+            "16 morts 1700 blessés",
+            "GRU",
+            "renseignement américain",
+            "Aleksandar Cupic",
+            "élection présidentielle Serbie"
+          ],
+          "scenarios": {
+            "favorable": "La Serbie accepte une enquête conjointe UE-ONU, la Russie nie et les tensions restent verbales ; aucune sanction majeure n'est prise d'ici mi-2027.",
+            "stable": "L'UE impose des sanctions ciblées contre des responsables russes, la Serbie gèle ses relations avec Moscou sans rompre, le statu quo diplomatique dure.",
+            "degrade": "La Serbie rompt ses relations diplomatiques avec la Russie, l'OTAN renforce sa présence dans les Balkans, et des incidents militaires se multiplient à la frontière serbo-russe d'ici fin 2027."
+          },
+          "echeance": null,
+          "sources": [
+            {
+              "titre": "Le Monde — Les renseignements américains attribuent aux services secrets russes les explosions meurtrières dans une usine serbe, selon le « New York Times »",
+              "url": "https://www.lemonde.fr/international/article/2026/12/19/les-renseignements-americains-attribuent-aux-services-secrets-russes-les-explosions-meurtrieres-dans-une-usine-serbe-selon-le-new-york-times_6823446_3210.html"
+            },
+            {
+              "titre": "Le Figaro — Les renseignements américains attribuent à la Russie les explosions dans une usine d’armement en Serbie, qui ont fait 16 morts et 1700 blessés",
+              "url": "https://www.lefigaro.fr/international/les-renseignements-americains-attribuent-a-la-russie-les-explosions-dans-une-usine-d-armement-en-serbie-qui-ont-fait-16-morts-et-1700-blesses-20261219"
+            },
+            {
+              "titre": "Libération — Explosion d’une usine de munitions en Serbie : la Russie pointée du doigt par le renseignement américain, selon «le New York Times»",
+              "url": "https://www.liberation.fr/international/europe/explosion-en-serbie-le-renseignement-americain-pointe-du-doigt-la-russie-selon-le-new-york-times-20261220_3BPVPGYJCFG2VJAJFHCVVKSVCM/"
+            },
+            {
+              "titre": "France Info — Explosion dans une usine en Serbie : le renseignement américain pointe la Russie, selon le \"New York Times\"",
+              "url": "https://www.franceinfo.fr/monde/europe/explosion-meurtriere-dans-une-usine-en-serbie/explosion-dans-une-usine-en-serbie-le-renseignement-americain-pointe-la-russie-selon-le-new-york-times_8337198.html#xtor=RSS-3-[lestitres]"
+            }
+          ],
+          "origine": "veille",
+          "note": "Origine : flux RSS du 2026-12-20 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 13 média(s) : BFM TV, Euronews, France 24, France Info, La Libre, La Tribune, Le Figaro, Le Monde. Pays : BE, EU, FR. Registre de veille : geopolitique. Score de priorité 70/100 (rang 21). Titre d'origine : « Explosion dans une usine en Serbie : le renseignement américain pointe la Russie, selon le \"New York Times\" ». Articles de départ : https://www.lemonde.fr/international/article/2026/12/19/les-renseignements-americains-attribuent-aux-services-secrets-russes-les-explosions-meurtrieres-dans-une-usine-serbe-selon-le-new-york-times_6823446_3210.html | https://www.lefigaro.fr/international/les-renseignements-americains-attribuent-a-la-russie-les-explosions-dans-une-usine-d-armement-en-serbie-qui-ont-fait-16-morts-et-1700-blesses-20261219 | https://www.liberation.fr/international/europe/explosion-en-serbie-le-renseignement-americain-pointe-du-doigt-la-russie-selon-le-new-york-times-20261220_3BPVPGYJCFG2VJAJFHCVVKSVCM/ | https://www.franceinfo.fr/monde/europe/explosion-meurtriere-dans-une-usine-en-serbie/explosion-dans-une-usine-en-serbie-le-renseignement-americain-pointe-la-russie-selon-le-new-york-times_8337198.html#xtor=RSS-3-[lestitres]. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+          "donnees": null,
+          "ajoute_le": "2026-12-20",
+          "publie_le": null,
+          "edition": null,
+          "enrichi_le": null
         },
         {
           "type": "sujet",
@@ -6736,6 +6842,109 @@
       "entrees": [
         {
           "type": "sujet",
+          "id": "actualite-francaise-662-arrestations-lors-des-manifestations-contre",
+          "titre": "662 arrestations lors des manifestations contre la vie chère : le mouvement peut-il s'étendre ?",
+          "question": "Les manifestations contre la vie chère en France, qui ont fait 662 arrestations, peuvent-elles dégénérer en crise sociale durable, ou le gouvernement peut-il les contenir ?",
+          "tag": "Actu. française",
+          "statut": "a_traiter",
+          "validation": "valide",
+          "contexte": "Le 19 décembre 2026, des manifestations contre le coût de la vie ont eu lieu dans plusieurs villes françaises, avec 73 000 participants selon les autorités. La police a procédé à 662 arrestations et utilisé des gaz lacrymogènes. 70 000 policiers avaient été mobilisés par crainte de débordements similaires à ceux d'octobre. Les manifestations ont perturbé l'un des plus gros jours de shopping de Noël.",
+          "rationnel": "La question : les manifestations contre la vie chère en France, qui ont fait 662 arrestations, peuvent-elles dégénérer en crise sociale durable, ou le gouvernement peut-il les contenir ? L'issue est ouverte car 70 000 policiers ont été déployés et 73 000 personnes ont défilé, dont 5 500 à Paris, avec des craintes de violences similaires à celles d'octobre. Le gouvernement a interdit certaines manifestations, mais la colère sociale reste forte à l'approche de Noël. L'enjeu pour un lecteur français est la stabilité sociale et la capacité du gouvernement à gérer la crise du pouvoir d'achat.",
+          "angle": null,
+          "a_verifier": "Nombre exact de manifestants et d'arrestations, mesures annoncées par le gouvernement, réactions des syndicats.",
+          "mots_cles": [
+            "France",
+            "manifestations",
+            "coût de la vie",
+            "arrestations",
+            "pouvoir d'achat",
+            "Noël",
+            "violences"
+          ],
+          "scenarios": {
+            "favorable": "Le mouvement s'essouffle après les fêtes, le gouvernement annonce des mesures ciblées (chèques énergie, blocage des prix) et la colère retombe.",
+            "stable": "Les manifestations se poursuivent à bas bruit en janvier, avec des heurts localisés, mais sans paralyser le pays. Le gouvernement tient bon.",
+            "degrade": "Les violences s'intensifient, avec des émeutes urbaines et des pillages, forçant le gouvernement à décréter l'état d'urgence et à reporter des réformes."
+          },
+          "echeance": null,
+          "sources": [
+            {
+              "titre": "Deutsche Welle — France: Hundreds arrested in cost-of-living protests before Christmas",
+              "url": "https://www.dw.com/en/france-hundreds-arrested-in-cost-of-living-protests-before-christmas/a-80266005?maca=en-rss-en-all-1573-rdf"
+            },
+            {
+              "titre": "Straits Times — Police arrest hundreds as cost-of-living protests erupt across France amid Christmas rush",
+              "url": "https://www.straitstimes.com/world/europe/police-arrest-hundreds-as-anti-government-protests-erupt-across-france-amid-christmas-rush"
+            },
+            {
+              "titre": "Sky News — Hundreds arrested in French cost-of-living protests",
+              "url": "https://news.sky.com/story/hundreds-arrested-as-protesters-take-to-streets-of-france-for-cost-of-living-demonstrations-13625889"
+            },
+            {
+              "titre": "RTE (Irlande) — Hundreds arrested at cost of living protests in France",
+              "url": "https://www.rte.ie/news/world/2026/1219/1603476-france-protests/"
+            }
+          ],
+          "origine": "veille",
+          "note": "Origine : flux RSS du 2026-12-20 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 5 média(s) : ABC Australie, Deutsche Welle, RTE, Sky News, Straits Times. Pays : AU, DE, GB, IE, SG. Registre de veille : france. Score de priorité 73/100 (rang 12). Titre d'origine : « Hundreds arrested as France cracks down on cost-of-living protests ». Articles de départ : https://www.dw.com/en/france-hundreds-arrested-in-cost-of-living-protests-before-christmas/a-80266005?maca=en-rss-en-all-1573-rdf | https://www.straitstimes.com/world/europe/police-arrest-hundreds-as-anti-government-protests-erupt-across-france-amid-christmas-rush | https://news.sky.com/story/hundreds-arrested-as-protesters-take-to-streets-of-france-for-cost-of-living-demonstrations-13625889 | https://www.rte.ie/news/world/2026/1219/1603476-france-protests/. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+          "donnees": null,
+          "ajoute_le": "2026-12-20",
+          "publie_le": null,
+          "edition": null,
+          "enrichi_le": null
+        },
+        {
+          "type": "sujet",
+          "id": "actualite-francaise-les-patrons-du-cac-40-cherchent-un-champion",
+          "titre": "Les patrons du CAC 40 cherchent un champion libéral pour 2027 : qui peut émerger ?",
+          "question": "Les patrons du CAC 40 peuvent-ils trouver un champion libéral crédible pour la présidentielle 2027, ou le duel Le Pen-Mélenchon est-il inévitable ?",
+          "tag": "Actu. française",
+          "statut": "a_traiter",
+          "validation": "valide",
+          "contexte": "Selon Le Monde, le CAC 40 cherche depuis un an une option libérale pour éviter un second tour entre Marine Le Pen et Jean-Luc Mélenchon en 2027. Édouard Philippe, candidat Horizons, a déçu les milieux d'affaires, tandis que David Lisnard (LR) progresse dans les sondages. Jordan Bardella (RN) et Jean-Luc Mélenchon (LFI) restent en tête des intentions de vote.",
+          "rationnel": "La question : les patrons du CAC 40 peuvent-ils trouver un champion libéral crédible pour la présidentielle 2027, ou le duel Le Pen-Mélenchon est-il inévitable ? L'issue est ouverte car les candidats potentiels (Édouard Philippe, David Lisnard) peinent à percer dans les sondages, tandis que Jordan Bardella (RN) et Jean-Luc Mélenchon (LFI) sont donnés favoris. Les patrons cherchent une alternative libérale depuis un an, mais aucun candidat n'a encore émergé. L'enjeu pour un lecteur français est l'orientation économique et politique du pays, avec un possible duel extrême droite-extrême gauche au second tour.",
+          "angle": null,
+          "a_verifier": "Sondages récents précis, déclarations des candidats, réunions du CAC 40.",
+          "mots_cles": [
+            "présidentielle 2027",
+            "CAC 40",
+            "Édouard Philippe",
+            "David Lisnard",
+            "Marine Le Pen",
+            "Jean-Luc Mélenchon",
+            "sondages",
+            "libéral"
+          ],
+          "scenarios": {
+            "favorable": "Un candidat libéral (Philippe ou Lisnard) parvient à rassembler la droite et le centre, atteignant 20 % d'intentions de vote et se qualifiant pour le second tour, où il bat le candidat RN.",
+            "stable": "Le duel Le Pen-Mélenchon se confirme, mais un candidat libéral obtient 15-18 % et pèse sur les négociations de coalition après l'élection.",
+            "degrade": "Aucun candidat libéral n'émerge, le second tour oppose Le Pen et Mélenchon, et les marchés financiers réagissent négativement à l'incertitude politique."
+          },
+          "echeance": null,
+          "sources": [
+            {
+              "titre": "Le Monde — Présidentielle 2027 : d’Edouard Philippe à David Lisnard, l’errance des patrons en quête de leur champion",
+              "url": "https://www.lemonde.fr/economie/article/2026/12/20/presidentielle-2027-d-edouard-philippe-a-david-lisnard-l-errance-des-patrons-en-quete-de-leur-champion_6823681_3234.html"
+            },
+            {
+              "titre": "Libération — Présidentielle : David Lisnard et la stratégie des petits riens",
+              "url": "https://www.liberation.fr/politique/presidentielle-david-lisnard-et-la-strategie-des-petits-riens-20261218_UZFLG6MR7RDY5AAASI26JZTZ6A/"
+            },
+            {
+              "titre": "Project Syndicate — Can David Lisnard Win the French Presidency?",
+              "url": "https://www.project-syndicate.org/commentary/david-lisnard-french-presidency-by-zaki-laidi-2026-12?utm_source=rss&utm_medium=feed&utm_campaign=main&utm_content=en"
+            }
+          ],
+          "origine": "veille",
+          "note": "Origine : flux RSS du 2026-12-20 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 6 média(s) : La Tribune, Le Monde, Libération, Project Syndicate, Public Sénat, Vie-publique. Pays : FR, INT. Registre de veille : france. Score de priorité 88/100 (rang 6). Titre d'origine : « Présidentielle 2027 : d’Edouard Philippe à David Lisnard, l’errance des patrons en quête de leur champion ». Articles de départ : https://www.lemonde.fr/economie/article/2026/12/20/presidentielle-2027-d-edouard-philippe-a-david-lisnard-l-errance-des-patrons-en-quete-de-leur-champion_6823681_3234.html | https://www.liberation.fr/politique/presidentielle-david-lisnard-et-la-strategie-des-petits-riens-20261218_UZFLG6MR7RDY5AAASI26JZTZ6A/ | https://www.project-syndicate.org/commentary/david-lisnard-french-presidency-by-zaki-laidi-2026-12?utm_source=rss&utm_medium=feed&utm_campaign=main&utm_content=en. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+          "donnees": null,
+          "ajoute_le": "2026-12-20",
+          "publie_le": null,
+          "edition": null,
+          "enrichi_le": null
+        },
+        {
+          "type": "sujet",
           "id": "actualite-francaise-manifestation-du-19-decembre-interdite-a-paris",
           "titre": "Manifestation du 19 décembre interdite à Paris : 70 000 policiers mobilisés, le mouvement peut-il dégénérer ?",
           "question": "La manifestation du 19 décembre 2026 à Paris, interdite mais maintenue par les organisateurs, peut-elle déboucher sur des violences urbaines majeures et un tournant social en France ?",
@@ -12387,6 +12596,59 @@
         {
           "type": "commentaire",
           "texte": "Faire tourner les sous-thèmes : marchés financiers, monnaies (dollar, or, bitcoin), dette et taux d'intérêt, matières premières (pétrole, énergie), entreprises et secteurs à l'échelle mondiale, inégalités, démographie économique, luxe et consommation… Nouveau registre créé le 12 août (retour utilisateur), scindé de l'ancien slot \"Géopolitique / international — lundi\" qui mélangeait géopolitique dure et économie mondiale — voir la note dans la section Géopolitique — lundi pour la règle de classement des sujets à cheval sur les deux."
+        },
+        {
+          "type": "sujet",
+          "id": "economie-le-piratage-du-credit-mutuel-arkea-va-t-il",
+          "titre": "Le piratage du Crédit Mutuel Arkéa va-t-il changer la sécurité bancaire française ?",
+          "question": "Le piratage du Crédit Mutuel Arkéa, avec un préjudice réévalué à 220 millions d'euros, va-t-il entraîner un durcissement des normes de cybersécurité bancaire en France d'ici 2028 ?",
+          "tag": "Économie & finance",
+          "statut": "a_traiter",
+          "validation": "valide",
+          "contexte": "Le 18 décembre 2026, le parquet de Paris annonce que le préjudice du piratage du Crédit Mutuel Arkéa est réévalué à 220 millions d'euros, contre 100 millions estimés initialement en novembre. Neuf personnes sont mises en examen pour association de malfaiteurs et blanchiment aggravé. Les fonds ont été blanchis via la crypto-monnaie Monero. L'enquête judiciaire est ouverte pour vol en bande organisée.",
+          "rationnel": "La question : le piratage du Crédit Mutuel Arkéa, avec un préjudice réévalué à 220 millions d'euros, va-t-il entraîner un durcissement des normes de cybersécurité bancaire en France d'ici 2028 ? L'issue est ouverte car le préjudice, plus du double de l'estimation initiale, révèle une vulnérabilité systémique. Les scénarios dépendent de la réaction des régulateurs (ACPR, Banque de France) et des investissements des banques. Pour un lecteur français, l'enjeu est la sécurité de ses dépôts et la confiance dans le système bancaire.",
+          "angle": null,
+          "a_verifier": "Montant exact du préjudice final, nombre de clients concernés, réaction de l'ACPR et de la Banque de France, calendrier des réformes.",
+          "mots_cles": [
+            "Crédit Mutuel Arkéa",
+            "piratage",
+            "220 millions d'euros",
+            "cybersécurité bancaire",
+            "Monero",
+            "ACPR",
+            "Banque de France"
+          ],
+          "scenarios": {
+            "favorable": "Les régulateurs imposent des normes de cybersécurité renforcées d'ici 2028, avec des audits obligatoires et des fonds de garantie. Les banques investissent massivement, réduisant les risques de fuite.",
+            "stable": "Les mesures actuelles sont jugées suffisantes après quelques ajustements. Le préjudice reste un cas isolé, sans réforme systémique.",
+            "degrade": "Aucune réforme majeure n'est adoptée. D'autres piratages similaires se produisent, érodant la confiance des clients et provoquant une fuite des dépôts vers les banques les plus sécurisées."
+          },
+          "echeance": null,
+          "sources": [
+            {
+              "titre": "Le Figaro — «Un braquage d’un genre nouveau» : le préjudice du piratage de Crédit Mutuel Arkéa estimé à 220 millions d’euros, plus du double de l’estimation initiale",
+              "url": "https://www.lefigaro.fr/societes/un-braquage-d-un-genre-nouveau-le-prejudice-du-piratage-de-credit-mutuel-arkea-estime-a-220-millions-d-euros-plus-du-double-de-l-estimation-initiale-20261220"
+            },
+            {
+              "titre": "France Info — Piratage du Crédit Mutuel Arkéa : le préjudice réévalué à 220 millions d'euros, neuf personnes mises en examen pour association de malfaiteurs et blanchiment aggravé",
+              "url": "https://www.franceinfo.fr/internet/securite-sur-internet/cyberattaques/piratage-du-credit-mutuel-arkea-neuf-personnes-mises-en-examen-pour-association-de-malfaiteurs-et-blanchiment-aggrave_8336640.html#xtor=RSS-3-[lestitres]"
+            },
+            {
+              "titre": "ZDNet France — Piratage au Crédit mutuel Arkéa, 220 millions d'euros volés sur cinq mois",
+              "url": "https://www.zdnet.fr/actualites/piratage-au-credit-mutuel-arkea-220-millions-deuros-voles-sur-cinq-mois-510588.htm#xtor=RSS-1"
+            },
+            {
+              "titre": "Channel NewsAsia (Singapour) — French prosecutors say €220 million estimate for Credit Mutuel Arkea cyber heist not final",
+              "url": "https://www.channelnewsasia.com/business/french-prosecutors-say-eur220-million-estimate-credit-mutuel-arkea-cyber-heist-not-final-6727856"
+            }
+          ],
+          "origine": "veille",
+          "note": "Origine : flux RSS du 2026-12-20 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 4 média(s) : Channel NewsAsia, France Info, Le Figaro, ZDNet France. Pays : FR, SG. Registre de veille : economie. Score de priorité 62/100 (rang 45). Titre d'origine : « «Un braquage d’un genre nouveau» : le préjudice du piratage de Crédit Mutuel Arkéa estimé à 220 millions d’euros, plus du double de l’estima ». Articles de départ : https://www.lefigaro.fr/societes/un-braquage-d-un-genre-nouveau-le-prejudice-du-piratage-de-credit-mutuel-arkea-estime-a-220-millions-d-euros-plus-du-double-de-l-estimation-initiale-20261220 | https://www.franceinfo.fr/internet/securite-sur-internet/cyberattaques/piratage-du-credit-mutuel-arkea-neuf-personnes-mises-en-examen-pour-association-de-malfaiteurs-et-blanchiment-aggrave_8336640.html#xtor=RSS-3-[lestitres] | https://www.zdnet.fr/actualites/piratage-au-credit-mutuel-arkea-220-millions-deuros-voles-sur-cinq-mois-510588.htm#xtor=RSS-1 | https://www.channelnewsasia.com/business/french-prosecutors-say-eur220-million-estimate-credit-mutuel-arkea-cyber-heist-not-final-6727856. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+          "donnees": null,
+          "ajoute_le": "2026-12-20",
+          "publie_le": null,
+          "edition": null,
+          "enrichi_le": null
         },
         {
           "type": "sujet",
