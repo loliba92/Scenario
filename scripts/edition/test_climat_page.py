@@ -47,11 +47,11 @@ class ClimatPageTest(unittest.TestCase):
         jour = [it(i, "Asie", "off" if i < 4 else "on") for i in range(6)] + [it(i, "Cinéma", "on", "culture-divertissement") for i in range(6)] \
             + [it(i, "Rare", "on") for i in range(3)]
         lignes = p.scores_par_theme({"genere_le": "2026-12-12", "jours": {"2026-12-12": jour}})
-        self.assertEqual([th for th, _, _ in lignes], ["Asie"])
-        self.assertEqual(lignes[0][1]["etiquette"], "Prudence")
+        self.assertEqual([l["theme"] for l in lignes], ["Asie"])
+        self.assertLess(lignes[0]["score"], 50)
         h = p.par_theme({"genere_le": "2026-12-12", "jours": {"2026-12-12": jour}})
         self.assertIn('href="dossiers/asie.html"', h)
-        self.assertIn("⛈️", h)
+        self.assertIn("cl-d-off", h)
 
     def test_sitemap_ajoute_puis_met_a_jour(self):
         base = "<urlset>\n</urlset>"
