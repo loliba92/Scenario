@@ -4,18 +4,22 @@
  "sources": {
   "configurees": 246,
   "en_panne": [
-   "ESPN"
+   "ESPN",
+   "Google News — France",
+   "Le Monde — musiques",
+   "Le Monde — énergies",
+   "NASA"
   ],
-  "articles_lus": 5087
+  "articles_lus": 5007
  },
  "prochains_sujets": [
   {
    "date": "2026-12-20",
    "jour": "dimanche",
    "section": "geopolitique",
-   "titre": "Israël va-t-il retirer ses troupes de Syrie après la mort de casques bleus ?",
+   "titre": "Trump menace de retirer les troupes américaines de Corée du Sud : Séoul va-t-elle céder ?",
    "origine": "flux",
-   "force": 77,
+   "force": 72,
    "repli": false
   },
   {
@@ -31,7 +35,7 @@
    "date": "2026-12-22",
    "jour": "mardi",
    "section": "geopolitique",
-   "titre": "Trump menace de retirer les troupes américaines de Corée du Sud : Séoul va-t-elle céder ?",
+   "titre": "Trump annonce une rencontre avec Kim Jong-un en 2027 : la Corée du Nord va-t-elle négocier ou durcir sa position ?",
    "origine": "flux",
    "force": 56,
    "repli": false
@@ -48,15 +52,6 @@
   {
    "date": "2026-12-24",
    "jour": "jeudi",
-   "section": "geopolitique",
-   "titre": "Trump annonce une rencontre avec Kim Jong-un en 2027 : la Corée du Nord va-t-elle négocier ou durcir sa position ?",
-   "origine": "flux",
-   "force": 40,
-   "repli": false
-  },
-  {
-   "date": "2026-12-25",
-   "jour": "vendredi",
    "section": "sport",
    "titre": "Jeux olympiques 2032 : quels sports le CIO va-t-il retirer ou ajouter au programme de Brisbane ?",
    "origine": "flux",
@@ -64,11 +59,20 @@
    "repli": false
   },
   {
-   "date": "2026-12-26",
-   "jour": "samedi",
+   "date": "2026-12-25",
+   "jour": "vendredi",
    "section": "actualite_francaise",
    "titre": "Marine Le Pen : après le rejet de sa QPC, sera-t-elle fixée sur son sort judiciaire avant le premier tour de la présidentielle ?",
    "origine": "ancien",
+   "force": 40,
+   "repli": false
+  },
+  {
+   "date": "2026-12-26",
+   "jour": "samedi",
+   "section": "sport",
+   "titre": "Rugby français : le salary cap fait-il vraiment ses preuves malgré les affaires du Stade toulousain ?",
+   "origine": "flux",
    "force": 40,
    "repli": false
   }
@@ -76,254 +80,155 @@
  "fusions_du_modele": [
   [
    "Luigi Mangione condamné à 35 ans de prison pour avoir planifié le meurtre d'un patron d'assurance",
-   "Luigi Mangione sentenced to 35 years in prison for killing health insurance CEO"
+   "Inside the Courtroom When Luigi Mangione Was Sentenced to 35 Years in Prison"
+  ],
+  [
+   "Le Népal réclame \"des comptes\" à Israël après la mort de quatre Casques bleus népalais en Syrie",
+   "Syria, Nepal push for independent UN probe of Israeli fire that killed four peacekeepers"
   ],
   [
    "Melania Trump demands apology from US lawmaker over Epstein comments",
    "Melania Trump réagit aux accusations d'un élu républicain dans l'affaire Epstein : \"Citez-moi un seul passage qui prouve vos allégations\""
   ],
   [
-   "Police officers injured as Israel anti-government protests turn violent",
-   "Watch: Stone-pelting, bonfires, chaos as thousands protest Eisenkot govt in Israel"
+   "Netanyahu urges toppling of new Israeli government amid violent protests",
+   "Thousands Protest Against Israel's New Government, Block Highway, Light Fires"
   ],
   [
-   "China Cancels ‘Dune: Part Three’ Screenings After Dalai Lama Refrence",
-   "“Dune. Troisième Partie” : un costume inspiré du dalaï-lama et des avant-premières annulées en Chine"
-  ],
-  [
-   "Cuban President vows ‘hell on Earth’ if attacked, after Trump comments",
-   "Three people survive strike on drug boat in Pacific, US military says"
-  ],
-  [
-   "Le Népal réclame \"des comptes\" à Israël après la mort de quatre Casques bleus népalais en Syrie",
-   "Syria, Nepal push for independent UN probe of Israeli fire that killed 4 peacekeepers",
-   "Syria, Nepal push for independent UN probe of Israeli fire that killed four peacekeepers"
-  ],
-  [
-   "US soldier who bet over $400k on Maduro's capture found guilty of wire fraud",
-   "États-Unis: un militaire du commando ayant capturé Maduro reconnu coupable d'avoir parié sur sa chute"
-  ],
-  [
-   "Le Congrès américain lève le veto de Donald Trump sur une loi concernant l'affaire Epstein",
-   "Defying Trump, Republican Congress quickly overrides his Epstein veto"
-  ],
-  [
-   "TikTok : la presse européenne réagit à l'amende record infligée par la Commission européenne",
-   "L'UE inflige une amende de deux milliards à TikTok pour avoir nui au bien-être de ses utilisateurs"
-  ],
-  [
-   "Budgets 2027 : les deux textes définitivement adoptés après le rejet des quatre motions de censure",
-   "Crédibilité du budget 2027 : le Haut Conseil des finances publiques distribue un bon point et des réserves"
-  ],
-  [
-   "France: Hundreds arrested in cost-of-living protests before Christmas",
-   "France Deploys 70,000 Police Amid New Renewed Protests Over Cost Of Living",
-   "Mobilisation du 19 décembre en France: une journée de manifestations moins suivie face à un important dispositif policier"
-  ],
-  [
-   "Romania’s president blames Russia for drone strikes on ships in the Black Sea",
+   "Guerre en Ukraine : Trois cargos visés par des drones en mer Noire, Bucarest accuse la Russie",
    "La Roumanie accuse la Russie d'avoir attaqué des navires marchands en mer Noire, l'UE condamne"
+  ],
+  [
+   "US V-P Vance jeered during speech at conservative conference",
+   "Vance calls out hecklers as he's booed at conservative conference"
+  ],
+  [
+   "États-Unis: un militaire du commando ayant capturé Maduro reconnu coupable d'avoir parié sur sa chute",
+   "U.S. soldier convicted of wire fraud over Polymarket bets on Maduro’s ouster"
   ],
   [
    "Le Sénat philippin destitue et rend inéligible la vice-présidente Sara Duterte",
    "Sara Duterte Impeached, Barred From Running in the Philippines’ 2028 Election"
   ],
   [
+   "TikTok : la presse européenne réagit à l'amende record infligée par la Commission européenne",
+   "L'UE inflige une amende de deux milliards à TikTok pour avoir nui au bien-être de ses utilisateurs"
+  ],
+  [
    "Mobilisation du 19 décembre : Quelques tensions mais pas d’incidents du niveau du 17 octobre",
-   "Mobilisation du 19 décembre: 73.000 personnes ont manifesté dans toute la France, selon le ministère de l’Intérieur"
+   "Manifestation à Paris: la justice confirme le «rassemblement statique», les organisateurs le refusent"
+  ],
+  [
+   "Budgets 2027 : les deux textes définitivement adoptés après le rejet des quatre motions de censure",
+   "Crédibilité du budget 2027 : le Haut Conseil des finances publiques distribue un bon point et des réserves"
+  ],
+  [
+   "Les renseignements américains attribuent à la Russie les explosions dans une usine d’armement en Serbie, qui ont fait 16 morts et 1700 blessés",
+   "The Costs of Lutnick’s Blame-Game Defense"
   ]
  ],
  "candidats": [
   {
-   "id": "mobilisation-du-19-decembre-73-000-manifestants-en-france-se",
+   "id": "les-renseignements-americains-attribuent-a-la-russie-les-exp",
    "rang": 1,
-   "titre_brut": "Mobilisation du 19 décembre : 73 000 manifestants en France selon la police, 100 000 selon un syndicat étudiant",
-   "score": {
-    "couverture": 40.0,
-    "diversite": 5.0,
-    "profondeur": 20,
-    "fraicheur": 15,
-    "nouveaute": 15,
-    "total": 95.0
-   },
-   "theme": null,
-   "saturation_theme": {
-    "theme": null,
-    "editions_14j": 0
-   },
-   "registres_probables": [
-    "culture"
-   ],
-   "medias": [
-    "20 Minutes",
-    "BFM TV",
-    "Euronews",
-    "France 24",
-    "France Culture",
-    "France Info",
-    "Libération"
-   ],
-   "pays": [
-    "EU",
-    "FR"
-   ],
-   "familles": [
-    "actu",
-    "fond"
-   ],
-   "date_la_plus_recente": "2026-12-20T01:35:37+00:00",
-   "articles": [
-    {
-     "source": "France 24",
-     "titre": "Mobilisation du 19 décembre : quelles menaces redoutent les autorités ?",
-     "lien": "https://www.france24.com/fr/vid%C3%A9o/20261219-mobilisation-du-19-d%C3%A9cembre-quelles-menaces-redoutent-les-autorit%C3%A9s",
-     "resume": "Alors que près de 1 500 actions sont annoncées en France, plusieurs centres-villes ont été barricadés et certaines communes sont particulièrement surveillées selon les préfectures. Les autorités redoutent notamment des d",
-     "image": "https://s.france24.com/media/display/d1e6b91c-fbaa-11f1-9465-c96e65c7c051/w:1024/p:16x9/FR-20261219-133136-133909-CS.jpg"
-    },
-    {
-     "source": "20 Minutes",
-     "titre": "Mobilisation du 19 décembre : Quelques tensions mais pas d’incidents du niveau du 17 octobre",
-     "lien": "https://www.20minutes.fr/societe/4271140-20261220-mobilisation-19-decembre-quelques-tensions-incidents-niveau-17-octobre?at_medium=display&at_campaign=149",
-     "resume": "La mobilisation est dans la fourchette basse des précédents samedis de contestation. Pour éviter les débordements, le gouvernement avait mis le paquet sur la sécurité",
-     "image": "https://img.20mn.fr/VGEdIzuIQR2nvzLBBIBGYyk/1200x768_credit-obligatoire-photo-de-lab-mo-lnp-shutterstock-17539427n-paris-francia-un-manifestant-menace-de-bruler-le-drapeau-tricolore-francais-la-police-francaise-a-de-nouveau-boucle-paris-alors-que-des-milliers-de-manifestants-se-sont-rassembles-sur-le-cours-de-vincennes-dans-le-12e-arrondissement-de-paris-pour-protester-contre-la-crise-du-cout-de-la-vie-il-s-agissait-de-la-derniere-d-une-serie-de-manifestations-qui-ont-provoque-des-emeutes-le-17-octobre-manifestations-a-paris-le-19-decembre-au-cours-de-vincennes-a-londres-au-royaume-uni-le-19-decembre-2026-shutterstock-editorial-paris-protests-on-19-december-17539427n-2612200002"
-    },
-    {
-     "source": "France Culture",
-     "titre": "Les autorités déploient un dispositif de sécurité \"massif\" pour la mobilisation du 19 décembre",
-     "lien": "https://www.radiofrance.fr/franceculture/podcasts/journal-de-12h30/journal-de-12h30-du-samedi-19-decembre-2026-6843510",
-     "resume": "Nouveau 17 octobre, ou dernier week-end dans le calme avant Noël ? L'appel à la manifestation ce samedi inquiète les autorités, qui déploient un dispositif de sécurité conséquent pour l'Acte X de la mobilisation contre l",
-     "image": "https://www.radiofrance.fr/pikapi/images/6c6017d4-db9a-4a22-905f-800009490b98/720x405?webp=false"
-    }
-   ],
-   "dossier": {
-    "note_enjeu": 1,
-    "motif_ecart": "Événement ponctuel (manifestation du jour) sans mécanisme de fond ni issue ouverte à trancher en trois scénarios chiffrables.",
-    "doublon_de": null,
-    "importance": 3,
-    "a_verifier": "",
-    "accroche": "",
-    "question": "",
-    "mots_cles": [],
-    "rationnel": "",
-    "retenu": false,
-    "scenarios": {
-     "favorable": "",
-     "stable": "",
-     "degrade": ""
-    },
-    "registre": "france",
-    "horizon": "",
-    "contexte": ""
-   },
-   "decision": "écarté",
-   "motif": "porte 6 : section « Actu. française » déjà approvisionnée (18 sujets en attente)",
-   "domaine": "france"
-  },
-  {
-   "id": "le-congres-americain-leve-le-veto-de-donald-trump-sur-une-lo",
-   "rang": 2,
-   "titre_brut": "Le Congrès américain lève le veto de Donald Trump sur une loi concernant l'affaire Epstein",
+   "titre_brut": "Les renseignements américains attribuent à la Russie les explosions dans une usine d’armement en Serbie, qui ont fait 16 morts et 1700 blessés",
    "score": {
     "couverture": 40.0,
     "diversite": 10.0,
     "profondeur": 20,
-    "fraicheur": 10,
-    "nouveaute": 15,
-    "total": 95.0
+    "fraicheur": 15,
+    "nouveaute": 8,
+    "total": 93.0
    },
-   "theme": "etats-unis",
+   "theme": "russie-ukraine",
    "saturation_theme": {
-    "theme": "etats-unis",
-    "editions_14j": 0
+    "theme": "russie-ukraine",
+    "editions_14j": 1
    },
    "registres_probables": [
     "geopolitique",
     "economie"
    ],
    "medias": [
-    "Axios",
-    "Daily Maverick",
-    "Euronews",
-    "Eurotopics",
-    "Japan Times",
-    "L'Express",
+    "BFM TV",
+    "Foreign Policy",
+    "La Libre",
+    "Le Figaro",
     "Le Monde",
-    "Libération",
+    "New York Times",
     "RTS",
-    "The Globe and Mail"
+    "Straits Times"
    ],
    "pays": [
-    "CA",
+    "BE",
     "CH",
-    "EU",
     "FR",
-    "JP",
-    "US",
-    "ZA"
+    "SG",
+    "US"
    ],
    "familles": [
     "actu",
     "fond"
    ],
-   "date_la_plus_recente": "2026-12-19T11:38:00+09:00",
+   "date_la_plus_recente": "2026-12-20T05:45:11+00:00",
    "articles": [
     {
-     "source": "Le Monde — Amériques",
-     "titre": "Affaire Epstein : le Congrès inflige une humiliation à Donald Trump en surmontant son veto et en imposant plus de transparence",
-     "lien": "https://www.lemonde.fr/international/article/2026/12/18/affaire-epstein-le-congres-inflige-une-humiliation-a-donald-trump-en-surmontant-son-veto-et-impose-plus-de-transparence_6822758_3210.html",
-     "resume": "Alors que la future majorité démocrate promet de redoubler d’efforts dans ce dossier, le Sénat et la Chambre, par deux votes bipartisans quasi unanimes, ont donné force de loi à un texte visant à surmonter les entraves p",
-     "image": "https://img.lemde.fr/2026/12/17/884/0/7879/3939/644/322/60/0/a1b37b1_ftp-1-iwfy1a5gpvur-afp-e2uq7wh.jpg"
+     "source": "Le Monde — international",
+     "titre": "Les renseignements américains attribuent aux services secrets russes les explosions meurtrières dans une usine serbe, selon le « New York Times »",
+     "lien": "https://www.lemonde.fr/international/article/2026/12/19/les-renseignements-americains-attribuent-aux-services-secrets-russes-les-explosions-meurtrieres-dans-une-usine-serbe-selon-le-new-york-times_6823446_3210.html",
+     "resume": "Le président serbe par intérim, Aleksandar Cupic, a annoncé, samedi, à l’issue d’une réunion des plus hauts responsables gouvernementaux et des services de sécurité du pays, que Belgrade allait solliciter une assistance ",
+     "image": "https://img.lemde.fr/2026/12/18/500/0/6000/3000/644/322/60/0/2ea334f_ftp-1-mopl4mlogyau-2026-12-18t174240z-1413529956-rc2l7pabi46g-rtrmadp-3-serbia-blast.JPG"
     },
     {
-     "source": "Libération — international",
-     "titre": "Affaire Epstein : le Congrès américain contourne le veto de Trump et lui inflige un camouflet cinglant",
-     "lien": "https://www.liberation.fr/international/amerique/affaire-epstein-donald-trump-bloque-in-extremis-une-loi-pour-plus-de-transparence-20261217_VJN5XAKQMRAV3IWCD2XGUUPXWA/",
-     "resume": "Donald Trump avait mis son veto mercredi 16 décembre à un texte adopté par les députés en décembre qui appelait à rendre publics des documents liés au scandale visant le pédocriminel mort en 2019 et son réseau. Le Congrè"
+     "source": "Le Monde — Europe",
+     "titre": "Les renseignements américains attribuent aux services secrets russes les explosions meurtrières dans une usine serbe, selon le « New York Times »",
+     "lien": "https://www.lemonde.fr/international/article/2026/12/19/les-renseignements-americains-attribuent-aux-services-secrets-russes-les-explosions-meurtrieres-dans-une-usine-serbe-selon-le-new-york-times_6823446_3210.html",
+     "resume": "Le président serbe par intérim, Aleksandar Cupic, a annoncé, samedi, à l’issue d’une réunion des plus hauts responsables gouvernementaux et des services de sécurité du pays, que Belgrade allait solliciter une assistance ",
+     "image": "https://img.lemde.fr/2026/12/18/500/0/6000/3000/644/322/60/0/2ea334f_ftp-1-mopl4mlogyau-2026-12-18t174240z-1413529956-rc2l7pabi46g-rtrmadp-3-serbia-blast.JPG"
     },
     {
-     "source": "L'Express",
-     "titre": "Affaire Epstein : le Congrès inflige un camouflet à Donald Trump en surmontant son veto",
-     "lien": "https://www.lexpress.fr/monde/amerique/affaire-epstein-trump-met-son-veto-a-un-texte-exigeant-la-publication-de-documents-lies-a-epstein-55L4ENF7EFFYJFZXC566IJYUGY/",
-     "resume": "",
-     "image": "https://www.lexpress.fr/resizer/v2/VGMT2CKT6VENVAZK3DRW43AYOY.JPG?auth=6e7c70aeee3c0b716dbc429eca664741cb52168d01bd24377639c40f6ef012a2&smart=true&width=5798&height=3865"
+     "source": "Le Figaro — à la une",
+     "titre": "Les renseignements américains attribuent à la Russie les explosions dans une usine d’armement en Serbie, qui ont fait 16 morts et 1700 blessés",
+     "lien": "https://www.lefigaro.fr/international/les-renseignements-americains-attribuent-a-la-russie-les-explosions-dans-une-usine-d-armement-en-serbie-qui-ont-fait-16-morts-et-1700-blesses-20261219",
+     "resume": "Cette attribution intervient une semaine avant l’élection d’un nouveau président en Serbie."
     }
    ],
    "dossier": {
-    "mots_cles": [
-     "Epstein",
-     "Congrès américain",
-     "veto Trump",
-     "documents secrets",
-     "transparence",
-     "pédocriminalité",
-     "États-Unis"
-    ],
-    "accroche": "Affaire Epstein : le Congrès américain va-t-il publier tous les documents secrets ?",
-    "motif_ecart": "",
-    "rationnel": "La question : Le Congrès américain parviendra-t-il à rendre publics l'intégralité des documents liés à l'affaire Epstein d'ici la présidentielle de 2028, malgré les obstacles juridiques et les pressions politiques ? L'issue est ouverte car la loi votée par-dessus le veto de Trump impose une transparence accrue, mais les services de renseignement et certaines personnalités politiques pourraient tenter de limiter la divulgation. Le scénario favorable verrait une publication massive, le stable une publication partielle et progressive, le dégradé un blocage juridique ou une rétention des documents les plus sensibles. Pour un lecteur français, l'affaire Epstein implique des réseaux internationaux et pourrait révéler des complicités en Europe.",
-    "scenarios": {
-     "favorable": "D'ici 2028, la majorité des documents est publiée, révélant des complicités de haut niveau et provoquant des enquêtes pénales aux États-Unis et à l'étranger.",
-     "stable": "Une partie des documents est publiée progressivement, mais les plus sensibles restent classifiés, sans bouleversement politique majeur.",
-     "degrade": "Des recours juridiques ou des pressions de l'exécutif bloquent la publication, limitant la transparence et maintenant le statu quo."
-    },
-    "horizon": "moyen",
-    "a_verifier": "Vérifier le calendrier exact de mise en œuvre de la loi, les recours annoncés, et la position de la future administration démocrate.",
-    "registre": "geopolitique",
-    "importance": 4,
     "note_enjeu": 4,
+    "motif_ecart": "",
     "doublon_de": null,
+    "importance": 4,
+    "a_verifier": "Confirmer la date exacte de l'explosion (13 décembre ?), le nombre de morts et blessés, la source du New York Times, la réaction officielle serbe, et le calendrier électoral.",
+    "accroche": "Explosion en Serbie : la Russie a-t-elle saboté une usine d'armement ?",
+    "question": "L'attribution par les renseignements américains des explosions meurtrières dans une usine serbe aux services secrets russes va-t-elle modifier l'équilibre régional et l'élection présidentielle serbe dans la semaine à venir ?",
+    "mots_cles": [
+     "Serbie",
+     "explosion usine armement",
+     "renseignements américains",
+     "Russie",
+     "Aleksandar Cupic",
+     "élection présidentielle Serbie 2026",
+     "sabotage"
+    ],
+    "rationnel": "La question : L'attribution par les renseignements américains des explosions meurtrières dans une usine serbe aux services secrets russes va-t-elle modifier l'équilibre régional et l'élection présidentielle serbe dans la semaine à venir ? L'issue est ouverte car la Serbie, candidate à l'UE mais proche de la Russie, doit choisir entre une enquête internationale et un apaisement avec Moscou, tandis que l'élection présidentielle du 27 décembre 2026 peut basculer selon la réaction du président par intérim Aleksandar Cupic. L'enjeu pour un lecteur français est la stabilité des Balkans et la crédibilité de l'UE face à une ingérence russe présumée.",
     "retenu": true,
-    "contexte": "Le 18 décembre 2026, le Congrès américain a surmonté le veto de Donald Trump sur une loi exigeant la transparence dans l'affaire Jeffrey Epstein, par des votes bipartisans quasi unanimes au Sénat et à la Chambre. Trump avait mis son veto le 16 décembre à un texte adopté en décembre appelant à rendre publics des documents liés au scandale. La future majorité démocrate promet de redoubler d'efforts dans ce dossier.",
-    "question": "Le Congrès américain parviendra-t-il à rendre publics l'intégralité des documents liés à l'affaire Epstein d'ici la présidentielle de 2028, malgré les obstacles juridiques et les pressions politiques ?"
+    "scenarios": {
+     "favorable": "La Serbie ouvre une enquête internationale, l'UE soutient fermement Belgrade, et le candidat pro-européen remporte l'élection, isolant la Russie dans les Balkans.",
+     "stable": "La Serbie condamne verbalement mais ne rompt pas avec Moscou, l'élection se déroule sans changement majeur, et les tensions restent contenues.",
+     "degrade": "Belgrade rejette les accusations américaines, l'élection est remportée par un candidat pro-russe, et la région des Balkans entre dans une nouvelle phase d'instabilité."
+    },
+    "registre": "geopolitique",
+    "horizon": "court",
+    "contexte": "Le 13 décembre 2026, une explosion dans une usine d'armement en Serbie a fait 16 morts et 1700 blessés. Le 20 décembre, le New York Times révèle que les renseignements américains attribuent l'attaque aux services secrets russes. Le président serbe par intérim Aleksandar Cupic annonce que Belgrade va solliciter une enquête internationale. L'élection présidentielle serbe est prévue une semaine plus tard, le 27 décembre 2026."
    },
    "decision": "écarté",
-   "motif": "porte 4 : même article de départ que « Le veto de Trump sur les fichiers Epstein peut-il être contourné par le Congrès ? »",
+   "motif": "porte 4 : doublon de « Explosion meurtrière en Serbie : l'enquête peut-elle révéler un sabotage et changer la don »",
    "domaine": "geopolitique"
   },
   {
-   "id": "dune-troisieme-partie-un-costume-inspire-du-dala-lama-et-des",
-   "rang": 3,
-   "titre_brut": "“Dune. Troisième Partie” : un costume inspiré du dalaï-lama et des avant-premières annulées en Chine",
+   "id": "china-cancels-dune-part-three-screenings-after-dalai-lama-re",
+   "rang": 2,
+   "titre_brut": "China Cancels ‘Dune: Part Three’ Screenings After Dalai Lama Refrence",
    "score": {
     "couverture": 40.0,
     "diversite": 10.0,
@@ -339,30 +244,20 @@
    },
    "registres_probables": [
     "geopolitique",
-    "culture",
-    "economie"
+    "economie",
+    "culture"
    ],
    "medias": [
-    "20 Minutes",
-    "Courrier international",
-    "Deutsche Welle",
     "Financial Times",
     "Japan Times",
-    "Le Devoir",
-    "Le Monde",
     "Liens en vrac de Sebsauvage",
-    "New York Times",
-    "RFI",
     "RTE",
-    "Radio-Canada",
     "Rolling Stone",
     "The Globe and Mail",
-    "The Guardian",
-    "Télérama"
+    "The Guardian"
    ],
    "pays": [
     "CA",
-    "DE",
     "FR",
     "GB",
     "IE",
@@ -398,32 +293,32 @@
     }
    ],
    "dossier": {
-    "note_enjeu": 1,
-    "motif_ecart": "Polémique ponctuelle autour d'une sortie de film, sans mécanisme de fond ni issue ouverte à long terme.",
-    "doublon_de": null,
-    "importance": 2,
-    "a_verifier": "",
+    "horizon": "",
     "accroche": "",
-    "question": "",
-    "mots_cles": [],
-    "rationnel": "",
-    "retenu": false,
+    "registre": "geopolitique",
+    "contexte": "",
+    "motif_ecart": "Événement ponctuel (annulation d'avant-premières) sans mécanisme de fond ni issue ouverte à trois scénarios chiffrables.",
     "scenarios": {
      "favorable": "",
      "stable": "",
      "degrade": ""
     },
-    "registre": "culture",
-    "horizon": "",
-    "contexte": ""
+    "a_verifier": "",
+    "importance": 2,
+    "note_enjeu": 1,
+    "question": "",
+    "mots_cles": [],
+    "rationnel": "",
+    "doublon_de": null,
+    "retenu": false
    },
    "decision": "écarté",
-   "motif": "porte 2 : Polémique ponctuelle autour d'une sortie de film, sans mécanisme de fond ni issue ouverte à long terme.",
-   "domaine": "culture"
+   "motif": "porte 6 : section « Géopolitique » déjà approvisionnée (74 sujets en attente)",
+   "domaine": "geopolitique"
   },
   {
    "id": "le-nepal-reclame-des-comptes-a-israel-apres-la-mort-de-quatr",
-   "rang": 4,
+   "rang": 3,
    "titre_brut": "Le Népal réclame \"des comptes\" à Israël après la mort de quatre Casques bleus népalais en Syrie",
    "score": {
     "couverture": 40.0,
@@ -442,7 +337,6 @@
     "geopolitique"
    ],
    "medias": [
-    "BBC",
     "Dawn",
     "France 24",
     "France Info",
@@ -455,7 +349,6 @@
    ],
    "pays": [
     "FR",
-    "GB",
     "IL",
     "IN",
     "INT",
@@ -512,12 +405,12 @@
     "contexte": ""
    },
    "decision": "écarté",
-   "motif": "porte 6 : section « Géopolitique » déjà approvisionnée (75 sujets en attente)",
+   "motif": "porte 6 : section « Géopolitique » déjà approvisionnée (74 sujets en attente)",
    "domaine": "geopolitique"
   },
   {
    "id": "le-senat-philippin-destitue-et-rend-ineligible-la-vice-presi",
-   "rang": 5,
+   "rang": 4,
    "titre_brut": "Le Sénat philippin destitue et rend inéligible la vice-présidente Sara Duterte",
    "score": {
     "couverture": 40.0,
@@ -610,7 +503,7 @@
   },
   {
    "id": "l-ue-inflige-une-amende-de-deux-milliards-a-tiktok-pour-avoi",
-   "rang": 6,
+   "rang": 5,
    "titre_brut": "L'UE inflige une amende de deux milliards à TikTok pour avoir nui au bien-être de ses utilisateurs",
    "score": {
     "couverture": 40.0,
@@ -708,8 +601,184 @@
    "domaine": "economie"
   },
   {
-   "id": "c-te-d-ivoire-un-nouveau-dispositif-electoral-presente-en-co",
+   "id": "a-paris-des-manifestants-de-us-par-le-seul-rassemblement-sta",
+   "rang": 6,
+   "titre_brut": "À Paris, des manifestants déçus par le seul rassemblement statique autorisé pour le 19 décembre",
+   "score": {
+    "couverture": 33.3,
+    "diversite": 2.5,
+    "profondeur": 20,
+    "fraicheur": 15,
+    "nouveaute": 15,
+    "total": 85.8
+   },
+   "theme": null,
+   "saturation_theme": {
+    "theme": null,
+    "editions_14j": 0
+   },
+   "registres_probables": [
+    "culture",
+    "economie",
+    "france"
+   ],
+   "medias": [
+    "20 Minutes",
+    "France 24",
+    "France Culture",
+    "Libération",
+    "Mediapart"
+   ],
+   "pays": [
+    "FR"
+   ],
+   "familles": [
+    "actu",
+    "fond"
+   ],
+   "date_la_plus_recente": "2026-12-20T01:35:37+00:00",
+   "articles": [
+    {
+     "source": "France 24",
+     "titre": "Mobilisation du 19 décembre : quelles menaces redoutent les autorités ?",
+     "lien": "https://www.france24.com/fr/vid%C3%A9o/20261219-mobilisation-du-19-d%C3%A9cembre-quelles-menaces-redoutent-les-autorit%C3%A9s",
+     "resume": "Alors que près de 1 500 actions sont annoncées en France, plusieurs centres-villes ont été barricadés et certaines communes sont particulièrement surveillées selon les préfectures. Les autorités redoutent notamment des d",
+     "image": "https://s.france24.com/media/display/d1e6b91c-fbaa-11f1-9465-c96e65c7c051/w:1024/p:16x9/FR-20261219-133136-133909-CS.jpg"
+    },
+    {
+     "source": "20 Minutes",
+     "titre": "Mobilisation du 19 décembre : Quelques tensions mais pas d’incidents du niveau du 17 octobre",
+     "lien": "https://www.20minutes.fr/societe/4271140-20261220-mobilisation-19-decembre-quelques-tensions-incidents-niveau-17-octobre?at_medium=display&at_campaign=149",
+     "resume": "La mobilisation est dans la fourchette basse des précédents samedis de contestation. Pour éviter les débordements, le gouvernement avait mis le paquet sur la sécurité",
+     "image": "https://img.20mn.fr/VGEdIzuIQR2nvzLBBIBGYyk/1200x768_credit-obligatoire-photo-de-lab-mo-lnp-shutterstock-17539427n-paris-francia-un-manifestant-menace-de-bruler-le-drapeau-tricolore-francais-la-police-francaise-a-de-nouveau-boucle-paris-alors-que-des-milliers-de-manifestants-se-sont-rassembles-sur-le-cours-de-vincennes-dans-le-12e-arrondissement-de-paris-pour-protester-contre-la-crise-du-cout-de-la-vie-il-s-agissait-de-la-derniere-d-une-serie-de-manifestations-qui-ont-provoque-des-emeutes-le-17-octobre-manifestations-a-paris-le-19-decembre-au-cours-de-vincennes-a-londres-au-royaume-uni-le-19-decembre-2026-shutterstock-editorial-paris-protests-on-19-december-17539427n-2612200002"
+    },
+    {
+     "source": "France Culture",
+     "titre": "Les autorités déploient un dispositif de sécurité \"massif\" pour la mobilisation du 19 décembre",
+     "lien": "https://www.radiofrance.fr/franceculture/podcasts/journal-de-12h30/journal-de-12h30-du-samedi-19-decembre-2026-6843510",
+     "resume": "Nouveau 17 octobre, ou dernier week-end dans le calme avant Noël ? L'appel à la manifestation ce samedi inquiète les autorités, qui déploient un dispositif de sécurité conséquent pour l'Acte X de la mobilisation contre l",
+     "image": "https://www.radiofrance.fr/pikapi/images/6c6017d4-db9a-4a22-905f-800009490b98/720x405?webp=false"
+    }
+   ],
+   "dossier": {
+    "horizon": "",
+    "accroche": "",
+    "registre": "france",
+    "contexte": "",
+    "motif_ecart": "Fait divers local (mobilisation du 19 décembre) sans mécanisme de fond ni issue ouverte à trois scénarios.",
+    "scenarios": {
+     "favorable": "",
+     "stable": "",
+     "degrade": ""
+    },
+    "a_verifier": "",
+    "importance": 2,
+    "note_enjeu": 1,
+    "question": "",
+    "mots_cles": [],
+    "rationnel": "",
+    "doublon_de": null,
+    "retenu": false
+   },
+   "decision": "écarté",
+   "motif": "porte 6 : section « Actu. française » déjà approvisionnée (18 sujets en attente)",
+   "domaine": "france"
+  },
+  {
+   "id": "le-congres-americain-leve-le-veto-de-donald-trump-sur-une-lo",
    "rang": 7,
+   "titre_brut": "Le Congrès américain lève le veto de Donald Trump sur une loi concernant l'affaire Epstein",
+   "score": {
+    "couverture": 33.3,
+    "diversite": 7.5,
+    "profondeur": 20,
+    "fraicheur": 10,
+    "nouveaute": 15,
+    "total": 85.8
+   },
+   "theme": "etats-unis",
+   "saturation_theme": {
+    "theme": "etats-unis",
+    "editions_14j": 0
+   },
+   "registres_probables": [
+    "geopolitique",
+    "economie"
+   ],
+   "medias": [
+    "Eurotopics",
+    "L'Express",
+    "Le Monde",
+    "Libération",
+    "RTS"
+   ],
+   "pays": [
+    "CH",
+    "EU",
+    "FR"
+   ],
+   "familles": [
+    "actu",
+    "fond"
+   ],
+   "date_la_plus_recente": "2026-12-18T12:22:38+01:00",
+   "articles": [
+    {
+     "source": "Le Monde — Amériques",
+     "titre": "Affaire Epstein : le Congrès inflige une humiliation à Donald Trump en surmontant son veto et en imposant plus de transparence",
+     "lien": "https://www.lemonde.fr/international/article/2026/12/18/affaire-epstein-le-congres-inflige-une-humiliation-a-donald-trump-en-surmontant-son-veto-et-impose-plus-de-transparence_6822758_3210.html",
+     "resume": "Alors que la future majorité démocrate promet de redoubler d’efforts dans ce dossier, le Sénat et la Chambre, par deux votes bipartisans quasi unanimes, ont donné force de loi à un texte visant à surmonter les entraves p",
+     "image": "https://img.lemde.fr/2026/12/17/884/0/7879/3939/644/322/60/0/a1b37b1_ftp-1-iwfy1a5gpvur-afp-e2uq7wh.jpg"
+    },
+    {
+     "source": "Libération — international",
+     "titre": "Affaire Epstein : le Congrès américain contourne le veto de Trump et lui inflige un camouflet cinglant",
+     "lien": "https://www.liberation.fr/international/amerique/affaire-epstein-donald-trump-bloque-in-extremis-une-loi-pour-plus-de-transparence-20261217_VJN5XAKQMRAV3IWCD2XGUUPXWA/",
+     "resume": "Donald Trump avait mis son veto mercredi 16 décembre à un texte adopté par les députés en décembre qui appelait à rendre publics des documents liés au scandale visant le pédocriminel mort en 2019 et son réseau. Le Congrè"
+    },
+    {
+     "source": "L'Express",
+     "titre": "Affaire Epstein : le Congrès inflige un camouflet à Donald Trump en surmontant son veto",
+     "lien": "https://www.lexpress.fr/monde/amerique/affaire-epstein-trump-met-son-veto-a-un-texte-exigeant-la-publication-de-documents-lies-a-epstein-55L4ENF7EFFYJFZXC566IJYUGY/",
+     "resume": "",
+     "image": "https://www.lexpress.fr/resizer/v2/VGMT2CKT6VENVAZK3DRW43AYOY.JPG?auth=6e7c70aeee3c0b716dbc429eca664741cb52168d01bd24377639c40f6ef012a2&smart=true&width=5798&height=3865"
+    }
+   ],
+   "dossier": {
+    "mots_cles": [
+     "Epstein",
+     "Congrès américain",
+     "veto Trump",
+     "documents secrets",
+     "transparence",
+     "pédocriminalité",
+     "États-Unis"
+    ],
+    "accroche": "Affaire Epstein : le Congrès américain va-t-il publier tous les documents secrets ?",
+    "motif_ecart": "",
+    "rationnel": "La question : Le Congrès américain parviendra-t-il à rendre publics l'intégralité des documents liés à l'affaire Epstein d'ici la présidentielle de 2028, malgré les obstacles juridiques et les pressions politiques ? L'issue est ouverte car la loi votée par-dessus le veto de Trump impose une transparence accrue, mais les services de renseignement et certaines personnalités politiques pourraient tenter de limiter la divulgation. Le scénario favorable verrait une publication massive, le stable une publication partielle et progressive, le dégradé un blocage juridique ou une rétention des documents les plus sensibles. Pour un lecteur français, l'affaire Epstein implique des réseaux internationaux et pourrait révéler des complicités en Europe.",
+    "scenarios": {
+     "favorable": "D'ici 2028, la majorité des documents est publiée, révélant des complicités de haut niveau et provoquant des enquêtes pénales aux États-Unis et à l'étranger.",
+     "stable": "Une partie des documents est publiée progressivement, mais les plus sensibles restent classifiés, sans bouleversement politique majeur.",
+     "degrade": "Des recours juridiques ou des pressions de l'exécutif bloquent la publication, limitant la transparence et maintenant le statu quo."
+    },
+    "horizon": "moyen",
+    "a_verifier": "Vérifier le calendrier exact de mise en œuvre de la loi, les recours annoncés, et la position de la future administration démocrate.",
+    "registre": "geopolitique",
+    "importance": 4,
+    "note_enjeu": 4,
+    "doublon_de": null,
+    "retenu": true,
+    "contexte": "Le 18 décembre 2026, le Congrès américain a surmonté le veto de Donald Trump sur une loi exigeant la transparence dans l'affaire Jeffrey Epstein, par des votes bipartisans quasi unanimes au Sénat et à la Chambre. Trump avait mis son veto le 16 décembre à un texte adopté en décembre appelant à rendre publics des documents liés au scandale. La future majorité démocrate promet de redoubler d'efforts dans ce dossier.",
+    "question": "Le Congrès américain parviendra-t-il à rendre publics l'intégralité des documents liés à l'affaire Epstein d'ici la présidentielle de 2028, malgré les obstacles juridiques et les pressions politiques ?"
+   },
+   "decision": "écarté",
+   "motif": "porte 4 : même article de départ que « Le veto de Trump sur les fichiers Epstein peut-il être contourné par le Congrès ? »",
+   "domaine": "geopolitique"
+  },
+  {
+   "id": "c-te-d-ivoire-un-nouveau-dispositif-electoral-presente-en-co",
+   "rang": 8,
    "titre_brut": "Côte d'Ivoire : un nouveau dispositif électoral présenté en Conseil des ministres",
    "score": {
     "couverture": 40.0,
@@ -791,13 +860,13 @@
     "doublon_de": null
    },
    "decision": "écarté",
-   "motif": "porte 6 : section « Géopolitique » déjà approvisionnée (75 sujets en attente)",
+   "motif": "porte 6 : section « Géopolitique » déjà approvisionnée (74 sujets en attente)",
    "domaine": "geopolitique"
   },
   {
-   "id": "cuban-president-vows-hell-on-earth-if-attacked-after-trump-c",
-   "rang": 8,
-   "titre_brut": "Cuban President vows ‘hell on Earth’ if attacked, after Trump comments",
+   "id": "vance-calls-out-hecklers-as-he-s-booed-at-conservative-confe",
+   "rang": 9,
+   "titre_brut": "Vance calls out hecklers as he's booed at conservative conference",
    "score": {
     "couverture": 40.0,
     "diversite": 10.0,
@@ -806,9 +875,9 @@
     "nouveaute": 15,
     "total": 80.0
    },
-   "theme": "etats-unis",
+   "theme": null,
    "saturation_theme": {
-    "theme": "etats-unis",
+    "theme": null,
     "editions_14j": 0
    },
    "registres_probables": [
@@ -816,18 +885,18 @@
    ],
    "medias": [
     "Al Jazeera",
-    "Channel NewsAsia",
-    "Euronews",
-    "Hindustan Times",
+    "BBC",
+    "New York Times",
     "South China Morning Post",
     "Straits Times",
-    "The Hindu",
-    "Wall Street Journal"
+    "Sydney Morning Herald",
+    "The Globe and Mail"
    ],
    "pays": [
-    "EU",
+    "AU",
+    "CA",
+    "GB",
     "HK",
-    "IN",
     "QA",
     "SG",
     "US"
@@ -835,55 +904,55 @@
    "familles": [
     "actu"
    ],
-   "date_la_plus_recente": "2026-12-20T03:45:05+00:00",
+   "date_la_plus_recente": "2026-12-20T05:02:02+00:00",
    "articles": [
     {
      "source": "Al Jazeera",
-     "titre": "Cuban president warns of ‘Hell on Earth’ if US invades",
-     "lien": "https://www.aljazeera.com/video/newsfeed/2026/12/20/cuban-president-warns-of-hell-on-earth-if-us-invades?traffic_source=rss",
-     "resume": "Cuban President Miguel Diaz-Canel says warns that there will be ‘Hell on Earth’ if anyone attacks the island nation."
+     "titre": "US Vice President JD Vance jeered at conservative convention",
+     "lien": "https://www.aljazeera.com/news/2026/12/20/us-vice-president-jd-vance-jeered-at-conservative-convention?traffic_source=rss",
+     "resume": "When Vance takes the stage at the Turning Point event, young men in the crowd chant 'Never Vance' and 'End the war'."
     },
     {
-     "source": "Al Jazeera",
-     "titre": "Cuba’s leader warns of ‘hell on earth’ if attacked as tensions with US rise",
-     "lien": "https://www.aljazeera.com/news/2026/12/19/cubas-leader-warns-of-hell-on-earth-if-attacked-as-tensions-with-us-rise?traffic_source=rss",
-     "resume": "Miguel Diaz-Canel says Havana does not seek war with the US but will defend itself."
+     "source": "Straits Times",
+     "titre": "US V-P Vance jeered during speech at conservative conference",
+     "lien": "https://www.straitstimes.com/world/united-states/us-v-p-vance-jeered-during-speech-at-conservative-conference",
+     "resume": "It underscored heated disputes on the right threatening to complicate Vance's future as a potential presidential candidate."
     },
     {
-     "source": "South China Morning Post",
-     "titre": "Cuba fires back at Trump’s toppling threats with ‘hell on Earth’ warning",
-     "lien": "https://www.scmp.com/news/world/americas/article/3378739/cuba-fires-back-trumps-toppling-threats-hell-earth-warning",
-     "resume": "President Miguel Diaz-Canel vowed on Saturday that anyone who attacks Cuba would find “hell on Earth”, delivering a stark response to threats from his US counterpart Donald Trump. Diaz-Canel said he did not want a milita",
-     "image": "https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/20/ffec2772-5069-48f9-8e08-a594a223f892_1fd96cfd.jpg?itok=aIRJstnW&v=1797736130"
+     "source": "New York Times — une",
+     "titre": "JD Vance Is Jeered During Speech at Conservative Conference",
+     "lien": "https://www.nytimes.com/2026/12/19/us/politics/vance-turning-point-speech-tensions-interruptions.html",
+     "resume": "Vice President JD Vance spoke on Saturday at Turning Point USA’s annual gathering, where he was met with repeated interruptions and hit back at his Republican critics.",
+     "image": "https://static01.nyt.com/images/2026/12/19/multimedia/19POL-VANCE-SPEECH-TPUSA-01-flqj/19POL-VANCE-SPEECH-TPUSA-01-flqj-mediumSquareAt3X.jpg"
     }
    ],
    "dossier": {
-    "note_enjeu": 1,
-    "motif_ecart": "Déclaration rhétorique sans mécanisme de fond ni issue ouverte immédiate.",
-    "doublon_de": null,
-    "importance": 2,
-    "a_verifier": "",
+    "horizon": "",
     "accroche": "",
-    "question": "",
-    "mots_cles": [],
-    "rationnel": "",
-    "retenu": false,
+    "registre": "geopolitique",
+    "contexte": "",
+    "motif_ecart": "Incident lors d'un discours, sans mécanisme de fond ni issue ouverte à trois scénarios.",
     "scenarios": {
      "favorable": "",
      "stable": "",
      "degrade": ""
     },
-    "registre": "geopolitique",
-    "horizon": "",
-    "contexte": ""
+    "a_verifier": "",
+    "importance": 2,
+    "note_enjeu": 1,
+    "question": "",
+    "mots_cles": [],
+    "rationnel": "",
+    "doublon_de": null,
+    "retenu": false
    },
    "decision": "écarté",
-   "motif": "porte 6 : section « Géopolitique » déjà approvisionnée (75 sujets en attente)",
+   "motif": "porte 6 : section « Géopolitique » déjà approvisionnée (74 sujets en attente)",
    "domaine": "geopolitique"
   },
   {
    "id": "melania-trump-reagit-aux-accusations-d-un-elu-republicain-da",
-   "rang": 9,
+   "rang": 10,
    "titre_brut": "Melania Trump réagit aux accusations d'un élu républicain dans l'affaire Epstein : \"Citez-moi un seul passage qui prouve vos allégations\"",
    "score": {
     "couverture": 40.0,
@@ -926,7 +995,7 @@
    "familles": [
     "actu"
    ],
-   "date_la_plus_recente": "2026-12-20T08:52:02+05:30",
+   "date_la_plus_recente": "2026-12-20T09:52:47+05:30",
    "articles": [
     {
      "source": "South China Morning Post",
@@ -971,13 +1040,13 @@
     "contexte": ""
    },
    "decision": "écarté",
-   "motif": "porte 6 : section « Géopolitique » déjà approvisionnée (75 sujets en attente)",
+   "motif": "porte 6 : section « Géopolitique » déjà approvisionnée (74 sujets en attente)",
    "domaine": "geopolitique"
   },
   {
-   "id": "clashes-between-ex-pm-sheikh-hasina-supporters-police-kill-4",
-   "rang": 10,
-   "titre_brut": "Clashes between ex-PM Sheikh Hasina supporters, police kill 4 in Bangladesh",
+   "id": "5-die-in-bangladesh-clashes-between-ex-pm-hasina-supporters-",
+   "rang": 11,
+   "titre_brut": "5 die in Bangladesh clashes between ex-PM Hasina supporters, security forces",
    "score": {
     "couverture": 40.0,
     "diversite": 10.0,
@@ -1036,123 +1105,36 @@
     }
    ],
    "dossier": {
-    "note_enjeu": 2,
-    "motif_ecart": "Événement violent ponctuel, doublon avec le sujet déjà en file 'Sheikh Hasina annonce son retour au Bangladesh : le pays peut-il éviter une guerre civile ?'",
-    "doublon_de": null,
-    "importance": 3,
-    "a_verifier": "",
-    "accroche": "",
-    "question": "",
-    "mots_cles": [],
-    "rationnel": "",
-    "retenu": false,
-    "scenarios": {
-     "favorable": "",
-     "stable": "",
-     "degrade": ""
-    },
+    "horizon": "court",
+    "accroche": "Le retour de Sheikh Hasina peut-il plonger le Bangladesh dans la guerre civile ?",
     "registre": "geopolitique",
-    "horizon": "",
-    "contexte": ""
-   },
-   "decision": "écarté",
-   "motif": "porte 6 : section « Géopolitique » déjà approvisionnée (75 sujets en attente)",
-   "domaine": "geopolitique"
-  },
-  {
-   "id": "mobilisation-du-19-decembre-en-france-une-journee-de-manifes",
-   "rang": 11,
-   "titre_brut": "Mobilisation du 19 décembre en France: une journée de manifestations moins suivie face à un important dispositif policier",
-   "score": {
-    "couverture": 40.0,
-    "diversite": 10.0,
-    "profondeur": 0,
-    "fraicheur": 15,
-    "nouveaute": 15,
-    "total": 80.0
-   },
-   "theme": null,
-   "saturation_theme": {
-    "theme": null,
-    "editions_14j": 0
-   },
-   "registres_probables": [
-    "geopolitique",
-    "france",
-    "economie"
-   ],
-   "medias": [
-    "Deutsche Welle",
-    "Hindustan Times",
-    "LCP",
-    "Le Figaro",
-    "NDTV",
-    "Public Sénat",
-    "RFI",
-    "RTE",
-    "Sky News",
-    "Straits Times",
-    "The Globe and Mail",
-    "Washington Post"
-   ],
-   "pays": [
-    "CA",
-    "DE",
-    "FR",
-    "GB",
-    "IE",
-    "IN",
-    "SG",
-    "US"
-   ],
-   "familles": [
-    "actu"
-   ],
-   "date_la_plus_recente": "2026-12-20T06:50:11+05:30",
-   "articles": [
-    {
-     "source": "Deutsche Welle",
-     "titre": "France: Hundreds arrested in cost-of-living protests before Christmas",
-     "lien": "https://www.dw.com/en/france-hundreds-arrested-in-cost-of-living-protests-before-christmas/a-80266005?maca=en-rss-en-all-1573-rdf",
-     "resume": "Some 70,000 officers were deployed across France due to fears of a repeat of the violence and looting seen during cost-of-living protests in October."
-    },
-    {
-     "source": "Straits Times",
-     "titre": "Police arrest hundreds as cost of living protests erupt across France amid Christmas rush",
-     "lien": "https://www.straitstimes.com/world/europe/police-arrest-hundreds-as-anti-government-protests-erupt-across-france-amid-christmas-rush",
-     "resume": "An estimated 73,000 people took to the streets, including 5,500 in Paris."
-    },
-    {
-     "source": "Sky News — monde",
-     "titre": "Hundreds arrested in French cost-of-living protests",
-     "lien": "https://news.sky.com/story/hundreds-arrested-as-protesters-take-to-streets-of-france-for-cost-of-living-demonstrations-13625889",
-     "resume": "French police have arrested 662 people nationwide after protesters defied bans to take part in demonstrations over the cost of living.",
-     "image": "https://e3.365dm.com/26/12/1920x1080/skynews-paris-france-demonstation_7437816.jpg?20261219184816"
-    }
-   ],
-   "dossier": {
-    "note_enjeu": 1,
-    "motif_ecart": "Même événement que le premier candidat, doublon.",
-    "doublon_de": null,
-    "importance": 3,
-    "a_verifier": "",
-    "accroche": "",
-    "question": "",
-    "mots_cles": [],
-    "rationnel": "",
-    "retenu": false,
+    "contexte": "Le 19 décembre 2026, des affrontements entre les forces de sécurité bangladaises et des partisans de l'ancienne Première ministre Sheikh Hasina ont fait au moins 5 morts et plus de 60 blessés. Hasina, exilée en Inde depuis sa destitution, a annoncé son retour prochain. Son parti, interdit, multiplie les protestations. Le gouvernement a renforcé la sécurité dans tout le pays.",
+    "motif_ecart": "",
     "scenarios": {
-     "favorable": "",
-     "stable": "",
-     "degrade": ""
+     "favorable": "Le gouvernement parvient à contenir les manifestations et à négocier un apaisement, évitant une escalade. Le nombre de morts reste sous la barre des 20 d'ici fin 2027.",
+     "stable": "Les violences se poursuivent à bas bruit, avec des affrontements sporadiques mais sans guerre civile ouverte. Le bilan annuel reste sous les 100 morts.",
+     "degrade": "Le retour de Hasina déclenche une guerre civile ouverte, avec des combats dans plusieurs villes et un bilan dépassant les 500 morts en 2027."
     },
-    "registre": "france",
-    "horizon": "",
-    "contexte": ""
+    "a_verifier": "Nombre exact de morts et blessés (sources contradictoires : 5, 6 ou 7 morts). Date précise du retour annoncé de Hasina. Position de l'Inde.",
+    "importance": 4,
+    "note_enjeu": 4,
+    "question": "Le retour annoncé de l'ancienne Première ministre Sheikh Hasina, exilée en Inde, va-t-il provoquer une escalade des violences entre ses partisans et les forces de sécurité, jusqu'à une guerre civile, ou le gouvernement parviendra-t-il à contenir la crise d'ici 2027 ?",
+    "mots_cles": [
+     "Bangladesh",
+     "Sheikh Hasina",
+     "affrontements",
+     "retour exil",
+     "guerre civile",
+     "Dacca",
+     "Inde"
+    ],
+    "rationnel": "La question : Le retour annoncé de l'ancienne Première ministre Sheikh Hasina, exilée en Inde, va-t-il provoquer une escalade des violences entre ses partisans et les forces de sécurité, jusqu'à une guerre civile, ou le gouvernement parviendra-t-il à contenir la crise d'ici 2027 ? L'issue est ouverte car les affrontements du 19 décembre 2026 (5 à 7 morts, 60 blessés) montrent une capacité de mobilisation des partisans de Hasina, tandis que le gouvernement a déployé un dispositif sécuritaire massif. L'enjeu pour un lecteur français est la stabilité d'un pays de 170 millions d'habitants, allié de l'Inde et producteur textile, dont l'effondrement aurait des répercussions régionales et économiques.",
+    "doublon_de": null,
+    "retenu": true
    },
    "decision": "écarté",
-   "motif": "porte 6 : section « Actu. française » déjà approvisionnée (18 sujets en attente)",
-   "domaine": "france"
+   "motif": "porte 4 : doublon de « Sheikh Hasina annonce son retour au Bangladesh : le pays peut-il éviter une guerre civile  »",
+   "domaine": "geopolitique"
   },
   {
    "id": "etats-unis-un-militaire-du-commando-ayant-capture-maduro-rec",
@@ -1176,7 +1158,6 @@
     "sciences"
    ],
    "medias": [
-    "BBC",
     "France Info",
     "Gizmodo",
     "Le Monde",
@@ -1201,25 +1182,25 @@
    "date_la_plus_recente": "2026-12-19T13:31:03+00:00",
    "articles": [
     {
-     "source": "BBC World",
-     "titre": "US soldier found guilty of wire fraud in $400,000 bet on Maduro's removal",
-     "lien": "https://www.bbc.co.uk/news/articles/cwkgrrjdgek1o?at_medium=RSS&at_campaign=rss",
-     "resume": "Gannon Ken Van Dyke was acquitted on four other charges, including using confidential information unlawfully to bet on the Venezuelan leader's capture.",
-     "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/66ea/live/651e0590-fb39-11f1-aee0-8b21f96a9291.jpg"
+     "source": "Le Monde — Amériques",
+     "titre": "Un militaire américain reconnu coupable de fraude pour avoir misé sur la chute de Nicolas Maduro, tout en étant impliqué dans sa capture",
+     "lien": "https://www.lemonde.fr/international/article/2026/12/19/un-militaire-americain-reconnu-coupable-de-fraude-pour-avoir-mise-sur-la-chute-de-nicolas-maduro-tout-en-etant-implique-dans-sa-capture_6823018_3210.html",
+     "resume": "La capture du président vénézuélien et de son épouse par des militaires américains, le 3 janvier, dans la capitale du pays, avait permis à ce gradé de l’armée de terre de réaliser des gains considérables sur la plateform",
+     "image": "https://img.lemde.fr/2026/12/15/583/0/3500/1750/644/322/60/0/707b7ce_ftp-1-6b5fqn6hysod-2026-12-15t172302z-1796687972-rc2fukas0krg-rtrmadp-3-usa-venezuela-gambling.JPG"
     },
     {
-     "source": "South China Morning Post",
-     "titre": "US soldier convicted of wire fraud involving bets on Maduro’s ousting",
-     "lien": "https://www.scmp.com/news/world/united-states-canada/article/3378724/us-soldier-convicted-wire-fraud-involving-bets-maduros-ousting",
-     "resume": "An Army soldier on the team that captured ex-Venezuelan President Nicolas Maduro has been convicted of wire fraud after he was accused of using military secrets to win over US$400,000 in Polymarket bets involving Maduro’",
-     "image": "https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/19/520aa017-4cfd-45be-9729-b995cb72d117_668f99b3.jpg?itok=F3EcpcC5&v=1797687055"
+     "source": "Le Monde — pixels",
+     "titre": "Un militaire américain reconnu coupable de fraude pour avoir misé sur la chute de Nicolas Maduro, tout en étant impliqué dans sa capture",
+     "lien": "https://www.lemonde.fr/international/article/2026/12/19/un-militaire-americain-reconnu-coupable-de-fraude-pour-avoir-mise-sur-la-chute-de-nicolas-maduro-tout-en-etant-implique-dans-sa-capture_6823018_3210.html",
+     "resume": "La capture du président vénézuélien et de son épouse par des militaires américains, le 3 janvier, dans la capitale du pays, avait permis à ce gradé de l’armée de terre de réaliser des gains considérables sur la plateform",
+     "image": "https://img.lemde.fr/2026/12/15/583/0/3500/1750/644/322/60/0/707b7ce_ftp-1-6b5fqn6hysod-2026-12-15t172302z-1796687972-rc2fukas0krg-rtrmadp-3-usa-venezuela-gambling.JPG"
     },
     {
-     "source": "Gizmodo",
-     "titre": "Maduro Raid Soldier Who Won $400,000 in Polymarket Bets Convicted of Wire Fraud",
-     "lien": "https://gizmodo.com/maduro-raid-soldier-who-won-400000-in-polymarket-bets-convicted-of-wire-fraud-2000854522",
-     "resume": "Four other charges didn't stick.",
-     "image": "https://gizmodo.com/app/uploads/2026/12/GettyImages-2253851943-1280x853.jpg"
+     "source": "France Info",
+     "titre": "Un militaire américain reconnu coupable pour des paris sur la chute de Nicolas Maduro",
+     "lien": "https://www.franceinfo.fr/monde/venezuela/un-militaire-americain-reconnu-coupable-pour-des-paris-sur-la-chute-de-nicolas-maduro_8336382.html#xtor=RSS-3-[lestitres]",
+     "resume": "Gannon Van Dyke avait effectué des paris sur la plateforme de prédiction Polymarket en pleins préparatifs de l'arrestation du chef de l'Etat vénézuélien, auxquels il participait.",
+     "image": "https://www.franceinfo.fr/pictures/CDU7SnIYMliqNNN3h7bmGvic2R0/0x11:1024x587/432x243/filters:format(jpg)/2026/12/19/6b265f26d74d3886271112.jpg"
     }
    ],
    "dossier": {
@@ -1243,7 +1224,7 @@
     "contexte": ""
    },
    "decision": "écarté",
-   "motif": "porte 6 : section « Géopolitique » déjà approvisionnée (75 sujets en attente)",
+   "motif": "porte 6 : section « Géopolitique » déjà approvisionnée (74 sujets en attente)",
    "domaine": "geopolitique"
   },
   {
@@ -1270,7 +1251,6 @@
    ],
    "medias": [
     "Axios",
-    "Dawn",
     "Euronews",
     "La Libre",
     "Le Monde",
@@ -1294,7 +1274,6 @@
     "FR",
     "IE",
     "IN",
-    "PK",
     "US"
    ],
    "familles": [
@@ -1443,102 +1422,9 @@
    "domaine": "economie"
   },
   {
-   "id": "presidentielle-2027-david-lisnard-la-tentation-d-un-liberali",
+   "id": "fran-ois-walthery-le-pere-de-natacha-et-figure-majeure-de-la",
    "rang": 15,
-   "titre_brut": "Présidentielle 2027 : David Lisnard, la tentation d’un libéralisme autoritaire",
-   "score": {
-    "couverture": 33.3,
-    "diversite": 7.5,
-    "profondeur": 20,
-    "fraicheur": 15,
-    "nouveaute": 1,
-    "total": 76.8
-   },
-   "theme": "budget-social-france",
-   "saturation_theme": {
-    "theme": "budget-social-france",
-    "editions_14j": 2
-   },
-   "registres_probables": [
-    "france",
-    "economie",
-    "geopolitique"
-   ],
-   "medias": [
-    "Arrêt sur images",
-    "Le Monde",
-    "Libération",
-    "Project Syndicate",
-    "Toute l'Europe"
-   ],
-   "pays": [
-    "EU",
-    "FR",
-    "INT"
-   ],
-   "familles": [
-    "actu",
-    "fond"
-   ],
-   "date_la_plus_recente": "2026-12-19T04:30:06+00:00",
-   "articles": [
-    {
-     "source": "Le Monde — économie française",
-     "titre": "Présidentielle 2027 : la candidature de David Lisnard rebat les cartes dans la fonction publique",
-     "lien": "https://www.lemonde.fr/politique/article/2026/12/19/presidentielle-2027-la-candidature-de-david-lisnard-rebat-les-cartes-dans-la-fonction-publique_6823051_823448.html",
-     "resume": "D’après l’analyse menée par Luc Rouban, chercheur au Cevipof, sur la base de la dernière enquête électorale réalisée pour « Le Monde » par Ipsos BVA-CESI Ecole d’ingénieurs, le candidat libéral « pourrait devenir un conc",
-     "image": "https://img.lemde.fr/2026/12/14/489/0/4200/2100/644/322/60/0/feb95a5_upload-1-a3celtqrujl5-dsc-7574.jpg"
-    },
-    {
-     "source": "Le Monde — Décodeurs",
-     "titre": "Présidentielle 2027 : David Lisnard, le candidat, est-il plus libéral que David Lisnard, le maire de Cannes ?",
-     "lien": "https://www.lemonde.fr/les-decodeurs/article/2026/12/13/presidentielle-2027-david-lisnard-le-candidat-est-il-plus-liberal-que-david-lisnard-le-maire-de-cannes_6821337_4355770.html",
-     "resume": "Figure montante de la course à l’Elysée, le président de Nouvelle Energie promet de libérer l’économie des entraves administratives. Dans la ville dont il est maire depuis 2014, plusieurs de ses décisions ont pourtant re",
-     "image": "https://img.lemde.fr/2026/11/25/666/0/8000/4000/644/322/60/0/cdb3e53_upload-1-xlewc27lhkfa-jmug261125012.jpg"
-    },
-    {
-     "source": "Libération — politique",
-     "titre": "Présidentielle : David Lisnard et la stratégie des petits riens",
-     "lien": "https://www.liberation.fr/politique/presidentielle-david-lisnard-et-la-strategie-des-petits-riens-20261218_UZFLG6MR7RDY5AAASI26JZTZ6A/",
-     "resume": "Des questions triviales et concrètes, comme la paperasserie, peuvent faire la différence pour un candidat qui les saisit avant les autres. En l’occurrence, c’est le candidat de Nouvelle Energie qui capte le mieux cette p"
-    }
-   ],
-   "dossier": {
-    "note_enjeu": 4,
-    "motif_ecart": "",
-    "doublon_de": null,
-    "importance": 4,
-    "a_verifier": "Intentions de vote récentes ; détails de son programme économique ; réactions des autres candidats ; faisabilité de la baisse de 200 milliards.",
-    "accroche": "David Lisnard peut-il vraiment réduire la dépense publique de 200 milliards ?",
-    "question": "La candidature de David Lisnard à la présidentielle 2027 peut-elle rebattre les cartes de la fonction publique et de la dépense publique, ou restera-t-elle un phénomène d'opinion sans traduction électorale ?",
-    "mots_cles": [
-     "David Lisnard",
-     "présidentielle 2027",
-     "Nouvelle Energie",
-     "dépense publique",
-     "libéralisme",
-     "Cevipof",
-     "fonction publique"
-    ],
-    "rationnel": "La question : la candidature de David Lisnard à la présidentielle 2027 peut-elle rebattre les cartes de la fonction publique et de la dépense publique, ou restera-t-elle un phénomène d'opinion sans traduction électorale ? L'issue est ouverte car Lisnard propose un programme libéral (baisse de 200 milliards de dépenses, libération de l'économie) qui séduit une partie de l'électorat de droite et du centre, mais doit faire face à la concurrence d'autres candidats et à la difficulté de transformer des promesses radicales en votes. L'enjeu pour un lecteur français est l'orientation de la politique économique et budgétaire du prochain quinquennat.",
-    "retenu": true,
-    "scenarios": {
-     "favorable": "Lisnard capitalise sur son image de maire gestionnaire, dépasse 15% d'intentions de vote et devient un acteur clé du second tour, influençant le programme du vainqueur.",
-     "stable": "Il reste autour de 8-12%, sert de réservoir de voix pour la droite et le centre, mais ne parvient pas à percer au-delà de son noyau électoral.",
-     "degrade": "Sa candidature s'effondre sous le poids des critiques sur le coût social de ses réformes, il tombe sous les 5% et perd toute influence."
-    },
-    "registre": "france",
-    "horizon": "court",
-    "contexte": "David Lisnard, maire de Cannes et président de Nouvelle Energie, est candidat déclaré à la présidentielle d'avril 2027. Une analyse du Cevipof montre qu'il attire un électorat libéral et autoritaire. Il promet de réduire la dépense publique de 200 milliards d'euros par an et de libérer l'économie des contraintes administratives. Plusieurs médias analysent sa stratégie et son positionnement."
-   },
-   "decision": "écarté",
-   "motif": "porte 4 : doublon de « David Lisnard peut-il réduire la dépense publique de 200 milliards d'euros par an ? »",
-   "domaine": "france"
-  },
-  {
-   "id": "le-monde-de-la-bande-dessinee-belge-en-deuil-fran-ois-walthe",
-   "rang": 16,
-   "titre_brut": "Le monde de la bande dessinée belge en deuil: François Walthéry, le père de Natacha, est décédé",
+   "titre_brut": "François Walthéry, le père de Natacha et figure majeure de la bande dessinée belge, est décédé",
    "score": {
     "couverture": 40.0,
     "diversite": 5.0,
@@ -1556,7 +1442,7 @@
     "culture"
    ],
    "medias": [
-    "BFM TV",
+    "20 Minutes",
     "France Info",
     "La Libre",
     "Le Figaro",
@@ -1570,7 +1456,7 @@
    "familles": [
     "actu"
    ],
-   "date_la_plus_recente": "2026-12-19T23:47:17+01:00",
+   "date_la_plus_recente": "2026-12-20T04:14:12+00:00",
    "articles": [
     {
      "source": "Le Monde — une",
@@ -1595,32 +1481,32 @@
     }
    ],
    "dossier": {
-    "note_enjeu": 0,
-    "motif_ecart": "Décès d'une personnalité, sans mécanisme de fond ni issue ouverte.",
-    "doublon_de": null,
-    "importance": 3,
-    "a_verifier": "",
+    "horizon": "",
     "accroche": "",
-    "question": "",
-    "mots_cles": [],
-    "rationnel": "",
-    "retenu": false,
+    "registre": "culture",
+    "contexte": "",
+    "motif_ecart": "Décès d'une personnalité, événement clos sans issue ouverte.",
     "scenarios": {
      "favorable": "",
      "stable": "",
      "degrade": ""
     },
-    "registre": "culture",
-    "horizon": "",
-    "contexte": ""
+    "a_verifier": "",
+    "importance": 3,
+    "note_enjeu": 0,
+    "question": "",
+    "mots_cles": [],
+    "rationnel": "",
+    "doublon_de": null,
+    "retenu": false
    },
    "decision": "écarté",
-   "motif": "porte 2 : Décès d'une personnalité, sans mécanisme de fond ni issue ouverte.",
+   "motif": "porte 2 : Décès d'une personnalité, événement clos sans issue ouverte.",
    "domaine": "culture"
   },
   {
    "id": "le-nouveau-gouvernement-israelien-accelere-la-creation-de-pl",
-   "rang": 17,
+   "rang": 16,
    "titre_brut": "Le nouveau gouvernement israélien accélère la création de plus de 3.000 logements de colons en Cisjordanie",
    "score": {
     "couverture": 26.7,
@@ -1707,8 +1593,338 @@
    "domaine": "geopolitique"
   },
   {
-   "id": "urgent-trump-says-he-may-meet-n-korean-leader-kim-jong-un-ne",
+   "id": "jordan-executes-perpetrators-of-deadly-church-attack-state-t",
+   "rang": 17,
+   "titre_brut": "Jordan executes perpetrators of deadly church attack, state TV says",
+   "score": {
+    "couverture": 33.3,
+    "diversite": 10.0,
+    "profondeur": 0,
+    "fraicheur": 15,
+    "nouveaute": 15,
+    "total": 73.3
+   },
+   "theme": null,
+   "saturation_theme": {
+    "theme": null,
+    "editions_14j": 0
+   },
+   "registres_probables": [
+    "geopolitique"
+   ],
+   "medias": [
+    "Al Jazeera",
+    "Channel NewsAsia",
+    "RTE",
+    "Straits Times",
+    "Times of India"
+   ],
+   "pays": [
+    "IE",
+    "IN",
+    "QA",
+    "SG"
+   ],
+   "familles": [
+    "actu"
+   ],
+   "date_la_plus_recente": "2026-12-20T11:24:28+05:30",
+   "articles": [
+    {
+     "source": "Al Jazeera",
+     "titre": "Jordan executes three men for deadly church attack",
+     "lien": "https://www.aljazeera.com/news/2026/12/20/jordan-to-execute-three-men-for-deadly-church-attack-state-media-say?traffic_source=rss",
+     "resume": "The men, two Jordanian brothers and their brother-in-law, were sentenced to death in November."
+    },
+    {
+     "source": "Straits Times",
+     "titre": "Jordan executes perpetrators of deadly church attack, state TV says",
+     "lien": "https://www.straitstimes.com/world/middle-east/jordan-to-execute-three-men-over-deadly-church-attack-state-media-says",
+     "resume": "The attack in Karak governorate killed nine people."
+    },
+    {
+     "source": "RTE (Irlande)",
+     "titre": "Jordan executes three men over deadly church attack",
+     "lien": "https://www.rte.ie/news/world/2026/1220/1603524-jordan-executions/",
+     "resume": "Jordan will execute three men sentenced to death for carrying out October's deadly attack on a church which killed nine people, authorities said, in a rare attack on the Christian minority.",
+     "image": "https://www.rte.ie/images/00258ca1-800.jpg"
+    }
+   ],
+   "dossier": {
+    "horizon": "",
+    "accroche": "",
+    "registre": "geopolitique",
+    "contexte": "",
+    "motif_ecart": "Exécution annoncée, événement clos sans issue ouverte.",
+    "scenarios": {
+     "favorable": "",
+     "stable": "",
+     "degrade": ""
+    },
+    "a_verifier": "",
+    "importance": 2,
+    "note_enjeu": 0,
+    "question": "",
+    "mots_cles": [],
+    "rationnel": "",
+    "doublon_de": null,
+    "retenu": false
+   },
+   "decision": "écarté",
+   "motif": "porte 6 : section « Géopolitique » déjà approvisionnée (74 sujets en attente)",
+   "domaine": "geopolitique"
+  },
+  {
+   "id": "three-people-survive-strike-on-drug-boat-in-pacific-us-milit",
    "rang": 18,
+   "titre_brut": "Three people survive strike on drug boat in Pacific, US military says",
+   "score": {
+    "couverture": 33.3,
+    "diversite": 10.0,
+    "profondeur": 0,
+    "fraicheur": 15,
+    "nouveaute": 15,
+    "total": 73.3
+   },
+   "theme": "etats-unis",
+   "saturation_theme": {
+    "theme": "etats-unis",
+    "editions_14j": 0
+   },
+   "registres_probables": [
+    "geopolitique"
+   ],
+   "medias": [
+    "Al Jazeera",
+    "Euronews",
+    "Straits Times",
+    "The Hindu",
+    "Wall Street Journal"
+   ],
+   "pays": [
+    "EU",
+    "IN",
+    "QA",
+    "SG",
+    "US"
+   ],
+   "familles": [
+    "actu"
+   ],
+   "date_la_plus_recente": "2026-12-20T04:32:33+00:00",
+   "articles": [
+    {
+     "source": "Euronews",
+     "titre": "Three people killed in latest US military strike on boat accused of smuggling drugs in the Caribbean Sea",
+     "lien": "https://www.euronews.com/2026/12/18/three-people-killed-in-latest-us-military-strike-on-boat-accused-of-smuggling-drugs-in-the",
+     "resume": "Trump vowed in the wake of his campaign trail to fight drug smugglers and cartels, particularly those trafficking fentanyl. Many have questioned however the legitimacy and effectiveness of his administration’s strikes in"
+    },
+    {
+     "source": "Al Jazeera",
+     "titre": "US strike on alleged drug boat in Caribbean kills four",
+     "lien": "https://www.aljazeera.com/video/newsfeed/2026/12/20/us-strike-on-alleged-drug-boat-in-caribbean-kills-four?traffic_source=rss",
+     "resume": "The US military has released footage it says is a strike on an alleged drug trafficking boat in the Caribbean."
+    },
+    {
+     "source": "Al Jazeera",
+     "titre": "Three survivors rescued after US boat strike in Pacific",
+     "lien": "https://www.aljazeera.com/news/2026/12/19/three-survivors-rescued-after-us-boat-strike-in-pacific?traffic_source=rss",
+     "resume": "Three survivors rescued after US military strike on vessel allegedly linked to drug trafficking in Pacific waters."
+    }
+   ],
+   "dossier": {
+    "horizon": "",
+    "accroche": "",
+    "registre": "geopolitique",
+    "contexte": "",
+    "motif_ecart": "Opération militaire ponctuelle, sans mécanisme de fond ni issue ouverte.",
+    "scenarios": {
+     "favorable": "",
+     "stable": "",
+     "degrade": ""
+    },
+    "a_verifier": "",
+    "importance": 1,
+    "note_enjeu": 0,
+    "question": "",
+    "mots_cles": [],
+    "rationnel": "",
+    "doublon_de": null,
+    "retenu": false
+   },
+   "decision": "écarté",
+   "motif": "porte 6 : section « Géopolitique » déjà approvisionnée (74 sujets en attente)",
+   "domaine": "geopolitique"
+  },
+  {
+   "id": "cuban-president-vows-hell-on-earth-if-attacked-after-trump-c",
+   "rang": 19,
+   "titre_brut": "Cuban President vows ‘hell on Earth’ if attacked, after Trump comments",
+   "score": {
+    "couverture": 33.3,
+    "diversite": 10.0,
+    "profondeur": 0,
+    "fraicheur": 15,
+    "nouveaute": 15,
+    "total": 73.3
+   },
+   "theme": "etats-unis",
+   "saturation_theme": {
+    "theme": "etats-unis",
+    "editions_14j": 0
+   },
+   "registres_probables": [
+    "geopolitique"
+   ],
+   "medias": [
+    "Al Jazeera",
+    "Hindustan Times",
+    "South China Morning Post",
+    "Straits Times",
+    "The Hindu"
+   ],
+   "pays": [
+    "HK",
+    "IN",
+    "QA",
+    "SG"
+   ],
+   "familles": [
+    "actu"
+   ],
+   "date_la_plus_recente": "2026-12-20T09:58:30+05:30",
+   "articles": [
+    {
+     "source": "Al Jazeera",
+     "titre": "Cuban president warns of ‘Hell on Earth’ if US invades",
+     "lien": "https://www.aljazeera.com/video/newsfeed/2026/12/20/cuban-president-warns-of-hell-on-earth-if-us-invades?traffic_source=rss",
+     "resume": "Cuban President Miguel Diaz-Canel says warns that there will be ‘Hell on Earth’ if anyone attacks the island nation."
+    },
+    {
+     "source": "South China Morning Post",
+     "titre": "Cuba fires back at Trump’s toppling threats with ‘hell on Earth’ warning",
+     "lien": "https://www.scmp.com/news/world/americas/article/3378739/cuba-fires-back-trumps-toppling-threats-hell-earth-warning",
+     "resume": "President Miguel Diaz-Canel vowed on Saturday that anyone who attacks Cuba would find “hell on Earth”, delivering a stark response to threats from his US counterpart Donald Trump. Diaz-Canel said he did not want a milita",
+     "image": "https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/20/ffec2772-5069-48f9-8e08-a594a223f892_1fd96cfd.jpg?itok=aIRJstnW&v=1797736130"
+    },
+    {
+     "source": "Straits Times",
+     "titre": "Cuba leader vows ‘hell on Earth’ if attacked, after Trump comments",
+     "lien": "https://www.straitstimes.com/world/cuba-leader-vows-hell-on-earth-if-attacked-after-trump-comments",
+     "resume": "This comes amid speculation that the US could take military action in Cuba."
+    }
+   ],
+   "dossier": {
+    "note_enjeu": 1,
+    "motif_ecart": "Déclaration rhétorique sans mécanisme de fond ni issue ouverte immédiate.",
+    "doublon_de": null,
+    "importance": 2,
+    "a_verifier": "",
+    "accroche": "",
+    "question": "",
+    "mots_cles": [],
+    "rationnel": "",
+    "retenu": false,
+    "scenarios": {
+     "favorable": "",
+     "stable": "",
+     "degrade": ""
+    },
+    "registre": "geopolitique",
+    "horizon": "",
+    "contexte": ""
+   },
+   "decision": "écarté",
+   "motif": "porte 6 : section « Géopolitique » déjà approvisionnée (74 sujets en attente)",
+   "domaine": "geopolitique"
+  },
+  {
+   "id": "france-hundreds-arrested-in-cost-of-living-protests-before-c",
+   "rang": 20,
+   "titre_brut": "France: Hundreds arrested in cost-of-living protests before Christmas",
+   "score": {
+    "couverture": 33.3,
+    "diversite": 10.0,
+    "profondeur": 0,
+    "fraicheur": 15,
+    "nouveaute": 15,
+    "total": 73.3
+   },
+   "theme": null,
+   "saturation_theme": {
+    "theme": null,
+    "editions_14j": 0
+   },
+   "registres_probables": [
+    "geopolitique",
+    "economie"
+   ],
+   "medias": [
+    "Deutsche Welle",
+    "Hindustan Times",
+    "RTE",
+    "Sky News",
+    "Straits Times"
+   ],
+   "pays": [
+    "DE",
+    "GB",
+    "IE",
+    "IN",
+    "SG"
+   ],
+   "familles": [
+    "actu"
+   ],
+   "date_la_plus_recente": "2026-12-20T04:02:17+05:30",
+   "articles": [
+    {
+     "source": "Deutsche Welle",
+     "titre": "France: Hundreds arrested in cost-of-living protests before Christmas",
+     "lien": "https://www.dw.com/en/france-hundreds-arrested-in-cost-of-living-protests-before-christmas/a-80266005?maca=en-rss-en-all-1573-rdf",
+     "resume": "Some 70,000 officers were deployed across France due to fears of a repeat of the violence and looting seen during cost-of-living protests in October."
+    },
+    {
+     "source": "Straits Times",
+     "titre": "Police arrest hundreds as cost of living protests erupt across France amid Christmas rush",
+     "lien": "https://www.straitstimes.com/world/europe/police-arrest-hundreds-as-anti-government-protests-erupt-across-france-amid-christmas-rush",
+     "resume": "An estimated 73,000 people took to the streets, including 5,500 in Paris."
+    },
+    {
+     "source": "Sky News — monde",
+     "titre": "Hundreds arrested in French cost-of-living protests",
+     "lien": "https://news.sky.com/story/hundreds-arrested-as-protesters-take-to-streets-of-france-for-cost-of-living-demonstrations-13625889",
+     "resume": "French police have arrested 662 people nationwide after protesters defied bans to take part in demonstrations over the cost of living.",
+     "image": "https://e3.365dm.com/26/12/1920x1080/skynews-paris-france-demonstation_7437816.jpg?20261219184816"
+    }
+   ],
+   "dossier": {
+    "horizon": "",
+    "accroche": "",
+    "registre": "france",
+    "contexte": "",
+    "motif_ecart": "Mobilisation sociale ponctuelle, sans mécanisme de fond ni issue ouverte à trois scénarios.",
+    "scenarios": {
+     "favorable": "",
+     "stable": "",
+     "degrade": ""
+    },
+    "a_verifier": "",
+    "importance": 2,
+    "note_enjeu": 1,
+    "question": "",
+    "mots_cles": [],
+    "rationnel": "",
+    "doublon_de": null,
+    "retenu": false
+   },
+   "decision": "écarté",
+   "motif": "porte 6 : section « Actu. française » déjà approvisionnée (18 sujets en attente)",
+   "domaine": "france"
+  },
+  {
+   "id": "urgent-trump-says-he-may-meet-n-korean-leader-kim-jong-un-ne",
+   "rang": 21,
    "titre_brut": "(URGENT) Trump says he may meet N. Korean leader Kim Jong-un next year",
    "score": {
     "couverture": 33.3,
@@ -1797,94 +2013,9 @@
    "domaine": "geopolitique"
   },
   {
-   "id": "cyberattack-hits-online-services-at-australia-s-home-affairs",
-   "rang": 19,
-   "titre_brut": "Cyberattack hits online services at Australia’s Home Affairs Department",
-   "score": {
-    "couverture": 40.0,
-    "diversite": 10.0,
-    "profondeur": 0,
-    "fraicheur": 15,
-    "nouveaute": 8,
-    "total": 73.0
-   },
-   "theme": "ia",
-   "saturation_theme": {
-    "theme": "ia",
-    "editions_14j": 1
-   },
-   "registres_probables": [
-    "geopolitique"
-   ],
-   "medias": [
-    "Al Jazeera",
-    "Channel NewsAsia",
-    "Hindustan Times",
-    "Stuff",
-    "The Guardian",
-    "Times of India"
-   ],
-   "pays": [
-    "GB",
-    "IN",
-    "NZ",
-    "QA",
-    "SG"
-   ],
-   "familles": [
-    "actu"
-   ],
-   "date_la_plus_recente": "2026-12-20T03:55:02+00:00",
-   "articles": [
-    {
-     "source": "The Guardian — monde",
-     "titre": "Home affairs, Aldi, Kmart among latest affected by cyber-attacks as Australia braces for more",
-     "lien": "https://www.theguardian.com/australia-news/2026/dec/20/home-affairs-aldi-kmart-among-latest-affected-by-cyber-attacks-as-australia-braces-for-more",
-     "resume": "Government department responsible for cybersecurity takes some online forms and portals offline as fallout over AI-fuelled hacks continues Get our breaking news email , free app or daily news podcast The home affairs dep",
-     "image": "https://i.guim.co.uk/img/media/5eaf1544f02bd8ec45b5f4b2624afa6699f028c9/583_580_2043_1634/master/2043.jpg?width=140&quality=85&auto=format&fit=max&s=3837d168f9b5ffdc13fe246fb6a7c43f"
-    },
-    {
-     "source": "Al Jazeera",
-     "titre": "Australia’s Department of Home Affairs hit by cyberattack",
-     "lien": "https://www.aljazeera.com/video/newsfeed/2026/12/20/australias-department-of-home-affairs-hit-by-cyberattack?traffic_source=rss",
-     "resume": "Australia’s most powerful government department has come under cyber attack."
-    },
-    {
-     "source": "Channel NewsAsia (Singapour)",
-     "titre": "Cyberattack hits online services at Australia’s Home Affairs Department",
-     "lien": "https://www.channelnewsasia.com/world/cyberattack-online-services-australia-home-affairs-department-6727676",
-     "resume": "The national security department took some online forms and portals offline as a precaution while investigations continue.",
-     "image": "https://dam.mediacorp.sg/image/upload/s--ETHDKMBV--/c_crop,h_1125,w_2000,x_0,y_18/fl_relative,g_south_east,l_mediacorp:cna:watermark:2024-04:reuters_1,w_0.1/f_auto,q_auto/c_fill,g_auto,h_468,w_830/v1/mediacorp/cna/image/2026/09/21/australia.jpg?itok=1hoMMYL4"
-    }
-   ],
-   "dossier": {
-    "note_enjeu": 1,
-    "motif_ecart": "Fait divers cyber sans problématique ouverte pour un lecteur français : pas d'échéance ni de mécanisme de fond clair.",
-    "doublon_de": null,
-    "importance": 2,
-    "a_verifier": "",
-    "accroche": "",
-    "question": "",
-    "mots_cles": [],
-    "rationnel": "",
-    "retenu": false,
-    "scenarios": {
-     "favorable": "",
-     "stable": "",
-     "degrade": ""
-    },
-    "registre": "geopolitique",
-    "horizon": "",
-    "contexte": ""
-   },
-   "decision": "écarté",
-   "motif": "porte 6 : section « Géopolitique » déjà approvisionnée (75 sujets en attente)",
-   "domaine": "geopolitique"
-  },
-  {
-   "id": "police-officers-injured-as-israel-anti-government-protests-t",
-   "rang": 20,
-   "titre_brut": "Police officers injured as Israel anti-government protests turn violent",
+   "id": "netanyahu-urges-toppling-of-new-israeli-government-amid-viol",
+   "rang": 22,
+   "titre_brut": "Netanyahu urges toppling of new Israeli government amid violent protests",
    "score": {
     "couverture": 40.0,
     "diversite": 10.0,
@@ -1907,6 +2038,7 @@
     "Al Jazeera",
     "BBC",
     "Channel NewsAsia",
+    "Dawn",
     "Deutsche Welle",
     "Haaretz",
     "Hindustan Times",
@@ -1919,7 +2051,7 @@
     "Straits Times",
     "The Globe and Mail",
     "The Guardian",
-    "Times of India",
+    "The Hindu",
     "Washington Post"
    ],
    "pays": [
@@ -1932,6 +2064,7 @@
     "IL",
     "IN",
     "JP",
+    "PK",
     "QA",
     "SG",
     "US"
@@ -1939,21 +2072,21 @@
    "familles": [
     "actu"
    ],
-   "date_la_plus_recente": "2026-12-20T03:30:00+00:00",
+   "date_la_plus_recente": "2026-12-20T10:58:10+05:00",
    "articles": [
     {
      "source": "BBC News",
-     "titre": "Police officers injured as Israel anti-government protests turn violent",
+     "titre": "Dozens injured as Israel anti-government protests turn violent",
      "lien": "https://www.bbc.co.uk/news/articles/cqp9d9l7lxr5o?at_medium=RSS&at_campaign=rss",
      "resume": "Thousands took to the streets in Tel Aviv following calls from the former prime minister Benjamin Netanyahu.",
-     "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/78c9/live/fbda0080-fbfa-11f1-a6a6-97f6d8dcd804.jpg"
+     "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/9f49/live/02e01730-fc36-11f1-a04b-0790bf298aef.jpg"
     },
     {
      "source": "BBC World",
-     "titre": "Police officers injured as Israel anti-government protests turn violent",
+     "titre": "Dozens injured as Israel anti-government protests turn violent",
      "lien": "https://www.bbc.co.uk/news/articles/cqp9d9l7lxr5o?at_medium=RSS&at_campaign=rss",
      "resume": "Thousands took to the streets in Tel Aviv following calls from the former prime minister Benjamin Netanyahu.",
-     "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/78c9/live/fbda0080-fbfa-11f1-a6a6-97f6d8dcd804.jpg"
+     "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/9f49/live/02e01730-fc36-11f1-a04b-0790bf298aef.jpg"
     },
     {
      "source": "The Guardian — monde",
@@ -1964,33 +2097,33 @@
     }
    ],
    "dossier": {
-    "note_enjeu": 1,
-    "motif_ecart": "Événement du jour sans issue ouverte : les manifestations sont un fait ponctuel, pas de mécanisme de fond à trancher.",
-    "doublon_de": null,
-    "importance": 3,
-    "a_verifier": "",
+    "horizon": "",
     "accroche": "",
-    "question": "",
-    "mots_cles": [],
-    "rationnel": "",
-    "retenu": false,
+    "registre": "geopolitique",
+    "contexte": "",
+    "motif_ecart": "Doublon avec 'Israël : Netanyahu peut-il renverser Eisenkot ?' déjà en file.",
     "scenarios": {
      "favorable": "",
      "stable": "",
      "degrade": ""
     },
-    "registre": "geopolitique",
-    "horizon": "",
-    "contexte": ""
+    "a_verifier": "",
+    "importance": 3,
+    "note_enjeu": 3,
+    "question": "",
+    "mots_cles": [],
+    "rationnel": "",
+    "doublon_de": null,
+    "retenu": false
    },
    "decision": "écarté",
-   "motif": "porte 6 : section « Géopolitique » déjà approvisionnée (75 sujets en attente)",
+   "motif": "porte 6 : section « Géopolitique » déjà approvisionnée (74 sujets en attente)",
    "domaine": "geopolitique"
   },
   {
-   "id": "trump-administration-moves-to-send-israel-nearly-7-billion-i",
-   "rang": 21,
-   "titre_brut": "Trump administration moves to send Israel nearly $7 billion in arms",
+   "id": "une-ligne-rouge-franchie-la-robe-de-timothee-chalamet-fait-a",
+   "rang": 23,
+   "titre_brut": "Une « ligne rouge » franchie : la robe de Timothée Chalamet fait annuler l'avant-première de « Dune : Troisième partie » en Chine",
    "score": {
     "couverture": 40.0,
     "diversite": 10.0,
@@ -1999,9 +2132,100 @@
     "nouveaute": 8,
     "total": 73.0
    },
-   "theme": "moyen-orient",
+   "theme": "chine",
    "saturation_theme": {
-    "theme": "moyen-orient",
+    "theme": "chine",
+    "editions_14j": 1
+   },
+   "registres_probables": [
+    "geopolitique",
+    "culture",
+    "economie"
+   ],
+   "medias": [
+    "20 Minutes",
+    "Courrier international",
+    "Deutsche Welle",
+    "Le Monde",
+    "New York Times",
+    "RFI",
+    "Radio-Canada",
+    "South China Morning Post",
+    "Télérama"
+   ],
+   "pays": [
+    "CA",
+    "DE",
+    "FR",
+    "HK",
+    "US"
+   ],
+   "familles": [
+    "actu"
+   ],
+   "date_la_plus_recente": "2026-12-20T05:48:54+00:00",
+   "articles": [
+    {
+     "source": "Le Monde — international",
+     "titre": "« Dune. Troisième partie » : l’avant-première officielle annulée en Chine après une polémique sur un costume inspiré du dalaï-lama",
+     "lien": "https://www.lemonde.fr/culture/article/2026/12/19/dune-troisieme-partie-l-avant-premiere-officielle-annulee-en-chine-apres-une-polemique-sur-un-costume-inspire-du-dalai-lama_6823396_3246.html",
+     "resume": "De nombreux cinémas chinois avaient déjà annoncé l’annulation d’avant-premières de la superproduction américaine, dont la sortie est prévue le 31 décembre, au motif que la « ligne rouge » avait été franchie, selon le mag",
+     "image": "https://img.lemde.fr/2026/12/05/500/0/6000/3000/644/322/60/0/8c54198_ftp-1-98ypdfoifpev-0ccff4ad82364cb98b2cd310e3b4c158-0-96f2a35e1ca94f9db96457d044928f0f.jpg"
+    },
+    {
+     "source": "Le Monde — Asie-Pacifique",
+     "titre": "« Dune. Troisième partie » : l’avant-première officielle annulée en Chine après une polémique sur un costume inspiré du dalaï-lama",
+     "lien": "https://www.lemonde.fr/culture/article/2026/12/19/dune-troisieme-partie-l-avant-premiere-officielle-annulee-en-chine-apres-une-polemique-sur-un-costume-inspire-du-dalai-lama_6823396_3246.html",
+     "resume": "De nombreux cinémas chinois avaient déjà annoncé l’annulation d’avant-premières de la superproduction américaine, dont la sortie est prévue le 31 décembre, au motif que la « ligne rouge » avait été franchie, selon le mag",
+     "image": "https://img.lemde.fr/2026/12/05/500/0/6000/3000/644/322/60/0/8c54198_ftp-1-98ypdfoifpev-0ccff4ad82364cb98b2cd310e3b4c158-0-96f2a35e1ca94f9db96457d044928f0f.jpg"
+    },
+    {
+     "source": "Le Monde — culture",
+     "titre": "« Dune. Troisième partie » : l’avant-première officielle annulée en Chine après une polémique sur un costume inspiré du dalaï-lama",
+     "lien": "https://www.lemonde.fr/culture/article/2026/12/19/dune-troisieme-partie-l-avant-premiere-officielle-annulee-en-chine-apres-une-polemique-sur-un-costume-inspire-du-dalai-lama_6823396_3246.html",
+     "resume": "De nombreux cinémas chinois avaient déjà annoncé l’annulation d’avant-premières de la superproduction américaine, dont la sortie est prévue le 31 décembre, au motif que la « ligne rouge » avait été franchie, selon le mag",
+     "image": "https://img.lemde.fr/2026/12/05/500/0/6000/3000/644/322/60/0/8c54198_ftp-1-98ypdfoifpev-0ccff4ad82364cb98b2cd310e3b4c158-0-96f2a35e1ca94f9db96457d044928f0f.jpg"
+    }
+   ],
+   "dossier": {
+    "horizon": "",
+    "accroche": "",
+    "registre": "geopolitique",
+    "contexte": "",
+    "motif_ecart": "Doublon avec 'china-cancels-dune-part-three-screenings-after-dalai-lama-re' (même événement).",
+    "scenarios": {
+     "favorable": "",
+     "stable": "",
+     "degrade": ""
+    },
+    "a_verifier": "",
+    "importance": 2,
+    "note_enjeu": 1,
+    "question": "",
+    "mots_cles": [],
+    "rationnel": "",
+    "doublon_de": null,
+    "retenu": false
+   },
+   "decision": "écarté",
+   "motif": "porte 6 : section « Géopolitique » déjà approvisionnée (74 sujets en attente)",
+   "domaine": "geopolitique"
+  },
+  {
+   "id": "australia-s-home-affairs-department-hit-in-latest-wave-of-cy",
+   "rang": 24,
+   "titre_brut": "Australia's Home Affairs department hit in latest wave of cyber-attacks",
+   "score": {
+    "couverture": 40.0,
+    "diversite": 10.0,
+    "profondeur": 0,
+    "fraicheur": 15,
+    "nouveaute": 8,
+    "total": 73.0
+   },
+   "theme": "ia",
+   "saturation_theme": {
+    "theme": "ia",
     "editions_14j": 1
    },
    "registres_probables": [
@@ -2009,83 +2233,74 @@
    ],
    "medias": [
     "ABC Australie",
-    "Dawn",
-    "Euronews",
-    "Haaretz",
+    "Al Jazeera",
+    "BBC",
+    "Channel NewsAsia",
     "Hindustan Times",
-    "Japan Times",
-    "The Globe and Mail",
-    "The Hindu"
+    "Sky News",
+    "The Guardian",
+    "Times of India"
    ],
    "pays": [
     "AU",
-    "CA",
-    "EU",
-    "IL",
+    "GB",
     "IN",
-    "JP",
-    "PK"
+    "QA",
+    "SG"
    ],
    "familles": [
     "actu"
    ],
-   "date_la_plus_recente": "2026-12-20T07:57:00+09:00",
+   "date_la_plus_recente": "2026-12-20T05:26:43+00:00",
    "articles": [
     {
-     "source": "Euronews",
-     "titre": "Trump administration advances nearly $7 billion in arms sales to Israel",
-     "lien": "https://www.euronews.com/2026/12/19/trump-administration-advances-nearly-7-billion-in-arms-sales-to-israel",
-     "resume": "US Senator Jeanne Shaheen, a Democrat from New Hampshire, has condemned the sales, saying that despite being optimistic for Israel's new leadership, she was concerned the delivery of \"tens of thousands of pounds of offen"
+     "source": "BBC World",
+     "titre": "Australia's Home Affairs department hit in latest wave of cyber-attacks",
+     "lien": "https://www.bbc.co.uk/news/articles/cqp8686d0k52o?at_medium=RSS&at_campaign=rss",
+     "resume": "A number of organisations have been impacted by a string of cyber-attacks across the country in recent weeks.",
+     "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/dbe6/live/4726de50-fc32-11f1-9af4-f919084a1bc2.jpg"
     },
     {
-     "source": "Japan Times",
-     "titre": "Trump administration moves to send Israel nearly $7 billion in arms",
-     "lien": "https://www.japantimes.co.jp/news/2026/12/20/world/politics/trump-israel-us-arms-deal/",
-     "resume": "A State Department spokesperson said that the 13 arms sales cases also included the United Arab Emirates, El Salvador and Georgia.",
-     "image": "https://www.japantimes.co.jp/japantimes/uploads/images/2026/12/20/thumbs/400x400/580083.jpg"
+     "source": "The Guardian — monde",
+     "titre": "Home affairs, Aldi, Kmart among latest affected by cyber-attacks as Australia braces for more",
+     "lien": "https://www.theguardian.com/australia-news/2026/dec/20/home-affairs-aldi-kmart-among-latest-affected-by-cyber-attacks-as-australia-braces-for-more",
+     "resume": "Government department responsible for cybersecurity takes some online forms and portals offline as fallout over AI-fuelled hacks continues Get our breaking news email , free app or daily news podcast The home affairs dep",
+     "image": "https://i.guim.co.uk/img/media/5eaf1544f02bd8ec45b5f4b2624afa6699f028c9/583_580_2043_1634/master/2043.jpg?width=140&quality=85&auto=format&fit=max&s=3837d168f9b5ffdc13fe246fb6a7c43f"
     },
     {
-     "source": "The Hindu — international",
-     "titre": "U.S. approves $6 billion in arms sales to Israel",
-     "lien": "https://www.thehindu.com/news/international/us-approves-6-billion-in-arms-sales-to-israel/article71834187.ece",
-     "resume": "After more than three years of war, Israel continues to strike Gaza frequently, killing at least 1,735 Palestinians since a ceasefire was brokered",
-     "image": "https://th-i.thgim.com/public/incoming/tc4i58/article71834197.ece/alternates/LANDSCAPE_1200/Army_Drones_52948.jpg"
+     "source": "Al Jazeera",
+     "titre": "Australia’s Department of Home Affairs hit by cyberattack",
+     "lien": "https://www.aljazeera.com/video/newsfeed/2026/12/20/australias-department-of-home-affairs-hit-by-cyberattack?traffic_source=rss",
+     "resume": "Australia’s most powerful government department has come under cyber attack."
     }
    ],
    "dossier": {
-    "note_enjeu": 4,
-    "motif_ecart": "",
-    "doublon_de": null,
-    "importance": 4,
-    "a_verifier": "Montant exact des ventes d'armes (7 ou 6 milliards), date de la rencontre Trump-Eisenkot, nombre exact de Palestiniens tués depuis la trêve.",
-    "accroche": "Les ventes d'armes américaines à Israël vont-elles s'intensifier malgré les critiques ?",
-    "question": "Les ventes d'armes américaines à Israël, d'un montant de près de 7 milliards de dollars, vont-elles s'intensifier ou être freinées par l'opposition démocrate et les conséquences de la guerre à Gaza d'ici fin 2027 ?",
-    "mots_cles": [
-     "ventes d'armes États-Unis Israël",
-     "Jeanne Shaheen",
-     "Gadi Eisenkot",
-     "Gaza",
-     "7 milliards dollars",
-     "Trump administration"
-    ],
-    "rationnel": "La question : Les ventes d'armes américaines à Israël, d'un montant de près de 7 milliards de dollars, vont-elles s'intensifier ou être freinées par l'opposition démocrate et les conséquences de la guerre à Gaza d'ici fin 2027 ? L'issue est ouverte car l'administration Trump avance ces ventes, mais des sénateurs démocrates comme Jeanne Shaheen les condamnent, et la guerre à Gaza continue de faire des victimes. Le scénario favorable verrait un blocage partiel ou un réexamen sous pression du Congrès ; le stable maintiendrait le rythme actuel ; le dégradé verrait une accélération des livraisons malgré les critiques. L'enjeu pour un lecteur français est de comprendre l'évolution du conflit israélo-palestinien et le rôle des États-Unis dans son armement.",
-    "retenu": true,
-    "scenarios": {
-     "favorable": "L'opposition démocrate au Congrès parvient à bloquer ou réduire significativement les ventes d'armes, avec un réexamen après la rencontre Trump-Eisenkot, limitant les livraisons à moins de 3 milliards de dollars d'ici fin 2027.",
-     "stable": "Les ventes d'armes se poursuivent au rythme annoncé, avec des livraisons atteignant environ 7 milliards de dollars d'ici fin 2027, sans changement majeur malgré les critiques.",
-     "degrade": "L'administration Trump accélère les ventes d'armes, dépassant 10 milliards de dollars d'ici fin 2027, en contournant l'opposition démocrate, intensifiant le conflit à Gaza."
-    },
+    "horizon": "",
+    "accroche": "",
     "registre": "geopolitique",
-    "horizon": "moyen",
-    "contexte": "L'administration Trump a avancé près de 7 milliards de dollars de ventes d'armes à Israël, incluant 13 cas de ventes d'armes, selon un porte-parole du Département d'État. La sénatrice démocrate Jeanne Shaheen a condamné ces ventes, exprimant des inquiétudes malgré son optimisme pour le nouveau leadership israélien. Depuis la trêve, au moins 1 735 Palestiniens ont été tués à Gaza. Le président Trump doit rencontrer le nouveau Premier ministre israélien Gadi Eisenkot en Floride."
+    "contexte": "",
+    "motif_ecart": "Cyberattaque ponctuelle, sans mécanisme de fond ni issue ouverte à trois scénarios.",
+    "scenarios": {
+     "favorable": "",
+     "stable": "",
+     "degrade": ""
+    },
+    "a_verifier": "",
+    "importance": 2,
+    "note_enjeu": 1,
+    "question": "",
+    "mots_cles": [],
+    "rationnel": "",
+    "doublon_de": null,
+    "retenu": false
    },
    "decision": "écarté",
-   "motif": "porte 4 : doublon de « Vente d'armes à Israël : la guerre à Gaza va-t-elle s'intensifier ? »",
+   "motif": "porte 6 : section « Géopolitique » déjà approvisionnée (74 sujets en attente)",
    "domaine": "geopolitique"
   },
   {
    "id": "la-roumanie-accuse-la-russie-d-avoir-attaque-des-navires-mar",
-   "rang": 22,
+   "rang": 25,
    "titre_brut": "La Roumanie accuse la Russie d'avoir attaqué des navires marchands en mer Noire, l'UE condamne",
    "score": {
     "couverture": 40.0,
@@ -2105,53 +2320,50 @@
     "economie"
    ],
    "medias": [
+    "20 Minutes",
+    "BFM TV",
     "Euractiv",
     "Euronews",
     "France 24",
     "France Info",
-    "Kyiv Independent",
     "Le Monde",
     "Le Nouvel Obs",
-    "Politico Europe",
+    "Libération",
     "RFI",
-    "RTE",
-    "Radio-Canada",
-    "Straits Times",
-    "The Globe and Mail",
-    "The Hindu"
+    "RTBF",
+    "Radio-Canada"
    ],
    "pays": [
+    "BE",
     "CA",
     "EU",
-    "FR",
-    "IE",
-    "IN",
-    "SG",
-    "UA"
+    "FR"
    ],
    "familles": [
     "actu"
    ],
-   "date_la_plus_recente": "2026-12-19T22:32:38+01:00",
+   "date_la_plus_recente": "2026-12-20T05:20:36+00:00",
    "articles": [
     {
-     "source": "Straits Times",
-     "titre": "Romania’s president blames Russia for drone strikes on ships in the Black Sea",
-     "lien": "https://www.straitstimes.com/world/europe/romanian-president-blames-russia-for-drone-strikes-on-ships-in-the-black-sea",
-     "resume": "Eighteen ships have been hit off the coasts of Romania and Bulgaria since October 2026."
+     "source": "Le Monde — une",
+     "titre": "EN DIRECT, guerre en Ukraine : les attaques de drones contre trois navires marchands en mer Noire, attribuées à la Russie, continuent de susciter des réactions",
+     "lien": "https://www.lemonde.fr/international/live/2026/12/20/en-direct-guerre-en-ukraine-les-attaques-de-drones-contre-trois-navires-marchands-en-mer-noire-attribuees-a-la-russie-continue-de-susciter-des-reactions_6823647_3210.html",
+     "resume": "L’UE a annoncé préparer « un protocole d’urgence » en cas « d’actes hostiles » envers ses Etats membres. La Roumanie a abattu, samedi après-midi, un drone ayant violé son espace aérien au-dessus de la mer Noire, au lende",
+     "image": "https://img.lemde.fr/2026/12/18/0/0/3506/1753/644/322/60/0/fbe6f44_ftp-1-rke99ajlfeqi-2026-12-18t155649z-605160640-rc2fapa138ko-rtrmadp-3-ukraine-crisis-romania-blacksea.JPG"
     },
     {
-     "source": "The Hindu — international",
-     "titre": "Romanian President blames Russia for drone attacks against 3 ships in Black Sea",
-     "lien": "https://www.thehindu.com/news/international/romanian-president-blames-russia-for-drone-attacks-against-3-ships-in-black-sea/article71836070.ece",
-     "resume": "The President’s remarks also came days after the Defense Ministry said a string of sabotage attempts allegedly coordinated by Russia had been foiled in recent months",
-     "image": "https://th-i.thgim.com/public/incoming/a9ry54/article71836156.ece/alternates/LANDSCAPE_1200/Belgium_Europe_Summit_75_85.jpg"
+     "source": "Le Monde — international",
+     "titre": "EN DIRECT, guerre en Ukraine : les attaques de drones contre trois navires marchands en mer Noire, attribuées à la Russie, continuent de susciter des réactions",
+     "lien": "https://www.lemonde.fr/international/live/2026/12/20/en-direct-guerre-en-ukraine-les-attaques-de-drones-contre-trois-navires-marchands-en-mer-noire-attribuees-a-la-russie-continue-de-susciter-des-reactions_6823647_3210.html",
+     "resume": "L’UE a annoncé préparer « un protocole d’urgence » en cas « d’actes hostiles » envers ses Etats membres. La Roumanie a abattu, samedi après-midi, un drone ayant violé son espace aérien au-dessus de la mer Noire, au lende",
+     "image": "https://img.lemde.fr/2026/12/18/0/0/3506/1753/644/322/60/0/fbe6f44_ftp-1-rke99ajlfeqi-2026-12-18t155649z-605160640-rc2fapa138ko-rtrmadp-3-ukraine-crisis-romania-blacksea.JPG"
     },
     {
-     "source": "Politico Europe",
-     "titre": "Three ships hit by drones off Romania’s Black Sea coast",
-     "lien": "https://www.politico.eu/article/three-ships-hit-by-drones-black-sea-coast-romania/?utm_source=RSS_Feed&utm_medium=RSS&utm_campaign=RSS_Syndication",
-     "resume": "A security briefing is taking place Saturday morning to discuss the incident with Romanian President Nicuşor Dan."
+     "source": "Le Monde — Europe",
+     "titre": "EN DIRECT, guerre en Ukraine : les attaques de drones contre trois navires marchands en mer Noire, attribuées à la Russie, continuent de susciter des réactions",
+     "lien": "https://www.lemonde.fr/international/live/2026/12/20/en-direct-guerre-en-ukraine-les-attaques-de-drones-contre-trois-navires-marchands-en-mer-noire-attribuees-a-la-russie-continue-de-susciter-des-reactions_6823647_3210.html",
+     "resume": "L’UE a annoncé préparer « un protocole d’urgence » en cas « d’actes hostiles » envers ses Etats membres. La Roumanie a abattu, samedi après-midi, un drone ayant violé son espace aérien au-dessus de la mer Noire, au lende",
+     "image": "https://img.lemde.fr/2026/12/18/0/0/3506/1753/644/322/60/0/fbe6f44_ftp-1-rke99ajlfeqi-2026-12-18t155649z-605160640-rc2fapa138ko-rtrmadp-3-ukraine-crisis-romania-blacksea.JPG"
     }
    ],
    "dossier": {
@@ -2185,9 +2397,9 @@
    "domaine": "geopolitique"
   },
   {
-   "id": "les-renseignements-americains-attribuent-a-la-russie-les-exp",
-   "rang": 23,
-   "titre_brut": "Les renseignements américains attribuent à la Russie les explosions dans une usine d’armement en Serbie, qui ont fait 16 morts et 1700 blessés",
+   "id": "romania-s-president-blames-russia-for-drone-strikes-on-ships",
+   "rang": 26,
+   "titre_brut": "Romania’s president blames Russia for drone strikes on ships in the Black Sea",
    "score": {
     "couverture": 40.0,
     "diversite": 10.0,
@@ -2206,162 +2418,82 @@
     "economie"
    ],
    "medias": [
-    "BFM TV",
-    "Channel NewsAsia",
-    "La Libre",
-    "Le Figaro",
-    "Le Monde",
-    "RTS",
-    "Straits Times"
+    "Kyiv Independent",
+    "Politico Europe",
+    "RTE",
+    "Straits Times",
+    "The Globe and Mail",
+    "The Hindu"
    ],
    "pays": [
-    "BE",
-    "CH",
-    "FR",
-    "SG"
+    "CA",
+    "EU",
+    "IE",
+    "IN",
+    "SG",
+    "UA"
    ],
    "familles": [
     "actu"
    ],
-   "date_la_plus_recente": "2026-12-19T22:10:42+01:00",
+   "date_la_plus_recente": "2026-12-19T22:22:57+05:30",
    "articles": [
     {
-     "source": "Le Monde — international",
-     "titre": "Les renseignements américains attribuent aux services secrets russes les explosions meurtrières dans une usine serbe, selon le « New York Times »",
-     "lien": "https://www.lemonde.fr/international/article/2026/12/19/les-renseignements-americains-attribuent-aux-services-secrets-russes-les-explosions-meurtrieres-dans-une-usine-serbe-selon-le-new-york-times_6823446_3210.html",
-     "resume": "Le président serbe par intérim, Aleksandar Cupic, a annoncé, samedi, à l’issue d’une réunion des plus hauts responsables gouvernementaux et des services de sécurité du pays, que Belgrade allait solliciter une assistance ",
-     "image": "https://img.lemde.fr/2026/12/18/500/0/6000/3000/644/322/60/0/2ea334f_ftp-1-mopl4mlogyau-2026-12-18t174240z-1413529956-rc2l7pabi46g-rtrmadp-3-serbia-blast.JPG"
+     "source": "Straits Times",
+     "titre": "Romania’s president blames Russia for drone strikes on ships in the Black Sea",
+     "lien": "https://www.straitstimes.com/world/europe/romanian-president-blames-russia-for-drone-strikes-on-ships-in-the-black-sea",
+     "resume": "Eighteen ships have been hit off the coasts of Romania and Bulgaria since October 2026."
     },
     {
-     "source": "Le Monde — Europe",
-     "titre": "Les renseignements américains attribuent aux services secrets russes les explosions meurtrières dans une usine serbe, selon le « New York Times »",
-     "lien": "https://www.lemonde.fr/international/article/2026/12/19/les-renseignements-americains-attribuent-aux-services-secrets-russes-les-explosions-meurtrieres-dans-une-usine-serbe-selon-le-new-york-times_6823446_3210.html",
-     "resume": "Le président serbe par intérim, Aleksandar Cupic, a annoncé, samedi, à l’issue d’une réunion des plus hauts responsables gouvernementaux et des services de sécurité du pays, que Belgrade allait solliciter une assistance ",
-     "image": "https://img.lemde.fr/2026/12/18/500/0/6000/3000/644/322/60/0/2ea334f_ftp-1-mopl4mlogyau-2026-12-18t174240z-1413529956-rc2l7pabi46g-rtrmadp-3-serbia-blast.JPG"
+     "source": "The Hindu — international",
+     "titre": "Romanian President blames Russia for drone attacks against 3 ships in Black Sea",
+     "lien": "https://www.thehindu.com/news/international/romanian-president-blames-russia-for-drone-attacks-against-3-ships-in-black-sea/article71836070.ece",
+     "resume": "The President’s remarks also came days after the Defense Ministry said a string of sabotage attempts allegedly coordinated by Russia had been foiled in recent months",
+     "image": "https://th-i.thgim.com/public/incoming/a9ry54/article71836156.ece/alternates/LANDSCAPE_1200/Belgium_Europe_Summit_75_85.jpg"
     },
     {
-     "source": "Le Figaro — à la une",
-     "titre": "Les renseignements américains attribuent à la Russie les explosions dans une usine d’armement en Serbie, qui ont fait 16 morts et 1700 blessés",
-     "lien": "https://www.lefigaro.fr/international/les-renseignements-americains-attribuent-a-la-russie-les-explosions-dans-une-usine-d-armement-en-serbie-qui-ont-fait-16-morts-et-1700-blesses-20261219",
-     "resume": "Cette attribution intervient une semaine avant l’élection d’un nouveau président en Serbie."
+     "source": "Politico Europe",
+     "titre": "Three ships hit by drones off Romania’s Black Sea coast",
+     "lien": "https://www.politico.eu/article/three-ships-hit-by-drones-black-sea-coast-romania/?utm_source=RSS_Feed&utm_medium=RSS&utm_campaign=RSS_Syndication",
+     "resume": "A security briefing is taking place Saturday morning to discuss the incident with Romanian President Nicuşor Dan."
     }
    ],
    "dossier": {
-    "note_enjeu": 4,
-    "motif_ecart": "",
-    "doublon_de": null,
-    "importance": 4,
-    "a_verifier": "Confirmer la date exacte de l'explosion (13 décembre ?), le nombre de morts et blessés, la source du New York Times, la réaction officielle serbe, et le calendrier électoral.",
-    "accroche": "Explosion en Serbie : la Russie a-t-elle saboté une usine d'armement ?",
-    "question": "L'attribution par les renseignements américains des explosions meurtrières dans une usine serbe aux services secrets russes va-t-elle modifier l'équilibre régional et l'élection présidentielle serbe dans la semaine à venir ?",
-    "mots_cles": [
-     "Serbie",
-     "explosion usine armement",
-     "renseignements américains",
-     "Russie",
-     "Aleksandar Cupic",
-     "élection présidentielle Serbie 2026",
-     "sabotage"
-    ],
-    "rationnel": "La question : L'attribution par les renseignements américains des explosions meurtrières dans une usine serbe aux services secrets russes va-t-elle modifier l'équilibre régional et l'élection présidentielle serbe dans la semaine à venir ? L'issue est ouverte car la Serbie, candidate à l'UE mais proche de la Russie, doit choisir entre une enquête internationale et un apaisement avec Moscou, tandis que l'élection présidentielle du 27 décembre 2026 peut basculer selon la réaction du président par intérim Aleksandar Cupic. L'enjeu pour un lecteur français est la stabilité des Balkans et la crédibilité de l'UE face à une ingérence russe présumée.",
-    "retenu": true,
-    "scenarios": {
-     "favorable": "La Serbie ouvre une enquête internationale, l'UE soutient fermement Belgrade, et le candidat pro-européen remporte l'élection, isolant la Russie dans les Balkans.",
-     "stable": "La Serbie condamne verbalement mais ne rompt pas avec Moscou, l'élection se déroule sans changement majeur, et les tensions restent contenues.",
-     "degrade": "Belgrade rejette les accusations américaines, l'élection est remportée par un candidat pro-russe, et la région des Balkans entre dans une nouvelle phase d'instabilité."
-    },
-    "registre": "geopolitique",
     "horizon": "court",
-    "contexte": "Le 13 décembre 2026, une explosion dans une usine d'armement en Serbie a fait 16 morts et 1700 blessés. Le 20 décembre, le New York Times révèle que les renseignements américains attribuent l'attaque aux services secrets russes. Le président serbe par intérim Aleksandar Cupic annonce que Belgrade va solliciter une enquête internationale. L'élection présidentielle serbe est prévue une semaine plus tard, le 27 décembre 2026."
+    "accroche": "Les frappes russes en mer Noire peuvent-elles élargir la guerre à l'OTAN ?",
+    "registre": "geopolitique",
+    "contexte": "Le 19 décembre 2026, trois navires marchands ont été touchés par des drones près des côtes roumaines en mer Noire. Le président roumain Nicușor Dan a accusé la Russie sans équivoque. Depuis octobre 2026, 18 navires ont été frappés dans la zone. La Roumanie a convoqué une réunion de sécurité et consulté ses alliés de l'OTAN.",
+    "motif_ecart": "",
+    "scenarios": {
+     "favorable": "L'OTAN condamne fermement mais évite une confrontation directe, renforçant la présence navale en mer Noire sans incident majeur. Aucun nouveau navire de l'OTAN n'est touché d'ici fin 2027.",
+     "stable": "Les frappes russes se poursuivent de manière sporadique, sans atteindre de navires de l'OTAN, mais la tension reste élevée. Le nombre de navires touchés reste sous la barre des 30 en 2027.",
+     "degrade": "Un navire de l'OTAN est touché, déclenchant une riposte militaire limitée de l'Alliance et une escalade régionale, avec des échanges de tirs en mer Noire."
+    },
+    "a_verifier": "Nombre exact de navires touchés (18 depuis octobre, 3 le 19 décembre). Position précise des frappes (eaux territoriales roumaines ou internationales). Réaction officielle de l'OTAN.",
+    "importance": 4,
+    "note_enjeu": 4,
+    "question": "Les frappes de drones russes contre des navires marchands en mer Noire, près des côtes roumaines, vont-elles conduire à une escalade militaire directe entre la Russie et l'OTAN d'ici 2027 ?",
+    "mots_cles": [
+     "Roumanie",
+     "Russie",
+     "drones",
+     "mer Noire",
+     "OTAN",
+     "navires marchands",
+     "escalade"
+    ],
+    "rationnel": "La question : Les frappes de drones russes contre des navires marchands en mer Noire, près des côtes roumaines, vont-elles conduire à une escalade militaire directe entre la Russie et l'OTAN d'ici 2027 ? L'issue est ouverte car la Roumanie, membre de l'OTAN, accuse la Russie d'avoir frappé 18 navires depuis octobre 2026, dont 3 le 19 décembre dans ses eaux territoriales. L'OTAN doit décider d'une réponse collective, entre fermeté et apaisement. L'enjeu pour un lecteur français est l'élargissement du conflit ukrainien à un affrontement direct entre l'OTAN et la Russie, avec des conséquences sécuritaires et économiques majeures.",
+    "doublon_de": null,
+    "retenu": true
    },
    "decision": "écarté",
-   "motif": "porte 4 : doublon de « Explosion meurtrière en Serbie : l'enquête peut-elle révéler un sabotage et changer la don »",
+   "motif": "porte 4 : doublon de « Ukraine : l'intensification des frappes sur les raffineries russes peut-elle faire bascule »",
    "domaine": "geopolitique"
   },
   {
-   "id": "manifestation-a-paris-la-justice-confirme-le-rassemblement-s",
-   "rang": 24,
-   "titre_brut": "Manifestation à Paris: la justice confirme le «rassemblement statique», les organisateurs le refusent",
-   "score": {
-    "couverture": 20.0,
-    "diversite": 2.5,
-    "profondeur": 20,
-    "fraicheur": 15,
-    "nouveaute": 15,
-    "total": 72.5
-   },
-   "theme": null,
-   "saturation_theme": {
-    "theme": null,
-    "editions_14j": 0
-   },
-   "registres_probables": [
-    "economie",
-    "france",
-    "culture"
-   ],
-   "medias": [
-    "France Culture",
-    "Libération",
-    "Mediapart"
-   ],
-   "pays": [
-    "FR"
-   ],
-   "familles": [
-    "actu",
-    "fond"
-   ],
-   "date_la_plus_recente": "2026-12-19T17:00:00+00:00",
-   "articles": [
-    {
-     "source": "Libération — économie",
-     "titre": "Manifestation du 19 décembre à Paris : la justice donne raison à la préfecture et maintient le «rassemblement statique»",
-     "lien": "https://www.liberation.fr/economie/social/manifestation-du-19-decembre-la-prefecture-interdit-le-parcours-propose-par-la-cgt-et-impose-un-rassemblement-statique-20261217_BNJCGSN4F5DE3BGXMMREGX2WFA/",
-     "resume": "Les organisateurs, qui s’étaient élevés contre le rassemblement alternatif proposé par les services préfectoraux, n’ont pas obtenu gain de cause auprès du tribunal administratif. La manifestation du 19 décembre aura bien"
-    },
-    {
-     "source": "Mediapart",
-     "titre": "Manifestation à Paris: la justice confirme le «rassemblement statique», les organisateurs le refusent",
-     "lien": "https://www.mediapart.fr/journal/france/191226/manifestation-paris-la-justice-confirme-le-rassemblement-statique-les-organisateurs-le-refusent",
-     "resume": "Le tribunal administratif de Paris a rejeté vendredi le recours déposé contre l’interdiction de la manifestation parisienne le 19 décembre. La CGT, l’Unef et l’Union étudiante dénoncent un\" \"«encagement de la revendicati"
-    },
-    {
-     "source": "France Culture",
-     "titre": "À Paris, des manifestants déçus par le seul rassemblement statique autorisé pour le 19 décembre",
-     "lien": "https://www.radiofrance.fr/franceculture/podcasts/journal-de-18h/journal-de-18h-emission-du-samedi-19-decembre-2026-6042178",
-     "resume": "Une mobilisation en baisse et un dispositif de sécurité massif. À Paris, par crainte d'un nouveau 17 octobre, le seul rassemblement autorisé était statique. Les participants venus sont déçus, d'autres ont rejoint des man",
-     "image": "https://www.radiofrance.fr/pikapi/images/44268c42-8147-4d9c-9df0-6f5775fb83e1/720x405?webp=false"
-    }
-   ],
-   "dossier": {
-    "note_enjeu": 1,
-    "motif_ecart": "Événement ponctuel sans issue ouverte : la manifestation a eu lieu, le sujet est clos.",
-    "doublon_de": null,
-    "importance": 2,
-    "a_verifier": "",
-    "accroche": "",
-    "question": "",
-    "mots_cles": [],
-    "rationnel": "",
-    "retenu": false,
-    "scenarios": {
-     "favorable": "",
-     "stable": "",
-     "degrade": ""
-    },
-    "registre": "france",
-    "horizon": "",
-    "contexte": ""
-   },
-   "decision": "écarté",
-   "motif": "porte 6 : section « Actu. française » déjà approvisionnée (18 sujets en attente)",
-   "domaine": "france"
-  },
-  {
-   "id": "rachat-de-sfr-bouygues-telecom-free-et-orange-signent-et-pre",
-   "rang": 25,
-   "titre_brut": "Rachat de SFR : BOUYGUES TELECOM, FREE et ORANGE signent et prévoient 750 millions d’euros d’avance",
+   "id": "bouygues-telecom-free-et-orange-concluent-un-accord-final-av",
+   "rang": 27,
+   "titre_brut": "Bouygues Telecom, Free et Orange concluent un accord final avec Patrick Drahi pour racheter SFR",
    "score": {
     "couverture": 40.0,
     "diversite": 2.5,
@@ -2416,32 +2548,41 @@
     }
    ],
    "dossier": {
-    "note_enjeu": 3,
-    "motif_ecart": "Doublon avec 'Le rachat de SFR par Orange, Free et Bouygues Telecom peut-il remodeler le marché français des télécoms ?' déjà en file.",
-    "doublon_de": null,
-    "importance": 3,
-    "a_verifier": "",
-    "accroche": "",
-    "question": "",
-    "mots_cles": [],
-    "rationnel": "",
-    "retenu": false,
-    "scenarios": {
-     "favorable": "",
-     "stable": "",
-     "degrade": ""
-    },
+    "horizon": "moyen",
+    "accroche": "Le rachat de SFR par ses concurrents va-t-il remodeler le marché français des télécoms ?",
     "registre": "economie",
-    "horizon": "",
-    "contexte": ""
+    "contexte": "Le 19 décembre 2026, Orange, Free et Bouygues Telecom ont signé un accord final avec Patrick Drahi pour racheter SFR pour 20,35 milliards d'euros. Un accord social prévoit que 5 000 des 8 000 salariés de SFR se voient proposer un CDI chez l'un des trois repreneurs. Les négociations ont duré six mois.",
+    "motif_ecart": "",
+    "scenarios": {
+     "favorable": "L'Autorité de la concurrence impose des conditions qui préservent une concurrence suffisante, les trois opérateurs investissent dans les réseaux et les prix restent stables pour les consommateurs d'ici 2028.",
+     "stable": "Le rachat est approuvé sans conditions majeures, la concurrence se maintient à trois acteurs principaux, les prix augmentent modérément (moins de 5 % par an) d'ici 2028.",
+     "degrade": "La concentration réduit la concurrence, les prix des abonnements augmentent de plus de 10 % d'ici 2028 et la qualité de service se dégrade faute d'investissements."
+    },
+    "a_verifier": "Décision de l'Autorité de la concurrence, détails de l'accord social, répartition exacte des actifs entre les trois opérateurs.",
+    "importance": 4,
+    "note_enjeu": 5,
+    "question": "Le rachat de SFR par Orange, Free et Bouygues Telecom pour 20,35 milliards d'euros va-t-il réduire la concurrence et augmenter les prix pour les consommateurs français d'ici 2028 ?",
+    "mots_cles": [
+     "SFR",
+     "Orange",
+     "Free",
+     "Bouygues Telecom",
+     "Patrick Drahi",
+     "rachat",
+     "20,35 milliards",
+     "télécoms"
+    ],
+    "rationnel": "La question : Le rachat de SFR par Orange, Free et Bouygues Telecom pour 20,35 milliards d'euros va-t-il réduire la concurrence et augmenter les prix pour les consommateurs français d'ici 2028 ? L'issue est ouverte car l'accord final signé le 19 décembre 2026 prévoit la répartition des actifs et des salariés entre les trois opérateurs, mais l'Autorité de la concurrence doit encore se prononcer. Le scénario favorable verrait des synergies et des investissements maintenir la compétitivité ; le scénario stable maintiendrait une concurrence modérée ; le scénario dégradé verrait une concentration excessive et une hausse des tarifs. L'enjeu pour un lecteur français est direct : le prix de ses abonnements mobile et fixe, et la qualité du réseau.",
+    "doublon_de": null,
+    "retenu": true
    },
    "decision": "écarté",
-   "motif": "porte 6 : section « Économie & finance » déjà approvisionnée (14 sujets en attente)",
+   "motif": "porte 4 : doublon de « Le rachat de SFR par Orange, Free et Bouygues Telecom peut-il remodeler le marché français »",
    "domaine": "economie"
   },
   {
    "id": "india-and-eu-sign-mother-of-all-deals-as-trump-reshapes-glob",
-   "rang": 26,
+   "rang": 28,
    "titre_brut": "India and EU sign 'mother of all deals' as Trump reshapes global trade",
    "score": {
     "couverture": 20.0,
@@ -2529,9 +2670,9 @@
    "domaine": "economie"
   },
   {
-   "id": "un-avion-air-france-paris-miami-deroute-vers-l-islande-apres",
-   "rang": 27,
-   "titre_brut": "Un avion Air France Paris-Miami dérouté vers l’Islande après le déclenchement d’une alarme à bord",
+   "id": "un-vol-air-france-paris-miami-deroute-vers-l-islande-apres-u",
+   "rang": 29,
+   "titre_brut": "Un vol Air France Paris-Miami dérouté vers l'Islande après une alerte à bord",
    "score": {
     "couverture": 33.3,
     "diversite": 7.5,
@@ -2546,8 +2687,7 @@
     "editions_14j": 0
    },
    "registres_probables": [
-    "economie",
-    "france"
+    "economie"
    ],
    "medias": [
     "Euronews",
@@ -2588,24 +2728,24 @@
     }
    ],
    "dossier": {
-    "note_enjeu": 0,
-    "motif_ecart": "Fait divers sans enjeu de fond : incident technique sans conséquence ouverte.",
-    "doublon_de": null,
-    "importance": 1,
-    "a_verifier": "",
+    "horizon": "",
     "accroche": "",
-    "question": "",
-    "mots_cles": [],
-    "rationnel": "",
-    "retenu": false,
+    "registre": "aucun",
+    "contexte": "",
+    "motif_ecart": "Fait divers sans enjeu prospectif : incident technique isolé, pas de mécanisme de fond ni de conséquence ouverte.",
     "scenarios": {
      "favorable": "",
      "stable": "",
      "degrade": ""
     },
-    "registre": "aucun",
-    "horizon": "",
-    "contexte": ""
+    "a_verifier": "",
+    "importance": 1,
+    "note_enjeu": 0,
+    "question": "",
+    "mots_cles": [],
+    "rationnel": "",
+    "doublon_de": null,
+    "retenu": false
    },
    "decision": "écarté",
    "motif": "porte 2 : ne relève d'aucun de nos domaines (« aucun »)",
@@ -2613,7 +2753,7 @@
   },
   {
    "id": "scientists-discover-first-new-land-mammal-in-the-us-for-88-y",
-   "rang": 28,
+   "rang": 30,
    "titre_brut": "Scientists discover first new land mammal in the US for 88 years",
    "score": {
     "couverture": 20.0,
@@ -2693,8 +2833,88 @@
    "domaine": "sciences"
   },
   {
+   "id": "l-info-du-jour-19-decembre-2026-matin",
+   "rang": 31,
+   "titre_brut": "L’info du jour | 19 décembre 2026 - Matin",
+   "score": {
+    "couverture": 13.3,
+    "diversite": 5.0,
+    "profondeur": 20,
+    "fraicheur": 15,
+    "nouveaute": 15,
+    "total": 68.3
+   },
+   "theme": null,
+   "saturation_theme": {
+    "theme": null,
+    "editions_14j": 0
+   },
+   "registres_probables": [
+    "culture"
+   ],
+   "medias": [
+    "Euronews",
+    "France Culture"
+   ],
+   "pays": [
+    "EU",
+    "FR"
+   ],
+   "familles": [
+    "actu",
+    "fond"
+   ],
+   "date_la_plus_recente": "2026-12-19T18:00:34+01:00",
+   "articles": [
+    {
+     "source": "France Culture",
+     "titre": "JOURNAL DE 09H00 du samedi 19 décembre 2026",
+     "lien": "https://www.radiofrance.fr/franceculture/podcasts/journal-de-9h/journal-de-09h00-du-samedi-19-decembre-2026-1882711",
+     "resume": "",
+     "image": "https://www.radiofrance.fr/pikapi/images/c40977bc-bd76-466b-9912-39d4b0a1b7af/720x405?webp=false"
+    },
+    {
+     "source": "Euronews (fr)",
+     "titre": "L’info du jour | 19 décembre 2026 - Soir",
+     "lien": "https://fr.euronews.com/video/2026/12/19/linfo-du-jour-19-decembre-2026-soir",
+     "resume": "Suivez les derniers développements de l'actualité en Europe et dans le monde en ce 19 décembre 2026. Retrouvez les dernières infos sur la politique, l'économie, la culture et le divertissement.",
+     "image": "https://images.euronews.com/articles/stories/10/04/19/41/696x392_cmsv2_0016f149-df26-5ee5-9442-f1e7f417682a-10041941.jpg"
+    },
+    {
+     "source": "Euronews (fr)",
+     "titre": "L’info du jour | 19 décembre 2026 - Mi-journée",
+     "lien": "https://fr.euronews.com/video/2026/12/19/linfo-du-jour-19-decembre-2026-mi-journee",
+     "resume": "Suivez les derniers développements de l'actualité en Europe et dans le monde en ce 19 décembre 2026. Retrouvez les dernières infos sur la politique, l'économie, la culture et le divertissement.",
+     "image": "https://images.euronews.com/articles/stories/10/04/17/61/696x392_cmsv2_5f44ad5c-b3a1-58e4-946d-daf19469b8e8-10041761.jpg"
+    }
+   ],
+   "dossier": {
+    "horizon": "",
+    "accroche": "",
+    "registre": "aucun",
+    "contexte": "",
+    "motif_ecart": "Simple journal d'actualité, pas un sujet spécifique.",
+    "scenarios": {
+     "favorable": "",
+     "stable": "",
+     "degrade": ""
+    },
+    "a_verifier": "",
+    "importance": 1,
+    "note_enjeu": 0,
+    "question": "",
+    "mots_cles": [],
+    "rationnel": "",
+    "doublon_de": null,
+    "retenu": false
+   },
+   "decision": "écarté",
+   "motif": "porte 2 : ne relève d'aucun de nos domaines (« aucun »)",
+   "domaine": null
+  },
+  {
    "id": "should-you-save-the-best-for-last-not-always-according-to-ps",
-   "rang": 29,
+   "rang": 32,
    "titre_brut": "Should you save the best for last? Not always, according to psychology",
    "score": {
     "couverture": 13.3,
@@ -2710,8 +2930,8 @@
     "editions_14j": 0
    },
    "registres_probables": [
-    "geopolitique",
     "economie",
+    "geopolitique",
     "sciences"
    ],
    "medias": [
@@ -2768,7 +2988,7 @@
   },
   {
    "id": "ce-que-l-on-sait-de-l-incendie-qui-a-touche-le-site-industri",
-   "rang": 30,
+   "rang": 33,
    "titre_brut": "Ce que l’on sait de l’incendie qui a touché le site industriel de Safran classé Seveso à Molsheim",
    "score": {
     "couverture": 33.3,
@@ -2784,8 +3004,8 @@
     "editions_14j": 0
    },
    "registres_probables": [
-    "france",
-    "economie"
+    "economie",
+    "france"
    ],
    "medias": [
     "France Info",
@@ -2849,7 +3069,7 @@
   },
   {
    "id": "a-woman-buried-in-france-23-000-years-ago-carried-siberian-d",
-   "rang": 31,
+   "rang": 34,
    "titre_brut": "A woman buried in France 23,000 years ago carried Siberian DNA, revealing long-distance contacts during the ice age",
    "score": {
     "couverture": 13.3,
@@ -2865,8 +3085,8 @@
     "editions_14j": 0
    },
    "registres_probables": [
-    "geopolitique",
     "economie",
+    "geopolitique",
     "sciences"
    ],
    "medias": [
@@ -2922,89 +3142,8 @@
    "domaine": "sciences"
   },
   {
-   "id": "us-v-p-vance-jeered-during-speech-at-conservative-conference",
-   "rang": 32,
-   "titre_brut": "US V-P Vance jeered during speech at conservative conference",
-   "score": {
-    "couverture": 26.7,
-    "diversite": 10.0,
-    "profondeur": 0,
-    "fraicheur": 15,
-    "nouveaute": 15,
-    "total": 66.7
-   },
-   "theme": null,
-   "saturation_theme": {
-    "theme": null,
-    "editions_14j": 0
-   },
-   "registres_probables": [
-    "geopolitique"
-   ],
-   "medias": [
-    "Al Jazeera",
-    "New York Times",
-    "Straits Times",
-    "The Globe and Mail"
-   ],
-   "pays": [
-    "CA",
-    "QA",
-    "SG",
-    "US"
-   ],
-   "familles": [
-    "actu"
-   ],
-   "date_la_plus_recente": "2026-12-20T03:47:48+00:00",
-   "articles": [
-    {
-     "source": "Al Jazeera",
-     "titre": "US Vice President JD Vance jeered at conservative convention",
-     "lien": "https://www.aljazeera.com/news/2026/12/20/us-vice-president-jd-vance-jeered-at-conservative-convention?traffic_source=rss",
-     "resume": "When Vance takes the stage at the Turning Point event, young men in the crowd chant 'Never Vance' and 'End the war'."
-    },
-    {
-     "source": "Straits Times",
-     "titre": "US V-P Vance jeered during speech at conservative conference",
-     "lien": "https://www.straitstimes.com/world/united-states/us-v-p-vance-jeered-during-speech-at-conservative-conference",
-     "resume": "It underscored heated disputes on the right threatening to complicate Vance's future as a potential presidential candidate."
-    },
-    {
-     "source": "New York Times — une",
-     "titre": "JD Vance Is Jeered During Speech at Conservative Conference",
-     "lien": "https://www.nytimes.com/2026/12/19/us/politics/vance-turning-point-speech-tensions-interruptions.html",
-     "resume": "Vice President JD Vance spoke on Saturday at Turning Point USA’s annual gathering, where he was met with repeated interruptions and hit back at his Republican critics.",
-     "image": "https://static01.nyt.com/images/2026/12/19/multimedia/19POL-VANCE-SPEECH-TPUSA-01-flqj/19POL-VANCE-SPEECH-TPUSA-01-flqj-mediumSquareAt3X.jpg"
-    }
-   ],
-   "dossier": {
-    "note_enjeu": 1,
-    "motif_ecart": "Événement ponctuel sans issue ouverte : une huée lors d'un discours, pas de mécanisme de fond.",
-    "doublon_de": null,
-    "importance": 2,
-    "a_verifier": "",
-    "accroche": "",
-    "question": "",
-    "mots_cles": [],
-    "rationnel": "",
-    "retenu": false,
-    "scenarios": {
-     "favorable": "",
-     "stable": "",
-     "degrade": ""
-    },
-    "registre": "geopolitique",
-    "horizon": "",
-    "contexte": ""
-   },
-   "decision": "écarté",
-   "motif": "porte 6 : section « Géopolitique » déjà approvisionnée (75 sujets en attente)",
-   "domaine": "geopolitique"
-  },
-  {
    "id": "belarus-smuggler-balloon-hits-ryanair-plane-in-lithuania-air",
-   "rang": 33,
+   "rang": 35,
    "titre_brut": "Belarus smuggler balloon hits Ryanair plane in Lithuania airport",
    "score": {
     "couverture": 26.7,
@@ -3081,12 +3220,12 @@
     "question": ""
    },
    "decision": "écarté",
-   "motif": "porte 6 : section « Géopolitique » déjà approvisionnée (75 sujets en attente)",
+   "motif": "porte 6 : section « Géopolitique » déjà approvisionnée (74 sujets en attente)",
    "domaine": "geopolitique"
   },
   {
    "id": "trump-tells-south-korean-president-us-troops-will-be-pulled-",
-   "rang": 34,
+   "rang": 36,
    "titre_brut": "Trump tells South Korean president US troops will be pulled unless trade deficit reduced",
    "score": {
     "couverture": 26.7,
@@ -3173,9 +3312,9 @@
    "domaine": "geopolitique"
   },
   {
-   "id": "une-manifestation-pro-netanyahou-degenere-a-tel-aviv-29-poli",
-   "rang": 35,
-   "titre_brut": "Une manifestation pro-Netanyahou dégénère à Tel Aviv, 29 policiers blessés",
+   "id": "trump-administration-advances-nearly-7-billion-in-arms-sales",
+   "rang": 37,
+   "titre_brut": "Trump administration advances nearly $7 billion in arms sales to Israel",
    "score": {
     "couverture": 33.3,
     "diversite": 10.0,
@@ -3193,79 +3332,82 @@
     "geopolitique"
    ],
    "medias": [
+    "Euronews",
     "Haaretz",
-    "Le Devoir",
-    "Ouest-France",
-    "RTS",
-    "Radio-Canada"
+    "Japan Times",
+    "The Globe and Mail",
+    "The Hindu"
    ],
    "pays": [
     "CA",
-    "CH",
-    "FR",
-    "IL"
+    "EU",
+    "IL",
+    "IN",
+    "JP"
    ],
    "familles": [
     "actu"
    ],
-   "date_la_plus_recente": "2026-12-20T03:43:03+00:00",
+   "date_la_plus_recente": "2026-12-20T07:57:00+09:00",
    "articles": [
     {
-     "source": "Ouest-France",
-     "titre": "Une manifestation pro-Netanyahou dégénère à Tel Aviv, 29 policiers blessés",
-     "lien": "https://www.ouest-france.fr/monde/israel/une-manifestation-pro-netanyahou-degenere-a-tel-aviv-29-policiers-blesses-8f9d1d52-fc0f-11f1-ac39-07ca3283b1bc?utm_source=fluxpublicactu&utm_medium=fluxrss&utm_campaign=banquedecontenu",
-     "resume": "Plusieurs milliers de personnes sont descendues dans les rues de Tel Aviv pour manifester leur soutien à l’ancien Premier ministre israélien, mais ce rassemblement a dégénéré en affrontement avec la police.",
-     "image": "https://media.ouest-france.fr/v1/pictures/MjAyNjEyZGI5MzdkMDBkNDdjZWI3NjNhN2E1MzRhZTQxYmYyOWU?width=320&height=240&focuspoint=50%2C25&cropresize=1&client_id=bpeditorial&sign=3b606a777ee06d9e56b8e155fac015d3890a96bc6d46daabd2a4c39e68c1a30a"
+     "source": "Euronews",
+     "titre": "Trump administration advances nearly $7 billion in arms sales to Israel",
+     "lien": "https://www.euronews.com/2026/12/19/trump-administration-advances-nearly-7-billion-in-arms-sales-to-israel",
+     "resume": "US Senator Jeanne Shaheen, a Democrat from New Hampshire, has condemned the sales, saying that despite being optimistic for Israel's new leadership, she was concerned the delivery of \"tens of thousands of pounds of offen"
     },
     {
-     "source": "RTS (Suisse)",
-     "titre": "Vingt-neuf policiers blessés lors d'une manifestation pro-Netanyahu à Tel-Aviv",
-     "lien": "https://www.rts.ch/info/monde/2026/article/tel-aviv-29-policiers-blesses-dans-des-heurts-pro-netanyahu-29453782.html?rts_source=rss_t",
-     "resume": "Une manifestation pro-Netanyahu a dégénéré samedi soir à Tel-Aviv, tournant à l'affrontement avec la police. Celle-ci dénombre 20 personnes interpellées après des heurts d'une intensité inhabituelle en Israël."
+     "source": "Japan Times",
+     "titre": "Trump administration moves to send Israel nearly $7 billion in arms",
+     "lien": "https://www.japantimes.co.jp/news/2026/12/20/world/politics/trump-israel-us-arms-deal/",
+     "resume": "A State Department spokesperson said that the 13 arms sales cases also included the United Arab Emirates, El Salvador and Georgia.",
+     "image": "https://www.japantimes.co.jp/japantimes/uploads/images/2026/12/20/thumbs/400x400/580083.jpg"
     },
     {
-     "source": "Haaretz (Israël)",
-     "titre": "Pro-Netanyahu protest ends in Tel Aviv; police say 45 arrested, 43 officers wounded",
-     "lien": "https://www.haaretz.com/israel-news/2026-12-19/ty-article-live/.premium/netanyahu-expected-to-address-thousands-at-right-wing-rally-against-eisenkot/000001a2-8f17-deb3-adbe-cfd79e080000",
-     "resume": "",
-     "image": "https://img.haarets.co.il/bs/000001a2-9042-de99-a1bb-96fba1d40000/41/a0/4f0b6ea14302a61ec85019d26834/543177-2.jpg?width=108&height=81"
+     "source": "The Hindu — international",
+     "titre": "U.S. approves $6 billion in arms sales to Israel",
+     "lien": "https://www.thehindu.com/news/international/us-approves-6-billion-in-arms-sales-to-israel/article71834187.ece",
+     "resume": "After more than three years of war, Israel continues to strike Gaza frequently, killing at least 1,735 Palestinians since a ceasefire was brokered",
+     "image": "https://th-i.thgim.com/public/incoming/tc4i58/article71834197.ece/alternates/LANDSCAPE_1200/Army_Drones_52948.jpg"
     }
    ],
    "dossier": {
-    "note_enjeu": 3,
-    "motif_ecart": "",
-    "doublon_de": null,
-    "importance": 3,
-    "a_verifier": "Nombre exact de manifestants, bilan actualisé des blessés et arrestations, réactions officielles du gouvernement Eisenkot.",
-    "accroche": "Israël : les manifestations pro-Netanyahou peuvent-elles déstabiliser le nouveau gouvernement ?",
-    "question": "Les manifestations pro-Netanyahou à Tel Aviv peuvent-elles déstabiliser le nouveau gouvernement d'Eisenkot d'ici la fin de son mandat ?",
-    "mots_cles": [
-     "Netanyahou",
-     "Tel Aviv",
-     "manifestation",
-     "Eisenkot",
-     "Israël",
-     "policiers blessés"
-    ],
-    "rationnel": "La question : les manifestations pro-Netanyahou à Tel Aviv peuvent-elles déstabiliser le nouveau gouvernement d'Eisenkot d'ici la fin de son mandat ? L'issue est ouverte car Netanyahou multiplie les appels à la mobilisation pour renverser le gouvernement, mais le nombre de manifestants et la réponse policière détermineront l'ampleur du mouvement. L'enjeu pour un lecteur français est la stabilité d'Israël, allié clé, et ses conséquences sur la région.",
-    "retenu": true,
-    "scenarios": {
-     "favorable": "Le gouvernement Eisenkot parvient à contenir les manifestations, le nombre de participants diminue et Netanyahou perd son influence, stabilisant le pouvoir.",
-     "stable": "Les manifestations se poursuivent à un rythme régulier sans déstabiliser le gouvernement, mais sans disparaître, créant une tension durable.",
-     "degrade": "Les manifestations s'intensifient, le nombre de blessés et d'arrestations augmente, forçant Eisenkot à négocier ou à convoquer des élections anticipées."
-    },
-    "registre": "geopolitique",
     "horizon": "court",
-    "contexte": "Le 19 décembre 2026, une manifestation pro-Netanyahou à Tel Aviv a dégénéré en affrontements avec la police, faisant 29 policiers blessés et 45 arrestations selon Haaretz. L'ancien Premier ministre Netanyahou appelle à renverser le nouveau gouvernement de Gadi Eisenkot. Plusieurs milliers de personnes ont participé au rassemblement."
+    "accroche": "Les ventes d'armes américaines à Israël peuvent-elles intensifier la guerre à Gaza ?",
+    "registre": "geopolitique",
+    "contexte": "L'administration Trump a avancé près de 7 milliards de dollars de ventes d'armes à Israël, incluant des bombes lourdes et des missiles intercepteurs. La sénatrice Jeanne Shaheen a condamné ces ventes. Le Premier ministre israélien Gadi Eisenkot doit rencontrer Trump en Floride. Depuis le cessez-le-feu, au moins 1 735 Palestiniens ont été tués à Gaza.",
+    "motif_ecart": "",
+    "scenarios": {
+     "favorable": "Les armes servent à des frappes ciblées qui réduisent les capacités du Hamas sans provoquer de bain de sang, et le cessez-le-feu tient jusqu'en 2027.",
+     "stable": "Les livraisons d'armes permettent à Israël de maintenir sa pression militaire sans escalade majeure, les combats restent sporadiques d'ici 2027.",
+     "degrade": "Israël utilise les nouvelles armes pour une offensive massive à Gaza, rompant le cessez-le-feu et provoquant une nouvelle guerre régionale d'ici 2027."
+    },
+    "a_verifier": "Montant exact des ventes (6 ou 7 milliards), liste précise des armes, réaction du Congrès américain, position du nouveau gouvernement israélien.",
+    "importance": 4,
+    "note_enjeu": 4,
+    "question": "Les ventes d'armes américaines à Israël pour près de 7 milliards de dollars vont-elles intensifier le conflit à Gaza ou permettre une escalade contrôlée d'ici 2027 ?",
+    "mots_cles": [
+     "Trump",
+     "Israël",
+     "ventes d'armes",
+     "7 milliards",
+     "Gaza",
+     "Eisenkot",
+     "bombes",
+     "missiles"
+    ],
+    "rationnel": "La question : Les ventes d'armes américaines à Israël pour près de 7 milliards de dollars vont-elles intensifier le conflit à Gaza ou permettre une escalade contrôlée d'ici 2027 ? L'issue est ouverte car l'administration Trump a notifié au Congrès 13 ventes d'armes, dont des bombes lourdes et des missiles intercepteurs, en contournant partiellement le contrôle parlementaire. Le scénario favorable verrait ces armes utilisées pour des frappes chirurgicales limitant les pertes civiles ; le scénario stable maintiendrait le statu quo ; le scénario dégradé verrait une escalade majeure avec de nouvelles frappes massives. L'enjeu pour un lecteur français est la stabilité au Moyen-Orient et les risques de terrorisme.",
+    "doublon_de": null,
+    "retenu": true
    },
    "decision": "écarté",
-   "motif": "porte 6 : section « Géopolitique » déjà approvisionnée (75 sujets en attente)",
+   "motif": "porte 4 : doublon de « Vente d'armes à Israël : la guerre à Gaza va-t-elle s'intensifier ? »",
    "domaine": "geopolitique"
   },
   {
-   "id": "comme-un-samedi-emission-du-samedi-19-decembre-2026",
-   "rang": 36,
-   "titre_brut": "Comme un samedi, émission du samedi 19 décembre 2026",
+   "id": "a-quelques-jours-de-noel-les-airpods-pro-3-voient-leur-prix-",
+   "rang": 38,
+   "titre_brut": "À quelques jours de Noël, les AirPods Pro 3 voient leur prix chuter ce dimanche 20 décembre",
    "score": {
     "couverture": 13.3,
     "diversite": 2.5,
@@ -3280,11 +3422,82 @@
     "editions_14j": 0
    },
    "registres_probables": [
-    "culture",
-    "sport"
+    "culture"
    ],
    "medias": [
-    "BFM TV",
+    "France Culture",
+    "Le Figaro"
+   ],
+   "pays": [
+    "FR"
+   ],
+   "familles": [
+    "actu",
+    "fond"
+   ],
+   "date_la_plus_recente": "2026-12-20T06:00:00+00:00",
+   "articles": [
+    {
+     "source": "Le Figaro — à la une",
+     "titre": "À quelques jours de Noël, les AirPods Pro 3 voient leur prix chuter ce dimanche 20 décembre",
+     "lien": "https://www.lefigaro.fr/bons-plans/high-tech/a-quelques-jours-de-noel-les-airpods-pro-3-voient-leur-prix-chuter-ce-dimanche-20-decembre-20261219",
+     "resume": "Vous êtes encore à la recherche d’une idée cadeau tech pour les fêtes de Noël ? Les écouteurs AirPods Pro 3 pourraient faire le bonheur d’un possesseur d’iPhone ou d’un appareil Apple, d’autant qu’avec la remise proposée",
+     "image": "https://i.f1g.fr/media/cms/1200x800_crop/2026/12/15/0599ea8186bb2e7995d5b718281188d32990cf8277a9b6da71412225e73383bd.jpg"
+    },
+    {
+     "source": "France Culture",
+     "titre": "JOURNAL DE 7H, du dimanche 20 décembre 2026",
+     "lien": "https://www.radiofrance.fr/franceculture/podcasts/journal-de-7-h/journal-de-7h-du-dimanche-20-decembre-2026-1820736",
+     "resume": ""
+    }
+   ],
+   "dossier": {
+    "horizon": "",
+    "accroche": "",
+    "registre": "aucun",
+    "contexte": "",
+    "motif_ecart": "Promotion commerciale sans enjeu prospectif.",
+    "scenarios": {
+     "favorable": "",
+     "stable": "",
+     "degrade": ""
+    },
+    "a_verifier": "",
+    "importance": 1,
+    "note_enjeu": 0,
+    "question": "",
+    "mots_cles": [],
+    "rationnel": "",
+    "doublon_de": null,
+    "retenu": false
+   },
+   "decision": "écarté",
+   "motif": "porte 2 : ne relève d'aucun de nos domaines (« aucun »)",
+   "domaine": null
+  },
+  {
+   "id": "emission-du-19-decembre-2026",
+   "rang": 39,
+   "titre_brut": "Émission du 19 décembre 2026",
+   "score": {
+    "couverture": 13.3,
+    "diversite": 2.5,
+    "profondeur": 20,
+    "fraicheur": 15,
+    "nouveaute": 15,
+    "total": 65.8
+   },
+   "theme": "sante",
+   "saturation_theme": {
+    "theme": "sante",
+    "editions_14j": 0
+   },
+   "registres_probables": [
+    "economie",
+    "culture"
+   ],
+   "medias": [
+    "BFM",
     "France Culture"
    ],
    "pays": [
@@ -3294,49 +3507,49 @@
     "actu",
     "fond"
    ],
-   "date_la_plus_recente": "2026-12-19T21:20:00+00:00",
+   "date_la_plus_recente": "2026-12-19T21:00:00+00:00",
    "articles": [
     {
-     "source": "BFM TV",
-     "titre": "Résultats Loto FDJ: le tirage du samedi 19 décembre 2026",
-     "lien": "https://www.bfmtv.com/loto/resultats-loto-fdj-le-tirage-du-samedi-19-decembre-2026_AN-202612190018.html",
-     "resume": "Le troisième tirage du Loto de la semaine s'est déroulé ce samedi 19 décembre 2026. Les résultats de ce tirage sont disponibles ci-dessous.",
-     "image": "https://io-fsly-bfmtv.cdn.nextradiotv.com/jLILeGsU22lAemRjU2ox6ZzNWEE=/6x69:1254x771/800x0/images/Resultats-Loto-du-samedi-1656361.jpg"
+     "source": "BFM — économie",
+     "titre": "Émission du 19 décembre 2026",
+     "lien": "https://www.bfmtv.com/economie/replay-emissions/la-librairie-de-l-eco/video-emission-du-19-decembre-2026_VN-202612190424.html",
+     "resume": "Le meilleur de l’éco en livre avec La Librairie de l'Éco, la page lecture de BFM Business. Emmanuel Lechypre et ses invités, vous dressent la sélection des meilleurs livres pour vous faire économiser ce que vous avez de ",
+     "image": "https://io-fsly-bfmtv.cdn.nextradiotv.com/kQIDTR9G6lSXciWPBhln0cxgYl4=/0x0:1280x720/800x0/images/Emission-du-19-decembre-2026-2404925.jpg"
     },
     {
-     "source": "France Culture",
-     "titre": "Comme un samedi, émission du samedi 19 décembre 2026",
-     "lien": "https://www.radiofrance.fr/franceculture/podcasts/comme-un-samedi/comme-un-samedi-emission-du-samedi-19-decembre-2026-5240735",
-     "resume": "",
-     "image": "https://www.radiofrance.fr/pikapi/images/542619fe-25c1-4638-b8ce-7259216a8507/720x405?webp=false"
+     "source": "BFM — économie",
+     "titre": "Émission du 19 décembre 2026",
+     "lien": "https://www.bfmtv.com/economie/replay-emissions/check-up-sante/video-emission-du-19-decembre-2026_VN-202612190254.html",
+     "resume": "Ce samedi 19 décembre, Fabien Guez a reçu Maxime Allouch, cofondateur de Vera Health, Richard Dahan, chirurgien-dentiste, enseignant universitaire et président de la SFDC, et Martin Blachier, médecin de santé publique et",
+     "image": "https://io-fsly-bfmtv.cdn.nextradiotv.com/Ii-pglHjIwcxhowstAP33NLMZe8=/0x0:1280x720/800x0/images/Emission-du-19-decembre-2026-2404780.jpg"
     },
     {
-     "source": "France Culture",
-     "titre": "JOURNAL DE 09H00 du samedi 19 décembre 2026",
-     "lien": "https://www.radiofrance.fr/franceculture/podcasts/journal-de-9h/journal-de-09h00-du-samedi-19-decembre-2026-1882711",
-     "resume": "",
-     "image": "https://www.radiofrance.fr/pikapi/images/c40977bc-bd76-466b-9912-39d4b0a1b7af/720x405?webp=false"
+     "source": "BFM — économie",
+     "titre": "Émission du 19 décembre 2026",
+     "lien": "https://www.bfmtv.com/economie/replay-emissions/focus-retail/video-emission-du-19-decembre-2026_VN-202612190246.html",
+     "resume": "Focus Retail l’hebdo, c’est l’émission qui met en lumière ceux qui révolutionnent le désir d’achat…",
+     "image": "https://io-fsly-bfmtv.cdn.nextradiotv.com/VYOEcWc_Qa1RGqHUjr7pcuylQOU=/0x0:1280x720/800x0/images/Emission-du-19-decembre-2026-2404773.jpg"
     }
    ],
    "dossier": {
-    "note_enjeu": 0,
-    "motif_ecart": "Simple programme télévisé et résultats de loterie, sans enjeu prospectif.",
-    "doublon_de": null,
-    "importance": 1,
-    "a_verifier": "",
+    "horizon": "",
     "accroche": "",
-    "question": "",
-    "mots_cles": [],
-    "rationnel": "",
-    "retenu": false,
+    "registre": "aucun",
+    "contexte": "",
+    "motif_ecart": "Programme télévisé, pas un sujet d'actualité.",
     "scenarios": {
      "favorable": "",
      "stable": "",
      "degrade": ""
     },
-    "registre": "aucun",
-    "horizon": "",
-    "contexte": ""
+    "a_verifier": "",
+    "importance": 1,
+    "note_enjeu": 0,
+    "question": "",
+    "mots_cles": [],
+    "rationnel": "",
+    "doublon_de": null,
+    "retenu": false
    },
    "decision": "écarté",
    "motif": "porte 2 : ne relève d'aucun de nos domaines (« aucun »)",
@@ -3344,7 +3557,7 @@
   },
   {
    "id": "cleaner-shipping-fuels-could-be-warming-the-planet-more-than",
-   "rang": 37,
+   "rang": 40,
    "titre_brut": "Cleaner shipping fuels could be warming the planet more than previously thought",
    "score": {
     "couverture": 13.3,
@@ -3415,13 +3628,13 @@
     "horizon": "moyen",
     "contexte": "En 2020, l'Organisation maritime internationale (OMI) a imposé une réduction de 80 % de la teneur en soufre des carburants maritimes. Selon Phys.org, cette baisse des émissions de dioxyde de soufre pourrait avoir un effet réchauffant non anticipé en diminuant l'effet refroidissant des aérosols. Les scientifiques estiment que l'effet net sur le climat est incertain."
    },
-   "decision": "ajouté",
-   "motif": "",
+   "decision": "écarté",
+   "motif": "porte 4 : doublon de « Carburants maritimes plus propres : réchauffent-ils la planète plus que prévu ? »",
    "domaine": "sciences"
   },
   {
    "id": "burnham-s-plan-to-abolish-the-house-of-lords-has-run-into-a-",
-   "rang": 38,
+   "rang": 41,
    "titre_brut": "Burnham’s Plan to Abolish the House of Lords Has Run Into a Problem: King Charles",
    "score": {
     "couverture": 33.3,
@@ -3513,7 +3726,7 @@
   },
   {
    "id": "est-de-la-rdc-a-minembwe-la-crise-humanitaire-vire-au-bras-d",
-   "rang": 39,
+   "rang": 42,
    "titre_brut": "Est de la RDC : à Minembwe, la crise humanitaire vire au bras de fer diplomatique",
    "score": {
     "couverture": 13.3,
@@ -3589,12 +3802,12 @@
     "registre": "geopolitique"
    },
    "decision": "écarté",
-   "motif": "porte 6 : section « Géopolitique » déjà approvisionnée (75 sujets en attente)",
+   "motif": "porte 6 : section « Géopolitique » déjà approvisionnée (74 sujets en attente)",
    "domaine": "geopolitique"
   },
   {
    "id": "qu-ils-le-veuillent-ou-non-les-partisans-du-moins-d-europe-p",
-   "rang": 40,
+   "rang": 43,
    "titre_brut": "« Qu’ils le veuillent ou non, les partisans du “moins d’Europe” programment sa destruction »",
    "score": {
     "couverture": 13.3,
@@ -3675,7 +3888,7 @@
   },
   {
    "id": "science-rules-out-possibility-that-the-star-of-bethlehem-was",
-   "rang": 41,
+   "rang": 44,
    "titre_brut": "Science rules out possibility that the Star of Bethlehem was an astronomical phenomenon: ‘It is inconsistent with a natural celestial object’",
    "score": {
     "couverture": 13.3,
@@ -3747,7 +3960,7 @@
   },
   {
    "id": "science-s-2026-breakthrough-of-the-year-ai-transforms-math",
-   "rang": 42,
+   "rang": 45,
    "titre_brut": "Science ’s 2026 Breakthrough of the Year: AI transforms math",
    "score": {
     "couverture": 20.0,
@@ -3826,7 +4039,7 @@
   },
   {
    "id": "you-can-now-speed-up-or-slow-down-gemini-live-s-voice-on-and",
-   "rang": 43,
+   "rang": 46,
    "titre_brut": "You can now speed up or slow down Gemini Live’s voice on Android, iOS",
    "score": {
     "couverture": 13.3,
@@ -3897,7 +4110,7 @@
   },
   {
    "id": "la-france-rend-hommage-a-ginette-kolinka-dans-une-ceremonie-",
-   "rang": 44,
+   "rang": 47,
    "titre_brut": "La France rend hommage à Ginette Kolinka dans une cérémonie nationale",
    "score": {
     "couverture": 20.0,
@@ -3978,7 +4191,7 @@
   },
   {
    "id": "le-bilan-du-naufrage-d-une-embarcation-de-migrants-pres-de-l",
-   "rang": 45,
+   "rang": 48,
    "titre_brut": "Le bilan du naufrage d'une embarcation de migrants près de Lampedusa atteint 19 morts",
    "score": {
     "couverture": 26.7,
@@ -4053,12 +4266,107 @@
     "question": ""
    },
    "decision": "écarté",
-   "motif": "porte 6 : section « Géopolitique » déjà approvisionnée (75 sujets en attente)",
+   "motif": "porte 6 : section « Géopolitique » déjà approvisionnée (74 sujets en attente)",
+   "domaine": "geopolitique"
+  },
+  {
+   "id": "nvidia-les-contre-feux-d-howard-lutnick-le-secretaire-au-com",
+   "rang": 49,
+   "titre_brut": "Nvidia : les contre-feux d’Howard Lutnick, le secrétaire au commerce, face aux questions pressantes des sénateurs américains",
+   "score": {
+    "couverture": 40.0,
+    "diversite": 7.5,
+    "profondeur": 0,
+    "fraicheur": 6,
+    "nouveaute": 8,
+    "total": 61.5
+   },
+   "theme": "ia",
+   "saturation_theme": {
+    "theme": "ia",
+    "editions_14j": 1
+   },
+   "registres_probables": [
+    "sciences",
+    "geopolitique",
+    "economie"
+   ],
+   "medias": [
+    "Axios",
+    "Le Figaro",
+    "Le Monde",
+    "New York Times",
+    "The Globe and Mail",
+    "Wired"
+   ],
+   "pays": [
+    "CA",
+    "FR",
+    "US"
+   ],
+   "familles": [
+    "actu"
+   ],
+   "date_la_plus_recente": "2026-12-18T06:00:10+01:00",
+   "articles": [
+    {
+     "source": "Le Monde — Amériques",
+     "titre": "Nvidia : les contre-feux d’Howard Lutnick, le secrétaire au commerce, face aux questions pressantes des sénateurs américains",
+     "lien": "https://www.lemonde.fr/international/article/2026/12/18/scandale-nvidia-face-aux-questions-pressantes-des-senateurs-americains-les-contre-feux-du-secretaire-au-commerce-howard-lutnick_6822764_3210.html",
+     "resume": "Ce proche de Donald Trump est sur la sellette depuis que son administration a tardé à placer Megaspeed sur la liste rouge des entreprises étrangères. La société est soupçonnée d’avoir été au cœur d’une vaste contrebande ",
+     "image": "https://img.lemde.fr/2026/12/17/120/0/5682/2841/644/322/60/0/c87abf5_ftp-1-rw4az8f2tfej-2026-12-17t152124z-800440617-rc2q9panoc93-rtrmadp-3-nvidia-ceo-lutnick.JPG"
+    },
+    {
+     "source": "Le Monde — pixels",
+     "titre": "Nvidia : les contre-feux d’Howard Lutnick, le secrétaire au commerce, face aux questions pressantes des sénateurs américains",
+     "lien": "https://www.lemonde.fr/international/article/2026/12/18/scandale-nvidia-face-aux-questions-pressantes-des-senateurs-americains-les-contre-feux-du-secretaire-au-commerce-howard-lutnick_6822764_3210.html",
+     "resume": "Ce proche de Donald Trump est sur la sellette depuis que son administration a tardé à placer Megaspeed sur la liste rouge des entreprises étrangères. La société est soupçonnée d’avoir été au cœur d’une vaste contrebande ",
+     "image": "https://img.lemde.fr/2026/12/17/120/0/5682/2841/644/322/60/0/c87abf5_ftp-1-rw4az8f2tfej-2026-12-17t152124z-800440617-rc2q9panoc93-rtrmadp-3-nvidia-ceo-lutnick.JPG"
+    },
+    {
+     "source": "Le Figaro — international",
+     "titre": "Face au Sénat américain, le ministre du Commerce Howard Lutnick de plus en plus isolé",
+     "lien": "https://www.lefigaro.fr/international/face-au-senat-americain-le-ministre-du-commerce-howard-lutnick-de-plus-en-plus-isole-20261217",
+     "resume": "RÉCIT - Accusé d’avoir laissé des puces électroniques Nvidia parvenir jusqu’en Chine, Howard Lutnick s’est déchargé sur le ministre des Finances, Scott Bessent, dans les derniers soubresauts de l’affaire Nvidia.",
+     "image": "https://i.f1g.fr/media/cms/3000x1687_crop/2026/12/17/1c546cac27deaca1268414b1abdff51987edd7a9d55420bf5d6d79f5f83aa63a.jpg"
+    }
+   ],
+   "dossier": {
+    "horizon": "moyen",
+    "accroche": "Le contrôle américain des puces Nvidia vers la Chine peut-il tenir face aux pressions ?",
+    "registre": "geopolitique",
+    "contexte": "Le secrétaire au Commerce Howard Lutnick a été interrogé par le Sénat américain pour avoir tardé à placer Megaspeed sur la liste rouge des entreprises étrangères, soupçonnée d'avoir contourné l'embargo sur les puces Nvidia vers la Chine. Il a tenté de se décharger sur le ministre des Finances Scott Bessent. L'affaire implique une ancienne dirigeante de Megaspeed, Alice Huang, qui aurait eu une liaison avec le PDG de Nvidia.",
+    "motif_ecart": "",
+    "scenarios": {
+     "favorable": "Le Congrès impose des contrôles plus stricts, les fuites de puces vers la Chine sont stoppées et la position américaine se renforce d'ici 2027.",
+     "stable": "Les contrôles restent en l'état, quelques fuites persistent mais sans changement majeur de politique d'ici 2027.",
+     "degrade": "Sous la pression des entreprises, l'administration assouplit les restrictions, permettant un afflux de puces Nvidia vers la Chine d'ici 2027."
+    },
+    "a_verifier": "Détails de l'audition de Lutnick, statut exact de Megaspeed, réaction de Nvidia, position du Congrès.",
+    "importance": 4,
+    "note_enjeu": 4,
+    "question": "Le contrôle américain des exportations de puces Nvidia vers la Chine peut-il résister aux pressions politiques et industrielles d'ici 2027 ?",
+    "mots_cles": [
+     "Nvidia",
+     "Howard Lutnick",
+     "Megaspeed",
+     "Chine",
+     "embargo",
+     "puces",
+     "Sénat américain",
+     "Alice Huang"
+    ],
+    "rationnel": "La question : Le contrôle américain des exportations de puces Nvidia vers la Chine peut-il résister aux pressions politiques et industrielles d'ici 2027 ? L'issue est ouverte car le secrétaire au Commerce Howard Lutnick a été vivement critiqué par le Sénat pour avoir tardé à placer Megaspeed sur la liste rouge, permettant à des puces Nvidia de parvenir en Chine. Le scénario favorable verrait un renforcement des contrôles ; le scénario stable maintiendrait le statu quo ; le scénario dégradé verrait un assouplissement sous pression des entreprises. L'enjeu pour un lecteur français est la guerre technologique entre les États-Unis et la Chine, qui affecte les chaînes d'approvisionnement mondiales.",
+    "doublon_de": null,
+    "retenu": true
+   },
+   "decision": "écarté",
+   "motif": "porte 3 : dossier incomplet — au moins 2 chiffres ou dates dans le contexte",
    "domaine": "geopolitique"
   },
   {
    "id": "newborn-dies-from-extreme-cold-as-storms-batter-displacement",
-   "rang": 46,
+   "rang": 50,
    "titre_brut": "Newborn dies from extreme cold as storms batter displacement sites in Gaza",
    "score": {
     "couverture": 13.3,
@@ -4132,13 +4440,13 @@
     "horizon": "court",
     "contexte": "Le 10 décembre 2026, un bébé de 11 jours est mort d'exposition au froid dans la bande de Gaza, selon l'ONU. C'est le deuxième décès d'enfant dû au froid cet hiver. Environ 1,4 million de personnes sur 2,1 millions sont déplacées dans des abris de fortune et des tentes, alors que des tempêtes frappent la région."
    },
-   "decision": "ajouté",
-   "motif": "",
+   "decision": "écarté",
+   "motif": "porte 4 : doublon de « Gaza : un nouveau-né meurt de froid, la crise humanitaire peut-elle s'aggraver ? »",
    "domaine": "geopolitique"
   },
   {
    "id": "desert-exoplanets-like-arrakis-in-dune-are-more-common-than-",
-   "rang": 47,
+   "rang": 51,
    "titre_brut": "Desert exoplanets like Arrakis in Dune are more common than you might think",
    "score": {
     "couverture": 13.3,
@@ -4208,81 +4516,8 @@
    "domaine": "sciences"
   },
   {
-   "id": "the-costs-of-lutnick-s-blame-game-defense",
-   "rang": 48,
-   "titre_brut": "The Costs of Lutnick’s Blame-Game Defense",
-   "score": {
-    "couverture": 13.3,
-    "diversite": 2.5,
-    "profondeur": 20,
-    "fraicheur": 10,
-    "nouveaute": 15,
-    "total": 60.8
-   },
-   "theme": "etats-unis",
-   "saturation_theme": {
-    "theme": "etats-unis",
-    "editions_14j": 0
-   },
-   "registres_probables": [
-    "economie",
-    "geopolitique"
-   ],
-   "medias": [
-    "Foreign Policy",
-    "New York Times"
-   ],
-   "pays": [
-    "US"
-   ],
-   "familles": [
-    "actu",
-    "fond"
-   ],
-   "date_la_plus_recente": "2026-12-18T13:04:53+00:00",
-   "articles": [
-    {
-     "source": "New York Times — économie",
-     "titre": "The Costs of Lutnick’s Blame-Game Defense",
-     "lien": "https://www.nytimes.com/2026/12/18/business/dealbook/lutnick-senate-testimony-blame.html",
-     "resume": "Commerce Secretary Howard Lutnick defiantly deflected blame in his Senate hearing on Thursday. Other Trump administration officials could take the heat.",
-     "image": "https://static01.nyt.com/images/2026/12/18/multimedia/18db-lutnick-tgjp/18db-lutnick-tgjp-mediumSquareAt3X-v2.jpg"
-    },
-    {
-     "source": "Foreign Policy",
-     "titre": "Lutnick’s Blame Game",
-     "lien": "https://foreignpolicy.com/2026/12/17/lutnick-senate-testimony-nvidia-chips-china-megaspeed-bessent-greer/",
-     "resume": "The U.S. commerce secretary defends his agency’s decision to delay blacklisting Megaspeed.",
-     "image": "https://foreignpolicy.com/wp-content/uploads/2026/12/LutnickTestimony-GettyImages-2309642425.jpg"
-    }
-   ],
-   "dossier": {
-    "contexte": "",
-    "doublon_de": null,
-    "accroche": "",
-    "scenarios": {
-     "favorable": "",
-     "stable": "",
-     "degrade": ""
-    },
-    "registre": "economie",
-    "horizon": "",
-    "rationnel": "",
-    "importance": 2,
-    "motif_ecart": "Audition d'un secrétaire au Commerce, sans décision immédiate ni issue ouverte mesurable.",
-    "a_verifier": "",
-    "note_enjeu": 0,
-    "mots_cles": [],
-    "retenu": false,
-    "question": ""
-   },
-   "decision": "écarté",
-   "motif": "porte 6 : section « Économie & finance » déjà approvisionnée (14 sujets en attente)",
-   "domaine": "economie"
-  },
-  {
    "id": "succession-d-antonio-guterres-a-l-onu-une-alarmante-impasse",
-   "rang": 49,
+   "rang": 52,
    "titre_brut": "Succession d’Antonio Guterres à l’ONU : une alarmante impasse",
    "score": {
     "couverture": 13.3,
@@ -4299,8 +4534,8 @@
    },
    "registres_probables": [
     "geopolitique",
-    "economie",
-    "france"
+    "france",
+    "economie"
    ],
    "medias": [
     "Le Monde",
@@ -4368,7 +4603,7 @@
   },
   {
    "id": "windows-11-reinstaller-via-windows-update-vous-permet-de-gar",
-   "rang": 50,
+   "rang": 53,
    "titre_brut": "Windows 11 - Réinstaller via Windows Update vous permet de garder vos fichiers",
    "score": {
     "couverture": 13.3,
@@ -4445,7 +4680,7 @@
   },
   {
    "id": "essais-nucleaires-en-algerie-abdelmadjid-tebboune-relance-la",
-   "rang": 51,
+   "rang": 54,
    "titre_brut": "Essais nucléaires en Algérie : Abdelmadjid Tebboune relance la France sur les indemnisations",
    "score": {
     "couverture": 20.0,
@@ -4519,12 +4754,12 @@
     "contexte": ""
    },
    "decision": "écarté",
-   "motif": "porte 6 : section « Géopolitique » déjà approvisionnée (75 sujets en attente)",
+   "motif": "porte 6 : section « Géopolitique » déjà approvisionnée (74 sujets en attente)",
    "domaine": "geopolitique"
   },
   {
    "id": "agencies-issue-final-rules-to-modernize-the-regulatory-capit",
-   "rang": 52,
+   "rang": 55,
    "titre_brut": "Agencies issue final rules to modernize the regulatory capital framework and maintain the strength of the banking system",
    "score": {
     "couverture": 13.3,
@@ -4601,7 +4836,7 @@
   },
   {
    "id": "astrazeneca-rachete-le-specialiste-de-l-obesite-rhythm-pharm",
-   "rang": 53,
+   "rang": 56,
    "titre_brut": "AstraZeneca rachète le spécialiste de l’obésité Rhythm Pharmaceuticals pour plus de 10 milliards de dollars",
    "score": {
     "couverture": 13.3,
@@ -4677,8 +4912,267 @@
    "domaine": "sciences"
   },
   {
+   "id": "israel-s-eisenkot-holds-first-call-with-uae-president-discus",
+   "rang": 57,
+   "titre_brut": "Israel's Eisenkot holds first call with UAE president, discusses deepening cooperation",
+   "score": {
+    "couverture": 26.7,
+    "diversite": 10.0,
+    "profondeur": 0,
+    "fraicheur": 15,
+    "nouveaute": 8,
+    "total": 59.7
+   },
+   "theme": "moyen-orient",
+   "saturation_theme": {
+    "theme": "moyen-orient",
+    "editions_14j": 1
+   },
+   "registres_probables": [
+    "geopolitique"
+   ],
+   "medias": [
+    "Dawn",
+    "Haaretz",
+    "Hindustan Times",
+    "Straits Times"
+   ],
+   "pays": [
+    "IL",
+    "IN",
+    "PK",
+    "SG"
+   ],
+   "familles": [
+    "actu"
+   ],
+   "date_la_plus_recente": "2026-12-20T10:30:18+05:00",
+   "articles": [
+    {
+     "source": "Straits Times",
+     "titre": "UAE president, Israeli PM discuss bilateral ties in phone call",
+     "lien": "https://www.straitstimes.com/world/middle-east/uae-president-israeli-pm-discuss-bilateral-ties-in-phone-call",
+     "resume": "Dec 19 - UAE President Sheikh Mohamed bin Zayed Al Nahyan held his first reported phone call with Israeli Prime Minister Gadi Eisenkot since the latter took office, discussing bilateral relations and ways to further deve"
+    },
+    {
+     "source": "Hindustan Times — monde",
+     "titre": "New Israel PM Eisenkot holds first call with UAE President, discusses ways to ‘deepen cooperation’",
+     "lien": "https://www.hindustantimes.com/world-news/new-israel-pm-eisenkot-holds-first-call-with-uae-president-discusses-ways-to-deepen-cooperation-101797731134540.html",
+     "resume": "It comes two days after Israel's new foreign minister, Yair Lapid, visited the UAE, his first trip abroad since taking office on December 10.",
+     "image": "https://www.hindustantimes.com/ht-img/img/2026/12/20/1600x900/logo/Gadi_1796958730695_uMc9_1796958742869_70N0_bc3ef3e_1797731476686_MdOI_1797731476991_D4uL_5977ff7d-6194-46a9-acb6-c3758b04aa92_YFpr.jpg"
+    },
+    {
+     "source": "Dawn (Pakistan)",
+     "titre": "Israel's Eisenkot holds first call with UAE president, discusses deepening cooperation",
+     "lien": "https://www.dawn.com/news/2052539/israels-eisenkot-holds-first-call-with-uae-president-discusses-deepening-cooperation",
+     "resume": "Israeli Prime Minister Gadi Eisenkot held his first phone call with United Arab Emirates (UAE) President Sheikh Mohamed bin Zayed on Saturday evening, his office said. The UAE, which has historically been hostile towards",
+     "image": "https://i.dawn.com/large/2026/12/2010301551903c6.webp"
+    }
+   ],
+   "dossier": {
+    "horizon": "moyen",
+    "accroche": "Le nouveau Premier ministre israélien peut-il renforcer les liens avec les Émirats ?",
+    "registre": "geopolitique",
+    "contexte": "Le 19 décembre 2026, le Premier ministre israélien Gadi Eisenkot a eu son premier appel téléphonique avec le président des Émirats arabes unis, Sheikh Mohamed bin Zayed. Ils ont discuté des relations bilatérales et de la coopération. Le ministre des Affaires étrangères Yair Lapid s'était rendu aux Émirats plus tôt dans la semaine.",
+    "motif_ecart": "",
+    "scenarios": {
+     "favorable": "Eisenkot parvient à élargir les accords d'Abraham à d'autres pays arabes, renforçant la coopération régionale d'ici 2028.",
+     "stable": "Les relations avec les Émirats restent cordiales mais sans avancée majeure, le statu quo se maintient d'ici 2028.",
+     "degrade": "La politique d'Eisenkot à Gaza provoque un refroidissement avec les Émirats, réduisant la coopération d'ici 2028."
+    },
+    "a_verifier": "Contenu précis de l'appel, réaction des autres pays arabes, politique d'Eisenkot à Gaza.",
+    "importance": 3,
+    "note_enjeu": 3,
+    "question": "Le nouveau Premier ministre israélien Gadi Eisenkot peut-il approfondir la coopération avec les Émirats arabes unis et élargir les accords d'Abraham d'ici 2028 ?",
+    "mots_cles": [
+     "Eisenkot",
+     "Émirats arabes unis",
+     "Mohamed bin Zayed",
+     "Israël",
+     "coopération",
+     "accords d'Abraham",
+     "Yair Lapid"
+    ],
+    "rationnel": "La question : Le nouveau Premier ministre israélien Gadi Eisenkot peut-il approfondir la coopération avec les Émirats arabes unis et élargir les accords d'Abraham d'ici 2028 ? L'issue est ouverte car Eisenkot a tenu son premier appel avec le président émirati, et son ministre des Affaires étrangères Yair Lapid s'est rendu aux Émirats. Le scénario favorable verrait une normalisation avec d'autres pays arabes ; le scénario stable maintiendrait les relations actuelles ; le scénario dégradé verrait un refroidissement dû à la politique à Gaza. L'enjeu pour un lecteur français est l'évolution des équilibres au Moyen-Orient.",
+    "doublon_de": null,
+    "retenu": true
+   },
+   "decision": "écarté",
+   "motif": "porte 6 : section « Géopolitique » déjà approvisionnée (74 sujets en attente)",
+   "domaine": "geopolitique"
+  },
+  {
+   "id": "presidentielle-2027-ce-boulet-judiciaire-que-marine-le-pen-p",
+   "rang": 58,
+   "titre_brut": "Présidentielle 2027 : ce boulet judiciaire que Marine Le Pen pourrait tenter d’alléger pendant sa campagne",
+   "score": {
+    "couverture": 20.0,
+    "diversite": 2.5,
+    "profondeur": 20,
+    "fraicheur": 9,
+    "nouveaute": 8,
+    "total": 59.5
+   },
+   "theme": "politique-france",
+   "saturation_theme": {
+    "theme": "politique-france",
+    "editions_14j": 1
+   },
+   "registres_probables": [
+    "france",
+    "economie"
+   ],
+   "medias": [
+    "Challenges",
+    "LCP",
+    "Le Monde"
+   ],
+   "pays": [
+    "FR"
+   ],
+   "familles": [
+    "actu",
+    "fond"
+   ],
+   "date_la_plus_recente": "2026-12-17T17:00:00+00:00",
+   "articles": [
+    {
+     "source": "Le Monde — Décodeurs",
+     "titre": "Présidentielle 2027 : un schéma pour comprendre le calendrier judiciaire de Marine Le Pen et les implications sur sa campagne",
+     "lien": "https://www.lemonde.fr/les-decodeurs/article/2026/12/16/presidentielle-2027-un-schema-pour-comprendre-le-calendrier-judiciaire-de-marine-le-pen-et-les-implications-sur-sa-campagne_6822147_4355770.html",
+     "resume": "La Cour de cassation a estimé que les 11 QPC déposées par la candidate du RN et les députés européens de son parti n’étaient pas « sérieuses » et n’avaient pas à être transmises au Conseil constitutionnel.",
+     "image": "https://img.lemde.fr/2026/12/11/243/0/2922/1461/644/322/60/0/30323b6_upload-1-0swjc81cqcib-afp-20260707-b9gr6cv-v2-highres-topshotfrancepoliticsjusticetrialrn.jpg"
+    },
+    {
+     "source": "Challenges",
+     "titre": "Présidentielle 2027 : ce boulet judiciaire que Marine Le Pen pourrait tenter d’alléger pendant sa campagne",
+     "lien": "https://www.challenges.fr/politique/presidentielle-2027-ce-boulet-judiciaire-que-marine-le-pen-pourrait-tenter-dalleger-pendant-sa-campagne_647675",
+     "resume": "Pour éviter une déconvenue judiciaire à quinze jours du premier tour, la candidate du RN pourrait renoncer à son pourvoi en cassation. Elle deviendrait alors la première candidate à la présidentielle de la Ve République ",
+     "image": "https://www.challenges.fr/_ipx/f_jpg&s_1200x630&enlarge_true/cha%2Fstatic%2F2026-12%2F66725.HR_0.jpg%3FVersionId%3DGcZ3nDwWa4JvRSobYj.pT6dSWkQ1eObe"
+    },
+    {
+     "source": "LCP (La Chaîne parlementaire)",
+     "titre": "Présidentielle 2027: Jean-Luc Mélenchon prend la défense de Marine Le Pen face au calendrier judiciaire",
+     "lien": "https://lcp.fr/actualites/presidentielle-2027-jean-luc-melenchon-prend-la-defense-de-marine-le-pen-face-au",
+     "resume": "Par Maxence Kagni , le Jeudi 17 décembre 2026 à 12:51 Jean-Luc Mélenchon s'est dit mercredi \"très surpris\" par la décision de la Cour de cassation de ne pas transmettre au Conseil constitutionnel une question prioritaire",
+     "image": "https://lcp.fr/sites/lcp.fr/files/styles/rss/public/2026-12/melenchon%2016%2012%2026%20jean%20luc.jpg?h=f5c9be4d&itok=FBGCNVVa"
+    }
+   ],
+   "dossier": {
+    "horizon": "court",
+    "accroche": "Le calendrier judiciaire de Marine Le Pen peut-il l'empêcher d'être candidate en 2027 ?",
+    "registre": "france",
+    "contexte": "La Cour de cassation a estimé que les 11 QPC déposées par Marine Le Pen n'étaient pas sérieuses et ne devaient pas être transmises au Conseil constitutionnel. Pour éviter une déconvenue judiciaire à quinze jours du premier tour, elle pourrait renoncer à son pourvoi en cassation. Jean-Luc Mélenchon a pris sa défense sur le calendrier judiciaire.",
+    "motif_ecart": "",
+    "scenarios": {
+     "favorable": "Le jugement intervient après le premier tour, Marine Le Pen peut se présenter et accéder au second tour en 2027.",
+     "stable": "Le jugement a lieu avant le premier tour mais ne prononce pas d'inéligibilité, elle reste candidate jusqu'au bout en 2027.",
+     "degrade": "Marine Le Pen est déclarée inéligible avant le premier tour, elle doit renoncer à sa candidature en 2027."
+    },
+    "a_verifier": "Date exacte du prochain jugement, décision de Marine Le Pen sur le pourvoi, réaction des autres candidats.",
+    "importance": 5,
+    "note_enjeu": 5,
+    "question": "Le calendrier judiciaire de Marine Le Pen peut-il la contraindre à renoncer à la présidentielle 2027 ou la déclarer inéligible avant le premier tour ?",
+    "mots_cles": [
+     "Marine Le Pen",
+     "présidentielle 2027",
+     "Cour de cassation",
+     "QPC",
+     "inéligibilité",
+     "calendrier judiciaire",
+     "RN"
+    ],
+    "rationnel": "La question : Le calendrier judiciaire de Marine Le Pen peut-il la contraindre à renoncer à la présidentielle 2027 ou la déclarer inéligible avant le premier tour ? L'issue est ouverte car la Cour de cassation a rejeté ses QPC, et elle pourrait renoncer à son pourvoi pour accélérer le jugement. Le scénario favorable verrait un jugement rapide qui la laisse candidate ; le scénario stable verrait une décision après le premier tour ; le scénario dégradé verrait une déclaration d'inéligibilité avant le scrutin. L'enjeu pour un lecteur français est l'impact direct sur l'élection présidentielle.",
+    "doublon_de": null,
+    "retenu": true
+   },
+   "decision": "écarté",
+   "motif": "porte 3 : dossier incomplet — au moins 2 chiffres ou dates dans le contexte",
+   "domaine": "france"
+  },
+  {
+   "id": "pierre-lemaitre-ecrit-aux-boomeurs-la-jeunesse-est-en-grande",
+   "rang": 59,
+   "titre_brut": "Pierre Lemaitre écrit aux « boomeurs » : « La jeunesse est en grande partie révoltée contre le monde que nous avons fabriqué »",
+   "score": {
+    "couverture": 6.7,
+    "diversite": 2.5,
+    "profondeur": 20,
+    "fraicheur": 15,
+    "nouveaute": 15,
+    "total": 59.2
+   },
+   "theme": null,
+   "saturation_theme": {
+    "theme": null,
+    "editions_14j": 0
+   },
+   "registres_probables": [
+    "france",
+    "sciences",
+    "culture"
+   ],
+   "medias": [
+    "Le Monde"
+   ],
+   "pays": [
+    "FR"
+   ],
+   "familles": [
+    "actu",
+    "fond"
+   ],
+   "date_la_plus_recente": "2026-12-20T06:00:11+01:00",
+   "articles": [
+    {
+     "source": "Le Monde — politique",
+     "titre": "Pierre Lemaitre écrit aux « boomeurs » : « La jeunesse est en grande partie révoltée contre le monde que nous avons fabriqué »",
+     "lien": "https://www.lemonde.fr/idees/article/2026/12/20/pierre-lemaitre-ecrit-aux-boomeurs-la-jeunesse-est-en-grande-partie-revoltee-contre-le-monde-que-nous-avons-fabrique_6823678_3232.html",
+     "resume": "Dans une tribune au « Monde », l’écrivain demande aux membres de sa génération de se ranger du côté des jeunes qui manifestent et qui devront vivre dans le monde plus chaotique que leur laissent les plus âgés.",
+     "image": "https://img.lemde.fr/2026/12/17/63/1498/4026/2013/644/322/60/0/b10840e_upload-1-pqwazhbfhd1f-afp-20250117-36ue4wm-v3-highres-franceliteratureportrait.jpg"
+    },
+    {
+     "source": "Le Monde — planète",
+     "titre": "Pierre Lemaitre écrit aux « boomeurs » : « La jeunesse est en grande partie révoltée contre le monde que nous avons fabriqué »",
+     "lien": "https://www.lemonde.fr/idees/article/2026/12/20/pierre-lemaitre-ecrit-aux-boomeurs-la-jeunesse-est-en-grande-partie-revoltee-contre-le-monde-que-nous-avons-fabrique_6823678_3232.html",
+     "resume": "Dans une tribune au « Monde », l’écrivain demande aux membres de sa génération de se ranger du côté des jeunes qui manifestent et qui devront vivre dans le monde plus chaotique que leur laissent les plus âgés.",
+     "image": "https://img.lemde.fr/2026/12/17/63/1498/4026/2013/644/322/60/0/b10840e_upload-1-pqwazhbfhd1f-afp-20250117-36ue4wm-v3-highres-franceliteratureportrait.jpg"
+    },
+    {
+     "source": "Le Monde — livres",
+     "titre": "Pierre Lemaitre écrit aux « boomeurs » : « La jeunesse est en grande partie révoltée contre le monde que nous avons fabriqué »",
+     "lien": "https://www.lemonde.fr/idees/article/2026/12/20/pierre-lemaitre-ecrit-aux-boomeurs-la-jeunesse-est-en-grande-partie-revoltee-contre-le-monde-que-nous-avons-fabrique_6823678_3232.html",
+     "resume": "Dans une tribune au « Monde », l’écrivain demande aux membres de sa génération de se ranger du côté des jeunes qui manifestent et qui devront vivre dans le monde plus chaotique que leur laissent les plus âgés.",
+     "image": "https://img.lemde.fr/2026/12/17/63/1498/4026/2013/644/322/60/0/b10840e_upload-1-pqwazhbfhd1f-afp-20250117-36ue4wm-v3-highres-franceliteratureportrait.jpg"
+    }
+   ],
+   "dossier": {
+    "horizon": "",
+    "accroche": "",
+    "registre": "culture",
+    "contexte": "",
+    "motif_ecart": "Tribune d'opinion sans mécanisme de fond ni issue ouverte chiffrable.",
+    "scenarios": {
+     "favorable": "",
+     "stable": "",
+     "degrade": ""
+    },
+    "a_verifier": "",
+    "importance": 2,
+    "note_enjeu": 1,
+    "question": "",
+    "mots_cles": [],
+    "rationnel": "",
+    "doublon_de": null,
+    "retenu": false
+   },
+   "decision": "écarté",
+   "motif": "porte 1 : 1 média seulement",
+   "domaine": "culture"
+  },
+  {
    "id": "digital-transformation-together-with-eco-innovation-improves",
-   "rang": 54,
+   "rang": 60,
    "titre_brut": "Digital transformation together with eco-innovation improves company productivity",
    "score": {
     "couverture": 6.7,
@@ -4738,388 +5232,20 @@
    "decision": "écarté",
    "motif": "porte 6 : section « Économie & finance » déjà approvisionnée (14 sujets en attente)",
    "domaine": "economie"
-  },
-  {
-   "id": "researchers-develop-new-ways-to-understand-binding-in-comple",
-   "rang": 55,
-   "titre_brut": "Researchers develop new ways to understand binding in complex proteins",
-   "score": {
-    "couverture": 6.7,
-    "diversite": 2.5,
-    "profondeur": 20,
-    "fraicheur": 15,
-    "nouveaute": 15,
-    "total": 59.2
-   },
-   "theme": null,
-   "saturation_theme": {
-    "theme": null,
-    "editions_14j": 0
-   },
-   "registres_probables": [
-    "sciences"
-   ],
-   "medias": [
-    "Phys.org"
-   ],
-   "pays": [
-    "US"
-   ],
-   "familles": [
-    "recherche"
-   ],
-   "date_la_plus_recente": "2026-12-19T19:30:01-05:00",
-   "articles": [
-    {
-     "source": "Phys.org",
-     "titre": "Researchers develop new ways to understand binding in complex proteins",
-     "lien": "https://phys.org/news/2026-12-ways-complex-proteins.html",
-     "resume": "Amyloids, long chains of misfolded proteins associated with diseases like Alzheimer's, clump together to form plaques. These plaques can bind sugars, metals and proteins naturally found in the body, creating amyloid coro",
-     "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/complex-proteins.jpg"
-    }
-   ],
-   "dossier": {
-    "note_enjeu": 1,
-    "motif_ecart": "Résultat de recherche fondamentale sur les protéines, sans enjeu prospectif immédiat ni scénarios.",
-    "doublon_de": null,
-    "importance": 2,
-    "a_verifier": "",
-    "accroche": "",
-    "question": "",
-    "mots_cles": [],
-    "rationnel": "",
-    "retenu": false,
-    "scenarios": {
-     "favorable": "",
-     "stable": "",
-     "degrade": ""
-    },
-    "registre": "sciences",
-    "horizon": "",
-    "contexte": ""
-   },
-   "decision": "écarté",
-   "motif": "porte 6 : section « Sciences » déjà approvisionnée (9 sujets en attente)",
-   "domaine": "sciences"
-  },
-  {
-   "id": "nitrogen-trifluoride-as-an-effective-and-broadly-applicable-",
-   "rang": 56,
-   "titre_brut": "Nitrogen trifluoride as an effective and broadly applicable reaction gas for in situ beta-decay geochronology",
-   "score": {
-    "couverture": 6.7,
-    "diversite": 2.5,
-    "profondeur": 20,
-    "fraicheur": 15,
-    "nouveaute": 15,
-    "total": 59.2
-   },
-   "theme": null,
-   "saturation_theme": {
-    "theme": null,
-    "editions_14j": 0
-   },
-   "registres_probables": [
-    "sciences"
-   ],
-   "medias": [
-    "Nature Communications"
-   ],
-   "pays": [
-    "GB"
-   ],
-   "familles": [
-    "recherche"
-   ],
-   "date_la_plus_recente": "2026-12-20T00:00:00+00:00",
-   "articles": [
-    {
-     "source": "Nature Communications",
-     "titre": "Nitrogen trifluoride as an effective and broadly applicable reaction gas for in situ beta-decay geochronology",
-     "lien": "https://www.nature.com/articles/s41467-026-81268-z",
-     "resume": ""
-    }
-   ],
-   "dossier": {
-    "note_enjeu": 0,
-    "motif_ecart": "Résultat de recherche en géochronologie, sans enjeu prospectif ni scénarios.",
-    "doublon_de": null,
-    "importance": 1,
-    "a_verifier": "",
-    "accroche": "",
-    "question": "",
-    "mots_cles": [],
-    "rationnel": "",
-    "retenu": false,
-    "scenarios": {
-     "favorable": "",
-     "stable": "",
-     "degrade": ""
-    },
-    "registre": "sciences",
-    "horizon": "",
-    "contexte": ""
-   },
-   "decision": "écarté",
-   "motif": "porte 6 : section « Sciences » déjà approvisionnée (9 sujets en attente)",
-   "domaine": "sciences"
-  },
-  {
-   "id": "surviving-is-not-thriving-a-perspective-on-earth-s-oxygenati",
-   "rang": 57,
-   "titre_brut": "Surviving is not thriving: A perspective on Earth's oxygenation",
-   "score": {
-    "couverture": 6.7,
-    "diversite": 2.5,
-    "profondeur": 20,
-    "fraicheur": 15,
-    "nouveaute": 15,
-    "total": 59.2
-   },
-   "theme": null,
-   "saturation_theme": {
-    "theme": null,
-    "editions_14j": 0
-   },
-   "registres_probables": [
-    "sciences"
-   ],
-   "medias": [
-    "Phys.org"
-   ],
-   "pays": [
-    "US"
-   ],
-   "familles": [
-    "recherche"
-   ],
-   "date_la_plus_recente": "2026-12-19T18:20:02-05:00",
-   "articles": [
-    {
-     "source": "Phys.org",
-     "titre": "Surviving is not thriving: A perspective on Earth's oxygenation",
-     "lien": "https://phys.org/news/2026-12-surviving-perspective-earth-oxygenation.html",
-     "resume": "Oxygen is essential to most complex life on Earth today. Yet our planet's atmosphere was not always rich in oxygen. Billions of years ago, microorganisms capable of producing oxygen through photosynthesis emerged in Eart",
-     "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/surviving-is-not-thriv.jpg"
-    }
-   ],
-   "dossier": {
-    "note_enjeu": 0,
-    "motif_ecart": "Article de perspective sur l'oxygénation de la Terre, sans enjeu prospectif immédiat.",
-    "doublon_de": null,
-    "importance": 1,
-    "a_verifier": "",
-    "accroche": "",
-    "question": "",
-    "mots_cles": [],
-    "rationnel": "",
-    "retenu": false,
-    "scenarios": {
-     "favorable": "",
-     "stable": "",
-     "degrade": ""
-    },
-    "registre": "sciences",
-    "horizon": "",
-    "contexte": ""
-   },
-   "decision": "écarté",
-   "motif": "porte 6 : section « Sciences » déjà approvisionnée (9 sujets en attente)",
-   "domaine": "sciences"
-  },
-  {
-   "id": "protein-self-assembly-offers-clues-to-how-neurons-build-thei",
-   "rang": 58,
-   "titre_brut": "Protein self-assembly offers clues to how neurons build their synapses",
-   "score": {
-    "couverture": 6.7,
-    "diversite": 2.5,
-    "profondeur": 20,
-    "fraicheur": 15,
-    "nouveaute": 15,
-    "total": 59.2
-   },
-   "theme": null,
-   "saturation_theme": {
-    "theme": null,
-    "editions_14j": 0
-   },
-   "registres_probables": [
-    "sciences"
-   ],
-   "medias": [
-    "Phys.org"
-   ],
-   "pays": [
-    "US"
-   ],
-   "familles": [
-    "recherche"
-   ],
-   "date_la_plus_recente": "2026-12-19T17:00:08-05:00",
-   "articles": [
-    {
-     "source": "Phys.org",
-     "titre": "Protein self-assembly offers clues to how neurons build their synapses",
-     "lien": "https://phys.org/news/2026-12-protein-clues-neurons-synapses.html",
-     "resume": "Every thought, memory and movement depends on billions of neurons exchanging signals with each other. For this communication to happen reliably, neurons must build specialized junctions called synapses, where chemical me",
-     "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/uncovering-how-protein.jpg"
-    }
-   ],
-   "dossier": {
-    "note_enjeu": 1,
-    "motif_ecart": "Résultat de recherche fondamentale sur les synapses, sans enjeu prospectif ni scénarios.",
-    "doublon_de": null,
-    "importance": 2,
-    "a_verifier": "",
-    "accroche": "",
-    "question": "",
-    "mots_cles": [],
-    "rationnel": "",
-    "retenu": false,
-    "scenarios": {
-     "favorable": "",
-     "stable": "",
-     "degrade": ""
-    },
-    "registre": "sciences",
-    "horizon": "",
-    "contexte": ""
-   },
-   "decision": "écarté",
-   "motif": "porte 6 : section « Sciences » déjà approvisionnée (9 sujets en attente)",
-   "domaine": "sciences"
-  },
-  {
-   "id": "gravitational-wave-discoveries-reveal-black-hole-mysteries",
-   "rang": 59,
-   "titre_brut": "Gravitational wave discoveries reveal black hole mysteries",
-   "score": {
-    "couverture": 6.7,
-    "diversite": 2.5,
-    "profondeur": 20,
-    "fraicheur": 15,
-    "nouveaute": 15,
-    "total": 59.2
-   },
-   "theme": null,
-   "saturation_theme": {
-    "theme": null,
-    "editions_14j": 0
-   },
-   "registres_probables": [
-    "sciences"
-   ],
-   "medias": [
-    "Phys.org"
-   ],
-   "pays": [
-    "US"
-   ],
-   "familles": [
-    "recherche"
-   ],
-   "date_la_plus_recente": "2026-12-19T17:00:01-05:00",
-   "articles": [
-    {
-     "source": "Phys.org",
-     "titre": "Gravitational wave discoveries reveal black hole mysteries",
-     "lien": "https://phys.org/news/2026-12-gravitational-discoveries-reveal-black-hole.html",
-     "resume": "University of Birmingham astrophysicists are part of an international collaboration that has confirmed 100 new gravitational wave signals—revealing new clues about how black holes form, grow and collide.",
-     "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/gravitational-wave-1.jpg"
-    }
-   ],
-   "dossier": {
-    "note_enjeu": 1,
-    "motif_ecart": "Il s'agit d'une découverte scientifique (100 nouveaux signaux d'ondes gravitationnelles) mais sans enjeu ouvert se tranchant en trois scénarios : c'est un résultat déjà acquis, pas une question à issue ouverte.",
-    "doublon_de": null,
-    "importance": 2,
-    "a_verifier": "",
-    "accroche": "",
-    "question": "",
-    "mots_cles": [],
-    "rationnel": "",
-    "retenu": false,
-    "scenarios": {
-     "favorable": "",
-     "stable": "",
-     "degrade": ""
-    },
-    "registre": "sciences",
-    "horizon": "",
-    "contexte": ""
-   },
-   "decision": "écarté",
-   "motif": "porte 6 : section « Sciences » déjà approvisionnée (9 sujets en attente)",
-   "domaine": "sciences"
-  },
-  {
-   "id": "europe-gets-its-own-let-s-encrypt-alternative-for-the-post-q",
-   "rang": 60,
-   "titre_brut": "Europe Gets Its Own Let’s Encrypt Alternative for the Post-Quantum Era",
-   "score": {
-    "couverture": 6.7,
-    "diversite": 2.5,
-    "profondeur": 20,
-    "fraicheur": 15,
-    "nouveaute": 15,
-    "total": 59.2
-   },
-   "theme": null,
-   "saturation_theme": {
-    "theme": null,
-    "editions_14j": 0
-   },
-   "registres_probables": [
-    "sciences"
-   ],
-   "medias": [
-    "Liens en vrac de Sebsauvage"
-   ],
-   "pays": [
-    "FR"
-   ],
-   "familles": [
-    "fond"
-   ],
-   "date_la_plus_recente": "2026-12-19T22:02:31+01:00",
-   "articles": [
-    {
-     "source": "Liens en vrac de Sebsauvage",
-     "titre": "Europe Gets Its Own Let’s Encrypt Alternative for the Post-Quantum Era",
-     "lien": "https://linuxiac.com/europe-gets-its-own-lets-encrypt-alternative-for-the-post-quantum-era/",
-     "resume": "Une alternative européenne à Let's Encrypt. ( Permalink )"
-    }
-   ],
-   "dossier": {
-    "note_enjeu": 1,
-    "motif_ecart": "Annonce d'une alternative européenne à Let's Encrypt, mais sans mécanisme de fond ni issue ouverte : c'est un simple lancement de service, pas un sujet à scénarios.",
-    "doublon_de": null,
-    "importance": 2,
-    "a_verifier": "",
-    "accroche": "",
-    "question": "",
-    "mots_cles": [],
-    "rationnel": "",
-    "retenu": false,
-    "scenarios": {
-     "favorable": "",
-     "stable": "",
-     "degrade": ""
-    },
-    "registre": "sciences",
-    "horizon": "",
-    "contexte": ""
-   },
-   "decision": "écarté",
-   "motif": "porte 6 : section « Sciences » déjà approvisionnée (9 sujets en attente)",
-   "domaine": "sciences"
   }
  ],
  "deja_traites": [
   {
+   "titre_brut": "Présidentielle 2027 : François Hollande, la stratégie du centre pour espérer évincer Raphaël Glucksmann",
+   "edition_existante": "Présidentielle 2027 : la droite et le centre peuvent-ils s'unir ?"
+  },
+  {
    "titre_brut": "En Israël, Benyamin Nétanyahou engage la bataille de la rue contre le gouvernement Eisenkot",
    "edition_existante": "Israël : Netanyahu peut-il renverser Eisenkot ?"
+  },
+  {
+   "titre_brut": "Présidentielle 2027 : « David Lisnard surjoue l’écolophobie en sacrifiant aux mises en scène caractéristiques des droites extrêmes »",
+   "edition_existante": "Présidentielle 2027 : la droite et le centre peuvent-ils s'unir ?"
   },
   {
    "titre_brut": "Stellantis met en pause 40 % de ses usines en Europe et aux Etats-Unis pour conjurer une demande anémique",
@@ -5128,14 +5254,6 @@
   {
    "titre_brut": "Budget 2027 : le mouvement sportif français s’inquiète du sort réservé au Pass’Sport",
    "edition_existante": "Pass Sport : l'aide aux jeunes va-t-elle survivre aux budgets ?"
-  },
-  {
-   "titre_brut": "Le gouvernement Lecornu peut-il résister à la censure après avoir déclenché l’article 49.3 sur le budget de la « Sécu » ? Explorez les différents scénarios avec notre simulateur",
-   "edition_existante": "Budget 2027 : le gouvernement Lecornu va-t-il tenir cet automne ?"
-  },
-  {
-   "titre_brut": "Donald Trump affirme à tort que les puces informatiques produites à Taïwan sont «fabriquées en Chine»",
-   "edition_existante": "Taïwan : Trump et Xi peuvent-ils calmer la pression chinoise ?"
   }
  ]
 }

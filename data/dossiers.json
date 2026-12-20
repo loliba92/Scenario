@@ -23,17 +23,61 @@
      "edition": null
     },
     {
-     "id": "en-israel-benyamin-netanyahou-engage-la-bataille-de-la-rue-contre-le-gouvernemen",
+     "id": "netanyahu-urges-toppling-of-new-israeli-government-amid-viol",
      "date": "2026-12-20",
-     "titre": "En Israël, Benyamin Nétanyahou engage la bataille de la rue contre le gouvernement Eisenkot",
-     "en_clair": "Benyamin Nétanyahou engage la bataille de la rue contre le gouvernement Eisenkot.",
-     "liens": [],
-     "medias": 0,
-     "note": 0,
-     "edition": {
-      "date": "2026-12-14",
-      "titre": "Israël : Netanyahu peut-il renverser Eisenkot ?"
-     }
+     "titre": "Netanyahou appelle à renverser le nouveau gouvernement israélien lors de violentes manifestations",
+     "en_clair": "L'ancien Premier ministre israélien Benjamin Netanyahou a appelé à renverser le nouveau gouvernement lors de manifestations violentes à Tel Aviv. Vingt-neuf policiers ont été blessés et des manifestants ont lancé des pierres et des engins pyrotechniques.",
+     "liens": [
+      {
+       "source": "BBC News",
+       "url": "https://www.bbc.co.uk/news/articles/cqp9d9l7lxr5o?at_medium=RSS&at_campaign=rss"
+      },
+      {
+       "source": "The Guardian",
+       "url": "https://www.theguardian.com/world/2026/dec/19/six-police-injured-during-tel-aviv-protests-against-new-israeli-government"
+      }
+     ],
+     "medias": 19,
+     "note": 3,
+     "edition": null
+    },
+    {
+     "id": "israel-s-eisenkot-holds-first-call-with-uae-president-discus",
+     "date": "2026-12-20",
+     "titre": "Eisenkot d'Israël a son premier appel avec le président des Émirats arabes unis, discutant d'un approfondissement de la coopération",
+     "en_clair": "Le 19 décembre 2026, le Premier ministre israélien Gadi Eisenkot a eu son premier appel téléphonique avec le président des Émirats arabes unis, Sheikh Mohamed bin Zayed. Ils ont discuté des relations bilatérales et de la coopération.",
+     "liens": [
+      {
+       "source": "Straits Times",
+       "url": "https://www.straitstimes.com/world/middle-east/uae-president-israeli-pm-discuss-bilateral-ties-in-phone-call"
+      },
+      {
+       "source": "Hindustan Times",
+       "url": "https://www.hindustantimes.com/world-news/new-israel-pm-eisenkot-holds-first-call-with-uae-president-discusses-ways-to-deepen-cooperation-101797731134540.html"
+      }
+     ],
+     "medias": 4,
+     "note": 3,
+     "edition": null
+    },
+    {
+     "id": "jordan-executes-perpetrators-of-deadly-church-attack-state-t",
+     "date": "2026-12-20",
+     "titre": "La Jordanie exécute les auteurs d'une attaque meurtrière contre une église",
+     "en_clair": "La Jordanie a exécuté trois hommes condamnés à mort pour une attaque contre une église qui avait tué neuf personnes. Cette attaque était rare dans le pays contre la minorité chrétienne.",
+     "liens": [
+      {
+       "source": "Al Jazeera",
+       "url": "https://www.aljazeera.com/news/2026/12/20/jordan-to-execute-three-men-for-deadly-church-attack-state-media-say?traffic_source=rss"
+      },
+      {
+       "source": "Straits Times",
+       "url": "https://www.straitstimes.com/world/middle-east/jordan-to-execute-three-men-over-deadly-church-attack-state-media-says"
+      }
+     ],
+     "medias": 5,
+     "note": 2,
+     "edition": null
     },
     {
      "id": "cisjordanie-occupee-le-gouvernement-eisenkot-valide-de-nouve",
@@ -137,7 +181,7 @@
        "url": "https://www.lemonde.fr/international/article/2026/12/17/la-mort-de-casques-bleus-en-syrie-met-en-lumiere-l-expansion-de-l-occupation-israelienne-dans-le-sud-du-pays_6822606_3210.html"
       }
      ],
-     "medias": 10,
+     "medias": 9,
      "note": 3,
      "edition": null
     },
@@ -504,6 +548,32 @@
   "Présidentielle 2027": {
    "entrees": [
     {
+     "id": "presidentielle-2027-francois-hollande-la-strategie-du-centre-pour-esperer-evince",
+     "date": "2026-12-20",
+     "titre": "François Hollande vise le centre pour évincer Raphaël Glucksmann en 2027",
+     "en_clair": "François Hollande adopte une stratégie centriste pour espérer évincer Raphaël Glucksmann lors de la présidentielle de 2027. Cette approche vise à contrer la candidature de ce dernier.",
+     "liens": [],
+     "medias": 0,
+     "note": 0,
+     "edition": {
+      "date": "2026-12-02",
+      "titre": "Présidentielle 2027 : la droite et le centre peuvent-ils s'unir ?"
+     }
+    },
+    {
+     "id": "presidentielle-2027-david-lisnard-surjoue-l-ecolophobie-en-sacrifiant-aux-mises-",
+     "date": "2026-12-20",
+     "titre": "Présidentielle 2027 : « David Lisnard surjoue l’écolophobie en sacrifiant aux mises en scène caractéristiques des droites extrêmes »",
+     "en_clair": "Une édition de Scénario traite déjà ce sujet de fond.",
+     "liens": [],
+     "medias": 0,
+     "note": 0,
+     "edition": {
+      "date": "2026-12-02",
+      "titre": "Présidentielle 2027 : la droite et le centre peuvent-ils s'unir ?"
+     }
+    },
+    {
      "id": "presidentielle-2027-david-lisnard-la-tentation-d-un-liberali",
      "date": "2026-12-19",
      "titre": "David Lisnard, candidat à la présidentielle 2027, entre libéralisme économique et autoritarisme",
@@ -869,6 +939,25 @@
      ],
      "medias": 9,
      "note": 5,
+     "edition": null
+    },
+    {
+     "id": "france-hundreds-arrested-in-cost-of-living-protests-before-c",
+     "date": "2026-12-19",
+     "titre": "France : des centaines d'arrestations lors de manifestations contre le coût de la vie avant Noël",
+     "en_clair": "La police a arrêté 662 personnes en France lors de manifestations contre le coût de la vie, auxquelles 73 000 personnes ont participé. Les autorités avaient déployé 70 000 agents par crainte de violences et de pillages.",
+     "liens": [
+      {
+       "source": "Deutsche Welle",
+       "url": "https://www.dw.com/en/france-hundreds-arrested-in-cost-of-living-protests-before-christmas/a-80266005?maca=en-rss-en-all-1573-rdf"
+      },
+      {
+       "source": "Straits Times",
+       "url": "https://www.straitstimes.com/world/europe/police-arrest-hundreds-as-anti-government-protests-erupt-across-france-amid-christmas-rush"
+      }
+     ],
+     "medias": 5,
+     "note": 2,
      "edition": null
     },
     {
@@ -1270,6 +1359,25 @@
      "edition": null
     },
     {
+     "id": "vance-calls-out-hecklers-as-he-s-booed-at-conservative-confe",
+     "date": "2026-12-20",
+     "titre": "Le vice-président américain JD Vance hué lors d'une conférence conservatrice",
+     "en_clair": "Le vice-président américain JD Vance a été hué et interrompu par des jeunes lors d'une conférence conservatrice. Ces tensions à droite pourraient compliquer son avenir comme candidat potentiel à la présidence.",
+     "liens": [
+      {
+       "source": "Al Jazeera",
+       "url": "https://www.aljazeera.com/news/2026/12/20/us-vice-president-jd-vance-jeered-at-conservative-convention?traffic_source=rss"
+      },
+      {
+       "source": "Straits Times",
+       "url": "https://www.straitstimes.com/world/united-states/us-v-p-vance-jeered-during-speech-at-conservative-conference"
+      }
+     ],
+     "medias": 7,
+     "note": 2,
+     "edition": null
+    },
+    {
      "id": "melania-trump-reagit-aux-accusations-d-un-elu-republicain-da",
      "date": "2026-12-20",
      "titre": "Melania Trump exige des excuses d'un élu républicain après des accusations liées à Epstein",
@@ -1285,6 +1393,21 @@
       }
      ],
      "medias": 10,
+     "note": 1,
+     "edition": null
+    },
+    {
+     "id": "three-people-survive-strike-on-drug-boat-in-pacific-us-milit",
+     "date": "2026-12-20",
+     "titre": "Trois personnes survivent à une frappe américaine contre un bateau de drogue dans le Pacifique",
+     "en_clair": "Trois personnes ont survécu à une frappe militaire américaine contre un bateau soupçonné de transporter de la drogue dans le Pacifique. L'efficacité de ces frappes est questionnée alors que le président Trump a promis de lutter contre les trafiquants.",
+     "liens": [
+      {
+       "source": "Al Jazeera",
+       "url": "https://www.aljazeera.com/news/2026/12/19/three-survivors-rescued-after-us-boat-strike-in-pacific?traffic_source=rss"
+      }
+     ],
+     "medias": 5,
      "note": 1,
      "edition": null
     },
@@ -2163,6 +2286,25 @@
   "Asie": {
    "entrees": [
     {
+     "id": "5-die-in-bangladesh-clashes-between-ex-pm-hasina-supporters-",
+     "date": "2026-12-20",
+     "titre": "Cinq morts au Bangladesh dans des affrontements entre partisans de l'ex-Première ministre Hasina et forces de sécurité",
+     "en_clair": "Cinq personnes ont été tuées et plus de 60 blessées au Bangladesh lors d'affrontements entre les forces de sécurité et des partisans de l'ancienne Première ministre Sheikh Hasina. Ces heurts montrent les tensions persistantes après son départ en exil en Inde.",
+     "liens": [
+      {
+       "source": "Al Jazeera",
+       "url": "https://www.aljazeera.com/news/2026/12/19/seven-killed-as-hasinas-supporters-clash-with-bangladeshi-security-forces?traffic_source=rss"
+      },
+      {
+       "source": "Deutsche Welle",
+       "url": "https://www.dw.com/en/bangladesh-6-killed-in-clashes-with-supporters-of-ousted-pm-hasina/a-80266899?maca=en-rss-en-all-1573-rdf"
+      }
+     ],
+     "medias": 7,
+     "note": 4,
+     "edition": null
+    },
+    {
      "id": "clashes-between-ex-pm-sheikh-hasina-supporters-police-kill-4",
      "date": "2026-12-20",
      "titre": "Des affrontements entre la police et des partisans de l'ex-Première ministre Sheikh Hasina font plusieurs morts au Bangladesh",
@@ -2936,6 +3078,40 @@
   },
   "Livres et théâtre": {
    "entrees": [
+    {
+     "id": "fran-ois-walthery-le-pere-de-natacha-et-figure-majeure-de-la",
+     "date": "2026-12-20",
+     "titre": "François Walthéry, le père de Natacha et figure majeure de la bande dessinée belge, est décédé",
+     "en_clair": "Le dessinateur belge François Walthéry, créateur du personnage de l'hôtesse de l'air Natacha, est mort à l'âge de 80 ans. Il était l'un des derniers représentants de l'école franco-belge classique de bande dessinée.",
+     "liens": [
+      {
+       "source": "Le Monde",
+       "url": "https://www.lemonde.fr/disparitions/article/2026/12/19/francois-walthery-auteur-de-bande-dessinee-et-pere-de-natacha-est-mort_6823441_3382.html"
+      },
+      {
+       "source": "Le Figaro",
+       "url": "https://www.lefigaro.fr/bd/mort-de-francois-walthery-le-papa-de-natacha-qui-suscita-les-premiers-emois-des-lecteurs-de-spirou-20261219"
+      }
+     ],
+     "medias": 6,
+     "note": 3,
+     "edition": null
+    },
+    {
+     "id": "pierre-lemaitre-ecrit-aux-boomeurs-la-jeunesse-est-en-grande",
+     "date": "2026-12-20",
+     "titre": "Pierre Lemaitre appelle les boomeurs à soutenir la jeunesse révoltée",
+     "en_clair": "L'écrivain Pierre Lemaitre demande aux membres de sa génération de se ranger du côté des jeunes qui manifestent. Il estime que la jeunesse est révoltée contre le monde que les plus âgés ont fabriqué.",
+     "liens": [
+      {
+       "source": "Le Monde",
+       "url": "https://www.lemonde.fr/idees/article/2026/12/20/pierre-lemaitre-ecrit-aux-boomeurs-la-jeunesse-est-en-grande-partie-revoltee-contre-le-monde-que-nous-avons-fabrique_6823678_3232.html"
+      }
+     ],
+     "medias": 1,
+     "note": 2,
+     "edition": null
+    },
     {
      "id": "le-monde-de-la-bande-dessinee-belge-en-deuil-fran-ois-walthe",
      "date": "2026-12-19",
@@ -4270,6 +4446,25 @@
      "edition": null
     },
     {
+     "id": "australia-s-home-affairs-department-hit-in-latest-wave-of-cy",
+     "date": "2026-12-20",
+     "titre": "Le ministère australien de l'Intérieur touché par une cyberattaque",
+     "en_clair": "Le ministère australien de l'Intérieur a été victime d'une cyberattaque, forçant la mise hors ligne de formulaires et portails en ligne. Cet incident touche le département chargé de la cybersécurité du pays.",
+     "liens": [
+      {
+       "source": "BBC World",
+       "url": "https://www.bbc.co.uk/news/articles/cqp8686d0k52o?at_medium=RSS&at_campaign=rss"
+      },
+      {
+       "source": "The Guardian",
+       "url": "https://www.theguardian.com/australia-news/2026/dec/20/home-affairs-aldi-kmart-among-latest-affected-by-cyber-attacks-as-australia-braces-for-more"
+      }
+     ],
+     "medias": 8,
+     "note": 2,
+     "edition": null
+    },
+    {
      "id": "europe-gets-its-own-let-s-encrypt-alternative-for-the-post-q",
      "date": "2026-12-19",
      "titre": "L’Europe obtient sa propre alternative à Let’s Encrypt pour l’ère post-quantique",
@@ -4633,6 +4828,44 @@
   "Ukraine et Russie": {
    "entrees": [
     {
+     "id": "la-roumanie-accuse-la-russie-d-avoir-attaque-des-navires-mar",
+     "date": "2026-12-20",
+     "titre": "La Roumanie accuse la Russie d'avoir attaqué des navires marchands en mer Noire",
+     "en_clair": "La Roumanie accuse la Russie d'avoir attaqué des navires marchands en mer Noire, et l'UE condamne ces actes. L'Union européenne prépare un protocole d'urgence en cas d'actes hostiles envers ses États membres.",
+     "liens": [
+      {
+       "source": "Le Monde",
+       "url": "https://www.lemonde.fr/international/live/2026/12/20/en-direct-guerre-en-ukraine-les-attaques-de-drones-contre-trois-navires-marchands-en-mer-noire-attribuees-a-la-russie-continue-de-susciter-des-reactions_6823647_3210.html"
+      },
+      {
+       "source": "Straits Times",
+       "url": "https://www.straitstimes.com/world/europe/romanian-president-blames-russia-for-drone-strikes-on-ships-in-the-black-sea"
+      }
+     ],
+     "medias": 18,
+     "note": 4,
+     "edition": null
+    },
+    {
+     "id": "les-renseignements-americains-attribuent-a-la-russie-les-exp",
+     "date": "2026-12-20",
+     "titre": "Les renseignements américains attribuent à la Russie les explosions meurtrières dans une usine serbe",
+     "en_clair": "Les services de renseignement américains attribuent aux services secrets russes les explosions dans une usine d'armement en Serbie, qui ont fait 16 morts et 1700 blessés. Cette accusation intervient une semaine avant l'élection présidentielle serbe.",
+     "liens": [
+      {
+       "source": "Le Monde",
+       "url": "https://www.lemonde.fr/international/article/2026/12/19/les-renseignements-americains-attribuent-aux-services-secrets-russes-les-explosions-meurtrieres-dans-une-usine-serbe-selon-le-new-york-times_6823446_3210.html"
+      },
+      {
+       "source": "Le Figaro",
+       "url": "https://www.lefigaro.fr/international/les-renseignements-americains-attribuent-a-la-russie-les-explosions-dans-une-usine-d-armement-en-serbie-qui-ont-fait-16-morts-et-1700-blesses-20261219"
+      }
+     ],
+     "medias": 8,
+     "note": 4,
+     "edition": null
+    },
+    {
      "id": "guerre-en-ukraine-le-pont-de-crimee-de-nouveau-frappe-par-ki",
      "date": "2026-12-19",
      "titre": "L'Ukraine mène une nouvelle frappe contre le pont de Crimée",
@@ -4648,44 +4881,6 @@
       }
      ],
      "medias": 17,
-     "note": 4,
-     "edition": null
-    },
-    {
-     "id": "la-roumanie-accuse-la-russie-d-avoir-attaque-des-navires-mar",
-     "date": "2026-12-19",
-     "titre": "La Roumanie accuse la Russie d’avoir attaqué des navires marchands en mer Noire",
-     "en_clair": "Le président roumain a accusé la Russie d’avoir mené des frappes de drones contre trois navires au large des côtes roumaines. L’Union européenne a condamné ces attaques.",
-     "liens": [
-      {
-       "source": "Straits Times",
-       "url": "https://www.straitstimes.com/world/europe/romanian-president-blames-russia-for-drone-strikes-on-ships-in-the-black-sea"
-      },
-      {
-       "source": "The Hindu",
-       "url": "https://www.thehindu.com/news/international/romanian-president-blames-russia-for-drone-attacks-against-3-ships-in-black-sea/article71836070.ece"
-      }
-     ],
-     "medias": 14,
-     "note": 4,
-     "edition": null
-    },
-    {
-     "id": "les-renseignements-americains-attribuent-a-la-russie-les-exp",
-     "date": "2026-12-19",
-     "titre": "Les renseignements américains attribuent à la Russie les explosions meurtrières dans une usine serbe",
-     "en_clair": "Les services de renseignement américains attribuent aux services secrets russes les explosions dans une usine d'armement en Serbie, qui ont fait 16 morts et 1700 blessés. Cette accusation intervient une semaine avant l'élection présidentielle serbe.",
-     "liens": [
-      {
-       "source": "Le Monde",
-       "url": "https://www.lemonde.fr/international/article/2026/12/19/les-renseignements-americains-attribuent-aux-services-secrets-russes-les-explosions-meurtrieres-dans-une-usine-serbe-selon-le-new-york-times_6823446_3210.html"
-      },
-      {
-       "source": "Le Figaro",
-       "url": "https://www.lefigaro.fr/international/les-renseignements-americains-attribuent-a-la-russie-les-explosions-dans-une-usine-d-armement-en-serbie-qui-ont-fait-16-morts-et-1700-blesses-20261219"
-      }
-     ],
-     "medias": 7,
      "note": 4,
      "edition": null
     },
@@ -5117,7 +5312,7 @@
        "url": "https://variety.com/2026/film/news/dune-part-three-china-premiere-denis-villeneuve-canceled-1236979734/"
       }
      ],
-     "medias": 24,
+     "medias": 25,
      "note": 2,
      "edition": null
     },
@@ -5516,7 +5711,7 @@
      "id": "cleaner-shipping-fuels-could-be-warming-the-planet-more-than",
      "date": "2026-12-19",
      "titre": "Des carburants maritimes plus propres pourraient réchauffer davantage la planète",
-     "en_clair": "De nouvelles règles ont réduit la teneur en soufre des carburants maritimes, diminuant les émissions de dioxyde de soufre. Mais ces carburants plus propres pourraient avoir un effet de réchauffement plus important que prévu.",
+     "en_clair": "En 2020, l'Organisation maritime internationale (OMI) a imposé une réduction de 80 % de la teneur en soufre des carburants maritimes.",
      "liens": [
       {
        "source": "Phys.org",
@@ -5805,6 +6000,25 @@
      ],
      "medias": 19,
      "note": 3,
+     "edition": null
+    },
+    {
+     "id": "a-paris-des-manifestants-de-us-par-le-seul-rassemblement-sta",
+     "date": "2026-12-20",
+     "titre": "À Paris, des manifestants déçus par le seul rassemblement statique autorisé pour le 19 décembre",
+     "en_clair": "Des manifestants à Paris ont exprimé leur déception face au seul rassemblement statique autorisé pour la mobilisation du 19 décembre. Les autorités redoutent des débordements et ont déployé un dispositif de sécurité conséquent.",
+     "liens": [
+      {
+       "source": "France 24",
+       "url": "https://www.france24.com/fr/vid%C3%A9o/20261219-mobilisation-du-19-d%C3%A9cembre-quelles-menaces-redoutent-les-autorit%C3%A9s"
+      },
+      {
+       "source": "France Culture",
+       "url": "https://www.radiofrance.fr/franceculture/podcasts/journal-de-12h30/journal-de-12h30-du-samedi-19-decembre-2026-6843510"
+      }
+     ],
+     "medias": 5,
+     "note": 2,
      "edition": null
     },
     {
