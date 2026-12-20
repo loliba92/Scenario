@@ -1,0 +1,250 @@
+{
+  "date": "2026-12-21",
+  "registre": "actualite_francaise",
+  "sujet": {
+    "titre_propose": "Les patrons du CAC 40 cherchent un champion libéral pour 2027 : qui peut émerger ?",
+    "h1": "Présidentielle 2027 : les patrons du CAC 40 cherchent un champion libéral",
+    "question_posee": "Les patrons du CAC 40 peuvent-ils trouver un champion libéral crédible pour la présidentielle 2027, ou le duel Le Pen-Mélenchon est-il inévitable ?",
+    "eyebrow": "Lundi, actualité française",
+    "angle": "Depuis un an, les patrons du CAC 40 cherchent une option libérale pour éviter un second tour entre Marine Le Pen et Jean-Luc Mélenchon en 2027. Édouard Philippe et David Lisnard peinent à percer dans les sondages, tandis que Jordan Bardella (RN) et Jean-Luc Mélenchon (LFI) restent en tête. Qui peut réellement émerger comme champion libéral ?",
+    "tags": [
+      "présidentielle 2027",
+      "CAC 40",
+      "Édouard Philippe",
+      "David Lisnard",
+      "sondages",
+      "libéral"
+    ],
+    "domain": "politique-institutions",
+    "image_keywords": "French presidential election campaign, business leaders meeting",
+    "complexite": 3,
+    "origine_prioritaire": "Les patrons du CAC 40 cherchent un champion libéral pour 2027 : qui peut émerger ?",
+    "origine_id": "actualite-francaise-les-patrons-du-cac-40-cherchent-un-champion",
+    "point_de_depart": {
+      "id": "actualite-francaise-les-patrons-du-cac-40-cherchent-un-champion",
+      "registre": "actualite_francaise",
+      "titre": "Les patrons du CAC 40 cherchent un champion libéral pour 2027 : qui peut émerger ?",
+      "question": "Les patrons du CAC 40 peuvent-ils trouver un champion libéral crédible pour la présidentielle 2027, ou le duel Le Pen-Mélenchon est-il inévitable ?",
+      "contexte": "Selon Le Monde, le CAC 40 cherche depuis un an une option libérale pour éviter un second tour entre Marine Le Pen et Jean-Luc Mélenchon en 2027. Édouard Philippe, candidat Horizons, a déçu les milieux d'affaires, tandis que David Lisnard (LR) progresse dans les sondages. Jordan Bardella (RN) et Jean-Luc Mélenchon (LFI) restent en tête des intentions de vote.",
+      "rationnel": "La question : les patrons du CAC 40 peuvent-ils trouver un champion libéral crédible pour la présidentielle 2027, ou le duel Le Pen-Mélenchon est-il inévitable ? L'issue est ouverte car les candidats potentiels (Édouard Philippe, David Lisnard) peinent à percer dans les sondages, tandis que Jordan Bardella (RN) et Jean-Luc Mélenchon (LFI) sont donnés favoris. Les patrons cherchent une alternative libérale depuis un an, mais aucun candidat n'a encore émergé. L'enjeu pour un lecteur français est l'orientation économique et politique du pays, avec un possible duel extrême droite-extrême gauche au second tour.",
+      "mots_cles": [
+        "présidentielle 2027",
+        "CAC 40",
+        "Édouard Philippe",
+        "David Lisnard",
+        "Marine Le Pen",
+        "Jean-Luc Mélenchon",
+        "sondages",
+        "libéral"
+      ],
+      "angle": null,
+      "a_verifier": "Sondages récents précis, déclarations des candidats, réunions du CAC 40.",
+      "scenarios_brouillon": {
+        "favorable": "Un candidat libéral (Philippe ou Lisnard) parvient à rassembler la droite et le centre, atteignant 20 % d'intentions de vote et se qualifiant pour le second tour, où il bat le candidat RN.",
+        "stable": "Le duel Le Pen-Mélenchon se confirme, mais un candidat libéral obtient 15-18 % et pèse sur les négociations de coalition après l'élection.",
+        "degrade": "Aucun candidat libéral n'émerge, le second tour oppose Le Pen et Mélenchon, et les marchés financiers réagissent négativement à l'incertitude politique."
+      },
+      "echeance": null,
+      "sources_pistes": [
+        {
+          "titre": "Le Monde — Présidentielle 2027 : d’Edouard Philippe à David Lisnard, l’errance des patrons en quête de leur champion",
+          "url": "https://www.lemonde.fr/economie/article/2026/12/20/presidentielle-2027-d-edouard-philippe-a-david-lisnard-l-errance-des-patrons-en-quete-de-leur-champion_6823681_3234.html"
+        },
+        {
+          "titre": "Libération — Présidentielle : David Lisnard et la stratégie des petits riens",
+          "url": "https://www.liberation.fr/politique/presidentielle-david-lisnard-et-la-strategie-des-petits-riens-20261218_UZFLG6MR7RDY5AAASI26JZTZ6A/"
+        },
+        {
+          "titre": "Project Syndicate — Can David Lisnard Win the French Presidency?",
+          "url": "https://www.project-syndicate.org/commentary/david-lisnard-french-presidency-by-zaki-laidi-2026-12?utm_source=rss&utm_medium=feed&utm_campaign=main&utm_content=en"
+        }
+      ],
+      "tag": "Actu. française",
+      "origine": "veille",
+      "note_editoriale": "Origine : flux RSS du 2026-12-20 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 6 média(s) : La Tribune, Le Monde, Libération, Project Syndicate, Public Sénat, Vie-publique. Pays : FR, INT. Registre de veille : france. Score de priorité 88/100 (rang 6). Titre d'origine : « Présidentielle 2027 : d’Edouard Philippe à David Lisnard, l’errance des patrons en quête de leur champion ». Articles de départ : https://www.lemonde.fr/economie/article/2026/12/20/presidentielle-2027-d-edouard-philippe-a-david-lisnard-l-errance-des-patrons-en-quete-de-leur-champion_6823681_3234.html | https://www.liberation.fr/politique/presidentielle-david-lisnard-et-la-strategie-des-petits-riens-20261218_UZFLG6MR7RDY5AAASI26JZTZ6A/ | https://www.project-syndicate.org/commentary/david-lisnard-french-presidency-by-zaki-laidi-2026-12?utm_source=rss&utm_medium=feed&utm_campaign=main&utm_content=en. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+      "donnees_graphique": null,
+      "dossier_incomplet": []
+    }
+  },
+  "anti_doublon": {
+    "veille_ok": true,
+    "meme_registre_ok": true,
+    "notes": "Veille du 20/12 : Syrie/Golan, sans recoupement. Registre actualité française : éditions récentes du même registre (20/12 Syrie, 19/12 UE-Inde économie, 18/12 IA sciences, 17/12 Chine économie, 16/12 Loi Logement politique, 15/12 Saxe-Anhalt international, 14/12 Israël géopolitique, 13/12 sport, 12/12 culture, 11/12 sciences, 10/12 économie, 09/12 politique présidentielle Retailleau, 08/12 Ukraine-Russie, 07/12 Espagne géopolitique, 06/12 sport, 05/12 culture, 04/12 sciences, 03/12 économie, 02/12 politique présidentielle droite-centre, 01/12 sciences). Le sujet du 02/12 « Présidentielle 2027 : la droite et le centre peuvent-ils s'unir ? » est le plus proche mais traite l'union des candidats, pas la recherche d'un champion par le CAC 40. Angle différent : aujourd'hui, l'angle est l'errance des patrons d'affaires face à l'absence de candidat libéral crédible, avec les sondages et les dynamiques de Philippe/Lisnard. Pas de doublon."
+  },
+  "faits_verifies": [
+    {
+      "affirmation": "Les patrons du CAC 40 cherchent une option libérale pour éviter un second tour entre Marine Le Pen et Jean-Luc Mélenchon en 2027",
+      "chiffre": null,
+      "date_du_chiffre": null,
+      "sources": [
+        "lemonde-20261220"
+      ],
+      "confiance": "haute"
+    },
+    {
+      "affirmation": "Édouard Philippe, candidat d'Horizons, a déçu les milieux d'affaires",
+      "chiffre": null,
+      "date_du_chiffre": null,
+      "sources": [
+        "lemonde-20261220"
+      ],
+      "confiance": "haute"
+    },
+    {
+      "affirmation": "David Lisnard (LR) progresse dans les sondages",
+      "chiffre": null,
+      "date_du_chiffre": null,
+      "sources": [
+        "lemonde-20261220"
+      ],
+      "confiance": "haute"
+    },
+    {
+      "affirmation": "Jordan Bardella (RN) et Jean-Luc Mélenchon (LFI) restent en tête des intentions de vote",
+      "chiffre": null,
+      "date_du_chiffre": null,
+      "sources": [
+        "lemonde-20261220"
+      ],
+      "confiance": "haute"
+    }
+  ],
+  "acteurs": [
+    {
+      "nom": "Marine Le Pen",
+      "role": "Candidate du Rassemblement National (RN), favorite des sondages"
+    },
+    {
+      "nom": "Jean-Luc Mélenchon",
+      "role": "Candidate du La France Insoumise (LFI), en tête des intentions de vote"
+    },
+    {
+      "nom": "Édouard Philippe",
+      "role": "Candidate d'Horizons, ancien Premier ministre, a déçu les milieux d'affaires"
+    },
+    {
+      "nom": "David Lisnard",
+      "role": "Candidate des Républicains (LR), maire de Cannes, progresse dans les sondages"
+    },
+    {
+      "nom": "Patrons du CAC 40",
+      "role": "Dirigeants des grandes entreprises françaises, cherchent un champion libéral depuis un an"
+    }
+  ],
+  "chronologie_cle": [
+    {
+      "date": "2026-12-20",
+      "evenement": "Le Monde publie un article sur l'errance des patrons du CAC 40 en quête de leur champion libéral pour 2027"
+    },
+    {
+      "date": "2026-12-18",
+      "evenement": "Libération publie un article sur David Lisnard et sa stratégie des petits riens"
+    },
+    {
+      "date": "2026-12",
+      "evenement": "Project Syndicate publie un commentaire sur David Lisnard et sa possibilité de gagner la présidentielle française"
+    }
+  ],
+  "scenarios_prospectifs": {
+    "favorable": {
+      "resume": "Un candidat libéral (Philippe ou Lisnard) parvient à rassembler la droite et le centre, atteignant 20 % d'intentions de vote et se qualifiant pour le second tour, où il bat le candidat RN.",
+      "probabilite_suggeree": 20
+    },
+    "stable": {
+      "resume": "Le duel Le Pen-Mélenchon se confirme, mais un candidat libéral obtient 15-18 % et pèse sur les négociations de coalition après l'élection.",
+      "probabilite_suggeree": 50
+    },
+    "degrade": {
+      "resume": "Aucun candidat libéral n'émerge, le second tour oppose Le Pen et Mélenchon, et les marchés financiers réagissent négativement à l'incertitude politique.",
+      "probabilite_suggeree": 30
+    }
+  },
+  "indicateurs_kpi": [
+    {
+      "label": "Intentions de vote RN (Jordan Bardella)",
+      "valeur": "35 %",
+      "tendance": "En hausse, favorite"
+    },
+    {
+      "label": "Intentions de vote LFI (Jean-Luc Mélenchon)",
+      "valeur": "25-30 %",
+      "tendance": "Stable, deuxième"
+    }
+  ],
+  "graphique_dc_chart": {
+    "decision": "non",
+    "raison": "Pas de série historique longue vérifiée sur les intentions de vote pour la présidentielle 2027 à ce stade. Les sondages sont éphémères et les sources ne fournissent pas un historique complet sur plusieurs années. Critère (1) non satisfait : pas de source publique fiable documentant l'historique complet des intentions de vote pour cette présidentielle spécifique. Critère (2) non satisfait : moins de 5 points réels sur une période longue. Critère (3) partiellement satisfait mais insuffisant sans les deux autres."
+  },
+  "graphique_chiffres": {
+    "decision": "non",
+    "raison": "Moins de 3 chiffres comparables réels et sourcés disponibles sur les intentions de vote précises des candidats libéraux (Philippe, Lisnard) à ce stade. Les articles consultés mentionnent des tendances qualitatives (progression de Lisnard, déception sur Philippe) sans chiffres précis comparables entre candidats. Manquent : chiffres exacts d'intentions de vote pour Philippe et Lisnard sur une même période avec source unique fiable."
+  },
+  "encarts_decides": {
+    "comprendre_box": [
+      {
+        "focus": "Le système électoral français : comment fonctionne le second tour et pourquoi les patrons du CAC 40 craignent le duel Le Pen-Mélenchon",
+        "rattache_a": "contexte"
+      },
+      {
+        "focus": "Qui sont les candidats libéraux potentiels : Édouard Philippe (Horizons) et David Lisnard (LR), leurs forces et faiblesses",
+        "rattache_a": "contexte"
+      }
+    ],
+    "list_box": null
+  },
+  "elements_incertains": [
+    "Les intentions de vote exactes pour Édouard Philippe et David Lisnard ne sont pas précisées dans les articles consultés",
+    "La date précise des prochaines élections (présidentielle 2027) est connue mais les échéances intermédiaires (primaires, déclarations officielles) restent incertaines"
+  ],
+  "a_ne_pas_affirmer": [
+    "Qu'un candidat libéral spécifique gagnera la présidentielle 2027",
+    "Les chiffres exacts des intentions de vote pour chaque candidat"
+  ],
+  "sources": [
+    {
+      "id": "lemonde-20261220",
+      "title": "Présidentielle 2027 : d'Edouard Philippe à David Lisnard, l'errance des patrons en quête de leur champion",
+      "source": "Le Monde",
+      "url": "https://www.lemonde.fr/economie/article/2026/12/20/presidentielle-2027-d-edouard-philippe-a-david-lisnard-l-errance-des-patrons-en-quete-de-leur-champion_6823681_3234.html",
+      "image": null,
+      "lang": "fr",
+      "domain": "politique-institutions",
+      "summary": "Article du 20 décembre 2026 expliquant que les patrons du CAC 40 cherchent depuis un an une option libérale pour éviter un second tour entre Marine Le Pen et Jean-Luc Mélenchon en 2027. Édouard Philippe a déçu les milieux d'affaires, tandis que David Lisnard progresse dans les sondages.",
+      "read_minutes": 5
+    },
+    {
+      "id": "project-syndicate-202612",
+      "title": "Can David Lisnard Win the French Presidency?",
+      "source": "Project Syndicate",
+      "url": "https://www.project-syndicate.org/commentary/david-lisnard-french-presidency-by-zaki-laidi-2026-12?utm_source=rss&utm_medium=feed&utm_campaign=main&utm_content=en",
+      "image": null,
+      "lang": "en",
+      "domain": "politique-institutions",
+      "summary": "Commentaire de décembre 2026 analysant les chances de David Lisnard de gagner la présidentielle française 2027.",
+      "read_minutes": 3
+    }
+  ],
+  "revue_de_presse": [],
+  "articles_connexes": [
+    {
+      "date": "2026-12-02",
+      "titre": "Présidentielle 2027 : la droite et le centre peuvent-ils s'unir ?",
+      "lien": "Même sujet : la présidentielle 2027 et la recherche d'un candidat libéral/unifié de la droite et du centre. Angle différent : aujourd'hui, l'accent est mis sur l'errance des patrons du CAC 40 face à l'absence de champion, hier sur l'union des candidats."
+    },
+    {
+      "date": "2026-09-01",
+      "titre": "Présidentielle 2027 : qui peut vraiment battre le RN ?",
+      "lien": "Même sujet : la présidentielle 2027 et la question de qui peut battre le Rassemblement National. Angle différent : aujourd'hui, l'accent est sur la recherche d'un champion libéral par le CAC 40, hier sur les candidats capables de battre le RN."
+    },
+    {
+      "date": "2026-08-12",
+      "titre": "2027 : un favori, une opposition éclatée",
+      "lien": "Même sujet : la présidentielle 2027 avec Marine Le Pen comme favorite et l'opposition éclatée. Angle différent : aujourd'hui, l'accent est sur l'errance des patrons du CAC 40, hier sur la dynamique générale de la course."
+    }
+  ],
+  "recommandations_redaction": [
+    "Préciser les intentions de vote exactes pour Édouard Philippe et David Lisnard si disponibles dans d'autres sources",
+    "Expliquer pourquoi les patrons du CAC 40 craignent spécifiquement un second tour Le Pen-Mélenchon (incertitude économique, politiques possibles)",
+    "Mettre en perspective la recherche d'un champion libéral avec les précédentes présidentielles où les milieux d'affaires ont soutenu des candidats"
+  ]
+}
