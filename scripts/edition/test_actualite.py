@@ -1,4 +1,5 @@
 import datetime as dt
+import os
 import sys
 import unittest
 import unittest.mock
@@ -1148,6 +1149,37 @@ class DoublonsTest(unittest.TestCase):
         self.assertEqual(a.regrouper_doublons(d, appel=lambda p: {"groupes": [["a", "inconnu"], "n'importe quoi", ["a"]]}, journal=lambda *_: None), 0)
         self.assertNotIn("doublon_de", a2)
 
+
+
+class EconomiesTest(unittest.TestCase):
+    def test_relecture_aux_passages_de_5h_et_13h(self):
+        import datetime as _dt
+        os.environ.pop("ACTUALITE_RELECTURE", None)
+        f = lambda h: a.passage_avec_relecture(_dt.datetime(2026, 12, 20, h, 5))
+        self.assertTrue(f(5) and f(13))
+        self.assertFalse(f(7) or f(18))
+        os.environ["ACTUALITE_RELECTURE"] = "1"
+        try:
+            self.assertTrue(f(18))
+        finally:
+            os.environ.pop("ACTUALITE_RELECTURE")
+
+    def test_doublons_pas_relus_si_rien_ne_change(self):
+        fiches = [{"id": "a", "titre": "La Fed baisse ses taux"}, {"id": "b", "titre": "La Réserve fédérale baisse ses taux"}]
+        donnees = {"genere_le": "2026-12-20", "jours": {"2026-12-20": [dict(x) for x in fiches]}}
+        appels = []
+        appel = lambda p: appels.append(p) or {"groupes": []}
+        a.regrouper_doublons(donnees, appel=appel, journal=lambda *_: None)
+        a.regrouper_doublons(donnees, appel=appel, journal=lambda *_: None)
+        self.assertEqual(len(appels), 1)
+        donnees["jours"]["2026-12-20"].append({"id": "c", "titre": "Nouvelle fiche du soir"})
+        a.regrouper_doublons(donnees, appel=appel, journal=lambda *_: None)
+        self.assertEqual(len(appels), 2)
+
+    def test_consigne_sport(self):
+        it = {"id": "x", "titre": "England beat South Africa by 218 runs", "medias": ["BBC"], "liens": []}
+        self.assertIn("Cricket", a.prompt_explications([it]))
+        self.assertIn("Cricket", a.prompt_traduction([it]))
 
 if __name__ == "__main__":
     unittest.main()
