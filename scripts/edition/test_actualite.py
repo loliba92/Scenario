@@ -1235,3 +1235,18 @@ class RegistreEditionTest(unittest.TestCase):
         from unittest import mock
         with mock.patch.object(act, "editions_du_registre", return_value=[]), mock.patch.object(act, "titres_file", return_value=[]):
             self.assertEqual(act.etat_pour_reference("Un sujet inconnu de tous les registres du site", [], [])["etat"], "deja")
+
+
+class ClimatLecteurTest(unittest.TestCase):
+    def test_donnees_du_climat_pour_le_lecteur(self):
+        import json as _json, climat as _c
+        donnees = {"jours": {"2026-12-19": {"score": 27, "variation": -7, "facteurs": [{"titre": "A </script>", "sens": "off"}]},
+                             "2026-12-20": {"score": None}}}
+        with unittest.mock.patch.object(a, "charger_json", return_value=donnees):
+            html = a.climat_pour_lecteur()
+        self.assertIn('id="climat-jours"', html)
+        self.assertNotIn("A </script>", html)
+        corps = _json.loads(html.split(">", 1)[1].rsplit("</script>", 1)[0].replace("<\\/", "</"))
+        self.assertEqual(corps, {"2026-12-19": {"s": 27, "e": _c.etiquette(27), "v": -7, "f": [["A </script>", "off"]]}})
+        with unittest.mock.patch.object(a, "charger_json", return_value={}):
+            self.assertEqual(a.climat_pour_lecteur(), "")
