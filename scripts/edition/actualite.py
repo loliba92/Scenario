@@ -2108,7 +2108,7 @@ JS_LECTEUR = """<script>
   // Mode lecture : les actualités importantes des 7 jours, une par une, dans l'ordre de la liste (déjà classée par importance).
   var ouvrir = document.getElementById('lect-ouvrir'), aide = document.getElementById('lect-aide'), liste = document.getElementById('liste-semaine');
   if (!ouvrir || !liste) return;
-  var MAX = 60, sens = 0, cartes = [], i = 0, couche = null, avant = null, x0 = null, y0 = null;
+  var MAX = 100, sens = 0, cartes = [], i = 0, couche = null, avant = null, x0 = null, y0 = null;
   function recolter() {
     var tout = Array.prototype.slice.call(liste.querySelectorAll('article.nw')), r = [];
     // Peu de répétitions : au plus 2 suites (affaires déjà vues les jours précédents) et 2 cartes d'un même thème par jour.
