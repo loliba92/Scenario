@@ -2038,6 +2038,7 @@ def rendre_contenu(donnees: dict, histo_themes: dict | None = None, registre_the
     h.append(JS_FILTRE)
     h.append(JS_HAUT)
     h.append(JS_PARTAGE)
+    h.append(climat_pour_lecteur())
     h.append(JS_LECTEUR)
     h.append(JS_CADRAGE)
     return "\n".join(x for x in h if x)
@@ -2149,6 +2150,24 @@ JS_PARTAGE = """<script>
 })();
 </script>"""
 
+def climat_pour_lecteur(jours_max: int = 8) -> str:
+    """Climat des nouvelles des derniers jours, pour la carte « Climat du jour » qui ouvre chaque journée du lecteur « On rembobine ».
+    Score, lecture (Prudence…), variation sur 24 h et les trois moteurs du jour. Rien si data/climat.json est absent."""
+    jours = (charger_json(climat.FICHIER, {}) or {}).get("jours") or {}
+    sortie = {}
+    for j in sorted(jours)[-jours_max:]:
+        x = jours[j] or {}
+        s = x.get("score")
+        if not isinstance(s, (int, float)) or isinstance(s, bool):
+            continue
+        s = round(s)
+        sortie[j] = {"s": s, "e": climat.etiquette(s), "v": x.get("variation"),
+                     "f": [[f["titre"], f.get("sens") or ""] for f in (x.get("facteurs") or [])[:3] if isinstance(f, dict) and f.get("titre")]}
+    if not sortie:
+        return ""
+    return '<script type="application/json" id="climat-jours">' + json.dumps(sortie, ensure_ascii=False).replace("</", "<\\/") + "</script>"
+
+
 JS_LECTEUR = """<script>
 (function () {
   // Mode lecture : les actualités importantes des 7 jours, une par une, dans l'ordre de la liste (déjà classée par importance).
@@ -2194,8 +2213,43 @@ JS_LECTEUR = """<script>
       return ia !== ib ? ib - ia : poids(b[0]) - poids(a[0]) || a[1] - b[1];
     }).map(function (x) { return x[0]; });
   }
-  cartes = recolter();
-  if (cartes.length < 3) return;
+  // Carte « Climat du jour » en tête de chaque journée (score, risk off / risk on, moteurs), si le climat de ce jour est connu.
+  var CLIMAT = {};
+  try { var cj = document.getElementById('climat-jours'); if (cj) CLIMAT = JSON.parse(cj.textContent) || {}; } catch (x) { CLIMAT = {}; }
+  function estJour(c) { return !!c && c.hasAttribute('data-jour-carte'); }
+  function avecJours(r) {
+    var out = [], vu = {};
+    r.forEach(function (c) {
+      var d = c.getAttribute('data-date') || '';
+      if (d && !vu[d]) {
+        vu[d] = 1;
+        if (CLIMAT[d]) { var j = document.createElement('div'); j.setAttribute('data-date', d); j.setAttribute('data-imp', '0'); j.setAttribute('data-jour-carte', '1'); out.push(j); }
+      }
+      out.push(c);
+    });
+    return out;
+  }
+  function nbActu() { return cartes.filter(function (c) { return !estJour(c); }).length; }
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function couleur(p) { var bleu = [47, 111, 224], rouge = [224, 68, 58]; return 'rgb(' + bleu.map(function (b, k) { return Math.round(b + (rouge[k] - b) * p / 100); }).join(',') + ')'; }
+  function carteJour(d) {
+    var k = CLIMAT[d], s = Math.max(0, Math.min(100, k.s)), off = s < 40, on = s > 60, v = k.v;
+    var n = cartes.filter(function (c) { return !estJour(c) && c.getAttribute('data-date') === d; }).length;
+    var tv = (v === null || v === undefined || v === 0) ? '=' : (v > 0 ? '\u25b2 ' : '\u25bc ') + Math.abs(v);
+    var el = document.createElement('div'); el.className = 'lect-jc';
+    el.innerHTML = '<p class="actu-label">Climat du jour</p>' +
+      '<div class="jc-tete"><p class="jc-score"><b>' + s + '</b><span>/100</span></p><p class="jc-lec">' +
+      '<span class="jc-sens jc-' + (off ? 'off' : on ? 'on' : 'n') + '">' + (off ? 'Risk off' : on ? 'Risk on' : 'Neutre') + '</span>' +
+      (off || on ? '<span class="jc-mot">' + esc(k.e) + '</span>' : '') +
+      '<span class="jc-var" title="Variation depuis la veille">' + tv + ' <i>en 24 h</i></span></p></div>' +
+      '<div class="lect-risque"><span class="lr-off' + (s < 50 ? ' actif' : '') + '">Risk off</span><span class="lr-barre"><i style="left:' + s + '%;background:' + couleur(s) + '"></i></span><span class="lr-on' + (s < 50 ? '' : ' actif') + '">Risk on</span></div>' +
+      (k.f && k.f.length ? '<p class="actu-label jc-l2">Moteurs du jour</p><ol class="jc-fac">' + k.f.map(function (f) {
+        return '<li><i class="jc-pt jc-' + (f[1] === 'on' ? 'on' : f[1] === 'off' ? 'off' : 'n') + '" aria-hidden="true"></i>' + esc(f[0]) + '</li>'; }).join('') + '</ol>' : '') +
+      '<p class="jc-pied"><span><b>' + n + '</b> actualité' + (n > 1 ? 's' : '') + ' ce jour</span><a href="climat.html">Le climat en détail</a></p>';
+    return el;
+  }
+  cartes = avecJours(recolter());
+  if (nbActu() < 3) return;
   ouvrir.hidden = false; if (aide) aide.hidden = false;
   function construire() {
     couche = document.createElement('div');
@@ -2235,7 +2289,7 @@ JS_LECTEUR = """<script>
     }
   }
   function carteFinale() {
-    return '<div class="lect-fin"><p class="actu-label">Vous avez tout lu</p><h2>Voilà les ' + cartes.length + ' actualités importantes des 7 jours.</h2>' +
+    return '<div class="lect-fin"><p class="actu-label">Vous avez tout lu</p><h2>Voilà les ' + nbActu() + ' actualités importantes des 7 jours.</h2>' +
       '<p>Chaque jour, Scénario en tire une édition\u00a0: ce qui peut se passer ensuite, avec des probabilités.</p>' +
       '<p class="lect-fin-b"><a class="lect-lien" href="archives.html">Lire les scénarios</a>' +
       '<button type="button" class="lect-rejouer">Recommencer</button></p></div>';
@@ -2264,6 +2318,7 @@ JS_LECTEUR = """<script>
       '</strong> \u00b7 ' + quand + '</span>' : '') +
       '<span class="lect-droite">' + risque + '<span class="lect-imp imp-' + imp + '"><svg viewBox="0 0 12 12" aria-hidden="true"><rect x="0" y="7" width="3" height="5" rx="1"' + (imp >= 1 ? '' : ' class="vide"') + '/><rect x="4.5" y="4" width="3" height="8" rx="1"' + (imp >= 2 ? '' : ' class="vide"') +
       '/><rect x="9" y="0" width="3" height="12" rx="1"' + (imp >= 3 ? '' : ' class="vide"') + '/></svg>' + (imp >= 3 ? 'Majeure' : 'Importante') + '</span></span></p><ol class="lect-rail" aria-label="Les 7 derniers jours">' + rail + '</ol><p class="lect-sens"><span>\u2190 Récent</span><span>Ancien \u2192</span></p>';
+    if (!imp) { var ip = el.querySelector('.lect-imp'); if (ip) ip.remove(); }      // carte « Climat du jour » : pas d'importance
     el.querySelector('.lect-rail').addEventListener('click', function (ev) {
       var b = ev.target.closest ? ev.target.closest('.lect-jour') : null;
       if (b && !b.disabled) aller(indexDuJour(b.getAttribute('data-jour')));
@@ -2297,6 +2352,12 @@ JS_LECTEUR = """<script>
       g.src = grand; fond.appendChild(g);
     }
     if (fin) { sc.innerHTML = carteFinale(); sc.querySelector('.lect-rejouer').addEventListener('click', function () { aller(0); }); }
+    else if (estJour(cartes[i])) {
+      var dj = cartes[i].getAttribute('data-date');
+      sc.appendChild(frise(dj, 0, null));
+      var cj2 = carteJour(dj); if (sens) cj2.classList.add(sens > 0 ? 'vers-ancien' : 'vers-recent');
+      sc.appendChild(cj2); serrer(sc);
+    }
     else {
       sc.appendChild(frise(cartes[i].getAttribute('data-date'), parseInt(cartes[i].getAttribute('data-imp') || '1', 10), cartes[i]));
       var c = cartes[i].cloneNode(true);
@@ -2354,12 +2415,13 @@ JS_LECTEUR = """<script>
       serrer(sc);
     }
     couche.classList.toggle('est-fin', fin);
-    couche.querySelector('.lect-cpt').innerHTML = '<span class="actu-label">On rembobine</span><span class="lect-cpt-n">' + (fin ? 'Terminé' : (i + 1) + ' sur ' + cartes.length) + '</span>';
+    couche.querySelector('.lect-cpt').innerHTML = '<span class="actu-label">On rembobine</span><span class="lect-cpt-n">' + (fin ? 'Terminé' : estJour(cartes[i]) ? 'Climat' : rang(i) + ' sur ' + nbActu()) + '</span>';
     couche.querySelector('.lect-barre span').style.width = Math.round(100 * Math.min(i + 1, cartes.length) / cartes.length) + '%';
     couche.querySelector('.lect-prec').disabled = i === 0;
     couche.querySelector('.lect-suiv').disabled = fin;
     sc.scrollTop = 0;
   }
+  function rang(k) { var r = 0; for (var q = 0; q <= k && q < cartes.length; q++) { if (!estJour(cartes[q])) r++; } return r; }
   function aller(n) {
     var m = Math.max(0, Math.min(cartes.length, n));
     if (m === i && couche) {          // butée : petit rebond pour montrer que le geste est reconnu
@@ -2368,7 +2430,7 @@ JS_LECTEUR = """<script>
     sens = m > i ? 1 : -1; i = m; afficher();
   }
   function ouvrirLecteur() {
-    cartes = recolter(); avant = document.activeElement;
+    cartes = avecJours(recolter()); avant = document.activeElement;
     if (!couche) construire();
     couche.hidden = false; document.documentElement.classList.add('lect-ouvert');
     i = 0; sens = 0; afficher(); couche.querySelector('.lect-scene').focus({ preventScroll: true });
@@ -2710,6 +2772,27 @@ CSS_PAGE = """
   .lect-bas button{ flex:1 1 0; font:inherit; font-weight:600; font-size:.95rem; border-radius:999px; padding:12px 14px; cursor:pointer; border:1px solid var(--hairline); background:none; color:var(--paper); }
   .lect-suiv{ background:var(--gold) !important; color:#14110c !important; border-color:var(--gold) !important; }
   .lect-bas button:disabled{ opacity:.35; cursor:default; }
+  .lect-jc{ padding:18px 0 8px; }
+  .lect-jc.vers-ancien{ animation:lect-entre-d .3s cubic-bezier(.2,.7,.2,1); } .lect-jc.vers-recent{ animation:lect-entre-g .3s cubic-bezier(.2,.7,.2,1); }
+  .jc-tete{ display:flex; align-items:flex-end; gap:18px; flex-wrap:wrap; margin:2px 0 4px; }
+  .jc-score{ margin:0; font-family:"Fraunces",Georgia,serif; line-height:.9; }
+  .jc-score b{ font-size:4.6rem; font-weight:600; letter-spacing:-.02em; }
+  .jc-score span{ font-family:"JetBrains Mono",monospace; font-size:.9rem; color:var(--paper-dim); margin-left:4px; }
+  .jc-lec{ display:flex; flex-direction:column; gap:6px; margin:0 0 8px; }
+  .jc-sens{ align-self:flex-start; font-family:"JetBrains Mono",monospace; font-size:.74rem; font-weight:700; letter-spacing:.1em; text-transform:uppercase; padding:4px 10px; border-radius:999px; }
+  .jc-off{ color:#9cc0ff; background:rgba(47,111,224,.22); } .jc-on{ color:#ffb0a8; background:rgba(224,68,58,.22); } .jc-n{ color:var(--paper); background:rgba(255,255,255,.1); }
+  .jc-mot{ font-size:.95rem; color:var(--paper); }
+  .jc-var{ font-family:"JetBrains Mono",monospace; font-size:.78rem; color:var(--paper-dim); } .jc-var i{ font-style:normal; font-size:.66rem; letter-spacing:.08em; }
+  .lect-jc .lect-risque{ margin:14px 0 4px; }
+  .lect-jc .jc-l2{ margin-top:22px; }
+  .jc-fac{ list-style:none; margin:0; padding:0; }
+  .jc-fac li{ display:flex; gap:10px; align-items:baseline; padding:9px 0; border-top:1px solid var(--hairline); line-height:1.4; font-size:.98rem; }
+  .jc-fac li:first-child{ border-top:0; padding-top:2px; }
+  .jc-pt{ flex:none; width:8px; height:8px; border-radius:50%; transform:translateY(-1px); }
+  .jc-pt.jc-off{ background:#2f6fe0; } .jc-pt.jc-on{ background:#e0443a; } .jc-pt.jc-n{ background:var(--paper-dim); }
+  .jc-pied{ display:flex; justify-content:space-between; align-items:baseline; gap:12px; flex-wrap:wrap; margin:18px 0 0; padding-top:12px; border-top:1px solid var(--hairline); color:var(--paper-dim); font-size:.9rem; }
+  .jc-pied b{ color:var(--paper); }
+  .jc-pied a{ color:var(--gold); text-decoration:none; font-weight:600; }
   .lect-fin{ padding:24px 0; }
   .lect-fin h2{ font-family:"Fraunces",Georgia,serif; font-size:1.5rem; line-height:1.25; margin:0 0 12px; text-wrap:balance; }
   .lect-fin p{ color:var(--paper-dim); line-height:1.5; }
