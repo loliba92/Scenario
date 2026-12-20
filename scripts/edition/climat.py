@@ -401,8 +401,7 @@ def dernier(histo: dict | None = None) -> tuple[str, dict] | None:
 MOIS = ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."]
 
 
-TITRES_LISTE = {"off": "Ce qui pèse le plus vers la prudence", "on": "Ce qui pèse le plus vers l'appétit pour le risque",
-                "les deux": "Ce qui pèse le plus, de chaque côté"}
+TITRES_LISTE = {"off": "Moteurs du jour", "on": "Moteurs du jour", "les deux": "Moteurs du jour"}
 
 
 def _jour_court(iso: str) -> str:
@@ -457,7 +456,7 @@ def bloc_html(histo: dict | None = None, prefixe: str = "") -> str:
     _, r = d
     s = r["score"]
     var = r.get("variation")
-    texte_var = "" if var in (None, 0) else f' · {"+" if var > 0 else "−"}{abs(var)} depuis la veille'
+    texte_var = "=" if var in (None, 0) else f'{"▲" if var > 0 else "▼"} {abs(var)}'
     fac = "".join(
         f'<li class="cl-f"><span class="cl-s {"cl-bas" if f["sens"] == "off" else "cl-haut"}">{"risk off" if f["sens"] == "off" else "risk on"}</span>'
         f'<a href="{e(prefixe)}#n-{e(f["id"])}">{e(f["titre"])}</a></li>' for f in r.get("facteurs", []))
@@ -465,10 +464,11 @@ def bloc_html(histo: dict | None = None, prefixe: str = "") -> str:
             '<h2 class="actu-label" id="t-cl">Le climat des nouvelles<span class="actu-fen"> · aujourd\'hui</span></h2>'
             '<div class="cl-carte">'
             f'<div class="cl-tete"><span class="cl-note"><b>{s}</b><span>/100</span></span>'
-            f'<span class="cl-sens"><strong>{e(r["etiquette"])}</strong> <span class="cl-ro">({e(sens(s))})</span>{e(texte_var)}</span></div>'
-            f'<div class="cl-jauge" role="img" aria-label="Score {s} sur 100 : {e(r["etiquette"])}"><span class="cl-zone cl-z1"></span><span class="cl-zone cl-z2"></span>'
+            f'<span class="cl-sens cl-sens-{"off" if s < SEUIL_PRUDENCE else "on" if s > SEUIL_APPETIT else "n"}">{e(sens(s).capitalize())}</span>'
+            f'<span class="cl-var" title="Variation depuis la veille">{texte_var} <i>24 h</i></span></div>'
+            f'<div class="cl-jauge" role="img" aria-label="Score {s} sur 100, {e(sens(s))}"><span class="cl-zone cl-z1"></span><span class="cl-zone cl-z2"></span>'
             f'<span class="cl-zone cl-z3"></span><span class="cl-repere" style="left:{s}%"></span></div>'
-            '<div class="cl-echelle"><span>Prudence</span><span>Neutre</span><span>Appétit</span></div>'
+            '<div class="cl-echelle"><span>Risk off</span><span>Neutre</span><span>Risk on</span></div>'
             f'<p class="cl-q">Évolution</p>{graphique(histo)}'
             + (f'<p class="cl-q">{e(TITRES_LISTE.get(r.get("cote"), TITRES_LISTE["off"]))}</p><ul class="cl-liste">{fac}</ul>' if fac else "")
             + f'<p class="cl-avert">{e(AVERTISSEMENT)}</p>'
@@ -482,7 +482,7 @@ def ligne_accueil(histo: dict | None = None) -> str:
         return ""
     _, r = d
     return (f'<a class="ach-climat" href="climat.html"><span class="ach-cl-l">Climat des nouvelles</span> '
-            f'<strong>{e(r["etiquette"])}</strong> <span class="ach-cl-n">{r["score"]}/100</span></a>')
+            f'<strong>{e(sens(r["score"]).capitalize())}</strong> <span class="ach-cl-n">{r["score"]}/100</span></a>')
 
 
 CSS = """  /* ---- Climat des nouvelles ---- */
@@ -490,7 +490,9 @@ CSS = """  /* ---- Climat des nouvelles ---- */
   .cl-tete{ display:flex; align-items:baseline; gap:14px; flex-wrap:wrap; }
   .cl-note b{ font-family:"Fraunces",Georgia,serif; font-size:2.4rem; font-weight:600; line-height:1; color:var(--paper); }
   .cl-note span{ font-family:"JetBrains Mono",monospace; font-size:.8rem; color:var(--paper-dim); margin-left:3px; }
-  .cl-sens{ color:var(--paper); font-size:1rem; }
+  .cl-sens{ font-size:1.15rem; font-weight:700; letter-spacing:-.01em; }
+  .cl-sens-off{ color:#7fa9dc; } .cl-sens-on{ color:var(--gold); } .cl-sens-n{ color:var(--paper); }
+  .cl-var{ font-family:"JetBrains Mono",monospace; font-size:.8rem; color:var(--paper-dim); } .cl-var i{ font-style:normal; font-size:.66rem; letter-spacing:.08em; }
   .cl-ro{ color:var(--paper-dim); }
   .cl-jauge{ position:relative; display:flex; height:10px; margin:14px 0 6px; border-radius:6px; overflow:hidden; }
   .cl-zone{ display:block; height:100%; }

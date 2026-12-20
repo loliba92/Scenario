@@ -168,6 +168,8 @@
 
   var css =
     "#bottom-nav,#bottom-nav-sheet,#bottom-nav-backdrop{display:none}" +
+    // Menu du haut sur ordinateur : texte seul, sans icônes, pour que toutes les entrées tiennent sur une ligne.
+    "@media (min-width:721px){nav.topnav a svg{display:none!important}}" +
     "@media (max-width:720px){" +
     "html.has-bottom-nav nav.topnav{display:none}" +
     "html.has-bottom-nav body{padding-bottom:calc(96px + var(--bn-safe,0px))}" +

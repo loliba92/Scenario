@@ -23,7 +23,7 @@ class ClimatPageTest(unittest.TestCase):
 
     def test_page_complete(self):
         h = p.rendre_page(DONNEES, HISTO)
-        for attendu in ("<h1>Le climat des nouvelles</h1>", 'id="climat"', 'id="methode"', "Comment le score est calculé", 'href="climat.html"'):
+        for attendu in ("<h1>Le climat des nouvelles</h1>", 'id="climat"', 'id="methode"', ">Méthode<", 'href="climat.html"'):
             self.assertIn(attendu, h)
         self.assertNotIn("{{", h)
 
@@ -37,7 +37,7 @@ class ClimatPageTest(unittest.TestCase):
             {"id": "b", "titre": "Hors sujet", "domaine": "culture-divertissement", "medias": [], "liens": []}]}}
         h = p.actualites_lues(donnees)
         self.assertIn("risk off", h)
-        self.assertIn("poids 100", h)
+        self.assertIn(">100</span>", h)
         self.assertNotIn("Hors sujet", h)
 
     def test_par_theme_garde_les_themes_assez_fournis_hors_culture(self):
