@@ -333,7 +333,6 @@ MENTIONS_ACTUALITES = (
     "🔙 Nouveau\u00a0: On rembobine. Les temps forts de la semaine, une carte à la fois.",
     "🎯 Chaque jour, un scénario. Trois suites possibles, chacune avec sa probabilité.",
     "📈 Chaque actualité dit si elle rassure ou inquiète les marchés.",
-    "🎧 Le podcast Scénario, chaque matin sur Spotify. Quelques minutes pour comprendre la journée.",
 )
 
 
