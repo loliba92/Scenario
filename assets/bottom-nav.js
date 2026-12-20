@@ -117,6 +117,7 @@
     support: svg('<path d="M5 9h11v6a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4Z"/><path d="M16 10.5h1.5a2 2 0 0 1 0 4H16"/><path d="M8.5 4.5c-.6.7-.6 1.3 0 2M12 4.5c-.6.7-.6 1.3 0 2"/>'),
     revised: svg('<path d="M4 12a8 8 0 0 1 13.7-5.7L20 8"/><path d="M20 4v4h-4"/><path d="M20 12a8 8 0 0 1-13.7 5.7L4 16"/><path d="M4 20v-4h4"/>'),
     spotify: svg('<circle cx="12" cy="12" r="9.5"/><path d="M7 9.6c3.4-1 7-.7 10 1"/><path d="M7.6 12.7c2.9-.8 5.7-.5 8.1.9"/><path d="M8.2 15.5c2.2-.6 4.4-.4 6.2.7"/>'),
+    climate: svg('<path d="M4 16a8 8 0 0 1 16 0"/><line x1="12" y1="16" x2="15.5" y2="10.5"/><circle cx="12" cy="16" r="1.2"/><line x1="4" y1="19.5" x2="20" y2="19.5"/>'),
     private: svg('<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>')
   };
 
