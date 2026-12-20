@@ -197,7 +197,7 @@ Politis|https://www.politis.fr/flux-rss/|actu|F|fr|FR
 Regards|https://regards.fr/feed/|fond|F|fr|FR
 Usbek & Rica|https://usbeketrica.com/rss|fond|U|fr|FR
 Public Sénat|https://www.publicsenat.fr/feed|actu|F|fr|FR
-LCP (La Chaîne parlementaire)|https://lcp.fr/rss.xml|actu|F|fr|FR
+LCP (La Chaîne parlementaire)|https://lcp.fr/rss-actualites.xml|actu|F|fr|FR
 The Intercept|https://theintercept.com/feed/?rss|actu|G|en|US
 Jacobin|https://jacobin.com/feed/|fond|EG|en|US
 # --- Ajouts du 9 décembre 2026 : Europe, Asie, Océanie, Afrique, Amérique du Nord (flux testés, lus par l'analyseur réel) ---
