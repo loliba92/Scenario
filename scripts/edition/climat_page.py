@@ -75,11 +75,22 @@ def actualites_lues(donnees: dict) -> str:
 
 MIN_PAR_THEME = 5          # en dessous, le score d'un thème ne voudrait rien dire
 MAX_THEMES = 10
+MIN_TENDANCE = 4           # sujets au moins de chaque côté pour afficher une tendance
+RECENT = 3                 # la tendance compare les RECENT derniers jours aux jours d'avant, dans la fenêtre de 7 jours
 
 
-def scores_par_theme(donnees: dict) -> list[tuple[str, dict, int]]:
-    """Le climat de chaque thème sur les 7 derniers jours (même calcul que le score général, sur les seules actualités du thème).
-    Les thèmes surtout culturels ou sportifs sont laissés de côté : ils ne disent rien des marchés. Du plus fourni au moins fourni."""
+def _score(its: list[dict]) -> int | None:
+    """Même formule que le score général (moyenne pondérée, « on » = 1, « off » = 0), sans minimum d'actualités."""
+    p = [(climat.importance(it), it["climat"]["sens"]) for it in its if (it.get("climat") or {}).get("sens") in ("on", "off")]
+    total = sum(x for x, _ in p)
+    return round(100 * sum(x for x, s in p if s == "on") / total) if total else None
+
+
+def scores_par_theme(donnees: dict) -> list[dict]:
+    """Le climat de chaque thème sur les 7 derniers jours (même calcul que le score général, sur les seules actualités du thème),
+    et sa tendance : les RECENT derniers jours comparés aux précédents. Les thèmes surtout culturels ou sportifs sont laissés de côté.
+    Du plus tendu (score le plus bas) au plus détendu."""
+    fin = a.date_iso(donnees["genere_le"])
     groupes: dict[str, list[dict]] = {}
     for it in a.la_semaine(donnees):
         if it.get("theme"):
@@ -89,35 +100,51 @@ def scores_par_theme(donnees: dict) -> list[tuple[str, dict, int]]:
         if sum(1 for it in its if it.get("domaine") in a.RUBRIQUES_LEGERES) * 2 > len(its):
             continue
         r = climat.calculer(its)
-        if r and r["nb"] >= MIN_PAR_THEME:
-            out.append((th, r, r["nb"]))
-    out.sort(key=lambda x: (-x[2], x[0]))
-    return out[:MAX_THEMES]
+        if not r or r["nb"] < MIN_PAR_THEME:
+            continue
+        recents = [it for it in its if (fin - a.date_iso(a.date_de(it, donnees["genere_le"]))).days < RECENT]
+        avant = [it for it in its if it not in recents]
+        assez = min(len(recents), len(avant)) >= MIN_TENDANCE           # trop peu de sujets d'un côté : pas de tendance (elle serait du bruit)
+        s1, s0 = (_score(recents), _score(avant)) if assez else (None, None)
+        out.append({"theme": th, "score": r["score"], "nb": r["nb"], "tendance": None if s1 is None or s0 is None else s1 - s0})
+    out.sort(key=lambda x: (-x["nb"], x["theme"]))
+    out = out[:MAX_THEMES]
+    out.sort(key=lambda x: (x["score"], x["theme"]))
+    return out
 
 
-COURT = {"Appétit pour le risque": "Appétit"}
+def _barre(score: int) -> str:
+    """Barre divergente : part du centre (50, neutre) vers la gauche (risk off) ou la droite (risk on)."""
+    ecart = score - 50
+    cote = "cl-d-off" if ecart < 0 else "cl-d-on"
+    gauche = 50 + min(ecart, 0)
+    return (f'<span class="cl-d" aria-hidden="true"><span class="cl-d-m"></span>'
+            f'<span class="cl-d-b {cote}" style="left:{gauche}%;width:{abs(ecart)}%"></span></span>')
 
 
-def meteo(score: int) -> str:
-    return "⛈️" if score < climat.SEUIL_PRUDENCE else "☀️" if score > climat.SEUIL_APPETIT else "⛅"
+def _tendance(t: int | None) -> str:
+    if t is None:
+        return '<span class="cl-t cl-t-0" title="Trop peu de sujets pour une tendance">–</span>'
+    if abs(t) < 3:
+        return '<span class="cl-t cl-t-0">=</span>'
+    return f'<span class="cl-t {"cl-t-on" if t > 0 else "cl-t-off"}">{"▲" if t > 0 else "▼"} {abs(t)}</span>'
 
 
 def par_theme(donnees: dict) -> str:
     lignes = scores_par_theme(donnees)
     if not lignes:
         return ""
-    items = "".join(
-        f'<li class="cl-th"><a class="cl-th-nom" href="dossiers/{e(themes.slug(th))}.html">{e(th)}</a>'
-        f'<span class="cl-th-m" aria-hidden="true">{meteo(r["score"])}</span>'
-        f'<span class="cl-th-v"><b>{r["score"]}</b> {e(COURT.get(r["etiquette"], r["etiquette"]))}</span>'
-        f'<span class="cl-jauge cl-th-j" role="img" aria-label="{e(th)} : {r["score"]} sur 100, {e(r["etiquette"])}"><span class="cl-zone cl-z1"></span>'
-        f'<span class="cl-zone cl-z2"></span><span class="cl-zone cl-z3"></span><span class="cl-repere" style="left:{r["score"]}%"></span></span>'
-        f'<span class="cl-th-n">{nb} actualités</span></li>' for th, r, nb in lignes)
+    corps = "".join(
+        f'<tr><th scope="row"><a href="dossiers/{e(themes.slug(l["theme"]))}.html">{e(l["theme"])}</a></th>'
+        f'<td class="cl-c-b">{_barre(l["score"])}</td><td class="cl-c-n">{l["score"]}</td>'
+        f'<td class="cl-c-t">{_tendance(l["tendance"])}</td><td class="cl-c-s">{l["nb"]}</td></tr>' for l in lignes)
     return ('<section class="actu-bloc" id="themes" aria-labelledby="t-th"><div class="wrap">'
-            '<h2 class="actu-label" id="t-th">Par thème<span class="actu-fen"> · 7 derniers jours</span></h2>'
-            '<p class="actu-regle">Le même calcul, thème par thème : où les nouvelles poussent à la prudence, où elles rassurent. '
-            f'Seuls les thèmes qui comptent au moins {MIN_PAR_THEME} actualités concernées sont montrés.</p>'
-            f'<ul class="cl-ths">{items}</ul></div></section>')
+            '<h2 class="actu-label" id="t-th">Par thème<span class="actu-fen"> · 7 jours</span></h2>'
+            f'<p class="actu-regle">Classement du plus tendu au plus détendu. Tendance sur {RECENT} jours.</p>'
+            '<table class="cl-tab"><thead><tr><th scope="col">Thème</th>'
+            '<th scope="col" class="cl-c-b"><span class="cl-ax"><span>◀ Off</span><span>On ▶</span></span></th>'
+            '<th scope="col" class="cl-c-n">Score</th><th scope="col" class="cl-c-t">Tend.</th><th scope="col" class="cl-c-s">Sujets</th></tr></thead>'
+            f'<tbody>{corps}</tbody></table></div></section>')
 
 
 def contenu(donnees: dict, histo: dict | None = None) -> str:
@@ -159,16 +186,21 @@ CSS = """
   .cl-lu{ display:grid; grid-template-columns:auto minmax(0,1fr) auto; align-items:baseline; gap:4px 12px; padding:8px 0; border-top:1px dotted var(--hairline,rgba(255,255,255,.12)); }
   .cl-lu-t{ color:var(--paper); line-height:1.35; }
   .cl-lu-p{ font-family:"JetBrains Mono",monospace; font-size:.68rem; color:var(--paper-dim); white-space:nowrap; }
-  .cl-ths{ list-style:none; margin:0; padding:0; max-width:760px; }
-  .cl-th{ display:grid; grid-template-columns:minmax(0,15rem) 1.6rem 8.5rem minmax(0,1fr) 7rem; align-items:center; gap:6px 14px; padding:10px 0; border-top:1px dotted var(--hairline,rgba(255,255,255,.12)); }
-  .cl-th-nom{ color:var(--paper); text-decoration:none; font-weight:600; }
-  .cl-th-nom:hover{ color:var(--gold); }
-  .cl-th-m{ font-size:1.25rem; line-height:1; }
-  .cl-th-v{ color:var(--paper-dim); font-size:.9rem; white-space:nowrap; }
-  .cl-th-v b{ color:var(--paper); font-family:"Fraunces",Georgia,serif; font-size:1.1rem; margin-right:4px; }
-  .cl-th-j{ margin:0; }
-  .cl-th-n{ font-family:"JetBrains Mono",monospace; font-size:.66rem; color:var(--paper-dim); white-space:nowrap; text-align:right; }
-  @media (max-width:640px){ .cl-th{ grid-template-columns:minmax(0,1fr) auto auto; } .cl-th-j{ grid-column:1 / -1; } .cl-th-n{ grid-column:1 / -1; margin-top:-2px; text-align:left; } }
+  .cl-tab{ width:100%; max-width:760px; border-collapse:collapse; font-variant-numeric:tabular-nums; }
+  .cl-tab th, .cl-tab td{ padding:9px 0; border-top:1px solid var(--hairline,rgba(255,255,255,.08)); text-align:left; vertical-align:middle; }
+  .cl-tab thead th{ border-top:0; padding:0 0 6px; font-family:"JetBrains Mono",monospace; font-size:.6rem; letter-spacing:.08em; text-transform:uppercase; color:var(--paper-dim); font-weight:500; }
+  .cl-tab tbody th{ font-weight:600; width:34%; padding-right:12px; }
+  .cl-tab tbody th a{ color:var(--paper); text-decoration:none; } .cl-tab tbody th a:hover{ color:var(--gold); }
+  .cl-c-b{ width:38%; } .cl-c-n, .cl-c-t, .cl-c-s{ text-align:right !important; white-space:nowrap; }
+  .cl-c-n{ width:9%; padding-left:14px !important; font-family:"Fraunces",Georgia,serif; font-weight:600; color:var(--paper); }
+  .cl-c-t{ width:10%; padding-left:12px !important; font-family:"JetBrains Mono",monospace; font-size:.72rem; } .cl-c-s{ width:9%; font-family:"JetBrains Mono",monospace; font-size:.72rem; color:var(--paper-dim); }
+  .cl-ax{ display:flex; justify-content:space-between; }
+  .cl-d{ position:relative; display:block; height:8px; background:color-mix(in srgb,var(--paper-dim) 12%,transparent); border-radius:2px; }
+  .cl-d-m{ position:absolute; left:50%; top:-3px; bottom:-3px; width:1px; background:var(--paper-dim); opacity:.6; }
+  .cl-d-b{ position:absolute; top:0; bottom:0; border-radius:2px; }
+  .cl-d-off{ background:#5b8fc9; } .cl-d-on{ background:var(--gold); }
+  .cl-t-off{ color:#7fa9dc; } .cl-t-on{ color:var(--gold); } .cl-t-0{ color:var(--paper-dim); }
+  @media (max-width:640px){ .cl-tab tbody th{ width:auto; font-size:.86rem; padding-right:8px; } .cl-c-b{ width:24%; } .cl-c-n{ padding-left:8px !important; } .cl-c-t{ padding-left:6px !important; } .cl-c-s{ display:none; } }
   @media (max-width:520px){ .cl-lu{ grid-template-columns:auto minmax(0,1fr); } .cl-lu-p{ grid-column:2; } }
 """
 
