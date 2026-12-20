@@ -12,6 +12,7 @@ from pathlib import Path
 
 import actualite as a
 import climat
+import themes
 
 ROOT = Path(__file__).resolve().parents[2]
 SORTIE = ROOT / "climat.html"
@@ -72,6 +73,53 @@ def actualites_lues(donnees: dict) -> str:
             f'<ul class="cl-lues">{items}</ul></div></section>')
 
 
+MIN_PAR_THEME = 5          # en dessous, le score d'un thème ne voudrait rien dire
+MAX_THEMES = 10
+
+
+def scores_par_theme(donnees: dict) -> list[tuple[str, dict, int]]:
+    """Le climat de chaque thème sur les 7 derniers jours (même calcul que le score général, sur les seules actualités du thème).
+    Les thèmes surtout culturels ou sportifs sont laissés de côté : ils ne disent rien des marchés. Du plus fourni au moins fourni."""
+    groupes: dict[str, list[dict]] = {}
+    for it in a.la_semaine(donnees):
+        if it.get("theme"):
+            groupes.setdefault(it["theme"], []).append(it)
+    out = []
+    for th, its in groupes.items():
+        if sum(1 for it in its if it.get("domaine") in a.RUBRIQUES_LEGERES) * 2 > len(its):
+            continue
+        r = climat.calculer(its)
+        if r and r["nb"] >= MIN_PAR_THEME:
+            out.append((th, r, r["nb"]))
+    out.sort(key=lambda x: (-x[2], x[0]))
+    return out[:MAX_THEMES]
+
+
+COURT = {"Appétit pour le risque": "Appétit"}
+
+
+def meteo(score: int) -> str:
+    return "⛈️" if score < climat.SEUIL_PRUDENCE else "☀️" if score > climat.SEUIL_APPETIT else "⛅"
+
+
+def par_theme(donnees: dict) -> str:
+    lignes = scores_par_theme(donnees)
+    if not lignes:
+        return ""
+    items = "".join(
+        f'<li class="cl-th"><a class="cl-th-nom" href="dossiers/{e(themes.slug(th))}.html">{e(th)}</a>'
+        f'<span class="cl-th-m" aria-hidden="true">{meteo(r["score"])}</span>'
+        f'<span class="cl-th-v"><b>{r["score"]}</b> {e(COURT.get(r["etiquette"], r["etiquette"]))}</span>'
+        f'<span class="cl-jauge cl-th-j" role="img" aria-label="{e(th)} : {r["score"]} sur 100, {e(r["etiquette"])}"><span class="cl-zone cl-z1"></span>'
+        f'<span class="cl-zone cl-z2"></span><span class="cl-zone cl-z3"></span><span class="cl-repere" style="left:{r["score"]}%"></span></span>'
+        f'<span class="cl-th-n">{nb} actualités</span></li>' for th, r, nb in lignes)
+    return ('<section class="actu-bloc" id="themes" aria-labelledby="t-th"><div class="wrap">'
+            '<h2 class="actu-label" id="t-th">Par thème<span class="actu-fen"> · 7 derniers jours</span></h2>'
+            '<p class="actu-regle">Le même calcul, thème par thème : où les nouvelles poussent à la prudence, où elles rassurent. '
+            f'Seuls les thèmes qui comptent au moins {MIN_PAR_THEME} actualités concernées sont montrés.</p>'
+            f'<ul class="cl-ths">{items}</ul></div></section>')
+
+
 def contenu(donnees: dict, histo: dict | None = None) -> str:
     d = a.date_iso(donnees["genere_le"])
     bloc = climat.bloc_html(histo, prefixe="actualite.html")
@@ -85,9 +133,10 @@ def contenu(donnees: dict, histo: dict | None = None) -> str:
         "<h1>Le climat des nouvelles</h1>",
         '<p class="actu-sous">Un score de 0 à 100 pour dire si les nouvelles du moment poussent à la prudence ou à l\'appétit pour le risque.</p>',
         f'<p class="actu-maj"><time datetime="{e(donnees["genere_le"])}">{e(a.jour_complet(d))}</time></p>',
-        '<nav class="actu-som" aria-label="Sur cette page"><a href="#climat">Le score ↓</a><a href="#lues">Les actualités lues ↓</a><a href="#methode">Comment il est calculé ↓</a></nav>',
+        '<nav class="actu-som" aria-label="Sur cette page"><a href="#climat">Le score ↓</a><a href="#themes">Par thème ↓</a><a href="#lues">Les actualités lues ↓</a><a href="#methode">Comment il est calculé ↓</a></nav>',
         "</div></section>",
         bloc,
+        par_theme(donnees),
         actualites_lues(donnees),
         methode(),
         "</main>"]))
@@ -110,6 +159,16 @@ CSS = """
   .cl-lu{ display:grid; grid-template-columns:auto minmax(0,1fr) auto; align-items:baseline; gap:4px 12px; padding:8px 0; border-top:1px dotted var(--hairline,rgba(255,255,255,.12)); }
   .cl-lu-t{ color:var(--paper); line-height:1.35; }
   .cl-lu-p{ font-family:"JetBrains Mono",monospace; font-size:.68rem; color:var(--paper-dim); white-space:nowrap; }
+  .cl-ths{ list-style:none; margin:0; padding:0; max-width:760px; }
+  .cl-th{ display:grid; grid-template-columns:minmax(0,15rem) 1.6rem 8.5rem minmax(0,1fr) 7rem; align-items:center; gap:6px 14px; padding:10px 0; border-top:1px dotted var(--hairline,rgba(255,255,255,.12)); }
+  .cl-th-nom{ color:var(--paper); text-decoration:none; font-weight:600; }
+  .cl-th-nom:hover{ color:var(--gold); }
+  .cl-th-m{ font-size:1.25rem; line-height:1; }
+  .cl-th-v{ color:var(--paper-dim); font-size:.9rem; white-space:nowrap; }
+  .cl-th-v b{ color:var(--paper); font-family:"Fraunces",Georgia,serif; font-size:1.1rem; margin-right:4px; }
+  .cl-th-j{ margin:0; }
+  .cl-th-n{ font-family:"JetBrains Mono",monospace; font-size:.66rem; color:var(--paper-dim); white-space:nowrap; text-align:right; }
+  @media (max-width:640px){ .cl-th{ grid-template-columns:minmax(0,1fr) auto auto; } .cl-th-j{ grid-column:1 / -1; } .cl-th-n{ grid-column:1 / -1; margin-top:-2px; text-align:left; } }
   @media (max-width:520px){ .cl-lu{ grid-template-columns:auto minmax(0,1fr); } .cl-lu-p{ grid-column:2; } }
 """
 

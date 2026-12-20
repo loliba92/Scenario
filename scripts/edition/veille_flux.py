@@ -483,7 +483,9 @@ def prompt_problematique(candidats, aujourdhui, existants=(), forcer=False):
         "même si peu de médias le reprennent ; il vaut 4 quand il change le rapport de force entre les favoris (par exemple "
         "un sondage qui donne un favori battu au second tour). La mort d'une personnalité très connue du grand public en France "
         "(artiste, écrivain, sportif, responsable politique) vaut au moins 3 : ce n'est pas du « people », même si elle relève "
-        "de la culture ou du sport ; la vie privée ou les rumeurs sur une célébrité restent à 1 ou 2. Le fond l'emporte sur le décor : une condamnation pour racisme, une violence ou "
+        "de la culture ou du sport ; la vie privée ou les rumeurs sur une célébrité restent à 1 ou 2. "
+        "L'adoption définitive d'une loi par le Parlement (vote final de l'Assemblée nationale ou du Sénat, ou promulgation) vaut "
+        "au moins 3 : c'est une décision qui s'applique à tous, même si peu de médias la reprennent. Le fond l'emporte sur le décor : une condamnation pour racisme, une violence ou "
         "une affaire de justice vaut plus qu'un résultat sportif ou une sortie culturelle, même si elle a lieu dans un stade ou sur une scène. Juge le poids de l'information si elle se confirme, pas seulement "
         "le bruit qu'elle fait aujourd'hui.",
         "- Si 'importance' vaut 4 ou 5 : 'retenu' DOIT être true. Cherche la problématique à issue ouverte la plus solide "

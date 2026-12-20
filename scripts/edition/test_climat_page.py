@@ -10,6 +10,9 @@ HISTO = {"jours": {
 DONNEES = {"genere_le": "2026-12-12", "jours": {}}
 
 
+MOTS = ["Séisme", "Budget", "Grève", "Finale", "Grenouille", "Exposition"]       # titres courts et différents : pas fusionnés comme doublons
+
+
 class ClimatPageTest(unittest.TestCase):
     def test_liens_vers_les_actualites_portent_la_page(self):
         h = climat.bloc_html(HISTO, prefixe="actualite.html")
@@ -36,6 +39,19 @@ class ClimatPageTest(unittest.TestCase):
         self.assertIn("risk off", h)
         self.assertIn("poids 100", h)
         self.assertNotIn("Hors sujet", h)
+
+    def test_par_theme_garde_les_themes_assez_fournis_hors_culture(self):
+        def it(i, theme, sens, dom="international"):
+            return {"id": f"{theme}-{i}", "titre": MOTS[i] + f" ({theme})", "domaine": dom, "theme": theme, "date": "2026-12-12",
+                    "medias": ["x"] * 5, "note": 3, "liens": [], "climat": {"sens": sens, "facteur": "avis du modèle"}}
+        jour = [it(i, "Asie", "off" if i < 4 else "on") for i in range(6)] + [it(i, "Cinéma", "on", "culture-divertissement") for i in range(6)] \
+            + [it(i, "Rare", "on") for i in range(3)]
+        lignes = p.scores_par_theme({"genere_le": "2026-12-12", "jours": {"2026-12-12": jour}})
+        self.assertEqual([th for th, _, _ in lignes], ["Asie"])
+        self.assertEqual(lignes[0][1]["etiquette"], "Prudence")
+        h = p.par_theme({"genere_le": "2026-12-12", "jours": {"2026-12-12": jour}})
+        self.assertIn('href="dossiers/asie.html"', h)
+        self.assertIn("⛈️", h)
 
     def test_sitemap_ajoute_puis_met_a_jour(self):
         base = "<urlset>\n</urlset>"
