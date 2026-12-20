@@ -701,10 +701,32 @@ def latest_hebdo_template():
     return candidates[-1]
 
 
+# Menu du haut du récap : le gabarit étant le récap de la semaine précédente, son menu
+# resterait figé ; on le remplace à chaque fois par celui du site (mêmes pages, mêmes libellés).
+NAV_HEBDO = """<nav class="topnav">
+  <div class="wrap">
+    <a href="/">Accueil</a>
+    <a href="../actualite.html">Actualité</a>
+    <a href="../climat.html">Climat</a>
+    <a href="../archives.html">Éditions</a>
+    <a href="../a-venir.html">Signaux</a>
+    <a href="../glossaire.html">Glossaire</a>
+    <a href="../sources.html">Revue de presse</a>
+    <a href="../le-projet.html">Le projet</a>
+    <a href="https://buymeacoffee.com/scenario" target="_blank" rel="noopener noreferrer" style="color:var(--gold)">☕ Soutenir</a>
+  </div>
+</nav>"""
+
+
+def mettre_nav_a_jour(text):
+    return re.sub(r'<nav class="topnav">.*?</nav>', lambda m: NAV_HEBDO, text, count=1, flags=re.S)
+
+
 def build_hebdo_page(template_path, sunday, title, dek, meta_description,
                       week_conclusion_html, week_days_html):
     text = template_path.read_text(encoding="utf-8")
     text = ensure_week_days_css(text)
+    text = mettre_nav_a_jour(text)
     # Le lien d'accueil est « / » : Google ne doit pas découvrir /index.html (audit SEO du 14 décembre 2026).
     text = text.replace('href="../index.html"', 'href="/"')
     date_str = sunday.isoformat()

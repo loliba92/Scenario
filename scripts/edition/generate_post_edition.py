@@ -839,7 +839,8 @@ def update_glossaire_html(glossaire_text, content, brief, edition_id):
 # ---------------------------------------------------------------------------
 _ARCHIVE_LINK_ATTR_RE = re.compile(r'(href|src)="([^"]*)"')
 _ARCHIVE_LINK_EXCLUDED_PREFIXES = (
-    "http://", "https://", "//", "#", "mailto:", "tel:", "data:", "javascript:",
+    "http://", "https://", "/", "#",  # "/" : chemin absolu (dont "//"), valable à toute profondeur
+    "mailto:", "tel:", "data:", "javascript:",
     "../", "./",  # déjà relatif correctement (ex. le bouton EN, posé par translate_daily.py)
 )
 
