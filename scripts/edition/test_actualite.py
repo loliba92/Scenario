@@ -1184,3 +1184,22 @@ class RevueDesRubriquesTest(unittest.TestCase):
         self.assertEqual(d["jours"]["2026-12-08"][0]["domaine"], "sport")
         self.assertEqual(a.revoir_domaines(d, lambda p: {"items": [{"id": "n", "matiere": "n'importe quoi"}]}, journal=lambda *_: None), 0)
         self.assertEqual(d["jours"]["2026-12-08"][0]["domaine"], "sport")
+
+
+class RegistreEditionTest(unittest.TestCase):
+    def test_sujet_publie_sous_un_autre_titre_retrouve_son_edition(self):
+        import actualite as act
+        from unittest import mock
+        reg = [("Netanyahu promet de combattre le nouveau gouvernement israélien : peut-il revenir ?", "2026-12-14")]
+        with mock.patch.object(act, "editions_du_registre", return_value=reg), \
+             mock.patch.object(act, "titres_file", return_value=[]), \
+             mock.patch.object(act, "titre_page", return_value="Israël : Netanyahu peut-il renverser Eisenkot ?"):
+            c = act.etat_pour_reference("Netanyahu promet de combattre le nouveau gouvernement israélien : peut-il revenir ?", [], [])
+        self.assertEqual((c["etat"], c["date"]), ("traite", "2026-12-14"))
+        self.assertIn("Eisenkot", c["titre"])
+
+    def test_sans_trace_dans_le_registre_reste_deja(self):
+        import actualite as act
+        from unittest import mock
+        with mock.patch.object(act, "editions_du_registre", return_value=[]), mock.patch.object(act, "titres_file", return_value=[]):
+            self.assertEqual(act.etat_pour_reference("Un sujet inconnu de tous les registres du site", [], [])["etat"], "deja")

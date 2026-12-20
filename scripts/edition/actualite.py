@@ -141,6 +141,15 @@ def titres_file() -> list[str]:
     return titres
 
 
+def editions_du_registre() -> list[tuple[str, str]]:
+    """(titre du sujet, date de l'édition) des sujets publiés d'après data/sujets.json : l'édition porte souvent un autre
+    titre que le sujet de départ (« … peut-il revenir ? » publié sous « … peut-il renverser Eisenkot ? »)."""
+    donnees = charger_json(ROOT / "data" / "sujets.json", {})
+    return [(ent["titre"], ent["edition"]) for sec in donnees.get("sections") or [] for ent in sec.get("entrees") or []
+            if ent.get("type") == "sujet" and ent.get("statut") == "publie" and ent.get("titre")
+            and re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(ent.get("edition") or ""))]
+
+
 def lien_sur(url: str) -> bool:
     return bool(re.match(r"https?://[^\s\"'<>]+$", url or ""))
 
@@ -217,6 +226,9 @@ def etat_pour_reference(ref: str, prochains: list[dict], archives: list[dict]) -
         if (proche(e.get("titre", ""), ref) or proche(e.get("question", ""), ref)
                 or (e.get("titre_page") and proche(e["titre_page"], ref))):
             return {"etat": "traite", "date": e["date"], "titre": e.get("titre") or ref}
+    for titre, date in editions_du_registre():   # le registre des sujets sait dans quelle édition le sujet a paru
+        if (meme_titre(titre, ref) or proche(titre, ref)) and (ROOT / "archives" / f"{date}.html").exists():
+            return {"etat": "traite", "date": date, "titre": titre_page(date) or ref}
     for p in prochains:
         if meme_titre(p.get("titre", ""), ref) and p.get("date"):
             return {"etat": "prevu", "date": p.get("date"), "titre": ref}
@@ -238,6 +250,11 @@ def rattacher_scenarios(donnees: dict, prochains: list[dict] | None = None, arch
         if c.get("etat") == "non" and ref and it.get("titre_fr") and item_coherent(it, ref):
             it["couverture"] = etat_pour_reference(ref, prochains, archives)
             n += 1
+        elif c.get("etat") == "deja" and c.get("titre"):        # édition introuvable au premier passage : on la recherche à nouveau
+            nouveau = etat_pour_reference(c["titre"], prochains, archives)
+            if nouveau.get("etat") != "deja":
+                it["couverture"] = nouveau
+                n += 1
     return n
 
 
