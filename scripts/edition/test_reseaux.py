@@ -639,3 +639,9 @@ class MatiereEditionTest(unittest.TestCase):
         self.assertEqual(r.MATIERES_EDITION["economie"], "Économie")
         self.assertEqual(r.MATIERES_EDITION["geopolitique"], "Géopolitique")
 
+
+
+class SansSpotifyTest(unittest.TestCase):
+    def test_plus_de_mention_spotify_sous_les_actualites(self):
+        import reseaux as _r
+        self.assertFalse(any("Spotify" in m for m in _r.MENTIONS_ACTUALITES))

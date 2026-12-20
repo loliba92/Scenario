@@ -356,3 +356,12 @@ class AffichageTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class SansBandeTest(unittest.TestCase):
+    def test_culture_et_sport_sans_bande(self):
+        import climat as c
+        avis = {"sens": "off", "force": 2}
+        self.assertIsNone(c.position_risque({"domaine": "culture-divertissement", "climat": avis}))
+        self.assertIsNone(c.position_risque({"domaine": "sport", "climat": avis}))
+        self.assertIsNotNone(c.position_risque({"domaine": "international", "climat": avis}))

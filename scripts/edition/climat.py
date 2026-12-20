@@ -104,6 +104,9 @@ def _compter(texte: str, mots: list[str]) -> tuple[int, list[str]]:
 # Domaines hors périmètre : un sujet de science, de sport ou de culture ne compte que s'il a un ancrage marché ou business clair
 # (un télescope : hors score ; une entreprise spatiale qui perd un contrat : comptée). La géopolitique seule ne suffit pas.
 DOMAINES_HORS_PERIMETRE = {"sciences-environnement", "culture-divertissement", "sport"}
+# Culture et sport : jamais de bande ni de mention risk off / risk on sur la carte, l'image ou la publication (20 décembre 2026 :
+# « Risk off » sous le décès d'un dessinateur de bande dessinée n'a pas de sens pour un lecteur).
+SANS_BANDE = {"culture-divertissement", "sport"}
 
 
 # « attaque » et « attentat » ne comptent qu'avec un contexte de violence ou de piratage (« cette attaque attentatoire à la liberté » n'est pas un fait de guerre).
@@ -257,6 +260,8 @@ def position_risque(it: dict) -> int | None:
     """Où placer le point d'une actualité sur la bande bleue (risk off, 0) → rouge (risk on, 100) de son image : d'après le sens ET la force
     (1 à 3) donnés par le modèle de lecture. None si l'actualité ne compte pas ou si la force n'est pas connue : mieux vaut pas de bande
     qu'un point sans mesure."""
+    if it.get("domaine") in SANS_BANDE:
+        return None
     c = it.get("climat") or {}
     force = _force(c.get("force"))
     if c.get("sens") not in ("on", "off") or force is None:
