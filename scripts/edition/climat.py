@@ -315,12 +315,13 @@ def calculer(fiches: list[dict]) -> dict | None:
         return None
     total = sum(p for _, _, p in pesees)
     score = max(0, min(100, round(100 * sum(p for _, c, p in pesees if c["sens"] == "on") / total)))
-    pesees.sort(key=lambda x: -x[2])
+    # Moteurs cités : les actualités les plus importantes pour les marchés, d'abord par force de l'effet (3 → 1), puis par poids.
+    pesees.sort(key=lambda x: (-(_force(x[1].get("force")) or 1), -x[2]))
     # Les sujets qui pèsent le plus dans le sens du résultat : prudence → les « off », appétit → les « on », neutre → les plus lourds de chaque côté.
     cote = "off" if score < SEUIL_PRUDENCE else "on" if score > SEUIL_APPETIT else "les deux"
     if cote == "les deux":
         choisis = [x for x in pesees if x[1]["sens"] == "off"][:2] + [x for x in pesees if x[1]["sens"] == "on"][:2]
-        choisis.sort(key=lambda x: -x[2])
+        choisis.sort(key=lambda x: (-(_force(x[1].get("force")) or 1), -x[2]))
     else:
         choisis = [x for x in pesees if x[1]["sens"] == cote][:3]
     facteurs = [{"id": it["id"], "titre": it.get("titre_fr") or it["titre"], "sens": c["sens"], "facteur": c.get("facteur", ""),

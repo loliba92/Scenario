@@ -53,6 +53,11 @@ class ScoreTest(unittest.TestCase):
         self.assertEqual(r["score"], 0)
         self.assertFalse(any(f["id"] == "f9" for f in r["facteurs"]))
 
+    def test_moteurs_les_plus_forts_d_abord(self):
+        fiches = [fiche(i, sens="off", medias=30 - i) for i in range(5)]
+        fiches[4]["climat"]["force"] = 3
+        self.assertEqual(c.calculer(fiches)["facteurs"][0]["id"], "f4")
+
     def test_la_force_pese_dans_le_score(self):
         fiches = [fiche(i, sens="off") for i in range(5)]
         for f in fiches[:4]:
