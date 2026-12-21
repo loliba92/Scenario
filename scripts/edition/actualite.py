@@ -2266,6 +2266,7 @@ JS_LECTEUR = """<script>
                [61, '⛅', 'Ciel partagé', 'Ni panique, ni euphorie.'],
                [81, '🌤️', 'Éclaircies sur les marchés', 'Les nouvelles rassurent, l’appétit revient.'],
                [101, '☀️', 'Grand soleil', 'Les investisseurs foncent.']];
+  function meteoDe(sc) { var x = Math.max(0, Math.min(100, sc)); return METEO.filter(function (m) { return x < m[0]; })[0]; }
   function carteJour(d) {
     var k = CLIMAT[d], s = Math.max(0, Math.min(100, k.s)), off = s < 40, on = s > 60, v = k.v;
     var n = cartes.filter(function (c) { return !estJour(c) && c.getAttribute('data-date') === d; }).length;
@@ -2361,7 +2362,9 @@ JS_LECTEUR = """<script>
     var rail = jours.map(function (d) {
       var premier = indexDuJour(d), ok = premier >= 0;
       return '<li class="' + (d === iso ? 'ici' : '') + '"><button type="button" class="lect-jour" data-jour="' + d + '"' + (d === iso ? ' aria-current="date"' : '') + (ok ? '' : ' disabled') +
-        ' aria-label="' + (ok ? 'Aller au ' : 'Aucune actualité importante le ') + jourTexte(d, { weekday: 'long', day: 'numeric', month: 'long' }) + '"><span class="pt"></span><b>' + (+d.slice(8)) + '</b><i>' +
+        ' aria-label="' + (ok ? 'Aller au ' : 'Aucune actualité importante le ') + jourTexte(d, { weekday: 'long', day: 'numeric', month: 'long' }) +
+        (CLIMAT[d] ? ', ' + meteoDe(CLIMAT[d].s)[2].toLowerCase() : '') + '">' +
+        (CLIMAT[d] ? '<span class="pt pt-meteo" aria-hidden="true">' + meteoDe(CLIMAT[d].s)[1] + '</span>' : '<span class="pt"></span>') + '<b>' + (+d.slice(8)) + '</b><i>' +
         jourTexte(d, { weekday: 'short' }).replace('.', '') + '</i></button></li>';
     }).join('');
     el.innerHTML = '<p class="lect-rew">' + (iso ? '<span class="lect-quand"><strong>' + jourTexte(iso, { weekday: 'long', day: 'numeric', month: 'long' }) +
@@ -2760,6 +2763,9 @@ CSS_PAGE = """
   .lect-rail b{ font-family:"JetBrains Mono",monospace; font-size:.95rem; font-weight:700; }
   .lect-rail i{ font-style:normal; font-size:.64rem; text-transform:uppercase; letter-spacing:.05em; color:var(--paper-dim); }
   .lect-rail li.ici{ color:var(--gold); }
+  .lect-rail .pt.pt-meteo{ width:auto; height:auto; border:0; background:none; box-shadow:none; font-size:1.05rem; line-height:1; }      /* météo du jour sur la frise */
+  .lect-rail li.ici .pt.pt-meteo::before{ display:none; }
+  .lect-rail li.ici .pt.pt-meteo{ transform:scale(1.25); filter:drop-shadow(0 0 6px rgba(220,169,79,.6)); }
   .lect-rail li.ici .lect-jour{ background:rgba(214,168,86,.18); }
   .lect-rail li.ici i{ color:var(--gold); }
   .lect-rail li.ici .pt{ position:relative; background:none; border-color:transparent; box-shadow:none; }      /* le jour affiché : un petit soleil discret à la place du point */
