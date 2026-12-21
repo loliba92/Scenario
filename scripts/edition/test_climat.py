@@ -43,8 +43,28 @@ class ScoreTest(unittest.TestCase):
         self.assertEqual(c.calculer(fiches)["score"], 50)                 # 5 × 20 contre 100
 
     def test_tous_les_sujets_comptent_quelle_que_soit_la_rubrique(self):
-        fiches = [fiche(i, sens="off") for i in range(5)] + [fiche(9, sens="on", medias=25, domaine="sport")]
-        self.assertEqual(c.calculer(fiches)["score"], 33)                 # 100 sur 300 : le sport compte comme le reste
+        fiches = [fiche(i, sens="off") for i in range(5)] + [fiche(9, sens="on", medias=25, domaine="politique-institutions")]
+        self.assertEqual(c.calculer(fiches)["score"], 33)                 # 100 sur 300 : toutes les rubriques comptent pareil
+
+    def test_culture_et_sport_hors_score(self):
+        # 21 décembre 2026 : le décès d'un chanteur était cité parmi les moteurs du climat des marchés.
+        fiches = [fiche(i, sens="off") for i in range(5)] + [fiche(9, sens="on", medias=25, domaine=d) for d in ("sport", "culture-divertissement")]
+        r = c.calculer(fiches)
+        self.assertEqual(r["score"], 0)
+        self.assertFalse(any(f["id"] == "f9" for f in r["facteurs"]))
+
+    def test_moteurs_les_plus_forts_d_abord(self):
+        fiches = [fiche(i, sens="off", medias=30 - i) for i in range(5)]
+        fiches[4]["climat"]["force"] = 3
+        self.assertEqual(c.calculer(fiches)["facteurs"][0]["id"], "f4")
+
+    def test_la_force_pese_dans_le_score(self):
+        fiches = [fiche(i, sens="off") for i in range(5)]
+        for f in fiches[:4]:
+            f["climat"]["force"] = 1
+        fiches[4]["climat"]["sens"] = "on"
+        fiches[4]["climat"]["force"] = 3
+        self.assertEqual(c.calculer(fiches)["score"], round(100 * 3 / 7))
 
     def test_un_sujet_sans_media_ne_pese_rien(self):
         fiches = [fiche(i, sens="off") for i in range(5)] + [fiche(9, sens="on", medias=0)]

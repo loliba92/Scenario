@@ -297,25 +297,31 @@ def classer(fiches: list[dict], cache: dict | None = None, corrections: dict | N
 
 
 def calculer(fiches: list[dict]) -> dict | None:
-    """Score : moyenne pondérée de toutes les actualités (« off » = 0, « on » = 1, poids = importance de 0 à 100) ; None s'il y en a trop peu."""
+    """Score : moyenne pondérée des actualités (« off » = 0, « on » = 1, poids = importance de 0 à 100 × force de 1 à 3), hors culture
+    et sport ; None s'il y en a trop peu."""
     pesees = []
     for it in fiches:
         c = it.get("climat")
         if not c or c.get("sens") not in ("on", "off") or it.get("incoherent") or it.get("doublon_de"):
             continue
-        poids = c.get("importance", importance(it))
+        if it.get("domaine") in SANS_BANDE:         # culture et sport ne font pas la météo des marchés (21 décembre 2026 : un décès de chanteur cité en moteur)
+            continue
+        # Poids : importance (reprise par les médias) × force de l'effet marché (1 à 3, 1 si inconnue). Un fait divers très repris
+        # mais sans effet marché ne passe plus devant une frappe sur une infrastructure ou une décision de banque centrale.
+        poids = c.get("importance", importance(it)) * (_force(c.get("force")) or 1)
         if poids > 0:
             pesees.append((it, c, poids))
     if len(pesees) < MIN_FICHES:
         return None
     total = sum(p for _, _, p in pesees)
     score = max(0, min(100, round(100 * sum(p for _, c, p in pesees if c["sens"] == "on") / total)))
-    pesees.sort(key=lambda x: -x[2])
+    # Moteurs cités : les actualités les plus importantes pour les marchés, d'abord par force de l'effet (3 → 1), puis par poids.
+    pesees.sort(key=lambda x: (-(_force(x[1].get("force")) or 1), -x[2]))
     # Les sujets qui pèsent le plus dans le sens du résultat : prudence → les « off », appétit → les « on », neutre → les plus lourds de chaque côté.
     cote = "off" if score < SEUIL_PRUDENCE else "on" if score > SEUIL_APPETIT else "les deux"
     if cote == "les deux":
         choisis = [x for x in pesees if x[1]["sens"] == "off"][:2] + [x for x in pesees if x[1]["sens"] == "on"][:2]
-        choisis.sort(key=lambda x: -x[2])
+        choisis.sort(key=lambda x: (-(_force(x[1].get("force")) or 1), -x[2]))
     else:
         choisis = [x for x in pesees if x[1]["sens"] == cote][:3]
     facteurs = [{"id": it["id"], "titre": it.get("titre_fr") or it["titre"], "sens": c["sens"], "facteur": c.get("facteur", ""),
@@ -452,6 +458,20 @@ def graphique(histo: dict | None = None) -> str:
             f'{zones}{reperes}<polyline points="{ligne}" class="cl-ligne"/>{ronds}{note}{dates}</svg>')
 
 
+# Bulletin météo des marchés, même découpage que la carte « Climat du jour » de On rembobine (actualite.py, METEO du lecteur).
+METEO = [(20, "⛈️", "Tempête sur les marchés", "Les investisseurs courent aux abris."),
+         (40, "🌧️", "Temps gris sur les marchés", "Les nouvelles inquiètent, on se protège."),
+         (61, "⛅", "Ciel partagé", "Ni panique, ni euphorie."),
+         (81, "🌤️", "Éclaircies sur les marchés", "Les nouvelles rassurent, l’appétit revient."),
+         (101, "☀️", "Grand soleil", "Les investisseurs foncent.")]
+
+
+def meteo(score: int) -> tuple[str, str, str]:
+    """(icône, titre, phrase) du bulletin météo pour un score de 0 à 100."""
+    s = max(0, min(100, int(score)))
+    return next((ico, titre, phrase) for borne, ico, titre, phrase in METEO if s < borne)
+
+
 def bloc_html(histo: dict | None = None, prefixe: str = "") -> str:
     """Bloc de la page Climat : jauge, sens, trois facteurs, avertissement. Vide s'il n'y a pas de score.
     `prefixe` précède les liens vers les actualités (« actualite.html » quand le bloc est sur une autre page)."""
@@ -468,6 +488,8 @@ def bloc_html(histo: dict | None = None, prefixe: str = "") -> str:
     return ('<section class="actu-bloc cl-bloc" id="climat" aria-labelledby="t-cl"><div class="wrap">'
             '<h2 class="actu-label" id="t-cl">Le climat des nouvelles<span class="actu-fen"> · aujourd\'hui</span></h2>'
             '<div class="cl-carte">'
+            f'<div class="cl-meteo"><span class="cl-ico" aria-hidden="true">{meteo(s)[0]}</span><div><p class="cl-mt">{e(meteo(s)[1])}</p>'
+            f'<p class="cl-mp">{e(meteo(s)[2])}</p></div></div>'
             f'<div class="cl-tete"><span class="cl-note"><b>{s}</b><span>/100</span></span>'
             f'<span class="cl-sens cl-sens-{"off" if s < SEUIL_PRUDENCE else "on" if s > SEUIL_APPETIT else "n"}">{e(sens(s).capitalize())}</span>'
             f'<span class="cl-var" title="Variation depuis la veille">{texte_var} <i>24 h</i></span></div>'
@@ -487,11 +509,17 @@ def ligne_accueil(histo: dict | None = None) -> str:
         return ""
     _, r = d
     return (f'<a class="ach-climat" href="climat.html"><span class="ach-cl-l">Climat des nouvelles</span> '
-            f'<strong>{e(sens(r["score"]).capitalize())}</strong> <span class="ach-cl-n">{r["score"]}/100</span></a>')
+            f'<span class="ach-cl-ico" aria-hidden="true">{meteo(r["score"])[0]}</span> <strong>{e(sens(r["score"]).capitalize())}</strong> <span class="ach-cl-n">{r["score"]}/100</span></a>')
 
 
 CSS = """  /* ---- Climat des nouvelles ---- */
   .cl-carte{ background:var(--surface); border:1px solid var(--line,rgba(255,255,255,.08)); border-radius:14px; padding:18px 20px 16px; max-width:760px; }
+  .cl-meteo{ display:flex; align-items:center; gap:14px; margin:0 0 12px; }
+  .cl-ico{ font-size:3rem; line-height:1; filter:drop-shadow(0 4px 14px rgba(0,0,0,.35)); animation:cl-flotte 6s ease-in-out infinite; }
+  @keyframes cl-flotte{ 50%{ transform:translateY(-4px); } }
+  @media (prefers-reduced-motion:reduce){ .cl-ico{ animation:none; } }
+  .cl-mt{ margin:0; font-family:"Fraunces",Georgia,serif; font-size:1.35rem; font-weight:600; color:var(--paper); line-height:1.2; }
+  .cl-mp{ margin:2px 0 0; color:var(--paper-dim); }
   .cl-tete{ display:flex; align-items:baseline; gap:14px; flex-wrap:wrap; }
   .cl-note b{ font-family:"Fraunces",Georgia,serif; font-size:2.4rem; font-weight:600; line-height:1; color:var(--paper); }
   .cl-note span{ font-family:"JetBrains Mono",monospace; font-size:.8rem; color:var(--paper-dim); margin-left:3px; }
