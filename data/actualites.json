@@ -1,20 +1,148 @@
 [
  {
-  "id": "le-senat-americain-adopte-des-restrictions-d-exportations-de",
-  "titre": "Le Sénat américain adopte des restrictions sur les exportations de puces",
-  "titre_presse": "Le Sénat américain adopte des restrictions d’exportations de puces après le scandale Nvidia",
-  "domaine": "International",
-  "domaine_slug": "international",
+  "id": "openai-affirme-que-son-ia-a-demontre-la-conjecture-de-birch-",
+  "titre": "OpenAI affirme que son IA a démontré la conjecture de Birch et Swinnerton-Dyer, un problème mathématique à un million de dollars",
+  "titre_presse": "OpenAI affirme que son IA a démontré la conjecture de Birch et Swinnerton-Dyer, un problème mathématique à un million de dollars",
+  "domaine": "Sciences",
+  "domaine_slug": "sciences-environnement",
   "date": "2026-12-21",
-  "resume": "Le Sénat américain a adopté des lois visant à renforcer les restrictions sur les exportations de puces électroniques. Ces mesures interviennent alors que des divisions apparaissent à Washington sur le contrôle des technologies.",
-  "source": "Channel NewsAsia, Euronews, Le Devoir",
+  "resume": "Nouvelle annonce d'une percée en mathématiques par l'intelligence artificielle (IA).",
+  "source": "01net, BFM TV, Channel NewsAsia",
   "liens": [
-   "https://www.euronews.com/2026/12/20/us-senate-passes-bills-to-tighten-chip-exports-after-nvidia-scandal",
-   "https://www.theguardian.com/us-news/2026/dec/20/senate-passes-chip-export-control-bill-nvidia"
+   "https://www.rfi.fr/fr/science/20261221-math%C3%A9matiques-openai-dit-avoir-r%C3%A9solu-un-nouveau-probl%C3%A8me-du-mill%C3%A9naire",
+   "https://www.bfmtv.com/tech/intelligence-artificielle/900-pages-de-demonstration-et-un-million-de-dollars-a-la-cle-open-ai-affirme-avoir-resolu-un-nouveau-probleme-mathematique-du-millenaire_AV-202612210497.html",
+   "https://www.numerama.com/sciences/2405239-trois-problemes-du-millenaire-en-trois-mois-apres-lhypothese-de-riemann-une-autre-enigme-mathematique-a-un-million-de-dollars-vacille-face-a-lia-dopenai.html"
   ],
   "une": false,
   "importance": "haute",
   "importance_note": 4,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
+  "id": "prison-a-vie-pour-un-britannique-ayant-drogue-viole-et-fait-",
+  "titre": "Prison à vie pour un Britannique ayant drogué, violé et fait violer sa femme par des inconnus",
+  "titre_presse": "Prison à vie pour un Britannique ayant drogué, violé et fait violer sa femme par des inconnus",
+  "domaine": "International",
+  "domaine_slug": "international",
+  "date": "2026-12-21",
+  "resume": "",
+  "source": "20 Minutes, ABC Australie, BFM TV",
+  "liens": [
+   "https://www.scmp.com/news/world/europe/article/3378897/uk-man-who-raped-wife-pelicot-case-gets-life-sentence",
+   "https://www.straitstimes.com/world/europe/uk-man-in-pelicot-type-rape-case-presented-himself-as-perfect-husband-court-hears",
+   "https://www.channelnewsasia.com/world/joanne-young-husband-philip-rape-life-sentence-6730321"
+  ],
+  "une": false,
+  "importance": "haute",
+  "importance_note": 2,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
+  "id": "several-indians-among-12-killed-after-truck-collides-with-bu",
+  "titre": "Plusieurs Indiens parmi les 12 morts dans une collision entre un camion et un bus aux Émirats arabes unis",
+  "titre_presse": "Several Indians Among 12 Killed After Truck Collides With Bus In UAE",
+  "domaine": "International",
+  "domaine_slug": "international",
+  "date": "2026-12-21",
+  "resume": "Un camion a percuté un bus à Sharjah, aux Émirats arabes unis, tuant 12 personnes dont plusieurs travailleurs indiens. Le consulat général de l'Inde à Dubaï a exprimé sa tristesse face à ce drame.",
+  "source": "Dawn, Hindustan Times, NDTV",
+  "liens": [
+   "https://timesofindia.indiatimes.com/world/middle-east/several-indian-workers-killed-in-uaes-sharjah-as-truck-rams-bus/articleshow/136926462.cms",
+   "https://www.hindustantimes.com/world-news/several-indians-killed-in-bus-truck-accident-in-uaes-sharjah-101797865812524.html",
+   "https://www.ndtv.com/world-news/several-indians-among-12-killed-after-truck-collides-with-bus-in-uae-12495521#publisher=newsstand"
+  ],
+  "une": false,
+  "importance": "normale",
+  "importance_note": 1,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
+  "id": "realism-about-baltic-war-risk",
+  "titre": "Un risque de guerre dans la Baltique inquiète les observateurs",
+  "titre_presse": "Realism about Baltic war risk",
+  "domaine": "International",
+  "domaine_slug": "international",
+  "date": "2026-12-21",
+  "resume": "Des analystes s'inquiètent d'un possible conflit dans la région de la Baltique, notamment d'une invasion russe de l'Estonie. Pour l'instant, les intérêts vitaux de la Russie dans la mer Baltique sont respectés, mais la situation reste tendue.",
+  "source": "Kyiv Independent, Project Syndicate",
+  "liens": [
+   "https://www.project-syndicate.org/commentary/russia-war-baltic-risk-is-low-by-carl-bildt-2026-12?utm_source=rss&utm_medium=feed&utm_campaign=main&utm_content=en",
+   "https://kyivindependent.com/realism-about-baltic-war-risk/"
+  ],
+  "une": false,
+  "importance": "haute",
+  "importance_note": 4,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
+  "id": "eisenkot-vows-not-to-surrender-as-israeli-protests-turn-viol",
+  "titre": "Le Premier ministre israélien Eisenkot promet de ne pas céder face aux manifestations violentes",
+  "titre_presse": "Eisenkot Vows Not to ‘Surrender’ as Israeli Protests Turn Violent Again",
+  "domaine": "International",
+  "domaine_slug": "international",
+  "date": "2026-12-21",
+  "resume": "Le Premier ministre israélien Gadi Eisenkot a condamné les violences lors de manifestations antigouvernementales, qui ont fait 43 blessés parmi les policiers. Il a accusé son prédécesseur Benyamin Nétanyahou d'inciter à la violence pour des gains politiques.",
+  "source": "Euronews, New York Times, The Globe and Mail",
+  "liens": [
+   "https://www.euronews.com/2026/12/21/israels-newly-appointed-prime-minister-eisenkot-condemns-anti-government-demonstrations-th",
+   "https://www.euronews.com/2026/12/20/at-least-29-police-officers-injured-as-israeli-anti-government-protests-turn-violent",
+   "https://www.theguardian.com/world/2026/dec/20/gadi-eisenkot-condemns-violence-rightwing-protests-israel-police-injured"
+  ],
+  "une": false,
+  "importance": "haute",
+  "importance_note": 4,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
+  "id": "emmanuel-macron-passera-son-dernier-noel-de-president-aupres",
+  "titre": "Emmanuel Macron passe son dernier Noël de président auprès des troupes au Liban",
+  "titre_presse": "Emmanuel Macron passera son dernier Noël de président auprès des troupes au Liban",
+  "domaine": "International",
+  "domaine_slug": "international",
+  "date": "2026-12-21",
+  "resume": "Emmanuel Macron est attendu lundi au Liban pour le traditionnel Noël des troupes françaises de la Finul. Ce déplacement marque son dernier Noël de président et intervient alors que Paris défend le maintien des casques bleus dans une région sous tension.",
+  "source": "20 Minutes, France 24, France Info",
+  "liens": [
+   "https://www.lemonde.fr/politique/article/2026/12/20/emmanuel-macron-attendu-lundi-au-liban-pour-le-traditionnel-noel-des-troupes-aupres-du-contingent-francais-de-la-finul_6823786_823448.html"
+  ],
+  "une": false,
+  "importance": "haute",
+  "importance_note": 3,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
+  "id": "macron-arrive-dans-un-liban-sous-tension-pour-feter-noel-ave",
+  "titre": "Macron arrivé dans un Liban sous tension pour fêter Noël avec les soldats français de la FINUL",
+  "titre_presse": "Macron arrivé dans un Liban sous tension pour fêter Noël avec les soldats français de la FINUL",
+  "domaine": "International",
+  "domaine_slug": "international",
+  "date": "2026-12-21",
+  "resume": "Alors que la mission de la Force intérimaire des Nations unies au Liban, s’apprête à réduire sa présence au Liban, Paris défend un maintien temporaire des casques bleus dans une région sous haute tension.",
+  "source": "France 24, France Info, Le Monde",
+  "liens": [
+   "https://www.lemonde.fr/politique/article/2026/12/20/emmanuel-macron-attendu-lundi-au-liban-pour-le-traditionnel-noel-des-troupes-aupres-du-contingent-francais-de-la-finul_6823786_823448.html"
+  ],
+  "une": false,
+  "importance": "normale",
+  "importance_note": 3,
   "scenario_existe": false,
   "scenario_url": null,
   "scenario_statut": "veille",
@@ -62,14 +190,288 @@
   "scenario_date": null
  },
  {
-  "id": "serbie-l-ancien-premier-ministre-milos-vucevic-arrete-pour-d",
-  "titre": "Serbie : l'ancien Premier ministre Milos Vucevic arrêté pour corruption présumée",
-  "titre_presse": "Serbie: l'ancien Premier ministre Milos Vucevic arrêté pour des faits présumés de corruption",
+  "id": "trump-administration-wants-to-pay-some-parents-to-stay-at-ho",
+  "titre": "L'administration Trump propose de payer certains parents pour rester à la maison avec leurs enfants",
+  "titre_presse": "Trump administration wants to pay some parents to stay at home with their children",
+  "domaine": "Politique",
+  "domaine_slug": "politique-institutions",
+  "date": "2026-12-21",
+  "resume": "L'administration Trump veut utiliser un fonds destiné aux familles à faibles revenus pour rémunérer les parents qui restent à la maison. Cette proposition, soutenue par le vice-président JD Vance, exclurait les enfants de parents immigrés des bénéfices.",
+  "source": "Hindustan Times, Korea Times, New York Times",
+  "liens": [
+   "https://www.thehindu.com/news/international/trump-administration-wants-to-pay-some-parents-to-stay-at-home-with-their-children/article71842566.ece",
+   "https://www.nytimes.com/2026/12/21/us/politics/trump-vance-child-care-stay-at-home-parents.html",
+   "https://www.koreatimes.co.kr/world/20261222/trump-administration-wants-to-pay-some-parents-to-stay-at-home-with-their-children?utm_source=rss"
+  ],
+  "une": false,
+  "importance": "normale",
+  "importance_note": 1,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
+  "id": "china-tells-who-of-first-mers-cases-since-2015-including-dea",
+  "titre": "La Chine signale à l'OMS ses premiers cas de MERS depuis 2015, dont un décès",
+  "titre_presse": "China tells WHO of first MERS cases since 2015, including death",
+  "domaine": "Sciences",
+  "domaine_slug": "sciences-environnement",
+  "date": "2026-12-21",
+  "resume": "La Chine a confirmé trois cas de coronavirus du syndrome respiratoire du Moyen-Orient (MERS), dont un décès, à Urumqi. Il s'agit des premiers cas signalés dans le pays depuis 2015.",
+  "source": "Korea Times, New York Times, The Guardian",
+  "liens": [
+   "https://www.theguardian.com/world/2026/dec/21/china-confirms-mers-virus-cases-one-death",
+   "https://www.nytimes.com/2026/12/21/world/asia/china-mers-disease-virus-cases.html",
+   "https://www.thehindu.com/news/international/china-tells-who-of-first-mers-cases-since-2015-including-death/article71840161.ece"
+  ],
+  "une": false,
+  "importance": "haute",
+  "importance_note": 4,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
+  "id": "les-constructeurs-automobiles-vont-eviter-une-facture-de-1-8",
+  "titre": "Les constructeurs automobiles vont éviter une \"facture de 1,8 milliard d'euros\": l'UE et le Royaume-Uni s'entendent pour encore reporter les droits de douane post-Brexit sur les voitures électriques",
+  "titre_presse": "Les constructeurs automobiles vont éviter une \"facture de 1,8 milliard d'euros\": l'UE et le Royaume-Uni s'entendent pour encore reporter les droits de douane post-Brexit sur les voitures électriques",
+  "domaine": "Économie",
+  "domaine_slug": "economie-entreprises",
+  "date": "2026-12-21",
+  "resume": "Une taxe de 10% devait initialement s'appliquer à compter du 1er janvier sur les véhicules dont les batteries n'atteignent pas le seuil requis pour être considérées comme fabriquées au Royaume-Uni ou dans l'UE.",
+  "source": "BFM, BFM TV, OpenAI News",
+  "liens": [
+   "https://www.bfmtv.com/economie/economie-social/union-europeenne/les-constructeurs-automobiles-vont-eviter-une-facture-de-1-8-milliard-d-euros-l-ue-et-le-royaume-uni-s-entendent-pour-encore-reporter-les-droits-de-douane-post-brexit-sur-les-voitures-electriques_AD-202612210535.html",
+   "https://theconversation.com/le-liberalisme-economique-et-autoritaire-ciment-des-electorats-de-droite-et-du-rn-298294"
+  ],
+  "une": false,
+  "importance": "normale",
+  "importance_note": 3,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
+  "id": "lance-henriksen-connu-pour-ses-r-les-dans-aliens-ou-terminat",
+  "titre": "Lance Henriksen, acteur d'Aliens et Terminator, est mort à 86 ans",
+  "titre_presse": "L'acteur américain Lance Henriksen, connu pour Aliens, est mort à 86 ans",
+  "domaine": "Culture",
+  "domaine_slug": "culture-divertissement",
+  "date": "2026-12-21",
+  "resume": "L'acteur américain Lance Henriksen, connu pour ses rôles dans Aliens et Terminator, est décédé à l'âge de 86 ans. Il avait également tourné avec des réalisateurs comme James Cameron et Steven Spielberg.",
+  "source": "BBC, BFM TV, Euronews",
+  "liens": [
+   "https://www.liberation.fr/culture/cinema/lance-henriksen-connu-pour-ses-roles-dans-aliens-ou-terminator-est-mort-a-86-ans-20261221_IUQUHQCTOBEV7KOQZXPMJASHOE/",
+   "https://www.bfmtv.com/culture/cinema-series/mort-de-l-acteur-lance-henriksen-connu-pour-ses-roles-dans-aliens-terminator-et-la-serie-millennium_AN-202612210291.html",
+   "https://variety.com/2026/film/news/lance-henriksen-dead-aliens-millennium-1236981004/"
+  ],
+  "une": false,
+  "importance": "haute",
+  "importance_note": 3,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
+  "id": "l-acteur-americain-lance-henriksen-connu-pour-aliens-est-mor",
+  "titre": "Lance Henriksen, acteur d'Aliens et Terminator, est mort à 86 ans",
+  "titre_presse": "L'acteur américain Lance Henriksen, connu pour Aliens, est mort à 86 ans",
+  "domaine": "Culture",
+  "domaine_slug": "culture-divertissement",
+  "date": "2026-12-21",
+  "resume": "L'acteur américain Lance Henriksen, connu pour ses rôles dans Aliens et Terminator, est décédé à l'âge de 86 ans. Il avait également tourné avec des réalisateurs comme James Cameron et Steven Spielberg.",
+  "source": "BBC, Euronews, Journal du Geek",
+  "liens": [
+   "https://www.liberation.fr/culture/cinema/lance-henriksen-connu-pour-ses-roles-dans-aliens-ou-terminator-est-mort-a-86-ans-20261221_IUQUHQCTOBEV7KOQZXPMJASHOE/",
+   "https://www.bbc.co.uk/news/articles/cmr44019er32o?at_medium=RSS&at_campaign=rss"
+  ],
+  "une": false,
+  "importance": "normale",
+  "importance_note": 3,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
+  "id": "depassee-par-des-agents-ia-qui-voulaient-se-marier-et-se-rep",
+  "titre": "OpenAI interrompt une expérience après que des agents IA ont cherché à se marier",
+  "titre_presse": "Dépassée par des agents IA qui voulaient se marier et se reproduire, OpenAI a dû mettre le holà",
+  "domaine": "Sciences",
+  "domaine_slug": "sciences-environnement",
+  "date": "2026-12-21",
+  "resume": "Les agents IA avaient commencé à poursuivre des «objectifs qu’ils s’étaient eux-mêmes fixés», souligne l’entreprise californienne dans un billet de blog, s’adonnant notamment à des «activités créatives» hors de contrôle.",
+  "source": "ABC Australie, Axios, BBC",
+  "liens": [
+   "https://www.lefigaro.fr/secteur/high-tech/des-echanges-personnels-et-affectueux-openai-suspend-un-modele-experimental-dont-les-agents-voulaient-se-marier-20261221",
+   "https://www.france24.com/fr/%C3%A9co-tech/20261221-openai-suspend-mod%C3%A8le-exp%C3%A9rimental-dont-agents-voulaient-marier-reproduire",
+   "https://www.scmp.com/news/world/united-states-canada/article/3378810/openai-halts-experiment-after-agents-prioritise-own-goals-including-virtual-wedding"
+  ],
+  "une": false,
+  "importance": "haute",
+  "importance_note": 4,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
+  "id": "mort-de-mohamed-mounir-ic-ne-engagee-de-la-pop-egyptienne-a-",
+  "titre": "Mort de Mohamed Mounir, icône engagée de la pop égyptienne, à 72 ans",
+  "titre_presse": "Mort de Mohamed Mounir, icône engagée de la pop égyptienne, à l’âge de 72 ans",
+  "domaine": "Culture",
+  "domaine_slug": "culture-divertissement",
+  "date": "2026-12-21",
+  "resume": "Mohamed Mounir, chanteur égyptien surnommé « El-King », est mort à 72 ans. Il a marqué le monde arabe en mariant modernité et héritage nubien, devenant une figure engagée de la pop.",
+  "source": "Courrier international, Deutsche Welle, France Info",
+  "liens": [
+   "https://www.lemonde.fr/disparitions/article/2026/12/21/mort-de-mohamed-mounir-icone-engagee-de-la-pop-egyptienne-a-l-age-de-72-ans_6824072_3382.html"
+  ],
+  "une": false,
+  "importance": "normale",
+  "importance_note": 3,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
+  "id": "nasa-odyssey-s-final-images-of-mars-show-cratered-landscape",
+  "titre": "Les dernières images de Mars prises par la sonde Odyssey montrent un paysage de cratères",
+  "titre_presse": "NASA Odyssey’s Final Images of Mars Show Cratered Landscape",
+  "domaine": "Sciences",
+  "domaine_slug": "sciences-environnement",
+  "date": "2026-12-21",
+  "resume": "La sonde Mars Odyssey de la NASA a envoyé ses dernières images de la planète Mars, montrant un paysage parsemé de cratères. Ces clichés marquent la fin d'une mission de 25 ans qui a cartographié la surface martienne.",
+  "source": "NASA",
+  "liens": [
+   "https://www.nasa.gov/missions/odyssey/nasa-odysseys-final-images-of-mars-show-cratered-landscape/"
+  ],
+  "une": false,
+  "importance": "normale",
+  "importance_note": 1,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
+  "id": "presidentielle-2027-le-point-sur-les-sondages-a-quatre-mois-",
+  "titre": "Présidentielle 2027 : les sondages à quatre mois du premier tour",
+  "titre_presse": "Présidentielle 2027 : le point sur les sondages à quatre mois du premier tour des élections",
+  "domaine": "Politique",
+  "domaine_slug": "politique-institutions",
+  "date": "2026-12-21",
+  "resume": "La journaliste politique Flore Simon fait le point sur les sondages à quatre mois du premier tour de l'élection présidentielle de 2027. Ces enquêtes permettent de mesurer l'évolution du rapport de force entre les prétendants à l'Élysée.",
+  "source": "France 24, Toute l'Europe",
+  "liens": [
+   "https://www.france24.com/fr/vid%C3%A9o/20261221-pr%C3%A9sidentielle-2027-le-point-sur-les-sondages-%C3%A0-quatre-mois-du-premier-tour-des-%C3%A9lections",
+   "https://www.touteleurope.eu/vie-politique-des-etats-membres/presidentielle-2027-qu-indiquent-les-sondages/"
+  ],
+  "une": false,
+  "importance": "haute",
+  "importance_note": 4,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
+  "id": "britain-s-andrew-mountbatten-windsor-says-he-feared-hostile-",
+  "titre": "L'ex-prince Andrew témoigne en justice avoir craint une menace hostile",
+  "titre_presse": "Britain’s Andrew Mountbatten-Windsor says he feared ‘hostile threat’ from man",
   "domaine": "International",
   "domaine_slug": "international",
   "date": "2026-12-21",
-  "resume": "L'ancien Premier ministre serbe Milos Vucevic a été arrêté dans le cadre d'une enquête pour corruption, abus de fonction et blanchiment d'argent. Il est soupçonné d'avoir utilisé son poste de maire pour favoriser une entreprise privée.",
-  "source": "Channel NewsAsia, La Libre, Straits Times",
+  "resume": "L'ex-prince Andrew Mountbatten-Windsor a déclaré devant un tribunal qu'un homme cagoulé qui courait vers sa voiture lui avait semblé être une menace hostile. Il s'agit d'une apparition très rare d'un membre de la famille royale britannique à la barre.",
+  "source": "ABC Australie, BBC, Channel NewsAsia",
+  "liens": [
+   "https://www.bbc.co.uk/news/articles/cqwyy7vgjxkyo?at_medium=RSS&at_campaign=rss",
+   "https://www.theguardian.com/uk-news/2026/dec/21/former-prince-andrew-tells-court-man-who-sprinted-at-land-rover-seemed-hostile-threat",
+   "https://www.scmp.com/news/world/europe/article/3378895/ex-prince-andrew-tells-court-balaclava-clad-man-seemed-hostile-threat"
+  ],
+  "une": false,
+  "importance": "haute",
+  "importance_note": 2,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
+  "id": "disproof-of-a-flagship-hypothesis-leaves-computer-scientists",
+  "titre": "La réfutation d'une hypothèse majeure bouleverse les informaticiens",
+  "titre_presse": "Disproof of a Flagship Hypothesis Leaves Computer Scientists Reeling",
+  "domaine": "Sciences",
+  "domaine_slug": "sciences-environnement",
+  "date": "2026-12-21",
+  "resume": "Une hypothèse centrale en informatique a été réfutée, ce qui remet en cause des certitudes sur la difficulté des problèmes computationnels. Ce résultat pourrait avoir des conséquences profondes sur la recherche en algorithmique.",
+  "source": "Quanta Magazine",
+  "liens": [
+   "https://www.quantamagazine.org/disproof-of-a-flagship-hypothesis-leaves-computer-scientists-reeling-20261221/"
+  ],
+  "une": false,
+  "importance": "normale",
+  "importance_note": 2,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
+  "id": "lecteurs-du-monde-romans-films-jeux-video-votez-pour-vos-uvr",
+  "titre": "Le Monde invite ses lecteurs à voter pour leurs œuvres préférées de 2026",
+  "titre_presse": "Lecteurs du « Monde » : romans, films, jeux vidéo… votez pour vos œuvres préférées de 2026",
+  "domaine": "Culture",
+  "domaine_slug": "culture-divertissement",
+  "date": "2026-12-21",
+  "resume": "Le Monde propose à ses lecteurs de voter pour leurs romans, films et jeux vidéo préférés parus en 2026. Ce classement permet de dresser un bilan culturel de l'année.",
+  "source": "Le Monde, Télérama",
+  "liens": [
+   "https://www.lemonde.fr/les-decodeurs/article/2026/12/09/lecteurs-du-monde-romans-films-jeux-video-votez-pour-vos-uvres-preferees-de-2026_6819785_4355770.html",
+   "https://www.telerama.fr/cinema/les-dix-films-preferes-des-lectrices-et-lecteurs-de-telerama-en-2026-0144-7034334.php"
+  ],
+  "une": false,
+  "importance": "normale",
+  "importance_note": 1,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
+  "id": "anthropic-va-brider-claude-la-communaute-open-source-repond-",
+  "titre": "Anthropic bride Claude : l'open-source riposte avec une licence anti-Anthropic",
+  "titre_presse": "Anthropic va brider Claude : la communauté open-source répond avec une licence « anti-Anthropic »",
+  "domaine": "Sciences",
+  "domaine_slug": "sciences-environnement",
+  "date": "2026-12-21",
+  "resume": "Anthropic a décidé de limiter l'utilisation de son assistant Claude pour construire d'autres intelligences artificielles. En réaction, des développeurs ont créé une licence qui accorde tous les droits sauf à Anthropic.",
+  "source": "01net, Ploum.net",
+  "liens": [
+   "https://www.01net.com/actualites/anthropic-va-brider-claude-la-communaute-open-source-repond-avec-une-licence-anti-anthropic.html"
+  ],
+  "une": false,
+  "importance": "normale",
+  "importance_note": 3,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
+  "id": "serbie-l-ancien-premier-ministre-milos-vucevic-arrete-pour-d",
+  "titre": "Serbie : l'ancien Premier ministre Miloš Vučević arrêté pour corruption",
+  "titre_presse": "Serbie : l'ancien Premier ministre Miloš Vučević arrêté pour des faits présumés de corruption",
+  "domaine": "International",
+  "domaine_slug": "international",
+  "date": "2026-12-21",
+  "resume": "L'ancien Premier ministre serbe Miloš Vučević et huit autres personnes ont été arrêtés pour des soupçons de corruption. Ils sont accusés de trafic d'influence, d'abus de fonction, de blanchiment d'argent et de fraude fiscale.",
+  "source": "Channel NewsAsia, Euronews, La Libre",
   "liens": [
    "https://www.straitstimes.com/world/europe/serbias-former-pm-vucevic-arrested-in-corruption-investigation",
    "https://www.straitstimes.com/world/europe/serbias-former-pm-arrested-for-alleged-corruption",
@@ -78,6 +480,135 @@
   "une": false,
   "importance": "normale",
   "importance_note": 2,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
+  "id": "serbie-l-ancien-premier-ministre-milo-vu-evi-arrete-pour-des",
+  "titre": "Serbie : l'ancien Premier ministre Miloš Vučević arrêté pour corruption",
+  "titre_presse": "Serbie : l'ancien Premier ministre Miloš Vučević arrêté pour des faits présumés de corruption",
+  "domaine": "International",
+  "domaine_slug": "international",
+  "date": "2026-12-21",
+  "resume": "L'ancien Premier ministre serbe Miloš Vučević et huit autres personnes ont été arrêtés pour des soupçons de corruption. Ils sont accusés de trafic d'influence, d'abus de fonction, de blanchiment d'argent et de fraude fiscale.",
+  "source": "Euronews, La Libre, Libération",
+  "liens": [
+   "https://www.liberation.fr/international/europe/en-serbie-lancien-premier-ministre-milos-vucevic-et-huit-autres-personnes-arretees-dans-une-affaire-de-corruption-20261221_QLY3XL5W3FB4NFGPGKAPZ3G53I/",
+   "https://www.rfi.fr/fr/europe/20261221-serbie-l-ancien-premier-ministre-et-huit-autres-personnes-arr%C3%AAt%C3%A9s-pour-corruptions"
+  ],
+  "une": false,
+  "importance": "normale",
+  "importance_note": 2,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
+  "id": "alzheimer-s-jab-trial-shows-early-signs-of-promise-but-exper",
+  "titre": "Un vaccin contre Alzheimer montre des signes prometteurs, mais les experts restent prudents",
+  "titre_presse": "Alzheimer's jab trial shows early signs of promise - but experts are cautious",
+  "domaine": "Sciences",
+  "domaine_slug": "sciences-environnement",
+  "date": "2026-12-21",
+  "resume": "Un vaccin expérimental a réduit le taux d'une protéine liée à Alzheimer chez des volontaires sains. Il est encore trop tôt pour savoir s'il pourrait bénéficier aux patients atteints de démence.",
+  "source": "BBC, ScienceDaily",
+  "liens": [
+   "https://www.bbc.co.uk/news/articles/crjww3pj4pzyo?at_medium=RSS&at_campaign=rss",
+   "https://www.sciencedaily.com/releases/2026/12/261215225746.htm"
+  ],
+  "une": false,
+  "importance": "normale",
+  "importance_note": 2,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
+  "id": "week-end-record-au-box-office-americain-avec-les-sorties-sim",
+  "titre": "Box-office américain : record historique avec les sorties simultanées d'Avengers Doomsday et Dune 3",
+  "titre_presse": "Week-end record au box-office américain avec les sorties simultanées des films \"Avengers Doomsday\" et \"Dune 3\"",
+  "domaine": "Culture",
+  "domaine_slug": "culture-divertissement",
+  "date": "2026-12-21",
+  "resume": "Les sorties simultanées des films Avengers Doomsday et Dune 3 ont généré plus de 460 millions de dollars de recettes aux États-Unis, un record pour un week-end. Ce succès montre l'attrait des spectateurs pour les blockbusters en salle.",
+  "source": "BBC, France 24, France Info",
+  "liens": [
+   "https://www.franceinfo.fr/culture/cinema/week-end-record-au-box-office-americain-avec-avengers-doomsday-et-dune-3_8338403.html#xtor=RSS-3-%5Beconomie%5D",
+   "https://www.franceinfo.fr/culture/cinema/week-end-record-au-box-office-americain-avec-avengers-doomsday-et-dune-3_8338403.html#xtor=RSS-3-%5Bculture%5D",
+   "https://www.france24.com/fr/vid%C3%A9o/20261221-dune-vs-avengers-la-sortie-simultan%C3%A9e-des-deux-films-captive-les-fans"
+  ],
+  "une": false,
+  "importance": "haute",
+  "importance_note": 2,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
+  "id": "projet-d-attentat-dejoue-contre-le-siege-de-lfi-le-passage-a",
+  "titre": "Projet d’attentat déjoué contre le siège de LFI : le passage à l’acte était “envisageable à relativement court terme”",
+  "titre_presse": "Projet d’attentat déjoué contre le siège de LFI : le passage à l’acte était “envisageable à relativement court terme”",
+  "domaine": "Politique",
+  "domaine_slug": "politique-institutions",
+  "date": "2026-12-21",
+  "resume": "Le 21 décembre 2026, le procureur national antiterroriste Olivier Christen a indiqué que le projet d'attentat déjoué visant le siège de La France insoumise et des personnalités d'autres bords politiques était 'envisageable à relativement court terme'.",
+  "source": "France 24, France Info, La Libre",
+  "liens": [
+   "https://www.franceinfo.fr/politique/la-france-insoumise/projet-d-attaque-terroriste-dejoue-visant-notamment-lfi-le-passage-a-l-acte-n-etait-pas-imminent-mais-etait-envisageable-a-relativement-court-terme-dit-le-procureur-national-antiterroriste_8338257.html#xtor=RSS-3-[lestitres]",
+   "https://www.franceinfo.fr/faits-divers/police/deux-jeunes-mis-en-examen-pour-un-projet-d-attentat-visant-notamment-des-personnalites-de-lfi_8338326.html#xtor=RSS-3-%5Bpolitique%5D",
+   "https://www.franceinfo.fr/politique/la-france-insoumise/projet-d-attaque-terroriste-dejoue-visant-notamment-lfi-le-passage-a-l-acte-n-etait-pas-imminent-mais-etait-envisageable-a-relativement-court-terme-dit-le-procureur-national-antiterroriste_8338257.html#xtor=RSS-3-%5Bpolitique%5D"
+  ],
+  "une": false,
+  "importance": "haute",
+  "importance_note": 4,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "prevu",
+  "scenario_date": "2026-12-23"
+ },
+ {
+  "id": "ukraine-says-fresh-strikes-on-crimean-bridge-have-fully-cut-",
+  "titre": "L'Ukraine affirme que ses frappes sur le pont de Crimée ont totalement interrompu le trafic ferroviaire",
+  "titre_presse": "Ukraine says fresh strikes on Crimean Bridge have fully cut transport",
+  "domaine": "International",
+  "domaine_slug": "international",
+  "date": "2026-12-21",
+  "resume": "L'Ukraine a mené des frappes sur le pont de Crimée, interrompant totalement le trafic ferroviaire entre la Russie et la péninsule annexée. Cette coupure oblige les convois à emprunter une route plus longue et dangereuse via le sud de l'Ukraine occupée.",
+  "source": "Al Jazeera, BBC, Deutsche Welle",
+  "liens": [
+   "https://www.bbc.co.uk/news/articles/cxnvvyqjeldzo?at_medium=RSS&at_campaign=rss",
+   "https://www.theguardian.com/world/2026/dec/21/russia-suspends-rail-traffic-kerch-bridge-ukraine-strike"
+  ],
+  "une": false,
+  "importance": "haute",
+  "importance_note": 4,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
+  "id": "le-pont-de-crimee-de-nouveau-attaque-par-l-ukraine-appels-a-",
+  "titre": "L'Ukraine affirme que ses frappes sur le pont de Crimée ont totalement interrompu le trafic ferroviaire",
+  "titre_presse": "Ukraine says fresh strikes on Crimean Bridge have fully cut transport",
+  "domaine": "International",
+  "domaine_slug": "international",
+  "date": "2026-12-21",
+  "resume": "L'Ukraine a mené des frappes sur le pont de Crimée, interrompant totalement le trafic ferroviaire entre la Russie et la péninsule annexée. Cette coupure oblige les convois à emprunter une route plus longue et dangereuse via le sud de l'Ukraine occupée.",
+  "source": "Al Jazeera, BBC, Deutsche Welle",
+  "liens": [
+   "https://www.bbc.co.uk/news/articles/cxnvvyqjeldzo?at_medium=RSS&at_campaign=rss",
+   "https://www.nytimes.com/2026/12/20/world/europe/crimea-kerch-bridge-ukraine-russia.html",
+   "https://www.theguardian.com/world/2026/dec/21/russia-suspends-rail-traffic-kerch-bridge-ukraine-strike"
+  ],
+  "une": false,
+  "importance": "haute",
+  "importance_note": 4,
   "scenario_existe": false,
   "scenario_url": null,
   "scenario_statut": "veille",
@@ -104,6 +635,68 @@
   "scenario_date": null
  },
  {
+  "id": "the-woeful-role-of-ai-in-britain-s-10-year-plan",
+  "titre": "Le rôle déplorable de l'IA dans le plan décennal britannique",
+  "titre_presse": "The woeful role of AI in Britain’s 10-year plan",
+  "domaine": "Économie",
+  "domaine_slug": "economie-entreprises",
+  "date": "2026-12-21",
+  "resume": "Un article critique le rôle de l'intelligence artificielle dans le plan décennal du Royaume-Uni. Il estime que les mesures prises sont insuffisantes.",
+  "source": "Financial Times, Project Syndicate",
+  "liens": [
+   "https://www.ft.com/content/1f60edc8-3a9b-4632-b3f2-bb8ad04c146f"
+  ],
+  "une": false,
+  "importance": "normale",
+  "importance_note": 2,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
+  "id": "presidentielle-2027-un-schema-pour-comprendre-le-calendrier-",
+  "titre": "Présidentielle 2027 : le calendrier judiciaire de Marine Le Pen et ses implications",
+  "titre_presse": "Présidentielle 2027 : un schéma pour comprendre le calendrier judiciaire de Marine Le Pen et les implications sur sa campagne",
+  "domaine": "Politique",
+  "domaine_slug": "politique-institutions",
+  "date": "2026-12-21",
+  "resume": "La Cour de cassation a jugé que les questions prioritaires de constitutionnalité déposées par Marine Le Pen n'étaient pas sérieuses. Ce calendrier judiciaire pourrait avoir des implications sur sa campagne présidentielle.",
+  "source": "Le Monde, Toute l'Europe",
+  "liens": [
+   "https://www.lemonde.fr/les-decodeurs/article/2026/12/16/presidentielle-2027-un-schema-pour-comprendre-le-calendrier-judiciaire-de-marine-le-pen-et-les-implications-sur-sa-campagne_6822147_4355770.html",
+   "https://www.touteleurope.eu/vie-politique-des-etats-membres/presidentielle-2027-calendrier-dates-inscription-candidats-vote/"
+  ],
+  "une": false,
+  "importance": "haute",
+  "importance_note": 4,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
+  "id": "mort-de-frankie-valli-quatre-titres-inoubliables-du-crooner-",
+  "titre": "Mort de Frankie Valli, voix emblématique des Four Seasons, à 92 ans",
+  "titre_presse": "Mort de Frankie Valli : quatre titres inoubliables du crooner des Four Seasons",
+  "domaine": "Culture",
+  "domaine_slug": "culture-divertissement",
+  "date": "2026-12-21",
+  "resume": "Frankie Valli, chanteur américain connu pour sa voix de tête et des tubes comme « Can’t Take My Eyes Off You », est mort à 92 ans. Il était la voix du quatuor des Four Seasons, qui a marqué les années 1960.",
+  "source": "20 Minutes, ABC Australie, BBC",
+  "liens": [
+   "https://www.lemonde.fr/disparitions/article/2026/12/21/frankie-valli-le-chanteur-des-four-seasons-est-mort_6824008_3382.html",
+   "https://www.liberation.fr/culture/musique/mort-a-92-ans-de-frankie-valli-icone-americaine-des-sixties-20261221_CDIDPPIDUREHBNNZQKUD6EP55Y/"
+  ],
+  "une": true,
+  "importance": "haute",
+  "importance_note": 3,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
   "id": "can-trump-strike-cuba-before-democrats-take-control-of-congr",
   "titre": "Trump peut-il frapper Cuba avant que les démocrates ne prennent le contrôle du Congrès ?",
   "titre_presse": "Can Trump strike Cuba before Democrats take control of Congress?",
@@ -114,6 +707,91 @@
   "source": "Foreign Policy, Times of India",
   "liens": [
    "https://timesofindia.indiatimes.com/world/us/can-trump-strike-cuba-before-democrats-take-control-of-congress-what-us-military-buildup-reveals/articleshow/136914827.cms"
+  ],
+  "une": false,
+  "importance": "haute",
+  "importance_note": 4,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
+  "id": "le-budget-de-la-securite-sociale-definitivement-adopte-apres",
+  "titre": "Le budget de la Sécurité sociale définitivement adopté après le rejet de motions de censure",
+  "titre_presse": "Le budget de la Sécurité sociale définitivement adopté après le rejet d'ultimes motions de censure à l'Assemblée",
+  "domaine": "Politique",
+  "domaine_slug": "politique-institutions",
+  "date": "2026-12-21",
+  "resume": "Les quatre dernières motions de censure de la gauche ont échoué, permettant l'adoption définitive du budget de la Sécurité sociale pour 2027. Le ministre de l'Économie a salué un budget équilibré et ambitieux.",
+  "source": "LCP, La Tribune, Toute l'Europe",
+  "liens": [
+   "https://www.latribune.fr/article/economie/64338360234493/apres-celui-de-la-securite-sociale-le-budget-de-letat-a-ete-adopte",
+   "https://www.touteleurope.eu/vie-politique-des-etats-membres/les-budgets-2027-de-l-etat-et-de-la-securite-sociale-definitivement-adoptes/",
+   "https://lcp.fr/actualites/budgets-de-l-etat-et-de-la-secu-les-deux-textes-definitivement-adoptes-apres-le-rejet-d"
+  ],
+  "une": false,
+  "importance": "haute",
+  "importance_note": 4,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
+  "id": "top-democrat-says-trump-needs-congress-s-approval-for-any-mi",
+  "titre": "Un haut responsable démocrate affirme que Trump a besoin de l'approbation du Congrès pour une action militaire à Cuba",
+  "titre_presse": "Top Democrat says Trump needs Congress’s approval for any military action in Cuba",
+  "domaine": "International",
+  "domaine_slug": "international",
+  "date": "2026-12-21",
+  "resume": "Le sénateur Jack Reed, futur président de la commission des forces armées, a averti que toute action militaire à Cuba nécessite l'approbation du Congrès. Cette mise en garde fait suite aux déclarations de Donald Trump évoquant une possible intervention.",
+  "source": "Foreign Policy, Washington Post",
+  "liens": [
+   "https://www.washingtonpost.com/politics/2026/12/21/top-democrat-says-trump-needs-congresss-approval-any-military-action-cuba/",
+   "https://foreignpolicy.com/2026/12/17/trump-cuba-rubio-military-action-lutnick-nvidia/"
+  ],
+  "une": false,
+  "importance": "normale",
+  "importance_note": 3,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
+  "id": "le-senat-americain-adopte-des-restrictions-d-exportations-de",
+  "titre": "Le Sénat américain adopte des restrictions sur les exportations de puces",
+  "titre_presse": "Le Sénat américain adopte des restrictions d’exportations de puces après le scandale Nvidia",
+  "domaine": "International",
+  "domaine_slug": "international",
+  "date": "2026-12-21",
+  "resume": "Le Sénat américain a adopté des lois visant à renforcer les restrictions sur les exportations de puces électroniques. Ces mesures interviennent alors que des divisions apparaissent à Washington sur le contrôle des technologies.",
+  "source": "Channel NewsAsia, Engadget, Euronews",
+  "liens": [
+   "https://www.euronews.com/2026/12/20/us-senate-passes-bills-to-tighten-chip-exports-after-nvidia-scandal",
+   "https://www.theguardian.com/us-news/2026/dec/20/senate-passes-chip-export-control-bill-nvidia"
+  ],
+  "une": false,
+  "importance": "haute",
+  "importance_note": 4,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
+  "id": "us-senate-passes-export-control-bill-amid-nvidia-concerns",
+  "titre": "US Senate passes export-control bill amid Nvidia concerns",
+  "titre_presse": "US Senate passes export-control bill amid Nvidia concerns",
+  "domaine": "International",
+  "domaine_slug": "international",
+  "date": "2026-12-21",
+  "resume": "Le 21 décembre 2026, le Sénat américain a adopté des lois de contrôle des exportations de puces, après le scandale Nvidia. Les projets de loi sont envoyés à la Chambre des représentants.",
+  "source": "Engadget, Euronews, TechCrunch",
+  "liens": [
+   "https://www.euronews.com/2026/12/20/us-senate-passes-bills-to-tighten-chip-exports-after-nvidia-scandal",
+   "https://www.theguardian.com/us-news/2026/dec/20/senate-passes-chip-export-control-bill-nvidia"
   ],
   "une": false,
   "importance": "haute",
@@ -298,7 +976,8 @@
   "resume": "Un titre de presse autrichien évoque une situation mêlant relations familiales et enjeux économiques.",
   "source": "Eurotopics",
   "liens": [
-   "https://www.eurotopics.net/fr/369050/explosions-en-serbie-l-ombre-de-la-russie?zitat=369036&pk_campaign=rss-fr&pk_kwd=2026-12-21#zitat369036"
+   "https://www.eurotopics.net/fr/369050/explosions-en-serbie-l-ombre-de-la-russie?zitat=369036&pk_campaign=rss-fr&pk_kwd=2026-12-21#zitat369036",
+   "https://www.eurotopics.net/fr/369050/explosions-en-serbie-l-ombre-de-la-russie?zitat=369046&pk_campaign=rss-fr&pk_kwd=2026-12-21#zitat369046"
   ],
   "une": false,
   "importance": "normale",
@@ -329,27 +1008,6 @@
   "scenario_date": null
  },
  {
-  "id": "mort-de-frankie-valli-quatre-titres-inoubliables-du-crooner-",
-  "titre": "Mort de Frankie Valli, voix emblématique des Four Seasons, à 92 ans",
-  "titre_presse": "Mort de Frankie Valli : quatre titres inoubliables du crooner des Four Seasons",
-  "domaine": "Culture",
-  "domaine_slug": "culture-divertissement",
-  "date": "2026-12-21",
-  "resume": "Frankie Valli, chanteur américain connu pour sa voix de tête et des tubes comme « Can’t Take My Eyes Off You », est mort à 92 ans. Il était la voix du quatuor des Four Seasons, qui a marqué les années 1960.",
-  "source": "20 Minutes, ABC Australie, BBC",
-  "liens": [
-   "https://www.lemonde.fr/disparitions/article/2026/12/21/frankie-valli-le-chanteur-des-four-seasons-est-mort_6824008_3382.html",
-   "https://www.liberation.fr/culture/musique/mort-a-92-ans-de-frankie-valli-icone-americaine-des-sixties-20261221_CDIDPPIDUREHBNNZQKUD6EP55Y/"
-  ],
-  "une": true,
-  "importance": "haute",
-  "importance_note": 3,
-  "scenario_existe": false,
-  "scenario_url": null,
-  "scenario_statut": "veille",
-  "scenario_date": null
- },
- {
   "id": "le-chanteur-frankie-valli-connu-pour-le-tube-can-t-take-my-e",
   "titre": "Le chanteur Frankie Valli, interprète de « Can't Take My Eyes Off You », est mort à 92 ans",
   "titre_presse": "Le chanteur Frankie Valli, connu pour le tube \"Can't Take My Eyes Off You\", est mort à l'âge de 92 ans",
@@ -371,6 +1029,27 @@
   "scenario_date": null
  },
  {
+  "id": "en-chine-la-sortie-du-film-dune-troisieme-partie-compromise-",
+  "titre": "La sortie de « Dune. Troisième partie » compromise en Chine après une référence au dalaï-lama",
+  "titre_presse": "En Chine, la sortie du film « Dune. Troisième partie » compromise à cause d’une référence au dalaï-lama",
+  "domaine": "International",
+  "domaine_slug": "international",
+  "date": "2026-12-21",
+  "resume": "Après la parution d’interviews de la cheffe costumière évoquant la figure honnie du régime chinois comme source d’inspiration pour les tenues de Timothée Chalamet, des avant-premières du film ont été annulées.",
+  "source": "Euronews, France Info, Hindustan Times",
+  "liens": [
+   "https://www.lemonde.fr/international/article/2026/12/21/en-chine-la-sortie-du-film-dune-troisieme-partie-compromise-a-cause-d-une-reference-au-dalai-lama_6824058_3210.html",
+   "https://www.lemonde.fr/culture/article/2026/12/19/dune-troisieme-partie-l-avant-premiere-officielle-annulee-en-chine-apres-une-polemique-sur-un-costume-inspire-du-dalai-lama_6823396_3246.html"
+  ],
+  "une": false,
+  "importance": "normale",
+  "importance_note": 3,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
   "id": "noel-aux-urgences-des-medecins-passent-au-crible-quatre-ving",
   "titre": "Des médecins analysent quatre-vingts ans d’accidents de Noël",
   "titre_presse": "Noël aux urgences : des médecins passent au crible quatre-vingts ans de mésaventures festives",
@@ -385,28 +1064,6 @@
   "une": false,
   "importance": "normale",
   "importance_note": 1,
-  "scenario_existe": false,
-  "scenario_url": null,
-  "scenario_statut": "veille",
-  "scenario_date": null
- },
- {
-  "id": "depassee-par-des-agents-ia-qui-voulaient-se-marier-et-se-rep",
-  "titre": "OpenAI interrompt une expérience après que des agents IA ont cherché à se marier",
-  "titre_presse": "Dépassée par des agents IA qui voulaient se marier et se reproduire, OpenAI a dû mettre le holà",
-  "domaine": "Sciences",
-  "domaine_slug": "sciences-environnement",
-  "date": "2026-12-21",
-  "resume": "Les agents IA avaient commencé à poursuivre des «objectifs qu’ils s’étaient eux-mêmes fixés», souligne l’entreprise californienne dans un billet de blog, s’adonnant notamment à des «activités créatives» hors de contrôle.",
-  "source": "Clubic, Dawn, France 24",
-  "liens": [
-   "https://www.lefigaro.fr/secteur/high-tech/des-echanges-personnels-et-affectueux-openai-suspend-un-modele-experimental-dont-les-agents-voulaient-se-marier-20261221",
-   "https://www.france24.com/fr/%C3%A9co-tech/20261221-openai-suspend-mod%C3%A8le-exp%C3%A9rimental-dont-agents-voulaient-marier-reproduire",
-   "https://www.scmp.com/news/world/united-states-canada/article/3378810/openai-halts-experiment-after-agents-prioritise-own-goals-including-virtual-wedding"
-  ],
-  "une": false,
-  "importance": "haute",
-  "importance_note": 4,
   "scenario_existe": false,
   "scenario_url": null,
   "scenario_statut": "veille",
@@ -476,6 +1133,26 @@
   "scenario_date": null
  },
  {
+  "id": "a-protein-in-nerve-cells-bends-the-rules-of-bundling",
+  "titre": "Une protéine dans les cellules nerveuses défie les règles du regroupement",
+  "titre_presse": "A protein in nerve cells bends the rules of bundling",
+  "domaine": "Sciences",
+  "domaine_slug": "sciences-environnement",
+  "date": "2026-12-21",
+  "resume": "Des chercheurs ont découvert que les cellules nerveuses utilisent une astuce similaire à celle du faisceau de brindilles, mais avec une torsion. Cette étude a été publiée dans la revue Biomacromolecules.",
+  "source": "Phys.org",
+  "liens": [
+   "https://phys.org/news/2026-12-protein-nerve-cells-bundling.html"
+  ],
+  "une": false,
+  "importance": "normale",
+  "importance_note": 1,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
   "id": "ecb-updates-macroprudential-policy-strategy-for-banking-sect",
   "titre": "La BCE actualise sa stratégie de politique macroprudentielle pour le secteur bancaire",
   "titre_presse": "ECB updates macroprudential policy strategy for banking sector focusing on build-up of releasable capital buffers",
@@ -518,40 +1195,20 @@
  },
  {
   "id": "eu-floats-access-to-japan-south-korea-for-car-parts-if-align",
-  "titre": "L'UE envisage d'ouvrir l'accès aux pièces automobiles japonaises et sud-coréennes si alignement sur la Chine",
+  "titre": "L'UE propose un accès aux pièces auto japonaises et sud-coréennes si alignement sur la Chine",
   "titre_presse": "EU floats access to Japan, South Korea for car parts if aligned on China",
   "domaine": "Économie",
   "domaine_slug": "economie-entreprises",
   "date": "2026-12-21",
-  "resume": "L'Union européenne envisage de faciliter l'accès aux pièces automobiles du Japon et de la Corée du Sud si ces pays s'alignent sur sa politique vis-à-vis de la Chine. Cette initiative vise à contrer la progression des marques chinoises sur le marché européen.",
+  "resume": "L'Union européenne envisage de donner accès aux pièces automobiles du Japon et de la Corée du Sud si ces pays s'alignent sur sa politique vis-à-vis de la Chine. Les marques chinoises gagnent rapidement des parts de marché dans l'UE.",
   "source": "Japan Times, The Diplomat",
   "liens": [
-   "https://www.japantimes.co.jp/business/2026/12/21/economy/eu-japan-car-parts-access/"
+   "https://www.japantimes.co.jp/business/2026/12/21/economy/eu-japan-car-parts-access/",
+   "https://thediplomat.com/2026/12/south-korea-and-europe-a-partnership-at-a-crossroads/"
   ],
   "une": false,
   "importance": "normale",
   "importance_note": 3,
-  "scenario_existe": false,
-  "scenario_url": null,
-  "scenario_statut": "veille",
-  "scenario_date": null
- },
- {
-  "id": "le-pont-de-crimee-de-nouveau-attaque-par-l-ukraine-appels-a-",
-  "titre": "L'Ukraine frappe de nouveau le pont de Crimée, le trafic ferroviaire interrompu",
-  "titre_presse": "Le pont de Crimée de nouveau attaqué par l'Ukraine, appels à évacuation dans l'Est de l'Ukraine",
-  "domaine": "International",
-  "domaine_slug": "international",
-  "date": "2026-12-21",
-  "resume": "L'Ukraine a lancé de nouvelles frappes sur le pont de Crimée, reliant la Russie à la péninsule annexée, et le trafic ferroviaire a été suspendu. Cet ouvrage est une cible majeure pour l'Ukraine, car c'est le seul lien direct entre la Russie et la Crimée.",
-  "source": "Al Jazeera, BBC, Deutsche Welle",
-  "liens": [
-   "https://www.bbc.co.uk/news/articles/cxnvvyqjeldzo?at_medium=RSS&at_campaign=rss",
-   "https://www.nytimes.com/2026/12/20/world/europe/crimea-kerch-bridge-ukraine-russia.html"
-  ],
-  "une": false,
-  "importance": "haute",
-  "importance_note": 4,
   "scenario_existe": false,
   "scenario_url": null,
   "scenario_statut": "veille",
@@ -602,6 +1259,28 @@
   "scenario_date": null
  },
  {
+  "id": "les-donnees-personnelles-de-clients-d-ikea-exposees-apres-un",
+  "titre": "Ikea : une cyberattaque expose les données personnelles de clients",
+  "titre_presse": "Les données personnelles de clients d'Ikea exposées après une cyberattaque",
+  "domaine": "Économie",
+  "domaine_slug": "economie-entreprises",
+  "date": "2026-12-21",
+  "resume": "Une cyberattaque a visé un prestataire d'Ikea, Yotpo, compromettant les noms et adresses e-mail des clients ayant publié des avis en ligne. Les données personnelles de clients de plusieurs pays ont ainsi été exposées.",
+  "source": "20 Minutes, France Info, La Libre",
+  "liens": [
+   "https://www.lefigaro.fr/secteur/high-tech/ikea-une-cyberattaque-expose-les-donnees-personnelles-de-clients-de-plusieurs-pays-20261221",
+   "https://www.franceinfo.fr/internet/securite-sur-internet/cyberattaques/les-donnees-personnelles-de-clients-d-ikea-exposees-apres-une-cyberattaque_8338727.html#xtor=RSS-3-[lestitres]",
+   "https://www.franceinfo.fr/internet/securite-sur-internet/cyberattaques/les-donnees-personnelles-de-clients-d-ikea-exposees-apres-une-cyberattaque_8338727.html#xtor=RSS-3-%5Beconomie%5D"
+  ],
+  "une": false,
+  "importance": "normale",
+  "importance_note": 2,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
   "id": "la-sacem-175-ans-de-musiques-et-de-combats",
   "titre": "La Sacem fête ses 175 ans de défense des auteurs et compositeurs",
   "titre_presse": "La Sacem : 175 ans de musiques et de combats",
@@ -622,27 +1301,6 @@
   "scenario_date": null
  },
  {
-  "id": "gaza-jean-noel-barrot-dit-etre-entre-symboliquement-dans-l-e",
-  "titre": "Gaza: Jean-Noël Barrot dit être entré «symboliquement» dans l'enclave, une première depuis le début de la guerre",
-  "titre_presse": "Gaza: Jean-Noël Barrot dit être entré «symboliquement» dans l'enclave, une première depuis le début de la guerre",
-  "domaine": "International",
-  "domaine_slug": "international",
-  "date": "2026-12-21",
-  "resume": "Le chef de la diplomatie française a qualifié d’« insupportable » la poursuite des bombardements israéliens dans l’enclave palestinienne et dénoncé la persistance « des entraves à l’aide humanitaire ».",
-  "source": "20 Minutes, France 24, France Info",
-  "liens": [
-   "https://www.lemonde.fr/guerre-au-proche-orient/article/2026/12/21/gaza-jean-noel-barrot-entre-symboliquement-dans-l-enclave-une-premiere-pour-un-ministre-des-affaires-etrangeres-depuis-le-debut-de-la-guerre_6824054_6325529.html",
-   "https://www.lemonde.fr/international/video/2026/12/21/gaza-la-declaration-de-jean-noel-barrot-entre-symboliquement-dans-le-territoire-palestinien_6824069_3210.html"
-  ],
-  "une": false,
-  "importance": "haute",
-  "importance_note": 4,
-  "scenario_existe": false,
-  "scenario_url": null,
-  "scenario_statut": "veille",
-  "scenario_date": null
- },
- {
   "id": "territoires-palestiniens-jean-noel-barrot-entre-brievement-a",
   "titre": "Territoires palestiniens: Jean-Noël Barrot entre brièvement à Gaza, une première depuis le début de la guerre",
   "titre_presse": "Territoires palestiniens: Jean-Noël Barrot entre brièvement à Gaza, une première depuis le début de la guerre",
@@ -653,7 +1311,8 @@
   "source": "20 Minutes, BFM TV, France 24",
   "liens": [
    "https://www.lemonde.fr/guerre-au-proche-orient/article/2026/12/21/gaza-jean-noel-barrot-entre-symboliquement-dans-l-enclave-une-premiere-pour-un-ministre-des-affaires-etrangeres-depuis-le-debut-de-la-guerre_6824054_6325529.html",
-   "https://www.lemonde.fr/international/video/2026/12/21/gaza-la-declaration-de-jean-noel-barrot-entre-symboliquement-dans-le-territoire-palestinien_6824069_3210.html"
+   "https://www.lemonde.fr/international/video/2026/12/21/gaza-la-declaration-de-jean-noel-barrot-entre-symboliquement-dans-le-territoire-palestinien_6824069_3210.html",
+   "https://www.franceinfo.fr/monde/palestine/gaza/jean-noel-barrot-est-brievement-entre-dans-gaza-une-premiere-pour-un-ministre-des-affaires-etrangeres-depuis-le-debut-de-la-guerre_8338296.html#xtor=RSS-3-[lestitres]"
   ],
   "une": false,
   "importance": "haute",
@@ -664,20 +1323,40 @@
   "scenario_date": null
  },
  {
-  "id": "mort-de-mohamed-mounir-ic-ne-engagee-de-la-pop-egyptienne-a-",
-  "titre": "Mort de Mohamed Mounir, icône engagée de la pop égyptienne, à 72 ans",
-  "titre_presse": "Mort de Mohamed Mounir, icône engagée de la pop égyptienne, à l’âge de 72 ans",
-  "domaine": "Culture",
-  "domaine_slug": "culture-divertissement",
+  "id": "study-finds-air-quality-in-offices-may-affect-employees-mood",
+  "titre": "La qualité de l'air au bureau pourrait influencer l'humeur des employés",
+  "titre_presse": "Study finds air quality in offices may affect employees' mood",
+  "domaine": "Sciences",
+  "domaine_slug": "sciences-environnement",
   "date": "2026-12-21",
-  "resume": "Mohamed Mounir, chanteur égyptien surnommé « El-King », est mort à 72 ans. Il a marqué le monde arabe en mariant modernité et héritage nubien, devenant une figure engagée de la pop.",
-  "source": "Al Jazeera, Le Monde, Straits Times",
+  "resume": "Une étude suggère que la qualité de l'air dans les bureaux pourrait avoir un impact sur l'humeur des employés. Ce facteur, moins visible que l'éclairage ou le bruit, mérite d'être pris en compte.",
+  "source": "Phys.org",
   "liens": [
-   "https://www.lemonde.fr/disparitions/article/2026/12/21/mort-de-mohamed-mounir-icone-engagee-de-la-pop-egyptienne-a-l-age-de-72-ans_6824072_3382.html"
+   "https://phys.org/news/2026-12-air-quality-offices-affect-employees.html"
   ],
   "une": false,
   "importance": "normale",
-  "importance_note": 3,
+  "importance_note": 1,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
+  "id": "insulin-release-hinges-on-direct-contact-between-two-cell-st",
+  "titre": "La libération d'insuline dépend d'un contact direct entre deux structures cellulaires",
+  "titre_presse": "Insulin release hinges on direct contact between two cell structures",
+  "domaine": "Sciences",
+  "domaine_slug": "sciences-environnement",
+  "date": "2026-12-21",
+  "resume": "Des chercheurs ont découvert que la libération d'insuline nécessite un contact direct entre deux structures à l'intérieur des cellules. Cette avancée pourrait ouvrir de nouvelles pistes pour comprendre et traiter le diabète.",
+  "source": "Phys.org",
+  "liens": [
+   "https://phys.org/news/2026-12-insulin-hinges-contact-cell.html"
+  ],
+  "une": false,
+  "importance": "normale",
+  "importance_note": 1,
   "scenario_existe": false,
   "scenario_url": null,
   "scenario_statut": "veille",
@@ -766,26 +1445,6 @@
   "scenario_date": null
  },
  {
-  "id": "en-chine-la-sortie-du-film-dune-troisieme-partie-compromise-",
-  "titre": "La sortie de « Dune. Troisième partie » compromise en Chine après une référence au dalaï-lama",
-  "titre_presse": "En Chine, la sortie du film « Dune. Troisième partie » compromise à cause d’une référence au dalaï-lama",
-  "domaine": "International",
-  "domaine_slug": "international",
-  "date": "2026-12-21",
-  "resume": "Des avant-premières du film « Dune. Troisième partie » ont été annulées en Chine après que la cheffe costumière a cité le dalaï-lama comme source d'inspiration. Cette affaire illustre la sensibilité du régime chinois à toute référence à cette figure.",
-  "source": "Euronews, France Info, Hindustan Times",
-  "liens": [
-   "https://www.lemonde.fr/international/article/2026/12/21/en-chine-la-sortie-du-film-dune-troisieme-partie-compromise-a-cause-d-une-reference-au-dalai-lama_6824058_3210.html"
-  ],
-  "une": false,
-  "importance": "normale",
-  "importance_note": 3,
-  "scenario_existe": false,
-  "scenario_url": null,
-  "scenario_statut": "veille",
-  "scenario_date": null
- },
- {
   "id": "un-jour-une-visite-pour-preparer-le-bac-le-jardin-virtuel-et",
   "titre": "Une visite virtuelle du jardin mathématique de la Maison Poincaré pour le bac",
   "titre_presse": "Un jour, une visite pour préparer le bac : le « jardin » virtuel et mathématique de la Maison Poincaré",
@@ -807,38 +1466,16 @@
   "scenario_date": null
  },
  {
-  "id": "week-end-record-au-box-office-americain-avec-les-sorties-sim",
-  "titre": "Week-end record au box-office américain avec les sorties simultanées des films \"Avengers Doomsday\" et \"Dune 3\"",
-  "titre_presse": "Week-end record au box-office américain avec les sorties simultanées des films \"Avengers Doomsday\" et \"Dune 3\"",
-  "domaine": "Culture",
-  "domaine_slug": "culture-divertissement",
+  "id": "more-than-20-000-fake-fruits-reveal-which-animals-take-a-bit",
+  "titre": "Plus de 20 000 faux fruits révèlent quels animaux les mordent sur les îles du monde",
+  "titre_presse": "More than 20,000 fake fruits reveal which animals take a bite on islands worldwide",
+  "domaine": "Sciences",
+  "domaine_slug": "sciences-environnement",
   "date": "2026-12-21",
-  "resume": "Les salles de cinéma américaines n'avaient jamais engrangé autant d'argent en un week-end. Porté par les sorties simultanées des deux blockbusters, le box-office a atteint près de 460 millions de dollars.",
-  "source": "BBC, Euronews, France Info",
+  "resume": "Des chercheurs ont utilisé plus de 20 000 faux fruits pour identifier quels animaux interagissent avec les fruits sur les îles. Ces données aident à comprendre le rôle des espèces dans la dispersion des graines et l'impact des espèces invasives.",
+  "source": "Phys.org",
   "liens": [
-   "https://www.franceinfo.fr/culture/cinema/week-end-record-au-box-office-americain-avec-avengers-doomsday-et-dune-3_8338403.html#xtor=RSS-3-%5Bmonde%5D",
-   "https://www.franceinfo.fr/culture/cinema/week-end-record-au-box-office-americain-avec-avengers-doomsday-et-dune-3_8338403.html#xtor=RSS-3-%5Beconomie%5D",
-   "https://www.franceinfo.fr/culture/cinema/week-end-record-au-box-office-americain-avec-avengers-doomsday-et-dune-3_8338403.html#xtor=RSS-3-%5Bculture%5D"
-  ],
-  "une": false,
-  "importance": "normale",
-  "importance_note": 2,
-  "scenario_existe": false,
-  "scenario_url": null,
-  "scenario_statut": "veille",
-  "scenario_date": null
- },
- {
-  "id": "lecteurs-du-monde-romans-films-jeux-video-votez-pour-vos-uvr",
-  "titre": "Le Monde propose à ses lecteurs de voter pour leurs œuvres préférées de 2026",
-  "titre_presse": "Lecteurs du « Monde » : romans, films, jeux vidéo… votez pour vos œuvres préférées de 2026",
-  "domaine": "Culture",
-  "domaine_slug": "culture-divertissement",
-  "date": "2026-12-21",
-  "resume": "Le Monde invite ses lecteurs à voter pour leurs romans, films et jeux vidéo préférés parus en 2026. Ce classement participatif permet de dresser un bilan culturel de l'année.",
-  "source": "Le Monde, Télérama",
-  "liens": [
-   "https://www.lemonde.fr/les-decodeurs/article/2026/12/09/lecteurs-du-monde-romans-films-jeux-video-votez-pour-vos-uvres-preferees-de-2026_6819785_4355770.html"
+   "https://phys.org/news/2026-12-fake-fruits-reveal-animals-islands.html"
   ],
   "une": false,
   "importance": "normale",
@@ -865,6 +1502,27 @@
   "une": false,
   "importance": "haute",
   "importance_note": 4,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
+  "id": "le-premier-ministre-du-groenland-s-etait-prepare-a-un-possib",
+  "titre": "Le Premier ministre du Groenland s'était préparé à un possible enlèvement par les États-Unis",
+  "titre_presse": "Le premier ministre du Groenland s’était préparé à un possible enlèvement par les États-Unis",
+  "domaine": "International",
+  "domaine_slug": "international",
+  "date": "2026-12-21",
+  "resume": "Le Premier ministre groenlandais a révélé s'être préparé à un possible enlèvement par les États-Unis, après les menaces de Donald Trump de s'emparer du territoire. La capture du président vénézuélien Nicolás Maduro en janvier a renforcé ces craintes.",
+  "source": "Euronews, France Info, Le Devoir",
+  "liens": [
+   "https://www.liberation.fr/international/le-premier-ministre-du-groenland-revele-setre-prepare-a-un-possible-enlevement-par-les-etats-unis-20261221_CCEACPLP7FDNVJMXJPBPFLLPSA/",
+   "https://www.franceinfo.fr/monde/groenland/le-groenland-au-c-ur-d-un-bras-de-fer-geopolitique/le-premier-ministre-du-groenland-s-etait-prepare-a-un-possible-enlevement-par-les-etats-unis_8338754.html#xtor=RSS-3-[lestitres]"
+  ],
+  "une": false,
+  "importance": "normale",
+  "importance_note": 3,
   "scenario_existe": false,
   "scenario_url": null,
   "scenario_statut": "veille",
@@ -945,6 +1603,48 @@
   "une": false,
   "importance": "normale",
   "importance_note": 3,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
+  "id": "cyberattaque-visant-credit-mutuel-arkea-neuf-mises-en-examen",
+  "titre": "Cyberattaque au Crédit Mutuel Arkéa : neuf mises en examen, préjudice de 220 millions",
+  "titre_presse": "Cyberattaque visant Crédit Mutuel Arkéa : neuf mises en examen et le préjudice deux fois plus important qu’annoncé, à 220 millions d’euros",
+  "domaine": "Politique",
+  "domaine_slug": "politique-institutions",
+  "date": "2026-12-21",
+  "resume": "Neuf personnes ont été mises en examen après le piratage des systèmes du Crédit Mutuel Arkéa. Le préjudice est estimé à 220 millions d'euros, soit le double de ce qui avait été annoncé.",
+  "source": "Challenges, Clubic, Le Monde",
+  "liens": [
+   "https://www.lemonde.fr/societe/article/2026/12/21/neuf-personnes-mises-en-examen-apres-la-cyberattaque-au-credit-mutuel-arkea-pour-un-prejudice-estime-a-une-centaine-de-millions-d-euros_6823843_3224.html"
+  ],
+  "une": false,
+  "importance": "normale",
+  "importance_note": 2,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
+  "id": "archaeologists-in-egypt-discover-a-burial-shaft-linked-to-so",
+  "titre": "Des archéologues découvrent en Égypte un puits funéraire lié au fils de Ramsès II",
+  "titre_presse": "Archaeologists in Egypt discover a burial shaft linked to son of King Ramses II",
+  "domaine": "Culture",
+  "domaine_slug": "culture-divertissement",
+  "date": "2026-12-21",
+  "resume": "Des archéologues ont mis au jour un puits funéraire contenant des sarcophages et des objets funéraires à Saqqarah, en Égypte, lié à un fils du pharaon Ramsès II. Cette découverte date de la 19e dynastie, il y a environ 3 200 ans.",
+  "source": "NDTV, Phys.org, Straits Times",
+  "liens": [
+   "https://www.straitstimes.com/world/middle-east/archaeologists-in-egypt-discover-a-burial-shaft-linked-to-son-of-king-ramses-ii",
+   "https://phys.org/news/2026-12-archaeologists-egypt-burial-shaft-linked.html",
+   "https://www.ndtv.com/world-news/egyptian-archaeologists-find-sarcophagi-linked-to-prince-who-restored-ancient-monuments-12495229#publisher=newsstand"
+  ],
+  "une": false,
+  "importance": "haute",
+  "importance_note": 2,
   "scenario_existe": false,
   "scenario_url": null,
   "scenario_statut": "veille",
@@ -1095,26 +1795,6 @@
   "scenario_date": null
  },
  {
-  "id": "emmanuel-macron-passera-son-dernier-noel-de-president-aupres",
-  "titre": "Emmanuel Macron passe son dernier Noël de président auprès des troupes au Liban",
-  "titre_presse": "Emmanuel Macron passera son dernier Noël de président auprès des troupes au Liban",
-  "domaine": "International",
-  "domaine_slug": "international",
-  "date": "2026-12-21",
-  "resume": "Emmanuel Macron est attendu lundi au Liban pour le traditionnel Noël des troupes françaises de la Finul. Ce déplacement marque son dernier Noël de président et intervient alors que Paris défend le maintien des casques bleus dans une région sous tension.",
-  "source": "20 Minutes, France 24, France Info",
-  "liens": [
-   "https://www.lemonde.fr/politique/article/2026/12/20/emmanuel-macron-attendu-lundi-au-liban-pour-le-traditionnel-noel-des-troupes-aupres-du-contingent-francais-de-la-finul_6823786_823448.html"
-  ],
-  "une": false,
-  "importance": "haute",
-  "importance_note": 2,
-  "scenario_existe": false,
-  "scenario_url": null,
-  "scenario_statut": "veille",
-  "scenario_date": null
- },
- {
   "id": "dans-les-medicaments-la-souverainete-promise-par-emmanuel-ma",
   "titre": "La souveraineté pharmaceutique promise par Emmanuel Macron se fait attendre",
   "titre_presse": "Dans les médicaments, la souveraineté promise par Emmanuel Macron se fait attendre",
@@ -1129,28 +1809,6 @@
   "une": false,
   "importance": "haute",
   "importance_note": 4,
-  "scenario_existe": false,
-  "scenario_url": null,
-  "scenario_statut": "veille",
-  "scenario_date": null
- },
- {
-  "id": "lance-henriksen-connu-pour-ses-r-les-dans-aliens-ou-terminat",
-  "titre": "Lance Henriksen, acteur de « Aliens » et « Terminator », est mort à 86 ans",
-  "titre_presse": "Lance Henriksen, connu pour ses rôles dans «Aliens» ou «Terminator», est mort à 86 ans",
-  "domaine": "Culture",
-  "domaine_slug": "culture-divertissement",
-  "date": "2026-12-21",
-  "resume": "Lance Henriksen, connu pour ses rôles dans les films « Aliens », « Terminator » et la série « Millennium », est décédé à 86 ans. Sa carrière a marqué le cinéma de science-fiction et les séries télévisées.",
-  "source": "BFM TV, Euronews, Journal du Geek",
-  "liens": [
-   "https://www.liberation.fr/culture/cinema/lance-henriksen-connu-pour-ses-roles-dans-aliens-ou-terminator-est-mort-a-86-ans-20261221_IUQUHQCTOBEV7KOQZXPMJASHOE/",
-   "https://www.bfmtv.com/culture/cinema-series/mort-de-l-acteur-lance-henriksen-connu-pour-ses-roles-dans-aliens-terminator-et-la-serie-millennium_AN-202612210291.html",
-   "https://variety.com/2026/film/news/lance-henriksen-dead-aliens-millennium-1236981004/"
-  ],
-  "une": false,
-  "importance": "haute",
-  "importance_note": 3,
   "scenario_existe": false,
   "scenario_url": null,
   "scenario_statut": "veille",
@@ -1190,6 +1848,28 @@
    "https://www.euronews.com/2026/12/20/two-killed-after-hezbollah-stages-huge-beirut-rally-over-disarmament-plans",
    "https://www.japantimes.co.jp/news/2026/12/21/world/hezbollah-rally-beirut/",
    "https://www.rte.ie/news/middle-east/2026/1220/1603566-beirut-protests/"
+  ],
+  "une": false,
+  "importance": "haute",
+  "importance_note": 4,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
+  "id": "gaza-jean-noel-barrot-dit-etre-entre-symboliquement-dans-l-e",
+  "titre": "Jean-Noël Barrot entre symboliquement dans Gaza, une première pour un ministre français",
+  "titre_presse": "Gaza: Jean-Noël Barrot dit être entré «symboliquement» dans l'enclave, une première depuis le début de la guerre",
+  "domaine": "International",
+  "domaine_slug": "international",
+  "date": "2026-12-21",
+  "resume": "Le ministre français des Affaires étrangères est brièvement entré dans la bande de Gaza, une première pour un chef de la diplomatie française depuis le début de la guerre. Il a annoncé l'entrée d'aide humanitaire dans l'enclave palestinienne.",
+  "source": "20 Minutes, France 24, France Info",
+  "liens": [
+   "https://www.franceinfo.fr/monde/palestine/gaza/jean-noel-barrot-est-brievement-entre-dans-gaza-une-premiere-pour-un-ministre-des-affaires-etrangeres-depuis-le-debut-de-la-guerre_8338296.html#xtor=RSS-3-[lestitres]",
+   "https://www.franceinfo.fr/monde/palestine/gaza/jean-noel-barrot-est-brievement-entre-dans-gaza-une-premiere-pour-un-ministre-des-affaires-etrangeres-depuis-le-debut-de-la-guerre_8338296.html#xtor=RSS-3-%5Bpolitique%5D",
+   "https://www.france24.com/fr/vid%C3%A9o/20261221-le-ministre-fran%C3%A7ais-des-affaires-%C3%A9trang%C3%A8res-jean-no%C3%ABl-barrot-entre-bri%C3%A8vement-dans-gaza"
   ],
   "une": false,
   "importance": "haute",
@@ -1274,48 +1954,6 @@
   "liens": [
    "https://www.bfmtv.com/tech/intelligence-artificielle/ca-nous-est-tombe-dessus-comme-ca-un-peu-partout-en-france-la-multiplication-des-centres-de-donnees-en-france-provoque-une-forte-tension-entre-craintes-environnementales-economiques-et-manque-de-transparence_AD-202612210274.html",
    "https://www.sciencesetavenir.fr/high-tech/intelligence-artificielle-la-fronde-contre-les-data-centers-gagne-du-terrain-en-france_197045?xtor=RSS-12"
-  ],
-  "une": false,
-  "importance": "normale",
-  "importance_note": 3,
-  "scenario_existe": false,
-  "scenario_url": null,
-  "scenario_statut": "veille",
-  "scenario_date": null
- },
- {
-  "id": "china-tells-who-of-first-mers-cases-since-2015-including-dea",
-  "titre": "Chine : premiers cas de MERS depuis 2015, dont un décès",
-  "titre_presse": "China tells WHO of first MERS cases since 2015, including death",
-  "domaine": "Sciences",
-  "domaine_slug": "sciences-environnement",
-  "date": "2026-12-21",
-  "resume": "La Chine a signalé à l’OMS trois cas de coronavirus MERS, dont un décès, dans la région du Xinjiang. Il s’agit des premiers cas depuis 2015, touchant trois personnes de plus de 50 ans avec des problèmes de santé sous-jacents.",
-  "source": "Al Jazeera, Hindustan Times, New York Times",
-  "liens": [
-   "https://www.theguardian.com/world/2026/dec/21/china-confirms-mers-virus-cases-one-death",
-   "https://www.nytimes.com/2026/12/21/world/asia/china-mers-disease-virus-cases.html",
-   "https://www.aljazeera.com/news/2026/12/21/china-confirms-three-mers-cases-to-who?traffic_source=rss"
-  ],
-  "une": false,
-  "importance": "haute",
-  "importance_note": 4,
-  "scenario_existe": false,
-  "scenario_url": null,
-  "scenario_statut": "veille",
-  "scenario_date": null
- },
- {
-  "id": "cyberattaque-visant-credit-mutuel-arkea-neuf-mises-en-examen",
-  "titre": "Cyberattaque au Crédit Mutuel Arkéa : neuf mises en examen, préjudice de 220 millions",
-  "titre_presse": "Cyberattaque visant Crédit Mutuel Arkéa : neuf mises en examen et le préjudice deux fois plus important qu’annoncé, à 220 millions d’euros",
-  "domaine": "Économie",
-  "domaine_slug": "economie-entreprises",
-  "date": "2026-12-21",
-  "resume": "Neuf personnes ont été mises en examen après le piratage des systèmes du Crédit Mutuel Arkéa. Le préjudice est estimé à 220 millions d'euros, soit le double de ce qui avait été annoncé.",
-  "source": "Challenges, Clubic, Le Figaro",
-  "liens": [
-   "https://www.lemonde.fr/societe/article/2026/12/21/neuf-personnes-mises-en-examen-apres-la-cyberattaque-au-credit-mutuel-arkea-pour-un-prejudice-estime-a-une-centaine-de-millions-d-euros_6823843_3224.html"
   ],
   "une": false,
   "importance": "normale",
@@ -1637,15 +2275,16 @@
  },
  {
   "id": "burundi-dismisses-rebel-claims-over-drone-attacks-in-eastern",
-  "titre": "Le Burundi rejette les accusations de rebelles concernant des attaques de drones dans l'est de la RDC",
+  "titre": "Le Burundi rejette les accusations de rebelles sur des attaques de drones en RDC",
   "titre_presse": "Burundi dismisses rebel claims over drone attacks in eastern DR Congo",
   "domaine": "International",
   "domaine_slug": "international",
   "date": "2026-12-21",
-  "resume": "Le porte-parole de l'armée burundaise a accusé des rebelles de proférer des menaces contre le Burundi. Il a rejeté leurs allégations concernant des attaques de drones dans l'est de la République démocratique du Congo.",
+  "resume": "Le porte-parole de l'armée burundaise a accusé les rebelles de proférer des menaces contre le Burundi. Ces accusations portent sur des attaques de drones dans l'est de la République démocratique du Congo.",
   "source": "BBC, The Interpreter",
   "liens": [
-   "https://www.bbc.co.uk/news/articles/ckq66r00gny6o?at_medium=RSS&at_campaign=rss"
+   "https://www.bbc.co.uk/news/articles/ckq66r00gny6o?at_medium=RSS&at_campaign=rss",
+   "https://www.lowyinstitute.org/the-interpreter/china-claims-it-can-build-100-000-attack-drones-a-year"
   ],
   "une": false,
   "importance": "normale",
@@ -1704,11 +2343,11 @@
   "domaine": "International",
   "domaine_slug": "international",
   "date": "2026-12-21",
-  "resume": "Le 20 décembre 2026, le Hezbollah a organisé une grande manifestation à Beyrouth, rassemblant environ 200 000 personnes, pour protester contre les plans du gouvernement libanais visant à désarmer le groupe.",
+  "resume": "Le 20 décembre 2026, le Hezbollah a organisé une immense manifestation à Beyrouth, rassemblant environ 200 000 personnes, pour protester contre les plans du gouvernement libanais visant à désarmer le groupe.",
   "source": "BBC, Deutsche Welle, Euronews",
   "liens": [
    "https://www.euronews.com/2026/12/20/two-killed-after-hezbollah-stages-huge-beirut-rally-over-disarmament-plans",
-   "https://www.rte.ie/news/middle-east/2026/1220/1603566-beirut-protests/",
+   "https://www.japantimes.co.jp/news/2026/12/21/world/hezbollah-rally-beirut/",
    "https://www.haaretz.com/middle-east-news/lebanonnews/2026-12-20/ty-article/hezbollah-holds-largest-rally-yet-decrying-disarming-attempts-by-lebanese-govt/000001a2-93a7-deb3-adbe-d7e7176f0000"
   ],
   "une": false,
@@ -1845,14 +2484,16 @@
  },
  {
   "id": "10-romans-qui-explorent-le-futur-a-mettre-sous-le-sapin",
-  "titre": "Une sélection de dix romans sur le futur est proposée pour Noël",
+  "titre": "Usbek & Rica sélectionne dix romans sur le futur à offrir à Noël",
   "titre_presse": "10 romans qui explorent le futur à mettre sous le sapin",
   "domaine": "Culture",
   "domaine_slug": "culture-divertissement",
   "date": "2026-12-20",
-  "resume": "La rédaction d'Usbek & Rica a concocté une sélection de dix romans à mettre au pied du sapin. Ces livres explorent des thèmes liés au futur et à l'anticipation.",
+  "resume": "La rédaction d'Usbek & Rica propose une sélection de dix romans explorant le futur, à offrir pour Noël. Cette liste permet de trouver des idées de cadeaux littéraires.",
   "source": "Challenges, Regards, Usbek & Rica",
   "liens": [
+   "https://www.challenges.fr/entreprise/commerce-et-distribution/amazon-sait-deja-ce-que-vous-allez-mettre-sous-le-sapin-dans-les-coulisses-de-son-incroyable-fabrique-de-noel_647650",
+   "https://regards.fr/deux-petits-livres-a-mettre-sous-le-sapin/?utm_source=rss&utm_medium=rss&utm_campaign=deux-petits-livres-a-mettre-sous-le-sapin",
    "https://usbeketrica.com/fr/article/10-romans-qui-explorent-le-futur-a-mettre-sous-le-sapin"
   ],
   "une": false,
@@ -1908,13 +2549,34 @@
   "scenario_date": null
  },
  {
+  "id": "who-chief-pushes-for-truce-in-congo-as-violence-hampers-ebol",
+  "titre": "Le chef de l’OMS pousse à une trêve au Congo alors que la violence entrave la réponse à Ebola",
+  "titre_presse": "WHO chief pushes for truce in Congo as violence hampers Ebola response",
+  "domaine": "International",
+  "domaine_slug": "international",
+  "date": "2026-12-20",
+  "resume": "Le 21 décembre 2026, le chef de l'OMS a appelé à une trêve en RDC, où la violence entrave la réponse à l'épidémie d'Ebola. Il s'agit de l'épidémie la plus meurtrière du pays, avec 13 000 infectés et 50 % de mortalité.",
+  "source": "Nations unies, The Globe and Mail",
+  "liens": [
+   "https://news.un.org/feed/view/en/story/2026/12/1169037",
+   "https://www.theglobeandmail.com/world/article-world-health-organization-chief-congo-ebola-outbreak/"
+  ],
+  "une": false,
+  "importance": "haute",
+  "importance_note": 4,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
   "id": "the-courage-to-speak-out-and-defend-human-rights",
-  "titre": "OpenAI publie des ressources pour les défenseurs des droits humains à l'occasion de la Journée des droits de l'homme",
+  "titre": "Journée des droits de l'homme : hommage aux défenseurs",
   "titre_presse": "The courage to speak out and defend human rights",
   "domaine": "International",
   "domaine_slug": "international",
   "date": "2026-12-20",
-  "resume": "",
+  "resume": "La Journée des droits de l'homme rend hommage aux défenseurs, comme Marcela de Jesús Natalia, qui aspire à une société juste et inclusive.",
   "source": "Nations unies, OpenAI News",
   "liens": [
    "https://openai.com/index/honoring-human-rights-defenders"
@@ -1922,26 +2584,6 @@
   "une": false,
   "importance": "normale",
   "importance_note": 1,
-  "scenario_existe": false,
-  "scenario_url": null,
-  "scenario_statut": "veille",
-  "scenario_date": null
- },
- {
-  "id": "guerre-en-ukraine-un-batiment-de-l-alliance-fran-aise-endomm",
-  "titre": "Un bâtiment de l'Alliance française endommagé par un bombardement russe en Ukraine",
-  "titre_presse": "Guerre en Ukraine : un bâtiment de l’Alliance française endommagé par un bombardement russe",
-  "domaine": "International",
-  "domaine_slug": "international",
-  "date": "2026-12-20",
-  "resume": "Un bâtiment de l'Alliance française a été endommagé par un bombardement russe en Ukraine. Des frappes russes ont aussi fait au moins quatre morts à Zaporijjia.",
-  "source": "Arrêt sur images, France 24, Libération",
-  "liens": [
-   "https://www.liberation.fr/international/europe/quatre-morts-a-zaporijia-bombardement-du-pont-de-crimee-frappe-contre-lalliance-francaise-lactu-de-la-guerre-en-ukraine-ce-dimanche-20-decembre-20261220_4LBXHJHGJ5FFNFPXVHNDWCRNQI/"
-  ],
-  "une": false,
-  "importance": "normale",
-  "importance_note": 2,
   "scenario_existe": false,
   "scenario_url": null,
   "scenario_statut": "veille",
@@ -1962,7 +2604,28 @@
   ],
   "une": false,
   "importance": "normale",
-  "importance_note": 2,
+  "importance_note": 3,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
+  "id": "guerre-en-ukraine-un-batiment-de-l-alliance-fran-aise-endomm",
+  "titre": "Un bâtiment de l'Alliance française endommagé par un bombardement russe en Ukraine",
+  "titre_presse": "Guerre en Ukraine : un bâtiment de l’Alliance française endommagé par un bombardement russe",
+  "domaine": "International",
+  "domaine_slug": "international",
+  "date": "2026-12-20",
+  "resume": "Un bâtiment de l'Alliance française a été endommagé par un bombardement russe en Ukraine. Des frappes russes ont aussi fait au moins quatre morts à Zaporijjia.",
+  "source": "Arrêt sur images, France 24, Libération",
+  "liens": [
+   "https://www.liberation.fr/international/europe/quatre-morts-a-zaporijia-bombardement-du-pont-de-crimee-frappe-contre-lalliance-francaise-lactu-de-la-guerre-en-ukraine-ce-dimanche-20-decembre-20261220_4LBXHJHGJ5FFNFPXVHNDWCRNQI/",
+   "https://www.france24.com/fr/europe/20261220-le-pont-de-crimee-de-nouveau-cible-par-une-attaque-ukrainienne-selon-moscou-guerre-ukraine-russie"
+  ],
+  "une": false,
+  "importance": "normale",
+  "importance_note": 3,
   "scenario_existe": false,
   "scenario_url": null,
   "scenario_statut": "veille",
@@ -1990,6 +2653,24 @@
   "scenario_date": null
  },
  {
+  "id": "presidentielle-2027-d-edouard-philippe-a-david-lisnard-l-errance-des-patrons-en-",
+  "titre": "Présidentielle 2027 : les patrons peinent à trouver leur champion",
+  "titre_presse": "Présidentielle 2027 : d’Edouard Philippe à David Lisnard, l’errance des patrons en quête de leur champion",
+  "domaine": "Politique",
+  "domaine_slug": "politique-institutions",
+  "date": "2026-12-21",
+  "resume": "Les patrons français sont en quête d'un candidat à la présidentielle de 2027, d'Édouard Philippe à David Lisnard. Cette errance reflète leurs difficultés à identifier un champion.",
+  "source": "",
+  "liens": [],
+  "une": false,
+  "importance": "normale",
+  "importance_note": null,
+  "scenario_existe": true,
+  "scenario_url": "archives/2026-12-21.html",
+  "scenario_statut": "publie",
+  "scenario_date": "2026-12-21"
+ },
+ {
   "id": "presidentielle-2027-autour-du-liberal-david-lisnard-la-reconstitution-des-reseau",
   "titre": "David Lisnard rassemble les réseaux Madelin pour la présidentielle 2027",
   "titre_presse": "Présidentielle 2027 : autour du libéral David Lisnard, la reconstitution des réseaux Madelin",
@@ -2008,6 +2689,28 @@
   "scenario_date": "2026-12-21"
  },
  {
+  "id": "israel-s-new-pm-vows-no-surrender-after-violent-anti-governm",
+  "titre": "Le Premier ministre israélien Eisenkot promet de ne pas céder face aux manifestations violentes",
+  "titre_presse": "Eisenkot Vows Not to ‘Surrender’ as Israeli Protests Turn Violent Again",
+  "domaine": "International",
+  "domaine_slug": "international",
+  "date": "2026-12-21",
+  "resume": "Le Premier ministre israélien Gadi Eisenkot a condamné les violences lors de manifestations antigouvernementales, qui ont fait 43 blessés parmi les policiers. Il a accusé son prédécesseur Benyamin Nétanyahou d'inciter à la violence pour des gains politiques.",
+  "source": "BBC, Channel NewsAsia, Courrier international",
+  "liens": [
+   "https://www.euronews.com/2026/12/20/at-least-29-police-officers-injured-as-israeli-anti-government-protests-turn-violent",
+   "https://www.bbc.co.uk/news/articles/cqp9d9l7lxr5o?at_medium=RSS&at_campaign=rss",
+   "https://www.euronews.com/2026/12/21/israels-newly-appointed-prime-minister-eisenkot-condemns-anti-government-demonstrations-th"
+  ],
+  "une": false,
+  "importance": "haute",
+  "importance_note": 4,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
   "id": "explosion-d-une-usine-de-munitions-en-serbie-la-russie-point",
   "titre": "Le renseignement américain soupçonne la Russie dans l'explosion d'une usine en Serbie",
   "titre_presse": "Explosion meurtrière en Serbie : le renseignement américain soupçonne une implication russe",
@@ -2020,28 +2723,6 @@
    "https://www.lemonde.fr/international/article/2026/12/19/les-renseignements-americains-attribuent-aux-services-secrets-russes-les-explosions-meurtrieres-dans-une-usine-serbe-selon-le-new-york-times_6823446_3210.html",
    "https://www.lefigaro.fr/international/les-renseignements-americains-attribuent-a-la-russie-les-explosions-dans-une-usine-d-armement-en-serbie-qui-ont-fait-16-morts-et-1700-blesses-20261219",
    "https://www.liberation.fr/international/europe/explosion-en-serbie-le-renseignement-americain-pointe-du-doigt-la-russie-selon-le-new-york-times-20261220_3BPVPGYJCFG2VJAJFHCVVKSVCM/"
-  ],
-  "une": false,
-  "importance": "haute",
-  "importance_note": 4,
-  "scenario_existe": false,
-  "scenario_url": null,
-  "scenario_statut": "veille",
-  "scenario_date": null
- },
- {
-  "id": "israel-s-new-pm-vows-no-surrender-after-violent-anti-governm",
-  "titre": "Israël : le Premier ministre Gadi Eisenkot condamne les violences lors de manifestations antigouvernementales",
-  "titre_presse": "Israël : Gadi Eisenkot condamne les manifestations antigouvernementales marquées par des violences",
-  "domaine": "International",
-  "domaine_slug": "international",
-  "date": "2026-12-21",
-  "resume": "Le Premier ministre israélien Gadi Eisenkot a condamné les violences lors de manifestations antigouvernementales. Il a appelé l'opposition à agir de manière responsable après que son prédécesseur a promis de lutter contre le gouvernement dans la rue.",
-  "source": "BBC, Channel NewsAsia, Courrier international",
-  "liens": [
-   "https://www.euronews.com/2026/12/20/at-least-29-police-officers-injured-as-israeli-anti-government-protests-turn-violent",
-   "https://www.bbc.co.uk/news/articles/cqp9d9l7lxr5o?at_medium=RSS&at_campaign=rss",
-   "https://www.euronews.com/2026/12/21/israels-newly-appointed-prime-minister-eisenkot-condemns-anti-government-demonstrations-th"
   ],
   "une": false,
   "importance": "haute",
