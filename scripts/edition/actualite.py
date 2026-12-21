@@ -1112,9 +1112,22 @@ def _mots_titre(it: dict) -> set[str]:
     return {m for m in norm(it.get("titre_fr") or it.get("titre") or "").split() if len(m) >= 4 and m not in MOTS_VIDES}
 
 
+def _url_propre(u) -> str:
+    return re.sub(r"[?#].*$", "", str(u or "")).rstrip("/")
+
+
+def _urls(it: dict) -> set[str]:
+    return {_url_propre(l.get("url")) for l in (it.get("liens") or []) if isinstance(l, dict) and l.get("url")}
+
+
+def _url_principale(it: dict) -> str | None:
+    l = (it.get("liens") or [None])[0]
+    return _url_propre(l.get("url")) if isinstance(l, dict) and l.get("url") else None
+
+
 def doublons_evidents(cible: list[dict], journal=print) -> int:
-    """Filet sans modèle (gratuit) : deux fiches dont les titres partagent au moins 5 mots porteurs et 80 % des mots du plus court
-    sont la même nouvelle (21 décembre 2026 : « Trump menace de retirer les troupes américaines de Corée du Sud » montré le 19
+    """Filet sans modèle (gratuit) : deux fiches qui citent le même article source, ou dont les titres partagent au moins 5 mots porteurs
+    et 80 % des mots du plus court, sont la même nouvelle (21 décembre 2026 : « Trump menace de retirer les troupes américaines de Corée du Sud » montré le 19
     puis de nouveau le 21 avec l'étiquette « Nouveau »). La fiche la plus reprise est gardée et absorbe l'autre."""
     fusionnees = 0
     for i, x in enumerate(cible):
@@ -1123,7 +1136,11 @@ def doublons_evidents(cible: list[dict], journal=print) -> int:
                 continue
             mx, my = _mots_titre(x), _mots_titre(y)
             commun = mx & my
-            if len(commun) >= 5 and len(commun) >= 0.8 * min(len(mx), len(my)):
+            # Le même article principal, ou deux articles en commun : la même nouvelle, quel que soit le titre. Un seul article
+            # secondaire partagé ne suffit pas (la veille rattache parfois un même article à deux sujets voisins).
+            ux, uy = _urls(x), _urls(y)
+            meme_article = len(ux & uy) >= 2 or (_url_principale(x) is not None and _url_principale(x) == _url_principale(y))
+            if meme_article or (len(commun) >= 5 and len(commun) >= 0.8 * min(len(mx), len(my))):
                 gardee, autre = sorted((x, y), key=lambda it: (len(it.get("medias") or []), it.get("recent") or ""), reverse=True)
                 absorber(gardee, autre)
                 fusionnees += 1

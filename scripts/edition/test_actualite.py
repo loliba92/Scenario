@@ -1316,3 +1316,18 @@ class DoublonsEvidentsTest(unittest.TestCase):
         self.assertEqual(a.regrouper_doublons(d, appel=lambda p: {"groupes": []}, journal=lambda *_: None), 1)
         self.assertEqual(d["jours"]["2026-12-21"][0].get("doublon_de"), "a")
         self.assertNotIn("doublon_de", d["jours"]["2026-12-19"][1])
+
+
+class DoublonsMemeArticleTest(unittest.TestCase):
+    def test_meme_article_principal_fusionne_meme_sans_titre_proche(self):
+        u = "https://www.lemonde.fr/international/article/2026/12/19/renseignement.html"
+        x = {"id": "a", "titre": "Explosion d'une usine en Serbie : Washington accuse Moscou", "liens": [{"url": u}], "medias": ["A", "B"]}
+        y = {"id": "b", "titre": "Les renseignements américains attribuent l'explosion à la Russie", "liens": [{"url": u + "?utm=x"}], "medias": ["A"]}
+        self.assertEqual(a.doublons_evidents([x, y], journal=lambda *_: None), 1)
+        self.assertEqual(y.get("doublon_de"), "a")
+
+    def test_un_seul_article_secondaire_commun_ne_suffit_pas(self):
+        e = "https://www.economist.com/finance/2026/12/01/china-stock-market"
+        x = {"id": "a", "titre": "Les dirigeants chinois ont trop confiance dans la Bourse", "liens": [{"url": "https://japantimes.co.jp/x"}, {"url": e}]}
+        y = {"id": "b", "titre": "Quel marché boursier a été le meilleur en 2026 ?", "liens": [{"url": e}, {"url": "https://ndtv.com/y"}]}
+        self.assertEqual(a.doublons_evidents([x, y], journal=lambda *_: None), 0)
