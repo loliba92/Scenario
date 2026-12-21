@@ -1,7 +1,7 @@
 {
   "version": 2,
   "meta": {
-    "md_sha256": "ee05d24af7d8532d0440d6fcedb7719146f2b69ef51c5c3bd77b7032bb4d8416"
+    "md_sha256": "0dec96a753966f869d3800fbffbf65dab70734925db4ff3b78104913d872b3b0"
   },
   "preambule": "# Sujets prioritaires — Scénario\n\nCe fichier pilote le choix des sujets. **Avant l'auto-sélection**, la routine lit ce fichier :\nelle prend le **premier sujet non coché** de la section qui correspond au **registre du jour**,\nle traite (en gardant le format et les restrictions habituelles), puis **coche la case**.\nSi la section du jour est vide ou tout est coché → elle repasse en **auto-sélection normale**.\n\n**Comment l'utiliser :**\n- L'ordre = l'ordre de priorité (le sujet le plus haut est traité en premier).\n- `- [ ]` = à traiter · `- [x]` = déjà publié (la routine coche toute seule).\n- Ajoute / réordonne / supprime des lignes quand tu veux.\n- Une ligne dans « 🔥 Priorité absolue » passe **avant tout**, quel que soit le jour.\n\n> **Règle d'or — ne jamais l'oublier.** Chaque sujet est une **problématique à issue ouverte**, avec **3 scénarios derrière** (favorable / stable / dégradé). L'accroche peut être courte et percutante pour attraper le lecteur, mais la question posée doit **toujours pouvoir se trancher en trois scénarios chiffrés** — sinon, ce n'est pas un sujet pour Scénario.\n\n**Chaque sujet est un DOSSIER** (depuis le 1er octobre 2026) : sous sa ligne, des commentaires étiquetés donnent son\n`id`, son `contexte` (ce qui se passe, à vérifier), son `rationnel` (pourquoi ce sujet, pourquoi l'issue est ouverte),\nses `mots-clés` (de quoi chercher les articles), ses scénarios en brouillon, ses pistes de sources. Quand tu retiens un\nsujet : recopie son `id` exact dans `sujet.origine_id` du brief, lance tes recherches avec ses mots-clés, et vérifie ses\nfaits (jamais recopiés sans confirmation). `python scripts/edition/sujets.py prochain` affiche le dossier du sujet du jour.\n\n---",
   "sections": [
@@ -730,6 +730,56 @@
         {
           "type": "commentaire",
           "texte": "Registre scindé le 12 août (retour utilisateur) : la géopolitique dure (conflits, diplomatie, États) et l'économie mondiale (marchés, monnaies, dette, matières premières) partageaient jusque-là le même slot du lundi, ce qui tassait deux blocs très différents dans une seule file. L'économie mondiale a sa propre section dimanche (voir plus bas) — la case libérée vient de la fusion des deux jours culture (française + internationale) en un seul, samedi. **Règle de classement pour les sujets à cheval sur les deux** (ex. guerres commerciales, tarifs douaniers) : si l'enjeu central est un rapport de force entre États (qui menace qui, qui négocie quoi) → géopolitique/lundi ; si l'enjeu central est un indicateur chiffré ou un marché (prix, taux, dette, cours) → économie/dimanche. Cas tranchés le 12 août à titre d'exemple : \"Guerre commerciale USA-Chine\" reste ici (framing État contre État, guerre froide) ; \"Droits de douane de Trump\" part en économie (contenu réel = batailles judiciaires et chiffres de recettes tarifaires, pas un rapport de force diplomatique). Les vieilles éditions déjà publiées gardent leur tag d'origine (`geopolitique`), jamais retaggées rétroactivement — voir docs/tags.md."
+        },
+        {
+          "type": "sujet",
+          "id": "geopolitique-jean-noel-barrot-entre-a-gaza-la-france-peut",
+          "titre": "Jean-Noël Barrot entre à Gaza : la France peut-elle infléchir la guerre et l'aide humanitaire ?",
+          "question": "La visite symbolique du ministre français des Affaires étrangères à Gaza peut-elle débloquer l'aide humanitaire et faire évoluer la position israélienne d'ici fin 2027 ?",
+          "tag": "Géopolitique",
+          "statut": "a_traiter",
+          "validation": "valide",
+          "contexte": "Le 21 décembre 2026, le ministre français des Affaires étrangères Jean-Noël Barrot est entré brièvement dans la bande de Gaza, une première pour un ministre français depuis le début de la guerre. Il a qualifié d'« insupportable » la poursuite des bombardements israéliens et dénoncé les entraves à l'aide humanitaire. Il a fait passer un convoi de sept camions de tentes achetées par la France.",
+          "rationnel": "La question : la visite symbolique du ministre français des Affaires étrangères à Gaza peut-elle débloquer l'aide humanitaire et faire évoluer la position israélienne d'ici fin 2027 ? L'issue est ouverte car la France tente une médiation directe, mais les bombardements israéliens et les entraves à l'aide persistent. La capacité de la France à peser sur Israël, via l'UE ou l'ONU, est incertaine. L'enjeu pour un lecteur français est le rôle diplomatique de la France au Proche-Orient et l'impact sur la sécurité régionale.",
+          "angle": null,
+          "a_verifier": "Confirmer la date exacte de la visite, le nombre de camions, la réaction israélienne, et les suites diplomatiques.",
+          "mots_cles": [
+            "Jean-Noël Barrot",
+            "Gaza",
+            "France",
+            "Israël",
+            "aide humanitaire",
+            "convoi",
+            "bombardements",
+            "diplomatie"
+          ],
+          "scenarios": {
+            "favorable": "La visite de Barrot conduit à une augmentation significative de l'aide humanitaire autorisée par Israël, avec un couloir humanitaire permanent. La France gagne en influence dans les négociations de paix.",
+            "stable": "L'aide humanitaire reste entravée malgré la visite, mais la France maintient une pression diplomatique sans changement majeur. Le conflit continue sans avancée.",
+            "degrade": "Israël durcit sa position après la visite, réduisant encore l'accès humanitaire. La France est marginalisée dans le processus diplomatique."
+          },
+          "echeance": null,
+          "sources": [
+            {
+              "titre": "Le Monde — Jean-Noël Barrot entre « symboliquement » dans la bande de Gaza, une première pour un ministre des affaires étrangères depuis le début de la guerre",
+              "url": "https://www.lemonde.fr/guerre-au-proche-orient/article/2026/12/21/gaza-jean-noel-barrot-entre-symboliquement-dans-l-enclave-une-premiere-pour-un-ministre-des-affaires-etrangeres-depuis-le-debut-de-la-guerre_6824054_6325529.html"
+            },
+            {
+              "titre": "France Info — Jean-Noël Barrot est brièvement entré dans Gaza, une première pour un ministre des Affaires étrangères depuis le début de la guerre",
+              "url": "https://www.franceinfo.fr/monde/palestine/gaza/jean-noel-barrot-est-brievement-entre-dans-gaza-une-premiere-pour-un-ministre-des-affaires-etrangeres-depuis-le-debut-de-la-guerre_8338296.html#xtor=RSS-3-[lestitres]"
+            },
+            {
+              "titre": "RFI — Territoires palestiniens: Jean-Noël Barrot entre brièvement à Gaza, une première depuis le début de la guerre",
+              "url": "https://www.rfi.fr/fr/moyen-orient/20261221-territoires-palestiniens-jean-no%C3%ABl-barrot-entre-bri%C3%A8vement-%C3%A0-gaza-une-premi%C3%A8re-depuis-le-d%C3%A9but-de-la-guerre"
+            }
+          ],
+          "origine": "veille",
+          "note": "Origine : flux RSS du 2026-12-21 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 6 média(s) : 20 Minutes, BFM TV, France Info, La Libre, Le Monde, RFI. Pays : BE, FR. Registre de veille : geopolitique. Score de priorité 61/100 (rang 49). Titre d'origine : « Jean-Noël Barrot est brièvement entré dans Gaza, une première pour un ministre des Affaires étrangères depuis le début de la guerre ». Articles de départ : https://www.lemonde.fr/guerre-au-proche-orient/article/2026/12/21/gaza-jean-noel-barrot-entre-symboliquement-dans-l-enclave-une-premiere-pour-un-ministre-des-affaires-etrangeres-depuis-le-debut-de-la-guerre_6824054_6325529.html | https://www.franceinfo.fr/monde/palestine/gaza/jean-noel-barrot-est-brievement-entre-dans-gaza-une-premiere-pour-un-ministre-des-affaires-etrangeres-depuis-le-debut-de-la-guerre_8338296.html#xtor=RSS-3-[lestitres] | https://www.rfi.fr/fr/moyen-orient/20261221-territoires-palestiniens-jean-no%C3%ABl-barrot-entre-bri%C3%A8vement-%C3%A0-gaza-une-premi%C3%A8re-depuis-le-d%C3%A9but-de-la-guerre. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+          "donnees": null,
+          "ajoute_le": "2026-12-21",
+          "publie_le": null,
+          "edition": null,
+          "enrichi_le": null
         },
         {
           "type": "sujet",
@@ -12900,6 +12950,60 @@
         {
           "type": "commentaire",
           "texte": "Faire tourner les sous-thèmes : marchés financiers, monnaies (dollar, or, bitcoin), dette et taux d'intérêt, matières premières (pétrole, énergie), entreprises et secteurs à l'échelle mondiale, inégalités, démographie économique, luxe et consommation… Nouveau registre créé le 12 août (retour utilisateur), scindé de l'ancien slot \"Géopolitique / international — lundi\" qui mélangeait géopolitique dure et économie mondiale — voir la note dans la section Géopolitique — lundi pour la règle de classement des sujets à cheval sur les deux."
+        },
+        {
+          "type": "sujet",
+          "id": "economie-altria-et-japan-tobacco-surencherissent-sur",
+          "titre": "Altria et Japan Tobacco surenchérissent sur Imperial Brands : le rachat à 38 milliards de dollars aura-t-il lieu ?",
+          "question": "L'offre révisée d'Altria et Japan Tobacco à 38 milliards de dollars pour Imperial Brands aboutira-t-elle à une acquisition d'ici fin 2027 ?",
+          "tag": "Économie & finance",
+          "statut": "a_traiter",
+          "validation": "valide",
+          "contexte": "Le 21 décembre 2026, Altria et Japan Tobacco ont soumis une quatrième offre révisée à 38,50 livres par action en cash, valorisant Imperial Brands à environ 29 milliards de livres (38 milliards de dollars). Imperial Brands, groupe FTSE 100 propriétaire de Davidoff, avait rejeté trois offres précédentes. L'offre est conditionnée à l'approbation des actionnaires et des régulateurs.",
+          "rationnel": "La question : l'offre révisée d'Altria et Japan Tobacco à 38 milliards de dollars pour Imperial Brands aboutira-t-elle à une acquisition d'ici fin 2027 ? L'issue est ouverte car le conseil d'Imperial Brands a déjà rejeté trois offres précédentes, et la nouvelle offre à 38,50 livres par action en cash n'a pas encore été acceptée. Les régulateurs (autorités de la concurrence) devront se prononcer, et les actionnaires d'Imperial Brands peuvent soit accepter, soit exiger un prix plus élevé, soit rejeter l'offre. L'enjeu pour un lecteur français est l'impact sur le marché du tabac en Europe et la stratégie des grands groupes.",
+          "angle": null,
+          "a_verifier": "Confirmer le montant exact de l'offre en dollars et livres, le nombre d'offres précédentes, la position actuelle du conseil d'Imperial Brands, et les échéances réglementaires.",
+          "mots_cles": [
+            "Altria",
+            "Japan Tobacco",
+            "Imperial Brands",
+            "offre rachat",
+            "38 milliards dollars",
+            "29 milliards livres",
+            "Davidoff",
+            "tabac"
+          ],
+          "scenarios": {
+            "favorable": "L'offre est acceptée par le conseil d'Imperial Brands et approuvée par les actionnaires et les régulateurs, permettant une finalisation de l'acquisition d'ici fin 2027. Le prix final pourrait être légèrement supérieur, autour de 39 livres par action.",
+            "stable": "L'offre est acceptée mais sous réserve de conditions réglementaires strictes (cession de certaines marques), repoussant la clôture à 2028. Le prix reste à 38,50 livres.",
+            "degrade": "Le conseil d'Imperial Brands rejette à nouveau l'offre, ou les actionnaires exigent un prix plus élevé (au-dessus de 40 livres), conduisant à l'échec des négociations. Altria et Japan Tobacco pourraient se retirer."
+          },
+          "echeance": null,
+          "sources": [
+            {
+              "titre": "The Guardian — Tobacco firm Imperial Brands receives fresh £29bn bid from US and Japanese rivals",
+              "url": "https://www.theguardian.com/business/2026/dec/21/tobacco-group-imperial-brands-bid-ftse-100-altria-japan-tobacco"
+            },
+            {
+              "titre": "Financial Times — Imperial Brands receives new £29bn takeover offer",
+              "url": "https://www.ft.com/content/b9e19205-455f-46e2-9b2f-cba288cb5e85?syn-25a6b1a6=1"
+            },
+            {
+              "titre": "Investing.com — Altria, Japan Tobacco boost Imperial Brands bid to £29.87 billion",
+              "url": "https://www.investing.com/news/stock-market-news/altria-japan-tobacco-raise-imperial-brands-bid-for-fourth-time-to-2987-billion-5097588"
+            },
+            {
+              "titre": "Channel NewsAsia (Singapour) — Altria, Japan Tobacco submit sweetened $38 billion bid for Imperial Brands",
+              "url": "https://www.channelnewsasia.com/business/altria-japan-tobacco-submit-sweetened-38-billion-bid-imperial-brands-6729216"
+            }
+          ],
+          "origine": "veille",
+          "note": "Origine : flux RSS du 2026-12-21 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 4 média(s) : Channel NewsAsia, Financial Times, Investing.com, The Guardian. Pays : GB, SG, US. Registre de veille : economie. Score de priorité 64/100 (rang 33). Titre d'origine : « Altria, Japan Tobacco submit sweetened $38 billion bid for Imperial Brands ». Articles de départ : https://www.theguardian.com/business/2026/dec/21/tobacco-group-imperial-brands-bid-ftse-100-altria-japan-tobacco | https://www.ft.com/content/b9e19205-455f-46e2-9b2f-cba288cb5e85?syn-25a6b1a6=1 | https://www.investing.com/news/stock-market-news/altria-japan-tobacco-raise-imperial-brands-bid-for-fourth-time-to-2987-billion-5097588 | https://www.channelnewsasia.com/business/altria-japan-tobacco-submit-sweetened-38-billion-bid-imperial-brands-6729216. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+          "donnees": null,
+          "ajoute_le": "2026-12-21",
+          "publie_le": null,
+          "edition": null,
+          "enrichi_le": null
         },
         {
           "type": "sujet",
