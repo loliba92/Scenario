@@ -2166,12 +2166,24 @@ def carte_fil(it: dict, aujourdhui: dt.date, grande: bool = False) -> str:
     return (f'<article class="fl{" fl-grande" if grande else ""}" id="n-{e(it["id"])}" data-date="{e(date_de(it))}"{theme}>'
             + (f'<a class="fl-a" href="{e(l["url"])}" aria-label="{e(titre)}, l’édition de Scénario">' if l.get("interne") else
                f'<a class="fl-a" href="{e(l["url"])}" target="_blank" rel="noopener noreferrer" aria-label="{e(titre)}, sur {e(l.get("source") or "le site du média")} (nouvel onglet)">')
-            + photo(it, verdict(it, aujourdhui), alt=titre)
+            + repere_fil(photo(it, verdict(it, aujourdhui), alt=titre), it)
             + f'<div class="fl-txt"><h3 class="fl-t">{typo(guillemets(titre))}</h3>'
             f'<p class="fl-src"><b>{e(l.get("source") or "")}</b>'
             + (f'<span class="fl-plus"> et {autres}\u00a0autre{"s" if autres > 1 else ""}</span>' if autres else "")
             + (f' · <time datetime="{e(quand)}">{e(anciennete(it, aujourdhui))}</time>' if quand else "")
             + '</p></div></a></article>')
+
+
+def repere_fil(fig: str, it: dict) -> str:
+    """Importance (barres) et sens « risk on / risk off » posés en bas de la photo : aucune hauteur ajoutée à la carte."""
+    n = niveau_importance(it)
+    barres = "".join(f'<rect x="{1 + 4 * i}" y="{9 - 3 * i}" width="2.6" height="{3 + 3 * i}" rx=".6"{"" if i < n else " class=\"vide\""}/>'
+                     for i in range(3))
+    sens = (it.get("climat") or {}).get("sens") if it.get("domaine") not in climat.SANS_BANDE else None
+    rk = f'<span class="fl-rk rk-{sens}">risk {sens}</span>' if sens in ("on", "off") else ""
+    tags = (f'<span class="fl-rep imp-{n}" title="Importance : {NIVEAUX[n].lower()}"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false">{barres}</svg>'
+            f'<span class="visually-hidden">Importance : {NIVEAUX[n].lower()}{", " if rk else ""}</span>{rk}</span>')
+    return fig[:-len("</figure>")] + tags + "</figure>" if fig.endswith("</figure>") else fig + tags
 
 
 def entete_jour(jour: str, histo: dict) -> str:
@@ -2197,6 +2209,7 @@ def rendre_fil(donnees: dict, histo_climat: dict | None = None) -> str:
          f'{e(f"{int(sources.get("articles_lus") or 0):,}".replace(",", "\u00a0"))}\u00a0articles lus</p>',
          "<h1>L'actualité</h1>",
          '<p class="actu-sous">Touchez une actualité pour lire l’article.</p>',
+         BOUTON_REMBOBINE,
          "</div></section>",
          '<div class="wrap fil-z"><p class="fil-theme" id="fil-theme" hidden>Thème : <strong></strong> <a href="actualite.html">Tout afficher</a></p>']
     for jour in sorted(par_jour, reverse=True):
@@ -2205,9 +2218,35 @@ def rendre_fil(donnees: dict, histo_climat: dict | None = None) -> str:
             h.append(f'<section class="fl-j" data-jour="{e(jour)}">' + entete_jour(jour, histo) + "".join(cartes) + "</section>")
     h.append('<p class="fil-fin" id="fil-fin" hidden>Vous êtes à jour. <a href="archives.html">Lire les scénarios</a></p>'
              '<div id="fil-suite" aria-hidden="true"></div></div></main>')
+    h.append(source_rembobine(donnees))
+    h.append(climat_pour_lecteur())
     h.append(JS_FIL)
+    h.append(JS_LECTEUR)
     h.append(JS_CADRAGE)
-    return "\n".join(h)
+    return "\n".join(x for x in h if x)
+
+
+REMBOBINE_PAR_JOUR = 20        # comme MAX_JOUR du lecteur
+BOUTON_REMBOBINE = ('<p class="lect-zone"><button type="button" class="lect-ouvrir" id="lect-ouvrir" aria-haspopup="dialog" hidden>'
+                    '<svg class="lect-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11 6v12L2.5 12zM21.5 6v12L13 12z"/></svg>On rembobine</button>'
+                    '<span class="lect-aide" id="lect-aide" hidden>Les temps forts de la semaine, une carte à la fois.</span></p>')
+
+
+def source_rembobine(donnees: dict) -> str:
+    """Cartes complètes (avec résumé) que lit « On rembobine », rangées dans un <template> : invisibles sur la page,
+    sans ancre (les liens #n-… arrivent sur le fil), le lecteur les clone à l'ouverture."""
+    aujourdhui = date_iso(donnees["genere_le"])
+    passage_de = {it["id"]: j for j, items in donnees["jours"].items() for it in items}
+    rangs = _rangs_suite(donnees)
+    par_jour, retenues = {}, []
+    for it in la_semaine(donnees):                      # déjà classées par importance : le lecteur n'en lit pas plus de 20 par jour
+        j = date_de(it)
+        if it.get("en_clair") and par_jour.get(j, 0) < REMBOBINE_PAR_JOUR:
+            par_jour[j] = par_jour.get(j, 0) + 1
+            retenues.append(it)
+    cartes = "".join(carte(it, aujourdhui, jour=JOUR_LISTE, passage=passage_de.get(it["id"], ""), dernier=donnees["genere_le"],
+                           ancre=False, suite=jour_de_suite(it, rangs)) for it in retenues)
+    return f'<template id="liste-semaine">{cartes}</template>' if cartes else ""
 
 
 JS_FIL = """<script>
@@ -2261,6 +2300,13 @@ CSS_FIL = """
   .fl .nw-repli .dm-ic{ width:34px; height:34px; }
   .fl .nw-fig img + figcaption, .fl .nw-fig:has(img) .nw-repli{ display:none; }
   .fl-txt{ grid-area:txt; min-width:0; }
+  .fl-rep{ position:absolute; left:6px; bottom:6px; z-index:1; display:inline-flex; align-items:center; gap:4px; padding:2px 5px; border-radius:5px;
+    background:rgba(10,9,7,.72); color:#e9e4d8; font-family:"JetBrains Mono",monospace; font-size:.52rem; letter-spacing:.04em; text-transform:uppercase; line-height:1.3; }
+  .fl-rep .visually-hidden{ position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+  .fl-rep svg{ width:10px; height:10px; fill:currentColor; flex:none; } .fl-rep svg .vide{ opacity:.3; }
+  .fl-rep.imp-3 svg{ color:var(--gold); }
+  .fl-rk.rk-on{ color:var(--gold); }
+  .fl-grande .fl-rep{ left:10px; bottom:10px; font-size:.6rem; padding:3px 7px; } .fl-grande .fl-rep svg{ width:12px; height:12px; }
   .fl-t{ margin:0 0 8px; font-family:"Fraunces",Georgia,serif; font-weight:600; font-size:1.08rem; line-height:1.3; color:var(--paper); }
   .fl-src{ margin:0; font-size:.82rem; color:var(--paper-dim); }
   .fl-src b{ color:var(--paper); font-weight:600; }
@@ -2404,6 +2450,7 @@ JS_LECTEUR = """<script>
   // Mode lecture : les actualités importantes des 7 jours, une par une, dans l'ordre de la liste (déjà classée par importance).
   var ouvrir = document.getElementById('lect-ouvrir'), aide = document.getElementById('lect-aide'), liste = document.getElementById('liste-semaine');
   if (!ouvrir || !liste) return;
+  if (liste.content) liste = liste.content;          // page « fil » : les cartes du lecteur sont rangées dans un <template>
   var MAX = 120, MIN_JOUR = 10, MAX_JOUR = 20, sens = 0, cartes = [], i = 0, couche = null, avant = null, x0 = null, y0 = null;
   // Dégressif : tout le jour même, puis un seuil d'importance (indice de 0 à 100 : note du modèle × médias) qui monte avec
   // l'ancienneté. Chaque jour garde au moins MIN_JOUR cartes (les plus importantes), même sous le seuil.
