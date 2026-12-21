@@ -55,10 +55,12 @@ ALIAS_MEDIA = {"BBC News": "BBC", "BBC World": "BBC", "The Conversation France":
                "The Conversation Europe": "The Conversation"}
 AGREGATEURS = {"Google News"}  # lus pour repérer des sujets, mais jamais comptés comme média
 
-# Promotions, quiz, jeux concours, horoscopes : jamais un sujet.
+# Promotions, quiz, jeux concours, horoscopes, programmes TV (« sur quelle chaîne », 21 décembre 2026) : jamais un sujet.
 BRUIT = re.compile(r"(?i)cyber monday|black friday|bon plan|french days|soldes|code promo|prix (dingues|cassés)|"
                    r"jusqu.à -\s?\d+ ?%|meilleures offres|\bquiz\b|horoscope|jeu concours|à gagner|"
-                   r"newsletter|podcast :|\bread .{3,60} with\b|giveaway|deal(s)? of the|appel aux dons|revue de presse du ")
+                   r"newsletter|podcast :|\bread .{3,60} with\b|giveaway|deal(s)? of the|appel aux dons|revue de presse du |"
+                   r"programme (tv|télé)|sur quelle chaîne|à quelle heure et sur quelle|où regarder|résumé et diffusions|"
+                   r"diffusions? (tv|télé|en direct)|en direct et en streaming")
 
 # Thèmes surveillés pour la variété : un même thème revient vite (IA : 11 éditions sur 79).
 THEMES = {
