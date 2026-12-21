@@ -332,7 +332,7 @@
    "variation": 5
   },
   "2026-12-19": {
-   "score": 27,
+   "score": 25,
    "etiquette": "Prudence",
    "nb": 90,
    "cote": "off",
@@ -359,10 +359,10 @@
      "part": 3
     }
    ],
-   "variation": -7
+   "variation": -9
   },
   "2026-12-20": {
-   "score": 28,
+   "score": 25,
    "etiquette": "Prudence",
    "nb": 95,
    "cote": "off",
@@ -382,21 +382,28 @@
      "part": 4
     },
     {
-     "id": "explosion-d-une-usine-de-munitions-en-serbie-la-russie-point",
-     "titre": "Les renseignements américains attribuent à la Russie l'explosion d'une usine en Serbie",
+     "id": "les-images-des-tensions-lors-d-une-manifestation-pro-netanya",
+     "titre": "Israël : violents heurts lors d’une manifestation pro-Netanyahou à Tel-Aviv",
      "sens": "off",
      "facteur": "avis du modèle",
-     "part": 3
+     "part": 4
     }
    ],
-   "variation": 1
+   "variation": 0
   },
   "2026-12-21": {
-   "score": 15,
+   "score": 14,
    "etiquette": "Prudence",
-   "nb": 96,
+   "nb": 91,
    "cote": "off",
    "facteurs": [
+    {
+     "id": "le-pont-de-crimee-de-nouveau-attaque-par-l-ukraine-appels-a-",
+     "titre": "L'Ukraine frappe de nouveau le pont de Crimée, le trafic ferroviaire interrompu",
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "part": 5
+    },
     {
      "id": "l-administration-trump-approuve-la-vente-d-armes-a-israel-po",
      "titre": "L'administration Trump approuve la vente d'armes à Israël pour près de 7 milliards de dollars",
@@ -405,21 +412,14 @@
      "part": 5
     },
     {
-     "id": "explosion-d-une-usine-de-munitions-en-serbie-la-russie-point",
-     "titre": "Les renseignements américains attribuent à la Russie l'explosion d'une usine en Serbie",
+     "id": "les-images-des-tensions-lors-d-une-manifestation-pro-netanya",
+     "titre": "Israël : violents heurts lors d’une manifestation pro-Netanyahou à Tel-Aviv",
      "sens": "off",
      "facteur": "avis du modèle",
-     "part": 3
-    },
-    {
-     "id": "one-killed-after-hezbollah-stages-largest-anti-government-ra",
-     "titre": "Hezbollah : un mort lors d'une grande manifestation anti-gouvernementale à Beyrouth",
-     "sens": "off",
-     "facteur": "avis du modèle",
-     "part": 3
+     "part": 4
     }
    ],
-   "variation": -13
+   "variation": -11
   }
  }
 }

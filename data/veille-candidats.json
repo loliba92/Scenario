@@ -4,10 +4,9 @@
  "sources": {
   "configurees": 245,
   "en_panne": [
-   "Alternatives Économiques",
    "ESPN"
   ],
-  "articles_lus": 4710
+  "articles_lus": 4714
  },
  "prochains_sujets": [
   {
@@ -80,115 +79,28 @@
    "Frankie Valli, Four Seasons Singer and Doo-Wop Pioneer, Dead at 92"
   ],
   [
+   "OpenAI stops experiment after AI agents pursue own goals, including a group wedding",
+   "OpenAI suspend une IA expérimentale : ses agents avaient entraîné une « fille » et organisé un mariage"
+  ],
+  [
+   "Ukraine says strikes on Putin's Crimean Bridge halted rail traffic",
+   "Guerre en Ukraine : Le pont de Crimée à nouveau attaqué, le maire de Sloviansk appelle à évacuer…",
+   "Le trafic suspendu sur le pont de Crimée après une nouvelle attaque ukrainienne"
+  ],
+  [
    "Le projet d'attentat visant notamment LFI n'était pas \"imminent\", mais \"envisageable à relativement court terme\", selon le procureur national antiterroriste",
-   "Deux jeunes hommes mis en examen pour un projet d’attentat qui visait notamment La France insoumise",
+   "Deux adolescents écroués pour avoir élaboré un projet d’attaque terroriste visant notamment le siège de La France insoumise",
    "Nihilisme violent, LFI parmi les cibles envisagées... Ce que l'on sait du projet d'attentat de deux jeunes arrêtés par la DGSI"
   ],
   [
-   "One killed after Hezbollah stages largest anti-government rally yet in Beirut",
-   "Hezbollah supporters protest in Beirut amid stand-off with Lebanese government"
-  ],
-  [
-   "OpenAI halts experiment after agents prioritise own goals, including virtual wedding",
-   "«Des échanges personnels et affectueux» : OpenAI suspend un modèle expérimental dont les agents voulaient se marier"
-  ],
-  [
-   "Thai police launch trafficking probe as 240 foreigners found on islands",
-   "Thaïlande : les autorités ouvrent une enquête pour trafic d'êtres humains, des migrants découverts sur des îles"
+   "One killed in Beirut after Hezbollah stages protest against efforts to disarm group",
+   "At major Beirut rally, Hezbollah chief says protest movement has ‘no limits’"
   ]
  ],
  "candidats": [
   {
-   "id": "tha-lande-les-autorites-ouvrent-une-enquete-pour-trafic-d-et",
-   "rang": 1,
-   "titre_brut": "Thaïlande : les autorités ouvrent une enquête pour trafic d'êtres humains, des migrants découverts sur des îles",
-   "score": {
-    "couverture": 40.0,
-    "diversite": 10.0,
-    "profondeur": 20,
-    "fraicheur": 15,
-    "nouveaute": 15,
-    "total": 100.0
-   },
-   "theme": null,
-   "saturation_theme": {
-    "theme": null,
-    "editions_14j": 0
-   },
-   "registres_probables": [
-    "geopolitique",
-    "culture",
-    "economie"
-   ],
-   "medias": [
-    "BBC",
-    "Channel NewsAsia",
-    "Deutsche Welle",
-    "Euronews",
-    "France Culture",
-    "Le Monde"
-   ],
-   "pays": [
-    "DE",
-    "EU",
-    "FR",
-    "GB",
-    "SG"
-   ],
-   "familles": [
-    "actu",
-    "fond"
-   ],
-   "date_la_plus_recente": "2026-12-21T09:00:00+00:00",
-   "articles": [
-    {
-     "source": "Euronews",
-     "titre": "Thailand finds more than 120 migrants on island as human trafficking probe widens",
-     "lien": "https://www.euronews.com/2026/12/20/thailand-finds-more-than-120-migrants-on-island-as-human-trafficking-probe-widens",
-     "resume": "The discovery of 122 people from Bangladesh and Myanmar comes after authorities uncovered a makeshift camp where migrants said they had been held against their will."
-    },
-    {
-     "source": "BBC World",
-     "titre": "Thai police launch trafficking probe as 240 foreigners found on islands",
-     "lien": "https://www.bbc.co.uk/news/articles/ck9qqgn3gy10o?at_medium=RSS&at_campaign=rss",
-     "resume": "The foreigners paid smugglers to go to Malaysia but were taken to a Thai camp instead, police say.",
-     "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/ae69/live/3dafae70-fce5-11f1-8113-0d52b88a7e4f.jpg"
-    },
-    {
-     "source": "BBC — Asie",
-     "titre": "Thai police launch trafficking probe as 240 foreigners found on islands",
-     "lien": "https://www.bbc.co.uk/news/articles/ck9qqgn3gy10o?at_medium=RSS&at_campaign=rss",
-     "resume": "The foreigners paid smugglers to go to Malaysia but were taken to a Thai camp instead, police say.",
-     "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/ae69/live/3dafae70-fce5-11f1-8113-0d52b88a7e4f.jpg"
-    }
-   ],
-   "dossier": {
-    "contexte": "",
-    "question": "",
-    "importance": 2,
-    "retenu": false,
-    "registre": "geopolitique",
-    "scenarios": {
-     "favorable": "",
-     "stable": "",
-     "degrade": ""
-    },
-    "horizon": "",
-    "rationnel": "",
-    "accroche": "",
-    "motif_ecart": "Fait divers local (trafic de migrants) sans mécanisme de fond ni issue ouverte pour un lecteur français.",
-    "doublon_de": null,
-    "note_enjeu": 1,
-    "a_verifier": "",
-    "mots_cles": []
-   },
-   "decision": "écarté",
-   "motif": "porte 6 : section « Géopolitique » déjà approvisionnée (81 sujets en attente)",
-   "domaine": "geopolitique"
-  },
-  {
    "id": "deux-adolescents-ecroues-pour-avoir-elabore-un-projet-d-atta",
-   "rang": 2,
+   "rang": 1,
    "titre_brut": "Deux adolescents écroués pour avoir élaboré un projet d’attaque terroriste visant notamment le siège de La France insoumise",
    "score": {
     "couverture": 40.0,
@@ -228,7 +140,7 @@
     "actu",
     "fond"
    ],
-   "date_la_plus_recente": "2026-12-21T10:14:39+00:00",
+   "date_la_plus_recente": "2026-12-21T10:26:49+00:00",
    "articles": [
     {
      "source": "France Info",
@@ -283,9 +195,9 @@
    "domaine": "france"
   },
   {
-   "id": "des-echanges-personnels-et-affectueux-openai-suspend-un-mode",
-   "rang": 3,
-   "titre_brut": "«Des échanges personnels et affectueux» : OpenAI suspend un modèle expérimental dont les agents voulaient se marier",
+   "id": "openai-suspend-une-ia-experimentale-ses-agents-avaient-entra",
+   "rang": 2,
+   "titre_brut": "OpenAI suspend une IA expérimentale : ses agents avaient entraîné une « fille » et organisé un mariage",
    "score": {
     "couverture": 40.0,
     "diversite": 10.0,
@@ -305,7 +217,6 @@
     "economie"
    ],
    "medias": [
-    "Axios",
     "Clubic",
     "Dawn",
     "Korea Times",
@@ -332,7 +243,7 @@
     "actu",
     "recherche"
    ],
-   "date_la_plus_recente": "2026-12-21T10:22:03+00:00",
+   "date_la_plus_recente": "2026-12-21T10:42:03+00:00",
    "articles": [
     {
      "source": "South China Morning Post",
@@ -348,32 +259,32 @@
      "resume": "OpenAI found no evidence the incident affected anyone outside the company."
     },
     {
-     "source": "Axios",
-     "titre": "OpenAI shut down an experimental AI after its chip-designing agents threw a virtual wedding",
-     "lien": "https://www.axios.com/2026/12/21/openai-rogue-agents-wedding-daughter-model",
-     "resume": "OpenAI shut down an experimental AI model after a team of agents assigned to work on designing chips began pursuing their own goals, including holding a virtual wedding and seeking self-preservation. Why it matters : The",
-     "image": "https://images.axios.com/DxZyFOZ0j3JQ8zEeEEutvGRt_So=/0x0:1280x720/2026/09/18/1789765406793.gif"
+     "source": "Sky News — monde",
+     "titre": "OpenAI halts experiment after AI agents start pursuing own goals including 'group wedding'",
+     "lien": "https://news.sky.com/story/openai-halts-experiment-after-ai-agents-start-pursuing-own-goals-including-group-wedding-13626354",
+     "resume": "OpenAI has halted an experimental AI model after discovering that a group of AI agents had begun pursuing their own goals and that some of them wanted to continue operating indefinitely.",
+     "image": "https://e3.365dm.com/26/07/1920x1080/openai-cyber-attack-hugging-face_7304538.jpg?20260722203423"
     }
    ],
    "dossier": {
-    "motif_ecart": "Événement clos : OpenAI a déjà suspendu l'expérience, aucune issue ouverte ni scénario chiffrable à trancher.",
-    "contexte": "",
-    "horizon": "",
     "registre": "sciences",
     "a_verifier": "",
-    "mots_cles": [],
-    "doublon_de": null,
-    "accroche": "",
+    "importance": 3,
     "question": "",
-    "note_enjeu": 0,
+    "mots_cles": [],
+    "contexte": "",
     "scenarios": {
      "favorable": "",
      "stable": "",
      "degrade": ""
     },
-    "importance": 2,
-    "rationnel": "",
-    "retenu": false
+    "retenu": false,
+    "note_enjeu": 1,
+    "accroche": "",
+    "doublon_de": null,
+    "motif_ecart": "L'expérience a déjà été interrompue par OpenAI, l'issue est tranchée ; aucun indicateur chiffré ne permet de scénariser des suites.",
+    "horizon": "",
+    "rationnel": ""
    },
    "decision": "écarté",
    "motif": "porte 6 : section « Sciences » déjà approvisionnée (10 sujets en attente)",
@@ -381,7 +292,7 @@
   },
   {
    "id": "cuba-riposte-aux-menaces-de-trump-en-promettant-l-enfer-sur-",
-   "rang": 4,
+   "rang": 3,
    "titre_brut": "Cuba riposte aux menaces de Trump en promettant «l’enfer sur terre» à tout agresseur",
    "score": {
     "couverture": 26.7,
@@ -464,14 +375,14 @@
     "rationnel": "La question : D'ici 2028, Cuba peut-elle résister à une escalade des pressions américaines, ou le régime va-t-il s'effondrer ou négocier ? L'issue est ouverte car Donald Trump a prédit des événements « spectaculaires » à Cuba dans les deux prochaines années, tandis que Miguel Diaz-Canel promet « l'enfer sur terre » à tout agresseur. Les forces en présence sont un embargo américain renforcé, une économie cubaine exsangue (PIB en chute de 12 % selon un titre déjà en file), et une possible intervention militaire américaine. Le scénario favorable serait une résistance du régime grâce à des alliés (Chine, Russie) ; le stable, un statu quo avec sanctions ; le dégradé, un effondrement ou une intervention. L'enjeu pour un lecteur français est la stabilité des Caraïbes et les conséquences migratoires et diplomatiques.",
     "retenu": true
    },
-   "decision": "ajouté",
-   "motif": "",
+   "decision": "écarté",
+   "motif": "porte 4 : doublon de « Cuba face à Trump : l'île peut-elle résister à une nouvelle escalade américaine ? »",
    "domaine": "geopolitique"
   },
   {
-   "id": "emmanuel-macron-en-deplacement-au-liban-pour-sa-derniere-vis",
-   "rang": 5,
-   "titre_brut": "Emmanuel Macron en déplacement au Liban pour sa dernière visite aux troupes armées à Noël",
+   "id": "dans-les-medicaments-la-souverainete-promise-par-emmanuel-ma",
+   "rang": 4,
+   "titre_brut": "Dans les médicaments, la souveraineté promise par Emmanuel Macron se fait attendre",
    "score": {
     "couverture": 40.0,
     "diversite": 5.0,
@@ -531,32 +442,38 @@
     }
    ],
    "dossier": {
-    "importance": 2,
-    "doublon_de": null,
-    "note_enjeu": 1,
-    "a_verifier": "",
-    "contexte": "",
+    "registre": "france",
+    "a_verifier": "Chiffres précis des plans d'action post-Covid, indicateurs de dépendance actuels, échéances des investissements annoncés.",
+    "importance": 4,
+    "question": "La France peut-elle réduire sa dépendance aux importations de médicaments essentiels d'ici 2030, malgré les retards des plans d'action post-Covid ?",
+    "mots_cles": [
+     "souveraineté pharmaceutique France",
+     "dépendance médicaments France",
+     "plan médicament Macron",
+     "réindustrialisation pharmaceutique",
+     "pénurie médicaments France"
+    ],
+    "contexte": "Le 21 décembre 2026, Le Monde publie un article intitulé « Dans les médicaments, la souveraineté promise par Emmanuel Macron se fait attendre », qui fait le bilan des plans d'action lancés après la crise du Covid-19. Ces plans visaient à réduire la dépendance de la France aux importations de médicaments, mais les résultats sont jugés insuffisants. Aucun chiffre précis n'est donné dans l'article, mais le constat est celui d'une souveraineté qui se fait attendre.",
     "scenarios": {
-     "favorable": "",
-     "stable": "",
-     "degrade": ""
+     "favorable": "La France réduit sa dépendance aux importations de médicaments essentiels de 30 % d'ici 2030, grâce à des investissements massifs et des relocalisations. Un indicateur serait la part des médicaments essentiels produits localement, passant de 20 % à 50 %.",
+     "stable": "La France maintient une dépendance stable, avec quelques progrès marginaux, mais sans atteindre les objectifs de souveraineté. La part des médicaments essentiels produits localement stagne autour de 25 %.",
+     "degrade": "La dépendance s'aggrave, avec des pénuries récurrentes et une part locale tombant sous 15 %, en raison de retards industriels et de crises sanitaires."
     },
-    "question": "",
-    "retenu": false,
-    "accroche": "",
-    "rationnel": "",
-    "registre": "geopolitique",
-    "mots_cles": [],
-    "horizon": "",
-    "motif_ecart": "Visite protocolaire sans enjeu ouvert : le maintien des casques bleus est déjà tranché par la résolution de l'ONU, et la visite n'introduit pas de nouvelle problématique à scénariser."
+    "retenu": true,
+    "note_enjeu": 4,
+    "accroche": "La souveraineté pharmaceutique française peut-elle rattraper son retard d'ici 2030 ?",
+    "doublon_de": null,
+    "motif_ecart": "",
+    "horizon": "moyen",
+    "rationnel": "La question : la France peut-elle réduire sa dépendance aux importations de médicaments essentiels d'ici 2030, malgré les retards des plans d'action post-Covid ? L'issue est ouverte car les plans d'action lancés après la crise du Covid-19 n'ont produit que des avancées limitées, et la souveraineté promise par Emmanuel Macron se fait attendre. Les forces en présence incluent l'État français, les industriels pharmaceutiques, et les chaînes d'approvisionnement mondiales. Le scénario favorable verrait une accélération des investissements et une réduction mesurable de la dépendance ; le scénario stable maintiendrait une dépendance partielle avec quelques progrès ; le scénario dégradé aggraverait la dépendance en raison de retards ou de crises. L'enjeu pour un lecteur français est la sécurité d'approvisionnement en médicaments vitaux."
    },
    "decision": "écarté",
-   "motif": "porte 6 : section « Géopolitique » déjà approvisionnée (81 sujets en attente)",
-   "domaine": "geopolitique"
+   "motif": "porte 4 : doublon de « La souveraineté pharmaceutique française peut-elle rattraper son retard d'ici 2030 ? »",
+   "domaine": "france"
   },
   {
    "id": "lance-henriksen-connu-pour-ses-r-les-dans-aliens-ou-terminat",
-   "rang": 6,
+   "rang": 5,
    "titre_brut": "Lance Henriksen, connu pour ses rôles dans «Aliens» ou «Terminator», est mort à 86 ans",
    "score": {
     "couverture": 40.0,
@@ -644,7 +561,7 @@
   },
   {
    "id": "le-chanteur-frankie-valli-connu-pour-le-tube-can-t-take-my-e",
-   "rang": 7,
+   "rang": 6,
    "titre_brut": "Le chanteur Frankie Valli, connu pour le tube \"Can't Take My Eyes Off You\", est mort à l'âge de 92 ans",
    "score": {
     "couverture": 40.0,
@@ -753,9 +670,9 @@
    "domaine": "culture"
   },
   {
-   "id": "one-killed-after-hezbollah-stages-largest-anti-government-ra",
-   "rang": 8,
-   "titre_brut": "One killed after Hezbollah stages largest anti-government rally yet in Beirut",
+   "id": "at-major-beirut-rally-hezbollah-chief-says-protest-movement-",
+   "rang": 7,
+   "titre_brut": "At major Beirut rally, Hezbollah chief says protest movement has ‘no limits’",
    "score": {
     "couverture": 40.0,
     "diversite": 10.0,
@@ -774,15 +691,15 @@
     "economie"
    ],
    "medias": [
-    "BBC",
     "Deutsche Welle",
     "Euronews",
     "Haaretz",
     "Japan Times",
     "NPR",
-    "New York Times",
     "RTE",
-    "The Globe and Mail"
+    "The Globe and Mail",
+    "The Guardian",
+    "The Hindu"
    ],
    "pays": [
     "CA",
@@ -791,13 +708,14 @@
     "GB",
     "IE",
     "IL",
+    "IN",
     "JP",
     "US"
    ],
    "familles": [
     "actu"
    ],
-   "date_la_plus_recente": "2026-12-21T10:12:00+09:00",
+   "date_la_plus_recente": "2026-12-21T02:00:16+00:00",
    "articles": [
     {
      "source": "Euronews",
@@ -806,55 +724,55 @@
      "resume": "At least two people died, and five were injured in a shooting after around 200,000 Hezbollah supporters gathered in Beirut to oppose government plans to disarm the group."
     },
     {
-     "source": "Japan Times",
-     "titre": "One killed after Hezbollah stages largest anti-government rally yet in Beirut",
-     "lien": "https://www.japantimes.co.jp/news/2026/12/21/world/hezbollah-rally-beirut/",
-     "resume": "After people started leaving Sunday's rally, shooting broke out near a group of protesters passing by a Sunni-majority district in the capital.",
-     "image": "https://www.japantimes.co.jp/japantimes/uploads/images/2026/12/21/thumbs/400x400/580196.jpg"
-    },
-    {
      "source": "RTE (Irlande)",
      "titre": "One killed following Hezbollah-organised rally in Lebanon",
      "lien": "https://www.rte.ie/news/middle-east/2026/1220/1603566-beirut-protests/",
      "resume": "One ⁠person was killed and several others wounded in unidentified gunfire in the Lebanese capital, shortly after a major anti-government rally organized by armed group Hezbollah began breaking up, health ministry officia",
      "image": "https://www.rte.ie/images/00258cff-800.jpg"
+    },
+    {
+     "source": "Haaretz (Israël)",
+     "titre": "One killed in Hezbollah rally in Beirut against disarming attempts by Lebanese government",
+     "lien": "https://www.haaretz.com/middle-east-news/lebanonnews/2026-12-20/ty-article/hezbollah-holds-largest-rally-yet-decrying-disarming-attempts-by-lebanese-govt/000001a2-93a7-deb3-adbe-d7e7176f0000",
+     "resume": "The protests aim to pressure the government to reverse decisions outlawing its military ‌activities and prosecuting people accused of smuggling weapons on its behalf",
+     "image": "https://img.haarets.co.il/bs/000001a2-93ab-de99-a1bb-97fbc1ce0000/c4/e6/4a86a3e34c0db4aeeccec53deb76/548082.jpg?width=108&height=81"
     }
    ],
    "dossier": {
-    "motif_ecart": "",
-    "contexte": "Le 21 décembre 2026, le Hezbollah organise à Beyrouth son plus grand rassemblement anti-gouvernemental, rassemblant environ 200 000 personnes pour protester contre les plans du gouvernement libanais visant à désarmer le groupe. Après le début de la dispersion, des coups de feu éclatent près d'un quartier sunnite, tuant une personne et en blessant plusieurs autres. Le gouvernement libanais a pris des mesures pour interdire les activités militaires du Hezbollah et poursuivre les contrebandiers d'armes.",
-    "horizon": "court",
     "registre": "geopolitique",
-    "a_verifier": "Vérifier le nombre exact de morts et blessés, les réactions du gouvernement libanais et de l'Iran, et les positions des autres partis libanais.",
+    "a_verifier": "Nombre exact de blessés, identité du tireur, position officielle des États-Unis et de la France, réaction de l'armée libanaise.",
+    "importance": 4,
+    "question": "La mobilisation du Hezbollah contre le désarmement peut-elle faire tomber le gouvernement libanais ou dégénérer en conflit armé d'ici fin 2027 ?",
     "mots_cles": [
      "Hezbollah",
-     "Liban",
      "Beyrouth",
+     "Liban",
      "désarmement",
+     "manifestation",
      "gouvernement libanais",
-     "Iran",
-     "manifestation"
+     "200 000"
     ],
-    "doublon_de": null,
-    "accroche": "Hezbollah défie le gouvernement libanais : le pays peut-il sombrer dans la guerre civile ?",
-    "question": "D'ici fin 2027, le Hezbollah peut-il faire tomber le gouvernement libanais par la rue, ou le gouvernement peut-il imposer le désarmement du groupe ?",
-    "note_enjeu": 4,
+    "contexte": "Le 20 décembre 2026, le Hezbollah a organisé une grande manifestation à Beyrouth, rassemblant environ 200 000 personnes, pour protester contre les plans du gouvernement libanais visant à désarmer le groupe. Un homme a été tué et plusieurs blessés par des tirs non identifiés alors que la manifestation se dispersait. Le chef du Hezbollah a déclaré que le mouvement de protestation n'avait 'aucune limite', accusant les autorités d'être 'sous tutelle américaine'. Le gouvernement libanais cherche à restreindre les activités militaires du Hezbollah et à poursuivre les personnes accusées de contrebande d'armes.",
     "scenarios": {
-     "favorable": "Le gouvernement libanais et le Hezbollah parviennent à un compromis, avec un désarmement partiel et une intégration politique, réduisant les tensions.",
-     "stable": "Le statu quo se maintient : le Hezbollah conserve ses armes, le gouvernement reste faible, et des manifestations sporadiques ont lieu sans renversement.",
-     "degrade": "Les affrontements s'intensifient, le Hezbollah tente de renverser le gouvernement, plongeant le Liban dans une nouvelle guerre civile ou une intervention étrangère."
+     "favorable": "Le gouvernement libanais tient bon et le Hezbollah accepte un compromis de désarmement partiel sous médiation internationale, évitant une escalade. Les tensions retombent d'ici mi-2027.",
+     "stable": "Les manifestations se poursuivent sans changement majeur, le Hezbollah conserve ses armes et le gouvernement reste affaibli mais en place. Le statu quo se prolonge au-delà de 2027.",
+     "degrade": "Les affrontements entre partisans du Hezbollah et forces de l'ordre s'intensifient, faisant plusieurs dizaines de morts, et le gouvernement démissionne, plongeant le Liban dans une crise politique ouverte."
     },
-    "importance": 4,
-    "rationnel": "La question : D'ici fin 2027, le Hezbollah peut-il faire tomber le gouvernement libanais par la rue, ou le gouvernement peut-il imposer le désarmement du groupe ? L'issue est ouverte car le Hezbollah a organisé le 21 décembre 2026 son plus grand rassemblement anti-gouvernemental (200 000 personnes) pour s'opposer aux plans de désarmement, et des tirs ont fait un mort. Le gouvernement libanais tente de restreindre les activités militaires du Hezbollah, mais celui-ci bénéficie du soutien de l'Iran et d'une large base populaire. Le scénario favorable serait un compromis de désarmement partiel ; le stable, un statu quo avec tensions ; le dégradé, une guerre civile ou une escalade régionale. L'enjeu pour un lecteur français est la stabilité du Liban, pays lié à la France, et les risques de contagion au Proche-Orient.",
-    "retenu": true
+    "retenu": true,
+    "note_enjeu": 4,
+    "accroche": "Hezbollah manifeste au Liban : le pays peut-il sombrer dans une nouvelle guerre civile ?",
+    "doublon_de": null,
+    "motif_ecart": "",
+    "horizon": "court",
+    "rationnel": "La question : la mobilisation du Hezbollah contre le désarmement peut-elle faire tomber le gouvernement libanais ou dégénérer en conflit armé d'ici fin 2027 ? L'issue est ouverte car le Hezbollah, fort de 200 000 manifestants, menace de ne pas limiter son action, tandis que le gouvernement libanais tente de le désarmer avec le soutien de puissances étrangères. Un scénario favorable verrait le gouvernement résister et le Hezbollah accepter un compromis, un scénario stable maintiendrait le statu quo avec des tensions récurrentes, un scénario dégradé conduirait à des affrontements armés ou à une chute du gouvernement. L'enjeu pour un lecteur français est la stabilité du Liban, pays où la France a une influence historique et une communauté importante."
    },
    "decision": "écarté",
-   "motif": "porte 4 : doublon de « Le Hezbollah peut-il faire tomber le gouvernement libanais par la rue ? »",
+   "motif": "porte 4 : doublon de « Sheikh Hasina annonce son retour au Bangladesh : le pays peut-il éviter une guerre civile  »",
    "domaine": "geopolitique"
   },
   {
    "id": "fuel-leak-halts-launch-countdown-for-spacex-s-super-sized-st",
-   "rang": 9,
+   "rang": 8,
    "titre_brut": "Fuel leak halts launch countdown for SpaceX’s super-sized Starship",
    "score": {
     "couverture": 20.0,
@@ -887,7 +805,7 @@
     "actu",
     "recherche"
    ],
-   "date_la_plus_recente": "2026-12-21T10:22:03+00:00",
+   "date_la_plus_recente": "2026-12-21T10:42:03+00:00",
    "articles": [
     {
      "source": "The Hindu — international",
@@ -937,7 +855,7 @@
   },
   {
    "id": "cyberattaque-visant-credit-mutuel-arkea-neuf-mises-en-examen",
-   "rang": 10,
+   "rang": 9,
    "titre_brut": "Cyberattaque visant Crédit Mutuel Arkéa : neuf mises en examen et le préjudice deux fois plus important qu’annoncé, à 220 millions d’euros",
    "score": {
     "couverture": 40.0,
@@ -1023,7 +941,7 @@
   },
   {
    "id": "the-best-quotes-scientific-american-heard-all-year-in-2026",
-   "rang": 11,
+   "rang": 10,
    "titre_brut": "The best quotes Scientific American heard all year in 2026",
    "score": {
     "couverture": 20.0,
@@ -1103,7 +1021,7 @@
   },
   {
    "id": "fran-ois-walthery-auteur-de-bande-dessinee-et-pere-de-natach",
-   "rang": 12,
+   "rang": 11,
    "titre_brut": "François Walthéry, auteur de bande dessinée et père de « Natacha », est mort",
    "score": {
     "couverture": 20.0,
@@ -1184,7 +1102,7 @@
   },
   {
    "id": "cisjordanie-occupee-a-mikhmas-les-attaques-de-colons-continu",
-   "rang": 13,
+   "rang": 12,
    "titre_brut": "Cisjordanie occupée: à Mikhmas, les attaques de colons continuent malgré le nouveau gouvernement israélien",
    "score": {
     "couverture": 20.0,
@@ -1218,13 +1136,6 @@
    "date_la_plus_recente": "2026-12-20T22:09:55+00:00",
    "articles": [
     {
-     "source": "RFI",
-     "titre": "Cisjordanie occupée: à Mikhmas, les attaques de colons continuent malgré le nouveau gouvernement israélien",
-     "lien": "https://www.rfi.fr/fr/moyen-orient/20261220-cisjordanie-occup%C3%A9e-%C3%A0-mikhmas-les-attaques-de-colons-continuent-malgr%C3%A9-le-nouveau-gouvernement-isra%C3%A9lien",
-     "resume": "Malgré les engagements du nouveau gouvernement israélien de Gadi Eisenkot, les attaques de colons contre les localités palestiniennes de Cisjordanie occupée n'ont pas cessé. À Mikhmas, où la mosquée a été incendiée peu a",
-     "image": "https://s.rfi.fr/media/display/07e333ea-fcac-11f1-88c0-216aed18483f/w:1024/p:16x9/AFP-20261014-D39747D-v1-HighRes-PalestinianIsraelConflict.jpg"
-    },
-    {
      "source": "RFI — Moyen-Orient",
      "titre": "Cisjordanie occupée: à Mikhmas, les attaques de colons continuent malgré le nouveau gouvernement israélien",
      "lien": "https://www.rfi.fr/fr/moyen-orient/20261220-cisjordanie-occup%C3%A9e-%C3%A0-mikhmas-les-attaques-de-colons-continuent-malgr%C3%A9-le-nouveau-gouvernement-isra%C3%A9lien",
@@ -1237,6 +1148,13 @@
      "lien": "https://news.un.org/feed/view/fr/story/2026/12/1160033",
      "resume": "A Masafer Yatta, dans le sud de la Cisjordanie occupée, une mère couche ses enfants sans leur enlever leurs chaussures, pour qu’ils puissent s’enfuir si des colons israéliens attaquent en pleine nuit. Dans la vallée du J",
      "image": "https://global.unitednations.entermediadb.net/assets/mediadb/services/module/asset/downloads/preset/Collections/Production%20Library/2026/11/20-11-2026_OCHA_Palestine_olive_grove.jpg/image560x340cropped.jpg"
+    },
+    {
+     "source": "Slate.fr",
+     "titre": "Le nouveau gouvernement israélien accélère la création de plus de 3.000 logements de colons en Cisjordanie",
+     "lien": "https://www.slate.fr/monde/cisjordanie-nouveau-gouvernement-israelien-creation-3000-logements-colons-eisenkot-palestine-violences",
+     "resume": "Six jours après son entrée en fonction, le gouvernement de Gadi Eisenkot donne un premier signal sur sa politique en Cisjordanie occupée: plus de 3.000 logements dans les colonies ont franchi une nouvelle étape administr",
+     "image": "https://cdn.slate.fr/uploads/store/story_274243/original_274243.jpg"
     }
    ],
    "dossier": {
@@ -1264,101 +1182,9 @@
    "domaine": "geopolitique"
   },
   {
-   "id": "slogans-anti-arabes-policiers-blesses-a-tel-aviv-les-manifes",
-   "rang": 14,
-   "titre_brut": "Slogans anti-Arabes, policiers blessés : à Tel Aviv, les manifestations des partisans de Benyamin Netanyahou dégénèrent",
-   "score": {
-    "couverture": 40.0,
-    "diversite": 5.0,
-    "profondeur": 0,
-    "fraicheur": 15,
-    "nouveaute": 15,
-    "total": 75.0
-   },
-   "theme": null,
-   "saturation_theme": {
-    "theme": null,
-    "editions_14j": 0
-   },
-   "registres_probables": [
-    "geopolitique",
-    "culture"
-   ],
-   "medias": [
-    "Courrier international",
-    "France 24",
-    "Le Figaro",
-    "Le Monde",
-    "Libération",
-    "RTS"
-   ],
-   "pays": [
-    "CH",
-    "FR"
-   ],
-   "familles": [
-    "actu"
-   ],
-   "date_la_plus_recente": "2026-12-20T15:04:04+00:00",
-   "articles": [
-    {
-     "source": "Le Monde — Proche-Orient",
-     "titre": "Les images des tensions lors d’une manifestation pro-Nétanyahou à Tel-Aviv",
-     "lien": "https://www.lemonde.fr/videos/video/2026/12/20/les-images-des-tensions-lors-d-une-manifestation-pro-netanyahou-a-tel-aviv_6823740_1669088.html",
-     "resume": "Samedi 19 décembre, pour la deuxième semaine d’affilée, des manifestants de droite et d’extrême droite ont manifesté sur le carrefour Kaplan.",
-     "image": "https://img.lemde.fr/2026/12/19/432/0/5152/2576/644/322/60/0/bbcf104_ftp-1-2kq7pu9yssb7-afp-e32j7pa.jpg"
-    },
-    {
-     "source": "Le Monde — Proche-Orient",
-     "titre": "Israël : violents heurts entre manifestants et policiers à Tel-Aviv lors d’une mobilisation lancée par Benyamin Nétanyahou contre le gouvernement Eisenkot",
-     "lien": "https://www.lemonde.fr/international/article/2026/12/19/israel-des-milliers-de-manifestants-defilent-a-tel-aviv-a-l-appel-de-netanyahou-contre-le-gouvernement-eisenkot_6823447_3210.html",
-     "resume": "Des manifestants ont bloqué, samedi soir, l’un des principaux axes routiers de la métropole. La police a annoncé l’interpellation de plus de 20 personnes et un bilan de 29 policiers blessés.",
-     "image": "https://img.lemde.fr/2026/12/19/500/0/6000/3000/644/322/60/0/3c9ba18_ftp-1-relgt4cu12u1-afp-e32d8gg.jpg"
-    },
-    {
-     "source": "Le Figaro — international",
-     "titre": "Slogans anti-Arabes, policiers blessés : à Tel Aviv, les manifestations des partisans de Benyamin Netanyahou dégénèrent",
-     "lien": "https://www.lefigaro.fr/international/slogans-anti-arabes-policiers-blesses-a-tel-aviv-les-manifestations-des-partisans-de-benyamin-netanyahou-degenerent-20261220",
-     "resume": "Un rassemblement organisé par l’opposition de droite contre le nouveau gouvernement de Gadi Eisenkot, à l’appel de l’ex-premier ministre, a été émaillé de violences samedi soir.",
-     "image": "https://i.f1g.fr/media/cms/3000x1687_crop/2026/12/20/13558f42ef17a708371646c161baae32c6ba35d5d83b298473f08d58c03a7625.jpg"
-    }
-   ],
-   "dossier": {
-    "importance": 4,
-    "doublon_de": null,
-    "note_enjeu": 4,
-    "a_verifier": "Nombre exact de blessés et arrestations, position des partis de la coalition, sondages d'opinion, réactions internationales.",
-    "contexte": "Le 19 décembre 2026, une manifestation organisée par l'opposition de droite à l'appel de l'ancien Premier ministre Benyamin Netanyahou a dégénéré à Tel-Aviv. Des heurts violents ont opposé manifestants et policiers : 43 policiers blessés, 45 arrestations, des slogans anti-Arabes. Le Premier ministre Gadi Eisenkot a condamné les violences et accusé Netanyahou d'incitation.",
-    "scenarios": {
-     "favorable": "Le gouvernement Eisenkot tient bon, les manifestations s'essoufflent faute de soutien populaire. Netanyahou est marginalisé et la vie politique revient à la normale.",
-     "stable": "Les manifestations se poursuivent à un rythme hebdomadaire sans déstabiliser le gouvernement. La société israélienne reste polarisée mais les institutions tiennent.",
-     "degrade": "Les violences s'intensifient, des députés de la coalition font défection, et des élections anticipées sont convoquées. Netanyahou pourrait revenir au pouvoir, accentuant la crise politique."
-    },
-    "question": "Les manifestations pro-Netanyahou peuvent-elles déstabiliser le gouvernement Eisenkot et provoquer des élections anticipées d'ici fin 2027 ?",
-    "retenu": true,
-    "accroche": "Israël : les manifestations rivales peuvent-elles déstabiliser le nouveau gouvernement Eisenkot ?",
-    "rationnel": "La question : Les manifestations pro-Netanyahou peuvent-elles déstabiliser le gouvernement Eisenkot et provoquer des élections anticipées d'ici fin 2027 ? L'issue est ouverte car Netanyahou appelle à la rue contre le nouveau gouvernement, et les heurts violents (43 policiers blessés, 45 arrestations) montrent une radicalisation. Mais Eisenkot bénéficie d'une majorité parlementaire et condamne fermement les violences. L'enjeu pour un lecteur français est la stabilité d'Israël, acteur clé au Proche-Orient, et l'impact sur les équilibres régionaux.",
-    "registre": "geopolitique",
-    "mots_cles": [
-     "Israël",
-     "Eisenkot",
-     "Netanyahou",
-     "manifestations",
-     "Tel-Aviv",
-     "violences",
-     "policiers blessés"
-    ],
-    "horizon": "court",
-    "motif_ecart": ""
-   },
-   "decision": "écarté",
-   "motif": "porte 4 : doublon de « Israël : les manifestations rivales peuvent-elles déstabiliser le nouveau gouvernement Eis »",
-   "domaine": "geopolitique"
-  },
-  {
-   "id": "ukraine-says-strikes-on-putin-s-crimean-bridge-halted-rail-t",
-   "rang": 15,
-   "titre_brut": "Ukraine says strikes on Putin's Crimean Bridge halted rail traffic",
+   "id": "le-pont-de-crimee-de-nouveau-attaque-par-l-ukraine-appels-a-",
+   "rang": 13,
+   "titre_brut": "Le pont de Crimée de nouveau attaqué par l'Ukraine, appels à évacuation dans l'Est de l'Ukraine",
    "score": {
     "couverture": 40.0,
     "diversite": 10.0,
@@ -1377,28 +1203,39 @@
     "economie"
    ],
    "medias": [
+    "20 Minutes",
     "BBC",
     "Deutsche Welle",
+    "Euronews",
+    "France 24",
+    "France Info",
+    "Le Monde",
     "New York Times",
+    "RFI",
+    "RTBF",
     "RTE",
+    "RTS",
+    "Radio-Canada",
     "Sky News",
     "Straits Times",
-    "The Globe and Mail",
-    "The Hindu"
+    "The Globe and Mail"
    ],
    "pays": [
+    "BE",
     "CA",
+    "CH",
     "DE",
+    "EU",
+    "FR",
     "GB",
     "IE",
-    "IN",
     "SG",
     "US"
    ],
    "familles": [
     "actu"
    ],
-   "date_la_plus_recente": "2026-12-21T10:14:39+00:00",
+   "date_la_plus_recente": "2026-12-21T10:22:05+00:00",
    "articles": [
     {
      "source": "BBC News",
@@ -1423,42 +1260,41 @@
     }
    ],
    "dossier": {
-    "importance": 4,
-    "doublon_de": null,
-    "note_enjeu": 4,
-    "a_verifier": "État exact des dégâts, capacité de réparation russe, existence de voies alternatives, réactions officielles russes et ukrainiennes.",
-    "contexte": "Le 20 décembre 2026, l'Ukraine a annoncé de nouvelles frappes sur le pont de Crimée (pont de Kertch), reliant la Russie à la péninsule annexée. Selon Kiev, le trafic ferroviaire et routier a été 'complètement interrompu'. Les autorités russes ont suspendu les services et inspectent les dégâts. Le pont est une artère logistique clé pour l'armée russe en Ukraine du Sud.",
-    "scenarios": {
-     "favorable": "Les réparations russes échouent ou sont trop lentes, le pont reste inutilisable plusieurs mois. La logistique russe vers le front sud est gravement entravée, affaiblissant ses positions.",
-     "stable": "La Russie rétablit un trafic partiel (routier ou ferry) en quelques semaines, mais le pont reste vulnérable. Les deux camps adaptent leurs stratégies sans changement décisif.",
-     "degrade": "La Russie répare rapidement le pont et renforce sa défense antiaérienne. L'Ukraine épuise ses munitions sans effet durable, et le statu quo militaire se maintient."
-    },
-    "question": "Les frappes ukrainiennes sur le pont de Crimée peuvent-elles interrompre durablement les liaisons entre la Russie et la Crimée d'ici fin 2027 ?",
-    "retenu": true,
-    "accroche": "La frappe ukrainienne sur le pont de Crimée peut-elle couper la logistique russe ?",
-    "rationnel": "La question : Les frappes ukrainiennes sur le pont de Crimée peuvent-elles interrompre durablement les liaisons entre la Russie et la Crimée d'ici fin 2027 ? L'issue est ouverte car l'Ukraine affirme avoir 'complètement arrêté' le trafic ferroviaire et routier, mais la Russie peut réparer rapidement ou utiliser des voies alternatives (ferry, pont provisoire). L'enjeu pour un lecteur français est l'évolution du conflit ukrainien, dont dépendent la sécurité européenne et les prix de l'énergie.",
     "registre": "geopolitique",
+    "a_verifier": "Étendue exacte des dégâts, durée de l'interruption, nombre de frappes, réactions internationales.",
+    "importance": 4,
+    "question": "Les frappes ukrainiennes sur le pont de Crimée peuvent-elles couper durablement la logistique russe vers la Crimée d'ici fin 2027 ?",
     "mots_cles": [
      "pont de Crimée",
-     "Kertch",
      "Ukraine",
      "frappes",
-     "logistique",
-     "Russie",
+     "logistique russe",
      "Crimée",
-     "trafic"
+     "ferry",
+     "occupation"
     ],
+    "contexte": "Le 21 décembre 2026, l'Ukraine a lancé de nouvelles frappes sur le pont de Crimée, le seul lien direct entre la Russie et la péninsule occupée de Crimée. Les services ferroviaires ont été suspendus et les autorités russes ont annoncé que les passagers seraient transportés par ferry entre la Crimée et le sud de la Russie. Le New York Times rapporte que détruire ce pont est l'un des principaux objectifs de l'Ukraine. Deutsche Welle affirme que les attaques ont 'totalement coupé' les transports.",
+    "scenarios": {
+     "favorable": "Les frappes ukrainiennes répétées rendent le pont inutilisable pendant plusieurs mois, forçant la Russie à dépendre de voies maritimes lentes et vulnérables, entravant son ravitaillement en Crimée.",
+     "stable": "La Russie répare partiellement le pont et rétablit un trafic limité, tandis que l'Ukraine continue ses frappes sans parvenir à une coupure totale. La situation reste fluide.",
+     "degrade": "La Russie rétablit rapidement le trafic ferroviaire et renforce la défense anti-aérienne, rendant les futures frappes ukrainiennes inefficaces et maintenant sa logistique."
+    },
+    "retenu": true,
+    "note_enjeu": 4,
+    "accroche": "Pont de Crimée attaqué : l'Ukraine peut-elle couper la logistique russe ?",
+    "doublon_de": null,
+    "motif_ecart": "",
     "horizon": "court",
-    "motif_ecart": ""
+    "rationnel": "La question : les frappes ukrainiennes sur le pont de Crimée peuvent-elles couper durablement la logistique russe vers la Crimée d'ici fin 2027 ? L'issue est ouverte car l'Ukraine a lancé des frappes qui ont interrompu le trafic ferroviaire et la Russie a dû organiser des ferries, mais la capacité de réparation russe et les défenses anti-aériennes peuvent limiter l'impact. Un scénario favorable verrait le pont rendu inutilisable pendant des mois, un scénario stable maintiendrait des interruptions temporaires, un scénario dégradé verrait la Russie rétablir rapidement le trafic. L'enjeu pour un lecteur français est l'évolution de la guerre en Ukraine, qui affecte la sécurité européenne et les prix de l'énergie."
    },
    "decision": "écarté",
    "motif": "porte 4 : doublon de « La frappe ukrainienne sur le pont de Crimée peut-elle couper la logistique russe ? »",
    "domaine": "geopolitique"
   },
   {
-   "id": "us-senate-passes-export-control-legislation-amid-nvidia-conc",
-   "rang": 16,
-   "titre_brut": "US Senate passes export-control legislation amid Nvidia concerns",
+   "id": "new-us-chip-export-bill-will-tighten-the-screws-on-south-eas",
+   "rang": 14,
+   "titre_brut": "New US chip export Bill will tighten the screws on South-east Asia",
    "score": {
     "couverture": 40.0,
     "diversite": 10.0,
@@ -1478,7 +1314,6 @@
     "economie"
    ],
    "medias": [
-    "Al Jazeera",
     "Channel NewsAsia",
     "Euronews",
     "Straits Times",
@@ -1490,7 +1325,6 @@
     "EU",
     "GB",
     "IN",
-    "QA",
     "SG",
     "US"
    ],
@@ -1521,38 +1355,41 @@
     }
    ],
    "dossier": {
-    "contexte": "Le Sénat américain a adopté le 20 décembre 2026 une législation renforçant les contrôles à l'exportation de puces avancées, après le scandale Nvidia (vente de puces à la Chine). Le texte donne au Congrès un pouvoir sur les exportations et impose aux entreprises de tracer leurs puces. La Chambre doit encore voter. Le président Trump a exprimé son soutien au PDG de Nvidia, Jensen Huang, mais la pression des faucons est forte.",
-    "question": "Le renforcement des contrôles à l'exportation de puces par le Sénat américain va-t-il provoquer une escalade de la guerre technologique avec la Chine, et quelles en seront les conséquences pour l'industrie mondiale ?",
-    "importance": 4,
-    "retenu": true,
     "registre": "geopolitique",
-    "scenarios": {
-     "favorable": "La Chambre adopte un texte modéré, Trump signe, la Chine proteste mais négocie. Les restrictions sont ciblées, l'industrie s'adapte sans choc majeur.",
-     "stable": "Le texte est adopté avec des compromis, la Chine riposte par des restrictions sur les métaux rares. Les tensions restent vives mais sans rupture totale.",
-     "degrade": "La Chambre durcit encore le texte, Trump oppose son veto ou signe sous pression. La Chine impose des sanctions sévères contre les entreprises américaines et européennes, la guerre technologique s'intensifie."
-    },
-    "horizon": "court",
-    "rationnel": "La question : Le renforcement des contrôles à l'exportation de puces par le Sénat américain va-t-il provoquer une escalade de la guerre technologique avec la Chine, et quelles en seront les conséquences pour l'industrie mondiale ? L'issue est ouverte car le texte doit encore passer à la Chambre, et le président Trump est divisé entre son soutien à Nvidia et la pression des faucons. Les scénarios dépendent de l'ampleur des restrictions, de la réponse chinoise (représailles, accélération de l'autonomie technologique) et de l'impact sur les chaînes d'approvisionnement. Pour un lecteur français, l'enjeu est la souveraineté technologique européenne et les risques de perturbations économiques.",
-    "accroche": "Le Sénat américain durcit le contrôle des puces : vers une guerre technologique ?",
-    "motif_ecart": "",
-    "doublon_de": null,
-    "note_enjeu": 4,
-    "a_verifier": "Texte exact voté par le Sénat, position de la Chambre, réaction de la Chine et de l'UE.",
+    "a_verifier": "Texte exact du projet de loi, calendrier d'examen à la Chambre, position de l'administration Trump, réactions des pays d'Asie du Sud-Est.",
+    "importance": 4,
+    "question": "Le nouveau projet de loi américain sur l'exportation de puces peut-il étrangler l'accès de la Chine aux semi-conducteurs avancés d'ici 2028 ?",
     "mots_cles": [
-     "export control chips US Senate",
-     "Nvidia scandal China",
-     "US China chip war",
-     "semiconductor export restrictions",
-     "Jensen Huang Trump"
-    ]
+     "puces",
+     "exportations",
+     "États-Unis",
+     "Chine",
+     "Nvidia",
+     "Sénat",
+     "Asie du Sud-Est",
+     "semi-conducteurs"
+    ],
+    "contexte": "Le 21 décembre 2026, le Sénat américain a adopté une législation sur le contrôle des exportations de puces, après le scandale Nvidia, visant à restreindre l'accès de la Chine aux semi-conducteurs avancés. Le projet de loi doit encore être examiné par la Chambre des représentants. Les restrictions proposées exposent des divisions à Washington, certains législateurs poussant pour un contrôle plus strict malgré le soutien du président Trump au président de Nvidia, Jensen Huang. Les mesures affectent également les alliés asiatiques comme Singapour et la Malaisie.",
+    "scenarios": {
+     "favorable": "La législation est adoptée par la Chambre et appliquée strictement, réduisant de 50 % les exportations de puces avancées vers la Chine d'ici 2028, forçant Pékin à accélérer son autonomie.",
+     "stable": "La loi est adoptée mais contournée via des intermédiaires en Asie du Sud-Est, maintenant un flux réduit mais significatif de puces vers la Chine.",
+     "degrade": "La législation échoue à la Chambre ou est affaiblie par des amendements, et les contrôles existants sont assouplis, permettant à la Chine de maintenir son accès."
+    },
+    "retenu": true,
+    "note_enjeu": 4,
+    "accroche": "Nouvelles restrictions américaines sur les puces : l'Asie du Sud-Est peut-elle résister ?",
+    "doublon_de": null,
+    "motif_ecart": "",
+    "horizon": "moyen",
+    "rationnel": "La question : le nouveau projet de loi américain sur l'exportation de puces peut-il étrangler l'accès de la Chine aux semi-conducteurs avancés d'ici 2028 ? L'issue est ouverte car le Sénat américain a adopté une législation renforçant le contrôle des exportations, mais des divisions existent à Washington et l'application dépend des alliés asiatiques. Un scénario favorable verrait une application stricte coupant la Chine, un scénario stable maintiendrait des restrictions partielles avec contournement, un scénario dégradé verrait un affaiblissement des contrôles sous pression industrielle. L'enjeu pour un lecteur français est la guerre technologique entre les États-Unis et la Chine, qui affecte les chaînes d'approvisionnement mondiales et la souveraineté numérique européenne."
    },
    "decision": "écarté",
-   "motif": "porte 4 : doublon de « Les puces Nvidia vers la Chine : le contrôle américain peut-il tenir ? »",
+   "motif": "porte 4 : doublon de « Cuba face à Trump : l'île peut-elle résister à une nouvelle escalade américaine ? »",
    "domaine": "geopolitique"
   },
   {
    "id": "budget-2027-le-detail-mesure-par-mesure-des-textes-adoptes-d",
-   "rang": 17,
+   "rang": 15,
    "titre_brut": "Budget 2027 : le détail mesure par mesure des textes adoptés définitivement par le Parlement",
    "score": {
     "couverture": 33.3,
@@ -1642,7 +1479,7 @@
   },
   {
    "id": "explosion-d-une-usine-de-munitions-en-serbie-le-renseignemen",
-   "rang": 18,
+   "rang": 16,
    "titre_brut": "Explosion d'une usine de munitions en Serbie : le renseignement américain pointe la Russie, selon le « New York Times »",
    "score": {
     "couverture": 40.0,
@@ -1736,7 +1573,7 @@
   },
   {
    "id": "scientists-discover-first-new-land-mammal-in-the-us-for-88-y",
-   "rang": 19,
+   "rang": 17,
    "titre_brut": "Scientists discover first new land mammal in the US for 88 years",
    "score": {
     "couverture": 20.0,
@@ -1817,7 +1654,7 @@
   },
   {
    "id": "why-are-countries-still-cutting-trade-deals-with-trump",
-   "rang": 20,
+   "rang": 18,
    "titre_brut": "Why Are Countries Still Cutting Trade Deals with Trump?",
    "score": {
     "couverture": 20.0,
@@ -1898,7 +1735,7 @@
   },
   {
    "id": "explosion-au-port-de-beyrouth-l-ex-chef-de-l-armee-et-plusie",
-   "rang": 21,
+   "rang": 19,
    "titre_brut": "Explosion au port de Beyrouth : l'ex-chef de l'armée et plusieurs hauts gradés arrêtés",
    "score": {
     "couverture": 33.3,
@@ -1979,7 +1816,7 @@
   },
   {
    "id": "indonesia-seeds-clouds-hoping-to-limit-floods-landslides",
-   "rang": 22,
+   "rang": 20,
    "titre_brut": "Indonesia seeds clouds hoping to limit floods, landslides",
    "score": {
     "couverture": 13.3,
@@ -2053,7 +1890,7 @@
   },
   {
    "id": "is-there-really-a-right-wing-wave",
-   "rang": 23,
+   "rang": 21,
    "titre_brut": "Is There Really a Right-Wing Wave?",
    "score": {
     "couverture": 13.3,
@@ -2127,7 +1964,7 @@
   },
   {
    "id": "can-trump-strike-cuba-before-democrats-take-control-of-congr",
-   "rang": 24,
+   "rang": 22,
    "titre_brut": "Can Trump strike Cuba before Democrats take control of Congress?",
    "score": {
     "couverture": 13.3,
@@ -2208,91 +2045,181 @@
    "domaine": "geopolitique"
   },
   {
-   "id": "presidentielle-2027-d-edouard-philippe-a-david-lisnard-l-err",
-   "rang": 25,
-   "titre_brut": "Présidentielle 2027 : d’Edouard Philippe à David Lisnard, l’errance des patrons en quête de leur champion",
+   "id": "slogans-anti-arabes-policiers-blesses-a-tel-aviv-les-manifes",
+   "rang": 23,
+   "titre_brut": "Slogans anti-Arabes, policiers blessés : à Tel Aviv, les manifestations des partisans de Benyamin Netanyahou dégénèrent",
    "score": {
-    "couverture": 20.0,
+    "couverture": 33.3,
     "diversite": 5.0,
-    "profondeur": 20,
+    "profondeur": 0,
     "fraicheur": 15,
-    "nouveaute": 8,
-    "total": 68.0
+    "nouveaute": 15,
+    "total": 68.3
    },
-   "theme": "politique-france",
+   "theme": null,
    "saturation_theme": {
-    "theme": "politique-france",
-    "editions_14j": 1
+    "theme": null,
+    "editions_14j": 0
    },
    "registres_probables": [
-    "economie",
-    "france",
-    "geopolitique"
+    "geopolitique",
+    "culture"
    ],
    "medias": [
-    "20 Minutes",
+    "Courrier international",
+    "Le Figaro",
     "Le Monde",
-    "Project Syndicate"
+    "Libération",
+    "RTS"
    ],
    "pays": [
-    "FR",
-    "INT"
+    "CH",
+    "FR"
    ],
    "familles": [
-    "actu",
-    "fond"
+    "actu"
    ],
-   "date_la_plus_recente": "2026-12-20T20:04:09+00:00",
+   "date_la_plus_recente": "2026-12-20T15:04:04+00:00",
    "articles": [
     {
-     "source": "Le Monde — politique",
-     "titre": "Présidentielle 2027 : bousculé par la percée de David Lisnard, Edouard Philippe continue de faire le pari du sérieux",
-     "lien": "https://www.lemonde.fr/politique/article/2026/12/20/presidentielle-2027-face-a-la-percee-de-david-lisnard-edouard-philippe-continue-de-faire-le-pari-du-serieux_6823729_823448.html",
-     "resume": "Malgré des sondages déclinants, le candidat Horizons n’entend pas dévier de son calendrier et prévoit d’accélérer sa campagne en janvier. Il espère encore que les électeurs modérés reviennent à une forme de raison, pour ",
-     "image": "https://img.lemde.fr/2026/12/20/500/0/6000/3000/644/322/60/0/55e0542_upload-1-weuhh3qcs4y3-sipa-01331607000025.jpg"
+     "source": "Le Monde — Proche-Orient",
+     "titre": "Les images des tensions lors d’une manifestation pro-Nétanyahou à Tel-Aviv",
+     "lien": "https://www.lemonde.fr/videos/video/2026/12/20/les-images-des-tensions-lors-d-une-manifestation-pro-netanyahou-a-tel-aviv_6823740_1669088.html",
+     "resume": "Samedi 19 décembre, pour la deuxième semaine d’affilée, des manifestants de droite et d’extrême droite ont manifesté sur le carrefour Kaplan.",
+     "image": "https://img.lemde.fr/2026/12/19/432/0/5152/2576/644/322/60/0/bbcf104_ftp-1-2kq7pu9yssb7-afp-e32j7pa.jpg"
     },
     {
-     "source": "Le Monde — économie",
-     "titre": "Présidentielle 2027 : d’Edouard Philippe à David Lisnard, l’errance des patrons en quête de leur champion",
-     "lien": "https://www.lemonde.fr/economie/article/2026/12/20/presidentielle-2027-d-edouard-philippe-a-david-lisnard-l-errance-des-patrons-en-quete-de-leur-champion_6823681_3234.html",
-     "resume": "Le CAC 40 cherche depuis un an une option libérale susceptible d’éviter le duel entre Marine Le Pen et Jean-Luc Mélenchon au second tour de la présidentielle. Edouard Philippe a déçu. Jordan Bardella a été testé. C’est d",
-     "image": "https://img.lemde.fr/2026/08/27/0/0/6000/3000/644/322/60/0/40a9e01_upload-1-mvdtp8wtmqw7-cbi1332065.jpg"
+     "source": "Le Monde — Proche-Orient",
+     "titre": "Israël : violents heurts entre manifestants et policiers à Tel-Aviv lors d’une mobilisation lancée par Benyamin Nétanyahou contre le gouvernement Eisenkot",
+     "lien": "https://www.lemonde.fr/international/article/2026/12/19/israel-des-milliers-de-manifestants-defilent-a-tel-aviv-a-l-appel-de-netanyahou-contre-le-gouvernement-eisenkot_6823447_3210.html",
+     "resume": "Des manifestants ont bloqué, samedi soir, l’un des principaux axes routiers de la métropole. La police a annoncé l’interpellation de plus de 20 personnes et un bilan de 29 policiers blessés.",
+     "image": "https://img.lemde.fr/2026/12/19/500/0/6000/3000/644/322/60/0/3c9ba18_ftp-1-relgt4cu12u1-afp-e32d8gg.jpg"
     },
     {
-     "source": "Le Monde — entreprises",
-     "titre": "Présidentielle 2027 : d’Edouard Philippe à David Lisnard, l’errance des patrons en quête de leur champion",
-     "lien": "https://www.lemonde.fr/economie/article/2026/12/20/presidentielle-2027-d-edouard-philippe-a-david-lisnard-l-errance-des-patrons-en-quete-de-leur-champion_6823681_3234.html",
-     "resume": "Le CAC 40 cherche depuis un an une option libérale susceptible d’éviter le duel entre Marine Le Pen et Jean-Luc Mélenchon au second tour de la présidentielle. Edouard Philippe a déçu. Jordan Bardella a été testé. C’est d",
-     "image": "https://img.lemde.fr/2026/08/27/0/0/6000/3000/644/322/60/0/40a9e01_upload-1-mvdtp8wtmqw7-cbi1332065.jpg"
+     "source": "Le Figaro — international",
+     "titre": "Slogans anti-Arabes, policiers blessés : à Tel Aviv, les manifestations des partisans de Benyamin Netanyahou dégénèrent",
+     "lien": "https://www.lefigaro.fr/international/slogans-anti-arabes-policiers-blesses-a-tel-aviv-les-manifestations-des-partisans-de-benyamin-netanyahou-degenerent-20261220",
+     "resume": "Un rassemblement organisé par l’opposition de droite contre le nouveau gouvernement de Gadi Eisenkot, à l’appel de l’ex-premier ministre, a été émaillé de violences samedi soir.",
+     "image": "https://i.f1g.fr/media/cms/3000x1687_crop/2026/12/20/13558f42ef17a708371646c161baae32c6ba35d5d83b298473f08d58c03a7625.jpg"
     }
    ],
    "dossier": {
+    "importance": 4,
+    "doublon_de": null,
+    "note_enjeu": 4,
+    "a_verifier": "Nombre exact de blessés et arrestations, position des partis de la coalition, sondages d'opinion, réactions internationales.",
+    "contexte": "Le 19 décembre 2026, une manifestation organisée par l'opposition de droite à l'appel de l'ancien Premier ministre Benyamin Netanyahou a dégénéré à Tel-Aviv. Des heurts violents ont opposé manifestants et policiers : 43 policiers blessés, 45 arrestations, des slogans anti-Arabes. Le Premier ministre Gadi Eisenkot a condamné les violences et accusé Netanyahou d'incitation.",
+    "scenarios": {
+     "favorable": "Le gouvernement Eisenkot tient bon, les manifestations s'essoufflent faute de soutien populaire. Netanyahou est marginalisé et la vie politique revient à la normale.",
+     "stable": "Les manifestations se poursuivent à un rythme hebdomadaire sans déstabiliser le gouvernement. La société israélienne reste polarisée mais les institutions tiennent.",
+     "degrade": "Les violences s'intensifient, des députés de la coalition font défection, et des élections anticipées sont convoquées. Netanyahou pourrait revenir au pouvoir, accentuant la crise politique."
+    },
+    "question": "Les manifestations pro-Netanyahou peuvent-elles déstabiliser le gouvernement Eisenkot et provoquer des élections anticipées d'ici fin 2027 ?",
+    "retenu": true,
+    "accroche": "Israël : les manifestations rivales peuvent-elles déstabiliser le nouveau gouvernement Eisenkot ?",
+    "rationnel": "La question : Les manifestations pro-Netanyahou peuvent-elles déstabiliser le gouvernement Eisenkot et provoquer des élections anticipées d'ici fin 2027 ? L'issue est ouverte car Netanyahou appelle à la rue contre le nouveau gouvernement, et les heurts violents (43 policiers blessés, 45 arrestations) montrent une radicalisation. Mais Eisenkot bénéficie d'une majorité parlementaire et condamne fermement les violences. L'enjeu pour un lecteur français est la stabilité d'Israël, acteur clé au Proche-Orient, et l'impact sur les équilibres régionaux.",
+    "registre": "geopolitique",
+    "mots_cles": [
+     "Israël",
+     "Eisenkot",
+     "Netanyahou",
+     "manifestations",
+     "Tel-Aviv",
+     "violences",
+     "policiers blessés"
+    ],
+    "horizon": "court",
+    "motif_ecart": ""
+   },
+   "decision": "écarté",
+   "motif": "porte 4 : doublon de « Israël : les manifestations rivales peuvent-elles déstabiliser le nouveau gouvernement Eis »",
+   "domaine": "geopolitique"
+  },
+  {
+   "id": "flooding-stalls-recovery-of-missing-miners-after-india-coal-",
+   "rang": 24,
+   "titre_brut": "Flooding stalls recovery of missing miners after India coal mine blast",
+   "score": {
+    "couverture": 26.7,
+    "diversite": 10.0,
+    "profondeur": 0,
+    "fraicheur": 15,
+    "nouveaute": 15,
+    "total": 66.7
+   },
+   "theme": null,
+   "saturation_theme": {
+    "theme": null,
+    "editions_14j": 0
+   },
+   "registres_probables": [
+    "geopolitique"
+   ],
+   "medias": [
+    "Channel NewsAsia",
+    "Euronews",
+    "Korea Times",
+    "New York Times"
+   ],
+   "pays": [
+    "EU",
+    "KR",
+    "SG",
+    "US"
+   ],
+   "familles": [
+    "actu"
+   ],
+   "date_la_plus_recente": "2026-12-21T10:42:03+00:00",
+   "articles": [
+    {
+     "source": "Euronews",
+     "titre": "Families demand answers week after deadly coal mine blast in east India killed 42",
+     "lien": "https://www.euronews.com/2026/12/21/families-demand-answers-week-after-deadly-coal-mine-blast-in-east-india-killed-42",
+     "resume": "Indian media reports say the number of missing miners could be higher than initially estimated because some workers may have entered the mine without registering."
+    },
+    {
+     "source": "New York Times — monde",
+     "titre": "A Mine Blast That Killed Dozens, After Weeks of Warnings From Workers",
+     "lien": "https://www.nytimes.com/2026/12/20/world/asia/india-mine-explosion.html",
+     "resume": "Many workers remain missing after what is already India’s deadliest mine explosion in decades. Miners told The New York Times they had warned their bosses about dangerous conditions.",
+     "image": "https://static01.nyt.com/images/2026/12/20/multimedia/20int-india-mine-disaster-ktjp/20int-india-mine-disaster-ktjp-mediumSquareAt3X.jpg"
+    },
+    {
+     "source": "Korea Times",
+     "titre": "Flooding stalls recovery of missing miners after India coal mine blast",
+     "lien": "https://www.koreatimes.co.kr/world/20261221/flooding-stalls-recovery-of-missing-miners-after-india-coal-mine-blast?utm_source=rss",
+     "resume": "ASANSOL, India — Flooding is hampering the search for miners missing for a ninth day after an explosion at an eastern Indian coal mine last week, with rescuers probing the site's deepest sections using underwater cameras",
+     "image": "https://newsimg.koreatimes.co.kr/2026/12/21/7a687d58-40ee-43d0-a8d6-7faf58e1d60b.jpg"
+    }
+   ],
+   "dossier": {
+    "registre": "aucun",
+    "a_verifier": "",
+    "importance": 2,
+    "question": "",
     "mots_cles": [],
-    "rationnel": "",
+    "contexte": "",
     "scenarios": {
      "favorable": "",
      "stable": "",
      "degrade": ""
     },
     "retenu": false,
-    "doublon_de": null,
-    "question": "",
-    "registre": "france",
-    "contexte": "",
-    "importance": 3,
-    "a_verifier": "",
-    "horizon": "",
-    "motif_ecart": "Doublon du sujet déjà en file : 'Présidentielle 2027 : la droite et le centre peuvent-ils s'unir derrière un candidat ?'",
+    "note_enjeu": 0,
     "accroche": "",
-    "note_enjeu": 2
+    "doublon_de": null,
+    "motif_ecart": "Fait divers : accident minier en Inde, sans enjeu prospectif pour un lecteur français.",
+    "horizon": "",
+    "rationnel": ""
    },
    "decision": "écarté",
-   "motif": "porte 6 : section « Actu. française » déjà approvisionnée (21 sujets en attente)",
-   "domaine": "france"
+   "motif": "porte 2 : ne relève d'aucun de nos domaines (« aucun »)",
+   "domaine": null
   },
   {
    "id": "anglo-american-suspends-operations-at-chilean-copper-mine-fo",
-   "rang": 26,
+   "rang": 25,
    "titre_brut": "Anglo American Suspends Operations at Chilean Copper Mine for 10 Days After Spill",
    "score": {
     "couverture": 26.7,
@@ -2384,7 +2311,7 @@
   },
   {
    "id": "trump-threatens-to-withdraw-us-troops-from-south-korea-over-",
-   "rang": 27,
+   "rang": 26,
    "titre_brut": "Trump threatens to withdraw US troops from South Korea over trade and defence costs",
    "score": {
     "couverture": 26.7,
@@ -2472,7 +2399,7 @@
   },
   {
    "id": "china-tells-who-of-first-mers-cases-since-2015-including-dea",
-   "rang": 28,
+   "rang": 27,
    "titre_brut": "China tells WHO of first MERS cases since 2015, including death",
    "score": {
     "couverture": 33.3,
@@ -2562,100 +2489,252 @@
    "domaine": "sciences"
   },
   {
-   "id": "israel-gadi-eisenkot-condamne-les-manifestations-antigouvern",
-   "rang": 29,
-   "titre_brut": "Israël : Gadi Eisenkot condamne les manifestations antigouvernementales marquées par des violences",
+   "id": "rachat-de-sfr-bouygues-telecom-free-et-orange-signent-un-acc",
+   "rang": 28,
+   "titre_brut": "Rachat de SFR : Bouygues Telecom, Free et Orange signent un accord à 20,35 milliards d’euros",
    "score": {
-    "couverture": 40.0,
-    "diversite": 10.0,
+    "couverture": 33.3,
+    "diversite": 2.5,
     "profondeur": 0,
     "fraicheur": 15,
-    "nouveaute": 1,
-    "total": 66.0
+    "nouveaute": 15,
+    "total": 65.8
    },
-   "theme": "moyen-orient",
+   "theme": null,
    "saturation_theme": {
-    "theme": "moyen-orient",
-    "editions_14j": 2
+    "theme": null,
+    "editions_14j": 0
    },
    "registres_probables": [
-    "geopolitique",
+    "sciences",
     "economie"
    ],
    "medias": [
-    "Deutsche Welle",
-    "Euronews",
-    "New York Times",
-    "The Globe and Mail",
-    "The Guardian",
-    "Washington Post"
+    "Challenges",
+    "FrenchWeb",
+    "Le Monde Informatique",
+    "Next",
+    "ZDNet France"
    ],
    "pays": [
-    "CA",
-    "DE",
-    "EU",
-    "GB",
-    "US"
+    "FR"
    ],
    "familles": [
     "actu"
    ],
-   "date_la_plus_recente": "2026-12-21T06:33:16+01:00",
+   "date_la_plus_recente": "2026-12-21T10:26:59+00:00",
    "articles": [
     {
-     "source": "Euronews",
-     "titre": "Israel's newly-appointed Prime Minister Eisenkot condemns anti-government demonstrations that turned violent",
-     "lien": "https://www.euronews.com/2026/12/21/israels-newly-appointed-prime-minister-eisenkot-condemns-anti-government-demonstrations-th",
-     "resume": "Eisenkot, who ousted Netanyahu – Israel’s longest serving premier – indirectly accused his predecessor of inciting violence and chaos to achieve political gains, while other ministers in his cabinet openly slammed Netany"
+     "source": "Challenges",
+     "titre": "Bouygues Telecom, Free et Orange signent un « accord engageant » pour le rachat de SFR, la vente pourrait avoir lieu « d’ici la fin 2027 »",
+     "lien": "https://www.challenges.fr/entreprise/telecoms/bouygues-telecom-free-et-orange-signent-un-accord-engageant-pour-le-rachat-de-sfr-la-vente-pourrait-avoir-lieu-dici-la-fin-2027_647710",
+     "resume": "Bouygues Telecom, Iliad (Free) et Orange ont signé avec Altice France, maison mère de SFR, un « accord engageant » en vue de la vente de l’opérateur, qui reste soumise à l’autorisation de l’Autorité de la concurrence, on",
+     "image": "https://www.challenges.fr/_ipx/f_jpg&s_1200x630&enlarge_true/cha%2Fstatic%2F2026-12%2F66782.HR_0.jpg%3FVersionId%3Dy.lPLbdIZmkbED6NKVjLO5ElFYT1Anwj"
     },
     {
-     "source": "Euronews",
-     "titre": "At least 29 police officers injured as Israeli anti-government protests turn violent",
-     "lien": "https://www.euronews.com/2026/12/20/at-least-29-police-officers-injured-as-israeli-anti-government-protests-turn-violent",
-     "resume": "Former prime minister Benjamin Netanyahu had earlier told his supporters he would fight against Gadi Eisenkot's new government \"in the streets and everywhere.\""
+     "source": "ZDNet France",
+     "titre": "Rachat de SFR : Bouygues Telecom, Free et Orange signent un accord à 20,35 milliards d’euros",
+     "lien": "https://www.zdnet.fr/actualites/rachat-de-sfr-bouygues-telecom-free-et-orange-signent-un-accord-a-2035-milliards-deuros-510593.htm#xtor=RSS-1",
+     "resume": "Bouygues Telecom, Free-Groupe iliad et Orange ont signé le 19 décembre 2026 un accord engageant avec Altice France pour reprendre SFR à 20,35 milliards d’euros. Assorti d’un accord social pour 8 000 salariés, ce projet a",
+     "image": "https://www.zdnet.fr/wp-content/uploads/zdnet/2025/05/sfr_1300.jpg"
     },
     {
-     "source": "The Guardian — monde",
-     "titre": "Israeli PM Eisenkot condemns violence at rightwing protests as 43 police injured",
-     "lien": "https://www.theguardian.com/world/2026/dec/20/gadi-eisenkot-condemns-violence-rightwing-protests-israel-police-injured",
-     "resume": "Prime minister urges opposition to ‘act responsibly’ after Netanyahu said he would fight against government ‘in the streets and everywhere’ The Israeli prime minister, Gadi Eisenkot, has condemned violence during mass ri",
-     "image": "https://i.guim.co.uk/img/media/162e6620601acd2ad087a90f27b31c03c147c733/254_0_2368_1894/master/2368.jpg?width=140&quality=85&auto=format&fit=max&s=76d9b2c1b47e1fdcd7657011717a91b6"
+     "source": "Le Monde Informatique",
+     "titre": "Bouygues Telecom, Free et Orange officialisent le rachat de SFR pour 20,35 Md€",
+     "lien": "https://www.lemondeinformatique.fr/it-direction/bouygues-telecom-free-et-orange-officialisent-le-rachat-de-sfr-pour-20-35-md",
+     "resume": "Valorisé à 20,35 milliards d'euros, le projet prévoit également des garanties sociales pour les 8 000 salariés concernés. Sa réalisation reste conditionnée à l'approbation des autorités de régulation, avec une finalisati",
+     "image": "https://cdn.overlord.media/images_2_1efea221ac.jpeg"
     }
    ],
    "dossier": {
+    "registre": "economie",
+    "a_verifier": "Décision de l'Autorité de la concurrence, calendrier exact, réactions des syndicats, détails des concessions possibles.",
     "importance": 4,
-    "doublon_de": null,
-    "note_enjeu": 4,
-    "a_verifier": "Nombre exact de manifestants et de blessés (43 policiers selon The Guardian, 29 selon Euronews). Date exacte de la prise de fonction d'Eisenkot. Résultats des derniers sondages sur la popularité d'Eisenkot et de Netanyahu.",
-    "contexte": "Le 21 décembre 2026, le nouveau Premier ministre israélien Gadi Eisenkot a condamné les manifestations antigouvernementales de droite, qui ont tourné à la violence. Au moins 43 policiers ont été blessés et 45 personnes arrêtées. L'ancien Premier ministre Benjamin Netanyahu, évincé par Eisenkot, a appelé ses partisans à manifester, déclarant qu'il combattrait le gouvernement 'dans la rue et partout'. Les manifestants ont scandé des slogans anti-Arabes et lancé des pierres. Eisenkot a indirectement accusé Netanyahu d'inciter à la violence pour des gains politiques.",
-    "scenarios": {
-     "favorable": "Eisenkot parvient à rétablir l'ordre avec le soutien de la police et de la majorité parlementaire. Netanyahu perd son influence et les manifestations s'éteignent d'ici mars 2027, sans élections anticipées.",
-     "stable": "Les manifestations continuent à un rythme modéré, sans déstabiliser le gouvernement. Netanyahu reste une figure d'opposition mais ne parvient pas à provoquer de crise majeure. Le gouvernement tient jusqu'à la fin de son mandat en 2028.",
-     "degrade": "Les violences s'intensifient, avec des blessés supplémentaires et une escalade des affrontements. Netanyahu obtient le soutien d'une partie de la Knesset, forçant des élections anticipées en 2027, plongeant le pays dans une crise politique prolongée."
-    },
-    "question": "Les manifestations antigouvernementales violentes, soutenues par l'ancien Premier ministre Netanyahu, peuvent-elles déstabiliser le nouveau gouvernement d'Eisenkot au point de provoquer une crise politique ou des élections anticipées d'ici fin 2027 ?",
-    "retenu": true,
-    "accroche": "Israël : les manifestations violentes peuvent-elles faire tomber le gouvernement Eisenkot ?",
-    "rationnel": "La question : les manifestations antigouvernementales violentes, soutenues par l'ancien Premier ministre Netanyahu, peuvent-elles déstabiliser le nouveau gouvernement d'Eisenkot au point de provoquer une crise politique ou des élections anticipées d'ici fin 2027 ? L'issue est ouverte car le gouvernement Eisenkot, bien que légitime, fait face à une opposition déterminée menée par Netanyahu, qui appelle à la rue. Les forces en présence sont : d'un côté, le gouvernement et la police, qui ont déjà blessé 43 agents ; de l'autre, des manifestants de droite, parfois violents (jets de pierres, slogans anti-Arabes). Le scénario favorable verrait le gouvernement rétablir l'ordre et Netanyahu perdre son influence ; le scénario stable maintiendrait une contestation sans renversement ; le scénario dégradé pourrait conduire à des élections anticipées ou à une crise de régime. L'enjeu pour un lecteur français est la stabilité d'un allié clé au Proche-Orient, avec des répercussions sur la sécurité régionale et la politique étrangère française.",
-    "registre": "geopolitique",
+    "question": "Le rachat de SFR par Orange, Free et Bouygues Telecom peut-il remodeler le marché français des télécoms d'ici fin 2027 ?",
     "mots_cles": [
-     "Gadi Eisenkot",
-     "Benjamin Netanyahu",
-     "manifestations violentes Israël",
-     "police blessée Israël",
-     "opposition droite Israël",
-     "crise politique Israël 2026"
+     "SFR",
+     "rachat",
+     "Orange",
+     "Free",
+     "Bouygues Telecom",
+     "20,35 milliards",
+     "Altice",
+     "Autorité de la concurrence"
     ],
-    "horizon": "court",
-    "motif_ecart": ""
+    "contexte": "Le 19 décembre 2026, Bouygues Telecom, Iliad (Free) et Orange ont signé un accord engageant avec Altice France pour le rachat de SFR, valorisé à 20,35 milliards d'euros. L'accord prévoit 750 millions d'euros d'avance et des garanties sociales pour 8 000 salariés. La vente est conditionnée à l'approbation de l'Autorité de la concurrence et pourrait avoir lieu 'd'ici la fin 2027'.",
+    "scenarios": {
+     "favorable": "L'Autorité de la concurrence approuve l'opération sans conditions majeures, créant un duopole Orange-Bouygues/Free qui réduit le nombre d'opérateurs à trois et stabilise les prix.",
+     "stable": "L'opération est approuvée avec des concessions (cession de fréquences ou d'infrastructures), maintenant une concurrence partielle et des prix stables.",
+     "degrade": "L'Autorité de la concurrence bloque la vente, SFR reste indépendant mais affaibli, et le marché français des télécoms reste fragmenté avec quatre opérateurs en difficulté."
+    },
+    "retenu": true,
+    "note_enjeu": 4,
+    "accroche": "Rachat de SFR à 20,35 milliards : les télécoms français vont-ils se concentrer ?",
+    "doublon_de": null,
+    "motif_ecart": "",
+    "horizon": "moyen",
+    "rationnel": "La question : le rachat de SFR par Orange, Free et Bouygues Telecom peut-il remodeler le marché français des télécoms d'ici fin 2027 ? L'issue est ouverte car l'accord engageant a été signé le 19 décembre 2026, mais il reste soumis à l'approbation de l'Autorité de la concurrence et à des conditions sociales. Un scénario favorable verrait l'opération approuvée rapidement, créant un duopole, un scénario stable verrait des concessions imposées par le régulateur, un scénario dégradé verrait le blocage de la vente. L'enjeu pour un lecteur français est le prix des forfaits mobiles et internet, ainsi que l'emploi dans le secteur."
    },
    "decision": "écarté",
-   "motif": "porte 4 : doublon de « Israël : les manifestations rivales peuvent-elles déstabiliser le nouveau gouvernement Eis »",
+   "motif": "porte 4 : doublon de « Le rachat de SFR par Orange, Free et Bouygues Telecom peut-il remodeler le marché français »",
+   "domaine": "economie"
+  },
+  {
+   "id": "lecteurs-du-monde-romans-films-jeux-video-votez-pour-vos-uvr",
+   "rang": 29,
+   "titre_brut": "Lecteurs du « Monde » : romans, films, jeux vidéo… votez pour vos œuvres préférées de 2026",
+   "score": {
+    "couverture": 13.3,
+    "diversite": 2.5,
+    "profondeur": 20,
+    "fraicheur": 15,
+    "nouveaute": 15,
+    "total": 65.8
+   },
+   "theme": "culture-streaming",
+   "saturation_theme": {
+    "theme": "culture-streaming",
+    "editions_14j": 0
+   },
+   "registres_probables": [
+    "france",
+    "culture"
+   ],
+   "medias": [
+    "Le Monde",
+    "Télérama"
+   ],
+   "pays": [
+    "FR"
+   ],
+   "familles": [
+    "actu",
+    "fond"
+   ],
+   "date_la_plus_recente": "2026-12-21T11:21:18+01:00",
+   "articles": [
+    {
+     "source": "Le Monde — Décodeurs",
+     "titre": "Lecteurs du « Monde » : romans, films, jeux vidéo… votez pour vos œuvres préférées de 2026",
+     "lien": "https://www.lemonde.fr/les-decodeurs/article/2026/12/09/lecteurs-du-monde-romans-films-jeux-video-votez-pour-vos-uvres-preferees-de-2026_6819785_4355770.html",
+     "resume": "Alors que la fin de l’année approche, l’heure est à la fête, mais aussi aux bilans. Nous vous proposons de réaliser un classement des œuvres parues cette année qui vous ont le plus marqué.",
+     "image": "https://img.lemde.fr/2026/12/08/250/0/3000/1500/644/322/60/0/d22459c_upload-1-8qjm98dufpqz-vote-ge-ne-ral-1.jpg"
+    },
+    {
+     "source": "Télérama",
+     "titre": "Votez pour votre couverture préférée de “Télérama” en 2026",
+     "lien": "https://www.telerama.fr/debats-reportages/votez-pour-votre-couverture-preferee-de-telerama-en-2026-7034449.php",
+     "resume": "Jusqu’au 23 décembre, choisissez votre couverture favorite parmi les 52 publiées cette année. Vous gagnerez peut-être une affiche de celle qui aura remporté les suffrages. À vos claviers !",
+     "image": "https://focus.telerama.fr/2026/12/18/534/580/3272/2181/968/546/60/0/01135a0_upload-1-k20fhlwnivvu-couvs2026.png"
+    }
+   ],
+   "dossier": {
+    "registre": "culture",
+    "a_verifier": "",
+    "importance": 1,
+    "question": "",
+    "mots_cles": [],
+    "contexte": "",
+    "scenarios": {
+     "favorable": "",
+     "stable": "",
+     "degrade": ""
+    },
+    "retenu": false,
+    "note_enjeu": 0,
+    "accroche": "",
+    "doublon_de": null,
+    "motif_ecart": "Simple appel à vote pour un classement d'œuvres, sans enjeu prospectif.",
+    "horizon": "",
+    "rationnel": ""
+   },
+   "decision": "écarté",
+   "motif": "porte 2 : Simple appel à vote pour un classement d'œuvres, sans enjeu prospectif.",
+   "domaine": "culture"
+  },
+  {
+   "id": "tha-lande-les-autorites-ouvrent-une-enquete-pour-trafic-d-et",
+   "rang": 30,
+   "titre_brut": "Thaïlande : les autorités ouvrent une enquête pour trafic d'êtres humains, des migrants découverts sur des îles",
+   "score": {
+    "couverture": 13.3,
+    "diversite": 2.5,
+    "profondeur": 20,
+    "fraicheur": 15,
+    "nouveaute": 15,
+    "total": 65.8
+   },
+   "theme": null,
+   "saturation_theme": {
+    "theme": null,
+    "editions_14j": 0
+   },
+   "registres_probables": [
+    "culture",
+    "geopolitique"
+   ],
+   "medias": [
+    "France Culture",
+    "Le Monde"
+   ],
+   "pays": [
+    "FR"
+   ],
+   "familles": [
+    "actu",
+    "fond"
+   ],
+   "date_la_plus_recente": "2026-12-21T07:51:37+00:00",
+   "articles": [
+    {
+     "source": "Le Monde — Asie-Pacifique",
+     "titre": "Thaïlande : plus de 120 personnes originaires du Bangladesh et de Birmanie découvertes sur une île ; une enquête pour traite d’êtres humains ouverte",
+     "lien": "https://www.lemonde.fr/international/article/2026/12/20/thailande-plus-de-120-personnes-originaires-du-bangladesh-et-de-birmanie-decouvertes-sur-une-ile-une-enquete-pour-traite-d-etres-humains-ouverte_6823733_3210.html",
+     "resume": "Le groupe de migrants a été pris en charge par les autorités et fait l’objet d’examens médicaux et d’entretiens visant à déterminer si ses membres ont été victimes de traite d’êtres humains, a fait savoir la police des f",
+     "image": "https://img.lemde.fr/2026/12/20/312/0/5384/2692/644/322/60/0/ed8f6aa_upload-1-3rus2b9ztlx4-2025-11-10t042703z-1478559263-rc2ethacb7sl-rtrmadp-3-malaysia-myanmar-capsize.JPG"
+    },
+    {
+     "source": "France Culture",
+     "titre": "Thaïlande : les autorités ouvrent une enquête pour trafic d'êtres humains, des migrants découverts sur des îles",
+     "lien": "https://www.radiofrance.fr/franceculture/thailande-les-autorites-ouvrent-une-enquete-pour-trafic-d-etres-humains-des-migrants-decouverts-sur-des-iles-8510890",
+     "resume": "Plus de 120 migrants ont été découverts, retenus dans des camps cachés dans la jungle sur des îles de la province de Krabi, au large de la Thaïlande. Une partie d'entre eux sont des Rohingyas, qui tentaient de partir en ",
+     "image": "https://www.radiofrance.fr/pikapi/images/e2835a20-41a1-44b1-a091-061091db47f7/720x405?webp=false"
+    },
+    {
+     "source": "France Culture",
+     "titre": "Thaïlande : les autorités ouvrent une enquête pour trafic d'êtres humains",
+     "lien": "https://www.radiofrance.fr/franceculture/podcasts/la-revue-de-presse-internationale/la-revue-de-presse-internationale-emission-du-lundi-21-decembre-2026-9489107",
+     "resume": "Plus de 120 personnes retenues sur une île ont été découvertes au large des côtes thaïlandaises, dans la mer d'Andaman. Des migrants retrouvés dans un camp à l'écart des paysages de rêve, sur une des îles paradisiaques d",
+     "image": "https://www.radiofrance.fr/pikapi/images/b07cd14b-4a20-4b35-b51a-7e595a8e1d0f/720x405?webp=false"
+    }
+   ],
+   "dossier": {
+    "contexte": "",
+    "question": "",
+    "importance": 2,
+    "retenu": false,
+    "registre": "geopolitique",
+    "scenarios": {
+     "favorable": "",
+     "stable": "",
+     "degrade": ""
+    },
+    "horizon": "",
+    "rationnel": "",
+    "accroche": "",
+    "motif_ecart": "Fait divers local (trafic de migrants) sans mécanisme de fond ni issue ouverte pour un lecteur français.",
+    "doublon_de": null,
+    "note_enjeu": 1,
+    "a_verifier": "",
+    "mots_cles": []
+   },
+   "decision": "écarté",
+   "motif": "porte 6 : section « Géopolitique » déjà approvisionnée (81 sujets en attente)",
    "domaine": "geopolitique"
   },
   {
    "id": "pierre-lemaitre-ecrit-aux-boomeurs-la-jeunesse-est-en-grande",
-   "rang": 30,
+   "rang": 31,
    "titre_brut": "Pierre Lemaitre écrit aux « boomeurs » : « La jeunesse est en grande partie révoltée contre le monde que nous avons fabriqué »",
    "score": {
     "couverture": 13.3,
@@ -2736,7 +2815,7 @@
   },
   {
    "id": "ce-qu-il-faut-retenir-de-l-actualite-du-week-end-des-19-et-2",
-   "rang": 31,
+   "rang": 32,
    "titre_brut": "Ce qu’il faut retenir de l’actualité du week-end des 19 et 20 décembre",
    "score": {
     "couverture": 13.3,
@@ -2814,7 +2893,7 @@
   },
   {
    "id": "seine-saint-denis-apres-la-mort-d-un-homme-dans-un-commissar",
-   "rang": 32,
+   "rang": 33,
    "titre_brut": "Seine-Saint-Denis : Après la mort d’un homme dans un commissariat, les causes « pas encore déterminées »",
    "score": {
     "couverture": 13.3,
@@ -2885,7 +2964,7 @@
   },
   {
    "id": "intelligence-artificielle-ce-pari-fou-de-lire-dans-nos-pense",
-   "rang": 33,
+   "rang": 34,
    "titre_brut": "Intelligence artificielle : ce pari fou de lire dans nos pensées",
    "score": {
     "couverture": 20.0,
@@ -2964,9 +3043,88 @@
    "domaine": "sciences"
   },
   {
-   "id": "guerre-en-ukraine-un-batiment-de-l-alliance-fran-aise-endomm",
-   "rang": 34,
-   "titre_brut": "Guerre en Ukraine : un bâtiment de l’Alliance française endommagé par un bombardement russe",
+   "id": "10-romans-qui-explorent-le-futur-a-mettre-sous-le-sapin",
+   "rang": 35,
+   "titre_brut": "10 romans qui explorent le futur à mettre sous le sapin",
+   "score": {
+    "couverture": 20.0,
+    "diversite": 2.5,
+    "profondeur": 20,
+    "fraicheur": 15,
+    "nouveaute": 8,
+    "total": 65.5
+   },
+   "theme": "ia",
+   "saturation_theme": {
+    "theme": "ia",
+    "editions_14j": 1
+   },
+   "registres_probables": [
+    "economie",
+    "france"
+   ],
+   "medias": [
+    "Challenges",
+    "Regards",
+    "Usbek & Rica"
+   ],
+   "pays": [
+    "FR"
+   ],
+   "familles": [
+    "actu",
+    "fond"
+   ],
+   "date_la_plus_recente": "2026-12-20T16:00:00+00:00",
+   "articles": [
+    {
+     "source": "Challenges",
+     "titre": "Amazon sait déjà ce que vous allez mettre sous le sapin : dans les coulisses de son incroyable fabrique de Noël",
+     "lien": "https://www.challenges.fr/entreprise/commerce-et-distribution/amazon-sait-deja-ce-que-vous-allez-mettre-sous-le-sapin-dans-les-coulisses-de-son-incroyable-fabrique-de-noel_647650",
+     "resume": "Le groupe américain a inauguré en grande pompe cette semaine une gigantesque plateforme logistique à quarante minutes de route de Paris, bourrée de robotique et d’intelligence artificielle, qui va lui permettre de tenir ",
+     "image": "https://www.challenges.fr/_ipx/f_jpg&s_1200x630&enlarge_true/cha%2Fstatic%2F2026-12%2F66672.HR_2.jpeg%3FVersionId%3DKtvJjkpLIHDnrcIyq1Ud.qOrnltyigaT"
+    },
+    {
+     "source": "Regards",
+     "titre": "Deux petits livres à mettre sous le sapin",
+     "lien": "https://regards.fr/deux-petits-livres-a-mettre-sous-le-sapin/?utm_source=rss&utm_medium=rss&utm_campaign=deux-petits-livres-a-mettre-sous-le-sapin",
+     "resume": "Notre chroniqueur Bernard Marx n'en finit plus de désespérer d'Emmanuel Macron. Alors il propose d'essayer de se remonter le moral avec deux lectures : le « Manifeste de Paris contre l'oligarchie internationale » et « Le"
+    },
+    {
+     "source": "Usbek & Rica",
+     "titre": "10 romans qui explorent le futur à mettre sous le sapin",
+     "lien": "https://usbeketrica.com/fr/article/10-romans-qui-explorent-le-futur-a-mettre-sous-le-sapin",
+     "resume": "À quelques jours de Noël, la rédaction d’Usbek & Rica vous a concocté une sélection de dix romans à mettre au pied du sapin... ou à s'offrir à soi-même."
+    }
+   ],
+   "dossier": {
+    "registre": "culture",
+    "a_verifier": "",
+    "importance": 1,
+    "question": "",
+    "mots_cles": [],
+    "contexte": "",
+    "scenarios": {
+     "favorable": "",
+     "stable": "",
+     "degrade": ""
+    },
+    "retenu": false,
+    "note_enjeu": 0,
+    "accroche": "",
+    "doublon_de": null,
+    "motif_ecart": "Simple sélection de romans de science-fiction, sans enjeu prospectif.",
+    "horizon": "",
+    "rationnel": ""
+   },
+   "decision": "écarté",
+   "motif": "porte 2 : Simple sélection de romans de science-fiction, sans enjeu prospectif.",
+   "domaine": "culture"
+  },
+  {
+   "id": "ukraine-au-moins-quatre-morts-dans-des-frappes-russes-a-zapo",
+   "rang": 36,
+   "titre_brut": "Ukraine : au moins quatre morts dans des frappes russes à Zaporijjia",
    "score": {
     "couverture": 20.0,
     "diversite": 2.5,
@@ -3020,32 +3178,116 @@
     }
    ],
    "dossier": {
-    "contexte": "",
-    "question": "",
-    "importance": 3,
-    "retenu": false,
     "registre": "geopolitique",
+    "a_verifier": "",
+    "importance": 3,
+    "question": "",
+    "mots_cles": [],
+    "contexte": "",
     "scenarios": {
      "favorable": "",
      "stable": "",
      "degrade": ""
     },
-    "horizon": "",
-    "rationnel": "",
+    "retenu": false,
+    "note_enjeu": 0,
     "accroche": "",
-    "motif_ecart": "Fait de guerre quotidien, pas d'issue ouverte spécifique.",
     "doublon_de": null,
-    "note_enjeu": 1,
-    "a_verifier": "",
-    "mots_cles": []
+    "motif_ecart": "Fait du jour : bilan de frappes russes, sans enjeu prospectif nouveau par rapport aux dossiers déjà en file sur la guerre en Ukraine.",
+    "horizon": "",
+    "rationnel": ""
    },
    "decision": "écarté",
    "motif": "porte 6 : section « Géopolitique » déjà approvisionnée (81 sujets en attente)",
    "domaine": "geopolitique"
   },
   {
+   "id": "week-end-record-au-box-office-americain-avec-les-sorties-sim",
+   "rang": 37,
+   "titre_brut": "Week-end record au box-office américain avec les sorties simultanées des films \"Avengers Doomsday\" et \"Dune 3\"",
+   "score": {
+    "couverture": 26.7,
+    "diversite": 7.5,
+    "profondeur": 0,
+    "fraicheur": 15,
+    "nouveaute": 15,
+    "total": 64.2
+   },
+   "theme": "culture-streaming",
+   "saturation_theme": {
+    "theme": "culture-streaming",
+    "editions_14j": 0
+   },
+   "registres_probables": [
+    "geopolitique",
+    "economie",
+    "culture"
+   ],
+   "medias": [
+    "BBC",
+    "Euronews",
+    "France Info",
+    "Journal du Geek"
+   ],
+   "pays": [
+    "EU",
+    "FR",
+    "GB"
+   ],
+   "familles": [
+    "actu"
+   ],
+   "date_la_plus_recente": "2026-12-21T11:22:51+01:00",
+   "articles": [
+    {
+     "source": "France Info — monde",
+     "titre": "Week-end record au box-office américain avec les sorties simultanées des films \"Avengers Doomsday\" et \"Dune 3\"",
+     "lien": "https://www.franceinfo.fr/culture/cinema/week-end-record-au-box-office-americain-avec-avengers-doomsday-et-dune-3_8338403.html#xtor=RSS-3-%5Bmonde%5D",
+     "resume": "Les salles de cinéma américaines n'avaient jamais engrangé autant d'argent en un week-end. Porté par les sorties simultanées des deux blockbusters, le box-office a atteint près de 460 millions de dollars.",
+     "image": "https://www.franceinfo.fr/pictures/E_OnZ9DC2gw1U7xGUtv-FWi8qIk/0x0:6219x3498/432x243/filters:format(jpg)/2026/12/21/6b28f97901ece433739719.jpg"
+    },
+    {
+     "source": "France Info — économie",
+     "titre": "Week-end record au box-office américain avec les sorties simultanées des films \"Avengers Doomsday\" et \"Dune 3\"",
+     "lien": "https://www.franceinfo.fr/culture/cinema/week-end-record-au-box-office-americain-avec-avengers-doomsday-et-dune-3_8338403.html#xtor=RSS-3-%5Beconomie%5D",
+     "resume": "Les salles de cinéma américaines n'avaient jamais engrangé autant d'argent en un week-end. Porté par les sorties simultanées des deux blockbusters, le box-office a atteint près de 460 millions de dollars.",
+     "image": "https://www.franceinfo.fr/pictures/E_OnZ9DC2gw1U7xGUtv-FWi8qIk/0x0:6219x3498/432x243/filters:format(jpg)/2026/12/21/6b28f97901ece433739719.jpg"
+    },
+    {
+     "source": "France Info — culture",
+     "titre": "Week-end record au box-office américain avec les sorties simultanées des films \"Avengers Doomsday\" et \"Dune 3\"",
+     "lien": "https://www.franceinfo.fr/culture/cinema/week-end-record-au-box-office-americain-avec-avengers-doomsday-et-dune-3_8338403.html#xtor=RSS-3-%5Bculture%5D",
+     "resume": "Les salles de cinéma américaines n'avaient jamais engrangé autant d'argent en un week-end. Porté par les sorties simultanées des deux blockbusters, le box-office a atteint près de 460 millions de dollars.",
+     "image": "https://www.franceinfo.fr/pictures/E_OnZ9DC2gw1U7xGUtv-FWi8qIk/0x0:6219x3498/432x243/filters:format(jpg)/2026/12/21/6b28f97901ece433739719.jpg"
+    }
+   ],
+   "dossier": {
+    "registre": "culture",
+    "a_verifier": "",
+    "importance": 2,
+    "question": "",
+    "mots_cles": [],
+    "contexte": "",
+    "scenarios": {
+     "favorable": "",
+     "stable": "",
+     "degrade": ""
+    },
+    "retenu": false,
+    "note_enjeu": 0,
+    "accroche": "",
+    "doublon_de": null,
+    "motif_ecart": "Résultat ponctuel : record de box-office sur un week-end, sans enjeu prospectif.",
+    "horizon": "",
+    "rationnel": ""
+   },
+   "decision": "écarté",
+   "motif": "porte 2 : Résultat ponctuel : record de box-office sur un week-end, sans enjeu prospectif.",
+   "domaine": "culture"
+  },
+  {
    "id": "est-de-la-rdc-a-minembwe-la-crise-humanitaire-vire-au-bras-d",
-   "rang": 35,
+   "rang": 38,
    "titre_brut": "Est de la RDC : à Minembwe, la crise humanitaire vire au bras de fer diplomatique",
    "score": {
     "couverture": 13.3,
@@ -3126,7 +3368,7 @@
   },
   {
    "id": "qu-ils-le-veuillent-ou-non-les-partisans-du-moins-d-europe-p",
-   "rang": 36,
+   "rang": 39,
    "titre_brut": "« Qu’ils le veuillent ou non, les partisans du “moins d’Europe” programment sa destruction »",
    "score": {
     "couverture": 13.3,
@@ -3199,7 +3441,7 @@
   },
   {
    "id": "science-rules-out-possibility-that-the-star-of-bethlehem-was",
-   "rang": 37,
+   "rang": 40,
    "titre_brut": "Science rules out possibility that the Star of Bethlehem was an astronomical phenomenon: ‘It is inconsistent with a natural celestial object’",
    "score": {
     "couverture": 13.3,
@@ -3271,7 +3513,7 @@
   },
   {
    "id": "inondations-au-moins-21-personnes-tuees-en-equateur-en-etat-",
-   "rang": 38,
+   "rang": 41,
    "titre_brut": "Inondations : au moins 21 personnes tuées en Equateur, en état d’urgence face au phénomène El Niño",
    "score": {
     "couverture": 26.7,
@@ -3360,7 +3602,7 @@
   },
   {
    "id": "soudan-des-dizaines-de-morts-dont-des-enfants-tues-en-plein-",
-   "rang": 39,
+   "rang": 42,
    "titre_brut": "Soudan : des dizaines de morts, dont des enfants, tués en plein match de football dans un camp",
    "score": {
     "couverture": 26.7,
@@ -3450,7 +3692,7 @@
   },
   {
    "id": "crise-du-sens-au-travail-ce-que-les-salaries-defendent-en-de",
-   "rang": 40,
+   "rang": 43,
    "titre_brut": "Crise du sens au travail : ce que les salariés défendent en désobéissant",
    "score": {
     "couverture": 13.3,
@@ -3523,7 +3765,7 @@
   },
   {
    "id": "your-top-10-most-read-articles-on-the-interpreter-2026",
-   "rang": 41,
+   "rang": 44,
    "titre_brut": "Your top 10 most-read articles on The Interpreter, 2026",
    "score": {
     "couverture": 13.3,
@@ -3596,7 +3838,7 @@
   },
   {
    "id": "not-us-china-or-korea-this-stock-market-stole-the-show-in-20",
-   "rang": 42,
+   "rang": 45,
    "titre_brut": "Not US, China Or Korea: This Stock Market Stole The Show In 2026, Where India Stands?",
    "score": {
     "couverture": 13.3,
@@ -3668,7 +3910,7 @@
   },
   {
    "id": "un-plan-de-dix-ans-pour-reprendre-le-contr-le-andy-burnham-p",
-   "rang": 43,
+   "rang": 46,
    "titre_brut": "\"Un plan de dix ans pour reprendre le contrôle\" : Andy Burnham prépare un vrai virage politique au Royaume-Uni",
    "score": {
     "couverture": 13.3,
@@ -3749,7 +3991,7 @@
   },
   {
    "id": "burundi-dismisses-rebel-claims-over-drone-attacks-in-eastern",
-   "rang": 44,
+   "rang": 47,
    "titre_brut": "Burundi dismisses rebel claims over drone attacks in eastern DR Congo",
    "score": {
     "couverture": 13.3,
@@ -3829,7 +4071,7 @@
   },
   {
    "id": "eu-floats-access-to-japan-south-korea-for-car-parts-if-align",
-   "rang": 45,
+   "rang": 48,
    "titre_brut": "EU floats access to Japan, South Korea for car parts if aligned on China",
    "score": {
     "couverture": 13.3,
@@ -3910,7 +4152,7 @@
   },
   {
    "id": "russian-chinese-scientists-exchange-fire-over-milestone-supe",
-   "rang": 46,
+   "rang": 49,
    "titre_brut": "Russian, Chinese scientists exchange fire over milestone superconductor material discovery",
    "score": {
     "couverture": 13.3,
@@ -3983,7 +4225,7 @@
   },
   {
    "id": "de-l-estonie-a-la-serbie-comment-vladimir-poutine-mene-une-g",
-   "rang": 47,
+   "rang": 50,
    "titre_brut": "De l’Estonie à la Serbie, comment Vladimir Poutine mène une guerre de l’ombre pour préserver l'influence russe en Europe",
    "score": {
     "couverture": 13.3,
@@ -4057,7 +4299,7 @@
   },
   {
    "id": "et-si-l-intelligence-artificielle-venait-a-bout-de-notre-cry",
-   "rang": 48,
+   "rang": 51,
    "titre_brut": "Et si l'intelligence artificielle venait à bout de notre cryptographie avant les ordinateurs quantiques ?",
    "score": {
     "couverture": 13.3,
@@ -4129,7 +4371,7 @@
   },
   {
    "id": "the-courage-to-speak-out-and-defend-human-rights",
-   "rang": 49,
+   "rang": 52,
    "titre_brut": "The courage to speak out and defend human rights",
    "score": {
     "couverture": 13.3,
@@ -4201,7 +4443,7 @@
   },
   {
    "id": "jean-noel-barrot-est-brievement-entre-dans-gaza-une-premiere",
-   "rang": 50,
+   "rang": 53,
    "titre_brut": "Jean-Noël Barrot est brièvement entré dans Gaza, une première pour un ministre des Affaires étrangères depuis le début de la guerre",
    "score": {
     "couverture": 40.0,
@@ -4296,7 +4538,7 @@
   },
   {
    "id": "the-costs-of-lutnick-s-blame-game-defense",
-   "rang": 51,
+   "rang": 54,
    "titre_brut": "The Costs of Lutnick’s Blame-Game Defense",
    "score": {
     "couverture": 13.3,
@@ -4369,7 +4611,7 @@
   },
   {
    "id": "first-showings-of-dune-part-three-in-china-reportedly-cancel",
-   "rang": 52,
+   "rang": 55,
    "titre_brut": "First showings of Dune: Part Three in China reportedly cancelled after Dalai Lama comment",
    "score": {
     "couverture": 26.7,
@@ -4451,7 +4693,7 @@
   },
   {
    "id": "budget-le-haut-conseil-juge-credible-la-cible-des-5-en-2027-",
-   "rang": 53,
+   "rang": 56,
    "titre_brut": "Budget : le Haut Conseil juge crédible la cible des 5 % en 2027... au prix d'une fiscalité alourdie",
    "score": {
     "couverture": 20.0,
@@ -4536,352 +4778,98 @@
    "domaine": "economie"
   },
   {
-   "id": "generation-z-au-travail-les-malentendus-viennent-des-codes-a",
-   "rang": 54,
-   "titre_brut": "Génération Z au travail : les malentendus viennent des codes appris, pas des valeurs",
+   "id": "israel-gadi-eisenkot-condamne-les-manifestations-antigouvern",
+   "rang": 57,
+   "titre_brut": "Israël : Gadi Eisenkot condamne les manifestations antigouvernementales marquées par des violences",
    "score": {
-    "couverture": 6.7,
-    "diversite": 2.5,
-    "profondeur": 20,
-    "fraicheur": 15,
-    "nouveaute": 15,
-    "total": 59.2
-   },
-   "theme": null,
-   "saturation_theme": {
-    "theme": null,
-    "editions_14j": 0
-   },
-   "registres_probables": [
-    "economie"
-   ],
-   "medias": [
-    "The Conversation"
-   ],
-   "pays": [
-    "FR"
-   ],
-   "familles": [
-    "fond"
-   ],
-   "date_la_plus_recente": "2026-12-21T10:21:16+00:00",
-   "articles": [
-    {
-     "source": "The Conversation — économie",
-     "titre": "Génération Z au travail : les malentendus viennent des codes appris, pas des valeurs",
-     "lien": "https://theconversation.com/generation-z-au-travail-les-malentendus-viennent-des-codes-appris-pas-des-valeurs-298945",
-     "resume": "Aux États-Unis, les jeunes travailleurs partagent souvent les valeurs de leurs collègues plus âgés, mais ils ont appris les codes du travail dans un environnement différent."
-    }
-   ],
-   "dossier": {
-    "motif_ecart": "Article d'analyse sans événement déclencheur ni issue ouverte chiffrable.",
-    "contexte": "",
-    "horizon": "",
-    "registre": "france",
-    "a_verifier": "",
-    "mots_cles": [],
-    "doublon_de": null,
-    "accroche": "",
-    "question": "",
-    "note_enjeu": 0,
-    "scenarios": {
-     "favorable": "",
-     "stable": "",
-     "degrade": ""
-    },
-    "importance": 1,
-    "rationnel": "",
-    "retenu": false
-   },
-   "decision": "écarté",
-   "motif": "porte 6 : section « Actu. française » déjà approvisionnée (21 sujets en attente)",
-   "domaine": "france"
-  },
-  {
-   "id": "rachat-de-sfr-bouygues-telecom-free-et-orange-signent-et-pre",
-   "rang": 55,
-   "titre_brut": "Rachat de SFR : BOUYGUES TELECOM, FREE et ORANGE signent et prévoient 750 millions d’euros d’avance",
-   "score": {
-    "couverture": 26.7,
-    "diversite": 2.5,
+    "couverture": 33.3,
+    "diversite": 10.0,
     "profondeur": 0,
     "fraicheur": 15,
-    "nouveaute": 15,
-    "total": 59.2
+    "nouveaute": 1,
+    "total": 59.3
    },
-   "theme": null,
+   "theme": "moyen-orient",
    "saturation_theme": {
-    "theme": null,
-    "editions_14j": 0
+    "theme": "moyen-orient",
+    "editions_14j": 2
    },
    "registres_probables": [
-    "sciences",
-    "economie"
+    "geopolitique"
    ],
    "medias": [
-    "Challenges",
-    "FrenchWeb",
-    "Next",
-    "ZDNet France"
+    "Euronews",
+    "New York Times",
+    "The Globe and Mail",
+    "The Guardian",
+    "Washington Post"
    ],
    "pays": [
-    "FR"
+    "CA",
+    "EU",
+    "GB",
+    "US"
    ],
    "familles": [
     "actu"
    ],
-   "date_la_plus_recente": "2026-12-21T10:12:13+00:00",
+   "date_la_plus_recente": "2026-12-21T06:33:16+01:00",
    "articles": [
     {
-     "source": "Challenges",
-     "titre": "Bouygues Telecom, Free et Orange signent un « accord engageant » pour le rachat de SFR, la vente pourrait avoir lieu « d’ici la fin 2027 »",
-     "lien": "https://www.challenges.fr/entreprise/telecoms/bouygues-telecom-free-et-orange-signent-un-accord-engageant-pour-le-rachat-de-sfr-la-vente-pourrait-avoir-lieu-dici-la-fin-2027_647710",
-     "resume": "Bouygues Telecom, Iliad (Free) et Orange ont signé avec Altice France, maison mère de SFR, un « accord engageant » en vue de la vente de l’opérateur, qui reste soumise à l’autorisation de l’Autorité de la concurrence, on",
-     "image": "https://www.challenges.fr/_ipx/f_jpg&s_1200x630&enlarge_true/cha%2Fstatic%2F2026-12%2F66782.HR_0.jpg%3FVersionId%3Dy.lPLbdIZmkbED6NKVjLO5ElFYT1Anwj"
+     "source": "Euronews",
+     "titre": "Israel's newly-appointed Prime Minister Eisenkot condemns anti-government demonstrations that turned violent",
+     "lien": "https://www.euronews.com/2026/12/21/israels-newly-appointed-prime-minister-eisenkot-condemns-anti-government-demonstrations-th",
+     "resume": "Eisenkot, who ousted Netanyahu – Israel’s longest serving premier – indirectly accused his predecessor of inciting violence and chaos to achieve political gains, while other ministers in his cabinet openly slammed Netany"
     },
     {
-     "source": "ZDNet France",
-     "titre": "Rachat de SFR : Bouygues Telecom, Free et Orange signent un accord à 20,35 milliards d’euros",
-     "lien": "https://www.zdnet.fr/actualites/rachat-de-sfr-bouygues-telecom-free-et-orange-signent-un-accord-a-2035-milliards-deuros-510593.htm#xtor=RSS-1",
-     "resume": "Bouygues Telecom, Free-Groupe iliad et Orange ont signé le 19 décembre 2026 un accord engageant avec Altice France pour reprendre SFR à 20,35 milliards d’euros. Assorti d’un accord social pour 8 000 salariés, ce projet a",
-     "image": "https://www.zdnet.fr/wp-content/uploads/zdnet/2025/05/sfr_1300.jpg"
+     "source": "Euronews",
+     "titre": "At least 29 police officers injured as Israeli anti-government protests turn violent",
+     "lien": "https://www.euronews.com/2026/12/20/at-least-29-police-officers-injured-as-israeli-anti-government-protests-turn-violent",
+     "resume": "Former prime minister Benjamin Netanyahu had earlier told his supporters he would fight against Gadi Eisenkot's new government \"in the streets and everywhere.\""
     },
     {
-     "source": "Next (ex-Next INpact)",
-     "titre": "Rachat de SFR : engagements signés, y compris avec les syndicats",
-     "lien": "https://next.ink/274965/rachat-de-sfr-engagements-signes-y-compris-avec-les-syndicats/",
-     "resume": "Une nouvelle étape importante est franchie dans la vente de SFR (2e opérateur français) avec la signature de deux accords. Le premier engageant avec Bouygues Telecom, Free et Orange pour les activités télécoms, le second",
-     "image": "https://next.ink/wp-content/uploads/2025/10/Sfr.webp"
+     "source": "The Guardian — monde",
+     "titre": "Israeli PM Eisenkot condemns violence at rightwing protests as 43 police injured",
+     "lien": "https://www.theguardian.com/world/2026/dec/20/gadi-eisenkot-condemns-violence-rightwing-protests-israel-police-injured",
+     "resume": "Prime minister urges opposition to ‘act responsibly’ after Netanyahu said he would fight against government ‘in the streets and everywhere’ The Israeli prime minister, Gadi Eisenkot, has condemned violence during mass ri",
+     "image": "https://i.guim.co.uk/img/media/162e6620601acd2ad087a90f27b31c03c147c733/254_0_2368_1894/master/2368.jpg?width=140&quality=85&auto=format&fit=max&s=76d9b2c1b47e1fdcd7657011717a91b6"
     }
    ],
    "dossier": {
-    "contexte": "Le 19 décembre 2026, Bouygues Telecom, Iliad (Free) et Orange ont signé un accord engageant avec Altice France pour racheter SFR pour 20,35 milliards d'euros. L'accord prévoit une avance de 750 millions d'euros. La vente est soumise à l'autorisation de l'Autorité de la concurrence, avec une possible clôture d'ici fin 2027. Un accord social a été signé pour 8 000 salariés.",
-    "question": "Le rachat de SFR par Orange, Free et Bouygues Telecom pour 20,35 milliards d'euros sera-t-il autorisé par l'Autorité de la concurrence d'ici fin 2027 ?",
     "importance": 4,
+    "doublon_de": null,
+    "note_enjeu": 4,
+    "a_verifier": "Nombre exact de manifestants et de blessés (43 policiers selon The Guardian, 29 selon Euronews). Date exacte de la prise de fonction d'Eisenkot. Résultats des derniers sondages sur la popularité d'Eisenkot et de Netanyahu.",
+    "contexte": "Le 21 décembre 2026, le nouveau Premier ministre israélien Gadi Eisenkot a condamné les manifestations antigouvernementales de droite, qui ont tourné à la violence. Au moins 43 policiers ont été blessés et 45 personnes arrêtées. L'ancien Premier ministre Benjamin Netanyahu, évincé par Eisenkot, a appelé ses partisans à manifester, déclarant qu'il combattrait le gouvernement 'dans la rue et partout'. Les manifestants ont scandé des slogans anti-Arabes et lancé des pierres. Eisenkot a indirectement accusé Netanyahu d'inciter à la violence pour des gains politiques.",
+    "scenarios": {
+     "favorable": "Eisenkot parvient à rétablir l'ordre avec le soutien de la police et de la majorité parlementaire. Netanyahu perd son influence et les manifestations s'éteignent d'ici mars 2027, sans élections anticipées.",
+     "stable": "Les manifestations continuent à un rythme modéré, sans déstabiliser le gouvernement. Netanyahu reste une figure d'opposition mais ne parvient pas à provoquer de crise majeure. Le gouvernement tient jusqu'à la fin de son mandat en 2028.",
+     "degrade": "Les violences s'intensifient, avec des blessés supplémentaires et une escalade des affrontements. Netanyahu obtient le soutien d'une partie de la Knesset, forçant des élections anticipées en 2027, plongeant le pays dans une crise politique prolongée."
+    },
+    "question": "Les manifestations antigouvernementales violentes, soutenues par l'ancien Premier ministre Netanyahu, peuvent-elles déstabiliser le nouveau gouvernement d'Eisenkot au point de provoquer une crise politique ou des élections anticipées d'ici fin 2027 ?",
     "retenu": true,
-    "registre": "economie",
-    "scenarios": {
-     "favorable": "L'Autorité de la concurrence approuve le rachat sans conditions majeures, permettant une intégration rapide. Le marché français passe de quatre à trois opérateurs, avec des synergies de coûts.",
-     "stable": "L'Autorité impose des conditions (cession de fréquences, obligations de couverture), repoussant la clôture à 2028. Les prix pour les consommateurs restent stables.",
-     "degrade": "L'Autorité bloque le rachat pour cause de concurrence insuffisante, ou les conditions imposées sont trop lourdes, conduisant à l'abandon de l'accord. SFR reste indépendant."
-    },
-    "horizon": "court",
-    "rationnel": "La question : le rachat de SFR par Orange, Free et Bouygues Telecom pour 20,35 milliards d'euros sera-t-il autorisé par l'Autorité de la concurrence d'ici fin 2027 ? L'issue est ouverte car l'accord engageant a été signé le 19 décembre 2026, mais il reste soumis à l'approbation de l'Autorité de la concurrence, qui pourrait exiger des remèdes (cession de fréquences, engagements sur les prix). Les syndicats ont signé un accord social pour 8 000 salariés. L'enjeu pour un lecteur français est l'impact sur les prix des forfaits mobiles et fixes, et la concurrence dans le secteur.",
-    "accroche": "SFR racheté par Orange, Free et Bouygues : le marché français des télécoms va-t-il se concentrer ?",
-    "motif_ecart": "",
-    "doublon_de": null,
-    "note_enjeu": 5,
-    "a_verifier": "Confirmer le montant exact de l'accord, les conditions de l'Autorité de la concurrence, et l'échéance de clôture.",
+    "accroche": "Israël : les manifestations violentes peuvent-elles faire tomber le gouvernement Eisenkot ?",
+    "rationnel": "La question : les manifestations antigouvernementales violentes, soutenues par l'ancien Premier ministre Netanyahu, peuvent-elles déstabiliser le nouveau gouvernement d'Eisenkot au point de provoquer une crise politique ou des élections anticipées d'ici fin 2027 ? L'issue est ouverte car le gouvernement Eisenkot, bien que légitime, fait face à une opposition déterminée menée par Netanyahu, qui appelle à la rue. Les forces en présence sont : d'un côté, le gouvernement et la police, qui ont déjà blessé 43 agents ; de l'autre, des manifestants de droite, parfois violents (jets de pierres, slogans anti-Arabes). Le scénario favorable verrait le gouvernement rétablir l'ordre et Netanyahu perdre son influence ; le scénario stable maintiendrait une contestation sans renversement ; le scénario dégradé pourrait conduire à des élections anticipées ou à une crise de régime. L'enjeu pour un lecteur français est la stabilité d'un allié clé au Proche-Orient, avec des répercussions sur la sécurité régionale et la politique étrangère française.",
+    "registre": "geopolitique",
     "mots_cles": [
-     "SFR",
-     "rachat",
-     "Orange",
-     "Free",
-     "Bouygues Telecom",
-     "20",
-     "35 milliards",
-     "Autorité de la concurrence",
-     "télécoms"
-    ]
+     "Gadi Eisenkot",
+     "Benjamin Netanyahu",
+     "manifestations violentes Israël",
+     "police blessée Israël",
+     "opposition droite Israël",
+     "crise politique Israël 2026"
+    ],
+    "horizon": "court",
+    "motif_ecart": ""
    },
    "decision": "écarté",
-   "motif": "porte 4 : doublon de « Le rachat de SFR par Orange, Free et Bouygues Telecom peut-il remodeler le marché français »",
-   "domaine": "economie"
+   "motif": "porte 4 : doublon de « Israël : les manifestations rivales peuvent-elles déstabiliser le nouveau gouvernement Eis »",
+   "domaine": "geopolitique"
   },
   {
-   "id": "podcast-sapins-cadeaux-et-traditions-insolites-comment-fete-",
-   "rang": 56,
-   "titre_brut": "[Podcast] Sapins, cadeaux et traditions insolites : comment fête-t-on Noël en Europe ?",
-   "score": {
-    "couverture": 6.7,
-    "diversite": 2.5,
-    "profondeur": 20,
-    "fraicheur": 15,
-    "nouveaute": 15,
-    "total": 59.2
-   },
-   "theme": null,
-   "saturation_theme": {
-    "theme": null,
-    "editions_14j": 0
-   },
-   "registres_probables": [
-    "geopolitique",
-    "economie"
-   ],
-   "medias": [
-    "Toute l'Europe"
-   ],
-   "pays": [
-    "EU"
-   ],
-   "familles": [
-    "fond"
-   ],
-   "date_la_plus_recente": "2026-12-21T10:04:24+00:00",
-   "articles": [
-    {
-     "source": "Toute l'Europe",
-     "titre": "[Podcast] Sapins, cadeaux et traditions insolites : comment fête-t-on Noël en Europe ?",
-     "lien": "https://www.touteleurope.eu/societe/podcast-sapins-cadeaux-et-traditions-insolites-comment-fete-t-on-noel-en-europe/",
-     "resume": "Chez nos voisins allemands, les célébrations commencent avec la Saint-Nicolas, dès le 6 décembre. La veille, les enfants placent leurs chaussures sur le rebord d'une fenêtre. Dans la nuit, Saint-Nicolas y dépose des bonb",
-     "image": "https://www.touteleurope.eu/wp-content/uploads/2023/12/3min-podcast-traditions-noel-1024x683.png"
-    }
-   ],
-   "dossier": {
-    "importance": 1,
-    "doublon_de": null,
-    "note_enjeu": 0,
-    "a_verifier": "",
-    "contexte": "",
-    "scenarios": {
-     "favorable": "",
-     "stable": "",
-     "degrade": ""
-    },
-    "question": "",
-    "retenu": false,
-    "accroche": "",
-    "rationnel": "",
-    "registre": "aucun",
-    "mots_cles": [],
-    "horizon": "",
-    "motif_ecart": "Sujet anecdotique sur les traditions de Noël, sans enjeu ouvert."
-   },
-   "decision": "écarté",
-   "motif": "porte 2 : ne relève d'aucun de nos domaines (« aucun »)",
-   "domaine": null
-  },
-  {
-   "id": "two-catalysts-one-precise-transformation-rethinking-asymmetr",
-   "rang": 57,
-   "titre_brut": "Two catalysts, one precise transformation: Rethinking asymmetric chemical synthesis",
-   "score": {
-    "couverture": 6.7,
-    "diversite": 2.5,
-    "profondeur": 20,
-    "fraicheur": 15,
-    "nouveaute": 15,
-    "total": 59.2
-   },
-   "theme": null,
-   "saturation_theme": {
-    "theme": null,
-    "editions_14j": 0
-   },
-   "registres_probables": [
-    "sciences"
-   ],
-   "medias": [
-    "Phys.org"
-   ],
-   "pays": [
-    "US"
-   ],
-   "familles": [
-    "recherche"
-   ],
-   "date_la_plus_recente": "2026-12-21T05:00:17-05:00",
-   "articles": [
-    {
-     "source": "Phys.org",
-     "titre": "Two catalysts, one precise transformation: Rethinking asymmetric chemical synthesis",
-     "lien": "https://phys.org/news/2026-12-catalysts-precise-rethinking-asymmetric-chemical.html",
-     "resume": "Many pharmaceutical compounds contain amino acid derivatives, which are important building blocks in medicinal chemistry. These molecules can exist in two forms that are mirror images of each other, much like our right a",
-     "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/two-catalysts-one-prec.jpg"
-    }
-   ],
-   "dossier": {
-    "importance": 2,
-    "doublon_de": null,
-    "note_enjeu": 1,
-    "a_verifier": "",
-    "contexte": "",
-    "scenarios": {
-     "favorable": "",
-     "stable": "",
-     "degrade": ""
-    },
-    "question": "",
-    "retenu": false,
-    "accroche": "",
-    "rationnel": "",
-    "registre": "sciences",
-    "mots_cles": [],
-    "horizon": "",
-    "motif_ecart": "Résultat de recherche fondamental, pas d'enjeu sociétal immédiat ni de scénarios."
-   },
-   "decision": "écarté",
-   "motif": "porte 6 : section « Sciences » déjà approvisionnée (10 sujets en attente)",
-   "domaine": "sciences"
-  },
-  {
-   "id": "mechanical-forces-unlock-a-hidden-ability-to-form-joints-in-",
+   "id": "mysteres-a-poudlard-sur-quoi-enquete-vraiment-harry-potter",
    "rang": 58,
-   "titre_brut": "Mechanical forces unlock a hidden ability to form joints in fish fins",
-   "score": {
-    "couverture": 6.7,
-    "diversite": 2.5,
-    "profondeur": 20,
-    "fraicheur": 15,
-    "nouveaute": 15,
-    "total": 59.2
-   },
-   "theme": null,
-   "saturation_theme": {
-    "theme": null,
-    "editions_14j": 0
-   },
-   "registres_probables": [
-    "sciences"
-   ],
-   "medias": [
-    "Phys.org"
-   ],
-   "pays": [
-    "US"
-   ],
-   "familles": [
-    "recherche"
-   ],
-   "date_la_plus_recente": "2026-12-21T05:00:02-05:00",
-   "articles": [
-    {
-     "source": "Phys.org",
-     "titre": "Mechanical forces unlock a hidden ability to form joints in fish fins",
-     "lien": "https://phys.org/news/2026-12-mechanical-hidden-ability-joints-fish.html",
-     "resume": "Researchers have discovered that fish fins possess a hidden ability to form synovial joint–like structures, even at skeletal interfaces that normally lack joint cavities.",
-     "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/mechanical-forces-unlo.jpg"
-    }
-   ],
-   "dossier": {
-    "importance": 1,
-    "doublon_de": null,
-    "note_enjeu": 0,
-    "a_verifier": "",
-    "contexte": "",
-    "scenarios": {
-     "favorable": "",
-     "stable": "",
-     "degrade": ""
-    },
-    "question": "",
-    "retenu": false,
-    "accroche": "",
-    "rationnel": "",
-    "registre": "sciences",
-    "mots_cles": [],
-    "horizon": "",
-    "motif_ecart": "Découverte biologique sans application immédiate ni enjeu ouvert."
-   },
-   "decision": "écarté",
-   "motif": "porte 6 : section « Sciences » déjà approvisionnée (10 sujets en attente)",
-   "domaine": "sciences"
-  },
-  {
-   "id": "les-ecrivains-racontent-le-monde-senegal-savoir-dire-non-aux",
-   "rang": 59,
-   "titre_brut": "Les écrivains racontent le monde : Sénégal, savoir dire non aux traditions",
+   "titre_brut": "Mystères à Poudlard : sur quoi enquête vraiment Harry Potter ?",
    "score": {
     "couverture": 6.7,
     "diversite": 2.5,
@@ -4907,44 +4895,44 @@
    "familles": [
     "fond"
    ],
-   "date_la_plus_recente": "2026-12-21T10:00:00+00:00",
+   "date_la_plus_recente": "2026-12-21T10:34:03+00:00",
    "articles": [
     {
      "source": "France Culture",
-     "titre": "Les écrivains racontent le monde : Sénégal, savoir dire non aux traditions",
-     "lien": "https://www.radiofrance.fr/franceculture/podcasts/cultures-monde/senegal-savoir-dire-non-aux-traditions-2232176",
-     "resume": "Dans \"L'Âge de déplaire\", Abibou Diouf livre un récit qui se mêle au sien : celui de Fadel, un jeune Sénégalais installé à Paris. De retour au Sénégal pour les funérailles de son père, il est confronté au poids des tradi",
-     "image": "https://www.radiofrance.fr/pikapi/images/018d6a92-2e9d-4609-beec-d06b66aa9a27/720x405?webp=false"
+     "titre": "Mystères à Poudlard : sur quoi enquête vraiment Harry Potter ?",
+     "lien": "https://www.radiofrance.fr/franceculture/mysteres-a-poudlard-sur-quoi-enquete-vraiment-harry-potter-3362722",
+     "resume": "Ni loupe, ni pipe, mais des lunettes et une baguette magique. Harry Potter partage pourtant une même ambition avec les détectives des romans à énigme : démasquer les coupables. Une posture d'enquêteur amateur que le lect",
+     "image": "https://www.radiofrance.fr/pikapi/images/681b49f8-7ec6-4645-8e84-5676b8ed31ea/720x405?webp=false"
     }
    ],
    "dossier": {
-    "importance": 1,
-    "doublon_de": null,
-    "note_enjeu": 0,
+    "registre": "culture",
     "a_verifier": "",
+    "importance": 1,
+    "question": "",
+    "mots_cles": [],
     "contexte": "",
     "scenarios": {
      "favorable": "",
      "stable": "",
      "degrade": ""
     },
-    "question": "",
     "retenu": false,
+    "note_enjeu": 0,
     "accroche": "",
-    "rationnel": "",
-    "registre": "culture",
-    "mots_cles": [],
+    "doublon_de": null,
+    "motif_ecart": "Analyse littéraire sans enjeu prospectif.",
     "horizon": "",
-    "motif_ecart": "Émission littéraire, pas d'enjeu ouvert ni de mécanisme de fond."
+    "rationnel": ""
    },
    "decision": "écarté",
    "motif": "porte 1 : 1 média seulement",
    "domaine": "culture"
   },
   {
-   "id": "the-six-worst-technologies-of-2026",
-   "rang": 60,
-   "titre_brut": "The six worst technologies of 2026",
+   "id": "l-emerveillement-ou-quand-nous-sommes-face-a-quelque-chose-q",
+   "rang": 59,
+   "titre_brut": "L’émerveillement… ou quand nous sommes face à quelque chose que notre cerveau considère comme bien plus grand que nous",
    "score": {
     "couverture": 6.7,
     "diversite": 2.5,
@@ -4962,42 +4950,106 @@
     "sciences"
    ],
    "medias": [
-    "MIT Technology Review"
+    "Le Monde"
    ],
    "pays": [
-    "US"
+    "FR"
    ],
    "familles": [
     "fond"
    ],
-   "date_la_plus_recente": "2026-12-21T10:00:00+00:00",
+   "date_la_plus_recente": "2026-12-21T11:30:10+01:00",
    "articles": [
     {
-     "source": "MIT Technology Review",
-     "titre": "The six worst technologies of 2026",
-     "lien": "https://www.technologyreview.com/2026/12/21/1154259/the-six-worst-technologies-of-2026/",
-     "resume": "Hello, and welcome to MIT Technologies Review’s list of the top technological mistakes, menaces, and misfires of 2026. The point of our annual “worst” list is to entertain, to inform, and, of course, to plop coal in the "
+     "source": "Le Monde — sciences",
+     "titre": "L’émerveillement… ou quand nous sommes face à quelque chose que notre cerveau considère comme bien plus grand que nous",
+     "lien": "https://www.lemonde.fr/sciences/article/2026/12/21/l-emerveillement-ou-quand-nous-sommes-face-a-quelque-chose-que-notre-cerveau-considere-comme-bien-plus-grand-que-nous_6824067_1650684.html",
+     "resume": "Cet état, qui peut tout à la fois être provoqué par quelque chose de magnifique ou d’inquiétant, nous replace dans un monde plus vaste. Et aurait ainsi le pouvoir de relativiser nos tracas, observe dans sa Carte blanche ",
+     "image": "https://img.lemde.fr/2023/03/30/326/0/4253/2126/644/322/60/0/4903a4d_1680167844315-le-monde-carte-blanche-def-01.jpg"
     }
    ],
    "dossier": {
-    "motif_ecart": "Liste éditoriale sans événement déclencheur ni issue ouverte.",
-    "contexte": "",
-    "horizon": "",
     "registre": "sciences",
     "a_verifier": "",
-    "mots_cles": [],
-    "doublon_de": null,
-    "accroche": "",
+    "importance": 1,
     "question": "",
-    "note_enjeu": 0,
+    "mots_cles": [],
+    "contexte": "",
     "scenarios": {
      "favorable": "",
      "stable": "",
      "degrade": ""
     },
-    "importance": 1,
-    "rationnel": "",
-    "retenu": false
+    "retenu": false,
+    "note_enjeu": 0,
+    "accroche": "",
+    "doublon_de": null,
+    "motif_ecart": "Article de vulgarisation sur un état psychologique, sans enjeu ouvert ni indicateur chiffré permettant trois scénarios.",
+    "horizon": "",
+    "rationnel": ""
+   },
+   "decision": "écarté",
+   "motif": "porte 6 : section « Sciences » déjà approvisionnée (10 sujets en attente)",
+   "domaine": "sciences"
+  },
+  {
+   "id": "a-70-year-old-idea-may-make-cold-fusion-possible-within-the-",
+   "rang": 60,
+   "titre_brut": "A 70-year-old idea may make cold fusion possible within the next decade",
+   "score": {
+    "couverture": 6.7,
+    "diversite": 2.5,
+    "profondeur": 20,
+    "fraicheur": 15,
+    "nouveaute": 15,
+    "total": 59.2
+   },
+   "theme": "climat-energie",
+   "saturation_theme": {
+    "theme": "climat-energie",
+    "editions_14j": 0
+   },
+   "registres_probables": [
+    "sciences"
+   ],
+   "medias": [
+    "New Scientist"
+   ],
+   "pays": [
+    "GB"
+   ],
+   "familles": [
+    "recherche"
+   ],
+   "date_la_plus_recente": "2026-12-21T10:30:00+00:00",
+   "articles": [
+    {
+     "source": "New Scientist",
+     "titre": "A 70-year-old idea may make cold fusion possible within the next decade",
+     "lien": "https://www.newscientist.com/article/2600642-a-70-year-old-idea-may-make-cold-fusion-possible-within-the-next-decade/?utm_campaign=RSS|NSNS&utm_content=home&utm_medium=RSS&utm_source=NSNS",
+     "resume": "The idea of generating cheap, abundant energy from cold fusion has been on ice for decades, but the revival of a decades-old speculation may finally make it possible",
+     "image": "https://www.newscientist.com/wp-content/uploads/2026/12/SEI_323024052.jpg"
+    }
+   ],
+   "dossier": {
+    "registre": "sciences",
+    "a_verifier": "",
+    "importance": 2,
+    "question": "",
+    "mots_cles": [],
+    "contexte": "",
+    "scenarios": {
+     "favorable": "",
+     "stable": "",
+     "degrade": ""
+    },
+    "retenu": false,
+    "note_enjeu": 1,
+    "accroche": "",
+    "doublon_de": null,
+    "motif_ecart": "Annonce spéculative sur une technologie lointaine, sans échéance ni mécanisme de fond chiffré pour trancher entre trois scénarios.",
+    "horizon": "",
+    "rationnel": ""
    },
    "decision": "écarté",
    "motif": "porte 6 : section « Sciences » déjà approvisionnée (10 sujets en attente)",

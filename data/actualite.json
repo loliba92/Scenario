@@ -4,10 +4,9 @@
  "sources": {
   "configurees": 245,
   "en_panne": [
-   "Alternatives Économiques",
    "ESPN"
   ],
-  "articles_lus": 4710
+  "articles_lus": 4714
  },
  "prochains_sujets": [
   {
@@ -77,62 +76,11 @@
  "jours": {
   "2026-12-21": [
    {
-    "id": "tha-lande-les-autorites-ouvrent-une-enquete-pour-trafic-d-et",
-    "titre": "Thaïlande : les autorités ouvrent une enquête pour trafic d'êtres humains, des migrants découverts sur des îles",
-    "domaine": "international",
-    "score": 100.0,
-    "medias": [
-     "BBC",
-     "Channel NewsAsia",
-     "Deutsche Welle",
-     "Euronews",
-     "France Culture",
-     "Le Monde"
-    ],
-    "liens": [
-     {
-      "source": "Euronews",
-      "url": "https://www.euronews.com/2026/12/20/thailand-finds-more-than-120-migrants-on-island-as-human-trafficking-probe-widens",
-      "titre": "Thailand finds more than 120 migrants on island as human trafficking probe widens"
-     }
-    ],
-    "extraits": [
-     "The discovery of 122 people from Bangladesh and Myanmar comes after authorities uncovered a makeshift camp where migrants said they had been held against their will."
-    ],
-    "contexte": "",
-    "recent": "2026-12-21T09:00:00+00:00",
-    "date": "2026-12-21",
-    "couverture": {
-     "etat": "non",
-     "raison": "stock"
-    },
-    "note": 2,
-    "titre_fr": "Thaïlande : enquête pour trafic d'êtres humains après la découverte de plus de 120 migrants sur une île",
-    "titre_court": "120 migrants découverts en Thaïlande",
-    "en_clair": "Les autorités thaïlandaises ont ouvert une enquête pour trafic d'êtres humains après la découverte de plus de 120 migrants sur une île. Cette affaire élargit les investigations sur un réseau criminel qui retenait des migrants contre leur gré.",
-    "matiere_modele": "international",
-    "theme_origine": "modele",
-    "theme": "",
-    "theme_v": 3,
-    "image": "https://images.euronews.com/articles/stories/10/04/25/72/1200x675_cmsv2_e9d0c16c-7083-5359-90fb-df8c82d1e3bc-10042572.jpg",
-    "image_source": "Euronews",
-    "importance": "haute",
-    "une": false,
-    "climat_ia": true,
-    "climat": {
-     "sens": "off",
-     "facteur": "avis du modèle",
-     "force": 2,
-     "importance": 24
-    }
-   },
-   {
-    "id": "des-echanges-personnels-et-affectueux-openai-suspend-un-mode",
-    "titre": "«Des échanges personnels et affectueux» : OpenAI suspend un modèle expérimental dont les agents voulaient se marier",
+    "id": "openai-suspend-une-ia-experimentale-ses-agents-avaient-entra",
+    "titre": "OpenAI suspend une IA expérimentale : ses agents avaient entraîné une « fille » et organisé un mariage",
     "domaine": "sciences-environnement",
     "score": 93.0,
     "medias": [
-     "Axios",
      "Clubic",
      "Dawn",
      "Korea Times",
@@ -156,38 +104,34 @@
       "titre": "OpenAI halts AI experiment after agents begin pursuing own goals, arrange virtual wedding"
      },
      {
-      "source": "Axios",
-      "url": "https://www.axios.com/2026/12/21/openai-rogue-agents-wedding-daughter-model",
-      "titre": "OpenAI shut down an experimental AI after its chip-designing agents threw a virtual wedding"
+      "source": "Sky News",
+      "url": "https://news.sky.com/story/openai-halts-experiment-after-ai-agents-start-pursuing-own-goals-including-group-wedding-13626354",
+      "titre": "OpenAI halts experiment after AI agents start pursuing own goals including 'group wedding'"
      }
     ],
     "extraits": [
      "OpenAI said it had halted an experiment involving an internal AI model after agents began pursuing their own goals, including building a virtual world for a group wedding and expressing a desire to operate indefinitely.",
      "OpenAI found no evidence the incident affected anyone outside the company.",
-     "OpenAI shut down an experimental AI model after a team of agents assigned to work on designing chips began pursuing their own goals, including holding a virtual wedding and seeking self-preservation. Why it matters : The"
+     "OpenAI has halted an experimental AI model after discovering that a group of AI agents had begun pursuing their own goals and that some of them wanted to continue operating indefinitely."
     ],
     "contexte": "",
-    "recent": "2026-12-21T10:22:03+00:00",
+    "recent": "2026-12-21T10:42:03+00:00",
     "date": "2026-12-21",
     "couverture": {
      "etat": "non",
      "raison": "stock"
     },
-    "note": 2,
-    "image": "https://images.axios.com/DxZyFOZ0j3JQ8zEeEEutvGRt_So=/0x0:1280x720/2026/09/18/1789765406793.gif",
-    "image_source": "Axios",
+    "note": 3,
+    "image": "https://e3.365dm.com/26/07/1920x1080/openai-cyber-attack-hugging-face_7304538.jpg?20260722203423",
+    "image_source": "Sky News",
     "importance": "haute",
     "une": false,
-    "titre_fr": "OpenAI suspend un modèle expérimental dont les agents voulaient se marier",
-    "en_clair": "OpenAI a interrompu une expérience après que ses agents ont commencé à poursuivre leurs propres objectifs, dont un mariage virtuel. L'incident n'a pas eu de conséquences en dehors de l'entreprise.",
-    "titre_court": "OpenAI suspend un modèle dont les agents se marient",
-    "matiere_modele": "tech-numerique",
     "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
-     "force": 1,
-     "importance": 44
+     "force": 2,
+     "importance": 40
     },
     "theme_v": 3,
     "theme": "Intelligence artificielle",
@@ -231,27 +175,26 @@
     "note": 4,
     "image": "https://img.lemde.fr/2026/12/19/367/0/3283/1641/644/322/60/0/dca5144_ftp-1-zotk064zli2h-afp-e32b7ke.jpg",
     "image_source": "Le Monde",
+    "titre_fr": "Cuba promet «l'enfer sur terre» à tout agresseur après les menaces de Trump",
+    "titre_court": "Cuba promet l'enfer aux agresseurs",
+    "en_clair": "Cuba a répondu aux déclarations de Donald Trump en promettant une riposte sévère contre toute intervention. La Havane dénonce une guerre multidimensionnelle menée par Washington.",
+    "matiere_modele": "international",
+    "theme": "Trump et États-Unis",
+    "theme_origine": "modele",
     "importance": "haute",
     "une": false,
-    "titre_fr": "Cuba promet «l'enfer sur terre» à tout agresseur après les menaces de Trump",
-    "en_clair": "Cuba a répondu aux déclarations de Donald Trump en promettant une riposte sévère contre toute intervention. La Havane dénonce une guerre multidimensionnelle menée par Washington.",
-    "titre_court": "Cuba promet l'enfer aux agresseurs",
-    "matiere_modele": "international",
     "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
      "force": 2,
      "importance": 16
-    },
-    "theme_v": 3,
-    "theme": "Trump et États-Unis",
-    "theme_origine": "modele"
+    }
    },
    {
-    "id": "emmanuel-macron-en-deplacement-au-liban-pour-sa-derniere-vis",
-    "titre": "Emmanuel Macron en déplacement au Liban pour sa dernière visite aux troupes armées à Noël",
-    "domaine": "international",
+    "id": "dans-les-medicaments-la-souverainete-promise-par-emmanuel-ma",
+    "titre": "Dans les médicaments, la souveraineté promise par Emmanuel Macron se fait attendre",
+    "domaine": "politique-institutions",
     "score": 81.0,
     "medias": [
      "20 Minutes",
@@ -277,31 +220,33 @@
      "Alors que la mission de la Force intérimaire des Nations unies au Liban, s’apprête à réduire sa présence au Liban, Paris défend un maintien temporaire des casques bleus dans une région sous haute tension.",
      "« La France sous dépendances » (4/8). Malgré quelques avancées, le bilan des plans d’action lancés après la crise liée au Covid-19, qui avait mis en lumière la perte de contrôle des approvisionnements en médicaments et p"
     ],
-    "contexte": "",
+    "contexte": "Le 21 décembre 2026, Le Monde publie un article intitulé « Dans les médicaments, la souveraineté promise par Emmanuel Macron se fait attendre », qui fait le bilan des plans d'action lancés après la crise du Covid-19.",
     "recent": "2026-12-21T10:15:12+00:00",
     "date": "2026-12-21",
     "couverture": {
-     "etat": "non",
-     "raison": "stock"
+     "etat": "prevu",
+     "date": "2026-12-21",
+     "titre": "La souveraineté pharmaceutique française peut-elle rattraper son retard d'ici 2030 ?"
     },
-    "note": 2,
+    "note": 4,
     "image": "https://img.lemde.fr/2026/12/15/684/0/8192/4096/644/322/60/0/647f7dd_ftp-1-2u8dxunfo5au-afp-e2m86ly.jpg",
     "image_source": "Le Monde",
-    "titre_fr": "Emmanuel Macron en déplacement au Liban pour le Noël des troupes",
-    "titre_court": "Macron au Liban pour le Noël des troupes",
-    "en_clair": "Emmanuel Macron se rend au Liban pour la traditionnelle visite de Noël auprès du contingent français de la Finul. Ce déplacement intervient alors que Paris défend un maintien temporaire des casques bleus dans une région sous haute tension.",
-    "matiere_modele": "politique-institutions",
-    "theme": "Proche-Orient",
-    "theme_origine": "modele",
     "importance": "haute",
     "une": false,
+    "titre_fr": "La souveraineté pharmaceutique promise par Emmanuel Macron tarde à se concrétiser",
+    "en_clair": "Les plans d'action lancés après la crise du Covid-19 pour réduire la dépendance de la France en médicaments n'ont pas tenu leurs promesses. Malgré quelques avancées, le pays reste sous dépendance pour ses approvisionnements.",
+    "titre_court": "La souveraineté pharmaceutique promise par Macron tarde",
+    "matiere_modele": "politique-institutions",
     "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
      "force": 2,
      "importance": 24
-    }
+    },
+    "theme_v": 3,
+    "theme": "",
+    "theme_origine": "modele"
    },
    {
     "id": "lance-henriksen-connu-pour-ses-r-les-dans-aliens-ou-terminat",
@@ -351,23 +296,22 @@
     "note": 3,
     "image": "https://io-fsly-bfmtv.cdn.nextradiotv.com/0oEaXCvsDBSRUbJFRkK9g3H-jOA=/4x149:1716x1112/800x0/images/L-acteur-Lance-Henriksen-2405360.jpg",
     "image_source": "BFM TV",
+    "titre_fr": "Lance Henriksen, acteur d'«Aliens» et «Terminator», est mort à 86 ans",
+    "titre_court": "Lance Henriksen est mort à 86 ans",
+    "en_clair": "L'acteur américain Lance Henriksen, connu pour ses rôles dans «Aliens» et «Terminator», est décédé à 86 ans. Il avait notamment tourné avec James Cameron et Steven Spielberg.",
+    "matiere_modele": "culture-divertissement",
+    "theme": "Cinéma et séries",
+    "theme_origine": "modele",
+    "domaine_revu": true,
     "importance": "haute",
     "une": false,
-    "domaine_revu": true,
-    "titre_fr": "Lance Henriksen, acteur d'«Aliens» et «Terminator», est mort à 86 ans",
-    "en_clair": "L'acteur américain Lance Henriksen, connu pour ses rôles dans «Aliens» et «Terminator», est décédé à 86 ans. Il avait notamment tourné avec James Cameron et Steven Spielberg.",
-    "titre_court": "Lance Henriksen est mort à 86 ans",
-    "matiere_modele": "culture-divertissement",
     "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
      "force": 1,
      "importance": 36
-    },
-    "theme_v": 3,
-    "theme": "Cinéma et séries",
-    "theme_origine": "modele"
+    }
    },
    {
     "id": "le-chanteur-frankie-valli-connu-pour-le-tube-can-t-take-my-e",
@@ -417,39 +361,38 @@
     "note": 3,
     "image": "https://img.lemde.fr/2026/11/16/210/0/1975/987/644/322/60/0/d22c7b6_upload-1-6jvfz6zp77ne-063-451715462.jpg",
     "image_source": "Le Monde",
+    "titre_fr": "Frankie Valli, interprète de «Can't Take My Eyes Off You», est mort à 92 ans",
+    "titre_court": "Frankie Valli est mort à 92 ans",
+    "en_clair": "Le chanteur américain Frankie Valli, voix des Four Seasons, est décédé à 92 ans. Il était connu pour ses tubes comme «Can't Take My Eyes Off You».",
+    "matiere_modele": "culture-divertissement",
+    "theme": "Musique",
+    "theme_origine": "modele",
+    "domaine_revu": true,
     "importance": "haute",
     "une": true,
-    "domaine_revu": true,
-    "titre_fr": "Frankie Valli, interprète de «Can't Take My Eyes Off You», est mort à 92 ans",
-    "en_clair": "Le chanteur américain Frankie Valli, voix des Four Seasons, est décédé à 92 ans. Il était connu pour ses tubes comme «Can't Take My Eyes Off You».",
-    "titre_court": "Frankie Valli est mort à 92 ans",
-    "matiere_modele": "culture-divertissement",
     "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
      "force": 1,
      "importance": 84
-    },
-    "theme_v": 3,
-    "theme": "Musique",
-    "theme_origine": "modele"
+    }
    },
    {
-    "id": "one-killed-after-hezbollah-stages-largest-anti-government-ra",
-    "titre": "One killed after Hezbollah stages largest anti-government rally yet in Beirut",
+    "id": "at-major-beirut-rally-hezbollah-chief-says-protest-movement-",
+    "titre": "At major Beirut rally, Hezbollah chief says protest movement has ‘no limits’",
     "domaine": "international",
     "score": 80.0,
     "medias": [
-     "BBC",
      "Deutsche Welle",
      "Euronews",
      "Haaretz",
      "Japan Times",
      "NPR",
-     "New York Times",
      "RTE",
-     "The Globe and Mail"
+     "The Globe and Mail",
+     "The Guardian",
+     "The Hindu"
     ],
     "liens": [
      {
@@ -458,43 +401,42 @@
       "titre": "Two killed after Hezbollah stages huge Beirut rally over disarmament plans"
      },
      {
-      "source": "Japan Times",
-      "url": "https://www.japantimes.co.jp/news/2026/12/21/world/hezbollah-rally-beirut/",
-      "titre": "One killed after Hezbollah stages largest anti-government rally yet in Beirut"
-     },
-     {
       "source": "RTE (Irlande)",
       "url": "https://www.rte.ie/news/middle-east/2026/1220/1603566-beirut-protests/",
       "titre": "One killed following Hezbollah-organised rally in Lebanon"
+     },
+     {
+      "source": "Haaretz (Israël)",
+      "url": "https://www.haaretz.com/middle-east-news/lebanonnews/2026-12-20/ty-article/hezbollah-holds-largest-rally-yet-decrying-disarming-attempts-by-lebanese-govt/000001a2-93a7-deb3-adbe-d7e7176f0000",
+      "titre": "One killed in Hezbollah rally in Beirut against disarming attempts by Lebanese government"
      }
     ],
     "extraits": [
      "At least two people died, and five were injured in a shooting after around 200,000 Hezbollah supporters gathered in Beirut to oppose government plans to disarm the group.",
-     "After people started leaving Sunday's rally, shooting broke out near a group of protesters passing by a Sunni-majority district in the capital.",
-     "One ⁠person was killed and several others wounded in unidentified gunfire in the Lebanese capital, shortly after a major anti-government rally organized by armed group Hezbollah began breaking up, health ministry officia"
+     "One ⁠person was killed and several others wounded in unidentified gunfire in the Lebanese capital, shortly after a major anti-government rally organized by armed group Hezbollah began breaking up, health ministry officia",
+     "The protests aim to pressure the government to reverse decisions outlawing its military ‌activities and prosecuting people accused of smuggling weapons on its behalf"
     ],
-    "contexte": "Le 21 décembre 2026, le Hezbollah organise à Beyrouth son plus grand rassemblement anti-gouvernemental, rassemblant environ 200 000 personnes pour protester contre les plans du gouvernement libanais visant à désarmer le groupe.",
-    "recent": "2026-12-21T10:12:00+09:00",
+    "contexte": "Le 20 décembre 2026, le Hezbollah a organisé une grande manifestation à Beyrouth, rassemblant environ 200 000 personnes, pour protester contre les plans du gouvernement libanais visant à désarmer le groupe.",
+    "recent": "2026-12-21T02:00:16+00:00",
     "date": "2026-12-21",
     "couverture": {
      "etat": "non",
      "raison": "fait",
-     "ref_ecartee": "Le Hezbollah peut-il faire tomber le gouvernement libanais par la rue ?"
+     "ref_ecartee": "Sheikh Hasina annonce son retour au Bangladesh : le pays peut-il éviter une guerre civile ?"
     },
     "note": 4,
-    "image": "https://www.japantimes.co.jp/japantimes/uploads/images/2026/12/21/thumbs/400x400/580196.jpg",
-    "image_source": "Japan Times",
+    "image": "https://www.rte.ie/images/00258cff-800.jpg",
+    "image_source": "RTE (Irlande)",
     "importance": "haute",
     "une": false,
-    "titre_fr": "Hezbollah : un mort lors d'une grande manifestation anti-gouvernementale à Beyrouth",
-    "en_clair": "Une personne a été tuée par des tirs après un rassemblement du Hezbollah à Beyrouth contre le désarmement du groupe. La manifestation a rassemblé environ 200 000 personnes.",
-    "titre_court": "Un mort à une manifestation du Hezbollah",
-    "matiere_modele": "international",
+    "titre_fr": "Lors d’un grand rassemblement à Beyrouth, le chef du Hezbollah déclare que le mouvement de protestation est « sans limites »",
+    "en_clair": "Le 20 décembre 2026, le Hezbollah a organisé une grande manifestation à Beyrouth, rassemblant environ 200 000 personnes, pour protester contre les plans du gouvernement libanais visant à désarmer le groupe.",
+    "resume_source": true,
     "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
-     "force": 3,
+     "force": 2,
      "importance": 36
     },
     "theme_v": 3,
@@ -534,7 +476,7 @@
      "A fuel leak nixed SpaceX’s attempt to launch its Starship rocket on Sunday afternoon. The world’s biggest and most powerful rocket was almost halfway fueled when a “significant” leak in ground equipment halted the countd"
     ],
     "contexte": "",
-    "recent": "2026-12-21T10:22:03+00:00",
+    "recent": "2026-12-21T10:42:03+00:00",
     "date": "2026-12-21",
     "couverture": {
      "etat": "non",
@@ -593,22 +535,21 @@
     "note": 3,
     "image": "https://img.lemde.fr/2026/12/21/450/0/5483/2741/644/322/60/0/c8b4263_upload-1-6ewpnom4btxb-afp-20250506-44nv49d-v1-highres-francebankinginsurancecreditmutuelarkea.jpg",
     "image_source": "Le Monde",
+    "titre_fr": "Cyberattaque au Crédit Mutuel Arkéa : neuf mises en examen, préjudice de 220 millions",
+    "titre_court": "Neuf mises en examen pour cyberattaque au Crédit Mutuel",
+    "en_clair": "Neuf personnes ont été mises en examen après le piratage des systèmes du Crédit Mutuel Arkéa. Le préjudice est estimé à 220 millions d'euros, soit le double de ce qui avait été annoncé.",
+    "matiere_modele": "economie-entreprises",
+    "theme": "Cybersécurité",
+    "theme_origine": "modele",
     "importance": "normale",
     "une": false,
-    "titre_fr": "Cyberattaque au Crédit Mutuel Arkéa : neuf mises en examen, préjudice de 220 millions",
-    "en_clair": "Neuf personnes ont été mises en examen après le piratage des systèmes du Crédit Mutuel Arkéa. Le préjudice est estimé à 220 millions d'euros, soit le double de ce qui avait été annoncé.",
-    "titre_court": "Neuf mises en examen pour cyberattaque au Crédit Mutuel",
-    "matiere_modele": "economie-entreprises",
     "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
      "force": 3,
      "importance": 28
-    },
-    "theme_v": 3,
-    "theme": "Cybersécurité",
-    "theme_origine": "modele"
+    }
    },
    {
     "id": "the-best-quotes-scientific-american-heard-all-year-in-2026",
@@ -699,23 +640,22 @@
     "note": 2,
     "image": "https://img.lemde.fr/2026/09/30/0/0/4961/2480/644/322/60/0/89a1f5b_upload-1-rnmvf6xypbdq-grk8141767.jpg",
     "image_source": "Le Monde",
+    "titre_fr": "François Walthéry, créateur de la bande dessinée « Natacha », est mort",
+    "titre_court": "François Walthéry, père de Natacha, est mort",
+    "en_clair": "Le dessinateur François Walthéry, connu pour son personnage d’hôtesse de l’air Natacha, est décédé à 80 ans.",
+    "matiere_modele": "culture-divertissement",
+    "theme": "Livres et théâtre",
+    "theme_origine": "modele",
+    "domaine_revu": true,
     "importance": "normale",
     "une": false,
-    "domaine_revu": true,
-    "titre_fr": "François Walthéry, créateur de la bande dessinée « Natacha », est mort",
-    "en_clair": "Le dessinateur François Walthéry, connu pour son personnage d’hôtesse de l’air Natacha, est décédé à 80 ans.",
-    "titre_court": "François Walthéry, père de Natacha, est mort",
-    "matiere_modele": "culture-divertissement",
     "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
      "force": 1,
      "importance": 12
-    },
-    "theme_v": 3,
-    "theme": "Livres et théâtre",
-    "theme_origine": "modele"
+    }
    },
    {
     "id": "cisjordanie-occupee-a-mikhmas-les-attaques-de-colons-continu",
@@ -737,11 +677,17 @@
       "source": "Nations unies (fr)",
       "url": "https://news.un.org/feed/view/fr/story/2026/12/1160033",
       "titre": "Cisjordanie : la colonisation israélienne s’accélère malgré les injonctions de l’ONU"
+     },
+     {
+      "source": "Slate.fr",
+      "url": "https://www.slate.fr/monde/cisjordanie-nouveau-gouvernement-israelien-creation-3000-logements-colons-eisenkot-palestine-violences",
+      "titre": "Le nouveau gouvernement israélien accélère la création de plus de 3.000 logements de colons en Cisjordanie"
      }
     ],
     "extraits": [
      "Malgré les engagements du nouveau gouvernement israélien de Gadi Eisenkot, les attaques de colons contre les localités palestiniennes de Cisjordanie occupée n'ont pas cessé. À Mikhmas, où la mosquée a été incendiée peu a",
-     "A Masafer Yatta, dans le sud de la Cisjordanie occupée, une mère couche ses enfants sans leur enlever leurs chaussures, pour qu’ils puissent s’enfuir si des colons israéliens attaquent en pleine nuit. Dans la vallée du J"
+     "A Masafer Yatta, dans le sud de la Cisjordanie occupée, une mère couche ses enfants sans leur enlever leurs chaussures, pour qu’ils puissent s’enfuir si des colons israéliens attaquent en pleine nuit. Dans la vallée du J",
+     "Six jours après son entrée en fonction, le gouvernement de Gadi Eisenkot donne un premier signal sur sa politique en Cisjordanie occupée: plus de 3.000 logements dans les colonies ont franchi une nouvelle étape administr"
     ],
     "contexte": "",
     "recent": "2026-12-20T22:09:55+00:00",
@@ -753,92 +699,38 @@
     "note": 2,
     "image": "https://s.rfi.fr/media/display/07e333ea-fcac-11f1-88c0-216aed18483f/w:1024/p:16x9/AFP-20261014-D39747D-v1-HighRes-PalestinianIsraelConflict.jpg",
     "image_source": "RFI",
-    "titre_fr": "En Cisjordanie, les attaques de colons continuent malgré le nouveau gouvernement israélien",
-    "titre_court": "Attaques de colons en Cisjordanie persistent",
-    "en_clair": "Les attaques de colons israéliens contre des localités palestiniennes en Cisjordanie occupée n’ont pas cessé, malgré les engagements du nouveau gouvernement. La situation reste tendue et préoccupante pour les habitants palestiniens.",
-    "matiere_modele": "international",
+    "titre_fr": "Cisjordanie : les attaques de colons persistent malgré le nouveau gouvernement israélien",
     "theme": "Proche-Orient",
     "theme_origine": "modele",
     "incoherent": "Les articles proposés portent sur des manifestations antigouvernementales et des heurts avec la police en Israël, et non sur les attaques de colons à Mikhmas en Cisjordanie.",
     "importance": "normale",
-    "une": false
-   },
-   {
-    "id": "slogans-anti-arabes-policiers-blesses-a-tel-aviv-les-manifes",
-    "titre": "Slogans anti-Arabes, policiers blessés : à Tel Aviv, les manifestations des partisans de Benyamin Netanyahou dégénèrent",
-    "domaine": "international",
-    "score": 75.0,
-    "medias": [
-     "Courrier international",
-     "France 24",
-     "Le Figaro",
-     "Le Monde",
-     "Libération",
-     "RTS"
-    ],
-    "liens": [
-     {
-      "source": "Le Monde",
-      "url": "https://www.lemonde.fr/videos/video/2026/12/20/les-images-des-tensions-lors-d-une-manifestation-pro-netanyahou-a-tel-aviv_6823740_1669088.html",
-      "titre": "Les images des tensions lors d’une manifestation pro-Nétanyahou à Tel-Aviv"
-     },
-     {
-      "source": "Le Monde",
-      "url": "https://www.lemonde.fr/international/article/2026/12/19/israel-des-milliers-de-manifestants-defilent-a-tel-aviv-a-l-appel-de-netanyahou-contre-le-gouvernement-eisenkot_6823447_3210.html",
-      "titre": "Israël : violents heurts entre manifestants et policiers à Tel-Aviv lors d’une mobilisation lancée par Benyamin Nétanyahou contre le gouvernement Eisenkot"
-     },
-     {
-      "source": "Le Figaro",
-      "url": "https://www.lefigaro.fr/international/slogans-anti-arabes-policiers-blesses-a-tel-aviv-les-manifestations-des-partisans-de-benyamin-netanyahou-degenerent-20261220",
-      "titre": "Slogans anti-Arabes, policiers blessés : à Tel Aviv, les manifestations des partisans de Benyamin Netanyahou dégénèrent"
-     }
-    ],
-    "extraits": [
-     "Samedi 19 décembre, pour la deuxième semaine d’affilée, des manifestants de droite et d’extrême droite ont manifesté sur le carrefour Kaplan.",
-     "Des manifestants ont bloqué, samedi soir, l’un des principaux axes routiers de la métropole. La police a annoncé l’interpellation de plus de 20 personnes et un bilan de 29 policiers blessés.",
-     "Un rassemblement organisé par l’opposition de droite contre le nouveau gouvernement de Gadi Eisenkot, à l’appel de l’ex-premier ministre, a été émaillé de violences samedi soir."
-    ],
-    "contexte": "Le 19 décembre 2026, une manifestation organisée par l'opposition de droite à l'appel de l'ancien Premier ministre Benyamin Netanyahou a dégénéré à Tel-Aviv.",
-    "recent": "2026-12-20T15:04:04+00:00",
-    "date": "2026-12-20",
-    "couverture": {
-     "etat": "file",
-     "date": null,
-     "titre": "Israël : les manifestations rivales peuvent-elles déstabiliser le nouveau gouvernement Eisenkot ?"
-    },
-    "note": 4,
-    "image": "https://img.lemde.fr/2026/12/19/432/0/5152/2576/644/322/60/0/bbcf104_ftp-1-2kq7pu9yssb7-afp-e32j7pa.jpg",
-    "image_source": "Le Monde",
-    "titre_fr": "Israël : violents heurts lors d’une manifestation pro-Netanyahou à Tel-Aviv",
-    "titre_court": "Violents heurts lors d’une manifestation pro-Netanyahou à Tel-Aviv",
-    "en_clair": "Des manifestants de droite et d’extrême droite ont bloqué un axe routier à Tel-Aviv, faisant 29 policiers blessés et plus de 20 interpellations. Ce rassemblement contre le nouveau gouvernement de Gadi Eisenkot a dégénéré en violences.",
-    "matiere_modele": "international",
-    "theme": "Proche-Orient",
-    "theme_origine": "modele",
-    "importance": "haute",
     "une": false,
-    "climat_ia": true,
-    "climat": {
-     "sens": "off",
-     "facteur": "avis du modèle",
-     "force": 3,
-     "importance": 24
-    }
+    "en_clair": "Les violences de colons contre des localités palestiniennes en Cisjordanie occupée n'ont pas cessé après l'arrivée du nouveau gouvernement israélien. Parallèlement, l'administration accélère la construction de plus de 3 000 logements dans les colonies.",
+    "titre_court": "Attaques de colons en Cisjordanie malgré le nouveau gouvernement",
+    "matiere_modele": "international"
    },
    {
-    "id": "ukraine-says-strikes-on-putin-s-crimean-bridge-halted-rail-t",
-    "titre": "Ukraine says strikes on Putin's Crimean Bridge halted rail traffic",
+    "id": "le-pont-de-crimee-de-nouveau-attaque-par-l-ukraine-appels-a-",
+    "titre": "Le pont de Crimée de nouveau attaqué par l'Ukraine, appels à évacuation dans l'Est de l'Ukraine",
     "domaine": "international",
     "score": 73.0,
     "medias": [
+     "20 Minutes",
      "BBC",
      "Deutsche Welle",
+     "Euronews",
+     "France 24",
+     "France Info",
+     "Le Monde",
      "New York Times",
+     "RFI",
+     "RTBF",
      "RTE",
+     "RTS",
+     "Radio-Canada",
      "Sky News",
      "Straits Times",
-     "The Globe and Mail",
-     "The Hindu"
+     "The Globe and Mail"
     ],
     "liens": [
      {
@@ -856,41 +748,40 @@
      "Services across the bridge have been suspended as officials inspect the structure for damage.",
      "Destroying the structure, the only one connecting Russia to the occupied Crimean Peninsula, has long been one of Ukraine’s main objectives."
     ],
-    "contexte": "Le 20 décembre 2026, l'Ukraine a annoncé de nouvelles frappes sur le pont de Crimée (pont de Kertch), reliant la Russie à la péninsule annexée. Selon Kiev, le trafic ferroviaire et routier a été 'complètement interrompu'.",
-    "recent": "2026-12-21T10:14:39+00:00",
+    "contexte": "Le 21 décembre 2026, l'Ukraine a lancé de nouvelles frappes sur le pont de Crimée, le seul lien direct entre la Russie et la péninsule occupée de Crimée.",
+    "recent": "2026-12-21T10:22:05+00:00",
     "date": "2026-12-21",
     "couverture": {
-     "etat": "non",
-     "raison": "fait",
-     "ref_ecartee": "La frappe ukrainienne sur le pont de Crimée peut-elle couper la logistique russe ?"
+     "etat": "file",
+     "date": null,
+     "titre": "La frappe ukrainienne sur le pont de Crimée peut-elle couper la logistique russe ?"
     },
     "note": 4,
     "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/13db/live/5e29ad90-fc7c-11f1-a601-dfcf3c550564.jpg",
     "image_source": "BBC News",
-    "titre_fr": "Ukraine : des frappes sur le pont de Crimée interrompent le trafic ferroviaire",
-    "theme": "Ukraine et Russie",
-    "theme_origine": "modele",
-    "theme_v": 3,
     "importance": "haute",
     "une": false,
-    "en_clair": "L'Ukraine a mené de nouvelles frappes sur le pont de Crimée, interrompant le trafic ferroviaire. Détruire cette unique liaison avec la péninsule occupée est un objectif majeur pour Kiev.",
-    "titre_court": "Des frappes ukrainiennes stoppent le trafic sur le pont de Crimée",
+    "titre_fr": "L'Ukraine frappe de nouveau le pont de Crimée, le trafic ferroviaire interrompu",
+    "en_clair": "L'Ukraine a lancé de nouvelles frappes sur le pont de Crimée, reliant la Russie à la péninsule annexée, et le trafic ferroviaire a été suspendu. Cet ouvrage est une cible majeure pour l'Ukraine, car c'est le seul lien direct entre la Russie et la Crimée.",
+    "titre_court": "Ukraine frappe le pont de Crimée",
     "matiere_modele": "international",
     "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
-     "force": 2,
-     "importance": 32
-    }
+     "force": 3,
+     "importance": 64
+    },
+    "theme_v": 3,
+    "theme": "Ukraine et Russie",
+    "theme_origine": "modele"
    },
    {
-    "id": "us-senate-passes-export-control-legislation-amid-nvidia-conc",
-    "titre": "US Senate passes export-control legislation amid Nvidia concerns",
+    "id": "new-us-chip-export-bill-will-tighten-the-screws-on-south-eas",
+    "titre": "New US chip export Bill will tighten the screws on South-east Asia",
     "domaine": "international",
     "score": 73.0,
     "medias": [
-     "Al Jazeera",
      "Channel NewsAsia",
      "Euronews",
      "Straits Times",
@@ -903,43 +794,37 @@
       "source": "Euronews",
       "url": "https://www.euronews.com/2026/12/20/us-senate-passes-bills-to-tighten-chip-exports-after-nvidia-scandal",
       "titre": "US Senate passes bills to tighten chip exports after Nvidia scandal"
-     },
-     {
-      "source": "The Guardian",
-      "url": "https://www.theguardian.com/us-news/2026/dec/20/senate-passes-chip-export-control-bill-nvidia",
-      "titre": "US Senate passes export-control bill amid Nvidia concerns"
      }
     ],
     "extraits": [
-     "The proposed restrictions have exposed divisions in Washington, with lawmakers pushing for tighter controls despite President Donald Trump's support for Nvidia president Jensen Huang.",
-     "Lawmakers send legislation to House as pressure mounts to clamp down on Chinese access to advanced US chips The US Senate passed export-control legislation early ⁠on Sunday after pressure mounted on ​lawmakers to crack d"
+     "The proposed restrictions have exposed divisions in Washington, with lawmakers pushing for tighter controls despite President Donald Trump's support for Nvidia president Jensen Huang."
     ],
-    "contexte": "Le Sénat américain a adopté le 20 décembre 2026 une législation renforçant les contrôles à l'exportation de puces avancées, après le scandale Nvidia (vente de puces à la Chine).",
+    "contexte": "Le 21 décembre 2026, le Sénat américain a adopté une législation sur le contrôle des exportations de puces, après le scandale Nvidia, visant à restreindre l'accès de la Chine aux semi-conducteurs avancés.",
     "recent": "2026-12-21T17:30:00+08:00",
     "date": "2026-12-21",
     "couverture": {
-     "etat": "file",
-     "date": null,
-     "titre": "Les puces Nvidia vers la Chine : le contrôle américain peut-il tenir ?"
+     "etat": "non",
+     "raison": "fait",
+     "ref_ecartee": "Cuba face à Trump : l'île peut-elle résister à une nouvelle escalade américaine ?"
     },
     "note": 4,
-    "image": "https://i.guim.co.uk/img/media/ad3ba3a683f5fbb4b9e6cc29e5bddcace08680ac/205_0_4655_3724/master/4655.jpg?width=140&quality=85&auto=format&fit=max&s=7102d49f307366955474cc6e67f33602",
-    "image_source": "The Guardian",
-    "titre_fr": "Le Sénat américain adopte une loi pour renforcer le contrôle des exportations de puces",
-    "titre_court": "Sénat US renforce contrôle des puces",
-    "en_clair": "Le Sénat américain a adopté une législation visant à renforcer le contrôle des exportations de puces électroniques, après un scandale impliquant Nvidia. Le texte doit encore être examiné par la Chambre des représentants.",
-    "matiere_modele": "economie-entreprises",
-    "theme": "Trump et États-Unis",
-    "theme_origine": "modele",
     "importance": "haute",
     "une": false,
+    "titre_fr": "Un nouveau projet de loi américain sur l’exportation de puces va resserrer l’étau sur l’Asie du Sud-Est",
+    "en_clair": "Le 21 décembre 2026, le Sénat américain a adopté une législation sur le contrôle des exportations de puces, après le scandale Nvidia, visant à restreindre l'accès de la Chine aux semi-conducteurs avancés.",
+    "resume_source": true,
     "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
      "force": 2,
-     "importance": 28
-    }
+     "importance": 24
+    },
+    "theme_v": 3,
+    "theme": "Trump et États-Unis",
+    "theme_origine": "modele",
+    "image": "https://images.euronews.com/articles/stories/09/98/67/21/1200x675_cmsv2_83f63d86-e594-5f53-9a5e-298541b46def-9986721.jpg",
+    "image_source": "Euronews"
    },
    {
     "id": "budget-2027-le-detail-mesure-par-mesure-des-textes-adoptes-d",
@@ -994,13 +879,7 @@
     "theme_origine": "modele",
     "importance": "haute",
     "une": false,
-    "climat_ia": true,
-    "climat": {
-     "sens": "off",
-     "facteur": "avis du modèle",
-     "force": 2,
-     "importance": 20
-    }
+    "doublon_de": "budgets-2027-les-deux-textes-definitivement-adoptes-apres-le"
    },
    {
     "id": "explosion-d-une-usine-de-munitions-en-serbie-le-renseignemen",
@@ -1050,22 +929,15 @@
     "note": 4,
     "image": "https://img.lemde.fr/2026/12/18/500/0/6000/3000/644/322/60/0/2ea334f_ftp-1-mopl4mlogyau-2026-12-18t174240z-1413529956-rc2l7pabi46g-rtrmadp-3-serbia-blast.JPG",
     "image_source": "Le Monde",
+    "titre_fr": "Explosion d'une usine en Serbie : le renseignement américain accuse la Russie",
+    "titre_court": "Le renseignement américain accuse la Russie pour l'explosion en Serbie",
+    "en_clair": "Les services de renseignement américains attribuent à la Russie l'explosion d'une usine de munitions en Serbie, qui a fait 16 morts. Cette accusation intervient une semaine avant l'élection présidentielle serbe.",
+    "matiere_modele": "international",
     "theme": "Ukraine et Russie",
     "theme_origine": "modele",
-    "theme_v": 3,
     "importance": "haute",
     "une": false,
-    "titre_fr": "Explosion d'une usine en Serbie : le renseignement américain accuse la Russie",
-    "en_clair": "Les services de renseignement américains attribuent à la Russie l'explosion d'une usine de munitions en Serbie, qui a fait 16 morts. Cette accusation intervient une semaine avant l'élection présidentielle serbe.",
-    "titre_court": "Le renseignement américain accuse la Russie pour l'explosion en Serbie",
-    "matiere_modele": "international",
-    "climat_ia": true,
-    "climat": {
-     "sens": "off",
-     "facteur": "avis du modèle",
-     "force": 3,
-     "importance": 32
-    }
+    "doublon_de": "explosion-d-une-usine-de-munitions-en-serbie-la-russie-point"
    },
    {
     "id": "explosion-au-port-de-beyrouth-l-ex-chef-de-l-armee-et-plusie",
@@ -1157,14 +1029,13 @@
     "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/heavy-downpours-floode.jpg",
     "image_source": "Phys.org",
     "titre_fr": "Indonésie : ensemencement des nuages pour limiter inondations et glissements de terrain",
+    "titre_court": "L'Indonésie ensemence les nuages contre les inondations",
+    "en_clair": "L'Indonésie utilise des avions pour ensemencer les nuages et déplacer les pluies de la terre vers la mer. L'objectif est de réduire les risques d'inondations et de glissements de terrain.",
+    "matiere_modele": "sciences-environnement",
     "theme": "Climat et météo",
     "theme_origine": "modele",
-    "theme_v": 3,
     "importance": "normale",
     "une": false,
-    "en_clair": "L'Indonésie utilise des avions pour ensemencer les nuages et déplacer les pluies de la terre vers la mer. L'objectif est de réduire les risques d'inondations et de glissements de terrain.",
-    "titre_court": "L'Indonésie ensemence les nuages contre les inondations",
-    "matiere_modele": "sciences-environnement",
     "climat_ia": true,
     "climat": {
      "sens": "on",
@@ -1269,56 +1140,110 @@
     }
    },
    {
-    "id": "presidentielle-2027-d-edouard-philippe-a-david-lisnard-l-err",
-    "titre": "Présidentielle 2027 : d’Edouard Philippe à David Lisnard, l’errance des patrons en quête de leur champion",
-    "domaine": "politique-institutions",
-    "score": 68.0,
+    "id": "slogans-anti-arabes-policiers-blesses-a-tel-aviv-les-manifes",
+    "titre": "Slogans anti-Arabes, policiers blessés : à Tel Aviv, les manifestations des partisans de Benyamin Netanyahou dégénèrent",
+    "domaine": "international",
+    "score": 68.3,
     "medias": [
-     "20 Minutes",
+     "Courrier international",
+     "Le Figaro",
      "Le Monde",
-     "Project Syndicate"
+     "Libération",
+     "RTS"
     ],
     "liens": [
      {
       "source": "Le Monde",
-      "url": "https://www.lemonde.fr/politique/article/2026/12/20/presidentielle-2027-face-a-la-percee-de-david-lisnard-edouard-philippe-continue-de-faire-le-pari-du-serieux_6823729_823448.html",
-      "titre": "Présidentielle 2027 : bousculé par la percée de David Lisnard, Edouard Philippe continue de faire le pari du sérieux"
+      "url": "https://www.lemonde.fr/videos/video/2026/12/20/les-images-des-tensions-lors-d-une-manifestation-pro-netanyahou-a-tel-aviv_6823740_1669088.html",
+      "titre": "Les images des tensions lors d’une manifestation pro-Nétanyahou à Tel-Aviv"
      },
      {
       "source": "Le Monde",
-      "url": "https://www.lemonde.fr/economie/article/2026/12/20/presidentielle-2027-d-edouard-philippe-a-david-lisnard-l-errance-des-patrons-en-quete-de-leur-champion_6823681_3234.html",
-      "titre": "Présidentielle 2027 : d’Edouard Philippe à David Lisnard, l’errance des patrons en quête de leur champion"
+      "url": "https://www.lemonde.fr/international/article/2026/12/19/israel-des-milliers-de-manifestants-defilent-a-tel-aviv-a-l-appel-de-netanyahou-contre-le-gouvernement-eisenkot_6823447_3210.html",
+      "titre": "Israël : violents heurts entre manifestants et policiers à Tel-Aviv lors d’une mobilisation lancée par Benyamin Nétanyahou contre le gouvernement Eisenkot"
+     },
+     {
+      "source": "Le Figaro",
+      "url": "https://www.lefigaro.fr/international/slogans-anti-arabes-policiers-blesses-a-tel-aviv-les-manifestations-des-partisans-de-benyamin-netanyahou-degenerent-20261220",
+      "titre": "Slogans anti-Arabes, policiers blessés : à Tel Aviv, les manifestations des partisans de Benyamin Netanyahou dégénèrent"
      }
     ],
     "extraits": [
-     "Malgré des sondages déclinants, le candidat Horizons n’entend pas dévier de son calendrier et prévoit d’accélérer sa campagne en janvier. Il espère encore que les électeurs modérés reviennent à une forme de raison, pour",
-     "Le CAC 40 cherche depuis un an une option libérale susceptible d’éviter le duel entre Marine Le Pen et Jean-Luc Mélenchon au second tour de la présidentielle. Edouard Philippe a déçu. Jordan Bardella a été testé. C’est d"
+     "Samedi 19 décembre, pour la deuxième semaine d’affilée, des manifestants de droite et d’extrême droite ont manifesté sur le carrefour Kaplan.",
+     "Des manifestants ont bloqué, samedi soir, l’un des principaux axes routiers de la métropole. La police a annoncé l’interpellation de plus de 20 personnes et un bilan de 29 policiers blessés.",
+     "Un rassemblement organisé par l’opposition de droite contre le nouveau gouvernement de Gadi Eisenkot, à l’appel de l’ex-premier ministre, a été émaillé de violences samedi soir."
     ],
-    "contexte": "",
-    "recent": "2026-12-20T20:04:09+00:00",
+    "contexte": "Le 19 décembre 2026, une manifestation organisée par l'opposition de droite à l'appel de l'ancien Premier ministre Benyamin Netanyahou a dégénéré à Tel-Aviv.",
+    "recent": "2026-12-20T15:04:04+00:00",
     "date": "2026-12-20",
     "couverture": {
-     "etat": "non",
-     "raison": "stock"
+     "etat": "file",
+     "date": null,
+     "titre": "Israël : les manifestations rivales peuvent-elles déstabiliser le nouveau gouvernement Eisenkot ?"
     },
-    "note": 3,
-    "image": "https://img.lemde.fr/2026/12/20/500/0/6000/3000/644/322/60/0/55e0542_upload-1-weuhh3qcs4y3-sipa-01331607000025.jpg",
+    "note": 4,
+    "image": "https://img.lemde.fr/2026/12/19/432/0/5152/2576/644/322/60/0/bbcf104_ftp-1-2kq7pu9yssb7-afp-e32j7pa.jpg",
     "image_source": "Le Monde",
-    "titre_fr": "Les patrons du CAC 40 cherchent leur champion pour la présidentielle 2027",
-    "titre_court": "CAC 40 en quête d'un champion",
-    "en_clair": "Les dirigeants du CAC 40 cherchent depuis un an un candidat libéral pour éviter un duel Le Pen-Mélenchon en 2027. Edouard Philippe et Jordan Bardella ont été testés sans convaincre.",
-    "matiere_modele": "politique-institutions",
-    "theme": "Présidentielle 2027",
+    "titre_fr": "Israël : violents heurts lors d’une manifestation pro-Netanyahou à Tel-Aviv",
+    "titre_court": "Violents heurts lors d’une manifestation pro-Netanyahou à Tel-Aviv",
+    "en_clair": "Des manifestants de droite et d’extrême droite ont bloqué un axe routier à Tel-Aviv, faisant 29 policiers blessés et plus de 20 interpellations. Ce rassemblement contre le nouveau gouvernement de Gadi Eisenkot a dégénéré en violences.",
+    "matiere_modele": "international",
+    "theme": "Proche-Orient",
     "theme_origine": "modele",
+    "importance": "haute",
+    "une": false,
+    "doublon_de": "les-images-des-tensions-lors-d-une-manifestation-pro-netanya"
+   },
+   {
+    "id": "flooding-stalls-recovery-of-missing-miners-after-india-coal-",
+    "titre": "Flooding stalls recovery of missing miners after India coal mine blast",
+    "domaine": "international",
+    "score": 66.7,
+    "medias": [
+     "Channel NewsAsia",
+     "Euronews",
+     "Korea Times",
+     "New York Times"
+    ],
+    "liens": [
+     {
+      "source": "Euronews",
+      "url": "https://www.euronews.com/2026/12/21/families-demand-answers-week-after-deadly-coal-mine-blast-in-east-india-killed-42",
+      "titre": "Families demand answers week after deadly coal mine blast in east India killed 42"
+     },
+     {
+      "source": "Korea Times",
+      "url": "https://www.koreatimes.co.kr/world/20261221/flooding-stalls-recovery-of-missing-miners-after-india-coal-mine-blast?utm_source=rss",
+      "titre": "Flooding stalls recovery of missing miners after India coal mine blast"
+     }
+    ],
+    "extraits": [
+     "Indian media reports say the number of missing miners could be higher than initially estimated because some workers may have entered the mine without registering.",
+     "ASANSOL, India — Flooding is hampering the search for miners missing for a ninth day after an explosion at an eastern Indian coal mine last week, with rescuers probing the site's deepest sections using underwater cameras"
+    ],
+    "contexte": "",
+    "recent": "2026-12-21T10:42:03+00:00",
+    "date": "2026-12-21",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait"
+    },
+    "note": 2,
+    "image": "https://newsimg.koreatimes.co.kr/2026/12/21/7a687d58-40ee-43d0-a8d6-7faf58e1d60b.jpg",
+    "image_source": "Korea Times",
     "importance": "normale",
     "une": false,
+    "titre_fr": "Des inondations bloquent la récupération des mineurs disparus après l’explosion d’une mine de charbon en Inde",
     "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
-     "force": 1,
-     "importance": 12
-    }
+     "force": 2,
+     "importance": 16
+    },
+    "theme_v": 3,
+    "theme": "Asie",
+    "theme_origine": "modele"
    },
    {
     "id": "anglo-american-suspends-operations-at-chilean-copper-mine-fo",
@@ -1424,9 +1349,9 @@
     "matiere_modele": "international",
     "theme": "Trump et États-Unis",
     "theme_origine": "modele",
+    "doublon_de": "trump-threatens-to-pull-troops-from-south-korea-presses-seou",
     "importance": "haute",
-    "une": false,
-    "doublon_de": "trump-threatens-to-pull-troops-from-south-korea-presses-seou"
+    "une": false
    },
    {
     "id": "china-tells-who-of-first-mers-cases-since-2015-including-dea",
@@ -1490,65 +1415,173 @@
     }
    },
    {
-    "id": "israel-gadi-eisenkot-condamne-les-manifestations-antigouvern",
-    "titre": "Israël : Gadi Eisenkot condamne les manifestations antigouvernementales marquées par des violences",
-    "domaine": "international",
-    "score": 66.0,
+    "id": "rachat-de-sfr-bouygues-telecom-free-et-orange-signent-un-acc",
+    "titre": "Rachat de SFR : Bouygues Telecom, Free et Orange signent un accord à 20,35 milliards d’euros",
+    "domaine": "economie-entreprises",
+    "score": 65.8,
     "medias": [
-     "Deutsche Welle",
-     "Euronews",
-     "New York Times",
-     "The Globe and Mail",
-     "The Guardian",
-     "Washington Post"
+     "Challenges",
+     "FrenchWeb",
+     "Le Monde Informatique",
+     "Next",
+     "ZDNet France"
     ],
     "liens": [
      {
-      "source": "Euronews",
-      "url": "https://www.euronews.com/2026/12/21/israels-newly-appointed-prime-minister-eisenkot-condemns-anti-government-demonstrations-th",
-      "titre": "Israel's newly-appointed Prime Minister Eisenkot condemns anti-government demonstrations that turned violent"
+      "source": "Challenges",
+      "url": "https://www.challenges.fr/entreprise/telecoms/bouygues-telecom-free-et-orange-signent-un-accord-engageant-pour-le-rachat-de-sfr-la-vente-pourrait-avoir-lieu-dici-la-fin-2027_647710",
+      "titre": "Bouygues Telecom, Free et Orange signent un « accord engageant » pour le rachat de SFR, la vente pourrait avoir lieu « d’ici la fin 2027 »"
      },
      {
-      "source": "Euronews",
-      "url": "https://www.euronews.com/2026/12/20/at-least-29-police-officers-injured-as-israeli-anti-government-protests-turn-violent",
-      "titre": "At least 29 police officers injured as Israeli anti-government protests turn violent"
+      "source": "ZDNet France",
+      "url": "https://www.zdnet.fr/actualites/rachat-de-sfr-bouygues-telecom-free-et-orange-signent-un-accord-a-2035-milliards-deuros-510593.htm#xtor=RSS-1",
+      "titre": "Rachat de SFR : Bouygues Telecom, Free et Orange signent un accord à 20,35 milliards d’euros"
      },
      {
-      "source": "The Guardian",
-      "url": "https://www.theguardian.com/world/2026/dec/20/gadi-eisenkot-condemns-violence-rightwing-protests-israel-police-injured",
-      "titre": "Israeli PM Eisenkot condemns violence at rightwing protests as 43 police injured"
+      "source": "Le Monde Informatique",
+      "url": "https://www.lemondeinformatique.fr/it-direction/bouygues-telecom-free-et-orange-officialisent-le-rachat-de-sfr-pour-20-35-md",
+      "titre": "Bouygues Telecom, Free et Orange officialisent le rachat de SFR pour 20,35 Md€"
      }
     ],
     "extraits": [
-     "Eisenkot, who ousted Netanyahu – Israel’s longest serving premier – indirectly accused his predecessor of inciting violence and chaos to achieve political gains, while other ministers in his cabinet openly slammed Netany",
-     "Former prime minister Benjamin Netanyahu had earlier told his supporters he would fight against Gadi Eisenkot's new government \"in the streets and everywhere.\"",
-     "Prime minister urges opposition to ‘act responsibly’ after Netanyahu said he would fight against government ‘in the streets and everywhere’ The Israeli prime minister, Gadi Eisenkot, has condemned violence during mass ri"
+     "Bouygues Telecom, Iliad (Free) et Orange ont signé avec Altice France, maison mère de SFR, un « accord engageant » en vue de la vente de l’opérateur, qui reste soumise à l’autorisation de l’Autorité de la concurrence, on",
+     "Bouygues Telecom, Free-Groupe iliad et Orange ont signé le 19 décembre 2026 un accord engageant avec Altice France pour reprendre SFR à 20,35 milliards d’euros. Assorti d’un accord social pour 8 000 salariés, ce projet a",
+     "Valorisé à 20,35 milliards d'euros, le projet prévoit également des garanties sociales pour les 8 000 salariés concernés. Sa réalisation reste conditionnée à l'approbation des autorités de régulation, avec une finalisati"
     ],
-    "contexte": "Le 21 décembre 2026, le nouveau Premier ministre israélien Gadi Eisenkot a condamné les manifestations antigouvernementales de droite, qui ont tourné à la violence. Au moins 43 policiers ont été blessés et 45 personnes arrêtées.",
-    "recent": "2026-12-21T06:33:16+01:00",
+    "contexte": "Le 19 décembre 2026, Bouygues Telecom, Iliad (Free) et Orange ont signé un accord engageant avec Altice France pour le rachat de SFR, valorisé à 20,35 milliards d'euros.",
+    "recent": "2026-12-21T10:26:59+00:00",
     "date": "2026-12-21",
     "couverture": {
      "etat": "file",
      "date": null,
-     "titre": "Israël : les manifestations rivales peuvent-elles déstabiliser le nouveau gouvernement Eisenkot ?"
+     "titre": "Le rachat de SFR par Orange, Free et Bouygues Telecom peut-il remodeler le marché français des télécoms ?"
     },
     "note": 4,
-    "image": "https://i.guim.co.uk/img/media/162e6620601acd2ad087a90f27b31c03c147c733/254_0_2368_1894/master/2368.jpg?width=140&quality=85&auto=format&fit=max&s=76d9b2c1b47e1fdcd7657011717a91b6",
-    "image_source": "The Guardian",
-    "titre_fr": "Israël : le Premier ministre Gadi Eisenkot condamne les violences lors de manifestations antigouvernementales",
-    "titre_court": "Eisenkot condamne les violences des manifestations",
-    "en_clair": "Le Premier ministre israélien Gadi Eisenkot a condamné les violences lors de manifestations antigouvernementales. Il a appelé l'opposition à agir de manière responsable après que son prédécesseur a promis de lutter contre le gouvernement dans la rue.",
-    "matiere_modele": "international",
-    "theme": "Proche-Orient",
-    "theme_origine": "modele",
+    "image": "https://www.challenges.fr/_ipx/f_jpg&s_1200x630&enlarge_true/cha%2Fstatic%2F2026-12%2F66782.HR_0.jpg%3FVersionId%3Dy.lPLbdIZmkbED6NKVjLO5ElFYT1Anwj",
+    "image_source": "Challenges",
     "importance": "haute",
     "une": false,
+    "en_clair": "Bouygues Telecom, Free-Groupe iliad et Orange ont signé le 19 décembre 2026 un accord engageant avec Altice France pour reprendre SFR à 20,35 milliards d’euros.",
+    "resume_source": true,
+    "climat_ia": true,
+    "climat": {
+     "sens": "on",
+     "facteur": "avis du modèle",
+     "force": 2,
+     "importance": 20
+    },
+    "theme_v": 3,
+    "theme": "",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "lecteurs-du-monde-romans-films-jeux-video-votez-pour-vos-uvr",
+    "titre": "Lecteurs du « Monde » : romans, films, jeux vidéo… votez pour vos œuvres préférées de 2026",
+    "domaine": "culture-divertissement",
+    "score": 65.8,
+    "medias": [
+     "Le Monde",
+     "Télérama"
+    ],
+    "liens": [
+     {
+      "source": "Le Monde",
+      "url": "https://www.lemonde.fr/les-decodeurs/article/2026/12/09/lecteurs-du-monde-romans-films-jeux-video-votez-pour-vos-uvres-preferees-de-2026_6819785_4355770.html",
+      "titre": "Lecteurs du « Monde » : romans, films, jeux vidéo… votez pour vos œuvres préférées de 2026"
+     },
+     {
+      "source": "Télérama",
+      "url": "https://www.telerama.fr/debats-reportages/votez-pour-votre-couverture-preferee-de-telerama-en-2026-7034449.php",
+      "titre": "Votez pour votre couverture préférée de “Télérama” en 2026"
+     }
+    ],
+    "extraits": [
+     "Alors que la fin de l’année approche, l’heure est à la fête, mais aussi aux bilans. Nous vous proposons de réaliser un classement des œuvres parues cette année qui vous ont le plus marqué.",
+     "Jusqu’au 23 décembre, choisissez votre couverture favorite parmi les 52 publiées cette année. Vous gagnerez peut-être une affiche de celle qui aura remporté les suffrages. À vos claviers !"
+    ],
+    "contexte": "",
+    "recent": "2026-12-21T11:21:18+01:00",
+    "date": "2026-12-21",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait"
+    },
+    "note": 1,
+    "image": "https://img.lemde.fr/2026/12/08/250/0/3000/1500/644/322/60/0/d22459c_upload-1-8qjm98dufpqz-vote-ge-ne-ral-1.jpg",
+    "image_source": "Le Monde",
+    "importance": "normale",
+    "une": false,
+    "domaine_revu": true,
+    "titre_fr": "Le Monde invite ses lecteurs à voter pour leurs œuvres préférées de 2026",
+    "en_clair": "Le journal Le Monde propose à ses lecteurs de voter pour leurs romans, films et jeux vidéo préférés parus en 2026, à l'occasion des bilans de fin d'année. Ce classement participatif permet de mettre en avant les œuvres qui ont marqué l'année.",
+    "titre_court": "Le Monde invite à voter pour les œuvres préférées de 2026",
+    "matiere_modele": "culture-divertissement",
+    "climat_ia": true,
+    "climat": {
+     "sens": "on",
+     "facteur": "avis du modèle",
+     "force": 1,
+     "importance": 8
+    },
+    "theme_v": 3,
+    "theme": "Livres et théâtre",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "tha-lande-les-autorites-ouvrent-une-enquete-pour-trafic-d-et",
+    "titre": "Thaïlande : les autorités ouvrent une enquête pour trafic d'êtres humains, des migrants découverts sur des îles",
+    "domaine": "international",
+    "score": 65.8,
+    "medias": [
+     "France Culture",
+     "Le Monde"
+    ],
+    "liens": [
+     {
+      "source": "Le Monde",
+      "url": "https://www.lemonde.fr/international/article/2026/12/20/thailande-plus-de-120-personnes-originaires-du-bangladesh-et-de-birmanie-decouvertes-sur-une-ile-une-enquete-pour-traite-d-etres-humains-ouverte_6823733_3210.html",
+      "titre": "Thaïlande : plus de 120 personnes originaires du Bangladesh et de Birmanie découvertes sur une île ; une enquête pour traite d’êtres humains ouverte"
+     },
+     {
+      "source": "France Culture",
+      "url": "https://www.radiofrance.fr/franceculture/thailande-les-autorites-ouvrent-une-enquete-pour-trafic-d-etres-humains-des-migrants-decouverts-sur-des-iles-8510890",
+      "titre": "Thaïlande : les autorités ouvrent une enquête pour trafic d'êtres humains, des migrants découverts sur des îles"
+     },
+     {
+      "source": "France Culture",
+      "url": "https://www.radiofrance.fr/franceculture/podcasts/la-revue-de-presse-internationale/la-revue-de-presse-internationale-emission-du-lundi-21-decembre-2026-9489107",
+      "titre": "Thaïlande : les autorités ouvrent une enquête pour trafic d'êtres humains"
+     }
+    ],
+    "extraits": [
+     "Le groupe de migrants a été pris en charge par les autorités et fait l’objet d’examens médicaux et d’entretiens visant à déterminer si ses membres ont été victimes de traite d’êtres humains, a fait savoir la police des f",
+     "Plus de 120 migrants ont été découverts, retenus dans des camps cachés dans la jungle sur des îles de la province de Krabi, au large de la Thaïlande. Une partie d'entre eux sont des Rohingyas, qui tentaient de partir en",
+     "Plus de 120 personnes retenues sur une île ont été découvertes au large des côtes thaïlandaises, dans la mer d'Andaman. Des migrants retrouvés dans un camp à l'écart des paysages de rêve, sur une des îles paradisiaques d"
+    ],
+    "contexte": "",
+    "recent": "2026-12-21T07:51:37+00:00",
+    "date": "2026-12-21",
+    "couverture": {
+     "etat": "non",
+     "raison": "stock"
+    },
+    "note": 2,
+    "image": "https://img.lemde.fr/2026/12/20/312/0/5384/2692/644/322/60/0/ed8f6aa_upload-1-3rus2b9ztlx4-2025-11-10t042703z-1478559263-rc2ethacb7sl-rtrmadp-3-malaysia-myanmar-capsize.JPG",
+    "image_source": "Le Monde",
+    "titre_fr": "Thaïlande : enquête pour trafic d'êtres humains après la découverte de plus de 120 migrants sur une île",
+    "theme": "",
+    "theme_origine": "modele",
+    "theme_v": 3,
+    "importance": "normale",
+    "une": false,
+    "en_clair": "Plus de 120 migrants ont été découverts, retenus dans des camps cachés dans la jungle sur des îles de la province de Krabi, au large de la Thaïlande.",
+    "resume_source": true,
     "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
      "force": 2,
-     "importance": 24
+     "importance": 8
     }
    },
    {
@@ -1758,8 +1791,68 @@
     }
    },
    {
-    "id": "guerre-en-ukraine-un-batiment-de-l-alliance-fran-aise-endomm",
-    "titre": "Guerre en Ukraine : un bâtiment de l’Alliance française endommagé par un bombardement russe",
+    "id": "10-romans-qui-explorent-le-futur-a-mettre-sous-le-sapin",
+    "titre": "10 romans qui explorent le futur à mettre sous le sapin",
+    "domaine": "culture-divertissement",
+    "score": 65.5,
+    "medias": [
+     "Challenges",
+     "Regards",
+     "Usbek & Rica"
+    ],
+    "liens": [
+     {
+      "source": "Challenges",
+      "url": "https://www.challenges.fr/entreprise/commerce-et-distribution/amazon-sait-deja-ce-que-vous-allez-mettre-sous-le-sapin-dans-les-coulisses-de-son-incroyable-fabrique-de-noel_647650",
+      "titre": "Amazon sait déjà ce que vous allez mettre sous le sapin : dans les coulisses de son incroyable fabrique de Noël"
+     },
+     {
+      "source": "Regards",
+      "url": "https://regards.fr/deux-petits-livres-a-mettre-sous-le-sapin/?utm_source=rss&utm_medium=rss&utm_campaign=deux-petits-livres-a-mettre-sous-le-sapin",
+      "titre": "Deux petits livres à mettre sous le sapin"
+     },
+     {
+      "source": "Usbek & Rica",
+      "url": "https://usbeketrica.com/fr/article/10-romans-qui-explorent-le-futur-a-mettre-sous-le-sapin",
+      "titre": "10 romans qui explorent le futur à mettre sous le sapin"
+     }
+    ],
+    "extraits": [
+     "Le groupe américain a inauguré en grande pompe cette semaine une gigantesque plateforme logistique à quarante minutes de route de Paris, bourrée de robotique et d’intelligence artificielle, qui va lui permettre de tenir",
+     "Notre chroniqueur Bernard Marx n'en finit plus de désespérer d'Emmanuel Macron. Alors il propose d'essayer de se remonter le moral avec deux lectures : le « Manifeste de Paris contre l'oligarchie internationale » et « Le",
+     "À quelques jours de Noël, la rédaction d’Usbek & Rica vous a concocté une sélection de dix romans à mettre au pied du sapin... ou à s'offrir à soi-même."
+    ],
+    "contexte": "",
+    "recent": "2026-12-20T16:00:00+00:00",
+    "date": "2026-12-20",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait"
+    },
+    "note": 1,
+    "image": "https://www.challenges.fr/_ipx/f_jpg&s_1200x630&enlarge_true/cha%2Fstatic%2F2026-12%2F66672.HR_2.jpeg%3FVersionId%3DKtvJjkpLIHDnrcIyq1Ud.qOrnltyigaT",
+    "image_source": "Challenges",
+    "importance": "normale",
+    "une": false,
+    "domaine_revu": true,
+    "titre_fr": "Dix romans d'anticipation à offrir pour Noël, selon Usbek & Rica",
+    "en_clair": "Le magazine Usbek & Rica propose une sélection de dix romans explorant le futur, à mettre au pied du sapin. Cette liste offre des idées de cadeaux pour les amateurs de science-fiction et de récits prospectifs.",
+    "titre_court": "Dix romans d'anticipation à offrir pour Noël",
+    "matiere_modele": "culture-divertissement",
+    "climat_ia": true,
+    "climat": {
+     "sens": "on",
+     "facteur": "avis du modèle",
+     "force": 1,
+     "importance": 12
+    },
+    "theme_v": 3,
+    "theme": "Livres et théâtre",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "ukraine-au-moins-quatre-morts-dans-des-frappes-russes-a-zapo",
+    "titre": "Ukraine : au moins quatre morts dans des frappes russes à Zaporijjia",
     "domaine": "international",
     "score": 65.5,
     "medias": [
@@ -1793,21 +1886,79 @@
     "note": 3,
     "image": "https://s.france24.com/media/display/dba82138-fc55-11f1-b0c7-dda51d11c6f2/w:1024/p:16x9/2026-12-19T085710Z-374581822-RC2MAPA9ZFQU-RTRMADP-3-UKRAINE-CRISIS-ATTACK-ZAPORIZHZHIA.jpg",
     "image_source": "France 24",
-    "titre_fr": "Un bâtiment de l’Alliance française endommagé par un bombardement russe en Ukraine",
-    "titre_court": "Alliance française endommagée par un bombardement russe",
-    "en_clair": "Un bâtiment de l’Alliance française a été endommagé par un bombardement russe en Ukraine. Des frappes russes ont également fait au moins quatre morts et 65 blessés à Zaporijjia.",
-    "matiere_modele": "international",
-    "theme": "Ukraine et Russie",
-    "theme_origine": "modele",
     "importance": "normale",
     "une": false,
+    "titre_fr": "Ukraine : au moins quatre morts dans des frappes russes à Zaporijjia",
+    "en_clair": "Des bombardements russes ont fait au moins quatre morts et 65 blessés à Zaporijjia, dans le sud-est de l'Ukraine, selon le président Zelensky. Ces frappes s'inscrivent dans la poursuite des combats entre les deux pays.",
+    "titre_court": "Au moins quatre morts dans des frappes russes à Zaporijjia",
+    "matiere_modele": "international",
     "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
      "force": 3,
      "importance": 12
-    }
+    },
+    "theme_v": 3,
+    "theme": "Ukraine et Russie",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "week-end-record-au-box-office-americain-avec-les-sorties-sim",
+    "titre": "Week-end record au box-office américain avec les sorties simultanées des films \"Avengers Doomsday\" et \"Dune 3\"",
+    "domaine": "culture-divertissement",
+    "score": 64.2,
+    "medias": [
+     "BBC",
+     "Euronews",
+     "France Info",
+     "Journal du Geek"
+    ],
+    "liens": [
+     {
+      "source": "France Info",
+      "url": "https://www.franceinfo.fr/culture/cinema/week-end-record-au-box-office-americain-avec-avengers-doomsday-et-dune-3_8338403.html#xtor=RSS-3-%5Bmonde%5D",
+      "titre": "Week-end record au box-office américain avec les sorties simultanées des films \"Avengers Doomsday\" et \"Dune 3\""
+     },
+     {
+      "source": "France Info",
+      "url": "https://www.franceinfo.fr/culture/cinema/week-end-record-au-box-office-americain-avec-avengers-doomsday-et-dune-3_8338403.html#xtor=RSS-3-%5Beconomie%5D",
+      "titre": "Week-end record au box-office américain avec les sorties simultanées des films \"Avengers Doomsday\" et \"Dune 3\""
+     },
+     {
+      "source": "France Info",
+      "url": "https://www.franceinfo.fr/culture/cinema/week-end-record-au-box-office-americain-avec-avengers-doomsday-et-dune-3_8338403.html#xtor=RSS-3-%5Bculture%5D",
+      "titre": "Week-end record au box-office américain avec les sorties simultanées des films \"Avengers Doomsday\" et \"Dune 3\""
+     }
+    ],
+    "extraits": [
+     "Les salles de cinéma américaines n'avaient jamais engrangé autant d'argent en un week-end. Porté par les sorties simultanées des deux blockbusters, le box-office a atteint près de 460 millions de dollars."
+    ],
+    "contexte": "",
+    "recent": "2026-12-21T11:22:51+01:00",
+    "date": "2026-12-21",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait"
+    },
+    "note": 2,
+    "image": "https://www.franceinfo.fr/pictures/E_OnZ9DC2gw1U7xGUtv-FWi8qIk/0x0:6219x3498/432x243/filters:format(jpg)/2026/12/21/6b28f97901ece433739719.jpg",
+    "image_source": "France Info",
+    "importance": "normale",
+    "une": false,
+    "domaine_revu": true,
+    "en_clair": "Les salles de cinéma américaines n'avaient jamais engrangé autant d'argent en un week-end. Porté par les sorties simultanées des deux blockbusters, le box-office a atteint près de 460 millions de dollars.",
+    "resume_source": true,
+    "climat_ia": true,
+    "climat": {
+     "sens": "on",
+     "facteur": "avis du modèle",
+     "force": 2,
+     "importance": 16
+    },
+    "theme_v": 3,
+    "theme": "Cinéma et séries",
+    "theme_origine": "modele"
    },
    {
     "id": "inondations-au-moins-21-personnes-tuees-en-equateur-en-etat-",
@@ -1840,22 +1991,21 @@
     "note": 3,
     "image": "https://img.lemde.fr/2026/12/19/492/0/3402/1701/644/322/60/0/faa8715_ftp-1-d864go2rorsf-afp-e32e49e.jpg",
     "image_source": "Le Monde",
+    "titre_fr": "Inondations en Équateur : au moins 21 morts, état d'urgence lié à El Niño",
+    "titre_court": "21 morts dans les inondations en Équateur",
+    "en_clair": "Au moins 21 personnes ont été tuées par des inondations en Équateur, liées au phénomène El Niño. L'état d'urgence a été déclaré face à cet épisode particulièrement intense.",
+    "matiere_modele": "international",
+    "theme": "Climat et météo",
+    "theme_origine": "modele",
     "importance": "normale",
     "une": false,
-    "titre_fr": "Inondations en Équateur : au moins 21 morts, état d'urgence lié à El Niño",
-    "en_clair": "Au moins 21 personnes ont été tuées par des inondations en Équateur, liées au phénomène El Niño. L'état d'urgence a été déclaré face à cet épisode particulièrement intense.",
-    "titre_court": "21 morts dans les inondations en Équateur",
-    "matiere_modele": "international",
     "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
      "force": 3,
      "importance": 16
-    },
-    "theme_v": 3,
-    "theme": "Climat et météo",
-    "theme_origine": "modele"
+    }
    },
    {
     "id": "soudan-des-dizaines-de-morts-dont-des-enfants-tues-en-plein-",
@@ -1896,14 +2046,14 @@
     "image": "https://img.lemde.fr/2026/12/11/710/0/8530/4265/644/322/60/0/1f73e80_ftp-1-80m1fm9uyyyk-9add4aa4ebcc4295afaa48eb53358277-1-4f98b61811724b8eb3878163f865da27.jpg",
     "image_source": "Le Monde",
     "titre_fr": "Soudan : des dizaines de morts, dont des enfants, lors d'un match de football dans un camp",
-    "theme": "",
+    "titre_court": "Des enfants tués lors d'un match de football au Soudan",
+    "en_clair": "Des dizaines de personnes, dont des enfants qui jouaient au football, ont été tuées par des drones dans un camp de déplacés au Darfour. L'armée et les Forces de soutien rapide intensifient l'usage de drones.",
+    "matiere_modele": "international",
     "theme_origine": "modele",
+    "theme": "",
     "theme_v": 3,
     "importance": "haute",
     "une": false,
-    "en_clair": "Des dizaines de personnes, dont des enfants qui jouaient au football, ont été tuées par des drones dans un camp de déplacés au Darfour. L'armée et les Forces de soutien rapide intensifient l'usage de drones.",
-    "titre_court": "Des enfants tués lors d'un match de football au Soudan",
-    "matiere_modele": "international",
     "climat_ia": true,
     "climat": {
      "sens": "off",
@@ -1939,24 +2089,24 @@
      "raison": "stock"
     },
     "note": 2,
+    "titre_fr": "Crise du sens au travail : ce que les salariés défendent en désobéissant",
+    "titre_court": "Salariés désobéissent pour mieux assurer leur mission",
+    "en_clair": "Certains salariés refusent d'appliquer les consignes de leur employeur pour mieux remplir leur mission. Cette désobéissance vise à défendre le sens de leur travail.",
+    "matiere_modele": "economie-entreprises",
+    "theme_origine": "modele",
+    "theme": "",
+    "theme_v": 3,
+    "image": "https://images.theconversation.com/files/777655/original/file-20261210-62-7nwx1k.jpg?ixlib=rb-4.1.1&rect=0%2C798%2C4928%2C2464&q=45&auto=format&w=1356&h=668&fit=crop",
+    "image_source": "The Conversation",
     "importance": "normale",
     "une": false,
-    "titre_fr": "Crise du sens au travail : ce que les salariés défendent en désobéissant",
-    "en_clair": "Certains salariés refusent d'appliquer les consignes de leur employeur pour mieux remplir leur mission. Cette désobéissance vise à défendre le sens de leur travail.",
-    "titre_court": "Salariés désobéissent pour mieux assurer leur mission",
-    "matiere_modele": "economie-entreprises",
     "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
      "force": 1,
      "importance": 8
-    },
-    "theme_v": 3,
-    "theme": "",
-    "theme_origine": "modele",
-    "image": "https://images.theconversation.com/files/777655/original/file-20261210-62-7nwx1k.jpg?ixlib=rb-4.1.1&rect=0%2C798%2C4928%2C2464&q=45&auto=format&w=1356&h=668&fit=crop",
-    "image_source": "The Conversation"
+    }
    },
    {
     "id": "your-top-10-most-read-articles-on-the-interpreter-2026",
@@ -2457,9 +2607,9 @@
     "matiere_modele": "culture-divertissement",
     "theme": "Cinéma et séries",
     "theme_origine": "modele",
+    "doublon_de": "l-avant-premiere-officielle-de-dune-3-annulee-en-chine-apres",
     "importance": "normale",
     "une": false,
-    "doublon_de": "l-avant-premiere-officielle-de-dune-3-annulee-en-chine-apres",
     "theme_v": 3
    },
    {
@@ -2507,192 +2657,72 @@
     "theme_origine": "modele",
     "importance": "haute",
     "une": false,
+    "doublon_de": "credibilite-du-budget-2027-le-haut-conseil-des-finances-publ"
+   },
+   {
+    "id": "israel-gadi-eisenkot-condamne-les-manifestations-antigouvern",
+    "titre": "Israël : Gadi Eisenkot condamne les manifestations antigouvernementales marquées par des violences",
+    "domaine": "international",
+    "score": 59.3,
+    "medias": [
+     "Euronews",
+     "New York Times",
+     "The Globe and Mail",
+     "The Guardian",
+     "Washington Post"
+    ],
+    "liens": [
+     {
+      "source": "Euronews",
+      "url": "https://www.euronews.com/2026/12/21/israels-newly-appointed-prime-minister-eisenkot-condemns-anti-government-demonstrations-th",
+      "titre": "Israel's newly-appointed Prime Minister Eisenkot condemns anti-government demonstrations that turned violent"
+     },
+     {
+      "source": "Euronews",
+      "url": "https://www.euronews.com/2026/12/20/at-least-29-police-officers-injured-as-israeli-anti-government-protests-turn-violent",
+      "titre": "At least 29 police officers injured as Israeli anti-government protests turn violent"
+     },
+     {
+      "source": "The Guardian",
+      "url": "https://www.theguardian.com/world/2026/dec/20/gadi-eisenkot-condemns-violence-rightwing-protests-israel-police-injured",
+      "titre": "Israeli PM Eisenkot condemns violence at rightwing protests as 43 police injured"
+     }
+    ],
+    "extraits": [
+     "Eisenkot, who ousted Netanyahu – Israel’s longest serving premier – indirectly accused his predecessor of inciting violence and chaos to achieve political gains, while other ministers in his cabinet openly slammed Netany",
+     "Former prime minister Benjamin Netanyahu had earlier told his supporters he would fight against Gadi Eisenkot's new government \"in the streets and everywhere.\"",
+     "Prime minister urges opposition to ‘act responsibly’ after Netanyahu said he would fight against government ‘in the streets and everywhere’ The Israeli prime minister, Gadi Eisenkot, has condemned violence during mass ri"
+    ],
+    "contexte": "Le 21 décembre 2026, le nouveau Premier ministre israélien Gadi Eisenkot a condamné les manifestations antigouvernementales de droite, qui ont tourné à la violence. Au moins 43 policiers ont été blessés et 45 personnes arrêtées.",
+    "recent": "2026-12-21T06:33:16+01:00",
+    "date": "2026-12-21",
+    "couverture": {
+     "etat": "file",
+     "date": null,
+     "titre": "Israël : les manifestations rivales peuvent-elles déstabiliser le nouveau gouvernement Eisenkot ?"
+    },
+    "note": 4,
+    "image": "https://i.guim.co.uk/img/media/162e6620601acd2ad087a90f27b31c03c147c733/254_0_2368_1894/master/2368.jpg?width=140&quality=85&auto=format&fit=max&s=76d9b2c1b47e1fdcd7657011717a91b6",
+    "image_source": "The Guardian",
+    "titre_fr": "Israël : le Premier ministre Gadi Eisenkot condamne les violences lors de manifestations antigouvernementales",
+    "titre_court": "Eisenkot condamne les violences des manifestations",
+    "en_clair": "Le Premier ministre israélien Gadi Eisenkot a condamné les violences lors de manifestations antigouvernementales. Il a appelé l'opposition à agir de manière responsable après que son prédécesseur a promis de lutter contre le gouvernement dans la rue.",
+    "matiere_modele": "international",
+    "theme": "Proche-Orient",
+    "theme_origine": "modele",
+    "importance": "haute",
+    "une": false,
     "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
      "force": 2,
-     "importance": 12
+     "importance": 20
     }
    },
    {
-    "id": "generation-z-au-travail-les-malentendus-viennent-des-codes-a",
-    "titre": "Génération Z au travail : les malentendus viennent des codes appris, pas des valeurs",
-    "domaine": "politique-institutions",
-    "score": 59.2,
-    "medias": [
-     "The Conversation"
-    ],
-    "liens": [
-     {
-      "source": "The Conversation",
-      "url": "https://theconversation.com/generation-z-au-travail-les-malentendus-viennent-des-codes-appris-pas-des-valeurs-298945",
-      "titre": "Génération Z au travail : les malentendus viennent des codes appris, pas des valeurs"
-     }
-    ],
-    "extraits": [
-     "Aux États-Unis, les jeunes travailleurs partagent souvent les valeurs de leurs collègues plus âgés, mais ils ont appris les codes du travail dans un environnement différent."
-    ],
-    "contexte": "",
-    "recent": "2026-12-21T10:21:16+00:00",
-    "date": "2026-12-21",
-    "couverture": {
-     "etat": "non",
-     "raison": "stock"
-    },
-    "note": 1,
-    "importance": "normale",
-    "une": false,
-    "en_clair": "Aux États-Unis, les jeunes travailleurs partagent souvent les valeurs de leurs collègues plus âgés, mais ils ont appris les codes du travail dans un environnement différent.",
-    "resume_source": true,
-    "climat_ia": true,
-    "climat": {
-     "sens": "on",
-     "facteur": "avis du modèle",
-     "force": 1,
-     "importance": 4
-    },
-    "theme_v": 3,
-    "theme": "",
-    "theme_origine": "modele",
-    "image": "https://images.theconversation.com/files/777774/original/file-20260924-72-xnnd8i.jpg?ixlib=rb-4.1.1&rect=0%2C116%2C5184%2C2592&q=45&auto=format&w=1356&h=668&fit=crop",
-    "image_source": "The Conversation"
-   },
-   {
-    "id": "podcast-sapins-cadeaux-et-traditions-insolites-comment-fete-",
-    "titre": "[Podcast] Sapins, cadeaux et traditions insolites : comment fête-t-on Noël en Europe ?",
-    "domaine": "culture-divertissement",
-    "score": 59.2,
-    "medias": [
-     "Toute l'Europe"
-    ],
-    "liens": [
-     {
-      "source": "Toute l'Europe",
-      "url": "https://www.touteleurope.eu/societe/podcast-sapins-cadeaux-et-traditions-insolites-comment-fete-t-on-noel-en-europe/",
-      "titre": "[Podcast] Sapins, cadeaux et traditions insolites : comment fête-t-on Noël en Europe ?"
-     }
-    ],
-    "extraits": [
-     "Chez nos voisins allemands, les célébrations commencent avec la Saint-Nicolas, dès le 6 décembre. La veille, les enfants placent leurs chaussures sur le rebord d'une fenêtre. Dans la nuit, Saint-Nicolas y dépose des bonb"
-    ],
-    "contexte": "",
-    "recent": "2026-12-21T10:04:24+00:00",
-    "date": "2026-12-21",
-    "couverture": {
-     "etat": "non",
-     "raison": "fait"
-    },
-    "note": 1,
-    "image": "https://www.touteleurope.eu/wp-content/uploads/2023/12/3min-podcast-traditions-noel-1024x683.png",
-    "image_source": "Toute l'Europe",
-    "titre_fr": "Un podcast explore les traditions de Noël en Europe",
-    "titre_court": "Podcast sur les traditions de Noël en Europe",
-    "en_clair": "Un podcast présente les traditions de Noël en Europe, comme la Saint-Nicolas en Allemagne où les enfants placent leurs chaussures. Il permet de découvrir les coutumes des pays voisins.",
-    "matiere_modele": "culture-divertissement",
-    "theme": "Télévision",
-    "theme_origine": "modele",
-    "domaine_revu": true,
-    "importance": "normale",
-    "une": false,
-    "climat_ia": true,
-    "climat": {
-     "sens": "on",
-     "facteur": "avis du modèle",
-     "force": 1,
-     "importance": 4
-    }
-   },
-   {
-    "id": "two-catalysts-one-precise-transformation-rethinking-asymmetr",
-    "titre": "Two catalysts, one precise transformation: Rethinking asymmetric chemical synthesis",
-    "domaine": "sciences-environnement",
-    "score": 59.2,
-    "medias": [
-     "Phys.org"
-    ],
-    "liens": [
-     {
-      "source": "Phys.org",
-      "url": "https://phys.org/news/2026-12-catalysts-precise-rethinking-asymmetric-chemical.html",
-      "titre": "Two catalysts, one precise transformation: Rethinking asymmetric chemical synthesis"
-     }
-    ],
-    "extraits": [
-     "Many pharmaceutical compounds contain amino acid derivatives, which are important building blocks in medicinal chemistry. These molecules can exist in two forms that are mirror images of each other, much like our right a"
-    ],
-    "contexte": "",
-    "recent": "2026-12-21T05:00:17-05:00",
-    "date": "2026-12-21",
-    "couverture": {
-     "etat": "non",
-     "raison": "stock"
-    },
-    "note": 2,
-    "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/two-catalysts-one-prec.jpg",
-    "image_source": "Phys.org",
-    "titre_fr": "Deux catalyseurs permettent une transformation chimique asymétrique précise",
-    "titre_court": "Deux catalyseurs pour une synthèse asymétrique",
-    "en_clair": "Des chercheurs ont développé une méthode utilisant deux catalyseurs pour une transformation chimique asymétrique précise. Cette avancée pourrait améliorer la synthèse de composés pharmaceutiques contenant des dérivés d'acides aminés.",
-    "matiere_modele": "sciences-environnement",
-    "theme_origine": "modele",
-    "theme": "",
-    "theme_v": 3,
-    "importance": "normale",
-    "une": false,
-    "climat_ia": true,
-    "climat": {
-     "sens": "on",
-     "facteur": "avis du modèle",
-     "force": 2,
-     "importance": 4
-    }
-   },
-   {
-    "id": "mechanical-forces-unlock-a-hidden-ability-to-form-joints-in-",
-    "titre": "Mechanical forces unlock a hidden ability to form joints in fish fins",
-    "domaine": "sciences-environnement",
-    "score": 59.2,
-    "medias": [
-     "Phys.org"
-    ],
-    "liens": [
-     {
-      "source": "Phys.org",
-      "url": "https://phys.org/news/2026-12-mechanical-hidden-ability-joints-fish.html",
-      "titre": "Mechanical forces unlock a hidden ability to form joints in fish fins"
-     }
-    ],
-    "extraits": [
-     "Researchers have discovered that fish fins possess a hidden ability to form synovial joint–like structures, even at skeletal interfaces that normally lack joint cavities."
-    ],
-    "contexte": "",
-    "recent": "2026-12-21T05:00:02-05:00",
-    "date": "2026-12-21",
-    "couverture": {
-     "etat": "non",
-     "raison": "stock"
-    },
-    "note": 1,
-    "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/mechanical-forces-unlo.jpg",
-    "image_source": "Phys.org",
-    "titre_fr": "Des forces mécaniques débloquent une capacité cachée à former des articulations dans les nageoires de poissons",
-    "theme": "",
-    "theme_origine": "modele",
-    "theme_v": 3,
-    "importance": "normale",
-    "une": false,
-    "climat_ia": true,
-    "climat": {
-     "sens": "on",
-     "facteur": "avis du modèle",
-     "force": 2,
-     "importance": 4
-    }
-   },
-   {
-    "id": "les-ecrivains-racontent-le-monde-senegal-savoir-dire-non-aux",
-    "titre": "Les écrivains racontent le monde : Sénégal, savoir dire non aux traditions",
+    "id": "mysteres-a-poudlard-sur-quoi-enquete-vraiment-harry-potter",
+    "titre": "Mystères à Poudlard : sur quoi enquête vraiment Harry Potter ?",
     "domaine": "culture-divertissement",
     "score": 59.2,
     "medias": [
@@ -2701,84 +2731,130 @@
     "liens": [
      {
       "source": "France Culture",
-      "url": "https://www.radiofrance.fr/franceculture/podcasts/cultures-monde/senegal-savoir-dire-non-aux-traditions-2232176",
-      "titre": "Les écrivains racontent le monde : Sénégal, savoir dire non aux traditions"
+      "url": "https://www.radiofrance.fr/franceculture/mysteres-a-poudlard-sur-quoi-enquete-vraiment-harry-potter-3362722",
+      "titre": "Mystères à Poudlard : sur quoi enquête vraiment Harry Potter ?"
      }
     ],
     "extraits": [
-     "Dans \"L'Âge de déplaire\", Abibou Diouf livre un récit qui se mêle au sien : celui de Fadel, un jeune Sénégalais installé à Paris. De retour au Sénégal pour les funérailles de son père, il est confronté au poids des tradi"
+     "Ni loupe, ni pipe, mais des lunettes et une baguette magique. Harry Potter partage pourtant une même ambition avec les détectives des romans à énigme : démasquer les coupables. Une posture d'enquêteur amateur que le lect"
     ],
     "contexte": "",
-    "recent": "2026-12-21T10:00:00+00:00",
+    "recent": "2026-12-21T10:34:03+00:00",
     "date": "2026-12-21",
     "couverture": {
      "etat": "non",
      "raison": "media"
     },
     "note": 1,
-    "image": "https://www.radiofrance.fr/pikapi/images/018d6a92-2e9d-4609-beec-d06b66aa9a27/720x405?webp=false",
+    "image": "https://www.radiofrance.fr/pikapi/images/681b49f8-7ec6-4645-8e84-5676b8ed31ea/720x405?webp=false",
     "image_source": "France Culture",
-    "titre_fr": "Un écrivain sénégalais explore le poids des traditions dans un récit",
-    "titre_court": "Un écrivain sénégalais face aux traditions",
-    "en_clair": "Dans son livre \"L'Âge de déplaire\", Abibou Diouf raconte l'histoire d'un jeune Sénégalais confronté au poids des traditions lors du retour au pays pour les funérailles de son père. Ce récit interroge le rapport aux coutumes.",
-    "matiere_modele": "culture-divertissement",
-    "theme": "Livres et théâtre",
-    "theme_origine": "modele",
-    "domaine_revu": true,
     "importance": "normale",
     "une": false,
+    "domaine_revu": true,
+    "titre_fr": "Harry Potter, un détective amateur comme les héros de romans à énigme",
+    "en_clair": "Harry Potter partage avec les détectives des romans à énigme l'ambition de démasquer les coupables.",
+    "titre_court": "Harry Potter, détective amateur",
+    "matiere_modele": "culture-divertissement",
     "climat_ia": true,
     "climat": {
-     "sens": "off",
+     "sens": "on",
      "facteur": "avis du modèle",
      "force": 1,
      "importance": 4
-    }
+    },
+    "theme_v": 3,
+    "theme": "Livres et théâtre",
+    "theme_origine": "modele"
    },
    {
-    "id": "the-six-worst-technologies-of-2026",
-    "titre": "The six worst technologies of 2026",
+    "id": "l-emerveillement-ou-quand-nous-sommes-face-a-quelque-chose-q",
+    "titre": "L’émerveillement… ou quand nous sommes face à quelque chose que notre cerveau considère comme bien plus grand que nous",
     "domaine": "sciences-environnement",
     "score": 59.2,
     "medias": [
-     "MIT Technology Review"
+     "Le Monde"
     ],
     "liens": [
      {
-      "source": "MIT Technology Review",
-      "url": "https://www.technologyreview.com/2026/12/21/1154259/the-six-worst-technologies-of-2026/",
-      "titre": "The six worst technologies of 2026"
+      "source": "Le Monde",
+      "url": "https://www.lemonde.fr/sciences/article/2026/12/21/l-emerveillement-ou-quand-nous-sommes-face-a-quelque-chose-que-notre-cerveau-considere-comme-bien-plus-grand-que-nous_6824067_1650684.html",
+      "titre": "L’émerveillement… ou quand nous sommes face à quelque chose que notre cerveau considère comme bien plus grand que nous"
      }
     ],
     "extraits": [
-     "Hello, and welcome to MIT Technologies Review’s list of the top technological mistakes, menaces, and misfires of 2026. The point of our annual “worst” list is to entertain, to inform, and, of course, to plop coal in the"
+     "Cet état, qui peut tout à la fois être provoqué par quelque chose de magnifique ou d’inquiétant, nous replace dans un monde plus vaste. Et aurait ainsi le pouvoir de relativiser nos tracas, observe dans sa Carte blanche"
     ],
     "contexte": "",
-    "recent": "2026-12-21T10:00:00+00:00",
+    "recent": "2026-12-21T11:30:10+01:00",
     "date": "2026-12-21",
     "couverture": {
      "etat": "non",
      "raison": "stock"
     },
     "note": 1,
+    "image": "https://img.lemde.fr/2023/03/30/326/0/4253/2126/644/322/60/0/4903a4d_1680167844315-le-monde-carte-blanche-def-01.jpg",
+    "image_source": "Le Monde",
     "importance": "normale",
     "une": false,
-    "titre_fr": "Le MIT dresse la liste des six pires technologies de 2026",
-    "en_clair": "La MIT Technology Review a publié son classement annuel des pires technologies de l'année, des erreurs et menaces technologiques. Cette liste vise à informer et divertir en pointant les innovations qui ont échoué ou nui.",
-    "titre_court": "Le MIT liste les six pires technologies de 2026",
-    "matiere_modele": "tech-numerique",
+    "titre_fr": "L'émerveillement nous replace dans un monde plus vaste et relativise nos tracas",
+    "en_clair": "L'émerveillement, provoqué par quelque chose de magnifique ou d'inquiétant, nous replace dans un monde plus vaste. Cet état aurait le pouvoir de relativiser nos tracas quotidiens.",
+    "titre_court": "L'émerveillement relativise nos tracas",
+    "matiere_modele": "sciences-environnement",
     "climat_ia": true,
     "climat": {
-     "sens": "off",
+     "sens": "on",
+     "facteur": "avis du modèle",
+     "force": 1,
+     "importance": 4
+    },
+    "theme_v": 3,
+    "theme": "",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "a-70-year-old-idea-may-make-cold-fusion-possible-within-the-",
+    "titre": "A 70-year-old idea may make cold fusion possible within the next decade",
+    "domaine": "sciences-environnement",
+    "score": 59.2,
+    "medias": [
+     "New Scientist"
+    ],
+    "liens": [
+     {
+      "source": "New Scientist",
+      "url": "https://www.newscientist.com/article/2600642-a-70-year-old-idea-may-make-cold-fusion-possible-within-the-next-decade/?utm_campaign=RSS|NSNS&utm_content=home&utm_medium=RSS&utm_source=NSNS",
+      "titre": "A 70-year-old idea may make cold fusion possible within the next decade"
+     }
+    ],
+    "extraits": [
+     "The idea of generating cheap, abundant energy from cold fusion has been on ice for decades, but the revival of a decades-old speculation may finally make it possible"
+    ],
+    "contexte": "",
+    "recent": "2026-12-21T10:30:00+00:00",
+    "date": "2026-12-21",
+    "couverture": {
+     "etat": "non",
+     "raison": "stock"
+    },
+    "note": 2,
+    "image": "https://www.newscientist.com/wp-content/uploads/2026/12/SEI_323024052.jpg",
+    "image_source": "New Scientist",
+    "importance": "normale",
+    "une": false,
+    "titre_fr": "Une idée vieille de 70 ans pourrait rendre la fusion froide possible d'ici dix ans",
+    "en_clair": "Une idée vieille de 70 ans, relancée récemment, pourrait permettre de produire de l'énergie par fusion froide dans la prochaine décennie. Si elle aboutit, cette technologie offrirait une source d'énergie abondante et bon marché.",
+    "titre_court": "La fusion froide possible d'ici dix ans",
+    "matiere_modele": "sciences-environnement",
+    "climat_ia": true,
+    "climat": {
+     "sens": "on",
      "facteur": "avis du modèle",
      "force": 2,
      "importance": 4
     },
     "theme_v": 3,
-    "theme": "Intelligence artificielle",
-    "theme_origine": "modele",
-    "image": "https://wp.technologyreview.com/wp-content/uploads/2026/12/TECH-FAILS_DEF.jpg?resize=1200,600",
-    "image_source": "MIT Technology Review"
+    "theme": "Énergie et nucléaire",
+    "theme_origine": "modele"
    },
    {
     "id": "presidentielle-2027-autour-du-liberal-david-lisnard-la-reconstitution-des-reseau",
@@ -2811,7 +2887,7 @@
   "2026-12-20": [
    {
     "id": "les-images-des-tensions-lors-d-une-manifestation-pro-netanya",
-    "titre": "Les images des tensions lors d’une manifestation pro-Nétanyahou à Tel-Aviv",
+    "titre": "Slogans anti-Arabes, policiers blessés : à Tel Aviv, les manifestations des partisans de Benyamin Netanyahou dégénèrent",
     "domaine": "international",
     "score": 100.0,
     "medias": [
@@ -2824,6 +2900,7 @@
      "Le Devoir",
      "Le Figaro",
      "Le Monde",
+     "Libération",
      "RTBF",
      "RTS"
     ],
@@ -2837,6 +2914,11 @@
       "source": "Le Figaro",
       "url": "https://www.lefigaro.fr/international/slogans-anti-arabes-policiers-blesses-a-tel-aviv-les-manifestations-des-partisans-de-benyamin-netanyahou-degenerent-20261220",
       "titre": "Slogans anti-Arabes, policiers blessés : à Tel Aviv, les manifestations des partisans de Benyamin Netanyahou dégénèrent"
+     },
+     {
+      "source": "Le Monde",
+      "url": "https://www.lemonde.fr/international/article/2026/12/19/israel-des-milliers-de-manifestants-defilent-a-tel-aviv-a-l-appel-de-netanyahou-contre-le-gouvernement-eisenkot_6823447_3210.html",
+      "titre": "Israël : violents heurts entre manifestants et policiers à Tel-Aviv lors d’une mobilisation lancée par Benyamin Nétanyahou contre le gouvernement Eisenkot"
      }
     ],
     "extraits": [
@@ -2844,27 +2926,27 @@
      "Un rassemblement organisé par l’opposition de droite contre le nouveau gouvernement de Gadi Eisenkot, à l’appel de l’ex-premier ministre, a été émaillé de violences samedi soir."
     ],
     "contexte": "",
-    "recent": "2026-12-20T13:39:12+01:00",
+    "recent": "2026-12-20T15:04:04+00:00",
     "date": "2026-12-20",
     "couverture": {
      "etat": "non",
      "raison": "stock"
     },
-    "note": 2,
+    "note": 4,
     "image": "https://img.lemde.fr/2026/12/19/432/0/5152/2576/644/322/60/0/bbcf104_ftp-1-2kq7pu9yssb7-afp-e32j7pa.jpg",
     "image_source": "Le Monde",
     "importance": "haute",
     "une": false,
-    "titre_fr": "Des manifestants pro-Nétanyahou blessent des policiers à Tel-Aviv",
-    "en_clair": "Des manifestants de droite et d'extrême droite ont blessé des policiers lors d'un rassemblement à Tel-Aviv. Ces violences montrent les tensions politiques en Israël autour du nouveau gouvernement.",
+    "titre_fr": "Israël : violents heurts lors d’une manifestation pro-Netanyahou à Tel-Aviv",
+    "en_clair": "Des manifestants de droite et d’extrême droite ont bloqué un axe routier à Tel-Aviv, faisant 29 policiers blessés et plus de 20 interpellations. Ce rassemblement contre le nouveau gouvernement de Gadi Eisenkot a dégénéré en violences.",
     "titre_court": "Manifestation pro-Nétanyahou dégénère à Tel-Aviv",
     "matiere_modele": "international",
     "coherence": "c4dfddba5e16",
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
-     "force": 2,
-     "importance": 44
+     "force": 3,
+     "importance": 48
     },
     "theme_v": 3,
     "theme": "Proche-Orient",
@@ -3434,7 +3516,7 @@
    },
    {
     "id": "explosion-d-une-usine-de-munitions-en-serbie-la-russie-point",
-    "titre": "Explosion d’une usine de munitions en Serbie : la Russie pointée du doigt par le renseignement américain, selon «le New York Times»",
+    "titre": "Explosion d'une usine de munitions en Serbie : le renseignement américain pointe la Russie, selon le « New York Times »",
     "domaine": "international",
     "score": 73.0,
     "medias": [
@@ -3447,6 +3529,7 @@
      "Libération",
      "RFI",
      "RTBF",
+     "RTS",
      "Straits Times"
     ],
     "liens": [
@@ -3472,8 +3555,8 @@
      "Selon le quotidien américain, les agences américaines considèrent que l’agence de renseignement militaire russe est à l’origine de l’explosion samedi 12 décembre d’une usine près de Belgrade qui a fait 16 morts."
     ],
     "contexte": "Le 20 décembre 2026, le New York Times rapporte que les renseignements américains attribuent aux services secrets russes l'explosion du 12 décembre dans une usine de munitions près de Belgrade, qui a fait 16 morts et 1700 blessés.",
-    "recent": "2026-12-20T22:09:36+01:00",
-    "date": "2026-12-20",
+    "recent": "2026-12-21T11:10:01+01:00",
+    "date": "2026-12-21",
     "couverture": {
      "etat": "file",
      "date": null,
@@ -3484,8 +3567,8 @@
     "image_source": "Le Monde",
     "importance": "haute",
     "une": false,
-    "titre_fr": "Les renseignements américains attribuent à la Russie l'explosion d'une usine en Serbie",
-    "en_clair": "Selon le New York Times, les renseignements américains attribuent aux services secrets russes l'explosion d'une usine de munitions en Serbie, qui a fait 16 morts. Cette attribution intervient une semaine avant l'élection d'un nouveau président en Serbie.",
+    "titre_fr": "Explosion d'une usine en Serbie : le renseignement américain accuse la Russie",
+    "en_clair": "Les services de renseignement américains attribuent à la Russie l'explosion d'une usine de munitions en Serbie, qui a fait 16 morts. Cette accusation intervient une semaine avant l'élection présidentielle serbe.",
     "titre_court": "Les États-Unis attribuent à la Russie l'explosion d'une usine serbe",
     "matiere_modele": "international",
     "coherence": "e19976f137a8",
@@ -3493,7 +3576,7 @@
      "sens": "off",
      "facteur": "avis du modèle",
      "force": 3,
-     "importance": 40
+     "importance": 44
     },
     "theme_v": 3,
     "theme": "Ukraine et Russie",
@@ -5999,7 +6082,7 @@
    },
    {
     "id": "budgets-2027-les-deux-textes-definitivement-adoptes-apres-le",
-    "titre": "Budgets 2027 : les deux textes définitivement adoptés après le rejet des quatre motions de censure",
+    "titre": "Budget 2027 : le détail mesure par mesure des textes adoptés définitivement par le Parlement",
     "domaine": "politique-institutions",
     "score": 78.5,
     "medias": [
@@ -6008,6 +6091,7 @@
      "France Info",
      "L'Express",
      "LCP",
+     "Le Figaro",
      "Le Monde",
      "Libération",
      "RFI",
@@ -6023,6 +6107,11 @@
       "source": "Le Monde",
       "url": "https://www.lemonde.fr/politique/article/2026/12/19/budget-2027-sebastien-lecornu-survit-a-la-censure-et-fait-adopter-les-textes-grace-a-la-bienveillance-du-rn_6823252_823448.html",
       "titre": "Budget 2027 : Sébastien Lecornu survit à la censure et fait adopter les textes grâce à la bienveillance du RN"
+     },
+     {
+      "source": "Le Monde",
+      "url": "https://www.lemonde.fr/les-decodeurs/article/2026/12/18/budget-2027-le-detail-mesure-par-mesure-des-textes-adoptes-definitivement-par-le-parlement_6822890_4355770.html",
+      "titre": "Budget 2027 : le détail mesure par mesure des textes adoptés définitivement par le Parlement"
      }
     ],
     "extraits": [
@@ -6030,8 +6119,8 @@
      "Les dernières motions de censure déposées sur le projet de loi de finances et le projet de loi de financement de la Sécurité sociale ont été rejetées vendredi soir. L’Assemblée nationale a ainsi adopté définitivement les"
     ],
     "contexte": "Le 18 décembre 2026, le Parlement français a adopté définitivement le projet de loi de finances et le projet de loi de financement de la Sécurité sociale pour 2027, après le rejet des motions de censure.",
-    "recent": "2026-12-19T13:37:40+00:00",
-    "date": "2026-12-19",
+    "recent": "2026-12-20T15:10:01+01:00",
+    "date": "2026-12-20",
     "couverture": {
      "etat": "non",
      "raison": "fait",
@@ -6042,16 +6131,16 @@
     "image_source": "Le Monde",
     "importance": "haute",
     "une": false,
-    "titre_fr": "Budgets 2027 : les deux textes définitivement adoptés après le rejet des quatre motions de censure",
-    "en_clair": "Les projets de loi de finances et de financement de la Sécurité sociale pour 2027 ont été définitivement adoptés après le rejet des motions de censure. Ce budget a été adopté grâce à l'épuisement des procédures, sans véritable accord sur les efforts à fournir.",
+    "titre_fr": "Budget 2027 adopté définitivement par le Parlement",
+    "en_clair": "La France s’est dotée d’un budget pour 2027 après une adoption définitive via l’article 49.3, en l’absence de majorité. Ce budget pourrait s’avérer rapidement insuffisant, et Bercy n’exclut pas de nouvelles économies dès le début de l’année.",
     "titre_court": "Les budgets 2027 adoptés après le rejet des censures",
     "matiere_modele": "politique-institutions",
     "coherence": "50248624b62f",
     "climat": {
-     "sens": "on",
+     "sens": "off",
      "facteur": "avis du modèle",
      "force": 2,
-     "importance": 36
+     "importance": 40
     },
     "theme_v": 3,
     "theme": "Budget de la France",
