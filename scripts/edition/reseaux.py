@@ -330,9 +330,9 @@ FEED_EDITION = ROOT / "feed.xml"
 PHOTOS_EDITION = ROOT / "assets" / "social" / "topic-images"
 RUBRIQUE_EDITION = "Scénario du jour"
 MENTIONS_ACTUALITES = (
-    "🔙 Nouveau\u00a0: On rembobine. Les temps forts de la semaine, une carte à la fois.",
+    "📰 Toute l’actualité du jour en un seul fil, sur le site.",
     "🎯 Chaque jour, un scénario. Trois suites possibles, chacune avec sa probabilité.",
-    "📈 Chaque actualité dit si elle rassure ou inquiète les marchés.",
+    "🌦️ Chaque jour, la météo de l’actualité\u00a0: tempête, éclaircies ou grand soleil.",
 )
 
 
@@ -519,7 +519,7 @@ def ajouter_carrousel(etat: dict, quand: dt.datetime, creneau: str | None) -> Pa
     texte = car.get("legende", "").split(" 👉")[0].strip()
     etat[fichier.name] = {"id": ident, "jour": jour, "vu": (quand - dt.timedelta(seconds=1)).isoformat(), "creneau": creneau,
                           "titre": f"On rembobine\u00a0: les {len(car.get('titres', []))} actus de la semaine", "texte": texte,
-                          "categorie": RUBRIQUE_CARROUSEL, "lien": a.URL + "?rembobine=1", "urls": []}
+                          "categorie": RUBRIQUE_CARROUSEL, "lien": a.URL, "urls": []}
     return fichier
 
 

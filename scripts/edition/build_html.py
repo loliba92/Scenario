@@ -1503,12 +1503,12 @@ def build_home_hero():
 
 HOME_H1 = "Une actualité par jour, trois scénarios chiffrés : favorable, stable, dégradé."
 
-# Bandeau d'accès au lecteur « On rembobine » (page L'actualité), sous la phrase d'accroche de l'accueil.
-# Son CSS (.home-rembobine) vit dans le <style> de index.html, repris tel quel à chaque génération.
+# Bandeau d'accès au fil de l'actualité, sous la phrase d'accroche de l'accueil (le lecteur « On rembobine » a été retiré le
+# 21 décembre 2026 : la page L'actualité est devenue un simple fil). Son CSS (.home-rembobine) vit dans le <style> de index.html.
 HOME_REMBOBINE = (
-    '<a class="home-rembobine" href="actualite.html?rembobine=1">'
-    '<span class="hr-ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M11 6v12L2.5 12zM21.5 6v12L13 12z"/></svg></span>'
-    '<span class="hr-txt"><strong>On rembobine</strong><span>Les temps forts de l’actualité</span></span>'
+    '<a class="home-rembobine" href="actualite.html">'
+    '<span class="hr-ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M4 5h13v14H6a2 2 0 0 1-2-2zM17 9h3v8a2 2 0 0 1-2 2h-1M7 9h7M7 13h7M7 16h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>'
+    '<span class="hr-txt"><strong>L’actualité</strong><span>Les nouvelles du jour, en continu</span></span>'
     '<span class="hr-go" aria-hidden="true">→</span></a>')
 
 
