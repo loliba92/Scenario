@@ -1276,3 +1276,23 @@ class ResumeEntierTest(unittest.TestCase):
         import veille_flux as v
         self.assertTrue(v.BRUIT.search("Handball : Euro féminin sur beIN SPORTS 3 : résumé et diffusions - Programme TV Ouest-France"))
         self.assertFalse(v.BRUIT.search("La Fed baisse ses taux"))
+
+
+class AuditRembobineTest(unittest.TestCase):
+    def test_guillemets_francais(self):
+        self.assertEqual(a.guillemets('Le tube "Can\'t Take My Eyes Off You" fait 60 ans'), "Le tube « Can't Take My Eyes Off You » fait 60 ans")
+        self.assertEqual(a.guillemets("Sans guillemets"), "Sans guillemets")
+
+    def test_plus_de_phrase_toute_faite(self):
+        it = {"couverture": {"etat": "traite"}, "liens": []}
+        self.assertEqual(a.resume_de_secours(it), "")
+        d = {"genere_le": "2026-12-21", "jours": {"2026-12-21": [
+            {"id": "x", "titre": "T", "en_clair": "Une édition de Scénario traite déjà ce sujet de fond.", "resume_source": True}]}}
+        a.toujours_un_resume(d, journal=lambda *_: None)
+        self.assertNotIn("en_clair", d["jours"]["2026-12-21"][0])
+
+    def test_lecteur_plafond_par_jour_et_compteur_du_jour(self):
+        self.assertIn("MAX_JOUR = 20", a.JS_LECTEUR)
+        self.assertIn("var SEUILS = [5,", a.JS_LECTEUR)
+        self.assertIn("function rangJour", a.JS_LECTEUR)
+        self.assertNotIn("st-simple", a.JS_LECTEUR)
