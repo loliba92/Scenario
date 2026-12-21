@@ -466,6 +466,19 @@ METEO = [(20, "⛈️", "Tempête sur l’actualité", "Les investisseurs couren
          (101, "☀️", "Grand soleil", "Les investisseurs foncent.")]
 
 
+# Photo de fond de chaque temps (assets/meteo, photos Pexels libres de droits) : fichier et photographe, dans l'ordre de METEO.
+PHOTOS_METEO = [("tempete", "Salem Raju"), ("pluie", "Onur Kara"), ("partage", "Devyn Breslin"),
+                ("eclaircies", "Bejan Adrian"), ("soleil", "Lisa Simpson")]
+
+
+def photo_meteo(score: int) -> tuple[str, str]:
+    """(chemin de la photo, photographe) du temps qui correspond au score."""
+    s = max(0, min(100, int(score)))
+    k = next(i for i, m in enumerate(METEO) if s < m[0])
+    fichier, auteur = PHOTOS_METEO[k]
+    return f"assets/meteo/{fichier}.jpg", auteur
+
+
 def meteo(score: int) -> tuple[str, str, str]:
     """(icône, titre, phrase) du bulletin météo pour un score de 0 à 100."""
     s = max(0, min(100, int(score)))
@@ -488,8 +501,9 @@ def bloc_html(histo: dict | None = None, prefixe: str = "") -> str:
     return ('<section class="actu-bloc cl-bloc" id="climat" aria-labelledby="t-cl"><div class="wrap">'
             '<h2 class="actu-label" id="t-cl">Le climat des nouvelles<span class="actu-fen"> · aujourd\'hui</span></h2>'
             '<div class="cl-carte">'
-            f'<div class="cl-meteo"><span class="cl-ico" aria-hidden="true">{meteo(s)[0]}</span><div><p class="cl-mt">{e(meteo(s)[1])}</p>'
-            f'<p class="cl-mp">{e(meteo(s)[2])}</p></div></div>'
+            f'<div class="cl-meteo cl-photo"><img class="cl-fond" src="{photo_meteo(s)[0]}" alt="" width="1000" height="1000" decoding="async">'
+            f'<span class="cl-ico" aria-hidden="true">{meteo(s)[0]}</span><div><p class="cl-mt">{e(meteo(s)[1])}</p>'
+            f'<p class="cl-mp">{e(meteo(s)[2])}</p></div><span class="cl-credit">Photo\u00a0: {e(photo_meteo(s)[1])} / Pexels</span></div>'
             f'<div class="cl-tete"><span class="cl-note"><b>{s}</b><span>/100</span></span>'
             f'<span class="cl-sens cl-sens-{"off" if s < SEUIL_PRUDENCE else "on" if s > SEUIL_APPETIT else "n"}">{e(sens(s).capitalize())}</span>'
             f'<span class="cl-var" title="Variation depuis la veille">{texte_var} <i>24 h</i></span></div>'
@@ -515,6 +529,11 @@ def ligne_accueil(histo: dict | None = None) -> str:
 CSS = """  /* ---- Climat des nouvelles ---- */
   .cl-carte{ background:var(--surface); border:1px solid var(--line,rgba(255,255,255,.08)); border-radius:14px; padding:18px 20px 16px; max-width:760px; }
   .cl-meteo{ display:flex; align-items:center; gap:14px; margin:0 0 12px; }
+  .cl-photo{ position:relative; overflow:hidden; isolation:isolate; margin:-18px -20px 14px; padding:34px 20px 30px; border-radius:14px 14px 0 0; min-height:150px; }
+  .cl-fond{ position:absolute; inset:0; z-index:-2; width:100%; height:100%; object-fit:cover; }
+  .cl-photo::before{ content:""; position:absolute; inset:0; z-index:-1; background:linear-gradient(90deg,rgba(10,9,7,.82),rgba(10,9,7,.45) 70%,rgba(10,9,7,.3)); }
+  .cl-photo .cl-mt{ color:#fff; } .cl-photo .cl-mp{ color:rgba(255,255,255,.85); }
+  .cl-credit{ position:absolute; right:10px; bottom:6px; font-family:"JetBrains Mono",monospace; font-size:.56rem; color:rgba(255,255,255,.7); }
   .cl-ico{ font-size:3rem; line-height:1; filter:drop-shadow(0 4px 14px rgba(0,0,0,.35)); animation:cl-flotte 6s ease-in-out infinite; }
   @keyframes cl-flotte{ 50%{ transform:translateY(-4px); } }
   @media (prefers-reduced-motion:reduce){ .cl-ico{ animation:none; } }
