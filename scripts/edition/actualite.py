@@ -1297,6 +1297,14 @@ def sujets_a_expliquer(donnees: dict) -> list[dict]:
     return out
 
 
+PHRASES_VIDES = {"Une édition de Scénario traite déjà ce sujet de fond."}
+
+
+def guillemets(s) -> str:
+    """Guillemets droits "…" → guillemets français « … » (titres et résumés des modèles ou des médias)."""
+    return re.sub(r'"\s*([^"]{1,300}?)\s*"', r"« \1 »", str(s if s is not None else ""))
+
+
 def resume_de_secours(it: dict) -> str:
     """Dernier recours, sans modèle : le début de l'extrait de l'article (texte du média lui-même, jamais réécrit),
     coupé à la fin d'une phrase. Vide s'il n'y a aucun extrait exploitable."""
@@ -1312,9 +1320,7 @@ def resume_de_secours(it: dict) -> str:
         r = phrases_entieres(ctx)
         if r:
             return r
-    if (it.get("couverture") or {}).get("etat") in ("traite", "deja") and not it.get("liens"):
-        return "Une édition de Scénario traite déjà ce sujet de fond."
-    return ""
+    return ""          # rien à résumer (sujet sans article) : pas de phrase toute faite, la carte reste hors de On rembobine
 
 
 def toujours_un_resume(donnees: dict, journal=print) -> int:
@@ -1324,6 +1330,9 @@ def toujours_un_resume(donnees: dict, journal=print) -> int:
     retirer_resumes_anglais(donnees)
     for jour in donnees["jours"].values():                      # un résumé de repli tronqué est ramené à ses phrases entières, ou refait
         for it in jour:
+            if it.get("en_clair") in PHRASES_VIDES:                 # ancienne phrase de repli qui ne disait rien du sujet
+                it.pop("en_clair", None)
+                it.pop("resume_source", None)
             if it.get("resume_source") and it.get("en_clair"):
                 propre = phrases_entieres(it["en_clair"])
                 if propre != it["en_clair"]:
@@ -1668,9 +1677,9 @@ def carte(item: dict, aujourdhui: dt.date, une: bool = False, jour: str = "", ra
         h.append(f'<time class="nw-date" datetime="{e(date)}">{e(date_sans_annee(date))}</time>')
     h.append(icone_importance(imp))
     h.append("</div>")
-    h.append(f'<h3 class="nw-titre">{typo(titre)}</h3>')
+    h.append(f'<h3 class="nw-titre">{typo(guillemets(titre))}</h3>')
     if item.get("en_clair"):
-        h.append(f'<p class="nw-resume">{typo(item["en_clair"])}</p>')
+        h.append(f'<p class="nw-resume">{typo(guillemets(item["en_clair"]))}</p>')
     vus, uniques = set(), []
     for l in item["liens"]:                 # un média cité une seule fois
         if l["source"] not in vus:
@@ -2201,10 +2210,10 @@ JS_LECTEUR = """<script>
   // Mode lecture : les actualités importantes des 7 jours, une par une, dans l'ordre de la liste (déjà classée par importance).
   var ouvrir = document.getElementById('lect-ouvrir'), aide = document.getElementById('lect-aide'), liste = document.getElementById('liste-semaine');
   if (!ouvrir || !liste) return;
-  var MAX = 120, MIN_JOUR = 10, sens = 0, cartes = [], i = 0, couche = null, avant = null, x0 = null, y0 = null;
+  var MAX = 120, MIN_JOUR = 10, MAX_JOUR = 20, sens = 0, cartes = [], i = 0, couche = null, avant = null, x0 = null, y0 = null;
   // Dégressif : tout le jour même, puis un seuil d'importance (indice de 0 à 100 : note du modèle × médias) qui monte avec
   // l'ancienneté. Chaque jour garde au moins MIN_JOUR cartes (les plus importantes), même sous le seuil.
-  var SEUILS = [0, 5, 10, 15, 15, 20, 20];
+  var SEUILS = [5, 5, 10, 15, 15, 20, 20];      // le jour même aussi : un seuil, pour écarter les sujets mineurs (émissions, appels aux dons…)
   function recolter() {
     var tout = Array.prototype.slice.call(liste.querySelectorAll('article.nw')).filter(function (c) { return !!c.querySelector('.nw-resume'); }), r = [];   // jamais une carte sans résumé
     var dates = tout.map(function (c) { return c.getAttribute('data-date') || ''; }).filter(Boolean).sort();
@@ -2215,6 +2224,7 @@ JS_LECTEUR = """<script>
     var suites = {}, themes = {}, parJour = {}, prises = [];
     function prendre(c) {
       var d = c.getAttribute('data-date') || '', th = d + '|' + (c.getAttribute('data-theme') || '');
+      if ((parJour[d] || 0) >= MAX_JOUR) return;                 // au plus MAX_JOUR cartes par jour
       if (c.querySelector('.nw-suite') && (suites[d] || 0) >= 2) return;
       if (c.getAttribute('data-theme') && (themes[th] || 0) >= 2) return;
       if (c.querySelector('.nw-suite')) suites[d] = (suites[d] || 0) + 1;
@@ -2445,10 +2455,7 @@ JS_LECTEUR = """<script>
           im.src = gr2;
         }
       }
-      Array.prototype.forEach.call(c.querySelectorAll('.st-prevu, .st-file'), function (b) {   // scénario en préparation : juste l'étiquette, sans titre ni date (plus simple)
-        var q = b.querySelector('.st-q'), l = b.querySelector('.st-l');
-        if (q) q.remove(); if (l) l.textContent = 'Scénario en préparation'; b.classList.add('st-simple');
-      });
+      Array.prototype.forEach.call(c.querySelectorAll('.st-prevu, .st-file'), function (b) { b.remove(); });   // « en préparation » n'apporte rien au lecteur : seul le lien vers une édition parue reste
       var pr = c.getAttribute('data-risque');                                        // bande risk off -> risk on, comme sur les images Instagram et Facebook
       if (pr !== null && pr !== '') {
         var p = Math.max(0, Math.min(100, parseInt(pr, 10))), bleu = [47, 111, 224], rouge = [224, 68, 58];
@@ -2468,11 +2475,16 @@ JS_LECTEUR = """<script>
       serrer(sc);
     }
     couche.classList.toggle('est-fin', fin);
-    couche.querySelector('.lect-cpt').innerHTML = '<span class="actu-label">On rembobine</span><span class="lect-cpt-n">' + (fin ? 'Terminé' : estJour(cartes[i]) ? 'Climat' : rang(i) + ' sur ' + nbActu()) + '</span>';
+    couche.querySelector('.lect-cpt').innerHTML = '<span class="actu-label">On rembobine</span><span class="lect-cpt-n">' + (fin ? 'Terminé' : estJour(cartes[i]) ? 'Climat<span class="lect-cpt-j"> · ' + jourTexte(cartes[i].getAttribute('data-date'), { weekday: 'long' }) + '</span>' : rangJour(i)) + '</span>';
     couche.querySelector('.lect-barre span').style.width = Math.round(100 * Math.min(i + 1, cartes.length) / cartes.length) + '%';
     couche.querySelector('.lect-prec').disabled = i === 0;
     couche.querySelector('.lect-suiv').disabled = fin;
     sc.scrollTop = 0;
+  }
+  function rangJour(k) {             // « 3 sur 18 · lundi » : la progression dans la journée, pas sur toute la semaine
+    var d = cartes[k].getAttribute('data-date'), r = 0, n = 0;
+    cartes.forEach(function (c, q) { if (!estJour(c) && c.getAttribute('data-date') === d) { n++; if (q <= k) r++; } });
+    return r + ' sur ' + n + '<span class="lect-cpt-j"> · ' + jourTexte(d, { weekday: 'long' }) + '</span>';
   }
   function rang(k) { var r = 0; for (var q = 0; q <= k && q < cartes.length; q++) { if (!estJour(cartes[q])) r++; } return r; }
   function aller(n) {
@@ -2823,6 +2835,16 @@ CSS_PAGE = """
     .lect-scene .lect-carte .nw-titre{ font-size:2.1rem; }
     .lect-scene .lect-carte .nw-resume{ font-size:1.14rem; }
   }
+  @media (min-width:900px){                                   /* ordinateur : photo à gauche, texte à droite, tout visible sans défiler */
+    .lect > *{ max-width:1040px; }
+    .lect-scene .lect-carte{ display:grid; grid-template-columns:minmax(0,1.05fr) minmax(0,1fr); column-gap:32px; align-content:start; }
+    .lect-scene .lect-carte > *{ grid-column:2; }
+    .lect-scene .lect-carte > .nw-fig{ grid-column:1; grid-row:1 / span 12; align-self:start; aspect-ratio:4/3.4; margin:0; }
+    .lect-scene .lect-carte .nw-titre{ font-size:1.78rem; }
+    .lect-scene .lect-carte .nw-resume{ font-size:1.06rem; margin-bottom:18px; }
+    .lect-scene .lect-carte > .lect-risque{ margin-top:4px; }
+  }
+  @media (max-width:460px){ .lect-cpt-j{ display:none; } }      /* téléphone : la date est déjà juste en dessous */
   .lect-geste{ display:none; }
   .lect-bas{ display:flex; gap:12px; padding:12px 18px 18px; border-top:1px solid var(--hairline); }
   .lect-bas button{ flex:1 1 0; font:inherit; font-weight:600; font-size:.95rem; border-radius:999px; padding:12px 14px; cursor:pointer; border:1px solid var(--hairline); background:none; color:var(--paper); }
