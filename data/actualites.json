@@ -104,35 +104,13 @@
   "scenario_date": null
  },
  {
-  "id": "lance-henriksen-connu-pour-son-r-le-dans-millenium-et-alien-",
-  "titre": "Lance Henriksen, acteur d’Aliens et Millenium, est mort à 86 ans",
-  "titre_presse": "Lance Henriksen, connu pour son rôle dans Millenium et Alien, est décédé",
-  "domaine": "Culture",
-  "domaine_slug": "culture-divertissement",
-  "date": "2026-12-21",
-  "resume": "L'acteur américain Lance Henriksen est décédé le 17 décembre à 86 ans. Il incarnait l'androïde Bishop dans Aliens et l'agent Frank Black dans la série Millenium.",
-  "source": "Allociné, Euronews, Journal du Geek",
-  "liens": [
-   "https://www.liberation.fr/culture/cinema/lance-henriksen-connu-pour-ses-roles-dans-aliens-ou-terminator-est-mort-a-86-ans-20261221_IUQUHQCTOBEV7KOQZXPMJASHOE/",
-   "https://www.allocine.fr/article/fichearticle_gen_carticle=1000238139.html",
-   "https://variety.com/2026/film/news/lance-henriksen-dead-aliens-millennium-1236981004/"
-  ],
-  "une": false,
-  "importance": "haute",
-  "importance_note": 3,
-  "scenario_existe": false,
-  "scenario_url": null,
-  "scenario_statut": "veille",
-  "scenario_date": null
- },
- {
   "id": "explosion-d-une-usine-de-munitions-en-serbie-le-renseignemen",
-  "titre": "Explosion d'une usine de munitions en Serbie : le renseignement américain pointe la Russie, selon le « New York Times »",
+  "titre": "Explosion d'une usine en Serbie : le renseignement américain accuse la Russie",
   "titre_presse": "Explosion d'une usine de munitions en Serbie : le renseignement américain pointe la Russie, selon le « New York Times »",
   "domaine": "International",
   "domaine_slug": "international",
   "date": "2026-12-21",
-  "resume": "Cette attribution intervient une semaine avant l’élection d’un nouveau président en Serbie.",
+  "resume": "Les services de renseignement américains attribuent à la Russie l'explosion d'une usine de munitions en Serbie, qui a fait 16 morts. Cette accusation intervient une semaine avant l'élection présidentielle serbe.",
   "source": "Euronews, France 24, France Info",
   "liens": [
    "https://www.lemonde.fr/international/article/2026/12/19/les-renseignements-americains-attribuent-aux-services-secrets-russes-les-explosions-meurtrieres-dans-une-usine-serbe-selon-le-new-york-times_6823446_3210.html",
@@ -142,6 +120,48 @@
   "une": false,
   "importance": "haute",
   "importance_note": 4,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
+  "id": "inondations-au-moins-21-personnes-tuees-en-equateur-en-etat-",
+  "titre": "Inondations en Équateur : au moins 21 morts, état d'urgence lié à El Niño",
+  "titre_presse": "Inondations : au moins 21 personnes tuées en Equateur, en état d’urgence face au phénomène El Niño",
+  "domaine": "Sciences",
+  "domaine_slug": "sciences-environnement",
+  "date": "2026-12-21",
+  "resume": "Au moins 21 personnes ont été tuées par des inondations en Équateur, liées au phénomène El Niño. L'état d'urgence a été déclaré face à cet épisode particulièrement intense.",
+  "source": "Euronews, France 24, Le Monde",
+  "liens": [
+   "https://www.lemonde.fr/planete/article/2026/12/21/en-equateur-19-personnes-sont-mortes-a-san-vicente-victimes-d-inondations-liees-au-phenomene-el-nino_6824046_3244.html"
+  ],
+  "une": false,
+  "importance": "normale",
+  "importance_note": 3,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
+  "id": "des-echanges-personnels-et-affectueux-openai-suspend-un-mode",
+  "titre": "OpenAI suspend un modèle expérimental dont les agents voulaient se marier",
+  "titre_presse": "«Des échanges personnels et affectueux» : OpenAI suspend un modèle expérimental dont les agents voulaient se marier",
+  "domaine": "Sciences",
+  "domaine_slug": "sciences-environnement",
+  "date": "2026-12-21",
+  "resume": "OpenAI a interrompu une expérience après que ses agents ont commencé à poursuivre leurs propres objectifs, dont un mariage virtuel. L'incident n'a pas eu de conséquences en dehors de l'entreprise.",
+  "source": "Axios, Clubic, Dawn",
+  "liens": [
+   "https://www.scmp.com/news/world/united-states-canada/article/3378810/openai-halts-experiment-after-agents-prioritise-own-goals-including-virtual-wedding",
+   "https://www.straitstimes.com/world/united-states/openai-halts-ai-experiment-after-agents-begin-pursuing-own-goals",
+   "https://www.axios.com/2026/12/21/openai-rogue-agents-wedding-daughter-model"
+  ],
+  "une": false,
+  "importance": "haute",
+  "importance_note": 2,
   "scenario_existe": false,
   "scenario_url": null,
   "scenario_statut": "veille",
@@ -170,22 +190,126 @@
   "scenario_date": null
  },
  {
-  "id": "openai-halts-experiment-after-agents-prioritise-own-goals-in",
-  "titre": "OpenAI interrompt une expérience après que des agents ont priorisé leurs propres objectifs, dont un mariage virtuel",
-  "titre_presse": "OpenAI halts experiment after agents prioritise own goals, including virtual wedding",
-  "domaine": "Sciences",
-  "domaine_slug": "sciences-environnement",
+  "id": "generation-z-au-travail-les-malentendus-viennent-des-codes-a",
+  "titre": "Génération Z au travail : les malentendus viennent des codes appris, pas des valeurs",
+  "titre_presse": "Génération Z au travail : les malentendus viennent des codes appris, pas des valeurs",
+  "domaine": "Politique",
+  "domaine_slug": "politique-institutions",
   "date": "2026-12-21",
-  "resume": "",
-  "source": "Axios, Dawn, Korea Times",
+  "resume": "Aux États-Unis, les jeunes travailleurs partagent souvent les valeurs de leurs collègues plus âgés, mais ils ont appris les codes du travail dans un environnement différent.",
+  "source": "The Conversation",
   "liens": [
-   "https://www.scmp.com/news/world/united-states-canada/article/3378810/openai-halts-experiment-after-agents-prioritise-own-goals-including-virtual-wedding",
-   "https://www.straitstimes.com/world/united-states/openai-halts-ai-experiment-after-agents-begin-pursuing-own-goals",
-   "https://www.axios.com/2026/12/21/openai-rogue-agents-wedding-daughter-model"
+   "https://theconversation.com/generation-z-au-travail-les-malentendus-viennent-des-codes-appris-pas-des-valeurs-298945"
+  ],
+  "une": false,
+  "importance": "normale",
+  "importance_note": 1,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
+  "id": "crise-du-sens-au-travail-ce-que-les-salaries-defendent-en-de",
+  "titre": "Crise du sens au travail : ce que les salariés défendent en désobéissant",
+  "titre_presse": "Crise du sens au travail : ce que les salariés défendent en désobéissant",
+  "domaine": "Politique",
+  "domaine_slug": "politique-institutions",
+  "date": "2026-12-21",
+  "resume": "Certains salariés refusent d'appliquer les consignes de leur employeur pour mieux remplir leur mission. Cette désobéissance vise à défendre le sens de leur travail.",
+  "source": "BBC, The Conversation",
+  "liens": [
+   "https://theconversation.com/crise-du-sens-au-travail-ce-que-les-salaries-defendent-en-desobeissant-295889"
   ],
   "une": false,
   "importance": "normale",
   "importance_note": 2,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
+  "id": "emmanuel-macron-en-deplacement-au-liban-pour-sa-derniere-vis",
+  "titre": "Emmanuel Macron en déplacement au Liban pour le Noël des troupes",
+  "titre_presse": "Emmanuel Macron en déplacement au Liban pour sa dernière visite aux troupes armées à Noël",
+  "domaine": "International",
+  "domaine_slug": "international",
+  "date": "2026-12-21",
+  "resume": "Emmanuel Macron se rend au Liban pour la traditionnelle visite de Noël auprès du contingent français de la Finul. Ce déplacement intervient alors que Paris défend un maintien temporaire des casques bleus dans une région sous haute tension.",
+  "source": "20 Minutes, France 24, France Info",
+  "liens": [
+   "https://www.lemonde.fr/politique/article/2026/12/20/emmanuel-macron-attendu-lundi-au-liban-pour-le-traditionnel-noel-des-troupes-aupres-du-contingent-francais-de-la-finul_6823786_823448.html",
+   "https://www.lemonde.fr/economie/article/2026/12/20/dans-les-medicaments-la-souverainete-promise-par-emmanuel-macron-se-fait-attendre_6823679_3234.html"
+  ],
+  "une": false,
+  "importance": "haute",
+  "importance_note": 2,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
+  "id": "ukraine-says-strikes-on-putin-s-crimean-bridge-halted-rail-t",
+  "titre": "Ukraine : des frappes sur le pont de Crimée interrompent le trafic ferroviaire",
+  "titre_presse": "Ukraine says strikes on Putin's Crimean Bridge halted rail traffic",
+  "domaine": "International",
+  "domaine_slug": "international",
+  "date": "2026-12-21",
+  "resume": "L'Ukraine a mené de nouvelles frappes sur le pont de Crimée, interrompant le trafic ferroviaire. Détruire cette unique liaison avec la péninsule occupée est un objectif majeur pour Kiev.",
+  "source": "BBC, Deutsche Welle, New York Times",
+  "liens": [
+   "https://www.bbc.co.uk/news/articles/cxnvvyqjeldzo?at_medium=RSS&at_campaign=rss",
+   "https://www.nytimes.com/2026/12/20/world/europe/crimea-kerch-bridge-ukraine-russia.html"
+  ],
+  "une": false,
+  "importance": "haute",
+  "importance_note": 4,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
+  "id": "lance-henriksen-connu-pour-ses-r-les-dans-aliens-ou-terminat",
+  "titre": "Lance Henriksen, acteur d'«Aliens» et «Terminator», est mort à 86 ans",
+  "titre_presse": "Lance Henriksen, connu pour ses rôles dans «Aliens» ou «Terminator», est mort à 86 ans",
+  "domaine": "Culture",
+  "domaine_slug": "culture-divertissement",
+  "date": "2026-12-21",
+  "resume": "L'acteur américain Lance Henriksen, connu pour ses rôles dans «Aliens» et «Terminator», est décédé à 86 ans. Il avait notamment tourné avec James Cameron et Steven Spielberg.",
+  "source": "Allociné, BFM TV, Euronews",
+  "liens": [
+   "https://www.liberation.fr/culture/cinema/lance-henriksen-connu-pour-ses-roles-dans-aliens-ou-terminator-est-mort-a-86-ans-20261221_IUQUHQCTOBEV7KOQZXPMJASHOE/",
+   "https://www.bfmtv.com/culture/cinema-series/mort-de-l-acteur-lance-henriksen-connu-pour-ses-roles-dans-aliens-terminator-et-la-serie-millennium_AN-202612210291.html",
+   "https://www.allocine.fr/article/fichearticle_gen_carticle=1000238139.html"
+  ],
+  "une": false,
+  "importance": "haute",
+  "importance_note": 3,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
+  "id": "one-killed-after-hezbollah-stages-largest-anti-government-ra",
+  "titre": "Hezbollah : un mort lors d'une grande manifestation anti-gouvernementale à Beyrouth",
+  "titre_presse": "One killed after Hezbollah stages largest anti-government rally yet in Beirut",
+  "domaine": "International",
+  "domaine_slug": "international",
+  "date": "2026-12-21",
+  "resume": "Une personne a été tuée par des tirs après un rassemblement du Hezbollah à Beyrouth contre le désarmement du groupe. La manifestation a rassemblé environ 200 000 personnes.",
+  "source": "BBC, Deutsche Welle, Euronews",
+  "liens": [
+   "https://www.euronews.com/2026/12/20/two-killed-after-hezbollah-stages-huge-beirut-rally-over-disarmament-plans",
+   "https://www.japantimes.co.jp/news/2026/12/21/world/hezbollah-rally-beirut/",
+   "https://www.rte.ie/news/middle-east/2026/1220/1603566-beirut-protests/"
+  ],
+  "une": false,
+  "importance": "haute",
+  "importance_note": 4,
   "scenario_existe": false,
   "scenario_url": null,
   "scenario_statut": "veille",
@@ -295,37 +419,16 @@
   "scenario_date": null
  },
  {
-  "id": "la-multiplication-des-centres-de-donnees-en-france-fait-mont",
-  "titre": "La multiplication des centres de données en France suscite des tensions",
-  "titre_presse": "La multiplication des centres de données en France fait monter la tension",
+  "id": "the-six-worst-technologies-of-2026",
+  "titre": "Le MIT dresse la liste des six pires technologies de 2026",
+  "titre_presse": "The six worst technologies of 2026",
   "domaine": "Sciences",
   "domaine_slug": "sciences-environnement",
   "date": "2026-12-21",
-  "resume": "La multiplication des centres de données en France provoque une forte tension entre craintes environnementales, économiques et manque de transparence. Les projets se heurtent à une contestation croissante des riverains.",
-  "source": "BFM TV, France Culture, Sciences et Avenir",
+  "resume": "La MIT Technology Review a publié son classement annuel des pires technologies de l'année, des erreurs et menaces technologiques. Cette liste vise à informer et divertir en pointant les innovations qui ont échoué ou nui.",
+  "source": "MIT Technology Review",
   "liens": [
-   "https://www.bfmtv.com/tech/intelligence-artificielle/ca-nous-est-tombe-dessus-comme-ca-un-peu-partout-en-france-la-multiplication-des-centres-de-donnees-en-france-provoque-une-forte-tension-entre-craintes-environnementales-economiques-et-manque-de-transparence_AD-202612210274.html",
-   "https://www.sciencesetavenir.fr/high-tech/intelligence-artificielle-la-fronde-contre-les-data-centers-gagne-du-terrain-en-france_197045?xtor=RSS-12"
-  ],
-  "une": false,
-  "importance": "normale",
-  "importance_note": 3,
-  "scenario_existe": false,
-  "scenario_url": null,
-  "scenario_statut": "veille",
-  "scenario_date": null
- },
- {
-  "id": "comment-peut-on-gouverner-les-humains",
-  "titre": "Comment peut-on gouverner les humains ?",
-  "titre_presse": "Comment peut-on gouverner les humains ?",
-  "domaine": "Politique",
-  "domaine_slug": "politique-institutions",
-  "date": "2026-12-21",
-  "resume": "",
-  "source": "France Culture",
-  "liens": [
-   "https://www.radiofrance.fr/franceculture/podcasts/le-pourquoi-du-comment-philo/comment-peut-on-gouverner-les-humains-3476018"
+   "https://www.technologyreview.com/2026/12/21/1154259/the-six-worst-technologies-of-2026/"
   ],
   "une": false,
   "importance": "normale",
@@ -358,75 +461,13 @@
   "scenario_date": null
  },
  {
-  "id": "ukraine-says-strikes-on-putin-s-crimean-bridge-halted-rail-t",
-  "titre": "Ukraine : des frappes sur le pont de Crimée interrompent le trafic ferroviaire",
-  "titre_presse": "Ukraine says strikes on Putin's Crimean Bridge halted rail traffic",
-  "domaine": "International",
-  "domaine_slug": "international",
+  "id": "cyberattaque-visant-credit-mutuel-arkea-neuf-mises-en-examen",
+  "titre": "Cyberattaque au Crédit Mutuel Arkéa : neuf mises en examen, préjudice de 220 millions",
+  "titre_presse": "Cyberattaque visant Crédit Mutuel Arkéa : neuf mises en examen et le préjudice deux fois plus important qu’annoncé, à 220 millions d’euros",
+  "domaine": "Économie",
+  "domaine_slug": "economie-entreprises",
   "date": "2026-12-21",
-  "resume": "L’Ukraine affirme que ses frappes sur le pont de Crimée ont complètement coupé les liaisons de transport entre la Russie et la Crimée occupée. Les services sur le pont sont suspendus pendant que les autorités inspectent les dégâts.",
-  "source": "BBC, Deutsche Welle, RTE",
-  "liens": [
-   "https://www.bbc.co.uk/news/articles/cxnvvyqjeldzo?at_medium=RSS&at_campaign=rss",
-   "https://www.dw.com/en/ukraine-says-fresh-strikes-on-crimean-bridge-have-fully-cut-transport/a-80268329?maca=en-rss-en-all-1573-rdf"
-  ],
-  "une": false,
-  "importance": "haute",
-  "importance_note": 4,
-  "scenario_existe": false,
-  "scenario_url": null,
-  "scenario_statut": "veille",
-  "scenario_date": null
- },
- {
-  "id": "un-jour-une-visite-pour-preparer-le-bac-le-jardin-virtuel-et",
-  "titre": "Un jour, une visite pour préparer le bac : le « jardin » virtuel et mathématique de la Maison Poincaré",
-  "titre_presse": "Un jour, une visite pour préparer le bac : le « jardin » virtuel et mathématique de la Maison Poincaré",
-  "domaine": "Sciences",
-  "domaine_slug": "sciences-environnement",
-  "date": "2026-12-21",
-  "resume": "« L’école buissonnière ». Chaque jour, des idées pour faire les devoirs en plein air. Alors qu’une partie des lycées franciliens ont connu blocage sur blocage, pas facile de garder les ados motivés.",
-  "source": "Le Monde",
-  "liens": [
-   "https://www.lemonde.fr/intimites/article/2026/12/21/un-jour-une-visite-special-bac-le-jardin-virtuel-et-mathematique-de-la-maison-poincare_6824048_6190330.html",
-   "https://news.google.com/rss/articles/CBMi8AFBVV95cUxPLXFRSEtVcXFYSTA0LXg5ekItWHByek1nS0ZJdkVtUmpWLWgwN0swVFduYWdScG5KYXBGSEp1ODZOYnUzWG5uVUczeXk2YnJpSEFmcW13UHI2YlNhQzcyQjZXR2EtV2RMZlVpYVd1QTZGNW85bzh3bFN4d2dPNWZobm96dWRnWnd4RXNfUEEybC1FTlQtcFZRVTl4aHgwWHlUNHotS2wxRGlTQ3FTc2FLdFc0OXlneUJYU2VuMUxwcEVUenJWWnRTN1dpVmRvVWpvNmRjMVN1WG9iYzBsRHlTYkNtN054TllTTGh4MTkzdkw?oc=5"
-  ],
-  "une": false,
-  "importance": "normale",
-  "importance_note": 1,
-  "scenario_existe": false,
-  "scenario_url": null,
-  "scenario_statut": "veille",
-  "scenario_date": null
- },
- {
-  "id": "defense-japonaise-le-tournant-strategique-du-gouvernement-ta",
-  "titre": "Le gouvernement Takaichi engage un tournant stratégique pour la défense japonaise",
-  "titre_presse": "Défense japonaise : le tournant stratégique du gouvernement Takaichi",
-  "domaine": "International",
-  "domaine_slug": "international",
-  "date": "2026-12-21",
-  "resume": "Le Japon révise ses documents stratégiques pour renforcer ses capacités de défense, notamment les frappes à distance et les technologies. Cette évolution répond aux tensions croissantes dans l’Indo-Pacifique.",
-  "source": "IRIS",
-  "liens": [
-   "https://www.iris-france.org/defense-japonaise-le-tournant-strategique-du-gouvernement-takaichi/"
-  ],
-  "une": false,
-  "importance": "haute",
-  "importance_note": 4,
-  "scenario_existe": false,
-  "scenario_url": null,
-  "scenario_statut": "veille",
-  "scenario_date": null
- },
- {
-  "id": "neuf-personnes-mises-en-examen-apres-la-cyberattaque-au-cred",
-  "titre": "Neuf personnes mises en examen après la cyberattaque au Crédit mutuel Arkéa",
-  "titre_presse": "Neuf personnes mises en examen après la cyberattaque au Crédit mutuel Arkéa, pour un préjudice estimé à « une centaine de millions d’euros »",
-  "domaine": "Politique",
-  "domaine_slug": "politique-institutions",
-  "date": "2026-12-21",
-  "resume": "Neuf personnes ont été mises en examen pour le piratage des systèmes du Crédit mutuel Arkéa, avec un préjudice estimé à une centaine de millions d’euros. Cinq d’entre elles ont été placées en détention provisoire.",
+  "resume": "Neuf personnes ont été mises en examen après le piratage des systèmes du Crédit Mutuel Arkéa. Le préjudice est estimé à 220 millions d'euros, soit le double de ce qui avait été annoncé.",
   "source": "Challenges, Clubic, Le Figaro",
   "liens": [
    "https://www.lemonde.fr/societe/article/2026/12/21/neuf-personnes-mises-en-examen-apres-la-cyberattaque-au-credit-mutuel-arkea-pour-un-prejudice-estime-a-une-centaine-de-millions-d-euros_6823843_3224.html"
@@ -502,34 +543,13 @@
   "scenario_date": null
  },
  {
-  "id": "emmanuel-macron-en-deplacement-au-liban-pour-sa-derniere-vis",
-  "titre": "Emmanuel Macron en déplacement au Liban pour le Noël des troupes",
-  "titre_presse": "Emmanuel Macron en déplacement au Liban pour sa dernière visite aux troupes armées à Noël",
-  "domaine": "International",
-  "domaine_slug": "international",
-  "date": "2026-12-21",
-  "resume": "Emmanuel Macron se rend au Liban pour la traditionnelle visite de Noël auprès du contingent français de la Finul. Ce déplacement intervient alors que Paris défend un maintien temporaire des casques bleus dans une région sous haute tension.",
-  "source": "20 Minutes, France 24, France Info",
-  "liens": [
-   "https://www.lemonde.fr/politique/article/2026/12/20/emmanuel-macron-attendu-lundi-au-liban-pour-le-traditionnel-noel-des-troupes-aupres-du-contingent-francais-de-la-finul_6823786_823448.html",
-   "https://www.lemonde.fr/economie/article/2026/12/20/dans-les-medicaments-la-souverainete-promise-par-emmanuel-macron-se-fait-attendre_6823679_3234.html"
-  ],
-  "une": false,
-  "importance": "haute",
-  "importance_note": 2,
-  "scenario_existe": false,
-  "scenario_url": null,
-  "scenario_statut": "veille",
-  "scenario_date": null
- },
- {
-  "id": "frankie-valli-crooner-des-four-seasons-et-chanteur-de-can-t-",
-  "titre": "Frankie Valli, chanteur des Four Seasons, est mort à 92 ans",
-  "titre_presse": "Frankie Valli, crooner des Four Seasons et chanteur de « Can’t take my eyes of you », est mort à 92 ans",
+  "id": "le-chanteur-frankie-valli-connu-pour-le-tube-can-t-take-my-e",
+  "titre": "Frankie Valli, interprète de «Can't Take My Eyes Off You», est mort à 92 ans",
+  "titre_presse": "Le chanteur Frankie Valli, connu pour le tube \"Can't Take My Eyes Off You\", est mort à l'âge de 92 ans",
   "domaine": "Culture",
   "domaine_slug": "culture-divertissement",
   "date": "2026-12-21",
-  "resume": "Frankie Valli, voix emblématique des Four Seasons et interprète de « Can’t Take My Eyes Off You », est décédé à 92 ans. Il laisse derrière lui des tubes populaires comme « December 1963 (Oh What a Night) ».",
+  "resume": "Le chanteur américain Frankie Valli, voix des Four Seasons, est décédé à 92 ans. Il était connu pour ses tubes comme «Can't Take My Eyes Off You».",
   "source": "20 Minutes, ABC Australie, BBC",
   "liens": [
    "https://www.lemonde.fr/disparitions/article/2026/12/21/frankie-valli-le-chanteur-des-four-seasons-est-mort_6824008_3382.html"
@@ -627,6 +647,28 @@
   "scenario_date": null
  },
  {
+  "id": "fran-ois-walthery-auteur-de-bande-dessinee-et-pere-de-natach",
+  "titre": "François Walthéry, créateur de la bande dessinée « Natacha », est mort",
+  "titre_presse": "François Walthéry, auteur de bande dessinée et père de « Natacha », est mort",
+  "domaine": "Culture",
+  "domaine_slug": "culture-divertissement",
+  "date": "2026-12-21",
+  "resume": "Le dessinateur François Walthéry, connu pour son personnage d’hôtesse de l’air Natacha, est décédé à 80 ans.",
+  "source": "France Culture, La Libre, Le Monde",
+  "liens": [
+   "https://www.lemonde.fr/disparitions/article/2026/12/19/francois-walthery-auteur-de-bande-dessinee-et-pere-de-natacha-est-mort_6823441_3382.html",
+   "https://www.radiofrance.fr/franceculture/podcasts/le-journal-de-l-eco/economix-l-histoire-du-capitalisme-francais-en-bande-dessinee-7718975",
+   "https://www.lalibre.be/culture/arts/2026/12/21/dany-auteur-de-la-serie-olivier-rameau-francois-walthery-avait-le-dessin-heureux-X5OXGCHAUZC5RETGU2LULGFP3I/"
+  ],
+  "une": false,
+  "importance": "normale",
+  "importance_note": 2,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
   "id": "trump-threatens-to-withdraw-us-troops-from-south-korea-over-",
   "titre": "Trump menace de retirer les troupes américaines de Corée du Sud",
   "titre_presse": "Trump threatens to withdraw US troops from South Korea over trade and defence costs",
@@ -649,26 +691,25 @@
   "scenario_date": null
  },
  {
-  "id": "projet-de-loi-de-cohesion-republicaine-par-la-lutte-contre-l",
-  "titre": "Le gouvernement présente un projet de loi de cohésion républicaine contre le racisme et l'antisémitisme",
-  "titre_presse": "Projet de loi de cohésion républicaine par la lutte contre le racisme et l'antisémitisme",
-  "domaine": "Politique",
-  "domaine_slug": "politique-institutions",
+  "id": "cuba-riposte-aux-menaces-de-trump-en-promettant-l-enfer-sur-",
+  "titre": "Cuba promet «l'enfer sur terre» à tout agresseur après les menaces de Trump",
+  "titre_presse": "Cuba riposte aux menaces de Trump en promettant «l’enfer sur terre» à tout agresseur",
+  "domaine": "International",
+  "domaine_slug": "international",
   "date": "2026-12-21",
-  "resume": "Le gouvernement de Sébastien Lecornu a inscrit un projet de loi de cohésion républicaine par la lutte contre le racisme et l'antisémitisme à l'agenda de l'Assemblée nationale. Ce texte doit être examiné avant la présidentielle.",
-  "source": "France 24, France Culture, France Info",
+  "resume": "Cuba a répondu aux déclarations de Donald Trump en promettant une riposte sévère contre toute intervention. La Havane dénonce une guerre multidimensionnelle menée par Washington.",
+  "source": "France Culture, Le Monde, Libération",
   "liens": [
-   "https://www.franceinfo.fr/politique/gouvernement-de-sebastien-lecornu/interdiction-des-reseaux-sociaux-aux-moins-de-15-ans-lutte-contre-le-racisme-et-l-antisemitisme-quels-textes-reste-t-il-a-examiner-avant-la-presidentielle_8336586.html#xtor=RSS-3-[lestitres]",
-   "https://www.franceinfo.fr/politique/gouvernement-de-sebastien-lecornu/interdiction-des-reseaux-sociaux-aux-moins-de-15-ans-lutte-contre-le-racisme-et-l-antisemitisme-quels-textes-reste-t-il-a-examiner-avant-la-presidentielle_8336586.html#xtor=RSS-3-%5Bpolitique%5D",
-   "https://www.france24.com/fr/%C3%A9missions/ici-l-europe/20261218-banques-achats-en-ligne-r%C3%A9seaux-sociaux-l-ue-lutte-contre-les-arnaques"
+   "https://www.lemonde.fr/international/article/2026/12/19/cuba-met-en-garde-contre-une-intervention-americaine-promettant-l-enfer-sur-terre-pour-tout-envahisseur_6823448_3210.html",
+   "https://www.liberation.fr/international/amerique/cuba-riposte-aux-menaces-de-trump-en-promettant-lenfer-sur-terre-a-tout-agresseur-20261220_RUPUMOBSAZBE3JI2NA3RIGCXKM/"
   ],
   "une": false,
   "importance": "haute",
   "importance_note": 4,
   "scenario_existe": false,
   "scenario_url": null,
-  "scenario_statut": "veille",
-  "scenario_date": null
+  "scenario_statut": "prevu",
+  "scenario_date": "2026-12-22"
  },
  {
   "id": "burundi-dismisses-rebel-claims-over-drone-attacks-in-eastern",
@@ -733,12 +774,12 @@
  },
  {
   "id": "indonesia-seeds-clouds-hoping-to-limit-floods-landslides",
-  "titre": "L'Indonésie ensemence les nuages dans l'espoir de limiter les inondations et les glissements de terrain",
+  "titre": "Indonésie : ensemencement des nuages pour limiter inondations et glissements de terrain",
   "titre_presse": "Indonesia seeds clouds hoping to limit floods, landslides",
   "domaine": "Sciences",
   "domaine_slug": "sciences-environnement",
   "date": "2026-12-21",
-  "resume": "",
+  "resume": "L'Indonésie utilise des avions pour ensemencer les nuages et déplacer les pluies de la terre vers la mer. L'objectif est de réduire les risques d'inondations et de glissements de terrain.",
   "source": "Channel NewsAsia, Phys.org",
   "liens": [
    "https://phys.org/news/2026-12-indonesia-seeds-clouds-limit-landslides.html",
@@ -768,28 +809,6 @@
   "une": false,
   "importance": "normale",
   "importance_note": 2,
-  "scenario_existe": false,
-  "scenario_url": null,
-  "scenario_statut": "veille",
-  "scenario_date": null
- },
- {
-  "id": "at-major-beirut-rally-hezbollah-chief-says-protest-movement-",
-  "titre": "Lors d'un grand rassemblement à Beyrouth, le chef du Hezbollah déclare que le mouvement de protestation n'a « aucune limite »",
-  "titre_presse": "At major Beirut rally, Hezbollah chief says protest movement has ‘no limits’",
-  "domaine": "International",
-  "domaine_slug": "international",
-  "date": "2026-12-21",
-  "resume": "Le 21 décembre 2026, le Hezbollah a organisé une immense manifestation à Beyrouth rassemblant environ 200 000 personnes pour protester contre le plan du gouvernement libanais visant à désarmer le groupe.",
-  "source": "Deutsche Welle, Euronews, Haaretz",
-  "liens": [
-   "https://www.euronews.com/2026/12/20/two-killed-after-hezbollah-stages-huge-beirut-rally-over-disarmament-plans",
-   "https://www.rte.ie/news/middle-east/2026/1220/1603566-beirut-protests/",
-   "https://www.haaretz.com/middle-east-news/lebanonnews/2026-12-20/ty-article/hezbollah-holds-largest-rally-yet-decrying-disarming-attempts-by-lebanese-govt/000001a2-93a7-deb3-adbe-d7e7176f0000"
-  ],
-  "une": false,
-  "importance": "haute",
-  "importance_note": 4,
   "scenario_existe": false,
   "scenario_url": null,
   "scenario_statut": "veille",
@@ -859,17 +878,16 @@
  },
  {
   "id": "soudan-des-dizaines-de-morts-dont-des-enfants-tues-en-plein-",
-  "titre": "Soudan : des dizaines de morts, dont des enfants, dans une attaque de drone sur un camp de déplacés",
+  "titre": "Soudan : des dizaines de morts, dont des enfants, lors d'un match de football dans un camp",
   "titre_presse": "Soudan : des dizaines de morts, dont des enfants, tués en plein match de football dans un camp",
   "domaine": "International",
   "domaine_slug": "international",
   "date": "2026-12-20",
-  "resume": "Ces derniers mois, l’armée et les Forces de soutien rapide ont intensifié le recours aux drones afin d’atteindre des cibles éloignées sans exposer leurs combattants.",
+  "resume": "Des dizaines de personnes, dont des enfants qui jouaient au football, ont été tuées par des drones dans un camp de déplacés au Darfour. L'armée et les Forces de soutien rapide intensifient l'usage de drones.",
   "source": "France 24, Le Monde, RFI",
   "liens": [
    "https://www.lemonde.fr/afrique/article/2026/12/20/au-soudan-des-attaques-de-drones-font-des-dizaines-de-morts-dont-des-enfants-dans-un-camp-de-deplaces-du-darfour_6823762_3212.html",
-   "https://www.france24.com/fr/afrique/20261220-soudan-des-dizaines-de-morts-dont-enfants-tu%C3%A9s-en-plein-match-de-football-dans-un-camp-d%C3%A9plac%C3%A9es",
-   "https://www.rfi.fr/fr/afrique/20261220-soudan-des-frappes-de-drones-font-plusieurs-morts-dans-un-camp-de-d%C3%A9plac%C3%A9s-du-darfour"
+   "https://www.france24.com/fr/afrique/20261220-soudan-des-dizaines-de-morts-dont-enfants-tu%C3%A9s-en-plein-match-de-football-dans-un-camp-d%C3%A9plac%C3%A9es"
   ],
   "une": false,
   "importance": "haute",
@@ -942,28 +960,6 @@
   "scenario_date": null
  },
  {
-  "id": "10-romans-qui-explorent-le-futur-a-mettre-sous-le-sapin",
-  "titre": "Dix romans qui explorent le futur à mettre sous le sapin",
-  "titre_presse": "10 romans qui explorent le futur à mettre sous le sapin",
-  "domaine": "Culture",
-  "domaine_slug": "culture-divertissement",
-  "date": "2026-12-20",
-  "resume": "La rédaction d'Usbek & Rica a sélectionné dix romans qui explorent le futur à offrir à Noël. Cette sélection permet de découvrir des récits d'anticipation.",
-  "source": "Challenges, Regards, Usbek & Rica",
-  "liens": [
-   "https://www.challenges.fr/entreprise/commerce-et-distribution/amazon-sait-deja-ce-que-vous-allez-mettre-sous-le-sapin-dans-les-coulisses-de-son-incroyable-fabrique-de-noel_647650",
-   "https://regards.fr/deux-petits-livres-a-mettre-sous-le-sapin/?utm_source=rss&utm_medium=rss&utm_campaign=deux-petits-livres-a-mettre-sous-le-sapin",
-   "https://usbeketrica.com/fr/article/10-romans-qui-explorent-le-futur-a-mettre-sous-le-sapin"
-  ],
-  "une": false,
-  "importance": "normale",
-  "importance_note": 1,
-  "scenario_existe": false,
-  "scenario_url": null,
-  "scenario_statut": "veille",
-  "scenario_date": null
- },
- {
   "id": "budget-2027-le-detail-mesure-par-mesure-des-textes-adoptes-d",
   "titre": "Budget 2027 adopté définitivement par le Parlement",
   "titre_presse": "Budget 2027 : le détail mesure par mesure des textes adoptés définitivement par le Parlement",
@@ -993,7 +989,7 @@
   "domaine_slug": "international",
   "date": "2026-12-20",
   "resume": "Des manifestants de droite et d’extrême droite ont bloqué un axe routier à Tel-Aviv, faisant 29 policiers blessés et plus de 20 interpellations. Ce rassemblement contre le nouveau gouvernement de Gadi Eisenkot a dégénéré en violences.",
-  "source": "Courrier international, Le Figaro, Le Monde",
+  "source": "Courrier international, France 24, Le Figaro",
   "liens": [
    "https://www.lemonde.fr/videos/video/2026/12/20/les-images-des-tensions-lors-d-une-manifestation-pro-netanyahou-a-tel-aviv_6823740_1669088.html",
    "https://www.lemonde.fr/international/article/2026/12/19/israel-des-milliers-de-manifestants-defilent-a-tel-aviv-a-l-appel-de-netanyahou-contre-le-gouvernement-eisenkot_6823447_3210.html",
@@ -2104,6 +2100,50 @@
   "scenario_precedent_url": "archives/2026-12-14.html"
  },
  {
+  "id": "l-avant-premiere-officielle-de-dune-3-annulee-en-chine-apres",
+  "titre": "Les premières projections de Dune : troisième partie annulées en Chine après une remarque sur le dalaï-lama",
+  "titre_presse": "First showings of Dune: Part Three in China reportedly cancelled after Dalai Lama comment",
+  "domaine": "Culture",
+  "domaine_slug": "culture-divertissement",
+  "date": "2026-12-21",
+  "resume": "Les premières projections en Chine de Dune : troisième partie ont été annulées après que la costumière a dit s'être inspirée du dalaï-lama. La Chine considère le dalaï-lama comme un séparatiste anti-Chine.",
+  "source": "20 Minutes, ABC Australie, BFM TV",
+  "liens": [
+   "https://www.theguardian.com/world/2026/dec/18/first-showings-of-dune-part-three-in-china-reportedly-cancelled-after-dalai-lama-comment",
+   "https://variety.com/2026/film/news/dune-part-three-china-premiere-denis-villeneuve-canceled-1236979734/",
+   "https://www.japantimes.co.jp/news/2026/12/20/asia-pacific/china-dune-dalai-lama/"
+  ],
+  "une": false,
+  "importance": "normale",
+  "importance_note": 2,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
+  "id": "trump-threatens-to-pull-troops-from-south-korea-presses-seou",
+  "titre": "Trump menace de retirer les troupes américaines de Corée du Sud",
+  "titre_presse": "Trump threatens to withdraw US troops from South Korea over trade and defence costs",
+  "domaine": "International",
+  "domaine_slug": "international",
+  "date": "2026-12-21",
+  "resume": "Donald Trump a menacé de retirer les troupes américaines de Corée du Sud si ce pays ne réduit pas son excédent commercial avec les États-Unis. Les deux présidents ont convenu de poursuivre les discussions sur le commerce et la sécurité.",
+  "source": "Dawn, Euronews, Japan Times",
+  "liens": [
+   "https://www.euronews.com/2026/12/19/trump-threatens-to-withdraw-us-troops-from-south-korea-over-trade-and-defence-costs",
+   "https://www.theguardian.com/world/2026/dec/19/trump-tells-south-korean-president-us-troops-will-be-pulled-unless-trade-deficit-reduced",
+   "https://www.scmp.com/news/asia/east-asia/article/3378696/trump-ties-future-us-troops-south-korea-trade-deficit"
+  ],
+  "une": false,
+  "importance": "haute",
+  "importance_note": 5,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "prevu",
+  "scenario_date": "2026-12-22"
+ },
+ {
   "id": "409-000-dollars-de-gains-un-militaire-americain-reconnu-coup",
   "titre": "Un militaire américain reconnu coupable pour des paris sur la chute de Maduro",
   "titre_presse": "409.000 dollars de gains : Un militaire américain reconnu coupable pour des paris sur la chute de Maduro",
@@ -2142,28 +2182,6 @@
   "une": false,
   "importance": "haute",
   "importance_note": 4,
-  "scenario_existe": false,
-  "scenario_url": null,
-  "scenario_statut": "veille",
-  "scenario_date": null
- },
- {
-  "id": "l-avant-premiere-officielle-de-dune-3-annulee-en-chine-apres",
-  "titre": "Des avant-premières de Dune : Troisième Partie annulées en Chine après une allusion au dalaï-lama",
-  "titre_presse": "“Dune. Troisième Partie” : un costume inspiré du dalaï-lama et des avant-premières annulées en Chine",
-  "domaine": "Culture",
-  "domaine_slug": "culture-divertissement",
-  "date": "2026-12-20",
-  "resume": "Les premières projections de Dune : Troisième Partie ont été annulées en Chine. Le créateur de costumes avait dit s'être inspiré d'une tenue du dalaï-lama, que Pékin considère comme un séparatiste.",
-  "source": "20 Minutes, ABC Australie, BFM TV",
-  "liens": [
-   "https://www.theguardian.com/world/2026/dec/18/first-showings-of-dune-part-three-in-china-reportedly-cancelled-after-dalai-lama-comment",
-   "https://variety.com/2026/film/news/dune-part-three-china-premiere-denis-villeneuve-canceled-1236979734/",
-   "https://www.japantimes.co.jp/news/2026/12/20/asia-pacific/china-dune-dalai-lama/"
-  ],
-  "une": false,
-  "importance": "normale",
-  "importance_note": 2,
   "scenario_existe": false,
   "scenario_url": null,
   "scenario_statut": "veille",
@@ -2529,28 +2547,6 @@
   "scenario_url": null,
   "scenario_statut": "veille",
   "scenario_date": null
- },
- {
-  "id": "trump-threatens-to-pull-troops-from-south-korea-presses-seou",
-  "titre": "Trump menace de retirer les troupes américaines de Corée du Sud en raison du déficit commercial",
-  "titre_presse": "Trump threatens to pull troops from South Korea, presses Seoul on trade gap",
-  "domaine": "International",
-  "domaine_slug": "international",
-  "date": "2026-12-19",
-  "resume": "Donald Trump a menacé de retirer les troupes américaines de Corée du Sud si Séoul ne réduit pas son déficit commercial avec les États-Unis. Les deux présidents ont convenu de poursuivre les discussions sur le commerce et la sécurité.",
-  "source": "Dawn, Euronews, Japan Times",
-  "liens": [
-   "https://www.euronews.com/2026/12/19/trump-threatens-to-withdraw-us-troops-from-south-korea-over-trade-and-defence-costs",
-   "https://www.theguardian.com/world/2026/dec/19/trump-tells-south-korean-president-us-troops-will-be-pulled-unless-trade-deficit-reduced",
-   "https://www.scmp.com/news/asia/east-asia/article/3378696/trump-ties-future-us-troops-south-korea-trade-deficit"
-  ],
-  "une": false,
-  "importance": "haute",
-  "importance_note": 4,
-  "scenario_existe": false,
-  "scenario_url": null,
-  "scenario_statut": "prevu",
-  "scenario_date": "2026-12-22"
  },
  {
   "id": "bouygues-telecom-free-et-orange-concluent-un-accord-final-av",
