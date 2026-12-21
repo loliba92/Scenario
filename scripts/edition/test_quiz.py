@@ -52,6 +52,11 @@ class QuizTest(unittest.TestCase):
         self.assertEqual(q[0]["a"], ", un record.")
         self.assertEqual(q[0]["o"][0], "1,45 %")
 
+    def test_phrase_qui_parle_d_un_scenario_ecartee(self):
+        self.poser("2026-12-20", edition("50 %", "Oui : notre scénario le plus probable (50 %) estime une hausse."))
+        self.poser("2026-12-19", edition("30 %", "La probabilité est de 30 % selon nous."))
+        self.assertEqual(quiz.questions_faits(dt.date(2026, 12, 21)), [])
+
     def test_jamais_de_question_sur_les_scenarios(self):
         self.poser("2026-12-20", edition())
         page = quiz.rendre_page(quiz.banque(dt.date(2026, 12, 21)))

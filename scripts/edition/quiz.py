@@ -108,6 +108,8 @@ def questions_faits(aujourdhui: dt.date) -> list[dict]:
             i = t.find(stat)
             if i < 0 or t.endswith("?") or re.search(r"\d\s*(à|et|ou)\s*$", t[:i]):      # « de 3 à 5 ans » : la réponse serait ambiguë
                 continue
+            if re.search(r"sc[ée]nario|probab|d'ici 20\d\d", t, re.I):     # un fait, jamais une prévision ni un scénario
+                continue
             faux = leurres(stat)
             if len(faux) == 3:
                 sortie.append({"j": jour, "p": t[:i], "a": t[i + len(stat):], "o": [stat] + faux})
