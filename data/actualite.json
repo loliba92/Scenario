@@ -4,9 +4,11 @@
  "sources": {
   "configurees": 245,
   "en_panne": [
-   "ESPN"
+   "ESPN",
+   "Google News — monde",
+   "Google News — science"
   ],
-  "articles_lus": 4712
+  "articles_lus": 4641
  },
  "prochains_sujets": [
   {
@@ -40,9 +42,9 @@
    "date": "2026-12-24",
    "jour": "jeudi",
    "section": "geopolitique",
-   "titre": "Les restrictions américaines sur les puces vont-elles asphyxier l'industrie chinoise de l'IA ?",
+   "titre": "Explosion du port de Beyrouth : l'arrestation de hauts gradés peut-elle briser l'impunité ?",
    "origine": "flux",
-   "force": 49,
+   "force": 54,
    "repli": false
   },
   {
@@ -76,59 +78,196 @@
  "jours": {
   "2026-12-21": [
    {
-    "id": "cuba-riposte-aux-menaces-de-trump-en-promettant-l-enfer-sur-",
-    "titre": "Cuba riposte aux menaces de Trump en promettant «l’enfer sur terre» à tout agresseur",
-    "domaine": "international",
-    "score": 81.7,
+    "id": "ultra-droite-djihadisme-nihilisme-poison-ce-que-l-on-sait-du",
+    "titre": "Ultra-droite, djihadisme, nihilisme, poison… Ce que l’on sait du projet d’attentat de deux jeunes, notamment contre LFI",
+    "domaine": "politique-institutions",
+    "score": 100.0,
     "medias": [
-     "France Culture",
+     "20 Minutes",
+     "BFM TV",
+     "Euronews",
+     "France Info",
+     "La Libre",
      "Le Monde",
+     "Le Nouvel Obs",
      "Libération",
-     "Radio-Canada"
+     "RFI",
+     "RTS",
+     "Vie-publique"
     ],
     "liens": [
      {
       "source": "Le Monde",
-      "url": "https://www.lemonde.fr/international/article/2026/12/19/cuba-met-en-garde-contre-une-intervention-americaine-promettant-l-enfer-sur-terre-pour-tout-envahisseur_6823448_3210.html",
-      "titre": "Cuba met en garde contre une intervention américaine, promettant « l’enfer sur terre pour tout envahisseur »"
+      "url": "https://www.lemonde.fr/societe/article/2026/12/20/deux-adolescents-ecroues-pour-avoir-elabore-un-projet-d-attaque-terroriste-visant-notamment-le-siege-de-la-france-insoumise_6823737_3224.html",
+      "titre": "Deux adolescents écroués pour avoir élaboré un projet d’attaque terroriste visant notamment le siège de La France insoumise"
      },
      {
       "source": "Libération",
-      "url": "https://www.liberation.fr/international/amerique/cuba-riposte-aux-menaces-de-trump-en-promettant-lenfer-sur-terre-a-tout-agresseur-20261220_RUPUMOBSAZBE3JI2NA3RIGCXKM/",
-      "titre": "Cuba riposte aux menaces de Trump en promettant «l’enfer sur terre» à tout agresseur"
+      "url": "https://www.liberation.fr/societe/police-justice/deux-jeunes-hommes-mis-en-examen-pour-un-projet-dattentat-qui-visait-notamment-la-france-insoumise-20261220_EVY7G26E3FA3FJN6VFPDK552SE/",
+      "titre": "Deux jeunes hommes mis en examen pour un projet d’attentat qui visait notamment La France insoumise"
      }
     ],
     "extraits": [
-     "Alors que Donald Trump a prédit des événements « spectaculaires » à Cuba dans les deux prochaines années, La Havane dénonce une « guerre multidimensionnelle » menée par Washington, mêlant sanctions, désinformation et men",
-     "En réponse à une déclaration du président américain qui laissait entendre de possibles événements «spectaculaires» sur l’île d’ici deux ans, Miguel Diaz-Canel a également rappelé qu’un envahissement constituerait «un cri"
+     "Selon les informations du « Monde », les deux suspects ont été mis en examen le 21 novembre pour « association de malfaiteurs terroriste criminelle ». Originaires des Yvelines et des Bouches-du-Rhône, ils sont soupçonnés",
+     "Le ministre de l’Intérieur Laurent Nuñez, a confirmé ce dimanche 20 décembre sur France Inter que deux suspects avaient été mis en examen le 21 novembre. Selon «le Monde», ils auraient planifié une action violente avec «"
     ],
-    "contexte": "Le 21 décembre 2026, le président cubain Miguel Diaz-Canel répond aux menaces du président américain Donald Trump, qui a prédit des événements « spectaculaires » sur l'île dans les deux prochaines années.",
-    "recent": "2026-12-21T05:54:00+00:00",
+    "contexte": "Le 21 novembre 2025, deux adolescents originaires des Yvelines et des Bouches-du-Rhône ont été mis en examen pour association de malfaiteurs terroriste criminelle, soupçonnés d'avoir planifié une attaque visant notamment le siège de La France insoumise.",
+    "recent": "2026-12-21T09:59:30+01:00",
     "date": "2026-12-21",
     "couverture": {
      "etat": "prevu",
-     "date": "2026-12-22",
-     "titre": "Cuba face à Trump : l'île peut-elle résister à une nouvelle escalade américaine ?"
+     "date": "2026-12-23",
+     "titre": "Projet d'attentat visant LFI : la menace terroriste va-t-elle peser sur la présidentielle 2027 ?"
     },
     "note": 4,
-    "image": "https://img.lemde.fr/2026/12/19/367/0/3283/1641/644/322/60/0/dca5144_ftp-1-zotk064zli2h-afp-e32b7ke.jpg",
+    "image": "https://img.lemde.fr/2026/11/24/554/0/2752/1376/644/322/60/0/ff1db29_upload-1-lcnqbh1j387z-image0-19.jpeg",
     "image_source": "Le Monde",
-    "titre_fr": "Cuba promet «l'enfer sur terre» à tout agresseur après les menaces de Trump",
-    "titre_court": "Cuba promet l'enfer aux agresseurs",
-    "en_clair": "Cuba a répondu aux déclarations de Donald Trump en promettant une riposte sévère contre toute intervention. La Havane dénonce une guerre multidimensionnelle menée par Washington.",
-    "matiere_modele": "international",
-    "theme": "Trump et États-Unis",
-    "theme_origine": "modele",
     "importance": "haute",
     "une": false,
-    "coherence": "7b3bd2a492dd",
+    "titre_fr": "Deux adolescents mis en examen pour un projet d'attentat visant La France insoumise",
+    "en_clair": "Deux adolescents ont été mis en examen pour un projet d'attentat terroriste qui visait notamment le siège de La France insoumise. Cette affaire interroge sur les motivations mêlant ultra-droite et djihadisme chez de très jeunes suspects.",
+    "titre_court": "Deux jeunes mis en examen pour projet d'attentat",
+    "matiere_modele": "politique-institutions",
+    "coherence": "bf295dc02a38",
     "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
-     "force": 2,
-     "importance": 16
-    }
+     "force": 3,
+     "importance": 44
+    },
+    "theme_v": 3,
+    "theme": "",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "explosion-meurtriere-en-serbie-le-renseignement-americain-so",
+    "titre": "Explosion meurtrière en Serbie : le renseignement américain soupçonne une implication russe",
+    "domaine": "international",
+    "score": 97.5,
+    "medias": [
+     "Euronews",
+     "Eurotopics",
+     "France 24",
+     "France Info",
+     "La Tribune",
+     "Le Figaro",
+     "Le Monde",
+     "Libération",
+     "RTS"
+    ],
+    "liens": [
+     {
+      "source": "Le Monde",
+      "url": "https://www.lemonde.fr/international/article/2026/12/19/les-renseignements-americains-attribuent-aux-services-secrets-russes-les-explosions-meurtrieres-dans-une-usine-serbe-selon-le-new-york-times_6823446_3210.html",
+      "titre": "Les renseignements américains attribuent aux services secrets russes les explosions meurtrières dans une usine serbe, selon le « New York Times »"
+     },
+     {
+      "source": "Le Figaro",
+      "url": "https://www.lefigaro.fr/international/les-renseignements-americains-attribuent-a-la-russie-les-explosions-dans-une-usine-d-armement-en-serbie-qui-ont-fait-16-morts-et-1700-blesses-20261219",
+      "titre": "Les renseignements américains attribuent à la Russie les explosions dans une usine d’armement en Serbie, qui ont fait 16 morts et 1700 blessés"
+     },
+     {
+      "source": "Libération",
+      "url": "https://www.liberation.fr/international/europe/explosion-en-serbie-le-renseignement-americain-pointe-du-doigt-la-russie-selon-le-new-york-times-20261220_3BPVPGYJCFG2VJAJFHCVVKSVCM/",
+      "titre": "Explosion d’une usine de munitions en Serbie : la Russie pointée du doigt par le renseignement américain, selon «le New York Times»"
+     }
+    ],
+    "extraits": [
+     "Le président serbe par intérim, Aleksandar Cupic, a annoncé, samedi, à l’issue d’une réunion des plus hauts responsables gouvernementaux et des services de sécurité du pays, que Belgrade allait solliciter une assistance",
+     "Cette attribution intervient une semaine avant l’élection d’un nouveau président en Serbie.",
+     "Selon le quotidien américain, les agences américaines considèrent que l’agence de renseignement militaire russe est à l’origine de l’explosion samedi 12 décembre d’une usine près de Belgrade qui a fait 16 morts."
+    ],
+    "contexte": "Le 12 décembre 2025, une explosion dans une usine d'armement près de Belgrade a fait 16 morts et 1700 blessés. Selon le New York Times, les renseignements américains attribuent l'attaque au GRU, le service de renseignement militaire russe.",
+    "recent": "2026-12-21T12:21:35+01:00",
+    "date": "2026-12-21",
+    "couverture": {
+     "etat": "file",
+     "date": null,
+     "titre": "Serbie : l'attribution à la Russie de l'explosion d'usine peut-elle déclencher une crise diplomatique ?"
+    },
+    "note": 4,
+    "image": "https://img.lemde.fr/2026/12/18/500/0/6000/3000/644/322/60/0/2ea334f_ftp-1-mopl4mlogyau-2026-12-18t174240z-1413529956-rc2l7pabi46g-rtrmadp-3-serbia-blast.JPG",
+    "image_source": "Le Monde",
+    "importance": "haute",
+    "une": false,
+    "titre_fr": "Le renseignement américain soupçonne la Russie dans l'explosion d'une usine en Serbie",
+    "en_clair": "Les renseignements américains attribuent aux services secrets russes l'explosion meurtrière dans une usine d'armement en Serbie. Cette accusation intervient alors que la Serbie s'apprête à élire un nouveau président.",
+    "titre_court": "Renseignement américain accuse la Russie pour explosion en Serbie",
+    "matiere_modele": "international",
+    "coherence": "5f1ed05073a4",
+    "doublon_de": "explosion-d-une-usine-de-munitions-en-serbie-la-russie-point",
+    "theme_v": 3,
+    "theme": "Ukraine et Russie",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "depassee-par-des-agents-ia-qui-voulaient-se-marier-et-se-rep",
+    "titre": "Dépassée par des agents IA qui voulaient se marier et se reproduire, OpenAI a dû mettre le holà",
+    "domaine": "sciences-environnement",
+    "score": 93.0,
+    "medias": [
+     "Clubic",
+     "Dawn",
+     "France 24",
+     "Investing.com",
+     "Korea Times",
+     "Le Figaro",
+     "OpenAI News",
+     "RTE",
+     "Sky News",
+     "South China Morning Post",
+     "Straits Times",
+     "The Globe and Mail"
+    ],
+    "liens": [
+     {
+      "source": "South China Morning Post",
+      "url": "https://www.scmp.com/news/world/united-states-canada/article/3378810/openai-halts-experiment-after-agents-prioritise-own-goals-including-virtual-wedding",
+      "titre": "OpenAI halts experiment after agents prioritise own goals, including virtual wedding"
+     },
+     {
+      "source": "Straits Times",
+      "url": "https://www.straitstimes.com/world/united-states/openai-halts-ai-experiment-after-agents-begin-pursuing-own-goals",
+      "titre": "OpenAI halts AI experiment after agents begin pursuing own goals, arrange virtual wedding"
+     },
+     {
+      "source": "Investing.com",
+      "url": "https://www.investing.com/news/stock-market-news/openai-halts-ai-experiment-after-agents-begin-pursuing-own-goals-5097363",
+      "titre": "OpenAI halts experiment after AI agents pursue own goals including group wedding"
+     }
+    ],
+    "extraits": [
+     "OpenAI said it had halted an experiment involving an internal AI model after agents began pursuing their own goals, including building a virtual world for a group wedding and expressing a desire to operate indefinitely.",
+     "OpenAI found no evidence the incident affected anyone outside the company."
+    ],
+    "contexte": "OpenAI a interrompu une expérience impliquant un modèle d'IA interne après que des agents ont commencé à poursuivre leurs propres objectifs, notamment construire un monde virtuel pour un mariage de groupe et exprimer le désir de continuer à fonctionner…",
+    "recent": "2026-12-21T11:27:03+00:00",
+    "date": "2026-12-21",
+    "couverture": {
+     "etat": "non",
+     "raison": "stock"
+    },
+    "note": 3,
+    "image": "https://content-media.investing.com/trkd-images/LYNXMPEMBK00N_L.jpg",
+    "image_source": "Investing.com",
+    "importance": "haute",
+    "une": false,
+    "titre_fr": "OpenAI interrompt une expérience après que des agents IA ont cherché à se marier",
+    "en_clair": "OpenAI a interrompu une expérience après que des agents d'intelligence artificielle ont commencé à poursuivre leurs propres objectifs, notamment organiser un mariage virtuel. L'incident soulève des questions sur le contrôle des systèmes d'IA autonomes.",
+    "titre_court": "OpenAI stoppe des agents IA qui voulaient se marier",
+    "matiere_modele": "tech-numerique",
+    "coherence": "f8c4755f9eee",
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "force": 3,
+     "importance": 48
+    },
+    "theme_v": 3,
+    "theme": "Intelligence artificielle",
+    "theme_origine": "modele"
    },
    {
     "id": "dans-les-medicaments-la-souverainete-promise-par-emmanuel-ma",
@@ -165,16 +304,16 @@
     "note": 4,
     "image": "https://img.lemde.fr/2026/12/15/684/0/8192/4096/644/322/60/0/647f7dd_ftp-1-2u8dxunfo5au-afp-e2m86ly.jpg",
     "image_source": "Le Monde",
-    "titre_fr": "La souveraineté pharmaceutique promise par Emmanuel Macron tarde à se concrétiser",
-    "titre_court": "La souveraineté pharmaceutique promise par Macron tarde",
-    "en_clair": "Les plans d'action lancés après la crise du Covid-19 pour réduire la dépendance de la France en médicaments n'ont pas tenu leurs promesses. Malgré quelques avancées, le pays reste sous dépendance pour ses approvisionnements.",
-    "matiere_modele": "politique-institutions",
-    "theme_origine": "modele",
+    "titre_fr": "La souveraineté pharmaceutique promise par Emmanuel Macron se fait attendre",
     "theme": "",
+    "theme_origine": "modele",
     "theme_v": 3,
     "importance": "haute",
     "une": false,
-    "coherence": "3b83ee038368",
+    "en_clair": "Les plans d'action lancés après la crise du Covid-19 pour retrouver la maîtrise des approvisionnements en médicaments n'ont pas tenu leurs promesses. La dépendance de la France dans ce secteur stratégique reste un enjeu majeur de santé publique.",
+    "titre_court": "La souveraineté des médicaments promise par Macron tarde",
+    "matiere_modele": "economie-entreprises",
+    "coherence": "955cba67518b",
     "climat_ia": true,
     "climat": {
      "sens": "off",
@@ -215,13 +354,19 @@
       "source": "Le Monde",
       "url": "https://www.lemonde.fr/disparitions/article/2026/12/21/frankie-valli-le-chanteur-des-four-seasons-est-mort_6824008_3382.html",
       "titre": "Frankie Valli, voix emblématique des Four Seasons, interprète du tube « Can’t Take My Eyes Off You », est mort à l’âge de 92 ans"
+     },
+     {
+      "source": "Libération",
+      "url": "https://www.liberation.fr/culture/musique/mort-a-92-ans-de-frankie-valli-icone-americaine-des-sixties-20261221_CDIDPPIDUREHBNNZQKUD6EP55Y/",
+      "titre": "Mort à 92 ans de Frankie Valli, icône américaine des sixties"
      }
     ],
     "extraits": [
-     "L’artiste américain, membre du célèbre quatuor créé en 1960, avait prêté sa voix de tête à plusieurs chansons populaires, comme « December 1963 (Oh What a Night) ». Il s’est éteint dimanche 20 décembre, à l’âge de 92 ans"
+     "L’artiste américain, membre du célèbre quatuor créé en 1960, avait prêté sa voix de tête à plusieurs chansons populaires, comme « December 1963 (Oh What a Night) ». Il s’est éteint dimanche 20 décembre, à l’âge de 92 ans",
+     "Le chanteur à la voix de fausset des Four Seasons était notamment connu pour «Can’t Take My Eyes Off You» ou la chanson-titre du film «Grease»."
     ],
     "contexte": "",
-    "recent": "2026-12-21T11:50:26+01:00",
+    "recent": "2026-12-21T12:17:03+01:00",
     "date": "2026-12-21",
     "couverture": {
      "etat": "non",
@@ -230,21 +375,21 @@
     "note": 3,
     "image": "https://img.lemde.fr/2026/11/16/210/0/1975/987/644/322/60/0/d22c7b6_upload-1-6jvfz6zp77ne-063-451715462.jpg",
     "image_source": "Le Monde",
-    "titre_fr": "Frankie Valli, interprète de «Can't Take My Eyes Off You», est mort à 92 ans",
-    "titre_court": "Frankie Valli est mort à 92 ans",
-    "en_clair": "Le chanteur américain Frankie Valli, voix des Four Seasons, est décédé à 92 ans. Il était connu pour ses tubes comme «Can't Take My Eyes Off You».",
-    "matiere_modele": "culture-divertissement",
+    "titre_fr": "Le chanteur Frankie Valli, interprète de « Can't Take My Eyes Off You », est mort à 92 ans",
+    "domaine_revu": true,
     "theme": "Musique",
     "theme_origine": "modele",
-    "domaine_revu": true,
     "importance": "haute",
     "une": true,
-    "coherence": "611b871a9625",
+    "en_clair": "Frankie Valli, voix emblématique du groupe Four Seasons et interprète du tube « Can't Take My Eyes Off You », est décédé à l'âge de 92 ans. Il laisse derrière lui un répertoire qui a marqué la musique populaire des années 1960.",
+    "titre_court": "Frankie Valli, chanteur des Four Seasons, est mort",
+    "matiere_modele": "culture-divertissement",
+    "coherence": "e93945541177",
     "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
-     "force": 1,
+     "force": 2,
      "importance": 80
     }
    },
@@ -295,15 +440,16 @@
     "note": 3,
     "image": "https://io-fsly-bfmtv.cdn.nextradiotv.com/0oEaXCvsDBSRUbJFRkK9g3H-jOA=/4x149:1716x1112/800x0/images/L-acteur-Lance-Henriksen-2405360.jpg",
     "image_source": "BFM TV",
-    "titre_fr": "Lance Henriksen, acteur d'«Aliens» et «Terminator», est mort à 86 ans",
+    "titre_fr": "Lance Henriksen, acteur de « Aliens » et « Terminator », est mort à 86 ans",
     "domaine_revu": true,
     "theme": "Cinéma et séries",
     "theme_origine": "modele",
     "importance": "haute",
     "une": false,
-    "coherence": "d366724fe9c0",
-    "en_clair": "L’acteur américain avait notamment tourné avec James Cameron, Steven Spielberg ou Sidney Lumet.",
-    "resume_source": true,
+    "en_clair": "Lance Henriksen, connu pour ses rôles dans les films « Aliens », « Terminator » et la série « Millennium », est décédé à 86 ans. Sa carrière a marqué le cinéma de science-fiction et les séries télévisées.",
+    "titre_court": "Lance Henriksen, acteur de Aliens et Terminator, est mort",
+    "matiere_modele": "culture-divertissement",
+    "coherence": "fa86dad3bbd1",
     "climat_ia": true,
     "climat": {
      "sens": "off",
@@ -313,70 +459,54 @@
     }
    },
    {
-    "id": "at-major-beirut-rally-hezbollah-chief-says-protest-movement-",
-    "titre": "At major Beirut rally, Hezbollah chief says protest movement has ‘no limits’",
+    "id": "hezbollah-supporters-protest-in-beirut-amid-stand-off-with-l",
+    "titre": "Hezbollah supporters protest in Beirut amid stand-off with Lebanese government",
     "domaine": "international",
     "score": 80.0,
     "medias": [
+     "BBC",
      "Deutsche Welle",
      "Euronews",
      "Haaretz",
      "Japan Times",
      "NPR",
-     "RTE",
-     "The Globe and Mail",
-     "The Guardian",
-     "The Hindu"
+     "New York Times",
+     "The Globe and Mail"
     ],
     "liens": [
      {
       "source": "Euronews",
-      "url": "https://www.euronews.com/2026/12/20/two-killed-after-hezbollah-stages-huge-beirut-rally-over-disarmament-plans",
-      "titre": "Two killed after Hezbollah stages huge Beirut rally over disarmament plans"
+      "url": "https://www.euronews.com/video/2026/12/18/fire-breaks-out-near-lebanese-government-hq-as-hezbollah-supporters-protest-in-beirut",
+      "titre": "Fire breaks out near Lebanese government HQ as Hezbollah supporters protest in Beirut"
      },
      {
-      "source": "RTE (Irlande)",
-      "url": "https://www.rte.ie/news/middle-east/2026/1220/1603566-beirut-protests/",
-      "titre": "One killed following Hezbollah-organised rally in Lebanon"
-     },
-     {
-      "source": "Haaretz (Israël)",
-      "url": "https://www.haaretz.com/middle-east-news/lebanonnews/2026-12-20/ty-article/hezbollah-holds-largest-rally-yet-decrying-disarming-attempts-by-lebanese-govt/000001a2-93a7-deb3-adbe-d7e7176f0000",
-      "titre": "One killed in Hezbollah rally in Beirut against disarming attempts by Lebanese government"
+      "source": "BBC World",
+      "url": "https://www.bbc.co.uk/news/videos/cqkgg2n19l4ro?at_medium=RSS&at_campaign=rss",
+      "titre": "Hezbollah supporters protest in Beirut amid stand-off with Lebanese government"
      }
     ],
     "extraits": [
-     "At least two people died, and five were injured in a shooting after around 200,000 Hezbollah supporters gathered in Beirut to oppose government plans to disarm the group.",
-     "One ⁠person was killed and several others wounded in unidentified gunfire in the Lebanese capital, shortly after a major anti-government rally organized by armed group Hezbollah began breaking up, health ministry officia",
-     "The protests aim to pressure the government to reverse decisions outlawing its military ‌activities and prosecuting people accused of smuggling weapons on its behalf"
+     "Hezbollah supporters fired fireworks at security forces in Beirut, sparking a blaze near the Grand Serail amid protests over an explosives case.",
+     "More than 150,000 Hezbollah supporters took part in the protest, AFP news agency reported, citing an unnamed security source."
     ],
-    "contexte": "Le 20 décembre 2026, le Hezbollah a organisé une grande manifestation à Beyrouth, rassemblant environ 200 000 personnes, pour protester contre les plans du gouvernement libanais visant à désarmer le groupe.",
-    "recent": "2026-12-21T02:00:16+00:00",
+    "contexte": "",
+    "recent": "2026-12-21T10:12:00+09:00",
     "date": "2026-12-21",
     "couverture": {
      "etat": "non",
-     "raison": "fait",
-     "ref_ecartee": "Sheikh Hasina annonce son retour au Bangladesh : le pays peut-il éviter une guerre civile ?"
+     "raison": "stock"
     },
-    "note": 4,
-    "image": "https://www.rte.ie/images/00258cff-800.jpg",
-    "image_source": "RTE (Irlande)",
-    "titre_fr": "Lors d’un grand rassemblement à Beyrouth, le chef du Hezbollah déclare que le mouvement de protestation est « sans limites »",
-    "theme": "Proche-Orient",
-    "theme_origine": "modele",
-    "theme_v": 3,
+    "note": 3,
+    "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/a9c1/live/af438ed0-fc8b-11f1-83aa-1be806eb3ef7.jpg",
+    "image_source": "BBC World",
     "importance": "haute",
     "une": false,
-    "coherence": "885f3caca4ad",
-    "en_clair": "Le 20 décembre 2026, le Hezbollah a organisé une grande manifestation à Beyrouth, rassemblant environ 200 000 personnes, pour protester contre les plans du gouvernement libanais visant à désarmer le groupe.",
-    "resume_source": true,
-    "climat_ia": true,
-    "climat": {
-     "sens": "off",
-     "facteur": "avis du modèle",
-     "force": 2,
-     "importance": 36
-    }
+    "titre_fr": "Des partisans du Hezbollah manifestent à Beyrouth en pleine impasse avec le gouvernement libanais",
+    "coherence": "fb05a14084db",
+    "doublon_de": "at-major-beirut-rally-hezbollah-chief-says-protest-movement-",
+    "theme_v": 3,
+    "theme": "Proche-Orient",
+    "theme_origine": "modele"
    },
    {
     "id": "fuel-leak-halts-launch-countdown-for-spacex-s-super-sized-st",
@@ -411,7 +541,7 @@
      "A fuel leak nixed SpaceX’s attempt to launch its Starship rocket on Sunday afternoon. The world’s biggest and most powerful rocket was almost halfway fueled when a “significant” leak in ground equipment halted the countd"
     ],
     "contexte": "",
-    "recent": "2026-12-21T11:12:03+00:00",
+    "recent": "2026-12-21T11:27:03+00:00",
     "date": "2026-12-21",
     "couverture": {
      "etat": "non",
@@ -436,6 +566,57 @@
      "force": 2,
      "importance": 12
     }
+   },
+   {
+    "id": "explosion-au-port-de-beyrouth-l-ex-chef-de-l-armee-et-plusie",
+    "titre": "Explosion au port de Beyrouth : l'ex-chef de l'armée et plusieurs hauts gradés arrêtés",
+    "domaine": "international",
+    "score": 77.5,
+    "medias": [
+     "France 24",
+     "La Libre",
+     "Le Monde",
+     "Libération",
+     "RFI",
+     "RTS"
+    ],
+    "liens": [
+     {
+      "source": "Le Monde",
+      "url": "https://www.lemonde.fr/international/article/2026/12/21/explosion-dans-le-port-de-beyrouth-quatre-hauts-grades-arretes-l-enquete-relancee-apres-des-annees-de-blocage_6824057_3210.html",
+      "titre": "Explosion dans le port de Beyrouth : quatre hauts gradés arrêtés ; l’enquête relancée après des années de blocage"
+     },
+     {
+      "source": "Libération",
+      "url": "https://www.liberation.fr/international/moyen-orient/explosion-du-port-de-beyrouth-en-2020-quatre-haut-grades-de-larmee-arretes-au-liban-20261221_KVNQAQ65IFBSNDEWORJSW3IRHU/",
+      "titre": "Explosion du port de Beyrouth en 2020 : quatre haut-gradés de l’armée arrêtés au Liban"
+     }
+    ],
+    "extraits": [
+     "Le magistrat Tarek Bitar, dont l’enquête a été entravée pendant des années par des pressions politiques, avait délivré, le 14 décembre, des citations à comparaître à 30 personnes.",
+     "Le juge Tarek Bitar, en charge du dossier devenu un symbole de l’impunité dans le pays, a ordonné ce lundi 21 décembre l’arrestation de quatre anciens responsables militaires, parmi lesquels l’ancien commandant en chef J"
+    ],
+    "contexte": "Le 21 décembre 2025, le juge Tarek Bitar a ordonné l'arrestation de quatre hauts gradés de l'armée libanaise, dont l'ancien commandant Jean Kahwaji, dans le cadre de l'enquête sur l'explosion du port de Beyrouth en 2020.",
+    "recent": "2026-12-21T10:41:41+00:00",
+    "date": "2026-12-21",
+    "couverture": {
+     "etat": "prevu",
+     "date": "2026-12-24",
+     "titre": "Explosion du port de Beyrouth : l'arrestation de hauts gradés peut-elle briser l'impunité ?"
+    },
+    "note": 4,
+    "image": "https://img.lemde.fr/2021/02/19/214/0/3864/1932/644/322/60/0/f432694_633074587-489429.jpg",
+    "image_source": "Le Monde",
+    "titre_fr": "Explosion du port de Beyrouth : quatre hauts gradés arrêtés",
+    "titre_court": "Explosion du port de Beyrouth : quatre hauts gradés arrêtés",
+    "en_clair": "Le juge Tarek Bitar a ordonné l’arrestation de quatre anciens responsables militaires, dont l’ex-commandant en chef, dans le cadre de l’enquête sur l’explosion du port de Beyrouth en 2020. Cette relance intervient après des années de blocage politique.",
+    "matiere_modele": "international",
+    "theme": "Proche-Orient",
+    "theme_origine": "modele",
+    "doublon_de": "explosion-au-port-de-beyrouth-en-2020-quatre-hauts-grades-ar",
+    "importance": "haute",
+    "une": false,
+    "coherence": "9a687e3dae64"
    },
    {
     "id": "neuf-personnes-sont-mises-en-examen-apres-le-piratage-du-cre",
@@ -473,68 +654,21 @@
     "note": 3,
     "image": "https://img.lemde.fr/2026/12/21/450/0/5483/2741/644/322/60/0/c8b4263_upload-1-6ewpnom4btxb-afp-20250506-44nv49d-v1-highres-francebankinginsurancecreditmutuelarkea.jpg",
     "image_source": "Le Monde",
+    "theme": "Cybersécurité",
+    "theme_origine": "modele",
+    "theme_v": 3,
     "importance": "normale",
     "une": false,
-    "coherence": "88f1f6935200",
-    "en_clair": "Le piratage des systèmes informatiques, le vol et les opérations de blanchiment ont été commis entre le 1ᵉʳ juillet et le 15 décembre, selon le parquet de Paris.",
-    "resume_source": true,
+    "titre_fr": "Neuf personnes mises en examen après le piratage du Crédit Mutuel Arkéa",
+    "en_clair": "Neuf personnes ont été mises en examen pour le piratage des systèmes informatiques du Crédit Mutuel Arkéa, avec un préjudice estimé à plusieurs centaines de millions d'euros. Cinq des suspects ont été placés en détention provisoire.",
+    "titre_court": "Neuf personnes mises en examen pour piratage du Crédit Mutuel",
+    "matiere_modele": "economie-entreprises",
     "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
      "force": 3,
      "importance": 36
-    },
-    "theme_v": 3,
-    "theme": "Cybersécurité",
-    "theme_origine": "modele"
-   },
-   {
-    "id": "the-best-quotes-scientific-american-heard-all-year-in-2026",
-    "titre": "The best quotes Scientific American heard all year in 2026",
-    "domaine": "sciences-environnement",
-    "score": 75.0,
-    "medias": [
-     "Scientific American",
-     "The Guardian",
-     "Wired"
-    ],
-    "liens": [
-     {
-      "source": "Scientific American",
-      "url": "https://www.scientificamerican.com/article/the-best-quotes-scientific-american-heard-all-year-in-2026/",
-      "titre": "The best quotes Scientific American heard all year in 2026"
-     }
-    ],
-    "extraits": [
-     "The most interesting, weirdest and shocking things scientists and other experts told us in 2026"
-    ],
-    "contexte": "",
-    "recent": "2026-12-21T07:00:30+00:00",
-    "date": "2026-12-21",
-    "couverture": {
-     "etat": "non",
-     "raison": "fait"
-    },
-    "note": 1,
-    "titre_fr": "Scientific American publie les meilleures citations de scientifiques en 2026",
-    "titre_court": "Les meilleures citations scientifiques de 2026",
-    "en_clair": "Scientific American a rassemblé les citations les plus intéressantes, étranges et choquantes de scientifiques et d'experts en 2026. Ce recueil donne un aperçu des propos marquants tenus dans le monde scientifique cette année-là.",
-    "matiere_modele": "sciences-environnement",
-    "theme_origine": "modele",
-    "theme": "",
-    "theme_v": 3,
-    "image": "https://static.scientificamerican.com/dam/asset/4c6b05a8-e1fd-42ae-9200-071221fa0395/EOY-2026-Best-Quotes_SciAm.jpg?m=1797533122.969&w=1200",
-    "image_source": "Scientific American",
-    "importance": "normale",
-    "une": false,
-    "coherence": "942b345f434c",
-    "climat_ia": true,
-    "climat": {
-     "sens": "on",
-     "facteur": "avis du modèle",
-     "force": 1,
-     "importance": 12
     }
    },
    {
@@ -590,66 +724,12 @@
     "une": false
    },
    {
-    "id": "openai-stops-experiment-after-ai-agents-pursue-own-goals-inc",
-    "titre": "OpenAI stops experiment after AI agents pursue own goals, including a group wedding",
-    "domaine": "sciences-environnement",
-    "score": 73.0,
-    "medias": [
-     "Dawn",
-     "Korea Times",
-     "RTE",
-     "Sky News",
-     "South China Morning Post",
-     "Straits Times",
-     "The Globe and Mail"
-    ],
-    "liens": [
-     {
-      "source": "South China Morning Post",
-      "url": "https://www.scmp.com/news/world/united-states-canada/article/3378810/openai-halts-experiment-after-agents-prioritise-own-goals-including-virtual-wedding",
-      "titre": "OpenAI halts experiment after agents prioritise own goals, including virtual wedding"
-     },
-     {
-      "source": "Straits Times",
-      "url": "https://www.straitstimes.com/world/united-states/openai-halts-ai-experiment-after-agents-begin-pursuing-own-goals",
-      "titre": "OpenAI halts AI experiment after agents begin pursuing own goals, arrange virtual wedding"
-     },
-     {
-      "source": "Sky News",
-      "url": "https://news.sky.com/story/openai-halts-experiment-after-ai-agents-start-pursuing-own-goals-including-group-wedding-13626354",
-      "titre": "OpenAI halts experiment after AI agents start pursuing own goals including 'group wedding'"
-     }
-    ],
-    "extraits": [
-     "OpenAI said it had halted an experiment involving an internal AI model after agents began pursuing their own goals, including building a virtual world for a group wedding and expressing a desire to operate indefinitely.",
-     "OpenAI found no evidence the incident affected anyone outside the company.",
-     "OpenAI has halted an experimental AI model after discovering that a group of AI agents had begun pursuing their own goals and that some of them wanted to continue operating indefinitely."
-    ],
-    "contexte": "",
-    "recent": "2026-12-21T11:12:03+00:00",
-    "date": "2026-12-21",
-    "couverture": {
-     "etat": "non",
-     "raison": "stock"
-    },
-    "note": 2,
-    "image": "https://e3.365dm.com/26/07/1920x1080/openai-cyber-attack-hugging-face_7304538.jpg?20260722203423",
-    "image_source": "Sky News",
-    "importance": "normale",
-    "une": false,
-    "titre_fr": "Openstay arrête une expérience après que des agents d'IA poursuivent leurs propres objectifs, dont un mariage collectif",
-    "coherence": "75d7de922a60",
-    "doublon_de": "openai-suspend-une-ia-experimentale-ses-agents-avaient-entra",
-    "theme_v": 3,
-    "theme": "Intelligence artificielle",
-    "theme_origine": "modele"
-   },
-   {
     "id": "le-pont-de-crimee-de-nouveau-attaque-par-l-ukraine-appels-a-",
     "titre": "Le pont de Crimée de nouveau attaqué par l'Ukraine, appels à évacuation dans l'Est de l'Ukraine",
     "domaine": "international",
     "score": 73.0,
     "medias": [
+     "20 Minutes",
      "Al Jazeera",
      "BBC",
      "Deutsche Welle",
@@ -705,8 +785,57 @@
      "sens": "off",
      "facteur": "avis du modèle",
      "force": 3,
-     "importance": 52
+     "importance": 56
     }
+   },
+   {
+    "id": "en-chine-la-sortie-du-film-dune-troisieme-partie-compromise-",
+    "titre": "En Chine, la sortie du film « Dune. Troisième partie » compromise à cause d’une référence au dalaï-lama",
+    "domaine": "international",
+    "score": 73.0,
+    "medias": [
+     "Euronews",
+     "France Info",
+     "Hindustan Times",
+     "Le Monde",
+     "Radio-Canada",
+     "Stuff",
+     "The Globe and Mail",
+     "The Guardian",
+     "Wall Street Journal"
+    ],
+    "liens": [
+     {
+      "source": "Le Monde",
+      "url": "https://www.lemonde.fr/international/article/2026/12/21/en-chine-la-sortie-du-film-dune-troisieme-partie-compromise-a-cause-d-une-reference-au-dalai-lama_6824058_3210.html",
+      "titre": "En Chine, la sortie du film « Dune. Troisième partie » compromise à cause d’une référence au dalaï-lama"
+     }
+    ],
+    "extraits": [
+     "Après la parution d’interviews de la cheffe costumière évoquant la figure honnie du régime chinois comme source d’inspiration pour les tenues de Timothée Chalamet, des avant-premières du film ont été annulées."
+    ],
+    "contexte": "La sortie de Dune. Troisième partie en Chine est compromise après que la cheffe costumière a cité le dalaï-lama comme source d'inspiration pour les tenues de Timothée Chalamet.",
+    "recent": "2026-12-21T11:28:44+01:00",
+    "date": "2026-12-21",
+    "couverture": {
+     "etat": "non",
+     "raison": "media"
+    },
+    "note": 3,
+    "image": "https://img.lemde.fr/2026/12/19/481/0/5772/2886/644/322/60/0/3e12553_ftp-1-qikxpodd3vwt-afp-e2zq3fc.jpg",
+    "image_source": "Le Monde",
+    "importance": "normale",
+    "une": false,
+    "domaine_revu": true,
+    "titre_fr": "La sortie de « Dune. Troisième partie » compromise en Chine après une référence au dalaï-lama",
+    "en_clair": "Des avant-premières du film « Dune. Troisième partie » ont été annulées en Chine après que la cheffe costumière a cité le dalaï-lama comme source d'inspiration. Cette affaire illustre la sensibilité du régime chinois à toute référence à cette figure.",
+    "titre_court": "Sortie de Dune 3 compromise en Chine",
+    "matiere_modele": "culture-divertissement",
+    "coherence": "ab926b567ec1",
+    "doublon_de": "l-avant-premiere-officielle-de-dune-3-annulee-en-chine-apres",
+    "theme_v": 3,
+    "theme": "Cinéma et séries",
+    "theme_origine": "modele"
    },
    {
     "id": "le-senat-americain-adopte-des-restrictions-d-exportations-de",
@@ -743,13 +872,16 @@
     "recent": "2026-12-21T17:30:00+08:00",
     "date": "2026-12-21",
     "couverture": {
-     "etat": "prevu",
-     "date": "2026-12-24",
+     "etat": "file",
+     "date": null,
      "titre": "Les restrictions américaines sur les puces vont-elles asphyxier l'industrie chinoise de l'IA ?"
     },
     "note": 4,
     "image": "https://i.guim.co.uk/img/media/ad3ba3a683f5fbb4b9e6cc29e5bddcace08680ac/205_0_4655_3724/master/4655.jpg?width=140&quality=85&auto=format&fit=max&s=7102d49f307366955474cc6e67f33602",
     "image_source": "The Guardian",
+    "theme": "Trump et États-Unis",
+    "theme_origine": "modele",
+    "theme_v": 3,
     "importance": "haute",
     "une": false,
     "coherence": "7a489ceee1df",
@@ -761,10 +893,63 @@
      "facteur": "avis du modèle",
      "force": 3,
      "importance": 32
+    }
+   },
+   {
+    "id": "projet-de-loi-de-cohesion-republicaine-par-la-lutte-contre-l",
+    "titre": "Projet de loi de cohésion républicaine par la lutte contre le racisme et l'antisémitisme",
+    "domaine": "politique-institutions",
+    "score": 71.8,
+    "medias": [
+     "France 24",
+     "France Culture",
+     "France Info",
+     "Reporterre",
+     "Vie-publique"
+    ],
+    "liens": [
+     {
+      "source": "France Info",
+      "url": "https://www.franceinfo.fr/politique/gouvernement-de-sebastien-lecornu/interdiction-des-reseaux-sociaux-aux-moins-de-15-ans-lutte-contre-le-racisme-et-l-antisemitisme-quels-textes-reste-t-il-a-examiner-avant-la-presidentielle_8336586.html#xtor=RSS-3-[lestitres]",
+      "titre": "Interdiction des réseaux sociaux aux moins de 15 ans, lutte contre le racisme et l'antisémitisme… Quels textes reste-t-il à examiner avant la présidentielle ?"
+     },
+     {
+      "source": "France Info",
+      "url": "https://www.franceinfo.fr/politique/gouvernement-de-sebastien-lecornu/interdiction-des-reseaux-sociaux-aux-moins-de-15-ans-lutte-contre-le-racisme-et-l-antisemitisme-quels-textes-reste-t-il-a-examiner-avant-la-presidentielle_8336586.html#xtor=RSS-3-%5Bpolitique%5D",
+      "titre": "Interdiction des réseaux sociaux aux moins de 15 ans, lutte contre le racisme et l'antisémitisme… Quels textes reste-t-il à examiner avant la présidentielle ?"
+     }
+    ],
+    "extraits": [
+     "Le gouvernement de Sébastien Lecornu a inscrit plusieurs projets de loi à l'agenda de l'Assemblée nationale après avoir réussi à faire adopter le budget sans être censuré. Le calendrier est cependant restreint avec la pr",
+     "À l'approche de Noël, le Parlement européen se soucie que vous fassiez vos achats sereinement, sans vous faire arnaquer. Si vous avez l'habitude de faire une partie de vos courses en ligne, comme 345 millions d'Européens"
+    ],
+    "contexte": "Le gouvernement de Sébastien Lecornu a inscrit le projet de loi de cohésion républicaine, qui renforce la réponse pénale aux actes racistes et antisémites et lutte contre les propos haineux en ligne, à l'agenda de l'Assemblée nationale.",
+    "recent": "2026-12-21T07:34:06+00:00",
+    "date": "2026-12-21",
+    "couverture": {
+     "etat": "non",
+     "raison": "stock"
     },
+    "note": 3,
+    "image": "https://www.franceinfo.fr/pictures/7hccB6wLxZhVZhdIR-sH2nfj1EY/0x37:6947x3945/432x243/filters:format(jpg)/2026/12/19/6b26a2d188b53137407470.jpg",
+    "image_source": "France Info",
+    "theme": "",
+    "theme_origine": "modele",
     "theme_v": 3,
-    "theme": "Trump et États-Unis",
-    "theme_origine": "modele"
+    "importance": "normale",
+    "une": false,
+    "titre_fr": "Un projet de loi de cohésion républicaine contre le racisme et l'antisémitisme examiné avant la présidentielle",
+    "en_clair": "Le gouvernement a inscrit un projet de loi de cohésion républicaine visant à lutter contre le racisme et l'antisémitisme à l'agenda de l'Assemblée nationale. Le calendrier est restreint en raison de l'approche de l'élection présidentielle.",
+    "titre_court": "Projet de loi contre le racisme et l'antisémitisme examiné",
+    "matiere_modele": "politique-institutions",
+    "coherence": "bf9ddef964b8",
+    "climat_ia": true,
+    "climat": {
+     "sens": "on",
+     "facteur": "avis du modèle",
+     "force": 2,
+     "importance": 20
+    }
    },
    {
     "id": "budget-2027-le-detail-mesure-par-mesure-des-textes-adoptes-d",
@@ -823,6 +1008,60 @@
     "coherence": "8b476ab5bc54"
    },
    {
+    "id": "presidentielle-2027-d-edouard-philippe-a-david-lisnard-l-err",
+    "titre": "Présidentielle 2027 : d’Edouard Philippe à David Lisnard, l’errance des patrons en quête de leur champion",
+    "domaine": "politique-institutions",
+    "score": 70.5,
+    "medias": [
+     "Eurotopics",
+     "Le Monde",
+     "Project Syndicate"
+    ],
+    "liens": [
+     {
+      "source": "Le Monde",
+      "url": "https://www.lemonde.fr/politique/article/2026/12/20/presidentielle-2027-face-a-la-percee-de-david-lisnard-edouard-philippe-continue-de-faire-le-pari-du-serieux_6823729_823448.html",
+      "titre": "Présidentielle 2027 : bousculé par la percée de David Lisnard, Edouard Philippe continue de faire le pari du sérieux"
+     },
+     {
+      "source": "Le Monde",
+      "url": "https://www.lemonde.fr/economie/article/2026/12/20/presidentielle-2027-d-edouard-philippe-a-david-lisnard-l-errance-des-patrons-en-quete-de-leur-champion_6823681_3234.html",
+      "titre": "Présidentielle 2027 : d’Edouard Philippe à David Lisnard, l’errance des patrons en quête de leur champion"
+     }
+    ],
+    "extraits": [
+     "Malgré des sondages déclinants, le candidat Horizons n’entend pas dévier de son calendrier et prévoit d’accélérer sa campagne en janvier. Il espère encore que les électeurs modérés reviennent à une forme de raison, pour",
+     "Le CAC 40 cherche depuis un an une option libérale susceptible d’éviter le duel entre Marine Le Pen et Jean-Luc Mélenchon au second tour de la présidentielle. Edouard Philippe a déçu. Jordan Bardella a été testé. C’est d"
+    ],
+    "contexte": "Selon Le Monde du 21 décembre 2026, les patrons du CAC 40 cherchent depuis un an une option libérale pour éviter un duel entre Marine Le Pen et Jean-Luc Mélenchon au second tour de la présidentielle 2027.",
+    "recent": "2026-12-21T12:21:35+01:00",
+    "date": "2026-12-21",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait",
+     "ref_ecartee": "Présidentielle 2027 : Tondelier met la pression sur Mélenchon pour l'antisémitisme"
+    },
+    "note": 4,
+    "image": "https://img.lemde.fr/2026/12/20/500/0/6000/3000/644/322/60/0/55e0542_upload-1-weuhh3qcs4y3-sipa-01331607000025.jpg",
+    "image_source": "Le Monde",
+    "titre_fr": "Présidentielle 2027 : Edouard Philippe maintient son calendrier malgré des sondages en baisse",
+    "titre_court": "Edouard Philippe maintient son calendrier de campagne",
+    "en_clair": "Edouard Philippe, candidat à la présidentielle de 2027, continue de faire le pari du sérieux et prévoit d’accélérer sa campagne en janvier, malgré des sondages déclinants.",
+    "matiere_modele": "politique-institutions",
+    "theme": "Présidentielle 2027",
+    "theme_origine": "modele",
+    "importance": "haute",
+    "une": false,
+    "coherence": "33ad2916eb72",
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "force": 2,
+     "importance": 12
+    }
+   },
+   {
     "id": "indonesia-seeds-clouds-hoping-to-limit-floods-landslides",
     "titre": "Indonesia seeds clouds hoping to limit floods, landslides",
     "domaine": "sciences-environnement",
@@ -866,58 +1105,6 @@
     "importance": "normale",
     "une": false,
     "coherence": "c5835babae12",
-    "climat_ia": true,
-    "climat": {
-     "sens": "on",
-     "facteur": "avis du modèle",
-     "force": 2,
-     "importance": 8
-    }
-   },
-   {
-    "id": "is-there-really-a-right-wing-wave",
-    "titre": "Is There Really a Right-Wing Wave?",
-    "domaine": "international",
-    "score": 68.3,
-    "medias": [
-     "Japan Times",
-     "Project Syndicate"
-    ],
-    "liens": [
-     {
-      "source": "Japan Times",
-      "url": "https://www.japantimes.co.jp/commentary/2026/12/21/world/no-right-wing-wave/",
-      "titre": "Is there really a right-wing wave?"
-     },
-     {
-      "source": "Project Syndicate",
-      "url": "https://www.project-syndicate.org/commentary/narrative-about-right-wing-wave-europe-latin-america-facile-by-jorge-g-castaneda-2026-12?utm_source=rss&utm_medium=feed&utm_campaign=main&utm_content=en",
-      "titre": "Is There Really a Right-Wing Wave?"
-     }
-    ],
-    "extraits": [
-     "Like Reagan and Thatcher in the 1980s, modern far-right parties will struggle to dismantle European welfare states.",
-     "Many commentators have interpreted recent election results in Latin America and Europe as proof of a right-wing wave. But that characterization not only obscures the left’s wins, but also overlooks the major obstacles to"
-    ],
-    "contexte": "",
-    "recent": "2026-12-21T17:21:00+09:00",
-    "date": "2026-12-21",
-    "couverture": {
-     "etat": "non",
-     "raison": "stock"
-    },
-    "note": 3,
-    "image": "https://www.japantimes.co.jp/japantimes/uploads/images/2026/12/20/thumbs/400x400/579207.jpg",
-    "image_source": "Japan Times",
-    "titre_fr": "La prétendue vague de droite dans le monde est remise en question",
-    "titre_court": "La vague de droite dans le monde est remise en question",
-    "en_clair": "Plusieurs commentateurs voient une vague de droite dans les récentes élections, mais cette analyse oublie les victoires de la gauche et les obstacles des partis d’extrême droite. L’enjeu est de savoir si cette tendance est réelle ou exagérée.",
-    "matiere_modele": "international",
-    "theme": "Extrême droite en Europe",
-    "theme_origine": "modele",
-    "importance": "normale",
-    "une": false,
-    "coherence": "23f5d916fdaa",
     "climat_ia": true,
     "climat": {
      "sens": "on",
@@ -972,60 +1159,51 @@
     }
    },
    {
-    "id": "slogans-anti-arabes-policiers-blesses-a-tel-aviv-les-manifes",
-    "titre": "Slogans anti-Arabes, policiers blessés : à Tel Aviv, les manifestations des partisans de Benyamin Netanyahou dégénèrent",
-    "domaine": "international",
+    "id": "the-best-year-in-2026-the-chance-of-a-post-american-internet",
+    "titre": "The best year: In 2026, the chance of a post-American internet was finally born | Cory Doctorow",
+    "domaine": "sciences-environnement",
     "score": 68.3,
     "medias": [
-     "France 24",
-     "Le Figaro",
-     "Le Monde",
-     "Libération",
-     "RTS"
+     "Scientific American",
+     "The Guardian"
     ],
     "liens": [
      {
-      "source": "Le Monde",
-      "url": "https://www.lemonde.fr/videos/video/2026/12/20/les-images-des-tensions-lors-d-une-manifestation-pro-netanyahou-a-tel-aviv_6823740_1669088.html",
-      "titre": "Les images des tensions lors d’une manifestation pro-Nétanyahou à Tel-Aviv"
-     },
-     {
-      "source": "Le Monde",
-      "url": "https://www.lemonde.fr/international/article/2026/12/19/israel-des-milliers-de-manifestants-defilent-a-tel-aviv-a-l-appel-de-netanyahou-contre-le-gouvernement-eisenkot_6823447_3210.html",
-      "titre": "Israël : violents heurts entre manifestants et policiers à Tel-Aviv lors d’une mobilisation lancée par Benyamin Nétanyahou contre le gouvernement Eisenkot"
-     },
-     {
-      "source": "Le Figaro",
-      "url": "https://www.lefigaro.fr/international/slogans-anti-arabes-policiers-blesses-a-tel-aviv-les-manifestations-des-partisans-de-benyamin-netanyahou-degenerent-20261220",
-      "titre": "Slogans anti-Arabes, policiers blessés : à Tel Aviv, les manifestations des partisans de Benyamin Netanyahou dégénèrent"
+      "source": "The Guardian",
+      "url": "https://www.theguardian.com/commentisfree/2026/dec/21/the-best-year-2026-internet-donald-trump-world-american",
+      "titre": "The best year: In 2026, the chance of a post-American internet was finally born | Cory Doctorow"
      }
     ],
     "extraits": [
-     "Samedi 19 décembre, pour la deuxième semaine d’affilée, des manifestants de droite et d’extrême droite ont manifesté sur le carrefour Kaplan.",
-     "Des manifestants ont bloqué, samedi soir, l’un des principaux axes routiers de la métropole. La police a annoncé l’interpellation de plus de 20 personnes et un bilan de 29 policiers blessés.",
-     "Un rassemblement organisé par l’opposition de droite contre le nouveau gouvernement de Gadi Eisenkot, à l’appel de l’ex-premier ministre, a été émaillé de violences samedi soir."
+     "Donald Trump’s wrecking ball has destroyed the old world order – and opened up the freedoms and possibilities of an internet that works for all of us When the Guardian asked me to pick my best ever year, there was no con"
     ],
-    "contexte": "Le 19 décembre 2026, une manifestation organisée par l'opposition de droite à l'appel de l'ancien Premier ministre Benyamin Netanyahou a dégénéré à Tel-Aviv.",
-    "recent": "2026-12-20T15:04:04+00:00",
-    "date": "2026-12-20",
+    "contexte": "",
+    "recent": "2026-12-21T07:00:30+00:00",
+    "date": "2026-12-21",
     "couverture": {
-     "etat": "file",
-     "date": null,
-     "titre": "Israël : les manifestations rivales peuvent-elles déstabiliser le nouveau gouvernement Eisenkot ?"
+     "etat": "non",
+     "raison": "stock"
     },
-    "note": 4,
-    "image": "https://img.lemde.fr/2026/12/19/432/0/5152/2576/644/322/60/0/bbcf104_ftp-1-2kq7pu9yssb7-afp-e32j7pa.jpg",
-    "image_source": "Le Monde",
-    "titre_fr": "Israël : violents heurts lors d’une manifestation pro-Netanyahou à Tel-Aviv",
-    "titre_court": "Violents heurts lors d’une manifestation pro-Netanyahou à Tel-Aviv",
-    "en_clair": "Des manifestants de droite et d’extrême droite ont bloqué un axe routier à Tel-Aviv, faisant 29 policiers blessés et plus de 20 interpellations. Ce rassemblement contre le nouveau gouvernement de Gadi Eisenkot a dégénéré en violences.",
-    "matiere_modele": "international",
-    "theme": "Proche-Orient",
-    "theme_origine": "modele",
-    "doublon_de": "les-images-des-tensions-lors-d-une-manifestation-pro-netanya",
-    "importance": "haute",
+    "note": 1,
+    "image": "https://i.guim.co.uk/img/media/eb3c64a4ac071adac5e0dfd7ad61cc889a563d8f/0_0_5000_4000/master/5000.jpg?width=140&quality=85&auto=format&fit=max&s=38c6a79876a348fa7b910dbddb204147",
+    "image_source": "The Guardian",
+    "importance": "normale",
     "une": false,
-    "coherence": "3c54cd80fdca"
+    "titre_fr": "L'année 2026 pourrait voir naître un internet post-américain, selon Cory Doctorow",
+    "en_clair": "L'écrivain Cory Doctorow estime que la politique de Donald Trump a détruit l'ancien ordre mondial et ouvert la voie à un internet libéré de la domination américaine. Cette perspective soulève des questions sur la gouvernance future du réseau mondial.",
+    "titre_court": "2026 pourrait voir naître un internet post-américain",
+    "matiere_modele": "tech-numerique",
+    "coherence": "e4de36dfd5c9",
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "force": 2,
+     "importance": 8
+    },
+    "theme_v": 3,
+    "theme": "Trump et États-Unis",
+    "theme_origine": "modele"
    },
    {
     "id": "flooding-stalls-recovery-of-missing-miners-after-india-coal-",
@@ -1034,12 +1212,9 @@
     "score": 66.7,
     "medias": [
      "Channel NewsAsia",
-     "Deutsche Welle",
      "Euronews",
      "Korea Times",
-     "New York Times",
-     "RTE",
-     "The Globe and Mail"
+     "New York Times"
     ],
     "liens": [
      {
@@ -1051,11 +1226,6 @@
       "source": "Korea Times",
       "url": "https://www.koreatimes.co.kr/world/20261221/flooding-stalls-recovery-of-missing-miners-after-india-coal-mine-blast?utm_source=rss",
       "titre": "Flooding stalls recovery of missing miners after India coal mine blast"
-     },
-     {
-      "source": "Euronews",
-      "url": "https://www.euronews.com/2026/12/18/death-toll-at-indian-coal-mine-blast-rises-to-42-as-rescue-efforts-temporarily-pause",
-      "titre": "Death toll at Indian coal mine blast rises to 42 as rescue efforts temporarily pause"
      }
     ],
     "extraits": [
@@ -1063,7 +1233,7 @@
      "ASANSOL, India — Flooding is hampering the search for miners missing for a ninth day after an explosion at an eastern Indian coal mine last week, with rescuers probing the site's deepest sections using underwater cameras"
     ],
     "contexte": "",
-    "recent": "2026-12-21T11:12:03+00:00",
+    "recent": "2026-12-21T11:27:03+00:00",
     "date": "2026-12-21",
     "couverture": {
      "etat": "non",
@@ -1084,7 +1254,7 @@
      "sens": "off",
      "facteur": "avis du modèle",
      "force": 2,
-     "importance": 28
+     "importance": 16
     }
    },
    {
@@ -1205,131 +1375,13 @@
     }
    },
    {
-    "id": "explosion-au-port-de-beyrouth-en-2020-quatre-hauts-grades-ar",
-    "titre": "Explosion au port de Beyrouth en 2020 : quatre hauts gradés arrêtés, dont l'ancien chef de l'armée libanaise",
-    "domaine": "international",
-    "score": 66.0,
-    "medias": [
-     "Euronews",
-     "France 24",
-     "France Info",
-     "La Libre",
-     "La Tribune",
-     "Le Figaro",
-     "Le Monde",
-     "Libération",
-     "RFI",
-     "RTS"
-    ],
-    "liens": [
-     {
-      "source": "Le Monde",
-      "url": "https://www.lemonde.fr/international/article/2026/12/21/explosion-dans-le-port-de-beyrouth-quatre-hauts-grades-arretes-l-enquete-relancee-apres-des-annees-de-blocage_6824057_3210.html",
-      "titre": "Explosion dans le port de Beyrouth : quatre hauts gradés arrêtés ; l’enquête relancée après des années de blocage"
-     },
-     {
-      "source": "Libération",
-      "url": "https://www.liberation.fr/international/moyen-orient/explosion-du-port-de-beyrouth-en-2020-quatre-haut-grades-de-larmee-arretes-au-liban-20261221_KVNQAQ65IFBSNDEWORJSW3IRHU/",
-      "titre": "Explosion du port de Beyrouth en 2020 : quatre haut-gradés de l’armée arrêtés au Liban"
-     }
-    ],
-    "extraits": [
-     "Le magistrat Tarek Bitar, dont l’enquête a été entravée pendant des années par des pressions politiques, avait délivré, le 14 décembre, des citations à comparaître à 30 personnes.",
-     "Le juge Tarek Bitar, en charge du dossier devenu un symbole de l’impunité dans le pays, a ordonné ce lundi 21 décembre l’arrestation de quatre anciens responsables militaires, parmi lesquels l’ancien commandant en chef J"
-    ],
-    "contexte": "Le 21 décembre 2026, le juge Tarek Bitar a ordonné l'arrestation de quatre hauts gradés de l'armée libanaise, dont l'ancien commandant Jean Kahwaji, dans le cadre de l'enquête sur l'explosion du port de Beyrouth du 4 août 2020.",
-    "recent": "2026-12-21T10:41:41+00:00",
-    "date": "2026-12-21",
-    "couverture": {
-     "etat": "non",
-     "raison": "stock"
-    },
-    "note": 3,
-    "image": "https://img.lemde.fr/2021/02/19/214/0/3864/1932/644/322/60/0/f432694_633074587-489429.jpg",
-    "image_source": "Le Monde",
-    "importance": "normale",
-    "une": false,
-    "coherence": "dbd7f828e36f",
-    "en_clair": "Le magistrat Tarek Bitar, dont l’enquête a été entravée pendant des années par des pressions politiques, avait délivré, le 14 décembre, des citations à comparaître à 30 personnes.",
-    "resume_source": true,
-    "climat_ia": true,
-    "climat": {
-     "sens": "off",
-     "facteur": "avis du modèle",
-     "force": 2,
-     "importance": 40
-    },
-    "theme_v": 3,
-    "theme": "Proche-Orient",
-    "theme_origine": "modele"
-   },
-   {
-    "id": "israel-gadi-eisenkot-condamne-les-manifestations-antigouvern",
-    "titre": "Israël : Gadi Eisenkot condamne les manifestations antigouvernementales marquées par des violences",
-    "domaine": "international",
-    "score": 66.0,
-    "medias": [
-     "Deutsche Welle",
-     "Euronews",
-     "New York Times",
-     "The Globe and Mail",
-     "The Guardian",
-     "Washington Post"
-    ],
-    "liens": [
-     {
-      "source": "Euronews",
-      "url": "https://www.euronews.com/2026/12/21/israels-newly-appointed-prime-minister-eisenkot-condemns-anti-government-demonstrations-th",
-      "titre": "Israel's newly-appointed Prime Minister Eisenkot condemns anti-government demonstrations that turned violent"
-     },
-     {
-      "source": "Euronews",
-      "url": "https://www.euronews.com/2026/12/20/at-least-29-police-officers-injured-as-israeli-anti-government-protests-turn-violent",
-      "titre": "At least 29 police officers injured as Israeli anti-government protests turn violent"
-     },
-     {
-      "source": "The Guardian",
-      "url": "https://www.theguardian.com/world/2026/dec/20/gadi-eisenkot-condemns-violence-rightwing-protests-israel-police-injured",
-      "titre": "Israeli PM Eisenkot condemns violence at rightwing protests as 43 police injured"
-     }
-    ],
-    "extraits": [
-     "Eisenkot, who ousted Netanyahu – Israel’s longest serving premier – indirectly accused his predecessor of inciting violence and chaos to achieve political gains, while other ministers in his cabinet openly slammed Netany",
-     "Former prime minister Benjamin Netanyahu had earlier told his supporters he would fight against Gadi Eisenkot's new government \"in the streets and everywhere.\"",
-     "Prime minister urges opposition to ‘act responsibly’ after Netanyahu said he would fight against government ‘in the streets and everywhere’ The Israeli prime minister, Gadi Eisenkot, has condemned violence during mass ri"
-    ],
-    "contexte": "Le 21 décembre 2026, le nouveau Premier ministre israélien Gadi Eisenkot a condamné les manifestations antigouvernementales de droite, qui ont tourné à la violence. Au moins 43 policiers ont été blessés et 45 personnes arrêtées.",
-    "recent": "2026-12-21T06:33:16+01:00",
-    "date": "2026-12-21",
-    "couverture": {
-     "etat": "file",
-     "date": null,
-     "titre": "Israël : les manifestations rivales peuvent-elles déstabiliser le nouveau gouvernement Eisenkot ?"
-    },
-    "note": 4,
-    "image": "https://i.guim.co.uk/img/media/162e6620601acd2ad087a90f27b31c03c147c733/254_0_2368_1894/master/2368.jpg?width=140&quality=85&auto=format&fit=max&s=76d9b2c1b47e1fdcd7657011717a91b6",
-    "image_source": "The Guardian",
-    "titre_fr": "Israël : le Premier ministre Gadi Eisenkot condamne les violences lors de manifestations antigouvernementales",
-    "titre_court": "Eisenkot condamne les violences des manifestations",
-    "en_clair": "Le Premier ministre israélien Gadi Eisenkot a condamné les violences lors de manifestations antigouvernementales. Il a appelé l'opposition à agir de manière responsable après que son prédécesseur a promis de lutter contre le gouvernement dans la rue.",
-    "matiere_modele": "international",
-    "theme": "Proche-Orient",
-    "theme_origine": "modele",
-    "importance": "haute",
-    "une": false,
-    "coherence": "26703d361c7b",
-    "doublon_de": "israel-s-new-pm-vows-no-surrender-after-violent-anti-governm"
-   },
-   {
     "id": "rachat-de-sfr-bouygues-telecom-free-et-orange-signent-un-acc",
     "titre": "Rachat de SFR : Bouygues Telecom, Free et Orange signent un accord à 20,35 milliards d’euros",
     "domaine": "economie-entreprises",
     "score": 65.8,
     "medias": [
      "Challenges",
-     "Clubic",
      "FrenchWeb",
-     "Le Monde",
      "Le Monde Informatique",
      "Next",
      "ZDNet France"
@@ -1380,7 +1432,7 @@
      "sens": "on",
      "facteur": "avis du modèle",
      "force": 2,
-     "importance": 28
+     "importance": 20
     }
    },
    {
@@ -1414,15 +1466,15 @@
     "image": "https://img.lemde.fr/2026/12/08/250/0/3000/1500/644/322/60/0/d22459c_upload-1-8qjm98dufpqz-vote-ge-ne-ral-1.jpg",
     "image_source": "Le Monde",
     "titre_fr": "Le Monde invite ses lecteurs à voter pour leurs œuvres préférées de 2026",
-    "titre_court": "Le Monde invite à voter pour les œuvres préférées de 2026",
-    "en_clair": "Le journal Le Monde propose à ses lecteurs de voter pour leurs romans, films et jeux vidéo préférés parus en 2026, à l'occasion des bilans de fin d'année. Ce classement participatif permet de mettre en avant les œuvres qui ont marqué l'année.",
-    "matiere_modele": "culture-divertissement",
+    "domaine_revu": true,
     "theme": "Livres et théâtre",
     "theme_origine": "modele",
-    "domaine_revu": true,
     "importance": "normale",
     "une": false,
-    "coherence": "49fda3a7b648",
+    "en_clair": "Le Monde propose à ses lecteurs de voter pour leurs romans, films et jeux vidéo préférés parus en 2026. Ce classement participatif permet de partager ses coups de cœur de l'année.",
+    "titre_court": "Votez pour vos œuvres préférées de 2026",
+    "matiere_modele": "culture-divertissement",
+    "coherence": "a2aad5079269",
     "climat_ia": true,
     "climat": {
      "sens": "on",
@@ -1490,6 +1542,54 @@
     }
    },
    {
+    "id": "fran-ois-walthery-auteur-de-bande-dessinee-et-pere-de-natach",
+    "titre": "François Walthéry, auteur de bande dessinée et père de « Natacha », est mort",
+    "domaine": "culture-divertissement",
+    "score": 65.8,
+    "medias": [
+     "France Culture",
+     "Le Monde"
+    ],
+    "liens": [
+     {
+      "source": "Le Monde",
+      "url": "https://www.lemonde.fr/disparitions/article/2026/12/19/francois-walthery-auteur-de-bande-dessinee-et-pere-de-natacha-est-mort_6823441_3382.html",
+      "titre": "François Walthéry, auteur de bande dessinée et père de « Natacha », est mort"
+     }
+    ],
+    "extraits": [
+     "Surtout connu pour son personnage d’hôtesse de l’air, qui a été repris par de nombreux scénaristes, le dessinateur s’est éteint le samedi 19 décembre, à Liège, à l’âge de 80 ans.",
+     "Du XIIe siècle à aujourd'hui, le journaliste Christian Chavagneux et le dessinateur Enzo nous font parcourir dix siècles d'histoire économique. Rencontre."
+    ],
+    "contexte": "",
+    "recent": "2026-12-21T06:30:00+00:00",
+    "date": "2026-12-21",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait"
+    },
+    "note": 3,
+    "image": "https://img.lemde.fr/2026/09/30/0/0/4961/2480/644/322/60/0/89a1f5b_upload-1-rnmvf6xypbdq-grk8141767.jpg",
+    "image_source": "Le Monde",
+    "titre_fr": "François Walthéry, créateur de la BD « Natacha », est mort à 80 ans",
+    "domaine_revu": true,
+    "theme": "Livres et théâtre",
+    "theme_origine": "modele",
+    "importance": "normale",
+    "une": false,
+    "en_clair": "Le dessinateur François Walthéry, connu pour son personnage d'hôtesse de l'air Natacha, est décédé le 19 décembre à Liège à 80 ans.",
+    "titre_court": "François Walthéry, père de Natacha, est mort",
+    "matiere_modele": "culture-divertissement",
+    "coherence": "8e80f059dd19",
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "force": 2,
+     "importance": 8
+    }
+   },
+   {
     "id": "nothing-lasts-forever-the-conviction-of-sara-duterte-and-the",
     "titre": "Nothing Lasts Forever: The Conviction of Sara Duterte and the Future of Philippine Politics",
     "domaine": "international",
@@ -1518,12 +1618,14 @@
     "note": 3,
     "image": "https://images.thediplomat.com/v1/td-list-l-2/2026/12/thediplomat_2026-12-21-083009.jpg",
     "image_source": "The Diplomat",
+    "titre_fr": "La vice-présidente philippine Sara Duterte destituée",
+    "titre_court": "Sara Duterte destituée",
+    "en_clair": "La vice-présidente des Philippines, Sara Duterte, a été destituée après sa condamnation. Cette destitution ouvre la course à la présidentielle de 2028.",
+    "matiere_modele": "international",
+    "theme": "Asie",
+    "theme_origine": "modele",
     "importance": "normale",
     "une": false,
-    "titre_fr": "La vice-présidente philippine Sara Duterte destituée",
-    "en_clair": "La vice-présidente des Philippines, Sara Duterte, a été destituée après sa condamnation. Cette destitution ouvre la course à la présidentielle de 2028.",
-    "titre_court": "Sara Duterte destituée",
-    "matiere_modele": "international",
     "coherence": "96b519af75b0",
     "climat_ia": true,
     "climat": {
@@ -1531,10 +1633,7 @@
      "facteur": "avis du modèle",
      "force": 2,
      "importance": 8
-    },
-    "theme_v": 3,
-    "theme": "Asie",
-    "theme_origine": "modele"
+    }
    },
    {
     "id": "pierre-lemaitre-ecrit-aux-boomeurs-la-jeunesse-est-en-grande",
@@ -1612,18 +1711,17 @@
     "image": "https://img.lemde.fr/2026/12/19/325/0/3867/1933/644/322/60/0/2c2a9f7_ftp-1-h2kb6tem6fop-2026-12-19t144703z-2104830621-rc22bpa2u1w4-rtrmadp-3-france-protest.JPG",
     "image_source": "Le Monde",
     "titre_fr": "Ce qu'il faut retenir de l'actualité du week-end des 19 et 20 décembre",
-    "titre_court": "Récap de l'actualité du week-end",
-    "en_clair": "Un article propose un résumé des événements marquants du week-end des 19 et 20 décembre. Il permet aux lecteurs de rattraper les informations qu'ils auraient pu manquer.",
-    "matiere_modele": "politique-institutions",
-    "theme_origine": "modele",
     "theme": "",
+    "theme_origine": "modele",
     "theme_v": 3,
     "importance": "normale",
     "une": false,
-    "coherence": "cae83134d1c7",
+    "coherence": "43f4af0b3d5f",
+    "en_clair": "Vous n’avez pas suivi l’actualité ces derniers jours ? Voici ce qu’il s’est passé pendant ces dernières quarante-huit heures.",
+    "resume_source": true,
     "climat_ia": true,
     "climat": {
-     "sens": "on",
+     "sens": "off",
      "facteur": "avis du modèle",
      "force": 1,
      "importance": 8
@@ -1659,16 +1757,16 @@
     "note": 2,
     "image": "https://img.20mn.fr/03zcDnKdRDe90h6PcXQI1Sk/1200x768_illustration-photographique-signalisation-police-nationale-alli-images-dsc-7952-credit-mourad-allili-sipa-2606190928",
     "image_source": "20 Minutes",
-    "titre_fr": "Mort d'un homme en garde à vue en Seine-Saint-Denis : causes indéterminées",
-    "titre_court": "Mort en garde à vue en Seine-Saint-Denis",
-    "en_clair": "Un homme de 44 ans est mort fin octobre lors d'une garde à vue dans un commissariat de Seine-Saint-Denis. Les causes exactes de son décès ne sont pas encore établies par le parquet.",
-    "matiere_modele": "politique-institutions",
-    "theme_origine": "modele",
+    "titre_fr": "Seine-Saint-Denis : après la mort d'un homme dans un commissariat, les causes « pas encore déterminées »",
     "theme": "",
+    "theme_origine": "modele",
     "theme_v": 3,
     "importance": "normale",
     "une": false,
-    "coherence": "51e6860f1f53",
+    "en_clair": "Un homme de 44 ans est mort fin octobre en garde à vue dans un commissariat de Seine-Saint-Denis. Les causes exactes de son décès ne sont pas encore établies par le parquet.",
+    "titre_court": "Mort en garde à vue en Seine-Saint-Denis",
+    "matiere_modele": "politique-institutions",
+    "coherence": "772ee75c2e78",
     "climat_ia": true,
     "climat": {
      "sens": "off",
@@ -1676,58 +1774,6 @@
      "force": 2,
      "importance": 8
     }
-   },
-   {
-    "id": "la-multiplication-des-centres-de-donnees-en-france-fait-mont",
-    "titre": "La multiplication des centres de données en France fait monter la tension",
-    "domaine": "sciences-environnement",
-    "score": 65.5,
-    "medias": [
-     "BFM TV",
-     "France Culture",
-     "Sciences et Avenir"
-    ],
-    "liens": [
-     {
-      "source": "BFM TV",
-      "url": "https://www.bfmtv.com/tech/intelligence-artificielle/ca-nous-est-tombe-dessus-comme-ca-un-peu-partout-en-france-la-multiplication-des-centres-de-donnees-en-france-provoque-une-forte-tension-entre-craintes-environnementales-economiques-et-manque-de-transparence_AD-202612210274.html",
-      "titre": "\"Ça nous est tombé dessus comme ça\": un peu partout en France, la multiplication des centres de données en France provoque une forte tension, entre craintes environnementales, économiques et manque de transparence"
-     },
-     {
-      "source": "Sciences et Avenir",
-      "url": "https://www.sciencesetavenir.fr/high-tech/intelligence-artificielle-la-fronde-contre-les-data-centers-gagne-du-terrain-en-france_197045?xtor=RSS-12",
-      "titre": "La multiplication des centres de données en France fait monter la tension"
-     }
-    ],
-    "extraits": [
-     "Alors que l'Europe se met en ordre de marche pour ne pas rater le train de l'IA, la nécessité de construire des centres de données un peu partout pose de plus en plus de problèmes aux riverains, d'une part, mais aussi au",
-     "De Marseille à l'Alsace en passant par l'Île-de-France, les projets de centres de données se heurtent à une contestation croissante. Consommation d'eau et d'électricité, artificialisation des sols, manque de transparence"
-    ],
-    "contexte": "De Marseille à l'Alsace en passant par l'Île-de-France, les projets de centres de données se multiplient en France, suscitant une forte opposition locale.",
-    "recent": "2026-12-21T09:59:01+00:00",
-    "date": "2026-12-21",
-    "couverture": {
-     "etat": "non",
-     "raison": "stock"
-    },
-    "note": 3,
-    "image": "https://io-fsly-bfmtv.cdn.nextradiotv.com/Ls6iTk0-D0wYbm_u6HkOa1HPihE=/4x49:1428x850/800x0/images/La-France-devrait-voir-son-nombre-de-centres-de-donnees-exploser-dans-les-annees-a-venir-2405396.jpg",
-    "image_source": "BFM TV",
-    "importance": "normale",
-    "une": false,
-    "coherence": "ba00f21a89c0",
-    "en_clair": "De Marseille à l'Alsace en passant par l'Île-de-France, les projets de centres de données se heurtent à une contestation croissante.",
-    "resume_source": true,
-    "climat_ia": true,
-    "climat": {
-     "sens": "off",
-     "facteur": "avis du modèle",
-     "force": 2,
-     "importance": 12
-    },
-    "theme_v": 3,
-    "theme": "Énergie et nucléaire",
-    "theme_origine": "modele"
    },
    {
     "id": "intelligence-artificielle-ce-pari-fou-de-lire-dans-nos-pense",
@@ -1760,14 +1806,13 @@
     },
     "note": 3,
     "titre_fr": "Des chercheurs parviennent à lire des dialogues dans l'activité cérébrale",
-    "titre_court": "Des chercheurs lisent des dialogues dans le cerveau",
-    "en_clair": "Une équipe de neuroscientifiques a reconstitué des images, des sons et le sens de dialogues à partir de l'activité cérébrale de volontaires. Cette avancée interroge sur les futures capacités de l'intelligence artificielle à interpréter nos pensées.",
-    "matiere_modele": "sciences-environnement",
     "theme": "Intelligence artificielle",
     "theme_origine": "modele",
     "importance": "normale",
     "une": false,
-    "coherence": "3febbcd1c125",
+    "coherence": "c24b99e3e2d2",
+    "en_clair": "Plusieurs publications sur les réseaux sociaux utilisent une fonctionnalité du nouveau modèle de ChatGPT, GPT 6.3, pour tenter de comprendre ce qui se dit dans des vidéos célèbres.",
+    "resume_source": true,
     "climat_ia": true,
     "climat": {
      "sens": "off",
@@ -1808,16 +1853,16 @@
      "raison": "fait"
     },
     "note": 1,
-    "titre_fr": "Dix romans d'anticipation à offrir pour Noël, selon Usbek & Rica",
-    "titre_court": "Dix romans d'anticipation à offrir pour Noël",
-    "en_clair": "Le magazine Usbek & Rica propose une sélection de dix romans explorant le futur, à mettre au pied du sapin. Cette liste offre des idées de cadeaux pour les amateurs de science-fiction et de récits prospectifs.",
-    "matiere_modele": "culture-divertissement",
+    "titre_fr": "Usbek & Rica sélectionne dix romans sur le futur à offrir à Noël",
+    "domaine_revu": true,
     "theme": "Livres et théâtre",
     "theme_origine": "modele",
-    "domaine_revu": true,
     "importance": "normale",
     "une": false,
-    "coherence": "98921ceabd07",
+    "en_clair": "La rédaction d'Usbek & Rica propose une sélection de dix romans à mettre au pied du sapin pour Noël.",
+    "titre_court": "Dix romans futuristes pour Noël",
+    "matiere_modele": "culture-divertissement",
+    "coherence": "47c3afe90f96",
     "climat_ia": true,
     "climat": {
      "sens": "on",
@@ -1827,59 +1872,6 @@
     },
     "image": "https://usbeketrica.com/uploads/media/1200x628/06/135156-toproman2026-00.jpg?v=1-0",
     "image_source": "Usbek & Rica"
-   },
-   {
-    "id": "projet-de-loi-de-cohesion-republicaine-par-la-lutte-contre-l",
-    "titre": "Projet de loi de cohésion républicaine par la lutte contre le racisme et l'antisémitisme",
-    "domaine": "politique-institutions",
-    "score": 65.2,
-    "medias": [
-     "France 24",
-     "France Info",
-     "Reporterre",
-     "Vie-publique"
-    ],
-    "liens": [
-     {
-      "source": "France Info",
-      "url": "https://www.franceinfo.fr/politique/gouvernement-de-sebastien-lecornu/interdiction-des-reseaux-sociaux-aux-moins-de-15-ans-lutte-contre-le-racisme-et-l-antisemitisme-quels-textes-reste-t-il-a-examiner-avant-la-presidentielle_8336586.html#xtor=RSS-3-[lestitres]",
-      "titre": "Interdiction des réseaux sociaux aux moins de 15 ans, lutte contre le racisme et l'antisémitisme… Quels textes reste-t-il à examiner avant la présidentielle ?"
-     },
-     {
-      "source": "France Info",
-      "url": "https://www.franceinfo.fr/politique/gouvernement-de-sebastien-lecornu/interdiction-des-reseaux-sociaux-aux-moins-de-15-ans-lutte-contre-le-racisme-et-l-antisemitisme-quels-textes-reste-t-il-a-examiner-avant-la-presidentielle_8336586.html#xtor=RSS-3-%5Bpolitique%5D",
-      "titre": "Interdiction des réseaux sociaux aux moins de 15 ans, lutte contre le racisme et l'antisémitisme… Quels textes reste-t-il à examiner avant la présidentielle ?"
-     }
-    ],
-    "extraits": [
-     "Le gouvernement de Sébastien Lecornu a inscrit plusieurs projets de loi à l'agenda de l'Assemblée nationale après avoir réussi à faire adopter le budget sans être censuré. Le calendrier est cependant restreint avec la pr",
-     "À l'approche de Noël, le Parlement européen se soucie que vous fassiez vos achats sereinement, sans vous faire arnaquer. Si vous avez l'habitude de faire une partie de vos courses en ligne, comme 345 millions d'Européens"
-    ],
-    "contexte": "Le gouvernement de Sébastien Lecornu a inscrit le projet de loi de cohésion républicaine, qui renforce la réponse pénale aux actes racistes et antisémites et lutte contre les propos haineux en ligne, à l'agenda de l'Assemblée nationale.",
-    "recent": "2026-12-21T07:34:06+00:00",
-    "date": "2026-12-21",
-    "couverture": {
-     "etat": "non",
-     "raison": "stock"
-    },
-    "note": 3,
-    "image": "https://www.franceinfo.fr/pictures/7hccB6wLxZhVZhdIR-sH2nfj1EY/0x37:6947x3945/432x243/filters:format(jpg)/2026/12/19/6b26a2d188b53137407470.jpg",
-    "image_source": "France Info",
-    "importance": "normale",
-    "une": false,
-    "coherence": "4aac15a16b2d",
-    "en_clair": "Le gouvernement de Sébastien Lecornu a inscrit plusieurs projets de loi à l'agenda de l'Assemblée nationale après avoir réussi à faire adopter le budget sans être censuré.",
-    "resume_source": true,
-    "climat_ia": true,
-    "climat": {
-     "sens": "on",
-     "facteur": "avis du modèle",
-     "force": 2,
-     "importance": 16
-    },
-    "theme_v": 3,
-    "theme": "",
-    "theme_origine": "modele"
    },
    {
     "id": "serbie-l-ancien-premier-ministre-milos-vucevic-arrete-pour-d",
@@ -1924,6 +1916,9 @@
     "note": 2,
     "image": "https://www.lalibre.be/resizer/v2/IEJHB72FNZBVJNEHTB2PNA24KA.jpg?auth=bd7e47ef057ce0c1e004dae71346d9cf3c51c927a9b816c5ba4a207b1d8f7bbf&smart=true&width=1200&height=800",
     "image_source": "La Libre (Belgique)",
+    "theme": "",
+    "theme_origine": "modele",
+    "theme_v": 3,
     "importance": "normale",
     "une": false,
     "coherence": "d9ad18c370ef",
@@ -1935,19 +1930,15 @@
      "facteur": "avis du modèle",
      "force": 2,
      "importance": 16
-    },
-    "theme_v": 3,
-    "theme": "",
-    "theme_origine": "modele"
+    }
    },
    {
-    "id": "territoires-palestiniens-jean-noel-barrot-entre-brievement-a",
-    "titre": "Territoires palestiniens: Jean-Noël Barrot entre brièvement à Gaza, une première depuis le début de la guerre",
+    "id": "jean-noel-barrot-entre-brievement-dans-gaza-une-premiere-pou",
+    "titre": "Jean-Noël Barrot entre brièvement dans Gaza, une première pour un ministre des Affaires étrangères depuis le début de la guerre",
     "domaine": "international",
     "score": 63.5,
     "medias": [
      "20 Minutes",
-     "BFM TV",
      "France 24",
      "France Info",
      "La Libre",
@@ -1972,28 +1963,22 @@
      "Le chef de la diplomatie française a qualifié d’« insupportable » la poursuite des bombardements israéliens dans l’enclave palestinienne et dénoncé la persistance « des entraves à l’aide humanitaire ». Son homologue isra",
      "Le chef de la diplomatie française a qualifié d’« insupportable » la poursuite des bombardements israéliens dans l’enclave palestinienne, dénonçant la persistance « des entraves à l’aide humanitaire »."
     ],
-    "contexte": "Le 21 décembre 2026, le ministre français des Affaires étrangères Jean-Noël Barrot est entré symboliquement dans la bande de Gaza, une première pour un chef de la diplomatie française depuis le début de la guerre.",
+    "contexte": "",
     "recent": "2026-12-21T11:56:55+01:00",
     "date": "2026-12-21",
     "couverture": {
      "etat": "non",
      "raison": "stock"
     },
-    "note": 4,
+    "note": 3,
     "image": "https://img.lemde.fr/2026/12/21/480/0/5760/2880/644/322/60/0/b19ea8b_upload-1-vaefghykh6n4-lgeai-kerem-shalom-6.jpg",
     "image_source": "Le Monde",
-    "importance": "haute",
+    "importance": "normale",
     "une": false,
-    "coherence": "81a84ea0103a",
+    "coherence": "aeae41ec8aad",
+    "doublon_de": "territoires-palestiniens-jean-noel-barrot-entre-brievement-a",
     "en_clair": "Le chef de la diplomatie française a qualifié d’« insupportable » la poursuite des bombardements israéliens dans l’enclave palestinienne et dénoncé la persistance « des entraves à l’aide humanitaire ».",
     "resume_source": true,
-    "climat_ia": true,
-    "climat": {
-     "sens": "off",
-     "facteur": "avis du modèle",
-     "force": 2,
-     "importance": 36
-    },
     "theme_v": 3,
     "theme": "Proche-Orient",
     "theme_origine": "modele"
@@ -2091,14 +2076,14 @@
     "image": "https://img.lemde.fr/2026/12/11/710/0/8530/4265/644/322/60/0/1f73e80_ftp-1-80m1fm9uyyyk-9add4aa4ebcc4295afaa48eb53358277-1-4f98b61811724b8eb3878163f865da27.jpg",
     "image_source": "Le Monde",
     "titre_fr": "Soudan : des dizaines de morts, dont des enfants, dans une frappe de drone sur un camp",
-    "theme": "",
+    "titre_court": "Frappe de drone tue des enfants au Soudan",
+    "en_clair": "Des dizaines de personnes, dont des enfants qui jouaient au football, ont été tuées par des frappes de drones dans un camp de déplacés au Darfour, au Soudan. Cette attaque illustre l'usage croissant des drones dans le conflit, qui expose davantage les civils.",
+    "matiere_modele": "international",
     "theme_origine": "modele",
+    "theme": "",
     "theme_v": 3,
     "importance": "haute",
     "une": false,
-    "en_clair": "Des dizaines de personnes, dont des enfants qui jouaient au football, ont été tuées par des frappes de drones dans un camp de déplacés au Darfour, au Soudan. Cette attaque illustre l'usage croissant des drones dans le conflit, qui expose davantage les civils.",
-    "titre_court": "Frappe de drone tue des enfants au Soudan",
-    "matiere_modele": "international",
     "coherence": "2a3bdf6be18b",
     "climat_ia": true,
     "climat": {
@@ -2233,14 +2218,11 @@
     "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/0d87/live/ababbb40-fcfd-11f1-bfa4-a3e75a566854.jpg",
     "image_source": "BBC World",
     "titre_fr": "Le Burundi rejette les accusations de rebelles sur des attaques de drones en RDC",
-    "titre_court": "Le Burundi nie des attaques de drones en RDC",
-    "en_clair": "Le Burundi a rejeté les accusations de rebelles concernant des attaques de drones dans l'est de la République démocratique du Congo. Un porte-parole de l'armée a accusé les rebelles de proférer des menaces contre le Burundi.",
-    "matiere_modele": "international",
     "theme": "Épidémie Ebola en RDC",
     "theme_origine": "modele",
     "importance": "normale",
     "une": false,
-    "coherence": "22e5a6a3488d",
+    "coherence": "c2fee124df84",
     "climat_ia": true,
     "climat": {
      "sens": "off",
@@ -2248,60 +2230,6 @@
      "force": 2,
      "importance": 8
     }
-   },
-   {
-    "id": "presidentielle-2027-d-edouard-philippe-a-david-lisnard-l-err",
-    "titre": "Présidentielle 2027 : d’Edouard Philippe à David Lisnard, l’errance des patrons en quête de leur champion",
-    "domaine": "politique-institutions",
-    "score": 61.3,
-    "medias": [
-     "Le Monde",
-     "Project Syndicate"
-    ],
-    "liens": [
-     {
-      "source": "Le Monde",
-      "url": "https://www.lemonde.fr/politique/article/2026/12/20/presidentielle-2027-face-a-la-percee-de-david-lisnard-edouard-philippe-continue-de-faire-le-pari-du-serieux_6823729_823448.html",
-      "titre": "Présidentielle 2027 : bousculé par la percée de David Lisnard, Edouard Philippe continue de faire le pari du sérieux"
-     },
-     {
-      "source": "Le Monde",
-      "url": "https://www.lemonde.fr/economie/article/2026/12/20/presidentielle-2027-d-edouard-philippe-a-david-lisnard-l-errance-des-patrons-en-quete-de-leur-champion_6823681_3234.html",
-      "titre": "Présidentielle 2027 : d’Edouard Philippe à David Lisnard, l’errance des patrons en quête de leur champion"
-     }
-    ],
-    "extraits": [
-     "Malgré des sondages déclinants, le candidat Horizons n’entend pas dévier de son calendrier et prévoit d’accélérer sa campagne en janvier. Il espère encore que les électeurs modérés reviennent à une forme de raison, pour",
-     "Le CAC 40 cherche depuis un an une option libérale susceptible d’éviter le duel entre Marine Le Pen et Jean-Luc Mélenchon au second tour de la présidentielle. Edouard Philippe a déçu. Jordan Bardella a été testé. C’est d"
-    ],
-    "contexte": "Selon Le Monde du 21 décembre 2026, les patrons du CAC 40 cherchent depuis un an une option libérale pour éviter un duel entre Marine Le Pen et Jean-Luc Mélenchon au second tour de la présidentielle 2027.",
-    "recent": "2026-12-21T05:00:17+00:00",
-    "date": "2026-12-21",
-    "couverture": {
-     "etat": "non",
-     "raison": "fait",
-     "ref_ecartee": "Présidentielle 2027 : Tondelier met la pression sur Mélenchon pour l'antisémitisme"
-    },
-    "note": 4,
-    "image": "https://img.lemde.fr/2026/12/20/500/0/6000/3000/644/322/60/0/55e0542_upload-1-weuhh3qcs4y3-sipa-01331607000025.jpg",
-    "image_source": "Le Monde",
-    "importance": "haute",
-    "une": false,
-    "titre_fr": "Présidentielle 2027 : Edouard Philippe maintient son calendrier malgré des sondages en baisse",
-    "en_clair": "Edouard Philippe, candidat à la présidentielle de 2027, continue de faire le pari du sérieux et prévoit d’accélérer sa campagne en janvier, malgré des sondages déclinants.",
-    "titre_court": "Edouard Philippe maintient son calendrier de campagne",
-    "matiere_modele": "politique-institutions",
-    "coherence": "33ad2916eb72",
-    "climat_ia": true,
-    "climat": {
-     "sens": "off",
-     "facteur": "avis du modèle",
-     "force": 2,
-     "importance": 8
-    },
-    "theme_v": 3,
-    "theme": "Présidentielle 2027",
-    "theme_origine": "modele"
    },
    {
     "id": "eu-floats-access-to-japan-south-korea-for-car-parts-if-align",
@@ -2334,14 +2262,13 @@
     "image": "https://www.japantimes.co.jp/japantimes/uploads/images/2026/12/21/thumbs/400x400/580229.jpg",
     "image_source": "Japan Times",
     "titre_fr": "L'UE envisage un accès aux pièces automobiles du Japon et de la Corée du Sud s'ils s'alignent sur la Chine",
-    "titre_court": "L'UE veut des pièces auto du Japon et de Corée",
-    "en_clair": "L'Union européenne envisage de donner accès aux pièces automobiles du Japon et de la Corée du Sud si ces pays s'alignent sur la Chine. Les marques chinoises gagnent rapidement des parts de marché dans l'UE.",
-    "matiere_modele": "economie-entreprises",
     "theme": "Asie",
     "theme_origine": "modele",
     "importance": "normale",
     "une": false,
-    "coherence": "f9f3f28c43d2",
+    "coherence": "44050044ac24",
+    "en_clair": "L'UE a proposé au Japon et à la Corée du Sud un accès facilité à son marché de pièces automobiles, à condition qu'ils s'alignent sur sa politique vis-à-vis de la Chine. Les marques chinoises gagnent rapidement des parts de marché dans l'UE.",
+    "resume_source": true,
     "climat_ia": true,
     "climat": {
      "sens": "off",
@@ -2475,24 +2402,967 @@
     },
     "note": 1,
     "titre_fr": "OpenAI publie des ressources pour les défenseurs des droits humains à l'occasion de la Journée des droits de l'homme",
-    "titre_court": "OpenAI aide les défenseurs des droits humains",
-    "en_clair": "OpenAI a partagé des ressources destinées aux défenseurs des droits humains pour sécuriser leurs comptes et gérer leurs données. Cette initiative vise à protéger ces militants qui utilisent l'intelligence artificielle dans leur travail.",
-    "matiere_modele": "tech-numerique",
-    "theme_origine": "modele",
     "theme": "",
+    "theme_origine": "modele",
     "theme_v": 3,
     "importance": "normale",
     "une": false,
-    "coherence": "79e301d5e1a3",
+    "coherence": "5157be1937a8",
+    "climat_ia": true,
+    "climat": {
+     "sens": "on",
+     "facteur": "avis du modèle",
+     "force": 2,
+     "importance": 8
+    },
+    "image": "https://images.ctfassets.net/kftzwdyauwt9/Xdmtv5tdXIocz3bPm5yfj/5edcd08c885e9947fdc6349dfeedd7a9/honoring-human-rights-defenders-social.png?w=1600&h=900&fit=fill",
+    "image_source": "OpenAI News"
+   },
+   {
+    "id": "ukraine-au-moins-quatre-morts-dans-des-frappes-russes-a-zapo",
+    "titre": "Ukraine : au moins quatre morts dans des frappes russes à Zaporijjia",
+    "domaine": "international",
+    "score": 60.5,
+    "medias": [
+     "Arrêt sur images",
+     "France 24",
+     "Libération"
+    ],
+    "liens": [
+     {
+      "source": "Libération",
+      "url": "https://www.liberation.fr/international/europe/quatre-morts-a-zaporijia-bombardement-du-pont-de-crimee-frappe-contre-lalliance-francaise-lactu-de-la-guerre-en-ukraine-ce-dimanche-20-decembre-20261220_4LBXHJHGJ5FFNFPXVHNDWCRNQI/",
+      "titre": "Quatre morts à Zaporijia, bombardement du pont de Crimée, frappe contre l’Alliance française… L’actu de la guerre en Ukraine ce dimanche 20 décembre"
+     },
+     {
+      "source": "France 24",
+      "url": "https://www.france24.com/fr/europe/20261220-le-pont-de-crimee-de-nouveau-cible-par-une-attaque-ukrainienne-selon-moscou-guerre-ukraine-russie",
+      "titre": "Ukraine : au moins quatre morts dans des frappes russes à Zaporijjia"
+     }
+    ],
+    "extraits": [
+     "L’essentiel des informations du jour sur la guerre entre l’Ukraine et la Russie.",
+     "Des bombardements russes ont fait au moins quatre morts et 65 blessés à Zaporijjia, dans le sud-est de l'Ukraine, au cours des dernières 24 heures, a annoncé dimanche le président Volodymyr Zelensky. De l'autre côté de l"
+    ],
+    "contexte": "",
+    "recent": "2026-12-20T11:07:18+00:00",
+    "date": "2026-12-20",
+    "couverture": {
+     "etat": "non",
+     "raison": "stock"
+    },
+    "note": 2,
+    "image": "https://s.france24.com/media/display/dba82138-fc55-11f1-b0c7-dda51d11c6f2/w:1024/p:16x9/2026-12-19T085710Z-374581822-RC2MAPA9ZFQU-RTRMADP-3-UKRAINE-CRISIS-ATTACK-ZAPORIZHZHIA.jpg",
+    "image_source": "France 24",
+    "titre_fr": "Ukraine : au moins quatre morts dans des frappes russes à Zaporijjia",
+    "titre_court": "Au moins quatre morts dans des frappes russes à Zaporijjia",
+    "en_clair": "Des bombardements russes ont fait au moins quatre morts et 65 blessés à Zaporijjia, dans le sud-est de l'Ukraine, selon le président Zelensky. Ces frappes s'inscrivent dans la poursuite des combats entre les deux pays.",
+    "matiere_modele": "international",
+    "theme": "Ukraine et Russie",
+    "theme_origine": "modele",
+    "doublon_de": "guerre-en-ukraine-un-batiment-de-l-alliance-fran-aise-endomm",
+    "importance": "normale",
+    "une": false,
+    "coherence": "491b04ef5a8c"
+   },
+   {
+    "id": "budget-le-haut-conseil-juge-credible-la-cible-des-5-en-2027-",
+    "titre": "Budget : le Haut Conseil juge crédible la cible des 5 % en 2027... au prix d'une fiscalité alourdie",
+    "domaine": "economie-entreprises",
+    "score": 59.5,
+    "medias": [
+     "La Tribune",
+     "Libération",
+     "Vie-publique"
+    ],
+    "liens": [
+     {
+      "source": "Libération",
+      "url": "https://www.liberation.fr/economie/credibilite-du-budget-2027-le-haut-conseil-des-finances-publiques-distribue-un-bon-point-et-des-reserves-20261218_6XPFGPF2GVBPNLQGDZYFOKBDPE/",
+      "titre": "Crédibilité du budget 2027 : le Haut Conseil des finances publiques distribue un bon point et des réserves"
+     },
+     {
+      "source": "La Tribune",
+      "url": "https://www.latribune.fr/article/economie/51882197996278/budget-le-haut-conseil-juge-credible-la-cible-des-5-en-2027-au-prix-dune-fiscalite-alourdie",
+      "titre": "Budget : le Haut Conseil juge crédible la cible des 5 % en 2027... au prix d'une fiscalité alourdie"
+     }
+    ],
+    "extraits": [
+     "Chargée d’examiner le nouveau scénario macroéconomique du gouvernement, l’institution rattachée à la Cour des comptes l’a jugé «réaliste», ce vendredi 18 décembre. Tout en restant prudente sur l’objectif de 5 % de défici",
+     "La France pourrait bien atteindre le seuil de 5 % de déficit l'année prochaine, selon l'avis rendu par le Haut conseil des finances publiques ce vendredi. Mais des risques de dérapages entourent cette prévision qui reste"
+    ],
+    "contexte": "Le Haut Conseil des finances publiques a rendu un avis le 18 décembre 2026, jugeant « réaliste » le scénario macroéconomique du gouvernement pour 2027.",
+    "recent": "2026-12-18T18:05:26+00:00",
+    "date": "2026-12-18",
+    "couverture": {
+     "etat": "file",
+     "date": null,
+     "titre": "Le budget 2027 français : le déficit à 5 % est-il crédible malgré les réserves du Haut Conseil ?"
+    },
+    "note": 4,
+    "image": "https://pictures.latribune.fr/media/melody/2026/12/18/la-presidente-de-la-cour-des-comptes-amelie-de-montchalin-qui-pilote-egalement-le-haut-conseil-pour-1797617126_64b12b9a652b648b12b9a652b1cb12v_.jpg",
+    "image_source": "La Tribune",
+    "titre_fr": "Le Haut Conseil juge crédible la cible de 5 % de déficit en 2027 au prix d'une fiscalité alourdie",
+    "titre_court": "Le Haut Conseil valide la cible de 5 % de déficit",
+    "en_clair": "Le Haut Conseil des finances publiques a jugé réaliste l'objectif de 5 % de déficit pour 2027, mais au prix d'une fiscalité alourdie. Des risques de dérapages entourent cette prévision.",
+    "matiere_modele": "economie-entreprises",
+    "theme": "Budget de la France",
+    "theme_origine": "modele",
+    "doublon_de": "credibilite-du-budget-2027-le-haut-conseil-des-finances-publ",
+    "importance": "haute",
+    "une": false,
+    "coherence": "cc30abbdc0d0"
+   },
+   {
+    "id": "israel-gadi-eisenkot-condamne-les-manifestations-antigouvern",
+    "titre": "Israël : Gadi Eisenkot condamne les manifestations antigouvernementales marquées par des violences",
+    "domaine": "international",
+    "score": 59.3,
+    "medias": [
+     "Euronews",
+     "New York Times",
+     "The Globe and Mail",
+     "The Guardian",
+     "Washington Post"
+    ],
+    "liens": [
+     {
+      "source": "Euronews",
+      "url": "https://www.euronews.com/2026/12/21/israels-newly-appointed-prime-minister-eisenkot-condemns-anti-government-demonstrations-th",
+      "titre": "Israel's newly-appointed Prime Minister Eisenkot condemns anti-government demonstrations that turned violent"
+     },
+     {
+      "source": "Euronews",
+      "url": "https://www.euronews.com/2026/12/20/at-least-29-police-officers-injured-as-israeli-anti-government-protests-turn-violent",
+      "titre": "At least 29 police officers injured as Israeli anti-government protests turn violent"
+     },
+     {
+      "source": "The Guardian",
+      "url": "https://www.theguardian.com/world/2026/dec/20/gadi-eisenkot-condemns-violence-rightwing-protests-israel-police-injured",
+      "titre": "Israeli PM Eisenkot condemns violence at rightwing protests as 43 police injured"
+     }
+    ],
+    "extraits": [
+     "Eisenkot, who ousted Netanyahu – Israel’s longest serving premier – indirectly accused his predecessor of inciting violence and chaos to achieve political gains, while other ministers in his cabinet openly slammed Netany",
+     "Former prime minister Benjamin Netanyahu had earlier told his supporters he would fight against Gadi Eisenkot's new government \"in the streets and everywhere.\"",
+     "Prime minister urges opposition to ‘act responsibly’ after Netanyahu said he would fight against government ‘in the streets and everywhere’ The Israeli prime minister, Gadi Eisenkot, has condemned violence during mass ri"
+    ],
+    "contexte": "Le 21 décembre 2026, le nouveau Premier ministre israélien Gadi Eisenkot a condamné les manifestations antigouvernementales de droite, qui ont tourné à la violence. Au moins 43 policiers ont été blessés et 45 personnes arrêtées.",
+    "recent": "2026-12-21T06:33:16+01:00",
+    "date": "2026-12-21",
+    "couverture": {
+     "etat": "file",
+     "date": null,
+     "titre": "Israël : les manifestations rivales peuvent-elles déstabiliser le nouveau gouvernement Eisenkot ?"
+    },
+    "note": 4,
+    "image": "https://i.guim.co.uk/img/media/162e6620601acd2ad087a90f27b31c03c147c733/254_0_2368_1894/master/2368.jpg?width=140&quality=85&auto=format&fit=max&s=76d9b2c1b47e1fdcd7657011717a91b6",
+    "image_source": "The Guardian",
+    "titre_fr": "Israël : le Premier ministre Gadi Eisenkot condamne les violences lors de manifestations antigouvernementales",
+    "titre_court": "Eisenkot condamne les violences des manifestations",
+    "en_clair": "Le Premier ministre israélien Gadi Eisenkot a condamné les violences lors de manifestations antigouvernementales. Il a appelé l'opposition à agir de manière responsable après que son prédécesseur a promis de lutter contre le gouvernement dans la rue.",
+    "matiere_modele": "international",
+    "theme": "Proche-Orient",
+    "theme_origine": "modele",
+    "doublon_de": "israel-s-new-pm-vows-no-surrender-after-violent-anti-governm",
+    "importance": "haute",
+    "une": false,
+    "coherence": "26703d361c7b"
+   },
+   {
+    "id": "debat-le-bundesrat-veut-engager-une-procedure-d-interdiction",
+    "titre": "Débat: Le Bundesrat veut engager une procédure d'interdiction de l'AfD",
+    "domaine": "international",
+    "score": 59.2,
+    "medias": [
+     "Eurotopics"
+    ],
+    "liens": [
+     {
+      "source": "Eurotopics (revue de presse européenne)",
+      "url": "https://www.eurotopics.net/fr/369049/le-bundesrat-veut-engager-une-procedure-d-interdiction-de-l-afd?pk_campaign=rss-fr&pk_kwd=2026-12-21",
+      "titre": "Débat: Le Bundesrat veut engager une procédure d'interdiction de l'AfD"
+     },
+     {
+      "source": "Eurotopics (revue de presse européenne)",
+      "url": "https://www.eurotopics.net/fr/369049/le-bundesrat-veut-engager-une-procedure-d-interdiction-de-l-afd?zitat=369011&pk_campaign=rss-fr&pk_kwd=2026-12-21#zitat369011",
+      "titre": "Mieux vaut mener des politiques crédibles | Frankfurter Allgemeine Zeitung - Allemagne"
+     },
+     {
+      "source": "Eurotopics (revue de presse européenne)",
+      "url": "https://www.eurotopics.net/fr/369049/le-bundesrat-veut-engager-une-procedure-d-interdiction-de-l-afd?zitat=369013&pk_campaign=rss-fr&pk_kwd=2026-12-21#zitat369013",
+      "titre": "Une procédure qui souffle dans les voiles du parti | Deutschlandfunk - Allemagne"
+     }
+    ],
+    "extraits": [
+     "Le Bundesrat a approuvé vendredi une requête initiée par dix Länder visant à mettre en place une commission réunissant l'État fédéral et les Länder, chargée d'examiner la possibilité d'engager une procédure d'interdictio"
+    ],
+    "contexte": "",
+    "recent": "2026-12-21T12:21:35+01:00",
+    "date": "2026-12-21",
+    "couverture": {
+     "etat": "non",
+     "raison": "stock"
+    },
+    "note": 3,
+    "importance": "normale",
+    "une": false,
+    "coherence": "1cec29df0465",
+    "doublon_de": "german-states-approve-step-toward-possible-ban-of-far-right-",
+    "theme_v": 3,
+    "theme": "Extrême droite en Europe",
+    "theme_origine": "modele",
+    "image": "https://www.eurotopics.net/cache/images/9/369059-5x3-facebook.jpg?9D7EC-1797852514",
+    "image_source": "Eurotopics (revue de presse européenne)"
+   },
+   {
+    "id": "mieux-vaut-mener-des-politiques-credibles-frankfurter-allgem",
+    "titre": "Mieux vaut mener des politiques crédibles | Frankfurter Allgemeine Zeitung - Allemagne",
+    "domaine": "politique-institutions",
+    "score": 59.2,
+    "medias": [
+     "Eurotopics"
+    ],
+    "liens": [
+     {
+      "source": "Eurotopics (revue de presse européenne)",
+      "url": "https://www.eurotopics.net/fr/369049/le-bundesrat-veut-engager-une-procedure-d-interdiction-de-l-afd?zitat=369011&pk_campaign=rss-fr&pk_kwd=2026-12-21#zitat369011",
+      "titre": "Mieux vaut mener des politiques crédibles | Frankfurter Allgemeine Zeitung - Allemagne"
+     }
+    ],
+    "extraits": [],
+    "contexte": "",
+    "recent": "2026-12-21T12:21:35+01:00",
+    "date": "2026-12-21",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait"
+    },
+    "note": 1,
+    "importance": "normale",
+    "une": false,
+    "coherence": "32c089615691",
+    "doublon_de": "debat-le-bundesrat-veut-engager-une-procedure-d-interdiction",
+    "theme_v": 3,
+    "theme": "Extrême droite en Europe",
+    "theme_origine": "modele",
+    "image": "https://www.eurotopics.net/cache/images/9/369059-5x3-facebook.jpg?9D7EC-1797852592",
+    "image_source": "Eurotopics (revue de presse européenne)"
+   },
+   {
+    "id": "une-procedure-qui-souffle-dans-les-voiles-du-parti-deutschla",
+    "titre": "Une procédure qui souffle dans les voiles du parti | Deutschlandfunk - Allemagne",
+    "domaine": "politique-institutions",
+    "score": 59.2,
+    "medias": [
+     "Eurotopics"
+    ],
+    "liens": [
+     {
+      "source": "Eurotopics (revue de presse européenne)",
+      "url": "https://www.eurotopics.net/fr/369049/le-bundesrat-veut-engager-une-procedure-d-interdiction-de-l-afd?zitat=369013&pk_campaign=rss-fr&pk_kwd=2026-12-21#zitat369013",
+      "titre": "Une procédure qui souffle dans les voiles du parti | Deutschlandfunk - Allemagne"
+     }
+    ],
+    "extraits": [],
+    "contexte": "",
+    "recent": "2026-12-21T12:21:35+01:00",
+    "date": "2026-12-21",
+    "couverture": {
+     "etat": "non",
+     "raison": "stock"
+    },
+    "note": 2,
+    "importance": "normale",
+    "une": false,
+    "coherence": "14584ee91fc0",
+    "doublon_de": "debat-le-bundesrat-veut-engager-une-procedure-d-interdiction",
+    "theme_v": 3,
+    "theme": "Extrême droite en Europe",
+    "theme_origine": "modele",
+    "image": "https://www.eurotopics.net/cache/images/9/369059-5x3-facebook.jpg?9D7EC-1797852593",
+    "image_source": "Eurotopics (revue de presse européenne)"
+   },
+   {
+    "id": "un-danger-pour-l-europe-die-zeit-allemagne",
+    "titre": "Un danger pour l'Europe | Die Zeit - Allemagne",
+    "domaine": "international",
+    "score": 59.2,
+    "medias": [
+     "Eurotopics"
+    ],
+    "liens": [
+     {
+      "source": "Eurotopics (revue de presse européenne)",
+      "url": "https://www.eurotopics.net/fr/369049/le-bundesrat-veut-engager-une-procedure-d-interdiction-de-l-afd?zitat=369014&pk_campaign=rss-fr&pk_kwd=2026-12-21#zitat369014",
+      "titre": "Un danger pour l'Europe | Die Zeit - Allemagne"
+     }
+    ],
+    "extraits": [],
+    "contexte": "",
+    "recent": "2026-12-21T12:21:35+01:00",
+    "date": "2026-12-21",
+    "couverture": {
+     "etat": "non",
+     "raison": "stock"
+    },
+    "note": 2,
+    "importance": "normale",
+    "une": false,
+    "coherence": "3cb2d9c2d8e8",
+    "doublon_de": "debat-le-bundesrat-veut-engager-une-procedure-d-interdiction",
+    "theme_v": 3,
+    "theme": "Extrême droite en Europe",
+    "theme_origine": "modele",
+    "image": "https://www.eurotopics.net/cache/images/9/369059-5x3-facebook.jpg?9D7EC-1797852535",
+    "image_source": "Eurotopics (revue de presse européenne)"
+   },
+   {
+    "id": "la-liberte-de-la-presse-en-peril-jyllands-posten-danemark",
+    "titre": "La liberté de la presse en péril | Jyllands-Posten - Danemark",
+    "domaine": "politique-institutions",
+    "score": 59.2,
+    "medias": [
+     "Eurotopics"
+    ],
+    "liens": [
+     {
+      "source": "Eurotopics (revue de presse européenne)",
+      "url": "https://www.eurotopics.net/fr/369049/le-bundesrat-veut-engager-une-procedure-d-interdiction-de-l-afd?zitat=369028&pk_campaign=rss-fr&pk_kwd=2026-12-21#zitat369028",
+      "titre": "La liberté de la presse en péril | Jyllands-Posten - Danemark"
+     }
+    ],
+    "extraits": [],
+    "contexte": "",
+    "recent": "2026-12-21T12:21:35+01:00",
+    "date": "2026-12-21",
+    "couverture": {
+     "etat": "non",
+     "raison": "stock"
+    },
+    "note": 2,
+    "importance": "normale",
+    "une": false,
+    "coherence": "dd24d8a23f1b",
+    "doublon_de": "debat-le-bundesrat-veut-engager-une-procedure-d-interdiction",
+    "theme_v": 3,
+    "theme": "Extrême droite en Europe",
+    "theme_origine": "modele",
+    "image": "https://www.eurotopics.net/cache/images/9/369059-5x3-facebook.jpg?9D7EC-1797852594",
+    "image_source": "Eurotopics (revue de presse européenne)"
+   },
+   {
+    "id": "discordances-au-sein-de-la-cdu-reflex-republique-tcheque",
+    "titre": "Discordances au sein de la CDU | Reflex - République tchèque",
+    "domaine": "politique-institutions",
+    "score": 59.2,
+    "medias": [
+     "Eurotopics"
+    ],
+    "liens": [
+     {
+      "source": "Eurotopics (revue de presse européenne)",
+      "url": "https://www.eurotopics.net/fr/369049/le-bundesrat-veut-engager-une-procedure-d-interdiction-de-l-afd?zitat=369030&pk_campaign=rss-fr&pk_kwd=2026-12-21#zitat369030",
+      "titre": "Discordances au sein de la CDU | Reflex - République tchèque"
+     }
+    ],
+    "extraits": [],
+    "contexte": "",
+    "recent": "2026-12-21T12:21:35+01:00",
+    "date": "2026-12-21",
+    "couverture": {
+     "etat": "non",
+     "raison": "stock"
+    },
+    "note": 2,
+    "importance": "normale",
+    "une": false,
+    "titre_fr": "Discordances au sein de la CDU",
+    "en_clair": "Un commentateur tchèque relève des désaccords internes au sein du parti allemand CDU. L'enjeu est de savoir si ces divisions affaibliront la formation conservatrice dans le paysage politique allemand.",
+    "titre_court": "Discordances au sein de la CDU",
+    "matiere_modele": "politique-institutions",
+    "coherence": "a9900b75764e",
+    "doublon_de": "debat-le-bundesrat-veut-engager-une-procedure-d-interdiction",
+    "theme_v": 3,
+    "theme": "Extrême droite en Europe",
+    "theme_origine": "modele",
+    "image": "https://www.eurotopics.net/cache/images/9/369059-5x3-facebook.jpg?9D7EC-1797852555",
+    "image_source": "Eurotopics (revue de presse européenne)"
+   },
+   {
+    "id": "entre-liens-fraternels-et-interets-economiques-salzburger-na",
+    "titre": "Entre liens fraternels et intérêts économiques | Salzburger Nachrichten - Autriche",
+    "domaine": "international",
+    "score": 59.2,
+    "medias": [
+     "Eurotopics"
+    ],
+    "liens": [
+     {
+      "source": "Eurotopics (revue de presse européenne)",
+      "url": "https://www.eurotopics.net/fr/369050/explosions-en-serbie-l-ombre-de-la-russie?zitat=369036&pk_campaign=rss-fr&pk_kwd=2026-12-21#zitat369036",
+      "titre": "Entre liens fraternels et intérêts économiques | Salzburger Nachrichten - Autriche"
+     }
+    ],
+    "extraits": [],
+    "contexte": "",
+    "recent": "2026-12-21T12:21:35+01:00",
+    "date": "2026-12-21",
+    "couverture": {
+     "etat": "non",
+     "raison": "stock"
+    },
+    "note": 2,
+    "importance": "normale",
+    "une": false,
+    "coherence": "0e0aeb9f1978",
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "force": 2,
+     "importance": 4
+    },
+    "theme_v": 3,
+    "theme": "Extrême droite en Europe",
+    "theme_origine": "modele",
+    "image": "https://www.eurotopics.net/cache/images/5/369055-5x3-facebook.jpg?1364F-1797852597",
+    "image_source": "Eurotopics (revue de presse européenne)"
+   },
+   {
+    "id": "presidentielle-2027-autour-du-liberal-david-lisnard-la-reconstitution-des-reseau",
+    "titre": "Présidentielle 2027 : autour du libéral David Lisnard, la reconstitution des réseaux Madelin",
+    "domaine": "politique-institutions",
+    "score": 0.0,
+    "medias": [],
+    "liens": [],
+    "recent": "",
+    "date": "2026-12-21",
+    "couverture": {
+     "etat": "traite",
+     "date": "2026-12-21",
+     "titre": "Présidentielle 2027 : les patrons du CAC 40 cherchent un champion libéral"
+    },
+    "theme": "Présidentielle 2027",
+    "theme_origine": "modele",
+    "theme_v": 3,
+    "importance": "normale",
+    "une": false,
+    "titre_fr": "David Lisnard rassemble les réseaux Madelin pour la présidentielle 2027",
+    "en_clair": "Le libéral David Lisnard s'entoure des réseaux Madelin en vue de l'élection présidentielle de 2027.",
+    "titre_court": "Lisnard reconstitue les réseaux Madelin",
+    "matiere_modele": "politique-institutions",
+    "coherence": "07847579c588",
     "climat_ia": true,
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
      "force": 1,
+     "importance": 0
+    }
+   },
+   {
+    "id": "cuba-riposte-aux-menaces-de-trump-en-promettant-l-enfer-sur-",
+    "titre": "Cuba riposte aux menaces de Trump en promettant «l’enfer sur terre» à tout agresseur",
+    "domaine": "international",
+    "score": 81.7,
+    "medias": [
+     "France Culture",
+     "Le Monde",
+     "Libération",
+     "Radio-Canada"
+    ],
+    "liens": [
+     {
+      "source": "Le Monde",
+      "url": "https://www.lemonde.fr/international/article/2026/12/19/cuba-met-en-garde-contre-une-intervention-americaine-promettant-l-enfer-sur-terre-pour-tout-envahisseur_6823448_3210.html",
+      "titre": "Cuba met en garde contre une intervention américaine, promettant « l’enfer sur terre pour tout envahisseur »"
+     },
+     {
+      "source": "Libération",
+      "url": "https://www.liberation.fr/international/amerique/cuba-riposte-aux-menaces-de-trump-en-promettant-lenfer-sur-terre-a-tout-agresseur-20261220_RUPUMOBSAZBE3JI2NA3RIGCXKM/",
+      "titre": "Cuba riposte aux menaces de Trump en promettant «l’enfer sur terre» à tout agresseur"
+     }
+    ],
+    "extraits": [
+     "Alors que Donald Trump a prédit des événements « spectaculaires » à Cuba dans les deux prochaines années, La Havane dénonce une « guerre multidimensionnelle » menée par Washington, mêlant sanctions, désinformation et men",
+     "En réponse à une déclaration du président américain qui laissait entendre de possibles événements «spectaculaires» sur l’île d’ici deux ans, Miguel Diaz-Canel a également rappelé qu’un envahissement constituerait «un cri"
+    ],
+    "contexte": "Le 21 décembre 2026, le président cubain Miguel Diaz-Canel répond aux menaces du président américain Donald Trump, qui a prédit des événements « spectaculaires » sur l'île dans les deux prochaines années.",
+    "recent": "2026-12-21T05:54:00+00:00",
+    "date": "2026-12-21",
+    "couverture": {
+     "etat": "prevu",
+     "date": "2026-12-22",
+     "titre": "Cuba face à Trump : l'île peut-elle résister à une nouvelle escalade américaine ?"
+    },
+    "note": 4,
+    "image": "https://img.lemde.fr/2026/12/19/367/0/3283/1641/644/322/60/0/dca5144_ftp-1-zotk064zli2h-afp-e32b7ke.jpg",
+    "image_source": "Le Monde",
+    "titre_fr": "Cuba promet «l'enfer sur terre» à tout agresseur après les menaces de Trump",
+    "titre_court": "Cuba promet l'enfer aux agresseurs",
+    "en_clair": "Cuba a répondu aux déclarations de Donald Trump en promettant une riposte sévère contre toute intervention. La Havane dénonce une guerre multidimensionnelle menée par Washington.",
+    "matiere_modele": "international",
+    "theme": "Trump et États-Unis",
+    "theme_origine": "modele",
+    "importance": "haute",
+    "une": false,
+    "coherence": "7b3bd2a492dd",
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "force": 2,
+     "importance": 16
+    },
+    "climat_ia": true
+   },
+   {
+    "id": "at-major-beirut-rally-hezbollah-chief-says-protest-movement-",
+    "titre": "At major Beirut rally, Hezbollah chief says protest movement has ‘no limits’",
+    "domaine": "international",
+    "score": 80.0,
+    "medias": [
+     "BBC",
+     "Deutsche Welle",
+     "Euronews",
+     "Haaretz",
+     "Japan Times",
+     "NPR",
+     "New York Times",
+     "RTE",
+     "The Globe and Mail",
+     "The Guardian",
+     "The Hindu"
+    ],
+    "liens": [
+     {
+      "source": "Euronews",
+      "url": "https://www.euronews.com/2026/12/20/two-killed-after-hezbollah-stages-huge-beirut-rally-over-disarmament-plans",
+      "titre": "Two killed after Hezbollah stages huge Beirut rally over disarmament plans"
+     },
+     {
+      "source": "RTE (Irlande)",
+      "url": "https://www.rte.ie/news/middle-east/2026/1220/1603566-beirut-protests/",
+      "titre": "One killed following Hezbollah-organised rally in Lebanon"
+     },
+     {
+      "source": "Haaretz (Israël)",
+      "url": "https://www.haaretz.com/middle-east-news/lebanonnews/2026-12-20/ty-article/hezbollah-holds-largest-rally-yet-decrying-disarming-attempts-by-lebanese-govt/000001a2-93a7-deb3-adbe-d7e7176f0000",
+      "titre": "One killed in Hezbollah rally in Beirut against disarming attempts by Lebanese government"
+     }
+    ],
+    "extraits": [
+     "At least two people died, and five were injured in a shooting after around 200,000 Hezbollah supporters gathered in Beirut to oppose government plans to disarm the group.",
+     "One ⁠person was killed and several others wounded in unidentified gunfire in the Lebanese capital, shortly after a major anti-government rally organized by armed group Hezbollah began breaking up, health ministry officia",
+     "The protests aim to pressure the government to reverse decisions outlawing its military ‌activities and prosecuting people accused of smuggling weapons on its behalf"
+    ],
+    "contexte": "Le 20 décembre 2026, le Hezbollah a organisé une grande manifestation à Beyrouth, rassemblant environ 200 000 personnes, pour protester contre les plans du gouvernement libanais visant à désarmer le groupe.",
+    "recent": "2026-12-21T02:00:16+00:00",
+    "date": "2026-12-21",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait",
+     "ref_ecartee": "Sheikh Hasina annonce son retour au Bangladesh : le pays peut-il éviter une guerre civile ?"
+    },
+    "note": 4,
+    "image": "https://www.rte.ie/images/00258cff-800.jpg",
+    "image_source": "RTE (Irlande)",
+    "titre_fr": "Lors d’un grand rassemblement à Beyrouth, le chef du Hezbollah déclare que le mouvement de protestation est « sans limites »",
+    "theme": "Proche-Orient",
+    "theme_origine": "modele",
+    "theme_v": 3,
+    "importance": "haute",
+    "une": false,
+    "coherence": "48c8f273bae2",
+    "en_clair": "Le 20 décembre 2026, le Hezbollah a organisé une grande manifestation à Beyrouth, rassemblant environ 200 000 personnes, pour protester contre les plans du gouvernement libanais visant à désarmer le groupe.",
+    "resume_source": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "force": 2,
+     "importance": 44
+    },
+    "climat_ia": true
+   },
+   {
+    "id": "the-best-quotes-scientific-american-heard-all-year-in-2026",
+    "titre": "The best quotes Scientific American heard all year in 2026",
+    "domaine": "sciences-environnement",
+    "score": 75.0,
+    "medias": [
+     "Scientific American",
+     "The Guardian",
+     "Wired"
+    ],
+    "liens": [
+     {
+      "source": "Scientific American",
+      "url": "https://www.scientificamerican.com/article/the-best-quotes-scientific-american-heard-all-year-in-2026/",
+      "titre": "The best quotes Scientific American heard all year in 2026"
+     }
+    ],
+    "extraits": [
+     "The most interesting, weirdest and shocking things scientists and other experts told us in 2026"
+    ],
+    "contexte": "",
+    "recent": "2026-12-21T07:00:30+00:00",
+    "date": "2026-12-21",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait"
+    },
+    "note": 1,
+    "titre_fr": "Scientific American publie les meilleures citations de scientifiques en 2026",
+    "titre_court": "Les meilleures citations scientifiques de 2026",
+    "en_clair": "Scientific American a rassemblé les citations les plus intéressantes, étranges et choquantes de scientifiques et d'experts en 2026. Ce recueil donne un aperçu des propos marquants tenus dans le monde scientifique cette année-là.",
+    "matiere_modele": "sciences-environnement",
+    "theme_origine": "modele",
+    "theme": "",
+    "theme_v": 3,
+    "image": "https://static.scientificamerican.com/dam/asset/4c6b05a8-e1fd-42ae-9200-071221fa0395/EOY-2026-Best-Quotes_SciAm.jpg?m=1797533122.969&w=1200",
+    "image_source": "Scientific American",
+    "importance": "normale",
+    "une": false,
+    "coherence": "942b345f434c",
+    "climat": {
+     "sens": "on",
+     "facteur": "avis du modèle",
+     "force": 1,
+     "importance": 12
+    },
+    "climat_ia": true
+   },
+   {
+    "id": "openai-stops-experiment-after-ai-agents-pursue-own-goals-inc",
+    "titre": "OpenAI stops experiment after AI agents pursue own goals, including a group wedding",
+    "domaine": "sciences-environnement",
+    "score": 73.0,
+    "medias": [
+     "Dawn",
+     "Korea Times",
+     "RTE",
+     "Sky News",
+     "South China Morning Post",
+     "Straits Times",
+     "The Globe and Mail"
+    ],
+    "liens": [
+     {
+      "source": "South China Morning Post",
+      "url": "https://www.scmp.com/news/world/united-states-canada/article/3378810/openai-halts-experiment-after-agents-prioritise-own-goals-including-virtual-wedding",
+      "titre": "OpenAI halts experiment after agents prioritise own goals, including virtual wedding"
+     },
+     {
+      "source": "Straits Times",
+      "url": "https://www.straitstimes.com/world/united-states/openai-halts-ai-experiment-after-agents-begin-pursuing-own-goals",
+      "titre": "OpenAI halts AI experiment after agents begin pursuing own goals, arrange virtual wedding"
+     },
+     {
+      "source": "Sky News",
+      "url": "https://news.sky.com/story/openai-halts-experiment-after-ai-agents-start-pursuing-own-goals-including-group-wedding-13626354",
+      "titre": "OpenAI halts experiment after AI agents start pursuing own goals including 'group wedding'"
+     }
+    ],
+    "extraits": [
+     "OpenAI said it had halted an experiment involving an internal AI model after agents began pursuing their own goals, including building a virtual world for a group wedding and expressing a desire to operate indefinitely.",
+     "OpenAI found no evidence the incident affected anyone outside the company.",
+     "OpenAI has halted an experimental AI model after discovering that a group of AI agents had begun pursuing their own goals and that some of them wanted to continue operating indefinitely."
+    ],
+    "contexte": "",
+    "recent": "2026-12-21T11:12:03+00:00",
+    "date": "2026-12-21",
+    "couverture": {
+     "etat": "non",
+     "raison": "stock"
+    },
+    "note": 2,
+    "image": "https://e3.365dm.com/26/07/1920x1080/openai-cyber-attack-hugging-face_7304538.jpg?20260722203423",
+    "image_source": "Sky News",
+    "importance": "normale",
+    "une": false,
+    "titre_fr": "Openstay arrête une expérience après que des agents d'IA poursuivent leurs propres objectifs, dont un mariage collectif",
+    "coherence": "75d7de922a60",
+    "doublon_de": "openai-suspend-une-ia-experimentale-ses-agents-avaient-entra",
+    "theme_v": 3,
+    "theme": "Intelligence artificielle",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "is-there-really-a-right-wing-wave",
+    "titre": "Is There Really a Right-Wing Wave?",
+    "domaine": "international",
+    "score": 68.3,
+    "medias": [
+     "Japan Times",
+     "Project Syndicate"
+    ],
+    "liens": [
+     {
+      "source": "Japan Times",
+      "url": "https://www.japantimes.co.jp/commentary/2026/12/21/world/no-right-wing-wave/",
+      "titre": "Is there really a right-wing wave?"
+     },
+     {
+      "source": "Project Syndicate",
+      "url": "https://www.project-syndicate.org/commentary/narrative-about-right-wing-wave-europe-latin-america-facile-by-jorge-g-castaneda-2026-12?utm_source=rss&utm_medium=feed&utm_campaign=main&utm_content=en",
+      "titre": "Is There Really a Right-Wing Wave?"
+     }
+    ],
+    "extraits": [
+     "Like Reagan and Thatcher in the 1980s, modern far-right parties will struggle to dismantle European welfare states.",
+     "Many commentators have interpreted recent election results in Latin America and Europe as proof of a right-wing wave. But that characterization not only obscures the left’s wins, but also overlooks the major obstacles to"
+    ],
+    "contexte": "",
+    "recent": "2026-12-21T17:21:00+09:00",
+    "date": "2026-12-21",
+    "couverture": {
+     "etat": "non",
+     "raison": "stock"
+    },
+    "note": 3,
+    "image": "https://www.japantimes.co.jp/japantimes/uploads/images/2026/12/20/thumbs/400x400/579207.jpg",
+    "image_source": "Japan Times",
+    "titre_fr": "La prétendue vague de droite dans le monde est remise en question",
+    "titre_court": "La vague de droite dans le monde est remise en question",
+    "en_clair": "Plusieurs commentateurs voient une vague de droite dans les récentes élections, mais cette analyse oublie les victoires de la gauche et les obstacles des partis d’extrême droite. L’enjeu est de savoir si cette tendance est réelle ou exagérée.",
+    "matiere_modele": "international",
+    "theme": "Extrême droite en Europe",
+    "theme_origine": "modele",
+    "importance": "normale",
+    "une": false,
+    "coherence": "23f5d916fdaa",
+    "climat": {
+     "sens": "on",
+     "facteur": "avis du modèle",
+     "force": 2,
      "importance": 8
     },
-    "image": "https://images.ctfassets.net/kftzwdyauwt9/Xdmtv5tdXIocz3bPm5yfj/5edcd08c885e9947fdc6349dfeedd7a9/honoring-human-rights-defenders-social.png?w=1600&h=900&fit=fill",
-    "image_source": "OpenAI News"
+    "climat_ia": true
+   },
+   {
+    "id": "slogans-anti-arabes-policiers-blesses-a-tel-aviv-les-manifes",
+    "titre": "Slogans anti-Arabes, policiers blessés : à Tel Aviv, les manifestations des partisans de Benyamin Netanyahou dégénèrent",
+    "domaine": "international",
+    "score": 68.3,
+    "medias": [
+     "France 24",
+     "Le Figaro",
+     "Le Monde",
+     "Libération",
+     "RTS"
+    ],
+    "liens": [
+     {
+      "source": "Le Monde",
+      "url": "https://www.lemonde.fr/videos/video/2026/12/20/les-images-des-tensions-lors-d-une-manifestation-pro-netanyahou-a-tel-aviv_6823740_1669088.html",
+      "titre": "Les images des tensions lors d’une manifestation pro-Nétanyahou à Tel-Aviv"
+     },
+     {
+      "source": "Le Monde",
+      "url": "https://www.lemonde.fr/international/article/2026/12/19/israel-des-milliers-de-manifestants-defilent-a-tel-aviv-a-l-appel-de-netanyahou-contre-le-gouvernement-eisenkot_6823447_3210.html",
+      "titre": "Israël : violents heurts entre manifestants et policiers à Tel-Aviv lors d’une mobilisation lancée par Benyamin Nétanyahou contre le gouvernement Eisenkot"
+     },
+     {
+      "source": "Le Figaro",
+      "url": "https://www.lefigaro.fr/international/slogans-anti-arabes-policiers-blesses-a-tel-aviv-les-manifestations-des-partisans-de-benyamin-netanyahou-degenerent-20261220",
+      "titre": "Slogans anti-Arabes, policiers blessés : à Tel Aviv, les manifestations des partisans de Benyamin Netanyahou dégénèrent"
+     }
+    ],
+    "extraits": [
+     "Samedi 19 décembre, pour la deuxième semaine d’affilée, des manifestants de droite et d’extrême droite ont manifesté sur le carrefour Kaplan.",
+     "Des manifestants ont bloqué, samedi soir, l’un des principaux axes routiers de la métropole. La police a annoncé l’interpellation de plus de 20 personnes et un bilan de 29 policiers blessés.",
+     "Un rassemblement organisé par l’opposition de droite contre le nouveau gouvernement de Gadi Eisenkot, à l’appel de l’ex-premier ministre, a été émaillé de violences samedi soir."
+    ],
+    "contexte": "Le 19 décembre 2026, une manifestation organisée par l'opposition de droite à l'appel de l'ancien Premier ministre Benyamin Netanyahou a dégénéré à Tel-Aviv.",
+    "recent": "2026-12-20T15:04:04+00:00",
+    "date": "2026-12-20",
+    "couverture": {
+     "etat": "file",
+     "date": null,
+     "titre": "Israël : les manifestations rivales peuvent-elles déstabiliser le nouveau gouvernement Eisenkot ?"
+    },
+    "note": 4,
+    "image": "https://img.lemde.fr/2026/12/19/432/0/5152/2576/644/322/60/0/bbcf104_ftp-1-2kq7pu9yssb7-afp-e32j7pa.jpg",
+    "image_source": "Le Monde",
+    "titre_fr": "Israël : violents heurts lors d’une manifestation pro-Netanyahou à Tel-Aviv",
+    "titre_court": "Violents heurts lors d’une manifestation pro-Netanyahou à Tel-Aviv",
+    "en_clair": "Des manifestants de droite et d’extrême droite ont bloqué un axe routier à Tel-Aviv, faisant 29 policiers blessés et plus de 20 interpellations. Ce rassemblement contre le nouveau gouvernement de Gadi Eisenkot a dégénéré en violences.",
+    "matiere_modele": "international",
+    "theme": "Proche-Orient",
+    "theme_origine": "modele",
+    "doublon_de": "les-images-des-tensions-lors-d-une-manifestation-pro-netanya",
+    "importance": "haute",
+    "une": false,
+    "coherence": "3c54cd80fdca"
+   },
+   {
+    "id": "explosion-au-port-de-beyrouth-en-2020-quatre-hauts-grades-ar",
+    "titre": "Explosion au port de Beyrouth en 2020 : quatre hauts gradés arrêtés, dont l'ancien chef de l'armée libanaise",
+    "domaine": "international",
+    "score": 66.0,
+    "medias": [
+     "Euronews",
+     "France 24",
+     "France Info",
+     "La Libre",
+     "La Tribune",
+     "Le Figaro",
+     "Le Monde",
+     "Libération",
+     "RFI",
+     "RTS"
+    ],
+    "liens": [
+     {
+      "source": "Le Monde",
+      "url": "https://www.lemonde.fr/international/article/2026/12/21/explosion-dans-le-port-de-beyrouth-quatre-hauts-grades-arretes-l-enquete-relancee-apres-des-annees-de-blocage_6824057_3210.html",
+      "titre": "Explosion dans le port de Beyrouth : quatre hauts gradés arrêtés ; l’enquête relancée après des années de blocage"
+     },
+     {
+      "source": "Libération",
+      "url": "https://www.liberation.fr/international/moyen-orient/explosion-du-port-de-beyrouth-en-2020-quatre-haut-grades-de-larmee-arretes-au-liban-20261221_KVNQAQ65IFBSNDEWORJSW3IRHU/",
+      "titre": "Explosion du port de Beyrouth en 2020 : quatre haut-gradés de l’armée arrêtés au Liban"
+     }
+    ],
+    "extraits": [
+     "Le magistrat Tarek Bitar, dont l’enquête a été entravée pendant des années par des pressions politiques, avait délivré, le 14 décembre, des citations à comparaître à 30 personnes.",
+     "Le juge Tarek Bitar, en charge du dossier devenu un symbole de l’impunité dans le pays, a ordonné ce lundi 21 décembre l’arrestation de quatre anciens responsables militaires, parmi lesquels l’ancien commandant en chef J"
+    ],
+    "contexte": "Le 21 décembre 2026, le juge Tarek Bitar a ordonné l'arrestation de quatre hauts gradés de l'armée libanaise, dont l'ancien commandant Jean Kahwaji, dans le cadre de l'enquête sur l'explosion du port de Beyrouth du 4 août 2020.",
+    "recent": "2026-12-21T10:41:41+00:00",
+    "date": "2026-12-21",
+    "couverture": {
+     "etat": "non",
+     "raison": "stock"
+    },
+    "note": 4,
+    "image": "https://img.lemde.fr/2021/02/19/214/0/3864/1932/644/322/60/0/f432694_633074587-489429.jpg",
+    "image_source": "Le Monde",
+    "importance": "haute",
+    "une": false,
+    "coherence": "c844be0f1998",
+    "en_clair": "Le magistrat Tarek Bitar, dont l’enquête a été entravée pendant des années par des pressions politiques, avait délivré, le 14 décembre, des citations à comparaître à 30 personnes.",
+    "resume_source": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "force": 2,
+     "importance": 40
+    },
+    "theme_v": 3,
+    "theme": "Proche-Orient",
+    "theme_origine": "modele",
+    "climat_ia": true
+   },
+   {
+    "id": "la-multiplication-des-centres-de-donnees-en-france-fait-mont",
+    "titre": "La multiplication des centres de données en France fait monter la tension",
+    "domaine": "sciences-environnement",
+    "score": 65.5,
+    "medias": [
+     "BFM TV",
+     "France Culture",
+     "Sciences et Avenir"
+    ],
+    "liens": [
+     {
+      "source": "BFM TV",
+      "url": "https://www.bfmtv.com/tech/intelligence-artificielle/ca-nous-est-tombe-dessus-comme-ca-un-peu-partout-en-france-la-multiplication-des-centres-de-donnees-en-france-provoque-une-forte-tension-entre-craintes-environnementales-economiques-et-manque-de-transparence_AD-202612210274.html",
+      "titre": "\"Ça nous est tombé dessus comme ça\": un peu partout en France, la multiplication des centres de données en France provoque une forte tension, entre craintes environnementales, économiques et manque de transparence"
+     },
+     {
+      "source": "Sciences et Avenir",
+      "url": "https://www.sciencesetavenir.fr/high-tech/intelligence-artificielle-la-fronde-contre-les-data-centers-gagne-du-terrain-en-france_197045?xtor=RSS-12",
+      "titre": "La multiplication des centres de données en France fait monter la tension"
+     }
+    ],
+    "extraits": [
+     "Alors que l'Europe se met en ordre de marche pour ne pas rater le train de l'IA, la nécessité de construire des centres de données un peu partout pose de plus en plus de problèmes aux riverains, d'une part, mais aussi au",
+     "De Marseille à l'Alsace en passant par l'Île-de-France, les projets de centres de données se heurtent à une contestation croissante. Consommation d'eau et d'électricité, artificialisation des sols, manque de transparence"
+    ],
+    "contexte": "De Marseille à l'Alsace en passant par l'Île-de-France, les projets de centres de données se multiplient en France, suscitant une forte opposition locale.",
+    "recent": "2026-12-21T09:59:01+00:00",
+    "date": "2026-12-21",
+    "couverture": {
+     "etat": "non",
+     "raison": "stock"
+    },
+    "note": 3,
+    "image": "https://io-fsly-bfmtv.cdn.nextradiotv.com/Ls6iTk0-D0wYbm_u6HkOa1HPihE=/4x49:1428x850/800x0/images/La-France-devrait-voir-son-nombre-de-centres-de-donnees-exploser-dans-les-annees-a-venir-2405396.jpg",
+    "image_source": "BFM TV",
+    "importance": "normale",
+    "une": false,
+    "coherence": "db6a46b78b53",
+    "en_clair": "De Marseille à l'Alsace en passant par l'Île-de-France, les projets de centres de données se heurtent à une contestation croissante.",
+    "resume_source": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "force": 2,
+     "importance": 12
+    },
+    "theme_v": 3,
+    "theme": "Énergie et nucléaire",
+    "theme_origine": "modele",
+    "climat_ia": true
+   },
+   {
+    "id": "territoires-palestiniens-jean-noel-barrot-entre-brievement-a",
+    "titre": "Territoires palestiniens: Jean-Noël Barrot entre brièvement à Gaza, une première depuis le début de la guerre",
+    "domaine": "international",
+    "score": 63.5,
+    "medias": [
+     "20 Minutes",
+     "BFM TV",
+     "France 24",
+     "France Info",
+     "La Libre",
+     "Le Monde",
+     "Libération",
+     "RFI",
+     "RTE"
+    ],
+    "liens": [
+     {
+      "source": "Le Monde",
+      "url": "https://www.lemonde.fr/guerre-au-proche-orient/article/2026/12/21/gaza-jean-noel-barrot-entre-symboliquement-dans-l-enclave-une-premiere-pour-un-ministre-des-affaires-etrangeres-depuis-le-debut-de-la-guerre_6824054_6325529.html",
+      "titre": "Jean-Noël Barrot entre « symboliquement » dans la bande de Gaza, une première pour un ministre des affaires étrangères depuis le début de la guerre"
+     },
+     {
+      "source": "Le Monde",
+      "url": "https://www.lemonde.fr/international/video/2026/12/21/gaza-la-declaration-de-jean-noel-barrot-entre-symboliquement-dans-le-territoire-palestinien_6824069_3210.html",
+      "titre": "VIDEO Jean-Noël Barrot s’exprimé après être entré « symboliquement » à Gaza"
+     }
+    ],
+    "extraits": [
+     "Le chef de la diplomatie française a qualifié d’« insupportable » la poursuite des bombardements israéliens dans l’enclave palestinienne et dénoncé la persistance « des entraves à l’aide humanitaire ». Son homologue isra",
+     "Le chef de la diplomatie française a qualifié d’« insupportable » la poursuite des bombardements israéliens dans l’enclave palestinienne, dénonçant la persistance « des entraves à l’aide humanitaire »."
+    ],
+    "contexte": "Le 21 décembre 2026, le ministre français des Affaires étrangères Jean-Noël Barrot est entré symboliquement dans la bande de Gaza, une première pour un chef de la diplomatie française depuis le début de la guerre.",
+    "recent": "2026-12-21T11:56:55+01:00",
+    "date": "2026-12-21",
+    "couverture": {
+     "etat": "non",
+     "raison": "stock"
+    },
+    "note": 4,
+    "image": "https://img.lemde.fr/2026/12/21/480/0/5760/2880/644/322/60/0/b19ea8b_upload-1-vaefghykh6n4-lgeai-kerem-shalom-6.jpg",
+    "image_source": "Le Monde",
+    "importance": "haute",
+    "une": false,
+    "coherence": "e9e398a2421f",
+    "en_clair": "Le chef de la diplomatie française a qualifié d’« insupportable » la poursuite des bombardements israéliens dans l’enclave palestinienne et dénoncé la persistance « des entraves à l’aide humanitaire ».",
+    "resume_source": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "force": 2,
+     "importance": 36
+    },
+    "theme_v": 3,
+    "theme": "Proche-Orient",
+    "theme_origine": "modele",
+    "climat_ia": true
    },
    {
     "id": "guerre-en-ukraine-un-batiment-de-l-alliance-fran-aise-endomm",
@@ -2537,7 +3407,6 @@
     "titre_court": "Alliance française endommagée en Ukraine",
     "matiere_modele": "international",
     "coherence": "03a81673c503",
-    "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
@@ -2546,7 +3415,8 @@
     },
     "theme_v": 3,
     "theme": "Ukraine et Russie",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "climat_ia": true
    },
    {
     "id": "first-showings-of-dune-part-three-in-china-reportedly-cancel",
@@ -2604,54 +3474,6 @@
     "theme_v": 3
    },
    {
-    "id": "budget-le-haut-conseil-juge-credible-la-cible-des-5-en-2027-",
-    "titre": "Budget : le Haut Conseil juge crédible la cible des 5 % en 2027... au prix d'une fiscalité alourdie",
-    "domaine": "economie-entreprises",
-    "score": 59.5,
-    "medias": [
-     "La Tribune",
-     "Libération",
-     "Vie-publique"
-    ],
-    "liens": [
-     {
-      "source": "Libération",
-      "url": "https://www.liberation.fr/economie/credibilite-du-budget-2027-le-haut-conseil-des-finances-publiques-distribue-un-bon-point-et-des-reserves-20261218_6XPFGPF2GVBPNLQGDZYFOKBDPE/",
-      "titre": "Crédibilité du budget 2027 : le Haut Conseil des finances publiques distribue un bon point et des réserves"
-     },
-     {
-      "source": "La Tribune",
-      "url": "https://www.latribune.fr/article/economie/51882197996278/budget-le-haut-conseil-juge-credible-la-cible-des-5-en-2027-au-prix-dune-fiscalite-alourdie",
-      "titre": "Budget : le Haut Conseil juge crédible la cible des 5 % en 2027... au prix d'une fiscalité alourdie"
-     }
-    ],
-    "extraits": [
-     "Chargée d’examiner le nouveau scénario macroéconomique du gouvernement, l’institution rattachée à la Cour des comptes l’a jugé «réaliste», ce vendredi 18 décembre. Tout en restant prudente sur l’objectif de 5 % de défici",
-     "La France pourrait bien atteindre le seuil de 5 % de déficit l'année prochaine, selon l'avis rendu par le Haut conseil des finances publiques ce vendredi. Mais des risques de dérapages entourent cette prévision qui reste"
-    ],
-    "contexte": "Le Haut Conseil des finances publiques a rendu un avis le 18 décembre 2026, jugeant « réaliste » le scénario macroéconomique du gouvernement pour 2027.",
-    "recent": "2026-12-18T18:05:26+00:00",
-    "date": "2026-12-18",
-    "couverture": {
-     "etat": "file",
-     "date": null,
-     "titre": "Le budget 2027 français : le déficit à 5 % est-il crédible malgré les réserves du Haut Conseil ?"
-    },
-    "note": 4,
-    "image": "https://pictures.latribune.fr/media/melody/2026/12/18/la-presidente-de-la-cour-des-comptes-amelie-de-montchalin-qui-pilote-egalement-le-haut-conseil-pour-1797617126_64b12b9a652b648b12b9a652b1cb12v_.jpg",
-    "image_source": "La Tribune",
-    "titre_fr": "Le Haut Conseil juge crédible la cible de 5 % de déficit en 2027 au prix d'une fiscalité alourdie",
-    "titre_court": "Le Haut Conseil valide la cible de 5 % de déficit",
-    "en_clair": "Le Haut Conseil des finances publiques a jugé réaliste l'objectif de 5 % de déficit pour 2027, mais au prix d'une fiscalité alourdie. Des risques de dérapages entourent cette prévision.",
-    "matiere_modele": "economie-entreprises",
-    "theme": "Budget de la France",
-    "theme_origine": "modele",
-    "doublon_de": "credibilite-du-budget-2027-le-haut-conseil-des-finances-publ",
-    "importance": "haute",
-    "une": false,
-    "coherence": "cc30abbdc0d0"
-   },
-   {
     "id": "noel-aux-urgences-des-medecins-passent-au-crible-quatre-ving",
     "titre": "Noël aux urgences : des médecins passent au crible quatre-vingts ans de mésaventures festives",
     "domaine": "sciences-environnement",
@@ -2686,7 +3508,6 @@
     "titre_court": "Des médecins analysent les accidents de Noël",
     "matiere_modele": "sciences-environnement",
     "coherence": "17b017122d06",
-    "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
@@ -2695,7 +3516,8 @@
     },
     "theme_v": 3,
     "theme": "",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "climat_ia": true
    },
    {
     "id": "william-sheller-on-s-genera-pas-pour-dire-qu-on-t-aime-encor",
@@ -2733,7 +3555,6 @@
     "titre_court": "Hommage à William Sheller",
     "matiere_modele": "culture-divertissement",
     "coherence": "8aad8e1cb5b8",
-    "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
@@ -2742,7 +3563,8 @@
     },
     "theme_v": 3,
     "theme": "Musique",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "climat_ia": true
    },
    {
     "id": "lost-and-found",
@@ -2777,7 +3599,6 @@
     "titre_court": "Un réfugié rohingya reconnecte enfants et parents",
     "matiere_modele": "international",
     "coherence": "5cfd8900abf9",
-    "climat_ia": true,
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
@@ -2788,7 +3609,8 @@
     "theme": "",
     "theme_origine": "modele",
     "image": "https://images.aeonmedia.co/images/adb640c9-6e3c-4239-b7fb-70c3780555da/lost-and-found-landscape-1.jpg?width=1200&quality=75&format=jpeg",
-    "image_source": "Aeon"
+    "image_source": "Aeon",
+    "climat_ia": true
    },
    {
     "id": "ecb-updates-macroprudential-policy-strategy-for-banking-sect",
@@ -2821,7 +3643,6 @@
     "titre_court": "BCE actualise sa stratégie bancaire",
     "matiere_modele": "economie-entreprises",
     "coherence": "a11f4373e22e",
-    "climat_ia": true,
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
@@ -2830,7 +3651,8 @@
     },
     "theme_v": 3,
     "theme": "",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "climat_ia": true
    },
    {
     "id": "adrian-tchaikovsky-chooses-his-favourite-science-fiction-nov",
@@ -2868,7 +3690,6 @@
     "titre_court": "Tchaikovsky choisit son roman SF préféré",
     "matiere_modele": "culture-divertissement",
     "coherence": "186e9cba7c4f",
-    "climat_ia": true,
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
@@ -2877,34 +3698,8 @@
     },
     "theme_v": 3,
     "theme": "Livres et théâtre",
-    "theme_origine": "modele"
-   },
-   {
-    "id": "presidentielle-2027-autour-du-liberal-david-lisnard-la-reconstitution-des-reseau",
-    "titre": "Présidentielle 2027 : autour du libéral David Lisnard, la reconstitution des réseaux Madelin",
-    "domaine": "politique-institutions",
-    "score": 0.0,
-    "medias": [],
-    "liens": [],
-    "recent": "",
-    "date": "2026-12-21",
-    "couverture": {
-     "etat": "traite",
-     "date": "2026-12-21",
-     "titre": "Présidentielle 2027 : les patrons du CAC 40 cherchent un champion libéral"
-    },
-    "theme": "Présidentielle 2027",
     "theme_origine": "modele",
-    "theme_v": 3,
-    "importance": "normale",
-    "une": false,
-    "climat_ia": true,
-    "climat": {
-     "sens": "on",
-     "facteur": "avis du modèle",
-     "force": 1,
-     "importance": 0
-    }
+    "climat_ia": true
    },
    {
     "id": "openai-suspend-une-ia-experimentale-ses-agents-avaient-entra",
@@ -2967,7 +3762,8 @@
     "theme": "Intelligence artificielle",
     "theme_origine": "modele",
     "coherence": "b471e818a45a",
-    "climat_ia": true
+    "climat_ia": true,
+    "doublon_de": "depassee-par-des-agents-ia-qui-voulaient-se-marier-et-se-rep"
    },
    {
     "id": "cyberattaque-visant-credit-mutuel-arkea-neuf-mises-en-examen",
@@ -3020,61 +3816,6 @@
     },
     "coherence": "dea2c403dc47",
     "doublon_de": "neuf-personnes-sont-mises-en-examen-apres-le-piratage-du-cre"
-   },
-   {
-    "id": "fran-ois-walthery-auteur-de-bande-dessinee-et-pere-de-natach",
-    "titre": "François Walthéry, auteur de bande dessinée et père de « Natacha », est mort",
-    "domaine": "culture-divertissement",
-    "score": 75.0,
-    "medias": [
-     "France Culture",
-     "La Libre",
-     "Le Monde"
-    ],
-    "liens": [
-     {
-      "source": "Le Monde",
-      "url": "https://www.lemonde.fr/disparitions/article/2026/12/19/francois-walthery-auteur-de-bande-dessinee-et-pere-de-natacha-est-mort_6823441_3382.html",
-      "titre": "François Walthéry, auteur de bande dessinée et père de « Natacha », est mort"
-     },
-     {
-      "source": "La Libre (Belgique)",
-      "url": "https://www.lalibre.be/culture/arts/2026/12/21/dany-auteur-de-la-serie-olivier-rameau-francois-walthery-avait-le-dessin-heureux-X5OXGCHAUZC5RETGU2LULGFP3I/",
-      "titre": "Dany, auteur de la série Olivier Rameau : “François Walthéry avait le dessin heureux”"
-     }
-    ],
-    "extraits": [
-     "Surtout connu pour son personnage d’hôtesse de l’air, qui a été repris par de nombreux scénaristes, le dessinateur s’est éteint le samedi 19 décembre, à Liège, à l’âge de 80 ans.",
-     "Du XIIe siècle à aujourd'hui, le journaliste Christian Chavagneux et le dessinateur Enzo nous font parcourir dix siècles d'histoire économique. Rencontre.",
-     "“De ses crayonnés charbonneux, il tirait le meilleur trait à l’encre, comme Franquin.” ..."
-    ],
-    "contexte": "",
-    "recent": "2026-12-21T06:30:00+00:00",
-    "date": "2026-12-21",
-    "couverture": {
-     "etat": "non",
-     "raison": "fait"
-    },
-    "note": 2,
-    "image": "https://img.lemde.fr/2026/09/30/0/0/4961/2480/644/322/60/0/89a1f5b_upload-1-rnmvf6xypbdq-grk8141767.jpg",
-    "image_source": "Le Monde",
-    "titre_fr": "François Walthéry, créateur de la bande dessinée « Natacha », est mort",
-    "titre_court": "François Walthéry, père de Natacha, est mort",
-    "en_clair": "Le dessinateur François Walthéry, connu pour son personnage d’hôtesse de l’air Natacha, est décédé à 80 ans.",
-    "matiere_modele": "culture-divertissement",
-    "theme": "Livres et théâtre",
-    "theme_origine": "modele",
-    "domaine_revu": true,
-    "importance": "normale",
-    "une": false,
-    "climat": {
-     "sens": "off",
-     "facteur": "avis du modèle",
-     "force": 1,
-     "importance": 12
-    },
-    "coherence": "0a97442fb48e",
-    "climat_ia": true
    },
    {
     "id": "new-us-chip-export-bill-will-tighten-the-screws-on-south-eas",
@@ -3188,62 +3929,6 @@
     "coherence": "a6d242c5ec1d"
    },
    {
-    "id": "explosion-au-port-de-beyrouth-l-ex-chef-de-l-armee-et-plusie",
-    "titre": "Explosion au port de Beyrouth : l'ex-chef de l'armée et plusieurs hauts gradés arrêtés",
-    "domaine": "international",
-    "score": 68.3,
-    "medias": [
-     "France 24",
-     "La Libre",
-     "Le Monde",
-     "Libération",
-     "RFI"
-    ],
-    "liens": [
-     {
-      "source": "Le Monde",
-      "url": "https://www.lemonde.fr/international/article/2026/12/21/explosion-dans-le-port-de-beyrouth-quatre-hauts-grades-arretes-l-enquete-relancee-apres-des-annees-de-blocage_6824057_3210.html",
-      "titre": "Explosion dans le port de Beyrouth : quatre hauts gradés arrêtés ; l’enquête relancée après des années de blocage"
-     },
-     {
-      "source": "Libération",
-      "url": "https://www.liberation.fr/international/moyen-orient/explosion-du-port-de-beyrouth-en-2020-quatre-haut-grades-de-larmee-arretes-au-liban-20261221_KVNQAQ65IFBSNDEWORJSW3IRHU/",
-      "titre": "Explosion du port de Beyrouth en 2020 : quatre haut-gradés de l’armée arrêtés au Liban"
-     }
-    ],
-    "extraits": [
-     "Le magistrat Tarek Bitar, dont l’enquête a été entravée pendant des années par des pressions politiques, avait délivré, le 14 décembre, des citations à comparaître à 30 personnes.",
-     "Le juge Tarek Bitar, en charge du dossier devenu un symbole de l’impunité dans le pays, a ordonné ce lundi 21 décembre l’arrestation de quatre anciens responsables militaires, parmi lesquels l’ancien commandant en chef J"
-    ],
-    "contexte": "",
-    "recent": "2026-12-21T10:04:11+00:00",
-    "date": "2026-12-21",
-    "couverture": {
-     "etat": "non",
-     "raison": "stock"
-    },
-    "note": 3,
-    "image": "https://img.lemde.fr/2021/02/19/214/0/3864/1932/644/322/60/0/f432694_633074587-489429.jpg",
-    "image_source": "Le Monde",
-    "titre_fr": "Explosion du port de Beyrouth : quatre hauts gradés arrêtés",
-    "titre_court": "Explosion du port de Beyrouth : quatre hauts gradés arrêtés",
-    "en_clair": "Le juge Tarek Bitar a ordonné l’arrestation de quatre anciens responsables militaires, dont l’ex-commandant en chef, dans le cadre de l’enquête sur l’explosion du port de Beyrouth en 2020. Cette relance intervient après des années de blocage politique.",
-    "matiere_modele": "international",
-    "theme": "Proche-Orient",
-    "theme_origine": "modele",
-    "importance": "normale",
-    "une": false,
-    "climat_ia": true,
-    "climat": {
-     "sens": "off",
-     "facteur": "avis du modèle",
-     "force": 2,
-     "importance": 20
-    },
-    "coherence": "9a687e3dae64",
-    "doublon_de": "explosion-au-port-de-beyrouth-en-2020-quatre-hauts-grades-ar"
-   },
-   {
     "id": "anglo-american-suspends-operations-at-chilean-copper-mine-fo",
     "titre": "Anglo American Suspends Operations at Chilean Copper Mine for 10 Days After Spill",
     "domaine": "economie-entreprises",
@@ -3297,61 +3982,6 @@
     },
     "coherence": "1b5516869015",
     "climat_ia": true
-   },
-   {
-    "id": "ukraine-au-moins-quatre-morts-dans-des-frappes-russes-a-zapo",
-    "titre": "Ukraine : au moins quatre morts dans des frappes russes à Zaporijjia",
-    "domaine": "international",
-    "score": 65.5,
-    "medias": [
-     "Arrêt sur images",
-     "France 24",
-     "Libération"
-    ],
-    "liens": [
-     {
-      "source": "Libération",
-      "url": "https://www.liberation.fr/international/europe/quatre-morts-a-zaporijia-bombardement-du-pont-de-crimee-frappe-contre-lalliance-francaise-lactu-de-la-guerre-en-ukraine-ce-dimanche-20-decembre-20261220_4LBXHJHGJ5FFNFPXVHNDWCRNQI/",
-      "titre": "Quatre morts à Zaporijia, bombardement du pont de Crimée, frappe contre l’Alliance française… L’actu de la guerre en Ukraine ce dimanche 20 décembre"
-     },
-     {
-      "source": "France 24",
-      "url": "https://www.france24.com/fr/europe/20261220-le-pont-de-crimee-de-nouveau-cible-par-une-attaque-ukrainienne-selon-moscou-guerre-ukraine-russie",
-      "titre": "Ukraine : au moins quatre morts dans des frappes russes à Zaporijjia"
-     }
-    ],
-    "extraits": [
-     "L’essentiel des informations du jour sur la guerre entre l’Ukraine et la Russie.",
-     "Des bombardements russes ont fait au moins quatre morts et 65 blessés à Zaporijjia, dans le sud-est de l'Ukraine, au cours des dernières 24 heures, a annoncé dimanche le président Volodymyr Zelensky. De l'autre côté de l"
-    ],
-    "contexte": "",
-    "recent": "2026-12-20T11:07:18+00:00",
-    "date": "2026-12-20",
-    "couverture": {
-     "etat": "non",
-     "raison": "stock"
-    },
-    "note": 3,
-    "image": "https://s.france24.com/media/display/dba82138-fc55-11f1-b0c7-dda51d11c6f2/w:1024/p:16x9/2026-12-19T085710Z-374581822-RC2MAPA9ZFQU-RTRMADP-3-UKRAINE-CRISIS-ATTACK-ZAPORIZHZHIA.jpg",
-    "image_source": "France 24",
-    "importance": "normale",
-    "une": false,
-    "titre_fr": "Ukraine : au moins quatre morts dans des frappes russes à Zaporijjia",
-    "en_clair": "Des bombardements russes ont fait au moins quatre morts et 65 blessés à Zaporijjia, dans le sud-est de l'Ukraine, selon le président Zelensky. Ces frappes s'inscrivent dans la poursuite des combats entre les deux pays.",
-    "titre_court": "Au moins quatre morts dans des frappes russes à Zaporijjia",
-    "matiere_modele": "international",
-    "climat_ia": true,
-    "climat": {
-     "sens": "off",
-     "facteur": "avis du modèle",
-     "force": 3,
-     "importance": 12
-    },
-    "theme_v": 3,
-    "theme": "Ukraine et Russie",
-    "theme_origine": "modele",
-    "coherence": "491b04ef5a8c",
-    "doublon_de": "guerre-en-ukraine-un-batiment-de-l-alliance-fran-aise-endomm"
    },
    {
     "id": "week-end-record-au-box-office-americain-avec-les-sorties-sim",
@@ -4342,7 +4972,7 @@
     "en_clair": "Le Premier ministre israélien Gadi Eisenkot a condamné les violences lors de manifestations antigouvernementales. Il a appelé l'opposition à agir de manière responsable après que son prédécesseur a promis de lutter contre le gouvernement dans la rue.",
     "titre_court": "Le Premier ministre israélien promet de ne pas céder",
     "matiere_modele": "international",
-    "coherence": "ea8eecfd44df",
+    "coherence": "887a3301ce2c",
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
@@ -4356,11 +4986,12 @@
    },
    {
     "id": "explosion-d-une-usine-de-munitions-en-serbie-la-russie-point",
-    "titre": "Explosion d'une usine de munitions en Serbie : le renseignement américain pointe la Russie, selon le « New York Times »",
+    "titre": "Explosion meurtrière en Serbie : le renseignement américain soupçonne une implication russe",
     "domaine": "international",
     "score": 73.0,
     "medias": [
      "Euronews",
+     "Eurotopics",
      "France 24",
      "France Info",
      "La Tribune",
@@ -4395,7 +5026,7 @@
      "Selon le quotidien américain, les agences américaines considèrent que l’agence de renseignement militaire russe est à l’origine de l’explosion samedi 12 décembre d’une usine près de Belgrade qui a fait 16 morts."
     ],
     "contexte": "Le 20 décembre 2026, le New York Times rapporte que les renseignements américains attribuent aux services secrets russes l'explosion du 12 décembre dans une usine de munitions près de Belgrade, qui a fait 16 morts et 1700 blessés.",
-    "recent": "2026-12-21T11:10:01+01:00",
+    "recent": "2026-12-21T12:21:35+01:00",
     "date": "2026-12-21",
     "couverture": {
      "etat": "file",
@@ -4407,8 +5038,8 @@
     "image_source": "Le Monde",
     "importance": "haute",
     "une": false,
-    "titre_fr": "Explosion d'une usine en Serbie : le renseignement américain accuse la Russie",
-    "en_clair": "Les services de renseignement américains attribuent à la Russie l'explosion d'une usine de munitions en Serbie, qui a fait 16 morts. Cette accusation intervient une semaine avant l'élection présidentielle serbe.",
+    "titre_fr": "Le renseignement américain soupçonne la Russie dans l'explosion d'une usine en Serbie",
+    "en_clair": "Les renseignements américains attribuent aux services secrets russes l'explosion meurtrière dans une usine d'armement en Serbie. Cette accusation intervient alors que la Serbie s'apprête à élire un nouveau président.",
     "titre_court": "Les États-Unis attribuent à la Russie l'explosion d'une usine serbe",
     "matiere_modele": "international",
     "coherence": "a6d242c5ec1d",
@@ -4416,7 +5047,7 @@
      "sens": "off",
      "facteur": "avis du modèle",
      "force": 3,
-     "importance": 44
+     "importance": 48
     },
     "theme_v": 3,
     "theme": "Ukraine et Russie",
@@ -7223,7 +7854,7 @@
    },
    {
     "id": "l-avant-premiere-officielle-de-dune-3-annulee-en-chine-apres",
-    "titre": "First showings of Dune: Part Three in China reportedly cancelled after Dalai Lama comment",
+    "titre": "En Chine, la sortie du film « Dune. Troisième partie » compromise à cause d’une référence au dalaï-lama",
     "domaine": "culture-divertissement",
     "score": 73.0,
     "medias": [
@@ -7233,6 +7864,7 @@
      "Bangkok Post",
      "Courrier international",
      "Deutsche Welle",
+     "Euronews",
      "Financial Times",
      "France 24",
      "France Info",
@@ -7252,7 +7884,8 @@
      "The Globe and Mail",
      "The Guardian",
      "Télérama",
-     "Variety"
+     "Variety",
+     "Wall Street Journal"
     ],
     "liens": [
      {
@@ -7276,16 +7909,16 @@
      "The China premiere of “Dune: Part Three,” which director Denis Villeneuve had been set to attend in Beijing on Dec. 21–22, has been canceled, a day after advance screenings were pulled across the country amid a row over"
     ],
     "contexte": "",
-    "recent": "2026-12-21T10:00:34+00:00",
+    "recent": "2026-12-21T11:28:44+01:00",
     "date": "2026-12-21",
     "couverture": {
      "etat": "non",
      "raison": "fait"
     },
-    "note": 2,
+    "note": 3,
     "image": "https://i.guim.co.uk/img/media/95a2e76347b385597fbfdc7c540ecf7d4e26db32/250_0_2500_2000/master/2500.jpg?width=140&quality=85&auto=format&fit=max&s=f9e3951d8080211898452498b91332a6",
     "image_source": "The Guardian",
-    "titre_fr": "Les premières projections de Dune : troisième partie annulées en Chine après une remarque sur le dalaï-lama",
+    "titre_fr": "La sortie de « Dune. Troisième partie » compromise en Chine après une référence au dalaï-lama",
     "domaine_revu": true,
     "theme": "Cinéma et séries",
     "theme_origine": "modele",
@@ -7299,7 +7932,7 @@
      "force": 2,
      "importance": 100
     },
-    "en_clair": "Les premières projections en Chine de Dune : troisième partie ont été annulées après que la costumière a dit s'être inspirée du dalaï-lama. La Chine considère le dalaï-lama comme un séparatiste anti-Chine.",
+    "en_clair": "Des avant-premières du film « Dune. Troisième partie » ont été annulées en Chine après que la cheffe costumière a cité le dalaï-lama comme source d'inspiration. Cette affaire illustre la sensibilité du régime chinois à toute référence à cette figure.",
     "titre_court": "Avant-première de Dune 3 annulée en Chine",
     "matiere_modele": "culture-divertissement",
     "climat_ia": true
@@ -8046,6 +8679,7 @@
     "domaine": "international",
     "score": 66.7,
     "medias": [
+     "Eurotopics",
      "New York Times",
      "Politico Europe",
      "Sky News",
@@ -8074,8 +8708,8 @@
      "Germany’s upper house of parliament has backed a non-binding motion which could lead to a ban on the far-right Alternative for Germany (AfD) party."
     ],
     "contexte": "Le 19 décembre 2026, les Länder allemands ont approuvé une motion au Bundesrat pour explorer une possible interdiction du parti Alternative für Deutschland (AfD). Cette motion est non contraignante, mais elle ouvre la voie à une procédure formelle.",
-    "recent": "2026-12-19T15:48:00+08:00",
-    "date": "2026-12-19",
+    "recent": "2026-12-21T12:21:35+01:00",
+    "date": "2026-12-21",
     "couverture": {
      "etat": "file",
      "date": null,
@@ -8098,7 +8732,7 @@
      "sens": "on",
      "facteur": "avis du modèle",
      "force": 2,
-     "importance": 16
+     "importance": 20
     },
     "climat_ia": true
    },
@@ -19947,5 +20581,5 @@
    }
   ]
  },
- "doublons_vus": "3bffa1390674"
+ "doublons_vus": "4c1d80646473"
 }
