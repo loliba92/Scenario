@@ -399,9 +399,9 @@
    "variation": 3
   },
   "2026-12-21": {
-   "score": 20,
+   "score": 22,
    "etiquette": "Prudence",
-   "nb": 99,
+   "nb": 106,
    "cote": "off",
    "facteurs": [
     {
@@ -412,21 +412,21 @@
      "part": 5
     },
     {
-     "id": "luigi-mangione-condamne-a-35-ans-de-prison-pour-le-meurtre-d",
-     "titre": "Luigi Mangione condamné à 35 ans de prison pour le meurtre d’un patron d’assurance à New York",
+     "id": "le-chanteur-frankie-valli-connu-pour-le-tube-can-t-take-my-e",
+     "titre": "Le chanteur Frankie Valli, connu pour le tube \"Can't Take My Eyes Off You\", est mort à l'âge de 92 ans",
      "sens": "off",
      "facteur": "avis du modèle",
      "part": 4
     },
     {
-     "id": "409-000-dollars-de-gains-un-militaire-americain-reconnu-coup",
-     "titre": "Un militaire américain reconnu coupable pour des paris sur la chute de Maduro",
+     "id": "luigi-mangione-condamne-a-35-ans-de-prison-pour-le-meurtre-d",
+     "titre": "Luigi Mangione condamné à 35 ans de prison pour le meurtre d’un patron d’assurance à New York",
      "sens": "off",
      "facteur": "avis du modèle",
-     "part": 3
+     "part": 4
     }
    ],
-   "variation": -10
+   "variation": -8
   }
  }
 }
