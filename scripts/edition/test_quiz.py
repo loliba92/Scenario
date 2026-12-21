@@ -13,9 +13,9 @@ GLOSS = ('<dt class="lex-term">CAC 40</dt>\n<dd class="lex-def">Indice boursier 
          '<dt class="lex-term">X</dt><dd class="lex-def">court</dd>')
 
 
-def edition(pcts=(20, 55, 25), question="Les patrons trouveront-ils un champion ?"):
-    cles = ("favorable", "stable", "degrade")
-    return {"question_text": question, "cards": {k: {"pct": p, "h3": f"Scénario <strong>{k}</strong>"} for k, p in zip(cles, pcts)}}
+def edition(stat="1,45 %", phrase="Le taux chinois à 10 ans a touché un plancher de 1,45 %, un record."):
+    return {"phrase_a_retenir_stat": stat, "essentiel_box": ["Une question posée ?", phrase],
+            "cards": {"favorable": {"pct": 20, "h3": "Scénario"}}}
 
 
 class QuizTest(unittest.TestCase):
@@ -38,24 +38,44 @@ class QuizTest(unittest.TestCase):
         q = quiz.questions_lexique(GLOSS)
         self.assertEqual([x["t"] for x in q], ["CAC 40"])
 
-    def test_editions_publiees_passees_seulement(self):
+    def test_faits_des_editions_publiees_passees_seulement(self):
         self.poser("2026-12-20", edition())
+        self.poser("2026-12-01", edition())                       # trop ancienne : pas un fait qu'on a pu voir passer
         self.poser("2026-12-22", edition())                       # pas encore publiée
         self.poser("2026-12-19", edition(), publiee=False)
         self.poser("2026-10-02", edition())                       # jamais reprise
-        self.poser("2026-12-18", edition(pcts=(40, 40, 20)))     # égalité : pas de bonne réponse unique
-        q = quiz.questions_editions(dt.date(2026, 12, 21))
+        self.poser("2026-12-18", edition("15 décembre 2026", "Au sommet du 15 décembre 2026, rien."))     # une date : pas un chiffre
+        self.poser("2026-12-17", edition("5 ans", "Un sursis de 3 à 5 ans est accordé."))                 # « de 3 à … » : ambigu
+        q = quiz.questions_faits(dt.date(2026, 12, 21))
         self.assertEqual([x["j"] for x in q], ["2026-12-20"])
-        self.assertEqual(q[0]["c"][1], ["Scénario stable", 55, "central"])      # balises retirées
+        self.assertEqual(q[0]["p"], "Le taux chinois à 10 ans a touché un plancher de ")
+        self.assertEqual(q[0]["a"], ", un record.")
+        self.assertEqual(q[0]["o"][0], "1,45 %")
+
+    def test_jamais_de_question_sur_les_scenarios(self):
+        self.poser("2026-12-20", edition())
+        page = quiz.rendre_page(quiz.banque(dt.date(2026, 12, 21)))
+        self.assertNotIn("probable", page.split('id="quiz-banque"')[1])
+        self.assertNotIn('"pct"', page)
+
+    def test_leurres_meme_unite_et_precision(self):
+        self.assertEqual(quiz.leurres("1,45 %"), ["0,14 %", "14,50 %", "0,43 %"])        # nettement éloignés : on peut raisonner
+        self.assertEqual(quiz.leurres("44 voix"), ["4 voix", "440 voix", "13 voix"])
+        self.assertTrue(all(float(x.split()[0]) < 100 for x in quiz.leurres("80 %")))     # jamais 100 % ou plus
 
     def test_page_sans_compte_ni_stockage(self):
-        page = quiz.rendre_page({"lex": [{"t": "CAC 40", "d": "Indice </script> boursier"}], "ed": []})
+        page = quiz.rendre_page({"lex": [{"t": "CAC 40", "d": "Indice </script> boursier"}], "faits": []})
         self.assertIn('id="quiz-banque"', page)
         self.assertNotIn("Indice </script>", page)               # la banque ne peut pas fermer le script
         self.assertNotIn("localStorage", page)
         self.assertNotIn("fetch(", page)
         self.assertIn('href="https://lesscenarios.fr/quiz.html"', page)
         self.assertIn("var B = JSON.parse", page)
+
+    def test_seulement_les_mots_courants(self):
+        lex = [{"t": "inflation", "d": "x"}, {"t": "dysprosium", "d": "y"}, {"t": "aura", "d": "z"}]
+        docs = [quiz._plat("L'inflation recule ; aura-t-on une baisse ?")] * 3 + [quiz._plat("Le dysprosium")]
+        self.assertEqual([x["t"] for x in quiz.mots_courants(lex, docs)], ["inflation"])
 
     def test_sitemap(self):
         t = "<urlset>\n</urlset>"

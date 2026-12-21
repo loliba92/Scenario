@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
 """Page publique « Le quiz » (quiz.html) : dix questions tirées au hasard à chaque partie, sans compte et sans rien enregistrer.
 
-Deux sortes de questions, toutes tirées de ce que le site a déjà publié :
-- le lexique (glossaire.html) : « Que désigne tel mot ? », quatre définitions au choix ;
-- les éditions passées (editorial-previews/{date}.content.json, seulement si l'édition est publiée) :
-  « Quel scénario Scénario jugeait-il le plus probable ? », les trois scénarios au choix.
+Seulement des faits, jamais les scénarios (demande du propriétaire, 21 décembre 2026). Deux sortes de questions,
+toutes tirées de ce que le site a déjà publié :
+- le lexique (glossaire.html) : « Que désigne tel mot ? », quatre définitions au choix, seulement pour les mots
+  qui reviennent souvent dans l'actualité (« pas des trucs introuvables », 21 décembre 2026) ;
+- les chiffres-clés des éditions publiées depuis moins de deux semaines (editorial-previews/{date}.content.json) : la phrase de l'essentiel qui
+  contient le chiffre, à compléter parmi le vrai chiffre et trois chiffres faux de même unité, nettement éloignés.
 La banque est écrite dans la page ; le tirage, les réponses et le score se font dans le navigateur.
 """
 from __future__ import annotations
@@ -24,10 +26,9 @@ PREVIEWS = RACINE / "editorial-previews"
 ARCHIVES = RACINE / "archives"
 URL = "https://lesscenarios.fr/quiz.html"
 TITRE = "Le quiz de l’actualité — Scénario"
-DESCRIPTION = "Dix questions tirées au hasard sur l’actualité et ses mots : testez-vous, sans inscription."
+DESCRIPTION = "Dix questions tirées au hasard sur les faits de l’actualité et ses mots : testez-vous, sans inscription."
 EXCLUES = {"2026-10-02"}           # édition jamais reprise ailleurs sur le site
 PAR_PARTIE = 10
-LIBELLES = {"favorable": "favorable", "stable": "central", "degrade": "dégradé"}
 
 
 def e(x) -> str:
@@ -50,7 +51,42 @@ def questions_lexique(page: str) -> list[dict]:
     return sortie
 
 
-def questions_editions(aujourdhui: dt.date) -> list[dict]:
+NOMBRE = re.compile(r"\d{1,3}(?:[ \u00a0\u202f]\d{3})+(?:,\d+)?|\d+(?:,\d+)?")
+MOIS = "janvier|février|mars|avril|mai|juin|juillet|août|septembre|octobre|novembre|décembre"
+# Des faux chiffres nettement éloignés du vrai (ordre de grandeur, triple, tiers) : on peut raisonner, pas seulement se souvenir.
+FACTEURS = (0.1, 10, 0.3, 3, 0.5, 2)
+FAITS_JOURS = 14          # seulement les éditions récentes : des faits que le lecteur a pu voir passer
+MOTS_MIN = 3              # un mot du lexique entre au quiz s'il revient dans au moins 3 éditions ou actualités
+MOTS_EXCLUS = {"aura", "land", "majors", "franchise", "convention", "vox", "assurance"}      # sens trop ambigus hors contexte
+
+
+def ecrire_nombre(v: float, decimales: int) -> str:
+    t = f"{v:,.{decimales}f}".replace(",", "\u00a0").replace(".", ",")
+    return t
+
+
+def leurres(stat: str) -> list[str]:
+    """Trois chiffres faux mais plausibles, même unité et même précision que le vrai (« 1,45 % » → « 0,73 % »…)."""
+    m = NOMBRE.search(stat)
+    brut = m.group(0)
+    decimales = len(brut.split(",")[1]) if "," in brut else 0
+    v = float(re.sub(r"[ \u00a0\u202f]", "", brut).replace(",", "."))
+    pourcent = "%" in stat[m.end():m.end() + 3]
+    sortie = []
+    for f in FACTEURS:
+        x = round(v * f, decimales)
+        if x <= 0 or x == v or (pourcent and x >= 100):
+            continue
+        faux = stat[:m.start()] + ecrire_nombre(x, decimales) + stat[m.end():]
+        if faux not in sortie and faux != stat:
+            sortie.append(faux)
+        if len(sortie) == 3:
+            break
+    return sortie
+
+
+def questions_faits(aujourdhui: dt.date) -> list[dict]:
+    """Un chiffre-clé par édition publiée (« phrase à retenir »), à retrouver dans la phrase de l'essentiel qui le contient."""
     sortie = []
     for f in sorted(PREVIEWS.glob("*.content.json")):
         jour = f.name.split(".")[0]
@@ -58,29 +94,61 @@ def questions_editions(aujourdhui: dt.date) -> list[dict]:
             date = dt.date.fromisoformat(jour)
         except ValueError:
             continue
-        if jour in EXCLUES or date > aujourdhui or not (ARCHIVES / f"{jour}.html").exists():
+        if jour in EXCLUES or date > aujourdhui or (aujourdhui - date).days >= FAITS_JOURS or not (ARCHIVES / f"{jour}.html").exists():
             continue
         try:
             c = json.loads(f.read_text(encoding="utf-8"))
         except (OSError, ValueError):
             continue
-        cartes = c.get("cards") or {}
-        choix = [(k, texte(v.get("h3", "")), v.get("pct")) for k, v in cartes.items() if isinstance(v, dict)]
-        if len(choix) != 3 or any(not h or not isinstance(p, (int, float)) for _, h, p in choix):
+        stat = texte(c.get("phrase_a_retenir_stat") or "")
+        if not stat or len(NOMBRE.findall(stat)) != 1 or re.search(MOIS, stat) or re.fullmatch(r"(19|20)\d\d", stat):
             continue
-        if len({p for _, _, p in choix}) != 3:          # deux scénarios à égalité : pas de bonne réponse unique
+        for phrase in c.get("essentiel_box") or []:
+            t = texte(phrase)
+            i = t.find(stat)
+            if i < 0 or t.endswith("?") or re.search(r"\d\s*(à|et|ou)\s*$", t[:i]):      # « de 3 à 5 ans » : la réponse serait ambiguë
+                continue
+            faux = leurres(stat)
+            if len(faux) == 3:
+                sortie.append({"j": jour, "p": t[:i], "a": t[i + len(stat):], "o": [stat] + faux})
+            break
+    return sortie
+
+
+def _plat(s: str) -> str:
+    import unicodedata
+    return " " + re.sub(r"[^a-z0-9]+", " ", unicodedata.normalize("NFD", (s or "").lower()).encode("ascii", "ignore").decode()) + " "
+
+
+def textes_actualite() -> list[str]:
+    """Textes où l'on compte les mots : toutes les éditions et les actualités de la semaine."""
+    docs = [_plat(f.read_text(encoding="utf-8")) for f in PREVIEWS.glob("*.content.json")]
+    try:
+        act = json.loads((RACINE / "data" / "actualite.json").read_text(encoding="utf-8"))
+        docs += [_plat((it.get("titre_fr") or it.get("titre") or "") + " " + (it.get("en_clair") or ""))
+                 for items in (act.get("jours") or {}).values() for it in items]
+    except (OSError, ValueError):
+        pass
+    return docs
+
+
+def mots_courants(lex: list[dict], docs: list[str]) -> list[dict]:
+    """Seulement les mots qui reviennent souvent dans l'actualité (inflation, OTAN, PIB…), pas les termes rares."""
+    sortie = []
+    for x in lex:
+        t = _plat(x["t"]).strip()
+        if len(t) < 3 or t in MOTS_EXCLUS:
             continue
-        q = texte(c.get("question_text", ""))
-        if not q:
-            continue
-        sortie.append({"j": jour, "q": q, "c": [[h, p, LIBELLES.get(k, k)] for k, h, p in choix]})
+        if sum(1 for d in docs if f" {t} " in d) >= MOTS_MIN:
+            sortie.append(x)
     return sortie
 
 
 def banque(aujourdhui: dt.date | None = None) -> dict:
     aujourdhui = aujourdhui or dt.date.today()
     lex = questions_lexique(GLOSSAIRE.read_text(encoding="utf-8")) if GLOSSAIRE.exists() else []
-    return {"lex": lex, "ed": questions_editions(aujourdhui)}
+    lex = mots_courants(lex, textes_actualite())
+    return {"lex": lex, "faits": questions_faits(aujourdhui)}
 
 
 JS = """<script>
@@ -98,16 +166,14 @@ JS = """<script>
              choix: melange([{ l: item.d, ok: true }].concat(autres.map(function (x) { return { l: x.d }; }))),
              apres: '' };
   }
-  function edition(item) {
-    var max = item.c.reduce(function (m, c) { return c[1] > m[1] ? c : m; });
-    return { genre: 'Édition du ' + jour(item.j),
-             texte: item.q + ' Quel scénario jugions-nous le plus probable ?',
-             choix: melange(item.c.map(function (c) { return { l: c[0], ok: c === max, pct: c[1] }; })),
-             apres: '<a href="archives/' + item.j + '.html">Lire l’édition →</a>' };
+  function fait(item) {
+    return { genre: 'L’actu · ' + jour(item.j), texte: 'Complétez : « ' + item.p + '…' + item.a + ' »',
+             choix: melange(item.o.map(function (o, i) { return { l: o, ok: i === 0 }; })),
+             apres: '<a href="archives/' + item.j + '.html">Lire l’édition du ' + jour(item.j) + ' →</a>' };
   }
   function tirer() {
-    var nEd = Math.min(B.ed.length, Math.floor(N / 2)), nLex = Math.min(B.lex.length, N - nEd);
-    return melange(melange(B.ed).slice(0, nEd).map(edition).concat(melange(B.lex).slice(0, nLex).map(lexique)));
+    var nF = Math.min(B.faits.length, Math.floor(N / 2)), nLex = Math.min(B.lex.length, N - nF);
+    return melange(melange(B.faits).slice(0, nF).map(fait).concat(melange(B.lex).slice(0, nLex).map(lexique)));
   }
   function haut() { if (zone.getBoundingClientRect().top < 0) zone.scrollIntoView({ block: 'start' }); }
   function afficher() {
@@ -127,7 +193,6 @@ JS = """<script>
       b.disabled = true;
       var c = q.choix[j];
       if (c.ok) b.classList.add('qz-bon'); else if (j === i) b.classList.add('qz-faux');
-      if (c.pct != null) b.insertAdjacentHTML('beforeend', '<span class="qz-pct">' + c.pct + '\\u00a0%%</span>');
     });
     var s = zone.querySelector('.qz-suite');
     s.hidden = false;
@@ -169,7 +234,6 @@ CSS = """
   .qz-c:disabled{ cursor:default; opacity:.6; }
   .qz-c.qz-bon{ opacity:1; border-color:#4caf7a; background:color-mix(in srgb,#4caf7a 14%,var(--surface,#16130f)); }
   .qz-c.qz-faux{ opacity:1; border-color:#d9574a; background:color-mix(in srgb,#d9574a 14%,var(--surface,#16130f)); }
-  .qz-pct{ flex:none; font-family:"JetBrains Mono",monospace; font-size:.8rem; color:var(--paper-dim); }
   .qz-suite{ margin-top:18px; }
   .qz-verdict{ margin:0 0 6px; font-weight:600; } .qz-verdict.ok{ color:#6fcf97; } .qz-verdict.ko{ color:#ef8a7e; }
   .qz-plus{ margin:0 0 14px; color:var(--paper-dim); } .qz-plus a{ color:var(--gold); }
@@ -191,7 +255,7 @@ def contenu(b: dict) -> str:
         '<p class="actu-sous">Dix questions tirées au hasard. Sans inscription.</p>',
         "</div></section>",
         '<section class="actu-bloc"><div class="wrap qz-z" id="quiz" aria-live="polite">',
-        '<div class="qz-intro"><p>Les mots de l’actualité, et les scénarios que nous avions jugés les plus probables. '
+        '<div class="qz-intro"><p>Des faits et des chiffres tirés de nos éditions, et les mots de l’actualité. '
         'Chaque partie tire de nouvelles questions.</p>'
         '<button type="button" class="qz-go" id="qz-start">Commencer</button></div>',
         '<noscript><p>Le quiz a besoin de JavaScript.</p></noscript>',
