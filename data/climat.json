@@ -212,64 +212,71 @@
    "variation": -6
   },
   "2026-12-15": {
-   "score": 31,
+   "score": 34,
    "etiquette": "Prudence",
-   "nb": 75,
+   "nb": 36,
    "cote": "off",
    "facteurs": [
     {
-     "id": "israel-le-nouveau-premier-ministre-eisenkot-approuve-une-com",
-     "titre": "Israël : le nouveau gouvernement lance une enquête sur les failles du 7 octobre",
+     "id": "c-est-une-perte-pour-tout-le-bresil-la-mort-du-chef-raoni-em",
+     "titre": "Le chef indigène Raoni, icône de la défense de l'Amazonie, est mort",
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "part": 8
+    },
+    {
+     "id": "fleuves-et-oiseaux-voici-a-quoi-vont-ressembler-les-futurs-b",
+     "titre": "Les nouveaux billets en euros, avec des oiseaux et des cours d’eau, suscitent une polémique en France",
      "sens": "off",
      "facteur": "avis du modèle",
      "part": 7
     },
     {
-     "id": "des-cameras-filment-la-violence-du-seisme-dans-le-nord-ouest",
-     "titre": "Un séisme de magnitude 5,8 fait au moins 61 morts dans le nord-ouest de la Chine",
+     "id": "three-people-injured-after-planes-clip-tails-at-jfk-airport-",
+     "titre": "Deux avions se heurtent au sol à l'aéroport JFK de New York, trois blessés",
      "sens": "off",
      "facteur": "avis du modèle",
-     "part": 6
-    },
-    {
-     "id": "le-royaume-uni-accuse-la-russie-d-une-cyberattaque-ayant-vis",
-     "titre": "Le Royaume-Uni accuse la Russie d'une cyberattaque contre son secteur énergétique",
-     "sens": "off",
-     "facteur": "avis du modèle",
-     "part": 6
+     "part": 7
     }
    ],
-   "variation": 3
+   "variation": 6
   },
   "2026-12-16": {
-   "score": 37,
-   "etiquette": "Prudence",
-   "nb": 110,
-   "cote": "off",
+   "score": 42,
+   "etiquette": "Neutre",
+   "nb": 71,
+   "cote": "les deux",
    "facteurs": [
     {
-     "id": "israel-le-nouveau-premier-ministre-eisenkot-approuve-une-com",
-     "titre": "Israël : le nouveau gouvernement lance une enquête sur les failles du 7 octobre",
-     "sens": "off",
+     "id": "l-ue-et-l-inde-signent-un-accord-commercial-creant-la-plus-g",
+     "titre": "L'Inde et l'UE signent un accord commercial majeur dans un contexte de guerre tarifaire de Trump",
+     "sens": "on",
      "facteur": "avis du modèle",
-     "part": 5
+     "part": 8
     },
     {
-     "id": "des-cameras-filment-la-violence-du-seisme-dans-le-nord-ouest",
-     "titre": "Un séisme de magnitude 5,8 fait au moins 61 morts dans le nord-ouest de la Chine",
+     "id": "un-agent-federal-americain-inculpe-pour-le-meurtre-d-alex-pr",
+     "titre": "Un agent de l'immigration américain inculpé pour le meurtre d'Alex Pretti reste en fuite",
      "sens": "off",
      "facteur": "avis du modèle",
-     "part": 5
+     "part": 4
     },
     {
-     "id": "le-royaume-uni-accuse-la-russie-d-une-cyberattaque-ayant-vis",
-     "titre": "Le Royaume-Uni accuse la Russie d'une cyberattaque contre son secteur énergétique",
+     "id": "le-gouvernement-du-venezuela-gracie-1200-personnes-dont-des-",
+     "titre": "Le Venezuela gracie 1200 personnes, dont des prisonniers politiques",
+     "sens": "on",
+     "facteur": "avis du modèle",
+     "part": 4
+    },
+    {
+     "id": "c-est-une-perte-pour-tout-le-bresil-la-mort-du-chef-raoni-em",
+     "titre": "Le chef indigène Raoni, icône de la défense de l'Amazonie, est mort",
      "sens": "off",
      "facteur": "avis du modèle",
      "part": 4
     }
    ],
-   "variation": 6
+   "variation": 8
   },
   "2026-12-17": {
    "score": 32,
@@ -299,7 +306,7 @@
      "part": 5
     }
    ],
-   "variation": -5
+   "variation": -10
   },
   "2026-12-18": {
    "score": 34,
@@ -362,9 +369,9 @@
    "variation": -7
   },
   "2026-12-20": {
-   "score": 29,
+   "score": 30,
    "etiquette": "Prudence",
-   "nb": 106,
+   "nb": 102,
    "cote": "off",
    "facteurs": [
     {
@@ -389,7 +396,37 @@
      "part": 4
     }
    ],
-   "variation": 2
+   "variation": 3
+  },
+  "2026-12-21": {
+   "score": 22,
+   "etiquette": "Prudence",
+   "nb": 91,
+   "cote": "off",
+   "facteurs": [
+    {
+     "id": "l-avant-premiere-officielle-de-dune-3-annulee-en-chine-apres",
+     "titre": "Des avant-premières de Dune : Troisième Partie annulées en Chine après une allusion au dalaï-lama",
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "part": 5
+    },
+    {
+     "id": "luigi-mangione-condamne-a-35-ans-de-prison-pour-le-meurtre-d",
+     "titre": "Luigi Mangione condamné à 35 ans de prison pour le meurtre d’un patron d’assurance à New York",
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "part": 5
+    },
+    {
+     "id": "409-000-dollars-de-gains-un-militaire-americain-reconnu-coup",
+     "titre": "Un militaire américain reconnu coupable pour des paris sur la chute de Maduro",
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "part": 4
+    }
+   ],
+   "variation": -8
   }
  }
 }

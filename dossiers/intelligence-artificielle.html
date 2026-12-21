@@ -14,20 +14,20 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Scénario">
 <link rel="stylesheet" href="../assets/pwa-install.css">
-<meta name="description" content="Les machines qui écrivent ou décident, et les grandes entreprises qui les fabriquent… Chaque étape datée et les scénarios de Scénario. Mis à jour le dimanche 20 décembre 2026.">
+<meta name="description" content="Les machines qui écrivent ou décident, et les grandes entreprises qui les fabriquent… Chaque étape datée et les scénarios de Scénario. Mis à jour le lundi 21 décembre 2026.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Scénario">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:url" content="https://lesscenarios.fr/dossiers/intelligence-artificielle.html">
 <meta property="og:title" content="Intelligence artificielle : l&#x27;actualité jour après jour — Scénario">
-<meta property="og:description" content="Les machines qui écrivent ou décident, et les grandes entreprises qui les fabriquent… Chaque étape datée et les scénarios de Scénario. Mis à jour le dimanche 20 décembre 2026.">
+<meta property="og:description" content="Les machines qui écrivent ou décident, et les grandes entreprises qui les fabriquent… Chaque étape datée et les scénarios de Scénario. Mis à jour le lundi 21 décembre 2026.">
 <meta property="og:image" content="https://lesscenarios.fr/assets/social/dossiers/intelligence-artificielle.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Scénario — dossier : Intelligence artificielle">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Intelligence artificielle : l&#x27;actualité jour après jour — Scénario">
-<meta name="twitter:description" content="Les machines qui écrivent ou décident, et les grandes entreprises qui les fabriquent… Chaque étape datée et les scénarios de Scénario. Mis à jour le dimanche 20 décembre 2026.">
+<meta name="twitter:description" content="Les machines qui écrivent ou décident, et les grandes entreprises qui les fabriquent… Chaque étape datée et les scénarios de Scénario. Mis à jour le lundi 21 décembre 2026.">
 <meta name="twitter:image" content="https://lesscenarios.fr/assets/social/dossiers/intelligence-artificielle.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -662,6 +662,56 @@
   .lect-bas button{ flex:1 1 0; font:inherit; font-weight:600; font-size:.95rem; border-radius:999px; padding:12px 14px; cursor:pointer; border:1px solid var(--hairline); background:none; color:var(--paper); }
   .lect-suiv{ background:var(--gold) !important; color:#14110c !important; border-color:var(--gold) !important; }
   .lect-bas button:disabled{ opacity:.35; cursor:default; }
+  .lect-jc{ padding:18px 0 8px; }
+  .lect-jc.vers-ancien{ animation:lect-entre-d .3s cubic-bezier(.2,.7,.2,1); } .lect-jc.vers-recent{ animation:lect-entre-g .3s cubic-bezier(.2,.7,.2,1); }
+  .jc-haut{ display:flex; flex-direction:column; } .jc-g{ display:contents; } .jc-haut .jc-ligne{ order:3; }
+  @media (min-width:700px){
+    .jc-haut{ display:grid; grid-template-columns:1fr 250px; gap:8px 28px; align-items:center; }
+    .jc-g{ display:block; } .jc-haut .jc-ligne{ justify-content:flex-start; }
+    .jc-cadran{ margin:0; max-width:none; }
+  }
+  .jc-meteo{ display:flex; align-items:center; gap:14px; margin:4px 0 6px; }
+  .jc-ico{ font-size:3.4rem; line-height:1; filter:drop-shadow(0 4px 14px rgba(0,0,0,.4)); animation:jc-flotte 4s ease-in-out infinite; }
+  @keyframes jc-flotte{ 0%,100%{ transform:translateY(0); } 50%{ transform:translateY(-4px); } }
+  .jc-titre{ font-family:"Fraunces",Georgia,serif; font-size:1.6rem; line-height:1.15; margin:0 0 4px; font-weight:600; text-wrap:balance; }
+  .jc-phrase{ margin:0; color:var(--paper-dim); font-size:1rem; }
+  .jc-cadran{ position:relative; max-width:300px; margin:10px auto 0; }
+  .jc-cadran svg{ display:block; width:100%; height:auto; overflow:visible; }
+  .jc-aig{ transform-box:view-box; transform-origin:110px 110px; }
+  .jc-cadran .jc-score{ margin:8px 0 0; text-align:center; font-family:"Fraunces",Georgia,serif; line-height:1; }
+  .jc-cadran .jc-score b{ font-size:2.6rem; font-weight:600; font-variant-numeric:tabular-nums; text-shadow:0 2px 10px rgba(0,0,0,.6); }
+  .jc-cadran .jc-score span{ font-family:"JetBrains Mono",monospace; font-size:.8rem; color:var(--paper-dim); margin-left:3px; }
+  .jc-bornes{ display:flex; justify-content:space-between; margin:6px 0 0; font-family:"JetBrains Mono",monospace; font-size:.62rem; letter-spacing:.08em; text-transform:uppercase; font-weight:600; }
+  .jc-bornes span{ opacity:.55; } .jc-bornes .actif{ opacity:1; } .jc-bornes .lr-off{ color:#6fa0ff; } .jc-bornes .lr-on{ color:#ff6a5e; }
+  .jc-ligne{ display:flex; justify-content:center; align-items:center; gap:10px 14px; flex-wrap:wrap; margin:14px 0 0; }
+  .jc-sens{ font-family:"JetBrains Mono",monospace; font-size:.7rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; padding:4px 10px; border-radius:999px; }
+  .jc-off{ color:#9cc0ff; background:rgba(47,111,224,.22); } .jc-on{ color:#ffb0a8; background:rgba(224,68,58,.22); } .jc-n{ color:var(--paper); background:rgba(255,255,255,.1); }
+  .jc-var{ font-size:.92rem; color:var(--paper-dim); } .jc-var b{ font-family:"JetBrains Mono",monospace; font-weight:700; }
+  .jc-var.jc-chaud b{ color:#ff6a5e; } .jc-var.jc-froid b{ color:#6fa0ff; } .jc-var i{ font-style:normal; font-size:.78rem; }
+  .lect-jc .jc-l2{ margin-top:22px; }
+  .jc-fac{ list-style:none; margin:0; padding:0; }
+  .jc-fac li{ display:flex; gap:10px; align-items:baseline; padding:9px 0; border-top:1px solid var(--hairline); line-height:1.4; font-size:.98rem; }
+  .jc-fac li:first-child{ border-top:0; padding-top:2px; }
+  .jc-fl{ flex:none; font-size:.7rem; width:12px; text-align:center; background:none; }
+  .jc-fl.jc-off{ color:#6fa0ff; background:none; } .jc-fl.jc-on{ color:#ff6a5e; background:none; } .jc-fl.jc-n{ color:var(--paper-dim); background:none; }
+  @media (prefers-reduced-motion: reduce){ .jc-ico{ animation:none; } }
+  @media (max-width:699px){
+    .lect-jc{ padding-top:10px; }
+    .jc-meteo{ gap:12px; margin-bottom:0; }
+    .jc-ico{ font-size:2.6rem; }
+    .jc-titre{ font-size:1.28rem; margin-bottom:2px; }
+    .jc-phrase{ font-size:.9rem; }
+    .jc-cadran{ max-width:200px; margin-top:6px; }
+    .jc-cadran .jc-score{ margin-top:2px; } .jc-cadran .jc-score b{ font-size:2.1rem; }
+    .jc-bornes{ margin-top:-14px; }
+    .jc-ligne{ margin-top:10px; }
+    .lect-jc .jc-l2{ margin-top:14px; margin-bottom:6px; }
+    .jc-fac li{ padding:6px 0; font-size:.9rem; line-height:1.35; }
+    .jc-pied{ margin-top:10px; padding-top:8px; font-size:.85rem; }
+  }
+  .jc-pied{ display:flex; justify-content:space-between; align-items:baseline; gap:12px; flex-wrap:wrap; margin:18px 0 0; padding-top:12px; border-top:1px solid var(--hairline); color:var(--paper-dim); font-size:.9rem; }
+  .jc-pied b{ color:var(--paper); }
+  .jc-pied a{ color:var(--gold); text-decoration:none; font-weight:600; }
   .lect-fin{ padding:24px 0; }
   .lect-fin h2{ font-family:"Fraunces",Georgia,serif; font-size:1.5rem; line-height:1.25; margin:0 0 12px; text-wrap:balance; }
   .lect-fin p{ color:var(--paper-dim); line-height:1.5; }
@@ -710,6 +760,8 @@
     .lect-scene .lect-carte .nw-meta .nw-tag{ padding:3px 10px; border-radius:999px; background:var(--gold); color:#14110c; font-weight:700; font-size:.62rem; letter-spacing:.07em; line-height:1.4; }
     .lect-scene .lect-carte .nw-meta .nw-tag .dm-ic{ display:inline-block; width:1.1em; height:1.1em; margin-right:.45em; vertical-align:-.2em; }
     .lect-scene .lect-carte .nw-meta .lect-cred{ position:static; order:9; flex:0 1 auto; max-width:100%; margin-left:auto; padding:0; background:none; border-radius:0; text-align:right; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+      font-family:"JetBrains Mono",monospace; font-size:.58rem; letter-spacing:.03em; color:var(--paper-dim); text-shadow:0 1px 8px rgba(0,0,0,.8); }
+    .lect-rew .lect-cred{ grid-column:1 / -1; grid-row:2; position:static; margin:0; padding:0; background:none; border-radius:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
       font-family:"JetBrains Mono",monospace; font-size:.58rem; letter-spacing:.03em; color:var(--paper-dim); text-shadow:0 1px 8px rgba(0,0,0,.8); }
     .lect-rail-bas .lect-sens{ margin:3px 0 0; }
     .lect-scene .lect-carte > .nw-fig{ aspect-ratio:auto; height:clamp(100px, 20dvh, 230px); margin:0 0 8px; border-radius:14px; }
@@ -1116,7 +1168,7 @@
   @media (max-width:520px){ .dos-it{ padding:12px 14px 10px; } }
 
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "CollectionPage", "name": "Intelligence artificielle : l'actualité jour après jour — Scénario", "url": "https://lesscenarios.fr/dossiers/intelligence-artificielle.html", "inLanguage": "fr", "datePublished": "2026-12-09", "dateModified": "2026-12-20", "author": {"@type": "Person", "name": "Olivier Bertrand"}, "publisher": {"@type": "Organization", "name": "Scénario", "url": "https://lesscenarios.fr/", "logo": {"@type": "ImageObject", "url": "https://lesscenarios.fr/assets/logo-512.png", "width": 512, "height": 512}}, "isPartOf": {"@type": "WebSite", "name": "Scénario", "url": "https://lesscenarios.fr/"}, "mainEntity": {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "OpenAI affirme avoir résolu un problème mathématique du prix du millénaire", "url": "https://phys.org/news/2026-12-ai-famous-millennium-math-problems.html"}, {"@type": "ListItem", "position": 2, "name": "L'Open Home Foundation défend la confidentialité dans la maison connectée", "url": "https://www.clubic.com/dossier-643603-vous-ne-devriez-pas-avoir-a-accepter-un-grand-modele-pour-allumer-une-lumiere---interview-open-home-foundation.html"}, {"@type": "ListItem", "position": 3, "name": "Des États poursuivent OpenAI, Anthropic et d'autres laboratoires pour stopper le développement de l'IA de pointe", "url": "https://www.bbc.co.uk/news/articles/c3pw4glkp202o?at_medium=RSS&at_campaign=rss"}, {"@type": "ListItem", "position": 4, "name": "La Chine tient un avantage sur les États-Unis dans la guerre des puces d'IA", "url": "https://www.wsj.com/tech/china-has-the-u-s-over-a-barrel-in-the-fight-over-ai-chip-exports-dc17028f?mod=rss_markets_main"}, {"@type": "ListItem", "position": 5, "name": "Anthropic publie 270 conjectures en biologie et offre des bourses aux chercheurs", "url": "https://www.nytimes.com/2026/12/17/science/anthropic-conjectures-biology-ai.html"}, {"@type": "ListItem", "position": 6, "name": "Anthropic offre 100 millions de dollars pour vérifier les découvertes biologiques de son IA Claude", "url": "https://www.scientificamerican.com/article/claude-mined-genetic-data-for-possible-discoveries-anthropic-is-asking-scientists-to-help-test-them/"}, {"@type": "ListItem", "position": 7, "name": "Une famille poursuit Elon Musk et SpaceX après le suicide d'un homme endetté", "url": "https://www.straitstimes.com/world/united-states/musk-spacex-sued-over-claims-groks-advice-pushed-a-man-into-gambling-debt-suicide"}, {"@type": "ListItem", "position": 8, "name": "Le ministre du Commerce américain annonce une inculpation dans l'affaire Nvidia", "url": "https://www.euronews.com/2026/12/17/us-commerce-chief-lutnick-says-alice-huang-will-be-indicted-very-soon"}, {"@type": "ListItem", "position": 9, "name": "Plus de 200 millions de dollars de puces Nvidia volées retrouvées dans deux camions en Californie", "url": "https://www.euronews.com/2026/12/17/california-police-chase-uncovers-200-million-of-stolen-nvidia-chips"}, {"@type": "ListItem", "position": 10, "name": "L'intelligence artificielle transforme les mathématiques, selon la revue Science", "url": "https://www.science.org/content/article/breakthrough-2026"}]}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://lesscenarios.fr/"}, {"@type": "ListItem", "position": 2, "name": "L'actualité", "item": "https://lesscenarios.fr/actualite.html"}, {"@type": "ListItem", "position": 3, "name": "Intelligence artificielle", "item": "https://lesscenarios.fr/dossiers/intelligence-artificielle.html"}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "CollectionPage", "name": "Intelligence artificielle : l'actualité jour après jour — Scénario", "url": "https://lesscenarios.fr/dossiers/intelligence-artificielle.html", "inLanguage": "fr", "datePublished": "2026-12-09", "dateModified": "2026-12-21", "author": {"@type": "Person", "name": "Olivier Bertrand"}, "publisher": {"@type": "Organization", "name": "Scénario", "url": "https://lesscenarios.fr/", "logo": {"@type": "ImageObject", "url": "https://lesscenarios.fr/assets/logo-512.png", "width": 512, "height": 512}}, "isPartOf": {"@type": "WebSite", "name": "Scénario", "url": "https://lesscenarios.fr/"}, "mainEntity": {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "OpenAI affirme avoir résolu un problème mathématique du prix du millénaire", "url": "https://phys.org/news/2026-12-ai-famous-millennium-math-problems.html"}, {"@type": "ListItem", "position": 2, "name": "L'Open Home Foundation défend la confidentialité dans la maison connectée", "url": "https://www.clubic.com/dossier-643603-vous-ne-devriez-pas-avoir-a-accepter-un-grand-modele-pour-allumer-une-lumiere---interview-open-home-foundation.html"}, {"@type": "ListItem", "position": 3, "name": "Des États poursuivent OpenAI, Anthropic et d'autres laboratoires pour stopper le développement de l'IA de pointe", "url": "https://www.bbc.co.uk/news/articles/c3pw4glkp202o?at_medium=RSS&at_campaign=rss"}, {"@type": "ListItem", "position": 4, "name": "La Chine tient un avantage sur les États-Unis dans la guerre des puces d'IA", "url": "https://www.wsj.com/tech/china-has-the-u-s-over-a-barrel-in-the-fight-over-ai-chip-exports-dc17028f?mod=rss_markets_main"}, {"@type": "ListItem", "position": 5, "name": "Anthropic publie 270 conjectures en biologie et offre des bourses aux chercheurs", "url": "https://www.nytimes.com/2026/12/17/science/anthropic-conjectures-biology-ai.html"}, {"@type": "ListItem", "position": 6, "name": "Anthropic offre 100 millions de dollars pour vérifier les découvertes biologiques de son IA Claude", "url": "https://www.scientificamerican.com/article/claude-mined-genetic-data-for-possible-discoveries-anthropic-is-asking-scientists-to-help-test-them/"}, {"@type": "ListItem", "position": 7, "name": "Une famille poursuit Elon Musk et SpaceX après le suicide d'un homme endetté", "url": "https://www.straitstimes.com/world/united-states/musk-spacex-sued-over-claims-groks-advice-pushed-a-man-into-gambling-debt-suicide"}, {"@type": "ListItem", "position": 8, "name": "Le ministre du Commerce américain annonce une inculpation dans l'affaire Nvidia", "url": "https://www.euronews.com/2026/12/17/us-commerce-chief-lutnick-says-alice-huang-will-be-indicted-very-soon"}, {"@type": "ListItem", "position": 9, "name": "Plus de 200 millions de dollars de puces Nvidia volées retrouvées dans deux camions en Californie", "url": "https://www.euronews.com/2026/12/17/california-police-chase-uncovers-200-million-of-stolen-nvidia-chips"}, {"@type": "ListItem", "position": 10, "name": "L'intelligence artificielle transforme les mathématiques, selon la revue Science", "url": "https://www.science.org/content/article/breakthrough-2026"}]}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://lesscenarios.fr/"}, {"@type": "ListItem", "position": 2, "name": "L'actualité", "item": "https://lesscenarios.fr/actualite.html"}, {"@type": "ListItem", "position": 3, "name": "Intelligence artificielle", "item": "https://lesscenarios.fr/dossiers/intelligence-artificielle.html"}]}]}</script>
 </head>
 <body>
 
@@ -1150,7 +1202,7 @@
 <p class="actu-label">Dossier</p>
 <h1>Intelligence artificielle</h1>
 <p class="actu-sous">Les machines qui écrivent ou décident, et les grandes entreprises qui les fabriquent.</p>
-<p class="actu-maj">Mis à jour le <time datetime="2026-12-20">dimanche 20 décembre 2026</time> · 47 actualités depuis le mercredi 9 décembre</p>
+<p class="actu-maj">Mis à jour le <time datetime="2026-12-21">lundi 21 décembre 2026</time> · 47 actualités depuis le mercredi 9 décembre</p>
 <p class="actu-maj dos-signature">Publié par <a href="../le-projet.html">Scénario</a> · Directeur de la publication : Olivier Bertrand</p>
 </div></section>
 <section class="actu-bloc" id="scenarios"><div class="wrap dos-corps"><h2 class="actu-label">Ce que Scénario en dit</h2><ul class="dos-eds"><li><time datetime="2026-11-19">jeudi 19 novembre 2026</time><a href="../archives/2026-11-19.html">Nvidia&nbsp;: la démission de Jensen Huang fait-elle craquer la bulle de l&#x27;IA&nbsp;?</a></li></ul></div></section>

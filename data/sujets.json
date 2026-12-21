@@ -1,7 +1,7 @@
 {
   "version": 2,
   "meta": {
-    "md_sha256": "fdbcfbef6cf4a4691476c3e6aa91d815d3dfc878353d8bb1758dd12826257b68"
+    "md_sha256": "7c373e655deb994b52adcd01ec573678738b391a844147fae5f175b7ef34d858"
   },
   "preambule": "# Sujets prioritaires — Scénario\n\nCe fichier pilote le choix des sujets. **Avant l'auto-sélection**, la routine lit ce fichier :\nelle prend le **premier sujet non coché** de la section qui correspond au **registre du jour**,\nle traite (en gardant le format et les restrictions habituelles), puis **coche la case**.\nSi la section du jour est vide ou tout est coché → elle repasse en **auto-sélection normale**.\n\n**Comment l'utiliser :**\n- L'ordre = l'ordre de priorité (le sujet le plus haut est traité en premier).\n- `- [ ]` = à traiter · `- [x]` = déjà publié (la routine coche toute seule).\n- Ajoute / réordonne / supprime des lignes quand tu veux.\n- Une ligne dans « 🔥 Priorité absolue » passe **avant tout**, quel que soit le jour.\n\n> **Règle d'or — ne jamais l'oublier.** Chaque sujet est une **problématique à issue ouverte**, avec **3 scénarios derrière** (favorable / stable / dégradé). L'accroche peut être courte et percutante pour attraper le lecteur, mais la question posée doit **toujours pouvoir se trancher en trois scénarios chiffrés** — sinon, ce n'est pas un sujet pour Scénario.\n\n**Chaque sujet est un DOSSIER** (depuis le 1er octobre 2026) : sous sa ligne, des commentaires étiquetés donnent son\n`id`, son `contexte` (ce qui se passe, à vérifier), son `rationnel` (pourquoi ce sujet, pourquoi l'issue est ouverte),\nses `mots-clés` (de quoi chercher les articles), ses scénarios en brouillon, ses pistes de sources. Quand tu retiens un\nsujet : recopie son `id` exact dans `sujet.origine_id` du brief, lance tes recherches avec ses mots-clés, et vérifie ses\nfaits (jamais recopiés sans confirmation). `python scripts/edition/sujets.py prochain` affiche le dossier du sujet du jour.\n\n---",
   "sections": [
@@ -730,6 +730,103 @@
         {
           "type": "commentaire",
           "texte": "Registre scindé le 12 août (retour utilisateur) : la géopolitique dure (conflits, diplomatie, États) et l'économie mondiale (marchés, monnaies, dette, matières premières) partageaient jusque-là le même slot du lundi, ce qui tassait deux blocs très différents dans une seule file. L'économie mondiale a sa propre section dimanche (voir plus bas) — la case libérée vient de la fusion des deux jours culture (française + internationale) en un seul, samedi. **Règle de classement pour les sujets à cheval sur les deux** (ex. guerres commerciales, tarifs douaniers) : si l'enjeu central est un rapport de force entre États (qui menace qui, qui négocie quoi) → géopolitique/lundi ; si l'enjeu central est un indicateur chiffré ou un marché (prix, taux, dette, cours) → économie/dimanche. Cas tranchés le 12 août à titre d'exemple : \"Guerre commerciale USA-Chine\" reste ici (framing État contre État, guerre froide) ; \"Droits de douane de Trump\" part en économie (contenu réel = batailles judiciaires et chiffres de recettes tarifaires, pas un rapport de force diplomatique). Les vieilles éditions déjà publiées gardent leur tag d'origine (`geopolitique`), jamais retaggées rétroactivement — voir docs/tags.md."
+        },
+        {
+          "type": "sujet",
+          "id": "geopolitique-le-senat-americain-bloquera-t-il-le-budget-de",
+          "titre": "Le Sénat américain bloquera-t-il le budget de la défense pour la première fois depuis 60 ans ?",
+          "question": "Le blocage du NDAA au Sénat américain va-t-il aboutir à une adoption tardive, un budget réduit ou une rupture historique du financement militaire ?",
+          "tag": "Géopolitique",
+          "statut": "a_traiter",
+          "validation": "valide",
+          "contexte": "Le 21 décembre 2026, le Sénat américain a bloqué le National Defense Authorization Act (NDAA), un projet de loi de défense estimé à environ 1 000 milliards de dollars, menaçant de mettre fin à une séquence de plus de six décennies d'adoption annuelle bipartisane. Le vote a échoué largement sur des lignes partisanes, n'atteignant pas le seuil de 60 voix requis pour avancer. Le président Donald Trump avait cherché une forte augmentation des dépenses du Pentagone via cette législation. Une tentative de dernière minute pour relancer le texte a également échoué.",
+          "rationnel": "La question : Le blocage du NDAA au Sénat américain va-t-il aboutir à une adoption tardive, un budget réduit ou une rupture historique du financement militaire ? L'issue est ouverte car le Sénat n'a pas atteint le seuil de 60 voix requis, malgré une tentative de dernière minute, et le vote a échoué largement sur des lignes partisanes. Le président Trump cherche une forte augmentation des dépenses du Pentagone, mais l'opposition démocrate et les divisions internes pourraient soit forcer un compromis avec un budget réduit, soit prolonger l'impasse jusqu'à une rupture de la séquence de six décennies d'adoption annuelle. Pour un lecteur français, l'enjeu est la capacité des États-Unis à maintenir leur engagement militaire mondial, ce qui affecte directement la sécurité européenne et les équilibres de l'OTAN.",
+          "angle": null,
+          "a_verifier": "Montant exact du NDAA (1 000 ou 1 150 milliards ?), date du prochain vote, seuil exact de 60 voix, position des leaders démocrates et républicains.",
+          "mots_cles": [
+            "NDAA",
+            "Sénat américain",
+            "budget défense",
+            "Trump",
+            "Pentagone",
+            "blocage",
+            "1 000 milliards"
+          ],
+          "scenarios": {
+            "favorable": "Un compromis bipartisan est trouvé dans les semaines suivantes, le NDAA est adopté avec un budget proche des demandes de Trump, maintenant la séquence historique. Le financement militaire américain reste stable, rassurant les alliés de l'OTAN.",
+            "stable": "Le Sénat adopte un NDAA réduit après des négociations serrées, avec des coupes dans certaines dépenses demandées par Trump. La séquence est maintenue mais le budget est inférieur aux attentes, créant des tensions budgétaires au Pentagone.",
+            "degrade": "L'impasse persiste, le NDAA n'est pas adopté pour la première fois depuis 60 ans, entraînant un financement provisoire au niveau de l'année précédente. Cela affaiblit la crédibilité des États-Unis et provoque des inquiétudes parmi les alliés sur la fiabilité des engagements américains."
+          },
+          "echeance": null,
+          "sources": [
+            {
+              "titre": "New York Times — Senate Blocks $1.15 Trillion Defense Bill, Threatening to End Six-Decade Streak",
+              "url": "https://www.nytimes.com/2026/12/20/us/politics/senate-defense-bill-fisa-iran.html"
+            },
+            {
+              "titre": "Straits Times — US Senate blocks defence policy Bill, approves renewal of key surveillance law",
+              "url": "https://www.straitstimes.com/world/united-states/us-senate-blocks-defence-policy-bill-approves-renewal-of-key-surveillance-law"
+            },
+            {
+              "titre": "The Hindu — Defence bill fails to advance despite a six-decade streak of passage in Congress",
+              "url": "https://www.thehindu.com/news/international/defence-bill-fails-to-advance-despite-a-six-decade-streak-of-passage-in-congress/article71838950.ece"
+            },
+            {
+              "titre": "Hindustan Times — US Senate blocks $1 trillion defense bill despite a 6-decade streak of passage in Congress",
+              "url": "https://www.hindustantimes.com/world-news/us-news/us-senate-blocks-1-trillion-defense-bill-despite-a-6-decade-streak-of-passage-in-congress-101797806659674.html"
+            }
+          ],
+          "origine": "veille",
+          "note": "Origine : flux RSS du 2026-12-21 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 4 média(s) : Hindustan Times, New York Times, Straits Times, The Hindu. Pays : IN, SG, US. Registre de veille : geopolitique. Score de priorité 64/100 (rang 33). Titre d'origine : « Defence bill fails to advance despite a six-decade streak of passage in Congress ». Articles de départ : https://www.nytimes.com/2026/12/20/us/politics/senate-defense-bill-fisa-iran.html | https://www.straitstimes.com/world/united-states/us-senate-blocks-defence-policy-bill-approves-renewal-of-key-surveillance-law | https://www.thehindu.com/news/international/defence-bill-fails-to-advance-despite-a-six-decade-streak-of-passage-in-congress/article71838950.ece | https://www.hindustantimes.com/world-news/us-news/us-senate-blocks-1-trillion-defense-bill-despite-a-6-decade-streak-of-passage-in-congress-101797806659674.html. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+          "donnees": null,
+          "ajoute_le": "2026-12-21",
+          "publie_le": null,
+          "edition": null,
+          "enrichi_le": null
+        },
+        {
+          "type": "sujet",
+          "id": "geopolitique-trump-menace-t-il-d-intervenir-militairement-a",
+          "titre": "Trump menace-t-il d'intervenir militairement à Cuba ?",
+          "question": "Le président Trump va-t-il ordonner une action militaire à Cuba d'ici fin 2027, malgré l'opposition des démocrates au Congrès ?",
+          "tag": "Géopolitique",
+          "statut": "a_traiter",
+          "validation": "valide",
+          "contexte": "Le 21 décembre 2026, le président américain Donald Trump a déclaré : 'Quelque chose se produira probablement avec Cuba dans un avenir pas trop lointain.' Les démocrates au Congrès menacent une confrontation majeure pour bloquer toute action militaire. Aucune date précise n'a été donnée pour une éventuelle intervention.",
+          "rationnel": "La question : Le président Trump va-t-il ordonner une action militaire à Cuba d'ici fin 2027, malgré l'opposition des démocrates au Congrès ? L'issue est ouverte car Trump a déclaré que 'quelque chose se produira probablement avec Cuba dans un avenir pas trop lointain', mais les démocrates menacent une confrontation majeure au Congrès pour bloquer toute action militaire. L'enjeu pour un lecteur français est géopolitique : une intervention américaine à Cuba pourrait déstabiliser les Caraïbes, affecter les relations avec l'UE et provoquer une crise migratoire.",
+          "angle": null,
+          "a_verifier": "Vérifier les déclarations exactes de Trump et les positions des démocrates. Confirmer les échéances budgétaires ou législatives.",
+          "mots_cles": [
+            "Trump",
+            "Cuba",
+            "action militaire",
+            "Démocrates",
+            "Congrès américain",
+            "intervention"
+          ],
+          "scenarios": {
+            "favorable": "Trump renonce à une action militaire après des négociations avec les démocrates, qui obtiennent des garanties. Aucune intervention n'a lieu d'ici fin 2027.",
+            "stable": "Trump ordonne une action militaire limitée (frappes ciblées, déploiement naval) avant mi-2027, provoquant une crise politique mais sans guerre ouverte.",
+            "degrade": "Trump lance une invasion ou des bombardements massifs à Cuba d'ici fin 2027, déclenchant une guerre régionale et une opposition internationale majeure."
+          },
+          "echeance": null,
+          "sources": [
+            {
+              "titre": "Foreign Policy — Will Trump Take Military Action in Cuba?",
+              "url": "https://foreignpolicy.com/2026/12/17/trump-cuba-rubio-military-action-lutnick-nvidia/"
+            },
+            {
+              "titre": "Times of India — Trump eyes Cuba, but Democrats threaten big showdown over any military action",
+              "url": "https://timesofindia.indiatimes.com/world/us/trump-eyes-cuba-but-democrats-threaten-big-showdown-over-any-military-action/articleshow/136908796.cms"
+            }
+          ],
+          "origine": "veille",
+          "note": "Origine : flux RSS du 2026-12-21 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 2 média(s) : Foreign Policy, Times of India. Pays : IN, US. Registre de veille : geopolitique. Score de priorité 68/100 (rang 20). Titre d'origine : « Trump eyes Cuba, but Democrats threaten big showdown over any military action ». Articles de départ : https://foreignpolicy.com/2026/12/17/trump-cuba-rubio-military-action-lutnick-nvidia/ | https://timesofindia.indiatimes.com/world/us/trump-eyes-cuba-but-democrats-threaten-big-showdown-over-any-military-action/articleshow/136908796.cms. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+          "donnees": null,
+          "ajoute_le": "2026-12-21",
+          "publie_le": null,
+          "edition": null,
+          "enrichi_le": null
         },
         {
           "type": "sujet",
@@ -9271,6 +9368,60 @@
       "titre": "Sciences — vendredi (climat & écologie, espace, IA, médecine, énergie…)",
       "jour": "vendredi",
       "entrees": [
+        {
+          "type": "sujet",
+          "id": "sciences-trois-cas-de-mers-en-chine-une-nouvelle",
+          "titre": "Trois cas de MERS en Chine : une nouvelle pandémie se prépare-t-elle ?",
+          "question": "Les trois cas de MERS détectés en Chine vont-ils rester isolés, se propager localement ou déclencher une épidémie mondiale ?",
+          "tag": "Sciences",
+          "statut": "a_traiter",
+          "validation": "valide",
+          "contexte": "Le 18 décembre 2026, l'Administration nationale de contrôle et de prévention des maladies de Chine a notifié à l'OMS trois cas de coronavirus du syndrome respiratoire du Moyen-Orient (MERS-CoV), dont un mortel, dans la ville d'Urumqi (nord-est de la Chine). Aucune des personnes infectées n'avait voyagé en dehors d'Urumqi dans les 14 jours précédant l'apparition des symptômes. Le MERS, apparu en 2012 en Arabie saoudite, est considéré comme un cousin plus mortel mais moins contagieux du SRAS.",
+          "rationnel": "La question : Les trois cas de MERS détectés en Chine vont-ils rester isolés, se propager localement ou déclencher une épidémie mondiale ? L'issue est ouverte car le MERS est un coronavirus plus mortel que le SRAS mais moins contagieux, et les trois cas sont concentrés à Urumqi sans lien avec des voyages récents. Les autorités chinoises ont notifié l'OMS, mais la capacité de confinement est incertaine. L'enjeu pour un lecteur français est le risque de propagation internationale, comme lors des précédentes épidémies de coronavirus, et les conséquences sanitaires et économiques.",
+          "angle": null,
+          "a_verifier": "Souche exacte du MERS, mesures de confinement prises par la Chine, nombre de contacts tracés, réactions des pays voisins, capacité de l'OMS à coordonner une réponse.",
+          "mots_cles": [
+            "MERS",
+            "coronavirus",
+            "Chine",
+            "Urumqi",
+            "OMS",
+            "épidémie",
+            "pandémie",
+            "SRAS"
+          ],
+          "scenarios": {
+            "favorable": "Les autorités chinoises contiennent rapidement le foyer grâce à des mesures de quarantaine strictes. Aucun nouveau cas n'est signalé après deux semaines, et l'OMS lève l'alerte.",
+            "stable": "Quelques cas supplémentaires apparaissent à Urumqi et dans les provinces voisines, mais la transmission reste limitée grâce à la faible contagiosité du virus. La situation est maîtrisée sans impact international.",
+            "degrade": "Le virus mute ou trouve une voie de transmission plus efficace, provoquant une épidémie régionale en Asie centrale, avec des cas importés en Europe et aux États-Unis. L'OMS déclare une urgence de santé publique de portée internationale."
+          },
+          "echeance": null,
+          "sources": [
+            {
+              "titre": "Libération — Trois cas de coronavirus MERS, dont un mortel, détectés en Chine, selon l’OMS",
+              "url": "https://www.liberation.fr/societe/sante/trois-cas-de-coronavirus-mers-dont-un-mortel-detectes-en-chine-selon-loms-20261220_4ATT7POMJBDSNBEYYTKERFNGEQ/"
+            },
+            {
+              "titre": "France Info — Trois cas de coronavirus MERS, dont un mortel, détectés en Chine selon l'OMS",
+              "url": "https://www.franceinfo.fr/sante/trois-cas-de-coronavirus-mers-dont-un-mortel-detectes-en-chine-selon-l-oms_8337885.html#xtor=RSS-3-[lestitres]"
+            },
+            {
+              "titre": "20 Minutes — Chine : Trois cas de coronavirus MERS, dont un mortel, détectés",
+              "url": "https://www.20minutes.fr/monde/chine/4271199-20261220-chine-trois-cas-coronavirus-mers-dont-mortel-detectes?at_medium=display&at_campaign=149"
+            },
+            {
+              "titre": "RTBF (Belgique) — Trois cas de coronavirus MERS, dont un mortel, détectés en Chine, selon l’OMS",
+              "url": "https://www.rtbf.be/article/trois-cas-de-coronavirus-mers-dont-un-mortel-detectes-en-chine-selon-l-oms-11833131"
+            }
+          ],
+          "origine": "veille",
+          "note": "Origine : flux RSS du 2026-12-21 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 5 média(s) : 20 Minutes, France Info, La Libre, Libération, RTBF. Pays : BE, FR. Registre de veille : sciences. Score de priorité 61/100 (rang 41). Titre d'origine : « Trois cas de coronavirus MERS, dont un mortel, détectés en Chine, selon l’OMS ». Articles de départ : https://www.liberation.fr/societe/sante/trois-cas-de-coronavirus-mers-dont-un-mortel-detectes-en-chine-selon-loms-20261220_4ATT7POMJBDSNBEYYTKERFNGEQ/ | https://www.franceinfo.fr/sante/trois-cas-de-coronavirus-mers-dont-un-mortel-detectes-en-chine-selon-l-oms_8337885.html#xtor=RSS-3-[lestitres] | https://www.20minutes.fr/monde/chine/4271199-20261220-chine-trois-cas-coronavirus-mers-dont-mortel-detectes?at_medium=display&at_campaign=149 | https://www.rtbf.be/article/trois-cas-de-coronavirus-mers-dont-un-mortel-detectes-en-chine-selon-l-oms-11833131. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+          "donnees": null,
+          "ajoute_le": "2026-12-21",
+          "publie_le": null,
+          "edition": null,
+          "enrichi_le": null
+        },
         {
           "type": "sujet",
           "id": "sciences-carburants-maritimes-plus-propres-rechauffent",
