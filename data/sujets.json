@@ -1,7 +1,7 @@
 {
   "version": 2,
   "meta": {
-    "md_sha256": "7c373e655deb994b52adcd01ec573678738b391a844147fae5f175b7ef34d858"
+    "md_sha256": "c57e3f3aaf6634936e3af1597e2634ec58a0a370a514e2f04859477805de73ea"
   },
   "preambule": "# Sujets prioritaires — Scénario\n\nCe fichier pilote le choix des sujets. **Avant l'auto-sélection**, la routine lit ce fichier :\nelle prend le **premier sujet non coché** de la section qui correspond au **registre du jour**,\nle traite (en gardant le format et les restrictions habituelles), puis **coche la case**.\nSi la section du jour est vide ou tout est coché → elle repasse en **auto-sélection normale**.\n\n**Comment l'utiliser :**\n- L'ordre = l'ordre de priorité (le sujet le plus haut est traité en premier).\n- `- [ ]` = à traiter · `- [x]` = déjà publié (la routine coche toute seule).\n- Ajoute / réordonne / supprime des lignes quand tu veux.\n- Une ligne dans « 🔥 Priorité absolue » passe **avant tout**, quel que soit le jour.\n\n> **Règle d'or — ne jamais l'oublier.** Chaque sujet est une **problématique à issue ouverte**, avec **3 scénarios derrière** (favorable / stable / dégradé). L'accroche peut être courte et percutante pour attraper le lecteur, mais la question posée doit **toujours pouvoir se trancher en trois scénarios chiffrés** — sinon, ce n'est pas un sujet pour Scénario.\n\n**Chaque sujet est un DOSSIER** (depuis le 1er octobre 2026) : sous sa ligne, des commentaires étiquetés donnent son\n`id`, son `contexte` (ce qui se passe, à vérifier), son `rationnel` (pourquoi ce sujet, pourquoi l'issue est ouverte),\nses `mots-clés` (de quoi chercher les articles), ses scénarios en brouillon, ses pistes de sources. Quand tu retiens un\nsujet : recopie son `id` exact dans `sujet.origine_id` du brief, lance tes recherches avec ses mots-clés, et vérifie ses\nfaits (jamais recopiés sans confirmation). `python scripts/edition/sujets.py prochain` affiche le dossier du sujet du jour.\n\n---",
   "sections": [
@@ -6996,7 +6996,7 @@
           "titre": "Les patrons du CAC 40 cherchent un champion libéral pour 2027 : qui peut émerger ?",
           "question": "Les patrons du CAC 40 peuvent-ils trouver un champion libéral crédible pour la présidentielle 2027, ou le duel Le Pen-Mélenchon est-il inévitable ?",
           "tag": "Actu. française",
-          "statut": "a_traiter",
+          "statut": "publie",
           "validation": "valide",
           "contexte": "Selon Le Monde, le CAC 40 cherche depuis un an une option libérale pour éviter un second tour entre Marine Le Pen et Jean-Luc Mélenchon en 2027. Édouard Philippe, candidat Horizons, a déçu les milieux d'affaires, tandis que David Lisnard (LR) progresse dans les sondages. Jordan Bardella (RN) et Jean-Luc Mélenchon (LFI) restent en tête des intentions de vote.",
           "rationnel": "La question : les patrons du CAC 40 peuvent-ils trouver un champion libéral crédible pour la présidentielle 2027, ou le duel Le Pen-Mélenchon est-il inévitable ? L'issue est ouverte car les candidats potentiels (Édouard Philippe, David Lisnard) peinent à percer dans les sondages, tandis que Jordan Bardella (RN) et Jean-Luc Mélenchon (LFI) sont donnés favoris. Les patrons cherchent une alternative libérale depuis un an, mais aucun candidat n'a encore émergé. L'enjeu pour un lecteur français est l'orientation économique et politique du pays, avec un possible duel extrême droite-extrême gauche au second tour.",
@@ -7036,8 +7036,8 @@
           "note": "Origine : flux RSS du 2026-12-20 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 6 média(s) : La Tribune, Le Monde, Libération, Project Syndicate, Public Sénat, Vie-publique. Pays : FR, INT. Registre de veille : france. Score de priorité 88/100 (rang 6). Titre d'origine : « Présidentielle 2027 : d’Edouard Philippe à David Lisnard, l’errance des patrons en quête de leur champion ». Articles de départ : https://www.lemonde.fr/economie/article/2026/12/20/presidentielle-2027-d-edouard-philippe-a-david-lisnard-l-errance-des-patrons-en-quete-de-leur-champion_6823681_3234.html | https://www.liberation.fr/politique/presidentielle-david-lisnard-et-la-strategie-des-petits-riens-20261218_UZFLG6MR7RDY5AAASI26JZTZ6A/ | https://www.project-syndicate.org/commentary/david-lisnard-french-presidency-by-zaki-laidi-2026-12?utm_source=rss&utm_medium=feed&utm_campaign=main&utm_content=en. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
           "donnees": null,
           "ajoute_le": "2026-12-20",
-          "publie_le": null,
-          "edition": null,
+          "publie_le": "2026-12-21",
+          "edition": "2026-12-21",
           "enrichi_le": null
         },
         {
