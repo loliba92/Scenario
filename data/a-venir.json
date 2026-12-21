@@ -283,7 +283,69 @@
       "nature": "Décision de politique monétaire et nouvelles projections",
       "officiel": true,
       "calendrier": "date_fixee",
-      "source": "sujets"
+      "source": "sujets",
+      "resultat": {
+        "statut": "arrive",
+        "date": "2026-12-17",
+        "reponse": "Le Conseil des gouverneurs de la BCE a relevé le 17 décembre 2026 ses trois taux directeurs de 25 points de base, portant le taux de dépôt à 2,75 %, le taux de refinancement à 2,90 % et le taux de prêt marginal à 3,15 %, avec effet au 23 décembre 2026.",
+        "scenario": null,
+        "sources": [
+          {
+            "titre": "Décisions de politique monétaire",
+            "url": "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp261217~97b834c192.fr.html"
+          },
+          {
+            "titre": "Le Conseil des gouverneurs a augmenté les taux d’intérêt directeurs de la BCE de 25 points de base | Banque nationale de Belgique",
+            "url": "https://www.nbb.be/fr/actualites/decisions-de-politique-monetaire-decembre-2026"
+          }
+        ],
+        "chiffres": [
+          {
+            "libelle": "Taux de la facilité de dépôt",
+            "valeur": "2,75 %"
+          },
+          {
+            "libelle": "Taux des opérations principales de refinancement",
+            "valeur": "2,90 %"
+          },
+          {
+            "libelle": "Taux de la facilité de prêt marginal",
+            "valeur": "3,15 %"
+          },
+          {
+            "libelle": "Inflation totale prévue 2026",
+            "valeur": "3,1 %"
+          },
+          {
+            "libelle": "Inflation totale prévue 2027",
+            "valeur": "3,1 %"
+          },
+          {
+            "libelle": "Inflation totale prévue 2028",
+            "valeur": "2,3 %"
+          },
+          {
+            "libelle": "Inflation totale prévue 2029",
+            "valeur": "2,0 %"
+          },
+          {
+            "libelle": "Croissance économique prévue 2026",
+            "valeur": "1,1 %"
+          },
+          {
+            "libelle": "Croissance économique prévue 2027-2029",
+            "valeur": "1,4 %"
+          }
+        ],
+        "controle": {
+          "date": "2026-12-21",
+          "modeles": [
+            "deepseek/deepseek-v4-flash",
+            "google/gemini-3.7-flash"
+          ],
+          "sources_verifiees": 2
+        }
+      }
     },
     {
       "id": "evt-date-limite-de-transposition-de-la-directive-2024-2026-12-09",
