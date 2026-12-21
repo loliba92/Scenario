@@ -248,7 +248,8 @@ Arrêt sur images|https://api.arretsurimages.net/api/public/rss/all-content|fond
 La Quadrature du Net|https://www.laquadrature.net/feed/|fond|SU|fr|FR
 Blog de Stéphane Bortzmeyer|https://www.bortzmeyer.org/feed-full.atom|fond|SU|fr|FR
 Ploum.net|https://ploum.net/feed/|fond|U|fr|BE
-Liens en vrac de Sebsauvage|https://sebsauvage.net/links/?do=rss|fond|SU|fr|FR
+# Retiré le 21 décembre 2026 : blog de liens personnels, rattaché à des sujets sans rapport.
+# Liens en vrac de Sebsauvage|https://sebsauvage.net/links/?do=rss|fond|SU|fr|FR
 ProPublica|http://feeds.propublica.org/propublica/main|actu|G|en|US
 404 Media|https://www.404media.co/rss/|actu|SU|en|US
 Schneier on Security|https://www.schneier.com/blog/atom.xml|fond|SU|en|US

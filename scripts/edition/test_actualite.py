@@ -1250,3 +1250,29 @@ class ClimatLecteurTest(unittest.TestCase):
         self.assertEqual(corps, {"2026-12-19": {"s": 27, "e": _c.etiquette(27), "v": -7, "f": [["A </script>", "off"]]}})
         with unittest.mock.patch.object(a, "charger_json", return_value={}):
             self.assertEqual(a.climat_pour_lecteur(), "")
+
+
+class ResumeEntierTest(unittest.TestCase):
+    def test_jamais_de_resume_tronque(self):
+        coupe = ("LA BASCULE DU TEXAS (2/4) - L’explosion de la demande d’électricité au Texas, alimentée par les industries "
+                 "gazières et pétrolières, a suscité un vent de révolte parmi les…")
+        self.assertEqual(a.phrases_entieres(coupe), "")
+        self.assertEqual(a.phrases_entieres("M. Dupont a annoncé une réforme des retraites jeudi. Elle entrera en vigueur en mars. Puis la suite coupée"),
+                         "M. Dupont a annoncé une réforme des retraites jeudi. Elle entrera en vigueur en mars.")
+        ctx = "Le Texas connaît une explosion de la demande d'électricité, alimentée par l'arrivée massive de data centers."
+        self.assertEqual(a.resume_de_secours({"extraits": [coupe], "contexte": ctx}), ctx)
+
+    def test_un_resume_de_repli_tronque_est_refait(self):
+        d = {"genere_le": "2026-12-21", "jours": {"2026-12-21": [
+            {"id": "x", "titre": "T", "en_clair": "Un texte de repli qui s'arrête en plein milieu d'une phrase parmi les…", "resume_source": True}]}}
+        a.toujours_un_resume(d, journal=lambda *_: None)
+        self.assertNotIn("en_clair", d["jours"]["2026-12-21"][0])
+
+    def test_sport_et_culture_sans_etiquette_risque(self):
+        it = {"domaine": "sport", "climat": {"sens": "on", "force": 2}}
+        self.assertEqual(a.etiquette_climat(it), "")
+
+    def test_programme_tv_exclu(self):
+        import veille_flux as v
+        self.assertTrue(v.BRUIT.search("Handball : Euro féminin sur beIN SPORTS 3 : résumé et diffusions - Programme TV Ouest-France"))
+        self.assertFalse(v.BRUIT.search("La Fed baisse ses taux"))

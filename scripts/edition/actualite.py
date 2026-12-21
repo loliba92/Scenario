@@ -1178,8 +1178,9 @@ def remonter_dates_doublons(donnees: dict) -> int:
 
 
 def passage_avec_relecture(maintenant: dt.datetime | None = None) -> bool:
-    """Les étapes relues par le second modèle (explications, cohérence, doublons), les plus coûteuses, ne tournent qu'aux passages
-    de 5 h et 13 h (heure de Paris). Les passages de 7 h et 18 h mettent la page à jour sans elles (décision du 20 décembre 2026).
+    """Le contrôle de cohérence et la recherche de doublons (second modèle) ne tournent qu'aux passages de 5 h et 13 h (heure de Paris),
+    décision du 20 décembre 2026. Les explications, elles, sont faites à chaque passage (21 décembre : sans elles, les cartes arrivées
+    à 7 h s'affichaient avec le titre brut du média et un résumé tronqué).
     ACTUALITE_RELECTURE=1 ou 0 force le choix (lancement à la main)."""
     force = os.environ.get("ACTUALITE_RELECTURE", "").strip()
     if force in ("0", "1"):
@@ -1254,6 +1255,21 @@ def fin_propre(t: str) -> str:
     return t.rsplit(" ", 1)[0].rstrip(",;:") + "…"
 
 
+SURTITRE = re.compile(r"^[^a-zà-ÿ]{6,80}?\s+[-–—:]\s+")       # « LA BASCULE DU TEXAS (2/4) - » : rubrique du média, sans minuscule
+FIN_PHRASE = re.compile(r"(?<![\s.][A-Z])(?<!\bM)[.!?][»”\")]?(?=\s|$)")
+
+
+def phrases_entieres(t: str, maxi: int = RESUME_MAX) -> str:
+    """Résumé de secours : seulement des phrases entières (jamais de texte coupé ni de « … »), sans le surtitre de rubrique du média.
+    Vide s'il ne reste aucune phrase complète d'au moins 40 signes : mieux vaut pas de résumé qu'un résumé tronqué (21 décembre 2026)."""
+    t = re.sub(r"\s+", " ", t or "").strip()
+    t = SURTITRE.sub("", t, count=1)
+    t = re.sub(r"\s*(\.\.\.|…)\s*$", "", t)            # un extrait déjà coupé par le média : sa fin n'est pas une phrase
+    fins = [m.end() for m in FIN_PHRASE.finditer(t) if m.end() <= maxi]
+    fins = [f for f in fins if f >= 40]
+    return t[:fins[-1]].strip() if fins else ""
+
+
 def retirer_resumes_anglais(donnees: dict) -> int:
     """Retire des fiches (tous jours confondus) un résumé de secours resté en anglais : l'extrait du média avait été recopié tel quel.
     La fiche repart sans résumé, et le modèle le rédige en français au prochain passage (voir sujets_a_expliquer). Renvoie le nombre de fiches."""
@@ -1288,10 +1304,14 @@ def resume_de_secours(it: dict) -> str:
         t = re.sub(r"\s+", " ", x).strip()
         if len(t) < 40 or est_anglais(t):          # un extrait en anglais n'est jamais montré tel quel : mieux vaut pas de résumé que le mauvais
             continue
-        return fin_propre(coupe_phrase(t, RESUME_MAX))
+        r = phrases_entieres(t)
+        if r:
+            return r
     ctx = re.sub(r"\s+", " ", it.get("contexte") or "").strip()       # contexte écrit par la veille à partir des mêmes articles
     if len(ctx) >= 40 and not est_anglais(ctx):
-        return fin_propre(coupe_phrase(ctx, RESUME_MAX))
+        r = phrases_entieres(ctx)
+        if r:
+            return r
     if (it.get("couverture") or {}).get("etat") in ("traite", "deja") and not it.get("liens"):
         return "Une édition de Scénario traite déjà ce sujet de fond."
     return ""
@@ -1302,10 +1322,16 @@ def toujours_un_resume(donnees: dict, journal=print) -> int:
     à défaut, sur la question ou le contexte du dossier de la veille. Renvoie le nombre de sujets encore sans résumé."""
     sans = 0
     retirer_resumes_anglais(donnees)
-    for jour in donnees["jours"].values():                      # un résumé de repli déjà coupé en plein mot est raccourci proprement
+    for jour in donnees["jours"].values():                      # un résumé de repli tronqué est ramené à ses phrases entières, ou refait
         for it in jour:
             if it.get("resume_source") and it.get("en_clair"):
-                it["en_clair"] = fin_propre(it["en_clair"])
+                propre = phrases_entieres(it["en_clair"])
+                if propre != it["en_clair"]:
+                    it.pop("en_clair", None)
+                    it.pop("resume_source", None)
+                    propre = propre and resume_de_secours(it) or propre
+                    if propre:
+                        it["en_clair"], it["resume_source"] = propre, True
     for it in sujets_du_jour(donnees):
         if it.get("en_clair") or it.get("incoherent"):
             continue
@@ -1603,6 +1629,8 @@ def pied_carte(item: dict, uniques: list[dict], aujourdhui: dt.date, avec_age: b
 
 def etiquette_climat(item: dict) -> str:
     """Petite étiquette « risk on » / « risk off » d'une carte, reprise aussi sur la page Climat (sens retenu par les mots-clés), avec les mots trouvés en infobulle ; « hors score » quand aucun mot-clé ne s'applique."""
+    if item.get("domaine") in climat.SANS_BANDE:          # culture et sport : ni risk on, ni risk off, ni « hors score »
+        return ""
     c = item.get("climat") or {}
     if c.get("sens") not in ("on", "off") and (item.get("climat_ia") or item.get("climat_manuel")):
         return '<span class="nw-rk rk-na" title="Pas d\'effet clair sur les marchés d\'après la lecture : le sujet ne compte pas dans le score">hors score</span>'
@@ -2178,7 +2206,7 @@ JS_LECTEUR = """<script>
   // l'ancienneté. Chaque jour garde au moins MIN_JOUR cartes (les plus importantes), même sous le seuil.
   var SEUILS = [0, 5, 10, 15, 15, 20, 20];
   function recolter() {
-    var tout = Array.prototype.slice.call(liste.querySelectorAll('article.nw')), r = [];
+    var tout = Array.prototype.slice.call(liste.querySelectorAll('article.nw')).filter(function (c) { return !!c.querySelector('.nw-resume'); }), r = [];   // jamais une carte sans résumé
     var dates = tout.map(function (c) { return c.getAttribute('data-date') || ''; }).filter(Boolean).sort();
     var ref = Date.parse(dates[dates.length - 1] || '');
     function age(d) { var t = Date.parse(d); return isNaN(t) || isNaN(ref) ? 99 : Math.round((ref - t) / 864e5); }
@@ -3256,11 +3284,10 @@ def main(argv=None) -> int:
     if not args.sans_modele and not args.dry_run:
         for nom, etape in (("Titres traduits", traduire_titres), ("Rubriques", classer_domaines), ("Revue des rubriques", revoir_domaines)):
             etape_sans_bloquer(nom, etape, donnees)
-        if relecture:
-            n = etape_sans_bloquer("Explications", expliquer, donnees)
-            print(f"Explications obtenues : {n or 0}")
-        else:
-            print("Passage sans relecture (7 h, 18 h) : explications et contrôle au prochain passage de 5 h ou 13 h.")
+        n = etape_sans_bloquer("Explications", expliquer, donnees)      # à chaque passage : une carte nouvelle n'est jamais montrée brute
+        print(f"Explications obtenues : {n or 0}")
+        if not relecture:
+            print("Passage de 7 h ou 18 h : contrôle de cohérence et doublons au prochain passage de 5 h ou 13 h.")
     if not args.sans_modele and not args.dry_run and relecture:
         etape_sans_bloquer("Contrôle de l'actualité", controler_actualite, donnees)   # cohérence (titre, résumé, articles) et doublons ; « À la une » recalculée
     rattacher_scenarios(donnees)
