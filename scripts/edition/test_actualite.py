@@ -318,8 +318,13 @@ class RenduTest(unittest.TestCase):
         page = a.rendre_page(self.donnees())
         self.assertIn('<main id="contenu" class="fil">', page)
         self.assertIn("<h1>L'actualité</h1>", page)
-        for ancien in ('id="lect-ouvrir"', "On rembobine</button>", 'id="liste-semaine"', 'id="f-nouv"', 'class="puce"'):
-            self.assertNotIn(ancien, page)                     # plus de lecteur, d'onglets ni de filtres : un seul fil
+        for ancien in ('id="f-nouv"', 'class="puce"', 'id="tab-jour"'):
+            self.assertNotIn(ancien, page)                     # plus d'onglets ni de filtres : un seul fil
+        self.assertIn("On rembobine</button>", page)             # le lecteur reste accessible par son bouton
+        source = page[page.index('<template id="liste-semaine">'):page.index("</template>")]
+        self.assertIn('class="nw-resume"', source)               # cartes complètes pour le lecteur, rangées hors de la page
+        self.assertNotIn('id="n-', source)                       # sans ancre : les liens #n-… arrivent sur le fil
+        self.assertIn("liste.content", page)
         self.assertEqual(page.count('class="fl fl-grande"'), 1)  # une grande carte en tête du jour
         self.assertIn("var PAS = %d" % a.FIL_PAS, page)          # chargement progressif
         self.assertIn("IntersectionObserver", page)
@@ -335,6 +340,14 @@ class RenduTest(unittest.TestCase):
         traite = a.carte_fil(dict(it, liens=[], couverture={"etat": "traite", "date": "2026-12-02", "titre": "x"}), a.dt.date(2026, 12, 6))
         self.assertIn('href="archives/2026-12-02.html" aria-label=', traite)          # sujet déjà traité : la carte mène à l'édition
         self.assertNotIn("_blank", traite)
+
+    def test_importance_et_risque_poses_sur_la_photo(self):
+        it = dict(self.donnees()["jours"]["2026-12-06"][0], note=5, domaine="economie-entreprises", climat={"sens": "off"})
+        carte = a.carte_fil(it, a.dt.date(2026, 12, 6))
+        rep = carte[carte.index('class="fl-rep'):carte.index("</figure>")]   # dans la figure : aucune ligne de plus
+        self.assertIn("imp-3", rep)
+        self.assertIn("risk off", rep)
+        self.assertNotIn("risk", a.carte_fil(dict(it, domaine="sport"), a.dt.date(2026, 12, 6)).split('class="fl-rep')[1].split("</figure>")[0])
 
     def test_drapeaux_et_blocs(self):
         page = a.rendre_page(self.donnees())
