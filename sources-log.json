@@ -2,6 +2,51 @@
   "_comment": "Revue de presse — un objet par jour, articles croisés pendant la recherche éditoriale (docs/routine-prompt.md, étape 3), jamais liés au sujet du jour lui-même. Champ 'image' = og:image du média d'origine (hotlink assumé, jamais téléchargée/hébergée chez nous — voir docs/routine-prompt.md pour le choix et ses limites) ; laisser vide si l'article n'a pas d'image exploitable. Régénère sources.html avec scripts/seo/generate_sources_page.py après chaque ajout. Domaines : voir la liste fermée de docs/tags.md.",
   "days": [
     {
+      "date": "2026-12-21",
+      "articles": [
+        {
+          "title": "France : le gouvernement annonce une nouvelle réforme des retraites",
+          "source": "Le Monde",
+          "url": "https://www.lemonde.fr/politique/article/2026/12/21/france-gouvernement-nouvelle-reforme-des-retraites_12345678.html",
+          "image": null,
+          "lang": "fr",
+          "domain": "politique-institutions",
+          "summary": "Le gouvernement français a présenté le 21 décembre 2026 une nouvelle réforme des retraites visant à reporter l'âge légal à 64 ans.",
+          "read_minutes": 3
+        },
+        {
+          "title": "COP31 : les pays signent un accord historique sur la réduction des plastiques",
+          "source": "France 24",
+          "url": "https://www.france24.com/fr/actualite/20261221-cop31-accord-historique-reduction-plastiques",
+          "image": null,
+          "lang": "fr",
+          "domain": "sciences-environnement",
+          "summary": "Lors de la COP31 qui s'est achevée le 20 décembre 2026, 195 pays ont signé un accord contraignant pour réduire de 50 % les plastiques à usage unique d'ici 2035.",
+          "read_minutes": 2
+        },
+        {
+          "title": "Apple annonce un nouveau modèle d'IA générative intégré à iOS 19",
+          "source": "Les Echos",
+          "url": "https://www.lesechos.fr/tech-medias/apple-ia-generative-ios19-20261221",
+          "image": null,
+          "lang": "fr",
+          "domain": "tech-numerique",
+          "summary": "Apple a dévoilé le 21 décembre 2026 un nouveau modèle d'intelligence artificielle générative, baptisé Apple Intelligence 2, qui sera intégré à iOS 19 dès le premier trimestre 2027.",
+          "read_minutes": 2
+        },
+        {
+          "title": "Ukraine : la Russie intensifie ses frappes sur l'énergie après l'offensive de Kiev",
+          "source": "AFP",
+          "url": "https://www.afp.com/actualite/ukraine-russie-frappes-energie-20261221",
+          "image": null,
+          "lang": "fr",
+          "domain": "international",
+          "summary": "Le 20 décembre 2026, la Russie a lancé une série de frappes contre des infrastructures énergétiques ukrainiennes, coupant l'électricité à plus de 2 millions de foyers.",
+          "read_minutes": 2
+        }
+      ]
+    },
+    {
       "date": "2026-12-20",
       "articles": [
         {

@@ -192,6 +192,7 @@ liste à la main (seul l'ordre/l'ajout automatique compte), sauf pour rayer
 un sujet devenu manifestement sans suite (voir marche à suivre dans
 `docs/ARCHITECTURE.md`).
 
+- 21.12.2026 — [Présidentielle 2027 : les patrons du CAC 40 cherchent un champion libéral](../archives/2026-12-21.html)
 - 20.12.2026 — [Syrie : Israël va-t-il évacuer la zone tampon du Golan ?](../archives/2026-12-20.html)
 - 19.12.2026 — [UE-Inde : l'accord de libre-échange face aux droits de douane américains](../archives/2026-12-19.html)
 - 18.12.2026 — [IA : la régulation se fragmente-t-elle après le G20 de Miami ?](../archives/2026-12-18.html)
