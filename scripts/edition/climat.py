@@ -459,10 +459,10 @@ def graphique(histo: dict | None = None) -> str:
 
 
 # Bulletin météo des marchés, même découpage que la carte « Climat du jour » de On rembobine (actualite.py, METEO du lecteur).
-METEO = [(20, "⛈️", "Tempête sur les marchés", "Les investisseurs courent aux abris."),
-         (40, "🌧️", "Temps gris sur les marchés", "Les nouvelles inquiètent, on se protège."),
+METEO = [(20, "⛈️", "Tempête sur l’actualité", "Les investisseurs courent aux abris."),
+         (40, "🌧️", "Temps gris sur l’actualité", "Les nouvelles inquiètent, on se protège."),
          (61, "⛅", "Ciel partagé", "Ni panique, ni euphorie."),
-         (81, "🌤️", "Éclaircies sur les marchés", "Les nouvelles rassurent, l’appétit revient."),
+         (81, "🌤️", "Éclaircies sur l’actualité", "Les nouvelles rassurent, l’appétit revient."),
          (101, "☀️", "Grand soleil", "Les investisseurs foncent.")]
 
 
