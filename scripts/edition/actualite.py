@@ -3358,6 +3358,9 @@ def main(argv=None) -> int:
             print("Passage de 7 h ou 18 h : contrôle de cohérence et doublons au prochain passage de 5 h ou 13 h.")
     if not args.sans_modele and not args.dry_run and relecture:
         etape_sans_bloquer("Contrôle de l'actualité", controler_actualite, donnees)   # cohérence (titre, résumé, articles) et doublons ; « À la une » recalculée
+    if doublons_evidents(fiches_a_comparer(donnees)):      # filet gratuit, à chaque passage : une nouvelle déjà montrée ne revient pas en « Nouveau »
+        remonter_dates_doublons(donnees)
+        marquer_importance(donnees["jours"].get(donnees["genere_le"], []), une_forcee())
     rattacher_scenarios(donnees)
     toujours_un_resume(donnees)
     if not args.dry_run:
