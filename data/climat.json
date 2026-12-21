@@ -364,7 +364,7 @@
   "2026-12-20": {
    "score": 25,
    "etiquette": "Prudence",
-   "nb": 95,
+   "nb": 92,
    "cote": "off",
    "facteurs": [
     {
@@ -372,7 +372,7 @@
      "titre": "L'administration Trump approuve la vente d'armes à Israël pour près de 7 milliards de dollars",
      "sens": "off",
      "facteur": "avis du modèle",
-     "part": 4
+     "part": 5
     },
     {
      "id": "cisjordanie-occupee-le-gouvernement-eisenkot-valide-de-nouve",
@@ -382,28 +382,21 @@
      "part": 4
     },
     {
-     "id": "les-images-des-tensions-lors-d-une-manifestation-pro-netanya",
-     "titre": "Israël : violents heurts lors d’une manifestation pro-Netanyahou à Tel-Aviv",
+     "id": "explosion-d-une-usine-de-munitions-en-serbie-la-russie-point",
+     "titre": "Explosion d'une usine en Serbie : le renseignement américain accuse la Russie",
      "sens": "off",
      "facteur": "avis du modèle",
-     "part": 4
+     "part": 3
     }
    ],
    "variation": 0
   },
   "2026-12-21": {
-   "score": 14,
+   "score": 15,
    "etiquette": "Prudence",
-   "nb": 91,
+   "nb": 95,
    "cote": "off",
    "facteurs": [
-    {
-     "id": "le-pont-de-crimee-de-nouveau-attaque-par-l-ukraine-appels-a-",
-     "titre": "L'Ukraine frappe de nouveau le pont de Crimée, le trafic ferroviaire interrompu",
-     "sens": "off",
-     "facteur": "avis du modèle",
-     "part": 5
-    },
     {
      "id": "l-administration-trump-approuve-la-vente-d-armes-a-israel-po",
      "titre": "L'administration Trump approuve la vente d'armes à Israël pour près de 7 milliards de dollars",
@@ -412,14 +405,21 @@
      "part": 5
     },
     {
-     "id": "les-images-des-tensions-lors-d-une-manifestation-pro-netanya",
-     "titre": "Israël : violents heurts lors d’une manifestation pro-Netanyahou à Tel-Aviv",
+     "id": "le-pont-de-crimee-de-nouveau-attaque-par-l-ukraine-appels-a-",
+     "titre": "L'Ukraine frappe de nouveau le pont de Crimée, le trafic ferroviaire interrompu",
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "part": 4
+    },
+    {
+     "id": "explosion-d-une-usine-de-munitions-en-serbie-la-russie-point",
+     "titre": "Explosion d'une usine en Serbie : le renseignement américain accuse la Russie",
      "sens": "off",
      "facteur": "avis du modèle",
      "part": 4
     }
    ],
-   "variation": -11
+   "variation": -10
   }
  }
 }
