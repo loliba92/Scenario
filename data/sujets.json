@@ -1,7 +1,7 @@
 {
   "version": 2,
   "meta": {
-    "md_sha256": "d774e4ca0e7a56414c2482414ae89aab0d889021fa3d6eea4a9f0c208012de5f"
+    "md_sha256": "ee05d24af7d8532d0440d6fcedb7719146f2b69ef51c5c3bd77b7032bb4d8416"
   },
   "preambule": "# Sujets prioritaires — Scénario\n\nCe fichier pilote le choix des sujets. **Avant l'auto-sélection**, la routine lit ce fichier :\nelle prend le **premier sujet non coché** de la section qui correspond au **registre du jour**,\nle traite (en gardant le format et les restrictions habituelles), puis **coche la case**.\nSi la section du jour est vide ou tout est coché → elle repasse en **auto-sélection normale**.\n\n**Comment l'utiliser :**\n- L'ordre = l'ordre de priorité (le sujet le plus haut est traité en premier).\n- `- [ ]` = à traiter · `- [x]` = déjà publié (la routine coche toute seule).\n- Ajoute / réordonne / supprime des lignes quand tu veux.\n- Une ligne dans « 🔥 Priorité absolue » passe **avant tout**, quel que soit le jour.\n\n> **Règle d'or — ne jamais l'oublier.** Chaque sujet est une **problématique à issue ouverte**, avec **3 scénarios derrière** (favorable / stable / dégradé). L'accroche peut être courte et percutante pour attraper le lecteur, mais la question posée doit **toujours pouvoir se trancher en trois scénarios chiffrés** — sinon, ce n'est pas un sujet pour Scénario.\n\n**Chaque sujet est un DOSSIER** (depuis le 1er octobre 2026) : sous sa ligne, des commentaires étiquetés donnent son\n`id`, son `contexte` (ce qui se passe, à vérifier), son `rationnel` (pourquoi ce sujet, pourquoi l'issue est ouverte),\nses `mots-clés` (de quoi chercher les articles), ses scénarios en brouillon, ses pistes de sources. Quand tu retiens un\nsujet : recopie son `id` exact dans `sujet.origine_id` du brief, lance tes recherches avec ses mots-clés, et vérifie ses\nfaits (jamais recopiés sans confirmation). `python scripts/edition/sujets.py prochain` affiche le dossier du sujet du jour.\n\n---",
   "sections": [
@@ -6991,6 +6991,51 @@
       "titre": "Actualité & politique française — mercredi",
       "jour": "mercredi",
       "entrees": [
+        {
+          "type": "sujet",
+          "id": "actualite-francaise-la-souverainete-pharmaceutique-francaise-peut",
+          "titre": "La souveraineté pharmaceutique française peut-elle rattraper son retard d'ici 2030 ?",
+          "question": "La France peut-elle réduire sa dépendance aux importations de médicaments essentiels d'ici 2030, malgré des plans d'action jugés insuffisants ?",
+          "tag": "Actu. française",
+          "statut": "a_traiter",
+          "validation": "valide",
+          "contexte": "Le 21 décembre 2026, Le Monde publie un article de la série 'La France sous dépendances' (4/8) sur la souveraineté pharmaceutique. Malgré les plans d'action lancés après le Covid-19, la France reste dépendante des importations pour de nombreux médicaments essentiels. Le bilan des avancées est jugé mitigé, avec des relocalisations lentes et des investissements insuffisants.",
+          "rationnel": "La question : la France peut-elle réduire sa dépendance aux importations de médicaments essentiels d'ici 2030, malgré des plans d'action jugés insuffisants ? L'issue est ouverte car les plans post-Covid ont montré des avancées limitées, et le bilan des investissements reste en deçà des objectifs. Les forces en présence incluent la volonté politique affichée par Emmanuel Macron, les contraintes budgétaires, et la lenteur des relocalisations industrielles. L'enjeu pour un lecteur français est direct : la sécurité d'approvisionnement en médicaments vitaux, mise en lumière par la crise du Covid-19.",
+          "angle": null,
+          "a_verifier": "Chiffres précis de la dépendance actuelle (part des importations), objectifs chiffrés des plans, montants investis, échéances des relocalisations.",
+          "mots_cles": [
+            "souveraineté pharmaceutique",
+            "dépendance médicaments",
+            "plans post-Covid",
+            "relocalisation",
+            "France",
+            "médicaments essentiels",
+            "investissements"
+          ],
+          "scenarios": {
+            "favorable": "La France réduit sa dépendance de 30 % d'ici 2030 grâce à des investissements massifs et des incitations fiscales, sécurisant l'approvisionnement de 80 % des médicaments critiques.",
+            "stable": "La dépendance reste stable, avec des progrès marginaux sur 10 % des molécules, mais sans changement structurel d'ici 2030.",
+            "degrade": "La dépendance s'aggrave, avec une hausse de 15 % des importations due à des délocalisations supplémentaires et à l'absence de résultats des plans."
+          },
+          "echeance": null,
+          "sources": [
+            {
+              "titre": "Le Monde — Emmanuel Macron attendu lundi au Liban pour le traditionnel Noël des troupes, auprès du contingent français de la Finul",
+              "url": "https://www.lemonde.fr/politique/article/2026/12/20/emmanuel-macron-attendu-lundi-au-liban-pour-le-traditionnel-noel-des-troupes-aupres-du-contingent-francais-de-la-finul_6823786_823448.html"
+            },
+            {
+              "titre": "France Info — Emmanuel Macron attendu lundi au Liban pour une visite officielle",
+              "url": "https://www.franceinfo.fr/politique/emmanuel-macron/emmanuel-macron-attendu-lundi-au-liban-pour-une-visite-officielle_8337612.html#xtor=RSS-3-[lestitres]"
+            }
+          ],
+          "origine": "veille",
+          "note": "Origine : flux RSS du 2026-12-21 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 6 média(s) : 20 Minutes, France 24, France Info, Le Monde, RFI, Toute l'Europe. Pays : EU, FR. Registre de veille : france. Score de priorité 81/100 (rang 3). Titre d'origine : « Dans les médicaments, la souveraineté promise par Emmanuel Macron se fait attendre ». Articles de départ : https://www.lemonde.fr/politique/article/2026/12/20/emmanuel-macron-attendu-lundi-au-liban-pour-le-traditionnel-noel-des-troupes-aupres-du-contingent-francais-de-la-finul_6823786_823448.html | https://www.franceinfo.fr/politique/emmanuel-macron/emmanuel-macron-attendu-lundi-au-liban-pour-une-visite-officielle_8337612.html#xtor=RSS-3-[lestitres]. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+          "donnees": null,
+          "ajoute_le": "2026-12-21",
+          "publie_le": null,
+          "edition": null,
+          "enrichi_le": null
+        },
         {
           "type": "sujet",
           "id": "actualite-francaise-projet-d-attentat-visant-lfi-la-menace",

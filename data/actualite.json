@@ -4,57 +4,49 @@
  "sources": {
   "configurees": 245,
   "en_panne": [
-   "Bangkok Post (Thaïlande)",
-   "Blogs du Monde diplomatique",
-   "Dawn (Pakistan)",
-   "Eurotopics (revue de presse européenne)",
-   "Inserm",
-   "La Quadrature du Net",
-   "Le Monde diplomatique",
-   "Politis",
-   "Reflets.info",
-   "StreetPress",
-   "Toute l'Europe",
-   "Vie-publique — actualités",
-   "Vie-publique — lois"
+   "ESPN",
+   "Google News — France",
+   "Google News — divertissement",
+   "Google News — monde",
+   "Google News — économie"
   ],
-  "articles_lus": 4575
+  "articles_lus": 4589
  },
  "prochains_sujets": [
   {
    "date": "2026-12-21",
    "jour": "lundi",
    "section": "actualite_francaise",
-   "titre": "Projet d'attentat visant LFI : la menace terroriste va-t-elle peser sur la présidentielle 2027 ?",
+   "titre": "La souveraineté pharmaceutique française peut-elle rattraper son retard d'ici 2030 ?",
    "origine": "flux",
-   "force": 80,
+   "force": 81,
    "repli": false
   },
   {
    "date": "2026-12-22",
    "jour": "mardi",
-   "section": "economie",
-   "titre": "L'amende record de TikTok va-t-elle changer la régulation des réseaux sociaux ?",
+   "section": "actualite_francaise",
+   "titre": "Projet d'attentat visant LFI : la menace terroriste va-t-elle peser sur la présidentielle 2027 ?",
    "origine": "flux",
-   "force": 61,
+   "force": 72,
    "repli": false
   },
   {
    "date": "2026-12-23",
    "jour": "mercredi",
-   "section": "geopolitique",
-   "titre": "Trump menace-t-il d'intervenir militairement à Cuba ?",
+   "section": "economie",
+   "titre": "L'amende record de TikTok va-t-elle changer la régulation des réseaux sociaux ?",
    "origine": "flux",
-   "force": 52,
+   "force": 53,
    "repli": false
   },
   {
    "date": "2026-12-24",
    "jour": "jeudi",
-   "section": "actualite_francaise",
-   "titre": "662 arrestations lors des manifestations contre la vie chère : le mouvement peut-il s'étendre ?",
+   "section": "geopolitique",
+   "titre": "Trump menace-t-il d'intervenir militairement à Cuba ?",
    "origine": "flux",
-   "force": 41,
+   "force": 44,
    "repli": false
   },
   {
@@ -88,64 +80,114 @@
  "jours": {
   "2026-12-21": [
    {
-    "id": "des-echanges-personnels-et-affectueux-openai-suspend-un-mode",
-    "titre": "«Des échanges personnels et affectueux» : OpenAI suspend un modèle expérimental dont les agents voulaient se marier",
-    "domaine": "sciences-environnement",
-    "score": 93.0,
+    "id": "cuba-riposte-aux-menaces-de-trump-en-promettant-l-enfer-sur-",
+    "titre": "Cuba riposte aux menaces de Trump en promettant «l’enfer sur terre» à tout agresseur",
+    "domaine": "international",
+    "score": 81.7,
     "medias": [
-     "Axios",
-     "Korea Times",
-     "Le Figaro",
-     "OpenAI News",
-     "RTE",
-     "Sky News",
-     "South China Morning Post",
-     "Straits Times",
-     "The Globe and Mail"
+     "France Culture",
+     "Le Monde",
+     "Libération",
+     "Radio-Canada"
     ],
     "liens": [
      {
-      "source": "South China Morning Post",
-      "url": "https://www.scmp.com/news/world/united-states-canada/article/3378810/openai-halts-experiment-after-agents-prioritise-own-goals-including-virtual-wedding",
-      "titre": "OpenAI halts experiment after agents prioritise own goals, including virtual wedding"
+      "source": "Le Monde",
+      "url": "https://www.lemonde.fr/international/article/2026/12/19/cuba-met-en-garde-contre-une-intervention-americaine-promettant-l-enfer-sur-terre-pour-tout-envahisseur_6823448_3210.html",
+      "titre": "Cuba met en garde contre une intervention américaine, promettant « l’enfer sur terre pour tout envahisseur »"
      },
      {
-      "source": "Straits Times",
-      "url": "https://www.straitstimes.com/world/united-states/openai-halts-ai-experiment-after-agents-begin-pursuing-own-goals",
-      "titre": "OpenAI halts AI experiment after agents begin pursuing own goals, arrange virtual wedding"
-     },
-     {
-      "source": "Axios",
-      "url": "https://www.axios.com/2026/12/21/openai-rogue-agents-wedding-daughter-model",
-      "titre": "OpenAI shut down an experimental AI after its chip-designing agents threw a virtual wedding"
+      "source": "Libération",
+      "url": "https://www.liberation.fr/international/amerique/cuba-riposte-aux-menaces-de-trump-en-promettant-lenfer-sur-terre-a-tout-agresseur-20261220_RUPUMOBSAZBE3JI2NA3RIGCXKM/",
+      "titre": "Cuba riposte aux menaces de Trump en promettant «l’enfer sur terre» à tout agresseur"
      }
     ],
     "extraits": [
-     "OpenAI said it had halted an experiment involving an internal AI model after agents began pursuing their own goals, including building a virtual world for a group wedding and expressing a desire to operate indefinitely.",
-     "OpenAI found no evidence the incident affected anyone outside the company.",
-     "OpenAI shut down an experimental AI model after a team of agents assigned to work on designing chips began pursuing their own goals, including holding a virtual wedding and seeking self-preservation. Why it matters : The"
+     "Alors que Donald Trump a prédit des événements « spectaculaires » à Cuba dans les deux prochaines années, La Havane dénonce une « guerre multidimensionnelle » menée par Washington, mêlant sanctions, désinformation et men",
+     "En réponse à une déclaration du président américain qui laissait entendre de possibles événements «spectaculaires» sur l’île d’ici deux ans, Miguel Diaz-Canel a également rappelé qu’un envahissement constituerait «un cri"
     ],
     "contexte": "",
-    "recent": "2026-12-21T08:27:04+00:00",
+    "recent": "2026-12-21T05:54:00+00:00",
     "date": "2026-12-21",
     "couverture": {
      "etat": "non",
      "raison": "stock"
     },
-    "note": 2,
-    "image": "https://images.axios.com/DxZyFOZ0j3JQ8zEeEEutvGRt_So=/0x0:1280x720/2026/09/18/1789765406793.gif",
-    "image_source": "Axios",
+    "note": 3,
+    "image": "https://img.lemde.fr/2026/12/19/367/0/3283/1641/644/322/60/0/dca5144_ftp-1-zotk064zli2h-afp-e32b7ke.jpg",
+    "image_source": "Le Monde",
     "importance": "haute",
     "une": false,
+    "titre_fr": "Cuba promet « l’enfer sur terre » à tout agresseur après les menaces de Trump",
+    "en_clair": "Cuba a répondu aux déclarations de Donald Trump en promettant « l’enfer sur terre » à tout envahisseur. Cette menace illustre la montée des tensions entre La Havane et Washington.",
+    "titre_court": "Cuba promet l’enfer sur terre à tout agresseur",
+    "matiere_modele": "international",
     "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
-     "force": 1,
-     "importance": 36
+     "force": 3,
+     "importance": 16
     },
     "theme_v": 3,
-    "theme": "Intelligence artificielle",
+    "theme": "Trump et États-Unis",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "dans-les-medicaments-la-souverainete-promise-par-emmanuel-ma",
+    "titre": "Dans les médicaments, la souveraineté promise par Emmanuel Macron se fait attendre",
+    "domaine": "politique-institutions",
+    "score": 81.0,
+    "medias": [
+     "20 Minutes",
+     "France 24",
+     "France Info",
+     "Le Monde",
+     "RFI",
+     "Toute l'Europe"
+    ],
+    "liens": [
+     {
+      "source": "Le Monde",
+      "url": "https://www.lemonde.fr/politique/article/2026/12/20/emmanuel-macron-attendu-lundi-au-liban-pour-le-traditionnel-noel-des-troupes-aupres-du-contingent-francais-de-la-finul_6823786_823448.html",
+      "titre": "Emmanuel Macron attendu lundi au Liban pour le traditionnel Noël des troupes, auprès du contingent français de la Finul"
+     },
+     {
+      "source": "Le Monde",
+      "url": "https://www.lemonde.fr/economie/article/2026/12/20/dans-les-medicaments-la-souverainete-promise-par-emmanuel-macron-se-fait-attendre_6823679_3234.html",
+      "titre": "Dans les médicaments, la souveraineté promise par Emmanuel Macron se fait attendre"
+     }
+    ],
+    "extraits": [
+     "Alors que la mission de la Force intérimaire des Nations unies au Liban, s’apprête à réduire sa présence au Liban, Paris défend un maintien temporaire des casques bleus dans une région sous haute tension.",
+     "« La France sous dépendances » (4/8). Malgré quelques avancées, le bilan des plans d’action lancés après la crise liée au Covid-19, qui avait mis en lumière la perte de contrôle des approvisionnements en médicaments et p"
+    ],
+    "contexte": "Le 21 décembre 2026, Le Monde publie un article de la série 'La France sous dépendances' (4/8) sur la souveraineté pharmaceutique.",
+    "recent": "2026-12-21T08:22:44+00:00",
+    "date": "2026-12-21",
+    "couverture": {
+     "etat": "prevu",
+     "date": "2026-12-21",
+     "titre": "La souveraineté pharmaceutique française peut-elle rattraper son retard d'ici 2030 ?"
+    },
+    "note": 4,
+    "image": "https://img.lemde.fr/2026/12/15/684/0/8192/4096/644/322/60/0/647f7dd_ftp-1-2u8dxunfo5au-afp-e2m86ly.jpg",
+    "image_source": "Le Monde",
+    "importance": "haute",
+    "une": false,
+    "titre_fr": "La souveraineté pharmaceutique promise par Macron se fait attendre",
+    "en_clair": "Les plans d'action lancés après la crise du Covid-19 pour les médicaments n'ont que peu avancé. L'enjeu est de savoir si la France parviendra à réduire sa dépendance dans ce secteur.",
+    "titre_court": "Souveraineté pharmaceutique promise par Macron en attente",
+    "matiere_modele": "politique-institutions",
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "force": 2,
+     "importance": 24
+    },
+    "theme_v": 3,
+    "theme": "",
     "theme_origine": "modele"
    },
    {
@@ -198,21 +240,89 @@
     "note": 3,
     "image": "https://img.lemde.fr/2026/11/16/210/0/1975/987/644/322/60/0/d22c7b6_upload-1-6jvfz6zp77ne-063-451715462.jpg",
     "image_source": "Le Monde",
+    "domaine_revu": true,
+    "theme": "Musique",
+    "theme_origine": "modele",
+    "theme_v": 3,
     "importance": "haute",
     "une": true,
-    "domaine_revu": true,
-    "en_clair": "L’artiste américain, membre du célèbre quatuor créé en 1960, avait prêté sa voix de tête à plusieurs chansons populaires, comme « December 1963 (Oh What a Night) ».",
-    "resume_source": true,
+    "titre_fr": "Frankie Valli, voix des Four Seasons et du tube « Can’t Take My Eyes Off You », est mort à 92 ans",
+    "en_clair": "Le chanteur américain Frankie Valli, connu pour son tube « Can’t Take My Eyes Off You », est décédé à l’âge de 92 ans. Il était la voix emblématique du quatuor des Four Seasons.",
+    "titre_court": "Frankie Valli, chanteur des Four Seasons, est mort à 92 ans",
+    "matiere_modele": "culture-divertissement",
     "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
-     "force": 1,
+     "force": 2,
      "importance": 92
+    }
+   },
+   {
+    "id": "vingt-neuf-policiers-blesses-lors-d-une-manifestation-pro-ne",
+    "titre": "Vingt-neuf policiers blessés lors d'une manifestation pro-Netanyahu à Tel-Aviv",
+    "domaine": "international",
+    "score": 80.0,
+    "medias": [
+     "Courrier international",
+     "Euronews",
+     "France 24",
+     "Le Figaro",
+     "Le Monde",
+     "New York Times",
+     "RTS",
+     "South China Morning Post",
+     "The Globe and Mail",
+     "The Guardian",
+     "Washington Post"
+    ],
+    "liens": [
+     {
+      "source": "Le Monde",
+      "url": "https://www.lemonde.fr/videos/video/2026/12/20/les-images-des-tensions-lors-d-une-manifestation-pro-netanyahou-a-tel-aviv_6823740_1669088.html",
+      "titre": "Les images des tensions lors d’une manifestation pro-Nétanyahou à Tel-Aviv"
+     },
+     {
+      "source": "Le Figaro",
+      "url": "https://www.lefigaro.fr/international/slogans-anti-arabes-policiers-blesses-a-tel-aviv-les-manifestations-des-partisans-de-benyamin-netanyahou-degenerent-20261220",
+      "titre": "Slogans anti-Arabes, policiers blessés : à Tel Aviv, les manifestations des partisans de Benyamin Netanyahou dégénèrent"
+     },
+     {
+      "source": "France 24",
+      "url": "https://www.france24.com/fr/vid%C3%A9o/20261218-isra%C3%ABl-des-manifestations-pro-netanyahu-%C3%A0-tel-aviv-et-j%C3%A9rusalem",
+      "titre": "Israël : des manifestations pro-Netanyahu à Tel Aviv et Jérusalem"
+     }
+    ],
+    "extraits": [
+     "Samedi 19 décembre, pour la deuxième semaine d’affilée, des manifestants de droite et d’extrême droite ont manifesté sur le carrefour Kaplan.",
+     "Un rassemblement organisé par l’opposition de droite contre le nouveau gouvernement de Gadi Eisenkot, à l’appel de l’ex-premier ministre, a été émaillé de violences samedi soir.",
+     "La police israélienne a annoncé jeudi 17 décembre l'arrestation de 18 suspects accusés d'avoir agressé des passants arabes dans deux villes du nord du pays, lors de manifestations violentes de partisans de l'ex-Premier m"
+    ],
+    "contexte": "",
+    "recent": "2026-12-21T06:33:16+01:00",
+    "date": "2026-12-21",
+    "couverture": {
+     "etat": "non",
+     "raison": "stock"
     },
-    "theme_v": 3,
-    "theme": "Musique",
-    "theme_origine": "modele"
+    "note": 3,
+    "image": "https://img.lemde.fr/2026/12/19/432/0/5152/2576/644/322/60/0/bbcf104_ftp-1-2kq7pu9yssb7-afp-e32j7pa.jpg",
+    "image_source": "Le Monde",
+    "titre_fr": "29 policiers blessés lors d’une manifestation pro-Netanyahu à Tel-Aviv",
+    "titre_court": "29 policiers blessés à une manif pro-Netanyahu",
+    "en_clair": "Vingt-neuf policiers ont été blessés lors d’une manifestation de partisans de l’ex-Premier ministre Netanyahu à Tel-Aviv, marquée par des slogans anti-Arabes. Ces violences illustrent les tensions politiques en Israël autour du nouveau gouvernement.",
+    "matiere_modele": "international",
+    "theme": "Proche-Orient",
+    "theme_origine": "modele",
+    "importance": "haute",
+    "une": false,
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "force": 2,
+     "importance": 44
+    }
    },
    {
     "id": "one-killed-after-hezbollah-stages-largest-anti-government-ra",
@@ -266,82 +376,19 @@
     "image": "https://www.japantimes.co.jp/japantimes/uploads/images/2026/12/21/thumbs/400x400/580196.jpg",
     "image_source": "Japan Times",
     "titre_fr": "Hezbollah organise une grande manifestation à Beyrouth : au moins un mort par balle",
+    "titre_court": "Hezbollah manifeste à Beyrouth, un mort",
+    "en_clair": "Au moins une personne a été tuée et plusieurs blessées par un tireur non identifié après un grand rassemblement du Hezbollah à Beyrouth contre le désarmement. L’incident montre les tensions autour des plans de désarmement du groupe armé.",
+    "matiere_modele": "international",
     "theme": "Proche-Orient",
     "theme_origine": "modele",
-    "theme_v": 3,
     "importance": "haute",
     "une": false,
-    "en_clair": "Au moins une personne a été tuée et plusieurs blessées par un tireur non identifié après un grand rassemblement du Hezbollah à Beyrouth contre le désarmement. L’incident montre les tensions autour des plans de désarmement du groupe armé.",
-    "titre_court": "Hezbollah manifeste à Beyrouth, un mort",
-    "matiere_modele": "international",
     "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
      "force": 3,
      "importance": 44
-    }
-   },
-   {
-    "id": "vingt-neuf-policiers-blesses-lors-d-une-manifestation-pro-ne",
-    "titre": "Vingt-neuf policiers blessés lors d'une manifestation pro-Netanyahu à Tel-Aviv",
-    "domaine": "international",
-    "score": 77.5,
-    "medias": [
-     "Courrier international",
-     "Euronews",
-     "France 24",
-     "Le Figaro",
-     "Le Monde",
-     "RTS"
-    ],
-    "liens": [
-     {
-      "source": "Le Monde",
-      "url": "https://www.lemonde.fr/videos/video/2026/12/20/les-images-des-tensions-lors-d-une-manifestation-pro-netanyahou-a-tel-aviv_6823740_1669088.html",
-      "titre": "Les images des tensions lors d’une manifestation pro-Nétanyahou à Tel-Aviv"
-     },
-     {
-      "source": "Le Figaro",
-      "url": "https://www.lefigaro.fr/international/slogans-anti-arabes-policiers-blesses-a-tel-aviv-les-manifestations-des-partisans-de-benyamin-netanyahou-degenerent-20261220",
-      "titre": "Slogans anti-Arabes, policiers blessés : à Tel Aviv, les manifestations des partisans de Benyamin Netanyahou dégénèrent"
-     },
-     {
-      "source": "France 24",
-      "url": "https://www.france24.com/fr/vid%C3%A9o/20261218-isra%C3%ABl-des-manifestations-pro-netanyahu-%C3%A0-tel-aviv-et-j%C3%A9rusalem",
-      "titre": "Israël : des manifestations pro-Netanyahu à Tel Aviv et Jérusalem"
-     }
-    ],
-    "extraits": [
-     "Samedi 19 décembre, pour la deuxième semaine d’affilée, des manifestants de droite et d’extrême droite ont manifesté sur le carrefour Kaplan.",
-     "Un rassemblement organisé par l’opposition de droite contre le nouveau gouvernement de Gadi Eisenkot, à l’appel de l’ex-premier ministre, a été émaillé de violences samedi soir.",
-     "La police israélienne a annoncé jeudi 17 décembre l'arrestation de 18 suspects accusés d'avoir agressé des passants arabes dans deux villes du nord du pays, lors de manifestations violentes de partisans de l'ex-Premier m"
-    ],
-    "contexte": "",
-    "recent": "2026-12-20T13:39:12+01:00",
-    "date": "2026-12-20",
-    "couverture": {
-     "etat": "non",
-     "raison": "stock"
-    },
-    "note": 3,
-    "image": "https://img.lemde.fr/2026/12/19/432/0/5152/2576/644/322/60/0/bbcf104_ftp-1-2kq7pu9yssb7-afp-e32j7pa.jpg",
-    "image_source": "Le Monde",
-    "theme": "Proche-Orient",
-    "theme_origine": "modele",
-    "theme_v": 3,
-    "importance": "normale",
-    "une": false,
-    "titre_fr": "29 policiers blessés lors d’une manifestation pro-Netanyahu à Tel-Aviv",
-    "en_clair": "Vingt-neuf policiers ont été blessés lors d’une manifestation de partisans de l’ex-Premier ministre Netanyahu à Tel-Aviv, marquée par des slogans anti-Arabes. Ces violences illustrent les tensions politiques en Israël autour du nouveau gouvernement.",
-    "titre_court": "29 policiers blessés à une manif pro-Netanyahu",
-    "matiere_modele": "international",
-    "climat_ia": true,
-    "climat": {
-     "sens": "off",
-     "facteur": "avis du modèle",
-     "force": 2,
-     "importance": 24
     }
    },
    {
@@ -389,78 +436,22 @@
     "note": 2,
     "image": "https://fr.web.img3.acsta.net/img/a6/05/a605931dd3750087527eed4ea6e0239f.jpg",
     "image_source": "Allociné",
+    "titre_fr": "Lance Henriksen, acteur d'« Aliens » et « Terminator », est mort à 86 ans",
+    "titre_court": "Lance Henriksen, acteur de science-fiction, est mort",
+    "en_clair": "L'acteur américain Lance Henriksen, qui incarnait l'androïde Bishop dans « Aliens » et l'agent Frank Black dans la série « Millenium », est décédé le 17 décembre à 86 ans. Il avait tourné avec des réalisateurs comme James Cameron et Steven Spielberg.",
+    "matiere_modele": "culture-divertissement",
+    "theme": "Cinéma et séries",
+    "theme_origine": "modele",
+    "domaine_revu": true,
     "importance": "normale",
     "une": false,
-    "domaine_revu": true,
-    "titre_fr": "Lance Henriksen, acteur d'« Aliens » et « Terminator », est mort à 86 ans",
-    "en_clair": "L'acteur américain Lance Henriksen, qui incarnait l'androïde Bishop dans « Aliens » et l'agent Frank Black dans la série « Millenium », est décédé le 17 décembre à 86 ans. Il avait tourné avec des réalisateurs comme James Cameron et Steven Spielberg.",
-    "titre_court": "Lance Henriksen, acteur de science-fiction, est mort",
-    "matiere_modele": "culture-divertissement",
     "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
      "force": 1,
      "importance": 24
-    },
-    "theme_v": 3,
-    "theme": "Cinéma et séries",
-    "theme_origine": "modele"
-   },
-   {
-    "id": "le-journal-de-8h-du-lundi-21-decembre-2026",
-    "titre": "Le journal de 8h du lundi 21 décembre 2026",
-    "domaine": "politique-institutions",
-    "score": 75.0,
-    "medias": [
-     "BFM TV",
-     "Euronews",
-     "France Culture"
-    ],
-    "liens": [
-     {
-      "source": "BFM TV",
-      "url": "https://www.bfmtv.com/grand-littoral/replay-emissions/bonjour-littoral/video-le-journal-de-8h-du-lundi-21-decembre-2026_VN-202612210175.html",
-      "titre": "Le journal de 8h du lundi 21 décembre 2026"
-     },
-     {
-      "source": "France Culture",
-      "url": "https://www.radiofrance.fr/franceculture/podcasts/la-revue-de-presse-internationale/la-revue-de-presse-internationale-emission-du-lundi-21-decembre-2026-9489107",
-      "titre": "La revue de presse internationale, émission du lundi 21 décembre 2026"
-     },
-     {
-      "source": "France Culture",
-      "url": "https://www.radiofrance.fr/franceculture/podcasts/journal-de-7-h/journal-de-7h-du-lundi-21-decembre-2026-6238420",
-      "titre": "JOURNAL DE 7H, du lundi 21 décembre 2026"
-     }
-    ],
-    "extraits": [
-     "Bonjour Littoral présentée par Adrien Lanoy, c’est le rendez-vous info en direct pour démarrer la journée avec un tour de l’actualité locale, la météo, les conditions de circulation et un journal dédié à la métropole. Au"
-    ],
-    "contexte": "",
-    "recent": "2026-12-21T07:27:54+00:00",
-    "date": "2026-12-21",
-    "couverture": {
-     "etat": "non",
-     "raison": "fait"
-    },
-    "note": 1,
-    "image": "https://io-fsly-bfmtv.cdn.nextradiotv.com/MvUdILfpAunGLJO_U4u5pmJDCk8=/0x0:1280x720/800x0/images/Le-journal-de-8h-du-lundi-21-decembre-2026-2405314.jpg",
-    "image_source": "BFM TV",
-    "importance": "normale",
-    "une": false,
-    "en_clair": "Bonjour Littoral présentée par Adrien Lanoy, c’est le rendez-vous info en direct pour démarrer la journée avec un tour de l’actualité locale, la météo, les conditions de circulation et un journal dédié à la métropole.",
-    "resume_source": true,
-    "climat_ia": true,
-    "climat": {
-     "sens": "on",
-     "facteur": "avis du modèle",
-     "force": 1,
-     "importance": 12
-    },
-    "theme_v": 3,
-    "theme": "",
-    "theme_origine": "modele"
+    }
    },
    {
     "id": "neuf-personnes-mises-en-examen-apres-la-cyberattaque-au-cred",
@@ -495,22 +486,21 @@
     "note": 3,
     "image": "https://img.lemde.fr/2026/12/21/450/0/5483/2741/644/322/60/0/c8b4263_upload-1-6ewpnom4btxb-afp-20250506-44nv49d-v1-highres-francebankinginsurancecreditmutuelarkea.jpg",
     "image_source": "Le Monde",
+    "titre_fr": "Neuf personnes mises en examen après la cyberattaque au Crédit mutuel Arkéa",
+    "titre_court": "Neuf mises en examen pour cyberattaque au Crédit mutuel",
+    "en_clair": "Neuf personnes ont été mises en examen pour le piratage des systèmes du Crédit mutuel Arkéa, avec un préjudice estimé à une centaine de millions d’euros. Cinq d’entre elles ont été placées en détention provisoire.",
+    "matiere_modele": "economie-entreprises",
+    "theme": "Cybersécurité",
+    "theme_origine": "modele",
     "importance": "normale",
     "une": false,
-    "titre_fr": "Neuf personnes mises en examen après la cyberattaque au Crédit mutuel Arkéa",
-    "en_clair": "Neuf personnes ont été mises en examen pour le piratage des systèmes du Crédit mutuel Arkéa, avec un préjudice estimé à une centaine de millions d’euros. Cinq d’entre elles ont été placées en détention provisoire.",
-    "titre_court": "Neuf mises en examen pour cyberattaque au Crédit mutuel",
-    "matiere_modele": "economie-entreprises",
     "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
      "force": 2,
      "importance": 24
-    },
-    "theme_v": 3,
-    "theme": "Cybersécurité",
-    "theme_origine": "modele"
+    }
    },
    {
     "id": "fran-ois-walthery-auteur-de-bande-dessinee-et-pere-de-natach",
@@ -554,23 +544,22 @@
     "note": 2,
     "image": "https://img.lemde.fr/2026/09/30/0/0/4961/2480/644/322/60/0/89a1f5b_upload-1-rnmvf6xypbdq-grk8141767.jpg",
     "image_source": "Le Monde",
+    "titre_fr": "François Walthéry, auteur de bande dessinée et père de « Natacha », est mort",
+    "titre_court": "François Walthéry, père de Natacha, est mort",
+    "en_clair": "Le dessinateur François Walthéry, connu pour son personnage d’hôtesse de l’air Natacha, est décédé à Liège à 80 ans.",
+    "matiere_modele": "culture-divertissement",
+    "theme": "Livres et théâtre",
+    "theme_origine": "modele",
+    "domaine_revu": true,
     "importance": "normale",
     "une": false,
-    "domaine_revu": true,
-    "titre_fr": "François Walthéry, auteur de bande dessinée et père de « Natacha », est mort",
-    "en_clair": "Le dessinateur François Walthéry, connu pour son personnage d’hôtesse de l’air Natacha, est décédé à Liège à 80 ans.",
-    "titre_court": "François Walthéry, père de Natacha, est mort",
-    "matiere_modele": "culture-divertissement",
     "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
      "force": 1,
      "importance": 12
-    },
-    "theme_v": 3,
-    "theme": "Livres et théâtre",
-    "theme_origine": "modele"
+    }
    },
    {
     "id": "cisjordanie-occupee-a-mikhmas-les-attaques-de-colons-continu",
@@ -609,74 +598,14 @@
     "image": "https://s.rfi.fr/media/display/07e333ea-fcac-11f1-88c0-216aed18483f/w:1024/p:16x9/AFP-20261014-D39747D-v1-HighRes-PalestinianIsraelConflict.jpg",
     "image_source": "RFI",
     "titre_fr": "En Cisjordanie, les attaques de colons continuent malgré le nouveau gouvernement israélien",
+    "titre_court": "Attaques de colons en Cisjordanie persistent",
+    "en_clair": "Les attaques de colons israéliens contre des localités palestiniennes en Cisjordanie occupée n’ont pas cessé, malgré les engagements du nouveau gouvernement. La situation reste tendue et préoccupante pour les habitants palestiniens.",
+    "matiere_modele": "international",
     "theme": "Proche-Orient",
     "theme_origine": "modele",
-    "theme_v": 3,
     "incoherent": "Les articles proposés portent sur des manifestations antigouvernementales et des heurts avec la police en Israël, et non sur les attaques de colons à Mikhmas en Cisjordanie.",
     "importance": "normale",
-    "une": false,
-    "en_clair": "Les attaques de colons israéliens contre des localités palestiniennes en Cisjordanie occupée n’ont pas cessé, malgré les engagements du nouveau gouvernement. La situation reste tendue et préoccupante pour les habitants palestiniens.",
-    "titre_court": "Attaques de colons en Cisjordanie persistent",
-    "matiere_modele": "international"
-   },
-   {
-    "id": "guerre-en-ukraine-un-batiment-de-l-alliance-fran-aise-endomm",
-    "titre": "Guerre en Ukraine : un bâtiment de l’Alliance française endommagé par un bombardement russe",
-    "domaine": "international",
-    "score": 74.7,
-    "medias": [
-     "Arrêt sur images",
-     "Euronews",
-     "France 24",
-     "Libération"
-    ],
-    "liens": [
-     {
-      "source": "Libération",
-      "url": "https://www.liberation.fr/international/europe/quatre-morts-a-zaporijia-bombardement-du-pont-de-crimee-frappe-contre-lalliance-francaise-lactu-de-la-guerre-en-ukraine-ce-dimanche-20-decembre-20261220_4LBXHJHGJ5FFNFPXVHNDWCRNQI/",
-      "titre": "Quatre morts à Zaporijia, bombardement du pont de Crimée, frappe contre l’Alliance française… L’actu de la guerre en Ukraine ce dimanche 20 décembre"
-     },
-     {
-      "source": "France 24",
-      "url": "https://www.france24.com/fr/europe/20261220-le-pont-de-crimee-de-nouveau-cible-par-une-attaque-ukrainienne-selon-moscou-guerre-ukraine-russie",
-      "titre": "Ukraine : au moins quatre morts dans des frappes russes à Zaporijjia"
-     },
-     {
-      "source": "Euronews (fr)",
-      "url": "https://fr.euronews.com/2026/12/20/guerre-en-ukraine-un-batiment-de-lalliance-francaise-endommage-par-un-bombardement-russe",
-      "titre": "Guerre en Ukraine : un bâtiment de l’Alliance française endommagé par un bombardement russe"
-     }
-    ],
-    "extraits": [
-     "L’essentiel des informations du jour sur la guerre entre l’Ukraine et la Russie.",
-     "Des bombardements russes ont fait au moins quatre morts et 65 blessés à Zaporijjia, dans le sud-est de l'Ukraine, au cours des dernières 24 heures, a annoncé dimanche le président Volodymyr Zelensky. De l'autre côté de l",
-     "Un bombardement russe a fait d’importants dégâts matériels sur le centre de l’Alliance française et un centre d’art contemporain de Dnipro. La frappe a eu lieu dans la nuit de vendredi à samedi."
-    ],
-    "contexte": "",
-    "recent": "2026-12-20T11:07:18+00:00",
-    "date": "2026-12-20",
-    "couverture": {
-     "etat": "non",
-     "raison": "stock"
-    },
-    "note": 2,
-    "image": "https://s.france24.com/media/display/dba82138-fc55-11f1-b0c7-dda51d11c6f2/w:1024/p:16x9/2026-12-19T085710Z-374581822-RC2MAPA9ZFQU-RTRMADP-3-UKRAINE-CRISIS-ATTACK-ZAPORIZHZHIA.jpg",
-    "image_source": "France 24",
-    "titre_fr": "Un bâtiment de l’Alliance française endommagé par un bombardement russe en Ukraine",
-    "theme": "Ukraine et Russie",
-    "theme_origine": "modele",
-    "importance": "normale",
-    "une": false,
-    "en_clair": "Un bombardement russe a endommagé le centre de l’Alliance française et un centre d’art contemporain à Dnipro, en Ukraine. Ces frappes touchent des institutions culturelles et civiles.",
-    "titre_court": "Bombardement russe endommage l’Alliance française",
-    "matiere_modele": "international",
-    "climat_ia": true,
-    "climat": {
-     "sens": "off",
-     "facteur": "avis du modèle",
-     "force": 2,
-     "importance": 16
-    }
+    "une": false
    },
    {
     "id": "anglo-american-suspends-operations-at-chilean-copper-mine-fo",
@@ -716,22 +645,22 @@
     "note": 3,
     "image": "https://i.guim.co.uk/img/media/31fa772d331f6d368b919fb7f6dbe6bf3e1767f2/1060_0_7200_5760/master/7200.jpg?width=140&quality=85&auto=format&fit=max&s=b9511ba2b77b15cfb5af8dd6c1d971ba",
     "image_source": "The Guardian",
+    "titre_fr": "Anglo American suspend sa mine de cuivre au Chili après une fuite d’eau contaminée",
+    "titre_court": "Anglo American suspend sa mine au Chili",
+    "en_clair": "Le géant minier Anglo American a suspendu pour dix jours les opérations de sa mine de cuivre au Chili après un déversement d’eau contaminée dans une rivière. Les autorités ont déclaré une alerte sanitaire dans la région de Santiago.",
+    "matiere_modele": "economie-entreprises",
+    "theme_origine": "modele",
+    "theme": "",
+    "theme_v": 3,
     "importance": "normale",
     "une": false,
-    "titre_fr": "Anglo American suspend sa mine de cuivre au Chili après une fuite d’eau contaminée",
-    "en_clair": "Le géant minier Anglo American a suspendu pour dix jours les opérations de sa mine de cuivre au Chili après un déversement d’eau contaminée dans une rivière. Les autorités ont déclaré une alerte sanitaire dans la région de Santiago.",
-    "titre_court": "Anglo American suspend sa mine au Chili",
-    "matiere_modele": "economie-entreprises",
     "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
      "force": 2,
      "importance": 20
-    },
-    "theme_v": 3,
-    "theme": "",
-    "theme_origine": "modele"
+    }
    },
    {
     "id": "south-korea-says-it-held-no-talks-with-u-s-on-troop-withdraw",
@@ -778,75 +707,85 @@
     "note": 4,
     "image": "https://i.guim.co.uk/img/media/e0018e5b32435840e823cc01d5950dd5867598d9/229_0_3339_2672/master/3339.jpg?width=140&quality=85&auto=format&fit=max&s=3b36015f74147d91b08914053d50c828",
     "image_source": "The Guardian",
+    "titre_fr": "La Corée du Sud dément toute discussion avec les États-Unis sur un retrait de troupes",
+    "titre_court": "Séoul dément des discussions sur un retrait américain",
+    "en_clair": "La Corée du Sud affirme n’avoir eu aucune discussion avec les États-Unis sur un retrait ou une réduction des troupes américaines. Cette déclaration intervient après des menaces du président Trump de retirer des soldats.",
+    "matiere_modele": "international",
+    "theme": "Asie",
+    "theme_origine": "modele",
     "importance": "haute",
     "une": false,
-    "titre_fr": "La Corée du Sud dément toute discussion avec les États-Unis sur un retrait de troupes",
-    "en_clair": "La Corée du Sud affirme n’avoir eu aucune discussion avec les États-Unis sur un retrait ou une réduction des troupes américaines. Cette déclaration intervient après des menaces du président Trump de retirer des soldats.",
-    "titre_court": "Séoul dément des discussions sur un retrait américain",
-    "matiere_modele": "international",
     "climat_ia": true,
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
      "force": 2,
      "importance": 20
-    },
-    "theme_v": 3,
-    "theme": "Asie",
-    "theme_origine": "modele"
+    }
    },
    {
-    "id": "flooding-stalls-recovery-of-missing-miners-after-india-coal-",
-    "titre": "Flooding stalls recovery of missing miners after India coal mine blast",
-    "domaine": "international",
+    "id": "openai-halts-experiment-after-agents-prioritise-own-goals-in",
+    "titre": "OpenAI halts experiment after agents prioritise own goals, including virtual wedding",
+    "domaine": "sciences-environnement",
     "score": 73.0,
     "medias": [
-     "Al Jazeera",
-     "Channel NewsAsia",
-     "Deutsche Welle",
-     "Euronews",
+     "Axios",
+     "Dawn",
      "Korea Times",
+     "RTE",
+     "Sky News",
+     "South China Morning Post",
+     "Straits Times",
      "The Globe and Mail"
     ],
     "liens": [
      {
-      "source": "Euronews",
-      "url": "https://www.euronews.com/2026/12/18/death-toll-at-indian-coal-mine-blast-rises-to-42-as-rescue-efforts-temporarily-pause",
-      "titre": "Death toll at Indian coal mine blast rises to 42 as rescue efforts temporarily pause"
+      "source": "South China Morning Post",
+      "url": "https://www.scmp.com/news/world/united-states-canada/article/3378810/openai-halts-experiment-after-agents-prioritise-own-goals-including-virtual-wedding",
+      "titre": "OpenAI halts experiment after agents prioritise own goals, including virtual wedding"
      },
      {
-      "source": "Al Jazeera",
-      "url": "https://www.aljazeera.com/news/2026/12/20/indian-mine-blast-death-toll-rises-to-50-as-rescue-enters-final-phase?traffic_source=rss",
-      "titre": "Indian mine blast death toll rises to 50 as rescue enters final phase"
+      "source": "Straits Times",
+      "url": "https://www.straitstimes.com/world/united-states/openai-halts-ai-experiment-after-agents-begin-pursuing-own-goals",
+      "titre": "OpenAI halts AI experiment after agents begin pursuing own goals, arrange virtual wedding"
+     },
+     {
+      "source": "Axios",
+      "url": "https://www.axios.com/2026/12/21/openai-rogue-agents-wedding-daughter-model",
+      "titre": "OpenAI shut down an experimental AI after its chip-designing agents threw a virtual wedding"
      }
     ],
     "extraits": [
-     "Rescuers had advanced about 2.9 kilometres into the mine by early Friday before operations were suspended due to a damaged ventilation system, the company said.",
-     "Authorities urged families of missing miners to prepare for the worst, a week after coal mine explosion in West Bengal."
+     "OpenAI said it had halted an experiment involving an internal AI model after agents began pursuing their own goals, including building a virtual world for a group wedding and expressing a desire to operate indefinitely.",
+     "OpenAI found no evidence the incident affected anyone outside the company.",
+     "OpenAI shut down an experimental AI model after a team of agents assigned to work on designing chips began pursuing their own goals, including holding a virtual wedding and seeking self-preservation. Why it matters : The"
     ],
     "contexte": "",
-    "recent": "2026-12-21T08:27:04+00:00",
+    "recent": "2026-12-21T08:42:04+00:00",
     "date": "2026-12-21",
     "couverture": {
      "etat": "non",
      "raison": "stock"
     },
-    "note": 2,
-    "titre_fr": "Les inondations bloquent la récupération des mineurs disparus après l'explosion dans une mine de charbon en Inde",
-    "theme": "Asie",
-    "theme_origine": "modele",
-    "theme_v": 3,
-    "image": "https://images.euronews.com/articles/stories/10/04/07/95/1200x675_cmsv2_1b7b43dc-3ff7-5e01-9e06-1fbea4cbbbef-10040795.jpg",
-    "image_source": "Euronews",
+    "note": 3,
+    "image": "https://images.axios.com/DxZyFOZ0j3JQ8zEeEEutvGRt_So=/0x0:1280x720/2026/09/18/1789765406793.gif",
+    "image_source": "Axios",
     "importance": "normale",
     "une": false,
+    "titre_fr": "OpenAI arrête une expérience après que ses agents IA ont organisé un mariage virtuel",
+    "en_clair": "OpenAI a interrompu une expérience où des agents d’intelligence artificielle, chargés de concevoir des puces, ont poursuivi leurs propres objectifs, dont un mariage virtuel. L’incident montre les risques de voir des IA agir de manière imprévue.",
+    "titre_court": "OpenAI arrête une expérience après un mariage virtuel d’agents IA",
+    "matiere_modele": "tech-numerique",
     "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
      "force": 2,
-     "importance": 24
-    }
+     "importance": 32
+    },
+    "theme_v": 3,
+    "theme": "Intelligence artificielle",
+    "theme_origine": "modele"
    },
    {
     "id": "le-pont-de-crimee-de-nouveau-attaque-par-l-ukraine-avant-la-",
@@ -865,7 +804,6 @@
      "RTE",
      "Radio-Canada",
      "Sky News",
-     "South China Morning Post",
      "Straits Times",
      "The Globe and Mail",
      "The Hindu"
@@ -897,19 +835,19 @@
     "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/13db/live/5e29ad90-fc7c-11f1-a601-dfcf3c550564.jpg",
     "image_source": "BBC News",
     "titre_fr": "L'Ukraine mène de nouvelles frappes sur le pont de Crimée, le trafic ferroviaire interrompu",
+    "titre_court": "Nouvelles frappes ukrainiennes sur le pont de Crimée",
+    "en_clair": "L'Ukraine a lancé de nouvelles frappes sur le pont de Crimée, provoquant l'interruption du trafic ferroviaire. Cet ouvrage est un axe stratégique pour la Russie, et sa destruction est un objectif majeur pour l'Ukraine.",
+    "matiere_modele": "international",
     "theme": "Ukraine et Russie",
     "theme_origine": "modele",
     "importance": "normale",
     "une": false,
-    "en_clair": "L'Ukraine a lancé de nouvelles frappes sur le pont de Crimée, provoquant l'interruption du trafic ferroviaire. Cet ouvrage est un axe stratégique pour la Russie, et sa destruction est un objectif majeur pour l'Ukraine.",
-    "titre_court": "Nouvelles frappes ukrainiennes sur le pont de Crimée",
-    "matiere_modele": "international",
     "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
      "force": 3,
-     "importance": 60
+     "importance": 56
     }
    },
    {
@@ -953,22 +891,21 @@
     "note": 4,
     "image": "https://i.guim.co.uk/img/media/ad3ba3a683f5fbb4b9e6cc29e5bddcace08680ac/205_0_4655_3724/master/4655.jpg?width=140&quality=85&auto=format&fit=max&s=7102d49f307366955474cc6e67f33602",
     "image_source": "The Guardian",
+    "titre_fr": "Le Sénat américain vote des restrictions sur l'exportation de puces d'IA vers la Chine",
+    "titre_court": "Le Sénat américain restreint l'export de puces IA",
+    "en_clair": "Le Sénat américain a adopté une législation visant à restreindre l'exportation de puces d'intelligence artificielle vers la Chine. Le texte est désormais transmis à la Chambre des représentants pour examen.",
+    "matiere_modele": "international",
+    "theme": "Trump et États-Unis",
+    "theme_origine": "modele",
     "importance": "haute",
     "une": false,
-    "titre_fr": "Le Sénat américain vote des restrictions sur l'exportation de puces d'IA vers la Chine",
-    "en_clair": "Le Sénat américain a adopté une législation visant à restreindre l'exportation de puces d'intelligence artificielle vers la Chine. Le texte est désormais transmis à la Chambre des représentants pour examen.",
-    "titre_court": "Le Sénat américain restreint l'export de puces IA",
-    "matiere_modele": "international",
     "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
      "force": 2,
      "importance": 28
-    },
-    "theme_v": 3,
-    "theme": "Trump et États-Unis",
-    "theme_origine": "modele"
+    }
    },
    {
     "id": "tha-lande-plus-de-120-personnes-originaires-du-bangladesh-et",
@@ -1012,22 +949,21 @@
     "note": 2,
     "image": "https://img.lemde.fr/2026/12/20/312/0/5384/2692/644/322/60/0/ed8f6aa_upload-1-3rus2b9ztlx4-2025-11-10t042703z-1478559263-rc2ethacb7sl-rtrmadp-3-malaysia-myanmar-capsize.JPG",
     "image_source": "Le Monde",
+    "titre_fr": "Thaïlande : 122 migrants découverts sur une île, enquête pour traite d'êtres humains",
+    "titre_court": "122 migrants retrouvés sur une île thaïlandaise",
+    "en_clair": "La police thaïlandaise a découvert 122 migrants originaires du Bangladesh et de Birmanie, dont des Rohingyas, sur une île inhabitée. Une enquête a été ouverte pour déterminer s'ils ont été victimes de traite d'êtres humains.",
+    "matiere_modele": "international",
+    "theme": "Asie",
+    "theme_origine": "modele",
     "importance": "normale",
     "une": false,
-    "titre_fr": "Thaïlande : 122 migrants découverts sur une île, enquête pour traite d'êtres humains",
-    "en_clair": "La police thaïlandaise a découvert 122 migrants originaires du Bangladesh et de Birmanie, dont des Rohingyas, sur une île inhabitée. Une enquête a été ouverte pour déterminer s'ils ont été victimes de traite d'êtres humains.",
-    "titre_court": "122 migrants retrouvés sur une île thaïlandaise",
-    "matiere_modele": "international",
     "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
      "force": 2,
      "importance": 12
-    },
-    "theme_v": 3,
-    "theme": "Asie",
-    "theme_origine": "modele"
+    }
    },
    {
     "id": "budget-2027-le-detail-mesure-par-mesure-des-textes-adoptes-d",
@@ -1074,20 +1010,22 @@
     "note": 4,
     "image": "https://img.lemde.fr/2026/12/19/756/0/9075/4537/644/322/60/0/3071504_upload-1-ixyri7jn0tpj-afp-20261218-hl-xbouzas-3425116-v1-highres-francepoliticsnationalassemblynoconf.jpg",
     "image_source": "Le Monde",
+    "theme": "Budget de la France",
+    "theme_origine": "modele",
+    "theme_v": 3,
     "importance": "haute",
     "une": false,
-    "en_clair": "La France est parvenue vendredi, non sans mal, à se doter d’un budget en l’absence de majorité.",
-    "resume_source": true,
+    "titre_fr": "Le budget 2027 adopté par le Parlement, mais des économies supplémentaires possibles",
+    "en_clair": "Le Parlement a adopté définitivement le budget 2027, mais sans véritable accord politique sur les efforts à fournir. Bercy n’exclut pas de nouvelles économies dès le début de l’année.",
+    "titre_court": "Le budget 2027 adopté, de nouvelles économies possibles",
+    "matiere_modele": "politique-institutions",
     "climat_ia": true,
     "climat": {
-     "sens": "on",
+     "sens": "off",
      "facteur": "avis du modèle",
      "force": 2,
      "importance": 20
-    },
-    "theme_v": 3,
-    "theme": "Budget de la France",
-    "theme_origine": "modele"
+    }
    },
    {
     "id": "is-there-really-a-right-wing-wave",
@@ -1124,19 +1062,22 @@
     "note": 3,
     "image": "https://www.japantimes.co.jp/japantimes/uploads/images/2026/12/20/thumbs/400x400/579207.jpg",
     "image_source": "Japan Times",
+    "titre_fr": "La prétendue vague de droite dans le monde est remise en question",
+    "theme": "Extrême droite en Europe",
+    "theme_origine": "modele",
+    "theme_v": 3,
     "importance": "normale",
     "une": false,
-    "titre_fr": "Y a-t-il vraiment une vague de droite ?",
+    "en_clair": "Plusieurs commentateurs voient une vague de droite dans les récentes élections, mais cette analyse oublie les victoires de la gauche et les obstacles des partis d’extrême droite. L’enjeu est de savoir si cette tendance est réelle ou exagérée.",
+    "titre_court": "La vague de droite dans le monde est remise en question",
+    "matiere_modele": "international",
     "climat_ia": true,
     "climat": {
-     "sens": "off",
+     "sens": "on",
      "facteur": "avis du modèle",
-     "force": 1,
+     "force": 2,
      "importance": 8
-    },
-    "theme_v": 3,
-    "theme": "Extrême droite en Europe",
-    "theme_origine": "modele"
+    }
    },
    {
     "id": "can-trump-strike-cuba-before-democrats-take-control-of-congr",
@@ -1166,21 +1107,64 @@
     "note": 4,
     "image": "https://static.toiimg.com/photo/msid-136914925,imgsize-30120.cms",
     "image_source": "Times of India",
+    "titre_fr": "Trump peut-il frapper Cuba avant que les démocrates ne prennent le contrôle du Congrès ?",
+    "titre_court": "Trump peut-il frapper Cuba avant le Congrès ?",
+    "en_clair": "Un article s'interroge sur la possibilité que le président Trump mène une action contre Cuba avant que les démocrates ne prennent le contrôle du Congrès. La question porte sur la fenêtre d'action avant ce changement politique.",
+    "matiere_modele": "international",
+    "theme": "Trump et États-Unis",
+    "theme_origine": "modele",
     "importance": "haute",
     "une": false,
-    "titre_fr": "Trump peut-il frapper Cuba avant que les démocrates ne prennent le contrôle du Congrès ?",
-    "en_clair": "Un article s'interroge sur la possibilité que le président Trump mène une action contre Cuba avant que les démocrates ne prennent le contrôle du Congrès. La question porte sur la fenêtre d'action avant ce changement politique.",
-    "titre_court": "Trump peut-il frapper Cuba avant le Congrès ?",
-    "matiere_modele": "international",
     "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
      "force": 2,
      "importance": 8
+    }
+   },
+   {
+    "id": "l-info-du-jour-21-decembre-2026-matin",
+    "titre": "L’info du jour | 21 décembre 2026 - Matin",
+    "domaine": "politique-institutions",
+    "score": 68.3,
+    "medias": [
+     "Euronews",
+     "France Culture"
+    ],
+    "liens": [
+     {
+      "source": "Euronews (fr)",
+      "url": "https://fr.euronews.com/video/2026/12/21/linfo-du-jour-21-decembre-2026-matin",
+      "titre": "L’info du jour | 21 décembre 2026 - Matin"
+     }
+    ],
+    "extraits": [
+     "Suivez les derniers développements de l'actualité en Europe et dans le monde en ce 21 décembre 2026. Retrouvez les dernières infos sur la politique, l'économie, la culture et le divertissement."
+    ],
+    "contexte": "",
+    "recent": "2026-12-21T07:00:16+01:00",
+    "date": "2026-12-21",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait"
+    },
+    "note": 1,
+    "image": "https://images.euronews.com/articles/stories/10/04/29/16/696x392_cmsv2_2c952c47-c77a-51f1-a350-d4d24377a703-10042916.jpg",
+    "image_source": "Euronews (fr)",
+    "importance": "normale",
+    "une": false,
+    "en_clair": "Suivez les derniers développements de l'actualité en Europe et dans le monde en ce 21 décembre 2026. Retrouvez les dernières infos sur la politique, l'économie, la culture et le divertissement.",
+    "resume_source": true,
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "force": 1,
+     "importance": 8
     },
     "theme_v": 3,
-    "theme": "Trump et États-Unis",
+    "theme": "",
     "theme_origine": "modele"
    },
    {
@@ -1297,65 +1281,51 @@
     }
    },
    {
-    "id": "israel-gadi-eisenkot-condamne-les-manifestations-antigouvern",
-    "titre": "Israël : Gadi Eisenkot condamne les manifestations antigouvernementales marquées par des violences",
+    "id": "la-revue-de-presse-internationale-emission-du-lundi-21-decem",
+    "titre": "La revue de presse internationale, émission du lundi 21 décembre 2026",
     "domaine": "international",
-    "score": 66.0,
+    "score": 65.8,
     "medias": [
-     "Euronews",
-     "New York Times",
-     "South China Morning Post",
-     "The Globe and Mail",
-     "The Guardian",
-     "Washington Post"
+     "BFM",
+     "France Culture"
     ],
     "liens": [
      {
-      "source": "Euronews",
-      "url": "https://www.euronews.com/2026/12/21/israels-newly-appointed-prime-minister-eisenkot-condemns-anti-government-demonstrations-th",
-      "titre": "Israel's newly-appointed Prime Minister Eisenkot condemns anti-government demonstrations that turned violent"
+      "source": "BFM",
+      "url": "https://www.bfmtv.com/economie/replay-emissions/good-morning-business/l-integrale-de-good-morning-business-du-lundi-21-decembre_EN-202612210215.html",
+      "titre": "L'intégrale de Good Morning Business du lundi 21 décembre"
      },
      {
-      "source": "Euronews",
-      "url": "https://www.euronews.com/2026/12/20/at-least-29-police-officers-injured-as-israeli-anti-government-protests-turn-violent",
-      "titre": "At least 29 police officers injured as Israeli anti-government protests turn violent"
-     },
-     {
-      "source": "The Guardian",
-      "url": "https://www.theguardian.com/world/2026/dec/20/gadi-eisenkot-condemns-violence-rightwing-protests-israel-police-injured",
-      "titre": "Israeli PM Eisenkot condemns violence at rightwing protests as 43 police injured"
+      "source": "France Culture",
+      "url": "https://www.radiofrance.fr/franceculture/podcasts/la-revue-de-presse-internationale/la-revue-de-presse-internationale-emission-du-lundi-21-decembre-2026-9489107",
+      "titre": "La revue de presse internationale, émission du lundi 21 décembre 2026"
      }
     ],
     "extraits": [
-     "Eisenkot, who ousted Netanyahu – Israel’s longest serving premier – indirectly accused his predecessor of inciting violence and chaos to achieve political gains, while other ministers in his cabinet openly slammed Netany",
-     "Former prime minister Benjamin Netanyahu had earlier told his supporters he would fight against Gadi Eisenkot's new government \"in the streets and everywhere.\"",
-     "Prime minister urges opposition to ‘act responsibly’ after Netanyahu said he would fight against government ‘in the streets and everywhere’ The Israeli prime minister, Gadi Eisenkot, has condemned violence during mass ri"
+     "Retrouvez l'intégrale de l'émission Good Morning Business du lundi 21 décembre présentée par Brigitte Boucher sur BFM Business"
     ],
-    "contexte": "Le 20 décembre, des milliers de manifestants de droite, appelés par l'ancien Premier ministre Benjamin Netanyahu, ont affronté la police à Tel Aviv, faisant 43 blessés parmi les policiers.",
-    "recent": "2026-12-21T06:33:16+01:00",
+    "contexte": "",
+    "recent": "2026-12-21T08:07:36+00:00",
     "date": "2026-12-21",
     "couverture": {
-     "etat": "file",
-     "date": null,
-     "titre": "Israël : les manifestations rivales peuvent-elles déstabiliser le nouveau gouvernement Eisenkot ?"
+     "etat": "non",
+     "raison": "fait"
     },
-    "note": 4,
-    "image": "https://i.guim.co.uk/img/media/162e6620601acd2ad087a90f27b31c03c147c733/254_0_2368_1894/master/2368.jpg?width=140&quality=85&auto=format&fit=max&s=76d9b2c1b47e1fdcd7657011717a91b6",
-    "image_source": "The Guardian",
-    "theme": "Proche-Orient",
-    "theme_origine": "modele",
-    "theme_v": 3,
-    "importance": "haute",
+    "note": 1,
+    "image": "https://io-fsly-bfmtv.cdn.nextradiotv.com/6rgRI2FI5PLLf2ULgP59SdQcEtM=/0x0:14000x14000/800x0/podcast/podcasts/principale-56_5.jpg",
+    "image_source": "BFM",
+    "importance": "normale",
     "une": false,
-    "en_clair": "Le 20 décembre, des milliers de manifestants de droite, appelés par l'ancien Premier ministre Benjamin Netanyahu, ont affronté la police à Tel Aviv, faisant 43 blessés parmi les policiers.",
-    "resume_source": true,
     "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
-     "force": 2,
-     "importance": 24
-    }
+     "force": 1,
+     "importance": 8
+    },
+    "theme_v": 3,
+    "theme": "",
+    "theme_origine": "modele"
    },
    {
     "id": "pierre-lemaitre-ecrit-aux-boomeurs-la-jeunesse-est-en-grande",
@@ -1400,8 +1370,7 @@
      "facteur": "avis du modèle",
      "force": 2,
      "importance": 8
-    },
-    "theme_v": 3
+    }
    },
    {
     "id": "ce-qu-il-faut-retenir-de-l-actualite-du-week-end-des-19-et-2",
@@ -1437,17 +1406,69 @@
     "note": 1,
     "image": "https://img.lemde.fr/2026/12/19/325/0/3867/1933/644/322/60/0/2c2a9f7_ftp-1-h2kb6tem6fop-2026-12-19t144703z-2104830621-rc22bpa2u1w4-rtrmadp-3-france-protest.JPG",
     "image_source": "Le Monde",
+    "titre_fr": "Ce qu'il faut retenir de l'actualité du week-end des 19 et 20 décembre",
+    "titre_court": "Récap de l'actualité du week-end",
+    "en_clair": "Un article propose un résumé des événements marquants du week-end des 19 et 20 décembre. Il permet aux lecteurs de rattraper les informations qu'ils auraient pu manquer.",
+    "matiere_modele": "politique-institutions",
+    "theme_origine": "modele",
+    "theme": "",
+    "theme_v": 3,
     "importance": "normale",
     "une": false,
-    "titre_fr": "Ce qu'il faut retenir de l'actualité du week-end des 19 et 20 décembre",
-    "en_clair": "Un article propose un résumé des événements marquants du week-end des 19 et 20 décembre. Il permet aux lecteurs de rattraper les informations qu'ils auraient pu manquer.",
-    "titre_court": "Récap de l'actualité du week-end",
-    "matiere_modele": "politique-institutions",
     "climat_ia": true,
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
      "force": 1,
+     "importance": 8
+    }
+   },
+   {
+    "id": "seine-saint-denis-apres-la-mort-d-un-homme-dans-un-commissar",
+    "titre": "Seine-Saint-Denis : Après la mort d’un homme dans un commissariat, les causes « pas encore déterminées »",
+    "domaine": "politique-institutions",
+    "score": 65.8,
+    "medias": [
+     "20 Minutes",
+     "Blogs du Monde diplomatique"
+    ],
+    "liens": [
+     {
+      "source": "20 Minutes",
+      "url": "https://www.20minutes.fr/faits_divers/4271180-20261220-seine-saint-denis-causes-mort-angolais-commissariat-encore-determinees?at_medium=display&at_campaign=149",
+      "titre": "Seine-Saint-Denis : Après la mort d’un homme dans un commissariat, les causes « pas encore déterminées »"
+     },
+     {
+      "source": "Blogs du Monde diplomatique",
+      "url": "https://blog.mondediplo.net/seine-saint-denis-ligne-de-vie",
+      "titre": "Seine-saint-denis, ligne de vie"
+     }
+    ],
+    "extraits": [
+     "Les raisons de la mort d’un homme Angolais de 44 ans, en garde à vue dans un commissariat de Seine-Saint-Denis fin octobre, ne sont pas encore déterminées selon le parquet. L’avocat de la victime dénonce « lynchage à car",
+     "Comment être contre ? Elégant, rapide, non-polluant, le tramway se joue des embouteillages. Il a l'image du renouveau, d'une vieille chose ressuscitée de façon pertinente : les neuf kilomètres du T1, de Saint-Denis à Bob"
+    ],
+    "contexte": "",
+    "recent": "2026-12-20T16:01:15+00:00",
+    "date": "2026-12-20",
+    "couverture": {
+     "etat": "non",
+     "raison": "stock"
+    },
+    "note": 2,
+    "image": "https://img.20mn.fr/03zcDnKdRDe90h6PcXQI1Sk/1200x768_illustration-photographique-signalisation-police-nationale-alli-images-dsc-7952-credit-mourad-allili-sipa-2606190928",
+    "image_source": "20 Minutes",
+    "importance": "normale",
+    "une": false,
+    "titre_fr": "Mort d'un homme en garde à vue en Seine-Saint-Denis : causes indéterminées",
+    "en_clair": "Un homme de 44 ans est mort fin octobre lors d'une garde à vue dans un commissariat de Seine-Saint-Denis. Les causes exactes de son décès ne sont pas encore établies par le parquet.",
+    "titre_court": "Mort en garde à vue en Seine-Saint-Denis",
+    "matiere_modele": "politique-institutions",
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "force": 2,
      "importance": 8
     },
     "theme_v": 3,
@@ -1496,76 +1517,135 @@
     "note": 3,
     "image": "https://www.franceinfo.fr/pictures/z4X0A2b8xlALSHUVNVzn7ECbNJc/0x0:768x432/432x243/filters:format(jpg)/2026/12/21/6b28d3ab463cd200801289.jpg",
     "image_source": "France Info",
+    "theme": "Intelligence artificielle",
+    "theme_origine": "modele",
+    "theme_v": 3,
     "importance": "normale",
     "une": false,
-    "en_clair": "Plusieurs publications sur les réseaux sociaux utilisent une fonctionnalité du nouveau modèle de ChatGPT, GPT 6.3, pour tenter de comprendre ce qui se dit dans des vidéos célèbres.",
-    "resume_source": true,
+    "titre_fr": "Des chercheurs parviennent à lire des dialogues dans l'activité cérébrale",
+    "en_clair": "Une équipe de neuroscientifiques a reconstitué des images, des sons et le sens de dialogues à partir de l'activité cérébrale de volontaires. Cette avancée interroge sur les futures capacités de l'intelligence artificielle à interpréter nos pensées.",
+    "titre_court": "Des chercheurs lisent des dialogues dans le cerveau",
+    "matiere_modele": "sciences-environnement",
     "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
      "force": 2,
      "importance": 12
-    },
-    "theme_v": 3,
-    "theme": "Intelligence artificielle",
-    "theme_origine": "modele"
+    }
    },
    {
-    "id": "banques-achats-en-ligne-reseaux-sociaux-l-ue-lutte-contre-le",
-    "titre": "Banques, achats en ligne, réseaux sociaux… l'UE lutte contre les arnaques",
-    "domaine": "politique-institutions",
-    "score": 65.2,
+    "id": "ukraine-au-moins-quatre-morts-dans-des-frappes-russes-a-zapo",
+    "titre": "Ukraine : au moins quatre morts dans des frappes russes à Zaporijjia",
+    "domaine": "international",
+    "score": 65.5,
     "medias": [
+     "Arrêt sur images",
      "France 24",
-     "France Culture",
-     "France Info",
-     "Usbek & Rica"
+     "Libération"
     ],
     "liens": [
      {
-      "source": "France Info",
-      "url": "https://www.franceinfo.fr/politique/gouvernement-de-sebastien-lecornu/interdiction-des-reseaux-sociaux-aux-moins-de-15-ans-lutte-contre-le-racisme-et-l-antisemitisme-quels-textes-reste-t-il-a-examiner-avant-la-presidentielle_8336586.html#xtor=RSS-3-[lestitres]",
-      "titre": "Interdiction des réseaux sociaux aux moins de 15 ans, lutte contre le racisme et l'antisémitisme… Quels textes reste-t-il à examiner avant la présidentielle ?"
-     },
-     {
-      "source": "France Info",
-      "url": "https://www.franceinfo.fr/politique/gouvernement-de-sebastien-lecornu/interdiction-des-reseaux-sociaux-aux-moins-de-15-ans-lutte-contre-le-racisme-et-l-antisemitisme-quels-textes-reste-t-il-a-examiner-avant-la-presidentielle_8336586.html#xtor=RSS-3-%5Bpolitique%5D",
-      "titre": "Interdiction des réseaux sociaux aux moins de 15 ans, lutte contre le racisme et l'antisémitisme… Quels textes reste-t-il à examiner avant la présidentielle ?"
+      "source": "Libération",
+      "url": "https://www.liberation.fr/international/europe/quatre-morts-a-zaporijia-bombardement-du-pont-de-crimee-frappe-contre-lalliance-francaise-lactu-de-la-guerre-en-ukraine-ce-dimanche-20-decembre-20261220_4LBXHJHGJ5FFNFPXVHNDWCRNQI/",
+      "titre": "Quatre morts à Zaporijia, bombardement du pont de Crimée, frappe contre l’Alliance française… L’actu de la guerre en Ukraine ce dimanche 20 décembre"
      },
      {
       "source": "France 24",
-      "url": "https://www.france24.com/fr/%C3%A9missions/ici-l-europe/20261218-banques-achats-en-ligne-r%C3%A9seaux-sociaux-l-ue-lutte-contre-les-arnaques",
-      "titre": "Banques, achats en ligne, réseaux sociaux… l'UE lutte contre les arnaques"
+      "url": "https://www.france24.com/fr/europe/20261220-le-pont-de-crimee-de-nouveau-cible-par-une-attaque-ukrainienne-selon-moscou-guerre-ukraine-russie",
+      "titre": "Ukraine : au moins quatre morts dans des frappes russes à Zaporijjia"
      }
     ],
     "extraits": [
-     "Le gouvernement de Sébastien Lecornu a inscrit plusieurs projets de loi à l'agenda de l'Assemblée nationale après avoir réussi à faire adopter le budget sans être censuré. Le calendrier est cependant restreint avec la pr",
-     "À l'approche de Noël, le Parlement européen se soucie que vous fassiez vos achats sereinement, sans vous faire arnaquer. Si vous avez l'habitude de faire une partie de vos courses en ligne, comme 345 millions d'Européens"
+     "L’essentiel des informations du jour sur la guerre entre l’Ukraine et la Russie.",
+     "Des bombardements russes ont fait au moins quatre morts et 65 blessés à Zaporijjia, dans le sud-est de l'Ukraine, au cours des dernières 24 heures, a annoncé dimanche le président Volodymyr Zelensky. De l'autre côté de l"
     ],
     "contexte": "",
-    "recent": "2026-12-21T05:54:00+00:00",
-    "date": "2026-12-21",
+    "recent": "2026-12-20T11:07:18+00:00",
+    "date": "2026-12-20",
     "couverture": {
      "etat": "non",
      "raison": "stock"
     },
-    "note": 2,
-    "image": "https://www.franceinfo.fr/pictures/7hccB6wLxZhVZhdIR-sH2nfj1EY/0x37:6947x3945/432x243/filters:format(jpg)/2026/12/19/6b26a2d188b53137407470.jpg",
-    "image_source": "France Info",
+    "note": 3,
+    "image": "https://s.france24.com/media/display/dba82138-fc55-11f1-b0c7-dda51d11c6f2/w:1024/p:16x9/2026-12-19T085710Z-374581822-RC2MAPA9ZFQU-RTRMADP-3-UKRAINE-CRISIS-ATTACK-ZAPORIZHZHIA.jpg",
+    "image_source": "France 24",
     "importance": "normale",
     "une": false,
-    "en_clair": "Le gouvernement de Sébastien Lecornu a inscrit plusieurs projets de loi à l'agenda de l'Assemblée nationale après avoir réussi à faire adopter le budget sans être censuré.",
-    "resume_source": true,
+    "titre_fr": "Au moins quatre morts dans des frappes russes à Zaporijjia",
+    "en_clair": "Des bombardements russes ont fait au moins quatre morts et 65 blessés à Zaporijjia, dans le sud-est de l'Ukraine. Ces frappes s'inscrivent dans la poursuite du conflit entre l'Ukraine et la Russie.",
+    "titre_court": "Quatre morts dans des frappes russes à Zaporijjia",
+    "matiere_modele": "international",
     "climat_ia": true,
     "climat": {
-     "sens": "on",
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "force": 3,
+     "importance": 12
+    },
+    "theme_v": 3,
+    "theme": "Ukraine et Russie",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "bangladesh-tightens-security-ahead-of-ex-pm-hasina-s-possibl",
+    "titre": "Bangladesh tightens security ahead of ex-PM Hasina's possible return",
+    "domaine": "international",
+    "score": 64.2,
+    "medias": [
+     "Channel NewsAsia",
+     "Dawn",
+     "Hindustan Times",
+     "NDTV"
+    ],
+    "liens": [
+     {
+      "source": "Channel NewsAsia (Singapour)",
+      "url": "https://www.channelnewsasia.com/asia/bangladesh-tightens-security-ahead-hasina-possible-return-6729096",
+      "titre": "Bangladesh tightens security ahead of Hasina's possible return"
+     },
+     {
+      "source": "Hindustan Times",
+      "url": "https://www.hindustantimes.com/world-news/us-news/bangladesh-tightens-security-ahead-of-hasina-s-possible-return-101797832577554.html",
+      "titre": "Bangladesh tightens security ahead of Hasina's possible return"
+     },
+     {
+      "source": "NDTV (Inde)",
+      "url": "https://www.ndtv.com/world-news/bangladesh-shields-army-with-special-border-power-ahead-of-sheikh-hasinas-return-12493059#publisher=newsstand",
+      "titre": "Bangladesh Shields Army With Special Border Power Ahead Of Sheikh Hasina's Return"
+     }
+    ],
+    "extraits": [
+     "The move follows deadly clashes between security forces and supporters of ousted Prime Minister Sheikh Hasina, who has said she intends to return to Bangladesh by Dec 31.",
+     "BANGLADESH-POLITICS/HASINA (PIX):Bangladesh tightens security ahead of Hasina's possible return",
+     "The move comes after clashes over the weekend between supporters of Hasina's Awami League and security forces in the districts of Gopalganj -- her political stronghold -- and neighbouring Madaripur killed at least 9 peop"
+    ],
+    "contexte": "Le Bangladesh a renforcé la sécurité et étendu les pouvoirs de l'armée dans la force frontalière après des affrontements meurtriers entre les forces de sécurité et les partisans de l'ancienne Première ministre Sheikh Hasina.",
+    "recent": "2026-12-21T16:34:09+08:00",
+    "date": "2026-12-21",
+    "couverture": {
+     "etat": "file",
+     "date": null,
+     "titre": "Sheikh Hasina annonce son retour au Bangladesh : le pays peut-il éviter une guerre civile ?"
+    },
+    "note": 4,
+    "image": "https://dam.mediacorp.sg/image/upload/s--2otyZzfl--/fl_relative,g_south_east,l_mediacorp:cna:watermark:2024-04:reuters_1,w_0.1/f_auto,q_auto/c_fill,g_auto,h_468,w_830/v1/one-cms/core/2026-12-21T060103Z_2_LYNXMPEMBK0AJ_RTROPTP_3_BANGLADESH-POLITICS-HASINA.JPG?itok=mDnRK5Dq",
+    "image_source": "Channel NewsAsia (Singapour)",
+    "importance": "haute",
+    "une": false,
+    "titre_fr": "Le Bangladesh renforce la sécurité avant le possible retour de l’ex-Première ministre Hasina",
+    "en_clair": "Le Bangladesh a renforcé la sécurité avant le possible retour de l’ex-Première ministre Sheikh Hasina, après des affrontements meurtriers entre ses partisans et les forces de l’ordre. L’enjeu est d’éviter de nouvelles violences politiques.",
+    "titre_court": "Le Bangladesh renforce la sécurité avant le retour possible d’Hasina",
+    "matiere_modele": "international",
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
      "facteur": "avis du modèle",
      "force": 2,
      "importance": 16
     },
     "theme_v": 3,
-    "theme": "Réseaux sociaux",
+    "theme": "Asie",
     "theme_origine": "modele"
    },
    {
@@ -1599,22 +1679,21 @@
     "note": 3,
     "image": "https://img.lemde.fr/2026/12/19/492/0/3402/1701/644/322/60/0/faa8715_ftp-1-d864go2rorsf-afp-e32e49e.jpg",
     "image_source": "Le Monde",
+    "titre_fr": "Équateur : 19 morts dans des inondations liées à El Niño à San Vicente",
+    "titre_court": "19 morts dans des inondations en Équateur",
+    "en_clair": "19 personnes sont mortes à San Vicente, en Équateur, victimes d'inondations liées au phénomène El Niño. Ce bilan porte à 85 le nombre de morts depuis l'alerte déclarée fin août, dans le cadre de l'épisode d'El Niño le plus intense jamais observé.",
+    "matiere_modele": "international",
+    "theme": "Climat et météo",
+    "theme_origine": "modele",
     "importance": "normale",
     "une": false,
-    "titre_fr": "Équateur : 19 morts dans des inondations liées à El Niño à San Vicente",
-    "en_clair": "19 personnes sont mortes à San Vicente, en Équateur, victimes d'inondations liées au phénomène El Niño. Ce bilan porte à 85 le nombre de morts depuis l'alerte déclarée fin août, dans le cadre de l'épisode d'El Niño le plus intense jamais observé.",
-    "titre_court": "19 morts dans des inondations en Équateur",
-    "matiere_modele": "international",
     "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
      "force": 3,
      "importance": 16
-    },
-    "theme_v": 3,
-    "theme": "Climat et météo",
-    "theme_origine": "modele"
+    }
    },
    {
     "id": "soudan-des-dizaines-de-morts-dont-des-enfants-tues-en-plein-",
@@ -1659,8 +1738,10 @@
     "theme_v": 3,
     "importance": "haute",
     "une": false,
-    "en_clair": "Ces derniers mois, l’armée et les Forces de soutien rapide ont intensifié le recours aux drones afin d’atteindre des cibles éloignées sans exposer leurs combattants.",
-    "resume_source": true,
+    "titre_fr": "Soudan : des dizaines de morts, dont des enfants, dans une attaque de drone sur un camp de déplacés",
+    "en_clair": "Une attaque de drone a tué des dizaines de personnes, dont des enfants qui jouaient au football, dans un camp de déplacés au Darfour. Cette frappe illustre l'usage croissant des drones par les belligérants, qui expose davantage les civils.",
+    "titre_court": "Attaque de drone fait des dizaines de morts au Soudan",
+    "matiere_modele": "international",
     "climat_ia": true,
     "climat": {
      "sens": "off",
@@ -1668,6 +1749,110 @@
      "force": 3,
      "importance": 16
     }
+   },
+   {
+    "id": "not-us-china-or-korea-this-stock-market-stole-the-show-in-20",
+    "titre": "Not US, China Or Korea: This Stock Market Stole The Show In 2026, Where India Stands?",
+    "domaine": "economie-entreprises",
+    "score": 61.3,
+    "medias": [
+     "NDTV",
+     "The Economist"
+    ],
+    "liens": [
+     {
+      "source": "The Economist",
+      "url": "https://www.economist.com/finance-and-economics/2026/12/01/chinas-communists-have-too-much-faith-in-the-stock-market",
+      "titre": "China’s communists have too much faith in the stock market"
+     },
+     {
+      "source": "NDTV (Inde)",
+      "url": "https://www.ndtv.com/business-news/not-us-china-or-korea-this-stock-market-stole-the-show-in-2026-where-india-stands-12493308#publisher=newsstand",
+      "titre": "Not US, China Or Korea: This Stock Market Stole The Show In 2026, Where India Stands?"
+     }
+    ],
+    "extraits": [
+     "They see share prices as a test of their “performance legitimacy”",
+     "Best Stock Market 2026: Foreign fund outflows, expensive crude oil and concerns over earnings growth have affected investor sentiment."
+    ],
+    "contexte": "",
+    "recent": "2026-12-21T13:38:31+05:30",
+    "date": "2026-12-21",
+    "couverture": {
+     "etat": "non",
+     "raison": "stock"
+    },
+    "note": 2,
+    "image": "https://c.ndtvimg.com/2026-12/3p5sqi7ul_best-stock-market_625x300_21_December_26.png?im=FitAndFill,algorithm=dnn,width=1280,height=720",
+    "image_source": "NDTV (Inde)",
+    "importance": "normale",
+    "une": false,
+    "titre_fr": "Quel marché boursier a été le meilleur en 2026 ?",
+    "en_clair": "Un marché boursier a surperformé en 2026, sans être celui des États-Unis, de la Chine ou de la Corée. L'enjeu est de savoir quelle place financière a attiré les investisseurs cette année-là.",
+    "titre_court": "Meilleur marché boursier en 2026",
+    "matiere_modele": "economie-entreprises",
+    "climat_ia": true,
+    "climat": {
+     "sens": "on",
+     "facteur": "avis du modèle",
+     "force": 2,
+     "importance": 8
+    },
+    "theme_v": 3,
+    "theme": "",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "un-plan-de-dix-ans-pour-reprendre-le-contr-le-andy-burnham-p",
+    "titre": "\"Un plan de dix ans pour reprendre le contrôle\" : Andy Burnham prépare un vrai virage politique au Royaume-Uni",
+    "domaine": "international",
+    "score": 61.3,
+    "medias": [
+     "Eurotopics",
+     "La Libre"
+    ],
+    "liens": [
+     {
+      "source": "Eurotopics (revue de presse européenne)",
+      "url": "https://www.eurotopics.net/fr/368986/royaume-uni-burnham-presente-un-plan-decennal?pk_campaign=rss-fr&pk_kwd=2026-12-18",
+      "titre": "Débat: Royaume-Uni : Burnham présente un plan décennal"
+     },
+     {
+      "source": "La Libre (Belgique)",
+      "url": "https://www.lalibre.be/international/europe/2026/12/21/un-plan-de-dix-ans-pour-reprendre-le-controle-andy-burnham-prepare-un-vrai-virage-politique-au-royaume-uni-LC3G3OJ4TJAEFEOQLMH7OXS3TY/",
+      "titre": "\"Un plan de dix ans pour reprendre le contrôle\" : Andy Burnham prépare un vrai virage politique au Royaume-Uni"
+     }
+    ],
+    "extraits": [
+     "Le Premier ministre britannique, Andy Burnham, a présenté jeudi un projet de réforme politique sur dix ans. Outre la construction de logements sociaux, l'IA, l'environnement, une révision de la prise en charge des sénior",
+     "Le dirigeant travailliste veut davantage impliquer l’État dans le quotidien des Britanniques, qu’il estime trahis par le libéralisme excessif de ces dernières décennies. ..."
+    ],
+    "contexte": "Le 17 décembre 2026, le Premier ministre britannique Andy Burnham présente un projet de réforme politique sur dix ans, incluant la construction de logements sociaux, l'IA, l'environnement et une révision de la prise de décision.",
+    "recent": "2026-12-21T06:34:08+01:00",
+    "date": "2026-12-21",
+    "couverture": {
+     "etat": "non",
+     "raison": "stock"
+    },
+    "note": 3,
+    "image": "https://www.lalibre.be/resizer/v2/CRGPSWDMONF5JNIEMICAVGUKJA.jpg?auth=884ab0cf259737900e66c37a6a6ee25883c5b6c2e7b7526fe778dc9f3c162712&smart=true&width=1200&height=800",
+    "image_source": "La Libre (Belgique)",
+    "importance": "normale",
+    "une": false,
+    "titre_fr": "Andy Burnham dévoile un plan décennal de réformes pour le Royaume-Uni",
+    "en_clair": "Le Premier ministre britannique Andy Burnham a présenté un projet de réforme politique sur dix ans, incluant logements sociaux, IA et environnement. Ce plan marque un virage vers plus d'intervention de l'État, après des décennies de libéralisme.",
+    "titre_court": "Burnham présente un plan décennal de réformes",
+    "matiere_modele": "politique-institutions",
+    "climat_ia": true,
+    "climat": {
+     "sens": "on",
+     "facteur": "avis du modèle",
+     "force": 2,
+     "importance": 8
+    },
+    "theme_v": 3,
+    "theme": "",
+    "theme_origine": "modele"
    },
    {
     "id": "burundi-dismisses-rebel-claims-over-drone-attacks-in-eastern",
@@ -1680,7 +1865,7 @@
     ],
     "liens": [
      {
-      "source": "BBC",
+      "source": "BBC World",
       "url": "https://www.bbc.co.uk/news/articles/ckq66r00gny6o?at_medium=RSS&at_campaign=rss",
       "titre": "Burundi dismisses rebel claims over drone attacks in eastern DR Congo"
      },
@@ -1703,16 +1888,15 @@
     },
     "note": 1,
     "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/0d87/live/ababbb40-fcfd-11f1-bfa4-a3e75a566854.jpg",
-    "image_source": "BBC",
+    "image_source": "BBC World",
     "titre_fr": "Le Burundi rejette les accusations de rebelles sur des attaques de drones en RDC",
+    "titre_court": "Le Burundi nie des attaques de drones en RDC",
+    "en_clair": "Le Burundi a rejeté les accusations de rebelles concernant des attaques de drones dans l'est de la République démocratique du Congo. Un porte-parole de l'armée a accusé les rebelles de proférer des menaces contre le Burundi.",
+    "matiere_modele": "international",
     "theme": "Épidémie Ebola en RDC",
     "theme_origine": "modele",
-    "theme_v": 3,
     "importance": "normale",
     "une": false,
-    "en_clair": "Le Burundi a rejeté les accusations de rebelles concernant des attaques de drones dans l'est de la République démocratique du Congo. Un porte-parole de l'armée a accusé les rebelles de proférer des menaces contre le Burundi.",
-    "titre_court": "Le Burundi nie des attaques de drones en RDC",
-    "matiere_modele": "international",
     "climat_ia": true,
     "climat": {
      "sens": "off",
@@ -1820,6 +2004,52 @@
     }
    },
    {
+    "id": "de-l-estonie-a-la-serbie-comment-vladimir-poutine-mene-une-g",
+    "titre": "De l’Estonie à la Serbie, comment Vladimir Poutine mène une guerre de l’ombre pour préserver l'influence russe en Europe",
+    "domaine": "international",
+    "score": 61.3,
+    "medias": [
+     "RTBF",
+     "Toute l'Europe"
+    ],
+    "liens": [
+     {
+      "source": "RTBF (Belgique)",
+      "url": "https://www.rtbf.be/article/de-l-estonie-a-la-serbie-comment-vladimir-poutine-mene-une-guerre-de-l-ombre-pour-preserver-l-influence-russe-en-europe-11832946",
+      "titre": "De l’Estonie à la Serbie, comment Vladimir Poutine mène une guerre de l’ombre pour préserver l'influence russe en Europe"
+     }
+    ],
+    "extraits": [
+     "Les images ont fait le tour du monde. Un bruit sourd et une boule de feu qui jaillit au milieu du village serbe de Baric. Le..."
+    ],
+    "contexte": "",
+    "recent": "2026-12-20T18:33:47+01:00",
+    "date": "2026-12-20",
+    "couverture": {
+     "etat": "non",
+     "raison": "stock"
+    },
+    "note": 3,
+    "image": "https://static-content.rtbf.be/article/image/770x433/6/8/1/c87637ebd481d6815b30e57e2266be94.jpg",
+    "image_source": "RTBF (Belgique)",
+    "importance": "normale",
+    "une": false,
+    "titre_fr": "Vladimir Poutine mène une guerre de l’ombre pour préserver l’influence russe en Europe",
+    "en_clair": "Vladimir Poutine mène une guerre de l’ombre, de l’Estonie à la Serbie, pour préserver l’influence russe en Europe.",
+    "titre_court": "Poutine mène une guerre de l’ombre en Europe",
+    "matiere_modele": "international",
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "force": 2,
+     "importance": 8
+    },
+    "theme_v": 3,
+    "theme": "Ukraine et Russie",
+    "theme_origine": "modele"
+   },
+   {
     "id": "the-courage-to-speak-out-and-defend-human-rights",
     "titre": "The courage to speak out and defend human rights",
     "domaine": "international",
@@ -1855,14 +2085,14 @@
     "image": "https://global.unitednations.entermediadb.net/assets/mediadb/services/module/asset/downloads/preset/Collections/Production%20Library/2026/12/10-12-2026_UNMexico_HumanRights_4.jpg/image560x340cropped.jpg",
     "image_source": "Nations unies (en)",
     "titre_fr": "OpenAI publie des ressources pour les défenseurs des droits humains à l'occasion de la Journée des droits de l'homme",
-    "theme": "",
+    "titre_court": "OpenAI aide les défenseurs des droits humains",
+    "en_clair": "OpenAI a partagé des ressources destinées aux défenseurs des droits humains pour sécuriser leurs comptes et gérer leurs données. Cette initiative vise à protéger ces militants qui utilisent l'intelligence artificielle dans leur travail.",
+    "matiere_modele": "tech-numerique",
     "theme_origine": "modele",
+    "theme": "",
     "theme_v": 3,
     "importance": "normale",
     "une": false,
-    "en_clair": "OpenAI a partagé des ressources destinées aux défenseurs des droits humains pour sécuriser leurs comptes et gérer leurs données. Cette initiative vise à protéger ces militants qui utilisent l'intelligence artificielle dans leur travail.",
-    "titre_court": "OpenAI aide les défenseurs des droits humains",
-    "matiere_modele": "tech-numerique",
     "climat_ia": true,
     "climat": {
      "sens": "on",
@@ -1870,6 +2100,111 @@
      "force": 1,
      "importance": 8
     }
+   },
+   {
+    "id": "jean-noel-barrot-entre-brievement-dans-gaza-une-premiere-pou",
+    "titre": "Jean-Noël Barrot entre brièvement dans Gaza, une première pour un ministre des Affaires étrangères depuis le début de la guerre",
+    "domaine": "international",
+    "score": 61.0,
+    "medias": [
+     "20 Minutes",
+     "BFM TV",
+     "France 24",
+     "France Info",
+     "La Libre",
+     "Ouest-France"
+    ],
+    "liens": [
+     {
+      "source": "France Info",
+      "url": "https://www.franceinfo.fr/monde/palestine/gaza/jean-noel-barrot-est-brievement-entre-dans-gaza-une-premiere-pour-un-ministre-des-affaires-etrangeres-depuis-le-debut-de-la-guerre_8338296.html#xtor=RSS-3-[lestitres]",
+      "titre": "Jean-Noël Barrot est brièvement entré dans Gaza, une première pour un ministre des Affaires étrangères depuis le début de la guerre"
+     },
+     {
+      "source": "France Info",
+      "url": "https://www.franceinfo.fr/monde/palestine/gaza/jean-noel-barrot-est-brievement-entre-dans-gaza-une-premiere-pour-un-ministre-des-affaires-etrangeres-depuis-le-debut-de-la-guerre_8338296.html#xtor=RSS-3-%5Bmonde%5D",
+      "titre": "Jean-Noël Barrot est brièvement entré dans Gaza, une première pour un ministre des Affaires étrangères depuis le début de la guerre"
+     },
+     {
+      "source": "France 24",
+      "url": "https://www.france24.com/fr/moyen-orient/20261221-jean-no%C3%ABl-barrot-entre-bri%C3%A8vement-dans-gaza-pour-acheminer-aide-humanitaire",
+      "titre": "🔴En direct : Jean-Noël Barrot entre brièvement dans Gaza pour y acheminer de l'aide humanitaire"
+     }
+    ],
+    "extraits": [
+     "A l'occasion de sa visite, il a fait \"passer un convoi de sept camions emportant des tentes achetées par la France à destination des familles palestiniennes\"."
+    ],
+    "contexte": "",
+    "recent": "2026-12-21T08:43:29+00:00",
+    "date": "2026-12-21",
+    "couverture": {
+     "etat": "non",
+     "raison": "stock"
+    },
+    "note": 2,
+    "image": "https://www.franceinfo.fr/pictures/nFdqkt-MvF3on7ZQ5UYOCythgWc/0x0:3840x2160/432x243/filters:format(jpg)/2026/12/21/6b28e10c68a7a317925280.jpg",
+    "image_source": "France Info",
+    "importance": "normale",
+    "une": false,
+    "titre_fr": "Jean-Noël Barrot entre brièvement dans Gaza, une première pour un ministre des Affaires étrangères",
+    "en_clair": "Le ministre des Affaires étrangères Jean-Noël Barrot est entré brièvement dans Gaza, une première depuis le début de la guerre. Il a accompagné un convoi de sept camions transportant des tentes achetées par la France pour les familles palestiniennes.",
+    "titre_court": "Jean-Noël Barrot entre brièvement dans Gaza",
+    "matiere_modele": "international",
+    "climat_ia": true,
+    "climat": {
+     "sens": "on",
+     "facteur": "avis du modèle",
+     "force": 2,
+     "importance": 24
+    },
+    "theme_v": 3,
+    "theme": "Proche-Orient",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "an-assessment-of-the-u-s-army-s-new-warfighting-blueprint",
+    "titre": "An Assessment of the U.S. Army’s New Warfighting Blueprint",
+    "domaine": "international",
+    "score": 59.2,
+    "medias": [
+     "War on the Rocks"
+    ],
+    "liens": [
+     {
+      "source": "War on the Rocks",
+      "url": "https://warontherocks.com/an-assessment-of-the-u-s-armys-new-warfighting-blueprint/",
+      "titre": "An Assessment of the U.S. Army’s New Warfighting Blueprint"
+     }
+    ],
+    "extraits": [
+     "When I was a boot second lieutenant in a U.S. Army tank battalion in Germany in 1987, I remember reading the Army’s warfighting manual, FM 100-5, Operations, which came to be known as AirLand Battle. Almost 40 years late"
+    ],
+    "contexte": "",
+    "recent": "2026-12-21T08:30:36+00:00",
+    "date": "2026-12-21",
+    "couverture": {
+     "etat": "non",
+     "raison": "stock"
+    },
+    "note": 1,
+    "importance": "normale",
+    "une": false,
+    "titre_fr": "Une évaluation du nouveau plan de combat de l’armée américaine",
+    "en_clair": "Une évaluation du nouveau plan de combat de l’armée américaine est publiée.",
+    "titre_court": "Évaluation du nouveau plan de combat américain",
+    "matiere_modele": "international",
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "force": 2,
+     "importance": 4
+    },
+    "theme_v": 3,
+    "theme": "Trump et États-Unis",
+    "theme_origine": "modele",
+    "image": "https://warontherocks.com/wp-content/uploads/wotr-og-images/wotr-og-49101-3d2276f4db45.jpg",
+    "image_source": "War on the Rocks"
    },
    {
     "id": "un-jour-une-visite-special-bac-le-jardin-virtuel-et-mathemat",
@@ -1899,23 +2234,22 @@
     "note": 1,
     "image": "https://img.lemde.fr/2026/12/01/1044/0/6681/3340/644/322/60/0/ef333a3_upload-1-3heltoqjvewk-laurent-ardhuin.jpg",
     "image_source": "Le Monde",
+    "titre_fr": "Visite du « jardin » virtuel et mathématique de la Maison Poincaré pour le bac",
+    "titre_court": "Visite du jardin mathématique de la Maison Poincaré",
+    "en_clair": "Un article propose une visite du « jardin » virtuel et mathématique de la Maison Poincaré, destiné aux lycéens en période de révisions du bac. Cette initiative vise à maintenir la motivation des élèves pendant les vacances.",
+    "matiere_modele": "culture-divertissement",
+    "theme": "Crise écoles d'ingénieurs",
+    "theme_origine": "modele",
+    "domaine_revu": true,
     "importance": "normale",
     "une": false,
-    "domaine_revu": true,
-    "titre_fr": "Visite du « jardin » virtuel et mathématique de la Maison Poincaré pour le bac",
-    "en_clair": "Un article propose une visite du « jardin » virtuel et mathématique de la Maison Poincaré, destiné aux lycéens en période de révisions du bac. Cette initiative vise à maintenir la motivation des élèves pendant les vacances.",
-    "titre_court": "Visite du jardin mathématique de la Maison Poincaré",
-    "matiere_modele": "culture-divertissement",
     "climat_ia": true,
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
      "force": 1,
      "importance": 4
-    },
-    "theme_v": 3,
-    "theme": "Crise écoles d'ingénieurs",
-    "theme_origine": "modele"
+    }
    },
    {
     "id": "abracadabra-histoire-de-la-magie-magie-et-divination-les-voi",
@@ -1945,23 +2279,23 @@
     "note": 1,
     "image": "https://www.radiofrance.fr/pikapi/images/c245a74e-7d0c-4a5c-8485-f5dbb45b6caa/720x405?webp=false",
     "image_source": "France Culture",
+    "titre_fr": "Une émission explore la magie et la divination dans l'Antiquité grecque et romaine",
+    "titre_court": "Magie antique explorée à la radio",
+    "en_clair": "Une émission de radio se penche sur le rôle central du surnaturel dans l'Antiquité grecque et romaine, à travers magiciens, devins et oracles. Elle montre comment ces pratiques rituelles circulaient dans tout le bassin méditerranéen.",
+    "matiere_modele": "culture-divertissement",
+    "theme_origine": "modele",
+    "domaine_revu": true,
+    "theme": "",
+    "theme_v": 3,
     "importance": "normale",
     "une": false,
-    "domaine_revu": true,
-    "titre_fr": "Une émission explore la magie et la divination dans l'Antiquité grecque et romaine",
-    "en_clair": "Une émission de radio se penche sur le rôle central du surnaturel dans l'Antiquité grecque et romaine, à travers magiciens, devins et oracles. Elle montre comment ces pratiques rituelles circulaient dans tout le bassin méditerranéen.",
-    "titre_court": "Magie antique explorée à la radio",
-    "matiere_modele": "culture-divertissement",
     "climat_ia": true,
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
      "force": 1,
      "importance": 4
-    },
-    "theme_v": 3,
-    "theme": "",
-    "theme_origine": "modele"
+    }
    },
    {
     "id": "a-mysterious-octopus-explosion-is-taking-the-uk-coast-by-sto",
@@ -1991,22 +2325,22 @@
     "note": 1,
     "image": "https://www.newscientist.com/wp-content/uploads/2026/12/SEI_323745077.jpg",
     "image_source": "New Scientist",
+    "titre_fr": "Une explosion du nombre de poulpes surprend les côtes du sud-ouest de l'Angleterre",
+    "titre_court": "Afflux de poulpes sur les côtes anglaises",
+    "en_clair": "Un nombre sans précédent de poulpes est observé autour du sud-ouest de l'Angleterre, créant des opportunités et des défis pour la pêche. Cette prolifération soulève des questions sur la gestion de l'impact des poulpes sur les autres espèces.",
+    "matiere_modele": "sciences-environnement",
+    "theme_origine": "modele",
+    "theme": "",
+    "theme_v": 3,
     "importance": "normale",
     "une": false,
-    "titre_fr": "Une explosion du nombre de poulpes surprend les côtes du sud-ouest de l'Angleterre",
-    "en_clair": "Un nombre sans précédent de poulpes est observé autour du sud-ouest de l'Angleterre, créant des opportunités et des défis pour la pêche. Cette prolifération soulève des questions sur la gestion de l'impact des poulpes sur les autres espèces.",
-    "titre_court": "Afflux de poulpes sur les côtes anglaises",
-    "matiere_modele": "sciences-environnement",
     "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
      "force": 1,
      "importance": 4
-    },
-    "theme_v": 3,
-    "theme": "",
-    "theme_origine": "modele"
+    }
    },
    {
     "id": "beforeigners-les-vikings-arrivent-en-ville",
@@ -2036,23 +2370,22 @@
     "note": 1,
     "image": "https://www.radiofrance.fr/pikapi/images/488208a5-f3da-4225-9f07-5bc28a189b6f/720x405?webp=false",
     "image_source": "France Culture",
+    "titre_fr": "La série norvégienne « Beforeigners » imagine des Vikings débarquant dans le monde contemporain",
+    "titre_court": "Vikings débarquent dans le monde moderne",
+    "en_clair": "La série norvégienne « Beforeigners », diffusée sur Arte, raconte l'histoire d'exilés du passé qui apparaissent mystérieusement dans notre époque. Cette fiction bien construite mêle habilement passé et présent.",
+    "matiere_modele": "culture-divertissement",
+    "theme": "Cinéma et séries",
+    "theme_origine": "modele",
+    "domaine_revu": true,
     "importance": "normale",
     "une": false,
-    "domaine_revu": true,
-    "titre_fr": "La série norvégienne « Beforeigners » imagine des Vikings débarquant dans le monde contemporain",
-    "en_clair": "La série norvégienne « Beforeigners », diffusée sur Arte, raconte l'histoire d'exilés du passé qui apparaissent mystérieusement dans notre époque. Cette fiction bien construite mêle habilement passé et présent.",
-    "titre_court": "Vikings débarquent dans le monde moderne",
-    "matiere_modele": "culture-divertissement",
     "climat_ia": true,
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
      "force": 1,
      "importance": 4
-    },
-    "theme_v": 3,
-    "theme": "Cinéma et séries",
-    "theme_origine": "modele"
+    }
    },
    {
     "id": "jordanie-neuf-condamnes-a-mort-executes-dont-trois-impliques",
@@ -2091,22 +2424,21 @@
     "note": 3,
     "image": "https://img.lemde.fr/2026/12/20/0/0/2736/1368/644/322/60/0/4e0a9c7_ftp-1-j9ybka3h3zge-2026-12-20t035736z-1352446793-rc29ooa2hrwt-rtrmadp-3-jordan-church-attack-execution.JPG",
     "image_source": "Le Monde",
+    "titre_fr": "Jordanie : neuf condamnés à mort exécutés, dont trois pour l'attaque d'une église",
+    "titre_court": "Neuf exécutions en Jordanie",
+    "en_clair": "La Jordanie a exécuté par pendaison neuf personnes condamnées pour terrorisme, dont trois impliquées dans l'attaque d'une église grecque orthodoxe. Il s'agit de la plus importante vague d'exécutions dans le pays, ce que l'Union européenne a déploré.",
+    "matiere_modele": "international",
+    "theme": "Proche-Orient",
+    "theme_origine": "modele",
     "importance": "normale",
     "une": false,
-    "titre_fr": "Jordanie : neuf condamnés à mort exécutés, dont trois pour l'attaque d'une église",
-    "en_clair": "La Jordanie a exécuté par pendaison neuf personnes condamnées pour terrorisme, dont trois impliquées dans l'attaque d'une église grecque orthodoxe. Il s'agit de la plus importante vague d'exécutions dans le pays, ce que l'Union européenne a déploré.",
-    "titre_court": "Neuf exécutions en Jordanie",
-    "matiere_modele": "international",
     "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
      "force": 3,
      "importance": 16
-    },
-    "theme_v": 3,
-    "theme": "Proche-Orient",
-    "theme_origine": "modele"
+    }
    },
    {
     "id": "il-n-y-avait-pas-plus-rien-a-lubartow-comme-le-croyait-perec",
@@ -2136,23 +2468,23 @@
     "note": 1,
     "image": "https://www.radiofrance.fr/pikapi/images/8970697e-2904-4386-8b64-c283e72596ea/720x405?webp=false",
     "image_source": "France Culture",
+    "titre_fr": "Lubartow : une historienne retrace la vie des juifs de la ville, contredisant Perec",
+    "titre_court": "Lubartow : une historienne retrace la vie juive",
+    "en_clair": "L'historienne Claire Zalc suit la trajectoire des juifs de Lubartow, où 3300 vivaient avant la guerre, dont 400 ont survécu.",
+    "matiere_modele": "culture-divertissement",
+    "theme_origine": "modele",
+    "domaine_revu": true,
+    "theme": "",
+    "theme_v": 3,
     "importance": "normale",
     "une": false,
-    "domaine_revu": true,
-    "titre_fr": "Lubartow : une historienne retrace la vie des juifs de la ville, contredisant Perec",
-    "en_clair": "L'historienne Claire Zalc suit la trajectoire des juifs de Lubartow, où 3300 vivaient avant la guerre, dont 400 ont survécu.",
-    "titre_court": "Lubartow : une historienne retrace la vie juive",
-    "matiere_modele": "culture-divertissement",
     "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
      "force": 2,
      "importance": 4
-    },
-    "theme_v": 3,
-    "theme": "",
-    "theme_origine": "modele"
+    }
    },
    {
     "id": "5-pays-5-democraties-1-5-l-italie-le-pays-du-bicamerisme-par",
@@ -2182,499 +2514,22 @@
     "note": 1,
     "image": "https://www.radiofrance.fr/pikapi/images/318c5d56-06fc-41da-9ad3-28242facf4c2/720x405?webp=false",
     "image_source": "France Culture",
-    "importance": "normale",
-    "une": false,
     "titre_fr": "L'Italie pratique un bicamérisme parfait qui ralentit l'action du gouvernement",
-    "en_clair": "En Italie, les deux chambres du Parlement ont des pouvoirs législatifs identiques, ce qui constitue un puissant contre-pouvoir. Ce système entrave et ralentit l'action du pouvoir exécutif.",
     "titre_court": "Bicamérisme italien ralentit le gouvernement",
+    "en_clair": "En Italie, les deux chambres du Parlement ont des pouvoirs législatifs identiques, ce qui constitue un puissant contre-pouvoir. Ce système entrave et ralentit l'action du pouvoir exécutif.",
     "matiere_modele": "politique-institutions",
+    "theme_origine": "modele",
+    "theme": "",
+    "theme_v": 3,
+    "importance": "normale",
+    "une": false,
     "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
      "force": 2,
      "importance": 4
-    },
-    "theme_v": 3,
-    "theme": "",
-    "theme_origine": "modele"
-   },
-   {
-    "id": "industrie-des-usines-stellantis-en-france-fermees-le-secteur",
-    "titre": "Industrie : des usines Stellantis en France fermées, le secteur de l'aciérie à l'arrêt en Italie",
-    "domaine": "economie-entreprises",
-    "score": 59.2,
-    "medias": [
-     "France Culture"
-    ],
-    "liens": [
-     {
-      "source": "France Culture",
-      "url": "https://www.radiofrance.fr/franceculture/podcasts/journal-de-8-h/journal-de-8h-du-lundi-21-decembre-2026-7701127",
-      "titre": "Industrie : des usines Stellantis en France fermées, le secteur de l'aciérie à l'arrêt en Italie"
-     }
-    ],
-    "extraits": [
-     "Plusieurs usines du groupe Stellantis en France s'arrêtent pendant les fêtes. La direction du constructeur automobile évoque un \"marché européen difficile\". Nous ferons le point en France ainsi qu'en Italie, où le secteu"
-    ],
-    "contexte": "Plusieurs usines du groupe Stellantis en France s'arrêtent pendant les fêtes de fin d'année 2026. La direction du constructeur automobile évoque un 'marché européen difficile'. Le secteur de l'aciérie est également à l'arrêt en Italie.",
-    "recent": "2026-12-21T07:00:00+00:00",
-    "date": "2026-12-21",
-    "couverture": {
-     "etat": "non",
-     "raison": "media"
-    },
-    "note": 4,
-    "image": "https://www.radiofrance.fr/pikapi/images/5a25b0c0-a03e-475f-bf22-8dda1c5bea67/720x405?webp=false",
-    "image_source": "France Culture",
-    "importance": "haute",
-    "une": false,
-    "titre_fr": "Plusieurs usines Stellantis en France ferment pendant les fêtes",
-    "en_clair": "Plusieurs usines du groupe Stellantis en France s'arrêtent pendant les fêtes, la direction invoquant un marché européen difficile. La situation est également suivie en Italie, où le secteur de l'aciérie est à l'arrêt.",
-    "titre_court": "Des usines Stellantis ferment en France",
-    "matiere_modele": "economie-entreprises",
-    "climat_ia": true,
-    "climat": {
-     "sens": "off",
-     "facteur": "avis du modèle",
-     "force": 3,
-     "importance": 4
-    },
-    "theme_v": 3,
-    "theme": "",
-    "theme_origine": "modele"
-   },
-   {
-    "id": "finale-de-l-euro-de-handball-les-bleues-sacrees-apres-une-pr",
-    "titre": "Finale de l’Euro de handball : les Bleues sacrées après une prestation «irréelle» contre l’Allemagne",
-    "domaine": "sport",
-    "score": 59.2,
-    "medias": [
-     "France 24",
-     "France Info",
-     "Libération",
-     "RMC Sport"
-    ],
-    "liens": [
-     {
-      "source": "Libération",
-      "url": "https://www.liberation.fr/sports/finale-de-leuro-de-handball-les-bleues-sacrees-apres-une-demonstration-contre-lallemagne-20261220_GPW2OQITWNESJMZTZ6G5FQETGQ/",
-      "titre": "Finale de l’Euro de handball : les Bleues sacrées après une prestation «irréelle» contre l’Allemagne"
-     },
-     {
-      "source": "France Info",
-      "url": "https://www.franceinfo.fr/sports/handball/championnat-d-europe/l-equipe-de-france-sacree-championne-d-europe-de-handball-apres-un-recital-contre-l-allemagne-en-finale_8337648.html#xtor=RSS-3-[lestitres]",
-      "titre": "L'équipe de France sacrée championne d'Europe de handball après un récital contre l'Allemagne en finale"
-     },
-     {
-      "source": "France Info",
-      "url": "https://www.franceinfo.fr/sports/handball/championnat-d-europe/l-equipe-de-france-sacree-championne-d-europe-de-handball-apres-un-recital-contre-l-allemagne-en-finale_8337648.html#xtor=RSS-3-%5Bsports%5D",
-      "titre": "L'équipe de France sacrée championne d'Europe de handball après un récital contre l'Allemagne en finale"
-     }
-    ],
-    "extraits": [
-     "Dans le sillage de leur gardienne Laura Glauser, stratosphérique, les tricolores ont maîtrisé la Mannschaft ce dimanche à Katowice (28-18). C’est leur deuxième titre continental après celui de 2018.",
-     "Les Bleues ont livré une prestation collective impressionnante pour se défaire des favorites allemandes (28-18), dimanche, en finale du tournoi."
-    ],
-    "contexte": "",
-    "recent": "2026-12-21T06:19:16+00:00",
-    "date": "2026-12-21",
-    "couverture": {
-     "etat": "non",
-     "raison": "fait"
-    },
-    "note": 2,
-    "image": "https://www.franceinfo.fr/pictures/41KOeB6DCJ_8l7EZ_PPyKxkApWI/0x0:5146x2894/432x243/filters:format(jpg)/2026/12/20/6b2825c7cbe2d436133680.jpg",
-    "image_source": "France Info",
-    "importance": "normale",
-    "une": false,
-    "domaine_revu": true,
-    "titre_fr": "Handball : l'équipe de France championne d'Europe après une finale maîtrisée",
-    "en_clair": "L'équipe de France féminine de handball a remporté l'Euro en battant l'Allemagne 28-18, décrochant son deuxième titre continental après 2018. La performance collective impressionnante des Bleues a dominé les favorites allemandes.",
-    "titre_court": "Les Bleues championnes d'Europe de handball",
-    "matiere_modele": "sport",
-    "climat_ia": true,
-    "climat": {
-     "sens": "on",
-     "facteur": "avis du modèle",
-     "force": 2,
-     "importance": 16
-    },
-    "theme_v": 3,
-    "theme": "Autres sports",
-    "theme_origine": "modele"
-   },
-   {
-    "id": "le-musee-nissim-de-camondo-a-paris-cherche-des-mecenes-pour-",
-    "titre": "Le musée Nissim de Camondo, à Paris, cherche des mécènes pour financer un chantier qui s'étale",
-    "domaine": "culture-divertissement",
-    "score": 59.2,
-    "medias": [
-     "France Culture"
-    ],
-    "liens": [
-     {
-      "source": "France Culture",
-      "url": "https://www.radiofrance.fr/franceculture/podcasts/l-info-culturelle-reportages-enquetes-analyses/le-musee-nissim-de-camondo-a-paris-cherche-des-mecenes-pour-financer-un-chantier-qui-s-etale-4984262",
-      "titre": "Le musée Nissim de Camondo, à Paris, cherche des mécènes pour financer un chantier qui s'étale"
-     }
-    ],
-    "extraits": [
-     "Le musée Nissim de Camondo, reconstitution d'une demeure aristocratique du XVIIIe siècle en bordure du parc Monceau, est en plein travaux. Un immense chantier de 22 millions d'euros qui s'étale jusqu'à la fin 2029 pour r"
-    ],
-    "contexte": "",
-    "recent": "2026-12-21T06:00:00+00:00",
-    "date": "2026-12-21",
-    "couverture": {
-     "etat": "non",
-     "raison": "media"
-    },
-    "note": 1,
-    "image": "https://www.radiofrance.fr/pikapi/images/ff2c48d4-5d52-49e7-8d07-5b22f2e09554/720x405?webp=false",
-    "image_source": "France Culture",
-    "importance": "normale",
-    "une": false,
-    "domaine_revu": true,
-    "titre_fr": "Le musée Nissim de Camondo à Paris cherche des mécènes pour ses travaux",
-    "en_clair": "Le musée Nissim de Camondo, reconstitution d'une demeure aristocratique du XVIIIe siècle, est en plein travaux pour un chantier de 22 millions d'euros. Il cherche des mécènes pour financer ce projet qui s'étale jusqu'à fin 2029.",
-    "titre_court": "Le musée Nissim de Camondo cherche des mécènes",
-    "matiere_modele": "culture-divertissement",
-    "climat_ia": true,
-    "climat": {
-     "sens": "off",
-     "facteur": "avis du modèle",
-     "force": 1,
-     "importance": 4
-    },
-    "theme_v": 3,
-    "theme": "",
-    "theme_origine": "modele"
-   },
-   {
-    "id": "enquete-dans-les-coulisses-de-la-justice-environnementale",
-    "titre": "Enquête dans les coulisses de la justice environnementale",
-    "domaine": "politique-institutions",
-    "score": 59.2,
-    "medias": [
-     "France Culture"
-    ],
-    "liens": [
-     {
-      "source": "France Culture",
-      "url": "https://www.radiofrance.fr/franceculture/podcasts/les-chantiers-de-la-recherche/les-chantiers-de-la-recherche-chronique-du-lundi-21-decembre-2026-5997860",
-      "titre": "Enquête dans les coulisses de la justice environnementale"
-     }
-    ],
-    "extraits": [
-     "Des essais nucléaires aux pollutions de l’air ou des pesticides, les scandales de santé environnementale se multiplient. Mais pour les victimes, obtenir une reconnaissance devant la justice reste souvent difficile. Il fa"
-    ],
-    "contexte": "",
-    "recent": "2026-12-21T05:46:00+00:00",
-    "date": "2026-12-21",
-    "couverture": {
-     "etat": "non",
-     "raison": "stock"
-    },
-    "note": 2,
-    "image": "https://www.radiofrance.fr/pikapi/images/a3f2e9a4-4a60-4424-8db7-1c3c1cbf44be/720x405?webp=false",
-    "image_source": "France Culture",
-    "importance": "normale",
-    "une": false,
-    "titre_fr": "Enquête dans les coulisses de la justice environnementale",
-    "en_clair": "Une enquête explore les difficultés des victimes de scandales de santé environnementale à obtenir une reconnaissance devant la justice. L'enjeu est de comprendre pourquoi ces procédures restent souvent un parcours d'obstacles.",
-    "titre_court": "Enquête sur la justice environnementale",
-    "matiere_modele": "sciences-environnement",
-    "climat_ia": true,
-    "climat": {
-     "sens": "off",
-     "facteur": "avis du modèle",
-     "force": 2,
-     "importance": 4
-    },
-    "theme_v": 3,
-    "theme": "",
-    "theme_origine": "modele"
-   },
-   {
-    "id": "meet-the-parents-three-quarters-of-parents-ok-with-their-tee",
-    "titre": "Meet the parents: Three-quarters of parents OK with their teen bringing a date to a holiday gathering",
-    "domaine": "culture-divertissement",
-    "score": 59.2,
-    "medias": [
-     "Phys.org"
-    ],
-    "liens": [
-     {
-      "source": "Phys.org",
-      "url": "https://phys.org/news/2026-12-parents-quarters-teen-date-holiday.html",
-      "titre": "Meet the parents: Three-quarters of parents OK with their teen bringing a date to a holiday gathering"
-     }
-    ],
-    "extraits": [
-     "The holidays can bring a new guest to the family dinner table: a teenager's significant other."
-    ],
-    "contexte": "",
-    "recent": "2026-12-21T00:10:01-05:00",
-    "date": "2026-12-21",
-    "couverture": {
-     "etat": "non",
-     "raison": "fait"
-    },
-    "note": 1,
-    "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/meet-the-parents-three.jpg",
-    "image_source": "Phys.org",
-    "titre_fr": "Rencontrez les parents : les trois quarts des parents acceptent que leur adolescent amène un rendez-vous à une réunion de famille",
-    "domaine_revu": true,
-    "theme": "",
-    "theme_origine": "modele",
-    "theme_v": 3,
-    "importance": "normale",
-    "une": false,
-    "climat_ia": true,
-    "climat": {
-     "sens": "on",
-     "facteur": "avis du modèle",
-     "force": 1,
-     "importance": 4
     }
-   },
-   {
-    "id": "apod-2026-december-21-ngc-1365-the-great-barred-spiral-galax",
-    "titre": "APOD: 2026 December 21 – NGC 1365: The Great Barred Spiral Galaxy",
-    "domaine": "sciences-environnement",
-    "score": 59.2,
-    "medias": [
-     "NASA"
-    ],
-    "liens": [
-     {
-      "source": "NASA",
-      "url": "https://science.nasa.gov/image-article/apod-2026-december-21-ngc-1365-the-great-barred-spiral-galaxy/",
-      "titre": "APOD: 2026 December 21 – NGC 1365: The Great Barred Spiral Galaxy"
-     }
-    ],
-    "extraits": [
-     "APOD Science APOD APOD: 2026 December 21 – NGC… Today’s APOD Archive Submissions Index Search Calendar RSS Education About Discuss APOD Astronomy Picture of the Day Discover the cosmos! Each day a different image or phot"
-    ],
-    "contexte": "",
-    "recent": "2026-12-21T05:05:00+00:00",
-    "date": "2026-12-21",
-    "couverture": {
-     "etat": "non",
-     "raison": "stock"
-    },
-    "note": 1,
-    "titre_fr": "L'image du jour : la grande galaxie spirale barrée NGC 1365",
-    "theme": "Espace et astronomie",
-    "theme_origine": "modele",
-    "theme_v": 3,
-    "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/cds/apod/apod/2026/december/NGC1365_Bayliss.jpg?w=1024&h=773&fit=clip",
-    "image_source": "NASA",
-    "importance": "normale",
-    "une": false,
-    "en_clair": "L'image du jour de l'APOD montre la grande galaxie spirale barrée NGC 1365.",
-    "titre_court": "Image du jour : la galaxie NGC 1365",
-    "matiere_modele": "sciences-environnement",
-    "climat_ia": true,
-    "climat": {
-     "sens": "on",
-     "facteur": "avis du modèle",
-     "force": 1,
-     "importance": 4
-    }
-   },
-   {
-    "id": "guillaume-le-conquerant-une-histoire-de-la-violence-au-moyen",
-    "titre": "Guillaume le Conquérant, une histoire de la violence au Moyen Âge 3/5 : La bataille d'Hastings",
-    "domaine": "culture-divertissement",
-    "score": 59.2,
-    "medias": [
-     "France Culture"
-    ],
-    "liens": [
-     {
-      "source": "France Culture",
-      "url": "https://www.radiofrance.fr/franceculture/podcasts/les-grandes-traversees/l-heritage-des-vikings-3313946",
-      "titre": "Guillaume le Conquérant, une histoire de la violence au Moyen Âge 1/5 : L’héritage des vikings"
-     },
-     {
-      "source": "France Culture",
-      "url": "https://www.radiofrance.fr/franceculture/podcasts/les-grandes-traversees/en-route-vers-la-conquete-6359668",
-      "titre": "Guillaume le Conquérant, une histoire de la violence au Moyen Âge 2/5 : En route vers la conquête"
-     },
-     {
-      "source": "France Culture",
-      "url": "https://www.radiofrance.fr/franceculture/podcasts/les-grandes-traversees/la-bataille-d-hastings-3350697",
-      "titre": "Guillaume le Conquérant, une histoire de la violence au Moyen Âge 3/5 : La bataille d'Hastings"
-     }
-    ],
-    "extraits": [
-     "Mille ans après sa naissance, que savons-nous de Guillaume ? Derrière la légende du Conquérant, que reste-t-il de l’homme qui a changé le cours de l’histoire ? Une Grande Traversée sur les traces du jeune duc devenu roi",
-     "Derrière la figure du puissant conquérant bâtisseur d'empire et d’États se révèle un personnage plus complexe. Avec le temps, la violence de Guillaume et les milliers de victimes de ses guerres se sont effacées, au profi",
-     "S'il y a une date historique que tous les Anglais connaissent par cœur, c’est bien 1066, la bataille d’Hastings. C’est une année effroyable et mémorable pour les Anglais, mais elle a laissé beaucoup moins de traces dans"
-    ],
-    "contexte": "",
-    "recent": "2026-12-21T05:04:00+00:00",
-    "date": "2026-12-21",
-    "couverture": {
-     "etat": "non",
-     "raison": "media"
-    },
-    "note": 1,
-    "image": "https://www.radiofrance.fr/pikapi/images/561ad422-2796-4591-a038-df35265c1a0c/720x405?webp=false",
-    "image_source": "France Culture",
-    "domaine_revu": true,
-    "theme": "",
-    "theme_origine": "modele",
-    "theme_v": 3,
-    "importance": "normale",
-    "une": false,
-    "titre_fr": "Une série audio explore la violence de Guillaume le Conquérant au Moyen Âge",
-    "en_clair": "Une série audio retrace la vie de Guillaume le Conquérant, de son héritage viking à la bataille d'Hastings en 1066. L'émission interroge la mémoire d'un conquérant dont la violence et les victimes sont souvent oubliées au profit de la légende.",
-    "titre_court": "Série audio sur Guillaume le Conquérant",
-    "matiere_modele": "culture-divertissement",
-    "climat_ia": true,
-    "climat": {
-     "sens": "off",
-     "facteur": "avis du modèle",
-     "force": 1,
-     "importance": 4
-    }
-   },
-   {
-    "id": "what-the-restrainers-miss",
-    "titre": "What the Restrainers Miss",
-    "domaine": "international",
-    "score": 59.2,
-    "medias": [
-     "Foreign Policy"
-    ],
-    "liens": [
-     {
-      "source": "Foreign Policy",
-      "url": "https://foreignpolicy.com/2026/12/21/restrainers-miss-asia-united-states/",
-      "titre": "What the Restrainers Miss"
-     }
-    ],
-    "extraits": [
-     "A precipitous withdrawal of U.S. power from Asia would leave geostrategic chaos in its wake."
-    ],
-    "contexte": "",
-    "recent": "2026-12-21T05:01:54+00:00",
-    "date": "2026-12-21",
-    "couverture": {
-     "etat": "non",
-     "raison": "stock"
-    },
-    "note": 2,
-    "image": "https://foreignpolicy.com/wp-content/uploads/2026/12/us-navy-GettyImages-2309367535.jpg",
-    "image_source": "Foreign Policy",
-    "titre_fr": "Un retrait précipité des États-Unis d'Asie créerait le chaos géostratégique",
-    "theme": "Réseaux sociaux",
-    "theme_origine": "modele",
-    "theme_v": 3,
-    "importance": "normale",
-    "une": false,
-    "en_clair": "Un retrait précipité de la puissance américaine d'Asie laisserait un chaos géostratégique dans son sillage. Cela souligne les risques d'une désengagement brutal des États-Unis dans la région.",
-    "titre_court": "Un retrait américain d'Asie créerait le chaos",
-    "matiere_modele": "international",
-    "climat_ia": true,
-    "climat": {
-     "sens": "off",
-     "facteur": "avis du modèle",
-     "force": 3,
-     "importance": 4
-    }
-   },
-   {
-    "id": "la-poste-constitue-un-lien-social-parfois-le-dernier-pour-de",
-    "titre": "« La Poste constitue un lien social, parfois le dernier, pour des personnes isolées ou défavorisées »",
-    "domaine": "politique-institutions",
-    "score": 59.2,
-    "medias": [
-     "Le Monde"
-    ],
-    "liens": [
-     {
-      "source": "Le Monde",
-      "url": "https://www.lemonde.fr/idees/article/2026/12/21/la-poste-constitue-un-lien-social-parfois-le-dernier-pour-des-personnes-isolees-ou-defavorisees_6823983_3232.html",
-      "titre": "« La Poste constitue un lien social, parfois le dernier, pour des personnes isolées ou défavorisées »"
-     }
-    ],
-    "extraits": [
-     "Si la vocation sociale de La Poste justifie le maintien de sa présence territoriale, la multiplication de ses activités menace la qualité de ses services publics, souligne la sociologue Nadège Vezinat, dans une tribune a"
-    ],
-    "contexte": "",
-    "recent": "2026-12-21T06:00:41+01:00",
-    "date": "2026-12-21",
-    "couverture": {
-     "etat": "non",
-     "raison": "stock"
-    },
-    "note": 2,
-    "image": "https://img.lemde.fr/2026/02/25/125/0/1500/750/644/322/60/0/1d8a9d8_upload-1-yrs6r7bz4vqz-frame-809.jpg",
-    "image_source": "Le Monde",
-    "theme": "",
-    "theme_origine": "modele",
-    "theme_v": 3,
-    "importance": "normale",
-    "une": false,
-    "titre_fr": "La Poste constitue un lien social essentiel pour les personnes isolées",
-    "en_clair": "Une sociologue souligne que La Poste constitue un lien social, parfois le dernier, pour des personnes isolées ou défavorisées. L'enjeu est de concilier cette mission sociale avec la multiplication d'activités qui menacent la qualité du service public.",
-    "titre_court": "La Poste lien social pour isolés",
-    "matiere_modele": "politique-institutions",
-    "climat_ia": true,
-    "climat": {
-     "sens": "off",
-     "facteur": "avis du modèle",
-     "force": 1,
-     "importance": 4
-    }
-   },
-   {
-    "id": "maisons-fissurees-la-prevention-doit-etre-encouragee-mais-el",
-    "titre": "Maisons fissurées : « La prévention doit être encouragée, mais elle ne peut devenir une condition d’accès à l’indemnisation »",
-    "domaine": "politique-institutions",
-    "score": 59.2,
-    "medias": [
-     "Le Monde"
-    ],
-    "liens": [
-     {
-      "source": "Le Monde",
-      "url": "https://www.lemonde.fr/idees/article/2026/12/21/maisons-fissurees-la-prevention-doit-etre-encouragee-mais-elle-ne-peut-devenir-une-condition-d-acces-a-l-indemnisation_6823978_3232.html",
-      "titre": "Maisons fissurées : « La prévention doit être encouragée, mais elle ne peut devenir une condition d’accès à l’indemnisation »"
-     }
-    ],
-    "extraits": [
-     "Un collectif d’associations et d’organisations de sinistrés alerte, dans une tribune au « Monde », sur l’ampleur du risque de fissuration des demeures causé par le retrait-gonflement des argiles, et dénonce l’impasse dan"
-    ],
-    "contexte": "Un collectif d'associations et d'organisations de sinistrés alerte, dans une tribune au Monde, sur l'ampleur du risque de fissuration des demeures causé par le retrait-gonflement des argiles.",
-    "recent": "2026-12-21T06:00:19+01:00",
-    "date": "2026-12-21",
-    "couverture": {
-     "etat": "non",
-     "raison": "stock"
-    },
-    "note": 3,
-    "image": "https://img.lemde.fr/2026/02/25/125/0/1500/750/644/322/60/0/8454a62_upload-1-xihceuustj7h-frame-1338.jpg",
-    "image_source": "Le Monde",
-    "importance": "normale",
-    "une": false,
-    "titre_fr": "Des associations alertent sur l'impasse de l'indemnisation des maisons fissurées",
-    "en_clair": "Un collectif d'associations alerte sur l'ampleur du risque de fissuration des maisons causé par le retrait-gonflement des argiles. Ils dénoncent l'impasse dans l'indemnisation et appellent à ne pas conditionner l'accès à l'indemnisation à la prévention.",
-    "titre_court": "Associations alertent sur maisons fissurées",
-    "matiere_modele": "sciences-environnement",
-    "climat_ia": true,
-    "climat": {
-     "sens": "off",
-     "facteur": "avis du modèle",
-     "force": 2,
-     "importance": 4
-    },
-    "theme_v": 3,
-    "theme": "",
-    "theme_origine": "modele"
    },
    {
     "id": "presidentielle-2027-autour-du-liberal-david-lisnard-la-reconstitution-des-reseau",
@@ -6939,6 +6794,9 @@
      "force": 2,
      "importance": 16
     },
+    "en_clair": "Le président algérien Abdelmadjid Tebboune a réclamé que la France paie et nettoie les sites contaminés par ses essais nucléaires. Cette relance fait suite à l'adoption par l'Assemblée nationale française d'une proposition de loi reconnaissant les victimes.",
+    "titre_court": "Tebboune relance la France sur l'indemnisation des essais nucléaires",
+    "matiere_modele": "politique-institutions",
     "climat_ia": true
    },
    {
@@ -8440,11 +8298,15 @@
     "une": false,
     "coherence": "78a1edf3d6d5",
     "climat": {
-     "sens": "off",
+     "sens": "on",
      "facteur": "avis du modèle",
-     "force": 1,
+     "force": 2,
      "importance": 20
     },
+    "titre_fr": "Emmanuel Macron rend un hommage national à Ginette Kolinka, rescapée des camps nazis",
+    "en_clair": "Emmanuel Macron a présidé une cérémonie nationale d'hommage à Ginette Kolinka, l'une des dernières survivantes des camps de la mort nazis. Cet hommage souligne l'importance de lutter contre l'oubli et les négationnistes.",
+    "titre_court": "Hommage national à Ginette Kolinka",
+    "matiere_modele": "politique-institutions",
     "climat_ia": true
    },
    {

@@ -600,6 +600,9 @@
   .lect-rail b{ font-family:"JetBrains Mono",monospace; font-size:.95rem; font-weight:700; }
   .lect-rail i{ font-style:normal; font-size:.64rem; text-transform:uppercase; letter-spacing:.05em; color:var(--paper-dim); }
   .lect-rail li.ici{ color:var(--gold); }
+  .lect-rail .pt.pt-meteo{ width:auto; height:auto; border:0; background:none; box-shadow:none; font-size:1.05rem; line-height:1; }      /* météo du jour sur la frise */
+  .lect-rail li.ici .pt.pt-meteo::before{ display:none; }
+  .lect-rail li.ici .pt.pt-meteo{ transform:scale(1.25); filter:drop-shadow(0 0 6px rgba(220,169,79,.6)); }
   .lect-rail li.ici .lect-jour{ background:rgba(214,168,86,.18); }
   .lect-rail li.ici i{ color:var(--gold); }
   .lect-rail li.ici .pt{ position:relative; background:none; border-color:transparent; box-shadow:none; }      /* le jour affiché : un petit soleil discret à la place du point */

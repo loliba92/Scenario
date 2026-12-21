@@ -212,9 +212,9 @@
    "variation": -6
   },
   "2026-12-15": {
-   "score": 34,
+   "score": 24,
    "etiquette": "Prudence",
-   "nb": 36,
+   "nb": 34,
    "cote": "off",
    "facteurs": [
     {
@@ -222,37 +222,67 @@
      "titre": "Le chef indigène Raoni, icône de la défense de l'Amazonie, est mort",
      "sens": "off",
      "facteur": "avis du modèle",
+     "part": 11
+    },
+    {
+     "id": "teams-race-to-rescue-at-least-50-trapped-miners-after-india-",
+     "titre": "Explosion dans une mine de charbon en Inde : 18 morts, de nombreux mineurs encore piégés",
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "part": 11
+    },
+    {
+     "id": "serbian-factory-held-explosives-above-permitted-limit-before",
+     "titre": "Au moins 14 morts dans des explosions d'usine en Serbie",
+     "sens": "off",
+     "facteur": "avis du modèle",
      "part": 8
-    },
-    {
-     "id": "fleuves-et-oiseaux-voici-a-quoi-vont-ressembler-les-futurs-b",
-     "titre": "Les nouveaux billets en euros, avec des oiseaux et des cours d’eau, suscitent une polémique en France",
-     "sens": "off",
-     "facteur": "avis du modèle",
-     "part": 7
-    },
-    {
-     "id": "three-people-injured-after-planes-clip-tails-at-jfk-airport-",
-     "titre": "Deux avions se heurtent au sol à l'aéroport JFK de New York, trois blessés",
-     "sens": "off",
-     "facteur": "avis du modèle",
-     "part": 7
     }
    ],
-   "variation": 6
+   "variation": -4
   },
   "2026-12-16": {
-   "score": 42,
-   "etiquette": "Neutre",
-   "nb": 71,
-   "cote": "les deux",
+   "score": 37,
+   "etiquette": "Prudence",
+   "nb": 64,
+   "cote": "off",
    "facteurs": [
     {
-     "id": "l-ue-et-l-inde-signent-un-accord-commercial-creant-la-plus-g",
-     "titre": "L'Inde et l'UE signent un accord commercial majeur dans un contexte de guerre tarifaire de Trump",
-     "sens": "on",
+     "id": "un-agent-federal-americain-inculpe-pour-le-meurtre-d-alex-pr",
+     "titre": "Un agent de l'immigration américain inculpé pour le meurtre d'Alex Pretti reste en fuite",
+     "sens": "off",
      "facteur": "avis du modèle",
-     "part": 8
+     "part": 7
+    },
+    {
+     "id": "c-est-une-perte-pour-tout-le-bresil-la-mort-du-chef-raoni-em",
+     "titre": "Le chef indigène Raoni, icône de la défense de l'Amazonie, est mort",
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "part": 6
+    },
+    {
+     "id": "teams-race-to-rescue-at-least-50-trapped-miners-after-india-",
+     "titre": "Explosion dans une mine de charbon en Inde : 18 morts, de nombreux mineurs encore piégés",
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "part": 6
+    }
+   ],
+   "variation": 13
+  },
+  "2026-12-17": {
+   "score": 29,
+   "etiquette": "Prudence",
+   "nb": 88,
+   "cote": "off",
+   "facteurs": [
+    {
+     "id": "syrie-au-moins-quatre-casques-bleus-de-l-onu-tues-dans-une-f",
+     "titre": "Syrie : au moins quatre Casques bleus de l'ONU tués par une frappe accidentelle d'Israël",
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "part": 7
     },
     {
      "id": "un-agent-federal-americain-inculpe-pour-le-meurtre-d-alex-pr",
@@ -262,13 +292,6 @@
      "part": 4
     },
     {
-     "id": "le-gouvernement-du-venezuela-gracie-1200-personnes-dont-des-",
-     "titre": "Le Venezuela gracie 1200 personnes, dont des prisonniers politiques",
-     "sens": "on",
-     "facteur": "avis du modèle",
-     "part": 4
-    },
-    {
      "id": "c-est-une-perte-pour-tout-le-bresil-la-mort-du-chef-raoni-em",
      "titre": "Le chef indigène Raoni, icône de la défense de l'Amazonie, est mort",
      "sens": "off",
@@ -276,157 +299,127 @@
      "part": 4
     }
    ],
-   "variation": 8
-  },
-  "2026-12-17": {
-   "score": 32,
-   "etiquette": "Prudence",
-   "nb": 99,
-   "cote": "off",
-   "facteurs": [
-    {
-     "id": "royaume-uni-andy-burnham-annonce-un-projet-de-loi-pour-rempl",
-     "titre": "Andy Burnham annonce un projet de loi pour remplacer la Chambre des lords par une assemblée élue",
-     "sens": "off",
-     "facteur": "avis du modèle",
-     "part": 5
-    },
-    {
-     "id": "l-union-europeenne-inflige-une-amende-de-pres-de-2-milliards",
-     "titre": "L'UE inflige une amende record de deux milliards d'euros à TikTok",
-     "sens": "off",
-     "facteur": "avis du modèle",
-     "part": 5
-    },
-    {
-     "id": "aux-philippines-la-vice-presidente-sara-duterte-destituee-le",
-     "titre": "La vice-présidente des Philippines Sara Duterte destituée et déclarée inéligible",
-     "sens": "off",
-     "facteur": "avis du modèle",
-     "part": 5
-    }
-   ],
-   "variation": -10
+   "variation": -8
   },
   "2026-12-18": {
    "score": 34,
    "etiquette": "Prudence",
-   "nb": 107,
+   "nb": 96,
    "cote": "off",
    "facteurs": [
     {
-     "id": "royaume-uni-andy-burnham-annonce-un-projet-de-loi-pour-rempl",
-     "titre": "Andy Burnham annonce un projet de loi pour remplacer la Chambre des lords par une assemblée élue",
+     "id": "syrie-au-moins-quatre-casques-bleus-de-l-onu-tues-dans-une-f",
+     "titre": "Syrie : au moins quatre Casques bleus de l'ONU tués par une frappe accidentelle d'Israël",
      "sens": "off",
      "facteur": "avis du modèle",
-     "part": 5
+     "part": 6
     },
     {
-     "id": "l-union-europeenne-inflige-une-amende-de-pres-de-2-milliards",
-     "titre": "L'UE inflige une amende record de deux milliards d'euros à TikTok",
+     "id": "un-agent-federal-americain-inculpe-pour-le-meurtre-d-alex-pr",
+     "titre": "Un agent de l'immigration américain inculpé pour le meurtre d'Alex Pretti reste en fuite",
      "sens": "off",
      "facteur": "avis du modèle",
-     "part": 5
+     "part": 4
     },
     {
-     "id": "guerre-en-ukraine-le-pont-de-crimee-de-nouveau-frappe-par-ki",
-     "titre": "L'Ukraine lance de nouvelles frappes sur le pont de Crimée",
+     "id": "cisjordanie-occupee-le-gouvernement-eisenkot-valide-de-nouve",
+     "titre": "Israël valide la construction de 3 000 logements dans des colonies en Cisjordanie",
      "sens": "off",
      "facteur": "avis du modèle",
-     "part": 5
+     "part": 4
     }
    ],
-   "variation": 2
+   "variation": 5
   },
   "2026-12-19": {
    "score": 27,
    "etiquette": "Prudence",
-   "nb": 99,
+   "nb": 90,
    "cote": "off",
    "facteurs": [
     {
-     "id": "royaume-uni-andy-burnham-annonce-un-projet-de-loi-pour-rempl",
-     "titre": "Andy Burnham annonce un projet de loi pour remplacer la Chambre des lords par une assemblée élue",
+     "id": "syrie-au-moins-quatre-casques-bleus-de-l-onu-tues-dans-une-f",
+     "titre": "Syrie : au moins quatre Casques bleus de l'ONU tués par une frappe accidentelle d'Israël",
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "part": 6
+    },
+    {
+     "id": "l-administration-trump-approuve-la-vente-d-armes-a-israel-po",
+     "titre": "L'administration Trump approuve la vente d'armes à Israël pour près de 7 milliards de dollars",
      "sens": "off",
      "facteur": "avis du modèle",
      "part": 4
     },
     {
-     "id": "l-union-europeenne-inflige-une-amende-de-pres-de-2-milliards",
-     "titre": "L'UE inflige une amende record de deux milliards d'euros à TikTok",
+     "id": "cisjordanie-occupee-le-gouvernement-eisenkot-valide-de-nouve",
+     "titre": "Israël valide la construction de 3 000 logements dans des colonies en Cisjordanie",
      "sens": "off",
      "facteur": "avis du modèle",
-     "part": 4
-    },
-    {
-     "id": "guerre-en-ukraine-le-pont-de-crimee-de-nouveau-frappe-par-ki",
-     "titre": "L'Ukraine lance de nouvelles frappes sur le pont de Crimée",
-     "sens": "off",
-     "facteur": "avis du modèle",
-     "part": 4
+     "part": 3
     }
    ],
    "variation": -7
   },
   "2026-12-20": {
-   "score": 30,
+   "score": 27,
    "etiquette": "Prudence",
-   "nb": 102,
+   "nb": 95,
    "cote": "off",
    "facteurs": [
     {
-     "id": "guerre-en-ukraine-le-pont-de-crimee-de-nouveau-frappe-par-ki",
-     "titre": "L'Ukraine lance de nouvelles frappes sur le pont de Crimée",
+     "id": "l-administration-trump-approuve-la-vente-d-armes-a-israel-po",
+     "titre": "L'administration Trump approuve la vente d'armes à Israël pour près de 7 milliards de dollars",
      "sens": "off",
      "facteur": "avis du modèle",
      "part": 4
     },
     {
-     "id": "l-avant-premiere-officielle-de-dune-3-annulee-en-chine-apres",
-     "titre": "Des avant-premières de Dune : Troisième Partie annulées en Chine après une allusion au dalaï-lama",
+     "id": "cisjordanie-occupee-le-gouvernement-eisenkot-valide-de-nouve",
+     "titre": "Israël valide la construction de 3 000 logements dans des colonies en Cisjordanie",
      "sens": "off",
      "facteur": "avis du modèle",
      "part": 4
     },
     {
-     "id": "luigi-mangione-condamne-a-35-ans-de-prison-pour-le-meurtre-d",
-     "titre": "Luigi Mangione condamné à 35 ans de prison pour le meurtre d’un patron d’assurance à New York",
+     "id": "explosion-d-une-usine-de-munitions-en-serbie-la-russie-point",
+     "titre": "Les renseignements américains attribuent à la Russie l'explosion d'une usine en Serbie",
      "sens": "off",
      "facteur": "avis du modèle",
-     "part": 4
+     "part": 3
     }
    ],
-   "variation": 3
+   "variation": 0
   },
   "2026-12-21": {
-   "score": 22,
+   "score": 16,
    "etiquette": "Prudence",
-   "nb": 106,
+   "nb": 91,
    "cote": "off",
    "facteurs": [
     {
-     "id": "l-avant-premiere-officielle-de-dune-3-annulee-en-chine-apres",
-     "titre": "Des avant-premières de Dune : Troisième Partie annulées en Chine après une allusion au dalaï-lama",
+     "id": "l-administration-trump-approuve-la-vente-d-armes-a-israel-po",
+     "titre": "L'administration Trump approuve la vente d'armes à Israël pour près de 7 milliards de dollars",
      "sens": "off",
      "facteur": "avis du modèle",
      "part": 5
     },
     {
-     "id": "le-chanteur-frankie-valli-connu-pour-le-tube-can-t-take-my-e",
-     "titre": "Le chanteur Frankie Valli, connu pour le tube \"Can't Take My Eyes Off You\", est mort à l'âge de 92 ans",
+     "id": "le-pont-de-crimee-de-nouveau-attaque-par-l-ukraine-avant-la-",
+     "titre": "L'Ukraine mène de nouvelles frappes sur le pont de Crimée, le trafic ferroviaire interrompu",
      "sens": "off",
      "facteur": "avis du modèle",
-     "part": 4
+     "part": 5
     },
     {
-     "id": "luigi-mangione-condamne-a-35-ans-de-prison-pour-le-meurtre-d",
-     "titre": "Luigi Mangione condamné à 35 ans de prison pour le meurtre d’un patron d’assurance à New York",
+     "id": "one-killed-after-hezbollah-stages-largest-anti-government-ra",
+     "titre": "Hezbollah organise une grande manifestation à Beyrouth : au moins un mort par balle",
      "sens": "off",
      "facteur": "avis du modèle",
      "part": 4
     }
    ],
-   "variation": -8
+   "variation": -11
   }
  }
 }
