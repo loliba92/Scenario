@@ -2271,11 +2271,12 @@ JS_LECTEUR = """<script>
   function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
   function couleur(p) { var bleu = [47, 111, 224], rouge = [224, 68, 58]; return 'rgb(' + bleu.map(function (b, k) { return Math.round(b + (rouge[k] - b) * p / 100); }).join(',') + ')'; }
   // Bulletin météo des marchés : bleu froid (risk off) → rouge chaud (risk on). Cadran animé, score qui défile.
-  var METEO = [[20, '⛈️', 'Tempête sur les marchés', 'Les investisseurs courent aux abris.'],
-               [40, '🌧️', 'Temps gris sur les marchés', 'Les nouvelles inquiètent, on se protège.'],
-               [61, '⛅', 'Ciel partagé', 'Ni panique, ni euphorie.'],
-               [81, '🌤️', 'Éclaircies sur les marchés', 'Les nouvelles rassurent, l’appétit revient.'],
-               [101, '☀️', 'Grand soleil', 'Les investisseurs foncent.']];
+  // Photo de fond (assets/meteo, photos Pexels libres de droits) : [fichier, photographe].
+  var METEO = [[20, '⛈️', 'Tempête sur les marchés', 'Les investisseurs courent aux abris.', 'tempete', 'Salem Raju'],
+               [40, '🌧️', 'Temps gris sur les marchés', 'Les nouvelles inquiètent, on se protège.', 'pluie', 'Onur Kara'],
+               [61, '⛅', 'Ciel partagé', 'Ni panique, ni euphorie.', 'partage', 'Devyn Breslin'],
+               [81, '🌤️', 'Éclaircies sur les marchés', 'Les nouvelles rassurent, l’appétit revient.', 'eclaircies', 'Bejan Adrian'],
+               [101, '☀️', 'Grand soleil', 'Les investisseurs foncent.', 'soleil', 'Lisa Simpson']];
   function meteoDe(sc) { var x = Math.max(0, Math.min(100, sc)); return METEO.filter(function (m) { return x < m[0]; })[0]; }
   function carteJour(d) {
     var k = CLIMAT[d], s = Math.max(0, Math.min(100, k.s)), off = s < 40, on = s > 60, v = k.v;
@@ -2284,8 +2285,9 @@ JS_LECTEUR = """<script>
     var tend = (v === null || v === undefined || v === 0) ? '<span class="jc-var">Stable <i>sur 24 h</i></span>'
       : '<span class="jc-var jc-' + (v > 0 ? 'chaud' : 'froid') + '">' + (v > 0 ? 'Ça se réchauffe' : 'Ça se rafraîchit') + ' <b>' + (v > 0 ? '+' : '−') + Math.abs(v) + '</b> <i>en 24 h</i></span>';
     var angle = -90 + s * 1.8;
-    var el = document.createElement('div'); el.className = 'lect-jc';
-    el.innerHTML = '<p class="actu-label">Climat du jour</p>' +
+    var el = document.createElement('div'); el.className = 'lect-jc jc-' + m[4];
+    el.innerHTML = '<figure class="jc-fond" aria-hidden="true"><img src="assets/meteo/' + m[4] + '.jpg" alt="" decoding="async"><figcaption>Photo&nbsp;: ' + m[5] + ' / Pexels</figcaption></figure>' +
+      '<p class="actu-label">Climat du jour</p>' +
       '<div class="jc-haut"><div class="jc-g"><div class="jc-meteo"><span class="jc-ico" aria-hidden="true">' + m[1] + '</span><div><h2 class="jc-titre">' + m[2] + '</h2><p class="jc-phrase">' + m[3] + '</p></div></div>' +
       '<p class="jc-ligne">' + tend + '</p></div>' +          // « risk off » n'est dit qu'une fois : sur le cadran
       '<div class="jc-cadran" role="img" aria-label="Score ' + s + ' sur 100, ' + (off ? 'risk off' : on ? 'risk on' : 'neutre') + '">' +
@@ -2775,6 +2777,16 @@ CSS_PAGE = """
   .lect-rail b{ font-family:"JetBrains Mono",monospace; font-size:.95rem; font-weight:700; }
   .lect-rail i{ font-style:normal; font-size:.64rem; text-transform:uppercase; letter-spacing:.05em; color:var(--paper-dim); }
   .lect-rail li.ici{ color:var(--gold); }
+  .lect-jc{ position:relative; isolation:isolate; }
+  .lect-jc .jc-fond{ position:absolute; z-index:-1; inset:-6px -16px auto -16px; height:330px; margin:0; overflow:hidden; pointer-events:none; }
+  .lect-jc .jc-fond img{ width:100%; height:100%; object-fit:cover; display:block; animation:jc-ciel 24s ease-in-out infinite alternate; }
+  .lect-jc .jc-fond::after{ content:""; position:absolute; inset:0; background:linear-gradient(to bottom, rgba(14,12,9,.35) 0, rgba(14,12,9,.55) 55%, var(--ink,#0e0c09) 100%); }
+  .lect-jc .jc-fond figcaption{ position:absolute; z-index:1; right:20px; top:10px; font-family:"JetBrains Mono",monospace; font-size:.58rem; color:rgba(255,255,255,.7); }
+  .lect-jc .jc-titre, .lect-jc .jc-phrase{ text-shadow:0 1px 12px rgba(0,0,0,.7); }
+  .lect-jc .jc-phrase{ color:var(--paper); }
+  @keyframes jc-ciel{ to{ transform:scale(1.08) translateY(-6px); } }
+  @media (prefers-reduced-motion:reduce){ .lect-jc .jc-fond img{ animation:none; } }
+  @media (min-width:700px){ .lect-scene .lect-jc{ padding:18px 24px 8px; } .lect-jc .jc-fond{ inset:0 0 auto 0; height:320px; border-radius:18px 18px 0 0; } }
   .lect-rail .pt.pt-meteo{ width:auto; height:auto; border:0; background:none; box-shadow:none; font-size:1.05rem; line-height:1; }      /* météo du jour sur la frise */
   .lect-rail li.ici .pt.pt-meteo::before{ display:none; }
   .lect-rail li.ici .pt.pt-meteo{ transform:scale(1.25); filter:drop-shadow(0 0 6px rgba(220,169,79,.6)); }

@@ -1296,3 +1296,11 @@ class AuditRembobineTest(unittest.TestCase):
         self.assertIn("var SEUILS = [5,", a.JS_LECTEUR)
         self.assertIn("function rangJour", a.JS_LECTEUR)
         self.assertNotIn("st-simple", a.JS_LECTEUR)
+
+
+class PhotoMeteoTest(unittest.TestCase):
+    def test_chaque_meteo_a_sa_photo(self):
+        racine = Path(__file__).resolve().parents[2]
+        for nom in ("tempete", "pluie", "partage", "eclaircies", "soleil"):
+            self.assertIn(f"'{nom}'", a.JS_LECTEUR)
+            self.assertTrue((racine / "assets" / "meteo" / f"{nom}.jpg").exists(), nom)
