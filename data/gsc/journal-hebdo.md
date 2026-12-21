@@ -55,3 +55,12 @@
 - À décider par le propriétaire : règle des titres (édition du 8 décembre à 87 caractères) ; menu du bas assets/bottom-nav.js vers « / » ; hebdos manquants du 22 novembre au 6 décembre ; plan du site (changefreq, priority).
 - Pour le propriétaire (Search Console) : demander l'indexation de /archives.html et de l'édition du jour ; inspecter /archives/2026-11-22.html.
 - Prochain contrôle : lundi 21 décembre.
+
+## 2026-12-21 — verdict : critique au sens du rapport, aucun défaut du site
+- Chiffres : 3 clics, 253 impressions (28 j) ; 17 pages indexées sur 27 inspectées ; éditions inconnues > 7 j : 5 (8 au 12 décembre).
+- Agents envoyés : gsc-expert, seo-technical, seo-sitemap.
+- Constaté : pages identiques à leurs voisines indexées ; Google n'explore presque plus le site depuis le 8 décembre.
+- Corrigé : rien (aucune correction justifiée dans le périmètre) ; conclusions enregistrées.
+- À décider par le propriétaire : 7 éditions visibles sur l'accueil ; nettoyage du plan du site (lastmod, changefreq, priority) ; fuseau des futures éditions ; règle des titres ; menu du bas.
+- Pour le propriétaire (Search Console) : demander l'indexation de /archives.html, des éditions des 8 au 12 décembre et de l'édition du jour ; relever les statistiques d'exploration.
+- Prochain contrôle : lundi 28 décembre.
