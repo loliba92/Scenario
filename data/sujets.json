@@ -1,7 +1,7 @@
 {
   "version": 2,
   "meta": {
-    "md_sha256": "e241e48f58971b96d025c5586dcf1cd7baca95e73813f8403a032d8339863fcb"
+    "md_sha256": "5ffce89e63e912c0cf82bd8c78a1f8bb6e8ed054a3d2c65dfea8c312c7bb1cdf"
   },
   "preambule": "# Sujets prioritaires — Scénario\n\nCe fichier pilote le choix des sujets. **Avant l'auto-sélection**, la routine lit ce fichier :\nelle prend le **premier sujet non coché** de la section qui correspond au **registre du jour**,\nle traite (en gardant le format et les restrictions habituelles), puis **coche la case**.\nSi la section du jour est vide ou tout est coché → elle repasse en **auto-sélection normale**.\n\n**Comment l'utiliser :**\n- L'ordre = l'ordre de priorité (le sujet le plus haut est traité en premier).\n- `- [ ]` = à traiter · `- [x]` = déjà publié (la routine coche toute seule).\n- Ajoute / réordonne / supprime des lignes quand tu veux.\n- Une ligne dans « 🔥 Priorité absolue » passe **avant tout**, quel que soit le jour.\n\n> **Règle d'or — ne jamais l'oublier.** Chaque sujet est une **problématique à issue ouverte**, avec **3 scénarios derrière** (favorable / stable / dégradé). L'accroche peut être courte et percutante pour attraper le lecteur, mais la question posée doit **toujours pouvoir se trancher en trois scénarios chiffrés** — sinon, ce n'est pas un sujet pour Scénario.\n\n**Chaque sujet est un DOSSIER** (depuis le 1er octobre 2026) : sous sa ligne, des commentaires étiquetés donnent son\n`id`, son `contexte` (ce qui se passe, à vérifier), son `rationnel` (pourquoi ce sujet, pourquoi l'issue est ouverte),\nses `mots-clés` (de quoi chercher les articles), ses scénarios en brouillon, ses pistes de sources. Quand tu retiens un\nsujet : recopie son `id` exact dans `sujet.origine_id` du brief, lance tes recherches avec ses mots-clés, et vérifie ses\nfaits (jamais recopiés sans confirmation). `python scripts/edition/sujets.py prochain` affiche le dossier du sujet du jour.\n\n---",
   "sections": [
@@ -730,6 +730,58 @@
         {
           "type": "commentaire",
           "texte": "Registre scindé le 12 août (retour utilisateur) : la géopolitique dure (conflits, diplomatie, États) et l'économie mondiale (marchés, monnaies, dette, matières premières) partageaient jusque-là le même slot du lundi, ce qui tassait deux blocs très différents dans une seule file. L'économie mondiale a sa propre section dimanche (voir plus bas) — la case libérée vient de la fusion des deux jours culture (française + internationale) en un seul, samedi. **Règle de classement pour les sujets à cheval sur les deux** (ex. guerres commerciales, tarifs douaniers) : si l'enjeu central est un rapport de force entre États (qui menace qui, qui négocie quoi) → géopolitique/lundi ; si l'enjeu central est un indicateur chiffré ou un marché (prix, taux, dette, cours) → économie/dimanche. Cas tranchés le 12 août à titre d'exemple : \"Guerre commerciale USA-Chine\" reste ici (framing État contre État, guerre froide) ; \"Droits de douane de Trump\" part en économie (contenu réel = batailles judiciaires et chiffres de recettes tarifaires, pas un rapport de force diplomatique). Les vieilles éditions déjà publiées gardent leur tag d'origine (`geopolitique`), jamais retaggées rétroactivement — voir docs/tags.md."
+        },
+        {
+          "type": "sujet",
+          "id": "geopolitique-les-restrictions-americaines-sur-les-puces-vont",
+          "titre": "Les restrictions américaines sur les puces vont-elles asphyxier l'industrie chinoise de l'IA ?",
+          "question": "Les restrictions d'exportation de puces adoptées par le Sénat américain après le scandale Nvidia vont-elles asphyxier l'industrie chinoise de l'IA d'ici 2028 ?",
+          "tag": "Géopolitique",
+          "statut": "a_traiter",
+          "validation": "valide",
+          "contexte": "Le 21 décembre 2026, le Sénat américain a adopté trois projets de loi visant à restreindre les exportations de puces avancées, après que des puces Nvidia ont été détournées vers la Chine. Les textes doivent être votés par la Chambre des représentants avant la fin de la session, sous peine de devoir repartir de zéro en janvier 2027. Le président Trump a exprimé son soutien à Jensen Huang, patron de Nvidia, qui milite pour des contrôles moins stricts.",
+          "rationnel": "La question : les restrictions d'exportation de puces adoptées par le Sénat américain après le scandale Nvidia vont-elles asphyxier l'industrie chinoise de l'IA d'ici 2028 ? L'issue est ouverte car les textes doivent encore passer la Chambre des représentants avant la fin de la session, et le président Trump soutient le patron de Nvidia, Jensen Huang, qui s'oppose à un durcissement. Par ailleurs, la Chine pourrait contourner les restrictions via des pays tiers comme ceux d'Asie du Sud-Est. L'enjeu pour un lecteur français est la compétitivité technologique européenne et la dépendance aux chaînes d'approvisionnement américaines.",
+          "angle": null,
+          "a_verifier": "Date exacte de la fin de la session parlementaire américaine ; position officielle de la Maison-Blanche ; réactions de la Chine et des pays d'Asie du Sud-Est.",
+          "mots_cles": [
+            "restrictions exportations puces États-Unis",
+            "scandale Nvidia Chine",
+            "loi contrôle exportations Sénat",
+            "Jensen Huang Trump",
+            "contournement Asie du Sud-Est",
+            "industrie IA Chine"
+          ],
+          "scenarios": {
+            "favorable": "La Chambre adopte les textes avant la fin de la session, et les restrictions sont mises en œuvre rapidement. La Chine perd l'accès aux puces les plus avancées, ce qui ralentit son développement en IA d'au moins deux ans.",
+            "stable": "La Chambre adopte les textes mais avec des amendements qui assouplissent certaines mesures, permettant à la Chine de continuer à s'approvisionner via des intermédiaires. La situation reste tendue sans basculement majeur.",
+            "degrade": "La Chambre ne vote pas les textes avant la fin de la session, et le nouveau Congrès élu en novembre 2026 enterre le dossier. La Chine accélère ses propres capacités de production de puces, réduisant sa dépendance aux États-Unis."
+          },
+          "echeance": null,
+          "sources": [
+            {
+              "titre": "Euronews — US Senate passes bills to tighten chip exports after Nvidia scandal",
+              "url": "https://www.euronews.com/2026/12/20/us-senate-passes-bills-to-tighten-chip-exports-after-nvidia-scandal"
+            },
+            {
+              "titre": "The Guardian — US Senate passes export-control bill amid Nvidia concerns",
+              "url": "https://www.theguardian.com/us-news/2026/dec/20/senate-passes-chip-export-control-bill-nvidia"
+            },
+            {
+              "titre": "Straits Times — New US chip export Bill will tighten the screws on South-east Asia",
+              "url": "https://www.straitstimes.com/world/united-states/new-us-chip-export-bill-will-tighten-the-screws-on-south-east-asia"
+            },
+            {
+              "titre": "The Hindu — U.S. Senate passes chip export restrictions in wake of Nvidia scandal",
+              "url": "https://www.thehindu.com/news/international/us-senate-passes-chip-export-restrictions-in-wake-of-nvidia-scandal/article71839013.ece"
+            }
+          ],
+          "origine": "veille",
+          "note": "Origine : flux RSS du 2026-12-21 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 8 média(s) : Channel NewsAsia, Euronews, Le Devoir, Radio-Canada, Straits Times, TechCrunch, The Guardian, The Hindu. Pays : CA, EU, GB, IN, SG, US. Registre de veille : geopolitique. Score de priorité 73/100 (rang 13). Titre d'origine : « Le Sénat américain adopte des restrictions d’exportations de puces après le scandale Nvidia ». Articles de départ : https://www.euronews.com/2026/12/20/us-senate-passes-bills-to-tighten-chip-exports-after-nvidia-scandal | https://www.theguardian.com/us-news/2026/dec/20/senate-passes-chip-export-control-bill-nvidia | https://www.straitstimes.com/world/united-states/new-us-chip-export-bill-will-tighten-the-screws-on-south-east-asia | https://www.thehindu.com/news/international/us-senate-passes-chip-export-restrictions-in-wake-of-nvidia-scandal/article71839013.ece. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+          "donnees": null,
+          "ajoute_le": "2026-12-21",
+          "publie_le": null,
+          "edition": null,
+          "enrichi_le": null
         },
         {
           "type": "sujet",
