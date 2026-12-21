@@ -1510,12 +1510,19 @@ HOME_REMBOBINE = (
     '<span class="hr-ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M4 5h13v14H6a2 2 0 0 1-2-2zM17 9h3v8a2 2 0 0 1-2 2h-1M7 9h7M7 13h7M7 16h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>'
     '<span class="hr-txt"><strong>L’actualité</strong><span>Les nouvelles du jour, en continu</span></span>'
     '<span class="hr-go" aria-hidden="true">→</span></a>')
+# Deuxième bandeau, à côté du premier (22 décembre 2026) : le quiz, dix questions au hasard sans inscription (quiz.py).
+HOME_QUIZ = (
+    '<a class="home-rembobine" href="quiz.html">'
+    '<span class="hr-ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="17" r="1.1"/></svg></span>'
+    '<span class="hr-txt"><strong>Le quiz</strong><span>Dix questions au hasard sur l’actualité</span></span>'
+    '<span class="hr-go" aria-hidden="true">→</span></a>')
+HOME_ACCES = f'<div class="home-acces">{HOME_REMBOBINE}{HOME_QUIZ}</div>'
 
 
 def build_home_h1():
     """Accueil FR : l'unique <h1> de la page, sur une ligne (le grand bloc de slogans a été retiré le 9 décembre 2026)."""
     return (f'<section class="home-h1" aria-label="Présentation"><div class="wrap"><h1>{HOME_H1}</h1>\n'
-            f'{HOME_REMBOBINE}</div></section>')
+            f'{HOME_ACCES}</div></section>')
 
 
 def build_home_matieres():

@@ -1837,6 +1837,8 @@
   /* Titre d'accueil sur une ligne */
   .home-h1{ padding: 28px 0 8px; }
   .home-h1 h1{ margin: 0; font-family: "Fraunces", serif; font-weight: 500; font-size: clamp(1.15rem, 2.2vw, 1.5rem); line-height: 1.35; color: var(--paper); max-width: 60rem; }
+  .home-acces{ display:flex; flex-wrap:wrap; gap:12px; margin:16px 0 0; max-width:58rem; }
+  .home-acces .home-rembobine{ flex:1 1 17rem; margin:0; max-width:none; }
   .home-rembobine{ display:flex; align-items:center; gap:14px; margin:16px 0 0; max-width:34rem; padding:14px 18px; border-radius:16px; text-decoration:none; color:var(--paper);
     border:1px solid var(--gold); background:linear-gradient(135deg, rgba(214,168,86,.24), rgba(214,168,86,.07)); box-shadow:0 6px 22px rgba(214,168,86,.12); }
   .home-rembobine:hover{ background:linear-gradient(135deg, rgba(214,168,86,.34), rgba(214,168,86,.12)); }
@@ -2682,7 +2684,7 @@
 </div>
 
 <section class="home-h1" aria-label="Présentation"><div class="wrap"><h1>Une actualité par jour, trois scénarios chiffrés : favorable, stable, dégradé.</h1>
-<a class="home-rembobine" href="actualite.html"><span class="hr-ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M4 5h13v14H6a2 2 0 0 1-2-2zM17 9h3v8a2 2 0 0 1-2 2h-1M7 9h7M7 13h7M7 16h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><span class="hr-txt"><strong>L’actualité</strong><span>Les nouvelles du jour, en continu</span></span><span class="hr-go" aria-hidden="true">→</span></a></div></section>
+<div class="home-acces"><a class="home-rembobine" href="actualite.html"><span class="hr-ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M4 5h13v14H6a2 2 0 0 1-2-2zM17 9h3v8a2 2 0 0 1-2 2h-1M7 9h7M7 13h7M7 16h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><span class="hr-txt"><strong>L’actualité</strong><span>Les nouvelles du jour, en continu</span></span><span class="hr-go" aria-hidden="true">→</span></a><a class="home-rembobine" href="quiz.html"><span class="hr-ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="17" r="1.1"/></svg></span><span class="hr-txt"><strong>Le quiz</strong><span>Dix questions au hasard sur l’actualité</span></span><span class="hr-go" aria-hidden="true">→</span></a></div></div></section>
 
 <section class="featured-article" id="dernier-scenario">
   <div class="wrap hs-une">

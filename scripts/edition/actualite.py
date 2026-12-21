@@ -3617,6 +3617,8 @@ def main(argv=None) -> int:
         diffusion.mettre_a_jour_accueil(donnees)
         import climat_page
         climat_page.ecrire(donnees)
+        import quiz                          # la banque suit les nouvelles éditions et les nouveaux mots du lexique
+        quiz.ecrire(donnees["genere_le"])
         print("Écrit : feed-actualite.xml, encadré « L'actualité » de l'accueil")
     except Exception as err:        # noqa: BLE001
         print(f"Diffusion (flux, accueil) ignorée : {type(err).__name__}: {err}")
