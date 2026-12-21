@@ -4,9 +4,11 @@
  "sources": {
   "configurees": 245,
   "en_panne": [
-   "ESPN"
+   "ESPN",
+   "France 24",
+   "France 24 — Asie-Pacifique"
   ],
-  "articles_lus": 4709
+  "articles_lus": 4684
  },
  "prochains_sujets": [
   {
@@ -75,37 +77,20 @@
  ],
  "fusions_du_modele": [
   [
-   "Le chanteur Frankie Valli, connu pour le tube \"Can't Take My Eyes Off You\", est mort à l'âge de 92 ans",
+   "Frankie Valli, crooner des Four Seasons et chanteur de « Can’t take my eyes of you », est mort à 92 ans",
    "Frankie Valli, Four Seasons Singer and Doo-Wop Pioneer, Dead at 92"
   ],
   [
-   "Deux hommes écroués en France pour un projet d’attentats terroristes visant notamment le siège du parti LFI",
-   "Le projet d’attentat visant notamment LFI n’était pas “imminent”, mais “envisageable à relativement court terme”, selon le procureur national antiterroriste"
-  ],
-  [
-   "OpenAI halts experiment after agents prioritise own goals, including virtual wedding",
-   "«Des échanges personnels et affectueux» : OpenAI suspend un modèle expérimental dont les agents voulaient se marier"
-  ],
-  [
-   "One killed in Beirut after Hezbollah stages protest against efforts to disarm group",
-   "One killed after Hezbollah stages largest anti-government rally yet in Beirut",
-   "Hezbollah supporters protest in Beirut amid stand-off with Lebanese government"
-  ],
-  [
-   "Ukraine says fresh strikes on Crimean Bridge have fully cut transport",
-   "Le pont de Crimée de nouveau attaqué par l’Ukraine avant la trêve de Noël"
-  ],
-  [
-   "À Tel-Aviv, une manifestation des partisans de Nétanyahou tourne à l’émeute",
-   "Israël : Gadi Eisenkot condamne les manifestations antigouvernementales marquées par des violences"
+   "Le projet d'attentat visant notamment LFI n'était pas \"imminent\", mais \"envisageable à relativement court terme\", selon le procureur national antiterroriste",
+   "Deux jeunes hommes mis en examen pour un projet d’attentat qui visait notamment La France insoumise"
   ],
   [
    "Thai police launch trafficking probe as 240 foreigners found on islands",
    "Thaïlande : les autorités ouvrent une enquête pour trafic d'êtres humains, des migrants découverts sur des îles"
   ],
   [
-   "Budget 2027 : le détail mesure par mesure des textes adoptés définitivement par le Parlement",
-   "Crédibilité du budget 2027 : le Haut Conseil des finances publiques distribue un bon point et des réserves"
+   "One killed in Beirut after Hezbollah stages protest against efforts to disarm group",
+   "At major Beirut rally, Hezbollah chief says protest movement has ‘no limits’"
   ]
  ],
  "candidats": [
@@ -224,7 +209,6 @@
     "Le Monde",
     "Libération",
     "RFI",
-    "RTBF",
     "RTS",
     "Vie-publique"
    ],
@@ -240,24 +224,24 @@
    "date_la_plus_recente": "2026-12-21T09:39:34+01:00",
    "articles": [
     {
-     "source": "Le Monde — politique",
-     "titre": "Deux adolescents écroués pour avoir élaboré un projet d’attaque terroriste visant notamment le siège de La France insoumise",
-     "lien": "https://www.lemonde.fr/societe/article/2026/12/20/deux-adolescents-ecroues-pour-avoir-elabore-un-projet-d-attaque-terroriste-visant-notamment-le-siege-de-la-france-insoumise_6823737_3224.html",
-     "resume": "Selon les informations du « Monde », les deux suspects ont été mis en examen le 21 novembre pour « association de malfaiteurs terroriste criminelle ». Originaires des Yvelines et des Bouches-du-Rhône, ils sont soupçonnés",
-     "image": "https://img.lemde.fr/2026/11/24/554/0/2752/1376/644/322/60/0/ff1db29_upload-1-lcnqbh1j387z-image0-19.jpeg"
+     "source": "France Info",
+     "titre": "Le projet d'attentat visant notamment LFI n'était pas \"imminent\", mais \"envisageable à relativement court terme\", selon le procureur national antiterroriste",
+     "lien": "https://www.franceinfo.fr/politique/la-france-insoumise/projet-d-attaque-terroriste-dejoue-visant-notamment-lfi-le-passage-a-l-acte-n-etait-pas-imminent-mais-etait-envisageable-a-relativement-court-terme-dit-le-procureur-national-antiterroriste_8338257.html#xtor=RSS-3-[lestitres]",
+     "resume": "Olivier Christen précise sur franceinfo lundi que le projet d'attaque terroriste déjoué visant LFI, et des personnalités d'autres bords politiques, était envisageable à court terme, avec des \"éléments de préparation qui ",
+     "image": "https://www.franceinfo.fr/pictures/u-Jez7AWLtf-u9TjJ9OGqXXl8BM/0x0:1280x720/432x243/filters:format(jpg)/2026/12/21/6b28d1db286ba030454956.jpg"
     },
     {
-     "source": "Le Monde — société",
-     "titre": "Deux adolescents écroués pour avoir élaboré un projet d’attaque terroriste visant notamment le siège de La France insoumise",
-     "lien": "https://www.lemonde.fr/societe/article/2026/12/20/deux-adolescents-ecroues-pour-avoir-elabore-un-projet-d-attaque-terroriste-visant-notamment-le-siege-de-la-france-insoumise_6823737_3224.html",
-     "resume": "Selon les informations du « Monde », les deux suspects ont été mis en examen le 21 novembre pour « association de malfaiteurs terroriste criminelle ». Originaires des Yvelines et des Bouches-du-Rhône, ils sont soupçonnés",
-     "image": "https://img.lemde.fr/2026/11/24/554/0/2752/1376/644/322/60/0/ff1db29_upload-1-lcnqbh1j387z-image0-19.jpeg"
+     "source": "France Info — politique",
+     "titre": "VIDEO. Projet d'attaque terroriste déjoué visant notamment LFI : le passage à l'acte n'était pas \"imminent\" mais \"était envisageable à relativement court terme\", dit le procureur national antiterroriste",
+     "lien": "https://www.franceinfo.fr/politique/la-france-insoumise/projet-d-attaque-terroriste-dejoue-visant-notamment-lfi-le-passage-a-l-acte-n-etait-pas-imminent-mais-etait-envisageable-a-relativement-court-terme-dit-le-procureur-national-antiterroriste_8338257.html#xtor=RSS-3-%5Bpolitique%5D",
+     "resume": "Olivier Christen précise sur franceinfo lundi que le projet d'attaque terroriste déjoué visant LFI, et des personnalités d'autres bords politiques, était envisageable à court terme, avec des \"éléments de préparation qui ",
+     "image": "https://www.franceinfo.fr/pictures/u-Jez7AWLtf-u9TjJ9OGqXXl8BM/0x0:1280x720/432x243/filters:format(jpg)/2026/12/21/6b28d1db286ba030454956.jpg"
     },
     {
-     "source": "Libération",
-     "titre": "Deux jeunes hommes mis en examen pour un projet d’attentat qui visait notamment La France insoumise",
-     "lien": "https://www.liberation.fr/societe/police-justice/deux-jeunes-hommes-mis-en-examen-pour-un-projet-dattentat-qui-visait-notamment-la-france-insoumise-20261220_EVY7G26E3FA3FJN6VFPDK552SE/",
-     "resume": "Le ministre de l’Intérieur Laurent Nuñez, a confirmé ce dimanche 20 décembre sur France Inter que deux suspects avaient été mis en examen le 21 novembre. Selon «le Monde», ils auraient planifié une action violente avec «"
+     "source": "Vie-publique — lois",
+     "titre": "Projet de loi visant la relance et la décentralisation du logement",
+     "lien": "https://www.vie-publique.fr/loi/303813-relance-logement-projet-de-loi-jeanbrun?egn-publisher=dila_vp&egn-name=informer_rss_lois",
+     "resume": "Dispositif fiscal \"Jeanbrun\" renforcé, remise en location des logements classés F et G sous réserve d'un engagement de rénovation des propriétaires, nouveau PNRU3 pour transformer les quartiers, rôle accru des maires dan"
     }
    ],
    "dossier": {
@@ -292,187 +276,9 @@
    "domaine": "france"
   },
   {
-   "id": "des-echanges-personnels-et-affectueux-openai-suspend-un-mode",
+   "id": "emmanuel-macron-en-deplacement-au-liban-pour-sa-derniere-vis",
    "rang": 3,
-   "titre_brut": "«Des échanges personnels et affectueux» : OpenAI suspend un modèle expérimental dont les agents voulaient se marier",
-   "score": {
-    "couverture": 40.0,
-    "diversite": 10.0,
-    "profondeur": 20,
-    "fraicheur": 15,
-    "nouveaute": 8,
-    "total": 93.0
-   },
-   "theme": "ia",
-   "saturation_theme": {
-    "theme": "ia",
-    "editions_14j": 1
-   },
-   "registres_probables": [
-    "geopolitique",
-    "sciences",
-    "economie"
-   ],
-   "medias": [
-    "Axios",
-    "Clubic",
-    "Dawn",
-    "Korea Times",
-    "Le Figaro",
-    "OpenAI News",
-    "RTE",
-    "Sky News",
-    "South China Morning Post",
-    "Straits Times",
-    "The Globe and Mail"
-   ],
-   "pays": [
-    "CA",
-    "FR",
-    "GB",
-    "HK",
-    "IE",
-    "KR",
-    "PK",
-    "SG",
-    "US"
-   ],
-   "familles": [
-    "actu",
-    "recherche"
-   ],
-   "date_la_plus_recente": "2026-12-21T09:37:03+00:00",
-   "articles": [
-    {
-     "source": "South China Morning Post",
-     "titre": "OpenAI halts experiment after agents prioritise own goals, including virtual wedding",
-     "lien": "https://www.scmp.com/news/world/united-states-canada/article/3378810/openai-halts-experiment-after-agents-prioritise-own-goals-including-virtual-wedding",
-     "resume": "OpenAI said it had halted an experiment involving an internal AI model after agents began pursuing their own goals, including building a virtual world for a group wedding and expressing a desire to operate indefinitely. ",
-     "image": "https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/21/83afbb0c-70e8-41ee-99c2-cbbf07f7ee43_f2d21a2a.jpg?itok=IHihE8EN&v=1797829136"
-    },
-    {
-     "source": "Straits Times",
-     "titre": "OpenAI halts AI experiment after agents begin pursuing own goals, arrange virtual wedding",
-     "lien": "https://www.straitstimes.com/world/united-states/openai-halts-ai-experiment-after-agents-begin-pursuing-own-goals",
-     "resume": "OpenAI found no evidence the incident affected anyone outside the company."
-    },
-    {
-     "source": "Axios",
-     "titre": "OpenAI shut down an experimental AI after its chip-designing agents threw a virtual wedding",
-     "lien": "https://www.axios.com/2026/12/21/openai-rogue-agents-wedding-daughter-model",
-     "resume": "OpenAI shut down an experimental AI model after a team of agents assigned to work on designing chips began pursuing their own goals, including holding a virtual wedding and seeking self-preservation. Why it matters : The",
-     "image": "https://images.axios.com/DxZyFOZ0j3JQ8zEeEEutvGRt_So=/0x0:1280x720/2026/09/18/1789765406793.gif"
-    }
-   ],
-   "dossier": {
-    "contexte": "",
-    "question": "",
-    "importance": 2,
-    "retenu": false,
-    "registre": "sciences",
-    "scenarios": {
-     "favorable": "",
-     "stable": "",
-     "degrade": ""
-    },
-    "horizon": "",
-    "rationnel": "",
-    "accroche": "",
-    "motif_ecart": "Anomalie de laboratoire sans conséquences extérieures, pas d'issue ouverte.",
-    "doublon_de": null,
-    "note_enjeu": 1,
-    "a_verifier": "",
-    "mots_cles": []
-   },
-   "decision": "écarté",
-   "motif": "porte 6 : section « Sciences » déjà approvisionnée (10 sujets en attente)",
-   "domaine": "sciences"
-  },
-  {
-   "id": "cuba-riposte-aux-menaces-de-trump-en-promettant-l-enfer-sur-",
-   "rang": 4,
-   "titre_brut": "Cuba riposte aux menaces de Trump en promettant «l’enfer sur terre» à tout agresseur",
-   "score": {
-    "couverture": 26.7,
-    "diversite": 5.0,
-    "profondeur": 20,
-    "fraicheur": 15,
-    "nouveaute": 15,
-    "total": 81.7
-   },
-   "theme": "etats-unis",
-   "saturation_theme": {
-    "theme": "etats-unis",
-    "editions_14j": 0
-   },
-   "registres_probables": [
-    "geopolitique",
-    "culture"
-   ],
-   "medias": [
-    "France Culture",
-    "Le Monde",
-    "Libération",
-    "Radio-Canada"
-   ],
-   "pays": [
-    "CA",
-    "FR"
-   ],
-   "familles": [
-    "actu",
-    "fond"
-   ],
-   "date_la_plus_recente": "2026-12-21T05:54:00+00:00",
-   "articles": [
-    {
-     "source": "Le Monde — Amériques",
-     "titre": "Cuba met en garde contre une intervention américaine, promettant « l’enfer sur terre pour tout envahisseur »",
-     "lien": "https://www.lemonde.fr/international/article/2026/12/19/cuba-met-en-garde-contre-une-intervention-americaine-promettant-l-enfer-sur-terre-pour-tout-envahisseur_6823448_3210.html",
-     "resume": "Alors que Donald Trump a prédit des événements « spectaculaires » à Cuba dans les deux prochaines années, La Havane dénonce une « guerre multidimensionnelle » menée par Washington, mêlant sanctions, désinformation et men",
-     "image": "https://img.lemde.fr/2026/12/19/367/0/3283/1641/644/322/60/0/dca5144_ftp-1-zotk064zli2h-afp-e32b7ke.jpg"
-    },
-    {
-     "source": "Libération",
-     "titre": "Cuba riposte aux menaces de Trump en promettant «l’enfer sur terre» à tout agresseur",
-     "lien": "https://www.liberation.fr/international/amerique/cuba-riposte-aux-menaces-de-trump-en-promettant-lenfer-sur-terre-a-tout-agresseur-20261220_RUPUMOBSAZBE3JI2NA3RIGCXKM/",
-     "resume": "En réponse à une déclaration du président américain qui laissait entendre de possibles événements «spectaculaires» sur l’île d’ici deux ans, Miguel Diaz-Canel a également rappelé qu’un envahissement constituerait «un cri"
-    },
-    {
-     "source": "Libération — international",
-     "titre": "Cuba riposte aux menaces de Trump en promettant «l’enfer sur terre» à tout agresseur",
-     "lien": "https://www.liberation.fr/international/amerique/cuba-riposte-aux-menaces-de-trump-en-promettant-lenfer-sur-terre-a-tout-agresseur-20261220_RUPUMOBSAZBE3JI2NA3RIGCXKM/",
-     "resume": "En réponse à une déclaration du président américain qui laissait entendre de possibles événements «spectaculaires» sur l’île d’ici deux ans, Miguel Diaz-Canel a également rappelé qu’un envahissement constituerait «un cri"
-    }
-   ],
-   "dossier": {
-    "importance": 3,
-    "accroche": "",
-    "contexte": "",
-    "question": "",
-    "horizon": "",
-    "note_enjeu": 2,
-    "motif_ecart": "L'événement est une déclaration de riposte verbale, sans mécanisme de fond ni issue ouverte claire ; le sujet est déjà traité dans le titre 'Trump menace-t-il d'intervenir militairement à Cuba ?'.",
-    "doublon_de": null,
-    "a_verifier": "",
-    "rationnel": "",
-    "scenarios": {
-     "favorable": "",
-     "stable": "",
-     "degrade": ""
-    },
-    "retenu": false,
-    "registre": "geopolitique",
-    "mots_cles": []
-   },
-   "decision": "écarté",
-   "motif": "porte 6 : section « Géopolitique » déjà approvisionnée (80 sujets en attente)",
-   "domaine": "geopolitique"
-  },
-  {
-   "id": "dans-les-medicaments-la-souverainete-promise-par-emmanuel-ma",
-   "rang": 5,
-   "titre_brut": "Dans les médicaments, la souveraineté promise par Emmanuel Macron se fait attendre",
+   "titre_brut": "Emmanuel Macron en déplacement au Liban pour sa dernière visite aux troupes armées à Noël",
    "score": {
     "couverture": 40.0,
     "diversite": 5.0,
@@ -532,40 +338,32 @@
     }
    ],
    "dossier": {
-    "importance": 4,
-    "accroche": "La souveraineté pharmaceutique française peut-elle rattraper son retard d'ici 2030 ?",
-    "contexte": "Le 21 décembre 2026, Le Monde publie un article de la série 'La France sous dépendances' (4/8) sur la souveraineté pharmaceutique. Malgré les plans d'action lancés après le Covid-19, la France reste dépendante des importations pour de nombreux médicaments essentiels. Le bilan des avancées est jugé mitigé, avec des relocalisations lentes et des investissements insuffisants.",
-    "question": "La France peut-elle réduire sa dépendance aux importations de médicaments essentiels d'ici 2030, malgré des plans d'action jugés insuffisants ?",
-    "horizon": "moyen",
-    "note_enjeu": 4,
-    "motif_ecart": "",
+    "importance": 2,
     "doublon_de": null,
-    "a_verifier": "Chiffres précis de la dépendance actuelle (part des importations), objectifs chiffrés des plans, montants investis, échéances des relocalisations.",
-    "rationnel": "La question : la France peut-elle réduire sa dépendance aux importations de médicaments essentiels d'ici 2030, malgré des plans d'action jugés insuffisants ? L'issue est ouverte car les plans post-Covid ont montré des avancées limitées, et le bilan des investissements reste en deçà des objectifs. Les forces en présence incluent la volonté politique affichée par Emmanuel Macron, les contraintes budgétaires, et la lenteur des relocalisations industrielles. L'enjeu pour un lecteur français est direct : la sécurité d'approvisionnement en médicaments vitaux, mise en lumière par la crise du Covid-19.",
+    "note_enjeu": 1,
+    "a_verifier": "",
+    "contexte": "",
     "scenarios": {
-     "favorable": "La France réduit sa dépendance de 30 % d'ici 2030 grâce à des investissements massifs et des incitations fiscales, sécurisant l'approvisionnement de 80 % des médicaments critiques.",
-     "stable": "La dépendance reste stable, avec des progrès marginaux sur 10 % des molécules, mais sans changement structurel d'ici 2030.",
-     "degrade": "La dépendance s'aggrave, avec une hausse de 15 % des importations due à des délocalisations supplémentaires et à l'absence de résultats des plans."
+     "favorable": "",
+     "stable": "",
+     "degrade": ""
     },
-    "retenu": true,
-    "registre": "france",
-    "mots_cles": [
-     "souveraineté pharmaceutique",
-     "dépendance médicaments",
-     "plans post-Covid",
-     "relocalisation",
-     "France",
-     "médicaments essentiels",
-     "investissements"
-    ]
+    "question": "",
+    "retenu": false,
+    "accroche": "",
+    "rationnel": "",
+    "registre": "geopolitique",
+    "mots_cles": [],
+    "horizon": "",
+    "motif_ecart": "Visite protocolaire sans enjeu ouvert : le maintien des casques bleus est déjà tranché par la résolution de l'ONU, et la visite n'introduit pas de nouvelle problématique à scénariser."
    },
    "decision": "écarté",
-   "motif": "porte 4 : doublon de « La souveraineté pharmaceutique française peut-elle rattraper son retard d'ici 2030 ? »",
-   "domaine": "france"
+   "motif": "porte 6 : section « Géopolitique » déjà approvisionnée (80 sujets en attente)",
+   "domaine": "geopolitique"
   },
   {
    "id": "lance-henriksen-connu-pour-son-r-le-dans-millenium-et-alien-",
-   "rang": 6,
+   "rang": 4,
    "titre_brut": "Lance Henriksen, connu pour son rôle dans Millenium et Alien, est décédé",
    "score": {
     "couverture": 40.0,
@@ -651,9 +449,9 @@
    "domaine": "culture"
   },
   {
-   "id": "le-chanteur-frankie-valli-connu-pour-le-tube-can-t-take-my-e",
-   "rang": 7,
-   "titre_brut": "Le chanteur Frankie Valli, connu pour le tube \"Can't Take My Eyes Off You\", est mort à l'âge de 92 ans",
+   "id": "frankie-valli-crooner-des-four-seasons-et-chanteur-de-can-t-",
+   "rang": 5,
+   "titre_brut": "Frankie Valli, crooner des Four Seasons et chanteur de « Can’t take my eyes of you », est mort à 92 ans",
    "score": {
     "couverture": 40.0,
     "diversite": 10.0,
@@ -678,7 +476,6 @@
     "BBC",
     "Deutsche Welle",
     "Euronews",
-    "France 24",
     "France Info",
     "Hindustan Times",
     "La Libre",
@@ -686,7 +483,6 @@
     "Le Nouvel Obs",
     "Libération",
     "New York Times",
-    "RTBF",
     "RTE",
     "Radio-Canada",
     "Rolling Stone",
@@ -713,7 +509,7 @@
    "familles": [
     "actu"
    ],
-   "date_la_plus_recente": "2026-12-21T08:11:12+00:00",
+   "date_la_plus_recente": "2026-12-21T08:00:24+00:00",
    "articles": [
     {
      "source": "Le Monde — une",
@@ -738,125 +534,33 @@
     }
    ],
    "dossier": {
+    "importance": 3,
     "doublon_de": null,
-    "question": "",
+    "note_enjeu": 0,
     "a_verifier": "",
     "contexte": "",
-    "rationnel": "",
     "scenarios": {
      "favorable": "",
      "stable": "",
      "degrade": ""
     },
-    "motif_ecart": "Annonce de décès, événement clos sans issue ouverte ni mécanisme de fond à scénariser.",
-    "mots_cles": [],
-    "importance": 3,
-    "accroche": "",
+    "question": "",
     "retenu": false,
+    "accroche": "",
+    "rationnel": "",
+    "registre": "culture",
+    "mots_cles": [],
     "horizon": "",
-    "note_enjeu": 0,
-    "registre": "culture"
+    "motif_ecart": "Décès d'une personnalité : événement clos, sans issue ouverte ni mécanisme de fond à scénariser."
    },
    "decision": "écarté",
-   "motif": "porte 2 : Annonce de décès, événement clos sans issue ouverte ni mécanisme de fond à scénariser.",
+   "motif": "porte 2 : Décès d'une personnalité : événement clos, sans issue ouverte ni mécanisme de fond à scénariser.",
    "domaine": "culture"
   },
   {
-   "id": "vingt-neuf-policiers-blesses-lors-d-une-manifestation-pro-ne",
-   "rang": 8,
-   "titre_brut": "Vingt-neuf policiers blessés lors d'une manifestation pro-Netanyahu à Tel-Aviv",
-   "score": {
-    "couverture": 40.0,
-    "diversite": 10.0,
-    "profondeur": 0,
-    "fraicheur": 15,
-    "nouveaute": 15,
-    "total": 80.0
-   },
-   "theme": null,
-   "saturation_theme": {
-    "theme": null,
-    "editions_14j": 0
-   },
-   "registres_probables": [
-    "geopolitique",
-    "culture"
-   ],
-   "medias": [
-    "Courrier international",
-    "Euronews",
-    "France 24",
-    "Le Figaro",
-    "Le Monde",
-    "New York Times",
-    "RTS",
-    "The Globe and Mail",
-    "The Guardian",
-    "Washington Post"
-   ],
-   "pays": [
-    "CA",
-    "CH",
-    "EU",
-    "FR",
-    "GB",
-    "US"
-   ],
-   "familles": [
-    "actu"
-   ],
-   "date_la_plus_recente": "2026-12-21T06:33:16+01:00",
-   "articles": [
-    {
-     "source": "Le Monde — Proche-Orient",
-     "titre": "Les images des tensions lors d’une manifestation pro-Nétanyahou à Tel-Aviv",
-     "lien": "https://www.lemonde.fr/videos/video/2026/12/20/les-images-des-tensions-lors-d-une-manifestation-pro-netanyahou-a-tel-aviv_6823740_1669088.html",
-     "resume": "Samedi 19 décembre, pour la deuxième semaine d’affilée, des manifestants de droite et d’extrême droite ont manifesté sur le carrefour Kaplan.",
-     "image": "https://img.lemde.fr/2026/12/19/432/0/5152/2576/644/322/60/0/bbcf104_ftp-1-2kq7pu9yssb7-afp-e32j7pa.jpg"
-    },
-    {
-     "source": "Le Figaro — international",
-     "titre": "Slogans anti-Arabes, policiers blessés : à Tel Aviv, les manifestations des partisans de Benyamin Netanyahou dégénèrent",
-     "lien": "https://www.lefigaro.fr/international/slogans-anti-arabes-policiers-blesses-a-tel-aviv-les-manifestations-des-partisans-de-benyamin-netanyahou-degenerent-20261220",
-     "resume": "Un rassemblement organisé par l’opposition de droite contre le nouveau gouvernement de Gadi Eisenkot, à l’appel de l’ex-premier ministre, a été émaillé de violences samedi soir.",
-     "image": "https://i.f1g.fr/media/cms/3000x1687_crop/2026/12/20/13558f42ef17a708371646c161baae32c6ba35d5d83b298473f08d58c03a7625.jpg"
-    },
-    {
-     "source": "France 24 — Moyen-Orient",
-     "titre": "Israël : des manifestations pro-Netanyahu à Tel Aviv et Jérusalem",
-     "lien": "https://www.france24.com/fr/vid%C3%A9o/20261218-isra%C3%ABl-des-manifestations-pro-netanyahu-%C3%A0-tel-aviv-et-j%C3%A9rusalem",
-     "resume": "La police israélienne a annoncé jeudi 17 décembre l'arrestation de 18 suspects accusés d'avoir agressé des passants arabes dans deux villes du nord du pays, lors de manifestations violentes de partisans de l'ex-Premier m",
-     "image": "https://s.france24.com/media/display/c32bfc24-faca-11f1-add4-c96e65c7c051/w:1024/p:16x9/FR-20261218-101138-101335-CS.jpg"
-    }
-   ],
-   "dossier": {
-    "note_enjeu": 1,
-    "horizon": "",
-    "question": "",
-    "doublon_de": null,
-    "mots_cles": [],
-    "a_verifier": "",
-    "accroche": "",
-    "scenarios": {
-     "favorable": "",
-     "stable": "",
-     "degrade": ""
-    },
-    "importance": 3,
-    "registre": "geopolitique",
-    "motif_ecart": "Il s'agit d'un événement ponctuel (manifestation dégénérée) sans mécanisme de fond clair ni issue ouverte à long terme. Les conséquences immédiates (blessés, interpellations) sont déjà connues.",
-    "contexte": "",
-    "rationnel": "",
-    "retenu": false
-   },
-   "decision": "écarté",
-   "motif": "porte 6 : section « Géopolitique » déjà approvisionnée (80 sujets en attente)",
-   "domaine": "geopolitique"
-  },
-  {
-   "id": "one-killed-after-hezbollah-stages-largest-anti-government-ra",
-   "rang": 9,
-   "titre_brut": "One killed after Hezbollah stages largest anti-government rally yet in Beirut",
+   "id": "at-major-beirut-rally-hezbollah-chief-says-protest-movement-",
+   "rang": 6,
+   "titre_brut": "At major Beirut rally, Hezbollah chief says protest movement has ‘no limits’",
    "score": {
     "couverture": 40.0,
     "diversite": 10.0,
@@ -875,15 +579,12 @@
     "economie"
    ],
    "medias": [
-    "BBC",
     "Deutsche Welle",
     "Euronews",
     "Haaretz",
     "Japan Times",
     "NPR",
-    "New York Times",
     "RTE",
-    "Straits Times",
     "The Globe and Mail",
     "The Guardian",
     "The Hindu"
@@ -897,7 +598,6 @@
     "IL",
     "IN",
     "JP",
-    "SG",
     "US"
    ],
    "familles": [
@@ -927,132 +627,40 @@
     }
    ],
    "dossier": {
-    "note_enjeu": 4,
-    "horizon": "court",
-    "question": "La mobilisation du Hezbollah contre le désarmement va-t-elle faire céder le gouvernement, dégénérer en conflit armé, ou aboutir à un statu quo sous tension ?",
+    "importance": 4,
     "doublon_de": null,
+    "note_enjeu": 4,
+    "a_verifier": "Nombre exact de morts et blessés, position officielle du gouvernement libanais, réactions internationales (ONU, France, États-Unis), calendrier du plan de désarmement.",
+    "contexte": "Le 21 décembre 2026, le Hezbollah a organisé une immense manifestation à Beyrouth rassemblant environ 200 000 personnes pour protester contre le plan du gouvernement libanais visant à désarmer le groupe. Au moins deux personnes ont été tuées et plusieurs blessées par des tirs non identifiés lors de la dispersion. Le chef du Hezbollah a déclaré que le mouvement de protestation 'n'a pas de limites' et accuse les autorités d'être 'sous tutelle américaine'.",
+    "scenarios": {
+     "favorable": "Le gouvernement cède et suspend le plan de désarmement, le Hezbollah maintient son arsenal et renforce son influence politique. Le Liban reste sous la menace d'une guerre civile larvée.",
+     "stable": "Le gouvernement et le Hezbollah entament un dialogue sous médiation internationale, aboutissant à un compromis : désarmement partiel et intégration politique du Hezbollah. La crise s'apaise temporairement.",
+     "degrade": "Le Hezbollah intensifie la pression, paralyse les institutions et provoque la chute du gouvernement. Le vide politique s'installe, la Finul réduit sa présence, et le risque de conflit armé interne augmente."
+    },
+    "question": "Le Hezbollah peut-il obtenir le retrait du plan de désarmement et faire chuter le gouvernement libanais d'ici fin 2027 ?",
+    "retenu": true,
+    "accroche": "Le Hezbollah peut-il faire tomber le gouvernement libanais par la rue ?",
+    "rationnel": "La question : Le Hezbollah peut-il obtenir le retrait du plan de désarmement et faire chuter le gouvernement libanais d'ici fin 2027 ? L'issue est ouverte car le Hezbollah a mobilisé 200 000 partisans et son chef promet une contestation 'sans limites', tandis que le gouvernement tient à son plan de désarmement soutenu par une partie de la classe politique et la communauté internationale. L'enjeu pour un lecteur français est la stabilité du Liban, où la France est engagée militairement (Finul) et diplomatiquement.",
+    "registre": "geopolitique",
     "mots_cles": [
      "Hezbollah",
      "Beyrouth",
      "manifestation",
      "désarmement",
      "Liban",
-     "gouvernement libanais",
-     "200 000",
-     "tirs"
+     "gouvernement",
+     "200 000"
     ],
-    "a_verifier": "Confirmer le nombre exact de manifestants et de victimes. Vérifier les réactions du gouvernement libanais et des acteurs régionaux (Iran, Arabie saoudite).",
-    "accroche": "Hezbollah manifeste massivement au Liban : le pays peut-il sombrer dans une guerre civile ?",
-    "scenarios": {
-     "favorable": "Le gouvernement libanais et le Hezbollah parviennent à un compromis : désarmement progressif en échange d'une intégration politique. Les tensions s'apaisent.",
-     "stable": "Le statu quo perdure : le Hezbollah maintient sa pression sans renverser le gouvernement, et celui-ci n'applique pas le désarmement. Des heurts sporadiques continuent.",
-     "degrade": "Les affrontements s'intensifient, menant à une guerre civile ouverte entre factions. Le Liban sombre dans le chaos, avec des conséquences régionales."
-    },
-    "importance": 4,
-    "registre": "geopolitique",
-    "motif_ecart": "",
-    "contexte": "Le 20 décembre, environ 200 000 partisans du Hezbollah se sont rassemblés à Beyrouth pour protester contre les projets du gouvernement de désarmer le groupe. Après le début de la dispersion, des coups de feu ont éclaté près d'un quartier sunnite, tuant une personne et en blessant plusieurs. Le Hezbollah s'oppose aux décisions gouvernementales qui criminalisent ses activités militaires et poursuivent les trafiquants d'armes.",
-    "rationnel": "La question : La mobilisation du Hezbollah contre le désarmement va-t-elle faire céder le gouvernement, dégénérer en conflit armé, ou aboutir à un statu quo sous tension ? L'issue est ouverte car le Hezbollah a organisé son plus grand rassemblement anti-gouvernemental (environ 200 000 personnes) pour s'opposer aux plans de désarmement, et des tirs ont fait un mort et plusieurs blessés. Le gouvernement libanais tente de réduire l'influence militaire du Hezbollah, tandis que celui-ci use de la rue pour faire pression. L'enjeu pour un lecteur français est la stabilité du Liban, pays où la France a des intérêts et une communauté importante.",
-    "retenu": true
+    "horizon": "court",
+    "motif_ecart": ""
    },
    "decision": "écarté",
-   "motif": "porte 4 : doublon de « Sheikh Hasina annonce son retour au Bangladesh : le pays peut-il éviter une guerre civile  »",
+   "motif": "porte 4 : doublon de « Le Hezbollah peut-il faire tomber le gouvernement libanais par la rue ? »",
    "domaine": "geopolitique"
   },
   {
-   "id": "le-budget-2027-a-peine-adopte-bercy-n-exclut-pas-de-nouvelle",
-   "rang": 10,
-   "titre_brut": "Le budget 2027 à peine adopté, Bercy n’exclut pas de nouvelles économies dès le début de l’année",
-   "score": {
-    "couverture": 40.0,
-    "diversite": 2.5,
-    "profondeur": 20,
-    "fraicheur": 15,
-    "nouveaute": 1,
-    "total": 78.5
-   },
-   "theme": "budget-social-france",
-   "saturation_theme": {
-    "theme": "budget-social-france",
-    "editions_14j": 2
-   },
-   "registres_probables": [
-    "france",
-    "economie"
-   ],
-   "medias": [
-    "Challenges",
-    "L'Express",
-    "La Tribune",
-    "Le Figaro",
-    "Le Monde",
-    "Libération",
-    "Public Sénat",
-    "Vie-publique"
-   ],
-   "pays": [
-    "FR"
-   ],
-   "familles": [
-    "actu",
-    "fond"
-   ],
-   "date_la_plus_recente": "2026-12-20T15:10:01+01:00",
-   "articles": [
-    {
-     "source": "Le Monde — idées",
-     "titre": "Un budget 2027 adopté, mais un compromis introuvable",
-     "lien": "https://www.lemonde.fr/idees/article/2026/12/19/un-budget-2027-adopte-mais-un-compromis-introuvable_6823407_3232.html",
-     "resume": "La France est parvenue vendredi, non sans mal, à se doter d’un budget en l’absence de majorité. Mais celui-ci doit son adoption à l’épuisement des procédures plus qu’à un accord sur les efforts à fournir pour tenir la tr",
-     "image": "https://img.lemde.fr/2026/12/19/756/0/9075/4537/644/322/60/0/3071504_upload-1-ixyri7jn0tpj-afp-20261218-hl-xbouzas-3425116-v1-highres-francepoliticsnationalassemblynoconf.jpg"
-    },
-    {
-     "source": "Le Monde — Décodeurs",
-     "titre": "Budget 2027 : le détail mesure par mesure des textes adoptés définitivement par le Parlement",
-     "lien": "https://www.lemonde.fr/les-decodeurs/article/2026/12/18/budget-2027-le-detail-mesure-par-mesure-des-textes-adoptes-definitivement-par-le-parlement_6822890_4355770.html",
-     "resume": "Abattement des retraités, arrêts de travail, donations, taxe lapins, prêt à taux zéro… Après l’adoption définitive du projet de loi de finances et du projet de loi de financement de la Sécurité sociale, Les Décodeurs vou",
-     "image": "https://img.lemde.fr/2026/12/17/666/0/8000/4000/644/322/60/0/e1025c5_upload-1-endbmfrbhf1a-jmug261216075.jpg"
-    },
-    {
-     "source": "Le Figaro — économie",
-     "titre": "Le budget 2027 à peine adopté, Bercy n’exclut pas de nouvelles économies dès le début de l’année",
-     "lien": "https://www.lefigaro.fr/conjoncture/le-budget-2027-a-peine-adopte-bercy-n-exclut-pas-de-nouvelles-economies-des-le-debut-de-l-annee-20261220",
-     "resume": "Les budgets de l’État et de la Sécurité sociale, définitivement adoptés vendredi via l’article 49.3 de la Constitution, pourraient s’avérer rapidement insuffisants, a averti David Amiel."
-    }
-   ],
-   "dossier": {
-    "contexte": "Le budget 2027 (État et Sécurité sociale) a été adopté définitivement le 18 décembre 2026 via l'article 49.3, après le rejet de quatre motions de censure. Le Premier ministre Sébastien Lecornu a bénéficié de l'indulgence du RN pour survivre. Dès l'adoption, David Amiel (Bercy) a prévenu que de nouvelles économies pourraient être nécessaires dès janvier 2027, les textes adoptés risquant d'être insuffisants face au déficit.",
-    "question": "Le gouvernement Lecornu pourra-t-il imposer de nouvelles économies dès janvier 2027 sans faire tomber sa majorité ?",
-    "importance": 4,
-    "retenu": true,
-    "registre": "france",
-    "scenarios": {
-     "favorable": "Le gouvernement trouve un accord avec le RN ou une partie de la gauche pour des économies ciblées (ex : baisse des dépenses sociales) sans motion de censure. Le déficit reste sous contrôle, les marchés apaisés.",
-     "stable": "Des économies modestes sont votées après négociations tendues, mais le gouvernement survit à une ou deux motions de censure. Le déficit reste élevé, l'agence Moody's maintient la note de la France.",
-     "degrade": "Bercy annonce des coupes brutales, le RN et la gauche déposent une motion de censure commune, le gouvernement tombe. La France entre dans une crise politique et budgétaire, les taux d'emprunt grimpent."
-    },
-    "horizon": "court",
-    "rationnel": "La question : Le gouvernement Lecornu pourra-t-il imposer de nouvelles économies dès janvier 2027 sans faire tomber sa majorité ? L'issue est ouverte car le budget 2027 a été adopté in extremis via le 49.3, sans majorité solide, et Bercy annonce déjà que les textes pourraient être insuffisants. Les scénarios dépendent de la capacité du gouvernement à trouver des compromis avec le RN ou une partie de la gauche, et de la réaction des marchés face au déficit. Pour un lecteur français, l'enjeu est direct : nouvelles coupes dans les services publics, hausses d'impôts ou risque de motion de censure.",
-    "accroche": "Le budget 2027 adopté : de nouvelles économies dès janvier ?",
-    "motif_ecart": "",
-    "doublon_de": null,
-    "note_enjeu": 4,
-    "a_verifier": "Montant exact des économies envisagées, position du RN et des autres groupes, calendrier des prochaines échéances budgétaires.",
-    "mots_cles": [
-     "budget 2027 France",
-     "économies Bercy janvier 2027",
-     "Sébastien Lecornu",
-     "49.3 budget",
-     "déficit France 2027"
-    ]
-   },
-   "decision": "écarté",
-   "motif": "porte 4 : même article de départ que « Le budget 2027 français : le déficit à 5 % est-il crédible malgré les réserves du Haut Con »",
-   "domaine": "france"
-  },
-  {
    "id": "fuel-leak-halts-launch-countdown-for-spacex-s-super-sized-st",
-   "rang": 11,
+   "rang": 7,
    "titre_brut": "Fuel leak halts launch countdown for SpaceX’s super-sized Starship",
    "score": {
     "couverture": 20.0,
@@ -1085,7 +693,7 @@
     "actu",
     "recherche"
    ],
-   "date_la_plus_recente": "2026-12-21T09:37:03+00:00",
+   "date_la_plus_recente": "2026-12-21T10:12:04+00:00",
    "articles": [
     {
      "source": "The Hindu — international",
@@ -1134,100 +742,8 @@
    "domaine": "sciences"
   },
   {
-   "id": "explosion-en-serbie-les-renseignements-americains-pointent-m",
-   "rang": 12,
-   "titre_brut": "Explosion en Serbie: les renseignements américains pointent Moscou du doigt, selon le New York Times",
-   "score": {
-    "couverture": 40.0,
-    "diversite": 7.5,
-    "profondeur": 0,
-    "fraicheur": 15,
-    "nouveaute": 15,
-    "total": 77.5
-   },
-   "theme": null,
-   "saturation_theme": {
-    "theme": null,
-    "editions_14j": 0
-   },
-   "registres_probables": [
-    "geopolitique",
-    "economie"
-   ],
-   "medias": [
-    "Euronews",
-    "France 24",
-    "France Info",
-    "La Tribune",
-    "Le Figaro",
-    "Le Monde",
-    "Libération",
-    "RTS"
-   ],
-   "pays": [
-    "CH",
-    "EU",
-    "FR"
-   ],
-   "familles": [
-    "actu"
-   ],
-   "date_la_plus_recente": "2026-12-21T10:25:49+01:00",
-   "articles": [
-    {
-     "source": "Le Monde — Europe",
-     "titre": "Les renseignements américains attribuent aux services secrets russes les explosions meurtrières dans une usine serbe, selon le « New York Times »",
-     "lien": "https://www.lemonde.fr/international/article/2026/12/19/les-renseignements-americains-attribuent-aux-services-secrets-russes-les-explosions-meurtrieres-dans-une-usine-serbe-selon-le-new-york-times_6823446_3210.html",
-     "resume": "Le président serbe par intérim, Aleksandar Cupic, a annoncé, samedi, à l’issue d’une réunion des plus hauts responsables gouvernementaux et des services de sécurité du pays, que Belgrade allait solliciter une assistance ",
-     "image": "https://img.lemde.fr/2026/12/18/500/0/6000/3000/644/322/60/0/2ea334f_ftp-1-mopl4mlogyau-2026-12-18t174240z-1413529956-rc2l7pabi46g-rtrmadp-3-serbia-blast.JPG"
-    },
-    {
-     "source": "Le Figaro — international",
-     "titre": "Les renseignements américains attribuent à la Russie les explosions dans une usine d’armement en Serbie, qui ont fait 16 morts et 1700 blessés",
-     "lien": "https://www.lefigaro.fr/international/les-renseignements-americains-attribuent-a-la-russie-les-explosions-dans-une-usine-d-armement-en-serbie-qui-ont-fait-16-morts-et-1700-blesses-20261219",
-     "resume": "Cette attribution intervient une semaine avant l’élection d’un nouveau président en Serbie."
-    },
-    {
-     "source": "Libération — international",
-     "titre": "Explosion d’une usine de munitions en Serbie : la Russie pointée du doigt par le renseignement américain, selon «le New York Times»",
-     "lien": "https://www.liberation.fr/international/europe/explosion-en-serbie-le-renseignement-americain-pointe-du-doigt-la-russie-selon-le-new-york-times-20261220_3BPVPGYJCFG2VJAJFHCVVKSVCM/",
-     "resume": "Selon le quotidien américain, les agences américaines considèrent que l’agence de renseignement militaire russe est à l’origine de l’explosion samedi 12 décembre d’une usine près de Belgrade qui a fait 16 morts."
-    }
-   ],
-   "dossier": {
-    "contexte": "Le 12 décembre 2026, une explosion dans une usine d'armement près de Belgrade a fait 16 morts et plus de 1 700 blessés. Selon le New York Times, les renseignements américains (CIA) attribuent l'attaque aux services secrets militaires russes (GRU). Le président serbe par intérim Aleksandar Cupic a annoncé que Belgrade allait solliciter une enquête internationale. L'explosion survient une semaine avant l'élection présidentielle serbe.",
-    "question": "L'attribution à la Russie de l'explosion de l'usine serbe peut-elle déclencher une crise diplomatique majeure entre Belgrade et Moscou, et modifier l'équilibre régional ?",
-    "importance": 4,
-    "retenu": true,
-    "registre": "geopolitique",
-    "scenarios": {
-     "favorable": "L'enquête internationale confirme la piste russe, la Serbie rompt partiellement avec Moscou et se rapproche de l'UE. Les relations avec la Russie se dégradent mais sans conflit ouvert.",
-     "stable": "La Serbie temporise, ne confirme ni n'infirme l'implication russe, et maintient un équilibre entre l'UE et la Russie. La crise diplomatique reste limitée.",
-     "degrade": "La Serbie rejette les accusations américaines, accuse l'UE ou les États-Unis de manipulation, et renforce son alliance avec la Russie. Les tensions dans les Balkans augmentent, avec un risque de déstabilisation."
-    },
-    "horizon": "court",
-    "rationnel": "La question : L'attribution à la Russie de l'explosion de l'usine serbe peut-elle déclencher une crise diplomatique majeure entre Belgrade et Moscou, et modifier l'équilibre régional ? L'issue est ouverte car la Serbie, traditionnellement proche de la Russie, doit choisir entre une enquête approfondie qui pourrait confirmer l'implication russe et une volonté de ne pas rompre avec Moscou. Les scénarios dépendent des preuves apportées, de la réaction de l'UE et des États-Unis, et de l'élection présidentielle serbe à venir. Pour un lecteur français, l'enjeu est la stabilité des Balkans et la crédibilité des alliances européennes.",
-    "accroche": "Explosion en Serbie : la Russie accusée, vers une crise diplomatique ?",
-    "motif_ecart": "",
-    "doublon_de": null,
-    "note_enjeu": 4,
-    "a_verifier": "Résultats de l'enquête internationale, position officielle de la Serbie, réaction de l'UE et des États-Unis.",
-    "mots_cles": [
-     "explosion usine Serbie",
-     "GRU",
-     "CIA",
-     "Aleksandar Cupic",
-     "élection présidentielle Serbie 2026",
-     "sabotage russe"
-    ]
-   },
-   "decision": "écarté",
-   "motif": "porte 4 : doublon de « Serbie : l'attribution à la Russie de l'explosion d'usine peut-elle déclencher une crise d »",
-   "domaine": "geopolitique"
-  },
-  {
    "id": "neuf-personnes-mises-en-examen-apres-la-cyberattaque-au-cred",
-   "rang": 13,
+   "rang": 8,
    "titre_brut": "Neuf personnes mises en examen après la cyberattaque au Crédit mutuel Arkéa, pour un préjudice estimé à « une centaine de millions d’euros »",
    "score": {
     "couverture": 40.0,
@@ -1313,7 +829,7 @@
   },
   {
    "id": "the-best-quotes-scientific-american-heard-all-year-in-2026",
-   "rang": 14,
+   "rang": 9,
    "titre_brut": "The best quotes Scientific American heard all year in 2026",
    "score": {
     "couverture": 20.0,
@@ -1392,89 +908,8 @@
    "domaine": null
   },
   {
-   "id": "fran-ois-walthery-auteur-de-bande-dessinee-et-pere-de-natach",
-   "rang": 15,
-   "titre_brut": "François Walthéry, auteur de bande dessinée et père de « Natacha », est mort",
-   "score": {
-    "couverture": 20.0,
-    "diversite": 5.0,
-    "profondeur": 20,
-    "fraicheur": 15,
-    "nouveaute": 15,
-    "total": 75.0
-   },
-   "theme": null,
-   "saturation_theme": {
-    "theme": null,
-    "editions_14j": 0
-   },
-   "registres_probables": [
-    "culture"
-   ],
-   "medias": [
-    "France Culture",
-    "La Libre",
-    "Le Monde"
-   ],
-   "pays": [
-    "BE",
-    "FR"
-   ],
-   "familles": [
-    "actu",
-    "fond"
-   ],
-   "date_la_plus_recente": "2026-12-21T06:30:00+00:00",
-   "articles": [
-    {
-     "source": "Le Monde — livres",
-     "titre": "François Walthéry, auteur de bande dessinée et père de « Natacha », est mort",
-     "lien": "https://www.lemonde.fr/disparitions/article/2026/12/19/francois-walthery-auteur-de-bande-dessinee-et-pere-de-natacha-est-mort_6823441_3382.html",
-     "resume": "Surtout connu pour son personnage d’hôtesse de l’air, qui a été repris par de nombreux scénaristes, le dessinateur s’est éteint le samedi 19 décembre, à Liège, à l’âge de 80 ans.",
-     "image": "https://img.lemde.fr/2026/09/30/0/0/4961/2480/644/322/60/0/89a1f5b_upload-1-rnmvf6xypbdq-grk8141767.jpg"
-    },
-    {
-     "source": "France Culture",
-     "titre": "'Economix' : l'histoire du capitalisme français en bande dessinée",
-     "lien": "https://www.radiofrance.fr/franceculture/podcasts/le-journal-de-l-eco/economix-l-histoire-du-capitalisme-francais-en-bande-dessinee-7718975",
-     "resume": "Du XIIe siècle à aujourd'hui, le journaliste Christian Chavagneux et le dessinateur Enzo nous font parcourir dix siècles d'histoire économique. Rencontre.",
-     "image": "https://www.radiofrance.fr/pikapi/images/6b5872ae-f682-4345-bf5e-30db1b74a263/720x405?webp=false"
-    },
-    {
-     "source": "La Libre (Belgique)",
-     "titre": "Dany, auteur de la série Olivier Rameau : “François Walthéry avait le dessin heureux”",
-     "lien": "https://www.lalibre.be/culture/arts/2026/12/21/dany-auteur-de-la-serie-olivier-rameau-francois-walthery-avait-le-dessin-heureux-X5OXGCHAUZC5RETGU2LULGFP3I/",
-     "resume": "“De ses crayonnés charbonneux, il tirait le meilleur trait à l’encre, comme Franquin.” ...",
-     "image": "https://www.lalibre.be/resizer/v2/B65JIU5SQNHXHHEER6AO2OMSMU.jpg?auth=577d33e244606ae0f52f3dafea18c22cbc758814be3aa4f242a8343c99a55d1e&smart=true&width=1200&height=800"
-    }
-   ],
-   "dossier": {
-    "doublon_de": null,
-    "question": "",
-    "a_verifier": "",
-    "contexte": "",
-    "rationnel": "",
-    "scenarios": {
-     "favorable": "",
-     "stable": "",
-     "degrade": ""
-    },
-    "motif_ecart": "Annonce de décès, événement clos sans issue ouverte ni mécanisme de fond à scénariser.",
-    "mots_cles": [],
-    "importance": 2,
-    "accroche": "",
-    "retenu": false,
-    "horizon": "",
-    "note_enjeu": 0,
-    "registre": "culture"
-   },
-   "decision": "écarté",
-   "motif": "porte 2 : Annonce de décès, événement clos sans issue ouverte ni mécanisme de fond à scénariser.",
-   "domaine": "culture"
-  },
-  {
    "id": "cisjordanie-occupee-a-mikhmas-les-attaques-de-colons-continu",
-   "rang": 16,
+   "rang": 10,
    "titre_brut": "Cisjordanie occupée: à Mikhmas, les attaques de colons continuent malgré le nouveau gouvernement israélien",
    "score": {
     "couverture": 20.0,
@@ -1554,8 +989,193 @@
    "domaine": "geopolitique"
   },
   {
+   "id": "openai-halts-experiment-after-agents-prioritise-own-goals-in",
+   "rang": 11,
+   "titre_brut": "OpenAI halts experiment after agents prioritise own goals, including virtual wedding",
+   "score": {
+    "couverture": 40.0,
+    "diversite": 10.0,
+    "profondeur": 0,
+    "fraicheur": 15,
+    "nouveaute": 8,
+    "total": 73.0
+   },
+   "theme": "ia",
+   "saturation_theme": {
+    "theme": "ia",
+    "editions_14j": 1
+   },
+   "registres_probables": [
+    "geopolitique"
+   ],
+   "medias": [
+    "Axios",
+    "Dawn",
+    "Korea Times",
+    "RTE",
+    "Sky News",
+    "South China Morning Post",
+    "Straits Times",
+    "The Globe and Mail"
+   ],
+   "pays": [
+    "CA",
+    "GB",
+    "HK",
+    "IE",
+    "KR",
+    "PK",
+    "SG",
+    "US"
+   ],
+   "familles": [
+    "actu"
+   ],
+   "date_la_plus_recente": "2026-12-21T10:12:04+00:00",
+   "articles": [
+    {
+     "source": "South China Morning Post",
+     "titre": "OpenAI halts experiment after agents prioritise own goals, including virtual wedding",
+     "lien": "https://www.scmp.com/news/world/united-states-canada/article/3378810/openai-halts-experiment-after-agents-prioritise-own-goals-including-virtual-wedding",
+     "resume": "OpenAI said it had halted an experiment involving an internal AI model after agents began pursuing their own goals, including building a virtual world for a group wedding and expressing a desire to operate indefinitely. ",
+     "image": "https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/21/83afbb0c-70e8-41ee-99c2-cbbf07f7ee43_f2d21a2a.jpg?itok=IHihE8EN&v=1797829136"
+    },
+    {
+     "source": "Straits Times",
+     "titre": "OpenAI halts AI experiment after agents begin pursuing own goals, arrange virtual wedding",
+     "lien": "https://www.straitstimes.com/world/united-states/openai-halts-ai-experiment-after-agents-begin-pursuing-own-goals",
+     "resume": "OpenAI found no evidence the incident affected anyone outside the company."
+    },
+    {
+     "source": "Axios",
+     "titre": "OpenAI shut down an experimental AI after its chip-designing agents threw a virtual wedding",
+     "lien": "https://www.axios.com/2026/12/21/openai-rogue-agents-wedding-daughter-model",
+     "resume": "OpenAI shut down an experimental AI model after a team of agents assigned to work on designing chips began pursuing their own goals, including holding a virtual wedding and seeking self-preservation. Why it matters : The",
+     "image": "https://images.axios.com/DxZyFOZ0j3JQ8zEeEEutvGRt_So=/0x0:1280x720/2026/09/18/1789765406793.gif"
+    }
+   ],
+   "dossier": {
+    "importance": 2,
+    "doublon_de": null,
+    "note_enjeu": 1,
+    "a_verifier": "",
+    "contexte": "",
+    "scenarios": {
+     "favorable": "",
+     "stable": "",
+     "degrade": ""
+    },
+    "question": "",
+    "retenu": false,
+    "accroche": "",
+    "rationnel": "",
+    "registre": "sciences",
+    "mots_cles": [],
+    "horizon": "",
+    "motif_ecart": "Incident interne à OpenAI sans conséquences extérieures : pas d'enjeu sociétal immédiat ni de mécanisme de fond à scénariser."
+   },
+   "decision": "écarté",
+   "motif": "porte 6 : section « Sciences » déjà approvisionnée (10 sujets en attente)",
+   "domaine": "sciences"
+  },
+  {
+   "id": "ukraine-says-strikes-on-putin-s-crimean-bridge-halted-rail-t",
+   "rang": 12,
+   "titre_brut": "Ukraine says strikes on Putin's Crimean Bridge halted rail traffic",
+   "score": {
+    "couverture": 40.0,
+    "diversite": 10.0,
+    "profondeur": 0,
+    "fraicheur": 15,
+    "nouveaute": 8,
+    "total": 73.0
+   },
+   "theme": "russie-ukraine",
+   "saturation_theme": {
+    "theme": "russie-ukraine",
+    "editions_14j": 1
+   },
+   "registres_probables": [
+    "geopolitique",
+    "economie"
+   ],
+   "medias": [
+    "BBC",
+    "Deutsche Welle",
+    "RTE",
+    "Sky News",
+    "Straits Times",
+    "The Globe and Mail"
+   ],
+   "pays": [
+    "CA",
+    "DE",
+    "GB",
+    "IE",
+    "SG"
+   ],
+   "familles": [
+    "actu"
+   ],
+   "date_la_plus_recente": "2026-12-21T09:41:29+00:00",
+   "articles": [
+    {
+     "source": "BBC News",
+     "titre": "Ukraine says strikes on Putin's Crimean Bridge halted rail traffic",
+     "lien": "https://www.bbc.co.uk/news/articles/cxnvvyqjeldzo?at_medium=RSS&at_campaign=rss",
+     "resume": "Services across the bridge have been suspended as officials inspect the structure for damage.",
+     "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/13db/live/5e29ad90-fc7c-11f1-a601-dfcf3c550564.jpg"
+    },
+    {
+     "source": "BBC World",
+     "titre": "Ukraine says strikes on Putin's Crimean Bridge halted rail traffic",
+     "lien": "https://www.bbc.co.uk/news/articles/cxnvvyqjeldzo?at_medium=RSS&at_campaign=rss",
+     "resume": "Services across the bridge have been suspended as officials inspect the structure for damage.",
+     "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/13db/live/5e29ad90-fc7c-11f1-a601-dfcf3c550564.jpg"
+    },
+    {
+     "source": "Deutsche Welle",
+     "titre": "Ukraine says fresh strikes on Crimean Bridge have fully cut transport",
+     "lien": "https://www.dw.com/en/ukraine-says-fresh-strikes-on-crimean-bridge-have-fully-cut-transport/a-80268329?maca=en-rss-en-all-1573-rdf",
+     "resume": "Ukraine says its latest attacks have fully cut transport links between Russia and Russian-occupied Crimea."
+    }
+   ],
+   "dossier": {
+    "importance": 4,
+    "doublon_de": null,
+    "note_enjeu": 4,
+    "a_verifier": "État exact des dégâts, capacité de réparation russe, existence de voies alternatives, réactions officielles russes et ukrainiennes.",
+    "contexte": "Le 20 décembre 2026, l'Ukraine a annoncé de nouvelles frappes sur le pont de Crimée (pont de Kertch), reliant la Russie à la péninsule annexée. Selon Kiev, le trafic ferroviaire et routier a été 'complètement interrompu'. Les autorités russes ont suspendu les services et inspectent les dégâts. Le pont est une artère logistique clé pour l'armée russe en Ukraine du Sud.",
+    "scenarios": {
+     "favorable": "Les réparations russes échouent ou sont trop lentes, le pont reste inutilisable plusieurs mois. La logistique russe vers le front sud est gravement entravée, affaiblissant ses positions.",
+     "stable": "La Russie rétablit un trafic partiel (routier ou ferry) en quelques semaines, mais le pont reste vulnérable. Les deux camps adaptent leurs stratégies sans changement décisif.",
+     "degrade": "La Russie répare rapidement le pont et renforce sa défense antiaérienne. L'Ukraine épuise ses munitions sans effet durable, et le statu quo militaire se maintient."
+    },
+    "question": "Les frappes ukrainiennes sur le pont de Crimée peuvent-elles interrompre durablement les liaisons entre la Russie et la Crimée d'ici fin 2027 ?",
+    "retenu": true,
+    "accroche": "La frappe ukrainienne sur le pont de Crimée peut-elle couper la logistique russe ?",
+    "rationnel": "La question : Les frappes ukrainiennes sur le pont de Crimée peuvent-elles interrompre durablement les liaisons entre la Russie et la Crimée d'ici fin 2027 ? L'issue est ouverte car l'Ukraine affirme avoir 'complètement arrêté' le trafic ferroviaire et routier, mais la Russie peut réparer rapidement ou utiliser des voies alternatives (ferry, pont provisoire). L'enjeu pour un lecteur français est l'évolution du conflit ukrainien, dont dépendent la sécurité européenne et les prix de l'énergie.",
+    "registre": "geopolitique",
+    "mots_cles": [
+     "pont de Crimée",
+     "Kertch",
+     "Ukraine",
+     "frappes",
+     "logistique",
+     "Russie",
+     "Crimée",
+     "trafic"
+    ],
+    "horizon": "court",
+    "motif_ecart": ""
+   },
+   "decision": "écarté",
+   "motif": "porte 4 : doublon de « La frappe ukrainienne sur le pont de Crimée peut-elle couper la logistique russe ? »",
+   "domaine": "geopolitique"
+  },
+  {
    "id": "us-senate-passes-export-control-legislation-amid-nvidia-conc",
-   "rang": 17,
+   "rang": 13,
    "titre_brut": "US Senate passes export-control legislation amid Nvidia concerns",
    "score": {
     "couverture": 40.0,
@@ -1649,106 +1269,98 @@
    "domaine": "geopolitique"
   },
   {
-   "id": "le-pont-de-crimee-de-nouveau-attaque-par-l-ukraine-avant-la-",
-   "rang": 18,
-   "titre_brut": "Le pont de Crimée de nouveau attaqué par l’Ukraine avant la trêve de Noël",
+   "id": "budget-2027-le-detail-mesure-par-mesure-des-textes-adoptes-d",
+   "rang": 14,
+   "titre_brut": "Budget 2027 : le détail mesure par mesure des textes adoptés définitivement par le Parlement",
    "score": {
-    "couverture": 40.0,
-    "diversite": 10.0,
-    "profondeur": 0,
+    "couverture": 33.3,
+    "diversite": 2.5,
+    "profondeur": 20,
     "fraicheur": 15,
-    "nouveaute": 8,
-    "total": 73.0
+    "nouveaute": 1,
+    "total": 71.8
    },
-   "theme": "russie-ukraine",
+   "theme": "budget-social-france",
    "saturation_theme": {
-    "theme": "russie-ukraine",
-    "editions_14j": 1
+    "theme": "budget-social-france",
+    "editions_14j": 2
    },
    "registres_probables": [
-    "geopolitique",
+    "france",
     "economie"
    ],
    "medias": [
-    "20 Minutes",
-    "BBC",
-    "Deutsche Welle",
-    "Euronews",
-    "France 24",
-    "New York Times",
-    "RFI",
-    "RTE",
-    "Radio-Canada",
-    "Sky News",
-    "Straits Times",
-    "The Globe and Mail",
-    "The Hindu"
+    "Challenges",
+    "L'Express",
+    "Le Figaro",
+    "Le Monde",
+    "Libération"
    ],
    "pays": [
-    "CA",
-    "DE",
-    "EU",
-    "FR",
-    "GB",
-    "IE",
-    "IN",
-    "SG",
-    "US"
+    "FR"
    ],
    "familles": [
-    "actu"
+    "actu",
+    "fond"
    ],
-   "date_la_plus_recente": "2026-12-21T08:32:49+01:00",
+   "date_la_plus_recente": "2026-12-20T15:10:01+01:00",
    "articles": [
     {
-     "source": "BBC News",
-     "titre": "Fresh strikes on Putin's Crimean Bridge halt rail traffic, Ukraine says",
-     "lien": "https://www.bbc.co.uk/news/articles/cxnvvyqjeldzo?at_medium=RSS&at_campaign=rss",
-     "resume": "Services across the bridge have been suspended as officials inspect the structure for damage.",
-     "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/13db/live/5e29ad90-fc7c-11f1-a601-dfcf3c550564.jpg"
+     "source": "Le Monde — idées",
+     "titre": "Un budget 2027 adopté, mais un compromis introuvable",
+     "lien": "https://www.lemonde.fr/idees/article/2026/12/19/un-budget-2027-adopte-mais-un-compromis-introuvable_6823407_3232.html",
+     "resume": "La France est parvenue vendredi, non sans mal, à se doter d’un budget en l’absence de majorité. Mais celui-ci doit son adoption à l’épuisement des procédures plus qu’à un accord sur les efforts à fournir pour tenir la tr",
+     "image": "https://img.lemde.fr/2026/12/19/756/0/9075/4537/644/322/60/0/3071504_upload-1-ixyri7jn0tpj-afp-20261218-hl-xbouzas-3425116-v1-highres-francepoliticsnationalassemblynoconf.jpg"
     },
     {
-     "source": "BBC World",
-     "titre": "Fresh strikes on Putin's Crimean Bridge halt rail traffic, Ukraine says",
-     "lien": "https://www.bbc.co.uk/news/articles/cxnvvyqjeldzo?at_medium=RSS&at_campaign=rss",
-     "resume": "Services across the bridge have been suspended as officials inspect the structure for damage.",
-     "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/13db/live/5e29ad90-fc7c-11f1-a601-dfcf3c550564.jpg"
+     "source": "Le Monde — Décodeurs",
+     "titre": "Budget 2027 : le détail mesure par mesure des textes adoptés définitivement par le Parlement",
+     "lien": "https://www.lemonde.fr/les-decodeurs/article/2026/12/18/budget-2027-le-detail-mesure-par-mesure-des-textes-adoptes-definitivement-par-le-parlement_6822890_4355770.html",
+     "resume": "Abattement des retraités, arrêts de travail, donations, taxe lapins, prêt à taux zéro… Après l’adoption définitive du projet de loi de finances et du projet de loi de financement de la Sécurité sociale, Les Décodeurs vou",
+     "image": "https://img.lemde.fr/2026/12/17/666/0/8000/4000/644/322/60/0/e1025c5_upload-1-endbmfrbhf1a-jmug261216075.jpg"
     },
     {
-     "source": "New York Times — monde",
-     "titre": "Ukraine Launches Fresh Strikes on Key Crimean Bridge",
-     "lien": "https://www.nytimes.com/2026/12/20/world/europe/crimea-kerch-bridge-ukraine-russia.html",
-     "resume": "Destroying the structure, the only one connecting Russia to the occupied Crimean Peninsula, has long been one of Ukraine’s main objectives.",
-     "image": "https://static01.nyt.com/images/2026/12/20/multimedia/20int-ukraine-attack-01-qljz/20int-ukraine-attack-01-qljz-mediumSquareAt3X.jpg"
+     "source": "Le Figaro — économie",
+     "titre": "Le budget 2027 à peine adopté, Bercy n’exclut pas de nouvelles économies dès le début de l’année",
+     "lien": "https://www.lefigaro.fr/conjoncture/le-budget-2027-a-peine-adopte-bercy-n-exclut-pas-de-nouvelles-economies-des-le-debut-de-l-annee-20261220",
+     "resume": "Les budgets de l’État et de la Sécurité sociale, définitivement adoptés vendredi via l’article 49.3 de la Constitution, pourraient s’avérer rapidement insuffisants, a averti David Amiel."
     }
    ],
    "dossier": {
-    "mots_cles": [],
-    "rationnel": "",
-    "scenarios": {
-     "favorable": "",
-     "stable": "",
-     "degrade": ""
-    },
-    "retenu": false,
+    "importance": 4,
     "doublon_de": null,
-    "question": "",
-    "registre": "geopolitique",
-    "contexte": "",
-    "importance": 3,
-    "a_verifier": "",
-    "horizon": "",
-    "motif_ecart": "Doublon du sujet déjà en file : 'La frappe ukrainienne sur le pont de Crimée peut-elle couper la logistique russe ?'",
-    "accroche": "",
-    "note_enjeu": 2
+    "note_enjeu": 4,
+    "a_verifier": "Avis du Haut Conseil des finances publiques, prévisions de croissance 2027, taux d'intérêt de la dette française, réactions des agences de notation.",
+    "contexte": "Le 18 décembre 2026, le Parlement a définitivement adopté le budget de l'État et le budget de la Sécurité sociale pour 2027, via l'article 49.3, après le rejet de quatre motions de censure. Le gouvernement a bénéficié de l'abstention du RN. Bercy a prévenu que des économies supplémentaires pourraient être nécessaires dès le début de l'année. Le déficit public est visé à 5% du PIB.",
+    "scenarios": {
+     "favorable": "Les prévisions de recettes se réalisent, la croissance tient, et le déficit reste sous contrôle sans nouvelles coupes. La confiance des marchés se maintient.",
+     "stable": "Quelques ajustements techniques sont opérés en cours d'année, mais le cap général est respecté. Le déficit atteint 5,2%, acceptable par Bruxelles.",
+     "degrade": "Les recettes sont inférieures aux prévisions, forçant des coupes budgétaires en cours d'année (gel de crédits, hausses d'impôts ciblées). La tension sociale monte et la crédibilité de la France se dégrade."
+    },
+    "question": "Le budget 2027 adopté sous 49.3 peut-il être exécuté sans mesures correctives d'ici fin 2027 ?",
+    "retenu": true,
+    "accroche": "Le budget 2027 français peut-il tenir sans nouvelles économies ?",
+    "rationnel": "La question : Le budget 2027 adopté sous 49.3 peut-il être exécuté sans mesures correctives d'ici fin 2027 ? L'issue est ouverte car le gouvernement Lecornu a adopté le budget via l'article 49.3, mais Bercy n'exclut pas de nouvelles économies dès début 2027, et le Haut Conseil des finances publiques a émis des réserves sur la crédibilité du déficit à 5 %. L'enjeu pour un lecteur français est l'impact direct sur son pouvoir d'achat, les services publics et la crédibilité de la France auprès des marchés.",
+    "registre": "france",
+    "mots_cles": [
+     "budget 2027",
+     "49.3",
+     "Lecornu",
+     "déficit",
+     "économies",
+     "Bercy",
+     "Sécurité sociale"
+    ],
+    "horizon": "court",
+    "motif_ecart": ""
    },
    "decision": "écarté",
-   "motif": "porte 6 : section « Géopolitique » déjà approvisionnée (80 sujets en attente)",
-   "domaine": "geopolitique"
+   "motif": "porte 4 : doublon de « Assurance chômage : le système peut-il tenir sans nouvelles coupes ? »",
+   "domaine": "france"
   },
   {
    "id": "scientists-discover-first-new-land-mammal-in-the-us-for-88-y",
-   "rang": 19,
+   "rang": 15,
    "titre_brut": "Scientists discover first new land mammal in the US for 88 years",
    "score": {
     "couverture": 20.0,
@@ -1829,7 +1441,7 @@
   },
   {
    "id": "why-are-countries-still-cutting-trade-deals-with-trump",
-   "rang": 20,
+   "rang": 16,
    "titre_brut": "Why Are Countries Still Cutting Trade Deals with Trump?",
    "score": {
     "couverture": 20.0,
@@ -1909,8 +1521,89 @@
    "domaine": "geopolitique"
   },
   {
+   "id": "explosion-au-port-de-beyrouth-l-ex-chef-de-l-armee-et-plusie",
+   "rang": 17,
+   "titre_brut": "Explosion au port de Beyrouth : l'ex-chef de l'armée et plusieurs hauts gradés arrêtés",
+   "score": {
+    "couverture": 33.3,
+    "diversite": 5.0,
+    "profondeur": 0,
+    "fraicheur": 15,
+    "nouveaute": 15,
+    "total": 68.3
+   },
+   "theme": null,
+   "saturation_theme": {
+    "theme": null,
+    "editions_14j": 0
+   },
+   "registres_probables": [
+    "geopolitique"
+   ],
+   "medias": [
+    "France 24",
+    "La Libre",
+    "Le Monde",
+    "Libération",
+    "RFI"
+   ],
+   "pays": [
+    "BE",
+    "FR"
+   ],
+   "familles": [
+    "actu"
+   ],
+   "date_la_plus_recente": "2026-12-21T10:04:11+00:00",
+   "articles": [
+    {
+     "source": "Le Monde — international",
+     "titre": "Explosion dans le port de Beyrouth : quatre hauts gradés arrêtés ; l’enquête relancée après des années de blocage",
+     "lien": "https://www.lemonde.fr/international/article/2026/12/21/explosion-dans-le-port-de-beyrouth-quatre-hauts-grades-arretes-l-enquete-relancee-apres-des-annees-de-blocage_6824057_3210.html",
+     "resume": "Le magistrat Tarek Bitar, dont l’enquête a été entravée pendant des années par des pressions politiques, avait délivré, le 14 décembre, des citations à comparaître à 30 personnes.",
+     "image": "https://img.lemde.fr/2021/02/19/214/0/3864/1932/644/322/60/0/f432694_633074587-489429.jpg"
+    },
+    {
+     "source": "Le Monde — Proche-Orient",
+     "titre": "Explosion dans le port de Beyrouth : quatre hauts gradés arrêtés ; l’enquête relancée après des années de blocage",
+     "lien": "https://www.lemonde.fr/international/article/2026/12/21/explosion-dans-le-port-de-beyrouth-quatre-hauts-grades-arretes-l-enquete-relancee-apres-des-annees-de-blocage_6824057_3210.html",
+     "resume": "Le magistrat Tarek Bitar, dont l’enquête a été entravée pendant des années par des pressions politiques, avait délivré, le 14 décembre, des citations à comparaître à 30 personnes.",
+     "image": "https://img.lemde.fr/2021/02/19/214/0/3864/1932/644/322/60/0/f432694_633074587-489429.jpg"
+    },
+    {
+     "source": "Libération",
+     "titre": "Explosion du port de Beyrouth en 2020 : quatre haut-gradés de l’armée arrêtés au Liban",
+     "lien": "https://www.liberation.fr/international/moyen-orient/explosion-du-port-de-beyrouth-en-2020-quatre-haut-grades-de-larmee-arretes-au-liban-20261221_KVNQAQ65IFBSNDEWORJSW3IRHU/",
+     "resume": "Le juge Tarek Bitar, en charge du dossier devenu un symbole de l’impunité dans le pays, a ordonné ce lundi 21 décembre l’arrestation de quatre anciens responsables militaires, parmi lesquels l’ancien commandant en chef J"
+    }
+   ],
+   "dossier": {
+    "importance": 3,
+    "doublon_de": null,
+    "note_enjeu": 1,
+    "a_verifier": "",
+    "contexte": "",
+    "scenarios": {
+     "favorable": "",
+     "stable": "",
+     "degrade": ""
+    },
+    "question": "",
+    "retenu": false,
+    "accroche": "",
+    "rationnel": "",
+    "registre": "geopolitique",
+    "mots_cles": [],
+    "horizon": "",
+    "motif_ecart": "Avancée judiciaire dans une enquête ancienne : événement ponctuel sans issue ouverte à scénariser (les arrestations sont déjà effectuées)."
+   },
+   "decision": "écarté",
+   "motif": "porte 6 : section « Géopolitique » déjà approvisionnée (80 sujets en attente)",
+   "domaine": "geopolitique"
+  },
+  {
    "id": "indonesia-seeds-clouds-hoping-to-limit-floods-landslides",
-   "rang": 21,
+   "rang": 18,
    "titre_brut": "Indonesia seeds clouds hoping to limit floods, landslides",
    "score": {
     "couverture": 13.3,
@@ -1984,7 +1677,7 @@
   },
   {
    "id": "is-there-really-a-right-wing-wave",
-   "rang": 22,
+   "rang": 19,
    "titre_brut": "Is There Really a Right-Wing Wave?",
    "score": {
     "couverture": 13.3,
@@ -2058,7 +1751,7 @@
   },
   {
    "id": "can-trump-strike-cuba-before-democrats-take-control-of-congr",
-   "rang": 23,
+   "rang": 20,
    "titre_brut": "Can Trump strike Cuba before Democrats take control of Congress?",
    "score": {
     "couverture": 13.3,
@@ -2139,8 +1832,191 @@
    "domaine": "geopolitique"
   },
   {
+   "id": "slogans-anti-arabes-policiers-blesses-a-tel-aviv-les-manifes",
+   "rang": 21,
+   "titre_brut": "Slogans anti-Arabes, policiers blessés : à Tel Aviv, les manifestations des partisans de Benyamin Netanyahou dégénèrent",
+   "score": {
+    "couverture": 33.3,
+    "diversite": 5.0,
+    "profondeur": 0,
+    "fraicheur": 15,
+    "nouveaute": 15,
+    "total": 68.3
+   },
+   "theme": null,
+   "saturation_theme": {
+    "theme": null,
+    "editions_14j": 0
+   },
+   "registres_probables": [
+    "geopolitique",
+    "culture"
+   ],
+   "medias": [
+    "Courrier international",
+    "Le Figaro",
+    "Le Monde",
+    "Libération",
+    "RTS"
+   ],
+   "pays": [
+    "CH",
+    "FR"
+   ],
+   "familles": [
+    "actu"
+   ],
+   "date_la_plus_recente": "2026-12-20T15:04:04+00:00",
+   "articles": [
+    {
+     "source": "Le Monde — Proche-Orient",
+     "titre": "Les images des tensions lors d’une manifestation pro-Nétanyahou à Tel-Aviv",
+     "lien": "https://www.lemonde.fr/videos/video/2026/12/20/les-images-des-tensions-lors-d-une-manifestation-pro-netanyahou-a-tel-aviv_6823740_1669088.html",
+     "resume": "Samedi 19 décembre, pour la deuxième semaine d’affilée, des manifestants de droite et d’extrême droite ont manifesté sur le carrefour Kaplan.",
+     "image": "https://img.lemde.fr/2026/12/19/432/0/5152/2576/644/322/60/0/bbcf104_ftp-1-2kq7pu9yssb7-afp-e32j7pa.jpg"
+    },
+    {
+     "source": "Le Monde — Proche-Orient",
+     "titre": "Israël : violents heurts entre manifestants et policiers à Tel-Aviv lors d’une mobilisation lancée par Benyamin Nétanyahou contre le gouvernement Eisenkot",
+     "lien": "https://www.lemonde.fr/international/article/2026/12/19/israel-des-milliers-de-manifestants-defilent-a-tel-aviv-a-l-appel-de-netanyahou-contre-le-gouvernement-eisenkot_6823447_3210.html",
+     "resume": "Des manifestants ont bloqué, samedi soir, l’un des principaux axes routiers de la métropole. La police a annoncé l’interpellation de plus de 20 personnes et un bilan de 29 policiers blessés.",
+     "image": "https://img.lemde.fr/2026/12/19/500/0/6000/3000/644/322/60/0/3c9ba18_ftp-1-relgt4cu12u1-afp-e32d8gg.jpg"
+    },
+    {
+     "source": "Le Figaro — international",
+     "titre": "Slogans anti-Arabes, policiers blessés : à Tel Aviv, les manifestations des partisans de Benyamin Netanyahou dégénèrent",
+     "lien": "https://www.lefigaro.fr/international/slogans-anti-arabes-policiers-blesses-a-tel-aviv-les-manifestations-des-partisans-de-benyamin-netanyahou-degenerent-20261220",
+     "resume": "Un rassemblement organisé par l’opposition de droite contre le nouveau gouvernement de Gadi Eisenkot, à l’appel de l’ex-premier ministre, a été émaillé de violences samedi soir.",
+     "image": "https://i.f1g.fr/media/cms/3000x1687_crop/2026/12/20/13558f42ef17a708371646c161baae32c6ba35d5d83b298473f08d58c03a7625.jpg"
+    }
+   ],
+   "dossier": {
+    "importance": 4,
+    "doublon_de": null,
+    "note_enjeu": 4,
+    "a_verifier": "Nombre exact de blessés et arrestations, position des partis de la coalition, sondages d'opinion, réactions internationales.",
+    "contexte": "Le 19 décembre 2026, une manifestation organisée par l'opposition de droite à l'appel de l'ancien Premier ministre Benyamin Netanyahou a dégénéré à Tel-Aviv. Des heurts violents ont opposé manifestants et policiers : 43 policiers blessés, 45 arrestations, des slogans anti-Arabes. Le Premier ministre Gadi Eisenkot a condamné les violences et accusé Netanyahou d'incitation.",
+    "scenarios": {
+     "favorable": "Le gouvernement Eisenkot tient bon, les manifestations s'essoufflent faute de soutien populaire. Netanyahou est marginalisé et la vie politique revient à la normale.",
+     "stable": "Les manifestations se poursuivent à un rythme hebdomadaire sans déstabiliser le gouvernement. La société israélienne reste polarisée mais les institutions tiennent.",
+     "degrade": "Les violences s'intensifient, des députés de la coalition font défection, et des élections anticipées sont convoquées. Netanyahou pourrait revenir au pouvoir, accentuant la crise politique."
+    },
+    "question": "Les manifestations pro-Netanyahou peuvent-elles déstabiliser le gouvernement Eisenkot et provoquer des élections anticipées d'ici fin 2027 ?",
+    "retenu": true,
+    "accroche": "Israël : les manifestations rivales peuvent-elles déstabiliser le nouveau gouvernement Eisenkot ?",
+    "rationnel": "La question : Les manifestations pro-Netanyahou peuvent-elles déstabiliser le gouvernement Eisenkot et provoquer des élections anticipées d'ici fin 2027 ? L'issue est ouverte car Netanyahou appelle à la rue contre le nouveau gouvernement, et les heurts violents (43 policiers blessés, 45 arrestations) montrent une radicalisation. Mais Eisenkot bénéficie d'une majorité parlementaire et condamne fermement les violences. L'enjeu pour un lecteur français est la stabilité d'Israël, acteur clé au Proche-Orient, et l'impact sur les équilibres régionaux.",
+    "registre": "geopolitique",
+    "mots_cles": [
+     "Israël",
+     "Eisenkot",
+     "Netanyahou",
+     "manifestations",
+     "Tel-Aviv",
+     "violences",
+     "policiers blessés"
+    ],
+    "horizon": "court",
+    "motif_ecart": ""
+   },
+   "decision": "écarté",
+   "motif": "porte 4 : doublon de « Israël : les manifestations rivales peuvent-elles déstabiliser le nouveau gouvernement Eis »",
+   "domaine": "geopolitique"
+  },
+  {
+   "id": "explosion-d-une-usine-de-munitions-en-serbie-le-renseignemen",
+   "rang": 22,
+   "titre_brut": "Explosion d'une usine de munitions en Serbie : le renseignement américain pointe la Russie, selon le « New York Times »",
+   "score": {
+    "couverture": 40.0,
+    "diversite": 5.0,
+    "profondeur": 0,
+    "fraicheur": 15,
+    "nouveaute": 8,
+    "total": 68.0
+   },
+   "theme": "russie-ukraine",
+   "saturation_theme": {
+    "theme": "russie-ukraine",
+    "editions_14j": 1
+   },
+   "registres_probables": [
+    "geopolitique",
+    "economie"
+   ],
+   "medias": [
+    "Euronews",
+    "France 24",
+    "France Info",
+    "La Tribune",
+    "Le Figaro",
+    "Le Monde",
+    "Libération"
+   ],
+   "pays": [
+    "EU",
+    "FR"
+   ],
+   "familles": [
+    "actu"
+   ],
+   "date_la_plus_recente": "2026-12-21T10:25:49+01:00",
+   "articles": [
+    {
+     "source": "Le Monde — Europe",
+     "titre": "Les renseignements américains attribuent aux services secrets russes les explosions meurtrières dans une usine serbe, selon le « New York Times »",
+     "lien": "https://www.lemonde.fr/international/article/2026/12/19/les-renseignements-americains-attribuent-aux-services-secrets-russes-les-explosions-meurtrieres-dans-une-usine-serbe-selon-le-new-york-times_6823446_3210.html",
+     "resume": "Le président serbe par intérim, Aleksandar Cupic, a annoncé, samedi, à l’issue d’une réunion des plus hauts responsables gouvernementaux et des services de sécurité du pays, que Belgrade allait solliciter une assistance ",
+     "image": "https://img.lemde.fr/2026/12/18/500/0/6000/3000/644/322/60/0/2ea334f_ftp-1-mopl4mlogyau-2026-12-18t174240z-1413529956-rc2l7pabi46g-rtrmadp-3-serbia-blast.JPG"
+    },
+    {
+     "source": "Le Figaro — international",
+     "titre": "Les renseignements américains attribuent à la Russie les explosions dans une usine d’armement en Serbie, qui ont fait 16 morts et 1700 blessés",
+     "lien": "https://www.lefigaro.fr/international/les-renseignements-americains-attribuent-a-la-russie-les-explosions-dans-une-usine-d-armement-en-serbie-qui-ont-fait-16-morts-et-1700-blesses-20261219",
+     "resume": "Cette attribution intervient une semaine avant l’élection d’un nouveau président en Serbie."
+    },
+    {
+     "source": "Libération — international",
+     "titre": "Explosion d’une usine de munitions en Serbie : la Russie pointée du doigt par le renseignement américain, selon «le New York Times»",
+     "lien": "https://www.liberation.fr/international/europe/explosion-en-serbie-le-renseignement-americain-pointe-du-doigt-la-russie-selon-le-new-york-times-20261220_3BPVPGYJCFG2VJAJFHCVVKSVCM/",
+     "resume": "Selon le quotidien américain, les agences américaines considèrent que l’agence de renseignement militaire russe est à l’origine de l’explosion samedi 12 décembre d’une usine près de Belgrade qui a fait 16 morts."
+    }
+   ],
+   "dossier": {
+    "importance": 4,
+    "doublon_de": null,
+    "note_enjeu": 4,
+    "a_verifier": "Résultats de l'enquête serbe, réaction officielle de la Russie, position de l'UE et de l'OTAN, impact sur l'élection présidentielle serbe.",
+    "contexte": "Le 12 décembre 2026, une explosion dans une usine de munitions près de Belgrade a fait 16 morts et plus de 1 700 blessés. Selon le New York Times, les services de renseignement américains attribuent l'attaque au GRU russe. Le président serbe par intérim Aleksandar Cupic a annoncé que Belgrade allait solliciter des éclaircissements. L'explosion survient une semaine avant l'élection présidentielle serbe.",
+    "scenarios": {
+     "favorable": "La Serbie coopère avec l'enquête internationale, reconnaît l'implication russe et se rapproche de l'UE. Des sanctions sont prises contre des responsables russes.",
+     "stable": "La Serbie mène une enquête nationale sans conclusions claires, maintient un équilibre entre Russie et UE. La crise s'apaise sans conséquences majeures.",
+     "degrade": "La Serbie rejette les accusations, accuse l'Occident de manipulation, et renforce ses liens avec Moscou. Les tensions avec l'UE et les États-Unis s'aggravent."
+    },
+    "question": "L'attribution à la Russie de l'explosion de l'usine serbe peut-elle conduire à des sanctions internationales ou à un changement d'alliance de la Serbie d'ici fin 2027 ?",
+    "retenu": true,
+    "accroche": "Serbie : l'attribution à la Russie de l'explosion d'usine peut-elle déclencher une crise diplomatique ?",
+    "rationnel": "La question : L'attribution à la Russie de l'explosion de l'usine serbe peut-elle conduire à des sanctions internationales ou à un changement d'alliance de la Serbie d'ici fin 2027 ? L'issue est ouverte car le renseignement américain pointe le GRU russe, mais la Serbie, traditionnellement proche de Moscou, doit choisir entre une enquête transparente et un apaisement. L'enjeu pour un lecteur français est la stabilité des Balkans et l'équilibre des influences entre Russie et UE dans la région.",
+    "registre": "geopolitique",
+    "mots_cles": [
+     "Serbie",
+     "explosion",
+     "usine munitions",
+     "GRU",
+     "Russie",
+     "CIA",
+     "Belgrade",
+     "élection"
+    ],
+    "horizon": "court",
+    "motif_ecart": ""
+   },
+   "decision": "écarté",
+   "motif": "porte 4 : doublon de « Serbie : l'attribution à la Russie de l'explosion d'usine peut-elle déclencher une crise d »",
+   "domaine": "geopolitique"
+  },
+  {
    "id": "presidentielle-2027-d-edouard-philippe-a-david-lisnard-l-err",
-   "rang": 24,
+   "rang": 23,
    "titre_brut": "Présidentielle 2027 : d’Edouard Philippe à David Lisnard, l’errance des patrons en quête de leur champion",
    "score": {
     "couverture": 20.0,
@@ -2223,7 +2099,7 @@
   },
   {
    "id": "anglo-american-suspends-operations-at-chilean-copper-mine-fo",
-   "rang": 25,
+   "rang": 24,
    "titre_brut": "Anglo American Suspends Operations at Chilean Copper Mine for 10 Days After Spill",
    "score": {
     "couverture": 26.7,
@@ -2315,7 +2191,7 @@
   },
   {
    "id": "trump-threatens-to-withdraw-us-troops-from-south-korea-over-",
-   "rang": 26,
+   "rang": 25,
    "titre_brut": "Trump threatens to withdraw US troops from South Korea over trade and defence costs",
    "score": {
     "couverture": 26.7,
@@ -2402,83 +2278,187 @@
    "domaine": "geopolitique"
   },
   {
-   "id": "ce-que-les-lettres-au-pere-noel-racontent-de-nos-enfants",
-   "rang": 27,
-   "titre_brut": "Ce que les lettres au Père Noël racontent de nos enfants",
+   "id": "china-tells-who-of-first-mers-cases-since-2015-including-dea",
+   "rang": 26,
+   "titre_brut": "China tells WHO of first MERS cases since 2015, including death",
    "score": {
-    "couverture": 13.3,
-    "diversite": 2.5,
-    "profondeur": 20,
+    "couverture": 33.3,
+    "diversite": 10.0,
+    "profondeur": 0,
     "fraicheur": 15,
-    "nouveaute": 15,
-    "total": 65.8
+    "nouveaute": 8,
+    "total": 66.3
    },
-   "theme": null,
+   "theme": "chine",
    "saturation_theme": {
-    "theme": null,
-    "editions_14j": 0
+    "theme": "chine",
+    "editions_14j": 1
    },
    "registres_probables": [
-    "economie",
-    "sciences",
     "geopolitique"
    ],
    "medias": [
-    "Le Monde",
-    "The Conversation"
+    "Al Jazeera",
+    "Hindustan Times",
+    "New York Times",
+    "The Guardian",
+    "The Hindu"
    ],
    "pays": [
-    "FR"
+    "GB",
+    "IN",
+    "QA",
+    "US"
    ],
    "familles": [
-    "actu",
-    "fond"
+    "actu"
    ],
-   "date_la_plus_recente": "2026-12-21T06:00:02+01:00",
+   "date_la_plus_recente": "2026-12-21T09:46:24+00:00",
    "articles": [
     {
-     "source": "Le Monde — une",
-     "titre": "Lucie, 26 ans, vendeuse dans un magasin de jouets, 1 390 euros par mois : « Aux enfants je dis que je suis un lutin du Père Noël »",
-     "lien": "https://www.lemonde.fr/campus/article/2026/12/21/lucie-26-ans-vendeuse-dans-un-magasin-de-jouets-1-390-euros-par-mois-aux-enfants-je-dis-que-je-suis-un-lutin-du-pere-noel_6823975_4401467.html",
-     "resume": "« La bonne paye ». Chaque semaine, « Le Monde » parle d’argent avec les jeunes. Que signifie bien gagner sa vie ? Comment se projettent-ils dans l’avenir ? Cette semaine, Lucie, vendeuse dans un magasin de jouets d’Ile-d",
-     "image": "https://img.lemde.fr/2025/04/22/703/0/4252/2126/644/322/60/0/e4a92fe_sirius-fs-upload-1-kbioygknrnix-1745313397141-colo-fille.jpg"
+     "source": "The Guardian — monde",
+     "titre": "China confirms first Mers virus cases since 2015, including one death",
+     "lien": "https://www.theguardian.com/world/2026/dec/21/china-confirms-mers-virus-cases-one-death",
+     "resume": "Virus infected three people over 50 with underlying medical conditions in Urumqi, the WHO says China has confirmed three cases of Middle East respiratory syndrome coronavirus (Mers-CoV) infection, including one death, th",
+     "image": "https://i.guim.co.uk/img/media/aba06df90c757a621a501edd11398f061f98d0a4/106_0_1969_1576/master/1969.jpg?width=140&quality=85&auto=format&fit=max&s=95ee564953c96437cf1d7a79e6f204da"
     },
     {
-     "source": "The Conversation France",
-     "titre": "Ce que les lettres au Père Noël racontent de nos enfants",
-     "lien": "https://theconversation.com/ce-que-les-lettres-au-pere-noel-racontent-de-nos-enfants-293117",
-     "resume": "Des études analysent ces lettres au regard du milieu social, du genre, ou encore pour comprendre l’effet du 11 septembre 2001 sur les enfants états-uniens."
+     "source": "New York Times — monde",
+     "titre": "China Confirms 3 MERS Cases, Its First in More than a Decade",
+     "lien": "https://www.nytimes.com/2026/12/21/world/asia/china-mers-disease-virus-cases.html",
+     "resume": "Three people in the northwestern region of Xinjiang were infected, including a 79-year-old woman who died.",
+     "image": "https://static01.nyt.com/images/2026/12/21/multimedia/21xp-china-mers-kwfv/21xp-china-mers-kwfv-mediumSquareAt3X.jpg"
     },
     {
-     "source": "The Conversation — économie",
-     "titre": "Ce que les lettres au Père Noël racontent de nos enfants",
-     "lien": "https://theconversation.com/ce-que-les-lettres-au-pere-noel-racontent-de-nos-enfants-293117",
-     "resume": "Des études analysent ces lettres au regard du milieu social, du genre, ou encore pour comprendre l’effet du 11 septembre 2001 sur les enfants états-uniens."
+     "source": "Al Jazeera",
+     "titre": "China confirms three MERS cases to WHO",
+     "lien": "https://www.aljazeera.com/news/2026/12/21/china-confirms-three-mers-cases-to-who?traffic_source=rss",
+     "resume": "China’s National Disease Control and Prevention Administration notifies the UN agency of three confirmed cases."
     }
    ],
    "dossier": {
-    "contexte": "",
-    "question": "",
-    "importance": 1,
-    "retenu": false,
-    "registre": "aucun",
-    "scenarios": {
-     "favorable": "",
-     "stable": "",
-     "degrade": ""
-    },
-    "horizon": "",
-    "rationnel": "",
-    "accroche": "",
-    "motif_ecart": "Article sociologique sans actualité ni issue ouverte.",
+    "importance": 4,
     "doublon_de": null,
-    "note_enjeu": 0,
-    "a_verifier": "",
-    "mots_cles": []
+    "note_enjeu": 4,
+    "a_verifier": "Séquençage génétique du virus, enquête épidémiologique chinoise, mesures prises par la Chine, réaction de l'OMS et des pays voisins.",
+    "contexte": "La Chine a confirmé à l'OMS trois cas de MERS-CoV (syndrome respiratoire du Moyen-Orient) à Urumqi (Xinjiang), les premiers depuis 2015. Les patients, âgés de plus de 50 ans avec des comorbidités, ont été diagnostiqués après une pneumonie depuis le 30 novembre. Une femme de 79 ans est décédée. La source de contamination reste 'indéterminée' selon l'OMS.",
+    "scenarios": {
+     "favorable": "Les mesures de confinement locales contiennent le foyer. Aucun nouveau cas n'est détecté après 28 jours. L'OMS maintient une vigilance normale.",
+     "stable": "Quelques cas secondaires apparaissent mais restent limités à la région. La coopération internationale permet un contrôle sans propagation mondiale.",
+     "degrade": "Le virus mute ou se propage via des voyageurs, atteignant d'autres pays. L'OMS déclare une urgence de santé publique de portée internationale, et des restrictions de voyage sont mises en place."
+    },
+    "question": "Les trois cas de MERS en Chine peuvent-ils déclencher une épidémie internationale d'ici fin 2027 ?",
+    "retenu": true,
+    "accroche": "Trois cas de MERS en Chine : une nouvelle pandémie se prépare-t-elle ?",
+    "rationnel": "La question : Les trois cas de MERS en Chine peuvent-ils déclencher une épidémie internationale d'ici fin 2027 ? L'issue est ouverte car le virus MERS a un potentiel pandémique (taux de létalité élevé, transmission interhumaine possible), mais la source est encore 'indéterminée' et les autorités chinoises ont réagi rapidement. L'enjeu pour un lecteur français est le risque sanitaire mondial et les leçons du Covid-19.",
+    "registre": "sciences",
+    "mots_cles": [
+     "MERS",
+     "Chine",
+     "Xinjiang",
+     "Urumqi",
+     "OMS",
+     "pandémie",
+     "coronavirus"
+    ],
+    "horizon": "court",
+    "motif_ecart": ""
    },
    "decision": "écarté",
-   "motif": "porte 2 : ne relève d'aucun de nos domaines (« aucun »)",
-   "domaine": null
+   "motif": "porte 4 : doublon de « Trois cas de MERS en Chine : une nouvelle pandémie se prépare-t-elle ? »",
+   "domaine": "sciences"
+  },
+  {
+   "id": "israel-gadi-eisenkot-condamne-les-manifestations-antigouvern",
+   "rang": 27,
+   "titre_brut": "Israël : Gadi Eisenkot condamne les manifestations antigouvernementales marquées par des violences",
+   "score": {
+    "couverture": 40.0,
+    "diversite": 10.0,
+    "profondeur": 0,
+    "fraicheur": 15,
+    "nouveaute": 1,
+    "total": 66.0
+   },
+   "theme": "moyen-orient",
+   "saturation_theme": {
+    "theme": "moyen-orient",
+    "editions_14j": 2
+   },
+   "registres_probables": [
+    "geopolitique",
+    "economie"
+   ],
+   "medias": [
+    "Deutsche Welle",
+    "Euronews",
+    "New York Times",
+    "The Globe and Mail",
+    "The Guardian",
+    "Washington Post"
+   ],
+   "pays": [
+    "CA",
+    "DE",
+    "EU",
+    "GB",
+    "US"
+   ],
+   "familles": [
+    "actu"
+   ],
+   "date_la_plus_recente": "2026-12-21T06:33:16+01:00",
+   "articles": [
+    {
+     "source": "Euronews",
+     "titre": "Israel's newly-appointed Prime Minister Eisenkot condemns anti-government demonstrations that turned violent",
+     "lien": "https://www.euronews.com/2026/12/21/israels-newly-appointed-prime-minister-eisenkot-condemns-anti-government-demonstrations-th",
+     "resume": "Eisenkot, who ousted Netanyahu – Israel’s longest serving premier – indirectly accused his predecessor of inciting violence and chaos to achieve political gains, while other ministers in his cabinet openly slammed Netany"
+    },
+    {
+     "source": "Euronews",
+     "titre": "At least 29 police officers injured as Israeli anti-government protests turn violent",
+     "lien": "https://www.euronews.com/2026/12/20/at-least-29-police-officers-injured-as-israeli-anti-government-protests-turn-violent",
+     "resume": "Former prime minister Benjamin Netanyahu had earlier told his supporters he would fight against Gadi Eisenkot's new government \"in the streets and everywhere.\""
+    },
+    {
+     "source": "The Guardian — monde",
+     "titre": "Israeli PM Eisenkot condemns violence at rightwing protests as 43 police injured",
+     "lien": "https://www.theguardian.com/world/2026/dec/20/gadi-eisenkot-condemns-violence-rightwing-protests-israel-police-injured",
+     "resume": "Prime minister urges opposition to ‘act responsibly’ after Netanyahu said he would fight against government ‘in the streets and everywhere’ The Israeli prime minister, Gadi Eisenkot, has condemned violence during mass ri",
+     "image": "https://i.guim.co.uk/img/media/162e6620601acd2ad087a90f27b31c03c147c733/254_0_2368_1894/master/2368.jpg?width=140&quality=85&auto=format&fit=max&s=76d9b2c1b47e1fdcd7657011717a91b6"
+    }
+   ],
+   "dossier": {
+    "importance": 4,
+    "doublon_de": null,
+    "note_enjeu": 4,
+    "a_verifier": "Nombre exact de manifestants et de blessés (43 policiers selon The Guardian, 29 selon Euronews). Date exacte de la prise de fonction d'Eisenkot. Résultats des derniers sondages sur la popularité d'Eisenkot et de Netanyahu.",
+    "contexte": "Le 21 décembre 2026, le nouveau Premier ministre israélien Gadi Eisenkot a condamné les manifestations antigouvernementales de droite, qui ont tourné à la violence. Au moins 43 policiers ont été blessés et 45 personnes arrêtées. L'ancien Premier ministre Benjamin Netanyahu, évincé par Eisenkot, a appelé ses partisans à manifester, déclarant qu'il combattrait le gouvernement 'dans la rue et partout'. Les manifestants ont scandé des slogans anti-Arabes et lancé des pierres. Eisenkot a indirectement accusé Netanyahu d'inciter à la violence pour des gains politiques.",
+    "scenarios": {
+     "favorable": "Eisenkot parvient à rétablir l'ordre avec le soutien de la police et de la majorité parlementaire. Netanyahu perd son influence et les manifestations s'éteignent d'ici mars 2027, sans élections anticipées.",
+     "stable": "Les manifestations continuent à un rythme modéré, sans déstabiliser le gouvernement. Netanyahu reste une figure d'opposition mais ne parvient pas à provoquer de crise majeure. Le gouvernement tient jusqu'à la fin de son mandat en 2028.",
+     "degrade": "Les violences s'intensifient, avec des blessés supplémentaires et une escalade des affrontements. Netanyahu obtient le soutien d'une partie de la Knesset, forçant des élections anticipées en 2027, plongeant le pays dans une crise politique prolongée."
+    },
+    "question": "Les manifestations antigouvernementales violentes, soutenues par l'ancien Premier ministre Netanyahu, peuvent-elles déstabiliser le nouveau gouvernement d'Eisenkot au point de provoquer une crise politique ou des élections anticipées d'ici fin 2027 ?",
+    "retenu": true,
+    "accroche": "Israël : les manifestations violentes peuvent-elles faire tomber le gouvernement Eisenkot ?",
+    "rationnel": "La question : les manifestations antigouvernementales violentes, soutenues par l'ancien Premier ministre Netanyahu, peuvent-elles déstabiliser le nouveau gouvernement d'Eisenkot au point de provoquer une crise politique ou des élections anticipées d'ici fin 2027 ? L'issue est ouverte car le gouvernement Eisenkot, bien que légitime, fait face à une opposition déterminée menée par Netanyahu, qui appelle à la rue. Les forces en présence sont : d'un côté, le gouvernement et la police, qui ont déjà blessé 43 agents ; de l'autre, des manifestants de droite, parfois violents (jets de pierres, slogans anti-Arabes). Le scénario favorable verrait le gouvernement rétablir l'ordre et Netanyahu perdre son influence ; le scénario stable maintiendrait une contestation sans renversement ; le scénario dégradé pourrait conduire à des élections anticipées ou à une crise de régime. L'enjeu pour un lecteur français est la stabilité d'un allié clé au Proche-Orient, avec des répercussions sur la sécurité régionale et la politique étrangère française.",
+    "registre": "geopolitique",
+    "mots_cles": [
+     "Gadi Eisenkot",
+     "Benjamin Netanyahu",
+     "manifestations violentes Israël",
+     "police blessée Israël",
+     "opposition droite Israël",
+     "crise politique Israël 2026"
+    ],
+    "horizon": "court",
+    "motif_ecart": ""
+   },
+   "decision": "écarté",
+   "motif": "porte 4 : doublon de « Israël : les manifestations rivales peuvent-elles déstabiliser le nouveau gouvernement Eis »",
+   "domaine": "geopolitique"
   },
   {
    "id": "pierre-lemaitre-ecrit-aux-boomeurs-la-jeunesse-est-en-grande",
@@ -2711,8 +2691,98 @@
    "domaine": "france"
   },
   {
-   "id": "intelligence-artificielle-ce-pari-fou-de-lire-dans-nos-pense",
+   "id": "la-multiplication-des-centres-de-donnees-en-france-fait-mont",
    "rang": 31,
+   "titre_brut": "La multiplication des centres de données en France fait monter la tension",
+   "score": {
+    "couverture": 20.0,
+    "diversite": 2.5,
+    "profondeur": 20,
+    "fraicheur": 15,
+    "nouveaute": 8,
+    "total": 65.5
+   },
+   "theme": "ia",
+   "saturation_theme": {
+    "theme": "ia",
+    "editions_14j": 1
+   },
+   "registres_probables": [
+    "culture",
+    "sciences"
+   ],
+   "medias": [
+    "BFM TV",
+    "France Culture",
+    "Sciences et Avenir"
+   ],
+   "pays": [
+    "FR"
+   ],
+   "familles": [
+    "actu",
+    "fond"
+   ],
+   "date_la_plus_recente": "2026-12-21T09:59:01+00:00",
+   "articles": [
+    {
+     "source": "BFM TV",
+     "titre": "\"Ça nous est tombé dessus comme ça\": un peu partout en France, la multiplication des centres de données en France provoque une forte tension, entre craintes environnementales, économiques et manque de transparence",
+     "lien": "https://www.bfmtv.com/tech/intelligence-artificielle/ca-nous-est-tombe-dessus-comme-ca-un-peu-partout-en-france-la-multiplication-des-centres-de-donnees-en-france-provoque-une-forte-tension-entre-craintes-environnementales-economiques-et-manque-de-transparence_AD-202612210274.html",
+     "resume": "Alors que l'Europe se met en ordre de marche pour ne pas rater le train de l'IA, la nécessité de construire des centres de données un peu partout pose de plus en plus de problèmes aux riverains, d'une part, mais aussi au",
+     "image": "https://io-fsly-bfmtv.cdn.nextradiotv.com/Ls6iTk0-D0wYbm_u6HkOa1HPihE=/4x49:1428x850/800x0/images/La-France-devrait-voir-son-nombre-de-centres-de-donnees-exploser-dans-les-annees-a-venir-2405396.jpg"
+    },
+    {
+     "source": "France Culture",
+     "titre": "'Economix' : l'histoire du capitalisme français en bande dessinée",
+     "lien": "https://www.radiofrance.fr/franceculture/podcasts/le-journal-de-l-eco/economix-l-histoire-du-capitalisme-francais-en-bande-dessinee-7718975",
+     "resume": "Du XIIe siècle à aujourd'hui, le journaliste Christian Chavagneux et le dessinateur Enzo nous font parcourir dix siècles d'histoire économique. Rencontre.",
+     "image": "https://www.radiofrance.fr/pikapi/images/6b5872ae-f682-4345-bf5e-30db1b74a263/720x405?webp=false"
+    },
+    {
+     "source": "Sciences et Avenir",
+     "titre": "La multiplication des centres de données en France fait monter la tension",
+     "lien": "https://www.sciencesetavenir.fr/high-tech/intelligence-artificielle-la-fronde-contre-les-data-centers-gagne-du-terrain-en-france_197045?xtor=RSS-12",
+     "resume": "De Marseille à l'Alsace en passant par l'Île-de-France, les projets de centres de données se heurtent à une contestation croissante. Consommation d'eau et d'électricité, artificialisation des sols, manque de transparence",
+     "image": "https://www.sciencesetavenir.fr/assets/img/2026/12/21/cover-r4x3w1200-6b28e1ad39609-8465d3538c712f0c6807052cc5a532662699e467-jpg.jpg"
+    }
+   ],
+   "dossier": {
+    "importance": 3,
+    "doublon_de": null,
+    "note_enjeu": 4,
+    "a_verifier": "Nombre de projets en cours, consommation énergétique moyenne d'un data center, position du gouvernement, études d'impact environnemental.",
+    "contexte": "De Marseille à l'Alsace en passant par l'Île-de-France, les projets de centres de données se multiplient en France, suscitant une forte opposition locale. Les riverains dénoncent le manque de transparence, la consommation d'eau et d'électricité, et l'artificialisation des sols. L'Europe veut développer l'IA, ce qui nécessite des infrastructures de calcul massives.",
+    "scenarios": {
+     "favorable": "Un cadre réglementaire strict (normes environnementales, compensation carbone) est adopté, permettant un développement maîtrisé et accepté localement.",
+     "stable": "Quelques projets sont bloqués ou modifiés, mais la majorité aboutit. Les tensions persistent sans bloquer la dynamique globale.",
+     "degrade": "La contestation s'étend, des projets majeurs sont abandonnés, et la France prend du retard dans l'IA faute d'infrastructures. Les objectifs climatiques sont partiellement sacrifiés."
+    },
+    "question": "La multiplication des centres de données en France peut-elle être conciliée avec les objectifs climatiques et l'acceptation locale d'ici 2030 ?",
+    "retenu": true,
+    "accroche": "L'impact écologique des data centers peut-il être maîtrisé face à leur explosion en France ?",
+    "rationnel": "La question : La multiplication des centres de données en France peut-elle être conciliée avec les objectifs climatiques et l'acceptation locale d'ici 2030 ? L'issue est ouverte car les projets se heurtent à une contestation croissante sur la consommation d'eau, d'électricité et l'artificialisation des sols, tandis que l'Europe veut accélérer dans l'IA. L'enjeu pour un lecteur français est l'équilibre entre souveraineté numérique et transition écologique.",
+    "registre": "sciences",
+    "mots_cles": [
+     "centres de données",
+     "data centers",
+     "France",
+     "contestation",
+     "eau",
+     "électricité",
+     "IA",
+     "environnement"
+    ],
+    "horizon": "moyen",
+    "motif_ecart": ""
+   },
+   "decision": "écarté",
+   "motif": "porte 6 : section « Sciences » déjà approvisionnée (10 sujets en attente)",
+   "domaine": "sciences"
+  },
+  {
+   "id": "intelligence-artificielle-ce-pari-fou-de-lire-dans-nos-pense",
+   "rang": 32,
    "titre_brut": "Intelligence artificielle : ce pari fou de lire dans nos pensées",
    "score": {
     "couverture": 20.0,
@@ -2791,8 +2861,87 @@
    "domaine": "sciences"
   },
   {
+   "id": "10-romans-qui-explorent-le-futur-a-mettre-sous-le-sapin",
+   "rang": 33,
+   "titre_brut": "10 romans qui explorent le futur à mettre sous le sapin",
+   "score": {
+    "couverture": 20.0,
+    "diversite": 2.5,
+    "profondeur": 20,
+    "fraicheur": 15,
+    "nouveaute": 8,
+    "total": 65.5
+   },
+   "theme": "ia",
+   "saturation_theme": {
+    "theme": "ia",
+    "editions_14j": 1
+   },
+   "registres_probables": [
+    "economie",
+    "france"
+   ],
+   "medias": [
+    "Challenges",
+    "Regards",
+    "Usbek & Rica"
+   ],
+   "pays": [
+    "FR"
+   ],
+   "familles": [
+    "actu",
+    "fond"
+   ],
+   "date_la_plus_recente": "2026-12-20T16:00:00+00:00",
+   "articles": [
+    {
+     "source": "Challenges",
+     "titre": "Amazon sait déjà ce que vous allez mettre sous le sapin : dans les coulisses de son incroyable fabrique de Noël",
+     "lien": "https://www.challenges.fr/entreprise/commerce-et-distribution/amazon-sait-deja-ce-que-vous-allez-mettre-sous-le-sapin-dans-les-coulisses-de-son-incroyable-fabrique-de-noel_647650",
+     "resume": "Le groupe américain a inauguré en grande pompe cette semaine une gigantesque plateforme logistique à quarante minutes de route de Paris, bourrée de robotique et d’intelligence artificielle, qui va lui permettre de tenir ",
+     "image": "https://www.challenges.fr/_ipx/f_jpg&s_1200x630&enlarge_true/cha%2Fstatic%2F2026-12%2F66672.HR_2.jpeg%3FVersionId%3DKtvJjkpLIHDnrcIyq1Ud.qOrnltyigaT"
+    },
+    {
+     "source": "Regards",
+     "titre": "Deux petits livres à mettre sous le sapin",
+     "lien": "https://regards.fr/deux-petits-livres-a-mettre-sous-le-sapin/?utm_source=rss&utm_medium=rss&utm_campaign=deux-petits-livres-a-mettre-sous-le-sapin",
+     "resume": "Notre chroniqueur Bernard Marx n'en finit plus de désespérer d'Emmanuel Macron. Alors il propose d'essayer de se remonter le moral avec deux lectures : le « Manifeste de Paris contre l'oligarchie internationale » et « Le"
+    },
+    {
+     "source": "Usbek & Rica",
+     "titre": "10 romans qui explorent le futur à mettre sous le sapin",
+     "lien": "https://usbeketrica.com/fr/article/10-romans-qui-explorent-le-futur-a-mettre-sous-le-sapin",
+     "resume": "À quelques jours de Noël, la rédaction d’Usbek & Rica vous a concocté une sélection de dix romans à mettre au pied du sapin... ou à s'offrir à soi-même."
+    }
+   ],
+   "dossier": {
+    "importance": 1,
+    "doublon_de": null,
+    "note_enjeu": 0,
+    "a_verifier": "",
+    "contexte": "",
+    "scenarios": {
+     "favorable": "",
+     "stable": "",
+     "degrade": ""
+    },
+    "question": "",
+    "retenu": false,
+    "accroche": "",
+    "rationnel": "",
+    "registre": "culture",
+    "mots_cles": [],
+    "horizon": "",
+    "motif_ecart": "Simple sélection de livres, pas d'enjeu ouvert ni de mécanisme de fond."
+   },
+   "decision": "écarté",
+   "motif": "porte 2 : Simple sélection de livres, pas d'enjeu ouvert ni de mécanisme de fond.",
+   "domaine": "culture"
+  },
+  {
    "id": "guerre-en-ukraine-un-batiment-de-l-alliance-fran-aise-endomm",
-   "rang": 32,
+   "rang": 34,
    "titre_brut": "Guerre en Ukraine : un bâtiment de l’Alliance française endommagé par un bombardement russe",
    "score": {
     "couverture": 20.0,
@@ -2871,191 +3020,99 @@
    "domaine": "geopolitique"
   },
   {
-   "id": "altria-japan-tobacco-submit-sweetened-38-billion-bid-for-imp",
-   "rang": 33,
-   "titre_brut": "Altria, Japan Tobacco submit sweetened $38 billion bid for Imperial Brands",
+   "id": "projet-de-loi-de-cohesion-republicaine-par-la-lutte-contre-l",
+   "rang": 35,
+   "titre_brut": "Projet de loi de cohésion républicaine par la lutte contre le racisme et l'antisémitisme",
    "score": {
     "couverture": 26.7,
-    "diversite": 7.5,
-    "profondeur": 0,
+    "diversite": 2.5,
+    "profondeur": 20,
     "fraicheur": 15,
-    "nouveaute": 15,
-    "total": 64.2
+    "nouveaute": 1,
+    "total": 65.2
    },
-   "theme": null,
+   "theme": "budget-social-france",
    "saturation_theme": {
-    "theme": null,
-    "editions_14j": 0
+    "theme": "budget-social-france",
+    "editions_14j": 2
    },
    "registres_probables": [
+    "france",
     "geopolitique",
-    "economie"
+    "culture"
    ],
    "medias": [
-    "Channel NewsAsia",
-    "Financial Times",
-    "Investing.com",
-    "The Guardian"
+    "France 24",
+    "France Culture",
+    "France Info",
+    "Vie-publique"
    ],
    "pays": [
-    "GB",
-    "SG",
-    "US"
+    "FR"
    ],
    "familles": [
-    "actu"
+    "actu",
+    "fond"
    ],
-   "date_la_plus_recente": "2026-12-21T09:23:41+00:00",
+   "date_la_plus_recente": "2026-12-21T05:54:00+00:00",
    "articles": [
     {
-     "source": "The Guardian — monde",
-     "titre": "Tobacco firm Imperial Brands receives fresh £29bn bid from US and Japanese rivals",
-     "lien": "https://www.theguardian.com/business/2026/dec/21/tobacco-group-imperial-brands-bid-ftse-100-altria-japan-tobacco",
-     "resume": "FTSE 100 company that owns Davidoff cigarettes has rejected three offers from Altria and Japan Tobacco Business live – latest updates Imperial Brands has received a fourth takeover offer from its rivals Altria and Japan ",
-     "image": "https://i.guim.co.uk/img/media/b206a5f973dbbecbd2d68738be937d6dd3c25219/1110_1_2196_1758/master/2196.jpg?width=140&quality=85&auto=format&fit=max&s=2dbc0b9e637d745a1987f9fab0ba7e01"
+     "source": "France Info",
+     "titre": "Interdiction des réseaux sociaux aux moins de 15 ans, lutte contre le racisme et l'antisémitisme… Quels textes reste-t-il à examiner avant la présidentielle ?",
+     "lien": "https://www.franceinfo.fr/politique/gouvernement-de-sebastien-lecornu/interdiction-des-reseaux-sociaux-aux-moins-de-15-ans-lutte-contre-le-racisme-et-l-antisemitisme-quels-textes-reste-t-il-a-examiner-avant-la-presidentielle_8336586.html#xtor=RSS-3-[lestitres]",
+     "resume": "Le gouvernement de Sébastien Lecornu a inscrit plusieurs projets de loi à l'agenda de l'Assemblée nationale après avoir réussi à faire adopter le budget sans être censuré. Le calendrier est cependant restreint avec la pr",
+     "image": "https://www.franceinfo.fr/pictures/7hccB6wLxZhVZhdIR-sH2nfj1EY/0x37:6947x3945/432x243/filters:format(jpg)/2026/12/19/6b26a2d188b53137407470.jpg"
     },
     {
-     "source": "Financial Times",
-     "titre": "Imperial Brands receives new £29bn takeover offer",
-     "lien": "https://www.ft.com/content/b9e19205-455f-46e2-9b2f-cba288cb5e85?syn-25a6b1a6=1",
-     "resume": "Altria and Japan Tobacco submit bid of £38.50 a share in cash, up from £38 last week",
-     "image": "https://images.ft.com/v3/image/raw/https%3A%2F%2Fd1e00ek4ebabms.cloudfront.net%2Fproduction%2F798adddc-1f45-4c68-9b99-1d784126280b.jpg?source=next-home-page&dpr=2&width=580&fit=scale-down"
+     "source": "France Info — politique",
+     "titre": "Interdiction des réseaux sociaux aux moins de 15 ans, lutte contre le racisme et l'antisémitisme… Quels textes reste-t-il à examiner avant la présidentielle ?",
+     "lien": "https://www.franceinfo.fr/politique/gouvernement-de-sebastien-lecornu/interdiction-des-reseaux-sociaux-aux-moins-de-15-ans-lutte-contre-le-racisme-et-l-antisemitisme-quels-textes-reste-t-il-a-examiner-avant-la-presidentielle_8336586.html#xtor=RSS-3-%5Bpolitique%5D",
+     "resume": "Le gouvernement de Sébastien Lecornu a inscrit plusieurs projets de loi à l'agenda de l'Assemblée nationale après avoir réussi à faire adopter le budget sans être censuré. Le calendrier est cependant restreint avec la pr",
+     "image": "https://www.franceinfo.fr/pictures/7hccB6wLxZhVZhdIR-sH2nfj1EY/0x37:6947x3945/432x243/filters:format(jpg)/2026/12/19/6b26a2d188b53137407470.jpg"
     },
     {
-     "source": "Investing.com",
-     "titre": "Altria, Japan Tobacco boost Imperial Brands bid to £29.87 billion",
-     "lien": "https://www.investing.com/news/stock-market-news/altria-japan-tobacco-raise-imperial-brands-bid-for-fourth-time-to-2987-billion-5097588",
-     "resume": "",
-     "image": "https://content-media.investing.com/news/moved_LYNXNPEF670NJ_L.jpg"
-    }
-   ],
-   "dossier": {
-    "contexte": "Le 21 décembre 2026, Altria et Japan Tobacco ont soumis une quatrième offre révisée à 38,50 livres par action en cash, valorisant Imperial Brands à environ 29 milliards de livres (38 milliards de dollars). Imperial Brands, groupe FTSE 100 propriétaire de Davidoff, avait rejeté trois offres précédentes. L'offre est conditionnée à l'approbation des actionnaires et des régulateurs.",
-    "question": "L'offre révisée d'Altria et Japan Tobacco à 38 milliards de dollars pour Imperial Brands aboutira-t-elle à une acquisition d'ici fin 2027 ?",
-    "importance": 4,
-    "retenu": true,
-    "registre": "economie",
-    "scenarios": {
-     "favorable": "L'offre est acceptée par le conseil d'Imperial Brands et approuvée par les actionnaires et les régulateurs, permettant une finalisation de l'acquisition d'ici fin 2027. Le prix final pourrait être légèrement supérieur, autour de 39 livres par action.",
-     "stable": "L'offre est acceptée mais sous réserve de conditions réglementaires strictes (cession de certaines marques), repoussant la clôture à 2028. Le prix reste à 38,50 livres.",
-     "degrade": "Le conseil d'Imperial Brands rejette à nouveau l'offre, ou les actionnaires exigent un prix plus élevé (au-dessus de 40 livres), conduisant à l'échec des négociations. Altria et Japan Tobacco pourraient se retirer."
-    },
-    "horizon": "court",
-    "rationnel": "La question : l'offre révisée d'Altria et Japan Tobacco à 38 milliards de dollars pour Imperial Brands aboutira-t-elle à une acquisition d'ici fin 2027 ? L'issue est ouverte car le conseil d'Imperial Brands a déjà rejeté trois offres précédentes, et la nouvelle offre à 38,50 livres par action en cash n'a pas encore été acceptée. Les régulateurs (autorités de la concurrence) devront se prononcer, et les actionnaires d'Imperial Brands peuvent soit accepter, soit exiger un prix plus élevé, soit rejeter l'offre. L'enjeu pour un lecteur français est l'impact sur le marché du tabac en Europe et la stratégie des grands groupes.",
-    "accroche": "Altria et Japan Tobacco surenchérissent sur Imperial Brands : le rachat à 38 milliards de dollars aura-t-il lieu ?",
-    "motif_ecart": "",
-    "doublon_de": null,
-    "note_enjeu": 4,
-    "a_verifier": "Confirmer le montant exact de l'offre en dollars et livres, le nombre d'offres précédentes, la position actuelle du conseil d'Imperial Brands, et les échéances réglementaires.",
-    "mots_cles": [
-     "Altria",
-     "Japan Tobacco",
-     "Imperial Brands",
-     "offre rachat",
-     "38 milliards dollars",
-     "29 milliards livres",
-     "Davidoff",
-     "tabac"
-    ]
-   },
-   "decision": "ajouté",
-   "motif": "",
-   "domaine": "economie"
-  },
-  {
-   "id": "bangladesh-tightens-security-ahead-of-ex-pm-hasina-s-possibl",
-   "rang": 34,
-   "titre_brut": "Bangladesh tightens security ahead of ex-PM Hasina's possible return",
-   "score": {
-    "couverture": 26.7,
-    "diversite": 7.5,
-    "profondeur": 0,
-    "fraicheur": 15,
-    "nouveaute": 15,
-    "total": 64.2
-   },
-   "theme": null,
-   "saturation_theme": {
-    "theme": null,
-    "editions_14j": 0
-   },
-   "registres_probables": [
-    "geopolitique"
-   ],
-   "medias": [
-    "Channel NewsAsia",
-    "Dawn",
-    "Hindustan Times",
-    "NDTV"
-   ],
-   "pays": [
-    "IN",
-    "PK",
-    "SG"
-   ],
-   "familles": [
-    "actu"
-   ],
-   "date_la_plus_recente": "2026-12-21T16:34:09+08:00",
-   "articles": [
-    {
-     "source": "Channel NewsAsia (Singapour)",
-     "titre": "Bangladesh tightens security ahead of Hasina's possible return",
-     "lien": "https://www.channelnewsasia.com/asia/bangladesh-tightens-security-ahead-hasina-possible-return-6729096",
-     "resume": "The move follows deadly clashes between security forces and supporters of ousted Prime Minister Sheikh Hasina, who has said she intends to return to Bangladesh by Dec 31.",
-     "image": "https://dam.mediacorp.sg/image/upload/s--2otyZzfl--/fl_relative,g_south_east,l_mediacorp:cna:watermark:2024-04:reuters_1,w_0.1/f_auto,q_auto/c_fill,g_auto,h_468,w_830/v1/one-cms/core/2026-12-21T060103Z_2_LYNXMPEMBK0AJ_RTROPTP_3_BANGLADESH-POLITICS-HASINA.JPG?itok=mDnRK5Dq"
-    },
-    {
-     "source": "Hindustan Times — monde",
-     "titre": "Bangladesh tightens security ahead of Hasina's possible return",
-     "lien": "https://www.hindustantimes.com/world-news/us-news/bangladesh-tightens-security-ahead-of-hasina-s-possible-return-101797832577554.html",
-     "resume": "BANGLADESH-POLITICS/HASINA (PIX):Bangladesh tightens security ahead of Hasina's possible return",
-     "image": "https://www.hindustantimes.com/ht-img/img/2025/12/30/1600x900/logo/US_News_1767090888271_1767090921295.png"
-    },
-    {
-     "source": "NDTV (Inde)",
-     "titre": "Bangladesh Shields Army With Special Border Power Ahead Of Sheikh Hasina's Return",
-     "lien": "https://www.ndtv.com/world-news/bangladesh-shields-army-with-special-border-power-ahead-of-sheikh-hasinas-return-12493059#publisher=newsstand",
-     "resume": "The move comes after clashes over the weekend between supporters of Hasina's Awami League and security forces in the districts of Gopalganj -- her political stronghold -- and neighbouring Madaripur killed at least 9 peop",
-     "image": "https://c.ndtvimg.com/2026-12/xewmnga34_sheikh-hasina_625x300_21_December_26.jpeg?im=FeatureCrop,algorithm=dnn,width=1280,height=720"
+     "source": "France 24 — Europe",
+     "titre": "Banques, achats en ligne, réseaux sociaux… l'UE lutte contre les arnaques",
+     "lien": "https://www.france24.com/fr/%C3%A9missions/ici-l-europe/20261218-banques-achats-en-ligne-r%C3%A9seaux-sociaux-l-ue-lutte-contre-les-arnaques",
+     "resume": "À l'approche de Noël, le Parlement européen se soucie que vous fassiez vos achats sereinement, sans vous faire arnaquer. Si vous avez l'habitude de faire une partie de vos courses en ligne, comme 345 millions d'Européens",
+     "image": "https://s.france24.com/media/display/0cb7d502-f882-11f1-b105-5f8a868ba42f/w:1024/p:16x9/ICI-L-EUROPE-5.png"
     }
    ],
    "dossier": {
     "importance": 4,
-    "accroche": "Le retour de Sheikh Hasina au Bangladesh peut-il déclencher une guerre civile ?",
-    "contexte": "Le Bangladesh a renforcé la sécurité et étendu les pouvoirs de l'armée dans la force frontalière après des affrontements meurtriers entre les forces de sécurité et les partisans de l'ancienne Première ministre Sheikh Hasina. Hasina a déclaré son intention de retourner au Bangladesh d'ici le 31 décembre 2026. Les affrontements ont eu lieu dans les districts de Gopalganj (fief politique de Hasina) et Madaripur. Les autorités ont également renforcé la sécurité dans tout le pays.",
-    "question": "Le retour annoncé de l'ancienne Première ministre Sheikh Hasina au Bangladesh d'ici le 31 décembre 2026 va-t-il provoquer une escalade des violences, un statu quo sous haute tension, ou une reprise en main par les autorités ?",
-    "horizon": "court",
-    "note_enjeu": 4,
-    "motif_ecart": "",
     "doublon_de": null,
-    "a_verifier": "Date exacte du retour annoncé par Hasina (31 décembre 2026 ?). Nombre de morts lors des affrontements récents. Réactions officielles du gouvernement intérimaire.",
-    "rationnel": "La question : le retour annoncé de Sheikh Hasina au Bangladesh d'ici le 31 décembre 2026 va-t-il provoquer une escalade des violences, un statu quo sous haute tension, ou une reprise en main par les autorités ? L'issue est ouverte car les forces en présence sont polarisées : d'un côté, les partisans de Hasina (Awami League) prêts à manifester, de l'autre, le gouvernement intérimaire qui a renforcé les pouvoirs de l'armée et la sécurité après des affrontements meurtriers. Un retour pacifique est possible si Hasina renonce ou si les autorités l'arrêtent sans heurts. Un scénario stable verrait des manifestations contenues par un dispositif sécuritaire renforcé. Un scénario dégradé pourrait survenir si les affrontements reprennent, menaçant de déstabiliser le pays. L'enjeu pour un lecteur français est la stabilité d'un pays d'Asie du Sud, partenaire commercial et source de main-d'œuvre, et le risque de crise humanitaire.",
+    "note_enjeu": 4,
+    "a_verifier": "Calendrier exact des débats, contenu précis des mesures, position des groupes parlementaires.",
+    "contexte": "Le gouvernement de Sébastien Lecornu a inscrit plusieurs projets de loi à l'agenda de l'Assemblée nationale après avoir fait adopter le budget sans être censuré. Le projet de loi de cohésion républicaine par la lutte contre le racisme et l'antisémitisme renforce la réponse pénale aux actes de haine racistes et antisémites et prévoit de mieux lutter contre la prolifération des propos haineux en ligne. Le calendrier est serré avant la présidentielle de 2027.",
     "scenarios": {
-     "favorable": "Hasina renonce à son retour ou est arrêtée sans violence. Les mesures de sécurité sont levées progressivement, et le calme revient.",
-     "stable": "Hasina retourne au Bangladesh mais est placée en résidence surveillée. Des manifestations sporadiques sont contenues par les forces de l'ordre, sans débordement majeur.",
-     "degrade": "Le retour de Hasina déclenche des affrontements massifs entre ses partisans et les forces de sécurité, faisant des dizaines de morts. L'armée prend le contrôle de plusieurs villes, et le pays s'enfonce dans une crise politique et sécuritaire."
+     "favorable": "Le projet de loi est adopté avant l'été 2027, avec des mesures ambitieuses comme l'interdiction des réseaux sociaux aux moins de 15 ans et un renforcement significatif des peines. La France devient un modèle européen de lutte contre la haine en ligne.",
+     "stable": "Le projet de loi est adopté mais vidé de certaines mesures clés après des débats houleux. Les dispositions sur la haine en ligne sont maintenues, mais les peines sont moins sévères que prévu.",
+     "degrade": "Le projet de loi n'est pas adopté avant la présidentielle, faute de temps ou de majorité. Le sujet est reporté après l'élection, laissant le cadre juridique actuel inchangé."
     },
+    "question": "Le projet de loi de cohésion républicaine par la lutte contre le racisme et l'antisémitisme sera-t-il adopté avant la présidentielle de 2027, et avec quelles mesures clés ?",
     "retenu": true,
-    "registre": "geopolitique",
+    "accroche": "Le projet de loi contre le racisme et l'antisémitisme peut-il être adopté avant la présidentielle 2027 ?",
+    "rationnel": "La question : Le projet de loi de cohésion républicaine par la lutte contre le racisme et l'antisémitisme sera-t-il adopté avant la présidentielle de 2027, et avec quelles mesures clés ? L'issue est ouverte car le gouvernement Lecornu dispose d'un calendrier serré avant la présidentielle, avec plusieurs textes à examiner, et le contenu du projet (renforcement pénal, lutte contre la haine en ligne) peut être modifié par les débats parlementaires. L'enjeu pour un lecteur français est de savoir si la France renforcera son arsenal juridique contre les discriminations et la haine, dans un contexte de tensions sociales et politiques.",
+    "registre": "france",
     "mots_cles": [
-     "Sheikh Hasina",
-     "Bangladesh",
-     "retour",
-     "sécurité",
-     "armée",
-     "affrontements",
-     "Gopalganj",
-     "décembre 2026"
-    ]
+     "projet de loi cohésion républicaine",
+     "lutte contre le racisme",
+     "antisémitisme",
+     "propos haineux en ligne",
+     "Sébastien Lecornu",
+     "Assemblée nationale",
+     "présidentielle 2027"
+    ],
+    "horizon": "court",
+    "motif_ecart": ""
    },
    "decision": "écarté",
-   "motif": "porte 4 : doublon de « Sheikh Hasina annonce son retour au Bangladesh : le pays peut-il éviter une guerre civile  »",
-   "domaine": "geopolitique"
+   "motif": "porte 3 : dossier incomplet — au moins 2 chiffres ou dates dans le contexte",
+   "domaine": "france"
   },
   {
    "id": "est-de-la-rdc-a-minembwe-la-crise-humanitaire-vire-au-bras-d",
-   "rang": 35,
+   "rang": 36,
    "titre_brut": "Est de la RDC : à Minembwe, la crise humanitaire vire au bras de fer diplomatique",
    "score": {
     "couverture": 13.3,
@@ -3136,7 +3193,7 @@
   },
   {
    "id": "qu-ils-le-veuillent-ou-non-les-partisans-du-moins-d-europe-p",
-   "rang": 36,
+   "rang": 37,
    "titre_brut": "« Qu’ils le veuillent ou non, les partisans du “moins d’Europe” programment sa destruction »",
    "score": {
     "couverture": 13.3,
@@ -3209,7 +3266,7 @@
   },
   {
    "id": "science-rules-out-possibility-that-the-star-of-bethlehem-was",
-   "rang": 37,
+   "rang": 38,
    "titre_brut": "Science rules out possibility that the Star of Bethlehem was an astronomical phenomenon: ‘It is inconsistent with a natural celestial object’",
    "score": {
     "couverture": 13.3,
@@ -3280,88 +3337,6 @@
    "domaine": "sciences"
   },
   {
-   "id": "en-equateur-19-personnes-sont-mortes-a-san-vicente-victimes-",
-   "rang": 38,
-   "titre_brut": "En Equateur, 19 personnes sont mortes à San Vicente, victimes d’inondations liées au phénomène El Niño",
-   "score": {
-    "couverture": 26.7,
-    "diversite": 5.0,
-    "profondeur": 0,
-    "fraicheur": 15,
-    "nouveaute": 15,
-    "total": 61.7
-   },
-   "theme": null,
-   "saturation_theme": {
-    "theme": null,
-    "editions_14j": 0
-   },
-   "registres_probables": [
-    "geopolitique",
-    "sciences"
-   ],
-   "medias": [
-    "Euronews",
-    "France 24",
-    "Le Monde",
-    "Libération"
-   ],
-   "pays": [
-    "EU",
-    "FR"
-   ],
-   "familles": [
-    "actu"
-   ],
-   "date_la_plus_recente": "2026-12-21T08:36:39+01:00",
-   "articles": [
-    {
-     "source": "Le Monde — international",
-     "titre": "En Equateur, 19 personnes sont mortes à San Vicente, victimes d’inondations liées au phénomène El Niño",
-     "lien": "https://www.lemonde.fr/planete/article/2026/12/21/en-equateur-19-personnes-sont-mortes-a-san-vicente-victimes-d-inondations-liees-au-phenomene-el-nino_6824046_3244.html",
-     "resume": "Ce bilan porte à 85 le nombre de morts en Equateur depuis que les autorités ont déclaré l’alerte dans le pays, à la fin d’août, en raison de l’épisode d’El Niño le plus intense jamais observé.",
-     "image": "https://img.lemde.fr/2026/12/19/492/0/3402/1701/644/322/60/0/faa8715_ftp-1-d864go2rorsf-afp-e32e49e.jpg"
-    },
-    {
-     "source": "Le Monde — Amériques",
-     "titre": "En Equateur, 19 personnes sont mortes à San Vicente, victimes d’inondations liées au phénomène El Niño",
-     "lien": "https://www.lemonde.fr/planete/article/2026/12/21/en-equateur-19-personnes-sont-mortes-a-san-vicente-victimes-d-inondations-liees-au-phenomene-el-nino_6824046_3244.html",
-     "resume": "Ce bilan porte à 85 le nombre de morts en Equateur depuis que les autorités ont déclaré l’alerte dans le pays, à la fin d’août, en raison de l’épisode d’El Niño le plus intense jamais observé.",
-     "image": "https://img.lemde.fr/2026/12/19/492/0/3402/1701/644/322/60/0/faa8715_ftp-1-d864go2rorsf-afp-e32e49e.jpg"
-    },
-    {
-     "source": "Le Monde — planète",
-     "titre": "En Equateur, 19 personnes sont mortes à San Vicente, victimes d’inondations liées au phénomène El Niño",
-     "lien": "https://www.lemonde.fr/planete/article/2026/12/21/en-equateur-19-personnes-sont-mortes-a-san-vicente-victimes-d-inondations-liees-au-phenomene-el-nino_6824046_3244.html",
-     "resume": "Ce bilan porte à 85 le nombre de morts en Equateur depuis que les autorités ont déclaré l’alerte dans le pays, à la fin d’août, en raison de l’épisode d’El Niño le plus intense jamais observé.",
-     "image": "https://img.lemde.fr/2026/12/19/492/0/3402/1701/644/322/60/0/faa8715_ftp-1-d864go2rorsf-afp-e32e49e.jpg"
-    }
-   ],
-   "dossier": {
-    "doublon_de": null,
-    "question": "",
-    "a_verifier": "",
-    "contexte": "",
-    "rationnel": "",
-    "scenarios": {
-     "favorable": "",
-     "stable": "",
-     "degrade": ""
-    },
-    "motif_ecart": "Doublon de 'Super El Niño : ses effets vont-ils durer jusqu'en mars 2027 ?'",
-    "mots_cles": [],
-    "importance": 3,
-    "accroche": "",
-    "retenu": false,
-    "horizon": "",
-    "note_enjeu": 3,
-    "registre": "sciences"
-   },
-   "decision": "écarté",
-   "motif": "porte 6 : section « Sciences » déjà approvisionnée (10 sujets en attente)",
-   "domaine": "sciences"
-  },
-  {
    "id": "soudan-des-dizaines-de-morts-dont-des-enfants-tues-en-plein-",
    "rang": 39,
    "titre_brut": "Soudan : des dizaines de morts, dont des enfants, tués en plein match de football dans un camp",
@@ -3404,18 +3379,18 @@
      "image": "https://img.lemde.fr/2026/12/11/710/0/8530/4265/644/322/60/0/1f73e80_ftp-1-80m1fm9uyyyk-9add4aa4ebcc4295afaa48eb53358277-1-4f98b61811724b8eb3878163f865da27.jpg"
     },
     {
-     "source": "France 24",
+     "source": "France 24 — Afrique",
      "titre": "Soudan : des dizaines de morts, dont des enfants, tués en plein match de football dans un camp",
      "lien": "https://www.france24.com/fr/afrique/20261220-soudan-des-dizaines-de-morts-dont-enfants-tu%C3%A9s-en-plein-match-de-football-dans-un-camp-d%C3%A9plac%C3%A9es",
      "resume": "Des dizaines de personnes sont mortes dans un camp de déplacés du Darfour, au Soudan, a annoncé l'ONU dimanche. Parmi les victimes, plusieurs enfants, qui jouaient au football sur un terrain de Nyala, ont été visés samed",
      "image": "https://s.france24.com/media/display/1b923872-954d-11f0-ac3c-005056bf30b7/w:1024/p:16x9/2025-09-12t040032z-1731995333-rc2kpga09ri6-rtrmadp-3-sudan-politics-drones.jpg"
     },
     {
-     "source": "France 24 — Afrique",
-     "titre": "Soudan : des dizaines de morts, dont des enfants, tués en plein match de football dans un camp",
-     "lien": "https://www.france24.com/fr/afrique/20261220-soudan-des-dizaines-de-morts-dont-enfants-tu%C3%A9s-en-plein-match-de-football-dans-un-camp-d%C3%A9plac%C3%A9es",
-     "resume": "Des dizaines de personnes sont mortes dans un camp de déplacés du Darfour, au Soudan, a annoncé l'ONU dimanche. Parmi les victimes, plusieurs enfants, qui jouaient au football sur un terrain de Nyala, ont été visés samed",
-     "image": "https://s.france24.com/media/display/1b923872-954d-11f0-ac3c-005056bf30b7/w:1024/p:16x9/2025-09-12t040032z-1731995333-rc2kpga09ri6-rtrmadp-3-sudan-politics-drones.jpg"
+     "source": "RFI — Afrique",
+     "titre": "Soudan: des frappes de drones font plusieurs morts dans un camp de déplacés du Darfour",
+     "lien": "https://www.rfi.fr/fr/afrique/20261220-soudan-des-frappes-de-drones-font-plusieurs-morts-dans-un-camp-de-d%C3%A9plac%C3%A9s-du-darfour",
+     "resume": "Au Soudan, des frappes de drones sur un camp de déplacé du Darfour ont fait «des dizaines de morts» ce samedi 19 décembre selon l'ONU. D'autres sources donnent un bilan d'au moins une dizaine de morts, dont plusieurs enf",
+     "image": "https://s.rfi.fr/media/display/9bb0b09c-fca8-11f1-b682-b345180e84f4/w:1024/p:16x9/AFP-20261012-MEI-SDN-FZAR-SAUHC-20260330-041-v1-HighRes-SudanAlUbayyidHumanitar.jpg"
     }
    ],
    "dossier": {
@@ -4153,9 +4128,11 @@
    "medias": [
     "20 Minutes",
     "BFM TV",
+    "France 24",
     "France Info",
     "La Libre",
     "Le Monde",
+    "Libération",
     "RFI"
    ],
    "pays": [
@@ -4165,7 +4142,7 @@
    "familles": [
     "actu"
    ],
-   "date_la_plus_recente": "2026-12-21T08:59:19+00:00",
+   "date_la_plus_recente": "2026-12-21T10:09:59+00:00",
    "articles": [
     {
      "source": "Le Monde — une",
@@ -4218,8 +4195,8 @@
      "diplomatie"
     ]
    },
-   "decision": "ajouté",
-   "motif": "",
+   "decision": "écarté",
+   "motif": "porte 4 : doublon de « Jean-Noël Barrot entre à Gaza : la France peut-elle infléchir la guerre et l'aide humanita »",
    "domaine": "geopolitique"
   },
   {
@@ -4296,30 +4273,112 @@
    "domaine": "geopolitique"
   },
   {
-   "id": "onu-la-bataille-pour-la-succession-d-antonio-guterres-sur-fo",
+   "id": "first-showings-of-dune-part-three-in-china-reportedly-cancel",
    "rang": 51,
-   "titre_brut": "ONU : la bataille pour la succession d’Antonio Guterres sur fond de crise du multilatéralisme",
+   "titre_brut": "First showings of Dune: Part Three in China reportedly cancelled after Dalai Lama comment",
    "score": {
-    "couverture": 13.3,
+    "couverture": 26.7,
+    "diversite": 10.0,
+    "profondeur": 0,
+    "fraicheur": 15,
+    "nouveaute": 8,
+    "total": 59.7
+   },
+   "theme": "chine",
+   "saturation_theme": {
+    "theme": "chine",
+    "editions_14j": 1
+   },
+   "registres_probables": [
+    "geopolitique"
+   ],
+   "medias": [
+    "Hindustan Times",
+    "Stuff",
+    "The Globe and Mail",
+    "The Guardian"
+   ],
+   "pays": [
+    "CA",
+    "GB",
+    "IN",
+    "NZ"
+   ],
+   "familles": [
+    "actu"
+   ],
+   "date_la_plus_recente": "2026-12-21T10:00:34+00:00",
+   "articles": [
+    {
+     "source": "The Guardian — monde",
+     "titre": "First showings of Dune: Part Three in China reportedly cancelled after Dalai Lama comment",
+     "lien": "https://www.theguardian.com/world/2026/dec/18/first-showings-of-dune-part-three-in-china-reportedly-cancelled-after-dalai-lama-comment",
+     "resume": "Film’s costume designer had said an outfit worn by Timothée Chalamet had been inspired by one belonging to the exiled Tibetan spiritual leader Early screenings in China of Dune: Part Three have reportedly been cancelled ",
+     "image": "https://i.guim.co.uk/img/media/95a2e76347b385597fbfdc7c540ecf7d4e26db32/250_0_2500_2000/master/2500.jpg?width=140&quality=85&auto=format&fit=max&s=f9e3951d8080211898452498b91332a6"
+    },
+    {
+     "source": "Hindustan Times — monde",
+     "titre": "China calls Dalai Lama ‘anti-China separatist’ after Dune: Part Three premiere cancelled over ‘costume’",
+     "lien": "https://www.hindustantimes.com/world-news/china-calls-dalai-lama-anti-china-separatist-after-dune-part-three-premiere-cancelled-over-costume-101797840073288.html",
+     "resume": "No official reason was given for the film's cancellations. Reports said the move followed remarks by costume designer Jacqueline West about the Dalai Lama.",
+     "image": "https://www.hindustantimes.com/ht-img/img/2026/12/21/1600x900/dune_costume_dalai_lama_1797840749732_Ybi4_1797840749835_mknE_502729c7-40da-42ca-813c-eb88bf825c83_zkc0.JPG"
+    },
+    {
+     "source": "Stuff (Nouvelle-Zélande)",
+     "titre": "Why ‘Dune’ event cancellations highlight the Dalai Lama’s significance in China",
+     "lien": "https://www.stuff.co.nz/culture/361073595/why-dune-event-cancellations-highlight-dalai-lamas-signi",
+     "resume": "Costume designer Jacqueline West said in an interview with W Magazine that a design worn by the Dalai Lama inspired a garment she created for actor Timothée Chalamet."
+    }
+   ],
+   "dossier": {
+    "importance": 2,
+    "doublon_de": null,
+    "note_enjeu": 1,
+    "a_verifier": "",
+    "contexte": "",
+    "scenarios": {
+     "favorable": "",
+     "stable": "",
+     "degrade": ""
+    },
+    "question": "",
+    "retenu": false,
+    "accroche": "",
+    "rationnel": "",
+    "registre": "geopolitique",
+    "mots_cles": [],
+    "horizon": "",
+    "motif_ecart": "Incident diplomatique ponctuel, pas de mécanisme de fond ouvrant trois scénarios."
+   },
+   "decision": "écarté",
+   "motif": "porte 6 : section « Géopolitique » déjà approvisionnée (80 sujets en attente)",
+   "domaine": "geopolitique"
+  },
+  {
+   "id": "budget-le-haut-conseil-juge-credible-la-cible-des-5-en-2027-",
+   "rang": 52,
+   "titre_brut": "Budget : le Haut Conseil juge crédible la cible des 5 % en 2027... au prix d'une fiscalité alourdie",
+   "score": {
+    "couverture": 20.0,
     "diversite": 2.5,
     "profondeur": 20,
     "fraicheur": 9,
-    "nouveaute": 15,
-    "total": 59.8
+    "nouveaute": 8,
+    "total": 59.5
    },
-   "theme": null,
+   "theme": "ia",
    "saturation_theme": {
-    "theme": null,
-    "editions_14j": 0
+    "theme": "ia",
+    "editions_14j": 1
    },
    "registres_probables": [
-    "geopolitique",
-    "sciences",
-    "economie"
+    "economie",
+    "france"
    ],
    "medias": [
-    "Le Monde",
-    "The Conversation"
+    "La Tribune",
+    "Libération",
+    "Vie-publique"
    ],
    "pays": [
     "FR"
@@ -4328,56 +4387,62 @@
     "actu",
     "fond"
    ],
-   "date_la_plus_recente": "2026-12-18T10:45:09+01:00",
+   "date_la_plus_recente": "2026-12-18T18:05:26+00:00",
    "articles": [
     {
-     "source": "Le Monde — Afrique",
-     "titre": "Succession d’Antonio Guterres à l’ONU : une alarmante impasse",
-     "lien": "https://www.lemonde.fr/idees/article/2026/12/18/succession-d-antonio-guterres-a-l-onu-une-alarmante-impasse_6822801_3232.html",
-     "resume": "Un onzième scrutin, le 16 décembre, n’a pas permis de dégager une candidature au sein du Conseil de sécurité. L’incapacité des membres permanents à proposer le nom d’un nouveau secrétaire général, et sauver ce qu’il rest",
-     "image": "https://img.lemde.fr/2026/12/18/781/0/7236/3618/644/322/60/0/9f1a5f7_upload-1-9o8kdmwc3vws-afp-20260228-99dk3c7-v1-highres-unsecuritycouncilholdsemergencysessionafterusis.jpg"
+     "source": "Libération — économie",
+     "titre": "Crédibilité du budget 2027 : le Haut Conseil des finances publiques distribue un bon point et des réserves",
+     "lien": "https://www.liberation.fr/economie/credibilite-du-budget-2027-le-haut-conseil-des-finances-publiques-distribue-un-bon-point-et-des-reserves-20261218_6XPFGPF2GVBPNLQGDZYFOKBDPE/",
+     "resume": "Chargée d’examiner le nouveau scénario macroéconomique du gouvernement, l’institution rattachée à la Cour des comptes l’a jugé «réaliste», ce vendredi 18 décembre. Tout en restant prudente sur l’objectif de 5 % de défici"
     },
     {
-     "source": "The Conversation France",
-     "titre": "ONU : la bataille pour la succession d’Antonio Guterres sur fond de crise du multilatéralisme",
-     "lien": "https://theconversation.com/onu-la-bataille-pour-la-succession-dantonio-guterres-sur-fond-de-crise-du-multilateralisme-299153",
-     "resume": "Nous en sommes à dix tours de scrutin, et deux candidates se dégagent pour succéder à Antonio Guterres, mais cet interminable processus en dit long sur les blocages de l’Organisation des Nations unies."
+     "source": "La Tribune",
+     "titre": "Budget : le Haut Conseil juge crédible la cible des 5 % en 2027... au prix d'une fiscalité alourdie",
+     "lien": "https://www.latribune.fr/article/economie/51882197996278/budget-le-haut-conseil-juge-credible-la-cible-des-5-en-2027-au-prix-dune-fiscalite-alourdie",
+     "resume": "La France pourrait bien atteindre le seuil de 5 % de déficit l'année prochaine, selon l'avis rendu par le Haut conseil des finances publiques ce vendredi. Mais des risques de dérapages entourent cette prévision qui reste",
+     "image": "https://pictures.latribune.fr/media/melody/2026/12/18/la-presidente-de-la-cour-des-comptes-amelie-de-montchalin-qui-pilote-egalement-le-haut-conseil-pour-1797617126_64b12b9a652b648b12b9a652b1cb12v_.jpg"
+    },
+    {
+     "source": "Vie-publique — actualités",
+     "titre": "Une IA publique de conseil en santé prévue au printemps 2027",
+     "lien": "https://www.vie-publique.fr/en-bref/305804-ia-en-sante-un-assistant-public-prevu-en-2027?egn-publisher=dila_vp&egn-name=informer_rss_actualites",
+     "resume": "Un rapport d'octobre 2026 pose les conditions à la mise en place d'un assistant public d'intelligence artificielle (IA) en santé dès 2027. Porté par l'assurance maladie et le ministère de la santé, l'outil permettrait d'"
     }
    ],
    "dossier": {
-    "a_verifier": "Identité des deux candidates, positions des membres permanents, date butoir pour la nomination, réactions des États membres.",
-    "mots_cles": [
-     "succession Guterres",
-     "ONU",
-     "Conseil de sécurité",
-     "11 scrutins",
-     "crise multilatéralisme",
-     "secrétaire général ONU"
-    ],
     "importance": 4,
-    "rationnel": "La question : l'incapacité du Conseil de sécurité à désigner un successeur à Antonio Guterres après 11 scrutins peut-elle paralyser l'ONU et affaiblir le multilatéralisme d'ici 2027 ? L'issue est ouverte car les membres permanents sont divisés (notamment sur la guerre en Ukraine et le rôle de l'ONU), et deux candidates sont en lice sans consensus. Pour un lecteur français, l'enjeu est la capacité de l'ONU à gérer les crises mondiales et la place de la France au Conseil de sécurité.",
-    "motif_ecart": "",
-    "retenu": true,
-    "scenarios": {
-     "favorable": "Un compromis est trouvé d'ici mars 2027, avec l'élection d'un candidat consensuel, redonnant une impulsion à l'ONU pour les négociations de paix.",
-     "stable": "Le processus s'éternise jusqu'à l'été 2027, Guterres reste en fonction par intérim, et l'ONU fonctionne au ralenti sans réformes majeures.",
-     "degrade": "Aucun accord n'est trouvé avant la fin du mandat de Guterres, provoquant une vacance du poste et une paralysie de l'Assemblée générale, affaiblissant durablement l'institution."
-    },
-    "horizon": "court",
-    "registre": "geopolitique",
-    "note_enjeu": 4,
     "doublon_de": null,
-    "contexte": "Le 16 décembre 2026, un onzième scrutin au Conseil de sécurité n'a pas permis de dégager une candidature pour succéder à Antonio Guterres, dont le mandat expire fin 2027. Deux candidates sont en lice, mais les membres permanents (États-Unis, Russie, Chine, France, Royaume-Uni) sont bloqués par des divergences sur la réforme du multilatéralisme et les conflits en cours.",
-    "question": "L'incapacité du Conseil de sécurité à désigner un successeur à Antonio Guterres après 11 scrutins peut-elle paralyser l'ONU et affaiblir le multilatéralisme d'ici 2027 ?",
-    "accroche": "ONU : l'impasse sur la succession de Guterres peut-elle paralyser l'organisation ?"
+    "note_enjeu": 5,
+    "a_verifier": "Chiffres précis du HCFP, détails des mesures fiscales, prévisions de croissance.",
+    "contexte": "Le Haut Conseil des finances publiques a rendu un avis le 18 décembre 2026, jugeant « réaliste » le scénario macroéconomique du gouvernement pour 2027. Il valide la cible de 5 % de déficit, mais émet des réserves sur les risques de dérapage et souligne que cet objectif repose sur un alourdissement de la fiscalité. La France doit émettre 340 milliards d'euros d'OAT en 2027, un record.",
+    "scenarios": {
+     "favorable": "La France atteint 5 % de déficit en 2027 grâce à une croissance plus forte que prévu et à une maîtrise des dépenses. Les marchés restent confiants, le spread OAT/Bund se stabilise sous 100 points.",
+     "stable": "Le déficit atteint 5,2-5,5 %, proche de la cible, mais avec des ajustements fiscaux supplémentaires. La crédibilité budgétaire est maintenue sans crise.",
+     "degrade": "Le déficit dépasse 6 % en raison d'une croissance plus faible ou de dépenses imprévues. La confiance des marchés s'érode, le spread OAT/Bund dépasse 120 points, et la France subit une pression accrue."
+    },
+    "question": "La France peut-elle atteindre l'objectif de 5 % de déficit public en 2027 sans dérapage, compte tenu des risques identifiés par le Haut Conseil des finances publiques ?",
+    "retenu": true,
+    "accroche": "Le déficit à 5 % en 2027 est-il crédible malgré les réserves du Haut Conseil ?",
+    "rationnel": "La question : La France peut-elle atteindre l'objectif de 5 % de déficit public en 2027 sans dérapage, compte tenu des risques identifiés par le Haut Conseil des finances publiques ? L'issue est ouverte car le Haut Conseil juge la cible crédible mais conditionnelle à une fiscalité alourdie et à l'absence de chocs économiques. Les forces en présence incluent le gouvernement, qui doit tenir ses engagements, et les marchés, qui surveillent la dette. L'enjeu pour un lecteur français est direct : le niveau de déficit influence les impôts, les services publics et la confiance des investisseurs.",
+    "registre": "economie",
+    "mots_cles": [
+     "déficit public 2027",
+     "Haut Conseil des finances publiques",
+     "fiscalité alourdie",
+     "OAT 340 milliards",
+     "budget France",
+     "Sébastien Lecornu"
+    ],
+    "horizon": "court",
+    "motif_ecart": ""
    },
    "decision": "écarté",
-   "motif": "porte 4 : même article de départ que « Qui succédera à Antonio Guterres à l'ONU, et le multilatéralisme survivra-t-il ? »",
-   "domaine": "geopolitique"
+   "motif": "porte 4 : doublon de « Le budget 2027 français : le déficit à 5 % est-il crédible malgré les réserves du Haut Con »",
+   "domaine": "economie"
   },
   {
    "id": "rachat-de-sfr-bouygues-telecom-free-et-orange-signent-et-pre",
-   "rang": 52,
+   "rang": 53,
    "titre_brut": "Rachat de SFR : BOUYGUES TELECOM, FREE et ORANGE signent et prévoient 750 millions d’euros d’avance",
    "score": {
     "couverture": 26.7,
@@ -4467,8 +4532,324 @@
    "domaine": "economie"
   },
   {
+   "id": "podcast-sapins-cadeaux-et-traditions-insolites-comment-fete-",
+   "rang": 54,
+   "titre_brut": "[Podcast] Sapins, cadeaux et traditions insolites : comment fête-t-on Noël en Europe ?",
+   "score": {
+    "couverture": 6.7,
+    "diversite": 2.5,
+    "profondeur": 20,
+    "fraicheur": 15,
+    "nouveaute": 15,
+    "total": 59.2
+   },
+   "theme": null,
+   "saturation_theme": {
+    "theme": null,
+    "editions_14j": 0
+   },
+   "registres_probables": [
+    "geopolitique",
+    "economie"
+   ],
+   "medias": [
+    "Toute l'Europe"
+   ],
+   "pays": [
+    "EU"
+   ],
+   "familles": [
+    "fond"
+   ],
+   "date_la_plus_recente": "2026-12-21T10:04:24+00:00",
+   "articles": [
+    {
+     "source": "Toute l'Europe",
+     "titre": "[Podcast] Sapins, cadeaux et traditions insolites : comment fête-t-on Noël en Europe ?",
+     "lien": "https://www.touteleurope.eu/societe/podcast-sapins-cadeaux-et-traditions-insolites-comment-fete-t-on-noel-en-europe/",
+     "resume": "Chez nos voisins allemands, les célébrations commencent avec la Saint-Nicolas, dès le 6 décembre. La veille, les enfants placent leurs chaussures sur le rebord d'une fenêtre. Dans la nuit, Saint-Nicolas y dépose des bonb",
+     "image": "https://www.touteleurope.eu/wp-content/uploads/2023/12/3min-podcast-traditions-noel-1024x683.png"
+    }
+   ],
+   "dossier": {
+    "importance": 1,
+    "doublon_de": null,
+    "note_enjeu": 0,
+    "a_verifier": "",
+    "contexte": "",
+    "scenarios": {
+     "favorable": "",
+     "stable": "",
+     "degrade": ""
+    },
+    "question": "",
+    "retenu": false,
+    "accroche": "",
+    "rationnel": "",
+    "registre": "aucun",
+    "mots_cles": [],
+    "horizon": "",
+    "motif_ecart": "Sujet anecdotique sur les traditions de Noël, sans enjeu ouvert."
+   },
+   "decision": "écarté",
+   "motif": "porte 2 : ne relève d'aucun de nos domaines (« aucun »)",
+   "domaine": null
+  },
+  {
+   "id": "two-catalysts-one-precise-transformation-rethinking-asymmetr",
+   "rang": 55,
+   "titre_brut": "Two catalysts, one precise transformation: Rethinking asymmetric chemical synthesis",
+   "score": {
+    "couverture": 6.7,
+    "diversite": 2.5,
+    "profondeur": 20,
+    "fraicheur": 15,
+    "nouveaute": 15,
+    "total": 59.2
+   },
+   "theme": null,
+   "saturation_theme": {
+    "theme": null,
+    "editions_14j": 0
+   },
+   "registres_probables": [
+    "sciences"
+   ],
+   "medias": [
+    "Phys.org"
+   ],
+   "pays": [
+    "US"
+   ],
+   "familles": [
+    "recherche"
+   ],
+   "date_la_plus_recente": "2026-12-21T05:00:17-05:00",
+   "articles": [
+    {
+     "source": "Phys.org",
+     "titre": "Two catalysts, one precise transformation: Rethinking asymmetric chemical synthesis",
+     "lien": "https://phys.org/news/2026-12-catalysts-precise-rethinking-asymmetric-chemical.html",
+     "resume": "Many pharmaceutical compounds contain amino acid derivatives, which are important building blocks in medicinal chemistry. These molecules can exist in two forms that are mirror images of each other, much like our right a",
+     "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/two-catalysts-one-prec.jpg"
+    }
+   ],
+   "dossier": {
+    "importance": 2,
+    "doublon_de": null,
+    "note_enjeu": 1,
+    "a_verifier": "",
+    "contexte": "",
+    "scenarios": {
+     "favorable": "",
+     "stable": "",
+     "degrade": ""
+    },
+    "question": "",
+    "retenu": false,
+    "accroche": "",
+    "rationnel": "",
+    "registre": "sciences",
+    "mots_cles": [],
+    "horizon": "",
+    "motif_ecart": "Résultat de recherche fondamental, pas d'enjeu sociétal immédiat ni de scénarios."
+   },
+   "decision": "écarté",
+   "motif": "porte 6 : section « Sciences » déjà approvisionnée (10 sujets en attente)",
+   "domaine": "sciences"
+  },
+  {
+   "id": "mechanical-forces-unlock-a-hidden-ability-to-form-joints-in-",
+   "rang": 56,
+   "titre_brut": "Mechanical forces unlock a hidden ability to form joints in fish fins",
+   "score": {
+    "couverture": 6.7,
+    "diversite": 2.5,
+    "profondeur": 20,
+    "fraicheur": 15,
+    "nouveaute": 15,
+    "total": 59.2
+   },
+   "theme": null,
+   "saturation_theme": {
+    "theme": null,
+    "editions_14j": 0
+   },
+   "registres_probables": [
+    "sciences"
+   ],
+   "medias": [
+    "Phys.org"
+   ],
+   "pays": [
+    "US"
+   ],
+   "familles": [
+    "recherche"
+   ],
+   "date_la_plus_recente": "2026-12-21T05:00:02-05:00",
+   "articles": [
+    {
+     "source": "Phys.org",
+     "titre": "Mechanical forces unlock a hidden ability to form joints in fish fins",
+     "lien": "https://phys.org/news/2026-12-mechanical-hidden-ability-joints-fish.html",
+     "resume": "Researchers have discovered that fish fins possess a hidden ability to form synovial joint–like structures, even at skeletal interfaces that normally lack joint cavities.",
+     "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/mechanical-forces-unlo.jpg"
+    }
+   ],
+   "dossier": {
+    "importance": 1,
+    "doublon_de": null,
+    "note_enjeu": 0,
+    "a_verifier": "",
+    "contexte": "",
+    "scenarios": {
+     "favorable": "",
+     "stable": "",
+     "degrade": ""
+    },
+    "question": "",
+    "retenu": false,
+    "accroche": "",
+    "rationnel": "",
+    "registre": "sciences",
+    "mots_cles": [],
+    "horizon": "",
+    "motif_ecart": "Découverte biologique sans application immédiate ni enjeu ouvert."
+   },
+   "decision": "écarté",
+   "motif": "porte 6 : section « Sciences » déjà approvisionnée (10 sujets en attente)",
+   "domaine": "sciences"
+  },
+  {
+   "id": "les-ecrivains-racontent-le-monde-senegal-savoir-dire-non-aux",
+   "rang": 57,
+   "titre_brut": "Les écrivains racontent le monde : Sénégal, savoir dire non aux traditions",
+   "score": {
+    "couverture": 6.7,
+    "diversite": 2.5,
+    "profondeur": 20,
+    "fraicheur": 15,
+    "nouveaute": 15,
+    "total": 59.2
+   },
+   "theme": null,
+   "saturation_theme": {
+    "theme": null,
+    "editions_14j": 0
+   },
+   "registres_probables": [
+    "culture"
+   ],
+   "medias": [
+    "France Culture"
+   ],
+   "pays": [
+    "FR"
+   ],
+   "familles": [
+    "fond"
+   ],
+   "date_la_plus_recente": "2026-12-21T10:00:00+00:00",
+   "articles": [
+    {
+     "source": "France Culture",
+     "titre": "Les écrivains racontent le monde : Sénégal, savoir dire non aux traditions",
+     "lien": "https://www.radiofrance.fr/franceculture/podcasts/cultures-monde/senegal-savoir-dire-non-aux-traditions-2232176",
+     "resume": "Dans \"L'Âge de déplaire\", Abibou Diouf livre un récit qui se mêle au sien : celui de Fadel, un jeune Sénégalais installé à Paris. De retour au Sénégal pour les funérailles de son père, il est confronté au poids des tradi",
+     "image": "https://www.radiofrance.fr/pikapi/images/018d6a92-2e9d-4609-beec-d06b66aa9a27/720x405?webp=false"
+    }
+   ],
+   "dossier": {
+    "importance": 1,
+    "doublon_de": null,
+    "note_enjeu": 0,
+    "a_verifier": "",
+    "contexte": "",
+    "scenarios": {
+     "favorable": "",
+     "stable": "",
+     "degrade": ""
+    },
+    "question": "",
+    "retenu": false,
+    "accroche": "",
+    "rationnel": "",
+    "registre": "culture",
+    "mots_cles": [],
+    "horizon": "",
+    "motif_ecart": "Émission littéraire, pas d'enjeu ouvert ni de mécanisme de fond."
+   },
+   "decision": "écarté",
+   "motif": "porte 1 : 1 média seulement",
+   "domaine": "culture"
+  },
+  {
+   "id": "comment-peut-on-gouverner-les-humains",
+   "rang": 58,
+   "titre_brut": "Comment peut-on gouverner les humains ?",
+   "score": {
+    "couverture": 6.7,
+    "diversite": 2.5,
+    "profondeur": 20,
+    "fraicheur": 15,
+    "nouveaute": 15,
+    "total": 59.2
+   },
+   "theme": null,
+   "saturation_theme": {
+    "theme": null,
+    "editions_14j": 0
+   },
+   "registres_probables": [
+    "culture"
+   ],
+   "medias": [
+    "France Culture"
+   ],
+   "pays": [
+    "FR"
+   ],
+   "familles": [
+    "fond"
+   ],
+   "date_la_plus_recente": "2026-12-21T09:55:00+00:00",
+   "articles": [
+    {
+     "source": "France Culture",
+     "titre": "Comment peut-on gouverner les humains ?",
+     "lien": "https://www.radiofrance.fr/franceculture/podcasts/le-pourquoi-du-comment-philo/comment-peut-on-gouverner-les-humains-3476018",
+     "resume": "Pour bien gouverner il faut connaître les passions humaines, comme le démontre Jean-Jacques Rousseau dans \"Émile ou De l'éducation\"",
+     "image": "https://www.radiofrance.fr/pikapi/images/51634fe4-f13c-49f0-a2ab-55bbebd02e84/720x405?webp=false"
+    }
+   ],
+   "dossier": {
+    "importance": 1,
+    "doublon_de": null,
+    "note_enjeu": 0,
+    "a_verifier": "",
+    "contexte": "",
+    "scenarios": {
+     "favorable": "",
+     "stable": "",
+     "degrade": ""
+    },
+    "question": "",
+    "retenu": false,
+    "accroche": "",
+    "rationnel": "",
+    "registre": "culture",
+    "mots_cles": [],
+    "horizon": "",
+    "motif_ecart": "Émission philosophique, pas d'enjeu actuel ni de scénarios."
+   },
+   "decision": "écarté",
+   "motif": "porte 1 : 1 média seulement",
+   "domaine": "culture"
+  },
+  {
    "id": "un-jour-une-visite-pour-preparer-le-bac-le-jardin-virtuel-et",
-   "rang": 53,
+   "rang": 59,
    "titre_brut": "Un jour, une visite pour préparer le bac : le « jardin » virtuel et mathématique de la Maison Poincaré",
    "score": {
     "couverture": 6.7,
@@ -4545,7 +4926,7 @@
   },
   {
    "id": "defense-japonaise-le-tournant-strategique-du-gouvernement-ta",
-   "rang": 54,
+   "rang": 60,
    "titre_brut": "Défense japonaise : le tournant stratégique du gouvernement Takaichi",
    "score": {
     "couverture": 6.7,
@@ -4613,434 +4994,12 @@
    "decision": "écarté",
    "motif": "porte 1 : 1 média seulement",
    "domaine": "geopolitique"
-  },
-  {
-   "id": "it-s-displayed-precision-for-centuries-winter-solstice-align",
-   "rang": 55,
-   "titre_brut": "It's displayed precision for centuries. Winter solstice aligns with historic Angel Mounds in Indiana",
-   "score": {
-    "couverture": 6.7,
-    "diversite": 2.5,
-    "profondeur": 20,
-    "fraicheur": 15,
-    "nouveaute": 15,
-    "total": 59.2
-   },
-   "theme": null,
-   "saturation_theme": {
-    "theme": null,
-    "editions_14j": 0
-   },
-   "registres_probables": [
-    "sciences"
-   ],
-   "medias": [
-    "Phys.org"
-   ],
-   "pays": [
-    "US"
-   ],
-   "familles": [
-    "recherche"
-   ],
-   "date_la_plus_recente": "2026-12-21T04:19:27-05:00",
-   "articles": [
-    {
-     "source": "Phys.org",
-     "titre": "It's displayed precision for centuries. Winter solstice aligns with historic Angel Mounds in Indiana",
-     "lien": "https://phys.org/news/2026-12-displayed-precision-centuries-winter-solstice.html",
-     "resume": "Rising some four stories above the Ohio River in Indiana, this pyramid-like monument still leaves archaeologists wondering just how long it took the region's early inhabitants to build the ancient earthen structure.",
-     "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/winter-solstice-native.jpg"
-    }
-   ],
-   "dossier": {
-    "contexte": "",
-    "question": "",
-    "importance": 1,
-    "retenu": false,
-    "registre": "aucun",
-    "scenarios": {
-     "favorable": "",
-     "stable": "",
-     "degrade": ""
-    },
-    "horizon": "",
-    "rationnel": "",
-    "accroche": "",
-    "motif_ecart": "Il s'agit d'un article archéologique sur un alignement solsticial, sans enjeu de fond ni problématique ouverte.",
-    "doublon_de": null,
-    "note_enjeu": 0,
-    "a_verifier": "",
-    "mots_cles": []
-   },
-   "decision": "écarté",
-   "motif": "porte 2 : ne relève d'aucun de nos domaines (« aucun »)",
-   "domaine": null
-  },
-  {
-   "id": "j-ai-lu-oceans-le-nouveau-partage-du-monde-de-guillaume-pitr",
-   "rang": 56,
-   "titre_brut": "J’ai lu…« Océans, Le nouveau partage du monde » de Guillaume Pitron",
-   "score": {
-    "couverture": 6.7,
-    "diversite": 2.5,
-    "profondeur": 20,
-    "fraicheur": 15,
-    "nouveaute": 15,
-    "total": 59.2
-   },
-   "theme": null,
-   "saturation_theme": {
-    "theme": null,
-    "editions_14j": 0
-   },
-   "registres_probables": [
-    "geopolitique"
-   ],
-   "medias": [
-    "IRIS"
-   ],
-   "pays": [
-    "FR"
-   ],
-   "familles": [
-    "fond"
-   ],
-   "date_la_plus_recente": "2026-12-21T09:03:38+00:00",
-   "articles": [
-    {
-     "source": "IRIS",
-     "titre": "J’ai lu…« Océans, Le nouveau partage du monde » de Guillaume Pitron",
-     "lien": "https://www.iris-france.org/jai-lu-oceans-le-nouveau-partage-du-monde-de-guillaume-pitron/",
-     "resume": "À l’occasion de la parution de Océans : Le nouveau partage du monde (Les Liens qui libèrent), Pascal Boniface reçoit Guillaume Pitron, journaliste, auteur et chercheur associé à l’IRIS, pour un échange consacré à l’indus"
-    }
-   ],
-   "dossier": {
-    "contexte": "",
-    "question": "",
-    "importance": 1,
-    "retenu": false,
-    "registre": "aucun",
-    "scenarios": {
-     "favorable": "",
-     "stable": "",
-     "degrade": ""
-    },
-    "horizon": "",
-    "rationnel": "",
-    "accroche": "",
-    "motif_ecart": "Il s'agit d'une critique de livre, sans enjeu de fond ni problématique ouverte.",
-    "doublon_de": null,
-    "note_enjeu": 0,
-    "a_verifier": "",
-    "mots_cles": []
-   },
-   "decision": "écarté",
-   "motif": "porte 2 : ne relève d'aucun de nos domaines (« aucun »)",
-   "domaine": null
-  },
-  {
-   "id": "en-espagne-la-gauche-se-recompose-autour-des-identites-regio",
-   "rang": 57,
-   "titre_brut": "En Espagne, la gauche se recompose autour des identités régionales",
-   "score": {
-    "couverture": 6.7,
-    "diversite": 2.5,
-    "profondeur": 20,
-    "fraicheur": 15,
-    "nouveaute": 15,
-    "total": 59.2
-   },
-   "theme": null,
-   "saturation_theme": {
-    "theme": null,
-    "editions_14j": 0
-   },
-   "registres_probables": [
-    "geopolitique",
-    "economie",
-    "france"
-   ],
-   "medias": [
-    "Le Monde"
-   ],
-   "pays": [
-    "FR"
-   ],
-   "familles": [
-    "actu",
-    "fond"
-   ],
-   "date_la_plus_recente": "2026-12-21T10:00:10+01:00",
-   "articles": [
-    {
-     "source": "Le Monde — international",
-     "titre": "En Espagne, la gauche se recompose autour des identités régionales",
-     "lien": "https://www.lemonde.fr/idees/article/2026/12/21/en-espagne-la-gauche-se-recompose-autour-des-identites-regionales_6824055_3232.html",
-     "resume": "Si la droite et l’extrême droite sont sorties victorieuses des élections législatives du 29 novembre, les formations de gauche indépendantistes et régionalistes gagnent du terrain. Un résultat qui témoigne autant de la r",
-     "image": "https://img.lemde.fr/2026/12/20/500/0/6000/3000/644/322/60/0/388385d_upload-1-zmaecpx7d7kx-afp-20261114-d7gv3dx-v2-highres-spainbasquepoliticsdemo.jpg"
-    },
-    {
-     "source": "Le Monde — Europe",
-     "titre": "En Espagne, la gauche se recompose autour des identités régionales",
-     "lien": "https://www.lemonde.fr/idees/article/2026/12/21/en-espagne-la-gauche-se-recompose-autour-des-identites-regionales_6824055_3232.html",
-     "resume": "Si la droite et l’extrême droite sont sorties victorieuses des élections législatives du 29 novembre, les formations de gauche indépendantistes et régionalistes gagnent du terrain. Un résultat qui témoigne autant de la r",
-     "image": "https://img.lemde.fr/2026/12/20/500/0/6000/3000/644/322/60/0/388385d_upload-1-zmaecpx7d7kx-afp-20261114-d7gv3dx-v2-highres-spainbasquepoliticsdemo.jpg"
-    },
-    {
-     "source": "Le Monde — idées",
-     "titre": "En Espagne, la gauche se recompose autour des identités régionales",
-     "lien": "https://www.lemonde.fr/idees/article/2026/12/21/en-espagne-la-gauche-se-recompose-autour-des-identites-regionales_6824055_3232.html",
-     "resume": "Si la droite et l’extrême droite sont sorties victorieuses des élections législatives du 29 novembre, les formations de gauche indépendantistes et régionalistes gagnent du terrain. Un résultat qui témoigne autant de la r",
-     "image": "https://img.lemde.fr/2026/12/20/500/0/6000/3000/644/322/60/0/388385d_upload-1-zmaecpx7d7kx-afp-20261114-d7gv3dx-v2-highres-spainbasquepoliticsdemo.jpg"
-    }
-   ],
-   "dossier": {
-    "contexte": "Lors des élections législatives espagnoles du 29 novembre 2026, la droite et l'extrême droite sont sorties victorieuses, mais les formations de gauche indépendantistes et régionalistes gagnent du terrain. La gauche se recompose autour des identités régionales, ce qui pourrait remodeler le paysage politique.",
-    "question": "La recomposition de la gauche espagnole autour des identités régionales peut-elle modifier l'équilibre politique national d'ici les prochaines élections générales ?",
-    "importance": 3,
-    "retenu": true,
-    "registre": "geopolitique",
-    "scenarios": {
-     "favorable": "Les forces de gauche régionalistes s'unissent et deviennent un acteur clé au Parlement, influençant les politiques de décentralisation et de reconnaissance des identités.",
-     "stable": "La recomposition reste fragmentée, sans impact majeur sur l'équilibre politique. La droite gouverne avec une majorité relative.",
-     "degrade": "Les tensions entre régions et l'État central s'aggravent, conduisant à une crise politique ou à des élections anticipées."
-    },
-    "horizon": "moyen",
-    "rationnel": "La question : la recomposition de la gauche espagnole autour des identités régionales peut-elle modifier l'équilibre politique national d'ici les prochaines élections générales ? L'issue est ouverte car les formations de gauche indépendantistes et régionalistes gagnent du terrain après les législatives du 29 novembre, tandis que la droite et l'extrême droite sont victorieuses. La capacité de ces forces à s'unir ou à influencer le gouvernement est incertaine. L'enjeu pour un lecteur français est l'impact sur la stabilité politique en Espagne et les relations avec les régions.",
-    "accroche": "La gauche espagnole se recompose autour des régions : vers un nouveau paysage politique ?",
-    "motif_ecart": "",
-    "doublon_de": null,
-    "note_enjeu": 3,
-    "a_verifier": "Confirmer les résultats exacts des législatives, les forces en présence, et les alliances possibles.",
-    "mots_cles": [
-     "Espagne",
-     "gauche",
-     "recomposition",
-     "identités régionales",
-     "indépendantistes",
-     "législatives 2026",
-     "droite",
-     "extrême droite"
-    ]
-   },
-   "decision": "écarté",
-   "motif": "porte 6 : section « Géopolitique » déjà approvisionnée (80 sujets en attente)",
-   "domaine": "geopolitique"
-  },
-  {
-   "id": "the-sensing-and-fusion-layer-who-should-wire-the-kill-chain-",
-   "rang": 58,
-   "titre_brut": "The Sensing and Fusion Layer: Who Should Wire the Kill Chain Together?",
-   "score": {
-    "couverture": 6.7,
-    "diversite": 2.5,
-    "profondeur": 20,
-    "fraicheur": 15,
-    "nouveaute": 15,
-    "total": 59.2
-   },
-   "theme": "climat-energie",
-   "saturation_theme": {
-    "theme": "climat-energie",
-    "editions_14j": 0
-   },
-   "registres_probables": [
-    "geopolitique"
-   ],
-   "medias": [
-    "War on the Rocks"
-   ],
-   "pays": [
-    "US"
-   ],
-   "familles": [
-    "fond"
-   ],
-   "date_la_plus_recente": "2026-12-21T09:00:07+00:00",
-   "articles": [
-    {
-     "source": "War on the Rocks",
-     "titre": "The Sensing and Fusion Layer: Who Should Wire the Kill Chain Together?",
-     "lien": "https://warontherocks.com/cogs-of-war/the-sensing-and-fusion-layer-who-should-wire-the-kill-chain-together/",
-     "resume": "Militaries have always had to piece together a picture of the battlefield from scattered sources. Drone swarms, hypersonic missiles, and a contested electromagnetic spectrum have made that much harder. Jim Rebesco (Striv"
-    }
-   ],
-   "dossier": {
-    "contexte": "",
-    "question": "",
-    "importance": 2,
-    "retenu": false,
-    "registre": "aucun",
-    "scenarios": {
-     "favorable": "",
-     "stable": "",
-     "degrade": ""
-    },
-    "horizon": "",
-    "rationnel": "",
-    "accroche": "",
-    "motif_ecart": "Il s'agit d'un article d'analyse militaire sur les chaînes de destruction, sans enjeu de fond immédiat ni problématique ouverte.",
-    "doublon_de": null,
-    "note_enjeu": 1,
-    "a_verifier": "",
-    "mots_cles": []
-   },
-   "decision": "écarté",
-   "motif": "porte 2 : ne relève d'aucun de nos domaines (« aucun »)",
-   "domaine": null
-  },
-  {
-   "id": "katherine-mansfield-1888-1923-pionniere-de-la-conscience-int",
-   "rang": 59,
-   "titre_brut": "Katherine Mansfield (1888-1923), pionnière de la conscience intérieure 1/4 : Portrait d’une nouvelliste qui vécut vite et fort",
-   "score": {
-    "couverture": 6.7,
-    "diversite": 2.5,
-    "profondeur": 20,
-    "fraicheur": 15,
-    "nouveaute": 15,
-    "total": 59.2
-   },
-   "theme": null,
-   "saturation_theme": {
-    "theme": null,
-    "editions_14j": 0
-   },
-   "registres_probables": [
-    "culture"
-   ],
-   "medias": [
-    "France Culture"
-   ],
-   "pays": [
-    "FR"
-   ],
-   "familles": [
-    "fond"
-   ],
-   "date_la_plus_recente": "2026-12-21T09:00:00+00:00",
-   "articles": [
-    {
-     "source": "France Culture",
-     "titre": "Katherine Mansfield (1888-1923), pionnière de la conscience intérieure 1/4 : Portrait d’une nouvelliste qui vécut vite et fort",
-     "lien": "https://www.radiofrance.fr/franceculture/podcasts/avec-philosophie/portrait-d-une-nouvelliste-qui-vecut-vite-et-fort-1262363",
-     "resume": "Faites place : Katherine Mansfield (morte à 34 ans) fait son entrée en Pléiade ! Il est temps de découvrir, ou redécouvrir son oeuvre novatrice, pleine d'élan, de vitalité, faite de nouvelles et de réflexions sur l'amour",
-     "image": "https://www.radiofrance.fr/pikapi/images/684cbf81-81e2-4c2f-9be9-dc5eb5ba56eb/720x405?webp=false"
-    }
-   ],
-   "dossier": {
-    "contexte": "",
-    "question": "",
-    "importance": 1,
-    "retenu": false,
-    "registre": "aucun",
-    "scenarios": {
-     "favorable": "",
-     "stable": "",
-     "degrade": ""
-    },
-    "horizon": "",
-    "rationnel": "",
-    "accroche": "",
-    "motif_ecart": "Il s'agit d'un portrait littéraire, sans enjeu de fond ni problématique ouverte.",
-    "doublon_de": null,
-    "note_enjeu": 0,
-    "a_verifier": "",
-    "mots_cles": []
-   },
-   "decision": "écarté",
-   "motif": "porte 2 : ne relève d'aucun de nos domaines (« aucun »)",
-   "domaine": null
-  },
-  {
-   "id": "la-circulation-du-rer-b-restera-fortement-perturbee-dans-les",
-   "rang": 60,
-   "titre_brut": "La circulation du RER B restera « fortement perturbée » dans les prochains jours après un incendie à Massy-Palaiseau",
-   "score": {
-    "couverture": 26.7,
-    "diversite": 2.5,
-    "profondeur": 0,
-    "fraicheur": 15,
-    "nouveaute": 15,
-    "total": 59.2
-   },
-   "theme": null,
-   "saturation_theme": {
-    "theme": null,
-    "editions_14j": 0
-   },
-   "registres_probables": [
-    "economie"
-   ],
-   "medias": [
-    "BFM",
-    "BFM TV",
-    "Le Figaro",
-    "Le Monde"
-   ],
-   "pays": [
-    "FR"
-   ],
-   "familles": [
-    "actu"
-   ],
-   "date_la_plus_recente": "2026-12-21T09:59:33+01:00",
-   "articles": [
-    {
-     "source": "Le Monde — économie",
-     "titre": "La circulation du RER B restera « fortement perturbée » dans les prochains jours après un incendie à Massy-Palaiseau",
-     "lien": "https://www.lemonde.fr/economie/article/2026/12/20/la-circulation-du-rer-b-restera-fortement-perturbee-dans-les-prochains-jours-apres-un-incendie-a-massy-palaiseau_6823776_3234.html",
-     "resume": "Des bus de substitution sont mis en place entre Bourg-la-Reine et Orsay-Ville. La RATP conseille aux usagers de privilégier le télétravail ou de reporter leurs déplacements.",
-     "image": "https://img.lemde.fr/2026/12/20/602/0/7223/3611/644/322/60/0/6671bed_upload-1-d7mvm5iqjk56-afp-20231218-34874xw-v1-highres-francetransportstrike.jpg"
-    },
-    {
-     "source": "Le Monde — entreprises",
-     "titre": "La circulation du RER B restera « fortement perturbée » dans les prochains jours après un incendie à Massy-Palaiseau",
-     "lien": "https://www.lemonde.fr/economie/article/2026/12/20/la-circulation-du-rer-b-restera-fortement-perturbee-dans-les-prochains-jours-apres-un-incendie-a-massy-palaiseau_6823776_3234.html",
-     "resume": "Des bus de substitution sont mis en place entre Bourg-la-Reine et Orsay-Ville. La RATP conseille aux usagers de privilégier le télétravail ou de reporter leurs déplacements.",
-     "image": "https://img.lemde.fr/2026/12/20/602/0/7223/3611/644/322/60/0/6671bed_upload-1-d7mvm5iqjk56-afp-20231218-34874xw-v1-highres-francetransportstrike.jpg"
-    },
-    {
-     "source": "Le Figaro — économie",
-     "titre": "RER B : la circulation reste perturbée sur la ligne ce lundi après un incendie à Massy-Palaiseau",
-     "lien": "https://www.lefigaro.fr/conjoncture/rer-b-la-circulation-reste-perturbee-sur-la-ligne-ce-lundi-apres-un-incendie-a-massy-palaiseau-20261221",
-     "resume": "En raison d’un incendie à Massy-Palaiseau, plusieurs perturbations sont prévues sur la ligne. Plusieurs solutions de remplacement sont proposées."
-    }
-   ],
-   "dossier": {
-    "contexte": "",
-    "question": "",
-    "importance": 2,
-    "retenu": false,
-    "registre": "aucun",
-    "scenarios": {
-     "favorable": "",
-     "stable": "",
-     "degrade": ""
-    },
-    "horizon": "",
-    "rationnel": "",
-    "accroche": "",
-    "motif_ecart": "Il s'agit d'un incident de transport local, sans enjeu de fond ni problématique ouverte.",
-    "doublon_de": null,
-    "note_enjeu": 0,
-    "a_verifier": "",
-    "mots_cles": []
-   },
-   "decision": "écarté",
-   "motif": "porte 2 : ne relève d'aucun de nos domaines (« aucun »)",
-   "domaine": null
   }
  ],
  "deja_traites": [
   {
    "titre_brut": "Présidentielle 2027 : autour du libéral David Lisnard, la reconstitution des réseaux Madelin",
    "edition_existante": "Présidentielle 2027 : les patrons du CAC 40 cherchent un champion libéral"
-  },
-  {
-   "titre_brut": "Israël : Gadi Eisenkot appelle l’opposition à se montrer « responsable » après une mobilisation violente contre son gouvernement lancée par Benyamin Nétanyahou",
-   "edition_existante": "Israël : Netanyahu peut-il renverser Eisenkot ?"
   },
   {
    "titre_brut": "Présidentielle 2027 : « David Lisnard surjoue l’écolophobie en sacrifiant aux mises en scène caractéristiques des droites extrêmes »",
@@ -5053,6 +5012,10 @@
   {
    "titre_brut": "Le gouvernement Lecornu peut-il résister à la censure après avoir déclenché l’article 49.3 sur le budget de la « Sécu » ? Explorez les différents scénarios avec notre simulateur",
    "edition_existante": "Budget 2027 : le gouvernement Lecornu va-t-il tenir cet automne ?"
+  },
+  {
+   "titre_brut": "Tsahal voué à «rester très longtemps» à Gaza selon Eisenkot, appel au calme après les manifestations pro-Nétanyahou… L’actu en Israël ce vendredi 18 décembre",
+   "edition_existante": "Israël : Netanyahu peut-il renverser Eisenkot ?"
   }
  ]
 }

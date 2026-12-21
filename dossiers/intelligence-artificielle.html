@@ -600,6 +600,16 @@
   .lect-rail b{ font-family:"JetBrains Mono",monospace; font-size:.95rem; font-weight:700; }
   .lect-rail i{ font-style:normal; font-size:.64rem; text-transform:uppercase; letter-spacing:.05em; color:var(--paper-dim); }
   .lect-rail li.ici{ color:var(--gold); }
+  .lect-jc{ position:relative; isolation:isolate; }
+  .lect-jc .jc-fond{ position:absolute; z-index:-1; inset:-6px -16px auto -16px; height:330px; margin:0; overflow:hidden; pointer-events:none; }
+  .lect-jc .jc-fond img{ width:100%; height:100%; object-fit:cover; display:block; animation:jc-ciel 24s ease-in-out infinite alternate; }
+  .lect-jc .jc-fond::after{ content:""; position:absolute; inset:0; background:linear-gradient(to bottom, rgba(14,12,9,.35) 0, rgba(14,12,9,.55) 55%, var(--ink,#0e0c09) 100%); }
+  .lect-jc .jc-fond figcaption{ position:absolute; z-index:1; right:20px; top:10px; font-family:"JetBrains Mono",monospace; font-size:.58rem; color:rgba(255,255,255,.7); }
+  .lect-jc .jc-titre, .lect-jc .jc-phrase{ text-shadow:0 1px 12px rgba(0,0,0,.7); }
+  .lect-jc .jc-phrase{ color:var(--paper); }
+  @keyframes jc-ciel{ to{ transform:scale(1.08) translateY(-6px); } }
+  @media (prefers-reduced-motion:reduce){ .lect-jc .jc-fond img{ animation:none; } }
+  @media (min-width:700px){ .lect-scene .lect-jc{ padding:18px 24px 8px; } .lect-jc .jc-fond{ inset:0 0 auto 0; height:320px; border-radius:18px 18px 0 0; } }
   .lect-rail .pt.pt-meteo{ width:auto; height:auto; border:0; background:none; box-shadow:none; font-size:1.05rem; line-height:1; }      /* météo du jour sur la frise */
   .lect-rail li.ici .pt.pt-meteo::before{ display:none; }
   .lect-rail li.ici .pt.pt-meteo{ transform:scale(1.25); filter:drop-shadow(0 0 6px rgba(220,169,79,.6)); }
