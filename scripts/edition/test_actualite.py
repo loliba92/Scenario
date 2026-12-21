@@ -1304,3 +1304,15 @@ class PhotoMeteoTest(unittest.TestCase):
         for nom in ("tempete", "pluie", "partage", "eclaircies", "soleil"):
             self.assertIn(f"'{nom}'", a.JS_LECTEUR)
             self.assertTrue((racine / "assets" / "meteo" / f"{nom}.jpg").exists(), nom)
+
+
+class DoublonsEvidentsTest(unittest.TestCase):
+    def test_meme_nouvelle_deux_jours_fusionnee_sans_modele(self):
+        d = {"genere_le": "2026-12-21", "jours": {
+            "2026-12-21": [{"id": "b", "titre": "x", "titre_fr": "Trump menace de retirer les troupes américaines de Corée du Sud", "medias": ["A"], "recent": "2026-12-21"}],
+            "2026-12-19": [{"id": "a", "titre": "y", "titre_fr": "Trump menace de retirer les troupes américaines de Corée du Sud en raison du déficit commercial",
+                            "medias": ["A", "B", "C"], "recent": "2026-12-19"},
+                           {"id": "c", "titre": "z", "titre_fr": "La Corée du Sud demande au Japon d'aligner sa défense", "medias": ["A"]}]}}
+        self.assertEqual(a.regrouper_doublons(d, appel=lambda p: {"groupes": []}, journal=lambda *_: None), 1)
+        self.assertEqual(d["jours"]["2026-12-21"][0].get("doublon_de"), "a")
+        self.assertNotIn("doublon_de", d["jours"]["2026-12-19"][1])

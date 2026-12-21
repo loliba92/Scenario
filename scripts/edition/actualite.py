@@ -1050,20 +1050,21 @@ def regrouper_doublons(donnees: dict, appel=None, journal=print) -> int:
     """Une même nouvelle titrée de deux façons (« La Fed… » / « La Réserve fédérale… ») ne compte qu'une fois : la fiche la plus reprise
     est gardée et reçoit les médias et les articles des autres ; les autres sont marquées `doublon_de` et ne sont plus montrées ni comptées.
     Garde : deux titres regroupés doivent partager au moins un mot de 4 lettres. Renvoie le nombre de fiches fusionnées ; ne lève jamais."""
+    evidents = doublons_evidents(fiches_a_comparer(donnees), journal)      # d'abord le filet gratuit, puis le modèle sur le reste
     cible = fiches_a_comparer(donnees)
     if len(cible) < 2:
-        return 0
+        return evidents
     if donnees.get("doublons_vus") == empreinte_doublons(cible):
-        return 0                             # mêmes fiches qu'au passage précédent : rien de nouveau à comparer (appel payant évité)
+        return evidents                             # mêmes fiches qu'au passage précédent : rien de nouveau à comparer (appel payant évité)
     if appel is None:
         cle = os.environ.get("OPENROUTER_API_KEY")
         if not cle:
-            return 0
+            return evidents
         try:
             appel = _appel_modele(MODELE_VERIF, cle)
         except Exception as err:        # noqa: BLE001
             journal(f"Recherche de doublons ignorée ({type(err).__name__})")
-            return 0
+            return evidents
     rep = None
     for essai in (1, 2):
         try:
@@ -1073,7 +1074,7 @@ def regrouper_doublons(donnees: dict, appel=None, journal=print) -> int:
             if essai == 2:
                 journal(f"Recherche de doublons ignorée ({type(err).__name__}: {str(err)[:80]})")
     if rep is None:
-        return 0
+        return evidents
     par_id = {it["id"]: it for it in cible}
     fusionnees = 0
     for groupe in (rep or {}).get("groupes", []):
@@ -1099,7 +1100,34 @@ def regrouper_doublons(donnees: dict, appel=None, journal=print) -> int:
             fusionnees += 1
             journal(f"Doublon fusionné : {(it.get('titre_fr') or it['titre'])[:60]} → {(gardee.get('titre_fr') or gardee['titre'])[:60]}")
     donnees["doublons_vus"] = empreinte_doublons(fiches_a_comparer(donnees))      # après fusion : le passage suivant n'a rien à refaire
-    journal(f"Doublons : {fusionnees} fiche(s) fusionnée(s)")
+    journal(f"Doublons : {fusionnees + evidents} fiche(s) fusionnée(s)")
+    return fusionnees + evidents
+
+
+MOTS_VIDES = {"dans", "pour", "avec", "sans", "selon", "apres", "avant", "contre", "entre", "leur", "leurs", "elle", "elles", "sont", "etre",
+              "cette", "plus", "moins", "tres", "nouvelle", "nouveau", "nouvelles", "nouveaux"}
+
+
+def _mots_titre(it: dict) -> set[str]:
+    return {m for m in norm(it.get("titre_fr") or it.get("titre") or "").split() if len(m) >= 4 and m not in MOTS_VIDES}
+
+
+def doublons_evidents(cible: list[dict], journal=print) -> int:
+    """Filet sans modèle (gratuit) : deux fiches dont les titres partagent au moins 5 mots porteurs et 80 % des mots du plus court
+    sont la même nouvelle (21 décembre 2026 : « Trump menace de retirer les troupes américaines de Corée du Sud » montré le 19
+    puis de nouveau le 21 avec l'étiquette « Nouveau »). La fiche la plus reprise est gardée et absorbe l'autre."""
+    fusionnees = 0
+    for i, x in enumerate(cible):
+        for y in cible[i + 1:]:
+            if x.get("doublon_de") or y.get("doublon_de"):
+                continue
+            mx, my = _mots_titre(x), _mots_titre(y)
+            commun = mx & my
+            if len(commun) >= 5 and len(commun) >= 0.8 * min(len(mx), len(my)):
+                gardee, autre = sorted((x, y), key=lambda it: (len(it.get("medias") or []), it.get("recent") or ""), reverse=True)
+                absorber(gardee, autre)
+                fusionnees += 1
+                journal(f"Doublon évident fusionné : {(autre.get('titre_fr') or autre['titre'])[:60]} → {(gardee.get('titre_fr') or gardee['titre'])[:60]}")
     return fusionnees
 
 
@@ -2272,10 +2300,10 @@ JS_LECTEUR = """<script>
   function couleur(p) { var bleu = [47, 111, 224], rouge = [224, 68, 58]; return 'rgb(' + bleu.map(function (b, k) { return Math.round(b + (rouge[k] - b) * p / 100); }).join(',') + ')'; }
   // Bulletin météo des marchés : bleu froid (risk off) → rouge chaud (risk on). Cadran animé, score qui défile.
   // Photo de fond (assets/meteo, photos Pexels libres de droits) : [fichier, photographe].
-  var METEO = [[20, '⛈️', 'Tempête sur les marchés', 'Les investisseurs courent aux abris.', 'tempete', 'Salem Raju'],
-               [40, '🌧️', 'Temps gris sur les marchés', 'Les nouvelles inquiètent, on se protège.', 'pluie', 'Onur Kara'],
+  var METEO = [[20, '⛈️', 'Tempête sur l’actualité', 'Les investisseurs courent aux abris.', 'tempete', 'Salem Raju'],
+               [40, '🌧️', 'Temps gris sur l’actualité', 'Les nouvelles inquiètent, on se protège.', 'pluie', 'Onur Kara'],
                [61, '⛅', 'Ciel partagé', 'Ni panique, ni euphorie.', 'partage', 'Devyn Breslin'],
-               [81, '🌤️', 'Éclaircies sur les marchés', 'Les nouvelles rassurent, l’appétit revient.', 'eclaircies', 'Bejan Adrian'],
+               [81, '🌤️', 'Éclaircies sur l’actualité', 'Les nouvelles rassurent, l’appétit revient.', 'eclaircies', 'Bejan Adrian'],
                [101, '☀️', 'Grand soleil', 'Les investisseurs foncent.', 'soleil', 'Lisa Simpson']];
   function meteoDe(sc) { var x = Math.max(0, Math.min(100, sc)); return METEO.filter(function (m) { return x < m[0]; })[0]; }
   function carteJour(d) {
