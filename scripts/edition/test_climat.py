@@ -385,3 +385,12 @@ class SansBandeTest(unittest.TestCase):
         self.assertIsNone(c.position_risque({"domaine": "culture-divertissement", "climat": avis}))
         self.assertIsNone(c.position_risque({"domaine": "sport", "climat": avis}))
         self.assertIsNotNone(c.position_risque({"domaine": "international", "climat": avis}))
+
+
+class PhotoMeteoPageTest(unittest.TestCase):
+    def test_photo_du_temps_et_credit(self):
+        import climat as c
+        self.assertEqual(c.photo_meteo(14), ("assets/meteo/tempete.jpg", "Salem Raju"))
+        self.assertEqual(c.photo_meteo(90)[0], "assets/meteo/soleil.jpg")
+        for i in range(5):
+            self.assertTrue((Path(__file__).resolve().parents[2] / f"assets/meteo/{c.PHOTOS_METEO[i][0]}.jpg").exists())

@@ -2228,8 +2228,7 @@ def rendre_fil(donnees: dict, histo_climat: dict | None = None) -> str:
 
 REMBOBINE_PAR_JOUR = 20        # comme MAX_JOUR du lecteur
 BOUTON_REMBOBINE = ('<p class="lect-zone"><button type="button" class="lect-ouvrir" id="lect-ouvrir" aria-haspopup="dialog" hidden>'
-                    '<svg class="lect-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11 6v12L2.5 12zM21.5 6v12L13 12z"/></svg>On rembobine</button>'
-                    '<span class="lect-aide" id="lect-aide" hidden>Les temps forts de la semaine, une carte à la fois.</span></p>')
+                    '<svg class="lect-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11 6v12L2.5 12zM21.5 6v12L13 12z"/></svg>On rembobine</button></p>')
 
 
 def source_rembobine(donnees: dict) -> str:
