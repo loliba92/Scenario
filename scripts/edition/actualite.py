@@ -468,6 +468,10 @@ def fusionner(histo: dict, veille: dict, archives: list[dict] | None = None) -> 
                 it["incoherent"] = ancien["incoherent"]
             if ancien.get("doublon_de"):                       # doublon déjà fusionné : la marque survit, la fiche gardée reçoit de nouveau ses médias
                 it["doublon_de"] = ancien["doublon_de"]
+    # Une fiche déjà montrée ce jour-là reste au jour où elle a paru, même si la veille ne la remonte plus à ce passage.
+    # Sans cela elle disparaissait du jour, son identifiant n'était plus « déjà vu » et elle revenait le lendemain en « Nouveau ».
+    presents = {it["id"] for it in items}
+    items += [ancien for i, ancien in anciens.items() if i not in presents and i not in deja]
     par_id = {it["id"]: it for it in items}
     for it in items:
         cible = par_id.get(it.get("doublon_de") or "")
@@ -1347,7 +1351,8 @@ PHRASES_VIDES = {"Une édition de Scénario traite déjà ce sujet de fond."}
 
 def guillemets(s) -> str:
     """Guillemets droits "…" → guillemets français « … » (titres et résumés des modèles ou des médias)."""
-    return re.sub(r'"\s*([^"]{1,300}?)\s*"', r"« \1 »", str(s if s is not None else ""))
+    s = re.sub(r'"\s*([^"]{1,300}?)\s*"', r"« \1 »", str(s if s is not None else ""))
+    return re.sub(r"\s*»", " »", re.sub(r"«\s*", "« ", s))          # « avec espaces » : typo() les rend insécables
 
 
 def resume_de_secours(it: dict) -> str:
@@ -2124,6 +2129,150 @@ def rendre_contenu(donnees: dict, histo_themes: dict | None = None, registre_the
     h.append(JS_LECTEUR)
     h.append(JS_CADRAGE)
     return "\n".join(x for x in h if x)
+
+
+# ---------------------------------------------------------------- fil simple (21 décembre 2026)
+# Page « L'actualité » réduite à un fil, comme Google Actualités : les jours du plus récent au plus ancien, chacun avec sa météo,
+# et dans chaque jour les actualités de la plus à la moins importante. Toucher une carte ouvre l'article du média.
+# Plus d'onglets, de filtres ni de lecteur « On rembobine » sur cette page.
+
+FIL_PAS = 12          # cartes affichées d'un coup ; les suivantes arrivent en faisant défiler
+
+
+def edition_de(it: dict) -> str:
+    """Page de l'édition qui a traité le sujet (« archives/AAAA-MM-JJ.html »), ou "" s'il n'y en a pas."""
+    c = it.get("couverture") or {}
+    d = c.get("date") or ""
+    return f"archives/{d}.html" if c.get("etat") in ("traite", "deja") and re.match(r"^\d{4}-\d{2}-\d{2}$", d) else ""
+
+
+def carte_fil(it: dict, aujourdhui: dt.date, grande: bool = False) -> str:
+    """Une carte du fil : photo, titre, média et heure. Toute la carte est un lien vers l'article du média ;
+    sans article, vers l'édition de Scénario qui a traité le sujet ; sinon pas de carte."""
+    vus, uniques = set(), []
+    for l in it.get("liens") or []:
+        if isinstance(l, dict) and l.get("url") and l.get("source") not in vus:
+            vus.add(l.get("source"))
+            uniques.append(l)
+    if not uniques:
+        if not edition_de(it):
+            return ""
+        uniques = [{"url": edition_de(it), "source": "Scénario", "interne": True}]
+    l = lien_principal(uniques)
+    titre = it.get("titre_fr") or it["titre"]
+    quand = it.get("recent") or it.get("date") or ""
+    theme = f' data-theme="{themes.slug(it["theme"])}"' if it.get("theme") else ""
+    autres = len(uniques) - 1
+    return (f'<article class="fl{" fl-grande" if grande else ""}" id="n-{e(it["id"])}" data-date="{e(date_de(it))}"{theme}>'
+            + (f'<a class="fl-a" href="{e(l["url"])}" aria-label="{e(titre)}, l’édition de Scénario">' if l.get("interne") else
+               f'<a class="fl-a" href="{e(l["url"])}" target="_blank" rel="noopener noreferrer" aria-label="{e(titre)}, sur {e(l.get("source") or "le site du média")} (nouvel onglet)">')
+            + photo(it, verdict(it, aujourdhui), alt=titre)
+            + f'<div class="fl-txt"><h3 class="fl-t">{typo(guillemets(titre))}</h3>'
+            f'<p class="fl-src"><b>{e(l.get("source") or "")}</b>'
+            + (f'<span class="fl-plus"> et {autres}\u00a0autre{"s" if autres > 1 else ""}</span>' if autres else "")
+            + (f' · <time datetime="{e(quand)}">{e(anciennete(it, aujourdhui))}</time>' if quand else "")
+            + '</p></div></a></article>')
+
+
+def entete_jour(jour: str, histo: dict) -> str:
+    d = date_iso(jour)
+    k = (histo.get("jours") or {}).get(jour)
+    meteo = ""
+    if k and k.get("score") is not None:
+        ico, titre, _ = climat.meteo(k["score"])
+        meteo = f'<a class="fl-meteo" href="climat.html"><span aria-hidden="true">{ico}</span> {e(titre)}</a>'
+    return f'<h2 class="fl-jour"><span class="fl-jour-d">{e(jour_long(d)[0].upper() + jour_long(d)[1:])}</span>{meteo}</h2>'
+
+
+def rendre_fil(donnees: dict, histo_climat: dict | None = None) -> str:
+    aujourdhui = date_iso(donnees["genere_le"])
+    histo = histo_climat if histo_climat is not None else climat.charger()
+    sources = donnees.get("sources") or {}
+    par_jour: dict[str, list[dict]] = {}
+    for it in la_semaine(donnees):                     # déjà classées de la plus à la moins importante
+        par_jour.setdefault(date_de(it) or donnees["genere_le"], []).append(it)
+    h = ['<main id="contenu" class="fil">',
+         '<section class="hero actu-hero"><div class="wrap">',
+         f'<p class="actu-label"><time datetime="{e(donnees["genere_le"])}">{e(jour_complet(aujourdhui).replace(f" {aujourdhui.year}", ""))}</time> · '
+         f'{e(f"{int(sources.get("articles_lus") or 0):,}".replace(",", "\u00a0"))}\u00a0articles lus</p>',
+         "<h1>L'actualité</h1>",
+         '<p class="actu-sous">Touchez une actualité pour lire l’article.</p>',
+         "</div></section>",
+         '<div class="wrap fil-z"><p class="fil-theme" id="fil-theme" hidden>Thème : <strong></strong> <a href="actualite.html">Tout afficher</a></p>']
+    for jour in sorted(par_jour, reverse=True):
+        cartes = [c for c in (carte_fil(it, aujourdhui, grande=(k == 0)) for k, it in enumerate(par_jour[jour])) if c]
+        if cartes:
+            h.append(f'<section class="fl-j" data-jour="{e(jour)}">' + entete_jour(jour, histo) + "".join(cartes) + "</section>")
+    h.append('<p class="fil-fin" id="fil-fin" hidden>Vous êtes à jour. <a href="archives.html">Lire les scénarios</a></p>'
+             '<div id="fil-suite" aria-hidden="true"></div></div></main>')
+    h.append(JS_FIL)
+    h.append(JS_CADRAGE)
+    return "\n".join(h)
+
+
+JS_FIL = """<script>
+(function () {
+  // Fil sans fin : FIL_PAS cartes d'abord, les suivantes quand on approche du bas. Tout est déjà dans la page (lisible sans JavaScript).
+  var PAS = %d, cartes = Array.prototype.slice.call(document.querySelectorAll('.fil .fl')), n = 0;
+  var jours = Array.prototype.slice.call(document.querySelectorAll('.fil .fl-j')), fin = document.getElementById('fil-fin');
+  var m = /[?&]theme=([a-z0-9-]+)/.exec(location.search), theme = m ? m[1] : '';
+  function montrer(k) {
+    n = Math.min(cartes.length, k);
+    cartes.forEach(function (c, i) { c.hidden = i >= n; });
+    jours.forEach(function (j) { j.hidden = !j.querySelector('.fl:not([hidden])'); });
+    if (fin) fin.hidden = n < cartes.length;
+  }
+  if (theme) {                                   // lien « thème » de l'accueil : seulement les actualités de ce thème
+    cartes = cartes.filter(function (c) { var ok = c.getAttribute('data-theme') === theme; if (!ok) c.remove(); return ok; });
+    var b = document.getElementById('fil-theme');
+    if (b) { b.hidden = false; b.querySelector('strong').textContent = theme.replace(/-/g, ' '); }
+    montrer(cartes.length); return;
+  }
+  var cible = location.hash && document.getElementById(location.hash.slice(1));   // lien vers une actualité précise : on l'affiche
+  var k0 = cible ? cartes.indexOf(cible) + 1 : 0;
+  montrer(Math.max(PAS, k0));
+  if (cible) setTimeout(function () { cible.scrollIntoView(); }, 50);
+  var bas = document.getElementById('fil-suite');
+  if ('IntersectionObserver' in window && bas) {
+    new IntersectionObserver(function (es) { if (es[0].isIntersecting && n < cartes.length) montrer(n + PAS); }, { rootMargin: '900px 0px' }).observe(bas);
+  } else montrer(cartes.length);
+})();
+</script>""" % FIL_PAS
+
+
+CSS_FIL = """
+  .fil .actu-hero h1{ margin-bottom:4px; }
+  .fil-z > *{ max-width:760px; }
+  .fil-theme{ margin:0 0 14px; color:var(--paper-dim); } .fil-theme strong{ color:var(--paper); text-transform:capitalize; } .fil-theme a{ color:var(--gold); margin-left:8px; }
+  .fl-j{ margin:0 0 8px; }
+  .fl-jour{ display:flex; align-items:baseline; justify-content:space-between; gap:4px 12px; flex-wrap:wrap;
+    margin:0; padding:18px 0 10px; border-bottom:1px solid var(--hairline,rgba(255,255,255,.1));
+    font-family:"JetBrains Mono",monospace; font-size:.74rem; letter-spacing:.08em; text-transform:uppercase; color:var(--gold); font-weight:600; }
+  .fl-meteo{ font-family:Inter,system-ui,sans-serif; text-transform:none; letter-spacing:0; font-size:.84rem; font-weight:500; color:var(--paper-dim); text-decoration:none; white-space:nowrap; }
+  .fl-meteo:hover{ color:var(--gold); }
+  .fl{ border-bottom:1px solid var(--hairline,rgba(255,255,255,.08)); }
+  .fl-a{ display:grid; grid-template-columns:minmax(0,1fr) 112px; grid-template-areas:"txt fig"; gap:14px; align-items:start; padding:16px 0; color:inherit; text-decoration:none; }
+  .fl-a:hover .fl-t{ color:var(--gold); }
+  .fl-a:focus-visible{ outline:2px solid var(--gold); outline-offset:4px; border-radius:6px; }
+  .fl .nw-fig{ grid-area:fig; position:relative; margin:0; width:112px; aspect-ratio:1; border-radius:12px; overflow:hidden; background:var(--surface-2,#1b1813); }
+  .fl .nw-fig img{ width:100%; height:100%; object-fit:cover; display:block; }
+  .fl .nw-fig figcaption{ display:none; }
+  .fl .nw-repli{ position:absolute; inset:0; display:flex; align-items:center; justify-content:center; color:var(--gold); opacity:.6; }
+  .fl .nw-repli .dm-ic{ width:34px; height:34px; }
+  .fl .nw-fig img + figcaption, .fl .nw-fig:has(img) .nw-repli{ display:none; }
+  .fl-txt{ grid-area:txt; min-width:0; }
+  .fl-t{ margin:0 0 8px; font-family:"Fraunces",Georgia,serif; font-weight:600; font-size:1.08rem; line-height:1.3; color:var(--paper); }
+  .fl-src{ margin:0; font-size:.82rem; color:var(--paper-dim); }
+  .fl-src b{ color:var(--paper); font-weight:600; }
+  .fl-grande .fl-a{ grid-template-columns:1fr; grid-template-areas:"fig" "txt"; gap:12px; }
+  .fl-grande .nw-fig{ width:100%; aspect-ratio:16/9; border-radius:16px; }
+  .fl-grande .nw-fig figcaption{ display:block; position:absolute; right:8px; bottom:8px; font-family:"JetBrains Mono",monospace; font-size:.58rem; color:#fff;
+    background:rgba(0,0,0,.55); padding:2px 6px; border-radius:4px; }
+  .fl-grande .fl-t{ font-size:1.42rem; line-height:1.22; }
+  .fil-fin{ text-align:center; color:var(--paper-dim); margin:28px 0 40px; } .fil-fin a{ color:var(--gold); }
+  @media (min-width:700px){ .fl-a{ grid-template-columns:minmax(0,1fr) 150px; } .fl .nw-fig{ width:150px; aspect-ratio:4/3; } .fl-grande .nw-fig{ width:100%; aspect-ratio:16/7; }
+    .fl-t{ font-size:1.16rem; } .fl-grande .fl-t{ font-size:1.7rem; } }
+"""
 
 
 def export_plat(donnees: dict) -> list[dict]:
@@ -3328,8 +3477,8 @@ def rendre_page(donnees: dict, histo_themes: dict | None = None, registre_themes
     page = gabarit
     for cle, val in (("{{TITRE}}", titre), ("{{DESCRIPTION}}", description), ("{{URL}}", URL)):
         page = page.replace(cle, e(val))
-    page = page.replace("{{CSS_PAGE}}", CSS_PAGE + themes.CSS + climat.CSS).replace("{{JSONLD}}", json_ld(donnees))
-    return page.replace("{{CONTENU}}", rendre_contenu(donnees, histo_themes, registre_themes))
+    page = page.replace("{{CSS_PAGE}}", CSS_PAGE + CSS_FIL).replace("{{JSONLD}}", json_ld(donnees))
+    return page.replace("{{CONTENU}}", rendre_fil(donnees))
 
 
 def maj_sitemap(texte: str, jour: str) -> str:

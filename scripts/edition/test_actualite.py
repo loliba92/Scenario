@@ -166,6 +166,14 @@ class HistoriqueTest(unittest.TestCase):
                         veille("2026-12-06", [cand("fr"), cand("neuf", rang=2)]), ARCHIVES)
         self.assertEqual([i["id"] for i in d["jours"]["2026-12-06"]], ["neuf"])
 
+    def test_fiche_sortie_de_la_veille_reste_au_jour_et_ne_revient_pas_le_lendemain(self):
+        # Cas Walthéry : vue à 13 h, absente du passage de 18 h, elle revenait le lendemain en « Nouveau ».
+        d = a.fusionner({}, veille("2026-12-05", [cand("fr"), cand("bd", "Un auteur de bande dessinée est mort", rang=2)]), ARCHIVES)
+        d = a.fusionner(d, veille("2026-12-05", [cand("fr")]), ARCHIVES)
+        self.assertEqual([i["id"] for i in d["jours"]["2026-12-05"]], ["fr", "bd"])
+        d = a.fusionner(d, veille("2026-12-06", [cand("bd", "Un auteur de bande dessinée est mort"), cand("neuf", rang=2)]), ARCHIVES)
+        self.assertEqual([i["id"] for i in d["jours"]["2026-12-06"]], ["neuf"])
+
     def test_garde_sept_jours(self):
         d = {}
         for n in range(1, 10):
@@ -306,28 +314,32 @@ class RenduTest(unittest.TestCase):
         self.assertIn("&lt;script&gt;", page)
         self.assertNotIn("{{", page)
 
-    def test_mode_lecture_present_et_sans_doublon_de_contenu(self):
+    def test_fil_simple_sans_lecteur_ni_filtres(self):
         page = a.rendre_page(self.donnees())
-        self.assertIn('id="lect-ouvrir"', page)
-        self.assertIn("On rembobine</button>", page)
-        self.assertEqual(page.count('id="liste-semaine"'), 1)      # le lecteur clone à l'exécution : rien n'est dupliqué dans le HTML
-        for libelle in ("Précédente", "Suivante", "Recommencer"):
-            self.assertIn(libelle, page)
-        self.assertIn("ArrowRight", page)
-        self.assertIn("Escape", page)
-        self.assertIn("lect-nav-suiv", page)                     # flèches cliquables sur la photo (ordinateur)
-        self.assertIn("lect-rk", page)                           # risk on / risk off repris dans le bandeau
-        self.assertIn("lect-jour", page)                         # dates de la frise cliquables
-        self.assertIn("lect-imp", page)                          # niveau d'importance affiché, lecture par date
-        self.assertIn("On rembobine", page)                       # frise des 7 jours au-dessus de chaque actualité lue
+        self.assertIn('<main id="contenu" class="fil">', page)
+        self.assertIn("<h1>L'actualité</h1>", page)
+        for ancien in ('id="lect-ouvrir"', "On rembobine</button>", 'id="liste-semaine"', 'id="f-nouv"', 'class="puce"'):
+            self.assertNotIn(ancien, page)                     # plus de lecteur, d'onglets ni de filtres : un seul fil
+        self.assertEqual(page.count('class="fl fl-grande"'), 1)  # une grande carte en tête du jour
+        self.assertIn("var PAS = %d" % a.FIL_PAS, page)          # chargement progressif
+        self.assertIn("IntersectionObserver", page)
+
+    def test_carte_ouvre_le_premier_article(self):
+        d = self.donnees()
+        it = d["jours"]["2026-12-06"][0]
+        carte = a.carte_fil(it, a.dt.date(2026, 12, 6))
+        self.assertIn(f'id="n-{it["id"]}"', carte)
+        self.assertIn(f'href="{it["liens"][0]["url"]}" target="_blank" rel="noopener noreferrer"', carte)
+        self.assertIn("(nouvel onglet)", carte)                 # annoncé aux lecteurs d'écran, pas affiché
+        self.assertEqual(a.carte_fil(dict(it, liens=[], couverture={"etat": "non"}), a.dt.date(2026, 12, 6)), "")   # sans article ni édition, pas de carte
+        traite = a.carte_fil(dict(it, liens=[], couverture={"etat": "traite", "date": "2026-12-02", "titre": "x"}), a.dt.date(2026, 12, 6))
+        self.assertIn('href="archives/2026-12-02.html" aria-label=', traite)          # sujet déjà traité : la carte mène à l'édition
+        self.assertNotIn("_blank", traite)
 
     def test_drapeaux_et_blocs(self):
         page = a.rendre_page(self.donnees())
-        self.assertNotIn("Pas de scénario", page)          # on ne signale que ce qui existe
-        for attendu in ("Scénario en préparation pour le mercredi 9 décembre", "Sur Scénario", "Les 7 derniers jours",
-                        "À la une", "Un test d&#x27;explication", 'rel="canonical" href="https://lesscenarios.fr/actualite.html"',
-                        "CollectionPage", "BreadcrumbList", 'id="liste-semaine"',
-                        'class="puce" data-dom="tous"', 'data-sc="oui"', 'data-sc="non"', 'id="compteur"', "<main"):
+        for attendu in ('rel="canonical" href="https://lesscenarios.fr/actualite.html"', "CollectionPage", "BreadcrumbList",
+                        'class="fl-jour"', 'href="climat.html"', 'id="fil-fin"', "Lire les scénarios", "<main"):
             self.assertIn(attendu, page)
 
     def test_au_dela_de_sept_jours_rien_n_est_affiche(self):
@@ -338,19 +350,6 @@ class RenduTest(unittest.TestCase):
         page = a.rendre_page(d)
         self.assertNotIn('data-date="2026-12-06"', page)
         self.assertNotIn("Plus ancien", page)
-
-    def test_badge_nouveau_et_filtre(self):
-        d = self.donnees()
-        ancien = a.construire_item(cand("vieux", "Un sujet apparu la veille et déjà connu des lecteurs ici"), PROCHAINS, ARCHIVES, "2026-12-05")
-        d["jours"]["2026-12-05"] = [ancien]
-        page = a.rendre_page(d)
-        self.assertIn('id="f-nouv"', page)                              # le filtre « Nouveautés »
-        self.assertIn('data-dernier="2026-12-06"', page)                # jour du dernier passage, repris par le navigateur
-        self.assertIn('class="nw-new">Nouveau<', page)
-        carte_ancienne = page[page.index('data-id="vieux"') - 400:page.index('data-id="vieux"')]
-        self.assertNotIn("is-new", carte_ancienne)                       # une actualité d'un passage antérieur n'est pas marquée
-        self.assertIn('data-passage="2026-12-05"', page)
-        self.assertRegex(page, r'class="nw[^"]* is-new" data-passage="2026-12-06"')
 
     def test_liens_externes_securises(self):
         self.assertIn('target="_blank" rel="noopener noreferrer"', a.rendre_page(self.donnees()))

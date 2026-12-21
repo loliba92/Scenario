@@ -10,7 +10,7 @@ import actualite_diffusion as d  # noqa: E402
 
 def item(id_, note, domaine="international", en_clair="Un résumé qui donne le contexte de l'actualité du jour.", **extra):
     return {"id": id_, "titre": f"Titre {id_}", "titre_fr": f"Titre {id_} & suite", "domaine": domaine, "score": 10, "note": note,
-            "medias": [], "liens": [], "date": "2026-12-07", "recent": "2026-12-07T05:00:00Z", "en_clair": en_clair,
+            "medias": [], "liens": [{"source": "Le Monde", "url": f"https://www.lemonde.fr/{id_}.html", "titre": f"Titre {id_}"}], "date": "2026-12-07", "recent": "2026-12-07T05:00:00Z", "en_clair": en_clair,
             "couverture": {"etat": "non", "raison": "fait"}, **extra}
 
 
@@ -40,7 +40,7 @@ class AccueilTest(unittest.TestCase):
 
     def test_marque_scenario_prevu_ou_publie(self):
         pre = item("a", 5, couverture={"etat": "prevu", "date": "2026-12-09", "titre": "x"})
-        pub = item("b", 4, "sport", couverture={"etat": "traite", "date": "2026-12-05", "titre": "y"})
+        pub = item("b", 4, "sport", liens=[], couverture={"etat": "traite", "date": "2026-12-05", "titre": "y"})
         bloc = d.bloc_accueil(donnees(pre, pub, item("c", 3, "economie-entreprises")))
         self.assertIn("Scénario en préparation pour le 9 décembre", bloc)
         self.assertIn("Scénario publié", bloc)
@@ -126,7 +126,7 @@ class AccueilTest(unittest.TestCase):
 
 class AccueilVisibleSurLaPageTest(unittest.TestCase):
     def test_la_page_montre_les_memes_trois_que_l_accueil(self):
-        """Une seule fonction de choix : l'accueil et le haut de la page actualité affichent les mêmes trois actualités (la page en montre cinq au total)."""
+        """Les trois actualités de l'accueil existent sur la page actualité, une seule fois chacune (les liens #n-… y arrivent)."""
         doms = ["sport", "international", "economie-entreprises", "culture-divertissement", "tech-numerique", "autre"]
         autres = [item(f"i{n}", 1 + n % 3, doms[n % 6], recent=f"2026-12-07T{10 + n:02d}:00:00Z") for n in range(12)]
         vedette = item("vedette", 1, "culture-divertissement", recent="2026-12-07T01:00:00Z", une=True)
@@ -134,13 +134,11 @@ class AccueilVisibleSurLaPageTest(unittest.TestCase):
         bloc = d.bloc_accueil(donnees_)
         self.assertIn("n-vedette", bloc)
         page = d.a.rendre_page(donnees_)
-        haut = page.partition('id="le-fil"')[0]
         import re
         sur_accueil = re.findall(r'#n-([\w-]+)"', bloc)
         self.assertEqual(len(set(sur_accueil)), 3)
         for i in sur_accueil:
-            self.assertEqual(haut.count(f'id="n-{i}"'), 1)
-            self.assertEqual(page.count(f'id="n-{i}"'), 1)          # jamais répétée plus bas
+            self.assertEqual(page.count(f'id="n-{i}"'), 1)          # présente, jamais répétée
 
 
 class FluxTest(unittest.TestCase):
@@ -163,7 +161,7 @@ class FluxTest(unittest.TestCase):
         self.assertEqual(d.rendre_flux(donnees(item("a", 5, en_clair=""))).count("<item>"), 0)
 
     def test_scenario_publie_donne_le_lien_de_l_edition(self):
-        xml_ = d.rendre_flux(donnees(item("a", 5, couverture={"etat": "traite", "date": "2026-12-05", "titre": "y"})))
+        xml_ = d.rendre_flux(donnees(item("a", 5, liens=[], couverture={"etat": "traite", "date": "2026-12-05", "titre": "y"})))
         self.assertIn("archives/2026-12-05.html", xml_)
 
     def test_edition_de_plus_de_30_jours_pas_de_lien(self):
@@ -308,7 +306,7 @@ class PhotoEditionAncienneTest(unittest.TestCase):
     J = dt.date(2026, 12, 7)
 
     def _carte(self, etat, date):
-        it = item("w", 3, couverture={"etat": etat, "date": date, "titre": "Une ancienne édition"})
+        it = item("w", 3, liens=[], couverture={"etat": etat, "date": date, "titre": "Une ancienne édition"})
         return d.a.carte(it, self.J)
 
     def test_edition_ancienne_donne_son_image(self):
