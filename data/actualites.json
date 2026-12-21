@@ -1,20 +1,63 @@
 [
  {
-  "id": "japan-china-and-south-korea-agree-to-enhance-climate-coopera",
-  "titre": "Le Japon, la Chine et la Corée du Sud conviennent de renforcer la coopération climatique",
-  "titre_presse": "Japan, China and South Korea agree to enhance climate cooperation",
+  "id": "trump-threatens-to-withdraw-us-troops-from-south-korea-over-",
+  "titre": "Trump menace de retirer les troupes américaines de Corée du Sud en raison des coûts commerciaux et de défense",
+  "titre_presse": "Trump threatens to withdraw US troops from South Korea over trade and defence costs",
+  "domaine": "International",
+  "domaine_slug": "international",
+  "date": "2026-12-21",
+  "resume": "Le président américain Donald Trump a menacé le président sud-coréen Lee Jae-myung de retirer les troupes américaines de Corée du Sud si le déficit commercial n'est pas réduit. Il a également annoncé son intention de rencontrer Kim Jong-un en 2027.",
+  "source": "Channel NewsAsia, Euronews, The Guardian",
+  "liens": [
+   "https://www.euronews.com/2026/12/19/trump-threatens-to-withdraw-us-troops-from-south-korea-over-trade-and-defence-costs",
+   "https://www.theguardian.com/world/2026/dec/19/trump-tells-south-korean-president-us-troops-will-be-pulled-unless-trade-deficit-reduced",
+   "https://www.thehindu.com/news/international/south-korea-says-it-held-no-talks-with-us-on-troop-withdrawal-or-cuts/article71839965.ece"
+  ],
+  "une": false,
+  "importance": "haute",
+  "importance_note": 4,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
+  "id": "flooding-stalls-recovery-of-missing-miners-after-india-coal-",
+  "titre": "Les inondations bloquent la récupération des mineurs disparus après l'explosion dans une mine de charbon en Inde",
+  "titre_presse": "Flooding stalls recovery of missing miners after India coal mine blast",
   "domaine": "International",
   "domaine_slug": "international",
   "date": "2026-12-21",
   "resume": "",
-  "source": "Japan Times, The Diplomat, The Interpreter",
+  "source": "Al Jazeera, Channel NewsAsia, Deutsche Welle",
   "liens": [
-   "https://www.japantimes.co.jp/environment/2026/12/20/climate-change/japan-china-south-korea-climate-cooperation/",
-   "https://www.japantimes.co.jp/sports/2026/12/20/asian-games/japan-china-south-korea-climate-cooperation/"
+   "https://www.euronews.com/2026/12/18/death-toll-at-indian-coal-mine-blast-rises-to-42-as-rescue-efforts-temporarily-pause",
+   "https://www.aljazeera.com/news/2026/12/20/indian-mine-blast-death-toll-rises-to-50-as-rescue-enters-final-phase?traffic_source=rss"
   ],
   "une": false,
   "importance": "normale",
   "importance_note": 2,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
+  "id": "eu-floats-access-to-japan-south-korea-for-car-parts-if-align",
+  "titre": "L'UE propose un accès au Japon et à la Corée du Sud pour les pièces automobiles en cas d'alignement sur la Chine",
+  "titre_presse": "EU floats access to Japan, South Korea for car parts if aligned on China",
+  "domaine": "Économie",
+  "domaine_slug": "economie-entreprises",
+  "date": "2026-12-21",
+  "resume": "L'UE a proposé au Japon et à la Corée du Sud un accès facilité à son marché de pièces automobiles, à condition qu'ils s'alignent sur sa politique vis-à-vis de la Chine. Les marques chinoises gagnent rapidement des parts de marché dans l'UE.",
+  "source": "Japan Times, The Diplomat",
+  "liens": [
+   "https://www.japantimes.co.jp/business/2026/12/21/economy/eu-japan-car-parts-access/",
+   "https://thediplomat.com/2026/12/south-korea-and-europe-a-partnership-at-a-crossroads/"
+  ],
+  "une": false,
+  "importance": "normale",
+  "importance_note": 3,
   "scenario_existe": false,
   "scenario_url": null,
   "scenario_statut": "veille",
@@ -43,20 +86,40 @@
   "scenario_date": null
  },
  {
-  "id": "liban-le-hezbollah-defie-le-gouvernement-dans-la-rue-au-moin",
-  "titre": "Liban : le Hezbollah défie le gouvernement dans la rue, au moins un mort",
-  "titre_presse": "Liban: le Hezbollah défie le gouvernement dans la rue, au moins un mort dans la contestation",
+  "id": "ex-new-york-governor-george-pataki-blames-mamdani-hochul-for",
+  "titre": "L'ancien gouverneur de New York George Pataki blâme Mamdani et Hochul pour la hausse de la criminalité dans le métro",
+  "titre_presse": "Ex-New York governor George Pataki blames Mamdani, Hochul for rising subway crime",
+  "domaine": "Politique",
+  "domaine_slug": "politique-institutions",
+  "date": "2026-12-21",
+  "resume": "",
+  "source": "Gizmodo, Hindustan Times, Straits Times",
+  "liens": [
+   "https://www.straitstimes.com/world/united-states/governor-hochul-vetoes-ban-on-surveillance-pricing-in-new-york"
+  ],
+  "une": false,
+  "importance": "normale",
+  "importance_note": 2,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
+  "id": "one-killed-after-hezbollah-stages-largest-anti-government-ra",
+  "titre": "Un mort après que le Hezbollah a organisé le plus grand rassemblement antigouvernemental à Beyrouth",
+  "titre_presse": "One killed after Hezbollah stages largest anti-government rally yet in Beirut",
   "domaine": "International",
   "domaine_slug": "international",
   "date": "2026-12-21",
-  "resume": "Le Hezbollah a organisé une grande manifestation à Beyrouth contre le désarmement, et des tirs ont fait au moins un mort. L'événement montre l'opposition du parti armé au plan du gouvernement.",
+  "resume": "Le 20 décembre, environ 200 000 partisans du Hezbollah se sont rassemblés à Beyrouth pour protester contre les projets du gouvernement de désarmer le groupe.",
   "source": "Al Jazeera, BBC, Deutsche Welle",
   "liens": [
    "https://www.euronews.com/2026/12/20/two-killed-after-hezbollah-stages-huge-beirut-rally-over-disarmament-plans",
    "https://www.japantimes.co.jp/news/2026/12/21/world/hezbollah-rally-beirut/",
    "https://www.straitstimes.com/world/middle-east/hezbollah-stages-largest-anti-government-rally-yet-in-beirut"
   ],
-  "une": true,
+  "une": false,
   "importance": "haute",
   "importance_note": 4,
   "scenario_existe": false,
@@ -87,25 +150,337 @@
   "scenario_date": null
  },
  {
-  "id": "trump-eyes-cuba-but-democrats-threaten-big-showdown-over-any",
-  "titre": "Trump envisage une action militaire à Cuba, les démocrates menacent de s'y opposer",
-  "titre_presse": "Trump eyes Cuba, but Democrats threaten big showdown over any military action",
+  "id": "israel-gadi-eisenkot-condamne-les-manifestations-antigouvern",
+  "titre": "Israël : Gadi Eisenkot condamne les manifestations antigouvernementales marquées par des violences",
+  "titre_presse": "Israël : Gadi Eisenkot condamne les manifestations antigouvernementales marquées par des violences",
   "domaine": "International",
   "domaine_slug": "international",
   "date": "2026-12-21",
-  "resume": "Donald Trump a déclaré qu'une action pourrait être menée à Cuba dans un avenir proche. Les démocrates menacent de s'opposer fermement à toute intervention militaire.",
-  "source": "Foreign Policy, Times of India",
+  "resume": "Le 20 décembre, des milliers de manifestants de droite, appelés par l'ancien Premier ministre Benjamin Netanyahu, ont affronté la police à Tel Aviv, faisant 43 blessés parmi les policiers.",
+  "source": "BBC, Euronews, New York Times",
   "liens": [
-   "https://foreignpolicy.com/2026/12/17/trump-cuba-rubio-military-action-lutnick-nvidia/",
-   "https://timesofindia.indiatimes.com/world/us/trump-eyes-cuba-but-democrats-threaten-big-showdown-over-any-military-action/articleshow/136908796.cms"
+   "https://www.euronews.com/2026/12/21/israels-newly-appointed-prime-minister-eisenkot-condemns-anti-government-demonstrations-th",
+   "https://www.euronews.com/2026/12/20/at-least-29-police-officers-injured-as-israeli-anti-government-protests-turn-violent",
+   "https://www.bbc.co.uk/news/articles/cqp9d9l7lxr5o?at_medium=RSS&at_campaign=rss"
   ],
   "une": false,
   "importance": "haute",
   "importance_note": 4,
   "scenario_existe": false,
   "scenario_url": null,
-  "scenario_statut": "prevu",
-  "scenario_date": "2026-12-23"
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
+  "id": "la-poste-constitue-un-lien-social-parfois-le-dernier-pour-de",
+  "titre": "« La Poste constitue un lien social, parfois le dernier, pour des personnes isolées ou défavorisées »",
+  "titre_presse": "« La Poste constitue un lien social, parfois le dernier, pour des personnes isolées ou défavorisées »",
+  "domaine": "Politique",
+  "domaine_slug": "politique-institutions",
+  "date": "2026-12-21",
+  "resume": "Si la vocation sociale de La Poste justifie le maintien de sa présence territoriale, la multiplication de ses activités menace la qualité de ses services publics, souligne la sociologue Nadège Vezinat, dans une tribune…",
+  "source": "Le Monde",
+  "liens": [
+   "https://www.lemonde.fr/idees/article/2026/12/21/la-poste-constitue-un-lien-social-parfois-le-dernier-pour-des-personnes-isolees-ou-defavorisees_6823983_3232.html"
+  ],
+  "une": false,
+  "importance": "normale",
+  "importance_note": 2,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
+  "id": "au-c-ur-du-texas-la-fronde-des-ranchers-contre-les-autoroute",
+  "titre": "Au cœur du Texas, la fronde des ranchers contre les autoroutes de l’électricité",
+  "titre_presse": "Au cœur du Texas, la fronde des ranchers contre les autoroutes de l’électricité",
+  "domaine": "Économie",
+  "domaine_slug": "economie-entreprises",
+  "date": "2026-12-21",
+  "resume": "LA BASCULE DU TEXAS (2/4) - L’explosion de la demande d’électricité au Texas, alimentée par les industries gazières et pétrolières ainsi que le surgissement des data centers, a suscité un vent de révolte parmi les…",
+  "source": "Le Figaro, Liens en vrac de Sebsauvage",
+  "liens": [
+   "https://www.lefigaro.fr/international/au-coeur-du-texas-la-fronde-des-ranchers-contre-les-autoroutes-de-l-electricite-20261221",
+   "https://www.eff.org/deeplinks/2026/12/just-links-giving-you-control-over-ai-overviews"
+  ],
+  "une": false,
+  "importance": "normale",
+  "importance_note": 3,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
+  "id": "ses-agents-ont-delaisse-leur-mission-pour-creer-des-uvres-d-",
+  "titre": "Ses agents ont délaissé leur mission pour créer des œuvres d'art et voulaient se marier: OpenAI met en pause une IA expérimentale devenue incontrôlable",
+  "titre_presse": "Ses agents ont délaissé leur mission pour créer des œuvres d'art et voulaient se marier: OpenAI met en pause une IA expérimentale devenue incontrôlable",
+  "domaine": "Sciences",
+  "domaine_slug": "sciences-environnement",
+  "date": "2026-12-21",
+  "resume": "L’entreprise américaine OpenAI a révélé avoir interrompu une expérience impliquant un modèle d’IA interne, après ⁠que des agents ont commencé à poursuivre ‌leurs propres objectifs, notamment la création ‌d’un monde…",
+  "source": "Axios, BFM, BFM TV",
+  "liens": [
+   "https://www.ouest-france.fr/high-tech/intelligence-artificielle/openai-stoppe-un-modele-experimental-trop-entreprenant-dont-les-agents-voulaient-se-marier-4a6e64d0-fcfe-11f1-a606-fb5dc38b9a4b?utm_source=fluxpublicactu&utm_medium=fluxrss&utm_campaign=banquedecontenu",
+   "https://www.bfmtv.com/economie/entreprises/ses-agents-ont-delaisse-leur-mission-pour-creer-des-uvres-d-art-et-voulaient-se-marier-open-ai-met-en-pause-une-ia-experimentale-devenue-incontrolable_AD-202612210056.html"
+  ],
+  "une": false,
+  "importance": "haute",
+  "importance_note": 3,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
+  "id": "frankie-valli-voix-legendaire-des-four-seasons-s-eteint-a-92",
+  "titre": "Frankie Valli, voix légendaire des Four Seasons, s’éteint à 92 ans",
+  "titre_presse": "Frankie Valli, voix légendaire des Four Seasons, s’éteint à 92 ans",
+  "domaine": "Culture",
+  "domaine_slug": "culture-divertissement",
+  "date": "2026-12-21",
+  "resume": "L’artiste américain, membre du célèbre quatuor créé en 1960, avait prêté sa voix de tête à plusieurs chansons populaires, comme « Can’t Take My Eyes Off You ». Il s’est éteint dimanche 20 décembre, à l’âge de 92 ans.",
+  "source": "ABC Australie, BBC, BFM TV",
+  "liens": [
+   "https://www.lemonde.fr/disparitions/article/2026/12/21/frankie-valli-le-chanteur-des-four-seasons-est-mort_6824008_3382.html"
+  ],
+  "une": true,
+  "importance": "haute",
+  "importance_note": 3,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
+  "id": "projet-de-loi-de-cohesion-republicaine-par-la-lutte-contre-l",
+  "titre": "Projet de loi de cohésion républicaine par la lutte contre le racisme et l'antisémitisme",
+  "titre_presse": "Projet de loi de cohésion républicaine par la lutte contre le racisme et l'antisémitisme",
+  "domaine": "Politique",
+  "domaine_slug": "politique-institutions",
+  "date": "2026-12-21",
+  "resume": "Le gouvernement de Sébastien Lecornu a inscrit plusieurs projets de loi à l'agenda de l'Assemblée nationale après avoir réussi à faire adopter le budget sans être censuré.",
+  "source": "France 24, France Culture, France Info",
+  "liens": [
+   "https://www.franceinfo.fr/politique/gouvernement-de-sebastien-lecornu/interdiction-des-reseaux-sociaux-aux-moins-de-15-ans-lutte-contre-le-racisme-et-l-antisemitisme-quels-textes-reste-t-il-a-examiner-avant-la-presidentielle_8336586.html#xtor=RSS-3-[lestitres]",
+   "https://www.franceinfo.fr/politique/gouvernement-de-sebastien-lecornu/interdiction-des-reseaux-sociaux-aux-moins-de-15-ans-lutte-contre-le-racisme-et-l-antisemitisme-quels-textes-reste-t-il-a-examiner-avant-la-presidentielle_8336586.html#xtor=RSS-3-%5Bpolitique%5D",
+   "https://www.france24.com/fr/%C3%A9missions/ici-l-europe/20261218-banques-achats-en-ligne-r%C3%A9seaux-sociaux-l-ue-lutte-contre-les-arnaques"
+  ],
+  "une": false,
+  "importance": "normale",
+  "importance_note": 3,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
+  "id": "handball-euro-feminin-lundi-21-decembre-2026-sur-bein-sports",
+  "titre": "Handball : Euro féminin lundi 21 décembre 2026 sur beIN SPORTS 3 : résumé et diffusions - Programme TV Ouest-France",
+  "titre_presse": "Handball : Euro féminin lundi 21 décembre 2026 sur beIN SPORTS 3 : résumé et diffusions - Programme TV Ouest-France",
+  "domaine": "Sport",
+  "domaine_slug": "sport",
+  "date": "2026-12-21",
+  "resume": "",
+  "source": "France Culture, Vie-publique",
+  "liens": [
+   "https://www.radiofrance.fr/franceculture/podcasts/les-chantiers-de-la-recherche/les-chantiers-de-la-recherche-chronique-du-lundi-21-decembre-2026-5997860",
+   "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQMFJueWhvUDdPU2hWdFYyY2F6X2VqOEhOOWlLZGREcW16bHAwVm9VM0dHT3o2QVBkODNkcEMyU0VmQ0ZWckdMZzk4V0taWlBCUnFVbU5EMTJDQlJLMmk2anRBMThISGpwMlhiVExFZGN6aFIxc2Y4TnpfVk9EYXViMEFGcnRHRmZDT01GVHFYZURYSlRDQWF3a0hJS01wOWVnR0h6N296dy1vV3dmTVEyVDVoUW80SXJx?oc=5"
+  ],
+  "une": false,
+  "importance": "normale",
+  "importance_note": 1,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
+  "id": "deux-jeunes-hommes-mis-en-examen-pour-un-projet-d-attentat-q",
+  "titre": "Deux jeunes hommes mis en examen pour un projet d’attentat qui visait notamment La France insoumise",
+  "titre_presse": "Deux jeunes hommes mis en examen pour un projet d’attentat qui visait notamment La France insoumise",
+  "domaine": "Politique",
+  "domaine_slug": "politique-institutions",
+  "date": "2026-12-21",
+  "resume": "Selon les informations du « Monde », les deux suspects ont été mis en examen le 21 novembre pour « association de malfaiteurs terroriste criminelle ».",
+  "source": "BFM TV, Euronews, France 24",
+  "liens": [
+   "https://www.lemonde.fr/societe/article/2026/12/20/deux-adolescents-ecroues-pour-avoir-elabore-un-projet-d-attaque-terroriste-visant-notamment-le-siege-de-la-france-insoumise_6823737_3224.html",
+   "https://www.liberation.fr/societe/police-justice/deux-jeunes-hommes-mis-en-examen-pour-un-projet-dattentat-qui-visait-notamment-la-france-insoumise-20261220_EVY7G26E3FA3FJN6VFPDK552SE/"
+  ],
+  "une": false,
+  "importance": "haute",
+  "importance_note": 4,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
+  "id": "burundi-dismisses-rebel-claims-over-drone-attacks-in-eastern",
+  "titre": "Le Burundi rejette les allégations rebelles concernant des attaques de drones dans l'est de la RDC",
+  "titre_presse": "Burundi dismisses rebel claims over drone attacks in eastern DR Congo",
+  "domaine": "International",
+  "domaine_slug": "international",
+  "date": "2026-12-21",
+  "resume": "",
+  "source": "BBC, The Interpreter",
+  "liens": [
+   "https://www.bbc.co.uk/news/articles/ckq66r00gny6o?at_medium=RSS&at_campaign=rss",
+   "https://www.lowyinstitute.org/the-interpreter/china-claims-it-can-build-100-000-attack-drones-a-year"
+  ],
+  "une": false,
+  "importance": "normale",
+  "importance_note": 1,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
+  "id": "le-pont-de-crimee-de-nouveau-attaque-par-l-ukraine-avant-la-",
+  "titre": "Pont de Crimée de nouveau attaqué par l'Ukraine avant la trêve de Noël",
+  "titre_presse": "Le pont de Crimée de nouveau attaqué par l’Ukraine avant la trêve de Noël",
+  "domaine": "International",
+  "domaine_slug": "international",
+  "date": "2026-12-21",
+  "resume": "L'Ukraine a mené une nouvelle attaque massive contre le pont de Crimée, reliant la péninsule annexée à la Russie. Cette frappe, avant la trêve de Noël, souligne la poursuite des hostilités malgré les appels à une accalmie.",
+  "source": "20 Minutes, BBC, BFM TV",
+  "liens": [
+   "https://www.france24.com/fr/europe/20261220-l-ukraine-revendique-une-nouvelle-attaque-massive-sur-le-pont-de-crim%C3%A9e",
+   "https://www.france24.com/fr/europe/20261218-le-pont-de-crim%C3%A9e-de-nouveau-attaqu%C3%A9-par-l-arm%C3%A9e-ukrainienne"
+  ],
+  "une": false,
+  "importance": "normale",
+  "importance_note": 3,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
+  "id": "liban-l-onu-amenage-le-retrait-des-casques-bleus-sans-tranch",
+  "titre": "Liban : l’ONU aménage le retrait des Casques bleus sans trancher l’après-FINUL",
+  "titre_presse": "Liban : l’ONU aménage le retrait des Casques bleus sans trancher l’après-FINUL",
+  "domaine": "International",
+  "domaine_slug": "international",
+  "date": "2026-12-21",
+  "resume": "Les Casques bleus partent du Sud-Liban à la fin de l’année, après 47 ans dans la région, laissant les habitants du village de Marjayoun dans l’incertitude.",
+  "source": "BFM TV, France Info, Nations unies",
+  "liens": [
+   "https://www.franceinfo.fr/monde/proche-orient/liban/sud-liban-le-dernier-noel-des-casques-bleus_8335632.html#xtor=RSS-3-%5Bmonde%5D",
+   "https://www.bfmtv.com/international/moyen-orient/video-casques-bleus-au-liban-apres-48-ans-le-retrait-des-troupes-de-la-finul-est-imminent_VN-202612210047.html",
+   "https://news.un.org/feed/view/fr/story/2026/12/1160041"
+  ],
+  "une": false,
+  "importance": "haute",
+  "importance_note": 4,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
+  "id": "neuf-personnes-sont-mises-en-examen-apres-le-piratage-du-cre",
+  "titre": "Neuf personnes sont mises en examen après le piratage du Crédit Mutuel Arkéa, dont le préjudice passe à 220 millions d'euros",
+  "titre_presse": "Neuf personnes sont mises en examen après le piratage du Crédit Mutuel Arkéa, dont le préjudice passe à 220 millions d'euros",
+  "domaine": "Économie",
+  "domaine_slug": "economie-entreprises",
+  "date": "2026-12-21",
+  "resume": "Neuf personnes ont été mises en examen dans l'affaire du piratage du Crédit Mutuel Arkéa. Le préjudice initial a été réévalué à 220 millions d'euros. L'attaque a compromis des données clients.",
+  "source": "20 Minutes, BFM TV, Challenges",
+  "liens": [],
+  "une": false,
+  "importance": "normale",
+  "importance_note": 3,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
+  "id": "apod-2026-december-21-ngc-1365-the-great-barred-spiral-galax",
+  "titre": "APOD : 21 décembre 2026 – NGC 1365 : La grande galaxie spirale barrée",
+  "titre_presse": "APOD: 2026 December 21 – NGC 1365: The Great Barred Spiral Galaxy",
+  "domaine": "Sciences",
+  "domaine_slug": "sciences-environnement",
+  "date": "2026-12-21",
+  "resume": "",
+  "source": "NASA",
+  "liens": [
+   "https://science.nasa.gov/image-article/apod-2026-december-21-ngc-1365-the-great-barred-spiral-galaxy/"
+  ],
+  "une": false,
+  "importance": "normale",
+  "importance_note": 1,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
+  "id": "dans-le-morbihan-les-tensions-persistent-apres-le-placement-",
+  "titre": "Dans le Morbihan, les tensions persistent après le placement d’un enfant de la communauté des gens du voyage",
+  "titre_presse": "Dans le Morbihan, les tensions persistent après le placement d’un enfant de la communauté des gens du voyage",
+  "domaine": "Politique",
+  "domaine_slug": "politique-institutions",
+  "date": "2026-12-21",
+  "resume": "Le parquet de Lorient affirme avoir ordonné le placement provisoire du mineur, âgé de 9 ans, après des signalements de violences physiques et d’agressions sexuelles intrafamiliales.",
+  "source": "20 Minutes, BFM TV, France Info",
+  "liens": [
+   "https://www.lemonde.fr/societe/article/2026/12/21/dans-le-morbihan-les-tensions-persistent-apres-le-placement-d-un-enfant-de-la-communaute-des-gens-du-voyage_6823810_3224.html",
+   "https://www.franceinfo.fr/faits-divers/rassemblement-interdit-route-bloquee-nouveaux-incidents-en-bretagne-apres-le-placement-d-un-enfant-de-la-communaute-des-gens-du-voyage_8337846.html#xtor=RSS-3-[lestitres]"
+  ],
+  "une": false,
+  "importance": "normale",
+  "importance_note": 2,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
+  "id": "guillaume-le-conquerant-une-histoire-de-la-violence-au-moyen",
+  "titre": "Guillaume le Conquérant, une histoire de la violence au Moyen Âge 3/5 : La bataille d'Hastings",
+  "titre_presse": "Guillaume le Conquérant, une histoire de la violence au Moyen Âge 3/5 : La bataille d'Hastings",
+  "domaine": "Culture",
+  "domaine_slug": "culture-divertissement",
+  "date": "2026-12-21",
+  "resume": "Mille ans après sa naissance, que savons-nous de Guillaume ? Derrière la légende du Conquérant, que reste-t-il de l’homme qui a changé le cours de l’histoire ?",
+  "source": "France Culture",
+  "liens": [
+   "https://www.radiofrance.fr/franceculture/podcasts/les-grandes-traversees/l-heritage-des-vikings-3313946",
+   "https://www.radiofrance.fr/franceculture/podcasts/les-grandes-traversees/en-route-vers-la-conquete-6359668",
+   "https://www.radiofrance.fr/franceculture/podcasts/les-grandes-traversees/la-bataille-d-hastings-3350697"
+  ],
+  "une": false,
+  "importance": "normale",
+  "importance_note": 1,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
+  "id": "what-the-restrainers-miss",
+  "titre": "Ce que les modérateurs oublient",
+  "titre_presse": "What the Restrainers Miss",
+  "domaine": "International",
+  "domaine_slug": "international",
+  "date": "2026-12-21",
+  "resume": "",
+  "source": "Foreign Policy",
+  "liens": [
+   "https://foreignpolicy.com/2026/12/21/restrainers-miss-asia-united-states/"
+  ],
+  "une": false,
+  "importance": "normale",
+  "importance_note": 2,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
  },
  {
   "id": "defence-bill-fails-to-advance-despite-a-six-decade-streak-of",
@@ -129,47 +504,6 @@
   "scenario_date": null
  },
  {
-  "id": "neuf-personnes-mises-en-examen-apres-la-cyberattaque-au-cred",
-  "titre": "Neuf personnes mises en examen après la cyberattaque au Crédit mutuel Arkéa",
-  "titre_presse": "Neuf personnes mises en examen après la cyberattaque au Crédit mutuel Arkéa, pour un préjudice estimé à « une centaine de millions d’euros »",
-  "domaine": "Économie",
-  "domaine_slug": "economie-entreprises",
-  "date": "2026-12-21",
-  "resume": "Neuf personnes ont été mises en examen pour le piratage du Crédit mutuel Arkéa, qui a causé un préjudice estimé à une centaine de millions d'euros. Cinq d'entre elles ont été placées en détention provisoire.",
-  "source": "Challenges, Clubic, Le Figaro",
-  "liens": [
-   "https://www.lemonde.fr/societe/article/2026/12/21/neuf-personnes-mises-en-examen-apres-la-cyberattaque-au-credit-mutuel-arkea-pour-un-prejudice-estime-a-une-centaine-de-millions-d-euros_6823843_3224.html"
-  ],
-  "une": false,
-  "importance": "normale",
-  "importance_note": 3,
-  "scenario_existe": false,
-  "scenario_url": null,
-  "scenario_statut": "veille",
-  "scenario_date": null
- },
- {
-  "id": "le-pont-de-crimee-de-nouveau-attaque-par-l-ukraine-avant-la-",
-  "titre": "Pont de Crimée de nouveau attaqué par l'Ukraine avant la trêve de Noël",
-  "titre_presse": "Le pont de Crimée de nouveau attaqué par l’Ukraine avant la trêve de Noël",
-  "domaine": "International",
-  "domaine_slug": "international",
-  "date": "2026-12-21",
-  "resume": "L'Ukraine a mené une nouvelle attaque massive contre le pont de Crimée, reliant la péninsule annexée à la Russie. Cette frappe, avant la trêve de Noël, souligne la poursuite des hostilités malgré les appels à une accalmie.",
-  "source": "20 Minutes, BBC, Deutsche Welle",
-  "liens": [
-   "https://www.france24.com/fr/europe/20261220-l-ukraine-revendique-une-nouvelle-attaque-massive-sur-le-pont-de-crim%C3%A9e",
-   "https://www.france24.com/fr/europe/20261218-le-pont-de-crim%C3%A9e-de-nouveau-attaqu%C3%A9-par-l-arm%C3%A9e-ukrainienne"
-  ],
-  "une": false,
-  "importance": "normale",
-  "importance_note": 3,
-  "scenario_existe": false,
-  "scenario_url": null,
-  "scenario_statut": "veille",
-  "scenario_date": null
- },
- {
   "id": "russian-chinese-scientists-exchange-fire-over-milestone-supe",
   "titre": "Des scientifiques russes et chinois échangent des tirs au sujet d’une découverte historique de matériau supraconducteur",
   "titre_presse": "Russian, Chinese scientists exchange fire over milestone superconductor material discovery",
@@ -181,28 +515,6 @@
   "liens": [
    "https://www.scmp.com/news/china/science/article/3378789/russian-chinese-scientists-exchange-fire-over-milestone-superconductor-material-discovery",
    "https://www.economist.com/science-and-technology/2026/12/16/a-newly-discovered-material-superconducts-at-a-record-breaking-0c"
-  ],
-  "une": false,
-  "importance": "normale",
-  "importance_note": 2,
-  "scenario_existe": false,
-  "scenario_url": null,
-  "scenario_statut": "veille",
-  "scenario_date": null
- },
- {
-  "id": "une-fuite-de-carburant-reporte-le-lancement-de-la-fusee-star",
-  "titre": "SpaceX reporte le lancement de sa mégafusée Starship en raison d'une fuite de carburant",
-  "titre_presse": "Une fuite de carburant reporte le lancement de la fusée Starship de SpaceX",
-  "domaine": "Sciences",
-  "domaine_slug": "sciences-environnement",
-  "date": "2026-12-21",
-  "resume": "SpaceX a annulé le décollage de la fusée Starship moins de vingt minutes avant l'horaire prévu, à cause d'une fuite de carburant. Ce vol test devait tenter pour la première fois de rattraper les deux étages de l'appareil.",
-  "source": "BFM TV, La Libre, Le Devoir",
-  "liens": [
-   "https://www.ouest-france.fr/sciences/espace/spacex/spacex-reporte-au-dernier-moment-le-lancement-de-sa-megafusee-starship-243b10d0-fcbb-11f1-a606-fb5dc38b9a4b?utm_source=fluxpublicactu&utm_medium=fluxrss&utm_campaign=banquedecontenu",
-   "https://www.bfmtv.com/sciences/un-probleme-au-sol-space-x-reporte-le-lancement-de-sa-megafusee-starship-prevu-dimanche-apres-un-probleme-au-sol_AD-202612200389.html",
-   "https://www.lalibre.be/economie/placements/2026/12/20/spacex-reporte-le-lancement-de-sa-megafusee-starship-en-raison-dun-probleme-au-sol-Z63QZBGZCZDVZK37BHT24KTKWI/"
   ],
   "une": false,
   "importance": "normale",
@@ -234,14 +546,34 @@
   "scenario_date": null
  },
  {
-  "id": "six-killed-in-bangladesh-clashes-over-ousted-leader-s-possib",
-  "titre": "Six morts dans des affrontements au Bangladesh autour d’un éventuel retour d’exil du dirigeant destitué",
-  "titre_presse": "Six killed in Bangladesh clashes over ousted leader’s possible return from exile",
+  "id": "meet-the-parents-three-quarters-of-parents-ok-with-their-tee",
+  "titre": "Rencontrez les parents : les trois quarts des parents acceptent que leur adolescent amène un rendez-vous à une réunion de famille",
+  "titre_presse": "Meet the parents: Three-quarters of parents OK with their teen bringing a date to a holiday gathering",
+  "domaine": "Culture",
+  "domaine_slug": "culture-divertissement",
+  "date": "2026-12-21",
+  "resume": "",
+  "source": "Phys.org",
+  "liens": [
+   "https://phys.org/news/2026-12-parents-quarters-teen-date-holiday.html"
+  ],
+  "une": false,
+  "importance": "normale",
+  "importance_note": 1,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
+  "id": "bangladesh-clashes-8-dead-over-100-injured-hasina-alleges-ma",
+  "titre": "Affrontements au Bangladesh : 8 morts, plus de 100 blessés ; Hasina dénonce un « massacre »",
+  "titre_presse": "Bangladesh clashes: 8 dead, over 100 injured; Hasina alleges ‘massacre’",
   "domaine": "International",
   "domaine_slug": "international",
   "date": "2026-12-20",
-  "resume": "En décembre 2026, des affrontements violents ont éclaté au Bangladesh entre les forces de sécurité et des partisans de l'ancienne Première ministre Sheikh Hasina, destituée et exilée en Inde.",
-  "source": "Dawn, Deutsche Welle, South China Morning Post",
+  "resume": "Le 20 décembre, huit personnes ont été tuées et plus de 100 blessées dans des affrontements entre forces de sécurité et partisans de l'ancienne Première ministre Sheikh Hasina, qui a appelé à son retour d'exil en Inde.",
+  "source": "Deutsche Welle, South China Morning Post, The Globe and Mail",
   "liens": [
    "https://www.dw.com/en/bangladesh-6-killed-in-clashes-with-supporters-of-ousted-pm-hasina/a-80266899?maca=en-rss-en-all-1573-rdf",
    "https://www.scmp.com/news/asia/south-asia/article/3378774/bangladesh-tensions-mount-hasinas-awami-league-rally-ousted-pm",
@@ -263,10 +595,13 @@
   "domaine_slug": "international",
   "date": "2026-12-20",
   "resume": "",
-  "source": "BBC, Dawn, Deutsche Welle",
-  "liens": [],
+  "source": "Nations unies, RFI, Slate.fr",
+  "liens": [
+   "https://www.rfi.fr/fr/moyen-orient/20261220-cisjordanie-occup%C3%A9e-%C3%A0-mikhmas-les-attaques-de-colons-continuent-malgr%C3%A9-le-nouveau-gouvernement-isra%C3%A9lien",
+   "https://news.un.org/feed/view/fr/story/2026/12/1160033"
+  ],
   "une": false,
-  "importance": "haute",
+  "importance": "normale",
   "importance_note": 2,
   "scenario_existe": false,
   "scenario_url": null,
@@ -318,67 +653,6 @@
   "scenario_date": null
  },
  {
-  "id": "le-groupe-e-leclerc-victime-d-une-cyberattaque-visant-les-do",
-  "titre": "Le groupe E. Leclerc victime d’une cyberattaque visant les données des clients de son programme de fidélité",
-  "titre_presse": "Le groupe E. Leclerc victime d’une cyberattaque visant les données des clients de son programme de fidélité",
-  "domaine": "Économie",
-  "domaine_slug": "economie-entreprises",
-  "date": "2026-12-20",
-  "resume": "«Ni votre code secret, ni vos données bancaires, ni le mot de passe de votre compte E.Leclerc ne sont concernés», tente de rassurer l’enseigne dans un courriel envoyé à ses clients.",
-  "source": "20 Minutes, Clubic, Le Figaro",
-  "liens": [
-   "https://www.lefigaro.fr/societes/noms-adresses-numeros-de-telephone-e-leclerc-victime-d-une-cyberattaque-visant-les-detenteurs-de-cartes-de-fidelite-20261220",
-   "https://www.liberation.fr/economie/economie-numerique/le-groupe-e-leclerc-victime-dune-cyberattaque-visant-les-donnees-des-clients-de-son-programme-de-fidelite-20261220_2C2G2QXIEJGW5IWLC27B74IZ3M/"
-  ],
-  "une": false,
-  "importance": "normale",
-  "importance_note": 2,
-  "scenario_existe": false,
-  "scenario_url": null,
-  "scenario_statut": "veille",
-  "scenario_date": null
- },
- {
-  "id": "france-laurent-nu-ez-confirme-qu-un-projet-d-attentat-visant",
-  "titre": "France : un projet d'attentat visant des personnalités politiques et des médias déjoué",
-  "titre_presse": "🔴 France : Laurent Nuñez confirme qu’un projet d’attentat visant des personnalités politiques et des médias a été déjoué",
-  "domaine": "Politique",
-  "domaine_slug": "politique-institutions",
-  "date": "2026-12-20",
-  "resume": "Laurent Nuñez a confirmé qu'un projet d'attentat visant des personnalités politiques et des médias a été déjoué, et deux adolescents ont été écroués. Cette affaire montre la persistance de la menace terroriste en France.",
-  "source": "BFM TV, Euronews, France 24",
-  "liens": [
-   "https://www.lemonde.fr/societe/article/2026/12/20/deux-adolescents-ecroues-pour-avoir-elabore-un-projet-d-attaque-terroriste-visant-notamment-le-siege-de-la-france-insoumise_6823737_3224.html"
-  ],
-  "une": false,
-  "importance": "normale",
-  "importance_note": 3,
-  "scenario_existe": false,
-  "scenario_url": null,
-  "scenario_statut": "veille",
-  "scenario_date": null
- },
- {
-  "id": "q-a-how-does-a-film-crew-s-experience-affect-box-office-succ",
-  "titre": "L'expérience d'une équipe de tournage influence-t-elle le succès au box-office ?",
-  "titre_presse": "Q&A: How does a film crew's experience affect box office success—or failure?",
-  "domaine": "Culture",
-  "domaine_slug": "culture-divertissement",
-  "date": "2026-12-21",
-  "resume": "Une étude de chercheurs américains examine comment l'expérience d'une équipe de tournage affecte le succès ou l'échec d'un film au box-office. Les résultats pourraient aider à comprendre les facteurs de réussite.",
-  "source": "Phys.org",
-  "liens": [
-   "https://phys.org/news/2026-12-qa-crew-affect-office-success.html"
-  ],
-  "une": false,
-  "importance": "normale",
-  "importance_note": 1,
-  "scenario_existe": false,
-  "scenario_url": null,
-  "scenario_statut": "veille",
-  "scenario_date": null
- },
- {
   "id": "presidentielle-2027-d-edouard-philippe-a-david-lisnard-l-err",
   "titre": "Les patrons du CAC 40 cherchent leur champion pour la présidentielle 2027",
   "titre_presse": "Présidentielle 2027 : d’Edouard Philippe à David Lisnard, l’errance des patrons en quête de leur champion",
@@ -420,41 +694,21 @@
   "scenario_date": null
  },
  {
-  "id": "sugar-transport-in-plants-is-key-to-crop-yields-and-plant-pr",
-  "titre": "Le transport du sucre dans les plantes est essentiel aux rendements agricoles",
-  "titre_presse": "Sugar transport in plants is key to crop yields and plant protection",
-  "domaine": "Sciences",
-  "domaine_slug": "sciences-environnement",
-  "date": "2026-12-21",
-  "resume": "Des chercheurs expliquent comment le sucre circule dans les plantes via le phloème pour nourrir les fruits et les racines. Comprendre ce mécanisme pourrait aider à améliorer les rendements des cultures et à protéger les plantes.",
-  "source": "Phys.org",
-  "liens": [
-   "https://phys.org/news/2026-12-sugar-key-crop-yields.html"
-  ],
-  "une": false,
-  "importance": "normale",
-  "importance_note": 1,
-  "scenario_existe": false,
-  "scenario_url": null,
-  "scenario_statut": "veille",
-  "scenario_date": null
- },
- {
-  "id": "au-darfour-des-frappes-de-drones-font-des-dizaines-de-morts-",
-  "titre": "Soudan : des frappes de drones tuent des dizaines de personnes, dont des enfants jouant au football",
-  "titre_presse": "Au Darfour, des frappes de drones font des dizaines de morts, dont des enfants qui jouaient au football",
+  "id": "soudan-des-dizaines-de-morts-dont-des-enfants-tues-en-plein-",
+  "titre": "Soudan : des dizaines de morts, dont des enfants, tués en plein match de football dans un camp",
+  "titre_presse": "Soudan : des dizaines de morts, dont des enfants, tués en plein match de football dans un camp",
   "domaine": "International",
   "domaine_slug": "international",
   "date": "2026-12-20",
-  "resume": "Des frappes de drones ont tué des dizaines de personnes, dont des enfants qui jouaient au football, dans un camp de déplacés au Darfour, au Soudan. Ces attaques montrent l'usage croissant des drones par les belligérants, qui frappent des cibles civiles.",
+  "resume": "Ces derniers mois, l’armée et les Forces de soutien rapide ont intensifié le recours aux drones afin d’atteindre des cibles éloignées sans exposer leurs combattants.",
   "source": "France 24, Le Monde, RFI",
   "liens": [
    "https://www.lemonde.fr/afrique/article/2026/12/20/au-soudan-des-attaques-de-drones-font-des-dizaines-de-morts-dont-des-enfants-dans-un-camp-de-deplaces-du-darfour_6823762_3212.html",
    "https://www.france24.com/fr/afrique/20261220-soudan-des-dizaines-de-morts-dont-enfants-tu%C3%A9s-en-plein-match-de-football-dans-un-camp-d%C3%A9plac%C3%A9es"
   ],
   "une": false,
-  "importance": "normale",
-  "importance_note": 3,
+  "importance": "haute",
+  "importance_note": 4,
   "scenario_existe": false,
   "scenario_url": null,
   "scenario_statut": "veille",
@@ -481,47 +735,6 @@
   "scenario_date": null
  },
  {
-  "id": "cuba-le-president-miguel-d-az-canel-promet-l-enfer-a-donald-",
-  "titre": "Cuba promet « l'enfer sur terre » à tout envahisseur américain",
-  "titre_presse": "Cuba: le président Miguel Díaz-Canel promet «l'enfer» à Donald Trump en cas d'intervention américaine",
-  "domaine": "International",
-  "domaine_slug": "international",
-  "date": "2026-12-20",
-  "resume": "Le président cubain Miguel Díaz-Canel a menacé de « l'enfer sur terre » toute intervention américaine, en réponse aux prédictions de Donald Trump. Cette déclaration marque une escalade verbale entre les deux pays.",
-  "source": "Le Monde, Libération, RFI",
-  "liens": [
-   "https://www.lemonde.fr/international/article/2026/12/19/cuba-met-en-garde-contre-une-intervention-americaine-promettant-l-enfer-sur-terre-pour-tout-envahisseur_6823448_3210.html",
-   "https://www.liberation.fr/international/amerique/cuba-riposte-aux-menaces-de-trump-en-promettant-lenfer-sur-terre-a-tout-agresseur-20261220_RUPUMOBSAZBE3JI2NA3RIGCXKM/"
-  ],
-  "une": false,
-  "importance": "normale",
-  "importance_note": 3,
-  "scenario_existe": false,
-  "scenario_url": null,
-  "scenario_statut": "veille",
-  "scenario_date": null
- },
- {
-  "id": "using-satellites-and-traditional-knowledge-to-map-nature-s-g",
-  "titre": "Des satellites et savoirs traditionnels pour cartographier les zones humides australiennes",
-  "titre_presse": "Using satellites and traditional knowledge to map nature's grocery store",
-  "domaine": "Sciences",
-  "domaine_slug": "sciences-environnement",
-  "date": "2026-12-21",
-  "resume": "Des chercheurs utilisent des satellites et des connaissances traditionnelles pour cartographier les zones humides du nord de l'Australie, difficiles d'accès. Cette méthode permet de mieux connaître ces écosystèmes.",
-  "source": "Phys.org",
-  "liens": [
-   "https://phys.org/news/2026-12-satellites-traditional-knowledge-nature-grocery.html"
-  ],
-  "une": false,
-  "importance": "normale",
-  "importance_note": 1,
-  "scenario_existe": false,
-  "scenario_url": null,
-  "scenario_statut": "veille",
-  "scenario_date": null
- },
- {
   "id": "debat-royaume-uni-burnham-presente-un-plan-decennal",
   "titre": "Royaume-Uni : Andy Burnham présente un plan de réformes sur dix ans",
   "titre_presse": "Débat: Royaume-Uni : Burnham présente un plan décennal",
@@ -529,7 +742,7 @@
   "domaine_slug": "politique-institutions",
   "date": "2026-12-20",
   "resume": "Le Premier ministre britannique Andy Burnham a présenté un projet de réforme politique sur dix ans, incluant logements sociaux, IA, environnement et seniors. Ce plan fixe les grandes orientations de son gouvernement.",
-  "source": "Eurotopics, South China Morning Post",
+  "source": "Eurotopics, South China Morning Post, Wall Street Journal",
   "liens": [
    "https://www.eurotopics.net/fr/368986/royaume-uni-burnham-presente-un-plan-decennal?pk_campaign=rss-fr&pk_kwd=2026-12-18"
   ],
@@ -549,7 +762,7 @@
   "domaine_slug": "politique-institutions",
   "date": "2026-12-20",
   "resume": "Plus de 70 000 personnes ont manifesté contre la hausse du coût de la vie en France, et 662 personnes ont été arrêtées. Les commerçants ont signalé une forte baisse des achats de Noël, ce qui montre l'impact économique de la contestation.",
-  "source": "ABC Australie, Deutsche Welle, RTE",
+  "source": "Deutsche Welle, RTE, Sky News",
   "liens": [
    "https://www.washingtonpost.com/world/2026/12/20/french-police-arrest-hundreds-mass-protests-disrupt-christmas-season/",
    "https://www.dw.com/en/france-hundreds-arrested-in-cost-of-living-protests-before-christmas/a-80266005?maca=en-rss-en-all-1573-rdf",
@@ -573,94 +786,12 @@
   "resume": "Vous n’avez pas suivi l’actualité ces derniers jours ? Voici ce qu’il s’est passé pendant ces dernières quarante-huit heures.",
   "source": "Le Monde, Libération",
   "liens": [
+   "https://www.lemonde.fr/les-decodeurs/article/2026/12/20/ce-qu-il-faut-retenir-de-l-actualite-du-week-end-des-19-et-20-decembre_6823773_4355770.html",
    "https://www.lemonde.fr/les-decodeurs/article/2026/12/13/ce-qu-il-faut-retenir-de-l-actualite-du-week-end-des-12-et-13-decembre_6821399_4355770.html"
   ],
   "une": false,
   "importance": "normale",
   "importance_note": 1,
-  "scenario_existe": false,
-  "scenario_url": null,
-  "scenario_statut": "veille",
-  "scenario_date": null
- },
- {
-  "id": "first-lady-melania-trump-calls-republican-s-epstein-allegati",
-  "titre": "Melania Trump accuse un élu républicain de mensonges sur les fichiers Epstein",
-  "titre_presse": "First Lady Melania Trump calls Republican's Epstein allegations 'lies'",
-  "domaine": "International",
-  "domaine_slug": "international",
-  "date": "2026-12-20",
-  "resume": "La première dame des États-Unis a qualifié de « mensonges » les accusations d'un élu républicain concernant les fichiers Epstein. Cette affaire intervient après le refus de Donald Trump de publier davantage de documents liés au délinquant sexuel.",
-  "source": "BBC, Deutsche Welle, RTE",
-  "liens": [
-   "https://www.bbc.co.uk/news/articles/c6wy4y2m19vdo?at_medium=RSS&at_campaign=rss",
-   "https://www.dw.com/en/melania-trump-accuses-lawmaker-of-lies-about-epstein-files/a-80267201?maca=en-rss-en-all-1573-rdf",
-   "https://www.thehindu.com/news/international/melania-trump-accuses-republican-lawmaker-of-baseless-lies-about-epstein-files/article71836337.ece"
-  ],
-  "une": false,
-  "importance": "normale",
-  "importance_note": 2,
-  "scenario_existe": false,
-  "scenario_url": null,
-  "scenario_statut": "veille",
-  "scenario_date": null
- },
- {
-  "id": "blind-cave-shrimp-and-other-strange-creatures-are-hiding-und",
-  "titre": "Des crevettes aveugles et d'étranges créatures découvertes dans des grottes australiennes",
-  "titre_presse": "Blind cave shrimp and other strange creatures are hiding underground in WA. How did they get there?",
-  "domaine": "Sciences",
-  "domaine_slug": "sciences-environnement",
-  "date": "2026-12-20",
-  "resume": "Des espèces rares comme la crevette aveugle et l'anguille aveugle ont été trouvées dans des grottes en Australie-Occidentale. Leur présence soulève des questions sur leur origine et leur adaptation.",
-  "source": "Phys.org",
-  "liens": [
-   "https://phys.org/news/2026-12-cave-shrimp-strange-creatures-underground.html"
-  ],
-  "une": false,
-  "importance": "normale",
-  "importance_note": 1,
-  "scenario_existe": false,
-  "scenario_url": null,
-  "scenario_statut": "veille",
-  "scenario_date": null
- },
- {
-  "id": "mort-de-l-ancien-maire-de-nice-jacques-peyrat-a-l-age-de-95-",
-  "titre": "Jacques Peyrat, ancien maire de Nice, est mort à 95 ans",
-  "titre_presse": "Mort de l’ancien maire de Nice Jacques Peyrat, à l’âge de 95 ans",
-  "domaine": "Politique",
-  "domaine_slug": "politique-institutions",
-  "date": "2026-12-20",
-  "resume": "Jacques Peyrat, qui a été maire de Nice de 1995 à 2008, est décédé à l’âge de 95 ans. Figure politique passée du Front national au RPR, il a marqué la vie politique niçoise.",
-  "source": "20 Minutes, France Info, La Libre",
-  "liens": [
-   "https://www.lemonde.fr/disparitions/article/2026/12/20/jacques-peyrat-ancien-maire-de-nice-est-mort_6823746_3382.html",
-   "https://www.liberation.fr/politique/mort-de-lancien-maire-de-nice-jacques-peyrat-a-lage-de-95-ans-20261220_GGH4ZRM5L5BNLDKZO36Q4CT7WA/"
-  ],
-  "une": false,
-  "importance": "normale",
-  "importance_note": 2,
-  "scenario_existe": false,
-  "scenario_url": null,
-  "scenario_statut": "veille",
-  "scenario_date": null
- },
- {
-  "id": "thousands-of-new-potential-planets-outside-the-solar-system-",
-  "titre": "Des milliers de nouvelles planètes potentielles hors du système solaire annoncées avec une énorme livraison de données du télescope Gaia",
-  "titre_presse": "Thousands of new potential planets outside the solar system announced with one huge data drop from the Gaia telescope",
-  "domaine": "Sciences",
-  "domaine_slug": "sciences-environnement",
-  "date": "2026-12-20",
-  "resume": "",
-  "source": "Phys.org",
-  "liens": [
-   "https://phys.org/news/2026-12-thousands-potential-planets-solar-huge.html"
-  ],
-  "une": false,
-  "importance": "normale",
-  "importance_note": 2,
   "scenario_existe": false,
   "scenario_url": null,
   "scenario_statut": "veille",
@@ -689,6 +820,28 @@
   "scenario_date": null
  },
  {
+  "id": "vingt-neuf-policiers-blesses-lors-d-une-manifestation-pro-ne",
+  "titre": "Vingt-neuf policiers blessés lors d'une manifestation pro-Netanyahu à Tel-Aviv",
+  "titre_presse": "Vingt-neuf policiers blessés lors d'une manifestation pro-Netanyahu à Tel-Aviv",
+  "domaine": "International",
+  "domaine_slug": "international",
+  "date": "2026-12-20",
+  "resume": "Une manifestation pro-Nétanyahou a dégénéré, samedi 19 décembre au soir à Tel-Aviv. Le rassemblement a tourné à l'affrontement avec la police, qui a interpellé 45 personnes après des heurts. 43 policiers ont été blessés.",
+  "source": "Euronews, France 24, France Info",
+  "liens": [
+   "https://www.franceinfo.fr/monde/israel/une-manifestation-pro-netanyahou-degenere-43-policiers-blesses_8337381.html#xtor=RSS-3-%5Bmonde%5D",
+   "https://www.france24.com/fr/moyen-orient/20261219-en-isra%C3%ABl-une-manifestation-pro-netanyahu-d%C3%A9g%C3%A9n%C3%A8re-en-affrontements-avec-la-police",
+   "https://fr.euronews.com/2026/12/20/au-moins-29-policiers-blesses-lors-de-manifestations-contre-le-gouvernement-a-tel-aviv"
+  ],
+  "une": false,
+  "importance": "normale",
+  "importance_note": 3,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
   "id": "the-courage-to-speak-out-and-defend-human-rights",
   "titre": "Le courage de s’exprimer et de défendre les droits humains",
   "titre_presse": "The courage to speak out and defend human rights",
@@ -698,7 +851,8 @@
   "resume": "",
   "source": "Nations unies, OpenAI News",
   "liens": [
-   "https://news.un.org/feed/view/en/story/2026/12/1169026"
+   "https://news.un.org/feed/view/en/story/2026/12/1169026",
+   "https://openai.com/index/honoring-human-rights-defenders"
   ],
   "une": false,
   "importance": "normale",
@@ -729,58 +883,15 @@
   "scenario_date": null
  },
  {
-  "id": "cha-nes-tele-pour-chiens-et-chats-jeux-sur-tablette-nos-anim",
-  "titre": "Les écrans pour animaux peuvent-ils créer une dépendance ?",
-  "titre_presse": "Chaînes télé pour chiens et chats, jeux sur tablette… Nos animaux peuvent-ils devenir accros aux écrans ?",
-  "domaine": "Sciences",
-  "domaine_slug": "sciences-environnement",
-  "date": "2026-12-20",
-  "resume": "Des chaînes télé et jeux sur tablette pour chiens et chats pourraient stimuler leurs facultés cognitives sans risque de dépendance. Toutefois, ils ne doivent pas remplacer le jeu traditionnel avec odeurs et sensations.",
-  "source": "Korben, Le Monde",
-  "liens": [
-   "https://www.lemonde.fr/m-perso/article/2026/12/20/chaines-tele-pour-chiens-et-chats-jeux-sur-tablette-nos-animaux-peuvent-ils-devenir-accros-aux-ecrans_6823684_4497916.html"
-  ],
-  "une": false,
-  "importance": "normale",
-  "importance_note": 1,
-  "scenario_existe": false,
-  "scenario_url": null,
-  "scenario_statut": "veille",
-  "scenario_date": null
- },
- {
-  "id": "three-ships-hit-by-drones-off-romania-s-black-sea-coast",
-  "titre": "Trois navires touchés par des drones en mer Noire, la Roumanie accuse la Russie",
-  "titre_presse": "Three ships hit by drones off Romania’s Black Sea coast",
-  "domaine": "International",
-  "domaine_slug": "international",
-  "date": "2026-12-19",
-  "resume": "Trois navires marchands ont été frappés par des drones au large des côtes roumaines de la mer Noire, et un drone a été abattu dans l’espace aérien roumain. La Roumanie accuse la Russie de ces attaques, ce qui accroît les tensions régionales.",
-  "source": "Deutsche Welle, Euractiv, Kyiv Independent",
-  "liens": [
-   "https://www.dw.com/en/romania-says-russia-is-targeting-ships-in-black-sea-drone-attacks/a-80266664?maca=en-rss-en-all-1573-rdf",
-   "https://www.rapporteur.com/news/romania-accuses-russia-over-black-sea-drone-attacks-on-ships/",
-   "https://www.politico.eu/article/three-ships-hit-by-drones-black-sea-coast-romania/?utm_source=RSS_Feed&utm_medium=RSS&utm_campaign=RSS_Syndication"
-  ],
-  "une": false,
-  "importance": "haute",
-  "importance_note": 5,
-  "scenario_existe": false,
-  "scenario_url": null,
-  "scenario_statut": "veille",
-  "scenario_date": null
- },
- {
   "id": "affaire-epstein-le-congres-inflige-un-camouflet-a-donald-tru",
   "titre": "Affaire Epstein : le Congrès américain surmonte le veto de Donald Trump",
   "titre_presse": "Affaire Epstein : le Congrès inflige un camouflet à Donald Trump en surmontant son veto",
   "domaine": "International",
   "domaine_slug": "international",
   "date": "2026-12-18",
-  "resume": "Le Congrès américain a surmonté le veto du président Donald Trump pour imposer plus de transparence dans l'affaire Epstein. Cette décision bipartisane montre la volonté des parlementaires de faire la lumière sur ce scandale d'abus sexuels.",
-  "source": "Eurotopics, L'Express, Le Monde",
+  "resume": "Le Congrès américain a surmonté un veto du président, Donald Trump, qui cherchait à empêcher de faire la lumière sur le scandale d'abus sexuels autour de Jeffrey Epstein.",
+  "source": "Eurotopics, L'Express",
   "liens": [
-   "https://www.lemonde.fr/international/article/2026/12/18/affaire-epstein-le-congres-inflige-une-humiliation-a-donald-trump-en-surmontant-son-veto-et-impose-plus-de-transparence_6822758_3210.html",
    "https://www.lexpress.fr/monde/amerique/affaire-epstein-trump-met-son-veto-a-un-texte-exigeant-la-publication-de-documents-lies-a-epstein-55L4ENF7EFFYJFZXC566IJYUGY/",
    "https://www.eurotopics.net/fr/368987/dossiers-epstein-le-congrs-surmonte-le-veto-de-trump?pk_campaign=rss-fr&pk_kwd=2026-12-18"
   ],
@@ -791,6 +902,24 @@
   "scenario_url": null,
   "scenario_statut": "veille",
   "scenario_date": null
+ },
+ {
+  "id": "presidentielle-2027-autour-du-liberal-david-lisnard-la-reconstitution-des-reseau",
+  "titre": "Présidentielle 2027 : autour du libéral David Lisnard, la reconstitution des réseaux Madelin",
+  "titre_presse": "Présidentielle 2027 : autour du libéral David Lisnard, la reconstitution des réseaux Madelin",
+  "domaine": "Politique",
+  "domaine_slug": "politique-institutions",
+  "date": "2026-12-21",
+  "resume": "Une édition de Scénario traite déjà ce sujet de fond.",
+  "source": "",
+  "liens": [],
+  "une": false,
+  "importance": "normale",
+  "importance_note": null,
+  "scenario_existe": true,
+  "scenario_url": "archives/2026-12-21.html",
+  "scenario_statut": "publie",
+  "scenario_date": "2026-12-21"
  },
  {
   "id": "le-pont-de-crimee-de-nouveau-attaque-par-l-ukraine-selon-un-",
@@ -5533,8 +5662,8 @@
   "importance_note": 4,
   "scenario_existe": false,
   "scenario_url": null,
-  "scenario_statut": "prevu",
-  "scenario_date": "2026-12-21"
+  "scenario_statut": "veille",
+  "scenario_date": null
  },
  {
   "id": "us-vietnam-conclude-trade-agreement-on-sidelines-of-g20-summ",
@@ -6513,8 +6642,8 @@
   "importance_note": 4,
   "scenario_existe": false,
   "scenario_url": null,
-  "scenario_statut": "prevu",
-  "scenario_date": "2026-12-21"
+  "scenario_statut": "veille",
+  "scenario_date": null
  },
  {
   "id": "kaja-kallas-en-israel-pour-relancer-les-relations-entre-l-ue",

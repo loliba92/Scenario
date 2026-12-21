@@ -399,9 +399,9 @@
    "variation": 3
   },
   "2026-12-21": {
-   "score": 22,
+   "score": 20,
    "etiquette": "Prudence",
-   "nb": 91,
+   "nb": 99,
    "cote": "off",
    "facteurs": [
     {
@@ -416,17 +416,17 @@
      "titre": "Luigi Mangione condamné à 35 ans de prison pour le meurtre d’un patron d’assurance à New York",
      "sens": "off",
      "facteur": "avis du modèle",
-     "part": 5
+     "part": 4
     },
     {
      "id": "409-000-dollars-de-gains-un-militaire-americain-reconnu-coup",
      "titre": "Un militaire américain reconnu coupable pour des paris sur la chute de Maduro",
      "sens": "off",
      "facteur": "avis du modèle",
-     "part": 4
+     "part": 3
     }
    ],
-   "variation": -8
+   "variation": -10
   }
  }
 }
