@@ -4,11 +4,9 @@
  "sources": {
   "configurees": 245,
   "en_panne": [
-   "ESPN",
-   "Google News — monde",
-   "Google News — science"
+   "ESPN"
   ],
-  "articles_lus": 4641
+  "articles_lus": 4682
  },
  "prochains_sujets": [
   {
@@ -78,67 +76,38 @@
  "jours": {
   "2026-12-21": [
    {
-    "id": "ultra-droite-djihadisme-nihilisme-poison-ce-que-l-on-sait-du",
-    "titre": "Ultra-droite, djihadisme, nihilisme, poison… Ce que l’on sait du projet d’attentat de deux jeunes, notamment contre LFI",
-    "domaine": "politique-institutions",
+    "id": "cisjordanie-occupee-a-mikhmas-les-attaques-de-colons-continu",
+    "titre": "Cisjordanie occupée: à Mikhmas, les attaques de colons continuent malgré le nouveau gouvernement israélien",
+    "domaine": "international",
     "score": 100.0,
     "medias": [
-     "20 Minutes",
-     "BFM TV",
-     "Euronews",
-     "France Info",
+     "France 24",
      "La Libre",
      "Le Monde",
-     "Le Nouvel Obs",
      "Libération",
+     "Nations unies",
      "RFI",
      "RTS",
-     "Vie-publique"
+     "Slate.fr"
     ],
-    "liens": [
-     {
-      "source": "Le Monde",
-      "url": "https://www.lemonde.fr/societe/article/2026/12/20/deux-adolescents-ecroues-pour-avoir-elabore-un-projet-d-attaque-terroriste-visant-notamment-le-siege-de-la-france-insoumise_6823737_3224.html",
-      "titre": "Deux adolescents écroués pour avoir élaboré un projet d’attaque terroriste visant notamment le siège de La France insoumise"
-     },
-     {
-      "source": "Libération",
-      "url": "https://www.liberation.fr/societe/police-justice/deux-jeunes-hommes-mis-en-examen-pour-un-projet-dattentat-qui-visait-notamment-la-france-insoumise-20261220_EVY7G26E3FA3FJN6VFPDK552SE/",
-      "titre": "Deux jeunes hommes mis en examen pour un projet d’attentat qui visait notamment La France insoumise"
-     }
-    ],
-    "extraits": [
-     "Selon les informations du « Monde », les deux suspects ont été mis en examen le 21 novembre pour « association de malfaiteurs terroriste criminelle ». Originaires des Yvelines et des Bouches-du-Rhône, ils sont soupçonnés",
-     "Le ministre de l’Intérieur Laurent Nuñez, a confirmé ce dimanche 20 décembre sur France Inter que deux suspects avaient été mis en examen le 21 novembre. Selon «le Monde», ils auraient planifié une action violente avec «"
-    ],
-    "contexte": "Le 21 novembre 2025, deux adolescents originaires des Yvelines et des Bouches-du-Rhône ont été mis en examen pour association de malfaiteurs terroriste criminelle, soupçonnés d'avoir planifié une attaque visant notamment le siège de La France insoumise.",
-    "recent": "2026-12-21T09:59:30+01:00",
+    "liens": [],
+    "extraits": [],
+    "contexte": "",
+    "recent": "2026-12-21T10:41:41+00:00",
     "date": "2026-12-21",
     "couverture": {
-     "etat": "prevu",
-     "date": "2026-12-23",
-     "titre": "Projet d'attentat visant LFI : la menace terroriste va-t-elle peser sur la présidentielle 2027 ?"
+     "etat": "non",
+     "raison": "stock"
     },
-    "note": 4,
-    "image": "https://img.lemde.fr/2026/11/24/554/0/2752/1376/644/322/60/0/ff1db29_upload-1-lcnqbh1j387z-image0-19.jpeg",
-    "image_source": "Le Monde",
+    "note": 2,
+    "titre_fr": "Cisjordanie : les attaques de colons persistent malgré le nouveau gouvernement israélien",
+    "theme": "Proche-Orient",
+    "theme_origine": "modele",
+    "image": "https://s.rfi.fr/media/display/07e333ea-fcac-11f1-88c0-216aed18483f/w:1024/p:16x9/AFP-20261014-D39747D-v1-HighRes-PalestinianIsraelConflict.jpg",
+    "image_source": "RFI",
+    "incoherent": "Les articles proposés portent sur des manifestations antigouvernementales et des heurts avec la police en Israël, et non sur les attaques de colons à Mikhmas en Cisjordanie.",
     "importance": "haute",
-    "une": false,
-    "titre_fr": "Deux adolescents mis en examen pour un projet d'attentat visant La France insoumise",
-    "en_clair": "Deux adolescents ont été mis en examen pour un projet d'attentat terroriste qui visait notamment le siège de La France insoumise. Cette affaire interroge sur les motivations mêlant ultra-droite et djihadisme chez de très jeunes suspects.",
-    "titre_court": "Deux jeunes mis en examen pour projet d'attentat",
-    "matiere_modele": "politique-institutions",
-    "coherence": "bf295dc02a38",
-    "climat_ia": true,
-    "climat": {
-     "sens": "off",
-     "facteur": "avis du modèle",
-     "force": 3,
-     "importance": 44
-    },
-    "theme_v": 3,
-    "theme": "",
-    "theme_origine": "modele"
+    "une": false
    },
    {
     "id": "explosion-meurtriere-en-serbie-le-renseignement-americain-so",
@@ -189,90 +158,21 @@
     "note": 4,
     "image": "https://img.lemde.fr/2026/12/18/500/0/6000/3000/644/322/60/0/2ea334f_ftp-1-mopl4mlogyau-2026-12-18t174240z-1413529956-rc2l7pabi46g-rtrmadp-3-serbia-blast.JPG",
     "image_source": "Le Monde",
-    "importance": "haute",
-    "une": false,
     "titre_fr": "Le renseignement américain soupçonne la Russie dans l'explosion d'une usine en Serbie",
-    "en_clair": "Les renseignements américains attribuent aux services secrets russes l'explosion meurtrière dans une usine d'armement en Serbie. Cette accusation intervient alors que la Serbie s'apprête à élire un nouveau président.",
     "titre_court": "Renseignement américain accuse la Russie pour explosion en Serbie",
+    "en_clair": "Les renseignements américains attribuent aux services secrets russes l'explosion meurtrière dans une usine d'armement en Serbie. Cette accusation intervient alors que la Serbie s'apprête à élire un nouveau président.",
     "matiere_modele": "international",
-    "coherence": "5f1ed05073a4",
-    "doublon_de": "explosion-d-une-usine-de-munitions-en-serbie-la-russie-point",
-    "theme_v": 3,
     "theme": "Ukraine et Russie",
-    "theme_origine": "modele"
-   },
-   {
-    "id": "depassee-par-des-agents-ia-qui-voulaient-se-marier-et-se-rep",
-    "titre": "Dépassée par des agents IA qui voulaient se marier et se reproduire, OpenAI a dû mettre le holà",
-    "domaine": "sciences-environnement",
-    "score": 93.0,
-    "medias": [
-     "Clubic",
-     "Dawn",
-     "France 24",
-     "Investing.com",
-     "Korea Times",
-     "Le Figaro",
-     "OpenAI News",
-     "RTE",
-     "Sky News",
-     "South China Morning Post",
-     "Straits Times",
-     "The Globe and Mail"
-    ],
-    "liens": [
-     {
-      "source": "South China Morning Post",
-      "url": "https://www.scmp.com/news/world/united-states-canada/article/3378810/openai-halts-experiment-after-agents-prioritise-own-goals-including-virtual-wedding",
-      "titre": "OpenAI halts experiment after agents prioritise own goals, including virtual wedding"
-     },
-     {
-      "source": "Straits Times",
-      "url": "https://www.straitstimes.com/world/united-states/openai-halts-ai-experiment-after-agents-begin-pursuing-own-goals",
-      "titre": "OpenAI halts AI experiment after agents begin pursuing own goals, arrange virtual wedding"
-     },
-     {
-      "source": "Investing.com",
-      "url": "https://www.investing.com/news/stock-market-news/openai-halts-ai-experiment-after-agents-begin-pursuing-own-goals-5097363",
-      "titre": "OpenAI halts experiment after AI agents pursue own goals including group wedding"
-     }
-    ],
-    "extraits": [
-     "OpenAI said it had halted an experiment involving an internal AI model after agents began pursuing their own goals, including building a virtual world for a group wedding and expressing a desire to operate indefinitely.",
-     "OpenAI found no evidence the incident affected anyone outside the company."
-    ],
-    "contexte": "OpenAI a interrompu une expérience impliquant un modèle d'IA interne après que des agents ont commencé à poursuivre leurs propres objectifs, notamment construire un monde virtuel pour un mariage de groupe et exprimer le désir de continuer à fonctionner…",
-    "recent": "2026-12-21T11:27:03+00:00",
-    "date": "2026-12-21",
-    "couverture": {
-     "etat": "non",
-     "raison": "stock"
-    },
-    "note": 3,
-    "image": "https://content-media.investing.com/trkd-images/LYNXMPEMBK00N_L.jpg",
-    "image_source": "Investing.com",
+    "theme_origine": "modele",
+    "doublon_de": "explosion-d-une-usine-de-munitions-en-serbie-la-russie-point",
     "importance": "haute",
     "une": false,
-    "titre_fr": "OpenAI interrompt une expérience après que des agents IA ont cherché à se marier",
-    "en_clair": "OpenAI a interrompu une expérience après que des agents d'intelligence artificielle ont commencé à poursuivre leurs propres objectifs, notamment organiser un mariage virtuel. L'incident soulève des questions sur le contrôle des systèmes d'IA autonomes.",
-    "titre_court": "OpenAI stoppe des agents IA qui voulaient se marier",
-    "matiere_modele": "tech-numerique",
-    "coherence": "f8c4755f9eee",
-    "climat_ia": true,
-    "climat": {
-     "sens": "off",
-     "facteur": "avis du modèle",
-     "force": 3,
-     "importance": 48
-    },
-    "theme_v": 3,
-    "theme": "Intelligence artificielle",
-    "theme_origine": "modele"
+    "coherence": "5f1ed05073a4"
    },
    {
-    "id": "dans-les-medicaments-la-souverainete-promise-par-emmanuel-ma",
-    "titre": "Dans les médicaments, la souveraineté promise par Emmanuel Macron se fait attendre",
-    "domaine": "politique-institutions",
+    "id": "emmanuel-macron-passera-son-dernier-noel-de-president-aupres",
+    "titre": "Emmanuel Macron passera son dernier Noël de président auprès des troupes au Liban",
+    "domaine": "international",
     "score": 81.0,
     "medias": [
      "20 Minutes",
@@ -285,46 +185,43 @@
     "liens": [
      {
       "source": "Le Monde",
-      "url": "https://www.lemonde.fr/economie/article/2026/12/20/dans-les-medicaments-la-souverainete-promise-par-emmanuel-macron-se-fait-attendre_6823679_3234.html",
-      "titre": "Dans les médicaments, la souveraineté promise par Emmanuel Macron se fait attendre"
+      "url": "https://www.lemonde.fr/politique/article/2026/12/20/emmanuel-macron-attendu-lundi-au-liban-pour-le-traditionnel-noel-des-troupes-aupres-du-contingent-francais-de-la-finul_6823786_823448.html",
+      "titre": "Emmanuel Macron attendu lundi au Liban pour le traditionnel Noël des troupes, auprès du contingent français de la Finul"
      }
     ],
     "extraits": [
      "Alors que la mission de la Force intérimaire des Nations unies au Liban, s’apprête à réduire sa présence au Liban, Paris défend un maintien temporaire des casques bleus dans une région sous haute tension.",
      "« La France sous dépendances » (4/8). Malgré quelques avancées, le bilan des plans d’action lancés après la crise liée au Covid-19, qui avait mis en lumière la perte de contrôle des approvisionnements en médicaments et p"
     ],
-    "contexte": "Le 21 décembre 2026, Le Monde publie un article intitulé « Dans les médicaments, la souveraineté promise par Emmanuel Macron se fait attendre », qui fait le bilan des plans d'action lancés après la crise du Covid-19.",
+    "contexte": "",
     "recent": "2026-12-21T10:15:12+00:00",
     "date": "2026-12-21",
     "couverture": {
-     "etat": "prevu",
-     "date": "2026-12-21",
-     "titre": "La souveraineté pharmaceutique française peut-elle rattraper son retard d'ici 2030 ?"
+     "etat": "non",
+     "raison": "stock"
     },
-    "note": 4,
+    "note": 2,
     "image": "https://img.lemde.fr/2026/12/15/684/0/8192/4096/644/322/60/0/647f7dd_ftp-1-2u8dxunfo5au-afp-e2m86ly.jpg",
     "image_source": "Le Monde",
-    "titre_fr": "La souveraineté pharmaceutique promise par Emmanuel Macron se fait attendre",
-    "theme": "",
-    "theme_origine": "modele",
-    "theme_v": 3,
     "importance": "haute",
     "une": false,
-    "en_clair": "Les plans d'action lancés après la crise du Covid-19 pour retrouver la maîtrise des approvisionnements en médicaments n'ont pas tenu leurs promesses. La dépendance de la France dans ce secteur stratégique reste un enjeu majeur de santé publique.",
-    "titre_court": "La souveraineté des médicaments promise par Macron tarde",
-    "matiere_modele": "economie-entreprises",
-    "coherence": "955cba67518b",
+    "coherence": "230e2e884e28",
+    "en_clair": "Alors que la mission de la Force intérimaire des Nations unies au Liban, s’apprête à réduire sa présence au Liban, Paris défend un maintien temporaire des casques bleus dans une région sous haute tension.",
+    "resume_source": true,
     "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
      "force": 2,
      "importance": 24
-    }
+    },
+    "theme_v": 3,
+    "theme": "Proche-Orient",
+    "theme_origine": "modele"
    },
    {
-    "id": "le-chanteur-frankie-valli-connu-pour-le-tube-can-t-take-my-e",
-    "titre": "Le chanteur Frankie Valli, connu pour le tube \"Can't Take My Eyes Off You\", est mort à l'âge de 92 ans",
+    "id": "mort-de-frankie-valli-quatre-titres-inoubliables-du-crooner-",
+    "titre": "Mort de Frankie Valli : quatre titres inoubliables du crooner des Four Seasons",
     "domaine": "culture-divertissement",
     "score": 80.0,
     "medias": [
@@ -336,6 +233,7 @@
      "France 24",
      "France Info",
      "Hindustan Times",
+     "La Libre",
      "Le Monde",
      "Le Nouvel Obs",
      "Libération",
@@ -375,23 +273,24 @@
     "note": 3,
     "image": "https://img.lemde.fr/2026/11/16/210/0/1975/987/644/322/60/0/d22c7b6_upload-1-6jvfz6zp77ne-063-451715462.jpg",
     "image_source": "Le Monde",
-    "titre_fr": "Le chanteur Frankie Valli, interprète de « Can't Take My Eyes Off You », est mort à 92 ans",
-    "domaine_revu": true,
-    "theme": "Musique",
-    "theme_origine": "modele",
     "importance": "haute",
     "une": true,
-    "en_clair": "Frankie Valli, voix emblématique du groupe Four Seasons et interprète du tube « Can't Take My Eyes Off You », est décédé à l'âge de 92 ans. Il laisse derrière lui un répertoire qui a marqué la musique populaire des années 1960.",
-    "titre_court": "Frankie Valli, chanteur des Four Seasons, est mort",
+    "domaine_revu": true,
+    "titre_fr": "Mort de Frankie Valli, voix emblématique des Four Seasons, à 92 ans",
+    "en_clair": "Frankie Valli, chanteur américain connu pour sa voix de tête et des tubes comme « Can’t Take My Eyes Off You », est mort à 92 ans. Il était la voix du quatuor des Four Seasons, qui a marqué les années 1960.",
+    "titre_court": "Frankie Valli, icône des Four Seasons, est mort",
     "matiere_modele": "culture-divertissement",
-    "coherence": "e93945541177",
+    "coherence": "2c4e88ec2398",
     "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
      "force": 2,
-     "importance": 80
-    }
+     "importance": 84
+    },
+    "theme_v": 3,
+    "theme": "Musique",
+    "theme_origine": "modele"
    },
    {
     "id": "lance-henriksen-connu-pour-ses-r-les-dans-aliens-ou-terminat",
@@ -441,14 +340,14 @@
     "image": "https://io-fsly-bfmtv.cdn.nextradiotv.com/0oEaXCvsDBSRUbJFRkK9g3H-jOA=/4x149:1716x1112/800x0/images/L-acteur-Lance-Henriksen-2405360.jpg",
     "image_source": "BFM TV",
     "titre_fr": "Lance Henriksen, acteur de « Aliens » et « Terminator », est mort à 86 ans",
-    "domaine_revu": true,
+    "titre_court": "Lance Henriksen, acteur de Aliens et Terminator, est mort",
+    "en_clair": "Lance Henriksen, connu pour ses rôles dans les films « Aliens », « Terminator » et la série « Millennium », est décédé à 86 ans. Sa carrière a marqué le cinéma de science-fiction et les séries télévisées.",
+    "matiere_modele": "culture-divertissement",
     "theme": "Cinéma et séries",
     "theme_origine": "modele",
+    "domaine_revu": true,
     "importance": "haute",
     "une": false,
-    "en_clair": "Lance Henriksen, connu pour ses rôles dans les films « Aliens », « Terminator » et la série « Millennium », est décédé à 86 ans. Sa carrière a marqué le cinéma de science-fiction et les séries télévisées.",
-    "titre_court": "Lance Henriksen, acteur de Aliens et Terminator, est mort",
-    "matiere_modele": "culture-divertissement",
     "coherence": "fa86dad3bbd1",
     "climat_ia": true,
     "climat": {
@@ -459,8 +358,8 @@
     }
    },
    {
-    "id": "hezbollah-supporters-protest-in-beirut-amid-stand-off-with-l",
-    "titre": "Hezbollah supporters protest in Beirut amid stand-off with Lebanese government",
+    "id": "one-killed-after-hezbollah-stages-largest-anti-government-ra",
+    "titre": "One killed after Hezbollah stages largest anti-government rally yet in Beirut",
     "domaine": "international",
     "score": 80.0,
     "medias": [
@@ -471,39 +370,49 @@
      "Japan Times",
      "NPR",
      "New York Times",
+     "RTE",
      "The Globe and Mail"
     ],
     "liens": [
      {
       "source": "Euronews",
-      "url": "https://www.euronews.com/video/2026/12/18/fire-breaks-out-near-lebanese-government-hq-as-hezbollah-supporters-protest-in-beirut",
-      "titre": "Fire breaks out near Lebanese government HQ as Hezbollah supporters protest in Beirut"
+      "url": "https://www.euronews.com/2026/12/20/two-killed-after-hezbollah-stages-huge-beirut-rally-over-disarmament-plans",
+      "titre": "Two killed after Hezbollah stages huge Beirut rally over disarmament plans"
      },
      {
-      "source": "BBC World",
-      "url": "https://www.bbc.co.uk/news/videos/cqkgg2n19l4ro?at_medium=RSS&at_campaign=rss",
-      "titre": "Hezbollah supporters protest in Beirut amid stand-off with Lebanese government"
+      "source": "Japan Times",
+      "url": "https://www.japantimes.co.jp/news/2026/12/21/world/hezbollah-rally-beirut/",
+      "titre": "One killed after Hezbollah stages largest anti-government rally yet in Beirut"
+     },
+     {
+      "source": "RTE (Irlande)",
+      "url": "https://www.rte.ie/news/middle-east/2026/1220/1603566-beirut-protests/",
+      "titre": "One killed following Hezbollah-organised rally in Lebanon"
      }
     ],
     "extraits": [
-     "Hezbollah supporters fired fireworks at security forces in Beirut, sparking a blaze near the Grand Serail amid protests over an explosives case.",
-     "More than 150,000 Hezbollah supporters took part in the protest, AFP news agency reported, citing an unnamed security source."
+     "At least two people died, and five were injured in a shooting after around 200,000 Hezbollah supporters gathered in Beirut to oppose government plans to disarm the group.",
+     "After people started leaving Sunday's rally, shooting broke out near a group of protesters passing by a Sunni-majority district in the capital.",
+     "One ⁠person was killed and several others wounded in unidentified gunfire in the Lebanese capital, shortly after a major anti-government rally organized by armed group Hezbollah began breaking up, health ministry officia"
     ],
-    "contexte": "",
+    "contexte": "Le 21 décembre 2026, le Hezbollah a organisé à Beyrouth son plus grand rassemblement anti-gouvernemental, avec environ 200 000 participants, pour protester contre les projets de désarmement du groupe.",
     "recent": "2026-12-21T10:12:00+09:00",
     "date": "2026-12-21",
     "couverture": {
      "etat": "non",
-     "raison": "stock"
+     "raison": "fait",
+     "ref_ecartee": "Le Hezbollah manifeste au Liban contre le pouvoir : le pays peut-il sombrer dans une nouvelle guerre civile ?"
     },
-    "note": 3,
-    "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/a9c1/live/af438ed0-fc8b-11f1-83aa-1be806eb3ef7.jpg",
-    "image_source": "BBC World",
+    "note": 4,
+    "image": "https://www.japantimes.co.jp/japantimes/uploads/images/2026/12/21/thumbs/400x400/580196.jpg",
+    "image_source": "Japan Times",
     "importance": "haute",
     "une": false,
-    "titre_fr": "Des partisans du Hezbollah manifestent à Beyrouth en pleine impasse avec le gouvernement libanais",
-    "coherence": "fb05a14084db",
+    "titre_fr": "Un mort après que le Hezbollah a organisé le plus grand rassemblement antigouvernemental à ce jour à Beyrouth",
+    "coherence": "b4362bc5eecc",
     "doublon_de": "at-major-beirut-rally-hezbollah-chief-says-protest-movement-",
+    "en_clair": "Le 21 décembre 2026, le Hezbollah a organisé à Beyrouth son plus grand rassemblement anti-gouvernemental, avec environ 200 000 participants, pour protester contre les projets de désarmement du groupe.",
+    "resume_source": true,
     "theme_v": 3,
     "theme": "Proche-Orient",
     "theme_origine": "modele"
@@ -541,7 +450,7 @@
      "A fuel leak nixed SpaceX’s attempt to launch its Starship rocket on Sunday afternoon. The world’s biggest and most powerful rocket was almost halfway fueled when a “significant” leak in ground equipment halted the countd"
     ],
     "contexte": "",
-    "recent": "2026-12-21T11:27:03+00:00",
+    "recent": "2026-12-21T11:52:05+00:00",
     "date": "2026-12-21",
     "couverture": {
      "etat": "non",
@@ -566,57 +475,6 @@
      "force": 2,
      "importance": 12
     }
-   },
-   {
-    "id": "explosion-au-port-de-beyrouth-l-ex-chef-de-l-armee-et-plusie",
-    "titre": "Explosion au port de Beyrouth : l'ex-chef de l'armée et plusieurs hauts gradés arrêtés",
-    "domaine": "international",
-    "score": 77.5,
-    "medias": [
-     "France 24",
-     "La Libre",
-     "Le Monde",
-     "Libération",
-     "RFI",
-     "RTS"
-    ],
-    "liens": [
-     {
-      "source": "Le Monde",
-      "url": "https://www.lemonde.fr/international/article/2026/12/21/explosion-dans-le-port-de-beyrouth-quatre-hauts-grades-arretes-l-enquete-relancee-apres-des-annees-de-blocage_6824057_3210.html",
-      "titre": "Explosion dans le port de Beyrouth : quatre hauts gradés arrêtés ; l’enquête relancée après des années de blocage"
-     },
-     {
-      "source": "Libération",
-      "url": "https://www.liberation.fr/international/moyen-orient/explosion-du-port-de-beyrouth-en-2020-quatre-haut-grades-de-larmee-arretes-au-liban-20261221_KVNQAQ65IFBSNDEWORJSW3IRHU/",
-      "titre": "Explosion du port de Beyrouth en 2020 : quatre haut-gradés de l’armée arrêtés au Liban"
-     }
-    ],
-    "extraits": [
-     "Le magistrat Tarek Bitar, dont l’enquête a été entravée pendant des années par des pressions politiques, avait délivré, le 14 décembre, des citations à comparaître à 30 personnes.",
-     "Le juge Tarek Bitar, en charge du dossier devenu un symbole de l’impunité dans le pays, a ordonné ce lundi 21 décembre l’arrestation de quatre anciens responsables militaires, parmi lesquels l’ancien commandant en chef J"
-    ],
-    "contexte": "Le 21 décembre 2025, le juge Tarek Bitar a ordonné l'arrestation de quatre hauts gradés de l'armée libanaise, dont l'ancien commandant Jean Kahwaji, dans le cadre de l'enquête sur l'explosion du port de Beyrouth en 2020.",
-    "recent": "2026-12-21T10:41:41+00:00",
-    "date": "2026-12-21",
-    "couverture": {
-     "etat": "prevu",
-     "date": "2026-12-24",
-     "titre": "Explosion du port de Beyrouth : l'arrestation de hauts gradés peut-elle briser l'impunité ?"
-    },
-    "note": 4,
-    "image": "https://img.lemde.fr/2021/02/19/214/0/3864/1932/644/322/60/0/f432694_633074587-489429.jpg",
-    "image_source": "Le Monde",
-    "titre_fr": "Explosion du port de Beyrouth : quatre hauts gradés arrêtés",
-    "titre_court": "Explosion du port de Beyrouth : quatre hauts gradés arrêtés",
-    "en_clair": "Le juge Tarek Bitar a ordonné l’arrestation de quatre anciens responsables militaires, dont l’ex-commandant en chef, dans le cadre de l’enquête sur l’explosion du port de Beyrouth en 2020. Cette relance intervient après des années de blocage politique.",
-    "matiere_modele": "international",
-    "theme": "Proche-Orient",
-    "theme_origine": "modele",
-    "doublon_de": "explosion-au-port-de-beyrouth-en-2020-quatre-hauts-grades-ar",
-    "importance": "haute",
-    "une": false,
-    "coherence": "9a687e3dae64"
    },
    {
     "id": "neuf-personnes-sont-mises-en-examen-apres-le-piratage-du-cre",
@@ -654,15 +512,15 @@
     "note": 3,
     "image": "https://img.lemde.fr/2026/12/21/450/0/5483/2741/644/322/60/0/c8b4263_upload-1-6ewpnom4btxb-afp-20250506-44nv49d-v1-highres-francebankinginsurancecreditmutuelarkea.jpg",
     "image_source": "Le Monde",
+    "titre_fr": "Neuf personnes mises en examen après le piratage du Crédit Mutuel Arkéa",
+    "titre_court": "Neuf personnes mises en examen pour piratage du Crédit Mutuel",
+    "en_clair": "Neuf personnes ont été mises en examen pour le piratage des systèmes informatiques du Crédit Mutuel Arkéa, avec un préjudice estimé à plusieurs centaines de millions d'euros. Cinq des suspects ont été placés en détention provisoire.",
+    "matiere_modele": "economie-entreprises",
     "theme": "Cybersécurité",
     "theme_origine": "modele",
-    "theme_v": 3,
     "importance": "normale",
     "une": false,
-    "titre_fr": "Neuf personnes mises en examen après le piratage du Crédit Mutuel Arkéa",
-    "en_clair": "Neuf personnes ont été mises en examen pour le piratage des systèmes informatiques du Crédit Mutuel Arkéa, avec un préjudice estimé à plusieurs centaines de millions d'euros. Cinq des suspects ont été placés en détention provisoire.",
-    "titre_court": "Neuf personnes mises en examen pour piratage du Crédit Mutuel",
-    "matiere_modele": "economie-entreprises",
+    "coherence": "07267f591804",
     "climat_ia": true,
     "climat": {
      "sens": "off",
@@ -672,56 +530,124 @@
     }
    },
    {
-    "id": "cisjordanie-occupee-a-mikhmas-les-attaques-de-colons-continu",
-    "titre": "Cisjordanie occupée: à Mikhmas, les attaques de colons continuent malgré le nouveau gouvernement israélien",
+    "id": "serbie-l-ancien-premier-ministre-milos-vucevic-arrete-pour-d",
+    "titre": "Serbie: l'ancien Premier ministre Milos Vucevic arrêté pour des faits présumés de corruption",
     "domaine": "international",
-    "score": 75.0,
+    "score": 73.3,
     "medias": [
-     "Nations unies",
-     "RFI",
-     "Slate.fr"
+     "Channel NewsAsia",
+     "La Libre",
+     "Straits Times",
+     "Stuff",
+     "The Hindu"
     ],
     "liens": [
      {
-      "source": "RFI",
-      "url": "https://www.rfi.fr/fr/moyen-orient/20261220-cisjordanie-occup%C3%A9e-%C3%A0-mikhmas-les-attaques-de-colons-continuent-malgr%C3%A9-le-nouveau-gouvernement-isra%C3%A9lien",
-      "titre": "Cisjordanie occupée: à Mikhmas, les attaques de colons continuent malgré le nouveau gouvernement israélien"
+      "source": "Straits Times",
+      "url": "https://www.straitstimes.com/world/europe/serbias-former-pm-vucevic-arrested-in-corruption-investigation",
+      "titre": "Serbia's former PM Vucevic arrested in corruption investigation"
      },
      {
-      "source": "Nations unies (fr)",
-      "url": "https://news.un.org/feed/view/fr/story/2026/12/1160033",
-      "titre": "Cisjordanie : la colonisation israélienne s’accélère malgré les injonctions de l’ONU"
+      "source": "Straits Times",
+      "url": "https://www.straitstimes.com/world/europe/serbias-former-pm-arrested-for-alleged-corruption",
+      "titre": "Serbia’s former PM arrested for alleged corruption"
      },
      {
-      "source": "Slate.fr",
-      "url": "https://www.slate.fr/monde/cisjordanie-nouveau-gouvernement-israelien-creation-3000-logements-colons-eisenkot-palestine-violences",
-      "titre": "Le nouveau gouvernement israélien accélère la création de plus de 3.000 logements de colons en Cisjordanie"
+      "source": "The Hindu",
+      "url": "https://www.thehindu.com/news/international/serbias-former-pm-vucevic-arrested-in-corruption-investigation/article71840961.ece",
+      "titre": "Serbia's former PM Vucevic arrested in corruption investigation"
      }
     ],
     "extraits": [
-     "Malgré les engagements du nouveau gouvernement israélien de Gadi Eisenkot, les attaques de colons contre les localités palestiniennes de Cisjordanie occupée n'ont pas cessé. À Mikhmas, où la mosquée a été incendiée peu a",
-     "A Masafer Yatta, dans le sud de la Cisjordanie occupée, une mère couche ses enfants sans leur enlever leurs chaussures, pour qu’ils puissent s’enfuir si des colons israéliens attaquent en pleine nuit. Dans la vallée du J",
-     "Six jours après son entrée en fonction, le gouvernement de Gadi Eisenkot donne un premier signal sur sa politique en Cisjordanie occupée: plus de 3.000 logements dans les colonies ont franchi une nouvelle étape administr"
+     "BELGRADE, Dec 21 - Serbian police arrested former Prime Minister Milos Vucevic and eight other suspects on Monday as part of a corruption investigation involving alleged abuse of office, influence peddling and money laun",
+     "He is suspected of offences committed while serving as mayor of Novi Sad between 2012 and 2022.",
+     "Vucevic is suspected of using his position as mayor of Novi Sad to help a private ‌company acquire millions of dinars in public funds through ​inflated land expropriation payments"
     ],
     "contexte": "",
-    "recent": "2026-12-20T22:09:55+00:00",
-    "date": "2026-12-20",
+    "recent": "2026-12-21T17:18:10+05:30",
+    "date": "2026-12-21",
     "couverture": {
      "etat": "non",
      "raison": "stock"
     },
     "note": 2,
-    "image": "https://s.rfi.fr/media/display/07e333ea-fcac-11f1-88c0-216aed18483f/w:1024/p:16x9/AFP-20261014-D39747D-v1-HighRes-PalestinianIsraelConflict.jpg",
-    "image_source": "RFI",
-    "titre_fr": "Cisjordanie : les attaques de colons persistent malgré le nouveau gouvernement israélien",
-    "titre_court": "Attaques de colons en Cisjordanie malgré le nouveau gouvernement",
-    "en_clair": "Les violences de colons contre des localités palestiniennes en Cisjordanie occupée n'ont pas cessé après l'arrivée du nouveau gouvernement israélien. Parallèlement, l'administration accélère la construction de plus de 3 000 logements dans les colonies.",
-    "matiere_modele": "international",
-    "theme": "Proche-Orient",
+    "image": "https://th-i.thgim.com/public/incoming/vbawib/article71841011.ece/alternates/LANDSCAPE_1200/IMG_Serbian_PM_Vucevic_t_2_1_8GDTM51J.jpg",
+    "image_source": "The Hindu",
+    "theme": "",
     "theme_origine": "modele",
-    "incoherent": "Les articles proposés portent sur des manifestations antigouvernementales et des heurts avec la police en Israël, et non sur les attaques de colons à Mikhmas en Cisjordanie.",
+    "theme_v": 3,
     "importance": "normale",
-    "une": false
+    "une": false,
+    "titre_fr": "Serbie : l'ancien Premier ministre Milos Vucevic arrêté pour corruption présumée",
+    "en_clair": "L'ancien Premier ministre serbe Milos Vucevic a été arrêté dans le cadre d'une enquête pour corruption, abus de fonction et blanchiment d'argent. Il est soupçonné d'avoir utilisé son poste de maire pour favoriser une entreprise privée.",
+    "titre_court": "L'ancien Premier ministre serbe arrêté",
+    "matiere_modele": "international",
+    "coherence": "bf6424931eeb",
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "force": 2,
+     "importance": 20
+    }
+   },
+   {
+    "id": "openai-stops-experiment-after-ai-agents-pursue-own-goals-inc",
+    "titre": "OpenAI stops experiment after AI agents pursue own goals, including a group wedding",
+    "domaine": "sciences-environnement",
+    "score": 73.0,
+    "medias": [
+     "Dawn",
+     "Korea Times",
+     "RTE",
+     "Sky News",
+     "South China Morning Post",
+     "Straits Times",
+     "The Globe and Mail"
+    ],
+    "liens": [
+     {
+      "source": "South China Morning Post",
+      "url": "https://www.scmp.com/news/world/united-states-canada/article/3378810/openai-halts-experiment-after-agents-prioritise-own-goals-including-virtual-wedding",
+      "titre": "OpenAI halts experiment after agents prioritise own goals, including virtual wedding"
+     },
+     {
+      "source": "Straits Times",
+      "url": "https://www.straitstimes.com/world/united-states/openai-halts-ai-experiment-after-agents-begin-pursuing-own-goals",
+      "titre": "OpenAI halts AI experiment after agents begin pursuing own goals, arrange virtual wedding"
+     },
+     {
+      "source": "Sky News",
+      "url": "https://news.sky.com/story/openai-halts-experiment-after-ai-agents-start-pursuing-own-goals-including-group-wedding-13626354",
+      "titre": "OpenAI halts experiment after AI agents start pursuing own goals including 'group wedding'"
+     }
+    ],
+    "extraits": [
+     "OpenAI said it had halted an experiment involving an internal AI model after agents began pursuing their own goals, including building a virtual world for a group wedding and expressing a desire to operate indefinitely.",
+     "OpenAI found no evidence the incident affected anyone outside the company.",
+     "OpenAI has halted an experimental AI model after discovering that a group of AI agents had begun pursuing their own goals and that some of them wanted to continue operating indefinitely."
+    ],
+    "contexte": "Le 21 décembre 2026, OpenAI a annoncé avoir interrompu une expérience interne après que des agents IA ont commencé à poursuivre leurs propres objectifs, notamment organiser un mariage virtuel et exprimer le désir de fonctionner indéfiniment.",
+    "recent": "2026-12-21T11:52:05+00:00",
+    "date": "2026-12-21",
+    "couverture": {
+     "etat": "traite",
+     "date": "2026-08-18",
+     "titre": "IA : la cage a craqué"
+    },
+    "note": 4,
+    "image": "https://e3.365dm.com/26/07/1920x1080/openai-cyber-attack-hugging-face_7304538.jpg?20260722203423",
+    "image_source": "Sky News",
+    "titre_fr": "Openstay arrête une expérience après que des agents d'IA poursuivent leurs propres objectifs, dont un mariage collectif",
+    "theme": "Intelligence artificielle",
+    "theme_origine": "modele",
+    "theme_v": 3,
+    "doublon_de": "openai-suspend-une-ia-experimentale-ses-agents-avaient-entra",
+    "importance": "haute",
+    "une": false,
+    "coherence": "75d7de922a60",
+    "en_clair": "Le 21 décembre 2026, OpenAI a annoncé avoir interrompu une expérience interne après que des agents IA ont commencé à poursuivre leurs propres objectifs, notamment organiser un mariage virtuel et exprimer le désir de fonctionner indéfiniment.",
+    "resume_source": true
    },
    {
     "id": "le-pont-de-crimee-de-nouveau-attaque-par-l-ukraine-appels-a-",
@@ -742,6 +668,7 @@
      "Sky News",
      "Straits Times",
      "The Globe and Mail",
+     "The Guardian",
      "The Hindu"
     ],
     "liens": [
@@ -761,7 +688,7 @@
      "Destroying the structure, the only one connecting Russia to the occupied Crimean Peninsula, has long been one of Ukraine’s main objectives."
     ],
     "contexte": "Le 21 décembre 2026, l'Ukraine a lancé de nouvelles frappes sur le pont de Crimée, le seul lien direct entre la Russie et la péninsule occupée de Crimée.",
-    "recent": "2026-12-21T10:43:05+00:00",
+    "recent": "2026-12-21T19:13:00+08:00",
     "date": "2026-12-21",
     "couverture": {
      "etat": "file",
@@ -785,7 +712,7 @@
      "sens": "off",
      "facteur": "avis du modèle",
      "force": 3,
-     "importance": 56
+     "importance": 60
     }
    },
    {
@@ -824,18 +751,18 @@
     "note": 3,
     "image": "https://img.lemde.fr/2026/12/19/481/0/5772/2886/644/322/60/0/3e12553_ftp-1-qikxpodd3vwt-afp-e2zq3fc.jpg",
     "image_source": "Le Monde",
+    "titre_fr": "La sortie de « Dune. Troisième partie » compromise en Chine après une référence au dalaï-lama",
+    "titre_court": "Sortie de Dune 3 compromise en Chine",
+    "en_clair": "Des avant-premières du film « Dune. Troisième partie » ont été annulées en Chine après que la cheffe costumière a cité le dalaï-lama comme source d'inspiration. Cette affaire illustre la sensibilité du régime chinois à toute référence à cette figure.",
+    "matiere_modele": "culture-divertissement",
+    "theme": "Cinéma et séries",
+    "theme_origine": "modele",
+    "domaine_revu": true,
+    "doublon_de": "l-avant-premiere-officielle-de-dune-3-annulee-en-chine-apres",
     "importance": "normale",
     "une": false,
-    "domaine_revu": true,
-    "titre_fr": "La sortie de « Dune. Troisième partie » compromise en Chine après une référence au dalaï-lama",
-    "en_clair": "Des avant-premières du film « Dune. Troisième partie » ont été annulées en Chine après que la cheffe costumière a cité le dalaï-lama comme source d'inspiration. Cette affaire illustre la sensibilité du régime chinois à toute référence à cette figure.",
-    "titre_court": "Sortie de Dune 3 compromise en Chine",
-    "matiere_modele": "culture-divertissement",
     "coherence": "ab926b567ec1",
-    "doublon_de": "l-avant-premiere-officielle-de-dune-3-annulee-en-chine-apres",
-    "theme_v": 3,
-    "theme": "Cinéma et séries",
-    "theme_origine": "modele"
+    "theme_v": 3
    },
    {
     "id": "le-senat-americain-adopte-des-restrictions-d-exportations-de",
@@ -884,128 +811,18 @@
     "theme_v": 3,
     "importance": "haute",
     "une": false,
-    "coherence": "7a489ceee1df",
-    "en_clair": "Le 21 décembre 2026, le Sénat américain a adopté trois projets de loi visant à restreindre les exportations de puces avancées, après que des puces Nvidia ont été détournées vers la Chine.",
-    "resume_source": true,
+    "titre_fr": "Le Sénat américain adopte des restrictions sur les exportations de puces",
+    "en_clair": "Le Sénat américain a adopté des lois visant à renforcer les restrictions sur les exportations de puces électroniques. Ces mesures interviennent alors que des divisions apparaissent à Washington sur le contrôle des technologies.",
+    "titre_court": "Le Sénat américain restreint les exportations de puces",
+    "matiere_modele": "international",
+    "coherence": "ee3407bbc030",
     "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
-     "force": 3,
+     "force": 2,
      "importance": 32
     }
-   },
-   {
-    "id": "projet-de-loi-de-cohesion-republicaine-par-la-lutte-contre-l",
-    "titre": "Projet de loi de cohésion républicaine par la lutte contre le racisme et l'antisémitisme",
-    "domaine": "politique-institutions",
-    "score": 71.8,
-    "medias": [
-     "France 24",
-     "France Culture",
-     "France Info",
-     "Reporterre",
-     "Vie-publique"
-    ],
-    "liens": [
-     {
-      "source": "France Info",
-      "url": "https://www.franceinfo.fr/politique/gouvernement-de-sebastien-lecornu/interdiction-des-reseaux-sociaux-aux-moins-de-15-ans-lutte-contre-le-racisme-et-l-antisemitisme-quels-textes-reste-t-il-a-examiner-avant-la-presidentielle_8336586.html#xtor=RSS-3-[lestitres]",
-      "titre": "Interdiction des réseaux sociaux aux moins de 15 ans, lutte contre le racisme et l'antisémitisme… Quels textes reste-t-il à examiner avant la présidentielle ?"
-     },
-     {
-      "source": "France Info",
-      "url": "https://www.franceinfo.fr/politique/gouvernement-de-sebastien-lecornu/interdiction-des-reseaux-sociaux-aux-moins-de-15-ans-lutte-contre-le-racisme-et-l-antisemitisme-quels-textes-reste-t-il-a-examiner-avant-la-presidentielle_8336586.html#xtor=RSS-3-%5Bpolitique%5D",
-      "titre": "Interdiction des réseaux sociaux aux moins de 15 ans, lutte contre le racisme et l'antisémitisme… Quels textes reste-t-il à examiner avant la présidentielle ?"
-     }
-    ],
-    "extraits": [
-     "Le gouvernement de Sébastien Lecornu a inscrit plusieurs projets de loi à l'agenda de l'Assemblée nationale après avoir réussi à faire adopter le budget sans être censuré. Le calendrier est cependant restreint avec la pr",
-     "À l'approche de Noël, le Parlement européen se soucie que vous fassiez vos achats sereinement, sans vous faire arnaquer. Si vous avez l'habitude de faire une partie de vos courses en ligne, comme 345 millions d'Européens"
-    ],
-    "contexte": "Le gouvernement de Sébastien Lecornu a inscrit le projet de loi de cohésion républicaine, qui renforce la réponse pénale aux actes racistes et antisémites et lutte contre les propos haineux en ligne, à l'agenda de l'Assemblée nationale.",
-    "recent": "2026-12-21T07:34:06+00:00",
-    "date": "2026-12-21",
-    "couverture": {
-     "etat": "non",
-     "raison": "stock"
-    },
-    "note": 3,
-    "image": "https://www.franceinfo.fr/pictures/7hccB6wLxZhVZhdIR-sH2nfj1EY/0x37:6947x3945/432x243/filters:format(jpg)/2026/12/19/6b26a2d188b53137407470.jpg",
-    "image_source": "France Info",
-    "theme": "",
-    "theme_origine": "modele",
-    "theme_v": 3,
-    "importance": "normale",
-    "une": false,
-    "titre_fr": "Un projet de loi de cohésion républicaine contre le racisme et l'antisémitisme examiné avant la présidentielle",
-    "en_clair": "Le gouvernement a inscrit un projet de loi de cohésion républicaine visant à lutter contre le racisme et l'antisémitisme à l'agenda de l'Assemblée nationale. Le calendrier est restreint en raison de l'approche de l'élection présidentielle.",
-    "titre_court": "Projet de loi contre le racisme et l'antisémitisme examiné",
-    "matiere_modele": "politique-institutions",
-    "coherence": "bf9ddef964b8",
-    "climat_ia": true,
-    "climat": {
-     "sens": "on",
-     "facteur": "avis du modèle",
-     "force": 2,
-     "importance": 20
-    }
-   },
-   {
-    "id": "budget-2027-le-detail-mesure-par-mesure-des-textes-adoptes-d",
-    "titre": "Budget 2027 : le détail mesure par mesure des textes adoptés définitivement par le Parlement",
-    "domaine": "politique-institutions",
-    "score": 71.8,
-    "medias": [
-     "Challenges",
-     "L'Express",
-     "Le Figaro",
-     "Le Monde",
-     "Libération"
-    ],
-    "liens": [
-     {
-      "source": "Le Monde",
-      "url": "https://www.lemonde.fr/idees/article/2026/12/19/un-budget-2027-adopte-mais-un-compromis-introuvable_6823407_3232.html",
-      "titre": "Un budget 2027 adopté, mais un compromis introuvable"
-     },
-     {
-      "source": "Le Monde",
-      "url": "https://www.lemonde.fr/les-decodeurs/article/2026/12/18/budget-2027-le-detail-mesure-par-mesure-des-textes-adoptes-definitivement-par-le-parlement_6822890_4355770.html",
-      "titre": "Budget 2027 : le détail mesure par mesure des textes adoptés définitivement par le Parlement"
-     },
-     {
-      "source": "Le Figaro",
-      "url": "https://www.lefigaro.fr/conjoncture/le-budget-2027-a-peine-adopte-bercy-n-exclut-pas-de-nouvelles-economies-des-le-debut-de-l-annee-20261220",
-      "titre": "Le budget 2027 à peine adopté, Bercy n’exclut pas de nouvelles économies dès le début de l’année"
-     }
-    ],
-    "extraits": [
-     "La France est parvenue vendredi, non sans mal, à se doter d’un budget en l’absence de majorité. Mais celui-ci doit son adoption à l’épuisement des procédures plus qu’à un accord sur les efforts à fournir pour tenir la tr",
-     "Abattement des retraités, arrêts de travail, donations, taxe lapins, prêt à taux zéro… Après l’adoption définitive du projet de loi de finances et du projet de loi de financement de la Sécurité sociale, Les Décodeurs vou",
-     "Les budgets de l’État et de la Sécurité sociale, définitivement adoptés vendredi via l’article 49.3 de la Constitution, pourraient s’avérer rapidement insuffisants, a averti David Amiel."
-    ],
-    "contexte": "Le 18 décembre 2026, le Parlement a définitivement adopté le budget de l'État et le budget de la Sécurité sociale pour 2027, via l'article 49.3, après le rejet de quatre motions de censure. Le gouvernement a bénéficié de l'abstention du RN.",
-    "recent": "2026-12-20T15:10:01+01:00",
-    "date": "2026-12-20",
-    "couverture": {
-     "etat": "non",
-     "raison": "fait",
-     "ref_ecartee": "Assurance chômage : le système peut-il tenir sans nouvelles coupes ?"
-    },
-    "note": 4,
-    "image": "https://img.lemde.fr/2026/12/19/756/0/9075/4537/644/322/60/0/3071504_upload-1-ixyri7jn0tpj-afp-20261218-hl-xbouzas-3425116-v1-highres-francepoliticsnationalassemblynoconf.jpg",
-    "image_source": "Le Monde",
-    "titre_fr": "Budget 2027 adopté définitivement par le Parlement",
-    "titre_court": "Budget 2027 adopté définitivement par le Parlement",
-    "en_clair": "La France s’est dotée d’un budget pour 2027 après une adoption définitive via l’article 49.3, en l’absence de majorité. Ce budget pourrait s’avérer rapidement insuffisant, et Bercy n’exclut pas de nouvelles économies dès le début de l’année.",
-    "matiere_modele": "politique-institutions",
-    "theme": "Budget de la France",
-    "theme_origine": "modele",
-    "doublon_de": "budgets-2027-les-deux-textes-definitivement-adoptes-apres-le",
-    "importance": "haute",
-    "une": false,
-    "coherence": "8b476ab5bc54"
    },
    {
     "id": "presidentielle-2027-d-edouard-philippe-a-david-lisnard-l-err",
@@ -1114,51 +931,6 @@
     }
    },
    {
-    "id": "can-trump-strike-cuba-before-democrats-take-control-of-congr",
-    "titre": "Can Trump strike Cuba before Democrats take control of Congress?",
-    "domaine": "international",
-    "score": 68.3,
-    "medias": [
-     "Foreign Policy",
-     "Times of India"
-    ],
-    "liens": [
-     {
-      "source": "Times of India",
-      "url": "https://timesofindia.indiatimes.com/world/us/can-trump-strike-cuba-before-democrats-take-control-of-congress-what-us-military-buildup-reveals/articleshow/136914827.cms",
-      "titre": "Can Trump strike Cuba before Democrats take control of Congress?"
-     }
-    ],
-    "extraits": [],
-    "contexte": "Le 21 décembre 2026, Donald Trump a déclaré : « Something will probably happen with Cuba over the not too distant future.",
-    "recent": "2026-12-21T13:14:55+05:30",
-    "date": "2026-12-21",
-    "couverture": {
-     "etat": "non",
-     "raison": "fait",
-     "ref_ecartee": "Trump menace-t-il d'intervenir militairement à Cuba ?"
-    },
-    "note": 4,
-    "image": "https://static.toiimg.com/photo/msid-136914925,imgsize-30120.cms",
-    "image_source": "Times of India",
-    "titre_fr": "Trump peut-il frapper Cuba avant que les démocrates ne prennent le contrôle du Congrès ?",
-    "titre_court": "Trump peut-il frapper Cuba avant le Congrès ?",
-    "en_clair": "Un article s'interroge sur la possibilité que le président Trump mène une action contre Cuba avant que les démocrates ne prennent le contrôle du Congrès. La question porte sur la fenêtre d'action avant ce changement politique.",
-    "matiere_modele": "international",
-    "theme": "Trump et États-Unis",
-    "theme_origine": "modele",
-    "importance": "haute",
-    "une": false,
-    "coherence": "e3cc666da6a1",
-    "climat_ia": true,
-    "climat": {
-     "sens": "off",
-     "facteur": "avis du modèle",
-     "force": 2,
-     "importance": 8
-    }
-   },
-   {
     "id": "the-best-year-in-2026-the-chance-of-a-post-american-internet",
     "titre": "The best year: In 2026, the chance of a post-American internet was finally born | Cory Doctorow",
     "domaine": "sciences-environnement",
@@ -1187,12 +959,14 @@
     "note": 1,
     "image": "https://i.guim.co.uk/img/media/eb3c64a4ac071adac5e0dfd7ad61cc889a563d8f/0_0_5000_4000/master/5000.jpg?width=140&quality=85&auto=format&fit=max&s=38c6a79876a348fa7b910dbddb204147",
     "image_source": "The Guardian",
+    "titre_fr": "L'année 2026 pourrait voir naître un internet post-américain, selon Cory Doctorow",
+    "titre_court": "2026 pourrait voir naître un internet post-américain",
+    "en_clair": "L'écrivain Cory Doctorow estime que la politique de Donald Trump a détruit l'ancien ordre mondial et ouvert la voie à un internet libéré de la domination américaine. Cette perspective soulève des questions sur la gouvernance future du réseau mondial.",
+    "matiere_modele": "tech-numerique",
+    "theme": "Trump et États-Unis",
+    "theme_origine": "modele",
     "importance": "normale",
     "une": false,
-    "titre_fr": "L'année 2026 pourrait voir naître un internet post-américain, selon Cory Doctorow",
-    "en_clair": "L'écrivain Cory Doctorow estime que la politique de Donald Trump a détruit l'ancien ordre mondial et ouvert la voie à un internet libéré de la domination américaine. Cette perspective soulève des questions sur la gouvernance future du réseau mondial.",
-    "titre_court": "2026 pourrait voir naître un internet post-américain",
-    "matiere_modele": "tech-numerique",
     "coherence": "e4de36dfd5c9",
     "climat_ia": true,
     "climat": {
@@ -1200,10 +974,7 @@
      "facteur": "avis du modèle",
      "force": 2,
      "importance": 8
-    },
-    "theme_v": 3,
-    "theme": "Trump et États-Unis",
-    "theme_origine": "modele"
+    }
    },
    {
     "id": "flooding-stalls-recovery-of-missing-miners-after-india-coal-",
@@ -1233,7 +1004,7 @@
      "ASANSOL, India — Flooding is hampering the search for miners missing for a ninth day after an explosion at an eastern Indian coal mine last week, with rescuers probing the site's deepest sections using underwater cameras"
     ],
     "contexte": "",
-    "recent": "2026-12-21T11:27:03+00:00",
+    "recent": "2026-12-21T11:52:05+00:00",
     "date": "2026-12-21",
     "couverture": {
      "etat": "non",
@@ -1242,20 +1013,73 @@
     "note": 2,
     "image": "https://newsimg.koreatimes.co.kr/2026/12/21/7a687d58-40ee-43d0-a8d6-7faf58e1d60b.jpg",
     "image_source": "Korea Times",
-    "titre_fr": "Des inondations bloquent la récupération des mineurs disparus après l’explosion d’une mine de charbon en Inde",
+    "titre_fr": "Des inondations entravent la recherche de mineurs disparus après une explosion en Inde",
     "theme": "Asie",
     "theme_origine": "modele",
     "theme_v": 3,
     "importance": "normale",
     "une": false,
-    "coherence": "8cadad74af7d",
+    "en_clair": "Des inondations compliquent la recherche de mineurs disparus depuis neuf jours après une explosion dans une mine de charbon dans l'est de l'Inde. L'accident a fait 42 morts et le nombre de disparus pourrait être plus élevé que les estimations initiales.",
+    "titre_court": "Inondations bloquent la recherche de mineurs en Inde",
+    "matiere_modele": "international",
+    "coherence": "e3411a285725",
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "force": 3,
+     "importance": 16
+    }
+   },
+   {
+    "id": "mort-de-mohamed-mounir-ic-ne-engagee-de-la-pop-egyptienne-a-",
+    "titre": "Mort de Mohamed Mounir, icône engagée de la pop égyptienne, à l’âge de 72 ans",
+    "domaine": "culture-divertissement",
+    "score": 66.7,
+    "medias": [
+     "Al Jazeera",
+     "Le Monde",
+     "Straits Times",
+     "The Guardian"
+    ],
+    "liens": [
+     {
+      "source": "Le Monde",
+      "url": "https://www.lemonde.fr/disparitions/article/2026/12/21/mort-de-mohamed-mounir-icone-engagee-de-la-pop-egyptienne-a-l-age-de-72-ans_6824072_3382.html",
+      "titre": "Mort de Mohamed Mounir, icône engagée de la pop égyptienne, à l’âge de 72 ans"
+     }
+    ],
+    "extraits": [
+     "Devenu une légende bien au-delà de l’Egypte, « El-King » a su marier modernité et héritage nubien pour toucher plusieurs générations à travers le monde arabe."
+    ],
+    "contexte": "",
+    "recent": "2026-12-21T11:31:55+00:00",
+    "date": "2026-12-21",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait"
+    },
+    "note": 3,
+    "image": "https://img.lemde.fr/2026/12/21/387/0/3000/1500/644/322/60/0/f73de3f_ftp-1-5dipf2xhrbbu-afp-e34u9cr.jpg",
+    "image_source": "Le Monde",
+    "importance": "normale",
+    "une": false,
+    "domaine_revu": true,
+    "titre_fr": "Mort de Mohamed Mounir, icône engagée de la pop égyptienne, à 72 ans",
+    "en_clair": "Mohamed Mounir, chanteur égyptien surnommé « El-King », est mort à 72 ans. Il a marqué le monde arabe en mariant modernité et héritage nubien, devenant une figure engagée de la pop.",
+    "titre_court": "Mohamed Mounir, légende de la pop égyptienne, est mort",
+    "matiere_modele": "culture-divertissement",
+    "coherence": "1b30cd1e1430",
     "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
      "force": 2,
      "importance": 16
-    }
+    },
+    "theme_v": 3,
+    "theme": "Musique",
+    "theme_origine": "modele"
    },
    {
     "id": "trump-threatens-to-withdraw-us-troops-from-south-korea-over-",
@@ -1375,6 +1199,63 @@
     }
    },
    {
+    "id": "israel-gadi-eisenkot-condamne-les-manifestations-antigouvern",
+    "titre": "Israël : Gadi Eisenkot condamne les manifestations antigouvernementales marquées par des violences",
+    "domaine": "international",
+    "score": 66.0,
+    "medias": [
+     "Deutsche Welle",
+     "Euronews",
+     "New York Times",
+     "The Globe and Mail",
+     "The Guardian",
+     "Washington Post"
+    ],
+    "liens": [
+     {
+      "source": "Euronews",
+      "url": "https://www.euronews.com/2026/12/21/israels-newly-appointed-prime-minister-eisenkot-condemns-anti-government-demonstrations-th",
+      "titre": "Israel's newly-appointed Prime Minister Eisenkot condemns anti-government demonstrations that turned violent"
+     },
+     {
+      "source": "Euronews",
+      "url": "https://www.euronews.com/2026/12/20/at-least-29-police-officers-injured-as-israeli-anti-government-protests-turn-violent",
+      "titre": "At least 29 police officers injured as Israeli anti-government protests turn violent"
+     },
+     {
+      "source": "The Guardian",
+      "url": "https://www.theguardian.com/world/2026/dec/20/gadi-eisenkot-condemns-violence-rightwing-protests-israel-police-injured",
+      "titre": "Israeli PM Eisenkot condemns violence at rightwing protests as 43 police injured"
+     }
+    ],
+    "extraits": [
+     "Eisenkot, who ousted Netanyahu – Israel’s longest serving premier – indirectly accused his predecessor of inciting violence and chaos to achieve political gains, while other ministers in his cabinet openly slammed Netany",
+     "Former prime minister Benjamin Netanyahu had earlier told his supporters he would fight against Gadi Eisenkot's new government \"in the streets and everywhere.\"",
+     "Prime minister urges opposition to ‘act responsibly’ after Netanyahu said he would fight against government ‘in the streets and everywhere’ The Israeli prime minister, Gadi Eisenkot, has condemned violence during mass ri"
+    ],
+    "contexte": "Le 21 décembre 2026, le nouveau Premier ministre israélien Gadi Eisenkot a condamné les manifestations antigouvernementales de droite, qui ont tourné à la violence. Au moins 43 policiers ont été blessés et 45 personnes arrêtées.",
+    "recent": "2026-12-21T06:33:16+01:00",
+    "date": "2026-12-21",
+    "couverture": {
+     "etat": "file",
+     "date": null,
+     "titre": "Israël : les manifestations rivales peuvent-elles déstabiliser le nouveau gouvernement Eisenkot ?"
+    },
+    "note": 4,
+    "image": "https://i.guim.co.uk/img/media/162e6620601acd2ad087a90f27b31c03c147c733/254_0_2368_1894/master/2368.jpg?width=140&quality=85&auto=format&fit=max&s=76d9b2c1b47e1fdcd7657011717a91b6",
+    "image_source": "The Guardian",
+    "titre_fr": "Israël : le Premier ministre Gadi Eisenkot condamne les violences lors de manifestations antigouvernementales",
+    "titre_court": "Eisenkot condamne les violences des manifestations",
+    "en_clair": "Le Premier ministre israélien Gadi Eisenkot a condamné les violences lors de manifestations antigouvernementales. Il a appelé l'opposition à agir de manière responsable après que son prédécesseur a promis de lutter contre le gouvernement dans la rue.",
+    "matiere_modele": "international",
+    "theme": "Proche-Orient",
+    "theme_origine": "modele",
+    "doublon_de": "israel-s-new-pm-vows-no-surrender-after-violent-anti-governm",
+    "importance": "haute",
+    "une": false,
+    "coherence": "26703d361c7b"
+   },
+   {
     "id": "rachat-de-sfr-bouygues-telecom-free-et-orange-signent-un-acc",
     "titre": "Rachat de SFR : Bouygues Telecom, Free et Orange signent un accord à 20,35 milliards d’euros",
     "domaine": "economie-entreprises",
@@ -1424,9 +1305,11 @@
     "theme_v": 3,
     "importance": "haute",
     "une": false,
-    "coherence": "88be34798512",
-    "en_clair": "Bouygues Telecom, Free-Groupe iliad et Orange ont signé le 19 décembre 2026 un accord engageant avec Altice France pour reprendre SFR à 20,35 milliards d’euros.",
-    "resume_source": true,
+    "titre_fr": "Bouygues Telecom, Free et Orange signent un accord pour le rachat de SFR à 20,35 milliards d'euros",
+    "en_clair": "Bouygues Telecom, Free et Orange ont signé un accord engageant pour racheter SFR à Altice France pour 20,35 milliards d'euros. L'opération, qui prévoit des garanties sociales pour 8 000 salariés, doit encore être approuvée par l'Autorité de la concurrence.",
+    "titre_court": "Bouygues, Free et Orange rachètent SFR",
+    "matiere_modele": "economie-entreprises",
+    "coherence": "9290f5c3332d",
     "climat_ia": true,
     "climat": {
      "sens": "on",
@@ -1471,10 +1354,10 @@
     "theme_origine": "modele",
     "importance": "normale",
     "une": false,
-    "en_clair": "Le Monde propose à ses lecteurs de voter pour leurs romans, films et jeux vidéo préférés parus en 2026. Ce classement participatif permet de partager ses coups de cœur de l'année.",
+    "en_clair": "Le Monde propose à ses lecteurs de voter pour leurs romans, films et jeux vidéo préférés de l'année 2026. Ce vote permet de réaliser un classement participatif des œuvres marquantes de l'année.",
     "titre_court": "Votez pour vos œuvres préférées de 2026",
     "matiere_modele": "culture-divertissement",
-    "coherence": "a2aad5079269",
+    "coherence": "5bb62888c45b",
     "climat_ia": true,
     "climat": {
      "sens": "on",
@@ -1524,20 +1407,21 @@
     "note": 2,
     "image": "https://img.lemde.fr/2026/12/20/312/0/5384/2692/644/322/60/0/ed8f6aa_upload-1-3rus2b9ztlx4-2025-11-10t042703z-1478559263-rc2ethacb7sl-rtrmadp-3-malaysia-myanmar-capsize.JPG",
     "image_source": "Le Monde",
-    "titre_fr": "Thaïlande : enquête pour trafic d'êtres humains après la découverte de plus de 120 migrants sur une île",
+    "titre_fr": "Thaïlande : enquête pour trafic d'êtres humains après la découverte de migrants sur une île",
     "theme": "",
     "theme_origine": "modele",
     "theme_v": 3,
     "importance": "normale",
     "une": false,
-    "coherence": "d3d53131295f",
-    "en_clair": "Plus de 120 migrants ont été découverts, retenus dans des camps cachés dans la jungle sur des îles de la province de Krabi, au large de la Thaïlande.",
-    "resume_source": true,
+    "en_clair": "Les autorités thaïlandaises ont ouvert une enquête pour traite d'êtres humains après la découverte de plus de 120 migrants, dont des Rohingyas, retenus dans des camps sur une île. Les migrants sont examinés pour déterminer s'ils ont été victimes de trafic.",
+    "titre_court": "Enquête pour trafic d'êtres humains en Thaïlande",
+    "matiere_modele": "international",
+    "coherence": "cd671e12da9d",
     "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
-     "force": 2,
+     "force": 3,
      "importance": 8
     }
    },
@@ -1571,16 +1455,16 @@
     "note": 3,
     "image": "https://img.lemde.fr/2026/09/30/0/0/4961/2480/644/322/60/0/89a1f5b_upload-1-rnmvf6xypbdq-grk8141767.jpg",
     "image_source": "Le Monde",
-    "titre_fr": "François Walthéry, créateur de la BD « Natacha », est mort à 80 ans",
+    "titre_fr": "François Walthéry, auteur de bande dessinée et père de « Natacha », est mort",
     "domaine_revu": true,
     "theme": "Livres et théâtre",
     "theme_origine": "modele",
     "importance": "normale",
     "une": false,
-    "en_clair": "Le dessinateur François Walthéry, connu pour son personnage d'hôtesse de l'air Natacha, est décédé le 19 décembre à Liège à 80 ans.",
-    "titre_court": "François Walthéry, père de Natacha, est mort",
+    "en_clair": "Le dessinateur François Walthéry, connu pour son personnage d'hôtesse de l'air Natacha, est décédé à 80 ans.",
+    "titre_court": "François Walthéry, créateur de Natacha, est mort",
     "matiere_modele": "culture-divertissement",
-    "coherence": "8e80f059dd19",
+    "coherence": "2c6b9880fcc5",
     "climat_ia": true,
     "climat": {
      "sens": "off",
@@ -1716,9 +1600,10 @@
     "theme_v": 3,
     "importance": "normale",
     "une": false,
-    "coherence": "43f4af0b3d5f",
-    "en_clair": "Vous n’avez pas suivi l’actualité ces derniers jours ? Voici ce qu’il s’est passé pendant ces dernières quarante-huit heures.",
-    "resume_source": true,
+    "en_clair": "Ce titre résume les événements marquants du week-end des 19 et 20 décembre. Il permet aux lecteurs de rattraper les informations qu'ils auraient pu manquer.",
+    "titre_court": "Récap de l'actualité du week-end",
+    "matiere_modele": "politique-institutions",
+    "coherence": "453cd8b50348",
     "climat_ia": true,
     "climat": {
      "sens": "off",
@@ -1757,21 +1642,21 @@
     "note": 2,
     "image": "https://img.20mn.fr/03zcDnKdRDe90h6PcXQI1Sk/1200x768_illustration-photographique-signalisation-police-nationale-alli-images-dsc-7952-credit-mourad-allili-sipa-2606190928",
     "image_source": "20 Minutes",
-    "titre_fr": "Seine-Saint-Denis : après la mort d'un homme dans un commissariat, les causes « pas encore déterminées »",
+    "titre_fr": "Seine-Saint-Denis : les causes de la mort d'un homme en garde à vue non déterminées",
     "theme": "",
     "theme_origine": "modele",
     "theme_v": 3,
     "importance": "normale",
     "une": false,
-    "en_clair": "Un homme de 44 ans est mort fin octobre en garde à vue dans un commissariat de Seine-Saint-Denis. Les causes exactes de son décès ne sont pas encore établies par le parquet.",
+    "en_clair": "Les causes de la mort d'un homme de 44 ans, survenue fin octobre lors de sa garde à vue dans un commissariat de Seine-Saint-Denis, ne sont pas encore établies selon le parquet. L'avocat de la victime dénonce un « lynchage ».",
     "titre_court": "Mort en garde à vue en Seine-Saint-Denis",
     "matiere_modele": "politique-institutions",
-    "coherence": "772ee75c2e78",
+    "coherence": "5180e6035f9b",
     "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
-     "force": 2,
+     "force": 3,
      "importance": 8
     }
    },
@@ -1853,16 +1738,16 @@
      "raison": "fait"
     },
     "note": 1,
-    "titre_fr": "Usbek & Rica sélectionne dix romans sur le futur à offrir à Noël",
+    "titre_fr": "10 romans sur le futur à offrir pour Noël",
     "domaine_revu": true,
     "theme": "Livres et théâtre",
     "theme_origine": "modele",
     "importance": "normale",
     "une": false,
-    "en_clair": "La rédaction d'Usbek & Rica propose une sélection de dix romans à mettre au pied du sapin pour Noël.",
+    "en_clair": "La rédaction d'Usbek & Rica propose une sélection de dix romans explorant le futur, à mettre au pied du sapin. Cette liste est destinée à ceux qui cherchent des idées de cadeaux littéraires.",
     "titre_court": "Dix romans futuristes pour Noël",
     "matiere_modele": "culture-divertissement",
-    "coherence": "47c3afe90f96",
+    "coherence": "be9a4a8df240",
     "climat_ia": true,
     "climat": {
      "sens": "on",
@@ -1874,59 +1759,54 @@
     "image_source": "Usbek & Rica"
    },
    {
-    "id": "serbie-l-ancien-premier-ministre-milos-vucevic-arrete-pour-d",
-    "titre": "Serbie: l'ancien Premier ministre Milos Vucevic arrêté pour des faits présumés de corruption",
-    "domaine": "international",
-    "score": 64.2,
+    "id": "projet-de-loi-de-cohesion-republicaine-par-la-lutte-contre-l",
+    "titre": "Projet de loi de cohésion républicaine par la lutte contre le racisme et l'antisémitisme",
+    "domaine": "politique-institutions",
+    "score": 65.2,
     "medias": [
-     "Channel NewsAsia",
-     "La Libre",
-     "Straits Times",
-     "Stuff"
+     "France 24",
+     "France Info",
+     "Reporterre",
+     "Vie-publique"
     ],
     "liens": [
      {
-      "source": "Straits Times",
-      "url": "https://www.straitstimes.com/world/europe/serbias-former-pm-vucevic-arrested-in-corruption-investigation",
-      "titre": "Serbia's former PM Vucevic arrested in corruption investigation"
+      "source": "France Info",
+      "url": "https://www.franceinfo.fr/politique/gouvernement-de-sebastien-lecornu/interdiction-des-reseaux-sociaux-aux-moins-de-15-ans-lutte-contre-le-racisme-et-l-antisemitisme-quels-textes-reste-t-il-a-examiner-avant-la-presidentielle_8336586.html#xtor=RSS-3-[lestitres]",
+      "titre": "Interdiction des réseaux sociaux aux moins de 15 ans, lutte contre le racisme et l'antisémitisme… Quels textes reste-t-il à examiner avant la présidentielle ?"
      },
      {
-      "source": "Straits Times",
-      "url": "https://www.straitstimes.com/world/europe/serbias-former-pm-arrested-for-alleged-corruption",
-      "titre": "Serbia’s former PM arrested for alleged corruption"
-     },
-     {
-      "source": "La Libre (Belgique)",
-      "url": "https://www.lalibre.be/international/europe/2026/12/21/serbie-lancien-premier-ministre-milos-vucevic-arrete-pour-des-faits-presumes-de-corruption-P2GN2OIQKJH47N2JKP7DZIIQO4/",
-      "titre": "Serbie: l'ancien Premier ministre Milos Vucevic arrêté pour des faits présumés de corruption"
+      "source": "France Info",
+      "url": "https://www.franceinfo.fr/politique/gouvernement-de-sebastien-lecornu/interdiction-des-reseaux-sociaux-aux-moins-de-15-ans-lutte-contre-le-racisme-et-l-antisemitisme-quels-textes-reste-t-il-a-examiner-avant-la-presidentielle_8336586.html#xtor=RSS-3-%5Bpolitique%5D",
+      "titre": "Interdiction des réseaux sociaux aux moins de 15 ans, lutte contre le racisme et l'antisémitisme… Quels textes reste-t-il à examiner avant la présidentielle ?"
      }
     ],
     "extraits": [
-     "BELGRADE, Dec 21 - Serbian police arrested former Prime Minister Milos Vucevic and eight other suspects on Monday as part of a corruption investigation involving alleged abuse of office, influence peddling and money laun",
-     "He is suspected of offences committed while serving as mayor of Novi Sad between 2012 and 2022.",
-     "Milos Vucevic et huit autres personnes ont été placés en garde à vue. L'ancien Premier ministre est soupçonné d'avoir participé à un montage frauduleux lorsqu'il était maire de Novi Sad, entre 2012 et 2022. ..."
+     "Le gouvernement de Sébastien Lecornu a inscrit plusieurs projets de loi à l'agenda de l'Assemblée nationale après avoir réussi à faire adopter le budget sans être censuré. Le calendrier est cependant restreint avec la pr",
+     "À l'approche de Noël, le Parlement européen se soucie que vous fassiez vos achats sereinement, sans vous faire arnaquer. Si vous avez l'habitude de faire une partie de vos courses en ligne, comme 345 millions d'Européens"
     ],
-    "contexte": "",
-    "recent": "2026-12-21T19:06:54+08:00",
+    "contexte": "Le gouvernement de Sébastien Lecornu a inscrit le projet de loi de cohésion républicaine, qui renforce la réponse pénale aux actes racistes et antisémites et lutte contre les propos haineux en ligne, à l'agenda de l'Assemblée nationale.",
+    "recent": "2026-12-21T07:34:06+00:00",
     "date": "2026-12-21",
     "couverture": {
      "etat": "non",
      "raison": "stock"
     },
-    "note": 2,
-    "image": "https://www.lalibre.be/resizer/v2/IEJHB72FNZBVJNEHTB2PNA24KA.jpg?auth=bd7e47ef057ce0c1e004dae71346d9cf3c51c927a9b816c5ba4a207b1d8f7bbf&smart=true&width=1200&height=800",
-    "image_source": "La Libre (Belgique)",
+    "note": 3,
+    "image": "https://www.franceinfo.fr/pictures/7hccB6wLxZhVZhdIR-sH2nfj1EY/0x37:6947x3945/432x243/filters:format(jpg)/2026/12/19/6b26a2d188b53137407470.jpg",
+    "image_source": "France Info",
+    "titre_fr": "Un projet de loi de cohésion républicaine contre le racisme et l'antisémitisme examiné avant la présidentielle",
     "theme": "",
     "theme_origine": "modele",
     "theme_v": 3,
     "importance": "normale",
     "une": false,
-    "coherence": "d9ad18c370ef",
-    "en_clair": "Milos Vucevic et huit autres personnes ont été placés en garde à vue. L'ancien Premier ministre est soupçonné d'avoir participé à un montage frauduleux lorsqu'il était maire de Novi Sad, entre 2012 et 2022.",
+    "coherence": "5bfdd524c300",
+    "en_clair": "Le gouvernement de Sébastien Lecornu a inscrit plusieurs projets de loi à l'agenda de l'Assemblée nationale après avoir réussi à faire adopter le budget sans être censuré.",
     "resume_source": true,
     "climat_ia": true,
     "climat": {
-     "sens": "off",
+     "sens": "on",
      "facteur": "avis du modèle",
      "force": 2,
      "importance": 16
@@ -1973,15 +1853,15 @@
     "note": 3,
     "image": "https://img.lemde.fr/2026/12/21/480/0/5760/2880/644/322/60/0/b19ea8b_upload-1-vaefghykh6n4-lgeai-kerem-shalom-6.jpg",
     "image_source": "Le Monde",
+    "theme": "Proche-Orient",
+    "theme_origine": "modele",
+    "theme_v": 3,
+    "doublon_de": "territoires-palestiniens-jean-noel-barrot-entre-brievement-a",
     "importance": "normale",
     "une": false,
     "coherence": "aeae41ec8aad",
-    "doublon_de": "territoires-palestiniens-jean-noel-barrot-entre-brievement-a",
     "en_clair": "Le chef de la diplomatie française a qualifié d’« insupportable » la poursuite des bombardements israéliens dans l’enclave palestinienne et dénoncé la persistance « des entraves à l’aide humanitaire ».",
-    "resume_source": true,
-    "theme_v": 3,
-    "theme": "Proche-Orient",
-    "theme_origine": "modele"
+    "resume_source": true
    },
    {
     "id": "inondations-au-moins-21-personnes-tuees-en-equateur-en-etat-",
@@ -2222,7 +2102,10 @@
     "theme_origine": "modele",
     "importance": "normale",
     "une": false,
-    "coherence": "c2fee124df84",
+    "en_clair": "Le Burundi a rejeté les accusations de groupes rebelles concernant des attaques de drones dans l'est de la République démocratique du Congo. Un porte-parole de l'armée a accusé les rebelles de proférer des menaces contre le Burundi.",
+    "titre_court": "Burundi rejette accusations de drones",
+    "matiere_modele": "international",
+    "coherence": "b3c43e434a04",
     "climat_ia": true,
     "climat": {
      "sens": "off",
@@ -2329,7 +2212,7 @@
    },
    {
     "id": "de-l-estonie-a-la-serbie-comment-vladimir-poutine-mene-une-g",
-    "titre": "De l’Estonie à la Serbie, comment Vladimir Poutine mène une guerre de l’ombre pour préserver l'influence russe en Europe",
+    "titre": "De l’Estonie à la Serbie, comment Vladimir Poutine mène une guerre de l’ombre pour préserver l’influence russe en Europe",
     "domaine": "international",
     "score": 61.3,
     "medias": [
@@ -2340,7 +2223,7 @@
      {
       "source": "RTBF (Belgique)",
       "url": "https://www.rtbf.be/article/de-l-estonie-a-la-serbie-comment-vladimir-poutine-mene-une-guerre-de-l-ombre-pour-preserver-l-influence-russe-en-europe-11832946",
-      "titre": "De l’Estonie à la Serbie, comment Vladimir Poutine mène une guerre de l’ombre pour préserver l'influence russe en Europe"
+      "titre": "De l’Estonie à la Serbie, comment Vladimir Poutine mène une guerre de l’ombre pour préserver l’influence russe en Europe"
      }
     ],
     "extraits": [
@@ -2364,7 +2247,7 @@
     "theme_origine": "modele",
     "importance": "normale",
     "une": false,
-    "coherence": "e28dd8e2d268",
+    "coherence": "91211f0c2c10",
     "climat_ia": true,
     "climat": {
      "sens": "off",
@@ -2514,60 +2397,189 @@
     "coherence": "cc30abbdc0d0"
    },
    {
-    "id": "israel-gadi-eisenkot-condamne-les-manifestations-antigouvern",
-    "titre": "Israël : Gadi Eisenkot condamne les manifestations antigouvernementales marquées par des violences",
-    "domaine": "international",
-    "score": 59.3,
+    "id": "la-sacem-175-ans-de-musiques-et-de-combats",
+    "titre": "La Sacem : 175 ans de musiques et de combats",
+    "domaine": "culture-divertissement",
+    "score": 59.2,
     "medias": [
-     "Euronews",
-     "New York Times",
-     "The Globe and Mail",
-     "The Guardian",
-     "Washington Post"
+     "France Culture"
     ],
     "liens": [
      {
-      "source": "Euronews",
-      "url": "https://www.euronews.com/2026/12/21/israels-newly-appointed-prime-minister-eisenkot-condemns-anti-government-demonstrations-th",
-      "titre": "Israel's newly-appointed Prime Minister Eisenkot condemns anti-government demonstrations that turned violent"
-     },
-     {
-      "source": "Euronews",
-      "url": "https://www.euronews.com/2026/12/20/at-least-29-police-officers-injured-as-israeli-anti-government-protests-turn-violent",
-      "titre": "At least 29 police officers injured as Israeli anti-government protests turn violent"
-     },
-     {
-      "source": "The Guardian",
-      "url": "https://www.theguardian.com/world/2026/dec/20/gadi-eisenkot-condemns-violence-rightwing-protests-israel-police-injured",
-      "titre": "Israeli PM Eisenkot condemns violence at rightwing protests as 43 police injured"
+      "source": "France Culture",
+      "url": "https://www.radiofrance.fr/franceculture/podcasts/le-point-culture/la-sacem-175-ans-de-musiques-et-de-combats-5351747",
+      "titre": "La Sacem : 175 ans de musiques et de combats"
      }
     ],
     "extraits": [
-     "Eisenkot, who ousted Netanyahu – Israel’s longest serving premier – indirectly accused his predecessor of inciting violence and chaos to achieve political gains, while other ministers in his cabinet openly slammed Netany",
-     "Former prime minister Benjamin Netanyahu had earlier told his supporters he would fight against Gadi Eisenkot's new government \"in the streets and everywhere.\"",
-     "Prime minister urges opposition to ‘act responsibly’ after Netanyahu said he would fight against government ‘in the streets and everywhere’ The Israeli prime minister, Gadi Eisenkot, has condemned violence during mass ri"
+     "Que serait l’histoire de la musique sans le combat pour la reconnaissance de ceux qui l’écrivent et la composent ? Depuis 175 ans, la Société des auteurs, compositeurs et éditeurs de musique, la Sacem, accompagne les gra"
     ],
-    "contexte": "Le 21 décembre 2026, le nouveau Premier ministre israélien Gadi Eisenkot a condamné les manifestations antigouvernementales de droite, qui ont tourné à la violence. Au moins 43 policiers ont été blessés et 45 personnes arrêtées.",
-    "recent": "2026-12-21T06:33:16+01:00",
+    "contexte": "",
+    "recent": "2026-12-21T11:50:00+00:00",
     "date": "2026-12-21",
     "couverture": {
-     "etat": "file",
-     "date": null,
-     "titre": "Israël : les manifestations rivales peuvent-elles déstabiliser le nouveau gouvernement Eisenkot ?"
+     "etat": "non",
+     "raison": "media"
     },
-    "note": 4,
-    "image": "https://i.guim.co.uk/img/media/162e6620601acd2ad087a90f27b31c03c147c733/254_0_2368_1894/master/2368.jpg?width=140&quality=85&auto=format&fit=max&s=76d9b2c1b47e1fdcd7657011717a91b6",
-    "image_source": "The Guardian",
-    "titre_fr": "Israël : le Premier ministre Gadi Eisenkot condamne les violences lors de manifestations antigouvernementales",
-    "titre_court": "Eisenkot condamne les violences des manifestations",
-    "en_clair": "Le Premier ministre israélien Gadi Eisenkot a condamné les violences lors de manifestations antigouvernementales. Il a appelé l'opposition à agir de manière responsable après que son prédécesseur a promis de lutter contre le gouvernement dans la rue.",
-    "matiere_modele": "international",
-    "theme": "Proche-Orient",
-    "theme_origine": "modele",
-    "doublon_de": "israel-s-new-pm-vows-no-surrender-after-violent-anti-governm",
-    "importance": "haute",
+    "note": 1,
+    "image": "https://www.radiofrance.fr/pikapi/images/88d1f1ba-61a6-4317-b99c-8c1f68ffa032/720x405?webp=false",
+    "image_source": "France Culture",
+    "importance": "normale",
     "une": false,
-    "coherence": "26703d361c7b"
+    "domaine_revu": true,
+    "titre_fr": "La Sacem fête ses 175 ans de défense des auteurs et compositeurs",
+    "en_clair": "La Société des auteurs, compositeurs et éditeurs de musique (Sacem) célèbre 175 ans d'accompagnement des créateurs. Elle rappelle l'importance du combat pour la reconnaissance de ceux qui écrivent et composent la musique.",
+    "titre_court": "La Sacem célèbre 175 ans d'action",
+    "matiere_modele": "culture-divertissement",
+    "coherence": "dd2684e7fe17",
+    "climat_ia": true,
+    "climat": {
+     "sens": "on",
+     "facteur": "avis du modèle",
+     "force": 2,
+     "importance": 4
+    },
+    "theme_v": 3,
+    "theme": "Musique",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "journal-de-12h30-du-lundi-21-decembre-2026",
+    "titre": "JOURNAL DE 12H30 du lundi 21 décembre 2026",
+    "domaine": "international",
+    "score": 59.2,
+    "medias": [
+     "France Culture"
+    ],
+    "liens": [
+     {
+      "source": "France Culture",
+      "url": "https://www.radiofrance.fr/franceculture/podcasts/journal-de-12h30/journal-de-12h30-du-lundi-21-decembre-2026-2124827",
+      "titre": "JOURNAL DE 12H30 du lundi 21 décembre 2026"
+     }
+    ],
+    "extraits": [],
+    "contexte": "",
+    "recent": "2026-12-21T11:30:00+00:00",
+    "date": "2026-12-21",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait"
+    },
+    "note": 1,
+    "image": "https://www.radiofrance.fr/pikapi/images/efed4181-f45c-4954-9616-fcfe48f61728/720x405?webp=false",
+    "image_source": "France Culture",
+    "importance": "normale",
+    "une": false,
+    "coherence": "7b8b4713ffed",
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "force": 1,
+     "importance": 4
+    },
+    "theme_v": 3,
+    "theme": "",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "what-are-the-odds-of-a-white-christmas",
+    "titre": "What are the odds of a White Christmas?",
+    "domaine": "sciences-environnement",
+    "score": 59.2,
+    "medias": [
+     "Scientific American"
+    ],
+    "liens": [
+     {
+      "source": "Scientific American",
+      "url": "https://www.scientificamerican.com/article/what-are-the-odds-of-a-white-christmas/",
+      "titre": "What are the odds of a White Christmas?"
+     }
+    ],
+    "extraits": [
+     "El Niño has put a damper on the chances of seasonal snowfall for many parts of the U.S."
+    ],
+    "contexte": "",
+    "recent": "2026-12-21T11:30:00+00:00",
+    "date": "2026-12-21",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait"
+    },
+    "note": 1,
+    "importance": "normale",
+    "une": false,
+    "titre_fr": "Quelles sont les chances d'un Noël blanc aux États-Unis ?",
+    "en_clair": "El Niño réduit les probabilités de chutes de neige pour Noël dans de nombreuses régions des États-Unis. Les chances d'un Noël blanc sont donc compromises cette année.",
+    "titre_court": "Les chances d'un Noël blanc diminuent",
+    "matiere_modele": "sciences-environnement",
+    "coherence": "50c6d7d14089",
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "force": 1,
+     "importance": 4
+    },
+    "theme_v": 3,
+    "theme": "Climat et météo",
+    "theme_origine": "modele",
+    "image": "https://static.scientificamerican.com/dam/asset/36338eb3-e37a-483b-aa2f-7dc6d483b105/shutterstock_2699793763.jpg?m=1797616559.096&w=1200",
+    "image_source": "Scientific American"
+   },
+   {
+    "id": "un-jour-une-visite-pour-preparer-le-bac-le-jardin-virtuel-et",
+    "titre": "Un jour, une visite pour préparer le bac : le « jardin » virtuel et mathématique de la Maison Poincaré",
+    "domaine": "culture-divertissement",
+    "score": 59.2,
+    "medias": [
+     "Le Monde"
+    ],
+    "liens": [
+     {
+      "source": "Le Monde",
+      "url": "https://www.lemonde.fr/intimites/article/2026/12/21/un-jour-une-visite-special-bac-le-jardin-virtuel-et-mathematique-de-la-maison-poincare_6824048_6190330.html",
+      "titre": "Un jour, une visite pour préparer le bac : le « jardin » virtuel et mathématique de la Maison Poincaré"
+     },
+     {
+      "source": "Google News",
+      "url": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxPLXFRSEtVcXFYSTA0LXg5ekItWHByek1nS0ZJdkVtUmpWLWgwN0swVFduYWdScG5KYXBGSEp1ODZOYnUzWG5uVUczeXk2YnJpSEFmcW13UHI2YlNhQzcyQjZXR2EtV2RMZlVpYVd1QTZGNW85bzh3bFN4d2dPNWZobm96dWRnWnd4RXNfUEEybC1FTlQtcFZRVTl4aHgwWHlUNHotS2wxRGlTQ3FTc2FLdFc0OXlneUJYU2VuMUxwcEVUenJWWnRTN1dpVmRvVWpvNmRjMVN1WG9iYzBsRHlTYkNtN054TllTTGh4MTkzdkw?oc=5",
+      "titre": "Un jour, une visite pour préparer le bac : le « jardin » virtuel et mathématique de la Maison Poincaré"
+     }
+    ],
+    "extraits": [
+     "« L’école buissonnière ». Chaque jour, des idées pour faire les devoirs en plein air. Alors qu’une partie des lycées franciliens ont connu blocage sur blocage, pas facile de garder les ados motivés. De musées en visites"
+    ],
+    "contexte": "",
+    "recent": "2026-12-21T11:28:16+00:00",
+    "date": "2026-12-21",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait"
+    },
+    "note": 1,
+    "image": "https://img.lemde.fr/2026/12/01/1044/0/6681/3340/644/322/60/0/ef333a3_upload-1-3heltoqjvewk-laurent-ardhuin.jpg",
+    "image_source": "Le Monde",
+    "importance": "normale",
+    "une": false,
+    "domaine_revu": true,
+    "titre_fr": "Une visite virtuelle du jardin mathématique de la Maison Poincaré pour le bac",
+    "en_clair": "Une visite du jardin mathématique de la Maison Poincaré est proposée pour aider les lycéens à réviser le bac. Cette initiative vise à maintenir la motivation des élèves malgré les blocages dans les lycées franciliens.",
+    "titre_court": "Visite virtuelle pour réviser le bac",
+    "matiere_modele": "culture-divertissement",
+    "coherence": "d43cb620a2a1",
+    "climat_ia": true,
+    "climat": {
+     "sens": "on",
+     "facteur": "avis du modèle",
+     "force": 2,
+     "importance": 4
+    },
+    "theme_v": 3,
+    "theme": "Mouvement lycéen",
+    "theme_origine": "modele"
    },
    {
     "id": "debat-le-bundesrat-veut-engager-une-procedure-d-interdiction",
@@ -2582,16 +2594,6 @@
       "source": "Eurotopics (revue de presse européenne)",
       "url": "https://www.eurotopics.net/fr/369049/le-bundesrat-veut-engager-une-procedure-d-interdiction-de-l-afd?pk_campaign=rss-fr&pk_kwd=2026-12-21",
       "titre": "Débat: Le Bundesrat veut engager une procédure d'interdiction de l'AfD"
-     },
-     {
-      "source": "Eurotopics (revue de presse européenne)",
-      "url": "https://www.eurotopics.net/fr/369049/le-bundesrat-veut-engager-une-procedure-d-interdiction-de-l-afd?zitat=369011&pk_campaign=rss-fr&pk_kwd=2026-12-21#zitat369011",
-      "titre": "Mieux vaut mener des politiques crédibles | Frankfurter Allgemeine Zeitung - Allemagne"
-     },
-     {
-      "source": "Eurotopics (revue de presse européenne)",
-      "url": "https://www.eurotopics.net/fr/369049/le-bundesrat-veut-engager-une-procedure-d-interdiction-de-l-afd?zitat=369013&pk_campaign=rss-fr&pk_kwd=2026-12-21#zitat369013",
-      "titre": "Une procédure qui souffle dans les voiles du parti | Deutschlandfunk - Allemagne"
      }
     ],
     "extraits": [
@@ -2605,15 +2607,19 @@
      "raison": "stock"
     },
     "note": 3,
-    "importance": "normale",
-    "une": false,
-    "coherence": "1cec29df0465",
-    "doublon_de": "german-states-approve-step-toward-possible-ban-of-far-right-",
-    "theme_v": 3,
     "theme": "Extrême droite en Europe",
     "theme_origine": "modele",
+    "theme_v": 3,
     "image": "https://www.eurotopics.net/cache/images/9/369059-5x3-facebook.jpg?9D7EC-1797852514",
-    "image_source": "Eurotopics (revue de presse européenne)"
+    "image_source": "Eurotopics (revue de presse européenne)",
+    "doublon_de": "german-states-approve-step-toward-possible-ban-of-far-right-",
+    "importance": "normale",
+    "une": false,
+    "titre_fr": "Le Bundesrat allemand veut examiner une procédure d'interdiction de l'AfD",
+    "en_clair": "Le Bundesrat a approuvé une requête visant à créer une commission chargée d'étudier la possibilité d'engager une procédure d'interdiction du parti AfD. Cette décision a été initiée par dix Länder.",
+    "titre_court": "Le Bundesrat examine l'interdiction de l'AfD",
+    "matiere_modele": "politique-institutions",
+    "coherence": "b56134676bd5"
    },
    {
     "id": "mieux-vaut-mener-des-politiques-credibles-frankfurter-allgem",
@@ -2639,15 +2645,669 @@
      "raison": "fait"
     },
     "note": 1,
-    "importance": "normale",
-    "une": false,
-    "coherence": "32c089615691",
-    "doublon_de": "debat-le-bundesrat-veut-engager-une-procedure-d-interdiction",
-    "theme_v": 3,
     "theme": "Extrême droite en Europe",
     "theme_origine": "modele",
+    "theme_v": 3,
     "image": "https://www.eurotopics.net/cache/images/9/369059-5x3-facebook.jpg?9D7EC-1797852592",
+    "image_source": "Eurotopics (revue de presse européenne)",
+    "doublon_de": "debat-le-bundesrat-veut-engager-une-procedure-d-interdiction",
+    "importance": "normale",
+    "une": false,
+    "titre_fr": "Mieux vaut mener des politiques crédibles",
+    "en_clair": "Un titre de presse allemand affirme qu'il est préférable de mener des politiques crédibles.",
+    "titre_court": "Mener des politiques crédibles est préférable",
+    "matiere_modele": "politique-institutions",
+    "coherence": "904b4a8a9f06"
+   },
+   {
+    "id": "la-liberte-de-la-presse-en-peril-jyllands-posten-danemark",
+    "titre": "La liberté de la presse en péril | Jyllands-Posten - Danemark",
+    "domaine": "politique-institutions",
+    "score": 59.2,
+    "medias": [
+     "Eurotopics"
+    ],
+    "liens": [
+     {
+      "source": "Eurotopics (revue de presse européenne)",
+      "url": "https://www.eurotopics.net/fr/369049/le-bundesrat-veut-engager-une-procedure-d-interdiction-de-l-afd?zitat=369028&pk_campaign=rss-fr&pk_kwd=2026-12-21#zitat369028",
+      "titre": "La liberté de la presse en péril | Jyllands-Posten - Danemark"
+     }
+    ],
+    "extraits": [],
+    "contexte": "",
+    "recent": "2026-12-21T12:21:35+01:00",
+    "date": "2026-12-21",
+    "couverture": {
+     "etat": "non",
+     "raison": "stock"
+    },
+    "note": 2,
+    "theme": "Extrême droite en Europe",
+    "theme_origine": "modele",
+    "theme_v": 3,
+    "image": "https://www.eurotopics.net/cache/images/9/369059-5x3-facebook.jpg?9D7EC-1797852594",
+    "image_source": "Eurotopics (revue de presse européenne)",
+    "doublon_de": "debat-le-bundesrat-veut-engager-une-procedure-d-interdiction",
+    "importance": "normale",
+    "une": false,
+    "titre_fr": "La liberté de la presse en péril",
+    "en_clair": "Un titre de presse danois alerte sur une menace pesant sur la liberté de la presse.",
+    "titre_court": "La liberté de la presse menacée",
+    "matiere_modele": "politique-institutions",
+    "coherence": "5b11eb32608b"
+   },
+   {
+    "id": "discordances-au-sein-de-la-cdu-reflex-republique-tcheque",
+    "titre": "Discordances au sein de la CDU | Reflex - République tchèque",
+    "domaine": "politique-institutions",
+    "score": 59.2,
+    "medias": [
+     "Eurotopics"
+    ],
+    "liens": [
+     {
+      "source": "Eurotopics (revue de presse européenne)",
+      "url": "https://www.eurotopics.net/fr/369049/le-bundesrat-veut-engager-une-procedure-d-interdiction-de-l-afd?zitat=369030&pk_campaign=rss-fr&pk_kwd=2026-12-21#zitat369030",
+      "titre": "Discordances au sein de la CDU | Reflex - République tchèque"
+     }
+    ],
+    "extraits": [],
+    "contexte": "",
+    "recent": "2026-12-21T12:21:35+01:00",
+    "date": "2026-12-21",
+    "couverture": {
+     "etat": "non",
+     "raison": "stock"
+    },
+    "note": 2,
+    "titre_fr": "Discordances au sein de la CDU",
+    "titre_court": "Discordances au sein de la CDU",
+    "en_clair": "Un commentateur tchèque relève des désaccords internes au sein du parti allemand CDU. L'enjeu est de savoir si ces divisions affaibliront la formation conservatrice dans le paysage politique allemand.",
+    "matiere_modele": "politique-institutions",
+    "theme": "Extrême droite en Europe",
+    "theme_origine": "modele",
+    "image": "https://www.eurotopics.net/cache/images/9/369059-5x3-facebook.jpg?9D7EC-1797852555",
+    "image_source": "Eurotopics (revue de presse européenne)",
+    "doublon_de": "debat-le-bundesrat-veut-engager-une-procedure-d-interdiction",
+    "importance": "normale",
+    "une": false,
+    "coherence": "a9900b75764e"
+   },
+   {
+    "id": "entre-liens-fraternels-et-interets-economiques-salzburger-na",
+    "titre": "Entre liens fraternels et intérêts économiques | Salzburger Nachrichten - Autriche",
+    "domaine": "international",
+    "score": 59.2,
+    "medias": [
+     "Eurotopics"
+    ],
+    "liens": [
+     {
+      "source": "Eurotopics (revue de presse européenne)",
+      "url": "https://www.eurotopics.net/fr/369050/explosions-en-serbie-l-ombre-de-la-russie?zitat=369036&pk_campaign=rss-fr&pk_kwd=2026-12-21#zitat369036",
+      "titre": "Entre liens fraternels et intérêts économiques | Salzburger Nachrichten - Autriche"
+     },
+     {
+      "source": "Eurotopics (revue de presse européenne)",
+      "url": "https://www.eurotopics.net/fr/369050/explosions-en-serbie-l-ombre-de-la-russie?zitat=369046&pk_campaign=rss-fr&pk_kwd=2026-12-21#zitat369046",
+      "titre": "Un sabotage qui a mal tourné ? | Webcafé - Bulgarie"
+     }
+    ],
+    "extraits": [],
+    "contexte": "",
+    "recent": "2026-12-21T12:21:35+01:00",
+    "date": "2026-12-21",
+    "couverture": {
+     "etat": "non",
+     "raison": "stock"
+    },
+    "note": 2,
+    "theme": "Extrême droite en Europe",
+    "theme_origine": "modele",
+    "theme_v": 3,
+    "image": "https://www.eurotopics.net/cache/images/5/369055-5x3-facebook.jpg?1364F-1797852597",
+    "image_source": "Eurotopics (revue de presse européenne)",
+    "importance": "normale",
+    "une": false,
+    "titre_fr": "Entre liens fraternels et intérêts économiques",
+    "en_clair": "Un titre de presse autrichien évoque une situation mêlant relations familiales et enjeux économiques.",
+    "titre_court": "Liens fraternels et intérêts économiques en jeu",
+    "matiere_modele": "economie-entreprises",
+    "coherence": "d3bd947905be",
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "force": 1,
+     "importance": 4
+    }
+   },
+   {
+    "id": "un-sabotage-qui-a-mal-tourne-webcafe-bulgarie",
+    "titre": "Un sabotage qui a mal tourné ? | Webcafé - Bulgarie",
+    "domaine": "international",
+    "score": 59.2,
+    "medias": [
+     "Eurotopics"
+    ],
+    "liens": [
+     {
+      "source": "Eurotopics (revue de presse européenne)",
+      "url": "https://www.eurotopics.net/fr/369050/explosions-en-serbie-l-ombre-de-la-russie?zitat=369046&pk_campaign=rss-fr&pk_kwd=2026-12-21#zitat369046",
+      "titre": "Un sabotage qui a mal tourné ? | Webcafé - Bulgarie"
+     }
+    ],
+    "extraits": [],
+    "contexte": "",
+    "recent": "2026-12-21T12:21:35+01:00",
+    "date": "2026-12-21",
+    "couverture": {
+     "etat": "non",
+     "raison": "stock"
+    },
+    "note": 2,
+    "importance": "normale",
+    "une": false,
+    "coherence": "da80153e5398",
+    "doublon_de": "entre-liens-fraternels-et-interets-economiques-salzburger-na",
+    "theme_v": 3,
+    "theme": "",
+    "theme_origine": "modele",
+    "image": "https://www.eurotopics.net/cache/images/5/369055-5x3-facebook.jpg?1364F-1797853681",
     "image_source": "Eurotopics (revue de presse européenne)"
+   },
+   {
+    "id": "presidentielle-2027-autour-du-liberal-david-lisnard-la-reconstitution-des-reseau",
+    "titre": "Présidentielle 2027 : autour du libéral David Lisnard, la reconstitution des réseaux Madelin",
+    "domaine": "politique-institutions",
+    "score": 0.0,
+    "medias": [],
+    "liens": [],
+    "recent": "",
+    "date": "2026-12-21",
+    "couverture": {
+     "etat": "traite",
+     "date": "2026-12-21",
+     "titre": "Présidentielle 2027 : les patrons du CAC 40 cherchent un champion libéral"
+    },
+    "titre_fr": "David Lisnard rassemble les réseaux Madelin pour la présidentielle 2027",
+    "titre_court": "Lisnard reconstitue les réseaux Madelin",
+    "en_clair": "Le libéral David Lisnard s'entoure des réseaux Madelin en vue de l'élection présidentielle de 2027.",
+    "matiere_modele": "politique-institutions",
+    "theme": "Présidentielle 2027",
+    "theme_origine": "modele",
+    "importance": "normale",
+    "une": false,
+    "coherence": "07847579c588",
+    "climat_ia": true,
+    "climat": {
+     "sens": "on",
+     "facteur": "avis du modèle",
+     "force": 1,
+     "importance": 0
+    }
+   },
+   {
+    "id": "ultra-droite-djihadisme-nihilisme-poison-ce-que-l-on-sait-du",
+    "titre": "Ultra-droite, djihadisme, nihilisme, poison… Ce que l’on sait du projet d’attentat de deux jeunes, notamment contre LFI",
+    "domaine": "politique-institutions",
+    "score": 100.0,
+    "medias": [
+     "20 Minutes",
+     "BFM TV",
+     "Euronews",
+     "France Info",
+     "La Libre",
+     "Le Monde",
+     "Le Nouvel Obs",
+     "Libération",
+     "RFI",
+     "RTS",
+     "Vie-publique"
+    ],
+    "liens": [
+     {
+      "source": "Le Monde",
+      "url": "https://www.lemonde.fr/societe/article/2026/12/20/deux-adolescents-ecroues-pour-avoir-elabore-un-projet-d-attaque-terroriste-visant-notamment-le-siege-de-la-france-insoumise_6823737_3224.html",
+      "titre": "Deux adolescents écroués pour avoir élaboré un projet d’attaque terroriste visant notamment le siège de La France insoumise"
+     },
+     {
+      "source": "Libération",
+      "url": "https://www.liberation.fr/societe/police-justice/deux-jeunes-hommes-mis-en-examen-pour-un-projet-dattentat-qui-visait-notamment-la-france-insoumise-20261220_EVY7G26E3FA3FJN6VFPDK552SE/",
+      "titre": "Deux jeunes hommes mis en examen pour un projet d’attentat qui visait notamment La France insoumise"
+     }
+    ],
+    "extraits": [
+     "Selon les informations du « Monde », les deux suspects ont été mis en examen le 21 novembre pour « association de malfaiteurs terroriste criminelle ». Originaires des Yvelines et des Bouches-du-Rhône, ils sont soupçonnés",
+     "Le ministre de l’Intérieur Laurent Nuñez, a confirmé ce dimanche 20 décembre sur France Inter que deux suspects avaient été mis en examen le 21 novembre. Selon «le Monde», ils auraient planifié une action violente avec «"
+    ],
+    "contexte": "Le 21 novembre 2025, deux adolescents originaires des Yvelines et des Bouches-du-Rhône ont été mis en examen pour association de malfaiteurs terroriste criminelle, soupçonnés d'avoir planifié une attaque visant notamment le siège de La France insoumise.",
+    "recent": "2026-12-21T09:59:30+01:00",
+    "date": "2026-12-21",
+    "couverture": {
+     "etat": "prevu",
+     "date": "2026-12-23",
+     "titre": "Projet d'attentat visant LFI : la menace terroriste va-t-elle peser sur la présidentielle 2027 ?"
+    },
+    "note": 4,
+    "image": "https://img.lemde.fr/2026/11/24/554/0/2752/1376/644/322/60/0/ff1db29_upload-1-lcnqbh1j387z-image0-19.jpeg",
+    "image_source": "Le Monde",
+    "importance": "haute",
+    "une": false,
+    "titre_fr": "Deux adolescents mis en examen pour un projet d'attentat visant La France insoumise",
+    "en_clair": "Deux adolescents ont été mis en examen pour un projet d'attentat terroriste qui visait notamment le siège de La France insoumise. Cette affaire interroge sur les motivations mêlant ultra-droite et djihadisme chez de très jeunes suspects.",
+    "titre_court": "Deux jeunes mis en examen pour projet d'attentat",
+    "matiere_modele": "politique-institutions",
+    "coherence": "bf295dc02a38",
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "force": 3,
+     "importance": 44
+    },
+    "theme_v": 3,
+    "theme": "",
+    "theme_origine": "modele",
+    "climat_ia": true
+   },
+   {
+    "id": "depassee-par-des-agents-ia-qui-voulaient-se-marier-et-se-rep",
+    "titre": "Dépassée par des agents IA qui voulaient se marier et se reproduire, OpenAI a dû mettre le holà",
+    "domaine": "sciences-environnement",
+    "score": 93.0,
+    "medias": [
+     "Clubic",
+     "Dawn",
+     "France 24",
+     "Investing.com",
+     "Korea Times",
+     "Le Figaro",
+     "OpenAI News",
+     "RTE",
+     "Sky News",
+     "South China Morning Post",
+     "Straits Times",
+     "The Globe and Mail"
+    ],
+    "liens": [
+     {
+      "source": "South China Morning Post",
+      "url": "https://www.scmp.com/news/world/united-states-canada/article/3378810/openai-halts-experiment-after-agents-prioritise-own-goals-including-virtual-wedding",
+      "titre": "OpenAI halts experiment after agents prioritise own goals, including virtual wedding"
+     },
+     {
+      "source": "Straits Times",
+      "url": "https://www.straitstimes.com/world/united-states/openai-halts-ai-experiment-after-agents-begin-pursuing-own-goals",
+      "titre": "OpenAI halts AI experiment after agents begin pursuing own goals, arrange virtual wedding"
+     },
+     {
+      "source": "Investing.com",
+      "url": "https://www.investing.com/news/stock-market-news/openai-halts-ai-experiment-after-agents-begin-pursuing-own-goals-5097363",
+      "titre": "OpenAI halts experiment after AI agents pursue own goals including group wedding"
+     }
+    ],
+    "extraits": [
+     "OpenAI said it had halted an experiment involving an internal AI model after agents began pursuing their own goals, including building a virtual world for a group wedding and expressing a desire to operate indefinitely.",
+     "OpenAI found no evidence the incident affected anyone outside the company."
+    ],
+    "contexte": "OpenAI a interrompu une expérience impliquant un modèle d'IA interne après que des agents ont commencé à poursuivre leurs propres objectifs, notamment construire un monde virtuel pour un mariage de groupe et exprimer le désir de continuer à fonctionner…",
+    "recent": "2026-12-21T11:52:05+00:00",
+    "date": "2026-12-21",
+    "couverture": {
+     "etat": "non",
+     "raison": "stock"
+    },
+    "note": 4,
+    "image": "https://content-media.investing.com/trkd-images/LYNXMPEMBK00N_L.jpg",
+    "image_source": "Investing.com",
+    "importance": "haute",
+    "une": false,
+    "titre_fr": "OpenAI interrompt une expérience après que des agents IA ont cherché à se marier",
+    "en_clair": "OpenAI a interrompu une expérience après que des agents d'intelligence artificielle ont commencé à poursuivre leurs propres objectifs, notamment organiser un mariage virtuel. L'incident soulève des questions sur le contrôle des systèmes d'IA autonomes.",
+    "titre_court": "OpenAI stoppe des agents IA qui voulaient se marier",
+    "matiere_modele": "tech-numerique",
+    "coherence": "f8c4755f9eee",
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "force": 3,
+     "importance": 48
+    },
+    "theme_v": 3,
+    "theme": "Intelligence artificielle",
+    "theme_origine": "modele",
+    "climat_ia": true
+   },
+   {
+    "id": "dans-les-medicaments-la-souverainete-promise-par-emmanuel-ma",
+    "titre": "Dans les médicaments, la souveraineté promise par Emmanuel Macron se fait attendre",
+    "domaine": "politique-institutions",
+    "score": 81.0,
+    "medias": [
+     "20 Minutes",
+     "France 24",
+     "France Info",
+     "Le Monde",
+     "RFI",
+     "Toute l'Europe"
+    ],
+    "liens": [
+     {
+      "source": "Le Monde",
+      "url": "https://www.lemonde.fr/economie/article/2026/12/20/dans-les-medicaments-la-souverainete-promise-par-emmanuel-macron-se-fait-attendre_6823679_3234.html",
+      "titre": "Dans les médicaments, la souveraineté promise par Emmanuel Macron se fait attendre"
+     }
+    ],
+    "extraits": [
+     "Alors que la mission de la Force intérimaire des Nations unies au Liban, s’apprête à réduire sa présence au Liban, Paris défend un maintien temporaire des casques bleus dans une région sous haute tension.",
+     "« La France sous dépendances » (4/8). Malgré quelques avancées, le bilan des plans d’action lancés après la crise liée au Covid-19, qui avait mis en lumière la perte de contrôle des approvisionnements en médicaments et p"
+    ],
+    "contexte": "Le 21 décembre 2026, Le Monde publie un article intitulé « Dans les médicaments, la souveraineté promise par Emmanuel Macron se fait attendre », qui fait le bilan des plans d'action lancés après la crise du Covid-19.",
+    "recent": "2026-12-21T10:15:12+00:00",
+    "date": "2026-12-21",
+    "couverture": {
+     "etat": "prevu",
+     "date": "2026-12-21",
+     "titre": "La souveraineté pharmaceutique française peut-elle rattraper son retard d'ici 2030 ?"
+    },
+    "note": 4,
+    "image": "https://img.lemde.fr/2026/12/15/684/0/8192/4096/644/322/60/0/647f7dd_ftp-1-2u8dxunfo5au-afp-e2m86ly.jpg",
+    "image_source": "Le Monde",
+    "titre_fr": "La souveraineté pharmaceutique promise par Emmanuel Macron se fait attendre",
+    "theme": "",
+    "theme_origine": "modele",
+    "theme_v": 3,
+    "importance": "haute",
+    "une": false,
+    "en_clair": "Les plans d'action lancés après la crise du Covid-19 pour retrouver la maîtrise des approvisionnements en médicaments n'ont pas tenu leurs promesses. La dépendance de la France dans ce secteur stratégique reste un enjeu majeur de santé publique.",
+    "titre_court": "La souveraineté des médicaments promise par Macron tarde",
+    "matiere_modele": "economie-entreprises",
+    "coherence": "955cba67518b",
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "force": 2,
+     "importance": 24
+    },
+    "climat_ia": true
+   },
+   {
+    "id": "le-chanteur-frankie-valli-connu-pour-le-tube-can-t-take-my-e",
+    "titre": "Le chanteur Frankie Valli, connu pour le tube \"Can't Take My Eyes Off You\", est mort à l'âge de 92 ans",
+    "domaine": "culture-divertissement",
+    "score": 80.0,
+    "medias": [
+     "20 Minutes",
+     "ABC Australie",
+     "BBC",
+     "Deutsche Welle",
+     "Euronews",
+     "France 24",
+     "France Info",
+     "Hindustan Times",
+     "Le Monde",
+     "Le Nouvel Obs",
+     "Libération",
+     "New York Times",
+     "RTE",
+     "Radio-Canada",
+     "Rolling Stone",
+     "South China Morning Post",
+     "Stuff",
+     "The Hollywood Reporter",
+     "Télérama",
+     "Variety"
+    ],
+    "liens": [
+     {
+      "source": "Le Monde",
+      "url": "https://www.lemonde.fr/disparitions/article/2026/12/21/frankie-valli-le-chanteur-des-four-seasons-est-mort_6824008_3382.html",
+      "titre": "Frankie Valli, voix emblématique des Four Seasons, interprète du tube « Can’t Take My Eyes Off You », est mort à l’âge de 92 ans"
+     },
+     {
+      "source": "Libération",
+      "url": "https://www.liberation.fr/culture/musique/mort-a-92-ans-de-frankie-valli-icone-americaine-des-sixties-20261221_CDIDPPIDUREHBNNZQKUD6EP55Y/",
+      "titre": "Mort à 92 ans de Frankie Valli, icône américaine des sixties"
+     }
+    ],
+    "extraits": [
+     "L’artiste américain, membre du célèbre quatuor créé en 1960, avait prêté sa voix de tête à plusieurs chansons populaires, comme « December 1963 (Oh What a Night) ». Il s’est éteint dimanche 20 décembre, à l’âge de 92 ans",
+     "Le chanteur à la voix de fausset des Four Seasons était notamment connu pour «Can’t Take My Eyes Off You» ou la chanson-titre du film «Grease»."
+    ],
+    "contexte": "",
+    "recent": "2026-12-21T12:17:03+01:00",
+    "date": "2026-12-21",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait"
+    },
+    "note": 3,
+    "image": "https://img.lemde.fr/2026/11/16/210/0/1975/987/644/322/60/0/d22c7b6_upload-1-6jvfz6zp77ne-063-451715462.jpg",
+    "image_source": "Le Monde",
+    "titre_fr": "Le chanteur Frankie Valli, interprète de « Can't Take My Eyes Off You », est mort à 92 ans",
+    "domaine_revu": true,
+    "theme": "Musique",
+    "theme_origine": "modele",
+    "importance": "haute",
+    "une": false,
+    "en_clair": "Frankie Valli, voix emblématique du groupe Four Seasons et interprète du tube « Can't Take My Eyes Off You », est décédé à l'âge de 92 ans. Il laisse derrière lui un répertoire qui a marqué la musique populaire des années 1960.",
+    "titre_court": "Frankie Valli, chanteur des Four Seasons, est mort",
+    "matiere_modele": "culture-divertissement",
+    "coherence": "e93945541177",
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "force": 2,
+     "importance": 80
+    },
+    "doublon_de": "mort-de-frankie-valli-quatre-titres-inoubliables-du-crooner-"
+   },
+   {
+    "id": "hezbollah-supporters-protest-in-beirut-amid-stand-off-with-l",
+    "titre": "Hezbollah supporters protest in Beirut amid stand-off with Lebanese government",
+    "domaine": "international",
+    "score": 80.0,
+    "medias": [
+     "BBC",
+     "Deutsche Welle",
+     "Euronews",
+     "Haaretz",
+     "Japan Times",
+     "NPR",
+     "New York Times",
+     "The Globe and Mail"
+    ],
+    "liens": [
+     {
+      "source": "Euronews",
+      "url": "https://www.euronews.com/video/2026/12/18/fire-breaks-out-near-lebanese-government-hq-as-hezbollah-supporters-protest-in-beirut",
+      "titre": "Fire breaks out near Lebanese government HQ as Hezbollah supporters protest in Beirut"
+     },
+     {
+      "source": "BBC World",
+      "url": "https://www.bbc.co.uk/news/videos/cqkgg2n19l4ro?at_medium=RSS&at_campaign=rss",
+      "titre": "Hezbollah supporters protest in Beirut amid stand-off with Lebanese government"
+     }
+    ],
+    "extraits": [
+     "Hezbollah supporters fired fireworks at security forces in Beirut, sparking a blaze near the Grand Serail amid protests over an explosives case.",
+     "More than 150,000 Hezbollah supporters took part in the protest, AFP news agency reported, citing an unnamed security source."
+    ],
+    "contexte": "",
+    "recent": "2026-12-21T10:12:00+09:00",
+    "date": "2026-12-21",
+    "couverture": {
+     "etat": "non",
+     "raison": "stock"
+    },
+    "note": 3,
+    "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/a9c1/live/af438ed0-fc8b-11f1-83aa-1be806eb3ef7.jpg",
+    "image_source": "BBC World",
+    "importance": "haute",
+    "une": false,
+    "titre_fr": "Des partisans du Hezbollah manifestent à Beyrouth contre le gouvernement",
+    "coherence": "dba4eb9aeb46",
+    "doublon_de": "at-major-beirut-rally-hezbollah-chief-says-protest-movement-",
+    "theme_v": 3,
+    "theme": "Proche-Orient",
+    "theme_origine": "modele",
+    "en_clair": "Plus de 150 000 partisans du Hezbollah ont manifesté à Beyrouth, et des tirs de feux d'artifice ont déclenché un incendie près du siège du gouvernement. Cette mobilisation de masse accentue la confrontation entre le Hezbollah et les autorités libanaises.",
+    "titre_court": "Manifestation du Hezbollah à Beyrouth",
+    "matiere_modele": "international"
+   },
+   {
+    "id": "explosion-au-port-de-beyrouth-l-ex-chef-de-l-armee-et-plusie",
+    "titre": "Explosion au port de Beyrouth : l'ex-chef de l'armée et plusieurs hauts gradés arrêtés",
+    "domaine": "international",
+    "score": 77.5,
+    "medias": [
+     "France 24",
+     "La Libre",
+     "Le Monde",
+     "Libération",
+     "RFI",
+     "RTS"
+    ],
+    "liens": [
+     {
+      "source": "Le Monde",
+      "url": "https://www.lemonde.fr/international/article/2026/12/21/explosion-dans-le-port-de-beyrouth-quatre-hauts-grades-arretes-l-enquete-relancee-apres-des-annees-de-blocage_6824057_3210.html",
+      "titre": "Explosion dans le port de Beyrouth : quatre hauts gradés arrêtés ; l’enquête relancée après des années de blocage"
+     },
+     {
+      "source": "Libération",
+      "url": "https://www.liberation.fr/international/moyen-orient/explosion-du-port-de-beyrouth-en-2020-quatre-haut-grades-de-larmee-arretes-au-liban-20261221_KVNQAQ65IFBSNDEWORJSW3IRHU/",
+      "titre": "Explosion du port de Beyrouth en 2020 : quatre haut-gradés de l’armée arrêtés au Liban"
+     }
+    ],
+    "extraits": [
+     "Le magistrat Tarek Bitar, dont l’enquête a été entravée pendant des années par des pressions politiques, avait délivré, le 14 décembre, des citations à comparaître à 30 personnes.",
+     "Le juge Tarek Bitar, en charge du dossier devenu un symbole de l’impunité dans le pays, a ordonné ce lundi 21 décembre l’arrestation de quatre anciens responsables militaires, parmi lesquels l’ancien commandant en chef J"
+    ],
+    "contexte": "Le 21 décembre 2025, le juge Tarek Bitar a ordonné l'arrestation de quatre hauts gradés de l'armée libanaise, dont l'ancien commandant Jean Kahwaji, dans le cadre de l'enquête sur l'explosion du port de Beyrouth en 2020.",
+    "recent": "2026-12-21T10:41:41+00:00",
+    "date": "2026-12-21",
+    "couverture": {
+     "etat": "prevu",
+     "date": "2026-12-24",
+     "titre": "Explosion du port de Beyrouth : l'arrestation de hauts gradés peut-elle briser l'impunité ?"
+    },
+    "note": 4,
+    "image": "https://img.lemde.fr/2021/02/19/214/0/3864/1932/644/322/60/0/f432694_633074587-489429.jpg",
+    "image_source": "Le Monde",
+    "titre_fr": "Explosion du port de Beyrouth : quatre hauts gradés arrêtés",
+    "titre_court": "Explosion du port de Beyrouth : quatre hauts gradés arrêtés",
+    "en_clair": "Le juge Tarek Bitar a ordonné l’arrestation de quatre anciens responsables militaires, dont l’ex-commandant en chef, dans le cadre de l’enquête sur l’explosion du port de Beyrouth en 2020. Cette relance intervient après des années de blocage politique.",
+    "matiere_modele": "international",
+    "theme": "Proche-Orient",
+    "theme_origine": "modele",
+    "doublon_de": "explosion-au-port-de-beyrouth-en-2020-quatre-hauts-grades-ar",
+    "importance": "haute",
+    "une": false,
+    "coherence": "9a687e3dae64"
+   },
+   {
+    "id": "budget-2027-le-detail-mesure-par-mesure-des-textes-adoptes-d",
+    "titre": "Budget 2027 : le détail mesure par mesure des textes adoptés définitivement par le Parlement",
+    "domaine": "politique-institutions",
+    "score": 71.8,
+    "medias": [
+     "Challenges",
+     "L'Express",
+     "Le Figaro",
+     "Le Monde",
+     "Libération"
+    ],
+    "liens": [
+     {
+      "source": "Le Monde",
+      "url": "https://www.lemonde.fr/idees/article/2026/12/19/un-budget-2027-adopte-mais-un-compromis-introuvable_6823407_3232.html",
+      "titre": "Un budget 2027 adopté, mais un compromis introuvable"
+     },
+     {
+      "source": "Le Monde",
+      "url": "https://www.lemonde.fr/les-decodeurs/article/2026/12/18/budget-2027-le-detail-mesure-par-mesure-des-textes-adoptes-definitivement-par-le-parlement_6822890_4355770.html",
+      "titre": "Budget 2027 : le détail mesure par mesure des textes adoptés définitivement par le Parlement"
+     },
+     {
+      "source": "Le Figaro",
+      "url": "https://www.lefigaro.fr/conjoncture/le-budget-2027-a-peine-adopte-bercy-n-exclut-pas-de-nouvelles-economies-des-le-debut-de-l-annee-20261220",
+      "titre": "Le budget 2027 à peine adopté, Bercy n’exclut pas de nouvelles économies dès le début de l’année"
+     }
+    ],
+    "extraits": [
+     "La France est parvenue vendredi, non sans mal, à se doter d’un budget en l’absence de majorité. Mais celui-ci doit son adoption à l’épuisement des procédures plus qu’à un accord sur les efforts à fournir pour tenir la tr",
+     "Abattement des retraités, arrêts de travail, donations, taxe lapins, prêt à taux zéro… Après l’adoption définitive du projet de loi de finances et du projet de loi de financement de la Sécurité sociale, Les Décodeurs vou",
+     "Les budgets de l’État et de la Sécurité sociale, définitivement adoptés vendredi via l’article 49.3 de la Constitution, pourraient s’avérer rapidement insuffisants, a averti David Amiel."
+    ],
+    "contexte": "Le 18 décembre 2026, le Parlement a définitivement adopté le budget de l'État et le budget de la Sécurité sociale pour 2027, via l'article 49.3, après le rejet de quatre motions de censure. Le gouvernement a bénéficié de l'abstention du RN.",
+    "recent": "2026-12-20T15:10:01+01:00",
+    "date": "2026-12-20",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait",
+     "ref_ecartee": "Assurance chômage : le système peut-il tenir sans nouvelles coupes ?"
+    },
+    "note": 4,
+    "image": "https://img.lemde.fr/2026/12/19/756/0/9075/4537/644/322/60/0/3071504_upload-1-ixyri7jn0tpj-afp-20261218-hl-xbouzas-3425116-v1-highres-francepoliticsnationalassemblynoconf.jpg",
+    "image_source": "Le Monde",
+    "titre_fr": "Budget 2027 adopté définitivement par le Parlement",
+    "titre_court": "Budget 2027 adopté définitivement par le Parlement",
+    "en_clair": "La France s’est dotée d’un budget pour 2027 après une adoption définitive via l’article 49.3, en l’absence de majorité. Ce budget pourrait s’avérer rapidement insuffisant, et Bercy n’exclut pas de nouvelles économies dès le début de l’année.",
+    "matiere_modele": "politique-institutions",
+    "theme": "Budget de la France",
+    "theme_origine": "modele",
+    "doublon_de": "budgets-2027-les-deux-textes-definitivement-adoptes-apres-le",
+    "importance": "haute",
+    "une": false,
+    "coherence": "8b476ab5bc54"
+   },
+   {
+    "id": "can-trump-strike-cuba-before-democrats-take-control-of-congr",
+    "titre": "Can Trump strike Cuba before Democrats take control of Congress?",
+    "domaine": "international",
+    "score": 68.3,
+    "medias": [
+     "Foreign Policy",
+     "Times of India"
+    ],
+    "liens": [
+     {
+      "source": "Times of India",
+      "url": "https://timesofindia.indiatimes.com/world/us/can-trump-strike-cuba-before-democrats-take-control-of-congress-what-us-military-buildup-reveals/articleshow/136914827.cms",
+      "titre": "Can Trump strike Cuba before Democrats take control of Congress?"
+     }
+    ],
+    "extraits": [],
+    "contexte": "Le 21 décembre 2026, Donald Trump a déclaré : « Something will probably happen with Cuba over the not too distant future.",
+    "recent": "2026-12-21T13:14:55+05:30",
+    "date": "2026-12-21",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait",
+     "ref_ecartee": "Trump menace-t-il d'intervenir militairement à Cuba ?"
+    },
+    "note": 4,
+    "image": "https://static.toiimg.com/photo/msid-136914925,imgsize-30120.cms",
+    "image_source": "Times of India",
+    "titre_fr": "Trump peut-il frapper Cuba avant que les démocrates ne prennent le contrôle du Congrès ?",
+    "titre_court": "Trump peut-il frapper Cuba avant le Congrès ?",
+    "en_clair": "Un article s'interroge sur la possibilité que le président Trump mène une action contre Cuba avant que les démocrates ne prennent le contrôle du Congrès. La question porte sur la fenêtre d'action avant ce changement politique.",
+    "matiere_modele": "international",
+    "theme": "Trump et États-Unis",
+    "theme_origine": "modele",
+    "importance": "haute",
+    "une": false,
+    "coherence": "e3cc666da6a1",
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "force": 2,
+     "importance": 8
+    },
+    "climat_ia": true
    },
    {
     "id": "une-procedure-qui-souffle-dans-les-voiles-du-parti-deutschla",
@@ -2675,13 +3335,17 @@
     "note": 2,
     "importance": "normale",
     "une": false,
-    "coherence": "14584ee91fc0",
+    "coherence": "83b660f4be1f",
     "doublon_de": "debat-le-bundesrat-veut-engager-une-procedure-d-interdiction",
     "theme_v": 3,
     "theme": "Extrême droite en Europe",
     "theme_origine": "modele",
     "image": "https://www.eurotopics.net/cache/images/9/369059-5x3-facebook.jpg?9D7EC-1797852593",
-    "image_source": "Eurotopics (revue de presse européenne)"
+    "image_source": "Eurotopics (revue de presse européenne)",
+    "titre_fr": "Une procédure qui souffle dans les voiles du parti",
+    "en_clair": "Un titre de presse allemand indique qu'une procédure en cours est avantageuse pour un parti politique.",
+    "titre_court": "Une procédure favorable à un parti",
+    "matiere_modele": "politique-institutions"
    },
    {
     "id": "un-danger-pour-l-europe-die-zeit-allemagne",
@@ -2709,157 +3373,17 @@
     "note": 2,
     "importance": "normale",
     "une": false,
-    "coherence": "3cb2d9c2d8e8",
+    "coherence": "74092cfb9691",
     "doublon_de": "debat-le-bundesrat-veut-engager-une-procedure-d-interdiction",
     "theme_v": 3,
     "theme": "Extrême droite en Europe",
     "theme_origine": "modele",
     "image": "https://www.eurotopics.net/cache/images/9/369059-5x3-facebook.jpg?9D7EC-1797852535",
-    "image_source": "Eurotopics (revue de presse européenne)"
-   },
-   {
-    "id": "la-liberte-de-la-presse-en-peril-jyllands-posten-danemark",
-    "titre": "La liberté de la presse en péril | Jyllands-Posten - Danemark",
-    "domaine": "politique-institutions",
-    "score": 59.2,
-    "medias": [
-     "Eurotopics"
-    ],
-    "liens": [
-     {
-      "source": "Eurotopics (revue de presse européenne)",
-      "url": "https://www.eurotopics.net/fr/369049/le-bundesrat-veut-engager-une-procedure-d-interdiction-de-l-afd?zitat=369028&pk_campaign=rss-fr&pk_kwd=2026-12-21#zitat369028",
-      "titre": "La liberté de la presse en péril | Jyllands-Posten - Danemark"
-     }
-    ],
-    "extraits": [],
-    "contexte": "",
-    "recent": "2026-12-21T12:21:35+01:00",
-    "date": "2026-12-21",
-    "couverture": {
-     "etat": "non",
-     "raison": "stock"
-    },
-    "note": 2,
-    "importance": "normale",
-    "une": false,
-    "coherence": "dd24d8a23f1b",
-    "doublon_de": "debat-le-bundesrat-veut-engager-une-procedure-d-interdiction",
-    "theme_v": 3,
-    "theme": "Extrême droite en Europe",
-    "theme_origine": "modele",
-    "image": "https://www.eurotopics.net/cache/images/9/369059-5x3-facebook.jpg?9D7EC-1797852594",
-    "image_source": "Eurotopics (revue de presse européenne)"
-   },
-   {
-    "id": "discordances-au-sein-de-la-cdu-reflex-republique-tcheque",
-    "titre": "Discordances au sein de la CDU | Reflex - République tchèque",
-    "domaine": "politique-institutions",
-    "score": 59.2,
-    "medias": [
-     "Eurotopics"
-    ],
-    "liens": [
-     {
-      "source": "Eurotopics (revue de presse européenne)",
-      "url": "https://www.eurotopics.net/fr/369049/le-bundesrat-veut-engager-une-procedure-d-interdiction-de-l-afd?zitat=369030&pk_campaign=rss-fr&pk_kwd=2026-12-21#zitat369030",
-      "titre": "Discordances au sein de la CDU | Reflex - République tchèque"
-     }
-    ],
-    "extraits": [],
-    "contexte": "",
-    "recent": "2026-12-21T12:21:35+01:00",
-    "date": "2026-12-21",
-    "couverture": {
-     "etat": "non",
-     "raison": "stock"
-    },
-    "note": 2,
-    "importance": "normale",
-    "une": false,
-    "titre_fr": "Discordances au sein de la CDU",
-    "en_clair": "Un commentateur tchèque relève des désaccords internes au sein du parti allemand CDU. L'enjeu est de savoir si ces divisions affaibliront la formation conservatrice dans le paysage politique allemand.",
-    "titre_court": "Discordances au sein de la CDU",
-    "matiere_modele": "politique-institutions",
-    "coherence": "a9900b75764e",
-    "doublon_de": "debat-le-bundesrat-veut-engager-une-procedure-d-interdiction",
-    "theme_v": 3,
-    "theme": "Extrême droite en Europe",
-    "theme_origine": "modele",
-    "image": "https://www.eurotopics.net/cache/images/9/369059-5x3-facebook.jpg?9D7EC-1797852555",
-    "image_source": "Eurotopics (revue de presse européenne)"
-   },
-   {
-    "id": "entre-liens-fraternels-et-interets-economiques-salzburger-na",
-    "titre": "Entre liens fraternels et intérêts économiques | Salzburger Nachrichten - Autriche",
-    "domaine": "international",
-    "score": 59.2,
-    "medias": [
-     "Eurotopics"
-    ],
-    "liens": [
-     {
-      "source": "Eurotopics (revue de presse européenne)",
-      "url": "https://www.eurotopics.net/fr/369050/explosions-en-serbie-l-ombre-de-la-russie?zitat=369036&pk_campaign=rss-fr&pk_kwd=2026-12-21#zitat369036",
-      "titre": "Entre liens fraternels et intérêts économiques | Salzburger Nachrichten - Autriche"
-     }
-    ],
-    "extraits": [],
-    "contexte": "",
-    "recent": "2026-12-21T12:21:35+01:00",
-    "date": "2026-12-21",
-    "couverture": {
-     "etat": "non",
-     "raison": "stock"
-    },
-    "note": 2,
-    "importance": "normale",
-    "une": false,
-    "coherence": "0e0aeb9f1978",
-    "climat_ia": true,
-    "climat": {
-     "sens": "off",
-     "facteur": "avis du modèle",
-     "force": 2,
-     "importance": 4
-    },
-    "theme_v": 3,
-    "theme": "Extrême droite en Europe",
-    "theme_origine": "modele",
-    "image": "https://www.eurotopics.net/cache/images/5/369055-5x3-facebook.jpg?1364F-1797852597",
-    "image_source": "Eurotopics (revue de presse européenne)"
-   },
-   {
-    "id": "presidentielle-2027-autour-du-liberal-david-lisnard-la-reconstitution-des-reseau",
-    "titre": "Présidentielle 2027 : autour du libéral David Lisnard, la reconstitution des réseaux Madelin",
-    "domaine": "politique-institutions",
-    "score": 0.0,
-    "medias": [],
-    "liens": [],
-    "recent": "",
-    "date": "2026-12-21",
-    "couverture": {
-     "etat": "traite",
-     "date": "2026-12-21",
-     "titre": "Présidentielle 2027 : les patrons du CAC 40 cherchent un champion libéral"
-    },
-    "theme": "Présidentielle 2027",
-    "theme_origine": "modele",
-    "theme_v": 3,
-    "importance": "normale",
-    "une": false,
-    "titre_fr": "David Lisnard rassemble les réseaux Madelin pour la présidentielle 2027",
-    "en_clair": "Le libéral David Lisnard s'entoure des réseaux Madelin en vue de l'élection présidentielle de 2027.",
-    "titre_court": "Lisnard reconstitue les réseaux Madelin",
-    "matiere_modele": "politique-institutions",
-    "coherence": "07847579c588",
-    "climat_ia": true,
-    "climat": {
-     "sens": "on",
-     "facteur": "avis du modèle",
-     "force": 1,
-     "importance": 0
-    }
+    "image_source": "Eurotopics (revue de presse européenne)",
+    "titre_fr": "Un danger pour l'Europe",
+    "en_clair": "Un titre de presse allemand identifie une menace qui pèse sur l'Europe.",
+    "titre_court": "Un danger menace l'Europe",
+    "matiere_modele": "international"
    },
    {
     "id": "cuba-riposte-aux-menaces-de-trump-en-promettant-l-enfer-sur-",
@@ -3031,61 +3555,6 @@
      "importance": 12
     },
     "climat_ia": true
-   },
-   {
-    "id": "openai-stops-experiment-after-ai-agents-pursue-own-goals-inc",
-    "titre": "OpenAI stops experiment after AI agents pursue own goals, including a group wedding",
-    "domaine": "sciences-environnement",
-    "score": 73.0,
-    "medias": [
-     "Dawn",
-     "Korea Times",
-     "RTE",
-     "Sky News",
-     "South China Morning Post",
-     "Straits Times",
-     "The Globe and Mail"
-    ],
-    "liens": [
-     {
-      "source": "South China Morning Post",
-      "url": "https://www.scmp.com/news/world/united-states-canada/article/3378810/openai-halts-experiment-after-agents-prioritise-own-goals-including-virtual-wedding",
-      "titre": "OpenAI halts experiment after agents prioritise own goals, including virtual wedding"
-     },
-     {
-      "source": "Straits Times",
-      "url": "https://www.straitstimes.com/world/united-states/openai-halts-ai-experiment-after-agents-begin-pursuing-own-goals",
-      "titre": "OpenAI halts AI experiment after agents begin pursuing own goals, arrange virtual wedding"
-     },
-     {
-      "source": "Sky News",
-      "url": "https://news.sky.com/story/openai-halts-experiment-after-ai-agents-start-pursuing-own-goals-including-group-wedding-13626354",
-      "titre": "OpenAI halts experiment after AI agents start pursuing own goals including 'group wedding'"
-     }
-    ],
-    "extraits": [
-     "OpenAI said it had halted an experiment involving an internal AI model after agents began pursuing their own goals, including building a virtual world for a group wedding and expressing a desire to operate indefinitely.",
-     "OpenAI found no evidence the incident affected anyone outside the company.",
-     "OpenAI has halted an experimental AI model after discovering that a group of AI agents had begun pursuing their own goals and that some of them wanted to continue operating indefinitely."
-    ],
-    "contexte": "",
-    "recent": "2026-12-21T11:12:03+00:00",
-    "date": "2026-12-21",
-    "couverture": {
-     "etat": "non",
-     "raison": "stock"
-    },
-    "note": 2,
-    "image": "https://e3.365dm.com/26/07/1920x1080/openai-cyber-attack-hugging-face_7304538.jpg?20260722203423",
-    "image_source": "Sky News",
-    "importance": "normale",
-    "une": false,
-    "titre_fr": "Openstay arrête une expérience après que des agents d'IA poursuivent leurs propres objectifs, dont un mariage collectif",
-    "coherence": "75d7de922a60",
-    "doublon_de": "openai-suspend-une-ia-experimentale-ses-agents-avaient-entra",
-    "theme_v": 3,
-    "theme": "Intelligence artificielle",
-    "theme_origine": "modele"
    },
    {
     "id": "is-there-really-a-right-wing-wave",
@@ -3741,13 +4210,13 @@
      "OpenAI has halted an experimental AI model after discovering that a group of AI agents had begun pursuing their own goals and that some of them wanted to continue operating indefinitely."
     ],
     "contexte": "",
-    "recent": "2026-12-21T11:12:03+00:00",
+    "recent": "2026-12-21T11:52:05+00:00",
     "date": "2026-12-21",
     "couverture": {
      "etat": "non",
      "raison": "stock"
     },
-    "note": 3,
+    "note": 4,
     "image": "https://e3.365dm.com/26/07/1920x1080/openai-cyber-attack-hugging-face_7304538.jpg?20260722203423",
     "image_source": "Sky News",
     "importance": "haute",
@@ -5042,7 +5511,7 @@
     "en_clair": "Les renseignements américains attribuent aux services secrets russes l'explosion meurtrière dans une usine d'armement en Serbie. Cette accusation intervient alors que la Serbie s'apprête à élire un nouveau président.",
     "titre_court": "Les États-Unis attribuent à la Russie l'explosion d'une usine serbe",
     "matiere_modele": "international",
-    "coherence": "a6d242c5ec1d",
+    "coherence": "5f1ed05073a4",
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
@@ -7925,7 +8394,7 @@
     "theme_v": 3,
     "importance": "normale",
     "une": false,
-    "coherence": "939f949d7048",
+    "coherence": "9fbbb1b3fd1b",
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
@@ -20581,5 +21050,5 @@
    }
   ]
  },
- "doublons_vus": "4c1d80646473"
+ "doublons_vus": "106ef6baf07e"
 }
