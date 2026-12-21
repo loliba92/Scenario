@@ -2287,7 +2287,7 @@ JS_LECTEUR = """<script>
     var el = document.createElement('div'); el.className = 'lect-jc';
     el.innerHTML = '<p class="actu-label">Climat du jour</p>' +
       '<div class="jc-haut"><div class="jc-g"><div class="jc-meteo"><span class="jc-ico" aria-hidden="true">' + m[1] + '</span><div><h2 class="jc-titre">' + m[2] + '</h2><p class="jc-phrase">' + m[3] + '</p></div></div>' +
-      '<p class="jc-ligne"><span class="jc-sens jc-' + (off ? 'off' : on ? 'on' : 'n') + '">' + (off ? 'Risk off' : on ? 'Risk on' : 'Neutre') + (off || on ? ' · ' + esc(k.e) : '') + '</span>' + tend + '</p></div>' +
+      '<p class="jc-ligne">' + tend + '</p></div>' +          // « risk off » n'est dit qu'une fois : sur le cadran
       '<div class="jc-cadran" role="img" aria-label="Score ' + s + ' sur 100, ' + (off ? 'risk off' : on ? 'risk on' : 'neutre') + '">' +
       '<svg viewBox="0 0 220 124" aria-hidden="true"><defs><linearGradient id="jc-g" x1="0" x2="1"><stop offset="0" stop-color="#2f6fe0"/><stop offset=".5" stop-color="#7b5bb0"/><stop offset="1" stop-color="#e0443a"/></linearGradient></defs>' +
       '<path d="M20 110 A90 90 0 0 1 200 110" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="16" stroke-linecap="round"/>' +
