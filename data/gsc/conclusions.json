@@ -1,6 +1,53 @@
 {
   "audits": [
     {
+      "date": "2026-12-21",
+      "titre": "éditions des 8 au 12 décembre inconnues de Google ; aucun défaut du site trouvé",
+      "verdict": "Rapport critique, mais aucun défaut technique : les éditions des 8 au 12 sont identiques à leurs voisines indexées (canonique, robots, plan du site, liens à un clic depuis l'accueil et Éditions). Google a presque cessé de revenir sur le site depuis le 8 décembre (accueil lu le 11, Éditions le 9) ; les éditions des 13 à 15 semblent indexées grâce à des demandes manuelles. Les éditions du 16 au 20 ont moins de 7 jours selon le retard de Google. Aucune correction de code n'a été jugée utile.",
+      "agents": "gsc-expert, seo-technical, seo-sitemap",
+      "constats": [
+        {
+          "titre": "Éditions du 8 au 12 décembre inconnues de Google",
+          "certitude": "mesuré (cause probable, non prouvée)",
+          "cause": "Fréquence d'exploration très faible : aucun passage de Google sur ces pages ; le site n'a pas de défaut visible.",
+          "statut": "proprietaire",
+          "action": "Demander l'indexation dans Search Console ; consulter les statistiques d'exploration."
+        },
+        {
+          "titre": "Liens des éditions récentes peu visibles sur l'accueil",
+          "certitude": "certain (code lu)",
+          "cause": "Seules 4 éditions sont affichées en clair ; les autres sont dans un bloc replié (liens présents dans le HTML).",
+          "statut": "proprietaire",
+          "action": "Étendre à 7 éditions : effet jugé faible, changement visuel à décider."
+        },
+        {
+          "titre": "Plan du site : lastmod trop souvent mis à jour, changefreq et priority inutiles",
+          "certitude": "moyenne (générateur non relu en entier)",
+          "cause": "update_sitemap_xml ne met pas à jour sources.html ni les thèmes ; 19 adresses portent la date du jour.",
+          "statut": "proprietaire",
+          "action": "Non modifié (doute, gain modeste) : à décider."
+        },
+        {
+          "titre": "Fuseau des éditions (+02:00 en hiver, minuit)",
+          "certitude": "moyenne",
+          "cause": "Décalage probablement figé dans generate_seo_head.py ; éditions passées figées.",
+          "statut": "proprietaire",
+          "action": "À vérifier pour les futures éditions seulement."
+        }
+      ],
+      "proprietaire": [
+        "Dans Search Console, demander l'indexation de /archives.html, puis des éditions des 12, 11, 10, 9 et 8 décembre, puis de l'édition du jour (quota quotidien).",
+        "Ouvrir Paramètres, puis Statistiques sur l'exploration : relever le nombre de requêtes par jour et l'état de l'hôte depuis le 1er décembre.",
+        "Confirmer si vous avez demandé l'indexation des 13, 14 et 15 décembre le 15.",
+        "Décider : règle des titres (édition du 8 décembre), menu du bas vers « / », nettoyage du plan du site, 7 éditions visibles sur l'accueil."
+      ],
+      "inconnu": [
+        "Cause de l'arrêt de l'exploration vers le 8 décembre (statistiques d'exploration non accessibles par l'API).",
+        "État des éditions antérieures au 1er décembre."
+      ],
+      "prochain_controle": "2026-12-28"
+    },
+    {
       "date": "2026-12-14",
       "titre": "pas de blocage ; version anglaise retirée, liens vers /index.html d'origine trouvée",
       "verdict": "Aucun problème critique. Les pages anglaises du rapport n'existent plus (version anglaise retirée en décembre) : elles expliquent une part des impressions en baisse. L'adresse /index.html est découverte par des liens internes : l'origine est trouvée (gabarits hebdo et suivi, et le menu du bas assets/bottom-nav.js) ; les gabarits sont corrigés. Le titre de 87 caractères de l'édition du 8 décembre vient d'une règle du générateur qui garde en entier les titres de 60 à 90 caractères ; la règle est à arbitrer par le propriétaire.",
@@ -119,81 +166,6 @@
         "Effet du titre et de la description de l'accueil (décision du 23 novembre toujours ouverte)."
       ],
       "prochain_controle": "2026-12-14"
-    },
-    {
-      "date": "2026-11-23",
-      "titre": "éditions françaises enfin explorées ; baisse des impressions due à la panne de traduction",
-      "verdict": "Les 12 éditions françaises du 4 au 15 novembre sont maintenant indexées : le blocage signalé le 16 novembre est levé. Le creux d'impressions du 11 au 16 novembre coïncide avec la panne de la traduction anglaise ; depuis le 17, le niveau est remonté. Le faible taux de clic (6 clics, 410 impressions) repose sur trop peu de données pour justifier de réécrire des titres. Une seule description anglaise hors norme a été trouvée et corrigée (16 novembre).",
-      "agents": "gsc-expert, seo-content",
-      "constats": [
-        {
-          "titre": "Éditions françaises du 4 au 15 novembre indexées",
-          "certitude": "mesuré (cause non prouvée)",
-          "cause": "Google les a explorées le 16 novembre au soir, probablement après des demandes d'indexation.",
-          "statut": "ecarte",
-          "action": "Rien à faire côté site. Il reste inconnu pour les éditions du 27 octobre au 2 novembre (hors de l'échantillon inspecté)."
-        },
-        {
-          "titre": "Baisse des impressions (168 contre 242)",
-          "certitude": "moyenne",
-          "cause": "Creux de 3 à 9 impressions par jour du 11 au 16 novembre, pendant la panne de traduction anglaise ; 19 à 27 par jour du 17 au 20.",
-          "statut": "ecarte",
-          "action": "Revérifier le 30 novembre."
-        },
-        {
-          "titre": "Description anglaise de 67 caractères (édition du 16 novembre)",
-          "certitude": "certain (page mesurée)",
-          "cause": "Édition traduite avant le correctif de la PR 492 : la question seule servait de description.",
-          "statut": "corrige",
-          "action": "Complément de 57 caractères ajouté (124 au total) dans description, og, twitter et données structurées ; texte visible inchangé, vérifié ligne à ligne."
-        },
-        {
-          "titre": "Titre et description de l'accueil peu incitatifs (23 impressions, 0 clic, position 3,9)",
-          "certitude": "faible (volume trop bas)",
-          "cause": "Le titre décrit le format sans dire ce que le lecteur y trouve.",
-          "statut": "proprietaire",
-          "action": "Non modifié : trop peu de données, et la mesure des titres réécrits en octobre serait brouillée. Pistes de l'agent : « Comprendre l'actualité en 3 scénarios chiffrés — Scénario » ; description commençant par « Que peut-il se passer ensuite ? »."
-        },
-        {
-          "titre": "Pages anglaises sans clic (13, 24, 26 septembre, 17 octobre)",
-          "certitude": "faible (12 à 25 impressions)",
-          "cause": "Volume insuffisant ; éditions figées.",
-          "statut": "ecarte",
-          "action": "Rien. À revoir si une page dépasse environ 100 impressions sans clic."
-        },
-        {
-          "titre": "Liens vers /index.html dans les gabarits hebdo et suivi",
-          "certitude": "certain",
-          "cause": "Origine du gabarit hebdomadaire toujours inconnue ; impact faible.",
-          "statut": "a_faire",
-          "action": "Confier à seo-technical la recherche de l'origine, pour les pages à venir seulement."
-        },
-        {
-          "titre": "Descriptions françaises du 20 au 22 novembre limitées à la question",
-          "certitude": "moyenne",
-          "cause": "Le générateur n'ajoute un complément qu'en dessous de 100 caractères.",
-          "statut": "a_faire",
-          "action": "Amélioration de second ordre dans generate_seo_head.py, pour les éditions futures ; non faite ce jour."
-        },
-        {
-          "titre": "Données structurées en français sur 10 pages anglaises de septembre ; hreflang manquant (13 et 24 septembre)",
-          "certitude": "certain",
-          "cause": "Éditions figées, hors de l'exception autorisée.",
-          "statut": "proprietaire",
-          "action": "À décider avec les liens de langue de septembre déjà signalés."
-        }
-      ],
-      "proprietaire": [
-        "Dans Search Console, confirmer si vous avez demandé l'indexation le 16 novembre ; la poursuivre pour les éditions du 27 octobre au 2 novembre et pour l'édition du jour.",
-        "Décider du rattrapage des éditions anglaises du 11 au 15 novembre et des liens de langue manquants sur les éditions de septembre.",
-        "Décider si le titre et la description de l'accueil doivent être réécrits maintenant ou après quatre semaines de mesure."
-      ],
-      "inconnu": [
-        "État d'indexation des éditions du 27 octobre au 2 novembre.",
-        "Effet réel des titres réécrits en octobre.",
-        "Quelle description anglaise le rapport automatique signalait exactement (celle du 16 novembre est la seule trouvée hors norme)."
-      ],
-      "prochain_controle": "2026-11-30"
     }
   ]
 }
