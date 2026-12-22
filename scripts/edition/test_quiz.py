@@ -72,8 +72,10 @@ class QuizTest(unittest.TestCase):
 
     def test_pas_de_question_reposee_dans_la_visite(self):
         page = quiz.rendre_page({"lex": [], "actu": []})
-        self.assertIn("resteA.splice(", page)                 # chaque partie retire ses questions de la réserve
-        self.assertIn("Vous avez vu toutes les questions du moment", page)
+        self.assertIn("r.splice(0, nA)", page)               # chaque partie retire ses questions de la réserve
+        self.assertIn("Vous avez vu toutes les questions de ce niveau", page)
+        for n in ("Facile", "Moyen", "Difficile"):
+            self.assertIn(n, page)
 
     def test_seulement_les_mots_courants(self):
         lex = [{"t": "inflation", "d": "x"}, {"t": "dysprosium", "d": "y"}, {"t": "aura", "d": "z"}]

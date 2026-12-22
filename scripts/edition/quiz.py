@@ -61,7 +61,7 @@ def questions_actu() -> list[dict]:
         qs = json.loads((RACINE / "data" / "quiz.json").read_text(encoding="utf-8")).get("questions") or []
     except (OSError, ValueError):
         return []
-    return [{"q": q["q"], "c": q["c"], "b": q["b"], "x": q.get("x", ""), "l": q.get("lien", ""), "j": q.get("jour", "")}
+    return [{"q": q["q"], "c": q["c"], "b": q["b"], "x": q.get("x", ""), "l": q.get("lien", ""), "j": q.get("jour", ""), "n": q.get("n") or 1}
             for q in qs if isinstance(q.get("c"), list) and len(q["c"]) == 4 and q.get("b") in (0, 1, 2, 3)]
 
 
@@ -122,25 +122,38 @@ JS = """<script>
              choix: melange(item.c.map(function (c) { return { l: c, ok: c === ok }; })),
              apres: esc(item.x) + (item.l ? ' <a href="' + esc(item.l) + '">En savoir plus →</a>' : '') };
   }
-  // Aucune question ne revient pendant la visite : chaque partie prend dans ce qui reste, les questions du jour d'abord.
-  var resteA = [], resteL = melange(B.lex.slice());
-  (function () {
+  // Trois niveaux (22 décembre 2026). Aucune question ne revient pendant la visite : chaque partie prend dans ce qui reste
+  // du niveau choisi, les questions du jour d'abord.
+  var NOMS = { 1: 'Facile', 2: 'Moyen', 3: 'Difficile' }, niveau = 1, resteA = { 1: [], 2: [], 3: [] }, resteL = melange(B.lex.slice());
+  [1, 2, 3].forEach(function (n) {
     var jours = {};
-    B.actu.forEach(function (q) { (jours[q.j] = jours[q.j] || []).push(q); });
-    resteA = [];
-    Object.keys(jours).sort().reverse().forEach(function (j) { resteA = resteA.concat(melange(jours[j])); });
-  })();
-  function encore() { return resteA.length >= MIN_A; }
+    B.actu.forEach(function (q) { if (q.n === n) (jours[q.j] = jours[q.j] || []).push(q); });
+    Object.keys(jours).sort().reverse().forEach(function (j) { resteA[n] = resteA[n].concat(melange(jours[j])); });
+  });
+  function encore(n) { return resteA[n].length >= MIN_A; }
   function tirer() {
-    var nA = Math.min(resteA.length, N - LEX), nL = Math.min(resteL.length, N - nA);
-    return melange(resteA.splice(0, nA).map(actu).concat(resteL.splice(0, nL).map(lexique)));
+    var r = resteA[niveau], nA = Math.min(r.length, N - LEX), nL = Math.min(resteL.length, N - nA);
+    return melange(r.splice(0, nA).map(actu).concat(resteL.splice(0, nL).map(lexique)));
+  }
+  function choixNiveau(titre) {
+    return '<div class="qz-niv"><p class="qz-genre">' + titre + '</p><div class="qz-niv-b">' + [1, 2, 3].map(function (n) {
+      var ok = encore(n);
+      return '<button type="button" class="qz-n' + (n === niveau ? ' qz-n-on' : '') + '" data-n="' + n + '"' + (ok ? '' : ' disabled') + '>'
+        + '<b>' + NOMS[n] + '</b><small>' + (ok ? DESC[n] : 'Revenez demain') + '</small></button>';
+    }).join('') + '</div></div>';
+  }
+  var DESC = { 1: 'Le fait principal', 2: 'Les acteurs et les lieux', 3: 'Le contexte et les enjeux' };
+  function brancherNiveaux() {
+    Array.prototype.forEach.call(zone.querySelectorAll('.qz-n'), function (b) {
+      b.addEventListener('click', function () { niveau = +b.getAttribute('data-n'); partie(); });
+    });
   }
   function haut() { if (zone.getBoundingClientRect().top < 0) zone.scrollIntoView({ block: 'start' }); }
   function afficher() {
     var q = questions[k];
     zone.innerHTML = '<p class="qz-cpt"><span>Question ' + (k + 1) + ' sur ' + questions.length + '</span><span>Score : ' + score + '</span></p>'
       + '<div class="qz-barre" aria-hidden="true"><span style="width:' + (100 * k / questions.length) + '%%"></span></div>'
-      + '<p class="qz-genre">' + esc(q.genre) + '</p><h2 class="qz-q" tabindex="-1">' + nb(q.texte) + '</h2>'
+      + '<p class="qz-genre">' + esc(q.genre) + (q.genre === 'L’actu' ? ' · ' + NOMS[niveau] : '') + '</p><h2 class="qz-q" tabindex="-1">' + nb(q.texte) + '</h2>'
       + '<div class="qz-choix">' + q.choix.map(function (c, i) { return '<button type="button" class="qz-c" data-i="' + i + '">' + nb(c.l) + '</button>'; }).join('') + '</div>'
       + '<div class="qz-suite" hidden></div>';
     zone.querySelector('.qz-q').focus({ preventScroll: true }); haut();
@@ -163,14 +176,16 @@ JS = """<script>
     go.addEventListener('click', function () { k++; if (k < questions.length) afficher(); else fin(); });
   }
   function fin() {
-    var r = score / questions.length;
+    var r = score / questions.length;  // la note partagée dit le niveau
     var mot = r === 1 ? 'Sans faute.' : r >= .7 ? 'Très bien.' : r >= .4 ? 'Pas mal.' : 'Il reste de quoi apprendre.';
     zone.innerHTML = '<div class="qz-fin"><p class="qz-genre">Votre score</p><p class="qz-score"><b>' + score + '</b>/' + questions.length + '</p>'
-      + '<p class="qz-mot">' + mot + '</p>' + (encore() ? '<button type="button" class="qz-go" id="qz-rejouer">Rejouer avec d’autres questions</button>'
-        : '<p class="qz-plus" id="qz-rejouer" tabindex="-1">Vous avez vu toutes les questions du moment. De nouvelles arrivent chaque matin.</p>')
-      + partage(score + '/' + questions.length)
+      + '<p class="qz-mot">' + mot + '</p>' + (encore(niveau) ? '<button type="button" class="qz-go" id="qz-rejouer">Rejouer au niveau ' + NOMS[niveau].toLowerCase() + '</button>'
+        : '<p class="qz-plus" id="qz-rejouer" tabindex="-1">Vous avez vu toutes les questions de ce niveau. De nouvelles arrivent dans la journée.</p>')
+      + choixNiveau('Changer de niveau')
+      + partage(score + '/' + questions.length + ' au niveau ' + NOMS[niveau].toLowerCase())
       + '<p class="qz-plus"><a href="glossaire.html">Le lexique</a> · <a href="archives.html">Les éditions</a></p></div>';
     var b = document.getElementById('qz-rejouer'); b.focus({ preventScroll: true }); haut(); if (b.tagName === 'BUTTON') b.addEventListener('click', partie);
+    brancherNiveaux();
     var pb = document.getElementById('qz-partager');
     pb.addEventListener('click', function () {
       var t = pb.getAttribute('data-texte'), u = 'https://lesscenarios.fr/quiz.html';
@@ -188,7 +203,8 @@ JS = """<script>
       + liens.map(function (l) { return '<a class="qz-r" target="_blank" rel="noopener" href="' + l[1] + '">' + l[0] + '</a>'; }).join('') + '</div></div>';
   }
   function partie() { questions = tirer(); k = 0; score = 0; afficher(); }
-  document.getElementById('qz-start').addEventListener('click', partie);
+  document.getElementById('qz-depart').innerHTML = choixNiveau('Choisissez votre niveau');
+  brancherNiveaux();
 })();
 </script>""" % (PAR_PARTIE, LEXIQUE_MAX, ACTU_MIN)
 
@@ -219,6 +235,15 @@ CSS = """
   .qz-score b{ font-family:"Fraunces",Georgia,serif; font-size:3.4rem; color:var(--paper); }
   .qz-mot{ margin:0 0 18px; font-size:1.1rem; color:var(--paper); }
   .qz-partage{ margin:24px 0 16px; }
+  .qz-niv{ margin:6px 0 4px; } .qz-fin .qz-niv{ margin-top:24px; }
+  .qz-niv-b{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; }
+  .qz-n{ font:inherit; display:flex; flex-direction:column; gap:4px; align-items:flex-start; text-align:left; color:var(--paper); cursor:pointer;
+    background:var(--surface,#16130f); border:1px solid var(--hairline,rgba(255,255,255,.12)); border-radius:12px; padding:13px 14px; }
+  .qz-fin .qz-n{ align-items:center; text-align:center; }
+  .qz-n b{ font-family:"Fraunces",Georgia,serif; font-size:1.05rem; } .qz-n small{ color:var(--paper-dim); font-size:.8rem; line-height:1.35; }
+  .qz-n:hover:not(:disabled){ border-color:var(--gold); } .qz-n:disabled{ opacity:.45; cursor:default; }
+  .qz-n:focus-visible{ outline:2px solid var(--gold); outline-offset:3px; }
+  @media (max-width:520px){ .qz-niv-b{ grid-template-columns:1fr; } .qz-n{ flex-direction:row; justify-content:space-between; align-items:baseline; } .qz-fin .qz-n{ align-items:baseline; } }
   .qz-res{ display:flex; flex-wrap:wrap; justify-content:center; gap:8px; }
   .qz-r{ font:inherit; font-family:"JetBrains Mono",monospace; font-size:.72rem; letter-spacing:.06em; text-transform:uppercase; color:var(--gold);
     background:none; border:1px solid var(--gold); border-radius:999px; padding:8px 14px; cursor:pointer; text-decoration:none; }
@@ -237,9 +262,9 @@ def contenu(b: dict) -> str:
         '<p class="actu-sous">Dix questions tirées au hasard. Sans inscription.</p>',
         "</div></section>",
         '<section class="actu-bloc"><div class="wrap qz-z" id="quiz" aria-live="polite">',
-        '<div class="qz-intro"><p>Qui, où, quoi : les faits marquants de l’actualité récente, et quelques mots à connaître. '
-        'Chaque partie tire de nouvelles questions.</p>'
-        '<button type="button" class="qz-go" id="qz-start">Commencer</button></div>',
+        '<div class="qz-intro"><p>Des questions sur les actualités importantes des derniers jours, à trois niveaux, '
+        'et quelques mots à connaître. Chaque partie tire de nouvelles questions.</p>'
+        '<div id="qz-depart"></div></div>',
         '<noscript><p>Le quiz a besoin de JavaScript.</p></noscript>',
         "</div></section>",
         "</main>",
