@@ -121,6 +121,14 @@ class DoublonNomPropreTest(unittest.TestCase):
         y = self.fiche(2, "Le Conseil de sécurité de l'ONU recommande Catherine Pollard comme secrétaire générale par intérim")
         self.assertEqual(a.doublons_evidents([x, y], journal=lambda *_: None), 1)
 
+    def test_meme_jour_cinq_mots_communs(self):
+        x = self.fiche(1, "Le nouveau Premier ministre israélien, Gadi Eisenkot, va rencontrer Donald Trump aux Etats-Unis")
+        y = self.fiche(2, "Trump et le Premier ministre israélien Eisenkot se rencontrent pour la première fois")
+        self.assertEqual(a.doublons_evidents([x, y], journal=lambda *_: None), 1)
+        y["recent"] = "2026-12-19T08:00:00+00:00"
+        x.pop("doublon_de", None); y.pop("doublon_de", None)
+        self.assertEqual(a.doublons_evidents([x, y], journal=lambda *_: None), 0)     # à trois jours d'écart : la règle stricte
+
     def test_pas_le_meme_jour_ou_nom_trop_cite(self):
         x = self.fiche(1, "Jean-Noël Barrot condamne la progression de la colonisation en Cisjordanie", "2026-12-20")
         y = self.fiche(2, "Jean-Noël Barrot entre brièvement à Gaza, une première depuis le début de la guerre")
