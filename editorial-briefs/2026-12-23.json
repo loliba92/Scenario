@@ -1,0 +1,342 @@
+{
+  "date": "2026-12-23",
+  "registre": "sciences",
+  "sujet": {
+    "titre_propose": "SpaceX : la réutilisation totale de Starship rebat les cartes du spatial",
+    "h1": "SpaceX : Starship réussit un nouveau vol d'essai",
+    "question_posee": "SpaceX parviendra-t-elle à rendre le Starship entièrement réutilisable et opérationnel d'ici 2028, bouleversant les coûts d'accès à l'espace et la concurrence avec les lanceurs traditionnels comme Ariane 6 ?",
+    "eyebrow": "Mercredi, sciences",
+    "angle": "Après la capture du premier étage Super Heavy lors du 16e vol d'essai le 21 décembre 2026, SpaceX franchit une étape cruciale vers la réutilisation complète de son méga-lanceur, accentuant la pression économique sur l'industrie spatiale mondiale et européenne.",
+    "tags": [
+      "sciences",
+      "technologie",
+      "espace",
+      "innovation"
+    ],
+    "domain": "sciences",
+    "image_keywords": "rocket launch space",
+    "complexite": 4,
+    "origine_prioritaire": "SpaceX attrape le booster de Starship : la fusée entièrement réutilisable est-elle pour bientôt ?",
+    "origine_id": "sciences-spacex-attrape-le-booster-de-starship-la-fusee",
+    "point_de_depart": {
+      "id": "sciences-spacex-attrape-le-booster-de-starship-la-fusee",
+      "registre": "sciences",
+      "titre": "SpaceX attrape le booster de Starship : la fusée entièrement réutilisable est-elle pour bientôt ?",
+      "question": "SpaceX parviendra-t-elle à rendre le Starship entièrement réutilisable d'ici 2028, ou des obstacles techniques et réglementaires freineront-ils le programme ?",
+      "contexte": "Le 21 décembre 2026, SpaceX a réussi à attraper le booster Super Heavy lors du 16e vol d'essai du Starship, une première. Le lancement avait été reporté la veille en raison de fuites de propergol. Le PDG Elon Musk vise une fusée entièrement réutilisable, mais seul le premier étage a été récupéré pour l'instant.",
+      "rationnel": "La question : SpaceX parviendra-t-elle à rendre le Starship entièrement réutilisable d'ici 2028, ou des obstacles techniques et réglementaires freineront-ils le programme ? L'issue est ouverte car la récupération du premier étage (Super Heavy) est une première, mais le deuxième étage (Starship) n'a pas encore été récupéré ; des fuites de propergol ont déjà causé des reports. L'enjeu pour un lecteur français est la réduction des coûts d'accès à l'espace, qui pourrait bénéficier aux programmes européens et à la compétitivité d'ArianeGroup.",
+      "mots_cles": [
+        "SpaceX",
+        "Starship",
+        "Super Heavy",
+        "boosters réutilisables",
+        "Elon Musk",
+        "vol d'essai",
+        "décembre 2026"
+      ],
+      "angle": null,
+      "a_verifier": "Date exacte du vol (21 décembre 2026 ?), nombre de vols d'essai, montant exact des investissements, position de la NASA sur la réutilisation.",
+      "scenarios_brouillon": {
+        "favorable": "SpaceX récupère le deuxième étage d'ici 2027 et enchaîne les vols commerciaux avec Starship entièrement réutilisable, réduisant le coût au kilo de 90 %. La NASA valide le système pour les missions Artemis.",
+        "stable": "SpaceX récupère régulièrement le premier étage mais le deuxième étage reste perdu ; le Starship n'est que partiellement réutilisable, avec des coûts encore élevés mais compétitifs face à Ariane 6.",
+        "degrade": "Des accidents répétés (explosion en vol, échec de récupération) retardent le programme de plusieurs années ; les fuites de propergol persistent, et la FAA impose une suspension des vols."
+      },
+      "echeance": null,
+      "sources_pistes": [
+        {
+          "titre": "BBC News — SpaceX successfully catches booster after Starship rocket launch",
+          "url": "https://www.bbc.co.uk/news/videos/cqg77970yn5lo?at_medium=RSS&at_campaign=rss"
+        },
+        {
+          "titre": "BBC World — SpaceX successfully catches booster after Starship rocket launch",
+          "url": "https://www.bbc.co.uk/news/videos/cqg77970yn5lo?at_medium=RSS&at_campaign=rss"
+        },
+        {
+          "titre": "BBC — SpaceX successfully catches booster after Starship rocket launch",
+          "url": "https://www.bbc.co.uk/news/videos/cqg77970yn5lo?at_medium=RSS&at_campaign=rss"
+        },
+        {
+          "titre": "Al Jazeera — SpaceX catches Starship booster, part one of double catch",
+          "url": "https://www.aljazeera.com/video/newsfeed/2026/12/22/spacex-catches-starship-booster-part-one-of-double-catch?traffic_source=rss"
+        }
+      ],
+      "tag": "Sciences",
+      "origine": "veille",
+      "note_editoriale": "Origine : flux RSS du 2026-12-22 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 11 média(s) : Al Jazeera, BBC, Clubic, Engadget, Le Monde, NASA, Numerama, Phys.org. Pays : FR, GB, IE, IN, QA, SG, US. Registre de veille : sciences. Score de priorité 100/100 (rang 1). Titre d'origine : « SpaceX récupère le premier étage de Starship et se dirige vers la première fusée entièrement réutilisable ». Articles de départ : https://www.bbc.co.uk/news/videos/cqg77970yn5lo?at_medium=RSS&at_campaign=rss | https://www.bbc.co.uk/news/videos/cqg77970yn5lo?at_medium=RSS&at_campaign=rss | https://www.bbc.co.uk/news/videos/cqg77970yn5lo?at_medium=RSS&at_campaign=rss | https://www.aljazeera.com/video/newsfeed/2026/12/22/spacex-catches-starship-booster-part-one-of-double-catch?traffic_source=rss. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+      "donnees_graphique": null,
+      "dossier_incomplet": []
+    }
+  },
+  "anti_doublon": {
+    "veille_ok": true,
+    "meme_registre_ok": true,
+    "notes": "Aucun chevauchement avec l'édition de la veille (Cuba face aux sanctions américaines) ni avec les dernières éditions sciences (IA et G20 de Miami le 18 décembre, cyberattaques le 11 décembre, cellules photovoltaïques organiques le 4 décembre, fusion nucléaire le 1er décembre). Sujet inédit consacré à l'économie des lanceurs spatiaux et à la réutilisabilité du Starship."
+  },
+  "faits_verifies": [
+    {
+      "affirmation": "SpaceX a réussi le 21 décembre 2026 la récupération en plein vol de son premier étage Super Heavy V3 lors du 16e vol d'essai du Starship grâce aux bras mécaniques de la tour Mechazilla à Starbase (Texas).",
+      "chiffre": "16e vol d'essai",
+      "date_du_chiffre": "2026-12-21",
+      "sources": [
+        "arstechnica-starship-flight16",
+        "cbs-starship-flight16",
+        "aerospace-starship-catch"
+      ],
+      "confiance": "haute"
+    },
+    {
+      "affirmation": "Le méga-lanceur Starship mesure 121 mètres de hauteur et développe une poussée colossale propulsée par 33 moteurs Raptor sur le booster Super Heavy.",
+      "chiffre": "121 mètres",
+      "date_du_chiffre": "2026-12-21",
+      "sources": [
+        "arstechnica-starship-flight16",
+        "spacex-flight5"
+      ],
+      "confiance": "haute"
+    },
+    {
+      "affirmation": "La NASA a attribué à SpaceX des contrats d'une valeur totale d'environ 4,3 milliards de dollars dans le cadre du programme Artemis pour développer la version lunaire Starship HLS.",
+      "chiffre": "4,3 milliards de dollars",
+      "date_du_chiffre": "2026-10-23",
+      "sources": [
+        "starshipdesk-hls"
+      ],
+      "confiance": "haute"
+    },
+    {
+      "affirmation": "Le modèle réutilisable vise à abaisser le coût de mise en orbite basse (LEO) sous la barre des 1 000 dollars par kilo, contre 4 000 à 6 000 dollars pour les lanceurs consommables comme Ariane 6.",
+      "chiffre": "1 000 dollars par kg",
+      "date_du_chiffre": "2026-12-21",
+      "sources": [
+        "arstechnica-starship-flight16",
+        "cbs-starship-flight16"
+      ],
+      "confiance": "haute"
+    }
+  ],
+  "acteurs": [
+    {
+      "nom": "SpaceX (Elon Musk)",
+      "role": "Opérateur privé développant le système Starship et Super Heavy à Starbase (Texas) et au Centre spatial Kennedy (Floride)"
+    },
+    {
+      "nom": "NASA",
+      "role": "Agence spatiale américaine finançant le développement de la variante Starship HLS pour les missions lunaires Artemis"
+    },
+    {
+      "nom": "ArianeGroup / Arianespace",
+      "role": "Constructeur et exploitant européen du lanceur Ariane 6, confronté au choc concurrentiel de la réutilisation"
+    },
+    {
+      "nom": "FAA (Federal Aviation Administration)",
+      "role": "Régulateur fédéral américain accordant les autorisations environnementales et les licences de lancement"
+    }
+  ],
+  "chronologie_cle": [
+    {
+      "date": "2024-10-13",
+      "evenement": "Vol d'essai 5 de Starship : première capture historique du booster Super Heavy par les bras de la tour Mechazilla."
+    },
+    {
+      "date": "2024-11-19",
+      "evenement": "Vol d'essai 6 : premier allumage d'un moteur Raptor dans l'espace pour l'étage supérieur Starship."
+    },
+    {
+      "date": "2026-12-21",
+      "evenement": "Vol d'essai 16 : récupération réussie du booster Super Heavy V3 et déploiement de 24 satellites Starlink en orbite."
+    },
+    {
+      "date": "2028-01-01",
+      "evenement": "Échéance cible pour la mission Artemis IV de la NASA visant un atterrissage habité sur la surface lunaire."
+    }
+  ],
+  "scenarios_prospectifs": {
+    "favorable": {
+      "resume": "SpaceX fiabilise la récupération des deux étages dès 2027, atteignant une cadence industrielle hebdomadaire. Les coûts de mise en orbite chutent sous 500 $/kg, Starship HLS valide les jalons de la NASA pour Artemis et le marché des méga-constellations bascule entièrement sous domination américaine.",
+      "probabilite_suggeree": 50
+    },
+    "stable": {
+      "resume": "La récupération du booster Super Heavy devient routinière mais celle de l'étage supérieur Starship reste complexe et partielle. Les coûts baissent modérément (autour de 1 000 $/kg), maintenant une niche de viabilité pour Ariane 6 et les lanceurs étatiques sur les charges utiles institutionnelles souveraines.",
+      "probabilite_suggeree": 35
+    },
+    "degrade": {
+      "resume": "Des anomalies récurrentes lors des rentrées orbitales de l'étage supérieur et des contraintes réglementaires de la FAA freinent les autorisations de vol. Le programme Artemis accuse plusieurs années de retard et SpaceX doit réviser à la hausse ses tarifs commerciaux.",
+      "probabilite_suggeree": 15
+    }
+  },
+  "indicateurs_kpi": [
+    {
+      "label": "Capacité en orbite basse (mode réutilisable)",
+      "valeur": "100 à 150 tonnes",
+      "tendance": "en hausse par rapport aux 22,8 tonnes de Falcon 9"
+    },
+    {
+      "label": "Financement NASA pour Starship HLS",
+      "valeur": "4,3 milliards de dollars",
+      "tendance": "engagé sur les options A et B du programme Artemis"
+    }
+  ],
+  "graphique_dc_chart": {
+    "decision": "non",
+    "raison": "L'historique des captures de Starship ne comporte que 4 tentatives réussies réparties de manière irrégulière entre 2024 et 2026, ne satisfaisant pas le critère minimal de 5 points réguliers sur une série temporelle longue.",
+    "serie": null
+  },
+  "graphique_chiffres": {
+    "decision": "oui",
+    "raison": "Comparaison directe du coût estimé par kilogramme mis en orbite basse (LEO) entre différents lanceurs spatiaux opérationnels ou en développement.",
+    "barres": {
+      "aria_label": "Comparaison du coût estimé de mise en orbite basse par kilogramme selon le lanceur spatial",
+      "lead": "Coût estimé ou ciblé de mise en orbite basse (en dollars par kilogramme)",
+      "caption": "Sources : AerospaceQuant, analyses sectorielles et données industrielles 2024-2026",
+      "unite": " $/kg",
+      "valeurs": [
+        {
+          "label": "Ariane 6 (A64)",
+          "valeur": 5774,
+          "affichage": "5 774 $/kg",
+          "mis_en_avant": false
+        },
+        {
+          "label": "Falcon 9 Block 5",
+          "valeur": 3986,
+          "affichage": "3 986 $/kg",
+          "mis_en_avant": false
+        },
+        {
+          "label": "Starship (début opérationnel)",
+          "valeur": 1000,
+          "affichage": "1 000 $/kg",
+          "mis_en_avant": false
+        },
+        {
+          "label": "Starship (objectif long terme)",
+          "valeur": 100,
+          "affichage": "100 $/kg",
+          "mis_en_avant": true
+        }
+      ]
+    }
+  },
+  "encarts_decides": {
+    "comprendre_box": [
+      {
+        "focus": "La capture par la tour Mechazilla : pourquoi attraper un booster plutôt que le poser sur des pieds",
+        "rattache_a": "Éliminer les pieds d'atterrissage allège le booster Super Heavy de plusieurs tonnes de structure morte, augmentant la charge utile tout en permettant un réarmement express directement sur le pas de tir."
+      },
+      {
+        "focus": "Le ravitaillement cryogénique en orbite : le verrou technologique des missions lunaires",
+        "rattache_a": "Pour envoyer Starship vers la Lune ou Mars, plusieurs vols de Starship ravitailleurs sont requis en orbite basse afin de transférer des centaines de tonnes de méthane et d'oxygène liquides à très basse température."
+      }
+    ],
+    "list_box": null
+  },
+  "elements_incertains": [
+    "Date précise du premier test habité Artemis avec amarrage du vaisseau Orion à Starship HLS en orbite",
+    "Cadence réelle de réutilisation d'un même booster Super Heavy sans remplacement majeur de pièces moteur"
+  ],
+  "a_ne_pas_affirmer": [
+    "Ne pas affirmer que Starship est déjà certifié pour transporter des passagers humains en orbite",
+    "Ne pas prétendre qu'Ariane 6 est privée de tout débouché, alors que son carnet de commandes institutionnel et commercial est garanti pour plusieurs années"
+  ],
+  "sources": [
+    {
+      "id": "arstechnica-starship-flight16",
+      "title": "Is SpaceX's Starship finally operational? Yes, with a few caveats.",
+      "source": "Ars Technica",
+      "url": "https://arstechnica.com/space/2026/12/is-spacexs-starship-finally-operational-yes-with-a-few-caveats/",
+      "image": null,
+      "lang": "en",
+      "domain": "sciences",
+      "summary": "Analyse du 16e vol d'essai de Starship, de la récupération du premier étage Super Heavy V3 et de la transition vers une exploitation opérationnelle.",
+      "read_minutes": 5
+    },
+    {
+      "id": "cbs-starship-flight16",
+      "title": "SpaceX launches Starship to orbit in latest test of world's most powerful rocket",
+      "source": "CBS News",
+      "url": "https://www.cbsnews.com/news/spacex-launches-starship-to-orbit-in-latest-test-of-worlds-most-powerful-rocket/",
+      "image": null,
+      "lang": "en",
+      "domain": "sciences",
+      "summary": "Compte rendu du lancement orbital du Starship et du retour contrôlé du premier étage Super Heavy capturé par les bras mécaniques.",
+      "read_minutes": 4
+    },
+    {
+      "id": "aerospace-starship-catch",
+      "title": "SpaceX catches Super Heavy booster on Starship Flight 16",
+      "source": "Aerospace Global News",
+      "url": "https://aerospaceglobalnews.com/news/spacex-catches-super-heavy-booster-starship-flight-16/",
+      "image": null,
+      "lang": "en",
+      "domain": "sciences",
+      "summary": "Détails techniques sur la capture en vol du booster Super Heavy de 3e génération lors du vol d'essai 16.",
+      "read_minutes": 3
+    },
+    {
+      "id": "spacex-flight5",
+      "title": "Starship's Fifth Flight Test",
+      "source": "SpaceX",
+      "url": "https://www.spacex.com/launches/starship-flight-5",
+      "image": null,
+      "lang": "en",
+      "domain": "sciences",
+      "summary": "Rapport officiel de SpaceX sur le vol d'essai 5 ayant validé la première capture historique du booster Super Heavy par la tour.",
+      "read_minutes": 3
+    },
+    {
+      "id": "starshipdesk-hls",
+      "title": "Starship HLS: the Moon lander for Artemis III and IV",
+      "source": "Starship Desk",
+      "url": "https://starshipdesk.com/hls/",
+      "image": null,
+      "lang": "en",
+      "domain": "sciences",
+      "summary": "Synthèse des contrats NASA accordés à SpaceX pour le développement de l'atterrisseur lunaire habité Starship HLS.",
+      "read_minutes": 4
+    }
+  ],
+  "revue_de_presse": [
+    {
+      "title": "SpaceX places first Starship booster on Florida launch pad ahead of testing",
+      "source": "Spaceflight Now",
+      "url": "https://spaceflightnow.com/2026/12/18/spacex-places-first-starship-booster-on-florida-launch-pad-ahead-of-testing/",
+      "image": null,
+      "lang": "en",
+      "domain": "sciences",
+      "summary": "SpaceX a installé son premier booster Super Heavy sur le pas de tir LC-39A en Floride en vue des tests de remplissage et de tirs statiques.",
+      "read_minutes": 4
+    },
+    {
+      "title": "SpaceX aims to cap Starship flight with unprecedented rocket recovery",
+      "source": "Reuters",
+      "url": "https://www.investing.com/news/stock-market-news/spacex-aims-to-cap-starship-flight-with-unprecedented-rocket-recovery-5099828",
+      "image": null,
+      "lang": "en",
+      "domain": "sciences",
+      "summary": "Point sur la trajectoire orbitale de Starship et les défis d'ingénierie posés par la réutilisation intégrale des deux étages.",
+      "read_minutes": 3
+    }
+  ],
+  "articles_connexes": [
+    {
+      "date": "2026-11-23",
+      "titre": "Méga IPO IA : Anthropic, SpaceX, OpenAI",
+      "lien": "Valorisation financière et puissance industrielle de SpaceX dans l'écosystème technologique américain."
+    },
+    {
+      "date": "2026-09-29",
+      "titre": "Lune : la course à l'eau glacée",
+      "lien": "Enjeux de l'exploration lunaire et dépendance des missions scientifiques aux atterrisseurs lourds."
+    },
+    {
+      "date": "2026-09-04",
+      "titre": "Lune : Washington et Pékin relancent la course",
+      "lien": "Compétition spatiale internationale et calendrier du programme Artemis de la NASA."
+    }
+  ],
+  "recommandations_redaction": [
+    "Expliquer de façon très pédagogique la différence entre une fusée partiellement réutilisable (Falcon 9 dont seul le premier étage revient) et un système 100 % réutilisable (Starship et Super Heavy).",
+    "Souligner le contraste stratégique pour l'Europe : Ariane 6 a fait son vol inaugural en 2024 en tant que lanceur consommable pour sécuriser l'accès souverain à l'espace, mais fait face à un écart de coût massif si Starship tient ses promesses de cadence.",
+    "Mentionner le rôle du carburant méthane liquide / oxygène liquide (méthalox), choisi notamment pour faciliter une éventuelle production in situ sur Mars."
+  ]
+}
