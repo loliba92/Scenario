@@ -51,6 +51,7 @@ def questions_lexique(page: str) -> list[dict]:
 
 MOTS_MIN = 3              # un mot du lexique entre au quiz s'il revient dans au moins 3 éditions ou actualités
 MOTS_EXCLUS = {"aura", "land", "majors", "franchise", "convention", "vox", "assurance"}      # sens trop ambigus hors contexte
+ACTU_MIN = 5             # en dessous, pas de nouvelle partie : on ne repose pas les mêmes questions
 LEXIQUE_MAX = 2           # au plus deux questions de vocabulaire par partie : l'essentiel, ce sont les questions d'actualité
 
 
@@ -60,7 +61,7 @@ def questions_actu() -> list[dict]:
         qs = json.loads((RACINE / "data" / "quiz.json").read_text(encoding="utf-8")).get("questions") or []
     except (OSError, ValueError):
         return []
-    return [{"q": q["q"], "c": q["c"], "b": q["b"], "x": q.get("x", ""), "l": q.get("lien", "")}
+    return [{"q": q["q"], "c": q["c"], "b": q["b"], "x": q.get("x", ""), "l": q.get("lien", ""), "j": q.get("jour", "")}
             for q in qs if isinstance(q.get("c"), list) and len(q["c"]) == 4 and q.get("b") in (0, 1, 2, 3)]
 
 
@@ -102,7 +103,7 @@ def banque(aujourdhui: dt.date | None = None) -> dict:
 
 JS = """<script>
 (function () {
-  var B = JSON.parse(document.getElementById('quiz-banque').textContent), N = %d, LEX = %d;
+  var B = JSON.parse(document.getElementById('quiz-banque').textContent), N = %d, LEX = %d, MIN_A = %d;
   var MOIS = ['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
   var zone = document.getElementById('quiz'), questions = [], k = 0, score = 0;
   function melange(t) { t = t.slice(); for (var i = t.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), x = t[i]; t[i] = t[j]; t[j] = x; } return t; }
@@ -121,9 +122,18 @@ JS = """<script>
              choix: melange(item.c.map(function (c) { return { l: c, ok: c === ok }; })),
              apres: esc(item.x) + (item.l ? ' <a href="' + esc(item.l) + '">En savoir plus →</a>' : '') };
   }
-  function tirer() {                    // surtout de l'actualité ; le vocabulaire complète (deux questions, ou plus s'il manque des questions d'actu)
-    var nLex = Math.min(B.lex.length, Math.max(LEX, N - B.actu.length)), nA = Math.min(B.actu.length, N - nLex);
-    return melange(melange(B.actu).slice(0, nA).map(actu).concat(melange(B.lex).slice(0, nLex).map(lexique)));
+  // Aucune question ne revient pendant la visite : chaque partie prend dans ce qui reste, les questions du jour d'abord.
+  var resteA = [], resteL = melange(B.lex.slice());
+  (function () {
+    var jours = {};
+    B.actu.forEach(function (q) { (jours[q.j] = jours[q.j] || []).push(q); });
+    resteA = [];
+    Object.keys(jours).sort().reverse().forEach(function (j) { resteA = resteA.concat(melange(jours[j])); });
+  })();
+  function encore() { return resteA.length >= MIN_A; }
+  function tirer() {
+    var nA = Math.min(resteA.length, N - LEX), nL = Math.min(resteL.length, N - nA);
+    return melange(resteA.splice(0, nA).map(actu).concat(resteL.splice(0, nL).map(lexique)));
   }
   function haut() { if (zone.getBoundingClientRect().top < 0) zone.scrollIntoView({ block: 'start' }); }
   function afficher() {
@@ -156,10 +166,11 @@ JS = """<script>
     var r = score / questions.length;
     var mot = r === 1 ? 'Sans faute.' : r >= .7 ? 'Très bien.' : r >= .4 ? 'Pas mal.' : 'Il reste de quoi apprendre.';
     zone.innerHTML = '<div class="qz-fin"><p class="qz-genre">Votre score</p><p class="qz-score"><b>' + score + '</b>/' + questions.length + '</p>'
-      + '<p class="qz-mot">' + mot + '</p><button type="button" class="qz-go" id="qz-rejouer">Rejouer avec d’autres questions</button>'
+      + '<p class="qz-mot">' + mot + '</p>' + (encore() ? '<button type="button" class="qz-go" id="qz-rejouer">Rejouer avec d’autres questions</button>'
+        : '<p class="qz-plus" id="qz-rejouer" tabindex="-1">Vous avez vu toutes les questions du moment. De nouvelles arrivent chaque matin.</p>')
       + partage(score + '/' + questions.length)
       + '<p class="qz-plus"><a href="glossaire.html">Le lexique</a> · <a href="archives.html">Les éditions</a></p></div>';
-    var b = document.getElementById('qz-rejouer'); b.focus({ preventScroll: true }); haut(); b.addEventListener('click', partie);
+    var b = document.getElementById('qz-rejouer'); b.focus({ preventScroll: true }); haut(); if (b.tagName === 'BUTTON') b.addEventListener('click', partie);
     var pb = document.getElementById('qz-partager');
     pb.addEventListener('click', function () {
       var t = pb.getAttribute('data-texte'), u = 'https://lesscenarios.fr/quiz.html';
@@ -179,7 +190,7 @@ JS = """<script>
   function partie() { questions = tirer(); k = 0; score = 0; afficher(); }
   document.getElementById('qz-start').addEventListener('click', partie);
 })();
-</script>""" % (PAR_PARTIE, LEXIQUE_MAX)
+</script>""" % (PAR_PARTIE, LEXIQUE_MAX, ACTU_MIN)
 
 CSS = """
   .qz-z{ max-width:720px; scroll-margin-top:90px; }

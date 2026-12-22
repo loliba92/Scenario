@@ -1137,11 +1137,33 @@ def _url_principale(it: dict) -> str | None:
     return _url_propre(l.get("url")) if isinstance(l, dict) and l.get("url") else None
 
 
+_DETERMINANTS = {"le", "la", "les", "l", "un", "une", "des", "du", "de", "d", "au", "aux", "en", "et", "the", "a"}
+
+
+def _noms_propres(it: dict) -> set[str]:
+    """Paires de mots à majuscule qui se suivent dans le titre (« Catherine Pollard », « Saddam Haftar »)."""
+    mots = re.findall(r"[A-ZÀ-Ý][\w’'-]+", it.get("titre_fr") or it.get("titre") or "")
+    t = it.get("titre_fr") or it.get("titre") or ""
+    paires = set()
+    for a, b in zip(mots, mots[1:]):
+        if a.lower() in _DETERMINANTS or b.lower() in _DETERMINANTS or not re.search(re.escape(a) + r"\s+" + re.escape(b), t):
+            continue
+        paires.add(norm(a + " " + b))
+    return paires
+
+
 def doublons_evidents(cible: list[dict], journal=print) -> int:
     """Filet sans modèle (gratuit) : deux fiches qui citent le même article source, ou dont les titres partagent au moins 5 mots porteurs
     et 80 % des mots du plus court, sont la même nouvelle (21 décembre 2026 : « Trump menace de retirer les troupes américaines de Corée du Sud » montré le 19
     puis de nouveau le 21 avec l'étiquette « Nouveau »). La fiche la plus reprise est gardée et absorbe l'autre."""
     fusionnees = 0
+    # Un nom propre complet que seules deux fiches citent, avec trois mots porteurs en commun : la même nouvelle
+    # (22 décembre 2026 : « Catherine Pollard pressentie pour diriger l'ONU » et « le Conseil de sécurité recommande Catherine Pollard »).
+    # Le même jour seulement, et un nom très cité (Emmanuel Macron, Donald Trump) ne compte pas : il relie trop de sujets différents.
+    frequence: dict[str, int] = {}
+    for it in cible:
+        for n in _noms_propres(it):
+            frequence[n] = frequence.get(n, 0) + 1
     for i, x in enumerate(cible):
         for y in cible[i + 1:]:
             if x.get("doublon_de") or y.get("doublon_de"):
@@ -1152,7 +1174,9 @@ def doublons_evidents(cible: list[dict], journal=print) -> int:
             # secondaire partagé ne suffit pas (la veille rattache parfois un même article à deux sujets voisins).
             ux, uy = _urls(x), _urls(y)
             meme_article = len(ux & uy) >= 2 or (_url_principale(x) is not None and _url_principale(x) == _url_principale(y))
-            if meme_article or (len(commun) >= 5 and len(commun) >= 0.8 * min(len(mx), len(my))):
+            meme_jour = bool(x.get("recent")) and (x.get("recent") or "")[:10] == (y.get("recent") or "")[:10]
+            meme_nom = meme_jour and len(commun) >= 3 and any(frequence.get(n) == 2 for n in _noms_propres(x) & _noms_propres(y))
+            if meme_article or meme_nom or (len(commun) >= 5 and len(commun) >= 0.8 * min(len(mx), len(my))):
                 gardee, autre = sorted((x, y), key=lambda it: (len(it.get("medias") or []), it.get("recent") or ""), reverse=True)
                 absorber(gardee, autre)
                 fusionnees += 1
