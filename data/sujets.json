@@ -1,7 +1,7 @@
 {
   "version": 2,
   "meta": {
-    "md_sha256": "343d17a653c238319361149d9f44b51a964beb219e1a748d4177ea20f67a2eb9"
+    "md_sha256": "6eecce656e7c75f7a389cbc527340b31c5581cf3a8ded4748b3bf8a60dd54538"
   },
   "preambule": "# Sujets prioritaires — Scénario\n\nCe fichier pilote le choix des sujets. **Avant l'auto-sélection**, la routine lit ce fichier :\nelle prend le **premier sujet non coché** de la section qui correspond au **registre du jour**,\nle traite (en gardant le format et les restrictions habituelles), puis **coche la case**.\nSi la section du jour est vide ou tout est coché → elle repasse en **auto-sélection normale**.\n\n**Comment l'utiliser :**\n- L'ordre = l'ordre de priorité (le sujet le plus haut est traité en premier).\n- `- [ ]` = à traiter · `- [x]` = déjà publié (la routine coche toute seule).\n- Ajoute / réordonne / supprime des lignes quand tu veux.\n- Une ligne dans « 🔥 Priorité absolue » passe **avant tout**, quel que soit le jour.\n\n> **Règle d'or — ne jamais l'oublier.** Chaque sujet est une **problématique à issue ouverte**, avec **3 scénarios derrière** (favorable / stable / dégradé). L'accroche peut être courte et percutante pour attraper le lecteur, mais la question posée doit **toujours pouvoir se trancher en trois scénarios chiffrés** — sinon, ce n'est pas un sujet pour Scénario.\n\n**Chaque sujet est un DOSSIER** (depuis le 1er octobre 2026) : sous sa ligne, des commentaires étiquetés donnent son\n`id`, son `contexte` (ce qui se passe, à vérifier), son `rationnel` (pourquoi ce sujet, pourquoi l'issue est ouverte),\nses `mots-clés` (de quoi chercher les articles), ses scénarios en brouillon, ses pistes de sources. Quand tu retiens un\nsujet : recopie son `id` exact dans `sujet.origine_id` du brief, lance tes recherches avec ses mots-clés, et vérifie ses\nfaits (jamais recopiés sans confirmation). `python scripts/edition/sujets.py prochain` affiche le dossier du sujet du jour.\n\n---",
   "sections": [
@@ -730,6 +730,153 @@
         {
           "type": "commentaire",
           "texte": "Registre scindé le 12 août (retour utilisateur) : la géopolitique dure (conflits, diplomatie, États) et l'économie mondiale (marchés, monnaies, dette, matières premières) partageaient jusque-là le même slot du lundi, ce qui tassait deux blocs très différents dans une seule file. L'économie mondiale a sa propre section dimanche (voir plus bas) — la case libérée vient de la fusion des deux jours culture (française + internationale) en un seul, samedi. **Règle de classement pour les sujets à cheval sur les deux** (ex. guerres commerciales, tarifs douaniers) : si l'enjeu central est un rapport de force entre États (qui menace qui, qui négocie quoi) → géopolitique/lundi ; si l'enjeu central est un indicateur chiffré ou un marché (prix, taux, dette, cours) → économie/dimanche. Cas tranchés le 12 août à titre d'exemple : \"Guerre commerciale USA-Chine\" reste ici (framing État contre État, guerre froide) ; \"Droits de douane de Trump\" part en économie (contenu réel = batailles judiciaires et chiffres de recettes tarifaires, pas un rapport de force diplomatique). Les vieilles éditions déjà publiées gardent leur tag d'origine (`geopolitique`), jamais retaggées rétroactivement — voir docs/tags.md."
+        },
+        {
+          "type": "sujet",
+          "id": "geopolitique-saddam-haftar-succede-a-son-pere-a-la-tete-de-l",
+          "titre": "Saddam Haftar succède à son père à la tête de l'armée libyenne : vers une guerre civile ?",
+          "question": "La succession de Khalifa Haftar par son fils Saddam à la tête de l'Armée nationale libyenne va-t-elle unifier ou fragmenter davantage l'est de la Libye d'ici 2027 ?",
+          "tag": "Géopolitique",
+          "statut": "a_traiter",
+          "validation": "valide",
+          "contexte": "Le 22 décembre 2026, Saddam Haftar a été désigné commandant de l'Armée nationale libyenne (ANL) en remplacement de son père, le maréchal Khalifa Haftar, qui règne sur l'est et le sud de la Libye depuis une dizaine d'années. Cette succession fait suite à plusieurs années d'ascension de Saddam au sein du pouvoir. La région est divisée entre l'ANL, le Gouvernement d'union nationale (GNU) à Tripoli, et diverses milices.",
+          "rationnel": "La question : La succession de Khalifa Haftar par son fils Saddam à la tête de l'Armée nationale libyenne va-t-elle unifier ou fragmenter davantage l'est de la Libye d'ici 2027 ? L'issue est ouverte car Saddam Haftar, désigné le 22 décembre 2026, doit consolider son autorité face aux autres factions militaires et tribales de l'est libyen, tandis que son père conserve une influence informelle. L'enjeu pour un lecteur français est la stabilité de la Libye, pays clé pour les flux migratoires vers l'Europe et pour les approvisionnements pétroliers.",
+          "angle": null,
+          "a_verifier": "Réactions des autres commandants de l'ANL ; position du GNU et des milices de Tripoli ; déclarations de Khalifa Haftar ; impact sur la production pétrolière libyenne.",
+          "mots_cles": [
+            "Saddam Haftar",
+            "Khalifa Haftar",
+            "Libye",
+            "Armée nationale libyenne",
+            "succession",
+            "guerre civile",
+            "pétrole"
+          ],
+          "scenarios": {
+            "favorable": "Saddam Haftar parvient à maintenir l'unité de l'ANL et à négocier une trêve avec le GNU, permettant une stabilisation relative de l'est libyen et une reprise des exportations pétrolières.",
+            "stable": "La succession se déroule sans heurts majeurs, mais les tensions internes persistent, avec des affrontements localisés. L'ANL reste sous le contrôle informel de Khalifa Haftar, et le statu quo se prolonge.",
+            "degrade": "Des factions de l'ANL refusent l'autorité de Saddam Haftar, provoquant des combats internes dans l'est libyen. Le chaos s'étend, les exportations pétrolières chutent, et les flux migratoires vers l'Europe augmentent."
+          },
+          "echeance": null,
+          "sources": [
+            {
+              "titre": "Le Monde — En Libye, Saddam Haftar va succéder à son père, le maréchal Khalifa Haftar, à la tête de l’armée",
+              "url": "https://www.lemonde.fr/international/article/2026/12/21/en-libye-saddam-haftar-va-succeder-a-son-pere-a-la-tete-de-l-armee_6824106_3210.html"
+            },
+            {
+              "titre": "France 24 — Le fils du maréchal Haftar prend la tête de l'armée libyenne",
+              "url": "https://www.france24.com/fr/%C3%A9missions/journal-de-l-afrique/20261221-le-fils-du-mar%C3%A9chal-haftar-prend-la-t%C3%AAte-de-l-arm%C3%A9e-libyenne"
+            },
+            {
+              "titre": "RFI — En Libye, Saddam Haftar va succéder à son père à la tête de l'armée",
+              "url": "https://www.rfi.fr/fr/afrique/20261221-en-libye-saddam-haftar-va-succ%C3%A9der-%C3%A0-son-p%C3%A8re-%C3%A0-la-t%C3%AAte-de-l-arm%C3%A9e"
+            },
+            {
+              "titre": "Al Jazeera — Who is Saddam Haftar, eastern Libya’s new military commander?",
+              "url": "https://www.aljazeera.com/news/2026/12/21/who-is-saddam-haftar-the-new-military-commander-of-east-libya?traffic_source=rss"
+            }
+          ],
+          "origine": "veille",
+          "note": "Origine : flux RSS du 2026-12-22 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 4 média(s) : Al Jazeera, France 24, Le Monde, RFI. Pays : FR, QA. Registre de veille : geopolitique. Score de priorité 62/100 (rang 41). Titre d'origine : « En Libye, Saddam Haftar va succéder à son père à la tête de l'armée ». Articles de départ : https://www.lemonde.fr/international/article/2026/12/21/en-libye-saddam-haftar-va-succeder-a-son-pere-a-la-tete-de-l-armee_6824106_3210.html | https://www.france24.com/fr/%C3%A9missions/journal-de-l-afrique/20261221-le-fils-du-mar%C3%A9chal-haftar-prend-la-t%C3%AAte-de-l-arm%C3%A9e-libyenne | https://www.rfi.fr/fr/afrique/20261221-en-libye-saddam-haftar-va-succ%C3%A9der-%C3%A0-son-p%C3%A8re-%C3%A0-la-t%C3%AAte-de-l-arm%C3%A9e | https://www.aljazeera.com/news/2026/12/21/who-is-saddam-haftar-the-new-military-commander-of-east-libya?traffic_source=rss. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+          "donnees": null,
+          "ajoute_le": "2026-12-22",
+          "publie_le": null,
+          "edition": null,
+          "enrichi_le": null
+        },
+        {
+          "type": "sujet",
+          "id": "geopolitique-noyade-de-neuf-enfants-a-lampedusa-l-italie-va",
+          "titre": "Noyade de neuf enfants à Lampedusa : l'Italie va-t-elle durcir sa politique migratoire ?",
+          "question": "Le naufrage meurtrier du 18 décembre 2026 à Lampedusa va-t-il conduire l'Italie à renforcer la surveillance en mer, à assouplir les règles de sauvetage, ou à fermer davantage ses ports ?",
+          "tag": "Géopolitique",
+          "statut": "a_traiter",
+          "validation": "valide",
+          "contexte": "Dans la nuit du 17 au 18 décembre 2026, un canot pneumatique parti de Libye transportant plus de 50 migrants a heurté des rochers et chaviré au large de Lampedusa. Dix-neuf personnes sont mortes, dont neuf enfants. Le débat sur la politique migratoire italienne a été relancé, avec des appels à durcir la surveillance et à limiter les arrivées.",
+          "rationnel": "La question : le naufrage meurtrier du 18 décembre 2026 à Lampedusa va-t-il conduire l'Italie à renforcer la surveillance en mer, à assouplir les règles de sauvetage, ou à fermer davantage ses ports ? L'issue est ouverte car la pression politique sur le gouvernement italien est forte : les partis d'extrême droite réclament une fermeture accrue, tandis que les associations humanitaires et une partie de l'opinion exigent des moyens de sauvetage renforcés. Un scénario favorable verrait une augmentation des patrouilles et des couloirs humanitaires ; un scénario stable maintiendrait le statu quo avec des drames répétés ; un scénario dégradé verrait une criminalisation accrue des sauveteurs et un durcissement des lois. L'enjeu pour un lecteur français est l'évolution de la politique migratoire européenne et le précédent que constituerait une réponse répressive.",
+          "angle": null,
+          "a_verifier": "Nombre exact de morts et de rescapés ; position officielle du gouvernement italien ; réactions des partis politiques.",
+          "mots_cles": [
+            "Lampedusa",
+            "naufrage",
+            "migrants",
+            "Italie",
+            "politique migratoire",
+            "Libye",
+            "décembre 2026"
+          ],
+          "scenarios": {
+            "favorable": "Le gouvernement italien annonce un renforcement des moyens de sauvetage en mer et la création de couloirs humanitaires, réduisant le nombre de naufrages.",
+            "stable": "Les mesures restent inchangées : les patrouilles continuent au même niveau, et les naufrages meurtriers se reproduisent à un rythme similaire.",
+            "degrade": "L'Italie adopte une loi criminalisant davantage les sauveteurs et ferme ses ports aux navires humanitaires, augmentant le nombre de morts en mer."
+          },
+          "echeance": null,
+          "sources": [
+            {
+              "titre": "Eurotopics (revue de presse européenne) — Débat: Italie : drame de l'immigration à Lampedusa",
+              "url": "https://www.eurotopics.net/fr/369051/italie-drame-de-l-immigration-a-lampedusa?pk_campaign=rss-fr&pk_kwd=2026-12-21"
+            },
+            {
+              "titre": "La Libre (Belgique) — La noyade de neuf enfants à Lampedusa relance le débat sur la politique migratoire en Italie : “Une scène que ma mémoire oubliera difficilement”",
+              "url": "https://www.lalibre.be/international/2026/12/21/la-noyade-de-neuf-enfants-a-lampedusa-relance-le-debat-sur-la-politique-migratoire-en-italie-une-scene-que-ma-memoire-oubliera-difficilement-LMKK2UH65RHM5O25NZZGQKF33I/"
+            }
+          ],
+          "origine": "veille",
+          "note": "Origine : flux RSS du 2026-12-22 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 2 média(s) : Eurotopics, La Libre. Pays : BE, EU. Registre de veille : geopolitique. Score de priorité 68/100 (rang 25). Titre d'origine : « La noyade de neuf enfants à Lampedusa relance le débat sur la politique migratoire en Italie : “Une scène que ma mémoire oubliera difficilem ». Articles de départ : https://www.eurotopics.net/fr/369051/italie-drame-de-l-immigration-a-lampedusa?pk_campaign=rss-fr&pk_kwd=2026-12-21 | https://www.lalibre.be/international/2026/12/21/la-noyade-de-neuf-enfants-a-lampedusa-relance-le-debat-sur-la-politique-migratoire-en-italie-une-scene-que-ma-memoire-oubliera-difficilement-LMKK2UH65RHM5O25NZZGQKF33I/. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+          "donnees": null,
+          "ajoute_le": "2026-12-22",
+          "publie_le": null,
+          "edition": null,
+          "enrichi_le": null
+        },
+        {
+          "type": "sujet",
+          "id": "geopolitique-la-famine-menace-le-soudan-du-sud-d-ici-mars",
+          "titre": "La famine menace le Soudan du Sud d'ici mars 2027 : peut-on l'éviter ?",
+          "question": "La famine annoncée dans trois zones du Soudan du Sud pour mars 2027 peut-elle être évitée, limitée ou se généraliser ?",
+          "tag": "Géopolitique",
+          "statut": "a_traiter",
+          "validation": "valide",
+          "contexte": "Un panel soutenu par l'ONU a averti le 22 décembre 2026 que la famine pourrait frapper trois zones de l'État du Jonglei au Soudan du Sud d'ici mars 2027. Les pluies inférieures à la moyenne dues à El Niño ont causé des pertes de récoltes et la mort du bétail. Des millions de personnes sont déjà en situation d'insécurité alimentaire sévère.",
+          "rationnel": "La question : la famine annoncée dans trois zones du Soudan du Sud pour mars 2027 peut-elle être évitée, limitée ou se généraliser ? L'issue est ouverte car la prévision d'un panel soutenu par l'ONU dépend de l'acheminement de l'aide humanitaire, lui-même tributaire du financement des donateurs et de l'accès sur le terrain. Un scénario favorable verrait un afflux de fonds et une trêve locale permettant d'éviter la famine ; un scénario stable verrait une famine localisée contenue par une aide partielle ; un scénario dégradé verrait la famine s'étendre à d'autres régions et faire des centaines de milliers de victimes. L'enjeu pour un lecteur français est la crédibilité de l'action humanitaire internationale et la stabilité régionale de l'Afrique de l'Est.",
+          "angle": null,
+          "a_verifier": "Montant exact des fonds déjà promis et décaissés ; position des groupes armés locaux sur un cessez-le-feu ; nombre exact de personnes en insécurité alimentaire sévère.",
+          "mots_cles": [
+            "Soudan du Sud",
+            "famine",
+            "Jonglei",
+            "mars 2027",
+            "El Niño",
+            "aide humanitaire",
+            "ONU"
+          ],
+          "scenarios": {
+            "favorable": "Les donateurs débloquent rapidement les fonds nécessaires et un cessez-le-feu local permet aux convois humanitaires d'atteindre les zones menacées ; la famine est évitée et la situation alimentaire se stabilise d'ici mars 2027.",
+            "stable": "Une aide partielle arrive mais reste insuffisante ; la famine frappe les trois zones identifiées de manière localisée, avec un nombre de victimes limité, sans s'étendre au reste du pays.",
+            "degrade": "Les financements et l'accès restent bloqués par les combats ; la famine s'étend à d'autres régions du Soudan du Sud, provoquant une catastrophe humanitaire majeure avec des centaines de milliers de morts."
+          },
+          "echeance": null,
+          "sources": [
+            {
+              "titre": "Al Jazeera — Famine threatens South Sudan as millions face worsening hunger",
+              "url": "https://www.aljazeera.com/video/newsfeed/2026/12/21/famine-threatens-south-sudan-as-millions-face-worsening-hunger?traffic_source=rss"
+            },
+            {
+              "titre": "Nations unies (en) — Famine projected in three areas of South Sudan by March",
+              "url": "https://news.un.org/feed/view/en/story/2026/12/1169040"
+            },
+            {
+              "titre": "The Globe and Mail (Canada) — Famine projected in three regions of South Sudan as El Nino deepens drought",
+              "url": "https://www.theglobeandmail.com/world/article-famine-projected-south-sudan-el-nino-drought/"
+            }
+          ],
+          "origine": "veille",
+          "note": "Origine : flux RSS du 2026-12-22 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 3 média(s) : Al Jazeera, Nations unies, The Globe and Mail. Pays : CA, INT, QA. Registre de veille : geopolitique. Score de priorité 78/100 (rang 15). Titre d'origine : « Famine threatens South Sudan as millions face worsening hunger ». Articles de départ : https://www.aljazeera.com/video/newsfeed/2026/12/21/famine-threatens-south-sudan-as-millions-face-worsening-hunger?traffic_source=rss | https://news.un.org/feed/view/en/story/2026/12/1169040 | https://www.theglobeandmail.com/world/article-famine-projected-south-sudan-el-nino-drought/. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+          "donnees": null,
+          "ajoute_le": "2026-12-22",
+          "publie_le": null,
+          "edition": null,
+          "enrichi_le": null
         },
         {
           "type": "sujet",
@@ -11805,6 +11952,55 @@
         {
           "type": "commentaire",
           "texte": "Faire tourner les domaines : cinéma, musique, jeux vidéo, littérature, spectacle, séries, art… Registre fusionné le 12 août (retour utilisateur) : \"Culture française\" (samedi) et \"Culture internationale\" (dimanche) couvraient les mêmes domaines avec une frontière souvent artificielle (un sujet français a presque toujours une dimension internationale, et inversement) et étaient tous les deux clairsemés — fusionnés en un seul registre plus riche, sans distinction française/internationale à l'entrée. La case libérée par la fusion sert au nouveau registre \"Économie & finance mondiale — dimanche\" (voir plus bas)."
+        },
+        {
+          "type": "sujet",
+          "id": "culture-canal-menace-t-il-de-rompre-le-financement-du",
+          "titre": "Canal+ menace-t-il de rompre le financement du cinéma français après la hausse de la TVA ?",
+          "question": "Canal+ va-t-il renégocier à la baisse ses accords de financement du cinéma français d'ici à la réunion de janvier 2027, et le système de soutien peut-il s'effondrer ?",
+          "tag": "Culture",
+          "statut": "a_traiter",
+          "validation": "valide",
+          "contexte": "Le 21 décembre 2026, Canal+ (groupe Bolloré) a adressé une lettre aux organisations professionnelles du cinéma français, les convoquant à une réunion en janvier 2027. Le groupe menace de remettre en cause ses engagements d'investissement dans le cinéma, après la hausse de la TVA sur ses abonnements décidée dans le budget 2027. Canal+ est le premier financeur privé du cinéma français, avec environ 200 millions d'euros par an. Les accords actuels courent jusqu'en 2028.",
+          "rationnel": "La question : Canal+ va-t-il renégocier à la baisse ses accords de financement du cinéma français d'ici à la réunion de janvier 2027, et le système de soutien peut-il s'effondrer ? L'issue est ouverte car Canal+ a envoyé une lettre le 21 décembre 2026 annonçant une remise en cause des accords après la hausse de la TVA sur ses abonnements, mais les organisations professionnelles du cinéma peuvent accepter des ajustements ou refuser toute baisse, ce qui pourrait déclencher une rupture. L'enjeu pour un lecteur français est direct : le financement du cinéma français repose à 40 % sur les contributions de Canal+, et une rupture menacerait la production de films et l'emploi dans le secteur.",
+          "angle": null,
+          "a_verifier": "Montant exact des contributions annuelles de Canal+ au cinéma français ; date précise de la réunion de janvier 2027 ; réactions des organisations professionnelles (BLOC, ARP, etc.) ; hausse de TVA appliquée (quel taux ?).",
+          "mots_cles": [
+            "Canal+",
+            "financement cinéma",
+            "TVA",
+            "Bolloré",
+            "accords de financement",
+            "cinéma français",
+            "janvier 2027"
+          ],
+          "scenarios": {
+            "favorable": "Canal+ et les professionnels trouvent un accord à la réunion de janvier 2027, avec un maintien des engagements financiers à un niveau proche de l'actuel, peut-être via des contreparties fiscales. Le système de soutien au cinéma reste stable.",
+            "stable": "Les négociations aboutissent à une baisse modérée des contributions de Canal+ (10 à 15 %), compensée par des aides publiques ou des contributions d'autres diffuseurs. Le financement global du cinéma français diminue mais reste viable.",
+            "degrade": "Canal+ rompt les accords faute d'accord en janvier 2027, entraînant une chute brutale des investissements dans le cinéma français. Plusieurs productions sont annulées, et le CNC doit revoir ses mécanismes de soutien."
+          },
+          "echeance": null,
+          "sources": [
+            {
+              "titre": "Le Monde — Après la hausse de la TVA, Canal+ ouvre la voie à une remise en cause des accords de financement du cinéma",
+              "url": "https://www.lemonde.fr/economie/article/2026/12/21/apres-la-hausse-de-la-tva-canal-ouvre-la-voie-a-une-remise-en-cause-des-accords-de-financement-du-cinema_6824136_3234.html"
+            },
+            {
+              "titre": "RFI — France: Canal+ menace de résilier ses accords de financement avec le cinéma",
+              "url": "https://www.rfi.fr/fr/culture/20261221-france-canal-menace-de-r%C3%A9silier-ses-accords-de-financement-avec-le-cin%C3%A9ma"
+            },
+            {
+              "titre": "20 Minutes — Canal+ : Suite à la hausse de la TVA, le groupe veut résilier ses accords de financement du cinéma",
+              "url": "https://www.20minutes.fr/arts-stars/cinema/4271483-20261221-canal-suite-hausse-tva-groupe-veut-resilier-accords-financement-cinema?at_medium=display&at_campaign=149"
+            }
+          ],
+          "origine": "veille",
+          "note": "Origine : flux RSS du 2026-12-22 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 5 média(s) : 20 Minutes, LCP, Le Monde, RFI, Télérama. Pays : FR. Registre de veille : culture. Score de priorité 66/100 (rang 33). Titre d'origine : « Après la hausse de la TVA, Canal+ ouvre la voie à une remise en cause des accords de financement du cinéma ». Articles de départ : https://www.lemonde.fr/economie/article/2026/12/21/apres-la-hausse-de-la-tva-canal-ouvre-la-voie-a-une-remise-en-cause-des-accords-de-financement-du-cinema_6824136_3234.html | https://www.rfi.fr/fr/culture/20261221-france-canal-menace-de-r%C3%A9silier-ses-accords-de-financement-avec-le-cin%C3%A9ma | https://www.20minutes.fr/arts-stars/cinema/4271483-20261221-canal-suite-hausse-tva-groupe-veut-resilier-accords-financement-cinema?at_medium=display&at_campaign=149. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+          "donnees": null,
+          "ajoute_le": "2026-12-22",
+          "publie_le": null,
+          "edition": null,
+          "enrichi_le": null
         },
         {
           "type": "sujet",

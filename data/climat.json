@@ -242,39 +242,46 @@
    "variation": -4
   },
   "2026-12-16": {
-   "score": 37,
-   "etiquette": "Prudence",
-   "nb": 64,
-   "cote": "off",
+   "score": 53,
+   "etiquette": "Neutre",
+   "nb": 30,
+   "cote": "les deux",
    "facteurs": [
+    {
+     "id": "l-ue-et-l-inde-signent-un-accord-commercial-creant-la-plus-g",
+     "titre": "L'Inde et l'UE signent un accord commercial majeur dans un contexte de guerre tarifaire de Trump",
+     "sens": "on",
+     "facteur": "avis du modèle",
+     "part": 28
+    },
     {
      "id": "un-agent-federal-americain-inculpe-pour-le-meurtre-d-alex-pr",
      "titre": "Un agent de l'immigration américain inculpé pour le meurtre d'Alex Pretti reste en fuite",
      "sens": "off",
      "facteur": "avis du modèle",
-     "part": 7
+     "part": 16
     },
     {
-     "id": "c-est-une-perte-pour-tout-le-bresil-la-mort-du-chef-raoni-em",
-     "titre": "Le chef indigène Raoni, icône de la défense de l'Amazonie, est mort",
+     "id": "nvidia-loses-3-trillion-in-market-value-as-stock-falls-51-fr",
+     "titre": "Nvidia perd 3 000 milliards de dollars de valeur boursière, son action chute de 51 %",
      "sens": "off",
      "facteur": "avis du modèle",
-     "part": 6
+     "part": 2
     },
     {
-     "id": "teams-race-to-rescue-at-least-50-trapped-miners-after-india-",
-     "titre": "Explosion dans une mine de charbon en Inde : 18 morts, de nombreux mineurs encore piégés",
-     "sens": "off",
+     "id": "guerre-en-ukraine-le-premier-intercepteur-antibalistique-ukr",
+     "titre": "Macron annonce un test en 2027 pour le premier intercepteur ukraino-européen",
+     "sens": "on",
      "facteur": "avis du modèle",
-     "part": 6
+     "part": 4
     }
    ],
-   "variation": 13
+   "variation": 29
   },
   "2026-12-17": {
-   "score": 29,
+   "score": 31,
    "etiquette": "Prudence",
-   "nb": 88,
+   "nb": 54,
    "cote": "off",
    "facteurs": [
     {
@@ -282,24 +289,24 @@
      "titre": "Syrie : au moins quatre Casques bleus de l'ONU tués par une frappe accidentelle d'Israël",
      "sens": "off",
      "facteur": "avis du modèle",
-     "part": 7
+     "part": 11
     },
     {
      "id": "un-agent-federal-americain-inculpe-pour-le-meurtre-d-alex-pr",
      "titre": "Un agent de l'immigration américain inculpé pour le meurtre d'Alex Pretti reste en fuite",
      "sens": "off",
      "facteur": "avis du modèle",
-     "part": 4
+     "part": 7
     },
     {
-     "id": "c-est-une-perte-pour-tout-le-bresil-la-mort-du-chef-raoni-em",
-     "titre": "Le chef indigène Raoni, icône de la défense de l'Amazonie, est mort",
+     "id": "russia-hits-ukraine-with-deadly-strikes-despite-start-of-pri",
+     "titre": "La Russie frappe l'Ukraine malgré un échange de prisonniers",
      "sens": "off",
      "facteur": "avis du modèle",
      "part": 4
     }
    ],
-   "variation": -8
+   "variation": -22
   },
   "2026-12-18": {
    "score": 34,
@@ -329,7 +336,7 @@
      "part": 4
     }
    ],
-   "variation": 5
+   "variation": 3
   },
   "2026-12-19": {
    "score": 25,
@@ -364,7 +371,7 @@
   "2026-12-20": {
    "score": 25,
    "etiquette": "Prudence",
-   "nb": 92,
+   "nb": 91,
    "cote": "off",
    "facteurs": [
     {
@@ -394,22 +401,15 @@
   "2026-12-21": {
    "score": 16,
    "etiquette": "Prudence",
-   "nb": 128,
+   "nb": 119,
    "cote": "off",
    "facteurs": [
-    {
-     "id": "prison-a-vie-pour-un-britannique-ayant-drogue-viole-et-fait-",
-     "titre": "Prison à vie pour un Britannique ayant drogué, violé et fait violer sa femme par des inconnus",
-     "sens": "off",
-     "facteur": "avis du modèle",
-     "part": 5
-    },
     {
      "id": "le-pont-de-crimee-de-nouveau-attaque-par-l-ukraine-appels-a-",
      "titre": "L'Ukraine affirme que ses frappes sur le pont de Crimée ont totalement interrompu le trafic ferroviaire",
      "sens": "off",
      "facteur": "avis du modèle",
-     "part": 4
+     "part": 5
     },
     {
      "id": "l-administration-trump-approuve-la-vente-d-armes-a-israel-po",
@@ -417,9 +417,46 @@
      "sens": "off",
      "facteur": "avis du modèle",
      "part": 4
+    },
+    {
+     "id": "ultra-droite-djihadisme-nihilisme-poison-ce-que-l-on-sait-du",
+     "titre": "Deux jeunes mis en examen pour un projet d'attentat visant notamment La France insoumise",
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "part": 3
     }
    ],
    "variation": -9
+  },
+  "2026-12-22": {
+   "score": 20,
+   "etiquette": "Prudence",
+   "nb": 127,
+   "cote": "off",
+   "facteurs": [
+    {
+     "id": "le-congres-americain-approuve-des-restrictions-sur-l-exporta",
+     "titre": "Le Congrès américain approuve des restrictions sur l'exportation de puces, Pékin promet une réponse",
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "part": 6
+    },
+    {
+     "id": "le-pont-de-crimee-de-nouveau-attaque-par-l-ukraine-appels-a-",
+     "titre": "L'Ukraine affirme que ses frappes sur le pont de Crimée ont totalement interrompu le trafic ferroviaire",
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "part": 5
+    },
+    {
+     "id": "ultra-droite-djihadisme-nihilisme-poison-ce-que-l-on-sait-du",
+     "titre": "Deux jeunes mis en examen pour un projet d'attentat visant notamment La France insoumise",
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "part": 3
+    }
+   ],
+   "variation": 4
   }
  }
 }
