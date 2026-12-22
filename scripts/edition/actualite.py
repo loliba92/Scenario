@@ -244,6 +244,14 @@ def rattacher_scenarios(donnees: dict, prochains: list[dict] | None = None, arch
     prochains = prochains if prochains is not None else (donnees.get("prochains_sujets") or [])
     archives = archives if archives is not None else charger_archives()
     n = 0
+    for items in (donnees.get("jours") or {}).values():     # planning déplacé : une fiche plus ancienne garde la date à jour
+        for it in items:                                     # (22 décembre 2026 : un même sujet affiché « prévu le 23 » et « le 25 »)
+            c = it.get("couverture") or {}
+            if c.get("etat") == "prevu" and c.get("titre"):
+                date = next((p.get("date") for p in prochains if meme_titre(p.get("titre", ""), c["titre"])), None)
+                if date and date != c.get("date"):
+                    c["date"] = date
+                    n += 1
     for it in sujets_du_jour(donnees):
         c = it.get("couverture") or {}
         ref = c.get("ref_ecartee")
@@ -3570,6 +3578,8 @@ def main(argv=None) -> int:
             print("Passage de 7 h ou 18 h : contrôle de cohérence et doublons au prochain passage de 5 h ou 13 h.")
     if not args.sans_modele and not args.dry_run and relecture:
         etape_sans_bloquer("Contrôle de l'actualité", controler_actualite, donnees)   # cohérence (titre, résumé, articles) et doublons ; « À la une » recalculée
+        import quiz_ia                       # questions du quiz : une fois par jour (5 h, ou 13 h si 5 h a échoué), moins d'un centime
+        etape_sans_bloquer("Quiz", quiz_ia.mettre_a_jour, donnees)
     if doublons_evidents(fiches_a_comparer(donnees)):      # filet gratuit, à chaque passage : une nouvelle déjà montrée ne revient pas en « Nouveau »
         remonter_dates_doublons(donnees)
         marquer_importance(donnees["jours"].get(donnees["genere_le"], []), une_forcee())
@@ -3617,7 +3627,7 @@ def main(argv=None) -> int:
         diffusion.mettre_a_jour_accueil(donnees)
         import climat_page
         climat_page.ecrire(donnees)
-        import quiz                          # la banque suit les nouvelles éditions et les nouveaux mots du lexique
+        import quiz                          # la page suit les questions du jour (data/quiz.json) et les mots du lexique
         quiz.ecrire(donnees["genere_le"])
         print("Écrit : feed-actualite.xml, encadré « L'actualité » de l'accueil")
     except Exception as err:        # noqa: BLE001

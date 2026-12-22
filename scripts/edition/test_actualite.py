@@ -112,6 +112,17 @@ class CouvertureTest(unittest.TestCase):
         self.assertEqual(a.couverture(c, PROCHAINS, ARCHIVES)["etat"], "non")
 
 
+class PlanningDeplaceTest(unittest.TestCase):
+    def test_une_fiche_ancienne_suit_la_nouvelle_date_du_planning(self):
+        sujet = "Projet d'attentat visant LFI : la menace terroriste va-t-elle peser sur la campagne ?"
+        d = {"genere_le": "2026-12-22", "jours": {
+            "2026-12-21": [{"id": "x", "titre": "t", "couverture": {"etat": "prevu", "date": "2026-12-23", "titre": sujet}}],
+            "2026-12-22": [{"id": "y", "titre": "t", "couverture": {"etat": "prevu", "date": "2026-12-25", "titre": sujet}}]}}
+        a.rattacher_scenarios(d, [{"date": "2026-12-25", "titre": sujet}], [])
+        self.assertEqual(d["jours"]["2026-12-21"][0]["couverture"]["date"], "2026-12-25")
+        self.assertEqual(a.audit_associations(d, a.dt.date(2026, 12, 22)), [])
+
+
 class AuditAssociationsTest(unittest.TestCase):
     def test_donnees_reelles_du_site_sans_association_douteuse(self):
         """Garde-fou : la page publiée ne doit montrer aucun scénario qui n'a pas de rapport avec l'actualité."""

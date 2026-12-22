@@ -38,44 +38,37 @@ class QuizTest(unittest.TestCase):
         q = quiz.questions_lexique(GLOSS)
         self.assertEqual([x["t"] for x in q], ["CAC 40"])
 
-    def test_faits_des_editions_publiees_passees_seulement(self):
-        self.poser("2026-12-20", edition())
-        self.poser("2026-12-01", edition())                       # trop ancienne : pas un fait qu'on a pu voir passer
-        self.poser("2026-12-22", edition())                       # pas encore publiée
-        self.poser("2026-12-19", edition(), publiee=False)
-        self.poser("2026-10-02", edition())                       # jamais reprise
-        self.poser("2026-12-18", edition("15 décembre 2026", "Au sommet du 15 décembre 2026, rien."))     # une date : pas un chiffre
-        self.poser("2026-12-17", edition("5 ans", "Un sursis de 3 à 5 ans est accordé."))                 # « de 3 à … » : ambigu
-        q = quiz.questions_faits(dt.date(2026, 12, 21))
-        self.assertEqual([x["j"] for x in q], ["2026-12-20"])
-        self.assertEqual(q[0]["p"], "Le taux chinois à 10 ans a touché un plancher de ")
-        self.assertEqual(q[0]["a"], ", un record.")
-        self.assertEqual(q[0]["o"][0], "1,45 %")
-
-    def test_phrase_qui_parle_d_un_scenario_ecartee(self):
-        self.poser("2026-12-20", edition("50 %", "Oui : notre scénario le plus probable (50 %) estime une hausse."))
-        self.poser("2026-12-19", edition("30 %", "La probabilité est de 30 % selon nous."))
-        self.assertEqual(quiz.questions_faits(dt.date(2026, 12, 21)), [])
-
-    def test_jamais_de_question_sur_les_scenarios(self):
-        self.poser("2026-12-20", edition())
-        page = quiz.rendre_page(quiz.banque(dt.date(2026, 12, 21)))
-        self.assertNotIn("probable", page.split('id="quiz-banque"')[1])
-        self.assertNotIn('"pct"', page)
-
-    def test_leurres_meme_unite_et_precision(self):
-        self.assertEqual(quiz.leurres("1,45 %"), ["0,14 %", "14,50 %", "0,43 %"])        # nettement éloignés : on peut raisonner
-        self.assertEqual(quiz.leurres("44 voix"), ["4 voix", "440 voix", "13 voix"])
-        self.assertTrue(all(float(x.split()[0]) < 100 for x in quiz.leurres("80 %")))     # jamais 100 % ou plus
+    def test_questions_actu_lues_dans_data_quiz(self):
+        f = self.tmp / "quiz.json"
+        f.write_text(json.dumps({"questions": [
+            {"q": "Où ?", "c": ["Liban", "Mali", "Tchad", "Niger"], "b": 0, "x": "Au Liban.", "lien": "actualite.html#n-1"},
+            {"q": "Cassée", "c": ["a", "b"], "b": 0}]}), encoding="utf-8")
+        orig = quiz.RACINE
+        quiz.RACINE = self.tmp
+        try:
+            (self.tmp / "data").mkdir()
+            f.rename(self.tmp / "data" / "quiz.json")
+            q = quiz.questions_actu()
+        finally:
+            quiz.RACINE = orig
+        self.assertEqual([x["q"] for x in q], ["Où ?"])
+        self.assertEqual(q[0]["l"], "actualite.html#n-1")
 
     def test_page_sans_compte_ni_stockage(self):
-        page = quiz.rendre_page({"lex": [{"t": "CAC 40", "d": "Indice </script> boursier"}], "faits": []})
+        page = quiz.rendre_page({"lex": [{"t": "CAC 40", "d": "Indice </script> boursier"}], "actu": []})
         self.assertIn('id="quiz-banque"', page)
         self.assertNotIn("Indice </script>", page)               # la banque ne peut pas fermer le script
         self.assertNotIn("localStorage", page)
         self.assertNotIn("fetch(", page)
         self.assertIn('href="https://lesscenarios.fr/quiz.html"', page)
         self.assertIn("var B = JSON.parse", page)
+
+    def test_partage_de_la_note_sur_les_reseaux(self):
+        page = quiz.rendre_page({"lex": [], "actu": []})
+        for reseau in ("x.com/intent/post", "bsky.app/intent/compose", "facebook.com/sharer", "linkedin.com/sharing", "wa.me/"):
+            self.assertIn(reseau, page)
+        self.assertIn("navigator.share", page)
+        self.assertIn("Partager ma note", page)
 
     def test_seulement_les_mots_courants(self):
         lex = [{"t": "inflation", "d": "x"}, {"t": "dysprosium", "d": "y"}, {"t": "aura", "d": "z"}]
