@@ -112,6 +112,25 @@ class CouvertureTest(unittest.TestCase):
         self.assertEqual(a.couverture(c, PROCHAINS, ARCHIVES)["etat"], "non")
 
 
+class DoublonNomPropreTest(unittest.TestCase):
+    def fiche(self, i, titre, jour="2026-12-22"):
+        return {"id": f"f{i}", "titre": titre, "titre_fr": titre, "recent": jour + "T08:00:00+00:00", "medias": ["m"]}
+
+    def test_meme_nom_rare_le_meme_jour_fusionne(self):
+        x = self.fiche(1, "La Guyanienne Catherine Pollard pressentie pour diriger l'ONU par intérim")
+        y = self.fiche(2, "Le Conseil de sécurité de l'ONU recommande Catherine Pollard comme secrétaire générale par intérim")
+        self.assertEqual(a.doublons_evidents([x, y], journal=lambda *_: None), 1)
+
+    def test_pas_le_meme_jour_ou_nom_trop_cite(self):
+        x = self.fiche(1, "Jean-Noël Barrot condamne la progression de la colonisation en Cisjordanie", "2026-12-20")
+        y = self.fiche(2, "Jean-Noël Barrot entre brièvement à Gaza, une première depuis le début de la guerre")
+        self.assertEqual(a.doublons_evidents([x, y], journal=lambda *_: None), 0)
+        z = [self.fiche(i, t) for i, t in enumerate(["Donald Trump signe un décret sur les tarifs douaniers",
+                                                     "Donald Trump menace les tarifs douaniers européens",
+                                                     "Donald Trump reçoit Zelensky"])]
+        self.assertEqual(a.doublons_evidents(z, journal=lambda *_: None), 0)
+
+
 class PlanningDeplaceTest(unittest.TestCase):
     def test_une_fiche_ancienne_suit_la_nouvelle_date_du_planning(self):
         sujet = "Projet d'attentat visant LFI : la menace terroriste va-t-elle peser sur la campagne ?"
