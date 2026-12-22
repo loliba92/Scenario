@@ -326,7 +326,9 @@ def calculer(fiches: list[dict]) -> dict | None:
         choisis = [x for x in pesees if x[1]["sens"] == cote][:3]
     facteurs = [{"id": it["id"], "titre": it.get("titre_fr") or it["titre"], "sens": c["sens"], "facteur": c.get("facteur", ""),
                  "part": round(100 * p / total)} for it, c, p in choisis]
-    return {"score": score, "etiquette": etiquette(score), "nb": len(pesees), "cote": cote, "facteurs": facteurs}
+    # Les deux côtés (les trois plus lourds de chacun), montrés côte à côte sur ordinateur.
+    cotes = {k: [it.get("titre_fr") or it["titre"] for it, c, _ in pesees if c["sens"] == k][:3] for k in ("off", "on")}
+    return {"score": score, "etiquette": etiquette(score), "nb": len(pesees), "cote": cote, "facteurs": facteurs, "cotes": cotes}
 
 
 def charger(chemin: Path | None = None) -> dict:

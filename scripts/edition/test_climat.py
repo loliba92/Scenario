@@ -301,6 +301,12 @@ class HistoriqueTest(unittest.TestCase):
             self.assertEqual(res["score"], 0)                                   # la veille « on » ne compte pas
             self.assertEqual(res["nb"], 6)
 
+    def test_les_deux_cotes_sont_gardes_pour_l_ordinateur(self):
+        don = {"genere_le": "2026-12-10", "jours": {"2026-12-10": [sujet(i, "off") for i in range(6)] + [sujet(i + 10, "on") for i in range(2)]}}
+        with tempfile.TemporaryDirectory() as d:
+            res = c.mettre_a_jour(don, journal=lambda *_: None, chemin=Path(d) / "c.json")
+        self.assertEqual((len(res["cotes"]["off"]), len(res["cotes"]["on"])), (3, 2))
+
     def test_un_jour_trop_ancien_sort_de_la_fenetre(self):
         don = {"genere_le": "2026-12-10", "jours": {"2026-12-07": [sujet(i, "on") for i in range(6)], "2026-12-10": [sujet(i + 20, "off") for i in range(6)]}}
         with tempfile.TemporaryDirectory() as d:

@@ -2470,7 +2470,8 @@ def climat_pour_lecteur(jours_max: int = 8) -> str:
         if not isinstance(s, (int, float)) or isinstance(s, bool):
             continue
         s = round(s)
-        sortie[j] = {"s": s, "e": climat.etiquette(s), "v": x.get("variation"),
+        cotes = x.get("cotes") or {}
+        sortie[j] = {"s": s, "e": climat.etiquette(s), "v": x.get("variation"), **{c: cotes[c] for c in ("off", "on") if cotes.get(c)},
                      "f": [[f["titre"], f.get("sens") or ""] for f in (x.get("facteurs") or [])[:3] if isinstance(f, dict) and f.get("titre")]}
     if not sortie:
         return ""
@@ -2551,6 +2552,13 @@ JS_LECTEUR = """<script>
                [81, '🌤️', 'Éclaircies sur l’actualité', 'Les nouvelles rassurent, l’appétit revient.', 'eclaircies', 'Bejan Adrian'],
                [101, '☀️', 'Grand soleil', 'Les investisseurs foncent.', 'soleil', 'Lisa Simpson']];
   function meteoDe(sc) { var x = Math.max(0, Math.min(100, sc)); return METEO.filter(function (m) { return x < m[0]; })[0]; }
+  function moteur(titre, sens) {
+    return '<li><span class="jc-fl jc-' + (sens === 'on' ? 'on' : sens === 'off' ? 'off' : 'n') + '" aria-hidden="true">' + (sens === 'on' ? '▲' : sens === 'off' ? '▼' : '•') + '</span><span>' + esc(titre) + '</span></li>';
+  }
+  function colonne(sens, libelle, titres) {          // ordinateur : les deux côtés, côte à côte
+    return '<div><p class="actu-label jc-l2 jc-c-' + sens + '">' + libelle + '</p>' + (titres && titres.length
+      ? '<ol class="jc-fac">' + titres.map(function (t) { return moteur(t, sens); }).join('') + '</ol>' : '<p class="jc-rien">Rien de marquant ce jour.</p>') + '</div>';
+  }
   function carteJour(d) {
     var k = CLIMAT[d], s = Math.max(0, Math.min(100, k.s)), off = s < 40, on = s > 60, v = k.v;
     var n = cartes.filter(function (c) { return !estJour(c) && c.getAttribute('data-date') === d; }).length;
@@ -2570,8 +2578,9 @@ JS_LECTEUR = """<script>
       '<g class="jc-aig" style="transform:rotate(-90deg)"><line x1="110" y1="110" x2="110" y2="36" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/><circle cx="110" cy="110" r="7" fill="#fff"/></g></svg>' +
       '<p class="jc-score"><b>0</b><span>/100</span></p>' +
       '<p class="jc-bornes"><span class="lr-off' + (s < 50 ? ' actif' : '') + '">Risk off</span><span class="lr-on' + (s < 50 ? '' : ' actif') + '">Risk on</span></p></div></div>' +
-      (k.f && k.f.length ? '<p class="actu-label jc-l2">Ce qui fait la météo</p><ol class="jc-fac">' + k.f.map(function (f) {
-        return '<li><span class="jc-fl jc-' + (f[1] === 'on' ? 'on' : f[1] === 'off' ? 'off' : 'n') + '" aria-hidden="true">' + (f[1] === 'on' ? '▲' : f[1] === 'off' ? '▼' : '•') + '</span>' + esc(f[0]) + '</li>'; }).join('') + '</ol>' : '') +
+      (k.f && k.f.length ? '<div class="jc-un"><p class="actu-label jc-l2' + (off ? ' jc-c-off">Vers risk off' : on ? ' jc-c-on">Vers risk on' : '">Ce qui fait la météo') + '</p><ol class="jc-fac">' + k.f.map(function (f) {
+        return moteur(f[0], f[1]); }).join('') + '</ol></div>' : '') +
+      ((k.off && k.off.length) || (k.on && k.on.length) ? '<div class="jc-deux">' + colonne('off', 'Vers risk off', k.off) + colonne('on', 'Vers risk on', k.on) + '</div>' : '') +
       '<p class="jc-pied"><span><b>' + n + '</b> actualité' + (n > 1 ? 's' : '') + ' ce jour</span><a href="climat.html">Le climat en détail</a></p>';
     var lent = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var aig = el.querySelector('.jc-aig'), arc = el.querySelector('.jc-arc'), num = el.querySelector('.jc-score b');
@@ -3170,6 +3179,14 @@ CSS_PAGE = """
   .jc-fac li:first-child{ border-top:0; padding-top:2px; }
   .jc-fl{ flex:none; font-size:.7rem; width:12px; text-align:center; background:none; }
   .jc-fl.jc-off{ color:#6fa0ff; background:none; } .jc-fl.jc-on{ color:#ff6a5e; background:none; } .jc-fl.jc-n{ color:var(--paper-dim); background:none; }
+  .lect-jc .jc-c-off{ color:#6fa0ff; } .lect-jc .jc-c-on{ color:#ff6a5e; }
+  .jc-deux{ display:none; }
+  @media (min-width:700px){
+    .lect-jc .jc-un:has(~ .jc-deux){ display:none; }
+    .jc-deux{ display:grid; grid-template-columns:1fr 1fr; gap:0 32px; align-items:start; }
+    .jc-deux .jc-c-off{ color:#6fa0ff; } .jc-deux .jc-c-on{ color:#ff6a5e; }
+    .jc-rien{ margin:0; padding:2px 0 9px; color:var(--paper-dim); font-size:.95rem; }
+  }
   @media (prefers-reduced-motion: reduce){ .jc-ico{ animation:none; } }
   @media (max-width:699px){
     .lect-jc{ padding-top:10px; }
