@@ -69,6 +69,12 @@ repli recherche. Pas de canal séparé pour l'instant.
 
 ## Particularités réelles par modèle
 
+**Page « L'actualité » : raisonnement de Gemini réduit** (`reasoning.effort = low`, 22 décembre 2026, accord du propriétaire).
+S'applique aux appels de `actualite.py` et `quiz_ia.py` vers Gemini (relecture des explications, cohérence, doublons, questions du
+quiz). Ces appels représentaient environ 0,78 $ sur 1,09 $ par jour ; estimation après réglage : environ 0,80 $ par jour au total.
+Essai préalable sur 20 actualités dont 4 résumés faux : les 4 ont été repérés. La recherche de doublons n'a pas été essayée à part.
+Si des erreurs passent sur la page, retirer `reduit` dans `actualite._appel_modele`.
+
 **`anthropic/claude-sonnet-5`** — modèle par défaut sur le JSON
 structuré volumineux (rédaction, détection, traduction).
 - 14 septembre 2026 : au tout premier vrai appel, Sonnet a tourné plus
