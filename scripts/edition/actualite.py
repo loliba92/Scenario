@@ -1176,7 +1176,8 @@ def doublons_evidents(cible: list[dict], journal=print) -> int:
             meme_article = len(ux & uy) >= 2 or (_url_principale(x) is not None and _url_principale(x) == _url_principale(y))
             meme_jour = bool(x.get("recent")) and (x.get("recent") or "")[:10] == (y.get("recent") or "")[:10]
             meme_nom = meme_jour and len(commun) >= 3 and any(frequence.get(n) == 2 for n in _noms_propres(x) & _noms_propres(y))
-            if meme_article or meme_nom or (len(commun) >= 5 and len(commun) >= 0.8 * min(len(mx), len(my))):
+            seuil = 0.6 if meme_jour else 0.8        # le même jour, cinq mots porteurs communs suffisent s'ils font 60 % du titre le plus court
+            if meme_article or meme_nom or (len(commun) >= 5 and len(commun) >= seuil * min(len(mx), len(my))):
                 gardee, autre = sorted((x, y), key=lambda it: (len(it.get("medias") or []), it.get("recent") or ""), reverse=True)
                 absorber(gardee, autre)
                 fusionnees += 1
