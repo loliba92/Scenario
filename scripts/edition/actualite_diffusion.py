@@ -140,18 +140,17 @@ def bloc_accueil(donnees: dict) -> str:
         return (f'{START}\n<section class="ac-home" id="actualite-accueil" aria-labelledby="t-ac"><div class="wrap">\n'
                 f'<div class="ach-entete"><h2 class="section-label" id="t-ac">L\'actualité<span class="ach-sous"> · les {len(items)} du jour</span></h2>'
                 '<a class="ach-tout" href="actualite.html">Tout voir →</a></div>\n'
-                + (a.climat.ligne_accueil() and f'<p class="ach-climat-l">{a.climat.ligne_accueil()}</p>\n') +
-                f'<ol class="ach-liste">{"".join(lis)}</ol>\n</div></section>\n{a.JS_CADRAGE}\n{END}')
+                +                f'<ol class="ach-liste">{"".join(lis)}</ol>\n</div></section>\n{a.JS_CADRAGE}\n{END}')
     except Exception as err:  # noqa: BLE001 — l'accueil ne doit jamais dépendre de ce bloc
         print(f"[actualite] encadré d'accueil ignoré : {err}", file=sys.stderr)
         return ""
 
 
 def bloc_themes(donnees: dict) -> str:
-    """Bloc « Les thèmes du moment » de l'accueil (barres cliquables vers les actualités), ou "" s'il manque de la matière."""
+    """Bloc thèmes de l'accueil : le climat par thème (climat_page.bloc_accueil), ou "" s'il manque de la matière."""
     try:
-        histo = json.loads(a.themes.HISTORIQUE.read_text(encoding="utf-8"))
-        return a.themes.bloc_accueil(a.themes.analyse(histo, donnees["genere_le"]))
+        import climat_page                  # 22 décembre 2026 : le climat par thème remplace « Les thèmes du moment » (demande du propriétaire)
+        return climat_page.bloc_accueil(donnees)
     except Exception as err:  # noqa: BLE001 — l'accueil ne doit jamais dépendre de ce bloc
         print(f"[actualite] bloc « thèmes » d'accueil ignoré : {err}", file=sys.stderr)
         return ""
