@@ -3,6 +3,7 @@ import json
 import sys
 import tempfile
 import unittest
+import unittest.mock
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -608,20 +609,38 @@ class CadrageImageTest(unittest.TestCase):
         Image.new("RGB", (1600, 900)).save(self.large)
         Image.new("RGB", (1000, 2000)).save(self.haute)
 
-    def test_photo_large_sans_jeu_vertical_inchangee(self):
-        self.assertEqual(self.g.y_sans_texte(self.large, 50, 60), 60)
+    def position(self, photo, focus):
+        css = dict(m.split(":") for m in self.g.cadrage_actu(photo, focus).split(";"))
+        return {k: float(v[:-2]) for k, v in css.items() if v.endswith("px")}
 
-    def test_photo_haute_le_visage_remonte_au_dessus_du_texte(self):
-        y = self.g.y_sans_texte(self.haute, 50, 70)
-        haut = 2000 * 1080 / 1000
-        jeu = haut - self.g.HAUTEUR_PHOTO_ACTU
-        self.assertAlmostEqual(haut * 0.70 - jeu * y / 100, self.g.VISAGE_MAX_Y, delta=1)
+    def couvre_le_cadre(self, p):
+        self.assertLessEqual(p["top"], 0)
+        self.assertGreaterEqual(p["top"] + p["height"], self.g.HAUTEUR_PHOTO_ACTU - 1)
+        self.assertLessEqual(p["left"], 0)
+        self.assertGreaterEqual(p["left"] + p["width"], self.g.LARGEUR - 1)
 
-    def test_visage_deja_haut_inchange(self):
-        self.assertEqual(self.g.y_sans_texte(self.haute, 50, 20), 20)
+    def test_un_visage_bas_sur_une_photo_large_remonte_au_dessus_du_texte(self):
+        p = self.position(self.large, [50, 55])
+        self.couvre_le_cadre(p)
+        self.assertAlmostEqual(p["top"] + 0.55 * p["height"], self.g.VISAGE_CIBLE_Y, delta=2)
+
+    def test_jamais_agrandi_au_dela_de_la_limite(self):
+        p = self.position(self.large, [50, 90])
+        self.couvre_le_cadre(p)
+        self.assertLessEqual(p["height"], self.g.HAUTEUR_PHOTO_ACTU * self.g.ZOOM_MAX + 1)
+
+    def test_visage_deja_haut_pas_d_agrandissement(self):
+        p = self.position(self.large, [50, 20])
+        self.couvre_le_cadre(p)
+        self.assertEqual(round(p["height"]), self.g.HAUTEUR_PHOTO_ACTU)
+
+    def test_le_visage_detecte_passe_avant_le_point_focal(self):
+        with unittest.mock.patch.object(self.g, "visage_de", return_value=(50, 55)):
+            p = self.position(self.large, [50, 10])
+        self.assertAlmostEqual(p["top"] + 0.55 * p["height"], self.g.VISAGE_CIBLE_Y, delta=2)
 
     def test_photo_illisible_cadrage_demande(self):
-        self.assertEqual(self.g.y_sans_texte(self.tmp / "absente.png", 50, 40), 40)
+        self.assertIn("object-position:50% 40%", self.g.cadrage_actu(self.tmp / "absente.png", [50, 40]))
 
 
 class MatiereEditionTest(unittest.TestCase):

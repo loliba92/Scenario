@@ -77,9 +77,30 @@ def _ouvrir(octets: bytes):
     return im
 
 
+def visage(im) -> tuple[int, int] | None:
+    """Centre (x, y en %) du plus grand visage de face, détecté en local et gratuitement (OpenCV). None sans visage ou sans OpenCV."""
+    try:
+        import cv2
+        import numpy as np
+        g = im.convert("L")
+        g.thumbnail((640, 640))
+        cascade = cv2.CascadeClassifier(cv2.data.haarcascades + "haarcascade_frontalface_default.xml")
+        cote = max(32, g.width // 12)                        # un tout petit visage dans une foule ne dirige pas le cadrage
+        trouves = cascade.detectMultiScale(np.asarray(g), 1.1, 7, minSize=(cote, cote))
+    except Exception:  # noqa: BLE001 — jamais bloquant
+        return None
+    if len(trouves) == 0:
+        return None
+    x, y, w, h = max(trouves, key=lambda f: f[2] * f[3])
+    return round((x + w / 2) / g.width * 100), round((y + h / 2) / g.height * 100)
+
+
 def point_auto(im) -> tuple[int, int]:
     """Repli sans modèle : zone la plus détaillée de l'image, avec une préférence pour le haut et le centre
     (là où se trouvent le plus souvent les visages)."""
+    trouve = visage(im)
+    if trouve:
+        return trouve
     import numpy as np
     g = np.asarray(im.convert("L").resize((48, 32)), dtype=float)
     gx = np.abs(np.diff(g, axis=1, prepend=g[:, :1]))

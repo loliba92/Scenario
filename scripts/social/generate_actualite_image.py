@@ -13,6 +13,7 @@ import base64
 import html
 from typo_fr import fr
 import json
+import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -110,27 +111,40 @@ def bloc_france(score) -> str:
             f'<div class="libelles"><span class="off{actif_off}">DÉFAVORABLE</span><span class="mid">POUR LA FRANCE</span><span class="on{actif_on}">FAVORABLE</span></div></div>')
 
 
-VISAGE_MAX_Y = 430      # px depuis le haut : sous cette ligne, le texte (étiquette, titre) recouvre la photo
+VISAGE_CIBLE_Y = 320    # px depuis le haut : le centre du visage (ou du sujet) ne descend pas plus bas, le texte recouvre la suite
 
 
-def y_sans_texte(photo: Path, fx: float, fy: float) -> float:
-    """Position verticale (%) du cadrage pour que le point focal reste au-dessus du texte. Seule une photo plus haute que le cadre peut
-    glisser ; une photo large (cas le plus courant) n'a pas de jeu vertical : le point reste alors où il est."""
+def visage_de(photo: Path) -> tuple[int, int] | None:
+    """Visage détecté sur la photo réellement utilisée (x, y en %), ou None."""
+    try:
+        sys.path.insert(0, str(HERE.parent / "edition"))
+        import point_focal
+        from PIL import Image
+        with Image.open(photo) as im:
+            return point_focal.visage(im)
+    except Exception:  # noqa: BLE001 — jamais bloquant : point focal fourni
+        return None
+
+
+def cadrage_actu(photo: Path, focus) -> str:
+    """Photo d'une actualité dans son cadre : le visage (sinon le point focal) reste au-dessus du texte, en remontant la photo
+    et en l'agrandissant un peu si nécessaire (jamais plus que ZOOM_MAX), sans jamais laisser de vide."""
+    fx, fy = (visage_de(photo) or (focus or (50, 30))[:2])
     try:
         from PIL import Image
         with Image.open(photo) as im:
-            l, h = im.size
-    except Exception:  # noqa: BLE001 — jamais bloquant : cadrage demandé tel quel
-        return fy
-    haut = max(HAUTEUR_PHOTO_ACTU, h * LARGEUR / l)           # hauteur de la photo mise à la largeur du cadre (object-fit: cover)
-    jeu = haut - HAUTEUR_PHOTO_ACTU
-    if jeu < 1:
-        return fy
-    visage = haut * fy / 100 - jeu * fy / 100                  # position du point dans le cadre pour ce cadrage
-    if visage <= VISAGE_MAX_Y:
-        return fy
-    voulu = (haut * fy / 100 - VISAGE_MAX_Y) / jeu * 100       # cadrage qui ramène le point à la ligne limite
-    return max(0.0, min(100.0, voulu))
+            w, h = im.size
+    except Exception:  # noqa: BLE001 — sans dimensions : cadrage CSS simple
+        return f"left:0;top:0;width:{LARGEUR}px;height:{HAUTEUR_PHOTO_ACTU}px;object-fit:cover;object-position:{fx}% {fy}%"
+    fx, fy = fx / 100, min(fy / 100, 0.95)
+    base = max(LARGEUR / w, HAUTEUR_PHOTO_ACTU / h)
+    z = 1.0
+    if fy * h * base > VISAGE_CIBLE_Y:              # trop bas : agrandir juste assez pour pouvoir remonter la photo
+        z = min(ZOOM_MAX, max(1.0, (HAUTEUR_PHOTO_ACTU - VISAGE_CIBLE_Y) / ((1 - fy) * h * base)))
+    wz, hz = w * base * z, h * base * z
+    left = min(0.0, max(LARGEUR - wz, LARGEUR / 2 - fx * wz))
+    top = min(0.0, max(HAUTEUR_PHOTO_ACTU - hz, VISAGE_CIBLE_Y - fy * hz))
+    return f"left:{left:.0f}px;top:{top:.0f}px;width:{wz:.0f}px;height:{hz:.0f}px"
 
 
 def composer(data: dict, photo: Path | None) -> str:
@@ -138,11 +152,7 @@ def composer(data: dict, photo: Path | None) -> str:
     modele = (GABARIT_ACTU if actu else GABARIT).read_text(encoding="utf-8")
     if photo and photo.exists():
         ext = {"jpg": "jpeg"}.get(photo.suffix.lstrip(".").lower(), photo.suffix.lstrip(".").lower() or "jpeg")
-        fx, fy = ((data.get("focus") or (50, 30))[:2])
-        if actu:
-            fy = y_sans_texte(photo, fx, fy)
-        style = (f"left:0;top:0;width:{LARGEUR}px;height:{HAUTEUR_PHOTO_ACTU}px;object-fit:cover;object-position:{fx}% {fy}%" if actu
-                 else cadrage_css(photo, data.get("focus")))
+        style = cadrage_actu(photo, data.get("focus")) if actu else cadrage_css(photo, data.get("focus"))
         tag_photo = f'<img class="photo" style="{style}" src="data:image/{ext};base64,{base64.b64encode(photo.read_bytes()).decode()}">'
         classe = ""
     else:

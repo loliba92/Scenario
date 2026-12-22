@@ -59,7 +59,7 @@ jobs:
           python-version: '3.12'
 
       - name: Installer les dépendances
-        run: pip install beautifulsoup4 pillow numpy
+        run: pip install beautifulsoup4 pillow numpy "opencv-python-headless<4.12"
 
       # Images du flux « réseaux » (feed-reseaux.xml) : Chromium compose les images. Un échec ici ne bloque rien.
       - name: Installer Chromium (images du flux réseaux)
