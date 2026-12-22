@@ -244,6 +244,14 @@ def rattacher_scenarios(donnees: dict, prochains: list[dict] | None = None, arch
     prochains = prochains if prochains is not None else (donnees.get("prochains_sujets") or [])
     archives = archives if archives is not None else charger_archives()
     n = 0
+    for items in (donnees.get("jours") or {}).values():     # planning déplacé : une fiche plus ancienne garde la date à jour
+        for it in items:                                     # (22 décembre 2026 : un même sujet affiché « prévu le 23 » et « le 25 »)
+            c = it.get("couverture") or {}
+            if c.get("etat") == "prevu" and c.get("titre"):
+                date = next((p.get("date") for p in prochains if meme_titre(p.get("titre", ""), c["titre"])), None)
+                if date and date != c.get("date"):
+                    c["date"] = date
+                    n += 1
     for it in sujets_du_jour(donnees):
         c = it.get("couverture") or {}
         ref = c.get("ref_ecartee")
