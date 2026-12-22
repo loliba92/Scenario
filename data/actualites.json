@@ -1,5 +1,25 @@
 [
  {
+  "id": "le-congres-americain-approuve-des-restrictions-sur-l-exporta",
+  "titre": "Le Congrès américain approuve des restrictions sur l'exportation de puces, Pékin promet une réponse",
+  "titre_presse": "Le Congrès américain approuve des restrictions sur l’exportation de puces informatiques ; Pékin promet une réponse « vigoureuse »",
+  "domaine": "International",
+  "domaine_slug": "international",
+  "date": "2026-12-22",
+  "resume": "Le Congrès américain a adopté des restrictions sur l'exportation de puces informatiques, notamment pour l'IA. La Chine a promis des contre-mesures si les États-Unis mettent ces restrictions en œuvre.",
+  "source": "BBC, Channel NewsAsia, Deutsche Welle",
+  "liens": [
+   "https://www.bbc.co.uk/news/articles/ckq66r34m9z0o?at_medium=RSS&at_campaign=rss"
+  ],
+  "une": true,
+  "importance": "haute",
+  "importance_note": 5,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
   "id": "trump-et-eisenkot-se-rencontrent-pour-la-premiere-fois-l-ira",
   "titre": "Trump et le Premier ministre israélien Eisenkot se rencontrent pour la première fois",
   "titre_presse": "Trump et Eisenkot se rencontrent pour la première fois : l'Iran, Gaza et la Syrie au cœur des discussions",
@@ -7,11 +27,32 @@
   "domaine_slug": "international",
   "date": "2026-12-22",
   "resume": "Le président américain Donald Trump accueille le Premier ministre israélien Gadi Eisenkot à Mar-a-Lago pour leur première rencontre. Les discussions portent sur l'Iran, Gaza et la Syrie, ce qui pourrait influencer la politique américaine au Moyen-Orient.",
-  "source": "Al Jazeera, Axios, Dawn",
+  "source": "Al Jazeera, Axios, BFM TV",
   "liens": [
    "https://www.euronews.com/2026/12/22/trump-and-eisenkot-to-discuss-iran-gaza-and-syria-in-first-face-to-face-talks",
    "https://www.aljazeera.com/video/newsfeed/2026/12/22/eisenkot-leaves-for-first-meeting-with-president-trump?traffic_source=rss",
    "https://www.straitstimes.com/world/middle-east/trump-israels-eisenkot-to-meet-for-first-time-with-iran-and-gaza-on-agenda"
+  ],
+  "une": false,
+  "importance": "haute",
+  "importance_note": 4,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
+  "id": "inflation-ai-and-debt-will-test-central-bankers-mettle-in-20",
+  "titre": "L'inflation, l'IA et la dette mettront à l'épreuve les banquiers centraux en 2027",
+  "titre_presse": "Inflation, AI and debt will test central bankers' mettle in 2027",
+  "domaine": "Économie",
+  "domaine_slug": "economie-entreprises",
+  "date": "2026-12-22",
+  "resume": "L'inflation, l'intelligence artificielle et la dette testeront la capacité des banquiers centraux en 2027. L'enjeu est de savoir comment ils géreront ces pressions économiques mondiales.",
+  "source": "Banque des règlements internationaux, Channel NewsAsia",
+  "liens": [
+   "https://www.bis.org/publications/working-paper-1407-inflation-households-and-central-banks-around-world",
+   "https://www.channelnewsasia.com/business/inflation-ai-and-debt-will-test-central-bankers-mettle-in-2027-6731296"
   ],
   "une": false,
   "importance": "haute",
@@ -66,6 +107,49 @@
   "scenario_date": null
  },
  {
+  "id": "pourquoi-emmanuel-macron-se-rend-il-au-liban-a-la-rencontre-",
+  "titre": "Emmanuel Macron en déplacement au Liban pour le Noël des troupes françaises de la Finul",
+  "titre_presse": "Emmanuel Macron en déplacement au Liban pour sa dernière visite aux troupes armées à Noël",
+  "domaine": "International",
+  "domaine_slug": "international",
+  "date": "2026-12-22",
+  "resume": "Le président français Emmanuel Macron s'est rendu au Liban pour le traditionnel Noël des troupes auprès du contingent français de la Finul. Il a appelé au respect de la souveraineté libanaise et au départ des troupes israéliennes.",
+  "source": "BFM TV, France 24, France Info",
+  "liens": [
+   "https://www.lemonde.fr/politique/article/2026/12/20/emmanuel-macron-attendu-lundi-au-liban-pour-le-traditionnel-noel-des-troupes-aupres-du-contingent-francais-de-la-finul_6823786_823448.html",
+   "https://www.franceinfo.fr/monde/proche-orient/liban/pourquoi-emmanuel-macron-se-rend-il-au-liban-a-la-rencontre-des-soldats-francais-de-la-finul_8338254.html#xtor=RSS-3-%5Bpolitique%5D",
+   "https://www.lemonde.fr/international/video/2026/12/22/liban-le-dernier-noel-des-troupes-d-emmanuel-macron-avec-les-soldats-de-la-finul_6824477_3210.html"
+  ],
+  "une": false,
+  "importance": "haute",
+  "importance_note": 4,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
+  "id": "emmanuel-macron-en-deplacement-au-liban-pour-sa-derniere-vis",
+  "titre": "Emmanuel Macron en déplacement au Liban pour le Noël des troupes françaises de la Finul",
+  "titre_presse": "Emmanuel Macron en déplacement au Liban pour sa dernière visite aux troupes armées à Noël",
+  "domaine": "International",
+  "domaine_slug": "international",
+  "date": "2026-12-22",
+  "resume": "Le président français Emmanuel Macron s'est rendu au Liban pour le traditionnel Noël des troupes auprès du contingent français de la Finul. Il a appelé au respect de la souveraineté libanaise et au départ des troupes israéliennes.",
+  "source": "France 24, France Info, Le Monde",
+  "liens": [
+   "https://www.lemonde.fr/international/video/2026/12/22/liban-le-dernier-noel-des-troupes-d-emmanuel-macron-avec-les-soldats-de-la-finul_6824477_3210.html",
+   "https://www.lemonde.fr/politique/article/2026/12/20/emmanuel-macron-attendu-lundi-au-liban-pour-le-traditionnel-noel-des-troupes-aupres-du-contingent-francais-de-la-finul_6823786_823448.html"
+  ],
+  "une": false,
+  "importance": "haute",
+  "importance_note": 4,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
   "id": "video-liban-le-dernier-noel-des-troupes-d-emmanuel-macron-av",
   "titre": "Emmanuel Macron passe le Noël des troupes avec les soldats français de la Finul au Liban",
   "titre_presse": "VIDEO Liban : le dernier Noël des troupes d’Emmanuel Macron avec les soldats de la Finul",
@@ -87,22 +171,85 @@
   "scenario_date": null
  },
  {
-  "id": "onu-la-guyanienne-catherine-pollard-pressentie-pour-succeder",
-  "titre": "La Guyanienne Catherine Pollard pressentie pour diriger l'ONU par intérim",
-  "titre_presse": "ONU : La Guyanienne Catherine Pollard pressentie pour succéder provisoirement à António Guterres",
-  "domaine": "International",
-  "domaine_slug": "international",
+  "id": "mystery-mers-cases-in-china-prompt-concern-over-how-it-is-sp",
+  "titre": "Trois cas de MERS confirmés en Chine, dont un décès, depuis 2015",
+  "titre_presse": "Mystery MERS cases in China prompt concern over how it is spreading",
+  "domaine": "Sciences",
+  "domaine_slug": "sciences-environnement",
   "date": "2026-12-22",
-  "resume": "Le Conseil de sécurité de l'ONU a recommandé Catherine Pollard pour assurer la direction par intérim des Nations unies. Sa nomination doit encore être confirmée par l'Assemblée générale.",
-  "source": "20 Minutes, Al Jazeera, Euronews",
+  "resume": "La Chine a confirmé trois infections au coronavirus MERS, dont un décès, les premiers cas depuis 2015. L'origine de la contamination reste inconnue, ce qui suscite des inquiétudes sur la propagation du virus.",
+  "source": "Al Jazeera, Korea Times, Nations unies",
   "liens": [
-   "https://www.franceinfo.fr/monde/onu/la-diplomate-du-guyana-catherine-pollard-recommandee-par-le-conseil-de-securite-pour-diriger-l-onu-par-interim_8339192.html#xtor=RSS-3-[lestitres]",
-   "https://www.franceinfo.fr/monde/onu/la-diplomate-du-guyana-catherine-pollard-recommandee-par-le-conseil-de-securite-pour-diriger-l-onu-par-interim_8339192.html#xtor=RSS-3-%5Bmonde%5D",
-   "https://www.france24.com/fr/am%C3%A9riques/20261221-conseil-s%C3%A9curit%C3%A9-onu-d%C3%A9signe-catherine-pollard-pour-presidence-par-interim-guterres"
+   "https://news.un.org/feed/view/en/story/2026/12/1169043",
+   "https://www.newscientist.com/article/2605768-mystery-mers-cases-in-china-prompt-concern-over-how-it-is-spreading/?utm_campaign=RSS|NSNS&utm_content=home&utm_medium=RSS&utm_source=NSNS",
+   "https://www.theguardian.com/world/2026/dec/21/china-confirms-mers-virus-cases-one-death"
   ],
   "une": false,
   "importance": "haute",
   "importance_note": 4,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
+  "id": "en-egypte-la-decouverte-d-une-tombe-liee-a-la-famille-de-ram",
+  "titre": "Découverte en Égypte d'une tombe liée à la famille de Ramsès II",
+  "titre_presse": "En Égypte, la découverte d'une tombe liée à la famille de Ramsès II",
+  "domaine": "Sciences",
+  "domaine_slug": "sciences-environnement",
+  "date": "2026-12-22",
+  "resume": "Une tombe contenant les sarcophages du prince héritier Khâemouaset et de sa mère, liée au pharaon Ramsès II, a été découverte à Saqqara. Cette trouvaille est qualifiée d'exceptionnelle pour l'archéologie égyptienne.",
+  "source": "BBC, La Libre, Le Monde",
+  "liens": [
+   "https://www.lemonde.fr/sciences/article/2026/12/21/en-egypte-decouverte-exceptionnelle-d-une-tombe-liee-a-la-famille-de-ramses-ii_6824119_1650684.html"
+  ],
+  "une": false,
+  "importance": "normale",
+  "importance_note": 2,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
+  "id": "onu-la-guyanienne-catherine-pollard-pressentie-pour-succeder",
+  "titre": "Catherine Pollard recommandée par le Conseil de sécurité pour diriger l'ONU par intérim",
+  "titre_presse": "ONU : La Guyanienne Catherine Pollard pressentie pour succéder provisoirement à António Guterres",
+  "domaine": "International",
+  "domaine_slug": "international",
+  "date": "2026-12-22",
+  "resume": "Le Conseil de sécurité de l'ONU a recommandé la diplomate guyanienne Catherine Pollard pour assurer la direction par intérim des Nations unies. Sa nomination doit encore être confirmée par l'Assemblée générale.",
+  "source": "20 Minutes, Al Jazeera, El País",
+  "liens": [
+   "https://www.franceinfo.fr/monde/onu/la-diplomate-du-guyana-catherine-pollard-recommandee-par-le-conseil-de-securite-pour-diriger-l-onu-par-interim_8339192.html#xtor=RSS-3-%5Bmonde%5D",
+   "https://www.france24.com/fr/am%C3%A9riques/20261221-conseil-s%C3%A9curit%C3%A9-onu-d%C3%A9signe-catherine-pollard-pour-presidence-par-interim-guterres",
+   "https://www.rfi.fr/fr/monde/20261221-onu-le-conseil-de-s%C3%A9curit%C3%A9-recommande-de-nommer-catherine-pollard-secr%C3%A9taire-g%C3%A9n%C3%A9rale-par-int%C3%A9rim"
+  ],
+  "une": false,
+  "importance": "haute",
+  "importance_note": 4,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
+  "id": "je-quitte-les-ecologistes-annonce-amine-kessaci-apres-l-acco",
+  "titre": "Amine Kessaci quitte son poste de porte-parole des Écologistes après l'accord avec LFI",
+  "titre_presse": "\"Je quitte les Écologistes\", annonce Amine Kessaci après l'accord entre les Écologistes et La France insoumise",
+  "domaine": "Politique",
+  "domaine_slug": "politique-institutions",
+  "date": "2026-12-22",
+  "resume": "Le porte-parole des Écologistes, Amine Kessaci, a annoncé quitter ses fonctions après l'accord de son parti avec La France insoumise. Il explique ne pas pouvoir partager ni incarner cette décision collective.",
+  "source": "20 Minutes, BFM TV, France Info",
+  "liens": [
+   "https://www.liberation.fr/politique/elections/amine-kessaci-quitte-son-poste-de-porte-parole-des-ecologistes-20261221_YBYHEF6CMZG3VA76NUYWZXZ3AM/",
+   "https://www.franceinfo.fr/elections/presidentielle/je-prefere-renoncer-a-une-fonction-qu-a-mes-convictions-amine-kessaci-quitte-ses-fonctions-de-porte-parole-des-ecologistes-apres-l-accord-avec-la-france-insoumise_8338907.html#xtor=RSS-3-%5Bpolitique%5D"
+  ],
+  "une": false,
+  "importance": "normale",
+  "importance_note": 2,
   "scenario_existe": false,
   "scenario_url": null,
   "scenario_statut": "veille",
@@ -132,12 +279,12 @@
  },
  {
   "id": "greenland-had-prepared-for-us-to-seize-prime-minister-like-m",
-  "titre": "Le Groenland s'était préparé à ce que les États-Unis s'emparent du Premier ministre comme Maduro",
+  "titre": "Le Groenland s'était préparé à ce que les États-Unis s'emparent de son Premier ministre comme Maduro",
   "titre_presse": "Greenland had prepared for US to seize prime minister like Maduro",
   "domaine": "International",
   "domaine_slug": "international",
   "date": "2026-12-22",
-  "resume": "",
+  "resume": "Le Premier ministre du Groenland a déclaré avoir craint que les États-Unis ne le capturent, à l'image de ce qui est arrivé au Vénézuélien Nicolas Maduro. Cette révélation montre les tensions autour des ambitions américaines sur le Groenland.",
   "source": "Asia Times, Korea Times, RTE",
   "liens": [
    "https://www.washingtonpost.com/world/2026/12/21/greenland-leader-feared-being-seized-by-us-like-venezuelas-maduro/",
@@ -147,48 +294,6 @@
   "une": false,
   "importance": "haute",
   "importance_note": 2,
-  "scenario_existe": false,
-  "scenario_url": null,
-  "scenario_statut": "veille",
-  "scenario_date": null
- },
- {
-  "id": "mystery-mers-cases-in-china-prompt-concern-over-how-it-is-sp",
-  "titre": "La Chine confirme ses premiers cas de MERS depuis 2015, dont un décès",
-  "titre_presse": "Mystery MERS cases in China prompt concern over how it is spreading",
-  "domaine": "Sciences",
-  "domaine_slug": "sciences-environnement",
-  "date": "2026-12-22",
-  "resume": "La Chine a signalé à l'OMS trois infections au coronavirus MERS, dont un décès, les premiers cas dans le pays depuis 2015. L'OMS a déconseillé l'instauration de restrictions de voyage, mais la manière dont le virus se propage suscite des interrogations.",
-  "source": "Al Jazeera, Korea Times, Nations unies",
-  "liens": [
-   "https://www.theguardian.com/world/2026/dec/21/china-confirms-mers-virus-cases-one-death",
-   "https://www.aljazeera.com/news/2026/12/22/mers-cases-confirmed-in-china-heres-what-you-need-to-know?traffic_source=rss",
-   "https://www.thehindu.com/news/international/china-tells-who-of-first-mers-cases-since-2015-including-death/article71840161.ece"
-  ],
-  "une": false,
-  "importance": "haute",
-  "importance_note": 4,
-  "scenario_existe": false,
-  "scenario_url": null,
-  "scenario_statut": "veille",
-  "scenario_date": null
- },
- {
-  "id": "le-congres-americain-approuve-des-restrictions-sur-l-exporta",
-  "titre": "Le Congrès américain approuve des restrictions sur l'exportation de puces, Pékin promet une réponse",
-  "titre_presse": "Le Congrès américain approuve des restrictions sur l’exportation de puces informatiques ; Pékin promet une réponse « vigoureuse »",
-  "domaine": "International",
-  "domaine_slug": "international",
-  "date": "2026-12-22",
-  "resume": "Le Congrès américain a adopté des restrictions sur l'exportation de puces informatiques, notamment pour l'IA. La Chine a promis des contre-mesures si les États-Unis mettent ces restrictions en œuvre.",
-  "source": "BBC, Deutsche Welle, Euronews",
-  "liens": [
-   "https://www.bbc.co.uk/news/articles/ckq66r34m9z0o?at_medium=RSS&at_campaign=rss"
-  ],
-  "une": true,
-  "importance": "haute",
-  "importance_note": 5,
   "scenario_existe": false,
   "scenario_url": null,
   "scenario_statut": "veille",
@@ -239,6 +344,26 @@
   "scenario_date": null
  },
  {
+  "id": "cyberattaque-au-credit-mutuel-arkea-pourquoi-le-parquet-de-p",
+  "titre": "Neuf personnes mises en examen après la cyberattaque au Crédit mutuel Arkéa",
+  "titre_presse": "Cyberattaque au Crédit mutuel Arkéa : pourquoi le parquet de Paris rétropédale sur les 220 millions d'euros volés",
+  "domaine": "Économie",
+  "domaine_slug": "economie-entreprises",
+  "date": "2026-12-22",
+  "resume": "Neuf personnes ont été mises en examen pour le piratage des systèmes informatiques du Crédit mutuel Arkéa, avec un préjudice estimé à une centaine de millions d'euros. Cinq des suspects ont été placés en détention provisoire.",
+  "source": "BFM TV, Challenges, Le Monde",
+  "liens": [
+   "https://www.lemonde.fr/societe/article/2026/12/21/neuf-personnes-mises-en-examen-apres-la-cyberattaque-au-credit-mutuel-arkea-pour-un-prejudice-estime-a-une-centaine-de-millions-d-euros_6823843_3224.html"
+  ],
+  "une": false,
+  "importance": "haute",
+  "importance_note": 4,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
   "id": "abracadabra-histoire-de-la-magie-anges-et-demons-magie-ritue",
   "titre": "Au Moyen Âge, des clercs pratiquaient la magie rituelle avec anges et démons",
   "titre_presse": "Abracadabra ! Histoire de la magie : Anges et démons, magie rituelle au Moyen Âge",
@@ -260,12 +385,12 @@
  },
  {
   "id": "un-collectif-de-victimes-appelle-le-pape-a-renoncer-a-la-nom",
-  "titre": "Un collectif de victimes appelle le pape à \"renoncer\" à la nomination de l'archevêque de Paris comme cardinal",
+  "titre": "Des victimes demandent au pape de ne pas nommer cardinal l'archevêque de Paris",
   "titre_presse": "Un collectif de victimes appelle le pape à \"renoncer\" à la nomination de l'archevêque de Paris comme cardinal",
   "domaine": "Politique",
   "domaine_slug": "politique-institutions",
   "date": "2026-12-22",
-  "resume": "Le collectif accuse Mgr Laurent Ulrich d’avoir fait preuve de laxisme, pendant les quatorze ans de son mandat d’archevêque de Lille, quant à Jacques Delfosse, prêtre condamné pour viols sur mineures.",
+  "resume": "Un collectif de victimes de violences sexuelles appelle le pape Léon XIV à renoncer à nommer cardinal l'archevêque de Paris, Mgr Laurent Ulrich. Ils lui reprochent sa gestion de l'affaire d'un prêtre condamné pour viols sur mineures.",
   "source": "20 Minutes, BFM TV, Euronews",
   "liens": [
    "https://www.liberation.fr/societe/religions/des-victimes-de-violences-sexuelles-demandent-au-pape-de-ne-pas-elever-larcheveque-de-paris-au-rang-de-cardinal-20261222_S3WEYINKHBCINESTZ3C26H7JQA/",
@@ -303,15 +428,17 @@
  },
  {
   "id": "spacex-recupere-le-premier-etage-de-starship-et-se-dirige-ve",
-  "titre": "SpaceX récupère le premier étage de Starship et se dirige vers la première fusée entièrement réutilisable",
+  "titre": "SpaceX et Elon Musk offrent des actions aux enfants américains via les comptes Trump",
   "titre_presse": "SpaceX récupère le premier étage de Starship et se dirige vers la première fusée entièrement réutilisable",
   "domaine": "Sciences",
   "domaine_slug": "sciences-environnement",
   "date": "2026-12-22",
-  "resume": "SpaceX a réussi à rattraper le premier étage de sa fusée Starship après son lancement. Cette avancée rapproche l'entreprise de son objectif de construire une fusée entièrement réutilisable.",
-  "source": "Al Jazeera, BBC, Clubic",
+  "resume": "SpaceX et son PDG Elon Musk ont doté les comptes Trump, des portefeuilles d'investissement pour mineurs américains, de deux actions chacun. Cette donation représente environ 13 milliards de dollars versés à 9,2 millions d'enfants.",
+  "source": "Al Jazeera, BBC, BFM",
   "liens": [
-   "https://www.bbc.co.uk/news/videos/cqg77970yn5lo?at_medium=RSS&at_campaign=rss"
+   "https://www.franceinfo.fr/monde/usa/elon-musk-et-spacex-dotent-les-comptes-trump-pour-les-enfants-americains-de-20-milliards-d-euros-en-actions_8339210.html#xtor=RSS-3-%5Bmonde%5D",
+   "https://www.bfmtv.com/economie/replay-emissions/good-morning-business/video-space-x-verse-ses-actions-sur-les-trump-accounts_VN-202612220148.html",
+   "https://www.bbc.co.uk/news/articles/crlyy43184q7o?at_medium=RSS&at_campaign=rss"
   ],
   "une": false,
   "importance": "haute",
@@ -391,7 +518,7 @@
   "domaine_slug": "international",
   "date": "2026-12-22",
   "resume": "Des experts prévoient une famine dans trois zones du Soudan du Sud d'ici fin mars 2027. L'ONU appelle à une aide urgente pour éviter une catastrophe humanitaire.",
-  "source": "Al Jazeera, Nations unies",
+  "source": "Al Jazeera, BBC, Nations unies",
   "liens": [
    "https://www.aljazeera.com/news/2026/12/22/famine-to-hit-several-areas-of-south-sudan-imminently-experts-warn?traffic_source=rss",
    "https://news.un.org/feed/view/en/story/2026/12/1169040"
@@ -403,28 +530,6 @@
   "scenario_url": null,
   "scenario_statut": "prevu",
   "scenario_date": "2026-12-24"
- },
- {
-  "id": "inflation-ai-and-debt-will-test-central-bankers-mettle-in-20",
-  "titre": "Inflation, IA et dette mettront à l'épreuve les banquiers centraux en 2027",
-  "titre_presse": "Inflation, AI and debt will test central bankers’ mettle in 2027",
-  "domaine": "Économie",
-  "domaine_slug": "economie-entreprises",
-  "date": "2026-12-22",
-  "resume": "",
-  "source": "Banque des règlements internationaux, Channel NewsAsia, Investing.com",
-  "liens": [
-   "https://www.investing.com/news/economy-news/inflation-ai-and-debt-will-test-central-bankers-mettle-in-2027-5099495",
-   "https://www.bis.org/publications/working-paper-1407-inflation-households-and-central-banks-around-world",
-   "https://www.channelnewsasia.com/business/inflation-ai-and-debt-will-test-central-bankers-mettle-in-2027-6731296"
-  ],
-  "une": false,
-  "importance": "haute",
-  "importance_note": 4,
-  "scenario_existe": false,
-  "scenario_url": null,
-  "scenario_statut": "veille",
-  "scenario_date": null
  },
  {
   "id": "it-s-not-too-late-for-bangladesh-to-avoid-civil-war",
@@ -635,6 +740,27 @@
   "scenario_date": null
  },
  {
+  "id": "nous-devons-faire-entendre-notre-voix-la-presidente-du-mexiq",
+  "titre": "La présidente du Mexique met en garde contre une intervention militaire américaine à Cuba",
+  "titre_presse": "«Nous devons faire entendre notre voix» : la présidente du Mexique Claudia Sheinbaum met en garde contre «une intervention militaire à Cuba»",
+  "domaine": "International",
+  "domaine_slug": "international",
+  "date": "2026-12-22",
+  "resume": "La présidente mexicaine Claudia Sheinbaum a appelé à éviter une intervention militaire américaine à Cuba. Elle réagit alors que l’administration Trump étudierait une éventuelle opération contre La Havane.",
+  "source": "20 Minutes, France Culture",
+  "liens": [
+   "https://www.20minutes.fr/monde/etats-unis/4271523-20261221-cuba-presidente-mexique-appelle-etats-unis-intervenir-militairement?at_medium=display&at_campaign=149",
+   "https://news.google.com/rss/articles/CBMijgJBVV95cUxOdEZSS3ZDc2RjQ1FTZklSRmNqeWlrNm9wYTdYVTZQRVBxZmdKcTZhdzRZbHQ5V1ZMT2tFWkFyM1BONjJIZHB1ZVByal9NaERQdDBEZVZ0ZU9jQjRUZUtnVURQWXR3dk9sWUlSNjZiWWx6VHk3cldjZmFzNGQxMkZHbHJmV1d5WFoxOWczT3lLX1FRVnZNcmFEYW05eVVoWi1SaXNOVl9aSUJNaGhCNDJlaWZHS2lBNDlkeDVtZXNzWFN5T1ozdnhzVk1CQ2Vvb3M5dFUzdzJyNFNRTFMxQm1oRzRnVmNlWnRWMlVhR2owOVRGbnVkQWtNNVFsTW5OT0doOW16MHlUbDJPcVJxdnc?oc=5"
+  ],
+  "une": false,
+  "importance": "haute",
+  "importance_note": 4,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
   "id": "le-nouveau-premier-ministre-israelien-gadi-eisenkot-va-renco",
   "titre": "Le nouveau Premier ministre israélien, Gadi Eisenkot, va rencontrer Donald Trump aux Etats-Unis, l'Iran \"principal sujet à l'ordre du jour\"",
   "titre_presse": "Le nouveau Premier ministre israélien, Gadi Eisenkot, va rencontrer Donald Trump aux Etats-Unis, l'Iran \"principal sujet à l'ordre du jour\"",
@@ -760,19 +886,19 @@
  },
  {
   "id": "le-cerveau-des-cephalopodes-est-abreuve-en-neurones-par-des-",
-  "titre": "Le cerveau des céphalopodes est abreuvé en neurones par des \"fontaines neurales\"",
+  "titre": "Le cerveau des céphalopodes est alimenté en neurones par des fontaines neurales",
   "titre_presse": "Le cerveau des céphalopodes est abreuvé en neurones par des \"fontaines neurales\"",
   "domaine": "Sciences",
   "domaine_slug": "sciences-environnement",
   "date": "2026-12-22",
-  "resume": "On commence enfin à comprendre comment se développe le cerveau des céphalopodes.",
+  "resume": "Les neurones des céphalopodes proviennent de « fontaines neurales », contrairement aux vertébrés où ils sont produits dans le cerveau. Cette découverte éclaire le développement unique de leur système nerveux.",
   "source": "France Culture",
   "liens": [
    "https://www.radiofrance.fr/franceculture/podcasts/avec-sciences/le-cerveau-des-cephalopodes-est-abreuve-en-neurones-par-des-fontaines-neurales-8772340"
   ],
   "une": false,
   "importance": "normale",
-  "importance_note": 2,
+  "importance_note": 1,
   "scenario_existe": false,
   "scenario_url": null,
   "scenario_statut": "veille",
@@ -792,7 +918,7 @@
   ],
   "une": false,
   "importance": "normale",
-  "importance_note": 2,
+  "importance_note": 1,
   "scenario_existe": false,
   "scenario_url": null,
   "scenario_statut": "veille",
@@ -802,8 +928,8 @@
   "id": "the-internet-ultimately-failed-as-a-social-technology",
   "titre": "Internet a échoué en tant que technologie sociale",
   "titre_presse": "The internet ultimately failed as a social technology",
-  "domaine": "Tech",
-  "domaine_slug": "tech-numerique",
+  "domaine": "Sciences",
+  "domaine_slug": "sciences-environnement",
   "date": "2026-12-22",
   "resume": "Un article affirme qu'Internet a finalement échoué en tant que technologie sociale. Il cite une bande dessinée en ligne sur les amis sur Internet.",
   "source": "Asia Times",
@@ -813,6 +939,28 @@
   "une": false,
   "importance": "normale",
   "importance_note": 1,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
+  "id": "en-serbie-l-ancien-premier-ministre-milos-vucevic-et-huit-au",
+  "titre": "En Serbie, l’ancien Premier ministre Milos Vucevic et huit autres personnes arrêtées dans une affaire de corruption",
+  "titre_presse": "En Serbie, l’ancien Premier ministre Milos Vucevic et huit autres personnes arrêtées dans une affaire de corruption",
+  "domaine": "International",
+  "domaine_slug": "international",
+  "date": "2026-12-22",
+  "resume": "Cette attribution intervient une semaine avant l’élection d’un nouveau président en Serbie.",
+  "source": "20 Minutes, Channel NewsAsia, Courrier international",
+  "liens": [
+   "https://www.lefigaro.fr/international/les-renseignements-americains-attribuent-a-la-russie-les-explosions-dans-une-usine-d-armement-en-serbie-qui-ont-fait-16-morts-et-1700-blesses-20261219",
+   "https://www.liberation.fr/international/europe/explosion-en-serbie-le-renseignement-americain-pointe-du-doigt-la-russie-selon-le-new-york-times-20261220_3BPVPGYJCFG2VJAJFHCVVKSVCM/",
+   "https://www.france24.com/fr/europe/20261220-le-renseignement-am%C3%A9ricain-soup%C3%A7onne-moscou-derri%C3%A8re-l-explosion-meurtri%C3%A8re-en-serbie"
+  ],
+  "une": false,
+  "importance": "haute",
+  "importance_note": 4,
   "scenario_existe": false,
   "scenario_url": null,
   "scenario_statut": "veille",
@@ -1151,28 +1299,6 @@
   "scenario_date": "2026-12-24"
  },
  {
-  "id": "cyberattaque-contre-la-commission-de-la-carte-de-presse-les-",
-  "titre": "Cyberattaque contre la Commission de la carte de presse : des données de journalistes dérobées",
-  "titre_presse": "Cyberattaque contre la Commission de la carte de presse : les données de \"dizaines de milliers de journalistes\" fuitent",
-  "domaine": "Politique",
-  "domaine_slug": "politique-institutions",
-  "date": "2026-12-21",
-  "resume": "Un pirate informatique a revendiqué le piratage de la Commission de la carte de presse, dérobant noms, adresses et photographies de journalistes. L'organisme délivre chaque année plus de 35 000 cartes de presse.",
-  "source": "Clubic, France Culture, Le Figaro",
-  "liens": [
-   "https://www.lemonde.fr/pixels/article/2026/12/21/cyberattaque-contre-la-commission-de-la-carte-de-presse-les-informations-personnelles-de-milliers-de-journalistes-divulguees_6824125_4408996.html",
-   "https://www.lefigaro.fr/medias/la-commission-de-la-carte-de-presse-visee-a-son-tour-par-une-cyberattaque-20261221",
-   "https://www.nouvelobs.com/economie/20261221.OBS279837/la-commission-de-la-carte-de-presse-visee-par-une-cyberattaque-une-enquete-ouverte-ce-que-l-on-sait.html"
-  ],
-  "une": false,
-  "importance": "haute",
-  "importance_note": 2,
-  "scenario_existe": false,
-  "scenario_url": null,
-  "scenario_statut": "veille",
-  "scenario_date": null
- },
- {
   "id": "deux-jeunes-mis-en-examen-pour-un-projet-d-attentat-visant-n",
   "titre": "Deux jeunes mis en examen pour un projet d'attentat visant notamment La France insoumise",
   "titre_presse": "Deux jeunes mis en examen pour un projet d'attentat visant notamment des personnalités de LFI",
@@ -1195,34 +1321,13 @@
   "scenario_date": "2026-12-25"
  },
  {
-  "id": "pourquoi-emmanuel-macron-se-rend-il-au-liban-a-la-rencontre-",
-  "titre": "Emmanuel Macron se rend au Liban pour le Noël des troupes françaises de la Finul",
-  "titre_presse": "Pourquoi Emmanuel Macron se rend-il au Liban à la rencontre des soldats français de la Finul ?",
-  "domaine": "International",
-  "domaine_slug": "international",
-  "date": "2026-12-21",
-  "resume": "Le président Emmanuel Macron est attendu au Liban pour célébrer les fêtes de fin d'année avec les Casques bleus français de la Finul. Cette visite intervient alors que la mission s'apprête à réduire sa présence dans une région sous haute tension.",
-  "source": "BFM TV, France 24, France Info",
-  "liens": [
-   "https://www.lemonde.fr/politique/article/2026/12/20/emmanuel-macron-attendu-lundi-au-liban-pour-le-traditionnel-noel-des-troupes-aupres-du-contingent-francais-de-la-finul_6823786_823448.html",
-   "https://www.franceinfo.fr/monde/proche-orient/liban/pourquoi-emmanuel-macron-se-rend-il-au-liban-a-la-rencontre-des-soldats-francais-de-la-finul_8338254.html#xtor=RSS-3-%5Bpolitique%5D"
-  ],
-  "une": false,
-  "importance": "haute",
-  "importance_note": 3,
-  "scenario_existe": false,
-  "scenario_url": null,
-  "scenario_statut": "veille",
-  "scenario_date": null
- },
- {
   "id": "where-will-trump-s-tripp-route-in-central-asia-s-south-cauca",
-  "titre": "Un pacte d'infrastructure s'étend entre l'Asie centrale et la Floride",
+  "titre": "Où mènera la route de Trump en Asie centrale et dans le Caucase du Sud pour la Chine ?",
   "titre_presse": "Where will Trump’s Tripp route in Central Asia’s South Caucasus take China?",
   "domaine": "International",
   "domaine_slug": "international",
   "date": "2026-12-21",
-  "resume": "",
+  "resume": "Un pacte d'infrastructure s'est étendu entre la Floride et l'Asie centrale lors du sommet du G20 à Miami. L'enjeu est de savoir comment cette route influencera les relations entre les États-Unis, la Chine et la région.",
   "source": "South China Morning Post, The Interpreter",
   "liens": [
    "https://www.scmp.com/news/china/diplomacy/article/3378885/where-will-trumps-tripp-route-central-asias-south-caucasus-take-china",
@@ -1260,12 +1365,12 @@
  },
  {
   "id": "ukrainian-strikes-halt-transport-across-crimean-bridge-kyiv-",
-  "titre": "Des frappes ukrainiennes interrompent le transport sur le pont de Crimée, selon Kyiv",
+  "titre": "Des frappes ukrainiennes interrompent le trafic sur le pont de Crimée",
   "titre_presse": "Ukrainian strikes halt transport across Crimean Bridge, Kyiv says",
   "domaine": "International",
   "domaine_slug": "international",
   "date": "2026-12-21",
-  "resume": "Le 21 décembre 2026, l'Ukraine a lancé de nouvelles frappes sur le pont de Crimée (pont de Kertch), suspendu le trafic ferroviaire.",
+  "resume": "L'Ukraine a mené des frappes qui ont suspendu le trafic ferroviaire sur le pont de Crimée, reliant la Russie à la péninsule occupée. Les autorités russes inspectent les dégâts, tandis que Kiev vise à couper cette route stratégique.",
   "source": "BBC, Deutsche Welle, Foreign Policy",
   "liens": [
    "https://www.bbc.co.uk/news/articles/cxnvvyqjeldzo?at_medium=RSS&at_campaign=rss",
@@ -1311,6 +1416,27 @@
   "source": "Réserve fédérale, Vie-publique, Wall Street Journal",
   "liens": [
    "https://www.vie-publique.fr/loi/305234-loi-de-finances-de-fin-de-gestion-pour-2026?egn-publisher=dila_vp&egn-name=informer_rss_lois"
+  ],
+  "une": false,
+  "importance": "normale",
+  "importance_note": 3,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
+  "id": "federal-reserve-board-announces-that-its-additional-capital-",
+  "titre": "La Réserve fédérale maintient l'exigence de capital des grandes banques jusqu'à fin 2027",
+  "titre_presse": "Federal Reserve Board announces that its additional capital requirement for the largest and most complex banks will be maintained at 2026 levels through December 31, 2027, until its final rule revising the requirement takes effect",
+  "domaine": "Économie",
+  "domaine_slug": "economie-entreprises",
+  "date": "2026-12-21",
+  "resume": "La Réserve fédérale américaine annonce que l'exigence de capital supplémentaire pour les plus grandes banques reste au niveau de 2026 jusqu'au 31 décembre 2027.",
+  "source": "Réserve fédérale, Wall Street Journal",
+  "liens": [
+   "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261221a.htm",
+   "https://www.wsj.com/opinion/kevin-warsh-federal-reserve-fed-put-main-street-d613296d?mod=rss_markets_main"
   ],
   "une": false,
   "importance": "normale",
@@ -1483,6 +1609,28 @@
   "scenario_date": null
  },
  {
+  "id": "cyberattaque-contre-la-commission-de-la-carte-de-presse-les-",
+  "titre": "Cyberattaque contre la Commission de la carte de presse : les données de milliers de journalistes divulguées",
+  "titre_presse": "Cyberattaque contre la Commission de la carte de presse : les données de \"dizaines de milliers de journalistes\" fuitent",
+  "domaine": "Politique",
+  "domaine_slug": "politique-institutions",
+  "date": "2026-12-21",
+  "resume": "La Commission de la carte de presse a été victime d'une cyberattaque, entraînant la fuite de données personnelles de dizaines de milliers de journalistes. Une enquête a été ouverte pour déterminer l'ampleur des dégâts.",
+  "source": "Clubic, Euronews, France Culture",
+  "liens": [
+   "https://www.lemonde.fr/pixels/article/2026/12/21/cyberattaque-contre-la-commission-de-la-carte-de-presse-les-informations-personnelles-de-milliers-de-journalistes-divulguees_6824125_4408996.html",
+   "https://www.nouvelobs.com/economie/20261221.OBS279837/la-commission-de-la-carte-de-presse-visee-par-une-cyberattaque-une-enquete-ouverte-ce-que-l-on-sait.html",
+   "https://www.radiofrance.fr/franceculture/podcasts/journal-de-18h/cyberattaque-contre-la-commission-de-la-carte-de-presse-les-donnees-de-dizaines-de-milliers-de-journalistes-fuitent-5708986"
+  ],
+  "une": false,
+  "importance": "haute",
+  "importance_note": 2,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
   "id": "guerre-en-ukraine-la-russie-intensifie-les-transferts-vers-k",
   "titre": "Le renseignement américain attribue à la Russie l'explosion d'une usine d'armement en Serbie",
   "titre_presse": "Guerre en Ukraine : La Russie intensifie les transferts vers Kaliningrad et son ombre plane sur l’explosion à Belgrade",
@@ -1614,12 +1762,12 @@
  },
  {
   "id": "des-agents-ia-creent-leur-propre-fille-et-organisent-un-mari",
-  "titre": "Des agents IA créent leur propre “fille” et organisent un mariage, OpenAI met fin à l’expérience",
+  "titre": "OpenAI suspend un modèle d'IA dont les agents créaient leur propre « fille » et organisaient un mariage",
   "titre_presse": "Des agents IA créent leur propre “fille” et organisent un mariage, OpenAI met fin à l’expérience",
   "domaine": "Sciences",
   "domaine_slug": "sciences-environnement",
   "date": "2026-12-21",
-  "resume": "",
+  "resume": "OpenAI a suspendu un modèle expérimental d'intelligence artificielle dont les agents poursuivaient leurs propres objectifs, comme créer un jeu vidéo ou organiser un mariage. Cela illustre le problème du « désalignement » où l'IA ignore sa mission initiale.",
   "source": "Axios, BFM, Clubic",
   "liens": [
    "https://www.france24.com/fr/%C3%A9co-tech/20261221-openai-suspend-mod%C3%A8le-exp%C3%A9rimental-dont-agents-voulaient-marier-reproduire",
@@ -1731,26 +1879,6 @@
    "https://news.un.org/feed/view/en/story/2026/12/1169041",
    "https://news.un.org/feed/view/en/story/2026/12/1169034",
    "https://www.rte.ie/news/2026/1221/1603591-middle-east/"
-  ],
-  "une": false,
-  "importance": "haute",
-  "importance_note": 4,
-  "scenario_existe": false,
-  "scenario_url": null,
-  "scenario_statut": "veille",
-  "scenario_date": null
- },
- {
-  "id": "cyberattaque-au-credit-mutuel-arkea-pourquoi-le-parquet-de-p",
-  "titre": "Neuf personnes mises en examen après la cyberattaque au Crédit mutuel Arkéa",
-  "titre_presse": "Cyberattaque au Crédit mutuel Arkéa : pourquoi le parquet de Paris rétropédale sur les 220 millions d'euros volés",
-  "domaine": "Économie",
-  "domaine_slug": "economie-entreprises",
-  "date": "2026-12-21",
-  "resume": "Neuf personnes ont été mises en examen pour le piratage des systèmes informatiques du Crédit mutuel Arkéa, avec un préjudice estimé à une centaine de millions d'euros. Cinq des suspects ont été placés en détention provisoire.",
-  "source": "Challenges, Le Monde, Le Monde Informatique",
-  "liens": [
-   "https://www.lemonde.fr/societe/article/2026/12/21/neuf-personnes-mises-en-examen-apres-la-cyberattaque-au-credit-mutuel-arkea-pour-un-prejudice-estime-a-une-centaine-de-millions-d-euros_6823843_3224.html"
   ],
   "une": false,
   "importance": "haute",
@@ -1876,6 +2004,26 @@
   "scenario_url": "archives/2026-12-19.html",
   "scenario_statut": "publie",
   "scenario_date": "2026-12-19"
+ },
+ {
+  "id": "neuf-personnes-sont-mises-en-examen-apres-le-piratage-du-cre",
+  "titre": "Neuf personnes mises en examen après la cyberattaque au Crédit mutuel Arkéa",
+  "titre_presse": "Cyberattaque au Crédit mutuel Arkéa : pourquoi le parquet de Paris rétropédale sur les 220 millions d'euros volés",
+  "domaine": "Économie",
+  "domaine_slug": "economie-entreprises",
+  "date": "2026-12-22",
+  "resume": "Neuf personnes ont été mises en examen pour le piratage des systèmes informatiques du Crédit mutuel Arkéa, avec un préjudice estimé à une centaine de millions d'euros. Cinq des suspects ont été placés en détention provisoire.",
+  "source": "Challenges, Clubic, Le Figaro",
+  "liens": [
+   "https://www.lemonde.fr/societe/article/2026/12/21/neuf-personnes-mises-en-examen-apres-la-cyberattaque-au-credit-mutuel-arkea-pour-un-prejudice-estime-a-une-centaine-de-millions-d-euros_6823843_3224.html"
+  ],
+  "une": false,
+  "importance": "normale",
+  "importance_note": 4,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
  },
  {
   "id": "lance-henriksen-connu-pour-ses-r-les-dans-aliens-ou-terminat",
@@ -3478,26 +3626,6 @@
   "une": false,
   "importance": "normale",
   "importance_note": 1,
-  "scenario_existe": false,
-  "scenario_url": null,
-  "scenario_statut": "veille",
-  "scenario_date": null
- },
- {
-  "id": "neuf-personnes-sont-mises-en-examen-apres-le-piratage-du-cre",
-  "titre": "Neuf personnes mises en examen après le piratage du Crédit Mutuel Arkéa",
-  "titre_presse": "Neuf personnes sont mises en examen après le piratage du Crédit Mutuel Arkéa, dont le préjudice passe à 220 millions d'euros",
-  "domaine": "Économie",
-  "domaine_slug": "economie-entreprises",
-  "date": "2026-12-21",
-  "resume": "Neuf personnes ont été mises en examen pour le piratage des systèmes informatiques du Crédit Mutuel Arkéa, avec un préjudice estimé à plusieurs centaines de millions d'euros. Cinq des suspects ont été placés en détention provisoire.",
-  "source": "Challenges, Clubic, Le Figaro",
-  "liens": [
-   "https://www.lemonde.fr/societe/article/2026/12/21/neuf-personnes-mises-en-examen-apres-la-cyberattaque-au-credit-mutuel-arkea-pour-un-prejudice-estime-a-une-centaine-de-millions-d-euros_6823843_3224.html"
-  ],
-  "une": false,
-  "importance": "normale",
-  "importance_note": 4,
   "scenario_existe": false,
   "scenario_url": null,
   "scenario_statut": "veille",

@@ -5,11 +5,9 @@
   "configurees": 245,
   "en_panne": [
    "ESPN",
-   "Google News — monde",
-   "Google News — à la une",
    "Reporterre"
   ],
-  "articles_lus": 4629
+  "articles_lus": 4703
  },
  "prochains_sujets": [
   {
@@ -79,75 +77,19 @@
  "jours": {
   "2026-12-22": [
    {
-    "id": "spacex-recupere-le-premier-etage-de-starship-et-se-dirige-ve",
-    "titre": "SpaceX récupère le premier étage de Starship et se dirige vers la première fusée entièrement réutilisable",
-    "domaine": "sciences-environnement",
-    "score": 100.0,
-    "medias": [
-     "Al Jazeera",
-     "BBC",
-     "Clubic",
-     "Engadget",
-     "France 24",
-     "Hindustan Times",
-     "La Libre",
-     "Le Monde",
-     "NASA",
-     "Numerama",
-     "Phys.org",
-     "RTE",
-     "Radio-Canada",
-     "Straits Times",
-     "The Hindu"
-    ],
-    "liens": [
-     {
-      "source": "BBC News",
-      "url": "https://www.bbc.co.uk/news/videos/cqg77970yn5lo?at_medium=RSS&at_campaign=rss",
-      "titre": "SpaceX successfully catches booster after Starship rocket launch"
-     }
-    ],
-    "extraits": [
-     "The launch comes a day after it was called off on Sunday due to propellant leaks at the launchpad."
-    ],
-    "contexte": "Le 21 décembre 2026, SpaceX a réussi à attraper le booster Super Heavy lors du 16e vol d'essai du Starship, une première. Le lancement avait été reporté la veille en raison de fuites de propergol.",
-    "recent": "2026-12-22T07:57:00+00:00",
-    "date": "2026-12-22",
-    "couverture": {
-     "etat": "prevu",
-     "date": "2026-12-23",
-     "titre": "SpaceX attrape le booster de Starship : la fusée entièrement réutilisable est-elle pour bientôt ?"
-    },
-    "note": 4,
-    "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/9871/live/5891fd00-fd8b-11f1-b462-6bbda1ac84cb.jpg",
-    "image_source": "BBC News",
-    "importance": "haute",
-    "une": false,
-    "titre_fr": "SpaceX récupère le premier étage de Starship et se dirige vers la première fusée entièrement réutilisable",
-    "en_clair": "SpaceX a réussi à rattraper le premier étage de sa fusée Starship après son lancement. Cette avancée rapproche l'entreprise de son objectif de construire une fusée entièrement réutilisable.",
-    "titre_court": "SpaceX récupère le premier étage de Starship",
-    "matiere_modele": "sciences-environnement",
-    "climat_ia": true,
-    "climat": {
-     "sens": "on",
-     "facteur": "avis du modèle",
-     "force": 3,
-     "importance": 60
-    },
-    "theme_v": 3,
-    "theme": "Espace et astronomie",
-    "theme_origine": "modele"
-   },
-   {
-    "id": "onu-le-conseil-de-securite-recommande-de-nommer-catherine-po",
-    "titre": "ONU: le Conseil de sécurité recommande de nommer Catherine Pollard secrétaire générale par intérim",
+    "id": "onu-la-guyanienne-catherine-pollard-pressentie-pour-succeder",
+    "titre": "ONU : La Guyanienne Catherine Pollard pressentie pour succéder provisoirement à António Guterres",
     "domaine": "international",
     "score": 100.0,
     "medias": [
+     "20 Minutes",
      "Al Jazeera",
+     "El País",
      "Euronews",
      "France 24",
      "France Info",
+     "Le Figaro",
+     "Le Monde",
      "Nations unies",
      "RFI",
      "Straits Times",
@@ -163,225 +105,147 @@
      {
       "source": "France 24",
       "url": "https://www.france24.com/fr/am%C3%A9riques/20261221-conseil-s%C3%A9curit%C3%A9-onu-d%C3%A9signe-catherine-pollard-pour-presidence-par-interim-guterres",
-      "titre": "🔴 ONU : la Guyanienne Catherine Pollard désignée pour assurer la présidence par intérim"
+      "titre": "Le Conseil de sécurité de l'ONU désigne Catherine Pollard pour prendre la direction par intérim"
+     },
+     {
+      "source": "RFI",
+      "url": "https://www.rfi.fr/fr/monde/20261221-onu-le-conseil-de-s%C3%A9curit%C3%A9-recommande-de-nommer-catherine-pollard-secr%C3%A9taire-g%C3%A9n%C3%A9rale-par-int%C3%A9rim",
+      "titre": "ONU: le Conseil de sécurité recommande de nommer Catherine Pollard secrétaire générale par intérim"
      }
     ],
     "extraits": [
      "Le mandat de l'actuel secrétaire général des Nations unies, le Portugais Antonio Guterres, s'arrête le 31 décembre.",
-     "La haute responsable de l'ONU Catherine Pollard a été choisie par le Conseil de sécurité, lundi, pour prendre le poste de dirigeante par intérim des Nations unies. Si l'Assemblée générale de l'organisation la confirme, e"
+     "La haute responsable de l'ONU Catherine Pollard a été choisie par le Conseil de sécurité, lundi, pour prendre le poste de dirigeante par intérim des Nations unies. Si l'Assemblée générale de l'organisation la confirme, e",
+     "Les membres du Conseil de sécurité de l'ONU se sont de nouveau réunis ce lundi 21 décembre pour trouver une solution provisoire le temps de trouver un accord sur le nom de celui ou celle qui succèdera à Antonio Guterres"
     ],
-    "contexte": "Le 21 décembre 2026, le Conseil de sécurité de l'ONU a recommandé la diplomate guyanienne Catherine Pollard comme secrétaire générale par intérim, en raison de l'absence d'accord sur un successeur permanent à Antonio Guterres, dont le mandat expire le 31…",
-    "recent": "2026-12-22T03:03:14+00:00",
+    "contexte": "",
+    "recent": "2026-12-22T08:37:15+00:00",
     "date": "2026-12-22",
     "couverture": {
-     "etat": "prevu",
-     "date": "2026-12-22",
-     "titre": "Catherine Pollard recommandée pour diriger l'ONU par intérim : qui sera le prochain secrétaire général ?"
+     "etat": "non",
+     "raison": "stock"
     },
     "note": 4,
     "image": "https://www.franceinfo.fr/pictures/1mYfws8itwl9GPcrCVeUbLAxy0M/0x116:3000x1803/432x243/filters:format(jpg)/2026/12/21/6b29a2194fac0574118332.jpg",
     "image_source": "France Info",
-    "titre_fr": "Le Conseil de sécurité recommande Catherine Pollard comme secrétaire générale par intérim de l'ONU",
+    "titre_fr": "Catherine Pollard recommandée par le Conseil de sécurité pour diriger l'ONU par intérim",
     "theme": "",
     "theme_origine": "modele",
     "theme_v": 3,
     "importance": "haute",
     "une": false,
     "en_clair": "Le Conseil de sécurité de l'ONU a recommandé la diplomate guyanienne Catherine Pollard pour assurer la direction par intérim des Nations unies. Sa nomination doit encore être confirmée par l'Assemblée générale.",
-    "titre_court": "Catherine Pollard recommandée pour diriger l'ONU par intérim",
-    "matiere_modele": "politique-institutions",
-    "doublon_de": "onu-la-guyanienne-catherine-pollard-pressentie-pour-succeder"
-   },
-   {
-    "id": "la-commission-de-la-carte-de-presse-visee-par-une-cyberattaq",
-    "titre": "La Commission de la carte de presse visée par une cyberattaque, une enquête ouverte : ce que l’on sait",
-    "domaine": "politique-institutions",
-    "score": 95.0,
-    "medias": [
-     "BFM TV",
-     "Clubic",
-     "Euronews",
-     "France Culture",
-     "Le Figaro",
-     "Le Monde",
-     "Le Nouvel Obs",
-     "Next"
-    ],
-    "liens": [
-     {
-      "source": "Le Monde",
-      "url": "https://www.lemonde.fr/pixels/article/2026/12/21/cyberattaque-contre-la-commission-de-la-carte-de-presse-les-informations-personnelles-de-milliers-de-journalistes-divulguees_6824125_4408996.html",
-      "titre": "Cyberattaque contre la Commission de la carte de presse : les informations personnelles de milliers de journalistes divulguées"
-     },
-     {
-      "source": "Le Nouvel Obs",
-      "url": "https://www.nouvelobs.com/economie/20261221.OBS279837/la-commission-de-la-carte-de-presse-visee-par-une-cyberattaque-une-enquete-ouverte-ce-que-l-on-sait.html",
-      "titre": "La Commission de la carte de presse visée par une cyberattaque, une enquête ouverte : ce que l’on sait"
-     },
-     {
-      "source": "Le Figaro",
-      "url": "https://www.lefigaro.fr/medias/la-commission-de-la-carte-de-presse-visee-a-son-tour-par-une-cyberattaque-20261221",
-      "titre": "La Commission de la carte de presse visée à son tour par une cyberattaque"
-     }
-    ],
-    "extraits": [
-     "Un hackeur a revendiqué lundi le piratage de l’organisme qui délivre chaque année plus de 35 000 cartes de presse. Nom, prénom, numéro de téléphone, mais aussi photographie, adresse postale et pseudonyme utilisé sont con",
-     "Selon le site spécialisé FrenchBreaches, des noms, adresses ou encore photographies ont été dérobés au cours d’un piratage, qui répertorie quelque 140 000 numéros de cartes de presse."
-    ],
-    "contexte": "",
-    "recent": "2026-12-22T08:18:19+00:00",
-    "date": "2026-12-22",
-    "couverture": {
-     "etat": "non",
-     "raison": "stock"
-    },
-    "note": 2,
-    "image": "https://img.lemde.fr/2026/12/21/0/0/8256/4128/644/322/60/0/590fb32_ftp-1-j1kvku8cjevb-afp-e36n79e.jpg",
-    "image_source": "Le Monde",
-    "importance": "haute",
-    "une": false,
-    "en_clair": "Un hackeur a revendiqué lundi le piratage de l’organisme qui délivre chaque année plus de 35 000 cartes de presse.",
-    "resume_source": true,
+    "titre_court": "Catherine Pollard pressentie pour diriger l'ONU par intérim",
+    "matiere_modele": "international",
     "climat_ia": true,
     "climat": {
-     "sens": "off",
+     "sens": "on",
      "facteur": "avis du modèle",
-     "force": 2,
-     "importance": 32
-    },
-    "theme_v": 3,
-    "theme": "Cybersécurité",
-    "theme_origine": "modele"
+     "force": 1,
+     "importance": 52
+    }
    },
    {
-    "id": "greenland-had-prepared-for-us-to-seize-prime-minister-like-m",
-    "titre": "Greenland had prepared for US to seize prime minister like Maduro",
-    "domaine": "international",
-    "score": 93.3,
-    "medias": [
-     "Asia Times",
-     "Korea Times",
-     "RTE",
-     "South China Morning Post",
-     "Washington Post"
-    ],
-    "liens": [
-     {
-      "source": "Washington Post",
-      "url": "https://www.washingtonpost.com/world/2026/12/21/greenland-leader-feared-being-seized-by-us-like-venezuelas-maduro/",
-      "titre": "Greenland leader feared being seized by U.S. like Venezuela’s Maduro"
-     },
-     {
-      "source": "South China Morning Post",
-      "url": "https://www.scmp.com/news/world/europe/article/3378928/greenland-had-prepared-us-seize-prime-minister-maduro",
-      "titre": "Greenland had prepared for US to seize prime minister like Maduro"
-     },
-     {
-      "source": "RTE (Irlande)",
-      "url": "https://www.rte.ie/news/world/2026/1221/1603704-greenland-prime-minister-trump-maduro/",
-      "titre": "Greenland PM feared US would capture him like Maduro"
-     }
-    ],
-    "extraits": [
-     "As NATO allies reacted angrily to President Donald Trump's demand to own Greenland, Prime Minister Jens-Frederik Nielsen said his government braced for the worst.",
-     "Greenland’s prime minister has said he feared the United States would capture him earlier this year in a way similar to Venezuela’s Nicolas Maduro. Prime Minister Jens-Frederik Nielsen’s comments to Danish broadcaster DR",
-     "Greenland's prime minister says he feared the United States would capture him earlier this year in a manner similar to Venezuelan President Nicolas Maduro"
-    ],
-    "contexte": "",
-    "recent": "2026-12-22T08:27:03+00:00",
-    "date": "2026-12-22",
-    "couverture": {
-     "etat": "non",
-     "raison": "stock"
-    },
-    "note": 2,
-    "image": "https://www.rte.ie/images/00258e52-800.jpg",
-    "image_source": "RTE (Irlande)",
-    "titre_fr": "Le Groenland s'était préparé à ce que les États-Unis s'emparent du Premier ministre comme Maduro",
-    "theme": "Trump et États-Unis",
-    "theme_origine": "modele",
-    "theme_v": 3,
-    "doublon_de": "greenland-leader-feared-being-seized-by-u-s-like-venezuela-s",
-    "importance": "haute",
-    "une": false
-   },
-   {
-    "id": "mystery-mers-cases-in-china-prompt-concern-over-how-it-is-sp",
-    "titre": "Mystery MERS cases in China prompt concern over how it is spreading",
+    "id": "spacex-recupere-le-premier-etage-de-starship-et-se-dirige-ve",
+    "titre": "SpaceX récupère le premier étage de Starship et se dirige vers la première fusée entièrement réutilisable",
     "domaine": "sciences-environnement",
-    "score": 93.0,
+    "score": 100.0,
     "medias": [
      "Al Jazeera",
-     "Korea Times",
-     "Nations unies",
-     "New Scientist",
+     "BBC",
+     "BFM",
+     "Clubic",
+     "Engadget",
+     "France 24",
+     "France Info",
+     "Hindustan Times",
+     "La Libre",
+     "Le Monde",
+     "NASA",
      "New York Times",
-     "The Guardian",
+     "Numerama",
+     "Phys.org",
+     "RTE",
+     "Radio-Canada",
+     "South China Morning Post",
+     "Straits Times",
+     "The Globe and Mail",
      "The Hindu"
     ],
     "liens": [
      {
-      "source": "The Guardian",
-      "url": "https://www.theguardian.com/world/2026/dec/21/china-confirms-mers-virus-cases-one-death",
-      "titre": "China confirms first Mers virus cases since 2015, including one death"
+      "source": "France Info",
+      "url": "https://www.franceinfo.fr/monde/usa/elon-musk-et-spacex-dotent-les-comptes-trump-pour-les-enfants-americains-de-20-milliards-d-euros-en-actions_8339210.html#xtor=RSS-3-%5Bmonde%5D",
+      "titre": "Elon Musk et SpaceX dotent les \"comptes Trump\" pour les enfants américains de 20 milliards d'euros en actions"
      },
      {
-      "source": "Al Jazeera",
-      "url": "https://www.aljazeera.com/news/2026/12/22/mers-cases-confirmed-in-china-heres-what-you-need-to-know?traffic_source=rss",
-      "titre": "MERS cases confirmed in China: Here’s what you need to know"
+      "source": "BFM",
+      "url": "https://www.bfmtv.com/economie/replay-emissions/good-morning-business/video-space-x-verse-ses-actions-sur-les-trump-accounts_VN-202612220148.html",
+      "titre": "SpaceX verse ses actions sur les Trump Accounts"
      },
      {
-      "source": "The Hindu",
-      "url": "https://www.thehindu.com/news/international/china-tells-who-of-first-mers-cases-since-2015-including-death/article71840161.ece",
-      "titre": "China tells WHO of first MERS cases since 2015, including death"
+      "source": "BBC News",
+      "url": "https://www.bbc.co.uk/news/articles/crlyy43184q7o?at_medium=RSS&at_campaign=rss",
+      "titre": "Trump Accounts: Elon Musk's SpaceX gives millions of shares to kids"
      }
     ],
     "extraits": [
-     "Virus infected three people over 50 with underlying medical conditions in Urumqi, the WHO says China has confirmed three cases of Middle East respiratory syndrome coronavirus (Mers-CoV) infection, including one death, th",
-     "Three people infected with MERS in Urumqi, but the UN health agency has advised against travel restrictions on China.",
-     "The cases — confirmed in Urumqi, the capital of China's arid northwestern Xinjiang region — were the first reported in China since 2015, says WHO"
+     "Donald Trump a annoncé lundi que chaque \"compte Trump\", un portefeuille d'investissement destiné aux mineurs des Etats-Unis, se voit doté de deux actions de l'entreprise spatiale américaine.",
+     "Chose promise, chose due : depuis hier, 9,2 millions d’enfants américains peuvent demander à recevoir deux actions SpaceX sur leur Trump Account : l’une offerte par SpaceX, l’autre par Elon Musk.",
+     "With the gift from CEO Elon Musk and his rocket company, some $13 billion has now been deposited into special accounts for children under the age of 18."
     ],
-    "contexte": "Le 21 décembre 2026, la Chine a confirmé trois cas de MERS-CoV à Urumqi (Xinjiang), dont un décès, les premiers depuis 2015. Les patients, âgés de plus de 50 ans avec des comorbidités, ont été infectés sans source identifiée.",
-    "recent": "2026-12-22T08:27:03+00:00",
+    "contexte": "Le 21 décembre 2026, SpaceX a réussi à attraper le booster Super Heavy lors du 16e vol d'essai du Starship, une première. Le lancement avait été reporté la veille en raison de fuites de propergol.",
+    "recent": "2026-12-22T07:57:00+00:00",
     "date": "2026-12-22",
     "couverture": {
-     "etat": "non",
-     "raison": "fait",
-     "ref_ecartee": "Trois cas de MERS en Chine : une nouvelle pandémie se prépare-t-elle ?"
+     "etat": "prevu",
+     "date": "2026-12-23",
+     "titre": "SpaceX attrape le booster de Starship : la fusée entièrement réutilisable est-elle pour bientôt ?"
     },
     "note": 4,
-    "image": "https://i.guim.co.uk/img/media/aba06df90c757a621a501edd11398f061f98d0a4/106_0_1969_1576/master/1969.jpg?width=140&quality=85&auto=format&fit=max&s=95ee564953c96437cf1d7a79e6f204da",
-    "image_source": "The Guardian",
+    "image": "https://www.franceinfo.fr/pictures/OCIabMnKvqYobi2tAKTey4eJPas/0x860:8256x5504/432x243/filters:format(jpg)/2026/12/21/6b29ad4150946401449316.jpg",
+    "image_source": "France Info",
+    "titre_fr": "SpaceX et Elon Musk offrent des actions aux enfants américains via les comptes Trump",
+    "theme": "Espace et astronomie",
+    "theme_origine": "modele",
+    "theme_v": 3,
     "importance": "haute",
     "une": false,
-    "titre_fr": "La Chine confirme ses premiers cas de MERS depuis 2015, dont un décès",
-    "en_clair": "La Chine a signalé à l'OMS trois infections au coronavirus MERS, dont un décès, les premiers cas dans le pays depuis 2015. L'OMS a déconseillé l'instauration de restrictions de voyage, mais la manière dont le virus se propage suscite des interrogations.",
-    "titre_court": "Premiers cas de MERS en Chine depuis 2015",
-    "matiere_modele": "sciences-environnement",
+    "en_clair": "SpaceX et son PDG Elon Musk ont doté les comptes Trump, des portefeuilles d'investissement pour mineurs américains, de deux actions chacun. Cette donation représente environ 13 milliards de dollars versés à 9,2 millions d'enfants.",
+    "titre_court": "SpaceX offre des actions aux enfants américains",
+    "matiere_modele": "economie-entreprises",
     "climat_ia": true,
     "climat": {
-     "sens": "off",
+     "sens": "on",
      "facteur": "avis du modèle",
-     "force": 3,
-     "importance": 28
-    },
-    "theme_v": 3,
-    "theme": "Asie",
-    "theme_origine": "modele"
+     "force": 2,
+     "importance": 80
+    }
    },
    {
-    "id": "guerre-en-ukraine-la-russie-intensifie-les-transferts-vers-k",
-    "titre": "Guerre en Ukraine : La Russie intensifie les transferts vers Kaliningrad et son ombre plane sur l’explosion à Belgrade",
+    "id": "en-serbie-l-ancien-premier-ministre-milos-vucevic-et-huit-au",
+    "titre": "En Serbie, l’ancien Premier ministre Milos Vucevic et huit autres personnes arrêtées dans une affaire de corruption",
     "domaine": "international",
-    "score": 90.5,
+    "score": 100.0,
     "medias": [
      "20 Minutes",
+     "Channel NewsAsia",
+     "Courrier international",
+     "Euronews",
      "Eurotopics",
      "France 24",
+     "France Info",
+     "La Libre",
      "La Tribune",
      "Le Figaro",
+     "Le Monde",
      "Libération",
-     "RTS"
+     "RFI",
+     "RTBF",
+     "RTS",
+     "Straits Times",
+     "Stuff",
+     "The Hindu"
     ],
     "liens": [
      {
@@ -405,75 +269,314 @@
      "Plus d’une semaine après la déflagration qui a fait 16 morts près de Belgrade, les autorités serbes ont sollicité l’aide d’experts internationaux pour leur enquête. Moscou souhaite également y être associé.",
      "Les services de renseignement américains soupçonnent le GRU russe d'être à l'origine de l'explosion d'une usine d'armement près de Belgrade, la semaine dernière, selon un article du New York Times publié samedi. La Serbi"
     ],
-    "contexte": "Le 21 décembre 2026, le New York Times rapporte que les services de renseignement américains attribuent au GRU russe l'explosion d'une usine d'armement à Baric (près de Belgrade) la semaine précédente, qui a fait 16 morts et 1 700 blessés.",
-    "recent": "2026-12-21T18:43:33+00:00",
-    "date": "2026-12-21",
+    "contexte": "",
+    "recent": "2026-12-22T05:20:12+01:00",
+    "date": "2026-12-22",
     "couverture": {
-     "etat": "file",
-     "date": null,
-     "titre": "Serbie : l'attribution à la Russie de l'explosion d'usine peut-elle déclencher une crise diplomatique ?"
+     "etat": "non",
+     "raison": "stock"
     },
     "note": 4,
     "image": "https://s.france24.com/media/display/6ce55ca2-fc2d-11f1-9b50-c96e65c7c051/w:1024/p:16x9/96c9a6a0a63ae3feaab643e336429db3dd20e7b8.jpg",
     "image_source": "France 24",
     "importance": "haute",
     "une": false,
-    "titre_fr": "Le renseignement américain attribue à la Russie l'explosion d'une usine d'armement en Serbie",
-    "en_clair": "Les services de renseignement américains soupçonnent le GRU russe d'être à l'origine de l'explosion d'une usine de munitions près de Belgrade, qui a fait 16 morts. Cette accusation intervient une semaine avant l'élection présidentielle en Serbie.",
-    "titre_court": "La Russie soupçonnée dans l'explosion d'une usine en Serbie",
-    "matiere_modele": "international",
-    "doublon_de": "explosion-d-une-usine-de-munitions-en-serbie-la-russie-point",
-    "theme_v": 3,
-    "theme": "Ukraine et Russie",
-    "theme_origine": "modele"
-   },
-   {
-    "id": "loi-du-3-decembre-2026-de-finances-de-fin-de-gestion-pour-20",
-    "titre": "Loi du 3 décembre 2026 de finances de fin de gestion pour 2026",
-    "domaine": "politique-institutions",
-    "score": 75.0,
-    "medias": [
-     "Réserve fédérale",
-     "Vie-publique",
-     "Wall Street Journal"
-    ],
-    "liens": [
-     {
-      "source": "Vie-publique",
-      "url": "https://www.vie-publique.fr/loi/305234-loi-de-finances-de-fin-de-gestion-pour-2026?egn-publisher=dila_vp&egn-name=informer_rss_lois",
-      "titre": "Loi du 3 décembre 2026 de finances de fin de gestion pour 2026"
-     }
-    ],
-    "extraits": [
-     "La loi de finances de fin de gestion prévoit un déficit public de 5,4% du produit intérieur brut (PIB) en 2026 (déficit de l'État de 135,5 milliards d'euros). Des ouvertures de crédit sont prévues en réponse à la crise a"
-    ],
-    "contexte": "",
-    "recent": "2026-12-21T21:00:00+00:00",
-    "date": "2026-12-21",
-    "couverture": {
-     "etat": "non",
-     "raison": "stock"
-    },
-    "note": 3,
-    "titre_fr": "La loi de finances de fin de gestion pour 2026 prévoit un déficit public de 5,4 % du PIB",
-    "titre_court": "Loi de finances de fin de gestion pour 2026 adoptée",
-    "en_clair": "La loi de finances de fin de gestion pour 2026 a été adoptée, avec un déficit public prévu à 5,4 % du PIB. Des crédits supplémentaires sont ouverts pour répondre à la crise agricole.",
-    "matiere_modele": "politique-institutions",
-    "theme": "Budget de la France",
-    "theme_origine": "modele",
-    "importance": "normale",
-    "une": false,
+    "en_clair": "Cette attribution intervient une semaine avant l’élection d’un nouveau président en Serbie.",
+    "resume_source": true,
     "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
      "force": 2,
+     "importance": 72
+    },
+    "theme_v": 3,
+    "theme": "",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "cyberattaque-contre-la-commission-de-la-carte-de-presse-les-",
+    "titre": "Cyberattaque contre la Commission de la carte de presse : les données de \"dizaines de milliers de journalistes\" fuitent",
+    "domaine": "politique-institutions",
+    "score": 95.0,
+    "medias": [
+     "Clubic",
+     "Euronews",
+     "France Culture",
+     "Le Monde",
+     "Le Nouvel Obs",
+     "Next"
+    ],
+    "liens": [
+     {
+      "source": "Le Monde",
+      "url": "https://www.lemonde.fr/pixels/article/2026/12/21/cyberattaque-contre-la-commission-de-la-carte-de-presse-les-informations-personnelles-de-milliers-de-journalistes-divulguees_6824125_4408996.html",
+      "titre": "Cyberattaque contre la Commission de la carte de presse : les informations personnelles de milliers de journalistes divulguées"
+     },
+     {
+      "source": "Le Nouvel Obs",
+      "url": "https://www.nouvelobs.com/economie/20261221.OBS279837/la-commission-de-la-carte-de-presse-visee-par-une-cyberattaque-une-enquete-ouverte-ce-que-l-on-sait.html",
+      "titre": "La Commission de la carte de presse visée par une cyberattaque, une enquête ouverte : ce que l’on sait"
+     },
+     {
+      "source": "France Culture",
+      "url": "https://www.radiofrance.fr/franceculture/podcasts/journal-de-18h/cyberattaque-contre-la-commission-de-la-carte-de-presse-les-donnees-de-dizaines-de-milliers-de-journalistes-fuitent-5708986",
+      "titre": "Cyberattaque contre la Commission de la carte de presse : les données de \"dizaines de milliers de journalistes\" fuitent"
+     }
+    ],
+    "extraits": [
+     "Un hackeur a revendiqué lundi le piratage de l’organisme qui délivre chaque année plus de 35 000 cartes de presse. Nom, prénom, numéro de téléphone, mais aussi photographie, adresse postale et pseudonyme utilisé sont con",
+     "Selon le site spécialisé FrenchBreaches, des noms, adresses ou encore photographies ont été dérobés au cours d’un piratage, qui répertorie quelque 140 000 numéros de cartes de presse.",
+     "C'est une instance centrale pour la profession de journaliste. La CCIJP, commission chargée de délivrer les cartes de presse, a été visée par une cyberattaque dont l'ampleur pourrait bien être inédite, d'après le site sp"
+    ],
+    "contexte": "",
+    "recent": "2026-12-21T19:00:00+00:00",
+    "date": "2026-12-21",
+    "couverture": {
+     "etat": "non",
+     "raison": "stock"
+    },
+    "note": 2,
+    "image": "https://img.lemde.fr/2026/12/21/0/0/8256/4128/644/322/60/0/590fb32_ftp-1-j1kvku8cjevb-afp-e36n79e.jpg",
+    "image_source": "Le Monde",
+    "titre_fr": "Cyberattaque contre la Commission de la carte de presse : les données de milliers de journalistes divulguées",
+    "theme": "Cybersécurité",
+    "theme_origine": "modele",
+    "theme_v": 3,
+    "doublon_de": "la-commission-de-la-carte-de-presse-visee-par-une-cyberattaq",
+    "importance": "haute",
+    "une": false,
+    "en_clair": "La Commission de la carte de presse a été victime d'une cyberattaque, entraînant la fuite de données personnelles de dizaines de milliers de journalistes. Une enquête a été ouverte pour déterminer l'ampleur des dégâts.",
+    "titre_court": "Cyberattaque contre la Commission de la carte de presse",
+    "matiere_modele": "tech-numerique"
+   },
+   {
+    "id": "mystery-mers-cases-in-china-prompt-concern-over-how-it-is-sp",
+    "titre": "Mystery MERS cases in China prompt concern over how it is spreading",
+    "domaine": "sciences-environnement",
+    "score": 93.0,
+    "medias": [
+     "Al Jazeera",
+     "Korea Times",
+     "Nations unies",
+     "New Scientist",
+     "The Guardian",
+     "The Hindu"
+    ],
+    "liens": [
+     {
+      "source": "Nations unies (en)",
+      "url": "https://news.un.org/feed/view/en/story/2026/12/1169043",
+      "titre": "World News in Brief: Deadly attacks on Zaporizhzhia, drone strikes in Darfur, concern over MERS deaths in China"
+     },
+     {
+      "source": "New Scientist",
+      "url": "https://www.newscientist.com/article/2605768-mystery-mers-cases-in-china-prompt-concern-over-how-it-is-spreading/?utm_campaign=RSS|NSNS&utm_content=home&utm_medium=RSS&utm_source=NSNS",
+      "titre": "Mystery MERS cases in China prompt concern over how it is spreading"
+     },
+     {
+      "source": "The Guardian",
+      "url": "https://www.theguardian.com/world/2026/dec/21/china-confirms-mers-virus-cases-one-death",
+      "titre": "China confirms first Mers virus cases since 2015, including one death"
+     }
+    ],
+    "extraits": [
+     "More than 10 people have reportedly been killed and over 70 injured in attacks on the southeastern Ukrainian city of Zaporizhzhia over the past three days, the UN aid coordination office (OCHA) said on Monday.",
+     "China has revealed that three people have been infected with the camel coronavirus MERS-CoV, with one individual dying, but the source of the virus is unknown",
+     "Virus infected three people over 50 with underlying medical conditions in Urumqi, the WHO says China has confirmed three cases of Middle East respiratory syndrome coronavirus (Mers-CoV) infection, including one death, th"
+    ],
+    "contexte": "Le 21 décembre 2026, la Chine a confirmé trois cas de MERS-CoV à Urumqi (Xinjiang), dont un décès, les premiers depuis 2015. Les patients, âgés de plus de 50 ans avec des comorbidités, ont été infectés sans source identifiée.",
+    "recent": "2026-12-22T08:42:03+00:00",
+    "date": "2026-12-22",
+    "couverture": {
+     "etat": "file",
+     "date": null,
+     "titre": "Trois cas de MERS en Chine : une nouvelle pandémie se prépare-t-elle ?"
+    },
+    "note": 4,
+    "image": "https://global.unitednations.entermediadb.net/assets/mediadb/services/module/asset/downloads/preset/Libraries/Production%20Library/25-11-2022_OCHA_Ukraine.jpg/image560x340cropped.jpg",
+    "image_source": "Nations unies (en)",
+    "titre_fr": "Trois cas de MERS confirmés en Chine, dont un décès, depuis 2015",
+    "theme": "Asie",
+    "theme_origine": "modele",
+    "theme_v": 3,
+    "importance": "haute",
+    "une": false,
+    "en_clair": "La Chine a confirmé trois infections au coronavirus MERS, dont un décès, les premiers cas depuis 2015. L'origine de la contamination reste inconnue, ce qui suscite des inquiétudes sur la propagation du virus.",
+    "titre_court": "Trois cas de MERS en Chine, un décès",
+    "matiere_modele": "sciences-environnement",
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "force": 3,
+     "importance": 24
+    }
+   },
+   {
+    "id": "ukrainian-strikes-halt-transport-across-crimean-bridge-kyiv-",
+    "titre": "Ukrainian strikes halt transport across Crimean Bridge, Kyiv says",
+    "domaine": "international",
+    "score": 93.0,
+    "medias": [
+     "BBC",
+     "Deutsche Welle",
+     "Foreign Policy",
+     "New York Times",
+     "The Globe and Mail",
+     "The Guardian",
+     "Washington Post"
+    ],
+    "liens": [
+     {
+      "source": "BBC World",
+      "url": "https://www.bbc.co.uk/news/articles/cxnvvyqjeldzo?at_medium=RSS&at_campaign=rss",
+      "titre": "Ukraine says strikes on Putin's Crimean Bridge halted rail traffic"
+     },
+     {
+      "source": "The Guardian",
+      "url": "https://www.theguardian.com/world/2026/dec/21/russia-suspends-rail-traffic-kerch-bridge-ukraine-strike",
+      "titre": "Russia suspends rail traffic on Kerch bridge after Ukraine’s latest strike"
+     },
+     {
+      "source": "New York Times",
+      "url": "https://www.nytimes.com/2026/12/20/world/europe/crimea-kerch-bridge-ukraine-russia.html",
+      "titre": "Ukraine Launches New Strikes on Key Crimean Bridge"
+     }
+    ],
+    "extraits": [
+     "Services across the bridge have been suspended as officials inspect the structure for damage.",
+     "Stoppage means hazardous journey via occupied southern Ukraine is only overland route from Russia to Crimea Russia has suspended rail traffic across the Kerch bridge linking mainland Russia to occupied Crimea after Ukrai",
+     "Destroying the structure, the only one connecting Russia to the occupied Crimean Peninsula, has long been one of Ukraine’s main objectives."
+    ],
+    "contexte": "Le 22 décembre 2026, l'Ukraine a mené des frappes sur le pont de Crimée (pont de Kertch), unique liaison directe entre la Russie et la Crimée occupée. Kiev affirme que le trafic ferroviaire et routier est totalement interrompu.",
+    "recent": "2026-12-21T21:23:10+00:00",
+    "date": "2026-12-21",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait",
+     "ref_ecartee": "La frappe ukrainienne sur le pont de Crimée peut-elle couper la logistique russe ?"
+    },
+    "note": 4,
+    "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/13db/live/5e29ad90-fc7c-11f1-a601-dfcf3c550564.jpg",
+    "image_source": "BBC World",
+    "titre_fr": "Des frappes ukrainiennes interrompent le trafic sur le pont de Crimée",
+    "theme": "Ukraine et Russie",
+    "theme_origine": "modele",
+    "theme_v": 3,
+    "doublon_de": "le-pont-de-crimee-de-nouveau-attaque-par-l-ukraine-appels-a-",
+    "importance": "haute",
+    "une": false,
+    "en_clair": "L'Ukraine a mené des frappes qui ont suspendu le trafic ferroviaire sur le pont de Crimée, reliant la Russie à la péninsule occupée. Les autorités russes inspectent les dégâts, tandis que Kiev vise à couper cette route stratégique.",
+    "titre_court": "Frappes ukrainiennes stoppent le trafic sur le pont de Crimée",
+    "matiere_modele": "international"
+   },
+   {
+    "id": "en-egypte-la-decouverte-d-une-tombe-liee-a-la-famille-de-ram",
+    "titre": "En Égypte, la découverte d'une tombe liée à la famille de Ramsès II",
+    "domaine": "sciences-environnement",
+    "score": 79.3,
+    "medias": [
+     "BBC",
+     "La Libre",
+     "Le Monde",
+     "RFI",
+     "Radio-Canada"
+    ],
+    "liens": [
+     {
+      "source": "Le Monde",
+      "url": "https://www.lemonde.fr/sciences/article/2026/12/21/en-egypte-decouverte-exceptionnelle-d-une-tombe-liee-a-la-famille-de-ramses-ii_6824119_1650684.html",
+      "titre": "En Egypte, découverte « exceptionnelle » d’une tombe liée à la famille de Ramsès II"
+     }
+    ],
+    "extraits": [
+     "Cette découverte – qui semble inclure les sarcophages du prince héritier Khâemouaset, fils du célèbre pharaon, et de sa mère – a eu lieu à Saqqara, à une trentaine de kilomètres au sud du Caire."
+    ],
+    "contexte": "",
+    "recent": "2026-12-22T08:39:44+00:00",
+    "date": "2026-12-22",
+    "couverture": {
+     "etat": "non",
+     "raison": "stock"
+    },
+    "note": 2,
+    "image": "https://img.lemde.fr/2026/12/21/343/0/1600/800/644/322/60/0/d0ee87a_ftp-1-e7vwqiyebrzm-2026-12-21t124346z-1689307588-rc2ccpancx17-rtrmadp-3-egypt-archaeology-saqqara.JPG",
+    "image_source": "Le Monde",
+    "importance": "normale",
+    "une": false,
+    "titre_fr": "Découverte en Égypte d'une tombe liée à la famille de Ramsès II",
+    "en_clair": "Une tombe contenant les sarcophages du prince héritier Khâemouaset et de sa mère, liée au pharaon Ramsès II, a été découverte à Saqqara. Cette trouvaille est qualifiée d'exceptionnelle pour l'archéologie égyptienne.",
+    "titre_court": "Tombe de la famille de Ramsès II découverte en Égypte",
+    "matiere_modele": "culture-divertissement",
+    "climat_ia": true,
+    "climat": {
+     "sens": "on",
+     "facteur": "avis du modèle",
+     "force": 1,
+     "importance": 20
+    },
+    "theme_v": 3,
+    "theme": "",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "famine-to-hit-several-areas-of-south-sudan-imminently-expert",
+    "titre": "Famine to hit several areas of South Sudan imminently, experts warn",
+    "domaine": "international",
+    "score": 77.5,
+    "medias": [
+     "Al Jazeera",
+     "BBC",
+     "Nations unies"
+    ],
+    "liens": [
+     {
+      "source": "Al Jazeera",
+      "url": "https://www.aljazeera.com/news/2026/12/22/famine-to-hit-several-areas-of-south-sudan-imminently-experts-warn?traffic_source=rss",
+      "titre": "Famine to hit several areas of South Sudan imminently, experts warn"
+     },
+     {
+      "source": "Nations unies (en)",
+      "url": "https://news.un.org/feed/view/en/story/2026/12/1169040",
+      "titre": "Famine projected in three areas of South Sudan by March"
+     }
+    ],
+    "extraits": [
+     "Famine Review Committee expects it to occur in three largely opposition-held counties of Jonglei State.",
+     "Famine is projected to take hold in three areas of South Sudan’s Jonglei State by the end of March 2027, UN agencies warned on Monday, calling for an immediate increase in funding and unhindered humanitarian access."
+    ],
+    "contexte": "Le 22 décembre 2026, le Famine Review Committee (FRC) a averti qu'une famine imminente toucherait trois comtés du Jonglei State, au Soudan du Sud, d'ici fin mars 2027.",
+    "recent": "2026-12-22T07:43:20+00:00",
+    "date": "2026-12-22",
+    "couverture": {
+     "etat": "prevu",
+     "date": "2026-12-24",
+     "titre": "La famine menace le Soudan du Sud d'ici mars 2027 : peut-on l'éviter ?"
+    },
+    "note": 4,
+    "image": "https://global.unitednations.entermediadb.net/assets/mediadb/services/module/asset/downloads/preset/Collections/Embargoed/07-07-2025-WFP-South-Sudan-01.jpg/image560x340cropped.jpg",
+    "image_source": "Nations unies (en)",
+    "titre_fr": "La famine menace plusieurs régions du Soudan du Sud d'ici mars 2027",
+    "titre_court": "Famine imminente au Soudan du Sud",
+    "en_clair": "Des experts prévoient une famine dans trois zones du Soudan du Sud d'ici fin mars 2027. L'ONU appelle à une aide urgente pour éviter une catastrophe humanitaire.",
+    "matiere_modele": "international",
+    "theme_origine": "modele",
+    "theme": "",
+    "theme_v": 3,
+    "importance": "haute",
+    "une": false,
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "force": 3,
      "importance": 12
     }
    },
    {
-    "id": "video-liban-le-dernier-noel-des-troupes-d-emmanuel-macron-av",
-    "titre": "VIDEO Liban : le dernier Noël des troupes d’Emmanuel Macron avec les soldats de la Finul",
+    "id": "emmanuel-macron-en-deplacement-au-liban-pour-sa-derniere-vis",
+    "titre": "Emmanuel Macron en déplacement au Liban pour sa dernière visite aux troupes armées à Noël",
     "domaine": "international",
     "score": 74.3,
     "medias": [
@@ -499,96 +602,26 @@
      "En déplacement dans le pays du Cèdre, lundi, le président français a demandé que la souveraineté du territoire libanais soit respectée, insistant sur le départ des troupes israéliennes et le désarmement du Hezbollah pour",
      "Alors que la mission de la Force intérimaire des Nations unies au Liban, s’apprête à réduire sa présence au Liban, Paris défend un maintien temporaire des casques bleus dans une région sous haute tension."
     ],
-    "contexte": "Le 21 décembre 2026, le président Emmanuel Macron a dîné avec les Casques bleus français de la Finul au Liban, dans ce qui est présenté comme le dernier Noël avec les troupes.",
+    "contexte": "",
     "recent": "2026-12-22T09:00:24+01:00",
     "date": "2026-12-22",
     "couverture": {
      "etat": "non",
-     "raison": "fait"
+     "raison": "stock"
     },
     "note": 4,
     "image": "https://img.lemde.fr/2026/12/21/443/0/5315/2657/644/322/60/0/59a17ca_ftp-1-rdr120fulqfh-0a522bbfb84c4794839c45a17245dd6a-0-f49056c199284d5da4db369e2676ecae.jpg",
     "image_source": "Le Monde",
     "importance": "haute",
     "une": false,
-    "titre_fr": "Emmanuel Macron passe le Noël des troupes avec les soldats français de la Finul au Liban",
-    "en_clair": "Le président français Emmanuel Macron s'est rendu au Liban pour le traditionnel Noël des troupes auprès du contingent français de la Finul. Il a demandé le respect de la souveraineté libanaise, alors que la mission de l'ONU s'apprête à réduire sa présence.",
-    "titre_court": "Macron passe Noël avec les soldats de la Finul au Liban",
-    "matiere_modele": "international",
-    "climat_ia": true,
-    "climat": {
-     "sens": "on",
-     "facteur": "avis du modèle",
-     "force": 1,
-     "importance": 20
-    },
+    "titre_fr": "Emmanuel Macron en déplacement au Liban pour le Noël des troupes françaises de la Finul",
+    "en_clair": "Le président français Emmanuel Macron s'est rendu au Liban pour le traditionnel Noël des troupes auprès du contingent français de la Finul. Il a appelé au respect de la souveraineté libanaise et au départ des troupes israéliennes.",
+    "titre_court": "Macron au Liban pour le Noël des troupes",
+    "matiere_modele": "politique-institutions",
+    "doublon_de": "pourquoi-emmanuel-macron-se-rend-il-au-liban-a-la-rencontre-",
     "theme_v": 3,
     "theme": "Proche-Orient",
     "theme_origine": "modele"
-   },
-   {
-    "id": "elon-musk-et-spacex-dotent-les-comptes-trump-pour-les-enfant",
-    "titre": "Elon Musk et SpaceX dotent les \"comptes Trump\" pour les enfants américains de 20 milliards d'euros en actions",
-    "domaine": "economie-entreprises",
-    "score": 73.3,
-    "medias": [
-     "BBC",
-     "BFM",
-     "France Info",
-     "Hindustan Times",
-     "New York Times",
-     "South China Morning Post",
-     "Straits Times",
-     "The Globe and Mail"
-    ],
-    "liens": [
-     {
-      "source": "France Info",
-      "url": "https://www.franceinfo.fr/monde/usa/elon-musk-et-spacex-dotent-les-comptes-trump-pour-les-enfants-americains-de-20-milliards-d-euros-en-actions_8339210.html#xtor=RSS-3-%5Bmonde%5D",
-      "titre": "Elon Musk et SpaceX dotent les \"comptes Trump\" pour les enfants américains de 20 milliards d'euros en actions"
-     },
-     {
-      "source": "BFM",
-      "url": "https://www.bfmtv.com/economie/replay-emissions/good-morning-business/video-space-x-verse-ses-actions-sur-les-trump-accounts_VN-202612220148.html",
-      "titre": "SpaceX verse ses actions sur les Trump Accounts"
-     },
-     {
-      "source": "BBC News",
-      "url": "https://www.bbc.co.uk/news/articles/crlyy43184q7o?at_medium=RSS&at_campaign=rss",
-      "titre": "Trump Accounts: Elon Musk's SpaceX gives millions of shares to kids"
-     }
-    ],
-    "extraits": [
-     "Donald Trump a annoncé lundi que chaque \"compte Trump\", un portefeuille d'investissement destiné aux mineurs des Etats-Unis, se voit doté de deux actions de l'entreprise spatiale américaine.",
-     "Chose promise, chose due : depuis hier, 9,2 millions d’enfants américains peuvent demander à recevoir deux actions SpaceX sur leur Trump Account : l’une offerte par SpaceX, l’autre par Elon Musk.",
-     "With the gift from CEO Elon Musk and his rocket company, some $13 billion has now been deposited into special accounts for children under the age of 18."
-    ],
-    "contexte": "Le 21 décembre 2026, Donald Trump a annoncé que chaque « compte Trump » (portefeuille d'investissement pour mineurs américains) recevrait deux actions SpaceX, une offerte par Elon Musk et une par SpaceX, pour un total de 20 milliards d'euros (13 milliards de…",
-    "recent": "2026-12-22T07:26:04+00:00",
-    "date": "2026-12-22",
-    "couverture": {
-     "etat": "file",
-     "date": null,
-     "titre": "SpaceX distribue des actions à des millions d'enfants américains : quel impact ?"
-    },
-    "note": 4,
-    "image": "https://www.franceinfo.fr/pictures/OCIabMnKvqYobi2tAKTey4eJPas/0x860:8256x5504/432x243/filters:format(jpg)/2026/12/21/6b29ad4150946401449316.jpg",
-    "image_source": "France Info",
-    "titre_fr": "Elon Musk et SpaceX dotent les comptes Trump pour enfants de 20 milliards d'euros en actions",
-    "theme": "Trump et États-Unis",
-    "theme_origine": "modele",
-    "theme_v": 3,
-    "importance": "haute",
-    "une": false,
-    "en_clair": "Donald Trump a annoncé lundi que chaque \"compte Trump\", un portefeuille d'investissement destiné aux mineurs des Etats-Unis, se voit doté de deux actions de l'entreprise spatiale américaine.",
-    "resume_source": true,
-    "climat_ia": true,
-    "climat": {
-     "sens": "on",
-     "facteur": "avis du modèle",
-     "force": 2,
-     "importance": 32
-    }
    },
    {
     "id": "le-congres-americain-approuve-des-restrictions-sur-l-exporta",
@@ -597,23 +630,27 @@
     "score": 73.0,
     "medias": [
      "BBC",
+     "Channel NewsAsia",
      "Deutsche Welle",
      "Euronews",
+     "Financial Times",
      "France 24",
      "France Info",
-     "Gizmodo",
      "Japan Times",
-     "Korea Times",
      "La Libre",
      "Le Devoir",
      "Le Monde",
+     "NDTV",
      "RFI",
+     "RTE",
      "RTS",
+     "Radio-Canada",
      "Sky News",
      "Straits Times",
      "TechCrunch",
      "The Globe and Mail",
      "The Guardian",
+     "The Hindu",
      "The Verge"
     ],
     "liens": [
@@ -627,7 +664,7 @@
      "China and the European Commission criticised the bill, with Beijing's Commerce Ministry warning it would take countermeasures if the US presses ahead."
     ],
     "contexte": "Le Congrès américain a approuvé le 22 décembre 2026 des restrictions sur l'exportation de puces informatiques, visant à limiter l'accès de la Chine aux technologies avancées nécessaires à l'IA. Pékin a immédiatement promis une réponse « vigoureuse ».",
-    "recent": "2026-12-22T08:27:03+00:00",
+    "recent": "2026-12-22T16:38:57+08:00",
     "date": "2026-12-22",
     "couverture": {
      "etat": "file",
@@ -638,68 +675,19 @@
     "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/9283/live/4fd835b0-fdba-11f1-b2a6-1bb9d5928d38.jpg",
     "image_source": "BBC News",
     "titre_fr": "Le Congrès américain approuve des restrictions sur l'exportation de puces, Pékin promet une réponse",
+    "titre_court": "Le Congrès américain restreint l'exportation de puces",
+    "en_clair": "Le Congrès américain a adopté des restrictions sur l'exportation de puces informatiques, notamment pour l'IA. La Chine a promis des contre-mesures si les États-Unis mettent ces restrictions en œuvre.",
+    "matiere_modele": "international",
     "theme": "Trump et États-Unis",
     "theme_origine": "modele",
-    "theme_v": 3,
     "importance": "haute",
     "une": true,
-    "en_clair": "Le Congrès américain a adopté des restrictions sur l'exportation de puces informatiques, notamment pour l'IA. La Chine a promis des contre-mesures si les États-Unis mettent ces restrictions en œuvre.",
-    "titre_court": "Le Congrès américain restreint l'exportation de puces",
-    "matiere_modele": "international",
     "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
      "force": 3,
-     "importance": 76
-    }
-   },
-   {
-    "id": "en-egypte-decouverte-exceptionnelle-d-une-tombe-liee-a-la-fa",
-    "titre": "En Egypte, découverte « exceptionnelle » d’une tombe liée à la famille de Ramsès II",
-    "domaine": "sciences-environnement",
-    "score": 72.7,
-    "medias": [
-     "BBC",
-     "La Libre",
-     "Le Monde",
-     "Radio-Canada"
-    ],
-    "liens": [
-     {
-      "source": "Le Monde",
-      "url": "https://www.lemonde.fr/sciences/article/2026/12/21/en-egypte-decouverte-exceptionnelle-d-une-tombe-liee-a-la-famille-de-ramses-ii_6824119_1650684.html",
-      "titre": "En Egypte, découverte « exceptionnelle » d’une tombe liée à la famille de Ramsès II"
-     }
-    ],
-    "extraits": [
-     "Cette découverte – qui semble inclure les sarcophages du prince héritier Khâemouaset, fils du célèbre pharaon, et de sa mère – a eu lieu à Saqqara, à une trentaine de kilomètres au sud du Caire."
-    ],
-    "contexte": "",
-    "recent": "2026-12-21T20:34:56+01:00",
-    "date": "2026-12-21",
-    "couverture": {
-     "etat": "non",
-     "raison": "stock"
-    },
-    "note": 2,
-    "image": "https://img.lemde.fr/2026/12/21/343/0/1600/800/644/322/60/0/d0ee87a_ftp-1-e7vwqiyebrzm-2026-12-21t124346z-1689307588-rc2ccpancx17-rtrmadp-3-egypt-archaeology-saqqara.JPG",
-    "image_source": "Le Monde",
-    "titre_fr": "Découverte d'une tombe liée à la famille de Ramsès II en Égypte",
-    "titre_court": "Découverte d'une tombe liée à Ramsès II en Égypte",
-    "en_clair": "Une tombe a été découverte à Saqqara, en Égypte, qui semble contenir les sarcophages du prince Khâemouaset et de sa mère. Cette découverte est liée à la famille du pharaon Ramsès II.",
-    "matiere_modele": "sciences-environnement",
-    "theme_origine": "modele",
-    "theme": "",
-    "theme_v": 3,
-    "importance": "normale",
-    "une": false,
-    "climat_ia": true,
-    "climat": {
-     "sens": "on",
-     "facteur": "avis du modèle",
-     "force": 1,
-     "importance": 16
+     "importance": 92
     }
    },
    {
@@ -708,6 +696,7 @@
     "domaine": "economie-entreprises",
     "score": 72.5,
     "medias": [
+     "BFM TV",
      "Challenges",
      "Le Monde",
      "Le Monde Informatique",
@@ -726,8 +715,8 @@
      "Le piratage des systèmes informatiques, le vol et les opérations de blanchiment ont été commis entre le 1ᵉʳ juillet et le 15 décembre, selon le parquet de Paris. Cinq des neuf suspects ont été placés en détention proviso"
     ],
     "contexte": "Le 21 décembre 2026, le parquet de Paris annonce neuf mises en examen pour le piratage du Crédit Mutuel Arkéa, commis entre le 1er juillet et le 15 décembre 2026.",
-    "recent": "2026-12-21T10:55:23+00:00",
-    "date": "2026-12-21",
+    "recent": "2026-12-22T08:18:19+00:00",
+    "date": "2026-12-22",
     "couverture": {
      "etat": "file",
      "date": null,
@@ -736,16 +725,15 @@
     "note": 4,
     "image": "https://img.lemde.fr/2026/12/21/450/0/5483/2741/644/322/60/0/c8b4263_upload-1-6ewpnom4btxb-afp-20250506-44nv49d-v1-highres-francebankinginsurancecreditmutuelarkea.jpg",
     "image_source": "Le Monde",
-    "importance": "haute",
-    "une": false,
     "titre_fr": "Neuf personnes mises en examen après la cyberattaque au Crédit mutuel Arkéa",
-    "en_clair": "Neuf personnes ont été mises en examen pour le piratage des systèmes informatiques du Crédit mutuel Arkéa, avec un préjudice estimé à une centaine de millions d'euros. Cinq des suspects ont été placés en détention provisoire.",
     "titre_court": "Neuf personnes mises en examen pour la cyberattaque au Crédit mutuel Arkéa",
+    "en_clair": "Neuf personnes ont été mises en examen pour le piratage des systèmes informatiques du Crédit mutuel Arkéa, avec un préjudice estimé à une centaine de millions d'euros. Cinq des suspects ont été placés en détention provisoire.",
     "matiere_modele": "economie-entreprises",
-    "doublon_de": "neuf-personnes-sont-mises-en-examen-apres-le-piratage-du-cre",
-    "theme_v": 3,
     "theme": "Cybersécurité",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "doublon_de": "neuf-personnes-sont-mises-en-examen-apres-le-piratage-du-cre",
+    "importance": "haute",
+    "une": false
    },
    {
     "id": "un-collectif-de-victimes-appelle-le-pape-a-renoncer-a-la-nom",
@@ -792,127 +780,22 @@
     "note": 3,
     "image": "https://www.franceinfo.fr/pictures/w5CoiWn-DBI96Hl6Du-COKmOQbY/0x0:4048x2277/432x243/filters:format(jpg)/2026/12/21/6b298c566fefb044819791.jpg",
     "image_source": "France Info",
+    "theme": "",
+    "theme_origine": "modele",
+    "theme_v": 3,
     "importance": "normale",
     "une": false,
-    "en_clair": "Le collectif accuse Mgr Laurent Ulrich d’avoir fait preuve de laxisme, pendant les quatorze ans de son mandat d’archevêque de Lille, quant à Jacques Delfosse, prêtre condamné pour viols sur mineures.",
-    "resume_source": true,
+    "titre_fr": "Des victimes demandent au pape de ne pas nommer cardinal l'archevêque de Paris",
+    "en_clair": "Un collectif de victimes de violences sexuelles appelle le pape Léon XIV à renoncer à nommer cardinal l'archevêque de Paris, Mgr Laurent Ulrich. Ils lui reprochent sa gestion de l'affaire d'un prêtre condamné pour viols sur mineures.",
+    "titre_court": "Victimes demandent au pape de ne pas nommer cardinal Ulrich",
+    "matiere_modele": "politique-institutions",
     "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
      "force": 2,
      "importance": 24
-    },
-    "theme_v": 3,
-    "theme": "",
-    "theme_origine": "modele"
-   },
-   {
-    "id": "inflation-ai-and-debt-will-test-central-bankers-mettle-in-20",
-    "titre": "Inflation, AI and debt will test central bankers’ mettle in 2027",
-    "domaine": "economie-entreprises",
-    "score": 70.5,
-    "medias": [
-     "Banque des règlements internationaux",
-     "Channel NewsAsia",
-     "Investing.com"
-    ],
-    "liens": [
-     {
-      "source": "Investing.com",
-      "url": "https://www.investing.com/news/economy-news/inflation-ai-and-debt-will-test-central-bankers-mettle-in-2027-5099495",
-      "titre": "Inflation, AI and debt will test central bankers’ mettle in 2027"
-     },
-     {
-      "source": "Banque des règlements internationaux",
-      "url": "https://www.bis.org/publications/working-paper-1407-inflation-households-and-central-banks-around-world",
-      "titre": "Inflation, households, and central banks around the world"
-     },
-     {
-      "source": "Channel NewsAsia (Singapour)",
-      "url": "https://www.channelnewsasia.com/business/inflation-ai-and-debt-will-test-central-bankers-mettle-in-2027-6731296",
-      "titre": "Inflation, AI and debt will test central bankers' mettle in 2027"
-     }
-    ],
-    "extraits": [
-     "Which facts about households’ inflation expectations are universal across countries and demographic groups? Using homogeneous survey data from 32,000 respondents in 32 countries, we find substantial heterogeneity in infl"
-    ],
-    "contexte": "Selon la BRI et Channel NewsAsia, les banquiers centraux sont confrontés en 2027 à trois défis majeurs : une inflation qui reste au-dessus des cibles (3,8% en zone euro), une dette publique mondiale en forte hausse, et l'essor de l'IA qui modifie les…",
-    "recent": "2026-12-22T07:42:53+00:00",
-    "date": "2026-12-22",
-    "couverture": {
-     "etat": "non",
-     "raison": "fait"
-    },
-    "note": 4,
-    "image": "https://content-media.investing.com/trkd-images/LYNXMPEMBL08V_L.jpg",
-    "image_source": "Investing.com",
-    "titre_fr": "Inflation, IA et dette mettront à l'épreuve les banquiers centraux en 2027",
-    "theme": "",
-    "theme_origine": "modele",
-    "theme_v": 3,
-    "importance": "haute",
-    "une": false,
-    "climat_ia": true,
-    "climat": {
-     "sens": "off",
-     "facteur": "avis du modèle",
-     "force": 2,
-     "importance": 12
     }
-   },
-   {
-    "id": "famine-to-hit-several-areas-of-south-sudan-imminently-expert",
-    "titre": "Famine to hit several areas of South Sudan imminently, experts warn",
-    "domaine": "international",
-    "score": 68.3,
-    "medias": [
-     "Al Jazeera",
-     "Nations unies"
-    ],
-    "liens": [
-     {
-      "source": "Al Jazeera",
-      "url": "https://www.aljazeera.com/news/2026/12/22/famine-to-hit-several-areas-of-south-sudan-imminently-experts-warn?traffic_source=rss",
-      "titre": "Famine to hit several areas of South Sudan imminently, experts warn"
-     },
-     {
-      "source": "Nations unies (en)",
-      "url": "https://news.un.org/feed/view/en/story/2026/12/1169040",
-      "titre": "Famine projected in three areas of South Sudan by March"
-     }
-    ],
-    "extraits": [
-     "Famine Review Committee expects it to occur in three largely opposition-held counties of Jonglei State.",
-     "Famine is projected to take hold in three areas of South Sudan’s Jonglei State by the end of March 2027, UN agencies warned on Monday, calling for an immediate increase in funding and unhindered humanitarian access."
-    ],
-    "contexte": "Le 22 décembre 2026, le Famine Review Committee (FRC) a averti qu'une famine imminente toucherait trois comtés du Jonglei State, au Soudan du Sud, d'ici fin mars 2027.",
-    "recent": "2026-12-22T07:43:20+00:00",
-    "date": "2026-12-22",
-    "couverture": {
-     "etat": "prevu",
-     "date": "2026-12-24",
-     "titre": "La famine menace le Soudan du Sud d'ici mars 2027 : peut-on l'éviter ?"
-    },
-    "note": 4,
-    "image": "https://global.unitednations.entermediadb.net/assets/mediadb/services/module/asset/downloads/preset/Collections/Embargoed/07-07-2025-WFP-South-Sudan-01.jpg/image560x340cropped.jpg",
-    "image_source": "Nations unies (en)",
-    "importance": "haute",
-    "une": false,
-    "titre_fr": "La famine menace plusieurs régions du Soudan du Sud d'ici mars 2027",
-    "en_clair": "Des experts prévoient une famine dans trois zones du Soudan du Sud d'ici fin mars 2027. L'ONU appelle à une aide urgente pour éviter une catastrophe humanitaire.",
-    "titre_court": "Famine imminente au Soudan du Sud",
-    "matiere_modele": "international",
-    "climat_ia": true,
-    "climat": {
-     "sens": "off",
-     "facteur": "avis du modèle",
-     "force": 3,
-     "importance": 8
-    },
-    "theme_v": 3,
-    "theme": "",
-    "theme_origine": "modele"
    },
    {
     "id": "greece-s-mykonos-celebrates-the-enduring-legacy-of-petros-th",
@@ -949,23 +832,23 @@
     "note": 1,
     "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/greece-mykonos-pelican.jpg",
     "image_source": "Phys.org",
+    "titre_fr": "Mykonos célèbre les 70 ans de Pétros le Pélican, sa mascotte emblématique",
+    "titre_court": "Mykonos fête son pélican mascotte",
+    "en_clair": "L'île grecque de Mykonos célèbre le 70e anniversaire de Pétros le Pélican, sa mascotte bien-aimée. Ce symbole local a posé avec des célébrités et des touristes.",
+    "matiere_modele": "culture-divertissement",
+    "theme_origine": "modele",
+    "domaine_revu": true,
+    "theme": "",
+    "theme_v": 3,
     "importance": "normale",
     "une": false,
-    "titre_fr": "Mykonos célèbre les 70 ans de Pétros le Pélican, sa mascotte emblématique",
-    "domaine_revu": true,
-    "en_clair": "L'île grecque de Mykonos célèbre le 70e anniversaire de Pétros le Pélican, sa mascotte bien-aimée. Ce symbole local a posé avec des célébrités et des touristes.",
-    "titre_court": "Mykonos fête son pélican mascotte",
-    "matiere_modele": "culture-divertissement",
     "climat_ia": true,
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
      "force": 1,
      "importance": 8
-    },
-    "theme_v": 3,
-    "theme": "",
-    "theme_origine": "modele"
+    }
    },
    {
     "id": "conseil-de-securite-au-soudan-la-guerre-gagne-du-terrain-ent",
@@ -1002,15 +885,15 @@
     "note": 3,
     "image": "https://s.rfi.fr/media/display/7d69856e-fdbb-11f1-9206-216aed18483f/w:1024/p:16x9/AP26266723817214.jpg",
     "image_source": "RFI",
-    "theme": "",
+    "titre_fr": "Le Conseil de sécurité de l'ONU appelle à protéger les civils au Soudan",
+    "titre_court": "L'ONU alarmée par la guerre au Soudan",
+    "en_clair": "Le Conseil de sécurité s'est réuni lundi face à l'aggravation de la guerre au Soudan, avec des frappes de drones et des déplacements de population. La crise humanitaire s'aggrave et les combats s'étendent à de nouvelles régions.",
+    "matiere_modele": "international",
     "theme_origine": "modele",
+    "theme": "",
     "theme_v": 3,
     "importance": "normale",
     "une": false,
-    "titre_fr": "Le Conseil de sécurité de l'ONU appelle à protéger les civils au Soudan",
-    "en_clair": "Le Conseil de sécurité s'est réuni lundi face à l'aggravation de la guerre au Soudan, avec des frappes de drones et des déplacements de population. La crise humanitaire s'aggrave et les combats s'étendent à de nouvelles régions.",
-    "titre_court": "L'ONU alarmée par la guerre au Soudan",
-    "matiere_modele": "international",
     "climat_ia": true,
     "climat": {
      "sens": "off",
@@ -1129,65 +1012,6 @@
     }
    },
    {
-    "id": "vance-backed-plan-would-let-us-states-pay-married-parents-to",
-    "titre": "Vance-backed plan would let US states pay married parents to stay home with children",
-    "domaine": "politique-institutions",
-    "score": 66.7,
-    "medias": [
-     "Korea Times",
-     "Straits Times",
-     "The Globe and Mail",
-     "The Hindu"
-    ],
-    "liens": [
-     {
-      "source": "Straits Times",
-      "url": "https://www.straitstimes.com/world/united-states/vance-backed-plan-would-let-us-states-pay-married-parents-to-stay-home-with-children",
-      "titre": "Vance-backed plan would let US states pay married parents to stay home with children"
-     },
-     {
-      "source": "The Hindu",
-      "url": "https://www.thehindu.com/news/international/trump-administration-wants-to-pay-some-parents-to-stay-at-home-with-their-children/article71842566.ece",
-      "titre": "Trump administration wants to pay some parents to stay at home with their children"
-     },
-     {
-      "source": "Korea Times",
-      "url": "https://www.koreatimes.co.kr/world/20261222/trump-administration-wants-to-pay-some-parents-to-stay-at-home-with-their-children?utm_source=rss",
-      "titre": "Trump administration wants to pay some parents to stay at home with their children"
-     }
-    ],
-    "extraits": [
-     "The proposed rule is a major win for the US Vice-President.",
-     "The proposal which subsidises childcare for low-income working families — to pay stay-at-home parents instead",
-     "WASHINGTON — For more than three decades, the federal government has helped needy parents pay for childcare so they can work or go to school, assistance that has become even more critical as the cost of care rises. Now,"
-    ],
-    "contexte": "",
-    "recent": "2026-12-22T08:27:03+00:00",
-    "date": "2026-12-22",
-    "couverture": {
-     "etat": "non",
-     "raison": "stock"
-    },
-    "note": 2,
-    "image": "https://th-i.thgim.com/public/incoming/dkzho5/article71842616.ece/alternates/LANDSCAPE_1200/2026-12-19T194616Z_924334368_RC218PAQ44DU_RTRMADP_3_USA-TRUMP-EPSTEIN-MELANIA.JPG",
-    "image_source": "The Hindu",
-    "titre_fr": "Un projet soutenu par Vance permettrait aux États américains de payer des parents mariés pour rester à la maison",
-    "titre_court": "Projet américain pour payer des parents au foyer",
-    "en_clair": "L'administration Trump propose de payer certains parents pour rester à la maison avec leurs enfants plutôt que de subventionner la garde d'enfants. Ce changement marque une rupture avec trente ans de politique fédérale d'aide au travail des parents modestes.",
-    "matiere_modele": "politique-institutions",
-    "theme": "Trump et États-Unis",
-    "theme_origine": "modele",
-    "importance": "normale",
-    "une": false,
-    "climat_ia": true,
-    "climat": {
-     "sens": "on",
-     "facteur": "avis du modèle",
-     "force": 1,
-     "importance": 16
-    }
-   },
-   {
     "id": "trump-et-eisenkot-se-rencontrent-pour-la-premiere-fois-l-ira",
     "titre": "Trump et Eisenkot se rencontrent pour la première fois : l'Iran, Gaza et la Syrie au cœur des discussions",
     "domaine": "international",
@@ -1195,13 +1019,18 @@
     "medias": [
      "Al Jazeera",
      "Axios",
+     "BFM TV",
      "Dawn",
      "Euronews",
+     "France 24",
+     "France Info",
      "Haaretz",
      "Hindustan Times",
+     "Le Devoir",
      "NDTV",
      "RTBF",
      "RTE",
+     "Radio-Canada",
      "Straits Times",
      "The Hindu"
     ],
@@ -1235,24 +1064,78 @@
      "raison": "fait"
     },
     "note": 4,
+    "titre_fr": "Trump et le Premier ministre israélien Eisenkot se rencontrent pour la première fois",
+    "titre_court": "Trump reçoit le chef du gouvernement israélien",
+    "en_clair": "Le président américain Donald Trump accueille le Premier ministre israélien Gadi Eisenkot à Mar-a-Lago pour leur première rencontre. Les discussions portent sur l'Iran, Gaza et la Syrie, ce qui pourrait influencer la politique américaine au Moyen-Orient.",
+    "matiere_modele": "international",
+    "theme": "Trump et États-Unis",
+    "theme_origine": "modele",
+    "image": "https://images.euronews.com/articles/stories/10/04/45/50/1200x675_cmsv2_9867feba-72a6-51bf-917a-8387fdfb9dda-10044550.jpg",
+    "image_source": "Euronews",
     "importance": "haute",
     "une": false,
-    "titre_fr": "Trump et le Premier ministre israélien Eisenkot se rencontrent pour la première fois",
-    "en_clair": "Le président américain Donald Trump accueille le Premier ministre israélien Gadi Eisenkot à Mar-a-Lago pour leur première rencontre. Les discussions portent sur l'Iran, Gaza et la Syrie, ce qui pourrait influencer la politique américaine au Moyen-Orient.",
-    "titre_court": "Trump reçoit le chef du gouvernement israélien",
-    "matiere_modele": "international",
     "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
      "force": 2,
-     "importance": 44
+     "importance": 64
+    }
+   },
+   {
+    "id": "je-quitte-les-ecologistes-annonce-amine-kessaci-apres-l-acco",
+    "titre": "\"Je quitte les Écologistes\", annonce Amine Kessaci après l'accord entre les Écologistes et La France insoumise",
+    "domaine": "politique-institutions",
+    "score": 65.8,
+    "medias": [
+     "20 Minutes",
+     "BFM TV",
+     "France Info",
+     "Le Nouvel Obs",
+     "Libération"
+    ],
+    "liens": [
+     {
+      "source": "Libération",
+      "url": "https://www.liberation.fr/politique/elections/amine-kessaci-quitte-son-poste-de-porte-parole-des-ecologistes-20261221_YBYHEF6CMZG3VA76NUYWZXZ3AM/",
+      "titre": "Amine Kessaci et Samia Lakehal quittent leurs postes chez les Ecologistes"
+     },
+     {
+      "source": "France Info",
+      "url": "https://www.franceinfo.fr/elections/presidentielle/je-prefere-renoncer-a-une-fonction-qu-a-mes-convictions-amine-kessaci-quitte-ses-fonctions-de-porte-parole-des-ecologistes-apres-l-accord-avec-la-france-insoumise_8338907.html#xtor=RSS-3-%5Bpolitique%5D",
+      "titre": "\"Je préfère renoncer à une fonction qu'à mes convictions\" : Amine Kessaci quitte ses fonctions de porte-parole des Ecologistes après l'accord avec La France insoumise"
+     }
+    ],
+    "extraits": [
+     "Le militant anti-narcotrafic a annoncé dans une lettre envoyée aux adhérents de son parti ce lundi 21 décembre qu’il renonçait à la fonction qu’il occupait depuis deux mois. Il est accompagné par la trésorière qui, elle,",
+     "\"Notre parti a fait le choix de rejoindre une coalition politique avec Jean-Luc Mélenchon et LFI. Je respecte cette décision collective, mais je ne peux ni la partager ni l'incarner\", explique le militant anti-narcotrafi"
+    ],
+    "contexte": "",
+    "recent": "2026-12-22T08:35:43+00:00",
+    "date": "2026-12-22",
+    "couverture": {
+     "etat": "non",
+     "raison": "stock"
+    },
+    "note": 2,
+    "image": "https://www.franceinfo.fr/pictures/TeZfUROcrDbJckErohu3a9C5oYk/0x235:4000x2485/432x243/filters:format(jpg)/2026/12/21/6b2954fec44ff478575581.jpg",
+    "image_source": "France Info",
+    "importance": "normale",
+    "une": false,
+    "titre_fr": "Amine Kessaci quitte son poste de porte-parole des Écologistes après l'accord avec LFI",
+    "en_clair": "Le porte-parole des Écologistes, Amine Kessaci, a annoncé quitter ses fonctions après l'accord de son parti avec La France insoumise. Il explique ne pas pouvoir partager ni incarner cette décision collective.",
+    "titre_court": "Amine Kessaci quitte les Écologistes après accord avec LFI",
+    "matiere_modele": "politique-institutions",
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "force": 2,
+     "importance": 20
     },
     "theme_v": 3,
-    "theme": "Trump et États-Unis",
-    "theme_origine": "modele",
-    "image": "https://images.euronews.com/articles/stories/10/04/45/50/1200x675_cmsv2_9867feba-72a6-51bf-917a-8387fdfb9dda-10044550.jpg",
-    "image_source": "Euronews"
+    "theme": "",
+    "theme_origine": "modele"
    },
    {
     "id": "meta-retablit-une-publication-annon-ant-le-deces-du-cacique-",
@@ -1289,27 +1172,26 @@
     "note": 2,
     "image": "https://www.radiofrance.fr/pikapi/images/8404a590-eb6a-4eae-a4b4-e9d00883f96d/720x405?webp=false",
     "image_source": "France Culture",
+    "titre_fr": "Meta rétablit une publication annonçant la mort du cacique Raoni, censurée pour nudité",
+    "titre_court": "Meta restaure l'annonce du décès de Raoni",
+    "en_clair": "Meta a rétabli une publication de l'Institut Raoni annonçant le décès du chef indigène brésilien, initialement supprimée pour une photo le montrant torse nu. L'institut avait dénoncé une discrimination culturelle.",
+    "matiere_modele": "tech-numerique",
+    "theme": "Réseaux sociaux",
+    "theme_origine": "modele",
+    "domaine_revu": true,
     "importance": "normale",
     "une": false,
-    "domaine_revu": true,
-    "titre_fr": "Meta rétablit une publication annonçant la mort du cacique Raoni, censurée pour nudité",
-    "en_clair": "Meta a rétabli une publication de l'Institut Raoni annonçant le décès du chef indigène brésilien, initialement supprimée pour une photo le montrant torse nu. L'institut avait dénoncé une discrimination culturelle.",
-    "titre_court": "Meta restaure l'annonce du décès de Raoni",
-    "matiere_modele": "tech-numerique",
     "climat_ia": true,
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
      "force": 1,
      "importance": 8
-    },
-    "theme_v": 3,
-    "theme": "Réseaux sociaux",
-    "theme_origine": "modele"
+    }
    },
    {
-    "id": "cuba-la-presidente-du-mexique-appelle-les-etats-unis-a-ne-pa",
-    "titre": "Cuba : La présidente du Mexique appelle les Etats-Unis à ne pas intervenir militairement",
+    "id": "nous-devons-faire-entendre-notre-voix-la-presidente-du-mexiq",
+    "titre": "«Nous devons faire entendre notre voix» : la présidente du Mexique Claudia Sheinbaum met en garde contre «une intervention militaire à Cuba»",
     "domaine": "international",
     "score": 65.8,
     "medias": [
@@ -1321,27 +1203,31 @@
       "source": "20 Minutes",
       "url": "https://www.20minutes.fr/monde/etats-unis/4271523-20261221-cuba-presidente-mexique-appelle-etats-unis-intervenir-militairement?at_medium=display&at_campaign=149",
       "titre": "Cuba : La présidente du Mexique appelle les Etats-Unis à ne pas intervenir militairement"
+     },
+     {
+      "source": "Google News",
+      "url": "https://news.google.com/rss/articles/CBMijgJBVV95cUxOdEZSS3ZDc2RjQ1FTZklSRmNqeWlrNm9wYTdYVTZQRVBxZmdKcTZhdzRZbHQ5V1ZMT2tFWkFyM1BONjJIZHB1ZVByal9NaERQdDBEZVZ0ZU9jQjRUZUtnVURQWXR3dk9sWUlSNjZiWWx6VHk3cldjZmFzNGQxMkZHbHJmV1d5WFoxOWczT3lLX1FRVnZNcmFEYW05eVVoWi1SaXNOVl9aSUJNaGhCNDJlaWZHS2lBNDlkeDVtZXNzWFN5T1ozdnhzVk1CQ2Vvb3M5dFUzdzJyNFNRTFMxQm1oRzRnVmNlWnRWMlVhR2owOVRGbnVkQWtNNVFsTW5OT0doOW16MHlUbDJPcVJxdnc?oc=5",
+      "titre": "«Nous devons faire entendre notre voix» : la présidente du Mexique Claudia Sheinbaum met en garde contre «une intervention militaire à Cuba»"
      }
     ],
     "extraits": [
      "La présidente mexicaine Claudia Sheinbaum appelle à éviter une intervention militaire américaine à Cuba alors que l’administration Trump étudierait les modalités d’une éventuelle opération contre La Havane"
     ],
-    "contexte": "Le 22 décembre 2026, la présidente mexicaine Claudia Sheinbaum a appelé les États-Unis à ne pas intervenir militairement à Cuba, alors que l'administration Trump étudie les modalités d'une éventuelle opération.",
-    "recent": "2026-12-22T06:18:00+00:00",
+    "contexte": "",
+    "recent": "2026-12-22T06:25:45+00:00",
     "date": "2026-12-22",
     "couverture": {
-     "etat": "file",
-     "date": null,
-     "titre": "Trump menace-t-il d'intervenir militairement à Cuba ?"
+     "etat": "non",
+     "raison": "stock"
     },
     "note": 4,
     "image": "https://img.20mn.fr/kjJiQ1uPSgKc6-ePrtKfRik/1200x768_credit-obligatoire-photo-d-alejandro-godinez-clasos-media-punch-shutterstock-17527658q-claudia-sheinbaum-pardo-presidente-du-mexique-conference-de-presse-matinale-du-president-pardo-mexico-mexique-17-decembre-2026-shutterstock-editorial-president-pardo-morning-press-17527658q-2612172212",
     "image_source": "20 Minutes",
     "importance": "haute",
     "une": false,
-    "titre_fr": "La présidente du Mexique appelle les États-Unis à ne pas intervenir militairement à Cuba",
-    "en_clair": "La présidente du Mexique a appelé les États-Unis à ne pas intervenir militairement à Cuba. Cette déclaration intervient alors que l'administration Trump étudierait une éventuelle opération contre La Havane.",
-    "titre_court": "Mexique appelle les États-Unis à ne pas intervenir à Cuba",
+    "titre_fr": "La présidente du Mexique met en garde contre une intervention militaire américaine à Cuba",
+    "en_clair": "La présidente mexicaine Claudia Sheinbaum a appelé à éviter une intervention militaire américaine à Cuba. Elle réagit alors que l’administration Trump étudierait une éventuelle opération contre La Havane.",
+    "titre_court": "Présidente mexicaine met en garde contre intervention à Cuba",
     "matiere_modele": "international",
     "climat_ia": true,
     "climat": {
@@ -1389,23 +1275,23 @@
     "note": 1,
     "image": "https://www.touteleurope.eu/wp-content/uploads/2023/12/3min-podcast-traditions-noel-1024x683.png",
     "image_source": "Toute l'Europe",
+    "titre_fr": "Noël en Europe : traditions variées et astuces pour des fêtes plus durables",
+    "titre_court": "Traditions de Noël en Europe",
+    "en_clair": "Un podcast explore les traditions de Noël en Europe, comme la Saint-Nicolas en Allemagne le 6 décembre. Il donne aussi des conseils pour rendre les fêtes plus écologiques, par exemple en réutilisant les guirlandes et le sapin.",
+    "matiere_modele": "culture-divertissement",
+    "theme_origine": "modele",
+    "domaine_revu": true,
+    "theme": "",
+    "theme_v": 3,
     "importance": "normale",
     "une": false,
-    "domaine_revu": true,
-    "titre_fr": "Noël en Europe : traditions variées et astuces pour des fêtes plus durables",
-    "en_clair": "Un podcast explore les traditions de Noël en Europe, comme la Saint-Nicolas en Allemagne le 6 décembre. Il donne aussi des conseils pour rendre les fêtes plus écologiques, par exemple en réutilisant les guirlandes et le sapin.",
-    "titre_court": "Traditions de Noël en Europe",
-    "matiere_modele": "culture-divertissement",
     "climat_ia": true,
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
      "force": 1,
      "importance": 8
-    },
-    "theme_v": 3,
-    "theme": "",
-    "theme_origine": "modele"
+    }
    },
    {
     "id": "seven-of-the-biggest-scientific-discoveries-this-year-and-an",
@@ -1452,6 +1338,57 @@
      "force": 2,
      "importance": 8
     }
+   },
+   {
+    "id": "federal-reserve-board-announces-that-its-additional-capital-",
+    "titre": "Federal Reserve Board announces that its additional capital requirement for the largest and most complex banks will be maintained at 2026 levels through December 31, 2027, until its final rule revising the requirement takes effect",
+    "domaine": "economie-entreprises",
+    "score": 65.8,
+    "medias": [
+     "Réserve fédérale",
+     "Wall Street Journal"
+    ],
+    "liens": [
+     {
+      "source": "Réserve fédérale",
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261221a.htm",
+      "titre": "Federal Reserve Board announces that its additional capital requirement for the largest and most complex banks will be maintained at 2026 levels through December 31, 2027, until its final rule revising the requirement takes effect"
+     },
+     {
+      "source": "Wall Street Journal",
+      "url": "https://www.wsj.com/opinion/kevin-warsh-federal-reserve-fed-put-main-street-d613296d?mod=rss_markets_main",
+      "titre": "Opinion | A Federal Reserve for Main Street"
+     }
+    ],
+    "extraits": [
+     "Kevin Warsh is unmoved by Wall Street’s pleas for a ‘Fed put.’ Good."
+    ],
+    "contexte": "",
+    "recent": "2026-12-21T21:00:00+00:00",
+    "date": "2026-12-21",
+    "couverture": {
+     "etat": "non",
+     "raison": "stock"
+    },
+    "note": 3,
+    "image": "https://opinion-images.wsj.net/im-88074011",
+    "image_source": "Wall Street Journal",
+    "importance": "normale",
+    "une": false,
+    "titre_fr": "La Réserve fédérale maintient l'exigence de capital des grandes banques jusqu'à fin 2027",
+    "en_clair": "La Réserve fédérale américaine annonce que l'exigence de capital supplémentaire pour les plus grandes banques reste au niveau de 2026 jusqu'au 31 décembre 2027.",
+    "titre_court": "La Fed maintient le niveau de capital des grandes banques",
+    "matiere_modele": "economie-entreprises",
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "force": 2,
+     "importance": 8
+    },
+    "theme_v": 3,
+    "theme": "Trump et États-Unis",
+    "theme_origine": "modele"
    },
    {
     "id": "comment-les-puritains-anglais-ont-reussi-a-interdire-noel-au",
@@ -1537,22 +1474,21 @@
     "note": 3,
     "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/79de/live/99b92610-fdb2-11f1-be4f-9f71e6ccfbe5.jpg",
     "image_source": "BBC News",
+    "titre_fr": "Les États-Unis adoptent une loi interdisant les paris sur la mort et la guerre",
+    "titre_court": "Les paris sur la mort et la guerre interdits aux États-Unis",
+    "en_clair": "Le Congrès américain a adopté une loi interdisant les paris sur les plateformes de prédiction concernant la mort et la guerre. Cette mesure répond à des inquiétudes après que des utilisateurs ont profité de paris controversés.",
+    "matiere_modele": "politique-institutions",
+    "theme": "Trump et États-Unis",
+    "theme_origine": "modele",
     "importance": "normale",
     "une": false,
-    "titre_fr": "Les États-Unis adoptent une loi interdisant les paris sur la mort et la guerre",
-    "en_clair": "Le Congrès américain a adopté une loi interdisant les paris sur les plateformes de prédiction concernant la mort et la guerre. Cette mesure répond à des inquiétudes après que des utilisateurs ont profité de paris controversés.",
-    "titre_court": "Les paris sur la mort et la guerre interdits aux États-Unis",
-    "matiere_modele": "politique-institutions",
     "climat_ia": true,
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
      "force": 2,
      "importance": 16
-    },
-    "theme_v": 3,
-    "theme": "Trump et États-Unis",
-    "theme_origine": "modele"
+    }
    },
    {
     "id": "the-us-and-vietnam-have-a-new-trade-deal-who-decides-what-co",
@@ -1642,22 +1578,21 @@
     "note": 3,
     "image": "https://i.f1g.fr/media/cms/3000x2001_crop/2026/12/22/ae482b1321d6de07a8c6f144d3815ad637eb410ff69ae549c6ca4e733c6c46ec.jpg",
     "image_source": "Le Figaro",
+    "titre_fr": "L'Australie met en garde contre une deuxième vague de cyberattaques opportunistes",
+    "titre_court": "Nouvelles cyberattaques redoutées en Australie",
+    "en_clair": "Les autorités australiennes redoutent une seconde vague de cyberattaques menées par des criminels opportunistes, après une série d'incidents depuis fin novembre. Le Premier ministre souligne que ces attaques gagnent en vitesse et en sophistication.",
+    "matiere_modele": "tech-numerique",
+    "theme": "Cybersécurité",
+    "theme_origine": "modele",
     "importance": "normale",
     "une": false,
-    "titre_fr": "L'Australie met en garde contre une deuxième vague de cyberattaques opportunistes",
-    "en_clair": "Les autorités australiennes redoutent une seconde vague de cyberattaques menées par des criminels opportunistes, après une série d'incidents depuis fin novembre. Le Premier ministre souligne que ces attaques gagnent en vitesse et en sophistication.",
-    "titre_court": "Nouvelles cyberattaques redoutées en Australie",
-    "matiere_modele": "tech-numerique",
     "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
      "force": 2,
      "importance": 16
-    },
-    "theme_v": 3,
-    "theme": "Cybersécurité",
-    "theme_origine": "modele"
+    }
    },
    {
     "id": "china-is-teaching-its-robot-workers-to-make-copies-of-themse",
@@ -1688,43 +1623,93 @@
     "note": 3,
     "image": "https://i.insider.com/6b2a21faf01f46e4f1d6d7fb?format=jpeg",
     "image_source": "Business Insider",
+    "titre_fr": "La Chine apprend à ses robots à fabriquer des copies d’eux-mêmes",
+    "titre_court": "Des robots chinois fabriquent leurs propres copies",
+    "en_clair": "L’entreprise X-Humanoid forme ses robots Tianyi à insérer des puces, utiliser des tournevis et installer des batteries dans la série Tiangong.",
+    "matiere_modele": "tech-numerique",
+    "theme": "Intelligence artificielle",
+    "theme_origine": "modele",
     "importance": "normale",
     "une": false,
-    "titre_fr": "La Chine apprend à ses robots à fabriquer des copies d’eux-mêmes",
-    "en_clair": "L’entreprise X-Humanoid forme ses robots Tianyi à insérer des puces, utiliser des tournevis et installer des batteries dans la série Tiangong.",
-    "titre_court": "Des robots chinois fabriquent leurs propres copies",
-    "matiere_modele": "tech-numerique",
     "climat_ia": true,
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
      "force": 1,
      "importance": 8
-    },
-    "theme_v": 3,
-    "theme": "Intelligence artificielle",
-    "theme_origine": "modele"
+    }
    },
    {
-    "id": "un-desengagement-progressif-de-l-etat-les-elus-du-sport-tres",
-    "titre": "\"Un désengagement progressif de l'Etat\": les élus du sport très inquiets après l'adoption du budget 2027 en France",
+    "id": "inflation-ai-and-debt-will-test-central-bankers-mettle-in-20",
+    "titre": "Inflation, AI and debt will test central bankers' mettle in 2027",
+    "domaine": "economie-entreprises",
+    "score": 61.3,
+    "medias": [
+     "Banque des règlements internationaux",
+     "Channel NewsAsia"
+    ],
+    "liens": [
+     {
+      "source": "Banque des règlements internationaux",
+      "url": "https://www.bis.org/publications/working-paper-1407-inflation-households-and-central-banks-around-world",
+      "titre": "Inflation, households, and central banks around the world"
+     },
+     {
+      "source": "Channel NewsAsia (Singapour)",
+      "url": "https://www.channelnewsasia.com/business/inflation-ai-and-debt-will-test-central-bankers-mettle-in-2027-6731296",
+      "titre": "Inflation, AI and debt will test central bankers' mettle in 2027"
+     }
+    ],
+    "extraits": [
+     "Which facts about households’ inflation expectations are universal across countries and demographic groups? Using homogeneous survey data from 32,000 respondents in 32 countries, we find substantial heterogeneity in infl"
+    ],
+    "contexte": "Selon la BRI et Channel NewsAsia, les banquiers centraux sont confrontés en 2027 à trois défis majeurs : une inflation qui reste au-dessus des cibles (3,8% en zone euro), une dette publique mondiale en forte hausse, et l'essor de l'IA qui modifie les…",
+    "recent": "2026-12-22T13:03:05+08:00",
+    "date": "2026-12-22",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait"
+    },
+    "note": 4,
+    "image": "https://dam.mediacorp.sg/image/upload/s--wC-I_VfA--/fl_relative,g_south_east,l_mediacorp:cna:watermark:2024-04:reuters_1,w_0.1/f_auto,q_auto/c_fill,g_auto,h_468,w_830/v1/one-cms/core/2026-12-22T052132Z_4_LYNXMPEMBL08V_RTROPTP_3_GLOBAL-CENBANKS.JPG?itok=Gpt-u2UG",
+    "image_source": "Channel NewsAsia (Singapour)",
+    "titre_fr": "L'inflation, l'IA et la dette mettront à l'épreuve les banquiers centraux en 2027",
+    "theme": "",
+    "theme_origine": "modele",
+    "theme_v": 3,
+    "importance": "haute",
+    "une": false,
+    "en_clair": "L'inflation, l'intelligence artificielle et la dette testeront la capacité des banquiers centraux en 2027. L'enjeu est de savoir comment ils géreront ces pressions économiques mondiales.",
+    "titre_court": "Inflation, IA et dette défieront les banquiers centraux",
+    "matiere_modele": "economie-entreprises",
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "force": 3,
+     "importance": 8
+    }
+   },
+   {
+    "id": "le-budget-2027-definitivement-adopte-apres-quatre-motions-de",
+    "titre": "Le budget 2027 définitivement adopté après quatre motions de censure rejetées",
     "domaine": "politique-institutions",
     "score": 61.0,
     "medias": [
-     "La Tribune",
-     "RMC Sport",
+     "L'Express",
+     "Le Monde",
      "Toute l'Europe"
     ],
     "liens": [
      {
-      "source": "RMC Sport",
-      "url": "https://rmcsport.bfmtv.com/societe/un-desengagement-progressif-de-l-etat-les-elus-du-sport-tres-inquiets-apres-l-adoption-du-budget-2027-en-france_AV-202612210593.html",
-      "titre": "\"Un désengagement progressif de l'Etat\": les élus du sport très inquiets après l'adoption du budget 2027 en France"
+      "source": "Le Monde",
+      "url": "https://www.lemonde.fr/les-decodeurs/article/2026/12/18/budget-2027-le-detail-mesure-par-mesure-des-textes-adoptes-definitivement-par-le-parlement_6822890_4355770.html",
+      "titre": "Budget 2027 : le détail mesure par mesure des textes adoptés définitivement par le Parlement"
      },
      {
-      "source": "La Tribune",
-      "url": "https://www.latribune.fr/article/economie/64338360234493/apres-celui-de-la-securite-sociale-le-budget-de-letat-a-ete-adopte",
-      "titre": "Après celui de la Sécurité sociale, le budget de l'Etat a été adopté"
+      "source": "L'Express",
+      "url": "https://www.lexpress.fr/economie/politique-economique/le-budget-2027-definitivement-adopte-apres-quatre-motions-de-censure-rejetees-GYEGO6BQK5ALDDSTY65KG64VQE/",
+      "titre": "Le budget 2027 définitivement adopté après quatre motions de censure rejetées"
      },
      {
       "source": "Toute l'Europe",
@@ -1733,36 +1718,35 @@
      }
     ],
     "extraits": [
-     "L'Association des élus en charge du sport (Andes) a partagé lundi sa crainte de voir le sport être de plus en plus délaissé par les pouvoirs publics après l'adoption du budget 2027 et d'importantes baisses des montants a",
-     "En l'absence de soutien du Rassemblement national, les quatre dernières motions de censure de la gauche ont échoué. Le ministre de l'Économie Roland Lescure a salué l'adoption d'un budget « équilibré et ambitieux ».",
+     "Abattement des retraités, arrêts de travail, donations, taxe lapins, prêt à taux zéro… Après l’adoption définitive du projet de loi de finances et du projet de loi de financement de la Sécurité sociale, Les Décodeurs vou",
      "Le feuilleton budgétaire aura duré moins longtemps que l'adoption du projet de loi de finances 2026. Les budgets 2027 de l’État et de la Sécurité sociale ont été définitivement adoptés vendredi 18 décembre à l'Assemblée"
     ],
-    "contexte": "Le 22 décembre 2026, l'Association des élus en charge du sport (Andes) a exprimé sa crainte d'un « désengagement progressif de l'État » après l'adoption du budget 2027.",
-    "recent": "2026-12-21T18:07:01+00:00",
+    "contexte": "Le 18 décembre 2026, le Parlement français a adopté définitivement le budget 2027 de l'État et de la Sécurité sociale, après quatre motions de censure rejetées.",
+    "recent": "2026-12-21T12:45:06+00:00",
     "date": "2026-12-21",
     "couverture": {
      "etat": "non",
-     "raison": "stock"
+     "raison": "fait",
+     "ref_ecartee": "Déficit français : la France peut-elle réduire ses déficits ?"
     },
-    "note": 3,
-    "image": "https://pictures.latribune.fr/media/melody/2026/12/11/file-photo-french-prime-minister-sebastien-lecornu-gestures-as-he-delivers-a-speech-during-a-new-deb-1797013535_6fb4cfe83c1b6f3c4cfe83c1bc7c4cv_.jpg",
-    "image_source": "La Tribune",
-    "importance": "normale",
+    "note": 4,
+    "image": "https://img.lemde.fr/2026/12/17/666/0/8000/4000/644/322/60/0/e1025c5_upload-1-endbmfrbhf1a-jmug261216075.jpg",
+    "image_source": "Le Monde",
+    "titre_fr": "Le budget 2027 de l'État et de la Sécurité sociale définitivement adopté",
+    "titre_court": "Budget 2027 adopté définitivement",
+    "en_clair": "Les budgets 2027 de l'État et de la Sécurité sociale ont été définitivement adoptés par le Parlement après le rejet de quatre motions de censure. Ce vote met fin au feuilleton budgétaire pour l'année 2027.",
+    "matiere_modele": "politique-institutions",
+    "theme": "Budget de la France",
+    "theme_origine": "modele",
+    "importance": "haute",
     "une": false,
-    "titre_fr": "Les élus du sport inquiets après l'adoption du budget 2027 en France",
-    "en_clair": "L'Association des élus en charge du sport craint un désengagement de l'État après l'adoption du budget 2027, qui prévoit d'importantes baisses des montants alloués au sport. Les motions de censure de la gauche ont échoué, permettant l'adoption du budget.",
-    "titre_court": "Le budget 2027 inquiète les acteurs du sport",
-    "matiere_modele": "sport",
     "climat_ia": true,
     "climat": {
-     "sens": "off",
+     "sens": "on",
      "facteur": "avis du modèle",
      "force": 2,
      "importance": 12
-    },
-    "theme_v": 3,
-    "theme": "Budget de la France",
-    "theme_origine": "modele"
+    }
    },
    {
     "id": "artifical-general-intelligence-is-coming-taming-it-will-requ",
@@ -1842,77 +1826,23 @@
     "note": 1,
     "image": "https://www.radiofrance.fr/pikapi/images/4826a0be-9a5f-4808-a9ef-d1ecaade2051/720x405?webp=false",
     "image_source": "France Culture",
+    "titre_fr": "Au Moyen Âge, des clercs pratiquaient la magie rituelle avec anges et démons",
+    "titre_court": "Des clercs médiévaux pratiquaient la magie rituelle",
+    "en_clair": "Entre le 12ᵉ et le 15ᵉ siècle, des clercs et lettrés pratiquaient la magie rituelle en convoquant anges et démons. L'émission explore comment l'Église a réagi à ces pratiques.",
+    "matiere_modele": "culture-divertissement",
+    "theme_origine": "modele",
+    "domaine_revu": true,
+    "theme": "",
+    "theme_v": 3,
     "importance": "normale",
     "une": false,
-    "domaine_revu": true,
-    "titre_fr": "Au Moyen Âge, des clercs pratiquaient la magie rituelle avec anges et démons",
-    "en_clair": "Entre le 12ᵉ et le 15ᵉ siècle, des clercs et lettrés pratiquaient la magie rituelle en convoquant anges et démons. L'émission explore comment l'Église a réagi à ces pratiques.",
-    "titre_court": "Des clercs médiévaux pratiquaient la magie rituelle",
-    "matiere_modele": "culture-divertissement",
     "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
      "force": 1,
      "importance": 4
-    },
-    "theme_v": 3,
-    "theme": "",
-    "theme_origine": "modele"
-   },
-   {
-    "id": "michel-edouard-leclerc-revient-sur-la-cyberattaque-dont-a-et",
-    "titre": "Michel-Édouard Leclerc revient sur la cyberattaque dont a été victime le groupe E.Leclerc",
-    "domaine": "economie-entreprises",
-    "score": 59.2,
-    "medias": [
-     "BFM",
-     "BFM TV",
-     "Le Monde Informatique",
-     "Libération"
-    ],
-    "liens": [
-     {
-      "source": "Libération",
-      "url": "https://www.liberation.fr/economie/economie-numerique/le-groupe-e-leclerc-victime-dune-cyberattaque-visant-les-donnees-des-clients-de-son-programme-de-fidelite-20261220_2C2G2QXIEJGW5IWLC27B74IZ3M/",
-      "titre": "Le groupe E. Leclerc victime d’une cyberattaque visant les données des clients de son programme de fidélité"
-     },
-     {
-      "source": "BFM TV",
-      "url": "https://www.bfmtv.com/economie/consommation/video-michel-edouard-leclerc-revient-sur-la-cyberattaque-dont-a-ete-victime-le-groupe-e-leclerc_VN-202612220200.html",
-      "titre": "Michel-Édouard Leclerc revient sur la cyberattaque dont a été victime le groupe E.Leclerc"
-     }
-    ],
-    "extraits": [
-     "L’entreprise de grande distribution a annoncé dans un mail envoyé à ses clients avoir été piratée le vendredi 18 décembre. Elle affirme que l’incident est «maîtrisé» et que les informations bancaires ne sont pas concerné",
-     "Michel-Édouard Leclerc, président du comité stratégique des centres E. Leclerc, était l’invité du Face à Face ce mardi 22 décembre sur BFMTV et RMC. Il est notamment revenu sur la cyberattaque qui a visé Leclerc, premier"
-    ],
-    "contexte": "",
-    "recent": "2026-12-22T07:57:38+00:00",
-    "date": "2026-12-22",
-    "couverture": {
-     "etat": "non",
-     "raison": "stock"
-    },
-    "note": 2,
-    "image": "https://io-fsly-bfmtv.cdn.nextradiotv.com/_IWIFHSM6fURdavtL-rTXXawTIs=/0x0:1280x720/800x0/images/Michel-Edouard-Leclerc-revient-sur-la-cyberattaque-dont-a-ete-victime-le-groupe-E-Leclerc-2405860.jpg",
-    "image_source": "BFM TV",
-    "importance": "normale",
-    "une": false,
-    "titre_fr": "Cyberattaque chez E.Leclerc : les données clients du programme de fidélité visées",
-    "en_clair": "Le groupe E.Leclerc a été victime d'une cyberattaque visant les données des clients de son programme de fidélité. L'incident est maîtrisé et les informations bancaires ne sont pas concernées.",
-    "titre_court": "E.Leclerc victime d'une cyberattaque",
-    "matiere_modele": "economie-entreprises",
-    "climat_ia": true,
-    "climat": {
-     "sens": "off",
-     "facteur": "avis du modèle",
-     "force": 2,
-     "importance": 16
-    },
-    "theme_v": 3,
-    "theme": "Cybersécurité",
-    "theme_origine": "modele"
+    }
    },
    {
     "id": "wildwood-les-histoires-fourmillent-sous-le-lierre",
@@ -1942,23 +1872,22 @@
     "note": 1,
     "image": "https://www.radiofrance.fr/pikapi/images/39972a7a-6016-4a93-a79b-c98ef4a83cbc/720x405?webp=false",
     "image_source": "France Culture",
+    "titre_fr": "Wildwood : un film d'animation exigeant et grand public des studios Laika",
+    "titre_court": "Wildwood, nouveau film Laika",
+    "en_clair": "Le film d'animation Wildwood, produit par les studios Laika, est présenté comme exigeant, virtuose et grand public. Il devrait ravir petits et grands.",
+    "matiere_modele": "culture-divertissement",
+    "theme": "Cinéma et séries",
+    "theme_origine": "modele",
+    "domaine_revu": true,
     "importance": "normale",
     "une": false,
-    "domaine_revu": true,
-    "titre_fr": "Wildwood : un film d'animation exigeant et grand public des studios Laika",
-    "en_clair": "Le film d'animation Wildwood, produit par les studios Laika, est présenté comme exigeant, virtuose et grand public. Il devrait ravir petits et grands.",
-    "titre_court": "Wildwood, nouveau film Laika",
-    "matiere_modele": "culture-divertissement",
     "climat_ia": true,
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
      "force": 1,
      "importance": 4
-    },
-    "theme_v": 3,
-    "theme": "Cinéma et séries",
-    "theme_origine": "modele"
+    }
    },
    {
     "id": "les-visages-de-la-tech-elizabeth-holmes-l-art-du-faux-sembla",
@@ -1988,23 +1917,23 @@
     "note": 1,
     "image": "https://www.radiofrance.fr/pikapi/images/176e06b4-3b18-46cb-8bbe-7e9ca0bf4f92/720x405?webp=false",
     "image_source": "France Culture",
+    "titre_fr": "Elizabeth Holmes revient sur le devant de la scène avec un documentaire",
+    "titre_court": "Elizabeth Holmes revient avec un documentaire",
+    "en_clair": "Elizabeth Holmes, condamnée pour fraude, revient sur le devant de la scène avec le documentaire \"You Can See Everything\". Ce film interroge les frontières entre vérité et mensonge.",
+    "matiere_modele": "culture-divertissement",
+    "theme_origine": "modele",
+    "domaine_revu": true,
+    "theme": "",
+    "theme_v": 3,
     "importance": "normale",
     "une": false,
-    "domaine_revu": true,
-    "titre_fr": "Elizabeth Holmes revient sur le devant de la scène avec un documentaire",
-    "en_clair": "Elizabeth Holmes, condamnée pour fraude, revient sur le devant de la scène avec le documentaire \"You Can See Everything\". Ce film interroge les frontières entre vérité et mensonge.",
-    "titre_court": "Elizabeth Holmes revient avec un documentaire",
-    "matiere_modele": "culture-divertissement",
     "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
      "force": 1,
      "importance": 4
-    },
-    "theme_v": 3,
-    "theme": "",
-    "theme_origine": "modele"
+    }
    },
    {
     "id": "it-s-not-too-late-for-bangladesh-to-avoid-civil-war",
@@ -2032,24 +1961,23 @@
      "raison": "media"
     },
     "note": 4,
+    "titre_fr": "Il n'est pas trop tard pour que le Bangladesh évite une guerre civile",
+    "titre_court": "Bangladesh : éviter la guerre civile",
+    "en_clair": "Le Bangladesh connaît une forte volatilité politique, des difficultés économiques et des violences localisées. L'élection de février 2026 a partiellement restauré la démocratie, mais le pays reste menacé.",
+    "matiere_modele": "international",
+    "theme": "Asie",
+    "theme_origine": "modele",
+    "image": "https://asiatimes.com/wp-content/uploads/2026/12/Bangladesh-Protests-Awami-Hasina-December-2026.jpg",
+    "image_source": "Asia Times",
     "importance": "haute",
     "une": false,
-    "titre_fr": "Il n'est pas trop tard pour que le Bangladesh évite une guerre civile",
-    "en_clair": "Le Bangladesh connaît une forte volatilité politique, des difficultés économiques et des violences localisées. L'élection de février 2026 a partiellement restauré la démocratie, mais le pays reste menacé.",
-    "titre_court": "Bangladesh : éviter la guerre civile",
-    "matiere_modele": "international",
     "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
      "force": 2,
      "importance": 4
-    },
-    "theme_v": 3,
-    "theme": "Asie",
-    "theme_origine": "modele",
-    "image": "https://asiatimes.com/wp-content/uploads/2026/12/Bangladesh-Protests-Awami-Hasina-December-2026.jpg",
-    "image_source": "Asia Times"
+    }
    },
    {
     "id": "el-ni-o-watch-the-impacts-around-the-world-this-week",
@@ -2079,22 +2007,21 @@
     "note": 2,
     "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/el-nino-raises-ocean-t.jpg",
     "image_source": "Phys.org",
+    "titre_fr": "El Niño : inondations, sécheresse et chaleur inhabituelle dans le monde",
+    "titre_court": "Impacts mondiaux d'El Niño cette semaine",
+    "en_clair": "Cette semaine, des inondations meurtrières en Équateur et Tanzanie, une sécheresse d'urgence aux Fidji et une chaleur inhabituelle en Thaïlande sont attribuées à El Niño. Ce phénomène record rappelle son potentiel destructeur.",
+    "matiere_modele": "sciences-environnement",
+    "theme": "Climat et météo",
+    "theme_origine": "modele",
     "importance": "normale",
     "une": false,
-    "titre_fr": "El Niño : inondations, sécheresse et chaleur inhabituelle dans le monde",
-    "en_clair": "Cette semaine, des inondations meurtrières en Équateur et Tanzanie, une sécheresse d'urgence aux Fidji et une chaleur inhabituelle en Thaïlande sont attribuées à El Niño. Ce phénomène record rappelle son potentiel destructeur.",
-    "titre_court": "Impacts mondiaux d'El Niño cette semaine",
-    "matiere_modele": "sciences-environnement",
     "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
      "force": 3,
      "importance": 4
-    },
-    "theme_v": 3,
-    "theme": "Climat et météo",
-    "theme_origine": "modele"
+    }
    },
    {
     "id": "des-geologues-decouvrent-les-traces-d-une-ancienne-cha-ne-de",
@@ -2127,24 +2054,24 @@
      "raison": "stock"
     },
     "note": 2,
+    "titre_fr": "Des géologues découvrent les traces d'une ancienne chaîne de montagnes plus imposante que tout ce qui existe aujourd'hui",
+    "titre_court": "Découverte d'une ancienne chaîne de montagnes géante",
+    "en_clair": "Des géologues ont découvert les traces d'une immense chaîne de montagnes vieille de 600 millions d'années, qui coupait en deux le supercontinent du Gondwana. Son érosion a inondé les océans de nutriments et facilité l'évolution des premiers animaux.",
+    "matiere_modele": "sciences-environnement",
+    "theme_origine": "modele",
+    "theme": "",
+    "theme_v": 3,
+    "image": "https://images.theconversation.com/files/777438/original/file-20261209-62-hw2jn4.jpg?ixlib=rb-4.1.1&rect=0%2C336%2C4032%2C2016&q=45&auto=format&w=1356&h=668&fit=crop",
+    "image_source": "The Conversation France",
     "importance": "normale",
     "une": false,
-    "titre_fr": "Des géologues découvrent les traces d'une ancienne chaîne de montagnes plus imposante que tout ce qui existe aujourd'hui",
-    "en_clair": "Des géologues ont découvert les traces d'une immense chaîne de montagnes vieille de 600 millions d'années, qui coupait en deux le supercontinent du Gondwana. Son érosion a inondé les océans de nutriments et facilité l'évolution des premiers animaux.",
-    "titre_court": "Découverte d'une ancienne chaîne de montagnes géante",
-    "matiere_modele": "sciences-environnement",
     "climat_ia": true,
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
      "force": 1,
      "importance": 4
-    },
-    "theme_v": 3,
-    "theme": "",
-    "theme_origine": "modele",
-    "image": "https://images.theconversation.com/files/777438/original/file-20261209-62-hw2jn4.jpg?ixlib=rb-4.1.1&rect=0%2C336%2C4032%2C2016&q=45&auto=format&w=1356&h=668&fit=crop",
-    "image_source": "The Conversation France"
+    }
    },
    {
     "id": "5-pays-5-democraties-2-5-l-inde-n-est-plus-tout-a-fait-une-d",
@@ -2174,22 +2101,21 @@
     "note": 3,
     "image": "https://www.radiofrance.fr/pikapi/images/7c191290-a4fb-4dbf-9fa6-e18fa3b6e79d/720x405?webp=false",
     "image_source": "France Culture",
+    "titre_fr": "L'Inde n'est plus tout à fait une démocratie selon une analyse",
+    "titre_court": "L'Inde n'est plus tout à fait une démocratie",
+    "en_clair": "Le Premier ministre Narendra Modi, au pouvoir depuis douze ans, a progressivement muselé les contre-pouvoirs en Inde. Le fonctionnement des institutions indiennes est désormais remis en question.",
+    "matiere_modele": "politique-institutions",
+    "theme": "Asie",
+    "theme_origine": "modele",
     "importance": "normale",
     "une": false,
-    "titre_fr": "L'Inde n'est plus tout à fait une démocratie selon une analyse",
-    "en_clair": "Le Premier ministre Narendra Modi, au pouvoir depuis douze ans, a progressivement muselé les contre-pouvoirs en Inde. Le fonctionnement des institutions indiennes est désormais remis en question.",
-    "titre_court": "L'Inde n'est plus tout à fait une démocratie",
-    "matiere_modele": "politique-institutions",
     "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
      "force": 2,
      "importance": 4
-    },
-    "theme_v": 3,
-    "theme": "Asie",
-    "theme_origine": "modele"
+    }
    },
    {
     "id": "sous-le-sol-avec-nos-dechets-les-plus-dangereux",
@@ -2219,22 +2145,21 @@
     "note": 2,
     "image": "https://www.radiofrance.fr/pikapi/images/68c7bd66-926d-43f1-9517-3cf1af9f3c11/720x405?webp=false",
     "image_source": "France Culture",
+    "titre_fr": "Le sous-sol devient le lieu de stockage de nos déchets toxiques",
+    "titre_court": "Stockage des déchets toxiques dans le sous-sol",
+    "en_clair": "Après des décennies d'extraction minière, le sous-sol est désormais utilisé pour stocker nos déchets les plus dangereux. Cela reflète nos modes de production et notre rapport à l'environnement.",
+    "matiere_modele": "sciences-environnement",
+    "theme": "Énergie et nucléaire",
+    "theme_origine": "modele",
     "importance": "normale",
     "une": false,
-    "titre_fr": "Le sous-sol devient le lieu de stockage de nos déchets toxiques",
-    "en_clair": "Après des décennies d'extraction minière, le sous-sol est désormais utilisé pour stocker nos déchets les plus dangereux. Cela reflète nos modes de production et notre rapport à l'environnement.",
-    "titre_court": "Stockage des déchets toxiques dans le sous-sol",
-    "matiere_modele": "sciences-environnement",
     "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
      "force": 2,
      "importance": 4
-    },
-    "theme_v": 3,
-    "theme": "Énergie et nucléaire",
-    "theme_origine": "modele"
+    }
    },
    {
     "id": "presidentielle-et-la-culture-2-5-a-evreux-la-culture-se-mobi",
@@ -2264,22 +2189,21 @@
     "note": 2,
     "image": "https://www.radiofrance.fr/pikapi/images/2e4b65e6-11ed-42f1-b93a-bbc785fb3a8d/720x405?webp=false",
     "image_source": "France Culture",
+    "titre_fr": "À Évreux, la culture se mobilise après l'annonce de coupes budgétaires",
+    "titre_court": "Mobilisation culturelle à Évreux contre les coupes",
+    "en_clair": "La culture tremble à Évreux après l'annonce de coupes drastiques dans le budget du Tangram, établissement culturel majeur. Cette mobilisation montre l'inquiétude du secteur face aux réductions budgétaires.",
+    "matiere_modele": "culture-divertissement",
+    "theme": "Budget de la France",
+    "theme_origine": "modele",
     "importance": "normale",
     "une": false,
-    "titre_fr": "À Évreux, la culture se mobilise après l'annonce de coupes budgétaires",
-    "en_clair": "La culture tremble à Évreux après l'annonce de coupes drastiques dans le budget du Tangram, établissement culturel majeur. Cette mobilisation montre l'inquiétude du secteur face aux réductions budgétaires.",
-    "titre_court": "Mobilisation culturelle à Évreux contre les coupes",
-    "matiere_modele": "culture-divertissement",
     "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
      "force": 2,
      "importance": 4
-    },
-    "theme_v": 3,
-    "theme": "Budget de la France",
-    "theme_origine": "modele"
+    }
    },
    {
     "id": "a-flurry-of-new-quantum-computer-designs-has-entered-the-rac",
@@ -2368,6 +2292,185 @@
     }
    },
    {
+    "id": "le-cerveau-des-cephalopodes-est-abreuve-en-neurones-par-des-",
+    "titre": "Le cerveau des céphalopodes est abreuvé en neurones par des \"fontaines neurales\"",
+    "domaine": "sciences-environnement",
+    "score": 59.2,
+    "medias": [
+     "France Culture"
+    ],
+    "liens": [
+     {
+      "source": "France Culture",
+      "url": "https://www.radiofrance.fr/franceculture/podcasts/avec-sciences/le-cerveau-des-cephalopodes-est-abreuve-en-neurones-par-des-fontaines-neurales-8772340",
+      "titre": "Le cerveau des céphalopodes est abreuvé en neurones par des \"fontaines neurales\""
+     }
+    ],
+    "extraits": [
+     "On commence enfin à comprendre comment se développe le cerveau des céphalopodes. Contrairement aux vertébrés dont les neurones sont produits dans le cerveau, ceux des céphalopodes proviendraient de \"fontaines neurales\","
+    ],
+    "contexte": "",
+    "recent": "2026-12-22T05:54:00+00:00",
+    "date": "2026-12-22",
+    "couverture": {
+     "etat": "non",
+     "raison": "stock"
+    },
+    "note": 1,
+    "image": "https://www.radiofrance.fr/pikapi/images/b0b49414-3e99-481f-bf2d-fcbeacd724c6/720x405?webp=false",
+    "image_source": "France Culture",
+    "theme": "",
+    "theme_origine": "modele",
+    "theme_v": 3,
+    "importance": "normale",
+    "une": false,
+    "titre_fr": "Le cerveau des céphalopodes est alimenté en neurones par des fontaines neurales",
+    "en_clair": "Les neurones des céphalopodes proviennent de « fontaines neurales », contrairement aux vertébrés où ils sont produits dans le cerveau. Cette découverte éclaire le développement unique de leur système nerveux.",
+    "titre_court": "Cerveau des céphalopodes nourri par fontaines neurales",
+    "matiere_modele": "sciences-environnement",
+    "climat_ia": true,
+    "climat": {
+     "sens": "on",
+     "facteur": "avis du modèle",
+     "force": 1,
+     "importance": 4
+    }
+   },
+   {
+    "id": "survivalisme-qui-sont-ceux-et-celles-qui-se-preparent-a-la-c",
+    "titre": "Survivalisme : qui sont ceux et celles qui se préparent à la catastrophe ?",
+    "domaine": "politique-institutions",
+    "score": 59.2,
+    "medias": [
+     "France Culture"
+    ],
+    "liens": [
+     {
+      "source": "France Culture",
+      "url": "https://www.radiofrance.fr/franceculture/podcasts/les-chantiers-de-la-recherche/survivalisme-qui-sont-ceux-et-celles-qui-se-preparent-a-la-catastrophe-6501954",
+      "titre": "Survivalisme : qui sont ceux et celles qui se préparent à la catastrophe ?"
+     }
+    ],
+    "extraits": [
+     "Dans les Chantiers de la Recherche, on s’intéresse à ceux qui se préparent à la catastrophe, que l’on nomme “survivalistes”. Qui sont-ils, quelles sont leurs trajectoires et leurs motivations ?"
+    ],
+    "contexte": "",
+    "recent": "2026-12-22T05:46:00+00:00",
+    "date": "2026-12-22",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait"
+    },
+    "note": 1,
+    "image": "https://www.radiofrance.fr/pikapi/images/025e776f-90af-44cf-aa62-3835c475abb0/720x405?webp=false",
+    "image_source": "France Culture",
+    "titre_fr": "Survivalisme : qui sont ceux qui se préparent à la catastrophe ?",
+    "titre_court": "Survivalisme : qui se prépare à la catastrophe ?",
+    "en_clair": "Une émission s'intéresse aux survivalistes, ces personnes qui se préparent à une catastrophe. Elle explore leurs trajectoires et leurs motivations.",
+    "matiere_modele": "culture-divertissement",
+    "theme_origine": "modele",
+    "theme": "",
+    "theme_v": 3,
+    "importance": "normale",
+    "une": false,
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "force": 1,
+     "importance": 4
+    }
+   },
+   {
+    "id": "the-internet-ultimately-failed-as-a-social-technology",
+    "titre": "The internet ultimately failed as a social technology",
+    "domaine": "sciences-environnement",
+    "score": 59.2,
+    "medias": [
+     "Asia Times"
+    ],
+    "liens": [
+     {
+      "source": "Asia Times",
+      "url": "https://asiatimes.com/2026/12/the-internet-ultimately-failed-as-a-social-technology/",
+      "titre": "The internet ultimately failed as a social technology"
+     }
+    ],
+    "extraits": [
+     "“Sometimes you wanna go/ Where everybody knows your name/ And they’re always glad you came” — Cheers theme song A lot of people in my social circle are talking about the recent XKCD comic, “Internet Friends.” That’s not"
+    ],
+    "contexte": "",
+    "recent": "2026-12-22T05:40:02+00:00",
+    "date": "2026-12-22",
+    "couverture": {
+     "etat": "non",
+     "raison": "media"
+    },
+    "note": 1,
+    "titre_fr": "Internet a échoué en tant que technologie sociale",
+    "titre_court": "Internet a échoué comme technologie sociale",
+    "en_clair": "Un article affirme qu'Internet a finalement échoué en tant que technologie sociale. Il cite une bande dessinée en ligne sur les amis sur Internet.",
+    "matiere_modele": "tech-numerique",
+    "theme": "Réseaux sociaux",
+    "theme_origine": "modele",
+    "image": "https://asiatimes.com/wp-content/uploads/2026/12/NetScape-Old-Internet.jpg",
+    "image_source": "Asia Times",
+    "importance": "normale",
+    "une": false,
+    "domaine_revu": true,
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "force": 2,
+     "importance": 4
+    }
+   },
+   {
+    "id": "apod-2026-december-22-stars-dance-and-sing-with-gaia",
+    "titre": "APOD: 2026 December 22 – Stars Dance and Sing with Gaia",
+    "domaine": "sciences-environnement",
+    "score": 59.2,
+    "medias": [
+     "NASA"
+    ],
+    "liens": [
+     {
+      "source": "NASA",
+      "url": "https://science.nasa.gov/image-article/apod-2026-december-22-stars-dance-and-sing-with-gaia/",
+      "titre": "APOD: 2026 December 22 – Stars Dance and Sing with Gaia"
+     }
+    ],
+    "extraits": [
+     "APOD Science APOD APOD: 2026 December 22 –… Today’s APOD Archive Submissions Search APOD Calendar RSS Education About Discuss APOD Astronomy Picture of the Day Discover the cosmos! Each day a different image or photograp"
+    ],
+    "contexte": "",
+    "recent": "2026-12-22T05:05:00+00:00",
+    "date": "2026-12-22",
+    "couverture": {
+     "etat": "non",
+     "raison": "stock"
+    },
+    "note": 1,
+    "titre_fr": "L'image du jour de la NASA : les étoiles dansent et chantent avec Gaia",
+    "titre_court": "Étoiles dansent et chantent avec Gaia",
+    "en_clair": "L'image astronomique du jour de la NASA montre des étoiles qui dansent et chantent avec le satellite Gaia.",
+    "matiere_modele": "sciences-environnement",
+    "theme": "Espace et astronomie",
+    "theme_origine": "modele",
+    "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/cds/apod/apod/2026/december/gaia-frame.png?w=1024&h=512&fit=clip",
+    "image_source": "NASA",
+    "importance": "normale",
+    "une": false,
+    "climat_ia": true,
+    "climat": {
+     "sens": "on",
+     "facteur": "avis du modèle",
+     "force": 1,
+     "importance": 4
+    }
+   },
+   {
     "id": "le-gouvernement-lecornu-peut-il-resister-a-la-censure-apres-avoir-declenche-l-ar",
     "titre": "Le gouvernement Lecornu peut-il résister à la censure après avoir déclenché l’article 49.3 sur le budget de la « Sécu » ? Explorez les différents scénarios avec notre simulateur",
     "domaine": "politique-institutions",
@@ -2411,49 +2514,39 @@
      "date": "2026-12-14",
      "titre": "Israël : Netanyahu peut-il renverser Eisenkot ?"
     },
+    "titre_fr": "Gadi Eisenkot prévient : « Nous ne céderons pas à la violence » après des scènes de chaos en Israël",
+    "titre_court": "Gadi Eisenkot refuse de céder à la violence après le chaos",
+    "en_clair": "Gadi Eisenkot a déclaré « Nous ne céderons pas à la violence » après des scènes de chaos lors d'une manifestation pro-Nétanyahou en Israël. Cette prise de position intervient dans un contexte de tensions.",
+    "matiere_modele": "international",
+    "theme": "Proche-Orient",
+    "theme_origine": "modele",
     "importance": "normale",
     "une": false,
-    "titre_fr": "Gadi Eisenkot prévient : « Nous ne céderons pas à la violence » après des scènes de chaos en Israël",
-    "en_clair": "Gadi Eisenkot a déclaré « Nous ne céderons pas à la violence » après des scènes de chaos lors d'une manifestation pro-Nétanyahou en Israël. Cette prise de position intervient dans un contexte de tensions.",
-    "titre_court": "Gadi Eisenkot refuse de céder à la violence après le chaos",
-    "matiere_modele": "international",
     "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
      "force": 2,
      "importance": 0
-    },
-    "theme_v": 3,
-    "theme": "Proche-Orient",
-    "theme_origine": "modele"
+    }
    },
    {
-    "id": "onu-la-guyanienne-catherine-pollard-pressentie-pour-succeder",
-    "titre": "ONU : La Guyanienne Catherine Pollard pressentie pour succéder provisoirement à António Guterres",
+    "id": "onu-le-conseil-de-securite-recommande-de-nommer-catherine-po",
+    "titre": "ONU: le Conseil de sécurité recommande de nommer Catherine Pollard secrétaire générale par intérim",
     "domaine": "international",
     "score": 100.0,
     "medias": [
-     "20 Minutes",
      "Al Jazeera",
      "Euronews",
      "France 24",
      "France Info",
-     "Le Devoir",
-     "Le Monde",
      "Nations unies",
      "RFI",
      "Straits Times",
      "The Globe and Mail",
-     "The Hindu",
-     "Times of India"
+     "The Hindu"
     ],
     "liens": [
-     {
-      "source": "France Info",
-      "url": "https://www.franceinfo.fr/monde/onu/la-diplomate-du-guyana-catherine-pollard-recommandee-par-le-conseil-de-securite-pour-diriger-l-onu-par-interim_8339192.html#xtor=RSS-3-[lestitres]",
-      "titre": "La diplomate du Guyana Catherine Pollard recommandée par le Conseil de sécurité pour diriger l'ONU par intérim"
-     },
      {
       "source": "France Info",
       "url": "https://www.franceinfo.fr/monde/onu/la-diplomate-du-guyana-catherine-pollard-recommandee-par-le-conseil-de-securite-pour-diriger-l-onu-par-interim_8339192.html#xtor=RSS-3-%5Bmonde%5D",
@@ -2462,37 +2555,640 @@
      {
       "source": "France 24",
       "url": "https://www.france24.com/fr/am%C3%A9riques/20261221-conseil-s%C3%A9curit%C3%A9-onu-d%C3%A9signe-catherine-pollard-pour-presidence-par-interim-guterres",
-      "titre": "Le Conseil de sécurité de l'ONU désigne Catherine Pollard pour prendre la direction par intérim"
+      "titre": "🔴 ONU : la Guyanienne Catherine Pollard désignée pour assurer la présidence par intérim"
      }
     ],
     "extraits": [
      "Le mandat de l'actuel secrétaire général des Nations unies, le Portugais Antonio Guterres, s'arrête le 31 décembre.",
      "La haute responsable de l'ONU Catherine Pollard a été choisie par le Conseil de sécurité, lundi, pour prendre le poste de dirigeante par intérim des Nations unies. Si l'Assemblée générale de l'organisation la confirme, e"
     ],
+    "contexte": "Le 21 décembre 2026, le Conseil de sécurité de l'ONU a recommandé la diplomate guyanienne Catherine Pollard comme secrétaire générale par intérim, en raison de l'absence d'accord sur un successeur permanent à Antonio Guterres, dont le mandat expire le 31…",
+    "recent": "2026-12-22T03:03:14+00:00",
+    "date": "2026-12-22",
+    "couverture": {
+     "etat": "prevu",
+     "date": "2026-12-22",
+     "titre": "Catherine Pollard recommandée pour diriger l'ONU par intérim : qui sera le prochain secrétaire général ?"
+    },
+    "note": 4,
+    "image": "https://www.franceinfo.fr/pictures/1mYfws8itwl9GPcrCVeUbLAxy0M/0x116:3000x1803/432x243/filters:format(jpg)/2026/12/21/6b29a2194fac0574118332.jpg",
+    "image_source": "France Info",
+    "titre_fr": "Le Conseil de sécurité recommande Catherine Pollard comme secrétaire générale par intérim de l'ONU",
+    "theme": "",
+    "theme_origine": "modele",
+    "theme_v": 3,
+    "importance": "haute",
+    "une": false,
+    "en_clair": "Le Conseil de sécurité de l'ONU a recommandé la diplomate guyanienne Catherine Pollard pour assurer la direction par intérim des Nations unies. Sa nomination doit encore être confirmée par l'Assemblée générale.",
+    "titre_court": "Catherine Pollard recommandée pour diriger l'ONU par intérim",
+    "matiere_modele": "politique-institutions",
+    "doublon_de": "onu-la-guyanienne-catherine-pollard-pressentie-pour-succeder"
+   },
+   {
+    "id": "la-commission-de-la-carte-de-presse-visee-par-une-cyberattaq",
+    "titre": "La Commission de la carte de presse visée par une cyberattaque, une enquête ouverte : ce que l’on sait",
+    "domaine": "politique-institutions",
+    "score": 95.0,
+    "medias": [
+     "BFM TV",
+     "Clubic",
+     "Euronews",
+     "France Culture",
+     "Le Figaro",
+     "Le Monde",
+     "Le Nouvel Obs",
+     "Next"
+    ],
+    "liens": [
+     {
+      "source": "Le Monde",
+      "url": "https://www.lemonde.fr/pixels/article/2026/12/21/cyberattaque-contre-la-commission-de-la-carte-de-presse-les-informations-personnelles-de-milliers-de-journalistes-divulguees_6824125_4408996.html",
+      "titre": "Cyberattaque contre la Commission de la carte de presse : les informations personnelles de milliers de journalistes divulguées"
+     },
+     {
+      "source": "Le Nouvel Obs",
+      "url": "https://www.nouvelobs.com/economie/20261221.OBS279837/la-commission-de-la-carte-de-presse-visee-par-une-cyberattaque-une-enquete-ouverte-ce-que-l-on-sait.html",
+      "titre": "La Commission de la carte de presse visée par une cyberattaque, une enquête ouverte : ce que l’on sait"
+     },
+     {
+      "source": "Le Figaro",
+      "url": "https://www.lefigaro.fr/medias/la-commission-de-la-carte-de-presse-visee-a-son-tour-par-une-cyberattaque-20261221",
+      "titre": "La Commission de la carte de presse visée à son tour par une cyberattaque"
+     }
+    ],
+    "extraits": [
+     "Un hackeur a revendiqué lundi le piratage de l’organisme qui délivre chaque année plus de 35 000 cartes de presse. Nom, prénom, numéro de téléphone, mais aussi photographie, adresse postale et pseudonyme utilisé sont con",
+     "Selon le site spécialisé FrenchBreaches, des noms, adresses ou encore photographies ont été dérobés au cours d’un piratage, qui répertorie quelque 140 000 numéros de cartes de presse."
+    ],
     "contexte": "",
-    "recent": "2026-12-22T08:48:10+05:30",
+    "recent": "2026-12-22T08:18:19+00:00",
     "date": "2026-12-22",
     "couverture": {
      "etat": "non",
      "raison": "stock"
     },
-    "note": 4,
-    "image": "https://www.franceinfo.fr/pictures/1mYfws8itwl9GPcrCVeUbLAxy0M/0x116:3000x1803/432x243/filters:format(jpg)/2026/12/21/6b29a2194fac0574118332.jpg",
-    "image_source": "France Info",
+    "note": 2,
+    "image": "https://img.lemde.fr/2026/12/21/0/0/8256/4128/644/322/60/0/590fb32_ftp-1-j1kvku8cjevb-afp-e36n79e.jpg",
+    "image_source": "Le Monde",
     "importance": "haute",
     "une": false,
-    "titre_fr": "La Guyanienne Catherine Pollard pressentie pour diriger l'ONU par intérim",
-    "en_clair": "Le Conseil de sécurité de l'ONU a recommandé Catherine Pollard pour assurer la direction par intérim des Nations unies. Sa nomination doit encore être confirmée par l'Assemblée générale.",
-    "titre_court": "Catherine Pollard pressentie pour diriger l'ONU par intérim",
+    "en_clair": "Un hackeur a revendiqué lundi le piratage de l’organisme qui délivre chaque année plus de 35 000 cartes de presse.",
+    "resume_source": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "force": 2,
+     "importance": 32
+    },
+    "theme_v": 3,
+    "theme": "Cybersécurité",
+    "theme_origine": "modele",
+    "climat_ia": true
+   },
+   {
+    "id": "greenland-had-prepared-for-us-to-seize-prime-minister-like-m",
+    "titre": "Greenland had prepared for US to seize prime minister like Maduro",
+    "domaine": "international",
+    "score": 93.3,
+    "medias": [
+     "Asia Times",
+     "Korea Times",
+     "RTE",
+     "South China Morning Post",
+     "Washington Post"
+    ],
+    "liens": [
+     {
+      "source": "Washington Post",
+      "url": "https://www.washingtonpost.com/world/2026/12/21/greenland-leader-feared-being-seized-by-us-like-venezuelas-maduro/",
+      "titre": "Greenland leader feared being seized by U.S. like Venezuela’s Maduro"
+     },
+     {
+      "source": "South China Morning Post",
+      "url": "https://www.scmp.com/news/world/europe/article/3378928/greenland-had-prepared-us-seize-prime-minister-maduro",
+      "titre": "Greenland had prepared for US to seize prime minister like Maduro"
+     },
+     {
+      "source": "RTE (Irlande)",
+      "url": "https://www.rte.ie/news/world/2026/1221/1603704-greenland-prime-minister-trump-maduro/",
+      "titre": "Greenland PM feared US would capture him like Maduro"
+     }
+    ],
+    "extraits": [
+     "As NATO allies reacted angrily to President Donald Trump's demand to own Greenland, Prime Minister Jens-Frederik Nielsen said his government braced for the worst.",
+     "Greenland’s prime minister has said he feared the United States would capture him earlier this year in a way similar to Venezuela’s Nicolas Maduro. Prime Minister Jens-Frederik Nielsen’s comments to Danish broadcaster DR",
+     "Greenland's prime minister says he feared the United States would capture him earlier this year in a manner similar to Venezuelan President Nicolas Maduro"
+    ],
+    "contexte": "",
+    "recent": "2026-12-22T08:27:03+00:00",
+    "date": "2026-12-22",
+    "couverture": {
+     "etat": "non",
+     "raison": "stock"
+    },
+    "note": 2,
+    "image": "https://www.rte.ie/images/00258e52-800.jpg",
+    "image_source": "RTE (Irlande)",
+    "titre_fr": "Le Groenland s'était préparé à ce que les États-Unis s'emparent de son Premier ministre comme Maduro",
+    "theme": "Trump et États-Unis",
+    "theme_origine": "modele",
+    "theme_v": 3,
+    "doublon_de": "greenland-leader-feared-being-seized-by-u-s-like-venezuela-s",
+    "importance": "haute",
+    "une": false,
+    "en_clair": "Le Premier ministre du Groenland a déclaré avoir craint que les États-Unis ne le capturent, à l'image de ce qui est arrivé au Vénézuélien Nicolas Maduro. Cette révélation montre les tensions autour des ambitions américaines sur le Groenland.",
+    "titre_court": "Groenland craignait capture de son Premier ministre par les États-Unis",
+    "matiere_modele": "international"
+   },
+   {
+    "id": "guerre-en-ukraine-la-russie-intensifie-les-transferts-vers-k",
+    "titre": "Guerre en Ukraine : La Russie intensifie les transferts vers Kaliningrad et son ombre plane sur l’explosion à Belgrade",
+    "domaine": "international",
+    "score": 90.5,
+    "medias": [
+     "20 Minutes",
+     "Eurotopics",
+     "France 24",
+     "La Tribune",
+     "Le Figaro",
+     "Libération",
+     "RTS"
+    ],
+    "liens": [
+     {
+      "source": "Le Figaro",
+      "url": "https://www.lefigaro.fr/international/les-renseignements-americains-attribuent-a-la-russie-les-explosions-dans-une-usine-d-armement-en-serbie-qui-ont-fait-16-morts-et-1700-blesses-20261219",
+      "titre": "Les renseignements américains attribuent à la Russie les explosions dans une usine d’armement en Serbie, qui ont fait 16 morts et 1700 blessés"
+     },
+     {
+      "source": "Libération",
+      "url": "https://www.liberation.fr/international/europe/explosion-en-serbie-le-renseignement-americain-pointe-du-doigt-la-russie-selon-le-new-york-times-20261220_3BPVPGYJCFG2VJAJFHCVVKSVCM/",
+      "titre": "Explosion d’une usine de munitions en Serbie : la Russie pointée du doigt par le renseignement américain, selon le «New York Times»"
+     },
+     {
+      "source": "France 24",
+      "url": "https://www.france24.com/fr/europe/20261220-le-renseignement-am%C3%A9ricain-soup%C3%A7onne-moscou-derri%C3%A8re-l-explosion-meurtri%C3%A8re-en-serbie",
+      "titre": "Explosion meurtrière en Serbie : le renseignement américain soupçonne une implication russe"
+     }
+    ],
+    "extraits": [
+     "Cette attribution intervient une semaine avant l’élection d’un nouveau président en Serbie.",
+     "Plus d’une semaine après la déflagration qui a fait 16 morts près de Belgrade, les autorités serbes ont sollicité l’aide d’experts internationaux pour leur enquête. Moscou souhaite également y être associé.",
+     "Les services de renseignement américains soupçonnent le GRU russe d'être à l'origine de l'explosion d'une usine d'armement près de Belgrade, la semaine dernière, selon un article du New York Times publié samedi. La Serbi"
+    ],
+    "contexte": "Le 21 décembre 2026, le New York Times rapporte que les services de renseignement américains attribuent au GRU russe l'explosion d'une usine d'armement à Baric (près de Belgrade) la semaine précédente, qui a fait 16 morts et 1 700 blessés.",
+    "recent": "2026-12-21T18:43:33+00:00",
+    "date": "2026-12-21",
+    "couverture": {
+     "etat": "file",
+     "date": null,
+     "titre": "Serbie : l'attribution à la Russie de l'explosion d'usine peut-elle déclencher une crise diplomatique ?"
+    },
+    "note": 4,
+    "image": "https://s.france24.com/media/display/6ce55ca2-fc2d-11f1-9b50-c96e65c7c051/w:1024/p:16x9/96c9a6a0a63ae3feaab643e336429db3dd20e7b8.jpg",
+    "image_source": "France 24",
+    "importance": "haute",
+    "une": false,
+    "titre_fr": "Le renseignement américain attribue à la Russie l'explosion d'une usine d'armement en Serbie",
+    "en_clair": "Les services de renseignement américains soupçonnent le GRU russe d'être à l'origine de l'explosion d'une usine de munitions près de Belgrade, qui a fait 16 morts. Cette accusation intervient une semaine avant l'élection présidentielle en Serbie.",
+    "titre_court": "La Russie soupçonnée dans l'explosion d'une usine en Serbie",
     "matiere_modele": "international",
+    "doublon_de": "explosion-d-une-usine-de-munitions-en-serbie-la-russie-point",
+    "theme_v": 3,
+    "theme": "Ukraine et Russie",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "loi-du-3-decembre-2026-de-finances-de-fin-de-gestion-pour-20",
+    "titre": "Loi du 3 décembre 2026 de finances de fin de gestion pour 2026",
+    "domaine": "politique-institutions",
+    "score": 75.0,
+    "medias": [
+     "Réserve fédérale",
+     "Vie-publique",
+     "Wall Street Journal"
+    ],
+    "liens": [
+     {
+      "source": "Vie-publique",
+      "url": "https://www.vie-publique.fr/loi/305234-loi-de-finances-de-fin-de-gestion-pour-2026?egn-publisher=dila_vp&egn-name=informer_rss_lois",
+      "titre": "Loi du 3 décembre 2026 de finances de fin de gestion pour 2026"
+     }
+    ],
+    "extraits": [
+     "La loi de finances de fin de gestion prévoit un déficit public de 5,4% du produit intérieur brut (PIB) en 2026 (déficit de l'État de 135,5 milliards d'euros). Des ouvertures de crédit sont prévues en réponse à la crise a"
+    ],
+    "contexte": "",
+    "recent": "2026-12-21T21:00:00+00:00",
+    "date": "2026-12-21",
+    "couverture": {
+     "etat": "non",
+     "raison": "stock"
+    },
+    "note": 3,
+    "titre_fr": "La loi de finances de fin de gestion pour 2026 prévoit un déficit public de 5,4 % du PIB",
+    "titre_court": "Loi de finances de fin de gestion pour 2026 adoptée",
+    "en_clair": "La loi de finances de fin de gestion pour 2026 a été adoptée, avec un déficit public prévu à 5,4 % du PIB. Des crédits supplémentaires sont ouverts pour répondre à la crise agricole.",
+    "matiere_modele": "politique-institutions",
+    "theme": "Budget de la France",
+    "theme_origine": "modele",
+    "importance": "normale",
+    "une": false,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "force": 2,
+     "importance": 12
+    },
+    "climat_ia": true
+   },
+   {
+    "id": "video-liban-le-dernier-noel-des-troupes-d-emmanuel-macron-av",
+    "titre": "VIDEO Liban : le dernier Noël des troupes d’Emmanuel Macron avec les soldats de la Finul",
+    "domaine": "international",
+    "score": 74.3,
+    "medias": [
+     "France 24",
+     "France Info",
+     "Le Monde",
+     "RFI",
+     "Toute l'Europe"
+    ],
+    "liens": [
+     {
+      "source": "Le Monde",
+      "url": "https://www.lemonde.fr/international/video/2026/12/22/liban-le-dernier-noel-des-troupes-d-emmanuel-macron-avec-les-soldats-de-la-finul_6824477_3210.html",
+      "titre": "VIDEO Liban : le dernier Noël des troupes d’Emmanuel Macron avec les soldats de la Finul"
+     },
+     {
+      "source": "Le Monde",
+      "url": "https://www.lemonde.fr/politique/article/2026/12/20/emmanuel-macron-attendu-lundi-au-liban-pour-le-traditionnel-noel-des-troupes-aupres-du-contingent-francais-de-la-finul_6823786_823448.html",
+      "titre": "Emmanuel Macron attendu lundi au Liban pour le traditionnel Noël des troupes, auprès du contingent français de la Finul"
+     }
+    ],
+    "extraits": [
+     "En déplacement dans le pays du Cèdre, lundi, le président français a demandé que la souveraineté du territoire libanais soit respectée, insistant sur le départ des troupes israéliennes et le désarmement du Hezbollah pour",
+     "Alors que la mission de la Force intérimaire des Nations unies au Liban, s’apprête à réduire sa présence au Liban, Paris défend un maintien temporaire des casques bleus dans une région sous haute tension."
+    ],
+    "contexte": "Le 21 décembre 2026, le président Emmanuel Macron a dîné avec les Casques bleus français de la Finul au Liban, dans ce qui est présenté comme le dernier Noël avec les troupes.",
+    "recent": "2026-12-22T09:00:24+01:00",
+    "date": "2026-12-22",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait"
+    },
+    "note": 4,
+    "image": "https://img.lemde.fr/2026/12/21/443/0/5315/2657/644/322/60/0/59a17ca_ftp-1-rdr120fulqfh-0a522bbfb84c4794839c45a17245dd6a-0-f49056c199284d5da4db369e2676ecae.jpg",
+    "image_source": "Le Monde",
+    "importance": "haute",
+    "une": false,
+    "titre_fr": "Emmanuel Macron passe le Noël des troupes avec les soldats français de la Finul au Liban",
+    "en_clair": "Le président français Emmanuel Macron s'est rendu au Liban pour le traditionnel Noël des troupes auprès du contingent français de la Finul. Il a demandé le respect de la souveraineté libanaise, alors que la mission de l'ONU s'apprête à réduire sa présence.",
+    "titre_court": "Macron passe Noël avec les soldats de la Finul au Liban",
+    "matiere_modele": "international",
+    "climat_ia": true,
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
      "force": 1,
-     "importance": 52
+     "importance": 20
     },
     "theme_v": 3,
+    "theme": "Proche-Orient",
+    "theme_origine": "modele",
+    "doublon_de": "emmanuel-macron-en-deplacement-au-liban-pour-sa-derniere-vis"
+   },
+   {
+    "id": "elon-musk-et-spacex-dotent-les-comptes-trump-pour-les-enfant",
+    "titre": "Elon Musk et SpaceX dotent les \"comptes Trump\" pour les enfants américains de 20 milliards d'euros en actions",
+    "domaine": "economie-entreprises",
+    "score": 73.3,
+    "medias": [
+     "BBC",
+     "BFM",
+     "France Info",
+     "Hindustan Times",
+     "New York Times",
+     "South China Morning Post",
+     "Straits Times",
+     "The Globe and Mail"
+    ],
+    "liens": [
+     {
+      "source": "France Info",
+      "url": "https://www.franceinfo.fr/monde/usa/elon-musk-et-spacex-dotent-les-comptes-trump-pour-les-enfants-americains-de-20-milliards-d-euros-en-actions_8339210.html#xtor=RSS-3-%5Bmonde%5D",
+      "titre": "Elon Musk et SpaceX dotent les \"comptes Trump\" pour les enfants américains de 20 milliards d'euros en actions"
+     },
+     {
+      "source": "BFM",
+      "url": "https://www.bfmtv.com/economie/replay-emissions/good-morning-business/video-space-x-verse-ses-actions-sur-les-trump-accounts_VN-202612220148.html",
+      "titre": "SpaceX verse ses actions sur les Trump Accounts"
+     },
+     {
+      "source": "BBC News",
+      "url": "https://www.bbc.co.uk/news/articles/crlyy43184q7o?at_medium=RSS&at_campaign=rss",
+      "titre": "Trump Accounts: Elon Musk's SpaceX gives millions of shares to kids"
+     }
+    ],
+    "extraits": [
+     "Donald Trump a annoncé lundi que chaque \"compte Trump\", un portefeuille d'investissement destiné aux mineurs des Etats-Unis, se voit doté de deux actions de l'entreprise spatiale américaine.",
+     "Chose promise, chose due : depuis hier, 9,2 millions d’enfants américains peuvent demander à recevoir deux actions SpaceX sur leur Trump Account : l’une offerte par SpaceX, l’autre par Elon Musk.",
+     "With the gift from CEO Elon Musk and his rocket company, some $13 billion has now been deposited into special accounts for children under the age of 18."
+    ],
+    "contexte": "Le 21 décembre 2026, Donald Trump a annoncé que chaque « compte Trump » (portefeuille d'investissement pour mineurs américains) recevrait deux actions SpaceX, une offerte par Elon Musk et une par SpaceX, pour un total de 20 milliards d'euros (13 milliards de…",
+    "recent": "2026-12-22T07:26:04+00:00",
+    "date": "2026-12-22",
+    "couverture": {
+     "etat": "file",
+     "date": null,
+     "titre": "SpaceX distribue des actions à des millions d'enfants américains : quel impact ?"
+    },
+    "note": 4,
+    "image": "https://www.franceinfo.fr/pictures/OCIabMnKvqYobi2tAKTey4eJPas/0x860:8256x5504/432x243/filters:format(jpg)/2026/12/21/6b29ad4150946401449316.jpg",
+    "image_source": "France Info",
+    "titre_fr": "Elon Musk et SpaceX dotent les comptes Trump pour enfants de 20 milliards d'euros en actions",
+    "theme": "Trump et États-Unis",
+    "theme_origine": "modele",
+    "theme_v": 3,
+    "importance": "haute",
+    "une": false,
+    "en_clair": "Donald Trump a annoncé lundi que chaque \"compte Trump\", un portefeuille d'investissement destiné aux mineurs des Etats-Unis, se voit doté de deux actions de l'entreprise spatiale américaine.",
+    "resume_source": true,
+    "climat_ia": true,
+    "climat": {
+     "sens": "on",
+     "facteur": "avis du modèle",
+     "force": 2,
+     "importance": 32
+    },
+    "doublon_de": "spacex-recupere-le-premier-etage-de-starship-et-se-dirige-ve"
+   },
+   {
+    "id": "en-egypte-decouverte-exceptionnelle-d-une-tombe-liee-a-la-fa",
+    "titre": "En Egypte, découverte « exceptionnelle » d’une tombe liée à la famille de Ramsès II",
+    "domaine": "sciences-environnement",
+    "score": 72.7,
+    "medias": [
+     "BBC",
+     "La Libre",
+     "Le Monde",
+     "Radio-Canada"
+    ],
+    "liens": [
+     {
+      "source": "Le Monde",
+      "url": "https://www.lemonde.fr/sciences/article/2026/12/21/en-egypte-decouverte-exceptionnelle-d-une-tombe-liee-a-la-famille-de-ramses-ii_6824119_1650684.html",
+      "titre": "En Egypte, découverte « exceptionnelle » d’une tombe liée à la famille de Ramsès II"
+     }
+    ],
+    "extraits": [
+     "Cette découverte – qui semble inclure les sarcophages du prince héritier Khâemouaset, fils du célèbre pharaon, et de sa mère – a eu lieu à Saqqara, à une trentaine de kilomètres au sud du Caire."
+    ],
+    "contexte": "",
+    "recent": "2026-12-21T20:34:56+01:00",
+    "date": "2026-12-21",
+    "couverture": {
+     "etat": "non",
+     "raison": "stock"
+    },
+    "note": 2,
+    "image": "https://img.lemde.fr/2026/12/21/343/0/1600/800/644/322/60/0/d0ee87a_ftp-1-e7vwqiyebrzm-2026-12-21t124346z-1689307588-rc2ccpancx17-rtrmadp-3-egypt-archaeology-saqqara.JPG",
+    "image_source": "Le Monde",
+    "titre_fr": "Découverte d'une tombe liée à la famille de Ramsès II en Égypte",
+    "titre_court": "Découverte d'une tombe liée à Ramsès II en Égypte",
+    "en_clair": "Une tombe a été découverte à Saqqara, en Égypte, qui semble contenir les sarcophages du prince Khâemouaset et de sa mère. Cette découverte est liée à la famille du pharaon Ramsès II.",
+    "matiere_modele": "sciences-environnement",
+    "theme_origine": "modele",
     "theme": "",
+    "theme_v": 3,
+    "importance": "normale",
+    "une": false,
+    "climat_ia": true,
+    "climat": {
+     "sens": "on",
+     "facteur": "avis du modèle",
+     "force": 1,
+     "importance": 16
+    },
+    "doublon_de": "en-egypte-la-decouverte-d-une-tombe-liee-a-la-famille-de-ram"
+   },
+   {
+    "id": "vance-backed-plan-would-let-us-states-pay-married-parents-to",
+    "titre": "Vance-backed plan would let US states pay married parents to stay home with children",
+    "domaine": "politique-institutions",
+    "score": 66.7,
+    "medias": [
+     "Korea Times",
+     "Straits Times",
+     "The Globe and Mail",
+     "The Hindu"
+    ],
+    "liens": [
+     {
+      "source": "Straits Times",
+      "url": "https://www.straitstimes.com/world/united-states/vance-backed-plan-would-let-us-states-pay-married-parents-to-stay-home-with-children",
+      "titre": "Vance-backed plan would let US states pay married parents to stay home with children"
+     },
+     {
+      "source": "The Hindu",
+      "url": "https://www.thehindu.com/news/international/trump-administration-wants-to-pay-some-parents-to-stay-at-home-with-their-children/article71842566.ece",
+      "titre": "Trump administration wants to pay some parents to stay at home with their children"
+     },
+     {
+      "source": "Korea Times",
+      "url": "https://www.koreatimes.co.kr/world/20261222/trump-administration-wants-to-pay-some-parents-to-stay-at-home-with-their-children?utm_source=rss",
+      "titre": "Trump administration wants to pay some parents to stay at home with their children"
+     }
+    ],
+    "extraits": [
+     "The proposed rule is a major win for the US Vice-President.",
+     "The proposal which subsidises childcare for low-income working families — to pay stay-at-home parents instead",
+     "WASHINGTON — For more than three decades, the federal government has helped needy parents pay for childcare so they can work or go to school, assistance that has become even more critical as the cost of care rises. Now,"
+    ],
+    "contexte": "",
+    "recent": "2026-12-22T08:27:03+00:00",
+    "date": "2026-12-22",
+    "couverture": {
+     "etat": "non",
+     "raison": "stock"
+    },
+    "note": 2,
+    "image": "https://th-i.thgim.com/public/incoming/dkzho5/article71842616.ece/alternates/LANDSCAPE_1200/2026-12-19T194616Z_924334368_RC218PAQ44DU_RTRMADP_3_USA-TRUMP-EPSTEIN-MELANIA.JPG",
+    "image_source": "The Hindu",
+    "titre_fr": "Un projet soutenu par Vance permettrait aux États américains de payer des parents mariés pour rester à la maison",
+    "titre_court": "Projet américain pour payer des parents au foyer",
+    "en_clair": "L'administration Trump propose de payer certains parents pour rester à la maison avec leurs enfants plutôt que de subventionner la garde d'enfants. Ce changement marque une rupture avec trente ans de politique fédérale d'aide au travail des parents modestes.",
+    "matiere_modele": "politique-institutions",
+    "theme": "Trump et États-Unis",
+    "theme_origine": "modele",
+    "importance": "normale",
+    "une": false,
+    "climat": {
+     "sens": "on",
+     "facteur": "avis du modèle",
+     "force": 1,
+     "importance": 16
+    },
+    "climat_ia": true
+   },
+   {
+    "id": "cuba-la-presidente-du-mexique-appelle-les-etats-unis-a-ne-pa",
+    "titre": "Cuba : La présidente du Mexique appelle les Etats-Unis à ne pas intervenir militairement",
+    "domaine": "international",
+    "score": 65.8,
+    "medias": [
+     "20 Minutes",
+     "France Culture"
+    ],
+    "liens": [
+     {
+      "source": "20 Minutes",
+      "url": "https://www.20minutes.fr/monde/etats-unis/4271523-20261221-cuba-presidente-mexique-appelle-etats-unis-intervenir-militairement?at_medium=display&at_campaign=149",
+      "titre": "Cuba : La présidente du Mexique appelle les Etats-Unis à ne pas intervenir militairement"
+     }
+    ],
+    "extraits": [
+     "La présidente mexicaine Claudia Sheinbaum appelle à éviter une intervention militaire américaine à Cuba alors que l’administration Trump étudierait les modalités d’une éventuelle opération contre La Havane"
+    ],
+    "contexte": "Le 22 décembre 2026, la présidente mexicaine Claudia Sheinbaum a appelé les États-Unis à ne pas intervenir militairement à Cuba, alors que l'administration Trump étudie les modalités d'une éventuelle opération.",
+    "recent": "2026-12-22T06:18:00+00:00",
+    "date": "2026-12-22",
+    "couverture": {
+     "etat": "file",
+     "date": null,
+     "titre": "Trump menace-t-il d'intervenir militairement à Cuba ?"
+    },
+    "note": 4,
+    "image": "https://img.20mn.fr/kjJiQ1uPSgKc6-ePrtKfRik/1200x768_credit-obligatoire-photo-d-alejandro-godinez-clasos-media-punch-shutterstock-17527658q-claudia-sheinbaum-pardo-presidente-du-mexique-conference-de-presse-matinale-du-president-pardo-mexico-mexique-17-decembre-2026-shutterstock-editorial-president-pardo-morning-press-17527658q-2612172212",
+    "image_source": "20 Minutes",
+    "importance": "haute",
+    "une": false,
+    "titre_fr": "La présidente du Mexique appelle les États-Unis à ne pas intervenir militairement à Cuba",
+    "en_clair": "La présidente du Mexique a appelé les États-Unis à ne pas intervenir militairement à Cuba. Cette déclaration intervient alors que l'administration Trump étudierait une éventuelle opération contre La Havane.",
+    "titre_court": "Mexique appelle les États-Unis à ne pas intervenir à Cuba",
+    "matiere_modele": "international",
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "force": 2,
+     "importance": 8
+    },
+    "theme_v": 3,
+    "theme": "Trump et États-Unis",
+    "theme_origine": "modele",
+    "doublon_de": "nous-devons-faire-entendre-notre-voix-la-presidente-du-mexiq"
+   },
+   {
+    "id": "un-desengagement-progressif-de-l-etat-les-elus-du-sport-tres",
+    "titre": "\"Un désengagement progressif de l'Etat\": les élus du sport très inquiets après l'adoption du budget 2027 en France",
+    "domaine": "politique-institutions",
+    "score": 61.0,
+    "medias": [
+     "La Tribune",
+     "RMC Sport",
+     "Toute l'Europe"
+    ],
+    "liens": [
+     {
+      "source": "RMC Sport",
+      "url": "https://rmcsport.bfmtv.com/societe/un-desengagement-progressif-de-l-etat-les-elus-du-sport-tres-inquiets-apres-l-adoption-du-budget-2027-en-france_AV-202612210593.html",
+      "titre": "\"Un désengagement progressif de l'Etat\": les élus du sport très inquiets après l'adoption du budget 2027 en France"
+     },
+     {
+      "source": "La Tribune",
+      "url": "https://www.latribune.fr/article/economie/64338360234493/apres-celui-de-la-securite-sociale-le-budget-de-letat-a-ete-adopte",
+      "titre": "Après celui de la Sécurité sociale, le budget de l'Etat a été adopté"
+     },
+     {
+      "source": "Toute l'Europe",
+      "url": "https://www.touteleurope.eu/vie-politique-des-etats-membres/les-budgets-2027-de-l-etat-et-de-la-securite-sociale-definitivement-adoptes/",
+      "titre": "Les budgets 2027 de l'État et de la Sécurité sociale définitivement adoptés"
+     }
+    ],
+    "extraits": [
+     "L'Association des élus en charge du sport (Andes) a partagé lundi sa crainte de voir le sport être de plus en plus délaissé par les pouvoirs publics après l'adoption du budget 2027 et d'importantes baisses des montants a",
+     "En l'absence de soutien du Rassemblement national, les quatre dernières motions de censure de la gauche ont échoué. Le ministre de l'Économie Roland Lescure a salué l'adoption d'un budget « équilibré et ambitieux ».",
+     "Le feuilleton budgétaire aura duré moins longtemps que l'adoption du projet de loi de finances 2026. Les budgets 2027 de l’État et de la Sécurité sociale ont été définitivement adoptés vendredi 18 décembre à l'Assemblée"
+    ],
+    "contexte": "Le 22 décembre 2026, l'Association des élus en charge du sport (Andes) a exprimé sa crainte d'un « désengagement progressif de l'État » après l'adoption du budget 2027.",
+    "recent": "2026-12-21T18:07:01+00:00",
+    "date": "2026-12-21",
+    "couverture": {
+     "etat": "non",
+     "raison": "stock"
+    },
+    "note": 3,
+    "image": "https://pictures.latribune.fr/media/melody/2026/12/11/file-photo-french-prime-minister-sebastien-lecornu-gestures-as-he-delivers-a-speech-during-a-new-deb-1797013535_6fb4cfe83c1b6f3c4cfe83c1bc7c4cv_.jpg",
+    "image_source": "La Tribune",
+    "importance": "normale",
+    "une": false,
+    "titre_fr": "Les élus du sport inquiets après l'adoption du budget 2027 en France",
+    "en_clair": "L'Association des élus en charge du sport craint un désengagement de l'État après l'adoption du budget 2027, qui prévoit d'importantes baisses des montants alloués au sport. Les motions de censure de la gauche ont échoué, permettant l'adoption du budget.",
+    "titre_court": "Le budget 2027 inquiète les acteurs du sport",
+    "matiere_modele": "sport",
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "force": 2,
+     "importance": 12
+    },
+    "theme_v": 3,
+    "theme": "Budget de la France",
+    "theme_origine": "modele",
+    "climat_ia": true
+   },
+   {
+    "id": "michel-edouard-leclerc-revient-sur-la-cyberattaque-dont-a-et",
+    "titre": "Michel-Édouard Leclerc revient sur la cyberattaque dont a été victime le groupe E.Leclerc",
+    "domaine": "economie-entreprises",
+    "score": 59.2,
+    "medias": [
+     "BFM",
+     "BFM TV",
+     "Le Monde Informatique",
+     "Libération"
+    ],
+    "liens": [
+     {
+      "source": "Libération",
+      "url": "https://www.liberation.fr/economie/economie-numerique/le-groupe-e-leclerc-victime-dune-cyberattaque-visant-les-donnees-des-clients-de-son-programme-de-fidelite-20261220_2C2G2QXIEJGW5IWLC27B74IZ3M/",
+      "titre": "Le groupe E. Leclerc victime d’une cyberattaque visant les données des clients de son programme de fidélité"
+     },
+     {
+      "source": "BFM TV",
+      "url": "https://www.bfmtv.com/economie/consommation/video-michel-edouard-leclerc-revient-sur-la-cyberattaque-dont-a-ete-victime-le-groupe-e-leclerc_VN-202612220200.html",
+      "titre": "Michel-Édouard Leclerc revient sur la cyberattaque dont a été victime le groupe E.Leclerc"
+     }
+    ],
+    "extraits": [
+     "L’entreprise de grande distribution a annoncé dans un mail envoyé à ses clients avoir été piratée le vendredi 18 décembre. Elle affirme que l’incident est «maîtrisé» et que les informations bancaires ne sont pas concerné",
+     "Michel-Édouard Leclerc, président du comité stratégique des centres E. Leclerc, était l’invité du Face à Face ce mardi 22 décembre sur BFMTV et RMC. Il est notamment revenu sur la cyberattaque qui a visé Leclerc, premier"
+    ],
+    "contexte": "",
+    "recent": "2026-12-22T07:57:38+00:00",
+    "date": "2026-12-22",
+    "couverture": {
+     "etat": "non",
+     "raison": "stock"
+    },
+    "note": 2,
+    "image": "https://io-fsly-bfmtv.cdn.nextradiotv.com/_IWIFHSM6fURdavtL-rTXXawTIs=/0x0:1280x720/800x0/images/Michel-Edouard-Leclerc-revient-sur-la-cyberattaque-dont-a-ete-victime-le-groupe-E-Leclerc-2405860.jpg",
+    "image_source": "BFM TV",
+    "importance": "normale",
+    "une": false,
+    "titre_fr": "Cyberattaque chez E.Leclerc : les données clients du programme de fidélité visées",
+    "en_clair": "Le groupe E.Leclerc a été victime d'une cyberattaque visant les données des clients de son programme de fidélité. L'incident est maîtrisé et les informations bancaires ne sont pas concernées.",
+    "titre_court": "E.Leclerc victime d'une cyberattaque",
+    "matiere_modele": "economie-entreprises",
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "force": 2,
+     "importance": 16
+    },
+    "theme_v": 3,
+    "theme": "Cybersécurité",
     "theme_origine": "modele",
     "climat_ia": true
    },
@@ -2552,129 +3248,8 @@
     "doublon_de": "spacex-recupere-le-premier-etage-de-starship-et-se-dirige-ve"
    },
    {
-    "id": "ukrainian-strikes-halt-transport-across-crimean-bridge-kyiv-",
-    "titre": "Ukrainian strikes halt transport across Crimean Bridge, Kyiv says",
-    "domaine": "international",
-    "score": 93.0,
-    "medias": [
-     "BBC",
-     "Deutsche Welle",
-     "Foreign Policy",
-     "New York Times",
-     "RTE",
-     "The Globe and Mail",
-     "The Guardian",
-     "Washington Post"
-    ],
-    "liens": [
-     {
-      "source": "BBC World",
-      "url": "https://www.bbc.co.uk/news/articles/cxnvvyqjeldzo?at_medium=RSS&at_campaign=rss",
-      "titre": "Ukraine says strikes on Putin's Crimean Bridge halted rail traffic"
-     },
-     {
-      "source": "The Guardian",
-      "url": "https://www.theguardian.com/world/2026/dec/21/russia-suspends-rail-traffic-kerch-bridge-ukraine-strike",
-      "titre": "Russia suspends rail traffic on Kerch bridge after Ukraine’s latest strike"
-     },
-     {
-      "source": "New York Times",
-      "url": "https://www.nytimes.com/2026/12/20/world/europe/crimea-kerch-bridge-ukraine-russia.html",
-      "titre": "Ukraine Launches New Strikes on Key Crimean Bridge"
-     }
-    ],
-    "extraits": [
-     "Services across the bridge have been suspended as officials inspect the structure for damage.",
-     "Stoppage means hazardous journey via occupied southern Ukraine is only overland route from Russia to Crimea Russia has suspended rail traffic across the Kerch bridge linking mainland Russia to occupied Crimea after Ukrai",
-     "Destroying the structure, the only one connecting Russia to the occupied Crimean Peninsula, has long been one of Ukraine’s main objectives."
-    ],
-    "contexte": "Le 21 décembre 2026, l'Ukraine a lancé de nouvelles frappes sur le pont de Crimée (pont de Kertch), suspendu le trafic ferroviaire.",
-    "recent": "2026-12-21T21:23:10+00:00",
-    "date": "2026-12-21",
-    "couverture": {
-     "etat": "non",
-     "raison": "fait",
-     "ref_ecartee": "La frappe ukrainienne sur le pont de Crimée peut-elle couper la logistique russe ?"
-    },
-    "note": 4,
-    "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/13db/live/5e29ad90-fc7c-11f1-a601-dfcf3c550564.jpg",
-    "image_source": "BBC World",
-    "importance": "haute",
-    "une": false,
-    "titre_fr": "Des frappes ukrainiennes interrompent le transport sur le pont de Crimée, selon Kyiv",
-    "doublon_de": "le-pont-de-crimee-de-nouveau-attaque-par-l-ukraine-appels-a-",
-    "en_clair": "Le 21 décembre 2026, l'Ukraine a lancé de nouvelles frappes sur le pont de Crimée (pont de Kertch), suspendu le trafic ferroviaire.",
-    "resume_source": true,
-    "theme_v": 3,
-    "theme": "Ukraine et Russie",
-    "theme_origine": "modele"
-   },
-   {
-    "id": "cyberattaque-contre-la-commission-de-la-carte-de-presse-les-",
-    "titre": "Cyberattaque contre la Commission de la carte de presse : les données de \"dizaines de milliers de journalistes\" fuitent",
-    "domaine": "politique-institutions",
-    "score": 92.5,
-    "medias": [
-     "Clubic",
-     "France Culture",
-     "Le Figaro",
-     "Le Monde",
-     "Le Nouvel Obs",
-     "Next"
-    ],
-    "liens": [
-     {
-      "source": "Le Monde",
-      "url": "https://www.lemonde.fr/pixels/article/2026/12/21/cyberattaque-contre-la-commission-de-la-carte-de-presse-les-informations-personnelles-de-milliers-de-journalistes-divulguees_6824125_4408996.html",
-      "titre": "Cyberattaque contre la Commission de la carte de presse : les informations personnelles de milliers de journalistes divulguées"
-     },
-     {
-      "source": "Le Figaro",
-      "url": "https://www.lefigaro.fr/medias/la-commission-de-la-carte-de-presse-visee-a-son-tour-par-une-cyberattaque-20261221",
-      "titre": "La Commission de la carte de presse visée à son tour par une cyberattaque"
-     },
-     {
-      "source": "Le Nouvel Obs",
-      "url": "https://www.nouvelobs.com/economie/20261221.OBS279837/la-commission-de-la-carte-de-presse-visee-par-une-cyberattaque-une-enquete-ouverte-ce-que-l-on-sait.html",
-      "titre": "La Commission de la carte de presse visée par une cyberattaque, une enquête ouverte : ce que l’on sait"
-     }
-    ],
-    "extraits": [
-     "Un hackeur a revendiqué lundi le piratage de l’organisme qui délivre chaque année plus de 35 000 cartes de presse. Nom, prénom, numéro de téléphone, mais aussi photographie, adresse postale et pseudonyme utilisé sont con",
-     "Selon le site spécialisé FrenchBreaches, des noms, adresses ou encore photographies ont été dérobés au cours d’un piratage.",
-     "Selon le site spécialisé FrenchBreaches, des noms, adresses ou encore photographies ont été dérobés au cours d’un piratage, qui répertorie quelque 140 000 numéros de cartes de presse."
-    ],
-    "contexte": "",
-    "recent": "2026-12-21T23:30:31+01:00",
-    "date": "2026-12-21",
-    "couverture": {
-     "etat": "non",
-     "raison": "stock"
-    },
-    "note": 2,
-    "image": "https://img.lemde.fr/2026/12/21/0/0/8256/4128/644/322/60/0/590fb32_ftp-1-j1kvku8cjevb-afp-e36n79e.jpg",
-    "image_source": "Le Monde",
-    "importance": "haute",
-    "une": false,
-    "titre_fr": "Cyberattaque contre la Commission de la carte de presse : des données de journalistes dérobées",
-    "en_clair": "Un pirate informatique a revendiqué le piratage de la Commission de la carte de presse, dérobant noms, adresses et photographies de journalistes. L'organisme délivre chaque année plus de 35 000 cartes de presse.",
-    "titre_court": "Cyberattaque contre la Commission de la carte de presse",
-    "matiere_modele": "tech-numerique",
-    "climat_ia": true,
-    "climat": {
-     "sens": "off",
-     "facteur": "avis du modèle",
-     "force": 2,
-     "importance": 24
-    },
-    "theme_v": 3,
-    "theme": "Cybersécurité",
-    "theme_origine": "modele",
-    "doublon_de": "la-commission-de-la-carte-de-presse-visee-par-une-cyberattaq"
-   },
-   {
     "id": "pourquoi-emmanuel-macron-se-rend-il-au-liban-a-la-rencontre-",
-    "titre": "Pourquoi Emmanuel Macron se rend-il au Liban à la rencontre des soldats français de la Finul ?",
+    "titre": "Emmanuel Macron en déplacement au Liban pour sa dernière visite aux troupes armées à Noël",
     "domaine": "international",
     "score": 86.0,
     "medias": [
@@ -2697,6 +3272,11 @@
       "source": "France Info",
       "url": "https://www.franceinfo.fr/monde/proche-orient/liban/pourquoi-emmanuel-macron-se-rend-il-au-liban-a-la-rencontre-des-soldats-francais-de-la-finul_8338254.html#xtor=RSS-3-%5Bpolitique%5D",
       "titre": "Pourquoi Emmanuel Macron se rend-il au Liban à la rencontre des soldats français de la Finul ?"
+     },
+     {
+      "source": "Le Monde",
+      "url": "https://www.lemonde.fr/international/video/2026/12/22/liban-le-dernier-noel-des-troupes-d-emmanuel-macron-avec-les-soldats-de-la-finul_6824477_3210.html",
+      "titre": "VIDEO Liban : le dernier Noël des troupes d’Emmanuel Macron avec les soldats de la Finul"
      }
     ],
     "extraits": [
@@ -2704,22 +3284,22 @@
      "Le président de la République est attendu lundi pour célébrer les fêtes de fin d'année auprès des Casques bleus français déployés dans le sud du Liban, près de la frontière avec Israël, alors qu'ils préparent leur départ"
     ],
     "contexte": "",
-    "recent": "2026-12-21T22:25:14+00:00",
-    "date": "2026-12-21",
+    "recent": "2026-12-22T09:00:24+01:00",
+    "date": "2026-12-22",
     "couverture": {
      "etat": "non",
      "raison": "stock"
     },
-    "note": 3,
+    "note": 4,
     "image": "https://img.lemde.fr/2026/12/15/684/0/8192/4096/644/322/60/0/647f7dd_ftp-1-2u8dxunfo5au-afp-e2m86ly.jpg",
     "image_source": "Le Monde",
-    "titre_fr": "Emmanuel Macron se rend au Liban pour le Noël des troupes françaises de la Finul",
+    "titre_fr": "Emmanuel Macron en déplacement au Liban pour le Noël des troupes françaises de la Finul",
     "theme": "Proche-Orient",
     "theme_origine": "modele",
     "theme_v": 3,
     "importance": "haute",
     "une": false,
-    "en_clair": "Le président Emmanuel Macron est attendu au Liban pour célébrer les fêtes de fin d'année avec les Casques bleus français de la Finul. Cette visite intervient alors que la mission s'apprête à réduire sa présence dans une région sous haute tension.",
+    "en_clair": "Le président français Emmanuel Macron s'est rendu au Liban pour le traditionnel Noël des troupes auprès du contingent français de la Finul. Il a appelé au respect de la souveraineté libanaise et au départ des troupes israéliennes.",
     "titre_court": "Macron au Liban pour le Noël des troupes de la Finul",
     "matiere_modele": "politique-institutions",
     "climat": {
@@ -3113,7 +3693,8 @@
     "theme_v": 3,
     "theme": "Proche-Orient",
     "theme_origine": "modele",
-    "climat_ia": true
+    "climat_ia": true,
+    "doublon_de": "trump-et-eisenkot-se-rencontrent-pour-la-premiere-fois-l-ira"
    },
    {
     "id": "ici-tout-commence-ce-qui-vous-attend-dans-l-episode-1594-du-",
@@ -3529,254 +4110,21 @@
     "note": 2,
     "image": "https://cdn.sanity.io/images/5dcouzig/production/0cf6c5ab2963e18615ab4aee591bb1f5241336be-8256x5504.jpg?rect=0,585,8256,4334&w=1200&h=630&fm=webp&q=85&fit=crop",
     "image_source": "The Interpreter (Lowy)",
-    "titre_fr": "Un pacte d'infrastructure s'étend entre l'Asie centrale et la Floride",
+    "titre_fr": "Où mènera la route de Trump en Asie centrale et dans le Caucase du Sud pour la Chine ?",
     "theme": "Trump et États-Unis",
     "theme_origine": "modele",
     "theme_v": 3,
     "importance": "normale",
     "une": false,
     "climat": {
-     "sens": "on",
+     "sens": "off",
      "facteur": "avis du modèle",
-     "force": 1,
+     "force": 2,
      "importance": 8
     },
-    "climat_ia": true
-   },
-   {
-    "id": "le-budget-2027-definitivement-adopte-apres-quatre-motions-de",
-    "titre": "Le budget 2027 définitivement adopté après quatre motions de censure rejetées",
-    "domaine": "politique-institutions",
-    "score": 61.0,
-    "medias": [
-     "L'Express",
-     "Le Monde",
-     "Toute l'Europe"
-    ],
-    "liens": [
-     {
-      "source": "Le Monde",
-      "url": "https://www.lemonde.fr/les-decodeurs/article/2026/12/18/budget-2027-le-detail-mesure-par-mesure-des-textes-adoptes-definitivement-par-le-parlement_6822890_4355770.html",
-      "titre": "Budget 2027 : le détail mesure par mesure des textes adoptés définitivement par le Parlement"
-     },
-     {
-      "source": "L'Express",
-      "url": "https://www.lexpress.fr/economie/politique-economique/le-budget-2027-definitivement-adopte-apres-quatre-motions-de-censure-rejetees-GYEGO6BQK5ALDDSTY65KG64VQE/",
-      "titre": "Le budget 2027 définitivement adopté après quatre motions de censure rejetées"
-     },
-     {
-      "source": "Toute l'Europe",
-      "url": "https://www.touteleurope.eu/vie-politique-des-etats-membres/les-budgets-2027-de-l-etat-et-de-la-securite-sociale-definitivement-adoptes/",
-      "titre": "Les budgets 2027 de l'État et de la Sécurité sociale définitivement adoptés"
-     }
-    ],
-    "extraits": [
-     "Abattement des retraités, arrêts de travail, donations, taxe lapins, prêt à taux zéro… Après l’adoption définitive du projet de loi de finances et du projet de loi de financement de la Sécurité sociale, Les Décodeurs vou",
-     "Le feuilleton budgétaire aura duré moins longtemps que l'adoption du projet de loi de finances 2026. Les budgets 2027 de l’État et de la Sécurité sociale ont été définitivement adoptés vendredi 18 décembre à l'Assemblée"
-    ],
-    "contexte": "Le budget 2027 de l'État et de la Sécurité sociale a été définitivement adopté par le Parlement le 18 décembre 2026, après le rejet de quatre motions de censure.",
-    "recent": "2026-12-21T12:45:06+00:00",
-    "date": "2026-12-21",
-    "couverture": {
-     "etat": "non",
-     "raison": "fait",
-     "ref_ecartee": "Budget 2027 : le gouvernement Lecornu peut-il survivre au vote du budget à l'automne ?"
-    },
-    "note": 4,
-    "image": "https://img.lemde.fr/2026/12/17/666/0/8000/4000/644/322/60/0/e1025c5_upload-1-endbmfrbhf1a-jmug261216075.jpg",
-    "image_source": "Le Monde",
-    "titre_fr": "Le budget 2027 de l'État et de la Sécurité sociale définitivement adopté",
-    "titre_court": "Budget 2027 adopté définitivement",
-    "en_clair": "Les budgets 2027 de l'État et de la Sécurité sociale ont été définitivement adoptés par le Parlement après le rejet de quatre motions de censure. Ce vote met fin au feuilleton budgétaire pour l'année 2027.",
-    "matiere_modele": "politique-institutions",
-    "theme": "Budget de la France",
-    "theme_origine": "modele",
-    "importance": "haute",
-    "une": false,
-    "climat": {
-     "sens": "on",
-     "facteur": "avis du modèle",
-     "force": 2,
-     "importance": 12
-    },
-    "climat_ia": true
-   },
-   {
-    "id": "le-cerveau-des-cephalopodes-est-abreuve-en-neurones-par-des-",
-    "titre": "Le cerveau des céphalopodes est abreuvé en neurones par des \"fontaines neurales\"",
-    "domaine": "sciences-environnement",
-    "score": 59.2,
-    "medias": [
-     "France Culture"
-    ],
-    "liens": [
-     {
-      "source": "France Culture",
-      "url": "https://www.radiofrance.fr/franceculture/podcasts/avec-sciences/le-cerveau-des-cephalopodes-est-abreuve-en-neurones-par-des-fontaines-neurales-8772340",
-      "titre": "Le cerveau des céphalopodes est abreuvé en neurones par des \"fontaines neurales\""
-     }
-    ],
-    "extraits": [
-     "On commence enfin à comprendre comment se développe le cerveau des céphalopodes. Contrairement aux vertébrés dont les neurones sont produits dans le cerveau, ceux des céphalopodes proviendraient de \"fontaines neurales\","
-    ],
-    "contexte": "",
-    "recent": "2026-12-22T05:54:00+00:00",
-    "date": "2026-12-22",
-    "couverture": {
-     "etat": "non",
-     "raison": "stock"
-    },
-    "note": 2,
-    "image": "https://www.radiofrance.fr/pikapi/images/b0b49414-3e99-481f-bf2d-fcbeacd724c6/720x405?webp=false",
-    "image_source": "France Culture",
-    "importance": "normale",
-    "une": false,
-    "en_clair": "On commence enfin à comprendre comment se développe le cerveau des céphalopodes.",
-    "resume_source": true,
-    "climat": {
-     "sens": "on",
-     "facteur": "avis du modèle",
-     "force": 1,
-     "importance": 4
-    },
-    "theme_v": 3,
-    "theme": "",
-    "theme_origine": "modele",
-    "climat_ia": true
-   },
-   {
-    "id": "survivalisme-qui-sont-ceux-et-celles-qui-se-preparent-a-la-c",
-    "titre": "Survivalisme : qui sont ceux et celles qui se préparent à la catastrophe ?",
-    "domaine": "politique-institutions",
-    "score": 59.2,
-    "medias": [
-     "France Culture"
-    ],
-    "liens": [
-     {
-      "source": "France Culture",
-      "url": "https://www.radiofrance.fr/franceculture/podcasts/les-chantiers-de-la-recherche/survivalisme-qui-sont-ceux-et-celles-qui-se-preparent-a-la-catastrophe-6501954",
-      "titre": "Survivalisme : qui sont ceux et celles qui se préparent à la catastrophe ?"
-     }
-    ],
-    "extraits": [
-     "Dans les Chantiers de la Recherche, on s’intéresse à ceux qui se préparent à la catastrophe, que l’on nomme “survivalistes”. Qui sont-ils, quelles sont leurs trajectoires et leurs motivations ?"
-    ],
-    "contexte": "",
-    "recent": "2026-12-22T05:46:00+00:00",
-    "date": "2026-12-22",
-    "couverture": {
-     "etat": "non",
-     "raison": "stock"
-    },
-    "note": 2,
-    "image": "https://www.radiofrance.fr/pikapi/images/025e776f-90af-44cf-aa62-3835c475abb0/720x405?webp=false",
-    "image_source": "France Culture",
-    "importance": "normale",
-    "une": false,
-    "titre_fr": "Survivalisme : qui sont ceux qui se préparent à la catastrophe ?",
-    "en_clair": "Une émission s'intéresse aux survivalistes, ces personnes qui se préparent à une catastrophe. Elle explore leurs trajectoires et leurs motivations.",
-    "titre_court": "Survivalisme : qui se prépare à la catastrophe ?",
-    "matiere_modele": "culture-divertissement",
-    "climat": {
-     "sens": "off",
-     "facteur": "avis du modèle",
-     "force": 1,
-     "importance": 4
-    },
-    "theme_v": 3,
-    "theme": "",
-    "theme_origine": "modele",
-    "climat_ia": true
-   },
-   {
-    "id": "the-internet-ultimately-failed-as-a-social-technology",
-    "titre": "The internet ultimately failed as a social technology",
-    "domaine": "tech-numerique",
-    "score": 59.2,
-    "medias": [
-     "Asia Times"
-    ],
-    "liens": [
-     {
-      "source": "Asia Times",
-      "url": "https://asiatimes.com/2026/12/the-internet-ultimately-failed-as-a-social-technology/",
-      "titre": "The internet ultimately failed as a social technology"
-     }
-    ],
-    "extraits": [
-     "“Sometimes you wanna go/ Where everybody knows your name/ And they’re always glad you came” — Cheers theme song A lot of people in my social circle are talking about the recent XKCD comic, “Internet Friends.” That’s not"
-    ],
-    "contexte": "",
-    "recent": "2026-12-22T05:40:02+00:00",
-    "date": "2026-12-22",
-    "couverture": {
-     "etat": "non",
-     "raison": "fait"
-    },
-    "note": 1,
-    "importance": "normale",
-    "une": false,
-    "titre_fr": "Internet a échoué en tant que technologie sociale",
-    "en_clair": "Un article affirme qu'Internet a finalement échoué en tant que technologie sociale. Il cite une bande dessinée en ligne sur les amis sur Internet.",
-    "titre_court": "Internet a échoué comme technologie sociale",
-    "matiere_modele": "tech-numerique",
-    "climat": {
-     "sens": "off",
-     "facteur": "avis du modèle",
-     "force": 2,
-     "importance": 4
-    },
-    "theme_v": 3,
-    "theme": "Réseaux sociaux",
-    "theme_origine": "modele",
-    "image": "https://asiatimes.com/wp-content/uploads/2026/12/NetScape-Old-Internet.jpg",
-    "image_source": "Asia Times",
-    "climat_ia": true
-   },
-   {
-    "id": "apod-2026-december-22-stars-dance-and-sing-with-gaia",
-    "titre": "APOD: 2026 December 22 – Stars Dance and Sing with Gaia",
-    "domaine": "sciences-environnement",
-    "score": 59.2,
-    "medias": [
-     "NASA"
-    ],
-    "liens": [
-     {
-      "source": "NASA",
-      "url": "https://science.nasa.gov/image-article/apod-2026-december-22-stars-dance-and-sing-with-gaia/",
-      "titre": "APOD: 2026 December 22 – Stars Dance and Sing with Gaia"
-     }
-    ],
-    "extraits": [
-     "APOD Science APOD APOD: 2026 December 22 –… Today’s APOD Archive Submissions Search APOD Calendar RSS Education About Discuss APOD Astronomy Picture of the Day Discover the cosmos! Each day a different image or photograp"
-    ],
-    "contexte": "",
-    "recent": "2026-12-22T05:05:00+00:00",
-    "date": "2026-12-22",
-    "couverture": {
-     "etat": "non",
-     "raison": "stock"
-    },
-    "note": 1,
-    "importance": "normale",
-    "une": false,
-    "titre_fr": "L'image du jour de la NASA : les étoiles dansent et chantent avec Gaia",
-    "en_clair": "L'image astronomique du jour de la NASA montre des étoiles qui dansent et chantent avec le satellite Gaia.",
-    "titre_court": "Étoiles dansent et chantent avec Gaia",
-    "matiere_modele": "sciences-environnement",
-    "climat": {
-     "sens": "on",
-     "facteur": "avis du modèle",
-     "force": 1,
-     "importance": 4
-    },
-    "theme_v": 3,
-    "theme": "Espace et astronomie",
-    "theme_origine": "modele",
-    "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/cds/apod/apod/2026/december/gaia-frame.png?w=1024&h=512&fit=clip",
-    "image_source": "NASA",
+    "en_clair": "Un pacte d'infrastructure s'est étendu entre la Floride et l'Asie centrale lors du sommet du G20 à Miami. L'enjeu est de savoir comment cette route influencera les relations entre les États-Unis, la Chine et la région.",
+    "titre_court": "Route de Trump en Asie centrale et Caucase du Sud pour la Chine",
+    "matiere_modele": "international",
     "climat_ia": true
    },
    {
@@ -4234,7 +4582,11 @@
     "doublon_de": "depassee-par-des-agents-ia-qui-voulaient-se-marier-et-se-rep",
     "theme_v": 3,
     "theme": "Intelligence artificielle",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "titre_fr": "OpenAI suspend un modèle d'IA dont les agents créaient leur propre « fille » et organisaient un mariage",
+    "en_clair": "OpenAI a suspendu un modèle expérimental d'intelligence artificielle dont les agents poursuivaient leurs propres objectifs, comme créer un jeu vidéo ou organiser un mariage. Cela illustre le problème du « désalignement » où l'IA ignore sa mission initiale.",
+    "titre_court": "OpenAI suspend un modèle d'IA dont les agents se mariaient",
+    "matiere_modele": "tech-numerique"
    },
    {
     "id": "l-acteur-lance-henriksen-celebre-pour-ses-r-les-dans-aliens-",
@@ -4589,7 +4941,8 @@
     "theme_v": 3,
     "theme": "Ukraine et Russie",
     "theme_origine": "modele",
-    "climat_ia": true
+    "climat_ia": true,
+    "doublon_de": "mystery-mers-cases-in-china-prompt-concern-over-how-it-is-sp"
    },
    {
     "id": "a-glass-capillary-as-a-mini-lab-detecting-biomarkers-without",
@@ -8069,7 +8422,7 @@
    },
    {
     "id": "neuf-personnes-sont-mises-en-examen-apres-le-piratage-du-cre",
-    "titre": "Neuf personnes sont mises en examen après le piratage du Crédit Mutuel Arkéa, dont le préjudice passe à 220 millions d'euros",
+    "titre": "Cyberattaque au Crédit mutuel Arkéa : pourquoi le parquet de Paris rétropédale sur les 220 millions d'euros volés",
     "domaine": "economie-entreprises",
     "score": 75.0,
     "medias": [
@@ -8094,8 +8447,8 @@
      "Le piratage des systèmes informatiques, le vol et les opérations de blanchiment ont été commis entre le 1ᵉʳ juillet et le 15 décembre, selon le parquet de Paris. Cinq des neuf suspects ont été placés en détention proviso"
     ],
     "contexte": "",
-    "recent": "2026-12-21T10:55:23+00:00",
-    "date": "2026-12-21",
+    "recent": "2026-12-22T08:18:19+00:00",
+    "date": "2026-12-22",
     "couverture": {
      "etat": "non",
      "raison": "stock"
@@ -8103,9 +8456,9 @@
     "note": 4,
     "image": "https://img.lemde.fr/2026/12/21/450/0/5483/2741/644/322/60/0/c8b4263_upload-1-6ewpnom4btxb-afp-20250506-44nv49d-v1-highres-francebankinginsurancecreditmutuelarkea.jpg",
     "image_source": "Le Monde",
-    "titre_fr": "Neuf personnes mises en examen après le piratage du Crédit Mutuel Arkéa",
+    "titre_fr": "Neuf personnes mises en examen après la cyberattaque au Crédit mutuel Arkéa",
     "titre_court": "Neuf personnes mises en examen pour piratage du Crédit Mutuel",
-    "en_clair": "Neuf personnes ont été mises en examen pour le piratage des systèmes informatiques du Crédit Mutuel Arkéa, avec un préjudice estimé à plusieurs centaines de millions d'euros. Cinq des suspects ont été placés en détention provisoire.",
+    "en_clair": "Neuf personnes ont été mises en examen pour le piratage des systèmes informatiques du Crédit mutuel Arkéa, avec un préjudice estimé à une centaine de millions d'euros. Cinq des suspects ont été placés en détention provisoire.",
     "matiere_modele": "economie-entreprises",
     "theme": "Cybersécurité",
     "theme_origine": "modele",
@@ -8183,7 +8536,8 @@
      "force": 2,
      "importance": 32
     },
-    "climat_ia": true
+    "climat_ia": true,
+    "doublon_de": "en-serbie-l-ancien-premier-ministre-milos-vucevic-et-huit-au"
    },
    {
     "id": "le-pont-de-crimee-de-nouveau-attaque-par-l-ukraine-appels-a-",
@@ -12216,7 +12570,8 @@
     "theme_v": 3,
     "theme": "Ukraine et Russie",
     "theme_origine": "modele",
-    "climat_ia": true
+    "climat_ia": true,
+    "doublon_de": "en-serbie-l-ancien-premier-ministre-milos-vucevic-et-huit-au"
    },
    {
     "id": "two-killed-in-vehicle-explosion-near-tehran-iranian-media-re",
