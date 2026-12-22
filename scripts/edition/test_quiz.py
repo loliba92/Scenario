@@ -70,6 +70,11 @@ class QuizTest(unittest.TestCase):
         self.assertIn("navigator.share", page)
         self.assertIn("Partager ma note", page)
 
+    def test_pas_de_question_reposee_dans_la_visite(self):
+        page = quiz.rendre_page({"lex": [], "actu": []})
+        self.assertIn("resteA.splice(", page)                 # chaque partie retire ses questions de la réserve
+        self.assertIn("Vous avez vu toutes les questions du moment", page)
+
     def test_seulement_les_mots_courants(self):
         lex = [{"t": "inflation", "d": "x"}, {"t": "dysprosium", "d": "y"}, {"t": "aura", "d": "z"}]
         docs = [quiz._plat("L'inflation recule ; aura-t-on une baisse ?")] * 3 + [quiz._plat("Le dysprosium")]
