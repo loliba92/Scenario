@@ -419,9 +419,16 @@
   "2026-12-20": {
    "score": 10,
    "etiquette": "Prudence",
-   "nb": 24,
+   "nb": 23,
    "cote": "off",
    "facteurs": [
+    {
+     "id": "la-roumanie-accuse-la-russie-apres-des-frappes-de-drones-con",
+     "titre": "La Roumanie monte au créneau après des attaques de drones en mer Noire",
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "part": 18
+    },
     {
      "id": "golan-syrien-la-mort-de-quatre-casques-bleus-ravive-les-tens",
      "titre": "Quatre Casques bleus tués par des tirs israéliens dans le Golan",
@@ -435,20 +442,13 @@
      "sens": "off",
      "facteur": "avis du modèle",
      "part": 3
-    },
-    {
-     "id": "israel-s-new-pm-vows-no-surrender-after-violent-anti-governm",
-     "titre": "Le Premier ministre israélien Eisenkot promet de ne pas céder face aux manifestations violentes",
-     "sens": "off",
-     "facteur": "avis du modèle",
-     "part": 23
     }
    ],
    "cotes": {
     "off": [
+     "La Roumanie monte au créneau après des attaques de drones en mer Noire",
      "Quatre Casques bleus tués par des tirs israéliens dans le Golan",
-     "Un nouveau-né meurt de froid dans un camp de déplacés à Gaza",
-     "Le Premier ministre israélien Eisenkot promet de ne pas céder face aux manifestations violentes"
+     "Un nouveau-né meurt de froid dans un camp de déplacés à Gaza"
     ],
     "on": [
      "Trois structures liées aux Frères musulmans dissoutes en Seine-Saint-Denis",
@@ -501,9 +501,9 @@
    "variation": 6
   },
   "2026-12-22": {
-   "score": 22,
+   "score": 19,
    "etiquette": "Prudence",
-   "nb": 59,
+   "nb": 66,
    "cote": "off",
    "facteurs": [
     {
@@ -511,36 +511,36 @@
      "titre": "Le Congrès américain approuve des restrictions sur l'exportation de puces, Pékin promet une réponse",
      "sens": "off",
      "facteur": "avis du modèle",
-     "part": 14
+     "part": 11
     },
     {
-     "id": "mystery-mers-cases-in-china-prompt-concern-over-how-it-is-sp",
-     "titre": "Trois cas de MERS confirmés en Chine, dont un décès, depuis 2015",
+     "id": "greenland-leader-feared-being-seized-by-u-s-like-venezuela-s",
+     "titre": "Le Groenland s'était préparé à ce que les États-Unis s'emparent de son Premier ministre comme Maduro",
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "part": 6
+    },
+    {
+     "id": "40-de-chiffre-d-affaires-en-moins-avant-noel-la-double-peine",
+     "titre": "Les commerçants ont perdu 40 % de leur chiffre d'affaires avant Noël à cause des manifestations",
      "sens": "off",
      "facteur": "avis du modèle",
      "part": 4
-    },
-    {
-     "id": "famine-to-hit-several-areas-of-south-sudan-imminently-expert",
-     "titre": "La famine menace plusieurs régions du Soudan du Sud d'ici mars 2027",
-     "sens": "off",
-     "facteur": "avis du modèle",
-     "part": 2
     }
    ],
    "cotes": {
     "off": [
      "Le Congrès américain approuve des restrictions sur l'exportation de puces, Pékin promet une réponse",
-     "Trois cas de MERS confirmés en Chine, dont un décès, depuis 2015",
-     "La famine menace plusieurs régions du Soudan du Sud d'ici mars 2027"
+     "Le Groenland s'était préparé à ce que les États-Unis s'emparent de son Premier ministre comme Maduro",
+     "Les commerçants ont perdu 40 % de leur chiffre d'affaires avant Noël à cause des manifestations"
     ],
     "on": [
-     "SpaceX et Elon Musk offrent des actions aux enfants américains via les comptes Trump",
-     "Les États-Unis adoptent une loi interdisant les paris sur la mort et la guerre",
-     "Le budget 2027 de l'État et de la Sécurité sociale définitivement adopté"
+     "Explosion du port de Beyrouth : la justice libanaise ouvre enfin la voie à un procès historique",
+     "SpaceX offre des millions d'actions à des comptes pour enfants américains",
+     "Les États-Unis adoptent une loi interdisant les paris sur la mort et la guerre"
     ]
    },
-   "variation": 6
+   "variation": 3
   }
  }
 }

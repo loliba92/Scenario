@@ -717,6 +717,14 @@
   .jc-fac li:first-child{ border-top:0; padding-top:2px; }
   .jc-fl{ flex:none; font-size:.7rem; width:12px; text-align:center; background:none; }
   .jc-fl.jc-off{ color:#6fa0ff; background:none; } .jc-fl.jc-on{ color:#ff6a5e; background:none; } .jc-fl.jc-n{ color:var(--paper-dim); background:none; }
+  .lect-jc .jc-c-off{ color:#6fa0ff; } .lect-jc .jc-c-on{ color:#ff6a5e; }
+  .jc-deux{ display:none; }
+  @media (min-width:700px){
+    .lect-jc .jc-un:has(~ .jc-deux){ display:none; }
+    .jc-deux{ display:grid; grid-template-columns:1fr 1fr; gap:0 32px; align-items:start; }
+    .jc-deux .jc-c-off{ color:#6fa0ff; } .jc-deux .jc-c-on{ color:#ff6a5e; }
+    .jc-rien{ margin:0; padding:2px 0 9px; color:var(--paper-dim); font-size:.95rem; }
+  }
   @media (prefers-reduced-motion: reduce){ .jc-ico{ animation:none; } }
   @media (max-width:699px){
     .lect-jc{ padding-top:10px; }

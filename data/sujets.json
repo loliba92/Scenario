@@ -1,7 +1,7 @@
 {
   "version": 2,
   "meta": {
-    "md_sha256": "acd77019e552ebac058b5680195791cfd659c92227fc5696d60af8a33cc5ec8c"
+    "md_sha256": "45555df2816874537eb49c3c8b1f874ec3eec290590601801d51df4e18a32882"
   },
   "preambule": "# Sujets prioritaires — Scénario\n\nCe fichier pilote le choix des sujets. **Avant l'auto-sélection**, la routine lit ce fichier :\nelle prend le **premier sujet non coché** de la section qui correspond au **registre du jour**,\nle traite (en gardant le format et les restrictions habituelles), puis **coche la case**.\nSi la section du jour est vide ou tout est coché → elle repasse en **auto-sélection normale**.\n\n**Comment l'utiliser :**\n- L'ordre = l'ordre de priorité (le sujet le plus haut est traité en premier).\n- `- [ ]` = à traiter · `- [x]` = déjà publié (la routine coche toute seule).\n- Ajoute / réordonne / supprime des lignes quand tu veux.\n- Une ligne dans « 🔥 Priorité absolue » passe **avant tout**, quel que soit le jour.\n\n> **Règle d'or — ne jamais l'oublier.** Chaque sujet est une **problématique à issue ouverte**, avec **3 scénarios derrière** (favorable / stable / dégradé). L'accroche peut être courte et percutante pour attraper le lecteur, mais la question posée doit **toujours pouvoir se trancher en trois scénarios chiffrés** — sinon, ce n'est pas un sujet pour Scénario.\n\n**Chaque sujet est un DOSSIER** (depuis le 1er octobre 2026) : sous sa ligne, des commentaires étiquetés donnent son\n`id`, son `contexte` (ce qui se passe, à vérifier), son `rationnel` (pourquoi ce sujet, pourquoi l'issue est ouverte),\nses `mots-clés` (de quoi chercher les articles), ses scénarios en brouillon, ses pistes de sources. Quand tu retiens un\nsujet : recopie son `id` exact dans `sujet.origine_id` du brief, lance tes recherches avec ses mots-clés, et vérifie ses\nfaits (jamais recopiés sans confirmation). `python scripts/edition/sujets.py prochain` affiche le dossier du sujet du jour.\n\n---",
   "sections": [
@@ -730,6 +730,49 @@
         {
           "type": "commentaire",
           "texte": "Registre scindé le 12 août (retour utilisateur) : la géopolitique dure (conflits, diplomatie, États) et l'économie mondiale (marchés, monnaies, dette, matières premières) partageaient jusque-là le même slot du lundi, ce qui tassait deux blocs très différents dans une seule file. L'économie mondiale a sa propre section dimanche (voir plus bas) — la case libérée vient de la fusion des deux jours culture (française + internationale) en un seul, samedi. **Règle de classement pour les sujets à cheval sur les deux** (ex. guerres commerciales, tarifs douaniers) : si l'enjeu central est un rapport de force entre États (qui menace qui, qui négocie quoi) → géopolitique/lundi ; si l'enjeu central est un indicateur chiffré ou un marché (prix, taux, dette, cours) → économie/dimanche. Cas tranchés le 12 août à titre d'exemple : \"Guerre commerciale USA-Chine\" reste ici (framing État contre État, guerre froide) ; \"Droits de douane de Trump\" part en économie (contenu réel = batailles judiciaires et chiffres de recettes tarifaires, pas un rapport de force diplomatique). Les vieilles éditions déjà publiées gardent leur tag d'origine (`geopolitique`), jamais retaggées rétroactivement — voir docs/tags.md."
+        },
+        {
+          "type": "sujet",
+          "id": "geopolitique-l-oms-reclame-une-treve-en-rdc-pour-endiguer",
+          "titre": "L'OMS réclame une trêve en RDC pour endiguer Ebola : les violences vont-elles l'emporter ?",
+          "question": "L'appel à une trêve humanitaire de l'OMS en RDC peut-il permettre de contenir l'épidémie d'Ebola, ou les violences vont-elles l'aggraver ?",
+          "tag": "Géopolitique",
+          "statut": "a_traiter",
+          "validation": "valide",
+          "contexte": "Le chef de l'OMS a lancé un appel à une trêve humanitaire en République démocratique du Congo, où la violence dans l'est du pays entrave la lutte contre l'épidémie d'Ebola. Il s'agit de l'épidémie la plus meurtrière jamais enregistrée en RDC, avec 13 000 personnes infectées et un taux de mortalité de 50%. Les Nations unies relaient cet appel.",
+          "rationnel": "La question : l'appel à une trêve humanitaire de l'OMS en RDC peut-il permettre de contenir l'épidémie d'Ebola, ou les violences vont-elles l'aggraver ? L'issue est ouverte car les groupes armés dans l'est de la RDC ont jusqu'à présent entravé la réponse sanitaire, et l'épidémie est déjà la plus meurtrière du pays (13 000 infectés, 50% de mortalité). L'enjeu pour un lecteur français est limité mais réel : risque de propagation régionale et implication de la France via l'UE et l'ONU.",
+          "angle": null,
+          "a_verifier": "Réponse des groupes armés, nombre de cas quotidiens, capacité de déploiement des équipes de l'OMS.",
+          "mots_cles": [
+            "Ebola RDC 2026",
+            "trêve humanitaire OMS",
+            "violences est RDC",
+            "13 000 infectés",
+            "50% mortalité"
+          ],
+          "scenarios": {
+            "favorable": "Les principaux groupes armés acceptent une trêve de 30 jours, les équipes médicales vaccinent 80% des contacts, l'épidémie commence à reculer.",
+            "stable": "Quelques groupes acceptent la trêve, mais les violences persistent localement, l'épidémie se stabilise à un niveau élevé sans explosion.",
+            "degrade": "Aucune trêve n'est obtenue, les attaques contre les soignants s'intensifient, l'épidémie s'étend aux pays voisins (Rwanda, Ouganda)."
+          },
+          "echeance": null,
+          "sources": [
+            {
+              "titre": "Nations unies (en) — ‘We need peace to stop Ebola’: WHO chief warns of violence in DR Congo",
+              "url": "https://news.un.org/feed/view/en/story/2026/12/1169037"
+            },
+            {
+              "titre": "The Globe and Mail (Canada) — WHO chief pushes for truce in Congo as violence hampers Ebola response",
+              "url": "https://www.theglobeandmail.com/world/article-world-health-organization-chief-congo-ebola-outbreak/"
+            }
+          ],
+          "origine": "veille",
+          "note": "Origine : flux RSS du 2026-12-22 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 2 média(s) : Nations unies, The Globe and Mail. Pays : CA, INT. Registre de veille : geopolitique. Score de priorité 63/100 (rang 39). Titre d'origine : « WHO chief pushes for truce in Congo as violence hampers Ebola response ». Articles de départ : https://news.un.org/feed/view/en/story/2026/12/1169037 | https://www.theglobeandmail.com/world/article-world-health-organization-chief-congo-ebola-outbreak/. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+          "donnees": null,
+          "ajoute_le": "2026-12-22",
+          "publie_le": null,
+          "edition": null,
+          "enrichi_le": null
         },
         {
           "type": "sujet",
@@ -13408,6 +13451,53 @@
         {
           "type": "commentaire",
           "texte": "Faire tourner les sous-thèmes : marchés financiers, monnaies (dollar, or, bitcoin), dette et taux d'intérêt, matières premières (pétrole, énergie), entreprises et secteurs à l'échelle mondiale, inégalités, démographie économique, luxe et consommation… Nouveau registre créé le 12 août (retour utilisateur), scindé de l'ancien slot \"Géopolitique / international — lundi\" qui mélangeait géopolitique dure et économie mondiale — voir la note dans la section Géopolitique — lundi pour la règle de classement des sujets à cheval sur les deux."
+        },
+        {
+          "type": "sujet",
+          "id": "economie-l-ue-et-le-royaume-uni-reportent-les-droits-de",
+          "titre": "L'UE et le Royaume-Uni reportent les droits de douane sur les voitures électriques : jusqu'à quand ?",
+          "question": "Le report des droits de douane post-Brexit sur les voitures électriques va-t-il permettre à l'industrie automobile européenne de s'adapter d'ici la prochaine échéance ?",
+          "tag": "Économie & finance",
+          "statut": "a_traiter",
+          "validation": "valide",
+          "contexte": "L'UE et le Royaume-Uni se sont entendus pour reporter l'application des droits de douane de 10% sur les véhicules électriques dont les batteries n'atteignent pas le seuil de contenu local requis. Cette taxe devait initialement s'appliquer à compter du 1er janvier 2027. Les constructeurs automobiles estimaient la facture à 1,8 milliard d'euros si la mesure était appliquée. Le report permet d'éviter cette charge immédiate.",
+          "rationnel": "La question : le report des droits de douane post-Brexit sur les voitures électriques va-t-il permettre à l'industrie automobile européenne de s'adapter d'ici la prochaine échéance ? L'issue est ouverte car l'UE et le Royaume-Uni ont repoussé l'application d'une taxe de 10% qui devait entrer en vigueur le 1er janvier 2027, mais les constructeurs doivent encore atteindre le seuil de contenu local requis pour les batteries. L'enjeu pour un lecteur français est double : le prix des voitures électriques et la compétitivité des usines françaises (Renault, Stellantis) face à la concurrence chinoise.",
+          "angle": null,
+          "a_verifier": "Date exacte du nouveau report, seuil de contenu local requis, réactions des constructeurs (Renault, Stellantis, Tesla).",
+          "mots_cles": [
+            "droits de douane voitures électriques",
+            "UE Royaume-Uni post-Brexit",
+            "1,8 milliard euros",
+            "batteries contenu local",
+            "constructeurs automobiles européens"
+          ],
+          "scenarios": {
+            "favorable": "Les constructeurs accélèrent la production de batteries en Europe et au Royaume-Uni, atteignent le seuil requis d'ici fin 2028, et la taxe est définitivement abandonnée.",
+            "stable": "Un nouveau report est négocié en 2028, mais les investissements dans les batteries locales restent insuffisants, créant une incertitude récurrente.",
+            "degrade": "Aucun accord durable n'est trouvé, la taxe de 10% s'applique en 2028, renchérissant les voitures électriques de 1 500 à 3 000 euros et pénalisant les ventes."
+          },
+          "echeance": null,
+          "sources": [
+            {
+              "titre": "BFM — Les constructeurs automobiles vont éviter une \"facture de 1,8 milliard d'euros\": l'UE et le Royaume-Uni s'entendent pour encore reporter les droits de douane post-Brexit sur les voitures électri",
+              "url": "https://www.bfmtv.com/economie/economie-social/union-europeenne/les-constructeurs-automobiles-vont-eviter-une-facture-de-1-8-milliard-d-euros-l-ue-et-le-royaume-uni-s-entendent-pour-encore-reporter-les-droits-de-douane-post-brexit-sur-les-voitures-electriques_AD-202612210535.html"
+            },
+            {
+              "titre": "The Conversation France — Le libéralisme économique et autoritaire, ciment des électorats de droite et du RN",
+              "url": "https://theconversation.com/le-liberalisme-economique-et-autoritaire-ciment-des-electorats-de-droite-et-du-rn-298294"
+            },
+            {
+              "titre": "OpenAI News — Global post-election report",
+              "url": "https://openai.com/index/global-post-election-report"
+            }
+          ],
+          "origine": "veille",
+          "note": "Origine : flux RSS du 2026-12-22 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 3 média(s) : BFM, OpenAI News, The Conversation. Pays : FR, US. Registre de veille : economie. Score de priorité 68/100 (rang 25). Titre d'origine : « Les constructeurs automobiles vont éviter une \"facture de 1,8 milliard d'euros\": l'UE et le Royaume-Uni s'entendent pour encore reporter les ». Articles de départ : https://www.bfmtv.com/economie/economie-social/union-europeenne/les-constructeurs-automobiles-vont-eviter-une-facture-de-1-8-milliard-d-euros-l-ue-et-le-royaume-uni-s-entendent-pour-encore-reporter-les-droits-de-douane-post-brexit-sur-les-voitures-electriques_AD-202612210535.html | https://theconversation.com/le-liberalisme-economique-et-autoritaire-ciment-des-electorats-de-droite-et-du-rn-298294 | https://openai.com/index/global-post-election-report. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+          "donnees": null,
+          "ajoute_le": "2026-12-22",
+          "publie_le": null,
+          "edition": null,
+          "enrichi_le": null
         },
         {
           "type": "sujet",

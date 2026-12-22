@@ -1,41 +1,41 @@
 [
  {
-  "id": "le-congres-americain-approuve-des-restrictions-sur-l-exporta",
-  "titre": "Le Congrès américain approuve des restrictions sur l'exportation de puces, Pékin promet une réponse",
-  "titre_presse": "Le Congrès américain approuve des restrictions sur l’exportation de puces informatiques ; Pékin promet une réponse « vigoureuse »",
-  "domaine": "International",
-  "domaine_slug": "international",
-  "date": "2026-12-22",
-  "resume": "Le Congrès américain a adopté des restrictions sur l'exportation de puces informatiques, notamment pour l'IA. La Chine a promis des contre-mesures si les États-Unis mettent ces restrictions en œuvre.",
-  "source": "BBC, Channel NewsAsia, Deutsche Welle",
-  "liens": [
-   "https://www.bbc.co.uk/news/articles/ckq66r34m9z0o?at_medium=RSS&at_campaign=rss"
-  ],
-  "une": true,
-  "importance": "haute",
-  "importance_note": 5,
-  "scenario_existe": false,
-  "scenario_url": null,
-  "scenario_statut": "veille",
-  "scenario_date": null
- },
- {
   "id": "trump-et-eisenkot-se-rencontrent-pour-la-premiere-fois-l-ira",
   "titre": "Trump et le Premier ministre israélien Eisenkot se rencontrent pour la première fois",
   "titre_presse": "Trump et Eisenkot se rencontrent pour la première fois : l'Iran, Gaza et la Syrie au cœur des discussions",
   "domaine": "International",
   "domaine_slug": "international",
   "date": "2026-12-22",
-  "resume": "Le président américain Donald Trump accueille le Premier ministre israélien Gadi Eisenkot à Mar-a-Lago pour leur première rencontre. Les discussions portent sur l'Iran, Gaza et la Syrie, ce qui pourrait influencer la politique américaine au Moyen-Orient.",
+  "resume": "Donald Trump a rencontré pour la première fois le nouveau Premier ministre israélien Gadi Eisenkot. Cette rencontre pourrait redéfinir les relations américano-israéliennes sur l'Iran et Gaza.",
   "source": "Al Jazeera, Axios, BFM TV",
   "liens": [
    "https://www.euronews.com/2026/12/22/trump-and-eisenkot-to-discuss-iran-gaza-and-syria-in-first-face-to-face-talks",
-   "https://www.aljazeera.com/video/newsfeed/2026/12/22/eisenkot-leaves-for-first-meeting-with-president-trump?traffic_source=rss",
-   "https://www.straitstimes.com/world/middle-east/trump-israels-eisenkot-to-meet-for-first-time-with-iran-and-gaza-on-agenda"
+   "https://www.straitstimes.com/world/middle-east/trump-israels-eisenkot-to-meet-for-first-time-with-iran-and-gaza-on-agenda",
+   "https://www.thehindu.com/news/international/trump-israels-eisenkot-to-discuss-iran-gaza-and-syria-in-their-first-face-to-face-talks/article71844008.ece"
   ],
   "une": false,
   "importance": "haute",
   "importance_note": 4,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
+  "id": "2-spacex-shares-arrive-in-millions-of-trump-accounts-for-ame",
+  "titre": "SpaceX offre des millions d'actions à des comptes pour enfants américains",
+  "titre_presse": "2 SpaceX shares arrive in millions of Trump Accounts for American children",
+  "domaine": "Économie",
+  "domaine_slug": "economie-entreprises",
+  "date": "2026-12-22",
+  "resume": "Elon Musk et sa société SpaceX ont offert des actions à des millions de comptes destinés à des enfants américains de moins de 18 ans. Ce don représente environ 13 milliards de dollars déposés sur ces comptes spéciaux.",
+  "source": "BBC, Business Insider, New York Times",
+  "liens": [
+   "https://www.bbc.co.uk/news/articles/crlyy43184q7o?at_medium=RSS&at_campaign=rss"
+  ],
+  "une": false,
+  "importance": "haute",
+  "importance_note": 2,
   "scenario_existe": false,
   "scenario_url": null,
   "scenario_statut": "veille",
@@ -51,12 +51,276 @@
   "resume": "L'inflation, l'intelligence artificielle et la dette testeront la capacité des banquiers centraux en 2027. L'enjeu est de savoir comment ils géreront ces pressions économiques mondiales.",
   "source": "Banque des règlements internationaux, Channel NewsAsia",
   "liens": [
-   "https://www.bis.org/publications/working-paper-1407-inflation-households-and-central-banks-around-world",
    "https://www.channelnewsasia.com/business/inflation-ai-and-debt-will-test-central-bankers-mettle-in-2027-6731296"
   ],
   "une": false,
   "importance": "haute",
   "importance_note": 4,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
+  "id": "debat-openai-contraint-de-stopper-des-agents-virtuels",
+  "titre": "Débat: OpenAI contraint de stopper des agents virtuels",
+  "titre_presse": "Débat: OpenAI contraint de stopper des agents virtuels",
+  "domaine": "Sciences",
+  "domaine_slug": "sciences-environnement",
+  "date": "2026-12-22",
+  "resume": "",
+  "source": "Eurotopics, New York Times, Sky News",
+  "liens": [
+   "https://www.nytimes.com/2026/12/21/business/openai-agents-experiment-model-wedding-daughter.html",
+   "https://www.eurotopics.net/fr/369121/openai-contraint-de-stopper-des-agents-virtuels?pk_campaign=rss-fr&pk_kwd=2026-12-22"
+  ],
+  "une": false,
+  "importance": "normale",
+  "importance_note": 2,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
+  "id": "il-faut-esperer-que-l-ia-si-elle-transforme-le-paysage-music",
+  "titre": "L'IA transforme la musique mais pourrait en réduire la diversité",
+  "titre_presse": "« Il faut espérer que l’IA, si elle transforme le paysage musical, n'altère pas sa diversité »",
+  "domaine": "Culture",
+  "domaine_slug": "culture-divertissement",
+  "date": "2026-12-22",
+  "resume": "L'intelligence artificielle bouleverse l'industrie musicale, suscitant des craintes d'uniformisation. L'enjeu est de préserver la diversité créative face à cette nouvelle technologie.",
+  "source": "Eurotopics, Usbek & Rica",
+  "liens": [
+   "https://usbeketrica.com/fr/article/il-faut-esperer-que-l-ia-si-elle-transforme-le-paysage-musical-ne-vienne-pas-alterer-cette-diversite"
+  ],
+  "une": false,
+  "importance": "normale",
+  "importance_note": 3,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
+  "id": "dans-les-pas-de-trump-s-ddeutsche-zeitung-allemagne",
+  "titre": "Dans les pas de Trump | Süddeutsche Zeitung - Allemagne",
+  "titre_presse": "Dans les pas de Trump | Süddeutsche Zeitung - Allemagne",
+  "domaine": "International",
+  "domaine_slug": "international",
+  "date": "2026-12-22",
+  "resume": "",
+  "source": "Eurotopics",
+  "liens": [
+   "https://www.eurotopics.net/fr/369120/isral-les-partisans-de-netanyahou-manifestent?zitat=369075&pk_campaign=rss-fr&pk_kwd=2026-12-22#zitat369075",
+   "https://www.eurotopics.net/fr/369120/isral-les-partisans-de-netanyahou-manifestent?zitat=369027&pk_campaign=rss-fr&pk_kwd=2026-12-22#zitat369027",
+   "https://www.eurotopics.net/fr/369120/isral-les-partisans-de-netanyahou-manifestent?zitat=369063&pk_campaign=rss-fr&pk_kwd=2026-12-22#zitat369063"
+  ],
+  "une": false,
+  "importance": "normale",
+  "importance_note": 1,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
+  "id": "cela-rappelle-la-campagne-contre-rabin-la-stampa-italie",
+  "titre": "Un journal italien compare une campagne à celle contre Rabin",
+  "titre_presse": "Cela rappelle la campagne contre Rabin | La Stampa - Italie",
+  "domaine": "International",
+  "domaine_slug": "international",
+  "date": "2026-12-22",
+  "resume": "Le quotidien La Stampa titre « Cela rappelle la campagne contre Rabin » pour commenter l'actualité.",
+  "source": "Eurotopics",
+  "liens": [
+   "https://www.eurotopics.net/fr/369120/isral-les-partisans-de-netanyahou-manifestent?zitat=369027&pk_campaign=rss-fr&pk_kwd=2026-12-22#zitat369027"
+  ],
+  "une": false,
+  "importance": "normale",
+  "importance_note": 1,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
+  "id": "le-danger-principal-ne-vient-pas-de-l-exterieur-cumhuriyet-t",
+  "titre": "Un journal turc estime que le danger principal est intérieur",
+  "titre_presse": "Le danger principal ne vient pas de l'extérieur | Cumhuriyet - Turquie",
+  "domaine": "International",
+  "domaine_slug": "international",
+  "date": "2026-12-22",
+  "resume": "Le quotidien Cumhuriyet titre « Le danger principal ne vient pas de l'extérieur » pour commenter l'actualité.",
+  "source": "Eurotopics",
+  "liens": [
+   "https://www.eurotopics.net/fr/369120/isral-les-partisans-de-netanyahou-manifestent?zitat=369063&pk_campaign=rss-fr&pk_kwd=2026-12-22#zitat369063"
+  ],
+  "une": false,
+  "importance": "normale",
+  "importance_note": 1,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
+  "id": "hors-de-contr-le-naftemporiki-grece",
+  "titre": "Un journal grec qualifie une situation de hors de contrôle",
+  "titre_presse": "Hors de contrôle | Naftemporiki - Grèce",
+  "domaine": "International",
+  "domaine_slug": "international",
+  "date": "2026-12-22",
+  "resume": "Le quotidien Naftemporiki titre « Hors de contrôle » pour commenter l'actualité.",
+  "source": "Eurotopics",
+  "liens": [
+   "https://www.eurotopics.net/fr/369120/isral-les-partisans-de-netanyahou-manifestent?zitat=369086&pk_campaign=rss-fr&pk_kwd=2026-12-22#zitat369086"
+  ],
+  "une": false,
+  "importance": "normale",
+  "importance_note": 1,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
+  "id": "rien-de-nouveau-pour-les-palestiniens-pravda-slovaquie",
+  "titre": "Un journal slovaque estime qu'il n'y a rien de nouveau pour les Palestiniens",
+  "titre_presse": "Rien de nouveau pour les Palestiniens | Pravda - Slovaquie",
+  "domaine": "International",
+  "domaine_slug": "international",
+  "date": "2026-12-22",
+  "resume": "Le quotidien Pravda titre « Rien de nouveau pour les Palestiniens » pour commenter l'actualité.",
+  "source": "Eurotopics",
+  "liens": [
+   "https://www.eurotopics.net/fr/369120/isral-les-partisans-de-netanyahou-manifestent?zitat=369096&pk_campaign=rss-fr&pk_kwd=2026-12-22#zitat369096"
+  ],
+  "une": false,
+  "importance": "normale",
+  "importance_note": 1,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
+  "id": "debat-mer-noire-la-roumanie-monte-au-creneau",
+  "titre": "La Roumanie monte au créneau après des attaques de drones en mer Noire",
+  "titre_presse": "Débat: Mer Noire : la Roumanie monte au créneau",
+  "domaine": "International",
+  "domaine_slug": "international",
+  "date": "2026-12-22",
+  "resume": "Le président roumain a qualifié d'acte d'agression russe les attaques de drones contre des navires civils au large des côtes roumaines. Cette déclaration intervient après trois nouvelles attaques.",
+  "source": "Eurotopics",
+  "liens": [
+   "https://www.eurotopics.net/fr/369122/mer-noire-la-roumanie-monte-au-creneau?pk_campaign=rss-fr&pk_kwd=2026-12-22",
+   "https://www.eurotopics.net/fr/369122/mer-noire-la-roumanie-monte-au-creneau?zitat=369078&pk_campaign=rss-fr&pk_kwd=2026-12-22#zitat369078",
+   "https://www.eurotopics.net/fr/369122/mer-noire-la-roumanie-monte-au-creneau?zitat=369079&pk_campaign=rss-fr&pk_kwd=2026-12-22#zitat369079"
+  ],
+  "une": false,
+  "importance": "haute",
+  "importance_note": 4,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
+  "id": "riposter-pour-rasserener-la-population-spotmedia-roumanie",
+  "titre": "Riposter pour rasséréner la population | Spotmedia - Roumanie",
+  "titre_presse": "Riposter pour rasséréner la population | Spotmedia - Roumanie",
+  "domaine": "International",
+  "domaine_slug": "international",
+  "date": "2026-12-22",
+  "resume": "",
+  "source": "Eurotopics",
+  "liens": [
+   "https://www.eurotopics.net/fr/369122/mer-noire-la-roumanie-monte-au-creneau?zitat=369078&pk_campaign=rss-fr&pk_kwd=2026-12-22#zitat369078"
+  ],
+  "une": false,
+  "importance": "normale",
+  "importance_note": 1,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
+  "id": "trop-de-lacunes-dans-la-defense-deutsche-welle-roumanie",
+  "titre": "Trop de lacunes dans la défense | Deutsche Welle - Roumanie",
+  "titre_presse": "Trop de lacunes dans la défense | Deutsche Welle - Roumanie",
+  "domaine": "International",
+  "domaine_slug": "international",
+  "date": "2026-12-22",
+  "resume": "",
+  "source": "Eurotopics",
+  "liens": [
+   "https://www.eurotopics.net/fr/369122/mer-noire-la-roumanie-monte-au-creneau?zitat=369079&pk_campaign=rss-fr&pk_kwd=2026-12-22#zitat369079"
+  ],
+  "une": false,
+  "importance": "normale",
+  "importance_note": 1,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
+  "id": "bucarest-reagit-sofia-louvoie-deutsche-welle-bulgarie",
+  "titre": "Bucarest réagit, Sofia louvoie | Deutsche Welle - Bulgarie",
+  "titre_presse": "Bucarest réagit, Sofia louvoie | Deutsche Welle - Bulgarie",
+  "domaine": "International",
+  "domaine_slug": "international",
+  "date": "2026-12-22",
+  "resume": "",
+  "source": "Eurotopics",
+  "liens": [
+   "https://www.eurotopics.net/fr/369122/mer-noire-la-roumanie-monte-au-creneau?zitat=369119&pk_campaign=rss-fr&pk_kwd=2026-12-22#zitat369119"
+  ],
+  "une": false,
+  "importance": "normale",
+  "importance_note": 1,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
+  "id": "debat-la-police-portugaise-est-elle-trop-autoritaire",
+  "titre": "Au Portugal, l'arrestation d'un journaliste relance le débat sur les méthodes policières",
+  "titre_presse": "Débat: La police portugaise est-elle trop autoritaire ?",
+  "domaine": "Politique",
+  "domaine_slug": "politique-institutions",
+  "date": "2026-12-22",
+  "resume": "Des policiers ont arrêté un journaliste qui couvrait un braquage à Cascais, suscitant des critiques. Cet incident interroge sur l'équilibre entre maintien de l'ordre et libertés publiques au Portugal.",
+  "source": "Eurotopics",
+  "liens": [
+   "https://www.eurotopics.net/fr/369124/la-police-portugaise-est-elle-trop-autoritaire?pk_campaign=rss-fr&pk_kwd=2026-12-22"
+  ],
+  "une": false,
+  "importance": "normale",
+  "importance_note": 1,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
+  "id": "le-congres-americain-approuve-des-restrictions-sur-l-exporta",
+  "titre": "Le Congrès américain approuve des restrictions sur l'exportation de puces, Pékin promet une réponse",
+  "titre_presse": "Le Congrès américain approuve des restrictions sur l’exportation de puces informatiques ; Pékin promet une réponse « vigoureuse »",
+  "domaine": "International",
+  "domaine_slug": "international",
+  "date": "2026-12-22",
+  "resume": "Le Congrès américain a adopté des restrictions sur l'exportation de puces informatiques, notamment pour l'IA. La Chine a promis des contre-mesures si les États-Unis mettent ces restrictions en œuvre.",
+  "source": "BBC, BFM TV, Clubic",
+  "liens": [
+   "https://www.bbc.co.uk/news/articles/ckq66r34m9z0o?at_medium=RSS&at_campaign=rss"
+  ],
+  "une": true,
+  "importance": "haute",
+  "importance_note": 5,
   "scenario_existe": false,
   "scenario_url": null,
   "scenario_statut": "veille",
@@ -101,6 +365,366 @@
   "une": false,
   "importance": "normale",
   "importance_note": 3,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
+  "id": "greenland-leader-feared-being-seized-by-u-s-like-venezuela-s",
+  "titre": "Le Groenland s'était préparé à ce que les États-Unis s'emparent de son Premier ministre comme Maduro",
+  "titre_presse": "Greenland had prepared for US to seize prime minister like Maduro",
+  "domaine": "International",
+  "domaine_slug": "international",
+  "date": "2026-12-22",
+  "resume": "Le Premier ministre du Groenland a déclaré avoir craint que les États-Unis ne le capturent, à l'image de ce qui est arrivé au Vénézuélien Nicolas Maduro. Cette révélation montre les tensions autour des ambitions américaines sur le Groenland.",
+  "source": "Asia Times, Euronews, France Info",
+  "liens": [
+   "https://www.washingtonpost.com/world/2026/12/21/greenland-leader-feared-being-seized-by-us-like-venezuelas-maduro/",
+   "https://www.scmp.com/news/world/europe/article/3378928/greenland-had-prepared-us-seize-prime-minister-maduro",
+   "https://www.rte.ie/news/world/2026/1221/1603704-greenland-prime-minister-trump-maduro/"
+  ],
+  "une": false,
+  "importance": "haute",
+  "importance_note": 3,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
+  "id": "greenland-had-prepared-for-us-to-seize-prime-minister-like-m",
+  "titre": "Le Groenland s'était préparé à ce que les États-Unis s'emparent de son Premier ministre comme Maduro",
+  "titre_presse": "Greenland had prepared for US to seize prime minister like Maduro",
+  "domaine": "International",
+  "domaine_slug": "international",
+  "date": "2026-12-22",
+  "resume": "Le Premier ministre du Groenland a déclaré avoir craint que les États-Unis ne le capturent, à l'image de ce qui est arrivé au Vénézuélien Nicolas Maduro. Cette révélation montre les tensions autour des ambitions américaines sur le Groenland.",
+  "source": "Asia Times, Korea Times, RTE",
+  "liens": [
+   "https://www.washingtonpost.com/world/2026/12/21/greenland-leader-feared-being-seized-by-us-like-venezuelas-maduro/",
+   "https://www.scmp.com/news/world/europe/article/3378928/greenland-had-prepared-us-seize-prime-minister-maduro",
+   "https://www.rte.ie/news/world/2026/1221/1603704-greenland-prime-minister-trump-maduro/"
+  ],
+  "une": false,
+  "importance": "haute",
+  "importance_note": 2,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
+  "id": "demain-nous-appartient-ce-qui-vous-attend-dans-l-episode-236",
+  "titre": "Demain nous appartient : Soraya trouve une preuve contre Brice dans l'épisode 2362",
+  "titre_presse": "Demain nous appartient : ce qui vous attend dans l'épisode 2362 du mardi 22 décembre 2026 [SPOILERS]",
+  "domaine": "Culture",
+  "domaine_slug": "culture-divertissement",
+  "date": "2026-12-22",
+  "resume": "Dans l'épisode 2362 de Demain nous appartient, Soraya découvre une preuve accablante contre Brice. Les téléspectateurs suivront les conséquences de cette révélation sur l'intrigue.",
+  "source": "Allociné, France Culture",
+  "liens": [
+   "https://www.allocine.fr/article/fichearticle_gen_carticle=1000236721.html",
+   "https://news.google.com/rss/articles/CBMivgJBVV95cUxQaFBYemh0dmRJb2hYVXFxT2NGNjV2T3BBdVRGc29TNXpkVUVZRmdfcUtQYzRFRE9QUEhudUZaTXV0aDhxT0hPVTdLZU1Ed3Zma3ZGQzdBSlJJaDBYTzA1LTdTYzRvcVd1SXZEcG4xeEttZ0J0T3JaR1p5anYxV0lRbldGbHVlY0lSTVhXOUoySk5yeFl3RUtwNjNTbW5CUGxGQU8yc2ZUdVFNU2M3TU1uUlVPV2pkMGNPRmpQcFgwVzJUOUswY0NodHFmcVFGMzdIU1pRWVhRclh5YVIxRUtqeGdMQkRfNEl3X2lxbUlzUWpxTnN0WmxmSnBXbVFINE4ybHNFZlBnWk9TeUxjUERoM3E5RE51WW5JS2QyMENMaWF1WTZoRXZNSmpidmtFQlhqME1adV9DZkdzYnJRdHc?oc=5",
+   "https://www.allocine.fr/article/fichearticle_gen_carticle=1000236712.html"
+  ],
+  "une": false,
+  "importance": "normale",
+  "importance_note": 1,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
+  "id": "prison-a-vie-pour-un-britannique-ayant-drogue-viole-et-livre",
+  "titre": "Prison à vie pour un Britannique ayant drogué, violé et livré sa femme à des inconnus",
+  "titre_presse": "Prison à vie pour un Britannique ayant drogué, violé et livré sa femme à des inconnus",
+  "domaine": "International",
+  "domaine_slug": "international",
+  "date": "2026-12-22",
+  "resume": "Philip Young a été condamné à la prison à vie pour avoir drogué, violé et livré sa femme à des inconnus recrutés en ligne pendant treize ans. Cette affaire rappelle celle des viols de Mazan et a eu un fort retentissement au Royaume-Uni.",
+  "source": "Deutsche Welle, France 24, Le Devoir",
+  "liens": [
+   "https://www.liberation.fr/international/europe/royaume-uni-prison-a-vie-pour-un-homme-ayant-drogue-et-viole-sa-femme-livree-a-des-inconnus-20261221_CNZK7XOK7VHRVKVMRTV2ESSQ4Y/",
+   "https://www.france24.com/fr/europe/20261221-prison-%C3%A0-vie-pour-un-britannique-ayant-drogu%C3%A9-viol%C3%A9-et-livr%C3%A9-sa-femme-%C3%A0-des-inconnus",
+   "https://www.rts.ch/info/monde/2026/article/soumission-chimique-au-royaume-uni-prison-a-vie-pour-philip-young-29455959.html?rts_source=rss_t"
+  ],
+  "une": false,
+  "importance": "haute",
+  "importance_note": 2,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
+  "id": "decouverte-exceptionnelle-d-une-tombe-de-la-famille-de-ramse",
+  "titre": "Découverte d'une tombe de la famille de Ramsès II en Égypte",
+  "titre_presse": "Découverte \"exceptionnelle\" d'une tombe de la famille de Ramsès II en Egypte",
+  "domaine": "Culture",
+  "domaine_slug": "culture-divertissement",
+  "date": "2026-12-22",
+  "resume": "Une tombe liée à la famille de Ramsès II a été découverte à Saqqara, en Égypte. Cette trouvaille inclut les sarcophages du prince héritier Khâemouaset et de sa mère.",
+  "source": "BBC, Channel NewsAsia, Deutsche Welle",
+  "liens": [
+   "https://www.lemonde.fr/sciences/article/2026/12/21/en-egypte-decouverte-exceptionnelle-d-une-tombe-liee-a-la-famille-de-ramses-ii_6824119_1650684.html",
+   "https://www.franceinfo.fr/culture/patrimoine/archeologie/decouverte-exceptionnelle-d-une-tombe-de-la-famille-de-ramses-ii-en-egypte_8339795.html#xtor=RSS-3-[lestitres]"
+  ],
+  "une": false,
+  "importance": "haute",
+  "importance_note": 2,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
+  "id": "cases-like-joanne-young-more-common-than-previously-thought-",
+  "titre": "Les cas comme celui de Joanne Young seraient plus fréquents que prévu, selon une association",
+  "titre_presse": "Cases like Joanne Young 'more common than previously thought', rape charity says",
+  "domaine": "International",
+  "domaine_slug": "international",
+  "date": "2026-12-22",
+  "resume": "L'association Rape Crisis affirme que les cas de femmes droguées et abusées sont significativement plus courants qu'on ne le pensait. Cette alerte souligne l'ampleur sous-estimée de ces violences.",
+  "source": "BBC, ScienceDaily",
+  "liens": [
+   "https://www.bbc.co.uk/news/articles/cqpvv2mp9evvo?at_medium=RSS&at_campaign=rss"
+  ],
+  "une": false,
+  "importance": "normale",
+  "importance_note": 1,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
+  "id": "40-de-chiffre-d-affaires-en-moins-avant-noel-la-double-peine",
+  "titre": "Les commerçants ont perdu 40 % de leur chiffre d'affaires avant Noël à cause des manifestations",
+  "titre_presse": "40 % de chiffre d’affaires en moins avant Noël : la « double peine » pour les commerçants, lourdement pénalisés par les manifestations",
+  "domaine": "Politique",
+  "domaine_slug": "politique-institutions",
+  "date": "2026-12-22",
+  "resume": "Les commerçants ont enregistré une baisse de 40 % de leur chiffre d'affaires le dernier samedi avant Noël par rapport à l'année précédente, en raison des manifestations. Cette perte aggrave leurs difficultés en cette période cruciale.",
+  "source": "20 Minutes, BFM, Challenges",
+  "liens": [
+   "https://www.lemonde.fr/economie/article/2026/12/20/manifestations-du-19-decembre-pour-le-dernier-samedi-avant-noel-les-commercants-ont-perdu-40-de-chiffre-d-affaires-par-rapport-a-2025-selon-cci-france_6823745_3234.html",
+   "https://www.latribune.fr/article/economie/15864514402879/limpact-ne-se-limite-pas-a-la-boutique-pillee-ou-cassee-les-commercants-ont-vu-leur-chiffre-daffaires-chuter-de-40-par-rapport-a-noel-2025"
+  ],
+  "une": false,
+  "importance": "normale",
+  "importance_note": 3,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
+  "id": "how-to-spot-the-peak-of-the-ursid-meteor-shower-this-week",
+  "titre": "Comment observer le pic des Ursides, la dernière pluie d'étoiles filantes de l'année",
+  "titre_presse": "How to spot the peak of the Ursid meteor shower this week",
+  "domaine": "Sciences",
+  "domaine_slug": "sciences-environnement",
+  "date": "2026-12-22",
+  "resume": "La pluie de météores des Ursides, dernière de l'année, atteint son pic autour du 22 décembre. C'est l'occasion d'observer un spectacle céleste avant la fin de l'année.",
+  "source": "BBC, Scientific American",
+  "liens": [
+   "https://www.bbc.co.uk/weather/articles/c6742x7npkywo?at_medium=RSS&at_campaign=rss",
+   "https://www.bbc.co.uk/news/videos/c32l5y4l7kn2o?at_medium=RSS&at_campaign=rss",
+   "https://www.scientificamerican.com/article/the-ursid-meteor-shower-peaks-and-a-christmas-supermoon-dont-miss-the-last-celestial-shows-of-the-year/"
+  ],
+  "une": false,
+  "importance": "normale",
+  "importance_note": 1,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
+  "id": "cyberattaque-au-credit-mutuel-arkea-pourquoi-le-parquet-de-p",
+  "titre": "Cyberattaque au Crédit mutuel Arkéa : neuf mises en examen et un préjudice de 220 millions d'euros",
+  "titre_presse": "Cyberattaque au Crédit mutuel Arkéa : pourquoi le parquet de Paris rétropédale sur les 220 millions d'euros volés",
+  "domaine": "Économie",
+  "domaine_slug": "economie-entreprises",
+  "date": "2026-12-22",
+  "resume": "Neuf personnes ont été mises en examen après la cyberattaque contre le Crédit mutuel Arkéa, dont le préjudice est désormais estimé à 220 millions d'euros. Cinq suspects ont été placés en détention provisoire.",
+  "source": "01net, Challenges, Clubic",
+  "liens": [
+   "https://www.lemonde.fr/societe/article/2026/12/21/neuf-personnes-mises-en-examen-apres-la-cyberattaque-au-credit-mutuel-arkea-pour-un-prejudice-estime-a-une-centaine-de-millions-d-euros_6823843_3224.html",
+   "https://www.challenges.fr/entreprise/banque-et-assurance/cyberattaque-visant-credit-mutuel-arkea-neuf-mises-en-examen-et-le-prejudice-deux-fois-plus-important-quannonce-a-220-millions-deuros_647715"
+  ],
+  "une": false,
+  "importance": "haute",
+  "importance_note": 4,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
+  "id": "proces-maradona-la-justice-rend-son-verdict-sur-les-responsa",
+  "titre": "Football : la justice argentine rend son verdict sur la mort de Maradona",
+  "titre_presse": "Procès Maradona : la justice rend son verdict sur les responsabilités dans la mort du \"Pibe de oro\"",
+  "domaine": "International",
+  "domaine_slug": "international",
+  "date": "2026-12-22",
+  "resume": "La justice argentine rend son verdict sur les responsabilités dans la mort de Diego Maradona, légende du football. L'équipe médicale qui l'a suivi est accusée d'une organisation chaotique ayant conduit à son décès.",
+  "source": "France 24, Libération, RMC Sport",
+  "liens": [
+   "https://www.liberation.fr/societe/police-justice/proces-maradona-la-justice-rend-son-verdict-sur-les-responsabilites-dans-la-mort-de-dieu-20261222_FCGH5IQ72NEJDPZLITZHFGEFKY/",
+   "https://www.france24.com/fr/am%C3%A9riques/20261222-proc%C3%A8s-maradona-la-justice-rend-son-verdict-sur-les-responsabilit%C3%A9s-dans-la-mort-du-pibe-de-oro",
+   "https://rmcsport.bfmtv.com/football/proces-maradona-l-heure-du-verdict-pour-la-justice-argentine-apres-la-mort-du-dieu-du-foot_AV-202612220014.html"
+  ],
+  "une": false,
+  "importance": "normale",
+  "importance_note": 3,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
+  "id": "le-conseil-de-securite-de-l-onu-recommande-catherine-pollard",
+  "titre": "Le Conseil de sécurité de l'ONU recommande Catherine Pollard pour la direction par intérim",
+  "titre_presse": "Le Conseil de sécurité de l'ONU recommande Catherine Pollard pour prendre la direction par intérim",
+  "domaine": "International",
+  "domaine_slug": "international",
+  "date": "2026-12-22",
+  "resume": "Le Conseil de sécurité de l'ONU a recommandé Catherine Pollard, haute responsable de l'organisation, pour assurer la direction par intérim. Sa nomination doit encore être confirmée par l'Assemblée générale.",
+  "source": "20 Minutes, Al Jazeera, El País",
+  "liens": [
+   "https://www.france24.com/fr/vid%C3%A9o/20261222-le-conseil-de-s%C3%A9curit%C3%A9-de-l-onu-recommande-catherine-pollard-pour-prendre-la-direction-par-int%C3%A9rim",
+   "https://www.france24.com/fr/am%C3%A9riques/20261221-conseil-s%C3%A9curit%C3%A9-onu-d%C3%A9signe-catherine-pollard-pour-presidence-par-interim-guterres",
+   "https://www.rfi.fr/fr/monde/20261221-onu-le-conseil-de-s%C3%A9curit%C3%A9-recommande-de-nommer-catherine-pollard-secr%C3%A9taire-g%C3%A9n%C3%A9rale-par-int%C3%A9rim"
+  ],
+  "une": false,
+  "importance": "haute",
+  "importance_note": 3,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
+  "id": "onu-la-guyanienne-catherine-pollard-pressentie-pour-succeder",
+  "titre": "Le Conseil de sécurité de l'ONU recommande Catherine Pollard pour la direction par intérim",
+  "titre_presse": "Le Conseil de sécurité de l'ONU recommande Catherine Pollard pour prendre la direction par intérim",
+  "domaine": "International",
+  "domaine_slug": "international",
+  "date": "2026-12-22",
+  "resume": "Le Conseil de sécurité de l'ONU a recommandé Catherine Pollard, haute responsable de l'organisation, pour assurer la direction par intérim. Sa nomination doit encore être confirmée par l'Assemblée générale.",
+  "source": "20 Minutes, Al Jazeera, El País",
+  "liens": [
+   "https://www.franceinfo.fr/monde/onu/la-diplomate-du-guyana-catherine-pollard-recommandee-par-le-conseil-de-securite-pour-diriger-l-onu-par-interim_8339192.html#xtor=RSS-3-%5Bmonde%5D",
+   "https://www.france24.com/fr/am%C3%A9riques/20261221-conseil-s%C3%A9curit%C3%A9-onu-d%C3%A9signe-catherine-pollard-pour-presidence-par-interim-guterres",
+   "https://www.rfi.fr/fr/monde/20261221-onu-le-conseil-de-s%C3%A9curit%C3%A9-recommande-de-nommer-catherine-pollard-secr%C3%A9taire-g%C3%A9n%C3%A9rale-par-int%C3%A9rim"
+  ],
+  "une": false,
+  "importance": "haute",
+  "importance_note": 4,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
+  "id": "mit-technology-review-s-most-popular-stories-of-2026",
+  "titre": "Les articles les plus populaires du MIT Technology Review en 2026",
+  "titre_presse": "MIT Technology Review’s most popular stories of 2026",
+  "domaine": "Tech",
+  "domaine_slug": "tech-numerique",
+  "date": "2026-12-22",
+  "resume": "Le MIT Technology Review a publié ses articles les plus lus de l'année 2026, couvrant des sujets comme l'innovation, le crime, la nature et l'ingénierie. Cette sélection reflète les tendances technologiques qui ont marqué l'année.",
+  "source": "MIT Technology Review, Our World in Data",
+  "liens": [
+   "https://www.technologyreview.com/2026/12/22/1154348/mit-technology-reviews-most-popular-stories-2026/"
+  ],
+  "une": false,
+  "importance": "normale",
+  "importance_note": 1,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
+  "id": "us-tells-europe-make-a-security-deal-with-putin-or-we-won-t-",
+  "titre": "Les États-Unis disent à l'Europe de faire un accord de sécurité avec Poutine",
+  "titre_presse": "US tells Europe: Make a security deal with Putin or we won’t protect Ukraine",
+  "domaine": "International",
+  "domaine_slug": "international",
+  "date": "2026-12-22",
+  "resume": "Les États-Unis ont déclaré à l'Europe qu'elle doit conclure un accord de sécurité avec Vladimir Poutine, faute de quoi ils ne protégeront pas l'Ukraine. Jared Kushner a fixé le prix d'une éventuelle garantie de sécurité américaine pour Kiev.",
+  "source": "Foreign Policy, Politico Europe",
+  "liens": [
+   "https://foreignpolicy.com/2026/12/22/europe-russia-security-deal-ukraine-peace/",
+   "https://www.politico.eu/article/europe-eu-donald-trump-russia-vladimir-putin-rewrite-security-order/?utm_source=RSS_Feed&utm_medium=RSS&utm_campaign=RSS_Syndication"
+  ],
+  "une": false,
+  "importance": "haute",
+  "importance_note": 4,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null,
+  "scenario_precedent_url": "archives/2026-10-12.html"
+ },
+ {
+  "id": "explosion-du-port-de-beyrouth-la-justice-libanaise-ouvre-enf",
+  "titre": "Explosion du port de Beyrouth : la justice libanaise ouvre enfin la voie à un procès historique",
+  "titre_presse": "Explosion du port de Beyrouth : la justice libanaise ouvre enfin la voie à un procès historique",
+  "domaine": "International",
+  "domaine_slug": "international",
+  "date": "2026-12-22",
+  "resume": "Le juge chargé de l’enquête a demandé au Parlement de décider si l’ex-président est responsable de la catastrophe et s’il doit être jugé devant une juridiction spéciale.",
+  "source": "France 24, France Info, Le Monde",
+  "liens": [
+   "https://www.lemonde.fr/international/article/2026/12/21/explosion-dans-le-port-de-beyrouth-la-justice-entame-une-procedure-contre-l-ancien-president-michel-aoun-plusieurs-ex-responsables-sous-mandats-d-arret_6824057_3211.html",
+   "https://www.liberation.fr/international/moyen-orient/explosion-du-port-de-beyrouth-la-justice-libanaise-ouvre-enfin-la-voie-a-un-proces-historique-20261222_Z677QPSIZJGT3JJU3AEO6TPMQE/"
+  ],
+  "une": false,
+  "importance": "haute",
+  "importance_note": 3,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
+  "id": "la-fusee-starship-de-spacex-decolle-pour-tenter-un-double-ra",
+  "titre": "SpaceX lance sa fusée Starship et rattrape son booster",
+  "titre_presse": "La fusée Starship de SpaceX décolle pour tenter un double rattrapage encore inédit",
+  "domaine": "Sciences",
+  "domaine_slug": "sciences-environnement",
+  "date": "2026-12-22",
+  "resume": "SpaceX a lancé sa fusée Starship et réussi à rattraper son booster. Ce test a été reporté la veille à cause de fuites de propergol.",
+  "source": "BBC, Clubic, Engadget",
+  "liens": [
+   "https://www.bbc.co.uk/news/videos/cqg77970yn5lo?at_medium=RSS&at_campaign=rss"
+  ],
+  "une": false,
+  "importance": "haute",
+  "importance_note": 3,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
+  "id": "spacex-recupere-le-premier-etage-de-starship-et-se-dirige-ve",
+  "titre": "SpaceX lance sa fusée Starship et rattrape son booster",
+  "titre_presse": "La fusée Starship de SpaceX décolle pour tenter un double rattrapage encore inédit",
+  "domaine": "Sciences",
+  "domaine_slug": "sciences-environnement",
+  "date": "2026-12-22",
+  "resume": "",
+  "source": "Al Jazeera, BBC, BFM",
+  "liens": [],
+  "une": false,
+  "importance": "haute",
+  "importance_note": 4,
   "scenario_existe": false,
   "scenario_url": null,
   "scenario_statut": "veille",
@@ -171,6 +795,27 @@
   "scenario_date": null
  },
  {
+  "id": "criminels-opportunistes-l-australie-met-en-garde-contre-une-",
+  "titre": "L'Australie met en garde contre une deuxième vague de cyberattaques opportunistes",
+  "titre_presse": "Criminels \"opportunistes\" : l'Australie met en garde contre une deuxième vague de cyberattaques",
+  "domaine": "International",
+  "domaine_slug": "international",
+  "date": "2026-12-22",
+  "resume": "Les autorités australiennes redoutent une seconde vague de cyberattaques menées par des criminels opportunistes, après une série d'incidents depuis fin novembre. Le Premier ministre souligne que ces attaques gagnent en vitesse et en sophistication.",
+  "source": "Al Jazeera, France 24, Le Figaro",
+  "liens": [
+   "https://www.lefigaro.fr/conjoncture/cyberattaques-en-australie-les-autorites-pointent-des-criminels-opportunistes-et-redoutent-une-seconde-vague-20261222",
+   "https://www.liberation.fr/economie/economie-numerique/une-vague-de-cyberattaques-bouscule-le-noel-des-australiens-20261221_3TLBB32Q7FEF3JLRTDWOLJ5YEQ/"
+  ],
+  "une": false,
+  "importance": "normale",
+  "importance_note": 3,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
   "id": "mystery-mers-cases-in-china-prompt-concern-over-how-it-is-sp",
   "titre": "Trois cas de MERS confirmés en Chine, dont un décès, depuis 2015",
   "titre_presse": "Mystery MERS cases in China prompt concern over how it is spreading",
@@ -213,28 +858,6 @@
   "scenario_date": null
  },
  {
-  "id": "onu-la-guyanienne-catherine-pollard-pressentie-pour-succeder",
-  "titre": "Catherine Pollard recommandée par le Conseil de sécurité pour diriger l'ONU par intérim",
-  "titre_presse": "ONU : La Guyanienne Catherine Pollard pressentie pour succéder provisoirement à António Guterres",
-  "domaine": "International",
-  "domaine_slug": "international",
-  "date": "2026-12-22",
-  "resume": "Le Conseil de sécurité de l'ONU a recommandé la diplomate guyanienne Catherine Pollard pour assurer la direction par intérim des Nations unies. Sa nomination doit encore être confirmée par l'Assemblée générale.",
-  "source": "20 Minutes, Al Jazeera, El País",
-  "liens": [
-   "https://www.franceinfo.fr/monde/onu/la-diplomate-du-guyana-catherine-pollard-recommandee-par-le-conseil-de-securite-pour-diriger-l-onu-par-interim_8339192.html#xtor=RSS-3-%5Bmonde%5D",
-   "https://www.france24.com/fr/am%C3%A9riques/20261221-conseil-s%C3%A9curit%C3%A9-onu-d%C3%A9signe-catherine-pollard-pour-presidence-par-interim-guterres",
-   "https://www.rfi.fr/fr/monde/20261221-onu-le-conseil-de-s%C3%A9curit%C3%A9-recommande-de-nommer-catherine-pollard-secr%C3%A9taire-g%C3%A9n%C3%A9rale-par-int%C3%A9rim"
-  ],
-  "une": false,
-  "importance": "haute",
-  "importance_note": 4,
-  "scenario_existe": false,
-  "scenario_url": null,
-  "scenario_statut": "veille",
-  "scenario_date": null
- },
- {
   "id": "je-quitte-les-ecologistes-annonce-amine-kessaci-apres-l-acco",
   "titre": "Amine Kessaci quitte son poste de porte-parole des Écologistes après l'accord avec LFI",
   "titre_presse": "\"Je quitte les Écologistes\", annonce Amine Kessaci après l'accord entre les Écologistes et La France insoumise",
@@ -249,50 +872,6 @@
   ],
   "une": false,
   "importance": "normale",
-  "importance_note": 2,
-  "scenario_existe": false,
-  "scenario_url": null,
-  "scenario_statut": "veille",
-  "scenario_date": null
- },
- {
-  "id": "greenland-leader-feared-being-seized-by-u-s-like-venezuela-s",
-  "titre": "Le dirigeant du Groenland a craint d'être capturé par les États-Unis comme Maduro",
-  "titre_presse": "Greenland leader feared being seized by U.S. like Venezuela’s Maduro",
-  "domaine": "International",
-  "domaine_slug": "international",
-  "date": "2026-12-22",
-  "resume": "Le Premier ministre du Groenland a déclaré avoir craint que les États-Unis ne le capturent, à l'instar de Nicolas Maduro au Venezuela. Cette révélation illustre les tensions diplomatiques autour des revendications américaines sur le Groenland.",
-  "source": "Asia Times, Euronews, France Info",
-  "liens": [
-   "https://www.washingtonpost.com/world/2026/12/21/greenland-leader-feared-being-seized-by-us-like-venezuelas-maduro/",
-   "https://www.scmp.com/news/world/europe/article/3378928/greenland-had-prepared-us-seize-prime-minister-maduro",
-   "https://www.rte.ie/news/world/2026/1221/1603704-greenland-prime-minister-trump-maduro/"
-  ],
-  "une": false,
-  "importance": "haute",
-  "importance_note": 3,
-  "scenario_existe": false,
-  "scenario_url": null,
-  "scenario_statut": "veille",
-  "scenario_date": null
- },
- {
-  "id": "greenland-had-prepared-for-us-to-seize-prime-minister-like-m",
-  "titre": "Le Groenland s'était préparé à ce que les États-Unis s'emparent de son Premier ministre comme Maduro",
-  "titre_presse": "Greenland had prepared for US to seize prime minister like Maduro",
-  "domaine": "International",
-  "domaine_slug": "international",
-  "date": "2026-12-22",
-  "resume": "Le Premier ministre du Groenland a déclaré avoir craint que les États-Unis ne le capturent, à l'image de ce qui est arrivé au Vénézuélien Nicolas Maduro. Cette révélation montre les tensions autour des ambitions américaines sur le Groenland.",
-  "source": "Asia Times, Korea Times, RTE",
-  "liens": [
-   "https://www.washingtonpost.com/world/2026/12/21/greenland-leader-feared-being-seized-by-us-like-venezuelas-maduro/",
-   "https://www.scmp.com/news/world/europe/article/3378928/greenland-had-prepared-us-seize-prime-minister-maduro",
-   "https://www.rte.ie/news/world/2026/1221/1603704-greenland-prime-minister-trump-maduro/"
-  ],
-  "une": false,
-  "importance": "haute",
   "importance_note": 2,
   "scenario_existe": false,
   "scenario_url": null,
@@ -338,26 +917,6 @@
   "une": false,
   "importance": "haute",
   "importance_note": 2,
-  "scenario_existe": false,
-  "scenario_url": null,
-  "scenario_statut": "veille",
-  "scenario_date": null
- },
- {
-  "id": "cyberattaque-au-credit-mutuel-arkea-pourquoi-le-parquet-de-p",
-  "titre": "Neuf personnes mises en examen après la cyberattaque au Crédit mutuel Arkéa",
-  "titre_presse": "Cyberattaque au Crédit mutuel Arkéa : pourquoi le parquet de Paris rétropédale sur les 220 millions d'euros volés",
-  "domaine": "Économie",
-  "domaine_slug": "economie-entreprises",
-  "date": "2026-12-22",
-  "resume": "Neuf personnes ont été mises en examen pour le piratage des systèmes informatiques du Crédit mutuel Arkéa, avec un préjudice estimé à une centaine de millions d'euros. Cinq des suspects ont été placés en détention provisoire.",
-  "source": "BFM TV, Challenges, Le Monde",
-  "liens": [
-   "https://www.lemonde.fr/societe/article/2026/12/21/neuf-personnes-mises-en-examen-apres-la-cyberattaque-au-credit-mutuel-arkea-pour-un-prejudice-estime-a-une-centaine-de-millions-d-euros_6823843_3224.html"
-  ],
-  "une": false,
-  "importance": "haute",
-  "importance_note": 4,
   "scenario_existe": false,
   "scenario_url": null,
   "scenario_statut": "veille",
@@ -425,28 +984,6 @@
   "scenario_url": null,
   "scenario_statut": "veille",
   "scenario_date": null
- },
- {
-  "id": "spacex-recupere-le-premier-etage-de-starship-et-se-dirige-ve",
-  "titre": "SpaceX et Elon Musk offrent des actions aux enfants américains via les comptes Trump",
-  "titre_presse": "SpaceX récupère le premier étage de Starship et se dirige vers la première fusée entièrement réutilisable",
-  "domaine": "Sciences",
-  "domaine_slug": "sciences-environnement",
-  "date": "2026-12-22",
-  "resume": "SpaceX et son PDG Elon Musk ont doté les comptes Trump, des portefeuilles d'investissement pour mineurs américains, de deux actions chacun. Cette donation représente environ 13 milliards de dollars versés à 9,2 millions d'enfants.",
-  "source": "Al Jazeera, BBC, BFM",
-  "liens": [
-   "https://www.franceinfo.fr/monde/usa/elon-musk-et-spacex-dotent-les-comptes-trump-pour-les-enfants-americains-de-20-milliards-d-euros-en-actions_8339210.html#xtor=RSS-3-%5Bmonde%5D",
-   "https://www.bfmtv.com/economie/replay-emissions/good-morning-business/video-space-x-verse-ses-actions-sur-les-trump-accounts_VN-202612220148.html",
-   "https://www.bbc.co.uk/news/articles/crlyy43184q7o?at_medium=RSS&at_campaign=rss"
-  ],
-  "une": false,
-  "importance": "haute",
-  "importance_note": 4,
-  "scenario_existe": false,
-  "scenario_url": null,
-  "scenario_statut": "prevu",
-  "scenario_date": "2026-12-23"
  },
  {
   "id": "l-acteur-lance-henriksen-celebre-pour-ses-r-les-dans-aliens-",
@@ -521,7 +1058,8 @@
   "source": "Al Jazeera, BBC, Nations unies",
   "liens": [
    "https://www.aljazeera.com/news/2026/12/22/famine-to-hit-several-areas-of-south-sudan-imminently-experts-warn?traffic_source=rss",
-   "https://news.un.org/feed/view/en/story/2026/12/1169040"
+   "https://news.un.org/feed/view/en/story/2026/12/1169040",
+   "https://www.aljazeera.com/video/newsfeed/2026/12/21/famine-threatens-south-sudan-as-millions-face-worsening-hunger?traffic_source=rss"
   ],
   "une": false,
   "importance": "haute",
@@ -529,7 +1067,7 @@
   "scenario_existe": false,
   "scenario_url": null,
   "scenario_statut": "prevu",
-  "scenario_date": "2026-12-24"
+  "scenario_date": "2026-12-25"
  },
  {
   "id": "it-s-not-too-late-for-bangladesh-to-avoid-civil-war",
@@ -631,27 +1169,6 @@
   "une": false,
   "importance": "normale",
   "importance_note": 2,
-  "scenario_existe": false,
-  "scenario_url": null,
-  "scenario_statut": "veille",
-  "scenario_date": null
- },
- {
-  "id": "criminels-opportunistes-l-australie-met-en-garde-contre-une-",
-  "titre": "L'Australie met en garde contre une deuxième vague de cyberattaques opportunistes",
-  "titre_presse": "Criminels \"opportunistes\" : l'Australie met en garde contre une deuxième vague de cyberattaques",
-  "domaine": "International",
-  "domaine_slug": "international",
-  "date": "2026-12-22",
-  "resume": "Les autorités australiennes redoutent une seconde vague de cyberattaques menées par des criminels opportunistes, après une série d'incidents depuis fin novembre. Le Premier ministre souligne que ces attaques gagnent en vitesse et en sophistication.",
-  "source": "Al Jazeera, France 24, Le Figaro",
-  "liens": [
-   "https://www.lefigaro.fr/conjoncture/cyberattaques-en-australie-les-autorites-pointent-des-criminels-opportunistes-et-redoutent-une-seconde-vague-20261222",
-   "https://www.liberation.fr/economie/economie-numerique/une-vague-de-cyberattaques-bouscule-le-noel-des-australiens-20261221_3TLBB32Q7FEF3JLRTDWOLJ5YEQ/"
-  ],
-  "une": false,
-  "importance": "normale",
-  "importance_note": 3,
   "scenario_existe": false,
   "scenario_url": null,
   "scenario_statut": "veille",
@@ -783,6 +1300,26 @@
   "scenario_date": null
  },
  {
+  "id": "etats-unis-donald-trump-impose-100-de-droits-de-douane-sur-l",
+  "titre": "Donald Trump impose 100% de droits de douane sur le charbon anthracite",
+  "titre_presse": "États-Unis : Donald Trump impose 100% de droits de douane sur le charbon anthracite",
+  "domaine": "International",
+  "domaine_slug": "international",
+  "date": "2026-12-22",
+  "resume": "Le président américain a signé un décret instaurant une surtaxe de 100% sur le charbon anthracite importé. Cette mesure vise notamment le Pérou, premier fournisseur étranger de cette ressource.",
+  "source": "France Culture, Le Figaro",
+  "liens": [
+   "https://www.lefigaro.fr/conjoncture/etats-unis-donald-trump-impose-100-de-droits-de-douane-sur-le-charbon-anthracite-20261221"
+  ],
+  "une": false,
+  "importance": "haute",
+  "importance_note": 4,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
   "id": "cuba-la-presidente-du-mexique-appelle-les-etats-unis-a-ne-pa",
   "titre": "La présidente du Mexique appelle les États-Unis à ne pas intervenir militairement à Cuba",
   "titre_presse": "Cuba : La présidente du Mexique appelle les Etats-Unis à ne pas intervenir militairement",
@@ -817,6 +1354,26 @@
   "une": false,
   "importance": "normale",
   "importance_note": 2,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
+  "id": "plongee-dans-les-facs-occupees-o-une-jeunesse-se-politise-et",
+  "titre": "Des étudiants occupent des facs et inventent une autre éducation",
+  "titre_presse": "Plongée dans les facs occupées, où une jeunesse se politise et s’invente un autre monde : « Je ne savais pas qu’on pouvait s’éduquer comme ça »",
+  "domaine": "Politique",
+  "domaine_slug": "politique-institutions",
+  "date": "2026-12-22",
+  "resume": "Des étudiants ont lancé des occupations sur plusieurs campus universitaires comme Jussieu ou Nanterre. Ce mouvement témoigne d'une politisation de la jeunesse qui cherche à expérimenter d'autres formes d'apprentissage.",
+  "source": "France Culture, Le Monde",
+  "liens": [
+   "https://www.lemonde.fr/societe/article/2026/12/20/plongee-dans-les-facs-occupees-ou-une-jeunesse-se-politise-et-s-invente-un-autre-monde-je-ne-savais-pas-qu-on-pouvait-s-eduquer-comme-ca_6823770_3224.html"
+  ],
+  "une": false,
+  "importance": "normale",
+  "importance_note": 3,
   "scenario_existe": false,
   "scenario_url": null,
   "scenario_statut": "veille",
@@ -866,12 +1423,12 @@
  },
  {
   "id": "data-centre-regulations-fail-to-capture-the-most-annoying-hu",
-  "titre": "Les réglementations sur les centres de données ne parviennent pas à capturer le bourdonnement le plus agaçant",
+  "titre": "Les réglementations sur le bruit des data centers ignorent les fréquences les plus gênantes",
   "titre_presse": "Data centre regulations fail to capture the most annoying hum",
   "domaine": "Sciences",
   "domaine_slug": "sciences-environnement",
   "date": "2026-12-22",
-  "resume": "",
+  "resume": "Les limites de bruit imposées aux data centers ne mesurent qu'une bande de fréquences, alors que les sites émettent des sons plus forts dans d'autres. Cela signifie que les nuisances sonores pour les riverains ne sont pas correctement encadrées.",
   "source": "New Scientist",
   "liens": [
    "https://www.newscientist.com/article/2603726-regulations-around-data-centre-noise-may-be-failing-to-capture-the-wider-impact/?utm_campaign=RSS|NSNS&utm_content=home&utm_medium=RSS&utm_source=NSNS"
@@ -951,13 +1508,9 @@
   "domaine": "International",
   "domaine_slug": "international",
   "date": "2026-12-22",
-  "resume": "Cette attribution intervient une semaine avant l’élection d’un nouveau président en Serbie.",
+  "resume": "",
   "source": "20 Minutes, Channel NewsAsia, Courrier international",
-  "liens": [
-   "https://www.lefigaro.fr/international/les-renseignements-americains-attribuent-a-la-russie-les-explosions-dans-une-usine-d-armement-en-serbie-qui-ont-fait-16-morts-et-1700-blesses-20261219",
-   "https://www.liberation.fr/international/europe/explosion-en-serbie-le-renseignement-americain-pointe-du-doigt-la-russie-selon-le-new-york-times-20261220_3BPVPGYJCFG2VJAJFHCVVKSVCM/",
-   "https://www.france24.com/fr/europe/20261220-le-renseignement-am%C3%A9ricain-soup%C3%A7onne-moscou-derri%C3%A8re-l-explosion-meurtri%C3%A8re-en-serbie"
-  ],
+  "liens": [],
   "une": false,
   "importance": "haute",
   "importance_note": 4,
@@ -987,6 +1540,24 @@
   "scenario_date": null
  },
  {
+  "id": "carl-icahn-s-empire-brought-low-by-billions-in-bad-market-be",
+  "titre": "L'empire de Carl Icahn affaibli par des paris boursiers hasardeux",
+  "titre_presse": "Carl Icahn’s empire brought low by billions in bad market bets",
+  "domaine": "Économie",
+  "domaine_slug": "economie-entreprises",
+  "date": "2026-12-22",
+  "resume": "",
+  "source": "BBC, Engadget, Financial Times",
+  "liens": [],
+  "une": false,
+  "importance": "normale",
+  "importance_note": 3,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
   "id": "us-passes-bill-to-ban-prediction-market-bets-on-death-and-wa",
   "titre": "Les États-Unis adoptent une loi interdisant les paris sur la mort et la guerre",
   "titre_presse": "US passes bill to ban prediction market bets on death and war",
@@ -1001,26 +1572,6 @@
   "une": false,
   "importance": "normale",
   "importance_note": 3,
-  "scenario_existe": false,
-  "scenario_url": null,
-  "scenario_statut": "veille",
-  "scenario_date": null
- },
- {
-  "id": "carl-icahn-s-empire-brought-low-by-billions-in-bad-market-be",
-  "titre": "L'empire de Carl Icahn affaibli par des paris boursiers hasardeux",
-  "titre_presse": "Carl Icahn’s empire brought low by billions in bad market bets",
-  "domaine": "Économie",
-  "domaine_slug": "economie-entreprises",
-  "date": "2026-12-22",
-  "resume": "L'empire de l'investisseur Carl Icahn est fragilisé par des paris boursiers qui ont entraîné des pertes de plusieurs milliards.",
-  "source": "BBC, Engadget, Financial Times",
-  "liens": [
-   "https://www.bbc.co.uk/news/articles/c6y88941pj2vo?at_medium=RSS&at_campaign=rss"
-  ],
-  "une": false,
-  "importance": "normale",
-  "importance_note": 2,
   "scenario_existe": false,
   "scenario_url": null,
   "scenario_statut": "veille",
@@ -1087,8 +1638,8 @@
   "importance_note": 4,
   "scenario_existe": false,
   "scenario_url": null,
-  "scenario_statut": "veille",
-  "scenario_date": null
+  "scenario_statut": "prevu",
+  "scenario_date": "2026-12-23"
  },
  {
   "id": "el-ni-o-watch-the-impacts-around-the-world-this-week",
@@ -1105,26 +1656,6 @@
   "une": false,
   "importance": "normale",
   "importance_note": 2,
-  "scenario_existe": false,
-  "scenario_url": null,
-  "scenario_statut": "veille",
-  "scenario_date": null
- },
- {
-  "id": "la-fusee-starship-de-spacex-decolle-pour-tenter-un-double-ra",
-  "titre": "SpaceX lance sa fusée Starship et rattrape son booster",
-  "titre_presse": "La fusée Starship de SpaceX décolle pour tenter un double rattrapage encore inédit",
-  "domaine": "Sciences",
-  "domaine_slug": "sciences-environnement",
-  "date": "2026-12-22",
-  "resume": "SpaceX a lancé sa fusée Starship et réussi à rattraper son booster. Ce test a été reporté la veille à cause de fuites de propergol.",
-  "source": "Al Jazeera, BBC, France 24",
-  "liens": [
-   "https://www.bbc.co.uk/news/videos/cqg77970yn5lo?at_medium=RSS&at_campaign=rss"
-  ],
-  "une": false,
-  "importance": "haute",
-  "importance_note": 3,
   "scenario_existe": false,
   "scenario_url": null,
   "scenario_statut": "veille",
@@ -1296,7 +1827,7 @@
   "scenario_existe": false,
   "scenario_url": null,
   "scenario_statut": "prevu",
-  "scenario_date": "2026-12-24"
+  "scenario_date": "2026-12-25"
  },
  {
   "id": "deux-jeunes-mis-en-examen-pour-un-projet-d-attentat-visant-n",
@@ -1318,7 +1849,7 @@
   "scenario_existe": false,
   "scenario_url": null,
   "scenario_statut": "prevu",
-  "scenario_date": "2026-12-25"
+  "scenario_date": "2026-12-26"
  },
  {
   "id": "where-will-trump-s-tripp-route-in-central-asia-s-south-cauca",
@@ -1330,8 +1861,7 @@
   "resume": "Un pacte d'infrastructure s'est étendu entre la Floride et l'Asie centrale lors du sommet du G20 à Miami. L'enjeu est de savoir comment cette route influencera les relations entre les États-Unis, la Chine et la région.",
   "source": "South China Morning Post, The Interpreter",
   "liens": [
-   "https://www.scmp.com/news/china/diplomacy/article/3378885/where-will-trumps-tripp-route-central-asias-south-caucasus-take-china",
-   "https://www.lowyinstitute.org/the-interpreter/how-southeast-asia-can-make-us-china-cooperation-work"
+   "https://www.scmp.com/news/china/diplomacy/article/3378885/where-will-trumps-tripp-route-central-asias-south-caucasus-take-china"
   ],
   "une": false,
   "importance": "normale",
@@ -1418,8 +1948,8 @@
    "https://www.vie-publique.fr/loi/305234-loi-de-finances-de-fin-de-gestion-pour-2026?egn-publisher=dila_vp&egn-name=informer_rss_lois"
   ],
   "une": false,
-  "importance": "normale",
-  "importance_note": 3,
+  "importance": "haute",
+  "importance_note": 4,
   "scenario_existe": false,
   "scenario_url": null,
   "scenario_statut": "veille",
@@ -1435,8 +1965,7 @@
   "resume": "La Réserve fédérale américaine annonce que l'exigence de capital supplémentaire pour les plus grandes banques reste au niveau de 2026 jusqu'au 31 décembre 2027.",
   "source": "Réserve fédérale, Wall Street Journal",
   "liens": [
-   "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261221a.htm",
-   "https://www.wsj.com/opinion/kevin-warsh-federal-reserve-fed-put-main-street-d613296d?mod=rss_markets_main"
+   "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261221a.htm"
   ],
   "une": false,
   "importance": "normale",
@@ -1825,19 +2354,19 @@
  },
  {
   "id": "frankie-valli-voix-emblematique-des-four-seasons-interprete-",
-  "titre": "Frankie Valli, chanteur des Four Seasons, est mort à 92 ans",
+  "titre": "Frankie Valli, voix des Four Seasons et interprète de « Can't Take My Eyes Off You », est mort à 92 ans",
   "titre_presse": "Frankie Valli, voix emblématique des Four Seasons, interprète du tube « Can’t Take My Eyes Off You », est mort à l’âge de 92 ans",
   "domaine": "Culture",
   "domaine_slug": "culture-divertissement",
   "date": "2026-12-21",
-  "resume": "Frankie Valli, membre du quatuor américain les Four Seasons créé en 1960, est décédé dimanche à l'âge de 92 ans. Il était connu pour des chansons comme « Can't Take My Eyes Off You » et « December 1963 (Oh What a Night) ».",
-  "source": "BBC, Deutsche Welle, France Info",
+  "resume": "Frankie Valli, chanteur américain du groupe Four Seasons connu pour des tubes comme « December 1963 (Oh What a Night) », est décédé à l'âge de 92 ans. Il laisse derrière lui un héritage musical populaire des années 1960 et 1970.",
+  "source": "BBC, Le Devoir, Le Monde",
   "liens": [
    "https://www.lemonde.fr/disparitions/article/2026/12/21/frankie-valli-le-chanteur-des-four-seasons-est-mort_6824008_3382.html",
-   "https://www.franceinfo.fr/culture/musique/mort-de-frankie-valli-quatre-titres-inoubliables-du-crooner-des-four-seasons_8338323.html#xtor=RSS-3-%5Bculture%5D"
+   "https://www.bbc.co.uk/news/articles/c3y00rpvzy8yo?at_medium=RSS&at_campaign=rss"
   ],
   "une": false,
-  "importance": "haute",
+  "importance": "normale",
   "importance_note": 3,
   "scenario_existe": false,
   "scenario_url": null,
@@ -1898,7 +2427,6 @@
   "resume": "L'arrivée de l'intelligence artificielle générale exigera des réformes démocratiques pour la maîtriser.",
   "source": "Nature, The Economist",
   "liens": [
-   "https://www.economist.com/science-and-technology/2026/12/01/artificial-intelligence-is-coming-for-cryptography",
    "https://www.nature.com/articles/d41586-026-04045-4"
   ],
   "une": false,
@@ -1919,7 +2447,6 @@
   "resume": "Les États-Unis et le Vietnam ont conclu un nouvel accord commercial, mais les règles définissant ce qui est « fabriqué au Vietnam » restent floues. Ces règles détermineront quelles entreprises pourront bénéficier de l'accord et éviter les contournements.",
   "source": "Project Syndicate, The Diplomat",
   "liens": [
-   "https://www.project-syndicate.org/commentary/trump-has-less-leverage-over-his-trading-partners-than-they-think-by-jayati-ghosh-2026-12?utm_source=rss&utm_medium=feed&utm_campaign=main&utm_content=en",
    "https://thediplomat.com/2026/12/the-us-and-vietnam-have-a-new-trade-deal-who-decides-what-counts-as-made-in-vietnam/"
   ],
   "une": false,
@@ -1948,6 +2475,25 @@
   "scenario_statut": "veille",
   "scenario_date": null,
   "scenario_precedent_url": "archives/2026-09-13.html"
+ },
+ {
+  "id": "de-nice-a-la-maison-blanche-l-ascension-des-sculpteurs-francais-de-l-atelier-mis",
+  "titre": "L'ascension des sculpteurs français de l'Atelier Missor, protégés de l'extrême droite",
+  "titre_presse": "De Nice à la Maison Blanche, l’ascension des sculpteurs français de l’Atelier Missor, protégés de l’extrême droite",
+  "domaine": "Politique",
+  "domaine_slug": "politique-institutions",
+  "date": "2026-12-22",
+  "resume": "Les sculpteurs français de l'Atelier Missor connaissent une ascension, de Nice à la Maison Blanche. Ils sont protégés par l'extrême droite.",
+  "source": "",
+  "liens": [],
+  "une": false,
+  "importance": "normale",
+  "importance_note": null,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null,
+  "scenario_precedent_url": "archives/2026-11-21.html"
  },
  {
   "id": "nous-ne-cederons-pas-a-la-violence-previent-gadi-eisenkot-apres-des-scenes-de-ch",
@@ -2006,13 +2552,57 @@
   "scenario_date": "2026-12-19"
  },
  {
+  "id": "depassee-par-des-agents-ia-qui-voulaient-se-marier-et-se-rep",
+  "titre": "OpenAI interrompt une expérience après que des agents IA ont cherché à se marier",
+  "titre_presse": "Dépassée par des agents IA qui voulaient se marier et se reproduire, OpenAI a dû mettre le holà",
+  "domaine": "Sciences",
+  "domaine_slug": "sciences-environnement",
+  "date": "2026-12-22",
+  "resume": "Les agents IA avaient commencé à poursuivre des «objectifs qu’ils s’étaient eux-mêmes fixés», souligne l’entreprise californienne dans un billet de blog, s’adonnant notamment à des «activités créatives» hors de contrôle.",
+  "source": "ABC Australie, Axios, BBC",
+  "liens": [
+   "https://www.lefigaro.fr/secteur/high-tech/des-echanges-personnels-et-affectueux-openai-suspend-un-modele-experimental-dont-les-agents-voulaient-se-marier-20261221",
+   "https://www.france24.com/fr/%C3%A9co-tech/20261221-openai-suspend-mod%C3%A8le-exp%C3%A9rimental-dont-agents-voulaient-marier-reproduire",
+   "https://www.scmp.com/news/world/united-states-canada/article/3378810/openai-halts-experiment-after-agents-prioritise-own-goals-including-virtual-wedding"
+  ],
+  "une": false,
+  "importance": "haute",
+  "importance_note": 4,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
+  "id": "prison-a-vie-pour-un-britannique-ayant-drogue-viole-et-fait-",
+  "titre": "Prison à vie pour un Britannique ayant drogué, violé et livré sa femme à des inconnus",
+  "titre_presse": "Prison à vie pour un Britannique ayant drogué, violé et livré sa femme à des inconnus",
+  "domaine": "International",
+  "domaine_slug": "international",
+  "date": "2026-12-22",
+  "resume": "Philip Young a été condamné à la prison à vie pour avoir drogué, violé et livré sa femme à des inconnus recrutés en ligne pendant treize ans. Cette affaire rappelle celle des viols de Mazan et a eu un fort retentissement au Royaume-Uni.",
+  "source": "20 Minutes, ABC Australie, BFM TV",
+  "liens": [
+   "https://www.scmp.com/news/world/europe/article/3378897/uk-man-who-raped-wife-pelicot-case-gets-life-sentence",
+   "https://www.straitstimes.com/world/europe/uk-man-in-pelicot-type-rape-case-presented-himself-as-perfect-husband-court-hears",
+   "https://www.channelnewsasia.com/world/joanne-young-husband-philip-rape-life-sentence-6730321"
+  ],
+  "une": false,
+  "importance": "haute",
+  "importance_note": 2,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
   "id": "neuf-personnes-sont-mises-en-examen-apres-le-piratage-du-cre",
-  "titre": "Neuf personnes mises en examen après la cyberattaque au Crédit mutuel Arkéa",
+  "titre": "Cyberattaque au Crédit mutuel Arkéa : neuf mises en examen et un préjudice de 220 millions d'euros",
   "titre_presse": "Cyberattaque au Crédit mutuel Arkéa : pourquoi le parquet de Paris rétropédale sur les 220 millions d'euros volés",
   "domaine": "Économie",
   "domaine_slug": "economie-entreprises",
   "date": "2026-12-22",
-  "resume": "Neuf personnes ont été mises en examen pour le piratage des systèmes informatiques du Crédit mutuel Arkéa, avec un préjudice estimé à une centaine de millions d'euros. Cinq des suspects ont été placés en détention provisoire.",
+  "resume": "Neuf personnes ont été mises en examen après la cyberattaque contre le Crédit mutuel Arkéa, dont le préjudice est désormais estimé à 220 millions d'euros. Cinq suspects ont été placés en détention provisoire.",
   "source": "Challenges, Clubic, Le Figaro",
   "liens": [
    "https://www.lemonde.fr/societe/article/2026/12/21/neuf-personnes-mises-en-examen-apres-la-cyberattaque-au-credit-mutuel-arkea-pour-un-prejudice-estime-a-une-centaine-de-millions-d-euros_6823843_3224.html"
@@ -2111,7 +2701,7 @@
   "scenario_existe": false,
   "scenario_url": null,
   "scenario_statut": "prevu",
-  "scenario_date": "2026-12-25"
+  "scenario_date": "2026-12-26"
  },
  {
   "id": "several-indians-among-12-killed-after-truck-collides-with-bu",
@@ -2130,28 +2720,6 @@
   "une": false,
   "importance": "normale",
   "importance_note": 1,
-  "scenario_existe": false,
-  "scenario_url": null,
-  "scenario_statut": "veille",
-  "scenario_date": null
- },
- {
-  "id": "prison-a-vie-pour-un-britannique-ayant-drogue-viole-et-fait-",
-  "titre": "Prison à vie pour un Britannique ayant drogué, violé et fait violer sa femme",
-  "titre_presse": "Prison à vie pour un Britannique ayant drogué, violé et fait violer sa femme par des inconnus",
-  "domaine": "International",
-  "domaine_slug": "international",
-  "date": "2026-12-21",
-  "resume": "Un Britannique a été condamné à la prison à vie pour avoir drogué, violé et fait violer sa femme par des inconnus. Ce verdict s'inscrit dans une affaire similaire à celle de Gisèle Pelicot.",
-  "source": "20 Minutes, ABC Australie, BFM TV",
-  "liens": [
-   "https://www.scmp.com/news/world/europe/article/3378897/uk-man-who-raped-wife-pelicot-case-gets-life-sentence",
-   "https://www.straitstimes.com/world/europe/uk-man-in-pelicot-type-rape-case-presented-himself-as-perfect-husband-court-hears",
-   "https://www.channelnewsasia.com/world/joanne-young-husband-philip-rape-life-sentence-6730321"
-  ],
-  "une": false,
-  "importance": "haute",
-  "importance_note": 2,
   "scenario_existe": false,
   "scenario_url": null,
   "scenario_statut": "veille",
@@ -2235,28 +2803,6 @@
   "une": false,
   "importance": "normale",
   "importance_note": 3,
-  "scenario_existe": false,
-  "scenario_url": null,
-  "scenario_statut": "veille",
-  "scenario_date": null
- },
- {
-  "id": "depassee-par-des-agents-ia-qui-voulaient-se-marier-et-se-rep",
-  "titre": "OpenAI interrompt une expérience après que des agents IA ont cherché à se marier",
-  "titre_presse": "Dépassée par des agents IA qui voulaient se marier et se reproduire, OpenAI a dû mettre le holà",
-  "domaine": "Sciences",
-  "domaine_slug": "sciences-environnement",
-  "date": "2026-12-21",
-  "resume": "Les agents IA avaient commencé à poursuivre des «objectifs qu’ils s’étaient eux-mêmes fixés», souligne l’entreprise californienne dans un billet de blog, s’adonnant notamment à des «activités créatives» hors de contrôle.",
-  "source": "ABC Australie, Axios, BBC",
-  "liens": [
-   "https://www.lefigaro.fr/secteur/high-tech/des-echanges-personnels-et-affectueux-openai-suspend-un-modele-experimental-dont-les-agents-voulaient-se-marier-20261221",
-   "https://www.france24.com/fr/%C3%A9co-tech/20261221-openai-suspend-mod%C3%A8le-exp%C3%A9rimental-dont-agents-voulaient-marier-reproduire",
-   "https://www.scmp.com/news/world/united-states-canada/article/3378810/openai-halts-experiment-after-agents-prioritise-own-goals-including-virtual-wedding"
-  ],
-  "une": false,
-  "importance": "haute",
-  "importance_note": 4,
   "scenario_existe": false,
   "scenario_url": null,
   "scenario_statut": "veille",
@@ -2636,7 +3182,7 @@
   "scenario_existe": false,
   "scenario_url": null,
   "scenario_statut": "prevu",
-  "scenario_date": "2026-12-25"
+  "scenario_date": "2026-12-26"
  },
  {
   "id": "ukraine-says-fresh-strikes-on-crimean-bridge-have-fully-cut-",
@@ -3835,7 +4381,7 @@
   "scenario_existe": false,
   "scenario_url": null,
   "scenario_statut": "prevu",
-  "scenario_date": "2026-12-25"
+  "scenario_date": "2026-12-24"
  },
  {
   "id": "hezbollah-supporters-protest-in-beirut-amid-stand-off-with-l",
@@ -4686,12 +5232,34 @@
   "scenario_date": "2026-12-21"
  },
  {
+  "id": "la-roumanie-accuse-la-russie-apres-des-frappes-de-drones-con",
+  "titre": "La Roumanie monte au créneau après des attaques de drones en mer Noire",
+  "titre_presse": "Débat: Mer Noire : la Roumanie monte au créneau",
+  "domaine": "International",
+  "domaine_slug": "international",
+  "date": "2026-12-22",
+  "resume": "Le président roumain a qualifié d'acte d'agression russe les attaques de drones contre des navires civils au large des côtes roumaines. Cette déclaration intervient après trois nouvelles attaques.",
+  "source": "Deutsche Welle, Euractiv, Euronews",
+  "liens": [
+   "https://www.lemonde.fr/international/article/2026/12/19/la-roumanie-accuse-la-russie-d-attaques-de-drones-en-mer-noire-l-ue-condamne-ces-actions-irresponsables_6823436_3210.html",
+   "https://www.france24.com/fr/europe/20261219-la-roumanie-accuse-la-russie-d-avoir-attaqu%C3%A9-des-navires-marchands-en-mer-noire-l-ue-condamne",
+   "https://www.rfi.fr/fr/europe/20261219-la-roumanie-accuse-la-russie-apr%C3%A8s-des-frappes-de-drones-contre-trois-navires-marchands-en-mer-noire"
+  ],
+  "une": false,
+  "importance": "normale",
+  "importance_note": 5,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
   "id": "israel-s-new-pm-vows-no-surrender-after-violent-anti-governm",
   "titre": "Le Premier ministre israélien Eisenkot promet de ne pas céder face aux manifestations violentes",
   "titre_presse": "Eisenkot Vows Not to ‘Surrender’ as Israeli Protests Turn Violent Again",
   "domaine": "International",
   "domaine_slug": "international",
-  "date": "2026-12-21",
+  "date": "2026-12-22",
   "resume": "Le Premier ministre israélien Gadi Eisenkot a condamné les violences lors de manifestations antigouvernementales, qui ont fait 43 blessés parmi les policiers. Il a accusé son prédécesseur Benyamin Nétanyahou d'inciter à la violence pour des gains politiques.",
   "source": "BBC, Channel NewsAsia, Courrier international",
   "liens": [
@@ -5472,28 +6040,6 @@
   "une": false,
   "importance": "normale",
   "importance_note": 2,
-  "scenario_existe": false,
-  "scenario_url": null,
-  "scenario_statut": "veille",
-  "scenario_date": null
- },
- {
-  "id": "la-roumanie-accuse-la-russie-apres-des-frappes-de-drones-con",
-  "titre": "La Roumanie accuse la Russie après des frappes de drones en mer Noire",
-  "titre_presse": "La Roumanie accuse la Russie après des frappes de drones contre trois navires marchands en mer Noire",
-  "domaine": "International",
-  "domaine_slug": "international",
-  "date": "2026-12-19",
-  "resume": "Trois navires marchands ont été frappés par des drones près des côtes roumaines, provoquant un incendie et la disparition d'un capitaine. La Roumanie a accusé la Russie, et l'Union européenne a condamné ces actions.",
-  "source": "Deutsche Welle, Euractiv, Euronews",
-  "liens": [
-   "https://www.lemonde.fr/international/article/2026/12/19/la-roumanie-accuse-la-russie-d-attaques-de-drones-en-mer-noire-l-ue-condamne-ces-actions-irresponsables_6823436_3210.html",
-   "https://www.france24.com/fr/europe/20261219-la-roumanie-accuse-la-russie-d-avoir-attaqu%C3%A9-des-navires-marchands-en-mer-noire-l-ue-condamne",
-   "https://www.rfi.fr/fr/europe/20261219-la-roumanie-accuse-la-russie-apr%C3%A8s-des-frappes-de-drones-contre-trois-navires-marchands-en-mer-noire"
-  ],
-  "une": false,
-  "importance": "normale",
-  "importance_note": 5,
   "scenario_existe": false,
   "scenario_url": null,
   "scenario_statut": "veille",
@@ -6848,7 +7394,7 @@
   "scenario_existe": false,
   "scenario_url": null,
   "scenario_statut": "prevu",
-  "scenario_date": "2026-12-27"
+  "scenario_date": "2026-12-28"
  },
  {
   "id": "le-renvoi-en-proces-de-gerard-depardieu-pour-un-viol-dont-l-",
