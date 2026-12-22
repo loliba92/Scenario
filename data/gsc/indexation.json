@@ -1,5 +1,5 @@
 {
-  "mis_a_jour": "2026-12-21",
+  "mis_a_jour": "2026-12-22",
   "pages": [
     {
       "url": "https://lesscenarios.fr/",
@@ -67,7 +67,7 @@
       "etat": "Envoyée et indexée",
       "derniere_exploration": "2026-09-28T06:53:05Z",
       "canonique_google": "https://lesscenarios.fr/glossaire.html",
-      "canonique_declaree": "https://lesscenarios.fr/glossaire.html",
+      "canonique_declaree": null,
       "robots": "ALLOWED",
       "indexation": "INDEXING_ALLOWED"
     },
@@ -83,13 +83,7 @@
     },
     {
       "url": "https://lesscenarios.fr/archives/2026-12-20.html",
-      "verdict": "NEUTRAL",
-      "etat": "Google ne reconnaît pas cette URL",
-      "derniere_exploration": null,
-      "canonique_google": null,
-      "canonique_declaree": null,
-      "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
-      "indexation": "INDEXING_STATE_UNSPECIFIED"
+      "erreur": "Erreur API (500) sur https://searchconsole.googleapis.com/v1/urlInspection/index:inspect : Internal error encountered."
     },
     {
       "url": "https://lesscenarios.fr/archives/2026-12-19.html",
@@ -237,7 +231,7 @@
       "etat": "Envoyée et indexée",
       "derniere_exploration": "2026-12-07T06:47:02Z",
       "canonique_google": "https://lesscenarios.fr/archives/2026-12-05.html",
-      "canonique_declaree": "https://lesscenarios.fr/archives/2026-12-05.html",
+      "canonique_declaree": null,
       "robots": "ALLOWED",
       "indexation": "INDEXING_ALLOWED"
     },
