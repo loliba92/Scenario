@@ -148,6 +148,56 @@ def par_theme(donnees: dict) -> str:
             f'<tbody>{corps}</tbody></table></div></section>')
 
 
+ACCUEIL_THEMES = 5          # l'accueil ne montre que les thèmes les plus suivis ; le tableau complet est sur climat.html
+
+
+def bloc_accueil(donnees: dict, histo: dict | None = None) -> str:
+    """Bloc de l'accueil (22 décembre 2026, à la place de « Les thèmes du moment ») : le climat des cinq thèmes qui comptent le plus
+    de sujets sur 7 jours, du plus tendu au plus détendu, chaque ligne menant à la page du thème. "" s'il manque de la matière."""
+    lignes = scores_par_theme(donnees)
+    if len(lignes) < 3:
+        return ""
+    lignes = sorted(sorted(lignes, key=lambda l: -l["nb"])[:ACCUEIL_THEMES], key=lambda l: (l["score"], l["theme"]))
+    d = climat.dernier(histo)
+    ensemble = (f'<p class="thh-intro">Ensemble de l’actualité\u00a0: <strong>{e(climat.sens(d[1]["score"]).capitalize())}</strong>, '
+                f'{d[1]["score"]}/100. Les thèmes les plus suivis, du plus tendu au plus détendu.</p>') if d else \
+               '<p class="thh-intro">Les thèmes les plus suivis, du plus tendu au plus détendu.</p>'
+    lis = "".join(
+        f'<li><a class="clh-l" href="dossiers/{e(themes.slug(l["theme"]))}.html" '
+        f'aria-label="{e(l["theme"])} : score {l["score"]} sur 100, {e(climat.sens(l["score"]))}">'
+        f'<span class="clh-nom">{e(l["theme"]).replace("-", "\u2011")}</span>{_barre(l["score"])}<span class="clh-n">{l["score"]}</span>{_tendance(l["tendance"])}</a></li>'
+        for l in lignes)
+    return (f'{themes.START_ACCUEIL}\n<section class="th-home" id="themes-accueil" aria-labelledby="t-thh"><div class="wrap clh">\n'
+            '<h2 class="section-label" id="t-thh">Le climat par thème<span class="thh-sous"> · 7 jours</span></h2>\n' + ensemble +
+            '<p class="clh-ax" aria-hidden="true"><span></span><span class="cl-ax"><span>◀ Off</span><span>On ▶</span></span><span>Score</span><span>Tend.</span></p>'
+            f'<ul class="clh-liste">{lis}</ul>\n'
+            '<a class="clh-tout" href="climat.html#themes">Voir tous les thèmes →</a>\n'
+            f'<style>{CSS_ACCUEIL}</style>\n</div></section>\n{themes.END_ACCUEIL}')
+
+
+CSS_ACCUEIL = """
+  #themes-accueil .clh{ max-width:760px; }
+  .clh-ax, .clh-l{ display:grid; grid-template-columns:minmax(0,1fr) minmax(90px,38%) 3.2rem 3.6rem; align-items:center; column-gap:12px; }
+  .clh-ax{ margin:10px 0 4px; font-family:"JetBrains Mono",monospace; font-size:.6rem; letter-spacing:.08em; text-transform:uppercase; color:var(--paper-dim); }
+  .clh-ax .cl-ax{ display:flex; justify-content:space-between; } .clh-ax > span:nth-child(3), .clh-ax > span:nth-child(4){ text-align:right; }
+  .clh-liste{ list-style:none; margin:0; padding:0; }
+  .clh-l{ padding:11px 0; border-top:1px solid var(--hairline,rgba(255,255,255,.08)); text-decoration:none; color:var(--paper); }
+  .clh-l:hover .clh-nom, .clh-l:focus-visible .clh-nom{ color:var(--gold); }
+  .clh-nom{ font-weight:600; }
+  .clh-n{ text-align:right; font-family:"Fraunces",Georgia,serif; font-weight:600; font-variant-numeric:tabular-nums; }
+  .clh-l .cl-t{ text-align:right; font-family:"JetBrains Mono",monospace; font-size:.72rem; white-space:nowrap; }
+  .clh-tout{ display:inline-block; margin:14px 0 0; font-family:"JetBrains Mono",monospace; font-size:.72rem; letter-spacing:.06em; text-transform:uppercase;
+    color:var(--gold); border:1px solid var(--gold); border-radius:999px; padding:9px 16px; text-decoration:none; }
+  .clh-tout:hover{ background:color-mix(in srgb,var(--gold) 12%,transparent); }
+  @media (max-width:520px){ .clh-ax, .clh-l{ grid-template-columns:minmax(0,1fr) 22% 2rem 2.9rem; column-gap:8px; } .clh-nom{ font-size:.9rem; } }
+  .cl-d{ position:relative; display:block; height:8px; background:color-mix(in srgb,var(--paper-dim) 12%,transparent); border-radius:2px; }
+  .cl-d-m{ position:absolute; left:50%; top:-3px; bottom:-3px; width:1px; background:var(--paper-dim); opacity:.6; }
+  .cl-d-b{ position:absolute; top:0; bottom:0; border-radius:2px; }
+  .cl-d-off{ background:#5b8fc9; } .cl-d-on{ background:var(--gold); }
+  .cl-t-off{ color:#7fa9dc; } .cl-t-on{ color:var(--gold); } .cl-t-0{ color:var(--paper-dim); }
+"""
+
+
 def contenu(donnees: dict, histo: dict | None = None) -> str:
     d = a.date_iso(donnees["genere_le"])
     bloc = climat.bloc_html(histo, prefixe="actualite.html")
@@ -177,21 +227,7 @@ def json_ld(donnees: dict) -> str:
     return '<script type="application/ld+json">' + json.dumps(data, ensure_ascii=False) + "</script>"
 
 
-CSS = """
-  .cl-plus summary{ cursor:pointer; font-family:"JetBrains Mono",monospace; font-size:.72rem; letter-spacing:.06em; text-transform:uppercase; color:var(--gold); margin:10px 0 4px; }
-  .cl-met{ display:grid; grid-template-columns:max-content 1fr; gap:8px 22px; max-width:760px; margin:6px 0 14px; }
-  .cl-met dt{ font-family:"JetBrains Mono",monospace; font-size:.68rem; letter-spacing:.08em; text-transform:uppercase; color:var(--paper-dim); padding-top:3px; }
-  .cl-met dd{ margin:0; color:var(--paper); }
-  @media (max-width:640px){ .cl-met{ grid-template-columns:1fr; gap:2px; } .cl-met dd{ margin-bottom:10px; } }
-  .cl-etapes{ margin:6px 0 14px; padding-left:1.2rem; max-width:70ch; }
-  .cl-etapes li{ margin:0 0 .7rem; color:var(--paper); line-height:1.55; }
-  .cl-nb{ max-width:70ch; color:var(--paper-dim); line-height:1.55; margin:0 0 .8rem; }
-  .cl-nb a{ color:var(--gold); }
-  .actu-som{ flex-wrap:wrap; overflow:visible; }
-  .cl-lues{ list-style:none; margin:0; padding:0; }
-  .cl-lu{ display:grid; grid-template-columns:auto minmax(0,1fr) auto; align-items:baseline; gap:4px 12px; padding:8px 0; border-top:1px dotted var(--hairline,rgba(255,255,255,.12)); }
-  .cl-lu-t{ color:var(--paper); line-height:1.35; }
-  .cl-lu-p{ font-family:"JetBrains Mono",monospace; font-size:.68rem; color:var(--paper-dim); white-space:nowrap; }
+CSS_TABLE = """
   .cl-tab{ width:100%; max-width:760px; border-collapse:collapse; font-variant-numeric:tabular-nums; }
   .cl-tab th, .cl-tab td{ padding:9px 0; border-top:1px solid var(--hairline,rgba(255,255,255,.08)); text-align:left; vertical-align:middle; }
   .cl-tab thead th{ border-top:0; padding:0 0 6px; font-family:"JetBrains Mono",monospace; font-size:.6rem; letter-spacing:.08em; text-transform:uppercase; color:var(--paper-dim); font-weight:500; }
@@ -207,6 +243,23 @@ CSS = """
   .cl-d-off{ background:#5b8fc9; } .cl-d-on{ background:var(--gold); }
   .cl-t-off{ color:#7fa9dc; } .cl-t-on{ color:var(--gold); } .cl-t-0{ color:var(--paper-dim); }
   @media (max-width:640px){ .cl-tab tbody th{ width:auto; font-size:.86rem; padding-right:8px; } .cl-c-b{ width:24%; } .cl-c-n{ padding-left:8px !important; } .cl-c-t{ padding-left:6px !important; } .cl-c-s{ display:none; } }
+"""
+
+CSS = CSS_TABLE + """
+  .cl-plus summary{ cursor:pointer; font-family:"JetBrains Mono",monospace; font-size:.72rem; letter-spacing:.06em; text-transform:uppercase; color:var(--gold); margin:10px 0 4px; }
+  .cl-met{ display:grid; grid-template-columns:max-content 1fr; gap:8px 22px; max-width:760px; margin:6px 0 14px; }
+  .cl-met dt{ font-family:"JetBrains Mono",monospace; font-size:.68rem; letter-spacing:.08em; text-transform:uppercase; color:var(--paper-dim); padding-top:3px; }
+  .cl-met dd{ margin:0; color:var(--paper); }
+  @media (max-width:640px){ .cl-met{ grid-template-columns:1fr; gap:2px; } .cl-met dd{ margin-bottom:10px; } }
+  .cl-etapes{ margin:6px 0 14px; padding-left:1.2rem; max-width:70ch; }
+  .cl-etapes li{ margin:0 0 .7rem; color:var(--paper); line-height:1.55; }
+  .cl-nb{ max-width:70ch; color:var(--paper-dim); line-height:1.55; margin:0 0 .8rem; }
+  .cl-nb a{ color:var(--gold); }
+  .actu-som{ flex-wrap:wrap; overflow:visible; }
+  .cl-lues{ list-style:none; margin:0; padding:0; }
+  .cl-lu{ display:grid; grid-template-columns:auto minmax(0,1fr) auto; align-items:baseline; gap:4px 12px; padding:8px 0; border-top:1px dotted var(--hairline,rgba(255,255,255,.12)); }
+  .cl-lu-t{ color:var(--paper); line-height:1.35; }
+  .cl-lu-p{ font-family:"JetBrains Mono",monospace; font-size:.68rem; color:var(--paper-dim); white-space:nowrap; }
   @media (max-width:520px){ .cl-lu{ grid-template-columns:auto minmax(0,1fr); } .cl-lu-p{ grid-column:2; } }
 """
 

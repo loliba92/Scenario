@@ -139,6 +139,22 @@ class DoublonNomPropreTest(unittest.TestCase):
         self.assertEqual(a.doublons_evidents(z, journal=lambda *_: None), 0)
 
 
+class ClimatAccueilTest(unittest.TestCase):
+    def test_cinq_themes_cliquables_et_bouton_vers_la_page(self):
+        import climat_page
+        lignes = [{"theme": f"Thème {i}", "score": 10 * i, "nb": 20 - i, "tendance": None} for i in range(8)]
+        orig = climat_page.scores_par_theme
+        climat_page.scores_par_theme = lambda d: lignes
+        try:
+            html = climat_page.bloc_accueil({}, histo={"jours": {}})
+        finally:
+            climat_page.scores_par_theme = orig
+        self.assertEqual(html.count('class="clh-l"'), 5)                  # les plus suivis seulement
+        self.assertIn('href="dossiers/theme-0.html"', html)               # chaque ligne mène à la page du thème
+        self.assertNotIn("Thème 7", html)
+        self.assertIn('href="climat.html#themes"', html)
+
+
 class PlanningDeplaceTest(unittest.TestCase):
     def test_une_fiche_ancienne_suit_la_nouvelle_date_du_planning(self):
         sujet = "Projet d'attentat visant LFI : la menace terroriste va-t-elle peser sur la campagne ?"
