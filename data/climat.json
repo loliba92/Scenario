@@ -382,15 +382,15 @@
      "part": 5
     },
     {
-     "id": "cisjordanie-occupee-le-gouvernement-eisenkot-valide-de-nouve",
-     "titre": "Israël valide la construction de 3 000 logements dans des colonies en Cisjordanie",
+     "id": "explosion-d-une-usine-de-munitions-en-serbie-la-russie-point",
+     "titre": "Le renseignement américain attribue à la Russie l'explosion d'une usine d'armement en Serbie",
      "sens": "off",
      "facteur": "avis du modèle",
      "part": 4
     },
     {
-     "id": "explosion-d-une-usine-de-munitions-en-serbie-la-russie-point",
-     "titre": "Le renseignement américain soupçonne la Russie dans l'explosion d'une usine en Serbie",
+     "id": "cisjordanie-occupee-le-gouvernement-eisenkot-valide-de-nouve",
+     "titre": "Israël valide la construction de 3 000 logements dans des colonies en Cisjordanie",
      "sens": "off",
      "facteur": "avis du modèle",
      "part": 4
@@ -401,7 +401,7 @@
   "2026-12-21": {
    "score": 16,
    "etiquette": "Prudence",
-   "nb": 119,
+   "nb": 118,
    "cote": "off",
    "facteurs": [
     {
@@ -409,7 +409,7 @@
      "titre": "L'Ukraine affirme que ses frappes sur le pont de Crimée ont totalement interrompu le trafic ferroviaire",
      "sens": "off",
      "facteur": "avis du modèle",
-     "part": 5
+     "part": 6
     },
     {
      "id": "l-administration-trump-approuve-la-vente-d-armes-a-israel-po",
@@ -419,8 +419,8 @@
      "part": 4
     },
     {
-     "id": "ultra-droite-djihadisme-nihilisme-poison-ce-que-l-on-sait-du",
-     "titre": "Deux jeunes mis en examen pour un projet d'attentat visant notamment La France insoumise",
+     "id": "explosion-d-une-usine-de-munitions-en-serbie-la-russie-point",
+     "titre": "Le renseignement américain attribue à la Russie l'explosion d'une usine d'armement en Serbie",
      "sens": "off",
      "facteur": "avis du modèle",
      "part": 3
@@ -431,16 +431,9 @@
   "2026-12-22": {
    "score": 20,
    "etiquette": "Prudence",
-   "nb": 141,
+   "nb": 154,
    "cote": "off",
    "facteurs": [
-    {
-     "id": "le-congres-americain-approuve-des-restrictions-sur-l-exporta",
-     "titre": "Le Congrès américain vote des restrictions sur l'exportation de puces vers la Chine",
-     "sens": "off",
-     "facteur": "avis du modèle",
-     "part": 6
-    },
     {
      "id": "le-pont-de-crimee-de-nouveau-attaque-par-l-ukraine-appels-a-",
      "titre": "L'Ukraine affirme que ses frappes sur le pont de Crimée ont totalement interrompu le trafic ferroviaire",
@@ -449,8 +442,15 @@
      "part": 5
     },
     {
-     "id": "ultra-droite-djihadisme-nihilisme-poison-ce-que-l-on-sait-du",
-     "titre": "Deux jeunes mis en examen pour un projet d'attentat visant notamment La France insoumise",
+     "id": "le-congres-americain-approuve-des-restrictions-sur-l-exporta",
+     "titre": "Le Congrès américain approuve des restrictions sur l'exportation de puces, Pékin promet une réponse",
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "part": 4
+    },
+    {
+     "id": "explosion-d-une-usine-de-munitions-en-serbie-la-russie-point",
+     "titre": "Le renseignement américain attribue à la Russie l'explosion d'une usine d'armement en Serbie",
      "sens": "off",
      "facteur": "avis du modèle",
      "part": 3

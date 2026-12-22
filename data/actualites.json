@@ -1,16 +1,17 @@
 [
  {
-  "id": "inflation-ai-and-debt-will-test-central-bankers-mettle-in-20",
-  "titre": "Inflation, IA et dette mettront à l'épreuve les banquiers centraux en 2027",
-  "titre_presse": "Inflation, AI and debt will test central bankers' mettle in 2027",
-  "domaine": "Économie",
-  "domaine_slug": "economie-entreprises",
+  "id": "trump-et-eisenkot-se-rencontrent-pour-la-premiere-fois-l-ira",
+  "titre": "Trump et le Premier ministre israélien Eisenkot se rencontrent pour la première fois",
+  "titre_presse": "Trump et Eisenkot se rencontrent pour la première fois : l'Iran, Gaza et la Syrie au cœur des discussions",
+  "domaine": "International",
+  "domaine_slug": "international",
   "date": "2026-12-22",
-  "resume": "Les banquiers centraux seront mis à l'épreuve en 2027 par l'inflation, l'intelligence artificielle et la dette.",
-  "source": "Banque des règlements internationaux, Channel NewsAsia",
+  "resume": "Le président américain Donald Trump accueille le Premier ministre israélien Gadi Eisenkot à Mar-a-Lago pour leur première rencontre. Les discussions portent sur l'Iran, Gaza et la Syrie, ce qui pourrait influencer la politique américaine au Moyen-Orient.",
+  "source": "Al Jazeera, Axios, Dawn",
   "liens": [
-   "https://www.bis.org/publications/working-paper-1407-inflation-households-and-central-banks-around-world",
-   "https://www.channelnewsasia.com/business/inflation-ai-and-debt-will-test-central-bankers-mettle-in-2027-6731296"
+   "https://www.euronews.com/2026/12/22/trump-and-eisenkot-to-discuss-iran-gaza-and-syria-in-first-face-to-face-talks",
+   "https://www.aljazeera.com/video/newsfeed/2026/12/22/eisenkot-leaves-for-first-meeting-with-president-trump?traffic_source=rss",
+   "https://www.straitstimes.com/world/middle-east/trump-israels-eisenkot-to-meet-for-first-time-with-iran-and-gaza-on-agenda"
   ],
   "une": false,
   "importance": "haute",
@@ -65,6 +66,27 @@
   "scenario_date": null
  },
  {
+  "id": "video-liban-le-dernier-noel-des-troupes-d-emmanuel-macron-av",
+  "titre": "Emmanuel Macron passe le Noël des troupes avec les soldats français de la Finul au Liban",
+  "titre_presse": "VIDEO Liban : le dernier Noël des troupes d’Emmanuel Macron avec les soldats de la Finul",
+  "domaine": "International",
+  "domaine_slug": "international",
+  "date": "2026-12-22",
+  "resume": "Le président français Emmanuel Macron s'est rendu au Liban pour le traditionnel Noël des troupes auprès du contingent français de la Finul. Il a demandé le respect de la souveraineté libanaise, alors que la mission de l'ONU s'apprête à réduire sa présence.",
+  "source": "France 24, France Info, Le Monde",
+  "liens": [
+   "https://www.lemonde.fr/international/video/2026/12/22/liban-le-dernier-noel-des-troupes-d-emmanuel-macron-avec-les-soldats-de-la-finul_6824477_3210.html",
+   "https://www.lemonde.fr/politique/article/2026/12/20/emmanuel-macron-attendu-lundi-au-liban-pour-le-traditionnel-noel-des-troupes-aupres-du-contingent-francais-de-la-finul_6823786_823448.html"
+  ],
+  "une": false,
+  "importance": "haute",
+  "importance_note": 4,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
   "id": "onu-la-guyanienne-catherine-pollard-pressentie-pour-succeder",
   "titre": "La Guyanienne Catherine Pollard pressentie pour diriger l'ONU par intérim",
   "titre_presse": "ONU : La Guyanienne Catherine Pollard pressentie pour succéder provisoirement à António Guterres",
@@ -80,6 +102,28 @@
   ],
   "une": false,
   "importance": "haute",
+  "importance_note": 4,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
+  "id": "greenland-leader-feared-being-seized-by-u-s-like-venezuela-s",
+  "titre": "Le dirigeant du Groenland a craint d'être capturé par les États-Unis comme Maduro",
+  "titre_presse": "Greenland leader feared being seized by U.S. like Venezuela’s Maduro",
+  "domaine": "International",
+  "domaine_slug": "international",
+  "date": "2026-12-22",
+  "resume": "Le Premier ministre du Groenland a déclaré avoir craint que les États-Unis ne le capturent, à l'instar de Nicolas Maduro au Venezuela. Cette révélation illustre les tensions diplomatiques autour des revendications américaines sur le Groenland.",
+  "source": "Asia Times, Euronews, France Info",
+  "liens": [
+   "https://www.washingtonpost.com/world/2026/12/21/greenland-leader-feared-being-seized-by-us-like-venezuelas-maduro/",
+   "https://www.scmp.com/news/world/europe/article/3378928/greenland-had-prepared-us-seize-prime-minister-maduro",
+   "https://www.rte.ie/news/world/2026/1221/1603704-greenland-prime-minister-trump-maduro/"
+  ],
+  "une": false,
+  "importance": "haute",
   "importance_note": 3,
   "scenario_existe": false,
   "scenario_url": null,
@@ -87,17 +131,40 @@
   "scenario_date": null
  },
  {
-  "id": "onu-le-conseil-de-securite-recommande-de-nommer-catherine-po",
-  "titre": "Le Conseil de sécurité de l'ONU recommande Catherine Pollard comme secrétaire générale par intérim",
-  "titre_presse": "ONU: le Conseil de sécurité recommande de nommer Catherine Pollard secrétaire générale par intérim",
+  "id": "greenland-had-prepared-for-us-to-seize-prime-minister-like-m",
+  "titre": "Le Groenland s'était préparé à ce que les États-Unis s'emparent du Premier ministre comme Maduro",
+  "titre_presse": "Greenland had prepared for US to seize prime minister like Maduro",
   "domaine": "International",
   "domaine_slug": "international",
   "date": "2026-12-22",
-  "resume": "Le Conseil de sécurité des Nations unies a proposé la Guyanienne Catherine Pollard pour assurer l'intérim du secrétaire général. Première femme pressentie pour diriger l'ONU, elle devra gérer une transition dans un contexte de blocage inédit.",
-  "source": "20 Minutes, Al Jazeera, BFM TV",
+  "resume": "",
+  "source": "Asia Times, Korea Times, RTE",
   "liens": [
-   "https://www.lemonde.fr/international/article/2026/12/21/onu-catherine-pollard-proposee-pour-assurer-l-interim-d-antonio-guterres_6824138_3210.html",
-   "https://www.france24.com/fr/am%C3%A9riques/20261221-conseil-s%C3%A9curit%C3%A9-onu-d%C3%A9signe-catherine-pollard-pour-presidence-par-interim-guterres"
+   "https://www.washingtonpost.com/world/2026/12/21/greenland-leader-feared-being-seized-by-us-like-venezuelas-maduro/",
+   "https://www.scmp.com/news/world/europe/article/3378928/greenland-had-prepared-us-seize-prime-minister-maduro",
+   "https://www.rte.ie/news/world/2026/1221/1603704-greenland-prime-minister-trump-maduro/"
+  ],
+  "une": false,
+  "importance": "haute",
+  "importance_note": 2,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
+  "id": "mystery-mers-cases-in-china-prompt-concern-over-how-it-is-sp",
+  "titre": "La Chine confirme ses premiers cas de MERS depuis 2015, dont un décès",
+  "titre_presse": "Mystery MERS cases in China prompt concern over how it is spreading",
+  "domaine": "Sciences",
+  "domaine_slug": "sciences-environnement",
+  "date": "2026-12-22",
+  "resume": "La Chine a signalé à l'OMS trois infections au coronavirus MERS, dont un décès, les premiers cas dans le pays depuis 2015. L'OMS a déconseillé l'instauration de restrictions de voyage, mais la manière dont le virus se propage suscite des interrogations.",
+  "source": "Al Jazeera, Korea Times, Nations unies",
+  "liens": [
+   "https://www.theguardian.com/world/2026/dec/21/china-confirms-mers-virus-cases-one-death",
+   "https://www.aljazeera.com/news/2026/12/22/mers-cases-confirmed-in-china-heres-what-you-need-to-know?traffic_source=rss",
+   "https://www.thehindu.com/news/international/china-tells-who-of-first-mers-cases-since-2015-including-death/article71840161.ece"
   ],
   "une": false,
   "importance": "haute",
@@ -106,6 +173,153 @@
   "scenario_url": null,
   "scenario_statut": "veille",
   "scenario_date": null
+ },
+ {
+  "id": "le-congres-americain-approuve-des-restrictions-sur-l-exporta",
+  "titre": "Le Congrès américain approuve des restrictions sur l'exportation de puces, Pékin promet une réponse",
+  "titre_presse": "Le Congrès américain approuve des restrictions sur l’exportation de puces informatiques ; Pékin promet une réponse « vigoureuse »",
+  "domaine": "International",
+  "domaine_slug": "international",
+  "date": "2026-12-22",
+  "resume": "Le Congrès américain a adopté des restrictions sur l'exportation de puces informatiques, notamment pour l'IA. La Chine a promis des contre-mesures si les États-Unis mettent ces restrictions en œuvre.",
+  "source": "BBC, Deutsche Welle, Euronews",
+  "liens": [
+   "https://www.bbc.co.uk/news/articles/ckq66r34m9z0o?at_medium=RSS&at_campaign=rss"
+  ],
+  "une": true,
+  "importance": "haute",
+  "importance_note": 5,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
+  "id": "vance-backed-plan-would-let-us-states-pay-married-parents-to",
+  "titre": "Un projet soutenu par Vance permettrait aux États américains de payer des parents mariés pour rester à la maison",
+  "titre_presse": "Vance-backed plan would let US states pay married parents to stay home with children",
+  "domaine": "Politique",
+  "domaine_slug": "politique-institutions",
+  "date": "2026-12-22",
+  "resume": "L'administration Trump propose de payer certains parents pour rester à la maison avec leurs enfants plutôt que de subventionner la garde d'enfants. Ce changement marque une rupture avec trente ans de politique fédérale d'aide au travail des parents modestes.",
+  "source": "Korea Times, Straits Times, The Globe and Mail",
+  "liens": [
+   "https://www.straitstimes.com/world/united-states/vance-backed-plan-would-let-us-states-pay-married-parents-to-stay-home-with-children",
+   "https://www.thehindu.com/news/international/trump-administration-wants-to-pay-some-parents-to-stay-at-home-with-their-children/article71842566.ece",
+   "https://www.koreatimes.co.kr/world/20261222/trump-administration-wants-to-pay-some-parents-to-stay-at-home-with-their-children?utm_source=rss"
+  ],
+  "une": false,
+  "importance": "normale",
+  "importance_note": 2,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
+  "id": "la-commission-de-la-carte-de-presse-visee-par-une-cyberattaq",
+  "titre": "La Commission de la carte de presse visée par une cyberattaque, une enquête ouverte : ce que l’on sait",
+  "titre_presse": "La Commission de la carte de presse visée par une cyberattaque, une enquête ouverte : ce que l’on sait",
+  "domaine": "Politique",
+  "domaine_slug": "politique-institutions",
+  "date": "2026-12-22",
+  "resume": "Un hackeur a revendiqué lundi le piratage de l’organisme qui délivre chaque année plus de 35 000 cartes de presse.",
+  "source": "BFM TV, Clubic, Euronews",
+  "liens": [
+   "https://www.lemonde.fr/pixels/article/2026/12/21/cyberattaque-contre-la-commission-de-la-carte-de-presse-les-informations-personnelles-de-milliers-de-journalistes-divulguees_6824125_4408996.html",
+   "https://www.nouvelobs.com/economie/20261221.OBS279837/la-commission-de-la-carte-de-presse-visee-par-une-cyberattaque-une-enquete-ouverte-ce-que-l-on-sait.html",
+   "https://www.lefigaro.fr/medias/la-commission-de-la-carte-de-presse-visee-a-son-tour-par-une-cyberattaque-20261221"
+  ],
+  "une": false,
+  "importance": "haute",
+  "importance_note": 2,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
+  "id": "abracadabra-histoire-de-la-magie-anges-et-demons-magie-ritue",
+  "titre": "Au Moyen Âge, des clercs pratiquaient la magie rituelle avec anges et démons",
+  "titre_presse": "Abracadabra ! Histoire de la magie : Anges et démons, magie rituelle au Moyen Âge",
+  "domaine": "Culture",
+  "domaine_slug": "culture-divertissement",
+  "date": "2026-12-22",
+  "resume": "Entre le 12ᵉ et le 15ᵉ siècle, des clercs et lettrés pratiquaient la magie rituelle en convoquant anges et démons. L'émission explore comment l'Église a réagi à ces pratiques.",
+  "source": "France Culture",
+  "liens": [
+   "https://www.radiofrance.fr/franceculture/podcasts/le-cours-de-l-histoire/anges-et-demons-magie-rituelle-au-moyen-age-1124330"
+  ],
+  "une": false,
+  "importance": "normale",
+  "importance_note": 1,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
+  "id": "un-collectif-de-victimes-appelle-le-pape-a-renoncer-a-la-nom",
+  "titre": "Un collectif de victimes appelle le pape à \"renoncer\" à la nomination de l'archevêque de Paris comme cardinal",
+  "titre_presse": "Un collectif de victimes appelle le pape à \"renoncer\" à la nomination de l'archevêque de Paris comme cardinal",
+  "domaine": "Politique",
+  "domaine_slug": "politique-institutions",
+  "date": "2026-12-22",
+  "resume": "Le collectif accuse Mgr Laurent Ulrich d’avoir fait preuve de laxisme, pendant les quatorze ans de son mandat d’archevêque de Lille, quant à Jacques Delfosse, prêtre condamné pour viols sur mineures.",
+  "source": "20 Minutes, BFM TV, Euronews",
+  "liens": [
+   "https://www.liberation.fr/societe/religions/des-victimes-de-violences-sexuelles-demandent-au-pape-de-ne-pas-elever-larcheveque-de-paris-au-rang-de-cardinal-20261222_S3WEYINKHBCINESTZ3C26H7JQA/",
+   "https://www.franceinfo.fr/societe/religion/pedophilie-de-l-eglise/des-victimes-de-violences-sexuelles-demandent-au-pape-de-ne-pas-nommer-cardinal-l-archeveque-de-paris_8339111.html#xtor=RSS-3-[lestitres]",
+   "https://www.20minutes.fr/societe/4271537-20261221-violences-sexuelles-eglise-victimes-demandent-pape-nommer-cardinal-archeveque-paris?at_medium=display&at_campaign=149"
+  ],
+  "une": false,
+  "importance": "normale",
+  "importance_note": 3,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
+  "id": "michel-edouard-leclerc-revient-sur-la-cyberattaque-dont-a-et",
+  "titre": "Cyberattaque chez E.Leclerc : les données clients du programme de fidélité visées",
+  "titre_presse": "Michel-Édouard Leclerc revient sur la cyberattaque dont a été victime le groupe E.Leclerc",
+  "domaine": "Économie",
+  "domaine_slug": "economie-entreprises",
+  "date": "2026-12-22",
+  "resume": "Le groupe E.Leclerc a été victime d'une cyberattaque visant les données des clients de son programme de fidélité. L'incident est maîtrisé et les informations bancaires ne sont pas concernées.",
+  "source": "BFM, BFM TV, Le Monde Informatique",
+  "liens": [
+   "https://www.liberation.fr/economie/economie-numerique/le-groupe-e-leclerc-victime-dune-cyberattaque-visant-les-donnees-des-clients-de-son-programme-de-fidelite-20261220_2C2G2QXIEJGW5IWLC27B74IZ3M/",
+   "https://www.bfmtv.com/economie/consommation/video-michel-edouard-leclerc-revient-sur-la-cyberattaque-dont-a-ete-victime-le-groupe-e-leclerc_VN-202612220200.html"
+  ],
+  "une": false,
+  "importance": "normale",
+  "importance_note": 2,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
+  "id": "spacex-recupere-le-premier-etage-de-starship-et-se-dirige-ve",
+  "titre": "SpaceX récupère le premier étage de Starship et se dirige vers la première fusée entièrement réutilisable",
+  "titre_presse": "SpaceX récupère le premier étage de Starship et se dirige vers la première fusée entièrement réutilisable",
+  "domaine": "Sciences",
+  "domaine_slug": "sciences-environnement",
+  "date": "2026-12-22",
+  "resume": "SpaceX a réussi à rattraper le premier étage de sa fusée Starship après son lancement. Cette avancée rapproche l'entreprise de son objectif de construire une fusée entièrement réutilisable.",
+  "source": "Al Jazeera, BBC, Clubic",
+  "liens": [
+   "https://www.bbc.co.uk/news/videos/cqg77970yn5lo?at_medium=RSS&at_campaign=rss"
+  ],
+  "une": false,
+  "importance": "haute",
+  "importance_note": 4,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "prevu",
+  "scenario_date": "2026-12-23"
  },
  {
   "id": "l-acteur-lance-henriksen-celebre-pour-ses-r-les-dans-aliens-",
@@ -124,6 +338,109 @@
   "une": false,
   "importance": "normale",
   "importance_note": 3,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
+  "id": "wildwood-les-histoires-fourmillent-sous-le-lierre",
+  "titre": "Wildwood : un film d'animation exigeant et grand public des studios Laika",
+  "titre_presse": "\"Wildwood\" : les histoires fourmillent sous le lierre",
+  "domaine": "Culture",
+  "domaine_slug": "culture-divertissement",
+  "date": "2026-12-22",
+  "resume": "Le film d'animation Wildwood, produit par les studios Laika, est présenté comme exigeant, virtuose et grand public. Il devrait ravir petits et grands.",
+  "source": "France Culture",
+  "liens": [
+   "https://www.radiofrance.fr/franceculture/podcasts/le-regard-culturel/wildwood-les-histoires-fourmillent-sous-le-lierre-7015720"
+  ],
+  "une": false,
+  "importance": "normale",
+  "importance_note": 1,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
+  "id": "les-visages-de-la-tech-elizabeth-holmes-l-art-du-faux-sembla",
+  "titre": "Elizabeth Holmes revient sur le devant de la scène avec un documentaire",
+  "titre_presse": "Les Visages de la tech : Elizabeth Holmes, l'art du faux-semblant",
+  "domaine": "Économie",
+  "domaine_slug": "economie-entreprises",
+  "date": "2026-12-22",
+  "resume": "Elizabeth Holmes, condamnée pour fraude, revient sur le devant de la scène avec le documentaire \"You Can See Everything\". Ce film interroge les frontières entre vérité et mensonge.",
+  "source": "France Culture",
+  "liens": [
+   "https://www.radiofrance.fr/franceculture/podcasts/un-monde-connecte/elizabeth-holmes-l-art-du-faux-semblant-7105570"
+  ],
+  "une": false,
+  "importance": "normale",
+  "importance_note": 1,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
+  "id": "famine-to-hit-several-areas-of-south-sudan-imminently-expert",
+  "titre": "La famine menace plusieurs régions du Soudan du Sud d'ici mars 2027",
+  "titre_presse": "Famine to hit several areas of South Sudan imminently, experts warn",
+  "domaine": "International",
+  "domaine_slug": "international",
+  "date": "2026-12-22",
+  "resume": "Des experts prévoient une famine dans trois zones du Soudan du Sud d'ici fin mars 2027. L'ONU appelle à une aide urgente pour éviter une catastrophe humanitaire.",
+  "source": "Al Jazeera, Nations unies",
+  "liens": [
+   "https://www.aljazeera.com/news/2026/12/22/famine-to-hit-several-areas-of-south-sudan-imminently-experts-warn?traffic_source=rss",
+   "https://news.un.org/feed/view/en/story/2026/12/1169040"
+  ],
+  "une": false,
+  "importance": "haute",
+  "importance_note": 4,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "prevu",
+  "scenario_date": "2026-12-24"
+ },
+ {
+  "id": "inflation-ai-and-debt-will-test-central-bankers-mettle-in-20",
+  "titre": "Inflation, IA et dette mettront à l'épreuve les banquiers centraux en 2027",
+  "titre_presse": "Inflation, AI and debt will test central bankers’ mettle in 2027",
+  "domaine": "Économie",
+  "domaine_slug": "economie-entreprises",
+  "date": "2026-12-22",
+  "resume": "",
+  "source": "Banque des règlements internationaux, Channel NewsAsia, Investing.com",
+  "liens": [
+   "https://www.investing.com/news/economy-news/inflation-ai-and-debt-will-test-central-bankers-mettle-in-2027-5099495",
+   "https://www.bis.org/publications/working-paper-1407-inflation-households-and-central-banks-around-world",
+   "https://www.channelnewsasia.com/business/inflation-ai-and-debt-will-test-central-bankers-mettle-in-2027-6731296"
+  ],
+  "une": false,
+  "importance": "haute",
+  "importance_note": 4,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
+  "id": "it-s-not-too-late-for-bangladesh-to-avoid-civil-war",
+  "titre": "Il n'est pas trop tard pour que le Bangladesh évite une guerre civile",
+  "titre_presse": "It’s not too late for Bangladesh to avoid civil war",
+  "domaine": "International",
+  "domaine_slug": "international",
+  "date": "2026-12-22",
+  "resume": "Le Bangladesh connaît une forte volatilité politique, des difficultés économiques et des violences localisées. L'élection de février 2026 a partiellement restauré la démocratie, mais le pays reste menacé.",
+  "source": "Asia Times",
+  "liens": [
+   "https://asiatimes.com/2026/12/its-not-too-late-for-bangladesh-to-avoid-civil-war/"
+  ],
+  "une": false,
+  "importance": "haute",
+  "importance_note": 4,
   "scenario_existe": false,
   "scenario_url": null,
   "scenario_statut": "veille",
@@ -152,6 +469,172 @@
   "scenario_date": null
  },
  {
+  "id": "china-is-teaching-its-robot-workers-to-make-copies-of-themse",
+  "titre": "La Chine apprend à ses robots à fabriquer des copies d’eux-mêmes",
+  "titre_presse": "China is teaching its robot workers to make copies of themselves",
+  "domaine": "Sciences",
+  "domaine_slug": "sciences-environnement",
+  "date": "2026-12-22",
+  "resume": "L’entreprise X-Humanoid forme ses robots Tianyi à insérer des puces, utiliser des tournevis et installer des batteries dans la série Tiangong.",
+  "source": "Business Insider, The Interpreter",
+  "liens": [
+   "https://www.businessinsider.com/china-teaching-robot-workers-make-copies-x-humanoid-tiangong-tianyi-2026-12"
+  ],
+  "une": false,
+  "importance": "normale",
+  "importance_note": 3,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
+  "id": "elon-musk-et-spacex-dotent-les-comptes-trump-pour-les-enfant",
+  "titre": "Elon Musk et SpaceX dotent les comptes Trump pour enfants de 20 milliards d'euros en actions",
+  "titre_presse": "Elon Musk et SpaceX dotent les \"comptes Trump\" pour les enfants américains de 20 milliards d'euros en actions",
+  "domaine": "Économie",
+  "domaine_slug": "economie-entreprises",
+  "date": "2026-12-22",
+  "resume": "Donald Trump a annoncé lundi que chaque \"compte Trump\", un portefeuille d'investissement destiné aux mineurs des Etats-Unis, se voit doté de deux actions de l'entreprise spatiale américaine.",
+  "source": "BBC, BFM, France Info",
+  "liens": [
+   "https://www.franceinfo.fr/monde/usa/elon-musk-et-spacex-dotent-les-comptes-trump-pour-les-enfants-americains-de-20-milliards-d-euros-en-actions_8339210.html#xtor=RSS-3-%5Bmonde%5D",
+   "https://www.bfmtv.com/economie/replay-emissions/good-morning-business/video-space-x-verse-ses-actions-sur-les-trump-accounts_VN-202612220148.html",
+   "https://www.bbc.co.uk/news/articles/crlyy43184q7o?at_medium=RSS&at_campaign=rss"
+  ],
+  "une": false,
+  "importance": "haute",
+  "importance_note": 4,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
+  "id": "des-geologues-decouvrent-les-traces-d-une-ancienne-cha-ne-de",
+  "titre": "Des géologues découvrent les traces d'une ancienne chaîne de montagnes plus imposante que tout ce qui existe aujourd'hui",
+  "titre_presse": "Des géologues découvrent les traces d’une ancienne chaîne de montagnes, plus imposante que tout ce qui existe aujourd’hui sur Terre",
+  "domaine": "Sciences",
+  "domaine_slug": "sciences-environnement",
+  "date": "2026-12-22",
+  "resume": "Des géologues ont découvert les traces d'une immense chaîne de montagnes vieille de 600 millions d'années, qui coupait en deux le supercontinent du Gondwana. Son érosion a inondé les océans de nutriments et facilité l'évolution des premiers animaux.",
+  "source": "The Conversation",
+  "liens": [
+   "https://theconversation.com/des-geologues-decouvrent-les-traces-dune-ancienne-chaine-de-montagnes-plus-imposante-que-tout-ce-qui-existe-aujourdhui-sur-terre-298818",
+   "https://news.google.com/rss/articles/CBMimwJBVV95cUxQdldpYWZQSFJNRTNtS3l0WDRWMUE2VkpIc2Q0M21aX1BZbUJYZExhci1DaWFrTUloUExRNTV3Ry10eGRpMWpsNGdZcF8wT295NWRMWGtTWTcxS0ZiZjFHd1FialVRWTBPYi1YQ181c0lndFhULWU4dTJ4ekk3b1NrYTF2QzZnVzhBbVE2WE5OSTByQUh4N1RUNzVIT1QyYjdUQ3kxTUkyQThlcU9mLUpZY3FaTDJ2alJteFpxRmlLQUh6ZUdHMXVvMF9SMUJXQ1pLYi1rWWtWMGQ2b1psTGs5aDNhR3JWaTk5cDZEbVgxMF9EQVdoTS1BTlE1OTZNTUxxWjlEczJwMGZibXQ0ZG9SWURjZW5iUmw0a3lj?oc=5"
+  ],
+  "une": false,
+  "importance": "normale",
+  "importance_note": 2,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
+  "id": "criminels-opportunistes-l-australie-met-en-garde-contre-une-",
+  "titre": "L'Australie met en garde contre une deuxième vague de cyberattaques opportunistes",
+  "titre_presse": "Criminels \"opportunistes\" : l'Australie met en garde contre une deuxième vague de cyberattaques",
+  "domaine": "International",
+  "domaine_slug": "international",
+  "date": "2026-12-22",
+  "resume": "Les autorités australiennes redoutent une seconde vague de cyberattaques menées par des criminels opportunistes, après une série d'incidents depuis fin novembre. Le Premier ministre souligne que ces attaques gagnent en vitesse et en sophistication.",
+  "source": "Al Jazeera, France 24, Le Figaro",
+  "liens": [
+   "https://www.lefigaro.fr/conjoncture/cyberattaques-en-australie-les-autorites-pointent-des-criminels-opportunistes-et-redoutent-une-seconde-vague-20261222",
+   "https://www.liberation.fr/economie/economie-numerique/une-vague-de-cyberattaques-bouscule-le-noel-des-australiens-20261221_3TLBB32Q7FEF3JLRTDWOLJ5YEQ/"
+  ],
+  "une": false,
+  "importance": "normale",
+  "importance_note": 3,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
+  "id": "5-pays-5-democraties-2-5-l-inde-n-est-plus-tout-a-fait-une-d",
+  "titre": "L'Inde n'est plus tout à fait une démocratie selon une analyse",
+  "titre_presse": "5 pays, 5 démocraties 2/5 : L'Inde n'est plus tout à fait une démocratie",
+  "domaine": "International",
+  "domaine_slug": "international",
+  "date": "2026-12-22",
+  "resume": "Le Premier ministre Narendra Modi, au pouvoir depuis douze ans, a progressivement muselé les contre-pouvoirs en Inde. Le fonctionnement des institutions indiennes est désormais remis en question.",
+  "source": "France Culture",
+  "liens": [
+   "https://www.radiofrance.fr/franceculture/podcasts/le-billet-politique/l-inde-n-est-plus-tout-a-fait-une-democratie-2815360"
+  ],
+  "une": false,
+  "importance": "normale",
+  "importance_note": 3,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
+  "id": "podcast-sapins-cadeaux-et-traditions-insolites-comment-fete-",
+  "titre": "Noël en Europe : traditions variées et astuces pour des fêtes plus durables",
+  "titre_presse": "[Podcast] Sapins, cadeaux et traditions insolites : comment fête-t-on Noël en Europe ?",
+  "domaine": "Culture",
+  "domaine_slug": "culture-divertissement",
+  "date": "2026-12-22",
+  "resume": "Un podcast explore les traditions de Noël en Europe, comme la Saint-Nicolas en Allemagne le 6 décembre. Il donne aussi des conseils pour rendre les fêtes plus écologiques, par exemple en réutilisant les guirlandes et le sapin.",
+  "source": "Euronews, Toute l'Europe",
+  "liens": [
+   "https://www.touteleurope.eu/societe/podcast-sapins-cadeaux-et-traditions-insolites-comment-fete-t-on-noel-en-europe/",
+   "https://fr.euronews.com/2026/12/22/comment-rendre-noel-plus-durable-sans-sacrifier-les-traditions"
+  ],
+  "une": false,
+  "importance": "normale",
+  "importance_note": 1,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
+  "id": "meta-retablit-une-publication-annon-ant-le-deces-du-cacique-",
+  "titre": "Meta rétablit une publication annonçant la mort du cacique Raoni, censurée pour nudité",
+  "titre_presse": "Meta rétablit une publication annonçant le décès du cacique Raoni, censurée pour cause de nudité",
+  "domaine": "Politique",
+  "domaine_slug": "politique-institutions",
+  "date": "2026-12-22",
+  "resume": "Meta a rétabli une publication de l'Institut Raoni annonçant le décès du chef indigène brésilien, initialement supprimée pour une photo le montrant torse nu. L'institut avait dénoncé une discrimination culturelle.",
+  "source": "France Culture, Libération",
+  "liens": [
+   "https://www.liberation.fr/environnement/biodiversite/meta-retablit-lannonce-de-la-mort-de-raoni-censuree-pour-une-photo-du-cacique-torse-nu-20261221_7TTWLRI3KNADNJQIPRZ72KKHG4/",
+   "https://www.radiofrance.fr/franceculture/podcasts/la-revue-de-presse-internationale/la-revue-de-presse-internationale-emission-du-mardi-22-decembre-2026-2509863"
+  ],
+  "une": false,
+  "importance": "normale",
+  "importance_note": 2,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
+  "id": "sous-le-sol-avec-nos-dechets-les-plus-dangereux",
+  "titre": "Le sous-sol devient le lieu de stockage de nos déchets toxiques",
+  "titre_presse": "Sous le sol, avec nos déchets les plus dangereux",
+  "domaine": "Sciences",
+  "domaine_slug": "sciences-environnement",
+  "date": "2026-12-22",
+  "resume": "Après des décennies d'extraction minière, le sous-sol est désormais utilisé pour stocker nos déchets les plus dangereux. Cela reflète nos modes de production et notre rapport à l'environnement.",
+  "source": "France Culture",
+  "liens": [
+   "https://www.radiofrance.fr/franceculture/podcasts/le-journal-de-l-eco/sous-le-sol-avec-nos-dechets-les-plus-dangereux-5181155"
+  ],
+  "une": false,
+  "importance": "normale",
+  "importance_note": 2,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
   "id": "le-nouveau-premier-ministre-israelien-gadi-eisenkot-va-renco",
   "titre": "Le nouveau Premier ministre israélien, Gadi Eisenkot, va rencontrer Donald Trump aux Etats-Unis, l'Iran \"principal sujet à l'ordre du jour\"",
   "titre_presse": "Le nouveau Premier ministre israélien, Gadi Eisenkot, va rencontrer Donald Trump aux Etats-Unis, l'Iran \"principal sujet à l'ordre du jour\"",
@@ -168,6 +651,46 @@
   "une": false,
   "importance": "haute",
   "importance_note": 4,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
+  "id": "cuba-la-presidente-du-mexique-appelle-les-etats-unis-a-ne-pa",
+  "titre": "La présidente du Mexique appelle les États-Unis à ne pas intervenir militairement à Cuba",
+  "titre_presse": "Cuba : La présidente du Mexique appelle les Etats-Unis à ne pas intervenir militairement",
+  "domaine": "International",
+  "domaine_slug": "international",
+  "date": "2026-12-22",
+  "resume": "La présidente du Mexique a appelé les États-Unis à ne pas intervenir militairement à Cuba. Cette déclaration intervient alors que l'administration Trump étudierait une éventuelle opération contre La Havane.",
+  "source": "20 Minutes, France Culture",
+  "liens": [
+   "https://www.20minutes.fr/monde/etats-unis/4271523-20261221-cuba-presidente-mexique-appelle-etats-unis-intervenir-militairement?at_medium=display&at_campaign=149"
+  ],
+  "une": false,
+  "importance": "haute",
+  "importance_note": 4,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
+  "id": "presidentielle-et-la-culture-2-5-a-evreux-la-culture-se-mobi",
+  "titre": "À Évreux, la culture se mobilise après l'annonce de coupes budgétaires",
+  "titre_presse": "Présidentielle : et la culture ? 2/5 : À Évreux, la culture se mobilise après l'annonce de profondes coupes budgétaires",
+  "domaine": "Politique",
+  "domaine_slug": "politique-institutions",
+  "date": "2026-12-22",
+  "resume": "La culture tremble à Évreux après l'annonce de coupes drastiques dans le budget du Tangram, établissement culturel majeur. Cette mobilisation montre l'inquiétude du secteur face aux réductions budgétaires.",
+  "source": "France Culture",
+  "liens": [
+   "https://www.radiofrance.fr/franceculture/podcasts/le-reportage-de-la-redaction/a-evreux-la-culture-se-mobilise-apres-l-annonce-de-profondes-coupes-budgetaires-8910012"
+  ],
+  "une": false,
+  "importance": "normale",
+  "importance_note": 2,
   "scenario_existe": false,
   "scenario_url": null,
   "scenario_statut": "veille",
@@ -236,72 +759,6 @@
   "scenario_date": null
  },
  {
-  "id": "greenland-leader-feared-being-seized-by-u-s-like-venezuela-s",
-  "titre": "Le dirigeant du Groenland a craint d'être capturé par les États-Unis comme Maduro",
-  "titre_presse": "Greenland leader feared being seized by U.S. like Venezuela’s Maduro",
-  "domaine": "International",
-  "domaine_slug": "international",
-  "date": "2026-12-22",
-  "resume": "Le Premier ministre du Groenland a déclaré avoir craint que les États-Unis ne le capturent, à l'instar de Nicolas Maduro au Venezuela. Cette révélation illustre les tensions diplomatiques autour des revendications américaines sur le Groenland.",
-  "source": "Asia Times, Euronews, France Info",
-  "liens": [
-   "https://www.washingtonpost.com/world/2026/12/21/greenland-leader-feared-being-seized-by-us-like-venezuelas-maduro/",
-   "https://www.scmp.com/news/world/europe/article/3378928/greenland-had-prepared-us-seize-prime-minister-maduro",
-   "https://www.rte.ie/news/world/2026/1221/1603704-greenland-prime-minister-trump-maduro/"
-  ],
-  "une": false,
-  "importance": "haute",
-  "importance_note": 3,
-  "scenario_existe": false,
-  "scenario_url": null,
-  "scenario_statut": "veille",
-  "scenario_date": null
- },
- {
-  "id": "greenland-had-prepared-for-us-to-seize-prime-minister-like-m",
-  "titre": "Le Groenland s'était préparé à ce que les États-Unis s'emparent du Premier ministre comme Maduro",
-  "titre_presse": "Greenland had prepared for US to seize prime minister like Maduro",
-  "domaine": "International",
-  "domaine_slug": "international",
-  "date": "2026-12-22",
-  "resume": "",
-  "source": "Asia Times, Korea Times, RTE",
-  "liens": [
-   "https://www.washingtonpost.com/world/2026/12/21/greenland-leader-feared-being-seized-by-us-like-venezuelas-maduro/",
-   "https://www.scmp.com/news/world/europe/article/3378928/greenland-had-prepared-us-seize-prime-minister-maduro",
-   "https://www.rte.ie/news/world/2026/1221/1603704-greenland-prime-minister-trump-maduro/"
-  ],
-  "une": false,
-  "importance": "haute",
-  "importance_note": 2,
-  "scenario_existe": false,
-  "scenario_url": null,
-  "scenario_statut": "veille",
-  "scenario_date": null
- },
- {
-  "id": "vance-backed-plan-would-let-us-states-pay-married-parents-to",
-  "titre": "Un projet soutenu par Vance permettrait aux États américains de payer des parents mariés pour rester à la maison",
-  "titre_presse": "Vance-backed plan would let US states pay married parents to stay home with children",
-  "domaine": "Politique",
-  "domaine_slug": "politique-institutions",
-  "date": "2026-12-22",
-  "resume": "L'administration Trump propose de payer certains parents pour rester à la maison avec leurs enfants plutôt que de subventionner la garde d'enfants. Ce changement marque une rupture avec trente ans de politique fédérale d'aide au travail des parents modestes.",
-  "source": "Hindustan Times, Korea Times, NDTV",
-  "liens": [
-   "https://www.straitstimes.com/world/united-states/vance-backed-plan-would-let-us-states-pay-married-parents-to-stay-home-with-children",
-   "https://www.thehindu.com/news/international/trump-administration-wants-to-pay-some-parents-to-stay-at-home-with-their-children/article71842566.ece",
-   "https://www.koreatimes.co.kr/world/20261222/trump-administration-wants-to-pay-some-parents-to-stay-at-home-with-their-children?utm_source=rss"
-  ],
-  "une": false,
-  "importance": "haute",
-  "importance_note": 2,
-  "scenario_existe": false,
-  "scenario_url": null,
-  "scenario_statut": "veille",
-  "scenario_date": null
- },
- {
   "id": "le-cerveau-des-cephalopodes-est-abreuve-en-neurones-par-des-",
   "titre": "Le cerveau des céphalopodes est abreuvé en neurones par des \"fontaines neurales\"",
   "titre_presse": "Le cerveau des céphalopodes est abreuvé en neurones par des \"fontaines neurales\"",
@@ -362,26 +819,6 @@
   "scenario_date": null
  },
  {
-  "id": "le-congres-americain-approuve-des-restrictions-sur-l-exporta",
-  "titre": "Le Congrès américain vote des restrictions sur l'exportation de puces vers la Chine",
-  "titre_presse": "Le Congrès américain approuve des restrictions sur l’exportation de puces informatiques ; Pékin promet une réponse « vigoureuse »",
-  "domaine": "International",
-  "domaine_slug": "international",
-  "date": "2026-12-22",
-  "resume": "Le Congrès américain a adopté un projet de loi imposant des restrictions sur l'exportation de puces informatiques vers la Chine. Le texte doit encore être signé par le président Donald Trump.",
-  "source": "Al Jazeera, Asia Times, BBC",
-  "liens": [
-   "https://www.scmp.com/news/china/diplomacy/article/3378908/us-congress-passes-sweeping-chip-export-controls-targeting-china-pending-trumps-signature"
-  ],
-  "une": true,
-  "importance": "haute",
-  "importance_note": 5,
-  "scenario_existe": false,
-  "scenario_url": null,
-  "scenario_statut": "veille",
-  "scenario_date": null
- },
- {
   "id": "apod-2026-december-22-stars-dance-and-sing-with-gaia",
   "titre": "L'image du jour de la NASA : les étoiles dansent et chantent avec Gaia",
   "titre_presse": "APOD: 2026 December 22 – Stars Dance and Sing with Gaia",
@@ -396,6 +833,26 @@
   "une": false,
   "importance": "normale",
   "importance_note": 1,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
+  "id": "us-passes-bill-to-ban-prediction-market-bets-on-death-and-wa",
+  "titre": "Les États-Unis adoptent une loi interdisant les paris sur la mort et la guerre",
+  "titre_presse": "US passes bill to ban prediction market bets on death and war",
+  "domaine": "Économie",
+  "domaine_slug": "economie-entreprises",
+  "date": "2026-12-22",
+  "resume": "Le Congrès américain a adopté une loi interdisant les paris sur les plateformes de prédiction concernant la mort et la guerre. Cette mesure répond à des inquiétudes après que des utilisateurs ont profité de paris controversés.",
+  "source": "BBC, Engadget, Financial Times",
+  "liens": [
+   "https://www.bbc.co.uk/news/articles/c6y88941pj2vo?at_medium=RSS&at_campaign=rss"
+  ],
+  "une": false,
+  "importance": "normale",
+  "importance_note": 3,
   "scenario_existe": false,
   "scenario_url": null,
   "scenario_statut": "veille",
@@ -423,12 +880,12 @@
  },
  {
   "id": "conseil-de-securite-au-soudan-la-guerre-gagne-du-terrain-ent",
-  "titre": "Conseil de sécurité : au Soudan, la guerre gagne du terrain, entre frappes de drones et déplacements de population",
+  "titre": "Le Conseil de sécurité de l'ONU appelle à protéger les civils au Soudan",
   "titre_presse": "Conseil de sécurité : au Soudan, la guerre gagne du terrain, entre frappes de drones et déplacements de population",
   "domaine": "International",
   "domaine_slug": "international",
   "date": "2026-12-22",
-  "resume": "La guerre continue de gagner du terrain au Soudan et la crise humanitaire s’aggrave.",
+  "resume": "Le Conseil de sécurité s'est réuni lundi face à l'aggravation de la guerre au Soudan, avec des frappes de drones et des déplacements de population. La crise humanitaire s'aggrave et les combats s'étendent à de nouvelles régions.",
   "source": "Nations unies, RFI",
   "liens": [
    "https://www.rfi.fr/fr/afrique/20261222-guerre-au-soudan-le-conseil-de-s%C3%A9curit%C3%A9-de-l-onu-appelle-%C3%A0-prot%C3%A9ger-les-civils",
@@ -436,28 +893,6 @@
   ],
   "une": false,
   "importance": "normale",
-  "importance_note": 3,
-  "scenario_existe": false,
-  "scenario_url": null,
-  "scenario_statut": "veille",
-  "scenario_date": null
- },
- {
-  "id": "elon-musk-et-spacex-dotent-les-comptes-trump-pour-les-enfant",
-  "titre": "Elon Musk et SpaceX dotent les comptes Trump pour enfants de 20 milliards d'euros en actions",
-  "titre_presse": "Elon Musk et SpaceX dotent les \"comptes Trump\" pour les enfants américains de 20 milliards d'euros en actions",
-  "domaine": "Économie",
-  "domaine_slug": "economie-entreprises",
-  "date": "2026-12-22",
-  "resume": "Donald Trump a annoncé que chaque « compte Trump », un portefeuille d'investissement pour mineurs américains, recevra deux actions de SpaceX. Ce don d'Elon Musk et de son entreprise représente environ 13 milliards de dollars déposés sur ces comptes.",
-  "source": "BBC, Financial Times, France Info",
-  "liens": [
-   "https://www.franceinfo.fr/monde/usa/elon-musk-et-spacex-dotent-les-comptes-trump-pour-les-enfants-americains-de-20-milliards-d-euros-en-actions_8339210.html#xtor=RSS-3-[lestitres]",
-   "https://www.franceinfo.fr/monde/usa/elon-musk-et-spacex-dotent-les-comptes-trump-pour-les-enfants-americains-de-20-milliards-d-euros-en-actions_8339210.html#xtor=RSS-3-%5Bmonde%5D",
-   "https://www.bbc.co.uk/news/articles/crlyy43184q7o?at_medium=RSS&at_campaign=rss"
-  ],
-  "une": false,
-  "importance": "haute",
   "importance_note": 3,
   "scenario_existe": false,
   "scenario_url": null,
@@ -481,6 +916,47 @@
   "une": false,
   "importance": "haute",
   "importance_note": 4,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
+  "id": "onu-le-conseil-de-securite-recommande-de-nommer-catherine-po",
+  "titre": "Le Conseil de sécurité recommande Catherine Pollard comme secrétaire générale par intérim de l'ONU",
+  "titre_presse": "ONU: le Conseil de sécurité recommande de nommer Catherine Pollard secrétaire générale par intérim",
+  "domaine": "International",
+  "domaine_slug": "international",
+  "date": "2026-12-22",
+  "resume": "Le Conseil de sécurité de l'ONU a recommandé la diplomate guyanienne Catherine Pollard pour assurer la direction par intérim des Nations unies. Sa nomination doit encore être confirmée par l'Assemblée générale.",
+  "source": "Al Jazeera, Euronews, France 24",
+  "liens": [
+   "https://www.franceinfo.fr/monde/onu/la-diplomate-du-guyana-catherine-pollard-recommandee-par-le-conseil-de-securite-pour-diriger-l-onu-par-interim_8339192.html#xtor=RSS-3-%5Bmonde%5D",
+   "https://www.france24.com/fr/am%C3%A9riques/20261221-conseil-s%C3%A9curit%C3%A9-onu-d%C3%A9signe-catherine-pollard-pour-presidence-par-interim-guterres"
+  ],
+  "une": false,
+  "importance": "haute",
+  "importance_note": 4,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
+  "id": "el-ni-o-watch-the-impacts-around-the-world-this-week",
+  "titre": "El Niño : inondations, sécheresse et chaleur inhabituelle dans le monde",
+  "titre_presse": "El Niño watch: The impacts around the world this week",
+  "domaine": "Sciences",
+  "domaine_slug": "sciences-environnement",
+  "date": "2026-12-22",
+  "resume": "Cette semaine, des inondations meurtrières en Équateur et Tanzanie, une sécheresse d'urgence aux Fidji et une chaleur inhabituelle en Thaïlande sont attribuées à El Niño. Ce phénomène record rappelle son potentiel destructeur.",
+  "source": "Phys.org",
+  "liens": [
+   "https://phys.org/news/2026-12-el-nio-impacts-world-week.html"
+  ],
+  "une": false,
+  "importance": "normale",
+  "importance_note": 2,
   "scenario_existe": false,
   "scenario_url": null,
   "scenario_statut": "veille",
@@ -523,6 +999,27 @@
   "une": false,
   "importance": "haute",
   "importance_note": 4,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
+  "id": "greece-s-mykonos-celebrates-the-enduring-legacy-of-petros-th",
+  "titre": "Mykonos célèbre les 70 ans de Pétros le Pélican, sa mascotte emblématique",
+  "titre_presse": "Greece’s Mykonos celebrates the enduring legacy of Petros the Pelican, its most famous resident",
+  "domaine": "Culture",
+  "domaine_slug": "culture-divertissement",
+  "date": "2026-12-22",
+  "resume": "L'île grecque de Mykonos célèbre le 70e anniversaire de Pétros le Pélican, sa mascotte bien-aimée. Ce symbole local a posé avec des célébrités et des touristes.",
+  "source": "Phys.org, Straits Times",
+  "liens": [
+   "https://www.straitstimes.com/world/europe/greeces-mykonos-celebrates-the-enduring-legacy-of-petros-the-pelican-its-most-famous-resident",
+   "https://phys.org/news/2026-12-mykonos-celebrates-legacy-petros-pelican.html"
+  ],
+  "une": false,
+  "importance": "normale",
+  "importance_note": 1,
   "scenario_existe": false,
   "scenario_url": null,
   "scenario_statut": "veille",
@@ -650,8 +1147,8 @@
   "importance_note": 4,
   "scenario_existe": false,
   "scenario_url": null,
-  "scenario_statut": "veille",
-  "scenario_date": null
+  "scenario_statut": "prevu",
+  "scenario_date": "2026-12-24"
  },
  {
   "id": "cyberattaque-contre-la-commission-de-la-carte-de-presse-les-",
@@ -986,13 +1483,35 @@
   "scenario_date": null
  },
  {
+  "id": "guerre-en-ukraine-la-russie-intensifie-les-transferts-vers-k",
+  "titre": "Le renseignement américain attribue à la Russie l'explosion d'une usine d'armement en Serbie",
+  "titre_presse": "Guerre en Ukraine : La Russie intensifie les transferts vers Kaliningrad et son ombre plane sur l’explosion à Belgrade",
+  "domaine": "International",
+  "domaine_slug": "international",
+  "date": "2026-12-21",
+  "resume": "Les services de renseignement américains soupçonnent le GRU russe d'être à l'origine de l'explosion d'une usine de munitions près de Belgrade, qui a fait 16 morts. Cette accusation intervient une semaine avant l'élection présidentielle en Serbie.",
+  "source": "20 Minutes, Eurotopics, France 24",
+  "liens": [
+   "https://www.lefigaro.fr/international/les-renseignements-americains-attribuent-a-la-russie-les-explosions-dans-une-usine-d-armement-en-serbie-qui-ont-fait-16-morts-et-1700-blesses-20261219",
+   "https://www.liberation.fr/international/europe/explosion-en-serbie-le-renseignement-americain-pointe-du-doigt-la-russie-selon-le-new-york-times-20261220_3BPVPGYJCFG2VJAJFHCVVKSVCM/",
+   "https://www.france24.com/fr/europe/20261220-le-renseignement-am%C3%A9ricain-soup%C3%A7onne-moscou-derri%C3%A8re-l-explosion-meurtri%C3%A8re-en-serbie"
+  ],
+  "une": false,
+  "importance": "haute",
+  "importance_note": 4,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
   "id": "ikea-une-cyberattaque-expose-les-donnees-personnelles-de-cli",
   "titre": "Ikea : une cyberattaque expose les données personnelles de clients de plusieurs pays",
   "titre_presse": "Ikea : une cyberattaque expose les données personnelles de clients de plusieurs pays",
   "domaine": "Politique",
   "domaine_slug": "politique-institutions",
   "date": "2026-12-21",
-  "resume": "",
+  "resume": "Une cyberattaque a visé un prestataire d'Ikea, compromettant les noms et adresses e-mail de clients ayant publié des avis en ligne. Les clients d'Ikea et de Fnac-Darty sont concernés.",
   "source": "20 Minutes, Euronews, France Info",
   "liens": [
    "https://www.lefigaro.fr/secteur/high-tech/ikea-une-cyberattaque-expose-les-donnees-personnelles-de-clients-de-plusieurs-pays-20261221",
@@ -1045,6 +1564,28 @@
   "une": false,
   "importance": "normale",
   "importance_note": 2,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
+  "id": "un-desengagement-progressif-de-l-etat-les-elus-du-sport-tres",
+  "titre": "Les élus du sport inquiets après l'adoption du budget 2027 en France",
+  "titre_presse": "\"Un désengagement progressif de l'Etat\": les élus du sport très inquiets après l'adoption du budget 2027 en France",
+  "domaine": "Politique",
+  "domaine_slug": "politique-institutions",
+  "date": "2026-12-21",
+  "resume": "L'Association des élus en charge du sport craint un désengagement de l'État après l'adoption du budget 2027, qui prévoit d'importantes baisses des montants alloués au sport. Les motions de censure de la gauche ont échoué, permettant l'adoption du budget.",
+  "source": "La Tribune, RMC Sport, Toute l'Europe",
+  "liens": [
+   "https://rmcsport.bfmtv.com/societe/un-desengagement-progressif-de-l-etat-les-elus-du-sport-tres-inquiets-apres-l-adoption-du-budget-2027-en-france_AV-202612210593.html",
+   "https://www.latribune.fr/article/economie/64338360234493/apres-celui-de-la-securite-sociale-le-budget-de-letat-a-ete-adopte",
+   "https://www.touteleurope.eu/vie-politique-des-etats-membres/les-budgets-2027-de-l-etat-et-de-la-securite-sociale-definitivement-adoptes/"
+  ],
+  "une": false,
+  "importance": "normale",
+  "importance_note": 3,
   "scenario_existe": false,
   "scenario_url": null,
   "scenario_statut": "veille",
@@ -1200,6 +1741,26 @@
   "scenario_date": null
  },
  {
+  "id": "cyberattaque-au-credit-mutuel-arkea-pourquoi-le-parquet-de-p",
+  "titre": "Neuf personnes mises en examen après la cyberattaque au Crédit mutuel Arkéa",
+  "titre_presse": "Cyberattaque au Crédit mutuel Arkéa : pourquoi le parquet de Paris rétropédale sur les 220 millions d'euros volés",
+  "domaine": "Économie",
+  "domaine_slug": "economie-entreprises",
+  "date": "2026-12-21",
+  "resume": "Neuf personnes ont été mises en examen pour le piratage des systèmes informatiques du Crédit mutuel Arkéa, avec un préjudice estimé à une centaine de millions d'euros. Cinq des suspects ont été placés en détention provisoire.",
+  "source": "Challenges, Le Monde, Le Monde Informatique",
+  "liens": [
+   "https://www.lemonde.fr/societe/article/2026/12/21/neuf-personnes-mises-en-examen-apres-la-cyberattaque-au-credit-mutuel-arkea-pour-un-prejudice-estime-a-une-centaine-de-millions-d-euros_6823843_3224.html"
+  ],
+  "une": false,
+  "importance": "haute",
+  "importance_note": 4,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
   "id": "artifical-general-intelligence-is-coming-taming-it-will-requ",
   "titre": "L'intelligence artificielle générale arrive : des réformes démocratiques sont nécessaires",
   "titre_presse": "Artifical general intelligence is coming: taming it will require democratic reforms",
@@ -1259,6 +1820,25 @@
   "scenario_statut": "veille",
   "scenario_date": null,
   "scenario_precedent_url": "archives/2026-09-13.html"
+ },
+ {
+  "id": "nous-ne-cederons-pas-a-la-violence-previent-gadi-eisenkot-apres-des-scenes-de-ch",
+  "titre": "Gadi Eisenkot prévient : « Nous ne céderons pas à la violence » après des scènes de chaos en Israël",
+  "titre_presse": "«Nous ne céderons pas à la violence» prévient Gadi Eisenkot après des scènes de chaos en Israël lors d’une manif pro-Nétanyahou",
+  "domaine": "International",
+  "domaine_slug": "international",
+  "date": "2026-12-22",
+  "resume": "Gadi Eisenkot a déclaré « Nous ne céderons pas à la violence » après des scènes de chaos lors d'une manifestation pro-Nétanyahou en Israël. Cette prise de position intervient dans un contexte de tensions.",
+  "source": "",
+  "liens": [],
+  "une": false,
+  "importance": "normale",
+  "importance_note": null,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null,
+  "scenario_precedent_url": "archives/2026-12-14.html"
  },
  {
   "id": "allemagne-en-saxe-anhalt-l-afd-veut-soutenir-un-art-patriote",
@@ -1383,7 +1963,7 @@
   "scenario_existe": false,
   "scenario_url": null,
   "scenario_statut": "prevu",
-  "scenario_date": "2026-12-23"
+  "scenario_date": "2026-12-25"
  },
  {
   "id": "several-indians-among-12-killed-after-truck-collides-with-bu",
@@ -1908,7 +2488,7 @@
   "scenario_existe": false,
   "scenario_url": null,
   "scenario_statut": "prevu",
-  "scenario_date": "2026-12-23"
+  "scenario_date": "2026-12-25"
  },
  {
   "id": "ukraine-says-fresh-strikes-on-crimean-bridge-have-fully-cut-",
@@ -2917,7 +3497,7 @@
   ],
   "une": false,
   "importance": "normale",
-  "importance_note": 3,
+  "importance_note": 4,
   "scenario_existe": false,
   "scenario_url": null,
   "scenario_statut": "veille",
@@ -3126,8 +3706,8 @@
   "importance_note": 4,
   "scenario_existe": false,
   "scenario_url": null,
-  "scenario_statut": "veille",
-  "scenario_date": null
+  "scenario_statut": "prevu",
+  "scenario_date": "2026-12-25"
  },
  {
   "id": "hezbollah-supporters-protest-in-beirut-amid-stand-off-with-l",
@@ -4001,13 +4581,13 @@
  },
  {
   "id": "explosion-d-une-usine-de-munitions-en-serbie-la-russie-point",
-  "titre": "Le renseignement américain soupçonne la Russie dans l'explosion d'une usine en Serbie",
-  "titre_presse": "Explosion meurtrière en Serbie : le renseignement américain soupçonne une implication russe",
+  "titre": "Le renseignement américain attribue à la Russie l'explosion d'une usine d'armement en Serbie",
+  "titre_presse": "Guerre en Ukraine : La Russie intensifie les transferts vers Kaliningrad et son ombre plane sur l’explosion à Belgrade",
   "domaine": "International",
   "domaine_slug": "international",
   "date": "2026-12-21",
-  "resume": "Les renseignements américains attribuent aux services secrets russes l'explosion meurtrière dans une usine d'armement en Serbie. Cette accusation intervient alors que la Serbie s'apprête à élire un nouveau président.",
-  "source": "Euronews, Eurotopics, France 24",
+  "resume": "Les services de renseignement américains soupçonnent le GRU russe d'être à l'origine de l'explosion d'une usine de munitions près de Belgrade, qui a fait 16 morts. Cette accusation intervient une semaine avant l'élection présidentielle en Serbie.",
+  "source": "20 Minutes, Euronews, Eurotopics",
   "liens": [
    "https://www.lemonde.fr/international/article/2026/12/19/les-renseignements-americains-attribuent-aux-services-secrets-russes-les-explosions-meurtrieres-dans-une-usine-serbe-selon-le-new-york-times_6823446_3210.html",
    "https://www.lefigaro.fr/international/les-renseignements-americains-attribuent-a-la-russie-les-explosions-dans-une-usine-d-armement-en-serbie-qui-ont-fait-16-morts-et-1700-blesses-20261219",
@@ -6140,7 +6720,7 @@
   "scenario_existe": false,
   "scenario_url": null,
   "scenario_statut": "prevu",
-  "scenario_date": "2026-12-24"
+  "scenario_date": "2026-12-27"
  },
  {
   "id": "le-renvoi-en-proces-de-gerard-depardieu-pour-un-viol-dont-l-",
