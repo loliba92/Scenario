@@ -1118,6 +1118,11 @@
   .qz-score{ margin:4px 0; color:var(--paper-dim); font-family:"JetBrains Mono",monospace; }
   .qz-score b{ font-family:"Fraunces",Georgia,serif; font-size:3.4rem; color:var(--paper); }
   .qz-mot{ margin:0 0 18px; font-size:1.1rem; color:var(--paper); }
+  .qz-partage{ margin:24px 0 16px; }
+  .qz-res{ display:flex; flex-wrap:wrap; justify-content:center; gap:8px; }
+  .qz-r{ font:inherit; font-family:"JetBrains Mono",monospace; font-size:.72rem; letter-spacing:.06em; text-transform:uppercase; color:var(--gold);
+    background:none; border:1px solid var(--gold); border-radius:999px; padding:8px 14px; cursor:pointer; text-decoration:none; }
+  .qz-r:hover{ background:color-mix(in srgb,var(--gold) 12%,transparent); }
   @media (max-width:520px){ .qz-q{ font-size:1.15rem; } .qz-c{ padding:12px 14px; font-size:.92rem; } }
 
 </style>
@@ -1219,8 +1224,24 @@
     var mot = r === 1 ? 'Sans faute.' : r >= .7 ? 'Très bien.' : r >= .4 ? 'Pas mal.' : 'Il reste de quoi apprendre.';
     zone.innerHTML = '<div class="qz-fin"><p class="qz-genre">Votre score</p><p class="qz-score"><b>' + score + '</b>/' + questions.length + '</p>'
       + '<p class="qz-mot">' + mot + '</p><button type="button" class="qz-go" id="qz-rejouer">Rejouer avec d’autres questions</button>'
+      + partage(score + '/' + questions.length)
       + '<p class="qz-plus"><a href="glossaire.html">Le lexique</a> · <a href="archives.html">Les éditions</a></p></div>';
     var b = document.getElementById('qz-rejouer'); b.focus({ preventScroll: true }); haut(); b.addEventListener('click', partie);
+    var pb = document.getElementById('qz-partager');
+    pb.addEventListener('click', function () {
+      var t = pb.getAttribute('data-texte'), u = 'https://lesscenarios.fr/quiz.html';
+      if (navigator.share) { navigator.share({ title: 'Le quiz de l’actualité', text: t, url: u }).catch(function () {}); return; }
+      if (navigator.clipboard) navigator.clipboard.writeText(t + ' ' + u).then(function () { pb.textContent = 'Lien copié'; });
+    });
+  }
+  function partage(note) {               // la note seulement : ni les questions ni les réponses
+    var t = 'J’ai eu ' + note + ' au quiz de l’actualité de Scénario. Et vous ?', u = encodeURIComponent('https://lesscenarios.fr/quiz.html'), e = encodeURIComponent(t);
+    var liens = [['X', 'https://x.com/intent/post?text=' + e + '&url=' + u], ['Bluesky', 'https://bsky.app/intent/compose?text=' + e + '%20' + u],
+                 ['Facebook', 'https://www.facebook.com/sharer/sharer.php?u=' + u], ['LinkedIn', 'https://www.linkedin.com/sharing/share-offsite/?url=' + u],
+                 ['WhatsApp', 'https://wa.me/?text=' + e + '%20' + u]];
+    return '<div class="qz-partage"><p class="qz-genre">Partager ma note</p><div class="qz-res">'
+      + '<button type="button" class="qz-r" id="qz-partager" data-texte="' + esc(t) + '">Partager</button>'
+      + liens.map(function (l) { return '<a class="qz-r" target="_blank" rel="noopener" href="' + l[1] + '">' + l[0] + '</a>'; }).join('') + '</div></div>';
   }
   function partie() { questions = tirer(); k = 0; score = 0; afficher(); }
   document.getElementById('qz-start').addEventListener('click', partie);

@@ -63,6 +63,13 @@ class QuizTest(unittest.TestCase):
         self.assertIn('href="https://lesscenarios.fr/quiz.html"', page)
         self.assertIn("var B = JSON.parse", page)
 
+    def test_partage_de_la_note_sur_les_reseaux(self):
+        page = quiz.rendre_page({"lex": [], "actu": []})
+        for reseau in ("x.com/intent/post", "bsky.app/intent/compose", "facebook.com/sharer", "linkedin.com/sharing", "wa.me/"):
+            self.assertIn(reseau, page)
+        self.assertIn("navigator.share", page)
+        self.assertIn("Partager ma note", page)
+
     def test_seulement_les_mots_courants(self):
         lex = [{"t": "inflation", "d": "x"}, {"t": "dysprosium", "d": "y"}, {"t": "aura", "d": "z"}]
         docs = [quiz._plat("L'inflation recule ; aura-t-on une baisse ?")] * 3 + [quiz._plat("Le dysprosium")]
