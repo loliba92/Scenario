@@ -47,7 +47,7 @@ SITEMAP = ROOT / "sitemap.xml"
 URL = "https://lesscenarios.fr/actualite.html"
 
 MODELE = "deepseek/deepseek-v4-flash"   # rédaction : modèle par défaut du dépôt (CLAUDE.md) ; jamais Claude par défaut
-MODELE_VERIF = "google/gemini-3.7-flash"  # relecture indépendante (même paire que docs/a-venir.md)
+MODELE_VERIF = MODELE                     # relecture sur DeepSeek aussi (choix du propriétaire, 22 décembre 2026 : coût) ; avant : google/gemini-3.7-flash
 LOT = 12                                # sujets expliqués par appel
 JOURS_CONSERVES = 7
 MAX_LIENS = 3
