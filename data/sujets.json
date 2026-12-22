@@ -1,7 +1,7 @@
 {
   "version": 2,
   "meta": {
-    "md_sha256": "6eecce656e7c75f7a389cbc527340b31c5581cf3a8ded4748b3bf8a60dd54538"
+    "md_sha256": "1a76dbaccebfced1ddabe9ec5d8242cc6818186e478e2137a5ccbcd49f270b09"
   },
   "preambule": "# Sujets prioritaires — Scénario\n\nCe fichier pilote le choix des sujets. **Avant l'auto-sélection**, la routine lit ce fichier :\nelle prend le **premier sujet non coché** de la section qui correspond au **registre du jour**,\nle traite (en gardant le format et les restrictions habituelles), puis **coche la case**.\nSi la section du jour est vide ou tout est coché → elle repasse en **auto-sélection normale**.\n\n**Comment l'utiliser :**\n- L'ordre = l'ordre de priorité (le sujet le plus haut est traité en premier).\n- `- [ ]` = à traiter · `- [x]` = déjà publié (la routine coche toute seule).\n- Ajoute / réordonne / supprime des lignes quand tu veux.\n- Une ligne dans « 🔥 Priorité absolue » passe **avant tout**, quel que soit le jour.\n\n> **Règle d'or — ne jamais l'oublier.** Chaque sujet est une **problématique à issue ouverte**, avec **3 scénarios derrière** (favorable / stable / dégradé). L'accroche peut être courte et percutante pour attraper le lecteur, mais la question posée doit **toujours pouvoir se trancher en trois scénarios chiffrés** — sinon, ce n'est pas un sujet pour Scénario.\n\n**Chaque sujet est un DOSSIER** (depuis le 1er octobre 2026) : sous sa ligne, des commentaires étiquetés donnent son\n`id`, son `contexte` (ce qui se passe, à vérifier), son `rationnel` (pourquoi ce sujet, pourquoi l'issue est ouverte),\nses `mots-clés` (de quoi chercher les articles), ses scénarios en brouillon, ses pistes de sources. Quand tu retiens un\nsujet : recopie son `id` exact dans `sujet.origine_id` du brief, lance tes recherches avec ses mots-clés, et vérifie ses\nfaits (jamais recopiés sans confirmation). `python scripts/edition/sujets.py prochain` affiche le dossier du sujet du jour.\n\n---",
   "sections": [
@@ -987,7 +987,7 @@
           "titre": "Cuba face à Trump : l'île peut-elle résister à une nouvelle escalade américaine ?",
           "question": "D'ici 2028, Cuba peut-elle résister à une escalade des pressions américaines, ou le régime va-t-il s'effondrer ou négocier ?",
           "tag": "Géopolitique",
-          "statut": "a_traiter",
+          "statut": "publie",
           "validation": "valide",
           "contexte": "Le 21 décembre 2026, le président cubain Miguel Diaz-Canel répond aux menaces du président américain Donald Trump, qui a prédit des événements « spectaculaires » sur l'île dans les deux prochaines années. La Havane dénonce une « guerre multidimensionnelle » menée par Washington, mêlant sanctions, désinformation et pressions. Cuba promet « l'enfer sur terre pour tout envahisseur ». L'économie cubaine est déjà affaiblie par un blocus américain et une chute du PIB de 12 %.",
           "rationnel": "La question : D'ici 2028, Cuba peut-elle résister à une escalade des pressions américaines, ou le régime va-t-il s'effondrer ou négocier ? L'issue est ouverte car Donald Trump a prédit des événements « spectaculaires » à Cuba dans les deux prochaines années, tandis que Miguel Diaz-Canel promet « l'enfer sur terre » à tout agresseur. Les forces en présence sont un embargo américain renforcé, une économie cubaine exsangue (PIB en chute de 12 % selon un titre déjà en file), et une possible intervention militaire américaine. Le scénario favorable serait une résistance du régime grâce à des alliés (Chine, Russie) ; le stable, un statu quo avec sanctions ; le dégradé, un effondrement ou une intervention. L'enjeu pour un lecteur français est la stabilité des Caraïbes et les conséquences migratoires et diplomatiques.",
@@ -1030,8 +1030,8 @@
           "note": "Origine : flux RSS du 2026-12-21 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 4 média(s) : France Culture, Le Monde, Libération, Radio-Canada. Pays : CA, FR. Registre de veille : geopolitique. Score de priorité 82/100 (rang 4). Titre d'origine : « Cuba riposte aux menaces de Trump en promettant «l’enfer sur terre» à tout agresseur ». Articles de départ : https://www.lemonde.fr/international/article/2026/12/19/cuba-met-en-garde-contre-une-intervention-americaine-promettant-l-enfer-sur-terre-pour-tout-envahisseur_6823448_3210.html | https://www.liberation.fr/international/amerique/cuba-riposte-aux-menaces-de-trump-en-promettant-lenfer-sur-terre-a-tout-agresseur-20261220_RUPUMOBSAZBE3JI2NA3RIGCXKM/ | https://www.radiofrance.fr/franceculture/podcasts/avec-sciences/une-bacterie-intestinale-prometteuse-pour-lutter-contre-l-osteoporose-7569636 | https://ici.radio-canada.ca/article/info/2308619/cuba-riposte-donald-trump-invasion. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
           "donnees": null,
           "ajoute_le": "2026-12-21",
-          "publie_le": null,
-          "edition": null,
+          "publie_le": "2026-12-22",
+          "edition": "2026-12-22",
           "enrichi_le": null
         },
         {
