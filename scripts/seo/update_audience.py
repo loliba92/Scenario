@@ -229,6 +229,56 @@ def build_sparkline_svg(values, width=84, height=26):
     )
 
 
+def couts_par_jour(history, aujourdhui):
+    """[(date, coût)] : écart entre deux relevés, la journée en cours exclue (elle n'est pas terminée)."""
+    h = sorted(history, key=lambda e: e["date"])
+    return [(date.fromisoformat(b["date"]), max(0.0, b["total_usage"] - a["total_usage"]))
+            for a, b in zip(h, h[1:]) if b["date"] < aujourdhui]
+
+
+def graphique_couts(history, aujourdhui):
+    """Coût par jour (barres) et moyenne mobile sur 7 jours (courbe), en SVG sans script. Vide avant 7 jours de relevés."""
+    jours = couts_par_jour(history, aujourdhui)
+    if len(jours) < 7:
+        return ""
+    W, H, G, D, T, B = 700, 240, 44, 6, 8, 30
+    moyennes = [(i, sum(v for _, v in jours[i - 6:i + 1]) / 7) for i in range(6, len(jours))]
+    haut = max(v for _, v in jours)
+    pas = next(p for p in (0.25, 0.5, 1, 2, 5, 10, 25, 50, 100) if haut / p <= 6)
+    ymax = pas * max(1, -(-haut // pas))
+    lc = (W - G - D) / len(jours)
+
+    def x(i):
+        return G + (i + 0.5) * lc
+
+    def y(v):
+        return T + (H - T - B) * (1 - v / ymax)
+
+    def usd(v):
+        return f"{v:.2f}".replace(".", ",") + " $"
+
+    svg = []
+    for k in range(int(round(ymax / pas)) + 1):
+        v = k * pas
+        svg.append(f'<line x1="{G}" x2="{W - D}" y1="{y(v):.1f}" y2="{y(v):.1f}" stroke="var(--hairline)"/>'
+                   f'<text x="{G - 6}" y="{y(v) + 4:.1f}" text-anchor="end">{f"{v:g}".replace(".", ",")} $</text>')
+    for i, (j, v) in enumerate(jours):
+        if j.day == 1:
+            svg.append(f'<text x="{x(i):.1f}" y="{H - 8}" text-anchor="middle">1er {MONTHS_FULL[j.month - 1]}</text>')
+        svg.append(f'<rect x="{x(i) - lc * 0.35:.1f}" y="{y(v):.1f}" width="{lc * 0.7:.1f}" height="{H - B - y(v):.1f}" fill="var(--paper-dim)" opacity=".35"/>')
+    points = " ".join(f"{x(i):.1f},{y(m):.1f}" for i, m in moyennes)
+    svg.append(f'<polyline points="{points}" fill="none" stroke="var(--gold)" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>')
+    svg.append(f'<circle cx="{x(moyennes[-1][0]):.1f}" cy="{y(moyennes[-1][1]):.1f}" r="4" fill="var(--gold)"/>')
+    moy = dict(moyennes)
+    for i, (j, v) in enumerate(jours):        # zones de survol, au-dessus du tracé
+        info = f"{fmt_long(j)} : {usd(v)}" + (f" (moyenne sur 7 jours : {usd(moy[i])})" if i in moy else "")
+        svg.append(f'<rect x="{G + i * lc:.1f}" y="{T}" width="{lc:.1f}" height="{H - T - B}" fill="transparent"><title>{info}</title></rect>')
+    resume = f"Coût OpenRouter par jour. Moyenne sur 7 jours au {fmt_long(jours[-1][0])} : {usd(moyennes[-1][1])}"
+    return (f'<p class="cost-legende"><span class="cl-moy">Moyenne sur 7 jours : <strong>{usd(moyennes[-1][1])}</strong></span>'
+            f'<span class="cl-jour">Coût du jour</span></p>'
+            f'<svg viewBox="0 0 {W} {H}" role="img" aria-label="{resume}">{"".join(svg)}</svg>')
+
+
 def fmt_long(d):
     return f"{d.day} {MONTHS_FULL[d.month - 1]} {d.year}"
 
@@ -971,6 +1021,13 @@ def update_dashboard(cumulative, weekly, kpis, end_date, agenda_cards, agenda_la
         rf"\g<1>{cumul_y_max}\g<2>", script_text, count=1,
     )
     html = html[: script_m.start(1)] + script_text + html[script_m.end(1):]
+
+    if OPENROUTER_COST_HISTORY.exists():
+        graph = graphique_couts(json.loads(OPENROUTER_COST_HISTORY.read_text(encoding="utf-8")), end_date.isoformat())
+        html, n = re.subn(r"(<!-- COUT-GRAPH:START -->).*?(<!-- COUT-GRAPH:END -->)",
+                          lambda m: m.group(1) + graph + m.group(2), html, count=1, flags=re.S)
+        if n != 1:
+            raise RuntimeError("dashboard.html : repères COUT-GRAPH introuvables")
 
     html = render_queue_sections(html, agenda_cards, agenda_later, priority_line, autonomy_rows)
 
