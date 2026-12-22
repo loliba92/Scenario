@@ -501,28 +501,28 @@
    "variation": 7
   },
   "2026-12-22": {
-   "score": 19,
+   "score": 21,
    "etiquette": "Prudence",
-   "nb": 72,
+   "nb": 103,
    "cote": "off",
    "facteurs": [
     {
-     "id": "greenland-leader-feared-being-seized-by-u-s-like-venezuela-s",
-     "titre": "Le Groenland s'était préparé à ce que les États-Unis s'emparent de son Premier ministre comme Maduro",
+     "id": "restrictions-sur-l-exportation-des-puces-americaines-pekin-m",
+     "titre": "Restrictions sur l'exportation des puces américaines : Pékin menace de prendre des \"contre-mesures\"",
      "sens": "off",
      "facteur": "avis du modèle",
-     "part": 6
+     "part": 5
     },
     {
-     "id": "40-de-chiffre-d-affaires-en-moins-avant-noel-la-double-peine",
-     "titre": "Les commerçants ont perdu 40 % de leur chiffre d'affaires avant Noël à cause des manifestations",
+     "id": "serbie-apres-les-explosions-moscou-et-les-occidentaux-en-riv",
+     "titre": "Serbie : après les explosions, Moscou et les Occidentaux en rivalité",
      "sens": "off",
      "facteur": "avis du modèle",
-     "part": 4
+     "part": 5
     },
     {
-     "id": "mystery-mers-cases-in-china-prompt-concern-over-how-it-is-sp",
-     "titre": "Trois cas de MERS confirmés en Chine, dont un décès, depuis 2015",
+     "id": "drone-strike-in-iraq-kills-at-least-four-as-iran-hits-kuwait",
+     "titre": "Une frappe de drone en Irak tue au moins quatre personnes alors que l'Iran frappe une base au Koweït",
      "sens": "off",
      "facteur": "avis du modèle",
      "part": 4
@@ -530,17 +530,17 @@
    ],
    "cotes": {
     "off": [
-     "Le Groenland s'était préparé à ce que les États-Unis s'emparent de son Premier ministre comme Maduro",
-     "Les commerçants ont perdu 40 % de leur chiffre d'affaires avant Noël à cause des manifestations",
-     "Trois cas de MERS confirmés en Chine, dont un décès, depuis 2015"
+     "Restrictions sur l'exportation des puces américaines : Pékin menace de prendre des \"contre-mesures\"",
+     "Serbie : après les explosions, Moscou et les Occidentaux en rivalité",
+     "Une frappe de drone en Irak tue au moins quatre personnes alors que l'Iran frappe une base au Koweït"
     ],
     "on": [
      "SpaceX réussit le décollage de sa fusée Starship et rattrape un étage",
-     "SpaceX offre des millions d'actions à des comptes pour enfants américains",
-     "Les États-Unis adoptent une loi interdisant les paris sur la mort et la guerre"
+     "L'Ukraine a touché une première cible russe avec un missile balistique local, annonce Zelenskyy",
+     "SpaceX rattrape le premier étage de Starship après son lancement"
     ]
    },
-   "variation": 2
+   "variation": 4
   }
  }
 }
