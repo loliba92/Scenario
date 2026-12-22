@@ -18,7 +18,7 @@ ROOT = Path(__file__).resolve().parents[2]
 SORTIE = ROOT / "climat.html"
 URL = "https://lesscenarios.fr/climat.html"
 TITRE = "Le climat des nouvelles : prudence ou appétit — Scénario"
-DESCRIPTION = ("Un score de 0 à 100 tiré de toutes les actualités des trois derniers jours : "
+DESCRIPTION = ("Un score de 0 à 100 tiré de toutes les actualités du jour : "
                "les nouvelles poussent-elles à la prudence ou à l'appétit pour le risque ? Mis à jour chaque jour.")
 
 
@@ -33,7 +33,7 @@ def methode() -> str:
         '<section class="actu-bloc" id="methode" aria-labelledby="t-me"><div class="wrap">'
         '<h2 class="actu-label" id="t-me">Méthode</h2>'
         '<dl class="cl-met">'
-        f'<dt>Périmètre</dt><dd>Les actualités des {climat.FENETRE_JOURS} derniers jours liées aux marchés ou à la géopolitique.</dd>'
+        f'<dt>Périmètre</dt><dd>Les actualités du jour liées aux marchés ou à la géopolitique.</dd>'
         '<dt>Sens</dt><dd>Un modèle de langage classe chaque sujet risk off (0) ou risk on (1).</dd>'
         f'<dt>Poids</dt><dd>Selon le nombre de médias qui le reprennent, plafonné à {climat.PLAFOND_MEDIAS}.</dd>'
         f'<dt>Score</dt><dd>Moyenne pondérée, de 0 à 100. Risk off sous {climat.SEUIL_PRUDENCE}, risk on au-dessus de {climat.SEUIL_APPETIT}.</dd>'
@@ -69,7 +69,7 @@ def actualites_lues(donnees: dict) -> str:
         items += (f'<details class="cl-plus"><summary>Les {len(reste)} autres</summary>'
                   f'<ul class="cl-lues">{"".join(li(p_, it) for p_, it in reste)}</ul></details>')
     return ('<section class="actu-bloc" id="lues" aria-labelledby="t-lu"><div class="wrap">'
-            f'<h2 class="actu-label" id="t-lu">Sujets lus<span class="actu-fen"> · {len(lignes)} · {climat.FENETRE_JOURS} jours</span></h2>'
+            f'<h2 class="actu-label" id="t-lu">Sujets lus<span class="actu-fen"> · {len(lignes)} · aujourd\'hui</span></h2>'
             '<p class="actu-regle">Classés par poids dans le score (0 à 100).</p>'
             f'{items}</div></section>')
 

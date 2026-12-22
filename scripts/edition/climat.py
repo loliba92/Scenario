@@ -167,7 +167,7 @@ CACHE_IA = ROOT / "data" / "climat-ia.json"
 VERSION_AVIS = 2                          # les avis d'une version plus ancienne (avec « neutre ») sont refaits
 MAX_PAR_PASSAGE = 250                     # garde-fou de coût : au plus 250 sujets soumis au modèle par passage (≈ 0,005 $)
 TAILLE_LOT = 20
-FENETRE_JOURS = 3                         # le score d'un jour moyenne les actualités de ce jour et des deux précédents (1 = le jour seul)
+FENETRE_JOURS = 1                         # « climat du jour » : les actualités du jour seulement (demande du propriétaire, 22 décembre 2026 ; 3 auparavant)
 CORRECTIONS = ROOT / "data" / "climat-corrections.json"   # sens imposé à la main : {"id-du-sujet": "on" | "off" | "neutre" (= ne compte pas)}
 
 

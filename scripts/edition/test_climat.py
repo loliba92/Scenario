@@ -292,14 +292,14 @@ class HistoriqueTest(unittest.TestCase):
             self.assertEqual(res["variation"], -100)
             self.assertEqual(sorted(c.charger(chemin)["jours"]), ["2026-12-09", "2026-12-10"])
 
-    def test_le_score_d_un_jour_moyenne_les_trois_derniers_jours(self):
+    def test_le_climat_du_jour_ne_compte_que_les_actualites_du_jour(self):
         don = {"genere_le": "2026-12-10", "jours": {"2026-12-08": [sujet(i, "on") for i in range(6)], "2026-12-09": [sujet(i + 10, "off") for i in range(6)],
                                                       "2026-12-10": [sujet(i + 20, "off") for i in range(6)]}}
         with tempfile.TemporaryDirectory() as d:
             chemin = Path(d) / "climat.json"
             res = c.mettre_a_jour(don, journal=lambda *_: None, chemin=chemin)
-            self.assertEqual(res["score"], 33)                                  # 6 « on » sur 18 sujets de même poids
-            self.assertEqual(res["nb"], 18)
+            self.assertEqual(res["score"], 0)                                   # la veille « on » ne compte pas
+            self.assertEqual(res["nb"], 6)
 
     def test_un_jour_trop_ancien_sort_de_la_fenetre(self):
         don = {"genere_le": "2026-12-10", "jours": {"2026-12-07": [sujet(i, "on") for i in range(6)], "2026-12-10": [sujet(i + 20, "off") for i in range(6)]}}
@@ -325,8 +325,8 @@ class CourbeTest(unittest.TestCase):
             don = {"genere_le": "2026-12-08", "jours": {j: [sujet(i + n * 10, e) for i in range(6)] for n, (j, e) in enumerate((("2026-12-06", "on"), ("2026-12-07", "on"), ("2026-12-08", "off")))}}
             c.mettre_a_jour(don, journal=lambda *_: None, chemin=chemin)
             histo = c.charger(chemin)
-            self.assertEqual({j: v["score"] for j, v in histo["jours"].items()}, {"2026-12-06": 100, "2026-12-07": 100, "2026-12-08": 67})   # fenêtre de 3 jours
-            self.assertEqual([v["variation"] for v in histo["jours"].values()], [None, 0, -33])
+            self.assertEqual({j: v["score"] for j, v in histo["jours"].items()}, {"2026-12-06": 100, "2026-12-07": 100, "2026-12-08": 0})    # chaque jour pour lui-même
+            self.assertEqual([v["variation"] for v in histo["jours"].values()], [None, 0, -100])
 
     def test_courbe_avec_les_points_et_les_zones(self):
         svg = c.graphique(self.histo([30, 55, 70]))

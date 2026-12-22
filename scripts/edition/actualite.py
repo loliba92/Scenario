@@ -2669,6 +2669,10 @@ JS_LECTEUR = """<script>
     return (u || '').replace(/(ichef\\.bbci\\.co\\.uk\\/ace\\/standard\\/)\\d+(\\/)/, '$1976$2')
       .replace(/(img\\.lemde\\.fr\\/(?:[^\\/]+\\/){7})644\\/322\\/\\d+(\\/)/, '$11288/644/80$2');
   }
+  function friseEnBas(sc) {
+    var tp = sc.querySelector('.lect-temps'), bas = document.createElement('div'); bas.className = 'lect-rail-bas';
+    bas.appendChild(tp.querySelector('.lect-rail')); bas.appendChild(tp.querySelector('.lect-sens')); sc.appendChild(bas);
+  }
   function serrer(sc) {
     couche.classList.remove('serre1', 'serre2');
     if (window.matchMedia && window.matchMedia('(max-width:699px)').matches) {
@@ -2694,7 +2698,9 @@ JS_LECTEUR = """<script>
       var dj = cartes[i].getAttribute('data-date');
       sc.appendChild(frise(dj, 0, null));
       var cj2 = carteJour(dj); if (sens) cj2.classList.add(sens > 0 ? 'vers-ancien' : 'vers-recent');
-      sc.appendChild(cj2); serrer(sc);
+      sc.appendChild(cj2);
+      if (window.matchMedia('(max-width:699px)').matches) friseEnBas(sc);      // téléphone : la frise des jours en bas, comme sur les actualités
+      serrer(sc);
     }
     else {
       sc.appendChild(frise(cartes[i].getAttribute('data-date'), parseInt(cartes[i].getAttribute('data-imp') || '1', 10), cartes[i]));
@@ -2742,10 +2748,7 @@ JS_LECTEUR = """<script>
       Array.prototype.forEach.call(c.querySelectorAll('[id]'), function (n) { n.removeAttribute('id'); });
       sc.appendChild(c);
       var tp = sc.querySelector('.lect-temps');
-      if (photo && window.matchMedia('(max-width:699px)').matches && tp) {           // téléphone : la frise des jours descend sous le texte, pour laisser voir toute la photo
-        var bas = document.createElement('div'); bas.className = 'lect-rail-bas';
-        bas.appendChild(tp.querySelector('.lect-rail')); bas.appendChild(tp.querySelector('.lect-sens')); sc.appendChild(bas);
-      }
+      if (photo && window.matchMedia('(max-width:699px)').matches && tp) friseEnBas(sc);   // téléphone : la frise des jours descend sous le texte, pour laisser voir toute la photo
       // Téléphone : si la carte déborde, on serre d'abord un peu les textes puis les espaces, avant de laisser défiler.
       serrer(sc);
     }
