@@ -61,7 +61,7 @@ def questions_actu() -> list[dict]:
         qs = json.loads((RACINE / "data" / "quiz.json").read_text(encoding="utf-8")).get("questions") or []
     except (OSError, ValueError):
         return []
-    return [{"q": q["q"], "c": q["c"], "b": q["b"], "x": q.get("x", ""), "l": q.get("lien", ""), "j": q.get("jour", ""), "n": q.get("n") or 1}
+    return [{"q": q["q"], "c": q["c"], "b": q["b"], "x": q.get("x", ""), "l": q.get("lien", ""), "j": q.get("jour", ""), "n": q.get("n") or 1, "s": q.get("s", "")}
             for q in qs if isinstance(q.get("c"), list) and len(q["c"]) == 4 and q.get("b") in (0, 1, 2, 3)]
 
 
@@ -118,7 +118,7 @@ JS = """<script>
   }
   function actu(item) {
     var ok = item.c[item.b];
-    return { genre: 'L’actu', texte: item.q,
+    return { genre: 'L’actu', texte: item.q, sujet: item.s || '',
              choix: melange(item.c.map(function (c) { return { l: c, ok: c === ok }; })),
              apres: esc(item.x) + (item.l ? ' <a href="' + esc(item.l) + '">En savoir plus →</a>' : '') };
   }
@@ -153,7 +153,8 @@ JS = """<script>
     var q = questions[k];
     zone.innerHTML = '<p class="qz-cpt"><span>Question ' + (k + 1) + ' sur ' + questions.length + '</span><span>Score : ' + score + '</span></p>'
       + '<div class="qz-barre" aria-hidden="true"><span style="width:' + (100 * k / questions.length) + '%%"></span></div>'
-      + '<p class="qz-genre">' + esc(q.genre) + (q.genre === 'L’actu' ? ' · ' + NOMS[niveau] : '') + '</p><h2 class="qz-q" tabindex="-1">' + nb(q.texte) + '</h2>'
+      + '<p class="qz-genre">' + esc(q.genre) + (q.genre === 'L’actu' ? ' · ' + NOMS[niveau] : '') + '</p>'
+      + (q.sujet ? '<p class="qz-sujet">À propos de\u00a0: ' + nb(q.sujet) + '</p>' : '') + '<h2 class="qz-q" tabindex="-1">' + nb(q.texte) + '</h2>'
       + '<div class="qz-choix">' + q.choix.map(function (c, i) { return '<button type="button" class="qz-c" data-i="' + i + '">' + nb(c.l) + '</button>'; }).join('') + '</div>'
       + '<div class="qz-suite" hidden></div>';
     zone.querySelector('.qz-q').focus({ preventScroll: true }); haut();
@@ -235,6 +236,7 @@ CSS = """
   .qz-score b{ font-family:"Fraunces",Georgia,serif; font-size:3.4rem; color:var(--paper); }
   .qz-mot{ margin:0 0 18px; font-size:1.1rem; color:var(--paper); }
   .qz-partage{ margin:24px 0 16px; }
+  .qz-sujet{ margin:0 0 8px; color:var(--paper-dim); font-size:.9rem; line-height:1.45; }
   .qz-niv{ margin:6px 0 4px; } .qz-fin .qz-niv{ margin-top:24px; }
   .qz-niv-b{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; }
   .qz-n{ font:inherit; display:flex; flex-direction:column; gap:4px; align-items:flex-start; text-align:left; color:var(--paper); cursor:pointer;
