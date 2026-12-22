@@ -127,9 +127,11 @@ def visage_de(photo: Path) -> tuple[int, int] | None:
 
 
 def cadrage_actu(photo: Path, focus) -> str:
-    """Photo d'une actualité dans son cadre : le visage (sinon le point focal) reste au-dessus du texte, en remontant la photo
-    et en l'agrandissant un peu si nécessaire (jamais plus que ZOOM_MAX), sans jamais laisser de vide."""
-    fx, fy = (visage_de(photo) or (focus or (50, 30))[:2])
+    """Photo d'une actualité dans son cadre : un visage détecté reste au-dessus du texte, en remontant la photo et en
+    l'agrandissant un peu si nécessaire (jamais plus que ZOOM_MAX). Sans visage, pas d'agrandissement : le point focal
+    approximatif ne fait que décaler la photo. Jamais de vide."""
+    trouve = visage_de(photo)
+    fx, fy = (trouve or (focus or (50, 30))[:2])
     try:
         from PIL import Image
         with Image.open(photo) as im:
@@ -139,7 +141,7 @@ def cadrage_actu(photo: Path, focus) -> str:
     fx, fy = fx / 100, min(fy / 100, 0.95)
     base = max(LARGEUR / w, HAUTEUR_PHOTO_ACTU / h)
     z = 1.0
-    if fy * h * base > VISAGE_CIBLE_Y:              # trop bas : agrandir juste assez pour pouvoir remonter la photo
+    if trouve and fy * h * base > VISAGE_CIBLE_Y:   # visage trop bas : agrandir juste assez pour pouvoir remonter la photo
         z = min(ZOOM_MAX, max(1.0, (HAUTEUR_PHOTO_ACTU - VISAGE_CIBLE_Y) / ((1 - fy) * h * base)))
     wz, hz = w * base * z, h * base * z
     left = min(0.0, max(LARGEUR - wz, LARGEUR / 2 - fx * wz))

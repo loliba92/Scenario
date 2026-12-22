@@ -619,18 +619,24 @@ class CadrageImageTest(unittest.TestCase):
         self.assertLessEqual(p["left"], 0)
         self.assertGreaterEqual(p["left"] + p["width"], self.g.LARGEUR - 1)
 
-    def test_un_visage_bas_sur_une_photo_large_remonte_au_dessus_du_texte(self):
-        p = self.position(self.large, [50, 55])
+    def avec_visage(self, visage):
+        with unittest.mock.patch.object(self.g, "visage_de", return_value=visage):
+            p = self.position(self.large, None)
         self.couvre_le_cadre(p)
+        return p
+
+    def test_un_visage_bas_sur_une_photo_large_remonte_au_dessus_du_texte(self):
+        p = self.avec_visage((50, 55))
         self.assertAlmostEqual(p["top"] + 0.55 * p["height"], self.g.VISAGE_CIBLE_Y, delta=2)
 
     def test_jamais_agrandi_au_dela_de_la_limite(self):
-        p = self.position(self.large, [50, 90])
-        self.couvre_le_cadre(p)
-        self.assertLessEqual(p["height"], self.g.HAUTEUR_PHOTO_ACTU * self.g.ZOOM_MAX + 1)
+        self.assertLessEqual(self.avec_visage((50, 90))["height"], self.g.HAUTEUR_PHOTO_ACTU * self.g.ZOOM_MAX + 1)
 
     def test_visage_deja_haut_pas_d_agrandissement(self):
-        p = self.position(self.large, [50, 20])
+        self.assertEqual(round(self.avec_visage((50, 20))["height"]), self.g.HAUTEUR_PHOTO_ACTU)
+
+    def test_sans_visage_pas_d_agrandissement(self):
+        p = self.position(self.large, [50, 60])
         self.couvre_le_cadre(p)
         self.assertEqual(round(p["height"]), self.g.HAUTEUR_PHOTO_ACTU)
 
