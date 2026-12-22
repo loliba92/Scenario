@@ -561,7 +561,7 @@ def build_retry_reinforcement(errors):
     return "".join(parts)
 
 
-def call_openrouter(prompt, model, api_key, temperature=0.45, max_tokens=12000, timeout=180, tools=None):
+def call_openrouter(prompt, model, api_key, temperature=0.45, max_tokens=12000, timeout=180, tools=None, effort=None):
     """Incident réel du 14 septembre 2026 (premier vrai appel de test) :
     Claude Sonnet a tourné plus de 16 minutes sans jamais répondre, forçant
     une annulation manuelle du run — deux causes trouvées après coup :
@@ -646,6 +646,8 @@ def call_openrouter(prompt, model, api_key, temperature=0.45, max_tokens=12000, 
     # — corrigé côté appelant plutôt qu'ici (voir search_and_reestimate()).
     if "anthropic/" in model or "deepseek/" in model:
         body_dict["reasoning"] = {"enabled": False}
+    elif effort:                        # modèles à raisonnement obligatoire (Gemini) : on le réduit sans le couper
+        body_dict["reasoning"] = {"effort": effort}
     body = json.dumps(body_dict).encode()
     req = urllib.request.Request(OPENROUTER_URL, method="POST", data=body, headers={
         "Authorization": f"Bearer {api_key}",

@@ -1247,6 +1247,15 @@ class EconomiesTest(unittest.TestCase):
         self.assertIn("Cricket", a.prompt_explications([it]))
         self.assertIn("Cricket", a.prompt_traduction([it]))
 
+class RaisonnementReduitTest(unittest.TestCase):
+    def test_seuls_les_appels_gemini_reduisent_le_raisonnement(self):
+        import generate_daily_edition as g
+        for modele, attendu in (("google/gemini-3.7-flash", "low"), (a.MODELE, None)):
+            with unittest.mock.patch.object(g, "call_openrouter", return_value=({}, {})) as appel:
+                a._appel_modele(modele, "cle")("x")
+            self.assertEqual(appel.call_args.kwargs.get("effort"), attendu)
+
+
 if __name__ == "__main__":
     unittest.main()
 
