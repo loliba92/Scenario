@@ -279,9 +279,9 @@
    "variation": 29
   },
   "2026-12-17": {
-   "score": 31,
+   "score": 13,
    "etiquette": "Prudence",
-   "nb": 54,
+   "nb": 24,
    "cote": "off",
    "facteurs": [
     {
@@ -289,119 +289,119 @@
      "titre": "Syrie : au moins quatre Casques bleus de l'ONU tués par une frappe accidentelle d'Israël",
      "sens": "off",
      "facteur": "avis du modèle",
-     "part": 11
-    },
-    {
-     "id": "un-agent-federal-americain-inculpe-pour-le-meurtre-d-alex-pr",
-     "titre": "Un agent de l'immigration américain inculpé pour le meurtre d'Alex Pretti reste en fuite",
-     "sens": "off",
-     "facteur": "avis du modèle",
-     "part": 7
+     "part": 21
     },
     {
      "id": "russia-hits-ukraine-with-deadly-strikes-despite-start-of-pri",
      "titre": "La Russie frappe l'Ukraine malgré un échange de prisonniers",
      "sens": "off",
      "facteur": "avis du modèle",
-     "part": 4
-    }
-   ],
-   "variation": -22
-  },
-  "2026-12-18": {
-   "score": 34,
-   "etiquette": "Prudence",
-   "nb": 96,
-   "cote": "off",
-   "facteurs": [
-    {
-     "id": "syrie-au-moins-quatre-casques-bleus-de-l-onu-tues-dans-une-f",
-     "titre": "Syrie : au moins quatre Casques bleus de l'ONU tués par une frappe accidentelle d'Israël",
-     "sens": "off",
-     "facteur": "avis du modèle",
-     "part": 6
+     "part": 7
     },
     {
-     "id": "un-agent-federal-americain-inculpe-pour-le-meurtre-d-alex-pr",
-     "titre": "Un agent de l'immigration américain inculpé pour le meurtre d'Alex Pretti reste en fuite",
-     "sens": "off",
-     "facteur": "avis du modèle",
-     "part": 4
-    },
-    {
-     "id": "cisjordanie-occupee-le-gouvernement-eisenkot-valide-de-nouve",
-     "titre": "Israël valide la construction de 3 000 logements dans des colonies en Cisjordanie",
-     "sens": "off",
-     "facteur": "avis du modèle",
-     "part": 4
-    }
-   ],
-   "variation": 3
-  },
-  "2026-12-19": {
-   "score": 25,
-   "etiquette": "Prudence",
-   "nb": 90,
-   "cote": "off",
-   "facteurs": [
-    {
-     "id": "syrie-au-moins-quatre-casques-bleus-de-l-onu-tues-dans-une-f",
-     "titre": "Syrie : au moins quatre Casques bleus de l'ONU tués par une frappe accidentelle d'Israël",
-     "sens": "off",
-     "facteur": "avis du modèle",
-     "part": 6
-    },
-    {
-     "id": "l-administration-trump-approuve-la-vente-d-armes-a-israel-po",
-     "titre": "L'administration Trump approuve la vente d'armes à Israël pour près de 7 milliards de dollars",
-     "sens": "off",
-     "facteur": "avis du modèle",
-     "part": 4
-    },
-    {
-     "id": "cisjordanie-occupee-le-gouvernement-eisenkot-valide-de-nouve",
-     "titre": "Israël valide la construction de 3 000 logements dans des colonies en Cisjordanie",
+     "id": "au-g20-de-miami-donald-trump-fait-etalage-de-sa-proximite-av",
+     "titre": "Trump affiche sa proximité avec Poutine au G20 de Miami, au dam des Européens",
      "sens": "off",
      "facteur": "avis du modèle",
      "part": 3
     }
    ],
-   "variation": -9
+   "variation": -40
   },
-  "2026-12-20": {
-   "score": 26,
+  "2026-12-18": {
+   "score": 38,
    "etiquette": "Prudence",
-   "nb": 90,
+   "nb": 42,
    "cote": "off",
    "facteurs": [
-    {
-     "id": "l-administration-trump-approuve-la-vente-d-armes-a-israel-po",
-     "titre": "L'administration Trump approuve la vente d'armes à Israël pour près de 7 milliards de dollars",
-     "sens": "off",
-     "facteur": "avis du modèle",
-     "part": 5
-    },
     {
      "id": "cisjordanie-occupee-le-gouvernement-eisenkot-valide-de-nouve",
      "titre": "Israël valide la construction de 3 000 logements dans des colonies en Cisjordanie",
      "sens": "off",
      "facteur": "avis du modèle",
-     "part": 4
+     "part": 8
     },
     {
      "id": "italie-plusieurs-personnes-migrantes-sont-mortes-dans-un-nau",
      "titre": "Naufrage d'une embarcation de migrants près de Lampedusa : au moins 19 morts",
      "sens": "off",
      "facteur": "avis du modèle",
-     "part": 2
+     "part": 4
+    },
+    {
+     "id": "icc-seeks-venezuelan-military-officials-over-alleged-crimes-",
+     "titre": "La CPI délivre des mandats d'arrêt contre deux responsables vénézuéliens pour crimes contre l'humanité",
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "part": 3
     }
    ],
-   "variation": 1
+   "variation": 25
+  },
+  "2026-12-19": {
+   "score": 18,
+   "etiquette": "Prudence",
+   "nb": 24,
+   "cote": "off",
+   "facteurs": [
+    {
+     "id": "l-administration-trump-approuve-la-vente-d-armes-a-israel-po",
+     "titre": "L'administration Trump approuve la vente d'armes à Israël pour près de 7 milliards de dollars",
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "part": 15
+    },
+    {
+     "id": "germany-and-the-afd-when-the-firewall-collapses",
+     "titre": "En Allemagne, la montée de l'AfD montre que le « cordon sanitaire » politique s'effrite",
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "part": 2
+    },
+    {
+     "id": "luigi-mangione-condamne-a-35-ans-de-prison-pour-le-meurtre-d",
+     "titre": "Luigi Mangione condamné à 35 ans de prison pour le meurtre d’un patron d’assurance à New York",
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "part": 14
+    }
+   ],
+   "variation": -20
+  },
+  "2026-12-20": {
+   "score": 10,
+   "etiquette": "Prudence",
+   "nb": 24,
+   "cote": "off",
+   "facteurs": [
+    {
+     "id": "golan-syrien-la-mort-de-quatre-casques-bleus-ravive-les-tens",
+     "titre": "Quatre Casques bleus tués par des tirs israéliens dans le Golan",
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "part": 7
+    },
+    {
+     "id": "newborn-dies-from-extreme-cold-as-storms-batter-displacement",
+     "titre": "Un nouveau-né meurt de froid dans un camp de déplacés à Gaza",
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "part": 3
+    },
+    {
+     "id": "israel-s-new-pm-vows-no-surrender-after-violent-anti-governm",
+     "titre": "Le Premier ministre israélien Eisenkot promet de ne pas céder face aux manifestations violentes",
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "part": 23
+    }
+   ],
+   "variation": -8
   },
   "2026-12-21": {
    "score": 16,
    "etiquette": "Prudence",
-   "nb": 116,
+   "nb": 68,
    "cote": "off",
    "facteurs": [
     {
@@ -409,29 +409,29 @@
      "titre": "L'Ukraine affirme que ses frappes sur le pont de Crimée ont totalement interrompu le trafic ferroviaire",
      "sens": "off",
      "facteur": "avis du modèle",
-     "part": 6
-    },
-    {
-     "id": "l-administration-trump-approuve-la-vente-d-armes-a-israel-po",
-     "titre": "L'administration Trump approuve la vente d'armes à Israël pour près de 7 milliards de dollars",
-     "sens": "off",
-     "facteur": "avis du modèle",
-     "part": 4
+     "part": 11
     },
     {
      "id": "ultra-droite-djihadisme-nihilisme-poison-ce-que-l-on-sait-du",
      "titre": "Deux jeunes mis en examen pour un projet d'attentat visant notamment La France insoumise",
      "sens": "off",
      "facteur": "avis du modèle",
-     "part": 4
+     "part": 7
+    },
+    {
+     "id": "at-major-beirut-rally-hezbollah-chief-says-protest-movement-",
+     "titre": "Lors d’un grand rassemblement à Beyrouth, le chef du Hezbollah déclare que le mouvement de protestation est « sans limites »",
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "part": 6
     }
    ],
-   "variation": -10
+   "variation": 6
   },
   "2026-12-22": {
-   "score": 18,
+   "score": 22,
    "etiquette": "Prudence",
-   "nb": 151,
+   "nb": 59,
    "cote": "off",
    "facteurs": [
     {
@@ -439,24 +439,24 @@
      "titre": "Le Congrès américain approuve des restrictions sur l'exportation de puces, Pékin promet une réponse",
      "sens": "off",
      "facteur": "avis du modèle",
-     "part": 5
+     "part": 14
     },
     {
-     "id": "le-pont-de-crimee-de-nouveau-attaque-par-l-ukraine-appels-a-",
-     "titre": "L'Ukraine affirme que ses frappes sur le pont de Crimée ont totalement interrompu le trafic ferroviaire",
+     "id": "mystery-mers-cases-in-china-prompt-concern-over-how-it-is-sp",
+     "titre": "Trois cas de MERS confirmés en Chine, dont un décès, depuis 2015",
      "sens": "off",
      "facteur": "avis du modèle",
-     "part": 5
+     "part": 4
     },
     {
-     "id": "ultra-droite-djihadisme-nihilisme-poison-ce-que-l-on-sait-du",
-     "titre": "Deux jeunes mis en examen pour un projet d'attentat visant notamment La France insoumise",
+     "id": "famine-to-hit-several-areas-of-south-sudan-imminently-expert",
+     "titre": "La famine menace plusieurs régions du Soudan du Sud d'ici mars 2027",
      "sens": "off",
      "facteur": "avis du modèle",
-     "part": 3
+     "part": 2
     }
    ],
-   "variation": 2
+   "variation": 6
   }
  }
 }
