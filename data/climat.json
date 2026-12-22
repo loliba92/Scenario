@@ -459,9 +459,9 @@
    "variation": -8
   },
   "2026-12-21": {
-   "score": 16,
+   "score": 17,
    "etiquette": "Prudence",
-   "nb": 68,
+   "nb": 66,
    "cote": "off",
    "facteurs": [
     {
@@ -469,7 +469,7 @@
      "titre": "L'Ukraine affirme que ses frappes sur le pont de Crimée ont totalement interrompu le trafic ferroviaire",
      "sens": "off",
      "facteur": "avis du modèle",
-     "part": 11
+     "part": 12
     },
     {
      "id": "ultra-droite-djihadisme-nihilisme-poison-ce-que-l-on-sait-du",
@@ -498,21 +498,14 @@
      "Les constructeurs automobiles vont éviter une \"facture de 1,8 milliard d'euros\": l'UE et le Royaume-Uni s'entendent pour encore reporter les droits de douane post-Brexit sur les voitures électriques"
     ]
    },
-   "variation": 6
+   "variation": 7
   },
   "2026-12-22": {
    "score": 19,
    "etiquette": "Prudence",
-   "nb": 66,
+   "nb": 72,
    "cote": "off",
    "facteurs": [
-    {
-     "id": "le-congres-americain-approuve-des-restrictions-sur-l-exporta",
-     "titre": "Le Congrès américain approuve des restrictions sur l'exportation de puces, Pékin promet une réponse",
-     "sens": "off",
-     "facteur": "avis du modèle",
-     "part": 11
-    },
     {
      "id": "greenland-leader-feared-being-seized-by-u-s-like-venezuela-s",
      "titre": "Le Groenland s'était préparé à ce que les États-Unis s'emparent de son Premier ministre comme Maduro",
@@ -526,21 +519,28 @@
      "sens": "off",
      "facteur": "avis du modèle",
      "part": 4
+    },
+    {
+     "id": "mystery-mers-cases-in-china-prompt-concern-over-how-it-is-sp",
+     "titre": "Trois cas de MERS confirmés en Chine, dont un décès, depuis 2015",
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "part": 4
     }
    ],
    "cotes": {
     "off": [
-     "Le Congrès américain approuve des restrictions sur l'exportation de puces, Pékin promet une réponse",
      "Le Groenland s'était préparé à ce que les États-Unis s'emparent de son Premier ministre comme Maduro",
-     "Les commerçants ont perdu 40 % de leur chiffre d'affaires avant Noël à cause des manifestations"
+     "Les commerçants ont perdu 40 % de leur chiffre d'affaires avant Noël à cause des manifestations",
+     "Trois cas de MERS confirmés en Chine, dont un décès, depuis 2015"
     ],
     "on": [
-     "Explosion du port de Beyrouth : la justice libanaise ouvre enfin la voie à un procès historique",
+     "SpaceX réussit le décollage de sa fusée Starship et rattrape un étage",
      "SpaceX offre des millions d'actions à des comptes pour enfants américains",
      "Les États-Unis adoptent une loi interdisant les paris sur la mort et la guerre"
     ]
    },
-   "variation": 3
+   "variation": 2
   }
  }
 }

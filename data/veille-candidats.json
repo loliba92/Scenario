@@ -4,10 +4,10 @@
  "sources": {
   "configurees": 245,
   "en_panne": [
-   "ESPN",
+   "Bangkok Post (Thaïlande)",
    "Reporterre"
   ],
-  "articles_lus": 4759
+  "articles_lus": 4790
  },
  "prochains_sujets": [
   {
@@ -76,50 +76,132 @@
  ],
  "fusions_du_modele": [
   [
+   "ONU: le Conseil de sécurité recommande de nommer Catherine Pollard secrétaire générale par intérim",
+   "🔴 ONU : la Guyanienne Catherine Pollard désignée pour assurer la présidence par intérim"
+  ],
+  [
    "Ukrainian strikes halt transport across Crimean Bridge, Kyiv says",
-   "Ukraine : au moins quatre morts dans des frappes russes à Zaporijjia",
-   "World News in Brief: Deadly attacks on Zaporizhzhia, drone strikes in Darfur, concern over MERS deaths in China"
+   "Ukraine : au moins quatre morts dans des frappes russes à Zaporijjia"
   ],
   [
-   "SpaceX successfully catches booster after Starship rocket launch",
-   "SpaceX récupère le premier étage de Starship et se dirige vers la première fusée entièrement réutilisable",
-   "SpaceX Starship blasts off on a test flight redo, aiming for a double catch back at the pad",
-   "Décollage réussi pour une fusée de SpaceX qui doit faire un double rattrapage"
-  ],
-  [
-   "Découverte \"exceptionnelle\" d'une tombe de la famille de Ramsès II en Egypte",
-   "Alexander the Great's ancient 'paradise garden' mosaic is unearthed"
-  ],
-  [
-   "U.S. Senate passes export-control legislation amid Nvidia concerns",
+   "Loi du 3 décembre 2026 de finances de fin de gestion pour 2026",
    "Le Congrès américain approuve des restrictions sur l’exportation de puces informatiques ; Pékin promet une réponse « vigoureuse »"
+  ],
+  [
+   "Explosion du port de Beyrouth: des responsables militaires et politiques dans le collimateur de la justice",
+   "Cases like Joanne Young 'more common than previously thought', rape charity says"
   ],
   [
    "Prison à vie pour un Britannique ayant drogué, violé et livré sa femme à des inconnus",
    "U.K. Man Sentenced to Life for Drugging His Wife and Inviting Men to Rape Her"
   ],
   [
-   "ONU: le Conseil de sécurité recommande de nommer Catherine Pollard secrétaire générale par intérim",
-   "ONU : La Guyanienne Catherine Pollard pressentie pour succéder provisoirement à António Guterres"
+   "SpaceX Starship blasts off on a test flight redo, aiming for a double catch back at the pad",
+   "Décollage réussi pour une fusée de SpaceX qui doit faire un double rattrapage"
   ],
   [
-   "Cyberattaque au Crédit mutuel Arkéa : pourquoi le parquet de Paris rétropédale sur les 220 millions d'euros volés",
-   "«Face au risque de cyberattaques contre les banques, conservez en lieu sûr des petites coupures», explique Bérénice Deville Fleuriot"
-  ],
-  [
-   "Explosion du port de Beyrouth: des responsables militaires et politiques dans le collimateur de la justice",
-   "Emmanuel Macron en déplacement au Liban pour sa dernière visite aux troupes armées à Noël"
-  ],
-  [
-   "China tells WHO of first MERS cases since 2015, including death",
-   "Famine to hit several areas of South Sudan imminently, experts warn"
+   "World News in Brief: Deadly attacks on Zaporizhzhia, drone strikes in Darfur, concern over MERS deaths in China",
+   "China tells WHO of first MERS cases since 2015, including death"
   ]
  ],
  "candidats": [
   {
-   "id": "le-conseil-de-securite-de-l-onu-recommande-catherine-pollard",
+   "id": "explosion-du-port-de-beyrouth-des-responsables-militaires-et",
    "rang": 1,
-   "titre_brut": "Le Conseil de sécurité de l'ONU recommande Catherine Pollard pour prendre la direction par intérim",
+   "titre_brut": "Explosion du port de Beyrouth: des responsables militaires et politiques dans le collimateur de la justice",
+   "score": {
+    "couverture": 40.0,
+    "diversite": 10.0,
+    "profondeur": 20,
+    "fraicheur": 15,
+    "nouveaute": 15,
+    "total": 100.0
+   },
+   "theme": null,
+   "saturation_theme": {
+    "theme": null,
+    "editions_14j": 0
+   },
+   "registres_probables": [
+    "geopolitique",
+    "sciences"
+   ],
+   "medias": [
+    "BBC",
+    "France 24",
+    "France Info",
+    "Le Monde",
+    "Libération",
+    "RFI",
+    "Radio-Canada",
+    "ScienceDaily"
+   ],
+   "pays": [
+    "CA",
+    "FR",
+    "GB",
+    "US"
+   ],
+   "familles": [
+    "actu",
+    "recherche"
+   ],
+   "date_la_plus_recente": "2026-12-22T11:15:34+00:00",
+   "articles": [
+    {
+     "source": "Le Monde — Proche-Orient",
+     "titre": "Explosion dans le port de Beyrouth : la justice entame une procédure contre l’ancien président Michel Aoun ; plusieurs ex-responsables sous mandats d’arrêt",
+     "lien": "https://www.lemonde.fr/international/article/2026/12/21/explosion-dans-le-port-de-beyrouth-la-justice-entame-une-procedure-contre-l-ancien-president-michel-aoun-plusieurs-ex-responsables-sous-mandats-d-arret_6824057_3211.html",
+     "resume": "Le juge chargé de l’enquête a demandé au Parlement de décider si l’ex-président est responsable de la catastrophe et s’il doit être jugé devant une juridiction spéciale. Le juge a déjà délivré des mandats d’arrêt par con",
+     "image": "https://img.lemde.fr/2021/02/19/214/0/3864/1932/644/322/60/0/f432694_633074587-489429.jpg"
+    },
+    {
+     "source": "Libération",
+     "titre": "Explosion du port de Beyrouth : la justice libanaise ouvre enfin la voie à un procès historique",
+     "lien": "https://www.liberation.fr/international/moyen-orient/explosion-du-port-de-beyrouth-la-justice-libanaise-ouvre-enfin-la-voie-a-un-proces-historique-20261222_Z677QPSIZJGT3JJU3AEO6TPMQE/",
+     "resume": "Six ans après la catastrophe qui a ravagé une partie de la capitale, neuf anciens hauts gradés ont été arrêtés, et un ex-Premier ministre est également visé par un mandat d’arrêt."
+    },
+    {
+     "source": "Libération — international",
+     "titre": "Explosion du port de Beyrouth : la justice libanaise ouvre enfin la voie à un procès historique",
+     "lien": "https://www.liberation.fr/international/moyen-orient/explosion-du-port-de-beyrouth-la-justice-libanaise-ouvre-enfin-la-voie-a-un-proces-historique-20261222_Z677QPSIZJGT3JJU3AEO6TPMQE/",
+     "resume": "Six ans après la catastrophe qui a ravagé une partie de la capitale, neuf anciens hauts gradés ont été arrêtés, et un ex-Premier ministre est également visé par un mandat d’arrêt."
+    }
+   ],
+   "dossier": {
+    "a_verifier": "Date exacte de la saisine du Parlement ; nombre de mandats d'arrêt délivrés ; position des principaux blocs parlementaires.",
+    "note_enjeu": 4,
+    "rationnel": "La question : la procédure judiciaire contre l'ancien président Michel Aoun et neuf hauts gradés peut-elle aboutir à des condamnations effectives d'ici 2028, ou l'impunité politique et les blocages parlementaires enterreront-ils le procès ? L'issue est ouverte car le Parlement libanais doit décider si l'ex-président est responsable et s'il doit être jugé devant une juridiction spéciale, tandis que des mandats d'arrêt ont déjà été délivrés contre d'anciens responsables. Le scénario favorable (condamnations) dépend de la volonté politique du Parlement et de la capacité du juge à surmonter les pressions ; le scénario stable (procès partiel) verrait quelques condamnations de gradés mais pas des plus hauts responsables ; le scénario dégradé (impunité totale) adviendrait si le Parlement bloque la procédure ou si les mandats d'arrêt restent lettre morte. Pour un lecteur français, l'enjeu est la crédibilité de la justice libanaise et la lutte contre l'impunité dans un pays où la France a des intérêts diplomatiques et une communauté importante.",
+    "scenarios": {
+     "favorable": "Le Parlement libanais vote la levée de l'immunité de Michel Aoun et accepte la juridiction spéciale ; le procès aboutit à des condamnations des plus hauts responsables d'ici 2028, renforçant l'État de droit.",
+     "stable": "Le Parlement bloque la procédure contre Aoun mais les mandats d'arrêt contre les gradés sont exécutés ; quelques condamnations de responsables intermédiaires interviennent, sans toucher au sommet de l'État.",
+     "degrade": "Le Parlement refuse toute poursuite, les mandats d'arrêt restent sans effet, et les responsables libanais conservent l'impunité totale, renforçant la défiance envers la justice."
+    },
+    "retenu": true,
+    "importance": 4,
+    "contexte": "Six ans après l'explosion du port de Beyrouth qui a ravagé une partie de la capitale, le juge d'instruction a demandé au Parlement de décider si l'ancien président Michel Aoun est responsable de la catastrophe et s'il doit être jugé devant une juridiction spéciale. Neuf anciens hauts gradés ont été arrêtés, et un ex-Premier ministre est également visé par un mandat d'arrêt. La justice libanaise a annoncé le lancement d'une procédure à l'encontre de Michel Aoun le 21 décembre 2026.",
+    "mots_cles": [
+     "Beyrouth explosion procès",
+     "Michel Aoun responsabilité",
+     "mandats arrêt hauts gradés Liban",
+     "Parlement libanais juridiction spéciale",
+     "impunité politique Liban"
+    ],
+    "horizon": "moyen",
+    "motif_ecart": "",
+    "registre": "geopolitique",
+    "question": "La procédure judiciaire contre l'ancien président Michel Aoun et neuf hauts gradés peut-elle aboutir à des condamnations effectives d'ici 2028, ou l'impunité politique et les blocages parlementaires enterreront-ils le procès ?",
+    "doublon_de": null,
+    "accroche": "Le procès de l'explosion du port de Beyrouth peut-il briser l'impunité au Liban ?"
+   },
+   "decision": "écarté",
+   "motif": "porte 4 : doublon de « Explosion du port de Beyrouth : l'arrestation de hauts gradés peut-elle briser l'impunité  »",
+   "domaine": "geopolitique"
+  },
+  {
+   "id": "onu-la-guyanienne-catherine-pollard-pressentie-pour-succeder",
+   "rang": 2,
+   "titre_brut": "ONU : La Guyanienne Catherine Pollard pressentie pour succéder provisoirement à António Guterres",
    "score": {
     "couverture": 40.0,
     "diversite": 10.0,
@@ -187,33 +269,33 @@
     }
    ],
    "dossier": {
-    "contexte": "",
-    "doublon_de": null,
-    "note_enjeu": 2,
+    "a_verifier": "",
+    "note_enjeu": 4,
     "rationnel": "",
     "scenarios": {
      "favorable": "",
      "stable": "",
      "degrade": ""
     },
-    "mots_cles": [],
-    "a_verifier": "",
-    "question": "",
-    "registre": "geopolitique",
     "retenu": false,
-    "motif_ecart": "Événement du jour (recommandation d'une intérimaire) déjà tranché ; la question du successeur permanent est déjà traitée dans un titre en file.",
-    "importance": 3,
+    "importance": 4,
+    "contexte": "",
+    "mots_cles": [],
     "horizon": "",
+    "motif_ecart": "Le sujet est un doublon de 'Catherine Pollard recommandée pour diriger l'ONU par intérim : qui sera le prochain secrétaire général ?' déjà en file.",
+    "registre": "geopolitique",
+    "question": "",
+    "doublon_de": null,
     "accroche": ""
    },
    "decision": "écarté",
-   "motif": "porte 6 : section « Géopolitique » déjà approvisionnée (87 sujets en attente)",
+   "motif": "porte 2 : Le sujet est un doublon de 'Catherine Pollard recommandée pour diriger l'ONU par intérim : qui sera le prochain secrétaire général ?' déjà en file.",
    "domaine": "geopolitique"
   },
   {
-   "id": "la-fusee-starship-de-spacex-decolle-pour-tenter-un-double-ra",
-   "rang": 2,
-   "titre_brut": "La fusée Starship de SpaceX décolle pour tenter un double rattrapage encore inédit",
+   "id": "decollage-reussi-pour-une-fusee-de-spacex-qui-doit-faire-un-",
+   "rang": 3,
+   "titre_brut": "Décollage réussi pour une fusée de SpaceX qui doit faire un double rattrapage",
    "score": {
     "couverture": 40.0,
     "diversite": 10.0,
@@ -233,16 +315,10 @@
     "economie"
    ],
    "medias": [
-    "BBC",
-    "Clubic",
-    "Engadget",
     "France 24",
     "La Libre",
-    "Le Monde",
-    "NASA",
     "Numerama",
     "Phys.org",
-    "RTE",
     "Radio-Canada",
     "The Hindu"
    ],
@@ -250,58 +326,55 @@
     "BE",
     "CA",
     "FR",
-    "GB",
-    "IE",
     "IN",
     "US"
    ],
    "familles": [
     "actu",
-    "fond",
     "recherche"
    ],
    "date_la_plus_recente": "2026-12-22T09:13:01+00:00",
    "articles": [
     {
-     "source": "BBC News",
-     "titre": "SpaceX successfully catches booster after Starship rocket launch",
-     "lien": "https://www.bbc.co.uk/news/videos/cqg77970yn5lo?at_medium=RSS&at_campaign=rss",
-     "resume": "The launch comes a day after it was called off on Sunday due to propellant leaks at the launchpad.",
-     "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/9871/live/5891fd00-fd8b-11f1-b462-6bbda1ac84cb.jpg"
+     "source": "The Hindu — international",
+     "titre": "SpaceX Starship blasts off on a test flight redo, aiming for a double catch back at the pad",
+     "lien": "https://www.thehindu.com/sci-tech/science/spacex-starship-blasts-off-on-a-test-flight-redo-aiming-for-a-double-catch-back-at-the-pad/article71842846.ece",
+     "resume": "SpaceX scrapped Sunday’s (December 20, 2026) launch attempt when fuel started leaking from ground equipment",
+     "image": "https://th-i.thgim.com/public/incoming/guk4u9/article71842980.ece/alternates/LANDSCAPE_1200/2026-12-21T212357Z_711226600_RC2LCPA89GJ9_RTRMADP_3_SPACEX-STARSHIP.JPG"
     },
     {
-     "source": "BBC World",
-     "titre": "SpaceX successfully catches booster after Starship rocket launch",
-     "lien": "https://www.bbc.co.uk/news/videos/cqg77970yn5lo?at_medium=RSS&at_campaign=rss",
-     "resume": "The launch comes a day after it was called off on Sunday due to propellant leaks at the launchpad.",
-     "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/9871/live/5891fd00-fd8b-11f1-b462-6bbda1ac84cb.jpg"
+     "source": "Phys.org",
+     "titre": "SpaceX Starship blasts off on a test flight redo, booster returns to pad this time",
+     "lien": "https://phys.org/news/2026-12-spacex-starship-blasts-flight-redo.html",
+     "resume": "SpaceX's enormous Starship blasted into orbit Monday with Elon Musk closer than ever to achieving a double catch back at the launch pad for the first time.",
+     "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/spacex-starship-launch-19.jpg"
     },
     {
-     "source": "BBC — science",
-     "titre": "SpaceX successfully catches booster after Starship rocket launch",
-     "lien": "https://www.bbc.co.uk/news/videos/cqg77970yn5lo?at_medium=RSS&at_campaign=rss",
-     "resume": "The launch comes a day after it was called off on Sunday due to propellant leaks at the launchpad.",
-     "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/9871/live/5891fd00-fd8b-11f1-b462-6bbda1ac84cb.jpg"
+     "source": "France 24",
+     "titre": "La fusée Starship de SpaceX décolle pour tenter de rattraper ses deux étages",
+     "lien": "https://www.france24.com/fr/%C3%A9co-tech/20261221-la-fus%C3%A9e-starship-de-spacex-d%C3%A9colle-pour-tenter-de-rattraper-ses-deux-%C3%A9tages",
+     "resume": "Lancée lundi du Texas, la mégafusée Starship de SpaceX a vu son étage inférieur rattrapé par les bras métalliques du pas de tir environ six minutes après le décollage. Le vaisseau doit encore déployer 24 satellites Starl",
+     "image": "https://s.france24.com/media/display/b69931c8-fd88-11f1-abf7-b345180e84f4/w:1024/p:16x9/e1fc30f7e22798c757d1faa3436f12dbdbbfa6ec.jpg"
     }
    ],
    "dossier": {
-    "contexte": "",
-    "doublon_de": null,
-    "note_enjeu": 2,
+    "a_verifier": "",
+    "note_enjeu": 4,
     "rationnel": "",
     "scenarios": {
      "favorable": "",
      "stable": "",
      "degrade": ""
     },
-    "mots_cles": [],
-    "a_verifier": "",
-    "question": "",
-    "registre": "sciences",
     "retenu": false,
-    "motif_ecart": "Événement du jour (lancement réussi) déjà tranché ; le sujet de la réutilisabilité totale est déjà traité dans un titre en file.",
     "importance": 3,
+    "contexte": "",
+    "mots_cles": [],
     "horizon": "",
+    "motif_ecart": "Le sujet est un doublon de 'SpaceX attrape le booster de Starship : la fusée entièrement réutilisable est-elle pour bientôt ?' déjà en file.",
+    "registre": "sciences",
+    "question": "",
+    "doublon_de": null,
     "accroche": ""
    },
    "decision": "écarté",
@@ -310,7 +383,7 @@
   },
   {
    "id": "greenland-had-prepared-for-us-to-seize-prime-minister-like-m",
-   "rang": 3,
+   "rang": 4,
    "titre_brut": "Greenland had prepared for US to seize prime minister like Maduro",
    "score": {
     "couverture": 33.3,
@@ -345,7 +418,7 @@
     "actu",
     "fond"
    ],
-   "date_la_plus_recente": "2026-12-22T11:37:04+00:00",
+   "date_la_plus_recente": "2026-12-22T11:57:03+00:00",
    "articles": [
     {
      "source": "Washington Post — monde",
@@ -393,8 +466,205 @@
    "domaine": "geopolitique"
   },
   {
+   "id": "mystery-mers-cases-in-china-prompt-concern-over-how-it-is-sp",
+   "rang": 5,
+   "titre_brut": "Mystery MERS cases in China prompt concern over how it is spreading",
+   "score": {
+    "couverture": 40.0,
+    "diversite": 10.0,
+    "profondeur": 20,
+    "fraicheur": 15,
+    "nouveaute": 8,
+    "total": 93.0
+   },
+   "theme": "chine",
+   "saturation_theme": {
+    "theme": "chine",
+    "editions_14j": 1
+   },
+   "registres_probables": [
+    "geopolitique",
+    "sciences"
+   ],
+   "medias": [
+    "Al Jazeera",
+    "Korea Times",
+    "Nations unies",
+    "New Scientist",
+    "The Guardian",
+    "The Hindu"
+   ],
+   "pays": [
+    "GB",
+    "IN",
+    "INT",
+    "KR",
+    "QA"
+   ],
+   "familles": [
+    "actu",
+    "recherche"
+   ],
+   "date_la_plus_recente": "2026-12-22T11:57:03+00:00",
+   "articles": [
+    {
+     "source": "Nations unies (en)",
+     "titre": "World News in Brief: Deadly attacks on Zaporizhzhia, drone strikes in Darfur, concern over MERS deaths in China",
+     "lien": "https://news.un.org/feed/view/en/story/2026/12/1169043",
+     "resume": "More than 10 people have reportedly been killed and over 70 injured in attacks on the southeastern Ukrainian city of Zaporizhzhia over the past three days, the UN aid coordination office (OCHA) said on Monday.",
+     "image": "https://global.unitednations.entermediadb.net/assets/mediadb/services/module/asset/downloads/preset/Libraries/Production%20Library/25-11-2022_OCHA_Ukraine.jpg/image560x340cropped.jpg"
+    },
+    {
+     "source": "New Scientist",
+     "titre": "Mystery MERS cases in China prompt concern over how it is spreading",
+     "lien": "https://www.newscientist.com/article/2605768-mystery-mers-cases-in-china-prompt-concern-over-how-it-is-spreading/?utm_campaign=RSS|NSNS&utm_content=home&utm_medium=RSS&utm_source=NSNS",
+     "resume": "China has revealed that three people have been infected with the camel coronavirus MERS-CoV, with one individual dying, but the source of the virus is unknown",
+     "image": "https://www.newscientist.com/wp-content/uploads/2026/12/SEI_324885880_dab78c.jpg"
+    },
+    {
+     "source": "The Guardian — monde",
+     "titre": "China confirms first Mers virus cases since 2015, including one death",
+     "lien": "https://www.theguardian.com/world/2026/dec/21/china-confirms-mers-virus-cases-one-death",
+     "resume": "Virus infected three people over 50 with underlying medical conditions in Urumqi, the WHO says China has confirmed three cases of Middle East respiratory syndrome coronavirus (Mers-CoV) infection, including one death, th",
+     "image": "https://i.guim.co.uk/img/media/aba06df90c757a621a501edd11398f061f98d0a4/106_0_1969_1576/master/1969.jpg?width=140&quality=85&auto=format&fit=max&s=95ee564953c96437cf1d7a79e6f204da"
+    }
+   ],
+   "dossier": {
+    "a_verifier": "Date exacte des signalements ; nombre de contacts tracés ; séquençage génétique du virus pour détecter d'éventuelles mutations.",
+    "note_enjeu": 4,
+    "rationnel": "La question : les trois infections humaines par le MERS-CoV en Chine, dont un décès, peuvent-elles déclencher une transmission interhumaine soutenue et une nouvelle pandémie d'ici 2028, ou resteront-elles des cas isolés sans propagation ? L'issue est ouverte car la source de l'infection est inconnue (pas de contact avec des chameaux identifié), ce qui suggère une possible transmission par un nouveau réservoir ou une mutation du virus. Le scénario favorable (confinement rapide) repose sur la capacité des autorités chinoises et de l'OMS à tracer et isoler les contacts ; le scénario stable (quelques cas supplémentaires sans pandémie) verrait une transmission limitée à des clusters familiaux ou hospitaliers ; le scénario dégradé (pandémie) adviendrait si le virus acquiert une transmission aérienne efficace entre humains. Pour un lecteur français, l'enjeu est la préparation mondiale face à une nouvelle menace pandémique, alors que le MERS a un taux de létalité élevé (environ 35 %).",
+    "scenarios": {
+     "favorable": "Les autorités chinoises identifient la source et isolent tous les contacts ; aucun nouveau cas n'est signalé après 28 jours, et l'OMS lève l'alerte.",
+     "stable": "Quelques cas secondaires apparaissent dans l'entourage des patients, mais la transmission reste limitée à des clusters familiaux ou hospitaliers, sans propagation communautaire.",
+     "degrade": "Le virus mute et acquiert une transmission aérienne efficace ; des centaines de cas sont signalés dans plusieurs provinces chinoises, et l'OMS déclare une urgence de santé publique de portée internationale."
+    },
+    "retenu": true,
+    "importance": 4,
+    "contexte": "La Chine a signalé à l'OMS trois cas de MERS-CoV (coronavirus du syndrome respiratoire du Moyen-Orient) à Urumqi, dans la région du Xinjiang, dont un décès. Les trois patients, âgés de plus de 50 ans et souffrant de pathologies sous-jacentes, n'avaient pas de contact connu avec des chameaux, l'hôte habituel du virus. L'OMS a déconseillé des restrictions de voyage sur la Chine. Il s'agit des premiers cas signalés en Chine depuis 2015.",
+    "mots_cles": [
+     "MERS Chine Urumqi",
+     "MERS-CoV transmission interhumaine",
+     "OMS MERS 2026",
+     "coronavirus chameau Chine",
+     "pandémie MERS risque"
+    ],
+    "horizon": "court",
+    "motif_ecart": "",
+    "registre": "sciences",
+    "question": "Les trois infections humaines par le MERS-CoV en Chine, dont un décès, peuvent-elles déclencher une transmission interhumaine soutenue et une nouvelle pandémie d'ici 2028, ou resteront-elles des cas isolés sans propagation ?",
+    "doublon_de": null,
+    "accroche": "Trois cas de MERS en Chine : une nouvelle pandémie se prépare-t-elle ?"
+   },
+   "decision": "écarté",
+   "motif": "porte 4 : doublon de « Trois cas de MERS en Chine : une nouvelle pandémie se prépare-t-elle ? »",
+   "domaine": "sciences"
+  },
+  {
+   "id": "le-congres-americain-approuve-des-restrictions-sur-l-exporta",
+   "rang": 6,
+   "titre_brut": "Le Congrès américain approuve des restrictions sur l’exportation de puces informatiques ; Pékin promet une réponse « vigoureuse »",
+   "score": {
+    "couverture": 40.0,
+    "diversite": 10.0,
+    "profondeur": 20,
+    "fraicheur": 15,
+    "nouveaute": 8,
+    "total": 93.0
+   },
+   "theme": "chine",
+   "saturation_theme": {
+    "theme": "chine",
+    "editions_14j": 1
+   },
+   "registres_probables": [
+    "economie",
+    "geopolitique",
+    "sciences"
+   ],
+   "medias": [
+    "BFM TV",
+    "Clubic",
+    "Deutsche Welle",
+    "France 24",
+    "France Info",
+    "Le Devoir",
+    "Le Monde",
+    "MIT Technology Review",
+    "RFI",
+    "RTS",
+    "Radio-Canada",
+    "Réserve fédérale",
+    "Vie-publique",
+    "Wall Street Journal"
+   ],
+   "pays": [
+    "CA",
+    "CH",
+    "DE",
+    "FR",
+    "US"
+   ],
+   "familles": [
+    "actu",
+    "fond",
+    "recherche"
+   ],
+   "date_la_plus_recente": "2026-12-22T10:30:36+00:00",
+   "articles": [
+    {
+     "source": "Réserve fédérale",
+     "titre": "Federal Reserve Board announces that its additional capital requirement for the largest and most complex banks will be maintained at 2026 levels through December 31, 2027, until its final rule revising the requirement takes effect",
+     "lien": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261221a.htm",
+     "resume": "Federal Reserve Board announces that its additional capital requirement for the largest and most complex banks will be maintained at 2026 levels through December 31, 2027, until its final rule revising the requirement ta"
+    },
+    {
+     "source": "MIT Technology Review",
+     "titre": "MIT Technology Review’s most popular stories of 2026",
+     "lien": "https://www.technologyreview.com/2026/12/22/1154348/mit-technology-reviews-most-popular-stories-2026/",
+     "resume": "As a newsroom covering emerging technology, we were relentlessly busy in 2026. We published magazine issues on innovation, crime, nature, engineering, kids, and impossible ideas. We hosted 13 exclusive virtual conversati"
+    },
+    {
+     "source": "Wall Street Journal — marchés",
+     "titre": "Opinion | A Federal Reserve for Main Street",
+     "lien": "https://www.wsj.com/opinion/kevin-warsh-federal-reserve-fed-put-main-street-d613296d?mod=rss_markets_main",
+     "resume": "Kevin Warsh is unmoved by Wall Street’s pleas for a ‘Fed put.’ Good.",
+     "image": "https://opinion-images.wsj.net/im-88074011"
+    }
+   ],
+   "dossier": {
+    "mots_cles": [
+     "restrictions puces USA Chine",
+     "exportation semi-conducteurs",
+     "guerre commerciale USA Chine 2026",
+     "industrie IA chinoise",
+     "réponse Pékin restrictions",
+     "alliés européens puces"
+    ],
+    "scenarios": {
+     "favorable": "La Chine parvient à contourner les restrictions via des partenariats avec d'autres pays (Japon, Corée du Sud, Europe) ou ses propres avancées technologiques, limitant l'impact sur son industrie IA.",
+     "stable": "Les restrictions ralentissent l'industrie chinoise de l'IA sans l'asphyxier, tandis que les négociations USA-Chine aboutissent à un compromis partiel d'ici fin 2027.",
+     "degrade": "La Chine riposte par des mesures de rétorsion commerciales (taxes sur les produits américains, restrictions sur les terres rares), déclenchant une escalade qui perturbe les chaînes d'approvisionnement mondiales et frappe l'économie européenne."
+    },
+    "horizon": "court",
+    "contexte": "Le Congrès américain a approuvé le 22 décembre 2026 des restrictions sur l'exportation de puces informatiques, visant à limiter l'accès de la Chine aux technologies avancées nécessaires à l'IA. Pékin a immédiatement promis une réponse « vigoureuse ». Les alliés européens ont critiqué ces mesures, craignant des retombées économiques. Les tensions entre les deux premières économies mondiales risquent de raviver la guerre commerciale.",
+    "accroche": "Les restrictions américaines sur les puces vont-elles asphyxier l'industrie chinoise de l'IA ?",
+    "a_verifier": "Date exacte du vote du Congrès, détails précis des restrictions (types de puces concernées), réactions officielles de l'UE et de la Chine, échéances de mise en œuvre.",
+    "motif_ecart": "",
+    "registre": "geopolitique",
+    "rationnel": "La question : les restrictions américaines sur l'exportation de puces informatiques, approuvées par le Congrès, vont-elles asphyxier l'industrie chinoise de l'IA, provoquer une escalade commerciale avec Pékin, ou être contournées par des alliances alternatives ? L'issue est ouverte car la Chine a promis une réponse « vigoureuse », les alliés européens critiquent les mesures, et l'industrie chinoise cherche des alternatives (comme les puces de DeepSeek ou des partenariats avec d'autres pays). Pour un lecteur français, ces restrictions affectent directement la compétitivité technologique européenne et les tensions commerciales mondiales.",
+    "retenu": true,
+    "doublon_de": null,
+    "importance": 5,
+    "note_enjeu": 5,
+    "question": "Les restrictions américaines sur l'exportation de puces informatiques, approuvées par le Congrès, vont-elles asphyxier l'industrie chinoise de l'IA, provoquer une escalade commerciale avec Pékin, ou être contournées par des alliances alternatives ?"
+   },
+   "decision": "écarté",
+   "motif": "porte 4 : doublon de « Les restrictions américaines sur les puces vont-elles asphyxier l'industrie chinoise de l' »",
+   "domaine": "geopolitique"
+  },
+  {
    "id": "ukraine-au-moins-quatre-morts-dans-des-frappes-russes-a-zapo",
-   "rang": 4,
+   "rang": 7,
    "titre_brut": "Ukraine : au moins quatre morts dans des frappes russes à Zaporijjia",
    "score": {
     "couverture": 40.0,
@@ -422,8 +692,6 @@
     "France 24",
     "France Info",
     "Libération",
-    "Nations unies",
-    "New Scientist",
     "New York Times",
     "The Globe and Mail",
     "Washington Post"
@@ -433,13 +701,11 @@
     "DE",
     "FR",
     "GB",
-    "INT",
     "US"
    ],
    "familles": [
     "actu",
-    "fond",
-    "recherche"
+    "fond"
    ],
    "date_la_plus_recente": "2026-12-22T08:29:43+01:00",
    "articles": [
@@ -489,101 +755,16 @@
    "domaine": "geopolitique"
   },
   {
-   "id": "china-tells-who-of-first-mers-cases-since-2015-including-dea",
-   "rang": 5,
-   "titre_brut": "China tells WHO of first MERS cases since 2015, including death",
-   "score": {
-    "couverture": 33.3,
-    "diversite": 10.0,
-    "profondeur": 20,
-    "fraicheur": 15,
-    "nouveaute": 8,
-    "total": 86.3
-   },
-   "theme": "chine",
-   "saturation_theme": {
-    "theme": "chine",
-    "editions_14j": 1
-   },
-   "registres_probables": [
-    "geopolitique"
-   ],
-   "medias": [
-    "Al Jazeera",
-    "Korea Times",
-    "Nations unies",
-    "The Guardian",
-    "The Hindu"
-   ],
-   "pays": [
-    "GB",
-    "IN",
-    "INT",
-    "KR",
-    "QA"
-   ],
-   "familles": [
-    "actu",
-    "recherche"
-   ],
-   "date_la_plus_recente": "2026-12-22T11:37:04+00:00",
-   "articles": [
-    {
-     "source": "The Guardian — monde",
-     "titre": "China confirms first Mers virus cases since 2015, including one death",
-     "lien": "https://www.theguardian.com/world/2026/dec/21/china-confirms-mers-virus-cases-one-death",
-     "resume": "Virus infected three people over 50 with underlying medical conditions in Urumqi, the WHO says China has confirmed three cases of Middle East respiratory syndrome coronavirus (Mers-CoV) infection, including one death, th",
-     "image": "https://i.guim.co.uk/img/media/aba06df90c757a621a501edd11398f061f98d0a4/106_0_1969_1576/master/1969.jpg?width=140&quality=85&auto=format&fit=max&s=95ee564953c96437cf1d7a79e6f204da"
-    },
-    {
-     "source": "Al Jazeera",
-     "titre": "MERS cases confirmed in China: Here’s what you need to know",
-     "lien": "https://www.aljazeera.com/news/2026/12/22/mers-cases-confirmed-in-china-heres-what-you-need-to-know?traffic_source=rss",
-     "resume": "Three people infected with MERS in Urumqi, but the UN health agency has advised against travel restrictions on China."
-    },
-    {
-     "source": "The Hindu — international",
-     "titre": "China tells WHO of first MERS cases since 2015, including death",
-     "lien": "https://www.thehindu.com/news/international/china-tells-who-of-first-mers-cases-since-2015-including-death/article71840161.ece",
-     "resume": "The cases — confirmed in Urumqi, the capital of China's arid northwestern Xinjiang region — were the first reported in China since 2015, says WHO",
-     "image": "https://th-i.thgim.com/public/incoming/4z747b/article71840182.ece/alternates/LANDSCAPE_1200/2014-05-22T095642Z_17656853_GM1EA5M1DNS01_RTRMADP_3_SAUDI-MERS.JPG"
-    }
-   ],
-   "dossier": {
-    "contexte": "",
-    "doublon_de": null,
-    "note_enjeu": 2,
-    "rationnel": "",
-    "scenarios": {
-     "favorable": "",
-     "stable": "",
-     "degrade": ""
-    },
-    "mots_cles": [],
-    "a_verifier": "",
-    "question": "",
-    "registre": "sciences",
-    "retenu": false,
-    "motif_ecart": "Événement du jour (trois cas de MERS) sans mécanisme de fond clair pour trois scénarios ; le sujet d'une nouvelle pandémie est déjà traité dans un titre en file.",
-    "importance": 2,
-    "horizon": "",
-    "accroche": ""
-   },
-   "decision": "écarté",
-   "motif": "porte 6 : section « Sciences » déjà approvisionnée (11 sujets en attente)",
-   "domaine": "sciences"
-  },
-  {
    "id": "decouverte-exceptionnelle-d-une-tombe-de-la-famille-de-ramse",
-   "rang": 6,
+   "rang": 8,
    "titre_brut": "Découverte \"exceptionnelle\" d'une tombe de la famille de Ramsès II en Egypte",
    "score": {
     "couverture": 40.0,
-    "diversite": 10.0,
+    "diversite": 7.5,
     "profondeur": 20,
     "fraicheur": 15,
     "nouveaute": 1,
-    "total": 86.0
+    "total": 83.5
    },
    "theme": "europe-ue",
    "saturation_theme": {
@@ -597,29 +778,23 @@
    ],
    "medias": [
     "BBC",
-    "Channel NewsAsia",
-    "Deutsche Welle",
     "France 24",
     "France Info",
     "Le Monde",
     "RFI",
     "Radio-Canada",
-    "Straits Times",
-    "The Guardian",
     "Télérama"
    ],
    "pays": [
     "CA",
-    "DE",
     "FR",
-    "GB",
-    "SG"
+    "GB"
    ],
    "familles": [
     "actu",
     "fond"
    ],
-   "date_la_plus_recente": "2026-12-22T11:19:18+00:00",
+   "date_la_plus_recente": "2026-12-22T12:00:02+01:00",
    "articles": [
     {
      "source": "Le Monde — Afrique",
@@ -668,94 +843,8 @@
    "domaine": "culture"
   },
   {
-   "id": "explosion-du-port-de-beyrouth-la-justice-libanaise-ouvre-enf",
-   "rang": 7,
-   "titre_brut": "Explosion du port de Beyrouth : la justice libanaise ouvre enfin la voie à un procès historique",
-   "score": {
-    "couverture": 40.0,
-    "diversite": 7.5,
-    "profondeur": 20,
-    "fraicheur": 15,
-    "nouveaute": 1,
-    "total": 83.5
-   },
-   "theme": "moyen-orient",
-   "saturation_theme": {
-    "theme": "moyen-orient",
-    "editions_14j": 2
-   },
-   "registres_probables": [
-    "geopolitique",
-    "france",
-    "economie"
-   ],
-   "medias": [
-    "France 24",
-    "France Info",
-    "Le Monde",
-    "Libération",
-    "RFI",
-    "Radio-Canada",
-    "Toute l'Europe"
-   ],
-   "pays": [
-    "CA",
-    "EU",
-    "FR"
-   ],
-   "familles": [
-    "actu",
-    "fond"
-   ],
-   "date_la_plus_recente": "2026-12-22T09:45:37+00:00",
-   "articles": [
-    {
-     "source": "Le Monde — Proche-Orient",
-     "titre": "Explosion dans le port de Beyrouth : la justice entame une procédure contre l’ancien président Michel Aoun ; plusieurs ex-responsables sous mandats d’arrêt",
-     "lien": "https://www.lemonde.fr/international/article/2026/12/21/explosion-dans-le-port-de-beyrouth-la-justice-entame-une-procedure-contre-l-ancien-president-michel-aoun-plusieurs-ex-responsables-sous-mandats-d-arret_6824057_3211.html",
-     "resume": "Le juge chargé de l’enquête a demandé au Parlement de décider si l’ex-président est responsable de la catastrophe et s’il doit être jugé devant une juridiction spéciale. Le juge a déjà délivré des mandats d’arrêt par con",
-     "image": "https://img.lemde.fr/2021/02/19/214/0/3864/1932/644/322/60/0/f432694_633074587-489429.jpg"
-    },
-    {
-     "source": "Libération",
-     "titre": "Explosion du port de Beyrouth : la justice libanaise ouvre enfin la voie à un procès historique",
-     "lien": "https://www.liberation.fr/international/moyen-orient/explosion-du-port-de-beyrouth-la-justice-libanaise-ouvre-enfin-la-voie-a-un-proces-historique-20261222_Z677QPSIZJGT3JJU3AEO6TPMQE/",
-     "resume": "Six ans après la catastrophe qui a ravagé une partie de la capitale, neuf anciens hauts gradés ont été arrêtés, et un ex-Premier ministre est également visé par un mandat d’arrêt."
-    },
-    {
-     "source": "Libération — international",
-     "titre": "Explosion du port de Beyrouth : la justice libanaise ouvre enfin la voie à un procès historique",
-     "lien": "https://www.liberation.fr/international/moyen-orient/explosion-du-port-de-beyrouth-la-justice-libanaise-ouvre-enfin-la-voie-a-un-proces-historique-20261222_Z677QPSIZJGT3JJU3AEO6TPMQE/",
-     "resume": "Six ans après la catastrophe qui a ravagé une partie de la capitale, neuf anciens hauts gradés ont été arrêtés, et un ex-Premier ministre est également visé par un mandat d’arrêt."
-    }
-   ],
-   "dossier": {
-    "contexte": "",
-    "doublon_de": null,
-    "note_enjeu": 2,
-    "rationnel": "",
-    "scenarios": {
-     "favorable": "",
-     "stable": "",
-     "degrade": ""
-    },
-    "mots_cles": [],
-    "a_verifier": "",
-    "question": "",
-    "registre": "geopolitique",
-    "retenu": false,
-    "motif_ecart": "Événement du jour (acte d'accusation) déjà traité dans le titre en file 'Explosion du port de Beyrouth : l'arrestation de hauts gradés peut-elle briser l'impunité ?'.",
-    "importance": 3,
-    "horizon": "",
-    "accroche": ""
-   },
-   "decision": "écarté",
-   "motif": "porte 6 : section « Géopolitique » déjà approvisionnée (87 sujets en attente)",
-   "domaine": "geopolitique"
-  },
-  {
    "id": "prison-a-vie-pour-un-britannique-ayant-drogue-viole-et-livre",
-   "rang": 8,
+   "rang": 9,
    "titre_brut": "Prison à vie pour un Britannique ayant drogué, violé et livré sa femme à des inconnus",
    "score": {
     "couverture": 40.0,
@@ -843,94 +932,6 @@
    "domaine": null
   },
   {
-   "id": "2-spacex-shares-arrive-in-millions-of-trump-accounts-for-ame",
-   "rang": 9,
-   "titre_brut": "2 SpaceX shares arrive in millions of Trump Accounts for American children",
-   "score": {
-    "couverture": 40.0,
-    "diversite": 10.0,
-    "profondeur": 0,
-    "fraicheur": 15,
-    "nouveaute": 15,
-    "total": 80.0
-   },
-   "theme": "etats-unis",
-   "saturation_theme": {
-    "theme": "etats-unis",
-    "editions_14j": 0
-   },
-   "registres_probables": [
-    "economie",
-    "geopolitique",
-    "sciences"
-   ],
-   "medias": [
-    "BBC",
-    "Business Insider",
-    "New York Times",
-    "Straits Times",
-    "The Globe and Mail",
-    "Times of India"
-   ],
-   "pays": [
-    "CA",
-    "GB",
-    "IN",
-    "SG",
-    "US"
-   ],
-   "familles": [
-    "actu"
-   ],
-   "date_la_plus_recente": "2026-12-22T16:12:58+05:30",
-   "articles": [
-    {
-     "source": "BBC News",
-     "titre": "Trump Accounts: Elon Musk's SpaceX gives millions of shares to kids",
-     "lien": "https://www.bbc.co.uk/news/articles/crlyy43184q7o?at_medium=RSS&at_campaign=rss",
-     "resume": "With the gift from CEO Elon Musk and his rocket company, some $13 billion has now been deposited into special accounts for children under the age of 18.",
-     "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/8b66/live/6d386180-fddc-11f1-b462-6bbda1ac84cb.jpg"
-    },
-    {
-     "source": "BBC — économie",
-     "titre": "Trump Accounts: Elon Musk's SpaceX gives millions of shares to kids",
-     "lien": "https://www.bbc.co.uk/news/articles/crlyy43184q7o?at_medium=RSS&at_campaign=rss",
-     "resume": "With the gift from CEO Elon Musk and his rocket company, some $13 billion has now been deposited into special accounts for children under the age of 18.",
-     "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/8b66/live/6d386180-fddc-11f1-b462-6bbda1ac84cb.jpg"
-    },
-    {
-     "source": "BBC — science",
-     "titre": "Trump Accounts: Elon Musk's SpaceX gives millions of shares to kids",
-     "lien": "https://www.bbc.co.uk/news/articles/crlyy43184q7o?at_medium=RSS&at_campaign=rss",
-     "resume": "With the gift from CEO Elon Musk and his rocket company, some $13 billion has now been deposited into special accounts for children under the age of 18.",
-     "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/8b66/live/6d386180-fddc-11f1-b462-6bbda1ac84cb.jpg"
-    }
-   ],
-   "dossier": {
-    "contexte": "",
-    "doublon_de": null,
-    "note_enjeu": 1,
-    "rationnel": "",
-    "scenarios": {
-     "favorable": "",
-     "stable": "",
-     "degrade": ""
-    },
-    "mots_cles": [],
-    "a_verifier": "",
-    "question": "",
-    "registre": "economie",
-    "retenu": false,
-    "motif_ecart": "Événement du jour (donation de SpaceX) sans mécanisme de fond clair pour trois scénarios ; le sujet de l'impact des méga-donations est trop vague.",
-    "importance": 2,
-    "horizon": "",
-    "accroche": ""
-   },
-   "decision": "écarté",
-   "motif": "porte 6 : section « Économie & finance » déjà approvisionnée (18 sujets en attente)",
-   "domaine": "economie"
-  },
-  {
    "id": "debat-openai-contraint-de-stopper-des-agents-virtuels",
    "rang": 10,
    "titre_brut": "Débat: OpenAI contraint de stopper des agents virtuels",
@@ -1016,9 +1017,9 @@
    "domaine": "sciences"
   },
   {
-   "id": "cyberattaque-au-credit-mutuel-arkea-pourquoi-le-parquet-de-p",
+   "id": "face-au-risque-de-cyberattaques-contre-les-banques-conservez",
    "rang": 11,
-   "titre_brut": "Cyberattaque au Crédit mutuel Arkéa : pourquoi le parquet de Paris rétropédale sur les 220 millions d'euros volés",
+   "titre_brut": "«Face au risque de cyberattaques contre les banques, conservez en lieu sûr des petites coupures», explique Bérénice Deville Fleuriot",
    "score": {
     "couverture": 40.0,
     "diversite": 5.0,
@@ -1027,27 +1028,22 @@
     "nouveaute": 15,
     "total": 75.0
    },
-   "theme": "tech-numerique",
+   "theme": "marches-taux",
    "saturation_theme": {
-    "theme": "tech-numerique",
+    "theme": "marches-taux",
     "editions_14j": 0
    },
    "registres_probables": [
-    "sciences",
-    "economie"
+    "economie",
+    "sciences"
    ],
    "medias": [
     "01net",
-    "Challenges",
     "Clubic",
     "France 24",
     "France Info",
     "La Libre",
-    "Le Monde",
-    "Le Monde Informatique",
-    "Next",
-    "Presse-Citron",
-    "ZDNet France"
+    "Presse-Citron"
    ],
    "pays": [
     "BE",
@@ -1059,71 +1055,155 @@
    "date_la_plus_recente": "2026-12-22T10:47:20+00:00",
    "articles": [
     {
-     "source": "Le Monde — entreprises",
-     "titre": "Neuf personnes mises en examen après la cyberattaque au Crédit mutuel Arkéa, pour un préjudice estimé à « une centaine de millions d’euros »",
-     "lien": "https://www.lemonde.fr/societe/article/2026/12/21/neuf-personnes-mises-en-examen-apres-la-cyberattaque-au-credit-mutuel-arkea-pour-un-prejudice-estime-a-une-centaine-de-millions-d-euros_6823843_3224.html",
-     "resume": "Le piratage des systèmes informatiques, le vol et les opérations de blanchiment ont été commis entre le 1ᵉʳ juillet et le 15 décembre, selon le parquet de Paris. Cinq des neuf suspects ont été placés en détention proviso",
-     "image": "https://img.lemde.fr/2026/12/21/450/0/5483/2741/644/322/60/0/c8b4263_upload-1-6ewpnom4btxb-afp-20250506-44nv49d-v1-highres-francebankinginsurancecreditmutuelarkea.jpg"
+     "source": "France Info — économie",
+     "titre": "Cyberattaques contre des banques : la BCE conseille de conserver de l'argent liquide chez soi",
+     "lien": "https://www.franceinfo.fr/internet/securite-sur-internet/cyberattaques/cyberattaques-contre-des-banques-la-bce-conseille-de-conserver-de-l-argent-liquide-chez-soi_8339822.html#xtor=RSS-3-%5Beconomie%5D",
+     "resume": "Alors que les cyberattaques contre les banques se multiplient, la Banque centrale européenne invite à garder une réserve d'argent liquide chez soi. Mais quelle somme faut-il prévoir ?",
+     "image": "https://www.franceinfo.fr/pictures/7NOW6hd5S0gpurXYQ-pK9YU1SgA/0x0:1256x707/432x243/filters:format(jpg)/2026/12/22/6b2a478d7bc26235963224.jpg"
     },
     {
-     "source": "Le Monde — pixels",
-     "titre": "Neuf personnes mises en examen après la cyberattaque au Crédit mutuel Arkéa, pour un préjudice estimé à « une centaine de millions d’euros »",
-     "lien": "https://www.lemonde.fr/societe/article/2026/12/21/neuf-personnes-mises-en-examen-apres-la-cyberattaque-au-credit-mutuel-arkea-pour-un-prejudice-estime-a-une-centaine-de-millions-d-euros_6823843_3224.html",
-     "resume": "Le piratage des systèmes informatiques, le vol et les opérations de blanchiment ont été commis entre le 1ᵉʳ juillet et le 15 décembre, selon le parquet de Paris. Cinq des neuf suspects ont été placés en détention proviso",
-     "image": "https://img.lemde.fr/2026/12/21/450/0/5483/2741/644/322/60/0/c8b4263_upload-1-6ewpnom4btxb-afp-20250506-44nv49d-v1-highres-francebankinginsurancecreditmutuelarkea.jpg"
+     "source": "France Info — économie",
+     "titre": "\"Je mettrai de l'argent sous le matelas\" : avec la multiplication des cyberattaques dans les banques, faut-il stocker de l'argent liquide ?",
+     "lien": "https://www.franceinfo.fr/internet/securite-sur-internet/cyberattaques/je-mettrai-de-l-argent-sous-le-matelas-avec-la-multiplication-des-cyberattaques-dans-les-banques-faut-il-stocker-de-l-argent-liquide_8339036.html#xtor=RSS-3-%5Beconomie%5D",
+     "resume": "La Banque centrale européenne conseille aux clients d'avoir de la liquidité face aux attaques informatiques que subissent les banques. Une pratique dont beaucoup avaient perdu l'habitude.",
+     "image": "https://www.franceinfo.fr/pictures/HdGi9FIdoBBjNQ9W5es8uPlMVFw/0x353:3834x2509/432x243/filters:format(jpg)/2026/12/21/6b2986c56add4696588044.jpg"
     },
     {
-     "source": "Challenges",
-     "titre": "Cyberattaque visant Crédit Mutuel Arkéa : neuf mises en examen et le préjudice deux fois plus important qu’annoncé, à 220 millions d’euros",
-     "lien": "https://www.challenges.fr/entreprise/banque-et-assurance/cyberattaque-visant-credit-mutuel-arkea-neuf-mises-en-examen-et-le-prejudice-deux-fois-plus-important-quannonce-a-220-millions-deuros_647715",
-     "resume": "Le préjudice de la cyberattaque dont a été victime le Crédit Mutuel Arkéa début novembre s’élève désormais à 220 millions d’euros, soit le double de ce qui avait initialement été annoncé. Neuf personnes ont été mises en ",
-     "image": "https://www.challenges.fr/_ipx/f_jpg&s_1200x630&enlarge_true/cha%2Fstatic%2F2026-12%2F66786.HR_0.jpg%3FVersionId%3DqPP.kjiN_rw1csefXgFVZhigHUJcUdx."
+     "source": "France Info — économie",
+     "titre": "\"Suffisamment d'argent liquide pour les urgences\" : face à la hausse des cyberattaques bancaires, la BCE conseille d'avoir des espèces chez soi",
+     "lien": "https://www.franceinfo.fr/economie/suffisamment-d-argent-liquide-pour-les-urgences-face-a-la-hausse-des-cyberattaques-bancaires-la-bce-conseille-de-garder-des-especes-chez-soi_8339150.html#xtor=RSS-3-%5Beconomie%5D",
+     "resume": "Les incidents informatiques signalés par les banques à la BCE ont doublé en 2026, passant de 45 à 90, a précisé lundi une responsable de la BCE.",
+     "image": "https://www.franceinfo.fr/pictures/_4_IboN8EpbS_Fpv92zVVA_jhIs/0x255:4896x3009/432x243/filters:format(jpg)/2026/12/21/6b2996174e378081926747.jpg"
     }
    ],
    "dossier": {
-    "contexte": "Le 21 décembre 2026, le parquet de Paris annonce neuf mises en examen pour le piratage du Crédit Mutuel Arkéa, commis entre le 1er juillet et le 15 décembre 2026. Le préjudice initialement estimé à 220 millions d'euros est revu à la baisse (une centaine de millions), mais le parquet juge le montant incertain. Cinq suspects ont été placés en détention.",
+    "a_verifier": "Nombre exact d'incidents signalés en 2025 pour comparer, réaction des banques françaises à la recommandation, existence de précédents de panne bancaire généralisée en zone euro.",
     "note_enjeu": 4,
-    "retenu": true,
-    "registre": "economie",
-    "accroche": "Cyberattaque au Crédit Mutuel Arkéa : 220 millions d'euros volés, la sécurité bancaire française va-t-elle changer ?",
-    "motif_ecart": "",
-    "question": "Le piratage du Crédit Mutuel Arkéa, avec un préjudice estimé entre 100 et 220 millions d'euros, va-t-il entraîner une refonte des normes de cybersécurité bancaire en France, ou rester un incident isolé ?",
-    "doublon_de": null,
-    "importance": 4,
-    "mots_cles": [
-     "Crédit Mutuel Arkéa",
-     "cyberattaque",
-     "220 millions",
-     "parquet de Paris",
-     "mise en examen",
-     "piratage bancaire",
-     "juillet 2026",
-     "décembre 2026"
-    ],
-    "rationnel": "La question : Le piratage du Crédit Mutuel Arkéa, avec un préjudice estimé entre 100 et 220 millions d'euros, va-t-il entraîner une refonte des normes de cybersécurité bancaire en France, ou rester un incident isolé ? L'issue est ouverte car le montant exact est contesté (parquet de Paris rétropédale), neuf personnes sont mises en examen, et la durée de la compromission (juillet à décembre 2026) suggère des failles systémiques. L'enjeu pour un lecteur français est la sécurité de ses propres comptes bancaires.",
-    "a_verifier": "Montant exact du préjudice, durée exacte de la compromission, identité des suspects, réactions des autorités de régulation bancaire.",
+    "rationnel": "La question : Face au doublement des cyberattaques signalées par les banques à la BCE en 2026, le recours aux espèces va-t-il augmenter en zone euro et les banques vont-elles renforcer leur résilience ? L'issue est ouverte car la recommandation de la BCE de conserver du liquide peut soit rester un conseil marginal, soit provoquer un changement durable des habitudes de paiement si les attaques se multiplient, soit pousser les banques à investir massivement dans la cybersécurité pour éviter une perte de confiance. L'enjeu pour un lecteur français est la sécurité de ses dépôts et la continuité des paiements en cas de panne bancaire.",
     "scenarios": {
-     "favorable": "L'enquête aboutit à des condamnations exemplaires, et la Banque de France impose des normes de cybersécurité renforcées à toutes les banques françaises d'ici 2028.",
-     "stable": "Les mesures de sécurité sont améliorées ponctuellement, mais aucune réforme systémique n'est adoptée ; d'autres incidents similaires surviennent.",
-     "degrade": "La confiance des clients dans les banques françaises s'érode, des retraits massifs ou des fuites de données supplémentaires se produisent, et le coût pour le secteur bancaire dépasse le milliard d'euros."
+     "favorable": "Les banques renforcent massivement leur cybersécurité et les incidents diminuent ; le conseil de la BCE reste une précaution marginale et les habitudes de paiement électronique ne changent pas.",
+     "stable": "Les cyberattaques restent à un niveau élevé mais gérable ; une partie des ménages conserve un petit stock de liquide sans que cela modifie structurellement les comportements de paiement.",
+     "degrade": "Une cyberattaque majeure paralyse plusieurs banques, provoquant une ruée vers les espèces et une défiance durable envers les paiements électroniques, poussant les autorités à réguler le stock de liquidités."
     },
-    "horizon": "moyen"
+    "retenu": true,
+    "importance": 3,
+    "contexte": "Le 21 décembre 2026, Anneli Tuominen, membre du conseil de surveillance prudentielle de la BCE, a recommandé aux consommateurs de l'UE de garder un peu d'argent liquide chez eux face à l'explosion des cyberattaques. Les incidents informatiques signalés par les banques à la BCE ont doublé en 2026, passant de 45 à 90. La BCE conseille de conserver une réserve d'argent liquide pour les urgences, sans préciser de montant.",
+    "mots_cles": [
+     "BCE",
+     "cyberattaques bancaires",
+     "argent liquide",
+     "Anneli Tuominen",
+     "résilience bancaire",
+     "espèces",
+     "2026"
+    ],
+    "horizon": "court",
+    "motif_ecart": "",
+    "registre": "economie",
+    "question": "Face au doublement des cyberattaques signalées par les banques à la BCE en 2026, le recours aux espèces va-t-il augmenter en zone euro et les banques vont-elles renforcer leur résilience ?",
+    "doublon_de": null,
+    "accroche": "Cyberattaques bancaires : faut-il garder du liquide chez soi ?"
    },
    "decision": "écarté",
-   "motif": "porte 4 : doublon de « Le piratage du Crédit Mutuel Arkéa va-t-il changer la sécurité bancaire française ? »",
+   "motif": "porte 6 : section « Économie & finance » déjà approvisionnée (18 sujets en attente)",
    "domaine": "economie"
   },
   {
-   "id": "loi-du-3-decembre-2026-de-finances-de-fin-de-gestion-pour-20",
+   "id": "video-liban-le-dernier-noel-des-troupes-d-emmanuel-macron-av",
    "rang": 12,
-   "titre_brut": "Loi du 3 décembre 2026 de finances de fin de gestion pour 2026",
+   "titre_brut": "VIDEO Liban : le dernier Noël des troupes d’Emmanuel Macron avec les soldats de la Finul",
    "score": {
-    "couverture": 20.0,
+    "couverture": 33.3,
     "diversite": 5.0,
     "profondeur": 20,
     "fraicheur": 15,
+    "nouveaute": 1,
+    "total": 74.3
+   },
+   "theme": "moyen-orient",
+   "saturation_theme": {
+    "theme": "moyen-orient",
+    "editions_14j": 2
+   },
+   "registres_probables": [
+    "geopolitique",
+    "france",
+    "economie"
+   ],
+   "medias": [
+    "France 24",
+    "France Info",
+    "Le Monde",
+    "RFI",
+    "Toute l'Europe"
+   ],
+   "pays": [
+    "EU",
+    "FR"
+   ],
+   "familles": [
+    "actu",
+    "fond"
+   ],
+   "date_la_plus_recente": "2026-12-22T09:00:24+01:00",
+   "articles": [
+    {
+     "source": "Le Monde — international",
+     "titre": "VIDEO Liban : le dernier Noël des troupes d’Emmanuel Macron avec les soldats de la Finul",
+     "lien": "https://www.lemonde.fr/international/video/2026/12/22/liban-le-dernier-noel-des-troupes-d-emmanuel-macron-avec-les-soldats-de-la-finul_6824477_3210.html",
+     "resume": "En déplacement dans le pays du Cèdre, lundi, le président français a demandé que la souveraineté du territoire libanais soit respectée, insistant sur le départ des troupes israéliennes et le désarmement du Hezbollah pour",
+     "image": "https://img.lemde.fr/2026/12/21/443/0/5315/2657/644/322/60/0/59a17ca_ftp-1-rdr120fulqfh-0a522bbfb84c4794839c45a17245dd6a-0-f49056c199284d5da4db369e2676ecae.jpg"
+    },
+    {
+     "source": "Le Monde — Proche-Orient",
+     "titre": "VIDEO Liban : le dernier Noël des troupes d’Emmanuel Macron avec les soldats de la Finul",
+     "lien": "https://www.lemonde.fr/international/video/2026/12/22/liban-le-dernier-noel-des-troupes-d-emmanuel-macron-avec-les-soldats-de-la-finul_6824477_3210.html",
+     "resume": "En déplacement dans le pays du Cèdre, lundi, le président français a demandé que la souveraineté du territoire libanais soit respectée, insistant sur le départ des troupes israéliennes et le désarmement du Hezbollah pour",
+     "image": "https://img.lemde.fr/2026/12/21/443/0/5315/2657/644/322/60/0/59a17ca_ftp-1-rdr120fulqfh-0a522bbfb84c4794839c45a17245dd6a-0-f49056c199284d5da4db369e2676ecae.jpg"
+    },
+    {
+     "source": "Le Monde — Proche-Orient",
+     "titre": "Emmanuel Macron attendu lundi au Liban pour le traditionnel Noël des troupes, auprès du contingent français de la Finul",
+     "lien": "https://www.lemonde.fr/politique/article/2026/12/20/emmanuel-macron-attendu-lundi-au-liban-pour-le-traditionnel-noel-des-troupes-aupres-du-contingent-francais-de-la-finul_6823786_823448.html",
+     "resume": "Alors que la mission de la Force intérimaire des Nations unies au Liban, s’apprête à réduire sa présence au Liban, Paris défend un maintien temporaire des casques bleus dans une région sous haute tension.",
+     "image": "https://img.lemde.fr/2026/12/15/684/0/8192/4096/644/322/60/0/647f7dd_ftp-1-2u8dxunfo5au-afp-e2m86ly.jpg"
+    }
+   ],
+   "dossier": {
+    "a_verifier": "",
+    "note_enjeu": 3,
+    "rationnel": "",
+    "scenarios": {
+     "favorable": "",
+     "stable": "",
+     "degrade": ""
+    },
+    "retenu": false,
+    "importance": 3,
+    "contexte": "",
+    "mots_cles": [],
+    "horizon": "",
+    "motif_ecart": "Le sujet est un doublon de 'Le retrait des Casques bleus du Liban : quel avenir pour la sécurité du Sud-Liban ?' déjà en file.",
+    "registre": "geopolitique",
+    "question": "",
+    "doublon_de": null,
+    "accroche": ""
+   },
+   "decision": "écarté",
+   "motif": "porte 6 : section « Géopolitique » déjà approvisionnée (87 sujets en attente)",
+   "domaine": "geopolitique"
+  },
+  {
+   "id": "elon-musk-and-spacex-donate-20-billion-to-trump-accounts-for",
+   "rang": 13,
+   "titre_brut": "Elon Musk and SpaceX Donate $20 Billion to Trump Accounts for Children",
+   "score": {
+    "couverture": 33.3,
+    "diversite": 10.0,
+    "profondeur": 0,
+    "fraicheur": 15,
     "nouveaute": 15,
-    "total": 75.0
+    "total": 73.3
    },
    "theme": "etats-unis",
    "saturation_theme": {
@@ -1132,79 +1212,77 @@
    },
    "registres_probables": [
     "economie",
-    "france"
+    "sciences",
+    "geopolitique"
    ],
    "medias": [
-    "Réserve fédérale",
-    "Vie-publique",
-    "Wall Street Journal"
+    "BBC",
+    "Business Insider",
+    "New York Times",
+    "The Globe and Mail",
+    "Times of India"
    ],
    "pays": [
-    "FR",
+    "CA",
+    "GB",
+    "IN",
     "US"
    ],
    "familles": [
-    "actu",
-    "fond",
-    "recherche"
+    "actu"
    ],
-   "date_la_plus_recente": "2026-12-21T21:00:00+00:00",
+   "date_la_plus_recente": "2026-12-22T16:12:58+05:30",
    "articles": [
     {
-     "source": "Réserve fédérale",
-     "titre": "Federal Reserve Board announces that its additional capital requirement for the largest and most complex banks will be maintained at 2026 levels through December 31, 2027, until its final rule revising the requirement takes effect",
-     "lien": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261221a.htm",
-     "resume": "Federal Reserve Board announces that its additional capital requirement for the largest and most complex banks will be maintained at 2026 levels through December 31, 2027, until its final rule revising the requirement ta"
+     "source": "BBC News",
+     "titre": "Trump Accounts: Elon Musk's SpaceX gives millions of shares to kids",
+     "lien": "https://www.bbc.co.uk/news/articles/crlyy43184q7o?at_medium=RSS&at_campaign=rss",
+     "resume": "With the gift from CEO Elon Musk and his rocket company, some $13 billion has now been deposited into special accounts for children under the age of 18.",
+     "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/8b66/live/6d386180-fddc-11f1-b462-6bbda1ac84cb.jpg"
     },
     {
-     "source": "Wall Street Journal — marchés",
-     "titre": "Opinion | A Federal Reserve for Main Street",
-     "lien": "https://www.wsj.com/opinion/kevin-warsh-federal-reserve-fed-put-main-street-d613296d?mod=rss_markets_main",
-     "resume": "Kevin Warsh is unmoved by Wall Street’s pleas for a ‘Fed put.’ Good.",
-     "image": "https://opinion-images.wsj.net/im-88074011"
+     "source": "BBC — économie",
+     "titre": "Trump Accounts: Elon Musk's SpaceX gives millions of shares to kids",
+     "lien": "https://www.bbc.co.uk/news/articles/crlyy43184q7o?at_medium=RSS&at_campaign=rss",
+     "resume": "With the gift from CEO Elon Musk and his rocket company, some $13 billion has now been deposited into special accounts for children under the age of 18.",
+     "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/8b66/live/6d386180-fddc-11f1-b462-6bbda1ac84cb.jpg"
     },
     {
-     "source": "Vie-publique — lois",
-     "titre": "Loi du 3 décembre 2026 de finances de fin de gestion pour 2026",
-     "lien": "https://www.vie-publique.fr/loi/305234-loi-de-finances-de-fin-de-gestion-pour-2026?egn-publisher=dila_vp&egn-name=informer_rss_lois",
-     "resume": "La loi de finances de fin de gestion prévoit un déficit public de 5,4% du produit intérieur brut (PIB) en 2026 (déficit de l'État de 135,5 milliards d'euros). Des ouvertures de crédit sont prévues en réponse à la crise a"
+     "source": "BBC — science",
+     "titre": "Trump Accounts: Elon Musk's SpaceX gives millions of shares to kids",
+     "lien": "https://www.bbc.co.uk/news/articles/crlyy43184q7o?at_medium=RSS&at_campaign=rss",
+     "resume": "With the gift from CEO Elon Musk and his rocket company, some $13 billion has now been deposited into special accounts for children under the age of 18.",
+     "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/8b66/live/6d386180-fddc-11f1-b462-6bbda1ac84cb.jpg"
     }
    ],
    "dossier": {
-    "contexte": "La loi du 3 décembre 2026 de finances de fin de gestion pour 2026 prévoit un déficit public de 5,4 % du PIB, soit 135,5 milliards d'euros. Le gouvernement Lecornu doit préparer le budget 2027 dans un contexte de spread OAT/Bund au-dessus de 100 points et de taux longs élevés. Le Haut Conseil des finances publiques a émis des réserves sur la crédibilité des prévisions de déficit à 5 % pour 2027.",
-    "doublon_de": null,
-    "note_enjeu": 4,
-    "rationnel": "La question : La France parviendra-t-elle à réduire son déficit public en dessous de 5 % du PIB d'ici fin 2027, ou devra-t-elle faire face à une crise de confiance des marchés ? L'issue est ouverte car la loi de finances de fin de gestion pour 2026 fixe un déficit à 5,4 % du PIB (135,5 milliards d'euros), mais le gouvernement Lecornu doit présenter un budget 2027 sous contrainte de réduction des dépenses et de hausse des impôts possibles. Les marchés obligataires (OAT à près de 5 %, spread OAT/Bund au-dessus de 100 points) surveillent la crédibilité de la trajectoire. Un scénario favorable verrait une réduction rapide du déficit grâce à une croissance plus forte et des économies ; un scénario stable maintiendrait le déficit autour de 5 % ; un scénario dégradé verrait une dégradation au-delà de 6 % et une crise de confiance. L'enjeu pour un lecteur français est direct : la soutenabilité de la dette publique conditionne les futurs impôts, les services publics et le coût du crédit.",
+    "a_verifier": "",
+    "note_enjeu": 3,
+    "rationnel": "",
     "scenarios": {
-     "favorable": "Le gouvernement parvient à réduire le déficit à 4,5 % du PIB en 2027 grâce à une croissance supérieure à 1,5 % et à des économies structurelles. Les taux d'emprunt français se détendent, le spread OAT/Bund repasse sous 80 points.",
-     "stable": "Le déficit reste autour de 5 % du PIB en 2027, conforme aux prévisions, sans crise de confiance mais sans amélioration notable. Les taux longs se maintiennent autour de 4,5 %.",
-     "degrade": "Le déficit dépasse 6 % du PIB en 2027, les marchés sanctionnent la dette française, le spread OAT/Bund franchit 150 points, et la France doit adopter un plan d'austérité d'urgence."
+     "favorable": "",
+     "stable": "",
+     "degrade": ""
     },
-    "mots_cles": [
-     "loi de finances 2026",
-     "déficit public France",
-     "OAT 5%",
-     "spread OAT/Bund",
-     "budget 2027",
-     "Lecornu"
-    ],
-    "a_verifier": "Vérifier le chiffre exact du déficit dans la loi (135,5 milliards) et le taux de 5,4 % ; recouper les prévisions de croissance pour 2027.",
-    "question": "La France parviendra-t-elle à réduire son déficit public en dessous de 5 % du PIB d'ici fin 2027, ou devra-t-elle faire face à une crise de confiance des marchés ?",
-    "registre": "france",
-    "retenu": true,
-    "motif_ecart": "",
-    "importance": 4,
-    "horizon": "court",
-    "accroche": "Le déficit français à 5,4% du PIB en 2026 peut-il être réduit sans casser la croissance ?"
+    "retenu": false,
+    "importance": 3,
+    "contexte": "",
+    "mots_cles": [],
+    "horizon": "",
+    "motif_ecart": "Le sujet est un doublon de 'SpaceX distribue des actions à des millions d'enfants américains : quel impact ?' déjà en file.",
+    "registre": "economie",
+    "question": "",
+    "doublon_de": null,
+    "accroche": ""
    },
    "decision": "écarté",
-   "motif": "porte 4 : doublon de « Déficit français : la France peut-elle réduire ses déficits ? »",
-   "domaine": "france"
+   "motif": "porte 6 : section « Économie & finance » déjà approvisionnée (18 sujets en attente)",
+   "domaine": "economie"
   },
   {
-   "id": "le-congres-americain-approuve-des-restrictions-sur-l-exporta",
-   "rang": 13,
-   "titre_brut": "Le Congrès américain approuve des restrictions sur l’exportation de puces informatiques ; Pékin promet une réponse « vigoureuse »",
+   "id": "u-s-senate-passes-export-control-legislation-amid-nvidia-con",
+   "rang": 14,
+   "titre_brut": "U.S. Senate passes export-control legislation amid Nvidia concerns",
    "score": {
     "couverture": 40.0,
     "diversite": 10.0,
@@ -1225,18 +1303,8 @@
    ],
    "medias": [
     "BBC",
-    "BFM TV",
-    "Clubic",
-    "Deutsche Welle",
     "Euronews",
     "Financial Times",
-    "France 24",
-    "France Info",
-    "Le Devoir",
-    "Le Monde",
-    "RFI",
-    "RTS",
-    "Radio-Canada",
     "Sky News",
     "TechCrunch",
     "The Globe and Mail",
@@ -1245,10 +1313,7 @@
    ],
    "pays": [
     "CA",
-    "CH",
-    "DE",
     "EU",
-    "FR",
     "GB",
     "US"
    ],
@@ -1279,39 +1344,117 @@
     }
    ],
    "dossier": {
-    "mots_cles": [
-     "restrictions puces USA Chine",
-     "exportation semi-conducteurs",
-     "guerre commerciale USA Chine 2026",
-     "industrie IA chinoise",
-     "réponse Pékin restrictions",
-     "alliés européens puces"
-    ],
+    "a_verifier": "Date exacte du vote au Sénat ; position de la Chambre ; déclarations de Trump sur son intention de signer ou non.",
+    "note_enjeu": 4,
+    "rationnel": "La question : le projet de loi américain renforçant les contrôles à l'exportation de puces IA, après le scandale Nvidia, peut-il être adopté par la Chambre et signé par le président Trump d'ici mi-2027, et quelles seront les conséquences sur l'accès de la Chine aux technologies de pointe ? L'issue est ouverte car le Sénat a adopté le texte mais la Chambre des représentants doit encore l'examiner, et le président Trump, qui soutient le PDG de Nvidia Jensen Huang, pourrait opposer son veto. La Chine et la Commission européenne ont critiqué le projet, Pékin menaçant de prendre des contre-mesures. Le scénario favorable (adoption et mise en œuvre stricte) réduirait l'accès chinois aux puces avancées ; le scénario stable (adoption avec exemptions) limiterait l'impact ; le scénario dégradé (rejet ou veto) maintiendrait le statu quo. Pour un lecteur français, l'enjeu est la guerre technologique entre les États-Unis et la Chine, qui affecte les chaînes d'approvisionnement européennes et la souveraineté numérique.",
     "scenarios": {
-     "favorable": "La Chine parvient à contourner les restrictions via des partenariats avec d'autres pays (Japon, Corée du Sud, Europe) ou ses propres avancées technologiques, limitant l'impact sur son industrie IA.",
-     "stable": "Les restrictions ralentissent l'industrie chinoise de l'IA sans l'asphyxier, tandis que les négociations USA-Chine aboutissent à un compromis partiel d'ici fin 2027.",
-     "degrade": "La Chine riposte par des mesures de rétorsion commerciales (taxes sur les produits américains, restrictions sur les terres rares), déclenchant une escalade qui perturbe les chaînes d'approvisionnement mondiales et frappe l'économie européenne."
+     "favorable": "La Chambre adopte le texte et Trump le signe ; les contrôles sont renforcés, réduisant de 50 % les exportations de puces IA vers la Chine d'ici 2028.",
+     "stable": "La Chambre adopte une version amendée avec des exemptions pour certains clients chinois ; l'impact est limité à une réduction de 20 % des exportations.",
+     "degrade": "La Chambre rejette le texte ou Trump oppose son veto ; le statu quo est maintenu, et la Chine continue d'importer des puces Nvidia sans restriction supplémentaire."
     },
+    "retenu": true,
+    "importance": 4,
+    "contexte": "Le Sénat américain a adopté le 21 décembre 2026 un projet de loi renforçant les contrôles à l'exportation de puces d'intelligence artificielle, après un scandale impliquant Nvidia. Le texte doit maintenant être examiné par la Chambre des représentants. Le président Donald Trump a exprimé son soutien au PDG de Nvidia, Jensen Huang, ce qui pourrait influencer sa décision de signer ou non la loi. La Chine a menacé de prendre des contre-mesures, et la Commission européenne a critiqué le projet.",
+    "mots_cles": [
+     "export control AI chips US",
+     "Nvidia scandal Congress",
+     "US China chip war 2026",
+     "Trump veto export legislation",
+     "Chinese countermeasures semiconductors"
+    ],
     "horizon": "court",
-    "contexte": "Le Congrès américain a approuvé le 22 décembre 2026 des restrictions sur l'exportation de puces informatiques, visant à limiter l'accès de la Chine aux technologies avancées nécessaires à l'IA. Pékin a immédiatement promis une réponse « vigoureuse ». Les alliés européens ont critiqué ces mesures, craignant des retombées économiques. Les tensions entre les deux premières économies mondiales risquent de raviver la guerre commerciale.",
-    "accroche": "Les restrictions américaines sur les puces vont-elles asphyxier l'industrie chinoise de l'IA ?",
-    "a_verifier": "Date exacte du vote du Congrès, détails précis des restrictions (types de puces concernées), réactions officielles de l'UE et de la Chine, échéances de mise en œuvre.",
     "motif_ecart": "",
     "registre": "geopolitique",
-    "rationnel": "La question : les restrictions américaines sur l'exportation de puces informatiques, approuvées par le Congrès, vont-elles asphyxier l'industrie chinoise de l'IA, provoquer une escalade commerciale avec Pékin, ou être contournées par des alliances alternatives ? L'issue est ouverte car la Chine a promis une réponse « vigoureuse », les alliés européens critiquent les mesures, et l'industrie chinoise cherche des alternatives (comme les puces de DeepSeek ou des partenariats avec d'autres pays). Pour un lecteur français, ces restrictions affectent directement la compétitivité technologique européenne et les tensions commerciales mondiales.",
-    "retenu": true,
+    "question": "Le projet de loi américain renforçant les contrôles à l'exportation de puces IA, après le scandale Nvidia, peut-il être adopté par la Chambre et signé par le président Trump d'ici mi-2027, et quelles seront les conséquences sur l'accès de la Chine aux technologies de pointe ?",
     "doublon_de": null,
-    "importance": 5,
-    "note_enjeu": 5,
-    "question": "Les restrictions américaines sur l'exportation de puces informatiques, approuvées par le Congrès, vont-elles asphyxier l'industrie chinoise de l'IA, provoquer une escalade commerciale avec Pékin, ou être contournées par des alliances alternatives ?"
+    "accroche": "Les restrictions américaines sur les puces vont-elles asphyxier l'industrie chinoise de l'IA ?"
    },
    "decision": "écarté",
    "motif": "porte 4 : doublon de « Les restrictions américaines sur les puces vont-elles asphyxier l'industrie chinoise de l' »",
    "domaine": "geopolitique"
   },
   {
+   "id": "spacex-recupere-le-premier-etage-de-starship-et-se-dirige-ve",
+   "rang": 15,
+   "titre_brut": "SpaceX récupère le premier étage de Starship et se dirige vers la première fusée entièrement réutilisable",
+   "score": {
+    "couverture": 20.0,
+    "diversite": 2.5,
+    "profondeur": 20,
+    "fraicheur": 15,
+    "nouveaute": 15,
+    "total": 72.5
+   },
+   "theme": "espace",
+   "saturation_theme": {
+    "theme": "espace",
+    "editions_14j": 0
+   },
+   "registres_probables": [
+    "sciences"
+   ],
+   "medias": [
+    "Clubic",
+    "Le Monde",
+    "Numerama"
+   ],
+   "pays": [
+    "FR"
+   ],
+   "familles": [
+    "actu",
+    "fond"
+   ],
+   "date_la_plus_recente": "2026-12-22T07:57:00+00:00",
+   "articles": [
+    {
+     "source": "Le Monde — sciences",
+     "titre": "SpaceX récupère le premier étage de Starship, et attend le retour du vaisseau",
+     "lien": "https://www.lemonde.fr/sciences/article/2026/12/22/spacex-franchit-une-etape-historique-en-recuperant-le-premier-etage-de-sa-fusee-dont-elle-attend-a-present-le-retour_6824470_1650684.html",
+     "resume": "L’entreprise américaine avait échoué, en novembre, à rattraper le propulseur de sa fusée, mais était parvenue à récupérer le deuxième étage. Elle réalisera une prouesse technique et décisive si elle remplit les deux obje",
+     "image": "https://img.lemde.fr/2026/12/22/193/0/4844/2422/644/322/60/0/a681e36_ftp-1-rstpc1k21pcj-2026-12-22t011720z-2046213355-rc2fcpasfib8-rtrmadp-3-spacex-starship.JPG"
+    },
+    {
+     "source": "Numerama",
+     "titre": "SpaceX va tenter d’attraper les 2 étages de la fusée Starship : suivez le 16e vol en direct jusqu’à la récupération du vaisseau",
+     "lien": "https://www.numerama.com/sciences/2404727-spacex-va-tenter-dattraper-les-2-etages-de-la-fusee-starship-suivez-le-16e-vol-en-direct-jusqua-la-recuperation-du-vaisseau.html",
+     "resume": "SpaceX diffuse en direct le 16e vol de la fusée Starship. Le décollage a eu lieu lundi 21 décembre 2026 dans la soirée, après un report du lancement la veille. Cette fois, l'entreprise va tenter de rattraper les 2 étages"
+    },
+    {
+     "source": "Clubic",
+     "titre": "SpaceX récupère le premier étage de Starship et se dirige vers la première fusée entièrement réutilisable",
+     "lien": "https://www.clubic.com/actualite-645478-spacex-recupere-le-premier-etage-de-starship-et-se-dirige-vers-la-premiere-fusee-entierement-reutilisable.html",
+     "resume": "Ça y est ! SpaceX a réussi ce qui lui échappait depuis près de deux ans. Il ne lui reste plus qu’une moitié de fusée à rattraper, et l’entreprise est en très bonne voie.",
+     "image": "https://pic.clubic.com/v1/images/2488915/raw"
+    }
+   ],
+   "dossier": {
+    "a_verifier": "",
+    "note_enjeu": 4,
+    "rationnel": "",
+    "scenarios": {
+     "favorable": "",
+     "stable": "",
+     "degrade": ""
+    },
+    "retenu": false,
+    "importance": 3,
+    "contexte": "",
+    "mots_cles": [],
+    "horizon": "",
+    "motif_ecart": "Le sujet est un doublon de 'SpaceX attrape le booster de Starship : la fusée entièrement réutilisable est-elle pour bientôt ?' déjà en file.",
+    "registre": "sciences",
+    "question": "",
+    "doublon_de": null,
+    "accroche": ""
+   },
+   "decision": "écarté",
+   "motif": "porte 6 : section « Sciences » déjà approvisionnée (11 sujets en attente)",
+   "domaine": "sciences"
+  },
+  {
    "id": "nasa-odyssey-s-final-images-of-mars-show-cratered-landscape",
-   "rang": 14,
+   "rang": 16,
    "titre_brut": "NASA Odyssey’s Final Images of Mars Show Cratered Landscape",
    "score": {
     "couverture": 20.0,
@@ -1388,8 +1531,91 @@
    "domaine": "sciences"
   },
   {
+   "id": "alexander-the-great-s-ancient-paradise-garden-mosaic-is-unea",
+   "rang": 17,
+   "titre_brut": "Alexander the Great's ancient 'paradise garden' mosaic is unearthed",
+   "score": {
+    "couverture": 33.3,
+    "diversite": 7.5,
+    "profondeur": 0,
+    "fraicheur": 15,
+    "nouveaute": 15,
+    "total": 70.8
+   },
+   "theme": null,
+   "saturation_theme": {
+    "theme": null,
+    "editions_14j": 0
+   },
+   "registres_probables": [
+    "geopolitique",
+    "economie"
+   ],
+   "medias": [
+    "BBC",
+    "Channel NewsAsia",
+    "Deutsche Welle",
+    "Straits Times",
+    "The Guardian"
+   ],
+   "pays": [
+    "DE",
+    "GB",
+    "SG"
+   ],
+   "familles": [
+    "actu"
+   ],
+   "date_la_plus_recente": "2026-12-22T11:19:18+00:00",
+   "articles": [
+    {
+     "source": "BBC World",
+     "titre": "Large mosaic unearthed at school where Aristotle taught Alexander the Great",
+     "lien": "https://www.bbc.co.uk/news/articles/c9j3356xl2rno?at_medium=RSS&at_campaign=rss",
+     "resume": "Greece's culture minister says the discovery is \"one of the most beautiful\" mosaics from the Classical era.",
+     "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/a6c6/live/7b8ac180-fd53-11f1-846a-eb263a05727a.jpg"
+    },
+    {
+     "source": "The Guardian — monde",
+     "titre": "Huge mosaic found at ‘world’s first university’ where Aristotle taught Alexander the Great",
+     "lien": "https://www.theguardian.com/world/2026/dec/22/huge-mosaic-world-first-university-aristotle-taught-alexander-the-great-greece",
+     "resume": "Officials in Greece say the 150 sq metre floor at Mieza is one of the finest surviving artworks of the classical era Archaeologists working at the royal gymnasium in northern Greece where Aristotle once taught Alexander ",
+     "image": "https://i.guim.co.uk/img/media/be1e6ba8d13b0b40faf4cf271f049846ff15de4e/430_0_2387_1909/master/2387.jpg?width=140&quality=85&auto=format&fit=max&s=7821f014e4d5e11cf92c4ed55f2317c4"
+    },
+    {
+     "source": "Deutsche Welle",
+     "titre": "Rare, massive mosaic unearthed at Alexander the Great's school",
+     "lien": "https://www.dw.com/en/rare-massive-mosaic-unearthed-at-alexander-the-great-s-school/a-80273925?maca=en-rss-en-all-1573-rdf",
+     "resume": "Archaeologists working at the Royal Gymnasium site in Mieza, Greece, have uncovered what they think is one of the best examples of mosaic art from the Classical period."
+    }
+   ],
+   "dossier": {
+    "a_verifier": "",
+    "note_enjeu": 0,
+    "rationnel": "",
+    "scenarios": {
+     "favorable": "",
+     "stable": "",
+     "degrade": ""
+    },
+    "retenu": false,
+    "importance": 2,
+    "contexte": "",
+    "mots_cles": [],
+    "horizon": "",
+    "motif_ecart": "Il s'agit d'une découverte archéologique, un événement ponctuel sans issue ouverte ni mécanisme de fond permettant de trancher entre trois scénarios.",
+    "registre": "culture",
+    "question": "",
+    "doublon_de": null,
+    "accroche": ""
+   },
+   "decision": "écarté",
+   "motif": "porte 2 : Il s'agit d'une découverte archéologique, un événement ponctuel sans issue ouverte ni mécanisme de fond permettant de trancher entre trois scénarios.",
+   "domaine": "culture"
+  },
+  {
    "id": "explosion-d-une-usine-de-munitions-en-serbie-le-renseignemen",
-   "rang": 15,
+   "rang": 18,
    "titre_brut": "Explosion d'une usine de munitions en Serbie : le renseignement américain pointe la Russie, selon le « New York Times »",
    "score": {
     "couverture": 40.0,
@@ -1471,9 +1697,92 @@
    "domaine": "geopolitique"
   },
   {
-   "id": "cases-like-joanne-young-more-common-than-previously-thought-",
-   "rang": 16,
-   "titre_brut": "Cases like Joanne Young 'more common than previously thought', rape charity says",
+   "id": "vingt-neuf-policiers-blesses-lors-d-une-manifestation-pro-ne",
+   "rang": 19,
+   "titre_brut": "Vingt-neuf policiers blessés lors d'une manifestation pro-Netanyahu à Tel-Aviv",
+   "score": {
+    "couverture": 26.7,
+    "diversite": 7.5,
+    "profondeur": 20,
+    "fraicheur": 15,
+    "nouveaute": 1,
+    "total": 70.2
+   },
+   "theme": "europe-ue",
+   "saturation_theme": {
+    "theme": "europe-ue",
+    "editions_14j": 2
+   },
+   "registres_probables": [
+    "geopolitique",
+    "economie"
+   ],
+   "medias": [
+    "Eurotopics",
+    "France 24",
+    "Le Figaro",
+    "RTS"
+   ],
+   "pays": [
+    "CH",
+    "EU",
+    "FR"
+   ],
+   "familles": [
+    "actu",
+    "fond"
+   ],
+   "date_la_plus_recente": "2026-12-22T12:09:09+01:00",
+   "articles": [
+    {
+     "source": "Le Figaro — international",
+     "titre": "Slogans anti-Arabes, policiers blessés : à Tel Aviv, les manifestations des partisans de Benyamin Netanyahou dégénèrent",
+     "lien": "https://www.lefigaro.fr/international/slogans-anti-arabes-policiers-blesses-a-tel-aviv-les-manifestations-des-partisans-de-benyamin-netanyahou-degenerent-20261220",
+     "resume": "Un rassemblement organisé par l’opposition de droite contre le nouveau gouvernement de Gadi Eisenkot, à l’appel de l’ex-premier ministre, a été émaillé de violences samedi soir.",
+     "image": "https://i.f1g.fr/media/cms/3000x1687_crop/2026/12/20/13558f42ef17a708371646c161baae32c6ba35d5d83b298473f08d58c03a7625.jpg"
+    },
+    {
+     "source": "France 24 — Moyen-Orient",
+     "titre": "En Israël, une manifestation pro-Netanyahu dégénère avec la police",
+     "lien": "https://www.france24.com/fr/moyen-orient/20261219-en-isra%C3%ABl-une-manifestation-pro-netanyahu-d%C3%A9g%C3%A9n%C3%A8re-en-affrontements-avec-la-police",
+     "resume": "Une manifestation de partisans de l'ancien Premier ministre Benjamin Netanyahu a dégénéré, samedi, à Tel-Aviv, où des heurts avec la police ont fait 29 blessés parmi les forces de l'ordre. Plus de 20 personnes ont été in",
+     "image": "https://s.france24.com/media/display/17b948fe-fbfd-11f1-87ba-216aed18483f/w:1024/p:16x9/010d5aba0e9243fab634ad2ebd559c29688f45ab.jpg"
+    },
+    {
+     "source": "Eurotopics (revue de presse européenne)",
+     "titre": "Débat: Israël : les partisans de Nétanyahou manifestent",
+     "lien": "https://www.eurotopics.net/fr/369120/isral-les-partisans-de-netanyahou-manifestent?pk_campaign=rss-fr&pk_kwd=2026-12-22",
+     "resume": "Depuis la prise de fonction de Gadi Eisenkot, les partisans de Benyamin Nétanyahou manifestent régulièrement contre le nouveau gouvernement minoritaire. Des affrontements ont eu lieu samedi à Tel-Aviv, après que des mill"
+    }
+   ],
+   "dossier": {
+    "a_verifier": "",
+    "note_enjeu": 3,
+    "rationnel": "",
+    "scenarios": {
+     "favorable": "",
+     "stable": "",
+     "degrade": ""
+    },
+    "retenu": false,
+    "importance": 3,
+    "contexte": "",
+    "mots_cles": [],
+    "horizon": "",
+    "motif_ecart": "Le sujet est un doublon de 'Israël : les manifestations rivales peuvent-elles déstabiliser le nouveau gouvernement Eisenkot ?' déjà en file.",
+    "registre": "geopolitique",
+    "question": "",
+    "doublon_de": null,
+    "accroche": ""
+   },
+   "decision": "écarté",
+   "motif": "porte 6 : section « Géopolitique » déjà approvisionnée (87 sujets en attente)",
+   "domaine": "geopolitique"
+  },
+  {
+   "id": "real-risk-of-security-vacuum-as-un-peacekeepers-prepare-to-l",
+   "rang": 20,
+   "titre_brut": "‘Real’ risk of security vacuum as UN peacekeepers prepare to leave Lebanon",
    "score": {
     "couverture": 13.3,
     "diversite": 5.0,
@@ -1488,63 +1797,79 @@
     "editions_14j": 0
    },
    "registres_probables": [
-    "sciences"
+    "geopolitique"
    ],
    "medias": [
-    "BBC",
-    "ScienceDaily"
+    "Nations unies",
+    "RTE"
    ],
    "pays": [
-    "GB",
-    "US"
+    "IE",
+    "INT"
    ],
    "familles": [
     "actu",
     "recherche"
    ],
-   "date_la_plus_recente": "2026-12-22T11:15:34+00:00",
+   "date_la_plus_recente": "2026-12-22T11:50:40+00:00",
    "articles": [
     {
-     "source": "BBC News",
-     "titre": "Cases like Joanne Young 'more common than previously thought', rape charity says",
-     "lien": "https://www.bbc.co.uk/news/articles/cqpvv2mp9evvo?at_medium=RSS&at_campaign=rss",
-     "resume": "Rape Crisis warns that cases where women are drugged and abused are \"significantly more common than we previously thought\".",
-     "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/e74d/live/d254d580-fde1-11f1-b2ba-512104b4ad08.png"
+     "source": "Nations unies (en)",
+     "titre": "‘Real’ risk of security vacuum as UN peacekeepers prepare to leave Lebanon",
+     "lien": "https://news.un.org/feed/view/en/story/2026/12/1169041",
+     "resume": "The risk of a security vacuum in Lebanon once UN peacekeepers withdraw “is real”, the UN’s peacekeeping chief said on Monday, with the mandate of the UN Interim Force in Lebanon (UNIFIL) due to run out at the end of this",
+     "image": "https://global.unitednations.entermediadb.net/assets/mediadb/services/module/asset/downloads/preset/Collections/Production%20Library/18-04-2026-UNIFIL-Patrol.jpg/image560x340cropped.jpg"
     },
     {
-     "source": "ScienceDaily",
-     "titre": "Fluctuating blood pressure may be more dangerous than previously thought",
-     "lien": "https://www.sciencedaily.com/releases/2026/12/261214215242.htm",
-     "resume": "Scientists have linked fluctuating blood pressure to a higher risk of stroke and death, even after accounting for average blood pressure levels. People with type 2 diabetes and large blood pressure fluctuations faced nea"
+     "source": "Nations unies (en)",
+     "titre": "Lebanon warns of ‘vacuum we must avoid’ as UN peacekeepers prepare to leave",
+     "lien": "https://news.un.org/feed/view/en/story/2026/12/1169034",
+     "resume": "UN peacekeepers will be allowed to keep clearing explosives and supporting the Lebanese Navy as they leave southern Lebanon over the coming year, after the Security Council voted on Friday to shape the final phase of a m",
+     "image": "https://global.unitednations.entermediadb.net/assets/mediadb/services/module/asset/downloads/preset/Collections/Production%20Library/13-05-2026-UNIFIL-Lebanon.jpg/image560x340cropped.jpg"
+    },
+    {
+     "source": "RTE (Irlande)",
+     "titre": "Irish peacekeepers prepare for Christmas in Lebanon",
+     "lien": "https://www.rte.ie/news/ireland/2026/1222/1603769-christmas-lebanon/",
+     "resume": "For almost half a century Irish soldiers have served as UN peacekeepers in Lebanon. For those years and decades, generations of them have spent time away from family and friends for the festive period.",
+     "image": "https://www.rte.ie/images/00258f2a-800.jpg"
     }
    ],
    "dossier": {
-    "contexte": "",
+    "contexte": "Le 22 décembre 2026, le chef du maintien de la paix de l'ONU a déclaré que le risque d'un vide sécuritaire au Liban après le retrait des Casques bleus « est réel ». Le mandat de l'UNIFIL doit expirer, et le Conseil de sécurité a voté vendredi dernier une sortie progressive sur un an, autorisant les Casques bleus à continuer le déminage et le soutien à la marine libanaise. Le Liban a mis en garde contre un « vide qu'il faut éviter ».",
+    "note_enjeu": 4,
+    "retenu": true,
+    "registre": "geopolitique",
+    "accroche": "Le retrait des Casques bleus du Liban va-t-il créer un vide sécuritaire ?",
+    "motif_ecart": "",
+    "question": "Le retrait des Casques bleus de l'UNIFIL du Sud-Liban d'ici fin 2027 va-t-il créer un vide sécuritaire, ou les forces libanaises et la communauté internationale peuvent-elles le combler ?",
     "doublon_de": null,
-    "note_enjeu": 0,
-    "rationnel": "",
+    "importance": 4,
+    "mots_cles": [
+     "UNIFIL",
+     "Liban",
+     "Casques bleus",
+     "retrait",
+     "vide sécuritaire",
+     "Conseil de sécurité",
+     "2027"
+    ],
+    "rationnel": "La question : le retrait des Casques bleus de l'UNIFIL du Sud-Liban d'ici fin 2027 va-t-il créer un vide sécuritaire, ou les forces libanaises et la communauté internationale peuvent-elles le combler ? L'issue est ouverte car le mandat de l'UNIFIL expire et le Conseil de sécurité a voté une sortie progressive sur un an, mais le chef du maintien de la paix de l'ONU juge le risque de vide « réel ». Si l'armée libanaise et la FINUL (force navale) prennent le relais efficacement, la sécurité peut être maintenue ; si les capacités libanaises sont insuffisantes, des groupes armés (Hezbollah) pourraient combler le vide, menaçant la stabilité. Pour un lecteur français, l'enjeu est la sécurité régionale (risque d'escalade avec Israël) et le rôle de la France, membre permanent du Conseil de sécurité et contributeur historique à l'UNIFIL.",
+    "a_verifier": "Calendrier précis du retrait ; capacités réelles de l'armée libanaise dans le sud ; position du Hezbollah sur le départ des Casques bleus.",
     "scenarios": {
-     "favorable": "",
-     "stable": "",
-     "degrade": ""
+     "favorable": "L'armée libanaise et la marine prennent le relais efficacement, le Hezbollah ne comble pas le vide, et la zone sud reste calme après le départ des Casques bleus fin 2027.",
+     "stable": "Des incidents sécuritaires limités se produisent, mais l'ONU et le Liban maintiennent un niveau de stabilité minimal, sans effondrement ni reprise des combats majeurs.",
+     "degrade": "Le vide sécuritaire permet au Hezbollah ou à d'autres groupes de prendre le contrôle de zones du Sud-Liban, provoquant des affrontements avec Israël et une nouvelle déstabilisation régionale."
     },
-    "mots_cles": [],
-    "a_verifier": "",
-    "question": "",
-    "registre": "aucun",
-    "retenu": false,
-    "motif_ecart": "Déclaration d'une association sur la fréquence des violences, sans mécanisme de fond ni issue ouverte.",
-    "importance": 1,
-    "horizon": "",
-    "accroche": ""
+    "horizon": "moyen"
    },
    "decision": "écarté",
-   "motif": "porte 2 : ne relève d'aucun de nos domaines (« aucun »)",
-   "domaine": null
+   "motif": "porte 4 : doublon de « Le retrait des Casques bleus du Liban : quel avenir pour la sécurité du Sud-Liban ? »",
+   "domaine": "geopolitique"
   },
   {
    "id": "how-to-spot-the-peak-of-the-ursid-meteor-shower-this-week",
-   "rang": 17,
+   "rang": 21,
    "titre_brut": "How to spot the peak of the Ursid meteor shower this week",
    "score": {
     "couverture": 13.3,
@@ -1622,97 +1947,9 @@
    "domaine": "sciences"
   },
   {
-   "id": "40-de-chiffre-d-affaires-en-moins-avant-noel-la-double-peine",
-   "rang": 18,
-   "titre_brut": "40 % de chiffre d’affaires en moins avant Noël : la « double peine » pour les commerçants, lourdement pénalisés par les manifestations",
-   "score": {
-    "couverture": 33.3,
-    "diversite": 5.0,
-    "profondeur": 0,
-    "fraicheur": 15,
-    "nouveaute": 15,
-    "total": 68.3
-   },
-   "theme": "tech-numerique",
-   "saturation_theme": {
-    "theme": "tech-numerique",
-    "editions_14j": 0
-   },
-   "registres_probables": [
-    "economie"
-   ],
-   "medias": [
-    "Challenges",
-    "France 24",
-    "La Tribune",
-    "Le Monde",
-    "RTBF"
-   ],
-   "pays": [
-    "BE",
-    "FR"
-   ],
-   "familles": [
-    "actu"
-   ],
-   "date_la_plus_recente": "2026-12-22T11:09:43+01:00",
-   "articles": [
-    {
-     "source": "Le Monde — entreprises",
-     "titre": "Manifestations du 19 décembre : pour le dernier samedi avant Noël, les commerçants ont perdu 40 % de chiffre d’affaires par rapport à 2025, selon CCI France",
-     "lien": "https://www.lemonde.fr/economie/article/2026/12/20/manifestations-du-19-decembre-pour-le-dernier-samedi-avant-noel-les-commercants-ont-perdu-40-de-chiffre-d-affaires-par-rapport-a-2025-selon-cci-france_6823745_3234.html",
-     "resume": "La journée de mobilisation contre la vie chère, samedi, a connu une affluence réduite et s’est déroulée globalement dans le calme. Des incidents ont été constatés dans plusieurs villes, mais loin des scènes de dégradatio",
-     "image": "https://img.lemde.fr/2026/12/18/445/0/5348/2674/644/322/60/0/92e8649_ftp-1-gaws6dwtww3f-6eda4513b3844d6892c3d36f4eac54ea-0-acf930968cce4afcad39dc807a794fef.jpg"
-    },
-    {
-     "source": "France 24",
-     "titre": "Un marché de Noël a-t-il été attaqué en France lors des manifestations du 19 décembre ?",
-     "lien": "https://www.france24.com/fr/france/20261221-march%C3%A9-de-no%C3%ABl-a-t-il-%C3%A9t%C3%A9-attaqu%C3%A9-france-manifestations-19-d%C3%A9cembre-intox",
-     "resume": "À la suite des mobilisations du samedi 19 décembre, une vidéo montrant des installations de Noël incendiées ont circulé sur les réseaux sociaux. Si des utilisateurs affirment que ces images sont tournées en France, elles",
-     "image": "https://s.france24.com/media/display/5e0472f4-fd63-11f1-81ad-216aed18483f/w:1024/p:16x9/Design-sans-titre-2-6.jpg"
-    },
-    {
-     "source": "La Tribune",
-     "titre": "« L'impact ne se limite pas à la boutique pillée ou cassée » : les commerçants ont vu leur chiffre d'affaires chuter de 40 % par rapport à Noël 2025",
-     "lien": "https://www.latribune.fr/article/economie/15864514402879/limpact-ne-se-limite-pas-a-la-boutique-pillee-ou-cassee-les-commercants-ont-vu-leur-chiffre-daffaires-chuter-de-40-par-rapport-a-noel-2025",
-     "resume": "Lourdement pénalisés par les manifestations, les commerçants accusent une perte de 40 % de leur chiffre d'affaires par rapport au samedi qui a précédé Noël l'an passé, a indiqué CCI France, ce dimanche. Pour compenser, l",
-     "image": "https://pictures.latribune.fr/media/melody/2026/12/20/un-commerce-barricade-a-paris-le-18-decembre-2026-1797777214_0df85ae6e72b6f0095ae6e72bc4095v_.jpg"
-    }
-   ],
-   "dossier": {
-    "contexte": "Le samedi 19 décembre 2026, des manifestations contre la vie chère ont eu lieu dans plusieurs grandes villes françaises, avec un dispositif de sécurité de 70 000 policiers. Selon CCI France, les commerçants ont perdu 40% de leur chiffre d'affaires par rapport au même samedi de 2025. 662 arrestations ont été enregistrées. Des incidents isolés (incendies de décorations de Noël) ont été signalés mais sans débordement général.",
-    "doublon_de": null,
-    "note_enjeu": 4,
-    "rationnel": "La question : les manifestations contre la vie chère vont-elles s'étendre et peser sur l'économie française jusqu'à la présidentielle de 2027 ? L'issue est ouverte car le mouvement du 19 décembre a montré une forte mobilisation (70 000 policiers, 662 arrestations) et une perte de 40% du chiffre d'affaires des commerçants, mais le gouvernement peut tenter de désamorcer la colère par des mesures sociales ou de répression. L'enjeu pour un lecteur français est direct : pouvoir d'achat, emploi dans le commerce, et climat social avant l'élection présidentielle.",
-    "scenarios": {
-     "favorable": "Le gouvernement annonce des mesures de soutien au pouvoir d'achat (baisse de TVA, prime inflation) avant fin janvier 2027, le mouvement s'essouffle et les commerçants retrouvent un chiffre d'affaires normal d'ici février.",
-     "stable": "Les manifestations se poursuivent à un rythme hebdomadaire modéré, sans dégénérer, mais les pertes des commerçants restent de 15 à 20% chaque samedi jusqu'à mi-janvier, sans bascule politique majeure.",
-     "degrade": "Le mouvement s'étend à d'autres secteurs (transports, fonction publique) et devient un blocage national, forçant le gouvernement à reculer sur son budget ou à provoquer une crise politique avant l'été 2027."
-    },
-    "mots_cles": [
-     "manifestations 19 décembre 2026",
-     "vie chère France",
-     "CCI France 40%",
-     "commerçants Noël 2026",
-     "662 arrestations"
-    ],
-    "a_verifier": "Chiffre exact des pertes par ville, nombre de commerçants touchés, réactions officielles du gouvernement Lecornu.",
-    "question": "Les manifestations contre la vie chère vont-elles s'étendre et peser sur l'économie française jusqu'à la présidentielle de 2027 ?",
-    "registre": "france",
-    "retenu": true,
-    "motif_ecart": "",
-    "importance": 3,
-    "horizon": "court",
-    "accroche": "Les commerçants perdent 40% de CA avant Noël : le mouvement social peut-il durer ?"
-   },
-   "decision": "écarté",
-   "motif": "porte 6 : section « Actu. française » déjà approvisionnée (21 sujets en attente)",
-   "domaine": "france"
-  },
-  {
-   "id": "mit-technology-review-s-most-popular-stories-of-2026",
-   "rang": 19,
-   "titre_brut": "MIT Technology Review’s most popular stories of 2026",
+   "id": "famine-to-hit-several-areas-of-south-sudan-imminently-expert",
+   "rang": 22,
+   "titre_brut": "Famine to hit several areas of South Sudan imminently, experts warn",
    "score": {
     "couverture": 13.3,
     "diversite": 5.0,
@@ -1727,152 +1964,69 @@
     "editions_14j": 0
    },
    "registres_probables": [
-    "sciences",
-    "economie"
-   ],
-   "medias": [
-    "MIT Technology Review",
-    "Our World in Data"
-   ],
-   "pays": [
-    "INT",
-    "US"
-   ],
-   "familles": [
-    "fond",
-    "recherche"
-   ],
-   "date_la_plus_recente": "2026-12-22T10:00:00+00:00",
-   "articles": [
-    {
-     "source": "Our World in Data",
-     "titre": "Top of the Charts: our most popular work in 2026",
-     "lien": "https://ourworldindata.org/top-of-the-charts-2026",
-     "resume": "A look back at our most popular charts, articles, data insights, and more this year."
-    },
-    {
-     "source": "MIT Technology Review",
-     "titre": "MIT Technology Review’s most popular stories of 2026",
-     "lien": "https://www.technologyreview.com/2026/12/22/1154348/mit-technology-reviews-most-popular-stories-2026/",
-     "resume": "As a newsroom covering emerging technology, we were relentlessly busy in 2026. We published magazine issues on innovation, crime, nature, engineering, kids, and impossible ideas. We hosted 13 exclusive virtual conversati"
-    }
-   ],
-   "dossier": {
-    "contexte": "",
-    "doublon_de": null,
-    "note_enjeu": 0,
-    "rationnel": "",
-    "scenarios": {
-     "favorable": "",
-     "stable": "",
-     "degrade": ""
-    },
-    "mots_cles": [],
-    "a_verifier": "",
-    "question": "",
-    "registre": "aucun",
-    "retenu": false,
-    "motif_ecart": "Simple rétrospective éditoriale sans problématique ouverte ni enjeu chiffrable.",
-    "importance": 1,
-    "horizon": "",
-    "accroche": ""
-   },
-   "decision": "écarté",
-   "motif": "porte 2 : ne relève d'aucun de nos domaines (« aucun »)",
-   "domaine": null
-  },
-  {
-   "id": "criminels-opportunistes-l-australie-met-en-garde-contre-une-",
-   "rang": 20,
-   "titre_brut": "Criminels \"opportunistes\" : l'Australie met en garde contre une deuxième vague de cyberattaques",
-   "score": {
-    "couverture": 33.3,
-    "diversite": 5.0,
-    "profondeur": 0,
-    "fraicheur": 15,
-    "nouveaute": 15,
-    "total": 68.3
-   },
-   "theme": "tech-numerique",
-   "saturation_theme": {
-    "theme": "tech-numerique",
-    "editions_14j": 0
-   },
-   "registres_probables": [
-    "geopolitique",
-    "economie"
+    "geopolitique"
    ],
    "medias": [
     "Al Jazeera",
-    "France 24",
-    "Le Figaro",
-    "Libération",
-    "RFI"
+    "Nations unies"
    ],
    "pays": [
-    "FR",
+    "INT",
     "QA"
    ],
    "familles": [
-    "actu"
+    "actu",
+    "recherche"
    ],
-   "date_la_plus_recente": "2026-12-22T08:55:15+00:00",
+   "date_la_plus_recente": "2026-12-22T07:43:20+00:00",
    "articles": [
     {
-     "source": "Le Figaro — économie",
-     "titre": "Cyberattaques en Australie : les autorités pointent des «criminels opportunistes» et redoutent une seconde vague",
-     "lien": "https://www.lefigaro.fr/conjoncture/cyberattaques-en-australie-les-autorites-pointent-des-criminels-opportunistes-et-redoutent-une-seconde-vague-20261222",
-     "resume": "Ce type d’incident n’est pas nouveau dans le pays, mais ces attaques «gagnent en vitesse, sophistication et persistance», souligne le premier ministre Anthony Albanese.",
-     "image": "https://i.f1g.fr/media/cms/3000x2001_crop/2026/12/22/ae482b1321d6de07a8c6f144d3815ad637eb410ff69ae549c6ca4e733c6c46ec.jpg"
+     "source": "Al Jazeera",
+     "titre": "Famine to hit several areas of South Sudan imminently, experts warn",
+     "lien": "https://www.aljazeera.com/news/2026/12/22/famine-to-hit-several-areas-of-south-sudan-imminently-experts-warn?traffic_source=rss",
+     "resume": "Famine Review Committee expects it to occur in three largely opposition-held counties of Jonglei State."
     },
     {
-     "source": "Libération — économie",
-     "titre": "Une vague de cyberattaques bouscule le Noël des Australiens",
-     "lien": "https://www.liberation.fr/economie/economie-numerique/une-vague-de-cyberattaques-bouscule-le-noel-des-australiens-20261221_3TLBB32Q7FEF3JLRTDWOLJ5YEQ/",
-     "resume": "Depuis fin novembre, les entreprises et les institutions australiennes font face à une série d’incidents cyber. Tandis que la première chaîne de distribution du pays Woolworths voit l’approvisionnement de ses magasins pe"
-    },
-    {
-     "source": "Libération — international",
-     "titre": "Une vague de cyberattaques bouscule le Noël des Australiens",
-     "lien": "https://www.liberation.fr/economie/economie-numerique/une-vague-de-cyberattaques-bouscule-le-noel-des-australiens-20261221_3TLBB32Q7FEF3JLRTDWOLJ5YEQ/",
-     "resume": "Depuis fin novembre, les entreprises et les institutions australiennes font face à une série d’incidents cyber. Tandis que la première chaîne de distribution du pays Woolworths voit l’approvisionnement de ses magasins pe"
+     "source": "Nations unies (en)",
+     "titre": "Famine projected in three areas of South Sudan by March",
+     "lien": "https://news.un.org/feed/view/en/story/2026/12/1169040",
+     "resume": "Famine is projected to take hold in three areas of South Sudan’s Jonglei State by the end of March 2027, UN agencies warned on Monday, calling for an immediate increase in funding and unhindered humanitarian access.",
+     "image": "https://global.unitednations.entermediadb.net/assets/mediadb/services/module/asset/downloads/preset/Collections/Embargoed/07-07-2025-WFP-South-Sudan-01.jpg/image560x340cropped.jpg"
     }
    ],
    "dossier": {
-    "contexte": "Depuis fin novembre 2026, l'Australie subit une série de cyberattaques visant entreprises et institutions, dont le distributeur Woolworths. Le Premier ministre Anthony Albanese a mis en garde contre une deuxième vague, soulignant que les attaques « gagnent en vitesse, sophistication et persistance ». Le gouvernement impute ces attaques à des réseaux criminels, non à des acteurs étatiques.",
+    "a_verifier": "Montant exact de l'appel de fonds ; situation sécuritaire dans le Jonglei ; positions des groupes armés locaux.",
     "note_enjeu": 4,
-    "retenu": true,
-    "registre": "geopolitique",
-    "accroche": "L'Australie peut-elle endiguer la vague de cyberattaques criminelles ?",
-    "motif_ecart": "",
-    "question": "La série de cyberattaques qui frappe l'Australie depuis fin novembre 2026 va-t-elle s'intensifier en une deuxième vague, ou les autorités parviendront-elles à la contenir ?",
-    "doublon_de": null,
-    "importance": 3,
-    "mots_cles": [
-     "Australie",
-     "cyberattaques",
-     "criminels",
-     "deuxième vague",
-     "Woolworths",
-     "Albanese",
-     "décembre 2026"
-    ],
-    "rationnel": "La question : la série de cyberattaques qui frappe l'Australie depuis fin novembre 2026 va-t-elle s'intensifier en une deuxième vague, ou les autorités parviendront-elles à la contenir ? L'issue est ouverte car le gouvernement australien prévient qu'une deuxième vague est possible, attribuant les attaques à des criminels opportunistes et non à des États. Si les mesures de cybersécurité sont renforcées rapidement, la vague peut être contenue ; si les attaques gagnent en sophistication, elles pourraient paralyser davantage d'infrastructures. Pour un lecteur français, l'enjeu est la vulnérabilité des infrastructures critiques et la possibilité que des attaques similaires touchent la France.",
-    "a_verifier": "Nombre exact d'attaques et secteurs touchés ; mesures de cybersécurité annoncées ; identification des groupes criminels.",
+    "rationnel": "La question : la famine annoncée dans trois comtés de l'État du Jonglei au Soudan du Sud d'ici mars 2027 peut-elle être évitée par un financement humanitaire d'urgence et un accès sans entrave, ou la situation va-t-elle se dégrader en catastrophe de grande ampleur ? L'issue est ouverte car les agences de l'ONU ont lancé un appel urgent pour des fonds et un accès humanitaire, mais les violences et l'insécurité dans la région pourraient entraver l'aide. Le scénario favorable (famine évitée) nécessite un déblocage rapide des fonds et un cessez-le-feu local ; le scénario stable (famine localisée) verrait la famine touchant les trois comtés mais contenue par une aide partielle ; le scénario dégradé (famine étendue) adviendrait si l'aide est bloquée et que la famine s'étend à d'autres régions. Pour un lecteur français, l'enjeu est la crédibilité de l'action humanitaire internationale et la stabilité régionale en Afrique de l'Est.",
     "scenarios": {
-     "favorable": "Les autorités australiennes renforcent la cybersécurité et les attaques diminuent ; aucune deuxième vague majeure ne se produit, et les entreprises reprennent leur activité normale.",
-     "stable": "Quelques incidents supplémentaires surviennent mais restent limités ; la deuxième vague annoncée ne se matérialise pas à grande échelle, et le pays s'adapte.",
-     "degrade": "Une deuxième vague de cyberattaques plus sophistiquées paralyse des infrastructures critiques (énergie, transports), causant des perturbations économiques et sociales durables."
+     "favorable": "Les donateurs débloquent les fonds nécessaires et un cessez-le-feu local permet l'acheminement de l'aide ; la famine est évitée dans les trois comtés d'ici mars 2027.",
+     "stable": "Une aide partielle parvient aux zones touchées, mais la famine est déclarée dans un ou deux comtés, avec un nombre de victimes limité à quelques milliers.",
+     "degrade": "Les violences bloquent l'aide, la famine s'étend à cinq comtés ou plus, et des dizaines de milliers de personnes meurent de faim d'ici la mi-2027."
     },
-    "horizon": "court"
+    "retenu": true,
+    "importance": 4,
+    "contexte": "Le Comité d'examen de la famine (Famine Review Committee) a averti que la famine devrait frapper trois comtés de l'État du Jonglei, au Soudan du Sud, d'ici fin mars 2027. Les agences de l'ONU ont lancé un appel le 21 décembre 2026 pour un financement d'urgence et un accès humanitaire sans entrave. Les trois zones sont largement détenues par l'opposition.",
+    "mots_cles": [
+     "famine Soudan du Sud mars 2027",
+     "Jonglei famine comtés",
+     "ONU appel urgence Soudan du Sud",
+     "aide humanitaire Soudan du Sud",
+     "Famine Review Committee"
+    ],
+    "horizon": "court",
+    "motif_ecart": "",
+    "registre": "geopolitique",
+    "question": "La famine annoncée dans trois comtés de l'État du Jonglei au Soudan du Sud d'ici mars 2027 peut-elle être évitée par un financement humanitaire d'urgence et un accès sans entrave, ou la situation va-t-elle se dégrader en catastrophe de grande ampleur ?",
+    "doublon_de": null,
+    "accroche": "La famine menace le Soudan du Sud d'ici mars 2027 : peut-on l'éviter ?"
    },
    "decision": "écarté",
-   "motif": "porte 6 : section « Géopolitique » déjà approvisionnée (87 sujets en attente)",
+   "motif": "porte 4 : doublon de « La famine menace le Soudan du Sud d'ici mars 2027 : peut-on l'éviter ? »",
    "domaine": "geopolitique"
   },
   {
    "id": "greece-s-mykonos-celebrates-the-enduring-legacy-of-petros-th",
-   "rang": 21,
+   "rang": 23,
    "titre_brut": "Greece’s Mykonos celebrates the enduring legacy of Petros the Pelican, its most famous resident",
    "score": {
     "couverture": 13.3,
@@ -1945,7 +2099,7 @@
   },
   {
    "id": "conseil-de-securite-au-soudan-la-guerre-gagne-du-terrain-ent",
-   "rang": 22,
+   "rang": 24,
    "titre_brut": "Conseil de sécurité : au Soudan, la guerre gagne du terrain, entre frappes de drones et déplacements de population",
    "score": {
     "couverture": 13.3,
@@ -2017,8 +2171,81 @@
    "domaine": "geopolitique"
   },
   {
+   "id": "fuel-leak-halts-launch-countdown-for-spacex-s-super-sized-st",
+   "rang": 25,
+   "titre_brut": "Fuel leak halts launch countdown for SpaceX’s super-sized Starship",
+   "score": {
+    "couverture": 13.3,
+    "diversite": 5.0,
+    "profondeur": 20,
+    "fraicheur": 15,
+    "nouveaute": 15,
+    "total": 68.3
+   },
+   "theme": "espace",
+   "saturation_theme": {
+    "theme": "espace",
+    "editions_14j": 0
+   },
+   "registres_probables": [
+    "geopolitique",
+    "sciences"
+   ],
+   "medias": [
+    "NASA",
+    "The Hindu"
+   ],
+   "pays": [
+    "IN",
+    "US"
+   ],
+   "familles": [
+    "actu",
+    "recherche"
+   ],
+   "date_la_plus_recente": "2026-12-21T19:56:24+00:00",
+   "articles": [
+    {
+     "source": "The Hindu — international",
+     "titre": "Fuel leak halts launch countdown for SpaceX’s super-sized Starship",
+     "lien": "https://www.thehindu.com/sci-tech/science/spacex-postpones-starship-test-flight-over-launchpad-issue/article71839206.ece",
+     "resume": "SpaceX said it will try again on Monday (December 21, 2026) if the problem can be fixed quickly",
+     "image": "https://th-i.thgim.com/public/incoming/bsygue/article71839207.ece/alternates/LANDSCAPE_1200/APTOPIX_SpaceX_Starship_Launch_88518.jpg"
+    },
+    {
+     "source": "NASA",
+     "titre": "SpaceX Super Heavy Booster Heads to Launch Pad",
+     "lien": "https://www.nasa.gov/image-article/spacex-super-heavy-booster-heads-to-launch-pad/",
+     "resume": "SpaceX’s Super Heavy Booster 24 is seen during transport to Launch Complex 39A, Thursday, Dec. 17, 2026, at NASA’s Kennedy Space Center in Florida. The first Super Heavy booster to arrive in Florida is being moved to the"
+    }
+   ],
+   "dossier": {
+    "a_verifier": "",
+    "note_enjeu": 0,
+    "rationnel": "",
+    "scenarios": {
+     "favorable": "",
+     "stable": "",
+     "degrade": ""
+    },
+    "retenu": false,
+    "importance": 2,
+    "contexte": "",
+    "mots_cles": [],
+    "horizon": "",
+    "motif_ecart": "Simple report de lancement technique, pas de problématique à issue ouverte ni de mécanisme de fond à trancher en trois scénarios.",
+    "registre": "sciences",
+    "question": "",
+    "doublon_de": null,
+    "accroche": ""
+   },
+   "decision": "écarté",
+   "motif": "porte 6 : section « Sciences » déjà approvisionnée (11 sujets en attente)",
+   "domaine": "sciences"
+  },
+  {
    "id": "the-u-s-just-approved-galleri-the-first-blood-test-of-its-ki",
-   "rang": 23,
+   "rang": 26,
    "titre_brut": "The U.S. just approved Galleri, the first blood test of its kind to screen for multiple cancers",
    "score": {
     "couverture": 13.3,
@@ -2088,185 +2315,101 @@
    "domaine": "sciences"
   },
   {
-   "id": "real-risk-of-security-vacuum-as-un-peacekeepers-prepare-to-l",
-   "rang": 24,
-   "titre_brut": "‘Real’ risk of security vacuum as UN peacekeepers prepare to leave Lebanon",
+   "id": "cyberattaque-au-credit-mutuel-arkea-pourquoi-le-parquet-de-p",
+   "rang": 27,
+   "titre_brut": "Cyberattaque au Crédit mutuel Arkéa : pourquoi le parquet de Paris rétropédale sur les 220 millions d'euros volés",
    "score": {
-    "couverture": 13.3,
-    "diversite": 5.0,
-    "profondeur": 20,
-    "fraicheur": 15,
+    "couverture": 40.0,
+    "diversite": 2.5,
+    "profondeur": 0,
+    "fraicheur": 10,
     "nouveaute": 15,
-    "total": 68.3
+    "total": 67.5
    },
-   "theme": null,
+   "theme": "tech-numerique",
    "saturation_theme": {
-    "theme": null,
+    "theme": "tech-numerique",
     "editions_14j": 0
    },
    "registres_probables": [
-    "geopolitique"
+    "sciences",
+    "economie"
    ],
    "medias": [
-    "Nations unies",
-    "RTE"
+    "Challenges",
+    "Le Monde",
+    "Le Monde Informatique",
+    "Next",
+    "Presse-Citron",
+    "ZDNet France"
    ],
    "pays": [
-    "IE",
-    "INT"
+    "FR"
    ],
    "familles": [
-    "actu",
-    "recherche"
+    "actu"
    ],
-   "date_la_plus_recente": "2026-12-21T12:00:00+00:00",
+   "date_la_plus_recente": "2026-12-21T10:55:23+00:00",
    "articles": [
     {
-     "source": "Nations unies (en)",
-     "titre": "‘Real’ risk of security vacuum as UN peacekeepers prepare to leave Lebanon",
-     "lien": "https://news.un.org/feed/view/en/story/2026/12/1169041",
-     "resume": "The risk of a security vacuum in Lebanon once UN peacekeepers withdraw “is real”, the UN’s peacekeeping chief said on Monday, with the mandate of the UN Interim Force in Lebanon (UNIFIL) due to run out at the end of this",
-     "image": "https://global.unitednations.entermediadb.net/assets/mediadb/services/module/asset/downloads/preset/Collections/Production%20Library/18-04-2026-UNIFIL-Patrol.jpg/image560x340cropped.jpg"
+     "source": "Le Monde — entreprises",
+     "titre": "Neuf personnes mises en examen après la cyberattaque au Crédit mutuel Arkéa, pour un préjudice estimé à « une centaine de millions d’euros »",
+     "lien": "https://www.lemonde.fr/societe/article/2026/12/21/neuf-personnes-mises-en-examen-apres-la-cyberattaque-au-credit-mutuel-arkea-pour-un-prejudice-estime-a-une-centaine-de-millions-d-euros_6823843_3224.html",
+     "resume": "Le piratage des systèmes informatiques, le vol et les opérations de blanchiment ont été commis entre le 1ᵉʳ juillet et le 15 décembre, selon le parquet de Paris. Cinq des neuf suspects ont été placés en détention proviso",
+     "image": "https://img.lemde.fr/2026/12/21/450/0/5483/2741/644/322/60/0/c8b4263_upload-1-6ewpnom4btxb-afp-20250506-44nv49d-v1-highres-francebankinginsurancecreditmutuelarkea.jpg"
     },
     {
-     "source": "Nations unies (en)",
-     "titre": "Lebanon warns of ‘vacuum we must avoid’ as UN peacekeepers prepare to leave",
-     "lien": "https://news.un.org/feed/view/en/story/2026/12/1169034",
-     "resume": "UN peacekeepers will be allowed to keep clearing explosives and supporting the Lebanese Navy as they leave southern Lebanon over the coming year, after the Security Council voted on Friday to shape the final phase of a m",
-     "image": "https://global.unitednations.entermediadb.net/assets/mediadb/services/module/asset/downloads/preset/Collections/Production%20Library/13-05-2026-UNIFIL-Lebanon.jpg/image560x340cropped.jpg"
+     "source": "Le Monde — pixels",
+     "titre": "Neuf personnes mises en examen après la cyberattaque au Crédit mutuel Arkéa, pour un préjudice estimé à « une centaine de millions d’euros »",
+     "lien": "https://www.lemonde.fr/societe/article/2026/12/21/neuf-personnes-mises-en-examen-apres-la-cyberattaque-au-credit-mutuel-arkea-pour-un-prejudice-estime-a-une-centaine-de-millions-d-euros_6823843_3224.html",
+     "resume": "Le piratage des systèmes informatiques, le vol et les opérations de blanchiment ont été commis entre le 1ᵉʳ juillet et le 15 décembre, selon le parquet de Paris. Cinq des neuf suspects ont été placés en détention proviso",
+     "image": "https://img.lemde.fr/2026/12/21/450/0/5483/2741/644/322/60/0/c8b4263_upload-1-6ewpnom4btxb-afp-20250506-44nv49d-v1-highres-francebankinginsurancecreditmutuelarkea.jpg"
     },
     {
-     "source": "RTE (Irlande)",
-     "titre": "Risk of security vacuum in Lebanon - UN peacekeeper chief",
-     "lien": "https://www.rte.ie/news/2026/1221/1603591-middle-east/",
-     "resume": "The United Nations' peacekeeping chief has said that the risk of a security vacuum in southern Lebanon after the end of the mandate for the UNIFIL peacekeepers \"is real,\" and that the country would continue to require in",
-     "image": "https://www.rte.ie/images/00258e90-800.jpg"
+     "source": "Challenges",
+     "titre": "Cyberattaque visant Crédit Mutuel Arkéa : neuf mises en examen et le préjudice deux fois plus important qu’annoncé, à 220 millions d’euros",
+     "lien": "https://www.challenges.fr/entreprise/banque-et-assurance/cyberattaque-visant-credit-mutuel-arkea-neuf-mises-en-examen-et-le-prejudice-deux-fois-plus-important-quannonce-a-220-millions-deuros_647715",
+     "resume": "Le préjudice de la cyberattaque dont a été victime le Crédit Mutuel Arkéa début novembre s’élève désormais à 220 millions d’euros, soit le double de ce qui avait initialement été annoncé. Neuf personnes ont été mises en ",
+     "image": "https://www.challenges.fr/_ipx/f_jpg&s_1200x630&enlarge_true/cha%2Fstatic%2F2026-12%2F66786.HR_0.jpg%3FVersionId%3DqPP.kjiN_rw1csefXgFVZhigHUJcUdx."
     }
    ],
    "dossier": {
-    "contexte": "Le 22 décembre 2026, le chef du maintien de la paix de l'ONU a déclaré que le risque d'un vide sécuritaire au Liban après le retrait des Casques bleus « est réel ». Le mandat de l'UNIFIL doit expirer, et le Conseil de sécurité a voté vendredi dernier une sortie progressive sur un an, autorisant les Casques bleus à continuer le déminage et le soutien à la marine libanaise. Le Liban a mis en garde contre un « vide qu'il faut éviter ».",
+    "contexte": "Le 21 décembre 2026, le parquet de Paris annonce neuf mises en examen pour le piratage du Crédit Mutuel Arkéa, commis entre le 1er juillet et le 15 décembre 2026. Le préjudice initialement estimé à 220 millions d'euros est revu à la baisse (une centaine de millions), mais le parquet juge le montant incertain. Cinq suspects ont été placés en détention.",
     "note_enjeu": 4,
     "retenu": true,
-    "registre": "geopolitique",
-    "accroche": "Le retrait des Casques bleus du Liban va-t-il créer un vide sécuritaire ?",
+    "registre": "economie",
+    "accroche": "Cyberattaque au Crédit Mutuel Arkéa : 220 millions d'euros volés, la sécurité bancaire française va-t-elle changer ?",
     "motif_ecart": "",
-    "question": "Le retrait des Casques bleus de l'UNIFIL du Sud-Liban d'ici fin 2027 va-t-il créer un vide sécuritaire, ou les forces libanaises et la communauté internationale peuvent-elles le combler ?",
+    "question": "Le piratage du Crédit Mutuel Arkéa, avec un préjudice estimé entre 100 et 220 millions d'euros, va-t-il entraîner une refonte des normes de cybersécurité bancaire en France, ou rester un incident isolé ?",
     "doublon_de": null,
     "importance": 4,
     "mots_cles": [
-     "UNIFIL",
-     "Liban",
-     "Casques bleus",
-     "retrait",
-     "vide sécuritaire",
-     "Conseil de sécurité",
-     "2027"
+     "Crédit Mutuel Arkéa",
+     "cyberattaque",
+     "220 millions",
+     "parquet de Paris",
+     "mise en examen",
+     "piratage bancaire",
+     "juillet 2026",
+     "décembre 2026"
     ],
-    "rationnel": "La question : le retrait des Casques bleus de l'UNIFIL du Sud-Liban d'ici fin 2027 va-t-il créer un vide sécuritaire, ou les forces libanaises et la communauté internationale peuvent-elles le combler ? L'issue est ouverte car le mandat de l'UNIFIL expire et le Conseil de sécurité a voté une sortie progressive sur un an, mais le chef du maintien de la paix de l'ONU juge le risque de vide « réel ». Si l'armée libanaise et la FINUL (force navale) prennent le relais efficacement, la sécurité peut être maintenue ; si les capacités libanaises sont insuffisantes, des groupes armés (Hezbollah) pourraient combler le vide, menaçant la stabilité. Pour un lecteur français, l'enjeu est la sécurité régionale (risque d'escalade avec Israël) et le rôle de la France, membre permanent du Conseil de sécurité et contributeur historique à l'UNIFIL.",
-    "a_verifier": "Calendrier précis du retrait ; capacités réelles de l'armée libanaise dans le sud ; position du Hezbollah sur le départ des Casques bleus.",
+    "rationnel": "La question : Le piratage du Crédit Mutuel Arkéa, avec un préjudice estimé entre 100 et 220 millions d'euros, va-t-il entraîner une refonte des normes de cybersécurité bancaire en France, ou rester un incident isolé ? L'issue est ouverte car le montant exact est contesté (parquet de Paris rétropédale), neuf personnes sont mises en examen, et la durée de la compromission (juillet à décembre 2026) suggère des failles systémiques. L'enjeu pour un lecteur français est la sécurité de ses propres comptes bancaires.",
+    "a_verifier": "Montant exact du préjudice, durée exacte de la compromission, identité des suspects, réactions des autorités de régulation bancaire.",
     "scenarios": {
-     "favorable": "L'armée libanaise et la marine prennent le relais efficacement, le Hezbollah ne comble pas le vide, et la zone sud reste calme après le départ des Casques bleus fin 2027.",
-     "stable": "Des incidents sécuritaires limités se produisent, mais l'ONU et le Liban maintiennent un niveau de stabilité minimal, sans effondrement ni reprise des combats majeurs.",
-     "degrade": "Le vide sécuritaire permet au Hezbollah ou à d'autres groupes de prendre le contrôle de zones du Sud-Liban, provoquant des affrontements avec Israël et une nouvelle déstabilisation régionale."
+     "favorable": "L'enquête aboutit à des condamnations exemplaires, et la Banque de France impose des normes de cybersécurité renforcées à toutes les banques françaises d'ici 2028.",
+     "stable": "Les mesures de sécurité sont améliorées ponctuellement, mais aucune réforme systémique n'est adoptée ; d'autres incidents similaires surviennent.",
+     "degrade": "La confiance des clients dans les banques françaises s'érode, des retraits massifs ou des fuites de données supplémentaires se produisent, et le coût pour le secteur bancaire dépasse le milliard d'euros."
     },
     "horizon": "moyen"
    },
    "decision": "écarté",
-   "motif": "porte 4 : doublon de « Le retrait des Casques bleus du Liban : quel avenir pour la sécurité du Sud-Liban ? »",
-   "domaine": "geopolitique"
-  },
-  {
-   "id": "les-constructeurs-automobiles-vont-eviter-une-facture-de-1-8",
-   "rang": 25,
-   "titre_brut": "Les constructeurs automobiles vont éviter une \"facture de 1,8 milliard d'euros\": l'UE et le Royaume-Uni s'entendent pour encore reporter les droits de douane post-Brexit sur les voitures électriques",
-   "score": {
-    "couverture": 20.0,
-    "diversite": 5.0,
-    "profondeur": 20,
-    "fraicheur": 15,
-    "nouveaute": 8,
-    "total": 68.0
-   },
-   "theme": "ia",
-   "saturation_theme": {
-    "theme": "ia",
-    "editions_14j": 1
-   },
-   "registres_probables": [
-    "economie",
-    "sciences",
-    "france"
-   ],
-   "medias": [
-    "BFM",
-    "OpenAI News",
-    "The Conversation"
-   ],
-   "pays": [
-    "FR",
-    "US"
-   ],
-   "familles": [
-    "actu",
-    "fond",
-    "recherche"
-   ],
-   "date_la_plus_recente": "2026-12-21T16:51:17+00:00",
-   "articles": [
-    {
-     "source": "BFM — économie",
-     "titre": "Les constructeurs automobiles vont éviter une \"facture de 1,8 milliard d'euros\": l'UE et le Royaume-Uni s'entendent pour encore reporter les droits de douane post-Brexit sur les voitures électriques",
-     "lien": "https://www.bfmtv.com/economie/economie-social/union-europeenne/les-constructeurs-automobiles-vont-eviter-une-facture-de-1-8-milliard-d-euros-l-ue-et-le-royaume-uni-s-entendent-pour-encore-reporter-les-droits-de-douane-post-brexit-sur-les-voitures-electriques_AD-202612210535.html",
-     "resume": "Une taxe de 10% devait initialement s'appliquer à compter du 1er janvier sur les véhicules dont les batteries n'atteignent pas le seuil requis pour être considérées comme fabriquées au Royaume-Uni ou dans l'UE.",
-     "image": "https://io-fsly-bfmtv.cdn.nextradiotv.com/6haPPEouT37eVn3aJVVS4KBQW_M=/3x3:1251x705/800x0/images/1244530.jpg"
-    },
-    {
-     "source": "The Conversation France",
-     "titre": "Le libéralisme économique et autoritaire, ciment des électorats de droite et du RN",
-     "lien": "https://theconversation.com/le-liberalisme-economique-et-autoritaire-ciment-des-electorats-de-droite-et-du-rn-298294",
-     "resume": "Présidentielle 2027 : une enquête révèle comment les électeurs de droite et d’extrême droite convergent autour d’un libéralisme à la fois économique et autoritaire."
-    },
-    {
-     "source": "OpenAI News",
-     "titre": "Global post-election report",
-     "lien": "https://openai.com/index/global-post-election-report",
-     "resume": "OpenAI reviews how ChatGPT helped voters find reliable information in 2026. The report covers efforts to curb AI misuse and protect election systems."
-    }
-   ],
-   "dossier": {
-    "contexte": "L'UE et le Royaume-Uni se sont entendus pour reporter l'application des droits de douane de 10% sur les véhicules électriques dont les batteries n'atteignent pas le seuil de contenu local requis. Cette taxe devait initialement s'appliquer à compter du 1er janvier 2027. Les constructeurs automobiles estimaient la facture à 1,8 milliard d'euros si la mesure était appliquée. Le report permet d'éviter cette charge immédiate.",
-    "doublon_de": null,
-    "note_enjeu": 5,
-    "rationnel": "La question : le report des droits de douane post-Brexit sur les voitures électriques va-t-il permettre à l'industrie automobile européenne de s'adapter d'ici la prochaine échéance ? L'issue est ouverte car l'UE et le Royaume-Uni ont repoussé l'application d'une taxe de 10% qui devait entrer en vigueur le 1er janvier 2027, mais les constructeurs doivent encore atteindre le seuil de contenu local requis pour les batteries. L'enjeu pour un lecteur français est double : le prix des voitures électriques et la compétitivité des usines françaises (Renault, Stellantis) face à la concurrence chinoise.",
-    "scenarios": {
-     "favorable": "Les constructeurs accélèrent la production de batteries en Europe et au Royaume-Uni, atteignent le seuil requis d'ici fin 2028, et la taxe est définitivement abandonnée.",
-     "stable": "Un nouveau report est négocié en 2028, mais les investissements dans les batteries locales restent insuffisants, créant une incertitude récurrente.",
-     "degrade": "Aucun accord durable n'est trouvé, la taxe de 10% s'applique en 2028, renchérissant les voitures électriques de 1 500 à 3 000 euros et pénalisant les ventes."
-    },
-    "mots_cles": [
-     "droits de douane voitures électriques",
-     "UE Royaume-Uni post-Brexit",
-     "1,8 milliard euros",
-     "batteries contenu local",
-     "constructeurs automobiles européens"
-    ],
-    "a_verifier": "Date exacte du nouveau report, seuil de contenu local requis, réactions des constructeurs (Renault, Stellantis, Tesla).",
-    "question": "Le report des droits de douane post-Brexit sur les voitures électriques va-t-il permettre à l'industrie automobile européenne de s'adapter d'ici la prochaine échéance ?",
-    "registre": "economie",
-    "retenu": true,
-    "motif_ecart": "",
-    "importance": 4,
-    "horizon": "moyen",
-    "accroche": "L'UE et le Royaume-Uni reportent les droits de douane sur les voitures électriques : jusqu'à quand ?"
-   },
-   "decision": "ajouté",
-   "motif": "",
+   "motif": "porte 4 : doublon de « Le piratage du Crédit Mutuel Arkéa va-t-il changer la sécurité bancaire française ? »",
    "domaine": "economie"
   },
   {
-   "id": "frankie-valli-voix-emblematique-des-four-seasons-interprete-",
-   "rang": 26,
-   "titre_brut": "Frankie Valli, voix emblématique des Four Seasons, interprète du tube « Can’t Take My Eyes Off You », est mort à l’âge de 92 ans",
+   "id": "mort-de-frankie-valli-quatre-titres-inoubliables-du-crooner-",
+   "rang": 28,
+   "titre_brut": "Mort de Frankie Valli : quatre titres inoubliables du crooner des Four Seasons",
    "score": {
     "couverture": 26.7,
     "diversite": 10.0,
@@ -2324,8 +2467,7 @@
     }
    ],
    "dossier": {
-    "contexte": "",
-    "doublon_de": null,
+    "a_verifier": "",
     "note_enjeu": 0,
     "rationnel": "",
     "scenarios": {
@@ -2333,23 +2475,24 @@
      "stable": "",
      "degrade": ""
     },
-    "mots_cles": [],
-    "a_verifier": "",
-    "question": "",
-    "registre": "culture",
     "retenu": false,
-    "motif_ecart": "Décès d'une personnalité culturelle, événement clos sans issue ouverte ni mécanisme de fond à trancher en trois scénarios.",
     "importance": 3,
+    "contexte": "",
+    "mots_cles": [],
     "horizon": "",
+    "motif_ecart": "Décès d'une personnalité, événement clos sans issue ouverte ni mécanisme de fond.",
+    "registre": "culture",
+    "question": "",
+    "doublon_de": null,
     "accroche": ""
    },
    "decision": "écarté",
-   "motif": "porte 2 : Décès d'une personnalité culturelle, événement clos sans issue ouverte ni mécanisme de fond à trancher en trois scénarios.",
+   "motif": "porte 2 : Décès d'une personnalité, événement clos sans issue ouverte ni mécanisme de fond.",
    "domaine": "culture"
   },
   {
    "id": "trump-et-eisenkot-se-rencontrent-pour-la-premiere-fois-l-ira",
-   "rang": 27,
+   "rang": 29,
    "titre_brut": "Trump et Eisenkot se rencontrent pour la première fois : l'Iran, Gaza et la Syrie au cœur des discussions",
    "score": {
     "couverture": 40.0,
@@ -2446,86 +2589,8 @@
    "domaine": "geopolitique"
   },
   {
-   "id": "demain-nous-appartient-ce-qui-vous-attend-dans-l-episode-236",
-   "rang": 28,
-   "titre_brut": "Demain nous appartient : ce qui vous attend dans l'épisode 2362 du mardi 22 décembre 2026 [SPOILERS]",
-   "score": {
-    "couverture": 13.3,
-    "diversite": 2.5,
-    "profondeur": 20,
-    "fraicheur": 15,
-    "nouveaute": 15,
-    "total": 65.8
-   },
-   "theme": null,
-   "saturation_theme": {
-    "theme": null,
-    "editions_14j": 0
-   },
-   "registres_probables": [
-    "culture"
-   ],
-   "medias": [
-    "Allociné",
-    "France Culture"
-   ],
-   "pays": [
-    "FR"
-   ],
-   "familles": [
-    "actu",
-    "fond"
-   ],
-   "date_la_plus_recente": "2026-12-22T11:30:00+00:00",
-   "articles": [
-    {
-     "source": "Allociné",
-     "titre": "Demain nous appartient : ce qui vous attend dans l'épisode 2362 du mardi 22 décembre 2026 [SPOILERS]",
-     "lien": "https://www.allocine.fr/article/fichearticle_gen_carticle=1000236721.html",
-     "resume": "Dans le prochain épisode de \"Demain nous appartient\"... Victoire prend la suite de Soraya. Jack et Lizzie surprennent Philippine dans une situation inconfortable. Les adolescents savourent un moment de complicité avec Da",
-     "image": "https://fr.web.img4.acsta.net/img/99/54/99540644a50d2dea1091468dd5989865.png"
-    },
-    {
-     "source": "France Culture",
-     "titre": "JOURNAL DE 12H30 du mardi 22 décembre 2026",
-     "lien": "https://www.radiofrance.fr/franceculture/podcasts/journal-de-12h30/journal-de-12h30-du-mardi-22-decembre-2026-2191719",
-     "resume": "",
-     "image": "https://www.radiofrance.fr/pikapi/images/efed4181-f45c-4954-9616-fcfe48f61728/720x405?webp=false"
-    },
-    {
-     "source": "Google News — divertissement",
-     "titre": "Demain nous appartient en avance : Soraya trouve une preuve accablante contre Brice, Florent la menace directement ! Le résumé de l'épisode 2362 du mardi 22 décembre 2026 - Télé-Loisirs",
-     "lien": "https://news.google.com/rss/articles/CBMivgJBVV95cUxQaFBYemh0dmRJb2hYVXFxT2NGNjV2T3BBdVRGc29TNXpkVUVZRmdfcUtQYzRFRE9QUEhudUZaTXV0aDhxT0hPVTdLZU1Ed3Zma3ZGQzdBSlJJaDBYTzA1LTdTYzRvcVd1SXZEcG4xeEttZ0J0T3JaR1p5anYxV0lRbldGbHVlY0lSTVhXOUoySk5yeFl3RUtwNjNTbW5CUGxGQU8yc2ZUdVFNU2M3TU1uUlVPV2pkMGNPRmpQcFgwVzJUOUswY0NodHFmcVFGMzdIU1pRWVhRclh5YVIxRUtqeGdMQkRfNEl3X2lxbUlzUWpxTnN0WmxmSnBXbVFINE4ybHNFZlBnWk9TeUxjUERoM3E5RE51WW5JS2QyMENMaWF1WTZoRXZNSmpidmtFQlhqME1adV9DZkdzYnJRdHc?oc=5",
-     "resume": "Demain nous appartient en avance : Soraya trouve une preuve accablante contre Brice, Florent la menace directement ! Le résumé de l'épisode 2362 du mardi 22 décembre 2026 Télé-Loisirs Demain nous appartient : ce qui vous"
-    }
-   ],
-   "dossier": {
-    "contexte": "",
-    "doublon_de": null,
-    "note_enjeu": 0,
-    "rationnel": "",
-    "scenarios": {
-     "favorable": "",
-     "stable": "",
-     "degrade": ""
-    },
-    "mots_cles": [],
-    "a_verifier": "",
-    "question": "",
-    "registre": "aucun",
-    "retenu": false,
-    "motif_ecart": "Résumé de feuilleton télévisé, sans enjeu réel ni mécanisme de fond.",
-    "importance": 1,
-    "horizon": "",
-    "accroche": ""
-   },
-   "decision": "écarté",
-   "motif": "porte 2 : ne relève d'aucun de nos domaines (« aucun »)",
-   "domaine": null
-  },
-  {
    "id": "meta-retablit-une-publication-annon-ant-le-deces-du-cacique-",
-   "rang": 29,
+   "rang": 30,
    "titre_brut": "Meta rétablit une publication annonçant le décès du cacique Raoni, censurée pour cause de nudité",
    "score": {
     "couverture": 13.3,
@@ -2596,7 +2661,7 @@
   },
   {
    "id": "etats-unis-donald-trump-impose-100-de-droits-de-douane-sur-l",
-   "rang": 30,
+   "rang": 31,
    "titre_brut": "États-Unis : Donald Trump impose 100% de droits de douane sur le charbon anthracite",
    "score": {
     "couverture": 13.3,
@@ -2674,7 +2739,7 @@
   },
   {
    "id": "podcast-sapins-cadeaux-et-traditions-insolites-comment-fete-",
-   "rang": 31,
+   "rang": 32,
    "titre_brut": "[Podcast] Sapins, cadeaux et traditions insolites : comment fête-t-on Noël en Europe ?",
    "score": {
     "couverture": 13.3,
@@ -2747,7 +2812,7 @@
   },
   {
    "id": "plongee-dans-les-facs-occupees-o-une-jeunesse-se-politise-et",
-   "rang": 32,
+   "rang": 33,
    "titre_brut": "Plongée dans les facs occupées, où une jeunesse se politise et s’invente un autre monde : « Je ne savais pas qu’on pouvait s’éduquer comme ça »",
    "score": {
     "couverture": 13.3,
@@ -2826,7 +2891,7 @@
   },
   {
    "id": "seven-of-the-biggest-scientific-discoveries-this-year-and-an",
-   "rang": 33,
+   "rang": 34,
    "titre_brut": "Seven of the biggest scientific discoveries this year - and an exclusive reveal",
    "score": {
     "couverture": 13.3,
@@ -2905,7 +2970,7 @@
   },
   {
    "id": "comment-les-puritains-anglais-ont-reussi-a-interdire-noel-au",
-   "rang": 34,
+   "rang": 35,
    "titre_brut": "Comment les puritains anglais ont réussi à interdire Noël au XVIIᵉ siècle (et comment la fête a survécu)",
    "score": {
     "couverture": 13.3,
@@ -2921,9 +2986,9 @@
     "editions_14j": 0
    },
    "registres_probables": [
-    "france",
+    "sciences",
     "economie",
-    "geopolitique"
+    "france"
    ],
    "medias": [
     "Slate.fr",
@@ -2978,7 +3043,7 @@
   },
   {
    "id": "lecteurs-du-monde-romans-films-jeux-video-votez-pour-vos-uvr",
-   "rang": 35,
+   "rang": 36,
    "titre_brut": "Lecteurs du « Monde » : romans, films, jeux vidéo… votez pour vos œuvres préférées de 2026",
    "score": {
     "couverture": 13.3,
@@ -3051,7 +3116,7 @@
   },
   {
    "id": "carl-icahn-s-empire-brought-low-by-billions-in-bad-market-be",
-   "rang": 36,
+   "rang": 37,
    "titre_brut": "Carl Icahn’s empire brought low by billions in bad market bets",
    "score": {
     "couverture": 26.7,
@@ -3141,7 +3206,7 @@
   },
   {
    "id": "the-best-year-in-2026-the-chance-of-a-post-american-internet",
-   "rang": 37,
+   "rang": 38,
    "titre_brut": "The best year: In 2026, the chance of a post-American internet was finally born | Cory Doctorow",
    "score": {
     "couverture": 13.3,
@@ -3213,7 +3278,7 @@
   },
   {
    "id": "cisjordanie-occupee-a-mikhmas-les-attaques-de-colons-continu",
-   "rang": 38,
+   "rang": 39,
    "titre_brut": "Cisjordanie occupée: à Mikhmas, les attaques de colons continuent malgré le nouveau gouvernement israélien",
    "score": {
     "couverture": 13.3,
@@ -3286,15 +3351,15 @@
   },
   {
    "id": "who-chief-pushes-for-truce-in-congo-as-violence-hampers-ebol",
-   "rang": 39,
+   "rang": 40,
    "titre_brut": "WHO chief pushes for truce in Congo as violence hampers Ebola response",
    "score": {
     "couverture": 13.3,
     "diversite": 5.0,
     "profondeur": 20,
-    "fraicheur": 10,
+    "fraicheur": 9,
     "nouveaute": 15,
-    "total": 63.3
+    "total": 62.3
    },
    "theme": "sante",
    "saturation_theme": {
@@ -3359,13 +3424,13 @@
     "horizon": "court",
     "accroche": "L'OMS réclame une trêve en RDC pour endiguer Ebola : les violences vont-elles l'emporter ?"
    },
-   "decision": "ajouté",
-   "motif": "",
+   "decision": "écarté",
+   "motif": "porte 4 : doublon de « L'OMS réclame une trêve en RDC pour endiguer Ebola : les violences vont-elles l'emporter ? »",
    "domaine": "geopolitique"
   },
   {
    "id": "the-us-and-vietnam-have-a-new-trade-deal-who-decides-what-co",
-   "rang": 40,
+   "rang": 41,
    "titre_brut": "The US and Vietnam Have a New Trade Deal. Who Decides What Counts as ‘Made in Vietnam’?",
    "score": {
     "couverture": 13.3,
@@ -3446,7 +3511,7 @@
   },
   {
    "id": "proces-maradona-la-justice-rend-son-verdict-sur-les-responsa",
-   "rang": 41,
+   "rang": 42,
    "titre_brut": "Procès Maradona : la justice rend son verdict sur les responsabilités dans la mort du \"Pibe de oro\"",
    "score": {
     "couverture": 26.7,
@@ -3525,8 +3590,260 @@
    "domaine": "sport"
   },
   {
+   "id": "l-impact-ne-se-limite-pas-a-la-boutique-pillee-ou-cassee-les",
+   "rang": 43,
+   "titre_brut": "« L'impact ne se limite pas à la boutique pillée ou cassée » : les commerçants ont vu leur chiffre d'affaires chuter de 40 % par rapport à Noël 2025",
+   "score": {
+    "couverture": 26.7,
+    "diversite": 5.0,
+    "profondeur": 0,
+    "fraicheur": 15,
+    "nouveaute": 15,
+    "total": 61.7
+   },
+   "theme": null,
+   "saturation_theme": {
+    "theme": null,
+    "editions_14j": 0
+   },
+   "registres_probables": [
+    "economie"
+   ],
+   "medias": [
+    "Challenges",
+    "La Tribune",
+    "Le Monde",
+    "RTBF"
+   ],
+   "pays": [
+    "BE",
+    "FR"
+   ],
+   "familles": [
+    "actu"
+   ],
+   "date_la_plus_recente": "2026-12-22T11:09:43+01:00",
+   "articles": [
+    {
+     "source": "Le Monde — entreprises",
+     "titre": "Manifestations du 19 décembre : pour le dernier samedi avant Noël, les commerçants ont perdu 40 % de chiffre d’affaires par rapport à 2025, selon CCI France",
+     "lien": "https://www.lemonde.fr/economie/article/2026/12/20/manifestations-du-19-decembre-pour-le-dernier-samedi-avant-noel-les-commercants-ont-perdu-40-de-chiffre-d-affaires-par-rapport-a-2025-selon-cci-france_6823745_3234.html",
+     "resume": "La journée de mobilisation contre la vie chère, samedi, a connu une affluence réduite et s’est déroulée globalement dans le calme. Des incidents ont été constatés dans plusieurs villes, mais loin des scènes de dégradatio",
+     "image": "https://img.lemde.fr/2026/12/18/445/0/5348/2674/644/322/60/0/92e8649_ftp-1-gaws6dwtww3f-6eda4513b3844d6892c3d36f4eac54ea-0-acf930968cce4afcad39dc807a794fef.jpg"
+    },
+    {
+     "source": "La Tribune",
+     "titre": "« L'impact ne se limite pas à la boutique pillée ou cassée » : les commerçants ont vu leur chiffre d'affaires chuter de 40 % par rapport à Noël 2025",
+     "lien": "https://www.latribune.fr/article/economie/15864514402879/limpact-ne-se-limite-pas-a-la-boutique-pillee-ou-cassee-les-commercants-ont-vu-leur-chiffre-daffaires-chuter-de-40-par-rapport-a-noel-2025",
+     "resume": "Lourdement pénalisés par les manifestations, les commerçants accusent une perte de 40 % de leur chiffre d'affaires par rapport au samedi qui a précédé Noël l'an passé, a indiqué CCI France, ce dimanche. Pour compenser, l",
+     "image": "https://pictures.latribune.fr/media/melody/2026/12/20/un-commerce-barricade-a-paris-le-18-decembre-2026-1797777214_0df85ae6e72b6f0095ae6e72bc4095v_.jpg"
+    },
+    {
+     "source": "Challenges",
+     "titre": "40 % de chiffre d’affaires en moins avant Noël : la « double peine » pour les commerçants, lourdement pénalisés par les manifestations",
+     "lien": "https://www.challenges.fr/economie/40-de-chiffre-daffaires-en-moins-avant-noel-la-double-peine-pour-les-commercants-lourdement-penalises-par-les-manifestations_647719",
+     "resume": "Les commerçants ont vu leur chiffre d’affaires chuter de 40 % samedi 19 décembre, jour de manifestations avec un important dispositif de sécurité déployé dans plusieurs grandes villes, par rapport au dernier samedi avant",
+     "image": "https://www.challenges.fr/_ipx/f_jpg&s_1200x630&enlarge_true/cha%2Fstatic%2F2026-12%2F66789.HR_0.jpg%3FVersionId%3DxzcLDQSbJ4Z53WGUXCd6LAnLY5Lti9GK"
+    }
+   ],
+   "dossier": {
+    "a_verifier": "",
+    "note_enjeu": 0,
+    "rationnel": "",
+    "scenarios": {
+     "favorable": "",
+     "stable": "",
+     "degrade": ""
+    },
+    "retenu": false,
+    "importance": 2,
+    "contexte": "",
+    "mots_cles": [],
+    "horizon": "",
+    "motif_ecart": "Fait divers ponctuel (manifestation et perte de chiffre d'affaires), pas de mécanisme de fond à trancher en trois scénarios.",
+    "registre": "france",
+    "question": "",
+    "doublon_de": null,
+    "accroche": ""
+   },
+   "decision": "écarté",
+   "motif": "porte 6 : section « Actu. française » déjà approvisionnée (21 sujets en attente)",
+   "domaine": "france"
+  },
+  {
+   "id": "criminels-opportunistes-l-australie-met-en-garde-contre-une-",
+   "rang": 44,
+   "titre_brut": "Criminels \"opportunistes\" : l'Australie met en garde contre une deuxième vague de cyberattaques",
+   "score": {
+    "couverture": 26.7,
+    "diversite": 5.0,
+    "profondeur": 0,
+    "fraicheur": 15,
+    "nouveaute": 15,
+    "total": 61.7
+   },
+   "theme": "tech-numerique",
+   "saturation_theme": {
+    "theme": "tech-numerique",
+    "editions_14j": 0
+   },
+   "registres_probables": [
+    "geopolitique",
+    "economie"
+   ],
+   "medias": [
+    "Al Jazeera",
+    "France 24",
+    "Le Figaro",
+    "RFI"
+   ],
+   "pays": [
+    "FR",
+    "QA"
+   ],
+   "familles": [
+    "actu"
+   ],
+   "date_la_plus_recente": "2026-12-22T08:55:15+00:00",
+   "articles": [
+    {
+     "source": "Le Figaro — économie",
+     "titre": "Cyberattaques en Australie : les autorités pointent des «criminels opportunistes» et redoutent une seconde vague",
+     "lien": "https://www.lefigaro.fr/conjoncture/cyberattaques-en-australie-les-autorites-pointent-des-criminels-opportunistes-et-redoutent-une-seconde-vague-20261222",
+     "resume": "Ce type d’incident n’est pas nouveau dans le pays, mais ces attaques «gagnent en vitesse, sophistication et persistance», souligne le premier ministre Anthony Albanese.",
+     "image": "https://i.f1g.fr/media/cms/3000x2001_crop/2026/12/22/ae482b1321d6de07a8c6f144d3815ad637eb410ff69ae549c6ca4e733c6c46ec.jpg"
+    },
+    {
+     "source": "France 24",
+     "titre": "Criminels \"opportunistes\" : l'Australie met en garde contre une deuxième vague de cyberattaques",
+     "lien": "https://www.france24.com/fr/asie-pacifique/20261221-l-australie-met-en-garde-contre-une-deuxi%C3%A8me-vague-de-cyberattaques",
+     "resume": "L'Australie impute à des réseaux criminels et non pas à des acteurs étatiques la série de cyberattaques qui a frappé le pays au mois de décembre. Le gouvernement prévient qu'il faut s'attendre à une nouvelle vague.",
+     "image": "https://s.france24.com/media/display/4d9314fe-fd8e-11f1-b25c-93f4f5b28d02/w:1024/p:16x9/bd20aac88124514b632988439a13f6daac463bcf.jpg"
+    },
+    {
+     "source": "France 24 — Asie-Pacifique",
+     "titre": "Criminels \"opportunistes\" : l'Australie met en garde contre une deuxième vague de cyberattaques",
+     "lien": "https://www.france24.com/fr/asie-pacifique/20261221-l-australie-met-en-garde-contre-une-deuxi%C3%A8me-vague-de-cyberattaques",
+     "resume": "L'Australie impute à des réseaux criminels et non pas à des acteurs étatiques la série de cyberattaques qui a frappé le pays au mois de décembre. Le gouvernement prévient qu'il faut s'attendre à une nouvelle vague.",
+     "image": "https://s.france24.com/media/display/4d9314fe-fd8e-11f1-b25c-93f4f5b28d02/w:1024/p:16x9/bd20aac88124514b632988439a13f6daac463bcf.jpg"
+    }
+   ],
+   "dossier": {
+    "contexte": "Depuis fin novembre 2026, l'Australie subit une série de cyberattaques visant entreprises et institutions, dont le distributeur Woolworths. Le Premier ministre Anthony Albanese a mis en garde contre une deuxième vague, soulignant que les attaques « gagnent en vitesse, sophistication et persistance ». Le gouvernement impute ces attaques à des réseaux criminels, non à des acteurs étatiques.",
+    "note_enjeu": 4,
+    "retenu": true,
+    "registre": "geopolitique",
+    "accroche": "L'Australie peut-elle endiguer la vague de cyberattaques criminelles ?",
+    "motif_ecart": "",
+    "question": "La série de cyberattaques qui frappe l'Australie depuis fin novembre 2026 va-t-elle s'intensifier en une deuxième vague, ou les autorités parviendront-elles à la contenir ?",
+    "doublon_de": null,
+    "importance": 3,
+    "mots_cles": [
+     "Australie",
+     "cyberattaques",
+     "criminels",
+     "deuxième vague",
+     "Woolworths",
+     "Albanese",
+     "décembre 2026"
+    ],
+    "rationnel": "La question : la série de cyberattaques qui frappe l'Australie depuis fin novembre 2026 va-t-elle s'intensifier en une deuxième vague, ou les autorités parviendront-elles à la contenir ? L'issue est ouverte car le gouvernement australien prévient qu'une deuxième vague est possible, attribuant les attaques à des criminels opportunistes et non à des États. Si les mesures de cybersécurité sont renforcées rapidement, la vague peut être contenue ; si les attaques gagnent en sophistication, elles pourraient paralyser davantage d'infrastructures. Pour un lecteur français, l'enjeu est la vulnérabilité des infrastructures critiques et la possibilité que des attaques similaires touchent la France.",
+    "a_verifier": "Nombre exact d'attaques et secteurs touchés ; mesures de cybersécurité annoncées ; identification des groupes criminels.",
+    "scenarios": {
+     "favorable": "Les autorités australiennes renforcent la cybersécurité et les attaques diminuent ; aucune deuxième vague majeure ne se produit, et les entreprises reprennent leur activité normale.",
+     "stable": "Quelques incidents supplémentaires surviennent mais restent limités ; la deuxième vague annoncée ne se matérialise pas à grande échelle, et le pays s'adapte.",
+     "degrade": "Une deuxième vague de cyberattaques plus sophistiquées paralyse des infrastructures critiques (énergie, transports), causant des perturbations économiques et sociales durables."
+    },
+    "horizon": "court"
+   },
+   "decision": "écarté",
+   "motif": "porte 6 : section « Géopolitique » déjà approvisionnée (87 sujets en attente)",
+   "domaine": "geopolitique"
+  },
+  {
+   "id": "cyberattaque-contre-la-commission-de-la-carte-de-presse-les-",
+   "rang": 45,
+   "titre_brut": "Cyberattaque contre la Commission de la carte de presse : les informations personnelles de milliers de journalistes divulguées",
+   "score": {
+    "couverture": 26.7,
+    "diversite": 5.0,
+    "profondeur": 0,
+    "fraicheur": 15,
+    "nouveaute": 15,
+    "total": 61.7
+   },
+   "theme": "tech-numerique",
+   "saturation_theme": {
+    "theme": "tech-numerique",
+    "editions_14j": 0
+   },
+   "registres_probables": [
+    "sciences"
+   ],
+   "medias": [
+    "Clubic",
+    "Euronews",
+    "Le Monde",
+    "Next"
+   ],
+   "pays": [
+    "EU",
+    "FR"
+   ],
+   "familles": [
+    "actu"
+   ],
+   "date_la_plus_recente": "2026-12-21T19:00:00+00:00",
+   "articles": [
+    {
+     "source": "Le Monde — pixels",
+     "titre": "Cyberattaque contre la Commission de la carte de presse : les informations personnelles de milliers de journalistes divulguées",
+     "lien": "https://www.lemonde.fr/pixels/article/2026/12/21/cyberattaque-contre-la-commission-de-la-carte-de-presse-les-informations-personnelles-de-milliers-de-journalistes-divulguees_6824125_4408996.html",
+     "resume": "Un hackeur a revendiqué lundi le piratage de l’organisme qui délivre chaque année plus de 35 000 cartes de presse. Nom, prénom, numéro de téléphone, mais aussi photographie, adresse postale et pseudonyme utilisé sont con",
+     "image": "https://img.lemde.fr/2026/12/21/0/0/8256/4128/644/322/60/0/590fb32_ftp-1-j1kvku8cjevb-afp-e36n79e.jpg"
+    },
+    {
+     "source": "Clubic",
+     "titre": "Un pirate diffuse l'adresse, la photo et le pseudonyme de dizaines de milliers de journalistes dérobés sur le site de la Commission de la carte de presse",
+     "lien": "https://www.clubic.com/actualite-645451-pirate-adresse-photo-pseudonyme-journalistes-commission-carte-de-presse-ccijp.html",
+     "resume": "Les membres d'un forum de pirates peuvent télécharger depuis ce lundi l'adresse de domicile, la photo et parfois le pseudonyme de dizaines de milliers de journalistes français. Le site FrenchBreaches a recensé près de 13",
+     "image": "https://pic.clubic.com/v1/images/2488867/raw"
+    },
+    {
+     "source": "Le Monde — en continu",
+     "titre": "Cyberattaque contre la Commission de la carte de presse : les informations personnelles de milliers de journalistes divulguées",
+     "lien": "https://www.lemonde.fr/pixels/article/2026/12/21/cyberattaque-contre-la-commission-de-la-carte-de-presse-les-informations-personnelles-de-milliers-de-journalistes-divulguees_6824125_4408996.html",
+     "resume": "Un hackeur a revendiqué lundi le piratage de l’organisme qui délivre chaque année plus de 35 000 cartes de presse. Nom, prénom, numéro de téléphone, mais aussi photographie, adresse postale et pseudonyme utilisé sont con",
+     "image": "https://img.lemde.fr/2026/12/21/0/0/8256/4128/644/322/60/0/590fb32_ftp-1-j1kvku8cjevb-afp-e36n79e.jpg"
+    }
+   ],
+   "dossier": {
+    "a_verifier": "",
+    "note_enjeu": 0,
+    "rationnel": "",
+    "scenarios": {
+     "favorable": "",
+     "stable": "",
+     "degrade": ""
+    },
+    "retenu": false,
+    "importance": 2,
+    "contexte": "",
+    "mots_cles": [],
+    "horizon": "",
+    "motif_ecart": "Cyberattaque ponctuelle, pas de mécanisme de fond ni d'issue ouverte à trancher en trois scénarios.",
+    "registre": "france",
+    "question": "",
+    "doublon_de": null,
+    "accroche": ""
+   },
+   "decision": "écarté",
+   "motif": "porte 6 : section « Actu. française » déjà approvisionnée (21 sujets en attente)",
+   "domaine": "france"
+  },
+  {
    "id": "mort-de-mohamed-mounir-ic-ne-engagee-de-la-pop-egyptienne-a-",
-   "rang": 42,
+   "rang": 46,
    "titre_brut": "Mort de Mohamed Mounir, icône engagée de la pop égyptienne, à l’âge de 72 ans",
    "score": {
     "couverture": 26.7,
@@ -3608,7 +3925,7 @@
   },
   {
    "id": "il-faut-esperer-que-l-ia-si-elle-transforme-le-paysage-music",
-   "rang": 43,
+   "rang": 47,
    "titre_brut": "« Il faut espérer que l’IA, si elle transforme le paysage musical, n'altère pas sa diversité »",
    "score": {
     "couverture": 13.3,
@@ -3685,7 +4002,7 @@
   },
   {
    "id": "us-tells-europe-make-a-security-deal-with-putin-or-we-won-t-",
-   "rang": 44,
+   "rang": 48,
    "titre_brut": "US tells Europe: Make a security deal with Putin or we won’t protect Ukraine",
    "score": {
     "couverture": 13.3,
@@ -3767,7 +4084,7 @@
   },
   {
    "id": "china-is-teaching-its-robot-workers-to-make-copies-of-themse",
-   "rang": 45,
+   "rang": 49,
    "titre_brut": "China is teaching its robot workers to make copies of themselves",
    "score": {
     "couverture": 13.3,
@@ -3850,7 +4167,7 @@
   },
   {
    "id": "realism-about-baltic-war-risk",
-   "rang": 46,
+   "rang": 50,
    "titre_brut": "Realism about Baltic war risk",
    "score": {
     "couverture": 13.3,
@@ -3932,7 +4249,7 @@
   },
   {
    "id": "anthropic-va-brider-claude-la-communaute-open-source-repond-",
-   "rang": 47,
+   "rang": 51,
    "titre_brut": "Anthropic va brider Claude : la communauté open-source répond avec une licence « anti-Anthropic »",
    "score": {
     "couverture": 13.3,
@@ -4011,8 +4328,91 @@
    "domaine": "sciences"
   },
   {
+   "id": "marine-le-pen-son-parcours-son-programme-pour-la-presidentie",
+   "rang": 52,
+   "titre_brut": "Marine Le Pen : son parcours, son programme pour la présidentielle 2027 et les sondages",
+   "score": {
+    "couverture": 20.0,
+    "diversite": 5.0,
+    "profondeur": 20,
+    "fraicheur": 15,
+    "nouveaute": 1,
+    "total": 61.0
+   },
+   "theme": "politique-france",
+   "saturation_theme": {
+    "theme": "politique-france",
+    "editions_14j": 2
+   },
+   "registres_probables": [
+    "france",
+    "economie",
+    "geopolitique"
+   ],
+   "medias": [
+    "L'Express",
+    "Le Monde",
+    "Toute l'Europe"
+   ],
+   "pays": [
+    "EU",
+    "FR"
+   ],
+   "familles": [
+    "actu",
+    "fond"
+   ],
+   "date_la_plus_recente": "2026-12-22T10:43:08+00:00",
+   "articles": [
+    {
+     "source": "Le Monde — Décodeurs",
+     "titre": "Présidentielle 2027 : un schéma pour comprendre le calendrier judiciaire de Marine Le Pen et les implications sur sa campagne",
+     "lien": "https://www.lemonde.fr/les-decodeurs/article/2026/12/16/presidentielle-2027-un-schema-pour-comprendre-le-calendrier-judiciaire-de-marine-le-pen-et-les-implications-sur-sa-campagne_6822147_4355770.html",
+     "resume": "La Cour de cassation a estimé que les 11 QPC déposées par la candidate du RN et les députés européens de son parti n’étaient pas « sérieuses » et n’avaient pas à être transmises au Conseil constitutionnel.",
+     "image": "https://img.lemde.fr/2026/12/11/243/0/2922/1461/644/322/60/0/30323b6_upload-1-0swjc81cqcib-afp-20260707-b9gr6cv-v2-highres-topshotfrancepoliticsjusticetrialrn.jpg"
+    },
+    {
+     "source": "L'Express",
+     "titre": "Marine Le Pen : son parcours, son programme pour la présidentielle 2027 et les sondages",
+     "lien": "https://www.lexpress.fr/politique/marine-le-pen-affole-la-classe-politique_969590.html",
+     "resume": "Le tribunal correctionnel de Paris a condamné, le 31 mars 2025, la cheffe de file du Rassemblement national à quatre ans de prison, dont deux ferme aménagés sous bracelet électronique, mais surtout à cinq ans d’inéligibi",
+     "image": "https://www.lexpress.fr/resizer/v2/D3TO6XIGUBD3PFT3FHSKO4N5NA.jpg?auth=bf0bbc59b53d98b4691792871edc490d3a4291c14572fbe043ecca623ef68793&smart=true&width=5347&height=3565"
+    },
+    {
+     "source": "Toute l'Europe",
+     "titre": "Présidentielle 2027 : dates, inscription, candidats, vote… le calendrier complet",
+     "lien": "https://www.touteleurope.eu/vie-politique-des-etats-membres/presidentielle-2027-calendrier-dates-inscription-candidats-vote/",
+     "resume": "Quand les Français voteront-ils pour élire leur prochain président ? Le gouvernement avait annoncé un premier tour le dimanche 18 avril 2027 et un second le 2 mai. Mais ces dates sont désormais réexaminées. À la demande ",
+     "image": "https://www.touteleurope.eu/wp-content/uploads/2026/08/dates-presidentielle-2027-1024x683.jpg"
+    }
+   ],
+   "dossier": {
+    "a_verifier": "",
+    "note_enjeu": 0,
+    "rationnel": "",
+    "scenarios": {
+     "favorable": "",
+     "stable": "",
+     "degrade": ""
+    },
+    "retenu": false,
+    "importance": 2,
+    "contexte": "",
+    "mots_cles": [],
+    "horizon": "",
+    "motif_ecart": "Article de synthèse sur Marine Le Pen, pas d'événement nouveau ni d'issue ouverte à trancher.",
+    "registre": "france",
+    "question": "",
+    "doublon_de": null,
+    "accroche": ""
+   },
+   "decision": "écarté",
+   "motif": "porte 6 : section « Actu. française » déjà approvisionnée (21 sujets en attente)",
+   "domaine": "france"
+  },
+  {
    "id": "artifical-general-intelligence-is-coming-taming-it-will-requ",
-   "rang": 48,
+   "rang": 53,
    "titre_brut": "Artifical general intelligence is coming: taming it will require democratic reforms",
    "score": {
     "couverture": 13.3,
@@ -4082,7 +4482,7 @@
   },
   {
    "id": "nothing-lasts-forever-the-conviction-of-sara-duterte-and-the",
-   "rang": 49,
+   "rang": 54,
    "titre_brut": "Nothing Lasts Forever: The Conviction of Sara Duterte and the Future of Philippine Politics",
    "score": {
     "couverture": 13.3,
@@ -4159,7 +4559,7 @@
   },
   {
    "id": "10-romans-qui-explorent-le-futur-a-mettre-sous-le-sapin",
-   "rang": 50,
+   "rang": 55,
    "titre_brut": "10 romans qui explorent le futur à mettre sous le sapin",
    "score": {
     "couverture": 20.0,
@@ -4237,8 +4637,225 @@
    "domaine": "culture"
   },
   {
+   "id": "reports-four-killed-in-car-explosion-in-iraq-including-three",
+   "rang": 56,
+   "titre_brut": "Reports: Four killed in car explosion in Iraq, including three Iranians",
+   "score": {
+    "couverture": 33.3,
+    "diversite": 10.0,
+    "profondeur": 0,
+    "fraicheur": 15,
+    "nouveaute": 1,
+    "total": 59.3
+   },
+   "theme": "moyen-orient",
+   "saturation_theme": {
+    "theme": "moyen-orient",
+    "editions_14j": 2
+   },
+   "registres_probables": [
+    "geopolitique"
+   ],
+   "medias": [
+    "Al Jazeera",
+    "Haaretz",
+    "Hindustan Times",
+    "Straits Times",
+    "Stuff"
+   ],
+   "pays": [
+    "IL",
+    "IN",
+    "NZ",
+    "QA",
+    "SG"
+   ],
+   "familles": [
+    "actu"
+   ],
+   "date_la_plus_recente": "2026-12-22T10:54:11+00:00",
+   "articles": [
+    {
+     "source": "Al Jazeera",
+     "titre": "Iran blames US for Iraq strike that killed three Iranians and an Iraqi",
+     "lien": "https://www.aljazeera.com/news/2026/12/22/iran-blames-us-for-iraq-strike-that-kills-three-iranians-and-an-iraqi?traffic_source=rss",
+     "resume": "Tehran accuses US of carrying out attack on a vehicle in Dhi Qar as Iraq's prime minister orders an investigation."
+    },
+    {
+     "source": "Straits Times",
+     "titre": "Iran condemns 'US attack' in Iraq that killed three Iranians",
+     "lien": "https://www.straitstimes.com/world/middle-east/iran-condemns-us-attack-in-iraq-that-killed-three-iranians",
+     "resume": "DUBAI, Dec 22 - Iran strongly condemned on Tuesday what it described as a US attack on a vehicle in Iraq that killed three Iranian nationals and vowed to protect its citizens."
+    },
+    {
+     "source": "Hindustan Times — monde",
+     "titre": "Iraq investigates drone strike that killed 3 Iranians, as Tehran vows revenge",
+     "lien": "https://www.hindustantimes.com/world-news/iraq-investigates-drone-strike-that-killed-3-iranians-as-tehran-vows-revenge-101797924661046.html",
+     "resume": "Iran's semi-official Mehr news agency cited a source as saying that Tehran had requested an official explanation from Iraq regarding the incident.",
+     "image": "https://www.hindustantimes.com/ht-img/img/2026/12/22/1600x900/logo/IRAQ-POLITICS--11_1797186873820_Svxn_1797186901067_1797924959220_yxBS_1797924959352_qyRX_fda5097b-dabc-43a2-968a-18b0f37a30f2_zAqn.JPG"
+    }
+   ],
+   "dossier": {
+    "a_verifier": "Confirmer le nombre exact de victimes, la revendication officielle américaine, les résultats de l'enquête irakienne.",
+    "note_enjeu": 4,
+    "rationnel": "La question : L'attaque de Dhi Qar, attribuée par Téhéran aux États-Unis, va-t-elle conduire à une escalade militaire entre l'Iran et les États-Unis en Irak d'ici fin 2027 ? L'issue est ouverte car l'Iran a promis de protéger ses citoyens et a demandé des explications à l'Irak, tandis que les États-Unis n'ont pas commenté. Les tensions sont déjà élevées avec les milices irakiennes pro-iraniennes (Kataib Hezbollah) qui refusent de désarmer. L'enjeu pour un lecteur français est la stabilité au Moyen-Orient, qui peut affecter les prix du pétrole et la sécurité régionale.",
+    "scenarios": {
+     "favorable": "L'enquête irakienne conclut à un acte isolé, l'Iran accepte des excuses et une compensation, les tensions s'apaisent sans représailles.",
+     "stable": "L'Iran mène des représailles limitées (cyberattaques, frappes de drones contre des bases américaines en Irak) sans déclencher de conflit ouvert.",
+     "degrade": "L'Iran lance des frappes de missiles contre des cibles américaines en Irak, les États-Unis ripostent, entraînant une escalade régionale impliquant les milices irakiennes."
+    },
+    "retenu": true,
+    "importance": 4,
+    "contexte": "Le 22 décembre 2026, une explosion de voiture à Dhi Qar, en Irak, a tué trois Iraniens et un Irakien. L'Iran a accusé les États-Unis d'avoir mené l'attaque et a promis de protéger ses citoyens. L'Irak a ordonné une enquête. Les tensions sont accrues par le refus de Kataib Hezbollah de désarmer et de se retirer d'un bastion.",
+    "mots_cles": [
+     "Irak",
+     "Iran",
+     "États-Unis",
+     "Dhi Qar",
+     "drone strike",
+     "Kataib Hezbollah",
+     "escalade militaire"
+    ],
+    "horizon": "court",
+    "motif_ecart": "",
+    "registre": "geopolitique",
+    "question": "L'attaque de Dhi Qar, attribuée par Téhéran aux États-Unis, va-t-elle conduire à une escalade militaire entre l'Iran et les États-Unis en Irak d'ici fin 2027 ?",
+    "doublon_de": null,
+    "accroche": "L'attaque en Irak qui a tué trois Iraniens va-t-elle déclencher une escalade régionale ?"
+   },
+   "decision": "écarté",
+   "motif": "porte 4 : doublon de « Les attaques des Houthistes contre l'Arabie saoudite peuvent-elles déclencher une escalade »",
+   "domaine": "geopolitique"
+  },
+  {
+   "id": "glowing-bacteria-pick-out-toxic-impact-of-naphthenic-acids-i",
+   "rang": 57,
+   "titre_brut": "Glowing bacteria pick out toxic impact of naphthenic acids in oil sands wastewater",
+   "score": {
+    "couverture": 6.7,
+    "diversite": 2.5,
+    "profondeur": 20,
+    "fraicheur": 15,
+    "nouveaute": 15,
+    "total": 59.2
+   },
+   "theme": null,
+   "saturation_theme": {
+    "theme": null,
+    "editions_14j": 0
+   },
+   "registres_probables": [
+    "sciences"
+   ],
+   "medias": [
+    "Phys.org"
+   ],
+   "pays": [
+    "US"
+   ],
+   "familles": [
+    "recherche"
+   ],
+   "date_la_plus_recente": "2026-12-22T07:00:05-05:00",
+   "articles": [
+    {
+     "source": "Phys.org",
+     "titre": "Glowing bacteria pick out toxic impact of naphthenic acids in oil sands wastewater",
+     "lien": "https://phys.org/news/2026-12-bacteria-toxic-impact-naphthenic-acids.html",
+     "resume": "Scientists have developed a pioneering way of using light-producing bacteria to detect the potentially toxic effects of contaminants in oil sands wastewater, exploiting the natural ability of bacteria to sense and respon",
+     "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/glowing-bacteria-pick.jpg"
+    }
+   ],
+   "dossier": {
+    "a_verifier": "",
+    "note_enjeu": 0,
+    "rationnel": "",
+    "scenarios": {
+     "favorable": "",
+     "stable": "",
+     "degrade": ""
+    },
+    "retenu": false,
+    "importance": 1,
+    "contexte": "",
+    "mots_cles": [],
+    "horizon": "",
+    "motif_ecart": "Résultat de recherche sans enjeu à trancher en trois scénarios.",
+    "registre": "sciences",
+    "question": "",
+    "doublon_de": null,
+    "accroche": ""
+   },
+   "decision": "écarté",
+   "motif": "porte 6 : section « Sciences » déjà approvisionnée (11 sujets en attente)",
+   "domaine": "sciences"
+  },
+  {
+   "id": "a-stonehenge-le-soleil-a-rendez-vous-avec-les-druides",
+   "rang": 58,
+   "titre_brut": "A Stonehenge, le soleil a rendez-vous avec les druides",
+   "score": {
+    "couverture": 6.7,
+    "diversite": 2.5,
+    "profondeur": 20,
+    "fraicheur": 15,
+    "nouveaute": 15,
+    "total": 59.2
+   },
+   "theme": null,
+   "saturation_theme": {
+    "theme": null,
+    "editions_14j": 0
+   },
+   "registres_probables": [
+    "culture"
+   ],
+   "medias": [
+    "France Culture"
+   ],
+   "pays": [
+    "FR"
+   ],
+   "familles": [
+    "fond"
+   ],
+   "date_la_plus_recente": "2026-12-22T11:50:00+00:00",
+   "articles": [
+    {
+     "source": "France Culture",
+     "titre": "A Stonehenge, le soleil a rendez-vous avec les druides",
+     "lien": "https://www.radiofrance.fr/franceculture/podcasts/le-point-culture/a-stonehenge-le-soleil-a-rendez-vous-avec-les-druides-6781132",
+     "resume": "Des roulements de tambours, des chants, des danses et des druides en tunique blanche... Chaque année, des milliers de personnes se donnent rendez-vous au milieu des mégalithes de Stonehenge, dans le sud de l’Angleterre, ",
+     "image": "https://www.radiofrance.fr/pikapi/images/2edbf796-1b8e-4c12-8ed9-4a3455259104/720x405?webp=false"
+    }
+   ],
+   "dossier": {
+    "a_verifier": "",
+    "note_enjeu": 0,
+    "rationnel": "",
+    "scenarios": {
+     "favorable": "",
+     "stable": "",
+     "degrade": ""
+    },
+    "retenu": false,
+    "importance": 1,
+    "contexte": "",
+    "mots_cles": [],
+    "horizon": "",
+    "motif_ecart": "Événement culturel annuel sans issue ouverte ni mécanisme de fond.",
+    "registre": "culture",
+    "question": "",
+    "doublon_de": null,
+    "accroche": ""
+   },
+   "decision": "écarté",
+   "motif": "porte 1 : 1 média seulement",
+   "domaine": "culture"
+  },
+  {
    "id": "dans-les-pas-de-trump-s-ddeutsche-zeitung-allemagne",
-   "rang": 51,
+   "rang": 59,
    "titre_brut": "Dans les pas de Trump | Süddeutsche Zeitung - Allemagne",
    "score": {
     "couverture": 6.7,
@@ -4301,7 +4918,7 @@
   },
   {
    "id": "cela-rappelle-la-campagne-contre-rabin-la-stampa-italie",
-   "rang": 52,
+   "rang": 60,
    "titre_brut": "Cela rappelle la campagne contre Rabin | La Stampa - Italie",
    "score": {
     "couverture": 6.7,
@@ -4361,519 +4978,6 @@
    "decision": "écarté",
    "motif": "porte 6 : section « Géopolitique » déjà approvisionnée (87 sujets en attente)",
    "domaine": "geopolitique"
-  },
-  {
-   "id": "le-danger-principal-ne-vient-pas-de-l-exterieur-cumhuriyet-t",
-   "rang": 53,
-   "titre_brut": "Le danger principal ne vient pas de l'extérieur | Cumhuriyet - Turquie",
-   "score": {
-    "couverture": 6.7,
-    "diversite": 2.5,
-    "profondeur": 20,
-    "fraicheur": 15,
-    "nouveaute": 15,
-    "total": 59.2
-   },
-   "theme": null,
-   "saturation_theme": {
-    "theme": null,
-    "editions_14j": 0
-   },
-   "registres_probables": [
-    "economie",
-    "geopolitique"
-   ],
-   "medias": [
-    "Eurotopics"
-   ],
-   "pays": [
-    "EU"
-   ],
-   "familles": [
-    "fond"
-   ],
-   "date_la_plus_recente": "2026-12-22T12:09:09+01:00",
-   "articles": [
-    {
-     "source": "Eurotopics (revue de presse européenne)",
-     "titre": "Le danger principal ne vient pas de l'extérieur | Cumhuriyet - Turquie",
-     "lien": "https://www.eurotopics.net/fr/369120/isral-les-partisans-de-netanyahou-manifestent?zitat=369063&pk_campaign=rss-fr&pk_kwd=2026-12-22#zitat369063",
-     "resume": ""
-    }
-   ],
-   "dossier": {
-    "contexte": "",
-    "doublon_de": null,
-    "note_enjeu": 0,
-    "rationnel": "",
-    "scenarios": {
-     "favorable": "",
-     "stable": "",
-     "degrade": ""
-    },
-    "mots_cles": [],
-    "a_verifier": "",
-    "question": "",
-    "registre": "geopolitique",
-    "retenu": false,
-    "motif_ecart": "Titre d'éditorial sans événement ni acteur. Aucun fait concret pour construire un scénario.",
-    "importance": 1,
-    "horizon": "",
-    "accroche": ""
-   },
-   "decision": "écarté",
-   "motif": "porte 6 : section « Géopolitique » déjà approvisionnée (87 sujets en attente)",
-   "domaine": "geopolitique"
-  },
-  {
-   "id": "hors-de-contr-le-naftemporiki-grece",
-   "rang": 54,
-   "titre_brut": "Hors de contrôle | Naftemporiki - Grèce",
-   "score": {
-    "couverture": 6.7,
-    "diversite": 2.5,
-    "profondeur": 20,
-    "fraicheur": 15,
-    "nouveaute": 15,
-    "total": 59.2
-   },
-   "theme": null,
-   "saturation_theme": {
-    "theme": null,
-    "editions_14j": 0
-   },
-   "registres_probables": [
-    "economie",
-    "geopolitique"
-   ],
-   "medias": [
-    "Eurotopics"
-   ],
-   "pays": [
-    "EU"
-   ],
-   "familles": [
-    "fond"
-   ],
-   "date_la_plus_recente": "2026-12-22T12:09:09+01:00",
-   "articles": [
-    {
-     "source": "Eurotopics (revue de presse européenne)",
-     "titre": "Hors de contrôle | Naftemporiki - Grèce",
-     "lien": "https://www.eurotopics.net/fr/369120/isral-les-partisans-de-netanyahou-manifestent?zitat=369086&pk_campaign=rss-fr&pk_kwd=2026-12-22#zitat369086",
-     "resume": ""
-    }
-   ],
-   "dossier": {
-    "contexte": "",
-    "doublon_de": null,
-    "note_enjeu": 0,
-    "rationnel": "",
-    "scenarios": {
-     "favorable": "",
-     "stable": "",
-     "degrade": ""
-    },
-    "mots_cles": [],
-    "a_verifier": "",
-    "question": "",
-    "registre": "geopolitique",
-    "retenu": false,
-    "motif_ecart": "Titre sans contexte ni fait. Impossible de déterminer le sujet.",
-    "importance": 1,
-    "horizon": "",
-    "accroche": ""
-   },
-   "decision": "écarté",
-   "motif": "porte 6 : section « Géopolitique » déjà approvisionnée (87 sujets en attente)",
-   "domaine": "geopolitique"
-  },
-  {
-   "id": "rien-de-nouveau-pour-les-palestiniens-pravda-slovaquie",
-   "rang": 55,
-   "titre_brut": "Rien de nouveau pour les Palestiniens | Pravda - Slovaquie",
-   "score": {
-    "couverture": 6.7,
-    "diversite": 2.5,
-    "profondeur": 20,
-    "fraicheur": 15,
-    "nouveaute": 15,
-    "total": 59.2
-   },
-   "theme": null,
-   "saturation_theme": {
-    "theme": null,
-    "editions_14j": 0
-   },
-   "registres_probables": [
-    "economie",
-    "geopolitique"
-   ],
-   "medias": [
-    "Eurotopics"
-   ],
-   "pays": [
-    "EU"
-   ],
-   "familles": [
-    "fond"
-   ],
-   "date_la_plus_recente": "2026-12-22T12:09:09+01:00",
-   "articles": [
-    {
-     "source": "Eurotopics (revue de presse européenne)",
-     "titre": "Rien de nouveau pour les Palestiniens | Pravda - Slovaquie",
-     "lien": "https://www.eurotopics.net/fr/369120/isral-les-partisans-de-netanyahou-manifestent?zitat=369096&pk_campaign=rss-fr&pk_kwd=2026-12-22#zitat369096",
-     "resume": ""
-    }
-   ],
-   "dossier": {
-    "contexte": "",
-    "doublon_de": null,
-    "note_enjeu": 0,
-    "rationnel": "",
-    "scenarios": {
-     "favorable": "",
-     "stable": "",
-     "degrade": ""
-    },
-    "mots_cles": [],
-    "a_verifier": "",
-    "question": "",
-    "registre": "geopolitique",
-    "retenu": false,
-    "motif_ecart": "Titre d'opinion sans fait déclencheur. Aucun élément pour une problématique à issue ouverte.",
-    "importance": 1,
-    "horizon": "",
-    "accroche": ""
-   },
-   "decision": "écarté",
-   "motif": "porte 6 : section « Géopolitique » déjà approvisionnée (87 sujets en attente)",
-   "domaine": "geopolitique"
-  },
-  {
-   "id": "debat-mer-noire-la-roumanie-monte-au-creneau",
-   "rang": 56,
-   "titre_brut": "Débat: Mer Noire : la Roumanie monte au créneau",
-   "score": {
-    "couverture": 6.7,
-    "diversite": 2.5,
-    "profondeur": 20,
-    "fraicheur": 15,
-    "nouveaute": 15,
-    "total": 59.2
-   },
-   "theme": null,
-   "saturation_theme": {
-    "theme": null,
-    "editions_14j": 0
-   },
-   "registres_probables": [
-    "economie",
-    "geopolitique"
-   ],
-   "medias": [
-    "Eurotopics"
-   ],
-   "pays": [
-    "EU"
-   ],
-   "familles": [
-    "fond"
-   ],
-   "date_la_plus_recente": "2026-12-22T12:09:09+01:00",
-   "articles": [
-    {
-     "source": "Eurotopics (revue de presse européenne)",
-     "titre": "Débat: Mer Noire : la Roumanie monte au créneau",
-     "lien": "https://www.eurotopics.net/fr/369122/mer-noire-la-roumanie-monte-au-creneau?pk_campaign=rss-fr&pk_kwd=2026-12-22",
-     "resume": "Après trois nouvelles attaques de drones sur des navires civils au large des côtes roumaines, le président roumain, Nicușor Dan, a évoqué \"un acte indéniable d'agression russe contre des navires marchands\". Les drones en"
-    }
-   ],
-   "dossier": {
-    "contexte": "Le 22 décembre 2026, Eurotopics rapporte que trois nouvelles attaques de drones russes ont visé des navires civils au large des côtes roumaines. Le président roumain Nicușor Dan a qualifié ces frappes d'« acte indéniable d'agression russe contre des navires marchands ». La Roumanie monte au créneau tandis que la Bulgarie (Sofia) adopte une position plus prudente, selon Deutsche Welle. Des débats ont lieu sur les lacunes de la défense roumaine et la nécessité de riposter pour rassérémer la population.",
-    "doublon_de": null,
-    "note_enjeu": 4,
-    "rationnel": "La question : L'Union européenne et l'OTAN vont-elles riposter militairement ou par des sanctions renforcées après les attaques russes contre des navires civils en mer Noire, d'ici fin 2027 ? L'issue est ouverte car le président roumain Nicușor Dan qualifie ces attaques d'« acte indéniable d'agression russe », mais les réactions divergent entre Bucarest (qui monte au créneau) et Sofia (qui louvoie, selon Deutsche Welle). Le scénario favorable verrait une réponse coordonnée UE-OTAN (sanctions + patrouilles navales) ; le stable verrait des condamnations diplomatiques sans action militaire ; le dégradé verrait une escalade avec des frappes de représailles roumaines isolées. Pour un lecteur français, l'enjeu est la sécurité des routes maritimes et l'implication de la France dans une éventuelle mission OTAN en mer Noire.",
-    "scenarios": {
-     "favorable": "L'OTAN active l'article 4 et déploie des patrouilles navales en mer Noire d'ici mars 2027, tandis que l'UE adopte un nouveau paquet de sanctions ciblant la flotte russe. Les attaques cessent.",
-     "stable": "L'UE condamne les attaques et renforce les sanctions économiques contre la Russie, mais n'envoie pas de forces navales. Les attaques se poursuivent à un rythme réduit.",
-     "degrade": "La Roumanie, isolée, mène des frappes de représailles unilatérales contre des bases russes en Crimée, provoquant une escalade militaire régionale et une rupture avec la Bulgarie et la Hongrie."
-    },
-    "mots_cles": [
-     "mer Noire",
-     "Roumanie",
-     "Nicușor Dan",
-     "attaques drones russes",
-     "navires civils",
-     "OTAN",
-     "UE sanctions",
-     "Sofia"
-    ],
-    "a_verifier": "Vérifier la date exacte des attaques, la position officielle de la Bulgarie, et les discussions en cours au Conseil de l'UE et à l'OTAN.",
-    "question": "L'Union européenne et l'OTAN vont-elles riposter militairement ou par des sanctions renforcées après les attaques russes contre des navires civils en mer Noire, d'ici fin 2027 ?",
-    "registre": "geopolitique",
-    "retenu": true,
-    "motif_ecart": "",
-    "importance": 4,
-    "horizon": "court",
-    "accroche": "La Roumanie accuse la Russie d'attaques en mer Noire : l'UE va-t-elle durcir ses sanctions ou riposter militairement ?"
-   },
-   "decision": "écarté",
-   "motif": "porte 1 : 1 média seulement",
-   "domaine": "geopolitique"
-  },
-  {
-   "id": "riposter-pour-rasserener-la-population-spotmedia-roumanie",
-   "rang": 57,
-   "titre_brut": "Riposter pour rasséréner la population | Spotmedia - Roumanie",
-   "score": {
-    "couverture": 6.7,
-    "diversite": 2.5,
-    "profondeur": 20,
-    "fraicheur": 15,
-    "nouveaute": 15,
-    "total": 59.2
-   },
-   "theme": null,
-   "saturation_theme": {
-    "theme": null,
-    "editions_14j": 0
-   },
-   "registres_probables": [
-    "economie",
-    "geopolitique"
-   ],
-   "medias": [
-    "Eurotopics"
-   ],
-   "pays": [
-    "EU"
-   ],
-   "familles": [
-    "fond"
-   ],
-   "date_la_plus_recente": "2026-12-22T12:09:09+01:00",
-   "articles": [
-    {
-     "source": "Eurotopics (revue de presse européenne)",
-     "titre": "Riposter pour rasséréner la population | Spotmedia - Roumanie",
-     "lien": "https://www.eurotopics.net/fr/369122/mer-noire-la-roumanie-monte-au-creneau?zitat=369078&pk_campaign=rss-fr&pk_kwd=2026-12-22#zitat369078",
-     "resume": ""
-    }
-   ],
-   "dossier": {
-    "contexte": "",
-    "doublon_de": null,
-    "note_enjeu": 0,
-    "rationnel": "",
-    "scenarios": {
-     "favorable": "",
-     "stable": "",
-     "degrade": ""
-    },
-    "mots_cles": [],
-    "a_verifier": "",
-    "question": "",
-    "registre": "geopolitique",
-    "retenu": false,
-    "motif_ecart": "Ce titre est un doublon du précédent (mer Noire, Roumanie). Il traite du même événement et de la même problématique.",
-    "importance": 1,
-    "horizon": "",
-    "accroche": ""
-   },
-   "decision": "écarté",
-   "motif": "porte 6 : section « Géopolitique » déjà approvisionnée (87 sujets en attente)",
-   "domaine": "geopolitique"
-  },
-  {
-   "id": "trop-de-lacunes-dans-la-defense-deutsche-welle-roumanie",
-   "rang": 58,
-   "titre_brut": "Trop de lacunes dans la défense | Deutsche Welle - Roumanie",
-   "score": {
-    "couverture": 6.7,
-    "diversite": 2.5,
-    "profondeur": 20,
-    "fraicheur": 15,
-    "nouveaute": 15,
-    "total": 59.2
-   },
-   "theme": null,
-   "saturation_theme": {
-    "theme": null,
-    "editions_14j": 0
-   },
-   "registres_probables": [
-    "economie",
-    "geopolitique"
-   ],
-   "medias": [
-    "Eurotopics"
-   ],
-   "pays": [
-    "EU"
-   ],
-   "familles": [
-    "fond"
-   ],
-   "date_la_plus_recente": "2026-12-22T12:09:09+01:00",
-   "articles": [
-    {
-     "source": "Eurotopics (revue de presse européenne)",
-     "titre": "Trop de lacunes dans la défense | Deutsche Welle - Roumanie",
-     "lien": "https://www.eurotopics.net/fr/369122/mer-noire-la-roumanie-monte-au-creneau?zitat=369079&pk_campaign=rss-fr&pk_kwd=2026-12-22#zitat369079",
-     "resume": ""
-    }
-   ],
-   "dossier": {
-    "contexte": "",
-    "doublon_de": null,
-    "note_enjeu": 0,
-    "rationnel": "",
-    "scenarios": {
-     "favorable": "",
-     "stable": "",
-     "degrade": ""
-    },
-    "mots_cles": [],
-    "a_verifier": "",
-    "question": "",
-    "registre": "geopolitique",
-    "retenu": false,
-    "motif_ecart": "Doublon du sujet 'mer Noire' : même pays, même crise. Le titre évoque un aspect (lacunes défense) mais la problématique est la même.",
-    "importance": 1,
-    "horizon": "",
-    "accroche": ""
-   },
-   "decision": "écarté",
-   "motif": "porte 6 : section « Géopolitique » déjà approvisionnée (87 sujets en attente)",
-   "domaine": "geopolitique"
-  },
-  {
-   "id": "bucarest-reagit-sofia-louvoie-deutsche-welle-bulgarie",
-   "rang": 59,
-   "titre_brut": "Bucarest réagit, Sofia louvoie | Deutsche Welle - Bulgarie",
-   "score": {
-    "couverture": 6.7,
-    "diversite": 2.5,
-    "profondeur": 20,
-    "fraicheur": 15,
-    "nouveaute": 15,
-    "total": 59.2
-   },
-   "theme": null,
-   "saturation_theme": {
-    "theme": null,
-    "editions_14j": 0
-   },
-   "registres_probables": [
-    "economie",
-    "geopolitique"
-   ],
-   "medias": [
-    "Eurotopics"
-   ],
-   "pays": [
-    "EU"
-   ],
-   "familles": [
-    "fond"
-   ],
-   "date_la_plus_recente": "2026-12-22T12:09:09+01:00",
-   "articles": [
-    {
-     "source": "Eurotopics (revue de presse européenne)",
-     "titre": "Bucarest réagit, Sofia louvoie | Deutsche Welle - Bulgarie",
-     "lien": "https://www.eurotopics.net/fr/369122/mer-noire-la-roumanie-monte-au-creneau?zitat=369119&pk_campaign=rss-fr&pk_kwd=2026-12-22#zitat369119",
-     "resume": ""
-    }
-   ],
-   "dossier": {
-    "contexte": "",
-    "doublon_de": null,
-    "note_enjeu": 0,
-    "rationnel": "",
-    "scenarios": {
-     "favorable": "",
-     "stable": "",
-     "degrade": ""
-    },
-    "mots_cles": [],
-    "a_verifier": "",
-    "question": "",
-    "registre": "geopolitique",
-    "retenu": false,
-    "motif_ecart": "Doublon du sujet 'mer Noire' : même événement, même région. La divergence Bulgarie-Roumanie est un élément du scénario, pas un sujet distinct.",
-    "importance": 1,
-    "horizon": "",
-    "accroche": ""
-   },
-   "decision": "écarté",
-   "motif": "porte 6 : section « Géopolitique » déjà approvisionnée (87 sujets en attente)",
-   "domaine": "geopolitique"
-  },
-  {
-   "id": "debat-la-police-portugaise-est-elle-trop-autoritaire",
-   "rang": 60,
-   "titre_brut": "Débat: La police portugaise est-elle trop autoritaire ?",
-   "score": {
-    "couverture": 6.7,
-    "diversite": 2.5,
-    "profondeur": 20,
-    "fraicheur": 15,
-    "nouveaute": 15,
-    "total": 59.2
-   },
-   "theme": null,
-   "saturation_theme": {
-    "theme": null,
-    "editions_14j": 0
-   },
-   "registres_probables": [
-    "economie",
-    "geopolitique"
-   ],
-   "medias": [
-    "Eurotopics"
-   ],
-   "pays": [
-    "EU"
-   ],
-   "familles": [
-    "fond"
-   ],
-   "date_la_plus_recente": "2026-12-22T12:09:09+01:00",
-   "articles": [
-    {
-     "source": "Eurotopics (revue de presse européenne)",
-     "titre": "Débat: La police portugaise est-elle trop autoritaire ?",
-     "lien": "https://www.eurotopics.net/fr/369124/la-police-portugaise-est-elle-trop-autoritaire?pk_campaign=rss-fr&pk_kwd=2026-12-22",
-     "resume": "Des voix s'élèvent contre la police au Portugal. Vendredi dernier, des policiers ont arrêté à Cascais un journaliste qui voulait faire un reportage sur un braquage. En réaction à cet évènement parmi d'autres, le syndicat"
-    }
-   ],
-   "dossier": {
-    "contexte": "",
-    "doublon_de": null,
-    "note_enjeu": 0,
-    "rationnel": "",
-    "scenarios": {
-     "favorable": "",
-     "stable": "",
-     "degrade": ""
-    },
-    "mots_cles": [],
-    "a_verifier": "",
-    "question": "",
-    "registre": "france",
-    "retenu": false,
-    "motif_ecart": "Sujet portugais, pas français. La rubrique 'france' est réservée à la politique, institutions et société en France. Le Portugal est un pays étranger, donc relève de la géopolitique ou de 'aucun' si fait divers. Mais l'importance est faible (1) et aucun enjeu mesurable.",
-    "importance": 1,
-    "horizon": "",
-    "accroche": ""
-   },
-   "decision": "écarté",
-   "motif": "porte 6 : section « Actu. française » déjà approvisionnée (21 sujets en attente)",
-   "domaine": "france"
   }
  ],
  "deja_traites": [
@@ -4882,7 +4986,11 @@
    "edition_existante": "Ubisoft, le géant français du jeu vidéo, va-t-il finir racheté ?"
   },
   {
-   "titre_brut": "Les Etats-Unis veulent restreindre les exportations de puces informatiques, l’Europe dénonce une « atteinte massive » à sa « souveraineté politique et économique »",
+   "titre_brut": "Budget 2027 : « Un timide retour à la raison s’est emparé de la représentation politique quatre mois avant l’élection présidentielle »",
+   "edition_existante": "Retraites : le retour du dossier explosif dans la présidentielle 2027"
+  },
+  {
+   "titre_brut": "Les Etats-Unis veulent restreindre les exportations de puces informatiques, l’Europe dénonce une « atteinte massive » à sa souveraineté",
    "edition_existante": "Défense européenne : l'Europe peut-elle se passer des États-Unis ?"
   },
   {
@@ -4892,10 +5000,6 @@
   {
    "titre_brut": "Le gouvernement Lecornu peut-il résister à la censure après avoir déclenché l’article 49.3 sur le budget de la « Sécu » ? Explorez les différents scénarios avec notre simulateur",
    "edition_existante": "Budget 2027 : le gouvernement Lecornu va-t-il tenir cet automne ?"
-  },
-  {
-   "titre_brut": "De Nice à la Maison Blanche, l’ascension des sculpteurs français de l’Atelier Missor, protégés de l’extrême droite",
-   "edition_existante": "L'IA dans l'édition : les maisons d'édition françaises peuvent-elles se protéger ?"
   }
  ]
 }
