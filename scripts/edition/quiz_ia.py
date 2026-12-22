@@ -36,15 +36,23 @@ NIVEAUX = {1: "facile", 2: "moyen", 3: "difficile"}
 PROMPT = """Tu écris le quiz d'un site d'actualité français grand public. Pour CHAQUE source ci-dessous, écris trois questions
 à choix multiples, une par niveau, à partir de cette source seulement :
 - niveau 1, facile : le fait principal de la nouvelle (qui, quoi, où). Une personne qui a vu passer le titre trouve.
-- niveau 2, moyen : un autre élément de la même nouvelle (un autre acteur, un lieu, une institution, une entreprise).
-- niveau 3, difficile : le contexte (pourquoi, en réaction à quoi, quel enjeu, qui s'y oppose), écrit dans la source.
-Si la source est trop mince pour un niveau, saute ce niveau.
+- niveau 2, moyen : un autre acteur connu de la même nouvelle (un pays, un dirigeant, une institution, une entreprise).
+- niveau 3, difficile : une connaissance de fond liée à la nouvelle, qu'une personne bien informée peut avoir SANS avoir lu
+  l'article : le dirigeant en place, l'organisation concernée, le pays voisin, l'œuvre connue d'un artiste, la cause connue
+  d'une crise. Exemples : « Quel secrétaire général Catherine Pollard doit-elle remplacer ? » (António Guterres) ;
+  « Pour quel réalisateur Lance Henriksen a-t-il tourné Aliens et Terminator ? » (James Cameron).
+Difficile ne veut jamais dire « un détail de l'article » : jamais ce qui est arrivé à une partie des suspects, ce qui
+s'est passé après un rassemblement, une mesure secondaire, une déclaration mineure. Si rien de tel n'est possible, saute
+ce niveau : mieux vaut deux bonnes questions que trois mauvaises.
 
 Règles pour toutes les questions :
 - question courte (moins de 25 mots), claire, qui se comprend seule, sans la source ni les autres questions : nomme toujours
   le sujet (« l'explosion du port de Beyrouth », pas « cette affaire » ni « ces arrestations ») ;
 - 4 réponses plausibles du même genre (4 pays, 4 personnes, 4 raisons…), une seule juste ;
-- la réponse n'est pas dans l'énoncé ; les trois questions d'une même source ont des réponses différentes.
+- la réponse n'est pas dans l'énoncé ; les trois questions d'une même source ont des réponses différentes ;
+- « contexte » : 4 à 10 mots qui disent de quelle nouvelle il s'agit (ex. « Le piratage du Crédit mutuel Arkéa »), affichés
+  au-dessus de la question ; ils ne contiennent JAMAIS la réponse. Question et contexte ensemble doivent suffire à comprendre
+  ce qu'on demande : jamais « des suspects » ou « l'enquête » sans dire lesquels dans la question ou le contexte.
 
 Interdit :
 - un chiffre à deviner (pourcentage, montant, âge, nombre de voix…) ou une date à deviner ;
@@ -52,17 +60,20 @@ Interdit :
 - un détail sordide, une rumeur.
 
 Typographie française : espace avant « : ; ? ! », guillemets « ».
-Réponds en JSON : {{"items": [{{"source": "identifiant", "niveau": 1, "question": "…", "choix": ["…", "…", "…", "…"], "bonne": 0, "explication": "une phrase qui donne le fait exact"}}]}}
+Réponds en JSON : {{"items": [{{"source": "identifiant", "niveau": 1, "contexte": "…", "question": "…", "choix": ["…", "…", "…", "…"], "bonne": 0, "explication": "une phrase qui donne le fait exact"}}]}}
 
 SOURCES :
 {sources}"""
 
 PROMPT_VERIF = """Tu relis les questions d'un quiz d'actualité grand public avant publication. Chaque question a sa SOURCE.
 Garde une question seulement si TOUT est vrai :
-1. la bonne réponse indiquée est exacte d'après la source, et aucune autre réponse proposée n'est aussi juste ;
+1. la bonne réponse est exacte d'après la source (ou une connaissance générale certaine et à jour), et aucune autre réponse proposée n'est aussi juste ;
 2. c'est un fait (pas une prévision, un scénario ou une probabilité) ;
 3. ce n'est ni un chiffre ni une date à deviner ;
-4. la question est claire sans la source (elle nomme son sujet, jamais « ce pont » ou « cette affaire »), et un lecteur attentif à l'actualité peut la trouver à ce niveau de difficulté.
+4. ce n'est pas un détail qu'on ne connaît qu'en lisant l'article (ce qui est arrivé à une partie des suspects, ce qui
+   s'est passé après un rassemblement, une mesure secondaire) : un lecteur bien informé peut répondre ;
+5. avec son CONTEXTE, la question est claire sans la source : on sait de quelle nouvelle et de qui ou de quoi elle parle
+   (écarte « des suspects », « l'enquête », « ce pont » quand on ne sait pas lesquels) ; le contexte ne donne pas la réponse ; et un lecteur attentif à l'actualité peut la trouver à ce niveau de difficulté.
 Réponds en JSON : {{"items": [{{"n": numéro, "ok": true ou false, "raison": "courte raison si false"}}]}}
 
 QUESTIONS :
@@ -117,8 +128,15 @@ def valide(q: dict, srcs: dict) -> bool:
         return False
     if VAGUE.search(q["question"]):                                    # « ce pont », « ces tensions » : sujet jamais nommé
         return False
-    bonne = choix[q["bonne"]].strip().lower()
-    return len(bonne) < 3 or bonne not in q["question"].lower()        # la réponse n'est pas dans l'énoncé
+    ctx = (q.get("contexte") or "").strip()
+    if not 3 <= len(ctx.split()) <= 14:                                # le rappel du sujet est obligatoire
+        return False
+    return not donne_reponse(choix[q["bonne"]], q["question"] + " " + ctx)      # ni l'énoncé ni le contexte ne donnent la réponse
+
+
+def donne_reponse(reponse: str, texte: str) -> bool:
+    r = a.norm(re.sub(r"^(le|la|les|l'|l’|un|une|des)\s*", "", reponse.strip(), flags=re.I))
+    return len(r) >= 3 and r in a.norm(texte)
 
 
 def _par_lots(t: list, n: int):
@@ -144,7 +162,7 @@ def generer(donnees: dict, aujourdhui: dt.date, appel, appel_verif, journal=prin
         brutes += [q for q in a.elements_reponse(rep) if q.get("source") in lot and valide(q, srcs)]
     gardees = []
     for lot in _par_lots(brutes, LOT_VERIF):
-        liste = "\n\n".join(f'{n}. [niveau {NIVEAUX[q["niveau"]]}] {q["question"]}\nChoix : ' + " | ".join(q["choix"])
+        liste = "\n\n".join(f'{n}. [niveau {NIVEAUX[q["niveau"]]}] CONTEXTE : {q["contexte"]}\n{q["question"]}\nChoix : ' + " | ".join(q["choix"])
                              + f'\nBonne réponse : {q["choix"][q["bonne"]]}\nSOURCE : {srcs[q["source"]]["texte"]}'
                              for n, q in enumerate(lot, 1))
         try:
@@ -156,7 +174,7 @@ def generer(donnees: dict, aujourdhui: dt.date, appel, appel_verif, journal=prin
             v = avis.get(n) or {}
             if v.get("ok") is True:
                 src = srcs[q["source"]]
-                gardees.append({"jour": aujourdhui.isoformat(), "src": q["source"], "n": q["niveau"], "q": typo(q["question"]),
+                gardees.append({"jour": aujourdhui.isoformat(), "src": q["source"], "n": q["niveau"], "s": typo(q["contexte"]), "q": typo(q["question"]),
                                 "c": [typo(c) for c in q["choix"]], "b": q["bonne"], "x": typo(q["explication"]),
                                 "lien": src["lien"], "date_fait": src["date"]})
             else:

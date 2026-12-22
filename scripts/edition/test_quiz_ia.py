@@ -21,7 +21,7 @@ def donnees():
 
 
 def question(**k):
-    q = {"source": "fiche-1", "niveau": 1, "question": "Où le président a-t-il passé Noël ?", "choix": ["Liban", "Mali", "Tchad", "Niger"],
+    q = {"source": "fiche-1", "niveau": 1, "contexte": "Le Noël du président auprès des soldats", "question": "Où le président a-t-il passé Noël ?", "choix": ["Liban", "Mali", "Tchad", "Niger"],
          "bonne": 0, "explication": "Au Liban, auprès des Casques bleus."}
     q.update(k)
     return q
@@ -50,6 +50,8 @@ class QuizIaTest(unittest.TestCase):
         self.assertFalse(quiz_ia.valide(question(choix=["Liban", "Liban", "Tchad", "Niger"]), s))
         self.assertFalse(quiz_ia.valide(question(source="inconnue"), s))
         self.assertFalse(quiz_ia.valide(question(niveau=4), s))
+        self.assertFalse(quiz_ia.valide(question(contexte=""), s))                               # rappel du sujet obligatoire
+        self.assertFalse(quiz_ia.valide(question(contexte="Le président au Liban pour Noël"), s))   # le rappel donne la réponse
         self.assertFalse(quiz_ia.valide(question(question="Quel scénario est le plus probable ?"), s))
         self.assertFalse(quiz_ia.valide(question(question="Le président au Liban : où était-il ?"), s))   # réponse dans l'énoncé
 
