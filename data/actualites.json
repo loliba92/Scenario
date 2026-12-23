@@ -1,31 +1,13 @@
 [
  {
-  "id": "trump-eyes-historic-red-cross-headquarters-for-white-house-e",
-  "titre": "Trump confirme un accord pour vendre le siège de la Croix-Rouge à sa fondation",
-  "titre_presse": "Trump eyes historic Red Cross headquarters for White House expansion",
-  "domaine": "International",
-  "domaine_slug": "international",
-  "date": "2026-12-23",
-  "resume": "",
-  "source": "Axios, BBC, Euronews",
-  "liens": [],
-  "une": false,
-  "importance": "normale",
-  "importance_note": 2,
-  "scenario_existe": false,
-  "scenario_url": null,
-  "scenario_statut": "veille",
-  "scenario_date": null
- },
- {
   "id": "trump-chooses-jarrod-agen-an-energy-official-as-communicatio",
-  "titre": "Trump nomme Jarrod Agen, responsable de l'énergie, directeur de la communication",
-  "titre_presse": "Trump Chooses Jarrod Agen, an Energy Official, as Communications Director",
+  "titre": "Trump nomme Jarrod Agen au poste de directeur de la communication de la Maison-Blanche",
+  "titre_presse": "Exclusive: Trump names Jarrod Agen as White House communications director",
   "domaine": "International",
   "domaine_slug": "international",
   "date": "2026-12-23",
-  "resume": "Donald Trump a choisi Jarrod Agen, un responsable de l'énergie, comme nouveau directeur de la communication de la Maison Blanche. Ce poste clé doit définir la stratégie à long terme de l'administration.",
-  "source": "Al Jazeera, Axios, Hindustan Times",
+  "resume": "Donald Trump a nommé Jarrod Agen, responsable du conseil de l'énergie, comme directeur de la communication de la Maison-Blanche. Ce poste clé intervient après plusieurs départs dans l'équipe de communication.",
+  "source": "Al Jazeera, Axios, Channel NewsAsia",
   "liens": [
    "https://www.aljazeera.com/news/2026/12/22/trump-picks-energy-official-jarrod-agen-as-new-white-house-comms-director?traffic_source=rss",
    "https://www.straitstimes.com/world/united-states/trump-names-jarrod-agen-as-new-communications-director",
@@ -40,20 +22,408 @@
   "scenario_date": null
  },
  {
+  "id": "exclusive-trump-names-jarrod-agen-as-white-house-communicati",
+  "titre": "Trump nomme Jarrod Agen au poste de directeur de la communication de la Maison-Blanche",
+  "titre_presse": "Exclusive: Trump names Jarrod Agen as White House communications director",
+  "domaine": "International",
+  "domaine_slug": "international",
+  "date": "2026-12-23",
+  "resume": "Donald Trump a nommé Jarrod Agen, responsable du conseil de l'énergie, comme directeur de la communication de la Maison-Blanche. Ce poste clé intervient après plusieurs départs dans l'équipe de communication.",
+  "source": "Axios, Channel NewsAsia, Hindustan Times",
+  "liens": [
+   "https://www.nytimes.com/2026/12/22/us/politics/trump-jarrod-agen-white-house-communications-director.html",
+   "https://www.axios.com/2026/12/22/trump-jarrod-agen-white-house-communications-director",
+   "https://www.channelnewsasia.com/world/trump-energy-official-jarrod-agen-white-house-communications-director-6733536"
+  ],
+  "une": false,
+  "importance": "normale",
+  "importance_note": 2,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
+  "id": "new-peru-mudslide-linked-to-el-ni-o-leaves-at-least-23-dead",
+  "titre": "Pérou : un nouveau glissement de terrain lié à El Niño fait au moins 23 morts",
+  "titre_presse": "New Peru mudslide linked to El Niño leaves at least 23 dead",
+  "domaine": "Sciences",
+  "domaine_slug": "sciences-environnement",
+  "date": "2026-12-23",
+  "resume": "Un glissement de terrain au Pérou a tué au moins 23 personnes, quelques jours après un autre qui avait fait 25 morts. Ces catastrophes sont liées au phénomène El Niño, qui aggrave les risques naturels dans la région.",
+  "source": "BBC, Euronews, Hindustan Times",
+  "liens": [
+   "https://www.euronews.com/2026/12/22/new-peru-mudslide-linked-to-el-nino-leaves-at-least-23-dead",
+   "https://www.bbc.co.uk/news/articles/c8755641ylxeo?at_medium=RSS&at_campaign=rss"
+  ],
+  "une": false,
+  "importance": "normale",
+  "importance_note": 2,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
+  "id": "trump-eyes-historic-red-cross-headquarters-for-white-house-e",
+  "titre": "Trump envisage d'acquérir le siège historique de la Croix-Rouge pour agrandir la Maison-Blanche",
+  "titre_presse": "Trump eyes historic Red Cross headquarters for White House expansion",
+  "domaine": "International",
+  "domaine_slug": "international",
+  "date": "2026-12-23",
+  "resume": "Donald Trump a confirmé un accord pour vendre le siège de la Croix-Rouge, près de la Maison-Blanche, à sa fondation. Des opposants dénoncent un abus de pouvoir et un prix sous-évalué.",
+  "source": "Axios, BBC, Euronews",
+  "liens": [
+   "https://www.euronews.com/2026/12/22/trump-eyes-historic-red-cross-headquarters-for-white-house-expansion",
+   "https://www.bbc.co.uk/news/articles/ck5yy3p0py7qo?at_medium=RSS&at_campaign=rss"
+  ],
+  "une": false,
+  "importance": "normale",
+  "importance_note": 2,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
+  "id": "apres-sa-rencontre-avec-eisenkot-trump-minimise-les-chances-",
+  "titre": "Après sa rencontre avec Eisenkot, Trump minimise les chances d'une nouvelle offensive contre l'Iran",
+  "titre_presse": "Après sa rencontre avec Eisenkot, Trump minimise les chances d'une nouvelle offensive contre l'Iran",
+  "domaine": "International",
+  "domaine_slug": "international",
+  "date": "2026-12-23",
+  "resume": "Donald Trump reçoit mardi le nouveau Premier ministre israélien Gadi Eisenkot à Mar-a-Lago, en Floride. Quel accueil le président des États-Unis va-t-il lui réserver ?",
+  "source": "20 Minutes, Courrier international, France 24",
+  "liens": [
+   "https://www.france24.com/fr/moyen-orient/20261222-apr%C3%A8s-sa-rencontre-avec-eisenkot-trump-minimise-les-chances-d-une-nouvelle-offensive-contre-l-iran",
+   "https://www.france24.com/fr/moyen-orient/20261222-en-direct-moyen-orient-liban-emmanuel-macron-beyrouth-joseph-aoun-israel-eisenkot-trump",
+   "https://www.20minutes.fr/monde/israel/4271499-20261222-attentes-contradictoires-quoi-attendre-premiere-rencontre-entre-trump-eisenkot?at_medium=display&at_campaign=149"
+  ],
+  "une": false,
+  "importance": "haute",
+  "importance_note": 4,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
+  "id": "loi-du-30-novembre-2026-visant-a-exercer-l-acces-a-l-emploi-",
+  "titre": "La loi pérennise l'expérimentation « Territoires zéro chômeur de longue durée »",
+  "titre_presse": "Loi du 30 novembre 2026 visant à exercer l'accès à l'emploi, à pérenniser et à étendre progressivement l'expérimentation « territoires zéro chômeur de longue durée » comme solution de retour à l'emploi pour les personnes privées durablement d'emploi",
+  "domaine": "Politique",
+  "domaine_slug": "politique-institutions",
+  "date": "2026-12-23",
+  "resume": "Une loi a pérennisé le dispositif « Territoires zéro chômeur de longue durée », qui devait s'arrêter fin 2026. Ce texte permet de déployer l'initiative dans de nouveaux territoires pour favoriser le retour à l'emploi.",
+  "source": "La Libre, Vie-publique",
+  "liens": [
+   "https://www.vie-publique.fr/loi/301807-emploi-territoires-zero-chomeur-longue-duree-loi-30-novembre-2026?egn-publisher=dila_vp&egn-name=informer_rss_lois",
+   "https://www.lalibre.be/belgique/politique-belge/2026/12/23/certains-territoires-zero-chomeur-de-longue-duree-pourront-etre-sauves-en-wallonie-GONEGDLXGVHRREMMNKG3JE7GUY/"
+  ],
+  "une": false,
+  "importance": "normale",
+  "importance_note": 3,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
+  "id": "ukraine-nouvelles-frappes-russes-sur-kiev-et-zaporijjia-a-qu",
+  "titre": "Nouvelles frappes russes sur Kiev et Zaporijjia avant la trêve de Noël",
+  "titre_presse": "Ukraine: nouvelles frappes russes sur Kiev et Zaporijjia à quelques heures de la trêve de Noël",
+  "domaine": "International",
+  "domaine_slug": "international",
+  "date": "2026-12-23",
+  "resume": "La Russie a frappé Kiev et Zaporijjia, faisant un mort et quatorze blessés à Kiev, à quelques heures de la trêve de Noël. Ces attaques compromettent les espoirs d'une accalmie humanitaire pendant les fêtes.",
+  "source": "Al Jazeera, BBC, BFM TV",
+  "liens": [
+   "https://www.lemonde.fr/international/live/2026/12/23/en-direct-guerre-en-ukraine-un-mort-a-kiev-dans-une-attaque-de-missiles-plus-de-800-drones-ukrainiens-abattus-par-la-russie-avant-la-treve-de-noel_6823647_3210.html",
+   "https://www.bbc.co.uk/news/articles/cqgkk722013zo?at_medium=RSS&at_campaign=rss"
+  ],
+  "une": false,
+  "importance": "haute",
+  "importance_note": 4,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
+  "id": "apres-avoir-claque-la-porte-des-ecologistes-amine-kessaci-po",
+  "titre": "Raphaël Glucksmann accueille Amine Kessaci, ex-écologiste, pour lutter contre le narcotrafic",
+  "titre_presse": "A Marseille, Raphaël Glucksmann salue le ralliement d’Amine Kessaci et s’affirme en «garant de la sécurité républicaine»",
+  "domaine": "Politique",
+  "domaine_slug": "politique-institutions",
+  "date": "2026-12-23",
+  "resume": "Raphaël Glucksmann a salué le ralliement d'Amine Kessaci, adjoint au maire de Marseille ayant quitté Les Écologistes. Ce renfort vise à renforcer la campagne du candidat social-démocrate sur la sécurité républicaine.",
+  "source": "20 Minutes, BFM TV, France Culture",
+  "liens": [
+   "https://www.lemonde.fr/politique/article/2026/12/22/a-marseille-raphael-glucksmann-acte-le-ralliement-d-amine-kessaci-pour-lutter-contre-le-narcotrafic_6824570_823448.html",
+   "https://www.lefigaro.fr/marseille/malaise-lfi-et-surprise-chez-les-verts-les-coulisses-du-ralliement-d-amine-kessaci-a-raphael-glucksmann-20261222",
+   "https://www.liberation.fr/politique/elections/amine-kessaci-quitte-son-poste-de-porte-parole-des-ecologistes-20261221_YBYHEF6CMZG3VA76NUYWZXZ3AM/"
+  ],
+  "une": false,
+  "importance": "normale",
+  "importance_note": 3,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
+  "id": "a-marseille-raphael-glucksmann-salue-le-ralliement-d-amine-k",
+  "titre": "Raphaël Glucksmann accueille Amine Kessaci, ex-écologiste, pour lutter contre le narcotrafic",
+  "titre_presse": "A Marseille, Raphaël Glucksmann salue le ralliement d’Amine Kessaci et s’affirme en «garant de la sécurité républicaine»",
+  "domaine": "Politique",
+  "domaine_slug": "politique-institutions",
+  "date": "2026-12-23",
+  "resume": "Raphaël Glucksmann a salué le ralliement d'Amine Kessaci, adjoint au maire de Marseille ayant quitté Les Écologistes. Ce renfort vise à renforcer la campagne du candidat social-démocrate sur la sécurité républicaine.",
+  "source": "France Culture, France Info, LCP",
+  "liens": [
+   "https://www.lemonde.fr/politique/article/2026/12/22/a-marseille-raphael-glucksmann-acte-le-ralliement-d-amine-kessaci-pour-lutter-contre-le-narcotrafic_6824570_823448.html",
+   "https://www.liberation.fr/politique/tu-es-le-visage-du-courage-francais-a-marseille-raphael-glucksmann-salue-le-ralliement-damine-kessaci-et-saffirme-comme-le-garant-de-la-securite-republicaine-20261222_FJ7LGKB4GFE7NFV7CNXSQEIOBY/"
+  ],
+  "une": false,
+  "importance": "normale",
+  "importance_note": 3,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
+  "id": "clint-eastwood-acteur-et-realisateur-a-la-carriere-hors-norm",
+  "titre": "Clint Eastwood, acteur et réalisateur oscarisé, meurt à 96 ans",
+  "titre_presse": "Clint Eastwood, acteur et réalisateur à la carrière hors norme, est mort",
+  "domaine": "Culture",
+  "domaine_slug": "culture-divertissement",
+  "date": "2026-12-23",
+  "resume": "Clint Eastwood, acteur et réalisateur oscarisé, est mort à 96 ans de causes naturelles à son ranch en Californie. Il a marqué le cinéma par ses rôles de durs à cuire et sa carrière de réalisateur.",
+  "source": "20 Minutes, ABC Australie, Al Jazeera",
+  "liens": [
+   "https://www.dw.com/en/clint-eastwood-oscar-winning-director-and-actor-dies-at-96/a-80283027?maca=en-rss-en-all-1573-rdf",
+   "https://www.japantimes.co.jp/culture/2026/12/23/film/clint-eastwood-death/",
+   "https://www.straitstimes.com/world/clint-eastwood-famed-tough-guy-actor-and-oscar-winning-director-dies-at-96"
+  ],
+  "une": true,
+  "importance": "haute",
+  "importance_note": 4,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
+  "id": "zelenskyy-claims-first-successful-strike-on-russian-target-u",
+  "titre": "Zelensky revendique la première frappe réussie avec un missile balistique ukrainien",
+  "titre_presse": "Zelenskyy claims first successful strike on Russian target using Ukrainian ballistic missile",
+  "domaine": "International",
+  "domaine_slug": "international",
+  "date": "2026-12-23",
+  "resume": "Le président Zelensky a annoncé qu'un missile balistique fabriqué en Ukraine a touché une cible russe pour la première fois. C'est une étape importante pour l'industrie de défense ukrainienne en temps de guerre.",
+  "source": "BBC, Korea Times, Kyiv Independent",
+  "liens": [
+   "https://www.bbc.co.uk/news/videos/c9lyylzgen4xo?at_medium=RSS&at_campaign=rss",
+   "https://www.scmp.com/news/world/europe/article/3379040/zelensky-claims-first-successful-strike-russia-using-ukrainian-made-missile"
+  ],
+  "une": false,
+  "importance": "haute",
+  "importance_note": 4,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
+  "id": "les-etats-unis-menent-des-exercices-militaires-pres-de-cuba-",
+  "titre": "Les États-Unis mènent des exercices militaires près de Cuba sur fond de tensions",
+  "titre_presse": "Les États-Unis mènent des exercices militaires près de Cuba sur fond de tensions accrues",
+  "domaine": "International",
+  "domaine_slug": "international",
+  "date": "2026-12-23",
+  "resume": "Les États-Unis ont annoncé des exercices militaires près de Cuba, à proximité de la base de Guantanamo. Ces manœuvres accroissent la pression sur l'île, dans un contexte de tensions bilatérales accrues.",
+  "source": "20 Minutes, BFM TV, France 24",
+  "liens": [
+   "https://www.lemonde.fr/international/article/2026/12/22/washington-annonce-mener-des-exercices-militaires-pres-de-cuba-sur-fond-de-tensions-accrues-entre-les-deux-etats_6824554_3210.html",
+   "https://www.franceinfo.fr/monde/cuba/les-etats-unis-annoncent-mener-des-exercices-militaires-pres-de-cuba_8340509.html#xtor=RSS-3-[lestitres]",
+   "https://www.franceinfo.fr/monde/cuba/les-etats-unis-annoncent-mener-des-exercices-militaires-pres-de-cuba_8340509.html#xtor=RSS-3-%5Bmonde%5D"
+  ],
+  "une": false,
+  "importance": "haute",
+  "importance_note": 4,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "prevu",
+  "scenario_date": "2026-12-25"
+ },
+ {
+  "id": "cuba-les-etats-unis-entament-des-exercices-militaires-pres-d",
+  "titre": "Les États-Unis mènent des exercices militaires près de Cuba sur fond de tensions",
+  "titre_presse": "Les États-Unis mènent des exercices militaires près de Cuba sur fond de tensions accrues",
+  "domaine": "International",
+  "domaine_slug": "international",
+  "date": "2026-12-23",
+  "resume": "Les États-Unis ont annoncé des exercices militaires près de Cuba, à proximité de la base de Guantanamo. Ces manœuvres accroissent la pression sur l'île, dans un contexte de tensions bilatérales accrues.",
+  "source": "20 Minutes, BFM TV, Foreign Policy",
+  "liens": [
+   "https://www.lemonde.fr/international/article/2026/12/22/washington-annonce-mener-des-exercices-militaires-pres-de-cuba-sur-fond-de-tensions-accrues-entre-les-deux-etats_6824554_3210.html",
+   "https://www.franceinfo.fr/monde/cuba/les-etats-unis-annoncent-mener-des-exercices-militaires-pres-de-cuba_8340509.html#xtor=RSS-3-[lestitres]",
+   "https://www.washingtonpost.com/politics/2026/12/21/top-democrat-says-trump-needs-congresss-approval-any-military-action-cuba/"
+  ],
+  "une": false,
+  "importance": "haute",
+  "importance_note": 4,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "prevu",
+  "scenario_date": "2026-12-25"
+ },
+ {
+  "id": "le-premier-ministre-israelien-eisenkot-se-rend-aux-etats-uni",
+  "titre": "Le nouveau Premier ministre israélien Eisenkot arrive aux États-Unis pour rencontrer Trump",
+  "titre_presse": "New Israeli PM Eisenkot arrives in US ahead of first face-to-face talks with Trump",
+  "domaine": "International",
+  "domaine_slug": "international",
+  "date": "2026-12-23",
+  "resume": "Le nouveau Premier ministre israélien Gadi Eisenkot est arrivé aux États-Unis pour sa première rencontre avec Donald Trump. Les discussions porteront sur l'Iran, Gaza et la Syrie.",
+  "source": "20 Minutes, ABC Australie, Al Jazeera",
+  "liens": [
+   "https://www.lemonde.fr/international/article/2026/12/22/gadi-eisenkot-le-premier-ministre-israelien-va-rencontrer-donald-trump-aux-etats-unis_6824531_3210.html",
+   "https://www.lefigaro.fr/international/gaza-iran-et-aide-militaire-aux-etats-unis-gadi-eisenkot-va-tenter-d-amadouer-donald-trump-20261222",
+   "https://www.euronews.com/2026/12/22/trump-and-eisenkot-to-discuss-iran-gaza-and-syria-in-first-face-to-face-talks"
+  ],
+  "une": false,
+  "importance": "haute",
+  "importance_note": 4,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
+  "id": "new-israeli-pm-eisenkot-arrives-in-us-ahead-of-first-face-to",
+  "titre": "Le nouveau Premier ministre israélien Eisenkot arrive aux États-Unis pour rencontrer Trump",
+  "titre_presse": "New Israeli PM Eisenkot arrives in US ahead of first face-to-face talks with Trump",
+  "domaine": "International",
+  "domaine_slug": "international",
+  "date": "2026-12-23",
+  "resume": "Le nouveau Premier ministre israélien Gadi Eisenkot est arrivé aux États-Unis pour sa première rencontre avec Donald Trump. Les discussions porteront sur l'Iran, Gaza et la Syrie.",
+  "source": "Al Jazeera, Euronews, Korea Times",
+  "liens": [
+   "https://www.euronews.com/2026/12/22/trump-and-eisenkot-to-discuss-iran-gaza-and-syria-in-first-face-to-face-talks",
+   "https://www.aljazeera.com/video/newsfeed/2026/12/22/eisenkot-arrives-at-mar-a-lago-for-first-meeting-with-trump?traffic_source=rss",
+   "https://www.thehindu.com/news/international/trump-israels-eisenkot-to-discuss-iran-gaza-and-syria-in-their-first-face-to-face-talks/article71844008.ece"
+  ],
+  "une": false,
+  "importance": "haute",
+  "importance_note": 4,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
+  "id": "no-immediate-iran-attack-plan-trump-after-meeting-new-israel",
+  "titre": "Trump écarte un plan d'attaque immédiat contre l'Iran après sa rencontre avec Eisenkot",
+  "titre_presse": "'No immediate Iran attack plan': Trump after meeting new Israeli PM Eisenkot",
+  "domaine": "International",
+  "domaine_slug": "international",
+  "date": "2026-12-23",
+  "resume": "Donald Trump a déclaré qu'il n'y avait pas de plan immédiat pour une offensive conjointe en Iran après sa rencontre avec le Premier ministre israélien. Les deux dirigeants ont également discuté du désarmement du Hamas et d'un retrait israélien.",
+  "source": "ABC Australie, Al Jazeera, Axios",
+  "liens": [
+   "https://www.euronews.com/2026/12/23/trump-rules-out-immediate-joint-iran-offensive-after-meeting-israeli-pm-eisenkot",
+   "https://www.bbc.co.uk/news/articles/cj3vvk1e9wd4o?at_medium=RSS&at_campaign=rss"
+  ],
+  "une": false,
+  "importance": "haute",
+  "importance_note": 4,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
+  "id": "malgre-l-embargo-des-puces-nvidia-de-derniere-generation-aur",
+  "titre": "Des puces Nvidia de dernière génération auraient été acheminées clandestinement vers l'Iran",
+  "titre_presse": "Malgré l’embargo, des puces Nvidia de dernière génération auraient été acheminées clandestinement vers l’Iran et retrouvées dans des drones utilisés lors d’attaques contre les forces américaines",
+  "domaine": "International",
+  "domaine_slug": "international",
+  "date": "2026-12-23",
+  "resume": "Des puces Nvidia de dernière génération auraient été introduites clandestinement en Iran, malgré l'embargo, et retrouvées dans des drones. Cette affaire soulève des questions sur le contrôle des exportations de technologies sensibles.",
+  "source": "BFM, BFM TV, Channel NewsAsia",
+  "liens": [
+   "https://www.straitstimes.com/world/united-states/trump-leaves-veto-open-for-chip-export-curb-bill",
+   "https://www.channelnewsasia.com/world/donald-trump-leaves-chip-export-curb-bill-open-6733256"
+  ],
+  "une": false,
+  "importance": "haute",
+  "importance_note": 4,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
+  "id": "loi-du-16-decembre-2026-visant-a-ameliorer-les-moyens-d-acti",
+  "titre": "Une loi renforce les moyens de l'agence de recouvrement des avoirs saisis",
+  "titre_presse": "Loi du 16 décembre 2026 visant à améliorer les moyens d'action de l'Agence de gestion et de recouvrement des avoirs saisis et confisqués et à faciliter l'exercice des missions d'expert judiciaire",
+  "domaine": "Politique",
+  "domaine_slug": "politique-institutions",
+  "date": "2026-12-23",
+  "resume": "Une loi a amélioré les moyens d'action de l'Agence de gestion et de recouvrement des avoirs saisis et confisqués. Elle facilite la destruction ou revente des biens saisis et le renforcement de la confiscation des avoirs criminels.",
+  "source": "NASA, Vie-publique",
+  "liens": [
+   "https://science.nasa.gov/image-article/apod-2026-december-23-the-missing-corpse-in-snr-g156-25-7/",
+   "https://www.vie-publique.fr/loi/301655-moyens-daction-de-lagrasc-et-expert-judiciaire-loi-du-16-decembre-2026?egn-publisher=dila_vp&egn-name=informer_rss_lois"
+  ],
+  "une": false,
+  "importance": "normale",
+  "importance_note": 3,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
+  "id": "us-homeland-security-orders-somali-refugees-to-leave-country",
+  "titre": "Les États-Unis ordonnent aux réfugiés somaliens de quitter le pays sous peine d'expulsion",
+  "titre_presse": "US homeland security orders Somali refugees to leave country or be deported",
+  "domaine": "International",
+  "domaine_slug": "international",
+  "date": "2026-12-23",
+  "resume": "Le département de la Sécurité intérieure américain a ordonné aux réfugiés somaliens de quitter le pays d'ici le 15 février sous peine d'expulsion. Plus de 4 000 réfugiés légalement admis sont concernés par cette mesure contestée en justice.",
+  "source": "Al Jazeera, Hindustan Times, Straits Times",
+  "liens": [
+   "https://www.theguardian.com/us-news/2026/dec/22/homeland-security-somali-refugees-leave-or-be-deported",
+   "https://www.aljazeera.com/news/2026/12/23/us-says-all-somali-refugees-must-leave-by-february-15-or-face-deportation?traffic_source=rss",
+   "https://www.straitstimes.com/world/united-states/us-homeland-security-gives-somali-refugees-two-months-to-leave"
+  ],
+  "une": false,
+  "importance": "haute",
+  "importance_note": 4,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
   "id": "cyberattaques-en-france-des-milliers-de-journalistes-exposes",
-  "titre": "Des milliers de journalistes exposés après un piratage du site de la CCIJP",
+  "titre": "Cyberattaques en France : des milliers de journalistes exposés après un piratage",
   "titre_presse": "Cyberattaques en France: des milliers de journalistes exposés après un piratage du site de la CCIJP",
   "domaine": "Politique",
   "domaine_slug": "politique-institutions",
   "date": "2026-12-22",
-  "resume": "Le site de la Commission de la carte de presse (CCIJP) a été piraté, exposant les données de milliers de journalistes. Aucune revendication n'a été faite pour cette attaque.",
-  "source": "Asia Times, RFI, Straits Times",
+  "resume": "Le site de la Commission de la carte de presse (CCIJP) a été piraté, exposant les données de milliers de journalistes. Aucune revendication n'a été faite, mais cette fuite soulève des inquiétudes sur la sécurité des données professionnelles en France.",
+  "source": "Asia Times, Mediapart, RFI",
   "liens": [
    "https://www.rfi.fr/fr/france/20261222-cyberattaques-en-france-des-milliers-de-journalistes-expos%C3%A9s-apr%C3%A8s-un-piratage-du-site-de-la-ccijp",
-   "https://www.straitstimes.com/world/europe/journalists-data-stolen-in-france-cyberattack"
+   "https://www.straitstimes.com/world/europe/journalists-data-stolen-in-france-cyberattack",
+   "https://asiatimes.com/2026/12/sting-exposes-chinese-cyberespionage-op-targeting-us-journalists/"
   ],
   "une": false,
-  "importance": "normale",
+  "importance": "haute",
   "importance_note": 2,
   "scenario_existe": false,
   "scenario_url": null,
@@ -72,72 +442,6 @@
   "liens": [
    "https://www.bbc.co.uk/news/videos/c9lyylzgen4xo?at_medium=RSS&at_campaign=rss",
    "https://www.dw.com/en/ukraine-claims-first-successful-use-of-its-own-ballistic-missile/a-80280489?maca=en-rss-en-all-1573-rdf"
-  ],
-  "une": false,
-  "importance": "haute",
-  "importance_note": 4,
-  "scenario_existe": false,
-  "scenario_url": null,
-  "scenario_statut": "veille",
-  "scenario_date": null
- },
- {
-  "id": "clint-eastwood-acteur-et-realisateur-a-la-carriere-hors-norm",
-  "titre": "Clint Eastwood, acteur et réalisateur oscarisé, meurt à 96 ans",
-  "titre_presse": "Clint Eastwood, acteur et réalisateur à la carrière hors norme, est mort",
-  "domaine": "Culture",
-  "domaine_slug": "culture-divertissement",
-  "date": "2026-12-23",
-  "resume": "Clint Eastwood, acteur et réalisateur oscarisé, est mort à 96 ans de causes naturelles à son ranch en Californie. Il a marqué le cinéma par ses rôles de durs à cuire et sa carrière de réalisateur.",
-  "source": "20 Minutes, ABC Australie, Channel NewsAsia",
-  "liens": [
-   "https://www.dw.com/en/clint-eastwood-oscar-winning-director-and-actor-dies-at-96/a-80283027?maca=en-rss-en-all-1573-rdf",
-   "https://www.japantimes.co.jp/culture/2026/12/23/film/clint-eastwood-death/",
-   "https://www.straitstimes.com/world/clint-eastwood-famed-tough-guy-actor-and-oscar-winning-director-dies-at-96"
-  ],
-  "une": true,
-  "importance": "haute",
-  "importance_note": 4,
-  "scenario_existe": false,
-  "scenario_url": null,
-  "scenario_statut": "veille",
-  "scenario_date": null
- },
- {
-  "id": "cuba-les-etats-unis-entament-des-exercices-militaires-pres-d",
-  "titre": "Les États-Unis mènent des exercices militaires près de Cuba, à Guantánamo",
-  "titre_presse": "Cuba : Les Etats-Unis entament des exercices militaires près de Guantánamo… Une invasion est-elle imminente ?",
-  "domaine": "International",
-  "domaine_slug": "international",
-  "date": "2026-12-23",
-  "resume": "Les États-Unis ont entamé des exercices militaires près de la base navale de Guantánamo à Cuba. Ces manœuvres s'inscrivent dans un contexte de tensions accrues entre les deux pays.",
-  "source": "20 Minutes, Foreign Policy, France 24",
-  "liens": [
-   "https://www.lemonde.fr/international/article/2026/12/22/washington-annonce-mener-des-exercices-militaires-pres-de-cuba-sur-fond-de-tensions-accrues-entre-les-deux-etats_6824554_3210.html",
-   "https://www.franceinfo.fr/monde/cuba/les-etats-unis-annoncent-mener-des-exercices-militaires-pres-de-cuba_8340509.html#xtor=RSS-3-[lestitres]",
-   "https://www.washingtonpost.com/politics/2026/12/21/top-democrat-says-trump-needs-congresss-approval-any-military-action-cuba/"
-  ],
-  "une": false,
-  "importance": "haute",
-  "importance_note": 4,
-  "scenario_existe": false,
-  "scenario_url": null,
-  "scenario_statut": "prevu",
-  "scenario_date": "2026-12-26"
- },
- {
-  "id": "le-premier-ministre-israelien-eisenkot-se-rend-aux-etats-uni",
-  "titre": "Le Premier ministre israélien Gadi Eisenkot rencontre Donald Trump aux États-Unis",
-  "titre_presse": "Le Premier ministre israélien Eisenkot se rend aux États-Unis pour rencontrer Donald Trump",
-  "domaine": "International",
-  "domaine_slug": "international",
-  "date": "2026-12-23",
-  "resume": "Le Premier ministre israélien Gadi Eisenkot s'est rendu aux États-Unis pour rencontrer le président Donald Trump. Ce premier voyage vise à maintenir le lien entre les deux alliés.",
-  "source": "20 Minutes, ABC Australie, Al Jazeera",
-  "liens": [
-   "https://www.lemonde.fr/international/article/2026/12/22/gadi-eisenkot-le-premier-ministre-israelien-va-rencontrer-donald-trump-aux-etats-unis_6824531_3210.html",
-   "https://www.lefigaro.fr/international/gaza-iran-et-aide-militaire-aux-etats-unis-gadi-eisenkot-va-tenter-d-amadouer-donald-trump-20261222",
-   "https://www.euronews.com/2026/12/22/trump-and-eisenkot-to-discuss-iran-gaza-and-syria-in-first-face-to-face-talks"
   ],
   "une": false,
   "importance": "haute",
@@ -174,10 +478,11 @@
   "domaine": "Économie",
   "domaine_slug": "economie-entreprises",
   "date": "2026-12-23",
-  "resume": "Le courtier américain Robinhood permet désormais à des agents d'intelligence artificielle de négocier des actions et autres investissements pour le compte de ses clients. Cette adoption de l'IA dans la finance de détail marque une évolution majeure du secteur.",
+  "resume": "Le courtier américain Robinhood a ouvert sa plateforme à des agents d'intelligence artificielle capables de négocier des actions pour le compte de clients. Cette adoption marque une étape plus profonde de l'IA dans la finance de détail.",
   "source": "South China Morning Post, The Diplomat",
   "liens": [
-   "https://www.scmp.com/business/china-business/article/3378990/agents-take-wheel-robinhoods-ai-retail-trading-leap-draws-contrast-china"
+   "https://www.scmp.com/business/china-business/article/3378990/agents-take-wheel-robinhoods-ai-retail-trading-leap-draws-contrast-china",
+   "https://thediplomat.com/2026/12/how-china-could-take-control-of-the-memory-industry/"
   ],
   "une": false,
   "importance": "normale",
@@ -194,10 +499,11 @@
   "domaine": "Sciences",
   "domaine_slug": "sciences-environnement",
   "date": "2026-12-23",
-  "resume": "La start-up californienne Anthropic a présenté 270 conjectures en biologie moléculaire et prévoit d'attribuer des bourses aux chercheurs pour les tester. Cette initiative vise à accélérer les découvertes scientifiques grâce à l'intelligence artificielle.",
+  "resume": "",
   "source": "Le Monde, Stuff",
   "liens": [
-   "https://www.lemonde.fr/pixels/article/2026/12/18/ia-anthropic-publie-des-pistes-de-decouvertes-en-biologie-moleculaire-et-offre-jusqu-a-100-millions-de-dollars-pour-des-chercheurs-prets-a-les-tester_6822689_4408996.html"
+   "https://www.lemonde.fr/pixels/article/2026/12/18/ia-anthropic-publie-des-pistes-de-decouvertes-en-biologie-moleculaire-et-offre-jusqu-a-100-millions-de-dollars-pour-des-chercheurs-prets-a-les-tester_6822689_4408996.html",
+   "https://www.stuff.co.nz/sport/361073942/why-millimetres-grass-are-worth-millions-dollars-boxing-day-test"
   ],
   "une": false,
   "importance": "normale",
@@ -229,14 +535,15 @@
  },
  {
   "id": "russia-s-shadow-army-is-europe-s-next-security-problem",
-  "titre": "L’armée de l’ombre de la Russie est le prochain problème de sécurité pour l’Europe",
+  "titre": "L'armée de l'ombre de la Russie est le prochain problème de sécurité pour l'Europe",
   "titre_presse": "Russia’s shadow army is Europe’s next security problem",
   "domaine": "International",
   "domaine_slug": "international",
   "date": "2026-12-23",
-  "resume": "Selon des médias, l’armée de l’ombre de la Russie constitue le prochain problème de sécurité pour l’Europe, qui doit se préparer aux risques d’une Russie militarisée et criminalisée.",
+  "resume": "L'armée de l'ombre de la Russie est présentée comme le prochain problème de sécurité pour l'Europe. L'Europe doit se préparer aux risques d'une Russie militarisée, criminalisée et traumatisée.",
   "source": "Euractiv, Foreign Policy",
   "liens": [
+   "https://foreignpolicy.com/2026/12/22/europe-russia-security-deal-ukraine-peace/",
    "https://www.rapporteur.com/opinion/russias-shadow-army-is-europes-next-security-problem/"
   ],
   "une": false,
@@ -246,6 +553,28 @@
   "scenario_url": null,
   "scenario_statut": "veille",
   "scenario_date": null
+ },
+ {
+  "id": "spacex-recovers-its-entire-starship-launch-vehicle-for-the-f",
+  "titre": "SpaceX récupère l'intégralité de son lanceur Starship pour la première fois",
+  "titre_presse": "SpaceX recovers its entire Starship launch vehicle for the first time",
+  "domaine": "Sciences",
+  "domaine_slug": "sciences-environnement",
+  "date": "2026-12-23",
+  "resume": "SpaceX a réussi à récupérer les deux étages de son lanceur Starship après un vol d'essai. C'est la première fois qu'un système de lancement orbital est entièrement récupéré, ce qui ouvre la voie à des vols spatiaux réutilisables.",
+  "source": "BBC, Engadget, Gizmodo",
+  "liens": [
+   "https://www.thehindu.com/sci-tech/science/spacex-starship-blasts-off-on-a-test-flight-redo-aiming-for-a-double-catch-back-at-the-pad/article71842846.ece",
+   "https://www.scientificamerican.com/article/spacex-catches-the-entire-starship-on-flight-16-sparking-a-new-era-for-spaceflight/",
+   "https://gizmodo.com/watch-live-as-spacex-tries-to-complete-the-first-double-starship-catch-today-2000855204"
+  ],
+  "une": false,
+  "importance": "haute",
+  "importance_note": 4,
+  "scenario_existe": true,
+  "scenario_url": "archives/2026-12-23.html",
+  "scenario_statut": "publie",
+  "scenario_date": "2026-12-23"
  },
  {
   "id": "guerre-en-ukraine-qu-est-ce-que-le-missile-fp-7-deploye-par-",
@@ -278,6 +607,27 @@
    "https://www.bbc.co.uk/news/articles/cjn55ze74y5vo?at_medium=RSS&at_campaign=rss",
    "https://www.theguardian.com/world/2026/dec/21/china-confirms-mers-virus-cases-one-death",
    "https://www.nytimes.com/2026/12/22/world/asia/mers-cases-china-symptoms-virus.html"
+  ],
+  "une": false,
+  "importance": "haute",
+  "importance_note": 4,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
+  "id": "what-you-need-to-know-about-mers-virus-detected-in-china",
+  "titre": "La Chine confirme ses premiers cas de Mers depuis 2015, dont un décès",
+  "titre_presse": "What you need to know about MERS virus detected in China",
+  "domaine": "Sciences",
+  "domaine_slug": "sciences-environnement",
+  "date": "2026-12-23",
+  "resume": "La Chine a confirmé trois infections au coronavirus Mers, dont un décès, les premiers cas depuis 2015. Aucun lien entre les personnes infectées n'a été identifié, ce qui nécessite une gestion prudente de l'épidémie.",
+  "source": "ABC Australie, BBC, New York Times",
+  "liens": [
+   "https://www.bbc.co.uk/news/articles/cjn55ze74y5vo?at_medium=RSS&at_campaign=rss",
+   "https://www.theguardian.com/world/2026/dec/21/china-confirms-mers-virus-cases-one-death"
   ],
   "une": false,
   "importance": "haute",
@@ -329,48 +679,6 @@
   "scenario_date": null
  },
  {
-  "id": "loi-du-16-decembre-2026-visant-a-ameliorer-les-moyens-d-acti",
-  "titre": "Une loi renforce les moyens de l'Agence de gestion des avoirs saisis et confisqués",
-  "titre_presse": "Loi du 16 décembre 2026 visant à améliorer les moyens d'action de l'Agence de gestion et de recouvrement des avoirs saisis et confisqués et à faciliter l'exercice des missions d'expert judiciaire",
-  "domaine": "Politique",
-  "domaine_slug": "politique-institutions",
-  "date": "2026-12-23",
-  "resume": "Une loi du 16 décembre 2026 améliore les moyens d'action de l'Agence de gestion et de recouvrement des avoirs saisis et confisqués. Elle facilite la destruction ou revente des biens saisis, dont les crypto-actifs, et la restitution aux victimes.",
-  "source": "MIT Technology Review, Réserve fédérale, TechRadar",
-  "liens": [
-   "https://www.vie-publique.fr/loi/301655-moyens-daction-de-lagrasc-et-expert-judiciaire-loi-du-16-decembre-2026?egn-publisher=dila_vp&egn-name=informer_rss_lois"
-  ],
-  "une": false,
-  "importance": "haute",
-  "importance_note": 3,
-  "scenario_existe": false,
-  "scenario_url": null,
-  "scenario_statut": "veille",
-  "scenario_date": null
- },
- {
-  "id": "apres-avoir-claque-la-porte-des-ecologistes-amine-kessaci-po",
-  "titre": "Amine Kessaci quitte les Écologistes et rejoint la campagne de Raphaël Glucksmann",
-  "titre_presse": "Après avoir claqué la porte des Écologistes, Amine Kessaci pourrait rallier la candidature de Raphaël Glucksmann",
-  "domaine": "Politique",
-  "domaine_slug": "politique-institutions",
-  "date": "2026-12-22",
-  "resume": "Amine Kessaci, adjoint au maire de Marseille, a quitté les Écologistes pour rejoindre la campagne de Raphaël Glucksmann. Il devrait superviser un plan de lutte contre le narcotrafic.",
-  "source": "20 Minutes, BFM TV, France Culture",
-  "liens": [
-   "https://www.lemonde.fr/politique/article/2026/12/22/a-marseille-raphael-glucksmann-acte-le-ralliement-d-amine-kessaci-pour-lutter-contre-le-narcotrafic_6824570_823448.html",
-   "https://www.lefigaro.fr/marseille/malaise-lfi-et-surprise-chez-les-verts-les-coulisses-du-ralliement-d-amine-kessaci-a-raphael-glucksmann-20261222",
-   "https://www.liberation.fr/politique/elections/amine-kessaci-quitte-son-poste-de-porte-parole-des-ecologistes-20261221_YBYHEF6CMZG3VA76NUYWZXZ3AM/"
-  ],
-  "une": false,
-  "importance": "normale",
-  "importance_note": 2,
-  "scenario_existe": false,
-  "scenario_url": null,
-  "scenario_statut": "veille",
-  "scenario_date": null
- },
- {
   "id": "inter-milan-lazio-rome-les-romains-s-offrent-la-supercoupe-d",
   "titre": "La Lazio Rome remporte la Supercoupe d'Italie en battant l'Inter Milan",
   "titre_presse": "Inter Milan-Lazio Rome: les Romains s'offrent la Supercoupe d'Italie, leur premier trophée depuis sept ans",
@@ -381,7 +689,8 @@
   "source": "Banque centrale européenne, Gizmodo, Ouest-France",
   "liens": [
    "https://www.ouest-france.fr/sport/football/italie/inter-milan/football-la-lazio-de-rome-soffre-linter-milan-en-finale-de-la-supercoupe-ditalie-et-envoie-un-message-1e7e7d8e-fe56-11f1-83ca-55352d6cd7ec?utm_source=fluxpublicactu&utm_medium=fluxrss&utm_campaign=banquedecontenu",
-   "https://rmcsport.bfmtv.com/football/supercoupe-d-italie/direct-inter-milan-lazio-rome-suivez-la-supercoupe-d-italie-en-live_LS-202612220585.html"
+   "https://rmcsport.bfmtv.com/football/supercoupe-d-italie/direct-inter-milan-lazio-rome-suivez-la-supercoupe-d-italie-en-live_LS-202612220585.html",
+   "https://www.ecb.europa.eu//press/inter/date/2026/html/ecb.in261209~58445ec832.en.html"
   ],
   "une": false,
   "importance": "haute",
@@ -408,28 +717,71 @@
   "une": false,
   "importance": "haute",
   "importance_note": 4,
-  "scenario_existe": false,
-  "scenario_url": null,
-  "scenario_statut": "prevu",
+  "scenario_existe": true,
+  "scenario_url": "archives/2026-12-23.html",
+  "scenario_statut": "publie",
   "scenario_date": "2026-12-23"
  },
  {
-  "id": "new-peru-mudslide-linked-to-el-ni-o-leaves-at-least-23-dead",
-  "titre": "Un nouveau glissement de terrain lié à El Niño fait au moins 23 morts au Pérou",
-  "titre_presse": "New Peru mudslide linked to El Niño leaves at least 23 dead",
-  "domaine": "Sciences",
-  "domaine_slug": "sciences-environnement",
+  "id": "explosion-d-une-usine-d-armement-en-serbie-moscou-soup-onne-",
+  "titre": "Explosion d'une usine d'armement en Serbie : Moscou soupçonné de sabotage",
+  "titre_presse": "Explosion d'une usine d'armement en Serbie : Moscou soupçonné d'avoir orchestré un sabotage sans précédent en Europe",
+  "domaine": "International",
+  "domaine_slug": "international",
   "date": "2026-12-22",
-  "resume": "Un glissement de terrain lié au phénomène El Niño a tué au moins 23 personnes au Pérou. Cet événement survient cinq jours après un autre glissement qui avait fait 25 morts.",
-  "source": "BBC, Euronews, France 24",
+  "resume": "Une explosion dans une usine de TNT en Serbie a fait 20 morts et plus de 1 800 blessés. La Russie est soupçonnée d'avoir orchestré un sabotage, ce qui aggrave les tensions géopolitiques en Europe.",
+  "source": "Euronews, France 24, France Info",
   "liens": [
-   "https://www.euronews.com/2026/12/22/new-peru-mudslide-linked-to-el-nino-leaves-at-least-23-dead",
-   "https://www.bbc.co.uk/news/articles/c8755641ylxeo?at_medium=RSS&at_campaign=rss",
-   "https://www.lemonde.fr/planete/article/2026/12/21/en-equateur-19-personnes-sont-mortes-a-san-vicente-victimes-d-inondations-liees-au-phenomene-el-nino_6824046_3244.html"
+   "https://www.lemonde.fr/international/article/2026/12/22/le-bilan-de-l-explosion-d-une-usine-de-produits-explosifs-en-serbie-passe-a-20-morts_6824511_3210.html",
+   "https://www.lefigaro.fr/international/corruption-jeux-de-pouvoir-l-ombre-de-la-russie-derriere-l-explosion-meurtriere-d-une-usine-de-tnt-en-serbie-20261222"
   ],
   "une": false,
-  "importance": "normale",
-  "importance_note": 3,
+  "importance": "haute",
+  "importance_note": 4,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
+  "id": "volodymyr-zelensky-affirme-avoir-discute-avec-donald-trump-a",
+  "titre": "Zelensky affirme avoir discuté avec Trump avant les trêves de fin d'année en Ukraine",
+  "titre_presse": "Volodymyr Zelensky affirme avoir discuté avec Donald Trump avant les trêves de fin d'année en Ukraine",
+  "domaine": "International",
+  "domaine_slug": "international",
+  "date": "2026-12-22",
+  "resume": "Volodymyr Zelensky a indiqué avoir eu un entretien téléphonique avec Donald Trump avant le premier des trois cessez-le-feu prévus en Ukraine. Les deux présidents ont évoqué des propositions pour faire avancer la diplomatie.",
+  "source": "France Info, La Libre, RFI",
+  "liens": [
+   "https://www.franceinfo.fr/monde/europe/manifestations-en-ukraine/volodymyr-zelensky-affirme-avoir-discute-avec-donald-trump-avant-les-treves-de-fin-d-annee-en-ukraine_8340308.html#xtor=RSS-3-[lestitres]",
+   "https://www.franceinfo.fr/monde/europe/manifestations-en-ukraine/volodymyr-zelensky-affirme-avoir-discute-avec-donald-trump-avant-les-treves-de-fin-d-annee-en-ukraine_8340308.html#xtor=RSS-3-%5Bmonde%5D",
+   "https://www.rfi.fr/fr/europe/20261222-volodymyr-zelensky-et-donald-trump-se-sont-entretenus-avant-les-tr%C3%AAves-de-fin-d-ann%C3%A9e-en-ukraine"
+  ],
+  "une": false,
+  "importance": "haute",
+  "importance_note": 4,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
+  "id": "guerre-en-ukraine-zelensky-dit-avoir-discute-avec-trump-avan",
+  "titre": "Guerre en Ukraine : Zelensky dit avoir discuté avec Trump avant les trêves de fin d’année en Ukraine",
+  "titre_presse": "Guerre en Ukraine : Zelensky dit avoir discuté avec Trump avant les trêves de fin d’année en Ukraine",
+  "domaine": "International",
+  "domaine_slug": "international",
+  "date": "2026-12-22",
+  "resume": "\"J'ai eu un entretien avec le président Donald J. Trump (...).",
+  "source": "La Libre, RFI, RTBF",
+  "liens": [
+   "https://www.rfi.fr/fr/europe/20261222-volodymyr-zelensky-et-donald-trump-se-sont-entretenus-avant-les-tr%C3%AAves-de-fin-d-ann%C3%A9e-en-ukraine",
+   "https://www.rtbf.be/article/guerre-en-ukraine-zelensky-dit-avoir-discute-avec-trump-avant-les-treves-de-fin-d-annee-en-ukraine-11833908",
+   "https://www.lalibre.be/international/europe/guerre-ukraine-russie/2026/12/22/zelensky-dit-avoir-discute-avec-trump-avant-les-treves-de-fin-dannee-en-ukraine-il-est-tres-important-que-tout-se-passe-bien-XZ4J4OAOGBBDDFAKEPD7O6B7JY/"
+  ],
+  "une": false,
+  "importance": "haute",
+  "importance_note": 4,
   "scenario_existe": false,
   "scenario_url": null,
   "scenario_statut": "veille",
@@ -457,15 +809,17 @@
  },
  {
   "id": "proces-de-la-mort-du-footballeur-diego-maradona-dix-neuf-et-",
-  "titre": "Six membres de l'équipe médicale de Diego Maradona condamnés pour homicide",
+  "titre": "Football : six membres de l'équipe médicale de Maradona condamnés pour sa mort",
   "titre_presse": "Procès de la mort du footballeur Diego Maradona: dix, neuf et huit ans de prison pour les trois professionnels de santé",
   "domaine": "International",
   "domaine_slug": "international",
   "date": "2026-12-22",
-  "resume": "Un tribunal argentin a condamné six membres de l'équipe médicale de Diego Maradona pour homicide dans le cadre de sa mort. Ces condamnations montrent que les soignants peuvent être tenus pénalement responsables de négligences graves envers leurs patients.",
-  "source": "20 Minutes, Al Jazeera, BBC",
+  "resume": "Un tribunal argentin a condamné six membres de l'équipe médicale de Diego Maradona à des peines de prison allant jusqu'à dix ans pour homicide. Cette décision tient les soignants responsables de la mort du footballeur en 2020.",
+  "source": "20 Minutes, Al Jazeera, El País",
   "liens": [
-   "https://www.theguardian.com/football/2026/dec/22/six-members-diego-maradona-medical-team-convicted-death"
+   "https://www.theguardian.com/football/2026/dec/22/six-members-diego-maradona-medical-team-convicted-death",
+   "https://www.aljazeera.com/video/newsfeed/2026/12/22/maradonas-medical-team-sentenced-over-football-legends-death?traffic_source=rss",
+   "https://www.scmp.com/news/world/americas/article/3379041/maradona-doctors-given-prison-terms-10-years-over-football-legends-death"
   ],
   "une": false,
   "importance": "haute",
@@ -482,10 +836,11 @@
   "domaine": "Économie",
   "domaine_slug": "economie-entreprises",
   "date": "2026-12-22",
-  "resume": "Les Douanes ont annoncé la saisie de 46 250 flacons de parfums contrefaits dans une usine clandestine au Blanc-Mesnil. Deux suspects ont été placés en garde à vue.",
+  "resume": "Les Douanes ont saisi 46 250 flacons de parfums contrefaits dans une usine clandestine au Blanc-Mesnil. Deux suspects ont été placés en garde à vue.",
   "source": "20 Minutes, Blogs du Monde diplomatique",
   "liens": [
-   "https://www.20minutes.fr/faits_divers/4271752-20261222-seine-saint-denis-milliers-flacons-parfums-decouverts-usine-clandestine?at_medium=display&at_campaign=149"
+   "https://www.20minutes.fr/faits_divers/4271752-20261222-seine-saint-denis-milliers-flacons-parfums-decouverts-usine-clandestine?at_medium=display&at_campaign=149",
+   "https://blog.mondediplo.net/seine-saint-denis-ligne-de-vie"
   ],
   "une": false,
   "importance": "normale",
@@ -517,12 +872,12 @@
  },
  {
   "id": "explosion-du-port-de-beyrouth-en-2020-la-justice-libanaise-e",
-  "titre": "Explosion du port de Beyrouth en 2020: la justice libanaise entame une procédure contre l'ancien président Michel Aoun",
+  "titre": "La justice libanaise entame une procédure contre l'ancien président Michel Aoun pour l'explosion du port de Beyrouth",
   "titre_presse": "Explosion du port de Beyrouth en 2020: la justice libanaise entame une procédure contre l'ancien président Michel Aoun",
   "domaine": "International",
   "domaine_slug": "international",
   "date": "2026-12-22",
-  "resume": "Le juge chargé de l’enquête a demandé au Parlement de décider si l’ex-président est responsable de la catastrophe et s’il doit être jugé devant une juridiction spéciale.",
+  "resume": "Le juge chargé de l'enquête sur l'explosion du port de Beyrouth en 2020 a demandé au Parlement de décider si l'ancien président Michel Aoun est responsable. L'ex-président dénonce une décision qui couvrirait « un arrangement » aux dépens des victimes.",
   "source": "Courrier international, Deutsche Welle, France 24",
   "liens": [
    "https://www.lemonde.fr/international/article/2026/12/22/explosion-au-port-de-beyrouth-l-ex-president-michel-aoun-accuse-la-justice-libanaise-de-brader-le-sang-des-victimes_6824518_3210.html",
@@ -531,6 +886,27 @@
   "une": false,
   "importance": "normale",
   "importance_note": 3,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
+  "id": "how-to-watch-inter-milan-vs-lazio-free-streams-tv-channels-k",
+  "titre": "Football : Inter Milan affronte la Lazio en finale de la Supercoupe d'Italie 2026",
+  "titre_presse": "How to watch Inter Milan vs Lazio: Free streams, TV channels & kick-off time for Supercoppa Italiana Final 2026, team news",
+  "domaine": "Sport",
+  "domaine_slug": "sport",
+  "date": "2026-12-22",
+  "resume": "Inter Milan et la Lazio s'affrontent en finale de la Supercoupe d'Italie 2026. Le match est diffusé en direct et accessible en streaming.",
+  "source": "Banque centrale européenne, TechRadar",
+  "liens": [
+   "https://www.ecb.europa.eu//press/inter/date/2026/html/ecb.in261209~58445ec832.en.html",
+   "https://www.techradar.com/entertainment/football/inter-milan-vs-lazio-free-supercoppa-italiana-final-2026-free"
+  ],
+  "une": false,
+  "importance": "normale",
+  "importance_note": 1,
   "scenario_existe": false,
   "scenario_url": null,
   "scenario_statut": "veille",
@@ -599,28 +975,6 @@
   "scenario_date": null
  },
  {
-  "id": "volodymyr-zelensky-affirme-avoir-discute-avec-donald-trump-a",
-  "titre": "Zelensky affirme avoir discuté avec Trump avant les trêves de fin d'année en Ukraine",
-  "titre_presse": "Volodymyr Zelensky affirme avoir discuté avec Donald Trump avant les trêves de fin d'année en Ukraine",
-  "domaine": "International",
-  "domaine_slug": "international",
-  "date": "2026-12-22",
-  "resume": "Volodymyr Zelensky a indiqué avoir eu un entretien téléphonique avec Donald Trump avant le premier des trois cessez-le-feu prévus en Ukraine. Les deux présidents ont évoqué des propositions pour faire avancer la diplomatie.",
-  "source": "France Info, La Libre, RFI",
-  "liens": [
-   "https://www.franceinfo.fr/monde/europe/manifestations-en-ukraine/volodymyr-zelensky-affirme-avoir-discute-avec-donald-trump-avant-les-treves-de-fin-d-annee-en-ukraine_8340308.html#xtor=RSS-3-[lestitres]",
-   "https://www.franceinfo.fr/monde/europe/manifestations-en-ukraine/volodymyr-zelensky-affirme-avoir-discute-avec-donald-trump-avant-les-treves-de-fin-d-annee-en-ukraine_8340308.html#xtor=RSS-3-%5Bmonde%5D",
-   "https://www.rfi.fr/fr/europe/20261222-volodymyr-zelensky-et-donald-trump-se-sont-entretenus-avant-les-tr%C3%AAves-de-fin-d-ann%C3%A9e-en-ukraine"
-  ],
-  "une": false,
-  "importance": "haute",
-  "importance_note": 4,
-  "scenario_existe": false,
-  "scenario_url": null,
-  "scenario_statut": "veille",
-  "scenario_date": null
- },
- {
   "id": "el-ni-o-le-phenomene-climatique-devrait-rester-tres-intense-",
   "titre": "El Niño devrait rester très intense jusqu'en mars 2027 selon l'ONU",
   "titre_presse": "El Niño: le phénomène climatique devrait rester très intense jusqu'en mars 2027",
@@ -633,6 +987,49 @@
    "https://www.lemonde.fr/planete/article/2026/12/22/climat-el-nino-devrait-rester-tres-intense-jusqu-en-mars-2027-selon-l-onu_6824496_3244.html",
    "https://www.numerama.com/sciences/2406517-el-nino-2026-2027-meme-en-baissant-il-restera-tres-fort-jusquen-mars-selon-lonu-et-fera-de-2027-un-record.html",
    "https://www.ledevoir.com/actualites/environnement/1034261/el-nino-devrait-rester-tres-intense-janvier-mars-selon-onu"
+  ],
+  "une": false,
+  "importance": "haute",
+  "importance_note": 4,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
+  "id": "egypte-une-tombe-liee-a-la-famille-de-ramses-ii-decouverte-a",
+  "titre": "Egypte : une tombe liée à la famille de Ramsès II découverte à Saqqara",
+  "titre_presse": "Egypte : une tombe liée à la famille de Ramsès II découverte au sud du Caire",
+  "domaine": "Culture",
+  "domaine_slug": "culture-divertissement",
+  "date": "2026-12-22",
+  "resume": "Une tombe contenant les sarcophages du prince Khâemouaset et de sa mère a été découverte à Saqqara, près du Caire. Cette découverte exceptionnelle éclaire la vie de la famille du célèbre pharaon Ramsès II.",
+  "source": "BBC, France 24, Le Monde",
+  "liens": [
+   "https://www.lemonde.fr/international/video/2026/12/22/egypte-a-la-decouverte-d-une-tombe-liee-a-la-famille-de-ramses-ii_6824520_3210.html",
+   "https://www.lemonde.fr/sciences/article/2026/12/21/en-egypte-decouverte-exceptionnelle-d-une-tombe-liee-a-la-famille-de-ramses-ii_6824119_1650684.html"
+  ],
+  "une": false,
+  "importance": "normale",
+  "importance_note": 2,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
+  "id": "une-initiee-de-l-onu-tres-competente-catherine-pollard-recom",
+  "titre": "\"Une initiée de l’ONU très compétente\": Catherine Pollard recommandée par le Conseil de sécurité pour diriger l'ONU par intérim",
+  "titre_presse": "\"Une initiée de l’ONU très compétente\": Catherine Pollard recommandée par le Conseil de sécurité pour diriger l'ONU par intérim",
+  "domaine": "International",
+  "domaine_slug": "international",
+  "date": "2026-12-22",
+  "resume": "La nomination du dixième secrétaire général de l’Organisation des Nations unies est bloquée par les dissensions du Conseil de sécurité, qui a désigné un successeur intérimaire en attendant de s’entendre sur un candidat.",
+  "source": "Deutsche Welle, El País, Euronews",
+  "liens": [
+   "https://www.lefigaro.fr/international/la-crise-reflete-l-epoque-dans-laquelle-nous-vivons-le-conseil-de-securite-de-l-onu-se-divise-sur-la-succession-d-antonio-guterres-20261221",
+   "https://www.nouvelobs.com/monde/20261222.OBS285930/qui-est-catherine-pollard-recommandee-pour-assurer-la-direction-de-l-onu-par-interim.html",
+   "https://www.euronews.com/2026/12/21/security-council-recommends-top-official-catherine-pollard-as-caretaker-un-chief"
   ],
   "une": false,
   "importance": "haute",
@@ -661,8 +1058,8 @@
   "importance_note": 4,
   "scenario_existe": false,
   "scenario_url": null,
-  "scenario_statut": "prevu",
-  "scenario_date": "2026-12-24"
+  "scenario_statut": "veille",
+  "scenario_date": null
  },
  {
   "id": "affaire-du-baiser-force-la-cour-supreme-espagnole-confirme-l",
@@ -686,21 +1083,20 @@
  },
  {
   "id": "inside-the-fight-to-stop-ebola-spreading-in-dr-congo",
-  "titre": "La violence en RDC menace la lutte contre Ebola, prévient l'OMS",
+  "titre": "Lutte contre la propagation d'Ebola en République démocratique du Congo",
   "titre_presse": "Inside the fight to stop Ebola spreading in DR Congo",
   "domaine": "Sciences",
   "domaine_slug": "sciences-environnement",
   "date": "2026-12-22",
-  "resume": "Le chef de l'OMS a averti que la violence dans l'est de la République démocratique du Congo compromet les efforts pour contenir l'épidémie d'Ebola. La paix est nécessaire pour stopper la propagation du virus.",
-  "source": "BBC, Nations unies, The Globe and Mail",
+  "resume": "Des équipes médicales luttent contre la propagation du virus Ebola en République démocratique du Congo. La violence dans l'est du pays compromet les efforts pour contenir l'épidémie.",
+  "source": "BBC, Nations unies",
   "liens": [
    "https://www.bbc.co.uk/news/videos/cqm22nj0zl2no?at_medium=RSS&at_campaign=rss",
-   "https://news.un.org/feed/view/en/story/2026/12/1169037",
-   "https://www.theglobeandmail.com/world/article-world-health-organization-chief-congo-ebola-outbreak/"
+   "https://news.un.org/feed/view/en/story/2026/12/1169037"
   ],
   "une": false,
-  "importance": "haute",
-  "importance_note": 4,
+  "importance": "normale",
+  "importance_note": 2,
   "scenario_existe": false,
   "scenario_url": null,
   "scenario_statut": "veille",
@@ -726,6 +1122,46 @@
   "scenario_precedent_url": "archives/2026-11-16.html"
  },
  {
+  "id": "spacex-reussit-a-recuperer-les-deux-etages-de-sa-megafusee-starship-une-etape-ma",
+  "titre": "SpaceX réussit à récupérer les deux étages de sa mégafusée Starship, une étape majeure vers des fusées entièrement réutilisables",
+  "titre_presse": "SpaceX réussit à récupérer les deux étages de sa mégafusée Starship, une étape majeure vers des fusées entièrement réutilisables",
+  "domaine": "Sciences",
+  "domaine_slug": "sciences-environnement",
+  "date": "2026-12-23",
+  "resume": "SpaceX a réussi à récupérer les deux étages de sa mégafusée Starship. Cette étape est majeure pour le développement de fusées entièrement réutilisables.",
+  "source": "",
+  "liens": [],
+  "une": false,
+  "importance": "normale",
+  "importance_note": null,
+  "scenario_existe": true,
+  "scenario_url": "archives/2026-12-23.html",
+  "scenario_statut": "publie",
+  "scenario_date": "2026-12-23"
+ },
+ {
+  "id": "ukraine-hit-first-russian-target-with-homegrown-ballistic-mi",
+  "titre": "Zelensky revendique la première frappe réussie avec un missile balistique ukrainien",
+  "titre_presse": "Zelenskyy claims first successful strike on Russian target using Ukrainian ballistic missile",
+  "domaine": "International",
+  "domaine_slug": "international",
+  "date": "2026-12-23",
+  "resume": "Le président Zelensky a annoncé qu'un missile balistique fabriqué en Ukraine a touché une cible russe pour la première fois. C'est une étape importante pour l'industrie de défense ukrainienne en temps de guerre.",
+  "source": "BBC, Channel NewsAsia, Deutsche Welle",
+  "liens": [
+   "https://www.scmp.com/news/world/europe/article/3379040/zelensky-claims-first-successful-strike-russia-using-ukrainian-made-missile",
+   "https://www.straitstimes.com/world/europe/ukraine-claims-first-successful-fp-7-ballistic-missile-strike",
+   "https://www.thehindu.com/news/international/zelenskyy-claims-first-successful-strike-on-a-russian-target-using-a-ukrainian-ballistic-missile/article71846424.ece"
+  ],
+  "une": false,
+  "importance": "haute",
+  "importance_note": 4,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
   "id": "les-informations-personnelles-de-milliers-de-journalistes-di",
   "titre": "Des milliers de journalistes exposés après un piratage du site de la CCIJP",
   "titre_presse": "Cyberattaques en France: des milliers de journalistes exposés après un piratage du site de la CCIJP",
@@ -745,29 +1181,7 @@
   "scenario_existe": false,
   "scenario_url": null,
   "scenario_statut": "prevu",
-  "scenario_date": "2026-12-25"
- },
- {
-  "id": "ukraine-hit-first-russian-target-with-homegrown-ballistic-mi",
-  "titre": "Volodymyr Zelensky annonce une première frappe réussie avec un missile balistique ukrainien",
-  "titre_presse": "Zelensky claims first successful strike using Ukrainian-made ballistic missile",
-  "domaine": "International",
-  "domaine_slug": "international",
-  "date": "2026-12-23",
-  "resume": "Le président Zelensky a annoncé qu'un missile balistique développé en Ukraine a touché une cible russe pour la première fois. Cette réussite marque une avancée dans la capacité de défense ukrainienne.",
-  "source": "BBC, Channel NewsAsia, Deutsche Welle",
-  "liens": [
-   "https://www.scmp.com/news/world/europe/article/3379040/zelensky-claims-first-successful-strike-russia-using-ukrainian-made-missile",
-   "https://www.straitstimes.com/world/europe/ukraine-claims-first-successful-fp-7-ballistic-missile-strike",
-   "https://www.thehindu.com/news/international/zelenskyy-claims-first-successful-strike-on-a-russian-target-using-a-ukrainian-ballistic-missile/article71846424.ece"
-  ],
-  "une": false,
-  "importance": "haute",
-  "importance_note": 4,
-  "scenario_existe": false,
-  "scenario_url": null,
-  "scenario_statut": "veille",
-  "scenario_date": null
+  "scenario_date": "2026-12-24"
  },
  {
   "id": "drone-strike-in-iraq-kills-at-least-four-as-iran-hits-kuwait",
@@ -3377,8 +3791,8 @@
   "importance_note": 4,
   "scenario_existe": false,
   "scenario_url": null,
-  "scenario_statut": "prevu",
-  "scenario_date": "2026-12-24"
+  "scenario_statut": "veille",
+  "scenario_date": null
  },
  {
   "id": "el-ni-o-watch-the-impacts-around-the-world-this-week",
@@ -8791,8 +9205,8 @@
   "importance_note": 4,
   "scenario_existe": false,
   "scenario_url": null,
-  "scenario_statut": "prevu",
-  "scenario_date": "2026-12-23"
+  "scenario_statut": "veille",
+  "scenario_date": null
  },
  {
   "id": "nvidia-les-contre-feux-d-howard-lutnick-le-secretaire-au-com",

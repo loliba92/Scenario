@@ -1,7 +1,7 @@
 {
   "version": 2,
   "meta": {
-    "md_sha256": "d4ded016e97629ab1417d00ee69e3626da735cbf1e622e64ce20fbc02b68b777"
+    "md_sha256": "8fac2cd03a4bb1f816ce5be2dcb829ed70efda12ec22f1961e8e54e7cad79b53"
   },
   "preambule": "# Sujets prioritaires — Scénario\n\nCe fichier pilote le choix des sujets. **Avant l'auto-sélection**, la routine lit ce fichier :\nelle prend le **premier sujet non coché** de la section qui correspond au **registre du jour**,\nle traite (en gardant le format et les restrictions habituelles), puis **coche la case**.\nSi la section du jour est vide ou tout est coché → elle repasse en **auto-sélection normale**.\n\n**Comment l'utiliser :**\n- L'ordre = l'ordre de priorité (le sujet le plus haut est traité en premier).\n- `- [ ]` = à traiter · `- [x]` = déjà publié (la routine coche toute seule).\n- Ajoute / réordonne / supprime des lignes quand tu veux.\n- Une ligne dans « 🔥 Priorité absolue » passe **avant tout**, quel que soit le jour.\n\n> **Règle d'or — ne jamais l'oublier.** Chaque sujet est une **problématique à issue ouverte**, avec **3 scénarios derrière** (favorable / stable / dégradé). L'accroche peut être courte et percutante pour attraper le lecteur, mais la question posée doit **toujours pouvoir se trancher en trois scénarios chiffrés** — sinon, ce n'est pas un sujet pour Scénario.\n\n**Chaque sujet est un DOSSIER** (depuis le 1er octobre 2026) : sous sa ligne, des commentaires étiquetés donnent son\n`id`, son `contexte` (ce qui se passe, à vérifier), son `rationnel` (pourquoi ce sujet, pourquoi l'issue est ouverte),\nses `mots-clés` (de quoi chercher les articles), ses scénarios en brouillon, ses pistes de sources. Quand tu retiens un\nsujet : recopie son `id` exact dans `sujet.origine_id` du brief, lance tes recherches avec ses mots-clés, et vérifie ses\nfaits (jamais recopiés sans confirmation). `python scripts/edition/sujets.py prochain` affiche le dossier du sujet du jour.\n\n---",
   "sections": [
@@ -730,6 +730,60 @@
         {
           "type": "commentaire",
           "texte": "Registre scindé le 12 août (retour utilisateur) : la géopolitique dure (conflits, diplomatie, États) et l'économie mondiale (marchés, monnaies, dette, matières premières) partageaient jusque-là le même slot du lundi, ce qui tassait deux blocs très différents dans une seule file. L'économie mondiale a sa propre section dimanche (voir plus bas) — la case libérée vient de la fusion des deux jours culture (française + internationale) en un seul, samedi. **Règle de classement pour les sujets à cheval sur les deux** (ex. guerres commerciales, tarifs douaniers) : si l'enjeu central est un rapport de force entre États (qui menace qui, qui négocie quoi) → géopolitique/lundi ; si l'enjeu central est un indicateur chiffré ou un marché (prix, taux, dette, cours) → économie/dimanche. Cas tranchés le 12 août à titre d'exemple : \"Guerre commerciale USA-Chine\" reste ici (framing État contre État, guerre froide) ; \"Droits de douane de Trump\" part en économie (contenu réel = batailles judiciaires et chiffres de recettes tarifaires, pas un rapport de force diplomatique). Les vieilles éditions déjà publiées gardent leur tag d'origine (`geopolitique`), jamais retaggées rétroactivement — voir docs/tags.md."
+        },
+        {
+          "type": "sujet",
+          "id": "geopolitique-la-rencontre-trump-eisenkot-peut-elle-redefinir",
+          "titre": "La rencontre Trump-Eisenkot peut-elle redéfinir la relation USA-Israël ?",
+          "question": "La première rencontre entre Donald Trump et Gadi Eisenkot à Mar-a-Lago le 23 décembre 2026 peut-elle conduire à un nouvel équilibre dans la relation USA-Israël, notamment sur l'Iran, Gaza et la Syrie ?",
+          "tag": "Géopolitique",
+          "statut": "a_traiter",
+          "validation": "valide",
+          "contexte": "Le 23 décembre 2026, le nouveau Premier ministre israélien Gadi Eisenkot, en poste depuis le 10 décembre, rencontre Donald Trump à Mar-a-Lago en Floride. C'est leur premier face-à-face. Les discussions portent sur l'Iran, Gaza et la Syrie. Eisenkot a signalé un ton moins dur que Netanyahu, mais Trump a été un allié d'Israël tout en étant parfois frustré par Netanyahu. Les démocrates américains, après avoir remporté les élections législatives, sont hostiles à la guerre en Iran et veulent réduire l'aide à Israël.",
+          "rationnel": "La question : La première rencontre entre Donald Trump et Gadi Eisenkot à Mar-a-Lago le 23 décembre 2026 peut-elle conduire à un nouvel équilibre dans la relation USA-Israël, notamment sur l'Iran, Gaza et la Syrie ? L'issue est ouverte car Eisenkot, nouveau Premier ministre israélien depuis le 10 décembre, a un ton moins dur que Netanyahu, mais Trump reste imprévisible. Les discussions portent sur l'Iran, Gaza et la Syrie, avec des positions potentiellement divergentes. L'enjeu pour un lecteur français est de comprendre l'évolution de la politique américaine au Moyen-Orient, qui affecte la stabilité régionale et les flux migratoires.",
+          "angle": null,
+          "a_verifier": "Confirmer les positions exactes d'Eisenkot sur l'Iran et Gaza, et les résultats concrets de la rencontre (communiqué, accords).",
+          "mots_cles": [
+            "Eisenkot",
+            "Trump",
+            "Mar-a-Lago",
+            "Iran",
+            "Gaza",
+            "Syrie",
+            "relations USA-Israël",
+            "23 décembre 2026"
+          ],
+          "scenarios": {
+            "favorable": "La rencontre aboutit à un accord sur une approche commune vis-à-vis de l'Iran, avec des garanties américaines pour la sécurité d'Israël, et une feuille de route pour Gaza. Les relations se renforcent.",
+            "stable": "Les deux dirigeants maintiennent le statu quo : pas de changement majeur dans la politique américaine au Moyen-Orient, mais une coopération continue sur les dossiers sécuritaires.",
+            "degrade": "Les divergences sur l'Iran et Gaza créent des tensions, conduisant à une détérioration des relations. Trump pourrait réduire l'aide américaine à Israël, affaiblissant la position d'Eisenkot."
+          },
+          "echeance": null,
+          "sources": [
+            {
+              "titre": "Euronews — New Israeli PM Eisenkot arrives in US ahead of first face-to-face talks with Trump",
+              "url": "https://www.euronews.com/2026/12/22/trump-and-eisenkot-to-discuss-iran-gaza-and-syria-in-first-face-to-face-talks"
+            },
+            {
+              "titre": "Al Jazeera — Eisenkot arrives at Mar-a-Lago for first meeting with Trump",
+              "url": "https://www.aljazeera.com/video/newsfeed/2026/12/22/eisenkot-arrives-at-mar-a-lago-for-first-meeting-with-trump?traffic_source=rss"
+            },
+            {
+              "titre": "The Hindu — Trump, Israel's Eisenkot to discuss Iran, Gaza, and Syria in their first face-to-face talks",
+              "url": "https://www.thehindu.com/news/international/trump-israels-eisenkot-to-discuss-iran-gaza-and-syria-in-their-first-face-to-face-talks/article71844008.ece"
+            },
+            {
+              "titre": "RTE (Irlande) — Trump and Eisenkot begin face-to-face talks",
+              "url": "https://www.rte.ie/news/middle-east/2026/1222/1603857-trump-eisenkot-meeting/"
+            }
+          ],
+          "origine": "veille",
+          "note": "Origine : flux RSS du 2026-12-23 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 6 média(s) : Al Jazeera, Euronews, Korea Times, RTE, The Globe and Mail, The Hindu. Pays : CA, EU, IE, IN, KR, QA. Registre de veille : geopolitique. Score de priorité 66/100 (rang 29). Titre d'origine : « New Israeli PM Eisenkot arrives in US ahead of first face-to-face talks with Trump ». Articles de départ : https://www.euronews.com/2026/12/22/trump-and-eisenkot-to-discuss-iran-gaza-and-syria-in-first-face-to-face-talks | https://www.aljazeera.com/video/newsfeed/2026/12/22/eisenkot-arrives-at-mar-a-lago-for-first-meeting-with-trump?traffic_source=rss | https://www.thehindu.com/news/international/trump-israels-eisenkot-to-discuss-iran-gaza-and-syria-in-their-first-face-to-face-talks/article71844008.ece | https://www.rte.ie/news/middle-east/2026/1222/1603857-trump-eisenkot-meeting/. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+          "donnees": null,
+          "ajoute_le": "2026-12-23",
+          "publie_le": null,
+          "edition": null,
+          "enrichi_le": null
         },
         {
           "type": "sujet",
@@ -7590,6 +7644,59 @@
       "titre": "Actualité & politique française — mercredi",
       "jour": "mercredi",
       "entrees": [
+        {
+          "type": "sujet",
+          "id": "actualite-francaise-loi-de-finances-de-fin-de-gestion-2026-le",
+          "titre": "Loi de finances de fin de gestion 2026 : le déficit à 5,4 % du PIB est-il tenable ?",
+          "question": "La France parviendra-t-elle à respecter son objectif de déficit public de 5,4 % du PIB en 2026, ou des dépassements budgétaires obligeront-ils à des mesures correctives ?",
+          "tag": "Actu. française",
+          "statut": "a_traiter",
+          "validation": "valide",
+          "contexte": "La loi du 3 décembre 2026 de finances de fin de gestion pour 2026 prévoit un déficit public de 5,4 % du PIB, avec un déficit de l'État de 135,5 milliards d'euros. Des ouvertures de crédit sont prévues pour financer les dépenses de fin d'année. Le Haut Conseil des finances publiques a émis des réserves sur la crédibilité de cette prévision.",
+          "rationnel": "La question : La France parviendra-t-elle à respecter son objectif de déficit public de 5,4 % du PIB en 2026, ou des dépassements budgétaires obligeront-ils à des mesures correctives ? L'issue est ouverte car la loi de finances de fin de gestion fixe un objectif, mais les recettes et dépenses réelles peuvent dévier. L'enjeu pour un lecteur français est la crédibilité de la politique budgétaire française, qui influence les taux d'intérêt, la note souveraine et les impôts futurs.",
+          "angle": null,
+          "a_verifier": "Chiffres définitifs du déficit 2026 ; avis du Haut Conseil ; réaction des marchés.",
+          "mots_cles": [
+            "loi de finances",
+            "déficit",
+            "PIB",
+            "2026",
+            "France",
+            "budget",
+            "dette"
+          ],
+          "scenarios": {
+            "favorable": "Le déficit est inférieur à 5,4 % grâce à des recettes fiscales plus élevées que prévu. La France regagne de la crédibilité auprès des marchés, et les taux d'emprunt baissent.",
+            "stable": "Le déficit est conforme à la prévision, autour de 5,4 %. Les marchés restent vigilants, mais aucune sanction immédiate n'intervient.",
+            "degrade": "Le déficit dépasse 5,4 %, atteignant 6 % ou plus. Les agences de notation dégradent la note de la France, et les taux d'emprunt augmentent, pesant sur le budget 2027."
+          },
+          "echeance": null,
+          "sources": [
+            {
+              "titre": "Réserve fédérale — Federal Reserve Board announces that its additional capital requirement for the largest and most complex banks will be maintained at 2026 levels through December 31, 2027, until its",
+              "url": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261221a.htm"
+            },
+            {
+              "titre": "MIT Technology Review — MIT Technology Review’s most popular stories of 2026",
+              "url": "https://www.technologyreview.com/2026/12/22/1154348/mit-technology-reviews-most-popular-stories-2026/"
+            },
+            {
+              "titre": "Wall Street Journal — Opinion | A Federal Reserve for Main Street",
+              "url": "https://www.wsj.com/opinion/kevin-warsh-federal-reserve-fed-put-main-street-d613296d?mod=rss_markets_main"
+            },
+            {
+              "titre": "Vie-publique — Loi du 3 décembre 2026 de finances de fin de gestion pour 2026",
+              "url": "https://www.vie-publique.fr/loi/305234-loi-de-finances-de-fin-de-gestion-pour-2026?egn-publisher=dila_vp&egn-name=informer_rss_lois"
+            }
+          ],
+          "origine": "veille",
+          "note": "Origine : flux RSS du 2026-12-23 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 4 média(s) : MIT Technology Review, Réserve fédérale, Vie-publique, Wall Street Journal. Pays : FR, US. Registre de veille : france. Score de priorité 75/100 (rang 13). Titre d'origine : « Loi du 3 décembre 2026 de finances de fin de gestion pour 2026 ». Articles de départ : https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261221a.htm | https://www.technologyreview.com/2026/12/22/1154348/mit-technology-reviews-most-popular-stories-2026/ | https://www.wsj.com/opinion/kevin-warsh-federal-reserve-fed-put-main-street-d613296d?mod=rss_markets_main | https://www.vie-publique.fr/loi/305234-loi-de-finances-de-fin-de-gestion-pour-2026?egn-publisher=dila_vp&egn-name=informer_rss_lois. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+          "donnees": null,
+          "ajoute_le": "2026-12-23",
+          "publie_le": null,
+          "edition": null,
+          "enrichi_le": null
+        },
         {
           "type": "sujet",
           "id": "actualite-francaise-donnees-de-milliers-de-journalistes-piratees-la",
