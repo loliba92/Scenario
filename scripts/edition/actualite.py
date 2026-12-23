@@ -2567,15 +2567,22 @@ JS_LECTEUR = """<script>
     function poids(c) { return parseInt(c.getAttribute('data-poids') || '0', 10); }
     // Peu de répétitions : au plus 2 suites (affaires déjà vues les jours précédents) et 2 cartes d'un même thème par jour.
     var suites = {}, themes = {}, parJour = {}, prises = [];
-    function prendre(c) {
+    function prendre(c, toujours) {
+      if (prises.indexOf(c) >= 0) return;
       var d = c.getAttribute('data-date') || '', th = d + '|' + (c.getAttribute('data-theme') || '');
-      if ((parJour[d] || 0) >= MAX_JOUR) return;                 // au plus MAX_JOUR cartes par jour
-      if (c.querySelector('.nw-suite') && (suites[d] || 0) >= 2) return;
-      if (c.getAttribute('data-theme') && (themes[th] || 0) >= 2) return;
+      if (!toujours && (parJour[d] || 0) >= MAX_JOUR) return;                 // au plus MAX_JOUR cartes par jour
+      if (!toujours && c.querySelector('.nw-suite') && (suites[d] || 0) >= 2) return;
+      if (!toujours && c.getAttribute('data-theme') && (themes[th] || 0) >= 2) return;
       if (c.querySelector('.nw-suite')) suites[d] = (suites[d] || 0) + 1;
       if (c.getAttribute('data-theme')) themes[th] = (themes[th] || 0) + 1;
       parJour[d] = (parJour[d] || 0) + 1; prises.push(c); r.push(c);
     }
+    function lettres(t) { return String(t || '').toLowerCase().replace(/[^a-z0-9à-ÿ]/g, ''); }
+    tout.forEach(function (c) {                                  // 0. ce que cite la météo du jour est toujours montré
+      var d = c.getAttribute('data-date') || '', t = c.querySelector('.nw-titre');
+      var cite = t && ((CLIMAT[d] || {}).f || []).some(function (f) { return lettres(f[0]) === lettres(t.textContent); });
+      if (cite && age(d) < SEUILS.length) prendre(c, true);
+    });
     tout.forEach(function (c) {                                  // 1. au-dessus du seuil du jour
       var a = age(c.getAttribute('data-date') || '');
       if (a < SEUILS.length && poids(c) >= SEUILS[a]) prendre(c);
