@@ -1203,9 +1203,19 @@ def doublons_evidents(cible: list[dict], journal=print) -> int:
             meme_jour = bool(x.get("recent")) and (x.get("recent") or "")[:10] == (y.get("recent") or "")[:10]
             meme_nom = meme_jour and len(commun) >= 3 and any(frequence.get(n) == 2 for n in _noms_propres(x) & _noms_propres(y))
             seuil = 0.6 if meme_jour else 0.8        # le même jour, cinq mots porteurs communs suffisent s'ils font 60 % du titre le plus court
-            if meme_article or meme_nom or (len(commun) >= 5 and len(commun) >= seuil * min(len(mx), len(my))):
+            # Un article en commun et, le même jour, presque les mêmes mots de titre (23 décembre 2026 : « Au moins 31 morts » et
+            # « Au moins 23 morts » dans un glissement de terrain au Pérou).
+            meme_fait = meme_jour and bool(ux & uy) and len(commun) >= 3 and len(commun) >= 0.75 * min(len(mx), len(my))
+            if meme_article or meme_fait or meme_nom or (len(commun) >= 5 and len(commun) >= seuil * min(len(mx), len(my))):
                 gardee, autre = sorted((x, y), key=lambda it: (len(it.get("medias") or []), it.get("recent") or ""), reverse=True)
+                if meme_fait and not meme_article:
+                    # La fiche qui cite déjà l'article principal de l'autre, en plus du sien, est la plus à jour (bilan révisé).
+                    if _url_principale(gardee) in _urls(autre) and _url_principale(autre) not in _urls(gardee):
+                        gardee, autre = autre, gardee
+                revise = meme_fait and _url_principale(autre) in _urls(gardee) and _url_principale(gardee) not in _urls(autre)
+                textes = {c: gardee[c] for c in ("titre", "titre_fr", "en_clair") if gardee.get(c)} if revise else {}
                 absorber(gardee, autre)
+                gardee.update(textes)                  # son titre et son résumé disent le bilan révisé : l'autre fiche ne les remplace pas
                 fusionnees += 1
                 journal(f"Doublon évident fusionné : {(autre.get('titre_fr') or autre['titre'])[:60]} → {(gardee.get('titre_fr') or gardee['titre'])[:60]}")
     return fusionnees
@@ -1269,6 +1279,35 @@ def _rafraichir_date(gardee: dict, it: dict) -> None:
             for cle in ("titre", "titre_fr", "en_clair"):
                 if it.get(cle) and cle not in figees:
                     gardee[cle] = it[cle]
+
+
+def controle_fixe(donnees: dict, journal=print) -> dict[str, int]:
+    """Contrôle sans modèle (gratuit), à chaque passage : corrige ce qui se vérifie par une règle, signale le reste sans y toucher.
+    Corrigé : un article cité deux fois, une photo qui n'est plus recevable ou dont le média n'est plus cité (completer_images en cherche
+    une autre). Signalé : deux fiches du jour aux titres proches."""
+    bilan = {"liens": 0, "photos": 0, "a_verifier": 0}
+    for items in donnees["jours"].values():
+        for it in items:
+            liens = it.get("liens") or []
+            # Même article au pistage près (« #xtor=… », « utm_… ») ; les autres paramètres désignent parfois l'article : on les garde.
+            uniques = list({re.sub(r"#.*$|[?&](utm_|at_|xtor|maca)[^&#]*", "", str(l.get("url") or "")): l for l in reversed(liens)}.values())[::-1]
+            if len(uniques) < len(liens):
+                it["liens"] = uniques
+                bilan["liens"] += len(liens) - len(uniques)
+            cites = {l.get("source") for l in it.get("liens") or []} | set(it.get("medias") or [])
+            if it.get("image") and (not image_valable(it["image"].strip()) or (cites and it.get("image_source") and it["image_source"] not in cites)):
+                it.pop("image", None)
+                it.pop("image_source", None)
+                bilan["photos"] += 1
+    jour = [it for it in donnees["jours"].get(donnees.get("genere_le"), []) if not it.get("doublon_de") and not it.get("incoherent")]
+    for i, x in enumerate(jour):
+        for y in jour[i + 1:]:
+            mx, my = _mots_titre(x), _mots_titre(y)
+            if len(mx & my) >= 3 and len(mx & my) >= 0.6 * min(len(mx), len(my)):
+                bilan["a_verifier"] += 1
+                journal(f"À vérifier, titres proches : {(x.get('titre_fr') or x['titre'])[:70]} | {(y.get('titre_fr') or y['titre'])[:70]}")
+    journal("Contrôle fixe : {liens} lien(s) en double retiré(s), {photos} photo(s) retirée(s), {a_verifier} paire(s) à vérifier.".format(**bilan))
+    return bilan
 
 
 def remonter_dates_doublons(donnees: dict) -> int:
@@ -3657,6 +3696,7 @@ def main(argv=None) -> int:
     if doublons_evidents(fiches_a_comparer(donnees)):      # filet gratuit, à chaque passage : une nouvelle déjà montrée ne revient pas en « Nouveau »
         remonter_dates_doublons(donnees)
         marquer_importance(donnees["jours"].get(donnees["genere_le"], []), une_forcee())
+    etape_sans_bloquer("Contrôle fixe", controle_fixe, donnees)
     rattacher_scenarios(donnees)
     toujours_un_resume(donnees)
     if not args.dry_run:
