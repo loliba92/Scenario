@@ -1127,7 +1127,8 @@ def regrouper_doublons(donnees: dict, appel=None, journal=print) -> int:
         if len(membres) < 2:
             continue
         mots = lambda it: {m for m in norm(it.get("titre_fr") or it["titre"]).split() if len(m) >= 4}
-        membres = [it for it in membres if it is membres[0] or any(mots(it) & mots(o) for o in membres if o is not it)]       # garde : un mot en commun
+        # garde : deux mots en commun. Un seul (« Anthropic », « Niño ») réunissait deux nouvelles différentes (23 décembre 2026).
+        membres = [it for it in membres if it is membres[0] or any(len(mots(it) & mots(o)) >= 2 for o in membres if o is not it)]
         if len(membres) < 2:
             continue
         gardee = max(membres, key=lambda it: (len(it.get("medias") or []), it.get("recent") or ""))
@@ -3690,7 +3691,11 @@ def main(argv=None) -> int:
         import quiz_ia                       # à chaque passage : trois questions (facile, moyen, difficile) par actualité importante nouvelle
         etape_sans_bloquer("Quiz", quiz_ia.mettre_a_jour, donnees)
         if not relecture:
-            print("Passage de 7 h ou 18 h : contrôle de cohérence et doublons au prochain passage de 5 h ou 13 h.")
+            # Les doublons sont cherchés à chaque passage (23 décembre 2026 : des nouvelles déjà montrées revenaient en « Nouveau ») ;
+            # l'appel ne part que si les fiches ont changé. La cohérence reste aux passages de 5 h et 13 h.
+            if etape_sans_bloquer("Doublons", regrouper_doublons, donnees):
+                remonter_dates_doublons(donnees)
+                marquer_importance(donnees["jours"].get(donnees["genere_le"], []), une_forcee())
     if not args.sans_modele and not args.dry_run and relecture:
         etape_sans_bloquer("Contrôle de l'actualité", controler_actualite, donnees)   # cohérence (titre, résumé, articles) et doublons ; « À la une » recalculée
     if doublons_evidents(fiches_a_comparer(donnees)):      # filet gratuit, à chaque passage : une nouvelle déjà montrée ne revient pas en « Nouveau »

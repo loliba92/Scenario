@@ -318,7 +318,7 @@ def ecrire_candidats(doc, today, data, maxi=CANDIDATS_A_EXAMINER):
         c = dict(c)
         c["articles"] = [{**{k: a[k] for k in ("source", "titre", "lien")}, "resume": (a.get("resume") or "")[:220],
                           **({"image": a["image"]} if a.get("image") else {})}       # photo du flux : page « L'actualité »
-                         for a in c["articles"][:3]]
+                         for a in sorted(c["articles"], key=lambda x: x.get("titre") != c.get("titre_brut"))[:3]]      # l'article du titre d'abord : il reste
         cands.append(c)
     sortie = {"version": vf.SCHEMA_VERSION, "genere_le": today.isoformat(), "sources": doc["sources"],
               "prochains_sujets": sj.prochains(data, today, 7), "fusions_du_modele": doc.get("fusions", []), "candidats": cands, "deja_traites": doc["deja_traites"][:5]}

@@ -86,6 +86,7 @@
      "20 Minutes",
      "Al Jazeera",
      "BBC",
+     "BFM TV",
      "Business Insider",
      "Clubic",
      "Courrier international",
@@ -99,6 +100,7 @@
      "Le Figaro",
      "Le Monde",
      "Libération",
+     "NASA",
      "New York Times",
      "Numerama",
      "Phys.org",
@@ -864,7 +866,23 @@
      "The Guardian",
      "Washington Post"
     ],
-    "liens": [],
+    "liens": [
+     {
+      "source": "The Guardian",
+      "url": "https://www.theguardian.com/us-news/2026/dec/22/homeland-security-somali-refugees-leave-or-be-deported",
+      "titre": "US homeland security orders Somali refugees to leave country or be deported"
+     },
+     {
+      "source": "Al Jazeera",
+      "url": "https://www.aljazeera.com/news/2026/12/23/us-says-all-somali-refugees-must-leave-by-february-15-or-face-deportation?traffic_source=rss",
+      "titre": "US says all Somali refugees must leave by February 15 or face deportation"
+     },
+     {
+      "source": "Straits Times",
+      "url": "https://www.straitstimes.com/world/united-states/us-homeland-security-gives-somali-refugees-two-months-to-leave",
+      "titre": "US Homeland Security gives Somali refugees two months to leave"
+     }
+    ],
     "extraits": [],
     "contexte": "",
     "recent": "2026-12-23T04:54:18+00:00",
@@ -873,7 +891,7 @@
      "etat": "non",
      "raison": "stock"
     },
-    "note": 3,
+    "note": 4,
     "importance": "haute",
     "une": false,
     "titre_fr": "Les États-Unis disent que tous les réfugiés somaliens doivent partir d’ici le 15 février ou faire face à une expulsion",
@@ -1130,7 +1148,8 @@
     "theme": "Cinéma et séries",
     "theme_origine": "modele",
     "image": "https://www.aljazeera.com/wp-content/uploads/2026/12/afp_6b2b4ad27cc8-1797999314.jpg?resize=1920%2C1440",
-    "image_source": "Al Jazeera"
+    "image_source": "Al Jazeera",
+    "doublon_de": "clint-eastwood-legende-du-cinema-americain-est-mort-a-l-age-"
    },
    {
     "id": "guerre-en-ukraine-dix-morts-dans-des-bombardements-russes-a-",
@@ -1142,10 +1161,12 @@
      "Al Jazeera",
      "BBC",
      "BFM TV",
+     "Channel NewsAsia",
      "Deutsche Welle",
      "France 24",
      "France Info",
      "Kyiv Independent",
+     "La Libre",
      "Le Monde",
      "Libération",
      "RFI",
@@ -1166,6 +1187,11 @@
       "source": "The Guardian",
       "url": "https://www.theguardian.com/world/2026/dec/22/at-least-six-killed-in-zaporizhzhia-by-russian-attacks-as-kyiv-also-hit",
       "titre": "Russian attacks on Ukraine kill at least 10 people before Christmas truce"
+     },
+     {
+      "source": "Le Monde",
+      "url": "https://www.lemonde.fr/international/live/2026/12/23/en-direct-guerre-en-ukraine-un-mort-a-kiev-dans-une-attaque-de-missiles-plus-de-800-drones-ukrainiens-abattus-par-la-russie-avant-la-treve-de-noel_6823647_3210.html",
+      "titre": "EN DIRECT, guerre en Ukraine : un mort à Kiev dans une attaque de missiles ; plus de 800 drones ukrainiens abattus par la Russie avant la trêve de Noël"
      }
     ],
     "extraits": [
@@ -1179,7 +1205,7 @@
      "etat": "non",
      "raison": "stock"
     },
-    "note": 3,
+    "note": 4,
     "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/6a55/live/d66d9860-fead-11f1-83aa-1be806eb3ef7.jpg",
     "image_source": "BBC News",
     "titre_fr": "Dix morts dans des bombardements russes en Ukraine avant la trêve de Noël",
@@ -1417,7 +1443,8 @@
     },
     "theme_v": 3,
     "theme": "Cinéma et séries",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "doublon_de": "clint-eastwood-legende-du-cinema-americain-est-mort-a-l-age-"
    },
    {
     "id": "dominique-belpomme-cancerologue-qui-avait-alerte-sur-les-dan",
@@ -1584,7 +1611,8 @@
     },
     "theme_v": 3,
     "theme": "Cinéma et séries",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "doublon_de": "clint-eastwood-legende-du-cinema-americain-est-mort-a-l-age-"
    },
    {
     "id": "cuba-les-etats-unis-entament-des-exercices-militaires-pres-d",
@@ -2299,6 +2327,7 @@
     "domaine": "international",
     "score": 68.3,
     "medias": [
+     "BBC",
      "Nations unies",
      "The Hindu"
     ],
@@ -2312,6 +2341,11 @@
       "source": "Nations unies (en)",
       "url": "https://news.un.org/feed/view/en/story/2026/12/1169037",
       "titre": "‘We need peace to stop Ebola’: WHO chief warns of violence in DR Congo"
+     },
+     {
+      "source": "BBC World",
+      "url": "https://www.bbc.co.uk/news/videos/cqm22nj0zl2no?at_medium=RSS&at_campaign=rss",
+      "titre": "Inside the fight to stop Ebola spreading in DR Congo"
      }
     ],
     "extraits": [
@@ -2499,7 +2533,8 @@
     "theme_v": 3,
     "theme": "Ukraine et Russie",
     "theme_origine": "modele",
-    "climat_ia": true
+    "climat_ia": true,
+    "doublon_de": "ukraine-hit-first-russian-target-with-homegrown-ballistic-mi"
    },
    {
     "id": "tens-of-thousands-of-hezbollah-supporters-stage-mass-protest",
@@ -2552,7 +2587,8 @@
      "force": 2,
      "importance": 16
     },
-    "climat_ia": true
+    "climat_ia": true,
+    "doublon_de": "at-major-beirut-rally-hezbollah-chief-says-protest-movement-"
    },
    {
     "id": "us-homeland-security-orders-somali-refugees-to-leave-country",
@@ -2612,7 +2648,8 @@
      "force": 3,
      "importance": 16
     },
-    "climat_ia": true
+    "climat_ia": true,
+    "doublon_de": "us-says-all-somali-refugees-must-leave-by-february-15-or-fac"
    },
    {
     "id": "trump-confirms-deal-to-sell-historic-property-near-white-hou",
@@ -3175,7 +3212,8 @@
      "force": 2,
      "importance": 16
     },
-    "climat_ia": true
+    "climat_ia": true,
+    "doublon_de": "us-house-unanimously-passes-export-control-bill-in-emphatic-"
    },
    {
     "id": "tax-credits-for-low-income-workers-show-no-link-to-heavier-d",
@@ -3385,7 +3423,8 @@
      "force": 3,
      "importance": 0
     },
-    "climat_ia": true
+    "climat_ia": true,
+    "doublon_de": "spacex-rattrape-le-deuxieme-etage-de-sa-fusee-starship-une-d"
    },
    {
     "id": "spacex-recovered-starship-and-its-booster-together-for-the-f",
@@ -3580,9 +3619,12 @@
     "domaine": "international",
     "score": 66.3,
     "medias": [
+     "BBC",
+     "Gizmodo",
      "Hindustan Times",
      "Korea Times",
      "Sky News",
+     "South China Morning Post",
      "The Globe and Mail",
      "The Guardian"
     ],
@@ -3596,6 +3638,11 @@
       "source": "The Guardian",
       "url": "https://www.theguardian.com/us-news/2026/dec/21/congress-china-exports-ai-chips",
       "titre": "US House unanimously passes export-control bill in emphatic rebuke to Trump"
+     },
+     {
+      "source": "BBC World",
+      "url": "https://www.bbc.co.uk/news/articles/c6y88941pj2vo?at_medium=RSS&at_campaign=rss",
+      "titre": "US passes bill to ban prediction market bets on death and war"
      }
     ],
     "extraits": [
@@ -3730,7 +3777,8 @@
      "force": 3,
      "importance": 8
     },
-    "climat_ia": true
+    "climat_ia": true,
+    "doublon_de": "who-chief-says-violence-could-prolong-congo-s-ebola-outbreak"
    },
    {
     "id": "une-famille-de-singapour-une-autre-famille-au-cinema",
@@ -3864,18 +3912,20 @@
    },
    {
     "id": "clint-eastwood-legende-du-cinema-americain-est-mort-a-l-age-",
-    "titre": "Clint Eastwood, pilier du cinéma américain, est mort à l’âge de 96 ans",
+    "titre": "Clint Eastwood, iconic movie star and Oscar-winning director, dies at 96",
     "domaine": "culture-divertissement",
     "score": 100.0,
     "medias": [
      "20 Minutes",
      "ABC Australie",
+     "ANSA",
      "Al Jazeera",
      "Allociné",
      "BBC",
      "BFM TV",
      "Daily Maverick",
      "Deutsche Welle",
+     "El País",
      "Euronews",
      "Financial Times",
      "France 24",
@@ -3900,6 +3950,7 @@
      "Straits Times",
      "Stuff",
      "The Globe and Mail",
+     "The Hindu",
      "The Hollywood Reporter",
      "Télérama",
      "Variety"
@@ -3926,7 +3977,7 @@
      "Les réactions à la mort de l’acteur et réalisateur américain de 96 ans mettent en lumière l’influence de cette icône du cinéma sur de nombreuses générations, qui saluent également une personnalité à part."
     ],
     "contexte": "",
-    "recent": "2026-12-23T10:03:11+00:00",
+    "recent": "2026-12-23T10:12:04+00:00",
     "date": "2026-12-23",
     "couverture": {
      "etat": "non",
@@ -3938,8 +3989,8 @@
     "importance": "haute",
     "une": false,
     "domaine_revu": true,
-    "titre_fr": "Clint Eastwood, pilier du cinéma américain, est mort à 96 ans",
-    "en_clair": "L'acteur et réalisateur Clint Eastwood est mort à 96 ans, a annoncé sa famille. Il a marqué le cinéma américain par ses rôles emblématiques et sa carrière de producteur.",
+    "titre_fr": "Clint Eastwood, acteur et réalisateur oscarisé, meurt à 96 ans",
+    "en_clair": "Clint Eastwood, acteur et réalisateur oscarisé, est mort à 96 ans. Il laisse une œuvre majeure du cinéma américain, de ses rôles de cow-boy à ses films récompensés.",
     "titre_court": "Clint Eastwood, légende du cinéma, est mort",
     "matiere_modele": "culture-divertissement",
     "climat": {
@@ -4112,7 +4163,8 @@
     "theme_v": 3,
     "theme": "Ukraine et Russie",
     "theme_origine": "modele",
-    "climat_ia": true
+    "climat_ia": true,
+    "doublon_de": "serbie-apres-les-explosions-moscou-et-les-occidentaux-en-riv"
    },
    {
     "id": "les-etats-unis-menent-des-exercices-militaires-pres-de-cuba-",
@@ -4222,7 +4274,8 @@
     "theme_v": 3,
     "theme": "Trump et États-Unis",
     "theme_origine": "modele",
-    "climat_ia": true
+    "climat_ia": true,
+    "doublon_de": "malgre-l-embargo-des-puces-nvidia-de-derniere-generation-aur"
    },
    {
     "id": "guerre-en-ukraine-zelensky-dit-avoir-discute-avec-trump-avan",
@@ -4781,7 +4834,8 @@
     "theme_origine": "modele",
     "image": "https://ichef.bbci.co.uk/ace/branded_news/1200/cpsprodpb/1220/live/1dc0c180-fe70-11f1-b712-a9927e494361.jpg",
     "image_source": "BBC News",
-    "climat_ia": true
+    "climat_ia": true,
+    "doublon_de": "guerre-en-ukraine-dix-morts-dans-des-bombardements-russes-a-"
    },
    {
     "id": "meteor-showers-and-a-double-rainbow-your-most-stunning-weath",
@@ -4912,6 +4966,11 @@
       "source": "Channel NewsAsia (Singapour)",
       "url": "https://www.channelnewsasia.com/world/donald-trump-leaves-chip-export-curb-bill-open-6733256",
       "titre": "Trump leaves veto open for chip export curb Bill"
+     },
+     {
+      "source": "BFM",
+      "url": "https://www.bfmtv.com/economie/entreprises/defense/malgre-l-embargo-des-puces-nvidia-de-derniere-generation-auraient-ete-acheminees-clandestinement-vers-l-iran-et-retrouvees-dans-des-drones-utilises-lors-d-attaques-contre-les-forces-americaines_AD-202612230042.html",
+      "titre": "Malgré l’embargo, des puces Nvidia de dernière génération auraient été acheminées clandestinement vers l’Iran et retrouvées dans des drones utilisés lors d’attaques contre les forces américaines"
      }
     ],
     "extraits": [
@@ -5216,7 +5275,8 @@
     "theme_v": 3,
     "theme": "Proche-Orient",
     "theme_origine": "modele",
-    "climat_ia": true
+    "climat_ia": true,
+    "doublon_de": "le-premier-ministre-israelien-eisenkot-se-rend-aux-etats-uni"
    },
    {
     "id": "what-you-need-to-know-about-mers-virus-detected-in-china",
@@ -5327,7 +5387,8 @@
     "theme_v": 3,
     "theme": "Proche-Orient",
     "theme_origine": "modele",
-    "climat_ia": true
+    "climat_ia": true,
+    "doublon_de": "le-premier-ministre-israelien-eisenkot-se-rend-aux-etats-uni"
    },
    {
     "id": "inter-milan-lazio-rome-les-romains-s-offrent-la-supercoupe-d",
@@ -5582,7 +5643,8 @@
     "theme_v": 3,
     "theme": "Espace et astronomie",
     "theme_origine": "modele",
-    "climat_ia": true
+    "climat_ia": true,
+    "doublon_de": "spacex-rattrape-le-deuxieme-etage-de-sa-fusee-starship-une-d"
    },
    {
     "id": "zelensky-claims-first-successful-strike-using-ukrainian-made",
@@ -5713,6 +5775,7 @@
      "BBC",
      "BFM TV",
      "Channel NewsAsia",
+     "Courrier international",
      "Dawn",
      "Deutsche Welle",
      "Euronews",
@@ -5721,12 +5784,14 @@
      "Haaretz",
      "Hindustan Times",
      "Korea Times",
+     "La Libre",
      "La Tribune",
      "Le Devoir",
      "Le Figaro",
      "Le Monde",
      "Libération",
      "NDTV",
+     "New York Times",
      "RFI",
      "RMC Sport",
      "RTBF",
@@ -5764,7 +5829,7 @@
      "DÉCRYPTAGE - Le chef du gouvernement israélien va rencontrer pour la première fois mardi le président américain en Floride et tenter d’établir un contrat de confiance avec lui."
     ],
     "contexte": "Gadi Eisenkot est devenu Premier ministre d'Israël le 10 décembre 2026, succédant à Benyamin Nétanyahou. Il rencontre Donald Trump le 22 décembre à Mar-a-Lago, en Floride, pour la première fois.",
-    "recent": "2026-12-23T05:57:02+00:00",
+    "recent": "2026-12-23T06:58:52+01:00",
     "date": "2026-12-23",
     "couverture": {
      "etat": "non",
@@ -13637,7 +13702,8 @@
     "theme": "Cybersécurité",
     "theme_origine": "modele",
     "coherence": "58b621cb05ec",
-    "climat_ia": true
+    "climat_ia": true,
+    "doublon_de": "les-donnees-personnelles-de-clients-d-ikea-exposees-apres-un"
    },
    {
     "id": "pourquoi-emmanuel-macron-se-rend-il-au-liban-a-la-rencontre-",
@@ -15885,18 +15951,21 @@
    },
    {
     "id": "at-major-beirut-rally-hezbollah-chief-says-protest-movement-",
-    "titre": "At major Beirut rally, Hezbollah chief says protest movement has ‘no limits’",
+    "titre": "Tens of thousands of Hezbollah supporters stage mass protest in central Beirut",
     "domaine": "international",
     "score": 80.0,
     "medias": [
+     "Al Jazeera",
      "BBC",
      "Deutsche Welle",
      "Euronews",
      "Haaretz",
+     "Hindustan Times",
      "Japan Times",
      "NPR",
      "New York Times",
      "RTE",
+     "Straits Times",
      "The Globe and Mail",
      "The Guardian",
      "The Hindu"
@@ -15924,21 +15993,21 @@
      "The protests aim to pressure the government to reverse decisions outlawing its military ‌activities and prosecuting people accused of smuggling weapons on its behalf"
     ],
     "contexte": "Le 20 décembre 2026, le Hezbollah a organisé une immense manifestation à Beyrouth, rassemblant environ 200 000 personnes, pour protester contre les plans du gouvernement libanais visant à désarmer le groupe.",
-    "recent": "2026-12-21T02:00:16+00:00",
-    "date": "2026-12-21",
+    "recent": "2026-12-23T13:02:45+05:30",
+    "date": "2026-12-23",
     "couverture": {
      "etat": "non",
      "raison": "fait",
      "ref_ecartee": "Le Hezbollah peut-il faire tomber le gouvernement libanais par la rue ?"
     },
     "note": 4,
-    "titre_fr": "Lors d’un grand rassemblement à Beyrouth, le chef du Hezbollah déclare que le mouvement de protestation est « sans limites »",
+    "titre_fr": "Des dizaines de milliers de partisans du Hezbollah manifestent à Beyrouth",
     "theme": "Proche-Orient",
     "theme_origine": "modele",
     "theme_v": 3,
     "importance": "haute",
     "une": false,
-    "en_clair": "Le 20 décembre 2026, le Hezbollah a organisé une immense manifestation à Beyrouth, rassemblant environ 200 000 personnes, pour protester contre les plans du gouvernement libanais visant à désarmer le groupe.",
+    "en_clair": "Plus de 150 000 partisans du Hezbollah ont manifesté à Beyrouth. Ce rassemblement intervient dans un contexte de confrontation inédite avec l'État libanais.",
     "resume_source": true,
     "climat": {
      "sens": "off",
@@ -15951,15 +16020,19 @@
    },
    {
     "id": "les-donnees-personnelles-de-clients-d-ikea-exposees-apres-un",
-    "titre": "Les données personnelles de clients d'Ikea exposées après une cyberattaque",
+    "titre": "Michel-Édouard Leclerc revient sur la cyberattaque dont a été victime le groupe E.Leclerc",
     "domaine": "economie-entreprises",
     "score": 77.5,
     "medias": [
      "20 Minutes",
+     "BFM",
+     "BFM TV",
      "France Info",
      "La Libre",
      "Le Devoir",
      "Le Figaro",
+     "Le Monde Informatique",
+     "Libération",
      "Radio-Canada"
     ],
     "liens": [
@@ -15972,6 +16045,11 @@
       "source": "France Info",
       "url": "https://www.franceinfo.fr/internet/securite-sur-internet/cyberattaques/les-donnees-personnelles-de-clients-d-ikea-exposees-apres-une-cyberattaque_8338727.html#xtor=RSS-3-[lestitres]",
       "titre": "Les données personnelles de clients d'Ikea exposées après une cyberattaque"
+     },
+     {
+      "source": "Libération",
+      "url": "https://www.liberation.fr/economie/economie-numerique/le-groupe-e-leclerc-victime-dune-cyberattaque-visant-les-donnees-des-clients-de-son-programme-de-fidelite-20261220_2C2G2QXIEJGW5IWLC27B74IZ3M/",
+      "titre": "Le groupe E. Leclerc victime d’une cyberattaque visant les données des clients de son programme de fidélité"
      }
     ],
     "extraits": [
@@ -15979,8 +16057,8 @@
      "L'attaque en ligne a visé un prestataire du géant de l'ameublement, Yotpo, compromettant les données de clients dans plusieurs pays."
     ],
     "contexte": "",
-    "recent": "2026-12-21T11:50:07-05:00",
-    "date": "2026-12-21",
+    "recent": "2026-12-22T07:57:38+00:00",
+    "date": "2026-12-22",
     "couverture": {
      "etat": "non",
      "raison": "stock"
@@ -15990,8 +16068,8 @@
     "image_source": "France Info",
     "importance": "normale",
     "une": false,
-    "titre_fr": "Ikea : une cyberattaque expose les données personnelles de clients",
-    "en_clair": "Une cyberattaque a visé un prestataire d'Ikea, Yotpo, compromettant les noms et adresses e-mail des clients ayant publié des avis en ligne. Les données personnelles de clients de plusieurs pays ont ainsi été exposées.",
+    "titre_fr": "Cyberattaque chez E.Leclerc : les données clients du programme de fidélité visées",
+    "en_clair": "Le groupe E.Leclerc a été victime d'une cyberattaque visant les données des clients de son programme de fidélité. L'incident est maîtrisé et les informations bancaires ne sont pas concernées.",
     "titre_court": "Cyberattaque chez Ikea expose des données clients",
     "matiere_modele": "economie-entreprises",
     "climat": {
@@ -32701,6 +32779,5 @@
     "coherence": "affc394eae6b"
    }
   ]
- },
- "doublons_vus": "3a1e729b7c9d"
+ }
 }
