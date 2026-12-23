@@ -2553,7 +2553,7 @@ def climat_pour_lecteur(jours_max: int = 8, donnees: dict | None = None) -> str:
             d = domaines.get(j)
             if d:
                 fiche["d"] = [[nom, x["i"], x["g"], x["t"], [t for _, t in x["off"]], [t for _, t in x["on"]], x["v"]] if x else [nom]
-                              for cle, nom in climat_page.DOMAINES_METEO for x in [d.get(cle)]]      # une case par domaine, même vide : pas de trou
+                              for cle in climat_page.tuiles(d) for nom, x in [(dict(climat_page.DOMAINES_METEO)[cle], d.get(cle))]]
     return '<script type="application/json" id="climat-jours">' + json.dumps(sortie, ensure_ascii=False).replace("</", "<\\/") + "</script>"
 
 
@@ -3274,7 +3274,8 @@ CSS_PAGE = """
   .lect-jc .jc-l2{ margin-top:22px; }
   .jc-doms{ display:grid; grid-template-columns:repeat(6,1fr); gap:6px; margin-top:18px; }
   .jc-dom{ grid-column:span 2; } .jc-dom:nth-child(-n+2){ grid-column:span 3; }
-  @media (min-width:700px){ .jc-doms{ grid-template-columns:repeat(5,1fr); } .jc-dom, .jc-dom:nth-child(-n+2){ grid-column:auto; } }
+  .jc-dom:nth-child(3):last-child{ grid-column:span 6 !important; } .jc-dom:nth-child(3):nth-last-child(2), .jc-dom:nth-child(4):last-child{ grid-column:span 3 !important; }
+  @media (min-width:700px){ .jc-doms{ grid-template-columns:none; grid-auto-flow:column; grid-auto-columns:minmax(0,1fr); } .jc-doms .jc-dom{ grid-column:auto !important; } }
   .jc-dom{ min-width:0; padding:8px 2px; border:2px solid rgba(255,255,255,.14); border-radius:12px; background:rgba(255,255,255,.05); color:var(--paper); font:inherit; cursor:pointer; }
   .jc-dom span{ display:block; font-size:.68rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; } .jc-dom b{ display:block; font-size:1.05rem; white-space:nowrap; } .jc-dom i{ font-style:normal; }
   .jc-dom[aria-pressed="true"]{ border-color:var(--gold); }
@@ -3290,14 +3291,28 @@ CSS_PAGE = """
     .lect-jc .jc-ico{ font-size:2.2rem; } .lect-jc .jc-temp{ font-size:3.2rem; } .lect-jc .jc-txt{ flex:1 1 0; min-width:0; }
     .lect-jc .jc-titre{ font-size:1.05rem; margin:0; } .lect-jc .jc-phrase{ display:none; }
     .lect-jc .jc-ligne{ margin:2px 0 0; justify-content:flex-start; }
-    .lect-jc .jc-doms{ grid-template-columns:repeat(5,minmax(0,1fr)); gap:4px; margin-top:8px !important; }
-    .lect-jc .jc-dom{ grid-column:auto; padding:6px 0; }
+    .lect-jc .jc-doms{ grid-template-columns:none; grid-auto-flow:column; grid-auto-columns:minmax(0,1fr); gap:4px; margin-top:8px !important; }
+    .lect-jc .jc-doms .jc-dom{ grid-column:auto !important; padding:6px 0; }
     .jc-dom span{ font-size:.6rem; } .jc-dom b{ font-size:.86rem; } .jc-dom i{ display:block; font-size:1.2rem; } .jc-dom em{ font-size:.62rem; }
     .lect-jc .jc-l2{ margin:10px 0 2px; }
     .lect-jc .jc-fac li{ padding:6px 0; font-size:.9rem; line-height:1.3; }
     .lect-jc .jc-fac li > span:last-child{ display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
     .lect-jc .jc-pied{ margin-top:6px; padding-top:8px; }
   }
+  @media (max-width:699px) and (min-height:720px){          /* téléphone assez haut : on profite de la place ; France et International en grand (demande du propriétaire, 23 décembre 2026) */
+    .lect-jc.lect-jc .jc-ico{ font-size:2.8rem; } .lect-jc.lect-jc .jc-temp{ font-size:4.2rem; } .lect-jc.lect-jc .jc-titre{ font-size:1.25rem; }
+    .lect-jc.lect-jc .jc-doms{ grid-template-columns:repeat(6,minmax(0,1fr)); grid-auto-flow:row; grid-auto-columns:auto; gap:6px; }
+    .lect-jc.lect-jc .jc-doms .jc-dom{ grid-column:span 2 !important; padding:4px 2px; } .lect-jc.lect-jc .jc-doms .jc-dom:nth-child(-n+2){ grid-column:span 3 !important; padding:3px 2px; }
+    .lect-jc.lect-jc .jc-doms .jc-dom:nth-child(3):last-child{ grid-column:span 6 !important; } .lect-jc.lect-jc .jc-doms .jc-dom:nth-child(3):nth-last-child(2), .lect-jc.lect-jc .jc-doms .jc-dom:nth-child(4):last-child{ grid-column:span 3 !important; }
+    .lect-jc.lect-jc .jc-dom span{ font-size:.72rem; } .lect-jc.lect-jc .jc-dom b{ font-size:1rem; } .lect-jc.lect-jc .jc-dom i{ display:inline; font-size:1rem; }
+    .lect-jc.lect-jc .jc-dom em{ font-size:.66rem; }
+    .lect-jc.lect-jc .jc-dom:nth-child(-n+2) span{ font-size:1rem; font-weight:600; } .lect-jc.lect-jc .jc-dom:nth-child(-n+2) b{ font-size:2.1rem; line-height:1.2; }
+    .lect-jc.lect-jc .jc-dom:nth-child(-n+2) i{ font-size:1.8rem; } .lect-jc.lect-jc .jc-dom:nth-child(-n+2) em{ font-size:.85rem; }
+    /* marges resserrées pour que la frise reste visible */
+    .lect-jc.lect-jc .jc-fac li{ padding:4px 0; font-size:.95rem; } .lect-jc.lect-jc{ padding-top:2px; } .lect-jc.lect-jc .jc-ligne{ margin-top:0; }
+    .lect-jc.lect-jc .jc-doms{ margin-top:4px !important; } .lect-jc.lect-jc .jc-l2{ margin-top:7px; } .lect-jc.lect-jc .jc-pied{ margin-top:2px; padding-top:5px; }
+  }
+  @media (max-width:699px) and (min-height:820px){ .lect-jc.lect-jc .jc-phrase{ display:block; font-size:.9rem; margin-top:2px; } }
   @media (min-width:700px) and (max-height:900px){
     .lect-scene .lect-jc{ padding-top:10px; } .lect-jc .jc-meteo{ flex-wrap:nowrap; margin:0; } .lect-jc .jc-txt{ flex:1 1 0; }
     .lect-jc .jc-temp{ font-size:3.8rem; } .lect-jc .jc-ico{ font-size:2.8rem; } .lect-jc .jc-titre{ font-size:1.3rem; }
