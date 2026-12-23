@@ -154,7 +154,15 @@ ACCUEIL_THEMES = 5          # l'accueil ne montre que les thèmes les plus suivi
 
 
 DOMAINES_METEO = (("france", "France"), ("international", "International"), ("politique-institutions", "Politique"),
-                  ("economie-entreprises", "Économie"), ("sciences-environnement", "Sciences"))
+                  ("economie-entreprises", "Économie"), ("sciences-environnement", "Sciences"), ("tech-numerique", "Tech"),
+                  ("culture-divertissement", "Culture"), ("sport", "Sport"))
+AUTRES_AFFICHES = 3          # après France et International : les trois domaines qui pèsent le plus ce jour-là (ils changent d'un jour à l'autre)
+
+
+def tuiles(jour: dict) -> list[str]:
+    """Les domaines montrés pour un jour : France, International, puis les trois autres qui pèsent le plus."""
+    autres = [cle for cle, _ in DOMAINES_METEO[2:] if cle in jour]
+    return ["france", "international"] + sorted(autres, key=lambda c: -jour[c]["p"])[:AUTRES_AFFICHES]
 
 
 def _poids(it: dict) -> int:
@@ -202,7 +210,7 @@ def donnees_domaines(donnees: dict) -> dict:
                 its = [it for it in par_jour[j] if concerne_france(it)]
             else:                              # « International » : hors ce qui concerne la France, pour pouvoir comparer
                 its = [it for it in par_jour[j] if it.get("domaine") == cle and not (cle == "international" and concerne_france(it))]
-            if len(its) < (MIN_FRANCE if cle == "france" else MIN_PAR_THEME):
+            if len(its) < (MIN_PAR_THEME if cle == "international" else MIN_FRANCE):
                 continue
             its.sort(key=lambda it: -_poids(it))
             total = sum(map(_poids, its))
@@ -210,7 +218,7 @@ def donnees_domaines(donnees: dict) -> dict:
                 continue
             s = round(100 * sum(_poids(it) for it in its if it["climat"]["sens"] == "on") / total)
             ico, titre, _phrase = climat.meteo(s)
-            jour[cle] = {"s": s, "g": climat.temperature(s), "i": ico, "t": titre.replace(" sur l’actualité", ""), "n": len(its),
+            jour[cle] = {"s": s, "g": climat.temperature(s), "i": ico, "t": titre.replace(" sur l’actualité", ""), "n": len(its), "p": total,
                          **{c: [[it["id"], it.get("titre_court") or it.get("titre_fr") or it["titre"]]
                                 for it in its if it["climat"]["sens"] == c][:3] for c in ("off", "on")}}
         if jour:
@@ -227,7 +235,7 @@ def donnees_domaines(donnees: dict) -> dict:
 CSS_DOMAINES = '''<style>
 .md-jours{display:flex;gap:4px;margin:12px 0}.md-jours button{flex:1;min-width:0;background:transparent;border:2px solid rgba(128,128,128,.25);border-radius:12px;color:inherit;padding:6px 0;font:600 .72rem inherit;cursor:pointer}
 .md-jours b{display:block;font-size:.95rem}.md-jours button.ici{border-color:var(--gold);color:var(--gold)}
-.md-carte{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}.md-tu{grid-column:span 2;min-width:0}.md-tu:nth-child(-n+2){grid-column:span 3}@media(min-width:640px){.md-carte{grid-template-columns:repeat(5,1fr)}.md-tu,.md-tu:nth-child(-n+2){grid-column:auto}}
+.md-carte{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}.md-tu{grid-column:span 2;min-width:0}.md-tu:nth-child(-n+2){grid-column:span 3}.md-tu:nth-child(3):last-child{grid-column:span 6}.md-tu:nth-child(3):nth-last-child(2),.md-tu:nth-child(4):last-child{grid-column:span 3}@media(min-width:640px){.md-carte{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:1fr}.md-carte .md-tu{grid-column:auto}}
 .md-tu{display:flex;flex-direction:column;text-align:left;border:2px solid transparent;border-radius:18px;padding:14px;color:#efe9dc;background:#2a313c;font:inherit;cursor:pointer}
 .md-tu.ici{border-color:var(--gold)}.md-tu strong{font-size:.95rem}.md-ico{font-size:2.6rem;line-height:1.3}.md-deg{font:700 2.4rem "Fraunces",Georgia,serif;line-height:1.1}.md-v{font-size:.75rem;opacity:.8}
 .md-tend{font:700 .85rem "JetBrains Mono",monospace;white-space:nowrap}.md-haut{color:#ff6b5b}.md-bas{color:#6f9dff}.md-eg{opacity:.7}
@@ -254,8 +262,10 @@ JS_DOMAINES = '''<script>
       b.appendChild(el('b', '', q.getDate())); b.appendChild(el('span', '', q.toLocaleDateString('fr-FR', { weekday: 'short' })));
       b.onclick = function () { j = d; rendre(); }; jours.appendChild(b);
     });
-    if (!D[j][k]) k = Object.keys(D[j])[0];
-    N.forEach(function (n) {
+    var vus = N.slice(0, 2).concat(N.slice(2).filter(function (n) { return D[j][n[0]]; })
+      .sort(function (a, b) { return D[j][b[0]].p - D[j][a[0]].p; }).slice(0, 3));      // France, International, puis les trois qui pèsent le plus
+    if (!D[j][k] || !vus.some(function (n) { return n[0] === k; })) k = vus.filter(function (n) { return D[j][n[0]]; })[0][0];
+    vus.forEach(function (n) {
       var x = D[j][n[0]], b = el('button', 'md-tu' + (n[0] === k ? ' ici' : '')); b.type = 'button'; b.appendChild(el('strong', '', n[1]));
       if (!x) { b.disabled = true; b.appendChild(el('span', 'md-v', 'Trop peu de nouvelles')); carte.appendChild(b); return; }
       b.appendChild(el('span', 'md-ico', x.i)); b.appendChild(el('span', 'md-deg', x.g + '°')); b.appendChild(tendance(x.v)); b.appendChild(el('span', 'md-v', x.t + ' · ' + x.n + ' actus'));

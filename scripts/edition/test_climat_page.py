@@ -72,6 +72,14 @@ class MeteoDomainesTest(unittest.TestCase):
         self.assertIn('id="domaines"', p.meteo_domaines({"genere_le": "2026-12-23T07:00:00+01:00", "jours": {"2026-12-23": its}}))
 
 
+class TuilesTest(unittest.TestCase):
+    def test_france_international_puis_les_trois_plus_lourds(self):
+        jour = {"politique-institutions": {"p": 5}, "economie-entreprises": {"p": 2}, "sciences-environnement": {"p": 9},
+                "culture-divertissement": {"p": 7}, "international": {"p": 1}}
+        self.assertEqual(p.tuiles(jour), ["france", "international", "sciences-environnement", "culture-divertissement",
+                                          "politique-institutions"])
+
+
 class FranceTest(unittest.TestCase):
     def test_un_sujet_francais_sort_de_l_international(self):
         self.assertTrue(p.concerne_france({"domaine": "international", "titre_fr": "Macron au Liban", "medias": ["BBC"]}))
