@@ -192,3 +192,8 @@ recherche.
 **Reste ouvert** : l'utilisateur envisage un autre modèle spécifiquement
 plus fort en recherche (pas nécessairement un simple retour au statu quo
 d'avant le 18) — pas encore choisi, voir `docs/BACKLOG.md` ticket B152.
+
+## Recherche de doublons : retour sur Gemini (23 décembre 2026)
+
+DeepSeek réunissait des nouvelles sans rapport (Yémen et Irak, deux visites de musée). `MODELE_DOUBLONS = google/gemini-3.7-flash`
+dans `scripts/edition/actualite.py` ; la recherche tourne à chaque passage (environ 0,012 $ l'appel).
