@@ -25,6 +25,7 @@ import argparse
 import difflib
 import hashlib
 import datetime as dt
+import functools
 import html
 import json
 import os
@@ -375,6 +376,17 @@ def est_direct(titre: str) -> bool:
 # Médias dont la photo ne se charge pas de façon fiable chez le lecteur (signalé par le propriétaire) : l'article reste cité,
 # la carte prend la photo d'un autre média du sujet. Ajouter un domaine ici suffit à l'écarter.
 PHOTOS_ECARTEES = ("japantimes.co.jp",)
+
+
+@functools.lru_cache(maxsize=1)
+def medias_francophones() -> frozenset:
+    """Noms des médias en français, tirés du tableau des sources de la veille (rien à tenir à jour ici)."""
+    import veille_flux
+    return frozenset(x["nom"].split(" — ")[0].strip().lower() for x in veille_flux.SOURCES if x["langue"] == "fr")
+
+
+def est_francophone(source: str) -> bool:
+    return (source or "").split(" — ")[0].strip().lower() in medias_francophones()
 
 
 def image_valable(url: str) -> bool:
@@ -1690,12 +1702,15 @@ MEDIAS_DE_REFERENCE = ["le monde", "libération", "liberation", "le figaro", "fr
 
 
 def lien_principal(uniques: list[dict]) -> dict:
-    """Le lien mis en avant : le premier média de référence présent, sinon le premier de la liste."""
-    for ref in MEDIAS_DE_REFERENCE:
-        for l in uniques:
-            if (l.get("source") or "").lower().startswith(ref):
-                return l
-    return uniques[0]
+    """Le lien mis en avant : un média français d'abord (de référence s'il y en a un), sinon un média de référence, sinon le premier."""
+    francais = [l for l in uniques if est_francophone(l.get("source"))]
+    for groupe in (francais, uniques):
+        for ref in MEDIAS_DE_REFERENCE:
+            for l in groupe:
+                if (l.get("source") or "").lower().startswith(ref):
+                    return l
+        if groupe:
+            return groupe[0]
 
 
 def anciennete(item: dict, aujourdhui: dt.date) -> str:
