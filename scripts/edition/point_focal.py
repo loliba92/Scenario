@@ -128,6 +128,35 @@ def point_auto(im) -> tuple[int, int]:
     return round((ix + .5) / 48 * 100), round((iy + .5) / 32 * 100)
 
 
+PROMPT_PERSONNES = ("Combien de personnes voit-on sur cette photo ? Compte toute personne reconnaissable, même de profil ou coupée "
+                    "par le bord, sans compter une foule floue au loin. Réponds uniquement en JSON : {\"n\": nombre}.")
+
+
+def nombre_de_personnes(chemin, cle: str | None = None) -> int | None:
+    """Nombre de personnes sur une photo, demandé au modèle de vision (les visages de profil échappent à la détection
+    locale). None si le modèle n'a pas pu répondre."""
+    cle = cle or os.environ.get("OPENROUTER_API_KEY")
+    if not cle:
+        return None
+    try:
+        with open(chemin, "rb") as f:
+            im = _ouvrir(f.read())
+        buf = io.BytesIO()
+        im.save(buf, "JPEG", quality=80)
+        corps = {"model": MODELE, "temperature": 0, "max_tokens": 600, "response_format": {"type": "json_object"},
+                 "messages": [{"role": "user", "content": [
+                     {"type": "text", "text": PROMPT_PERSONNES},
+                     {"type": "image_url", "image_url": {"url": "data:image/jpeg;base64," + base64.b64encode(buf.getvalue()).decode()}}]}]}
+        req = urllib.request.Request(URL_API, data=json.dumps(corps).encode(),
+                                     headers={"Content-Type": "application/json", "Authorization": f"Bearer {cle}"})
+        with urllib.request.urlopen(req, timeout=60) as r:
+            rep = json.load(r)
+        return int(json.loads(rep["choices"][0]["message"]["content"])["n"])
+    except Exception as err:  # noqa: BLE001 — jamais bloquant
+        print(f"[point-focal] personnes non comptées ({type(err).__name__})")
+        return None
+
+
 def demander_au_modele(im, cle: str) -> tuple[int, int] | None:
     buf = io.BytesIO()
     im.save(buf, "JPEG", quality=80)

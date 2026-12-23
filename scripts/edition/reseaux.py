@@ -319,7 +319,27 @@ def note_photo(photo: Path) -> float:
     return n
 
 
-def meilleure_photo(it: dict, dest: Path, telecharger=None, lire=None) -> Path | None:
+def est_hommage(it: dict) -> bool:
+    sys.path.insert(0, str(ROOT / "scripts" / "social"))
+    import generate_actualite_image as g
+    return any(g.est_deces(it.get(c) or "") for c in ("titre_court", "titre_fr", "titre"))
+
+
+def une_seule_personne(photo: Path) -> bool:
+    """Pour un décès : la photo ne montre qu'une personne. Sans réponse du modèle, la détection locale des visages."""
+    import point_focal
+    n = point_focal.nombre_de_personnes(photo)
+    if n is None:
+        try:
+            from PIL import Image
+            with Image.open(photo) as im:
+                n = point_focal.nombre_de_visages(im)
+        except Exception:  # noqa: BLE001
+            return False
+    return n == 1
+
+
+def meilleure_photo(it: dict, dest: Path, telecharger=None, lire=None, seule=une_seule_personne) -> Path | None:
     """La photo la plus nette parmi celles des articles de la fiche. Celle de l'article le plus proche du titre est gardée
     si elle est assez grande ; sinon on regarde les autres, et le crédit suit la photo choisie."""
     telecharger = telecharger or telecharger_photo
@@ -329,7 +349,11 @@ def meilleure_photo(it: dict, dest: Path, telecharger=None, lire=None) -> Path |
             lire = lambda u: fetch_og_image(u, timeout=6)    # noqa: E731
         except Exception:  # noqa: BLE001
             lire = lambda u: ""                              # noqa: E731
+    hommage = est_hommage(it)                                # décès : une seule personne sur la photo, sinon pas de photo
     retenue = telecharger(photo_grande(photo_de(it)), dest)
+    if retenue and hommage and not seule(dest):
+        retenue = None
+        dest.unlink(missing_ok=True)
     note = note_photo(dest) if retenue else 99.0
     essai = dest.with_suffix(".essai")
     for lien in [l for l in liens_par_proximite(it) if not est_revue_de_presse(l)][:ESSAIS_PHOTO]:
@@ -339,7 +363,7 @@ def meilleure_photo(it: dict, dest: Path, telecharger=None, lire=None) -> Path |
         if not a.image_valable(url) or not telecharger(photo_grande(url), essai):
             continue
         n = note_photo(essai)
-        if n < note * 0.8:                                   # il faut un vrai gain pour changer de photo
+        if n < note * 0.8 and (not hommage or seule(essai)):   # il faut un vrai gain pour changer de photo
             essai.replace(dest)
             retenue, note = dest, n
             it["image"], it["image_source"] = url, lien.get("source") or ""

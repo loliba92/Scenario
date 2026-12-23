@@ -500,6 +500,26 @@ class MeilleurePhotoTest(unittest.TestCase):
         self.assertEqual((it["image"], it["image_source"]), ("https://b.fr/g.jpg", "B"))
 
 
+class HommageUneSeulePersonneTest(unittest.TestCase):
+    def test_pour_un_deces_une_photo_a_deux_est_refusee(self):
+        import tempfile
+        from PIL import Image
+        tailles = {"https://a.fr/duo.jpg": (1500, 1200), "https://b.fr/seul.jpg": (900, 700)}
+        vu = {}
+
+        def telecharger(url, dest):
+            Image.new("RGB", tailles[url]).save(dest, "JPEG")
+            vu[str(dest)] = url
+            return dest
+        it = {"titre": "Clint Eastwood est mort à 96 ans", "image": "https://a.fr/duo.jpg", "image_source": "A",
+              "liens": [{"source": "A", "url": "https://a.fr/1", "titre": "Clint Eastwood est mort à 96 ans"},
+                        {"source": "B", "url": "https://b.fr/1", "titre": "Clint Eastwood est mort à 96 ans"}]}
+        with tempfile.TemporaryDirectory() as d:
+            r.meilleure_photo(it, Path(d) / "x.photo", telecharger, lambda u: "https://b.fr/seul.jpg" if "b.fr" in u else "https://a.fr/duo.jpg",
+                              seule=lambda p: "seul" in vu[str(p)])
+        self.assertEqual((it["image"], it["image_source"]), ("https://b.fr/seul.jpg", "B"))
+
+
 class FormatDecesTest(unittest.TestCase):
     def test_un_deces_n_est_ni_un_bilan_ni_un_proces(self):
         sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "social"))
