@@ -2,6 +2,31 @@
   "_comment": "Revue de presse — un objet par jour, articles croisés pendant la recherche éditoriale (docs/routine-prompt.md, étape 3), jamais liés au sujet du jour lui-même. Champ 'image' = og:image du média d'origine (hotlink assumé, jamais téléchargée/hébergée chez nous — voir docs/routine-prompt.md pour le choix et ses limites) ; laisser vide si l'article n'a pas d'image exploitable. Régénère sources.html avec scripts/seo/generate_sources_page.py après chaque ajout. Domaines : voir la liste fermée de docs/tags.md.",
   "days": [
     {
+      "date": "2026-12-23",
+      "articles": [
+        {
+          "title": "SpaceX places first Starship booster on Florida launch pad ahead of testing",
+          "source": "Spaceflight Now",
+          "url": "https://spaceflightnow.com/2026/12/18/spacex-places-first-starship-booster-on-florida-launch-pad-ahead-of-testing/",
+          "image": "https://spaceflightnow.com/wp-content/uploads/2026/12/20261217-2Super-Heavy-at-Pad.jpg",
+          "lang": "en",
+          "domain": "sciences",
+          "summary": "SpaceX a installé son premier booster Super Heavy sur le pas de tir LC-39A en Floride en vue des tests de remplissage et de tirs statiques.",
+          "read_minutes": 4
+        },
+        {
+          "title": "SpaceX aims to cap Starship flight with unprecedented rocket recovery",
+          "source": "Reuters",
+          "url": "https://www.investing.com/news/stock-market-news/spacex-aims-to-cap-starship-flight-with-unprecedented-rocket-recovery-5099828",
+          "image": null,
+          "lang": "en",
+          "domain": "sciences",
+          "summary": "Point sur la trajectoire orbitale de Starship et les défis d'ingénierie posés par la réutilisation intégrale des deux étages.",
+          "read_minutes": 3
+        }
+      ]
+    },
+    {
       "date": "2026-12-22",
       "articles": [
         {
