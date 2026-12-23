@@ -518,7 +518,7 @@
      "titre": "L'explosion d'une usine de TNT en Serbie fait 20 morts, la piste russe évoquée",
      "sens": "off",
      "facteur": "avis du modèle",
-     "part": 7
+     "part": 8
     },
     {
      "id": "drone-strike-in-iraq-kills-at-least-four-as-iran-hits-kuwait",
@@ -543,9 +543,9 @@
    "variation": -5
   },
   "2026-12-23": {
-   "score": 32,
+   "score": 34,
    "etiquette": "Prudence",
-   "nb": 55,
+   "nb": 60,
    "cote": "off",
    "facteurs": [
     {
@@ -553,21 +553,21 @@
      "titre": "Dix morts dans des bombardements russes en Ukraine avant la trêve de Noël",
      "sens": "off",
      "facteur": "avis du modèle",
-     "part": 8
+     "part": 7
     },
     {
      "id": "ukraine-nouvelles-frappes-russes-sur-kiev-et-zaporijjia-a-qu",
      "titre": "Nouvelles frappes russes sur Kiev et Zaporijjia avant la trêve de Noël",
      "sens": "off",
      "facteur": "avis du modèle",
-     "part": 6
+     "part": 5
     },
     {
      "id": "what-to-know-about-the-mysterious-new-mers-cases-in-china",
      "titre": "Trois cas de MERS détectés en Chine, dont un mortel, sans lien identifié",
      "sens": "off",
      "facteur": "avis du modèle",
-     "part": 5
+     "part": 4
     }
    ],
    "cotes": {
@@ -577,12 +577,12 @@
      "Trois cas de MERS détectés en Chine, dont un mortel, sans lien identifié"
     ],
     "on": [
+     "SpaceX rattrape le deuxième étage de sa fusée Starship, une double récupération inédite",
      "SpaceX récupère les deux étages de sa mégafusée Starship, une première",
-     "SpaceX récupère pour la première fois le vaisseau Starship et son propulseur",
-     "Trump écarte un plan d'attaque immédiat contre l'Iran après sa rencontre avec Eisenkot"
+     "Le Kenya se déclare libre d'Ebola après 42 jours sans nouveau cas"
     ]
    },
-   "variation": 19
+   "variation": 21
   }
  }
 }

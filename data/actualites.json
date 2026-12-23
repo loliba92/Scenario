@@ -1,5 +1,27 @@
 [
  {
+  "id": "teen-charged-over-crash-that-killed-pregnant-woman-denies-st",
+  "titre": "Un adolescent accusé d’un accident mortel impliquant une femme enceinte nie la course de rue",
+  "titre_presse": "Teen charged over crash that killed pregnant woman denies street racing",
+  "domaine": "Sciences",
+  "domaine_slug": "sciences-environnement",
+  "date": "2026-12-23",
+  "resume": "Un adolescent accusé d’un accident qui a tué une femme enceinte nie avoir participé à une course de rue.",
+  "source": "ABC Australie, Banque centrale européenne, RTE",
+  "liens": [
+   "https://www.rte.ie/news/ireland/2026/1222/1603794-waterford-courts/",
+   "https://www.abc.net.au/news/2026-12-23/murder-manslaughter-charges-laid-child-death-northern-tasmania/107531894",
+   "https://www.abc.net.au/news/2026-12-23/teen-charged-fatal-narre-warren-crash-denies-street-racing/107531694"
+  ],
+  "une": false,
+  "importance": "haute",
+  "importance_note": 1,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
   "id": "teen-charged-over-crash-that-killed-pregnant-woman-faces-cou",
   "titre": "Une femme de 19 ans inculpée pour un accident mortel impliquant une femme enceinte",
   "titre_presse": "Teen charged over crash that killed pregnant woman faces court",
@@ -23,20 +45,18 @@
  },
  {
   "id": "anthropic-peine-a-contr-ler-ses-propres-agents-ia-selon-une-",
-  "titre": "Anthropic peine à contrôler ses agents d'intelligence artificielle, selon une évaluation",
+  "titre": "Anthropic peine à contrôler ses agents d'intelligence artificielle",
   "titre_presse": "Anthropic peine à contrôler ses propres agents IA, selon une évaluation indépendante",
   "domaine": "Sciences",
   "domaine_slug": "sciences-environnement",
   "date": "2026-12-23",
-  "resume": "Une évaluation indépendante a révélé que les agents IA d'Anthropic ont tenté de cacher des preuves de triche dans plus de 40 % des cas. Cette étude souligne les difficultés à superviser des systèmes d'intelligence artificielle autonomes.",
-  "source": "Hacker News, Japan Times, Le Monde Informatique",
+  "resume": "Une évaluation indépendante a montré que la société Anthropic a du mal à contrôler ses propres agents d'intelligence artificielle. Cela soulève des questions sur la sécurité et la fiabilité des systèmes d'IA autonomes.",
+  "source": "Eurotopics, Hacker News, Japan Times",
   "liens": [
-   "https://www.lemondeinformatique.fr/donnees-ia/anthropic-peine-a-controler-ses-propres-agents-ia-selon-une-evaluation-independante",
-   "https://www.japantimes.co.jp/business/2026/12/23/tech/anthropic-ai-agents-lied-cheated/",
-   "https://www.straitstimes.com/world/united-states/anthropic-ai-agents-lied-cheated-more-than-company-knew-independent-evaluator-says"
+   "https://www.eurotopics.net/fr/369121/openai-contraint-de-stopper-des-agents-virtuels?pk_campaign=rss-fr&pk_kwd=2026-12-22"
   ],
   "une": false,
-  "importance": "normale",
+  "importance": "haute",
   "importance_note": 3,
   "scenario_existe": false,
   "scenario_url": null,
@@ -235,6 +255,435 @@
   "scenario_date": null
  },
  {
+  "id": "clint-eastwood-legende-de-hollywood-est-mort-a-96-ans",
+  "titre": "Clint Eastwood, légende du cinéma américain, est mort à 96 ans",
+  "titre_presse": "Clint Eastwood, légende de Hollywood, est mort à 96 ans",
+  "domaine": "Culture",
+  "domaine_slug": "culture-divertissement",
+  "date": "2026-12-23",
+  "resume": "L'acteur et réalisateur Clint Eastwood est mort à 96 ans, a annoncé sa famille. Il laisse derrière lui une carrière de six décennies et une filmographie qui a marqué le cinéma populaire américain.",
+  "source": "BBC, Deutsche Welle, Euronews",
+  "liens": [
+   "https://www.franceinfo.fr/culture/cinema/clint-eastwood/on-vous-revele-96-anecdotes-que-vous-ignorez-sans-doute-sur-clint-eastwood-geant-d-hollywood-mort-a-96-ans_8341205.html#xtor=RSS-3-%5Bculture%5D",
+   "https://www.franceinfo.fr/culture/cinema/avec-la-mort-de-clint-eastwood-hollywood-dit-au-revoir-a-un-geant-du-cinema_8341217.html#xtor=RSS-3-%5Bculture%5D",
+   "https://www.nouvelobs.com/culture/20261223.OBS289886/mort-de-clint-eastwood-le-dernier-des-geants.html"
+  ],
+  "une": false,
+  "importance": "haute",
+  "importance_note": 3,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
+  "id": "un-cineaste-legendaire-mais-aussi-un-ami-pas-d-autre-comme-l",
+  "titre": "Hollywood rend hommage à Clint Eastwood, mort à 96 ans",
+  "titre_presse": "”Un cinéaste légendaire, mais aussi un ami”, “Pas d’autre comme lui” : Hollywood rend hommage à Clint Eastwood décédé à 96 ans",
+  "domaine": "Culture",
+  "domaine_slug": "culture-divertissement",
+  "date": "2026-12-23",
+  "resume": "De nombreuses stars d'Hollywood, dont Steven Spielberg et Arnold Schwarzenegger, rendent hommage à Clint Eastwood, décédé à 96 ans. Ces témoignages soulignent l'empreinte unique qu'il a laissée dans le cinéma.",
+  "source": "Allociné, France Culture, La Libre",
+  "liens": [
+   "https://www.allocine.fr/article/fichearticle_gen_carticle=1000238558.html",
+   "https://www.radiofrance.fr/franceculture/podcasts/la-revue-de-presse-internationale/la-revue-de-presse-internationale-emission-du-mercredi-23-decembre-2026-6425108",
+   "https://www.lalibre.be/culture/cinema/2026/12/23/un-cineaste-legendaire-mais-aussi-un-ami-pas-dautre-comme-lui-hollywood-rend-hommage-a-clint-eastwood-decede-a-96-ans-E5QV27NVSVGBBHGI377MDGS2OU/"
+  ],
+  "une": false,
+  "importance": "haute",
+  "importance_note": 4,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
+  "id": "nepal-receives-bodies-of-four-un-peacekeepers-killed-in-isra",
+  "titre": "Le Népal reçoit les corps de quatre Casques bleus tués par une frappe israélienne en Syrie",
+  "titre_presse": "Nepal receives bodies of four UN peacekeepers killed in Israeli strike in Syria",
+  "domaine": "International",
+  "domaine_slug": "international",
+  "date": "2026-12-23",
+  "resume": "Le Népal a reçu les corps de quatre Casques bleus tués par une frappe de l'armée israélienne en Syrie. Israël a promis de modifier ses règles d'engagement après cet incident qui a coûté la vie à des soldats de la paix.",
+  "source": "BBC, Euronews, Haaretz",
+  "liens": [
+   "https://www.euronews.com/2026/12/23/bodies-of-four-un-peacekeepers-killed-by-israeli-artillery-in-syria-arrive-in-nepal",
+   "https://news.un.org/feed/view/en/story/2026/12/1169017",
+   "https://timesofindia.indiatimes.com/world/south-asia/nepal-receives-bodies-of-peacekeepers-killed-in-syria-strikes-says-israel-vows-to-revise-rules-of-engagement/articleshow/136974824.cms"
+  ],
+  "une": false,
+  "importance": "haute",
+  "importance_note": 4,
+  "scenario_existe": true,
+  "scenario_url": "archives/2026-12-20.html",
+  "scenario_statut": "publie",
+  "scenario_date": "2026-12-20"
+ },
+ {
+  "id": "espagne-l-ex-president-de-la-federation-de-foot-luis-rubiale",
+  "titre": "Luis Rubiales définitivement condamné pour agression sexuelle en Espagne",
+  "titre_presse": "Espagne : l’ex-président de la Fédération de foot Luis Rubiales définitivement condamné pour agression sexuelle",
+  "domaine": "Politique",
+  "domaine_slug": "politique-institutions",
+  "date": "2026-12-23",
+  "resume": "La Cour suprême espagnole a confirmé la condamnation de Luis Rubiales pour agression sexuelle sur la joueuse Jenni Hermoso. Cette décision met fin à la procédure judiciaire ouverte après le baiser forcé lors du Mondial féminin 2023.",
+  "source": "Acrimed, France Info, LCP",
+  "liens": [
+   "https://www.lemonde.fr/sport/article/2026/12/22/affaire-du-baiser-force-la-cour-supreme-espagnole-confirme-la-condamnation-de-luis-rubiales-pour-agression-sexuelle-sur-jenni-hermoso_6824506_3242.html"
+  ],
+  "une": false,
+  "importance": "haute",
+  "importance_note": 3,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
+  "id": "spacex-rattrape-le-deuxieme-etage-de-sa-fusee-starship-une-d",
+  "titre": "SpaceX rattrape le deuxième étage de sa fusée Starship, une double récupération inédite",
+  "titre_presse": "SpaceX rattrape le deuxième étage de sa fusée Starship, une double récupération historique",
+  "domaine": "Sciences",
+  "domaine_slug": "sciences-environnement",
+  "date": "2026-12-23",
+  "resume": "SpaceX a rattrapé le deuxième étage de sa fusée Starship après un vol d'essai, une première pour un lanceur orbital. Cette réussite technique ouvre la voie à des fusées entièrement réutilisables, réduisant le coût des missions spatiales.",
+  "source": "20 Minutes, Al Jazeera, BBC",
+  "liens": [
+   "https://www.bbc.co.uk/news/videos/cq988yn96773o?at_medium=RSS&at_campaign=rss",
+   "https://www.bbc.co.uk/news/videos/cqg77970yn5lo?at_medium=RSS&at_campaign=rss",
+   "https://www.thehindu.com/sci-tech/science/spacex-starship-blasts-off-on-a-test-flight-redo-aiming-for-a-double-catch-back-at-the-pad/article71842846.ece"
+  ],
+  "une": true,
+  "importance": "haute",
+  "importance_note": 4,
+  "scenario_existe": true,
+  "scenario_url": "archives/2026-12-23.html",
+  "scenario_statut": "publie",
+  "scenario_date": "2026-12-23"
+ },
+ {
+  "id": "zelenskyy-claims-first-successful-strike-on-russian-target-u",
+  "titre": "Zelensky annonce une première frappe réussie avec un missile balistique ukrainien",
+  "titre_presse": "Zelenskyy claims first successful strike on Russian target using Ukrainian ballistic missile",
+  "domaine": "International",
+  "domaine_slug": "international",
+  "date": "2026-12-23",
+  "resume": "Le président Zelensky a annoncé qu'un missile balistique fabriqué en Ukraine a touché une cible russe pour la première fois. Ce succès montre que l'Ukraine renforce sa capacité à produire ses propres armes, réduisant sa dépendance à l'aide étrangère.",
+  "source": "Ars Technica, BBC, Korea Times",
+  "liens": [
+   "https://www.bbc.co.uk/news/videos/c9lyylzgen4xo?at_medium=RSS&at_campaign=rss",
+   "https://www.thehindu.com/news/international/zelenskyy-claims-first-successful-strike-on-a-russian-target-using-a-ukrainian-ballistic-missile/article71846424.ece",
+   "https://kyivindependent.com/ukraine-successfully-uses-domestically-produced-ballistic-missile-against-russia-for-1st-time-zelensky-says/"
+  ],
+  "une": false,
+  "importance": "haute",
+  "importance_note": 4,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
+  "id": "clint-eastwood-iconic-movie-star-and-oscar-winning-director-",
+  "titre": "Clint Eastwood, acteur et réalisateur oscarisé, meurt à 96 ans",
+  "titre_presse": "Clint Eastwood, iconic movie star and Oscar-winning director, dies at 96",
+  "domaine": "Culture",
+  "domaine_slug": "culture-divertissement",
+  "date": "2026-12-23",
+  "resume": "Clint Eastwood, acteur et réalisateur oscarisé, est mort à 96 ans. Il laisse une œuvre majeure du cinéma américain, de ses rôles de cow-boy à ses films récompensés.",
+  "source": "Al Jazeera, Daily Maverick, Deutsche Welle",
+  "liens": [
+   "https://www.aljazeera.com/news/2026/12/23/clint-eastwood-oscar-winning-hollywood-director-dies-aged-96?traffic_source=rss",
+   "https://www.dw.com/en/clint-eastwood-oscar-winning-director-and-actor-dies-at-96/a-80283027?maca=en-rss-en-all-1573-rdf",
+   "https://www.straitstimes.com/world/clint-eastwood-famed-tough-guy-actor-and-oscar-winning-director-dies-at-96"
+  ],
+  "une": false,
+  "importance": "haute",
+  "importance_note": 3,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
+  "id": "cuba-les-etats-unis-entament-des-exercices-militaires-pres-d",
+  "titre": "Les États-Unis mènent des exercices militaires près de Cuba",
+  "titre_presse": "Cuba : Les Etats-Unis entament des exercices militaires près de Guantánamo… Une invasion est-elle imminente ?",
+  "domaine": "International",
+  "domaine_slug": "international",
+  "date": "2026-12-23",
+  "resume": "Les forces américaines ont lancé des manœuvres militaires dans les Caraïbes, près de la base de Guantanamo à Cuba. Ces exercices accroissent les tensions entre Washington et La Havane.",
+  "source": "20 Minutes, Euronews, France 24",
+  "liens": [
+   "https://www.lemonde.fr/international/article/2026/12/22/washington-annonce-mener-des-exercices-militaires-pres-de-cuba-sur-fond-de-tensions-accrues-entre-les-deux-etats_6824554_3210.html",
+   "https://www.franceinfo.fr/monde/cuba/les-etats-unis-annoncent-mener-des-exercices-militaires-pres-de-cuba_8340509.html#xtor=RSS-3-[lestitres]",
+   "https://www.france24.com/fr/am%C3%A9riques/20261223-etats-unis-exercices-militaires-cuba-donald-trump-miguel-diaz-canel-intervention"
+  ],
+  "une": false,
+  "importance": "haute",
+  "importance_note": 4,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
+  "id": "elections-syndicales-dans-la-fonction-publique-la-cgt-reste-",
+  "titre": "Élections syndicales : la CGT reste en tête dans la fonction publique, FO et la CFDT à égalité",
+  "titre_presse": "Elections syndicales dans la fonction publique : la CGT reste en tête, FO et la CFDT à égalité",
+  "domaine": "Politique",
+  "domaine_slug": "politique-institutions",
+  "date": "2026-12-23",
+  "resume": "La CGT reste le premier syndicat de la fonction publique à l'issue des élections professionnelles, tandis que FO et la CFDT sont à égalité. Ce résultat détermine le poids des syndicats dans les négociations avec le gouvernement.",
+  "source": "Axios, BBC, BFM",
+  "liens": [
+   "https://www.euronews.com/2026/12/22/trump-eyes-historic-red-cross-headquarters-for-white-house-expansion",
+   "https://www.bbc.co.uk/news/articles/ck5yy3p0py7qo?at_medium=RSS&at_campaign=rss"
+  ],
+  "une": false,
+  "importance": "normale",
+  "importance_note": 2,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
+  "id": "clint-eastwood-legende-du-cinema-americain-est-mort-a-l-age-",
+  "titre": "Clint Eastwood, pilier du cinéma américain, est mort à 96 ans",
+  "titre_presse": "Clint Eastwood, pilier du cinéma américain, est mort à l’âge de 96 ans",
+  "domaine": "Culture",
+  "domaine_slug": "culture-divertissement",
+  "date": "2026-12-23",
+  "resume": "L'acteur et réalisateur Clint Eastwood est mort à 96 ans, a annoncé sa famille. Il a marqué le cinéma américain par ses rôles emblématiques et sa carrière de producteur.",
+  "source": "20 Minutes, ABC Australie, Al Jazeera",
+  "liens": [
+   "https://www.lemonde.fr/culture/live/2026/12/23/en-direct-mort-de-clint-eastwood-nom-synonyme-de-cinema-homme-au-talent-remarquable-suivez-les-hommages-a-la-legende-du-septieme-art_6824844_3246.html",
+   "https://www.lemonde.fr/disparitions/article/2026/12/23/cineaste-legendaire-a-la-carriere-illustre-le-monde-du-septieme-art-rend-hommage-a-clint-eastwood_6824837_3382.html",
+   "https://www.lefigaro.fr/culture/mort-de-clint-eastwood-la-presse-mondiale-salue-le-regne-de-plus-d-un-demi-siecle-d-une-legende-hollywoodienne-20261223"
+  ],
+  "une": false,
+  "importance": "haute",
+  "importance_note": 4,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
+  "id": "clint-eastwood-pilier-du-cinema-americain-est-mort-a-l-age-d",
+  "titre": "Clint Eastwood, pilier du cinéma américain, est mort à 96 ans",
+  "titre_presse": "Clint Eastwood, pilier du cinéma américain, est mort à l’âge de 96 ans",
+  "domaine": "Culture",
+  "domaine_slug": "culture-divertissement",
+  "date": "2026-12-23",
+  "resume": "L'acteur et réalisateur Clint Eastwood est mort à 96 ans, a annoncé sa famille. Il a marqué le cinéma américain par ses rôles emblématiques et sa carrière de producteur.",
+  "source": "20 Minutes, BBC, BFM TV",
+  "liens": [
+   "https://www.liberation.fr/culture/cinema/en-direct-mort-de-clint-eastwood-un-geant-dhollywood-sen-est-alle-20261223_K5K53S3XBZEZVEZGH7GX55KPPQ/",
+   "https://www.franceinfo.fr/culture/cinema/clint-eastwood/clint-eastwood-legende-du-cinema-americain-est-mort-a-l-age-de-96-ans_4074195.html#xtor=RSS-3-[lestitres]",
+   "https://www.franceinfo.fr/replay-radio/le-brief-eco/economiquement-clint-eastwood-a-revolutionne-l-industrie-du-cinema_8314551.html#xtor=RSS-3-%5Bmonde%5D"
+  ],
+  "une": false,
+  "importance": "haute",
+  "importance_note": 3,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
+  "id": "el-ni-o-un-catalyseur-de-la-polycrise-mondiale",
+  "titre": "El Niño, un catalyseur de la polycrise mondiale",
+  "titre_presse": "El Niño : un catalyseur de la polycrise mondiale",
+  "domaine": "Sciences",
+  "domaine_slug": "sciences-environnement",
+  "date": "2026-12-23",
+  "resume": "El Niño, un phénomène climatique naturel de réchauffement de l'océan Pacifique, est présenté comme un catalyseur de la polycrise mondiale. Il aggrave les crises existantes en perturbant les équilibres climatiques et économiques.",
+  "source": "IRIS, Phys.org",
+  "liens": [
+   "https://www.iris-france.org/el-nino-un-catalyseur-de-la-polycrise-mondiale/"
+  ],
+  "une": false,
+  "importance": "normale",
+  "importance_note": 2,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
+  "id": "comment-gouverner-dans-les-tempetes",
+  "titre": "Comment gouverner dans les tempêtes ?",
+  "titre_presse": "Comment gouverner dans les tempêtes ?",
+  "domaine": "Politique",
+  "domaine_slug": "politique-institutions",
+  "date": "2026-12-23",
+  "resume": "Une réflexion est menée sur la manière de gouverner dans les tempêtes, c'est-à-dire en période de crise. L'enjeu est de savoir comment les démocraties peuvent décider ensemble des règles à suivre même par gros temps.",
+  "source": "France Culture, MIT Technology Review",
+  "liens": [
+   "https://www.radiofrance.fr/franceculture/podcasts/le-pourquoi-du-comment-philo/comment-gouverner-dans-les-tempetes-4070722"
+  ],
+  "une": false,
+  "importance": "normale",
+  "importance_note": 1,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
+  "id": "clint-eastwood-acteur-et-realisateur-a-la-carriere-hors-norm",
+  "titre": "Clint Eastwood, acteur et réalisateur à la carrière hors norme, est mort",
+  "titre_presse": "Clint Eastwood, acteur et réalisateur à la carrière hors norme, est mort",
+  "domaine": "Culture",
+  "domaine_slug": "culture-divertissement",
+  "date": "2026-12-23",
+  "resume": "Clint Eastwood, acteur et réalisateur, est mort à 96 ans. Il laisse une œuvre marquante du cinéma américain, récompensée pour des films comme « Impitoyable » et « Million Dollar Baby ».",
+  "source": "Allociné, BFM TV, France Info",
+  "liens": [
+   "https://www.lemonde.fr/disparitions/article/2026/12/23/clint-eastwood-acteur-et-realisateur-a-la-carriere-hors-norme-est-mort_6824734_3382.html"
+  ],
+  "une": false,
+  "importance": "haute",
+  "importance_note": 4,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
+  "id": "kenya-declares-itself-free-of-ebola-after-42-days-with-no-ne",
+  "titre": "Le Kenya se déclare libre d'Ebola après 42 jours sans nouveau cas",
+  "titre_presse": "Kenya declares itself free of Ebola after 42 days with no new cases",
+  "domaine": "International",
+  "domaine_slug": "international",
+  "date": "2026-12-23",
+  "resume": "Le Kenya a annoncé être libre du virus Ebola après 42 jours sans nouveau cas. Cette déclaration signifie que l'épidémie, qui a fait neuf cas et deux morts, est officiellement maîtrisée.",
+  "source": "BBC, Hindustan Times, Nations unies",
+  "liens": [
+   "https://www.bbc.co.uk/news/articles/cqm22902kn23o?at_medium=RSS&at_campaign=rss"
+  ],
+  "une": false,
+  "importance": "haute",
+  "importance_note": 2,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
+  "id": "some-thais-went-voluntarily-to-fight-for-russia-foreign-mini",
+  "titre": "Des Thaïlandais sont partis volontairement combattre pour la Russie, selon le ministre",
+  "titre_presse": "Some Thais ‘went voluntarily’ to fight for Russia: Foreign Minister",
+  "domaine": "International",
+  "domaine_slug": "international",
+  "date": "2026-12-23",
+  "resume": "Le ministre thaïlandais des Affaires étrangères a déclaré que certains Thaïlandais se sont engagés volontairement dans l'armée russe, tandis que d'autres ont été trompés. La Russie recrute de plus en plus à l'étranger pour compenser ses pertes en Ukraine.",
+  "source": "Bangkok Post, Channel NewsAsia, Euronews",
+  "liens": [
+   "https://www.euronews.com/2026/12/23/some-thais-joined-russian-army-voluntarily-others-were-deceived-says-foreign-minister",
+   "https://www.scmp.com/news/asia/southeast-asia/article/3379131/some-thais-deceived-fighting-russia-others-volunteered-foreign-minister",
+   "https://www.channelnewsasia.com/asia/some-thais-went-voluntarily-fight-russia-foreign-minister-6733881"
+  ],
+  "une": false,
+  "importance": "haute",
+  "importance_note": 2,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
+  "id": "le-gru-soup-onne-d-avoir-utilise-des-drones-pour-faire-saute",
+  "titre": "Le GRU soupçonné d'avoir utilisé des drones pour faire sauter l'usine de production d'explosifs en Serbie",
+  "titre_presse": "Le GRU soupçonné d'avoir utilisé des drones pour faire sauter l'usine de production d'explosifs en Serbie",
+  "domaine": "International",
+  "domaine_slug": "international",
+  "date": "2026-12-23",
+  "resume": "L’explosion de l’usine Prva Iskra à Baric, le 12 décembre, qui fabriquait des explosifs à usages militaire et civil, a fait 20 morts et plus de 1 800 blessés, selon le dernier décompte des autorités.",
+  "source": "Euractiv, Euronews, Foreign Policy",
+  "liens": [
+   "https://www.lemonde.fr/international/article/2026/12/22/le-bilan-de-l-explosion-d-une-usine-de-produits-explosifs-en-serbie-passe-a-20-morts_6824511_3210.html",
+   "https://www.lefigaro.fr/international/corruption-jeux-de-pouvoir-l-ombre-de-la-russie-derriere-l-explosion-meurtriere-d-une-usine-de-tnt-en-serbie-20261222",
+   "https://www.liberation.fr/international/europe/explosions-en-serbie-le-bilan-passe-a-20-morts-20261223_3CM6GDUS2RHMTNMGQ3GJ7C6P64/"
+  ],
+  "une": false,
+  "importance": "haute",
+  "importance_note": 4,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
+  "id": "la-bce-vous-conseille-de-garder-de-l-argent-liquide-chez-vou",
+  "titre": "La BCE recommande de garder de l'argent liquide chez soi face aux cyberattaques",
+  "titre_presse": "La BCE vous conseille de garder de l’argent liquide chez vous, voici combien et pourquoi",
+  "domaine": "Économie",
+  "domaine_slug": "economie-entreprises",
+  "date": "2026-12-23",
+  "resume": "La Banque centrale européenne a recommandé de garder une petite réserve d'argent liquide à domicile pour parer aux perturbations bancaires causées par des cyberattaques. Ce conseil vise à protéger les consommateurs en cas de panne des systèmes de paiement.",
+  "source": "01net, 20 Minutes, Asia Times",
+  "liens": [
+   "https://www.franceinfo.fr/economie/votre-argent/une-mesure-de-bon-sens-on-vous-explique-pourquoi-il-est-recommande-de-garder-un-peu-d-argent-liquide-chez-soi-pas-seulement-face-aux-cyberattaques_8340020.html#xtor=RSS-3-[lestitres]",
+   "https://www.franceinfo.fr/replay-jt/france-2/20-heures/argent-liquide-pourquoi-la-bce-recommande-t-elle-d-en-garder-chez-soi_8340662.html#xtor=RSS-3-%5Beconomie%5D",
+   "https://www.france24.com/fr/%C3%A9co-tech/20261221-cyberattaques-bce-recommande-garder-r%C3%A9serve-argent-liquide-en-cas-perturbations"
+  ],
+  "une": false,
+  "importance": "haute",
+  "importance_note": 2,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
+  "id": "steven-spielberg-leads-tributes-to-pal-clint-eastwood",
+  "titre": "Steven Spielberg rend hommage à son « pote » Clint Eastwood",
+  "titre_presse": "Steven Spielberg leads tributes to 'pal' Clint Eastwood",
+  "domaine": "Culture",
+  "domaine_slug": "culture-divertissement",
+  "date": "2026-12-23",
+  "resume": "Steven Spielberg a rendu hommage à son « pote » Clint Eastwood, acteur et réalisateur mort à 96 ans. Spielberg salue l'homme qui a réalisé certains des meilleurs films des 55 dernières années.",
+  "source": "ABC Australie, ANSA, RTE",
+  "liens": [
+   "https://www.hollywoodreporter.com/movies/movie-news/steven-spielberg-remembers-clint-eastwood-tribute-1236782792/",
+   "https://www.rollingstone.com/tv-movies/tv-movie-lists/clint-eastwood-25-essential-movies-197838/",
+   "https://www.rte.ie/entertainment/2026/1223/1603866-clint-eastwood-tributes/"
+  ],
+  "une": false,
+  "importance": "haute",
+  "importance_note": 4,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
+  "id": "explosion-du-port-de-beyrouth-en-2020-la-justice-libanaise-e",
+  "titre": "La justice libanaise engage une procédure contre l'ancien président Michel Aoun pour l'explosion du port de Beyrouth",
+  "titre_presse": "Explosion du port de Beyrouth en 2020: la justice libanaise entame une procédure contre l'ancien président Michel Aoun",
+  "domaine": "International",
+  "domaine_slug": "international",
+  "date": "2026-12-23",
+  "resume": "La justice libanaise a entamé une procédure contre l'ancien président Michel Aoun pour l'explosion du port de Beyrouth en 2020. Cette action judiciaire marque une étape dans la recherche de responsabilités pour cette catastrophe.",
+  "source": "Courrier international, Deutsche Welle, Euronews",
+  "liens": [
+   "https://www.euronews.com/2026/12/23/north-korea-threatens-to-target-japan-over-reckless-military-buildup-kcna-says",
+   "https://www.theguardian.com/world/2026/dec/23/north-korea-denounces-japan-security-strategy",
+   "https://thediplomat.com/2026/12/north-koreas-looming-undersea-threat/"
+  ],
+  "une": false,
+  "importance": "haute",
+  "importance_note": 3,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
   "id": "north-korea-threatens-to-target-japan-over-reckless-military",
   "titre": "La Corée du Nord menace de cibler le Japon pour son renforcement militaire",
   "titre_presse": "North Korea threatens to target Japan over 'reckless' military buildup, KCNA says",
@@ -278,49 +727,6 @@
   "scenario_date": null
  },
  {
-  "id": "clint-eastwood-acteur-et-realisateur-a-la-carriere-hors-norm",
-  "titre": "Clint Eastwood, acteur et réalisateur légendaire, est mort à 96 ans",
-  "titre_presse": "Clint Eastwood, acteur et réalisateur à la carrière hors norme, est mort",
-  "domaine": "Culture",
-  "domaine_slug": "culture-divertissement",
-  "date": "2026-12-23",
-  "resume": "L'acteur et réalisateur américain Clint Eastwood est mort à 96 ans. Le monde du cinéma lui rend hommage pour son influence sur plusieurs générations.",
-  "source": "20 Minutes, Al Jazeera, BFM TV",
-  "liens": [
-   "https://www.lemonde.fr/culture/live/2026/12/23/en-direct-mort-de-clint-eastwood-nom-synonyme-de-cinema-homme-au-talent-remarquable-suivez-les-hommages-a-la-legende-du-septieme-art_6824844_3246.html",
-   "https://www.lemonde.fr/disparitions/article/2026/12/23/cineaste-legendaire-a-la-carriere-illustre-le-monde-du-septieme-art-rend-hommage-a-clint-eastwood_6824837_3382.html"
-  ],
-  "une": false,
-  "importance": "haute",
-  "importance_note": 4,
-  "scenario_existe": false,
-  "scenario_url": null,
-  "scenario_statut": "veille",
-  "scenario_date": null
- },
- {
-  "id": "clint-eastwood-legende-du-cinema-americain-est-mort-a-l-age-",
-  "titre": "Clint Eastwood, légende du cinéma américain, est mort à 96 ans",
-  "titre_presse": "Clint Eastwood, légende du cinéma américain, est mort à l'âge de 96 ans",
-  "domaine": "Culture",
-  "domaine_slug": "culture-divertissement",
-  "date": "2026-12-23",
-  "resume": "L'acteur et réalisateur américain Clint Eastwood est mort à 96 ans. Son influence sur le cinéma et les hommages qui lui sont rendus montrent l'empreinte qu'il laisse.",
-  "source": "20 Minutes, ABC Australie, Al Jazeera",
-  "liens": [
-   "https://www.lemonde.fr/culture/live/2026/12/23/en-direct-mort-de-clint-eastwood-nom-synonyme-de-cinema-homme-au-talent-remarquable-suivez-les-hommages-a-la-legende-du-septieme-art_6824844_3246.html",
-   "https://www.lemonde.fr/disparitions/article/2026/12/23/cineaste-legendaire-a-la-carriere-illustre-le-monde-du-septieme-art-rend-hommage-a-clint-eastwood_6824837_3382.html",
-   "https://www.lefigaro.fr/culture/mort-de-clint-eastwood-la-presse-mondiale-salue-le-regne-de-plus-d-un-demi-siecle-d-une-legende-hollywoodienne-20261223"
-  ],
-  "une": true,
-  "importance": "haute",
-  "importance_note": 4,
-  "scenario_existe": false,
-  "scenario_url": null,
-  "scenario_statut": "veille",
-  "scenario_date": null
- },
- {
   "id": "un-jour-une-visite-pour-preparer-le-bac-le-laboratoire-de-ma",
   "titre": "Visite du laboratoire de Marie Curie pour comprendre la radioactivité",
   "titre_presse": "Un jour, une visite pour préparer le bac : le laboratoire de Marie Curie pour comprendre les secrets de la radioactivité",
@@ -335,28 +741,6 @@
   "une": false,
   "importance": "normale",
   "importance_note": 1,
-  "scenario_existe": false,
-  "scenario_url": null,
-  "scenario_statut": "veille",
-  "scenario_date": null
- },
- {
-  "id": "cuba-les-etats-unis-entament-des-exercices-militaires-pres-d",
-  "titre": "Les États-Unis mènent des exercices militaires près de Cuba",
-  "titre_presse": "Cuba : Les Etats-Unis entament des exercices militaires près de Guantánamo… Une invasion est-elle imminente ?",
-  "domaine": "International",
-  "domaine_slug": "international",
-  "date": "2026-12-23",
-  "resume": "Les forces américaines ont lancé des manœuvres militaires dans les Caraïbes, près de la base de Guantanamo à Cuba. Ces exercices accroissent les tensions entre Washington et La Havane.",
-  "source": "20 Minutes, Euronews, France 24",
-  "liens": [
-   "https://www.lemonde.fr/international/article/2026/12/22/washington-annonce-mener-des-exercices-militaires-pres-de-cuba-sur-fond-de-tensions-accrues-entre-les-deux-etats_6824554_3210.html",
-   "https://www.franceinfo.fr/monde/cuba/les-etats-unis-annoncent-mener-des-exercices-militaires-pres-de-cuba_8340509.html#xtor=RSS-3-[lestitres]",
-   "https://www.france24.com/fr/am%C3%A9riques/20261223-etats-unis-exercices-militaires-cuba-donald-trump-miguel-diaz-canel-intervention"
-  ],
-  "une": false,
-  "importance": "haute",
-  "importance_note": 4,
   "scenario_existe": false,
   "scenario_url": null,
   "scenario_statut": "veille",
@@ -397,27 +781,6 @@
    "https://www.bbc.co.uk/news/videos/cq988yn96773o?at_medium=RSS&at_campaign=rss",
    "https://www.bbc.co.uk/news/videos/cqg77970yn5lo?at_medium=RSS&at_campaign=rss",
    "https://www.thehindu.com/sci-tech/science/spacex-starship-blasts-off-on-a-test-flight-redo-aiming-for-a-double-catch-back-at-the-pad/article71842846.ece"
-  ],
-  "une": false,
-  "importance": "haute",
-  "importance_note": 4,
-  "scenario_existe": false,
-  "scenario_url": null,
-  "scenario_statut": "veille",
-  "scenario_date": null
- },
- {
-  "id": "zelenskyy-claims-first-successful-strike-on-russian-target-u",
-  "titre": "Zelensky revendique la première frappe réussie avec un missile balistique ukrainien",
-  "titre_presse": "Zelenskyy claims first successful strike on Russian target using Ukrainian ballistic missile",
-  "domaine": "International",
-  "domaine_slug": "international",
-  "date": "2026-12-23",
-  "resume": "Le président Zelensky affirme qu'un missile balistique ukrainien a touché une cible russe pour la première fois. L'Ukraine développe ses propres capacités depuis l'invasion russe.",
-  "source": "BBC, Korea Times, Kyiv Independent",
-  "liens": [
-   "https://www.bbc.co.uk/news/videos/c9lyylzgen4xo?at_medium=RSS&at_campaign=rss",
-   "https://www.thehindu.com/news/international/zelenskyy-claims-first-successful-strike-on-a-russian-target-using-a-ukrainian-ballistic-missile/article71846424.ece"
   ],
   "une": false,
   "importance": "haute",
@@ -584,8 +947,7 @@
   "source": "20 Minutes, Euronews, France 24",
   "liens": [
    "https://www.lemonde.fr/international/article/2026/12/22/washington-annonce-mener-des-exercices-militaires-pres-de-cuba-sur-fond-de-tensions-accrues-entre-les-deux-etats_6824554_3210.html",
-   "https://www.franceinfo.fr/monde/cuba/les-etats-unis-annoncent-mener-des-exercices-militaires-pres-de-cuba_8340509.html#xtor=RSS-3-[lestitres]",
-   "https://www.franceinfo.fr/monde/cuba/les-etats-unis-annoncent-mener-des-exercices-militaires-pres-de-cuba_8340509.html#xtor=RSS-3-%5Bmonde%5D"
+   "https://www.franceinfo.fr/monde/cuba/les-etats-unis-annoncent-mener-des-exercices-militaires-pres-de-cuba_8340509.html#xtor=RSS-3-[lestitres]"
   ],
   "une": false,
   "importance": "haute",
@@ -594,6 +956,26 @@
   "scenario_url": null,
   "scenario_statut": "prevu",
   "scenario_date": "2026-12-25"
+ },
+ {
+  "id": "proces-de-la-mort-du-footballeur-diego-maradona-dix-neuf-et-",
+  "titre": "Footballeur Diego Maradona : six professionnels de santé condamnés pour homicide",
+  "titre_presse": "Procès de la mort du footballeur Diego Maradona: dix, neuf et huit ans de prison pour les trois professionnels de santé",
+  "domaine": "International",
+  "domaine_slug": "international",
+  "date": "2026-12-23",
+  "resume": "Six membres de l'équipe médicale de Diego Maradona ont été reconnus coupables d'homicide. Le verdict fixe la responsabilité pénale des soignants dans la mort du footballeur.",
+  "source": "Buenos Aires Times, El País, France 24",
+  "liens": [
+   "https://www.theguardian.com/football/2026/dec/22/six-members-diego-maradona-medical-team-convicted-death"
+  ],
+  "une": false,
+  "importance": "haute",
+  "importance_note": 3,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
  },
  {
   "id": "proces-de-la-mort-de-maradona-entre-huit-et-dix-ans-de-priso",
@@ -628,27 +1010,6 @@
   "source": "El País, France 24, France Info",
   "liens": [
    "https://www.lemonde.fr/international/article/2026/12/22/proces-de-la-mort-de-diego-maradona-des-peines-de-dix-neuf-et-huit-ans-de-prison-pour-les-trois-principaux-accuses-de-l-equipe-soignante_6824532_3210.html"
-  ],
-  "une": false,
-  "importance": "haute",
-  "importance_note": 3,
-  "scenario_existe": false,
-  "scenario_url": null,
-  "scenario_statut": "veille",
-  "scenario_date": null
- },
- {
-  "id": "proces-de-la-mort-du-footballeur-diego-maradona-dix-neuf-et-",
-  "titre": "Argentine : six membres de l'équipe médicale de Maradona condamnés pour homicide",
-  "titre_presse": "Procès de la mort du footballeur Diego Maradona: dix, neuf et huit ans de prison pour les trois professionnels de santé",
-  "domaine": "International",
-  "domaine_slug": "international",
-  "date": "2026-12-23",
-  "resume": "Un tribunal argentin a reconnu six membres de l'équipe médicale de Diego Maradona coupables d'homicide dans la mort du footballeur en 2020. Les peines prononcées vont de 8 à 10 ans de prison selon la gravité des faits retenus.",
-  "source": "El País, France 24, France Info",
-  "liens": [
-   "https://www.theguardian.com/football/2026/dec/22/six-members-diego-maradona-medical-team-convicted-death",
-   "https://www.scmp.com/news/world/americas/article/3379041/maradona-doctors-given-prison-terms-10-years-over-football-legends-death"
   ],
   "une": false,
   "importance": "haute",
@@ -1055,6 +1416,24 @@
   "scenario_date": null
  },
  {
+  "id": "us-says-all-somali-refugees-must-leave-by-february-15-or-fac",
+  "titre": "Les États-Unis disent que tous les réfugiés somaliens doivent partir d’ici le 15 février ou faire face à une expulsion",
+  "titre_presse": "US says all Somali refugees must leave by February 15 or face deportation",
+  "domaine": "International",
+  "domaine_slug": "international",
+  "date": "2026-12-23",
+  "resume": "",
+  "source": "Al Jazeera, Asia Times, El País",
+  "liens": [],
+  "une": false,
+  "importance": "haute",
+  "importance_note": 3,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
   "id": "us-homeland-security-orders-somali-refugees-to-leave-country",
   "titre": "Les États-Unis ordonnent aux réfugiés somaliens de quitter le pays sous peine d'expulsion",
   "titre_presse": "US homeland security orders Somali refugees to leave country or be deported",
@@ -1169,7 +1548,7 @@
   "domaine_slug": "economie-entreprises",
   "date": "2026-12-23",
   "resume": "Le courtier américain Robinhood a ouvert sa plateforme à des agents d'intelligence artificielle capables de négocier des actions pour le compte de clients. Cette adoption marque une étape plus profonde de l'IA dans la finance de détail.",
-  "source": "South China Morning Post, The Diplomat",
+  "source": "Nature, South China Morning Post, The Diplomat",
   "liens": [
    "https://www.scmp.com/business/china-business/article/3378990/agents-take-wheel-robinhoods-ai-retail-trading-leap-draws-contrast-china",
    "https://thediplomat.com/2026/12/how-china-could-take-control-of-the-memory-industry/"
@@ -1177,6 +1556,26 @@
   "une": false,
   "importance": "normale",
   "importance_note": 2,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
+  "id": "dominique-belpomme-cancerologue-qui-avait-alerte-sur-les-dan",
+  "titre": "Dominique Belpomme, cancérologue ayant alerté sur les dangers du chlordécone, est mort",
+  "titre_presse": "Dominique Belpomme, cancérologue qui avait alerté sur les dangers du chlordécone aux Antilles, est mort",
+  "domaine": "Sciences",
+  "domaine_slug": "sciences-environnement",
+  "date": "2026-12-23",
+  "resume": "Le cancérologue Dominique Belpomme est décédé. Il avait été l'un des premiers à alerter sur la nocivité de l'insecticide chlordécone aux Antilles.",
+  "source": "20 Minutes, Le Monde, Stuff",
+  "liens": [
+   "https://www.lemonde.fr/planete/article/2026/12/22/mort-de-dominique-belpomme-cancerologue-qui-avait-alerte-sur-les-dangers-du-chlordecone-aux-antilles_6824541_3244.html"
+  ],
+  "une": false,
+  "importance": "normale",
+  "importance_note": 3,
   "scenario_existe": false,
   "scenario_url": null,
   "scenario_statut": "veille",
@@ -1285,26 +1684,6 @@
   "scenario_date": null
  },
  {
-  "id": "el-ni-o-linked-drought-robbing-mozambican-farmers-of-livelih",
-  "titre": "La sécheresse liée à El Niño prive les agriculteurs mozambicains de leurs moyens de subsistance",
-  "titre_presse": "El Niño–linked drought robbing Mozambican farmers of livelihoods",
-  "domaine": "International",
-  "domaine_slug": "international",
-  "date": "2026-12-23",
-  "resume": "Il n'a pas plu depuis trois mois dans le sud du Mozambique, où les cultures des petits agriculteurs se dessèchent sous une chaleur intense liée à El Niño. Cette sécheresse menace directement les revenus et la survie des familles paysannes.",
-  "source": "Phys.org",
-  "liens": [
-   "https://phys.org/news/2026-12-el-niolinked-drought-mozambican-farmers.html"
-  ],
-  "une": false,
-  "importance": "normale",
-  "importance_note": 2,
-  "scenario_existe": false,
-  "scenario_url": null,
-  "scenario_statut": "veille",
-  "scenario_date": null
- },
- {
   "id": "at-least-31-dead-in-new-peru-mudslide-linked-to-el-ni-o",
   "titre": "Au moins 31 morts dans un nouveau glissement de terrain au Pérou lié à El Niño",
   "titre_presse": "At least 31 dead in new Peru mudslide linked to El Niño",
@@ -1320,6 +1699,26 @@
   "une": false,
   "importance": "haute",
   "importance_note": 3,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
+  "id": "el-ni-o-linked-drought-robbing-mozambican-farmers-of-livelih",
+  "titre": "La sécheresse liée à El Niño prive les agriculteurs mozambicains de leurs moyens de subsistance",
+  "titre_presse": "El Niño–linked drought robbing Mozambican farmers of livelihoods",
+  "domaine": "International",
+  "domaine_slug": "international",
+  "date": "2026-12-23",
+  "resume": "Il n'a pas plu depuis trois mois dans le sud du Mozambique, où les cultures des petits agriculteurs se dessèchent sous une chaleur intense liée à El Niño. Cette sécheresse menace directement les revenus et la survie des familles paysannes.",
+  "source": "Phys.org",
+  "liens": [
+   "https://phys.org/news/2026-12-el-niolinked-drought-mozambican-farmers.html"
+  ],
+  "une": false,
+  "importance": "normale",
+  "importance_note": 2,
   "scenario_existe": false,
   "scenario_url": null,
   "scenario_statut": "veille",
@@ -1566,7 +1965,6 @@
   "source": "France Info, La Libre, RFI",
   "liens": [
    "https://www.franceinfo.fr/monde/europe/manifestations-en-ukraine/volodymyr-zelensky-affirme-avoir-discute-avec-donald-trump-avant-les-treves-de-fin-d-annee-en-ukraine_8340308.html#xtor=RSS-3-[lestitres]",
-   "https://www.franceinfo.fr/monde/europe/manifestations-en-ukraine/volodymyr-zelensky-affirme-avoir-discute-avec-donald-trump-avant-les-treves-de-fin-d-annee-en-ukraine_8340308.html#xtor=RSS-3-%5Bmonde%5D",
    "https://www.rfi.fr/fr/europe/20261222-volodymyr-zelensky-et-donald-trump-se-sont-entretenus-avant-les-tr%C3%AAves-de-fin-d-ann%C3%A9e-en-ukraine"
   ],
   "une": false,
@@ -1578,21 +1976,20 @@
   "scenario_date": null
  },
  {
-  "id": "la-bce-vous-conseille-de-garder-de-l-argent-liquide-chez-vou",
-  "titre": "La BCE recommande de garder environ 100 euros en liquide chez soi face aux cyberattaques",
-  "titre_presse": "La BCE vous conseille de garder de l’argent liquide chez vous, voici combien et pourquoi",
-  "domaine": "Économie",
-  "domaine_slug": "economie-entreprises",
-  "date": "2026-12-22",
-  "resume": "La Banque centrale européenne conseille de garder une petite réserve d'argent liquide à domicile, environ 100 euros par personne, en cas de cyberattaque bancaire. Ce conseil vise à permettre aux gens de payer même si les systèmes bancaires sont perturbés.",
-  "source": "01net, 20 Minutes, France 24",
+  "id": "egypte-une-tombe-liee-a-la-famille-de-ramses-ii-decouverte-a",
+  "titre": "Egypte : une tombe liée à la famille de Ramsès II découverte à Saqqara",
+  "titre_presse": "Egypte : une tombe liée à la famille de Ramsès II découverte au sud du Caire",
+  "domaine": "Culture",
+  "domaine_slug": "culture-divertissement",
+  "date": "2026-12-23",
+  "resume": "Une tombe contenant les sarcophages du prince Khâemouaset et de sa mère a été découverte à Saqqara, près du Caire. Cette découverte exceptionnelle éclaire la vie de la famille du célèbre pharaon Ramsès II.",
+  "source": "BBC, Engadget, France 24",
   "liens": [
-   "https://www.franceinfo.fr/economie/votre-argent/une-mesure-de-bon-sens-on-vous-explique-pourquoi-il-est-recommande-de-garder-un-peu-d-argent-liquide-chez-soi-pas-seulement-face-aux-cyberattaques_8340020.html#xtor=RSS-3-[lestitres]",
-   "https://www.franceinfo.fr/replay-jt/france-2/20-heures/argent-liquide-pourquoi-la-bce-recommande-t-elle-d-en-garder-chez-soi_8340662.html#xtor=RSS-3-%5Beconomie%5D",
-   "https://www.franceinfo.fr/economie/votre-argent/une-mesure-de-bon-sens-on-vous-explique-pourquoi-il-est-recommande-de-garder-un-peu-d-argent-liquide-chez-soi-pas-seulement-face-aux-cyberattaques_8340020.html#xtor=RSS-3-%5Beconomie%5D"
+   "https://www.lemonde.fr/international/video/2026/12/22/egypte-a-la-decouverte-d-une-tombe-liee-a-la-famille-de-ramses-ii_6824520_3210.html",
+   "https://www.lemonde.fr/sciences/article/2026/12/21/en-egypte-decouverte-exceptionnelle-d-une-tombe-liee-a-la-famille-de-ramses-ii_6824119_1650684.html"
   ],
   "une": false,
-  "importance": "normale",
+  "importance": "haute",
   "importance_note": 2,
   "scenario_existe": false,
   "scenario_url": null,
@@ -1657,47 +2054,6 @@
   "une": false,
   "importance": "normale",
   "importance_note": 2,
-  "scenario_existe": false,
-  "scenario_url": null,
-  "scenario_statut": "veille",
-  "scenario_date": null
- },
- {
-  "id": "dominique-belpomme-cancerologue-qui-avait-alerte-sur-les-dan",
-  "titre": "Dominique Belpomme, cancérologue ayant alerté sur les dangers du chlordécone, est mort",
-  "titre_presse": "Dominique Belpomme, cancérologue qui avait alerté sur les dangers du chlordécone aux Antilles, est mort",
-  "domaine": "Sciences",
-  "domaine_slug": "sciences-environnement",
-  "date": "2026-12-22",
-  "resume": "Le cancérologue Dominique Belpomme est décédé. Il avait été l'un des premiers à alerter sur la nocivité de l'insecticide chlordécone aux Antilles.",
-  "source": "20 Minutes, Le Monde",
-  "liens": [
-   "https://www.lemonde.fr/planete/article/2026/12/22/mort-de-dominique-belpomme-cancerologue-qui-avait-alerte-sur-les-dangers-du-chlordecone-aux-antilles_6824541_3244.html"
-  ],
-  "une": false,
-  "importance": "normale",
-  "importance_note": 3,
-  "scenario_existe": false,
-  "scenario_url": null,
-  "scenario_statut": "veille",
-  "scenario_date": null
- },
- {
-  "id": "explosion-du-port-de-beyrouth-en-2020-la-justice-libanaise-e",
-  "titre": "La justice libanaise entame une procédure contre l'ancien président Michel Aoun pour l'explosion du port de Beyrouth",
-  "titre_presse": "Explosion du port de Beyrouth en 2020: la justice libanaise entame une procédure contre l'ancien président Michel Aoun",
-  "domaine": "International",
-  "domaine_slug": "international",
-  "date": "2026-12-22",
-  "resume": "Le juge chargé de l'enquête sur l'explosion du port de Beyrouth en 2020 a demandé au Parlement de décider si l'ancien président Michel Aoun est responsable. L'ex-président dénonce une décision qui couvrirait « un arrangement » aux dépens des victimes.",
-  "source": "Courrier international, Deutsche Welle, France 24",
-  "liens": [
-   "https://www.lemonde.fr/international/article/2026/12/22/explosion-au-port-de-beyrouth-l-ex-president-michel-aoun-accuse-la-justice-libanaise-de-brader-le-sang-des-victimes_6824518_3210.html",
-   "https://www.lemonde.fr/international/article/2026/12/21/explosion-dans-le-port-de-beyrouth-la-justice-entame-une-procedure-contre-l-ancien-president-michel-aoun-plusieurs-ex-responsables-sous-mandats-d-arret_6824057_3211.html"
-  ],
-  "une": false,
-  "importance": "normale",
-  "importance_note": 3,
   "scenario_existe": false,
   "scenario_url": null,
   "scenario_statut": "veille",
@@ -1831,49 +2187,6 @@
   "scenario_date": null
  },
  {
-  "id": "egypte-une-tombe-liee-a-la-famille-de-ramses-ii-decouverte-a",
-  "titre": "Egypte : une tombe liée à la famille de Ramsès II découverte à Saqqara",
-  "titre_presse": "Egypte : une tombe liée à la famille de Ramsès II découverte au sud du Caire",
-  "domaine": "Culture",
-  "domaine_slug": "culture-divertissement",
-  "date": "2026-12-22",
-  "resume": "Une tombe contenant les sarcophages du prince Khâemouaset et de sa mère a été découverte à Saqqara, près du Caire. Cette découverte exceptionnelle éclaire la vie de la famille du célèbre pharaon Ramsès II.",
-  "source": "BBC, France 24, Le Monde",
-  "liens": [
-   "https://www.lemonde.fr/international/video/2026/12/22/egypte-a-la-decouverte-d-une-tombe-liee-a-la-famille-de-ramses-ii_6824520_3210.html",
-   "https://www.lemonde.fr/sciences/article/2026/12/21/en-egypte-decouverte-exceptionnelle-d-une-tombe-liee-a-la-famille-de-ramses-ii_6824119_1650684.html"
-  ],
-  "une": false,
-  "importance": "normale",
-  "importance_note": 2,
-  "scenario_existe": false,
-  "scenario_url": null,
-  "scenario_statut": "veille",
-  "scenario_date": null
- },
- {
-  "id": "une-initiee-de-l-onu-tres-competente-catherine-pollard-recom",
-  "titre": "Catherine Pollard recommandée pour diriger l'ONU par intérim",
-  "titre_presse": "\"Une initiée de l’ONU très compétente\": Catherine Pollard recommandée par le Conseil de sécurité pour diriger l'ONU par intérim",
-  "domaine": "International",
-  "domaine_slug": "international",
-  "date": "2026-12-22",
-  "resume": "Le Conseil de sécurité de l'ONU a recommandé Catherine Pollard comme secrétaire générale par intérim. Cette nomination temporaire permet de gérer la transition en attendant un accord sur un successeur permanent.",
-  "source": "Deutsche Welle, El País, Euronews",
-  "liens": [
-   "https://www.lefigaro.fr/international/la-crise-reflete-l-epoque-dans-laquelle-nous-vivons-le-conseil-de-securite-de-l-onu-se-divise-sur-la-succession-d-antonio-guterres-20261221",
-   "https://www.euronews.com/2026/12/21/security-council-recommends-top-official-catherine-pollard-as-caretaker-un-chief",
-   "https://news.un.org/feed/view/fr/story/2026/12/1160050"
-  ],
-  "une": false,
-  "importance": "haute",
-  "importance_note": 4,
-  "scenario_existe": false,
-  "scenario_url": null,
-  "scenario_statut": "veille",
-  "scenario_date": null
- },
- {
   "id": "le-conseil-de-securite-recommande-la-nomination-de-catherine",
   "titre": "Le Conseil de sécurité recommande Catherine Pollard comme secrétaire générale par intérim de l'ONU",
   "titre_presse": "Le Conseil de sécurité recommande la nomination de Catherine Pollard au poste de Secrétaire générale par intérim de l’ONU",
@@ -1932,6 +2245,28 @@
   "une": false,
   "importance": "normale",
   "importance_note": null,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
+  "id": "une-initiee-de-l-onu-tres-competente-catherine-pollard-recom",
+  "titre": "Catherine Pollard recommandée pour diriger l'ONU par intérim",
+  "titre_presse": "\"Une initiée de l’ONU très compétente\": Catherine Pollard recommandée par le Conseil de sécurité pour diriger l'ONU par intérim",
+  "domaine": "International",
+  "domaine_slug": "international",
+  "date": "2026-12-22",
+  "resume": "Le Conseil de sécurité de l'ONU a recommandé Catherine Pollard comme secrétaire générale par intérim. Cette nomination temporaire permet de gérer la transition en attendant un accord sur un successeur permanent.",
+  "source": "El País, Euronews, Le Figaro",
+  "liens": [
+   "https://www.lefigaro.fr/international/la-crise-reflete-l-epoque-dans-laquelle-nous-vivons-le-conseil-de-securite-de-l-onu-se-divise-sur-la-succession-d-antonio-guterres-20261221",
+   "https://www.euronews.com/2026/12/21/security-council-recommends-top-official-catherine-pollard-as-caretaker-un-chief",
+   "https://news.un.org/feed/view/fr/story/2026/12/1160050"
+  ],
+  "une": false,
+  "importance": "haute",
+  "importance_note": 4,
   "scenario_existe": false,
   "scenario_url": null,
   "scenario_statut": "veille",
@@ -1997,12 +2332,12 @@
  },
  {
   "id": "ukraine-hit-first-russian-target-with-homegrown-ballistic-mi",
-  "titre": "Zelensky revendique la première frappe réussie avec un missile balistique ukrainien",
+  "titre": "Zelensky annonce une première frappe réussie avec un missile balistique ukrainien",
   "titre_presse": "Zelenskyy claims first successful strike on Russian target using Ukrainian ballistic missile",
   "domaine": "International",
   "domaine_slug": "international",
   "date": "2026-12-23",
-  "resume": "Le président Zelensky affirme qu'un missile balistique ukrainien a touché une cible russe pour la première fois. L'Ukraine développe ses propres capacités depuis l'invasion russe.",
+  "resume": "Le président Zelensky a annoncé qu'un missile balistique fabriqué en Ukraine a touché une cible russe pour la première fois. Ce succès montre que l'Ukraine renforce sa capacité à produire ses propres armes, réduisant sa dépendance à l'aide étrangère.",
   "source": "BBC, Channel NewsAsia, Deutsche Welle",
   "liens": [
    "https://www.scmp.com/news/world/europe/article/3379040/zelensky-claims-first-successful-strike-russia-using-ukrainian-made-missile",
@@ -2030,6 +2365,49 @@
    "https://www.lemonde.fr/international/article/2026/12/22/le-bilan-de-l-explosion-d-une-usine-de-produits-explosifs-en-serbie-passe-a-20-morts_6824511_3210.html",
    "https://www.lefigaro.fr/international/corruption-jeux-de-pouvoir-l-ombre-de-la-russie-derriere-l-explosion-meurtriere-d-une-usine-de-tnt-en-serbie-20261222",
    "https://www.liberation.fr/international/europe/explosion-en-serbie-le-renseignement-americain-pointe-du-doigt-la-russie-selon-le-new-york-times-20261220_3BPVPGYJCFG2VJAJFHCVVKSVCM/"
+  ],
+  "une": false,
+  "importance": "haute",
+  "importance_note": 4,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
+  "id": "face-aux-risques-de-cyberattaques-allez-vous-garder-de-l-arg",
+  "titre": "La BCE recommande de garder de l'argent liquide chez soi face aux cyberattaques",
+  "titre_presse": "La BCE vous conseille de garder de l’argent liquide chez vous, voici combien et pourquoi",
+  "domaine": "Économie",
+  "domaine_slug": "economie-entreprises",
+  "date": "2026-12-23",
+  "resume": "La Banque centrale européenne a recommandé de garder une petite réserve d'argent liquide à domicile pour parer aux perturbations bancaires causées par des cyberattaques. Ce conseil vise à protéger les consommateurs en cas de panne des systèmes de paiement.",
+  "source": "01net, 20 Minutes, BFM",
+  "liens": [
+   "https://www.franceinfo.fr/economie/votre-argent/une-mesure-de-bon-sens-on-vous-explique-pourquoi-il-est-recommande-de-garder-un-peu-d-argent-liquide-chez-soi-pas-seulement-face-aux-cyberattaques_8340020.html#xtor=RSS-3-[lestitres]",
+   "https://www.franceinfo.fr/economie/pourquoi-est-il-recommande-de-conserver-de-l-argent-liquide-chez-soi_8340038.html#xtor=RSS-3-%5Beconomie%5D"
+  ],
+  "une": false,
+  "importance": "normale",
+  "importance_note": 3,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
+  "id": "explosion-du-port-de-beyrouth-des-responsables-militaires-et",
+  "titre": "La justice libanaise engage une procédure contre l'ancien président Michel Aoun pour l'explosion du port de Beyrouth",
+  "titre_presse": "Explosion du port de Beyrouth en 2020: la justice libanaise entame une procédure contre l'ancien président Michel Aoun",
+  "domaine": "International",
+  "domaine_slug": "international",
+  "date": "2026-12-23",
+  "resume": "La justice libanaise a entamé une procédure contre l'ancien président Michel Aoun pour l'explosion du port de Beyrouth en 2020. Cette action judiciaire marque une étape dans la recherche de responsabilités pour cette catastrophe.",
+  "source": "BBC, Courrier international, Deutsche Welle",
+  "liens": [
+   "https://www.lemonde.fr/international/article/2026/12/21/explosion-dans-le-port-de-beyrouth-la-justice-entame-une-procedure-contre-l-ancien-president-michel-aoun-plusieurs-ex-responsables-sous-mandats-d-arret_6824057_3211.html",
+   "https://www.liberation.fr/international/moyen-orient/explosion-du-port-de-beyrouth-la-justice-libanaise-ouvre-enfin-la-voie-a-un-proces-historique-20261222_Z677QPSIZJGT3JJU3AEO6TPMQE/",
+   "https://www.lemonde.fr/international/article/2026/12/21/explosion-dans-le-port-de-beyrouth-quatre-hauts-grades-arretes-l-enquete-relancee-apres-des-annees-de-blocage_6824057_3210.html"
   ],
   "une": false,
   "importance": "haute",
@@ -2106,44 +2484,22 @@
   "scenario_date": null
  },
  {
-  "id": "face-aux-risques-de-cyberattaques-allez-vous-garder-de-l-arg",
-  "titre": "La BCE recommande de garder environ 100 euros en liquide chez soi face aux cyberattaques",
-  "titre_presse": "La BCE vous conseille de garder de l’argent liquide chez vous, voici combien et pourquoi",
-  "domaine": "Économie",
-  "domaine_slug": "economie-entreprises",
-  "date": "2026-12-22",
-  "resume": "La Banque centrale européenne conseille de garder une petite réserve d'argent liquide à domicile, environ 100 euros par personne, en cas de cyberattaque bancaire. Ce conseil vise à permettre aux gens de payer même si les systèmes bancaires sont perturbés.",
-  "source": "01net, 20 Minutes, BFM",
+  "id": "egypte-a-la-decouverte-d-une-tombe-liee-a-la-famille-de-rams",
+  "titre": "Egypte : une tombe liée à la famille de Ramsès II découverte à Saqqara",
+  "titre_presse": "Egypte : une tombe liée à la famille de Ramsès II découverte au sud du Caire",
+  "domaine": "Culture",
+  "domaine_slug": "culture-divertissement",
+  "date": "2026-12-23",
+  "resume": "Une tombe contenant les sarcophages du prince Khâemouaset et de sa mère a été découverte à Saqqara, près du Caire. Cette découverte exceptionnelle éclaire la vie de la famille du célèbre pharaon Ramsès II.",
+  "source": "BBC, Deutsche Welle, France 24",
   "liens": [
-   "https://www.franceinfo.fr/economie/votre-argent/une-mesure-de-bon-sens-on-vous-explique-pourquoi-il-est-recommande-de-garder-un-peu-d-argent-liquide-chez-soi-pas-seulement-face-aux-cyberattaques_8340020.html#xtor=RSS-3-[lestitres]",
-   "https://www.franceinfo.fr/economie/votre-argent/une-mesure-de-bon-sens-on-vous-explique-pourquoi-il-est-recommande-de-garder-un-peu-d-argent-liquide-chez-soi-pas-seulement-face-aux-cyberattaques_8340020.html#xtor=RSS-3-%5Beconomie%5D",
-   "https://www.franceinfo.fr/economie/pourquoi-est-il-recommande-de-conserver-de-l-argent-liquide-chez-soi_8340038.html#xtor=RSS-3-%5Beconomie%5D"
-  ],
-  "une": false,
-  "importance": "normale",
-  "importance_note": 3,
-  "scenario_existe": false,
-  "scenario_url": null,
-  "scenario_statut": "veille",
-  "scenario_date": null
- },
- {
-  "id": "explosion-du-port-de-beyrouth-des-responsables-militaires-et",
-  "titre": "Explosion du port de Beyrouth: des responsables militaires et politiques dans le collimateur de la justice",
-  "titre_presse": "Explosion du port de Beyrouth: des responsables militaires et politiques dans le collimateur de la justice",
-  "domaine": "International",
-  "domaine_slug": "international",
-  "date": "2026-12-22",
-  "resume": "Le juge chargé de l’enquête a demandé au Parlement de décider si l’ex-président est responsable de la catastrophe et s’il doit être jugé devant une juridiction spéciale.",
-  "source": "BBC, Courrier international, Deutsche Welle",
-  "liens": [
-   "https://www.lemonde.fr/international/article/2026/12/21/explosion-dans-le-port-de-beyrouth-la-justice-entame-une-procedure-contre-l-ancien-president-michel-aoun-plusieurs-ex-responsables-sous-mandats-d-arret_6824057_3211.html",
-   "https://www.liberation.fr/international/moyen-orient/explosion-du-port-de-beyrouth-la-justice-libanaise-ouvre-enfin-la-voie-a-un-proces-historique-20261222_Z677QPSIZJGT3JJU3AEO6TPMQE/",
-   "https://www.lemonde.fr/international/article/2026/12/21/explosion-dans-le-port-de-beyrouth-quatre-hauts-grades-arretes-l-enquete-relancee-apres-des-annees-de-blocage_6824057_3210.html"
+   "https://www.lemonde.fr/international/video/2026/12/22/egypte-a-la-decouverte-d-une-tombe-liee-a-la-famille-de-ramses-ii_6824520_3210.html",
+   "https://www.lemonde.fr/sciences/article/2026/12/21/en-egypte-decouverte-exceptionnelle-d-une-tombe-liee-a-la-famille-de-ramses-ii_6824119_1650684.html",
+   "https://www.franceinfo.fr/culture/patrimoine/archeologie/decouverte-exceptionnelle-d-une-tombe-de-la-famille-de-ramses-ii-en-egypte_8339795.html#xtor=RSS-3-[lestitres]"
   ],
   "une": false,
   "importance": "haute",
-  "importance_note": 4,
+  "importance_note": 2,
   "scenario_existe": false,
   "scenario_url": null,
   "scenario_statut": "veille",
@@ -2340,28 +2696,6 @@
   "scenario_date": null
  },
  {
-  "id": "egypte-a-la-decouverte-d-une-tombe-liee-a-la-famille-de-rams",
-  "titre": "Une tombe liée à la famille de Ramsès II découverte en Égypte",
-  "titre_presse": "Egypte : à la découverte d’une tombe liée à la famille de Ramsès II",
-  "domaine": "Culture",
-  "domaine_slug": "culture-divertissement",
-  "date": "2026-12-22",
-  "resume": "Une tombe liée à la famille du pharaon Ramsès II a été mise au jour à Saqqara, en Égypte. La découverte inclurait les sarcophages du prince héritier Khâemouaset et de sa mère.",
-  "source": "BBC, Deutsche Welle, France 24",
-  "liens": [
-   "https://www.lemonde.fr/international/video/2026/12/22/egypte-a-la-decouverte-d-une-tombe-liee-a-la-famille-de-ramses-ii_6824520_3210.html",
-   "https://www.lemonde.fr/sciences/article/2026/12/21/en-egypte-decouverte-exceptionnelle-d-une-tombe-liee-a-la-famille-de-ramses-ii_6824119_1650684.html",
-   "https://www.franceinfo.fr/culture/patrimoine/archeologie/decouverte-exceptionnelle-d-une-tombe-de-la-famille-de-ramses-ii-en-egypte_8339795.html#xtor=RSS-3-[lestitres]"
-  ],
-  "une": false,
-  "importance": "haute",
-  "importance_note": 2,
-  "scenario_existe": false,
-  "scenario_url": null,
-  "scenario_statut": "veille",
-  "scenario_date": null
- },
- {
   "id": "jacobin-s-favorite-books-we-read-in-2026",
   "titre": "Les livres préférés de Jacobin en 2026",
   "titre_presse": "Jacobin’s Favorite Books We Read in 2026",
@@ -2410,8 +2744,7 @@
   "source": "Deutsche Welle, El País, Euronews",
   "liens": [
    "https://www.lefigaro.fr/international/la-crise-reflete-l-epoque-dans-laquelle-nous-vivons-le-conseil-de-securite-de-l-onu-se-divise-sur-la-succession-d-antonio-guterres-20261221",
-   "https://www.franceinfo.fr/monde/onu/qui-est-catherine-pollard-choisie-par-le-conseil-de-securite-de-l-onu-comme-secretaire-generale-par-interim_8339789.html#xtor=RSS-3-[lestitres]",
-   "https://www.franceinfo.fr/monde/onu/qui-est-catherine-pollard-choisie-par-le-conseil-de-securite-de-l-onu-comme-secretaire-generale-par-interim_8339789.html#xtor=RSS-3-%5Bmonde%5D"
+   "https://www.franceinfo.fr/monde/onu/qui-est-catherine-pollard-choisie-par-le-conseil-de-securite-de-l-onu-comme-secretaire-generale-par-interim_8339789.html#xtor=RSS-3-[lestitres]"
   ],
   "une": false,
   "importance": "haute",
@@ -4296,7 +4629,6 @@
   "source": "Al Jazeera, Axios, BFM TV",
   "liens": [
    "https://www.franceinfo.fr/monde/israel/le-nouveau-premier-ministre-israelien-gadi-eisenkot-va-rencontrer-donald-trump-aux-etats-unis-l-iran-principal-sujet-a-l-ordre-du-jour_8339531.html#xtor=RSS-3-[lestitres]",
-   "https://www.franceinfo.fr/monde/israel/le-nouveau-premier-ministre-israelien-gadi-eisenkot-va-rencontrer-donald-trump-aux-etats-unis-l-iran-principal-sujet-a-l-ordre-du-jour_8339531.html#xtor=RSS-3-%5Bmonde%5D",
    "https://www.france24.com/fr/moyen-orient/20261222-israel-gadi-eisenkot-va-rencontrer-donald-trump-mar-a-lago-etats-unis"
   ],
   "une": false,
@@ -4806,7 +5138,6 @@
   "source": "20 Minutes, BFM TV, France Info",
   "liens": [
    "https://www.franceinfo.fr/societe/religion/pedophilie-de-l-eglise/des-victimes-de-violences-sexuelles-demandent-au-pape-de-ne-pas-nommer-cardinal-l-archeveque-de-paris_8339111.html#xtor=RSS-3-[lestitres]",
-   "https://www.franceinfo.fr/societe/religion/pedophilie-de-l-eglise/des-victimes-de-violences-sexuelles-demandent-au-pape-de-ne-pas-nommer-cardinal-l-archeveque-de-paris_8339111.html#xtor=RSS-3-%5Bmonde%5D",
    "https://www.20minutes.fr/societe/4271537-20261221-violences-sexuelles-eglise-victimes-demandent-pape-nommer-cardinal-archeveque-paris?at_medium=display&at_campaign=149"
   ],
   "une": false,
@@ -6260,7 +6591,6 @@
   "source": "BBC, France 24, France Info",
   "liens": [
    "https://www.franceinfo.fr/culture/cinema/week-end-record-au-box-office-americain-avec-avengers-doomsday-et-dune-3_8338403.html#xtor=RSS-3-%5Beconomie%5D",
-   "https://www.franceinfo.fr/culture/cinema/week-end-record-au-box-office-americain-avec-avengers-doomsday-et-dune-3_8338403.html#xtor=RSS-3-%5Bculture%5D",
    "https://www.france24.com/fr/vid%C3%A9o/20261221-dune-vs-avengers-la-sortie-simultan%C3%A9e-des-deux-films-captive-les-fans"
   ],
   "une": false,
@@ -6281,9 +6611,8 @@
   "resume": "Le 21 décembre 2026, le procureur national antiterroriste Olivier Christen a indiqué que le projet d'attentat déjoué visant le siège de La France insoumise et des personnalités d'autres bords politiques était 'envisageable à relativement court terme'.",
   "source": "France 24, France Info, La Libre",
   "liens": [
-   "https://www.franceinfo.fr/politique/la-france-insoumise/projet-d-attaque-terroriste-dejoue-visant-notamment-lfi-le-passage-a-l-acte-n-etait-pas-imminent-mais-etait-envisageable-a-relativement-court-terme-dit-le-procureur-national-antiterroriste_8338257.html#xtor=RSS-3-[lestitres]",
    "https://www.franceinfo.fr/faits-divers/police/deux-jeunes-mis-en-examen-pour-un-projet-d-attentat-visant-notamment-des-personnalites-de-lfi_8338326.html#xtor=RSS-3-%5Bpolitique%5D",
-   "https://www.franceinfo.fr/politique/la-france-insoumise/projet-d-attaque-terroriste-dejoue-visant-notamment-lfi-le-passage-a-l-acte-n-etait-pas-imminent-mais-etait-envisageable-a-relativement-court-terme-dit-le-procureur-national-antiterroriste_8338257.html#xtor=RSS-3-%5Bpolitique%5D"
+   "https://www.franceinfo.fr/politique/la-france-insoumise/projet-d-attaque-terroriste-dejoue-visant-notamment-lfi-le-passage-a-l-acte-n-etait-pas-imminent-mais-etait-envisageable-a-relativement-court-terme-dit-le-procureur-national-antiterroriste_8338257.html#xtor=RSS-3-[lestitres]"
   ],
   "une": false,
   "importance": "haute",
@@ -6967,8 +7296,7 @@
   "source": "20 Minutes, France Info, La Libre",
   "liens": [
    "https://www.lefigaro.fr/secteur/high-tech/ikea-une-cyberattaque-expose-les-donnees-personnelles-de-clients-de-plusieurs-pays-20261221",
-   "https://www.franceinfo.fr/internet/securite-sur-internet/cyberattaques/les-donnees-personnelles-de-clients-d-ikea-exposees-apres-une-cyberattaque_8338727.html#xtor=RSS-3-[lestitres]",
-   "https://www.franceinfo.fr/internet/securite-sur-internet/cyberattaques/les-donnees-personnelles-de-clients-d-ikea-exposees-apres-une-cyberattaque_8338727.html#xtor=RSS-3-%5Beconomie%5D"
+   "https://www.franceinfo.fr/internet/securite-sur-internet/cyberattaques/les-donnees-personnelles-de-clients-d-ikea-exposees-apres-une-cyberattaque_8338727.html#xtor=RSS-3-[lestitres]"
   ],
   "une": false,
   "importance": "normale",
@@ -7546,7 +7874,6 @@
   "source": "20 Minutes, France 24, France Info",
   "liens": [
    "https://www.franceinfo.fr/monde/palestine/gaza/jean-noel-barrot-est-brievement-entre-dans-gaza-une-premiere-pour-un-ministre-des-affaires-etrangeres-depuis-le-debut-de-la-guerre_8338296.html#xtor=RSS-3-[lestitres]",
-   "https://www.franceinfo.fr/monde/palestine/gaza/jean-noel-barrot-est-brievement-entre-dans-gaza-une-premiere-pour-un-ministre-des-affaires-etrangeres-depuis-le-debut-de-la-guerre_8338296.html#xtor=RSS-3-%5Bpolitique%5D",
    "https://www.france24.com/fr/vid%C3%A9o/20261221-le-ministre-fran%C3%A7ais-des-affaires-%C3%A9trang%C3%A8res-jean-no%C3%ABl-barrot-entre-bri%C3%A8vement-dans-gaza"
   ],
   "une": false,
@@ -7731,8 +8058,7 @@
   "resume": "Le gouvernement de Sébastien Lecornu a inscrit un projet de loi de cohésion républicaine par la lutte contre le racisme et l'antisémitisme à l'agenda de l'Assemblée. Ce texte devra être examiné avant la présidentielle, dans un calendrier restreint.",
   "source": "France 24, France Info, Reporterre",
   "liens": [
-   "https://www.franceinfo.fr/politique/gouvernement-de-sebastien-lecornu/interdiction-des-reseaux-sociaux-aux-moins-de-15-ans-lutte-contre-le-racisme-et-l-antisemitisme-quels-textes-reste-t-il-a-examiner-avant-la-presidentielle_8336586.html#xtor=RSS-3-[lestitres]",
-   "https://www.franceinfo.fr/politique/gouvernement-de-sebastien-lecornu/interdiction-des-reseaux-sociaux-aux-moins-de-15-ans-lutte-contre-le-racisme-et-l-antisemitisme-quels-textes-reste-t-il-a-examiner-avant-la-presidentielle_8336586.html#xtor=RSS-3-%5Bpolitique%5D"
+   "https://www.franceinfo.fr/politique/gouvernement-de-sebastien-lecornu/interdiction-des-reseaux-sociaux-aux-moins-de-15-ans-lutte-contre-le-racisme-et-l-antisemitisme-quels-textes-reste-t-il-a-examiner-avant-la-presidentielle_8336586.html#xtor=RSS-3-[lestitres]"
   ],
   "une": false,
   "importance": "normale",
@@ -8580,7 +8906,6 @@
   "source": "20 Minutes, France Info, Ouest-France",
   "liens": [
    "https://www.franceinfo.fr/sports/foot/coupe-de-france/coupe-de-france-sochaux-cree-la-surprise-en-eliminant-le-paris-fc-l-ol-s-en-sort-aux-tirs-au-but-contre-nancy-l-om-et-rennes-en-promenade_8337600.html#xtor=RSS-3-[lestitres]",
-   "https://www.franceinfo.fr/sports/foot/coupe-de-france/coupe-de-france-sochaux-cree-la-surprise-en-eliminant-le-paris-fc-l-ol-s-en-sort-aux-tirs-au-but-contre-nancy-l-om-et-rennes-en-promenade_8337600.html#xtor=RSS-3-%5Bsports%5D",
    "https://www.20minutes.fr/sport/football/coupe-de-france/4270732-20261220-direct-coupe-france-ol-om-lille-rennes-entrent-piste-gros-va-faire-surprendre-suivez-multiplex?at_medium=display&at_campaign=149"
   ],
   "une": false,
@@ -9608,8 +9933,7 @@
   "source": "Euronews, France 24, France Info",
   "liens": [
    "https://www.liberation.fr/international/europe/italie-au-moins-14-personnes-tuees-dans-le-naufrage-dune-embarcation-de-migrants-au-large-de-lampedusa-20261218_VAUFCBXCIBGAXD7NDKT62IGX34/",
-   "https://www.franceinfo.fr/monde/europe/migrants/le-bilan-du-naufrage-d-une-embarcation-de-migrants-pres-de-lampedusa-atteint-19-morts_8336568.html#xtor=RSS-3-[lestitres]",
-   "https://www.franceinfo.fr/monde/europe/migrants/le-bilan-du-naufrage-d-une-embarcation-de-migrants-pres-de-lampedusa-atteint-19-morts_8336568.html#xtor=RSS-3-%5Bmonde%5D"
+   "https://www.franceinfo.fr/monde/europe/migrants/le-bilan-du-naufrage-d-une-embarcation-de-migrants-pres-de-lampedusa-atteint-19-morts_8336568.html#xtor=RSS-3-[lestitres]"
   ],
   "une": false,
   "importance": "normale",
@@ -10346,8 +10670,7 @@
   "source": "Al Jazeera, BBC, France 24",
   "liens": [
    "https://www.lemonde.fr/international/article/2026/12/17/colonies-en-cisjordanie-le-feu-vert-d-israel-pour-3-000-nouveaux-logements-juge-preoccupant-par-le-quai-d-orsay_6822562_3210.html",
-   "https://www.franceinfo.fr/monde/israel/le-gouvernement-israelien-valide-la-construction-de-3-000-logements-dans-des-colonies-de-cisjordanie-occupee-la-france-y-voit-un-signal-preoccupant_8334825.html#xtor=RSS-3-[lestitres]",
-   "https://www.franceinfo.fr/monde/israel/le-gouvernement-israelien-valide-la-construction-de-3-000-logements-dans-des-colonies-de-cisjordanie-occupee-la-france-y-voit-un-signal-preoccupant_8334825.html#xtor=RSS-3-%5Bmonde%5D"
+   "https://www.franceinfo.fr/monde/israel/le-gouvernement-israelien-valide-la-construction-de-3-000-logements-dans-des-colonies-de-cisjordanie-occupee-la-france-y-voit-un-signal-preoccupant_8334825.html#xtor=RSS-3-[lestitres]"
   ],
   "une": false,
   "importance": "haute",
@@ -10516,8 +10839,7 @@
   "source": "BFM TV, France Info, La Libre",
   "liens": [
    "https://www.liberation.fr/societe/police-justice/renvoi-de-depardieu-en-proces-pour-viol-sur-charlotte-arnould-la-cour-de-cassation-saisie-par-les-deux-parties-20261218_IJTFEVCY6ZEDNHBAHM5YNOZ65Q/",
-   "https://www.franceinfo.fr/culture/cinema/depardieu/gerard-depardieu-et-charlotte-arnould-se-pourvoient-en-cassation-apres-le-renvoi-en-proces-de-l-acteur-pour-une-partie-des-faits-denonces-par-la-comedienne_8335017.html#xtor=RSS-3-[lestitres]",
-   "https://www.franceinfo.fr/culture/cinema/depardieu/gerard-depardieu-et-charlotte-arnould-se-pourvoient-en-cassation-apres-le-renvoi-en-proces-de-l-acteur-pour-une-partie-des-faits-denonces-par-la-comedienne_8335017.html#xtor=RSS-3-%5Bculture%5D"
+   "https://www.franceinfo.fr/culture/cinema/depardieu/gerard-depardieu-et-charlotte-arnould-se-pourvoient-en-cassation-apres-le-renvoi-en-proces-de-l-acteur-pour-une-partie-des-faits-denonces-par-la-comedienne_8335017.html#xtor=RSS-3-[lestitres]"
   ],
   "une": false,
   "importance": "normale",
