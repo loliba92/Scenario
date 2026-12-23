@@ -2655,14 +2655,13 @@ JS_LECTEUR = """<script>
     var el = document.createElement('div'); el.className = 'lect-jc jc-' + m[4];
     el.innerHTML = '<figure class="jc-fond" aria-hidden="true"><img src="assets/meteo/' + m[4] + '.jpg" alt="" decoding="async"><figcaption>Photo&nbsp;: ' + m[5] + ' / Pexels</figcaption></figure>' +
       '<p class="actu-label">Climat du jour</p>' +
-      '<div class="jc-haut"><div class="jc-g"><div class="jc-meteo"><span class="jc-ico" aria-hidden="true">' + m[1] + '</span><div><h2 class="jc-titre">' + m[2] + '</h2><p class="jc-phrase">' + m[3] + '</p></div></div>' +
+      '<div class="jc-haut"><div class="jc-g"><div class="jc-meteo"><span class="jc-ico" aria-hidden="true">' + m[1] + '</span><p class="jc-temp"><b>0</b>°</p><div class="jc-txt"><h2 class="jc-titre">' + m[2] + '</h2><p class="jc-phrase">' + m[3] + '</p></div></div>' +
       '<p class="jc-ligne">' + tend + '</p></div>' +          // « risk off » n'est dit qu'une fois : sur le cadran
       '<div class="jc-cadran" role="img" aria-label="' + Math.round(s * 0.45 - 10) + ' degrés, indice ' + s + ' sur 100, ' + (off ? 'risk off' : on ? 'risk on' : 'neutre') + '">' +
       '<svg viewBox="0 0 220 124" aria-hidden="true"><defs><linearGradient id="jc-g" x1="0" x2="1"><stop offset="0" stop-color="#2f6fe0"/><stop offset=".5" stop-color="#7b5bb0"/><stop offset="1" stop-color="#e0443a"/></linearGradient></defs>' +
       '<path d="M20 110 A90 90 0 0 1 200 110" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="16" stroke-linecap="round"/>' +
       '<path d="M20 110 A90 90 0 0 1 200 110" fill="none" stroke="url(#jc-g)" stroke-width="16" stroke-linecap="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100" class="jc-arc"/>' +
       '<g class="jc-aig" style="transform:rotate(-90deg)"><line x1="110" y1="110" x2="110" y2="36" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/><circle cx="110" cy="110" r="7" fill="#fff"/></g></svg>' +
-      '<p class="jc-score"><b>0</b><span>°</span></p>' +
       '<p class="jc-bornes"><span class="lr-off' + (s < 50 ? ' actif' : '') + '">Risk off</span><span class="lr-on' + (s < 50 ? '' : ' actif') + '">Risk on</span></p></div></div>' +
       (k.d && k.d.length ? '<div class="jc-doms">' + k.d.map(function (x, n) {
         return '<button type="button" class="jc-dom" aria-pressed="false" data-n="' + n + '"><span>' + esc(x[0]) + '</span><b><i aria-hidden="true">' + x[1] + '</i> ' + x[2] + '°</b></button>'; }).join('') + '</div><div class="jc-dom-detail" hidden></div>' : '') +
@@ -2685,7 +2684,7 @@ JS_LECTEUR = """<script>
           x[4].map(function (t) { return moteur(t, 'off'); }).join('') + x[5].map(function (t) { return moteur(t, 'on'); }).join('') + '</ol>';
       });
     });
-    var aig = el.querySelector('.jc-aig'), arc = el.querySelector('.jc-arc'), num = el.querySelector('.jc-score b');
+    var aig = el.querySelector('.jc-aig'), arc = el.querySelector('.jc-arc'), num = el.querySelector('.jc-temp b');
     function poser(x) { aig.style.transform = 'rotate(' + (-90 + x * 1.8) + 'deg)'; arc.setAttribute('stroke-dashoffset', String(100 - x)); num.textContent = String(Math.round(x * 0.45 - 10)); }
     if (lent || !window.requestAnimationFrame) poser(s);
     else {
@@ -3265,9 +3264,6 @@ CSS_PAGE = """
   .jc-cadran{ position:relative; max-width:300px; margin:10px auto 0; }
   .jc-cadran svg{ display:block; width:100%; height:auto; overflow:visible; }
   .jc-aig{ transform-box:view-box; transform-origin:110px 110px; }
-  .jc-cadran .jc-score{ margin:8px 0 0; text-align:center; font-family:"Fraunces",Georgia,serif; line-height:1; }
-  .jc-cadran .jc-score b{ font-size:2.6rem; font-weight:600; font-variant-numeric:tabular-nums; text-shadow:0 2px 10px rgba(0,0,0,.6); }
-  .jc-cadran .jc-score span{ font-family:"JetBrains Mono",monospace; font-size:.8rem; color:var(--paper-dim); margin-left:3px; }
   .jc-bornes{ display:flex; justify-content:space-between; margin:6px 0 0; font-family:"JetBrains Mono",monospace; font-size:.62rem; letter-spacing:.08em; text-transform:uppercase; font-weight:600; }
   .jc-bornes span{ opacity:.55; } .jc-bornes .actif{ opacity:1; } .jc-bornes .lr-off{ color:#6fa0ff; } .jc-bornes .lr-on{ color:#ff6a5e; }
   .jc-ligne{ display:flex; justify-content:center; align-items:center; gap:10px 14px; flex-wrap:wrap; margin:14px 0 0; }
@@ -3281,8 +3277,10 @@ CSS_PAGE = """
   .jc-dom span{ display:block; font-size:.68rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; } .jc-dom b{ display:block; font-size:1.05rem; white-space:nowrap; } .jc-dom i{ font-style:normal; }
   .jc-dom[aria-pressed="true"]{ border-color:var(--gold); }
   .jc-fac{ list-style:none; margin:0; padding:0; }
-  .jc-cadran .jc-score span{ font:600 2.2rem "Fraunces",Georgia,serif; color:var(--paper); margin-left:1px; }
-  @media (max-width:699px){ .jc-cadran svg, .jc-bornes{ display:none; } .jc-cadran{ margin-top:6px; } .jc-cadran .jc-score{ margin:0; } .jc-doms{ margin-top:12px !important; } .lect-jc .jc-l2{ margin-top:14px; } }
+  .jc-meteo{ flex-wrap:wrap; row-gap:4px; } .jc-txt{ flex:1 0 100%; }
+  .jc-temp{ margin:0; font:700 5.2rem/1 "Fraunces",Georgia,serif; color:var(--paper); font-variant-numeric:tabular-nums; text-shadow:0 2px 14px rgba(0,0,0,.6); }
+  .jc-temp b{ font-weight:700; }
+  @media (max-width:699px){ .jc-cadran{ display:none; } .jc-meteo{ justify-content:center; text-align:center; } .jc-doms{ margin-top:12px !important; } .lect-jc .jc-l2{ margin-top:14px; } }
   .jc-fac li{ display:flex; gap:10px; align-items:baseline; padding:9px 0; border-top:1px solid var(--hairline); line-height:1.4; font-size:.98rem; }
   .jc-fac li:first-child{ border-top:0; padding-top:2px; }
   .jc-fl{ flex:none; font-size:.7rem; width:12px; text-align:center; background:none; }
