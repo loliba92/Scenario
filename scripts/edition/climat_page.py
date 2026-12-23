@@ -287,16 +287,16 @@ def bloc_accueil(donnees: dict, histo: dict | None = None) -> str:
     lignes = sorted(sorted(lignes, key=lambda l: -l["nb"])[:ACCUEIL_THEMES], key=lambda l: (l["score"], l["theme"]))
     d = climat.dernier(histo)
     ensemble = (f'<p class="thh-intro">Ensemble de l’actualité\u00a0: <strong>{e(climat.sens(d[1]["score"]).capitalize())}</strong>, '
-                f'{d[1]["score"]}/100. Les thèmes les plus suivis, du plus tendu au plus détendu.</p>') if d else \
+                f'{climat.temperature(d[1]["score"])}°. Les thèmes les plus suivis, du plus tendu au plus détendu.</p>') if d else \
                '<p class="thh-intro">Les thèmes les plus suivis, du plus tendu au plus détendu.</p>'
     lis = "".join(
         f'<li><a class="clh-l" href="dossiers/{e(themes.slug(l["theme"]))}.html" '
-        f'aria-label="{e(l["theme"])} : score {l["score"]} sur 100, {e(climat.sens(l["score"]))}">'
-        f'<span class="clh-nom">{e(l["theme"]).replace("-", "\u2011")}</span>{_barre(l["score"])}<span class="clh-n">{l["score"]}</span>{_tendance(l["tendance"])}</a></li>'
+        f'aria-label="{e(l["theme"])} : {climat.temperature(l["score"])} degrés, {e(climat.sens(l["score"]))}">'
+        f'<span class="clh-nom">{e(l["theme"]).replace("-", "\u2011")}</span>{_barre(l["score"])}<span class="clh-n">{climat.temperature(l["score"])}°</span>{_tendance(l["tendance"], degres=True)}</a></li>'
         for l in lignes)
     return (f'{themes.START_ACCUEIL}\n<section class="th-home" id="themes-accueil" aria-labelledby="t-thh"><div class="wrap clh">\n'
             '<h2 class="section-label" id="t-thh">Le climat par thème<span class="thh-sous"> · 7 jours</span></h2>\n' + ensemble +
-            '<p class="clh-ax" aria-hidden="true"><span></span><span class="cl-ax"><span>◀ Off</span><span>On ▶</span></span><span>Score</span><span>Tend.</span></p>'
+            '<p class="clh-ax" aria-hidden="true"><span></span><span class="cl-ax"><span>◀ Off</span><span>On ▶</span></span><span>Temp.</span><span>Tend.</span></p>'
             f'<ul class="clh-liste">{lis}</ul>\n'
             '<a class="clh-tout" href="climat.html#themes">Voir tous les thèmes →</a>\n'
             f'<style>{CSS_ACCUEIL}</style>\n</div></section>\n{themes.END_ACCUEIL}')
@@ -316,7 +316,7 @@ CSS_ACCUEIL = """
   .clh-tout{ display:inline-block; margin:14px 0 0; font-family:"JetBrains Mono",monospace; font-size:.72rem; letter-spacing:.06em; text-transform:uppercase;
     color:var(--gold); border:1px solid var(--gold); border-radius:999px; padding:9px 16px; text-decoration:none; }
   .clh-tout:hover{ background:color-mix(in srgb,var(--gold) 12%,transparent); }
-  @media (max-width:520px){ .clh-ax, .clh-l{ grid-template-columns:minmax(0,1fr) 22% 2rem 2.9rem; column-gap:8px; } .clh-nom{ font-size:.9rem; } }
+  @media (max-width:520px){ .clh-ax, .clh-l{ grid-template-columns:minmax(0,1fr) 22% 2.4rem 2.9rem; column-gap:8px; } .clh-nom{ font-size:.9rem; } }
   .cl-d{ position:relative; display:block; height:8px; background:color-mix(in srgb,var(--paper-dim) 12%,transparent); border-radius:2px; }
   .cl-d-m{ position:absolute; left:50%; top:-3px; bottom:-3px; width:1px; background:var(--paper-dim); opacity:.6; }
   .cl-d-b{ position:absolute; top:0; bottom:0; border-radius:2px; }

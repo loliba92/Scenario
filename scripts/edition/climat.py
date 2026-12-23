@@ -535,7 +535,7 @@ def ligne_accueil(histo: dict | None = None) -> str:
         return ""
     _, r = d
     return (f'<a class="ach-climat" href="climat.html"><span class="ach-cl-l">Climat des nouvelles</span> '
-            f'<span class="ach-cl-ico" aria-hidden="true">{meteo(r["score"])[0]}</span> <strong>{e(sens(r["score"]).capitalize())}</strong> <span class="ach-cl-n">{r["score"]}/100</span></a>')
+            f'<span class="ach-cl-ico" aria-hidden="true">{meteo(r["score"])[0]}</span> <strong>{e(sens(r["score"]).capitalize())}</strong> <span class="ach-cl-n">{temperature(r["score"])}°</span></a>')
 
 
 CSS = """  /* ---- Climat des nouvelles ---- */
