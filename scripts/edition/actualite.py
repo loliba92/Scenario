@@ -1203,9 +1203,19 @@ def doublons_evidents(cible: list[dict], journal=print) -> int:
             meme_jour = bool(x.get("recent")) and (x.get("recent") or "")[:10] == (y.get("recent") or "")[:10]
             meme_nom = meme_jour and len(commun) >= 3 and any(frequence.get(n) == 2 for n in _noms_propres(x) & _noms_propres(y))
             seuil = 0.6 if meme_jour else 0.8        # le même jour, cinq mots porteurs communs suffisent s'ils font 60 % du titre le plus court
-            if meme_article or meme_nom or (len(commun) >= 5 and len(commun) >= seuil * min(len(mx), len(my))):
+            # Un article en commun et, le même jour, presque les mêmes mots de titre (23 décembre 2026 : « Au moins 31 morts » et
+            # « Au moins 23 morts » dans un glissement de terrain au Pérou).
+            meme_fait = meme_jour and bool(ux & uy) and len(commun) >= 3 and len(commun) >= 0.75 * min(len(mx), len(my))
+            if meme_article or meme_fait or meme_nom or (len(commun) >= 5 and len(commun) >= seuil * min(len(mx), len(my))):
                 gardee, autre = sorted((x, y), key=lambda it: (len(it.get("medias") or []), it.get("recent") or ""), reverse=True)
+                if meme_fait and not meme_article:
+                    # La fiche qui cite déjà l'article principal de l'autre, en plus du sien, est la plus à jour (bilan révisé).
+                    if _url_principale(gardee) in _urls(autre) and _url_principale(autre) not in _urls(gardee):
+                        gardee, autre = autre, gardee
+                revise = meme_fait and _url_principale(autre) in _urls(gardee) and _url_principale(gardee) not in _urls(autre)
+                textes = {c: gardee[c] for c in ("titre", "titre_fr", "en_clair") if gardee.get(c)} if revise else {}
                 absorber(gardee, autre)
+                gardee.update(textes)                  # son titre et son résumé disent le bilan révisé : l'autre fiche ne les remplace pas
                 fusionnees += 1
                 journal(f"Doublon évident fusionné : {(autre.get('titre_fr') or autre['titre'])[:60]} → {(gardee.get('titre_fr') or gardee['titre'])[:60]}")
     return fusionnees

@@ -1274,6 +1274,17 @@ class MediasFrancaisDabordTest(unittest.TestCase):
         self.assertEqual(a.lien_principal(it["liens"])["source"], "Le Monde")
 
 
+class BilanReviseTest(unittest.TestCase):
+    def test_un_bilan_revise_n_est_pas_une_seconde_nouvelle(self):
+        ancien = {"id": "a", "titre_fr": "Au moins 23 morts dans un nouveau glissement de terrain au Pérou", "recent": "2026-12-23T02:20:00+00:00",
+                  "medias": ["BBC", "Autre"], "liens": [{"source": "BBC", "url": "https://bbc.example/23"}]}
+        neuf = {"id": "b", "titre_fr": "Au moins 31 morts dans un nouveau glissement de terrain au Pérou lié à El Niño", "recent": "2026-12-23T01:50:00+00:00",
+                "medias": ["Euronews"], "liens": [{"source": "Euronews", "url": "https://euronews.example/31"}, {"source": "BBC", "url": "https://bbc.example/23"}]}
+        self.assertEqual(a.doublons_evidents([ancien, neuf], journal=lambda m: None), 1)
+        self.assertEqual(ancien.get("doublon_de"), "b")
+        self.assertIn("31 morts", neuf["titre_fr"])
+
+
 if __name__ == "__main__":
     unittest.main()
 
