@@ -1281,6 +1281,35 @@ def _rafraichir_date(gardee: dict, it: dict) -> None:
                     gardee[cle] = it[cle]
 
 
+def controle_fixe(donnees: dict, journal=print) -> dict[str, int]:
+    """Contrôle sans modèle (gratuit), à chaque passage : corrige ce qui se vérifie par une règle, signale le reste sans y toucher.
+    Corrigé : un article cité deux fois, une photo qui n'est plus recevable ou dont le média n'est plus cité (completer_images en cherche
+    une autre). Signalé : deux fiches du jour aux titres proches."""
+    bilan = {"liens": 0, "photos": 0, "a_verifier": 0}
+    for items in donnees["jours"].values():
+        for it in items:
+            liens = it.get("liens") or []
+            # Même article au pistage près (« #xtor=… », « utm_… ») ; les autres paramètres désignent parfois l'article : on les garde.
+            uniques = list({re.sub(r"#.*$|[?&](utm_|at_|xtor|maca)[^&#]*", "", str(l.get("url") or "")): l for l in reversed(liens)}.values())[::-1]
+            if len(uniques) < len(liens):
+                it["liens"] = uniques
+                bilan["liens"] += len(liens) - len(uniques)
+            cites = {l.get("source") for l in it.get("liens") or []} | set(it.get("medias") or [])
+            if it.get("image") and (not image_valable(it["image"].strip()) or (cites and it.get("image_source") and it["image_source"] not in cites)):
+                it.pop("image", None)
+                it.pop("image_source", None)
+                bilan["photos"] += 1
+    jour = [it for it in donnees["jours"].get(donnees.get("genere_le"), []) if not it.get("doublon_de") and not it.get("incoherent")]
+    for i, x in enumerate(jour):
+        for y in jour[i + 1:]:
+            mx, my = _mots_titre(x), _mots_titre(y)
+            if len(mx & my) >= 3 and len(mx & my) >= 0.6 * min(len(mx), len(my)):
+                bilan["a_verifier"] += 1
+                journal(f"À vérifier, titres proches : {(x.get('titre_fr') or x['titre'])[:70]} | {(y.get('titre_fr') or y['titre'])[:70]}")
+    journal("Contrôle fixe : {liens} lien(s) en double retiré(s), {photos} photo(s) retirée(s), {a_verifier} paire(s) à vérifier.".format(**bilan))
+    return bilan
+
+
 def remonter_dates_doublons(donnees: dict) -> int:
     """Repasse sur les doublons déjà fusionnés (tous jours confondus) et rend à chaque fiche gardée la date la plus récente. Renvoie le nombre de fiches mises à jour."""
     par_id = {it["id"]: it for j in donnees.get("jours", {}) for it in donnees["jours"][j] if not it.get("doublon_de")}
@@ -3667,6 +3696,7 @@ def main(argv=None) -> int:
     if doublons_evidents(fiches_a_comparer(donnees)):      # filet gratuit, à chaque passage : une nouvelle déjà montrée ne revient pas en « Nouveau »
         remonter_dates_doublons(donnees)
         marquer_importance(donnees["jours"].get(donnees["genere_le"], []), une_forcee())
+    etape_sans_bloquer("Contrôle fixe", controle_fixe, donnees)
     rattacher_scenarios(donnees)
     toujours_un_resume(donnees)
     if not args.dry_run:

@@ -1285,6 +1285,15 @@ class BilanReviseTest(unittest.TestCase):
         self.assertIn("31 morts", neuf["titre_fr"])
 
 
+class ControleFixeTest(unittest.TestCase):
+    def test_corrige_les_liens_et_les_photos(self):
+        it = {"id": "a", "titre": "Un", "medias": ["X"], "image": "https://x.example/i.jpg", "image_source": "Parti",
+              "liens": [{"source": "X", "url": "https://x.example/1"}, {"source": "X", "url": "https://x.example/1#xtor=RSS"}]}
+        bilan = a.controle_fixe({"genere_le": "j", "jours": {"j": [it]}}, journal=lambda m: None)
+        self.assertEqual((bilan["liens"], bilan["photos"]), (1, 1))
+        self.assertNotIn("image", it)
+
+
 if __name__ == "__main__":
     unittest.main()
 
