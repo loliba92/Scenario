@@ -77,6 +77,20 @@ def _ouvrir(octets: bytes):
     return im
 
 
+def nombre_de_visages(im) -> int:
+    """Combien de visages de face comptent sur la photo (0 sans OpenCV)."""
+    try:
+        import cv2
+        import numpy as np
+        g = im.convert("L")
+        g.thumbnail((640, 640))
+        cascade = cv2.CascadeClassifier(cv2.data.haarcascades + "haarcascade_frontalface_default.xml")
+        cote = max(32, g.width // 12)
+        return len(cascade.detectMultiScale(np.asarray(g), 1.1, 7, minSize=(cote, cote)))
+    except Exception:  # noqa: BLE001
+        return 0
+
+
 def visage(im) -> tuple[int, int] | None:
     """Centre (x, y en %) du plus grand visage de face, détecté en local et gratuitement (OpenCV). None sans visage ou sans OpenCV."""
     try:

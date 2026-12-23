@@ -483,6 +483,23 @@ class ForceClimatTest(unittest.TestCase):
         self.assertEqual(climat._force("2"), 2)
 
 
+class MeilleurePhotoTest(unittest.TestCase):
+    def test_une_photo_trop_petite_laisse_la_place_a_une_plus_grande_et_le_credit_suit(self):
+        import tempfile
+        from PIL import Image
+        tailles = {"https://a.fr/p.jpg": (600, 340), "https://b.fr/g.jpg": (1500, 1200)}
+
+        def telecharger(url, dest):
+            Image.new("RGB", tailles[url]).save(dest, "JPEG")
+            return dest
+        it = {"titre": "Titre du sujet", "image": "https://a.fr/p.jpg", "image_source": "A",
+              "liens": [{"source": "A", "url": "https://a.fr/1", "titre": "Titre du sujet"},
+                        {"source": "B", "url": "https://b.fr/1", "titre": "Titre du sujet"}]}
+        with tempfile.TemporaryDirectory() as d:
+            r.meilleure_photo(it, Path(d) / "x.photo", telecharger, lambda u: "https://b.fr/g.jpg" if "b.fr" in u else "https://a.fr/p.jpg")
+        self.assertEqual((it["image"], it["image_source"]), ("https://b.fr/g.jpg", "B"))
+
+
 class FormatDecesTest(unittest.TestCase):
     def test_un_deces_n_est_ni_un_bilan_ni_un_proces(self):
         sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "social"))
