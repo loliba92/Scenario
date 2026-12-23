@@ -2167,7 +2167,7 @@ faits (jamais recopiés sans confirmation). `python scripts/edition/sujets.py pr
 
 
 ## Sciences — vendredi (climat & écologie, espace, IA, médecine, énergie…)
-- [ ] SpaceX attrape le booster de Starship : la fusée entièrement réutilisable est-elle pour bientôt ? [Sciences]
+- [x] SpaceX attrape le booster de Starship : la fusée entièrement réutilisable est-elle pour bientôt ? [Sciences]
   <!-- id: sciences-spacex-attrape-le-booster-de-starship-la-fusee -->
   <!-- question: SpaceX parviendra-t-elle à rendre le Starship entièrement réutilisable d'ici 2028, ou des obstacles techniques et réglementaires freineront-ils le programme ? -->
   <!-- contexte: Le 21 décembre 2026, SpaceX a réussi à attraper le booster Super Heavy lors du 16e vol d'essai du Starship, une première. Le lancement avait été reporté la veille en raison de fuites de propergol. Le PDG Elon Musk vise une fusée entièrement réutilisable, mais seul le premier étage a été récupéré pour l'instant. -->
