@@ -81,6 +81,14 @@ class TuilesTest(unittest.TestCase):
                                           "politique-institutions"])
 
 
+class GeneraleTest(unittest.TestCase):
+    def test_la_temperature_du_haut_suit_le_jour(self):
+        g = p.generales({"jours": {"2026-12-22": {"score": 12, "variation": None}, "2026-12-23": {"score": 28, "variation": 16}}},
+                        ["2026-12-23", "2026-12-22"])
+        self.assertNotEqual(g["2026-12-23"]["g"], g["2026-12-22"]["g"])
+        self.assertGreater(g["2026-12-23"]["v"], 0)
+
+
 class FranceTest(unittest.TestCase):
     def test_un_sujet_francais_sort_de_l_international(self):
         self.assertTrue(p.concerne_france({"domaine": "international", "titre_fr": "Macron au Liban", "medias": ["BBC"]}))
