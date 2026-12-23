@@ -1303,6 +1303,19 @@ class ArticleDuTitreConserveTest(unittest.TestCase):
         self.assertEqual([x["source"] for x in a.articles_du_sujet({**c, "articles": gardes})], ["Le Monde"])
 
 
+
+class DecesUneSeuleFoisTest(unittest.TestCase):
+    def test_deux_annonces_de_la_meme_mort_ne_font_qu_une_fiche(self):
+        def fiche(i, titre, medias):
+            return {"id": i, "titre": titre, "titre_fr": titre, "medias": medias, "liens": [], "date": "2026-12-23"}
+        cible = [fiche("a", "Clint Eastwood, acteur oscarisé, meurt à 96 ans", ["x", "y", "z"]),
+                 fiche("b", "Le cinéaste Clint Eastwood est mort à 96 ans", ["x"]),
+                 fiche("c", "Trois morts dans un incendie à Lyon", ["x"])]
+        self.assertEqual(a.doublons_deces(cible, journal=lambda *_: None), 1)
+        self.assertEqual(cible[1]["doublon_de"], "a")
+        self.assertNotIn("doublon_de", cible[2])
+
+
 if __name__ == "__main__":
     unittest.main()
 
