@@ -2552,8 +2552,8 @@ def climat_pour_lecteur(jours_max: int = 8, donnees: dict | None = None) -> str:
         for j, fiche in sortie.items():
             d = domaines.get(j)
             if d:
-                fiche["d"] = [[nom, x["i"], x["g"], x["t"], [t for _, t in x["off"]], [t for _, t in x["on"]]]
-                              for cle, nom in climat_page.DOMAINES_METEO for x in [d.get(cle)] if x]
+                fiche["d"] = [[nom, x["i"], x["g"], x["t"], [t for _, t in x["off"]], [t for _, t in x["on"]]] if x else [nom]
+                              for cle, nom in climat_page.DOMAINES_METEO for x in [d.get(cle)]]      # une case par domaine, même vide : pas de trou
     return '<script type="application/json" id="climat-jours">' + json.dumps(sortie, ensure_ascii=False).replace("</", "<\\/") + "</script>"
 
 
@@ -2664,7 +2664,7 @@ JS_LECTEUR = """<script>
       '<g class="jc-aig" style="transform:rotate(-90deg)"><line x1="110" y1="110" x2="110" y2="36" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/><circle cx="110" cy="110" r="7" fill="#fff"/></g></svg>' +
       '<p class="jc-bornes"><span class="lr-off' + (s < 50 ? ' actif' : '') + '">Risk off</span><span class="lr-on' + (s < 50 ? '' : ' actif') + '">Risk on</span></p></div></div>' +
       (k.d && k.d.length ? '<div class="jc-doms">' + k.d.map(function (x, n) {
-        return '<button type="button" class="jc-dom" aria-pressed="false" data-n="' + n + '"><span>' + esc(x[0]) + '</span><b><i aria-hidden="true">' + x[1] + '</i> ' + x[2] + '°</b></button>'; }).join('') + '</div><div class="jc-dom-detail" hidden></div>' : '') +
+        return '<button type="button" class="jc-dom" aria-pressed="false" data-n="' + n + '"' + (x.length < 2 ? ' disabled title="Trop peu de nouvelles"' : '') + '><span>' + esc(x[0]) + '</span><b>' + (x.length < 2 ? '–' : '<i aria-hidden="true">' + x[1] + '</i> ' + x[2] + '°') + '</b></button>'; }).join('') + '</div><div class="jc-dom-detail" hidden></div>' : '') +
       (k.f && k.f.length ? '<div class="jc-un"><p class="actu-label jc-l2' + (off ? ' jc-c-off">Vers risk off' : on ? ' jc-c-on">Vers risk on' : '">Ce qui fait la météo') + '</p><ol class="jc-fac">' + k.f.map(function (f) {
         return moteur(f[0], f[1]); }).join('') + '</ol></div>' : '') +
       ((k.off && k.off.length) || (k.on && k.on.length) ? '<div class="jc-deux">' + colonne('off', 'Vers risk off', k.off) + colonne('on', 'Vers risk on', k.on) + '</div>' : '') +
@@ -3272,7 +3272,9 @@ CSS_PAGE = """
   .jc-var{ font-size:.92rem; color:var(--paper-dim); } .jc-var b{ font-family:"JetBrains Mono",monospace; font-weight:700; }
   .jc-var.jc-chaud b{ color:#ff6a5e; } .jc-var.jc-froid b{ color:#6fa0ff; } .jc-var i{ font-style:normal; font-size:.78rem; }
   .lect-jc .jc-l2{ margin-top:22px; }
-  .jc-doms{ display:grid; grid-template-columns:repeat(4,1fr); gap:6px; margin-top:18px; }
+  .jc-doms{ display:grid; grid-template-columns:repeat(6,1fr); gap:6px; margin-top:18px; }
+  .jc-dom{ grid-column:span 2; } .jc-dom:nth-child(-n+2){ grid-column:span 3; }
+  @media (min-width:700px){ .jc-doms{ grid-template-columns:repeat(5,1fr); } .jc-dom, .jc-dom:nth-child(-n+2){ grid-column:auto; } }
   .jc-dom{ min-width:0; padding:8px 2px; border:2px solid rgba(255,255,255,.14); border-radius:12px; background:rgba(255,255,255,.05); color:var(--paper); font:inherit; cursor:pointer; }
   .jc-dom span{ display:block; font-size:.68rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; } .jc-dom b{ display:block; font-size:1.05rem; white-space:nowrap; } .jc-dom i{ font-style:normal; }
   .jc-dom[aria-pressed="true"]{ border-color:var(--gold); }

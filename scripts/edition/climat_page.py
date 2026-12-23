@@ -13,6 +13,7 @@ from pathlib import Path
 import actualite as a
 import climat
 import themes
+import reseaux
 
 ROOT = Path(__file__).resolve().parents[2]
 SORTIE = ROOT / "climat.html"
@@ -151,7 +152,7 @@ def par_theme(donnees: dict) -> str:
 ACCUEIL_THEMES = 5          # l'accueil ne montre que les thèmes les plus suivis ; le tableau complet est sur climat.html
 
 
-DOMAINES_METEO = (("international", "International"), ("politique-institutions", "Politique"),
+DOMAINES_METEO = (("france", "France"), ("international", "International"), ("politique-institutions", "Politique"),
                   ("economie-entreprises", "Économie"), ("sciences-environnement", "Sciences"))
 
 
@@ -159,6 +160,27 @@ def _poids(it: dict) -> int:
     """Poids d'une actualité comme dans le score général : importance × force de l'effet (1 à 3)."""
     c = it.get("climat") or {}
     return c.get("importance", climat.importance(it)) * (climat._force(c.get("force")) or 1)
+
+
+MIN_FRANCE = 3
+# Ce qui concerne la France : un mot du titre ou du résumé, ou un sujet de politique / d'économie repris par la seule presse de France.
+FRANCE = re.compile(r"\b(?:France|[Ff]rançais(?:e|es)?|Paris(?:ien\w*)?|Macron|Matignon|Élysée|Assemblée nationale|Lecornu|Marseille|Lyon|Toulouse|"
+                    r"Nantes|Lille|Bordeaux|Strasbourg|Corse|Bretagne|Mayotte|Guadeloupe|Martinique|Guyane|La Réunion|Nouvelle-Calédonie|SNCF|EDF|"
+                    r"Le Pen|Mélenchon|Bardella|LFI|Bercy|[Pp]résidentielle 2027|Glucksmann|Retailleau|Attal|Édouard Philippe|Darmanin|Wauquiez|"
+                    r"Ruffin|Zemmour|Bayrou|Hollande|Sarkozy|Lisnard|Barrot|préfecture|préfet)\b")
+PRESSE_DE_FRANCE = frozenset(("le monde", "france info", "franceinfo", "libération", "le figaro", "20 minutes", "france culture", "bfm", "bfm tv",
+                              "le nouvel obs", "la tribune", "télérama", "l'express", "vie-publique", "challenges", "lcp", "les echos",
+                              "ouest-france", "public sénat", "la croix", "le point", "mediapart"))
+
+
+def concerne_france(it: dict) -> bool:
+    if it.get("domaine") in climat.SANS_BANDE:
+        return False
+    if FRANCE.search(f'{it.get("titre_fr") or it.get("titre") or ""} {it.get("en_clair") or ""}'):
+        return True
+    medias = [m.split(" — ")[0].strip().lower() for m in it.get("medias") or []]
+    return (it.get("domaine") in ("politique-institutions", "economie-entreprises") and bool(medias)
+            and all(m in PRESSE_DE_FRANCE for m in medias) and not reseaux.lieu_de(it))
 
 
 JOURS_DOMAINES = 7          # la frise de la météo par domaine (climat.FENETRE_JOURS vaut 1 : le score général ne lit que le jour)
@@ -175,8 +197,11 @@ def donnees_domaines(donnees: dict) -> dict:
     for j in sorted(par_jour, reverse=True)[:JOURS_DOMAINES]:
         jour = {}
         for cle, _ in DOMAINES_METEO:
-            its = [it for it in par_jour[j] if it.get("domaine") == cle]
-            if len(its) < MIN_PAR_THEME:
+            if cle == "france":
+                its = [it for it in par_jour[j] if concerne_france(it)]
+            else:                              # « International » : hors ce qui concerne la France, pour pouvoir comparer
+                its = [it for it in par_jour[j] if it.get("domaine") == cle and not (cle == "international" and concerne_france(it))]
+            if len(its) < (MIN_FRANCE if cle == "france" else MIN_PAR_THEME):
                 continue
             its.sort(key=lambda it: -_poids(it))
             total = sum(map(_poids, its))
@@ -195,7 +220,7 @@ def donnees_domaines(donnees: dict) -> dict:
 CSS_DOMAINES = '''<style>
 .md-jours{display:flex;gap:4px;margin:12px 0}.md-jours button{flex:1;min-width:0;background:transparent;border:2px solid rgba(128,128,128,.25);border-radius:12px;color:inherit;padding:6px 0;font:600 .72rem inherit;cursor:pointer}
 .md-jours b{display:block;font-size:.95rem}.md-jours button.ici{border-color:var(--gold);color:var(--gold)}
-.md-carte{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}@media(min-width:640px){.md-carte{grid-template-columns:repeat(4,1fr)}}
+.md-carte{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}.md-tu{grid-column:span 2;min-width:0}.md-tu:nth-child(-n+2){grid-column:span 3}@media(min-width:640px){.md-carte{grid-template-columns:repeat(5,1fr)}.md-tu,.md-tu:nth-child(-n+2){grid-column:auto}}
 .md-tu{display:flex;flex-direction:column;text-align:left;border:2px solid transparent;border-radius:18px;padding:14px;color:#efe9dc;background:#2a313c;font:inherit;cursor:pointer}
 .md-tu.ici{border-color:var(--gold)}.md-tu strong{font-size:.95rem}.md-ico{font-size:2.6rem;line-height:1.3}.md-deg{font:700 2.4rem "Fraunces",Georgia,serif;line-height:1.1}.md-v{font-size:.75rem;opacity:.8}
 .md-barres{display:flex;gap:3px;align-items:flex-end;height:22px;margin-top:8px}.md-barres i{flex:1;border-radius:2px;background:rgba(255,255,255,.25)}.md-barres i.ici{background:var(--gold)}
