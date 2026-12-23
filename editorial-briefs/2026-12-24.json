@@ -1,0 +1,272 @@
+{
+  "date": "2026-12-24",
+  "registre": "geopolitique",
+  "sujet": {
+    "titre_propose": "Catherine Pollard recommandée pour diriger l'ONU par intérim",
+    "h1": "ONU : Catherine Pollard, la Guyanaise recommandée pour diriger l'ONU par intérim",
+    "question_posee": "L'Assemblée générale de l'ONU validera-t-elle la nomination de Catherine Pollard comme secrétaire générale par intérim, et un successeur permanent sera-t-il trouvé avant l'été 2027 ?",
+    "eyebrow": "Jeudi, géopolitique",
+    "angle": "Le Conseil de sécurité a recommandé le 21 décembre 2026 la diplomate guyanienne Catherine Pollard pour assurer la présidence de l'ONU par intérim, en l'absence d'accord sur un successeur permanent à Antonio Guterres. La question centrale est double : la validation rapide par l'Assemblée générale, et la capacité des membres permanents à débloquer la recherche d'un successeur avant l'été 2027.",
+    "tags": [
+      "ONU",
+      "Conseil de sécurité",
+      "secrétariat général",
+      "Guyana",
+      "multilatéralisme"
+    ],
+    "domain": "geopolitique",
+    "image_keywords": "United Nations headquarters New York",
+    "complexite": 3,
+    "origine_prioritaire": "Catherine Pollard recommandée pour diriger l'ONU par intérim : qui sera le prochain secrétaire général ?",
+    "origine_id": "geopolitique-catherine-pollard-recommandee-pour-diriger-l",
+    "point_de_depart": {
+      "id": "geopolitique-catherine-pollard-recommandee-pour-diriger-l",
+      "registre": "geopolitique",
+      "titre": "Catherine Pollard recommandée pour diriger l'ONU par intérim : qui sera le prochain secrétaire général ?",
+      "question": "L'Assemblée générale de l'ONU validera-t-elle la nomination de Catherine Pollard comme secrétaire générale par intérim, et un successeur permanent sera-t-il trouvé avant l'été 2027 ?",
+      "contexte": "Le 21 décembre 2026, le Conseil de sécurité de l'ONU a recommandé la diplomate guyanienne Catherine Pollard comme secrétaire générale par intérim, en raison de l'absence d'accord sur un successeur permanent à Antonio Guterres, dont le mandat expire le 31 décembre 2026. La résolution précise que Pollard ne sera pas candidate au poste permanent.",
+      "rationnel": "La question : L'Assemblée générale de l'ONU validera-t-elle la nomination de Catherine Pollard comme secrétaire générale par intérim, et un successeur permanent sera-t-il trouvé avant l'été 2027 ? L'issue est ouverte car le Conseil de sécurité a recommandé Pollard le 21 décembre 2026, mais l'Assemblée générale doit encore voter ; de plus, la recherche d'un successeur permanent à Antonio Guterres (mandat jusqu'au 31 décembre 2026) est bloquée par des désaccords entre membres permanents. L'enjeu pour un lecteur français est la stabilité du multilatéralisme et le rôle de la France au Conseil de sécurité.",
+      "mots_cles": [
+        "Catherine Pollard",
+        "ONU",
+        "Conseil de sécurité",
+        "secrétaire général par intérim",
+        "Antonio Guterres",
+        "Guyana",
+        "décembre 2026"
+      ],
+      "angle": null,
+      "a_verifier": "Date exacte du vote de l'Assemblée générale, position des membres permanents (notamment Russie, Chine, États-Unis), candidats potentiels pour le poste permanent.",
+      "scenarios_brouillon": {
+        "favorable": "L'Assemblée générale approuve Pollard rapidement, et un consensus émerge d'ici mars 2027 sur un successeur permanent, permettant une transition stable.",
+        "stable": "Pollard est confirmée par intérim, mais les négociations pour un successeur permanent traînent jusqu'à fin 2027, avec un fonctionnement au ralenti.",
+        "degrade": "L'Assemblée générale rejette Pollard ou un membre du Conseil oppose son veto à tout candidat, plongeant l'ONU dans une crise de direction prolongée."
+      },
+      "echeance": null,
+      "sources_pistes": [
+        {
+          "titre": "France Info — La diplomate du Guyana Catherine Pollard recommandée par le Conseil de sécurité pour diriger l'ONU par intérim",
+          "url": "https://www.franceinfo.fr/monde/onu/la-diplomate-du-guyana-catherine-pollard-recommandee-par-le-conseil-de-securite-pour-diriger-l-onu-par-interim_8339192.html#xtor=RSS-3-%5Bmonde%5D"
+        },
+        {
+          "titre": "France 24 — 🔴 ONU : la Guyanienne Catherine Pollard désignée pour assurer la présidence par intérim",
+          "url": "https://www.france24.com/fr/am%C3%A9riques/20261221-conseil-s%C3%A9curit%C3%A9-onu-d%C3%A9signe-catherine-pollard-pour-presidence-par-interim-guterres"
+        },
+        {
+          "titre": "RFI — ONU: le Conseil de sécurité recommande de nommer Catherine Pollard secrétaire générale par intérim",
+          "url": "https://www.rfi.fr/fr/monde/20261221-onu-le-conseil-de-s%C3%A9curit%C3%A9-recommande-de-nommer-catherine-pollard-secr%C3%A9taire-g%C3%A9n%C3%A9rale-par-int%C3%A9rim"
+        },
+        {
+          "titre": "Euronews — Security Council recommends top official Catherine Pollard as caretaker UN chief",
+          "url": "https://www.euronews.com/2026/12/21/security-council-recommends-top-official-catherine-pollard-as-caretaker-un-chief"
+        }
+      ],
+      "tag": "Géopolitique",
+      "origine": "veille",
+      "note_editoriale": "Origine : flux RSS du 2026-12-22 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 9 média(s) : Al Jazeera, Euronews, France 24, France Info, Nations unies, RFI, Straits Times, The Globe and Mail. Pays : CA, EU, FR, IN, INT, QA, SG. Registre de veille : geopolitique. Score de priorité 100/100 (rang 2). Titre d'origine : « ONU: le Conseil de sécurité recommande de nommer Catherine Pollard secrétaire générale par intérim ». Articles de départ : https://www.franceinfo.fr/monde/onu/la-diplomate-du-guyana-catherine-pollard-recommandee-par-le-conseil-de-securite-pour-diriger-l-onu-par-interim_8339192.html#xtor=RSS-3-%5Bmonde%5D | https://www.france24.com/fr/am%C3%A9riques/20261221-conseil-s%C3%A9curit%C3%A9-onu-d%C3%A9signe-catherine-pollard-pour-presidence-par-interim-guterres | https://www.rfi.fr/fr/monde/20261221-onu-le-conseil-de-s%C3%A9curit%C3%A9-recommande-de-nommer-catherine-pollard-secr%C3%A9taire-g%C3%A9n%C3%A9rale-par-int%C3%A9rim | https://www.euronews.com/2026/12/21/security-council-recommends-top-official-catherine-pollard-as-caretaker-un-chief. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+      "donnees_graphique": null,
+      "dossier_incomplet": []
+    }
+  },
+  "anti_doublon": {
+    "veille_ok": true,
+    "meme_registre_ok": true,
+    "notes": "Veille (23/12) : SpaceX, sciences-environnement, aucun recoupement. Registre géopolitique : dernière édition du même créneau le 22/12 (Cuba face à Trump), sujet totalement différent — aucun acteur, lieu ou mécanisme commun. Aucun doublon détecté."
+  },
+  "faits_verifies": [
+    {
+      "affirmation": "Le Conseil de sécurité de l'ONU a recommandé le 21 décembre 2026 la nomination de Catherine Pollard comme secrétaire générale par intérim.",
+      "chiffre": null,
+      "date_du_chiffre": "2026-12-21",
+      "sources": [
+        "france24-20261221"
+      ],
+      "confiance": "haute"
+    },
+    {
+      "affirmation": "Antonio Guterres termine son mandat de secrétaire général le 31 décembre 2026.",
+      "chiffre": null,
+      "date_du_chiffre": null,
+      "sources": [
+        "france24-20261221",
+        "rfi-20261221"
+      ],
+      "confiance": "haute"
+    },
+    {
+      "affirmation": "Catherine Pollard est une diplomate guyanienne, actuellement sous-secrétaire générale à la gestion.",
+      "chiffre": null,
+      "date_du_chiffre": null,
+      "sources": [
+        "france24-20261221",
+        "rfi-20261221"
+      ],
+      "confiance": "haute"
+    },
+    {
+      "affirmation": "La résolution du Conseil de sécurité précise que Catherine Pollard ne sera pas candidate au poste permanent de secrétaire général.",
+      "chiffre": null,
+      "date_du_chiffre": "2026-12-21",
+      "sources": [
+        "france24-20261221",
+        "euronews-20261221"
+      ],
+      "confiance": "haute"
+    }
+  ],
+  "acteurs": [
+    {
+      "nom": "Catherine Pollard",
+      "role": "Diplomate guyanienne, sous-secrétaire générale à la gestion de l'ONU, recommandée comme secrétaire générale par intérim"
+    },
+    {
+      "nom": "Antonio Guterres",
+      "role": "Secrétaire général de l'ONU sortant, mandat expirant le 31 décembre 2026"
+    },
+    {
+      "nom": "Conseil de sécurité de l'ONU",
+      "role": "Organe qui a recommandé la nomination de Pollard par intérim le 21 décembre 2026"
+    },
+    {
+      "nom": "Assemblée générale de l'ONU",
+      "role": "Organe qui doit valider la nomination de Pollard avant que celle-ci ne prenne effet"
+    },
+    {
+      "nom": "Membres permanents du Conseil de sécurité (P5)",
+      "role": "États membres permanents (États-Unis, Russie, Chine, France, Royaume-Uni) dont les désaccords bloquent la recherche d'un successeur permanent"
+    }
+  ],
+  "chronologie_cle": [
+    {
+      "date": "2026-12-21",
+      "evenement": "Le Conseil de sécurité de l'ONU recommande Catherine Pollard comme secrétaire générale par intérim"
+    },
+    {
+      "date": "2026-12-31",
+      "evenement": "Fin du mandat d'Antonio Guterres en tant que secrétaire général de l'ONU"
+    },
+    {
+      "date": "2027-06",
+      "evenement": "Échéance indicative pour la recherche d'un successeur permanent — date avant laquelle un consensus devrait émerger entre les membres du Conseil"
+    }
+  ],
+  "scenarios_prospectifs": {
+    "favorable": {
+      "resume": "L'Assemblée générale approuve rapidement la nomination de Pollard, et un consensus émerge d'ici mars 2027 entre les membres du Conseil sur un successeur permanent, permettant une transition stable et la poursuite normale des opérations de l'ONU.",
+      "probabilite_suggeree": 35
+    },
+    "stable": {
+      "resume": "Pollard est confirmée par intérim et assure la présidence de l'ONU, mais les négociations pour un successeur permanent traînent jusqu'à fin 2027, avec un fonctionnement au ralenti et des décisions importantes reportées en attendant un accord.",
+      "probabilite_suggeree": 45
+    },
+    "degrade": {
+      "resume": "L'Assemblée générale rejette la nomination de Pollard ou un membre du Conseil de sécurité oppose son veto à tout candidat permanent, plongeant l'ONU dans une crise de direction prolongée avec un vide institutionnel dangereux pour la gestion des crises internationales.",
+      "probabilite_suggeree": 20
+    }
+  },
+  "indicateurs_kpi": [
+    {
+      "label": "Mandat d'Antonio Guterres",
+      "valeur": "31 décembre 2026",
+      "tendance": "Expiration imminente"
+    },
+    {
+      "label": "Recommandation du Conseil de sécurité",
+      "valeur": "21 décembre 2026",
+      "tendance": "Recommandation émise — validation Assemblée générale en attente"
+    }
+  ],
+  "graphique_dc_chart": {
+    "decision": "non",
+    "raison": "Aucune série historique longue et publique documentant les transitions de secrétaire général de l'ONU n'a été identifiée lors de la recherche. Le sujet porte sur un événement ponctuel et institutionnel (nomination par intérim) sans indicateur de marché ou de série temporelle susceptible de générer un graphique en escalier significatif. Critère (1) non satisfait : pas de source publique fiable documentant un historique complet de transitions de secrétaire général avec des dates et des durées précises sur une période longue.",
+    "serie": null
+  },
+  "graphique_chiffres": {
+    "decision": "non",
+    "raison": "Moins de 3 chiffres comparables identifiés lors de la recherche pour constituer un graphique en barres. Le sujet est institutionnel et politique, sans indicateur chiffré multiple (prix, taux, classement, volume) susceptible de générer une comparaison pertinente entre acteurs ou entre dates. Les seuls chiffres disponibles sont des dates (21 décembre 2026, 31 décembre 2026) qui ne sont pas comparables entre eux dans une unité commune.",
+    "barres": null
+  },
+  "encarts_decides": {
+    "comprendre_box": [
+      {
+        "focus": "Le processus de désignation du secrétaire général de l'ONU : comment le Conseil de sécurité recommande et l'Assemblée générale valide",
+        "rattache_a": "fait Conseil de sécurité recommandation 21 décembre 2026"
+      },
+      {
+        "focus": "La différence entre secrétaire général par intérim et successeur permanent : pourquoi Pollard ne sera pas candidate au poste permanent",
+        "rattache_a": "fait résolution Conseil de sécurité précisant que Pollard ne sera pas candidate"
+      }
+    ],
+    "list_box": null
+  },
+  "elements_incertains": [
+    "Date exacte du vote de l'Assemblée générale sur la nomination de Catherine Pollard — non communiquée dans les sources consultées",
+    "Position précise des membres permanents du Conseil de sécurité (notamment Russie, Chine, États-Unis) sur la nomination de Pollard et sur les candidats potentiels pour le poste permanent",
+    "Identité des candidats potentiels pour le poste permanent de secrétaire général et leur niveau de soutien respectif"
+  ],
+  "a_ne_pas_affirmer": [
+    "La date précise à laquelle l'Assemblée générale votera sur la nomination de Pollard",
+    "Le nom d'un successeur permanent éventuel ou la date à laquelle il serait désigné",
+    "La position exacte de la France, en tant que membre permanent du Conseil de sécurité, sur la nomination de Pollard"
+  ],
+  "sources": [
+    {
+      "id": "france24-20261221",
+      "title": "ONU : la Guyanienne Catherine Pollard désignée pour assurer la présidence par intérim",
+      "source": "France 24",
+      "url": "https://www.france24.com/fr/am%C3%A9riques/20261221-conseil-s%C3%A9curit%C3%A9-onu-d%C3%A9signe-catherine-pollard-pour-presidence-par-interim-guterres",
+      "image": null,
+      "lang": "fr",
+      "domain": "geopolitique",
+      "summary": "Le Conseil de sécurité de l'ONU a recommandé le 21 décembre 2026 la diplomate guyanienne Catherine Pollard pour diriger l'organisation par intérim, en l'absence d'accord sur un successeur permanent à Antonio Guterres, dont le mandat expire le 31 décembre 2026. La résolution précise que Pollard ne sera pas candidate au poste permanent.",
+      "read_minutes": 2
+    },
+    {
+      "id": "rfi-20261221",
+      "title": "ONU: le Conseil de sécurité recommande de nommer Catherine Pollard secrétaire générale par intérim",
+      "source": "RFI",
+      "url": "https://www.rfi.fr/fr/monde/20261221-onu-le-conseil-de-s%C3%A9curit%C3%A9-recommande-de-nommer-catherine-pollard-secr%C3%A9taire-g%C3%A9n%C3%A9rale-par-int%C3%A9rim",
+      "image": null,
+      "lang": "fr",
+      "domain": "geopolitique",
+      "summary": "Le Conseil de sécurité de l'ONU a recommandé de nommer la diplomate guyanienne Catherine Pollard secrétaire générale par intérim, pour assurer la direction de l'organisation après l'expiration du mandat d'Antonio Guterres le 31 décembre 2026. La résolution précise que Pollard ne sera pas candidate au poste permanent.",
+      "read_minutes": 2
+    },
+    {
+      "id": "euronews-20261221",
+      "title": "Security Council recommends top official Catherine Pollard as caretaker UN chief",
+      "source": "Euronews",
+      "url": "https://www.euronews.com/2026/12/21/security-council-recommends-top-official-catherine-pollard-as-caretaker-un-chief",
+      "image": null,
+      "lang": "en",
+      "domain": "geopolitique",
+      "summary": "Le Conseil de sécurité de l'ONU a recommandé la haut fonctionnaire guyanienne Catherine Pollard comme secrétaire générale par intérim, en remplacement temporaire d'Antonio Guterres dont le mandat expire le 31 décembre 2026. La résolution précise que Pollard ne sera pas candidate au poste permanent.",
+      "read_minutes": 2
+    }
+  ],
+  "revue_de_presse": [],
+  "articles_connexes": [
+    {
+      "date": "2026-12-22",
+      "titre": "Cuba face à Trump : l'île peut-elle résister à une nouvelle escalade américaine ?",
+      "lien": "Géopolitique — même registre (jeudi géopolitique) et même contexte de tensions internationales et de relations États-Unis-pays émergents, mais acteurs, lieux et mécanismes totalement différents (Cuba vs ONU, Trump vs Conseil de sécurité). Lien par la proximité éditoriale du même créneau géopolitique, pas par le sujet."
+    },
+    {
+      "date": "2026-12-20",
+      "titre": "Syrie : Israël va-t-il évacuer la zone tampon du Golan ?",
+      "lien": "Géopolitique — même registre (jeudi géopolitique) et même contexte de crise institutionnelle de l'ONU (frappe contre des casques bleus de l'ONU en Syrie), mais acteurs et lieux différents. Lien par la référence commune à l'ONU et à ses opérations de maintien de la paix, pas par le sujet lui-même."
+    },
+    {
+      "date": "2026-11-10",
+      "titre": "Législatives russes : Poutine verrouille-t-il le pouvoir ?",
+      "lien": "Géopolitique — même registre (jeudi géopolitique) et même enjeu de stabilité institutionnelle et de pouvoir politique dans un contexte international tendu, mais acteurs, lieux et mécanismes différents (Russie vs ONU, élections législatives vs nomination secrétaire général). Lien par la proximité éditoriale du même créneau géopolitique, pas par le sujet."
+    }
+  ],
+  "recommandations_redaction": [
+    "Préciser que le vote de l'Assemblée générale sur la nomination de Pollard n'a pas encore eu lieu au moment du brief (24 décembre 2026) et qu'aucune date n'a été communiquée",
+    "Mettre en perspective la complexité du processus de désignation du secrétaire général de l'ONU, avec le rôle du Conseil de sécurité (recommandation) et de l'Assemblée générale (validation)",
+    "Souligner que la résolution du Conseil de sécurité précise que Pollard ne sera pas candidate au poste permanent, ce qui est une nouveauté par rapport aux précédentes transitions",
+    "Évoquer les désaccords entre les membres permanents du Conseil de sécurité (P5) comme facteur bloquant la recherche d'un successeur permanent, sans nommer de position spécifique pour chaque pays",
+    "Relier ce sujet à la page de suivi existante sur la crise de direction de l'ONU si elle existe, ou à d'éventuels suivis sur le multilatéralisme"
+  ]
+}
