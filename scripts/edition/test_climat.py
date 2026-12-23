@@ -340,7 +340,7 @@ class CourbeTest(unittest.TestCase):
         self.assertIn("<polyline", svg)
         self.assertIn("6 déc.", svg)
         self.assertIn("8 déc.", svg)
-        self.assertIn("6 déc. : 30, 7 déc. : 55, 8 déc. : 70", svg)         # version lisible pour les lecteurs d'écran
+        self.assertIn("6 déc. : 4°, 7 déc. : 15°, 8 déc. : 22°", svg)         # version lisible pour les lecteurs d'écran
 
     def test_un_seul_jour_pas_de_courbe(self):
         self.assertIn("deuxième jour", c.graphique(self.histo([40])))
@@ -357,10 +357,10 @@ class AffichageTest(unittest.TestCase):
     def test_bloc_page(self):
         h = c.bloc_html(self.HISTO)
         self.assertIn('id="climat"', h)
-        self.assertIn("<b>5°</b><span>indice 34/100</span>", h)      # la note est affichée en degrés (demande du propriétaire)
+        self.assertIn('title="Indice 34 sur 100">5°</p>', h)      # la note est affichée en degrés (demande du propriétaire)
         self.assertIn("Risk off", h)
         self.assertNotIn("Prudence", h)                        # un seul vocabulaire : risk off / neutre / risk on
-        self.assertIn("▼ 6", h)
+        self.assertIn("▼ 3°", h)
         self.assertIn("Conflit &amp; sanctions", h)
         self.assertIn("risk off", h)
         self.assertNotIn("sujets liés", h)                     # pas de décompte ni de phrase d'explication

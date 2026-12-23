@@ -37,7 +37,7 @@ def methode() -> str:
         f'<dt>Périmètre</dt><dd>Les actualités du jour liées aux marchés ou à la géopolitique.</dd>'
         '<dt>Sens</dt><dd>Un modèle de langage classe chaque sujet risk off (0) ou risk on (1).</dd>'
         f'<dt>Poids</dt><dd>Selon le nombre de médias qui le reprennent, plafonné à {climat.PLAFOND_MEDIAS}.</dd>'
-        f'<dt>Score</dt><dd>Moyenne pondérée, de 0 à 100. Risk off sous {climat.SEUIL_PRUDENCE}, risk on au-dessus de {climat.SEUIL_APPETIT}.</dd>'
+        f'<dt>Température</dt><dd>Moyenne pondérée, affichée de −10° à 35°. Risk off sous {climat.temperature(climat.SEUIL_PRUDENCE)}°, risk on au-dessus de {climat.temperature(climat.SEUIL_APPETIT)}°.</dd>'
         '</dl>'
         f'<p class="cl-nb">{e(climat.AVERTISSEMENT)}</p>'
         '</div></section>')
@@ -124,12 +124,12 @@ def _barre(score: int) -> str:
             f'<span class="cl-d-b {cote}" style="left:{gauche}%;width:{abs(ecart)}%"></span></span>')
 
 
-def _tendance(t: int | None) -> str:
+def _tendance(t: int | None, degres: bool = False) -> str:
     if t is None:
         return '<span class="cl-t cl-t-0" title="Trop peu de sujets pour une tendance">–</span>'
     if abs(t) < 3:
         return '<span class="cl-t cl-t-0">=</span>'
-    return f'<span class="cl-t {"cl-t-on" if t > 0 else "cl-t-off"}">{"▲" if t > 0 else "▼"} {abs(t)}</span>'
+    return f'<span class="cl-t {"cl-t-on" if t > 0 else "cl-t-off"}">{"▲" if t > 0 else "▼"} {f"{climat.ecart_degres(t)}°" if degres else abs(t)}</span>'
 
 
 def par_theme(donnees: dict) -> str:
@@ -138,14 +138,14 @@ def par_theme(donnees: dict) -> str:
         return ""
     corps = "".join(
         f'<tr><th scope="row"><a href="dossiers/{e(themes.slug(l["theme"]))}.html">{e(l["theme"])}</a></th>'
-        f'<td class="cl-c-b">{_barre(l["score"])}</td><td class="cl-c-n">{l["score"]}</td>'
-        f'<td class="cl-c-t">{_tendance(l["tendance"])}</td><td class="cl-c-s">{l["nb"]}</td></tr>' for l in lignes)
+        f'<td class="cl-c-b">{_barre(l["score"])}</td><td class="cl-c-n">{climat.temperature(l["score"])}°</td>'
+        f'<td class="cl-c-t">{_tendance(l["tendance"], degres=True)}</td><td class="cl-c-s">{l["nb"]}</td></tr>' for l in lignes)
     return ('<section class="actu-bloc" id="themes" aria-labelledby="t-th"><div class="wrap">'
             '<h2 class="actu-label" id="t-th">Par thème<span class="actu-fen"> · 7 jours</span></h2>'
             f'<p class="actu-regle">Classement du plus tendu au plus détendu. Tendance sur {RECENT} jours.</p>'
             '<table class="cl-tab"><thead><tr><th scope="col">Thème</th>'
             '<th scope="col" class="cl-c-b"><span class="cl-ax"><span>◀ Off</span><span>On ▶</span></span></th>'
-            '<th scope="col" class="cl-c-n">Score</th><th scope="col" class="cl-c-t">Tend.</th><th scope="col" class="cl-c-s">Sujets</th></tr></thead>'
+            '<th scope="col" class="cl-c-n">Temp.</th><th scope="col" class="cl-c-t">Tend.</th><th scope="col" class="cl-c-s">Sujets</th></tr></thead>'
             f'<tbody>{corps}</tbody></table></div></section>')
 
 
@@ -336,7 +336,7 @@ def contenu(donnees: dict, histo: dict | None = None) -> str:
         '<section class="hero actu-hero"><div class="wrap">',
         '<p class="actu-label">Indicateur</p>',
         "<h1>Le climat des nouvelles</h1>",
-        '<p class="actu-sous">L\'humeur de l\'actualité, de 0 (risk off) à 100 (risk on).</p>',
+        '<p class="actu-sous">L\'humeur de l\'actualité, de −10° (risk off) à 35° (risk on).</p>',
         f'<p class="actu-maj"><time datetime="{e(donnees["genere_le"])}">{e(a.jour_complet(d))}</time></p>',
         '<nav class="actu-som" aria-label="Sur cette page"><a href="#climat">Score ↓</a><a href="#domaines">Domaines ↓</a><a href="#themes">Thèmes ↓</a><a href="#lues">Sujets ↓</a><a href="#methode">Méthode ↓</a></nav>',
         "</div></section>",
