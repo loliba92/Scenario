@@ -1266,12 +1266,11 @@ class PhotosEcarteesTest(unittest.TestCase):
 
 
 class MediasFrancaisDabordTest(unittest.TestCase):
-    def test_article_et_photo_d_un_media_francais(self):
+    def test_article_d_un_media_francais(self):
         cand = {"id": "x", "titre_brut": "Mort de Clint Eastwood acteur", "articles": [
             {"source": "BBC", "titre": "Mort de Clint Eastwood acteur", "lien": "https://bbc.example/a", "image": "https://bbc.example/a.jpg", "resume": ""},
             {"source": "Le Monde — culture", "titre": "Mort de Clint Eastwood acteur", "lien": "https://lemonde.example/b", "image": "https://lemonde.example/b.jpg", "resume": ""}]}
         it = a.construire_item(cand, [])
-        self.assertEqual(it["image_source"], "Le Monde")
         self.assertEqual(a.lien_principal(it["liens"])["source"], "Le Monde")
 
 

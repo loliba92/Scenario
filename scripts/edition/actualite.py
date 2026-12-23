@@ -399,7 +399,7 @@ def image_valable(url: str) -> bool:
 def construire_item(cand: dict, prochains: list[dict], archives: list[dict] | None = None, jour: str = "") -> dict:
     archives = archives or []
     liens, vus, extraits, image = [], set(), [], {}
-    for a in sorted(articles_du_sujet(cand), key=lambda x: not est_francophone(x.get("source"))):    # les médias français d'abord
+    for a in articles_du_sujet(cand):
         if not image and not est_direct(a.get("titre") or "") and image_valable((a.get("image") or "").strip()) and lien_sur(a.get("lien")):
             image = {"image": a["image"].strip(), "image_source": (a.get("source") or "").split(" — ")[0].strip()}
         u = a.get("lien")
@@ -532,8 +532,7 @@ def completer_images(donnees: dict, limite: int = 30, lire=None) -> int:
     for it in donnees["jours"].get(donnees.get("genere_le"), []):
         if it.get("image") and image_valable(it["image"].strip()):
             continue
-        candidats = sorted((l for l in it.get("liens") or [] if not est_direct(l.get("titre") or "")), key=lambda l: not est_francophone(l.get("source")))
-        for lien in candidats:                                       # le premier média qui donne une photo valable, les français d'abord
+        for lien in [l for l in it.get("liens") or [] if not est_direct(l.get("titre") or "")]:    # le premier média qui donne une photo valable
             if essais >= limite:
                 break
             essais += 1
