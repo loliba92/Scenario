@@ -1,7 +1,534 @@
 {
  "version": 2,
- "maj": "2026-12-22",
+ "maj": "2026-12-23",
  "questions": [
+  {
+   "jour": "2026-12-23",
+   "src": "clint-eastwood-acteur-et-realisateur-a-la-carriere-hors-norm",
+   "n": 2,
+   "s": "Mort de Clint Eastwood à 96 ans",
+   "q": "Dans quel État américain se trouvait le ranch de Clint Eastwood ?",
+   "c": [
+    "Texas",
+    "Californie",
+    "Arizona",
+    "Nevada"
+   ],
+   "b": 1,
+   "x": "Clint Eastwood est mort dans son ranch à Carmel, en Californie.",
+   "lien": "actualite.html#n-clint-eastwood-acteur-et-realisateur-a-la-carriere-hors-norm",
+   "date_fait": "2026-12-23"
+  },
+  {
+   "jour": "2026-12-23",
+   "src": "clint-eastwood-acteur-et-realisateur-a-la-carriere-hors-norm",
+   "n": 3,
+   "s": "Mort de Clint Eastwood à 96 ans",
+   "q": "Pour quel film Clint Eastwood a-t-il remporté l’Oscar du meilleur réalisateur ?",
+   "c": [
+    "Impitoyable",
+    "Million Dollar Baby",
+    "Gran Torino",
+    "Sur la route de Madison"
+   ],
+   "b": 1,
+   "x": "Clint Eastwood a remporté l’Oscar du meilleur réalisateur pour Million Dollar Baby en 2005.",
+   "lien": "actualite.html#n-clint-eastwood-acteur-et-realisateur-a-la-carriere-hors-norm",
+   "date_fait": "2026-12-23"
+  },
+  {
+   "jour": "2026-12-23",
+   "src": "le-premier-ministre-israelien-eisenkot-se-rend-aux-etats-uni",
+   "n": 1,
+   "s": "Visite du Premier ministre israélien Gadi Eisenkot aux États-Unis",
+   "q": "Quel dirigeant américain Gadi Eisenkot rencontre-t-il ?",
+   "c": [
+    "Joe Biden",
+    "Donald Trump",
+    "Barack Obama",
+    "George W. Bush"
+   ],
+   "b": 1,
+   "x": "Le Premier ministre israélien Gadi Eisenkot rencontre le président Donald Trump aux États-Unis.",
+   "lien": "actualite.html#n-le-premier-ministre-israelien-eisenkot-se-rend-aux-etats-uni",
+   "date_fait": "2026-12-23"
+  },
+  {
+   "jour": "2026-12-23",
+   "src": "le-premier-ministre-israelien-eisenkot-se-rend-aux-etats-uni",
+   "n": 2,
+   "s": "Visite du Premier ministre israélien Gadi Eisenkot aux États-Unis",
+   "q": "Quel prédécesseur Gadi Eisenkot a-t-il remplacé au poste de Premier ministre ?",
+   "c": [
+    "Shimon Peres",
+    "Ariel Sharon",
+    "Benyamin Nétanyahou",
+    "Yitzhak Rabin"
+   ],
+   "b": 2,
+   "x": "Gadi Eisenkot a succédé le 10 décembre à Benyamin Nétanyahou.",
+   "lien": "actualite.html#n-le-premier-ministre-israelien-eisenkot-se-rend-aux-etats-uni",
+   "date_fait": "2026-12-23"
+  },
+  {
+   "jour": "2026-12-23",
+   "src": "le-premier-ministre-israelien-eisenkot-se-rend-aux-etats-uni",
+   "n": 3,
+   "s": "Visite du Premier ministre israélien Gadi Eisenkot aux États-Unis",
+   "q": "Dans quel État américain la rencontre entre Eisenkot et Trump a-t-elle lieu ?",
+   "c": [
+    "New York",
+    "Floride",
+    "Texas",
+    "Californie"
+   ],
+   "b": 1,
+   "x": "La rencontre a lieu en Floride, selon l’article.",
+   "lien": "actualite.html#n-le-premier-ministre-israelien-eisenkot-se-rend-aux-etats-uni",
+   "date_fait": "2026-12-23"
+  },
+  {
+   "jour": "2026-12-23",
+   "src": "restrictions-sur-l-exportation-des-puces-americaines-pekin-m",
+   "n": 1,
+   "s": "Restrictions américaines sur l’exportation de puces",
+   "q": "Quel pays menace de prendre des contre-mesures ?",
+   "c": [
+    "Russie",
+    "Chine",
+    "Inde",
+    "Japon"
+   ],
+   "b": 1,
+   "x": "Pékin menace de prendre des contre-mesures face aux restrictions américaines.",
+   "lien": "actualite.html#n-restrictions-sur-l-exportation-des-puces-americaines-pekin-m",
+   "date_fait": "2026-12-22"
+  },
+  {
+   "jour": "2026-12-23",
+   "src": "serbie-apres-les-explosions-moscou-et-les-occidentaux-en-riv",
+   "n": 3,
+   "s": "Explosion dans une usine en Serbie",
+   "q": "Quel événement politique majeur se déroule une semaine après l’explosion ?",
+   "c": [
+    "Élection présidentielle",
+    "Référendum",
+    "Élections législatives",
+    "Changement de gouvernement"
+   ],
+   "b": 0,
+   "x": "L’explosion intervient une semaine avant l’élection d’un nouveau président en Serbie.",
+   "lien": "actualite.html#n-serbie-apres-les-explosions-moscou-et-les-occidentaux-en-riv",
+   "date_fait": "2026-12-22"
+  },
+  {
+   "jour": "2026-12-23",
+   "src": "face-aux-risques-de-cyberattaques-allez-vous-garder-de-l-arg",
+   "n": 1,
+   "s": "Conseil de la BCE face aux cyberattaques",
+   "q": "Quelle institution conseille de garder de l’argent liquide chez soi ?",
+   "c": [
+    "Banque mondiale",
+    "Banque centrale européenne",
+    "FMI",
+    "OCDE"
+   ],
+   "b": 1,
+   "x": "La Banque centrale européenne a conseillé de garder une réserve d’argent liquide.",
+   "lien": "actualite.html#n-face-aux-risques-de-cyberattaques-allez-vous-garder-de-l-arg",
+   "date_fait": "2026-12-22"
+  },
+  {
+   "jour": "2026-12-23",
+   "src": "drone-strike-in-iraq-kills-at-least-four-as-iran-hits-kuwait",
+   "n": 3,
+   "s": "Frappe de drone en Irak",
+   "q": "Quel pays a frappé une base au Koweït en réponse ?",
+   "c": [
+    "Irak",
+    "Iran",
+    "Arabie saoudite",
+    "Syrie"
+   ],
+   "b": 1,
+   "x": "L’Iran a frappé un système Patriot au Koweït en réponse.",
+   "lien": "actualite.html#n-drone-strike-in-iraq-kills-at-least-four-as-iran-hits-kuwait",
+   "date_fait": "2026-12-22"
+  },
+  {
+   "jour": "2026-12-23",
+   "src": "spacex-a-recupere-le-deuxieme-etage-de-sa-megafusee-starship",
+   "n": 1,
+   "s": "Récupération des étages de la fusée Starship par SpaceX",
+   "q": "Combien d’étages de la fusée Starship SpaceX a-t-elle récupérés ?",
+   "c": [
+    "Un",
+    "Deux",
+    "Trois",
+    "Quatre"
+   ],
+   "b": 1,
+   "x": "SpaceX a récupéré les deux étages de sa mégafusée Starship.",
+   "lien": "actualite.html#n-spacex-a-recupere-le-deuxieme-etage-de-sa-megafusee-starship",
+   "date_fait": "2026-12-23"
+  },
+  {
+   "jour": "2026-12-23",
+   "src": "spacex-a-recupere-le-deuxieme-etage-de-sa-megafusee-starship",
+   "n": 2,
+   "s": "Récupération des étages de la fusée Starship par SpaceX",
+   "q": "Quel est le nom du fondateur de SpaceX ?",
+   "c": [
+    "Jeff Bezos",
+    "Elon Musk",
+    "Richard Branson",
+    "Bill Gates"
+   ],
+   "b": 1,
+   "x": "Spacex est l’entreprise d’Elon Musk.",
+   "lien": "actualite.html#n-spacex-a-recupere-le-deuxieme-etage-de-sa-megafusee-starship",
+   "date_fait": "2026-12-23"
+  },
+  {
+   "jour": "2026-12-23",
+   "src": "cuba-les-etats-unis-entament-des-exercices-militaires-pres-d",
+   "n": 1,
+   "s": "Exercices militaires américains près de Cuba",
+   "q": "Où les États-Unis mènent-ils des exercices militaires près de Cuba ?",
+   "c": [
+    "Base navale de Guantánamo",
+    "Havane",
+    "Santiago",
+    "Varadero"
+   ],
+   "b": 0,
+   "x": "Les exercices ont lieu près de la base navale de Guantánamo à Cuba.",
+   "lien": "actualite.html#n-cuba-les-etats-unis-entament-des-exercices-militaires-pres-d",
+   "date_fait": "2026-12-23"
+  },
+  {
+   "jour": "2026-12-23",
+   "src": "cuba-les-etats-unis-entament-des-exercices-militaires-pres-d",
+   "n": 2,
+   "s": "Exercices militaires américains près de Cuba",
+   "q": "Quel dirigeant vénézuélien a été capturé en janvier, selon l’article ?",
+   "c": [
+    "Hugo Chávez",
+    "Nicolás Maduro",
+    "Juan Guaidó",
+    "Diosdado Cabello"
+   ],
+   "b": 1,
+   "x": "Depuis la capture du président vénézuélien Nicolás Maduro en janvier, la pression sur Cuba augmente.",
+   "lien": "actualite.html#n-cuba-les-etats-unis-entament-des-exercices-militaires-pres-d",
+   "date_fait": "2026-12-23"
+  },
+  {
+   "jour": "2026-12-23",
+   "src": "les-informations-personnelles-de-milliers-de-journalistes-di",
+   "n": 1,
+   "s": "Cyberattaque contre la Commission de la carte de presse",
+   "q": "Quel organisme a été victime d’une cyberattaque ayant divulgué des données de journalistes ?",
+   "c": [
+    "La Commission de la carte de presse et des journalistes professionnels (CCIJP)",
+    "Le ministère de la Culture",
+    "Le Syndicat national des journalistes",
+    "La Société des auteurs et compositeurs dramatiques"
+   ],
+   "b": 0,
+   "x": "La CCIJP, qui encadre les journalistes professionnels, a subi une cyberattaque entraînant la divulgation de données personnelles de milliers de journalistes.",
+   "lien": "actualite.html#n-les-informations-personnelles-de-milliers-de-journalistes-di",
+   "date_fait": "2026-12-22"
+  },
+  {
+   "jour": "2026-12-23",
+   "src": "ukraine-hit-first-russian-target-with-homegrown-ballistic-mi",
+   "n": 1,
+   "s": "Première frappe ukrainienne avec un missile balistique local",
+   "q": "Quel président a annoncé le premier tir réussi du missile balistique FP-7 contre une cible russe ?",
+   "c": [
+    "Volodymyr Zelensky",
+    "Joe Biden",
+    "Emmanuel Macron",
+    "Olaf Scholz"
+   ],
+   "b": 0,
+   "x": "Le président ukrainien Volodymyr Zelensky a annoncé le premier tir réussi du missile FP-7.",
+   "lien": "actualite.html#n-ukraine-hit-first-russian-target-with-homegrown-ballistic-mi",
+   "date_fait": "2026-12-22"
+  },
+  {
+   "jour": "2026-12-23",
+   "src": "ukraine-hit-first-russian-target-with-homegrown-ballistic-mi",
+   "n": 2,
+   "s": "Première frappe ukrainienne avec un missile balistique local",
+   "q": "Quelle entreprise privée a fabriqué le missile FP-7 ?",
+   "c": [
+    "Fire Point",
+    "Boeing",
+    "Lockheed Martin",
+    "Thales"
+   ],
+   "b": 0,
+   "x": "Le missile FP-7 a été fabriqué par l’entreprise privée ukrainienne Fire Point.",
+   "lien": "actualite.html#n-ukraine-hit-first-russian-target-with-homegrown-ballistic-mi",
+   "date_fait": "2026-12-22"
+  },
+  {
+   "jour": "2026-12-23",
+   "src": "what-to-know-about-the-mysterious-new-mers-cases-in-china",
+   "n": 1,
+   "s": "Trois cas de MERS détectés en Chine",
+   "q": "Quel virus a infecté trois personnes en Chine, dont une est décédée ?",
+   "c": [
+    "Le coronavirus MERS",
+    "Le SARS-CoV-2",
+    "Le virus Ebola",
+    "Le virus de la grippe aviaire"
+   ],
+   "b": 0,
+   "x": "La Chine a confirmé trois infections au coronavirus MERS, dont un décès.",
+   "lien": "actualite.html#n-what-to-know-about-the-mysterious-new-mers-cases-in-china",
+   "date_fait": "2026-12-23"
+  },
+  {
+   "jour": "2026-12-23",
+   "src": "loi-du-16-decembre-2026-visant-a-ameliorer-les-moyens-d-acti",
+   "n": 1,
+   "s": "Loi renforçant l’Agence de gestion des avoirs saisis",
+   "q": "Quelle agence voit ses moyens renforcés par une loi du 16 décembre 2026 ?",
+   "c": [
+    "L’Agence de gestion et de recouvrement des avoirs saisis et confisqués",
+    "La Direction générale des finances publiques",
+    "L’Agence française anticorruption",
+    "Le Service central de la police judiciaire"
+   ],
+   "b": 0,
+   "x": "La loi du 16 décembre 2026 améliore les moyens d’action de l’Agence de gestion et de recouvrement des avoirs saisis et confisqués.",
+   "lien": "actualite.html#n-loi-du-16-decembre-2026-visant-a-ameliorer-les-moyens-d-acti",
+   "date_fait": "2026-12-23"
+  },
+  {
+   "jour": "2026-12-23",
+   "src": "volodymyr-zelensky-affirme-avoir-discute-avec-donald-trump-a",
+   "n": 1,
+   "s": "Discussion entre Zelensky et Trump avant les trêves de fin d’année",
+   "q": "Avec quel président américain Volodymyr Zelensky a-t-il discuté avant les trêves de fin d’année ?",
+   "c": [
+    "Donald Trump",
+    "Joe Biden",
+    "Barack Obama",
+    "George W. Bush"
+   ],
+   "b": 0,
+   "x": "Zelensky a indiqué avoir eu un entretien téléphonique avec Donald Trump avant les trêves.",
+   "lien": "actualite.html#n-volodymyr-zelensky-affirme-avoir-discute-avec-donald-trump-a",
+   "date_fait": "2026-12-23"
+  },
+  {
+   "jour": "2026-12-23",
+   "src": "affaire-du-baiser-force-la-cour-supreme-espagnole-confirme-l",
+   "n": 2,
+   "s": "Condamnation de Luis Rubiales pour agression sexuelle",
+   "q": "Quelle joueuse de football a été victime du baiser forcé de Luis Rubiales ?",
+   "c": [
+    "Jenni Hermoso",
+    "Alexia Putellas",
+    "Aitana Bonmatí",
+    "Irene Paredes"
+   ],
+   "b": 0,
+   "x": "Jenni Hermoso a été victime du baiser forcé de Luis Rubiales lors du Mondial féminin 2023.",
+   "lien": "actualite.html#n-affaire-du-baiser-force-la-cour-supreme-espagnole-confirme-l",
+   "date_fait": "2026-12-23"
+  },
+  {
+   "jour": "2026-12-23",
+   "src": "cisjordanie-la-colonisation-israelienne-s-accelere-malgre-le",
+   "n": 1,
+   "s": "Accélération de la colonisation israélienne en Cisjordanie",
+   "q": "Quel nouveau gouvernement minoritaire est contesté par des partisans de Benyamin Netanyahou ?",
+   "c": [
+    "Le gouvernement de Gadi Eisenkot",
+    "Le gouvernement de Benyamin Netanyahou",
+    "Le gouvernement de Yaïr Lapid",
+    "Le gouvernement de Naftali Bennett"
+   ],
+   "b": 0,
+   "x": "Depuis la prise de fonction de Gadi Eisenkot, les partisans de Netanyahou manifestent contre le nouveau gouvernement minoritaire.",
+   "lien": "actualite.html#n-cisjordanie-la-colonisation-israelienne-s-accelere-malgre-le",
+   "date_fait": "2026-12-22"
+  },
+  {
+   "jour": "2026-12-23",
+   "src": "russia-pounds-ukraine-s-kyiv-zaporizhzhia-ahead-of-christmas",
+   "n": 1,
+   "s": "Frappes russes avant une trêve de Noël",
+   "q": "Quelles villes ukrainiennes ont été frappées par la Russie avant une trêve de Noël ?",
+   "c": [
+    "Kiev et Zaporijia",
+    "Kharkiv et Odessa",
+    "Lviv et Dnipro",
+    "Marioupol et Kherson"
+   ],
+   "b": 0,
+   "x": "La Russie a frappé Kiev et Zaporijia, tuant au moins sept personnes.",
+   "lien": "actualite.html#n-russia-pounds-ukraine-s-kyiv-zaporizhzhia-ahead-of-christmas",
+   "date_fait": "2026-12-23"
+  },
+  {
+   "jour": "2026-12-23",
+   "src": "russia-pounds-ukraine-s-kyiv-zaporizhzhia-ahead-of-christmas",
+   "n": 2,
+   "s": "Frappes russes avant une trêve de Noël",
+   "q": "Quelle infrastructure a été la cible d’attaques intensifiées par les deux camps ?",
+   "c": [
+    "Des ponts",
+    "Des centrales électriques",
+    "Des hôpitaux",
+    "Des écoles"
+   ],
+   "b": 0,
+   "x": "Les deux camps ont intensifié leurs attaques sur des ponts.",
+   "lien": "actualite.html#n-russia-pounds-ukraine-s-kyiv-zaporizhzhia-ahead-of-christmas",
+   "date_fait": "2026-12-23"
+  },
+  {
+   "jour": "2026-12-23",
+   "src": "el-ni-o-le-phenomene-climatique-devrait-rester-tres-intense-",
+   "n": 3,
+   "s": "Prévisions de l’ONU sur El Niño",
+   "q": "Quel océan est concerné par le phénomène El Niño ?",
+   "c": [
+    "Pacifique",
+    "Atlantique",
+    "Indien",
+    "Arctique"
+   ],
+   "b": 0,
+   "x": "El Niño se caractérise par un réchauffement des eaux de surface du Pacifique équatorial.",
+   "lien": "actualite.html#n-el-ni-o-le-phenomene-climatique-devrait-rester-tres-intense-",
+   "date_fait": "2026-12-23"
+  },
+  {
+   "jour": "2026-12-23",
+   "src": "ftc-sues-roblox-for-allegedly-misleading-parents-about-child",
+   "n": 1,
+   "s": "Plainte américaine contre Roblox",
+   "q": "Quelle agence américaine a poursuivi Roblox en décembre 2026 ?",
+   "c": [
+    "Federal Trade Commission",
+    "Securities and Exchange Commission",
+    "Federal Communications Commission",
+    "Department of Justice"
+   ],
+   "b": 0,
+   "x": "La Federal Trade Commission (FTC) a déposé une plainte contre Roblox pour pratiques commerciales trompeuses.",
+   "lien": "actualite.html#n-ftc-sues-roblox-for-allegedly-misleading-parents-about-child",
+   "date_fait": "2026-12-22"
+  },
+  {
+   "jour": "2026-12-23",
+   "src": "ftc-sues-roblox-for-allegedly-misleading-parents-about-child",
+   "n": 2,
+   "s": "Plainte américaine contre Roblox",
+   "q": "Quel PDG de Roblox est visé par la plainte de la FTC ?",
+   "c": [
+    "David Baszucki",
+    "Mark Zuckerberg",
+    "Tim Sweeney",
+    "Bobby Kotick"
+   ],
+   "b": 0,
+   "x": "La plainte vise Roblox et son PDG David Baszucki.",
+   "lien": "actualite.html#n-ftc-sues-roblox-for-allegedly-misleading-parents-about-child",
+   "date_fait": "2026-12-22"
+  },
+  {
+   "jour": "2026-12-23",
+   "src": "ftc-sues-roblox-for-allegedly-misleading-parents-about-child",
+   "n": 3,
+   "s": "Plainte américaine contre Roblox",
+   "q": "Quel type de plateforme est Roblox ?",
+   "c": [
+    "Plateforme de jeux en ligne",
+    "Réseau social",
+    "Service de streaming vidéo",
+    "Application de messagerie"
+   ],
+   "b": 0,
+   "x": "Roblox est une plateforme de jeux en ligne très populaire auprès des enfants.",
+   "lien": "actualite.html#n-ftc-sues-roblox-for-allegedly-misleading-parents-about-child",
+   "date_fait": "2026-12-22"
+  },
+  {
+   "jour": "2026-12-23",
+   "src": "dominique-belpomme-cancerologue-qui-avait-alerte-sur-les-dan",
+   "n": 1,
+   "s": "Décès du cancérologue Dominique Belpomme",
+   "q": "Sur quel insecticide Dominique Belpomme avait-il alerté ?",
+   "c": [
+    "Chlordécone",
+    "Glyphosate",
+    "DDT",
+    "Paraquat"
+   ],
+   "b": 0,
+   "x": "Dominique Belpomme avait été l’un des premiers à alerter sur la nocivité du chlordécone aux Antilles.",
+   "lien": "actualite.html#n-dominique-belpomme-cancerologue-qui-avait-alerte-sur-les-dan",
+   "date_fait": "2026-12-23"
+  },
+  {
+   "jour": "2026-12-23",
+   "src": "dominique-belpomme-cancerologue-qui-avait-alerte-sur-les-dan",
+   "n": 2,
+   "s": "Décès du cancérologue Dominique Belpomme",
+   "q": "Dans quelles régions françaises le chlordécone a-t-il été utilisé ?",
+   "c": [
+    "Martinique et Guadeloupe",
+    "Guyane et Réunion",
+    "Mayotte et Nouvelle-Calédonie",
+    "Polynésie et Wallis-et-Futuna"
+   ],
+   "b": 0,
+   "x": "Le chlordécone a été utilisé dans les bananeraies de Martinique et Guadeloupe.",
+   "lien": "actualite.html#n-dominique-belpomme-cancerologue-qui-avait-alerte-sur-les-dan",
+   "date_fait": "2026-12-23"
+  },
+  {
+   "jour": "2026-12-23",
+   "src": "dominique-belpomme-cancerologue-qui-avait-alerte-sur-les-dan",
+   "n": 3,
+   "s": "Décès du cancérologue Dominique Belpomme",
+   "q": "Quelle est la spécialité médicale de Dominique Belpomme ?",
+   "c": [
+    "Cancérologie",
+    "Cardiologie",
+    "Neurologie",
+    "Pédiatrie"
+   ],
+   "b": 0,
+   "x": "Dominique Belpomme était cancérologue.",
+   "lien": "actualite.html#n-dominique-belpomme-cancerologue-qui-avait-alerte-sur-les-dan",
+   "date_fait": "2026-12-23"
+  },
+  {
+   "jour": "2026-12-23",
+   "src": "us-airpower-losing-altitude-as-readiness-rates-nosedive",
+   "n": 1,
+   "s": "Baisse de disponibilité des avions militaires américains",
+   "q": "Quel type d’avions militaires américains voit sa disponibilité baisser ?",
+   "c": [
+    "Chasseurs, ravitailleurs et cargos",
+    "Bombardiers et drones",
+    "Hélicoptères et avions de transport",
+    "Avions de reconnaissance et de combat"
+   ],
+   "b": 0,
+   "x": "La disponibilité des chasseurs, ravitailleurs et cargos est en baisse depuis dix ans.",
+   "lien": "actualite.html#n-us-airpower-losing-altitude-as-readiness-rates-nosedive",
+   "date_fait": "2026-12-23"
+  },
   {
    "jour": "2026-12-22",
    "src": "des-peines-allant-de-huit-a-dix-ans-de-prison-pour-les-trois",
@@ -152,23 +679,6 @@
    ],
    "b": 0,
    "x": "Il avait alerté sur les dangers sanitaires de l’insecticide chlordécone aux Antilles.",
-   "lien": "actualite.html#n-mort-de-dominique-belpomme-cancerologue-qui-avait-alerte-sur",
-   "date_fait": "2026-12-22"
-  },
-  {
-   "jour": "2026-12-22",
-   "src": "mort-de-dominique-belpomme-cancerologue-qui-avait-alerte-sur",
-   "n": 3,
-   "s": "Mort de Dominique Belpomme",
-   "q": "Dans quelles régions françaises le chlordécone a-t-il été utilisé ?",
-   "c": [
-    "Aux Antilles (Martinique et Guadeloupe)",
-    "En Guyane",
-    "À La Réunion",
-    "En Polynésie française"
-   ],
-   "b": 0,
-   "x": "Le chlordécone a été utilisé à la Martinique et à la Guadeloupe.",
    "lien": "actualite.html#n-mort-de-dominique-belpomme-cancerologue-qui-avait-alerte-sur",
    "date_fait": "2026-12-22"
   },
@@ -1636,6 +2146,30 @@
   "marine-le-pen-son-parcours-son-programme-pour-la-presidentie": "2026-12-22",
   "famine-projected-in-three-regions-of-south-sudan-as-el-nino-": "2026-12-22",
   "generation-sans-tabac-au-royaume-uni-vers-un-tournant-en-eur": "2026-12-22",
-  "mort-de-dominique-belpomme-cancerologue-qui-avait-alerte-sur": "2026-12-22"
+  "mort-de-dominique-belpomme-cancerologue-qui-avait-alerte-sur": "2026-12-22",
+  "clint-eastwood-acteur-et-realisateur-a-la-carriere-hors-norm": "2026-12-23",
+  "le-premier-ministre-israelien-eisenkot-se-rend-aux-etats-uni": "2026-12-23",
+  "restrictions-sur-l-exportation-des-puces-americaines-pekin-m": "2026-12-23",
+  "proces-de-la-mort-du-footballeur-diego-maradona-dix-neuf-et-": "2026-12-23",
+  "serbie-apres-les-explosions-moscou-et-les-occidentaux-en-riv": "2026-12-23",
+  "le-bilan-de-l-explosion-meurtriere-dans-une-usine-d-armement": "2026-12-23",
+  "face-aux-risques-de-cyberattaques-allez-vous-garder-de-l-arg": "2026-12-23",
+  "drone-strike-in-iraq-kills-at-least-four-as-iran-hits-kuwait": "2026-12-23",
+  "spacex-a-recupere-le-deuxieme-etage-de-sa-megafusee-starship": "2026-12-23",
+  "cuba-les-etats-unis-entament-des-exercices-militaires-pres-d": "2026-12-23",
+  "les-informations-personnelles-de-milliers-de-journalistes-di": "2026-12-23",
+  "ukraine-hit-first-russian-target-with-homegrown-ballistic-mi": "2026-12-23",
+  "zelensky-claims-first-successful-strike-using-ukrainian-made": "2026-12-23",
+  "what-to-know-about-the-mysterious-new-mers-cases-in-china": "2026-12-23",
+  "loi-du-16-decembre-2026-visant-a-ameliorer-les-moyens-d-acti": "2026-12-23",
+  "volodymyr-zelensky-affirme-avoir-discute-avec-donald-trump-a": "2026-12-23",
+  "affaire-du-baiser-force-la-cour-supreme-espagnole-confirme-l": "2026-12-23",
+  "el-nino-to-peak-in-january-then-stay-strong-un": "2026-12-23",
+  "cisjordanie-la-colonisation-israelienne-s-accelere-malgre-le": "2026-12-23",
+  "russia-pounds-ukraine-s-kyiv-zaporizhzhia-ahead-of-christmas": "2026-12-23",
+  "el-ni-o-le-phenomene-climatique-devrait-rester-tres-intense-": "2026-12-23",
+  "ftc-sues-roblox-for-allegedly-misleading-parents-about-child": "2026-12-23",
+  "dominique-belpomme-cancerologue-qui-avait-alerte-sur-les-dan": "2026-12-23",
+  "us-airpower-losing-altitude-as-readiness-rates-nosedive": "2026-12-23"
  }
 }

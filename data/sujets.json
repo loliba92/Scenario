@@ -1,7 +1,7 @@
 {
   "version": 2,
   "meta": {
-    "md_sha256": "98af7ad3575ded720eb949aeed765db147958da8a71bf0744b948631c77ee5b5"
+    "md_sha256": "a36365dc9cb1e53200e1a4dc8e06d3526a4df76148d567dddbacafa351000455"
   },
   "preambule": "# Sujets prioritaires — Scénario\n\nCe fichier pilote le choix des sujets. **Avant l'auto-sélection**, la routine lit ce fichier :\nelle prend le **premier sujet non coché** de la section qui correspond au **registre du jour**,\nle traite (en gardant le format et les restrictions habituelles), puis **coche la case**.\nSi la section du jour est vide ou tout est coché → elle repasse en **auto-sélection normale**.\n\n**Comment l'utiliser :**\n- L'ordre = l'ordre de priorité (le sujet le plus haut est traité en premier).\n- `- [ ]` = à traiter · `- [x]` = déjà publié (la routine coche toute seule).\n- Ajoute / réordonne / supprime des lignes quand tu veux.\n- Une ligne dans « 🔥 Priorité absolue » passe **avant tout**, quel que soit le jour.\n\n> **Règle d'or — ne jamais l'oublier.** Chaque sujet est une **problématique à issue ouverte**, avec **3 scénarios derrière** (favorable / stable / dégradé). L'accroche peut être courte et percutante pour attraper le lecteur, mais la question posée doit **toujours pouvoir se trancher en trois scénarios chiffrés** — sinon, ce n'est pas un sujet pour Scénario.\n\n**Chaque sujet est un DOSSIER** (depuis le 1er octobre 2026) : sous sa ligne, des commentaires étiquetés donnent son\n`id`, son `contexte` (ce qui se passe, à vérifier), son `rationnel` (pourquoi ce sujet, pourquoi l'issue est ouverte),\nses `mots-clés` (de quoi chercher les articles), ses scénarios en brouillon, ses pistes de sources. Quand tu retiens un\nsujet : recopie son `id` exact dans `sujet.origine_id` du brief, lance tes recherches avec ses mots-clés, et vérifie ses\nfaits (jamais recopiés sans confirmation). `python scripts/edition/sujets.py prochain` affiche le dossier du sujet du jour.\n\n---",
   "sections": [
@@ -677,7 +677,7 @@
           "question": "Le super El Niño, d'intensité inédite, va-t-il continuer à bouleverser la planète jusqu'en mars 2027, et quelles seront les conséquences climatiques et humanitaires ?",
           "tag": "Sciences",
           "statut": "a_traiter",
-          "validation": "valide",
+          "validation": "a_valider",
           "contexte": "Le 8 décembre 2026, les Nations unies ont averti que le super El Niño, d'une intensité inédite depuis le début des relevés modernes, devrait atteindre son pic en décembre-janvier, mais ses effets continueront de se faire sentir au moins jusqu'en mars 2027. Des sécheresses et inondations sont déjà observées dans le Pacifique et en Afrique australe.",
           "rationnel": "La question : Le super El Niño, d'intensité inédite, va-t-il continuer à bouleverser la planète jusqu'en mars 2027, et quelles seront les conséquences climatiques et humanitaires ? L'issue est ouverte car l'ONU prévoit que ses effets dureront au moins jusqu'en mars 2027, mais l'intensité exacte et les impacts régionaux restent incertains. Le scénario favorable (atténuation rapide) dépend de l'évolution des températures océaniques ; le scénario stable (effets modérés mais prolongés) est le plus probable ; le scénario dégradé (catastrophes multiples) pourrait survenir si les sécheresses et inondations s'aggravent. Pour un lecteur français, cela affecte les prix alimentaires, les migrations et les risques climatiques.",
           "angle": null,
@@ -713,7 +713,7 @@
             }
           ],
           "origine": "veille",
-          "note": "Origine : flux RSS du 2026-12-08 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 3 média(s) : Japan Times, Nations unies, The Interpreter. Pays : AU, INT, JP. Registre de veille : sciences. Score de priorité 70/100 (rang 11). Titre d'origine : « Climat : le super El Niño va continuer de bouleverser la planète ». Articles de départ : https://news.un.org/feed/view/fr/story/2026/12/1159944 | https://www.japantimes.co.jp/commentary/2026/12/08/world/saving-lives-super-el-nino/ | https://www.lowyinstitute.org/the-interpreter/fiji-s-el-nino-drought-exposes-the-limits-of-its-climate-resilience-plans. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+          "note": "Origine : flux RSS du 2026-12-08 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 3 média(s) : Japan Times, Nations unies, The Interpreter. Pays : AU, INT, JP. Registre de veille : sciences. Score de priorité 70/100 (rang 11). Titre d'origine : « Climat : le super El Niño va continuer de bouleverser la planète ». Articles de départ : https://news.un.org/feed/view/fr/story/2026/12/1159944 | https://www.japantimes.co.jp/commentary/2026/12/08/world/saving-lives-super-el-nino/ | https://www.lowyinstitute.org/the-interpreter/fiji-s-el-nino-drought-exposes-the-limits-of-its-climate-resilience-plans. Les faits restent à recouper avant rédaction (champ « à vérifier »). Repassé « à valider » le 2026-12-23 : plus de 14 jours sans être traité, l'actualité d'origine est peut-être dépassée.",
           "donnees": null,
           "ajoute_le": "2026-12-08",
           "publie_le": null,
@@ -730,6 +730,156 @@
         {
           "type": "commentaire",
           "texte": "Registre scindé le 12 août (retour utilisateur) : la géopolitique dure (conflits, diplomatie, États) et l'économie mondiale (marchés, monnaies, dette, matières premières) partageaient jusque-là le même slot du lundi, ce qui tassait deux blocs très différents dans une seule file. L'économie mondiale a sa propre section dimanche (voir plus bas) — la case libérée vient de la fusion des deux jours culture (française + internationale) en un seul, samedi. **Règle de classement pour les sujets à cheval sur les deux** (ex. guerres commerciales, tarifs douaniers) : si l'enjeu central est un rapport de force entre États (qui menace qui, qui négocie quoi) → géopolitique/lundi ; si l'enjeu central est un indicateur chiffré ou un marché (prix, taux, dette, cours) → économie/dimanche. Cas tranchés le 12 août à titre d'exemple : \"Guerre commerciale USA-Chine\" reste ici (framing État contre État, guerre froide) ; \"Droits de douane de Trump\" part en économie (contenu réel = batailles judiciaires et chiffres de recettes tarifaires, pas un rapport de force diplomatique). Les vieilles éditions déjà publiées gardent leur tag d'origine (`geopolitique`), jamais retaggées rétroactivement — voir docs/tags.md."
+        },
+        {
+          "type": "sujet",
+          "id": "geopolitique-la-mer-baltique-peut-elle-devenir-un-nouveau",
+          "titre": "La mer Baltique peut-elle devenir un nouveau front de guerre entre la Russie et l'OTAN ?",
+          "question": "D'ici fin 2027, la tension en mer Baltique va-t-elle dégénérer en affrontement direct entre la Russie et l'OTAN, rester contenue par la dissuasion, ou s'apaiser par un accord ?",
+          "tag": "Géopolitique",
+          "statut": "a_traiter",
+          "validation": "valide",
+          "contexte": "Le 23 décembre 2026, des analyses de Project Syndicate et du Kyiv Independent soulignent que les intérêts vitaux de la Russie en mer Baltique sont respectés, mais que des signes de nervosité du Kremlin et des craintes d'une invasion de la région de Narva en Estonie persistent. La liberté de navigation est maintenue, mais la guerre en Ukraine et les tensions régionales alimentent les inquiétudes.",
+          "rationnel": "La question : D'ici fin 2027, la tension en mer Baltique va-t-elle dégénérer en affrontement direct entre la Russie et l'OTAN, rester contenue par la dissuasion, ou s'apaiser par un accord ? L'issue est ouverte car les intérêts russes (navigation, exclave de Kaliningrad) sont respectés pour l'instant, mais les craintes d'une invasion de l'Estonie (Narva) et les signes de nervosité du Kremlin créent un risque d'escalade. L'enjeu pour un lecteur français est la sécurité européenne et l'implication de la France dans une guerre régionale.",
+          "angle": null,
+          "a_verifier": "Vérifier les déclarations officielles russes et de l'OTAN sur la sécurité en Baltique, les mouvements militaires récents, et les analyses des think tanks.",
+          "mots_cles": [
+            "mer Baltique",
+            "Russie OTAN",
+            "Estonie Narva",
+            "Kaliningrad",
+            "guerre régionale",
+            "dissuasion",
+            "2027"
+          ],
+          "scenarios": {
+            "favorable": "Un accord diplomatique est trouvé entre la Russie et l'OTAN, garantissant la liberté de navigation et réduisant les tensions. Les patrouilles conjointes sont renforcées, et les risques d'incident diminuent.",
+            "stable": "La situation reste tendue mais sans affrontement direct. Les deux camps maintiennent leur posture militaire, et les incidents sont gérés par des canaux de communication.",
+            "degrade": "Un incident naval ou une tentative d'invasion de l'Estonie déclenche une escalade militaire. L'OTAN active l'article 5, et un conflit armé éclate en mer Baltique."
+          },
+          "echeance": null,
+          "sources": [
+            {
+              "titre": "Project Syndicate — Realism About Baltic War Risk",
+              "url": "https://www.project-syndicate.org/commentary/russia-war-baltic-risk-is-low-by-carl-bildt-2026-12?utm_source=rss&utm_medium=feed&utm_campaign=main&utm_content=en"
+            },
+            {
+              "titre": "Kyiv Independent — Realism about Baltic war risk",
+              "url": "https://kyivindependent.com/realism-about-baltic-war-risk/"
+            }
+          ],
+          "origine": "veille",
+          "note": "Origine : flux RSS du 2026-12-23 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 2 média(s) : Kyiv Independent, Project Syndicate. Pays : INT, UA. Registre de veille : geopolitique. Score de priorité 63/100 (rang 41). Titre d'origine : « Realism about Baltic war risk ». Articles de départ : https://www.project-syndicate.org/commentary/russia-war-baltic-risk-is-low-by-carl-bildt-2026-12?utm_source=rss&utm_medium=feed&utm_campaign=main&utm_content=en | https://kyivindependent.com/realism-about-baltic-war-risk/. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+          "donnees": null,
+          "ajoute_le": "2026-12-23",
+          "publie_le": null,
+          "edition": null,
+          "enrichi_le": null
+        },
+        {
+          "type": "sujet",
+          "id": "geopolitique-les-frappes-russes-avant-la-treve-de-noel",
+          "titre": "Les frappes russes avant la trêve de Noël peuvent-elles faire échouer le cessez-le-feu ?",
+          "question": "Les frappes russes intensifiées sur Kiev et Zaporijjia à la veille du cessez-le-feu de Noël, le 23 décembre 2026, peuvent-elles compromettre la trêve et faire échouer les pourparlers de paix ?",
+          "tag": "Géopolitique",
+          "statut": "a_traiter",
+          "validation": "valide",
+          "contexte": "Le 22 décembre 2026, la Russie a lancé des frappes meurtrières sur Kiev (1 mort) et Zaporijjia (6 morts), à la veille du premier cessez-le-feu de Noël. Les deux camps ont également ciblé des ponts. L'Ukraine a annoncé avoir testé avec succès un nouveau missile balistique domestique. Trois trêves de 48 heures sont prévues entre Noël et le Nouvel An.",
+          "rationnel": "La question : les frappes russes intensifiées sur Kiev et Zaporijjia à la veille du cessez-le-feu de Noël, le 23 décembre 2026, peuvent-elles compromettre la trêve et faire échouer les pourparlers de paix ? L'issue est ouverte car les deux camps ont intensifié leurs attaques sur les ponts et les villes juste avant le début des trêves, ce qui montre une méfiance réciproque. Le premier cessez-le-feu de 48 heures doit commencer le 23 décembre. L'enjeu pour un lecteur français est la perspective d'une escalade ou d'une désescalade du conflit ukrainien, avec des conséquences sur la sécurité européenne et l'économie.",
+          "angle": null,
+          "a_verifier": "Vérifier le bilan exact des frappes et le respect effectif des cessez-le-feu.",
+          "mots_cles": [
+            "Ukraine",
+            "Russie",
+            "Kiev",
+            "Zaporijjia",
+            "cessez-le-feu",
+            "Noël",
+            "frappes",
+            "missile"
+          ],
+          "scenarios": {
+            "favorable": "Malgré les frappes de dernière minute, les cessez-le-feu sont respectés et prolongés, ouvrant la voie à des négociations de paix. Les attaques cessent.",
+            "stable": "Les trêves tiennent partiellement, avec des violations mineures, mais les combats reprennent après les fêtes sans avancée diplomatique.",
+            "degrade": "Les frappes continuent pendant la trêve, chaque camp accusant l'autre de violation. Le cessez-le-feu s'effondre, et les combats s'intensifient, avec des pertes civiles accrues."
+          },
+          "echeance": null,
+          "sources": [
+            {
+              "titre": "BBC News — Russian air strikes kill at least seven in Ukraine on eve of Christmas ceasefire",
+              "url": "https://www.bbc.co.uk/news/articles/cqgkk722013zo?at_medium=RSS&at_campaign=rss"
+            },
+            {
+              "titre": "BBC World — Russia and Ukraine step up attacks on bridges ahead of first Christmas ceasefire",
+              "url": "https://www.bbc.co.uk/news/articles/cre33wvjq8qno?at_medium=RSS&at_campaign=rss"
+            },
+            {
+              "titre": "Al Jazeera — Russia pounds Ukraine’s Kyiv, Zaporizhzhia ahead of Christmas ceasefire",
+              "url": "https://www.aljazeera.com/news/2026/12/23/russia-pounds-ukraines-kyiv-zaporizhzhia-ahead-of-christmas-ceasefire?traffic_source=rss"
+            },
+            {
+              "titre": "Deutsche Welle — Russia strikes Kyiv ahead of Christmas ceasefire — mayor",
+              "url": "https://www.dw.com/en/russia-strikes-kyiv-ahead-of-christmas-ceasefire-mayor/a-80282545?maca=en-rss-en-all-1573-rdf"
+            }
+          ],
+          "origine": "veille",
+          "note": "Origine : flux RSS du 2026-12-23 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 4 média(s) : Al Jazeera, BBC, Channel NewsAsia, Deutsche Welle. Pays : DE, GB, QA, SG. Registre de veille : geopolitique. Score de priorité 67/100 (rang 29). Titre d'origine : « Russia pounds Ukraine’s Kyiv, Zaporizhzhia ahead of Christmas ceasefire ». Articles de départ : https://www.bbc.co.uk/news/articles/cqgkk722013zo?at_medium=RSS&at_campaign=rss | https://www.bbc.co.uk/news/articles/cre33wvjq8qno?at_medium=RSS&at_campaign=rss | https://www.aljazeera.com/news/2026/12/23/russia-pounds-ukraines-kyiv-zaporizhzhia-ahead-of-christmas-ceasefire?traffic_source=rss | https://www.dw.com/en/russia-strikes-kyiv-ahead-of-christmas-ceasefire-mayor/a-80282545?maca=en-rss-en-all-1573-rdf. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+          "donnees": null,
+          "ajoute_le": "2026-12-23",
+          "publie_le": null,
+          "edition": null,
+          "enrichi_le": null
+        },
+        {
+          "type": "sujet",
+          "id": "geopolitique-les-exercices-americains-pres-de-cuba-annoncent",
+          "titre": "Les exercices américains près de Cuba annoncent-ils une invasion ?",
+          "question": "Les États-Unis vont-ils lancer une intervention militaire contre Cuba d'ici fin 2027, ou les exercices et sanctions resteront-ils une pression sans passage à l'acte ?",
+          "tag": "Géopolitique",
+          "statut": "a_traiter",
+          "validation": "valide",
+          "contexte": "Le 22 décembre 2026, les forces américaines ont annoncé avoir lancé des manœuvres militaires dans les Caraïbes, près de la base navale de Guantánamo à Cuba. Depuis la capture du président vénézuélien Nicolas Maduro en janvier 2026, Donald Trump accroît la pression sur Cuba, située à 150 km des côtes floridiennes. Des médias américains spéculent sur une invasion imminente. De nouvelles sanctions ont également été annoncées.",
+          "rationnel": "La question : les États-Unis vont-ils lancer une intervention militaire contre Cuba d'ici fin 2027, ou les exercices et sanctions resteront-ils une pression sans passage à l'acte ? L'issue est ouverte car depuis la capture de Nicolas Maduro (janvier 2026), Donald Trump accroît la pression sur Cuba : exercices militaires près de Guantánamo, nouvelles sanctions, et des médias américains évoquent une possible invasion. Le scénario favorable verrait une désescalade diplomatique, le scénario stable un statu quo de tensions sans invasion, le scénario dégradé une intervention militaire américaine. L'enjeu pour un lecteur français est la stabilité des Caraïbes, les relations USA-Cuba et le précédent d'une intervention unilatérale.",
+          "angle": null,
+          "a_verifier": "Date exacte des exercices (22 décembre confirmé) ; source des spéculations sur l'invasion ; nature exacte des nouvelles sanctions ; position de Cuba et de l'ONU.",
+          "mots_cles": [
+            "Cuba exercices militaires",
+            "Guantánamo base navale",
+            "Trump Cuba invasion",
+            "sanctions États-Unis Cuba",
+            "Maduro capture"
+          ],
+          "scenarios": {
+            "favorable": "Les exercices restent sans suite, des négociations diplomatiques s'ouvrent entre Washington et La Havane. Les sanctions sont partiellement levées d'ici 2028.",
+            "stable": "Les exercices se répètent, les sanctions s'alourdissent, mais aucune intervention militaire n'a lieu. Les tensions restent élevées sans conflit ouvert.",
+            "degrade": "Les États-Unis lancent une intervention militaire limitée (frappes ou débarquement) d'ici 2027, provoquant une crise internationale et des pertes civiles."
+          },
+          "echeance": null,
+          "sources": [
+            {
+              "titre": "Le Monde — Washington dit mener des exercices militaires près de Cuba et annonce de nouvelles sanctions, sur fond de tensions accrues entre les deux Etats",
+              "url": "https://www.lemonde.fr/international/article/2026/12/22/washington-annonce-mener-des-exercices-militaires-pres-de-cuba-sur-fond-de-tensions-accrues-entre-les-deux-etats_6824554_3210.html"
+            },
+            {
+              "titre": "France Info — Les Etats-Unis annoncent mener des exercices militaires près de Cuba",
+              "url": "https://www.franceinfo.fr/monde/cuba/les-etats-unis-annoncent-mener-des-exercices-militaires-pres-de-cuba_8340509.html#xtor=RSS-3-[lestitres]"
+            },
+            {
+              "titre": "France 24 — Les États-Unis annoncent mener des exercices militaires près de Cuba",
+              "url": "https://www.france24.com/fr/am%C3%A9riques/20261223-etats-unis-exercices-militaires-cuba-donald-trump-miguel-diaz-canel-intervention"
+            },
+            {
+              "titre": "20 Minutes — Cuba : Les Etats-Unis entament des exercices militaires près de Guantánamo… Une invasion est-elle imminente ?",
+              "url": "https://www.20minutes.fr/monde/etats-unis/4271740-20261222-cuba-etats-unis-entament-exercices-militaires-pres-guantanamo-invasion-imminente?at_medium=display&at_campaign=149"
+            }
+          ],
+          "origine": "veille",
+          "note": "Origine : flux RSS du 2026-12-23 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 8 média(s) : 20 Minutes, France 24, France Info, Korea Times, La Libre, Le Devoir, Le Monde, Radio-Canada. Pays : BE, CA, FR, KR. Registre de veille : geopolitique. Score de priorité 73/100 (rang 15). Titre d'origine : « Cuba : Les Etats-Unis entament des exercices militaires près de Guantánamo… Une invasion est-elle imminente ? ». Articles de départ : https://www.lemonde.fr/international/article/2026/12/22/washington-annonce-mener-des-exercices-militaires-pres-de-cuba-sur-fond-de-tensions-accrues-entre-les-deux-etats_6824554_3210.html | https://www.franceinfo.fr/monde/cuba/les-etats-unis-annoncent-mener-des-exercices-militaires-pres-de-cuba_8340509.html#xtor=RSS-3-[lestitres] | https://www.france24.com/fr/am%C3%A9riques/20261223-etats-unis-exercices-militaires-cuba-donald-trump-miguel-diaz-canel-intervention | https://www.20minutes.fr/monde/etats-unis/4271740-20261222-cuba-etats-unis-entament-exercices-militaires-pres-guantanamo-invasion-imminente?at_medium=display&at_campaign=149. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+          "donnees": null,
+          "ajoute_le": "2026-12-23",
+          "publie_le": null,
+          "edition": null,
+          "enrichi_le": null
         },
         {
           "type": "sujet",
@@ -5202,7 +5352,7 @@
           "question": "L'intensification des violences armées dans l'est de la RDC va-t-elle rendre impossible le contrôle de l'épidémie d'Ebola d'ici la fin 2027, et quelles seront les conséquences régionales ?",
           "tag": "Géopolitique",
           "statut": "a_traiter",
-          "validation": "valide",
+          "validation": "a_valider",
           "contexte": "Le 8 décembre 2026, l'OMS a alerté sur l'impossibilité de contenir l'épidémie d'Ebola en RDC en raison de la recrudescence des affrontements armés dans l'Est (Ituri, Haut-Uele, Nord-Kivu). Plus de 95 % des nouveaux cas sont signalés dans ces zones. L'ONU a réclamé un cessez-le-feu.",
           "rationnel": "La question : L'intensification des violences armées dans l'est de la RDC va-t-elle rendre impossible le contrôle de l'épidémie d'Ebola d'ici la fin 2027, et quelles seront les conséquences régionales ? L'issue est ouverte car l'OMS alerte sur l'impossibilité de contenir le virus si les affrontements continuent, mais un cessez-le-feu pourrait permettre une reprise de la réponse sanitaire. Le scénario favorable (cessez-le-feu et contrôle) dépend d'une médiation internationale ; le scénario stable (violences persistantes mais réponse maintenue) est fragile ; le scénario dégradé (propagation régionale) pourrait toucher les pays voisins. Pour un lecteur français, cela pose un risque sanitaire mondial et un enjeu humanitaire.",
           "angle": null,
@@ -5238,7 +5388,7 @@
             }
           ],
           "origine": "veille",
-          "note": "Origine : flux RSS du 2026-12-08 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 3 média(s) : Le Monde, Nations unies, Sciences et Avenir. Pays : FR, INT. Registre de veille : geopolitique. Score de priorité 75/100 (rang 7). Titre d'origine : « En RDC, l’OMS alerte sur l’impossibilité de contenir Ebola face à l’intensification des violences armées ». Articles de départ : https://www.lemonde.fr/afrique/article/2026/12/06/en-rdc-l-oms-alerte-sur-l-impossibilite-de-contenir-ebola-face-a-l-intensification-des-violences-armees_6818805_3212.html | https://www.sciencesetavenir.fr/sante/rdc-l-escalade-de-la-violence-rend-presque-impossible-la-lutte-contre-ebola_196706?xtor=RSS-16 | https://news.un.org/feed/view/fr/story/2026/12/1159963. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+          "note": "Origine : flux RSS du 2026-12-08 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 3 média(s) : Le Monde, Nations unies, Sciences et Avenir. Pays : FR, INT. Registre de veille : geopolitique. Score de priorité 75/100 (rang 7). Titre d'origine : « En RDC, l’OMS alerte sur l’impossibilité de contenir Ebola face à l’intensification des violences armées ». Articles de départ : https://www.lemonde.fr/afrique/article/2026/12/06/en-rdc-l-oms-alerte-sur-l-impossibilite-de-contenir-ebola-face-a-l-intensification-des-violences-armees_6818805_3212.html | https://www.sciencesetavenir.fr/sante/rdc-l-escalade-de-la-violence-rend-presque-impossible-la-lutte-contre-ebola_196706?xtor=RSS-16 | https://news.un.org/feed/view/fr/story/2026/12/1159963. Les faits restent à recouper avant rédaction (champ « à vérifier »). Repassé « à valider » le 2026-12-23 : plus de 14 jours sans être traité, l'actualité d'origine est peut-être dépassée.",
           "donnees": null,
           "ajoute_le": "2026-12-08",
           "publie_le": null,
@@ -5252,7 +5402,7 @@
           "question": "Le gouvernement américain parviendra-t-il à éviter un shutdown le 11 décembre 2026, et si non, quelles seront les conséquences sur le soutien militaire à l'Ukraine et le déploiement des troupes américaines en Europe ?",
           "tag": "Géopolitique",
           "statut": "a_traiter",
-          "validation": "valide",
+          "validation": "a_valider",
           "contexte": "Le 5 décembre 2026, lors du Reagan National Defense Forum, Donald Trump a menacé de retirer des troupes américaines d'Europe, d'Asie et d'Afrique et de couper l'aide à l'Ukraine si le Congrès ne vote pas un budget avant la date limite du 11 décembre 2026. Le Pentagone se prépare à ces scénarios. Les analystes doutent de la légalité de certaines de ces mesures.",
           "rationnel": "La question : Le gouvernement américain parviendra-t-il à éviter un shutdown le 11 décembre 2026, et si non, quelles seront les conséquences sur le soutien militaire à l'Ukraine et le déploiement des troupes américaines en Europe ? L'issue est ouverte car Trump a menacé de couper l'aide à l'Ukraine et de retirer des troupes si un shutdown survient, mais le Congrès peut encore trouver un accord. Le scénario favorable (budget voté) éviterait les coupes ; le scénario stable (shutdown court) pourrait geler temporairement l'aide ; le scénario dégradé (shutdown long) entraînerait un retrait des troupes et un arrêt de l'aide à l'Ukraine. Pour un lecteur français, cela affecte directement la sécurité européenne et la guerre en Ukraine.",
           "angle": null,
@@ -5292,7 +5442,7 @@
             }
           ],
           "origine": "veille",
-          "note": "Origine : flux RSS du 2026-12-08 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 6 média(s) : Al Jazeera, BBC, Deutsche Welle, Euronews, Japan Times, Washington Post. Pays : DE, EU, GB, JP, QA, US. Registre de veille : geopolitique. Score de priorité 80/100 (rang 6). Titre d'origine : « Trump threatens troops and Ukraine aid cuts if government shuts down ». Articles de départ : https://www.euronews.com/2026/12/07/trump-threatens-troop-and-ukraine-cuts-if-us-government-shuts-down | https://www.bbc.co.uk/news/articles/cmn503dlkgezo?at_medium=RSS&at_campaign=rss | https://www.bbc.co.uk/news/articles/cmn503dlkgezo?at_medium=RSS&at_campaign=rss | https://www.washingtonpost.com/world/2026/12/08/trump-threatens-halt-ukraine-aid-withdraw-troops-case-shutdown/. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+          "note": "Origine : flux RSS du 2026-12-08 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 6 média(s) : Al Jazeera, BBC, Deutsche Welle, Euronews, Japan Times, Washington Post. Pays : DE, EU, GB, JP, QA, US. Registre de veille : geopolitique. Score de priorité 80/100 (rang 6). Titre d'origine : « Trump threatens troops and Ukraine aid cuts if government shuts down ». Articles de départ : https://www.euronews.com/2026/12/07/trump-threatens-troop-and-ukraine-cuts-if-us-government-shuts-down | https://www.bbc.co.uk/news/articles/cmn503dlkgezo?at_medium=RSS&at_campaign=rss | https://www.bbc.co.uk/news/articles/cmn503dlkgezo?at_medium=RSS&at_campaign=rss | https://www.washingtonpost.com/world/2026/12/08/trump-threatens-halt-ukraine-aid-withdraw-troops-case-shutdown/. Les faits restent à recouper avant rédaction (champ « à vérifier »). Repassé « à valider » le 2026-12-23 : plus de 14 jours sans être traité, l'actualité d'origine est peut-être dépassée.",
           "donnees": null,
           "ajoute_le": "2026-12-08",
           "publie_le": null,
@@ -5306,7 +5456,7 @@
           "question": "Gadi Eisenkot parviendra-t-il à former un gouvernement de coalition pour remplacer Benjamin Netanyahu d'ici la date limite du 8 décembre 2026 (ou la prolongation demandée) ?",
           "tag": "Géopolitique",
           "statut": "a_traiter",
-          "validation": "valide",
+          "validation": "a_valider",
           "contexte": "Le 8 décembre 2026, le chef de l'opposition israélienne Gadi Eisenkot a annoncé au président Isaac Herzog qu'il était prêt à former un gouvernement pour remplacer le Premier ministre Benjamin Netanyahu. Eisenkot dispose d'une majorité théorique mais fragile, et doit obtenir un vote de confiance du Parlement avant la date limite de minuit le 8 décembre. Il pourrait demander une prolongation.",
           "rationnel": "La question : Gadi Eisenkot parviendra-t-il à former un gouvernement de coalition pour remplacer Benjamin Netanyahu d'ici la date limite du 8 décembre 2026 (ou la prolongation demandée) ? L'issue est ouverte car Eisenkot a annoncé avoir les votes nécessaires, mais la coalition est fragile et doit être approuvée par le Parlement. Le scénario favorable (formation réussie) dépend de la capacité à maintenir l'unité des partis d'opposition ; le scénario stable (échec et nouvelles élections) est possible si la coalition se brise ; le scénario dégradé (Netanyahu reste au pouvoir avec une majorité renforcée) pourrait survenir si la tentative échoue et que Netanyahu obtient un vote de confiance. Pour un lecteur français, cela change la donne au Moyen-Orient, avec des implications sur les négociations de paix et les relations avec l'UE.",
           "angle": null,
@@ -5345,7 +5495,7 @@
             }
           ],
           "origine": "veille",
-          "note": "Origine : flux RSS du 2026-12-08 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 7 média(s) : BBC, Euronews, Foreign Policy, NPR, New York Times, The Hindu, Washington Post. Pays : EU, GB, IN, US. Registre de veille : geopolitique. Score de priorité 93/100 (rang 3). Titre d'origine : « Watch: What hurdles remain before a new Israeli government forms? ». Articles de départ : https://www.euronews.com/2026/12/07/israelis-react-as-eisenkot-forms-new-government-to-replace-netanyahu | https://www.bbc.co.uk/news/videos/cmx2rveez66ko?at_medium=RSS&at_campaign=rss | https://www.nytimes.com/2026/12/06/world/middleeast/israel-government-gadi-eisenkot-prime-minister-netanyahu.html | https://www.washingtonpost.com/world/2026/12/06/israels-gadi-eisenkot-announces-new-government-that-would-oust-netanyahu/. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+          "note": "Origine : flux RSS du 2026-12-08 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 7 média(s) : BBC, Euronews, Foreign Policy, NPR, New York Times, The Hindu, Washington Post. Pays : EU, GB, IN, US. Registre de veille : geopolitique. Score de priorité 93/100 (rang 3). Titre d'origine : « Watch: What hurdles remain before a new Israeli government forms? ». Articles de départ : https://www.euronews.com/2026/12/07/israelis-react-as-eisenkot-forms-new-government-to-replace-netanyahu | https://www.bbc.co.uk/news/videos/cmx2rveez66ko?at_medium=RSS&at_campaign=rss | https://www.nytimes.com/2026/12/06/world/middleeast/israel-government-gadi-eisenkot-prime-minister-netanyahu.html | https://www.washingtonpost.com/world/2026/12/06/israels-gadi-eisenkot-announces-new-government-that-would-oust-netanyahu/. Les faits restent à recouper avant rédaction (champ « à vérifier »). Repassé « à valider » le 2026-12-23 : plus de 14 jours sans être traité, l'actualité d'origine est peut-être dépassée.",
           "donnees": null,
           "ajoute_le": "2026-12-08",
           "publie_le": null,
@@ -10579,7 +10729,7 @@
           "question": "Le projet Starmind de SpaceX, qui prévoit le lancement d'un million de satellites IA, va-t-il être bloqué par l'opposition des scientifiques ou se heurter à des limites techniques et réglementaires d'ici 2030 ?",
           "tag": "Sciences",
           "statut": "a_traiter",
-          "validation": "valide",
+          "validation": "a_valider",
           "contexte": "Le 8 décembre 2026, SpaceX a reçu l'autorisation de lancer jusqu'à un million de satellites dans le cadre du projet Starmind. Des scientifiques, via le Projet Starmind, s'organisent pour contester cette décision, alertant sur les risques de pollution lumineuse, de collisions orbitales et d'interférences avec la recherche astronomique. Les satellites déjà en orbite (Starlink) causent des traînées sur 20 % des images du télescope Vera Rubin.",
           "rationnel": "La question : Le projet Starmind de SpaceX, qui prévoit le lancement d'un million de satellites IA, va-t-il être bloqué par l'opposition des scientifiques ou se heurter à des limites techniques et réglementaires d'ici 2030 ? L'issue est ouverte car le feu vert réglementaire a été donné, mais une coalition de scientifiques (Projet Starmind) cherche des failles juridiques et techniques pour empêcher le déploiement. Les scénarios dépendent de la capacité des opposants à obtenir une décision de justice suspensive, de l'évolution des normes de l'UIT sur les fréquences, et de la pression médiatique. L'enjeu pour un lecteur français : la multiplication des satellites menace l'observation astronomique, la sécurité spatiale et la compétitivité européenne dans le domaine.",
           "angle": null,
@@ -10610,7 +10760,7 @@
             }
           ],
           "origine": "veille",
-          "note": "Origine : flux RSS du 2026-12-08 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 2 média(s) : Clubic, Scientific American. Pays : FR, US. Registre de veille : sciences. Score de priorité 61/100 (rang 26). Titre d'origine : « Projet Starmind : les scientifiques s'organisent pour empêcher SpaceX de lancer 1 million de satellites IA ». Articles de départ : https://www.clubic.com/actualite-643345-projet-starmind-les-scientifiques-s-organisent-pour-empecher-spacex-de-lancer-1-million-de-satellites-ia.html | https://www.scientificamerican.com/article/astronomers-are-aghast-at-spacexs-one-million-satellite-starmind-plan/. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+          "note": "Origine : flux RSS du 2026-12-08 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 2 média(s) : Clubic, Scientific American. Pays : FR, US. Registre de veille : sciences. Score de priorité 61/100 (rang 26). Titre d'origine : « Projet Starmind : les scientifiques s'organisent pour empêcher SpaceX de lancer 1 million de satellites IA ». Articles de départ : https://www.clubic.com/actualite-643345-projet-starmind-les-scientifiques-s-organisent-pour-empecher-spacex-de-lancer-1-million-de-satellites-ia.html | https://www.scientificamerican.com/article/astronomers-are-aghast-at-spacexs-one-million-satellite-starmind-plan/. Les faits restent à recouper avant rédaction (champ « à vérifier »). Repassé « à valider » le 2026-12-23 : plus de 14 jours sans être traité, l'actualité d'origine est peut-être dépassée.",
           "donnees": null,
           "ajoute_le": "2026-12-08",
           "publie_le": null,

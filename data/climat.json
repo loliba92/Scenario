@@ -459,9 +459,9 @@
    "variation": -8
   },
   "2026-12-21": {
-   "score": 17,
+   "score": 18,
    "etiquette": "Prudence",
-   "nb": 66,
+   "nb": 61,
    "cote": "off",
    "facteurs": [
     {
@@ -476,7 +476,7 @@
      "titre": "Deux jeunes mis en examen pour un projet d'attentat visant notamment La France insoumise",
      "sens": "off",
      "facteur": "avis du modèle",
-     "part": 7
+     "part": 8
     },
     {
      "id": "at-major-beirut-rally-hezbollah-chief-says-protest-movement-",
@@ -498,12 +498,12 @@
      "Les constructeurs automobiles vont éviter une \"facture de 1,8 milliard d'euros\": l'UE et le Royaume-Uni s'entendent pour encore reporter les droits de douane post-Brexit sur les voitures électriques"
     ]
    },
-   "variation": 7
+   "variation": 8
   },
   "2026-12-22": {
-   "score": 21,
+   "score": 15,
    "etiquette": "Prudence",
-   "nb": 103,
+   "nb": 88,
    "cote": "off",
    "facteurs": [
     {
@@ -511,36 +511,85 @@
      "titre": "Restrictions sur l'exportation des puces américaines : Pékin menace de prendre des \"contre-mesures\"",
      "sens": "off",
      "facteur": "avis du modèle",
-     "part": 5
+     "part": 9
     },
     {
      "id": "serbie-apres-les-explosions-moscou-et-les-occidentaux-en-riv",
-     "titre": "Serbie : après les explosions, Moscou et les Occidentaux en rivalité",
+     "titre": "Le bilan de l'explosion dans une usine d'armement en Serbie s'alourdit à 20 morts",
      "sens": "off",
      "facteur": "avis du modèle",
-     "part": 5
+     "part": 6
     },
     {
      "id": "drone-strike-in-iraq-kills-at-least-four-as-iran-hits-kuwait",
      "titre": "Une frappe de drone en Irak tue au moins quatre personnes alors que l'Iran frappe une base au Koweït",
      "sens": "off",
      "facteur": "avis du modèle",
-     "part": 4
+     "part": 5
     }
    ],
    "cotes": {
     "off": [
      "Restrictions sur l'exportation des puces américaines : Pékin menace de prendre des \"contre-mesures\"",
-     "Serbie : après les explosions, Moscou et les Occidentaux en rivalité",
+     "Le bilan de l'explosion dans une usine d'armement en Serbie s'alourdit à 20 morts",
      "Une frappe de drone en Irak tue au moins quatre personnes alors que l'Iran frappe une base au Koweït"
     ],
     "on": [
-     "SpaceX réussit le décollage de sa fusée Starship et rattrape un étage",
-     "L'Ukraine a touché une première cible russe avec un missile balistique local, annonce Zelenskyy",
-     "SpaceX rattrape le premier étage de Starship après son lancement"
+     "SpaceX offre des millions d'actions à des comptes pour enfants américains",
+     "Les États-Unis adoptent une loi interdisant les paris sur la mort et la guerre",
+     "Le budget 2027 de l'État et de la Sécurité sociale définitivement adopté"
     ]
    },
-   "variation": 4
+   "variation": -3
+  },
+  "2026-12-23": {
+   "score": 50,
+   "etiquette": "Neutre",
+   "nb": 23,
+   "cote": "les deux",
+   "facteurs": [
+    {
+     "id": "spacex-a-recupere-le-deuxieme-etage-de-sa-megafusee-starship",
+     "titre": "SpaceX récupère les deux étages de sa mégafusée Starship, une première",
+     "sens": "on",
+     "facteur": "avis du modèle",
+     "part": 19
+    },
+    {
+     "id": "what-to-know-about-the-mysterious-new-mers-cases-in-china",
+     "titre": "Trois cas de MERS détectés en Chine, dont un mortel, sans lien identifié",
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "part": 12
+    },
+    {
+     "id": "new-peru-mudslide-linked-to-el-ni-o-leaves-at-least-23-dead",
+     "titre": "Un nouveau glissement de terrain lié à El Niño fait au moins 23 morts au Pérou",
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "part": 8
+    },
+    {
+     "id": "le-premier-ministre-israelien-eisenkot-se-rend-aux-etats-uni",
+     "titre": "Le Premier ministre israélien Gadi Eisenkot rencontre Donald Trump aux États-Unis",
+     "sens": "on",
+     "facteur": "avis du modèle",
+     "part": 18
+    }
+   ],
+   "cotes": {
+    "off": [
+     "Trois cas de MERS détectés en Chine, dont un mortel, sans lien identifié",
+     "Un nouveau glissement de terrain lié à El Niño fait au moins 23 morts au Pérou",
+     "Frappes russes sur Kiev et Zaporijia à la veille d'une trêve de Noël"
+    ],
+    "on": [
+     "SpaceX récupère les deux étages de sa mégafusée Starship, une première",
+     "Le Premier ministre israélien Gadi Eisenkot rencontre Donald Trump aux États-Unis",
+     "Une loi renforce les moyens de l'Agence de gestion des avoirs saisis et confisqués"
+    ]
+   },
+   "variation": 35
   }
  }
 }
