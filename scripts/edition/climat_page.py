@@ -5,6 +5,7 @@ Générée avec le passage de la page Actualité (même gabarit, mêmes styles).
 """
 from __future__ import annotations
 
+import datetime as dt
 import html
 import json
 import re
@@ -194,7 +195,7 @@ def donnees_domaines(donnees: dict) -> dict:
             j = a.date_de(it)
             par_jour.setdefault(j if isinstance(j, str) else j.isoformat(), []).append(it)
     sortie = {}
-    for j in sorted(par_jour, reverse=True)[:JOURS_DOMAINES]:
+    for j in sorted(par_jour, reverse=True)[:JOURS_DOMAINES + 1]:      # un jour de plus : la tendance du septième
         jour = {}
         for cle, _ in DOMAINES_METEO:
             if cle == "france":
@@ -214,7 +215,13 @@ def donnees_domaines(donnees: dict) -> dict:
                                 for it in its if it["climat"]["sens"] == c][:3] for c in ("off", "on")}}
         if jour:
             sortie[j] = jour
-    return sortie
+    jours = sorted(sortie, reverse=True)
+    for j, veille in zip(jours, jours[1:] + [None]):          # tendance : l'écart en degrés avec la veille, si le domaine y avait une météo
+        hier = (dt.date.fromisoformat(j) - dt.timedelta(days=1)).isoformat()
+        for cle, x in sortie[j].items():
+            avant = sortie.get(hier, {}).get(cle)
+            x["v"] = x["g"] - avant["g"] if avant else None
+    return {j: sortie[j] for j in jours[:JOURS_DOMAINES]}
 
 
 CSS_DOMAINES = '''<style>
@@ -223,6 +230,7 @@ CSS_DOMAINES = '''<style>
 .md-carte{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}.md-tu{grid-column:span 2;min-width:0}.md-tu:nth-child(-n+2){grid-column:span 3}@media(min-width:640px){.md-carte{grid-template-columns:repeat(5,1fr)}.md-tu,.md-tu:nth-child(-n+2){grid-column:auto}}
 .md-tu{display:flex;flex-direction:column;text-align:left;border:2px solid transparent;border-radius:18px;padding:14px;color:#efe9dc;background:#2a313c;font:inherit;cursor:pointer}
 .md-tu.ici{border-color:var(--gold)}.md-tu strong{font-size:.95rem}.md-ico{font-size:2.6rem;line-height:1.3}.md-deg{font:700 2.4rem "Fraunces",Georgia,serif;line-height:1.1}.md-v{font-size:.75rem;opacity:.8}
+.md-tend{font:700 .85rem "JetBrains Mono",monospace;white-space:nowrap}.md-haut{color:#ff6b5b}.md-bas{color:#6f9dff}.md-eg{opacity:.7}
 .md-barres{display:flex;gap:3px;align-items:flex-end;height:22px;margin-top:8px}.md-barres i{flex:1;border-radius:2px;background:rgba(255,255,255,.25)}.md-barres i.ici{background:var(--gold)}
 .md-detail{margin-top:14px;scroll-margin:80px}.md-detail h3{margin:0 0 8px}.md-detail ul{list-style:none;padding:0;margin:0 0 12px}.md-detail li{padding:9px 0;border-top:1px solid rgba(128,128,128,.25)}
 .md-detail a{color:inherit;text-decoration:none}.md-leg{font-weight:700;margin:10px 0 2px}.md-off{color:#6f9dff}.md-on{color:#ff6b5b}
@@ -233,6 +241,11 @@ JS_DOMAINES = '''<script>
   var src = document.getElementById('md-donnees'); if (!src) return;
   var D = JSON.parse(src.textContent), N = JSON.parse(src.getAttribute('data-domaines')), J = Object.keys(D).sort().reverse(), j = J[0], k = N[0][0];
   function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }
+  function tendance(v) {
+    if (v === null || v === undefined) return el('span', 'md-tend md-eg', '–');
+    if (!v) return el('span', 'md-tend md-eg', '= stable');
+    return el('span', 'md-tend ' + (v > 0 ? 'md-haut' : 'md-bas'), (v > 0 ? '▲ +' : '▼ −') + Math.abs(v) + '°');
+  }
   function rendre() {
     var jours = document.getElementById('md-jours'), carte = document.getElementById('md-carte'), det = document.getElementById('md-detail');
     jours.textContent = ''; carte.textContent = ''; det.textContent = '';
@@ -245,7 +258,7 @@ JS_DOMAINES = '''<script>
     N.forEach(function (n) {
       var x = D[j][n[0]], b = el('button', 'md-tu' + (n[0] === k ? ' ici' : '')); b.type = 'button'; b.appendChild(el('strong', '', n[1]));
       if (!x) { b.disabled = true; b.appendChild(el('span', 'md-v', 'Trop peu de nouvelles')); carte.appendChild(b); return; }
-      b.appendChild(el('span', 'md-ico', x.i)); b.appendChild(el('span', 'md-deg', x.g + '°')); b.appendChild(el('span', 'md-v', x.t + ' · ' + x.n + ' actus'));
+      b.appendChild(el('span', 'md-ico', x.i)); b.appendChild(el('span', 'md-deg', x.g + '°')); b.appendChild(tendance(x.v)); b.appendChild(el('span', 'md-v', x.t + ' · ' + x.n + ' actus'));
       var g = el('span', 'md-barres');
       J.slice().reverse().forEach(function (d) { var y = D[d][n[0]], i = el('i', d === j ? 'ici' : ''); i.style.height = (y ? Math.max(12, y.s) : 6) + '%'; g.appendChild(i); });
       b.appendChild(g); b.onclick = function () { k = n[0]; rendre(); det.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }; carte.appendChild(b);
