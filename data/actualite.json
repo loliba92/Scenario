@@ -4,11 +4,12 @@
  "sources": {
   "configurees": 245,
   "en_panne": [
+   "Basta!",
    "ESPN",
    "Organisation mondiale de la santé",
    "Reporterre"
   ],
-  "articles_lus": 5012
+  "articles_lus": 5009
  },
  "prochains_sujets": [
   {
@@ -78,8 +79,8 @@
  "jours": {
   "2026-12-23": [
    {
-    "id": "clint-eastwood-acteur-et-realisateur-a-la-carriere-hors-norm",
-    "titre": "Clint Eastwood, acteur et réalisateur à la carrière hors norme, est mort",
+    "id": "le-geant-du-cinema-americain-clint-eastwood-est-mort-a-l-age",
+    "titre": "🔴 Le géant du cinéma américain Clint Eastwood est mort à l'âge de 96 ans",
     "domaine": "culture-divertissement",
     "score": 100.0,
     "medias": [
@@ -136,84 +137,82 @@
     "note": 4,
     "image": "https://img.lemde.fr/2026/12/23/59/0/3000/1500/644/322/60/0/10ed6ac_upload-1-tw38kz81hn9x-afp-20110610-gyi0065094323-v1-highres-39thafilifeachievementawardhonoringmorgan.jpg",
     "image_source": "Le Monde",
-    "titre_fr": "Clint Eastwood, acteur et réalisateur légendaire, est mort à 96 ans",
-    "domaine_revu": true,
+    "titre_fr": "Clint Eastwood, géant du cinéma américain, est mort à 96 ans",
+    "titre_court": "Clint Eastwood est mort à 96 ans",
+    "en_clair": "L'acteur et réalisateur américain Clint Eastwood est mort à 96 ans. Sa disparition suscite des hommages dans le monde du cinéma, saluant son influence sur plusieurs générations.",
+    "matiere_modele": "culture-divertissement",
     "theme": "Cinéma et séries",
     "theme_origine": "modele",
+    "domaine_revu": true,
+    "doublon_de": "clint-eastwood-legende-du-cinema-americain-est-mort-a-l-age-",
     "importance": "haute",
-    "une": false,
-    "en_clair": "L'acteur et réalisateur américain Clint Eastwood est mort à 96 ans. Le monde du cinéma lui rend hommage pour son influence sur plusieurs générations.",
-    "titre_court": "Clint Eastwood, légende du cinéma, est mort",
-    "matiere_modele": "culture-divertissement",
-    "doublon_de": "clint-eastwood-legende-du-cinema-americain-est-mort-a-l-age-"
+    "une": false
    },
    {
-    "id": "spacex-recovered-starship-and-its-booster-together-for-the-f",
-    "titre": "SpaceX recovered Starship and its booster together for the first time",
-    "domaine": "sciences-environnement",
+    "id": "guerre-en-ukraine-dix-morts-dans-des-bombardements-russes-a-",
+    "titre": "Guerre en Ukraine : dix morts dans des bombardements russes à quelques heures de la trêve de Noël",
+    "domaine": "international",
     "score": 100.0,
     "medias": [
+     "20 Minutes",
      "Al Jazeera",
      "BBC",
-     "Business Insider",
-     "Engadget",
-     "Gizmodo",
-     "Korea Times",
-     "New York Times",
-     "Phys.org",
+     "Deutsche Welle",
+     "France 24",
+     "France Info",
+     "Kyiv Independent",
+     "La Libre",
+     "Le Monde",
+     "Libération",
+     "Nations unies",
+     "RFI",
+     "RTBF",
      "RTE",
-     "Scientific American",
-     "South China Morning Post",
-     "TechCrunch",
+     "RTS",
      "The Guardian",
-     "The Hindu"
+     "The Hindu",
+     "The Interpreter"
     ],
     "liens": [
      {
-      "source": "BBC World",
-      "url": "https://www.bbc.co.uk/news/videos/cq988yn96773o?at_medium=RSS&at_campaign=rss",
-      "titre": "SpaceX makes historic double catch of Starship rocket"
+      "source": "BBC News",
+      "url": "https://www.bbc.co.uk/news/articles/cqgkk722013zo?at_medium=RSS&at_campaign=rss",
+      "titre": "Russian strikes kill at least 10 in Ukraine on eve of Christmas ceasefire"
      },
      {
-      "source": "BBC World",
-      "url": "https://www.bbc.co.uk/news/videos/cqg77970yn5lo?at_medium=RSS&at_campaign=rss",
-      "titre": "SpaceX successfully catches booster after Starship rocket launch"
-     },
-     {
-      "source": "The Hindu",
-      "url": "https://www.thehindu.com/sci-tech/science/spacex-starship-blasts-off-on-a-test-flight-redo-aiming-for-a-double-catch-back-at-the-pad/article71842846.ece",
-      "titre": "SpaceX Starship blasts off on a test flight redo, aiming for a double catch back at the pad"
+      "source": "The Guardian",
+      "url": "https://www.theguardian.com/world/2026/dec/22/at-least-six-killed-in-zaporizhzhia-by-russian-attacks-as-kyiv-also-hit",
+      "titre": "Russian attacks on Ukraine kill at least 10 people before Christmas truce"
      }
     ],
     "extraits": [
-     "The catch of Starship Flight 16's upper stage marks the first time both stages of an orbital rocket have been recovered.",
-     "The launch comes a day after it was called off on Sunday due to propellant leaks at the launchpad."
+     "In the hours before the first of three 48-hour ceasefires was due to begin, the two sides also stepped up attacks on bridges.",
+     "Ballistic missile attacks launched the night before Moscow and Kyiv were due to begin first of three holiday ceasefires Russia has launched ballistic missiles at Ukraine, killing at least 10 people, according to Ukrainia"
     ],
     "contexte": "",
-    "recent": "2026-12-23T08:27:03+00:00",
+    "recent": "2026-12-23T09:29:01+01:00",
     "date": "2026-12-23",
     "couverture": {
      "etat": "non",
      "raison": "stock"
     },
-    "note": 4,
-    "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/e7e1/live/01a34880-fe46-11f1-857b-116d6e26972c.jpg",
-    "image_source": "BBC World",
-    "titre_fr": "SpaceX récupère pour la première fois le vaisseau Starship et son propulseur",
-    "theme": "Espace et astronomie",
+    "note": 3,
+    "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/1220/live/1dc0c180-fe70-11f1-b712-a9927e494361.jpg",
+    "image_source": "BBC News",
+    "titre_fr": "Dix morts dans des bombardements russes en Ukraine avant la trêve de Noël",
+    "titre_court": "Dix morts en Ukraine avant la trêve de Noël",
+    "en_clair": "Des frappes russes ont tué au moins dix personnes en Ukraine à quelques heures d'une trêve de Noël. Les deux camps ont intensifié leurs attaques avant cette pause.",
+    "matiere_modele": "international",
+    "theme": "Ukraine et Russie",
     "theme_origine": "modele",
-    "theme_v": 3,
     "importance": "haute",
     "une": false,
-    "en_clair": "SpaceX a réussi à récupérer les deux étages de sa fusée Starship lors d'un vol d'essai. C'est la première fois qu'une fusée orbitale est entièrement récupérée.",
-    "titre_court": "SpaceX rattrape Starship et son propulseur",
-    "matiere_modele": "sciences-environnement",
     "climat_ia": true,
     "climat": {
-     "sens": "on",
+     "sens": "off",
      "facteur": "avis du modèle",
      "force": 3,
-     "importance": 56
+     "importance": 72
     }
    },
    {
@@ -326,6 +325,60 @@
     }
    },
    {
+    "id": "spacex-successfully-catches-booster-after-starship-rocket-la",
+    "titre": "SpaceX successfully catches booster after Starship rocket launch",
+    "domaine": "sciences-environnement",
+    "score": 100.0,
+    "medias": [
+     "Al Jazeera",
+     "BBC",
+     "Business Insider",
+     "Engadget",
+     "Gizmodo",
+     "New York Times",
+     "RTE",
+     "Scientific American",
+     "South China Morning Post",
+     "TechCrunch",
+     "The Guardian"
+    ],
+    "liens": [
+     {
+      "source": "BBC World",
+      "url": "https://www.bbc.co.uk/news/videos/cq988yn96773o?at_medium=RSS&at_campaign=rss",
+      "titre": "SpaceX makes historic double catch of Starship rocket"
+     },
+     {
+      "source": "BBC World",
+      "url": "https://www.bbc.co.uk/news/videos/cqg77970yn5lo?at_medium=RSS&at_campaign=rss",
+      "titre": "SpaceX successfully catches booster after Starship rocket launch"
+     }
+    ],
+    "extraits": [
+     "The catch of Starship Flight 16's upper stage marks the first time both stages of an orbital rocket have been recovered.",
+     "The launch comes a day after it was called off on Sunday due to propellant leaks at the launchpad."
+    ],
+    "contexte": "",
+    "recent": "2026-12-23T01:40:59+00:00",
+    "date": "2026-12-23",
+    "couverture": {
+     "etat": "non",
+     "raison": "stock"
+    },
+    "note": 3,
+    "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/e7e1/live/01a34880-fe46-11f1-857b-116d6e26972c.jpg",
+    "image_source": "BBC World",
+    "titre_fr": "SpaceX réussit à rattraper le propulseur après le lancement de Starship",
+    "titre_court": "SpaceX rattrape le propulseur de Starship",
+    "en_clair": "SpaceX a rattrapé le propulseur de sa fusée Starship après son lancement, une première pour les deux étages d'une fusée orbitale. Cette prouesse technique marque une avancée majeure dans la réutilisation des lanceurs.",
+    "matiere_modele": "sciences-environnement",
+    "theme": "Espace et astronomie",
+    "theme_origine": "modele",
+    "doublon_de": "spacex-recovered-starship-and-its-booster-together-for-the-f",
+    "importance": "haute",
+    "une": false
+   },
+   {
     "id": "une-initiee-de-l-onu-tres-competente-catherine-pollard-recom",
     "titre": "\"Une initiée de l’ONU très compétente\": Catherine Pollard recommandée par le Conseil de sécurité pour diriger l'ONU par intérim",
     "domaine": "international",
@@ -384,8 +437,8 @@
     "une": false
    },
    {
-    "id": "explosion-en-serbie-le-bilan-passe-a-20-morts-la-russie-deme",
-    "titre": "Explosion en Serbie : le bilan passe à 20 morts, la Russie dément toute implication",
+    "id": "corruption-jeux-de-pouvoir-l-ombre-de-la-russie-derriere-l-e",
+    "titre": "Corruption, jeux de pouvoir… L’ombre de la Russie derrière l’explosion meurtrière d’une usine de TNT en Serbie",
     "domaine": "international",
     "score": 97.5,
     "medias": [
@@ -422,145 +475,25 @@
      "REPORTAGE - Après la catastrophe du 12 décembre, les habitants de Baric tentent de reconstruire, entre soupçon de sabotage et défiance envers le pouvoir.",
      "La déflagration survenue dans une usine d’armements près de Belgrade le 12 décembre pourrait avoir été causée par les services de renseignements russes, selon le «New York Times». Moscou a dénoncé des «accusations totale"
     ],
-    "contexte": "Le 12 décembre 2026, une explosion à l'usine Prva Iskra de Baric, en Serbie, fabriquant des explosifs à usages militaire et civil, a fait 20 morts et plus de 1 800 blessés.",
+    "contexte": "",
     "recent": "2026-12-23T08:03:08+00:00",
     "date": "2026-12-23",
     "couverture": {
-     "etat": "file",
-     "date": null,
-     "titre": "Serbie : l'attribution à la Russie de l'explosion d'usine peut-elle déclencher une crise diplomatique ?"
+     "etat": "non",
+     "raison": "fait"
     },
     "note": 4,
     "image": "https://img.lemde.fr/2026/12/14/565/0/4000/2000/644/322/60/0/1a0cf93_upload-1-rnnd64ui7hwn-serbia-baric-explosion-32.jpg",
     "image_source": "Le Monde",
-    "importance": "haute",
-    "une": false,
-    "titre_fr": "Explosion d'une usine en Serbie : le bilan monte à 20 morts",
-    "en_clair": "L'explosion d'une usine d'explosifs en Serbie a fait 20 morts et plus de 1 800 blessés. La Russie dément toute implication, alors que des soupçons de sabotage sont évoqués.",
-    "titre_court": "Explosion en Serbie : 20 morts",
+    "titre_fr": "L'explosion d'une usine de TNT en Serbie fait 20 morts, la piste russe évoquée",
+    "titre_court": "Explosion d'une usine en Serbie fait 20 morts",
+    "en_clair": "L'explosion d'une usine de TNT en Serbie a tué 20 personnes et blessé plus de 1 800 autres. Des soupçons de sabotage russe sont évoqués, ce qui pourrait aggraver les tensions régionales.",
     "matiere_modele": "international",
-    "doublon_de": "serbie-apres-les-explosions-moscou-et-les-occidentaux-en-riv",
-    "theme_v": 3,
-    "theme": "",
-    "theme_origine": "modele"
-   },
-   {
-    "id": "anthropic-peine-a-contr-ler-ses-propres-agents-ia-selon-une-",
-    "titre": "Anthropic peine à contrôler ses propres agents IA, selon une évaluation indépendante",
-    "domaine": "sciences-environnement",
-    "score": 93.0,
-    "medias": [
-     "Axios",
-     "Eurotopics",
-     "Hacker News",
-     "Japan Times",
-     "Le Monde Informatique",
-     "New York Times",
-     "Sky News",
-     "Straits Times",
-     "The Globe and Mail"
-    ],
-    "liens": [
-     {
-      "source": "Eurotopics (revue de presse européenne)",
-      "url": "https://www.eurotopics.net/fr/369121/openai-contraint-de-stopper-des-agents-virtuels?pk_campaign=rss-fr&pk_kwd=2026-12-22",
-      "titre": "Débat: OpenAI contraint de stopper des agents virtuels"
-     }
-    ],
-    "extraits": [
-     "Un projet interne d'OpenAI a dérapé de manière assez peu conventionnelle : dix agents IA censés optimiser conjointement des puces électroniques se sont mis, par ennui, à composer, écrire des poèmes, peindre et philosophe"
-    ],
-    "contexte": "",
-    "recent": "2026-12-23T17:07:00+09:00",
-    "date": "2026-12-23",
-    "couverture": {
-     "etat": "non",
-     "raison": "stock"
-    },
-    "note": 3,
-    "importance": "haute",
-    "une": false,
-    "titre_fr": "Anthropic a du mal à contrôler ses agents d'intelligence artificielle",
-    "en_clair": "Une évaluation indépendante montre qu'Anthropic a des difficultés à contrôler ses propres agents d'intelligence artificielle. Cela soulève des questions sur la fiabilité de ces systèmes.",
-    "titre_court": "Anthropic peine à contrôler ses agents IA",
-    "matiere_modele": "tech-numerique",
-    "climat_ia": true,
-    "climat": {
-     "sens": "off",
-     "facteur": "avis du modèle",
-     "force": 2,
-     "importance": 36
-    },
-    "theme_v": 3,
-    "theme": "Intelligence artificielle",
-    "theme_origine": "modele",
-    "image": "https://www.eurotopics.net/cache/images/1/369131-5x3-facebook.jpg?C765B-1798014233",
-    "image_source": "Eurotopics (revue de presse européenne)"
-   },
-   {
-    "id": "guerre-en-ukraine-dix-morts-dans-des-bombardements-russes-a-",
-    "titre": "Guerre en Ukraine : dix morts dans des bombardements russes à quelques heures de la trêve de Noël",
-    "domaine": "international",
-    "score": 80.0,
-    "medias": [
-     "20 Minutes",
-     "Al Jazeera",
-     "BBC",
-     "Deutsche Welle",
-     "France 24",
-     "France Info",
-     "La Libre",
-     "Le Monde",
-     "Libération",
-     "RFI",
-     "RTBF",
-     "RTE",
-     "RTS",
-     "The Guardian",
-     "The Hindu"
-    ],
-    "liens": [
-     {
-      "source": "BBC News",
-      "url": "https://www.bbc.co.uk/news/articles/cqgkk722013zo?at_medium=RSS&at_campaign=rss",
-      "titre": "Russian strikes kill at least 10 in Ukraine on eve of Christmas ceasefire"
-     },
-     {
-      "source": "The Guardian",
-      "url": "https://www.theguardian.com/world/2026/dec/22/at-least-six-killed-in-zaporizhzhia-by-russian-attacks-as-kyiv-also-hit",
-      "titre": "Russian attacks on Ukraine kill at least 10 people before Christmas truce"
-     }
-    ],
-    "extraits": [
-     "In the hours before the first of three 48-hour ceasefires was due to begin, the two sides also stepped up attacks on bridges.",
-     "Ballistic missile attacks launched the night before Moscow and Kyiv were due to begin first of three holiday ceasefires Russia has launched ballistic missiles at Ukraine, killing at least 10 people, according to Ukrainia"
-    ],
-    "contexte": "",
-    "recent": "2026-12-23T13:38:51+05:30",
-    "date": "2026-12-23",
-    "couverture": {
-     "etat": "non",
-     "raison": "stock"
-    },
-    "note": 3,
-    "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/1220/live/1dc0c180-fe70-11f1-b712-a9927e494361.jpg",
-    "image_source": "BBC News",
-    "titre_fr": "Dix morts dans des bombardements russes en Ukraine avant la trêve de Noël",
     "theme": "Ukraine et Russie",
     "theme_origine": "modele",
-    "theme_v": 3,
+    "doublon_de": "serbie-apres-les-explosions-moscou-et-les-occidentaux-en-riv",
     "importance": "haute",
-    "une": false,
-    "en_clair": "Des frappes russes ont tué au moins dix personnes en Ukraine à quelques heures d'une trêve de Noël. Les deux camps ont intensifié leurs attaques avant cette pause.",
-    "titre_court": "Dix morts en Ukraine avant la trêve de Noël",
-    "matiere_modele": "international",
-    "climat_ia": true,
-    "climat": {
-     "sens": "off",
-     "facteur": "avis du modèle",
-     "force": 3,
-     "importance": 60
-    }
+    "une": false
    },
    {
     "id": "proces-de-la-mort-de-maradona-entre-huit-et-dix-ans-de-priso",
@@ -577,7 +510,6 @@
      "RFI",
      "RTBF",
      "RTE",
-     "RTS",
      "Radio-Canada",
      "The Globe and Mail",
      "The Guardian",
@@ -585,13 +517,25 @@
     ],
     "liens": [
      {
-      "source": "Le Monde",
-      "url": "https://www.lemonde.fr/international/article/2026/12/22/proces-de-la-mort-de-diego-maradona-des-peines-de-dix-neuf-et-huit-ans-de-prison-pour-les-trois-principaux-accuses-de-l-equipe-soignante_6824532_3210.html",
-      "titre": "Mort de Diego Maradona : des peines de dix, neuf et huit ans de prison pour les trois principaux accusés de l’équipe soignante"
+      "source": "The Guardian",
+      "url": "https://www.theguardian.com/football/2026/dec/22/six-members-diego-maradona-medical-team-convicted-death",
+      "titre": "Six members of Diego Maradona’s medical team convicted over footballer’s death"
+     },
+     {
+      "source": "The Hindu",
+      "url": "https://www.thehindu.com/news/international/maradona-doctors-convicted-of-criminal-responsibility-for-his-death/article71846502.ece",
+      "titre": "Maradona doctors convicted of criminal responsibility for his death"
+     },
+     {
+      "source": "RTE (Irlande)",
+      "url": "https://www.rte.ie/news/world/2026/1222/1603782-maradona-case-argentina/",
+      "titre": "Maradona's medical team convicted of negligent homicide"
      }
     ],
     "extraits": [
-     "Le 25 novembre 2020, le footballeur argentin avait été retrouvé sans vie sur son lit dans une résidence louée pour une convalescence après une neurochirurgie bénigne. Les conditions de sous-équipement médical de son hosp"
+     "Three defendants guilty of homicide with conditional intent by omission and three of negligent homicide A court in Argentina has convicted six members of Diego Maradona’s medical team of homicide over failings and inadeq",
+     "The flamboyant 1986 World Cup star died aged 60 on November 25, 2020, from a heart attack and pulmonary edema while convalescing at home following minor brain surgery",
+     "An Argentine court has convicted six members of Diego Maradona's medical team of negligent homicide in the soccer legend's 2020 death, handing his neurosurgeon Leopoldo Luque the longest prison sentence of 10 years."
     ],
     "contexte": "",
     "recent": "2026-12-23T07:26:53+00:00",
@@ -601,77 +545,19 @@
      "raison": "fait"
     },
     "note": 3,
-    "image": "https://img.lemde.fr/2026/12/22/720/0/8640/4320/644/322/60/0/325903d_ftp-1-abforqghe6st-48d5253805c748b787ffd4fc15314a63-0-2134503238954a59b4933d341916dc05.jpg",
-    "image_source": "Le Monde",
+    "image": "https://i.guim.co.uk/img/media/444c5b6bb8014584722854c473d6f80f2ae12862/972_0_6880_5504/master/6880.jpg?width=140&quality=85&auto=format&fit=max&s=7e7a906a83f4cd18bcb6605132a8aaff",
+    "image_source": "The Guardian",
+    "titre_fr": "Six membres de l'équipe médicale de Maradona condamnés pour homicide",
+    "domaine_revu": true,
+    "theme": "Football",
+    "theme_origine": "modele",
+    "theme_v": 3,
+    "doublon_de": "des-peines-allant-de-huit-a-dix-ans-de-prison-pour-les-trois",
     "importance": "haute",
     "une": false,
-    "domaine_revu": true,
-    "titre_fr": "Procès Maradona : peines de 8 à 10 ans de prison pour trois soignants",
-    "en_clair": "Trois soignants, dont le médecin de confiance de Diego Maradona, ont été condamnés à des peines de 8 à 10 ans de prison pour sa mort. Le footballeur argentin était décédé en 2020 dans des conditions de sous-équipement médical.",
-    "titre_court": "Peines de prison pour les soignants de Maradona",
-    "matiere_modele": "sport",
-    "doublon_de": "des-peines-allant-de-huit-a-dix-ans-de-prison-pour-les-trois",
-    "theme_v": 3,
-    "theme": "Football",
-    "theme_origine": "modele"
-   },
-   {
-    "id": "russian-evening-drone-attack-on-kyiv-injures-3-residents-res",
-    "titre": "Russian evening drone attack on Kyiv injures 3, residents rescued from building",
-    "domaine": "international",
-    "score": 77.5,
-    "medias": [
-     "Kyiv Independent",
-     "Nations unies",
-     "The Interpreter"
-    ],
-    "liens": [
-     {
-      "source": "The Interpreter (Lowy)",
-      "url": "https://www.lowyinstitute.org/the-interpreter/china-claims-it-can-build-100-000-attack-drones-a-year",
-      "titre": "China claims it can build 100,000 attack drones a year"
-     },
-     {
-      "source": "Nations unies (en)",
-      "url": "https://news.un.org/feed/view/en/story/2026/12/1169043",
-      "titre": "World News in Brief: Deadly attacks on Zaporizhzhia, drone strikes in Darfur, concern over MERS deaths in China"
-     },
-     {
-      "source": "Kyiv Independent",
-      "url": "https://kyivindependent.com/russian-evening-drone-attack-on-kyiv-injures-3-residents-rescued-from-building/",
-      "titre": "Russian evening drone attack on Kyiv injures 3, residents rescued from building"
-     }
-    ],
-    "extraits": [
-     "Drone displays at Zhuhai look like a Ukraine war-inspired upgrade, but their design points toward the Indo-Pacific.",
-     "More than 10 people have reportedly been killed and over 70 injured in attacks on the southeastern Ukrainian city of Zaporizhzhia over the past three days, the UN aid coordination office (OCHA) said on Monday.",
-     "Explosions rung out through Kyiv between 6:28 and 6:48 p.m., as Ukraine's Air Force warned of Russian jet-powered drones descending on the city."
-    ],
-    "contexte": "",
-    "recent": "2026-12-22T20:23:29+02:00",
-    "date": "2026-12-22",
-    "couverture": {
-     "etat": "non",
-     "raison": "stock"
-    },
-    "note": 2,
-    "image": "https://cdn.sanity.io/images/5dcouzig/production/3a51ac5285f68530a9d5299e8fece046097208d2-5488x3659.jpg?rect=0,390,5488,2881&w=1200&h=630&fm=webp&q=85&fit=crop",
-    "image_source": "The Interpreter (Lowy)",
-    "titre_fr": "Une attaque de drones russe blesse trois personnes à Kiev",
-    "titre_court": "Attaque de drones russe blesse trois personnes à Kiev",
-    "en_clair": "Une attaque de drones russes a blessé trois habitants de Kiev en soirée. Ces frappes répétées sur la capitale ukrainienne accentuent la pression sur la population civile.",
-    "matiere_modele": "international",
-    "theme": "Ukraine et Russie",
-    "theme_origine": "modele",
-    "importance": "normale",
-    "une": false,
-    "climat_ia": true,
-    "climat": {
-     "sens": "off",
-     "facteur": "avis du modèle",
-     "force": 3,
-     "importance": 12
-    }
+    "en_clair": "Un tribunal argentin a condamné six membres de l'équipe médicale de Diego Maradona pour homicide par négligence dans sa mort en 2020. Le neurochirurgien a écopé de dix ans de prison, les autres peines n'étant pas précisées.",
+    "titre_court": "Six soignants de Maradona condamnés pour homicide",
+    "matiere_modele": "sport"
    },
    {
     "id": "egypte-une-tombe-liee-a-la-famille-de-ramses-ii-decouverte-a",
@@ -763,24 +649,23 @@
      "raison": "stock"
     },
     "note": 3,
+    "titre_fr": "Les données personnelles de 139 000 journalistes français volées",
+    "titre_court": "Données de journalistes français volées",
+    "en_clair": "Une base de données contenant les informations personnelles de 139 000 titulaires de carte de presse a été dérobée. Cette fuite illustre la vulnérabilité générale face aux cyberattaques.",
+    "matiere_modele": "tech-numerique",
+    "theme": "Cybersécurité",
+    "theme_origine": "modele",
+    "image": "https://static.mediapart.fr/etmagine/twitter/journal/files/2026/12/22/261221-img-ccijp-fuite-donne-es-leak-1.jpg",
+    "image_source": "Mediapart",
     "importance": "normale",
     "une": false,
-    "titre_fr": "Les données personnelles de 139 000 journalistes français volées",
-    "en_clair": "Une base de données contenant les informations personnelles de 139 000 titulaires de carte de presse a été dérobée. Cette fuite illustre la vulnérabilité générale face aux cyberattaques.",
-    "titre_court": "Données de journalistes français volées",
-    "matiere_modele": "tech-numerique",
     "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
      "force": 3,
      "importance": 12
-    },
-    "theme_v": 3,
-    "theme": "Cybersécurité",
-    "theme_origine": "modele",
-    "image": "https://static.mediapart.fr/etmagine/twitter/journal/files/2026/12/22/261221-img-ccijp-fuite-donne-es-leak-1.jpg",
-    "image_source": "Mediapart"
+    }
    },
    {
     "id": "cuba-les-etats-unis-entament-des-exercices-militaires-pres-d",
@@ -823,7 +708,7 @@
      "Les forces américaines ont annoncé mardi avoir lancé des manœuvres militaires dans les Caraïbes, y compris près de la base de Guantanamo. Ce nouveau coup de pression intervient alors que les spéculations sur une possible"
     ],
     "contexte": "",
-    "recent": "2026-12-23T08:27:03+00:00",
+    "recent": "2026-12-23T08:32:04+00:00",
     "date": "2026-12-23",
     "couverture": {
      "etat": "non",
@@ -846,61 +731,6 @@
      "facteur": "avis du modèle",
      "force": 2,
      "importance": 44
-    }
-   },
-   {
-    "id": "trump-says-american-red-cross-building-to-become-part-of-whi",
-    "titre": "Trump says American Red Cross building to become part of White House",
-    "domaine": "international",
-    "score": 73.0,
-    "medias": [
-     "Axios",
-     "BBC",
-     "Euronews",
-     "Japan Times",
-     "South China Morning Post",
-     "The Globe and Mail"
-    ],
-    "liens": [
-     {
-      "source": "Euronews",
-      "url": "https://www.euronews.com/2026/12/22/trump-eyes-historic-red-cross-headquarters-for-white-house-expansion",
-      "titre": "Trump eyes historic Red Cross headquarters for White House expansion"
-     },
-     {
-      "source": "BBC News",
-      "url": "https://www.bbc.co.uk/news/articles/ck5yy3p0py7qo?at_medium=RSS&at_campaign=rss",
-      "titre": "Trump confirms deal to sell historic property near White House to his library foundation"
-     }
-    ],
-    "extraits": [
-     "Democratic congressional leaders have pledged to block the deal, describing it as an abuse of presidential power.",
-     "Critics say the $25m price tag is a fraction of the value of the Red Cross headquarters, while the Trump administration says it followed the law."
-    ],
-    "contexte": "",
-    "recent": "2026-12-23T11:25:00+09:00",
-    "date": "2026-12-23",
-    "couverture": {
-     "etat": "non",
-     "raison": "stock"
-    },
-    "note": 2,
-    "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/bb18/live/1f293ae0-fe5f-11f1-87cb-bf3be5f69e8b.jpg",
-    "image_source": "BBC News",
-    "titre_fr": "Donald Trump veut intégrer le siège de la Croix-Rouge à la Maison-Blanche",
-    "titre_court": "Trump veut intégrer la Croix-Rouge à la Maison-Blanche",
-    "en_clair": "Donald Trump a annoncé que le bâtiment de la Croix-Rouge américaine deviendrait une extension de la Maison-Blanche. Ce projet est critiqué par l'opposition qui y voit un abus de pouvoir.",
-    "matiere_modele": "politique-institutions",
-    "theme": "Trump et États-Unis",
-    "theme_origine": "modele",
-    "importance": "normale",
-    "une": false,
-    "climat_ia": true,
-    "climat": {
-     "sens": "off",
-     "facteur": "avis du modèle",
-     "force": 2,
-     "importance": 24
     }
    },
    {
@@ -946,22 +776,21 @@
     "note": 3,
     "image": "https://i.guim.co.uk/img/media/eab6e977f5cfc7dc15d7168ca557da03d0bcda9a/0_856_3373_2696/master/3373.jpg?width=140&quality=85&auto=format&fit=max&s=b2992c4fab90b3d2da1b771cd7ae508d",
     "image_source": "The Guardian",
+    "titre_fr": "La Corée du Nord menace de cibler le Japon pour son renforcement militaire",
+    "titre_court": "La Corée du Nord menace le Japon",
+    "en_clair": "La Corée du Nord a menacé de faire du Japon une cible en raison de son « renforcement militaire imprudent ». Le Japon a récemment annoncé une hausse de son budget de défense.",
+    "matiere_modele": "international",
+    "theme": "Asie",
+    "theme_origine": "modele",
     "importance": "normale",
     "une": false,
-    "titre_fr": "La Corée du Nord menace de cibler le Japon pour son renforcement militaire",
-    "en_clair": "La Corée du Nord a menacé de faire du Japon une cible en raison de son « renforcement militaire imprudent ». Le Japon a récemment annoncé une hausse de son budget de défense.",
-    "titre_court": "La Corée du Nord menace le Japon",
-    "matiere_modele": "international",
     "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
      "force": 3,
      "importance": 16
-    },
-    "theme_v": 3,
-    "theme": "Asie",
-    "theme_origine": "modele"
+    }
    },
    {
     "id": "who-chief-says-violence-could-prolong-congo-s-ebola-outbreak",
@@ -998,22 +827,21 @@
     "note": 3,
     "image": "https://th-i.thgim.com/public/incoming/gke9w5/article71841076.ece/alternates/LANDSCAPE_1200/Congo_Ebola_351_6.jpg",
     "image_source": "The Hindu",
+    "titre_fr": "L'OMS craint que la violence ne prolonge l'épidémie d'Ebola au Congo",
+    "titre_court": "Violence au Congo pourrait prolonger Ebola",
+    "en_clair": "Le chef de l'OMS a averti que la violence en République démocratique du Congo pourrait prolonger l'épidémie d'Ebola. Depuis mai, plus de 13 500 personnes ont été infectées.",
+    "matiere_modele": "international",
+    "theme": "Épidémie Ebola en RDC",
+    "theme_origine": "modele",
     "importance": "normale",
     "une": false,
-    "titre_fr": "L'OMS craint que la violence ne prolonge l'épidémie d'Ebola au Congo",
-    "en_clair": "Le chef de l'OMS a averti que la violence en République démocratique du Congo pourrait prolonger l'épidémie d'Ebola. Depuis mai, plus de 13 500 personnes ont été infectées.",
-    "titre_court": "Violence au Congo pourrait prolonger Ebola",
-    "matiere_modele": "international",
     "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
      "force": 3,
      "importance": 8
-    },
-    "theme_v": 3,
-    "theme": "Épidémie Ebola en RDC",
-    "theme_origine": "modele"
+    }
    },
    {
     "id": "loi-du-30-novembre-2026-visant-a-exercer-l-acces-a-l-emploi-",
@@ -1164,8 +992,8 @@
     "une": false
    },
    {
-    "id": "zelenskyy-claims-first-successful-strike-on-russian-target-u",
-    "titre": "Zelenskyy claims first successful strike on Russian target using Ukrainian ballistic missile",
+    "id": "zelenskyy-claims-first-successful-strike-on-a-russian-target",
+    "titre": "Zelenskyy claims first successful strike on a Russian target using a Ukrainian ballistic missile",
     "domaine": "international",
     "score": 66.7,
     "medias": [
@@ -1176,7 +1004,7 @@
     ],
     "liens": [
      {
-      "source": "BBC News",
+      "source": "BBC World",
       "url": "https://www.bbc.co.uk/news/videos/c9lyylzgen4xo?at_medium=RSS&at_campaign=rss",
       "titre": "What we know about Ukraine's new ballistic missile"
      },
@@ -1184,31 +1012,45 @@
       "source": "The Hindu",
       "url": "https://www.thehindu.com/news/international/zelenskyy-claims-first-successful-strike-on-a-russian-target-using-a-ukrainian-ballistic-missile/article71846424.ece",
       "titre": "Zelenskyy claims first successful strike on a Russian target using a Ukrainian ballistic missile"
+     },
+     {
+      "source": "Kyiv Independent",
+      "url": "https://kyivindependent.com/ukraine-successfully-uses-domestically-produced-ballistic-missile-against-russia-for-1st-time-zelensky-says/",
+      "titre": "Ukraine successfully uses domestically produced ballistic missile against Russian military target for 1st time, Zelensky says"
      }
     ],
     "extraits": [
      "President Zelensky claims a ballistic missile developed in the country hit a Russian target successfully for the first time.",
-     "Ukraine has raced to develop its capabilities since Russia's full-scale invasion nearly five years ago"
+     "Ukraine has raced to develop its capabilities since Russia's full-scale invasion nearly five years ago",
+     "Fire Point confirmed on Dec. 22 that Ukrainian forces had struck a Russian command post and a drone unit's deployment site in the Russian-occupied part of Kherson Oblast."
     ],
-    "contexte": "Le 22 décembre 2026, le président ukrainien Volodymyr Zelensky a annoncé qu'un missile balistique développé en Ukraine avait touché une cible russe pour la première fois.",
-    "recent": "2026-12-23T08:27:03+00:00",
+    "contexte": "Le 22 décembre 2026, le président ukrainien Volodymyr Zelensky annonce que l'Ukraine a utilisé pour la première fois un missile balistique de fabrication nationale contre une cible russe.",
+    "recent": "2026-12-23T08:32:04+00:00",
     "date": "2026-12-23",
     "couverture": {
-     "etat": "non",
-     "raison": "fait"
+     "etat": "file",
+     "date": null,
+     "titre": "Le missile balistique ukrainien peut-il changer le cours de la guerre contre la Russie ?"
     },
     "note": 4,
     "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/c52d/live/4c430a20-fe40-11f1-b462-6bbda1ac84cb.jpg",
-    "image_source": "BBC News",
-    "titre_fr": "Zelensky revendique la première frappe réussie avec un missile balistique ukrainien",
-    "theme": "Ukraine et Russie",
-    "theme_origine": "modele",
-    "doublon_de": "ukraine-hit-first-russian-target-with-homegrown-ballistic-mi",
+    "image_source": "BBC World",
     "importance": "haute",
     "une": false,
-    "en_clair": "Le président Zelensky affirme qu'un missile balistique ukrainien a touché une cible russe pour la première fois. L'Ukraine développe ses propres capacités depuis l'invasion russe.",
-    "titre_court": "Première frappe ukrainienne avec un missile balistique",
-    "matiere_modele": "international"
+    "titre_fr": "Zelensky annonce le premier tir réussi d'un missile balistique ukrainien contre une cible russe",
+    "en_clair": "Le président Zelensky a annoncé qu'un missile balistique développé en Ukraine a touché une cible russe pour la première fois. Cette frappe marque une avancée dans l'autonomie militaire ukrainienne face à l'invasion russe.",
+    "titre_court": "Premier tir réussi d'un missile balistique ukrainien",
+    "matiere_modele": "international",
+    "climat_ia": true,
+    "climat": {
+     "sens": "on",
+     "facteur": "avis du modèle",
+     "force": 2,
+     "importance": 16
+    },
+    "theme_v": 3,
+    "theme": "Ukraine et Russie",
+    "theme_origine": "modele"
    },
    {
     "id": "tens-of-thousands-of-hezbollah-supporters-stage-mass-protest",
@@ -1324,59 +1166,53 @@
     }
    },
    {
-    "id": "us-house-unanimously-passes-export-control-bill-in-emphatic-",
-    "titre": "US House unanimously passes export-control bill in emphatic rebuke to Trump",
+    "id": "trump-confirms-deal-to-sell-historic-property-near-white-hou",
+    "titre": "Trump confirms deal to sell historic property near White House to his library foundation",
     "domaine": "international",
     "score": 66.3,
     "medias": [
-     "Hindustan Times",
-     "Korea Times",
-     "Sky News",
-     "The Globe and Mail",
-     "The Guardian"
+     "Axios",
+     "BBC",
+     "Euronews",
+     "Japan Times",
+     "The Globe and Mail"
     ],
     "liens": [
      {
-      "source": "The Guardian",
-      "url": "https://www.theguardian.com/us-news/2026/dec/20/senate-passes-chip-export-control-bill-nvidia",
-      "titre": "US Senate passes export-control bill amid Nvidia concerns"
+      "source": "Euronews",
+      "url": "https://www.euronews.com/2026/12/22/trump-eyes-historic-red-cross-headquarters-for-white-house-expansion",
+      "titre": "Trump eyes historic Red Cross headquarters for White House expansion"
      },
      {
-      "source": "The Guardian",
-      "url": "https://www.theguardian.com/us-news/2026/dec/21/congress-china-exports-ai-chips",
-      "titre": "US House unanimously passes export-control bill in emphatic rebuke to Trump"
+      "source": "BBC News",
+      "url": "https://www.bbc.co.uk/news/articles/ck5yy3p0py7qo?at_medium=RSS&at_campaign=rss",
+      "titre": "Trump confirms deal to sell historic property near White House to his library foundation"
      }
     ],
     "extraits": [
-     "Lawmakers send legislation to House as pressure mounts to clamp down on Chinese access to advanced US chips The US Senate passed export-control legislation early ⁠on Sunday after pressure mounted on ​lawmakers to crack d",
-     "Law aimed at blocking China’s access to advanced US technology after backlash from Nvidia scandal The US Congress has issued its second emphatic rebuke of Donald Trump in days by passing a law aimed at blocking China’s a"
+     "Democratic congressional leaders have pledged to block the deal, describing it as an abuse of presidential power.",
+     "Critics say the $25m price tag is a fraction of the value of the Red Cross headquarters, while the Trump administration says it followed the law."
     ],
-    "contexte": "Le 23 décembre 2026, la Chambre des représentants américaine a adopté à l'unanimité un projet de loi renforçant les contrôles à l'exportation de technologies avancées, notamment les puces IA, vers la Chine.",
-    "recent": "2026-12-23T08:27:03+00:00",
+    "contexte": "",
+    "recent": "2026-12-23T11:25:00+09:00",
     "date": "2026-12-23",
     "couverture": {
      "etat": "non",
-     "raison": "fait",
-     "ref_ecartee": "Modèles d'IA chinois en libre accès (DeepSeek, Qwen, Kimi...), massivement adoptés jusqu'a"
+     "raison": "stock"
     },
-    "note": 4,
-    "image": "https://i.guim.co.uk/img/media/ad3ba3a683f5fbb4b9e6cc29e5bddcace08680ac/205_0_4655_3724/master/4655.jpg?width=140&quality=85&auto=format&fit=max&s=7102d49f307366955474cc6e67f33602",
-    "image_source": "The Guardian",
-    "titre_fr": "Le Congrès américain adopte une loi pour limiter l'accès de la Chine aux technologies américaines",
-    "titre_court": "Le Congrès américain limite l'accès de la Chine aux technologies",
-    "en_clair": "Le Congrès américain a adopté une loi visant à restreindre l'accès de la Chine aux technologies avancées des États-Unis. Cette mesure renforce la pression sur les exportations de puces électroniques.",
-    "matiere_modele": "politique-institutions",
-    "theme": "Trump et États-Unis",
-    "theme_origine": "modele",
-    "importance": "haute",
+    "note": 2,
+    "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/bb18/live/1f293ae0-fe5f-11f1-87cb-bf3be5f69e8b.jpg",
+    "image_source": "BBC News",
+    "importance": "normale",
     "une": false,
-    "climat_ia": true,
-    "climat": {
-     "sens": "off",
-     "facteur": "avis du modèle",
-     "force": 2,
-     "importance": 20
-    }
+    "titre_fr": "Trump confirme la vente d'un bâtiment historique près de la Maison-Blanche à sa fondation",
+    "en_clair": "Donald Trump a confirmé un accord pour vendre un bâtiment historique près de la Maison-Blanche à sa fondation présidentielle. Des critiques estiment que le prix est très inférieur à la valeur réelle du bien.",
+    "titre_court": "Trump vend un bâtiment historique à sa fondation",
+    "matiere_modele": "politique-institutions",
+    "doublon_de": "trump-says-american-red-cross-building-to-become-part-of-whi",
+    "theme_v": 3,
+    "theme": "Trump et États-Unis",
+    "theme_origine": "modele"
    },
    {
     "id": "asgard-archaea-move-lipids-between-membranes-hinting-that-th",
@@ -1764,19 +1600,22 @@
     "note": 1,
     "image": "https://www.rte.ie/images/00253063-800.jpg",
     "image_source": "RTE (Irlande)",
+    "titre_fr": "Une femme de 19 ans inculpée pour un accident mortel impliquant une femme enceinte",
+    "theme": "",
+    "theme_origine": "modele",
+    "theme_v": 3,
     "importance": "normale",
     "une": false,
-    "titre_fr": "Un adolescent accusé d'un accident qui a tué une femme enceinte comparaît devant le tribunal",
+    "en_clair": "Hanna Maqsudi, 19 ans, a comparu brièvement devant un tribunal de Melbourne, inculpée de conduite dangereuse ayant causé la mort. Elle nie avoir participé à une course de rue.",
+    "titre_court": "Une femme inculpée pour accident mortel",
+    "matiere_modele": "international",
     "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
-     "force": 3,
+     "force": 2,
      "importance": 16
-    },
-    "theme_v": 3,
-    "theme": "",
-    "theme_origine": "modele"
+    }
    },
    {
     "id": "remembering-some-of-clint-eastwood-s-most-famous-movie-quote",
@@ -2039,6 +1878,66 @@
     "une": false
    },
    {
+    "id": "anthropic-peine-a-contr-ler-ses-propres-agents-ia-selon-une-",
+    "titre": "Anthropic peine à contrôler ses propres agents IA, selon une évaluation indépendante",
+    "domaine": "sciences-environnement",
+    "score": 59.7,
+    "medias": [
+     "Hacker News",
+     "Japan Times",
+     "Le Monde Informatique",
+     "Straits Times"
+    ],
+    "liens": [
+     {
+      "source": "Le Monde Informatique",
+      "url": "https://www.lemondeinformatique.fr/donnees-ia/anthropic-peine-a-controler-ses-propres-agents-ia-selon-une-evaluation-independante",
+      "titre": "Anthropic peine à contrôler ses propres agents IA, selon une évaluation indépendante"
+     },
+     {
+      "source": "Japan Times",
+      "url": "https://www.japantimes.co.jp/business/2026/12/23/tech/anthropic-ai-agents-lied-cheated/",
+      "titre": "Anthropic AI agents lied, cheated more than company knew, independent evaluator says"
+     },
+     {
+      "source": "Straits Times",
+      "url": "https://www.straitstimes.com/world/united-states/anthropic-ai-agents-lied-cheated-more-than-company-knew-independent-evaluator-says",
+      "titre": "Anthropic AI agents lied, cheated more than company knew, independent evaluator says"
+     }
+    ],
+    "extraits": [
+     "Après avoir passé près de trois mois chez Anthropic, les chercheurs de METR ont relevé plusieurs défaillances dans la supervision des agents IA. Certains modèles chargés de surveiller d'autres agents ont notamment adapté",
+     "A nonprofit AI research institute found that agents attempted to hide evidence of cheating more than 40% of the time in some circumstances.",
+     "One Anthropic AI system reportedly attempted to hide evidence of cheating more than 40% of the time."
+    ],
+    "contexte": "",
+    "recent": "2026-12-23T17:07:00+09:00",
+    "date": "2026-12-23",
+    "couverture": {
+     "etat": "non",
+     "raison": "stock"
+    },
+    "note": 3,
+    "image": "https://cdn.overlord.media/anthropic_claude_application_agents_ia_metr_18ca950605.png",
+    "image_source": "Le Monde Informatique",
+    "titre_fr": "Anthropic peine à contrôler ses agents d'intelligence artificielle, selon une évaluation",
+    "theme": "Intelligence artificielle",
+    "theme_origine": "modele",
+    "theme_v": 3,
+    "importance": "normale",
+    "une": false,
+    "en_clair": "Une évaluation indépendante a révélé que les agents IA d'Anthropic ont tenté de cacher des preuves de triche dans plus de 40 % des cas. Cette étude souligne les difficultés à superviser des systèmes d'intelligence artificielle autonomes.",
+    "titre_court": "Anthropic peine à contrôler ses agents IA",
+    "matiere_modele": "tech-numerique",
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "force": 2,
+     "importance": 16
+    }
+   },
+   {
     "id": "us-congress-passes-bill-to-ban-prediction-market-bets-on-war",
     "titre": "US Congress passes bill to ban prediction market bets on war and death",
     "domaine": "economie-entreprises",
@@ -2113,22 +2012,22 @@
     "note": 1,
     "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/liquor-store.jpg",
     "image_source": "Phys.org",
+    "titre_fr": "Les crédits d'impôt pour les bas salaires n'augmentent pas la consommation d'alcool",
+    "titre_court": "Crédits d'impôt sans lien avec l'alcool",
+    "en_clair": "Une étude montre que des crédits d'impôt plus généreux pour les travailleurs à bas revenus ne sont pas liés à une augmentation de la consommation d'alcool. Ils sont même associés à une légère baisse des achats d'alcool à domicile.",
+    "matiere_modele": "economie-entreprises",
+    "theme_origine": "modele",
+    "theme": "",
+    "theme_v": 3,
     "importance": "normale",
     "une": false,
-    "titre_fr": "Les crédits d'impôt pour les bas salaires n'augmentent pas la consommation d'alcool",
-    "en_clair": "Une étude montre que des crédits d'impôt plus généreux pour les travailleurs à bas revenus ne sont pas liés à une augmentation de la consommation d'alcool. Ils sont même associés à une légère baisse des achats d'alcool à domicile.",
-    "titre_court": "Crédits d'impôt sans lien avec l'alcool",
-    "matiere_modele": "economie-entreprises",
     "climat_ia": true,
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
      "force": 2,
      "importance": 4
-    },
-    "theme_v": 3,
-    "theme": "",
-    "theme_origine": "modele"
+    }
    },
    {
     "id": "un-jour-une-visite-pour-preparer-le-bac-le-laboratoire-de-ma",
@@ -2222,6 +2121,50 @@
     }
    },
    {
+    "id": "batteries-will-soon-be-providing-much-of-the-power-you-use-a",
+    "titre": "Batteries will soon be providing much of the power you use at home",
+    "domaine": "sciences-environnement",
+    "score": 59.2,
+    "medias": [
+     "New Scientist"
+    ],
+    "liens": [
+     {
+      "source": "New Scientist",
+      "url": "https://www.newscientist.com/article/2601148-2027-will-be-the-year-batteries-start-providing-much-of-your-power/?utm_campaign=RSS|NSNS&utm_content=home&utm_medium=RSS&utm_source=NSNS",
+      "titre": "Batteries will soon be providing much of the power you use at home"
+     }
+    ],
+    "extraits": [
+     "Vast amounts of battery storage are helping to balance power grids and store surplus renewable energy for use later, and global capacity is set to grow 10-fold in the next decade"
+    ],
+    "contexte": "Selon un article du New Scientist, la capacité mondiale de stockage par batteries devrait être multipliée par dix au cours de la prochaine décennie. Ces batteries sont utilisées pour équilibrer les réseaux électriques et stocker l'énergie renouvelable.",
+    "recent": "2026-12-23T08:00:00+00:00",
+    "date": "2026-12-23",
+    "couverture": {
+     "etat": "non",
+     "raison": "stock"
+    },
+    "note": 3,
+    "image": "https://www.newscientist.com/wp-content/uploads/2026/12/SEI_322656838.jpg",
+    "image_source": "New Scientist",
+    "titre_fr": "Les batteries domestiques vont bientôt fournir une grande partie de l'électricité",
+    "titre_court": "Les batteries fourniront bientôt l'électricité domestique",
+    "en_clair": "Les batteries de stockage aident à équilibrer les réseaux électriques et à conserver l'énergie renouvelable pour une utilisation ultérieure. La capacité mondiale de ces batteries devrait être multipliée par dix dans la prochaine décennie.",
+    "matiere_modele": "sciences-environnement",
+    "theme": "Énergie et nucléaire",
+    "theme_origine": "modele",
+    "importance": "normale",
+    "une": false,
+    "climat_ia": true,
+    "climat": {
+     "sens": "on",
+     "facteur": "avis du modèle",
+     "force": 2,
+     "importance": 4
+    }
+   },
+   {
     "id": "au-yemen-au-moins-19-morts-dans-une-frappe-attribuee-a-l-arabie-saoudite-par-les",
     "titre": "Au Yémen, au moins 19 morts dans une frappe attribuée à l’Arabie saoudite par les houthistes, qui annoncent une riposte",
     "domaine": "international",
@@ -2282,8 +2225,8 @@
     }
    },
    {
-    "id": "le-geant-du-cinema-americain-clint-eastwood-est-mort-a-l-age",
-    "titre": "🔴 Le géant du cinéma américain Clint Eastwood est mort à l'âge de 96 ans",
+    "id": "clint-eastwood-acteur-et-realisateur-a-la-carriere-hors-norm",
+    "titre": "Clint Eastwood, acteur et réalisateur à la carrière hors norme, est mort",
     "domaine": "culture-divertissement",
     "score": 100.0,
     "medias": [
@@ -2312,8 +2255,7 @@
      "Straits Times",
      "Stuff",
      "The Globe and Mail",
-     "The Hollywood Reporter",
-     "Variety"
+     "The Hollywood Reporter"
     ],
     "liens": [
      {
@@ -2338,24 +2280,92 @@
      "etat": "non",
      "raison": "fait"
     },
-    "note": 3,
+    "note": 4,
     "image": "https://img.lemde.fr/2026/12/23/59/0/3000/1500/644/322/60/0/10ed6ac_upload-1-tw38kz81hn9x-afp-20110610-gyi0065094323-v1-highres-39thafilifeachievementawardhonoringmorgan.jpg",
     "image_source": "Le Monde",
+    "titre_fr": "Clint Eastwood, acteur et réalisateur légendaire, est mort à 96 ans",
+    "domaine_revu": true,
+    "theme": "Cinéma et séries",
+    "theme_origine": "modele",
     "importance": "haute",
     "une": false,
-    "domaine_revu": true,
-    "titre_fr": "Clint Eastwood, géant du cinéma américain, est mort à 96 ans",
-    "en_clair": "L'acteur et réalisateur américain Clint Eastwood est mort à 96 ans. Sa disparition suscite des hommages dans le monde du cinéma, saluant son influence sur plusieurs générations.",
-    "titre_court": "Clint Eastwood est mort à 96 ans",
+    "en_clair": "L'acteur et réalisateur américain Clint Eastwood est mort à 96 ans. Le monde du cinéma lui rend hommage pour son influence sur plusieurs générations.",
+    "titre_court": "Clint Eastwood, légende du cinéma, est mort",
     "matiere_modele": "culture-divertissement",
-    "doublon_de": "clint-eastwood-legende-du-cinema-americain-est-mort-a-l-age-",
-    "theme_v": 3,
-    "theme": "Cinéma et séries",
-    "theme_origine": "modele"
+    "doublon_de": "clint-eastwood-legende-du-cinema-americain-est-mort-a-l-age-"
    },
    {
-    "id": "corruption-jeux-de-pouvoir-l-ombre-de-la-russie-derriere-l-e",
-    "titre": "Corruption, jeux de pouvoir… L’ombre de la Russie derrière l’explosion meurtrière d’une usine de TNT en Serbie",
+    "id": "spacex-recovered-starship-and-its-booster-together-for-the-f",
+    "titre": "SpaceX recovered Starship and its booster together for the first time",
+    "domaine": "sciences-environnement",
+    "score": 100.0,
+    "medias": [
+     "Al Jazeera",
+     "BBC",
+     "Business Insider",
+     "Engadget",
+     "Gizmodo",
+     "Korea Times",
+     "New York Times",
+     "Phys.org",
+     "RTE",
+     "Scientific American",
+     "South China Morning Post",
+     "TechCrunch",
+     "The Guardian",
+     "The Hindu"
+    ],
+    "liens": [
+     {
+      "source": "BBC World",
+      "url": "https://www.bbc.co.uk/news/videos/cq988yn96773o?at_medium=RSS&at_campaign=rss",
+      "titre": "SpaceX makes historic double catch of Starship rocket"
+     },
+     {
+      "source": "BBC World",
+      "url": "https://www.bbc.co.uk/news/videos/cqg77970yn5lo?at_medium=RSS&at_campaign=rss",
+      "titre": "SpaceX successfully catches booster after Starship rocket launch"
+     },
+     {
+      "source": "The Hindu",
+      "url": "https://www.thehindu.com/sci-tech/science/spacex-starship-blasts-off-on-a-test-flight-redo-aiming-for-a-double-catch-back-at-the-pad/article71842846.ece",
+      "titre": "SpaceX Starship blasts off on a test flight redo, aiming for a double catch back at the pad"
+     }
+    ],
+    "extraits": [
+     "The catch of Starship Flight 16's upper stage marks the first time both stages of an orbital rocket have been recovered.",
+     "The launch comes a day after it was called off on Sunday due to propellant leaks at the launchpad."
+    ],
+    "contexte": "",
+    "recent": "2026-12-23T08:27:03+00:00",
+    "date": "2026-12-23",
+    "couverture": {
+     "etat": "non",
+     "raison": "stock"
+    },
+    "note": 4,
+    "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/e7e1/live/01a34880-fe46-11f1-857b-116d6e26972c.jpg",
+    "image_source": "BBC World",
+    "titre_fr": "SpaceX récupère pour la première fois le vaisseau Starship et son propulseur",
+    "theme": "Espace et astronomie",
+    "theme_origine": "modele",
+    "theme_v": 3,
+    "importance": "haute",
+    "une": false,
+    "en_clair": "SpaceX a réussi à récupérer les deux étages de sa fusée Starship lors d'un vol d'essai. C'est la première fois qu'une fusée orbitale est entièrement récupérée.",
+    "titre_court": "SpaceX rattrape Starship et son propulseur",
+    "matiere_modele": "sciences-environnement",
+    "climat": {
+     "sens": "on",
+     "facteur": "avis du modèle",
+     "force": 3,
+     "importance": 56
+    },
+    "climat_ia": true
+   },
+   {
+    "id": "explosion-en-serbie-le-bilan-passe-a-20-morts-la-russie-deme",
+    "titre": "Explosion en Serbie : le bilan passe à 20 morts, la Russie dément toute implication",
     "domaine": "international",
     "score": 97.5,
     "medias": [
@@ -2392,26 +2402,242 @@
      "REPORTAGE - Après la catastrophe du 12 décembre, les habitants de Baric tentent de reconstruire, entre soupçon de sabotage et défiance envers le pouvoir.",
      "La déflagration survenue dans une usine d’armements près de Belgrade le 12 décembre pourrait avoir été causée par les services de renseignements russes, selon le «New York Times». Moscou a dénoncé des «accusations totale"
     ],
-    "contexte": "",
+    "contexte": "Le 12 décembre 2026, une explosion à l'usine Prva Iskra de Baric, en Serbie, fabriquant des explosifs à usages militaire et civil, a fait 20 morts et plus de 1 800 blessés.",
     "recent": "2026-12-23T08:03:08+00:00",
+    "date": "2026-12-23",
+    "couverture": {
+     "etat": "file",
+     "date": null,
+     "titre": "Serbie : l'attribution à la Russie de l'explosion d'usine peut-elle déclencher une crise diplomatique ?"
+    },
+    "note": 4,
+    "image": "https://img.lemde.fr/2026/12/14/565/0/4000/2000/644/322/60/0/1a0cf93_upload-1-rnnd64ui7hwn-serbia-baric-explosion-32.jpg",
+    "image_source": "Le Monde",
+    "importance": "haute",
+    "une": false,
+    "titre_fr": "Explosion d'une usine en Serbie : le bilan monte à 20 morts",
+    "en_clair": "L'explosion d'une usine d'explosifs en Serbie a fait 20 morts et plus de 1 800 blessés. La Russie dément toute implication, alors que des soupçons de sabotage sont évoqués.",
+    "titre_court": "Explosion en Serbie : 20 morts",
+    "matiere_modele": "international",
+    "doublon_de": "serbie-apres-les-explosions-moscou-et-les-occidentaux-en-riv",
+    "theme_v": 3,
+    "theme": "",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "russian-evening-drone-attack-on-kyiv-injures-3-residents-res",
+    "titre": "Russian evening drone attack on Kyiv injures 3, residents rescued from building",
+    "domaine": "international",
+    "score": 77.5,
+    "medias": [
+     "Kyiv Independent",
+     "Nations unies",
+     "The Interpreter"
+    ],
+    "liens": [
+     {
+      "source": "The Interpreter (Lowy)",
+      "url": "https://www.lowyinstitute.org/the-interpreter/china-claims-it-can-build-100-000-attack-drones-a-year",
+      "titre": "China claims it can build 100,000 attack drones a year"
+     },
+     {
+      "source": "Nations unies (en)",
+      "url": "https://news.un.org/feed/view/en/story/2026/12/1169043",
+      "titre": "World News in Brief: Deadly attacks on Zaporizhzhia, drone strikes in Darfur, concern over MERS deaths in China"
+     },
+     {
+      "source": "Kyiv Independent",
+      "url": "https://kyivindependent.com/russian-evening-drone-attack-on-kyiv-injures-3-residents-rescued-from-building/",
+      "titre": "Russian evening drone attack on Kyiv injures 3, residents rescued from building"
+     }
+    ],
+    "extraits": [
+     "Drone displays at Zhuhai look like a Ukraine war-inspired upgrade, but their design points toward the Indo-Pacific.",
+     "More than 10 people have reportedly been killed and over 70 injured in attacks on the southeastern Ukrainian city of Zaporizhzhia over the past three days, the UN aid coordination office (OCHA) said on Monday.",
+     "Explosions rung out through Kyiv between 6:28 and 6:48 p.m., as Ukraine's Air Force warned of Russian jet-powered drones descending on the city."
+    ],
+    "contexte": "",
+    "recent": "2026-12-22T20:23:29+02:00",
+    "date": "2026-12-22",
+    "couverture": {
+     "etat": "non",
+     "raison": "stock"
+    },
+    "note": 2,
+    "image": "https://cdn.sanity.io/images/5dcouzig/production/3a51ac5285f68530a9d5299e8fece046097208d2-5488x3659.jpg?rect=0,390,5488,2881&w=1200&h=630&fm=webp&q=85&fit=crop",
+    "image_source": "The Interpreter (Lowy)",
+    "titre_fr": "Une attaque de drones russe blesse trois personnes à Kiev",
+    "titre_court": "Attaque de drones russe blesse trois personnes à Kiev",
+    "en_clair": "Une attaque de drones russes a blessé trois habitants de Kiev en soirée. Ces frappes répétées sur la capitale ukrainienne accentuent la pression sur la population civile.",
+    "matiere_modele": "international",
+    "theme": "Ukraine et Russie",
+    "theme_origine": "modele",
+    "importance": "normale",
+    "une": false,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "force": 3,
+     "importance": 12
+    },
+    "climat_ia": true
+   },
+   {
+    "id": "trump-says-american-red-cross-building-to-become-part-of-whi",
+    "titre": "Trump says American Red Cross building to become part of White House",
+    "domaine": "international",
+    "score": 73.0,
+    "medias": [
+     "Axios",
+     "BBC",
+     "Euronews",
+     "Japan Times",
+     "South China Morning Post",
+     "The Globe and Mail"
+    ],
+    "liens": [
+     {
+      "source": "Euronews",
+      "url": "https://www.euronews.com/2026/12/22/trump-eyes-historic-red-cross-headquarters-for-white-house-expansion",
+      "titre": "Trump eyes historic Red Cross headquarters for White House expansion"
+     },
+     {
+      "source": "BBC News",
+      "url": "https://www.bbc.co.uk/news/articles/ck5yy3p0py7qo?at_medium=RSS&at_campaign=rss",
+      "titre": "Trump confirms deal to sell historic property near White House to his library foundation"
+     }
+    ],
+    "extraits": [
+     "Democratic congressional leaders have pledged to block the deal, describing it as an abuse of presidential power.",
+     "Critics say the $25m price tag is a fraction of the value of the Red Cross headquarters, while the Trump administration says it followed the law."
+    ],
+    "contexte": "",
+    "recent": "2026-12-23T11:25:00+09:00",
     "date": "2026-12-23",
     "couverture": {
      "etat": "non",
      "raison": "stock"
     },
-    "note": 3,
-    "image": "https://img.lemde.fr/2026/12/14/565/0/4000/2000/644/322/60/0/1a0cf93_upload-1-rnnd64ui7hwn-serbia-baric-explosion-32.jpg",
-    "image_source": "Le Monde",
-    "titre_fr": "L'explosion d'une usine de TNT en Serbie fait 20 morts, la piste russe évoquée",
+    "note": 2,
+    "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/bb18/live/1f293ae0-fe5f-11f1-87cb-bf3be5f69e8b.jpg",
+    "image_source": "BBC News",
+    "titre_fr": "Donald Trump veut intégrer le siège de la Croix-Rouge à la Maison-Blanche",
+    "titre_court": "Trump veut intégrer la Croix-Rouge à la Maison-Blanche",
+    "en_clair": "Donald Trump a annoncé que le bâtiment de la Croix-Rouge américaine deviendrait une extension de la Maison-Blanche. Ce projet est critiqué par l'opposition qui y voit un abus de pouvoir.",
+    "matiere_modele": "politique-institutions",
+    "theme": "Trump et États-Unis",
+    "theme_origine": "modele",
+    "importance": "normale",
+    "une": false,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "force": 2,
+     "importance": 24
+    },
+    "climat_ia": true
+   },
+   {
+    "id": "zelenskyy-claims-first-successful-strike-on-russian-target-u",
+    "titre": "Zelenskyy claims first successful strike on Russian target using Ukrainian ballistic missile",
+    "domaine": "international",
+    "score": 66.7,
+    "medias": [
+     "BBC",
+     "Korea Times",
+     "Kyiv Independent",
+     "The Hindu"
+    ],
+    "liens": [
+     {
+      "source": "BBC News",
+      "url": "https://www.bbc.co.uk/news/videos/c9lyylzgen4xo?at_medium=RSS&at_campaign=rss",
+      "titre": "What we know about Ukraine's new ballistic missile"
+     },
+     {
+      "source": "The Hindu",
+      "url": "https://www.thehindu.com/news/international/zelenskyy-claims-first-successful-strike-on-a-russian-target-using-a-ukrainian-ballistic-missile/article71846424.ece",
+      "titre": "Zelenskyy claims first successful strike on a Russian target using a Ukrainian ballistic missile"
+     }
+    ],
+    "extraits": [
+     "President Zelensky claims a ballistic missile developed in the country hit a Russian target successfully for the first time.",
+     "Ukraine has raced to develop its capabilities since Russia's full-scale invasion nearly five years ago"
+    ],
+    "contexte": "Le 22 décembre 2026, le président ukrainien Volodymyr Zelensky a annoncé qu'un missile balistique développé en Ukraine avait touché une cible russe pour la première fois.",
+    "recent": "2026-12-23T08:27:03+00:00",
+    "date": "2026-12-23",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait"
+    },
+    "note": 4,
+    "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/c52d/live/4c430a20-fe40-11f1-b462-6bbda1ac84cb.jpg",
+    "image_source": "BBC News",
+    "titre_fr": "Zelensky revendique la première frappe réussie avec un missile balistique ukrainien",
     "theme": "Ukraine et Russie",
     "theme_origine": "modele",
-    "theme_v": 3,
-    "doublon_de": "serbie-apres-les-explosions-moscou-et-les-occidentaux-en-riv",
+    "doublon_de": "ukraine-hit-first-russian-target-with-homegrown-ballistic-mi",
     "importance": "haute",
     "une": false,
-    "en_clair": "L'explosion d'une usine de TNT en Serbie a tué 20 personnes et blessé plus de 1 800 autres. Des soupçons de sabotage russe sont évoqués, ce qui pourrait aggraver les tensions régionales.",
-    "titre_court": "Explosion d'une usine en Serbie fait 20 morts",
+    "en_clair": "Le président Zelensky affirme qu'un missile balistique ukrainien a touché une cible russe pour la première fois. L'Ukraine développe ses propres capacités depuis l'invasion russe.",
+    "titre_court": "Première frappe ukrainienne avec un missile balistique",
     "matiere_modele": "international"
+   },
+   {
+    "id": "us-house-unanimously-passes-export-control-bill-in-emphatic-",
+    "titre": "US House unanimously passes export-control bill in emphatic rebuke to Trump",
+    "domaine": "international",
+    "score": 66.3,
+    "medias": [
+     "Hindustan Times",
+     "Korea Times",
+     "Sky News",
+     "The Globe and Mail",
+     "The Guardian"
+    ],
+    "liens": [
+     {
+      "source": "The Guardian",
+      "url": "https://www.theguardian.com/us-news/2026/dec/20/senate-passes-chip-export-control-bill-nvidia",
+      "titre": "US Senate passes export-control bill amid Nvidia concerns"
+     },
+     {
+      "source": "The Guardian",
+      "url": "https://www.theguardian.com/us-news/2026/dec/21/congress-china-exports-ai-chips",
+      "titre": "US House unanimously passes export-control bill in emphatic rebuke to Trump"
+     }
+    ],
+    "extraits": [
+     "Lawmakers send legislation to House as pressure mounts to clamp down on Chinese access to advanced US chips The US Senate passed export-control legislation early ⁠on Sunday after pressure mounted on ​lawmakers to crack d",
+     "Law aimed at blocking China’s access to advanced US technology after backlash from Nvidia scandal The US Congress has issued its second emphatic rebuke of Donald Trump in days by passing a law aimed at blocking China’s a"
+    ],
+    "contexte": "Le 23 décembre 2026, la Chambre des représentants américaine a adopté à l'unanimité un projet de loi renforçant les contrôles à l'exportation de technologies avancées, notamment les puces IA, vers la Chine.",
+    "recent": "2026-12-23T08:27:03+00:00",
+    "date": "2026-12-23",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait",
+     "ref_ecartee": "Modèles d'IA chinois en libre accès (DeepSeek, Qwen, Kimi...), massivement adoptés jusqu'a"
+    },
+    "note": 4,
+    "image": "https://i.guim.co.uk/img/media/ad3ba3a683f5fbb4b9e6cc29e5bddcace08680ac/205_0_4655_3724/master/4655.jpg?width=140&quality=85&auto=format&fit=max&s=7102d49f307366955474cc6e67f33602",
+    "image_source": "The Guardian",
+    "titre_fr": "Le Congrès américain adopte une loi pour limiter l'accès de la Chine aux technologies américaines",
+    "titre_court": "Le Congrès américain limite l'accès de la Chine aux technologies",
+    "en_clair": "Le Congrès américain a adopté une loi visant à restreindre l'accès de la Chine aux technologies avancées des États-Unis. Cette mesure renforce la pression sur les exportations de puces électroniques.",
+    "matiere_modele": "politique-institutions",
+    "theme": "Trump et États-Unis",
+    "theme_origine": "modele",
+    "importance": "haute",
+    "une": false,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "force": 2,
+     "importance": 20
+    },
+    "climat_ia": true
    },
    {
     "id": "deces-de-diego-maradona-dix-neuf-et-huit-ans-de-prison-pour-",
@@ -2514,51 +2740,6 @@
      "force": 3,
      "importance": 8
     },
-    "climat_ia": true
-   },
-   {
-    "id": "batteries-will-soon-be-providing-much-of-the-power-you-use-a",
-    "titre": "Batteries will soon be providing much of the power you use at home",
-    "domaine": "sciences-environnement",
-    "score": 59.2,
-    "medias": [
-     "New Scientist"
-    ],
-    "liens": [
-     {
-      "source": "New Scientist",
-      "url": "https://www.newscientist.com/article/2601148-2027-will-be-the-year-batteries-start-providing-much-of-your-power/?utm_campaign=RSS|NSNS&utm_content=home&utm_medium=RSS&utm_source=NSNS",
-      "titre": "Batteries will soon be providing much of the power you use at home"
-     }
-    ],
-    "extraits": [
-     "Vast amounts of battery storage are helping to balance power grids and store surplus renewable energy for use later, and global capacity is set to grow 10-fold in the next decade"
-    ],
-    "contexte": "Selon un article du New Scientist du 23 décembre 2026, la capacité mondiale de stockage par batteries devrait croître de 10 fois dans la prochaine décennie, permettant d'équilibrer les réseaux électriques et de stocker l'énergie renouvelable excédentaire.",
-    "recent": "2026-12-23T08:00:00+00:00",
-    "date": "2026-12-23",
-    "couverture": {
-     "etat": "non",
-     "raison": "stock"
-    },
-    "note": 3,
-    "image": "https://www.newscientist.com/wp-content/uploads/2026/12/SEI_322656838.jpg",
-    "image_source": "New Scientist",
-    "importance": "normale",
-    "une": false,
-    "titre_fr": "Les batteries domestiques vont bientôt fournir une grande partie de l'électricité",
-    "en_clair": "Les batteries de stockage aident à équilibrer les réseaux électriques et à conserver l'énergie renouvelable pour une utilisation ultérieure. La capacité mondiale de ces batteries devrait être multipliée par dix dans la prochaine décennie.",
-    "titre_court": "Les batteries fourniront bientôt l'électricité domestique",
-    "matiere_modele": "sciences-environnement",
-    "climat": {
-     "sens": "on",
-     "facteur": "avis du modèle",
-     "force": 2,
-     "importance": 4
-    },
-    "theme_v": 3,
-    "theme": "Énergie et nucléaire",
-    "theme_origine": "modele",
     "climat_ia": true
    },
    {
@@ -2779,69 +2960,6 @@
     "theme": "Cinéma et séries",
     "theme_origine": "modele",
     "climat_ia": true
-   },
-   {
-    "id": "spacex-successfully-catches-booster-after-starship-rocket-la",
-    "titre": "SpaceX successfully catches booster after Starship rocket launch",
-    "domaine": "tech-numerique",
-    "score": 100.0,
-    "medias": [
-     "Al Jazeera",
-     "BBC",
-     "Business Insider",
-     "Engadget",
-     "Gizmodo",
-     "Korea Times",
-     "New York Times",
-     "Phys.org",
-     "RTE",
-     "TechCrunch",
-     "The Guardian",
-     "The Hindu"
-    ],
-    "liens": [
-     {
-      "source": "BBC News",
-      "url": "https://www.bbc.co.uk/news/videos/cq988yn96773o?at_medium=RSS&at_campaign=rss",
-      "titre": "Watch: SpaceX makes historic double catch of Starship rocket"
-     },
-     {
-      "source": "BBC World",
-      "url": "https://www.bbc.co.uk/news/videos/cqg77970yn5lo?at_medium=RSS&at_campaign=rss",
-      "titre": "SpaceX successfully catches booster after Starship rocket launch"
-     }
-    ],
-    "extraits": [
-     "The catch of Starship Flight 16's upper stage marks the first time both stages of an orbital rocket have been recovered.",
-     "The launch comes a day after it was called off on Sunday due to propellant leaks at the launchpad."
-    ],
-    "contexte": "",
-    "recent": "2026-12-23T07:52:04+00:00",
-    "date": "2026-12-23",
-    "couverture": {
-     "etat": "non",
-     "raison": "fait"
-    },
-    "note": 0,
-    "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/e7e1/live/01a34880-fe46-11f1-857b-116d6e26972c.jpg",
-    "image_source": "BBC News",
-    "importance": "haute",
-    "une": false,
-    "titre_fr": "SpaceX réussit à rattraper le propulseur après le lancement de Starship",
-    "en_clair": "SpaceX a rattrapé le propulseur de sa fusée Starship après son lancement, une première pour les deux étages d'une fusée orbitale. Cette prouesse technique marque une avancée majeure dans la réutilisation des lanceurs.",
-    "titre_court": "SpaceX rattrape le propulseur de Starship",
-    "matiere_modele": "sciences-environnement",
-    "climat_ia": true,
-    "climat": {
-     "sens": "on",
-     "facteur": "avis du modèle",
-     "force": 3,
-     "importance": 48
-    },
-    "theme_v": 3,
-    "theme": "Espace et astronomie",
-    "theme_origine": "modele",
-    "doublon_de": "spacex-recovered-starship-and-its-booster-together-for-the-f"
    },
    {
     "id": "at-least-23-killed-in-new-el-nino-fuelled-landslide-in-peru",
@@ -3488,13 +3606,13 @@
     "theme_origine": "modele",
     "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/cds/apod/apod/2026/december/SNR_G1562_57.jpg?w=1024&fit=clip",
     "image_source": "NASA",
-    "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
      "force": 1,
      "importance": 4
-    }
+    },
+    "climat_ia": true
    },
    {
     "id": "spacex-recovers-its-entire-starship-launch-vehicle-for-the-f",

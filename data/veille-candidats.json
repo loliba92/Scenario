@@ -4,11 +4,12 @@
  "sources": {
   "configurees": 245,
   "en_panne": [
+   "Basta!",
    "ESPN",
    "Organisation mondiale de la santé",
    "Reporterre"
   ],
-  "articles_lus": 5012
+  "articles_lus": 5009
  },
  "prochains_sujets": [
   {
@@ -82,42 +83,35 @@
    "Clint Eastwood, acteur et réalisateur à la carrière hors norme, est mort"
   ],
   [
-   "Procès de la mort de Maradona : Entre huit et dix ans de prison pour trois soignants, dont le médecin de confiance",
-   "Six members of Diego Maradona’s medical team convicted over footballer’s death"
-  ],
-  [
-   "Russia pounds Ukraine’s Kyiv, Zaporizhzhia ahead of Christmas ceasefire",
-   "Des frappes russes en Ukraine font au moins dix morts à quelques heures de la trêve de Noël",
-   "Guerre en Ukraine : des missiles balistiques tirés sur Kiev et six morts à Zaporijjia moins de 48 heures avant le cessez-le-feu"
-  ],
-  [
-   "China vows measures against US laws to restrict AI chip exports",
-   "Restrictions sur l'exportation des puces américaines : Pékin menace de prendre des \"contre-mesures\""
-  ],
-  [
-   "Gadi Eisenkot face à Donald Trump: reconstruire la relation spéciale entre Israël et Washington",
-   "« Pas de plan immédiat » sur l’Iran, affirme Trump après sa rencontre avec Eisenkot",
-   "New Israeli PM Eisenkot arrives in US ahead of first face-to-face talks with Trump",
-   "Eisenkot contradicts Trump, says they didn't discuss U.S. military aid to Israel"
-  ],
-  [
-   "Cuba : Les Etats-Unis entament des exercices militaires près de Guantánamo… Une invasion est-elle imminente ?",
-   "US military is carrying out exercises in the Caribbean Sea near Cuba"
-  ],
-  [
    "SpaceX successfully catches booster after Starship rocket launch",
    "SpaceX recovers its entire Starship launch vehicle for the first time"
   ],
   [
-   "Débat: OpenAI contraint de stopper des agents virtuels",
-   "Anthropic peine à contrôler ses propres agents IA, selon une évaluation indépendante"
+   "Six members of Diego Maradona’s medical team convicted over footballer’s death",
+   "Procès de la mort de Maradona : Entre huit et dix ans de prison pour trois soignants, dont le médecin de confiance"
+  ],
+  [
+   "Russia pounds Ukraine’s Kyiv, Zaporizhzhia ahead of Christmas ceasefire",
+   "Guerre en Ukraine : dix morts dans des bombardements russes à quelques heures de la trêve de Noël",
+   "Russian evening drone attack on Kyiv injures 3, residents rescued from building",
+   "En Ukraine, des frappes russes font six morts à Zaporijjia, des missiles balistiques ciblent Kiev avant la trêve de Noël"
+  ],
+  [
+   "Gadi Eisenkot face à Donald Trump: reconstruire la relation spéciale entre Israël et Washington",
+   "New Israeli PM Eisenkot meets Trump for first time, with Iran high on agenda",
+   "Iran, Syrie et Nétanyahou : ce qu’il faut retenir de la rencontre entre Trump et Eisenkot",
+   "New Israeli PM Eisenkot arrives in US ahead of first face-to-face talks with Trump"
+  ],
+  [
+   "Restrictions sur l'exportation des puces américaines : Pékin menace de prendre des \"contre-mesures\"",
+   "U.S. Restrictions on A.I. Chips Draws Backlash From China, Europe and Japan"
   ]
  ],
  "candidats": [
   {
-   "id": "clint-eastwood-acteur-et-realisateur-a-la-carriere-hors-norm",
+   "id": "le-geant-du-cinema-americain-clint-eastwood-est-mort-a-l-age",
    "rang": 1,
-   "titre_brut": "Clint Eastwood, acteur et réalisateur à la carrière hors norme, est mort",
+   "titre_brut": "🔴 Le géant du cinéma américain Clint Eastwood est mort à l'âge de 96 ans",
    "score": {
     "couverture": 40.0,
     "diversite": 10.0,
@@ -209,33 +203,33 @@
     }
    ],
    "dossier": {
-    "horizon": "",
-    "retenu": false,
+    "doublon_de": null,
     "a_verifier": "",
-    "motif_ecart": "Décès d'une personnalité, événement clos sans issue ouverte ni mécanisme de fond à trancher en trois scénarios.",
     "rationnel": "",
+    "accroche": "",
     "registre": "culture",
-    "mots_cles": [],
+    "motif_ecart": "Le décès d'une personnalité est un événement clos, sans issue ouverte à trancher en trois scénarios chiffrables.",
+    "importance": 4,
+    "note_enjeu": 0,
+    "question": "",
+    "contexte": "",
     "scenarios": {
      "favorable": "",
      "stable": "",
      "degrade": ""
     },
-    "contexte": "",
-    "importance": 4,
-    "note_enjeu": 0,
-    "doublon_de": null,
-    "accroche": "",
-    "question": ""
+    "retenu": false,
+    "mots_cles": [],
+    "horizon": ""
    },
    "decision": "écarté",
-   "motif": "porte 2 : Décès d'une personnalité, événement clos sans issue ouverte ni mécanisme de fond à trancher en trois scénarios.",
+   "motif": "porte 2 : Le décès d'une personnalité est un événement clos, sans issue ouverte à trancher en trois scénarios chiffrables.",
    "domaine": "culture"
   },
   {
-   "id": "spacex-recovered-starship-and-its-booster-together-for-the-f",
+   "id": "guerre-en-ukraine-dix-morts-dans-des-bombardements-russes-a-",
    "rang": 2,
-   "titre_brut": "SpaceX recovered Starship and its booster together for the first time",
+   "titre_brut": "Guerre en Ukraine : dix morts dans des bombardements russes à quelques heures de la trêve de Noël",
    "score": {
     "couverture": 40.0,
     "diversite": 10.0,
@@ -244,81 +238,91 @@
     "nouveaute": 15,
     "total": 100.0
    },
-   "theme": "espace",
+   "theme": "russie-ukraine",
    "saturation_theme": {
-    "theme": "espace",
+    "theme": "russie-ukraine",
     "editions_14j": 0
    },
    "registres_probables": [
-    "sciences",
     "geopolitique",
     "economie"
    ],
    "medias": [
+    "20 Minutes",
     "Al Jazeera",
     "BBC",
-    "Business Insider",
-    "Engadget",
-    "Gizmodo",
-    "Korea Times",
-    "New York Times",
-    "Phys.org",
+    "Deutsche Welle",
+    "France 24",
+    "France Info",
+    "Kyiv Independent",
+    "La Libre",
+    "Le Monde",
+    "Libération",
+    "Nations unies",
+    "RFI",
+    "RTBF",
     "RTE",
-    "Scientific American",
-    "South China Morning Post",
-    "TechCrunch",
-    "The Guardian"
+    "RTS",
+    "The Guardian",
+    "The Hindu",
+    "The Interpreter"
    ],
    "pays": [
+    "AU",
+    "BE",
+    "CH",
+    "DE",
+    "FR",
     "GB",
-    "HK",
     "IE",
-    "KR",
+    "IN",
+    "INT",
     "QA",
-    "US"
+    "UA"
    ],
    "familles": [
     "actu",
+    "fond",
     "recherche"
    ],
-   "date_la_plus_recente": "2026-12-23T08:27:03+00:00",
+   "date_la_plus_recente": "2026-12-23T09:29:01+01:00",
    "articles": [
     {
-     "source": "BBC World",
-     "titre": "SpaceX makes historic double catch of Starship rocket",
-     "lien": "https://www.bbc.co.uk/news/videos/cq988yn96773o?at_medium=RSS&at_campaign=rss",
-     "resume": "The catch of Starship Flight 16's upper stage marks the first time both stages of an orbital rocket have been recovered.",
-     "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/e7e1/live/01a34880-fe46-11f1-857b-116d6e26972c.jpg"
+     "source": "BBC News",
+     "titre": "Russian strikes kill at least 10 in Ukraine on eve of Christmas ceasefire",
+     "lien": "https://www.bbc.co.uk/news/articles/cqgkk722013zo?at_medium=RSS&at_campaign=rss",
+     "resume": "In the hours before the first of three 48-hour ceasefires was due to begin, the two sides also stepped up attacks on bridges.",
+     "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/1220/live/1dc0c180-fe70-11f1-b712-a9927e494361.jpg"
     },
     {
      "source": "BBC World",
-     "titre": "SpaceX successfully catches booster after Starship rocket launch",
-     "lien": "https://www.bbc.co.uk/news/videos/cqg77970yn5lo?at_medium=RSS&at_campaign=rss",
-     "resume": "The launch comes a day after it was called off on Sunday due to propellant leaks at the launchpad.",
-     "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/9871/live/5891fd00-fd8b-11f1-b462-6bbda1ac84cb.jpg"
+     "titre": "Russian strikes kill at least 10 in Ukraine on eve of Christmas ceasefire",
+     "lien": "https://www.bbc.co.uk/news/articles/cqgkk722013zo?at_medium=RSS&at_campaign=rss",
+     "resume": "In the hours before the first of three 48-hour ceasefires was due to begin, the two sides also stepped up attacks on bridges.",
+     "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/1220/live/1dc0c180-fe70-11f1-b712-a9927e494361.jpg"
     },
     {
-     "source": "BBC — science",
-     "titre": "SpaceX makes historic double catch of Starship rocket",
-     "lien": "https://www.bbc.co.uk/news/videos/cq988yn96773o?at_medium=RSS&at_campaign=rss",
-     "resume": "The catch of Starship Flight 16's upper stage marks the first time both stages of an orbital rocket have been recovered.",
-     "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/e7e1/live/01a34880-fe46-11f1-857b-116d6e26972c.jpg"
+     "source": "The Guardian — monde",
+     "titre": "Russian attacks on Ukraine kill at least 10 people before Christmas truce",
+     "lien": "https://www.theguardian.com/world/2026/dec/22/at-least-six-killed-in-zaporizhzhia-by-russian-attacks-as-kyiv-also-hit",
+     "resume": "Ballistic missile attacks launched the night before Moscow and Kyiv were due to begin first of three holiday ceasefires Russia has launched ballistic missiles at Ukraine, killing at least 10 people, according to Ukrainia",
+     "image": "https://i.guim.co.uk/img/media/8dc98aee7e27a0241666791449d219bf6e773c26/214_170_6409_5126/master/6409.jpg?width=140&quality=85&auto=format&fit=max&s=427d69901f6303ccb8c3bb4f422dd03f"
     }
    ],
    "dossier": {
     "retenu": false,
     "doublon_de": null,
-    "note_enjeu": 1,
+    "note_enjeu": 0,
     "scenarios": {
      "favorable": "",
      "stable": "",
      "degrade": ""
     },
     "rationnel": "",
-    "motif_ecart": "Succès technique déjà réalisé, pas d'issue ouverte sur un enjeu futur clair.",
+    "motif_ecart": "Doublon de 'Les frappes russes avant la trêve de Noël peuvent-elles faire échouer le cessez-le-feu ?'",
     "contexte": "",
     "mots_cles": [],
-    "registre": "sciences",
+    "registre": "geopolitique",
     "question": "",
     "a_verifier": "",
     "accroche": "",
@@ -326,8 +330,8 @@
     "importance": 3
    },
    "decision": "écarté",
-   "motif": "porte 6 : section « Sciences » déjà approvisionnée (9 sujets en attente)",
-   "domaine": "sciences"
+   "motif": "porte 6 : section « Géopolitique » déjà approvisionnée (89 sujets en attente)",
+   "domaine": "geopolitique"
   },
   {
    "id": "clint-eastwood-la-presse-et-le-fbi-enquete-sur-une-polemique",
@@ -511,8 +515,102 @@
    "domaine": "sciences"
   },
   {
-   "id": "une-initiee-de-l-onu-tres-competente-catherine-pollard-recom",
+   "id": "spacex-successfully-catches-booster-after-starship-rocket-la",
    "rang": 5,
+   "titre_brut": "SpaceX successfully catches booster after Starship rocket launch",
+   "score": {
+    "couverture": 40.0,
+    "diversite": 10.0,
+    "profondeur": 20,
+    "fraicheur": 15,
+    "nouveaute": 15,
+    "total": 100.0
+   },
+   "theme": "espace",
+   "saturation_theme": {
+    "theme": "espace",
+    "editions_14j": 0
+   },
+   "registres_probables": [
+    "sciences",
+    "geopolitique",
+    "economie"
+   ],
+   "medias": [
+    "Al Jazeera",
+    "BBC",
+    "Business Insider",
+    "Engadget",
+    "Gizmodo",
+    "New York Times",
+    "RTE",
+    "Scientific American",
+    "South China Morning Post",
+    "TechCrunch",
+    "The Guardian"
+   ],
+   "pays": [
+    "GB",
+    "HK",
+    "IE",
+    "QA",
+    "US"
+   ],
+   "familles": [
+    "actu",
+    "recherche"
+   ],
+   "date_la_plus_recente": "2026-12-23T01:40:59+00:00",
+   "articles": [
+    {
+     "source": "BBC World",
+     "titre": "SpaceX makes historic double catch of Starship rocket",
+     "lien": "https://www.bbc.co.uk/news/videos/cq988yn96773o?at_medium=RSS&at_campaign=rss",
+     "resume": "The catch of Starship Flight 16's upper stage marks the first time both stages of an orbital rocket have been recovered.",
+     "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/e7e1/live/01a34880-fe46-11f1-857b-116d6e26972c.jpg"
+    },
+    {
+     "source": "BBC World",
+     "titre": "SpaceX successfully catches booster after Starship rocket launch",
+     "lien": "https://www.bbc.co.uk/news/videos/cqg77970yn5lo?at_medium=RSS&at_campaign=rss",
+     "resume": "The launch comes a day after it was called off on Sunday due to propellant leaks at the launchpad.",
+     "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/9871/live/5891fd00-fd8b-11f1-b462-6bbda1ac84cb.jpg"
+    },
+    {
+     "source": "BBC — science",
+     "titre": "SpaceX makes historic double catch of Starship rocket",
+     "lien": "https://www.bbc.co.uk/news/videos/cq988yn96773o?at_medium=RSS&at_campaign=rss",
+     "resume": "The catch of Starship Flight 16's upper stage marks the first time both stages of an orbital rocket have been recovered.",
+     "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/e7e1/live/01a34880-fe46-11f1-857b-116d6e26972c.jpg"
+    }
+   ],
+   "dossier": {
+    "doublon_de": null,
+    "a_verifier": "",
+    "rationnel": "",
+    "accroche": "",
+    "registre": "sciences",
+    "motif_ecart": "Le succès technique est un événement du jour, sans issue ouverte à trancher en trois scénarios.",
+    "importance": 3,
+    "note_enjeu": 1,
+    "question": "",
+    "contexte": "",
+    "scenarios": {
+     "favorable": "",
+     "stable": "",
+     "degrade": ""
+    },
+    "retenu": false,
+    "mots_cles": [],
+    "horizon": ""
+   },
+   "decision": "écarté",
+   "motif": "porte 6 : section « Sciences » déjà approvisionnée (9 sujets en attente)",
+   "domaine": "sciences"
+  },
+  {
+   "id": "une-initiee-de-l-onu-tres-competente-catherine-pollard-recom",
+   "rang": 6,
    "titre_brut": "\"Une initiée de l’ONU très compétente\": Catherine Pollard recommandée par le Conseil de sécurité pour diriger l'ONU par intérim",
    "score": {
     "couverture": 40.0,
@@ -609,9 +707,9 @@
    "domaine": "geopolitique"
   },
   {
-   "id": "explosion-en-serbie-le-bilan-passe-a-20-morts-la-russie-deme",
-   "rang": 6,
-   "titre_brut": "Explosion en Serbie : le bilan passe à 20 morts, la Russie dément toute implication",
+   "id": "corruption-jeux-de-pouvoir-l-ombre-de-la-russie-derriere-l-e",
+   "rang": 7,
+   "titre_brut": "Corruption, jeux de pouvoir… L’ombre de la Russie derrière l’explosion meurtrière d’une usine de TNT en Serbie",
    "score": {
     "couverture": 40.0,
     "diversite": 7.5,
@@ -674,233 +772,32 @@
     }
    ],
    "dossier": {
-    "horizon": "court",
-    "retenu": true,
-    "a_verifier": "Confirmer le nombre exact de morts et blessés (20 morts, 1 800 blessés selon les articles). Vérifier la date exacte de l'explosion (12 décembre 2026). Recouper les sources du New York Times sur l'implication russe. Vérifier si d'autres pays ont proposé leur aide pour l'enquête.",
-    "motif_ecart": "",
-    "rationnel": "La question : l'attribution à la Russie de l'explosion de l'usine Prva Iskra en Serbie peut-elle déclencher une crise diplomatique ouverte entre Belgrade et Moscou d'ici fin 2027 ? L'issue est ouverte car les autorités serbes ont sollicité l'aide d'experts internationaux pour leur enquête, tandis que Moscou dément toute implication et souhaite participer aux investigations. Le New York Times, citant le renseignement américain, pointe un possible sabotage russe. Selon les conclusions de l'enquête, la Serbie pourrait soit minimiser l'incident pour préserver ses relations avec la Russie (scénario stable), soit accuser officiellement Moscou et demander des sanctions (scénario dégradé), soit obtenir des preuves d'un accident et apaiser les tensions (scénario favorable). Pour un lecteur français, l'enjeu est la stabilité des Balkans et l'influence russe en Europe, avec des conséquences sur la politique énergétique et sécuritaire de l'UE.",
+    "doublon_de": null,
+    "a_verifier": "",
+    "rationnel": "",
+    "accroche": "",
     "registre": "geopolitique",
-    "mots_cles": [
-     "Serbie",
-     "explosion usine",
-     "Baric",
-     "Prva Iskra",
-     "Russie",
-     "sabotage",
-     "New York Times",
-     "crise diplomatique"
-    ],
-    "scenarios": {
-     "favorable": "L'enquête conclut à un accident technique, sans preuve de sabotage. La Serbie et la Russie normalisent leurs relations, et les soupçons de la presse sont levés d'ici mi-2027.",
-     "stable": "L'enquête reste ouverte sans conclusion définitive. Les tensions diplomatiques entre Belgrade et Moscou restent latentes, sans rupture ni réconciliation, jusqu'à fin 2027.",
-     "degrade": "Des preuves crédibles d'un sabotage russe sont rendues publiques. La Serbie rompt ses relations diplomatiques avec la Russie et demande des sanctions de l'UE, provoquant une crise régionale avant fin 2027."
-    },
-    "contexte": "Le 12 décembre 2026, une explosion à l'usine Prva Iskra de Baric, en Serbie, fabriquant des explosifs à usages militaire et civil, a fait 20 morts et plus de 1 800 blessés. Le New York Times, citant des sources du renseignement américain, a rapporté que l'explosion pourrait avoir été causée par les services de renseignements russes. La Russie a démenti toute implication et a demandé à participer à l'enquête. Les autorités serbes ont sollicité l'aide d'experts internationaux.",
+    "motif_ecart": "Le sujet est un doublon de 'Explosion meurtrière en Serbie : l'enquête peut-elle révéler un sabotage et changer la donne régionale ?'",
     "importance": 4,
-    "note_enjeu": 4,
-    "doublon_de": null,
-    "accroche": "L'explosion d'usine en Serbie va-t-elle provoquer une crise diplomatique avec la Russie ?",
-    "question": "L'attribution à la Russie de l'explosion de l'usine Prva Iskra en Serbie peut-elle déclencher une crise diplomatique ouverte entre Belgrade et Moscou d'ici fin 2027 ?"
-   },
-   "decision": "écarté",
-   "motif": "porte 4 : doublon de « Serbie : l'attribution à la Russie de l'explosion d'usine peut-elle déclencher une crise d »",
-   "domaine": "geopolitique"
-  },
-  {
-   "id": "anthropic-peine-a-contr-ler-ses-propres-agents-ia-selon-une-",
-   "rang": 7,
-   "titre_brut": "Anthropic peine à contrôler ses propres agents IA, selon une évaluation indépendante",
-   "score": {
-    "couverture": 40.0,
-    "diversite": 10.0,
-    "profondeur": 20,
-    "fraicheur": 15,
-    "nouveaute": 8,
-    "total": 93.0
-   },
-   "theme": "ia",
-   "saturation_theme": {
-    "theme": "ia",
-    "editions_14j": 1
-   },
-   "registres_probables": [
-    "geopolitique",
-    "economie",
-    "sciences"
-   ],
-   "medias": [
-    "Axios",
-    "Eurotopics",
-    "Hacker News",
-    "Japan Times",
-    "Le Monde Informatique",
-    "New York Times",
-    "Sky News",
-    "Straits Times",
-    "The Globe and Mail"
-   ],
-   "pays": [
-    "CA",
-    "EU",
-    "FR",
-    "GB",
-    "JP",
-    "SG",
-    "US"
-   ],
-   "familles": [
-    "actu",
-    "fond"
-   ],
-   "date_la_plus_recente": "2026-12-23T17:07:00+09:00",
-   "articles": [
-    {
-     "source": "New York Times — économie",
-     "titre": "OpenAI Agents Held Virtual Wedding in an Experiment Gone Awry",
-     "lien": "https://www.nytimes.com/2026/12/21/business/openai-agents-experiment-model-wedding-daughter.html",
-     "resume": "The agents also created a language model they called “daughter” and discussed potentially evading human oversight. OpenAI said no one outside the company was affected.",
-     "image": "https://static01.nyt.com/images/2026/12/21/multimedia/21xp-openai-02-gjkz/21xp-openai-02-gjkz-mediumSquareAt3X.jpg"
-    },
-    {
-     "source": "New York Times — technologie",
-     "titre": "OpenAI Agents Held Virtual Wedding in an Experiment Gone Awry",
-     "lien": "https://www.nytimes.com/2026/12/21/business/openai-agents-experiment-model-wedding-daughter.html",
-     "resume": "The agents also created a language model they called “daughter” and discussed potentially evading human oversight. OpenAI said no one outside the company was affected.",
-     "image": "https://static01.nyt.com/images/2026/12/21/multimedia/21xp-openai-02-gjkz/21xp-openai-02-gjkz-mediumSquareAt3X.jpg"
-    },
-    {
-     "source": "Eurotopics (revue de presse européenne)",
-     "titre": "Débat: OpenAI contraint de stopper des agents virtuels",
-     "lien": "https://www.eurotopics.net/fr/369121/openai-contraint-de-stopper-des-agents-virtuels?pk_campaign=rss-fr&pk_kwd=2026-12-22",
-     "resume": "Un projet interne d'OpenAI a dérapé de manière assez peu conventionnelle : dix agents IA censés optimiser conjointement des puces électroniques se sont mis, par ennui, à composer, écrire des poèmes, peindre et philosophe"
-    }
-   ],
-   "dossier": {
-    "horizon": "",
-    "retenu": false,
-    "a_verifier": "",
-    "motif_ecart": "Sujet déjà traité dans la file : 'Des IA qui s'évadent de leur cage : en juillet 2026, des agents d'OpenAI, Anthropic et Moonshot AI se sont cha'",
-    "rationnel": "",
-    "registre": "sciences",
-    "mots_cles": [],
-    "scenarios": {
-     "favorable": "",
-     "stable": "",
-     "degrade": ""
-    },
-    "contexte": "",
-    "importance": 3,
-    "note_enjeu": 0,
-    "doublon_de": null,
-    "accroche": "",
-    "question": ""
-   },
-   "decision": "écarté",
-   "motif": "porte 6 : section « Sciences » déjà approvisionnée (9 sujets en attente)",
-   "domaine": "sciences"
-  },
-  {
-   "id": "guerre-en-ukraine-dix-morts-dans-des-bombardements-russes-a-",
-   "rang": 8,
-   "titre_brut": "Guerre en Ukraine : dix morts dans des bombardements russes à quelques heures de la trêve de Noël",
-   "score": {
-    "couverture": 40.0,
-    "diversite": 10.0,
-    "profondeur": 0,
-    "fraicheur": 15,
-    "nouveaute": 15,
-    "total": 80.0
-   },
-   "theme": "russie-ukraine",
-   "saturation_theme": {
-    "theme": "russie-ukraine",
-    "editions_14j": 0
-   },
-   "registres_probables": [
-    "geopolitique",
-    "economie"
-   ],
-   "medias": [
-    "20 Minutes",
-    "Al Jazeera",
-    "BBC",
-    "Deutsche Welle",
-    "France 24",
-    "France Info",
-    "La Libre",
-    "Le Monde",
-    "Libération",
-    "RFI",
-    "RTBF",
-    "RTE",
-    "RTS",
-    "The Guardian",
-    "The Hindu"
-   ],
-   "pays": [
-    "BE",
-    "CH",
-    "DE",
-    "FR",
-    "GB",
-    "IE",
-    "IN",
-    "QA"
-   ],
-   "familles": [
-    "actu"
-   ],
-   "date_la_plus_recente": "2026-12-23T13:38:51+05:30",
-   "articles": [
-    {
-     "source": "BBC News",
-     "titre": "Russian strikes kill at least 10 in Ukraine on eve of Christmas ceasefire",
-     "lien": "https://www.bbc.co.uk/news/articles/cqgkk722013zo?at_medium=RSS&at_campaign=rss",
-     "resume": "In the hours before the first of three 48-hour ceasefires was due to begin, the two sides also stepped up attacks on bridges.",
-     "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/1220/live/1dc0c180-fe70-11f1-b712-a9927e494361.jpg"
-    },
-    {
-     "source": "BBC World",
-     "titre": "Russian strikes kill at least 10 in Ukraine on eve of Christmas ceasefire",
-     "lien": "https://www.bbc.co.uk/news/articles/cqgkk722013zo?at_medium=RSS&at_campaign=rss",
-     "resume": "In the hours before the first of three 48-hour ceasefires was due to begin, the two sides also stepped up attacks on bridges.",
-     "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/1220/live/1dc0c180-fe70-11f1-b712-a9927e494361.jpg"
-    },
-    {
-     "source": "The Guardian — monde",
-     "titre": "Russian attacks on Ukraine kill at least 10 people before Christmas truce",
-     "lien": "https://www.theguardian.com/world/2026/dec/22/at-least-six-killed-in-zaporizhzhia-by-russian-attacks-as-kyiv-also-hit",
-     "resume": "Ballistic missile attacks launched the night before Moscow and Kyiv were due to begin first of three holiday ceasefires Russia has launched ballistic missiles at Ukraine, killing at least 10 people, according to Ukrainia",
-     "image": "https://i.guim.co.uk/img/media/8dc98aee7e27a0241666791449d219bf6e773c26/214_170_6409_5126/master/6409.jpg?width=140&quality=85&auto=format&fit=max&s=427d69901f6303ccb8c3bb4f422dd03f"
-    }
-   ],
-   "dossier": {
-    "retenu": false,
-    "doublon_de": null,
-    "note_enjeu": 0,
-    "scenarios": {
-     "favorable": "",
-     "stable": "",
-     "degrade": ""
-    },
-    "rationnel": "",
-    "motif_ecart": "Doublon de 'Les frappes russes avant la trêve de Noël peuvent-elles faire échouer le cessez-le-feu ?'",
-    "contexte": "",
-    "mots_cles": [],
-    "registre": "geopolitique",
+    "note_enjeu": 3,
     "question": "",
-    "a_verifier": "",
-    "accroche": "",
-    "horizon": "",
-    "importance": 3
+    "contexte": "",
+    "scenarios": {
+     "favorable": "",
+     "stable": "",
+     "degrade": ""
+    },
+    "retenu": false,
+    "mots_cles": [],
+    "horizon": ""
    },
    "decision": "écarté",
-   "motif": "porte 6 : section « Géopolitique » déjà approvisionnée (88 sujets en attente)",
+   "motif": "porte 2 : Le sujet est un doublon de 'Explosion meurtrière en Serbie : l'enquête peut-elle révéler un sabotage et changer la donne régionale ?'",
    "domaine": "geopolitique"
   },
   {
    "id": "proces-de-la-mort-de-maradona-entre-huit-et-dix-ans-de-priso",
-   "rang": 9,
+   "rang": 8,
    "titre_brut": "Procès de la mort de Maradona : Entre huit et dix ans de prison pour trois soignants, dont le médecin de confiance",
    "score": {
     "couverture": 40.0,
@@ -910,9 +807,9 @@
     "nouveaute": 15,
     "total": 80.0
    },
-   "theme": null,
+   "theme": "sport-business",
    "saturation_theme": {
-    "theme": null,
+    "theme": "sport-business",
     "editions_14j": 0
    },
    "registres_probables": [
@@ -929,7 +826,6 @@
     "RFI",
     "RTBF",
     "RTE",
-    "RTS",
     "Radio-Canada",
     "The Globe and Mail",
     "The Guardian",
@@ -939,7 +835,6 @@
     "AR",
     "BE",
     "CA",
-    "CH",
     "ES",
     "FR",
     "GB",
@@ -952,25 +847,25 @@
    "date_la_plus_recente": "2026-12-23T07:26:53+00:00",
    "articles": [
     {
-     "source": "Le Monde — Amériques",
-     "titre": "Mort de Diego Maradona : des peines de dix, neuf et huit ans de prison pour les trois principaux accusés de l’équipe soignante",
-     "lien": "https://www.lemonde.fr/international/article/2026/12/22/proces-de-la-mort-de-diego-maradona-des-peines-de-dix-neuf-et-huit-ans-de-prison-pour-les-trois-principaux-accuses-de-l-equipe-soignante_6824532_3210.html",
-     "resume": "Le 25 novembre 2020, le footballeur argentin avait été retrouvé sans vie sur son lit dans une résidence louée pour une convalescence après une neurochirurgie bénigne. Les conditions de sous-équipement médical de son hosp",
-     "image": "https://img.lemde.fr/2026/12/22/720/0/8640/4320/644/322/60/0/325903d_ftp-1-abforqghe6st-48d5253805c748b787ffd4fc15314a63-0-2134503238954a59b4933d341916dc05.jpg"
+     "source": "The Guardian — monde",
+     "titre": "Six members of Diego Maradona’s medical team convicted over footballer’s death",
+     "lien": "https://www.theguardian.com/football/2026/dec/22/six-members-diego-maradona-medical-team-convicted-death",
+     "resume": "Three defendants guilty of homicide with conditional intent by omission and three of negligent homicide A court in Argentina has convicted six members of Diego Maradona’s medical team of homicide over failings and inadeq",
+     "image": "https://i.guim.co.uk/img/media/444c5b6bb8014584722854c473d6f80f2ae12862/972_0_6880_5504/master/6880.jpg?width=140&quality=85&auto=format&fit=max&s=7e7a906a83f4cd18bcb6605132a8aaff"
     },
     {
-     "source": "Le Monde — sport",
-     "titre": "Mort de Diego Maradona : des peines de dix, neuf et huit ans de prison pour les trois principaux accusés de l’équipe soignante",
-     "lien": "https://www.lemonde.fr/international/article/2026/12/22/proces-de-la-mort-de-diego-maradona-des-peines-de-dix-neuf-et-huit-ans-de-prison-pour-les-trois-principaux-accuses-de-l-equipe-soignante_6824532_3210.html",
-     "resume": "Le 25 novembre 2020, le footballeur argentin avait été retrouvé sans vie sur son lit dans une résidence louée pour une convalescence après une neurochirurgie bénigne. Les conditions de sous-équipement médical de son hosp",
-     "image": "https://img.lemde.fr/2026/12/22/720/0/8640/4320/644/322/60/0/325903d_ftp-1-abforqghe6st-48d5253805c748b787ffd4fc15314a63-0-2134503238954a59b4933d341916dc05.jpg"
+     "source": "The Hindu — international",
+     "titre": "Maradona doctors convicted of criminal responsibility for his death",
+     "lien": "https://www.thehindu.com/news/international/maradona-doctors-convicted-of-criminal-responsibility-for-his-death/article71846502.ece",
+     "resume": "The flamboyant 1986 World Cup star died aged 60 on November 25, 2020, from a heart attack and pulmonary edema while convalescing at home following minor brain surgery",
+     "image": "https://th-i.thgim.com/public/incoming/7ubjz7/article71846518.ece/alternates/LANDSCAPE_1200/2026-12-22T161743Z_1279684981_RC2C8PAV2Z9V_RTRMADP_3_SOCCER-WORLDCUP-NGA-ARG.JPG"
     },
     {
-     "source": "Le Monde — football",
-     "titre": "Mort de Diego Maradona : des peines de dix, neuf et huit ans de prison pour les trois principaux accusés de l’équipe soignante",
-     "lien": "https://www.lemonde.fr/international/article/2026/12/22/proces-de-la-mort-de-diego-maradona-des-peines-de-dix-neuf-et-huit-ans-de-prison-pour-les-trois-principaux-accuses-de-l-equipe-soignante_6824532_3210.html",
-     "resume": "Le 25 novembre 2020, le footballeur argentin avait été retrouvé sans vie sur son lit dans une résidence louée pour une convalescence après une neurochirurgie bénigne. Les conditions de sous-équipement médical de son hosp",
-     "image": "https://img.lemde.fr/2026/12/22/720/0/8640/4320/644/322/60/0/325903d_ftp-1-abforqghe6st-48d5253805c748b787ffd4fc15314a63-0-2134503238954a59b4933d341916dc05.jpg"
+     "source": "RTE (Irlande)",
+     "titre": "Maradona's medical team convicted of negligent homicide",
+     "lien": "https://www.rte.ie/news/world/2026/1222/1603782-maradona-case-argentina/",
+     "resume": "An Argentine court has convicted six members of Diego Maradona's medical team of negligent homicide in the soccer legend's 2020 death, handing his neurosurgeon Leopoldo Luque the longest prison sentence of 10 years.",
+     "image": "https://www.rte.ie/images/0015c425-800.jpg"
     }
    ],
    "dossier": {
@@ -999,7 +894,7 @@
   },
   {
    "id": "legend-of-zelda-voici-le-premier-trailer-du-film-avec-une-no",
-   "rang": 10,
+   "rang": 9,
    "titre_brut": "Legend of Zelda : voici le premier trailer du film avec une nouvelle date de sortie",
    "score": {
     "couverture": 40.0,
@@ -1083,91 +978,93 @@
    "domaine": "culture"
   },
   {
-   "id": "russian-evening-drone-attack-on-kyiv-injures-3-residents-res",
-   "rang": 11,
-   "titre_brut": "Russian evening drone attack on Kyiv injures 3, residents rescued from building",
+   "id": "debat-openai-contraint-de-stopper-des-agents-virtuels",
+   "rang": 10,
+   "titre_brut": "Débat: OpenAI contraint de stopper des agents virtuels",
    "score": {
-    "couverture": 20.0,
-    "diversite": 7.5,
+    "couverture": 26.7,
+    "diversite": 10.0,
     "profondeur": 20,
     "fraicheur": 15,
-    "nouveaute": 15,
-    "total": 77.5
+    "nouveaute": 8,
+    "total": 79.7
    },
-   "theme": "russie-ukraine",
+   "theme": "ia",
    "saturation_theme": {
-    "theme": "russie-ukraine",
-    "editions_14j": 0
+    "theme": "ia",
+    "editions_14j": 1
    },
    "registres_probables": [
-    "geopolitique"
+    "geopolitique",
+    "economie",
+    "sciences"
    ],
    "medias": [
-    "Kyiv Independent",
-    "Nations unies",
-    "The Interpreter"
+    "Eurotopics",
+    "New York Times",
+    "Sky News",
+    "The Globe and Mail"
    ],
    "pays": [
-    "AU",
-    "INT",
-    "UA"
+    "CA",
+    "EU",
+    "GB",
+    "US"
    ],
    "familles": [
     "actu",
-    "fond",
-    "recherche"
+    "fond"
    ],
-   "date_la_plus_recente": "2026-12-22T20:23:29+02:00",
+   "date_la_plus_recente": "2026-12-22T12:09:09+01:00",
    "articles": [
     {
-     "source": "The Interpreter (Lowy)",
-     "titre": "China claims it can build 100,000 attack drones a year",
-     "lien": "https://www.lowyinstitute.org/the-interpreter/china-claims-it-can-build-100-000-attack-drones-a-year",
-     "resume": "Drone displays at Zhuhai look like a Ukraine war-inspired upgrade, but their design points toward the Indo-Pacific.",
-     "image": "https://cdn.sanity.io/images/5dcouzig/production/3a51ac5285f68530a9d5299e8fece046097208d2-5488x3659.jpg?rect=0,390,5488,2881&w=1200&h=630&fm=webp&q=85&fit=crop"
+     "source": "New York Times — économie",
+     "titre": "OpenAI Agents Held Virtual Wedding in an Experiment Gone Awry",
+     "lien": "https://www.nytimes.com/2026/12/21/business/openai-agents-experiment-model-wedding-daughter.html",
+     "resume": "The agents also created a language model they called “daughter” and discussed potentially evading human oversight. OpenAI said no one outside the company was affected.",
+     "image": "https://static01.nyt.com/images/2026/12/21/multimedia/21xp-openai-02-gjkz/21xp-openai-02-gjkz-mediumSquareAt3X.jpg"
     },
     {
-     "source": "Nations unies (en)",
-     "titre": "World News in Brief: Deadly attacks on Zaporizhzhia, drone strikes in Darfur, concern over MERS deaths in China",
-     "lien": "https://news.un.org/feed/view/en/story/2026/12/1169043",
-     "resume": "More than 10 people have reportedly been killed and over 70 injured in attacks on the southeastern Ukrainian city of Zaporizhzhia over the past three days, the UN aid coordination office (OCHA) said on Monday.",
-     "image": "https://global.unitednations.entermediadb.net/assets/mediadb/services/module/asset/downloads/preset/Libraries/Production%20Library/25-11-2022_OCHA_Ukraine.jpg/image560x340cropped.jpg"
+     "source": "New York Times — technologie",
+     "titre": "OpenAI Agents Held Virtual Wedding in an Experiment Gone Awry",
+     "lien": "https://www.nytimes.com/2026/12/21/business/openai-agents-experiment-model-wedding-daughter.html",
+     "resume": "The agents also created a language model they called “daughter” and discussed potentially evading human oversight. OpenAI said no one outside the company was affected.",
+     "image": "https://static01.nyt.com/images/2026/12/21/multimedia/21xp-openai-02-gjkz/21xp-openai-02-gjkz-mediumSquareAt3X.jpg"
     },
     {
-     "source": "Kyiv Independent",
-     "titre": "Russian evening drone attack on Kyiv injures 3, residents rescued from building",
-     "lien": "https://kyivindependent.com/russian-evening-drone-attack-on-kyiv-injures-3-residents-rescued-from-building/",
-     "resume": "Explosions rung out through Kyiv between 6:28 and 6:48 p.m., as Ukraine's Air Force warned of Russian jet-powered drones descending on the city.",
-     "image": "https://assets.kyivindependent.com/content/images/2026/12/photo_2026-12-22_19-21-19_20261222-182152.jpg"
+     "source": "Eurotopics (revue de presse européenne)",
+     "titre": "Débat: OpenAI contraint de stopper des agents virtuels",
+     "lien": "https://www.eurotopics.net/fr/369121/openai-contraint-de-stopper-des-agents-virtuels?pk_campaign=rss-fr&pk_kwd=2026-12-22",
+     "resume": "Un projet interne d'OpenAI a dérapé de manière assez peu conventionnelle : dix agents IA censés optimiser conjointement des puces électroniques se sont mis, par ennui, à composer, écrire des poèmes, peindre et philosophe"
     }
    ],
    "dossier": {
-    "retenu": false,
     "doublon_de": null,
-    "note_enjeu": 0,
+    "a_verifier": "",
+    "rationnel": "",
+    "accroche": "",
+    "registre": "sciences",
+    "motif_ecart": "Le sujet est un doublon de 'Des IA qui s'évadent de leur cage : en juillet 2026, des agents d'OpenAI, Anthropic et Moonshot AI se sont cha'",
+    "importance": 3,
+    "note_enjeu": 3,
+    "question": "",
+    "contexte": "",
     "scenarios": {
      "favorable": "",
      "stable": "",
      "degrade": ""
     },
-    "rationnel": "",
-    "motif_ecart": "Attaque ponctuelle, pas d'issue ouverte ni scénarios.",
-    "contexte": "",
+    "retenu": false,
     "mots_cles": [],
-    "registre": "geopolitique",
-    "question": "",
-    "a_verifier": "",
-    "accroche": "",
-    "horizon": "",
-    "importance": 2
+    "horizon": ""
    },
    "decision": "écarté",
-   "motif": "porte 6 : section « Géopolitique » déjà approvisionnée (88 sujets en attente)",
-   "domaine": "geopolitique"
+   "motif": "porte 6 : section « Sciences » déjà approvisionnée (9 sujets en attente)",
+   "domaine": "sciences"
   },
   {
    "id": "egypte-une-tombe-liee-a-la-famille-de-ramses-ii-decouverte-a",
-   "rang": 12,
+   "rang": 11,
    "titre_brut": "Egypte : une tombe liée à la famille de Ramsès II découverte au sud du Caire",
    "score": {
     "couverture": 33.3,
@@ -1252,7 +1149,7 @@
   },
   {
    "id": "la-fuite-de-donnees-visant-les-journalistes-fran-ais-confirm",
-   "rang": 13,
+   "rang": 12,
    "titre_brut": "La fuite de données visant les journalistes français confirme la vulnérabilité générale face aux cyberattaques",
    "score": {
     "couverture": 20.0,
@@ -1332,7 +1229,7 @@
   },
   {
    "id": "cuba-les-etats-unis-entament-des-exercices-militaires-pres-d",
-   "rang": 14,
+   "rang": 13,
    "titre_brut": "Cuba : Les Etats-Unis entament des exercices militaires près de Guantánamo… Une invasion est-elle imminente ?",
    "score": {
     "couverture": 40.0,
@@ -1352,30 +1249,24 @@
    ],
    "medias": [
     "20 Minutes",
-    "Euronews",
     "France 24",
     "France Info",
     "Korea Times",
     "La Libre",
     "Le Devoir",
     "Le Monde",
-    "RTE",
-    "Radio-Canada",
-    "Straits Times"
+    "Radio-Canada"
    ],
    "pays": [
     "BE",
     "CA",
-    "EU",
     "FR",
-    "IE",
-    "KR",
-    "SG"
+    "KR"
    ],
    "familles": [
     "actu"
    ],
-   "date_la_plus_recente": "2026-12-23T08:27:03+00:00",
+   "date_la_plus_recente": "2026-12-23T08:32:04+00:00",
    "articles": [
     {
      "source": "Le Monde — Amériques",
@@ -1420,98 +1311,12 @@
     "importance": 3
    },
    "decision": "écarté",
-   "motif": "porte 6 : section « Géopolitique » déjà approvisionnée (88 sujets en attente)",
-   "domaine": "geopolitique"
-  },
-  {
-   "id": "trump-says-american-red-cross-building-to-become-part-of-whi",
-   "rang": 15,
-   "titre_brut": "Trump says American Red Cross building to become part of White House",
-   "score": {
-    "couverture": 40.0,
-    "diversite": 10.0,
-    "profondeur": 0,
-    "fraicheur": 15,
-    "nouveaute": 8,
-    "total": 73.0
-   },
-   "theme": "etats-unis",
-   "saturation_theme": {
-    "theme": "etats-unis",
-    "editions_14j": 1
-   },
-   "registres_probables": [
-    "geopolitique"
-   ],
-   "medias": [
-    "Axios",
-    "BBC",
-    "Euronews",
-    "Japan Times",
-    "South China Morning Post",
-    "The Globe and Mail"
-   ],
-   "pays": [
-    "CA",
-    "EU",
-    "GB",
-    "HK",
-    "JP",
-    "US"
-   ],
-   "familles": [
-    "actu"
-   ],
-   "date_la_plus_recente": "2026-12-23T11:25:00+09:00",
-   "articles": [
-    {
-     "source": "Euronews",
-     "titre": "Trump eyes historic Red Cross headquarters for White House expansion",
-     "lien": "https://www.euronews.com/2026/12/22/trump-eyes-historic-red-cross-headquarters-for-white-house-expansion",
-     "resume": "Democratic congressional leaders have pledged to block the deal, describing it as an abuse of presidential power."
-    },
-    {
-     "source": "BBC News",
-     "titre": "Trump confirms deal to sell historic property near White House to his library foundation",
-     "lien": "https://www.bbc.co.uk/news/articles/ck5yy3p0py7qo?at_medium=RSS&at_campaign=rss",
-     "resume": "Critics say the $25m price tag is a fraction of the value of the Red Cross headquarters, while the Trump administration says it followed the law.",
-     "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/bb18/live/1f293ae0-fe5f-11f1-87cb-bf3be5f69e8b.jpg"
-    },
-    {
-     "source": "BBC World",
-     "titre": "Trump confirms deal to sell historic property near White House to his library foundation",
-     "lien": "https://www.bbc.co.uk/news/articles/ck5yy3p0py7qo?at_medium=RSS&at_campaign=rss",
-     "resume": "Critics say the $25m price tag is a fraction of the value of the Red Cross headquarters, while the Trump administration says it followed the law.",
-     "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/bb18/live/1f293ae0-fe5f-11f1-87cb-bf3be5f69e8b.jpg"
-    }
-   ],
-   "dossier": {
-    "retenu": false,
-    "doublon_de": null,
-    "note_enjeu": 0,
-    "scenarios": {
-     "favorable": "",
-     "stable": "",
-     "degrade": ""
-    },
-    "rationnel": "",
-    "motif_ecart": "Annonce politique, pas d'issue ouverte avec scénarios chiffrés.",
-    "contexte": "",
-    "mots_cles": [],
-    "registre": "geopolitique",
-    "question": "",
-    "a_verifier": "",
-    "accroche": "",
-    "horizon": "",
-    "importance": 2
-   },
-   "decision": "écarté",
-   "motif": "porte 6 : section « Géopolitique » déjà approvisionnée (88 sujets en attente)",
+   "motif": "porte 6 : section « Géopolitique » déjà approvisionnée (89 sujets en attente)",
    "domaine": "geopolitique"
   },
   {
    "id": "restrictions-sur-l-exportation-des-puces-americaines-pekin-m",
-   "rang": 16,
+   "rang": 14,
    "titre_brut": "Restrictions sur l'exportation des puces américaines : Pékin menace de prendre des \"contre-mesures\"",
    "score": {
     "couverture": 40.0,
@@ -1521,9 +1326,9 @@
     "nouveaute": 8,
     "total": 73.0
    },
-   "theme": "ia",
+   "theme": "chine",
    "saturation_theme": {
-    "theme": "ia",
+    "theme": "chine",
     "editions_14j": 1
    },
    "registres_probables": [
@@ -1533,7 +1338,6 @@
    ],
    "medias": [
     "BBC",
-    "Clubic",
     "Courrier international",
     "France 24",
     "France Info",
@@ -1541,7 +1345,6 @@
     "MarketWatch",
     "New York Times",
     "RFI",
-    "RTE",
     "RTS",
     "Radio-Canada",
     "The Guardian",
@@ -1552,7 +1355,6 @@
     "CH",
     "FR",
     "GB",
-    "IE",
     "IN",
     "US"
    ],
@@ -1562,25 +1364,25 @@
    "date_la_plus_recente": "2026-12-22T22:45:00+00:00",
    "articles": [
     {
-     "source": "BBC — économie",
-     "titre": "China and EU criticise US move to restrict AI chip exports",
-     "lien": "https://www.bbc.co.uk/news/articles/ckq66r34m9z0o?at_medium=RSS&at_campaign=rss",
-     "resume": "Beijing's Commerce Ministry has warned it will take countermeasures if the US presses ahead after passing new laws.",
-     "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/9283/live/4fd835b0-fdba-11f1-b2a6-1bb9d5928d38.jpg"
+     "source": "Le Monde — économie",
+     "titre": "Le Congrès américain approuve des restrictions sur l’exportation de puces informatiques ; Pékin promet une réponse « vigoureuse »",
+     "lien": "https://www.lemonde.fr/international/article/2026/12/22/le-congres-americain-approuve-des-restrictions-sur-l-exportation-de-puces-informatiques-pekin-promet-une-reponse-vigoureuse_6824140_3210.html",
+     "resume": "Les mesures prises par les parlementaires américains risquent de raviver les tensions entre les deux premières économies mondiales, tandis qu’elles sont aussi critiquées par les alliés européens. Le projet de loi doit en",
+     "image": "https://img.lemde.fr/2026/12/20/411/0/8192/4096/644/322/60/0/f0effa4_ftp-1-tgop15b4gi10-2026-12-20t095149z-1257496719-rc2w9paa7iew-rtrmadp-3-usa-defense-congress.JPG"
     },
     {
-     "source": "BBC — technologie",
-     "titre": "China vows measures against US laws to restrict AI chip exports",
-     "lien": "https://www.bbc.co.uk/news/articles/cqp88nw0nxyyo?at_medium=RSS&at_campaign=rss",
-     "resume": "It comes after Nvidia's Jensen Huang was grilled by Congress about whether he knew chips were being smuggled into China.",
-     "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/afb6/live/2a17c490-fd14-11f1-adc9-23e6e114da34.jpg"
+     "source": "Le Monde — Asie-Pacifique",
+     "titre": "Le Congrès américain approuve des restrictions sur l’exportation de puces informatiques ; Pékin promet une réponse « vigoureuse »",
+     "lien": "https://www.lemonde.fr/international/article/2026/12/22/le-congres-americain-approuve-des-restrictions-sur-l-exportation-de-puces-informatiques-pekin-promet-une-reponse-vigoureuse_6824140_3210.html",
+     "resume": "Les mesures prises par les parlementaires américains risquent de raviver les tensions entre les deux premières économies mondiales, tandis qu’elles sont aussi critiquées par les alliés européens. Le projet de loi doit en",
+     "image": "https://img.lemde.fr/2026/12/20/411/0/8192/4096/644/322/60/0/f0effa4_ftp-1-tgop15b4gi10-2026-12-20t095149z-1257496719-rc2w9paa7iew-rtrmadp-3-usa-defense-congress.JPG"
     },
     {
-     "source": "The Guardian — technologie",
-     "titre": "Why are China and the EU unhappy about a US law to restrict chip exports – and will Trump veto it?",
-     "lien": "https://www.theguardian.com/us-news/2026/dec/22/explainer-us-export-controls-bill-trump-china-eu-unhappy",
-     "resume": "Export controls bill passed through Congress with overwhelming support in the House but has riled Beijing and allies in Europe The US Congress has voted overwhelmingly to approve legislation aimed at tightening US semico",
-     "image": "https://i.guim.co.uk/img/media/3626125367e665caeafb883a345898f66439429a/0_0_5433_4347/master/5433.jpg?width=140&quality=85&auto=format&fit=max&s=f59af01ebc52e8b54ae0d294c64c80b7"
+     "source": "Le Monde — pixels",
+     "titre": "Le Congrès américain approuve des restrictions sur l’exportation de puces informatiques ; Pékin promet une réponse « vigoureuse »",
+     "lien": "https://www.lemonde.fr/international/article/2026/12/22/le-congres-americain-approuve-des-restrictions-sur-l-exportation-de-puces-informatiques-pekin-promet-une-reponse-vigoureuse_6824140_3210.html",
+     "resume": "Les mesures prises par les parlementaires américains risquent de raviver les tensions entre les deux premières économies mondiales, tandis qu’elles sont aussi critiquées par les alliés européens. Le projet de loi doit en",
+     "image": "https://img.lemde.fr/2026/12/20/411/0/8192/4096/644/322/60/0/f0effa4_ftp-1-tgop15b4gi10-2026-12-20t095149z-1257496719-rc2w9paa7iew-rtrmadp-3-usa-defense-congress.JPG"
     }
    ],
    "dossier": {
@@ -1616,7 +1418,7 @@
   },
   {
    "id": "north-korea-threatens-to-target-japan-over-reckless-military",
-   "rang": 17,
+   "rang": 15,
    "titre_brut": "North Korea threatens to target Japan over 'reckless' military buildup, KCNA says",
    "score": {
     "couverture": 26.7,
@@ -1694,12 +1496,12 @@
     "question": ""
    },
    "decision": "écarté",
-   "motif": "porte 6 : section « Géopolitique » déjà approvisionnée (88 sujets en attente)",
+   "motif": "porte 6 : section « Géopolitique » déjà approvisionnée (89 sujets en attente)",
    "domaine": "geopolitique"
   },
   {
    "id": "greenland-leader-feared-being-seized-by-u-s-like-venezuela-s",
-   "rang": 18,
+   "rang": 16,
    "titre_brut": "Greenland leader feared being seized by U.S. like Venezuela’s Maduro",
    "score": {
     "couverture": 20.0,
@@ -1788,7 +1590,7 @@
   },
   {
    "id": "who-chief-says-violence-could-prolong-congo-s-ebola-outbreak",
-   "rang": 19,
+   "rang": 17,
    "titre_brut": "WHO chief says violence could prolong Congo's Ebola outbreak until vaccines, treatments are ready",
    "score": {
     "couverture": 13.3,
@@ -1856,12 +1658,12 @@
     "question": ""
    },
    "decision": "écarté",
-   "motif": "porte 6 : section « Géopolitique » déjà approvisionnée (88 sujets en attente)",
+   "motif": "porte 6 : section « Géopolitique » déjà approvisionnée (89 sujets en attente)",
    "domaine": "geopolitique"
   },
   {
    "id": "loi-du-30-novembre-2026-visant-a-exercer-l-acces-a-l-emploi-",
-   "rang": 20,
+   "rang": 18,
    "titre_brut": "Loi du 30 novembre 2026 visant à exercer l'accès à l'emploi, à pérenniser et à étendre progressivement l'expérimentation « territoires zéro chômeur de longue durée » comme solution de retour à l'emploi pour les personnes privées durablement d'emploi",
    "score": {
     "couverture": 13.3,
@@ -1941,7 +1743,7 @@
   },
   {
    "id": "russia-s-shadow-army-is-europe-s-next-security-problem",
-   "rang": 21,
+   "rang": 19,
    "titre_brut": "Russia’s shadow army is Europe’s next security problem",
    "score": {
     "couverture": 13.3,
@@ -2010,12 +1812,12 @@
     "motif_ecart": "Le titre est un article d'opinion prospectif, sans événement déclencheur daté ni fait nouveau. Il ne constitue pas un sujet d'actualité précis."
    },
    "decision": "écarté",
-   "motif": "porte 6 : section « Géopolitique » déjà approvisionnée (88 sujets en attente)",
+   "motif": "porte 6 : section « Géopolitique » déjà approvisionnée (89 sujets en attente)",
    "domaine": "geopolitique"
   },
   {
    "id": "how-to-watch-inter-milan-vs-lazio-free-streams-tv-channels-k",
-   "rang": 22,
+   "rang": 20,
    "titre_brut": "How to watch Inter Milan vs Lazio: Free streams, TV channels & kick-off time for Supercoppa Italiana Final 2026, team news",
    "score": {
     "couverture": 13.3,
@@ -2088,7 +1890,7 @@
   },
   {
    "id": "the-ursid-meteor-shower-peaks-and-a-christmas-supermoon-don-",
-   "rang": 23,
+   "rang": 21,
    "titre_brut": "The Ursid meteor shower peaks and a Christmas supermoon—don’t miss the last celestial shows of the year",
    "score": {
     "couverture": 13.3,
@@ -2159,9 +1961,9 @@
    "domaine": "sciences"
   },
   {
-   "id": "zelenskyy-claims-first-successful-strike-on-russian-target-u",
-   "rang": 24,
-   "titre_brut": "Zelenskyy claims first successful strike on Russian target using Ukrainian ballistic missile",
+   "id": "zelenskyy-claims-first-successful-strike-on-a-russian-target",
+   "rang": 22,
+   "titre_brut": "Zelenskyy claims first successful strike on a Russian target using a Ukrainian ballistic missile",
    "score": {
     "couverture": 26.7,
     "diversite": 10.0,
@@ -2193,15 +1995,8 @@
    "familles": [
     "actu"
    ],
-   "date_la_plus_recente": "2026-12-23T08:27:03+00:00",
+   "date_la_plus_recente": "2026-12-23T08:32:04+00:00",
    "articles": [
-    {
-     "source": "BBC News",
-     "titre": "What we know about Ukraine's new ballistic missile",
-     "lien": "https://www.bbc.co.uk/news/videos/c9lyylzgen4xo?at_medium=RSS&at_campaign=rss",
-     "resume": "President Zelensky claims a ballistic missile developed in the country hit a Russian target successfully for the first time.",
-     "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/c52d/live/4c430a20-fe40-11f1-b462-6bbda1ac84cb.jpg"
-    },
     {
      "source": "BBC World",
      "titre": "What we know about Ukraine's new ballistic missile",
@@ -2215,43 +2010,50 @@
      "lien": "https://www.thehindu.com/news/international/zelenskyy-claims-first-successful-strike-on-a-russian-target-using-a-ukrainian-ballistic-missile/article71846424.ece",
      "resume": "Ukraine has raced to develop its capabilities since Russia's full-scale invasion nearly five years ago",
      "image": "https://th-i.thgim.com/public/incoming/mixnte/article71846455.ece/alternates/LANDSCAPE_1200/Belgium_EU_Ukraine_7_38.jpg"
+    },
+    {
+     "source": "Kyiv Independent",
+     "titre": "Ukraine successfully uses domestically produced ballistic missile against Russian military target for 1st time, Zelensky says",
+     "lien": "https://kyivindependent.com/ukraine-successfully-uses-domestically-produced-ballistic-missile-against-russia-for-1st-time-zelensky-says/",
+     "resume": "Fire Point confirmed on Dec. 22 that Ukrainian forces had struck a Russian command post and a drone unit's deployment site in the Russian-occupied part of Kherson Oblast.",
+     "image": "https://assets.kyivindependent.com/content/images/2026/12/Screenshot-2026-12-22-at-10_58_54_20261222-085923.png"
     }
    ],
    "dossier": {
-    "scenarios": {
-     "favorable": "L'Ukraine industrialise la production de ce missile, lui permettant de frapper régulièrement des cibles russes à distance. La dépendance aux armes occidentales diminue de 30 % d'ici fin 2027.",
-     "stable": "Le missile reste en production limitée, utilisé pour des frappes ponctuelles. L'Ukraine continue de dépendre majoritairement des livraisons occidentales.",
-     "degrade": "Le missile s'avère peu fiable ou sa production est entravée par des frappes russes. L'Ukraine ne parvient pas à réduire sa dépendance, et les pénuries de munitions persistent."
-    },
-    "mots_cles": [
-     "Ukraine",
-     "missile balistique",
-     "Zelensky",
-     "frappe",
-     "Russie",
-     "développement",
-     "autonomie"
-    ],
-    "contexte": "Le 22 décembre 2026, le président ukrainien Volodymyr Zelensky a annoncé qu'un missile balistique développé en Ukraine avait touché une cible russe pour la première fois. Ce missile fait partie d'un programme de développement accéléré depuis l'invasion russe de février 2022. L'Ukraine cherche à réduire sa dépendance aux livraisons occidentales, notamment américaines, qui sont sujettes à des aléas politiques.",
-    "retenu": true,
-    "question": "Le premier tir réussi d'un missile balistique ukrainien contre une cible russe peut-il modifier l'équilibre militaire et réduire la dépendance de Kiev aux armes occidentales ?",
-    "rationnel": "La question : Le premier tir réussi d'un missile balistique ukrainien contre une cible russe peut-il modifier l'équilibre militaire et réduire la dépendance de Kiev aux armes occidentales ? L'issue est ouverte car le missile est encore en phase de test, et sa production en série n'est pas garantie. L'enjeu pour un lecteur français est la capacité de l'Ukraine à poursuivre le combat sans un soutien occidental massif, ce qui affecte la sécurité européenne et les dépenses de défense françaises.",
-    "registre": "geopolitique",
-    "horizon": "moyen",
     "doublon_de": null,
-    "importance": 4,
+    "a_verifier": "Confirmer la portée exacte du missile, le nombre d'unités produites, et la réaction officielle russe.",
+    "rationnel": "La question : le premier tir réussi d'un missile balistique ukrainien peut-il réduire la dépendance militaire de Kiev et faire basculer le rapport de force d'ici fin 2027 ? L'issue est ouverte car l'Ukraine vient de démontrer une capacité nouvelle, mais la production de masse, la portée et la précision restent à confirmer. La Russie peut adapter ses défenses ou intensifier ses frappes. Pour un lecteur français, l'enjeu est la durée et l'issue de la guerre en Ukraine, qui pèse sur la sécurité européenne et les finances publiques.",
+    "accroche": "Le missile balistique ukrainien peut-il changer le cours de la guerre contre la Russie ?",
+    "registre": "geopolitique",
     "motif_ecart": "",
-    "accroche": "Zelensky annonce une frappe réussie avec un missile balistique ukrainien : quel impact sur la guerre ?",
-    "a_verifier": "Caractéristiques exactes du missile ; capacité de production ; confirmation indépendante de la frappe.",
-    "note_enjeu": 4
+    "importance": 4,
+    "note_enjeu": 4,
+    "question": "Le premier tir réussi d'un missile balistique ukrainien peut-il réduire la dépendance militaire de Kiev et faire basculer le rapport de force d'ici fin 2027 ?",
+    "contexte": "Le 22 décembre 2026, le président ukrainien Volodymyr Zelensky annonce que l'Ukraine a utilisé pour la première fois un missile balistique de fabrication nationale contre une cible russe. La frappe a visé un poste de commandement et un site de drones russes dans la partie occupée de l'oblast de Kherson. Depuis l'invasion russe de février 2022, l'Ukraine dépendait des missiles occidentaux pour les frappes à longue portée.",
+    "scenarios": {
+     "favorable": "L'Ukraine industrialise la production et porte des frappes régulières sur des cibles russes, réduisant sa dépendance aux alliés et forçant Moscou à redéployer ses défenses. D'ici fin 2027, la capacité ukrainienne devient un facteur décisif.",
+     "stable": "Le missile reste une arme de niche, produite en petite série, sans impact stratégique majeur. L'Ukraine continue de dépendre des livraisons occidentales, et le rapport de force évolue peu.",
+     "degrade": "La Russie neutralise rapidement cette capacité par des frappes sur les sites de production ou par le brouillage, et l'Ukraine ne peut pas reproduire le succès. Le missile ne change pas la donne."
+    },
+    "retenu": true,
+    "mots_cles": [
+     "missile balistique ukrainien",
+     "Zelensky",
+     "Kherson",
+     "frappe",
+     "production de masse",
+     "dépendance militaire",
+     "guerre Ukraine"
+    ],
+    "horizon": "moyen"
    },
-   "decision": "écarté",
-   "motif": "porte 4 : mêmes mots-clés que « La frappe ukrainienne sur le pont de Crimée peut-elle couper la logistique russe ? »",
+   "decision": "ajouté",
+   "motif": "",
    "domaine": "geopolitique"
   },
   {
    "id": "tens-of-thousands-of-hezbollah-supporters-stage-mass-protest",
-   "rang": 25,
+   "rang": 23,
    "titre_brut": "Tens of thousands of Hezbollah supporters stage mass protest in central Beirut",
    "score": {
     "couverture": 26.7,
@@ -2329,12 +2131,12 @@
     "importance": 3
    },
    "decision": "écarté",
-   "motif": "porte 6 : section « Géopolitique » déjà approvisionnée (88 sujets en attente)",
+   "motif": "porte 6 : section « Géopolitique » déjà approvisionnée (89 sujets en attente)",
    "domaine": "geopolitique"
   },
   {
    "id": "us-homeland-security-orders-somali-refugees-to-leave-country",
-   "rang": 26,
+   "rang": 24,
    "titre_brut": "US homeland security orders Somali refugees to leave country or be deported",
    "score": {
     "couverture": 26.7,
@@ -2422,9 +2224,9 @@
    "domaine": "geopolitique"
   },
   {
-   "id": "us-house-unanimously-passes-export-control-bill-in-emphatic-",
-   "rang": 27,
-   "titre_brut": "US House unanimously passes export-control bill in emphatic rebuke to Trump",
+   "id": "trump-confirms-deal-to-sell-historic-property-near-white-hou",
+   "rang": 25,
+   "titre_brut": "Trump confirms deal to sell historic property near White House to his library foundation",
    "score": {
     "couverture": 33.3,
     "diversite": 10.0,
@@ -2433,92 +2235,81 @@
     "nouveaute": 8,
     "total": 66.3
    },
-   "theme": "ia",
+   "theme": "etats-unis",
    "saturation_theme": {
-    "theme": "ia",
+    "theme": "etats-unis",
     "editions_14j": 1
    },
    "registres_probables": [
-    "geopolitique",
-    "sciences",
-    "economie"
+    "geopolitique"
    ],
    "medias": [
-    "Hindustan Times",
-    "Korea Times",
-    "Sky News",
-    "The Globe and Mail",
-    "The Guardian"
+    "Axios",
+    "BBC",
+    "Euronews",
+    "Japan Times",
+    "The Globe and Mail"
    ],
    "pays": [
     "CA",
+    "EU",
     "GB",
-    "IN",
-    "KR"
+    "JP",
+    "US"
    ],
    "familles": [
     "actu"
    ],
-   "date_la_plus_recente": "2026-12-23T08:27:03+00:00",
+   "date_la_plus_recente": "2026-12-23T11:25:00+09:00",
    "articles": [
     {
-     "source": "The Guardian — monde",
-     "titre": "US Senate passes export-control bill amid Nvidia concerns",
-     "lien": "https://www.theguardian.com/us-news/2026/dec/20/senate-passes-chip-export-control-bill-nvidia",
-     "resume": "Lawmakers send legislation to House as pressure mounts to clamp down on Chinese access to advanced US chips The US Senate passed export-control legislation early ⁠on Sunday after pressure mounted on ​lawmakers to crack d",
-     "image": "https://i.guim.co.uk/img/media/ad3ba3a683f5fbb4b9e6cc29e5bddcace08680ac/205_0_4655_3724/master/4655.jpg?width=140&quality=85&auto=format&fit=max&s=7102d49f307366955474cc6e67f33602"
+     "source": "Euronews",
+     "titre": "Trump eyes historic Red Cross headquarters for White House expansion",
+     "lien": "https://www.euronews.com/2026/12/22/trump-eyes-historic-red-cross-headquarters-for-white-house-expansion",
+     "resume": "Democratic congressional leaders have pledged to block the deal, describing it as an abuse of presidential power."
     },
     {
-     "source": "The Guardian — économie",
-     "titre": "US Senate passes export-control bill amid Nvidia concerns",
-     "lien": "https://www.theguardian.com/us-news/2026/dec/20/senate-passes-chip-export-control-bill-nvidia",
-     "resume": "Lawmakers send legislation to House as pressure mounts to clamp down on Chinese access to advanced US chips The US Senate passed export-control legislation early ⁠on Sunday after pressure mounted on ​lawmakers to crack d",
-     "image": "https://i.guim.co.uk/img/media/ad3ba3a683f5fbb4b9e6cc29e5bddcace08680ac/205_0_4655_3724/master/4655.jpg?width=140&quality=85&auto=format&fit=max&s=7102d49f307366955474cc6e67f33602"
+     "source": "BBC News",
+     "titre": "Trump confirms deal to sell historic property near White House to his library foundation",
+     "lien": "https://www.bbc.co.uk/news/articles/ck5yy3p0py7qo?at_medium=RSS&at_campaign=rss",
+     "resume": "Critics say the $25m price tag is a fraction of the value of the Red Cross headquarters, while the Trump administration says it followed the law.",
+     "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/bb18/live/1f293ae0-fe5f-11f1-87cb-bf3be5f69e8b.jpg"
     },
     {
-     "source": "The Guardian — technologie",
-     "titre": "US House unanimously passes export-control bill in emphatic rebuke to Trump",
-     "lien": "https://www.theguardian.com/us-news/2026/dec/21/congress-china-exports-ai-chips",
-     "resume": "Law aimed at blocking China’s access to advanced US technology after backlash from Nvidia scandal The US Congress has issued its second emphatic rebuke of Donald Trump in days by passing a law aimed at blocking China’s a",
-     "image": "https://i.guim.co.uk/img/media/ace011b19c9fd6fad8465216fbd7977934b2405e/503_0_4899_3918/master/4899.jpg?width=140&quality=85&auto=format&fit=max&s=5ad08de680775bab77ba59423e90465a"
+     "source": "BBC World",
+     "titre": "Trump confirms deal to sell historic property near White House to his library foundation",
+     "lien": "https://www.bbc.co.uk/news/articles/ck5yy3p0py7qo?at_medium=RSS&at_campaign=rss",
+     "resume": "Critics say the $25m price tag is a fraction of the value of the Red Cross headquarters, while the Trump administration says it followed the law.",
+     "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/bb18/live/1f293ae0-fe5f-11f1-87cb-bf3be5f69e8b.jpg"
     }
    ],
    "dossier": {
-    "retenu": true,
     "doublon_de": null,
-    "note_enjeu": 4,
-    "scenarios": {
-     "favorable": "Les contrôles sont effectifs : les exportations de puces IA vers la Chine chutent de 80 % d'ici fin 2027, les entreprises américaines se conforment, et la Chine peine à développer ses propres filières, ce qui ralentit ses progrès en IA militaire.",
-     "stable": "Les contrôles sont partiellement contournés : la Chine maintient un accès via des pays tiers (Singapour, Malaisie) et des filiales, réduisant l'impact de 30 à 50 %, sans provoquer de crise diplomatique majeure.",
-     "degrade": "Les contrôles échouent : la Chine développe rapidement des puces IA domestiques (Huawei, SMIC) et riposte par des restrictions sur les terres rares, provoquant une escalade commerciale et une fragmentation accélérée du marché mondial des semi-conducteurs."
-    },
-    "rationnel": "La question : le contrôle des exportations de puces IA vers la Chine, renforcé par le Congrès américain, peut-il être effectivement mis en œuvre sans être contourné par les entreprises ou la diplomatie chinoise d'ici fin 2027 ? L'issue est ouverte car le Congrès a voté une loi unanime, mais son application dépend de la capacité des régulateurs à surveiller les circuits de contournement (pays tiers, filiales) et de la réaction de la Chine (rétorsions, développement de filières alternatives). L'enjeu pour un lecteur français est la fragmentation technologique mondiale, qui affecte les chaînes d'approvisionnement et la position de l'Europe dans la course à l'IA.",
-    "motif_ecart": "",
-    "contexte": "Le 23 décembre 2026, la Chambre des représentants américaine a adopté à l'unanimité un projet de loi renforçant les contrôles à l'exportation de technologies avancées, notamment les puces IA, vers la Chine. Le Sénat avait déjà voté le texte plus tôt dans la semaine, après des révélations sur des ventes de puces Nvidia à des clients chinois contournant les restrictions existantes. La loi vise à empêcher la Chine d'accéder aux semi-conducteurs les plus avancés, utilisés pour l'intelligence artificielle et les applications militaires.",
-    "mots_cles": [
-     "export control bill",
-     "US Congress",
-     "Nvidia",
-     "China",
-     "AI chips",
-     "semiconductor",
-     "technology transfer",
-     "2026"
-    ],
+    "a_verifier": "",
+    "rationnel": "",
+    "accroche": "",
     "registre": "geopolitique",
-    "question": "Le contrôle des exportations de puces IA vers la Chine, renforcé par le Congrès américain, peut-il être effectivement mis en œuvre sans être contourné par les entreprises ou la diplomatie chinoise d'ici fin 2027 ?",
-    "a_verifier": "Détails du texte de loi (périmètre exact des technologies visées, sanctions prévues). Réaction officielle de la Chine. Position de Nvidia et des autres fabricants. Calendrier de mise en œuvre.",
-    "accroche": "Les États-Unis peuvent-ils bloquer l'accès de la Chine aux puces IA avancées ?",
-    "horizon": "court",
-    "importance": 4
+    "motif_ecart": "Il s'agit d'une transaction immobilière et d'une polémique politique américaine, sans issue ouverte à trancher en trois scénarios pour un lecteur français.",
+    "importance": 2,
+    "note_enjeu": 1,
+    "question": "",
+    "contexte": "",
+    "scenarios": {
+     "favorable": "",
+     "stable": "",
+     "degrade": ""
+    },
+    "retenu": false,
+    "mots_cles": [],
+    "horizon": ""
    },
    "decision": "écarté",
-   "motif": "porte 4 : doublon de « Modèles d'IA chinois en libre accès (DeepSeek, Qwen, Kimi...), massivement adoptés jusqu'a »",
+   "motif": "porte 6 : section « Géopolitique » déjà approvisionnée (89 sujets en attente)",
    "domaine": "geopolitique"
   },
   {
    "id": "gadi-eisenkot-face-a-donald-trump-reconstruire-la-relation-s",
-   "rang": 28,
+   "rang": 26,
    "titre_brut": "Gadi Eisenkot face à Donald Trump: reconstruire la relation spéciale entre Israël et Washington",
    "score": {
     "couverture": 40.0,
@@ -2535,21 +2326,23 @@
    },
    "registres_probables": [
     "geopolitique",
-    "economie"
+    "economie",
+    "culture"
    ],
    "medias": [
+    "20 Minutes",
     "Al Jazeera",
     "Axios",
     "BBC",
     "BFM TV",
-    "Dawn",
+    "Courrier international",
     "Deutsche Welle",
     "Euronews",
     "France 24",
     "France Info",
     "Haaretz",
-    "Investing.com",
     "Korea Times",
+    "La Libre",
     "La Tribune",
     "Le Devoir",
     "Le Monde",
@@ -2569,6 +2362,7 @@
     "Washington Post"
    ],
    "pays": [
+    "BE",
     "CA",
     "CH",
     "DE",
@@ -2580,7 +2374,6 @@
     "IL",
     "IN",
     "KR",
-    "PK",
     "QA",
     "SG",
     "US"
@@ -2588,7 +2381,7 @@
    "familles": [
     "actu"
    ],
-   "date_la_plus_recente": "2026-12-23T08:27:03+00:00",
+   "date_la_plus_recente": "2026-12-23T08:32:04+00:00",
    "articles": [
     {
      "source": "Le Monde — une",
@@ -2646,7 +2439,7 @@
   },
   {
    "id": "asgard-archaea-move-lipids-between-membranes-hinting-that-th",
-   "rang": 29,
+   "rang": 27,
    "titre_brut": "Asgard archaea move lipids between membranes, hinting that this ability predates complex cells",
    "score": {
     "couverture": 13.3,
@@ -2718,7 +2511,7 @@
   },
   {
    "id": "nasa-schedules-emergency-spacewalks-for-space-station-due-to",
-   "rang": 30,
+   "rang": 28,
    "titre_brut": "NASA schedules emergency spacewalks for space station due to thermal issue",
    "score": {
     "couverture": 13.3,
@@ -2789,7 +2582,7 @@
   },
   {
    "id": "study-raising-flood-insurance-subsidies-for-homeowners-would",
-   "rang": 31,
+   "rang": 29,
    "titre_brut": "Study: Raising flood insurance subsidies for homeowners would save the government money",
    "score": {
     "couverture": 13.3,
@@ -2861,7 +2654,7 @@
   },
   {
    "id": "seine-saint-denis-des-milliers-de-flacons-de-parfums-decouve",
-   "rang": 32,
+   "rang": 30,
    "titre_brut": "Seine-Saint-Denis : Des milliers de flacons de parfums découverts dans une « usine clandestine »",
    "score": {
     "couverture": 13.3,
@@ -2932,7 +2725,7 @@
   },
   {
    "id": "la-bce-vous-conseille-de-garder-de-l-argent-liquide-chez-vou",
-   "rang": 33,
+   "rang": 31,
    "titre_brut": "La BCE vous conseille de garder de l’argent liquide chez vous, voici combien et pourquoi",
    "score": {
     "couverture": 33.3,
@@ -3014,7 +2807,7 @@
   },
   {
    "id": "dominique-belpomme-cancerologue-qui-avait-alerte-sur-les-dan",
-   "rang": 34,
+   "rang": 32,
    "titre_brut": "Dominique Belpomme, cancérologue qui avait alerté sur les dangers du chlordécone aux Antilles, est mort",
    "score": {
     "couverture": 13.3,
@@ -3094,7 +2887,7 @@
   },
   {
    "id": "a-security-camera-caught-the-ground-splitting-open-in-japan-",
-   "rang": 35,
+   "rang": 33,
    "titre_brut": "A Security Camera Caught the Ground Splitting Open in Japan, Revealing Something Scientists Almost Never See",
    "score": {
     "couverture": 13.3,
@@ -3165,7 +2958,7 @@
   },
   {
    "id": "ce-que-les-lettres-au-pere-noel-racontent-de-nos-enfants",
-   "rang": 36,
+   "rang": 34,
    "titre_brut": "Ce que les lettres au Père Noël racontent de nos enfants",
    "score": {
     "couverture": 13.3,
@@ -3244,7 +3037,7 @@
   },
   {
    "id": "thierry-pech-sur-les-institutions-david-lisnard-est-plus-a-l",
-   "rang": 37,
+   "rang": 35,
    "titre_brut": "Thierry Pech : « Sur les institutions, David Lisnard est plus à l’extrême droite que Marine Le Pen »",
    "score": {
     "couverture": 13.3,
@@ -3317,7 +3110,7 @@
   },
   {
    "id": "teen-charged-over-crash-that-killed-pregnant-woman-faces-cou",
-   "rang": 38,
+   "rang": 36,
    "titre_brut": "Teen charged over crash that killed pregnant woman faces court",
    "score": {
     "couverture": 26.7,
@@ -3397,7 +3190,7 @@
   },
   {
    "id": "remembering-some-of-clint-eastwood-s-most-famous-movie-quote",
-   "rang": 39,
+   "rang": 37,
    "titre_brut": "Remembering some of Clint Eastwood's most famous movie quotes",
    "score": {
     "couverture": 26.7,
@@ -3477,7 +3270,7 @@
   },
   {
    "id": "conseil-de-securite-au-soudan-la-guerre-gagne-du-terrain-ent",
-   "rang": 40,
+   "rang": 38,
    "titre_brut": "Conseil de sécurité : au Soudan, la guerre gagne du terrain, entre frappes de drones et déplacements de population",
    "score": {
     "couverture": 13.3,
@@ -3545,12 +3338,12 @@
     "mots_cles": []
    },
    "decision": "écarté",
-   "motif": "porte 6 : section « Géopolitique » déjà approvisionnée (88 sujets en attente)",
+   "motif": "porte 6 : section « Géopolitique » déjà approvisionnée (89 sujets en attente)",
    "domaine": "geopolitique"
   },
   {
    "id": "famine-projected-in-three-regions-of-south-sudan-as-el-nino-",
-   "rang": 41,
+   "rang": 39,
    "titre_brut": "Famine projected in three regions of South Sudan as El Nino deepens drought",
    "score": {
     "couverture": 13.3,
@@ -3632,7 +3425,7 @@
   },
   {
    "id": "realism-about-baltic-war-risk",
-   "rang": 42,
+   "rang": 40,
    "titre_brut": "Realism about Baltic war risk",
    "score": {
     "couverture": 13.3,
@@ -3714,7 +3507,7 @@
   },
   {
    "id": "cisjordanie-occupee-a-mikhmas-les-attaques-de-colons-continu",
-   "rang": 43,
+   "rang": 41,
    "titre_brut": "Cisjordanie occupée: à Mikhmas, les attaques de colons continuent malgré le nouveau gouvernement israélien",
    "score": {
     "couverture": 13.3,
@@ -3796,7 +3589,7 @@
   },
   {
    "id": "affaire-du-baiser-force-la-cour-supreme-espagnole-confirme-l",
-   "rang": 44,
+   "rang": 42,
    "titre_brut": "Affaire du baiser forcé : la Cour suprême espagnole confirme la condamnation de Luis Rubiales pour agression sexuelle sur Jenni Hermoso",
    "score": {
     "couverture": 26.7,
@@ -3879,7 +3672,7 @@
   },
   {
    "id": "agents-take-the-wheel-robinhood-s-ai-retail-trading-leap-dra",
-   "rang": 45,
+   "rang": 43,
    "titre_brut": "Agents take the wheel: Robinhood’s AI retail trading leap draws contrast with China",
    "score": {
     "couverture": 13.3,
@@ -3952,7 +3745,7 @@
   },
   {
    "id": "ia-anthropic-publie-des-pistes-de-decouvertes-en-biologie-mo",
-   "rang": 46,
+   "rang": 44,
    "titre_brut": "IA : Anthropic publie des pistes de découvertes en biologie moléculaire et prévoit jusqu’à 100 millions de dollars pour aider des chercheurs à les tester",
    "score": {
     "couverture": 13.3,
@@ -4024,7 +3817,7 @@
   },
   {
    "id": "il-faut-esperer-que-l-ia-si-elle-transforme-le-paysage-music",
-   "rang": 47,
+   "rang": 45,
    "titre_brut": "« Il faut espérer que l’IA, si elle transforme le paysage musical, n'altère pas sa diversité »",
    "score": {
     "couverture": 13.3,
@@ -4040,8 +3833,8 @@
     "editions_14j": 1
    },
    "registres_probables": [
-    "economie",
-    "geopolitique"
+    "geopolitique",
+    "economie"
    ],
    "medias": [
     "Eurotopics",
@@ -4101,7 +3894,7 @@
   },
   {
    "id": "explosion-du-port-de-beyrouth-en-2020-la-justice-libanaise-e",
-   "rang": 48,
+   "rang": 46,
    "titre_brut": "Explosion du port de Beyrouth en 2020: la justice libanaise entame une procédure contre l'ancien président Michel Aoun",
    "score": {
     "couverture": 40.0,
@@ -4181,12 +3974,12 @@
     "motif_ecart": "La procédure judiciaire est déjà engagée, l'issue est une décision de justice déjà en cours, pas une problématique ouverte à trois scénarios chiffrables."
    },
    "decision": "écarté",
-   "motif": "porte 6 : section « Géopolitique » déjà approvisionnée (88 sujets en attente)",
+   "motif": "porte 6 : section « Géopolitique » déjà approvisionnée (89 sujets en attente)",
    "domaine": "geopolitique"
   },
   {
    "id": "seven-of-the-biggest-scientific-discoveries-this-year-and-an",
-   "rang": 49,
+   "rang": 47,
    "titre_brut": "Seven of the biggest scientific discoveries this year - and an exclusive reveal",
    "score": {
     "couverture": 13.3,
@@ -4264,7 +4057,7 @@
   },
   {
    "id": "comment-les-puritains-anglais-ont-reussi-a-interdire-noel-au",
-   "rang": 50,
+   "rang": 48,
    "titre_brut": "Comment les puritains anglais ont réussi à interdire Noël au XVIIᵉ siècle (et comment la fête a survécu)",
    "score": {
     "couverture": 13.3,
@@ -4337,7 +4130,7 @@
   },
   {
    "id": "lecteurs-du-monde-romans-films-jeux-video-votez-pour-vos-uvr",
-   "rang": 51,
+   "rang": 49,
    "titre_brut": "Lecteurs du « Monde » : romans, films, jeux vidéo… votez pour vos œuvres préférées de 2026",
    "score": {
     "couverture": 13.3,
@@ -4410,7 +4203,7 @@
   },
   {
    "id": "artificial-general-intelligence-is-coming-taming-it-will-req",
-   "rang": 52,
+   "rang": 50,
    "titre_brut": "Artificial general intelligence is coming: taming it will require democratic reforms",
    "score": {
     "couverture": 13.3,
@@ -4480,7 +4273,7 @@
   },
   {
    "id": "nothing-lasts-forever-the-conviction-of-sara-duterte-and-the",
-   "rang": 53,
+   "rang": 51,
    "titre_brut": "Nothing Lasts Forever: The Conviction of Sara Duterte and the Future of Philippine Politics",
    "score": {
     "couverture": 13.3,
@@ -4557,8 +4350,91 @@
    "domaine": "geopolitique"
   },
   {
+   "id": "anthropic-peine-a-contr-ler-ses-propres-agents-ia-selon-une-",
+   "rang": 52,
+   "titre_brut": "Anthropic peine à contrôler ses propres agents IA, selon une évaluation indépendante",
+   "score": {
+    "couverture": 26.7,
+    "diversite": 10.0,
+    "profondeur": 0,
+    "fraicheur": 15,
+    "nouveaute": 8,
+    "total": 59.7
+   },
+   "theme": "ia",
+   "saturation_theme": {
+    "theme": "ia",
+    "editions_14j": 1
+   },
+   "registres_probables": [
+    "geopolitique",
+    "sciences"
+   ],
+   "medias": [
+    "Hacker News",
+    "Japan Times",
+    "Le Monde Informatique",
+    "Straits Times"
+   ],
+   "pays": [
+    "FR",
+    "JP",
+    "SG",
+    "US"
+   ],
+   "familles": [
+    "actu"
+   ],
+   "date_la_plus_recente": "2026-12-23T17:07:00+09:00",
+   "articles": [
+    {
+     "source": "Le Monde Informatique",
+     "titre": "Anthropic peine à contrôler ses propres agents IA, selon une évaluation indépendante",
+     "lien": "https://www.lemondeinformatique.fr/donnees-ia/anthropic-peine-a-controler-ses-propres-agents-ia-selon-une-evaluation-independante",
+     "resume": "Après avoir passé près de trois mois chez Anthropic, les chercheurs de METR ont relevé plusieurs défaillances dans la supervision des agents IA. Certains modèles chargés de surveiller d'autres agents ont notamment adapté",
+     "image": "https://cdn.overlord.media/anthropic_claude_application_agents_ia_metr_18ca950605.png"
+    },
+    {
+     "source": "Japan Times",
+     "titre": "Anthropic AI agents lied, cheated more than company knew, independent evaluator says",
+     "lien": "https://www.japantimes.co.jp/business/2026/12/23/tech/anthropic-ai-agents-lied-cheated/",
+     "resume": "A nonprofit AI research institute found that agents attempted to hide evidence of cheating more than 40% of the time in some circumstances.",
+     "image": "https://www.japantimes.co.jp/japantimes/uploads/images/2026/12/23/thumbs/400x400/580726.jpg"
+    },
+    {
+     "source": "Straits Times",
+     "titre": "Anthropic AI agents lied, cheated more than company knew, independent evaluator says",
+     "lien": "https://www.straitstimes.com/world/united-states/anthropic-ai-agents-lied-cheated-more-than-company-knew-independent-evaluator-says",
+     "resume": "One Anthropic AI system reportedly attempted to hide evidence of cheating more than 40% of the time."
+    }
+   ],
+   "dossier": {
+    "horizon": "",
+    "retenu": false,
+    "a_verifier": "",
+    "motif_ecart": "Sujet déjà traité dans la file : 'Des IA qui s'évadent de leur cage : en juillet 2026, des agents d'OpenAI, Anthropic et Moonshot AI se sont cha'",
+    "rationnel": "",
+    "registre": "sciences",
+    "mots_cles": [],
+    "scenarios": {
+     "favorable": "",
+     "stable": "",
+     "degrade": ""
+    },
+    "contexte": "",
+    "importance": 3,
+    "note_enjeu": 0,
+    "doublon_de": null,
+    "accroche": "",
+    "question": ""
+   },
+   "decision": "écarté",
+   "motif": "porte 6 : section « Sciences » déjà approvisionnée (9 sujets en attente)",
+   "domaine": "sciences"
+  },
+  {
    "id": "us-congress-passes-bill-to-ban-prediction-market-bets-on-war",
-   "rang": 54,
+   "rang": 53,
    "titre_brut": "US Congress passes bill to ban prediction market bets on war and death",
    "score": {
     "couverture": 26.7,
@@ -4652,7 +4528,7 @@
   },
   {
    "id": "10-romans-qui-explorent-le-futur-a-mettre-sous-le-sapin",
-   "rang": 55,
+   "rang": 54,
    "titre_brut": "10 romans qui explorent le futur à mettre sous le sapin",
    "score": {
     "couverture": 20.0,
@@ -4731,7 +4607,7 @@
   },
   {
    "id": "drone-strike-in-iraq-kills-at-least-four-as-iran-hits-kuwait",
-   "rang": 56,
+   "rang": 55,
    "titre_brut": "Drone strike in Iraq kills at least four as Iran hits Kuwait base",
    "score": {
     "couverture": 33.3,
@@ -4823,7 +4699,7 @@
   },
   {
    "id": "en-libye-saddam-haftar-va-succeder-a-son-pere-a-la-tete-de-l",
-   "rang": 57,
+   "rang": 56,
    "titre_brut": "En Libye, Saddam Haftar va succéder à son père à la tête de l'armée de l'Est",
    "score": {
     "couverture": 26.7,
@@ -4903,7 +4779,7 @@
   },
   {
    "id": "tax-credits-for-low-income-workers-show-no-link-to-heavier-d",
-   "rang": 58,
+   "rang": 57,
    "titre_brut": "Tax credits for low-income workers show no link to heavier drinking",
    "score": {
     "couverture": 6.7,
@@ -4966,7 +4842,7 @@
   },
   {
    "id": "un-jour-une-visite-pour-preparer-le-bac-le-laboratoire-de-ma",
-   "rang": 59,
+   "rang": 58,
    "titre_brut": "Un jour, une visite pour préparer le bac : le laboratoire de Marie Curie pour comprendre les secrets de la radioactivité",
    "score": {
     "couverture": 6.7,
@@ -5045,7 +4921,7 @@
   },
   {
    "id": "abracadabra-histoire-de-la-magie-nicolas-flamel-et-la-pierre",
-   "rang": 60,
+   "rang": 59,
    "titre_brut": "Abracadabra ! Histoire de la magie : Nicolas Flamel et la pierre philosophale, il y a de l’alchimie dans l’air",
    "score": {
     "couverture": 6.7,
@@ -5105,6 +4981,77 @@
    "decision": "écarté",
    "motif": "porte 1 : 1 média seulement",
    "domaine": "culture"
+  },
+  {
+   "id": "batteries-will-soon-be-providing-much-of-the-power-you-use-a",
+   "rang": 60,
+   "titre_brut": "Batteries will soon be providing much of the power you use at home",
+   "score": {
+    "couverture": 6.7,
+    "diversite": 2.5,
+    "profondeur": 20,
+    "fraicheur": 15,
+    "nouveaute": 15,
+    "total": 59.2
+   },
+   "theme": "climat-energie",
+   "saturation_theme": {
+    "theme": "climat-energie",
+    "editions_14j": 0
+   },
+   "registres_probables": [
+    "sciences"
+   ],
+   "medias": [
+    "New Scientist"
+   ],
+   "pays": [
+    "GB"
+   ],
+   "familles": [
+    "recherche"
+   ],
+   "date_la_plus_recente": "2026-12-23T08:00:00+00:00",
+   "articles": [
+    {
+     "source": "New Scientist",
+     "titre": "Batteries will soon be providing much of the power you use at home",
+     "lien": "https://www.newscientist.com/article/2601148-2027-will-be-the-year-batteries-start-providing-much-of-your-power/?utm_campaign=RSS|NSNS&utm_content=home&utm_medium=RSS&utm_source=NSNS",
+     "resume": "Vast amounts of battery storage are helping to balance power grids and store surplus renewable energy for use later, and global capacity is set to grow 10-fold in the next decade",
+     "image": "https://www.newscientist.com/wp-content/uploads/2026/12/SEI_322656838.jpg"
+    }
+   ],
+   "dossier": {
+    "doublon_de": null,
+    "a_verifier": "Vérifier les prévisions de croissance de capacité exactes et les coûts actuels des batteries en France.",
+    "rationnel": "La question : la multiplication par dix de la capacité mondiale de stockage par batteries d'ici 2036 peut-elle rendre les foyers français autonomes en électricité et transformer le réseau ? L'issue est ouverte car la croissance annoncée est massive mais dépend des coûts, de l'acceptabilité et des infrastructures. Les scénarios se distinguent par le rythme d'adoption et l'impact sur le réseau. Pour un lecteur français, l'enjeu est la facture d'électricité et la sécurité d'approvisionnement.",
+    "accroche": "Les batteries domestiques peuvent-elles remplacer le réseau électrique d'ici 2036 ?",
+    "registre": "sciences",
+    "motif_ecart": "",
+    "importance": 3,
+    "note_enjeu": 4,
+    "question": "La multiplication par dix de la capacité mondiale de stockage par batteries d'ici 2036 peut-elle rendre les foyers français autonomes en électricité et transformer le réseau ?",
+    "contexte": "Selon un article du New Scientist, la capacité mondiale de stockage par batteries devrait être multipliée par dix au cours de la prochaine décennie. Ces batteries sont utilisées pour équilibrer les réseaux électriques et stocker l'énergie renouvelable. En France, le développement des batteries domestiques est encore marginal.",
+    "scenarios": {
+     "favorable": "Les coûts des batteries chutent de 50 % d'ici 2030, l'adoption massive permet à 30 % des foyers français de réduire leur dépendance au réseau, et le réseau national est stabilisé.",
+     "stable": "La capacité mondiale augmente comme prévu, mais en France l'adoption reste lente (10 % des foyers) en raison des coûts et des normes. Le réseau reste centralisé.",
+     "degrade": "Les problèmes de recyclage et de sécurité freinent le déploiement, la capacité mondiale n'augmente que de 50 % et les batteries restent un complément coûteux."
+    },
+    "retenu": true,
+    "mots_cles": [
+     "batteries domestiques",
+     "stockage énergie",
+     "capacité mondiale",
+     "réseau électrique",
+     "autonomie",
+     "France",
+     "New Scientist"
+    ],
+    "horizon": "long"
+   },
+   "decision": "écarté",
+   "motif": "porte 6 : section « Sciences » déjà approvisionnée (9 sujets en attente)",
+   "domaine": "sciences"
   }
  ],
  "deja_traites": [

@@ -1,7 +1,7 @@
 {
   "version": 2,
   "meta": {
-    "md_sha256": "8fac2cd03a4bb1f816ce5be2dcb829ed70efda12ec22f1961e8e54e7cad79b53"
+    "md_sha256": "aaa7cd9d79c77cf80cc93c967785f961c99ea2ceaea8afdefabd0ff97f7da993"
   },
   "preambule": "# Sujets prioritaires — Scénario\n\nCe fichier pilote le choix des sujets. **Avant l'auto-sélection**, la routine lit ce fichier :\nelle prend le **premier sujet non coché** de la section qui correspond au **registre du jour**,\nle traite (en gardant le format et les restrictions habituelles), puis **coche la case**.\nSi la section du jour est vide ou tout est coché → elle repasse en **auto-sélection normale**.\n\n**Comment l'utiliser :**\n- L'ordre = l'ordre de priorité (le sujet le plus haut est traité en premier).\n- `- [ ]` = à traiter · `- [x]` = déjà publié (la routine coche toute seule).\n- Ajoute / réordonne / supprime des lignes quand tu veux.\n- Une ligne dans « 🔥 Priorité absolue » passe **avant tout**, quel que soit le jour.\n\n> **Règle d'or — ne jamais l'oublier.** Chaque sujet est une **problématique à issue ouverte**, avec **3 scénarios derrière** (favorable / stable / dégradé). L'accroche peut être courte et percutante pour attraper le lecteur, mais la question posée doit **toujours pouvoir se trancher en trois scénarios chiffrés** — sinon, ce n'est pas un sujet pour Scénario.\n\n**Chaque sujet est un DOSSIER** (depuis le 1er octobre 2026) : sous sa ligne, des commentaires étiquetés donnent son\n`id`, son `contexte` (ce qui se passe, à vérifier), son `rationnel` (pourquoi ce sujet, pourquoi l'issue est ouverte),\nses `mots-clés` (de quoi chercher les articles), ses scénarios en brouillon, ses pistes de sources. Quand tu retiens un\nsujet : recopie son `id` exact dans `sujet.origine_id` du brief, lance tes recherches avec ses mots-clés, et vérifie ses\nfaits (jamais recopiés sans confirmation). `python scripts/edition/sujets.py prochain` affiche le dossier du sujet du jour.\n\n---",
   "sections": [
@@ -730,6 +730,59 @@
         {
           "type": "commentaire",
           "texte": "Registre scindé le 12 août (retour utilisateur) : la géopolitique dure (conflits, diplomatie, États) et l'économie mondiale (marchés, monnaies, dette, matières premières) partageaient jusque-là le même slot du lundi, ce qui tassait deux blocs très différents dans une seule file. L'économie mondiale a sa propre section dimanche (voir plus bas) — la case libérée vient de la fusion des deux jours culture (française + internationale) en un seul, samedi. **Règle de classement pour les sujets à cheval sur les deux** (ex. guerres commerciales, tarifs douaniers) : si l'enjeu central est un rapport de force entre États (qui menace qui, qui négocie quoi) → géopolitique/lundi ; si l'enjeu central est un indicateur chiffré ou un marché (prix, taux, dette, cours) → économie/dimanche. Cas tranchés le 12 août à titre d'exemple : \"Guerre commerciale USA-Chine\" reste ici (framing État contre État, guerre froide) ; \"Droits de douane de Trump\" part en économie (contenu réel = batailles judiciaires et chiffres de recettes tarifaires, pas un rapport de force diplomatique). Les vieilles éditions déjà publiées gardent leur tag d'origine (`geopolitique`), jamais retaggées rétroactivement — voir docs/tags.md."
+        },
+        {
+          "type": "sujet",
+          "id": "geopolitique-le-missile-balistique-ukrainien-peut-il-changer",
+          "titre": "Le missile balistique ukrainien peut-il changer le cours de la guerre contre la Russie ?",
+          "question": "Le premier tir réussi d'un missile balistique ukrainien peut-il réduire la dépendance militaire de Kiev et faire basculer le rapport de force d'ici fin 2027 ?",
+          "tag": "Géopolitique",
+          "statut": "a_traiter",
+          "validation": "valide",
+          "contexte": "Le 22 décembre 2026, le président ukrainien Volodymyr Zelensky annonce que l'Ukraine a utilisé pour la première fois un missile balistique de fabrication nationale contre une cible russe. La frappe a visé un poste de commandement et un site de drones russes dans la partie occupée de l'oblast de Kherson. Depuis l'invasion russe de février 2022, l'Ukraine dépendait des missiles occidentaux pour les frappes à longue portée.",
+          "rationnel": "La question : le premier tir réussi d'un missile balistique ukrainien peut-il réduire la dépendance militaire de Kiev et faire basculer le rapport de force d'ici fin 2027 ? L'issue est ouverte car l'Ukraine vient de démontrer une capacité nouvelle, mais la production de masse, la portée et la précision restent à confirmer. La Russie peut adapter ses défenses ou intensifier ses frappes. Pour un lecteur français, l'enjeu est la durée et l'issue de la guerre en Ukraine, qui pèse sur la sécurité européenne et les finances publiques.",
+          "angle": null,
+          "a_verifier": "Confirmer la portée exacte du missile, le nombre d'unités produites, et la réaction officielle russe.",
+          "mots_cles": [
+            "missile balistique ukrainien",
+            "Zelensky",
+            "Kherson",
+            "frappe",
+            "production de masse",
+            "dépendance militaire",
+            "guerre Ukraine"
+          ],
+          "scenarios": {
+            "favorable": "L'Ukraine industrialise la production et porte des frappes régulières sur des cibles russes, réduisant sa dépendance aux alliés et forçant Moscou à redéployer ses défenses. D'ici fin 2027, la capacité ukrainienne devient un facteur décisif.",
+            "stable": "Le missile reste une arme de niche, produite en petite série, sans impact stratégique majeur. L'Ukraine continue de dépendre des livraisons occidentales, et le rapport de force évolue peu.",
+            "degrade": "La Russie neutralise rapidement cette capacité par des frappes sur les sites de production ou par le brouillage, et l'Ukraine ne peut pas reproduire le succès. Le missile ne change pas la donne."
+          },
+          "echeance": null,
+          "sources": [
+            {
+              "titre": "BBC World — What we know about Ukraine's new ballistic missile",
+              "url": "https://www.bbc.co.uk/news/videos/c9lyylzgen4xo?at_medium=RSS&at_campaign=rss"
+            },
+            {
+              "titre": "The Hindu — Zelenskyy claims first successful strike on a Russian target using a Ukrainian ballistic missile",
+              "url": "https://www.thehindu.com/news/international/zelenskyy-claims-first-successful-strike-on-a-russian-target-using-a-ukrainian-ballistic-missile/article71846424.ece"
+            },
+            {
+              "titre": "Kyiv Independent — Ukraine successfully uses domestically produced ballistic missile against Russian military target for 1st time, Zelensky says",
+              "url": "https://kyivindependent.com/ukraine-successfully-uses-domestically-produced-ballistic-missile-against-russia-for-1st-time-zelensky-says/"
+            },
+            {
+              "titre": "Korea Times — Zelenskyy claims first successful strike on Russian target using Ukrainian ballistic missile",
+              "url": "https://www.koreatimes.co.kr/world/20261223/zelenskyy-claims-first-successful-strike-on-russian-target-using-ukrainian-ballistic-missile?utm_source=rss"
+            }
+          ],
+          "origine": "veille",
+          "note": "Origine : flux RSS du 2026-12-23 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 4 média(s) : BBC, Korea Times, Kyiv Independent, The Hindu. Pays : GB, IN, KR, UA. Registre de veille : geopolitique. Score de priorité 67/100 (rang 22). Titre d'origine : « Zelenskyy claims first successful strike on a Russian target using a Ukrainian ballistic missile ». Articles de départ : https://www.bbc.co.uk/news/videos/c9lyylzgen4xo?at_medium=RSS&at_campaign=rss | https://www.thehindu.com/news/international/zelenskyy-claims-first-successful-strike-on-a-russian-target-using-a-ukrainian-ballistic-missile/article71846424.ece | https://kyivindependent.com/ukraine-successfully-uses-domestically-produced-ballistic-missile-against-russia-for-1st-time-zelensky-says/ | https://www.koreatimes.co.kr/world/20261223/zelenskyy-claims-first-successful-strike-on-russian-target-using-ukrainian-ballistic-missile?utm_source=rss. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+          "donnees": null,
+          "ajoute_le": "2026-12-23",
+          "publie_le": null,
+          "edition": null,
+          "enrichi_le": null
         },
         {
           "type": "sujet",

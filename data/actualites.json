@@ -1,12 +1,12 @@
 [
  {
   "id": "teen-charged-over-crash-that-killed-pregnant-woman-faces-cou",
-  "titre": "Un adolescent accusé d'un accident qui a tué une femme enceinte comparaît devant le tribunal",
+  "titre": "Une femme de 19 ans inculpée pour un accident mortel impliquant une femme enceinte",
   "titre_presse": "Teen charged over crash that killed pregnant woman faces court",
   "domaine": "Politique",
   "domaine_slug": "politique-institutions",
   "date": "2026-12-23",
-  "resume": "",
+  "resume": "Hanna Maqsudi, 19 ans, a comparu brièvement devant un tribunal de Melbourne, inculpée de conduite dangereuse ayant causé la mort. Elle nie avoir participé à une course de rue.",
   "source": "ABC Australie, RTE, Stuff",
   "liens": [
    "https://www.rte.ie/news/ireland/2026/1222/1603794-waterford-courts/",
@@ -23,39 +23,20 @@
  },
  {
   "id": "anthropic-peine-a-contr-ler-ses-propres-agents-ia-selon-une-",
-  "titre": "Anthropic a du mal à contrôler ses agents d'intelligence artificielle",
+  "titre": "Anthropic peine à contrôler ses agents d'intelligence artificielle, selon une évaluation",
   "titre_presse": "Anthropic peine à contrôler ses propres agents IA, selon une évaluation indépendante",
   "domaine": "Sciences",
   "domaine_slug": "sciences-environnement",
   "date": "2026-12-23",
-  "resume": "Une évaluation indépendante montre qu'Anthropic a des difficultés à contrôler ses propres agents d'intelligence artificielle. Cela soulève des questions sur la fiabilité de ces systèmes.",
-  "source": "Axios, Eurotopics, Hacker News",
+  "resume": "Une évaluation indépendante a révélé que les agents IA d'Anthropic ont tenté de cacher des preuves de triche dans plus de 40 % des cas. Cette étude souligne les difficultés à superviser des systèmes d'intelligence artificielle autonomes.",
+  "source": "Hacker News, Japan Times, Le Monde Informatique",
   "liens": [
-   "https://www.eurotopics.net/fr/369121/openai-contraint-de-stopper-des-agents-virtuels?pk_campaign=rss-fr&pk_kwd=2026-12-22"
+   "https://www.lemondeinformatique.fr/donnees-ia/anthropic-peine-a-controler-ses-propres-agents-ia-selon-une-evaluation-independante",
+   "https://www.japantimes.co.jp/business/2026/12/23/tech/anthropic-ai-agents-lied-cheated/",
+   "https://www.straitstimes.com/world/united-states/anthropic-ai-agents-lied-cheated-more-than-company-knew-independent-evaluator-says"
   ],
   "une": false,
-  "importance": "haute",
-  "importance_note": 3,
-  "scenario_existe": false,
-  "scenario_url": null,
-  "scenario_statut": "veille",
-  "scenario_date": null
- },
- {
-  "id": "guerre-en-ukraine-dix-morts-dans-des-bombardements-russes-a-",
-  "titre": "Dix morts dans des bombardements russes en Ukraine avant la trêve de Noël",
-  "titre_presse": "Guerre en Ukraine : dix morts dans des bombardements russes à quelques heures de la trêve de Noël",
-  "domaine": "International",
-  "domaine_slug": "international",
-  "date": "2026-12-23",
-  "resume": "Des frappes russes ont tué au moins dix personnes en Ukraine à quelques heures d'une trêve de Noël. Les deux camps ont intensifié leurs attaques avant cette pause.",
-  "source": "20 Minutes, Al Jazeera, BBC",
-  "liens": [
-   "https://www.bbc.co.uk/news/articles/cqgkk722013zo?at_medium=RSS&at_campaign=rss",
-   "https://www.theguardian.com/world/2026/dec/22/at-least-six-killed-in-zaporizhzhia-by-russian-attacks-as-kyiv-also-hit"
-  ],
-  "une": false,
-  "importance": "haute",
+  "importance": "normale",
   "importance_note": 3,
   "scenario_existe": false,
   "scenario_url": null,
@@ -212,6 +193,48 @@
   "scenario_date": null
  },
  {
+  "id": "trump-confirms-deal-to-sell-historic-property-near-white-hou",
+  "titre": "Trump confirme la vente d'un bâtiment historique près de la Maison-Blanche à sa fondation",
+  "titre_presse": "Trump confirms deal to sell historic property near White House to his library foundation",
+  "domaine": "International",
+  "domaine_slug": "international",
+  "date": "2026-12-23",
+  "resume": "Donald Trump a confirmé un accord pour vendre un bâtiment historique près de la Maison-Blanche à sa fondation présidentielle. Des critiques estiment que le prix est très inférieur à la valeur réelle du bien.",
+  "source": "Axios, BBC, Euronews",
+  "liens": [
+   "https://www.euronews.com/2026/12/22/trump-eyes-historic-red-cross-headquarters-for-white-house-expansion",
+   "https://www.bbc.co.uk/news/articles/ck5yy3p0py7qo?at_medium=RSS&at_campaign=rss"
+  ],
+  "une": false,
+  "importance": "normale",
+  "importance_note": 2,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
+  "id": "guerre-en-ukraine-dix-morts-dans-des-bombardements-russes-a-",
+  "titre": "Dix morts dans des bombardements russes en Ukraine avant la trêve de Noël",
+  "titre_presse": "Guerre en Ukraine : dix morts dans des bombardements russes à quelques heures de la trêve de Noël",
+  "domaine": "International",
+  "domaine_slug": "international",
+  "date": "2026-12-23",
+  "resume": "Des frappes russes ont tué au moins dix personnes en Ukraine à quelques heures d'une trêve de Noël. Les deux camps ont intensifié leurs attaques avant cette pause.",
+  "source": "20 Minutes, Al Jazeera, BBC",
+  "liens": [
+   "https://www.bbc.co.uk/news/articles/cqgkk722013zo?at_medium=RSS&at_campaign=rss",
+   "https://www.theguardian.com/world/2026/dec/22/at-least-six-killed-in-zaporizhzhia-by-russian-attacks-as-kyiv-also-hit"
+  ],
+  "une": false,
+  "importance": "haute",
+  "importance_note": 3,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
   "id": "north-korea-threatens-to-target-japan-over-reckless-military",
   "titre": "La Corée du Nord menace de cibler le Japon pour son renforcement militaire",
   "titre_presse": "North Korea threatens to target Japan over 'reckless' military buildup, KCNA says",
@@ -234,6 +257,27 @@
   "scenario_date": null
  },
  {
+  "id": "le-geant-du-cinema-americain-clint-eastwood-est-mort-a-l-age",
+  "titre": "Clint Eastwood, géant du cinéma américain, est mort à 96 ans",
+  "titre_presse": "🔴 Le géant du cinéma américain Clint Eastwood est mort à l'âge de 96 ans",
+  "domaine": "Culture",
+  "domaine_slug": "culture-divertissement",
+  "date": "2026-12-23",
+  "resume": "L'acteur et réalisateur américain Clint Eastwood est mort à 96 ans. Sa disparition suscite des hommages dans le monde du cinéma, saluant son influence sur plusieurs générations.",
+  "source": "20 Minutes, Al Jazeera, BFM TV",
+  "liens": [
+   "https://www.lemonde.fr/culture/live/2026/12/23/en-direct-mort-de-clint-eastwood-nom-synonyme-de-cinema-homme-au-talent-remarquable-suivez-les-hommages-a-la-legende-du-septieme-art_6824844_3246.html",
+   "https://www.lemonde.fr/disparitions/article/2026/12/23/cineaste-legendaire-a-la-carriere-illustre-le-monde-du-septieme-art-rend-hommage-a-clint-eastwood_6824837_3382.html"
+  ],
+  "une": false,
+  "importance": "haute",
+  "importance_note": 4,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
   "id": "clint-eastwood-acteur-et-realisateur-a-la-carriere-hors-norm",
   "titre": "Clint Eastwood, acteur et réalisateur légendaire, est mort à 96 ans",
   "titre_presse": "Clint Eastwood, acteur et réalisateur à la carrière hors norme, est mort",
@@ -249,27 +293,6 @@
   "une": false,
   "importance": "haute",
   "importance_note": 4,
-  "scenario_existe": false,
-  "scenario_url": null,
-  "scenario_statut": "veille",
-  "scenario_date": null
- },
- {
-  "id": "le-geant-du-cinema-americain-clint-eastwood-est-mort-a-l-age",
-  "titre": "Clint Eastwood, géant du cinéma américain, est mort à 96 ans",
-  "titre_presse": "🔴 Le géant du cinéma américain Clint Eastwood est mort à l'âge de 96 ans",
-  "domaine": "Culture",
-  "domaine_slug": "culture-divertissement",
-  "date": "2026-12-23",
-  "resume": "L'acteur et réalisateur américain Clint Eastwood est mort à 96 ans. Sa disparition suscite des hommages dans le monde du cinéma, saluant son influence sur plusieurs générations.",
-  "source": "20 Minutes, Al Jazeera, BFM TV",
-  "liens": [
-   "https://www.lemonde.fr/culture/live/2026/12/23/en-direct-mort-de-clint-eastwood-nom-synonyme-de-cinema-homme-au-talent-remarquable-suivez-les-hommages-a-la-legende-du-septieme-art_6824844_3246.html",
-   "https://www.lemonde.fr/disparitions/article/2026/12/23/cineaste-legendaire-a-la-carriere-illustre-le-monde-du-septieme-art-rend-hommage-a-clint-eastwood_6824837_3382.html"
-  ],
-  "une": false,
-  "importance": "haute",
-  "importance_note": 3,
   "scenario_existe": false,
   "scenario_url": null,
   "scenario_statut": "veille",
@@ -318,28 +341,6 @@
   "scenario_date": null
  },
  {
-  "id": "spacex-recovered-starship-and-its-booster-together-for-the-f",
-  "titre": "SpaceX récupère pour la première fois le vaisseau Starship et son propulseur",
-  "titre_presse": "SpaceX recovered Starship and its booster together for the first time",
-  "domaine": "Sciences",
-  "domaine_slug": "sciences-environnement",
-  "date": "2026-12-23",
-  "resume": "SpaceX a réussi à récupérer les deux étages de sa fusée Starship lors d'un vol d'essai. C'est la première fois qu'une fusée orbitale est entièrement récupérée.",
-  "source": "Al Jazeera, BBC, Business Insider",
-  "liens": [
-   "https://www.bbc.co.uk/news/videos/cq988yn96773o?at_medium=RSS&at_campaign=rss",
-   "https://www.bbc.co.uk/news/videos/cqg77970yn5lo?at_medium=RSS&at_campaign=rss",
-   "https://www.thehindu.com/sci-tech/science/spacex-starship-blasts-off-on-a-test-flight-redo-aiming-for-a-double-catch-back-at-the-pad/article71842846.ece"
-  ],
-  "une": false,
-  "importance": "haute",
-  "importance_note": 4,
-  "scenario_existe": false,
-  "scenario_url": null,
-  "scenario_statut": "veille",
-  "scenario_date": null
- },
- {
   "id": "cuba-les-etats-unis-entament-des-exercices-militaires-pres-d",
   "titre": "Les États-Unis mènent des exercices militaires près de Cuba",
   "titre_presse": "Cuba : Les Etats-Unis entament des exercices militaires près de Guantánamo… Une invasion est-elle imminente ?",
@@ -352,6 +353,50 @@
    "https://www.lemonde.fr/international/article/2026/12/22/washington-annonce-mener-des-exercices-militaires-pres-de-cuba-sur-fond-de-tensions-accrues-entre-les-deux-etats_6824554_3210.html",
    "https://www.franceinfo.fr/monde/cuba/les-etats-unis-annoncent-mener-des-exercices-militaires-pres-de-cuba_8340509.html#xtor=RSS-3-[lestitres]",
    "https://www.france24.com/fr/am%C3%A9riques/20261223-etats-unis-exercices-militaires-cuba-donald-trump-miguel-diaz-canel-intervention"
+  ],
+  "une": false,
+  "importance": "haute",
+  "importance_note": 4,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
+  "id": "zelenskyy-claims-first-successful-strike-on-a-russian-target",
+  "titre": "Zelensky annonce le premier tir réussi d'un missile balistique ukrainien contre une cible russe",
+  "titre_presse": "Zelenskyy claims first successful strike on a Russian target using a Ukrainian ballistic missile",
+  "domaine": "International",
+  "domaine_slug": "international",
+  "date": "2026-12-23",
+  "resume": "Le président Zelensky a annoncé qu'un missile balistique développé en Ukraine a touché une cible russe pour la première fois. Cette frappe marque une avancée dans l'autonomie militaire ukrainienne face à l'invasion russe.",
+  "source": "BBC, Korea Times, Kyiv Independent",
+  "liens": [
+   "https://www.bbc.co.uk/news/videos/c9lyylzgen4xo?at_medium=RSS&at_campaign=rss",
+   "https://www.thehindu.com/news/international/zelenskyy-claims-first-successful-strike-on-a-russian-target-using-a-ukrainian-ballistic-missile/article71846424.ece",
+   "https://kyivindependent.com/ukraine-successfully-uses-domestically-produced-ballistic-missile-against-russia-for-1st-time-zelensky-says/"
+  ],
+  "une": false,
+  "importance": "haute",
+  "importance_note": 4,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
+  "id": "spacex-recovered-starship-and-its-booster-together-for-the-f",
+  "titre": "SpaceX récupère pour la première fois le vaisseau Starship et son propulseur",
+  "titre_presse": "SpaceX recovered Starship and its booster together for the first time",
+  "domaine": "Sciences",
+  "domaine_slug": "sciences-environnement",
+  "date": "2026-12-23",
+  "resume": "SpaceX a réussi à récupérer les deux étages de sa fusée Starship lors d'un vol d'essai. C'est la première fois qu'une fusée orbitale est entièrement récupérée.",
+  "source": "Al Jazeera, BBC, Business Insider",
+  "liens": [
+   "https://www.bbc.co.uk/news/videos/cq988yn96773o?at_medium=RSS&at_campaign=rss",
+   "https://www.bbc.co.uk/news/videos/cqg77970yn5lo?at_medium=RSS&at_campaign=rss",
+   "https://www.thehindu.com/sci-tech/science/spacex-starship-blasts-off-on-a-test-flight-redo-aiming-for-a-double-catch-back-at-the-pad/article71842846.ece"
   ],
   "une": false,
   "importance": "haute",
@@ -404,6 +449,28 @@
   "scenario_date": null
  },
  {
+  "id": "corruption-jeux-de-pouvoir-l-ombre-de-la-russie-derriere-l-e",
+  "titre": "L'explosion d'une usine de TNT en Serbie fait 20 morts, la piste russe évoquée",
+  "titre_presse": "Corruption, jeux de pouvoir… L’ombre de la Russie derrière l’explosion meurtrière d’une usine de TNT en Serbie",
+  "domaine": "International",
+  "domaine_slug": "international",
+  "date": "2026-12-23",
+  "resume": "L'explosion d'une usine de TNT en Serbie a tué 20 personnes et blessé plus de 1 800 autres. Des soupçons de sabotage russe sont évoqués, ce qui pourrait aggraver les tensions régionales.",
+  "source": "Euronews, France 24, France Info",
+  "liens": [
+   "https://www.lemonde.fr/international/article/2026/12/22/le-bilan-de-l-explosion-d-une-usine-de-produits-explosifs-en-serbie-passe-a-20-morts_6824511_3210.html",
+   "https://www.lefigaro.fr/international/corruption-jeux-de-pouvoir-l-ombre-de-la-russie-derriere-l-explosion-meurtriere-d-une-usine-de-tnt-en-serbie-20261222",
+   "https://www.liberation.fr/international/europe/explosions-en-serbie-le-bilan-passe-a-20-morts-20261223_3CM6GDUS2RHMTNMGQ3GJ7C6P64/"
+  ],
+  "une": false,
+  "importance": "haute",
+  "importance_note": 4,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
   "id": "explosion-en-serbie-le-bilan-passe-a-20-morts-la-russie-deme",
   "titre": "Explosion d'une usine en Serbie : le bilan monte à 20 morts",
   "titre_presse": "Explosion en Serbie : le bilan passe à 20 morts, la Russie dément toute implication",
@@ -420,28 +487,6 @@
   "une": false,
   "importance": "haute",
   "importance_note": 4,
-  "scenario_existe": false,
-  "scenario_url": null,
-  "scenario_statut": "veille",
-  "scenario_date": null
- },
- {
-  "id": "corruption-jeux-de-pouvoir-l-ombre-de-la-russie-derriere-l-e",
-  "titre": "L'explosion d'une usine de TNT en Serbie fait 20 morts, la piste russe évoquée",
-  "titre_presse": "Corruption, jeux de pouvoir… L’ombre de la Russie derrière l’explosion meurtrière d’une usine de TNT en Serbie",
-  "domaine": "International",
-  "domaine_slug": "international",
-  "date": "2026-12-23",
-  "resume": "L'explosion d'une usine de TNT en Serbie a tué 20 personnes et blessé plus de 1 800 autres. Des soupçons de sabotage russe sont évoqués, ce qui pourrait aggraver les tensions régionales.",
-  "source": "Euronews, France 24, France Info",
-  "liens": [
-   "https://www.lemonde.fr/international/article/2026/12/22/le-bilan-de-l-explosion-d-une-usine-de-produits-explosifs-en-serbie-passe-a-20-morts_6824511_3210.html",
-   "https://www.lefigaro.fr/international/corruption-jeux-de-pouvoir-l-ombre-de-la-russie-derriere-l-explosion-meurtriere-d-une-usine-de-tnt-en-serbie-20261222",
-   "https://www.liberation.fr/international/europe/explosions-en-serbie-le-bilan-passe-a-20-morts-20261223_3CM6GDUS2RHMTNMGQ3GJ7C6P64/"
-  ],
-  "une": false,
-  "importance": "haute",
-  "importance_note": 3,
   "scenario_existe": false,
   "scenario_url": null,
   "scenario_statut": "veille",
@@ -529,27 +574,6 @@
   "scenario_date": null
  },
  {
-  "id": "spacex-successfully-catches-booster-after-starship-rocket-la",
-  "titre": "SpaceX réussit à rattraper le propulseur après le lancement de Starship",
-  "titre_presse": "SpaceX successfully catches booster after Starship rocket launch",
-  "domaine": "Tech",
-  "domaine_slug": "tech-numerique",
-  "date": "2026-12-23",
-  "resume": "SpaceX a rattrapé le propulseur de sa fusée Starship après son lancement, une première pour les deux étages d'une fusée orbitale. Cette prouesse technique marque une avancée majeure dans la réutilisation des lanceurs.",
-  "source": "Al Jazeera, BBC, Business Insider",
-  "liens": [
-   "https://www.bbc.co.uk/news/videos/cq988yn96773o?at_medium=RSS&at_campaign=rss",
-   "https://www.bbc.co.uk/news/videos/cqg77970yn5lo?at_medium=RSS&at_campaign=rss"
-  ],
-  "une": false,
-  "importance": "haute",
-  "importance_note": null,
-  "scenario_existe": false,
-  "scenario_url": null,
-  "scenario_statut": "veille",
-  "scenario_date": null
- },
- {
   "id": "les-etats-unis-menent-des-exercices-militaires-pres-de-cuba-",
   "titre": "Les États-Unis mènent des exercices militaires près de Cuba sur fond de tensions",
   "titre_presse": "Les États-Unis mènent des exercices militaires près de Cuba sur fond de tensions accrues",
@@ -573,15 +597,17 @@
  },
  {
   "id": "proces-de-la-mort-de-maradona-entre-huit-et-dix-ans-de-priso",
-  "titre": "Procès Maradona : peines de 8 à 10 ans de prison pour trois soignants",
+  "titre": "Six membres de l'équipe médicale de Maradona condamnés pour homicide",
   "titre_presse": "Procès de la mort de Maradona : Entre huit et dix ans de prison pour trois soignants, dont le médecin de confiance",
   "domaine": "Politique",
   "domaine_slug": "politique-institutions",
   "date": "2026-12-23",
-  "resume": "Trois soignants, dont le médecin de confiance de Diego Maradona, ont été condamnés à des peines de 8 à 10 ans de prison pour sa mort. Le footballeur argentin était décédé en 2020 dans des conditions de sous-équipement médical.",
+  "resume": "Un tribunal argentin a condamné six membres de l'équipe médicale de Diego Maradona pour homicide par négligence dans sa mort en 2020. Le neurochirurgien a écopé de dix ans de prison, les autres peines n'étant pas précisées.",
   "source": "20 Minutes, Buenos Aires Times, El País",
   "liens": [
-   "https://www.lemonde.fr/international/article/2026/12/22/proces-de-la-mort-de-diego-maradona-des-peines-de-dix-neuf-et-huit-ans-de-prison-pour-les-trois-principaux-accuses-de-l-equipe-soignante_6824532_3210.html"
+   "https://www.theguardian.com/football/2026/dec/22/six-members-diego-maradona-medical-team-convicted-death",
+   "https://www.thehindu.com/news/international/maradona-doctors-convicted-of-criminal-responsibility-for-his-death/article71846502.ece",
+   "https://www.rte.ie/news/world/2026/1222/1603782-maradona-case-argentina/"
   ],
   "une": false,
   "importance": "haute",
@@ -1290,6 +1316,27 @@
   "liens": [
    "https://www.euronews.com/2026/12/22/new-peru-mudslide-linked-to-el-nino-leaves-at-least-23-dead",
    "https://www.bbc.co.uk/news/articles/c8755641ylxeo?at_medium=RSS&at_campaign=rss"
+  ],
+  "une": false,
+  "importance": "haute",
+  "importance_note": 3,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
+  "id": "spacex-successfully-catches-booster-after-starship-rocket-la",
+  "titre": "SpaceX réussit à rattraper le propulseur après le lancement de Starship",
+  "titre_presse": "SpaceX successfully catches booster after Starship rocket launch",
+  "domaine": "Sciences",
+  "domaine_slug": "sciences-environnement",
+  "date": "2026-12-23",
+  "resume": "SpaceX a rattrapé le propulseur de sa fusée Starship après son lancement, une première pour les deux étages d'une fusée orbitale. Cette prouesse technique marque une avancée majeure dans la réutilisation des lanceurs.",
+  "source": "Al Jazeera, BBC, Business Insider",
+  "liens": [
+   "https://www.bbc.co.uk/news/videos/cq988yn96773o?at_medium=RSS&at_campaign=rss",
+   "https://www.bbc.co.uk/news/videos/cqg77970yn5lo?at_medium=RSS&at_campaign=rss"
   ],
   "une": false,
   "importance": "haute",
