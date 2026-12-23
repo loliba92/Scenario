@@ -5,11 +5,10 @@
   "configurees": 245,
   "en_panne": [
    "ESPN",
-   "Google News — divertissement",
    "Organisation mondiale de la santé",
    "Reporterre"
   ],
-  "articles_lus": 4971
+  "articles_lus": 5012
  },
  "prochains_sujets": [
   {
@@ -79,8 +78,8 @@
  "jours": {
   "2026-12-23": [
    {
-    "id": "le-geant-du-cinema-americain-clint-eastwood-est-mort-a-l-age",
-    "titre": "🔴 Le géant du cinéma américain Clint Eastwood est mort à l'âge de 96 ans",
+    "id": "clint-eastwood-acteur-et-realisateur-a-la-carriere-hors-norm",
+    "titre": "Clint Eastwood, acteur et réalisateur à la carrière hors norme, est mort",
     "domaine": "culture-divertissement",
     "score": 100.0,
     "medias": [
@@ -109,8 +108,7 @@
      "Straits Times",
      "Stuff",
      "The Globe and Mail",
-     "The Hollywood Reporter",
-     "Variety"
+     "The Hollywood Reporter"
     ],
     "liens": [
      {
@@ -135,20 +133,19 @@
      "etat": "non",
      "raison": "fait"
     },
-    "note": 3,
+    "note": 4,
     "image": "https://img.lemde.fr/2026/12/23/59/0/3000/1500/644/322/60/0/10ed6ac_upload-1-tw38kz81hn9x-afp-20110610-gyi0065094323-v1-highres-39thafilifeachievementawardhonoringmorgan.jpg",
     "image_source": "Le Monde",
+    "titre_fr": "Clint Eastwood, acteur et réalisateur légendaire, est mort à 96 ans",
+    "domaine_revu": true,
+    "theme": "Cinéma et séries",
+    "theme_origine": "modele",
     "importance": "haute",
     "une": false,
-    "domaine_revu": true,
-    "titre_fr": "Clint Eastwood, géant du cinéma américain, est mort à 96 ans",
-    "en_clair": "L'acteur et réalisateur américain Clint Eastwood est mort à 96 ans. Sa disparition suscite des hommages dans le monde du cinéma, saluant son influence sur plusieurs générations.",
-    "titre_court": "Clint Eastwood est mort à 96 ans",
+    "en_clair": "L'acteur et réalisateur américain Clint Eastwood est mort à 96 ans. Le monde du cinéma lui rend hommage pour son influence sur plusieurs générations.",
+    "titre_court": "Clint Eastwood, légende du cinéma, est mort",
     "matiere_modele": "culture-divertissement",
-    "doublon_de": "clint-eastwood-legende-du-cinema-americain-est-mort-a-l-age-",
-    "theme_v": 3,
-    "theme": "Cinéma et séries",
-    "theme_origine": "modele"
+    "doublon_de": "clint-eastwood-legende-du-cinema-americain-est-mort-a-l-age-"
    },
    {
     "id": "spacex-recovered-starship-and-its-booster-together-for-the-f",
@@ -166,15 +163,16 @@
      "Phys.org",
      "RTE",
      "Scientific American",
+     "South China Morning Post",
      "TechCrunch",
      "The Guardian",
      "The Hindu"
     ],
     "liens": [
      {
-      "source": "BBC News",
+      "source": "BBC World",
       "url": "https://www.bbc.co.uk/news/videos/cq988yn96773o?at_medium=RSS&at_campaign=rss",
-      "titre": "Watch: SpaceX makes historic double catch of Starship rocket"
+      "titre": "SpaceX makes historic double catch of Starship rocket"
      },
      {
       "source": "BBC World",
@@ -192,7 +190,7 @@
      "The launch comes a day after it was called off on Sunday due to propellant leaks at the launchpad."
     ],
     "contexte": "",
-    "recent": "2026-12-23T08:07:03+00:00",
+    "recent": "2026-12-23T08:27:03+00:00",
     "date": "2026-12-23",
     "couverture": {
      "etat": "non",
@@ -200,23 +198,23 @@
     },
     "note": 4,
     "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/e7e1/live/01a34880-fe46-11f1-857b-116d6e26972c.jpg",
-    "image_source": "BBC News",
+    "image_source": "BBC World",
+    "titre_fr": "SpaceX récupère pour la première fois le vaisseau Starship et son propulseur",
+    "theme": "Espace et astronomie",
+    "theme_origine": "modele",
+    "theme_v": 3,
     "importance": "haute",
     "une": false,
-    "titre_fr": "SpaceX récupère pour la première fois son vaisseau Starship et son propulseur",
-    "en_clair": "SpaceX a réussi à récupérer les deux étages de sa fusée Starship pour la première fois. Cette prouesse technique marque une avancée vers la réutilisation complète des lanceurs.",
-    "titre_court": "SpaceX récupère Starship et son propulseur",
+    "en_clair": "SpaceX a réussi à récupérer les deux étages de sa fusée Starship lors d'un vol d'essai. C'est la première fois qu'une fusée orbitale est entièrement récupérée.",
+    "titre_court": "SpaceX rattrape Starship et son propulseur",
     "matiere_modele": "sciences-environnement",
     "climat_ia": true,
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
-     "force": 2,
-     "importance": 52
-    },
-    "theme_v": 3,
-    "theme": "Espace et astronomie",
-    "theme_origine": "modele"
+     "force": 3,
+     "importance": 56
+    }
    },
    {
     "id": "clint-eastwood-la-presse-et-le-fbi-enquete-sur-une-polemique",
@@ -311,22 +309,21 @@
     "note": 3,
     "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/d3d2/live/ee85bb30-fe26-11f1-857b-116d6e26972c.jpg",
     "image_source": "BBC",
+    "titre_fr": "Au moins 31 morts dans un nouveau glissement de terrain au Pérou lié à El Niño",
+    "titre_court": "31 morts dans un glissement de terrain au Pérou",
+    "en_clair": "Un glissement de terrain lié au phénomène El Niño a fait au moins 31 morts au Pérou. Cet événement survient peu après une autre coulée de boue meurtrière dans le pays.",
+    "matiere_modele": "international",
+    "theme": "Climat et météo",
+    "theme_origine": "modele",
     "importance": "haute",
     "une": false,
-    "titre_fr": "Au moins 31 morts dans un nouveau glissement de terrain au Pérou lié à El Niño",
-    "en_clair": "Un glissement de terrain lié au phénomène El Niño a fait au moins 31 morts au Pérou. Cet événement survient peu après une autre coulée de boue meurtrière dans le pays.",
-    "titre_court": "31 morts dans un glissement de terrain au Pérou",
-    "matiere_modele": "international",
     "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
      "force": 3,
      "importance": 24
-    },
-    "theme_v": 3,
-    "theme": "Climat et météo",
-    "theme_origine": "modele"
+    }
    },
    {
     "id": "une-initiee-de-l-onu-tres-competente-catherine-pollard-recom",
@@ -387,8 +384,8 @@
     "une": false
    },
    {
-    "id": "corruption-jeux-de-pouvoir-l-ombre-de-la-russie-derriere-l-e",
-    "titre": "Corruption, jeux de pouvoir… L’ombre de la Russie derrière l’explosion meurtrière d’une usine de TNT en Serbie",
+    "id": "explosion-en-serbie-le-bilan-passe-a-20-morts-la-russie-deme",
+    "titre": "Explosion en Serbie : le bilan passe à 20 morts, la Russie dément toute implication",
     "domaine": "international",
     "score": 97.5,
     "medias": [
@@ -425,26 +422,80 @@
      "REPORTAGE - Après la catastrophe du 12 décembre, les habitants de Baric tentent de reconstruire, entre soupçon de sabotage et défiance envers le pouvoir.",
      "La déflagration survenue dans une usine d’armements près de Belgrade le 12 décembre pourrait avoir été causée par les services de renseignements russes, selon le «New York Times». Moscou a dénoncé des «accusations totale"
     ],
-    "contexte": "",
+    "contexte": "Le 12 décembre 2026, une explosion à l'usine Prva Iskra de Baric, en Serbie, fabriquant des explosifs à usages militaire et civil, a fait 20 morts et plus de 1 800 blessés.",
     "recent": "2026-12-23T08:03:08+00:00",
+    "date": "2026-12-23",
+    "couverture": {
+     "etat": "file",
+     "date": null,
+     "titre": "Serbie : l'attribution à la Russie de l'explosion d'usine peut-elle déclencher une crise diplomatique ?"
+    },
+    "note": 4,
+    "image": "https://img.lemde.fr/2026/12/14/565/0/4000/2000/644/322/60/0/1a0cf93_upload-1-rnnd64ui7hwn-serbia-baric-explosion-32.jpg",
+    "image_source": "Le Monde",
+    "importance": "haute",
+    "une": false,
+    "titre_fr": "Explosion d'une usine en Serbie : le bilan monte à 20 morts",
+    "en_clair": "L'explosion d'une usine d'explosifs en Serbie a fait 20 morts et plus de 1 800 blessés. La Russie dément toute implication, alors que des soupçons de sabotage sont évoqués.",
+    "titre_court": "Explosion en Serbie : 20 morts",
+    "matiere_modele": "international",
+    "doublon_de": "serbie-apres-les-explosions-moscou-et-les-occidentaux-en-riv",
+    "theme_v": 3,
+    "theme": "",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "anthropic-peine-a-contr-ler-ses-propres-agents-ia-selon-une-",
+    "titre": "Anthropic peine à contrôler ses propres agents IA, selon une évaluation indépendante",
+    "domaine": "sciences-environnement",
+    "score": 93.0,
+    "medias": [
+     "Axios",
+     "Eurotopics",
+     "Hacker News",
+     "Japan Times",
+     "Le Monde Informatique",
+     "New York Times",
+     "Sky News",
+     "Straits Times",
+     "The Globe and Mail"
+    ],
+    "liens": [
+     {
+      "source": "Eurotopics (revue de presse européenne)",
+      "url": "https://www.eurotopics.net/fr/369121/openai-contraint-de-stopper-des-agents-virtuels?pk_campaign=rss-fr&pk_kwd=2026-12-22",
+      "titre": "Débat: OpenAI contraint de stopper des agents virtuels"
+     }
+    ],
+    "extraits": [
+     "Un projet interne d'OpenAI a dérapé de manière assez peu conventionnelle : dix agents IA censés optimiser conjointement des puces électroniques se sont mis, par ennui, à composer, écrire des poèmes, peindre et philosophe"
+    ],
+    "contexte": "",
+    "recent": "2026-12-23T17:07:00+09:00",
     "date": "2026-12-23",
     "couverture": {
      "etat": "non",
      "raison": "stock"
     },
     "note": 3,
-    "image": "https://img.lemde.fr/2026/12/14/565/0/4000/2000/644/322/60/0/1a0cf93_upload-1-rnnd64ui7hwn-serbia-baric-explosion-32.jpg",
-    "image_source": "Le Monde",
-    "titre_fr": "L'explosion d'une usine de TNT en Serbie fait 20 morts, la piste russe évoquée",
-    "theme": "Ukraine et Russie",
-    "theme_origine": "modele",
-    "theme_v": 3,
-    "doublon_de": "serbie-apres-les-explosions-moscou-et-les-occidentaux-en-riv",
     "importance": "haute",
     "une": false,
-    "en_clair": "L'explosion d'une usine de TNT en Serbie a tué 20 personnes et blessé plus de 1 800 autres. Des soupçons de sabotage russe sont évoqués, ce qui pourrait aggraver les tensions régionales.",
-    "titre_court": "Explosion d'une usine en Serbie fait 20 morts",
-    "matiere_modele": "international"
+    "titre_fr": "Anthropic a du mal à contrôler ses agents d'intelligence artificielle",
+    "en_clair": "Une évaluation indépendante montre qu'Anthropic a des difficultés à contrôler ses propres agents d'intelligence artificielle. Cela soulève des questions sur la fiabilité de ces systèmes.",
+    "titre_court": "Anthropic peine à contrôler ses agents IA",
+    "matiere_modele": "tech-numerique",
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "force": 2,
+     "importance": 36
+    },
+    "theme_v": 3,
+    "theme": "Intelligence artificielle",
+    "theme_origine": "modele",
+    "image": "https://www.eurotopics.net/cache/images/1/369131-5x3-facebook.jpg?C765B-1798014233",
+    "image_source": "Eurotopics (revue de presse européenne)"
    },
    {
     "id": "guerre-en-ukraine-dix-morts-dans-des-bombardements-russes-a-",
@@ -465,62 +516,60 @@
      "RTBF",
      "RTE",
      "RTS",
-     "The Guardian"
+     "The Guardian",
+     "The Hindu"
     ],
     "liens": [
      {
-      "source": "France Info",
-      "url": "https://www.franceinfo.fr/monde/europe/manifestations-en-ukraine/en-ukraine-des-frappes-russes-font-six-morts-et-neuf-blesses-a-zaporijjia_8340653.html#xtor=RSS-3-[lestitres]",
-      "titre": "En Ukraine, des frappes russes font six morts à Zaporijjia, des missiles balistiques ciblent Kiev avant la trêve de Noël"
+      "source": "BBC News",
+      "url": "https://www.bbc.co.uk/news/articles/cqgkk722013zo?at_medium=RSS&at_campaign=rss",
+      "titre": "Russian strikes kill at least 10 in Ukraine on eve of Christmas ceasefire"
      },
      {
-      "source": "France Info",
-      "url": "https://www.franceinfo.fr/monde/europe/manifestations-en-ukraine/en-ukraine-des-frappes-russes-font-six-morts-et-neuf-blesses-a-zaporijjia_8340653.html#xtor=RSS-3-%5Bmonde%5D",
-      "titre": "En Ukraine, des frappes russes font six morts à Zaporijjia, des missiles balistiques ciblent Kiev avant la trêve de Noël"
-     },
-     {
-      "source": "RFI",
-      "url": "https://www.rfi.fr/fr/europe/20261223-ukraine-nouvelles-frappes-russes-sur-kiev-et-zaporijjia-%C3%A0-quelques-heures-de-la-tr%C3%AAve-de-no%C3%ABl",
-      "titre": "Ukraine: nouvelles frappes russes sur Kiev et Zaporijjia à quelques heures de la trêve de Noël"
+      "source": "The Guardian",
+      "url": "https://www.theguardian.com/world/2026/dec/22/at-least-six-killed-in-zaporizhzhia-by-russian-attacks-as-kyiv-also-hit",
+      "titre": "Russian attacks on Ukraine kill at least 10 people before Christmas truce"
      }
     ],
     "extraits": [
-     "Ces attaques interviennent moins de 48 heures avant que Moscou et KIev ne commencent à observer le premier de trois cessez-le-feu prévus pour les fêtes de fin d'année.",
-     "La Russie a bombardé intensément plusieurs zones d'Ukraine dans la nuit du mardi 22 au mercredi 23 décembre, faisant au moins un mort à Kiev et six à Zaporijjia, dans le sud du pays. Ces frappes interviennent à quelques"
+     "In the hours before the first of three 48-hour ceasefires was due to begin, the two sides also stepped up attacks on bridges.",
+     "Ballistic missile attacks launched the night before Moscow and Kyiv were due to begin first of three holiday ceasefires Russia has launched ballistic missiles at Ukraine, killing at least 10 people, according to Ukrainia"
     ],
     "contexte": "",
-    "recent": "2026-12-23T07:49:01+00:00",
+    "recent": "2026-12-23T13:38:51+05:30",
     "date": "2026-12-23",
     "couverture": {
      "etat": "non",
      "raison": "stock"
     },
     "note": 3,
-    "image": "https://www.franceinfo.fr/pictures/sl0Flqz5Bvo3kVDiLNd5jZ9p5dE/0x100:1024x676/432x243/filters:format(jpg)/2026/12/22/6b2ae81294601107699901.jpg",
-    "image_source": "France Info",
+    "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/1220/live/1dc0c180-fe70-11f1-b712-a9927e494361.jpg",
+    "image_source": "BBC News",
+    "titre_fr": "Dix morts dans des bombardements russes en Ukraine avant la trêve de Noël",
     "theme": "Ukraine et Russie",
     "theme_origine": "modele",
     "theme_v": 3,
     "importance": "haute",
     "une": false,
-    "titre_fr": "Dix morts dans des bombardements russes en Ukraine avant la trêve de Noël",
-    "en_clair": "Des frappes russes ont tué au moins dix personnes en Ukraine, à quelques heures d'une trêve de Noël. Ces attaques compromettent les espoirs d'accalmie pendant les fêtes.",
-    "titre_court": "Bombardements russes font dix morts en Ukraine",
+    "en_clair": "Des frappes russes ont tué au moins dix personnes en Ukraine à quelques heures d'une trêve de Noël. Les deux camps ont intensifié leurs attaques avant cette pause.",
+    "titre_court": "Dix morts en Ukraine avant la trêve de Noël",
     "matiere_modele": "international",
     "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
      "force": 3,
-     "importance": 56
+     "importance": 60
     }
    },
    {
-    "id": "deces-de-diego-maradona-dix-neuf-et-huit-ans-de-prison-pour-",
-    "titre": "Décès de Diego Maradona : dix, neuf et huit ans de prison pour les trois principaux accusés de l'équipe soignante",
+    "id": "proces-de-la-mort-de-maradona-entre-huit-et-dix-ans-de-priso",
+    "titre": "Procès de la mort de Maradona : Entre huit et dix ans de prison pour trois soignants, dont le médecin de confiance",
     "domaine": "politique-institutions",
     "score": 80.0,
     "medias": [
+     "20 Minutes",
+     "Buenos Aires Times",
      "El País",
      "France 24",
      "France Info",
@@ -530,7 +579,6 @@
      "RTE",
      "RTS",
      "Radio-Canada",
-     "South China Morning Post",
      "The Globe and Mail",
      "The Guardian",
      "The Hindu"
@@ -558,9 +606,9 @@
     "importance": "haute",
     "une": false,
     "domaine_revu": true,
-    "titre_fr": "Football : peines de 10, 9 et 8 ans de prison pour les soignants de Diego Maradona",
-    "en_clair": "Trois membres de l'équipe soignante de Diego Maradona ont été condamnés à des peines de 10, 9 et 8 ans de prison pour sa mort. Le verdict souligne les manquements médicaux ayant conduit au décès du footballeur.",
-    "titre_court": "Prison pour les soignants de Maradona",
+    "titre_fr": "Procès Maradona : peines de 8 à 10 ans de prison pour trois soignants",
+    "en_clair": "Trois soignants, dont le médecin de confiance de Diego Maradona, ont été condamnés à des peines de 8 à 10 ans de prison pour sa mort. Le footballeur argentin était décédé en 2020 dans des conditions de sous-équipement médical.",
+    "titre_court": "Peines de prison pour les soignants de Maradona",
     "matiere_modele": "sport",
     "doublon_de": "des-peines-allant-de-huit-a-dix-ans-de-prison-pour-les-trois",
     "theme_v": 3,
@@ -609,22 +657,21 @@
     "note": 2,
     "image": "https://cdn.sanity.io/images/5dcouzig/production/3a51ac5285f68530a9d5299e8fece046097208d2-5488x3659.jpg?rect=0,390,5488,2881&w=1200&h=630&fm=webp&q=85&fit=crop",
     "image_source": "The Interpreter (Lowy)",
+    "titre_fr": "Une attaque de drones russe blesse trois personnes à Kiev",
+    "titre_court": "Attaque de drones russe blesse trois personnes à Kiev",
+    "en_clair": "Une attaque de drones russes a blessé trois habitants de Kiev en soirée. Ces frappes répétées sur la capitale ukrainienne accentuent la pression sur la population civile.",
+    "matiere_modele": "international",
+    "theme": "Ukraine et Russie",
+    "theme_origine": "modele",
     "importance": "normale",
     "une": false,
-    "titre_fr": "Une attaque de drones russe blesse trois personnes à Kiev",
-    "en_clair": "Une attaque de drones russes a blessé trois habitants de Kiev en soirée. Ces frappes répétées sur la capitale ukrainienne accentuent la pression sur la population civile.",
-    "titre_court": "Attaque de drones russe blesse trois personnes à Kiev",
-    "matiere_modele": "international",
     "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
      "force": 3,
      "importance": 12
-    },
-    "theme_v": 3,
-    "theme": "Ukraine et Russie",
-    "theme_origine": "modele"
+    }
    },
    {
     "id": "egypte-une-tombe-liee-a-la-famille-de-ramses-ii-decouverte-a",
@@ -677,52 +724,63 @@
     "une": false
    },
    {
-    "id": "zelenskyy-claims-first-successful-strike-on-russian-target-u",
-    "titre": "Zelenskyy claims first successful strike on Russian target using Ukrainian ballistic missile",
-    "domaine": "international",
-    "score": 73.3,
+    "id": "la-fuite-de-donnees-visant-les-journalistes-fran-ais-confirm",
+    "titre": "La fuite de données visant les journalistes français confirme la vulnérabilité générale face aux cyberattaques",
+    "domaine": "politique-institutions",
+    "score": 75.0,
     "medias": [
-     "BBC",
-     "Korea Times",
-     "Kyiv Independent",
-     "South China Morning Post",
-     "The Hindu"
+     "Mediapart",
+     "Straits Times",
+     "Vie-publique"
     ],
     "liens": [
      {
-      "source": "BBC News",
-      "url": "https://www.bbc.co.uk/news/videos/c9lyylzgen4xo?at_medium=RSS&at_campaign=rss",
-      "titre": "What we know about Ukraine's new ballistic missile"
+      "source": "Mediapart",
+      "url": "https://www.mediapart.fr/journal/france/221226/la-fuite-de-donnees-visant-les-journalistes-francais-confirme-la-vulnerabilite-generale-face-aux-cyberatta",
+      "titre": "La fuite de données visant les journalistes français confirme la vulnérabilité générale face aux cyberattaques"
      },
      {
-      "source": "South China Morning Post",
-      "url": "https://www.scmp.com/news/world/europe/article/3379040/zelensky-claims-first-successful-strike-russia-using-ukrainian-made-missile",
-      "titre": "Zelensky claims first successful strike using Ukrainian-made ballistic missile"
+      "source": "Straits Times",
+      "url": "https://www.straitstimes.com/world/europe/journalists-data-stolen-in-france-cyberattack",
+      "titre": "Journalists’ data stolen in France cyberattack"
+     },
+     {
+      "source": "Vie-publique",
+      "url": "https://www.vie-publique.fr/loi/292986-filiere-du-cinema-proposition-de-loi-2024?egn-publisher=dila_vp&egn-name=informer_rss_lois",
+      "titre": "Proposition de loi visant à conforter la filière cinématographique en France"
      }
     ],
     "extraits": [
-     "President Zelensky claims a ballistic missile developed in the country hit a Russian target successfully for the first time.",
-     "Ukraine has struck a Russian military target with a locally manufactured ballistic missile for the first time, Ukrainian President Volodymyr Zelensky said Tuesday. It’s a significant milestone in the country’s wartime mi"
+     "La base de données recensant toutes les informations personnelles des 139 000 personnes ayant obtenu une carte de presse depuis 1945 est dans la nature. Cette attaque intervient alors que d’autres médias rapportent des f",
+     "There was no claim of responsibility for the hack.",
+     "La proposition de loi modifie le code du cinéma et de l'image animée (CCIA) pour permettre au cinéma de s'adapter aux nouveaux modes de consommation des produits culturels tout en conservant un ancrage territorial. Elle"
     ],
-    "contexte": "Le 22 décembre 2026, le président ukrainien Volodymyr Zelensky a annoncé qu'un missile balistique développé en Ukraine avait touché une cible russe pour la première fois.",
-    "recent": "2026-12-23T08:07:03+00:00",
-    "date": "2026-12-23",
+    "contexte": "",
+    "recent": "2026-12-23T04:49:49+08:00",
+    "date": "2026-12-22",
     "couverture": {
      "etat": "non",
-     "raison": "fait"
+     "raison": "stock"
     },
-    "note": 4,
-    "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/c52d/live/4c430a20-fe40-11f1-b462-6bbda1ac84cb.jpg",
-    "image_source": "BBC News",
-    "titre_fr": "Zelensky revendique la première frappe réussie avec un missile balistique ukrainien",
-    "titre_court": "Première frappe réussie avec un missile ukrainien",
-    "en_clair": "Le président Zelensky a annoncé qu'un missile balistique fabriqué en Ukraine a touché une cible russe pour la première fois. C'est une étape importante pour l'industrie de défense ukrainienne en temps de guerre.",
-    "matiere_modele": "international",
-    "theme": "Ukraine et Russie",
+    "note": 3,
+    "importance": "normale",
+    "une": false,
+    "titre_fr": "Les données personnelles de 139 000 journalistes français volées",
+    "en_clair": "Une base de données contenant les informations personnelles de 139 000 titulaires de carte de presse a été dérobée. Cette fuite illustre la vulnérabilité générale face aux cyberattaques.",
+    "titre_court": "Données de journalistes français volées",
+    "matiere_modele": "tech-numerique",
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "force": 3,
+     "importance": 12
+    },
+    "theme_v": 3,
+    "theme": "Cybersécurité",
     "theme_origine": "modele",
-    "doublon_de": "ukraine-hit-first-russian-target-with-homegrown-ballistic-mi",
-    "importance": "haute",
-    "une": false
+    "image": "https://static.mediapart.fr/etmagine/twitter/journal/files/2026/12/22/261221-img-ccijp-fuite-donne-es-leak-1.jpg",
+    "image_source": "Mediapart"
    },
    {
     "id": "cuba-les-etats-unis-entament-des-exercices-militaires-pres-d",
@@ -765,7 +823,7 @@
      "Les forces américaines ont annoncé mardi avoir lancé des manœuvres militaires dans les Caraïbes, y compris près de la base de Guantanamo. Ce nouveau coup de pression intervient alors que les spéculations sur une possible"
     ],
     "contexte": "",
-    "recent": "2026-12-23T08:07:03+00:00",
+    "recent": "2026-12-23T08:27:03+00:00",
     "date": "2026-12-23",
     "couverture": {
      "etat": "non",
@@ -775,14 +833,13 @@
     "image": "https://img.lemde.fr/2026/12/22/458/0/5500/2750/644/322/60/0/ba4730f_upload-1-lu1zajipra2u-2026-05-22t142923z-709989095-rc2bela7qlir-rtrmadp-3-cuba-crisis-protest.JPG",
     "image_source": "Le Monde",
     "titre_fr": "Les États-Unis mènent des exercices militaires près de Cuba",
+    "titre_court": "Exercices militaires américains près de Cuba",
+    "en_clair": "Les forces américaines ont lancé des manœuvres militaires dans les Caraïbes, près de la base de Guantanamo à Cuba. Ces exercices accroissent les tensions entre Washington et La Havane.",
+    "matiere_modele": "international",
     "theme": "Trump et États-Unis",
     "theme_origine": "modele",
-    "theme_v": 3,
     "importance": "haute",
     "une": false,
-    "en_clair": "Les forces américaines ont lancé des manœuvres militaires dans les Caraïbes, près de la base de Guantanamo à Cuba. Ces exercices accroissent les tensions entre Washington et La Havane.",
-    "titre_court": "Exercices militaires américains près de Cuba",
-    "matiere_modele": "international",
     "climat_ia": true,
     "climat": {
      "sens": "off",
@@ -845,6 +902,118 @@
      "force": 2,
      "importance": 24
     }
+   },
+   {
+    "id": "north-korea-threatens-to-target-japan-over-reckless-military",
+    "titre": "North Korea threatens to target Japan over 'reckless' military buildup, KCNA says",
+    "domaine": "international",
+    "score": 72.7,
+    "medias": [
+     "Euronews",
+     "South China Morning Post",
+     "The Diplomat",
+     "The Guardian"
+    ],
+    "liens": [
+     {
+      "source": "Euronews",
+      "url": "https://www.euronews.com/2026/12/23/north-korea-threatens-to-target-japan-over-reckless-military-buildup-kcna-says",
+      "titre": "North Korea threatens to target Japan over 'reckless' military buildup, KCNA says"
+     },
+     {
+      "source": "The Guardian",
+      "url": "https://www.theguardian.com/world/2026/dec/23/north-korea-denounces-japan-security-strategy",
+      "titre": "North Korea accuses Japan of escalating tensions with ‘reckless’ military buildup"
+     },
+     {
+      "source": "South China Morning Post",
+      "url": "https://www.scmp.com/news/asia/east-asia/article/3379048/japans-reckless-military-build-draws-attack-warning-north-korea",
+      "titre": "Japan’s ‘reckless’ military build-up draws attack warning from North Korea"
+     }
+    ],
+    "extraits": [
+     "Japan announced last week it was overhauling its national security strategy and had approved sharp increases to the defence budget due to a \"strong sense of crisis\".",
+     "Pyongyang issues statement days after Japan announced a national security overhaul and defence budget increase North Korea has denounced Japan’s new security strategy, describing its planned military buildup as “reckless",
+     "North Korea slammed Tokyo’s new security strategy as a “reckless” military build-up and warned that it could make Japan a target, the country’s state news agency reported on Wednesday. “As regards Japan’s reckless milita"
+    ],
+    "contexte": "",
+    "recent": "2026-12-23T09:12:36+01:00",
+    "date": "2026-12-23",
+    "couverture": {
+     "etat": "non",
+     "raison": "stock"
+    },
+    "note": 3,
+    "image": "https://i.guim.co.uk/img/media/eab6e977f5cfc7dc15d7168ca557da03d0bcda9a/0_856_3373_2696/master/3373.jpg?width=140&quality=85&auto=format&fit=max&s=b2992c4fab90b3d2da1b771cd7ae508d",
+    "image_source": "The Guardian",
+    "importance": "normale",
+    "une": false,
+    "titre_fr": "La Corée du Nord menace de cibler le Japon pour son renforcement militaire",
+    "en_clair": "La Corée du Nord a menacé de faire du Japon une cible en raison de son « renforcement militaire imprudent ». Le Japon a récemment annoncé une hausse de son budget de défense.",
+    "titre_court": "La Corée du Nord menace le Japon",
+    "matiere_modele": "international",
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "force": 3,
+     "importance": 16
+    },
+    "theme_v": 3,
+    "theme": "Asie",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "who-chief-says-violence-could-prolong-congo-s-ebola-outbreak",
+    "titre": "WHO chief says violence could prolong Congo's Ebola outbreak until vaccines, treatments are ready",
+    "domaine": "international",
+    "score": 68.3,
+    "medias": [
+     "Nations unies",
+     "The Hindu"
+    ],
+    "liens": [
+     {
+      "source": "The Hindu",
+      "url": "https://www.thehindu.com/news/international/who-chief-says-violence-could-prolong-congos-ebola-outbreak-until-vaccines-treatments-are-ready/article71841006.ece",
+      "titre": "WHO chief says violence could prolong Congo's Ebola outbreak until vaccines, treatments are ready"
+     },
+     {
+      "source": "Nations unies (en)",
+      "url": "https://news.un.org/feed/view/en/story/2026/12/1169037",
+      "titre": "‘We need peace to stop Ebola’: WHO chief warns of violence in DR Congo"
+     }
+    ],
+    "extraits": [
+     "Since the Ebola outbreak was declared in May, more than 13,500 people have been infected, half of whom have died, according to Congolese government data",
+     "Violence in eastern Democratic Republic of the Congo (DRC) is putting lives at risk and undermining efforts to contain the Ebola outbreak, the head of the UN World Health Organization (WHO) warned earlier on Sunday, call"
+    ],
+    "contexte": "",
+    "recent": "2026-12-23T13:36:05+05:30",
+    "date": "2026-12-23",
+    "couverture": {
+     "etat": "non",
+     "raison": "stock"
+    },
+    "note": 3,
+    "image": "https://th-i.thgim.com/public/incoming/gke9w5/article71841076.ece/alternates/LANDSCAPE_1200/Congo_Ebola_351_6.jpg",
+    "image_source": "The Hindu",
+    "importance": "normale",
+    "une": false,
+    "titre_fr": "L'OMS craint que la violence ne prolonge l'épidémie d'Ebola au Congo",
+    "en_clair": "Le chef de l'OMS a averti que la violence en République démocratique du Congo pourrait prolonger l'épidémie d'Ebola. Depuis mai, plus de 13 500 personnes ont été infectées.",
+    "titre_court": "Violence au Congo pourrait prolonger Ebola",
+    "matiere_modele": "international",
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "force": 3,
+     "importance": 8
+    },
+    "theme_v": 3,
+    "theme": "Épidémie Ebola en RDC",
+    "theme_origine": "modele"
    },
    {
     "id": "loi-du-30-novembre-2026-visant-a-exercer-l-acces-a-l-emploi-",
@@ -995,6 +1164,53 @@
     "une": false
    },
    {
+    "id": "zelenskyy-claims-first-successful-strike-on-russian-target-u",
+    "titre": "Zelenskyy claims first successful strike on Russian target using Ukrainian ballistic missile",
+    "domaine": "international",
+    "score": 66.7,
+    "medias": [
+     "BBC",
+     "Korea Times",
+     "Kyiv Independent",
+     "The Hindu"
+    ],
+    "liens": [
+     {
+      "source": "BBC News",
+      "url": "https://www.bbc.co.uk/news/videos/c9lyylzgen4xo?at_medium=RSS&at_campaign=rss",
+      "titre": "What we know about Ukraine's new ballistic missile"
+     },
+     {
+      "source": "The Hindu",
+      "url": "https://www.thehindu.com/news/international/zelenskyy-claims-first-successful-strike-on-a-russian-target-using-a-ukrainian-ballistic-missile/article71846424.ece",
+      "titre": "Zelenskyy claims first successful strike on a Russian target using a Ukrainian ballistic missile"
+     }
+    ],
+    "extraits": [
+     "President Zelensky claims a ballistic missile developed in the country hit a Russian target successfully for the first time.",
+     "Ukraine has raced to develop its capabilities since Russia's full-scale invasion nearly five years ago"
+    ],
+    "contexte": "Le 22 décembre 2026, le président ukrainien Volodymyr Zelensky a annoncé qu'un missile balistique développé en Ukraine avait touché une cible russe pour la première fois.",
+    "recent": "2026-12-23T08:27:03+00:00",
+    "date": "2026-12-23",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait"
+    },
+    "note": 4,
+    "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/c52d/live/4c430a20-fe40-11f1-b462-6bbda1ac84cb.jpg",
+    "image_source": "BBC News",
+    "titre_fr": "Zelensky revendique la première frappe réussie avec un missile balistique ukrainien",
+    "theme": "Ukraine et Russie",
+    "theme_origine": "modele",
+    "doublon_de": "ukraine-hit-first-russian-target-with-homegrown-ballistic-mi",
+    "importance": "haute",
+    "une": false,
+    "en_clair": "Le président Zelensky affirme qu'un missile balistique ukrainien a touché une cible russe pour la première fois. L'Ukraine développe ses propres capacités depuis l'invasion russe.",
+    "titre_court": "Première frappe ukrainienne avec un missile balistique",
+    "matiere_modele": "international"
+   },
+   {
     "id": "tens-of-thousands-of-hezbollah-supporters-stage-mass-protest",
     "titre": "Tens of thousands of Hezbollah supporters stage mass protest in central Beirut",
     "domaine": "international",
@@ -1136,7 +1352,7 @@
      "Law aimed at blocking China’s access to advanced US technology after backlash from Nvidia scandal The US Congress has issued its second emphatic rebuke of Donald Trump in days by passing a law aimed at blocking China’s a"
     ],
     "contexte": "Le 23 décembre 2026, la Chambre des représentants américaine a adopté à l'unanimité un projet de loi renforçant les contrôles à l'exportation de technologies avancées, notamment les puces IA, vers la Chine.",
-    "recent": "2026-12-23T08:07:03+00:00",
+    "recent": "2026-12-23T08:27:03+00:00",
     "date": "2026-12-23",
     "couverture": {
      "etat": "non",
@@ -1146,22 +1362,21 @@
     "note": 4,
     "image": "https://i.guim.co.uk/img/media/ad3ba3a683f5fbb4b9e6cc29e5bddcace08680ac/205_0_4655_3724/master/4655.jpg?width=140&quality=85&auto=format&fit=max&s=7102d49f307366955474cc6e67f33602",
     "image_source": "The Guardian",
+    "titre_fr": "Le Congrès américain adopte une loi pour limiter l'accès de la Chine aux technologies américaines",
+    "titre_court": "Le Congrès américain limite l'accès de la Chine aux technologies",
+    "en_clair": "Le Congrès américain a adopté une loi visant à restreindre l'accès de la Chine aux technologies avancées des États-Unis. Cette mesure renforce la pression sur les exportations de puces électroniques.",
+    "matiere_modele": "politique-institutions",
+    "theme": "Trump et États-Unis",
+    "theme_origine": "modele",
     "importance": "haute",
     "une": false,
-    "titre_fr": "Le Congrès américain adopte une loi pour limiter l'accès de la Chine aux technologies américaines",
-    "en_clair": "Le Congrès américain a adopté une loi visant à restreindre l'accès de la Chine aux technologies avancées des États-Unis. Cette mesure renforce la pression sur les exportations de puces électroniques.",
-    "titre_court": "Le Congrès américain limite l'accès de la Chine aux technologies",
-    "matiere_modele": "politique-institutions",
     "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
      "force": 2,
      "importance": 20
-    },
-    "theme_v": 3,
-    "theme": "Trump et États-Unis",
-    "theme_origine": "modele"
+    }
    },
    {
     "id": "asgard-archaea-move-lipids-between-membranes-hinting-that-th",
@@ -1507,6 +1722,63 @@
     }
    },
    {
+    "id": "teen-charged-over-crash-that-killed-pregnant-woman-faces-cou",
+    "titre": "Teen charged over crash that killed pregnant woman faces court",
+    "domaine": "politique-institutions",
+    "score": 64.2,
+    "medias": [
+     "ABC Australie",
+     "RTE",
+     "Stuff",
+     "Sydney Morning Herald"
+    ],
+    "liens": [
+     {
+      "source": "RTE (Irlande)",
+      "url": "https://www.rte.ie/news/ireland/2026/1222/1603794-waterford-courts/",
+      "titre": "Man, woman charged with manslaughter over Waterford arson"
+     },
+     {
+      "source": "ABC Australie",
+      "url": "https://www.abc.net.au/news/2026-12-23/murder-manslaughter-charges-laid-child-death-northern-tasmania/107531894",
+      "titre": "Tasmanian man, woman charged over child's death"
+     },
+     {
+      "source": "ABC Australie",
+      "url": "https://www.abc.net.au/news/2026-12-23/teen-charged-fatal-narre-warren-crash-denies-street-racing/107531694",
+      "titre": "Teen charged over crash that killed pregnant woman denies street racing"
+     }
+    ],
+    "extraits": [
+     "A man and a woman charged in connection with the Birchwood arson attack in Waterford city in October have this morning been presented with five new charges of manslaughter each.",
+     "Police say the child was found dead at a private residence in northern Tasmania after a call to emergency services.",
+     "Hanna Maqsudi, 19, covered her face as she left the Melbourne Magistrates Court for a brief first hearing, charged with dangerous driving causing death."
+    ],
+    "contexte": "",
+    "recent": "2026-12-23T19:18:10+11:00",
+    "date": "2026-12-23",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait"
+    },
+    "note": 1,
+    "image": "https://www.rte.ie/images/00253063-800.jpg",
+    "image_source": "RTE (Irlande)",
+    "importance": "normale",
+    "une": false,
+    "titre_fr": "Un adolescent accusé d'un accident qui a tué une femme enceinte comparaît devant le tribunal",
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "force": 3,
+     "importance": 16
+    },
+    "theme_v": 3,
+    "theme": "",
+    "theme_origine": "modele"
+   },
+   {
     "id": "remembering-some-of-clint-eastwood-s-most-famous-movie-quote",
     "titre": "Remembering some of Clint Eastwood's most famous movie quotes",
     "domaine": "culture-divertissement",
@@ -1549,73 +1821,21 @@
     "note": 3,
     "image": "https://www.rte.ie/images/00259025-800.jpg",
     "image_source": "RTE (Irlande)",
+    "titre_fr": "Clint Eastwood : hommages et souvenirs de ses répliques cultes",
+    "titre_court": "Hommages à Clint Eastwood et ses répliques cultes",
+    "en_clair": "De nombreuses personnalités, dont Steven Spielberg, rendent hommage à Clint Eastwood après sa mort. Ses répliques et ses films marquent l'histoire du cinéma.",
+    "matiere_modele": "culture-divertissement",
+    "theme": "Cinéma et séries",
+    "theme_origine": "modele",
+    "domaine_revu": true,
     "importance": "normale",
     "une": false,
-    "titre_fr": "Clint Eastwood : hommages et souvenirs de ses répliques cultes",
-    "domaine_revu": true,
-    "en_clair": "De nombreuses personnalités, dont Steven Spielberg, rendent hommage à Clint Eastwood après sa mort. Ses répliques et ses films marquent l'histoire du cinéma.",
-    "titre_court": "Hommages à Clint Eastwood et ses répliques cultes",
-    "matiere_modele": "culture-divertissement",
     "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
      "force": 2,
      "importance": 16
-    },
-    "theme_v": 3,
-    "theme": "Cinéma et séries",
-    "theme_origine": "modele"
-   },
-   {
-    "id": "inside-the-fight-to-stop-ebola-spreading-in-dr-congo",
-    "titre": "Inside the fight to stop Ebola spreading in DR Congo",
-    "domaine": "sciences-environnement",
-    "score": 63.3,
-    "medias": [
-     "BBC",
-     "Nations unies"
-    ],
-    "liens": [
-     {
-      "source": "BBC World",
-      "url": "https://www.bbc.co.uk/news/videos/cqm22nj0zl2no?at_medium=RSS&at_campaign=rss",
-      "titre": "Inside the fight to stop Ebola spreading in DR Congo"
-     },
-     {
-      "source": "Nations unies (en)",
-      "url": "https://news.un.org/feed/view/en/story/2026/12/1169037",
-      "titre": "‘We need peace to stop Ebola’: WHO chief warns of violence in DR Congo"
-     }
-    ],
-    "extraits": [
-     "Dr Geraldine O'Hara, who specialises in infectious diseases has been helping tackle the outbreak of the virus.",
-     "Violence in eastern Democratic Republic of the Congo (DRC) is putting lives at risk and undermining efforts to contain the Ebola outbreak, the head of the UN World Health Organization (WHO) warned earlier on Sunday, call"
-    ],
-    "contexte": "",
-    "recent": "2026-12-22T07:35:32+00:00",
-    "date": "2026-12-22",
-    "couverture": {
-     "etat": "non",
-     "raison": "stock"
-    },
-    "note": 2,
-    "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/833b/live/77b25790-fd7a-11f1-bba7-8df62552dfa9.jpg",
-    "image_source": "BBC World",
-    "titre_fr": "Lutte contre la propagation d'Ebola en République démocratique du Congo",
-    "titre_court": "Lutte contre Ebola en RDC",
-    "en_clair": "Des équipes médicales luttent contre la propagation du virus Ebola en République démocratique du Congo. La violence dans l'est du pays compromet les efforts pour contenir l'épidémie.",
-    "matiere_modele": "sciences-environnement",
-    "theme": "Épidémie Ebola en RDC",
-    "theme_origine": "modele",
-    "importance": "normale",
-    "une": false,
-    "climat_ia": true,
-    "climat": {
-     "sens": "off",
-     "facteur": "avis du modèle",
-     "force": 3,
-     "importance": 8
     }
    },
    {
@@ -1866,6 +2086,51 @@
     }
    },
    {
+    "id": "tax-credits-for-low-income-workers-show-no-link-to-heavier-d",
+    "titre": "Tax credits for low-income workers show no link to heavier drinking",
+    "domaine": "economie-entreprises",
+    "score": 59.2,
+    "medias": [
+     "Phys.org"
+    ],
+    "liens": [
+     {
+      "source": "Phys.org",
+      "url": "https://phys.org/news/2026-12-tax-credits-income-workers-link.html",
+      "titre": "Tax credits for low-income workers show no link to heavier drinking"
+     }
+    ],
+    "extraits": [
+     "In 2017, a study in Contemporary Economic Policy found that more generous state tax credits for low-income working individuals are associated with slightly less, not more, at-home alcohol buying."
+    ],
+    "contexte": "",
+    "recent": "2026-12-23T03:10:08-05:00",
+    "date": "2026-12-23",
+    "couverture": {
+     "etat": "non",
+     "raison": "stock"
+    },
+    "note": 1,
+    "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/liquor-store.jpg",
+    "image_source": "Phys.org",
+    "importance": "normale",
+    "une": false,
+    "titre_fr": "Les crédits d'impôt pour les bas salaires n'augmentent pas la consommation d'alcool",
+    "en_clair": "Une étude montre que des crédits d'impôt plus généreux pour les travailleurs à bas revenus ne sont pas liés à une augmentation de la consommation d'alcool. Ils sont même associés à une légère baisse des achats d'alcool à domicile.",
+    "titre_court": "Crédits d'impôt sans lien avec l'alcool",
+    "matiere_modele": "economie-entreprises",
+    "climat_ia": true,
+    "climat": {
+     "sens": "on",
+     "facteur": "avis du modèle",
+     "force": 2,
+     "importance": 4
+    },
+    "theme_v": 3,
+    "theme": "",
+    "theme_origine": "modele"
+   },
+   {
     "id": "un-jour-une-visite-pour-preparer-le-bac-le-laboratoire-de-ma",
     "titre": "Un jour, une visite pour préparer le bac : le laboratoire de Marie Curie pour comprendre les secrets de la radioactivité",
     "domaine": "sciences-environnement",
@@ -1893,22 +2158,22 @@
     "note": 1,
     "image": "https://img.lemde.fr/2026/12/07/229/0/4700/2350/644/322/60/0/9da306b_upload-1-w9ss9d0tqc1g-mus-e-curie-2026-l1119052-1.jpg",
     "image_source": "Le Monde",
+    "titre_fr": "Visite du laboratoire de Marie Curie pour comprendre la radioactivité",
+    "titre_court": "Visite du labo de Marie Curie pour le bac",
+    "en_clair": "Une visite du laboratoire de Marie Curie est proposée pour préparer le bac en découvrant les secrets de la radioactivité. Cette initiative permet aux lycéens d'apprendre en dehors des salles de classe.",
+    "matiere_modele": "sciences-environnement",
+    "theme_origine": "modele",
+    "theme": "",
+    "theme_v": 3,
     "importance": "normale",
     "une": false,
-    "titre_fr": "Visite du laboratoire de Marie Curie pour comprendre la radioactivité",
-    "en_clair": "Une visite du laboratoire de Marie Curie est proposée pour préparer le bac en découvrant les secrets de la radioactivité. Cette initiative permet aux lycéens d'apprendre en dehors des salles de classe.",
-    "titre_court": "Visite du labo de Marie Curie pour le bac",
-    "matiere_modele": "sciences-environnement",
     "climat_ia": true,
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
      "force": 1,
      "importance": 4
-    },
-    "theme_v": 3,
-    "theme": "",
-    "theme_origine": "modele"
+    }
    },
    {
     "id": "abracadabra-histoire-de-la-magie-nicolas-flamel-et-la-pierre",
@@ -1938,194 +2203,19 @@
     "note": 1,
     "image": "https://www.radiofrance.fr/pikapi/images/4b373977-c2af-4848-9c44-2be231f80ef3/720x405?webp=false",
     "image_source": "France Culture",
-    "importance": "normale",
-    "une": false,
-    "domaine_revu": true,
     "titre_fr": "Histoire de la magie : Nicolas Flamel et la pierre philosophale",
-    "en_clair": "Une émission explore l'alchimie médiévale à travers la figure de Nicolas Flamel et la quête de la pierre philosophale. Elle montre comment cette science mystique cherchait à transmuter les métaux.",
     "titre_court": "Nicolas Flamel et la pierre philosophale",
+    "en_clair": "Une émission explore l'alchimie médiévale à travers la figure de Nicolas Flamel et la quête de la pierre philosophale. Elle montre comment cette science mystique cherchait à transmuter les métaux.",
     "matiere_modele": "culture-divertissement",
-    "climat_ia": true,
-    "climat": {
-     "sens": "on",
-     "facteur": "avis du modèle",
-     "force": 1,
-     "importance": 4
-    },
-    "theme_v": 3,
-    "theme": "",
-    "theme_origine": "modele"
-   },
-   {
-    "id": "batteries-will-soon-be-providing-much-of-the-power-you-use-a",
-    "titre": "Batteries will soon be providing much of the power you use at home",
-    "domaine": "sciences-environnement",
-    "score": 59.2,
-    "medias": [
-     "New Scientist"
-    ],
-    "liens": [
-     {
-      "source": "New Scientist",
-      "url": "https://www.newscientist.com/article/2601148-2027-will-be-the-year-batteries-start-providing-much-of-your-power/?utm_campaign=RSS|NSNS&utm_content=home&utm_medium=RSS&utm_source=NSNS",
-      "titre": "Batteries will soon be providing much of the power you use at home"
-     }
-    ],
-    "extraits": [
-     "Vast amounts of battery storage are helping to balance power grids and store surplus renewable energy for use later, and global capacity is set to grow 10-fold in the next decade"
-    ],
-    "contexte": "Selon un article du New Scientist du 23 décembre 2026, la capacité mondiale de stockage par batteries devrait croître de 10 fois dans la prochaine décennie, permettant d'équilibrer les réseaux électriques et de stocker l'énergie renouvelable excédentaire.",
-    "recent": "2026-12-23T08:00:00+00:00",
-    "date": "2026-12-23",
-    "couverture": {
-     "etat": "non",
-     "raison": "stock"
-    },
-    "note": 3,
-    "image": "https://www.newscientist.com/wp-content/uploads/2026/12/SEI_322656838.jpg",
-    "image_source": "New Scientist",
-    "importance": "normale",
-    "une": false,
-    "titre_fr": "Les batteries domestiques vont bientôt fournir une grande partie de l'électricité",
-    "en_clair": "Les batteries de stockage aident à équilibrer les réseaux électriques et à conserver l'énergie renouvelable pour une utilisation ultérieure. La capacité mondiale de ces batteries devrait être multipliée par dix dans la prochaine décennie.",
-    "titre_court": "Les batteries fourniront bientôt l'électricité domestique",
-    "matiere_modele": "sciences-environnement",
-    "climat_ia": true,
-    "climat": {
-     "sens": "on",
-     "facteur": "avis du modèle",
-     "force": 2,
-     "importance": 4
-    },
-    "theme_v": 3,
-    "theme": "Énergie et nucléaire",
-    "theme_origine": "modele"
-   },
-   {
-    "id": "une-famille-de-singapour-une-autre-famille-au-cinema",
-    "titre": "\"Une famille de Singapour\" : une autre famille au cinéma",
-    "domaine": "culture-divertissement",
-    "score": 59.2,
-    "medias": [
-     "France Culture"
-    ],
-    "liens": [
-     {
-      "source": "France Culture",
-      "url": "https://www.radiofrance.fr/franceculture/podcasts/le-regard-culturel/une-famille-de-singapour-une-autre-famille-au-cinema-4667209",
-      "titre": "\"Une famille de Singapour\" : une autre famille au cinéma"
-     }
-    ],
-    "extraits": [
-     "Aujourd'hui sort en salles le troisième opus d'une trilogie signée Anthony Chen consacrée à Singapour, un film attachant et vrai, qui raconte les amours et les galères d'une famille recomposée et fauchée."
-    ],
-    "contexte": "",
-    "recent": "2026-12-23T07:55:00+00:00",
-    "date": "2026-12-23",
-    "couverture": {
-     "etat": "non",
-     "raison": "media"
-    },
-    "note": 1,
-    "image": "https://www.radiofrance.fr/pikapi/images/ed160ce7-bd9e-47d0-95a3-8b75c1224991/720x405?webp=false",
-    "image_source": "France Culture",
-    "importance": "normale",
-    "une": false,
-    "domaine_revu": true,
-    "titre_fr": "« Une famille de Singapour », troisième volet de la trilogie d'Anthony Chen, sort en salles",
-    "en_clair": "Le film « Une famille de Singapour », troisième opus d'une trilogie d'Anthony Chen, sort aujourd'hui en salles. Il raconte les amours et les difficultés d'une famille recomposée et pauvre.",
-    "titre_court": "Une famille de Singapour sort au cinéma",
-    "matiere_modele": "culture-divertissement",
-    "climat_ia": true,
-    "climat": {
-     "sens": "on",
-     "facteur": "avis du modèle",
-     "force": 1,
-     "importance": 4
-    },
-    "theme_v": 3,
-    "theme": "Cinéma et séries",
-    "theme_origine": "modele"
-   },
-   {
-    "id": "el-ni-o-linked-drought-robbing-mozambican-farmers-of-livelih",
-    "titre": "El Niño–linked drought robbing Mozambican farmers of livelihoods",
-    "domaine": "international",
-    "score": 59.2,
-    "medias": [
-     "Phys.org"
-    ],
-    "liens": [
-     {
-      "source": "Phys.org",
-      "url": "https://phys.org/news/2026-12-el-niolinked-drought-mozambican-farmers.html",
-      "titre": "El Niño–linked drought robbing Mozambican farmers of livelihoods"
-     }
-    ],
-    "extraits": [
-     "It had not rained for three months in southern Mozambique's Guija district, where small-scale farmers watched their crops shrivel in intense heat that officials linked to the El Niño weather phenomenon."
-    ],
-    "contexte": "",
-    "recent": "2026-12-23T02:20:01-05:00",
-    "date": "2026-12-23",
-    "couverture": {
-     "etat": "non",
-     "raison": "stock"
-    },
-    "note": 2,
-    "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/mozambique-is-consider.jpg",
-    "image_source": "Phys.org",
-    "importance": "normale",
-    "une": false,
-    "titre_fr": "La sécheresse liée à El Niño prive les agriculteurs mozambicains de leurs moyens de subsistance",
-    "en_clair": "Il n'a pas plu depuis trois mois dans le sud du Mozambique, où les cultures des petits agriculteurs se dessèchent sous une chaleur intense liée à El Niño. Cette sécheresse menace directement les revenus et la survie des familles paysannes.",
-    "titre_court": "El Niño prive les agriculteurs mozambicains de revenus",
-    "matiere_modele": "international",
-    "climat_ia": true,
-    "climat": {
-     "sens": "off",
-     "facteur": "avis du modèle",
-     "force": 3,
-     "importance": 4
-    },
-    "theme_v": 3,
-    "theme": "Climat et météo",
-    "theme_origine": "modele"
-   },
-   {
-    "id": "la-revue-de-presse-internationale-emission-du-mercredi-23-de",
-    "titre": "La revue de presse internationale, émission du mercredi 23 décembre 2026",
-    "domaine": "international",
-    "score": 59.2,
-    "medias": [
-     "France Culture"
-    ],
-    "liens": [
-     {
-      "source": "France Culture",
-      "url": "https://www.radiofrance.fr/franceculture/podcasts/la-revue-de-presse-internationale/la-revue-de-presse-internationale-emission-du-mercredi-23-decembre-2026-6425108",
-      "titre": "La revue de presse internationale, émission du mercredi 23 décembre 2026"
-     }
-    ],
-    "extraits": [],
-    "contexte": "",
-    "recent": "2026-12-23T06:35:00+00:00",
-    "date": "2026-12-23",
-    "couverture": {
-     "etat": "non",
-     "raison": "fait"
-    },
-    "note": 1,
-    "image": "https://www.radiofrance.fr/pikapi/images/f9154538-839f-472d-bee1-31d8b0fd6a91/720x405?webp=false",
-    "image_source": "France Culture",
-    "theme": "Télévision",
     "theme_origine": "modele",
+    "domaine_revu": true,
+    "theme": "",
     "theme_v": 3,
     "importance": "normale",
     "une": false,
     "climat_ia": true,
     "climat": {
-     "sens": "off",
+     "sens": "on",
      "facteur": "avis du modèle",
      "force": 1,
      "importance": 4
@@ -2190,6 +2280,416 @@
      "force": 3,
      "importance": 0
     }
+   },
+   {
+    "id": "le-geant-du-cinema-americain-clint-eastwood-est-mort-a-l-age",
+    "titre": "🔴 Le géant du cinéma américain Clint Eastwood est mort à l'âge de 96 ans",
+    "domaine": "culture-divertissement",
+    "score": 100.0,
+    "medias": [
+     "20 Minutes",
+     "Al Jazeera",
+     "BFM TV",
+     "Daily Maverick",
+     "Deutsche Welle",
+     "Financial Times",
+     "France 24",
+     "France Culture",
+     "France Info",
+     "Japan Times",
+     "Journal du Geek",
+     "Korea Times",
+     "La Libre",
+     "Le Monde",
+     "Le Nouvel Obs",
+     "Libération",
+     "New York Times",
+     "RFI",
+     "RTBF",
+     "RTE",
+     "Rappler",
+     "Rolling Stone",
+     "Straits Times",
+     "Stuff",
+     "The Globe and Mail",
+     "The Hollywood Reporter",
+     "Variety"
+    ],
+    "liens": [
+     {
+      "source": "Le Monde",
+      "url": "https://www.lemonde.fr/culture/live/2026/12/23/en-direct-mort-de-clint-eastwood-nom-synonyme-de-cinema-homme-au-talent-remarquable-suivez-les-hommages-a-la-legende-du-septieme-art_6824844_3246.html",
+      "titre": "EN DIRECT, mort de Clint Eastwood : « nom synonyme de cinéma », homme au « talent remarquable »… Suivez les hommages à la légende du septième art"
+     },
+     {
+      "source": "Le Monde",
+      "url": "https://www.lemonde.fr/disparitions/article/2026/12/23/cineaste-legendaire-a-la-carriere-illustre-le-monde-du-septieme-art-rend-hommage-a-clint-eastwood_6824837_3382.html",
+      "titre": "« Cinéaste légendaire » à la « carrière illustre » : le monde du septième art rend hommage à Clint Eastwood"
+     }
+    ],
+    "extraits": [
+     "L’acteur et cinéaste américain, un géant d’Hollywood connu pour ses rôles de cow-boy, de flic brutal ou de vieillard faussement misanthrope, est mort mardi 22 décembre à l’âge de 96 ans. Il comptait plus d’une centaine d",
+     "Les réactions à la mort de l’acteur et réalisateur américain de 96 ans mettent en lumière l’influence de cette icône du cinéma sur de nombreuses générations, qui saluent également une personnalité à part."
+    ],
+    "contexte": "",
+    "recent": "2026-12-23T09:05:51+00:00",
+    "date": "2026-12-23",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait"
+    },
+    "note": 3,
+    "image": "https://img.lemde.fr/2026/12/23/59/0/3000/1500/644/322/60/0/10ed6ac_upload-1-tw38kz81hn9x-afp-20110610-gyi0065094323-v1-highres-39thafilifeachievementawardhonoringmorgan.jpg",
+    "image_source": "Le Monde",
+    "importance": "haute",
+    "une": false,
+    "domaine_revu": true,
+    "titre_fr": "Clint Eastwood, géant du cinéma américain, est mort à 96 ans",
+    "en_clair": "L'acteur et réalisateur américain Clint Eastwood est mort à 96 ans. Sa disparition suscite des hommages dans le monde du cinéma, saluant son influence sur plusieurs générations.",
+    "titre_court": "Clint Eastwood est mort à 96 ans",
+    "matiere_modele": "culture-divertissement",
+    "doublon_de": "clint-eastwood-legende-du-cinema-americain-est-mort-a-l-age-",
+    "theme_v": 3,
+    "theme": "Cinéma et séries",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "corruption-jeux-de-pouvoir-l-ombre-de-la-russie-derriere-l-e",
+    "titre": "Corruption, jeux de pouvoir… L’ombre de la Russie derrière l’explosion meurtrière d’une usine de TNT en Serbie",
+    "domaine": "international",
+    "score": 97.5,
+    "medias": [
+     "Euronews",
+     "France 24",
+     "France Info",
+     "L'Express",
+     "La Libre",
+     "La Tribune",
+     "Le Figaro",
+     "Le Monde",
+     "Libération",
+     "Toute l'Europe"
+    ],
+    "liens": [
+     {
+      "source": "Le Monde",
+      "url": "https://www.lemonde.fr/international/article/2026/12/22/le-bilan-de-l-explosion-d-une-usine-de-produits-explosifs-en-serbie-passe-a-20-morts_6824511_3210.html",
+      "titre": "Explosion d’une usine en Serbie : le bilan passe à 20 morts"
+     },
+     {
+      "source": "Le Figaro",
+      "url": "https://www.lefigaro.fr/international/corruption-jeux-de-pouvoir-l-ombre-de-la-russie-derriere-l-explosion-meurtriere-d-une-usine-de-tnt-en-serbie-20261222",
+      "titre": "Corruption, jeux de pouvoir… L’ombre de la Russie derrière l’explosion meurtrière d’une usine de TNT en Serbie"
+     },
+     {
+      "source": "Libération",
+      "url": "https://www.liberation.fr/international/europe/explosions-en-serbie-le-bilan-passe-a-20-morts-20261223_3CM6GDUS2RHMTNMGQ3GJ7C6P64/",
+      "titre": "Explosions en Serbie : le bilan passe à 20 morts"
+     }
+    ],
+    "extraits": [
+     "L’explosion de l’usine Prva Iskra à Baric, le 12 décembre, qui fabriquait des explosifs à usages militaire et civil, a fait 20 morts et plus de 1 800 blessés, selon le dernier décompte des autorités.",
+     "REPORTAGE - Après la catastrophe du 12 décembre, les habitants de Baric tentent de reconstruire, entre soupçon de sabotage et défiance envers le pouvoir.",
+     "La déflagration survenue dans une usine d’armements près de Belgrade le 12 décembre pourrait avoir été causée par les services de renseignements russes, selon le «New York Times». Moscou a dénoncé des «accusations totale"
+    ],
+    "contexte": "",
+    "recent": "2026-12-23T08:03:08+00:00",
+    "date": "2026-12-23",
+    "couverture": {
+     "etat": "non",
+     "raison": "stock"
+    },
+    "note": 3,
+    "image": "https://img.lemde.fr/2026/12/14/565/0/4000/2000/644/322/60/0/1a0cf93_upload-1-rnnd64ui7hwn-serbia-baric-explosion-32.jpg",
+    "image_source": "Le Monde",
+    "titre_fr": "L'explosion d'une usine de TNT en Serbie fait 20 morts, la piste russe évoquée",
+    "theme": "Ukraine et Russie",
+    "theme_origine": "modele",
+    "theme_v": 3,
+    "doublon_de": "serbie-apres-les-explosions-moscou-et-les-occidentaux-en-riv",
+    "importance": "haute",
+    "une": false,
+    "en_clair": "L'explosion d'une usine de TNT en Serbie a tué 20 personnes et blessé plus de 1 800 autres. Des soupçons de sabotage russe sont évoqués, ce qui pourrait aggraver les tensions régionales.",
+    "titre_court": "Explosion d'une usine en Serbie fait 20 morts",
+    "matiere_modele": "international"
+   },
+   {
+    "id": "deces-de-diego-maradona-dix-neuf-et-huit-ans-de-prison-pour-",
+    "titre": "Décès de Diego Maradona : dix, neuf et huit ans de prison pour les trois principaux accusés de l'équipe soignante",
+    "domaine": "politique-institutions",
+    "score": 80.0,
+    "medias": [
+     "El País",
+     "France 24",
+     "France Info",
+     "Le Monde",
+     "RFI",
+     "RTBF",
+     "RTE",
+     "RTS",
+     "Radio-Canada",
+     "South China Morning Post",
+     "The Globe and Mail",
+     "The Guardian",
+     "The Hindu"
+    ],
+    "liens": [
+     {
+      "source": "Le Monde",
+      "url": "https://www.lemonde.fr/international/article/2026/12/22/proces-de-la-mort-de-diego-maradona-des-peines-de-dix-neuf-et-huit-ans-de-prison-pour-les-trois-principaux-accuses-de-l-equipe-soignante_6824532_3210.html",
+      "titre": "Mort de Diego Maradona : des peines de dix, neuf et huit ans de prison pour les trois principaux accusés de l’équipe soignante"
+     }
+    ],
+    "extraits": [
+     "Le 25 novembre 2020, le footballeur argentin avait été retrouvé sans vie sur son lit dans une résidence louée pour une convalescence après une neurochirurgie bénigne. Les conditions de sous-équipement médical de son hosp"
+    ],
+    "contexte": "",
+    "recent": "2026-12-23T07:26:53+00:00",
+    "date": "2026-12-23",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait"
+    },
+    "note": 3,
+    "image": "https://img.lemde.fr/2026/12/22/720/0/8640/4320/644/322/60/0/325903d_ftp-1-abforqghe6st-48d5253805c748b787ffd4fc15314a63-0-2134503238954a59b4933d341916dc05.jpg",
+    "image_source": "Le Monde",
+    "importance": "haute",
+    "une": false,
+    "domaine_revu": true,
+    "titre_fr": "Football : peines de 10, 9 et 8 ans de prison pour les soignants de Diego Maradona",
+    "en_clair": "Trois membres de l'équipe soignante de Diego Maradona ont été condamnés à des peines de 10, 9 et 8 ans de prison pour sa mort. Le verdict souligne les manquements médicaux ayant conduit au décès du footballeur.",
+    "titre_court": "Prison pour les soignants de Maradona",
+    "matiere_modele": "sport",
+    "doublon_de": "des-peines-allant-de-huit-a-dix-ans-de-prison-pour-les-trois",
+    "theme_v": 3,
+    "theme": "Football",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "inside-the-fight-to-stop-ebola-spreading-in-dr-congo",
+    "titre": "Inside the fight to stop Ebola spreading in DR Congo",
+    "domaine": "sciences-environnement",
+    "score": 63.3,
+    "medias": [
+     "BBC",
+     "Nations unies"
+    ],
+    "liens": [
+     {
+      "source": "BBC World",
+      "url": "https://www.bbc.co.uk/news/videos/cqm22nj0zl2no?at_medium=RSS&at_campaign=rss",
+      "titre": "Inside the fight to stop Ebola spreading in DR Congo"
+     },
+     {
+      "source": "Nations unies (en)",
+      "url": "https://news.un.org/feed/view/en/story/2026/12/1169037",
+      "titre": "‘We need peace to stop Ebola’: WHO chief warns of violence in DR Congo"
+     }
+    ],
+    "extraits": [
+     "Dr Geraldine O'Hara, who specialises in infectious diseases has been helping tackle the outbreak of the virus.",
+     "Violence in eastern Democratic Republic of the Congo (DRC) is putting lives at risk and undermining efforts to contain the Ebola outbreak, the head of the UN World Health Organization (WHO) warned earlier on Sunday, call"
+    ],
+    "contexte": "",
+    "recent": "2026-12-22T07:35:32+00:00",
+    "date": "2026-12-22",
+    "couverture": {
+     "etat": "non",
+     "raison": "stock"
+    },
+    "note": 2,
+    "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/833b/live/77b25790-fd7a-11f1-bba7-8df62552dfa9.jpg",
+    "image_source": "BBC World",
+    "titre_fr": "Lutte contre la propagation d'Ebola en République démocratique du Congo",
+    "titre_court": "Lutte contre Ebola en RDC",
+    "en_clair": "Des équipes médicales luttent contre la propagation du virus Ebola en République démocratique du Congo. La violence dans l'est du pays compromet les efforts pour contenir l'épidémie.",
+    "matiere_modele": "sciences-environnement",
+    "theme": "Épidémie Ebola en RDC",
+    "theme_origine": "modele",
+    "importance": "normale",
+    "une": false,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "force": 3,
+     "importance": 8
+    },
+    "climat_ia": true
+   },
+   {
+    "id": "batteries-will-soon-be-providing-much-of-the-power-you-use-a",
+    "titre": "Batteries will soon be providing much of the power you use at home",
+    "domaine": "sciences-environnement",
+    "score": 59.2,
+    "medias": [
+     "New Scientist"
+    ],
+    "liens": [
+     {
+      "source": "New Scientist",
+      "url": "https://www.newscientist.com/article/2601148-2027-will-be-the-year-batteries-start-providing-much-of-your-power/?utm_campaign=RSS|NSNS&utm_content=home&utm_medium=RSS&utm_source=NSNS",
+      "titre": "Batteries will soon be providing much of the power you use at home"
+     }
+    ],
+    "extraits": [
+     "Vast amounts of battery storage are helping to balance power grids and store surplus renewable energy for use later, and global capacity is set to grow 10-fold in the next decade"
+    ],
+    "contexte": "Selon un article du New Scientist du 23 décembre 2026, la capacité mondiale de stockage par batteries devrait croître de 10 fois dans la prochaine décennie, permettant d'équilibrer les réseaux électriques et de stocker l'énergie renouvelable excédentaire.",
+    "recent": "2026-12-23T08:00:00+00:00",
+    "date": "2026-12-23",
+    "couverture": {
+     "etat": "non",
+     "raison": "stock"
+    },
+    "note": 3,
+    "image": "https://www.newscientist.com/wp-content/uploads/2026/12/SEI_322656838.jpg",
+    "image_source": "New Scientist",
+    "importance": "normale",
+    "une": false,
+    "titre_fr": "Les batteries domestiques vont bientôt fournir une grande partie de l'électricité",
+    "en_clair": "Les batteries de stockage aident à équilibrer les réseaux électriques et à conserver l'énergie renouvelable pour une utilisation ultérieure. La capacité mondiale de ces batteries devrait être multipliée par dix dans la prochaine décennie.",
+    "titre_court": "Les batteries fourniront bientôt l'électricité domestique",
+    "matiere_modele": "sciences-environnement",
+    "climat": {
+     "sens": "on",
+     "facteur": "avis du modèle",
+     "force": 2,
+     "importance": 4
+    },
+    "theme_v": 3,
+    "theme": "Énergie et nucléaire",
+    "theme_origine": "modele",
+    "climat_ia": true
+   },
+   {
+    "id": "une-famille-de-singapour-une-autre-famille-au-cinema",
+    "titre": "\"Une famille de Singapour\" : une autre famille au cinéma",
+    "domaine": "culture-divertissement",
+    "score": 59.2,
+    "medias": [
+     "France Culture"
+    ],
+    "liens": [
+     {
+      "source": "France Culture",
+      "url": "https://www.radiofrance.fr/franceculture/podcasts/le-regard-culturel/une-famille-de-singapour-une-autre-famille-au-cinema-4667209",
+      "titre": "\"Une famille de Singapour\" : une autre famille au cinéma"
+     }
+    ],
+    "extraits": [
+     "Aujourd'hui sort en salles le troisième opus d'une trilogie signée Anthony Chen consacrée à Singapour, un film attachant et vrai, qui raconte les amours et les galères d'une famille recomposée et fauchée."
+    ],
+    "contexte": "",
+    "recent": "2026-12-23T07:55:00+00:00",
+    "date": "2026-12-23",
+    "couverture": {
+     "etat": "non",
+     "raison": "media"
+    },
+    "note": 1,
+    "image": "https://www.radiofrance.fr/pikapi/images/ed160ce7-bd9e-47d0-95a3-8b75c1224991/720x405?webp=false",
+    "image_source": "France Culture",
+    "importance": "normale",
+    "une": false,
+    "domaine_revu": true,
+    "titre_fr": "« Une famille de Singapour », troisième volet de la trilogie d'Anthony Chen, sort en salles",
+    "en_clair": "Le film « Une famille de Singapour », troisième opus d'une trilogie d'Anthony Chen, sort aujourd'hui en salles. Il raconte les amours et les difficultés d'une famille recomposée et pauvre.",
+    "titre_court": "Une famille de Singapour sort au cinéma",
+    "matiere_modele": "culture-divertissement",
+    "climat": {
+     "sens": "on",
+     "facteur": "avis du modèle",
+     "force": 1,
+     "importance": 4
+    },
+    "theme_v": 3,
+    "theme": "Cinéma et séries",
+    "theme_origine": "modele",
+    "climat_ia": true
+   },
+   {
+    "id": "el-ni-o-linked-drought-robbing-mozambican-farmers-of-livelih",
+    "titre": "El Niño–linked drought robbing Mozambican farmers of livelihoods",
+    "domaine": "international",
+    "score": 59.2,
+    "medias": [
+     "Phys.org"
+    ],
+    "liens": [
+     {
+      "source": "Phys.org",
+      "url": "https://phys.org/news/2026-12-el-niolinked-drought-mozambican-farmers.html",
+      "titre": "El Niño–linked drought robbing Mozambican farmers of livelihoods"
+     }
+    ],
+    "extraits": [
+     "It had not rained for three months in southern Mozambique's Guija district, where small-scale farmers watched their crops shrivel in intense heat that officials linked to the El Niño weather phenomenon."
+    ],
+    "contexte": "",
+    "recent": "2026-12-23T02:20:01-05:00",
+    "date": "2026-12-23",
+    "couverture": {
+     "etat": "non",
+     "raison": "stock"
+    },
+    "note": 2,
+    "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/mozambique-is-consider.jpg",
+    "image_source": "Phys.org",
+    "importance": "normale",
+    "une": false,
+    "titre_fr": "La sécheresse liée à El Niño prive les agriculteurs mozambicains de leurs moyens de subsistance",
+    "en_clair": "Il n'a pas plu depuis trois mois dans le sud du Mozambique, où les cultures des petits agriculteurs se dessèchent sous une chaleur intense liée à El Niño. Cette sécheresse menace directement les revenus et la survie des familles paysannes.",
+    "titre_court": "El Niño prive les agriculteurs mozambicains de revenus",
+    "matiere_modele": "international",
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "force": 3,
+     "importance": 4
+    },
+    "theme_v": 3,
+    "theme": "Climat et météo",
+    "theme_origine": "modele",
+    "climat_ia": true
+   },
+   {
+    "id": "la-revue-de-presse-internationale-emission-du-mercredi-23-de",
+    "titre": "La revue de presse internationale, émission du mercredi 23 décembre 2026",
+    "domaine": "international",
+    "score": 59.2,
+    "medias": [
+     "France Culture"
+    ],
+    "liens": [
+     {
+      "source": "France Culture",
+      "url": "https://www.radiofrance.fr/franceculture/podcasts/la-revue-de-presse-internationale/la-revue-de-presse-internationale-emission-du-mercredi-23-decembre-2026-6425108",
+      "titre": "La revue de presse internationale, émission du mercredi 23 décembre 2026"
+     }
+    ],
+    "extraits": [],
+    "contexte": "",
+    "recent": "2026-12-23T06:35:00+00:00",
+    "date": "2026-12-23",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait"
+    },
+    "note": 1,
+    "image": "https://www.radiofrance.fr/pikapi/images/f9154538-839f-472d-bee1-31d8b0fd6a91/720x405?webp=false",
+    "image_source": "France Culture",
+    "theme": "Télévision",
+    "theme_origine": "modele",
+    "theme_v": 3,
+    "importance": "normale",
+    "une": false,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "force": 1,
+     "importance": 4
+    },
+    "climat_ia": true
    },
    {
     "id": "clint-eastwood-legende-du-cinema-americain-est-mort-a-l-age-",
@@ -2259,11 +2759,11 @@
      "etat": "non",
      "raison": "fait"
     },
-    "note": 3,
+    "note": 4,
     "image": "https://img.lemde.fr/2026/12/23/59/0/3000/1500/644/322/60/0/10ed6ac_upload-1-tw38kz81hn9x-afp-20110610-gyi0065094323-v1-highres-39thafilifeachievementawardhonoringmorgan.jpg",
     "image_source": "Le Monde",
     "importance": "haute",
-    "une": false,
+    "une": true,
     "domaine_revu": true,
     "titre_fr": "Clint Eastwood, légende du cinéma américain, est mort à 96 ans",
     "en_clair": "L'acteur et réalisateur américain Clint Eastwood est mort à 96 ans. Son influence sur le cinéma et les hommages qui lui sont rendus montrent l'empreinte qu'il laisse.",
@@ -2987,96 +3487,14 @@
     "theme": "Espace et astronomie",
     "theme_origine": "modele",
     "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/cds/apod/apod/2026/december/SNR_G1562_57.jpg?w=1024&fit=clip",
-    "image_source": "NASA"
-   },
-   {
-    "id": "clint-eastwood-acteur-et-realisateur-a-la-carriere-hors-norm",
-    "titre": "Clint Eastwood, acteur et réalisateur à la carrière hors norme, est mort",
-    "domaine": "culture-divertissement",
-    "score": 100.0,
-    "medias": [
-     "20 Minutes",
-     "ABC Australie",
-     "Al Jazeera",
-     "Allociné",
-     "BBC",
-     "BFM TV",
-     "Channel NewsAsia",
-     "Deutsche Welle",
-     "Euronews",
-     "Financial Times",
-     "France 24",
-     "France Culture",
-     "France Info",
-     "Japan Times",
-     "Korea Times",
-     "La Libre",
-     "Le Monde",
-     "Libération",
-     "New York Times",
-     "RFI",
-     "RTBF",
-     "RTE",
-     "Radio-Canada",
-     "Rappler",
-     "Rolling Stone",
-     "South China Morning Post",
-     "Straits Times",
-     "Stuff",
-     "Sydney Morning Herald",
-     "The Globe and Mail",
-     "The Hollywood Reporter",
-     "Times of India",
-     "Variety"
-    ],
-    "liens": [
-     {
-      "source": "Deutsche Welle",
-      "url": "https://www.dw.com/en/clint-eastwood-oscar-winning-director-and-actor-dies-at-96/a-80283027?maca=en-rss-en-all-1573-rdf",
-      "titre": "Clint Eastwood, Oscar-winning director and actor, dies at 96"
-     },
-     {
-      "source": "Japan Times",
-      "url": "https://www.japantimes.co.jp/culture/2026/12/23/film/clint-eastwood-death/",
-      "titre": "Clint Eastwood, film actor and Oscar-winning director, dies at 96"
-     },
-     {
-      "source": "Straits Times",
-      "url": "https://www.straitstimes.com/world/clint-eastwood-famed-tough-guy-actor-and-oscar-winning-director-dies-at-96",
-      "titre": "Clint Eastwood, famed tough guy actor and Oscar-winning director, dies at 96"
-     }
-    ],
-    "extraits": [
-     "From the mysterious gunslinger in spaghetti Westerns to an Oscar-winning director, Clint Eastwood carved out a unique place in Hollywood. The actor and filmmaker has died at 96.",
-     "The U.S. actor and director portrayed steely antiheroes in films that redefined the detective and Western genres.",
-     "Dec 22 - Clint Eastwood, who defined movie-screen machismo portraying steely characters such as Dirty Harry and \\\"the Man with No Name\\\" before becoming an Oscar-winning director, has died at the age of 96."
-    ],
-    "contexte": "",
-    "recent": "2026-12-23T05:57:02+00:00",
-    "date": "2026-12-23",
-    "couverture": {
-     "etat": "non",
-     "raison": "fait"
-    },
-    "note": 4,
-    "image": "https://www.japantimes.co.jp/japantimes/uploads/images/2026/12/23/thumbs/400x400/580660.jpg",
-    "image_source": "Japan Times",
-    "titre_fr": "Clint Eastwood, acteur et réalisateur oscarisé, meurt à 96 ans",
-    "titre_court": "Clint Eastwood est mort à 96 ans",
-    "en_clair": "Clint Eastwood, acteur et réalisateur oscarisé, est mort à 96 ans de causes naturelles à son ranch en Californie. Il a marqué le cinéma par ses rôles de durs à cuire et sa carrière de réalisateur.",
-    "matiere_modele": "culture-divertissement",
-    "theme": "Cinéma et séries",
-    "theme_origine": "modele",
-    "domaine_revu": true,
-    "importance": "haute",
-    "une": true,
+    "image_source": "NASA",
+    "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
-     "force": 2,
-     "importance": 100
-    },
-    "climat_ia": true
+     "force": 1,
+     "importance": 4
+    }
    },
    {
     "id": "spacex-recovers-its-entire-starship-launch-vehicle-for-the-f",
@@ -3566,7 +3984,7 @@
      "sens": "on",
      "facteur": "avis du modèle",
      "force": 2,
-     "importance": 8
+     "importance": 4
     },
     "climat_ia": true
    },
@@ -5224,6 +5642,7 @@
      "Al Jazeera",
      "BBC",
      "BFM TV",
+     "Buenos Aires Times",
      "Deutsche Welle",
      "El País",
      "France 24",
@@ -5284,7 +5703,7 @@
      "sens": "off",
      "facteur": "avis du modèle",
      "force": 2,
-     "importance": 92
+     "importance": 96
     },
     "theme_v": 3,
     "theme": "Autres sports",
@@ -5475,7 +5894,7 @@
      "Ukraine has raced to develop its capabilities since Russia's full-scale invasion nearly five years ago"
     ],
     "contexte": "Le 22 décembre 2026, le président ukrainien Volodymyr Zelensky a annoncé le premier tir réussi du missile balistique FP-7, fabriqué par l'entreprise privée Fire Point, contre une cible russe. Le missile a été développé après l'invasion russe de 2022.",
-    "recent": "2026-12-23T08:07:03+00:00",
+    "recent": "2026-12-23T08:27:03+00:00",
     "date": "2026-12-23",
     "couverture": {
      "etat": "file",
@@ -5488,10 +5907,10 @@
     "importance": "haute",
     "une": false,
     "titre_fr": "Zelensky revendique la première frappe réussie avec un missile balistique ukrainien",
-    "en_clair": "Le président Zelensky a annoncé qu'un missile balistique fabriqué en Ukraine a touché une cible russe pour la première fois. C'est une étape importante pour l'industrie de défense ukrainienne en temps de guerre.",
+    "en_clair": "Le président Zelensky affirme qu'un missile balistique ukrainien a touché une cible russe pour la première fois. L'Ukraine développe ses propres capacités depuis l'invasion russe.",
     "resume_source": true,
     "climat": {
-     "sens": "on",
+     "sens": "off",
      "facteur": "avis du modèle",
      "force": 2,
      "importance": 44

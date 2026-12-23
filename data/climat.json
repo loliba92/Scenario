@@ -501,7 +501,7 @@
    "variation": 8
   },
   "2026-12-22": {
-   "score": 17,
+   "score": 13,
    "etiquette": "Prudence",
    "nb": 87,
    "cote": "off",
@@ -535,17 +535,17 @@
      "Une frappe de drone en Irak tue au moins quatre personnes alors que l'Iran frappe une base au Koweït"
     ],
     "on": [
-     "Zelensky revendique la première frappe réussie avec un missile balistique ukrainien",
      "SpaceX offre des millions d'actions à des comptes pour enfants américains",
-     "Le budget 2027 de l'État et de la Sécurité sociale définitivement adopté"
+     "Le budget 2027 de l'État et de la Sécurité sociale définitivement adopté",
+     "La NASA fait voler un vaisseau lunaire depuis 20 ans avec un seul réservoir"
     ]
    },
-   "variation": -1
+   "variation": -5
   },
   "2026-12-23": {
-   "score": 33,
+   "score": 31,
    "etiquette": "Prudence",
-   "nb": 47,
+   "nb": 54,
    "cote": "off",
    "facteurs": [
     {
@@ -553,7 +553,7 @@
      "titre": "Dix morts dans des bombardements russes en Ukraine avant la trêve de Noël",
      "sens": "off",
      "facteur": "avis du modèle",
-     "part": 8
+     "part": 7
     },
     {
      "id": "ukraine-nouvelles-frappes-russes-sur-kiev-et-zaporijjia-a-qu",
@@ -567,7 +567,7 @@
      "titre": "Trois cas de MERS détectés en Chine, dont un mortel, sans lien identifié",
      "sens": "off",
      "facteur": "avis du modèle",
-     "part": 6
+     "part": 5
     }
    ],
    "cotes": {
@@ -578,11 +578,11 @@
     ],
     "on": [
      "SpaceX récupère les deux étages de sa mégafusée Starship, une première",
-     "Trump écarte un plan d'attaque immédiat contre l'Iran après sa rencontre avec Eisenkot",
-     "SpaceX récupère pour la première fois son vaisseau Starship et son propulseur"
+     "SpaceX récupère pour la première fois le vaisseau Starship et son propulseur",
+     "Trump écarte un plan d'attaque immédiat contre l'Iran après sa rencontre avec Eisenkot"
     ]
    },
-   "variation": 16
+   "variation": 18
   }
  }
 }
