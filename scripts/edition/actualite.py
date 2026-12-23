@@ -372,8 +372,16 @@ def est_direct(titre: str) -> bool:
     return bool(TITRE_DIRECT.search((titre or "").strip()))
 
 
+# Médias dont la photo ne se charge pas de façon fiable chez le lecteur (signalé par le propriétaire) : l'article reste cité,
+# la carte prend la photo d'un autre média du sujet. Ajouter un domaine ici suffit à l'écarter.
+PHOTOS_ECARTEES = ("japantimes.co.jp",)
+
+
 def image_valable(url: str) -> bool:
-    return bool(url) and url.startswith("https://") and len(url) < 600 and not IMAGE_GENERIQUE.search(url)
+    if not (url and url.startswith("https://") and len(url) < 600 and not IMAGE_GENERIQUE.search(url)):
+        return False
+    hote = url[8:].split("/", 1)[0].lower()
+    return not any(hote == d or hote.endswith("." + d) for d in PHOTOS_ECARTEES)
 
 
 def construire_item(cand: dict, prochains: list[dict], archives: list[dict] | None = None, jour: str = "") -> dict:
@@ -510,14 +518,17 @@ def completer_images(donnees: dict, limite: int = 30, lire=None) -> int:
         lire = lambda u: fetch_og_image(u, timeout=6)    # noqa: E731
     ajout = essais = 0
     for it in donnees["jours"].get(donnees.get("genere_le"), []):
-        lien = next((l for l in it.get("liens") or [] if not est_direct(l.get("titre") or "")), None)
-        if it.get("image") or not lien or essais >= limite:
+        if it.get("image") and image_valable(it["image"].strip()):
             continue
-        essais += 1
-        url = (lire(lien["url"]) or "").strip()
-        if image_valable(url):
-            it["image"], it["image_source"] = url, lien["source"]
-            ajout += 1
+        for lien in [l for l in it.get("liens") or [] if not est_direct(l.get("titre") or "")]:    # le premier média qui donne une photo valable
+            if essais >= limite:
+                break
+            essais += 1
+            url = (lire(lien["url"]) or "").strip()
+            if image_valable(url):
+                it["image"], it["image_source"] = url, lien["source"]
+                ajout += 1
+                break
     return ajout
 
 

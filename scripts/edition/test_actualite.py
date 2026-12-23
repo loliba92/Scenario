@@ -1256,6 +1256,15 @@ class RaisonnementReduitTest(unittest.TestCase):
             self.assertEqual(appel.call_args.kwargs.get("effort"), attendu)
 
 
+class PhotosEcarteesTest(unittest.TestCase):
+    def test_la_photo_vient_d_un_autre_media(self):
+        it = {"image": "https://www.japantimes.co.jp/a.jpg", "image_source": "Japan Times",
+              "liens": [{"source": "Japan Times", "url": "u1", "titre": "A"}, {"source": "Autre", "url": "u2", "titre": "B"}]}
+        photos = {"u1": "https://www.japantimes.co.jp/a.jpg", "u2": "https://exemple.org/b.jpg"}
+        a.completer_images({"genere_le": "j", "jours": {"j": [it]}}, lire=photos.get)
+        self.assertEqual((it["image"], it["image_source"]), ("https://exemple.org/b.jpg", "Autre"))
+
+
 if __name__ == "__main__":
     unittest.main()
 
