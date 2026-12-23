@@ -1181,11 +1181,50 @@ def _noms_propres(it: dict) -> set[str]:
     return paires
 
 
+_ANNONCE_DECES = re.compile(r"\b(?:morte?|meurt|d[ée]c[èé]d[ée]e?s?|s[’']est [ée]teinte?|s[’']éteint)\s+(?:à\s+(?:l[’']âge de\s+)?(?:[4-9]\d|1[01]\d)\s+ans)\b"
+                           r"|^(?:La\s+)?[Mm]ort d(?:e\s+|[’'])[A-ZÀ-Ý]", re.I)
+_DEUIL = re.compile(r"\b(?:morte?|meurt|mort de|décès|décédée?|s[’']éteint|éteinte?|hommages?|disparition)\b", re.I)
+
+
+def doublons_deces(cible: list[dict], journal=print) -> int:
+    """Une mort n'est racontée qu'une fois : les fiches de deuil qui nomment la personne dont la mort est annoncée sont réunies
+    (23 décembre 2026 : Clint Eastwood montré deux fois, le modèle ayant fait deux groupes). Règle générale, à deux jours près."""
+    titres = lambda it: [t for t in (it.get("titre_fr") or it.get("titre"), it.get("titre_court")) if t]
+    annonces = [it for it in cible if not it.get("doublon_de") and any(_ANNONCE_DECES.search(t) for t in titres(it))]
+    noms: dict[str, int] = {}
+    for it in annonces:
+        for n in _noms_propres(it):
+            noms[n] = noms.get(n, 0) + 1
+    defunts = {n for n, k in noms.items() if k > 1} | {n for it in annonces if len(_noms_propres(it)) == 1 for n in _noms_propres(it)}
+    fusionnees = 0
+    for nom in sorted(defunts):
+        groupe = [it for it in cible if not it.get("doublon_de") and nom in _noms_propres(it) and any(_DEUIL.search(t) for t in titres(it))]
+        if len(groupe) < 2:
+            continue
+        gardee = max(groupe, key=lambda it: (len(it.get("medias") or []), it.get("recent") or ""))
+        jour = a_la_date(gardee.get("date"))
+        for it in groupe:
+            autre = a_la_date(it.get("date"))
+            if it is gardee or (jour and autre and abs((jour - autre).days) > 2):
+                continue
+            absorber(gardee, it)
+            fusionnees += 1
+            journal(f"Même décès, fiches réunies : {(it.get('titre_fr') or it['titre'])[:60]} → {(gardee.get('titre_fr') or gardee['titre'])[:60]}")
+    return fusionnees
+
+
+def a_la_date(texte) -> dt.date | None:
+    try:
+        return dt.date.fromisoformat(str(texte)[:10])
+    except ValueError:
+        return None
+
+
 def doublons_evidents(cible: list[dict], journal=print) -> int:
     """Filet sans modèle (gratuit) : deux fiches qui citent le même article source, ou dont les titres partagent au moins 5 mots porteurs
     et 80 % des mots du plus court, sont la même nouvelle (21 décembre 2026 : « Trump menace de retirer les troupes américaines de Corée du Sud » montré le 19
     puis de nouveau le 21 avec l'étiquette « Nouveau »). La fiche la plus reprise est gardée et absorbe l'autre."""
-    fusionnees = 0
+    fusionnees = doublons_deces(cible, journal)
     # Un nom propre complet que seules deux fiches citent, avec trois mots porteurs en commun : la même nouvelle
     # (22 décembre 2026 : « Catherine Pollard pressentie pour diriger l'ONU » et « le Conseil de sécurité recommande Catherine Pollard »).
     # Le même jour seulement, et un nom très cité (Emmanuel Macron, Donald Trump) ne compte pas : il relie trop de sujets différents.
