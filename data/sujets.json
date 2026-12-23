@@ -1,7 +1,7 @@
 {
   "version": 2,
   "meta": {
-    "md_sha256": "aaa7cd9d79c77cf80cc93c967785f961c99ea2ceaea8afdefabd0ff97f7da993"
+    "md_sha256": "536bc5d2abc260bba432d8919629355279fd8c33b364a05c6c3284bd639b4d2e"
   },
   "preambule": "# Sujets prioritaires — Scénario\n\nCe fichier pilote le choix des sujets. **Avant l'auto-sélection**, la routine lit ce fichier :\nelle prend le **premier sujet non coché** de la section qui correspond au **registre du jour**,\nle traite (en gardant le format et les restrictions habituelles), puis **coche la case**.\nSi la section du jour est vide ou tout est coché → elle repasse en **auto-sélection normale**.\n\n**Comment l'utiliser :**\n- L'ordre = l'ordre de priorité (le sujet le plus haut est traité en premier).\n- `- [ ]` = à traiter · `- [x]` = déjà publié (la routine coche toute seule).\n- Ajoute / réordonne / supprime des lignes quand tu veux.\n- Une ligne dans « 🔥 Priorité absolue » passe **avant tout**, quel que soit le jour.\n\n> **Règle d'or — ne jamais l'oublier.** Chaque sujet est une **problématique à issue ouverte**, avec **3 scénarios derrière** (favorable / stable / dégradé). L'accroche peut être courte et percutante pour attraper le lecteur, mais la question posée doit **toujours pouvoir se trancher en trois scénarios chiffrés** — sinon, ce n'est pas un sujet pour Scénario.\n\n**Chaque sujet est un DOSSIER** (depuis le 1er octobre 2026) : sous sa ligne, des commentaires étiquetés donnent son\n`id`, son `contexte` (ce qui se passe, à vérifier), son `rationnel` (pourquoi ce sujet, pourquoi l'issue est ouverte),\nses `mots-clés` (de quoi chercher les articles), ses scénarios en brouillon, ses pistes de sources. Quand tu retiens un\nsujet : recopie son `id` exact dans `sujet.origine_id` du brief, lance tes recherches avec ses mots-clés, et vérifie ses\nfaits (jamais recopiés sans confirmation). `python scripts/edition/sujets.py prochain` affiche le dossier du sujet du jour.\n\n---",
   "sections": [
@@ -730,6 +730,107 @@
         {
           "type": "commentaire",
           "texte": "Registre scindé le 12 août (retour utilisateur) : la géopolitique dure (conflits, diplomatie, États) et l'économie mondiale (marchés, monnaies, dette, matières premières) partageaient jusque-là le même slot du lundi, ce qui tassait deux blocs très différents dans une seule file. L'économie mondiale a sa propre section dimanche (voir plus bas) — la case libérée vient de la fusion des deux jours culture (française + internationale) en un seul, samedi. **Règle de classement pour les sujets à cheval sur les deux** (ex. guerres commerciales, tarifs douaniers) : si l'enjeu central est un rapport de force entre États (qui menace qui, qui négocie quoi) → géopolitique/lundi ; si l'enjeu central est un indicateur chiffré ou un marché (prix, taux, dette, cours) → économie/dimanche. Cas tranchés le 12 août à titre d'exemple : \"Guerre commerciale USA-Chine\" reste ici (framing État contre État, guerre froide) ; \"Droits de douane de Trump\" part en économie (contenu réel = batailles judiciaires et chiffres de recettes tarifaires, pas un rapport de force diplomatique). Les vieilles éditions déjà publiées gardent leur tag d'origine (`geopolitique`), jamais retaggées rétroactivement — voir docs/tags.md."
+        },
+        {
+          "type": "sujet",
+          "id": "geopolitique-la-frappe-de-drone-en-irak-peut-elle-declencher",
+          "titre": "La frappe de drone en Irak peut-elle déclencher un conflit USA-Iran ?",
+          "question": "La frappe de drone en Irak qui a tué trois Iraniens et un Irakien, attribuée par Téhéran aux États-Unis, peut-elle conduire à une escalade militaire directe entre l'Iran et les États-Unis d'ici fin 2027 ?",
+          "tag": "Géopolitique",
+          "statut": "a_traiter",
+          "validation": "valide",
+          "contexte": "Le 21 décembre 2026, une frappe de drone dans la province de Dhi Qar, dans le sud de l'Irak, a tué trois Iraniens et un Irakien. L'Iran a accusé les États-Unis d'être responsables, tandis que les États-Unis n'ont pas commenté. Le Premier ministre irakien a condamné l'attaque comme une violation de souveraineté. La milice Kataib Hezbollah a également blâmé les États-Unis et Israël.",
+          "rationnel": "La question : La frappe de drone en Irak qui a tué trois Iraniens et un Irakien, attribuée par Téhéran aux États-Unis, peut-elle conduire à une escalade militaire directe entre l'Iran et les États-Unis d'ici fin 2027 ? L'issue est ouverte car l'Iran a directement accusé les États-Unis, tandis que Washington n'a pas commenté. Si l'Iran choisit de riposter militairement (par exemple via ses milices en Irak ou en Syrie), la tension pourrait monter jusqu'à un affrontement. Si les deux parties privilégient la voie diplomatique, l'incident pourrait être contenu. Pour un lecteur français, l'enjeu est la stabilité au Moyen-Orient et le risque d'une nouvelle guerre impliquant les puissances mondiales.",
+          "angle": null,
+          "a_verifier": "Identité exacte des victimes, revendication officielle américaine ou non, réaction de l'ONU, mouvements militaires dans la région.",
+          "mots_cles": [
+            "drone strike Irak Dhi Qar",
+            "Iran accuse USA",
+            "Kataib Hezbollah",
+            "tensions USA-Iran",
+            "souveraineté irakienne"
+          ],
+          "scenarios": {
+            "favorable": "L'incident est désamorcé par des canaux diplomatiques, l'Iran accepte une enquête conjointe et les deux parties évitent toute escalade.",
+            "stable": "L'Iran riposte par des frappes limitées contre des intérêts américains en Irak ou en Syrie, mais sans déclencher de guerre ouverte ; la tension reste élevée sans conflit majeur.",
+            "degrade": "L'Iran lance une attaque significative contre une base américaine ou un navire, provoquant une réponse militaire américaine et un conflit régional."
+          },
+          "echeance": null,
+          "sources": [
+            {
+              "titre": "Euronews — Drone strike in Iraq kills at least four as Iran hits Kuwait base",
+              "url": "https://www.euronews.com/2026/12/22/drone-strike-in-iraq-kills-at-least-four-as-iran-hits-kuwait-base"
+            },
+            {
+              "titre": "BBC World — Iran blames US for deadly drone strike in Iraq",
+              "url": "https://www.bbc.co.uk/news/articles/cm0rr81n0pn4o?at_medium=RSS&at_campaign=rss"
+            },
+            {
+              "titre": "BBC — Iran blames US for deadly drone strike in Iraq",
+              "url": "https://www.bbc.co.uk/news/articles/cm0rr81n0pn4o?at_medium=RSS&at_campaign=rss"
+            },
+            {
+              "titre": "New York Times — Drone Strike in Iraq Kills Several Iranians",
+              "url": "https://www.nytimes.com/2026/12/21/world/middleeast/iraq-drone-strike.html"
+            }
+          ],
+          "origine": "veille",
+          "note": "Origine : flux RSS du 2026-12-23 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 5 média(s) : BBC, Euronews, Hindustan Times, New York Times, The Hindu. Pays : EU, GB, IN, US. Registre de veille : geopolitique. Score de priorité 59/100 (rang 58). Titre d'origine : « Drone strike in Iraq kills at least four as Iran hits Kuwait base ». Articles de départ : https://www.euronews.com/2026/12/22/drone-strike-in-iraq-kills-at-least-four-as-iran-hits-kuwait-base | https://www.bbc.co.uk/news/articles/cm0rr81n0pn4o?at_medium=RSS&at_campaign=rss | https://www.bbc.co.uk/news/articles/cm0rr81n0pn4o?at_medium=RSS&at_campaign=rss | https://www.nytimes.com/2026/12/21/world/middleeast/iraq-drone-strike.html. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+          "donnees": null,
+          "ajoute_le": "2026-12-23",
+          "publie_le": null,
+          "edition": null,
+          "enrichi_le": null
+        },
+        {
+          "type": "sujet",
+          "id": "geopolitique-le-groenland-peut-il-resister-aux-pressions",
+          "titre": "Le Groenland peut-il résister aux pressions américaines sans perdre sa souveraineté ?",
+          "question": "Le Groenland parviendra-t-il à maintenir son autonomie et à éviter une escalade avec les États-Unis d'ici la fin du mandat de Trump en janvier 2029 ?",
+          "tag": "Géopolitique",
+          "statut": "a_traiter",
+          "validation": "valide",
+          "contexte": "Le 23 décembre 2026, le Premier ministre groenlandais Jens-Frederik Nielsen a révélé que son gouvernement avait élaboré un plan d'urgence au cas où le président américain Donald Trump ordonnerait son enlèvement, à l'instar de ce qui s'est passé au Venezuela avec Nicolás Maduro. Cette crainte fait suite à la demande répétée de Trump de prendre le contrôle du Groenland, territoire autonome danois. Les alliés de l'OTAN ont réagi avec colère à cette demande. Nielsen a déclaré avoir envisagé 'toutes sortes de précautions et de scénarios' pour assurer la continuité du gouvernement.",
+          "rationnel": "La question : Le Groenland parviendra-t-il à maintenir son autonomie et à éviter une escalade avec les États-Unis d'ici la fin du mandat de Trump en janvier 2029 ? L'issue est ouverte car le Premier ministre groenlandais a révélé avoir préparé un plan d'urgence face à une éventuelle capture par les États-Unis, ce qui montre une défiance extrême. Les forces en présence sont d'un côté la volonté affichée de Trump d'acquérir le Groenland, appuyée par l'action militaire américaine au Venezuela, et de l'autre la détermination du gouvernement groenlandais à résister, soutenu par les réactions de l'OTAN. L'enjeu pour un lecteur français est de comprendre si un petit territoire peut préserver sa souveraineté face à une grande puissance, et quel précédent cela créerait pour les relations transatlantiques.",
+          "angle": null,
+          "a_verifier": "Vérifier si le plan d'urgence a été officialisé et si des discussions ont eu lieu avec le Danemark ou l'OTAN.",
+          "mots_cles": [
+            "Groenland",
+            "Jens-Frederik Nielsen",
+            "Donald Trump",
+            "enlèvement",
+            "OTAN",
+            "souveraineté",
+            "Venezuela",
+            "Maduro"
+          ],
+          "scenarios": {
+            "favorable": "Le Groenland obtient des garanties de sécurité de l'OTAN et de l'UE, et Trump abandonne ses revendications après un accord diplomatique. D'ici fin 2027, les tensions retombent et le Groenland renforce son autonomie.",
+            "stable": "Les pressions américaines se poursuivent sans passage à l'acte, le Groenland maintient son plan d'urgence mais la situation reste tendue jusqu'à la fin du mandat de Trump en janvier 2029.",
+            "degrade": "Trump ordonne une action unilatérale (capture ou occupation), provoquant une crise majeure avec le Danemark et l'OTAN. Le Groenland devient un territoire sous contrôle américain de facto d'ici 2028."
+          },
+          "echeance": null,
+          "sources": [
+            {
+              "titre": "Washington Post — Greenland leader feared being seized by U.S. like Venezuela’s Maduro",
+              "url": "https://www.washingtonpost.com/world/2026/12/21/greenland-leader-feared-being-seized-by-us-like-venezuelas-maduro/"
+            },
+            {
+              "titre": "El País (Espagne, en anglais) — Greenland leader unveils he drafted a contingency plan in case Trump captured him like Maduro",
+              "url": "https://english.elpais.com/international/2026-12-22/greenland-leader-unveils-he-drafted-a-contingency-plan-in-case-trump-captured-him-like-maduro.html"
+            },
+            {
+              "titre": "Asia Times — Greenland leader feared Venezuela-style Trump-ordered kidnapping",
+              "url": "https://asiatimes.com/2026/12/greenland-leader-feared-venezuela-style-trump-ordered-kidnapping/"
+            }
+          ],
+          "origine": "veille",
+          "note": "Origine : flux RSS du 2026-12-23 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 3 média(s) : Asia Times, El País, Washington Post. Pays : ES, HK, US. Registre de veille : geopolitique. Score de priorité 70/100 (rang 19). Titre d'origine : « Greenland leader feared being seized by U.S. like Venezuela’s Maduro ». Articles de départ : https://www.washingtonpost.com/world/2026/12/21/greenland-leader-feared-being-seized-by-us-like-venezuelas-maduro/ | https://english.elpais.com/international/2026-12-22/greenland-leader-unveils-he-drafted-a-contingency-plan-in-case-trump-captured-him-like-maduro.html | https://asiatimes.com/2026/12/greenland-leader-feared-venezuela-style-trump-ordered-kidnapping/. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+          "donnees": null,
+          "ajoute_le": "2026-12-23",
+          "publie_le": null,
+          "edition": null,
+          "enrichi_le": null
         },
         {
           "type": "sujet",

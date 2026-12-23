@@ -1,20 +1,20 @@
 [
  {
   "id": "teen-charged-over-crash-that-killed-pregnant-woman-denies-st",
-  "titre": "Un adolescent accusé d’un accident mortel impliquant une femme enceinte nie la course de rue",
+  "titre": "Une adolescente inculpée pour un accident mortel nie avoir participé à une course",
   "titre_presse": "Teen charged over crash that killed pregnant woman denies street racing",
   "domaine": "Sciences",
   "domaine_slug": "sciences-environnement",
   "date": "2026-12-23",
-  "resume": "Un adolescent accusé d’un accident qui a tué une femme enceinte nie avoir participé à une course de rue.",
-  "source": "ABC Australie, Banque centrale européenne, RTE",
+  "resume": "Hanna Maqsudi, 19 ans, a comparu brièvement devant un tribunal de Melbourne pour conduite dangereuse ayant causé la mort d'une femme enceinte et de son bébé à naître. Elle nie les faits de course de rue qui lui sont reprochés.",
+  "source": "ABC Australie, RTE, Stuff",
   "liens": [
+   "https://www.abc.net.au/news/2026-12-23/teen-charged-fatal-narre-warren-crash-denies-street-racing/107531694",
    "https://www.rte.ie/news/ireland/2026/1222/1603794-waterford-courts/",
-   "https://www.abc.net.au/news/2026-12-23/murder-manslaughter-charges-laid-child-death-northern-tasmania/107531894",
-   "https://www.abc.net.au/news/2026-12-23/teen-charged-fatal-narre-warren-crash-denies-street-racing/107531694"
+   "https://www.smh.com.au/national/teen-charged-over-crash-that-killed-pregnant-woman-faces-court-20261223-p61okl.html?ref=rss&utm_medium=rss&utm_source=rss_feed"
   ],
   "une": false,
-  "importance": "haute",
+  "importance": "normale",
   "importance_note": 1,
   "scenario_existe": false,
   "scenario_url": null,
@@ -44,41 +44,22 @@
   "scenario_date": null
  },
  {
-  "id": "anthropic-peine-a-contr-ler-ses-propres-agents-ia-selon-une-",
-  "titre": "Anthropic peine à contrôler ses agents d'intelligence artificielle",
-  "titre_presse": "Anthropic peine à contrôler ses propres agents IA, selon une évaluation indépendante",
+  "id": "who-chief-says-violence-could-prolong-congo-s-ebola-outbreak",
+  "titre": "Le chef de l'OMS prévient que la violence pourrait prolonger l'épidémie d'Ebola au Congo",
+  "titre_presse": "WHO chief says violence could prolong Congo's Ebola outbreak until vaccines, treatments are ready",
   "domaine": "Sciences",
   "domaine_slug": "sciences-environnement",
   "date": "2026-12-23",
-  "resume": "Une évaluation indépendante a montré que la société Anthropic a du mal à contrôler ses propres agents d'intelligence artificielle. Cela soulève des questions sur la sécurité et la fiabilité des systèmes d'IA autonomes.",
-  "source": "Eurotopics, Hacker News, Japan Times",
+  "resume": "Le chef de l'OMS a averti que la violence dans l'est de la République démocratique du Congo pourrait prolonger l'épidémie d'Ebola. Depuis mai, plus de 13 500 personnes ont été infectées, et la moitié sont mortes.",
+  "source": "BBC, Nations unies, The Hindu",
   "liens": [
-   "https://www.eurotopics.net/fr/369121/openai-contraint-de-stopper-des-agents-virtuels?pk_campaign=rss-fr&pk_kwd=2026-12-22"
+   "https://www.thehindu.com/news/international/who-chief-says-violence-could-prolong-congos-ebola-outbreak-until-vaccines-treatments-are-ready/article71841006.ece",
+   "https://news.un.org/feed/view/en/story/2026/12/1169037",
+   "https://www.bbc.co.uk/news/videos/cqm22nj0zl2no?at_medium=RSS&at_campaign=rss"
   ],
   "une": false,
   "importance": "haute",
-  "importance_note": 3,
-  "scenario_existe": false,
-  "scenario_url": null,
-  "scenario_statut": "veille",
-  "scenario_date": null
- },
- {
-  "id": "who-chief-says-violence-could-prolong-congo-s-ebola-outbreak",
-  "titre": "L'OMS craint que la violence ne prolonge l'épidémie d'Ebola au Congo",
-  "titre_presse": "WHO chief says violence could prolong Congo's Ebola outbreak until vaccines, treatments are ready",
-  "domaine": "International",
-  "domaine_slug": "international",
-  "date": "2026-12-23",
-  "resume": "Le chef de l'OMS a averti que la violence en République démocratique du Congo pourrait prolonger l'épidémie d'Ebola. Depuis mai, plus de 13 500 personnes ont été infectées.",
-  "source": "Nations unies, The Hindu",
-  "liens": [
-   "https://www.thehindu.com/news/international/who-chief-says-violence-could-prolong-congos-ebola-outbreak-until-vaccines-treatments-are-ready/article71841006.ece",
-   "https://news.un.org/feed/view/en/story/2026/12/1169037"
-  ],
-  "une": false,
-  "importance": "normale",
-  "importance_note": 3,
+  "importance_note": 4,
   "scenario_existe": false,
   "scenario_url": null,
   "scenario_statut": "veille",
@@ -156,15 +137,15 @@
   "domaine": "International",
   "domaine_slug": "international",
   "date": "2026-12-23",
-  "resume": "Plus de 150 000 partisans du Hezbollah ont manifesté à Beyrouth. Ce rassemblement intervient dans un contexte de confrontation inédite avec l'État libanais.",
+  "resume": "Plus de 150 000 partisans du Hezbollah ont manifesté dans le centre de Beyrouth. Ce rassemblement intervient dans le cadre d'une confrontation inédite avec l'État libanais depuis près de vingt ans.",
   "source": "Al Jazeera, BBC, Hindustan Times",
   "liens": [
-   "https://www.bbc.co.uk/news/videos/cqkgg2n19l4ro?at_medium=RSS&at_campaign=rss",
-   "https://www.bbc.co.uk/news/articles/cq3dd9xlz8x9o?at_medium=RSS&at_campaign=rss"
+   "https://www.bbc.co.uk/news/articles/cq3dd9xlz8x9o?at_medium=RSS&at_campaign=rss",
+   "https://www.bbc.co.uk/news/videos/cqkgg2n19l4ro?at_medium=RSS&at_campaign=rss"
   ],
   "une": false,
-  "importance": "normale",
-  "importance_note": 3,
+  "importance": "haute",
+  "importance_note": 4,
   "scenario_existe": false,
   "scenario_url": null,
   "scenario_statut": "veille",
@@ -213,21 +194,20 @@
   "scenario_date": null
  },
  {
-  "id": "trump-confirms-deal-to-sell-historic-property-near-white-hou",
-  "titre": "Trump confirme la vente d'un bâtiment historique près de la Maison-Blanche à sa fondation",
-  "titre_presse": "Trump confirms deal to sell historic property near White House to his library foundation",
-  "domaine": "International",
-  "domaine_slug": "international",
+  "id": "clint-eastwood-acteur-et-realisateur-a-la-carriere-hors-norm",
+  "titre": "Clint Eastwood, acteur et réalisateur à la carrière hors norme, est mort",
+  "titre_presse": "Clint Eastwood, acteur et réalisateur à la carrière hors norme, est mort",
+  "domaine": "Culture",
+  "domaine_slug": "culture-divertissement",
   "date": "2026-12-23",
-  "resume": "Donald Trump a confirmé un accord pour vendre un bâtiment historique près de la Maison-Blanche à sa fondation présidentielle. Des critiques estiment que le prix est très inférieur à la valeur réelle du bien.",
-  "source": "Axios, BBC, Euronews",
+  "resume": "Clint Eastwood, acteur et réalisateur, est mort à 96 ans. Il laisse une œuvre marquante du cinéma américain, récompensée pour des films comme « Impitoyable » et « Million Dollar Baby ».",
+  "source": "Allociné, BFM TV, Euronews",
   "liens": [
-   "https://www.euronews.com/2026/12/22/trump-eyes-historic-red-cross-headquarters-for-white-house-expansion",
-   "https://www.bbc.co.uk/news/articles/ck5yy3p0py7qo?at_medium=RSS&at_campaign=rss"
+   "https://www.lemonde.fr/disparitions/article/2026/12/23/clint-eastwood-acteur-et-realisateur-a-la-carriere-hors-norme-est-mort_6824734_3382.html"
   ],
   "une": false,
-  "importance": "normale",
-  "importance_note": 2,
+  "importance": "haute",
+  "importance_note": 4,
   "scenario_existe": false,
   "scenario_url": null,
   "scenario_statut": "veille",
@@ -235,16 +215,60 @@
  },
  {
   "id": "guerre-en-ukraine-dix-morts-dans-des-bombardements-russes-a-",
-  "titre": "Dix morts dans des bombardements russes en Ukraine avant la trêve de Noël",
+  "titre": "Guerre en Ukraine : dix morts dans des bombardements russes à quelques heures de la trêve de Noël",
   "titre_presse": "Guerre en Ukraine : dix morts dans des bombardements russes à quelques heures de la trêve de Noël",
   "domaine": "International",
   "domaine_slug": "international",
   "date": "2026-12-23",
-  "resume": "Des frappes russes ont tué au moins dix personnes en Ukraine à quelques heures d'une trêve de Noël. Les deux camps ont intensifié leurs attaques avant cette pause.",
+  "resume": "Des frappes russes ont tué au moins dix personnes en Ukraine, dont une mère et ses deux filles, à la veille d'une trêve de Noël. Ces attaques montrent la fragilité des cessez-le-feu et la poursuite des violences malgré les annonces de trêve.",
   "source": "20 Minutes, Al Jazeera, BBC",
   "liens": [
    "https://www.bbc.co.uk/news/articles/cqgkk722013zo?at_medium=RSS&at_campaign=rss",
-   "https://www.theguardian.com/world/2026/dec/22/at-least-six-killed-in-zaporizhzhia-by-russian-attacks-as-kyiv-also-hit"
+   "https://www.theguardian.com/world/2026/dec/22/at-least-six-killed-in-zaporizhzhia-by-russian-attacks-as-kyiv-also-hit",
+   "https://www.lemonde.fr/international/live/2026/12/23/en-direct-guerre-en-ukraine-un-mort-a-kiev-dans-une-attaque-de-missiles-plus-de-800-drones-ukrainiens-abattus-par-la-russie-avant-la-treve-de-noel_6823647_3210.html"
+  ],
+  "une": false,
+  "importance": "haute",
+  "importance_note": 4,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
+  "id": "clint-eastwood-pilier-du-cinema-americain-est-mort-a-l-age-d",
+  "titre": "Clint Eastwood, pilier du cinéma américain, est mort à 96 ans",
+  "titre_presse": "Clint Eastwood, pilier du cinéma américain, est mort à l’âge de 96 ans",
+  "domaine": "Culture",
+  "domaine_slug": "culture-divertissement",
+  "date": "2026-12-23",
+  "resume": "L'acteur et réalisateur Clint Eastwood est mort à 96 ans, a annoncé sa famille. Il a marqué le cinéma américain par ses rôles emblématiques et sa carrière de producteur.",
+  "source": "20 Minutes, BBC, BFM TV",
+  "liens": [
+   "https://www.liberation.fr/culture/cinema/en-direct-mort-de-clint-eastwood-un-geant-dhollywood-sen-est-alle-20261223_K5K53S3XBZEZVEZGH7GX55KPPQ/",
+   "https://www.franceinfo.fr/culture/cinema/clint-eastwood/clint-eastwood-legende-du-cinema-americain-est-mort-a-l-age-de-96-ans_4074195.html#xtor=RSS-3-[lestitres]",
+   "https://www.franceinfo.fr/replay-radio/le-brief-eco/economiquement-clint-eastwood-a-revolutionne-l-industrie-du-cinema_8314551.html#xtor=RSS-3-%5Bmonde%5D"
+  ],
+  "une": false,
+  "importance": "haute",
+  "importance_note": 3,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
+  "id": "avec-la-mort-de-clint-eastwood-hollywood-dit-au-revoir-a-un-",
+  "titre": "Avec la mort de Clint Eastwood, Hollywood dit au revoir à un géant du cinéma",
+  "titre_presse": "Avec la mort de Clint Eastwood, Hollywood dit au revoir à un géant du cinéma",
+  "domaine": "Culture",
+  "domaine_slug": "culture-divertissement",
+  "date": "2026-12-23",
+  "resume": "L'acteur et réalisateur américain Clint Eastwood est mort à 96 ans, après une carrière de 60 ans. Il laisse derrière lui une filmographie exceptionnelle et une empreinte durable sur le cinéma mondial.",
+  "source": "France Culture, France Info, La Libre",
+  "liens": [
+   "https://www.franceinfo.fr/culture/cinema/avec-la-mort-de-clint-eastwood-hollywood-dit-au-revoir-a-un-geant-du-cinema_8341217.html#xtor=RSS-3-%5Bculture%5D",
+   "https://www.franceinfo.fr/culture/cinema/clint-eastwood/on-vous-revele-96-anecdotes-que-vous-ignorez-sans-doute-sur-clint-eastwood-geant-d-hollywood-mort-a-96-ans_8341205.html#xtor=RSS-3-[lestitres]"
   ],
   "une": false,
   "importance": "haute",
@@ -277,22 +301,43 @@
   "scenario_date": null
  },
  {
-  "id": "un-cineaste-legendaire-mais-aussi-un-ami-pas-d-autre-comme-l",
-  "titre": "Hollywood rend hommage à Clint Eastwood, mort à 96 ans",
-  "titre_presse": "”Un cinéaste légendaire, mais aussi un ami”, “Pas d’autre comme lui” : Hollywood rend hommage à Clint Eastwood décédé à 96 ans",
+  "id": "clint-eastwood-legende-du-cinema-americain-est-mort-a-l-age-",
+  "titre": "Clint Eastwood laisse une fortune estimée à 400 millions de dollars",
+  "titre_presse": "Cachets d'acteur, société de production, investissements immobiliers, parcours de golf... Clint Eastwood laisse derrière lui une fortune estimée à 400 millions de dollars qu'il a bâtie bien au-delà d'Hollywood",
   "domaine": "Culture",
   "domaine_slug": "culture-divertissement",
   "date": "2026-12-23",
-  "resume": "De nombreuses stars d'Hollywood, dont Steven Spielberg et Arnold Schwarzenegger, rendent hommage à Clint Eastwood, décédé à 96 ans. Ces témoignages soulignent l'empreinte unique qu'il a laissée dans le cinéma.",
-  "source": "Allociné, France Culture, La Libre",
+  "resume": "L'acteur et réalisateur Clint Eastwood a constitué un patrimoine estimé à 400 millions de dollars en soixante-dix ans de carrière. Cette fortune provient de ses cachets, de sa société de production et d'investissements immobiliers.",
+  "source": "20 Minutes, ABC Australie, ANSA",
   "liens": [
-   "https://www.allocine.fr/article/fichearticle_gen_carticle=1000238558.html",
-   "https://www.radiofrance.fr/franceculture/podcasts/la-revue-de-presse-internationale/la-revue-de-presse-internationale-emission-du-mercredi-23-decembre-2026-6425108",
-   "https://www.lalibre.be/culture/cinema/2026/12/23/un-cineaste-legendaire-mais-aussi-un-ami-pas-dautre-comme-lui-hollywood-rend-hommage-a-clint-eastwood-decede-a-96-ans-E5QV27NVSVGBBHGI377MDGS2OU/"
+   "https://www.lemonde.fr/culture/live/2026/12/23/en-direct-mort-de-clint-eastwood-nom-synonyme-de-cinema-homme-au-talent-remarquable-suivez-les-hommages-a-la-legende-du-septieme-art_6824844_3246.html",
+   "https://www.lemonde.fr/disparitions/article/2026/12/23/cineaste-legendaire-a-la-carriere-illustre-le-monde-du-septieme-art-rend-hommage-a-clint-eastwood_6824837_3382.html",
+   "https://www.lefigaro.fr/culture/mort-de-clint-eastwood-la-presse-mondiale-salue-le-regne-de-plus-d-un-demi-siecle-d-une-legende-hollywoodienne-20261223"
   ],
   "une": false,
   "importance": "haute",
   "importance_note": 4,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
+  "id": "cachets-d-acteur-societe-de-production-investissements-immob",
+  "titre": "Clint Eastwood laisse une fortune estimée à 400 millions de dollars",
+  "titre_presse": "Cachets d'acteur, société de production, investissements immobiliers, parcours de golf... Clint Eastwood laisse derrière lui une fortune estimée à 400 millions de dollars qu'il a bâtie bien au-delà d'Hollywood",
+  "domaine": "Économie",
+  "domaine_slug": "economie-entreprises",
+  "date": "2026-12-23",
+  "resume": "L'acteur et réalisateur Clint Eastwood a constitué un patrimoine estimé à 400 millions de dollars en soixante-dix ans de carrière. Cette fortune provient de ses cachets, de sa société de production et d'investissements immobiliers.",
+  "source": "BBC, BFM, BFM TV",
+  "liens": [
+   "https://www.bfmtv.com/economie/cachets-d-acteur-societe-de-production-investissements-immobiliers-parcours-de-golf-clint-eastwood-laisse-derriere-lui-une-fortune-estimee-a-400-millions-de-dollars-qu-il-a-batie-bien-au-dela-d-hollywood_AV-202612230306.html",
+   "https://www.bbc.co.uk/news/articles/cmeww1742pv7o?at_medium=RSS&at_campaign=rss"
+  ],
+  "une": false,
+  "importance": "normale",
+  "importance_note": 1,
   "scenario_existe": false,
   "scenario_url": null,
   "scenario_statut": "veille",
@@ -321,24 +366,47 @@
   "scenario_date": "2026-12-20"
  },
  {
-  "id": "espagne-l-ex-president-de-la-federation-de-foot-luis-rubiale",
-  "titre": "Luis Rubiales définitivement condamné pour agression sexuelle en Espagne",
-  "titre_presse": "Espagne : l’ex-président de la Fédération de foot Luis Rubiales définitivement condamné pour agression sexuelle",
-  "domaine": "Politique",
-  "domaine_slug": "politique-institutions",
+  "id": "bodies-of-four-un-peacekeepers-killed-by-israeli-artillery-i",
+  "titre": "Les corps de quatre Casques bleus tués par l'artillerie israélienne en Syrie arrivent au Népal",
+  "titre_presse": "Bodies of four UN peacekeepers killed by Israeli artillery in Syria arrive in Nepal",
+  "domaine": "International",
+  "domaine_slug": "international",
   "date": "2026-12-23",
-  "resume": "La Cour suprême espagnole a confirmé la condamnation de Luis Rubiales pour agression sexuelle sur la joueuse Jenni Hermoso. Cette décision met fin à la procédure judiciaire ouverte après le baiser forcé lors du Mondial féminin 2023.",
-  "source": "Acrimed, France Info, LCP",
+  "resume": "Les corps de quatre Casques bleus népalais tués par des tirs israéliens dans la zone démilitarisée du Golan sont arrivés au Népal. Israël a promis de modifier ses règles d'engagement, tandis que des enquêtes sont en cours.",
+  "source": "Euronews, Haaretz, Hindustan Times",
   "liens": [
-   "https://www.lemonde.fr/sport/article/2026/12/22/affaire-du-baiser-force-la-cour-supreme-espagnole-confirme-la-condamnation-de-luis-rubiales-pour-agression-sexuelle-sur-jenni-hermoso_6824506_3242.html"
+   "https://www.euronews.com/2026/12/23/bodies-of-four-un-peacekeepers-killed-by-israeli-artillery-in-syria-arrive-in-nepal",
+   "https://news.un.org/feed/view/en/story/2026/12/1169017",
+   "https://timesofindia.indiatimes.com/world/south-asia/nepal-receives-bodies-of-peacekeepers-killed-in-syria-strikes-says-israel-vows-to-revise-rules-of-engagement/articleshow/136974824.cms"
   ],
   "une": false,
-  "importance": "haute",
+  "importance": "normale",
   "importance_note": 3,
   "scenario_existe": false,
   "scenario_url": null,
   "scenario_statut": "veille",
   "scenario_date": null
+ },
+ {
+  "id": "spacex-a-recupere-le-deuxieme-etage-de-sa-megafusee-starship",
+  "titre": "SpaceX a récupéré le deuxième étage de sa mégafusée Starship, réussissant un doublé historique",
+  "titre_presse": "SpaceX a récupéré le deuxième étage de sa mégafusée Starship, réussissant un doublé historique",
+  "domaine": "Sciences",
+  "domaine_slug": "sciences-environnement",
+  "date": "2026-12-23",
+  "resume": "SpaceX a récupéré avec succès le deuxième étage de sa fusée Starship, après avoir déjà attrapé le premier étage. C'est la première fois que les deux étages d'une fusée orbitale sont récupérés, une avancée majeure pour la réutilisation des lanceurs.",
+  "source": "20 Minutes, BBC, Business Insider",
+  "liens": [
+   "https://www.bbc.co.uk/news/videos/cq988yn96773o?at_medium=RSS&at_campaign=rss",
+   "https://www.bbc.co.uk/news/videos/cqg77970yn5lo?at_medium=RSS&at_campaign=rss"
+  ],
+  "une": false,
+  "importance": "haute",
+  "importance_note": 4,
+  "scenario_existe": true,
+  "scenario_url": "archives/2026-12-23.html",
+  "scenario_statut": "publie",
+  "scenario_date": "2026-12-23"
  },
  {
   "id": "spacex-rattrape-le-deuxieme-etage-de-sa-fusee-starship-une-d",
@@ -361,28 +429,6 @@
   "scenario_url": "archives/2026-12-23.html",
   "scenario_statut": "publie",
   "scenario_date": "2026-12-23"
- },
- {
-  "id": "zelenskyy-claims-first-successful-strike-on-russian-target-u",
-  "titre": "Zelensky annonce une première frappe réussie avec un missile balistique ukrainien",
-  "titre_presse": "Zelenskyy claims first successful strike on Russian target using Ukrainian ballistic missile",
-  "domaine": "International",
-  "domaine_slug": "international",
-  "date": "2026-12-23",
-  "resume": "Le président Zelensky a annoncé qu'un missile balistique fabriqué en Ukraine a touché une cible russe pour la première fois. Ce succès montre que l'Ukraine renforce sa capacité à produire ses propres armes, réduisant sa dépendance à l'aide étrangère.",
-  "source": "Ars Technica, BBC, Korea Times",
-  "liens": [
-   "https://www.bbc.co.uk/news/videos/c9lyylzgen4xo?at_medium=RSS&at_campaign=rss",
-   "https://www.thehindu.com/news/international/zelenskyy-claims-first-successful-strike-on-a-russian-target-using-a-ukrainian-ballistic-missile/article71846424.ece",
-   "https://kyivindependent.com/ukraine-successfully-uses-domestically-produced-ballistic-missile-against-russia-for-1st-time-zelensky-says/"
-  ],
-  "une": false,
-  "importance": "haute",
-  "importance_note": 4,
-  "scenario_existe": false,
-  "scenario_url": null,
-  "scenario_statut": "veille",
-  "scenario_date": null
  },
  {
   "id": "clint-eastwood-iconic-movie-star-and-oscar-winning-director-",
@@ -429,15 +475,189 @@
   "scenario_date": null
  },
  {
+  "id": "le-premier-ministre-israelien-eisenkot-se-rend-aux-etats-uni",
+  "titre": "Le nouveau Premier ministre israélien Eisenkot arrive aux États-Unis pour rencontrer Trump",
+  "titre_presse": "New Israeli PM Eisenkot arrives in US ahead of first face-to-face talks with Trump",
+  "domaine": "International",
+  "domaine_slug": "international",
+  "date": "2026-12-23",
+  "resume": "Le nouveau Premier ministre israélien Gadi Eisenkot est arrivé aux États-Unis pour sa première rencontre avec Donald Trump. Les discussions porteront sur l'Iran, Gaza et la Syrie.",
+  "source": "20 Minutes, ABC Australie, Al Jazeera",
+  "liens": [
+   "https://www.lemonde.fr/international/article/2026/12/22/gadi-eisenkot-le-premier-ministre-israelien-va-rencontrer-donald-trump-aux-etats-unis_6824531_3210.html",
+   "https://www.lefigaro.fr/international/gaza-iran-et-aide-militaire-aux-etats-unis-gadi-eisenkot-va-tenter-d-amadouer-donald-trump-20261222",
+   "https://www.euronews.com/2026/12/22/trump-and-eisenkot-to-discuss-iran-gaza-and-syria-in-first-face-to-face-talks"
+  ],
+  "une": false,
+  "importance": "haute",
+  "importance_note": 4,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
+  "id": "les-etats-unis-menent-des-exercices-militaires-pres-de-cuba-",
+  "titre": "Les États-Unis mènent des exercices militaires près de Cuba sur fond de tensions accrues",
+  "titre_presse": "Les États-Unis mènent des exercices militaires près de Cuba sur fond de tensions accrues",
+  "domaine": "International",
+  "domaine_slug": "international",
+  "date": "2026-12-23",
+  "resume": "Les États-Unis mènent des exercices militaires dans les Caraïbes, près de Cuba, et annoncent de nouvelles sanctions. Le président cubain promet « l'enfer sur terre » à quiconque attaquerait l'île, alors que les tensions s'accroissent.",
+  "source": "20 Minutes, France 24, France Info",
+  "liens": [
+   "https://www.ledevoir.com/monde/ameriques/1034387/washington-annonce-mener-exercices-militaires-pres-cuba-fond-tensions-accrues",
+   "https://www.lemonde.fr/international/article/2026/12/22/washington-annonce-mener-des-exercices-militaires-pres-de-cuba-sur-fond-de-tensions-accrues-entre-les-deux-etats_6824554_3210.html",
+   "https://www.franceinfo.fr/monde/cuba/les-etats-unis-annoncent-mener-des-exercices-militaires-pres-de-cuba_8340509.html#xtor=RSS-3-[lestitres]"
+  ],
+  "une": false,
+  "importance": "haute",
+  "importance_note": 4,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "prevu",
+  "scenario_date": "2026-12-25"
+ },
+ {
+  "id": "zelenskyy-claims-first-successful-strike-on-a-russian-target",
+  "titre": "Volodymyr Zelensky annonce le premier tir réussi d'un missile balistique ukrainien",
+  "titre_presse": "Zelenskyy claims first successful strike on a Russian target using a Ukrainian ballistic missile",
+  "domaine": "International",
+  "domaine_slug": "international",
+  "date": "2026-12-23",
+  "resume": "Le président ukrainien affirme qu'un missile balistique développé dans le pays a touché une cible russe pour la première fois. Cette frappe marque une avancée dans la capacité de défense ukrainienne face à l'invasion russe.",
+  "source": "BBC, Korea Times, Kyiv Independent",
+  "liens": [
+   "https://www.thehindu.com/news/international/zelenskyy-claims-first-successful-strike-on-a-russian-target-using-a-ukrainian-ballistic-missile/article71846424.ece",
+   "https://www.bbc.co.uk/news/videos/c9lyylzgen4xo?at_medium=RSS&at_campaign=rss",
+   "https://kyivindependent.com/ukraine-successfully-uses-domestically-produced-ballistic-missile-against-russia-for-1st-time-zelensky-says/"
+  ],
+  "une": false,
+  "importance": "haute",
+  "importance_note": 4,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
+  "id": "pas-de-plan-immediat-sur-l-iran-dit-donald-trump-a-gadi-eise",
+  "titre": "\"Pas de plan immédiat\" sur l'Iran, dit Donald Trump à Gadi Eisenkot lors de leur première rencontre",
+  "titre_presse": "\"Pas de plan immédiat\" sur l'Iran, dit Donald Trump à Gadi Eisenkot lors de leur première rencontre",
+  "domaine": "International",
+  "domaine_slug": "international",
+  "date": "2026-12-23",
+  "resume": "Le 23 décembre 2026, le président américain Donald Trump a rencontré le nouveau Premier ministre israélien Gadi Eisenkot à Mar-a-Lago. Après la rencontre, Trump a déclaré qu'il n'y avait 'pas de plan immédiat' pour une offensive militaire conjointe en Iran.",
+  "source": "20 Minutes, Al Jazeera, BBC",
+  "liens": [
+   "https://www.euronews.com/2026/12/23/trump-rules-out-immediate-joint-iran-offensive-after-meeting-israeli-pm-eisenkot",
+   "https://www.bbc.co.uk/news/articles/cj3vvk1e9wd4o?at_medium=RSS&at_campaign=rss"
+  ],
+  "une": false,
+  "importance": "haute",
+  "importance_note": 4,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
+  "id": "espagne-l-ex-president-de-la-federation-de-foot-luis-rubiale",
+  "titre": "Luis Rubiales définitivement condamné pour agression sexuelle en Espagne",
+  "titre_presse": "Espagne : l’ex-président de la Fédération de foot Luis Rubiales définitivement condamné pour agression sexuelle",
+  "domaine": "Politique",
+  "domaine_slug": "politique-institutions",
+  "date": "2026-12-23",
+  "resume": "La Cour suprême espagnole a confirmé la condamnation de Luis Rubiales pour agression sexuelle sur la joueuse Jenni Hermoso. Cette décision met fin à la procédure judiciaire ouverte après le baiser forcé lors du Mondial féminin 2023.",
+  "source": "Acrimed, France Info, LCP",
+  "liens": [
+   "https://www.lemonde.fr/sport/article/2026/12/22/affaire-du-baiser-force-la-cour-supreme-espagnole-confirme-la-condamnation-de-luis-rubiales-pour-agression-sexuelle-sur-jenni-hermoso_6824506_3242.html"
+  ],
+  "une": false,
+  "importance": "haute",
+  "importance_note": 3,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
+  "id": "espagne-une-nouvelle-legislature-du-parlement-sur-fond-d-uni",
+  "titre": "Espagne : nouvelle législature dans un climat de tensions entre droite et extrême droite",
+  "titre_presse": "Espagne: une nouvelle législature du Parlement sur fond d'union des droites en péril?",
+  "domaine": "International",
+  "domaine_slug": "international",
+  "date": "2026-12-23",
+  "resume": "Le nouveau Parlement espagnol, où la droite dispose d'une majorité relative, se réunit dans un climat tendu. L'union des droites est menacée par des désaccords entre la droite et l'extrême droite.",
+  "source": "Acrimed, LCP",
+  "liens": [
+   "https://lcp.fr/actualites/espagne-une-nouvelle-legislature-du-parlement-sur-fond-d-union-des-droites-en-peril",
+   "https://www.acrimed.org/Civilisation-une-nouvelle-revue-pour-faire-l",
+   "https://news.google.com/rss/articles/CBMizwFBVV95cUxQSmM2VW04LUR4Rkdna05sNElIcHN3VzdQWXJYendrejVhc25TM00zVFJwNkMwRTlNNnk5U3psNkxFQ0pDLWtqTHpfUGFXaldOX3NxdUtzSno3bzdiTk5lT3g2a21xMlVSQl9nQXFlVUQya0hzY3pkcXdxbU9SQnYtLTd3anMxcWd3Tlcxa1pmc3NsSVBuR1hMX0JaYjBGTGctZjA5SHFhTXhVOGFSbUlhNHNOSEVad19QWFVaaWdPYU5TR3V5aDJkX0plcGt2cmM?oc=5"
+  ],
+  "une": false,
+  "importance": "normale",
+  "importance_note": 3,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
+  "id": "zelenskyy-claims-first-successful-strike-on-russian-target-u",
+  "titre": "Zelensky annonce une première frappe réussie avec un missile balistique ukrainien",
+  "titre_presse": "Zelenskyy claims first successful strike on Russian target using Ukrainian ballistic missile",
+  "domaine": "International",
+  "domaine_slug": "international",
+  "date": "2026-12-23",
+  "resume": "Le président Zelensky a annoncé qu'un missile balistique fabriqué en Ukraine a touché une cible russe pour la première fois. Ce succès montre que l'Ukraine renforce sa capacité à produire ses propres armes, réduisant sa dépendance à l'aide étrangère.",
+  "source": "Ars Technica, BBC, Korea Times",
+  "liens": [
+   "https://www.bbc.co.uk/news/videos/c9lyylzgen4xo?at_medium=RSS&at_campaign=rss",
+   "https://www.thehindu.com/news/international/zelenskyy-claims-first-successful-strike-on-a-russian-target-using-a-ukrainian-ballistic-missile/article71846424.ece",
+   "https://kyivindependent.com/ukraine-successfully-uses-domestically-produced-ballistic-missile-against-russia-for-1st-time-zelensky-says/"
+  ],
+  "une": false,
+  "importance": "haute",
+  "importance_note": 4,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
+  "id": "un-cineaste-legendaire-mais-aussi-un-ami-pas-d-autre-comme-l",
+  "titre": "Hollywood rend hommage à Clint Eastwood, décédé à 96 ans",
+  "titre_presse": "”Un cinéaste légendaire, mais aussi un ami”, “Pas d’autre comme lui” : Hollywood rend hommage à Clint Eastwood décédé à 96 ans",
+  "domaine": "Culture",
+  "domaine_slug": "culture-divertissement",
+  "date": "2026-12-23",
+  "resume": "De nombreuses personnalités d'Hollywood, comme Steven Spielberg et Arnold Schwarzenegger, rendent hommage à Clint Eastwood, décédé à 96 ans. Ils saluent sa légende et son amitié, soulignant son empreinte unique dans le cinéma.",
+  "source": "Allociné, France Culture, La Libre",
+  "liens": [
+   "https://www.lalibre.be/culture/cinema/2026/12/23/un-cineaste-legendaire-mais-aussi-un-ami-pas-dautre-comme-lui-hollywood-rend-hommage-a-clint-eastwood-decede-a-96-ans-E5QV27NVSVGBBHGI377MDGS2OU/",
+   "https://www.allocine.fr/article/fichearticle_gen_carticle=1000238558.html",
+   "https://www.radiofrance.fr/franceculture/podcasts/la-revue-de-presse-internationale/la-revue-de-presse-internationale-emission-du-mercredi-23-decembre-2026-6425108"
+  ],
+  "une": false,
+  "importance": "haute",
+  "importance_note": 4,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
   "id": "elections-syndicales-dans-la-fonction-publique-la-cgt-reste-",
-  "titre": "Élections syndicales : la CGT reste en tête dans la fonction publique, FO et la CFDT à égalité",
+  "titre": "La CGT reste en tête des élections syndicales dans la fonction publique",
   "titre_presse": "Elections syndicales dans la fonction publique : la CGT reste en tête, FO et la CFDT à égalité",
   "domaine": "Politique",
   "domaine_slug": "politique-institutions",
   "date": "2026-12-23",
-  "resume": "La CGT reste le premier syndicat de la fonction publique à l'issue des élections professionnelles, tandis que FO et la CFDT sont à égalité. Ce résultat détermine le poids des syndicats dans les négociations avec le gouvernement.",
+  "resume": "La CGT arrive en première position des élections syndicales dans la fonction publique, tandis que FO et la CFDT sont à égalité. La participation, en légère hausse par rapport à 2022, s'élève à 45,8 % des 5,3 millions d'agents.",
   "source": "Axios, BBC, BFM",
   "liens": [
+   "https://www.lemonde.fr/economie/article/2026/12/23/elections-dans-la-fonction-publique-la-cgt-reste-en-tete-fo-et-la-cfdt-a-egalite_6824858_3234.html",
    "https://www.euronews.com/2026/12/22/trump-eyes-historic-red-cross-headquarters-for-white-house-expansion",
    "https://www.bbc.co.uk/news/articles/ck5yy3p0py7qo?at_medium=RSS&at_campaign=rss"
   ],
@@ -450,40 +670,16 @@
   "scenario_date": null
  },
  {
-  "id": "clint-eastwood-legende-du-cinema-americain-est-mort-a-l-age-",
-  "titre": "Clint Eastwood, pilier du cinéma américain, est mort à 96 ans",
-  "titre_presse": "Clint Eastwood, pilier du cinéma américain, est mort à l’âge de 96 ans",
-  "domaine": "Culture",
-  "domaine_slug": "culture-divertissement",
+  "id": "anthropic-peine-a-contr-ler-ses-propres-agents-ia-selon-une-",
+  "titre": "Anthropic peine à contrôler ses agents d'intelligence artificielle",
+  "titre_presse": "Anthropic peine à contrôler ses propres agents IA, selon une évaluation indépendante",
+  "domaine": "Sciences",
+  "domaine_slug": "sciences-environnement",
   "date": "2026-12-23",
-  "resume": "L'acteur et réalisateur Clint Eastwood est mort à 96 ans, a annoncé sa famille. Il a marqué le cinéma américain par ses rôles emblématiques et sa carrière de producteur.",
-  "source": "20 Minutes, ABC Australie, Al Jazeera",
+  "resume": "Après avoir passé près de trois mois chez Anthropic, les chercheurs de METR ont relevé plusieurs défaillances dans la supervision des agents IA.",
+  "source": "Eurotopics, Hacker News, Japan Times",
   "liens": [
-   "https://www.lemonde.fr/culture/live/2026/12/23/en-direct-mort-de-clint-eastwood-nom-synonyme-de-cinema-homme-au-talent-remarquable-suivez-les-hommages-a-la-legende-du-septieme-art_6824844_3246.html",
-   "https://www.lemonde.fr/disparitions/article/2026/12/23/cineaste-legendaire-a-la-carriere-illustre-le-monde-du-septieme-art-rend-hommage-a-clint-eastwood_6824837_3382.html",
-   "https://www.lefigaro.fr/culture/mort-de-clint-eastwood-la-presse-mondiale-salue-le-regne-de-plus-d-un-demi-siecle-d-une-legende-hollywoodienne-20261223"
-  ],
-  "une": false,
-  "importance": "haute",
-  "importance_note": 4,
-  "scenario_existe": false,
-  "scenario_url": null,
-  "scenario_statut": "veille",
-  "scenario_date": null
- },
- {
-  "id": "clint-eastwood-pilier-du-cinema-americain-est-mort-a-l-age-d",
-  "titre": "Clint Eastwood, pilier du cinéma américain, est mort à 96 ans",
-  "titre_presse": "Clint Eastwood, pilier du cinéma américain, est mort à l’âge de 96 ans",
-  "domaine": "Culture",
-  "domaine_slug": "culture-divertissement",
-  "date": "2026-12-23",
-  "resume": "L'acteur et réalisateur Clint Eastwood est mort à 96 ans, a annoncé sa famille. Il a marqué le cinéma américain par ses rôles emblématiques et sa carrière de producteur.",
-  "source": "20 Minutes, BBC, BFM TV",
-  "liens": [
-   "https://www.liberation.fr/culture/cinema/en-direct-mort-de-clint-eastwood-un-geant-dhollywood-sen-est-alle-20261223_K5K53S3XBZEZVEZGH7GX55KPPQ/",
-   "https://www.franceinfo.fr/culture/cinema/clint-eastwood/clint-eastwood-legende-du-cinema-americain-est-mort-a-l-age-de-96-ans_4074195.html#xtor=RSS-3-[lestitres]",
-   "https://www.franceinfo.fr/replay-radio/le-brief-eco/economiquement-clint-eastwood-a-revolutionne-l-industrie-du-cinema_8314551.html#xtor=RSS-3-%5Bmonde%5D"
+   "https://www.lemondeinformatique.fr/donnees-ia/anthropic-peine-a-controler-ses-propres-agents-ia-selon-une-evaluation-independante"
   ],
   "une": false,
   "importance": "haute",
@@ -501,7 +697,7 @@
   "domaine_slug": "sciences-environnement",
   "date": "2026-12-23",
   "resume": "El Niño, un phénomène climatique naturel de réchauffement de l'océan Pacifique, est présenté comme un catalyseur de la polycrise mondiale. Il aggrave les crises existantes en perturbant les équilibres climatiques et économiques.",
-  "source": "IRIS, Phys.org",
+  "source": "IRIS",
   "liens": [
    "https://www.iris-france.org/el-nino-un-catalyseur-de-la-polycrise-mondiale/"
   ],
@@ -528,26 +724,6 @@
   "une": false,
   "importance": "normale",
   "importance_note": 1,
-  "scenario_existe": false,
-  "scenario_url": null,
-  "scenario_statut": "veille",
-  "scenario_date": null
- },
- {
-  "id": "clint-eastwood-acteur-et-realisateur-a-la-carriere-hors-norm",
-  "titre": "Clint Eastwood, acteur et réalisateur à la carrière hors norme, est mort",
-  "titre_presse": "Clint Eastwood, acteur et réalisateur à la carrière hors norme, est mort",
-  "domaine": "Culture",
-  "domaine_slug": "culture-divertissement",
-  "date": "2026-12-23",
-  "resume": "Clint Eastwood, acteur et réalisateur, est mort à 96 ans. Il laisse une œuvre marquante du cinéma américain, récompensée pour des films comme « Impitoyable » et « Million Dollar Baby ».",
-  "source": "Allociné, BFM TV, France Info",
-  "liens": [
-   "https://www.lemonde.fr/disparitions/article/2026/12/23/clint-eastwood-acteur-et-realisateur-a-la-carriere-hors-norme-est-mort_6824734_3382.html"
-  ],
-  "une": false,
-  "importance": "haute",
-  "importance_note": 4,
   "scenario_existe": false,
   "scenario_url": null,
   "scenario_statut": "veille",
@@ -596,6 +772,28 @@
   "scenario_date": null
  },
  {
+  "id": "some-thais-deceived-into-fighting-for-russia-others-voluntee",
+  "titre": "Certains Thaïlandais trompés pour combattre pour la Russie, d’autres volontaires : ministre des Affaires étrangères",
+  "titre_presse": "Some Thais deceived into fighting for Russia, others volunteered: foreign minister",
+  "domaine": "International",
+  "domaine_slug": "international",
+  "date": "2026-12-23",
+  "resume": "",
+  "source": "Bangkok Post, Channel NewsAsia, Euronews",
+  "liens": [
+   "https://www.scmp.com/news/asia/southeast-asia/article/3379131/some-thais-deceived-fighting-russia-others-volunteered-foreign-minister",
+   "https://www.euronews.com/2026/12/23/some-thais-joined-russian-army-voluntarily-others-were-deceived-says-foreign-minister",
+   "https://www.channelnewsasia.com/asia/some-thais-went-voluntarily-fight-russia-foreign-minister-6733881"
+  ],
+  "une": false,
+  "importance": "normale",
+  "importance_note": 2,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
   "id": "le-gru-soup-onne-d-avoir-utilise-des-drones-pour-faire-saute",
   "titre": "Le GRU soupçonné d'avoir utilisé des drones pour faire sauter l'usine de production d'explosifs en Serbie",
   "titre_presse": "Le GRU soupçonné d'avoir utilisé des drones pour faire sauter l'usine de production d'explosifs en Serbie",
@@ -603,7 +801,7 @@
   "domaine_slug": "international",
   "date": "2026-12-23",
   "resume": "L’explosion de l’usine Prva Iskra à Baric, le 12 décembre, qui fabriquait des explosifs à usages militaire et civil, a fait 20 morts et plus de 1 800 blessés, selon le dernier décompte des autorités.",
-  "source": "Euractiv, Euronews, Foreign Policy",
+  "source": "Euronews, France 24, France Info",
   "liens": [
    "https://www.lemonde.fr/international/article/2026/12/22/le-bilan-de-l-explosion-d-une-usine-de-produits-explosifs-en-serbie-passe-a-20-morts_6824511_3210.html",
    "https://www.lefigaro.fr/international/corruption-jeux-de-pouvoir-l-ombre-de-la-russie-derriere-l-explosion-meurtriere-d-une-usine-de-tnt-en-serbie-20261222",
@@ -618,22 +816,21 @@
   "scenario_date": null
  },
  {
-  "id": "la-bce-vous-conseille-de-garder-de-l-argent-liquide-chez-vou",
-  "titre": "La BCE recommande de garder de l'argent liquide chez soi face aux cyberattaques",
-  "titre_presse": "La BCE vous conseille de garder de l’argent liquide chez vous, voici combien et pourquoi",
+  "id": "ai-boom-keeps-blowing-holes-in-trump-s-tariff-wall-on-asia",
+  "titre": "L'essor de l'IA contourne les barrières douanières de Trump en Asie",
+  "titre_presse": "AI boom keeps blowing holes in Trump’s tariff wall on Asia",
   "domaine": "Économie",
   "domaine_slug": "economie-entreprises",
   "date": "2026-12-23",
-  "resume": "La Banque centrale européenne a recommandé de garder une petite réserve d'argent liquide à domicile pour parer aux perturbations bancaires causées par des cyberattaques. Ce conseil vise à protéger les consommateurs en cas de panne des systèmes de paiement.",
-  "source": "01net, 20 Minutes, Asia Times",
+  "resume": "L'essor de l'intelligence artificielle permet aux produits asiatiques de franchir les droits de douane imposés par Donald Trump. Cette exemption technologique aggrave le déficit commercial que le président américain avait promis de réduire.",
+  "source": "Asia Times, The Interpreter",
   "liens": [
-   "https://www.franceinfo.fr/economie/votre-argent/une-mesure-de-bon-sens-on-vous-explique-pourquoi-il-est-recommande-de-garder-un-peu-d-argent-liquide-chez-soi-pas-seulement-face-aux-cyberattaques_8340020.html#xtor=RSS-3-[lestitres]",
-   "https://www.franceinfo.fr/replay-jt/france-2/20-heures/argent-liquide-pourquoi-la-bce-recommande-t-elle-d-en-garder-chez-soi_8340662.html#xtor=RSS-3-%5Beconomie%5D",
-   "https://www.france24.com/fr/%C3%A9co-tech/20261221-cyberattaques-bce-recommande-garder-r%C3%A9serve-argent-liquide-en-cas-perturbations"
+   "https://asiatimes.com/2026/12/ai-boom-keeps-blowing-holes-in-trumps-tariff-wall-on-asia/",
+   "https://www.lowyinstitute.org/the-interpreter/ai-is-burning-a-hole-in-trump-s-tariff-agenda"
   ],
   "une": false,
   "importance": "haute",
-  "importance_note": 2,
+  "importance_note": 4,
   "scenario_existe": false,
   "scenario_url": null,
   "scenario_statut": "veille",
@@ -646,12 +843,12 @@
   "domaine": "Culture",
   "domaine_slug": "culture-divertissement",
   "date": "2026-12-23",
-  "resume": "Steven Spielberg a rendu hommage à son « pote » Clint Eastwood, acteur et réalisateur mort à 96 ans. Spielberg salue l'homme qui a réalisé certains des meilleurs films des 55 dernières années.",
+  "resume": "Steven Spielberg a rendu hommage à Clint Eastwood, qu'il qualifie de « pote », après sa mort à 96 ans. Les deux cinéastes ont collaboré sur des films comme « Mémoires de nos pères ».",
   "source": "ABC Australie, ANSA, RTE",
   "liens": [
+   "https://www.rte.ie/entertainment/2026/1223/1603866-clint-eastwood-tributes/",
    "https://www.hollywoodreporter.com/movies/movie-news/steven-spielberg-remembers-clint-eastwood-tribute-1236782792/",
-   "https://www.rollingstone.com/tv-movies/tv-movie-lists/clint-eastwood-25-essential-movies-197838/",
-   "https://www.rte.ie/entertainment/2026/1223/1603866-clint-eastwood-tributes/"
+   "https://www.rollingstone.com/tv-movies/tv-movie-lists/clint-eastwood-25-essential-movies-197838/"
   ],
   "une": false,
   "importance": "haute",
@@ -662,40 +859,18 @@
   "scenario_date": null
  },
  {
-  "id": "explosion-du-port-de-beyrouth-en-2020-la-justice-libanaise-e",
-  "titre": "La justice libanaise engage une procédure contre l'ancien président Michel Aoun pour l'explosion du port de Beyrouth",
-  "titre_presse": "Explosion du port de Beyrouth en 2020: la justice libanaise entame une procédure contre l'ancien président Michel Aoun",
-  "domaine": "International",
-  "domaine_slug": "international",
-  "date": "2026-12-23",
-  "resume": "La justice libanaise a entamé une procédure contre l'ancien président Michel Aoun pour l'explosion du port de Beyrouth en 2020. Cette action judiciaire marque une étape dans la recherche de responsabilités pour cette catastrophe.",
-  "source": "Courrier international, Deutsche Welle, Euronews",
-  "liens": [
-   "https://www.euronews.com/2026/12/23/north-korea-threatens-to-target-japan-over-reckless-military-buildup-kcna-says",
-   "https://www.theguardian.com/world/2026/dec/23/north-korea-denounces-japan-security-strategy",
-   "https://thediplomat.com/2026/12/north-koreas-looming-undersea-threat/"
-  ],
-  "une": false,
-  "importance": "haute",
-  "importance_note": 3,
-  "scenario_existe": false,
-  "scenario_url": null,
-  "scenario_statut": "veille",
-  "scenario_date": null
- },
- {
   "id": "north-korea-threatens-to-target-japan-over-reckless-military",
-  "titre": "La Corée du Nord menace de cibler le Japon pour son renforcement militaire",
+  "titre": "La Corée du Nord menace de cibler le Japon en raison de son renforcement militaire",
   "titre_presse": "North Korea threatens to target Japan over 'reckless' military buildup, KCNA says",
   "domaine": "International",
   "domaine_slug": "international",
   "date": "2026-12-23",
-  "resume": "La Corée du Nord a menacé de faire du Japon une cible en raison de son « renforcement militaire imprudent ». Le Japon a récemment annoncé une hausse de son budget de défense.",
-  "source": "Euronews, South China Morning Post, The Diplomat",
+  "resume": "La Corée du Nord a menacé de cibler le Japon, qu'elle accuse d'un renforcement militaire « irresponsable ». Cette menace intervient après l'annonce par Tokyo d'une hausse de son budget défense et d'une révision de sa stratégie de sécurité.",
+  "source": "Euronews, The Diplomat, The Guardian",
   "liens": [
    "https://www.euronews.com/2026/12/23/north-korea-threatens-to-target-japan-over-reckless-military-buildup-kcna-says",
    "https://www.theguardian.com/world/2026/dec/23/north-korea-denounces-japan-security-strategy",
-   "https://www.scmp.com/news/asia/east-asia/article/3379048/japans-reckless-military-build-draws-attack-warning-north-korea"
+   "https://thediplomat.com/2026/12/north-koreas-looming-undersea-threat/"
   ],
   "une": false,
   "importance": "normale",
@@ -736,33 +911,13 @@
   "resume": "Une visite du laboratoire de Marie Curie est proposée pour préparer le bac en découvrant les secrets de la radioactivité. Cette initiative permet aux lycéens d'apprendre en dehors des salles de classe.",
   "source": "Le Monde",
   "liens": [
-   "https://www.lemonde.fr/intimites/article/2026/12/23/un-jour-une-visite-pour-preparer-le-bac-le-laboratoire-de-marie-curie-pour-comprendre-les-secrets-de-la-radioactivite_6824849_6190330.html"
+   "https://www.lemonde.fr/intimites/article/2026/12/23/un-jour-une-visite-pour-preparer-le-bac-le-laboratoire-de-marie-curie-pour-comprendre-les-secrets-de-la-radioactivite_6824849_6190330.html",
+   "https://www.lemonde.fr/intimites/article/2026/12/21/un-jour-une-visite-special-bac-le-jardin-virtuel-et-mathematique-de-la-maison-poincare_6824048_6190330.html",
+   "https://news.google.com/rss/articles/CBMi8AFBVV95cUxPLXFRSEtVcXFYSTA0LXg5ekItWHByek1nS0ZJdkVtUmpWLWgwN0swVFduYWdScG5KYXBGSEp1ODZOYnUzWG5uVUczeXk2YnJpSEFmcW13UHI2YlNhQzcyQjZXR2EtV2RMZlVpYVd1QTZGNW85bzh3bFN4d2dPNWZobm96dWRnWnd4RXNfUEEybC1FTlQtcFZRVTl4aHgwWHlUNHotS2wxRGlTQ3FTc2FLdFc0OXlneUJYU2VuMUxwcEVUenJWWnRTN1dpVmRvVWpvNmRjMVN1WG9iYzBsRHlTYkNtN054TllTTGh4MTkzdkw?oc=5"
   ],
   "une": false,
   "importance": "normale",
   "importance_note": 1,
-  "scenario_existe": false,
-  "scenario_url": null,
-  "scenario_statut": "veille",
-  "scenario_date": null
- },
- {
-  "id": "zelenskyy-claims-first-successful-strike-on-a-russian-target",
-  "titre": "Zelensky annonce le premier tir réussi d'un missile balistique ukrainien contre une cible russe",
-  "titre_presse": "Zelenskyy claims first successful strike on a Russian target using a Ukrainian ballistic missile",
-  "domaine": "International",
-  "domaine_slug": "international",
-  "date": "2026-12-23",
-  "resume": "Le président Zelensky a annoncé qu'un missile balistique développé en Ukraine a touché une cible russe pour la première fois. Cette frappe marque une avancée dans l'autonomie militaire ukrainienne face à l'invasion russe.",
-  "source": "BBC, Korea Times, Kyiv Independent",
-  "liens": [
-   "https://www.bbc.co.uk/news/videos/c9lyylzgen4xo?at_medium=RSS&at_campaign=rss",
-   "https://www.thehindu.com/news/international/zelenskyy-claims-first-successful-strike-on-a-russian-target-using-a-ukrainian-ballistic-missile/article71846424.ece",
-   "https://kyivindependent.com/ukraine-successfully-uses-domestically-produced-ballistic-missile-against-russia-for-1st-time-zelensky-says/"
-  ],
-  "une": false,
-  "importance": "haute",
-  "importance_note": 4,
   "scenario_existe": false,
   "scenario_url": null,
   "scenario_statut": "veille",
@@ -798,10 +953,11 @@
   "domaine_slug": "international",
   "date": "2026-12-23",
   "resume": "Le Congrès américain a adopté une loi visant à restreindre l'accès de la Chine aux technologies avancées des États-Unis. Cette mesure renforce la pression sur les exportations de puces électroniques.",
-  "source": "Hindustan Times, Korea Times, Sky News",
+  "source": "BBC, Gizmodo, Hindustan Times",
   "liens": [
    "https://www.theguardian.com/us-news/2026/dec/20/senate-passes-chip-export-control-bill-nvidia",
-   "https://www.theguardian.com/us-news/2026/dec/21/congress-china-exports-ai-chips"
+   "https://www.theguardian.com/us-news/2026/dec/21/congress-china-exports-ai-chips",
+   "https://www.bbc.co.uk/news/articles/c6y88941pj2vo?at_medium=RSS&at_campaign=rss"
   ],
   "une": false,
   "importance": "haute",
@@ -937,27 +1093,6 @@
   "scenario_date": null
  },
  {
-  "id": "les-etats-unis-menent-des-exercices-militaires-pres-de-cuba-",
-  "titre": "Les États-Unis mènent des exercices militaires près de Cuba sur fond de tensions",
-  "titre_presse": "Les États-Unis mènent des exercices militaires près de Cuba sur fond de tensions accrues",
-  "domaine": "International",
-  "domaine_slug": "international",
-  "date": "2026-12-23",
-  "resume": "Les États-Unis ont annoncé des exercices militaires près de Cuba, à proximité de la base de Guantanamo. Ces manœuvres accroissent la pression sur l'île, dans un contexte de tensions bilatérales accrues.",
-  "source": "20 Minutes, Euronews, France 24",
-  "liens": [
-   "https://www.lemonde.fr/international/article/2026/12/22/washington-annonce-mener-des-exercices-militaires-pres-de-cuba-sur-fond-de-tensions-accrues-entre-les-deux-etats_6824554_3210.html",
-   "https://www.franceinfo.fr/monde/cuba/les-etats-unis-annoncent-mener-des-exercices-militaires-pres-de-cuba_8340509.html#xtor=RSS-3-[lestitres]"
-  ],
-  "une": false,
-  "importance": "haute",
-  "importance_note": 4,
-  "scenario_existe": false,
-  "scenario_url": null,
-  "scenario_statut": "prevu",
-  "scenario_date": "2026-12-25"
- },
- {
   "id": "proces-de-la-mort-du-footballeur-diego-maradona-dix-neuf-et-",
   "titre": "Footballeur Diego Maradona : six professionnels de santé condamnés pour homicide",
   "titre_presse": "Procès de la mort du footballeur Diego Maradona: dix, neuf et huit ans de prison pour les trois professionnels de santé",
@@ -965,7 +1100,7 @@
   "domaine_slug": "international",
   "date": "2026-12-23",
   "resume": "Six membres de l'équipe médicale de Diego Maradona ont été reconnus coupables d'homicide. Le verdict fixe la responsabilité pénale des soignants dans la mort du footballeur.",
-  "source": "Buenos Aires Times, El País, France 24",
+  "source": "El País, France 24, France Info",
   "liens": [
    "https://www.theguardian.com/football/2026/dec/22/six-members-diego-maradona-medical-team-convicted-death"
   ],
@@ -1187,28 +1322,6 @@
   "scenario_date": null
  },
  {
-  "id": "le-premier-ministre-israelien-eisenkot-se-rend-aux-etats-uni",
-  "titre": "Le nouveau Premier ministre israélien Eisenkot arrive aux États-Unis pour rencontrer Trump",
-  "titre_presse": "New Israeli PM Eisenkot arrives in US ahead of first face-to-face talks with Trump",
-  "domaine": "International",
-  "domaine_slug": "international",
-  "date": "2026-12-23",
-  "resume": "Le nouveau Premier ministre israélien Gadi Eisenkot est arrivé aux États-Unis pour sa première rencontre avec Donald Trump. Les discussions porteront sur l'Iran, Gaza et la Syrie.",
-  "source": "20 Minutes, ABC Australie, Al Jazeera",
-  "liens": [
-   "https://www.lemonde.fr/international/article/2026/12/22/gadi-eisenkot-le-premier-ministre-israelien-va-rencontrer-donald-trump-aux-etats-unis_6824531_3210.html",
-   "https://www.lefigaro.fr/international/gaza-iran-et-aide-militaire-aux-etats-unis-gadi-eisenkot-va-tenter-d-amadouer-donald-trump-20261222",
-   "https://www.euronews.com/2026/12/22/trump-and-eisenkot-to-discuss-iran-gaza-and-syria-in-first-face-to-face-talks"
-  ],
-  "une": false,
-  "importance": "haute",
-  "importance_note": 4,
-  "scenario_existe": false,
-  "scenario_url": null,
-  "scenario_statut": "veille",
-  "scenario_date": null
- },
- {
   "id": "new-israeli-pm-eisenkot-arrives-in-us-ahead-of-first-face-to",
   "titre": "Le nouveau Premier ministre israélien Eisenkot arrive aux États-Unis pour rencontrer Trump",
   "titre_presse": "New Israeli PM Eisenkot arrives in US ahead of first face-to-face talks with Trump",
@@ -1344,7 +1457,8 @@
   "source": "BFM, BFM TV, Channel NewsAsia",
   "liens": [
    "https://www.straitstimes.com/world/united-states/trump-leaves-veto-open-for-chip-export-curb-bill",
-   "https://www.channelnewsasia.com/world/donald-trump-leaves-chip-export-curb-bill-open-6733256"
+   "https://www.channelnewsasia.com/world/donald-trump-leaves-chip-export-curb-bill-open-6733256",
+   "https://www.bfmtv.com/economie/entreprises/defense/malgre-l-embargo-des-puces-nvidia-de-derniere-generation-auraient-ete-acheminees-clandestinement-vers-l-iran-et-retrouvees-dans-des-drones-utilises-lors-d-attaques-contre-les-forces-americaines_AD-202612230042.html"
   ],
   "une": false,
   "importance": "haute",
@@ -1417,17 +1531,21 @@
  },
  {
   "id": "us-says-all-somali-refugees-must-leave-by-february-15-or-fac",
-  "titre": "Les États-Unis disent que tous les réfugiés somaliens doivent partir d’ici le 15 février ou faire face à une expulsion",
+  "titre": "Les États-Unis ordonnent aux réfugiés somaliens de quitter le pays d'ici le 15 février",
   "titre_presse": "US says all Somali refugees must leave by February 15 or face deportation",
   "domaine": "International",
   "domaine_slug": "international",
   "date": "2026-12-23",
-  "resume": "",
+  "resume": "Les autorités américaines ont ordonné à tous les réfugiés somaliens de quitter le pays avant le 15 février, sous peine d'expulsion. Cette décision concerne des milliers de personnes et suscite des inquiétudes sur leur sort.",
   "source": "Al Jazeera, Asia Times, El País",
-  "liens": [],
+  "liens": [
+   "https://www.theguardian.com/us-news/2026/dec/22/homeland-security-somali-refugees-leave-or-be-deported",
+   "https://www.aljazeera.com/news/2026/12/23/us-says-all-somali-refugees-must-leave-by-february-15-or-face-deportation?traffic_source=rss",
+   "https://www.straitstimes.com/world/united-states/us-homeland-security-gives-somali-refugees-two-months-to-leave"
+  ],
   "une": false,
   "importance": "haute",
-  "importance_note": 3,
+  "importance_note": 4,
   "scenario_existe": false,
   "scenario_url": null,
   "scenario_statut": "veille",
@@ -1448,8 +1566,8 @@
    "https://www.straitstimes.com/world/united-states/us-homeland-security-gives-somali-refugees-two-months-to-leave"
   ],
   "une": false,
-  "importance": "haute",
-  "importance_note": 4,
+  "importance": "normale",
+  "importance_note": 3,
   "scenario_existe": false,
   "scenario_url": null,
   "scenario_statut": "veille",
@@ -1548,7 +1666,7 @@
   "domaine_slug": "economie-entreprises",
   "date": "2026-12-23",
   "resume": "Le courtier américain Robinhood a ouvert sa plateforme à des agents d'intelligence artificielle capables de négocier des actions pour le compte de clients. Cette adoption marque une étape plus profonde de l'IA dans la finance de détail.",
-  "source": "Nature, South China Morning Post, The Diplomat",
+  "source": "South China Morning Post, The Diplomat",
   "liens": [
    "https://www.scmp.com/business/china-business/article/3378990/agents-take-wheel-robinhoods-ai-retail-trading-leap-draws-contrast-china",
    "https://thediplomat.com/2026/12/how-china-could-take-control-of-the-memory-industry/"
@@ -1556,26 +1674,6 @@
   "une": false,
   "importance": "normale",
   "importance_note": 2,
-  "scenario_existe": false,
-  "scenario_url": null,
-  "scenario_statut": "veille",
-  "scenario_date": null
- },
- {
-  "id": "dominique-belpomme-cancerologue-qui-avait-alerte-sur-les-dan",
-  "titre": "Dominique Belpomme, cancérologue ayant alerté sur les dangers du chlordécone, est mort",
-  "titre_presse": "Dominique Belpomme, cancérologue qui avait alerté sur les dangers du chlordécone aux Antilles, est mort",
-  "domaine": "Sciences",
-  "domaine_slug": "sciences-environnement",
-  "date": "2026-12-23",
-  "resume": "Le cancérologue Dominique Belpomme est décédé. Il avait été l'un des premiers à alerter sur la nocivité de l'insecticide chlordécone aux Antilles.",
-  "source": "20 Minutes, Le Monde, Stuff",
-  "liens": [
-   "https://www.lemonde.fr/planete/article/2026/12/22/mort-de-dominique-belpomme-cancerologue-qui-avait-alerte-sur-les-dangers-du-chlordecone-aux-antilles_6824541_3244.html"
-  ],
-  "une": false,
-  "importance": "normale",
-  "importance_note": 3,
   "scenario_existe": false,
   "scenario_url": null,
   "scenario_statut": "veille",
@@ -1596,7 +1694,7 @@
   ],
   "une": false,
   "importance": "normale",
-  "importance_note": 2,
+  "importance_note": 3,
   "scenario_existe": false,
   "scenario_url": null,
   "scenario_statut": "veille",
@@ -1644,20 +1742,21 @@
  },
  {
   "id": "russia-s-shadow-army-is-europe-s-next-security-problem",
-  "titre": "L'armée de l'ombre de la Russie est le prochain problème de sécurité pour l'Europe",
+  "titre": "L'armée de l'ombre de la Russie, prochain problème de sécurité pour l'Europe",
   "titre_presse": "Russia’s shadow army is Europe’s next security problem",
   "domaine": "International",
   "domaine_slug": "international",
   "date": "2026-12-23",
-  "resume": "L'armée de l'ombre de la Russie est présentée comme le prochain problème de sécurité pour l'Europe. L'Europe doit se préparer aux risques d'une Russie militarisée, criminalisée et traumatisée.",
-  "source": "Euractiv, Foreign Policy",
+  "resume": "L'Europe doit se préparer aux risques d'une Russie militarisée, criminalisée et traumatisée. Cela implique de ne pas accepter n'importe quel accord de sécurité avec Moscou.",
+  "source": "Euractiv, Foreign Policy, RTBF",
   "liens": [
+   "https://www.rapporteur.com/opinion/russias-shadow-army-is-europes-next-security-problem/",
    "https://foreignpolicy.com/2026/12/22/europe-russia-security-deal-ukraine-peace/",
-   "https://www.rapporteur.com/opinion/russias-shadow-army-is-europes-next-security-problem/"
+   "https://www.rtbf.be/article/de-l-estonie-a-la-serbie-comment-vladimir-poutine-mene-une-guerre-de-l-ombre-pour-preserver-l-influence-russe-en-europe-11832946"
   ],
   "une": false,
   "importance": "normale",
-  "importance_note": 1,
+  "importance_note": 3,
   "scenario_existe": false,
   "scenario_url": null,
   "scenario_statut": "veille",
@@ -1694,7 +1793,8 @@
   "source": "BBC, Euronews, Hindustan Times",
   "liens": [
    "https://www.euronews.com/2026/12/22/new-peru-mudslide-linked-to-el-nino-leaves-at-least-23-dead",
-   "https://www.bbc.co.uk/news/articles/c8755641ylxeo?at_medium=RSS&at_campaign=rss"
+   "https://www.bbc.co.uk/news/articles/c8755641ylxeo?at_medium=RSS&at_campaign=rss",
+   "https://www.hindustantimes.com/world-news/over-31-dead-100-injured-in-new-peru-mudslide-amid-el-nino-rains-101798000661610.html"
   ],
   "une": false,
   "importance": "haute",
@@ -1718,6 +1818,26 @@
   ],
   "une": false,
   "importance": "normale",
+  "importance_note": 2,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
+  "id": "over-31-dead-100-injured-in-new-peru-mudslide-amid-el-nino-r",
+  "titre": "Plus de 31 morts et 100 blessés dans un glissement de terrain au Pérou",
+  "titre_presse": "Over 31 dead, 100 injured in new Peru mudslide amid El Nino rains",
+  "domaine": "Sciences",
+  "domaine_slug": "sciences-environnement",
+  "date": "2026-12-23",
+  "resume": "Un glissement de terrain au Pérou a tué plus de 31 personnes et blessé 100 autres, dont des passagers de bus. Ces pluies liées à El Niño aggravent les risques de catastrophes naturelles dans la région.",
+  "source": "Euronews, Hindustan Times, Phys.org",
+  "liens": [
+   "https://www.hindustantimes.com/world-news/over-31-dead-100-injured-in-new-peru-mudslide-amid-el-nino-rains-101798000661610.html"
+  ],
+  "une": false,
+  "importance": "haute",
   "importance_note": 2,
   "scenario_existe": false,
   "scenario_url": null,
@@ -1829,6 +1949,27 @@
   "scenario_date": null
  },
  {
+  "id": "trump-confirms-deal-to-sell-historic-property-near-white-hou",
+  "titre": "Trump confirme la vente d'un bâtiment historique près de la Maison-Blanche à sa fondation",
+  "titre_presse": "Trump confirms deal to sell historic property near White House to his library foundation",
+  "domaine": "Politique",
+  "domaine_slug": "politique-institutions",
+  "date": "2026-12-23",
+  "resume": "Donald Trump a confirmé un accord pour vendre un bâtiment historique proche de la Maison-Blanche à sa fondation présidentielle. Des critiques jugent le prix sous-évalué et des élus démocrates promettent de bloquer la transaction, y voyant un abus de pouvoir.",
+  "source": "Axios, BBC, Euronews",
+  "liens": [
+   "https://www.bbc.co.uk/news/articles/ck5yy3p0py7qo?at_medium=RSS&at_campaign=rss",
+   "https://www.euronews.com/2026/12/22/trump-eyes-historic-red-cross-headquarters-for-white-house-expansion"
+  ],
+  "une": false,
+  "importance": "normale",
+  "importance_note": 2,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
   "id": "meteor-showers-and-a-double-rainbow-your-most-stunning-weath",
   "titre": "Les plus belles photos météo de 2026, dont des pluies de météores et un double arc-en-ciel",
   "titre_presse": "Meteor showers and a double rainbow - your most stunning weather photos of 2026",
@@ -1850,16 +1991,16 @@
  },
  {
   "id": "nasa-schedules-emergency-spacewalks-for-space-station-due-to",
-  "titre": "La NASA prévoit des sorties spatiales d'urgence pour réparer un problème thermique",
+  "titre": "La NASA planifie des sorties spatiales d'urgence pour réparer un problème thermique",
   "titre_presse": "NASA schedules emergency spacewalks for space station due to thermal issue",
   "domaine": "Sciences",
   "domaine_slug": "sciences-environnement",
   "date": "2026-12-23",
-  "resume": "La NASA organise des sorties spatiales pour restaurer le fonctionnement d'un système de refroidissement de la station spatiale. Ces opérations visent à éviter une défaillance critique de l'équipement.",
+  "resume": "La NASA va organiser une série de sorties spatiales pour rétablir le fonctionnement d'un système de refroidissement de la Station spatiale internationale. L'agence réagit rapidement à ce problème thermique, comme elle l'a fait par le passé.",
   "source": "Ars Technica, NASA",
   "liens": [
-   "https://www.nasa.gov/news-release/nasa-to-cover-us-spacewalks-to-fix-thermal-issue-replace-pump-module/",
-   "https://arstechnica.com/space/2026/12/nasa-schedules-emergency-spacewalks-for-space-station-due-to-thermal-issue/"
+   "https://arstechnica.com/space/2026/12/nasa-schedules-emergency-spacewalks-for-space-station-due-to-thermal-issue/",
+   "https://www.nasa.gov/news-release/nasa-to-cover-us-spacewalks-to-fix-thermal-issue-replace-pump-module/"
   ],
   "une": false,
   "importance": "normale",
@@ -1912,28 +2053,6 @@
   "scenario_date": null
  },
  {
-  "id": "spacex-a-recupere-le-deuxieme-etage-de-sa-megafusee-starship",
-  "titre": "SpaceX récupère les deux étages de sa mégafusée Starship, une première",
-  "titre_presse": "SpaceX a récupéré le deuxième étage de sa mégafusée Starship, réussissant un doublé historique",
-  "domaine": "Sciences",
-  "domaine_slug": "sciences-environnement",
-  "date": "2026-12-22",
-  "resume": "SpaceX a récupéré le deuxième étage de sa mégafusée Starship, réussissant pour la première fois à récupérer les deux étages. Cette prouesse technique ouvre la voie à des fusées entièrement réutilisables, réduisant les coûts de lancement.",
-  "source": "BBC, BFM TV, Clubic",
-  "liens": [
-   "https://www.lemonde.fr/sciences/article/2026/12/22/spacex-reussit-a-recuperer-les-deux-etages-de-sa-megafusee-starship-une-etape-majeure-vers-des-fusees-entierement-reutilisables_6824568_1650684.html",
-   "https://www.bbc.co.uk/news/videos/cqg77970yn5lo?at_medium=RSS&at_campaign=rss",
-   "https://www.bbc.co.uk/news/videos/cq988y3x8d04o?at_medium=RSS&at_campaign=rss"
-  ],
-  "une": false,
-  "importance": "haute",
-  "importance_note": 4,
-  "scenario_existe": true,
-  "scenario_url": "archives/2026-12-23.html",
-  "scenario_statut": "publie",
-  "scenario_date": "2026-12-23"
- },
- {
   "id": "explosion-d-une-usine-d-armement-en-serbie-moscou-soup-onne-",
   "titre": "Explosion d'une usine d'armement en Serbie : Moscou soupçonné de sabotage",
   "titre_presse": "Explosion d'une usine d'armement en Serbie : Moscou soupçonné d'avoir orchestré un sabotage sans précédent en Europe",
@@ -1965,7 +2084,8 @@
   "source": "France Info, La Libre, RFI",
   "liens": [
    "https://www.franceinfo.fr/monde/europe/manifestations-en-ukraine/volodymyr-zelensky-affirme-avoir-discute-avec-donald-trump-avant-les-treves-de-fin-d-annee-en-ukraine_8340308.html#xtor=RSS-3-[lestitres]",
-   "https://www.rfi.fr/fr/europe/20261222-volodymyr-zelensky-et-donald-trump-se-sont-entretenus-avant-les-tr%C3%AAves-de-fin-d-ann%C3%A9e-en-ukraine"
+   "https://www.rfi.fr/fr/europe/20261222-volodymyr-zelensky-et-donald-trump-se-sont-entretenus-avant-les-tr%C3%AAves-de-fin-d-ann%C3%A9e-en-ukraine",
+   "https://www.rtbf.be/article/guerre-en-ukraine-zelensky-dit-avoir-discute-avec-trump-avant-les-treves-de-fin-d-annee-en-ukraine-11833908"
   ],
   "une": false,
   "importance": "haute",
@@ -1976,20 +2096,21 @@
   "scenario_date": null
  },
  {
-  "id": "egypte-une-tombe-liee-a-la-famille-de-ramses-ii-decouverte-a",
-  "titre": "Egypte : une tombe liée à la famille de Ramsès II découverte à Saqqara",
-  "titre_presse": "Egypte : une tombe liée à la famille de Ramsès II découverte au sud du Caire",
-  "domaine": "Culture",
-  "domaine_slug": "culture-divertissement",
-  "date": "2026-12-23",
-  "resume": "Une tombe contenant les sarcophages du prince Khâemouaset et de sa mère a été découverte à Saqqara, près du Caire. Cette découverte exceptionnelle éclaire la vie de la famille du célèbre pharaon Ramsès II.",
-  "source": "BBC, Engadget, France 24",
+  "id": "la-bce-vous-conseille-de-garder-de-l-argent-liquide-chez-vou",
+  "titre": "La BCE recommande de garder de l'argent liquide chez soi face aux cyberattaques",
+  "titre_presse": "La BCE vous conseille de garder de l’argent liquide chez vous, voici combien et pourquoi",
+  "domaine": "Économie",
+  "domaine_slug": "economie-entreprises",
+  "date": "2026-12-22",
+  "resume": "La Banque centrale européenne conseille de conserver environ 100 euros en liquide par personne à son domicile. Cette recommandation vise à parer aux perturbations bancaires causées par la multiplication des cyberattaques.",
+  "source": "01net, 20 Minutes, France 24",
   "liens": [
-   "https://www.lemonde.fr/international/video/2026/12/22/egypte-a-la-decouverte-d-une-tombe-liee-a-la-famille-de-ramses-ii_6824520_3210.html",
-   "https://www.lemonde.fr/sciences/article/2026/12/21/en-egypte-decouverte-exceptionnelle-d-une-tombe-liee-a-la-famille-de-ramses-ii_6824119_1650684.html"
+   "https://www.journaldugeek.com/2026/12/22/la-bce-vous-conseille-de-garder-de-largent-liquide-chez-vous-voici-combien-et-pourquoi/",
+   "https://www.franceinfo.fr/economie/votre-argent/une-mesure-de-bon-sens-on-vous-explique-pourquoi-il-est-recommande-de-garder-un-peu-d-argent-liquide-chez-soi-pas-seulement-face-aux-cyberattaques_8340020.html#xtor=RSS-3-[lestitres]",
+   "https://www.franceinfo.fr/replay-jt/france-2/20-heures/argent-liquide-pourquoi-la-bce-recommande-t-elle-d-en-garder-chez-soi_8340662.html#xtor=RSS-3-%5Beconomie%5D"
   ],
   "une": false,
-  "importance": "haute",
+  "importance": "normale",
   "importance_note": 2,
   "scenario_existe": false,
   "scenario_url": null,
@@ -2010,7 +2131,7 @@
   ],
   "une": false,
   "importance": "normale",
-  "importance_note": 1,
+  "importance_note": 2,
   "scenario_existe": false,
   "scenario_url": null,
   "scenario_statut": "veille",
@@ -2027,11 +2148,12 @@
   "source": "20 Minutes, Blogs du Monde diplomatique",
   "liens": [
    "https://www.20minutes.fr/faits_divers/4271752-20261222-seine-saint-denis-milliers-flacons-parfums-decouverts-usine-clandestine?at_medium=display&at_campaign=149",
-   "https://blog.mondediplo.net/seine-saint-denis-ligne-de-vie"
+   "https://blog.mondediplo.net/seine-saint-denis-ligne-de-vie",
+   "https://www.20minutes.fr/faits_divers/4271180-20261220-seine-saint-denis-causes-mort-angolais-commissariat-encore-determinees?at_medium=display&at_campaign=149"
   ],
   "une": false,
   "importance": "normale",
-  "importance_note": 1,
+  "importance_note": 2,
   "scenario_existe": false,
   "scenario_url": null,
   "scenario_statut": "veille",
@@ -2060,17 +2182,58 @@
   "scenario_date": null
  },
  {
+  "id": "dominique-belpomme-cancerologue-qui-avait-alerte-sur-les-dan",
+  "titre": "Dominique Belpomme, cancérologue ayant alerté sur les dangers du chlordécone, est mort",
+  "titre_presse": "Dominique Belpomme, cancérologue qui avait alerté sur les dangers du chlordécone aux Antilles, est mort",
+  "domaine": "Sciences",
+  "domaine_slug": "sciences-environnement",
+  "date": "2026-12-22",
+  "resume": "Le cancérologue Dominique Belpomme est décédé. Il avait été l'un des premiers à alerter sur la nocivité de l'insecticide chlordécone aux Antilles.",
+  "source": "20 Minutes, Le Monde",
+  "liens": [
+   "https://www.lemonde.fr/planete/article/2026/12/22/mort-de-dominique-belpomme-cancerologue-qui-avait-alerte-sur-les-dangers-du-chlordecone-aux-antilles_6824541_3244.html"
+  ],
+  "une": false,
+  "importance": "normale",
+  "importance_note": 3,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
+  "id": "explosion-du-port-de-beyrouth-en-2020-la-justice-libanaise-e",
+  "titre": "La justice libanaise engage une procédure contre l'ex-président Michel Aoun pour l'explosion de Beyrouth",
+  "titre_presse": "Explosion du port de Beyrouth en 2020: la justice libanaise entame une procédure contre l'ancien président Michel Aoun",
+  "domaine": "International",
+  "domaine_slug": "international",
+  "date": "2026-12-22",
+  "resume": "Le juge chargé de l'enquête sur l'explosion du port de Beyrouth en 2020 a lancé une procédure inédite contre l'ancien président Michel Aoun. L'ex-chef de l'État dénonce une décision qui, selon lui, se fait aux dépens des victimes.",
+  "source": "Courrier international, Deutsche Welle, France 24",
+  "liens": [
+   "https://www.rfi.fr/fr/moyen-orient/20261221-explosion-du-port-de-beyrouth-en-2020-la-justice-libanaise-entame-une-proc%C3%A9dure-contre-l-ancien-pr%C3%A9sident-michel-aoun",
+   "https://www.lemonde.fr/international/article/2026/12/22/explosion-au-port-de-beyrouth-l-ex-president-michel-aoun-accuse-la-justice-libanaise-de-brader-le-sang-des-victimes_6824518_3210.html"
+  ],
+  "une": false,
+  "importance": "normale",
+  "importance_note": 3,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
   "id": "how-to-watch-inter-milan-vs-lazio-free-streams-tv-channels-k",
-  "titre": "Football : Inter Milan affronte la Lazio en finale de la Supercoupe d'Italie 2026",
+  "titre": "Finale de la Supercoppa Italiana : comment regarder Inter Milan-Lazio en direct",
   "titre_presse": "How to watch Inter Milan vs Lazio: Free streams, TV channels & kick-off time for Supercoppa Italiana Final 2026, team news",
   "domaine": "Sport",
   "domaine_slug": "sport",
   "date": "2026-12-22",
-  "resume": "Inter Milan et la Lazio s'affrontent en finale de la Supercoupe d'Italie 2026. Le match est diffusé en direct et accessible en streaming.",
+  "resume": "La finale de la Supercoppa Italiana 2026 oppose l'Inter Milan à la Lazio. Le match est diffusé en direct et accessible gratuitement en ligne depuis n'importe où dans le monde.",
   "source": "Banque centrale européenne, TechRadar",
   "liens": [
-   "https://www.ecb.europa.eu//press/inter/date/2026/html/ecb.in261209~58445ec832.en.html",
-   "https://www.techradar.com/entertainment/football/inter-milan-vs-lazio-free-supercoppa-italiana-final-2026-free"
+   "https://www.techradar.com/entertainment/football/inter-milan-vs-lazio-free-supercoppa-italiana-final-2026-free",
+   "https://www.ecb.europa.eu//press/inter/date/2026/html/ecb.in261209~58445ec832.en.html"
   ],
   "une": false,
   "importance": "normale",
@@ -2123,16 +2286,16 @@
  },
  {
   "id": "a-security-camera-caught-the-ground-splitting-open-in-japan-",
-  "titre": "Une caméra de sécurité filme le sol se fendre lors d'un séisme au Japon",
+  "titre": "Une caméra de sécurité filme le sol se fissurant lors d'un séisme au Japon",
   "titre_presse": "A Security Camera Caught the Ground Splitting Open in Japan, Revealing Something Scientists Almost Never See",
   "domaine": "Sciences",
   "domaine_slug": "sciences-environnement",
   "date": "2026-12-22",
-  "resume": "Une caméra de sécurité a filmé le sol se fendre lors d'un tremblement de terre au Japon, offrant une observation rare aux scientifiques. Ces images inédites aident à comprendre la géophysique des grands séismes.",
+  "resume": "Une caméra de surveillance a capté un phénomène rare : le sol se fendant lors d'un tremblement de terre au Japon. Ces images inédites aident les scientifiques à mieux comprendre la géophysique des séismes.",
   "source": "Gizmodo, Science",
   "liens": [
-   "https://www.science.org/content/article/security-camera-captures-quake-splitting-earth",
-   "https://gizmodo.com/a-security-camera-caught-the-ground-splitting-open-in-japan-and-scientists-spotted-something-rare-2000855285"
+   "https://gizmodo.com/a-security-camera-caught-the-ground-splitting-open-in-japan-and-scientists-spotted-something-rare-2000855285",
+   "https://www.science.org/content/article/security-camera-captures-quake-splitting-earth"
   ],
   "une": false,
   "importance": "normale",
@@ -2181,6 +2344,28 @@
   "une": false,
   "importance": "haute",
   "importance_note": 4,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
+  "id": "egypte-une-tombe-liee-a-la-famille-de-ramses-ii-decouverte-a",
+  "titre": "Égypte : une tombe liée à la famille de Ramsès II découverte à Saqqara",
+  "titre_presse": "Egypte : une tombe liée à la famille de Ramsès II découverte au sud du Caire",
+  "domaine": "Culture",
+  "domaine_slug": "culture-divertissement",
+  "date": "2026-12-22",
+  "resume": "Des archéologues ont mis au jour une tombe liée à la famille royale de Ramsès II à Saqqara, au sud du Caire. Cette découverte inclut les sarcophages du prince héritier Khâemouaset et de sa mère.",
+  "source": "BBC, France 24, Le Monde",
+  "liens": [
+   "https://www.france24.com/fr/vid%C3%A9o/20261222-egypte-une-tombe-li%C3%A9e-%C3%A0-la-famille-de-rams%C3%A8s-ii-d%C3%A9couverte-au-sud-du-caire",
+   "https://www.lemonde.fr/international/video/2026/12/22/egypte-a-la-decouverte-d-une-tombe-liee-a-la-famille-de-ramses-ii_6824520_3210.html",
+   "https://www.lemonde.fr/sciences/article/2026/12/21/en-egypte-decouverte-exceptionnelle-d-une-tombe-liee-a-la-famille-de-ramses-ii_6824119_1650684.html"
+  ],
+  "une": false,
+  "importance": "normale",
+  "importance_note": 2,
   "scenario_existe": false,
   "scenario_url": null,
   "scenario_statut": "veille",
@@ -2332,12 +2517,12 @@
  },
  {
   "id": "ukraine-hit-first-russian-target-with-homegrown-ballistic-mi",
-  "titre": "Zelensky annonce une première frappe réussie avec un missile balistique ukrainien",
-  "titre_presse": "Zelenskyy claims first successful strike on Russian target using Ukrainian ballistic missile",
+  "titre": "Volodymyr Zelensky annonce le premier tir réussi d'un missile balistique ukrainien",
+  "titre_presse": "Zelenskyy claims first successful strike on a Russian target using a Ukrainian ballistic missile",
   "domaine": "International",
   "domaine_slug": "international",
   "date": "2026-12-23",
-  "resume": "Le président Zelensky a annoncé qu'un missile balistique fabriqué en Ukraine a touché une cible russe pour la première fois. Ce succès montre que l'Ukraine renforce sa capacité à produire ses propres armes, réduisant sa dépendance à l'aide étrangère.",
+  "resume": "Le président ukrainien affirme qu'un missile balistique développé dans le pays a touché une cible russe pour la première fois. Cette frappe marque une avancée dans la capacité de défense ukrainienne face à l'invasion russe.",
   "source": "BBC, Channel NewsAsia, Deutsche Welle",
   "liens": [
    "https://www.scmp.com/news/world/europe/article/3379040/zelensky-claims-first-successful-strike-russia-using-ukrainian-made-missile",
@@ -2467,7 +2652,7 @@
   "titre_presse": "Drone strike in Iraq kills at least four as Iran hits Kuwait base",
   "domaine": "International",
   "domaine_slug": "international",
-  "date": "2026-12-22",
+  "date": "2026-12-23",
   "resume": "Une frappe de drone a visé un véhicule civil dans la province de Dhi Qar, dans le sud de l'Irak, tuant trois Iraniens et un Irakien. Le Premier ministre irakien a condamné l'attaque sans nommer de responsable.",
   "source": "Al Jazeera, BBC, Deutsche Welle",
   "liens": [
@@ -5635,9 +5820,9 @@
   "titre_presse": "\"Un désengagement progressif de l'Etat\": les élus du sport très inquiets après l'adoption du budget 2027 en France",
   "domaine": "Politique",
   "domaine_slug": "politique-institutions",
-  "date": "2026-12-21",
+  "date": "2026-12-22",
   "resume": "L'Association des élus en charge du sport craint un désengagement de l'État après l'adoption du budget 2027, qui prévoit d'importantes baisses des montants alloués au sport. Les motions de censure de la gauche ont échoué, permettant l'adoption du budget.",
-  "source": "La Tribune, RMC Sport, Toute l'Europe",
+  "source": "L'Express, La Tribune, Le Monde",
   "liens": [
    "https://rmcsport.bfmtv.com/societe/un-desengagement-progressif-de-l-etat-les-elus-du-sport-tres-inquiets-apres-l-adoption-du-budget-2027-en-france_AV-202612210593.html",
    "https://www.latribune.fr/article/economie/64338360234493/apres-celui-de-la-securite-sociale-le-budget-de-letat-a-ete-adopte",
@@ -5645,7 +5830,7 @@
   ],
   "une": false,
   "importance": "normale",
-  "importance_note": 3,
+  "importance_note": 4,
   "scenario_existe": false,
   "scenario_url": null,
   "scenario_statut": "veille",
@@ -5992,6 +6177,28 @@
   "scenario_date": "2026-12-19"
  },
  {
+  "id": "at-major-beirut-rally-hezbollah-chief-says-protest-movement-",
+  "titre": "Des dizaines de milliers de partisans du Hezbollah manifestent à Beyrouth",
+  "titre_presse": "Tens of thousands of Hezbollah supporters stage mass protest in central Beirut",
+  "domaine": "International",
+  "domaine_slug": "international",
+  "date": "2026-12-23",
+  "resume": "Plus de 150 000 partisans du Hezbollah ont manifesté à Beyrouth. Ce rassemblement intervient dans un contexte de confrontation inédite avec l'État libanais.",
+  "source": "Al Jazeera, BBC, Deutsche Welle",
+  "liens": [
+   "https://www.euronews.com/2026/12/20/two-killed-after-hezbollah-stages-huge-beirut-rally-over-disarmament-plans",
+   "https://www.japantimes.co.jp/news/2026/12/21/world/hezbollah-rally-beirut/",
+   "https://www.haaretz.com/middle-east-news/lebanonnews/2026-12-20/ty-article/hezbollah-holds-largest-rally-yet-decrying-disarming-attempts-by-lebanese-govt/000001a2-93a7-deb3-adbe-d7e7176f0000"
+  ],
+  "une": false,
+  "importance": "haute",
+  "importance_note": 4,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
   "id": "depassee-par-des-agents-ia-qui-voulaient-se-marier-et-se-rep",
   "titre": "OpenAI interrompt une expérience après que des agents IA ont cherché à se marier",
   "titre_presse": "Dépassée par des agents IA qui voulaient se marier et se reproduire, OpenAI a dû mettre le holà",
@@ -6050,6 +6257,28 @@
   "une": false,
   "importance": "normale",
   "importance_note": 4,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
+  "id": "les-donnees-personnelles-de-clients-d-ikea-exposees-apres-un",
+  "titre": "Cyberattaque chez E.Leclerc : les données clients du programme de fidélité visées",
+  "titre_presse": "Michel-Édouard Leclerc revient sur la cyberattaque dont a été victime le groupe E.Leclerc",
+  "domaine": "Économie",
+  "domaine_slug": "economie-entreprises",
+  "date": "2026-12-22",
+  "resume": "Le groupe E.Leclerc a été victime d'une cyberattaque visant les données des clients de son programme de fidélité. L'incident est maîtrisé et les informations bancaires ne sont pas concernées.",
+  "source": "20 Minutes, BFM, BFM TV",
+  "liens": [
+   "https://www.lefigaro.fr/secteur/high-tech/ikea-une-cyberattaque-expose-les-donnees-personnelles-de-clients-de-plusieurs-pays-20261221",
+   "https://www.franceinfo.fr/internet/securite-sur-internet/cyberattaques/les-donnees-personnelles-de-clients-d-ikea-exposees-apres-une-cyberattaque_8338727.html#xtor=RSS-3-[lestitres]",
+   "https://www.liberation.fr/economie/economie-numerique/le-groupe-e-leclerc-victime-dune-cyberattaque-visant-les-donnees-des-clients-de-son-programme-de-fidelite-20261220_2C2G2QXIEJGW5IWLC27B74IZ3M/"
+  ],
+  "une": false,
+  "importance": "normale",
+  "importance_note": 2,
   "scenario_existe": false,
   "scenario_url": null,
   "scenario_statut": "veille",
@@ -6409,6 +6638,28 @@
   "une": false,
   "importance": "normale",
   "importance_note": 1,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
+  "id": "presidentielle-2027-d-edouard-philippe-a-david-lisnard-l-err",
+  "titre": "Présidentielle 2027 : Edouard Philippe maintient son calendrier malgré des sondages en baisse",
+  "titre_presse": "Présidentielle 2027 : d’Edouard Philippe à David Lisnard, l’errance des patrons en quête de leur champion",
+  "domaine": "Politique",
+  "domaine_slug": "politique-institutions",
+  "date": "2026-12-21",
+  "resume": "La journaliste politique Flore Simon fait le point sur les sondages à quatre mois du premier tour de l'élection présidentielle de 2027. Ces enquêtes permettent de mesurer l'évolution du rapport de force entre les prétendants à l'Élysée.",
+  "source": "Eurotopics, France 24, Le Monde",
+  "liens": [
+   "https://www.lemonde.fr/politique/article/2026/12/20/presidentielle-2027-face-a-la-percee-de-david-lisnard-edouard-philippe-continue-de-faire-le-pari-du-serieux_6823729_823448.html",
+   "https://www.lemonde.fr/economie/article/2026/12/20/presidentielle-2027-d-edouard-philippe-a-david-lisnard-l-errance-des-patrons-en-quete-de-leur-champion_6823681_3234.html",
+   "https://www.france24.com/fr/vid%C3%A9o/20261221-pr%C3%A9sidentielle-2027-le-point-sur-les-sondages-%C3%A0-quatre-mois-du-premier-tour-des-%C3%A9lections"
+  ],
+  "une": false,
+  "importance": "haute",
+  "importance_note": 4,
   "scenario_existe": false,
   "scenario_url": null,
   "scenario_statut": "veille",
@@ -6853,27 +7104,6 @@
   "scenario_date": null
  },
  {
-  "id": "presidentielle-2027-d-edouard-philippe-a-david-lisnard-l-err",
-  "titre": "Présidentielle 2027 : Edouard Philippe maintient son calendrier malgré des sondages en baisse",
-  "titre_presse": "Présidentielle 2027 : d’Edouard Philippe à David Lisnard, l’errance des patrons en quête de leur champion",
-  "domaine": "Politique",
-  "domaine_slug": "politique-institutions",
-  "date": "2026-12-21",
-  "resume": "Edouard Philippe, candidat à la présidentielle de 2027, continue de faire le pari du sérieux et prévoit d’accélérer sa campagne en janvier, malgré des sondages déclinants.",
-  "source": "Eurotopics, Le Monde, Project Syndicate",
-  "liens": [
-   "https://www.lemonde.fr/politique/article/2026/12/20/presidentielle-2027-face-a-la-percee-de-david-lisnard-edouard-philippe-continue-de-faire-le-pari-du-serieux_6823729_823448.html",
-   "https://www.lemonde.fr/economie/article/2026/12/20/presidentielle-2027-d-edouard-philippe-a-david-lisnard-l-errance-des-patrons-en-quete-de-leur-champion_6823681_3234.html"
-  ],
-  "une": false,
-  "importance": "haute",
-  "importance_note": 4,
-  "scenario_existe": false,
-  "scenario_url": null,
-  "scenario_statut": "veille",
-  "scenario_date": null
- },
- {
   "id": "debat-le-bundesrat-veut-engager-une-procedure-d-interdiction",
   "titre": "Le Bundesrat allemand veut examiner une procédure d'interdiction de l'AfD",
   "titre_presse": "Débat: Le Bundesrat veut engager une procédure d'interdiction de l'AfD",
@@ -7280,27 +7510,6 @@
   "une": false,
   "importance": "haute",
   "importance_note": 4,
-  "scenario_existe": false,
-  "scenario_url": null,
-  "scenario_statut": "veille",
-  "scenario_date": null
- },
- {
-  "id": "les-donnees-personnelles-de-clients-d-ikea-exposees-apres-un",
-  "titre": "Ikea : une cyberattaque expose les données personnelles de clients",
-  "titre_presse": "Les données personnelles de clients d'Ikea exposées après une cyberattaque",
-  "domaine": "Économie",
-  "domaine_slug": "economie-entreprises",
-  "date": "2026-12-21",
-  "resume": "Une cyberattaque a visé un prestataire d'Ikea, Yotpo, compromettant les noms et adresses e-mail des clients ayant publié des avis en ligne. Les données personnelles de clients de plusieurs pays ont ainsi été exposées.",
-  "source": "20 Minutes, France Info, La Libre",
-  "liens": [
-   "https://www.lefigaro.fr/secteur/high-tech/ikea-une-cyberattaque-expose-les-donnees-personnelles-de-clients-de-plusieurs-pays-20261221",
-   "https://www.franceinfo.fr/internet/securite-sur-internet/cyberattaques/les-donnees-personnelles-de-clients-d-ikea-exposees-apres-une-cyberattaque_8338727.html#xtor=RSS-3-[lestitres]"
-  ],
-  "une": false,
-  "importance": "normale",
-  "importance_note": 2,
   "scenario_existe": false,
   "scenario_url": null,
   "scenario_statut": "veille",
@@ -8311,28 +8520,6 @@
   "une": false,
   "importance": "normale",
   "importance_note": 2,
-  "scenario_existe": false,
-  "scenario_url": null,
-  "scenario_statut": "veille",
-  "scenario_date": null
- },
- {
-  "id": "at-major-beirut-rally-hezbollah-chief-says-protest-movement-",
-  "titre": "Lors d’un grand rassemblement à Beyrouth, le chef du Hezbollah déclare que le mouvement de protestation est « sans limites »",
-  "titre_presse": "At major Beirut rally, Hezbollah chief says protest movement has ‘no limits’",
-  "domaine": "International",
-  "domaine_slug": "international",
-  "date": "2026-12-21",
-  "resume": "Le 20 décembre 2026, le Hezbollah a organisé une immense manifestation à Beyrouth, rassemblant environ 200 000 personnes, pour protester contre les plans du gouvernement libanais visant à désarmer le groupe.",
-  "source": "BBC, Deutsche Welle, Euronews",
-  "liens": [
-   "https://www.euronews.com/2026/12/20/two-killed-after-hezbollah-stages-huge-beirut-rally-over-disarmament-plans",
-   "https://www.japantimes.co.jp/news/2026/12/21/world/hezbollah-rally-beirut/",
-   "https://www.haaretz.com/middle-east-news/lebanonnews/2026-12-20/ty-article/hezbollah-holds-largest-rally-yet-decrying-disarming-attempts-by-lebanese-govt/000001a2-93a7-deb3-adbe-d7e7176f0000"
-  ],
-  "une": false,
-  "importance": "haute",
-  "importance_note": 4,
   "scenario_existe": false,
   "scenario_url": null,
   "scenario_statut": "veille",

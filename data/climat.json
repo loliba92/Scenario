@@ -461,7 +461,7 @@
   "2026-12-21": {
    "score": 18,
    "etiquette": "Prudence",
-   "nb": 61,
+   "nb": 58,
    "cote": "off",
    "facteurs": [
     {
@@ -469,7 +469,7 @@
      "titre": "L'Ukraine affirme que ses frappes sur le pont de Crimée ont totalement interrompu le trafic ferroviaire",
      "sens": "off",
      "facteur": "avis du modèle",
-     "part": 12
+     "part": 13
     },
     {
      "id": "ultra-droite-djihadisme-nihilisme-poison-ce-que-l-on-sait-du",
@@ -479,18 +479,18 @@
      "part": 8
     },
     {
-     "id": "at-major-beirut-rally-hezbollah-chief-says-protest-movement-",
-     "titre": "Lors d’un grand rassemblement à Beyrouth, le chef du Hezbollah déclare que le mouvement de protestation est « sans limites »",
+     "id": "soudan-des-dizaines-de-morts-dont-des-enfants-tues-en-plein-",
+     "titre": "Soudan : des dizaines de morts, dont des enfants, dans une frappe de drone sur un camp",
      "sens": "off",
      "facteur": "avis du modèle",
-     "part": 6
+     "part": 2
     }
    ],
    "cotes": {
     "off": [
      "L'Ukraine affirme que ses frappes sur le pont de Crimée ont totalement interrompu le trafic ferroviaire",
      "Deux jeunes mis en examen pour un projet d'attentat visant notamment La France insoumise",
-     "Lors d’un grand rassemblement à Beyrouth, le chef du Hezbollah déclare que le mouvement de protestation est « sans limites »"
+     "Soudan : des dizaines de morts, dont des enfants, dans une frappe de drone sur un camp"
     ],
     "on": [
      "OpenAI affirme que son IA a démontré la conjecture de Birch et Swinnerton-Dyer, un problème mathématique à un million de dollars",
@@ -501,9 +501,9 @@
    "variation": 8
   },
   "2026-12-22": {
-   "score": 13,
+   "score": 17,
    "etiquette": "Prudence",
-   "nb": 87,
+   "nb": 84,
    "cote": "off",
    "facteurs": [
     {
@@ -535,54 +535,54 @@
      "Une frappe de drone en Irak tue au moins quatre personnes alors que l'Iran frappe une base au Koweït"
     ],
     "on": [
+     "Volodymyr Zelensky annonce le premier tir réussi d'un missile balistique ukrainien",
      "SpaceX offre des millions d'actions à des comptes pour enfants américains",
-     "Le budget 2027 de l'État et de la Sécurité sociale définitivement adopté",
      "La NASA fait voler un vaisseau lunaire depuis 20 ans avec un seul réservoir"
     ]
    },
-   "variation": -5
+   "variation": -1
   },
   "2026-12-23": {
-   "score": 34,
+   "score": 24,
    "etiquette": "Prudence",
-   "nb": 60,
+   "nb": 50,
    "cote": "off",
    "facteurs": [
     {
      "id": "guerre-en-ukraine-dix-morts-dans-des-bombardements-russes-a-",
-     "titre": "Dix morts dans des bombardements russes en Ukraine avant la trêve de Noël",
+     "titre": "Guerre en Ukraine : dix morts dans des bombardements russes à quelques heures de la trêve de Noël",
      "sens": "off",
      "facteur": "avis du modèle",
-     "part": 7
-    },
-    {
-     "id": "ukraine-nouvelles-frappes-russes-sur-kiev-et-zaporijjia-a-qu",
-     "titre": "Nouvelles frappes russes sur Kiev et Zaporijjia avant la trêve de Noël",
-     "sens": "off",
-     "facteur": "avis du modèle",
-     "part": 5
+     "part": 11
     },
     {
      "id": "what-to-know-about-the-mysterious-new-mers-cases-in-china",
      "titre": "Trois cas de MERS détectés en Chine, dont un mortel, sans lien identifié",
      "sens": "off",
      "facteur": "avis du modèle",
-     "part": 4
+     "part": 6
+    },
+    {
+     "id": "malgre-l-embargo-des-puces-nvidia-de-derniere-generation-aur",
+     "titre": "Des puces Nvidia de dernière génération auraient été acheminées clandestinement vers l'Iran",
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "part": 5
     }
    ],
    "cotes": {
     "off": [
-     "Dix morts dans des bombardements russes en Ukraine avant la trêve de Noël",
-     "Nouvelles frappes russes sur Kiev et Zaporijjia avant la trêve de Noël",
-     "Trois cas de MERS détectés en Chine, dont un mortel, sans lien identifié"
+     "Guerre en Ukraine : dix morts dans des bombardements russes à quelques heures de la trêve de Noël",
+     "Trois cas de MERS détectés en Chine, dont un mortel, sans lien identifié",
+     "Des puces Nvidia de dernière génération auraient été acheminées clandestinement vers l'Iran"
     ],
     "on": [
      "SpaceX rattrape le deuxième étage de sa fusée Starship, une double récupération inédite",
-     "SpaceX récupère les deux étages de sa mégafusée Starship, une première",
-     "Le Kenya se déclare libre d'Ebola après 42 jours sans nouveau cas"
+     "Le Kenya se déclare libre d'Ebola après 42 jours sans nouveau cas",
+     "La loi pérennise l'expérimentation « Territoires zéro chômeur de longue durée »"
     ]
    },
-   "variation": 21
+   "variation": 7
   }
  }
 }
