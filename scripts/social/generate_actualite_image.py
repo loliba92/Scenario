@@ -13,13 +13,14 @@ import base64
 import html
 from typo_fr import fr
 import json
+import re
 import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 GABARIT = HERE / "actualite-template.html"
 GABARIT_ACTU = HERE / "actualite-news-template.html"     # actualités : titre court + phrase d'explication ; l'édition et la pub gardent GABARIT
-HAUTEUR_PHOTO_ACTU = 820                                   # la photo occupe le haut du cadre, le texte repose sur le noir en dessous
+HAUTEUR_PHOTO_ACTU = 1150                                  # la photo occupe presque tout le cadre, le texte repose sur un dégradé en bas
 
 
 LARGEUR, HAUTEUR = 1080, 1350
@@ -111,7 +112,7 @@ def bloc_france(score) -> str:
             f'<div class="libelles"><span class="off{actif_off}">DÉFAVORABLE</span><span class="mid">POUR LA FRANCE</span><span class="on{actif_on}">FAVORABLE</span></div></div>')
 
 
-VISAGE_CIBLE_Y = 320    # px depuis le haut : le centre du visage (ou du sujet) ne descend pas plus bas, le texte recouvre la suite
+VISAGE_CIBLE_Y = 390    # px depuis le haut : le centre du visage (ou du sujet) ne descend pas plus bas, le texte recouvre la suite
 
 
 def visage_de(photo: Path) -> tuple[int, int] | None:
@@ -149,6 +150,19 @@ def cadrage_actu(photo: Path, focus) -> str:
     return f"left:{left:.0f}px;top:{top:.0f}px;width:{wz:.0f}px;height:{hz:.0f}px"
 
 
+# Un décès : l'âge est dit dans le titre (« mort à 96 ans »), ou « Mort de Nom, qualité ». Un bilan (« 31 morts »), un procès
+# (« Mort de X : trois condamnations ») n'en sont pas.
+DECES_AGE = re.compile(r"\b(?:morte?|meurt|s[’']est éteinte?)\s+à\s+(?:l[’']âge de\s+)?(\d{2,3})\s+ans\b", re.I)
+DECES_NOM = re.compile(r"^(?:La\s+)?[Mm]ort d(?:e\s+|[’'])[A-ZÀ-Ý][^:,]*,")
+ANNEES = re.compile(r"\b(1[89]\d\d)\s*[-–]\s*(20\d\d)\b")
+
+
+def est_deces(titre: str) -> bool:
+    t = (titre or "").replace("\n", " ").strip()
+    age = DECES_AGE.search(t)
+    return bool(age and int(age.group(1)) >= 40) or bool(DECES_NOM.search(t))
+
+
 def composer(data: dict, photo: Path | None) -> str:
     actu = data.get("style") == "actu"
     modele = (GABARIT_ACTU if actu else GABARIT).read_text(encoding="utf-8")
@@ -159,7 +173,12 @@ def composer(data: dict, photo: Path | None) -> str:
         classe = ""
     else:
         tag_photo, classe = "", "sans-photo"
-    credit = f'<div class="credit">Photo : {html.escape(data["credit"])}</div>' if (classe == "" and data.get("credit")) else ""
+    if actu and tag_photo and est_deces(data.get("title", "")):    # hommage : noir et blanc, titre centré, sans résumé
+        classe = "deces"
+        annees = ANNEES.search(f'{data.get("title", "")} {data.get("resume", "")}')       # jamais calculées : seulement si les textes les donnent
+        data = {**data, "tag": f"{annees.group(1)} – {annees.group(2)}" if annees else "Disparition", "resume": "",
+                "risque": None, "france": None, "icone": ""}
+    credit = f'<div class="credit">Photo : {html.escape(data["credit"])}</div>' if (classe != "sans-photo" and data.get("credit")) else ""
     return (modele.replace("__PHOTO_TAG__", tag_photo).replace("__CLASSE__", classe).replace("__CREDIT__", credit).replace("__TAG_BLOC__", bloc_tag(data))
             .replace("__RUBRIQUE__", html.escape(data.get("rubrique", ""))).replace("__TAG__", html.escape(data.get("tag", ""))).replace("__TITLE__", html.escape(fr(data["title"])))
             .replace("__LONG__", "long" if len(data["title"]) > 70 else "").replace("__RESUME__", html.escape(fr(data.get("resume") or ""))).replace("__RISQUE__", bloc_france(data["france"]) if data.get("france") is not None else bloc_risque(data.get("risque")))
