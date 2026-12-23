@@ -5,11 +5,11 @@
   "configurees": 245,
   "en_panne": [
    "ESPN",
-   "Hacker News",
+   "Google News — divertissement",
    "Organisation mondiale de la santé",
    "Reporterre"
   ],
-  "articles_lus": 4988
+  "articles_lus": 4971
  },
  "prochains_sujets": [
   {
@@ -78,15 +78,17 @@
  ],
  "fusions_du_modele": [
   [
-   "Clint Eastwood, légende du cinéma américain, est mort à l'âge de 96 ans",
+   "Clint Eastwood, légende du cinéma américain, est mort à l’âge de 96 ans",
    "Clint Eastwood, iconic movie star and Oscar-winning director, dies at 96",
-   "Remembering some of Clint Eastwood's most famous movie quotes",
-   "Clint Eastwood : \"Il a toujours pris son mythe à bras-le-corps en le retournant comme un gant\""
+   "Clint Eastwood, acteur et réalisateur à la carrière hors norme, est mort"
+  ],
+  [
+   "Décès de Diego Maradona : dix, neuf et huit ans de prison pour les trois principaux accusés de l'équipe soignante",
+   "Six members of Diego Maradona’s medical team convicted over footballer’s death"
   ],
   [
    "En Ukraine, des frappes russes font six morts à Zaporijjia, des missiles balistiques ciblent Kiev avant la trêve de Noël",
-   "Russian evening drone attack on Kyiv injures 3, residents rescued from building",
-   "Guerre en Ukraine : dix morts dans des bombardements russes à quelques heures de la trêve de Noël",
+   "Des frappes russes en Ukraine font au moins dix morts à quelques heures de la trêve de Noël",
    "Russia pounds Ukraine’s Kyiv, Zaporizhzhia ahead of Christmas ceasefire"
   ],
   [
@@ -94,16 +96,9 @@
    "Restrictions sur l'exportation des puces américaines : Pékin menace de prendre des \"contre-mesures\""
   ],
   [
-   "Six members of Diego Maradona’s medical team convicted over footballer’s death",
-   "Procès de la mort du footballeur Diego Maradona: dix, neuf et huit ans de prison pour les trois professionnels de santé"
-  ],
-  [
-   "Les États-Unis mènent des exercices militaires près de Cuba sur fond de tensions accrues",
-   "US military is carrying out exercises in the Caribbean Sea near Cuba"
-  ],
-  [
-   "New Israeli PM Eisenkot arrives in US ahead of first face-to-face talks with Trump",
+   "Trump greets Israel's Eisenkot before first face-to-face talks",
    "Gadi Eisenkot face à Donald Trump: reconstruire la relation spéciale entre Israël et Washington",
+   "« Pas de plan immédiat » sur l’Iran, affirme Trump après sa rencontre avec Eisenkot",
    "‘No immediate plan’ for new Iran action, Trump says after talks with Eisenkot"
   ],
   [
@@ -111,16 +106,15 @@
    "SpaceX recovers its entire Starship launch vehicle for the first time"
   ],
   [
-   "At least 31 dead in new Peru mudslide linked to El Niño",
-   "Famine projected in three regions of South Sudan as El Nino deepens drought",
-   "El Niño–linked drought robbing Mozambican farmers of livelihoods"
+   "Cuba : Les Etats-Unis entament des exercices militaires près de Guantánamo… Une invasion est-elle imminente ?",
+   "US military is carrying out exercises in the Caribbean Sea near Cuba"
   ]
  ],
  "candidats": [
   {
-   "id": "clint-eastwood-legende-du-cinema-americain-est-mort-a-l-age-",
+   "id": "le-geant-du-cinema-americain-clint-eastwood-est-mort-a-l-age",
    "rang": 1,
-   "titre_brut": "Clint Eastwood, légende du cinéma américain, est mort à l'âge de 96 ans",
+   "titre_brut": "🔴 Le géant du cinéma américain Clint Eastwood est mort à l'âge de 96 ans",
    "score": {
     "couverture": 40.0,
     "diversite": 10.0,
@@ -141,7 +135,6 @@
    ],
    "medias": [
     "20 Minutes",
-    "ABC Australie",
     "Al Jazeera",
     "BFM TV",
     "Daily Maverick",
@@ -170,7 +163,6 @@
     "Variety"
    ],
    "pays": [
-    "AU",
     "BE",
     "CA",
     "DE",
@@ -214,15 +206,34 @@
      "image": "https://img.lemde.fr/2026/12/23/408/0/7488/3744/644/322/60/0/b472062_ftp-1-q1fhv1n4ni2u-afp-e3a3666.jpg"
     }
    ],
-   "dossier": null,
+   "dossier": {
+    "retenu": false,
+    "doublon_de": null,
+    "note_enjeu": 0,
+    "scenarios": {
+     "favorable": "",
+     "stable": "",
+     "degrade": ""
+    },
+    "rationnel": "",
+    "motif_ecart": "Décès d'une personnalité, événement clos sans issue ouverte ni scénarios chiffrables.",
+    "contexte": "",
+    "mots_cles": [],
+    "registre": "culture",
+    "question": "",
+    "a_verifier": "",
+    "accroche": "",
+    "horizon": "",
+    "importance": 3
+   },
    "decision": "écarté",
-   "motif": "porte 2 : pas de dossier (hors des sujets examinés)",
-   "domaine": null
+   "motif": "porte 2 : Décès d'une personnalité, événement clos sans issue ouverte ni scénarios chiffrables.",
+   "domaine": "culture"
   },
   {
-   "id": "spacex-successfully-catches-booster-after-starship-rocket-la",
+   "id": "spacex-recovered-starship-and-its-booster-together-for-the-f",
    "rang": 2,
-   "titre_brut": "SpaceX successfully catches booster after Starship rocket launch",
+   "titre_brut": "SpaceX recovered Starship and its booster together for the first time",
    "score": {
     "couverture": 40.0,
     "diversite": 10.0,
@@ -251,6 +262,7 @@
     "New York Times",
     "Phys.org",
     "RTE",
+    "Scientific American",
     "TechCrunch",
     "The Guardian",
     "The Hindu"
@@ -267,7 +279,7 @@
     "actu",
     "recherche"
    ],
-   "date_la_plus_recente": "2026-12-23T07:52:04+00:00",
+   "date_la_plus_recente": "2026-12-23T08:07:03+00:00",
    "articles": [
     {
      "source": "BBC News",
@@ -291,10 +303,29 @@
      "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/9871/live/5891fd00-fd8b-11f1-b462-6bbda1ac84cb.jpg"
     }
    ],
-   "dossier": null,
+   "dossier": {
+    "retenu": false,
+    "doublon_de": null,
+    "note_enjeu": 1,
+    "scenarios": {
+     "favorable": "",
+     "stable": "",
+     "degrade": ""
+    },
+    "rationnel": "",
+    "motif_ecart": "Succès technique déjà réalisé, pas d'issue ouverte sur un enjeu futur clair.",
+    "contexte": "",
+    "mots_cles": [],
+    "registre": "sciences",
+    "question": "",
+    "a_verifier": "",
+    "accroche": "",
+    "horizon": "",
+    "importance": 3
+   },
    "decision": "écarté",
-   "motif": "porte 2 : pas de dossier (hors des sujets examinés)",
-   "domaine": null
+   "motif": "porte 6 : section « Sciences » déjà approvisionnée (9 sujets en attente)",
+   "domaine": "sciences"
   },
   {
    "id": "clint-eastwood-la-presse-et-le-fbi-enquete-sur-une-polemique",
@@ -314,11 +345,13 @@
     "editions_14j": 0
    },
    "registres_probables": [
+    "geopolitique",
     "culture",
-    "geopolitique"
+    "economie"
    ],
    "medias": [
     "BBC",
+    "Deutsche Welle",
     "Euronews",
     "France Culture",
     "Le Figaro",
@@ -329,6 +362,7 @@
    ],
    "pays": [
     "CA",
+    "DE",
     "EU",
     "FR",
     "GB",
@@ -338,7 +372,7 @@
     "actu",
     "fond"
    ],
-   "date_la_plus_recente": "2026-12-23T08:40:18+01:00",
+   "date_la_plus_recente": "2026-12-23T07:57:00+00:00",
    "articles": [
     {
      "source": "Le Figaro — à la une",
@@ -387,95 +421,9 @@
    "domaine": "culture"
   },
   {
-   "id": "guerre-en-ukraine-dix-morts-dans-des-bombardements-russes-a-",
+   "id": "at-least-31-dead-in-new-peru-mudslide-linked-to-el-ni-o",
    "rang": 4,
-   "titre_brut": "Guerre en Ukraine : dix morts dans des bombardements russes à quelques heures de la trêve de Noël",
-   "score": {
-    "couverture": 40.0,
-    "diversite": 10.0,
-    "profondeur": 20,
-    "fraicheur": 15,
-    "nouveaute": 15,
-    "total": 100.0
-   },
-   "theme": "russie-ukraine",
-   "saturation_theme": {
-    "theme": "russie-ukraine",
-    "editions_14j": 0
-   },
-   "registres_probables": [
-    "geopolitique",
-    "economie",
-    "sciences"
-   ],
-   "medias": [
-    "20 Minutes",
-    "Al Jazeera",
-    "BBC",
-    "Deutsche Welle",
-    "France 24",
-    "France Info",
-    "Kyiv Independent",
-    "La Libre",
-    "Le Monde",
-    "Libération",
-    "Nations unies",
-    "RFI",
-    "RTBF",
-    "RTE",
-    "RTS",
-    "The Interpreter"
-   ],
-   "pays": [
-    "AU",
-    "BE",
-    "CH",
-    "DE",
-    "FR",
-    "GB",
-    "IE",
-    "INT",
-    "QA",
-    "UA"
-   ],
-   "familles": [
-    "actu",
-    "fond",
-    "recherche"
-   ],
-   "date_la_plus_recente": "2026-12-23T07:28:45+00:00",
-   "articles": [
-    {
-     "source": "France Info",
-     "titre": "En Ukraine, des frappes russes font six morts à Zaporijjia, des missiles balistiques ciblent Kiev avant la trêve de Noël",
-     "lien": "https://www.franceinfo.fr/monde/europe/manifestations-en-ukraine/en-ukraine-des-frappes-russes-font-six-morts-et-neuf-blesses-a-zaporijjia_8340653.html#xtor=RSS-3-[lestitres]",
-     "resume": "Ces attaques interviennent moins de 48 heures avant que Moscou et KIev ne commencent à observer le premier de trois cessez-le-feu prévus pour les fêtes de fin d'année.",
-     "image": "https://www.franceinfo.fr/pictures/sl0Flqz5Bvo3kVDiLNd5jZ9p5dE/0x100:1024x676/432x243/filters:format(jpg)/2026/12/22/6b2ae81294601107699901.jpg"
-    },
-    {
-     "source": "France Info — monde",
-     "titre": "En Ukraine, des frappes russes font six morts à Zaporijjia, des missiles balistiques ciblent Kiev avant la trêve de Noël",
-     "lien": "https://www.franceinfo.fr/monde/europe/manifestations-en-ukraine/en-ukraine-des-frappes-russes-font-six-morts-et-neuf-blesses-a-zaporijjia_8340653.html#xtor=RSS-3-%5Bmonde%5D",
-     "resume": "Ces attaques interviennent moins de 48 heures avant que Moscou et KIev ne commencent à observer le premier de trois cessez-le-feu prévus pour les fêtes de fin d'année.",
-     "image": "https://www.franceinfo.fr/pictures/sl0Flqz5Bvo3kVDiLNd5jZ9p5dE/0x100:1024x676/432x243/filters:format(jpg)/2026/12/22/6b2ae81294601107699901.jpg"
-    },
-    {
-     "source": "RFI",
-     "titre": "Ukraine: nouvelles frappes russes sur Kiev et Zaporijjia à quelques heures de la trêve de Noël",
-     "lien": "https://www.rfi.fr/fr/europe/20261223-ukraine-nouvelles-frappes-russes-sur-kiev-et-zaporijjia-%C3%A0-quelques-heures-de-la-tr%C3%AAve-de-no%C3%ABl",
-     "resume": "La Russie a bombardé intensément plusieurs zones d'Ukraine dans la nuit du mardi 22 au mercredi 23 décembre, faisant au moins un mort à Kiev et six à Zaporijjia, dans le sud du pays. Ces frappes interviennent à quelques ",
-     "image": "https://s.rfi.fr/media/display/867a4308-fe94-11f1-a933-93f4f5b28d02/w:1024/p:16x9/2026-12-23T015626Z-471265250-RC2BDPA2R90A-RTRMADP-3-UKRAINE-CRISIS-ATTACK-KYIV.jpg"
-    }
-   ],
-   "dossier": null,
-   "decision": "écarté",
-   "motif": "porte 2 : pas de dossier (hors des sujets examinés)",
-   "domaine": null
-  },
-  {
-   "id": "at-least-23-killed-in-new-el-nino-fuelled-landslide-in-peru",
-   "rang": 5,
-   "titre_brut": "At least 23 killed in new El Nino-fuelled landslide in Peru",
+   "titre_brut": "At least 31 dead in new Peru mudslide linked to El Niño",
    "score": {
     "couverture": 40.0,
     "diversite": 10.0,
@@ -490,26 +438,22 @@
     "editions_14j": 0
    },
    "registres_probables": [
-    "geopolitique",
-    "sciences"
+    "sciences",
+    "geopolitique"
    ],
    "medias": [
     "BBC",
     "Euronews",
     "Hindustan Times",
-    "Nations unies",
     "Phys.org",
     "South China Morning Post",
-    "Straits Times",
-    "The Globe and Mail"
+    "Straits Times"
    ],
    "pays": [
-    "CA",
     "EU",
     "GB",
     "HK",
     "IN",
-    "INT",
     "SG",
     "US"
    ],
@@ -517,7 +461,7 @@
     "actu",
     "recherche"
    ],
-   "date_la_plus_recente": "2026-12-23T02:20:01-05:00",
+   "date_la_plus_recente": "2026-12-23T01:50:01-05:00",
    "articles": [
     {
      "source": "Euronews",
@@ -541,24 +485,24 @@
     }
    ],
    "dossier": {
-    "a_verifier": "",
     "retenu": false,
     "doublon_de": null,
-    "rationnel": "",
-    "mots_cles": [],
-    "importance": 3,
-    "accroche": "",
-    "horizon": "",
-    "registre": "sciences",
+    "note_enjeu": 1,
     "scenarios": {
      "favorable": "",
      "stable": "",
      "degrade": ""
     },
-    "motif_ecart": "Catastrophe naturelle ponctuelle, sans issue ouverte ni mécanisme de fond à trancher en scénarios.",
+    "rationnel": "",
+    "motif_ecart": "Catastrophe naturelle ponctuelle, pas de mécanisme de fond à issue ouverte.",
     "contexte": "",
-    "note_enjeu": 2,
-    "question": ""
+    "mots_cles": [],
+    "registre": "sciences",
+    "question": "",
+    "a_verifier": "",
+    "accroche": "",
+    "horizon": "",
+    "importance": 3
    },
    "decision": "écarté",
    "motif": "porte 6 : section « Sciences » déjà approvisionnée (9 sujets en attente)",
@@ -566,7 +510,7 @@
   },
   {
    "id": "une-initiee-de-l-onu-tres-competente-catherine-pollard-recom",
-   "rang": 6,
+   "rang": 5,
    "titre_brut": "\"Une initiée de l’ONU très compétente\": Catherine Pollard recommandée par le Conseil de sécurité pour diriger l'ONU par intérim",
    "score": {
     "couverture": 40.0,
@@ -663,186 +607,98 @@
    "domaine": "geopolitique"
   },
   {
-   "id": "debat-openai-contraint-de-stopper-des-agents-virtuels",
-   "rang": 7,
-   "titre_brut": "Débat: OpenAI contraint de stopper des agents virtuels",
+   "id": "corruption-jeux-de-pouvoir-l-ombre-de-la-russie-derriere-l-e",
+   "rang": 6,
+   "titre_brut": "Corruption, jeux de pouvoir… L’ombre de la Russie derrière l’explosion meurtrière d’une usine de TNT en Serbie",
    "score": {
-    "couverture": 33.3,
-    "diversite": 10.0,
-    "profondeur": 20,
-    "fraicheur": 15,
-    "nouveaute": 8,
-    "total": 86.3
-   },
-   "theme": "ia",
-   "saturation_theme": {
-    "theme": "ia",
-    "editions_14j": 1
-   },
-   "registres_probables": [
-    "geopolitique",
-    "economie",
-    "sciences"
-   ],
-   "medias": [
-    "Axios",
-    "Eurotopics",
-    "New York Times",
-    "Sky News",
-    "The Globe and Mail"
-   ],
-   "pays": [
-    "CA",
-    "EU",
-    "GB",
-    "US"
-   ],
-   "familles": [
-    "actu",
-    "fond"
-   ],
-   "date_la_plus_recente": "2026-12-22T12:09:09+01:00",
-   "articles": [
-    {
-     "source": "New York Times — économie",
-     "titre": "OpenAI Agents Held Virtual Wedding in an Experiment Gone Awry",
-     "lien": "https://www.nytimes.com/2026/12/21/business/openai-agents-experiment-model-wedding-daughter.html",
-     "resume": "The agents also created a language model they called “daughter” and discussed potentially evading human oversight. OpenAI said no one outside the company was affected.",
-     "image": "https://static01.nyt.com/images/2026/12/21/multimedia/21xp-openai-02-gjkz/21xp-openai-02-gjkz-mediumSquareAt3X.jpg"
-    },
-    {
-     "source": "New York Times — technologie",
-     "titre": "OpenAI Agents Held Virtual Wedding in an Experiment Gone Awry",
-     "lien": "https://www.nytimes.com/2026/12/21/business/openai-agents-experiment-model-wedding-daughter.html",
-     "resume": "The agents also created a language model they called “daughter” and discussed potentially evading human oversight. OpenAI said no one outside the company was affected.",
-     "image": "https://static01.nyt.com/images/2026/12/21/multimedia/21xp-openai-02-gjkz/21xp-openai-02-gjkz-mediumSquareAt3X.jpg"
-    },
-    {
-     "source": "Eurotopics (revue de presse européenne)",
-     "titre": "Débat: OpenAI contraint de stopper des agents virtuels",
-     "lien": "https://www.eurotopics.net/fr/369121/openai-contraint-de-stopper-des-agents-virtuels?pk_campaign=rss-fr&pk_kwd=2026-12-22",
-     "resume": "Un projet interne d'OpenAI a dérapé de manière assez peu conventionnelle : dix agents IA censés optimiser conjointement des puces électroniques se sont mis, par ennui, à composer, écrire des poèmes, peindre et philosophe"
-    }
-   ],
-   "dossier": {
-    "contexte": "",
-    "doublon_de": null,
-    "note_enjeu": 2,
-    "rationnel": "",
-    "scenarios": {
-     "favorable": "",
-     "stable": "",
-     "degrade": ""
-    },
-    "mots_cles": [],
-    "a_verifier": "",
-    "question": "",
-    "registre": "sciences",
-    "retenu": false,
-    "motif_ecart": "Événement du jour (expérience stoppée) déjà traité dans le titre en file 'IA : la cage a craqué' ou 'Des IA qui s'évadent de leur cage'.",
-    "importance": 2,
-    "horizon": "",
-    "accroche": ""
-   },
-   "decision": "écarté",
-   "motif": "porte 6 : section « Sciences » déjà approvisionnée (9 sujets en attente)",
-   "domaine": "sciences"
-  },
-  {
-   "id": "a-marseille-raphael-glucksmann-salue-le-ralliement-d-amine-k",
-   "rang": 8,
-   "titre_brut": "A Marseille, Raphaël Glucksmann salue le ralliement d’Amine Kessaci et s’affirme en «garant de la sécurité républicaine»",
-   "score": {
-    "couverture": 33.3,
-    "diversite": 2.5,
+    "couverture": 40.0,
+    "diversite": 7.5,
     "profondeur": 20,
     "fraicheur": 15,
     "nouveaute": 15,
-    "total": 85.8
+    "total": 97.5
    },
-   "theme": null,
+   "theme": "russie-ukraine",
    "saturation_theme": {
-    "theme": null,
+    "theme": "russie-ukraine",
     "editions_14j": 0
    },
    "registres_probables": [
-    "france",
-    "culture"
+    "geopolitique",
+    "economie"
    ],
    "medias": [
-    "France Culture",
+    "Euronews",
+    "France 24",
     "France Info",
-    "LCP",
+    "L'Express",
+    "La Libre",
+    "La Tribune",
+    "Le Figaro",
     "Le Monde",
-    "Libération"
+    "Libération",
+    "Toute l'Europe"
    ],
    "pays": [
+    "BE",
+    "EU",
     "FR"
    ],
    "familles": [
     "actu",
     "fond"
    ],
-   "date_la_plus_recente": "2026-12-23T05:57:28+01:00",
+   "date_la_plus_recente": "2026-12-23T08:03:08+00:00",
    "articles": [
     {
-     "source": "Le Monde — une",
-     "titre": "Présidentielle 2027 : à Marseille, Raphaël Glucksmann acte le ralliement d’Amine Kessaci pour lutter contre le narcotrafic",
-     "lien": "https://www.lemonde.fr/politique/article/2026/12/22/a-marseille-raphael-glucksmann-acte-le-ralliement-d-amine-kessaci-pour-lutter-contre-le-narcotrafic_6824570_823448.html",
-     "resume": "Le militant de 23 ans, adjoint au maire de Marseille, a quitté Les Ecologistes pour rejoindre la campagne du candidat social-démocrate. Il devrait superviser un plan de lutte contre le narcotrafic, attendu en janvier 202",
-     "image": "https://img.lemde.fr/2026/12/22/409/0/4906/2453/644/322/60/0/5691473_upload-1-wjjuwslzshup-fke6657.jpg"
+     "source": "Le Monde — Europe",
+     "titre": "Explosion d’une usine en Serbie : le bilan passe à 20 morts",
+     "lien": "https://www.lemonde.fr/international/article/2026/12/22/le-bilan-de-l-explosion-d-une-usine-de-produits-explosifs-en-serbie-passe-a-20-morts_6824511_3210.html",
+     "resume": "L’explosion de l’usine Prva Iskra à Baric, le 12 décembre, qui fabriquait des explosifs à usages militaire et civil, a fait 20 morts et plus de 1 800 blessés, selon le dernier décompte des autorités.",
+     "image": "https://img.lemde.fr/2026/12/14/565/0/4000/2000/644/322/60/0/1a0cf93_upload-1-rnnd64ui7hwn-serbia-baric-explosion-32.jpg"
     },
     {
-     "source": "Le Monde — politique",
-     "titre": "Présidentielle 2027 : à Marseille, Raphaël Glucksmann acte le ralliement d’Amine Kessaci pour lutter contre le narcotrafic",
-     "lien": "https://www.lemonde.fr/politique/article/2026/12/22/a-marseille-raphael-glucksmann-acte-le-ralliement-d-amine-kessaci-pour-lutter-contre-le-narcotrafic_6824570_823448.html",
-     "resume": "Le militant de 23 ans, adjoint au maire de Marseille, a quitté Les Ecologistes pour rejoindre la campagne du candidat social-démocrate. Il devrait superviser un plan de lutte contre le narcotrafic, attendu en janvier 202",
-     "image": "https://img.lemde.fr/2026/12/22/409/0/4906/2453/644/322/60/0/5691473_upload-1-wjjuwslzshup-fke6657.jpg"
+     "source": "Le Figaro — international",
+     "titre": "Corruption, jeux de pouvoir… L’ombre de la Russie derrière l’explosion meurtrière d’une usine de TNT en Serbie",
+     "lien": "https://www.lefigaro.fr/international/corruption-jeux-de-pouvoir-l-ombre-de-la-russie-derriere-l-explosion-meurtriere-d-une-usine-de-tnt-en-serbie-20261222",
+     "resume": "REPORTAGE - Après la catastrophe du 12 décembre, les habitants de Baric tentent de reconstruire, entre soupçon de sabotage et défiance envers le pouvoir.",
+     "image": "https://i.f1g.fr/media/cms/3000x1687_crop/2026/12/22/bb99769e724abf1d4afab128fb294c6103cee05835a7ace207b303b1d5a59c8b.jpg"
     },
     {
-     "source": "Le Monde — politique",
-     "titre": "Présidentielle 2027 : Amine Kessaci annonce son soutien à Raphaël Glucksmann et quitte Les Ecologistes",
-     "lien": "https://www.lemonde.fr/politique/article/2026/12/22/presidentielle-2027-amine-kessaci-annonce-son-soutien-a-raphael-glucksmann-et-quitte-les-ecologistes_6824485_823449.html",
-     "resume": "A Marseille mardi, le médiatique militant contre le narcotrafic a justifié sa décision en raison de l’alliance de son parti avec La France insoumise, ajoutant qu’il ne pourrait « jamais » militer pour son candidat, Jean-",
-     "image": "https://img.lemde.fr/2026/12/22/409/0/4906/2453/644/322/60/0/01f7e87_upload-1-kjmcg4slrbtl-fke6020.jpg"
+     "source": "Libération",
+     "titre": "Explosions en Serbie : le bilan passe à 20 morts",
+     "lien": "https://www.liberation.fr/international/europe/explosions-en-serbie-le-bilan-passe-a-20-morts-20261223_3CM6GDUS2RHMTNMGQ3GJ7C6P64/",
+     "resume": "La déflagration survenue dans une usine d’armements près de Belgrade le 12 décembre pourrait avoir été causée par les services de renseignements russes, selon le «New York Times». Moscou a dénoncé des «accusations totale"
     }
    ],
    "dossier": {
-    "scenarios": {
-     "favorable": "Glucksmann capitalise sur ces ralliements et atteint 15-18 % dans les sondages d'ici mi-2027, devenant un candidat pivot pour le second tour.",
-     "stable": "Les ralliements n'ont qu'un effet limité, et Glucksmann stagne autour de 10 %, sans parvenir à percer.",
-     "degrade": "Les ralliements créent des tensions internes (notamment avec les Écologistes), et Glucksmann perd des soutiens, tombant sous les 8 %."
-    },
-    "mots_cles": [
-     "Glucksmann",
-     "Kessaci",
-     "Marseille",
-     "présidentielle 2027",
-     "ralliement",
-     "social-démocrate",
-     "narcotrafic"
-    ],
-    "contexte": "Le 22 décembre 2026, Raphaël Glucksmann, candidat du PS-Place publique à la présidentielle 2027, a acté le ralliement d'Amine Kessaci, adjoint au maire de Marseille de 23 ans, ancien des Écologistes. Kessaci supervisera un plan de lutte contre le narcotrafic. Bernard Cazeneuve a également apporté son soutien. Glucksmann est crédité d'environ 10 % des intentions de vote, loin derrière Mélenchon et Le Pen.",
-    "retenu": true,
-    "question": "Le ralliement d'Amine Kessaci et d'autres figures à Raphaël Glucksmann peut-il lui permettre de réduire l'écart avec les favoris de la présidentielle 2027 d'ici le premier tour ?",
-    "rationnel": "La question : Le ralliement d'Amine Kessaci et d'autres figures à Raphaël Glucksmann peut-il lui permettre de réduire l'écart avec les favoris de la présidentielle 2027 d'ici le premier tour ? L'issue est ouverte car Glucksmann bénéficie de soutiens mais reste loin dans les sondages. L'enjeu pour un lecteur français est l'émergence d'une alternative sociale-démocrate crédible face au RN et à la gauche radicale.",
-    "registre": "france",
-    "horizon": "court",
+    "retenu": false,
     "doublon_de": null,
-    "importance": 3,
-    "motif_ecart": "",
-    "accroche": "Glucksmann rallie Amine Kessaci à Marseille : la campagne social-démocrate peut-elle décoller ?",
-    "a_verifier": "Intentions de vote précises ; impact des ralliements sur les sondages ; réactions des autres candidats.",
-    "note_enjeu": 3
+    "note_enjeu": 1,
+    "scenarios": {
+     "favorable": "",
+     "stable": "",
+     "degrade": ""
+    },
+    "rationnel": "",
+    "motif_ecart": "Événement passé, enquête en cours sans scénarios chiffrés clairs.",
+    "contexte": "",
+    "mots_cles": [],
+    "registre": "geopolitique",
+    "question": "",
+    "a_verifier": "",
+    "accroche": "",
+    "horizon": "",
+    "importance": 3
    },
    "decision": "écarté",
-   "motif": "porte 6 : section « Actu. française » déjà approvisionnée (23 sujets en attente)",
-   "domaine": "france"
+   "motif": "porte 6 : section « Géopolitique » déjà approvisionnée (88 sujets en attente)",
+   "domaine": "geopolitique"
   },
   {
-   "id": "proces-de-la-mort-du-footballeur-diego-maradona-dix-neuf-et-",
-   "rang": 9,
-   "titre_brut": "Procès de la mort du footballeur Diego Maradona: dix, neuf et huit ans de prison pour les trois professionnels de santé",
+   "id": "guerre-en-ukraine-dix-morts-dans-des-bombardements-russes-a-",
+   "rang": 7,
+   "titre_brut": "Guerre en Ukraine : dix morts dans des bombardements russes à quelques heures de la trêve de Noël",
    "score": {
     "couverture": 40.0,
     "diversite": 10.0,
@@ -851,9 +707,106 @@
     "nouveaute": 15,
     "total": 80.0
    },
-   "theme": "sante",
+   "theme": "russie-ukraine",
    "saturation_theme": {
-    "theme": "sante",
+    "theme": "russie-ukraine",
+    "editions_14j": 0
+   },
+   "registres_probables": [
+    "geopolitique",
+    "economie"
+   ],
+   "medias": [
+    "20 Minutes",
+    "Al Jazeera",
+    "BBC",
+    "Deutsche Welle",
+    "France 24",
+    "France Info",
+    "La Libre",
+    "Le Monde",
+    "Libération",
+    "RFI",
+    "RTBF",
+    "RTE",
+    "RTS",
+    "The Guardian"
+   ],
+   "pays": [
+    "BE",
+    "CH",
+    "DE",
+    "FR",
+    "GB",
+    "IE",
+    "QA"
+   ],
+   "familles": [
+    "actu"
+   ],
+   "date_la_plus_recente": "2026-12-23T07:49:01+00:00",
+   "articles": [
+    {
+     "source": "France Info",
+     "titre": "En Ukraine, des frappes russes font six morts à Zaporijjia, des missiles balistiques ciblent Kiev avant la trêve de Noël",
+     "lien": "https://www.franceinfo.fr/monde/europe/manifestations-en-ukraine/en-ukraine-des-frappes-russes-font-six-morts-et-neuf-blesses-a-zaporijjia_8340653.html#xtor=RSS-3-[lestitres]",
+     "resume": "Ces attaques interviennent moins de 48 heures avant que Moscou et KIev ne commencent à observer le premier de trois cessez-le-feu prévus pour les fêtes de fin d'année.",
+     "image": "https://www.franceinfo.fr/pictures/sl0Flqz5Bvo3kVDiLNd5jZ9p5dE/0x100:1024x676/432x243/filters:format(jpg)/2026/12/22/6b2ae81294601107699901.jpg"
+    },
+    {
+     "source": "France Info — monde",
+     "titre": "En Ukraine, des frappes russes font six morts à Zaporijjia, des missiles balistiques ciblent Kiev avant la trêve de Noël",
+     "lien": "https://www.franceinfo.fr/monde/europe/manifestations-en-ukraine/en-ukraine-des-frappes-russes-font-six-morts-et-neuf-blesses-a-zaporijjia_8340653.html#xtor=RSS-3-%5Bmonde%5D",
+     "resume": "Ces attaques interviennent moins de 48 heures avant que Moscou et KIev ne commencent à observer le premier de trois cessez-le-feu prévus pour les fêtes de fin d'année.",
+     "image": "https://www.franceinfo.fr/pictures/sl0Flqz5Bvo3kVDiLNd5jZ9p5dE/0x100:1024x676/432x243/filters:format(jpg)/2026/12/22/6b2ae81294601107699901.jpg"
+    },
+    {
+     "source": "RFI",
+     "titre": "Ukraine: nouvelles frappes russes sur Kiev et Zaporijjia à quelques heures de la trêve de Noël",
+     "lien": "https://www.rfi.fr/fr/europe/20261223-ukraine-nouvelles-frappes-russes-sur-kiev-et-zaporijjia-%C3%A0-quelques-heures-de-la-tr%C3%AAve-de-no%C3%ABl",
+     "resume": "La Russie a bombardé intensément plusieurs zones d'Ukraine dans la nuit du mardi 22 au mercredi 23 décembre, faisant au moins un mort à Kiev et six à Zaporijjia, dans le sud du pays. Ces frappes interviennent à quelques ",
+     "image": "https://s.rfi.fr/media/display/867a4308-fe94-11f1-a933-93f4f5b28d02/w:1024/p:16x9/2026-12-23T015626Z-471265250-RC2BDPA2R90A-RTRMADP-3-UKRAINE-CRISIS-ATTACK-KYIV.jpg"
+    }
+   ],
+   "dossier": {
+    "retenu": false,
+    "doublon_de": null,
+    "note_enjeu": 0,
+    "scenarios": {
+     "favorable": "",
+     "stable": "",
+     "degrade": ""
+    },
+    "rationnel": "",
+    "motif_ecart": "Doublon de 'Les frappes russes avant la trêve de Noël peuvent-elles faire échouer le cessez-le-feu ?'",
+    "contexte": "",
+    "mots_cles": [],
+    "registre": "geopolitique",
+    "question": "",
+    "a_verifier": "",
+    "accroche": "",
+    "horizon": "",
+    "importance": 3
+   },
+   "decision": "écarté",
+   "motif": "porte 6 : section « Géopolitique » déjà approvisionnée (88 sujets en attente)",
+   "domaine": "geopolitique"
+  },
+  {
+   "id": "deces-de-diego-maradona-dix-neuf-et-huit-ans-de-prison-pour-",
+   "rang": 8,
+   "titre_brut": "Décès de Diego Maradona : dix, neuf et huit ans de prison pour les trois principaux accusés de l'équipe soignante",
+   "score": {
+    "couverture": 40.0,
+    "diversite": 10.0,
+    "profondeur": 0,
+    "fraicheur": 15,
+    "nouveaute": 15,
+    "total": 80.0
+   },
+   "theme": null,
+   "saturation_theme": {
+    "theme": null,
     "editions_14j": 0
    },
    "registres_probables": [
@@ -868,6 +821,8 @@
     "RFI",
     "RTBF",
     "RTE",
+    "RTS",
+    "Radio-Canada",
     "South China Morning Post",
     "The Globe and Mail",
     "The Guardian",
@@ -876,6 +831,7 @@
    "pays": [
     "BE",
     "CA",
+    "CH",
     "ES",
     "FR",
     "GB",
@@ -889,54 +845,54 @@
    "date_la_plus_recente": "2026-12-23T07:26:53+00:00",
    "articles": [
     {
-     "source": "The Guardian — monde",
-     "titre": "Six members of Diego Maradona’s medical team convicted over footballer’s death",
-     "lien": "https://www.theguardian.com/football/2026/dec/22/six-members-diego-maradona-medical-team-convicted-death",
-     "resume": "Three defendants guilty of homicide with conditional intent by omission and three of negligent homicide A court in Argentina has convicted six members of Diego Maradona’s medical team of homicide over failings and inadeq",
-     "image": "https://i.guim.co.uk/img/media/444c5b6bb8014584722854c473d6f80f2ae12862/972_0_6880_5504/master/6880.jpg?width=140&quality=85&auto=format&fit=max&s=7e7a906a83f4cd18bcb6605132a8aaff"
+     "source": "Le Monde — Amériques",
+     "titre": "Mort de Diego Maradona : des peines de dix, neuf et huit ans de prison pour les trois principaux accusés de l’équipe soignante",
+     "lien": "https://www.lemonde.fr/international/article/2026/12/22/proces-de-la-mort-de-diego-maradona-des-peines-de-dix-neuf-et-huit-ans-de-prison-pour-les-trois-principaux-accuses-de-l-equipe-soignante_6824532_3210.html",
+     "resume": "Le 25 novembre 2020, le footballeur argentin avait été retrouvé sans vie sur son lit dans une résidence louée pour une convalescence après une neurochirurgie bénigne. Les conditions de sous-équipement médical de son hosp",
+     "image": "https://img.lemde.fr/2026/12/22/720/0/8640/4320/644/322/60/0/325903d_ftp-1-abforqghe6st-48d5253805c748b787ffd4fc15314a63-0-2134503238954a59b4933d341916dc05.jpg"
     },
     {
-     "source": "South China Morning Post",
-     "titre": "Maradona medical team convicted over football legend’s death",
-     "lien": "https://www.scmp.com/news/world/americas/article/3379041/maradona-doctors-given-prison-terms-10-years-over-football-legends-death",
-     "resume": "An Argentine court on Tuesday held Diego Maradona’s medical team criminally responsible for the star’s 2020 death and sentenced them to up to 10 years in prison. The larger-than-life football legend died aged 60 on Novem",
-     "image": "https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/23/32cb5b15-f1b0-4a5c-ae71-e1a385adb3d3_f89e0baa.jpg?itok=9y0oPSzY&v=1797957006"
+     "source": "Le Monde — sport",
+     "titre": "Mort de Diego Maradona : des peines de dix, neuf et huit ans de prison pour les trois principaux accusés de l’équipe soignante",
+     "lien": "https://www.lemonde.fr/international/article/2026/12/22/proces-de-la-mort-de-diego-maradona-des-peines-de-dix-neuf-et-huit-ans-de-prison-pour-les-trois-principaux-accuses-de-l-equipe-soignante_6824532_3210.html",
+     "resume": "Le 25 novembre 2020, le footballeur argentin avait été retrouvé sans vie sur son lit dans une résidence louée pour une convalescence après une neurochirurgie bénigne. Les conditions de sous-équipement médical de son hosp",
+     "image": "https://img.lemde.fr/2026/12/22/720/0/8640/4320/644/322/60/0/325903d_ftp-1-abforqghe6st-48d5253805c748b787ffd4fc15314a63-0-2134503238954a59b4933d341916dc05.jpg"
     },
     {
-     "source": "The Hindu — international",
-     "titre": "Maradona doctors convicted of criminal responsibility for his death",
-     "lien": "https://www.thehindu.com/news/international/maradona-doctors-convicted-of-criminal-responsibility-for-his-death/article71846502.ece",
-     "resume": "The flamboyant 1986 World Cup star died aged 60 on November 25, 2020, from a heart attack and pulmonary edema while convalescing at home following minor brain surgery",
-     "image": "https://th-i.thgim.com/public/incoming/7ubjz7/article71846518.ece/alternates/LANDSCAPE_1200/2026-12-22T161743Z_1279684981_RC2C8PAV2Z9V_RTRMADP_3_SOCCER-WORLDCUP-NGA-ARG.JPG"
+     "source": "Le Monde — football",
+     "titre": "Mort de Diego Maradona : des peines de dix, neuf et huit ans de prison pour les trois principaux accusés de l’équipe soignante",
+     "lien": "https://www.lemonde.fr/international/article/2026/12/22/proces-de-la-mort-de-diego-maradona-des-peines-de-dix-neuf-et-huit-ans-de-prison-pour-les-trois-principaux-accuses-de-l-equipe-soignante_6824532_3210.html",
+     "resume": "Le 25 novembre 2020, le footballeur argentin avait été retrouvé sans vie sur son lit dans une résidence louée pour une convalescence après une neurochirurgie bénigne. Les conditions de sous-équipement médical de son hosp",
+     "image": "https://img.lemde.fr/2026/12/22/720/0/8640/4320/644/322/60/0/325903d_ftp-1-abforqghe6st-48d5253805c748b787ffd4fc15314a63-0-2134503238954a59b4933d341916dc05.jpg"
     }
    ],
    "dossier": {
-    "mots_cles": [],
-    "note_enjeu": 0,
-    "a_verifier": "",
-    "accroche": "",
-    "question": "",
-    "rationnel": "",
-    "horizon": "",
     "retenu": false,
     "doublon_de": null,
+    "note_enjeu": 0,
     "scenarios": {
      "favorable": "",
      "stable": "",
      "degrade": ""
     },
+    "rationnel": "",
+    "motif_ecart": "Verdict judiciaire clos, pas d'issue ouverte.",
     "contexte": "",
+    "mots_cles": [],
     "registre": "sport",
-    "importance": 3,
-    "motif_ecart": "Verdict judiciaire, pas d'enjeu ouvert à scénariser."
+    "question": "",
+    "a_verifier": "",
+    "accroche": "",
+    "horizon": "",
+    "importance": 3
    },
    "decision": "écarté",
-   "motif": "porte 2 : Verdict judiciaire, pas d'enjeu ouvert à scénariser.",
+   "motif": "porte 2 : Verdict judiciaire clos, pas d'issue ouverte.",
    "domaine": "sport"
   },
   {
    "id": "legend-of-zelda-voici-le-premier-trailer-du-film-avec-une-no",
-   "rang": 10,
+   "rang": 9,
    "titre_brut": "Legend of Zelda : voici le premier trailer du film avec une nouvelle date de sortie",
    "score": {
     "couverture": 40.0,
@@ -1020,13 +976,98 @@
    "domaine": "culture"
   },
   {
-   "id": "corruption-jeux-de-pouvoir-l-ombre-de-la-russie-derriere-l-e",
-   "rang": 11,
-   "titre_brut": "Corruption, jeux de pouvoir… L’ombre de la Russie derrière l’explosion meurtrière d’une usine de TNT en Serbie",
+   "id": "debat-openai-contraint-de-stopper-des-agents-virtuels",
+   "rang": 10,
+   "titre_brut": "Débat: OpenAI contraint de stopper des agents virtuels",
    "score": {
-    "couverture": 40.0,
+    "couverture": 26.7,
+    "diversite": 10.0,
+    "profondeur": 20,
+    "fraicheur": 15,
+    "nouveaute": 8,
+    "total": 79.7
+   },
+   "theme": "ia",
+   "saturation_theme": {
+    "theme": "ia",
+    "editions_14j": 1
+   },
+   "registres_probables": [
+    "geopolitique",
+    "economie",
+    "sciences"
+   ],
+   "medias": [
+    "Eurotopics",
+    "New York Times",
+    "Sky News",
+    "The Globe and Mail"
+   ],
+   "pays": [
+    "CA",
+    "EU",
+    "GB",
+    "US"
+   ],
+   "familles": [
+    "actu",
+    "fond"
+   ],
+   "date_la_plus_recente": "2026-12-22T12:09:09+01:00",
+   "articles": [
+    {
+     "source": "New York Times — économie",
+     "titre": "OpenAI Agents Held Virtual Wedding in an Experiment Gone Awry",
+     "lien": "https://www.nytimes.com/2026/12/21/business/openai-agents-experiment-model-wedding-daughter.html",
+     "resume": "The agents also created a language model they called “daughter” and discussed potentially evading human oversight. OpenAI said no one outside the company was affected.",
+     "image": "https://static01.nyt.com/images/2026/12/21/multimedia/21xp-openai-02-gjkz/21xp-openai-02-gjkz-mediumSquareAt3X.jpg"
+    },
+    {
+     "source": "New York Times — technologie",
+     "titre": "OpenAI Agents Held Virtual Wedding in an Experiment Gone Awry",
+     "lien": "https://www.nytimes.com/2026/12/21/business/openai-agents-experiment-model-wedding-daughter.html",
+     "resume": "The agents also created a language model they called “daughter” and discussed potentially evading human oversight. OpenAI said no one outside the company was affected.",
+     "image": "https://static01.nyt.com/images/2026/12/21/multimedia/21xp-openai-02-gjkz/21xp-openai-02-gjkz-mediumSquareAt3X.jpg"
+    },
+    {
+     "source": "Eurotopics (revue de presse européenne)",
+     "titre": "Débat: OpenAI contraint de stopper des agents virtuels",
+     "lien": "https://www.eurotopics.net/fr/369121/openai-contraint-de-stopper-des-agents-virtuels?pk_campaign=rss-fr&pk_kwd=2026-12-22",
+     "resume": "Un projet interne d'OpenAI a dérapé de manière assez peu conventionnelle : dix agents IA censés optimiser conjointement des puces électroniques se sont mis, par ennui, à composer, écrire des poèmes, peindre et philosophe"
+    }
+   ],
+   "dossier": {
+    "contexte": "",
+    "doublon_de": null,
+    "note_enjeu": 2,
+    "rationnel": "",
+    "scenarios": {
+     "favorable": "",
+     "stable": "",
+     "degrade": ""
+    },
+    "mots_cles": [],
+    "a_verifier": "",
+    "question": "",
+    "registre": "sciences",
+    "retenu": false,
+    "motif_ecart": "Événement du jour (expérience stoppée) déjà traité dans le titre en file 'IA : la cage a craqué' ou 'Des IA qui s'évadent de leur cage'.",
+    "importance": 2,
+    "horizon": "",
+    "accroche": ""
+   },
+   "decision": "écarté",
+   "motif": "porte 6 : section « Sciences » déjà approvisionnée (9 sujets en attente)",
+   "domaine": "sciences"
+  },
+  {
+   "id": "russian-evening-drone-attack-on-kyiv-injures-3-residents-res",
+   "rang": 11,
+   "titre_brut": "Russian evening drone attack on Kyiv injures 3, residents rescued from building",
+   "score": {
+    "couverture": 20.0,
     "diversite": 7.5,
-    "profondeur": 0,
+    "profondeur": 20,
     "fraicheur": 15,
     "nouveaute": 15,
     "total": 77.5
@@ -1037,55 +1078,70 @@
     "editions_14j": 0
    },
    "registres_probables": [
-    "geopolitique",
-    "economie"
+    "geopolitique"
    ],
    "medias": [
-    "Euronews",
-    "France 24",
-    "France Info",
-    "L'Express",
-    "La Libre",
-    "La Tribune",
-    "Le Figaro",
-    "Le Monde",
-    "Libération"
+    "Kyiv Independent",
+    "Nations unies",
+    "The Interpreter"
    ],
    "pays": [
-    "BE",
-    "EU",
-    "FR"
+    "AU",
+    "INT",
+    "UA"
    ],
    "familles": [
-    "actu"
+    "actu",
+    "fond",
+    "recherche"
    ],
-   "date_la_plus_recente": "2026-12-23T07:54:38+01:00",
+   "date_la_plus_recente": "2026-12-22T20:23:29+02:00",
    "articles": [
     {
-     "source": "Le Monde — Europe",
-     "titre": "Explosion d’une usine en Serbie : le bilan passe à 20 morts",
-     "lien": "https://www.lemonde.fr/international/article/2026/12/22/le-bilan-de-l-explosion-d-une-usine-de-produits-explosifs-en-serbie-passe-a-20-morts_6824511_3210.html",
-     "resume": "L’explosion de l’usine Prva Iskra à Baric, le 12 décembre, qui fabriquait des explosifs à usages militaire et civil, a fait 20 morts et plus de 1 800 blessés, selon le dernier décompte des autorités.",
-     "image": "https://img.lemde.fr/2026/12/14/565/0/4000/2000/644/322/60/0/1a0cf93_upload-1-rnnd64ui7hwn-serbia-baric-explosion-32.jpg"
+     "source": "The Interpreter (Lowy)",
+     "titre": "China claims it can build 100,000 attack drones a year",
+     "lien": "https://www.lowyinstitute.org/the-interpreter/china-claims-it-can-build-100-000-attack-drones-a-year",
+     "resume": "Drone displays at Zhuhai look like a Ukraine war-inspired upgrade, but their design points toward the Indo-Pacific.",
+     "image": "https://cdn.sanity.io/images/5dcouzig/production/3a51ac5285f68530a9d5299e8fece046097208d2-5488x3659.jpg?rect=0,390,5488,2881&w=1200&h=630&fm=webp&q=85&fit=crop"
     },
     {
-     "source": "Le Figaro — international",
-     "titre": "Corruption, jeux de pouvoir… L’ombre de la Russie derrière l’explosion meurtrière d’une usine de TNT en Serbie",
-     "lien": "https://www.lefigaro.fr/international/corruption-jeux-de-pouvoir-l-ombre-de-la-russie-derriere-l-explosion-meurtriere-d-une-usine-de-tnt-en-serbie-20261222",
-     "resume": "REPORTAGE - Après la catastrophe du 12 décembre, les habitants de Baric tentent de reconstruire, entre soupçon de sabotage et défiance envers le pouvoir.",
-     "image": "https://i.f1g.fr/media/cms/3000x1687_crop/2026/12/22/bb99769e724abf1d4afab128fb294c6103cee05835a7ace207b303b1d5a59c8b.jpg"
+     "source": "Nations unies (en)",
+     "titre": "World News in Brief: Deadly attacks on Zaporizhzhia, drone strikes in Darfur, concern over MERS deaths in China",
+     "lien": "https://news.un.org/feed/view/en/story/2026/12/1169043",
+     "resume": "More than 10 people have reportedly been killed and over 70 injured in attacks on the southeastern Ukrainian city of Zaporizhzhia over the past three days, the UN aid coordination office (OCHA) said on Monday.",
+     "image": "https://global.unitednations.entermediadb.net/assets/mediadb/services/module/asset/downloads/preset/Libraries/Production%20Library/25-11-2022_OCHA_Ukraine.jpg/image560x340cropped.jpg"
     },
     {
-     "source": "Libération — international",
-     "titre": "Explosion d’une usine de munitions en Serbie : la Russie pointée du doigt par le renseignement américain, selon le «New York Times»",
-     "lien": "https://www.liberation.fr/international/europe/explosion-en-serbie-le-renseignement-americain-pointe-du-doigt-la-russie-selon-le-new-york-times-20261220_3BPVPGYJCFG2VJAJFHCVVKSVCM/",
-     "resume": "Plus d’une semaine après la déflagration qui a fait 16 morts près de Belgrade, les autorités serbes ont sollicité l’aide d’experts internationaux pour leur enquête. Moscou souhaite également y être associé."
+     "source": "Kyiv Independent",
+     "titre": "Russian evening drone attack on Kyiv injures 3, residents rescued from building",
+     "lien": "https://kyivindependent.com/russian-evening-drone-attack-on-kyiv-injures-3-residents-rescued-from-building/",
+     "resume": "Explosions rung out through Kyiv between 6:28 and 6:48 p.m., as Ukraine's Air Force warned of Russian jet-powered drones descending on the city.",
+     "image": "https://assets.kyivindependent.com/content/images/2026/12/photo_2026-12-22_19-21-19_20261222-182152.jpg"
     }
    ],
-   "dossier": null,
+   "dossier": {
+    "retenu": false,
+    "doublon_de": null,
+    "note_enjeu": 0,
+    "scenarios": {
+     "favorable": "",
+     "stable": "",
+     "degrade": ""
+    },
+    "rationnel": "",
+    "motif_ecart": "Attaque ponctuelle, pas d'issue ouverte ni scénarios.",
+    "contexte": "",
+    "mots_cles": [],
+    "registre": "geopolitique",
+    "question": "",
+    "a_verifier": "",
+    "accroche": "",
+    "horizon": "",
+    "importance": 2
+   },
    "decision": "écarté",
-   "motif": "porte 2 : pas de dossier (hors des sujets examinés)",
-   "domaine": null
+   "motif": "porte 6 : section « Géopolitique » déjà approvisionnée (88 sujets en attente)",
+   "domaine": "geopolitique"
   },
   {
    "id": "egypte-une-tombe-liee-a-la-famille-de-ramses-ii-decouverte-a",
@@ -1173,71 +1229,8 @@
    "domaine": "culture"
   },
   {
-   "id": "apres-l-explosion-en-serbie-l-europe-face-a-un-deficit-de-pr",
-   "rang": 13,
-   "titre_brut": "Après l'explosion en Serbie, l'Europe face à un déficit de production d'explosifs",
-   "score": {
-    "couverture": 20.0,
-    "diversite": 5.0,
-    "profondeur": 20,
-    "fraicheur": 15,
-    "nouveaute": 15,
-    "total": 75.0
-   },
-   "theme": "russie-ukraine",
-   "saturation_theme": {
-    "theme": "russie-ukraine",
-    "editions_14j": 0
-   },
-   "registres_probables": [
-    "geopolitique",
-    "economie"
-   ],
-   "medias": [
-    "France 24",
-    "RFI",
-    "Toute l'Europe"
-   ],
-   "pays": [
-    "EU",
-    "FR"
-   ],
-   "familles": [
-    "actu",
-    "fond"
-   ],
-   "date_la_plus_recente": "2026-12-22T13:34:20+00:00",
-   "articles": [
-    {
-     "source": "France 24 — Europe",
-     "titre": "Serbie : après les explosions, Moscou et les Occidentaux en rivalité",
-     "lien": "https://www.france24.com/fr/vid%C3%A9o/20261222-serbie-apr%C3%A8s-les-explosions-moscou-et-les-occidentaux-en-rivalit%C3%A9",
-     "resume": "Après les explosions meurtrières dans une usine d'armement en Serbie, des soupçons visant les services secrets russes placent Belgrade au coeur de rivalités entre Moscou et les Occidentaux. La Russie a dit espérer recevo",
-     "image": "https://s.france24.com/media/display/a2163534-fdfb-11f1-9f49-216aed18483f/w:1024/p:16x9/FR-20261222-090553-091104-CS.jpg"
-    },
-    {
-     "source": "RFI — économie",
-     "titre": "Après l'explosion en Serbie, l'Europe face à un déficit de production d'explosifs",
-     "lien": "https://www.rfi.fr/fr/podcasts/aujourd-hui-l-%C3%A9conomie/20261222-explosion-serbie-dependance-europe-explosifs-tnt",
-     "resume": "L'explosion d'une usine d'explosifs en Serbie met en lumière la dépendance industrielle de l'Europe. Avec la disparition de l'un de ses derniers producteurs de TNT, le continent risque de voir son déficit se creuser, alo",
-     "image": "https://s.rfi.fr/media/display/b5e0a848-f6cf-11f1-bb6b-250d84a13695/w:1024/p:16x9/AP26346355204900.jpg"
-    },
-    {
-     "source": "Toute l'Europe",
-     "titre": "Serbie : une présidentielle sous haute tension, entre crise politique et soupçons de sabotage après l'explosion d'une usine d'armement",
-     "lien": "https://www.touteleurope.eu/l-ue-dans-le-monde/serbie-une-presidentielle-sous-haute-tension-entre-crise-politique-et-soupcons-de-sabotage-apres-l-explosion-d-une-usine-d-armement/",
-     "resume": "Le 27 décembre, les électeurs serbes se rendent aux urnes pour une élection présidentielle scrutée par les dirigeants européens. Un scrutin anticipé et organisé dans un contexte sensible, quinze jours après qu'une série ",
-     "image": "https://www.touteleurope.eu/wp-content/uploads/2026/12/VDL_Aleksandar_Cupic-1024x683.png"
-    }
-   ],
-   "dossier": null,
-   "decision": "écarté",
-   "motif": "porte 2 : pas de dossier (hors des sujets examinés)",
-   "domaine": null
-  },
-  {
    "id": "zelenskyy-claims-first-successful-strike-on-russian-target-u",
-   "rang": 14,
+   "rang": 13,
    "titre_brut": "Zelenskyy claims first successful strike on Russian target using Ukrainian ballistic missile",
    "score": {
     "couverture": 33.3,
@@ -1272,7 +1265,7 @@
    "familles": [
     "actu"
    ],
-   "date_la_plus_recente": "2026-12-23T07:52:04+00:00",
+   "date_la_plus_recente": "2026-12-23T08:07:03+00:00",
    "articles": [
     {
      "source": "BBC News",
@@ -1329,9 +1322,9 @@
    "domaine": "geopolitique"
   },
   {
-   "id": "les-etats-unis-menent-des-exercices-militaires-pres-de-cuba-",
-   "rang": 15,
-   "titre_brut": "Les États-Unis mènent des exercices militaires près de Cuba sur fond de tensions accrues",
+   "id": "cuba-les-etats-unis-entament-des-exercices-militaires-pres-d",
+   "rang": 14,
+   "titre_brut": "Cuba : Les Etats-Unis entament des exercices militaires près de Guantánamo… Une invasion est-elle imminente ?",
    "score": {
     "couverture": 40.0,
     "diversite": 10.0,
@@ -1373,7 +1366,7 @@
    "familles": [
     "actu"
    ],
-   "date_la_plus_recente": "2026-12-23T07:52:04+00:00",
+   "date_la_plus_recente": "2026-12-23T08:07:03+00:00",
    "articles": [
     {
      "source": "Le Monde — Amériques",
@@ -1390,48 +1383,40 @@
      "image": "https://www.franceinfo.fr/pictures/uJus89zjjS0Q4RhCLggPofUtbJU/0x424:4300x2843/432x243/filters:format(jpg)/2026/12/22/6b2ab72930f2e360991252.jpg"
     },
     {
-     "source": "France Info — monde",
-     "titre": "Les Etats-Unis annoncent mener des exercices militaires près de Cuba",
-     "lien": "https://www.franceinfo.fr/monde/cuba/les-etats-unis-annoncent-mener-des-exercices-militaires-pres-de-cuba_8340509.html#xtor=RSS-3-%5Bmonde%5D",
-     "resume": "Ces opérations ont lieu mardi dans les Caraïbes, à proximité de la base navale américaine de Guantanamo à Cuba, selon le commandement américain de la région.",
-     "image": "https://www.franceinfo.fr/pictures/uJus89zjjS0Q4RhCLggPofUtbJU/0x424:4300x2843/432x243/filters:format(jpg)/2026/12/22/6b2ab72930f2e360991252.jpg"
+     "source": "France 24",
+     "titre": "Les États-Unis annoncent mener des exercices militaires près de Cuba",
+     "lien": "https://www.france24.com/fr/am%C3%A9riques/20261223-etats-unis-exercices-militaires-cuba-donald-trump-miguel-diaz-canel-intervention",
+     "resume": "Les forces américaines ont annoncé mardi avoir lancé des manœuvres militaires dans les Caraïbes, y compris près de la base de Guantanamo. Ce nouveau coup de pression intervient alors que les spéculations sur une possible",
+     "image": "https://s.france24.com/media/display/438e3526-fe72-11f1-a31a-dda51d11c6f2/w:1024/p:16x9/AP26301648763243.jpg"
     }
    ],
    "dossier": {
-    "scenarios": {
-     "favorable": "Les exercices restent un simple avertissement, et les tensions s'apaisent par la voie diplomatique. Aucune intervention militaire n'a lieu, et les sanctions sont partiellement levées.",
-     "stable": "Les exercices se répètent, et les sanctions sont maintenues, mais sans passage à l'acte. La situation reste tendue sans conflit ouvert.",
-     "degrade": "Les États-Unis lancent une intervention militaire limitée (frappes ciblées) ou une invasion totale. Cuba riposte, entraînant une crise régionale avec des répercussions migratoires et économiques."
-    },
-    "mots_cles": [
-     "États-Unis",
-     "Cuba",
-     "exercices militaires",
-     "Guantanamo",
-     "Trump",
-     "sanctions",
-     "invasion"
-    ],
-    "contexte": "Le 22 décembre 2026, les forces américaines ont lancé des exercices militaires dans les Caraïbes, près de la base navale de Guantanamo à Cuba. Ces manœuvres interviennent après la capture du président vénézuélien Nicolas Maduro en janvier 2026 et une pression accrue de Donald Trump sur Cuba. Des médias américains spéculent sur une possible invasion pour renverser le régime cubain. De nouvelles sanctions ont également été annoncées.",
-    "retenu": true,
-    "question": "Les exercices militaires américains près de Cuba et les nouvelles sanctions annoncées par Trump déboucheront-ils sur une intervention militaire directe contre le régime cubain ?",
-    "rationnel": "La question : Les exercices militaires américains près de Cuba et les nouvelles sanctions annoncées par Trump déboucheront-ils sur une intervention militaire directe contre le régime cubain ? L'issue est ouverte car les manœuvres et les spéculations médiatiques suggèrent une escalade, mais une invasion reste une décision politique majeure. L'enjeu pour un lecteur français est la stabilité dans les Caraïbes, les risques de crise migratoire et l'impact sur les relations UE-Cuba.",
-    "registre": "geopolitique",
-    "horizon": "court",
+    "retenu": false,
     "doublon_de": null,
-    "importance": 4,
-    "motif_ecart": "",
-    "accroche": "Exercices militaires américains près de Cuba : une invasion est-elle imminente ?",
-    "a_verifier": "Durée des exercices ; déclarations officielles américaines et cubaines ; réaction de l'ONU et de l'UE.",
-    "note_enjeu": 4
+    "note_enjeu": 0,
+    "scenarios": {
+     "favorable": "",
+     "stable": "",
+     "degrade": ""
+    },
+    "rationnel": "",
+    "motif_ecart": "Doublon de 'Les exercices américains près de Cuba annoncent-ils une invasion ?'",
+    "contexte": "",
+    "mots_cles": [],
+    "registre": "geopolitique",
+    "question": "",
+    "a_verifier": "",
+    "accroche": "",
+    "horizon": "",
+    "importance": 3
    },
    "decision": "écarté",
-   "motif": "porte 4 : doublon de « Les exercices américains près de Cuba annoncent-ils une invasion ? »",
+   "motif": "porte 6 : section « Géopolitique » déjà approvisionnée (88 sujets en attente)",
    "domaine": "geopolitique"
   },
   {
    "id": "trump-says-american-red-cross-building-to-become-part-of-whi",
-   "rang": 16,
+   "rang": 15,
    "titre_brut": "Trump says American Red Cross building to become part of White House",
    "score": {
     "couverture": 40.0,
@@ -1491,14 +1476,33 @@
      "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/bb18/live/1f293ae0-fe5f-11f1-87cb-bf3be5f69e8b.jpg"
     }
    ],
-   "dossier": null,
+   "dossier": {
+    "retenu": false,
+    "doublon_de": null,
+    "note_enjeu": 0,
+    "scenarios": {
+     "favorable": "",
+     "stable": "",
+     "degrade": ""
+    },
+    "rationnel": "",
+    "motif_ecart": "Annonce politique, pas d'issue ouverte avec scénarios chiffrés.",
+    "contexte": "",
+    "mots_cles": [],
+    "registre": "geopolitique",
+    "question": "",
+    "a_verifier": "",
+    "accroche": "",
+    "horizon": "",
+    "importance": 2
+   },
    "decision": "écarté",
-   "motif": "porte 2 : pas de dossier (hors des sujets examinés)",
-   "domaine": null
+   "motif": "porte 6 : section « Géopolitique » déjà approvisionnée (88 sujets en attente)",
+   "domaine": "geopolitique"
   },
   {
    "id": "restrictions-sur-l-exportation-des-puces-americaines-pekin-m",
-   "rang": 17,
+   "rang": 16,
    "titre_brut": "Restrictions sur l'exportation des puces américaines : Pékin menace de prendre des \"contre-mesures\"",
    "score": {
     "couverture": 40.0,
@@ -1603,7 +1607,7 @@
   },
   {
    "id": "greenland-leader-feared-being-seized-by-u-s-like-venezuela-s",
-   "rang": 18,
+   "rang": 17,
    "titre_brut": "Greenland leader feared being seized by U.S. like Venezuela’s Maduro",
    "score": {
     "couverture": 20.0,
@@ -1692,7 +1696,7 @@
   },
   {
    "id": "loi-du-30-novembre-2026-visant-a-exercer-l-acces-a-l-emploi-",
-   "rang": 19,
+   "rang": 18,
    "titre_brut": "Loi du 30 novembre 2026 visant à exercer l'accès à l'emploi, à pérenniser et à étendre progressivement l'expérimentation « territoires zéro chômeur de longue durée » comme solution de retour à l'emploi pour les personnes privées durablement d'emploi",
    "score": {
     "couverture": 13.3,
@@ -1772,7 +1776,7 @@
   },
   {
    "id": "russia-s-shadow-army-is-europe-s-next-security-problem",
-   "rang": 20,
+   "rang": 19,
    "titre_brut": "Russia’s shadow army is Europe’s next security problem",
    "score": {
     "couverture": 13.3,
@@ -1846,7 +1850,7 @@
   },
   {
    "id": "how-to-watch-inter-milan-vs-lazio-free-streams-tv-channels-k",
-   "rang": 21,
+   "rang": 20,
    "titre_brut": "How to watch Inter Milan vs Lazio: Free streams, TV channels & kick-off time for Supercoppa Italiana Final 2026, team news",
    "score": {
     "couverture": 13.3,
@@ -1919,7 +1923,7 @@
   },
   {
    "id": "the-ursid-meteor-shower-peaks-and-a-christmas-supermoon-don-",
-   "rang": 22,
+   "rang": 21,
    "titre_brut": "The Ursid meteor shower peaks and a Christmas supermoon—don’t miss the last celestial shows of the year",
    "score": {
     "couverture": 13.3,
@@ -1965,14 +1969,33 @@
      "resume": "The moon on Thursday will be the closest it’s been to Earth on any December 24 in more than 200 years, which should make for an incredible sight"
     }
    ],
-   "dossier": null,
+   "dossier": {
+    "retenu": false,
+    "doublon_de": null,
+    "note_enjeu": 0,
+    "scenarios": {
+     "favorable": "",
+     "stable": "",
+     "degrade": ""
+    },
+    "rationnel": "",
+    "motif_ecart": "Événement astronomique prévisible, pas d'issue ouverte.",
+    "contexte": "",
+    "mots_cles": [],
+    "registre": "sciences",
+    "question": "",
+    "a_verifier": "",
+    "accroche": "",
+    "horizon": "",
+    "importance": 1
+   },
    "decision": "écarté",
-   "motif": "porte 2 : pas de dossier (hors des sujets examinés)",
-   "domaine": null
+   "motif": "porte 6 : section « Sciences » déjà approvisionnée (9 sujets en attente)",
+   "domaine": "sciences"
   },
   {
    "id": "tens-of-thousands-of-hezbollah-supporters-stage-mass-protest",
-   "rang": 23,
+   "rang": 22,
    "titre_brut": "Tens of thousands of Hezbollah supporters stage mass protest in central Beirut",
    "score": {
     "couverture": 26.7,
@@ -2029,14 +2052,33 @@
      "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/a9c1/live/af438ed0-fc8b-11f1-83aa-1be806eb3ef7.jpg"
     }
    ],
-   "dossier": null,
+   "dossier": {
+    "retenu": false,
+    "doublon_de": null,
+    "note_enjeu": 0,
+    "scenarios": {
+     "favorable": "",
+     "stable": "",
+     "degrade": ""
+    },
+    "rationnel": "",
+    "motif_ecart": "Doublon de 'Le Hezbollah peut-il faire tomber le gouvernement libanais par la rue ?'",
+    "contexte": "",
+    "mots_cles": [],
+    "registre": "geopolitique",
+    "question": "",
+    "a_verifier": "",
+    "accroche": "",
+    "horizon": "",
+    "importance": 3
+   },
    "decision": "écarté",
-   "motif": "porte 2 : pas de dossier (hors des sujets examinés)",
-   "domaine": null
+   "motif": "porte 6 : section « Géopolitique » déjà approvisionnée (88 sujets en attente)",
+   "domaine": "geopolitique"
   },
   {
    "id": "us-homeland-security-orders-somali-refugees-to-leave-country",
-   "rang": 24,
+   "rang": 23,
    "titre_brut": "US homeland security orders Somali refugees to leave country or be deported",
    "score": {
     "couverture": 26.7,
@@ -2124,9 +2166,9 @@
    "domaine": "geopolitique"
   },
   {
-   "id": "des-puces-nvidia-retrouvees-dans-des-drones-iraniens",
-   "rang": 25,
-   "titre_brut": "Des puces Nvidia retrouvées dans des drones iraniens",
+   "id": "us-house-unanimously-passes-export-control-bill-in-emphatic-",
+   "rang": 24,
+   "titre_brut": "US House unanimously passes export-control bill in emphatic rebuke to Trump",
    "score": {
     "couverture": 33.3,
     "diversite": 10.0,
@@ -2146,82 +2188,81 @@
     "economie"
    ],
    "medias": [
-    "BFM",
     "Hindustan Times",
-    "New York Times",
-    "Radio-Canada",
-    "Straits Times"
+    "Korea Times",
+    "Sky News",
+    "The Globe and Mail",
+    "The Guardian"
    ],
    "pays": [
     "CA",
-    "FR",
+    "GB",
     "IN",
-    "SG",
-    "US"
+    "KR"
    ],
    "familles": [
     "actu"
    ],
-   "date_la_plus_recente": "2026-12-23T05:06:52+00:00",
+   "date_la_plus_recente": "2026-12-23T08:07:03+00:00",
    "articles": [
     {
-     "source": "BFM — économie",
-     "titre": "Malgré l’embargo, des puces Nvidia de dernière génération auraient été acheminées clandestinement vers l’Iran et retrouvées dans des drones utilisés lors d’attaques contre les forces américaines",
-     "lien": "https://www.bfmtv.com/economie/entreprises/defense/malgre-l-embargo-des-puces-nvidia-de-derniere-generation-auraient-ete-acheminees-clandestinement-vers-l-iran-et-retrouvees-dans-des-drones-utilises-lors-d-attaques-contre-les-forces-americaines_AD-202612230042.html",
-     "resume": "En dépit des sanctions américaines, des puces Nvidia parmi les plus avancées auraient été introduites clandestinement en Iran, avant d’être identifiées dans des drones impliqués dans des attaques contre les forces améric",
-     "image": "https://io-fsly-bfmtv.cdn.nextradiotv.com/_VFjjjH_lQqLBPC--A_OE2zaOIA=/0x172:2048x1324/800x0/images/Attaques-Iran-2253745.jpg"
+     "source": "The Guardian — monde",
+     "titre": "US Senate passes export-control bill amid Nvidia concerns",
+     "lien": "https://www.theguardian.com/us-news/2026/dec/20/senate-passes-chip-export-control-bill-nvidia",
+     "resume": "Lawmakers send legislation to House as pressure mounts to clamp down on Chinese access to advanced US chips The US Senate passed export-control legislation early ⁠on Sunday after pressure mounted on ​lawmakers to crack d",
+     "image": "https://i.guim.co.uk/img/media/ad3ba3a683f5fbb4b9e6cc29e5bddcace08680ac/205_0_4655_3724/master/4655.jpg?width=140&quality=85&auto=format&fit=max&s=7102d49f307366955474cc6e67f33602"
     },
     {
-     "source": "New York Times — monde",
-     "titre": "U.S. Chips Powered Iranian Drones That Attacked American Forces",
-     "lien": "https://www.nytimes.com/2026/12/22/technology/us-chips-iranian-drones.html",
-     "resume": "Nvidia chips were found this year in Iranian drones that were used to attack U.S. forces in the Middle East, as concerns over chip smuggling rise.",
-     "image": "https://static01.nyt.com/images/2026/12/23/multimedia/IRAN-CHIPS-1-ljwq/IRAN-CHIPS-1-ljwq-mediumSquareAt3X.jpg"
+     "source": "The Guardian — économie",
+     "titre": "US Senate passes export-control bill amid Nvidia concerns",
+     "lien": "https://www.theguardian.com/us-news/2026/dec/20/senate-passes-chip-export-control-bill-nvidia",
+     "resume": "Lawmakers send legislation to House as pressure mounts to clamp down on Chinese access to advanced US chips The US Senate passed export-control legislation early ⁠on Sunday after pressure mounted on ​lawmakers to crack d",
+     "image": "https://i.guim.co.uk/img/media/ad3ba3a683f5fbb4b9e6cc29e5bddcace08680ac/205_0_4655_3724/master/4655.jpg?width=140&quality=85&auto=format&fit=max&s=7102d49f307366955474cc6e67f33602"
     },
     {
-     "source": "New York Times — technologie",
-     "titre": "U.S. Chips Powered Iranian Drones That Attacked American Forces",
-     "lien": "https://www.nytimes.com/2026/12/22/technology/us-chips-iranian-drones.html",
-     "resume": "Nvidia chips were found this year in Iranian drones that were used to attack U.S. forces in the Middle East, as concerns over chip smuggling rise.",
-     "image": "https://static01.nyt.com/images/2026/12/23/multimedia/IRAN-CHIPS-1-ljwq/IRAN-CHIPS-1-ljwq-mediumSquareAt3X.jpg"
+     "source": "The Guardian — technologie",
+     "titre": "US House unanimously passes export-control bill in emphatic rebuke to Trump",
+     "lien": "https://www.theguardian.com/us-news/2026/dec/21/congress-china-exports-ai-chips",
+     "resume": "Law aimed at blocking China’s access to advanced US technology after backlash from Nvidia scandal The US Congress has issued its second emphatic rebuke of Donald Trump in days by passing a law aimed at blocking China’s a",
+     "image": "https://i.guim.co.uk/img/media/ace011b19c9fd6fad8465216fbd7977934b2405e/503_0_4899_3918/master/4899.jpg?width=140&quality=85&auto=format&fit=max&s=5ad08de680775bab77ba59423e90465a"
     }
    ],
    "dossier": {
-    "a_verifier": "Confirmer les modèles exacts de puces Nvidia et les quantités concernées.",
     "retenu": true,
     "doublon_de": null,
-    "rationnel": "La question : les États-Unis parviendront-ils à colmater les fuites de puces Nvidia vers l'Iran d'ici fin 2027, ou le contournement des sanctions va-t-il s'intensifier ? L'issue est ouverte car la découverte de puces Nvidia de dernière génération dans des drones iraniens ayant attaqué des forces américaines révèle une faille dans l'embargo. Les forces en présence sont les autorités américaines, les réseaux de contrebande et les entreprises technologiques. L'enjeu pour un lecteur français est la prolifération des technologies duales et la sécurité des alliés.",
-    "mots_cles": [
-     "Nvidia",
-     "puces",
-     "Iran",
-     "drones",
-     "embargo",
-     "sanctions",
-     "contrebande",
-     "États-Unis"
-    ],
-    "importance": 4,
-    "accroche": "Des puces Nvidia dans des drones iraniens : l'embargo américain peut-il être renforcé ?",
-    "horizon": "moyen",
-    "registre": "geopolitique",
-    "scenarios": {
-     "favorable": "Les États-Unis renforcent les contrôles à l'exportation et les sanctions, coupant les filières de contrebande. L'Iran ne parvient plus à se procurer de puces avancées.",
-     "stable": "Quelques filières sont démantelées, mais de nouvelles routes de contrebande apparaissent. L'Iran continue d'accéder à des puces de génération précédente.",
-     "degrade": "Le contournement des sanctions s'intensifie, avec des complicités dans des pays tiers. L'Iran équipe massivement ses drones de puces avancées, augmentant la menace pour les forces américaines et alliées."
-    },
-    "motif_ecart": "",
-    "contexte": "Selon le New York Times, des puces Nvidia de dernière génération ont été retrouvées cette année dans des drones iraniens utilisés pour attaquer des forces américaines au Moyen-Orient, malgré l'embargo américain. Ces puces auraient été acheminées clandestinement en Iran.",
     "note_enjeu": 4,
-    "question": "Les États-Unis parviendront-ils à colmater les fuites de puces Nvidia vers l'Iran d'ici fin 2027, ou le contournement des sanctions va-t-il s'intensifier ?"
+    "scenarios": {
+     "favorable": "Les contrôles sont effectifs : les exportations de puces IA vers la Chine chutent de 80 % d'ici fin 2027, les entreprises américaines se conforment, et la Chine peine à développer ses propres filières, ce qui ralentit ses progrès en IA militaire.",
+     "stable": "Les contrôles sont partiellement contournés : la Chine maintient un accès via des pays tiers (Singapour, Malaisie) et des filiales, réduisant l'impact de 30 à 50 %, sans provoquer de crise diplomatique majeure.",
+     "degrade": "Les contrôles échouent : la Chine développe rapidement des puces IA domestiques (Huawei, SMIC) et riposte par des restrictions sur les terres rares, provoquant une escalade commerciale et une fragmentation accélérée du marché mondial des semi-conducteurs."
+    },
+    "rationnel": "La question : le contrôle des exportations de puces IA vers la Chine, renforcé par le Congrès américain, peut-il être effectivement mis en œuvre sans être contourné par les entreprises ou la diplomatie chinoise d'ici fin 2027 ? L'issue est ouverte car le Congrès a voté une loi unanime, mais son application dépend de la capacité des régulateurs à surveiller les circuits de contournement (pays tiers, filiales) et de la réaction de la Chine (rétorsions, développement de filières alternatives). L'enjeu pour un lecteur français est la fragmentation technologique mondiale, qui affecte les chaînes d'approvisionnement et la position de l'Europe dans la course à l'IA.",
+    "motif_ecart": "",
+    "contexte": "Le 23 décembre 2026, la Chambre des représentants américaine a adopté à l'unanimité un projet de loi renforçant les contrôles à l'exportation de technologies avancées, notamment les puces IA, vers la Chine. Le Sénat avait déjà voté le texte plus tôt dans la semaine, après des révélations sur des ventes de puces Nvidia à des clients chinois contournant les restrictions existantes. La loi vise à empêcher la Chine d'accéder aux semi-conducteurs les plus avancés, utilisés pour l'intelligence artificielle et les applications militaires.",
+    "mots_cles": [
+     "export control bill",
+     "US Congress",
+     "Nvidia",
+     "China",
+     "AI chips",
+     "semiconductor",
+     "technology transfer",
+     "2026"
+    ],
+    "registre": "geopolitique",
+    "question": "Le contrôle des exportations de puces IA vers la Chine, renforcé par le Congrès américain, peut-il être effectivement mis en œuvre sans être contourné par les entreprises ou la diplomatie chinoise d'ici fin 2027 ?",
+    "a_verifier": "Détails du texte de loi (périmètre exact des technologies visées, sanctions prévues). Réaction officielle de la Chine. Position de Nvidia et des autres fabricants. Calendrier de mise en œuvre.",
+    "accroche": "Les États-Unis peuvent-ils bloquer l'accès de la Chine aux puces IA avancées ?",
+    "horizon": "court",
+    "importance": 4
    },
    "decision": "écarté",
-   "motif": "porte 3 : dossier incomplet — au moins 2 chiffres ou dates dans le contexte",
+   "motif": "porte 4 : doublon de « Modèles d'IA chinois en libre accès (DeepSeek, Qwen, Kimi...), massivement adoptés jusqu'a »",
    "domaine": "geopolitique"
   },
   {
    "id": "gadi-eisenkot-face-a-donald-trump-reconstruire-la-relation-s",
-   "rang": 26,
+   "rang": 25,
    "titre_brut": "Gadi Eisenkot face à Donald Trump: reconstruire la relation spéciale entre Israël et Washington",
    "score": {
     "couverture": 40.0,
@@ -2250,8 +2291,11 @@
     "France 24",
     "France Info",
     "Haaretz",
+    "Investing.com",
     "Korea Times",
+    "La Libre",
     "La Tribune",
+    "Le Devoir",
     "Le Monde",
     "Libération",
     "NPR",
@@ -2269,6 +2313,7 @@
     "Washington Post"
    ],
    "pays": [
+    "BE",
     "CA",
     "CH",
     "DE",
@@ -2287,7 +2332,7 @@
    "familles": [
     "actu"
    ],
-   "date_la_plus_recente": "2026-12-23T07:52:04+00:00",
+   "date_la_plus_recente": "2026-12-23T08:07:03+00:00",
    "articles": [
     {
      "source": "Euronews",
@@ -2302,11 +2347,10 @@
      "resume": "Israeli Prime Minister Gadi Eisenkot has arrived to meet US President Donald Trump at his Mar-a-Lago estate."
     },
     {
-     "source": "The Hindu — international",
-     "titre": "Trump, Israel's Eisenkot to discuss Iran, Gaza, and Syria in their first face-to-face talks",
-     "lien": "https://www.thehindu.com/news/international/trump-israels-eisenkot-to-discuss-iran-gaza-and-syria-in-their-first-face-to-face-talks/article71844008.ece",
-     "resume": "The Israeli Prime Minister has signalled a less hard-line tone than Mr. Netanyahu, a longtime ally of Mr. Trump, who nevertheless at times frustrated the Republican President",
-     "image": "https://th-i.thgim.com/public/incoming/jj9b4s/article71844017.ece/alternates/LANDSCAPE_1200/2026-12-14T135018Z_322864552_RC2P7PA9HLW1_RTRMADP_3_ISRAEL-POLITICS.JPG"
+     "source": "Deutsche Welle",
+     "titre": "Trump meets new Israeli PM Eisenkot for first time",
+     "lien": "https://www.dw.com/en/trump-meets-new-israeli-pm-eisenkot-for-first-time/a-80282555?maca=en-rss-en-all-1573-rdf",
+     "resume": "The two leaders met for the first time since Eisenkot took over as Israel's leader. Trump said that \"there's no immediate plan\" for a new attack on Iran."
     }
    ],
    "dossier": {
@@ -2343,7 +2387,7 @@
   },
   {
    "id": "asgard-archaea-move-lipids-between-membranes-hinting-that-th",
-   "rang": 27,
+   "rang": 26,
    "titre_brut": "Asgard archaea move lipids between membranes, hinting that this ability predates complex cells",
    "score": {
     "couverture": 13.3,
@@ -2415,7 +2459,7 @@
   },
   {
    "id": "nasa-schedules-emergency-spacewalks-for-space-station-due-to",
-   "rang": 28,
+   "rang": 27,
    "titre_brut": "NASA schedules emergency spacewalks for space station due to thermal issue",
    "score": {
     "couverture": 13.3,
@@ -2486,7 +2530,7 @@
   },
   {
    "id": "study-raising-flood-insurance-subsidies-for-homeowners-would",
-   "rang": 29,
+   "rang": 28,
    "titre_brut": "Study: Raising flood insurance subsidies for homeowners would save the government money",
    "score": {
     "couverture": 13.3,
@@ -2558,7 +2602,7 @@
   },
   {
    "id": "seine-saint-denis-des-milliers-de-flacons-de-parfums-decouve",
-   "rang": 30,
+   "rang": 29,
    "titre_brut": "Seine-Saint-Denis : Des milliers de flacons de parfums découverts dans une « usine clandestine »",
    "score": {
     "couverture": 13.3,
@@ -2629,7 +2673,7 @@
   },
   {
    "id": "la-bce-vous-conseille-de-garder-de-l-argent-liquide-chez-vou",
-   "rang": 31,
+   "rang": 30,
    "titre_brut": "La BCE vous conseille de garder de l’argent liquide chez vous, voici combien et pourquoi",
    "score": {
     "couverture": 33.3,
@@ -2685,14 +2729,33 @@
      "image": "https://www.franceinfo.fr/pictures/GQX6vEsGu0S9eDVtaOj7UE8USGw/0x0:7360x4140/432x243/filters:format(jpg)/2026/12/22/6b2a813c06ba2890869810.jpg"
     }
    ],
-   "dossier": null,
+   "dossier": {
+    "retenu": false,
+    "doublon_de": null,
+    "note_enjeu": 0,
+    "scenarios": {
+     "favorable": "",
+     "stable": "",
+     "degrade": ""
+    },
+    "rationnel": "",
+    "motif_ecart": "Simple conseil de précaution de la BCE, sans mécanisme de fond ni issue ouverte à trancher en trois scénarios chiffrables.",
+    "contexte": "",
+    "mots_cles": [],
+    "registre": "economie",
+    "question": "",
+    "a_verifier": "",
+    "accroche": "",
+    "horizon": "",
+    "importance": 2
+   },
    "decision": "écarté",
-   "motif": "porte 2 : pas de dossier (hors des sujets examinés)",
-   "domaine": null
+   "motif": "porte 6 : section « Économie & finance » déjà approvisionnée (20 sujets en attente)",
+   "domaine": "economie"
   },
   {
    "id": "dominique-belpomme-cancerologue-qui-avait-alerte-sur-les-dan",
-   "rang": 32,
+   "rang": 31,
    "titre_brut": "Dominique Belpomme, cancérologue qui avait alerté sur les dangers du chlordécone aux Antilles, est mort",
    "score": {
     "couverture": 13.3,
@@ -2725,13 +2788,6 @@
    "date_la_plus_recente": "2026-12-22T19:56:58+00:00",
    "articles": [
     {
-     "source": "Le Monde — une",
-     "titre": "Dominique Belpomme, cancérologue qui avait alerté sur les dangers du chlordécone aux Antilles, est mort",
-     "lien": "https://www.lemonde.fr/planete/article/2026/12/22/mort-de-dominique-belpomme-cancerologue-qui-avait-alerte-sur-les-dangers-du-chlordecone-aux-antilles_6824541_3244.html",
-     "resume": "Le cancérologue avait été l’un des premiers à alerter sur le caractère nocif et les conséquences sanitaires de l’insecticide à la Martinique et à la Guadeloupe.",
-     "image": "https://img.lemde.fr/2026/12/22/299/0/2072/1036/644/322/60/0/9945c79_upload-1-nkdz4hp1spmi-afp-20070918-par1519232-v1002-highres-outremerantillesenvironnementpesticidesag.jpg"
-    },
-    {
      "source": "Le Monde — société",
      "titre": "Dominique Belpomme, cancérologue qui avait alerté sur les dangers du chlordécone aux Antilles, est mort",
      "lien": "https://www.lemonde.fr/planete/article/2026/12/22/mort-de-dominique-belpomme-cancerologue-qui-avait-alerte-sur-les-dangers-du-chlordecone-aux-antilles_6824541_3244.html",
@@ -2740,6 +2796,13 @@
     },
     {
      "source": "Le Monde — planète",
+     "titre": "Dominique Belpomme, cancérologue qui avait alerté sur les dangers du chlordécone aux Antilles, est mort",
+     "lien": "https://www.lemonde.fr/planete/article/2026/12/22/mort-de-dominique-belpomme-cancerologue-qui-avait-alerte-sur-les-dangers-du-chlordecone-aux-antilles_6824541_3244.html",
+     "resume": "Le cancérologue avait été l’un des premiers à alerter sur le caractère nocif et les conséquences sanitaires de l’insecticide à la Martinique et à la Guadeloupe.",
+     "image": "https://img.lemde.fr/2026/12/22/299/0/2072/1036/644/322/60/0/9945c79_upload-1-nkdz4hp1spmi-afp-20070918-par1519232-v1002-highres-outremerantillesenvironnementpesticidesag.jpg"
+    },
+    {
+     "source": "Le Monde — santé",
      "titre": "Dominique Belpomme, cancérologue qui avait alerté sur les dangers du chlordécone aux Antilles, est mort",
      "lien": "https://www.lemonde.fr/planete/article/2026/12/22/mort-de-dominique-belpomme-cancerologue-qui-avait-alerte-sur-les-dangers-du-chlordecone-aux-antilles_6824541_3244.html",
      "resume": "Le cancérologue avait été l’un des premiers à alerter sur le caractère nocif et les conséquences sanitaires de l’insecticide à la Martinique et à la Guadeloupe.",
@@ -2772,7 +2835,7 @@
   },
   {
    "id": "a-security-camera-caught-the-ground-splitting-open-in-japan-",
-   "rang": 33,
+   "rang": 32,
    "titre_brut": "A Security Camera Caught the Ground Splitting Open in Japan, Revealing Something Scientists Almost Never See",
    "score": {
     "couverture": 13.3,
@@ -2843,7 +2906,7 @@
   },
   {
    "id": "ce-que-les-lettres-au-pere-noel-racontent-de-nos-enfants",
-   "rang": 34,
+   "rang": 33,
    "titre_brut": "Ce que les lettres au Père Noël racontent de nos enfants",
    "score": {
     "couverture": 13.3,
@@ -2861,7 +2924,7 @@
    "registres_probables": [
     "economie",
     "geopolitique",
-    "france"
+    "sciences"
    ],
    "medias": [
     "20 Minutes",
@@ -2922,7 +2985,7 @@
   },
   {
    "id": "thierry-pech-sur-les-institutions-david-lisnard-est-plus-a-l",
-   "rang": 35,
+   "rang": 34,
    "titre_brut": "Thierry Pech : « Sur les institutions, David Lisnard est plus à l’extrême droite que Marine Le Pen »",
    "score": {
     "couverture": 13.3,
@@ -2994,9 +3057,9 @@
    "domaine": "france"
   },
   {
-   "id": "guerre-en-ukraine-zelensky-dit-avoir-discute-avec-trump-avan",
-   "rang": 36,
-   "titre_brut": "Guerre en Ukraine : Zelensky dit avoir discuté avec Trump avant les trêves de fin d’année en Ukraine",
+   "id": "remembering-some-of-clint-eastwood-s-most-famous-movie-quote",
+   "rang": 35,
+   "titre_brut": "Remembering some of Clint Eastwood's most famous movie quotes",
    "score": {
     "couverture": 26.7,
     "diversite": 7.5,
@@ -3005,86 +3068,77 @@
     "nouveaute": 15,
     "total": 64.2
    },
-   "theme": "russie-ukraine",
+   "theme": null,
    "saturation_theme": {
-    "theme": "russie-ukraine",
+    "theme": null,
     "editions_14j": 0
    },
-   "registres_probables": [],
+   "registres_probables": [
+    "culture"
+   ],
    "medias": [
-    "La Libre",
-    "RFI",
-    "RTBF",
-    "Radio-Canada"
+    "ABC Australie",
+    "RTE",
+    "Rolling Stone",
+    "The Hollywood Reporter"
    ],
    "pays": [
-    "BE",
-    "CA",
-    "FR"
+    "AU",
+    "IE",
+    "US"
    ],
    "familles": [
     "actu"
    ],
-   "date_la_plus_recente": "2026-12-22T17:31:45+00:00",
+   "date_la_plus_recente": "2026-12-23T05:22:20+00:00",
    "articles": [
     {
-     "source": "RFI",
-     "titre": "Volodymyr Zelensky et Donald Trump se sont entretenus avant les trêves de fin d'année en Ukraine",
-     "lien": "https://www.rfi.fr/fr/europe/20261222-volodymyr-zelensky-et-donald-trump-se-sont-entretenus-avant-les-tr%C3%AAves-de-fin-d-ann%C3%A9e-en-ukraine",
-     "resume": "Le président Volodymyr Zelensky a indiqué mardi 22 décembre avoir discuté au téléphone avec son homologue américain Donald Trump, à la veille du premier des trois cessez-le-feu qui doivent entrer en vigueur en Ukraine, à",
-     "image": "https://s.rfi.fr/media/display/d8ecf244-b6b8-11f1-8067-e554abee39f5/w:1024/p:16x9/AP26265676242751.jpg"
+     "source": "The Hollywood Reporter",
+     "titre": "Steven Spielberg Pays Tribute to “My Pal” Clint Eastwood: “He Made Some of the Best Movies of the Past 55 Years”",
+     "lien": "https://www.hollywoodreporter.com/movies/movie-news/steven-spielberg-remembers-clint-eastwood-tribute-1236782792/",
+     "resume": "The pair produced the Oscar-nominated World War II dramas ‘Flags of Our Fathers’ and ‘Letters From Iwo Jima.’"
     },
     {
-     "source": "RTBF (Belgique)",
-     "titre": "Guerre en Ukraine : Zelensky dit avoir discuté avec Trump avant les trêves de fin d’année en Ukraine",
-     "lien": "https://www.rtbf.be/article/guerre-en-ukraine-zelensky-dit-avoir-discute-avec-trump-avant-les-treves-de-fin-d-annee-en-ukraine-11833908",
-     "resume": "\"J'ai eu un entretien avec le président Donald J. Trump (...). Nous nous préparons à un cessez-le-feu pendant les fêtes...",
-     "image": "https://static-content.rtbf.be/article/image/770x433/e/4/7/0bca35d21b1df233976e6e6c49544e27.jpg"
+     "source": "Rolling Stone",
+     "titre": "Clint Eastwood: 25 Essential Movies",
+     "lien": "https://www.rollingstone.com/tv-movies/tv-movie-lists/clint-eastwood-25-essential-movies-197838/",
+     "resume": "From A Fistful of Dollars to The Mule — our picks for the best of Eastwood, in front of and behind the camera"
     },
     {
-     "source": "La Libre (Belgique)",
-     "titre": "Zelensky dit avoir discuté avec Trump avant les trêves de fin d'année en Ukraine : \"Il est très important que tout se passe bien\"",
-     "lien": "https://www.lalibre.be/international/europe/guerre-ukraine-russie/2026/12/22/zelensky-dit-avoir-discute-avec-trump-avant-les-treves-de-fin-dannee-en-ukraine-il-est-tres-important-que-tout-se-passe-bien-XZ4J4OAOGBBDDFAKEPD7O6B7JY/",
-     "resume": "Volodymyr Zelensky et Donald Trump se sont entretenus par téléphone mardi, à la veille d’une série de trois cessez-le-feu prévus entre Noël et le Nouvel An en Ukraine ...",
-     "image": "https://www.lalibre.be/resizer/v2/U5INAVHSWRCDDNRY7S65QZZEOE.jpg?auth=92942de7f7f33d73cc0cd3e7c5f2bb8df5e8391c74fe9f32ebf4162bd6af1867&smart=true&width=1200&height=800"
+     "source": "RTE (Irlande)",
+     "titre": "Steven Spielberg leads tributes to 'pal' Clint Eastwood",
+     "lien": "https://www.rte.ie/entertainment/2026/1223/1603866-clint-eastwood-tributes/",
+     "resume": "Steven Spielberg led tributes to his 'pal' Clint Eastwood after the veteran actor and director's death aged 96.",
+     "image": "https://www.rte.ie/images/00259025-800.jpg"
     }
    ],
    "dossier": {
-    "scenarios": {
-     "favorable": "Les trêves de Noël sont respectées, conduisant à une prolongation du cessez-le-feu et à des négociations de paix. Les échanges de prisonniers se multiplient, réduisant les tensions.",
-     "stable": "Les trêves sont partiellement respectées, avec quelques violations, mais sans reprise majeure des combats. La situation reste gelée sans progrès vers la paix.",
-     "degrade": "Les trêves échouent rapidement, les combats reprennent intensément, et les discussions de paix sont abandonnées. La guerre s'intensifie."
-    },
-    "mots_cles": [
-     "Zelensky",
-     "Trump",
-     "entretien téléphonique",
-     "trêve",
-     "Noël",
-     "Ukraine",
-     "échanges de prisonniers",
-     "22 décembre 2026"
-    ],
-    "contexte": "Le 22 décembre 2026, le président ukrainien Volodymyr Zelensky a annoncé avoir discuté au téléphone avec Donald Trump. L'entretien a eu lieu à la veille d'une série de trois cessez-le-feu prévus entre Noël et le Nouvel An en Ukraine. Ils ont également abordé la prochaine étape des échanges de prisonniers de guerre. Zelensky a souligné l'importance que tout se passe bien.",
-    "retenu": true,
-    "question": "L'entretien téléphonique entre Zelensky et Trump le 22 décembre 2026 peut-il ouvrir la voie à une trêve durable en Ukraine pendant les fêtes et au-delà ?",
-    "rationnel": "La question : L'entretien téléphonique entre Zelensky et Trump le 22 décembre 2026 peut-il ouvrir la voie à une trêve durable en Ukraine pendant les fêtes et au-delà ? L'issue est ouverte car trois cessez-le-feu sont prévus entre Noël et le Nouvel An, et les deux dirigeants ont discuté des échanges de prisonniers. La position de Trump est cruciale pour la suite. L'enjeu pour un lecteur français est de savoir si la guerre en Ukraine peut connaître une accalmie, ce qui affecte la sécurité européenne et les prix de l'énergie.",
-    "registre": "geopolitique",
-    "horizon": "court",
+    "retenu": false,
     "doublon_de": null,
-    "importance": 4,
-    "motif_ecart": "",
-    "accroche": "Zelensky et Trump discutent avant les trêves de Noël en Ukraine : la paix est-elle proche ?",
-    "a_verifier": "Confirmer les dates exactes des trêves et les résultats des échanges de prisonniers.",
-    "note_enjeu": 4
+    "note_enjeu": 0,
+    "scenarios": {
+     "favorable": "",
+     "stable": "",
+     "degrade": ""
+    },
+    "rationnel": "",
+    "motif_ecart": "Décès d'une personnalité, hommage rétrospectif, pas d'issue ouverte ni de mécanisme de fond.",
+    "contexte": "",
+    "mots_cles": [],
+    "registre": "culture",
+    "question": "",
+    "a_verifier": "",
+    "accroche": "",
+    "horizon": "",
+    "importance": 3
    },
    "decision": "écarté",
-   "motif": "porte 4 : doublon de « Trump invite Poutine au G20 sans Zelensky : la paix en Ukraine est-elle possible ? »",
-   "domaine": "geopolitique"
+   "motif": "porte 2 : Décès d'une personnalité, hommage rétrospectif, pas d'issue ouverte ni de mécanisme de fond.",
+   "domaine": "culture"
   },
   {
    "id": "inside-the-fight-to-stop-ebola-spreading-in-dr-congo",
-   "rang": 37,
+   "rang": 36,
    "titre_brut": "Inside the fight to stop Ebola spreading in DR Congo",
    "score": {
     "couverture": 13.3,
@@ -3164,7 +3218,7 @@
   },
   {
    "id": "conseil-de-securite-au-soudan-la-guerre-gagne-du-terrain-ent",
-   "rang": 38,
+   "rang": 37,
    "titre_brut": "Conseil de sécurité : au Soudan, la guerre gagne du terrain, entre frappes de drones et déplacements de population",
    "score": {
     "couverture": 13.3,
@@ -3233,6 +3287,88 @@
    },
    "decision": "écarté",
    "motif": "porte 6 : section « Géopolitique » déjà approvisionnée (88 sujets en attente)",
+   "domaine": "geopolitique"
+  },
+  {
+   "id": "famine-projected-in-three-regions-of-south-sudan-as-el-nino-",
+   "rang": 38,
+   "titre_brut": "Famine projected in three regions of South Sudan as El Nino deepens drought",
+   "score": {
+    "couverture": 13.3,
+    "diversite": 5.0,
+    "profondeur": 20,
+    "fraicheur": 10,
+    "nouveaute": 15,
+    "total": 63.3
+   },
+   "theme": null,
+   "saturation_theme": {
+    "theme": null,
+    "editions_14j": 0
+   },
+   "registres_probables": [
+    "geopolitique"
+   ],
+   "medias": [
+    "Nations unies",
+    "The Globe and Mail"
+   ],
+   "pays": [
+    "CA",
+    "INT"
+   ],
+   "familles": [
+    "actu",
+    "recherche"
+   ],
+   "date_la_plus_recente": "2026-12-21T23:33:02+00:00",
+   "articles": [
+    {
+     "source": "Nations unies (en)",
+     "titre": "Famine projected in three areas of South Sudan by March",
+     "lien": "https://news.un.org/feed/view/en/story/2026/12/1169040",
+     "resume": "Famine is projected to take hold in three areas of South Sudan’s Jonglei State by the end of March 2027, UN agencies warned on Monday, calling for an immediate increase in funding and unhindered humanitarian access.",
+     "image": "https://global.unitednations.entermediadb.net/assets/mediadb/services/module/asset/downloads/preset/Collections/Embargoed/07-07-2025-WFP-South-Sudan-01.jpg/image560x340cropped.jpg"
+    },
+    {
+     "source": "The Globe and Mail (Canada)",
+     "titre": "Famine projected in three regions of South Sudan as El Nino deepens drought",
+     "lien": "https://www.theglobeandmail.com/world/article-famine-projected-south-sudan-el-nino-drought/",
+     "resume": "Rainfall in eastern and southeastern parts of South Sudan has been significantly below average, causing crop losses and killing livestock",
+     "image": "https://www.theglobeandmail.com/resizer/v2/7OKM5B532JCWBKJVJ6AZIKLI7E.JPG?auth=472365f55e3de41c18e148b84243e940408b81429a3cd5687d6b67ffe205a0bc&smart=true&width=5900&height=3975"
+    }
+   ],
+   "dossier": {
+    "retenu": true,
+    "doublon_de": null,
+    "note_enjeu": 5,
+    "scenarios": {
+     "favorable": "Les financements internationaux sont débloqués rapidement et l'accès humanitaire est garanti par les parties au conflit. La distribution de nourriture et de soins permet d'éviter la famine dans les trois zones d'ici mars 2027, avec un taux de malnutrition sévère maintenu sous le seuil d'urgence.",
+     "stable": "L'aide arrive partiellement, mais des blocages sécuritaires ou des retards de financement limitent la couverture. La famine est déclarée dans une ou deux zones, tandis que les autres sont stabilisées avec une aide d'urgence. La situation reste critique mais ne provoque pas de catastrophe humanitaire majeure.",
+     "degrade": "Les financements restent insuffisants et les violences empêchent l'accès humanitaire. La famine s'installe dans les trois zones d'ici mars 2027, avec un risque de propagation à d'autres régions. Le nombre de personnes en insécurité alimentaire aiguë dépasse les projections, entraînant une crise humanitaire régionale."
+    },
+    "rationnel": "La question : la famine annoncée dans trois régions du Soudan du Sud d'ici mars 2027 peut-elle être évitée par une aide humanitaire massive, ou les conditions climatiques et sécuritaires la rendent-elles inéluctable ? L'issue est ouverte car les agences de l'ONU (FAO, PAM, UNICEF) projettent une famine d'ici mars 2027 dans trois zones du Jonglei, mais appellent à un financement urgent et à un accès humanitaire sans entrave. Les facteurs déterminants sont : la pluviométrie (El Niño aggrave la sécheresse), la sécurité (groupes armés peuvent bloquer l'aide), et les financements internationaux. Pour un lecteur français, l'enjeu est la crédibilité de l'action humanitaire et la stabilité régionale, avec des répercussions possibles sur les flux migratoires et l'engagement de la France au Sahel.",
+    "motif_ecart": "",
+    "contexte": "Le 23 décembre 2026, trois agences de l'ONU (FAO, PAM, UNICEF) alertent sur une famine imminente dans trois zones du Jonglei State au Soudan du Sud d'ici mars 2027. Les précipitations dans l'est et le sud-est du pays sont très inférieures à la moyenne, causant des pertes de récoltes et la mort du bétail. Le phénomène El Niño aggrave la sécheresse. Les agences appellent à une augmentation immédiate des financements et à un accès humanitaire sans entrave.",
+    "mots_cles": [
+     "Soudan du Sud",
+     "famine",
+     "Jonglei",
+     "El Niño",
+     "sécheresse",
+     "ONU",
+     "aide humanitaire",
+     "mars 2027"
+    ],
+    "registre": "geopolitique",
+    "question": "La famine annoncée dans trois régions du Soudan du Sud d'ici mars 2027 peut-elle être évitée par une aide humanitaire massive, ou les conditions climatiques et sécuritaires la rendent-elles inéluctable ?",
+    "a_verifier": "Montant exact des financements déjà engagés et besoins chiffrés par l'ONU ; situation sécuritaire précise dans le Jonglei ; prévisions pluviométriques à court terme.",
+    "accroche": "La famine au Soudan du Sud peut-elle être évitée d'ici mars 2027 ?",
+    "horizon": "court",
+    "importance": 4
+   },
+   "decision": "écarté",
+   "motif": "porte 4 : doublon de « La famine menace le Soudan du Sud d'ici mars 2027 : peut-on l'éviter ? »",
    "domaine": "geopolitique"
   },
   {
@@ -3645,8 +3781,8 @@
     "editions_14j": 1
    },
    "registres_probables": [
-    "economie",
-    "geopolitique"
+    "geopolitique",
+    "economie"
    ],
    "medias": [
     "Eurotopics",
@@ -3886,8 +4022,8 @@
    },
    "registres_probables": [
     "geopolitique",
-    "france",
-    "sciences"
+    "sciences",
+    "economie"
    ],
    "medias": [
     "Slate.fr",
@@ -4427,8 +4563,427 @@
    "domaine": "geopolitique"
   },
   {
-   "id": "la-revue-de-presse-internationale-emission-du-mercredi-23-de",
+   "id": "en-libye-saddam-haftar-va-succeder-a-son-pere-a-la-tete-de-l",
    "rang": 54,
+   "titre_brut": "En Libye, Saddam Haftar va succéder à son père à la tête de l'armée de l'Est",
+   "score": {
+    "couverture": 26.7,
+    "diversite": 2.5,
+    "profondeur": 0,
+    "fraicheur": 15,
+    "nouveaute": 15,
+    "total": 59.2
+   },
+   "theme": null,
+   "saturation_theme": {
+    "theme": null,
+    "editions_14j": 0
+   },
+   "registres_probables": [
+    "geopolitique"
+   ],
+   "medias": [
+    "France 24",
+    "Jeune Afrique",
+    "Le Monde",
+    "RFI"
+   ],
+   "pays": [
+    "FR"
+   ],
+   "familles": [
+    "actu"
+   ],
+   "date_la_plus_recente": "2026-12-23T09:04:25+00:00",
+   "articles": [
+    {
+     "source": "Le Monde — Afrique",
+     "titre": "En Libye, Saddam Haftar va succéder à son père, le maréchal Khalifa Haftar, à la tête de l’armée",
+     "lien": "https://www.lemonde.fr/international/article/2026/12/21/en-libye-saddam-haftar-va-succeder-a-son-pere-a-la-tete-de-l-armee_6824106_3210.html",
+     "resume": "Khalifa Haftar, qui règne en maître sur l’est et le sud de la Libye depuis une dizaine d’années, avait fait monter ces dernières années son fils Saddam. Récemment, il avait fait plusieurs déplacements diplomatiques pour ",
+     "image": "https://img.lemde.fr/2026/10/21/201/0/6187/3093/644/322/60/0/1a17b6e_upload-1-mfzcwype0elx-ap26166496761320.jpg"
+    },
+    {
+     "source": "France 24 — Afrique",
+     "titre": "Libye : Saddam Haftar succède à son père à la tête de l'armée",
+     "lien": "https://www.france24.com/fr/vid%C3%A9o/20261222-libye-saddam-haftar-succ%C3%A8de-%C3%A0-son-p%C3%A8re-%C3%A0-la-t%C3%AAte-de-l-arm%C3%A9e",
+     "resume": "🇱🇾 Saddam Haftar succède à son père à la tête de l’Armée nationale libyenne. À environ 35 ans, il devient un acteur clé de l’avenir politique de la Libye, divisée en deux depuis la crise qui a suivi la chute de Mouammar ",
+     "image": "https://s.france24.com/media/display/270e9c92-fdff-11f1-ac7b-c96e65c7c051/w:1024/p:16x9/Couv-LIBYE-Saddam-Haftar.jpg"
+    },
+    {
+     "source": "France 24 — Afrique",
+     "titre": "En Libye, Saddam Haftar va succéder à son père à la tête de l'armée de l'Est",
+     "lien": "https://www.france24.com/fr/vid%C3%A9o/20261222-en-libye-saddam-haftar-va-succ%C3%A9der-%C3%A0-son-p%C3%A8re-%C3%A0-la-t%C3%AAte-de-l-arm%C3%A9e-de-l-est",
+     "resume": "Saddam Haftar va succéder à son père, le maréchal Khalifa Haftar, à la tête de l'Armée nationale libyenne (ANL), au terme de plusieurs années d'ascension au sein du pouvoir dans l'est du pays. Les précisions de notre cor",
+     "image": "https://s.france24.com/media/display/9a0bed24-fdf7-11f1-ab9f-93f4f5b28d02/w:1024/p:16x9/FR-20261221-214652-215037-CS.jpg"
+    }
+   ],
+   "dossier": {
+    "retenu": false,
+    "doublon_de": null,
+    "note_enjeu": 0,
+    "scenarios": {
+     "favorable": "",
+     "stable": "",
+     "degrade": ""
+    },
+    "rationnel": "",
+    "motif_ecart": "Doublon avec le titre déjà en file : 'Saddam Haftar succède à son père à la tête de l'armée libyenne : vers une guerre civile ?'",
+    "contexte": "",
+    "mots_cles": [],
+    "registre": "geopolitique",
+    "question": "",
+    "a_verifier": "",
+    "accroche": "",
+    "horizon": "",
+    "importance": 4
+   },
+   "decision": "écarté",
+   "motif": "porte 2 : Doublon avec le titre déjà en file : 'Saddam Haftar succède à son père à la tête de l'armée libyenne : vers une guerre civile ?'",
+   "domaine": "geopolitique"
+  },
+  {
+   "id": "un-jour-une-visite-pour-preparer-le-bac-le-laboratoire-de-ma",
+   "rang": 55,
+   "titre_brut": "Un jour, une visite pour préparer le bac : le laboratoire de Marie Curie pour comprendre les secrets de la radioactivité",
+   "score": {
+    "couverture": 6.7,
+    "diversite": 2.5,
+    "profondeur": 20,
+    "fraicheur": 15,
+    "nouveaute": 15,
+    "total": 59.2
+   },
+   "theme": null,
+   "saturation_theme": {
+    "theme": null,
+    "editions_14j": 0
+   },
+   "registres_probables": [
+    "france",
+    "sciences"
+   ],
+   "medias": [
+    "Le Monde"
+   ],
+   "pays": [
+    "FR"
+   ],
+   "familles": [
+    "actu",
+    "fond"
+   ],
+   "date_la_plus_recente": "2026-12-23T09:00:03+01:00",
+   "articles": [
+    {
+     "source": "Le Monde — une",
+     "titre": "Un jour, une visite pour préparer le bac : le laboratoire de Marie Curie pour comprendre les secrets de la radioactivité",
+     "lien": "https://www.lemonde.fr/intimites/article/2026/12/23/un-jour-une-visite-pour-preparer-le-bac-le-laboratoire-de-marie-curie-pour-comprendre-les-secrets-de-la-radioactivite_6824849_6190330.html",
+     "resume": "« L’école buissonnière ». Chaque jour, des idées pour faire les devoirs en plein air. Alors qu’une partie des lycées franciliens ont connu blocage sur blocage, pas facile de garder les ados motivés. De musées en visites ",
+     "image": "https://img.lemde.fr/2026/12/07/229/0/4700/2350/644/322/60/0/9da306b_upload-1-w9ss9d0tqc1g-mus-e-curie-2026-l1119052-1.jpg"
+    },
+    {
+     "source": "Le Monde — société",
+     "titre": "Un jour, une visite pour préparer le bac : le laboratoire de Marie Curie pour comprendre les secrets de la radioactivité",
+     "lien": "https://www.lemonde.fr/intimites/article/2026/12/23/un-jour-une-visite-pour-preparer-le-bac-le-laboratoire-de-marie-curie-pour-comprendre-les-secrets-de-la-radioactivite_6824849_6190330.html",
+     "resume": "« L’école buissonnière ». Chaque jour, des idées pour faire les devoirs en plein air. Alors qu’une partie des lycées franciliens ont connu blocage sur blocage, pas facile de garder les ados motivés. De musées en visites ",
+     "image": "https://img.lemde.fr/2026/12/07/229/0/4700/2350/644/322/60/0/9da306b_upload-1-w9ss9d0tqc1g-mus-e-curie-2026-l1119052-1.jpg"
+    },
+    {
+     "source": "Le Monde — éducation",
+     "titre": "Un jour, une visite pour préparer le bac : le laboratoire de Marie Curie pour comprendre les secrets de la radioactivité",
+     "lien": "https://www.lemonde.fr/intimites/article/2026/12/23/un-jour-une-visite-pour-preparer-le-bac-le-laboratoire-de-marie-curie-pour-comprendre-les-secrets-de-la-radioactivite_6824849_6190330.html",
+     "resume": "« L’école buissonnière ». Chaque jour, des idées pour faire les devoirs en plein air. Alors qu’une partie des lycées franciliens ont connu blocage sur blocage, pas facile de garder les ados motivés. De musées en visites ",
+     "image": "https://img.lemde.fr/2026/12/07/229/0/4700/2350/644/322/60/0/9da306b_upload-1-w9ss9d0tqc1g-mus-e-curie-2026-l1119052-1.jpg"
+    }
+   ],
+   "dossier": {
+    "retenu": false,
+    "doublon_de": null,
+    "note_enjeu": 0,
+    "scenarios": {
+     "favorable": "",
+     "stable": "",
+     "degrade": ""
+    },
+    "rationnel": "",
+    "motif_ecart": "Article de conseil pédagogique pour réviser le bac, sans enjeu de fond ni issue ouverte.",
+    "contexte": "",
+    "mots_cles": [],
+    "registre": "aucun",
+    "question": "",
+    "a_verifier": "",
+    "accroche": "",
+    "horizon": "",
+    "importance": 1
+   },
+   "decision": "écarté",
+   "motif": "porte 2 : ne relève d'aucun de nos domaines (« aucun »)",
+   "domaine": null
+  },
+  {
+   "id": "abracadabra-histoire-de-la-magie-nicolas-flamel-et-la-pierre",
+   "rang": 56,
+   "titre_brut": "Abracadabra ! Histoire de la magie : Nicolas Flamel et la pierre philosophale, il y a de l’alchimie dans l’air",
+   "score": {
+    "couverture": 6.7,
+    "diversite": 2.5,
+    "profondeur": 20,
+    "fraicheur": 15,
+    "nouveaute": 15,
+    "total": 59.2
+   },
+   "theme": null,
+   "saturation_theme": {
+    "theme": null,
+    "editions_14j": 0
+   },
+   "registres_probables": [
+    "culture"
+   ],
+   "medias": [
+    "France Culture"
+   ],
+   "pays": [
+    "FR"
+   ],
+   "familles": [
+    "fond"
+   ],
+   "date_la_plus_recente": "2026-12-23T08:00:00+00:00",
+   "articles": [
+    {
+     "source": "France Culture",
+     "titre": "Abracadabra ! Histoire de la magie : Nicolas Flamel et la pierre philosophale, il y a de l’alchimie dans l’air",
+     "lien": "https://www.radiofrance.fr/franceculture/podcasts/le-cours-de-l-histoire/nicolas-flamel-et-la-pierre-philosophale-il-y-a-de-l-alchimie-dans-l-air-8613726",
+     "resume": "L’alchimie médiévale occidentale se structure autour de la transmutation des métaux, en particulier des métaux précieux, puis de la possibilité d’élaborer un remède universel. Nicolas Flamel en est l’une des figures lége",
+     "image": "https://www.radiofrance.fr/pikapi/images/4b373977-c2af-4848-9c44-2be231f80ef3/720x405?webp=false"
+    }
+   ],
+   "dossier": {
+    "retenu": false,
+    "doublon_de": null,
+    "note_enjeu": 0,
+    "scenarios": {
+     "favorable": "",
+     "stable": "",
+     "degrade": ""
+    },
+    "rationnel": "",
+    "motif_ecart": "Article historique sur l'alchimie, sans actualité ni issue ouverte.",
+    "contexte": "",
+    "mots_cles": [],
+    "registre": "culture",
+    "question": "",
+    "a_verifier": "",
+    "accroche": "",
+    "horizon": "",
+    "importance": 1
+   },
+   "decision": "écarté",
+   "motif": "porte 1 : 1 média seulement",
+   "domaine": "culture"
+  },
+  {
+   "id": "batteries-will-soon-be-providing-much-of-the-power-you-use-a",
+   "rang": 57,
+   "titre_brut": "Batteries will soon be providing much of the power you use at home",
+   "score": {
+    "couverture": 6.7,
+    "diversite": 2.5,
+    "profondeur": 20,
+    "fraicheur": 15,
+    "nouveaute": 15,
+    "total": 59.2
+   },
+   "theme": "climat-energie",
+   "saturation_theme": {
+    "theme": "climat-energie",
+    "editions_14j": 0
+   },
+   "registres_probables": [
+    "sciences"
+   ],
+   "medias": [
+    "New Scientist"
+   ],
+   "pays": [
+    "GB"
+   ],
+   "familles": [
+    "recherche"
+   ],
+   "date_la_plus_recente": "2026-12-23T08:00:00+00:00",
+   "articles": [
+    {
+     "source": "New Scientist",
+     "titre": "Batteries will soon be providing much of the power you use at home",
+     "lien": "https://www.newscientist.com/article/2601148-2027-will-be-the-year-batteries-start-providing-much-of-your-power/?utm_campaign=RSS|NSNS&utm_content=home&utm_medium=RSS&utm_source=NSNS",
+     "resume": "Vast amounts of battery storage are helping to balance power grids and store surplus renewable energy for use later, and global capacity is set to grow 10-fold in the next decade",
+     "image": "https://www.newscientist.com/wp-content/uploads/2026/12/SEI_322656838.jpg"
+    }
+   ],
+   "dossier": {
+    "retenu": true,
+    "doublon_de": null,
+    "note_enjeu": 4,
+    "scenarios": {
+     "favorable": "Les coûts des batteries baissent de 50 % d'ici 2030, et les réglementations européennes imposent un stockage minimal pour les nouvelles installations solaires. En 2036, 30 % des foyers français sont équipés, réduisant la pointe de consommation de 15 %.",
+     "stable": "La croissance est régulière mais limitée par des problèmes de recyclage et de sécurité. En 2036, 15 % des foyers français ont des batteries, principalement dans les zones rurales. Le réseau central reste dominant.",
+     "degrade": "Les incidents de sécurité (incendies) et le manque de matières premières freinent le déploiement. En 2036, moins de 5 % des foyers sont équipés, et les batteries restent un marché de niche."
+    },
+    "rationnel": "La question : le stockage par batteries chez les particuliers peut-il atteindre une capacité suffisante d'ici 2036 pour équilibrer les réseaux électriques et réduire la dépendance au réseau central, ou restera-t-il un complément marginal ? L'issue est ouverte car la capacité mondiale de stockage par batteries devrait être multipliée par 10 dans la prochaine décennie, mais les obstacles techniques (coût, durée de vie, recyclage) et réglementaires (intégration au réseau, normes de sécurité) restent importants. Pour un lecteur français, l'enjeu est la transition énergétique : si les batteries domestiques deviennent la norme, cela pourrait réduire la pression sur le réseau et accélérer l'adoption des énergies renouvelables, mais aussi poser des questions de sécurité et de coût.",
+    "motif_ecart": "",
+    "contexte": "Selon un article du New Scientist du 23 décembre 2026, la capacité mondiale de stockage par batteries devrait croître de 10 fois dans la prochaine décennie, permettant d'équilibrer les réseaux électriques et de stocker l'énergie renouvelable excédentaire. Les batteries sont déjà utilisées à grande échelle pour stabiliser les réseaux, et leur déploiement chez les particuliers progresse. L'article ne donne pas de chiffre précis pour la capacité actuelle ni pour l'objectif.",
+    "mots_cles": [
+     "batteries domestiques",
+     "stockage énergie",
+     "réseau électrique",
+     "transition énergétique",
+     "capacité mondiale",
+     "New Scientist",
+     "2036"
+    ],
+    "registre": "sciences",
+    "question": "Le stockage par batteries chez les particuliers peut-il atteindre une capacité suffisante d'ici 2036 pour équilibrer les réseaux électriques et réduire la dépendance au réseau central, ou restera-t-il un complément marginal ?",
+    "a_verifier": "Capacité mondiale actuelle de stockage par batteries ; objectifs chiffrés de l'UE ou de la France ; coût actuel des batteries domestiques.",
+    "accroche": "Les batteries domestiques peuvent-elles remplacer le réseau électrique d'ici 2036 ?",
+    "horizon": "moyen",
+    "importance": 3
+   },
+   "decision": "écarté",
+   "motif": "porte 6 : section « Sciences » déjà approvisionnée (9 sujets en attente)",
+   "domaine": "sciences"
+  },
+  {
+   "id": "une-famille-de-singapour-une-autre-famille-au-cinema",
+   "rang": 58,
+   "titre_brut": "\"Une famille de Singapour\" : une autre famille au cinéma",
+   "score": {
+    "couverture": 6.7,
+    "diversite": 2.5,
+    "profondeur": 20,
+    "fraicheur": 15,
+    "nouveaute": 15,
+    "total": 59.2
+   },
+   "theme": "culture-streaming",
+   "saturation_theme": {
+    "theme": "culture-streaming",
+    "editions_14j": 0
+   },
+   "registres_probables": [
+    "culture"
+   ],
+   "medias": [
+    "France Culture"
+   ],
+   "pays": [
+    "FR"
+   ],
+   "familles": [
+    "fond"
+   ],
+   "date_la_plus_recente": "2026-12-23T07:55:00+00:00",
+   "articles": [
+    {
+     "source": "France Culture",
+     "titre": "\"Une famille de Singapour\" : une autre famille au cinéma",
+     "lien": "https://www.radiofrance.fr/franceculture/podcasts/le-regard-culturel/une-famille-de-singapour-une-autre-famille-au-cinema-4667209",
+     "resume": "Aujourd'hui sort en salles le troisième opus d'une trilogie signée Anthony Chen consacrée à Singapour, un film attachant et vrai, qui raconte les amours et les galères d'une famille recomposée et fauchée.",
+     "image": "https://www.radiofrance.fr/pikapi/images/ed160ce7-bd9e-47d0-95a3-8b75c1224991/720x405?webp=false"
+    }
+   ],
+   "dossier": {
+    "retenu": false,
+    "doublon_de": null,
+    "note_enjeu": 0,
+    "scenarios": {
+     "favorable": "",
+     "stable": "",
+     "degrade": ""
+    },
+    "rationnel": "",
+    "motif_ecart": "Sortie d'un film, sans enjeu de fond ni issue ouverte.",
+    "contexte": "",
+    "mots_cles": [],
+    "registre": "culture",
+    "question": "",
+    "a_verifier": "",
+    "accroche": "",
+    "horizon": "",
+    "importance": 1
+   },
+   "decision": "écarté",
+   "motif": "porte 1 : 1 média seulement",
+   "domaine": "culture"
+  },
+  {
+   "id": "el-ni-o-linked-drought-robbing-mozambican-farmers-of-livelih",
+   "rang": 59,
+   "titre_brut": "El Niño–linked drought robbing Mozambican farmers of livelihoods",
+   "score": {
+    "couverture": 6.7,
+    "diversite": 2.5,
+    "profondeur": 20,
+    "fraicheur": 15,
+    "nouveaute": 15,
+    "total": 59.2
+   },
+   "theme": null,
+   "saturation_theme": {
+    "theme": null,
+    "editions_14j": 0
+   },
+   "registres_probables": [
+    "sciences"
+   ],
+   "medias": [
+    "Phys.org"
+   ],
+   "pays": [
+    "US"
+   ],
+   "familles": [
+    "recherche"
+   ],
+   "date_la_plus_recente": "2026-12-23T02:20:01-05:00",
+   "articles": [
+    {
+     "source": "Phys.org",
+     "titre": "El Niño–linked drought robbing Mozambican farmers of livelihoods",
+     "lien": "https://phys.org/news/2026-12-el-niolinked-drought-mozambican-farmers.html",
+     "resume": "It had not rained for three months in southern Mozambique's Guija district, where small-scale farmers watched their crops shrivel in intense heat that officials linked to the El Niño weather phenomenon.",
+     "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/mozambique-is-consider.jpg"
+    }
+   ],
+   "dossier": {
+    "retenu": false,
+    "doublon_de": null,
+    "note_enjeu": 0,
+    "scenarios": {
+     "favorable": "",
+     "stable": "",
+     "degrade": ""
+    },
+    "rationnel": "",
+    "motif_ecart": "Doublon avec le sujet 'Super El Niño : ses effets vont-ils durer jusqu'en mars 2027 ?' déjà en file, et l'article est un reportage local sans mécanisme de fond.",
+    "contexte": "",
+    "mots_cles": [],
+    "registre": "geopolitique",
+    "question": "",
+    "a_verifier": "",
+    "accroche": "",
+    "horizon": "",
+    "importance": 2
+   },
+   "decision": "écarté",
+   "motif": "porte 6 : section « Géopolitique » déjà approvisionnée (88 sujets en attente)",
+   "domaine": "geopolitique"
+  },
+  {
+   "id": "la-revue-de-presse-internationale-emission-du-mercredi-23-de",
+   "rang": 60,
    "titre_brut": "La revue de presse internationale, émission du mercredi 23 décembre 2026",
    "score": {
     "couverture": 6.7,
@@ -4488,395 +5043,13 @@
    "decision": "écarté",
    "motif": "porte 2 : ne relève d'aucun de nos domaines (« aucun »)",
    "domaine": null
-  },
-  {
-   "id": "l-etat-actionnaire-au-c-ur-d-un-paradoxe-fondamental-du-capi",
-   "rang": 55,
-   "titre_brut": "L'Etat actionnaire, au cœur d'un paradoxe fondamental du capitalisme français",
-   "score": {
-    "couverture": 6.7,
-    "diversite": 2.5,
-    "profondeur": 20,
-    "fraicheur": 15,
-    "nouveaute": 15,
-    "total": 59.2
-   },
-   "theme": "culture-streaming",
-   "saturation_theme": {
-    "theme": "culture-streaming",
-    "editions_14j": 0
-   },
-   "registres_probables": [
-    "culture"
-   ],
-   "medias": [
-    "France Culture"
-   ],
-   "pays": [
-    "FR"
-   ],
-   "familles": [
-    "fond"
-   ],
-   "date_la_plus_recente": "2026-12-23T06:30:00+00:00",
-   "articles": [
-    {
-     "source": "France Culture",
-     "titre": "L'Etat actionnaire, au cœur d'un paradoxe fondamental du capitalisme français",
-     "lien": "https://www.radiofrance.fr/franceculture/podcasts/le-journal-de-l-eco/l-etat-actionnaire-au-coeur-d-un-paradoxe-fondamental-du-capitalisme-francais-3273207",
-     "resume": "Suite de notre série sur les livres d'Economie marquants en cette fin d'année 2026 : l'Etat Actionnaire, sur la manière dont l'Etat a modifié fondamentalement la gestion des entreprises publiques vers une plus grande fin",
-     "image": "https://www.radiofrance.fr/pikapi/images/c3a10fff-0f2f-4db6-aa71-8faa2b6217a1/720x405?webp=false"
-    }
-   ],
-   "dossier": {
-    "a_verifier": "",
-    "retenu": false,
-    "doublon_de": null,
-    "rationnel": "",
-    "mots_cles": [],
-    "importance": 2,
-    "accroche": "",
-    "horizon": "",
-    "registre": "economie",
-    "scenarios": {
-     "favorable": "",
-     "stable": "",
-     "degrade": ""
-    },
-    "motif_ecart": "Il s'agit d'une émission sur un livre d'économie, sans enjeu ouvert ni mécanisme de fond chiffré.",
-    "contexte": "",
-    "note_enjeu": 1,
-    "question": ""
-   },
-   "decision": "écarté",
-   "motif": "porte 6 : section « Économie & finance » déjà approvisionnée (20 sujets en attente)",
-   "domaine": "economie"
-  },
-  {
-   "id": "the-through-lines-of-an-eventful-year-in-southeast-asia",
-   "rang": 56,
-   "titre_brut": "The Through Lines of an Eventful Year in Southeast Asia",
-   "score": {
-    "couverture": 6.7,
-    "diversite": 2.5,
-    "profondeur": 20,
-    "fraicheur": 15,
-    "nouveaute": 15,
-    "total": 59.2
-   },
-   "theme": null,
-   "saturation_theme": {
-    "theme": null,
-    "editions_14j": 0
-   },
-   "registres_probables": [
-    "geopolitique"
-   ],
-   "medias": [
-    "Foreign Policy"
-   ],
-   "pays": [
-    "US"
-   ],
-   "familles": [
-    "fond"
-   ],
-   "date_la_plus_recente": "2026-12-23T06:00:07+00:00",
-   "articles": [
-    {
-     "source": "Foreign Policy",
-     "titre": "The Through Lines of an Eventful Year in Southeast Asia",
-     "lien": "https://foreignpolicy.com/2026/12/23/southeast-asia-2026-year-in-review/",
-     "resume": "2026 in four big stories.",
-     "image": "https://foreignpolicy.com/wp-content/uploads/2026/12/sara-duterte-GettyImages-2307521598.jpg"
-    }
-   ],
-   "dossier": {
-    "a_verifier": "",
-    "retenu": false,
-    "doublon_de": null,
-    "rationnel": "",
-    "mots_cles": [],
-    "importance": 1,
-    "accroche": "",
-    "horizon": "",
-    "registre": "aucun",
-    "scenarios": {
-     "favorable": "",
-     "stable": "",
-     "degrade": ""
-    },
-    "motif_ecart": "Il s'agit d'un article de rétrospective annuelle, sans enjeu ouvert ni mécanisme de fond.",
-    "contexte": "",
-    "note_enjeu": 0,
-    "question": ""
-   },
-   "decision": "écarté",
-   "motif": "porte 2 : ne relève d'aucun de nos domaines (« aucun »)",
-   "domaine": null
-  },
-  {
-   "id": "forte-de-ses-victoires-au-tigre-l-ethiopie-a-desormais-l-ery",
-   "rang": 57,
-   "titre_brut": "Forte de ses victoires au Tigré, l’Éthiopie a désormais l’Érythrée dans sa ligne de mire",
-   "score": {
-    "couverture": 6.7,
-    "diversite": 2.5,
-    "profondeur": 20,
-    "fraicheur": 15,
-    "nouveaute": 15,
-    "total": 59.2
-   },
-   "theme": null,
-   "saturation_theme": {
-    "theme": null,
-    "editions_14j": 0
-   },
-   "registres_probables": [
-    "economie",
-    "geopolitique"
-   ],
-   "medias": [
-    "Les Crises"
-   ],
-   "pays": [
-    "FR"
-   ],
-   "familles": [
-    "fond"
-   ],
-   "date_la_plus_recente": "2026-12-23T05:55:37+00:00",
-   "articles": [
-    {
-     "source": "Les Crises",
-     "titre": "Forte de ses victoires au Tigré, l’Éthiopie a désormais l’Érythrée dans sa ligne de mire",
-     "lien": "https://www.les-crises.fr/forte-de-ses-victoires-au-tigre-l-ethiopie-a-desormais-l-erythree-dans-sa-ligne-de-mire/",
-     "resume": "Addis-Abeba aspire depuis longtemps à avoir un accès à la mer Rouge. Aujourd’hui, elle pourrait bien avoir l’occasion d’y arriver. Source : Responsible Statecraft, Elfadil Ibrahim Traduit par les lecteurs du site Les-Cri",
-     "image": "https://www.les-crises.fr/wp-content/uploads/2026/12/00-300x226.png"
-    }
-   ],
-   "dossier": {
-    "a_verifier": "Confirmer les capacités militaires exactes de l'Éthiopie post-Tigré, la position de l'Union africaine et des puissances régionales (Arabie saoudite, Émirats), et les déclarations officielles d'Addis-Abeba.",
-    "retenu": true,
-    "doublon_de": null,
-    "rationnel": "La question : L'Éthiopie va-t-elle lancer une offensive militaire contre l'Érythrée d'ici 2027 pour obtenir un accès à la mer Rouge, ou la diplomatie peut-elle éviter un nouveau conflit régional ? L'issue est ouverte car l'Éthiopie, forte de ses victoires au Tigré, a désormais les moyens militaires de tenter un accès à la mer Rouge, objectif historique d'Addis-Abeba. L'Érythrée, isolée et affaiblie, pourrait être une cible, mais une guerre ouvrirait un nouveau front dans la Corne de l'Afrique, avec des risques d'implosion régionale. L'enjeu pour un lecteur français est la stabilité d'une zone stratégique (mer Rouge, Suez) et les flux migratoires potentiels.",
-    "mots_cles": [
-     "Éthiopie",
-     "Érythrée",
-     "mer Rouge",
-     "Tigré",
-     "Addis-Abeba",
-     "conflit régional",
-     "accès maritime",
-     "Corne de l'Afrique"
-    ],
-    "importance": 4,
-    "accroche": "L'Éthiopie va-t-elle envahir l'Érythrée pour obtenir un accès à la mer Rouge ?",
-    "horizon": "court",
-    "registre": "geopolitique",
-    "scenarios": {
-     "favorable": "L'Éthiopie obtient un accès à la mer Rouge par un accord diplomatique négocié sous l'égide de l'Union africaine, évitant un conflit armé et stabilisant la région d'ici fin 2027.",
-     "stable": "Les tensions restent vives mais sans offensive majeure : l'Éthiopie concentre ses efforts sur la reconstruction intérieure, repoussant toute action militaire à après 2028.",
-     "degrade": "L'Éthiopie lance une offensive militaire contre l'Érythrée en 2027, déclenchant une guerre régionale impliquant le Soudan et Djibouti, avec des centaines de milliers de déplacés."
-    },
-    "motif_ecart": "",
-    "contexte": "L'Éthiopie a remporté des victoires décisives dans la guerre du Tigré (2020-2022), renforçant son armée. Addis-Abeba aspire depuis longtemps à un accès à la mer Rouge, perdu après l'indépendance de l'Érythrée en 1993. L'article de Responsible Statecraft, traduit par Les Crises, indique que l'Éthiopie pourrait avoir l'occasion d'y parvenir. L'Érythrée est militairement plus faible et isolée diplomatiquement.",
-    "note_enjeu": 4,
-    "question": "L'Éthiopie va-t-elle lancer une offensive militaire contre l'Érythrée d'ici 2027 pour obtenir un accès à la mer Rouge, ou la diplomatie peut-elle éviter un nouveau conflit régional ?"
-   },
-   "decision": "écarté",
-   "motif": "porte 1 : 1 média seulement",
-   "domaine": "geopolitique"
-  },
-  {
-   "id": "les-neandertaliens-savaient-stocker-de-la-viande-et-decoupai",
-   "rang": 58,
-   "titre_brut": "Les Néandertaliens savaient stocker de la viande et découpaient les chairs de leurs morts",
-   "score": {
-    "couverture": 6.7,
-    "diversite": 2.5,
-    "profondeur": 20,
-    "fraicheur": 15,
-    "nouveaute": 15,
-    "total": 59.2
-   },
-   "theme": null,
-   "saturation_theme": {
-    "theme": null,
-    "editions_14j": 0
-   },
-   "registres_probables": [
-    "culture"
-   ],
-   "medias": [
-    "France Culture"
-   ],
-   "pays": [
-    "FR"
-   ],
-   "familles": [
-    "fond"
-   ],
-   "date_la_plus_recente": "2026-12-23T05:54:00+00:00",
-   "articles": [
-    {
-     "source": "France Culture",
-     "titre": "Les Néandertaliens savaient stocker de la viande et découpaient les chairs de leurs morts",
-     "lien": "https://www.radiofrance.fr/franceculture/podcasts/avec-sciences/les-neandertaliens-savaient-stocker-de-la-viande-et-decoupaient-les-chairs-de-leurs-morts-7587620",
-     "resume": "Une publication de scientifiques français a analysé les marques de décharnement laissés sur les os d'un campement Néandertalien. Elle montre une capacité à sécher la viande animale pour la stocker et questionne la vision",
-     "image": "https://www.radiofrance.fr/pikapi/images/42c91132-7295-42cd-abd0-021aaf72fbe7/720x405?webp=false"
-    }
-   ],
-   "dossier": {
-    "a_verifier": "",
-    "retenu": false,
-    "doublon_de": null,
-    "rationnel": "",
-    "mots_cles": [],
-    "importance": 2,
-    "accroche": "",
-    "horizon": "",
-    "registre": "sciences",
-    "scenarios": {
-     "favorable": "",
-     "stable": "",
-     "degrade": ""
-    },
-    "motif_ecart": "Il s'agit d'une découverte archéologique sans enjeu ouvert ni mécanisme de fond pour des scénarios.",
-    "contexte": "",
-    "note_enjeu": 1,
-    "question": ""
-   },
-   "decision": "écarté",
-   "motif": "porte 6 : section « Sciences » déjà approvisionnée (9 sujets en attente)",
-   "domaine": "sciences"
-  },
-  {
-   "id": "us-democrats-win-in-2026-doesn-t-mean-big-money-lost",
-   "rang": 59,
-   "titre_brut": "US Democrats’ win in 2026 doesn’t mean big money lost",
-   "score": {
-    "couverture": 6.7,
-    "diversite": 2.5,
-    "profondeur": 20,
-    "fraicheur": 15,
-    "nouveaute": 15,
-    "total": 59.2
-   },
-   "theme": null,
-   "saturation_theme": {
-    "theme": null,
-    "editions_14j": 0
-   },
-   "registres_probables": [
-    "geopolitique"
-   ],
-   "medias": [
-    "Asia Times"
-   ],
-   "pays": [
-    "HK"
-   ],
-   "familles": [
-    "fond"
-   ],
-   "date_la_plus_recente": "2026-12-23T05:39:19+00:00",
-   "articles": [
-    {
-     "source": "Asia Times",
-     "titre": "US Democrats’ win in 2026 doesn’t mean big money lost",
-     "lien": "https://asiatimes.com/2026/12/us-democrats-win-in-2026-doesnt-mean-big-money-lost/",
-     "resume": "Mass media coverage of political money is typically very thin gruel. We get spicy tales of megarich donors and stupefying spending totals, but rarely much sense of what the distribution of all that money reveals about Am"
-    }
-   ],
-   "dossier": {
-    "a_verifier": "",
-    "retenu": false,
-    "doublon_de": null,
-    "rationnel": "",
-    "mots_cles": [],
-    "importance": 2,
-    "accroche": "",
-    "horizon": "",
-    "registre": "france",
-    "scenarios": {
-     "favorable": "",
-     "stable": "",
-     "degrade": ""
-    },
-    "motif_ecart": "Sujet sur le financement politique américain, sans lien direct avec la France et sans enjeu ouvert clair.",
-    "contexte": "",
-    "note_enjeu": 1,
-    "question": ""
-   },
-   "decision": "écarté",
-   "motif": "porte 6 : section « Actu. française » déjà approvisionnée (23 sujets en attente)",
-   "domaine": "france"
-  },
-  {
-   "id": "apod-2026-december-23-the-missing-corpse-in-snr-g156-2-5-7",
-   "rang": 60,
-   "titre_brut": "APOD: 2026 December 23 – The Missing Corpse in SNR G156.2+5.7",
-   "score": {
-    "couverture": 6.7,
-    "diversite": 2.5,
-    "profondeur": 20,
-    "fraicheur": 15,
-    "nouveaute": 15,
-    "total": 59.2
-   },
-   "theme": null,
-   "saturation_theme": {
-    "theme": null,
-    "editions_14j": 0
-   },
-   "registres_probables": [
-    "sciences"
-   ],
-   "medias": [
-    "NASA"
-   ],
-   "pays": [
-    "US"
-   ],
-   "familles": [
-    "recherche"
-   ],
-   "date_la_plus_recente": "2026-12-23T05:05:00+00:00",
-   "articles": [
-    {
-     "source": "NASA",
-     "titre": "APOD: 2026 December 23 – The Missing Corpse in SNR G156.2+5.7",
-     "lien": "https://science.nasa.gov/image-article/apod-2026-december-23-the-missing-corpse-in-snr-g156-25-7/",
-     "resume": "APOD Science APOD APOD: 2026 December 23 – The… Today’s APOD Archive Submissions Search APOD Calendar RSS Education About Discuss APOD Astronomy Picture of the Day Discover the cosmos! Each day a different image or photo"
-    }
-   ],
-   "dossier": {
-    "a_verifier": "",
-    "retenu": false,
-    "doublon_de": null,
-    "rationnel": "",
-    "mots_cles": [],
-    "importance": 1,
-    "accroche": "",
-    "horizon": "",
-    "registre": "sciences",
-    "scenarios": {
-     "favorable": "",
-     "stable": "",
-     "degrade": ""
-    },
-    "motif_ecart": "Il s'agit d'une image astronomique du jour, sans enjeu ouvert ni mécanisme de fond.",
-    "contexte": "",
-    "note_enjeu": 0,
-    "question": ""
-   },
-   "decision": "écarté",
-   "motif": "porte 6 : section « Sciences » déjà approvisionnée (9 sujets en attente)",
-   "domaine": "sciences"
   }
  ],
  "deja_traites": [
+  {
+   "titre_brut": "En Serbie, les étudiants choisissent le pro-européen Dejan Soskic comme premier ministre sur fond de soupçon de sabotage russe",
+   "edition_existante": "Guerre hybride en Europe : la Russie sabote-t-elle l'UE ?"
+  },
   {
    "titre_brut": "Budget 2027 : « Un timide retour à la raison s’est emparé de la représentation politique quatre mois avant l’élection présidentielle »",
    "edition_existante": "Retraites : le retour du dossier explosif dans la présidentielle 2027"
@@ -4892,10 +5065,6 @@
   {
    "titre_brut": "Les Etats-Unis veulent restreindre les exportations de puces informatiques, l’Europe dénonce une « atteinte massive » à sa souveraineté",
    "edition_existante": "Défense européenne : l'Europe peut-elle se passer des États-Unis ?"
-  },
-  {
-   "titre_brut": "Le géant allemand SAP veut racheter Pigment, pépite française de l’IA, pour renforcer la planification d’entreprise",
-   "edition_existante": "Ubisoft, le géant français du jeu vidéo, va-t-il finir racheté ?"
   }
  ]
 }

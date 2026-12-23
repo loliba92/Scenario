@@ -515,7 +515,7 @@
     },
     {
      "id": "serbie-apres-les-explosions-moscou-et-les-occidentaux-en-riv",
-     "titre": "Explosion d'une usine en Serbie : la Russie pointée du doigt",
+     "titre": "L'explosion d'une usine de TNT en Serbie fait 20 morts, la piste russe évoquée",
      "sens": "off",
      "facteur": "avis du modèle",
      "part": 7
@@ -531,7 +531,7 @@
    "cotes": {
     "off": [
      "Restrictions sur l'exportation des puces américaines : Pékin menace de prendre des \"contre-mesures\"",
-     "Explosion d'une usine en Serbie : la Russie pointée du doigt",
+     "L'explosion d'une usine de TNT en Serbie fait 20 morts, la piste russe évoquée",
      "Une frappe de drone en Irak tue au moins quatre personnes alors que l'Iran frappe une base au Koweït"
     ],
     "on": [
@@ -543,21 +543,14 @@
    "variation": -1
   },
   "2026-12-23": {
-   "score": 36,
+   "score": 33,
    "etiquette": "Prudence",
-   "nb": 43,
+   "nb": 47,
    "cote": "off",
    "facteurs": [
     {
      "id": "guerre-en-ukraine-dix-morts-dans-des-bombardements-russes-a-",
-     "titre": "Guerre en Ukraine : dix morts dans des bombardements russes à quelques heures de la trêve de Noël",
-     "sens": "off",
-     "facteur": "avis du modèle",
-     "part": 8
-    },
-    {
-     "id": "cuba-les-etats-unis-entament-des-exercices-militaires-pres-d",
-     "titre": "Les États-Unis mènent des exercices militaires près de Cuba sur fond de tensions",
+     "titre": "Dix morts dans des bombardements russes en Ukraine avant la trêve de Noël",
      "sens": "off",
      "facteur": "avis du modèle",
      "part": 8
@@ -568,21 +561,28 @@
      "sens": "off",
      "facteur": "avis du modèle",
      "part": 6
+    },
+    {
+     "id": "what-to-know-about-the-mysterious-new-mers-cases-in-china",
+     "titre": "Trois cas de MERS détectés en Chine, dont un mortel, sans lien identifié",
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "part": 6
     }
    ],
    "cotes": {
     "off": [
-     "Guerre en Ukraine : dix morts dans des bombardements russes à quelques heures de la trêve de Noël",
-     "Les États-Unis mènent des exercices militaires près de Cuba sur fond de tensions",
-     "Nouvelles frappes russes sur Kiev et Zaporijjia avant la trêve de Noël"
+     "Dix morts dans des bombardements russes en Ukraine avant la trêve de Noël",
+     "Nouvelles frappes russes sur Kiev et Zaporijjia avant la trêve de Noël",
+     "Trois cas de MERS détectés en Chine, dont un mortel, sans lien identifié"
     ],
     "on": [
      "SpaceX récupère les deux étages de sa mégafusée Starship, une première",
-     "SpaceX réussit à rattraper le propulseur après le lancement de Starship",
-     "SpaceX récupère l'intégralité de son lanceur Starship pour la première fois"
+     "Trump écarte un plan d'attaque immédiat contre l'Iran après sa rencontre avec Eisenkot",
+     "SpaceX récupère pour la première fois son vaisseau Starship et son propulseur"
     ]
    },
-   "variation": 19
+   "variation": 16
   }
  }
 }

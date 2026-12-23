@@ -61,19 +61,6 @@
      "edition": null
     },
     {
-     "id": "au-yemen-au-moins-19-morts-dans-une-frappe-attribuee-a-l-arabie-saoudite-par-les",
-     "date": "2026-12-23",
-     "titre": "Au Yémen, au moins 19 morts dans une frappe attribuée à l'Arabie saoudite par les houthistes",
-     "en_clair": "Une frappe attribuée à l'Arabie saoudite par les houthistes a fait au moins 19 morts au Yémen. Les houthistes ont annoncé une riposte.",
-     "liens": [],
-     "medias": 0,
-     "note": 0,
-     "edition": {
-      "date": "2026-11-16",
-      "titre": "Houthistes : l'Arabie saoudite peut-elle éviter l'escalade régionale ?"
-     }
-    },
-    {
      "id": "tens-of-thousands-of-hezbollah-supporters-stage-mass-protest",
      "date": "2026-12-23",
      "titre": "Des dizaines de milliers de partisans du Hezbollah manifestent à Beyrouth",
@@ -89,8 +76,21 @@
       }
      ],
      "medias": 4,
-     "note": 0,
+     "note": 3,
      "edition": null
+    },
+    {
+     "id": "au-yemen-au-moins-19-morts-dans-une-frappe-attribuee-a-l-arabie-saoudite-par-les",
+     "date": "2026-12-23",
+     "titre": "Au Yémen, au moins 19 morts dans une frappe attribuée à l'Arabie saoudite par les houthistes",
+     "en_clair": "Une frappe attribuée à l'Arabie saoudite par les houthistes a fait au moins 19 morts au Yémen. Les houthistes ont annoncé une riposte.",
+     "liens": [],
+     "medias": 0,
+     "note": 0,
+     "edition": {
+      "date": "2026-11-16",
+      "titre": "Houthistes : l'Arabie saoudite peut-elle éviter l'escalade régionale ?"
+     }
     },
     {
      "id": "pourquoi-emmanuel-macron-se-rend-il-au-liban-a-la-rencontre-",
@@ -2157,8 +2157,8 @@
     {
      "id": "cuba-les-etats-unis-entament-des-exercices-militaires-pres-d",
      "date": "2026-12-23",
-     "titre": "Les États-Unis mènent des exercices militaires près de Cuba sur fond de tensions",
-     "en_clair": "Les États-Unis ont annoncé des exercices militaires près de Cuba, à proximité de la base de Guantanamo. Ces manœuvres accroissent la pression sur l'île, dans un contexte de tensions bilatérales accrues.",
+     "titre": "Les États-Unis mènent des exercices militaires près de Cuba",
+     "en_clair": "Les forces américaines ont lancé des manœuvres militaires dans les Caraïbes, près de la base de Guantanamo à Cuba. Ces exercices accroissent les tensions entre Washington et La Havane.",
      "liens": [
       {
        "source": "Le Monde",
@@ -2169,7 +2169,7 @@
        "url": "https://www.franceinfo.fr/monde/cuba/les-etats-unis-annoncent-mener-des-exercices-militaires-pres-de-cuba_8340509.html#xtor=RSS-3-[lestitres]"
       }
      ],
-     "medias": 16,
+     "medias": 11,
      "note": 4,
      "edition": null
     },
@@ -2222,7 +2222,22 @@
        "url": "https://www.bbc.co.uk/news/articles/c6y88941pj2vo?at_medium=RSS&at_campaign=rss"
       }
      ],
-     "medias": 6,
+     "medias": 4,
+     "note": 4,
+     "edition": null
+    },
+    {
+     "id": "us-house-unanimously-passes-export-control-bill-in-emphatic-",
+     "date": "2026-12-23",
+     "titre": "Le Congrès américain adopte une loi pour limiter l'accès de la Chine aux technologies américaines",
+     "en_clair": "Le Congrès américain a adopté une loi visant à restreindre l'accès de la Chine aux technologies avancées des États-Unis. Cette mesure renforce la pression sur les exportations de puces électroniques.",
+     "liens": [
+      {
+       "source": "The Guardian",
+       "url": "https://www.theguardian.com/us-news/2026/dec/20/senate-passes-chip-export-control-bill-nvidia"
+      }
+     ],
+     "medias": 5,
      "note": 4,
      "edition": null
     },
@@ -2291,7 +2306,7 @@
       }
      ],
      "medias": 6,
-     "note": 0,
+     "note": 2,
      "edition": null
     },
     {
@@ -5416,6 +5431,21 @@
   "Énergie et nucléaire": {
    "entrees": [
     {
+     "id": "batteries-will-soon-be-providing-much-of-the-power-you-use-a",
+     "date": "2026-12-23",
+     "titre": "Les batteries domestiques vont bientôt fournir une grande partie de l'électricité",
+     "en_clair": "Les batteries de stockage aident à équilibrer les réseaux électriques et à conserver l'énergie renouvelable pour une utilisation ultérieure. La capacité mondiale de ces batteries devrait être multipliée par dix dans la prochaine décennie.",
+     "liens": [
+      {
+       "source": "New Scientist",
+       "url": "https://www.newscientist.com/article/2601148-2027-will-be-the-year-batteries-start-providing-much-of-your-power/?utm_campaign=RSS|NSNS&utm_content=home&utm_medium=RSS&utm_source=NSNS"
+      }
+     ],
+     "medias": 1,
+     "note": 3,
+     "edition": null
+    },
+    {
      "id": "sous-le-sol-avec-nos-dechets-les-plus-dangereux",
      "date": "2026-12-22",
      "titre": "Le sous-sol devient le lieu de stockage de nos déchets toxiques",
@@ -7861,6 +7891,25 @@
      "edition": null
     },
     {
+     "id": "guerre-en-ukraine-dix-morts-dans-des-bombardements-russes-a-",
+     "date": "2026-12-23",
+     "titre": "Dix morts dans des bombardements russes en Ukraine avant la trêve de Noël",
+     "en_clair": "Des frappes russes ont tué au moins dix personnes en Ukraine, à quelques heures d'une trêve de Noël. Ces attaques compromettent les espoirs d'accalmie pendant les fêtes.",
+     "liens": [
+      {
+       "source": "France Info",
+       "url": "https://www.franceinfo.fr/monde/europe/manifestations-en-ukraine/en-ukraine-des-frappes-russes-font-six-morts-et-neuf-blesses-a-zaporijjia_8340653.html#xtor=RSS-3-[lestitres]"
+      },
+      {
+       "source": "RFI",
+       "url": "https://www.rfi.fr/fr/europe/20261223-ukraine-nouvelles-frappes-russes-sur-kiev-et-zaporijjia-%C3%A0-quelques-heures-de-la-tr%C3%AAve-de-no%C3%ABl"
+      }
+     ],
+     "medias": 14,
+     "note": 3,
+     "edition": null
+    },
+    {
      "id": "russia-s-shadow-army-is-europe-s-next-security-problem",
      "date": "2026-12-23",
      "titre": "L'armée de l'ombre de la Russie est le prochain problème de sécurité pour l'Europe",
@@ -7877,25 +7926,6 @@
      ],
      "medias": 2,
      "note": 1,
-     "edition": null
-    },
-    {
-     "id": "guerre-en-ukraine-dix-morts-dans-des-bombardements-russes-a-",
-     "date": "2026-12-23",
-     "titre": "Guerre en Ukraine : dix morts dans des bombardements russes à quelques heures de la trêve de Noël",
-     "en_clair": "Ces attaques interviennent moins de 48 heures avant que Moscou et KIev ne commencent à observer le premier de trois cessez-le-feu prévus pour les fêtes de fin d'année.",
-     "liens": [
-      {
-       "source": "France Info",
-       "url": "https://www.franceinfo.fr/monde/europe/manifestations-en-ukraine/en-ukraine-des-frappes-russes-font-six-morts-et-neuf-blesses-a-zaporijjia_8340653.html#xtor=RSS-3-[lestitres]"
-      },
-      {
-       "source": "RFI",
-       "url": "https://www.rfi.fr/fr/europe/20261223-ukraine-nouvelles-frappes-russes-sur-kiev-et-zaporijjia-%C3%A0-quelques-heures-de-la-tr%C3%AAve-de-no%C3%ABl"
-      }
-     ],
-     "medias": 16,
-     "note": 0,
      "edition": null
     },
     {
@@ -7971,6 +8001,25 @@
      ],
      "medias": 5,
      "note": 4,
+     "edition": null
+    },
+    {
+     "id": "russian-evening-drone-attack-on-kyiv-injures-3-residents-res",
+     "date": "2026-12-22",
+     "titre": "Une attaque de drones russe blesse trois personnes à Kiev",
+     "en_clair": "Une attaque de drones russes a blessé trois habitants de Kiev en soirée. Ces frappes répétées sur la capitale ukrainienne accentuent la pression sur la population civile.",
+     "liens": [
+      {
+       "source": "The Interpreter (Lowy)",
+       "url": "https://www.lowyinstitute.org/the-interpreter/china-claims-it-can-build-100-000-attack-drones-a-year"
+      },
+      {
+       "source": "Nations unies (en)",
+       "url": "https://news.un.org/feed/view/en/story/2026/12/1169043"
+      }
+     ],
+     "medias": 3,
+     "note": 2,
      "edition": null
     },
     {
@@ -8437,26 +8486,23 @@
   "Espace et astronomie": {
    "entrees": [
     {
-     "id": "spacex-recovers-its-entire-starship-launch-vehicle-for-the-f",
+     "id": "spacex-recovered-starship-and-its-booster-together-for-the-f",
      "date": "2026-12-23",
-     "titre": "SpaceX récupère l'intégralité de son lanceur Starship pour la première fois",
-     "en_clair": "SpaceX a réussi à récupérer les deux étages de son lanceur Starship après un vol d'essai. C'est la première fois qu'un système de lancement orbital est entièrement récupéré, ce qui ouvre la voie à des vols spatiaux réutilisables.",
+     "titre": "SpaceX récupère pour la première fois son vaisseau Starship et son propulseur",
+     "en_clair": "SpaceX a réussi à récupérer les deux étages de sa fusée Starship pour la première fois. Cette prouesse technique marque une avancée vers la réutilisation complète des lanceurs.",
      "liens": [
       {
-       "source": "The Hindu",
-       "url": "https://www.thehindu.com/sci-tech/science/spacex-starship-blasts-off-on-a-test-flight-redo-aiming-for-a-double-catch-back-at-the-pad/article71842846.ece"
+       "source": "BBC News",
+       "url": "https://www.bbc.co.uk/news/videos/cq988yn96773o?at_medium=RSS&at_campaign=rss"
       },
       {
-       "source": "Scientific American",
-       "url": "https://www.scientificamerican.com/article/spacex-catches-the-entire-starship-on-flight-16-sparking-a-new-era-for-spaceflight/"
+       "source": "BBC World",
+       "url": "https://www.bbc.co.uk/news/videos/cqg77970yn5lo?at_medium=RSS&at_campaign=rss"
       }
      ],
-     "medias": 8,
+     "medias": 13,
      "note": 4,
-     "edition": {
-      "date": "2026-12-23",
-      "titre": "SpaceX : Starship réussit un nouveau vol d'essai"
-     }
+     "edition": null
     },
     {
      "id": "nasa-schedules-emergency-spacewalks-for-space-station-due-to",
@@ -8504,25 +8550,6 @@
       "date": "2026-12-23",
       "titre": "SpaceX : Starship réussit un nouveau vol d'essai"
      }
-    },
-    {
-     "id": "spacex-successfully-catches-booster-after-starship-rocket-la",
-     "date": "2026-12-23",
-     "titre": "SpaceX réussit à rattraper le propulseur après le lancement de Starship",
-     "en_clair": "SpaceX a rattrapé le propulseur de sa fusée Starship après son lancement, une première pour les deux étages d'une fusée orbitale. Cette prouesse technique marque une avancée majeure dans la réutilisation des lanceurs.",
-     "liens": [
-      {
-       "source": "BBC News",
-       "url": "https://www.bbc.co.uk/news/videos/cq988yn96773o?at_medium=RSS&at_campaign=rss"
-      },
-      {
-       "source": "BBC World",
-       "url": "https://www.bbc.co.uk/news/videos/cqg77970yn5lo?at_medium=RSS&at_campaign=rss"
-      }
-     ],
-     "medias": 12,
-     "note": 0,
-     "edition": null
     },
     {
      "id": "spacex-recupere-le-premier-etage-de-starship-et-se-dirige-ve",
@@ -9039,7 +9066,41 @@
       }
      ],
      "medias": 33,
-     "note": 2,
+     "note": 3,
+     "edition": null
+    },
+    {
+     "id": "remembering-some-of-clint-eastwood-s-most-famous-movie-quote",
+     "date": "2026-12-23",
+     "titre": "Clint Eastwood : hommages et souvenirs de ses répliques cultes",
+     "en_clair": "De nombreuses personnalités, dont Steven Spielberg, rendent hommage à Clint Eastwood après sa mort. Ses répliques et ses films marquent l'histoire du cinéma.",
+     "liens": [
+      {
+       "source": "The Hollywood Reporter",
+       "url": "https://www.hollywoodreporter.com/movies/movie-news/steven-spielberg-remembers-clint-eastwood-tribute-1236782792/"
+      },
+      {
+       "source": "Rolling Stone",
+       "url": "https://www.rollingstone.com/tv-movies/tv-movie-lists/clint-eastwood-25-essential-movies-197838/"
+      }
+     ],
+     "medias": 4,
+     "note": 3,
+     "edition": null
+    },
+    {
+     "id": "une-famille-de-singapour-une-autre-famille-au-cinema",
+     "date": "2026-12-23",
+     "titre": "« Une famille de Singapour », troisième volet de la trilogie d'Anthony Chen, sort en salles",
+     "en_clair": "Le film « Une famille de Singapour », troisième opus d'une trilogie d'Anthony Chen, sort aujourd'hui en salles. Il raconte les amours et les difficultés d'une famille recomposée et pauvre.",
+     "liens": [
+      {
+       "source": "France Culture",
+       "url": "https://www.radiofrance.fr/franceculture/podcasts/le-regard-culturel/une-famille-de-singapour-une-autre-famille-au-cinema-4667209"
+      }
+     ],
+     "medias": 1,
+     "note": 1,
      "edition": null
     },
     {
@@ -9676,10 +9737,10 @@
      "edition": null
     },
     {
-     "id": "new-peru-mudslide-linked-to-el-ni-o-leaves-at-least-23-dead",
+     "id": "at-least-31-dead-in-new-peru-mudslide-linked-to-el-ni-o",
      "date": "2026-12-23",
-     "titre": "Pérou : un nouveau glissement de terrain lié à El Niño fait au moins 23 morts",
-     "en_clair": "Un glissement de terrain au Pérou a tué au moins 23 personnes, quelques jours après un autre qui avait fait 25 morts. Ces catastrophes sont liées au phénomène El Niño, qui aggrave les risques naturels dans la région.",
+     "titre": "Au moins 31 morts dans un nouveau glissement de terrain au Pérou lié à El Niño",
+     "en_clair": "Un glissement de terrain lié au phénomène El Niño a fait au moins 31 morts au Pérou. Cet événement survient peu après une autre coulée de boue meurtrière dans le pays.",
      "liens": [
       {
        "source": "Euronews",
@@ -9690,7 +9751,22 @@
        "url": "https://www.bbc.co.uk/news/articles/c8755641ylxeo?at_medium=RSS&at_campaign=rss"
       }
      ],
-     "medias": 5,
+     "medias": 6,
+     "note": 3,
+     "edition": null
+    },
+    {
+     "id": "el-ni-o-linked-drought-robbing-mozambican-farmers-of-livelih",
+     "date": "2026-12-23",
+     "titre": "La sécheresse liée à El Niño prive les agriculteurs mozambicains de leurs moyens de subsistance",
+     "en_clair": "Il n'a pas plu depuis trois mois dans le sud du Mozambique, où les cultures des petits agriculteurs se dessèchent sous une chaleur intense liée à El Niño. Cette sécheresse menace directement les revenus et la survie des familles paysannes.",
+     "liens": [
+      {
+       "source": "Phys.org",
+       "url": "https://phys.org/news/2026-12-el-niolinked-drought-mozambican-farmers.html"
+      }
+     ],
+     "medias": 1,
      "note": 2,
      "edition": null
     },
@@ -10090,7 +10166,7 @@
        "url": "https://www.theguardian.com/football/2026/dec/22/six-members-diego-maradona-medical-team-convicted-death"
       }
      ],
-     "medias": 22,
+     "medias": 23,
      "note": 3,
      "edition": null
     },
