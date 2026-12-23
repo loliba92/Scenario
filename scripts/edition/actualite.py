@@ -468,7 +468,8 @@ def fusionner(histo: dict, veille: dict, archives: list[dict] | None = None) -> 
                 it["theme"], it["theme_origine"] = ancien["theme"], ancien.get("theme_origine", "mots-cles")
                 if ancien.get("theme_v"):
                     it["theme_v"] = ancien["theme_v"]
-            if not it.get("image") and ancien.get("image"):     # photo trouvée lors d'un passage précédent
+            partis = {l.get("source") for l in ancien.get("liens", [])} - {l.get("source") for l in it["liens"]}
+            if not it.get("image") and ancien.get("image") and ancien.get("image_source") not in partis:     # photo d'un passage précédent, pas celle d'un article parti
                 it["image"], it["image_source"] = ancien["image"], ancien.get("image_source", "")
             if it.get("domaine") == "autre" and ancien.get("domaine") in DOMAINES and ancien["domaine"] != "autre":
                 it["domaine"] = ancien["domaine"]       # rubrique déjà attribuée par le modèle

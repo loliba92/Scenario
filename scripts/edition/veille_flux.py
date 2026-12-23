@@ -228,6 +228,16 @@ def _seuils_defaut():
     return ht.MIN_RACINES_COMMUNES, ht.PART_RACINES_COMMUNES
 
 
+MOIS_DATES = ("janvier février mars avril mai juin juillet août septembre octobre novembre décembre "
+              "january february march april may june july august september october november december")
+
+
+def _racines_de_date(racines) -> set:
+    """Racines qui ne disent que la date (mois français et anglais, années) : elles ne rapprochent pas deux titres
+    (« Loi du 16 décembre 2026… missions » et « APOD: 2026 December 23… Missing » avaient été réunis, 23 décembre 2026)."""
+    return set().union(*(racines(m) for m in MOIS_DATES.split()))
+
+
 def regrouper(articles, racines=None, min_communes=None, part=None):
     """Un groupe = un sujet. Deux titres sont du même sujet s'ils partagent assez de racines de mots
     (même règle que l'anti-doublon). Un index par racine évite de comparer chaque article à tous."""
@@ -237,8 +247,9 @@ def regrouper(articles, racines=None, min_communes=None, part=None):
         min_communes = d_min if min_communes is None else min_communes
         part = d_part if part is None else part
     groupes, index = [], {}
+    dates = _racines_de_date(racines)
     for a in articles:
-        r = racines(a["titre"])
+        r = {m for m in racines(a["titre"]) if m not in dates and not re.fullmatch(r"(19|20)\d\d", m)}
         cible = None
         if r:
             vus = {}

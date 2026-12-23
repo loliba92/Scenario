@@ -382,5 +382,12 @@ class JsonTest(unittest.TestCase):
         self.assertIn("BBC", vf.bloc_prompt(self.doc()))
 
 
+class DatesNeRapprochentPasTest(unittest.TestCase):
+    def test_une_loi_datee_et_une_photo_datee_restent_separees(self):
+        import veille_flux
+        titres = ["Loi du 16 décembre 2026 visant à améliorer les missions d'expert judiciaire", "APOD: 2026 December 23 – The Missing Corpse"]
+        self.assertEqual(len(veille_flux.regrouper([{"titre": t, "source": t[:4]} for t in titres])), 2)
+
+
 if __name__ == "__main__":
     unittest.main()
