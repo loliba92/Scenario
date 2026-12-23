@@ -291,6 +291,86 @@ def retenues(donnees: dict, etat: dict, jour: str, creneau: str) -> list[dict]:
     return candidates(donnees, etat)[:max(places(etat, jour, creneau), 0)]
 
 
+ESSAIS_PHOTO = 8             # articles de la fiche regardés au plus
+AGRANDI_ACCEPTABLE = 1.2     # en dessous de cet agrandissement, la photo est nette : inutile de chercher mieux
+
+
+def agrandissement(photo: Path) -> float:
+    """De combien la photo doit être agrandie pour remplir son cadre (1080 x 1150) : plus c'est grand, plus elle est pixelisée."""
+    try:
+        from PIL import Image
+        with Image.open(photo) as im:
+            return max(1080 / im.size[0], 1150 / im.size[1])
+    except Exception:  # noqa: BLE001 — sans mesure, la première photo reste
+        return 1.0
+
+
+def note_photo(photo: Path) -> float:
+    """Plus c'est petit, mieux c'est : l'agrandissement nécessaire, doublé quand plusieurs personnes sont au premier plan."""
+    n = agrandissement(photo)
+    try:
+        import point_focal
+        from PIL import Image
+        with Image.open(photo) as im:
+            if point_focal.nombre_de_visages(im) > 1:
+                return max(n, 1.0) * 2
+    except Exception:  # noqa: BLE001
+        pass
+    return n
+
+
+def est_hommage(it: dict) -> bool:
+    sys.path.insert(0, str(ROOT / "scripts" / "social"))
+    import generate_actualite_image as g
+    return any(g.est_deces(it.get(c) or "") for c in ("titre_court", "titre_fr", "titre"))
+
+
+def une_seule_personne(photo: Path) -> bool:
+    """Pour un décès : la photo ne montre qu'une personne. Sans réponse du modèle, la détection locale des visages."""
+    import point_focal
+    n = point_focal.nombre_de_personnes(photo)
+    if n is None:
+        try:
+            from PIL import Image
+            with Image.open(photo) as im:
+                n = point_focal.nombre_de_visages(im)
+        except Exception:  # noqa: BLE001
+            return False
+    return n == 1
+
+
+def meilleure_photo(it: dict, dest: Path, telecharger=None, lire=None, seule=une_seule_personne) -> Path | None:
+    """La photo la plus nette parmi celles des articles de la fiche. Celle de l'article le plus proche du titre est gardée
+    si elle est assez grande ; sinon on regarde les autres, et le crédit suit la photo choisie."""
+    telecharger = telecharger or telecharger_photo
+    if lire is None:
+        try:
+            from press_images import fetch_og_image
+            lire = lambda u: fetch_og_image(u, timeout=6)    # noqa: E731
+        except Exception:  # noqa: BLE001
+            lire = lambda u: ""                              # noqa: E731
+    hommage = est_hommage(it)                                # décès : une seule personne sur la photo, sinon pas de photo
+    retenue = telecharger(photo_grande(photo_de(it)), dest)
+    if retenue and hommage and not seule(dest):
+        retenue = None
+        dest.unlink(missing_ok=True)
+    note = note_photo(dest) if retenue else 99.0
+    essai = dest.with_suffix(".essai")
+    for lien in [l for l in liens_par_proximite(it) if not est_revue_de_presse(l)][:ESSAIS_PHOTO]:
+        if note <= AGRANDI_ACCEPTABLE:
+            break
+        url = (lire(lien["url"]) or "").strip()
+        if not a.image_valable(url) or not telecharger(photo_grande(url), essai):
+            continue
+        n = note_photo(essai)
+        if n < note * 0.8 and (not hommage or seule(essai)):   # il faut un vrai gain pour changer de photo
+            essai.replace(dest)
+            retenue, note = dest, n
+            it["image"], it["image_source"] = url, lien.get("source") or ""
+        essai.unlink(missing_ok=True)
+    return retenue
+
+
 def generer_images(donnees: dict, generer=None, etat: dict | None = None, creneau: str = "matin") -> list[tuple[str, dict, Path]]:
     """Image de chaque actualité retenue à ce créneau (créée si absente). Retourne (jour, actualité, fichier).
 
@@ -311,7 +391,7 @@ def generer_images(donnees: dict, generer=None, etat: dict | None = None, crenea
         fichier = DOSSIER / nom_image(jour, it)
         if not fichier.exists():
             tmp = DOSSIER / (fichier.stem + ".photo")
-            photo = telecharger_photo(photo_grande(photo_de(it)), tmp)
+            photo = meilleure_photo(it, tmp)
             if not photo:
                 print(f"[reseaux] sans photo exploitable, non diffusée (retentée au prochain passage) : {it['id'][:50]}")
                 continue

@@ -36,7 +36,7 @@
   .headline.long{ font-size:62px; }
   .resume{ font-family:"Inter",sans-serif; font-weight:600; font-size:37px; line-height:1.36; color:#fff; max-width:952px; text-shadow:0 2px 10px rgba(0,0,0,.6); display:block; }
   .resume:empty{ display:none; }
-  .content{ gap:28px; left:0; right:0; bottom:0; padding:190px 64px 90px; background:linear-gradient(180deg,rgba(0,0,0,0) 0,rgba(0,0,0,.62) 130px,rgba(0,0,0,.9) 270px,#000 100%); }
+  .content{ gap:28px; left:0; right:0; bottom:0; padding:190px 64px 90px; background:linear-gradient(180deg,rgba(0,0,0,0) 0,rgba(0,0,0,.08) 60px,rgba(0,0,0,.22) 130px,rgba(0,0,0,.4) 200px,rgba(0,0,0,.55) 290px,rgba(0,0,0,.66) 420px,rgba(0,0,0,.72) 100%); }
   .sans-photo .content{ background:none; }
   /* Décès : portrait en noir et blanc, dates ou « Disparition », titre centré */
   .deces .photo{ filter:grayscale(1) contrast(1.08); }
@@ -100,6 +100,10 @@ document.fonts.ready.then(function(){
     var y=parseFloat(img.style.top)||0;
     img.style.top=Math.min(0,Math.max(haut()+60-img.offsetHeight, y-manque*0.6))+'px';
   }
+  /* Le bas de la photo s'efface peu à peu : aucune limite visible avec le fond noir */
+  var H=img.offsetHeight, d=Math.min(520,H*0.5);
+  var m='linear-gradient(180deg,'+[[0,1],[.2,.93],[.4,.76],[.6,.5],[.75,.28],[.88,.11],[1,0]].map(function(p){return 'rgba(0,0,0,'+p[1]+') '+Math.round(H-d+d*p[0])+'px';}).join(',')+')';
+  img.style.webkitMaskImage=m; img.style.maskImage=m;
 });
 </script>
 </body></html>

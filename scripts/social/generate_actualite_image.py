@@ -127,12 +127,22 @@ def visage_de(photo: Path) -> tuple[int, int] | None:
         return None
 
 
+def zone_detaillee(photo: Path) -> tuple[int, int]:
+    try:
+        import point_focal
+        from PIL import Image
+        with Image.open(photo) as im:
+            return point_focal.point_auto(im.convert("RGB"))
+    except Exception:  # noqa: BLE001
+        return (50, 30)
+
+
 def cadrage_actu(photo: Path, focus) -> str:
     """Photo d'une actualité dans son cadre : un visage détecté reste au-dessus du texte, en remontant la photo et en
     l'agrandissant un peu si nécessaire (jamais plus que ZOOM_MAX). Sans visage, pas d'agrandissement : le point focal
     approximatif ne fait que décaler la photo. Jamais de vide."""
     trouve = visage_de(photo)
-    fx, fy = (trouve or (focus or (50, 30))[:2])
+    fx, fy = (trouve or (focus or zone_detaillee(photo))[:2])      # sans visage de face (profil) : la partie la plus détaillée
     try:
         from PIL import Image
         with Image.open(photo) as im:

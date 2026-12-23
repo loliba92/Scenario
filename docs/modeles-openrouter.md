@@ -197,3 +197,8 @@ d'avant le 18) — pas encore choisi, voir `docs/BACKLOG.md` ticket B152.
 
 DeepSeek réunissait des nouvelles sans rapport (Yémen et Irak, deux visites de musée). `MODELE_DOUBLONS = google/gemini-3.7-flash`
 dans `scripts/edition/actualite.py` ; la recherche tourne à chaque passage (environ 0,012 $ l'appel).
+
+## Photo d'un décès : une seule personne (23 décembre 2026)
+
+Gemini (`google/gemini-3.7-flash`, `point_focal.nombre_de_personnes`) compte les personnes sur les photos des seuls décès publiés
+sur les réseaux (la détection locale manque les profils). Quelques appels par décès.

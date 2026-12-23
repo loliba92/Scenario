@@ -77,6 +77,20 @@ def _ouvrir(octets: bytes):
     return im
 
 
+def nombre_de_visages(im) -> int:
+    """Combien de visages de face comptent sur la photo (0 sans OpenCV)."""
+    try:
+        import cv2
+        import numpy as np
+        g = im.convert("L")
+        g.thumbnail((640, 640))
+        cascade = cv2.CascadeClassifier(cv2.data.haarcascades + "haarcascade_frontalface_default.xml")
+        cote = max(32, g.width // 12)
+        return len(cascade.detectMultiScale(np.asarray(g), 1.1, 7, minSize=(cote, cote)))
+    except Exception:  # noqa: BLE001
+        return 0
+
+
 def visage(im) -> tuple[int, int] | None:
     """Centre (x, y en %) du plus grand visage de face, détecté en local et gratuitement (OpenCV). None sans visage ou sans OpenCV."""
     try:
@@ -112,6 +126,35 @@ def point_auto(im) -> tuple[int, int]:
     prior = np.exp(-(((xs - 23.5) / 22) ** 2 + ((ys - 11) / 12) ** 2))
     iy, ix = np.unravel_index(np.argmax(e * prior), e.shape)
     return round((ix + .5) / 48 * 100), round((iy + .5) / 32 * 100)
+
+
+PROMPT_PERSONNES = ("Combien de personnes voit-on sur cette photo ? Compte toute personne reconnaissable, même de profil ou coupée "
+                    "par le bord, sans compter une foule floue au loin. Réponds uniquement en JSON : {\"n\": nombre}.")
+
+
+def nombre_de_personnes(chemin, cle: str | None = None) -> int | None:
+    """Nombre de personnes sur une photo, demandé au modèle de vision (les visages de profil échappent à la détection
+    locale). None si le modèle n'a pas pu répondre."""
+    cle = cle or os.environ.get("OPENROUTER_API_KEY")
+    if not cle:
+        return None
+    try:
+        with open(chemin, "rb") as f:
+            im = _ouvrir(f.read())
+        buf = io.BytesIO()
+        im.save(buf, "JPEG", quality=80)
+        corps = {"model": MODELE, "temperature": 0, "max_tokens": 600, "response_format": {"type": "json_object"},
+                 "messages": [{"role": "user", "content": [
+                     {"type": "text", "text": PROMPT_PERSONNES},
+                     {"type": "image_url", "image_url": {"url": "data:image/jpeg;base64," + base64.b64encode(buf.getvalue()).decode()}}]}]}
+        req = urllib.request.Request(URL_API, data=json.dumps(corps).encode(),
+                                     headers={"Content-Type": "application/json", "Authorization": f"Bearer {cle}"})
+        with urllib.request.urlopen(req, timeout=60) as r:
+            rep = json.load(r)
+        return int(json.loads(rep["choices"][0]["message"]["content"])["n"])
+    except Exception as err:  # noqa: BLE001 — jamais bloquant
+        print(f"[point-focal] personnes non comptées ({type(err).__name__})")
+        return None
 
 
 def demander_au_modele(im, cle: str) -> tuple[int, int] | None:
