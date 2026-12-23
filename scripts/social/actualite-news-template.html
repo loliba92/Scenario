@@ -28,13 +28,22 @@
   /* Mise en page des actualités : titre court + phrase d'explication, photo large en haut, rubrique en blanc en haut à gauche et étiquette dorée (thème ou lieu) au-dessus du titre, comme avant */
   .photo{ object-fit:cover; }
   .rubrique{ text-shadow:0 2px 16px rgba(0,0,0,.85), 0 0 3px rgba(0,0,0,.6); }
-  .scrim{ background:linear-gradient(180deg,rgba(0,0,0,.72) 0%,rgba(0,0,0,.3) 12%,rgba(0,0,0,0) 24%,rgba(0,0,0,0) 30%,rgba(0,0,0,.5) 34%,rgba(0,0,0,.88) 46%,#000 52%); }
+  /* Photo en grand, texte posé sur un dégradé qui suit sa hauteur (23 décembre 2026) */
+  .scrim{ background:linear-gradient(180deg,rgba(0,0,0,.45) 0%,rgba(0,0,0,.15) 10%,rgba(0,0,0,0) 18%); }
   .sans-photo .scrim{ background:linear-gradient(180deg,#232d3a 0%,#10151c 60%,#000 100%); }
-  .headline{ font-size:72px; line-height:1.12; -webkit-line-clamp:unset; display:block; overflow:visible; }
+  .rubrique{ font-size:36px; top:56px; }
+  .headline{ font-size:74px; line-height:1.11; -webkit-line-clamp:unset; display:block; overflow:visible; text-shadow:0 2px 18px rgba(0,0,0,.6); }
   .headline.long{ font-size:62px; }
-  .resume{ font-family:"Inter",sans-serif; font-weight:700; font-size:35px; line-height:1.38; color:#fff; max-width:952px; text-shadow:0 2px 10px rgba(0,0,0,.6); display:block; opacity:.92; }
+  .resume{ font-family:"Inter",sans-serif; font-weight:600; font-size:37px; line-height:1.36; color:#fff; max-width:952px; text-shadow:0 2px 10px rgba(0,0,0,.6); display:block; }
   .resume:empty{ display:none; }
-  .content{ gap:30px; bottom:150px; }
+  .content{ gap:28px; left:0; right:0; bottom:0; padding:190px 64px 90px; background:linear-gradient(180deg,rgba(0,0,0,0) 0,rgba(0,0,0,.62) 130px,rgba(0,0,0,.9) 270px,#000 100%); }
+  .sans-photo .content{ background:none; }
+  /* Décès : portrait en noir et blanc, dates ou « Disparition », titre centré */
+  .deces .photo{ filter:grayscale(1) contrast(1.08); }
+  .deces .rubrique, .deces .resume{ display:none; }
+  .deces .content{ align-items:center; text-align:center; }
+  .deces .tag{ font-size:50px; padding:12px 30px 14px; }
+  .deces .credit{ top:auto; bottom:28px; right:40px; z-index:3; }
   .risque{ width:100%; margin-top:26px; padding-top:30px; border-top:1px solid rgba(255,255,255,.18); }
   .risque:empty{ display:none; }
   .barre{ position:relative; height:12px; margin:0 34px; background:linear-gradient(90deg,#2f6fe0 0%,#7b5bb0 50%,#e0443a 100%); }
@@ -75,4 +84,22 @@
     __TAG_BLOC__
     <div class="headline __LONG__">__TITLE__</div><div class="resume">__RESUME__</div>__RISQUE__
   </div>
+<script>
+/* Texte long : il se resserre pour ne pas monter trop haut sur la photo, puis la photo remonte un peu pour garder le visage visible. */
+document.fonts.ready.then(function(){
+  var bloc=document.querySelector('.content'), img=document.querySelector('img.photo');
+  if(!img) return;
+  var textes=[document.querySelector('.headline'),document.querySelector('.resume')], mini=[52,29];
+  function haut(){ return bloc.getBoundingClientRect().top+190; }      // début réel du texte, sous le dégradé
+  for(var tour=0; tour<30 && haut()<720; tour++){
+    textes.forEach(function(t,i){ var f=parseFloat(getComputedStyle(t).fontSize); if(f>mini[i]) t.style.fontSize=(f-1)+'px'; });
+    bloc.style.gap=Math.max(18,28-tour)+'px';
+  }
+  var manque=820-haut();
+  if(manque>0){
+    var y=parseFloat(img.style.top)||0;
+    img.style.top=Math.min(0,Math.max(haut()+60-img.offsetHeight, y-manque*0.6))+'px';
+  }
+});
+</script>
 </body></html>

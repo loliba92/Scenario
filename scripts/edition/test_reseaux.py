@@ -483,6 +483,16 @@ class ForceClimatTest(unittest.TestCase):
         self.assertEqual(climat._force("2"), 2)
 
 
+class FormatDecesTest(unittest.TestCase):
+    def test_un_deces_n_est_ni_un_bilan_ni_un_proces(self):
+        sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "social"))
+        import generate_actualite_image as g
+        self.assertTrue(g.est_deces("Clint Eastwood\nest mort à 96 ans"))
+        self.assertTrue(g.est_deces("Mort de Dominique Belpomme, cancérologue"))
+        for titre in ("Au moins 31 morts au Pérou", "Mort de Diego Maradona : trois condamnations", "Un enfant de 8 ans est mort"):
+            self.assertFalse(g.est_deces(titre), titre)
+
+
 if __name__ == "__main__":
     unittest.main()
 
