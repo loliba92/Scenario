@@ -342,7 +342,7 @@ CSS_DOMAINES = '''<style>
 .md-tu.ici{border-color:var(--gold)}.md-tu strong{font-size:.95rem}.md-ico{font-size:2.6rem;line-height:1.3}.md-deg{font:700 2.4rem "Fraunces",Georgia,serif;line-height:1.1}.md-v{font-size:.75rem;opacity:.8}
 .md-tend{font:700 .85rem "JetBrains Mono",monospace;white-space:nowrap}.md-haut{color:#ff6b5b}.md-bas{color:#6f9dff}.md-eg{opacity:.7}
 .md-barres{display:flex;gap:3px;align-items:flex-end;height:22px;margin-top:8px}.md-barres i{flex:1;border-radius:2px;background:rgba(255,255,255,.25)}.md-barres i.ici{background:var(--gold)}
-.md-gen{display:flex;align-items:center;gap:12px;margin:2px 0 6px;font-weight:600}.md-gen>span:first-child{font-size:2.4rem;line-height:1}.md-gen b{font:700 3rem/1 "Fraunces",Georgia,serif}.md-gen .mt-t{display:block;font:700 .85rem "JetBrains Mono",monospace}
+.md-gen[hidden]{display:none}.md-gen{display:flex;align-items:center;gap:12px;margin:2px 0 6px;font-weight:600}.md-gen>span:first-child{font-size:2.4rem;line-height:1}.md-gen b{font:700 3rem/1 "Fraunces",Georgia,serif}.md-gen .md-tend{display:block}
 .mt-haut{color:#ff6b5b}.mt-bas{color:#6f9dff}
 .md-tu:nth-child(-n+2) strong{font-size:1.1rem}.md-tu:nth-child(-n+2) .md-deg{font-size:3.2rem}
 .th-grille{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;list-style:none;margin:12px 0 0;padding:0}@media(min-width:640px){.th-grille{grid-template-columns:repeat(5,minmax(0,1fr))}}
@@ -373,6 +373,13 @@ JS_DOMAINES = '''<script>
   function rendre() {
     var jours = document.getElementById('md-jours'), carte = document.getElementById('md-carte'), det = document.getElementById('md-detail');
     jours.textContent = ''; carte.textContent = ''; det.textContent = '';
+    var G = JSON.parse(src.getAttribute('data-general') || '{}')[j], gen = document.getElementById('md-gen'), titre = document.getElementById('t-md');
+    titre.textContent = j === J[0] ? 'Aujourd’hui' : new Date(j + 'T12:00').toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' });
+    gen.textContent = ''; gen.hidden = !G;
+    if (G) {
+      var ic = el('span', '', G.i); ic.setAttribute('aria-hidden', 'true'); gen.appendChild(ic); gen.appendChild(el('b', '', G.g + '°'));
+      var d2 = el('span', '', G.t); if (G.v !== null) d2.appendChild(tendance(G.v)); gen.appendChild(d2);
+    }
     J.forEach(function (d) {
       var b = el('button', d === j ? 'ici' : ''), q = new Date(d + 'T12:00'); b.type = 'button';
       b.appendChild(el('b', '', q.getDate())); b.appendChild(el('span', '', q.toLocaleDateString('fr-FR', { weekday: 'short' })));
@@ -404,17 +411,19 @@ JS_DOMAINES = '''<script>
 </script>'''
 
 
-def _ligne_generale(histo: dict | None) -> str:
-    der = climat.dernier(histo)
-    if not der:
-        return ""
-    r = der[1]
-    ico, titre, _ = climat.meteo(r["score"])
-    var = r.get("variation")
-    fleche = "" if var is None else ('<span class="mt-t">= stable</span>' if not var else
-             f'<span class="mt-t {"mt-haut" if var > 0 else "mt-bas"}">{"▲ +" if var > 0 else "▼ −"}{climat.ecart_degres(var)}°</span>')
-    return (f'<p class="md-gen"><span aria-hidden="true">{ico}</span><b>{climat.temperature(r["score"])}°</b>'
-            f'<span>{e(titre)} {fleche}</span></p>')
+def generales(histo: dict | None, jours: list[str]) -> dict:
+    """La température de toute l'actualité pour chaque jour de la frise : elle suit le jour choisi (signalé par le propriétaire, 23 décembre 2026)."""
+    garde = (histo or climat.charger()).get("jours") or {}
+    out = {}
+    for j in jours:
+        x = garde.get(j) or {}
+        if x.get("score") is None:
+            continue
+        ico, titre, _ = climat.meteo(x["score"])
+        var = x.get("variation")
+        out[j] = {"g": climat.temperature(x["score"]), "i": ico, "t": titre,
+                  "v": None if var is None else (climat.ecart_degres(var) if var > 0 else -climat.ecart_degres(var))}
+    return out
 
 
 def meteo_domaines(donnees: dict, histo: dict | None = None) -> str:
@@ -423,10 +432,11 @@ def meteo_domaines(donnees: dict, histo: dict | None = None) -> str:
         return ""
     brut = json.dumps(d, ensure_ascii=False).replace("</", "<\\/")
     return (CSS_DOMAINES + '<section class="actu-bloc" id="domaines" aria-labelledby="t-md"><div class="wrap">'
-            '<h2 class="actu-label" id="t-md">Aujourd’hui</h2>' + _ligne_generale(histo) +
+            '<h2 class="actu-label" id="t-md">Aujourd’hui</h2><p class="md-gen" id="md-gen"></p>'
             '<p class="actu-regle">Touchez un domaine pour voir ses actualités.</p>'
             '<div class="md-jours" id="md-jours"></div><div class="md-carte" id="md-carte"></div><div class="md-detail" id="md-detail"></div>'
-            f'<script type="application/json" id="md-donnees" data-domaines="{e(json.dumps(DOMAINES_METEO, ensure_ascii=False))}">{brut}</script>'
+            f'<script type="application/json" id="md-donnees" data-domaines="{e(json.dumps(DOMAINES_METEO, ensure_ascii=False))}" '
+            f'data-general="{e(json.dumps(generales(histo, list(d)), ensure_ascii=False))}">{brut}</script>'
             '</div></section>' + JS_DOMAINES)
 
 
