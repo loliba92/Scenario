@@ -25,6 +25,7 @@ import argparse
 import difflib
 import hashlib
 import datetime as dt
+import functools
 import html
 import json
 import os
@@ -377,6 +378,17 @@ def est_direct(titre: str) -> bool:
 PHOTOS_ECARTEES = ("japantimes.co.jp",)
 
 
+@functools.lru_cache(maxsize=1)
+def medias_francophones() -> frozenset:
+    """Noms des médias en français, tirés du tableau des sources de la veille (rien à tenir à jour ici)."""
+    import veille_flux
+    return frozenset(x["nom"].split(" — ")[0].strip().lower() for x in veille_flux.SOURCES if x["langue"] == "fr")
+
+
+def est_francophone(source: str) -> bool:
+    return (source or "").split(" — ")[0].strip().lower() in medias_francophones()
+
+
 def image_valable(url: str) -> bool:
     if not (url and url.startswith("https://") and len(url) < 600 and not IMAGE_GENERIQUE.search(url)):
         return False
@@ -387,7 +399,7 @@ def image_valable(url: str) -> bool:
 def construire_item(cand: dict, prochains: list[dict], archives: list[dict] | None = None, jour: str = "") -> dict:
     archives = archives or []
     liens, vus, extraits, image = [], set(), [], {}
-    for a in articles_du_sujet(cand):
+    for a in sorted(articles_du_sujet(cand), key=lambda x: not est_francophone(x.get("source"))):    # les médias français d'abord
         if not image and not est_direct(a.get("titre") or "") and image_valable((a.get("image") or "").strip()) and lien_sur(a.get("lien")):
             image = {"image": a["image"].strip(), "image_source": (a.get("source") or "").split(" — ")[0].strip()}
         u = a.get("lien")
@@ -520,7 +532,8 @@ def completer_images(donnees: dict, limite: int = 30, lire=None) -> int:
     for it in donnees["jours"].get(donnees.get("genere_le"), []):
         if it.get("image") and image_valable(it["image"].strip()):
             continue
-        for lien in [l for l in it.get("liens") or [] if not est_direct(l.get("titre") or "")]:    # le premier média qui donne une photo valable
+        candidats = sorted((l for l in it.get("liens") or [] if not est_direct(l.get("titre") or "")), key=lambda l: not est_francophone(l.get("source")))
+        for lien in candidats:                                       # le premier média qui donne une photo valable, les français d'abord
             if essais >= limite:
                 break
             essais += 1
@@ -1690,12 +1703,15 @@ MEDIAS_DE_REFERENCE = ["le monde", "libération", "liberation", "le figaro", "fr
 
 
 def lien_principal(uniques: list[dict]) -> dict:
-    """Le lien mis en avant : le premier média de référence présent, sinon le premier de la liste."""
-    for ref in MEDIAS_DE_REFERENCE:
-        for l in uniques:
-            if (l.get("source") or "").lower().startswith(ref):
-                return l
-    return uniques[0]
+    """Le lien mis en avant : un média français d'abord (de référence s'il y en a un), sinon un média de référence, sinon le premier."""
+    francais = [l for l in uniques if est_francophone(l.get("source"))]
+    for groupe in (francais, uniques):
+        for ref in MEDIAS_DE_REFERENCE:
+            for l in groupe:
+                if (l.get("source") or "").lower().startswith(ref):
+                    return l
+        if groupe:
+            return groupe[0]
 
 
 def anciennete(item: dict, aujourdhui: dt.date) -> str:
