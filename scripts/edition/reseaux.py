@@ -22,6 +22,7 @@ from __future__ import annotations
 import datetime as dt
 import email.utils
 import json
+import os
 import re
 import sys
 import urllib.request
@@ -200,7 +201,7 @@ def donnees_image(it: dict) -> dict:
     rubrique = a.DOMAINES[it["domaine"]]
     return {"style": "actu", "title": it.get("titre_court") or it.get("titre_fr") or it["titre"], "resume": resume_de(it),
             "rubrique": rubrique, "tag": precis, "credit": it.get("image_source") or "", "focus": point_focal_de(it),
-            "risque": climat.position_risque(it)}
+            "risque": climat.position_risque(it), "deces": est_hommage(it)}
 
 
 def liens_par_proximite(it: dict) -> list[dict]:
@@ -291,6 +292,7 @@ def retenues(donnees: dict, etat: dict, jour: str, creneau: str) -> list[dict]:
     return candidates(donnees, etat)[:max(places(etat, jour, creneau), 0)]
 
 
+MODELE_NAISSANCE = "google/gemini-3.7-flash"   # date de naissance pour les cartes de décès
 ESSAIS_PHOTO = 8             # articles de la fiche regardés au plus
 AGRANDI_ACCEPTABLE = 1.2     # en dessous de cet agrandissement, la photo est nette : inutile de chercher mieux
 
@@ -323,6 +325,32 @@ def est_hommage(it: dict) -> bool:
     sys.path.insert(0, str(ROOT / "scripts" / "social"))
     import generate_actualite_image as g
     return any(g.est_deces(it.get(c) or "") for c in ("titre_court", "titre_fr", "titre"))
+
+
+def annees_de(it: dict, jour: str, appel=None) -> str:
+    """« 1930 – 2026 » pour un décès. La date de naissance vient du modèle et n'est gardée que si elle donne exactement
+    l'âge annoncé par les articles le jour de la fiche ; sinon rien (la carte écrit « Disparition »)."""
+    sys.path.insert(0, str(ROOT / "scripts" / "social"))
+    import generate_actualite_image as g
+    textes = [(it.get(c) or "").replace("\n", " ") for c in ("titre_fr", "titre_court", "titre", "en_clair")]
+    age = next((int(m.group(1)) for m in map(g.DECES_AGE.search, textes) if m), None)
+    if age is None:
+        return ""
+    try:
+        if appel is None:
+            cle = os.environ.get("OPENROUTER_API_KEY")
+            if not cle:
+                return ""
+            appel = a._appel_modele(MODELE_NAISSANCE, cle)
+        rep = appel("Ce titre annonce un décès : « " + next(t for t in textes if t) + " » (personne morte à "
+                    f"{age} ans, le {jour} environ). Réponds en JSON : {{\"naissance\": \"AAAA-MM-JJ\"}}, la date de "
+                    "naissance de cette personne, ou {\"naissance\": null} si tu n'en es pas certain.")
+        ne = dt.date.fromisoformat(str(rep["naissance"]))
+        mort = dt.date.fromisoformat(jour)
+    except Exception:  # noqa: BLE001 : pas de date fiable, pas d'années
+        return ""
+    calcule = mort.year - ne.year - ((mort.month, mort.day) < (ne.month, ne.day))
+    return f"{ne.year} – {mort.year}" if calcule == age else ""
 
 
 def une_seule_personne(photo: Path) -> bool:
@@ -396,7 +424,10 @@ def generer_images(donnees: dict, generer=None, etat: dict | None = None, crenea
                 print(f"[reseaux] sans photo exploitable, non diffusée (retentée au prochain passage) : {it['id'][:50]}")
                 continue
             try:
-                generer(donnees_image(it), fichier, photo)
+                data = donnees_image(it)
+                if data.get("deces"):
+                    data["annees"] = annees_de(it, jour)
+                generer(data, fichier, photo)
             except Exception as err:  # noqa: BLE001
                 print(f"[reseaux] image non produite ({type(err).__name__}) : {it['id'][:50]}")
             finally:

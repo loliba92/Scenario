@@ -183,10 +183,11 @@ def composer(data: dict, photo: Path | None) -> str:
         classe = ""
     else:
         tag_photo, classe = "", "sans-photo"
-    if actu and tag_photo and est_deces(data.get("title", "")):    # hommage : noir et blanc, titre centré, sans résumé
+    if actu and tag_photo and (data.get("deces") or est_deces(data.get("title", ""))):    # hommage : noir et blanc, titre centré, sans résumé
         classe = "deces"
         annees = ANNEES.search(f'{data.get("title", "")} {data.get("resume", "")}')       # jamais calculées : seulement si les textes les donnent
-        data = {**data, "tag": f"{annees.group(1)} – {annees.group(2)}" if annees else "Disparition", "resume": "",
+        dates = data.get("annees") or (f"{annees.group(1)} – {annees.group(2)}" if annees else "")
+        data = {**data, "tag": dates or "Disparition", "resume": "",
                 "risque": None, "france": None, "icone": ""}
     credit = f'<div class="credit">Photo : {html.escape(data["credit"])}</div>' if (classe != "sans-photo" and data.get("credit")) else ""
     return (modele.replace("__PHOTO_TAG__", tag_photo).replace("__CLASSE__", classe).replace("__CREDIT__", credit).replace("__TAG_BLOC__", bloc_tag(data))
