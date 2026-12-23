@@ -217,3 +217,7 @@ Journées du 21 et du 23 décembre, deux essais chacune, regroupements jugés à
 | Solar Pro 4 | 56 % | 7 | 0,0048 $ |
 
 Mistral 5 Flash : sans réponse dans 5 essais sur 6.
+
+### Date de naissance sur les cartes de décès (23 décembre 2026)
+
+`google/gemini-3.7-flash` (`MODELE_NAISSANCE`, scripts/edition/reseaux.py) : un appel par carte de décès, rare. La date n'est gardée que si elle donne exactement l'âge annoncé par les articles.

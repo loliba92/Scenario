@@ -483,6 +483,24 @@ class ForceClimatTest(unittest.TestCase):
         self.assertEqual(climat._force("2"), 2)
 
 
+class DecesTitreCourtTest(unittest.TestCase):
+    def test_format_deces_meme_si_le_titre_court_ne_donne_pas_l_age(self):
+        it = {"id": "x", "domaine": "international", "titre": "Jean Dupont est mort", "titre_court": "Jean Dupont, géant, est mort",
+              "titre_fr": "Le cinéaste Jean Dupont est mort à 96 ans"}
+        self.assertTrue(r.donnees_image(it)["deces"])
+
+
+class AnneesDecesTest(unittest.TestCase):
+    IT = {"titre": "Le cinéaste Jean Dupont est mort à 96 ans"}
+
+    def test_date_coherente_avec_l_age(self):
+        self.assertEqual(r.annees_de(self.IT, "2026-12-23", lambda p: {"naissance": "1930-05-31"}), "1930 – 2026")
+
+    def test_date_refusee_si_l_age_ne_colle_pas_ou_inconnue(self):
+        for reponse in ({"naissance": "1929-05-31"}, {"naissance": None}, {}):
+            self.assertEqual(r.annees_de(self.IT, "2026-12-23", lambda p: reponse), "")
+
+
 class MeilleurePhotoTest(unittest.TestCase):
     def test_une_photo_trop_petite_laisse_la_place_a_une_plus_grande_et_le_credit_suit(self):
         import tempfile
