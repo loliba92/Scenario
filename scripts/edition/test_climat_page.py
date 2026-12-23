@@ -72,5 +72,12 @@ class MeteoDomainesTest(unittest.TestCase):
         self.assertIn('id="domaines"', p.meteo_domaines({"genere_le": "2026-12-23T07:00:00+01:00", "jours": {"2026-12-23": its}}))
 
 
+class FranceTest(unittest.TestCase):
+    def test_un_sujet_francais_sort_de_l_international(self):
+        self.assertTrue(p.concerne_france({"domaine": "international", "titre_fr": "Macron au Liban", "medias": ["BBC"]}))
+        self.assertFalse(p.concerne_france({"domaine": "international", "titre_fr": "Frappes sur Kiev", "medias": ["Le Monde"]}))
+        self.assertFalse(p.concerne_france({"domaine": "sport", "titre_fr": "Paris gagne", "medias": ["Le Monde"]}))
+
+
 if __name__ == "__main__":
     unittest.main()
