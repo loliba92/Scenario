@@ -2625,8 +2625,8 @@ JS_LECTEUR = """<script>
   // Bulletin météo des marchés : bleu froid (risk off) → rouge chaud (risk on). Cadran animé, score qui défile.
   // Photo de fond (assets/meteo, photos Pexels libres de droits) : [fichier, photographe].
   var METEO = [[20, '⛈️', 'Tempête sur l’actualité', 'Les investisseurs courent aux abris.', 'tempete', 'Salem Raju'],
-               [40, '🌧️', 'Temps gris sur l’actualité', 'Les nouvelles inquiètent, on se protège.', 'pluie', 'Onur Kara'],
-               [61, '⛅', 'Ciel partagé', 'Ni panique, ni euphorie.', 'partage', 'Devyn Breslin'],
+               [40, '🌧️', 'Averses sur l’actualité', 'Les nouvelles inquiètent, on se protège.', 'pluie', 'Onur Kara'],
+               [61, '⛅', 'Temps variable', 'Ni panique, ni euphorie.', 'partage', 'Devyn Breslin'],
                [81, '🌤️', 'Éclaircies sur l’actualité', 'Les nouvelles rassurent, l’appétit revient.', 'eclaircies', 'Bejan Adrian'],
                [101, '☀️', 'Grand soleil', 'Les investisseurs foncent.', 'soleil', 'Lisa Simpson']];
   function meteoDe(sc) { var x = Math.max(0, Math.min(100, sc)); return METEO.filter(function (m) { return x < m[0]; })[0]; }
