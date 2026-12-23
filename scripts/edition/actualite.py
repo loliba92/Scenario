@@ -49,6 +49,8 @@ URL = "https://lesscenarios.fr/actualite.html"
 
 MODELE = "deepseek/deepseek-v4-flash"   # rédaction : modèle par défaut du dépôt (CLAUDE.md) ; jamais Claude par défaut
 MODELE_VERIF = MODELE                     # relecture sur DeepSeek aussi (choix du propriétaire, 22 décembre 2026 : coût) ; avant : google/gemini-3.7-flash
+# La recherche de doublons reste sur Gemini : DeepSeek réunissait des nouvelles sans rapport (Yémen et Irak, 23 décembre 2026).
+MODELE_DOUBLONS = "google/gemini-3.7-flash"
 LOT = 12                                # sujets expliqués par appel
 JOURS_CONSERVES = 7
 MAX_LIENS = 3
@@ -1099,7 +1101,7 @@ def regrouper_doublons(donnees: dict, appel=None, journal=print) -> int:
         if not cle:
             return evidents
         try:
-            appel = _appel_modele(MODELE_VERIF, cle)
+            appel = _appel_modele(MODELE_DOUBLONS, cle)
         except Exception as err:        # noqa: BLE001
             journal(f"Recherche de doublons ignorée ({type(err).__name__})")
             return evidents

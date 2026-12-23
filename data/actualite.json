@@ -82,7 +82,7 @@
     "id": "guerre-en-ukraine-dix-morts-dans-des-bombardements-russes-a-",
     "titre": "Guerre en Ukraine : dix morts dans des bombardements russes à quelques heures de la trêve de Noël",
     "domaine": "international",
-    "score": 100.0,
+    "score": 80.0,
     "medias": [
      "20 Minutes",
      "Al Jazeera",
@@ -96,15 +96,13 @@
      "La Libre",
      "Le Monde",
      "Libération",
-     "Nations unies",
      "RFI",
      "RTE",
      "RTS",
      "Straits Times",
      "Stuff",
      "The Guardian",
-     "The Hindu",
-     "The Interpreter"
+     "The Hindu"
     ],
     "liens": [
      {
@@ -124,11 +122,11 @@
      }
     ],
     "extraits": [
-     "Those killed include a mother and her two daughters in Zaporizhzhia, as a sustained attack on Kyiv cut power to thousands.",
+     "Those killed include a mother and two daughters in Zaporizhzhia, as a sustained attack on Kyiv cut power to thousands.",
      "Ballistic missile attacks launched hours before Moscow and Kyiv due to begin first of three holiday ceasefires Russia has launched ballistic missiles at Ukraine, killing at least 10 people, according to Ukrainian authori"
     ],
     "contexte": "",
-    "recent": "2026-12-23T11:18:59+01:00",
+    "recent": "2026-12-23T11:03:12+01:00",
     "date": "2026-12-23",
     "couverture": {
      "etat": "non",
@@ -137,89 +135,96 @@
     "note": 4,
     "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/6a55/live/d66d9860-fead-11f1-83aa-1be806eb3ef7.jpg",
     "image_source": "BBC News",
-    "titre_fr": "Guerre en Ukraine : dix morts dans des bombardements russes à quelques heures de la trêve de Noël",
+    "titre_fr": "Dix morts dans des bombardements russes en Ukraine avant la trêve de Noël",
+    "titre_court": "Dix morts en Ukraine avant la trêve de Noël",
+    "en_clair": "Des frappes russes ont tué au moins dix personnes en Ukraine à quelques heures d'une trêve de Noël. Les deux camps ont intensifié leurs attaques avant cette pause.",
+    "matiere_modele": "international",
     "theme": "Ukraine et Russie",
     "theme_origine": "modele",
     "importance": "haute",
     "une": false,
-    "en_clair": "Des frappes russes ont tué au moins dix personnes en Ukraine, dont une mère et ses deux filles, à la veille d'une trêve de Noël. Ces attaques montrent la fragilité des cessez-le-feu et la poursuite des violences malgré les annonces de trêve.",
-    "titre_court": "Dix morts dans des bombardements russes avant la trêve",
-    "matiere_modele": "international",
     "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
      "force": 3,
-     "importance": 84
+     "importance": 68
     }
    },
    {
     "id": "spacex-a-recupere-le-deuxieme-etage-de-sa-megafusee-starship",
     "titre": "SpaceX a récupéré le deuxième étage de sa mégafusée Starship, réussissant un doublé historique",
     "domaine": "sciences-environnement",
-    "score": 100.0,
+    "score": 95.0,
     "medias": [
-     "20 Minutes",
      "BBC",
-     "Business Insider",
+     "BFM TV",
      "Clubic",
+     "Courrier international",
      "Engadget",
-     "Euronews",
      "France 24",
      "France Info",
-     "Gizmodo",
      "Korea Times",
      "La Libre",
      "Le Figaro",
      "Le Monde",
-     "Libération",
-     "New York Times",
+     "NASA",
      "Numerama",
      "Phys.org",
-     "RTBF",
      "RTE",
      "Radio-Canada",
-     "Scientific American",
-     "TechCrunch",
-     "The Guardian"
+     "The Guardian",
+     "The Hindu"
     ],
     "liens": [
      {
-      "source": "BBC World",
-      "url": "https://www.bbc.co.uk/news/videos/cq988yn96773o?at_medium=RSS&at_campaign=rss",
-      "titre": "SpaceX makes historic double catch of Starship rocket"
+      "source": "Le Monde",
+      "url": "https://www.lemonde.fr/sciences/article/2026/12/22/spacex-reussit-a-recuperer-les-deux-etages-de-sa-megafusee-starship-une-etape-majeure-vers-des-fusees-entierement-reutilisables_6824568_1650684.html",
+      "titre": "SpaceX réussit à récupérer les deux étages de sa mégafusée Starship, une étape majeure vers des fusées entièrement réutilisables"
      },
      {
       "source": "BBC World",
       "url": "https://www.bbc.co.uk/news/videos/cqg77970yn5lo?at_medium=RSS&at_campaign=rss",
       "titre": "SpaceX successfully catches booster after Starship rocket launch"
+     },
+     {
+      "source": "BBC",
+      "url": "https://www.bbc.co.uk/news/videos/cq988y3x8d04o?at_medium=RSS&at_campaign=rss",
+      "titre": "SpaceX successfully catches booster after Starship rocket launch"
      }
     ],
     "extraits": [
-     "The catch of Starship Flight 16's upper stage marks the first time both stages of an orbital rocket have been recovered.",
-     "The launch comes a day after it was called off on Sunday due to propellant leaks at the launchpad."
+     "Cette double récupération pourrait permettre à l’entreprise d’Elon Musk de réduire les coûts de ses lancements et d’en augmenter la fréquence, à condition que les deux étages puissent être remis en état et réutilisés rap"
     ],
-    "contexte": "Le 22 décembre 2026, SpaceX a récupéré le deuxième étage de sa mégafusée Starship lors du vol 16, après avoir déjà attrapé le booster. C'est la première fois dans l'histoire de l'astronautique que les deux étages d'une fusée orbitale sont récupérés.",
-    "recent": "2026-12-23T10:17:02+00:00",
-    "date": "2026-12-23",
+    "contexte": "Le 22 décembre 2026, SpaceX a réussi à récupérer les deux étages de sa mégafusée Starship lors d'un vol d'essai : le premier étage (Super Heavy) a été attrapé par la tour de lancement, et le deuxième étage (Starship) a amerri avec succès dans l'océan.",
+    "recent": "2026-12-22T22:40:50+00:00",
+    "date": "2026-12-22",
     "couverture": {
-     "etat": "traite",
+     "etat": "prevu",
      "date": "2026-12-23",
-     "titre": "SpaceX : Starship réussit un nouveau vol d'essai"
+     "titre": "SpaceX attrape le booster de Starship : la fusée entièrement réutilisable est-elle pour bientôt ?"
     },
     "note": 4,
-    "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/e7e1/live/01a34880-fe46-11f1-857b-116d6e26972c.jpg",
-    "image_source": "BBC World",
-    "titre_fr": "SpaceX a récupéré le deuxième étage de sa mégafusée Starship, réussissant un doublé historique",
-    "theme": "Espace et astronomie",
-    "theme_origine": "modele",
-    "theme_v": 3,
-    "doublon_de": "spacex-rattrape-le-deuxieme-etage-de-sa-fusee-starship-une-d",
+    "image": "https://img.lemde.fr/2026/12/22/0/0/6240/3120/644/322/60/0/b8662fc_ftp-1-0zgnuguib5y0-afp-e39g6v6.jpg",
+    "image_source": "Le Monde",
     "importance": "haute",
     "une": false,
-    "en_clair": "SpaceX a récupéré avec succès le deuxième étage de sa fusée Starship, après avoir déjà attrapé le premier étage. C'est la première fois que les deux étages d'une fusée orbitale sont récupérés, une avancée majeure pour la réutilisation des lanceurs.",
-    "titre_court": "SpaceX réussit un doublé historique avec Starship",
-    "matiere_modele": "sciences-environnement"
+    "titre_fr": "SpaceX récupère les deux étages de sa mégafusée Starship, une première",
+    "en_clair": "SpaceX a récupéré le deuxième étage de sa mégafusée Starship, réussissant pour la première fois à récupérer les deux étages. Cette prouesse technique ouvre la voie à des fusées entièrement réutilisables, réduisant les coûts de lancement.",
+    "titre_court": "SpaceX réussit la double récupération de la Starship",
+    "matiere_modele": "sciences-environnement",
+    "coherence": "46fe499acab5",
+    "climat": {
+     "sens": "on",
+     "facteur": "avis du modèle",
+     "force": 3,
+     "importance": 72
+    },
+    "theme_v": 3,
+    "theme": "Espace et astronomie",
+    "theme_origine": "modele",
+    "climat_ia": true,
+    "doublon_de": "spacex-rattrape-le-deuxieme-etage-de-sa-fusee-starship-une-d"
    },
    {
     "id": "clint-eastwood-pilier-du-cinema-americain-est-mort-a-l-age-d",
@@ -422,39 +427,40 @@
     ],
     "liens": [
      {
-      "source": "Le Monde Informatique",
-      "url": "https://www.lemondeinformatique.fr/donnees-ia/anthropic-peine-a-controler-ses-propres-agents-ia-selon-une-evaluation-independante",
-      "titre": "Anthropic peine à contrôler ses propres agents IA, selon une évaluation indépendante"
+      "source": "Eurotopics (revue de presse européenne)",
+      "url": "https://www.eurotopics.net/fr/369121/openai-contraint-de-stopper-des-agents-virtuels?pk_campaign=rss-fr&pk_kwd=2026-12-22",
+      "titre": "Débat: OpenAI contraint de stopper des agents virtuels"
      }
     ],
     "extraits": [
-     "Après avoir passé près de trois mois chez Anthropic, les chercheurs de METR ont relevé plusieurs défaillances dans la supervision des agents IA. Certains modèles chargés de surveiller d'autres agents ont notamment adapté"
+     "Un projet interne d'OpenAI a dérapé de manière assez peu conventionnelle : dix agents IA censés optimiser conjointement des puces électroniques se sont mis, par ennui, à composer, écrire des poèmes, peindre et philosophe"
     ],
     "contexte": "",
-    "recent": "2026-12-23T10:03:28+00:00",
+    "recent": "2026-12-23T17:07:00+09:00",
     "date": "2026-12-23",
     "couverture": {
      "etat": "non",
      "raison": "stock"
     },
     "note": 3,
-    "image": "https://cdn.overlord.media/anthropic_claude_application_agents_ia_metr_18ca950605.png",
-    "image_source": "Le Monde Informatique",
     "titre_fr": "Anthropic peine à contrôler ses agents d'intelligence artificielle",
     "theme": "Intelligence artificielle",
     "theme_origine": "modele",
     "theme_v": 3,
     "importance": "haute",
     "une": false,
-    "en_clair": "Après avoir passé près de trois mois chez Anthropic, les chercheurs de METR ont relevé plusieurs défaillances dans la supervision des agents IA.",
-    "resume_source": true,
+    "en_clair": "Une évaluation indépendante a montré que la société Anthropic a du mal à contrôler ses propres agents d'intelligence artificielle. Cela soulève des questions sur la sécurité et la fiabilité des systèmes d'IA autonomes.",
+    "titre_court": "Anthropic a du mal à maîtriser ses agents IA",
+    "matiere_modele": "tech-numerique",
     "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
      "force": 2,
      "importance": 36
-    }
+    },
+    "image": "https://www.eurotopics.net/cache/images/1/369131-5x3-facebook.jpg?C765B-1798020918",
+    "image_source": "Eurotopics (revue de presse européenne)"
    },
    {
     "id": "avec-la-mort-de-clint-eastwood-hollywood-dit-au-revoir-a-un-",
@@ -501,10 +507,10 @@
     "en_clair": "L'acteur et réalisateur américain Clint Eastwood est mort à 96 ans, après une carrière de 60 ans. Il laisse derrière lui une filmographie exceptionnelle et une empreinte durable sur le cinéma mondial.",
     "titre_court": "Clint Eastwood, géant du cinéma, est mort",
     "matiere_modele": "culture-divertissement",
-    "doublon_de": "clint-eastwood-legende-du-cinema-americain-est-mort-a-l-age-",
     "theme_v": 3,
     "theme": "Cinéma et séries",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "doublon_de": "clint-eastwood-legende-du-cinema-americain-est-mort-a-l-age-"
    },
    {
     "id": "over-31-dead-100-injured-in-new-peru-mudslide-amid-el-nino-r",
@@ -541,10 +547,10 @@
     "en_clair": "Un glissement de terrain au Pérou a tué plus de 31 personnes et blessé 100 autres, dont des passagers de bus. Ces pluies liées à El Niño aggravent les risques de catastrophes naturelles dans la région.",
     "titre_court": "Glissement de terrain au Pérou fait plus de 31 morts",
     "matiere_modele": "international",
-    "doublon_de": "at-least-31-dead-in-new-peru-mudslide-linked-to-el-ni-o",
     "theme_v": 3,
     "theme": "Climat et météo",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "doublon_de": "at-least-31-dead-in-new-peru-mudslide-linked-to-el-ni-o"
    },
    {
     "id": "clint-eastwood-iconic-movie-star-and-oscar-winning-director-",
@@ -590,25 +596,33 @@
      "Dec 22 - Clint Eastwood, who defined movie-screen machismo portraying steely characters such as Dirty Harry and \\\"the Man with No Name\\\" before becoming an Oscar-winning director, has died at the age of 96."
     ],
     "contexte": "",
-    "recent": "2026-12-23T10:17:02+00:00",
+    "recent": "2026-12-23T10:12:04+00:00",
     "date": "2026-12-23",
     "couverture": {
      "etat": "non",
      "raison": "fait"
     },
     "note": 3,
+    "importance": "haute",
+    "une": false,
     "titre_fr": "Clint Eastwood, acteur et réalisateur oscarisé, meurt à 96 ans",
-    "titre_court": "Clint Eastwood meurt à 96 ans",
+    "domaine_revu": true,
     "en_clair": "Clint Eastwood, acteur et réalisateur oscarisé, est mort à 96 ans. Il laisse une œuvre majeure du cinéma américain, de ses rôles de cow-boy à ses films récompensés.",
+    "titre_court": "Clint Eastwood meurt à 96 ans",
     "matiere_modele": "culture-divertissement",
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "force": 2,
+     "importance": 56
+    },
+    "theme_v": 3,
     "theme": "Cinéma et séries",
     "theme_origine": "modele",
-    "domaine_revu": true,
     "image": "https://www.aljazeera.com/wp-content/uploads/2026/12/afp_6b2b4ad27cc8-1797999314.jpg?resize=1920%2C1440",
     "image_source": "Al Jazeera",
-    "doublon_de": "clint-eastwood-legende-du-cinema-americain-est-mort-a-l-age-",
-    "importance": "haute",
-    "une": false
+    "doublon_de": "clint-eastwood-legende-du-cinema-americain-est-mort-a-l-age-"
    },
    {
     "id": "proces-de-la-mort-du-footballeur-diego-maradona-dix-neuf-et-",
@@ -709,10 +723,10 @@
     "en_clair": "Les corps de quatre Casques bleus népalais tués par des tirs israéliens dans la zone démilitarisée du Golan sont arrivés au Népal. Israël a promis de modifier ses règles d'engagement, tandis que des enquêtes sont en cours.",
     "titre_court": "Corps de quatre Casques bleus tués par Israël arrivent au Népal",
     "matiere_modele": "international",
-    "doublon_de": "nepal-receives-bodies-of-four-un-peacekeepers-killed-in-isra",
     "theme_v": 3,
     "theme": "Proche-Orient",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "doublon_de": "nepal-receives-bodies-of-four-un-peacekeepers-killed-in-isra"
    },
    {
     "id": "clint-eastwood-acteur-et-realisateur-a-la-carriere-hors-norm",
@@ -772,11 +786,6 @@
     ],
     "liens": [
      {
-      "source": "La Libre (Belgique)",
-      "url": "https://www.lalibre.be/culture/cinema/2026/12/23/un-cineaste-legendaire-mais-aussi-un-ami-pas-dautre-comme-lui-hollywood-rend-hommage-a-clint-eastwood-decede-a-96-ans-E5QV27NVSVGBBHGI377MDGS2OU/",
-      "titre": "”Un cinéaste légendaire, mais aussi un ami”, “Pas d’autre comme lui” : Hollywood rend hommage à Clint Eastwood décédé à 96 ans"
-     },
-     {
       "source": "Allociné",
       "url": "https://www.allocine.fr/article/fichearticle_gen_carticle=1000238558.html",
       "titre": "\"Des Clint Eastwood, il n’y en avait pas deux\" : Arnold Schwarzenegger, Steven Spielberg, Dwayne Johnson.... Hollywood rend hommage au mythe"
@@ -785,34 +794,46 @@
       "source": "France Culture",
       "url": "https://www.radiofrance.fr/franceculture/podcasts/la-revue-de-presse-internationale/la-revue-de-presse-internationale-emission-du-mercredi-23-decembre-2026-6425108",
       "titre": "La presse internationale rend hommage à Clint Eastwood"
+     },
+     {
+      "source": "La Libre (Belgique)",
+      "url": "https://www.lalibre.be/culture/cinema/2026/12/23/un-cineaste-legendaire-mais-aussi-un-ami-pas-dautre-comme-lui-hollywood-rend-hommage-a-clint-eastwood-decede-a-96-ans-E5QV27NVSVGBBHGI377MDGS2OU/",
+      "titre": "”Un cinéaste légendaire, mais aussi un ami”, “Pas d’autre comme lui” : Hollywood rend hommage à Clint Eastwood décédé à 96 ans"
      }
     ],
     "extraits": [
-     "Les hommages affluent de l’autre côté de l’Atlantique, qui vient de perdre l’une de ses légendes. ...",
      "De Steven Spielberg à Arnold Schwarzenegger en passant pas Morgan Freeman et Hilary Swank, le tout-Hollywood rend hommage au légendaire Clint Eastwood, mort à l'âge de 96 ans.",
-     "L'acteur et réalisateur américain est décédé ce mercredi en Californie, aux États-Unis. Il avait 96 ans. La presse du monde entier salue Clint Eastwood et l'empreinte qu'il a laissée dans le cinéma."
+     "L'acteur et réalisateur américain est décédé ce mercredi en Californie, aux États-Unis. Il avait 96 ans. La presse du monde entier salue Clint Eastwood et l'empreinte qu'il a laissée dans le cinéma.",
+     "Les hommages affluent de l’autre côté de l’Atlantique, qui vient de perdre l’une de ses légendes. ..."
     ],
     "contexte": "",
-    "recent": "2026-12-23T10:11:34+00:00",
+    "recent": "2026-12-23T10:20:40+01:00",
     "date": "2026-12-23",
     "couverture": {
      "etat": "non",
      "raison": "fait"
     },
     "note": 4,
-    "image": "https://www.lalibre.be/resizer/v2/GL3KP3H2O5C2NJE6ED6IHDINIE.jpg?auth=643a2e7a24e20b57863a0f4bafc52cac69e7f9a90d7587b177b304dd0f817371&smart=true&width=1200&height=800",
-    "image_source": "La Libre (Belgique)",
-    "titre_fr": "Hollywood rend hommage à Clint Eastwood, décédé à 96 ans",
-    "domaine_revu": true,
-    "theme": "Cinéma et séries",
-    "theme_origine": "modele",
-    "theme_v": 3,
-    "doublon_de": "clint-eastwood-legende-du-cinema-americain-est-mort-a-l-age-",
+    "image": "https://fr.web.img6.acsta.net/img/00/da/00da722473a80e825797611b5458d840.jpg",
+    "image_source": "Allociné",
     "importance": "haute",
     "une": false,
-    "en_clair": "De nombreuses personnalités d'Hollywood, comme Steven Spielberg et Arnold Schwarzenegger, rendent hommage à Clint Eastwood, décédé à 96 ans. Ils saluent sa légende et son amitié, soulignant son empreinte unique dans le cinéma.",
+    "domaine_revu": true,
+    "titre_fr": "Hollywood rend hommage à Clint Eastwood, mort à 96 ans",
+    "en_clair": "De nombreuses stars d'Hollywood, dont Steven Spielberg et Arnold Schwarzenegger, rendent hommage à Clint Eastwood, décédé à 96 ans. Ces témoignages soulignent l'empreinte unique qu'il a laissée dans le cinéma.",
     "titre_court": "Hollywood rend hommage à Clint Eastwood",
-    "matiere_modele": "culture-divertissement"
+    "matiere_modele": "culture-divertissement",
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "force": 2,
+     "importance": 12
+    },
+    "theme_v": 3,
+    "theme": "Cinéma et séries",
+    "theme_origine": "modele",
+    "doublon_de": "clint-eastwood-legende-du-cinema-americain-est-mort-a-l-age-"
    },
    {
     "id": "cachets-d-acteur-societe-de-production-investissements-immob",
@@ -858,10 +879,10 @@
     "en_clair": "L'acteur et réalisateur Clint Eastwood a constitué un patrimoine estimé à 400 millions de dollars en soixante-dix ans de carrière. Cette fortune provient de ses cachets, de sa société de production et d'investissements immobiliers.",
     "titre_court": "Clint Eastwood laisse une fortune de 400 millions de dollars",
     "matiere_modele": "culture-divertissement",
-    "doublon_de": "clint-eastwood-legende-du-cinema-americain-est-mort-a-l-age-",
     "theme_v": 3,
     "theme": "Cinéma et séries",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "doublon_de": "clint-eastwood-legende-du-cinema-americain-est-mort-a-l-age-"
    },
    {
     "id": "steven-spielberg-leads-tributes-to-pal-clint-eastwood",
@@ -877,11 +898,6 @@
     ],
     "liens": [
      {
-      "source": "RTE (Irlande)",
-      "url": "https://www.rte.ie/entertainment/2026/1223/1603866-clint-eastwood-tributes/",
-      "titre": "Steven Spielberg leads tributes to 'pal' Clint Eastwood"
-     },
-     {
       "source": "The Hollywood Reporter",
       "url": "https://www.hollywoodreporter.com/movies/movie-news/steven-spielberg-remembers-clint-eastwood-tribute-1236782792/",
       "titre": "Steven Spielberg Pays Tribute to “My Pal” Clint Eastwood: “He Made Some of the Best Movies of the Past 55 Years”"
@@ -890,12 +906,17 @@
       "source": "Rolling Stone",
       "url": "https://www.rollingstone.com/tv-movies/tv-movie-lists/clint-eastwood-25-essential-movies-197838/",
       "titre": "Clint Eastwood: 25 Essential Movies"
+     },
+     {
+      "source": "RTE (Irlande)",
+      "url": "https://www.rte.ie/entertainment/2026/1223/1603866-clint-eastwood-tributes/",
+      "titre": "Steven Spielberg leads tributes to 'pal' Clint Eastwood"
      }
     ],
     "extraits": [
-     "Steven Spielberg led tributes to his 'pal' Clint Eastwood after the veteran actor and director's death aged 96.",
      "The pair produced the Oscar-nominated World War II dramas ‘Flags of Our Fathers’ and ‘Letters From Iwo Jima.’",
-     "From A Fistful of Dollars to The Mule — our picks for the best of Eastwood, in front of and behind the camera"
+     "From A Fistful of Dollars to The Mule — our picks for the best of Eastwood, in front of and behind the camera",
+     "Steven Spielberg led tributes to his 'pal' Clint Eastwood after the veteran actor and director's death aged 96."
     ],
     "contexte": "",
     "recent": "2026-12-23T09:43:30+01:00",
@@ -907,38 +928,44 @@
     "note": 4,
     "image": "https://www.rte.ie/images/00259025-800.jpg",
     "image_source": "RTE (Irlande)",
-    "titre_fr": "Steven Spielberg rend hommage à son « pote » Clint Eastwood",
-    "domaine_revu": true,
-    "theme": "Cinéma et séries",
-    "theme_origine": "modele",
-    "theme_v": 3,
-    "doublon_de": "clint-eastwood-legende-du-cinema-americain-est-mort-a-l-age-",
     "importance": "haute",
     "une": false,
-    "en_clair": "Steven Spielberg a rendu hommage à Clint Eastwood, qu'il qualifie de « pote », après sa mort à 96 ans. Les deux cinéastes ont collaboré sur des films comme « Mémoires de nos pères ».",
-    "titre_court": "Spielberg rend hommage à son pote Eastwood",
-    "matiere_modele": "culture-divertissement"
+    "titre_fr": "Steven Spielberg rend hommage à son « pote » Clint Eastwood",
+    "domaine_revu": true,
+    "en_clair": "Steven Spielberg a rendu hommage à son « pote » Clint Eastwood, acteur et réalisateur mort à 96 ans. Spielberg salue l'homme qui a réalisé certains des meilleurs films des 55 dernières années.",
+    "titre_court": "Spielberg rend hommage à son ami Eastwood",
+    "matiere_modele": "culture-divertissement",
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "force": 2,
+     "importance": 20
+    },
+    "theme_v": 3,
+    "theme": "Cinéma et séries",
+    "theme_origine": "modele",
+    "doublon_de": "clint-eastwood-legende-du-cinema-americain-est-mort-a-l-age-"
    },
    {
     "id": "les-etats-unis-menent-des-exercices-militaires-pres-de-cuba-",
     "titre": "Les États-Unis mènent des exercices militaires près de Cuba sur fond de tensions accrues",
     "domaine": "international",
-    "score": 70.5,
+    "score": 73.0,
     "medias": [
      "20 Minutes",
+     "Euronews",
      "France 24",
      "France Info",
      "Korea Times",
+     "La Libre",
      "Le Devoir",
      "Le Monde",
-     "Radio-Canada"
+     "RTE",
+     "Radio-Canada",
+     "Straits Times"
     ],
     "liens": [
-     {
-      "source": "Le Devoir (Québec)",
-      "url": "https://www.ledevoir.com/monde/ameriques/1034387/washington-annonce-mener-exercices-militaires-pres-cuba-fond-tensions-accrues",
-      "titre": "Les États-Unis mènent des exercices militaires près de Cuba sur fond de tensions accrues"
-     },
      {
       "source": "Le Monde",
       "url": "https://www.lemonde.fr/international/article/2026/12/22/washington-annonce-mener-des-exercices-militaires-pres-de-cuba-sur-fond-de-tensions-accrues-entre-les-deux-etats_6824554_3210.html",
@@ -951,12 +978,11 @@
      }
     ],
     "extraits": [
-     "Le président cubain promet «l’enfer sur terre» à quiconque attaquerait l’île.",
      "Depuis la capture du président vénézuélien, Nicolas Maduro, en janvier, Donald Trump accroît la pression sur l’île, située à 150 kilomètres des côtes floridiennes. Des médias américains pensent qu’il pourrait y envoyer d",
      "Ces opérations ont lieu mardi dans les Caraïbes, à proximité de la base navale américaine de Guantanamo à Cuba, selon le commandement américain de la région."
     ],
-    "contexte": "Le 23 décembre 2026, les États-Unis ont annoncé mener des exercices militaires dans les Caraïbes, près de la base navale de Guantanamo à Cuba.",
-    "recent": "2026-12-23T10:17:02+00:00",
+    "contexte": "Le 22 décembre 2026, les forces américaines ont lancé des exercices militaires dans les Caraïbes, près de la base navale de Guantanamo à Cuba.",
+    "recent": "2026-12-23T07:52:04+00:00",
     "date": "2026-12-23",
     "couverture": {
      "etat": "prevu",
@@ -966,23 +992,22 @@
     "note": 4,
     "image": "https://img.lemde.fr/2026/12/22/458/0/5500/2750/644/322/60/0/ba4730f_upload-1-lu1zajipra2u-2026-05-22t142923z-709989095-rc2bela7qlir-rtrmadp-3-cuba-crisis-protest.JPG",
     "image_source": "Le Monde",
-    "titre_fr": "Les États-Unis mènent des exercices militaires près de Cuba sur fond de tensions accrues",
+    "titre_fr": "Les États-Unis mènent des exercices militaires près de Cuba sur fond de tensions",
+    "titre_court": "Exercices militaires américains près de Cuba",
+    "en_clair": "Les États-Unis ont annoncé des exercices militaires près de Cuba, à proximité de la base de Guantanamo. Ces manœuvres accroissent la pression sur l'île, dans un contexte de tensions bilatérales accrues.",
+    "matiere_modele": "international",
     "theme": "Trump et États-Unis",
     "theme_origine": "modele",
     "doublon_de": "cuba-les-etats-unis-entament-des-exercices-militaires-pres-d",
     "importance": "haute",
-    "une": false,
-    "en_clair": "Les États-Unis mènent des exercices militaires dans les Caraïbes, près de Cuba, et annoncent de nouvelles sanctions. Le président cubain promet « l'enfer sur terre » à quiconque attaquerait l'île, alors que les tensions s'accroissent.",
-    "titre_court": "Exercices militaires américains près de Cuba",
-    "matiere_modele": "international"
+    "une": false
    },
    {
     "id": "who-chief-says-violence-could-prolong-congo-s-ebola-outbreak",
     "titre": "WHO chief says violence could prolong Congo's Ebola outbreak until vaccines, treatments are ready",
-    "domaine": "sciences-environnement",
+    "domaine": "international",
     "score": 68.3,
     "medias": [
-     "BBC",
      "Nations unies",
      "The Hindu"
     ],
@@ -996,42 +1021,37 @@
       "source": "Nations unies (en)",
       "url": "https://news.un.org/feed/view/en/story/2026/12/1169037",
       "titre": "‘We need peace to stop Ebola’: WHO chief warns of violence in DR Congo"
-     },
-     {
-      "source": "BBC World",
-      "url": "https://www.bbc.co.uk/news/videos/cqm22nj0zl2no?at_medium=RSS&at_campaign=rss",
-      "titre": "Inside the fight to stop Ebola spreading in DR Congo"
      }
     ],
     "extraits": [
      "Since the Ebola outbreak was declared in May, more than 13,500 people have been infected, half of whom have died, according to Congolese government data",
      "Violence in eastern Democratic Republic of the Congo (DRC) is putting lives at risk and undermining efforts to contain the Ebola outbreak, the head of the UN World Health Organization (WHO) warned earlier on Sunday, call"
     ],
-    "contexte": "Depuis mai 2026, l'épidémie d'Ebola en RDC a infecté plus de 13 500 personnes, dont la moitié sont décédées, selon les données du gouvernement congolais.",
+    "contexte": "",
     "recent": "2026-12-23T13:36:05+05:30",
     "date": "2026-12-23",
     "couverture": {
      "etat": "non",
-     "raison": "fait"
+     "raison": "stock"
     },
-    "note": 4,
+    "note": 3,
     "image": "https://th-i.thgim.com/public/incoming/gke9w5/article71841076.ece/alternates/LANDSCAPE_1200/Congo_Ebola_351_6.jpg",
     "image_source": "The Hindu",
-    "titre_fr": "Le chef de l'OMS prévient que la violence pourrait prolonger l'épidémie d'Ebola au Congo",
+    "titre_fr": "L'OMS craint que la violence ne prolonge l'épidémie d'Ebola au Congo",
+    "titre_court": "Violence au Congo pourrait prolonger Ebola",
+    "en_clair": "Le chef de l'OMS a averti que la violence en République démocratique du Congo pourrait prolonger l'épidémie d'Ebola. Depuis mai, plus de 13 500 personnes ont été infectées.",
+    "matiere_modele": "international",
     "theme": "Épidémie Ebola en RDC",
     "theme_origine": "modele",
-    "importance": "haute",
+    "importance": "normale",
     "une": false,
-    "en_clair": "Le chef de l'OMS a averti que la violence dans l'est de la République démocratique du Congo pourrait prolonger l'épidémie d'Ebola. Depuis mai, plus de 13 500 personnes ont été infectées, et la moitié sont mortes.",
-    "titre_court": "La violence pourrait prolonger l'épidémie d'Ebola au Congo",
-    "matiere_modele": "international",
-    "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
      "force": 3,
-     "importance": 12
-    }
+     "importance": 8
+    },
+    "climat_ia": true
    },
    {
     "id": "loi-du-30-novembre-2026-visant-a-exercer-l-acces-a-l-emploi-",
@@ -1092,30 +1112,23 @@
     "score": 68.3,
     "medias": [
      "Euractiv",
-     "Foreign Policy",
-     "RTBF",
-     "Toute l'Europe"
+     "Foreign Policy"
     ],
     "liens": [
-     {
-      "source": "Euractiv",
-      "url": "https://www.rapporteur.com/opinion/russias-shadow-army-is-europes-next-security-problem/",
-      "titre": "Russia’s shadow army is Europe’s next security problem"
-     },
      {
       "source": "Foreign Policy",
       "url": "https://foreignpolicy.com/2026/12/22/europe-russia-security-deal-ukraine-peace/",
       "titre": "Europe Has Plans for a Security Deal With Russia"
      },
      {
-      "source": "RTBF (Belgique)",
-      "url": "https://www.rtbf.be/article/de-l-estonie-a-la-serbie-comment-vladimir-poutine-mene-une-guerre-de-l-ombre-pour-preserver-l-influence-russe-en-europe-11832946",
-      "titre": "De l’Estonie à la Serbie, comment Vladimir Poutine mène une guerre de l’ombre pour préserver l’influence russe en Europe"
+      "source": "Euractiv",
+      "url": "https://www.rapporteur.com/opinion/russias-shadow-army-is-europes-next-security-problem/",
+      "titre": "Russia’s shadow army is Europe’s next security problem"
      }
     ],
     "extraits": [
-     "Europe must prepare for the risks of a militarised, criminalised and traumatised Russia",
-     "But not at any cost."
+     "But not at any cost.",
+     "Europe must prepare for the risks of a militarised, criminalised and traumatised Russia"
     ],
     "contexte": "",
     "recent": "2026-12-23T03:00:40+00:00",
@@ -1124,24 +1137,24 @@
      "etat": "non",
      "raison": "stock"
     },
-    "note": 3,
-    "image": "https://www.rapporteur.com/content/uploads/2026/12/BT1-7.jpg",
-    "image_source": "Euractiv",
-    "titre_fr": "L'armée de l'ombre de la Russie, prochain problème de sécurité pour l'Europe",
+    "note": 1,
+    "image": "https://foreignpolicy.com/wp-content/uploads/2026/12/GettyImages-2309285082.jpg",
+    "image_source": "Foreign Policy",
+    "titre_fr": "L'armée de l'ombre de la Russie est le prochain problème de sécurité pour l'Europe",
+    "titre_court": "L'armée de l'ombre russe menace l'Europe",
+    "en_clair": "L'armée de l'ombre de la Russie est présentée comme le prochain problème de sécurité pour l'Europe. L'Europe doit se préparer aux risques d'une Russie militarisée, criminalisée et traumatisée.",
+    "matiere_modele": "international",
     "theme": "Ukraine et Russie",
     "theme_origine": "modele",
     "importance": "normale",
     "une": false,
-    "en_clair": "L'Europe doit se préparer aux risques d'une Russie militarisée, criminalisée et traumatisée. Cela implique de ne pas accepter n'importe quel accord de sécurité avec Moscou.",
-    "titre_court": "L'armée de l'ombre russe menace l'Europe",
-    "matiere_modele": "international",
-    "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
      "force": 3,
-     "importance": 16
-    }
+     "importance": 8
+    },
+    "climat_ia": true
    },
    {
     "id": "how-to-watch-inter-milan-vs-lazio-free-streams-tv-channels-k",
@@ -1154,14 +1167,14 @@
     ],
     "liens": [
      {
-      "source": "TechRadar",
-      "url": "https://www.techradar.com/entertainment/football/inter-milan-vs-lazio-free-supercoppa-italiana-final-2026-free",
-      "titre": "How to watch Inter Milan vs Lazio: Free streams, TV channels & kick-off time for Supercoppa Italiana Final 2026, team news"
-     },
-     {
       "source": "Banque centrale européenne",
       "url": "https://www.ecb.europa.eu//press/inter/date/2026/html/ecb.in261209~58445ec832.en.html",
       "titre": "Frank Elderson: Interview with Milano Finanza"
+     },
+     {
+      "source": "TechRadar",
+      "url": "https://www.techradar.com/entertainment/football/inter-milan-vs-lazio-free-supercoppa-italiana-final-2026-free",
+      "titre": "How to watch Inter Milan vs Lazio: Free streams, TV channels & kick-off time for Supercoppa Italiana Final 2026, team news"
      }
     ],
     "extraits": [
@@ -1177,34 +1190,31 @@
     "note": 1,
     "image": "https://cdn.mos.cms.futurecdn.net/yEHwDEtynaezjs2XzWBXDf-1920-80.jpg",
     "image_source": "TechRadar",
-    "titre_fr": "Finale de la Supercoppa Italiana : comment regarder Inter Milan-Lazio en direct",
-    "domaine_revu": true,
+    "titre_fr": "Football : Inter Milan affronte la Lazio en finale de la Supercoupe d'Italie 2026",
+    "titre_court": "Inter Milan-Lazio en finale de Supercoupe",
+    "en_clair": "Inter Milan et la Lazio s'affrontent en finale de la Supercoupe d'Italie 2026. Le match est diffusé en direct et accessible en streaming.",
+    "matiere_modele": "sport",
     "theme": "Football",
     "theme_origine": "modele",
+    "domaine_revu": true,
     "doublon_de": "inter-milan-lazio-rome-les-romains-s-offrent-la-supercoupe-d",
     "importance": "normale",
-    "une": false,
-    "en_clair": "La finale de la Supercoppa Italiana 2026 oppose l'Inter Milan à la Lazio. Le match est diffusé en direct et accessible gratuitement en ligne depuis n'importe où dans le monde.",
-    "titre_court": "Supercoppa Italiana : Inter Milan-Lazio en direct",
-    "matiere_modele": "sport"
+    "une": false
    },
    {
     "id": "egypte-une-tombe-liee-a-la-famille-de-ramses-ii-decouverte-a",
     "titre": "Egypte : une tombe liée à la famille de Ramsès II découverte au sud du Caire",
     "domaine": "culture-divertissement",
-    "score": 67.7,
+    "score": 83.5,
     "medias": [
      "BBC",
+     "Engadget",
      "France 24",
      "Le Monde",
+     "Phys.org",
      "RFI"
     ],
     "liens": [
-     {
-      "source": "France 24",
-      "url": "https://www.france24.com/fr/vid%C3%A9o/20261222-egypte-une-tombe-li%C3%A9e-%C3%A0-la-famille-de-rams%C3%A8s-ii-d%C3%A9couverte-au-sud-du-caire",
-      "titre": "Egypte : une tombe liée à la famille de Ramsès II découverte au sud du Caire"
-     },
      {
       "source": "Le Monde",
       "url": "https://www.lemonde.fr/international/video/2026/12/22/egypte-a-la-decouverte-d-une-tombe-liee-a-la-famille-de-ramses-ii_6824520_3210.html",
@@ -1217,31 +1227,30 @@
      }
     ],
     "extraits": [
-     "Des archéologues ont révélé au sud du Caire une tombe liée à la famille royale de l'un des pharaons les plus illustres de l'Égypte antique, Ramsès II, a annoncé le gouvernement.",
      "La mise au jour a eu lieu à Saqqara, l’un des sites archéologiques les plus importants du pays, situé dans le gouvernorat de Gizeh, à environ 30 kilomètres au sud de la capitale.",
      "Cette découverte – qui semble inclure les sarcophages du prince héritier Khâemouaset, fils du célèbre pharaon, et de sa mère – a eu lieu à Saqqara, à une trentaine de kilomètres au sud du Caire."
     ],
     "contexte": "",
-    "recent": "2026-12-22T16:28:52+00:00",
-    "date": "2026-12-22",
+    "recent": "2026-12-22T21:40:01-05:00",
+    "date": "2026-12-23",
     "couverture": {
      "etat": "non",
      "raison": "fait"
     },
     "note": 2,
-    "image": "https://s.france24.com/media/display/b5e68d14-fdee-11f1-82e5-b345180e84f4/w:1024/p:16x9/FR-20261222-101254-101425-CS.jpg",
-    "image_source": "France 24",
-    "titre_fr": "Égypte : une tombe liée à la famille de Ramsès II découverte à Saqqara",
+    "image": "https://img.lemde.fr/2026/12/21/343/0/3200/1600/644/322/60/0/ed1d660_ftp-1-ldvvcwy967vi-afp-e36n8ud.jpg",
+    "image_source": "Le Monde",
+    "titre_fr": "Egypte : une tombe liée à la famille de Ramsès II découverte à Saqqara",
+    "titre_court": "Tombe de la famille de Ramsès II découverte en Egypte",
+    "en_clair": "Une tombe contenant les sarcophages du prince Khâemouaset et de sa mère a été découverte à Saqqara, près du Caire. Cette découverte exceptionnelle éclaire la vie de la famille du célèbre pharaon Ramsès II.",
+    "matiere_modele": "culture-divertissement",
+    "theme_origine": "modele",
     "domaine_revu": true,
     "theme": "",
-    "theme_origine": "modele",
     "theme_v": 3,
     "doublon_de": "egypte-a-la-decouverte-d-une-tombe-liee-a-la-famille-de-rams",
-    "importance": "normale",
-    "une": false,
-    "en_clair": "Des archéologues ont mis au jour une tombe liée à la famille royale de Ramsès II à Saqqara, au sud du Caire. Cette découverte inclut les sarcophages du prince héritier Khâemouaset et de sa mère.",
-    "titre_court": "Tombe de la famille de Ramsès II découverte en Égypte",
-    "matiere_modele": "sciences-environnement"
+    "importance": "haute",
+    "une": false
    },
    {
     "id": "zelenskyy-claims-first-successful-strike-on-a-russian-target",
@@ -1256,14 +1265,14 @@
     ],
     "liens": [
      {
-      "source": "The Hindu",
-      "url": "https://www.thehindu.com/news/international/zelenskyy-claims-first-successful-strike-on-a-russian-target-using-a-ukrainian-ballistic-missile/article71846424.ece",
-      "titre": "Zelenskyy claims first successful strike on a Russian target using a Ukrainian ballistic missile"
-     },
-     {
       "source": "BBC World",
       "url": "https://www.bbc.co.uk/news/videos/c9lyylzgen4xo?at_medium=RSS&at_campaign=rss",
       "titre": "What we know about Ukraine's new ballistic missile"
+     },
+     {
+      "source": "The Hindu",
+      "url": "https://www.thehindu.com/news/international/zelenskyy-claims-first-successful-strike-on-a-russian-target-using-a-ukrainian-ballistic-missile/article71846424.ece",
+      "titre": "Zelenskyy claims first successful strike on a Russian target using a Ukrainian ballistic missile"
      },
      {
       "source": "Kyiv Independent",
@@ -1272,12 +1281,12 @@
      }
     ],
     "extraits": [
-     "Ukraine has raced to develop its capabilities since Russia's full-scale invasion nearly five years ago",
      "President Zelensky claims a ballistic missile developed in the country hit a Russian target successfully for the first time.",
+     "Ukraine has raced to develop its capabilities since Russia's full-scale invasion nearly five years ago",
      "Fire Point confirmed on Dec. 22 that Ukrainian forces had struck a Russian command post and a drone unit's deployment site in the Russian-occupied part of Kherson Oblast."
     ],
-    "contexte": "Le 22 décembre 2026, le président ukrainien Volodymyr Zelensky a annoncé que l'Ukraine avait frappé une cible russe avec un missile balistique de fabrication locale pour la première fois.",
-    "recent": "2026-12-23T10:17:02+00:00",
+    "contexte": "Le 22 décembre 2026, le président ukrainien Volodymyr Zelensky annonce que l'Ukraine a utilisé pour la première fois un missile balistique de fabrication nationale contre une cible russe.",
+    "recent": "2026-12-23T08:32:04+00:00",
     "date": "2026-12-23",
     "couverture": {
      "etat": "file",
@@ -1285,18 +1294,25 @@
      "titre": "Le missile balistique ukrainien peut-il changer le cours de la guerre contre la Russie ?"
     },
     "note": 4,
-    "image": "https://th-i.thgim.com/public/incoming/mixnte/article71846455.ece/alternates/LANDSCAPE_1200/Belgium_EU_Ukraine_7_38.jpg",
-    "image_source": "The Hindu",
-    "titre_fr": "Volodymyr Zelensky annonce le premier tir réussi d'un missile balistique ukrainien",
-    "theme": "Ukraine et Russie",
-    "theme_origine": "modele",
-    "theme_v": 3,
-    "doublon_de": "ukraine-hit-first-russian-target-with-homegrown-ballistic-mi",
+    "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/c52d/live/4c430a20-fe40-11f1-b462-6bbda1ac84cb.jpg",
+    "image_source": "BBC World",
     "importance": "haute",
     "une": false,
-    "en_clair": "Le président ukrainien affirme qu'un missile balistique développé dans le pays a touché une cible russe pour la première fois. Cette frappe marque une avancée dans la capacité de défense ukrainienne face à l'invasion russe.",
+    "titre_fr": "Zelensky annonce le premier tir réussi d'un missile balistique ukrainien contre une cible russe",
+    "en_clair": "Le président Zelensky a annoncé qu'un missile balistique développé en Ukraine a touché une cible russe pour la première fois. Cette frappe marque une avancée dans l'autonomie militaire ukrainienne face à l'invasion russe.",
     "titre_court": "Premier tir réussi d'un missile balistique ukrainien",
-    "matiere_modele": "international"
+    "matiere_modele": "international",
+    "climat": {
+     "sens": "on",
+     "facteur": "avis du modèle",
+     "force": 2,
+     "importance": 16
+    },
+    "theme_v": 3,
+    "theme": "Ukraine et Russie",
+    "theme_origine": "modele",
+    "climat_ia": true,
+    "doublon_de": "ukraine-hit-first-russian-target-with-homegrown-ballistic-mi"
    },
    {
     "id": "some-thais-deceived-into-fighting-for-russia-others-voluntee",
@@ -1344,10 +1360,10 @@
     "importance": "normale",
     "une": false,
     "titre_fr": "Certains Thaïlandais trompés pour combattre pour la Russie, d’autres volontaires : ministre des Affaires étrangères",
-    "doublon_de": "some-thais-went-voluntarily-to-fight-for-russia-foreign-mini",
     "theme_v": 3,
     "theme": "Ukraine et Russie",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "doublon_de": "some-thais-went-voluntarily-to-fight-for-russia-foreign-mini"
    },
    {
     "id": "tens-of-thousands-of-hezbollah-supporters-stage-mass-protest",
@@ -1362,40 +1378,46 @@
     ],
     "liens": [
      {
-      "source": "BBC",
-      "url": "https://www.bbc.co.uk/news/articles/cq3dd9xlz8x9o?at_medium=RSS&at_campaign=rss",
-      "titre": "Tens of thousands of Hezbollah supporters stage mass protest in central Beirut"
-     },
-     {
       "source": "BBC World",
       "url": "https://www.bbc.co.uk/news/videos/cqkgg2n19l4ro?at_medium=RSS&at_campaign=rss",
       "titre": "Hezbollah supporters protest in Beirut amid stand-off with Lebanese government"
+     },
+     {
+      "source": "BBC",
+      "url": "https://www.bbc.co.uk/news/articles/cq3dd9xlz8x9o?at_medium=RSS&at_campaign=rss",
+      "titre": "Tens of thousands of Hezbollah supporters stage mass protest in central Beirut"
      }
     ],
     "extraits": [
-     "The protest by the armed group's supporters comes amid the worst confrontation with the Lebanese state in almost two decades.",
-     "More than 150,000 Hezbollah supporters took part in the protest, AFP news agency reported, citing an unnamed security source."
+     "More than 150,000 Hezbollah supporters took part in the protest, AFP news agency reported, citing an unnamed security source.",
+     "The protest by the armed group's supporters comes amid the worst confrontation with the Lebanese state in almost two decades."
     ],
-    "contexte": "Le 23 décembre 2026, des dizaines de milliers de partisans du Hezbollah ont manifesté à Beyrouth, avec plus de 150 000 participants selon l'AFP. Les manifestants ont bloqué des routes et des ponts, paralysant la capitale.",
+    "contexte": "",
     "recent": "2026-12-23T13:02:45+05:30",
     "date": "2026-12-23",
     "couverture": {
      "etat": "non",
-     "raison": "fait",
-     "ref_ecartee": "Le Hezbollah peut-il faire tomber le gouvernement libanais par la rue ?"
+     "raison": "stock"
     },
-    "note": 4,
-    "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/b7b1/live/0cedb9d0-fc77-11f1-857b-116d6e26972c.jpg",
-    "image_source": "BBC",
+    "note": 3,
+    "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/a9c1/live/af438ed0-fc8b-11f1-83aa-1be806eb3ef7.jpg",
+    "image_source": "BBC World",
     "titre_fr": "Des dizaines de milliers de partisans du Hezbollah manifestent à Beyrouth",
+    "titre_court": "Partisans du Hezbollah manifestent à Beyrouth",
+    "en_clair": "Plus de 150 000 partisans du Hezbollah ont manifesté à Beyrouth. Ce rassemblement intervient dans un contexte de confrontation inédite avec l'État libanais.",
+    "matiere_modele": "international",
     "theme": "Proche-Orient",
     "theme_origine": "modele",
-    "doublon_de": "at-major-beirut-rally-hezbollah-chief-says-protest-movement-",
-    "importance": "haute",
+    "importance": "normale",
     "une": false,
-    "en_clair": "Plus de 150 000 partisans du Hezbollah ont manifesté dans le centre de Beyrouth. Ce rassemblement intervient dans le cadre d'une confrontation inédite avec l'État libanais depuis près de vingt ans.",
-    "titre_court": "Manifestation massive du Hezbollah à Beyrouth",
-    "matiere_modele": "international"
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "force": 2,
+     "importance": 16
+    },
+    "climat_ia": true,
+    "doublon_de": "at-major-beirut-rally-hezbollah-chief-says-protest-movement-"
    },
    {
     "id": "us-homeland-security-orders-somali-refugees-to-leave-country",
@@ -1430,14 +1452,15 @@
      "Over 4,000 legally admitted Somali refugees face February deadline to self-deport or risk immediate removal, DHS warns.",
      "A new lawsuit sought to block the move as unconstitutional."
     ],
-    "contexte": "",
+    "contexte": "Le 23 décembre 2026, le Département de la Sécurité intérieure (DHS) américain, dirigé par Markwayne Mullin, a ordonné à plus de 4 000 réfugiés somaliens légalement admis de quitter le pays avant le 15 février 2027, sous peine d'expulsion.",
     "recent": "2026-12-23T04:54:18+00:00",
     "date": "2026-12-23",
     "couverture": {
-     "etat": "non",
-     "raison": "stock"
+     "etat": "file",
+     "date": null,
+     "titre": "Les États-Unis veulent expulser 4 400 Somaliens : la décision de Rubio va-t-elle tenir ?"
     },
-    "note": 3,
+    "note": 4,
     "image": "https://i.guim.co.uk/img/media/21262d0150b1ff49c98c4436a17c34bfbaa2b330/504_0_3724_2979/master/3724.jpg?width=140&quality=85&auto=format&fit=max&s=ae9f8fd558f221cba0ef01d83f6a65e7",
     "image_source": "The Guardian",
     "titre_fr": "Les États-Unis ordonnent aux réfugiés somaliens de quitter le pays sous peine d'expulsion",
@@ -1446,9 +1469,16 @@
     "matiere_modele": "international",
     "theme": "Trump et États-Unis",
     "theme_origine": "modele",
-    "doublon_de": "us-says-all-somali-refugees-must-leave-by-february-15-or-fac",
-    "importance": "normale",
-    "une": false
+    "importance": "haute",
+    "une": false,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "force": 3,
+     "importance": 16
+    },
+    "climat_ia": true,
+    "doublon_de": "us-says-all-somali-refugees-must-leave-by-february-15-or-fac"
    },
    {
     "id": "pas-de-plan-immediat-sur-l-iran-dit-donald-trump-a-gadi-eise",
@@ -1457,13 +1487,16 @@
     "score": 66.0,
     "medias": [
      "20 Minutes",
+     "ABC Australie",
      "Al Jazeera",
+     "Axios",
      "BBC",
      "Courrier international",
      "Deutsche Welle",
      "Euronews",
      "France 24",
      "Haaretz",
+     "Hindustan Times",
      "Korea Times",
      "La Libre",
      "La Tribune",
@@ -1475,10 +1508,13 @@
      "RTE",
      "RTS",
      "Radio-Canada",
+     "Sky News",
+     "South China Morning Post",
      "Straits Times",
      "The Globe and Mail",
      "The Guardian",
      "The Hindu",
+     "Times of India",
      "Washington Post"
     ],
     "liens": [
@@ -1509,12 +1545,12 @@
     "image_source": "BBC News",
     "importance": "haute",
     "une": false,
-    "doublon_de": "le-premier-ministre-israelien-eisenkot-se-rend-aux-etats-uni",
     "en_clair": "Le 23 décembre 2026, le président américain Donald Trump a rencontré le nouveau Premier ministre israélien Gadi Eisenkot à Mar-a-Lago. Après la rencontre, Trump a déclaré qu'il n'y avait 'pas de plan immédiat' pour une offensive militaire conjointe en Iran.",
     "resume_source": true,
     "theme_v": 3,
     "theme": "Trump et États-Unis",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "doublon_de": "le-premier-ministre-israelien-eisenkot-se-rend-aux-etats-uni"
    },
    {
     "id": "espagne-une-nouvelle-legislature-du-parlement-sur-fond-d-uni",
@@ -1629,19 +1665,19 @@
     ],
     "liens": [
      {
-      "source": "Ars Technica",
-      "url": "https://arstechnica.com/space/2026/12/nasa-schedules-emergency-spacewalks-for-space-station-due-to-thermal-issue/",
-      "titre": "NASA schedules emergency spacewalks for space station due to thermal issue"
-     },
-     {
       "source": "NASA",
       "url": "https://www.nasa.gov/news-release/nasa-to-cover-us-spacewalks-to-fix-thermal-issue-replace-pump-module/",
       "titre": "NASA to Cover US Spacewalks to Fix Thermal Issue, Replace Pump Module"
+     },
+     {
+      "source": "Ars Technica",
+      "url": "https://arstechnica.com/space/2026/12/nasa-schedules-emergency-spacewalks-for-space-station-due-to-thermal-issue/",
+      "titre": "NASA schedules emergency spacewalks for space station due to thermal issue"
      }
     ],
     "extraits": [
-     "Historically, NASA has moved quickly to address issues with the cooling system.",
-     "Editor’s note: This advisory was updated on Dec. 22, 2026, to reflect the latest coverage and U.S. spacewalk 102 start times. NASA will provide coverage of a series of U.S. spacewalks to restore functionality to one of t"
+     "Editor’s note: This advisory was updated on Dec. 22, 2026, to reflect the latest coverage and U.S. spacewalk 102 start times. NASA will provide coverage of a series of U.S. spacewalks to restore functionality to one of t",
+     "Historically, NASA has moved quickly to address issues with the cooling system."
     ],
     "contexte": "",
     "recent": "2026-12-22T23:14:44+00:00",
@@ -1653,21 +1689,21 @@
     "note": 2,
     "image": "https://cdn.arstechnica.net/wp-content/uploads/2013/07/s133e010447-1152x648.jpg",
     "image_source": "Ars Technica",
-    "titre_fr": "La NASA planifie des sorties spatiales d'urgence pour réparer un problème thermique",
+    "titre_fr": "La NASA prévoit des sorties spatiales d'urgence pour réparer un problème thermique",
+    "titre_court": "NASA prépare des sorties spatiales d'urgence",
+    "en_clair": "La NASA organise des sorties spatiales pour restaurer le fonctionnement d'un système de refroidissement de la station spatiale. Ces opérations visent à éviter une défaillance critique de l'équipement.",
+    "matiere_modele": "sciences-environnement",
     "theme": "Espace et astronomie",
     "theme_origine": "modele",
     "importance": "normale",
     "une": false,
-    "en_clair": "La NASA va organiser une série de sorties spatiales pour rétablir le fonctionnement d'un système de refroidissement de la Station spatiale internationale. L'agence réagit rapidement à ce problème thermique, comme elle l'a fait par le passé.",
-    "titre_court": "Sorties spatiales d'urgence de la NASA pour problème thermique",
-    "matiere_modele": "sciences-environnement",
-    "climat_ia": true,
     "climat": {
-     "sens": "on",
+     "sens": "off",
      "facteur": "avis du modèle",
      "force": 2,
      "importance": 8
-    }
+    },
+    "climat_ia": true
    },
    {
     "id": "study-raising-flood-insurance-subsidies-for-homeowners-would",
@@ -1733,11 +1769,6 @@
       "source": "Blogs du Monde diplomatique",
       "url": "https://blog.mondediplo.net/seine-saint-denis-ligne-de-vie",
       "titre": "Seine-saint-denis, ligne de vie"
-     },
-     {
-      "source": "20 Minutes",
-      "url": "https://www.20minutes.fr/faits_divers/4271180-20261220-seine-saint-denis-causes-mort-angolais-commissariat-encore-determinees?at_medium=display&at_campaign=149",
-      "titre": "Seine-Saint-Denis : Après la mort d’un homme dans un commissariat, les causes « pas encore déterminées »"
      }
     ],
     "extraits": [
@@ -1751,7 +1782,7 @@
      "etat": "non",
      "raison": "fait"
     },
-    "note": 2,
+    "note": 1,
     "image": "https://img.20mn.fr/NtIzcG6iR_uIJ3o599b0hyk/1200x768_centre-commercial-dubai-mall-parfum-carven-emirats-arabes-unis-pascal-deloche-godong-sipa-ae453409a-jpg-emirats-arabes-unis-vie-quotidienne-2512201253",
     "image_source": "20 Minutes",
     "titre_fr": "Des milliers de flacons de parfums contrefaits saisis dans une usine clandestine en Seine-Saint-Denis",
@@ -1763,32 +1794,29 @@
     "theme_v": 3,
     "importance": "normale",
     "une": false,
-    "climat_ia": true,
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
      "force": 1,
      "importance": 8
-    }
+    },
+    "climat_ia": true
    },
    {
     "id": "la-bce-vous-conseille-de-garder-de-l-argent-liquide-chez-vou",
     "titre": "La BCE vous conseille de garder de l’argent liquide chez vous, voici combien et pourquoi",
     "domaine": "economie-entreprises",
-    "score": 65.8,
+    "score": 97.5,
     "medias": [
      "01net",
      "20 Minutes",
+     "Asia Times",
      "France 24",
      "France Info",
-     "Journal du Geek"
+     "Journal du Geek",
+     "The Interpreter"
     ],
     "liens": [
-     {
-      "source": "Journal du Geek",
-      "url": "https://www.journaldugeek.com/2026/12/22/la-bce-vous-conseille-de-garder-de-largent-liquide-chez-vous-voici-combien-et-pourquoi/",
-      "titre": "La BCE vous conseille de garder de l’argent liquide chez vous, voici combien et pourquoi"
-     },
      {
       "source": "France Info",
       "url": "https://www.franceinfo.fr/economie/votre-argent/une-mesure-de-bon-sens-on-vous-explique-pourquoi-il-est-recommande-de-garder-un-peu-d-argent-liquide-chez-soi-pas-seulement-face-aux-cyberattaques_8340020.html#xtor=RSS-3-[lestitres]",
@@ -1798,30 +1826,35 @@
       "source": "France Info",
       "url": "https://www.franceinfo.fr/replay-jt/france-2/20-heures/argent-liquide-pourquoi-la-bce-recommande-t-elle-d-en-garder-chez-soi_8340662.html#xtor=RSS-3-%5Beconomie%5D",
       "titre": "Argent liquide : pourquoi la BCE recommande-t-elle d'en garder chez soi ?"
+     },
+     {
+      "source": "France 24",
+      "url": "https://www.france24.com/fr/%C3%A9co-tech/20261221-cyberattaques-bce-recommande-garder-r%C3%A9serve-argent-liquide-en-cas-perturbations",
+      "titre": "Cyberattaques : la BCE recommande de garder une réserve d'argent liquide chez soi"
      }
     ],
     "extraits": [
-     "Les cyberattaques et incidents informatiques signalés par les banques européennes ont doublé en un an, de 45 à 90. Dans une interview publiée ce lundi 21 décembre, Anneli Tuominen, membre du conseil de surveillance de la",
      "La Banque centrale européenne a récemment conseillé de garder une petite réserve d'argent à son domicile afin de faire face à d'éventuelles perturbations du secteur bancaire en cas de cyberattaque. Un conseil qui ne se l",
-     "Face à la multiplication des cyberattaques contre les établissements bancaires, la Banque centrale européenne recommande de garder de l'argent liquide chez soi, environ 100 euros par personne. Si on se met tous à retirer"
+     "Face à la multiplication des cyberattaques contre les établissements bancaires, la Banque centrale européenne recommande de garder de l'argent liquide chez soi, environ 100 euros par personne. Si on se met tous à retirer",
+     "Un responsable de la Banque centrale européenne (BCE) a recommandé lundi aux consommateurs de l'Union de garder un peu d'argent liquide chez eux face à l'explosion des cyberattaques, qui pourraient donner lieu à des pert"
     ],
     "contexte": "",
-    "recent": "2026-12-22T21:41:21+01:00",
-    "date": "2026-12-22",
+    "recent": "2026-12-23T09:44:05+00:00",
+    "date": "2026-12-23",
     "couverture": {
      "etat": "non",
      "raison": "stock"
     },
     "note": 2,
-    "image": "https://www.journaldugeek.com/app/uploads/2026/12/argent-liquide-chez-soi-bce-cyberattaque-banque-1280x854.jpg",
-    "image_source": "Journal du Geek",
+    "image": "https://www.franceinfo.fr/pictures/GQX6vEsGu0S9eDVtaOj7UE8USGw/0x0:7360x4140/432x243/filters:format(jpg)/2026/12/22/6b2a813c06ba2890869810.jpg",
+    "image_source": "France Info",
     "titre_fr": "La BCE recommande de garder de l'argent liquide chez soi face aux cyberattaques",
     "theme": "Cybersécurité",
     "theme_origine": "modele",
     "doublon_de": "face-aux-risques-de-cyberattaques-allez-vous-garder-de-l-arg",
-    "importance": "normale",
+    "importance": "haute",
     "une": false,
-    "en_clair": "La Banque centrale européenne conseille de conserver environ 100 euros en liquide par personne à son domicile. Cette recommandation vise à parer aux perturbations bancaires causées par la multiplication des cyberattaques.",
+    "en_clair": "La Banque centrale européenne a recommandé de garder une petite réserve d'argent liquide à domicile pour parer aux perturbations bancaires causées par des cyberattaques. Ce conseil vise à protéger les consommateurs en cas de panne des systèmes de paiement.",
     "titre_court": "La BCE conseille de garder du liquide chez soi",
     "matiere_modele": "economie-entreprises"
    },
@@ -1882,19 +1915,19 @@
     ],
     "liens": [
      {
-      "source": "Gizmodo",
-      "url": "https://gizmodo.com/a-security-camera-caught-the-ground-splitting-open-in-japan-and-scientists-spotted-something-rare-2000855285",
-      "titre": "A Security Camera Caught the Ground Splitting Open in Japan, Revealing Something Scientists Almost Never See"
-     },
-     {
       "source": "Science",
       "url": "https://www.science.org/content/article/security-camera-captures-quake-splitting-earth",
       "titre": "Security camera captures quake splitting the earth"
+     },
+     {
+      "source": "Gizmodo",
+      "url": "https://gizmodo.com/a-security-camera-caught-the-ground-splitting-open-in-japan-and-scientists-spotted-something-rare-2000855285",
+      "titre": "A Security Camera Caught the Ground Splitting Open in Japan, Revealing Something Scientists Almost Never See"
      }
     ],
     "extraits": [
-     "In an incredibly lucky moment, a private security camera caught a moment from an earthquake that scientists rarely get to directly observe.",
-     "Unprecedented footage sheds light on geophysics behind massive temblor that struck Japan this summer"
+     "Unprecedented footage sheds light on geophysics behind massive temblor that struck Japan this summer",
+     "In an incredibly lucky moment, a private security camera caught a moment from an earthquake that scientists rarely get to directly observe."
     ],
     "contexte": "",
     "recent": "2026-12-22T17:35:08+00:00",
@@ -1906,54 +1939,54 @@
     "note": 2,
     "image": "https://gizmodo.com/app/uploads/2026/12/marker-map-security-footage-kumamoto-earthquake-1280x853.jpg",
     "image_source": "Gizmodo",
-    "titre_fr": "Une caméra de sécurité filme le sol se fissurant lors d'un séisme au Japon",
+    "titre_fr": "Une caméra de sécurité filme le sol se fendre lors d'un séisme au Japon",
+    "titre_court": "Caméra capture le sol se fendant lors d'un séisme",
+    "en_clair": "Une caméra de sécurité a filmé le sol se fendre lors d'un tremblement de terre au Japon, offrant une observation rare aux scientifiques. Ces images inédites aident à comprendre la géophysique des grands séismes.",
+    "matiere_modele": "sciences-environnement",
     "theme": "Climat et météo",
     "theme_origine": "modele",
     "importance": "normale",
     "une": false,
-    "en_clair": "Une caméra de surveillance a capté un phénomène rare : le sol se fendant lors d'un tremblement de terre au Japon. Ces images inédites aident les scientifiques à mieux comprendre la géophysique des séismes.",
-    "titre_court": "Caméra filme le sol se fissurant lors d'un séisme au Japon",
-    "matiere_modele": "sciences-environnement",
-    "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
      "force": 1,
      "importance": 8
-    }
+    },
+    "climat_ia": true
    },
    {
     "id": "teen-charged-over-crash-that-killed-pregnant-woman-denies-st",
     "titre": "Teen charged over crash that killed pregnant woman denies street racing",
     "domaine": "sciences-environnement",
-    "score": 64.2,
+    "score": 100.0,
     "medias": [
      "ABC Australie",
+     "Banque centrale européenne",
      "RTE",
      "Stuff",
-     "Sydney Morning Herald"
+     "Sydney Morning Herald",
+     "TechRadar"
     ],
     "liens": [
-     {
-      "source": "ABC Australie",
-      "url": "https://www.abc.net.au/news/2026-12-23/teen-charged-fatal-narre-warren-crash-denies-street-racing/107531694",
-      "titre": "Teen charged over crash that killed pregnant woman denies street racing"
-     },
      {
       "source": "RTE (Irlande)",
       "url": "https://www.rte.ie/news/ireland/2026/1222/1603794-waterford-courts/",
       "titre": "Man, woman charged with manslaughter over Waterford arson"
      },
      {
-      "source": "Sydney Morning Herald",
-      "url": "https://www.smh.com.au/national/teen-charged-over-crash-that-killed-pregnant-woman-faces-court-20261223-p61okl.html?ref=rss&utm_medium=rss&utm_source=rss_feed",
-      "titre": "Teen charged over crash that killed pregnant woman faces court"
+      "source": "ABC Australie",
+      "url": "https://www.abc.net.au/news/2026-12-23/murder-manslaughter-charges-laid-child-death-northern-tasmania/107531894",
+      "titre": "Tasmanian man, woman charged over child's death"
+     },
+     {
+      "source": "ABC Australie",
+      "url": "https://www.abc.net.au/news/2026-12-23/teen-charged-fatal-narre-warren-crash-denies-street-racing/107531694",
+      "titre": "Teen charged over crash that killed pregnant woman denies street racing"
      }
     ],
     "extraits": [
-     "Hanna Maqsudi, 19, covered her face as she left the Melbourne Magistrates Court for a brief first hearing, charged with dangerous driving causing death.",
-     "A man and a woman charged in connection with the Birchwood arson attack in Waterford city in October have this morning been presented with five new charges of manslaughter each.",
-     "A 19-year-old driver charged over a crash that killed a young, pregnant woman and her unborn baby covered her face as she left court."
+     "A man and a woman charged in connection with the Birchwood arson attack in Waterford city in October have this morning been presented with five new charges of manslaughter each."
     ],
     "contexte": "",
     "recent": "2026-12-23T19:18:10+11:00",
@@ -1963,32 +1996,33 @@
      "raison": "fait"
     },
     "note": 1,
-    "image": "https://live-production.wcms.abc-cdn.net.au/80fac81183e18339d8c08c4ff91ded4b?impolicy=wcms_crop_resize&cropH=743&cropW=1320&xPos=0&yPos=1&width=862&height=485",
-    "image_source": "ABC Australie",
-    "titre_fr": "Une adolescente inculpée pour un accident mortel nie avoir participé à une course",
-    "theme": "",
-    "theme_origine": "modele",
-    "theme_v": 3,
-    "importance": "normale",
+    "image": "https://www.rte.ie/images/00253063-800.jpg",
+    "image_source": "RTE (Irlande)",
+    "importance": "haute",
     "une": false,
-    "en_clair": "Hanna Maqsudi, 19 ans, a comparu brièvement devant un tribunal de Melbourne pour conduite dangereuse ayant causé la mort d'une femme enceinte et de son bébé à naître. Elle nie les faits de course de rue qui lui sont reprochés.",
-    "titre_court": "Adolescente inculpée pour accident mortel nie la course",
-    "matiere_modele": "politique-institutions",
+    "titre_fr": "Un adolescent accusé d’un accident mortel impliquant une femme enceinte nie la course de rue",
+    "en_clair": "Un adolescent accusé d’un accident qui a tué une femme enceinte nie avoir participé à une course de rue.",
+    "titre_court": "Un adolescent nie la course de rue",
+    "matiere_modele": "international",
     "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
      "force": 2,
-     "importance": 16
-    }
+     "importance": 24
+    },
+    "theme_v": 3,
+    "theme": "",
+    "theme_origine": "modele"
    },
    {
     "id": "north-korea-threatens-to-target-japan-over-reckless-military",
     "titre": "North Korea threatens to target Japan over 'reckless' military buildup, KCNA says",
     "domaine": "international",
-    "score": 63.5,
+    "score": 72.7,
     "medias": [
      "Euronews",
+     "South China Morning Post",
      "The Diplomat",
      "The Guardian"
     ],
@@ -2004,15 +2038,15 @@
       "titre": "North Korea accuses Japan of escalating tensions with ‘reckless’ military buildup"
      },
      {
-      "source": "The Diplomat",
-      "url": "https://thediplomat.com/2026/12/north-koreas-looming-undersea-threat/",
-      "titre": "North Korea’s Looming Undersea Threat"
+      "source": "South China Morning Post",
+      "url": "https://www.scmp.com/news/asia/east-asia/article/3379048/japans-reckless-military-build-draws-attack-warning-north-korea",
+      "titre": "Japan’s ‘reckless’ military build-up draws attack warning from North Korea"
      }
     ],
     "extraits": [
      "Japan announced last week it was overhauling its national security strategy and had approved sharp increases to the defence budget due to a \"strong sense of crisis\".",
      "Pyongyang issues statement days after Japan announced a national security overhaul and defence budget increase North Korea has denounced Japan’s new security strategy, describing its planned military buildup as “reckless",
-     "North Korea will soon finish its first nuclear-armed SSBN."
+     "North Korea slammed Tokyo’s new security strategy as a “reckless” military build-up and warned that it could make Japan a target, the country’s state news agency reported on Wednesday. “As regards Japan’s reckless milita"
     ],
     "contexte": "",
     "recent": "2026-12-23T09:12:36+01:00",
@@ -2024,21 +2058,21 @@
     "note": 3,
     "image": "https://i.guim.co.uk/img/media/eab6e977f5cfc7dc15d7168ca557da03d0bcda9a/0_856_3373_2696/master/3373.jpg?width=140&quality=85&auto=format&fit=max&s=b2992c4fab90b3d2da1b771cd7ae508d",
     "image_source": "The Guardian",
-    "titre_fr": "La Corée du Nord menace de cibler le Japon en raison de son renforcement militaire",
+    "titre_fr": "La Corée du Nord menace de cibler le Japon pour son renforcement militaire",
+    "titre_court": "La Corée du Nord menace le Japon",
+    "en_clair": "La Corée du Nord a menacé de faire du Japon une cible en raison de son « renforcement militaire imprudent ». Le Japon a récemment annoncé une hausse de son budget de défense.",
+    "matiere_modele": "international",
     "theme": "Asie",
     "theme_origine": "modele",
     "importance": "normale",
     "une": false,
-    "en_clair": "La Corée du Nord a menacé de cibler le Japon, qu'elle accuse d'un renforcement militaire « irresponsable ». Cette menace intervient après l'annonce par Tokyo d'une hausse de son budget défense et d'une révision de sa stratégie de sécurité.",
-    "titre_court": "Pyongyang menace Tokyo sur son budget défense",
-    "matiere_modele": "international",
-    "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
      "force": 3,
-     "importance": 12
-    }
+     "importance": 16
+    },
+    "climat_ia": true
    },
    {
     "id": "affaire-du-baiser-force-la-cour-supreme-espagnole-confirme-l",
@@ -2241,80 +2275,90 @@
     "id": "explosion-du-port-de-beyrouth-en-2020-la-justice-libanaise-e",
     "titre": "Explosion du port de Beyrouth en 2020: la justice libanaise entame une procédure contre l'ancien président Michel Aoun",
     "domaine": "international",
-    "score": 61.0,
+    "score": 86.0,
     "medias": [
      "Courrier international",
      "Deutsche Welle",
+     "Euronews",
      "France 24",
      "Le Monde",
      "Libération",
-     "RFI"
+     "RFI",
+     "The Diplomat",
+     "The Guardian"
     ],
     "liens": [
      {
-      "source": "RFI",
-      "url": "https://www.rfi.fr/fr/moyen-orient/20261221-explosion-du-port-de-beyrouth-en-2020-la-justice-libanaise-entame-une-proc%C3%A9dure-contre-l-ancien-pr%C3%A9sident-michel-aoun",
-      "titre": "Explosion du port de Beyrouth en 2020: la justice libanaise entame une procédure contre l'ancien président Michel Aoun"
+      "source": "Euronews",
+      "url": "https://www.euronews.com/2026/12/23/north-korea-threatens-to-target-japan-over-reckless-military-buildup-kcna-says",
+      "titre": "North Korea threatens to target Japan over 'reckless' military buildup, KCNA says"
      },
      {
-      "source": "Le Monde",
-      "url": "https://www.lemonde.fr/international/article/2026/12/22/explosion-au-port-de-beyrouth-l-ex-president-michel-aoun-accuse-la-justice-libanaise-de-brader-le-sang-des-victimes_6824518_3210.html",
-      "titre": "Explosion au port de Beyrouth : l’ex-président Michel Aoun accuse la justice libanaise d’avoir « bradé le sang des victimes »"
+      "source": "The Guardian",
+      "url": "https://www.theguardian.com/world/2026/dec/23/north-korea-denounces-japan-security-strategy",
+      "titre": "North Korea accuses Japan of escalating tensions with ‘reckless’ military buildup"
+     },
+     {
+      "source": "The Diplomat",
+      "url": "https://thediplomat.com/2026/12/north-koreas-looming-undersea-threat/",
+      "titre": "North Korea’s Looming Undersea Threat"
      }
     ],
     "extraits": [
-     "Le juge libanais en charge de l'enquête sur l'énorme explosion au port de Beyrouth en 2020 a entamé ce 21 décembre une procédure contre l'ancien président Michel Aoun, a indiqué à l'AFP une source judiciaire, une premièr",
-     "L’ancien chef de l’Etat libanais, visé par une procédure judiciaire inédite liée à sa responsabilité présumée dans l’explosion survenue en août 2020, dénonce une décision couvrant « un arrangement » aux dépens des victim"
+     "Japan announced last week it was overhauling its national security strategy and had approved sharp increases to the defence budget due to a \"strong sense of crisis\".",
+     "Pyongyang issues statement days after Japan announced a national security overhaul and defence budget increase North Korea has denounced Japan’s new security strategy, describing its planned military buildup as “reckless",
+     "North Korea will soon finish its first nuclear-armed SSBN."
     ],
     "contexte": "",
-    "recent": "2026-12-22T18:38:00+00:00",
-    "date": "2026-12-22",
+    "recent": "2026-12-23T09:12:36+01:00",
+    "date": "2026-12-23",
     "couverture": {
      "etat": "non",
      "raison": "stock"
     },
     "note": 3,
-    "image": "https://s.rfi.fr/media/display/f3388498-593c-11ed-b470-005056bfb2b6/w:1024/p:16x9/AP22303468054007.jpg",
-    "image_source": "RFI",
-    "titre_fr": "La justice libanaise engage une procédure contre l'ex-président Michel Aoun pour l'explosion de Beyrouth",
+    "image": "https://i.guim.co.uk/img/media/eab6e977f5cfc7dc15d7168ca557da03d0bcda9a/0_856_3373_2696/master/3373.jpg?width=140&quality=85&auto=format&fit=max&s=b2992c4fab90b3d2da1b771cd7ae508d",
+    "image_source": "The Guardian",
+    "titre_fr": "La justice libanaise engage une procédure contre l'ancien président Michel Aoun pour l'explosion du port de Beyrouth",
     "theme": "Proche-Orient",
     "theme_origine": "modele",
     "doublon_de": "explosion-du-port-de-beyrouth-des-responsables-militaires-et",
-    "importance": "normale",
+    "importance": "haute",
     "une": false,
-    "en_clair": "Le juge chargé de l'enquête sur l'explosion du port de Beyrouth en 2020 a lancé une procédure inédite contre l'ancien président Michel Aoun. L'ex-chef de l'État dénonce une décision qui, selon lui, se fait aux dépens des victimes.",
-    "titre_court": "Procédure judiciaire contre l'ex-président Aoun",
-    "matiere_modele": "politique-institutions"
+    "en_clair": "La justice libanaise a entamé une procédure contre l'ancien président Michel Aoun pour l'explosion du port de Beyrouth en 2020. Cette action judiciaire marque une étape dans la recherche de responsabilités pour cette catastrophe.",
+    "titre_court": "Procédure contre Michel Aoun pour l'explosion du port",
+    "matiere_modele": "international"
    },
    {
     "id": "trump-confirms-deal-to-sell-historic-property-near-white-hou",
     "titre": "Trump confirms deal to sell historic property near White House to his library foundation",
-    "domaine": "politique-institutions",
-    "score": 59.7,
+    "domaine": "international",
+    "score": 66.3,
     "medias": [
      "Axios",
      "BBC",
      "Euronews",
+     "Japan Times",
      "The Globe and Mail"
     ],
     "liens": [
      {
-      "source": "BBC News",
-      "url": "https://www.bbc.co.uk/news/articles/ck5yy3p0py7qo?at_medium=RSS&at_campaign=rss",
-      "titre": "Trump confirms deal to sell historic property near White House to his library foundation"
-     },
-     {
       "source": "Euronews",
       "url": "https://www.euronews.com/2026/12/22/trump-eyes-historic-red-cross-headquarters-for-white-house-expansion",
       "titre": "Trump eyes historic Red Cross headquarters for White House expansion"
+     },
+     {
+      "source": "BBC News",
+      "url": "https://www.bbc.co.uk/news/articles/ck5yy3p0py7qo?at_medium=RSS&at_campaign=rss",
+      "titre": "Trump confirms deal to sell historic property near White House to his library foundation"
      }
     ],
     "extraits": [
-     "Critics say the $25m price tag is a fraction of the value of the Red Cross headquarters, while the Trump administration says it followed the law.",
-     "Democratic congressional leaders have pledged to block the deal, describing it as an abuse of presidential power."
+     "Democratic congressional leaders have pledged to block the deal, describing it as an abuse of presidential power.",
+     "Critics say the $25m price tag is a fraction of the value of the Red Cross headquarters, while the Trump administration says it followed the law."
     ],
     "contexte": "",
-    "recent": "2026-12-23T01:08:35+00:00",
+    "recent": "2026-12-23T11:25:00+09:00",
     "date": "2026-12-23",
     "couverture": {
      "etat": "non",
@@ -2323,22 +2367,22 @@
     "note": 2,
     "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/bb18/live/1f293ae0-fe5f-11f1-87cb-bf3be5f69e8b.jpg",
     "image_source": "BBC News",
-    "titre_fr": "Trump confirme la vente d'un bâtiment historique près de la Maison-Blanche à sa fondation",
-    "theme": "Trump et États-Unis",
-    "theme_origine": "modele",
-    "theme_v": 3,
-    "doublon_de": "trump-says-american-red-cross-building-to-become-part-of-whi",
     "importance": "normale",
     "une": false,
-    "en_clair": "Donald Trump a confirmé un accord pour vendre un bâtiment historique proche de la Maison-Blanche à sa fondation présidentielle. Des critiques jugent le prix sous-évalué et des élus démocrates promettent de bloquer la transaction, y voyant un abus de pouvoir.",
-    "titre_court": "Vente d'un bien historique à la fondation Trump",
-    "matiere_modele": "politique-institutions"
+    "titre_fr": "Trump confirme la vente d'un bâtiment historique près de la Maison-Blanche à sa fondation",
+    "en_clair": "Donald Trump a confirmé un accord pour vendre un bâtiment historique près de la Maison-Blanche à sa fondation présidentielle. Des critiques estiment que le prix est très inférieur à la valeur réelle du bien.",
+    "titre_court": "Trump vend un bâtiment historique à sa fondation",
+    "matiere_modele": "politique-institutions",
+    "doublon_de": "trump-says-american-red-cross-building-to-become-part-of-whi",
+    "theme_v": 3,
+    "theme": "Trump et États-Unis",
+    "theme_origine": "modele"
    },
    {
     "id": "elections-syndicales-dans-la-fonction-publique-la-cgt-reste-",
     "titre": "Elections syndicales dans la fonction publique : la CGT reste en tête, FO et la CFDT à égalité",
     "domaine": "politique-institutions",
-    "score": 59.2,
+    "score": 73.0,
     "medias": [
      "Axios",
      "BBC",
@@ -2353,11 +2397,6 @@
     ],
     "liens": [
      {
-      "source": "Le Monde",
-      "url": "https://www.lemonde.fr/economie/article/2026/12/23/elections-dans-la-fonction-publique-la-cgt-reste-en-tete-fo-et-la-cfdt-a-egalite_6824858_3234.html",
-      "titre": "Elections syndicales dans la fonction publique : la CGT reste en tête, FO et la CFDT à égalité"
-     },
-     {
       "source": "Euronews",
       "url": "https://www.euronews.com/2026/12/22/trump-eyes-historic-red-cross-headquarters-for-white-house-expansion",
       "titre": "Trump eyes historic Red Cross headquarters for White House expansion"
@@ -2369,7 +2408,8 @@
      }
     ],
     "extraits": [
-     "Le taux de participation des 5,3 millions d’agents est de 45,8 %, légèrement en hausse comparé aux chiffres de 2022."
+     "Democratic congressional leaders have pledged to block the deal, describing it as an abuse of presidential power.",
+     "Critics say the $25m price tag is a fraction of the value of the Red Cross headquarters, while the Trump administration says it followed the law."
     ],
     "contexte": "",
     "recent": "2026-12-23T10:06:04+00:00",
@@ -2379,16 +2419,13 @@
      "raison": "stock"
     },
     "note": 2,
-    "image": "https://img.lemde.fr/2026/12/02/169/0/3071/1535/644/322/60/0/12b7414_upload-1-nfj8tbjb0bs4-036-5h9a2667-millerand.jpg",
-    "image_source": "Le Monde",
-    "titre_fr": "La CGT reste en tête des élections syndicales dans la fonction publique",
-    "theme": "",
-    "theme_origine": "modele",
-    "theme_v": 3,
+    "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/bb18/live/1f293ae0-fe5f-11f1-87cb-bf3be5f69e8b.jpg",
+    "image_source": "BBC News",
     "importance": "normale",
     "une": false,
-    "en_clair": "La CGT arrive en première position des élections syndicales dans la fonction publique, tandis que FO et la CFDT sont à égalité. La participation, en légère hausse par rapport à 2022, s'élève à 45,8 % des 5,3 millions d'agents.",
-    "titre_court": "CGT en tête, FO et CFDT à égalité",
+    "titre_fr": "Élections syndicales : la CGT reste en tête dans la fonction publique, FO et la CFDT à égalité",
+    "en_clair": "La CGT reste le premier syndicat de la fonction publique à l'issue des élections professionnelles, tandis que FO et la CFDT sont à égalité. Ce résultat détermine le poids des syndicats dans les négociations avec le gouvernement.",
+    "titre_court": "CGT en tête aux élections syndicales de la fonction publique",
     "matiere_modele": "politique-institutions",
     "climat_ia": true,
     "climat": {
@@ -2396,7 +2433,10 @@
      "facteur": "avis du modèle",
      "force": 1,
      "importance": 40
-    }
+    },
+    "theme_v": 3,
+    "theme": "",
+    "theme_origine": "modele"
    },
    {
     "id": "el-ni-o-un-catalyseur-de-la-polycrise-mondiale",
@@ -2464,7 +2504,13 @@
     "theme_origine": "modele",
     "importance": "normale",
     "une": false,
-    "doublon_de": "drone-strike-in-iraq-kills-at-least-four-as-iran-hits-kuwait"
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "force": 3,
+     "importance": 0
+    }
    },
    {
     "id": "spacex-rattrape-le-deuxieme-etage-de-sa-fusee-starship-une-d",
@@ -2884,13 +2930,13 @@
     "theme_origine": "modele",
     "importance": "haute",
     "une": false,
+    "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
      "force": 3,
      "importance": 32
-    },
-    "climat_ia": true
+    }
    },
    {
     "id": "us-says-all-somali-refugees-must-leave-by-february-15-or-fac",
@@ -2934,22 +2980,17 @@
     "note": 4,
     "importance": "haute",
     "une": false,
-    "titre_fr": "Les États-Unis ordonnent aux réfugiés somaliens de quitter le pays d'ici le 15 février",
+    "titre_fr": "Les États-Unis disent que tous les réfugiés somaliens doivent partir d’ici le 15 février ou faire face à une expulsion",
+    "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
-     "force": 2,
+     "force": 3,
      "importance": 28
     },
     "theme_v": 3,
     "theme": "Trump et États-Unis",
-    "theme_origine": "modele",
-    "en_clair": "Les autorités américaines ont ordonné à tous les réfugiés somaliens de quitter le pays avant le 15 février, sous peine d'expulsion. Cette décision concerne des milliers de personnes et suscite des inquiétudes sur leur sort.",
-    "titre_court": "Les Somaliens doivent quitter les États-Unis",
-    "matiere_modele": "international",
-    "climat_ia": true,
-    "image": "https://i.guim.co.uk/img/media/21262d0150b1ff49c98c4436a17c34bfbaa2b330/504_0_3724_2979/master/3724.jpg?width=1200&height=630&quality=85&auto=format&fit=crop&precrop=40:21,offset-x50,offset-y0&overlay-align=bottom%2Cleft&overlay-width=100p&overlay-base64=L2ltZy9zdGF0aWMvb3ZlcmxheXMvdGctZGVmYXVsdC5wbmc&enable=upscale&s=c6ccb091b71ec23b9c63fd974234bdef",
-    "image_source": "The Guardian"
+    "theme_origine": "modele"
    },
    {
     "id": "nepal-receives-bodies-of-four-un-peacekeepers-killed-in-isra",
@@ -3715,8 +3756,7 @@
      "force": 2,
      "importance": 16
     },
-    "climat_ia": true,
-    "doublon_de": "us-house-unanimously-passes-export-control-bill-in-emphatic-"
+    "climat_ia": true
    },
    {
     "id": "tax-credits-for-low-income-workers-show-no-link-to-heavier-d",
@@ -3776,16 +3816,6 @@
       "source": "Le Monde",
       "url": "https://www.lemonde.fr/intimites/article/2026/12/23/un-jour-une-visite-pour-preparer-le-bac-le-laboratoire-de-marie-curie-pour-comprendre-les-secrets-de-la-radioactivite_6824849_6190330.html",
       "titre": "Un jour, une visite pour préparer le bac : le laboratoire de Marie Curie pour comprendre les secrets de la radioactivité"
-     },
-     {
-      "source": "Le Monde",
-      "url": "https://www.lemonde.fr/intimites/article/2026/12/21/un-jour-une-visite-special-bac-le-jardin-virtuel-et-mathematique-de-la-maison-poincare_6824048_6190330.html",
-      "titre": "Un jour, une visite pour préparer le bac : le « jardin » virtuel et mathématique de la Maison Poincaré"
-     },
-     {
-      "source": "Google News",
-      "url": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxPLXFRSEtVcXFYSTA0LXg5ekItWHByek1nS0ZJdkVtUmpWLWgwN0swVFduYWdScG5KYXBGSEp1ODZOYnUzWG5uVUczeXk2YnJpSEFmcW13UHI2YlNhQzcyQjZXR2EtV2RMZlVpYVd1QTZGNW85bzh3bFN4d2dPNWZobm96dWRnWnd4RXNfUEEybC1FTlQtcFZRVTl4aHgwWHlUNHotS2wxRGlTQ3FTc2FLdFc0OXlneUJYU2VuMUxwcEVUenJWWnRTN1dpVmRvVWpvNmRjMVN1WG9iYzBsRHlTYkNtN054TllTTGh4MTkzdkw?oc=5",
-      "titre": "Un jour, une visite pour préparer le bac : le « jardin » virtuel et mathématique de la Maison Poincaré"
      }
     ],
     "extraits": [
@@ -4132,12 +4162,9 @@
     "domaine": "international",
     "score": 66.3,
     "medias": [
-     "BBC",
-     "Gizmodo",
      "Hindustan Times",
      "Korea Times",
      "Sky News",
-     "South China Morning Post",
      "The Globe and Mail",
      "The Guardian"
     ],
@@ -4151,11 +4178,6 @@
       "source": "The Guardian",
       "url": "https://www.theguardian.com/us-news/2026/dec/21/congress-china-exports-ai-chips",
       "titre": "US House unanimously passes export-control bill in emphatic rebuke to Trump"
-     },
-     {
-      "source": "BBC World",
-      "url": "https://www.bbc.co.uk/news/articles/c6y88941pj2vo?at_medium=RSS&at_campaign=rss",
-      "titre": "US passes bill to ban prediction market bets on death and war"
      }
     ],
     "extraits": [
@@ -4185,7 +4207,7 @@
      "sens": "off",
      "facteur": "avis du modèle",
      "force": 2,
-     "importance": 32
+     "importance": 20
     },
     "climat_ia": true
    },
@@ -4290,8 +4312,7 @@
      "force": 3,
      "importance": 8
     },
-    "climat_ia": true,
-    "doublon_de": "who-chief-says-violence-could-prolong-congo-s-ebola-outbreak"
+    "climat_ia": true
    },
    {
     "id": "une-famille-de-singapour-une-autre-famille-au-cinema",
@@ -4504,9 +4525,9 @@
     "importance": "haute",
     "une": false,
     "domaine_revu": true,
-    "titre_fr": "Clint Eastwood laisse une fortune estimée à 400 millions de dollars",
-    "en_clair": "L'acteur et réalisateur Clint Eastwood a constitué un patrimoine estimé à 400 millions de dollars en soixante-dix ans de carrière. Cette fortune provient de ses cachets, de sa société de production et d'investissements immobiliers.",
-    "titre_court": "Clint Eastwood, légende du cinéma, est mort",
+    "titre_fr": "Clint Eastwood, géant du cinéma américain, est mort à 96 ans",
+    "en_clair": "L'acteur et réalisateur américain Clint Eastwood est mort à 96 ans. Sa disparition suscite des hommages dans le monde du cinéma, saluant son influence sur plusieurs générations.",
+    "titre_court": "Clint Eastwood est mort à 96 ans",
     "matiere_modele": "culture-divertissement",
     "climat": {
      "sens": "off",
@@ -5736,7 +5757,7 @@
     "theme": "Proche-Orient",
     "theme_origine": "modele",
     "climat_ia": true,
-    "doublon_de": "le-premier-ministre-israelien-eisenkot-se-rend-aux-etats-uni"
+    "doublon_de": "pas-de-plan-immediat-sur-l-iran-dit-donald-trump-a-gadi-eise"
    },
    {
     "id": "what-you-need-to-know-about-mers-virus-detected-in-china",
@@ -6398,11 +6419,6 @@
       "source": "RFI",
       "url": "https://www.rfi.fr/fr/europe/20261222-volodymyr-zelensky-et-donald-trump-se-sont-entretenus-avant-les-tr%C3%AAves-de-fin-d-ann%C3%A9e-en-ukraine",
       "titre": "Volodymyr Zelensky et Donald Trump se sont entretenus avant les trêves de fin d'année en Ukraine"
-     },
-     {
-      "source": "RTBF (Belgique)",
-      "url": "https://www.rtbf.be/article/guerre-en-ukraine-zelensky-dit-avoir-discute-avec-trump-avant-les-treves-de-fin-d-annee-en-ukraine-11833908",
-      "titre": "Guerre en Ukraine : Zelensky dit avoir discuté avec Trump avant les trêves de fin d’année en Ukraine"
      }
     ],
     "extraits": [
@@ -6435,8 +6451,7 @@
     "theme_v": 3,
     "theme": "Ukraine et Russie",
     "theme_origine": "modele",
-    "climat_ia": true,
-    "doublon_de": "ukraine-hit-first-russian-target-with-homegrown-ballistic-mi"
+    "climat_ia": true
    },
    {
     "id": "guerre-en-ukraine-qu-est-ce-que-le-missile-fp-7-deploye-par-",
@@ -9485,8 +9500,7 @@
      "importance": 0
     },
     "coherence": "ff316a2a5275",
-    "climat_ia": true,
-    "doublon_de": "un-desengagement-progressif-de-l-etat-les-elus-du-sport-tres"
+    "climat_ia": true
    },
    {
     "id": "au-yemen-au-moins-17-morts-dans-une-frappe-attribuee-a-l-arabie-saoudite-par-les",
@@ -10404,8 +10418,7 @@
      "force": 3,
      "importance": 8
     },
-    "climat_ia": true,
-    "doublon_de": "nepal-receives-bodies-of-four-un-peacekeepers-killed-in-isra"
+    "climat_ia": true
    },
    {
     "id": "famine-to-hit-several-areas-of-south-sudan-imminently-expert",
@@ -12863,8 +12876,7 @@
      "importance": 12
     },
     "coherence": "2a97ad8bf90a",
-    "climat_ia": true,
-    "doublon_de": "un-desengagement-progressif-de-l-etat-les-elus-du-sport-tres"
+    "climat_ia": true
    },
    {
     "id": "abracadabra-histoire-de-la-magie-anges-et-demons-magie-ritue",
@@ -13996,9 +14008,7 @@
     "domaine": "politique-institutions",
     "score": 61.0,
     "medias": [
-     "L'Express",
      "La Tribune",
-     "Le Monde",
      "RMC Sport",
      "Toute l'Europe"
     ],
@@ -14026,12 +14036,12 @@
     ],
     "contexte": "Le 22 décembre 2026, l'Association des élus en charge du sport (Andes) a exprimé sa crainte d'un « désengagement progressif de l'État » après l'adoption du budget 2027.",
     "recent": "2026-12-21T18:07:01+00:00",
-    "date": "2026-12-22",
+    "date": "2026-12-21",
     "couverture": {
      "etat": "non",
      "raison": "stock"
     },
-    "note": 4,
+    "note": 3,
     "image": "https://pictures.latribune.fr/media/melody/2026/12/11/file-photo-french-prime-minister-sebastien-lecornu-gestures-as-he-delivers-a-speech-during-a-new-deb-1797013535_6fb4cfe83c1b6f3c4cfe83c1bc7c4cv_.jpg",
     "image_source": "La Tribune",
     "importance": "normale",
@@ -14044,7 +14054,7 @@
      "sens": "off",
      "facteur": "avis du modèle",
      "force": 2,
-     "importance": 20
+     "importance": 12
     },
     "theme_v": 3,
     "theme": "Budget de la France",
@@ -14105,8 +14115,7 @@
     "theme": "Cybersécurité",
     "theme_origine": "modele",
     "coherence": "58b621cb05ec",
-    "climat_ia": true,
-    "doublon_de": "les-donnees-personnelles-de-clients-d-ikea-exposees-apres-un"
+    "climat_ia": true
    },
    {
     "id": "pourquoi-emmanuel-macron-se-rend-il-au-liban-a-la-rencontre-",
@@ -16423,19 +16432,15 @@
    },
    {
     "id": "les-donnees-personnelles-de-clients-d-ikea-exposees-apres-un",
-    "titre": "Michel-Édouard Leclerc revient sur la cyberattaque dont a été victime le groupe E.Leclerc",
+    "titre": "Les données personnelles de clients d'Ikea exposées après une cyberattaque",
     "domaine": "economie-entreprises",
     "score": 77.5,
     "medias": [
      "20 Minutes",
-     "BFM",
-     "BFM TV",
      "France Info",
      "La Libre",
      "Le Devoir",
      "Le Figaro",
-     "Le Monde Informatique",
-     "Libération",
      "Radio-Canada"
     ],
     "liens": [
@@ -16448,11 +16453,6 @@
       "source": "France Info",
       "url": "https://www.franceinfo.fr/internet/securite-sur-internet/cyberattaques/les-donnees-personnelles-de-clients-d-ikea-exposees-apres-une-cyberattaque_8338727.html#xtor=RSS-3-[lestitres]",
       "titre": "Les données personnelles de clients d'Ikea exposées après une cyberattaque"
-     },
-     {
-      "source": "Libération",
-      "url": "https://www.liberation.fr/economie/economie-numerique/le-groupe-e-leclerc-victime-dune-cyberattaque-visant-les-donnees-des-clients-de-son-programme-de-fidelite-20261220_2C2G2QXIEJGW5IWLC27B74IZ3M/",
-      "titre": "Le groupe E. Leclerc victime d’une cyberattaque visant les données des clients de son programme de fidélité"
      }
     ],
     "extraits": [
@@ -16460,8 +16460,8 @@
      "L'attaque en ligne a visé un prestataire du géant de l'ameublement, Yotpo, compromettant les données de clients dans plusieurs pays."
     ],
     "contexte": "",
-    "recent": "2026-12-22T07:57:38+00:00",
-    "date": "2026-12-22",
+    "recent": "2026-12-21T11:50:07-05:00",
+    "date": "2026-12-21",
     "couverture": {
      "etat": "non",
      "raison": "stock"
@@ -16471,15 +16471,15 @@
     "image_source": "France Info",
     "importance": "normale",
     "une": false,
-    "titre_fr": "Cyberattaque chez E.Leclerc : les données clients du programme de fidélité visées",
-    "en_clair": "Le groupe E.Leclerc a été victime d'une cyberattaque visant les données des clients de son programme de fidélité. L'incident est maîtrisé et les informations bancaires ne sont pas concernées.",
+    "titre_fr": "Ikea : une cyberattaque expose les données personnelles de clients",
+    "en_clair": "Une cyberattaque a visé un prestataire d'Ikea, Yotpo, compromettant les noms et adresses e-mail des clients ayant publié des avis en ligne. Les données personnelles de clients de plusieurs pays ont ainsi été exposées.",
     "titre_court": "Cyberattaque chez Ikea expose des données clients",
     "matiere_modele": "economie-entreprises",
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
      "force": 2,
-     "importance": 40
+     "importance": 24
     },
     "theme_v": 3,
     "theme": "Cybersécurité",
@@ -17812,8 +17812,7 @@
     "theme": "Présidentielle 2027",
     "theme_origine": "modele",
     "coherence": "6c55deec9629",
-    "climat_ia": true,
-    "doublon_de": "presidentielle-2027-d-edouard-philippe-a-david-lisnard-l-err"
+    "climat_ia": true
    },
    {
     "id": "anthropic-va-brider-claude-la-communaute-open-source-repond-",
@@ -19377,10 +19376,8 @@
     "score": 70.5,
     "medias": [
      "Eurotopics",
-     "France 24",
      "Le Monde",
-     "Project Syndicate",
-     "Toute l'Europe"
+     "Project Syndicate"
     ],
     "liens": [
      {
@@ -19392,11 +19389,6 @@
       "source": "Le Monde",
       "url": "https://www.lemonde.fr/economie/article/2026/12/20/presidentielle-2027-d-edouard-philippe-a-david-lisnard-l-errance-des-patrons-en-quete-de-leur-champion_6823681_3234.html",
       "titre": "Présidentielle 2027 : d’Edouard Philippe à David Lisnard, l’errance des patrons en quête de leur champion"
-     },
-     {
-      "source": "France 24",
-      "url": "https://www.france24.com/fr/vid%C3%A9o/20261221-pr%C3%A9sidentielle-2027-le-point-sur-les-sondages-%C3%A0-quatre-mois-du-premier-tour-des-%C3%A9lections",
-      "titre": "Présidentielle 2027 : le point sur les sondages à quatre mois du premier tour des élections"
      }
     ],
     "extraits": [
@@ -19404,7 +19396,7 @@
      "Le CAC 40 cherche depuis un an une option libérale susceptible d’éviter le duel entre Marine Le Pen et Jean-Luc Mélenchon au second tour de la présidentielle. Edouard Philippe a déçu. Jordan Bardella a été testé. C’est d"
     ],
     "contexte": "Selon Le Monde du 21 décembre 2026, les patrons du CAC 40 cherchent depuis un an une option libérale pour éviter un duel entre Marine Le Pen et Jean-Luc Mélenchon au second tour de la présidentielle 2027.",
-    "recent": "2026-12-21T16:36:40+00:00",
+    "recent": "2026-12-21T12:21:35+01:00",
     "date": "2026-12-21",
     "couverture": {
      "etat": "non",
@@ -19416,7 +19408,7 @@
     "image_source": "Le Monde",
     "titre_fr": "Présidentielle 2027 : Edouard Philippe maintient son calendrier malgré des sondages en baisse",
     "titre_court": "Edouard Philippe maintient son calendrier de campagne",
-    "en_clair": "La journaliste politique Flore Simon fait le point sur les sondages à quatre mois du premier tour de l'élection présidentielle de 2027. Ces enquêtes permettent de mesurer l'évolution du rapport de force entre les prétendants à l'Élysée.",
+    "en_clair": "Edouard Philippe, candidat à la présidentielle de 2027, continue de faire le pari du sérieux et prévoit d’accélérer sa campagne en janvier, malgré des sondages déclinants.",
     "matiere_modele": "politique-institutions",
     "theme": "Présidentielle 2027",
     "theme_origine": "modele",
@@ -19426,8 +19418,8 @@
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
-     "force": 1,
-     "importance": 20
+     "force": 2,
+     "importance": 12
     },
     "climat_ia": true
    },
@@ -20080,8 +20072,7 @@
      "force": 2,
      "importance": 8
     },
-    "climat_ia": true,
-    "doublon_de": "russia-s-shadow-army-is-europe-s-next-security-problem"
+    "climat_ia": true
    },
    {
     "id": "guerre-en-ukraine-un-batiment-de-l-alliance-fran-aise-endomm",
@@ -20414,8 +20405,7 @@
      "force": 2,
      "importance": 4
     },
-    "climat_ia": true,
-    "doublon_de": "un-jour-une-visite-pour-preparer-le-bac-le-laboratoire-de-ma"
+    "climat_ia": true
    },
    {
     "id": "debat-le-bundesrat-veut-engager-une-procedure-d-interdiction",
@@ -20771,8 +20761,7 @@
      "force": 3,
      "importance": 8
     },
-    "climat_ia": true,
-    "doublon_de": "seine-saint-denis-des-milliers-de-flacons-de-parfums-decouve"
+    "climat_ia": true
    },
    {
     "id": "jean-noel-barrot-entre-brievement-dans-gaza-une-premiere-pou",
@@ -33194,5 +33183,5 @@
    }
   ]
  },
- "doublons_vus": "a6862691f74d"
+ "doublons_vus": "809f8cd5ba71"
 }
