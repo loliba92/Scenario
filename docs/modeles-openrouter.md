@@ -202,3 +202,18 @@ dans `scripts/edition/actualite.py` ; la recherche tourne à chaque passage (env
 
 Gemini (`google/gemini-3.7-flash`, `point_focal.nombre_de_personnes`) compte les personnes sur les photos des seuls décès publiés
 sur les réseaux (la détection locale manque les profils). Quelques appels par décès.
+
+### Test de sept modèles sur la recherche de doublons (23 décembre 2026)
+
+Journées du 21 et du 23 décembre, deux essais chacune, regroupements jugés à la main. Décision du propriétaire : **garder Gemini**.
+
+| Modèle | Doublons trouvés | Fausses fusions par essai | Prix par appel |
+|---|---|---|---|
+| Gemini 3.7 Flash | 85 % | 1 | 0,0135 $ |
+| GLM 5.3 Flash | 76 % | 1,8 | 0,0023 $ |
+| GPT-6 Luna | 66 % | 0,5 | 0,0014 $ |
+| DeepSeek V4 Flash | 80 % | 5 | 0,0009 $ |
+| Qwen 3.8 Flash | 78 % | 9 | 0,0020 $ |
+| Solar Pro 4 | 56 % | 7 | 0,0048 $ |
+
+Mistral 5 Flash : sans réponse dans 5 essais sur 6.
