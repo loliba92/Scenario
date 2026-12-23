@@ -1294,6 +1294,15 @@ class ControleFixeTest(unittest.TestCase):
         self.assertNotIn("image", it)
 
 
+class ArticleDuTitreConserveTest(unittest.TestCase):
+    def test_un_groupe_mal_reuni_ne_montre_que_l_article_du_titre(self):
+        arts = [{"source": "E", "titre": f"Red Cross headquarters {n}", "lien": f"https://e.example/{n}"} for n in range(3)]
+        arts.append({"source": "Le Monde", "titre": "Élections syndicales : la CGT reste en tête", "lien": "https://m.example/1"})
+        c = {"titre_brut": "Élections syndicales : la CGT reste en tête", "articles": arts}
+        gardes = sorted(c["articles"], key=lambda x: x.get("titre") != c.get("titre_brut"))[:3]
+        self.assertEqual([x["source"] for x in a.articles_du_sujet({**c, "articles": gardes})], ["Le Monde"])
+
+
 if __name__ == "__main__":
     unittest.main()
 
