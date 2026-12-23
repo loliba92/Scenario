@@ -395,7 +395,7 @@ def ecrire(donnees: dict, registre: dict | None, css_page: str, racine: Path = R
             explication = themes.explication_de(nom, registre)
         image = image_du_dossier(nom, explication, racine)
         (sortie / f"{slug(nom)}.html").write_text(rendre_page(nom, ens, explication, publies, maj, css_page, image,
-                                                             climat_page.bloc_meteo_theme(donnees, nom), tuiles), encoding="utf-8")
+                                                             climat_page.bloc_meteo_theme(donnees, nom, ens), tuiles), encoding="utf-8")
         pages[slug(nom)] = max(en["date"] for en in ens)
     plan = racine / "sitemap.xml"
     if pages and plan.exists():

@@ -145,7 +145,7 @@ def meteo_theme(donnees: dict, lib: str) -> dict | None:
     its = sorted(its, key=lambda it: -_poids(it))
     return {"score": r["score"], "nb": r["nb"], "tendance": ligne["tendance"] if ligne else None,
             "jours": [(j, s) for j, s in serie if s is not None][-7:],
-            **{c: [(it["id"], it.get("titre_court") or it.get("titre_fr") or it["titre"]) for it in its if it["climat"]["sens"] == c][:3]
+            **{c: [(it["id"], it.get("titre_court") or it.get("titre_fr") or it["titre"], str(a.date_de(it, donnees["genere_le"]))[:10]) for it in its if it["climat"]["sens"] == c][:3]
                for c in ("off", "on")}}
 
 
@@ -158,7 +158,39 @@ def _tend_degres(t: int | None, jours: int = RECENT) -> str:
             f'<i> en {jours} jours</i></span>')
 
 
-def bloc_meteo_theme(donnees: dict, lib: str) -> str:
+PLUS_TOT_VISIBLES, PLUS_TOT_MAX = 3, 12
+
+
+def plus_tot(donnees: dict, entrees: list[dict], deja: list[str]) -> list[dict]:
+    """Les actualités du dossier qui ne sont plus dans le fil (question du propriétaire, 23 décembre 2026 : l'interdiction
+    en Italie, détectée le 17, manquait à la carte). De la plus récente à la plus ancienne, sans redite d'un titre déjà montré."""
+    en_ligne = {it["id"] for items in donnees.get("jours", {}).values() for it in items}
+    vus = [a._mots_titre({"titre": t}) for t in deja]
+    out = []
+    for en in sorted(entrees, key=lambda x: x.get("date") or "", reverse=True):
+        mots = a._mots_titre(en)
+        if en.get("id") in en_ligne or any(len(mots & v) >= 4 for v in vus):
+            continue
+        vus.append(mots)
+        out.append(en)
+    return out[:PLUS_TOT_MAX]
+
+
+def _ligne_datee(url: str, titre: str, jour: str, externe: bool = False) -> str:
+    rel = ' rel="noopener" target="_blank"' if externe else ""
+    return f'<li><a href="{e(url)}"{rel}><span class="mt-date">{e(climat._jour_court(jour))}</span> {e(titre)}</a></li>'
+
+
+def _bloc_plus_tot(anciennes: list[dict]) -> str:
+    if not anciennes:
+        return ""
+    lignes = [_ligne_datee((x.get("liens") or [{}])[0].get("url") or "#", x["titre"], x["date"], True) for x in anciennes]
+    reste = lignes[PLUS_TOT_VISIBLES:]
+    suite = f'<details><summary>Voir {len(reste)} de plus</summary><ul>{"".join(reste)}</ul></details>' if reste else ""
+    return f'<div class="mt-tot"><p class="mt-l">Aussi dans ce dossier</p><ul>{"".join(lignes[:PLUS_TOT_VISIBLES])}</ul>{suite}</div>'
+
+
+def bloc_meteo_theme(donnees: dict, lib: str, entrees: list[dict] = ()) -> str:
     """La carte météo d'un thème, au même dessin que « On rembobine » et la page Climat. "" s'il manque de la matière."""
     m = meteo_theme(donnees, lib)
     if not m:
@@ -169,14 +201,14 @@ def bloc_meteo_theme(donnees: dict, lib: str) -> str:
     barres = "".join(f'<li><b>{climat.temperature(v)}°</b><i style="height:{max(8, v)}%"></i><span>{e(climat._jour_court(j))}</span></li>'
                      for j, v in m["jours"])
     listes = "".join(
-        f'<div><p class="mt-l mt-{c}">{titre_l}</p><ul>' + "".join(f'<li><a href="actualite.html#n-{e(i)}">{e(t)}</a></li>' for i, t in m[c]) + "</ul></div>"
+        f'<div><p class="mt-l mt-{c}">{titre_l}</p><ul>' + "".join(_ligne_datee(f"actualite.html#n-{i}", t, j) for i, t, j in m[c]) + "</ul></div>"
         for c, titre_l in (("off", "▼ Ce qui inquiète"), ("on", "▲ Ce qui rassure")) if m[c])
     return (f'<div class="mt-carte"><div class="mt-haut-c"><img class="mt-fond" src="{photo}" alt="" width="1000" height="1000" decoding="async">'
             f'<span class="mt-ico" aria-hidden="true">{ico}</span><p class="mt-temp">{climat.temperature(s)}°</p>'
             f'<div class="mt-txt"><p class="mt-titre">{e(titre)}</p><p class="mt-phrase">{e(phrase)}</p>{_tend_degres(m["tendance"])}</div>'
             f'<span class="mt-credit">Photo\u00a0: {e(auteur)} / Pexels</span></div>'
             + (f'<ol class="mt-jours" aria-label="Température par jour">{barres}</ol>' if len(m["jours"]) > 1 else "")
-            + f'<div class="mt-listes">{listes}</div>'
+            + f'<div class="mt-listes">{listes}</div>' + _bloc_plus_tot(plus_tot(donnees, list(entrees), [t for c in ("off", "on") for _, t, _ in m[c]])) +
             f'<p class="mt-pied">{m["nb"]} actualités sur 7 jours · <a href="climat.html">La météo de toute l’actualité</a></p></div>')
 
 
@@ -201,6 +233,10 @@ CSS_METEO_THEME = """
   .mt-l{ margin:14px 0 4px; font-weight:700; } .mt-off{ color:#6fa0ff; } .mt-on{ color:#ff6a5e; }
   @media (max-width:639px){ .mt-haut-c{ padding:12px 14px 20px; gap:2px 10px; } .mt-ico{ font-size:2.4rem; } .mt-temp{ font-size:3.6rem; } .mt-titre{ font-size:1.15rem; } .mt-phrase{ margin:0 0 2px; font-size:.9rem; }
     .mt-jours{ height:92px; padding-top:8px; } .mt-jours i{ max-height:40px; } }
+  .mt-date{ display:inline-block; margin-right:4px; font:.72rem "JetBrains Mono",monospace; color:var(--paper-dim); }
+  .mt-tot{ padding:0 16px; } .mt-tot .mt-l{ color:var(--gold); } .mt-tot ul{ list-style:none; margin:0; padding:0; }
+  .mt-tot li{ padding:9px 0; border-top:1px solid var(--hairline,rgba(255,255,255,.1)); line-height:1.35; } .mt-tot a{ color:var(--paper); text-decoration:none; }
+  .mt-tot summary{ padding:9px 0; cursor:pointer; color:var(--gold); font-size:.9rem; }
   .mt-pied{ margin:0; padding:12px 16px 16px; font-size:.85rem; color:var(--paper-dim); } .mt-pied a{ color:var(--gold); }
 """
 

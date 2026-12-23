@@ -89,6 +89,16 @@ class GeneraleTest(unittest.TestCase):
         self.assertGreater(g["2026-12-23"]["v"], 0)
 
 
+class PlusTotTest(unittest.TestCase):
+    def test_une_actualite_sortie_du_fil_reste_sur_la_carte_avec_sa_date(self):
+        donnees = {"jours": {"2026-12-23": [{"id": "en-ligne"}]}}
+        entrees = [{"id": "en-ligne", "date": "2026-12-23", "titre": "Encore dans le fil"},
+                   {"id": "italie", "date": "2026-12-17", "titre": "L'Italie interdit les réseaux aux moins de 13 ans", "liens": [{"url": "https://x.fr/a"}]}]
+        anciennes = p.plus_tot(donnees, entrees, [])
+        self.assertEqual([x["id"] for x in anciennes], ["italie"])
+        self.assertIn("17 déc.", p._bloc_plus_tot(anciennes))
+
+
 class FranceTest(unittest.TestCase):
     def test_un_sujet_francais_sort_de_l_international(self):
         self.assertTrue(p.concerne_france({"domaine": "international", "titre_fr": "Macron au Liban", "medias": ["BBC"]}))
