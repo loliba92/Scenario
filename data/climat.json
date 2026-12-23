@@ -459,9 +459,9 @@
    "variation": -8
   },
   "2026-12-21": {
-   "score": 18,
+   "score": 19,
    "etiquette": "Prudence",
-   "nb": 60,
+   "nb": 58,
    "cote": "off",
    "facteurs": [
     {
@@ -469,14 +469,7 @@
      "titre": "L'Ukraine affirme que ses frappes sur le pont de Crimée ont totalement interrompu le trafic ferroviaire",
      "sens": "off",
      "facteur": "avis du modèle",
-     "part": 12
-    },
-    {
-     "id": "at-major-beirut-rally-hezbollah-chief-says-protest-movement-",
-     "titre": "Des dizaines de milliers de partisans du Hezbollah manifestent à Beyrouth",
-     "sens": "off",
-     "facteur": "avis du modèle",
-     "part": 8
+     "part": 14
     },
     {
      "id": "ultra-droite-djihadisme-nihilisme-poison-ce-que-l-on-sait-du",
@@ -484,13 +477,20 @@
      "sens": "off",
      "facteur": "avis du modèle",
      "part": 8
+    },
+    {
+     "id": "soudan-des-dizaines-de-morts-dont-des-enfants-tues-en-plein-",
+     "titre": "Soudan : des dizaines de morts, dont des enfants, dans une frappe de drone sur un camp",
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "part": 3
     }
    ],
    "cotes": {
     "off": [
      "L'Ukraine affirme que ses frappes sur le pont de Crimée ont totalement interrompu le trafic ferroviaire",
-     "Des dizaines de milliers de partisans du Hezbollah manifestent à Beyrouth",
-     "Deux jeunes mis en examen pour un projet d'attentat visant notamment La France insoumise"
+     "Deux jeunes mis en examen pour un projet d'attentat visant notamment La France insoumise",
+     "Soudan : des dizaines de morts, dont des enfants, dans une frappe de drone sur un camp"
     ],
     "on": [
      "OpenAI affirme que son IA a démontré la conjecture de Birch et Swinnerton-Dyer, un problème mathématique à un million de dollars",
@@ -498,27 +498,20 @@
      "Les constructeurs automobiles vont éviter une \"facture de 1,8 milliard d'euros\": l'UE et le Royaume-Uni s'entendent pour encore reporter les droits de douane post-Brexit sur les voitures électriques"
     ]
    },
-   "variation": 8
+   "variation": 9
   },
   "2026-12-22": {
-   "score": 17,
+   "score": 12,
    "etiquette": "Prudence",
-   "nb": 87,
+   "nb": 86,
    "cote": "off",
    "facteurs": [
-    {
-     "id": "restrictions-sur-l-exportation-des-puces-americaines-pekin-m",
-     "titre": "Restrictions sur l'exportation des puces américaines : Pékin menace de prendre des \"contre-mesures\"",
-     "sens": "off",
-     "facteur": "avis du modèle",
-     "part": 10
-    },
     {
      "id": "serbie-apres-les-explosions-moscou-et-les-occidentaux-en-riv",
      "titre": "L'explosion d'une usine de TNT en Serbie fait 20 morts, la piste russe évoquée",
      "sens": "off",
      "facteur": "avis du modèle",
-     "part": 7
+     "part": 8
     },
     {
      "id": "drone-strike-in-iraq-kills-at-least-four-as-iran-hits-kuwait",
@@ -526,41 +519,48 @@
      "sens": "off",
      "facteur": "avis du modèle",
      "part": 5
+    },
+    {
+     "id": "el-nino-to-peak-in-january-then-stay-strong-un",
+     "titre": "El Niño devrait rester très intense jusqu'en mars 2027 selon l'ONU",
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "part": 4
     }
    ],
    "cotes": {
     "off": [
-     "Restrictions sur l'exportation des puces américaines : Pékin menace de prendre des \"contre-mesures\"",
      "L'explosion d'une usine de TNT en Serbie fait 20 morts, la piste russe évoquée",
-     "Une frappe de drone en Irak tue au moins quatre personnes alors que l'Iran frappe une base au Koweït"
+     "Une frappe de drone en Irak tue au moins quatre personnes alors que l'Iran frappe une base au Koweït",
+     "El Niño devrait rester très intense jusqu'en mars 2027 selon l'ONU"
     ],
     "on": [
-     "Zelensky annonce une première frappe réussie avec un missile balistique ukrainien",
      "SpaceX offre des millions d'actions à des comptes pour enfants américains",
-     "Le budget 2027 de l'État et de la Sécurité sociale définitivement adopté"
+     "Le budget 2027 de l'État et de la Sécurité sociale définitivement adopté",
+     "La NASA fait voler un vaisseau lunaire depuis 20 ans avec un seul réservoir"
     ]
    },
-   "variation": -1
+   "variation": -7
   },
   "2026-12-23": {
-   "score": 25,
+   "score": 28,
    "etiquette": "Prudence",
-   "nb": 52,
+   "nb": 58,
    "cote": "off",
    "facteurs": [
     {
      "id": "guerre-en-ukraine-dix-morts-dans-des-bombardements-russes-a-",
-     "titre": "Guerre en Ukraine : au moins 10 morts dans des bombardements russes avant la trêve de Noël",
+     "titre": "Zelensky dénonce la cruauté russe après des frappes meurtrières à Noël",
      "sens": "off",
      "facteur": "avis du modèle",
-     "part": 10
+     "part": 9
     },
     {
      "id": "what-to-know-about-the-mysterious-new-mers-cases-in-china",
      "titre": "Trois cas de MERS détectés en Chine, dont un mortel, sans lien identifié",
      "sens": "off",
      "facteur": "avis du modèle",
-     "part": 6
+     "part": 5
     },
     {
      "id": "malgre-l-embargo-des-puces-nvidia-de-derniere-generation-aur",
@@ -572,17 +572,17 @@
    ],
    "cotes": {
     "off": [
-     "Guerre en Ukraine : au moins 10 morts dans des bombardements russes avant la trêve de Noël",
+     "Zelensky dénonce la cruauté russe après des frappes meurtrières à Noël",
      "Trois cas de MERS détectés en Chine, dont un mortel, sans lien identifié",
      "Des puces Nvidia de dernière génération auraient été acheminées clandestinement vers l'Iran"
     ],
     "on": [
      "SpaceX réussit la double récupération de Starship et de son booster",
      "Le Kenya se déclare libre d'Ebola après 42 jours sans nouveau cas",
-     "Zelensky affirme avoir discuté avec Trump avant les trêves de fin d'année en Ukraine"
+     "Anthropic publie 270 conjectures en biologie et offre des bourses aux chercheurs"
     ]
    },
-   "variation": 8
+   "variation": 16
   }
  }
 }
