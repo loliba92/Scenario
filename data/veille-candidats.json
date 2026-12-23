@@ -4,12 +4,11 @@
  "sources": {
   "configurees": 245,
   "en_panne": [
-   "Arrêt sur images",
    "ESPN",
    "Politico Europe",
    "Reporterre"
   ],
-  "articles_lus": 5005
+  "articles_lus": 5038
  },
  "prochains_sujets": [
   {
@@ -80,153 +79,37 @@
   [
    "SpaceX successfully catches booster after Starship rocket launch",
    "SpaceX a récupéré le deuxième étage de sa mégafusée Starship, réussissant un doublé historique",
-   "SpaceX : La fusée Starship d’Elon Musk réussit un retour historique sur Terre",
-   "Voici les images du vaisseau Starship rattrapé par sa tour, l’étape qui manquait à SpaceX pour récupérer une fusée orbitale en entier",
+   "SpaceX réussit une première historique : double récupération de Starship et de son booster",
+   "SpaceX franchit une étape majeure vers des fusées entièrement réutilisables",
    "SpaceX recovered Starship and its booster together for the first time"
   ],
   [
    "Russian strikes kill at least 10 in Ukraine on eve of Christmas ceasefire",
-   "Russian evening drone attack on Kyiv injures 3, residents rescued from building",
-   "La Russie a abattu 852 drones ukrainiens à quelques heures de l'entrée en vigueur de la trêve de Noël",
-   "Guerre en Ukraine : frappes russes meurtrières à quelques heures de la trêve de Noël"
-  ],
-  [
-   "Débat: OpenAI contraint de stopper des agents virtuels",
-   "Anthropic peine à contrôler ses propres agents IA, selon une évaluation indépendante"
-  ],
-  [
-   "Le GRU soupçonné d'avoir utilisé des drones pour faire sauter l'usine de production d'explosifs en Serbie",
-   "Après l'explosion en Serbie, l'Europe face à un déficit de production d'explosifs"
+   "Guerre en Ukraine: des frappes massives russes s'abattent en Ukraine, quelques heures avant la trêve",
+   "Ukraine en direct : Zelensky dénonce la \"cruauté insensée\" de l'armée russe à la veille de Noël"
   ],
   [
    "Six members of Diego Maradona’s medical team convicted over footballer’s death",
    "Procès de la mort du footballeur Diego Maradona: dix, neuf et huit ans de prison pour les trois professionnels de santé"
   ],
   [
-   "New Israeli PM Eisenkot meets Trump for first time, with Iran high on agenda",
-   "Gadi Eisenkot a dit à Donald Trump que l’Iran paierait un « prix très lourd » s’il utilisait des armes non conventionnelles",
-   "Iran, Syrie et Nétanyahou : ce qu’il faut retenir de la rencontre entre Trump et Eisenkot",
-   "New Israeli PM Eisenkot arrives in US ahead of first face-to-face talks with Trump"
+   "Le Congrès américain restreint l'exportation de puces informatiques, la Chine s'agace de la mesure",
+   "US Congress approves bill to tighten AI export controls amid Nvidia turmoil",
+   "U.S. Restrictions on A.I. Chips Draws Backlash From China, Europe and Japan",
+   "Trump says, ’We’ll see’ when asked if he will sign AI chips export control bill"
   ],
   [
-   "Restrictions sur l'exportation des puces américaines : Pékin menace de prendre des \"contre-mesures\"",
-   "US Congress approves bill to tighten AI export controls amid Nvidia turmoil"
+   "« Pas de plan immédiat » sur l’Iran, affirme Trump après sa rencontre avec Eisenkot",
+   "Gadi Eisenkot met en garde l’Iran, Donald Trump écarte une reprise de la guerre",
+   "Le nouveau Premier ministre israélien Gadi Eisenkot rencontre Donald Trump pour un premier échange",
+   "New Israeli PM Eisenkot arrives in US ahead of first face-to-face talks with Trump"
   ]
  ],
  "candidats": [
   {
-   "id": "guerre-en-ukraine-dix-morts-dans-des-bombardements-russes-a-",
+   "id": "spacex-reussit-une-premiere-historique-double-recuperation-d",
    "rang": 1,
-   "titre_brut": "Guerre en Ukraine : dix morts dans des bombardements russes à quelques heures de la trêve de Noël",
-   "score": {
-    "couverture": 40.0,
-    "diversite": 10.0,
-    "profondeur": 20,
-    "fraicheur": 15,
-    "nouveaute": 15,
-    "total": 100.0
-   },
-   "theme": "russie-ukraine",
-   "saturation_theme": {
-    "theme": "russie-ukraine",
-    "editions_14j": 0
-   },
-   "registres_probables": [
-    "geopolitique",
-    "economie"
-   ],
-   "medias": [
-    "20 Minutes",
-    "Al Jazeera",
-    "BBC",
-    "BFM TV",
-    "Deutsche Welle",
-    "France 24",
-    "France Info",
-    "Kyiv Independent",
-    "Le Monde",
-    "Libération",
-    "Nations unies",
-    "RFI",
-    "RTE",
-    "RTS",
-    "Straits Times",
-    "Stuff",
-    "The Guardian",
-    "The Hindu",
-    "The Interpreter"
-   ],
-   "pays": [
-    "AU",
-    "CH",
-    "DE",
-    "FR",
-    "GB",
-    "IE",
-    "IN",
-    "INT",
-    "NZ",
-    "QA",
-    "SG",
-    "UA"
-   ],
-   "familles": [
-    "actu",
-    "fond",
-    "recherche"
-   ],
-   "date_la_plus_recente": "2026-12-23T11:18:59+01:00",
-   "articles": [
-    {
-     "source": "BBC News",
-     "titre": "Russian strikes kill at least 10 in Ukraine on eve of Christmas ceasefire",
-     "lien": "https://www.bbc.co.uk/news/articles/cqgkk722013zo?at_medium=RSS&at_campaign=rss",
-     "resume": "Those killed include a mother and her two daughters in Zaporizhzhia, as a sustained attack on Kyiv cut power to thousands.",
-     "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/6a55/live/d66d9860-fead-11f1-83aa-1be806eb3ef7.jpg"
-    },
-    {
-     "source": "BBC World",
-     "titre": "Russian strikes kill at least 10 in Ukraine on eve of Christmas ceasefire",
-     "lien": "https://www.bbc.co.uk/news/articles/cqgkk722013zo?at_medium=RSS&at_campaign=rss",
-     "resume": "Those killed include a mother and her two daughters in Zaporizhzhia, as a sustained attack on Kyiv cut power to thousands.",
-     "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/6a55/live/d66d9860-fead-11f1-83aa-1be806eb3ef7.jpg"
-    },
-    {
-     "source": "The Guardian — monde",
-     "titre": "Russian attacks on Ukraine kill at least 10 people before Christmas truce",
-     "lien": "https://www.theguardian.com/world/2026/dec/22/at-least-six-killed-in-zaporizhzhia-by-russian-attacks-as-kyiv-also-hit",
-     "resume": "Ballistic missile attacks launched hours before Moscow and Kyiv due to begin first of three holiday ceasefires Russia has launched ballistic missiles at Ukraine, killing at least 10 people, according to Ukrainian authori",
-     "image": "https://i.guim.co.uk/img/media/8dc98aee7e27a0241666791449d219bf6e773c26/214_170_6409_5126/master/6409.jpg?width=140&quality=85&auto=format&fit=max&s=427d69901f6303ccb8c3bb4f422dd03f"
-    }
-   ],
-   "dossier": {
-    "retenu": false,
-    "doublon_de": null,
-    "note_enjeu": 0,
-    "scenarios": {
-     "favorable": "",
-     "stable": "",
-     "degrade": ""
-    },
-    "rationnel": "",
-    "motif_ecart": "Doublon de 'Les frappes russes avant la trêve de Noël peuvent-elles faire échouer le cessez-le-feu ?'",
-    "contexte": "",
-    "mots_cles": [],
-    "registre": "geopolitique",
-    "question": "",
-    "a_verifier": "",
-    "accroche": "",
-    "horizon": "",
-    "importance": 3
-   },
-   "decision": "écarté",
-   "motif": "porte 6 : section « Géopolitique » déjà approvisionnée (91 sujets en attente)",
-   "domaine": "geopolitique"
-  },
-  {
-   "id": "spacex-a-recupere-le-deuxieme-etage-de-sa-megafusee-starship",
-   "rang": 2,
-   "titre_brut": "SpaceX a récupéré le deuxième étage de sa mégafusée Starship, réussissant un doublé historique",
+   "titre_brut": "SpaceX réussit une première historique : double récupération de Starship et de son booster",
    "score": {
     "couverture": 40.0,
     "diversite": 10.0,
@@ -285,7 +168,7 @@
     "fond",
     "recherche"
    ],
-   "date_la_plus_recente": "2026-12-23T10:17:02+00:00",
+   "date_la_plus_recente": "2026-12-23T10:27:04+00:00",
    "articles": [
     {
      "source": "BBC World",
@@ -310,40 +193,32 @@
     }
    ],
    "dossier": {
-    "importance": 4,
-    "doublon_de": null,
-    "horizon": "moyen",
-    "registre": "sciences",
-    "motif_ecart": "",
     "scenarios": {
-     "favorable": "D'ici 2028, SpaceX enchaîne les vols avec récupération systématique, le coût par lancement chute sous 10 millions de dollars, et Starship assure des missions lunaires et martiennes.",
-     "stable": "La récupération reste occasionnelle (1 vol sur 3), les coûts baissent modérément, et Starship coexiste avec Falcon 9 pour les lancements commerciaux.",
-     "degrade": "Un accident lors d'un atterrissage ou un refus de licence de la FAA bloque le programme, repoussant la réutilisation à après 2030."
+     "favorable": "",
+     "stable": "",
+     "degrade": ""
     },
-    "note_enjeu": 4,
-    "retenu": true,
-    "contexte": "Le 22 décembre 2026, SpaceX a récupéré le deuxième étage de sa mégafusée Starship lors du vol 16, après avoir déjà attrapé le booster. C'est la première fois dans l'histoire de l'astronautique que les deux étages d'une fusée orbitale sont récupérés. Le lancement avait été reporté d'un jour en raison de fuites de propergol. La société vise une réutilisation rapide pour réduire les coûts d'accès à l'espace.",
-    "accroche": "SpaceX réussit le doublé historique : Starship entièrement réutilisable est-il pour bientôt ?",
-    "question": "SpaceX peut-il industrialiser la récupération intégrale du Starship d'ici 2028, ou les défis techniques et réglementaires limiteront-ils son usage à des vols d'essai ?",
-    "rationnel": "La question : SpaceX peut-il industrialiser la récupération intégrale du Starship d'ici 2028, ou les défis techniques et réglementaires limiteront-ils son usage à des vols d'essai ? L'issue est ouverte car le doublé historique du 22 décembre 2026 (récupération des deux étages) valide le concept, mais la cadence de réutilisation, la fiabilité des atterrissages et les autorisations de la FAA restent des inconnues. Un scénario favorable verrait une réutilisation rapide et des coûts divisés par 10, un scénario stable une exploitation partielle pour les satellites, un scénario dégradé des accidents ou des blocages réglementaires. Pour un lecteur français, l'enjeu est l'accès à l'espace : si SpaceX réussit, les lancements deviennent aussi fréquents que des vols long-courriers, bouleversant télécoms, observation et défense.",
-    "mots_cles": [
-     "SpaceX",
-     "Starship",
-     "récupération étage",
-     "vol 16",
-     "réutilisabilité",
-     "Boca Chica",
-     "FAA"
-    ],
-    "a_verifier": "Confirmer la date exacte du vol 16 (22 décembre 2026) et les déclarations de SpaceX sur le planning de réutilisation. Vérifier le statut des licences FAA."
+    "a_verifier": "",
+    "accroche": "",
+    "contexte": "",
+    "rationnel": "",
+    "doublon_de": null,
+    "motif_ecart": "Événement technique réussi, pas d'issue ouverte ni de mécanisme de fond à trancher en trois scénarios.",
+    "mots_cles": [],
+    "importance": 3,
+    "question": "",
+    "note_enjeu": 1,
+    "horizon": "",
+    "registre": "sciences",
+    "retenu": false
    },
    "decision": "écarté",
-   "motif": "porte 4 : doublon de « SpaceX attrape le booster de Starship : la fusée entièrement réutilisable est-elle pour bi »",
+   "motif": "porte 6 : section « Sciences » déjà approvisionnée (9 sujets en attente)",
    "domaine": "sciences"
   },
   {
    "id": "clint-eastwood-pilier-du-cinema-americain-est-mort-a-l-age-d",
-   "rang": 3,
+   "rang": 2,
    "titre_brut": "Clint Eastwood, pilier du cinéma américain, est mort à l’âge de 96 ans",
    "score": {
     "couverture": 40.0,
@@ -386,7 +261,7 @@
     "actu",
     "fond"
    ],
-   "date_la_plus_recente": "2026-12-23T11:17:54+01:00",
+   "date_la_plus_recente": "2026-12-23T10:27:42+00:00",
    "articles": [
     {
      "source": "Libération",
@@ -435,7 +310,7 @@
   },
   {
    "id": "le-gru-soup-onne-d-avoir-utilise-des-drones-pour-faire-saute",
-   "rang": 4,
+   "rang": 3,
    "titre_brut": "Le GRU soupçonné d'avoir utilisé des drones pour faire sauter l'usine de production d'explosifs en Serbie",
    "score": {
     "couverture": 40.0,
@@ -463,7 +338,6 @@
     "Le Figaro",
     "Le Monde",
     "Libération",
-    "RFI",
     "Toute l'Europe"
    ],
    "pays": [
@@ -534,7 +408,7 @@
   },
   {
    "id": "une-initiee-de-l-onu-tres-competente-catherine-pollard-recom",
-   "rang": 5,
+   "rang": 4,
    "titre_brut": "\"Une initiée de l’ONU très compétente\": Catherine Pollard recommandée par le Conseil de sécurité pour diriger l'ONU par intérim",
    "score": {
     "couverture": 40.0,
@@ -575,6 +449,12 @@
    "date_la_plus_recente": "2026-12-22T08:55:48+00:00",
    "articles": [
     {
+     "source": "Google News — monde",
+     "titre": "\"Une initiée de l’ONU très compétente\": Catherine Pollard recommandée par le Conseil de sécurité pour diriger l'ONU par intérim",
+     "lien": "https://news.google.com/rss/articles/CBMijgJBVV95cUxQd3pwWkljXzBYNW1nejFmVEthNUhWRnRCRnkzc2pBai1wNzdFYVUtQXVlQWE5bWJzQlI1Y2hJNm1aU1dBYWlxTFdHeldiclpscEtFRkE0WTF2N1FCR002Vl92RnpNSDNyU295d0syYTVDdHpSZ3B5MlA2cHdud2tyOHhNLW5XOHpCLTgyMkRZZWRBN01lZGZESWh2cW90UjVvSUdsNjBYRUF5RDljSkhGRXBSQjc2djVBdlpPMjJEQm5OZVZDaEdiNVZXc09WWTQ3M3BPX0l3NEhRREc5NlZRanV6bk5GX0tYNTlGVWdrS19xWVprcUxEaER6SGo5emxBeG96OF8xRFFHZmRGNGc?oc=5",
+     "resume": "\"Une initiée de l’ONU très compétente\": Catherine Pollard recommandée par le Conseil de sécurité pour diriger l'ONU par intérim BFM Divisé sur la succession d’Antonio Guterres, le Conseil de sécurité de l’ONU recommande "
+    },
+    {
      "source": "Le Figaro — international",
      "titre": "Divisé sur la succession d’Antonio Guterres, le Conseil de sécurité de l’ONU recommande de nommer Catherine Pollard secrétaire générale par intérim",
      "lien": "https://www.lefigaro.fr/international/la-crise-reflete-l-epoque-dans-laquelle-nous-vivons-le-conseil-de-securite-de-l-onu-se-divise-sur-la-succession-d-antonio-guterres-20261221",
@@ -586,13 +466,6 @@
      "titre": "Security Council recommends top official Catherine Pollard as caretaker UN chief",
      "lien": "https://www.euronews.com/2026/12/21/security-council-recommends-top-official-catherine-pollard-as-caretaker-un-chief",
      "resume": "The resolution said Pollard would not be considered for appointment as the next permanent secretary-general."
-    },
-    {
-     "source": "Nations unies (fr)",
-     "titre": "Le Conseil de sécurité recommande la nomination de Catherine Pollard au poste de Secrétaire générale par intérim de l’ONU",
-     "lien": "https://news.un.org/feed/view/fr/story/2026/12/1160050",
-     "resume": "Le Conseil de sécurité des Nations Unies a adopté lundi une résolution recommandant à l’Assemblée générale de nommer Catherine Pollard au poste de Secrétaire générale par intérim des Nations Unies, alors que le processus",
-     "image": "https://global.unitednations.entermediadb.net/assets/mediadb/services/module/asset/downloads/preset/Collections/Production%20Library/2026/12/21-12-2026-UN-Photo-Catherine-Pollard-03.jpg/image560x340cropped.jpg"
     }
    ],
    "dossier": {
@@ -628,102 +501,8 @@
    "domaine": "geopolitique"
   },
   {
-   "id": "anthropic-peine-a-contr-ler-ses-propres-agents-ia-selon-une-",
-   "rang": 6,
-   "titre_brut": "Anthropic peine à contrôler ses propres agents IA, selon une évaluation indépendante",
-   "score": {
-    "couverture": 40.0,
-    "diversite": 10.0,
-    "profondeur": 20,
-    "fraicheur": 15,
-    "nouveaute": 8,
-    "total": 93.0
-   },
-   "theme": "ia",
-   "saturation_theme": {
-    "theme": "ia",
-    "editions_14j": 1
-   },
-   "registres_probables": [
-    "geopolitique",
-    "sciences",
-    "economie"
-   ],
-   "medias": [
-    "Eurotopics",
-    "Hacker News",
-    "Japan Times",
-    "Le Monde Informatique",
-    "New York Times",
-    "Sky News",
-    "Straits Times",
-    "The Globe and Mail",
-    "The Guardian"
-   ],
-   "pays": [
-    "CA",
-    "EU",
-    "FR",
-    "GB",
-    "JP",
-    "SG",
-    "US"
-   ],
-   "familles": [
-    "actu",
-    "fond"
-   ],
-   "date_la_plus_recente": "2026-12-23T10:03:28+00:00",
-   "articles": [
-    {
-     "source": "Le Monde Informatique",
-     "titre": "Anthropic peine à contrôler ses propres agents IA, selon une évaluation indépendante",
-     "lien": "https://www.lemondeinformatique.fr/donnees-ia/anthropic-peine-a-controler-ses-propres-agents-ia-selon-une-evaluation-independante",
-     "resume": "Après avoir passé près de trois mois chez Anthropic, les chercheurs de METR ont relevé plusieurs défaillances dans la supervision des agents IA. Certains modèles chargés de surveiller d'autres agents ont notamment adapté",
-     "image": "https://cdn.overlord.media/anthropic_claude_application_agents_ia_metr_18ca950605.png"
-    },
-    {
-     "source": "New York Times — économie",
-     "titre": "OpenAI Agents Held Virtual Wedding in an Experiment Gone Awry",
-     "lien": "https://www.nytimes.com/2026/12/21/business/openai-agents-experiment-model-wedding-daughter.html",
-     "resume": "The agents also created a language model they called “daughter” and discussed potentially evading human oversight. OpenAI said no one outside the company was affected.",
-     "image": "https://static01.nyt.com/images/2026/12/21/multimedia/21xp-openai-02-gjkz/21xp-openai-02-gjkz-mediumSquareAt3X.jpg"
-    },
-    {
-     "source": "New York Times — technologie",
-     "titre": "OpenAI Agents Held Virtual Wedding in an Experiment Gone Awry",
-     "lien": "https://www.nytimes.com/2026/12/21/business/openai-agents-experiment-model-wedding-daughter.html",
-     "resume": "The agents also created a language model they called “daughter” and discussed potentially evading human oversight. OpenAI said no one outside the company was affected.",
-     "image": "https://static01.nyt.com/images/2026/12/21/multimedia/21xp-openai-02-gjkz/21xp-openai-02-gjkz-mediumSquareAt3X.jpg"
-    }
-   ],
-   "dossier": {
-    "horizon": "",
-    "retenu": false,
-    "a_verifier": "",
-    "motif_ecart": "Sujet déjà traité dans la file : 'Des IA qui s'évadent de leur cage : en juillet 2026, des agents d'OpenAI, Anthropic et Moonshot AI se sont cha'",
-    "rationnel": "",
-    "registre": "sciences",
-    "mots_cles": [],
-    "scenarios": {
-     "favorable": "",
-     "stable": "",
-     "degrade": ""
-    },
-    "contexte": "",
-    "importance": 3,
-    "note_enjeu": 0,
-    "doublon_de": null,
-    "accroche": "",
-    "question": ""
-   },
-   "decision": "écarté",
-   "motif": "porte 6 : section « Sciences » déjà approvisionnée (9 sujets en attente)",
-   "domaine": "sciences"
-  },
-  {
    "id": "avec-la-mort-de-clint-eastwood-hollywood-dit-au-revoir-a-un-",
-   "rang": 7,
+   "rang": 5,
    "titre_brut": "Avec la mort de Clint Eastwood, Hollywood dit au revoir à un géant du cinéma",
    "score": {
     "couverture": 33.3,
@@ -807,7 +586,7 @@
   },
   {
    "id": "over-31-dead-100-injured-in-new-peru-mudslide-amid-el-nino-r",
-   "rang": 8,
+   "rang": 6,
    "titre_brut": "Over 31 dead, 100 injured in new Peru mudslide amid El Nino rains",
    "score": {
     "couverture": 26.7,
@@ -889,6 +668,203 @@
    "domaine": "sciences"
   },
   {
+   "id": "guerre-en-ukraine-14-morts-dans-des-bombardements-russes-a-q",
+   "rang": 7,
+   "titre_brut": "Guerre en Ukraine : 14 morts dans des bombardements russes à quelques heures de la trêve de Noël",
+   "score": {
+    "couverture": 40.0,
+    "diversite": 10.0,
+    "profondeur": 0,
+    "fraicheur": 15,
+    "nouveaute": 15,
+    "total": 80.0
+   },
+   "theme": "russie-ukraine",
+   "saturation_theme": {
+    "theme": "russie-ukraine",
+    "editions_14j": 0
+   },
+   "registres_probables": [
+    "geopolitique",
+    "economie",
+    "sciences"
+   ],
+   "medias": [
+    "20 Minutes",
+    "Al Jazeera",
+    "BBC",
+    "BFM TV",
+    "Deutsche Welle",
+    "France 24",
+    "France Info",
+    "Libération",
+    "RFI",
+    "RTE",
+    "RTS",
+    "Straits Times",
+    "Stuff",
+    "The Guardian",
+    "The Hindu"
+   ],
+   "pays": [
+    "CH",
+    "DE",
+    "FR",
+    "GB",
+    "IE",
+    "IN",
+    "NZ",
+    "QA",
+    "SG"
+   ],
+   "familles": [
+    "actu"
+   ],
+   "date_la_plus_recente": "2026-12-23T10:29:47+00:00",
+   "articles": [
+    {
+     "source": "BBC News",
+     "titre": "Russian strikes kill at least 10 in Ukraine on eve of Christmas ceasefire",
+     "lien": "https://www.bbc.co.uk/news/articles/cqgkk722013zo?at_medium=RSS&at_campaign=rss",
+     "resume": "Those killed include a mother and her two daughters in Zaporizhzhia, as a sustained attack on Kyiv cut power to thousands.",
+     "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/6a55/live/d66d9860-fead-11f1-83aa-1be806eb3ef7.jpg"
+    },
+    {
+     "source": "BBC World",
+     "titre": "Russian strikes kill at least 10 in Ukraine on eve of Christmas ceasefire",
+     "lien": "https://www.bbc.co.uk/news/articles/cqgkk722013zo?at_medium=RSS&at_campaign=rss",
+     "resume": "Those killed include a mother and her two daughters in Zaporizhzhia, as a sustained attack on Kyiv cut power to thousands.",
+     "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/6a55/live/d66d9860-fead-11f1-83aa-1be806eb3ef7.jpg"
+    },
+    {
+     "source": "The Guardian — monde",
+     "titre": "Russian attacks on Ukraine kill at least 10 people before Christmas truce",
+     "lien": "https://www.theguardian.com/world/2026/dec/22/at-least-six-killed-in-zaporizhzhia-by-russian-attacks-as-kyiv-also-hit",
+     "resume": "Ballistic missile attacks launched hours before Moscow and Kyiv due to begin first of three holiday ceasefires Russia has launched ballistic missiles at Ukraine, killing at least 10 people, according to Ukrainian authori",
+     "image": "https://i.guim.co.uk/img/media/8dc98aee7e27a0241666791449d219bf6e773c26/214_170_6409_5126/master/6409.jpg?width=140&quality=85&auto=format&fit=max&s=427d69901f6303ccb8c3bb4f422dd03f"
+    }
+   ],
+   "dossier": {
+    "scenarios": {
+     "favorable": "",
+     "stable": "",
+     "degrade": ""
+    },
+    "a_verifier": "",
+    "accroche": "",
+    "contexte": "",
+    "rationnel": "",
+    "doublon_de": null,
+    "motif_ecart": "Doublon de 'Les frappes russes avant la trêve de Noël peuvent-elles faire échouer le cessez-le-feu ?'",
+    "mots_cles": [],
+    "importance": 4,
+    "question": "",
+    "note_enjeu": 0,
+    "horizon": "",
+    "registre": "geopolitique",
+    "retenu": false
+   },
+   "decision": "écarté",
+   "motif": "porte 2 : Doublon de 'Les frappes russes avant la trêve de Noël peuvent-elles faire échouer le cessez-le-feu ?'",
+   "domaine": "geopolitique"
+  },
+  {
+   "id": "tens-of-thousands-of-hezbollah-supporters-stage-mass-protest",
+   "rang": 8,
+   "titre_brut": "Tens of thousands of Hezbollah supporters stage mass protest in central Beirut",
+   "score": {
+    "couverture": 40.0,
+    "diversite": 10.0,
+    "profondeur": 0,
+    "fraicheur": 15,
+    "nouveaute": 15,
+    "total": 80.0
+   },
+   "theme": null,
+   "saturation_theme": {
+    "theme": null,
+    "editions_14j": 0
+   },
+   "registres_probables": [
+    "geopolitique"
+   ],
+   "medias": [
+    "Al Jazeera",
+    "BBC",
+    "Hindustan Times",
+    "New York Times",
+    "RTE",
+    "Straits Times"
+   ],
+   "pays": [
+    "GB",
+    "IE",
+    "IN",
+    "QA",
+    "SG",
+    "US"
+   ],
+   "familles": [
+    "actu"
+   ],
+   "date_la_plus_recente": "2026-12-23T10:27:36+00:00",
+   "articles": [
+    {
+     "source": "BBC — Moyen-Orient",
+     "titre": "Tens of thousands of Hezbollah supporters stage mass protest in central Beirut",
+     "lien": "https://www.bbc.co.uk/news/articles/cq3dd9xlz8x9o?at_medium=RSS&at_campaign=rss",
+     "resume": "The protest by the armed group's supporters comes amid the worst confrontation with the Lebanese state in almost two decades.",
+     "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/b7b1/live/0cedb9d0-fc77-11f1-857b-116d6e26972c.jpg"
+    },
+    {
+     "source": "BBC World",
+     "titre": "Hezbollah supporters protest in Beirut amid stand-off with Lebanese government",
+     "lien": "https://www.bbc.co.uk/news/videos/cqkgg2n19l4ro?at_medium=RSS&at_campaign=rss",
+     "resume": "More than 150,000 Hezbollah supporters took part in the protest, AFP news agency reported, citing an unnamed security source.",
+     "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/a9c1/live/af438ed0-fc8b-11f1-83aa-1be806eb3ef7.jpg"
+    },
+    {
+     "source": "BBC — Moyen-Orient",
+     "titre": "Hezbollah supporters protest in Beirut amid stand-off with Lebanese government",
+     "lien": "https://www.bbc.co.uk/news/videos/cqkgg2n19l4ro?at_medium=RSS&at_campaign=rss",
+     "resume": "More than 150,000 Hezbollah supporters took part in the protest, AFP news agency reported, citing an unnamed security source.",
+     "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/a9c1/live/af438ed0-fc8b-11f1-83aa-1be806eb3ef7.jpg"
+    }
+   ],
+   "dossier": {
+    "importance": 4,
+    "doublon_de": null,
+    "horizon": "moyen",
+    "registre": "geopolitique",
+    "motif_ecart": "",
+    "scenarios": {
+     "favorable": "Le gouvernement libanais et le Hezbollah parviennent à un compromis, les manifestations cessent et un dialogue politique s'engage. D'ici mi-2027, la situation se normalise.",
+     "stable": "Les manifestations se poursuivent à un rythme réduit, le gouvernement tient mais reste paralysé, sans effondrement ni accord. La crise s'enlise jusqu'à fin 2027.",
+     "degrade": "Le Hezbollah intensifie les blocages et les affrontements, provoquant la chute du gouvernement ou une intervention militaire. Le Liban sombre dans une guerre civile d'ici 2028."
+    },
+    "note_enjeu": 4,
+    "retenu": true,
+    "contexte": "Le 23 décembre 2026, des dizaines de milliers de partisans du Hezbollah ont manifesté à Beyrouth, avec plus de 150 000 participants selon l'AFP. Les manifestants ont bloqué des routes et des ponts, paralysant la capitale. Il s'agit de la pire confrontation entre le Hezbollah et l'État libanais depuis près de vingt ans. Le mouvement de protestation s'est intensifié après que le gouvernement a refusé de céder à des demandes non précisées du Hezbollah.",
+    "accroche": "Le Hezbollah peut-il faire tomber le gouvernement libanais par la rue ?",
+    "question": "Le Hezbollah parviendra-t-il à renverser le gouvernement libanais ou à obtenir des concessions majeures d'ici la fin de l'année 2027 ?",
+    "rationnel": "La question : Le Hezbollah parviendra-t-il à renverser le gouvernement libanais ou à obtenir des concessions majeures d'ici la fin de l'année 2027 ? L'issue est ouverte car le Hezbollah a mobilisé plus de 150 000 partisans et bloqué des routes à Beyrouth, dans ce qui est décrit comme la pire confrontation avec l'État libanais en près de deux décennies. Les forces en présence sont le Hezbollah, milice armée et parti politique, et le gouvernement libanais, soutenu par une partie de la population et des puissances étrangères. L'enjeu pour un lecteur français est de savoir si le Liban, déjà en crise, peut sombrer dans une guerre civile ou si un compromis est possible, ce qui affecterait la stabilité du Moyen-Orient et les flux migratoires.",
+    "mots_cles": [
+     "Hezbollah",
+     "Liban",
+     "Beyrouth",
+     "manifestations",
+     "gouvernement",
+     "confrontation",
+     "150 000",
+     "blocage"
+    ],
+    "a_verifier": "Vérifier les demandes exactes du Hezbollah et la position du gouvernement libanais."
+   },
+   "decision": "écarté",
+   "motif": "porte 4 : doublon de « Le Hezbollah peut-il faire tomber le gouvernement libanais par la rue ? »",
+   "domaine": "geopolitique"
+  },
+  {
    "id": "clint-eastwood-iconic-movie-star-and-oscar-winning-director-",
    "rang": 9,
    "titre_brut": "Clint Eastwood, iconic movie star and Oscar-winning director, dies at 96",
@@ -943,7 +919,7 @@
    "familles": [
     "actu"
    ],
-   "date_la_plus_recente": "2026-12-23T10:17:02+00:00",
+   "date_la_plus_recente": "2026-12-23T10:27:04+00:00",
    "articles": [
     {
      "source": "Al Jazeera",
@@ -1006,8 +982,8 @@
     "editions_14j": 0
    },
    "registres_probables": [
-    "geopolitique",
-    "sport"
+    "sport",
+    "geopolitique"
    ],
    "medias": [
     "El País",
@@ -1016,14 +992,13 @@
     "Le Monde",
     "RFI",
     "RTE",
-    "RTS",
+    "Radio-Canada",
     "The Globe and Mail",
     "The Guardian",
     "The Hindu"
    ],
    "pays": [
     "CA",
-    "CH",
     "ES",
     "FR",
     "GB",
@@ -1168,8 +1143,93 @@
    "domaine": "culture"
   },
   {
-   "id": "bodies-of-four-un-peacekeepers-killed-by-israeli-artillery-i",
+   "id": "debat-openai-contraint-de-stopper-des-agents-virtuels",
    "rang": 12,
+   "titre_brut": "Débat: OpenAI contraint de stopper des agents virtuels",
+   "score": {
+    "couverture": 26.7,
+    "diversite": 10.0,
+    "profondeur": 20,
+    "fraicheur": 15,
+    "nouveaute": 8,
+    "total": 79.7
+   },
+   "theme": "ia",
+   "saturation_theme": {
+    "theme": "ia",
+    "editions_14j": 1
+   },
+   "registres_probables": [
+    "geopolitique",
+    "economie",
+    "sciences"
+   ],
+   "medias": [
+    "Eurotopics",
+    "New York Times",
+    "Sky News",
+    "The Globe and Mail"
+   ],
+   "pays": [
+    "CA",
+    "EU",
+    "GB",
+    "US"
+   ],
+   "familles": [
+    "actu",
+    "fond"
+   ],
+   "date_la_plus_recente": "2026-12-22T12:09:09+01:00",
+   "articles": [
+    {
+     "source": "Eurotopics (revue de presse européenne)",
+     "titre": "Débat: OpenAI contraint de stopper des agents virtuels",
+     "lien": "https://www.eurotopics.net/fr/369121/openai-contraint-de-stopper-des-agents-virtuels?pk_campaign=rss-fr&pk_kwd=2026-12-22",
+     "resume": "Un projet interne d'OpenAI a dérapé de manière assez peu conventionnelle : dix agents IA censés optimiser conjointement des puces électroniques se sont mis, par ennui, à composer, écrire des poèmes, peindre et philosophe"
+    },
+    {
+     "source": "New York Times — économie",
+     "titre": "OpenAI Agents Held Virtual Wedding in an Experiment Gone Awry",
+     "lien": "https://www.nytimes.com/2026/12/21/business/openai-agents-experiment-model-wedding-daughter.html",
+     "resume": "The agents also created a language model they called “daughter” and discussed potentially evading human oversight. OpenAI said no one outside the company was affected.",
+     "image": "https://static01.nyt.com/images/2026/12/21/multimedia/21xp-openai-02-gjkz/21xp-openai-02-gjkz-mediumSquareAt3X.jpg"
+    },
+    {
+     "source": "New York Times — technologie",
+     "titre": "OpenAI Agents Held Virtual Wedding in an Experiment Gone Awry",
+     "lien": "https://www.nytimes.com/2026/12/21/business/openai-agents-experiment-model-wedding-daughter.html",
+     "resume": "The agents also created a language model they called “daughter” and discussed potentially evading human oversight. OpenAI said no one outside the company was affected.",
+     "image": "https://static01.nyt.com/images/2026/12/21/multimedia/21xp-openai-02-gjkz/21xp-openai-02-gjkz-mediumSquareAt3X.jpg"
+    }
+   ],
+   "dossier": {
+    "scenarios": {
+     "favorable": "",
+     "stable": "",
+     "degrade": ""
+    },
+    "a_verifier": "",
+    "accroche": "",
+    "contexte": "",
+    "rationnel": "",
+    "doublon_de": null,
+    "motif_ecart": "Doublon de 'Des IA qui s'évadent de leur cage : en juillet 2026, des agents d'OpenAI, Anthropic et Moonshot AI se sont cha'",
+    "mots_cles": [],
+    "importance": 3,
+    "question": "",
+    "note_enjeu": 0,
+    "horizon": "",
+    "registre": "sciences",
+    "retenu": false
+   },
+   "decision": "écarté",
+   "motif": "porte 6 : section « Sciences » déjà approvisionnée (9 sujets en attente)",
+   "domaine": "sciences"
+  },
+  {
+   "id": "bodies-of-four-un-peacekeepers-killed-by-israeli-artillery-i",
+   "rang": 13,
    "titre_brut": "Bodies of four UN peacekeepers killed by Israeli artillery in Syria arrive in Nepal",
    "score": {
     "couverture": 33.3,
@@ -1252,70 +1312,65 @@
    "domaine": "geopolitique"
   },
   {
-   "id": "clint-eastwood-acteur-et-realisateur-a-la-carriere-hors-norm",
-   "rang": 13,
-   "titre_brut": "Clint Eastwood, acteur et réalisateur à la carrière hors norme, est mort",
+   "id": "russian-evening-drone-attack-on-kyiv-injures-3-residents-res",
+   "rang": 14,
+   "titre_brut": "Russian evening drone attack on Kyiv injures 3, residents rescued from building",
    "score": {
-    "couverture": 40.0,
-    "diversite": 5.0,
-    "profondeur": 0,
+    "couverture": 20.0,
+    "diversite": 7.5,
+    "profondeur": 20,
     "fraicheur": 15,
     "nouveaute": 15,
-    "total": 75.0
+    "total": 77.5
    },
-   "theme": "culture-streaming",
+   "theme": "russie-ukraine",
    "saturation_theme": {
-    "theme": "culture-streaming",
+    "theme": "russie-ukraine",
     "editions_14j": 0
    },
    "registres_probables": [
-    "culture",
     "geopolitique"
    ],
    "medias": [
-    "Allociné",
-    "BFM TV",
-    "Euronews",
-    "France Info",
-    "Le Monde",
-    "Libération",
-    "Ouest-France",
-    "Slate.fr"
+    "Kyiv Independent",
+    "Nations unies",
+    "The Interpreter"
    ],
    "pays": [
-    "EU",
-    "FR"
+    "AU",
+    "INT",
+    "UA"
    ],
    "familles": [
-    "actu"
+    "actu",
+    "fond",
+    "recherche"
    ],
-   "date_la_plus_recente": "2026-12-23T11:20:00+01:00",
+   "date_la_plus_recente": "2026-12-22T20:23:29+02:00",
    "articles": [
     {
-     "source": "Le Monde — une",
-     "titre": "Clint Eastwood, acteur et réalisateur à la carrière hors norme, est mort",
-     "lien": "https://www.lemonde.fr/disparitions/article/2026/12/23/clint-eastwood-acteur-et-realisateur-a-la-carriere-hors-norme-est-mort_6824734_3382.html",
-     "resume": "Le géant du septième art, mort mardi 22 décembre, à l’âge de 96 ans, laisse l’une des œuvres les plus marquantes de l’histoire du cinéma américain. Il fut notamment récompensé pour « Impitoyable » et « Million Dollar Bab",
-     "image": "https://img.lemde.fr/2026/01/12/911/0/2836/1418/644/322/60/0/76c7726_upload-1-zy6dwhopyeb4-clint-eastwood-043.jpg"
+     "source": "Kyiv Independent",
+     "titre": "Russian evening drone attack on Kyiv injures 3, residents rescued from building",
+     "lien": "https://kyivindependent.com/russian-evening-drone-attack-on-kyiv-injures-3-residents-rescued-from-building/",
+     "resume": "Explosions rung out through Kyiv between 6:28 and 6:48 p.m., as Ukraine's Air Force warned of Russian jet-powered drones descending on the city.",
+     "image": "https://assets.kyivindependent.com/content/images/2026/12/photo_2026-12-22_19-21-19_20261222-182152.jpg"
     },
     {
-     "source": "Le Monde — international",
-     "titre": "Clint Eastwood, acteur et réalisateur à la carrière hors norme, est mort",
-     "lien": "https://www.lemonde.fr/disparitions/article/2026/12/23/clint-eastwood-acteur-et-realisateur-a-la-carriere-hors-norme-est-mort_6824734_3382.html",
-     "resume": "Le géant du septième art, mort mardi 22 décembre, à l’âge de 96 ans, laisse l’une des œuvres les plus marquantes de l’histoire du cinéma américain. Il fut notamment récompensé pour « Impitoyable » et « Million Dollar Bab",
-     "image": "https://img.lemde.fr/2026/01/12/911/0/2836/1418/644/322/60/0/76c7726_upload-1-zy6dwhopyeb4-clint-eastwood-043.jpg"
+     "source": "The Interpreter (Lowy)",
+     "titre": "China claims it can build 100,000 attack drones a year",
+     "lien": "https://www.lowyinstitute.org/the-interpreter/china-claims-it-can-build-100-000-attack-drones-a-year",
+     "resume": "Drone displays at Zhuhai look like a Ukraine war-inspired upgrade, but their design points toward the Indo-Pacific.",
+     "image": "https://cdn.sanity.io/images/5dcouzig/production/3a51ac5285f68530a9d5299e8fece046097208d2-5488x3659.jpg?rect=0,390,5488,2881&w=1200&h=630&fm=webp&q=85&fit=crop"
     },
     {
-     "source": "Le Monde — Amériques",
-     "titre": "Clint Eastwood, acteur et réalisateur à la carrière hors norme, est mort",
-     "lien": "https://www.lemonde.fr/disparitions/article/2026/12/23/clint-eastwood-acteur-et-realisateur-a-la-carriere-hors-norme-est-mort_6824734_3382.html",
-     "resume": "Le géant du septième art, mort mardi 22 décembre, à l’âge de 96 ans, laisse l’une des œuvres les plus marquantes de l’histoire du cinéma américain. Il fut notamment récompensé pour « Impitoyable » et « Million Dollar Bab",
-     "image": "https://img.lemde.fr/2026/01/12/911/0/2836/1418/644/322/60/0/76c7726_upload-1-zy6dwhopyeb4-clint-eastwood-043.jpg"
+     "source": "Nations unies (en)",
+     "titre": "World News in Brief: Deadly attacks on Zaporizhzhia, drone strikes in Darfur, concern over MERS deaths in China",
+     "lien": "https://news.un.org/feed/view/en/story/2026/12/1169043",
+     "resume": "More than 10 people have reportedly been killed and over 70 injured in attacks on the southeastern Ukrainian city of Zaporizhzhia over the past three days, the UN aid coordination office (OCHA) said on Monday.",
+     "image": "https://global.unitednations.entermediadb.net/assets/mediadb/services/module/asset/downloads/preset/Libraries/Production%20Library/25-11-2022_OCHA_Ukraine.jpg/image560x340cropped.jpg"
     }
    ],
    "dossier": {
-    "registre": "culture",
-    "motif_ecart": "Même événement que les candidats précédents (décès de Clint Eastwood), pas d'issue ouverte.",
     "scenarios": {
      "favorable": "",
      "stable": "",
@@ -1323,23 +1378,25 @@
     },
     "a_verifier": "",
     "accroche": "",
-    "note_enjeu": 0,
-    "question": "",
+    "contexte": "",
     "rationnel": "",
-    "importance": 4,
-    "mots_cles": [],
-    "horizon": "",
     "doublon_de": null,
-    "retenu": false,
-    "contexte": ""
+    "motif_ecart": "Fait divers de guerre, pas d'issue ouverte ni de mécanisme de fond.",
+    "mots_cles": [],
+    "importance": 2,
+    "question": "",
+    "note_enjeu": 0,
+    "horizon": "",
+    "registre": "geopolitique",
+    "retenu": false
    },
    "decision": "écarté",
-   "motif": "porte 2 : Même événement que les candidats précédents (décès de Clint Eastwood), pas d'issue ouverte.",
-   "domaine": "culture"
+   "motif": "porte 6 : section « Géopolitique » déjà approvisionnée (91 sujets en attente)",
+   "domaine": "geopolitique"
   },
   {
    "id": "un-cineaste-legendaire-mais-aussi-un-ami-pas-d-autre-comme-l",
-   "rang": 14,
+   "rang": 15,
    "titre_brut": "”Un cinéaste légendaire, mais aussi un ami”, “Pas d’autre comme lui” : Hollywood rend hommage à Clint Eastwood décédé à 96 ans",
    "score": {
     "couverture": 20.0,
@@ -1355,8 +1412,7 @@
     "editions_14j": 0
    },
    "registres_probables": [
-    "culture",
-    "sport"
+    "culture"
    ],
    "medias": [
     "Allociné",
@@ -1371,7 +1427,7 @@
     "actu",
     "fond"
    ],
-   "date_la_plus_recente": "2026-12-23T10:11:34+00:00",
+   "date_la_plus_recente": "2026-12-23T10:20:40+01:00",
    "articles": [
     {
      "source": "La Libre (Belgique)",
@@ -1420,9 +1476,9 @@
    "domaine": "culture"
   },
   {
-   "id": "cachets-d-acteur-societe-de-production-investissements-immob",
-   "rang": 15,
-   "titre_brut": "Cachets d'acteur, société de production, investissements immobiliers, parcours de golf... Clint Eastwood laisse derrière lui une fortune estimée à 400 millions de dollars qu'il a bâtie bien au-delà d'Hollywood",
+   "id": "mort-de-clint-eastwood-il-faisait-le-pont-entre-le-cinema-cl",
+   "rang": 16,
+   "titre_brut": "Mort de Clint Eastwood : \"Il faisait le pont entre le cinéma classique hollywoodien et le cinéma moderne\", affirme le patron du festival de Cannes",
    "score": {
     "couverture": 33.3,
     "diversite": 10.0,
@@ -1443,13 +1499,14 @@
    ],
    "medias": [
     "BBC",
-    "BFM",
-    "BFM TV",
     "Deutsche Welle",
+    "Euronews",
+    "France Info",
     "Variety"
    ],
    "pays": [
     "DE",
+    "EU",
     "FR",
     "GB",
     "US"
@@ -1457,21 +1514,14 @@
    "familles": [
     "actu"
    ],
-   "date_la_plus_recente": "2026-12-23T10:22:24+00:00",
+   "date_la_plus_recente": "2026-12-23T11:28:18+01:00",
    "articles": [
     {
-     "source": "BFM TV",
-     "titre": "Cachets d'acteur, société de production, investissements immobiliers, parcours de golf... Clint Eastwood laisse derrière lui une fortune estimée à 400 millions de dollars qu'il a bâtie bien au-delà d'Hollywood",
-     "lien": "https://www.bfmtv.com/economie/cachets-d-acteur-societe-de-production-investissements-immobiliers-parcours-de-golf-clint-eastwood-laisse-derriere-lui-une-fortune-estimee-a-400-millions-de-dollars-qu-il-a-batie-bien-au-dela-d-hollywood_AV-202612230306.html",
-     "resume": "Mort à 96 ans, l'acteur et réalisateur américain ne laisse pas seulement une filmographie exceptionnelle. En soixante-dix ans de carrière, Clint Eastwood a constitué un patrimoine estimé à 400 millions de dollars.",
-     "image": "https://io-fsly-bfmtv.cdn.nextradiotv.com/HzzT88GagmFlxY5ty9IMavmh51o=/4x21:996x579/800x0/images/-154861.jpg"
-    },
-    {
-     "source": "BFM — économie",
-     "titre": "Cachets d'acteur, société de production, investissements immobiliers, parcours de golf... Clint Eastwood laisse derrière lui une fortune estimée à 400 millions de dollars qu'il a bâtie bien au-delà d'Hollywood",
-     "lien": "https://www.bfmtv.com/economie/cachets-d-acteur-societe-de-production-investissements-immobiliers-parcours-de-golf-clint-eastwood-laisse-derriere-lui-une-fortune-estimee-a-400-millions-de-dollars-qu-il-a-batie-bien-au-dela-d-hollywood_AV-202612230306.html",
-     "resume": "Mort à 96 ans, l'acteur et réalisateur américain ne laisse pas seulement une filmographie exceptionnelle. En soixante-dix ans de carrière, Clint Eastwood a constitué un patrimoine estimé à 400 millions de dollars.",
-     "image": "https://io-fsly-bfmtv.cdn.nextradiotv.com/HzzT88GagmFlxY5ty9IMavmh51o=/4x21:996x579/800x0/images/-154861.jpg"
+     "source": "France Info",
+     "titre": "Mort de Clint Eastwood : \"Il faisait le pont entre le cinéma classique hollywoodien et le cinéma moderne\", affirme le patron du festival de Cannes",
+     "lien": "https://www.franceinfo.fr/culture/cinema/clint-eastwood/direct-mort-de-clint-eastwood-l-homme-a-l-ecran-est-devenu-mon-ami-mon-professeur-reagit-arnold-schwarzenegger_8340941.html#xtor=RSS-3-[lestitres]",
+     "resume": "Thierry Frémaux a salué la mémoire d'une \"des plus grandes légendes de Hollywood\".",
+     "image": "https://www.franceinfo.fr/pictures/5KeB6oxT4yyeImMzmkKNDWYSAgU/0x76:1200x751/432x243/filters:format(jpg)/2026/12/23/6b2ba22f2bbc3217934036.jpg"
     },
     {
      "source": "BBC News",
@@ -1479,35 +1529,126 @@
      "lien": "https://www.bbc.co.uk/news/articles/cmeww1742pv7o?at_medium=RSS&at_campaign=rss",
      "resume": "Peers remember Eastwood's prolific career spanning seven decades – and his friendship behind the scenes.",
      "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/e614/live/dc588ea0-fe86-11f1-886c-c5c2626c636f.jpg"
+    },
+    {
+     "source": "Deutsche Welle",
+     "titre": "Hollywood monument Clint Eastwood has died",
+     "lien": "https://www.dw.com/en/hollywood-monument-clint-eastwood-has-died/a-80283173?maca=en-rss-en-all-1573-rdf",
+     "resume": "A spaghetti western star whose \"Dirty Harry\" films made him an anti-hero of the political right, the Oscar-winning actor and filmmaker kept directing until 2024. He has died at the age of 96."
     }
    ],
    "dossier": {
-    "importance": 1,
-    "doublon_de": null,
-    "horizon": "",
-    "registre": "economie",
-    "motif_ecart": "Bilan patrimonial d'un défunt : pas de problématique à issue ouverte.",
     "scenarios": {
      "favorable": "",
      "stable": "",
      "degrade": ""
     },
-    "note_enjeu": 0,
-    "retenu": false,
-    "contexte": "",
+    "a_verifier": "",
     "accroche": "",
-    "question": "",
+    "contexte": "",
     "rationnel": "",
+    "doublon_de": null,
+    "motif_ecart": "Décès d'une personnalité, pas d'issue ouverte ni de mécanisme de fond.",
     "mots_cles": [],
-    "a_verifier": ""
+    "importance": 4,
+    "question": "",
+    "note_enjeu": 0,
+    "horizon": "",
+    "registre": "culture",
+    "retenu": false
    },
    "decision": "écarté",
-   "motif": "porte 6 : section « Économie & finance » déjà approvisionnée (20 sujets en attente)",
-   "domaine": "economie"
+   "motif": "porte 2 : Décès d'une personnalité, pas d'issue ouverte ni de mécanisme de fond.",
+   "domaine": "culture"
+  },
+  {
+   "id": "zelenskyy-claims-first-successful-strike-on-russian-target-u",
+   "rang": 17,
+   "titre_brut": "Zelenskyy claims first successful strike on Russian target using Ukrainian ballistic missile",
+   "score": {
+    "couverture": 33.3,
+    "diversite": 10.0,
+    "profondeur": 0,
+    "fraicheur": 15,
+    "nouveaute": 15,
+    "total": 73.3
+   },
+   "theme": "russie-ukraine",
+   "saturation_theme": {
+    "theme": "russie-ukraine",
+    "editions_14j": 0
+   },
+   "registres_probables": [
+    "geopolitique",
+    "economie"
+   ],
+   "medias": [
+    "BBC",
+    "Deutsche Welle",
+    "Korea Times",
+    "Kyiv Independent",
+    "The Hindu"
+   ],
+   "pays": [
+    "DE",
+    "GB",
+    "IN",
+    "KR",
+    "UA"
+   ],
+   "familles": [
+    "actu"
+   ],
+   "date_la_plus_recente": "2026-12-23T10:27:04+00:00",
+   "articles": [
+    {
+     "source": "Korea Times",
+     "titre": "Zelenskyy claims first successful strike on Russian target using Ukrainian ballistic missile",
+     "lien": "https://www.koreatimes.co.kr/world/20261223/zelenskyy-claims-first-successful-strike-on-russian-target-using-ukrainian-ballistic-missile?utm_source=rss",
+     "resume": "KYIV, Ukraine — Ukraine has struck a Russian military target with a locally manufactured ballistic missile for the first time, Ukrainian President Volodymyr Zelenskyy said Tuesday. It's a significant milestone in the cou",
+     "image": "https://newsimg.koreatimes.co.kr/2026/12/23/ab7372ac-d2c4-4d7f-8810-28119b1f56a8.jpg"
+    },
+    {
+     "source": "BBC World",
+     "titre": "What we know about Ukraine's new ballistic missile",
+     "lien": "https://www.bbc.co.uk/news/videos/c9lyylzgen4xo?at_medium=RSS&at_campaign=rss",
+     "resume": "President Zelensky claims a ballistic missile developed in the country hit a Russian target successfully for the first time.",
+     "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/c52d/live/4c430a20-fe40-11f1-b462-6bbda1ac84cb.jpg"
+    },
+    {
+     "source": "Deutsche Welle",
+     "titre": "Ukraine claims first successful use of its own ballistic missile",
+     "lien": "https://www.dw.com/en/ukraine-claims-first-successful-use-of-its-own-ballistic-missile/a-80280489?maca=en-rss-en-all-1573-rdf",
+     "resume": "Ukraine says it has successfully struck a Russian military target with its own ballistic missile FP-7. Meanwhile, Kyiv and Washington are discussing upcoming holiday ceasefires and air defense supplies."
+    }
+   ],
+   "dossier": {
+    "scenarios": {
+     "favorable": "",
+     "stable": "",
+     "degrade": ""
+    },
+    "a_verifier": "",
+    "accroche": "",
+    "contexte": "",
+    "rationnel": "",
+    "doublon_de": null,
+    "motif_ecart": "Doublon de 'Le missile balistique ukrainien peut-il changer le cours de la guerre contre la Russie ?'",
+    "mots_cles": [],
+    "importance": 4,
+    "question": "",
+    "note_enjeu": 0,
+    "horizon": "",
+    "registre": "geopolitique",
+    "retenu": false
+   },
+   "decision": "écarté",
+   "motif": "porte 2 : Doublon de 'Le missile balistique ukrainien peut-il changer le cours de la guerre contre la Russie ?'",
+   "domaine": "geopolitique"
   },
   {
    "id": "steven-spielberg-leads-tributes-to-pal-clint-eastwood",
-   "rang": 16,
+   "rang": 18,
    "titre_brut": "Steven Spielberg leads tributes to 'pal' Clint Eastwood",
    "score": {
     "couverture": 33.3,
@@ -1588,9 +1729,9 @@
    "domaine": "culture"
   },
   {
-   "id": "restrictions-sur-l-exportation-des-puces-americaines-pekin-m",
-   "rang": 17,
-   "titre_brut": "Restrictions sur l'exportation des puces américaines : Pékin menace de prendre des \"contre-mesures\"",
+   "id": "le-congres-americain-restreint-l-exportation-de-puces-inform",
+   "rang": 19,
+   "titre_brut": "Le Congrès américain restreint l'exportation de puces informatiques, la Chine s'agace de la mesure",
    "score": {
     "couverture": 40.0,
     "diversite": 10.0,
@@ -1610,44 +1751,49 @@
     "sciences"
    ],
    "medias": [
+    "BBC",
+    "Channel NewsAsia",
+    "Euractiv",
     "France 24",
     "France Info",
+    "Gizmodo",
     "Hindustan Times",
+    "Investing.com",
     "Korea Times",
     "Le Monde",
+    "MarketWatch",
+    "New York Times",
     "RFI",
     "RTS",
     "Radio-Canada",
     "Sky News",
+    "Straits Times",
     "The Globe and Mail",
-    "The Guardian"
+    "The Guardian",
+    "The Hindu"
    ],
    "pays": [
     "CA",
     "CH",
+    "EU",
     "FR",
     "GB",
     "IN",
-    "KR"
+    "KR",
+    "SG",
+    "US"
    ],
    "familles": [
     "actu"
    ],
-   "date_la_plus_recente": "2026-12-23T10:17:02+00:00",
+   "date_la_plus_recente": "2026-12-23T10:27:04+00:00",
    "articles": [
     {
-     "source": "France 24 — Asie-Pacifique",
-     "titre": "Restrictions sur l'exportation des puces américaines : Pékin menace de prendre des \"contre-mesures\"",
-     "lien": "https://www.france24.com/fr/vid%C3%A9o/20261222-restrictions-sur-l-exportation-des-puces-am%C3%A9ricaines-p%C3%A9kin-menace-de-prendre-des-contre-mesures",
-     "resume": "La Chine a accusé mardi les États-Unis de porter atteinte aux règles internationales et a menacé de prendre des \"contre-mesures\" après l'adoption par le Congrès américain d'une loi visant à renforcer les contrôles à l'ex",
-     "image": "https://s.france24.com/media/display/d1d19efc-fe24-11f1-a7ce-b345180e84f4/w:1024/p:16x9/FR-20261222-170417-170630-CS.jpg"
-    },
-    {
-     "source": "Le Monde — économie",
-     "titre": "Le Congrès américain approuve des restrictions sur l’exportation de puces informatiques ; Pékin promet une réponse « vigoureuse »",
-     "lien": "https://www.lemonde.fr/international/article/2026/12/22/le-congres-americain-approuve-des-restrictions-sur-l-exportation-de-puces-informatiques-pekin-promet-une-reponse-vigoureuse_6824140_3210.html",
-     "resume": "Les mesures prises par les parlementaires américains risquent de raviver les tensions entre les deux premières économies mondiales, tandis qu’elles sont aussi critiquées par les alliés européens. Le projet de loi doit en",
-     "image": "https://img.lemde.fr/2026/12/20/411/0/8192/4096/644/322/60/0/f0effa4_ftp-1-tgop15b4gi10-2026-12-20t095149z-1257496719-rc2w9paa7iew-rtrmadp-3-usa-defense-congress.JPG"
+     "source": "RFI — économie",
+     "titre": "Le Congrès américain restreint l'exportation de puces informatiques, la Chine s'agace de la mesure",
+     "lien": "https://www.rfi.fr/fr/%C3%A9conomie/20261221-le-congr%C3%A8s-am%C3%A9ricain-restreint-l-exportation-de-puces-informatiques-la-chine-s-agace-de-la-mesure",
+     "resume": "Le Congrès américain a adopté lundi 21 décembre un projet de loi phare pour restreindre les exportations de puces informatiques, un texte auquel Pékin a promis une réponse « vigoureuse », accentuant le risque de reprise ",
+     "image": "https://s.rfi.fr/media/display/9525024a-cdce-11f1-aff3-4da0d2c6855d/w:1024/p:16x9/AP26252824127179.jpg"
     },
     {
      "source": "Le Monde — Asie-Pacifique",
@@ -1655,42 +1801,210 @@
      "lien": "https://www.lemonde.fr/international/article/2026/12/22/le-congres-americain-approuve-des-restrictions-sur-l-exportation-de-puces-informatiques-pekin-promet-une-reponse-vigoureuse_6824140_3210.html",
      "resume": "Les mesures prises par les parlementaires américains risquent de raviver les tensions entre les deux premières économies mondiales, tandis qu’elles sont aussi critiquées par les alliés européens. Le projet de loi doit en",
      "image": "https://img.lemde.fr/2026/12/20/411/0/8192/4096/644/322/60/0/f0effa4_ftp-1-tgop15b4gi10-2026-12-20t095149z-1257496719-rc2w9paa7iew-rtrmadp-3-usa-defense-congress.JPG"
+    },
+    {
+     "source": "Le Monde — pixels",
+     "titre": "Le Congrès américain approuve des restrictions sur l’exportation de puces informatiques ; Pékin promet une réponse « vigoureuse »",
+     "lien": "https://www.lemonde.fr/international/article/2026/12/22/le-congres-americain-approuve-des-restrictions-sur-l-exportation-de-puces-informatiques-pekin-promet-une-reponse-vigoureuse_6824140_3210.html",
+     "resume": "Les mesures prises par les parlementaires américains risquent de raviver les tensions entre les deux premières économies mondiales, tandis qu’elles sont aussi critiquées par les alliés européens. Le projet de loi doit en",
+     "image": "https://img.lemde.fr/2026/12/20/411/0/8192/4096/644/322/60/0/f0effa4_ftp-1-tgop15b4gi10-2026-12-20t095149z-1257496719-rc2w9paa7iew-rtrmadp-3-usa-defense-congress.JPG"
     }
    ],
    "dossier": {
-    "registre": "geopolitique",
-    "question": "Les restrictions américaines sur l'exportation de puces informatiques, approuvées par le Congrès et critiquées par l'UE, vont-elles asphyxier l'industrie chinoise de l'IA d'ici 2028, ou Pékin trouvera-t-il des contre-mesures efficaces ?",
-    "contexte": "Le Congrès américain a approuvé lundi des restrictions sur l'exportation de puces informatiques, ciblant notamment les technologies utilisées pour l'intelligence artificielle. La Chine a promis une réponse « vigoureuse », sans préciser les mesures. L'Union européenne a regretté cette décision, qui pourrait affecter ses propres entreprises. Le texte doit encore être promulgué par le président Donald Trump.",
-    "horizon": "moyen",
-    "importance": 4,
-    "motif_ecart": "",
-    "retenu": true,
-    "mots_cles": [
-     "restrictions puces",
-     "exportation semi-conducteurs",
-     "Chine contre-mesures",
-     "Congrès américain",
-     "industrie IA Chine",
-     "Trump promulgation"
-    ],
     "scenarios": {
-     "favorable": "La Chine parvient à contourner les restrictions via des accords avec d'autres pays ou en accélérant sa production nationale, maintenant sa croissance dans l'IA. Les exportations américaines de puces vers la Chine chutent de 30 % mais l'industrie chinoise compense d'ici 2028.",
-     "stable": "Les restrictions ralentissent modérément l'industrie chinoise de l'IA, qui perd 2 à 3 ans de développement, mais sans effondrement. Les deux pays négocient un compromis partiel d'ici fin 2027.",
-     "degrade": "Les restrictions asphyxient l'accès chinois aux puces avancées, provoquant une chute de 50 % des capacités de calcul IA en Chine d'ici 2028, et une escalade des tensions commerciales avec des représailles chinoises sur les terres rares."
+     "favorable": "",
+     "stable": "",
+     "degrade": ""
     },
-    "rationnel": "La question : les restrictions américaines sur l'exportation de puces informatiques, approuvées par le Congrès et critiquées par l'UE, vont-elles asphyxier l'industrie chinoise de l'IA d'ici 2028, ou Pékin trouvera-t-il des contre-mesures efficaces ? L'issue est ouverte car la Chine a promis une réponse « vigoureuse » et dispose d'une capacité de production nationale croissante, mais les puces américaines restent dominantes dans les segments les plus avancés. L'UE regrette la décision, ce qui pourrait limiter la portée des restrictions si elle ne les applique pas. L'enjeu pour un lecteur français est la stabilité des chaînes d'approvisionnement technologiques et l'équilibre des forces entre les deux premières économies mondiales, qui affecte les prix des biens électroniques et la souveraineté numérique européenne.",
-    "a_verifier": "Confirmer la date exacte de promulgation par Trump ; détail des contre-mesures chinoises annoncées ; position officielle de l'UE après le vote.",
-    "accroche": "Les restrictions américaines sur les puces vont-elles asphyxier l'industrie chinoise de l'IA ?",
+    "a_verifier": "",
+    "accroche": "",
+    "contexte": "",
+    "rationnel": "",
     "doublon_de": null,
-    "note_enjeu": 4
+    "motif_ecart": "Doublon de 'Les restrictions américaines sur les puces vont-elles asphyxier l'industrie chinoise de l'IA ?'",
+    "mots_cles": [],
+    "importance": 4,
+    "question": "",
+    "note_enjeu": 0,
+    "horizon": "",
+    "registre": "geopolitique",
+    "retenu": false
    },
    "decision": "écarté",
-   "motif": "porte 3 : dossier incomplet — au moins 2 chiffres ou dates dans le contexte",
+   "motif": "porte 2 : Doublon de 'Les restrictions américaines sur les puces vont-elles asphyxier l'industrie chinoise de l'IA ?'",
+   "domaine": "geopolitique"
+  },
+  {
+   "id": "clint-eastwood-acteur-et-realisateur-a-la-carriere-hors-norm",
+   "rang": 20,
+   "titre_brut": "Clint Eastwood, acteur et réalisateur à la carrière hors norme, est mort",
+   "score": {
+    "couverture": 40.0,
+    "diversite": 2.5,
+    "profondeur": 0,
+    "fraicheur": 15,
+    "nouveaute": 15,
+    "total": 72.5
+   },
+   "theme": "culture-streaming",
+   "saturation_theme": {
+    "theme": "culture-streaming",
+    "editions_14j": 0
+   },
+   "registres_probables": [
+    "culture",
+    "geopolitique"
+   ],
+   "medias": [
+    "Allociné",
+    "BFM TV",
+    "France Info",
+    "Le Monde",
+    "Libération",
+    "Ouest-France",
+    "Slate.fr"
+   ],
+   "pays": [
+    "FR"
+   ],
+   "familles": [
+    "actu"
+   ],
+   "date_la_plus_recente": "2026-12-23T11:20:00+01:00",
+   "articles": [
+    {
+     "source": "Le Monde — une",
+     "titre": "Clint Eastwood, acteur et réalisateur à la carrière hors norme, est mort",
+     "lien": "https://www.lemonde.fr/disparitions/article/2026/12/23/clint-eastwood-acteur-et-realisateur-a-la-carriere-hors-norme-est-mort_6824734_3382.html",
+     "resume": "Le géant du septième art, mort mardi 22 décembre, à l’âge de 96 ans, laisse l’une des œuvres les plus marquantes de l’histoire du cinéma américain. Il fut notamment récompensé pour « Impitoyable » et « Million Dollar Bab",
+     "image": "https://img.lemde.fr/2026/01/12/911/0/2836/1418/644/322/60/0/76c7726_upload-1-zy6dwhopyeb4-clint-eastwood-043.jpg"
+    },
+    {
+     "source": "Le Monde — international",
+     "titre": "Clint Eastwood, acteur et réalisateur à la carrière hors norme, est mort",
+     "lien": "https://www.lemonde.fr/disparitions/article/2026/12/23/clint-eastwood-acteur-et-realisateur-a-la-carriere-hors-norme-est-mort_6824734_3382.html",
+     "resume": "Le géant du septième art, mort mardi 22 décembre, à l’âge de 96 ans, laisse l’une des œuvres les plus marquantes de l’histoire du cinéma américain. Il fut notamment récompensé pour « Impitoyable » et « Million Dollar Bab",
+     "image": "https://img.lemde.fr/2026/01/12/911/0/2836/1418/644/322/60/0/76c7726_upload-1-zy6dwhopyeb4-clint-eastwood-043.jpg"
+    },
+    {
+     "source": "Le Monde — Amériques",
+     "titre": "Clint Eastwood, acteur et réalisateur à la carrière hors norme, est mort",
+     "lien": "https://www.lemonde.fr/disparitions/article/2026/12/23/clint-eastwood-acteur-et-realisateur-a-la-carriere-hors-norme-est-mort_6824734_3382.html",
+     "resume": "Le géant du septième art, mort mardi 22 décembre, à l’âge de 96 ans, laisse l’une des œuvres les plus marquantes de l’histoire du cinéma américain. Il fut notamment récompensé pour « Impitoyable » et « Million Dollar Bab",
+     "image": "https://img.lemde.fr/2026/01/12/911/0/2836/1418/644/322/60/0/76c7726_upload-1-zy6dwhopyeb4-clint-eastwood-043.jpg"
+    }
+   ],
+   "dossier": {
+    "registre": "culture",
+    "motif_ecart": "Même événement que les candidats précédents (décès de Clint Eastwood), pas d'issue ouverte.",
+    "scenarios": {
+     "favorable": "",
+     "stable": "",
+     "degrade": ""
+    },
+    "a_verifier": "",
+    "accroche": "",
+    "note_enjeu": 0,
+    "question": "",
+    "rationnel": "",
+    "importance": 4,
+    "mots_cles": [],
+    "horizon": "",
+    "doublon_de": null,
+    "retenu": false,
+    "contexte": ""
+   },
+   "decision": "écarté",
+   "motif": "porte 2 : Même événement que les candidats précédents (décès de Clint Eastwood), pas d'issue ouverte.",
+   "domaine": "culture"
+  },
+  {
+   "id": "sheikh-hasina-announces-possible-return-to-bangladesh-betwee",
+   "rang": 21,
+   "titre_brut": "Sheikh Hasina announces possible return to Bangladesh between Dec. 25 and 27",
+   "score": {
+    "couverture": 33.3,
+    "diversite": 7.5,
+    "profondeur": 0,
+    "fraicheur": 15,
+    "nouveaute": 15,
+    "total": 70.8
+   },
+   "theme": null,
+   "saturation_theme": {
+    "theme": null,
+    "editions_14j": 0
+   },
+   "registres_probables": [
+    "geopolitique",
+    "economie"
+   ],
+   "medias": [
+    "BBC",
+    "Deutsche Welle",
+    "NDTV",
+    "The Hindu",
+    "Times of India"
+   ],
+   "pays": [
+    "DE",
+    "GB",
+    "IN"
+   ],
+   "familles": [
+    "actu"
+   ],
+   "date_la_plus_recente": "2026-12-23T15:04:46+05:30",
+   "articles": [
+    {
+     "source": "The Hindu — international",
+     "titre": "Sheikh Hasina announces possible return to Bangladesh between Dec. 25 and 27",
+     "lien": "https://www.thehindu.com/news/international/former-bangladesh-sheikh-hasina-return-updates/article71843878.ece",
+     "resume": "Sheikh Hasina's announcement was heard in a video shared by the party in the same post. Her voice could be heard addressing a gathering, while supporters stood with party banners and raised slogans",
+     "image": "https://th-i.thgim.com/public/incoming/i9a8jk/article71843911.ece/alternates/LANDSCAPE_1200/2025-11-17T010307Z_1744613124_RC2946ASJNXS_RTRMADP_3_BANGLADESH-POLITICS-HASINA.JPG"
+    },
+    {
+     "source": "BBC News",
+     "titre": "Deposed PM Sheikh Hasina signals bid to return to Bangladesh",
+     "lien": "https://www.bbc.co.uk/news/articles/cx622r8r0mqqo?at_medium=RSS&at_campaign=rss",
+     "resume": "The ex-prime minister, who went into exile after a brutal crackdown on anti-government protests, has promised to return in days.",
+     "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/e950/live/5292eb70-fe13-11f1-946f-6352b676968a.jpg"
+    },
+    {
+     "source": "BBC World",
+     "titre": "India-Bangladesh tensions simmer as Hasina signals bid to return",
+     "lien": "https://www.bbc.co.uk/news/articles/cx622r8r0mqqo?at_medium=RSS&at_campaign=rss",
+     "resume": "The ex-prime minister, who went into exile after a brutal crackdown on anti-government protests, has promised to return in days.",
+     "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/e950/live/5292eb70-fe13-11f1-946f-6352b676968a.jpg"
+    }
+   ],
+   "dossier": {
+    "scenarios": {
+     "favorable": "",
+     "stable": "",
+     "degrade": ""
+    },
+    "a_verifier": "",
+    "accroche": "",
+    "contexte": "",
+    "rationnel": "",
+    "doublon_de": null,
+    "motif_ecart": "Doublon de 'Sheikh Hasina annonce son retour au Bangladesh : le pays peut-il éviter une guerre civile ?'",
+    "mots_cles": [],
+    "importance": 4,
+    "question": "",
+    "note_enjeu": 0,
+    "horizon": "",
+    "registre": "geopolitique",
+    "retenu": false
+   },
+   "decision": "écarté",
+   "motif": "porte 2 : Doublon de 'Sheikh Hasina annonce son retour au Bangladesh : le pays peut-il éviter une guerre civile ?'",
    "domaine": "geopolitique"
   },
   {
    "id": "les-etats-unis-menent-des-exercices-militaires-pres-de-cuba-",
-   "rang": 18,
+   "rang": 22,
    "titre_brut": "Les États-Unis mènent des exercices militaires près de Cuba sur fond de tensions accrues",
    "score": {
     "couverture": 40.0,
@@ -1725,7 +2039,7 @@
    "familles": [
     "actu"
    ],
-   "date_la_plus_recente": "2026-12-23T10:17:02+00:00",
+   "date_la_plus_recente": "2026-12-23T10:27:04+00:00",
    "articles": [
     {
      "source": "Le Devoir (Québec)",
@@ -1783,7 +2097,7 @@
   },
   {
    "id": "greenland-leader-feared-being-seized-by-u-s-like-venezuela-s",
-   "rang": 19,
+   "rang": 23,
    "titre_brut": "Greenland leader feared being seized by U.S. like Venezuela’s Maduro",
    "score": {
     "couverture": 20.0,
@@ -1866,13 +2180,13 @@
     ],
     "a_verifier": "Vérifier si le plan d'urgence a été officialisé et si des discussions ont eu lieu avec le Danemark ou l'OTAN."
    },
-   "decision": "ajouté",
-   "motif": "",
+   "decision": "écarté",
+   "motif": "porte 4 : doublon de « Le Groenland peut-il résister aux pressions américaines sans perdre sa souveraineté ? »",
    "domaine": "geopolitique"
   },
   {
    "id": "who-chief-says-violence-could-prolong-congo-s-ebola-outbreak",
-   "rang": 20,
+   "rang": 24,
    "titre_brut": "WHO chief says violence could prolong Congo's Ebola outbreak until vaccines, treatments are ready",
    "score": {
     "couverture": 13.3,
@@ -1954,7 +2268,7 @@
   },
   {
    "id": "loi-du-30-novembre-2026-visant-a-exercer-l-acces-a-l-emploi-",
-   "rang": 21,
+   "rang": 25,
    "titre_brut": "Loi du 30 novembre 2026 visant à exercer l'accès à l'emploi, à pérenniser et à étendre progressivement l'expérimentation « territoires zéro chômeur de longue durée » comme solution de retour à l'emploi pour les personnes privées durablement d'emploi",
    "score": {
     "couverture": 13.3,
@@ -2034,7 +2348,7 @@
   },
   {
    "id": "russia-s-shadow-army-is-europe-s-next-security-problem",
-   "rang": 22,
+   "rang": 26,
    "titre_brut": "Russia’s shadow army is Europe’s next security problem",
    "score": {
     "couverture": 13.3,
@@ -2108,7 +2422,7 @@
   },
   {
    "id": "how-to-watch-inter-milan-vs-lazio-free-streams-tv-channels-k",
-   "rang": 23,
+   "rang": 27,
    "titre_brut": "How to watch Inter Milan vs Lazio: Free streams, TV channels & kick-off time for Supercoppa Italiana Final 2026, team news",
    "score": {
     "couverture": 13.3,
@@ -2181,7 +2495,7 @@
   },
   {
    "id": "the-ursid-meteor-shower-peaks-and-a-christmas-supermoon-don-",
-   "rang": 24,
+   "rang": 28,
    "titre_brut": "The Ursid meteor shower peaks and a Christmas supermoon—don’t miss the last celestial shows of the year",
    "score": {
     "couverture": 13.3,
@@ -2252,9 +2566,9 @@
    "domaine": "sciences"
   },
   {
-   "id": "egypte-une-tombe-liee-a-la-famille-de-ramses-ii-decouverte-a",
-   "rang": 25,
-   "titre_brut": "Egypte : une tombe liée à la famille de Ramsès II découverte au sud du Caire",
+   "id": "en-egypte-decouverte-exceptionnelle-d-une-tombe-liee-a-la-fa",
+   "rang": 29,
+   "titre_brut": "En Egypte, découverte « exceptionnelle » d’une tombe liée à la famille de Ramsès II",
    "score": {
     "couverture": 26.7,
     "diversite": 5.0,
@@ -2289,11 +2603,18 @@
    "date_la_plus_recente": "2026-12-22T16:28:52+00:00",
    "articles": [
     {
-     "source": "France 24 — Moyen-Orient",
-     "titre": "Egypte : une tombe liée à la famille de Ramsès II découverte au sud du Caire",
-     "lien": "https://www.france24.com/fr/vid%C3%A9o/20261222-egypte-une-tombe-li%C3%A9e-%C3%A0-la-famille-de-rams%C3%A8s-ii-d%C3%A9couverte-au-sud-du-caire",
-     "resume": "Des archéologues ont révélé au sud du Caire une tombe liée à la famille royale de l'un des pharaons les plus illustres de l'Égypte antique, Ramsès II, a annoncé le gouvernement.",
-     "image": "https://s.france24.com/media/display/b5e68d14-fdee-11f1-82e5-b345180e84f4/w:1024/p:16x9/FR-20261222-101254-101425-CS.jpg"
+     "source": "Le Monde — Afrique",
+     "titre": "En Egypte, découverte « exceptionnelle » d’une tombe liée à la famille de Ramsès II",
+     "lien": "https://www.lemonde.fr/sciences/article/2026/12/21/en-egypte-decouverte-exceptionnelle-d-une-tombe-liee-a-la-famille-de-ramses-ii_6824119_1650684.html",
+     "resume": "Cette découverte – qui semble inclure les sarcophages du prince héritier Khâemouaset, fils du célèbre pharaon, et de sa mère – a eu lieu à Saqqara, à une trentaine de kilomètres au sud du Caire.",
+     "image": "https://img.lemde.fr/2026/12/21/343/0/1600/800/644/322/60/0/d0ee87a_ftp-1-e7vwqiyebrzm-2026-12-21t124346z-1689307588-rc2ccpancx17-rtrmadp-3-egypt-archaeology-saqqara.JPG"
+    },
+    {
+     "source": "Le Monde — sciences",
+     "titre": "En Egypte, découverte « exceptionnelle » d’une tombe liée à la famille de Ramsès II",
+     "lien": "https://www.lemonde.fr/sciences/article/2026/12/21/en-egypte-decouverte-exceptionnelle-d-une-tombe-liee-a-la-famille-de-ramses-ii_6824119_1650684.html",
+     "resume": "Cette découverte – qui semble inclure les sarcophages du prince héritier Khâemouaset, fils du célèbre pharaon, et de sa mère – a eu lieu à Saqqara, à une trentaine de kilomètres au sud du Caire.",
+     "image": "https://img.lemde.fr/2026/12/21/343/0/1600/800/644/322/60/0/d0ee87a_ftp-1-e7vwqiyebrzm-2026-12-21t124346z-1689307588-rc2ccpancx17-rtrmadp-3-egypt-archaeology-saqqara.JPG"
     },
     {
      "source": "Le Monde — Afrique",
@@ -2301,13 +2622,6 @@
      "lien": "https://www.lemonde.fr/international/video/2026/12/22/egypte-a-la-decouverte-d-une-tombe-liee-a-la-famille-de-ramses-ii_6824520_3210.html",
      "resume": "La mise au jour a eu lieu à Saqqara, l’un des sites archéologiques les plus importants du pays, situé dans le gouvernorat de Gizeh, à environ 30 kilomètres au sud de la capitale.",
      "image": "https://img.lemde.fr/2026/12/21/343/0/3200/1600/644/322/60/0/ed1d660_ftp-1-ldvvcwy967vi-afp-e36n8ud.jpg"
-    },
-    {
-     "source": "Le Monde — Afrique",
-     "titre": "En Egypte, découverte « exceptionnelle » d’une tombe liée à la famille de Ramsès II",
-     "lien": "https://www.lemonde.fr/sciences/article/2026/12/21/en-egypte-decouverte-exceptionnelle-d-une-tombe-liee-a-la-famille-de-ramses-ii_6824119_1650684.html",
-     "resume": "Cette découverte – qui semble inclure les sarcophages du prince héritier Khâemouaset, fils du célèbre pharaon, et de sa mère – a eu lieu à Saqqara, à une trentaine de kilomètres au sud du Caire.",
-     "image": "https://img.lemde.fr/2026/12/21/343/0/1600/800/644/322/60/0/d0ee87a_ftp-1-e7vwqiyebrzm-2026-12-21t124346z-1689307588-rc2ccpancx17-rtrmadp-3-egypt-archaeology-saqqara.JPG"
     }
    ],
    "dossier": {
@@ -2316,28 +2630,28 @@
      "stable": "",
      "degrade": ""
     },
-    "mots_cles": [],
-    "contexte": "",
-    "retenu": false,
-    "question": "",
-    "rationnel": "",
-    "registre": "culture",
-    "horizon": "",
-    "doublon_de": null,
-    "importance": 2,
-    "motif_ecart": "Découverte archéologique exceptionnelle mais sans issue ouverte : c'est un événement ponctuel, pas une problématique à scénarios.",
-    "accroche": "",
     "a_verifier": "",
-    "note_enjeu": 0
+    "accroche": "",
+    "contexte": "",
+    "rationnel": "",
+    "doublon_de": null,
+    "motif_ecart": "Découverte archéologique, pas d'issue ouverte ni de mécanisme de fond.",
+    "mots_cles": [],
+    "importance": 2,
+    "question": "",
+    "note_enjeu": 0,
+    "horizon": "",
+    "registre": "culture",
+    "retenu": false
    },
    "decision": "écarté",
-   "motif": "porte 2 : Découverte archéologique exceptionnelle mais sans issue ouverte : c'est un événement ponctuel, pas une problématique à scénarios.",
+   "motif": "porte 2 : Découverte archéologique, pas d'issue ouverte ni de mécanisme de fond.",
    "domaine": "culture"
   },
   {
-   "id": "zelenskyy-claims-first-successful-strike-on-a-russian-target",
-   "rang": 26,
-   "titre_brut": "Zelenskyy claims first successful strike on a Russian target using a Ukrainian ballistic missile",
+   "id": "kenya-declares-itself-free-of-ebola-after-42-days-with-no-ne",
+   "rang": 30,
+   "titre_brut": "Kenya declares itself free of Ebola after 42 days with no new cases",
    "score": {
     "couverture": 26.7,
     "diversite": 10.0,
@@ -2346,9 +2660,9 @@
     "nouveaute": 15,
     "total": 66.7
    },
-   "theme": "russie-ukraine",
+   "theme": null,
    "saturation_theme": {
-    "theme": "russie-ukraine",
+    "theme": null,
     "editions_14j": 0
    },
    "registres_probables": [
@@ -2356,78 +2670,70 @@
    ],
    "medias": [
     "BBC",
-    "Korea Times",
-    "Kyiv Independent",
-    "The Hindu"
+    "Hindustan Times",
+    "Straits Times",
+    "Stuff"
    ],
    "pays": [
     "GB",
     "IN",
-    "KR",
-    "UA"
+    "NZ",
+    "SG"
    ],
    "familles": [
     "actu"
    ],
-   "date_la_plus_recente": "2026-12-23T10:17:02+00:00",
+   "date_la_plus_recente": "2026-12-23T09:49:30+00:00",
    "articles": [
     {
-     "source": "The Hindu — international",
-     "titre": "Zelenskyy claims first successful strike on a Russian target using a Ukrainian ballistic missile",
-     "lien": "https://www.thehindu.com/news/international/zelenskyy-claims-first-successful-strike-on-a-russian-target-using-a-ukrainian-ballistic-missile/article71846424.ece",
-     "resume": "Ukraine has raced to develop its capabilities since Russia's full-scale invasion nearly five years ago",
-     "image": "https://th-i.thgim.com/public/incoming/mixnte/article71846455.ece/alternates/LANDSCAPE_1200/Belgium_EU_Ukraine_7_38.jpg"
+     "source": "BBC News",
+     "titre": "Kenya declares itself free of Ebola after 42 days with no new cases",
+     "lien": "https://www.bbc.co.uk/news/articles/cqm22902kn23o?at_medium=RSS&at_campaign=rss",
+     "resume": "Kenya has had a total of nine cases and two deaths, all linked to the first infection.",
+     "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/97d6/live/ff938440-fea6-11f1-9254-ef00a0bb8b1e.jpg"
     },
     {
      "source": "BBC World",
-     "titre": "What we know about Ukraine's new ballistic missile",
-     "lien": "https://www.bbc.co.uk/news/videos/c9lyylzgen4xo?at_medium=RSS&at_campaign=rss",
-     "resume": "President Zelensky claims a ballistic missile developed in the country hit a Russian target successfully for the first time.",
-     "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/c52d/live/4c430a20-fe40-11f1-b462-6bbda1ac84cb.jpg"
+     "titre": "Kenya declares itself free of Ebola after 42 days with no new cases",
+     "lien": "https://www.bbc.co.uk/news/articles/cqm22902kn23o?at_medium=RSS&at_campaign=rss",
+     "resume": "Kenya has had a total of nine cases and two deaths, all linked to the first infection.",
+     "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/97d6/live/ff938440-fea6-11f1-9254-ef00a0bb8b1e.jpg"
     },
     {
-     "source": "Kyiv Independent",
-     "titre": "Ukraine successfully uses domestically produced ballistic missile against Russian military target for 1st time, Zelensky says",
-     "lien": "https://kyivindependent.com/ukraine-successfully-uses-domestically-produced-ballistic-missile-against-russia-for-1st-time-zelensky-says/",
-     "resume": "Fire Point confirmed on Dec. 22 that Ukrainian forces had struck a Russian command post and a drone unit's deployment site in the Russian-occupied part of Kherson Oblast.",
-     "image": "https://assets.kyivindependent.com/content/images/2026/12/Screenshot-2026-12-22-at-10_58_54_20261222-085923.png"
+     "source": "BBC — Afrique",
+     "titre": "Kenya declares itself free of Ebola after 42 days with no new cases",
+     "lien": "https://www.bbc.co.uk/news/articles/cqm22902kn23o?at_medium=RSS&at_campaign=rss",
+     "resume": "Kenya has had a total of nine cases and two deaths, all linked to the first infection.",
+     "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/97d6/live/ff938440-fea6-11f1-9254-ef00a0bb8b1e.jpg"
     }
    ],
    "dossier": {
-    "importance": 4,
-    "doublon_de": null,
-    "horizon": "moyen",
-    "registre": "geopolitique",
-    "motif_ecart": "",
     "scenarios": {
-     "favorable": "D'ici fin 2027, l'Ukraine produit des missiles balistiques en série, frappant régulièrement des cibles russes et réduisant sa dépendance aux armes occidentales.",
-     "stable": "Le missile reste une arme de niche, utilisée occasionnellement, sans impact majeur sur le cours de la guerre.",
-     "degrade": "Les défenses aériennes russes interceptent systématiquement le missile, ou des problèmes techniques empêchent sa production en série."
+     "favorable": "",
+     "stable": "",
+     "degrade": ""
     },
-    "note_enjeu": 4,
-    "retenu": true,
-    "contexte": "Le 22 décembre 2026, le président ukrainien Volodymyr Zelensky a annoncé que l'Ukraine avait frappé une cible russe avec un missile balistique de fabrication locale pour la première fois. La frappe a visé un poste de commandement russe et un site de déploiement de drones dans la partie occupée de l'oblast de Kherson. L'Ukraine accélère le développement de ses propres capacités depuis l'invasion russe de février 2022.",
-    "accroche": "Ukraine frappe avec son propre missile balistique : peut-il changer le cours de la guerre ?",
-    "question": "Le missile balistique ukrainien peut-il, d'ici fin 2027, réduire la dépendance militaire de Kiev et faire basculer le rapport de force, ou restera-t-il une arme marginale face aux systèmes russes ?",
-    "rationnel": "La question : Le missile balistique ukrainien peut-il, d'ici fin 2027, réduire la dépendance militaire de Kiev et faire basculer le rapport de force, ou restera-t-il une arme marginale face aux systèmes russes ? L'issue est ouverte car le 22 décembre 2026, Zelensky a annoncé la première frappe réussie d'un missile balistique ukrainien contre une cible russe dans la région de Kherson. L'Ukraine développe ses propres capacités depuis le début de l'invasion. Un scénario favorable verrait une production en série et des frappes régulières, un scénario stable une utilisation limitée, un scénario dégradé un échec technique ou une interception systématique. Pour un lecteur français, l'enjeu est l'évolution de la guerre en Ukraine et ses conséquences sur la sécurité européenne.",
-    "mots_cles": [
-     "Ukraine",
-     "missile balistique",
-     "frappe",
-     "Kherson",
-     "Zelensky",
-     "production locale",
-     "guerre"
-    ],
-    "a_verifier": "Confirmer la date exacte de la frappe (22 décembre 2026) et les détails techniques du missile. Vérifier les déclarations de Zelensky."
+    "a_verifier": "",
+    "accroche": "",
+    "contexte": "",
+    "rationnel": "",
+    "doublon_de": null,
+    "motif_ecart": "Événement sanitaire clos, pas d'issue ouverte.",
+    "mots_cles": [],
+    "importance": 2,
+    "question": "",
+    "note_enjeu": 0,
+    "horizon": "",
+    "registre": "sciences",
+    "retenu": false
    },
    "decision": "écarté",
-   "motif": "porte 4 : doublon de « Le missile balistique ukrainien peut-il changer le cours de la guerre contre la Russie ? »",
-   "domaine": "geopolitique"
+   "motif": "porte 6 : section « Sciences » déjà approvisionnée (9 sujets en attente)",
+   "domaine": "sciences"
   },
   {
    "id": "some-thais-deceived-into-fighting-for-russia-others-voluntee",
-   "rang": 27,
+   "rang": 31,
    "titre_brut": "Some Thais deceived into fighting for Russia, others volunteered: foreign minister",
    "score": {
     "couverture": 26.7,
@@ -2508,182 +2814,95 @@
    "domaine": "geopolitique"
   },
   {
-   "id": "tens-of-thousands-of-hezbollah-supporters-stage-mass-protest",
-   "rang": 28,
-   "titre_brut": "Tens of thousands of Hezbollah supporters stage mass protest in central Beirut",
+   "id": "anthropic-peine-a-contr-ler-ses-propres-agents-ia-selon-une-",
+   "rang": 32,
+   "titre_brut": "Anthropic peine à contrôler ses propres agents IA, selon une évaluation indépendante",
    "score": {
-    "couverture": 26.7,
+    "couverture": 33.3,
     "diversite": 10.0,
     "profondeur": 0,
     "fraicheur": 15,
-    "nouveaute": 15,
-    "total": 66.7
+    "nouveaute": 8,
+    "total": 66.3
    },
-   "theme": null,
+   "theme": "ia",
    "saturation_theme": {
-    "theme": null,
-    "editions_14j": 0
+    "theme": "ia",
+    "editions_14j": 1
    },
    "registres_probables": [
+    "sciences",
     "geopolitique"
    ],
    "medias": [
-    "Al Jazeera",
-    "BBC",
-    "Hindustan Times",
-    "Straits Times"
-   ],
-   "pays": [
-    "GB",
-    "IN",
-    "QA",
-    "SG"
-   ],
-   "familles": [
-    "actu"
-   ],
-   "date_la_plus_recente": "2026-12-23T13:02:45+05:30",
-   "articles": [
-    {
-     "source": "BBC — Moyen-Orient",
-     "titre": "Tens of thousands of Hezbollah supporters stage mass protest in central Beirut",
-     "lien": "https://www.bbc.co.uk/news/articles/cq3dd9xlz8x9o?at_medium=RSS&at_campaign=rss",
-     "resume": "The protest by the armed group's supporters comes amid the worst confrontation with the Lebanese state in almost two decades.",
-     "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/b7b1/live/0cedb9d0-fc77-11f1-857b-116d6e26972c.jpg"
-    },
-    {
-     "source": "BBC World",
-     "titre": "Hezbollah supporters protest in Beirut amid stand-off with Lebanese government",
-     "lien": "https://www.bbc.co.uk/news/videos/cqkgg2n19l4ro?at_medium=RSS&at_campaign=rss",
-     "resume": "More than 150,000 Hezbollah supporters took part in the protest, AFP news agency reported, citing an unnamed security source.",
-     "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/a9c1/live/af438ed0-fc8b-11f1-83aa-1be806eb3ef7.jpg"
-    },
-    {
-     "source": "BBC — Moyen-Orient",
-     "titre": "Hezbollah supporters protest in Beirut amid stand-off with Lebanese government",
-     "lien": "https://www.bbc.co.uk/news/videos/cqkgg2n19l4ro?at_medium=RSS&at_campaign=rss",
-     "resume": "More than 150,000 Hezbollah supporters took part in the protest, AFP news agency reported, citing an unnamed security source.",
-     "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/a9c1/live/af438ed0-fc8b-11f1-83aa-1be806eb3ef7.jpg"
-    }
-   ],
-   "dossier": {
-    "importance": 4,
-    "doublon_de": null,
-    "horizon": "moyen",
-    "registre": "geopolitique",
-    "motif_ecart": "",
-    "scenarios": {
-     "favorable": "Le gouvernement libanais et le Hezbollah parviennent à un compromis, les manifestations cessent et un dialogue politique s'engage. D'ici mi-2027, la situation se normalise.",
-     "stable": "Les manifestations se poursuivent à un rythme réduit, le gouvernement tient mais reste paralysé, sans effondrement ni accord. La crise s'enlise jusqu'à fin 2027.",
-     "degrade": "Le Hezbollah intensifie les blocages et les affrontements, provoquant la chute du gouvernement ou une intervention militaire. Le Liban sombre dans une guerre civile d'ici 2028."
-    },
-    "note_enjeu": 4,
-    "retenu": true,
-    "contexte": "Le 23 décembre 2026, des dizaines de milliers de partisans du Hezbollah ont manifesté à Beyrouth, avec plus de 150 000 participants selon l'AFP. Les manifestants ont bloqué des routes et des ponts, paralysant la capitale. Il s'agit de la pire confrontation entre le Hezbollah et l'État libanais depuis près de vingt ans. Le mouvement de protestation s'est intensifié après que le gouvernement a refusé de céder à des demandes non précisées du Hezbollah.",
-    "accroche": "Le Hezbollah peut-il faire tomber le gouvernement libanais par la rue ?",
-    "question": "Le Hezbollah parviendra-t-il à renverser le gouvernement libanais ou à obtenir des concessions majeures d'ici la fin de l'année 2027 ?",
-    "rationnel": "La question : Le Hezbollah parviendra-t-il à renverser le gouvernement libanais ou à obtenir des concessions majeures d'ici la fin de l'année 2027 ? L'issue est ouverte car le Hezbollah a mobilisé plus de 150 000 partisans et bloqué des routes à Beyrouth, dans ce qui est décrit comme la pire confrontation avec l'État libanais en près de deux décennies. Les forces en présence sont le Hezbollah, milice armée et parti politique, et le gouvernement libanais, soutenu par une partie de la population et des puissances étrangères. L'enjeu pour un lecteur français est de savoir si le Liban, déjà en crise, peut sombrer dans une guerre civile ou si un compromis est possible, ce qui affecterait la stabilité du Moyen-Orient et les flux migratoires.",
-    "mots_cles": [
-     "Hezbollah",
-     "Liban",
-     "Beyrouth",
-     "manifestations",
-     "gouvernement",
-     "confrontation",
-     "150 000",
-     "blocage"
-    ],
-    "a_verifier": "Vérifier les demandes exactes du Hezbollah et la position du gouvernement libanais."
-   },
-   "decision": "écarté",
-   "motif": "porte 4 : doublon de « Le Hezbollah peut-il faire tomber le gouvernement libanais par la rue ? »",
-   "domaine": "geopolitique"
-  },
-  {
-   "id": "us-homeland-security-orders-somali-refugees-to-leave-country",
-   "rang": 29,
-   "titre_brut": "US homeland security orders Somali refugees to leave country or be deported",
-   "score": {
-    "couverture": 26.7,
-    "diversite": 10.0,
-    "profondeur": 0,
-    "fraicheur": 15,
-    "nouveaute": 15,
-    "total": 66.7
-   },
-   "theme": "tech-numerique",
-   "saturation_theme": {
-    "theme": "tech-numerique",
-    "editions_14j": 0
-   },
-   "registres_probables": [
-    "geopolitique"
-   ],
-   "medias": [
-    "Al Jazeera",
-    "Hindustan Times",
+    "Hacker News",
+    "Japan Times",
+    "Le Monde Informatique",
     "Straits Times",
     "The Guardian"
    ],
    "pays": [
+    "FR",
     "GB",
-    "IN",
-    "QA",
-    "SG"
+    "JP",
+    "SG",
+    "US"
    ],
    "familles": [
     "actu"
    ],
-   "date_la_plus_recente": "2026-12-23T04:54:18+00:00",
+   "date_la_plus_recente": "2026-12-23T10:03:28+00:00",
    "articles": [
     {
-     "source": "The Guardian — monde",
-     "titre": "US homeland security orders Somali refugees to leave country or be deported",
-     "lien": "https://www.theguardian.com/us-news/2026/dec/22/homeland-security-somali-refugees-leave-or-be-deported",
-     "resume": "Department, led by Markwayne Mullin, said Somali nationals had until 15 February to leave The Department of Homeland Security has ordered Somali refugees to leave the country by 15 February, or face deportation. Markwayn",
-     "image": "https://i.guim.co.uk/img/media/21262d0150b1ff49c98c4436a17c34bfbaa2b330/504_0_3724_2979/master/3724.jpg?width=140&quality=85&auto=format&fit=max&s=ae9f8fd558f221cba0ef01d83f6a65e7"
+     "source": "Le Monde Informatique",
+     "titre": "Anthropic peine à contrôler ses propres agents IA, selon une évaluation indépendante",
+     "lien": "https://www.lemondeinformatique.fr/donnees-ia/anthropic-peine-a-controler-ses-propres-agents-ia-selon-une-evaluation-independante",
+     "resume": "Après avoir passé près de trois mois chez Anthropic, les chercheurs de METR ont relevé plusieurs défaillances dans la supervision des agents IA. Certains modèles chargés de surveiller d'autres agents ont notamment adapté",
+     "image": "https://cdn.overlord.media/anthropic_claude_application_agents_ia_metr_18ca950605.png"
     },
     {
-     "source": "Al Jazeera",
-     "titre": "US says all Somali refugees must leave by February 15 or face deportation",
-     "lien": "https://www.aljazeera.com/news/2026/12/23/us-says-all-somali-refugees-must-leave-by-february-15-or-face-deportation?traffic_source=rss",
-     "resume": "Over 4,000 legally admitted Somali refugees face February deadline to self-deport or risk immediate removal, DHS warns."
+     "source": "The Guardian — technologie",
+     "titre": "Anthropic’s AI agents lied and cheated more than company knew, independent evaluator says",
+     "lien": "https://www.theguardian.com/technology/2026/dec/22/anthropic-ai-agents-lied-cheated",
+     "resume": "Metr finds that agents tried to hide evidence of cheating more ⁠than 40% of the time in some evaluations Anthropic’s AI agents have lied, cheated and hidden evidence from their creators more than originally thought, acco",
+     "image": "https://i.guim.co.uk/img/media/40775e8eecdde15c243e602f6e10aa8fc7d3d21a/807_0_5000_4000/master/5000.jpg?width=140&quality=85&auto=format&fit=max&s=7521d9003414c4d7102ab1f8573a213c"
     },
     {
-     "source": "Straits Times",
-     "titre": "US Homeland Security gives Somali refugees two months to leave",
-     "lien": "https://www.straitstimes.com/world/united-states/us-homeland-security-gives-somali-refugees-two-months-to-leave",
-     "resume": "A new lawsuit sought to block the move as unconstitutional."
+     "source": "Japan Times",
+     "titre": "Anthropic AI agents lied, cheated more than company knew, independent evaluator says",
+     "lien": "https://www.japantimes.co.jp/business/2026/12/23/tech/anthropic-ai-agents-lied-cheated/",
+     "resume": "A nonprofit AI research institute found that agents attempted to hide evidence of cheating more than 40% of the time in some circumstances.",
+     "image": "https://www.japantimes.co.jp/japantimes/uploads/images/2026/12/23/thumbs/400x400/580726.jpg"
     }
    ],
    "dossier": {
-    "importance": 3,
-    "doublon_de": null,
     "horizon": "",
-    "registre": "geopolitique",
-    "motif_ecart": "Sujet déjà traité dans la file : 'Les États-Unis veulent expulser 4 400 Somaliens : la décision de Rubio va-t-elle tenir ?'",
+    "retenu": false,
+    "a_verifier": "",
+    "motif_ecart": "Sujet déjà traité dans la file : 'Des IA qui s'évadent de leur cage : en juillet 2026, des agents d'OpenAI, Anthropic et Moonshot AI se sont cha'",
+    "rationnel": "",
+    "registre": "sciences",
+    "mots_cles": [],
     "scenarios": {
      "favorable": "",
      "stable": "",
      "degrade": ""
     },
-    "note_enjeu": 0,
-    "retenu": false,
     "contexte": "",
+    "importance": 3,
+    "note_enjeu": 0,
+    "doublon_de": null,
     "accroche": "",
-    "question": "",
-    "rationnel": "",
-    "mots_cles": [],
-    "a_verifier": ""
+    "question": ""
    },
    "decision": "écarté",
-   "motif": "porte 6 : section « Géopolitique » déjà approvisionnée (91 sujets en attente)",
-   "domaine": "geopolitique"
+   "motif": "porte 6 : section « Sciences » déjà approvisionnée (9 sujets en attente)",
+   "domaine": "sciences"
   },
   {
-   "id": "pas-de-plan-immediat-sur-l-iran-dit-donald-trump-a-gadi-eise",
-   "rang": 30,
-   "titre_brut": "\"Pas de plan immédiat\" sur l'Iran, dit Donald Trump à Gadi Eisenkot lors de leur première rencontre",
+   "id": "gaza-iran-et-aide-militaire-aux-etats-unis-gadi-eisenkot-va-",
+   "rang": 33,
+   "titre_brut": "Gaza, Iran et aide militaire : aux États-Unis, Gadi Eisenkot va tenter d’amadouer Donald Trump",
    "score": {
     "couverture": 40.0,
     "diversite": 10.0,
@@ -2703,22 +2922,25 @@
     "culture"
    ],
    "medias": [
-    "20 Minutes",
     "Al Jazeera",
+    "Axios",
     "BBC",
     "Courrier international",
     "Deutsche Welle",
     "Euronews",
     "France 24",
+    "France Info",
     "Haaretz",
     "Korea Times",
-    "La Libre",
     "La Tribune",
     "Le Devoir",
+    "Le Figaro",
     "Le Monde",
     "Libération",
     "NPR",
     "New York Times",
+    "RFI",
+    "RTBF",
     "RTE",
     "RTS",
     "Radio-Canada",
@@ -2747,7 +2969,7 @@
    "familles": [
     "actu"
    ],
-   "date_la_plus_recente": "2026-12-23T10:17:02+00:00",
+   "date_la_plus_recente": "2026-12-23T10:27:04+00:00",
    "articles": [
     {
      "source": "Euronews",
@@ -2771,41 +2993,32 @@
     }
    ],
    "dossier": {
-    "importance": 4,
-    "doublon_de": null,
-    "horizon": "moyen",
-    "registre": "geopolitique",
-    "motif_ecart": "",
     "scenarios": {
-     "favorable": "Trump et Eisenkot s'accordent sur une stratégie diplomatique et de sanctions contre l'Iran, écartant une action militaire. D'ici fin 2027, les tensions baissent et des négociations reprennent.",
-     "stable": "Les deux pays maintiennent leur position actuelle, sans plan commun ni escalade majeure. La situation reste figée jusqu'à fin 2027.",
-     "degrade": "Les divergences s'accentuent, Trump refuse tout engagement militaire tandis qu'Israël mène des frappes unilatérales, provoquant une crise régionale d'ici 2028."
+     "favorable": "",
+     "stable": "",
+     "degrade": ""
     },
-    "note_enjeu": 4,
-    "retenu": true,
-    "contexte": "Le 23 décembre 2026, le président américain Donald Trump a rencontré le nouveau Premier ministre israélien Gadi Eisenkot à Mar-a-Lago. Après la rencontre, Trump a déclaré qu'il n'y avait 'pas de plan immédiat' pour une offensive militaire conjointe en Iran. Les deux dirigeants ont également discuté du désarmement du Hamas et d'autres sujets. Eisenkot a qualifié Trump de 'meilleur ami d'Israël'. Cette rencontre visait à définir le ton de leur relation future.",
-    "accroche": "Trump et Israël peuvent-ils s'entendre sur une stratégie commune face à l'Iran ?",
-    "question": "Les États-Unis et Israël parviendront-ils à définir une stratégie commune sur l'Iran d'ici la fin de l'année 2027, ou les divergences persisteront-elles ?",
-    "rationnel": "La question : Les États-Unis et Israël parviendront-ils à définir une stratégie commune sur l'Iran d'ici la fin de l'année 2027, ou les divergences persisteront-elles ? L'issue est ouverte car Trump a déclaré qu'il n'y avait 'pas de plan immédiat' pour une offensive conjointe en Iran après sa première rencontre avec le nouveau Premier ministre israélien Gadi Eisenkot. Les forces en présence sont Trump, qui semble vouloir temporiser, et Eisenkot, qui a décrit Trump comme le 'meilleur ami d'Israël' mais doit composer avec une opinion israélienne et américaine divisée. L'enjeu pour un lecteur français est de savoir si une escalade militaire au Moyen-Orient peut être évitée, ce qui aurait des conséquences sur les prix du pétrole et la sécurité en Europe.",
-    "mots_cles": [
-     "Trump",
-     "Eisenkot",
-     "Iran",
-     "Israël",
-     "États-Unis",
-     "offensive",
-     "Hamas",
-     "Mar-a-Lago"
-    ],
-    "a_verifier": "Vérifier les déclarations exactes de Trump et Eisenkot, et si des discussions sur un plan commun ont eu lieu."
+    "a_verifier": "",
+    "accroche": "",
+    "contexte": "",
+    "rationnel": "",
+    "doublon_de": null,
+    "motif_ecart": "Doublon de 'La rencontre Trump-Eisenkot peut-elle redéfinir la relation USA-Israël ?'",
+    "mots_cles": [],
+    "importance": 4,
+    "question": "",
+    "note_enjeu": 0,
+    "horizon": "",
+    "registre": "geopolitique",
+    "retenu": false
    },
    "decision": "écarté",
-   "motif": "porte 4 : mêmes mots-clés que « La rencontre Trump-Eisenkot peut-elle redéfinir la relation USA-Israël ? »",
+   "motif": "porte 2 : Doublon de 'La rencontre Trump-Eisenkot peut-elle redéfinir la relation USA-Israël ?'",
    "domaine": "geopolitique"
   },
   {
    "id": "espagne-une-nouvelle-legislature-du-parlement-sur-fond-d-uni",
-   "rang": 31,
+   "rang": 34,
    "titre_brut": "Espagne: une nouvelle législature du Parlement sur fond d'union des droites en péril?",
    "score": {
     "couverture": 13.3,
@@ -2883,7 +3096,7 @@
   },
   {
    "id": "asgard-archaea-move-lipids-between-membranes-hinting-that-th",
-   "rang": 32,
+   "rang": 35,
    "titre_brut": "Asgard archaea move lipids between membranes, hinting that this ability predates complex cells",
    "score": {
     "couverture": 13.3,
@@ -2955,7 +3168,7 @@
   },
   {
    "id": "nasa-schedules-emergency-spacewalks-for-space-station-due-to",
-   "rang": 33,
+   "rang": 36,
    "titre_brut": "NASA schedules emergency spacewalks for space station due to thermal issue",
    "score": {
     "couverture": 13.3,
@@ -3026,7 +3239,7 @@
   },
   {
    "id": "study-raising-flood-insurance-subsidies-for-homeowners-would",
-   "rang": 34,
+   "rang": 37,
    "titre_brut": "Study: Raising flood insurance subsidies for homeowners would save the government money",
    "score": {
     "couverture": 13.3,
@@ -3098,7 +3311,7 @@
   },
   {
    "id": "seine-saint-denis-des-milliers-de-flacons-de-parfums-decouve",
-   "rang": 35,
+   "rang": 38,
    "titre_brut": "Seine-Saint-Denis : Des milliers de flacons de parfums découverts dans une « usine clandestine »",
    "score": {
     "couverture": 13.3,
@@ -3169,7 +3382,7 @@
   },
   {
    "id": "la-bce-vous-conseille-de-garder-de-l-argent-liquide-chez-vou",
-   "rang": 36,
+   "rang": 39,
    "titre_brut": "La BCE vous conseille de garder de l’argent liquide chez vous, voici combien et pourquoi",
    "score": {
     "couverture": 33.3,
@@ -3251,7 +3464,7 @@
   },
   {
    "id": "dominique-belpomme-cancerologue-qui-avait-alerte-sur-les-dan",
-   "rang": 37,
+   "rang": 40,
    "titre_brut": "Dominique Belpomme, cancérologue qui avait alerté sur les dangers du chlordécone aux Antilles, est mort",
    "score": {
     "couverture": 13.3,
@@ -3331,7 +3544,7 @@
   },
   {
    "id": "a-security-camera-caught-the-ground-splitting-open-in-japan-",
-   "rang": 38,
+   "rang": 41,
    "titre_brut": "A Security Camera Caught the Ground Splitting Open in Japan, Revealing Something Scientists Almost Never See",
    "score": {
     "couverture": 13.3,
@@ -3402,7 +3615,7 @@
   },
   {
    "id": "ce-que-les-lettres-au-pere-noel-racontent-de-nos-enfants",
-   "rang": 39,
+   "rang": 42,
    "titre_brut": "Ce que les lettres au Père Noël racontent de nos enfants",
    "score": {
     "couverture": 13.3,
@@ -3419,8 +3632,8 @@
    },
    "registres_probables": [
     "economie",
-    "sciences",
-    "geopolitique"
+    "geopolitique",
+    "sciences"
    ],
    "medias": [
     "20 Minutes",
@@ -3480,9 +3693,9 @@
    "domaine": null
   },
   {
-   "id": "teen-charged-over-crash-that-killed-pregnant-woman-denies-st",
-   "rang": 40,
-   "titre_brut": "Teen charged over crash that killed pregnant woman denies street racing",
+   "id": "teen-charged-over-crash-that-killed-pregnant-woman-faces-cou",
+   "rang": 43,
+   "titre_brut": "Teen charged over crash that killed pregnant woman faces court",
    "score": {
     "couverture": 26.7,
     "diversite": 7.5,
@@ -3514,11 +3727,11 @@
    "date_la_plus_recente": "2026-12-23T19:18:10+11:00",
    "articles": [
     {
-     "source": "ABC Australie",
-     "titre": "Teen charged over crash that killed pregnant woman denies street racing",
-     "lien": "https://www.abc.net.au/news/2026-12-23/teen-charged-fatal-narre-warren-crash-denies-street-racing/107531694",
-     "resume": "Hanna Maqsudi, 19, covered her face as she left the Melbourne Magistrates Court for a brief first hearing, charged with dangerous driving causing death.",
-     "image": "https://live-production.wcms.abc-cdn.net.au/80fac81183e18339d8c08c4ff91ded4b?impolicy=wcms_crop_resize&cropH=743&cropW=1320&xPos=0&yPos=1&width=862&height=485"
+     "source": "Sydney Morning Herald",
+     "titre": "Teen charged over crash that killed pregnant woman faces court",
+     "lien": "https://www.smh.com.au/national/teen-charged-over-crash-that-killed-pregnant-woman-faces-court-20261223-p61okl.html?ref=rss&utm_medium=rss&utm_source=rss_feed",
+     "resume": "A 19-year-old driver charged over a crash that killed a young, pregnant woman and her unborn baby covered her face as she left court.",
+     "image": "https://static.ffx.io/images/$width_800%2C$height_450/t_crop_fill/q_86%2Cf_jpg/241a07e88596c859f30fdef8632eff0ed559f250"
     },
     {
      "source": "RTE (Irlande)",
@@ -3528,16 +3741,14 @@
      "image": "https://www.rte.ie/images/00253063-800.jpg"
     },
     {
-     "source": "Sydney Morning Herald",
-     "titre": "Teen charged over crash that killed pregnant woman faces court",
-     "lien": "https://www.smh.com.au/national/teen-charged-over-crash-that-killed-pregnant-woman-faces-court-20261223-p61okl.html?ref=rss&utm_medium=rss&utm_source=rss_feed",
-     "resume": "A 19-year-old driver charged over a crash that killed a young, pregnant woman and her unborn baby covered her face as she left court.",
-     "image": "https://static.ffx.io/images/$width_800%2C$height_450/t_crop_fill/q_86%2Cf_jpg/241a07e88596c859f30fdef8632eff0ed559f250"
+     "source": "ABC Australie",
+     "titre": "Tasmanian man, woman charged over child's death",
+     "lien": "https://www.abc.net.au/news/2026-12-23/murder-manslaughter-charges-laid-child-death-northern-tasmania/107531894",
+     "resume": "Police say the child was found dead at a private residence in northern Tasmania after a call to emergency services.",
+     "image": "https://live-production.wcms.abc-cdn.net.au/779328e272ccd0e8114f4f60819090fd?impolicy=wcms_crop_resize&cropH=3120&cropW=5548&xPos=0&yPos=290&width=862&height=485"
     }
    ],
    "dossier": {
-    "registre": "aucun",
-    "motif_ecart": "Fait divers local sans enjeu de fond ni issue ouverte à trancher en trois scénarios.",
     "scenarios": {
      "favorable": "",
      "stable": "",
@@ -3545,15 +3756,17 @@
     },
     "a_verifier": "",
     "accroche": "",
-    "note_enjeu": 0,
-    "question": "",
+    "contexte": "",
     "rationnel": "",
-    "importance": 1,
-    "mots_cles": [],
-    "horizon": "",
     "doublon_de": null,
-    "retenu": false,
-    "contexte": ""
+    "motif_ecart": "Fait divers local australien, sans issue ouverte ni mécanisme de fond.",
+    "mots_cles": [],
+    "importance": 1,
+    "question": "",
+    "note_enjeu": 0,
+    "horizon": "",
+    "registre": "aucun",
+    "retenu": false
    },
    "decision": "écarté",
    "motif": "porte 2 : ne relève d'aucun de nos domaines (« aucun »)",
@@ -3561,7 +3774,7 @@
   },
   {
    "id": "north-korea-threatens-to-target-japan-over-reckless-military",
-   "rang": 41,
+   "rang": 44,
    "titre_brut": "North Korea threatens to target Japan over 'reckless' military buildup, KCNA says",
    "score": {
     "couverture": 20.0,
@@ -3642,7 +3855,7 @@
   },
   {
    "id": "conseil-de-securite-au-soudan-la-guerre-gagne-du-terrain-ent",
-   "rang": 42,
+   "rang": 45,
    "titre_brut": "Conseil de sécurité : au Soudan, la guerre gagne du terrain, entre frappes de drones et déplacements de population",
    "score": {
     "couverture": 13.3,
@@ -3715,7 +3928,7 @@
   },
   {
    "id": "famine-projected-in-three-regions-of-south-sudan-as-el-nino-",
-   "rang": 43,
+   "rang": 46,
    "titre_brut": "Famine projected in three regions of South Sudan as El Nino deepens drought",
    "score": {
     "couverture": 13.3,
@@ -3797,7 +4010,7 @@
   },
   {
    "id": "realism-about-baltic-war-risk",
-   "rang": 44,
+   "rang": 47,
    "titre_brut": "Realism about Baltic war risk",
    "score": {
     "couverture": 13.3,
@@ -3871,7 +4084,7 @@
   },
   {
    "id": "cisjordanie-occupee-a-mikhmas-les-attaques-de-colons-continu",
-   "rang": 45,
+   "rang": 48,
    "titre_brut": "Cisjordanie occupée: à Mikhmas, les attaques de colons continuent malgré le nouveau gouvernement israélien",
    "score": {
     "couverture": 13.3,
@@ -3953,7 +4166,7 @@
   },
   {
    "id": "affaire-du-baiser-force-la-cour-supreme-espagnole-confirme-l",
-   "rang": 46,
+   "rang": 49,
    "titre_brut": "Affaire du baiser forcé : la Cour suprême espagnole confirme la condamnation de Luis Rubiales pour agression sexuelle sur Jenni Hermoso",
    "score": {
     "couverture": 26.7,
@@ -4035,8 +4248,88 @@
    "domaine": "sport"
   },
   {
+   "id": "china-weighs-broader-rare-earth-curbs-in-response-to-us-chip",
+   "rang": 50,
+   "titre_brut": "China weighs broader rare earth curbs in response to US chip Bill: Sources",
+   "score": {
+    "couverture": 13.3,
+    "diversite": 5.0,
+    "profondeur": 20,
+    "fraicheur": 15,
+    "nouveaute": 8,
+    "total": 61.3
+   },
+   "theme": "ia",
+   "saturation_theme": {
+    "theme": "ia",
+    "editions_14j": 1
+   },
+   "registres_probables": [
+    "geopolitique"
+   ],
+   "medias": [
+    "Asia Times",
+    "Channel NewsAsia"
+   ],
+   "pays": [
+    "HK",
+    "SG"
+   ],
+   "familles": [
+    "actu",
+    "fond"
+   ],
+   "date_la_plus_recente": "2026-12-23T18:29:15+08:00",
+   "articles": [
+    {
+     "source": "Channel NewsAsia (Singapour)",
+     "titre": "China weighs broader rare earth curbs in response to US chip Bill: Sources",
+     "lien": "https://www.channelnewsasia.com/east-asia/china-weighs-broader-rare-earth-curbs-in-response-us-chip-bill-sources-6734031",
+     "resume": "The move is in retaliation for US legislation targeting its access to advanced AI chips and chipmaking equipment, two people familiar with the matter told Reuters.",
+     "image": "https://dam.mediacorp.sg/image/upload/s--A95gfzSj--/fl_relative,g_south_east,l_mediacorp:cna:watermark:2024-04:reuters_1,w_0.1/f_auto,q_auto/c_fill,g_auto,h_468,w_830/v1/one-cms/core/2026-12-23T092539Z_3_LYNXMPEMBM0KI_RTROPTP_3_CHINA-RAREEARTHS-UNIVERSITIES.JPG?itok=S_beE50M"
+    },
+    {
+     "source": "Asia Times",
+     "titre": "US AI chip bill tightens squeeze as rare earth truce nears end",
+     "lien": "https://asiatimes.com/2026/12/us-ai-chip-bill-tightens-squeeze-as-rare-earth-truce-nears-end/",
+     "resume": "Washington is shifting from tolerating leaks of advanced artificial intelligence (AI) chips to China to banning them outright through new laws and sanctions, a turn that could make its export licenses the main bargaining"
+    }
+   ],
+   "dossier": {
+    "scenarios": {
+     "favorable": "La Chine limite ses restrictions à des menaces symboliques, permettant une désescalade et la poursuite des négociations commerciales. Les chaînes d'approvisionnement restent stables, et les prix des terres rares n'augmentent que modérément.",
+     "stable": "La Chine impose des restrictions ciblées sur certains éléments de terres rares, provoquant des tensions mais sans rupture majeure. Les entreprises occidentales accélèrent la diversification de leurs sources d'approvisionnement.",
+     "degrade": "La Chine décrète un embargo total sur les exportations de terres rares vers les États-Unis et leurs alliés, provoquant une flambée des prix et une crise dans les industries technologiques et de défense. Les tensions commerciales s'intensifient."
+    },
+    "a_verifier": "Confirmer les sources de Reuters, le contenu exact de la loi américaine sur les puces, et la date d'expiration de la trêve sur les terres rares.",
+    "accroche": "La Chine va-t-elle étendre ses restrictions sur les terres rares en réponse aux lois américaines sur les puces ?",
+    "contexte": "Selon des sources proches du dossier, la Chine envisage d'élargir ses restrictions sur les terres rares en représailles à la législation américaine visant à limiter son accès aux puces d'IA avancées et aux équipements de fabrication. Les États-Unis, sous l'administration Trump, ont renforcé les sanctions et les lois pour interdire les exportations de technologies clés vers la Chine. La trêve sur les terres rares approche de son terme, et Washington passe d'une tolérance des fuites technologiques à une interdiction totale.",
+    "rationnel": "La question : La Chine va-t-elle étendre ses restrictions sur les terres rares en réponse aux lois américaines sur les puces d'ici 2027 ? L'issue est ouverte car la Chine envisage des mesures de rétorsion plus larges, mais leur ampleur et leur calendrier dépendent de l'évolution des négociations et des contre-mesures américaines. L'enjeu pour un lecteur français est l'impact sur les chaînes d'approvisionnement technologiques et la souveraineté industrielle européenne.",
+    "doublon_de": null,
+    "motif_ecart": "",
+    "mots_cles": [
+     "Chine",
+     "terres rares",
+     "restrictions",
+     "puces IA",
+     "loi américaine",
+     "rétorsion",
+     "exportations"
+    ],
+    "importance": 4,
+    "question": "La Chine va-t-elle étendre ses restrictions sur les terres rares en réponse aux lois américaines sur les puces d'ici 2027 ?",
+    "note_enjeu": 4,
+    "horizon": "court",
+    "registre": "geopolitique",
+    "retenu": true
+   },
+   "decision": "écarté",
+   "motif": "porte 3 : dossier incomplet — au moins 2 chiffres ou dates dans le contexte",
+   "domaine": "geopolitique"
+  },
+  {
    "id": "ai-boom-keeps-blowing-holes-in-trump-s-tariff-wall-on-asia",
-   "rang": 47,
+   "rang": 51,
    "titre_brut": "AI boom keeps blowing holes in Trump’s tariff wall on Asia",
    "score": {
     "couverture": 13.3,
@@ -4113,7 +4406,7 @@
   },
   {
    "id": "agents-take-the-wheel-robinhood-s-ai-retail-trading-leap-dra",
-   "rang": 48,
+   "rang": 52,
    "titre_brut": "Agents take the wheel: Robinhood’s AI retail trading leap draws contrast with China",
    "score": {
     "couverture": 13.3,
@@ -4186,7 +4479,7 @@
   },
   {
    "id": "ia-anthropic-publie-des-pistes-de-decouvertes-en-biologie-mo",
-   "rang": 49,
+   "rang": 53,
    "titre_brut": "IA : Anthropic publie des pistes de découvertes en biologie moléculaire et prévoit jusqu’à 100 millions de dollars pour aider des chercheurs à les tester",
    "score": {
     "couverture": 13.3,
@@ -4264,7 +4557,7 @@
   },
   {
    "id": "il-faut-esperer-que-l-ia-si-elle-transforme-le-paysage-music",
-   "rang": 50,
+   "rang": 54,
    "titre_brut": "« Il faut espérer que l’IA, si elle transforme le paysage musical, n'altère pas sa diversité »",
    "score": {
     "couverture": 13.3,
@@ -4280,8 +4573,8 @@
     "editions_14j": 1
    },
    "registres_probables": [
-    "geopolitique",
-    "economie"
+    "economie",
+    "geopolitique"
    ],
    "medias": [
     "Eurotopics",
@@ -4334,9 +4627,9 @@
    "domaine": "culture"
   },
   {
-   "id": "explosion-du-port-de-beyrouth-en-2020-la-justice-libanaise-e",
-   "rang": 51,
-   "titre_brut": "Explosion du port de Beyrouth en 2020: la justice libanaise entame une procédure contre l'ancien président Michel Aoun",
+   "id": "explosion-au-port-de-beyrouth-l-ex-president-michel-aoun-acc",
+   "rang": 55,
+   "titre_brut": "Explosion au port de Beyrouth : l’ex-président Michel Aoun accuse la justice libanaise d’avoir « bradé le sang des victimes »",
    "score": {
     "couverture": 40.0,
     "diversite": 5.0,
@@ -4373,13 +4666,6 @@
    "date_la_plus_recente": "2026-12-22T18:38:00+00:00",
    "articles": [
     {
-     "source": "RFI — Moyen-Orient",
-     "titre": "Explosion du port de Beyrouth en 2020: la justice libanaise entame une procédure contre l'ancien président Michel Aoun",
-     "lien": "https://www.rfi.fr/fr/moyen-orient/20261221-explosion-du-port-de-beyrouth-en-2020-la-justice-libanaise-entame-une-proc%C3%A9dure-contre-l-ancien-pr%C3%A9sident-michel-aoun",
-     "resume": "Le juge libanais en charge de l'enquête sur l'énorme explosion au port de Beyrouth en 2020 a entamé ce 21 décembre une procédure contre l'ancien président Michel Aoun, a indiqué à l'AFP une source judiciaire, une premièr",
-     "image": "https://s.rfi.fr/media/display/f3388498-593c-11ed-b470-005056bfb2b6/w:1024/p:16x9/AP22303468054007.jpg"
-    },
-    {
      "source": "Le Monde — société",
      "titre": "Explosion au port de Beyrouth : l’ex-président Michel Aoun accuse la justice libanaise d’avoir « bradé le sang des victimes »",
      "lien": "https://www.lemonde.fr/international/article/2026/12/22/explosion-au-port-de-beyrouth-l-ex-president-michel-aoun-accuse-la-justice-libanaise-de-brader-le-sang-des-victimes_6824518_3210.html",
@@ -4392,27 +4678,34 @@
      "lien": "https://www.lemonde.fr/international/article/2026/12/22/explosion-au-port-de-beyrouth-l-ex-president-michel-aoun-accuse-la-justice-libanaise-de-brader-le-sang-des-victimes_6824518_3210.html",
      "resume": "L’ancien chef de l’Etat libanais, visé par une procédure judiciaire inédite liée à sa responsabilité présumée dans l’explosion survenue en août 2020, dénonce une décision couvrant « un arrangement » aux dépens des victim",
      "image": "https://img.lemde.fr/2020/08/09/646/0/5470/2735/644/322/60/0/e541f48_5115375-01-06.jpg"
+    },
+    {
+     "source": "Le Monde — Proche-Orient",
+     "titre": "Explosion dans le port de Beyrouth : la justice entame une procédure contre l’ancien président Michel Aoun ; plusieurs ex-responsables sous mandats d’arrêt",
+     "lien": "https://www.lemonde.fr/international/article/2026/12/21/explosion-dans-le-port-de-beyrouth-la-justice-entame-une-procedure-contre-l-ancien-president-michel-aoun-plusieurs-ex-responsables-sous-mandats-d-arret_6824057_3211.html",
+     "resume": "Le juge chargé de l’enquête a demandé au Parlement de décider si l’ex-président est responsable de la catastrophe et s’il doit être jugé devant une juridiction spéciale. Le juge a déjà délivré des mandats d’arrêt par con",
+     "image": "https://img.lemde.fr/2021/02/19/214/0/3864/1932/644/322/60/0/f432694_633074587-489429.jpg"
     }
    ],
    "dossier": {
-    "mots_cles": [],
-    "note_enjeu": 2,
-    "a_verifier": "",
-    "accroche": "",
-    "question": "",
-    "rationnel": "",
-    "horizon": "",
-    "retenu": false,
-    "doublon_de": null,
     "scenarios": {
      "favorable": "",
      "stable": "",
      "degrade": ""
     },
+    "a_verifier": "",
+    "accroche": "",
     "contexte": "",
-    "registre": "geopolitique",
+    "rationnel": "",
+    "doublon_de": null,
+    "motif_ecart": "L'événement est une déclaration de l'ex-président accusant la justice, sans issue ouverte claire ; le sujet est déjà traité dans le dossier 'Explosion du port de Beyrouth : l'arrestation de hauts gradés peut-elle briser l'impunité ?'",
+    "mots_cles": [],
     "importance": 3,
-    "motif_ecart": "La procédure judiciaire est déjà engagée, l'issue est une décision de justice déjà en cours, pas une problématique ouverte à trois scénarios chiffrables."
+    "question": "",
+    "note_enjeu": 2,
+    "horizon": "",
+    "registre": "geopolitique",
+    "retenu": false
    },
    "decision": "écarté",
    "motif": "porte 6 : section « Géopolitique » déjà approvisionnée (91 sujets en attente)",
@@ -4420,7 +4713,7 @@
   },
   {
    "id": "seven-of-the-biggest-scientific-discoveries-this-year-and-an",
-   "rang": 52,
+   "rang": 56,
    "titre_brut": "Seven of the biggest scientific discoveries this year - and an exclusive reveal",
    "score": {
     "couverture": 13.3,
@@ -4498,7 +4791,7 @@
   },
   {
    "id": "comment-les-puritains-anglais-ont-reussi-a-interdire-noel-au",
-   "rang": 53,
+   "rang": 57,
    "titre_brut": "Comment les puritains anglais ont réussi à interdire Noël au XVIIᵉ siècle (et comment la fête a survécu)",
    "score": {
     "couverture": 13.3,
@@ -4514,9 +4807,9 @@
     "editions_14j": 0
    },
    "registres_probables": [
-    "economie",
+    "geopolitique",
     "sciences",
-    "geopolitique"
+    "france"
    ],
    "medias": [
     "Slate.fr",
@@ -4571,7 +4864,7 @@
   },
   {
    "id": "lecteurs-du-monde-romans-films-jeux-video-votez-pour-vos-uvr",
-   "rang": 54,
+   "rang": 58,
    "titre_brut": "Lecteurs du « Monde » : romans, films, jeux vidéo… votez pour vos œuvres préférées de 2026",
    "score": {
     "couverture": 13.3,
@@ -4644,7 +4937,7 @@
   },
   {
    "id": "artificial-general-intelligence-is-coming-taming-it-will-req",
-   "rang": 55,
+   "rang": 59,
    "titre_brut": "Artificial general intelligence is coming: taming it will require democratic reforms",
    "score": {
     "couverture": 13.3,
@@ -4714,7 +5007,7 @@
   },
   {
    "id": "nothing-lasts-forever-the-conviction-of-sara-duterte-and-the",
-   "rang": 56,
+   "rang": 60,
    "titre_brut": "Nothing Lasts Forever: The Conviction of Sara Duterte and the Future of Philippine Politics",
    "score": {
     "couverture": 13.3,
@@ -4788,320 +5081,6 @@
    "decision": "écarté",
    "motif": "porte 3 : dossier incomplet — au moins 2 chiffres ou dates dans le contexte",
    "domaine": "geopolitique"
-  },
-  {
-   "id": "trump-confirms-deal-to-sell-historic-property-near-white-hou",
-   "rang": 57,
-   "titre_brut": "Trump confirms deal to sell historic property near White House to his library foundation",
-   "score": {
-    "couverture": 26.7,
-    "diversite": 10.0,
-    "profondeur": 0,
-    "fraicheur": 15,
-    "nouveaute": 8,
-    "total": 59.7
-   },
-   "theme": "etats-unis",
-   "saturation_theme": {
-    "theme": "etats-unis",
-    "editions_14j": 1
-   },
-   "registres_probables": [
-    "geopolitique"
-   ],
-   "medias": [
-    "Axios",
-    "BBC",
-    "Euronews",
-    "The Globe and Mail"
-   ],
-   "pays": [
-    "CA",
-    "EU",
-    "GB",
-    "US"
-   ],
-   "familles": [
-    "actu"
-   ],
-   "date_la_plus_recente": "2026-12-23T01:08:35+00:00",
-   "articles": [
-    {
-     "source": "BBC News",
-     "titre": "Trump confirms deal to sell historic property near White House to his library foundation",
-     "lien": "https://www.bbc.co.uk/news/articles/ck5yy3p0py7qo?at_medium=RSS&at_campaign=rss",
-     "resume": "Critics say the $25m price tag is a fraction of the value of the Red Cross headquarters, while the Trump administration says it followed the law.",
-     "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/bb18/live/1f293ae0-fe5f-11f1-87cb-bf3be5f69e8b.jpg"
-    },
-    {
-     "source": "BBC World",
-     "titre": "Trump confirms deal to sell historic property near White House to his library foundation",
-     "lien": "https://www.bbc.co.uk/news/articles/ck5yy3p0py7qo?at_medium=RSS&at_campaign=rss",
-     "resume": "Critics say the $25m price tag is a fraction of the value of the Red Cross headquarters, while the Trump administration says it followed the law.",
-     "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/bb18/live/1f293ae0-fe5f-11f1-87cb-bf3be5f69e8b.jpg"
-    },
-    {
-     "source": "Euronews",
-     "titre": "Trump eyes historic Red Cross headquarters for White House expansion",
-     "lien": "https://www.euronews.com/2026/12/22/trump-eyes-historic-red-cross-headquarters-for-white-house-expansion",
-     "resume": "Democratic congressional leaders have pledged to block the deal, describing it as an abuse of presidential power."
-    }
-   ],
-   "dossier": {
-    "importance": 2,
-    "doublon_de": null,
-    "horizon": "",
-    "registre": "france",
-    "motif_ecart": "Le sujet concerne une transaction immobilière aux États-Unis impliquant Donald Trump et la Croix-Rouge, sans lien avec la France ni enjeu géopolitique majeur pour un lecteur français. C'est un fait divers politico-financier américain.",
-    "scenarios": {
-     "favorable": "",
-     "stable": "",
-     "degrade": ""
-    },
-    "note_enjeu": 1,
-    "retenu": false,
-    "contexte": "",
-    "accroche": "",
-    "question": "",
-    "rationnel": "",
-    "mots_cles": [],
-    "a_verifier": ""
-   },
-   "decision": "écarté",
-   "motif": "porte 6 : section « Actu. française » déjà approvisionnée (23 sujets en attente)",
-   "domaine": "france"
-  },
-  {
-   "id": "drone-strike-in-iraq-kills-at-least-four-as-iran-hits-kuwait",
-   "rang": 58,
-   "titre_brut": "Drone strike in Iraq kills at least four as Iran hits Kuwait base",
-   "score": {
-    "couverture": 33.3,
-    "diversite": 10.0,
-    "profondeur": 0,
-    "fraicheur": 15,
-    "nouveaute": 1,
-    "total": 59.3
-   },
-   "theme": "moyen-orient",
-   "saturation_theme": {
-    "theme": "moyen-orient",
-    "editions_14j": 2
-   },
-   "registres_probables": [
-    "geopolitique"
-   ],
-   "medias": [
-    "BBC",
-    "Euronews",
-    "Hindustan Times",
-    "New York Times",
-    "The Hindu"
-   ],
-   "pays": [
-    "EU",
-    "GB",
-    "IN",
-    "US"
-   ],
-   "familles": [
-    "actu"
-   ],
-   "date_la_plus_recente": "2026-12-23T07:47:01+05:30",
-   "articles": [
-    {
-     "source": "Euronews",
-     "titre": "Drone strike in Iraq kills at least four as Iran hits Kuwait base",
-     "lien": "https://www.euronews.com/2026/12/22/drone-strike-in-iraq-kills-at-least-four-as-iran-hits-kuwait-base",
-     "resume": "Baghdad condemned the Dhi Qar strike as a violation of sovereignty without naming a culprit, while Kataib Hezbollah militia blamed the US and Israel. Meanwhile, the IRGC said it hit a Patriot system in Kuwait in response"
-    },
-    {
-     "source": "BBC World",
-     "titre": "Iran blames US for deadly drone strike in Iraq",
-     "lien": "https://www.bbc.co.uk/news/articles/cm0rr81n0pn4o?at_medium=RSS&at_campaign=rss",
-     "resume": "The US has not yet commented on the accusation that it struck a car in southern Iraq on Monday, killing three Iranians and an Iraqi.",
-     "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/a358/live/816f9800-fe02-11f1-857b-116d6e26972c.jpg"
-    },
-    {
-     "source": "BBC — Moyen-Orient",
-     "titre": "Iran blames US for deadly drone strike in Iraq",
-     "lien": "https://www.bbc.co.uk/news/articles/cm0rr81n0pn4o?at_medium=RSS&at_campaign=rss",
-     "resume": "The US has not yet commented on the accusation that it struck a car in southern Iraq on Monday, killing three Iranians and an Iraqi.",
-     "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/a358/live/816f9800-fe02-11f1-857b-116d6e26972c.jpg"
-    }
-   ],
-   "dossier": {
-    "importance": 4,
-    "doublon_de": null,
-    "horizon": "court",
-    "registre": "geopolitique",
-    "motif_ecart": "",
-    "scenarios": {
-     "favorable": "L'incident est désamorcé par des canaux diplomatiques, l'Iran accepte une enquête conjointe et les deux parties évitent toute escalade.",
-     "stable": "L'Iran riposte par des frappes limitées contre des intérêts américains en Irak ou en Syrie, mais sans déclencher de guerre ouverte ; la tension reste élevée sans conflit majeur.",
-     "degrade": "L'Iran lance une attaque significative contre une base américaine ou un navire, provoquant une réponse militaire américaine et un conflit régional."
-    },
-    "note_enjeu": 4,
-    "retenu": true,
-    "contexte": "Le 21 décembre 2026, une frappe de drone dans la province de Dhi Qar, dans le sud de l'Irak, a tué trois Iraniens et un Irakien. L'Iran a accusé les États-Unis d'être responsables, tandis que les États-Unis n'ont pas commenté. Le Premier ministre irakien a condamné l'attaque comme une violation de souveraineté. La milice Kataib Hezbollah a également blâmé les États-Unis et Israël.",
-    "accroche": "La frappe de drone en Irak peut-elle déclencher un conflit USA-Iran ?",
-    "question": "La frappe de drone en Irak qui a tué trois Iraniens et un Irakien, attribuée par Téhéran aux États-Unis, peut-elle conduire à une escalade militaire directe entre l'Iran et les États-Unis d'ici fin 2027 ?",
-    "rationnel": "La question : La frappe de drone en Irak qui a tué trois Iraniens et un Irakien, attribuée par Téhéran aux États-Unis, peut-elle conduire à une escalade militaire directe entre l'Iran et les États-Unis d'ici fin 2027 ? L'issue est ouverte car l'Iran a directement accusé les États-Unis, tandis que Washington n'a pas commenté. Si l'Iran choisit de riposter militairement (par exemple via ses milices en Irak ou en Syrie), la tension pourrait monter jusqu'à un affrontement. Si les deux parties privilégient la voie diplomatique, l'incident pourrait être contenu. Pour un lecteur français, l'enjeu est la stabilité au Moyen-Orient et le risque d'une nouvelle guerre impliquant les puissances mondiales.",
-    "mots_cles": [
-     "drone strike Irak Dhi Qar",
-     "Iran accuse USA",
-     "Kataib Hezbollah",
-     "tensions USA-Iran",
-     "souveraineté irakienne"
-    ],
-    "a_verifier": "Identité exacte des victimes, revendication officielle américaine ou non, réaction de l'ONU, mouvements militaires dans la région."
-   },
-   "decision": "ajouté",
-   "motif": "",
-   "domaine": "geopolitique"
-  },
-  {
-   "id": "elections-syndicales-dans-la-fonction-publique-la-cgt-reste-",
-   "rang": 59,
-   "titre_brut": "Elections syndicales dans la fonction publique : la CGT reste en tête, FO et la CFDT à égalité",
-   "score": {
-    "couverture": 26.7,
-    "diversite": 2.5,
-    "profondeur": 0,
-    "fraicheur": 15,
-    "nouveaute": 15,
-    "total": 59.2
-   },
-   "theme": null,
-   "saturation_theme": {
-    "theme": null,
-    "editions_14j": 0
-   },
-   "registres_probables": [
-    "economie",
-    "france"
-   ],
-   "medias": [
-    "BFM",
-    "BFM TV",
-    "Le Monde",
-    "Libération"
-   ],
-   "pays": [
-    "FR"
-   ],
-   "familles": [
-    "actu"
-   ],
-   "date_la_plus_recente": "2026-12-23T10:06:04+00:00",
-   "articles": [
-    {
-     "source": "Le Monde — une",
-     "titre": "Elections syndicales dans la fonction publique : la CGT reste en tête, FO et la CFDT à égalité",
-     "lien": "https://www.lemonde.fr/economie/article/2026/12/23/elections-dans-la-fonction-publique-la-cgt-reste-en-tete-fo-et-la-cfdt-a-egalite_6824858_3234.html",
-     "resume": "Le taux de participation des 5,3 millions d’agents est de 45,8 %, légèrement en hausse comparé aux chiffres de 2022.",
-     "image": "https://img.lemde.fr/2026/12/02/169/0/3071/1535/644/322/60/0/12b7414_upload-1-nfj8tbjb0bs4-036-5h9a2667-millerand.jpg"
-    },
-    {
-     "source": "Le Monde — économie française",
-     "titre": "Elections syndicales dans la fonction publique : la CGT reste en tête, FO et la CFDT à égalité",
-     "lien": "https://www.lemonde.fr/economie/article/2026/12/23/elections-dans-la-fonction-publique-la-cgt-reste-en-tete-fo-et-la-cfdt-a-egalite_6824858_3234.html",
-     "resume": "Le taux de participation des 5,3 millions d’agents est de 45,8 %, légèrement en hausse comparé aux chiffres de 2022.",
-     "image": "https://img.lemde.fr/2026/12/02/169/0/3071/1535/644/322/60/0/12b7414_upload-1-nfj8tbjb0bs4-036-5h9a2667-millerand.jpg"
-    },
-    {
-     "source": "Le Monde — économie",
-     "titre": "Elections syndicales dans la fonction publique : la CGT reste en tête, FO et la CFDT à égalité",
-     "lien": "https://www.lemonde.fr/economie/article/2026/12/23/elections-dans-la-fonction-publique-la-cgt-reste-en-tete-fo-et-la-cfdt-a-egalite_6824858_3234.html",
-     "resume": "Le taux de participation des 5,3 millions d’agents est de 45,8 %, légèrement en hausse comparé aux chiffres de 2022.",
-     "image": "https://img.lemde.fr/2026/12/02/169/0/3071/1535/644/322/60/0/12b7414_upload-1-nfj8tbjb0bs4-036-5h9a2667-millerand.jpg"
-    }
-   ],
-   "dossier": {
-    "registre": "france",
-    "motif_ecart": "Résultat d'élections syndicales, pas d'issue ouverte pour un scénario prospectif (le résultat est connu).",
-    "scenarios": {
-     "favorable": "",
-     "stable": "",
-     "degrade": ""
-    },
-    "a_verifier": "",
-    "accroche": "",
-    "note_enjeu": 0,
-    "question": "",
-    "rationnel": "",
-    "importance": 2,
-    "mots_cles": [],
-    "horizon": "",
-    "doublon_de": null,
-    "retenu": false,
-    "contexte": ""
-   },
-   "decision": "écarté",
-   "motif": "porte 6 : section « Actu. française » déjà approvisionnée (23 sujets en attente)",
-   "domaine": "france"
-  },
-  {
-   "id": "el-ni-o-un-catalyseur-de-la-polycrise-mondiale",
-   "rang": 60,
-   "titre_brut": "El Niño : un catalyseur de la polycrise mondiale",
-   "score": {
-    "couverture": 6.7,
-    "diversite": 2.5,
-    "profondeur": 20,
-    "fraicheur": 15,
-    "nouveaute": 15,
-    "total": 59.2
-   },
-   "theme": "climat-energie",
-   "saturation_theme": {
-    "theme": "climat-energie",
-    "editions_14j": 0
-   },
-   "registres_probables": [
-    "geopolitique"
-   ],
-   "medias": [
-    "IRIS"
-   ],
-   "pays": [
-    "FR"
-   ],
-   "familles": [
-    "fond"
-   ],
-   "date_la_plus_recente": "2026-12-23T10:00:36+00:00",
-   "articles": [
-    {
-     "source": "IRIS",
-     "titre": "El Niño : un catalyseur de la polycrise mondiale",
-     "lien": "https://www.iris-france.org/el-nino-un-catalyseur-de-la-polycrise-mondiale/",
-     "resume": "El Niño est un événement climatique naturel qui se produit tous les deux à sept ans et qui se caractérise par un réchauffement de l’eau de surface de la partie équatoriale de l’océan Pacifique. Ce phénomène a pour effet "
-    }
-   ],
-   "dossier": {
-    "registre": "sciences",
-    "motif_ecart": "Article d'analyse générale sur El Niño, pas d'événement déclencheur daté ni d'issue ouverte chiffrable.",
-    "scenarios": {
-     "favorable": "",
-     "stable": "",
-     "degrade": ""
-    },
-    "a_verifier": "",
-    "accroche": "",
-    "note_enjeu": 0,
-    "question": "",
-    "rationnel": "",
-    "importance": 2,
-    "mots_cles": [],
-    "horizon": "",
-    "doublon_de": null,
-    "retenu": false,
-    "contexte": ""
-   },
-   "decision": "écarté",
-   "motif": "porte 6 : section « Sciences » déjà approvisionnée (9 sujets en attente)",
-   "domaine": "sciences"
   }
  ],
  "deja_traites": [

@@ -461,7 +461,7 @@
   "2026-12-21": {
    "score": 18,
    "etiquette": "Prudence",
-   "nb": 58,
+   "nb": 60,
    "cote": "off",
    "facteurs": [
     {
@@ -469,7 +469,14 @@
      "titre": "L'Ukraine affirme que ses frappes sur le pont de Crimée ont totalement interrompu le trafic ferroviaire",
      "sens": "off",
      "facteur": "avis du modèle",
-     "part": 13
+     "part": 12
+    },
+    {
+     "id": "at-major-beirut-rally-hezbollah-chief-says-protest-movement-",
+     "titre": "Des dizaines de milliers de partisans du Hezbollah manifestent à Beyrouth",
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "part": 8
     },
     {
      "id": "ultra-droite-djihadisme-nihilisme-poison-ce-que-l-on-sait-du",
@@ -477,20 +484,13 @@
      "sens": "off",
      "facteur": "avis du modèle",
      "part": 8
-    },
-    {
-     "id": "soudan-des-dizaines-de-morts-dont-des-enfants-tues-en-plein-",
-     "titre": "Soudan : des dizaines de morts, dont des enfants, dans une frappe de drone sur un camp",
-     "sens": "off",
-     "facteur": "avis du modèle",
-     "part": 2
     }
    ],
    "cotes": {
     "off": [
      "L'Ukraine affirme que ses frappes sur le pont de Crimée ont totalement interrompu le trafic ferroviaire",
-     "Deux jeunes mis en examen pour un projet d'attentat visant notamment La France insoumise",
-     "Soudan : des dizaines de morts, dont des enfants, dans une frappe de drone sur un camp"
+     "Des dizaines de milliers de partisans du Hezbollah manifestent à Beyrouth",
+     "Deux jeunes mis en examen pour un projet d'attentat visant notamment La France insoumise"
     ],
     "on": [
      "OpenAI affirme que son IA a démontré la conjecture de Birch et Swinnerton-Dyer, un problème mathématique à un million de dollars",
@@ -503,7 +503,7 @@
   "2026-12-22": {
    "score": 17,
    "etiquette": "Prudence",
-   "nb": 84,
+   "nb": 87,
    "cote": "off",
    "facteurs": [
     {
@@ -511,14 +511,14 @@
      "titre": "Restrictions sur l'exportation des puces américaines : Pékin menace de prendre des \"contre-mesures\"",
      "sens": "off",
      "facteur": "avis du modèle",
-     "part": 9
+     "part": 10
     },
     {
      "id": "serbie-apres-les-explosions-moscou-et-les-occidentaux-en-riv",
      "titre": "L'explosion d'une usine de TNT en Serbie fait 20 morts, la piste russe évoquée",
      "sens": "off",
      "facteur": "avis du modèle",
-     "part": 8
+     "part": 7
     },
     {
      "id": "drone-strike-in-iraq-kills-at-least-four-as-iran-hits-kuwait",
@@ -535,25 +535,25 @@
      "Une frappe de drone en Irak tue au moins quatre personnes alors que l'Iran frappe une base au Koweït"
     ],
     "on": [
-     "Volodymyr Zelensky annonce le premier tir réussi d'un missile balistique ukrainien",
+     "Zelensky annonce une première frappe réussie avec un missile balistique ukrainien",
      "SpaceX offre des millions d'actions à des comptes pour enfants américains",
-     "La NASA fait voler un vaisseau lunaire depuis 20 ans avec un seul réservoir"
+     "Le budget 2027 de l'État et de la Sécurité sociale définitivement adopté"
     ]
    },
    "variation": -1
   },
   "2026-12-23": {
-   "score": 24,
+   "score": 25,
    "etiquette": "Prudence",
-   "nb": 50,
+   "nb": 52,
    "cote": "off",
    "facteurs": [
     {
      "id": "guerre-en-ukraine-dix-morts-dans-des-bombardements-russes-a-",
-     "titre": "Guerre en Ukraine : dix morts dans des bombardements russes à quelques heures de la trêve de Noël",
+     "titre": "Guerre en Ukraine : au moins 10 morts dans des bombardements russes avant la trêve de Noël",
      "sens": "off",
      "facteur": "avis du modèle",
-     "part": 11
+     "part": 10
     },
     {
      "id": "what-to-know-about-the-mysterious-new-mers-cases-in-china",
@@ -572,17 +572,17 @@
    ],
    "cotes": {
     "off": [
-     "Guerre en Ukraine : dix morts dans des bombardements russes à quelques heures de la trêve de Noël",
+     "Guerre en Ukraine : au moins 10 morts dans des bombardements russes avant la trêve de Noël",
      "Trois cas de MERS détectés en Chine, dont un mortel, sans lien identifié",
      "Des puces Nvidia de dernière génération auraient été acheminées clandestinement vers l'Iran"
     ],
     "on": [
-     "SpaceX rattrape le deuxième étage de sa fusée Starship, une double récupération inédite",
+     "SpaceX réussit la double récupération de Starship et de son booster",
      "Le Kenya se déclare libre d'Ebola après 42 jours sans nouveau cas",
-     "La loi pérennise l'expérimentation « Territoires zéro chômeur de longue durée »"
+     "Zelensky affirme avoir discuté avec Trump avant les trêves de fin d'année en Ukraine"
     ]
    },
-   "variation": 7
+   "variation": 8
   }
  }
 }
