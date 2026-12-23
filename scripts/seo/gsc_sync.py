@@ -171,6 +171,7 @@ def pages_to_inspect(root: Path = ROOT) -> list[str]:
     urls = [f"{SITE_URL_PUBLIC}/{p}" for p in KEY_PAGES]
     editions = sorted((root / "archives").glob("2026-*.html"), reverse=True)[:LAST_EDITIONS]
     urls += [f"{SITE_URL_PUBLIC}/archives/{e.name}" for e in editions]
+    urls += [f"{SITE_URL_PUBLIC}/dossiers/{p.name}" for p in sorted((root / "dossiers").glob("*.html"))]   # les pages des thèmes
     return urls
 
 

@@ -51,7 +51,8 @@ class ClimatPageTest(unittest.TestCase):
         self.assertLess(lignes[0]["score"], 50)
         h = p.par_theme({"genere_le": "2026-12-12", "jours": {"2026-12-12": jour}})
         self.assertIn('href="dossiers/asie.html"', h)
-        self.assertIn("cl-d-off", h)
+        self.assertIn('class="th-c"', h)                                  # une carte météo par thème
+        self.assertIn(f"{p.climat.temperature(lignes[0]['score'])}°", h)
 
     def test_sitemap_ajoute_puis_met_a_jour(self):
         base = "<urlset>\n</urlset>"
