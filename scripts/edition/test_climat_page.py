@@ -62,5 +62,15 @@ class ClimatPageTest(unittest.TestCase):
         self.assertIn("<lastmod>2026-12-13</lastmod>", deux)
 
 
+class MeteoDomainesTest(unittest.TestCase):
+    def test_un_domaine_fourni_a_sa_meteo_en_degres(self):
+        its = [{"id": f"s{n}", "date": "2026-12-23", "domaine": "international", "titre": f"Sujet {n}", "medias": ["Le Monde"], "climat": {"sens": "off"}}
+               for n in range(p.MIN_PAR_THEME)]
+        d = p.donnees_domaines({"genere_le": "2026-12-23T07:00:00+01:00", "jours": {"2026-12-23": its}})
+        fiche = d["2026-12-23"]["international"]
+        self.assertEqual((fiche["s"], fiche["g"]), (0, -10))
+        self.assertIn('id="domaines"', p.meteo_domaines({"genere_le": "2026-12-23T07:00:00+01:00", "jours": {"2026-12-23": its}}))
+
+
 if __name__ == "__main__":
     unittest.main()

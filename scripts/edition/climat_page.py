@@ -151,6 +151,108 @@ def par_theme(donnees: dict) -> str:
 ACCUEIL_THEMES = 5          # l'accueil ne montre que les thèmes les plus suivis ; le tableau complet est sur climat.html
 
 
+DOMAINES_METEO = (("international", "International"), ("politique-institutions", "Politique"),
+                  ("economie-entreprises", "Économie"), ("sciences-environnement", "Sciences"))
+
+
+def _poids(it: dict) -> int:
+    """Poids d'une actualité comme dans le score général : importance × force de l'effet (1 à 3)."""
+    c = it.get("climat") or {}
+    return c.get("importance", climat.importance(it)) * (climat._force(c.get("force")) or 1)
+
+
+JOURS_DOMAINES = 7          # la frise de la météo par domaine (climat.FENETRE_JOURS vaut 1 : le score général ne lit que le jour)
+
+
+def donnees_domaines(donnees: dict) -> dict:
+    # {jour: {domaine: météo}} sur les 7 derniers jours, avec la formule du score général. Sous MIN_PAR_THEME sujets : pas de météo.
+    par_jour = {}
+    for it in {it["id"]: it for j in sorted(donnees.get("jours") or {}) for it in donnees["jours"][j]}.values():
+        if not it.get("doublon_de") and not it.get("incoherent") and (it.get("climat") or {}).get("sens") in ("on", "off"):
+            j = a.date_de(it)
+            par_jour.setdefault(j if isinstance(j, str) else j.isoformat(), []).append(it)
+    sortie = {}
+    for j in sorted(par_jour, reverse=True)[:JOURS_DOMAINES]:
+        jour = {}
+        for cle, _ in DOMAINES_METEO:
+            its = [it for it in par_jour[j] if it.get("domaine") == cle]
+            if len(its) < MIN_PAR_THEME:
+                continue
+            its.sort(key=lambda it: -_poids(it))
+            total = sum(map(_poids, its))
+            if not total:
+                continue
+            s = round(100 * sum(_poids(it) for it in its if it["climat"]["sens"] == "on") / total)
+            ico, titre, _phrase = climat.meteo(s)
+            jour[cle] = {"s": s, "g": climat.temperature(s), "i": ico, "t": titre.replace(" sur l’actualité", ""), "n": len(its),
+                         **{c: [[it["id"], it.get("titre_court") or it.get("titre_fr") or it["titre"]]
+                                for it in its if it["climat"]["sens"] == c][:3] for c in ("off", "on")}}
+        if jour:
+            sortie[j] = jour
+    return sortie
+
+
+CSS_DOMAINES = '''<style>
+.md-jours{display:flex;gap:4px;margin:12px 0}.md-jours button{flex:1;min-width:0;background:transparent;border:2px solid rgba(128,128,128,.25);border-radius:12px;color:inherit;padding:6px 0;font:600 .72rem inherit;cursor:pointer}
+.md-jours b{display:block;font-size:.95rem}.md-jours button.ici{border-color:var(--gold);color:var(--gold)}
+.md-carte{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}@media(min-width:640px){.md-carte{grid-template-columns:repeat(4,1fr)}}
+.md-tu{display:flex;flex-direction:column;text-align:left;border:2px solid transparent;border-radius:18px;padding:14px;color:#efe9dc;background:#2a313c;font:inherit;cursor:pointer}
+.md-tu.ici{border-color:var(--gold)}.md-tu strong{font-size:.95rem}.md-ico{font-size:2.6rem;line-height:1.3}.md-deg{font:700 2.4rem "Fraunces",Georgia,serif;line-height:1.1}.md-v{font-size:.75rem;opacity:.8}
+.md-barres{display:flex;gap:3px;align-items:flex-end;height:22px;margin-top:8px}.md-barres i{flex:1;border-radius:2px;background:rgba(255,255,255,.25)}.md-barres i.ici{background:var(--gold)}
+.md-detail{margin-top:14px;scroll-margin:80px}.md-detail h3{margin:0 0 8px}.md-detail ul{list-style:none;padding:0;margin:0 0 12px}.md-detail li{padding:9px 0;border-top:1px solid rgba(128,128,128,.25)}
+.md-detail a{color:inherit;text-decoration:none}.md-leg{font-weight:700;margin:10px 0 2px}.md-off{color:#6f9dff}.md-on{color:#ff6b5b}
+</style>'''
+
+JS_DOMAINES = '''<script>
+(function () {
+  var src = document.getElementById('md-donnees'); if (!src) return;
+  var D = JSON.parse(src.textContent), N = JSON.parse(src.getAttribute('data-domaines')), J = Object.keys(D).sort().reverse(), j = J[0], k = N[0][0];
+  function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }
+  function rendre() {
+    var jours = document.getElementById('md-jours'), carte = document.getElementById('md-carte'), det = document.getElementById('md-detail');
+    jours.textContent = ''; carte.textContent = ''; det.textContent = '';
+    J.forEach(function (d) {
+      var b = el('button', d === j ? 'ici' : ''), q = new Date(d + 'T12:00'); b.type = 'button';
+      b.appendChild(el('b', '', q.getDate())); b.appendChild(el('span', '', q.toLocaleDateString('fr-FR', { weekday: 'short' })));
+      b.onclick = function () { j = d; rendre(); }; jours.appendChild(b);
+    });
+    if (!D[j][k]) k = Object.keys(D[j])[0];
+    N.forEach(function (n) {
+      var x = D[j][n[0]], b = el('button', 'md-tu' + (n[0] === k ? ' ici' : '')); b.type = 'button'; b.appendChild(el('strong', '', n[1]));
+      if (!x) { b.disabled = true; b.appendChild(el('span', 'md-v', 'Trop peu de nouvelles')); carte.appendChild(b); return; }
+      b.appendChild(el('span', 'md-ico', x.i)); b.appendChild(el('span', 'md-deg', x.g + '°')); b.appendChild(el('span', 'md-v', x.t + ' · ' + x.n + ' actus'));
+      var g = el('span', 'md-barres');
+      J.slice().reverse().forEach(function (d) { var y = D[d][n[0]], i = el('i', d === j ? 'ici' : ''); i.style.height = (y ? Math.max(12, y.s) : 6) + '%'; g.appendChild(i); });
+      b.appendChild(g); b.onclick = function () { k = n[0]; rendre(); det.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }; carte.appendChild(b);
+    });
+    var x = D[j][k]; if (!x) return;
+    var nom = N.filter(function (n) { return n[0] === k; })[0][1];
+    det.appendChild(el('h3', '', x.i + ' ' + nom + ' : ' + x.t.toLowerCase() + ', ' + x.g + '°'));
+    [['off', '▼ Ce qui inquiète'], ['on', '▲ Ce qui rassure']].forEach(function (c) {
+      if (!x[c[0]].length) return;
+      det.appendChild(el('p', 'md-leg md-' + c[0], c[1])); var u = el('ul');
+      x[c[0]].forEach(function (t) { var l = el('li'), a = el('a', '', t[1]); a.href = 'actualite.html#n-' + t[0]; l.appendChild(a); u.appendChild(l); });
+      det.appendChild(u);
+    });
+  }
+  rendre();
+})();
+</script>'''
+
+
+def meteo_domaines(donnees: dict) -> str:
+    d = donnees_domaines(donnees)
+    if not d:
+        return ""
+    brut = json.dumps(d, ensure_ascii=False).replace("</", "<\\/")
+    return (CSS_DOMAINES + '<section class="actu-bloc" id="domaines" aria-labelledby="t-md"><div class="wrap">'
+            '<h2 class="actu-label" id="t-md">La météo par domaine</h2>'
+            '<p class="actu-regle">Touchez un domaine. Plus il fait froid, plus l’actualité inquiète.</p>'
+            '<div class="md-jours" id="md-jours"></div><div class="md-carte" id="md-carte"></div><div class="md-detail" id="md-detail"></div>'
+            f'<script type="application/json" id="md-donnees" data-domaines="{e(json.dumps(DOMAINES_METEO, ensure_ascii=False))}">{brut}</script>'
+            '</div></section>' + JS_DOMAINES)
+
+
 def bloc_accueil(donnees: dict, histo: dict | None = None) -> str:
     """Bloc de l'accueil (22 décembre 2026, à la place de « Les thèmes du moment ») : le climat des cinq thèmes qui comptent le plus
     de sujets sur 7 jours, du plus tendu au plus détendu, chaque ligne menant à la page du thème. "" s'il manque de la matière."""
@@ -211,9 +313,10 @@ def contenu(donnees: dict, histo: dict | None = None) -> str:
         "<h1>Le climat des nouvelles</h1>",
         '<p class="actu-sous">L\'humeur de l\'actualité, de 0 (risk off) à 100 (risk on).</p>',
         f'<p class="actu-maj"><time datetime="{e(donnees["genere_le"])}">{e(a.jour_complet(d))}</time></p>',
-        '<nav class="actu-som" aria-label="Sur cette page"><a href="#climat">Score ↓</a><a href="#themes">Thèmes ↓</a><a href="#lues">Sujets ↓</a><a href="#methode">Méthode ↓</a></nav>',
+        '<nav class="actu-som" aria-label="Sur cette page"><a href="#climat">Score ↓</a><a href="#domaines">Domaines ↓</a><a href="#themes">Thèmes ↓</a><a href="#lues">Sujets ↓</a><a href="#methode">Méthode ↓</a></nav>',
         "</div></section>",
         bloc,
+        meteo_domaines(donnees),
         par_theme(donnees),
         actualites_lues(donnees),
         methode(),

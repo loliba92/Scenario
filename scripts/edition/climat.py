@@ -481,6 +481,11 @@ def photo_meteo(score: int) -> tuple[str, str]:
     return f"assets/meteo/{fichier}.jpg", auteur
 
 
+def temperature(score: int) -> int:
+    """Le score en degrés : 0 donne -10°, 100 donne 35° (demande du propriétaire, 23 décembre 2026)."""
+    return round(max(0, min(100, int(score))) * 0.45 - 10)
+
+
 def meteo(score: int) -> tuple[str, str, str]:
     """(icône, titre, phrase) du bulletin météo pour un score de 0 à 100."""
     s = max(0, min(100, int(score)))
@@ -506,7 +511,7 @@ def bloc_html(histo: dict | None = None, prefixe: str = "") -> str:
             f'<div class="cl-meteo cl-photo"><img class="cl-fond" src="{photo_meteo(s)[0]}" alt="" width="1000" height="1000" decoding="async">'
             f'<span class="cl-ico" aria-hidden="true">{meteo(s)[0]}</span><div><p class="cl-mt">{e(meteo(s)[1])}</p>'
             f'<p class="cl-mp">{e(meteo(s)[2])}</p></div><span class="cl-credit">Photo\u00a0: {e(photo_meteo(s)[1])} / Pexels</span></div>'
-            f'<div class="cl-tete"><span class="cl-note"><b>{s}</b><span>/100</span></span>'
+            f'<div class="cl-tete"><span class="cl-note" title="Indice {s} sur 100"><b>{temperature(s)}°</b><span>indice {s}/100</span></span>'
             f'<span class="cl-sens cl-sens-{"off" if s < SEUIL_PRUDENCE else "on" if s > SEUIL_APPETIT else "n"}">{e(sens(s).capitalize())}</span>'
             f'<span class="cl-var" title="Variation depuis la veille">{texte_var} <i>24 h</i></span></div>'
             f'<div class="cl-jauge" role="img" aria-label="Score {s} sur 100, {e(sens(s))}"><span class="cl-zone cl-z1"></span><span class="cl-zone cl-z2"></span>'

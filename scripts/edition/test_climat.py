@@ -357,7 +357,7 @@ class AffichageTest(unittest.TestCase):
     def test_bloc_page(self):
         h = c.bloc_html(self.HISTO)
         self.assertIn('id="climat"', h)
-        self.assertIn("<b>34</b>", h)
+        self.assertIn("<b>5°</b><span>indice 34/100</span>", h)      # la note est affichée en degrés (demande du propriétaire)
         self.assertIn("Risk off", h)
         self.assertNotIn("Prudence", h)                        # un seul vocabulaire : risk off / neutre / risk on
         self.assertIn("▼ 6", h)
