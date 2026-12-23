@@ -501,9 +501,9 @@
    "variation": 8
   },
   "2026-12-22": {
-   "score": 18,
+   "score": 17,
    "etiquette": "Prudence",
-   "nb": 88,
+   "nb": 87,
    "cote": "off",
    "facteurs": [
     {
@@ -515,10 +515,10 @@
     },
     {
      "id": "serbie-apres-les-explosions-moscou-et-les-occidentaux-en-riv",
-     "titre": "Le bilan de l'explosion dans une usine d'armement en Serbie s'alourdit à 20 morts",
+     "titre": "Explosion d'une usine en Serbie : la Russie pointée du doigt",
      "sens": "off",
      "facteur": "avis du modèle",
-     "part": 6
+     "part": 7
     },
     {
      "id": "drone-strike-in-iraq-kills-at-least-four-as-iran-hits-kuwait",
@@ -531,65 +531,58 @@
    "cotes": {
     "off": [
      "Restrictions sur l'exportation des puces américaines : Pékin menace de prendre des \"contre-mesures\"",
-     "Le bilan de l'explosion dans une usine d'armement en Serbie s'alourdit à 20 morts",
+     "Explosion d'une usine en Serbie : la Russie pointée du doigt",
      "Une frappe de drone en Irak tue au moins quatre personnes alors que l'Iran frappe une base au Koweït"
     ],
     "on": [
      "Zelensky revendique la première frappe réussie avec un missile balistique ukrainien",
      "SpaceX offre des millions d'actions à des comptes pour enfants américains",
-     "Les États-Unis adoptent une loi interdisant les paris sur la mort et la guerre"
+     "Le budget 2027 de l'État et de la Sécurité sociale définitivement adopté"
     ]
    },
-   "variation": 0
+   "variation": -1
   },
   "2026-12-23": {
-   "score": 41,
-   "etiquette": "Neutre",
-   "nb": 29,
-   "cote": "les deux",
+   "score": 36,
+   "etiquette": "Prudence",
+   "nb": 43,
+   "cote": "off",
    "facteurs": [
     {
-     "id": "spacex-a-recupere-le-deuxieme-etage-de-sa-megafusee-starship",
-     "titre": "SpaceX récupère les deux étages de sa mégafusée Starship, une première",
-     "sens": "on",
+     "id": "guerre-en-ukraine-dix-morts-dans-des-bombardements-russes-a-",
+     "titre": "Guerre en Ukraine : dix morts dans des bombardements russes à quelques heures de la trêve de Noël",
+     "sens": "off",
      "facteur": "avis du modèle",
-     "part": 13
+     "part": 8
     },
     {
      "id": "cuba-les-etats-unis-entament-des-exercices-militaires-pres-d",
      "titre": "Les États-Unis mènent des exercices militaires près de Cuba sur fond de tensions",
      "sens": "off",
      "facteur": "avis du modèle",
-     "part": 9
+     "part": 8
     },
     {
      "id": "ukraine-nouvelles-frappes-russes-sur-kiev-et-zaporijjia-a-qu",
      "titre": "Nouvelles frappes russes sur Kiev et Zaporijjia avant la trêve de Noël",
      "sens": "off",
      "facteur": "avis du modèle",
-     "part": 9
-    },
-    {
-     "id": "spacex-recovers-its-entire-starship-launch-vehicle-for-the-f",
-     "titre": "SpaceX récupère l'intégralité de son lanceur Starship pour la première fois",
-     "sens": "on",
-     "facteur": "avis du modèle",
      "part": 6
     }
    ],
    "cotes": {
     "off": [
+     "Guerre en Ukraine : dix morts dans des bombardements russes à quelques heures de la trêve de Noël",
      "Les États-Unis mènent des exercices militaires près de Cuba sur fond de tensions",
-     "Nouvelles frappes russes sur Kiev et Zaporijjia avant la trêve de Noël",
-     "Trois cas de MERS détectés en Chine, dont un mortel, sans lien identifié"
+     "Nouvelles frappes russes sur Kiev et Zaporijjia avant la trêve de Noël"
     ],
     "on": [
      "SpaceX récupère les deux étages de sa mégafusée Starship, une première",
-     "SpaceX récupère l'intégralité de son lanceur Starship pour la première fois",
-     "Trump écarte un plan d'attaque immédiat contre l'Iran après sa rencontre avec Eisenkot"
+     "SpaceX réussit à rattraper le propulseur après le lancement de Starship",
+     "SpaceX récupère l'intégralité de son lanceur Starship pour la première fois"
     ]
    },
-   "variation": 23
+   "variation": 19
   }
  }
 }
