@@ -119,6 +119,13 @@ def _marque_scenario(it: dict, aujourdhui: dt.date) -> str:
 
 # ---------------------------------------------------------------- encadré de l'accueil
 
+# Deux façons de revenir sur l'actualité, au-dessus des trois cartes (demande du propriétaire, 24 décembre 2026).
+JEUX = ('<div class="home-jeux"><a href="actualite.html?rembobine=1"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11 6v12L2.5 12zM21.5 6v12L13 12z"/></svg>'
+        '<span><strong>On rembobine</strong><small>7 jours</small></span></a>'
+        '<a href="quiz.html"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17v.1"/></svg>'
+        '<span><strong>Le quiz</strong><small>10 questions</small></span></a></div>')
+
+
 def _carte_article(d: dict) -> str:
     slug = next((s for s, nom in a.DOMAINES.items() if nom == d.get("domaine") or s == d.get("domaine")), "international")
     return (f'<li><a href="{a.e(d["chemin"])}"><figure class="nw-fig"><img src="{a.e(d["image"])}" alt="" loading="lazy" decoding="async">'
@@ -160,7 +167,7 @@ def bloc_accueil(donnees: dict) -> str:
         return (f'{START}\n<section class="ac-home" id="actualite-accueil" aria-labelledby="t-ac"><div class="wrap">\n'
                 f'<div class="ach-entete"><h2 class="section-label" id="t-ac">L\'actualité<span class="ach-sous"> · les {len(items)} du jour</span></h2>'
                 '<a class="ach-tout" href="actualite.html">Toute l’actualité →</a></div>\n'
-                +                f'<ol class="ach-liste">{"".join(lis)}</ol>\n</div></section>\n{a.JS_CADRAGE}\n{END}')
+                +                f'{JEUX}\n<ol class="ach-liste">{"".join(lis)}</ol>\n</div></section>\n{a.JS_CADRAGE}\n{END}')
     except Exception as err:  # noqa: BLE001 — l'accueil ne doit jamais dépendre de ce bloc
         print(f"[actualite] encadré d'accueil ignoré : {err}", file=sys.stderr)
         return ""

@@ -175,10 +175,10 @@ class TestPasses(unittest.TestCase):
 
 
 class TestAccueil(unittest.TestCase):
-    def test_bloc_cinq_dates_max(self):
+    def test_bloc_six_dates_max(self):
         import accueil
         h = accueil.bloc(date(2026, 11, 10))
-        self.assertLessEqual(h.count('class="avh-point"'), 5)
+        self.assertLessEqual(h.count('class="avh-point"'), 6)
         self.assertGreater(h.count('class="avh-point"'), 0)
         self.assertIn("Les signaux à surveiller", h)
         self.assertIn('href="a-venir.html#rv-', h)

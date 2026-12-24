@@ -164,6 +164,12 @@ class TestAccueilAssemble(unittest.TestCase):
         self.assertEqual(prec.count("<li>"), 4)
         self.assertNotIn("archives/2026-12-07.html", prec)
 
+    def test_rembobine_et_quiz_avec_l_actualite(self):
+        import actualite_diffusion
+        self.assertIn("actualite.html?rembobine=1", actualite_diffusion.JEUX)
+        self.assertIn("quiz.html", actualite_diffusion.JEUX)
+        self.assertNotIn("home-jeux", b.build_duo("", ""))
+
     def test_lien_vers_la_methode(self):
         """Sous le dernier scénario : d'où viennent les pourcentages. Les matières ont déjà leur rangée plus bas."""
         h = b.build_dernier_scenario(ARTICLE, theme_link_base="themes/")

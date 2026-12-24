@@ -20,7 +20,7 @@ INDEX = RACINE / "index.html"
 START, END = "<!-- a-venir:start -->", "<!-- a-venir:end -->"
 ANCIEN_START, ANCIEN_END = "<!-- dernier-suivi:start -->", "<!-- dernier-suivi:end -->"
 CSS_START, CSS_END = "/* a-venir-accueil:start */", "/* a-venir-accueil:end */"
-NB = 5
+NB = 6
 
 
 def qui_court(r):
