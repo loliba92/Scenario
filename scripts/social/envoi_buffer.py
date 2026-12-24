@@ -38,6 +38,9 @@ LIMITES = {"facebook": 5000, "threads": 500, "instagram": 2200}
 MUTATION = ("mutation C($input: CreatePostInput!) { createPost(input: $input) { __typename "
             "... on PostActionSuccess { post { id } } ... on MutationError { message } } }")
 
+LECTURE = ("query P($input: PostsInput!) { posts(first: 100, input: $input) { edges { node { channelId channelService status dueAt sentAt "
+           "schedulingType notificationStatus externalLink text error { message rawError } } } } }")
+
 
 def entrees(xml: str) -> list[dict]:
     """Les entrées du flux, de la plus ancienne à la plus récente."""
@@ -110,6 +113,12 @@ class Buffer:
                              {"input": {"organizationId": org}})["channels"]
         return org, {c["service"]: c["id"] for c in liste if c["service"] in RESEAUX and not c["isDisconnected"]}
 
+    def publications(self, org: str, debut: dt.datetime) -> list[dict]:
+        """Ce que Buffer dit des publications prévues depuis `debut` : parties, en attente ou refusées par le réseau."""
+        iso = lambda q: q.astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+        rep = self.graphql(LECTURE, {"input": {"organizationId": org, "filter": {"dueAt": {"start": iso(debut), "end": iso(debut + dt.timedelta(days=1))}}}})
+        return [x["node"] for x in rep["posts"]["edges"] or []]
+
     def envoyer_image(self, org: str, fichier: Path) -> str:
         octets = fichier.read_bytes()
         b64 = lambda s: base64.b64encode(s.encode()).decode()
@@ -172,6 +181,26 @@ def envoyer(etat: dict, liste: list[dict], buffer, maintenant: dt.datetime) -> i
     return n
 
 
+def suivre(etat: dict, posts: list[dict], maintenant: dt.datetime) -> None:
+    """Accepté par Buffer ne veut pas dire publié (Instagram, 24 décembre 2026) : on note le sort de chaque publication du jour,
+    et celles refusées, ou toujours pas parties quinze minutes après l'heure, deviennent des erreurs (alerte du tableau de bord)."""
+    suivi = []
+    for p in sorted(posts, key=lambda p: (p.get("dueAt") or "", p["channelService"])):
+        prevu = dt.datetime.fromisoformat((p.get("dueAt") or maintenant.isoformat()).replace("Z", "+00:00"))
+        ligne = {"quand": p.get("dueAt"), "reseau": p["channelService"], "titre": (p.get("text") or "").split("\n")[0][:80], "statut": p["status"]}
+        souci = (p.get("error") or {}).get("message") or ""
+        if not souci and p["status"] != "sent" and maintenant - prevu > dt.timedelta(minutes=15):
+            souci = "pas encore publiée" + (" : Buffer attend une validation sur le téléphone" if p.get("schedulingType") == "notification" else "")
+        if souci:
+            ligne["erreur"] = souci[:200]
+            etat.setdefault("erreurs", []).append(f"{ligne['reseau']} : {souci} ({ligne['titre'][:50]})"[:200])
+        if p.get("externalLink"):
+            ligne["lien"] = p["externalLink"]
+        suivi.append(ligne)
+        print("  " + " | ".join(str(v) for v in ligne.values()))
+    etat["suivi"] = suivi
+
+
 def main() -> int:
     etat = json.loads(ETAT.read_text(encoding="utf-8")) if ETAT.exists() else {"actif": False}
     cle = os.environ.get("BUFFER_API_KEY", "").strip()
@@ -182,6 +211,8 @@ def main() -> int:
         buffer = Buffer(cle)
         if etat.get("actif"):
             print(f"Buffer : {envoyer(etat, entrees(FLUX.read_text(encoding='utf-8')), buffer, maintenant)} envoi(s) programmé(s)")
+            minuit = maintenant.astimezone(PARIS).replace(hour=0, minute=0, second=0)
+            suivre(etat, buffer.publications(buffer.canaux()[0], minuit), maintenant)
         else:
             reseaux = sorted(buffer.canaux()[1])
             if (etat.get("verification") or {}).get("reseaux") != reseaux:        # pas de commit à chaque passage

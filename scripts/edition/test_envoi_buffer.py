@@ -52,6 +52,15 @@ class EnvoiTest(unittest.TestCase):
         self.assertEqual(etat["envois"]["a"]["quand"], heure)
         self.assertIn("threads", etat["erreurs"][0])
 
+    def test_suivi_des_publications(self):
+        maintenant = b.dt.datetime(2026, 12, 24, 16, 0, tzinfo=b.dt.timezone.utc)
+        post = lambda reseau, statut, heure, **k: dict({"channelService": reseau, "status": statut, "dueAt": f"2026-12-24T{heure}:00Z", "text": "Titre"}, **k)
+        etat = {"erreurs": []}
+        b.suivre(etat, [post("facebook", "sent", "14:00"), post("instagram", "error", "14:00", error={"message": "refusée"}),
+                         post("instagram", "scheduled", "15:00"), post("instagram", "scheduled", "17:00")], maintenant)
+        self.assertEqual(len(etat["suivi"]), 4)
+        self.assertEqual([e.split(" (")[0] for e in etat["erreurs"]], ["instagram : refusée", "instagram : pas encore publiée"])
+
     def test_longueur_des_textes(self):
         e = self.entree("a", self.MATIN)
         for reseau, maxi in b.LIMITES.items():
