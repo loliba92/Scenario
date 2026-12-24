@@ -183,42 +183,70 @@ def _complete(semaine: list | None) -> bool:
     return bool(semaine) and all(sum(g is not None for _, g in z["points"]) >= 4 for z in semaine)
 
 
-COURBES = (("#ffffff", 9, "Tout"), ("#3987e5", 6, "France"), ("#d95926", 6, "Monde"))       # toujours la même couleur pour la même zone
+COURBES = (("#ffd36b", "Toute l’actu", "Tout"), ("#3987e5", "France", "France"), ("#d95926", "Monde", "Monde"))       # une zone, une couleur, toujours la même
+FILS = 34                    # fils tendus entre la France et le monde
+
+
+def ondule(valeurs: list[float], pas: int = 24) -> list[float]:
+    """Une onde douce qui passe exactement par chaque mesure et n'invente ni creux ni bosse (interpolation cubique monotone)."""
+    ecarts = [b - a for a, b in zip(valeurs, valeurs[1:])]
+    pentes = [0.0] + [0.0 if a * b <= 0 else 2 * a * b / (a + b) for a, b in zip(ecarts, ecarts[1:])] + [0.0]
+    onde = []
+    for a, b, p, q in zip(valeurs, valeurs[1:], pentes, pentes[1:]):
+        for k in range(pas):
+            t = k / pas
+            onde.append((2 * t**3 - 3 * t**2 + 1) * a + (t**3 - 2 * t**2 + t) * p + (-2 * t**3 + 3 * t**2) * b + (t**3 - t**2) * q)
+    return onde + [valeurs[-1]]
+
+
+def _sans_trou(points: list[tuple]) -> list[float]:
+    """Un jour sans mesure prend la valeur du dernier jour connu, le temps du tracé (aucun point n'y est dessiné)."""
+    connus = [g for _, g in points if g is not None]
+    suite, dernier = [], connus[0]
+    for _, g in points:
+        dernier = dernier if g is None else g
+        suite.append(dernier)
+    return suite
 
 
 def semaine(zones: list[dict]) -> str:
-    """« 7 jours d'actu » : un seul graphique, trois courbes (demande du propriétaire, 24 décembre 2026). Les trois cases du haut donnent
-    la température du jour et servent de légende ; chaque courbe porte aussi son nom au bout."""
+    """« 7 jours d'actu » : trois ondes sur un même graphique, un voile de fils entre la France et le monde (demandes du propriétaire,
+    24 décembre 2026). Les trois températures du haut servent de légende ; chaque onde porte aussi son nom au bout."""
     degres = lambda n: f'{"−" if n < 0 else ""}{abs(n)}°'
     mesures = [g for z in zones for _, g in z["points"] if g is not None]
-    bas, haut = min(min(mesures) // 5 * 5, 0), max(-(-max(mesures) // 5) * 5, 5)
-    ensemble = [(g, jour) for jour, g in zones[0]["points"] if g is not None]
+    bas, haut = min(mesures), max(max(mesures), min(mesures) + 10)
+    ensemble = [(g, n, jour) for n, (jour, g) in enumerate(zones[0]["points"]) if g is not None]
     froid, chaud = min(ensemble), max(ensemble)
-    x, y = (lambda n: 112 + n * 117), (lambda g: 596 - (g - bas) / (haut - bas) * 550)
+    x, y = (lambda n: 80 + n * 138), (lambda g: 600 - (g - bas) / (haut - bas) * 520)
+    trace = lambda onde: "M" + "L".join(f"{x(k * 6 / (len(onde) - 1)):.1f} {y(g):.1f}" for k, g in enumerate(onde))
+    tout, france, monde = (ondule(_sans_trou(z["points"])) for z in zones)
 
-    cases = "".join(f'<div style="flex:1;background:#1b2538;border-radius:28px;padding:18px 26px"><div style="display:flex;align-items:center;gap:14px;font:700 32px Inter;'
-                    f'white-space:nowrap"><i style="flex:none;width:30px;height:10px;border-radius:5px;background:{c}"></i>{html.escape(nom)}</div>'
-                    f'<div style="font:700 72px/1.1 Fraunces;margin-top:4px">{degres(z["points"][-1][1]) if z["points"][-1][1] is not None else "–"}</div></div>'
-                    for z, (c, _, _), nom in zip(zones, COURBES, ("Toute l’actu", "France", "Monde")))
-    grille = "".join(f'<path d="M84 {y(g):.0f}H836" stroke="rgba(255,255,255,{".45" if g == 0 else ".13"})" stroke-width="2"/>'
-                     f'<text x="66" y="{y(g) + 10:.0f}" text-anchor="end" font-size="28" fill="#b9c4d4">{degres(g)}</text>' for g in range(bas, haut + 1, 5))
-    jours = "".join(f'<text x="{x(n)}" y="668" font-size="30" font-weight="{700 if n == 6 else 500}" fill="{"#fff" if n == 6 else "#b9c4d4"}">{"auj." if n == 6 else jour[:3] + "."}</text>'
-                    for n, (jour, _) in enumerate(zones[0]["points"]))
-    traces, bouts = "", []
-    for z, (c, epais, nom) in reversed(list(zip(zones, COURBES))):          # l'ensemble se dessine en dernier : il reste au-dessus
-        pts = [(x(n), y(g)) for n, (_, g) in enumerate(z["points"]) if g is not None]
-        traces += (f'<polyline points="{" ".join(f"{a},{o:.0f}" for a, o in pts)}" fill="none" stroke="{c}" stroke-width="{epais}" stroke-linejoin="round" stroke-linecap="round"/>'
-                   + "".join(f'<circle cx="{a}" cy="{o:.0f}" r="{epais + 4}" fill="{c}" stroke="#1b2538" stroke-width="4"/>' for a, o in pts))
-        bouts.append([pts[-1][1], nom])
-    bouts.sort()
+    rvb = lambda c: [int(c[k:k + 2], 16) for k in (1, 3, 5)]
+    fils = ""
+    for k in range(FILS + 1):
+        t = k / FILS
+        teinte = ",".join(str(round(a + (b - a) * t)) for a, b in zip(rvb(COURBES[1][0]), rvb(COURBES[2][0])))
+        fils += f'<path d="{trace([a + (b - a) * t for a, b in zip(france, monde)])}" stroke="rgb({teinte})" stroke-width="1.6" stroke-opacity=".5"/>'
+    ondes = "".join(f'<path d="{trace(o)}" stroke="{c}" stroke-width="{e}"/>' for o, c, e in ((france, COURBES[1][0], 5), (monde, COURBES[2][0], 5), (tout, COURBES[0][0], 9)))
+    zero = (f'<path d="M80 {y(0):.0f}H{x(6)}" stroke="rgba(255,255,255,.35)" stroke-width="2" stroke-dasharray="2 12"/>'
+            f'<text x="62" y="{y(0) + 9:.0f}" text-anchor="end" font-size="26" fill="#b9c4d4">0°</text>') if bas <= 0 <= haut else ""
+    bouts = sorted([y(o[-1]), nom, c] for o, (c, _, nom) in zip((tout, france, monde), COURBES))
+    fins = "".join(f'<circle cx="{x(6)}" cy="{o:.0f}" r="11" fill="{c}" stroke="#0f1623" stroke-width="4"/>' for o, _, c in bouts)
     for a, o in zip(bouts, bouts[1:]):                  # deux noms ne se chevauchent jamais
-        o[0] = max(o[0], a[0] + 36)
-    noms = "".join(f'<text x="842" y="{o + 10:.0f}" text-anchor="start" font-size="30" font-weight="700" fill="#fff">{nom}</text>' for o, nom in bouts)
-    return (f'<h1 style="margin-top:16px;font-size:88px">7 jours <em>d’actu</em></h1>'
-            f'<p style="margin:8px 0 22px;font:600 34px/1.3 Inter">Le plus froid\u00a0: {froid[1]}, {degres(froid[0])}. Le plus doux\u00a0: {chaud[1]}, {degres(chaud[0])}.</p>'
-            f'<div style="display:flex;gap:16px">{cases}</div>'
-            f'<div style="flex:1;min-height:0;display:flex;align-items:center;background:#1b2538;border-radius:32px;margin:16px 0 22px">'
-            f'<svg viewBox="0 0 968 690" width="968" height="690" font-family="Inter" text-anchor="middle">{grille}{jours}{traces}{noms}</svg></div>')
+        o[0] = max(o[0], a[0] + 38)
+    noms = "".join(f'<text x="{x(6) + 24}" y="{o + 10:.0f}" text-anchor="start" font-size="31" font-weight="700">{nom}</text>' for o, nom, _ in bouts)
+    reperes = "".join(f'<circle cx="{x(n)}" cy="{y(g):.0f}" r="9" fill="#0f1623" stroke="{COURBES[0][0]}" stroke-width="5"/>' for g, n, _ in (froid, chaud) if n < 6)
+    jours = "".join(f'<text x="{x(n)}" y="700" font-size="30" font-weight="{700 if n == 6 else 500}" fill="{"#fff" if n == 6 else "#b9c4d4"}">{"auj." if n == 6 else jour[:3] + "."}</text>'
+                    for n, (jour, _) in enumerate(zones[0]["points"]))
+    aujourdhui = "".join(f'<div style="flex:1"><div style="font:700 104px/1 Fraunces">{degres(z["points"][-1][1]) if z["points"][-1][1] is not None else "–"}</div>'
+                         f'<div style="display:flex;align-items:center;gap:14px;font:600 32px Inter;white-space:nowrap;margin-top:8px">'
+                         f'<i style="flex:none;width:34px;height:10px;border-radius:5px;background:{c}"></i>{nom}</div></div>' for z, (c, nom, _) in zip(zones, COURBES))
+    return (f'<h1 style="margin-top:20px;font-size:92px">7 jours <em>d’actu</em></h1>'
+            f'<p style="margin:10px 0 30px;font:600 34px/1.3 Inter">Le plus froid\u00a0: {froid[2]}, {degres(froid[0])}. Le plus doux\u00a0: {chaud[2]}, {degres(chaud[0])}.</p>'
+            f'<div style="display:flex">{aujourdhui}</div>'
+            f'<div style="flex:1;min-height:0;display:flex;align-items:flex-end;margin:0 -56px 24px">'
+            f'<svg viewBox="0 0 1080 720" width="1080" height="720" font-family="Inter" text-anchor="middle" fill="#fff" stroke-linejoin="round" stroke-linecap="round">'
+            f'{zero}<g fill="none">{fils}{ondes}</g>{reperes}{fins}{noms}{jours}</svg></div>')
 
 
 def pages(c: dict) -> list[str]:
