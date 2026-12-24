@@ -29,8 +29,8 @@ ETAT = ROOT / "data" / "buffer.json"
 CARROUSEL = ROOT / "carrousel.json"
 SITE = "https://lesscenarios.fr/"
 PARIS = ZoneInfo("Europe/Paris")
-HEURES = [(9, 0), (10, 0), (11, 0), (12, 0), (13, 0), (14, 0), (15, 0), (16, 0), (17, 0), (18, 0), (19, 7), (20, 0),
-          (21, 0), (22, 0)]      # une publication par heure au plus : édition, 11 actualités, météo et décryptage doivent tenir
+HEURES = [(9, 0), (10, 0), (11, 0), (12, 0), (13, 0), (14, 0), (15, 0), (15, 30), (16, 0), (17, 0), (18, 0), (19, 7), (20, 0),
+          (21, 0), (22, 0)]      # édition, 11 actualités, météo et décryptage doivent tenir
 MARGE = dt.timedelta(minutes=5)
 RESEAUX = ("facebook", "threads", "instagram")
 METADONNEES = {"facebook": {"facebook": {"type": "post"}}, "instagram": {"instagram": {"type": "post", "shouldShareToFeed": True}}}
