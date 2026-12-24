@@ -398,7 +398,7 @@ SOURCE_FETCH_USER_AGENT = "Scenario/1.0 (lesscenarios.fr; recherche éditoriale)
 SOURCE_FETCH_MAX_CHARS = 4000  # ~600-700 mots par source, budget volontairement plafonné (coût + bruit du prompt)
 
 
-def fetch_source_full_text(url, timeout=12):
+def fetch_source_full_text(url, timeout=12, max_chars=SOURCE_FETCH_MAX_CHARS):
     """Récupère et extrait le texte principal d'un article source — best
     effort, ne lève jamais d'exception : retourne None sur tout échec
     (paywall, 404, timeout, blocage anti-bot, structure HTML sans
@@ -422,15 +422,20 @@ def fetch_source_full_text(url, timeout=12):
         # directs — heuristique simple mais robuste sur la plupart des
         # sites d'actualité, jamais une vraie extraction "readability"
         # (pas de dépendance dédiée dans ce dépôt).
-        container = soup.find("article")
-        if container is None:
-            candidates = soup.find_all(["div", "main", "section"])
+        def longueur(bloc):
+            return sum(len(p.get_text(strip=True)) for p in bloc.find_all("p"))
+
+        # Le plus fourni des <article> : certaines pages (RTBF) commencent par des vignettes, elles aussi en <article>.
+        container = max(soup.find_all("article"), key=longueur, default=None)
+        if container is None or longueur(container) < 600:
             best, best_len = None, 0
-            for c in candidates:
+            for c in soup.find_all(["div", "main", "section"]):
                 text_len = sum(len(p.get_text(strip=True)) for p in c.find_all("p", recursive=False))
                 if text_len > best_len:
                     best, best_len = c, text_len
-            container = best or soup
+            if best is not None and (container is None or best_len > longueur(container)):
+                container = best
+            container = container or soup
         paragraphs = [
             p.get_text(" ", strip=True)
             for p in container.find_all("p")
@@ -439,7 +444,7 @@ def fetch_source_full_text(url, timeout=12):
         text = "\n\n".join(paragraphs).strip()
         if len(text) < 200:  # trop court pour être une vraie extraction utile
             return None
-        return text[:SOURCE_FETCH_MAX_CHARS]
+        return text[:max_chars]
     except Exception:
         return None
 
