@@ -21,6 +21,7 @@ from __future__ import annotations
 
 import datetime as dt
 import email.utils
+import html
 import json
 import os
 import re
@@ -34,7 +35,6 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import actualite as a  # noqa: E402
 import decryptage_publication  # noqa: E402
 import actualite_diffusion as diff  # noqa: E402
-import climat  # noqa: E402
 import themes  # noqa: E402
 
 ROOT = a.ROOT
@@ -182,16 +182,6 @@ def coupe_propre(phrase: str) -> str:
     return " ".join(mots).rstrip(" ,;:") + "."
 
 
-COMMENTAIRE_RISQUE = {"off": "Risk off\u00a0: les nouvelles inquiètent, les investisseurs se protègent. Pas un conseil d'investissement.",
-                      "on": "Risk on\u00a0: les nouvelles rassurent, les investisseurs reprennent des risques. Pas un conseil d'investissement."}
-
-
-def commentaire_risque(it: dict) -> str:
-    """Petite explication pédagogique ajoutée sous la publication, avec le sens de cette actualité ; vide si elle ne compte pas dans le climat."""
-    sens = (it.get("climat") or {}).get("sens")
-    return COMMENTAIRE_RISQUE[sens] if sens in ("on", "off") and climat.position_risque(it) is not None else ""
-
-
 def donnees_image(it: dict) -> dict:
     """Données de l'image d'une actualité : titre court (ou titre de la page), phrase d'explication, rubrique en blanc en haut à gauche,
     étiquette dorée `tag` : le thème (ou le lieu pour l'international)."""
@@ -202,7 +192,7 @@ def donnees_image(it: dict) -> dict:
     rubrique = a.DOMAINES[it["domaine"]]
     return {"style": "actu", "title": it.get("titre_court") or it.get("titre_fr") or it["titre"], "resume": resume_de(it),
             "rubrique": rubrique, "tag": precis, "credit": it.get("image_source") or "", "focus": point_focal_de(it),
-            "risque": climat.position_risque(it), "deces": est_hommage(it)}
+            "deces": est_hommage(it)}
 
 
 def liens_par_proximite(it: dict) -> list[dict]:
@@ -518,10 +508,6 @@ def lire_edition(feed: Path = FEED_EDITION) -> dict | None:
 
 
 APERCUS_EDITION = ROOT / "editorial-previews"
-EXPLICATION_FRANCE = ("Le point sur la bande indique si les scénarios les plus probables sont plutôt favorables ou défavorables "
-                      "à la France. C'est une évaluation éditoriale, pas une certitude.")
-
-
 # Matière de l'édition (balise <meta name="domain"> de sa page) → libellé court, le même que sur les cartes et la page Éditions.
 MATIERES_EDITION = {"economie-entreprises": "Économie", "economie-mondiale": "Économie", "economie": "Économie", "geopolitique": "Géopolitique", "politique-institutions": "Politique",
                     "international": "International", "sciences-environnement": "Sciences", "sciences": "Sciences",
@@ -547,33 +533,9 @@ def contenu_edition(jour: str) -> dict:
         return {}
 
 
-def impact_france(contenu: dict) -> dict | None:
-    """Évaluation de l'impact pour la France ({score de -1 à +1, word, text}) ; None si elle manque ou si le score est illisible."""
-    d = contenu.get("delta_france") or {}
-    try:
-        return {"score": float(d["score"]), "word": str(d.get("word") or "").strip(), "text": str(d.get("text") or "").strip()}
-    except (KeyError, TypeError, ValueError):
-        return None
-
-
-def commentaire_france(impact: dict | None) -> str:
-    """Paragraphe ajouté sous la publication de l'édition : l'évaluation de l'édition, puis ce que veut dire la bande ; vide sans évaluation."""
-    if not impact or not impact["word"]:
-        return ""
-    phrase = f"Notre évaluation pour la France{NBSP}: {impact['word']}"
-    suite = impact["text"]
-    if suite[:6].lower() == "parce ":                  # « …: léger négatif, parce que… » : la raison se lit dans la même phrase
-        phrase += f", {suite}"
-    else:
-        phrase += "." + (f" {suite[0].upper()}{suite[1:]}" if suite else "")
-    if not phrase.endswith("."):
-        phrase += "."
-    return f"{phrase}\n\n{EXPLICATION_FRANCE}"
-
-
 def donnees_image_edition(ed: dict) -> tuple[dict, Path | None]:
     """Mêmes données qu'une actualité (même gabarit, même écriture) : rubrique « Scénario du jour », étiquette dorée, titre, phrase
-    d'explication de l'édition, et la bande « pour la France » à la place de la bande risk on / risk off."""
+    d'explication de l'édition. C'est la première image du carrousel."""
     photo, credit = PHOTOS_EDITION / f"{ed['jour']}.jpg", ""
     try:
         credit = json.loads((PHOTOS_EDITION / f"{ed['jour']}.json").read_text(encoding="utf-8")).get("photographer") or ""
@@ -582,13 +544,39 @@ def donnees_image_edition(ed: dict) -> tuple[dict, Path | None]:
     if not photo.exists():
         photo = None
     contenu = contenu_edition(ed["jour"])
-    impact = impact_france(contenu)
     resume = re.sub(r"\s+", " ", str((contenu.get("enjeu_en_clair") or {}).get("lead") or "")).strip()
     donnees = {"style": "actu", "title": ed["titre"], "rubrique": RUBRIQUE_EDITION, "tag": matiere_edition(ed["jour"]),
                "resume": resume, "credit": f"{credit} / Pexels" if credit else "Pexels"}
-    if impact:
-        donnees["france"] = impact["score"]
+    if suites_edition(contenu):
+        donnees["appel"] = "Trois suites possibles"
     return donnees, photo
+
+
+def suites_edition(contenu: dict) -> list[dict]:
+    """Les trois scénarios de l'édition, dans l'ordre du site ; vide s'il en manque un ou si une probabilité est illisible."""
+    cartes = contenu.get("cards") or {}
+    try:
+        return [{"branche": b, "pct": int(cartes[b]["pct"]), "titre": sans_balises(cartes[b]["h3"]), "france": sans_balises(cartes[b].get("france_line"))}
+                for b in ("favorable", "stable", "degrade") if sans_balises(cartes[b]["h3"])]
+    except (KeyError, TypeError, ValueError):
+        return []
+
+
+def sans_balises(texte) -> str:
+    return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", "", str(texte or "")))).strip()
+
+
+def images_suivantes_edition(ed: dict, contenu: dict) -> list[dict]:
+    """La suite du carrousel de l'édition : le contexte, puis un scénario par image, avec sa probabilité. Vide sans les trois scénarios."""
+    suites = suites_edition(contenu)
+    contexte = sans_balises((contenu.get("enjeu_en_clair") or {}).get("text"))
+    if len(suites) != 3 or not contexte:
+        return []
+    commun = {"style": "actu", "fiche": True, "rubrique": RUBRIQUE_EDITION, "credit": ""}
+    cartes = [{**commun, "tag": "Le contexte", "title": "", "resume": contexte}]
+    for n, s in enumerate(suites, 1):
+        cartes.append({**commun, "tag": f"Scénario {n}", "title": s["titre"], "resume": s["france"], "pct": s["pct"], "branche": s["branche"]})
+    return cartes
 
 
 RUBRIQUE_PUB = "Le podcast"
@@ -717,9 +705,16 @@ AGE_MAX_EDITION = dt.timedelta(hours=5)     # au-delà, l'édition est déjà pu
 
 
 def texte_edition(ed: dict) -> str:
-    """Texte de la publication : la question de l'édition, puis l'évaluation pour la France."""
-    suite = commentaire_france(impact_france(contenu_edition(ed["jour"])))
-    return f"{ed['question']}\n\n{suite}" if suite else ed["question"]
+    """Texte de la publication : l'enjeu, les trois scénarios avec leur probabilité, puis une question aux lecteurs (24 décembre 2026).
+    Sans les trois scénarios : la question de l'édition."""
+    contenu = contenu_edition(ed["jour"])
+    suites = suites_edition(contenu)
+    if len(suites) != 3:
+        return ed["question"]
+    enjeu = sans_balises((contenu.get("enjeu_en_clair") or {}).get("lead")) or ed["question"]
+    liste = "\n".join(f"{s['pct']}{NBSP}%{NBSP}: {s['titre']}" for s in suites)
+    return (f"{enjeu}\n\nTrois suites possibles{NBSP}:\n{liste}\n\nLaquelle de ces trois suites vous paraît la plus probable{NBSP}?\n\n"
+            "Estimations de Scénario, texte assisté par IA.")
 
 
 def ajouter_edition(etat: dict, jour: str, generer=None, feed: Path = FEED_EDITION, quand: dt.datetime | None = None) -> Path | None:
@@ -741,6 +736,8 @@ def ajouter_edition(etat: dict, jour: str, generer=None, feed: Path = FEED_EDITI
         d, photo = donnees_image_edition(ed)
         DOSSIER.mkdir(parents=True, exist_ok=True)
         try:
+            for n, carte in enumerate(images_suivantes_edition(ed, contenu_edition(jour)), 2):      # envoi_buffer.py joint ces images dans l'ordre
+                generer(carte, fichier.with_name(f"{fichier.stem}-{n}.jpg"), photo)
             generer(d, fichier, photo)
         except Exception as err:  # noqa: BLE001
             print(f"[reseaux] image de l'édition non produite ({type(err).__name__})")
@@ -817,8 +814,6 @@ def fiche_de(it: dict) -> dict:
     """Ce qu'il faut pour écrire l'entrée du flux, gardé avec l'image : la page regroupe et renomme parfois ses actualités
     d'un passage à l'autre (12 décembre) et l'entrée ne doit pas disparaître avec l'ancien identifiant."""
     texte = (it.get("en_clair") or "").strip()
-    if commentaire_risque(it):
-        texte += "\n\n" + commentaire_risque(it)
     return {"titre": it.get("titre_fr") or it["titre"], "texte": texte,
             "categorie": a.DOMAINES.get(it.get("domaine"), ""), "sujet": etiquette_de(it), "lien": a.URL + "#n-" + it["id"],
             "urls": sorted(urls_de(it))}

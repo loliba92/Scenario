@@ -209,14 +209,14 @@ class FluxTest(unittest.TestCase):
         etat = {}
         f = r.ajouter_edition(etat, "2026-12-13", self.faux, feed, quand=self.t8)
         self.assertEqual(f.name, "2026-12-13-scenario-du-jour.jpg")
-        self.assertEqual(self.appels[0][0], "À qui appartient la performance d'un athlète ?")
+        self.assertEqual(self.appels[-1][0], "À qui appartient la performance d'un athlète ?")
         self.assertIsNone(r.ajouter_edition(etat, "2026-12-13", self.faux, feed, quand=self.t8))          # une seule fois
         imgs = r.generer_images(self.donnees, self.faux)
         etat = r.mettre_a_jour_etat(etat, imgs, dt.datetime(2026, 12, 13, 7, tzinfo=dt.timezone.utc))
         self.assertEqual(etat[f.name]["vu"], "2026-12-13T06:02:02+01:00")           # l'heure de sa publication : plus ancienne que les actualités
         xml = r.rendre_flux(etat, {})
         self.assertIn("<category>Scénario du jour</category>", xml)
-        self.assertIn("Qui possède la performance", xml)
+        self.assertIn("Laquelle de ces trois suites", xml)
 
     def test_une_edition_d_un_autre_jour_n_est_pas_ajoutee(self):
         self.assertIsNone(r.ajouter_edition({}, "2026-12-14", self.faux, self._feed_edition("2026-12-13")))
@@ -467,33 +467,14 @@ class RisqueTest(unittest.TestCase):
         self.assertEqual([climat.position_risque(self.avec("off", f)) for f in (1, 2, 3)], [40, 27, 12])
         self.assertEqual([climat.position_risque(self.avec("on", f)) for f in (1, 2, 3)], [60, 73, 88])
 
-    def test_sans_force_connue_pas_de_bande_ni_de_commentaire(self):
-        import climat
-        it = self.avec("on", force=None)
-        self.assertIsNone(climat.position_risque(it))
-        self.assertEqual(r.commentaire_risque(it), "")
-        self.assertEqual(r.donnees_image(it)["risque"], None)
-        self.assertNotIn("Risk on", r.fiche_de(it)["texte"])
+    def test_ni_bande_ni_risk_on_sur_les_reseaux(self):
+        it = self.avec("on", 3)
+        self.assertNotIn("risque", r.donnees_image(it))
+        self.assertNotIn("isk o", r.fiche_de(it)["texte"])
 
-    def test_sans_climat_pas_de_bande(self):
+    def test_sans_climat_pas_de_position(self):
         import climat
         self.assertIsNone(climat.position_risque(item("x")))
-
-    def test_commentaire_court_avec_le_sens_de_l_actualite(self):
-        it = self.avec("off")
-        c = r.commentaire_risque(it)
-        self.assertTrue(c.startswith("Risk off\u00a0:"))
-        self.assertLess(len(c), 130)               # court : Facebook replie les textes longs
-        self.assertTrue(r.fiche_de(it)["texte"].endswith(c))
-
-    def test_bande_dans_l_image(self):
-        sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "social"))
-        import generate_actualite_image as g
-        self.assertEqual(g.bloc_risque(None), "")
-        html_ = g.bloc_risque(73)
-        self.assertIn("left:73%", html_)
-        self.assertIn("RISK OFF", html_)
-        self.assertIn("RISK ON", html_)
 
 
 class ForceClimatTest(unittest.TestCase):
@@ -682,9 +663,10 @@ class TitresEtPrioriteTest(unittest.TestCase):
         self.assertEqual((gardee["titre_fr"], gardee["en_clair"]), ("Ancien titre", "Nouveau résumé."))
 
 
-class FranceEditionTest(unittest.TestCase):
-    CONTENU = {"enjeu_en_clair": {"lead": "L'Assemblée examine une loi remaniée."},
-               "delta_france": {"kind": "negatif", "score": -0.1, "word": "léger négatif", "text": "parce que le risque reste élevé."}}
+class CarrouselEditionTest(unittest.TestCase):
+    CONTENU = {"enjeu_en_clair": {"lead": "L'Assemblée examine une loi remaniée.", "text": "Le texte change les règles."},
+               "cards": {"degrade": {"pct": 15, "h3": "Rejet", "france_line": "Blocage."}, "favorable": {"pct": 45, "h3": "Vote <strong>rapide</strong>", "france_line": "Relance."},
+                         "stable": {"pct": 40, "h3": "Report", "france_line": "Attente."}}}
 
     def avec_contenu(self, contenu):
         import tempfile
@@ -694,10 +676,10 @@ class FranceEditionTest(unittest.TestCase):
         ancien, r.APERCUS_EDITION = r.APERCUS_EDITION, dossier
         self.addCleanup(setattr, r, "APERCUS_EDITION", ancien)
 
-    def test_l_image_de_l_edition_porte_le_score_et_la_phrase(self):
+    def test_la_premiere_image_porte_la_phrase_et_invite_a_defiler(self):
         self.avec_contenu(self.CONTENU)
         d, _ = r.donnees_image_edition({"jour": "2026-12-16", "titre": "Loi Logement : le texte peut-il débloquer le marché ?", "question": "?"})
-        self.assertEqual((d["style"], d["france"], d["resume"]), ("actu", -0.1, "L'Assemblée examine une loi remaniée."))
+        self.assertEqual((d["style"], d["appel"], d["resume"]), ("actu", "Trois suites possibles", "L'Assemblée examine une loi remaniée."))
 
     def test_l_etiquette_doree_est_la_matiere_de_l_edition(self):
         import tempfile
@@ -712,29 +694,26 @@ class FranceEditionTest(unittest.TestCase):
         self.avec_contenu(self.CONTENU)
         self.assertEqual(r.donnees_image_edition({"jour": "2026-12-16", "titre": "T", "question": "?"})[0]["tag"], "Politique")
 
-    def test_sans_evaluation_pas_de_bande_ni_de_commentaire(self):
-        self.avec_contenu(None)
+    def test_sans_les_trois_scenarios_une_seule_image_et_la_question(self):
         ed = {"jour": "2026-12-16", "titre": "T", "question": "Une question ?"}
-        self.assertNotIn("france", r.donnees_image_edition(ed)[0])
-        self.assertEqual(r.texte_edition(ed), "Une question ?")
-        self.avec_contenu({"delta_france": {"score": "abc", "word": "x"}})       # score illisible : même résultat
-        self.assertIsNone(r.impact_france(r.contenu_edition("2026-12-16")))
+        illisible = {**self.CONTENU, "cards": {**self.CONTENU["cards"], "stable": {"pct": "abc", "h3": "Report"}}}
+        for contenu in (None, illisible):
+            self.avec_contenu(contenu)
+            self.assertNotIn("appel", r.donnees_image_edition(ed)[0])
+            self.assertEqual(r.images_suivantes_edition(ed, r.contenu_edition(ed["jour"])), [])
+            self.assertEqual(r.texte_edition(ed), "Une question ?")
 
-    def test_le_commentaire_donne_l_evaluation_puis_explique_la_bande(self):
+    def test_le_carrousel_donne_le_contexte_puis_un_scenario_par_image(self):
+        cartes = r.images_suivantes_edition({}, self.CONTENU)
+        self.assertEqual([(c["tag"], c.get("pct")) for c in cartes], [("Le contexte", None), ("Scénario 1", 45), ("Scénario 2", 40), ("Scénario 3", 15)])
+        self.assertEqual(cartes[1]["title"], "Vote rapide")          # balises retirées
+
+    def test_le_texte_donne_les_trois_suites_et_finit_par_une_question(self):
         self.avec_contenu(self.CONTENU)
-        texte = r.texte_edition({"jour": "2026-12-16", "titre": "T", "question": "Une question ?"})
-        self.assertTrue(texte.startswith("Une question ?\n\nNotre évaluation pour la France\u00a0: léger négatif, parce que le risque reste élevé."))
-        self.assertIn("pas une certitude", texte)
-
-    def test_la_bande_france_place_le_point_selon_le_score(self):
-        sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "social"))
-        import generate_actualite_image as g
-        self.assertIn("left:45%", g.bloc_france(-0.1))
-        self.assertIn("left:96%", g.bloc_france(5))          # un score hors bande reste dans la bande
-        self.assertIn("off actif", g.bloc_france(-0.5))
-        self.assertIn("on actif", g.bloc_france(0.5))
-        self.assertEqual(g.bloc_france(None), "")
-        self.assertEqual(g.bloc_france("abc"), "")
+        texte = r.texte_edition({"jour": "2026-12-16", "titre": "T", "question": "?"})
+        self.assertIn("45\u00a0%\u00a0: Vote rapide\n40\u00a0%\u00a0: Report\n15\u00a0%\u00a0: Rejet", texte)
+        self.assertIn("Laquelle de ces trois suites vous paraît la plus probable\u00a0?", texte)
+        self.assertIn("assisté par IA", texte)
 
 
 class PhotoRevueDePresseTest(unittest.TestCase):

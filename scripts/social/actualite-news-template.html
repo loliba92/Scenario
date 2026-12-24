@@ -49,23 +49,19 @@
   .deces .content{ align-items:center; text-align:center; }
   .deces .tag{ font-size:50px; padding:12px 30px 14px; }
   .deces .credit{ top:auto; bottom:28px; right:40px; z-index:3; }
-  .risque{ width:100%; margin-top:26px; padding-top:30px; border-top:1px solid rgba(255,255,255,.18); }
-  .risque:empty{ display:none; }
-  .barre{ position:relative; height:12px; margin:0 34px; background:linear-gradient(90deg,#2f6fe0 0%,#7b5bb0 50%,#e0443a 100%); }
-  .barre::before, .barre::after{ content:""; position:absolute; top:50%; width:0; height:0; transform:translateY(-50%); border-top:19px solid transparent; border-bottom:19px solid transparent; }
-  .barre::before{ left:-34px; border-right:34px solid #2f6fe0; }
-  .barre::after{ right:-34px; border-left:34px solid #e0443a; }
-  .point{ position:absolute; top:50%; width:34px; height:34px; border-radius:50%; border:5px solid #fff; transform:translate(-50%,-50%); }
-  .libelles{ display:flex; justify-content:space-between; margin-top:18px; font-family:"Inter",sans-serif; font-weight:900; font-size:30px; letter-spacing:.06em; }
-  .libelles .off{ color:#5b8ff2; opacity:.7; } .libelles .on{ color:#f2635a; opacity:.7; }
-  .libelles .off.actif{ color:#6fa0ff; opacity:1; } .libelles .on.actif{ color:#ff6a5e; opacity:1; }
-  /* Bande de l'édition : défavorable (rouge) → favorable (vert) pour la France */
-  .france .barre{ background:linear-gradient(90deg,#e0443a 0%,#d9a441 50%,#3fae6a 100%); }
-  .france .barre::before{ border-right-color:#e0443a; } .france .barre::after{ border-left-color:#3fae6a; }
-  .france .libelles{ position:relative; }
-  .france .libelles .off{ color:#ff6a5e; opacity:.7; } .france .libelles .on{ color:#5fd08a; opacity:.7; }
-  .france .libelles .off.actif, .france .libelles .on.actif{ opacity:1; }
-  .france .libelles .mid{ position:absolute; left:50%; transform:translateX(-50%); top:6px; font-size:22px; letter-spacing:.14em; color:var(--gold); }
+  /* Scénario du jour en carrousel : première image avec un appel à faire défiler, puis des fiches de texte sur la photo assombrie */
+  .appel{ display:flex; align-items:center; gap:18px; font-weight:900; font-size:40px; color:#e6b45f; text-shadow:0 2px 10px rgba(0,0,0,.6); }
+  .appel::after{ content:"→"; font-size:48px; line-height:1; }
+  .appel:empty{ display:none; }
+  .fiche .photo{ filter:blur(14px) brightness(.32); transform:scale(1.06); -webkit-mask-image:linear-gradient(180deg,#000 45%,transparent 92%); mask-image:linear-gradient(180deg,#000 45%,transparent 92%); }
+  .fiche .content{ top:190px; justify-content:center; padding:0 64px 70px; gap:32px; background:none; }
+  .headline:empty{ display:none; }
+  .fiche .headline, .fiche .headline.long{ font-size:58px; line-height:1.16; }
+  .fiche .resume{ font-size:40px; line-height:1.36; }
+  .contexte .resume{ font-size:47px; line-height:1.42; }
+  .pct{ font-weight:900; font-size:220px; line-height:.9; letter-spacing:-.04em; }
+  .jauge{ width:100%; height:16px; border-radius:8px; background:rgba(255,255,255,.2); overflow:hidden; }
+  .jauge i{ display:block; height:100%; border-radius:8px; }
 </style></head>
 <body class="__CLASSE__">
   __PHOTO_TAG__
@@ -87,13 +83,14 @@
   __CREDIT__
   <div class="content">
     __TAG_BLOC__
-    <div class="headline __LONG__">__TITLE__</div><div class="resume">__RESUME__</div>__RISQUE__
+    __SUITE__
+    <div class="headline __LONG__">__TITLE__</div><div class="resume">__RESUME__</div><div class="appel">__APPEL__</div>
   </div>
 <script>
 /* Texte long : il se resserre pour ne pas monter trop haut sur la photo, puis la photo remonte un peu pour garder le visage visible. */
 document.fonts.ready.then(function(){
   var bloc=document.querySelector('.content'), img=document.querySelector('img.photo');
-  if(!img) return;
+  if(!img || document.body.classList.contains('fiche')) return;
   var textes=[document.querySelector('.headline'),document.querySelector('.resume')], mini=[54,38];
   function haut(){ return bloc.getBoundingClientRect().top+190; }      // début réel du texte, sous le dégradé
   for(var tour=0; tour<30 && haut()<720; tour++){

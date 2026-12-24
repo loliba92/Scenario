@@ -30,13 +30,14 @@ ROOT = Path(__file__).resolve().parents[2]
 FLUX = ROOT / "feed-reseaux.xml"
 ETAT = ROOT / "data" / "buffer.json"
 FICHES = ROOT / "data" / "reseaux.json"
+EDITION = "Scénario du jour"
 CARROUSEL = ROOT / "carrousel.json"
 SITE = "https://lesscenarios.fr/"
 PARIS = ZoneInfo("Europe/Paris")
 HEURES = [(9, 0), (10, 0), (11, 0), (12, 0), (13, 0), (14, 0), (15, 0), (15, 30), (16, 0), (17, 0), (18, 0), (19, 7), (20, 0),
           (21, 0), (22, 0)]      # édition, 11 actualités, météo et décryptage doivent tenir
 DEMI_HEURES = [(h, 30) for h in range(9, 23) if (h, 30) not in HEURES and h != 19]      # Threads seul (19 h 30 : le Reel)
-CRENEAUX_CALMES = ("matin", "midi", "soir")      # Instagram et Facebook : la première actualité de ces trois passages seulement
+MIDI = [(12, 0)]                                 # le scénario du jour, sur les trois réseaux
 JOURS_REEL = (0, 2, 4)                           # lundi, mercredi, vendredi : la météo y est en vidéo, le carrousel va sur Threads
 MARGE = dt.timedelta(minutes=5)
 RESEAUX = ("facebook", "threads", "instagram")
@@ -75,6 +76,8 @@ def message(e: dict, reseau: str) -> str:
     fin = {"facebook": f"👉 Lire\u00a0: {e['lien']}", "instagram": "👉 Lien en bio pour tout lire sur lesscenarios.fr",
            "threads": "lesscenarios.fr"}[reseau]
     corps = f"{e['titre']}\n\n{e['texte']}".strip()
+    if e["categorie"] == EDITION and len(corps) + len(fin) + 2 > LIMITES[reseau]:        # Threads : les trois suites se lisent sur les images
+        corps = "\n\n".join(p for p in corps.split("\n\n") if not p.startswith("Trois suites possibles"))
     return f"{couper(corps, LIMITES[reseau] - len(fin) - 2)}\n\n{fin}"
 
 
@@ -87,15 +90,17 @@ def images(e: dict) -> list[Path]:
             return []
         urls = [f["image_url"] for f in car["files"]][:10]
     fichiers = [ROOT / u.removeprefix(SITE) for u in urls if u.startswith(SITE)]
+    if e["categorie"] == EDITION and fichiers:          # la suite du carrousel : même nom, « -2 » à « -5 »
+        fichiers += [f for f in (fichiers[0].with_name(f"{fichiers[0].stem}-{n}.jpg") for n in range(2, 6)) if f.is_file()]
+        return fichiers if fichiers[0].is_file() else []
     return fichiers if fichiers and len(fichiers) == len(urls) and all(f.is_file() for f in fichiers) else []
 
 
 def reseaux_de(fiche: dict, jour: dt.date) -> tuple[str, ...]:
-    """Les réseaux où va une entrée. Threads reçoit tout ; Instagram et Facebook environ six publications par jour, pour ne pas
-    lasser les abonnés (accord du propriétaire, 24 décembre 2026) : le scénario, le décryptage, la météo et trois actualités."""
-    if str(fiche.get("id", "")).startswith("meteo-"):
-        return ("threads",) if jour.weekday() in JOURS_REEL else RESEAUX
-    if "rang" in fiche and (fiche["rang"] > 0 or fiche.get("creneau") not in CRENEAUX_CALMES):
+    """Les réseaux où va une entrée. Threads reçoit tout ; Instagram et Facebook, deux publications par jour pour ne pas lasser les
+    abonnés (accord du propriétaire, 24 décembre 2026) : le scénario à midi, la météo le soir. Une annonce s'y ajoute parfois."""
+    meteo = str(fiche.get("id", "")).startswith("meteo-")
+    if "rang" in fiche or fiche.get("creneau") == "decryptage" or (meteo and jour.weekday() in JOURS_REEL):
         return ("threads",)
     return RESEAUX
 
@@ -182,7 +187,8 @@ def envoyer(etat: dict, liste: list[dict], buffer, maintenant: dt.datetime, fich
             continue
         quand = fiche.get("quand")
         if not quand or dt.datetime.fromisoformat(quand.replace("Z", "+00:00")) - maintenant < MARGE:
-            quand = prochaine_heure(maintenant, {f["quand"] for f in envois.values()},
+            prises = {f["quand"] for f in envois.values()}
+            quand = (prochaine_heure(maintenant, prises, MIDI) if e["categorie"] == EDITION else None) or prochaine_heure(maintenant, prises,
                                     HEURES if len(permis[e["guid"]]) > 1 else sorted(HEURES + DEMI_HEURES))
         fichiers = images(e)
         if not quand or not fichiers:

@@ -24,7 +24,6 @@ from zoneinfo import ZoneInfo
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "social"))
 import actualite as a  # noqa: E402
-import climat  # noqa: E402
 from typo_fr import fr  # noqa: E402
 
 ROOT = a.ROOT
@@ -111,7 +110,7 @@ def fiche(it: dict) -> dict:
     source = a.lien_principal(uniques)["source"] if uniques else ", ".join((it.get("medias") or [])[:2])
     return {"titre": it.get("titre_fr") or it["titre"], "domaine": a.DOMAINES.get(it.get("domaine"), ""), "importance": IMPORTANCE.get(a.niveau_importance(it), ""),
             "suite": bool(it.get("_suite")), "date": date_courte(it.get("date") or ""), "source": source, "photo": agrandir(it.get("image") or ""),
-            "credit": it.get("image_source") or "", "risque": climat.position_risque(it)}
+            "credit": it.get("image_source") or ""}
 
 
 def page_couverture(aujourdhui: dt.date) -> str:
@@ -141,13 +140,6 @@ def page_carte(k: int, f: dict) -> str:
              'style="position:absolute;left:0;top:0;width:1080px;height:760px;object-fit:cover;object-position:50% 40%">') if f["photo"] else ""
     credit = (f'<div class="mono" style="position:absolute;right:40px;top:715px;font-size:20px;font-weight:400;letter-spacing:.06em;text-transform:none;'
               f'color:rgba(244,234,214,.6)">{fr("Photo : " + e(f["credit"]))}</div>') if f["photo"] and f["credit"] else ""
-    barre = ""
-    if f["risque"] is not None:
-        barre = ('<div class="mono" style="position:absolute;left:64px;right:64px;bottom:60px;display:flex;align-items:center;gap:22px;font-size:24px">'
-                 '<span style="color:#6f8fd8">Risk off</span><span style="position:relative;flex:1;height:8px;border-radius:4px;'
-                 'background:linear-gradient(90deg,#3d6fe0,#9b5fb0,#e0484f)">'
-                 f'<i style="position:absolute;top:50%;left:{f["risque"]}%;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;'
-                 'background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.6)"></i></span><span style="color:#e0484f">Risk on</span></div>')
     pied = " · ".join(x for x in (f["date"], f["source"]) if x)
     return (f'<!doctype html><html><head><meta charset="utf-8">{CSS}</head><body class="sombre">{photo}'
             '<div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,12,9,.92) 0px,rgba(14,12,9,.6) 110px,rgba(14,12,9,0) 220px,'
@@ -161,7 +153,7 @@ def page_carte(k: int, f: dict) -> str:
             f'{pill(f["domaine"], True)}<span class="mono" style="font-size:26px;color:#d9a441">{e(f["importance"])}</span>{pill("Suite", False) if f["suite"] else ""}</div>'
             '<h1 style="font-weight:700;font-size:66px;line-height:1.12;letter-spacing:-.01em;color:#fbf5e8;text-wrap:balance">'
             f'{fr(e(f["titre"]))}</h1><div style="margin-top:26px;font-size:30px;font-weight:600;color:rgba(244,234,214,.72)">{fr(e(pied))}</div></div>'
-            f"{barre}</body></html>")
+            "</body></html>")
 
 
 def rendre(pages: list[tuple[str, str]], dossier: Path) -> None:
