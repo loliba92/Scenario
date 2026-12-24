@@ -104,3 +104,32 @@
     .hs-titre{ font-size:1.65rem; }
     .hp-liste{ grid-template-columns:1fr 1fr; gap:14px; }
   }
+
+  /* ---- Accueil plus visuel (24 décembre 2026) ---- */
+  .home-bonjour{ margin:0 0 6px; font-size:.95rem; color:var(--gold); }
+  /* Météo : un vrai ciel derrière chaque tuile */
+  .mh-l .mh-t, .matieres .matiere-tile{ position:relative; overflow:hidden; isolation:isolate; border-color:transparent; color:#fff; text-shadow:0 1px 5px rgba(0,0,0,.75); }
+  .mh-l .mh-t::before, .matieres .matiere-tile::before{ content:""; position:absolute; inset:0; z-index:-1; background:linear-gradient(rgba(12,17,23,.5),rgba(12,17,23,.5)),var(--ph) center/cover,var(--surface); transition:transform .3s ease; }
+  .mh-l .mh-t:hover, .matieres .matiere-tile:hover{ border-color:var(--gold); }
+  .mh-l .mh-t:hover::before, .matieres .matiere-tile:hover::before{ transform:scale(1.05); }
+  .mh-l .mh-t *, .mh-l .mh-t .mt-t{ color:#fff; }
+  /* Matières : une photo par matière */
+  .matieres .matiere-tiles{ display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:10px; }
+  .matieres .matiere-tile{ box-sizing:border-box; width:100%; height:104px; padding:10px; gap:6px; align-items:flex-end; justify-content:flex-start; border-radius:14px; font-size:.86rem; }
+  .matieres .matiere-tile::before{ background:linear-gradient(rgba(12,17,23,.22),rgba(12,17,23,.78)),var(--ph) center/cover,var(--surface); }
+  .matieres .matiere-tile svg{ width:18px; height:18px; color:#f0c478; }
+  @media (max-width:960px){
+    .matieres .matiere-tiles{ grid-template-columns:repeat(6,minmax(0,1fr)); gap:8px; } .matieres .matiere-tiles li{ grid-column:span 2; } .matieres .matiere-tiles li:nth-child(-n+4){ grid-column:span 3; }
+    .matieres .matiere-tile{ height:88px; font-size:.92rem; }
+  }
+  @media (max-width:365px){ .matieres .matiere-tile{ font-size:.8rem; padding:8px; gap:4px; } }
+  @media (max-width:720px){
+    /* Dernier scénario : la photo en grand, le titre et les barres posés dessus */
+    section.featured-article{ padding:0; } .home-h1{ padding-bottom:16px; }
+    .hs-une{ position:relative; display:flex; flex-direction:column; justify-content:flex-end; min-height:540px; padding-top:150px; padding-bottom:14px; isolation:isolate; }
+    .hs-une .hs-img{ position:absolute; inset:0; z-index:-1; min-height:0; margin:0; border-radius:0; }
+    .hs-une .hs-img img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; border-radius:0; }
+    .hs-une .hs-img::after{ content:""; position:absolute; inset:0; background:linear-gradient(180deg,rgba(15,20,26,.1) 0,rgba(15,20,26,.3) 16%,rgba(15,20,26,.62) 34%,rgba(15,20,26,.8) 52%,rgba(15,20,26,.92) 78%,var(--ink) 100%); }
+    .hs-corps{ text-shadow:0 1px 8px rgba(0,0,0,.6); } .hs-corps .hs-cta{ text-shadow:none; } .hs-meta, .hs-meth{ color:var(--paper); } .hs-corps .hs-lab{ color:#f0c478; } .hs-barre{ background:rgba(255,255,255,.2); }
+  }
+  @media (prefers-reduced-motion:reduce){ .mh-l .mh-t::before, .matieres .matiere-tile::before{ transition:none; } }

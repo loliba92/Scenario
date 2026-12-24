@@ -523,6 +523,12 @@ def _deg(t: int) -> str:
     return f"{t}°".replace("-", "−")
 
 
+def _ciel(icone: str) -> str:
+    """Photo de ciel qui correspond à l'icône d'une tuile (assets/meteo)."""
+    i = next((n for n, m in enumerate(climat.METEO) if m[1] == icone), 2)
+    return f"assets/meteo/{climat.PHOTOS_METEO[i][0]}.jpg"
+
+
 def bloc_accueil(donnees: dict, histo: dict | None = None) -> str:
     """Bloc de l'accueil (24 décembre 2026, à la place du climat par thème) : « La météo de l'actu », la température générale et
     une tuile par domaine (France, International, puis les trois qui pèsent le plus). "" sous MIN_TUILES domaines."""
@@ -542,7 +548,7 @@ def bloc_accueil(donnees: dict, histo: dict | None = None) -> str:
                    f'<span>{e(titre)}<small>De −10° (inquiétant) à 35° (rassurant)</small></span></p>\n')
     def tuile(c: str) -> str:
         x = jour[c]
-        return (f'<li><a class="mh-t" href="climat.html?domaine={c}#domaines"><strong>{e(noms[c])}</strong><span class="mh-i" aria-hidden="true">{x["i"]}</span>'
+        return (f'<li><a class="mh-t" style="--ph:url({_ciel(x["i"])})" href="climat.html?domaine={c}#domaines"><strong>{e(noms[c])}</strong><span class="mh-i" aria-hidden="true">{x["i"]}</span>'
                 f'<b>{_deg(x["g"])}</b>{_tend_degres(x["v"])}</a></li>')
     return (f'{themes.START_ACCUEIL}\n<section class="mh" id="themes-accueil" aria-labelledby="t-thh"><div class="wrap">\n'
             '<div class="hp-entete"><h2 class="section-label" id="t-thh">La météo de l’actu</h2>'

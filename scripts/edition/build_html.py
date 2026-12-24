@@ -1449,7 +1449,7 @@ def build_matieres_section(libelle="Par matière"):
     L'ancre #matieres est aussi la cible du lien « Matières » du menu."""
     icons = MATIERE_ICONS
     chips = "\n".join(
-        f'      <li><a class="matiere-tile" href="themes/{slug}.html" title="{label.replace("&", "&amp;")}"><svg viewBox="0 0 24 24" fill="none" '
+        f'      <li><a class="matiere-tile" style="--ph:url(assets/matieres/{slug}.jpg)" href="themes/{slug}.html" title="{label.replace("&", "&amp;")}"><svg viewBox="0 0 24 24" fill="none" '
         f'stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
         f'{icons[slug]}</svg>{MATIERE_SHORT[slug]}</a></li>'
         for slug, label in THEME_SLUG_LABELS.items()
@@ -1496,13 +1496,21 @@ def build_home_hero():
 </section>"""
 
 
-HOME_H1 = "Une actualité par jour, trois scénarios chiffrés : favorable, stable, dégradé."
+HOME_H1 = "L'actualité expliquée simplement, et ce qui peut arriver ensuite."
 
 # Deux petites tuiles sous les signaux (24 décembre 2026) : le quiz et le lecteur « On rembobine ». Les grands boutons placés en tête
 # de page ont été retirés : le contenu du jour passe d'abord. CSS : accueil_editorial.css (.home-jeux).
+# « Bonjour » ou « Bonsoir » et le jour de la semaine, à l'heure du lecteur ; sans script, la phrase reste juste.
+JS_BONJOUR = """<script>
+(function(){ var p=document.getElementById('home-bonjour'), d=new Date(), h=d.getHours();
+  if(p) p.textContent=(h>=18||h<5?'Bonsoir':'Bonjour')+', voici l’essentiel de ce '+['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'][d.getDay()]; })();
+</script>"""
+
+
 def build_home_h1():
     """Accueil FR : l'unique <h1> de la page, sur une ligne (le grand bloc de slogans a été retiré le 9 décembre 2026)."""
-    return (f'<section class="home-h1" aria-label="Présentation"><div class="wrap"><h1>{HOME_H1}</h1></div></section>')
+    return (f'<section class="home-h1" aria-label="Présentation"><div class="wrap"><p class="home-bonjour" id="home-bonjour">Bonjour, voici l’essentiel du jour</p>'
+            f'<h1>{HOME_H1}</h1></div></section>\n{JS_BONJOUR}')
 
 
 def build_home_matieres():
