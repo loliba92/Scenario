@@ -13,9 +13,8 @@ on:
         type: boolean
         default: true
 
-# hot-topics.yml écrit aussi dans la banque (rotation des photos) : jamais en même temps.
 concurrency:
-  group: hot-topics
+  group: banque-photos        # sa propre file : attendre dans celle de hot-topics.yml pourrait annuler un passage de l'actualité
   cancel-in-progress: false
 
 permissions:
