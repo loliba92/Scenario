@@ -652,7 +652,7 @@ def ajouter_carrousel(etat: dict, quand: dt.datetime, creneau: str | None) -> Pa
     fichier = DOSSIER / f"{jour}-carrousel.jpg"
     DOSSIER.mkdir(parents=True, exist_ok=True)
     fichier.write_bytes(couverture.read_bytes())
-    texte = car.get("legende", "").split(" 👉")[0].strip()
+    texte = car.get("legende", "").replace("👉 ", "").split(" Lien en bio")[0].strip()
     etat[fichier.name] = {"id": ident, "jour": jour, "vu": (quand - dt.timedelta(seconds=1)).isoformat(), "creneau": creneau,
                           "titre": f"On rembobine\u00a0: les {len(car.get('titres', []))} actus de la semaine", "texte": texte,
                           "categorie": RUBRIQUE_CARROUSEL, "lien": a.URL, "urls": []}
@@ -678,7 +678,7 @@ def ajouter_meteo(etat: dict, quand: dt.datetime, creneau: str | None) -> Path |
         return None
     urls = [f"{diff.SITE}assets/social/meteo/{f.name}" for f in images]
     CARROUSEL_JSON.write_text(json.dumps({
-        "date": jour, "legende": f"{meteo['titre']}\n\n{meteo['texte']}\n\n👉 Lien en bio\u00a0: lesscenarios.fr", "titres": meteo["titres"],
+        "date": jour, "legende": f"{meteo['titre']}\n\n{meteo['texte']}\n\nLien en bio\u00a0: lesscenarios.fr", "titres": meteo["titres"],
         "files": [{"media_type": "IMAGE", "image_url": u} for u in urls], "photos": [{"url": u, "type": "url"} for u in urls],
     }, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     fichier = DOSSIER / f"{jour}-meteo.jpg"

@@ -35,7 +35,7 @@ NB = 8                             # Instagram (via Make) : 10 images au plus = 
 MAX_SUITES, MAX_PAR_THEME, MAX_PAR_DOMAINE = 3, 2, 4
 JOUR_DE_PUBLICATION = 6            # dimanche (lundi = 0)
 HEURE_MIN = 17                     # passage du soir (18 h) : Make publie ensuite, à 19 h 37
-LEGENDE = f"On rembobine\u00a0: les {NB} actus de la semaine, une carte à la fois. 👉 Lien en bio pour tout lire sur lesscenarios.fr"
+LEGENDE = f"On rembobine\u00a0: les {NB} actus de la semaine, une carte à la fois. Lien en bio pour tout lire sur lesscenarios.fr"
 IMPORTANCE = {3: "Majeure", 2: "Importante"}
 MOIS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"]
 

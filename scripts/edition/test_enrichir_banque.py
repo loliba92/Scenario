@@ -17,8 +17,8 @@ def fiche(nom, **k):
 class Enrichir(unittest.TestCase):
     def test_le_fichier_ne_nomme_que_la_personne(self):
         oui = ["Emmanuel Macron February 2025 (cropped).jpg", "Macron au Salon de l'agriculture.jpg"]
-        non = ["Emmanuel Macron, Xi Jinping.jpg", "Macron and Merz.jpg", "Protest against Macron.jpg", "Isaac Herzog 2025.jpg", "Signature of Macron.jpg"]
-        self.assertEqual([x.nom_seul(f, "Emmanuel Macron") for f in oui + non], [True] * 2 + [False] * 5)
+        non = ["Emmanuel Macron, Xi Jinping.jpg", "Macron and Merz.jpg", "Protest against Macron.jpg", "Isaac Herzog 2025.jpg", "Signature of Macron.jpg", "Macron banner on a building.jpg"]
+        self.assertEqual([x.nom_seul(f, "Emmanuel Macron") for f in oui + non], [True] * 2 + [False] * 6)
 
     def test_plus_on_est_cite_plus_on_a_de_photos(self):
         self.assertEqual([x.droit(n) for n in (0, 4, 11, 44)], [2, 2, 4, 8])
@@ -59,6 +59,16 @@ class Enrichir(unittest.TestCase):
             raise x.Sature("429")
         with self.assertRaises(x.Sature):
             x.enrichir({"Jean Dupont": {"type": "personne", "mots": ["Dupont"], "photos": []}}, {}, [], Path("/nonexistent"), [], sature)
+
+    def test_la_meme_scene_n_entre_pas_deux_fois(self):
+        from PIL import Image
+        im = Image.radial_gradient("L").resize((900, 1200)).convert("RGB")
+        with tempfile.TemporaryDirectory() as d:
+            f = Path(d) / "a.jpg"
+            im.resize((450, 600)).save(f)
+            self.assertTrue(x.deja_vue(im, [f]))
+            self.assertFalse(x.deja_vue(im.rotate(90).crop((0, 0, 300, 1200)), [f]))
+            self.assertFalse(x.deja_vue(im, [Path(d) / "absente.jpg"]))
 
 
 if __name__ == "__main__":
