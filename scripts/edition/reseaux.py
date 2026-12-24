@@ -708,13 +708,21 @@ def ajouter_edition(etat: dict, jour: str, generer=None, feed: Path = FEED_EDITI
 RUBRIQUE_DECRYPTAGE = "Décryptage"
 
 
-def ajouter_decryptage(etat: dict, quand: dt.datetime, generer=None, articles: list[dict] | None = None) -> Path | None:
-    """L'article « Décryptage » du jour, une seule fois, même gabarit d'image que les actualités ; en plus de celles du créneau."""
+def ajouter_decryptage(etat: dict, quand: dt.datetime, generer=None, articles: list[dict] | None = None) -> list[Path]:
+    """Les articles « Décryptage » du jour, une fois chacun, même gabarit d'image que les actualités ; en plus de celles du créneau.
+    L'article automatique est limité à un par jour ; les autres sont demandés par le propriétaire (24 décembre 2026)."""
     jour = quand.astimezone(PARIS).date().isoformat()
-    fichier = DOSSIER / f"{jour}-decryptage.jpg"
-    d = next((x for x in (decryptage_publication.index() if articles is None else articles) if x["jour"] == jour), None)
-    if not d or fichier.name in etat:
-        return None
+    deja = {e.get("lien") for e in etat.values()}
+    faits = []
+    for d in (decryptage_publication.index() if articles is None else articles):
+        if d["jour"] == jour and diff.SITE + d["chemin"] not in deja:
+            faits.append(_ajouter_un_decryptage(etat, quand, jour, d, generer))
+    return [f for f in faits if f]
+
+
+def _ajouter_un_decryptage(etat: dict, quand: dt.datetime, jour: str, d: dict, generer) -> Path | None:
+    nom = Path(d["chemin"]).stem.removeprefix(f"{jour}-")[:60]
+    fichier = DOSSIER / f"{jour}-decryptage-{nom}.jpg"
     if not fichier.exists():
         if generer is None:
             sys.path.insert(0, str(ROOT / "scripts" / "social"))
@@ -728,7 +736,7 @@ def ajouter_decryptage(etat: dict, quand: dt.datetime, generer=None, articles: l
         except Exception as err:  # noqa: BLE001
             print(f"[reseaux] image du décryptage non produite ({type(err).__name__})")
             return None
-    etat[fichier.name] = {"id": f"decryptage-{jour}", "jour": jour, "vu": quand.isoformat(), "creneau": "decryptage", "titre": d["titre"],
+    etat[fichier.name] = {"id": f"decryptage-{jour}-{nom}", "jour": jour, "vu": quand.isoformat(), "creneau": "decryptage", "titre": d["titre"],
                           "texte": d["chapeau"], "categorie": RUBRIQUE_DECRYPTAGE, "lien": diff.SITE + d["chemin"], "urls": []}
     return fichier
 

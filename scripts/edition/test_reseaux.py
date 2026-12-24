@@ -567,7 +567,7 @@ class FormatDecesTest(unittest.TestCase):
 
 
 class DecryptageTest(unittest.TestCase):
-    def test_une_seule_entree_par_jour_avec_son_image(self):
+    def test_une_seule_entree_par_article_avec_son_image(self):
         import tempfile
         from unittest import mock
         import reseaux as x
@@ -577,10 +577,14 @@ class DecryptageTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as t, mock.patch.object(x, "DOSSIER", x.Path(t)):
             etat, dessiner = {}, lambda d, f, photo: f.write_bytes(b"jpg")
             self.assertTrue(x.ajouter_decryptage(etat, quand, dessiner, [article]))
-            self.assertIsNone(x.ajouter_decryptage(etat, quand, dessiner, [article]))
+            self.assertEqual(x.ajouter_decryptage(etat, quand, dessiner, [article]), [])
             self.assertEqual([e["lien"] for e in etat.values()], ["https://lesscenarios.fr/decryptages/t.html"])
             self.assertIn("<category>Décryptage</category>", x.rendre_flux(etat, {}, "2026-12-24"))
             self.assertEqual(x.places(etat, "2026-12-24", "midi"), x.NB_PAR_CRENEAU["midi"])
+            second = dict(article, titre="U", chemin="decryptages/u.html")
+            veille = dict(article, jour="2026-12-23", chemin="decryptages/v.html")
+            self.assertEqual(len(x.ajouter_decryptage(etat, quand, dessiner, [article, second, veille])), 1)
+            self.assertEqual(len({e["id"] for e in etat.values()}), 2)
 
 
 if __name__ == "__main__":
