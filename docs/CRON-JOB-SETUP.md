@@ -51,6 +51,11 @@ avec ce corps de requête, qui sélectionne le mode « page seulement » :
 {"ref": "main", "inputs": {"mode": "page"}}
 ```
 
+**Créneau facultatif de l'après-midi (24 décembre 2026) :** un job de plus entre 15 h et 16 h 59 (15:00 conseillé), même corps, ajoute deux
+actualités. Quotas par fenêtre (heure de Paris) : 7 h-10 h 59 trois, 12 h-14 h 59 trois, 15 h-16 h 59 deux, 17 h-20 h 59 trois. Un second
+passage dans la même fenêtre n'ajoute que ce qui manque. Le corps `{"ref": "main", "inputs": {"mode": "buffer"}}` envoie seulement ce qui
+attend déjà dans le flux, sans appel à un modèle.
+
 Le mode par défaut (corps `{"ref": "main"}`) reste le passage complet. Les exécutions sont mises
 en file (`concurrency`) : jamais deux en parallèle. Le tableau de bord privé affiche la ligne « Page
 actualité » (sans incident, étapes ignorées, ou aucun bilan récent).
