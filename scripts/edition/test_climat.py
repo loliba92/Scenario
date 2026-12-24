@@ -380,6 +380,18 @@ class AffichageTest(unittest.TestCase):
         self.assertIn('href="climat.html"', h)
 
 
+
+class Glissant24hTest(unittest.TestCase):
+    def test_le_jour_en_cours_prend_les_24_dernieres_heures(self):
+        def f(i, quand):
+            return {"id": i, "recent": quand}
+        donnees = {"genere_le": "2026-12-24", "jours": {
+            "2026-12-23": [f("vieille", "2026-12-23T06:00:00+01:00"), f("soir", "2026-12-23T20:00:00+01:00")],
+            "2026-12-24": [f("matin", "2026-12-24T07:00:00+01:00")]}}
+        self.assertEqual({it["id"] for it in c._fenetre(donnees, "2026-12-24")}, {"soir", "matin"})
+        self.assertEqual({it["id"] for it in c._fenetre(donnees, "2026-12-23")}, {"vieille", "soir"})
+
+
 if __name__ == "__main__":
     unittest.main()
 

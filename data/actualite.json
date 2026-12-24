@@ -367,7 +367,6 @@
     "en_clair": "SpaceX a reconnu avoir restreint l'accès à son internet par satellite Starlink en Ukraine. L'entreprise suspectait une utilisation pour déployer des drones militaires.",
     "titre_court": "SpaceX a limité Starlink en Ukraine",
     "matiere_modele": "tech-numerique",
-    "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
@@ -376,7 +375,8 @@
     },
     "theme_v": 3,
     "theme": "Ukraine et Russie",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "climat_ia": true
    },
    {
     "id": "pantin-un-homme-defenestre-les-jumelles-de-3-mois-de-son-ex-",
@@ -420,13 +420,13 @@
     "en_clair": "Un homme de 48 ans est soupçonné d'avoir jeté du troisième étage les jumelles de trois mois de son ex-compagne. Les deux nourrissons sont entre la vie et la mort.",
     "titre_court": "Un homme défenestre des jumelles de trois mois",
     "matiere_modele": "politique-institutions",
-    "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
      "force": 3,
      "importance": 32
-    }
+    },
+    "climat_ia": true
    },
    {
     "id": "land-or-air-saturday-or-sunday-suspense-over-sheikh-hasina-s",
@@ -582,13 +582,13 @@
     "theme_v": 3,
     "importance": "normale",
     "une": false,
-    "climat_ia": true,
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
      "force": 1,
      "importance": 12
-    }
+    },
+    "climat_ia": true
    },
    {
     "id": "curiosity-blog-sols-5111-5124-rover-joyed-this-holiday-seaso",
@@ -642,13 +642,13 @@
     "en_clair": "Le rover Curiosity a publié son dernier blog de l'année, couvrant 14 sols de planification sur Mars.",
     "titre_court": "Curiosity publie son blog de Noël martien",
     "matiere_modele": "sciences-environnement",
-    "climat_ia": true,
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
      "force": 1,
      "importance": 16
-    }
+    },
+    "climat_ia": true
    },
    {
     "id": "droits-de-douane-la-chine-et-les-etats-unis-prolongent-leur-",
@@ -712,13 +712,13 @@
     "theme_origine": "modele",
     "importance": "haute",
     "une": false,
-    "climat_ia": true,
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
      "force": 2,
      "importance": 100
-    }
+    },
+    "climat_ia": true
    },
    {
     "id": "china-reportedly-considering-rare-earth-export-ban-after-us-",
@@ -766,7 +766,6 @@
     "en_clair": "La Chine étudierait une interdiction d'exporter des terres rares, en réponse aux restrictions américaines sur les puces d'intelligence artificielle. Pékin pourrait ainsi utiliser sa domination sur ces minerais critiques.",
     "titre_court": "La Chine envisagerait un embargo sur les terres rares",
     "matiere_modele": "economie-entreprises",
-    "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
@@ -775,7 +774,8 @@
     },
     "theme_v": 3,
     "theme": "Asie",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "climat_ia": true
    },
    {
     "id": "david-lisnard-chouchou-d-extreme-droite-prefere-de-la-tele",
@@ -826,13 +826,13 @@
     "theme_origine": "modele",
     "importance": "normale",
     "une": false,
-    "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
      "force": 1,
      "importance": 12
-    }
+    },
+    "climat_ia": true
    },
    {
     "id": "les-cinq-meilleurs-films-avec-clint-eastwood-a-revoir-au-coi",
@@ -880,7 +880,6 @@
     "en_clair": "Plusieurs médias proposent une sélection de cinq films de Clint Eastwood après sa mort. Ces œuvres retracent la carrière de l'acteur et réalisateur américain.",
     "titre_court": "Cinq films de Clint Eastwood à revoir",
     "matiere_modele": "culture-divertissement",
-    "climat_ia": true,
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
@@ -889,7 +888,8 @@
     },
     "theme_v": 3,
     "theme": "Cinéma et séries",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "climat_ia": true
    },
    {
     "id": "u-a-e-royal-cuts-ties-with-trump-crypto-firm-as-democrats-sc",
@@ -941,13 +941,13 @@
     "theme_origine": "modele",
     "importance": "normale",
     "une": false,
-    "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
      "force": 2,
      "importance": 12
-    }
+    },
+    "climat_ia": true
    },
    {
     "id": "el-ni-o-au-perou-54-morts-dans-une-nouvelle-coulee-de-boue-d",
@@ -1050,13 +1050,13 @@
     "image_source": "The Verge",
     "importance": "normale",
     "une": false,
-    "climat_ia": true,
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
      "force": 2,
      "importance": 20
-    }
+    },
+    "climat_ia": true
    },
    {
     "id": "how-ancient-mesopotamians-built-the-world-s-first-trade-netw",
@@ -1102,13 +1102,13 @@
     "theme_v": 3,
     "importance": "normale",
     "une": false,
-    "climat_ia": true,
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
      "force": 1,
      "importance": 8
-    }
+    },
+    "climat_ia": true
    },
    {
     "id": "en-espagne-le-nouveau-parlement-domine-par-la-droite-et-l-ex",
@@ -1152,13 +1152,13 @@
     "en_clair": "Le nouveau Parlement espagnol, contrôlé par le Parti populaire et l'extrême droite Vox, a fait sa rentrée. Les deux formations négocient discrètement les conditions de leur alliance.",
     "titre_court": "Le Parlement espagnol dominé par la droite fait sa rentrée",
     "matiere_modele": "politique-institutions",
-    "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
      "force": 2,
      "importance": 20
-    }
+    },
+    "climat_ia": true
    },
    {
     "id": "l-armee-de-l-air-finlandaise-abat-un-drone-suspect-dans-le-c",
@@ -1204,7 +1204,6 @@
     "en_clair": "L'armée de l'air finlandaise a abattu un drone suspect dans le centre de la Finlande. Cet incident s'inscrit dans un contexte de tensions accrues liées aux activités de drones près de la frontière russe.",
     "titre_court": "La Finlande abat un drone suspect",
     "matiere_modele": "international",
-    "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
@@ -1213,7 +1212,8 @@
     },
     "theme_v": 3,
     "theme": "Ukraine et Russie",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "climat_ia": true
    },
    {
     "id": "peter-gabriel-et-la-creativite-il-y-a-beaucoup-d-imaginaire-",
@@ -1254,13 +1254,13 @@
     "en_clair": "Le musicien britannique Peter Gabriel a accordé une interview sur sa créativité, à l'occasion de la sortie de son dernier album. Il y explique le rôle de l'imaginaire dans son processus de création.",
     "titre_court": "Peter Gabriel parle de créativité",
     "matiere_modele": "culture-divertissement",
-    "climat_ia": true,
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
      "force": 1,
      "importance": 8
-    }
+    },
+    "climat_ia": true
    },
    {
     "id": "the-designers-of-the-new-euro-banknotes-we-hope-they-convey-",
@@ -1305,13 +1305,13 @@
     "theme_v": 3,
     "importance": "normale",
     "une": false,
-    "climat_ia": true,
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
      "force": 2,
      "importance": 8
-    }
+    },
+    "climat_ia": true
    },
    {
     "id": "menaces-sur-cuba-donald-trump-prepare-t-il-une-invasion-de-l",
@@ -1359,13 +1359,13 @@
     "en_clair": "Des universitaires alertent sur la multiplication des signaux d'une intervention imminente des États-Unis à Cuba. Donald Trump a évoqué la possibilité de renverser les dirigeants cubains.",
     "titre_court": "Alerte sur une possible intervention américaine à Cuba",
     "matiere_modele": "international",
-    "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
      "force": 3,
      "importance": 12
-    }
+    },
+    "climat_ia": true
    },
    {
     "id": "catherine-pollard-sworn-in-as-interim-un-chief-amid-deadlock",
@@ -1472,7 +1472,6 @@
     "en_clair": "Le président américain Donald Trump a signé une loi agricole d'environ 1 400 milliards de dollars sur cinq ans. Ce texte donne aux agriculteurs et aux programmes alimentaires une certitude sur les politiques gouvernementales.",
     "titre_court": "Trump signe une loi agricole de 1 400 milliards",
     "matiere_modele": "economie-entreprises",
-    "climat_ia": true,
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
@@ -1481,7 +1480,8 @@
     },
     "theme_v": 3,
     "theme": "Trump et États-Unis",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "climat_ia": true
    },
    {
     "id": "oil-prices-drop-about-3-after-trump-rules-out-immediate-mili",
@@ -1539,7 +1539,6 @@
     "en_clair": "Les prix du pétrole ont baissé d'environ 3 % après que Donald Trump a exclu une action militaire immédiate contre l'Iran. Cette déclaration apaise les craintes d'une escalade dans la région.",
     "titre_court": "Le pétrole chute après les déclarations de Trump",
     "matiere_modele": "international",
-    "climat_ia": true,
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
@@ -1548,7 +1547,8 @@
     },
     "theme_v": 3,
     "theme": "Proche-Orient",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "climat_ia": true
    },
    {
     "id": "hommage-a-ginette-kolinka-pas-de-raison-de-faire-de-politiqu",
@@ -1593,13 +1593,13 @@
     "image_source": "Arrêt sur images",
     "importance": "normale",
     "une": false,
-    "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
      "force": 2,
      "importance": 8
-    }
+    },
+    "climat_ia": true
    },
    {
     "id": "rd-congo-des-centaines-de-personnes-exposees-a-la-radioactiv",
@@ -1644,13 +1644,13 @@
     "une": false,
     "en_clair": "🇨🇩 En RDC, des centaines de riverains de certaines mines seraient exposés à la radioactivité de l’uranium à leur insu. C'est ce que révèle une enquête internationale menée notamment par nos confrères de RFI.",
     "resume_source": true,
-    "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
      "force": 3,
      "importance": 8
-    }
+    },
+    "climat_ia": true
    },
    {
     "id": "garry-kasparov-marine-le-pen-et-jean-luc-melenchon-sont-les-",
@@ -1691,13 +1691,13 @@
     "theme_v": 3,
     "importance": "normale",
     "une": false,
-    "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
      "force": 2,
      "importance": 8
-    }
+    },
+    "climat_ia": true
    },
    {
     "id": "mouvement-lyceen-pourquoi-manel-ben-boubaker-prof-decolonial",
@@ -1741,7 +1741,6 @@
     "en_clair": "Manel Ben Boubaker, professeure d'histoire-géographie en Seine-Saint-Denis, a été convoquée pour un entretien disciplinaire. Le rectorat lui reproche plusieurs prises de position publiques liées à son engagement antiraciste sur les réseaux sociaux.",
     "titre_court": "Une prof convoquée par le rectorat pour ses positions",
     "matiere_modele": "politique-institutions",
-    "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
@@ -1749,7 +1748,8 @@
      "importance": 8
     },
     "image": "https://blog.mondediplo.net/local/cache-vignettes/L800xH420/operation-tramway-mehdi-benallal-600-4f6ea.webp",
-    "image_source": "Blogs du Monde diplomatique"
+    "image_source": "Blogs du Monde diplomatique",
+    "climat_ia": true
    },
    {
     "id": "presidentielle-2027-bruno-le-maire-flatte-david-lisnard-mais",
@@ -1800,13 +1800,13 @@
     "une": false,
     "en_clair": "L’ancien ministre de l’économie, qui a renoncé à se présenter, estime que seul un projet « radical » peut l’emporter en 2027 et se félicite de la montée en puissance du maire de Cannes.",
     "resume_source": true,
-    "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
      "force": 1,
      "importance": 12
-    }
+    },
+    "climat_ia": true
    },
    {
     "id": "le-mauvais-temps-perturbe-les-transports-aux-etats-unis-en-p",
@@ -1857,7 +1857,6 @@
     "en_clair": "Une tempête hivernale perturbe les déplacements aux États-Unis, avec des retards et annulations de vols et des routes fermées. Près de 50 000 vols étaient prévus mercredi, un record, alors que la tempête frappe le centre du pays.",
     "titre_court": "La météo perturbe les transports aux États-Unis",
     "matiere_modele": "international",
-    "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
@@ -1866,7 +1865,8 @@
     },
     "theme_v": 3,
     "theme": "Climat et météo",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "climat_ia": true
    },
    {
     "id": "les-dates-de-l-election-presidentielle-avancees-d-une-semain",
@@ -2046,13 +2046,13 @@
     "theme_v": 3,
     "importance": "normale",
     "une": false,
-    "climat_ia": true,
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
      "force": 2,
      "importance": 8
-    }
+    },
+    "climat_ia": true
    },
    {
     "id": "sud-liban-pourquoi-le-retrait-de-la-finul-inquiete-t-il-auta",
@@ -2093,13 +2093,13 @@
     "theme_origine": "modele",
     "importance": "haute",
     "une": false,
-    "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
      "force": 2,
      "importance": 12
-    }
+    },
+    "climat_ia": true
    },
    {
     "id": "zdnet-morning-23-12-2026-sap-pret-a-racheter-la-licorne-fran",
@@ -2153,13 +2153,13 @@
     "en_clair": "L'éditeur allemand SAP serait sur le point de racheter la start-up française Pigment, valorisée plus d'un milliard d'euros. Cette acquisition marquerait une consolidation dans le secteur des logiciels de planification d'entreprise.",
     "titre_court": "SAP prêt à racheter la licorne française Pigment",
     "matiere_modele": "economie-entreprises",
-    "climat_ia": true,
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
      "force": 2,
      "importance": 16
-    }
+    },
+    "climat_ia": true
    },
    {
     "id": "us-judge-temporarily-blocks-trump-effort-to-deport-somali-re",
@@ -2262,7 +2262,6 @@
     "en_clair": "Libération lance une infographie animée pour suivre la course des candidats à la présidentielle de 2027, des marathoniens aux sprinteurs. L'objectif est d'atteindre les 500 signatures nécessaires pour se présenter.",
     "titre_court": "Une infographie pour suivre la course des candidats",
     "matiere_modele": "politique-institutions",
-    "climat_ia": true,
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
@@ -2271,7 +2270,8 @@
     },
     "theme_v": 3,
     "theme": "Présidentielle 2027",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "climat_ia": true
    },
    {
     "id": "les-millions-de-joueurs-de-borderlands-3-aident-a-decouvrir-",
@@ -2305,7 +2305,6 @@
     "une": false,
     "en_clair": "Des scientifiques ont inséré un dispositif de sciences participatives dans le jeu de tir « Borderlands 3 ».",
     "resume_source": true,
-    "climat_ia": true,
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
@@ -2314,7 +2313,8 @@
     },
     "theme_v": 3,
     "theme": "Jeux vidéo",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "climat_ia": true
    },
    {
     "id": "anthropologie-qui-sont-les-fran-ais-qui-se-disent-ensorceles",
@@ -2351,7 +2351,6 @@
     "en_clair": "Une enquête anthropologique s'intéresse aux Français qui affirment subir des maléfices ou des envoûtements. La sorcellerie, loin d'être reléguée aux contes, persiste dans le secret de certaines familles.",
     "titre_court": "Qui sont les Français qui se disent ensorcelés ?",
     "matiere_modele": "culture-divertissement",
-    "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
@@ -2360,7 +2359,8 @@
     },
     "theme_v": 3,
     "theme": "",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "climat_ia": true
    },
    {
     "id": "les-matins-de-france-culture-emission-du-jeudi-24-decembre-2",
@@ -2391,7 +2391,6 @@
     "importance": "normale",
     "une": false,
     "domaine_revu": true,
-    "climat_ia": true,
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
@@ -2400,7 +2399,8 @@
     },
     "theme_v": 3,
     "theme": "Télévision",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "climat_ia": true
    },
    {
     "id": "apod-2026-december-24-a-christmas-tree-star-cluster-in-x-ray",
@@ -2434,7 +2434,6 @@
     "en_clair": "L'image astronomique du jour de la NASA montre un amas d'étoiles ressemblant à un sapin de Noël, capturé en rayons X. Cette photo illustre la beauté des phénomènes cosmiques et la diversité des techniques d'observation.",
     "titre_court": "Un amas d'étoiles en sapin de Noël aux rayons X",
     "matiere_modele": "sciences-environnement",
-    "climat_ia": true,
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
@@ -2445,7 +2444,8 @@
     "theme": "Espace et astronomie",
     "theme_origine": "modele",
     "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/cds/apod/apod/2026/december/winter_ngc2264.jpg?w=690&h=1024&fit=clip",
-    "image_source": "NASA"
+    "image_source": "NASA",
+    "climat_ia": true
    },
    {
     "id": "how-a-piece-of-sandpaper-roughed-up-australia-s-self-image",
@@ -2479,7 +2479,6 @@
     "une": false,
     "titre_fr": "Comment un morceau de papier de verre a égratigné l’image de l’Australie",
     "domaine_revu": true,
-    "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
@@ -2488,7 +2487,8 @@
     },
     "theme_v": 3,
     "theme": "",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "climat_ia": true
    },
    {
     "id": "la-dinde-de-noel-un-marronnier-trop-rechauffe-et-historiquem",
@@ -2525,7 +2525,6 @@
     "en_clair": "Un article du Monde remet en cause le caractère traditionnel de la dinde de Noël, présentée comme le plat des fêtes. Ce raccourci serait trompeur et correspondrait peu aux assiettes des Français aujourd'hui.",
     "titre_court": "La dinde de Noël, un plat traditionnel infondé",
     "matiere_modele": "culture-divertissement",
-    "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
@@ -2534,7 +2533,8 @@
     },
     "theme_v": 3,
     "theme": "",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "climat_ia": true
    },
    {
     "id": "presidentielle-2027-a-quatre-mois-de-l-election-les-moderes-cherchent-toujours-l",
@@ -2556,7 +2556,6 @@
     "en_clair": "À quatre mois de l'élection présidentielle de 2027, les candidats dits modérés peinent à se dégager. Cette situation laisse incertain le paysage politique du centre pour le scrutin à venir.",
     "titre_court": "Les modérés cherchent toujours leur candidat",
     "matiere_modele": "politique-institutions",
-    "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
@@ -2565,7 +2564,8 @@
     },
     "theme_v": 3,
     "theme": "Présidentielle 2027",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "climat_ia": true
    },
    {
     "id": "onu-la-diplomate-guyanienne-catherine-pollard-nommee-secretaire-generale-par-int",

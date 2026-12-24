@@ -35,7 +35,7 @@ def methode() -> str:
         '<section class="actu-bloc" id="methode" aria-labelledby="t-me"><div class="wrap">'
         '<h2 class="actu-label" id="t-me">Méthode</h2>'
         '<dl class="cl-met">'
-        f'<dt>Périmètre</dt><dd>Les actualités du jour liées aux marchés ou à la géopolitique.</dd>'
+        f'<dt>Périmètre</dt><dd>Les actualités des dernières 24 heures liées aux marchés ou à la géopolitique.</dd>'
         '<dt>Sens</dt><dd>Un modèle de langage classe chaque sujet risk off (0) ou risk on (1).</dd>'
         f'<dt>Poids</dt><dd>Selon le nombre de médias qui le reprennent, plafonné à {climat.PLAFOND_MEDIAS}.</dd>'
         f'<dt>Température</dt><dd>Moyenne pondérée, affichée de −10° à 35°. Risk off sous {climat.temperature(climat.SEUIL_PRUDENCE)}°, risk on au-dessus de {climat.temperature(climat.SEUIL_APPETIT)}°.</dd>'
@@ -333,6 +333,19 @@ def concerne_france(it: dict) -> bool:
 JOURS_DOMAINES = 7          # la frise de la météo par domaine (climat.FENETRE_JOURS vaut 1 : le score général ne lit que le jour)
 
 
+PRUDENCE_DOMAINES = 5       # actualités « moyennes » du jour ajoutées à chaque domaine (voir score_domaine)
+
+
+def score_domaine(its: list[dict], jour: list[dict]) -> int:
+    """Score d'un domaine, ramené vers celui de toute l'actualité du jour quand il repose sur peu de sujets (24 décembre 2026 :
+    la France à 35° sur 3 actualités, après -9° la veille de la publication)."""
+    total_jour = sum(map(_poids, jour))
+    moyen = total_jour / len(jour) * PRUDENCE_DOMAINES
+    fond = sum(_poids(it) for it in jour if it["climat"]["sens"] == "on") / total_jour
+    on = sum(_poids(it) for it in its if it["climat"]["sens"] == "on")
+    return round(100 * (on + moyen * fond) / (sum(map(_poids, its)) + moyen))
+
+
 def donnees_domaines(donnees: dict) -> dict:
     # {jour: {domaine: météo}} sur les 7 derniers jours, avec la formule du score général. Sous MIN_PAR_THEME sujets : pas de météo.
     par_jour = {}
@@ -340,6 +353,9 @@ def donnees_domaines(donnees: dict) -> dict:
         if not it.get("doublon_de") and not it.get("incoherent") and (it.get("climat") or {}).get("sens") in ("on", "off"):
             j = a.date_de(it)
             par_jour.setdefault(j if isinstance(j, str) else j.isoformat(), []).append(it)
+    recentes = [it for it in climat.dernieres_24h(donnees) if (it.get("climat") or {}).get("sens") in ("on", "off")]
+    if recentes:                                 # aujourd'hui : les 24 dernières heures, comme la température générale
+        par_jour[donnees["genere_le"]] = recentes
     sortie = {}
     for j in sorted(par_jour, reverse=True)[:JOURS_DOMAINES + 1]:      # un jour de plus : la tendance du septième
         jour = {}
@@ -354,7 +370,7 @@ def donnees_domaines(donnees: dict) -> dict:
             total = sum(map(_poids, its))
             if not total:
                 continue
-            s = round(100 * sum(_poids(it) for it in its if it["climat"]["sens"] == "on") / total)
+            s = score_domaine(its, par_jour[j])
             ico, titre, _phrase = climat.meteo(s)
             jour[cle] = {"s": s, "g": climat.temperature(s), "i": ico, "t": titre.replace(" sur l’actualité", ""), "n": len(its), "p": total,
                          **{c: [[it["id"], it.get("titre_court") or it.get("titre_fr") or it["titre"]]
