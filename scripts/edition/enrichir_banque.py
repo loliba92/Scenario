@@ -167,11 +167,13 @@ def themes_a_servir(titres: list[str], banque: dict, themes: dict) -> list[str]:
 
 
 def photos_de_theme(recherches: list[str], interroger=appel) -> list[list[str]]:
-    """Pour chaque recherche, les fichiers possibles, du plus pertinent au moins pertinent."""
+    """Pour chaque recherche, les fichiers possibles, du plus pertinent au moins pertinent. « +mots » : parmi toutes les photos assez grandes de
+    Commons, pas seulement celles jugées de qualité (sujets abstraits, où celles-ci sont trop rares)."""
     listes, refusees, raison = [], 0, None
     for q in recherches:
         noms = []
-        for question in ({"list": "categorymembers", "cmtype": "file", "cmlimit": 60, "cmtitle": f"Category:Quality images of {q}"},
+        libre = {"list": "search", "srnamespace": 6, "srlimit": 25, "srsearch": f"{q[1:]} filetype:bitmap filew:>1600"}
+        for question in (libre,) if q.startswith("+") else ({"list": "categorymembers", "cmtype": "file", "cmlimit": 60, "cmtitle": f"Category:Quality images of {q}"},
                          {"list": "search", "srnamespace": 6, "srlimit": 25, "srsearch": f"{q} {QUALITE}"}):
             if len(noms) >= 8:                 # la catégorie suffit : le moteur de recherche, souvent saturé, n'est pas dérangé
                 break
@@ -262,7 +264,9 @@ def acceptable(f: dict, aujourdhui: dt.date) -> bool:
 
 
 def credit(f: dict) -> str:
-    auteur = re.sub(r"^(photo(graph)?( by)?|author|©)\s*:?\s*", "", f["auteur"], flags=re.I)[:90].strip()
+    auteur = re.sub(r"^(photo(graph)?( by)?|author|©)\s*:?\s*", "", f["auteur"], flags=re.I)
+    auteur = re.sub(r"\s*\((talk|website|discussion|https?:[^)]*|www\.[^)]*|[^)]*(shutterstock|istock)[^)]*)\)", "", auteur, flags=re.I)
+    auteur = re.sub(r"https?://|/$", "", auteur.strip(" .")) if len(auteur) <= 70 else re.split(r" - |, ", auteur)[0][:70].strip()
     return auteur if re.match(r"public domain|pdm|cc0", f["licence"], re.I) else f"{auteur} / {f['licence']}"
 
 

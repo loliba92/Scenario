@@ -92,6 +92,9 @@ class Enrichir(unittest.TestCase):
         self.assertEqual(b.sujet_de("Le Japon relève ses taux", banque), "Japon")
         self.assertEqual(b.sujet_de("Au Japon, Dupont rassure", banque), "Jean Dupont")
         self.assertIsNone(b.sujet_de("Séisme au Japon", banque))
+        for titre in ("Trois morts au Japon", "Le Japon frappé par une tempête", "L'image du jour : le Japon vu du ciel"):
+            self.assertIsNone(b.sujet_de(titre, banque), titre)
+        self.assertEqual(b.sujet_de("Au Japon, une cyberattaque sans gravité", banque), "Japon")
         self.assertIsNone(b.sujet_de("Cuba ouvre ses ports", banque))          # deux photos seulement : pas encore
 
     def test_recherche_saturee_la_categorie_prend_le_relais(self):
