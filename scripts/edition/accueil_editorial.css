@@ -122,6 +122,7 @@
     .matieres .matiere-tiles{ grid-template-columns:repeat(6,minmax(0,1fr)); gap:8px; } .matieres .matiere-tiles li{ grid-column:span 2; } .matieres .matiere-tiles li:nth-child(-n+4){ grid-column:span 3; }
     .matieres .matiere-tile{ height:88px; font-size:.92rem; }
   }
+  @media (min-width:961px){ .matieres .matiere-tile{ font-size:.8rem; padding:9px 8px; gap:5px; } .matieres .matiere-tile svg{ width:16px; height:16px; } }
   @media (max-width:365px){ .matieres .matiere-tile{ font-size:.8rem; padding:8px; gap:4px; } }
   @media (max-width:720px){
     /* Dernier scénario : la photo en grand, le titre et les barres posés dessus */
