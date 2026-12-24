@@ -503,7 +503,7 @@
   "2026-12-22": {
    "score": 12,
    "etiquette": "Prudence",
-   "nb": 82,
+   "nb": 81,
    "cote": "off",
    "facteurs": [
     {
@@ -518,7 +518,7 @@
      "titre": "Une frappe de drone en Irak tue au moins quatre personnes alors que l'Iran frappe une base au Koweït",
      "sens": "off",
      "facteur": "avis du modèle",
-     "part": 5
+     "part": 6
     },
     {
      "id": "el-nino-to-peak-in-january-then-stay-strong-un",
@@ -543,18 +543,11 @@
    "variation": -7
   },
   "2026-12-23": {
-   "score": 33,
+   "score": 34,
    "etiquette": "Prudence",
-   "nb": 55,
+   "nb": 52,
    "cote": "off",
    "facteurs": [
-    {
-     "id": "at-least-31-dead-in-new-peru-mudslide-linked-to-el-ni-o",
-     "titre": "Une coulée de boue liée à El Niño fait 54 morts au Pérou",
-     "sens": "off",
-     "facteur": "avis du modèle",
-     "part": 7
-    },
     {
      "id": "what-to-know-about-the-mysterious-new-mers-cases-in-china",
      "titre": "Trois cas de MERS détectés en Chine, dont un mortel, sans lien identifié",
@@ -567,27 +560,34 @@
      "titre": "Des partisans du Hezbollah bloquent l'accès à l'aéroport de Beyrouth lors de manifestations",
      "sens": "off",
      "facteur": "avis du modèle",
-     "part": 5
+     "part": 6
+    },
+    {
+     "id": "malgre-l-embargo-des-puces-nvidia-de-derniere-generation-aur",
+     "titre": "Des puces Nvidia de dernière génération auraient été acheminées clandestinement vers l'Iran",
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "part": 6
     }
    ],
    "cotes": {
     "off": [
-     "Une coulée de boue liée à El Niño fait 54 morts au Pérou",
      "Trois cas de MERS détectés en Chine, dont un mortel, sans lien identifié",
-     "Des partisans du Hezbollah bloquent l'accès à l'aéroport de Beyrouth lors de manifestations"
+     "Des partisans du Hezbollah bloquent l'accès à l'aéroport de Beyrouth lors de manifestations",
+     "Des puces Nvidia de dernière génération auraient été acheminées clandestinement vers l'Iran"
     ],
     "on": [
      "SpaceX réussit la double récupération de Starship et de son booster",
-     "Un juge américain bloque temporairement l'expulsion de réfugiés somaliens par Trump",
-     "Raphaël Glucksmann acte le ralliement d'Amine Kessaci à Marseille pour lutter contre le narcotrafic"
+     "Raphaël Glucksmann acte le ralliement d'Amine Kessaci à Marseille pour lutter contre le narcotrafic",
+     "Le Kenya déclare la fin de la première épidémie d'Ebola sur son sol"
     ]
    },
-   "variation": 21
+   "variation": 22
   },
   "2026-12-24": {
-   "score": 34,
+   "score": 24,
    "etiquette": "Prudence",
-   "nb": 82,
+   "nb": 87,
    "cote": "off",
    "facteurs": [
     {
@@ -598,33 +598,33 @@
      "part": 7
     },
     {
-     "id": "at-least-31-dead-in-new-peru-mudslide-linked-to-el-ni-o",
-     "titre": "Une coulée de boue liée à El Niño fait 54 morts au Pérou",
+     "id": "au-pakistan-un-attentat-suicide-fait-au-moins-27-morts-dans-",
+     "titre": "Pakistan : un attentat-suicide lors de funérailles fait au moins 27 morts",
      "sens": "off",
      "facteur": "avis du modèle",
      "part": 4
     },
     {
-     "id": "hezbollah-supporters-step-up-protests-block-many-roads-in-le",
-     "titre": "Des partisans du Hezbollah bloquent l'accès à l'aéroport de Beyrouth lors de manifestations",
+     "id": "drone-strike-in-iraq-kills-at-least-four-as-iran-hits-kuwait",
+     "titre": "Une frappe de drone en Irak tue au moins quatre personnes alors que l'Iran frappe une base au Koweït",
      "sens": "off",
      "facteur": "avis du modèle",
-     "part": 3
+     "part": 4
     }
    ],
    "cotes": {
     "off": [
      "Kiev frappée par la Russie avant une trêve de Noël",
-     "Une coulée de boue liée à El Niño fait 54 morts au Pérou",
-     "Des partisans du Hezbollah bloquent l'accès à l'aéroport de Beyrouth lors de manifestations"
+     "Pakistan : un attentat-suicide lors de funérailles fait au moins 27 morts",
+     "Une frappe de drone en Irak tue au moins quatre personnes alors que l'Iran frappe une base au Koweït"
     ],
     "on": [
-     "SpaceX réussit la double récupération de Starship et de son booster",
      "Les prix du pétrole chutent après que Trump a exclu une action militaire immédiate contre l'Iran",
+     "EDF et Orano sécurisent l’approvisionnement du parc nucléaire français jusqu’en 2040",
      "Droits de douane : la Chine et les États-Unis prolongent leur trêve commerciale jusqu'au 10 juillet"
     ]
    },
-   "variation": 1
+   "variation": -10
   }
  }
 }
