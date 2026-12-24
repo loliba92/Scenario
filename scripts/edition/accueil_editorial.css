@@ -55,13 +55,16 @@
   .mt-haut{ color:#ff6b5b; } .mt-bas{ color:#6f9dff; }
 
   /* Le quiz et « On rembobine », sous les signaux */
-  .home-jeux{ display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:4px 0 12px; }      /* « On rembobine » et « Le quiz », sous le titre « L'actualité » */
-  .home-jeux a{ display:flex; align-items:center; gap:10px; min-width:0; min-height:46px; box-sizing:border-box; padding:6px 14px; border:1px solid var(--hairline); border-radius:12px; background:var(--surface); color:var(--paper); text-decoration:none; transition:border-color .15s; }
-  .home-jeux a:hover, .home-jeux a:focus-visible{ border-color:var(--gold); }
-  .home-jeux svg{ flex:none; width:22px; height:22px; fill:none; stroke:var(--gold); stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
-  .home-jeux a span{ display:flex; align-items:baseline; gap:8px; min-width:0; }
-  .home-jeux strong{ display:block; font-family:"Fraunces",Georgia,serif; font-size:.98rem; font-weight:600; line-height:1.2; white-space:nowrap; }
-  .home-jeux small{ display:block; white-space:nowrap; font-size:.76rem; color:var(--paper-dim); }
+  /* « On rembobine » et « Le quiz », sous le titre « L'actualité » : mis en valeur, sans second bouton doré plein */
+  .home-jeux{ display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:6px 0 14px; }
+  .home-jeux a{ display:flex; align-items:center; gap:12px; min-width:0; min-height:64px; box-sizing:border-box; padding:10px 14px; border:1px solid color-mix(in srgb,var(--gold) 55%,transparent); border-radius:14px; background:color-mix(in srgb,var(--gold) 13%,var(--surface)); color:var(--paper); text-decoration:none; transition:background .15s, border-color .15s; }
+  .home-jeux a:hover, .home-jeux a:focus-visible{ border-color:var(--gold); background:color-mix(in srgb,var(--gold) 22%,var(--surface)); }
+  .home-jeux svg{ flex:none; width:38px; height:38px; padding:9px; box-sizing:border-box; border-radius:50%; background:var(--gold); fill:none; stroke:var(--ink,#0f141a); stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+  .home-jeux span{ min-width:0; }
+  .home-jeux strong{ display:block; font-family:"Fraunces",Georgia,serif; font-size:1.06rem; font-weight:600; line-height:1.2; white-space:nowrap; }
+  .home-jeux small{ display:block; margin-top:2px; font-size:.78rem; color:var(--paper-dim); white-space:nowrap; }
+  @media (max-width:420px){ .home-jeux{ grid-template-columns:1.25fr 1fr; } .home-jeux a{ padding:10px; gap:9px; } .home-jeux svg{ width:32px; height:32px; padding:7px; } .home-jeux strong{ font-size:.96rem; } .home-jeux small{ font-size:.74rem; } }
+  @media (max-width:365px){ .home-jeux strong{ font-size:.86rem; } .home-jeux svg{ width:28px; height:28px; padding:6px; } .home-jeux a{ gap:8px; padding:10px 8px; } }
 
   section.home-prec{ padding:30px 0 34px; border-top:1px solid var(--hairline); }
   .hp-entete{ display:flex; align-items:baseline; justify-content:space-between; gap:12px; margin:0 0 14px; }
@@ -97,7 +100,6 @@
     .mh-t{ padding:10px; column-gap:6px; } .mh-t strong{ font-size:.8rem; } .mh-i{ font-size:1.25rem; } .mh-t b{ font-size:1.35rem; }
     .mh-t .mt-t i{ display:none; }
     .avh-point:nth-child(n+4){ display:none; }
-    .home-jeux small{ display:none; }
     .home-duo-grille{ grid-template-columns:1fr; gap:34px; }
     .hs-titre{ font-size:1.65rem; }
     .hp-liste{ grid-template-columns:1fr 1fr; gap:14px; }

@@ -121,7 +121,7 @@ def _marque_scenario(it: dict, aujourdhui: dt.date) -> str:
 
 # Deux façons de revenir sur l'actualité, au-dessus des trois cartes (demande du propriétaire, 24 décembre 2026).
 JEUX = ('<div class="home-jeux"><a href="actualite.html?rembobine=1"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11 6v12L2.5 12zM21.5 6v12L13 12z"/></svg>'
-        '<span><strong>On rembobine</strong><small>7 jours</small></span></a>'
+        '<span><strong>On rembobine</strong><small>La semaine</small></span></a>'
         '<a href="quiz.html"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17v.1"/></svg>'
         '<span><strong>Le quiz</strong><small>10 questions</small></span></a></div>')
 
