@@ -1,0 +1,193 @@
+#!/usr/bin/env python3
+"""Envoi direct des publications vers Buffer (Facebook, Threads, Instagram), sans passer par Make.
+
+Il lit feed-reseaux.xml (la même file d'attente que Make), programme chaque entrée nouvelle à la prochaine heure de
+publication libre de la journée, et note ce qui est parti dans data/buffer.json. Les images partent en fichiers : rien
+n'attend la mise en ligne du site.
+
+data/buffer.json : « actif » (faux par défaut : tant que Make publie, on n'envoie rien, seule la clé est vérifiée),
+« depuis » (on n'envoie que les entrées arrivées après), « envois » (par entrée et par réseau).
+
+Variable d'environnement : BUFFER_API_KEY. Jamais bloquant pour le reste du site.
+
+Usage : python3 scripts/social/envoi_buffer.py
+"""
+import base64
+import datetime as dt
+import email.utils
+import json
+import os
+import sys
+import urllib.request
+import xml.etree.ElementTree as ET
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+ROOT = Path(__file__).resolve().parents[2]
+FLUX = ROOT / "feed-reseaux.xml"
+ETAT = ROOT / "data" / "buffer.json"
+CARROUSEL = ROOT / "carrousel.json"
+SITE = "https://lesscenarios.fr/"
+PARIS = ZoneInfo("Europe/Paris")
+HEURES = [(9, 0), (10, 0), (11, 0), (12, 0), (13, 0), (14, 0), (15, 0), (17, 0), (19, 7), (21, 0)]    # les heures de Make
+MARGE = dt.timedelta(minutes=5)
+RESEAUX = ("facebook", "threads", "instagram")
+METADONNEES = {"facebook": {"facebook": {"type": "post"}}, "instagram": {"instagram": {"type": "post", "shouldShareToFeed": True}}}
+LIMITES = {"facebook": 5000, "threads": 500, "instagram": 2200}
+MUTATION = ("mutation C($input: CreatePostInput!) { createPost(input: $input) { __typename "
+            "... on PostActionSuccess { post { id } } ... on MutationError { message } } }")
+
+
+def entrees(xml: str) -> list[dict]:
+    """Les entrées du flux, de la plus ancienne à la plus récente."""
+    liste = []
+    for item in ET.fromstring(xml).iter("item"):
+        lire = lambda nom: (item.findtext(nom) or "").strip()
+        image = item.find("enclosure")
+        liste.append({"guid": lire("guid"), "titre": lire("title"), "lien": lire("link"), "texte": lire("description"),
+                      "categorie": lire("category"), "quand": email.utils.parsedate_to_datetime(lire("pubDate")),
+                      "image": image.get("url") if image is not None else ""})
+    return sorted(liste, key=lambda e: e["quand"])
+
+
+def couper(texte: str, maxi: int) -> str:
+    if len(texte) <= maxi:
+        return texte
+    court = texte[:maxi - 1]
+    point = court.rfind(". ")
+    return court[:point + 1] if point > maxi // 2 else court[:court.rfind(" ")].rstrip(",;:") + "…"
+
+
+def message(e: dict, reseau: str) -> str:
+    fin = {"facebook": f"👉 Lire : {e['lien']}", "instagram": "👉 Lien en bio pour tout lire sur lesscenarios.fr",
+           "threads": "lesscenarios.fr"}[reseau]
+    corps = f"{e['titre']}\n\n{e['texte']}".strip()
+    return f"{couper(corps, LIMITES[reseau] - len(fin) - 2)}\n\n{fin}"
+
+
+def images(e: dict) -> list[Path]:
+    """Les fichiers à joindre : ceux du carrousel pour cette rubrique, sinon l'image de l'entrée."""
+    urls = [e["image"]]
+    if e["categorie"] == "Carrousel":
+        car = json.loads(CARROUSEL.read_text(encoding="utf-8"))
+        if car.get("date") != e["quand"].astimezone(PARIS).date().isoformat():
+            return []
+        urls = [f["image_url"] for f in car["files"]][:10]
+    fichiers = [ROOT / u.removeprefix(SITE) for u in urls if u.startswith(SITE)]
+    return fichiers if fichiers and len(fichiers) == len(urls) and all(f.is_file() for f in fichiers) else []
+
+
+def prochaine_heure(maintenant: dt.datetime, prises: set[str]) -> str | None:
+    """La première heure de publication libre aujourd'hui (heure de Paris), en UTC ; None s'il n'y en a plus."""
+    local = maintenant.astimezone(PARIS)
+    for h, m in HEURES:
+        quand = local.replace(hour=h, minute=m, second=0, microsecond=0)
+        iso = quand.astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+        if quand - local >= MARGE and iso not in prises:
+            return iso
+    return None
+
+
+class Buffer:
+    def __init__(self, cle: str):
+        self.cle = cle
+
+    def _appel(self, url: str, donnees: bytes, entetes: dict) -> dict:
+        r = urllib.request.Request(url, data=donnees, headers={"Authorization": f"Bearer {self.cle}", "User-Agent": "ScenarioBot/1.0", **entetes})
+        with urllib.request.urlopen(r, timeout=60) as f:
+            return json.load(f)
+
+    def graphql(self, requete: str, variables: dict | None = None) -> dict:
+        rep = self._appel("https://api.buffer.com", json.dumps({"query": requete, "variables": variables or {}}).encode(), {"Content-Type": "application/json"})
+        if rep.get("errors"):
+            raise RuntimeError(rep["errors"][0].get("message", "erreur Buffer"))
+        return rep["data"]
+
+    def canaux(self) -> tuple[str, dict[str, str]]:
+        org = self.graphql("query { account { organizations { id } } }")["account"]["organizations"][0]["id"]
+        liste = self.graphql("query C($input: ChannelsInput!) { channels(input: $input) { id service isDisconnected } }",
+                             {"input": {"organizationId": org}})["channels"]
+        return org, {c["service"]: c["id"] for c in liste if c["service"] in RESEAUX and not c["isDisconnected"]}
+
+    def envoyer_image(self, org: str, fichier: Path) -> str:
+        octets = fichier.read_bytes()
+        b64 = lambda s: base64.b64encode(s.encode()).decode()
+        return self._appel("https://uploads.buffer.com/uploads", octets, {
+            "Tus-Resumable": "1.0.0", "Content-Type": "application/offset+octet-stream", "Upload-Length": str(len(octets)),
+            "Upload-Metadata": f"filename {b64(fichier.name)},organizationId {b64(org)}"})["id"]
+
+    def programmer(self, canal: str, reseau: str, texte: str, ids: list[str], quand: str) -> str:
+        entree = {"channelId": canal, "text": texte, "assets": [{"image": {"id": i}} for i in ids], "schedulingType": "automatic",
+                  "mode": "customScheduled", "dueAt": quand, "needsApproval": False}
+        if reseau in METADONNEES:
+            entree["metadata"] = METADONNEES[reseau]
+        rep = self.graphql(MUTATION, {"input": entree})["createPost"]
+        if rep["__typename"] != "PostActionSuccess":
+            raise RuntimeError(rep.get("message", rep["__typename"]))
+        return rep["post"]["id"]
+
+
+def envoyer(etat: dict, liste: list[dict], buffer, maintenant: dt.datetime) -> int:
+    """Programme ce qui ne l'est pas encore. Un réseau refusé est retenté au passage suivant. Renvoie le nombre d'envois."""
+    jour = maintenant.astimezone(PARIS).date()
+    depuis = dt.datetime.fromisoformat(etat["depuis"]) if etat.get("depuis") else maintenant
+    etat.setdefault("depuis", depuis.isoformat())
+    envois = etat.setdefault("envois", {})
+    nouvelles = [e for e in liste if e["quand"] >= depuis and e["quand"].astimezone(PARIS).date() == jour
+                 and len(envois.get(e["guid"], {}).get("reseaux", {})) < len(RESEAUX)]
+    if not nouvelles:
+        return 0
+    org, canaux = buffer.canaux()
+    n, erreurs = 0, []
+    for e in nouvelles:
+        fiche = envois.get(e["guid"], {})
+        quand = fiche.get("quand")
+        if not quand or dt.datetime.fromisoformat(quand.replace("Z", "+00:00")) - maintenant < MARGE:
+            quand = prochaine_heure(maintenant, {f["quand"] for f in envois.values()})
+        fichiers = images(e)
+        if not quand or not fichiers:
+            continue
+        try:
+            ids = [buffer.envoyer_image(org, f) for f in fichiers]
+        except Exception as err:  # noqa: BLE001
+            erreurs.append(f"image ({type(err).__name__})")
+            continue
+        partis = dict(fiche.get("reseaux", {}))
+        for reseau, canal in canaux.items():
+            if reseau in partis:
+                continue
+            try:
+                partis[reseau] = buffer.programmer(canal, reseau, message(e, reseau), ids, quand)
+                n += 1
+            except Exception as err:  # noqa: BLE001
+                erreurs.append(f"{reseau} : {err}"[:200])
+        if partis:
+            envois[e["guid"]] = {"quand": quand, "reseaux": partis}
+    etat["erreurs"] = erreurs[:10]
+    etat["envois"] = {k: v for k, v in envois.items() if v["quand"][:10] >= (jour - dt.timedelta(days=7)).isoformat()}
+    return n
+
+
+def main() -> int:
+    etat = json.loads(ETAT.read_text(encoding="utf-8")) if ETAT.exists() else {"actif": False}
+    cle = os.environ.get("BUFFER_API_KEY", "").strip()
+    maintenant = dt.datetime.now(dt.timezone.utc).replace(microsecond=0)
+    try:
+        if not cle:
+            raise RuntimeError("clé BUFFER_API_KEY absente")
+        buffer = Buffer(cle)
+        if etat.get("actif"):
+            print(f"Buffer : {envoyer(etat, entrees(FLUX.read_text(encoding='utf-8')), buffer, maintenant)} envoi(s) programmé(s)")
+        else:
+            etat["verification"] = {"quand": maintenant.isoformat(), "reseaux": sorted(buffer.canaux()[1])}
+            print("Buffer : inactif, clé vérifiée.")
+    except Exception as err:  # noqa: BLE001 — jamais bloquant
+        etat["erreurs"] = [f"{type(err).__name__} : {err}"[:200]]
+        print(f"Buffer : {etat['erreurs'][0]}", file=sys.stderr)
+    ETAT.parent.mkdir(parents=True, exist_ok=True)
+    ETAT.write_text(json.dumps(etat, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
