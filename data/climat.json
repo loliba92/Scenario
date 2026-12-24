@@ -543,24 +543,24 @@
    "variation": -7
   },
   "2026-12-23": {
-   "score": 30,
+   "score": 33,
    "etiquette": "Prudence",
-   "nb": 56,
+   "nb": 55,
    "cote": "off",
    "facteurs": [
     {
-     "id": "guerre-en-ukraine-dix-morts-dans-des-bombardements-russes-a-",
-     "titre": "Zelensky dénonce la cruauté russe après des frappes meurtrières à Noël",
+     "id": "at-least-31-dead-in-new-peru-mudslide-linked-to-el-ni-o",
+     "titre": "Une coulée de boue liée à El Niño fait 54 morts au Pérou",
      "sens": "off",
      "facteur": "avis du modèle",
-     "part": 9
+     "part": 7
     },
     {
      "id": "what-to-know-about-the-mysterious-new-mers-cases-in-china",
      "titre": "Trois cas de MERS détectés en Chine, dont un mortel, sans lien identifié",
      "sens": "off",
      "facteur": "avis du modèle",
-     "part": 5
+     "part": 6
     },
     {
      "id": "hezbollah-supporters-step-up-protests-block-many-roads-in-le",
@@ -572,7 +572,7 @@
    ],
    "cotes": {
     "off": [
-     "Zelensky dénonce la cruauté russe après des frappes meurtrières à Noël",
+     "Une coulée de boue liée à El Niño fait 54 morts au Pérou",
      "Trois cas de MERS détectés en Chine, dont un mortel, sans lien identifié",
      "Des partisans du Hezbollah bloquent l'accès à l'aéroport de Beyrouth lors de manifestations"
     ],
@@ -582,49 +582,49 @@
      "Le Kenya déclare la fin de la première épidémie d'Ebola sur son sol"
     ]
    },
-   "variation": 18
+   "variation": 21
   },
   "2026-12-24": {
-   "score": 31,
+   "score": 38,
    "etiquette": "Prudence",
-   "nb": 36,
+   "nb": 41,
    "cote": "off",
    "facteurs": [
     {
      "id": "russian-strikes-kill-at-least-20-across-ukraine-before-chris",
-     "titre": "Des frappes russes font au moins 20 morts en Ukraine avant la trêve de Noël",
+     "titre": "Kiev frappée par la Russie avant une trêve de Noël",
      "sens": "off",
      "facteur": "avis du modèle",
      "part": 14
     },
     {
      "id": "pantin-un-homme-defenestre-les-jumelles-de-3-mois-de-son-ex-",
-     "titre": "Un homme jette les jumelles de 3 mois de son ex-compagne du troisième étage à Pantin",
+     "titre": "Un homme jette par la fenêtre les jumelles de trois mois de son ex-compagne à Pantin",
      "sens": "off",
      "facteur": "avis du modèle",
-     "part": 6
+     "part": 5
     },
     {
-     "id": "guerre-en-ukraine-moscou-pilonne-kiev-avant-la-treve-de-noel",
-     "titre": "Moscou pilonne Kiev avant la trêve de Noël, un engin russe abattu en Finlande",
+     "id": "china-reportedly-considering-rare-earth-export-ban-after-us-",
+     "titre": "La Chine envisagerait d'interdire l'exportation de terres rares après les restrictions américaines sur les puces",
      "sens": "off",
      "facteur": "avis du modèle",
-     "part": 4
+     "part": 3
     }
    ],
    "cotes": {
     "off": [
-     "Des frappes russes font au moins 20 morts en Ukraine avant la trêve de Noël",
-     "Un homme jette les jumelles de 3 mois de son ex-compagne du troisième étage à Pantin",
-     "Moscou pilonne Kiev avant la trêve de Noël, un engin russe abattu en Finlande"
+     "Kiev frappée par la Russie avant une trêve de Noël",
+     "Un homme jette par la fenêtre les jumelles de trois mois de son ex-compagne à Pantin",
+     "La Chine envisagerait d'interdire l'exportation de terres rares après les restrictions américaines sur les puces"
     ],
     "on": [
-     "La diplomate guyanienne Catherine Pollard nommée secrétaire générale par intérim de l'ONU",
+     "Les prix du pétrole chutent après que Trump a exclu une action militaire immédiate contre l'Iran",
      "Droits de douane : la Chine et les États-Unis prolongent leur trêve commerciale jusqu'au 10 juillet",
-     "Tesla livre son premier Cybercab sans volant à un client privé"
+     "La diplomate guyanienne Catherine Pollard nommée secrétaire générale par intérim de l'ONU"
     ]
    },
-   "variation": 1
+   "variation": 5
   }
  }
 }

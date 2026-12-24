@@ -5,22 +5,23 @@
   "configurees": 245,
   "en_panne": [
    "ESPN",
-   "Google News — monde",
+   "Google News — divertissement",
    "Google News — science",
-   "Google News — économie",
+   "Google News — sport",
+   "Google News — à la une",
    "Politico Europe",
    "Reporterre"
   ],
-  "articles_lus": 4989
+  "articles_lus": 4909
  },
  "prochains_sujets": [
   {
    "date": "2026-12-24",
    "jour": "jeudi",
    "section": "geopolitique",
-   "titre": "Catherine Pollard recommandée pour diriger l'ONU par intérim : qui sera le prochain secrétaire général ?",
+   "titre": "SpaceX limite Starlink en Ukraine : la guerre des drones va-t-elle changer les règles du jeu ?",
    "origine": "flux",
-   "force": 84,
+   "force": 80,
    "repli": false
   },
   {
@@ -35,10 +36,10 @@
   {
    "date": "2026-12-26",
    "jour": "samedi",
-   "section": "geopolitique",
-   "titre": "SpaceX limite Starlink en Ukraine : la guerre des drones va-t-elle changer les règles du jeu ?",
+   "section": "sciences",
+   "titre": "RDC : la radioactivité des mines de cobalt menace-t-elle des milliers de riverains ?",
    "origine": "flux",
-   "force": 64,
+   "force": 50,
    "repli": false
   },
   {
@@ -80,164 +81,44 @@
  ],
  "fusions_du_modele": [
   [
-   "Catherine Pollard, Guyanienne quasi-inconnue, assurera la direction par intérim de l’ONU",
-   "Catherine Pollard becomes first woman to lead UN on interim basis"
+   "Ukraine : après une journée de frappes russes massives, la trêve de Noël a commencé",
+   "Russian attacks on Ukraine kill at least 19 people before Christmas truce",
+   "Guerre en Ukraine : de nouvelles alertes retentissent à Kiev, frappée par la Russie",
+   "Début de la trêve de Noël en Ukraine, après 24 heures de bombardements russes intensifs",
+   "Two-day Christmas ceasefire between Ukraine and Russia appears to hold"
   ],
   [
-   "Présidentielle 2027: les dates de l'élection avancées aux 11 et 25 avril, annonce l'Élysée",
-   "INFOGRAPHIE – Présidentielle 2027 : suivez la grande course des candidats"
+   "SpaceX says it slowed Starlink in Ukraine over ‘unauthorized drone use’",
+   "Guerre en Ukraine: SpaceX reconnaît avoir restreint l'utilisation de Starlink par les forces ukrainiennes, avant d'assouplir certaines limitations face aux attaques russes"
   ],
   [
-   "SpaceX says it slowed Starlink in Ukraine over unauthorized drone use",
-   "Guerre en Ukraine: SpaceX s'explique sur les limitations de son système satellitaire Starlink"
-  ],
-  [
-   "Hollywood pleure Clint Eastwood, l’un de ses derniers géants",
-   "Mort de Clint Eastwood : retour sur la carrière d'une légende du cinéma",
-   "Rejeté à Hollywood avant d’en devenir une icône : Clint Eastwood, des westerns spaghettis aux grands classiques américains",
-   "The hit movies featuring Clint Eastwood to remember him by",
-   "Mort de Clint Eastwood : un géant du cinéma américain salué par de nombreux hommages",
-   "Clint Eastwood, acteur et réalisateur à la carrière hors norme, est mort",
-   "Clint Eastwood Found Paradise in Carmel, a Town Far From Hollywood"
-  ],
-  [
-   "U.S. and China agree to extend trade truce by another six months",
+   "US says trade truce with China extended, but Beijing is silent",
    "Droits de douane : la Chine et les États-Unis prolongent leur trêve commerciale jusqu'au 10 juillet"
   ],
   [
-   "Pantin : Un homme défenestre les jumelles de 3 mois de son ex-compagne, leur pronostic vital engagé",
-   "Man allegedly throws twin babies from third-floor apartment window in Paris suburb"
+   "SpaceX makes historic double catch of Starship rocket",
+   "SpaceX recovered Starship and its booster together for the first time"
   ],
   [
-   "La Finlande a abattu un «objet volant» en provenance de Russie",
-   "L'armée de l'air finlandaise abat un drone suspect dans le centre du pays"
+   "Clint Eastwood, acteur et réalisateur à la carrière hors norme, est mort",
+   "Hollywood remembers 'extraordinary' Clint Eastwood after death aged 96",
+   "Mort de Clint Eastwood : un géant du cinéma américain salué par de nombreux hommages",
+   "Clint Eastwood Found Paradise in Carmel, a Town Far From Hollywood"
   ],
   [
-   "Le Premier ministre israélien Eisenkot se rend aux États-Unis pour rencontrer Donald Trump",
-   "No immediate plan for further military action in Iran, says Trump after Eisenkot meeting"
+   "Man allegedly throws twin babies from third-floor apartment window in Paris suburb",
+   "Pantin : Un homme défenestre les jumelles de 3 mois de son ex-compagne, leur pronostic vital engagé"
   ],
   [
-   "Cuba: les habitants inquiets concernant une éventuelle attaque américaine",
-   "Menaces sur Cuba : Donald Trump prépare-t-il une invasion de l’île ?"
+   "No immediate plan for further military action in Iran, says Trump after Eisenkot meeting",
+   "Oil prices drop about 3% after Trump rules out immediate military action against Iran"
   ]
  ],
  "candidats": [
   {
-   "id": "catherine-pollard-guyanienne-quasi-inconnue-assurera-la-dire",
+   "id": "l-acteur-clint-eastwood-legende-d-hollywood-est-mort-a-l-age",
    "rang": 1,
-   "titre_brut": "Catherine Pollard, Guyanienne quasi-inconnue, assurera la direction par intérim de l’ONU",
-   "score": {
-    "couverture": 40.0,
-    "diversite": 10.0,
-    "profondeur": 20,
-    "fraicheur": 15,
-    "nouveaute": 15,
-    "total": 100.0
-   },
-   "theme": null,
-   "saturation_theme": {
-    "theme": null,
-    "editions_14j": 0
-   },
-   "registres_probables": [
-    "geopolitique",
-    "economie"
-   ],
-   "medias": [
-    "20 Minutes",
-    "Al Jazeera",
-    "BFM TV",
-    "Buenos Aires Times",
-    "Channel NewsAsia",
-    "Dawn",
-    "Deutsche Welle",
-    "Euronews",
-    "Eurotopics",
-    "France 24",
-    "France Info",
-    "Hindustan Times",
-    "La Libre",
-    "Le Figaro",
-    "Le Monde",
-    "Libération",
-    "Nations unies",
-    "Ouest-France",
-    "RFI",
-    "RTBF",
-    "RTE",
-    "RTS",
-    "The Globe and Mail"
-   ],
-   "pays": [
-    "AR",
-    "BE",
-    "CA",
-    "CH",
-    "DE",
-    "EU",
-    "FR",
-    "IE",
-    "IN",
-    "INT",
-    "PK",
-    "QA",
-    "SG"
-   ],
-   "familles": [
-    "actu",
-    "fond",
-    "recherche"
-   ],
-   "date_la_plus_recente": "2026-12-24T08:54:41+05:00",
-   "articles": [
-    {
-     "source": "Libération",
-     "titre": "Catherine Pollard, Guyanienne quasi-inconnue, assurera la direction par intérim de l’ONU",
-     "lien": "https://www.liberation.fr/international/qui-est-catherine-pollard-pressentie-pour-etre-la-premiere-femme-a-la-tete-de-lonu-pour-un-cdd-de-courte-duree-20261221_NSZW2766FVF6LHCP26XFQWV4PU/",
-     "resume": "Après onze scrutins infructueux, la diplomate du Guyana a été officiellement nommée ce mercredi 23 décembre secrétaire générale de l’institution mondiale, du 1er janvier au 28 février. Première femme à diriger l’ONU, ell"
-    },
-    {
-     "source": "Libération — international",
-     "titre": "Catherine Pollard, Guyanienne quasi-inconnue, assurera la direction par intérim de l’ONU",
-     "lien": "https://www.liberation.fr/international/qui-est-catherine-pollard-pressentie-pour-etre-la-premiere-femme-a-la-tete-de-lonu-pour-un-cdd-de-courte-duree-20261221_NSZW2766FVF6LHCP26XFQWV4PU/",
-     "resume": "Après onze scrutins infructueux, la diplomate du Guyana a été officiellement nommée ce mercredi 23 décembre secrétaire générale de l’institution mondiale, du 1er janvier au 28 février. Première femme à diriger l’ONU, ell"
-    },
-    {
-     "source": "Le Monde — international",
-     "titre": "ONU : la diplomate guyanienne Catherine Pollard nommée secrétaire générale par intérim",
-     "lien": "https://www.lemonde.fr/international/article/2026/12/23/onu-la-diplomate-guyanienne-catherine-pollard-nommee-secretaire-generale-par-interim_6824924_3210.html",
-     "resume": "Ne parvenant pas à désigner un nouveau secrétaire général permanent, l’Assemblée générale a confirmé le choix par le Conseil de sécurité de cette haute responsable chargée de la gestion de l’organisation.",
-     "image": "https://img.lemde.fr/2026/12/23/140/0/4889/2444/644/322/60/0/577766a_ftp-1-1s3afcefw0ig-afp-e3by8gv.jpg"
-    }
-   ],
-   "dossier": {
-    "importance": 3,
-    "motif_ecart": "Le sujet est un événement déjà tranché (nomination intérimaire) et non une problématique ouverte à trois scénarios chiffrables.",
-    "question": "",
-    "scenarios": {
-     "favorable": "",
-     "stable": "",
-     "degrade": ""
-    },
-    "contexte": "",
-    "rationnel": "",
-    "mots_cles": [],
-    "horizon": "",
-    "a_verifier": "",
-    "doublon_de": null,
-    "note_enjeu": 1,
-    "retenu": false,
-    "registre": "geopolitique",
-    "accroche": ""
-   },
-   "decision": "écarté",
-   "motif": "porte 6 : section « Géopolitique » déjà approvisionnée (89 sujets en attente)",
-   "domaine": "geopolitique"
-  },
-  {
-   "id": "clint-eastwood-acteur-et-realisateur-a-la-carriere-hors-norm",
-   "rang": 2,
-   "titre_brut": "Clint Eastwood, acteur et réalisateur à la carrière hors norme, est mort",
+   "titre_brut": "L'acteur Clint Eastwood, légende d'Hollywood, est mort à l'âge de 96 ans",
    "score": {
     "couverture": 40.0,
     "diversite": 10.0,
@@ -254,44 +135,29 @@
    "registres_probables": [
     "culture",
     "geopolitique",
-    "economie"
+    "france"
    ],
    "medias": [
     "20 Minutes",
-    "ABC Australie",
-    "ANSA",
     "BBC",
-    "Courrier international",
-    "Deutsche Welle",
-    "El País",
-    "France 24",
-    "France Culture",
+    "BFM TV",
     "France Info",
     "Jacobin",
-    "Journal du Geek",
     "Le Devoir",
-    "Le Figaro",
     "Le Monde",
-    "Le Nouvel Obs",
     "Libération",
     "New York Times",
     "RFI",
     "Rolling Stone",
     "Rugbyrama",
-    "Slate.fr",
     "Stuff",
-    "The Hindu",
-    "The Hollywood Reporter"
+    "The Hindu"
    ],
    "pays": [
-    "AU",
     "CA",
-    "DE",
-    "ES",
     "FR",
     "GB",
     "IN",
-    "IT",
     "NZ",
     "US"
    ],
@@ -299,32 +165,146 @@
     "actu",
     "fond"
    ],
-   "date_la_plus_recente": "2026-12-24T04:53:36+01:00",
+   "date_la_plus_recente": "2026-12-24T06:59:13+01:00",
    "articles": [
     {
-     "source": "Le Figaro — à la une",
-     "titre": "« Clint Eastwood, le dernier des géants », un Figaro Hors-Série exceptionnel et un podcast sur sa vie, son œuvre, sa filmographie, ses citations cultes…",
-     "lien": "https://www.lefigaro.fr/cinema/clint-eastwood-le-dernier-des-geants-un-figaro-hors-serie-exceptionnel-et-un-podcast-sur-sa-vie-son-oeuvre-sa-filmographie-ses-citations-cultes-20261223",
-     "resume": "Pour saluer l’immense cinéaste que fut Clint Eastwood, Le Figaro Hors-Série consacre une édition spéciale de 164 pages, en hommage à la légende du 7e art.",
-     "image": "https://i.f1g.fr/media/cms/1276x718_crop/2026/12/23/643dbf4b1fec91fed1d051ad3c3664e1c906fe87d19b7b60bd732a5f262a83d7.jpg"
+     "source": "BFM TV",
+     "titre": "L'acteur Clint Eastwood, légende d'Hollywood, est mort à l'âge de 96 ans",
+     "lien": "https://www.bfmtv.com/culture/video-l-acteur-clint-eastwood-legende-d-hollywood-est-mort-a-l-age-de-96-ans_VN-202612230072.html",
+     "resume": "Il était une légende du cinéma américain et international. Clint Eastwood est mort à l'âge de 96 ans ce mardi 22 décembre, annonce son agente Susie Arons. Acteur et réalisateur multi-récompensé, mais aussi compositeur et",
+     "image": "https://io-fsly-bfmtv.cdn.nextradiotv.com/COUEFjAHMIIn7K4F9dEYaFNsl1s=/0x0:1280x720/800x0/images/L-acteur-Clint-Eastwood-legende-d-Hollywood-est-mort-a-l-age-de-96-ans-2406276.jpg"
     },
     {
-     "source": "France Culture",
-     "titre": "Clint Eastwood, le dernier géant d'Hollywood ?",
-     "lien": "https://www.radiofrance.fr/franceculture/podcasts/les-midis-de-culture/les-nouvelles-mesaventures-de-cliff-booth-du-rififi-a-hollywood-2473222",
-     "resume": "Clint Eastwood est mort à l'âge de 96 ans. Il laisse derrière lui presque 70 ans de carrière, devant et derrière la caméra. Du \"Bon, la Brute et le Truand\" à \"Invictus\" en passant par \"Sur la route de Madison\", retour su",
-     "image": "https://www.radiofrance.fr/pikapi/images/1e38778e-59ca-4e47-9f39-bafd5a7dcd5e/720x405?webp=false"
+     "source": "Le Monde — Amériques",
+     "titre": "Clint Eastwood, acteur et réalisateur à la carrière hors norme, est mort",
+     "lien": "https://www.lemonde.fr/disparitions/article/2026/12/23/clint-eastwood-acteur-et-realisateur-a-la-carriere-hors-norme-est-mort_6824734_3382.html",
+     "resume": "Le géant du septième art, mort mardi 22 décembre, à l’âge de 96 ans, laisse l’une des œuvres les plus marquantes de l’histoire du cinéma américain. Il fut notamment récompensé pour « Impitoyable » et « Million Dollar Bab",
+     "image": "https://img.lemde.fr/2026/01/12/911/0/2836/1418/644/322/60/0/76c7726_upload-1-zy6dwhopyeb4-clint-eastwood-043.jpg"
     },
     {
-     "source": "Le Devoir (Québec)",
-     "titre": "Hollywood pleure Clint Eastwood, l’un de ses derniers géants",
-     "lien": "https://www.ledevoir.com/culture/cinema/1034783/hollywood-pleure-clint-eastwood-derniers-geants",
-     "resume": "Morgan Freeman, Steven Spielberg et Martin Scorsese, notamment, ont salué la mémoire du cinéaste."
+     "source": "Le Monde — culture",
+     "titre": "Clint Eastwood, acteur et réalisateur à la carrière hors norme, est mort",
+     "lien": "https://www.lemonde.fr/disparitions/article/2026/12/23/clint-eastwood-acteur-et-realisateur-a-la-carriere-hors-norme-est-mort_6824734_3382.html",
+     "resume": "Le géant du septième art, mort mardi 22 décembre, à l’âge de 96 ans, laisse l’une des œuvres les plus marquantes de l’histoire du cinéma américain. Il fut notamment récompensé pour « Impitoyable » et « Million Dollar Bab",
+     "image": "https://img.lemde.fr/2026/01/12/911/0/2836/1418/644/322/60/0/76c7726_upload-1-zy6dwhopyeb4-clint-eastwood-043.jpg"
     }
    ],
    "dossier": {
-    "importance": 3,
-    "motif_ecart": "Il s'agit d'un décès, événement clos sans issue ouverte ni scénarios à trancher.",
+    "doublon_de": null,
+    "importance": 4,
+    "accroche": "",
+    "horizon": "",
+    "note_enjeu": 0,
+    "rationnel": "",
+    "scenarios": {
+     "favorable": "",
+     "stable": "",
+     "degrade": ""
+    },
+    "a_verifier": "",
+    "mots_cles": [],
+    "contexte": "",
+    "motif_ecart": "Le décès de Clint Eastwood est un événement clos, sans issue ouverte ni mécanisme de fond à scénariser.",
+    "question": "",
+    "retenu": false,
+    "registre": "culture"
+   },
+   "decision": "écarté",
+   "motif": "porte 2 : Le décès de Clint Eastwood est un événement clos, sans issue ouverte ni mécanisme de fond à scénariser.",
+   "domaine": "culture"
+  },
+  {
+   "id": "guerre-en-ukraine-de-nouvelles-alertes-retentissent-a-kiev-f",
+   "rang": 2,
+   "titre_brut": "Guerre en Ukraine : de nouvelles alertes retentissent à Kiev, frappée par la Russie",
+   "score": {
+    "couverture": 40.0,
+    "diversite": 10.0,
+    "profondeur": 20,
+    "fraicheur": 15,
+    "nouveaute": 15,
+    "total": 100.0
+   },
+   "theme": "russie-ukraine",
+   "saturation_theme": {
+    "theme": "russie-ukraine",
+    "editions_14j": 0
+   },
+   "registres_probables": [
+    "geopolitique",
+    "economie",
+    "culture"
+   ],
+   "medias": [
+    "20 Minutes",
+    "Al Jazeera",
+    "BBC",
+    "Courrier international",
+    "Deutsche Welle",
+    "Euronews",
+    "France 24",
+    "France Culture",
+    "Korea Times",
+    "Kyiv Independent",
+    "Le Devoir",
+    "Le Figaro",
+    "Le Monde",
+    "New York Times",
+    "RTE",
+    "RTS",
+    "Radio-Canada",
+    "South China Morning Post",
+    "Straits Times",
+    "The Guardian",
+    "The Hindu"
+   ],
+   "pays": [
+    "CA",
+    "CH",
+    "DE",
+    "EU",
+    "FR",
+    "GB",
+    "HK",
+    "IE",
+    "IN",
+    "KR",
+    "QA",
+    "SG",
+    "UA",
+    "US"
+   ],
+   "familles": [
+    "actu",
+    "fond"
+   ],
+   "date_la_plus_recente": "2026-12-24T06:57:40+01:00",
+   "articles": [
+    {
+     "source": "France 24",
+     "titre": "Ukraine : après une journée de frappes russes massives, la trêve de Noël a commencé",
+     "lien": "https://www.france24.com/fr/europe/20261223-ukraine-russie-debut-treve-noel-frappes-russes-massives-poutine-zelensky",
+     "resume": "La Russie et l'Ukraine ont entamé mercredi soir le premier de trois cessez-le-feu de 48 heures prévus pendant les fêtes de fin d'année, après des frappes russes qui ont fait au moins douze morts et privé 330 000 foyers d",
+     "image": "https://s.france24.com/media/display/632d86fc-ff21-11f1-ab8a-93f4f5b28d02/w:1024/p:16x9/AP26357591865393.jpg"
+    },
+    {
+     "source": "France 24 — Europe",
+     "titre": "Ukraine : après une journée de frappes russes massives, la trêve de Noël a commencé",
+     "lien": "https://www.france24.com/fr/europe/20261223-ukraine-russie-debut-treve-noel-frappes-russes-massives-poutine-zelensky",
+     "resume": "La Russie et l'Ukraine ont entamé mercredi soir le premier de trois cessez-le-feu de 48 heures prévus pendant les fêtes de fin d'année, après des frappes russes qui ont fait au moins douze morts et privé 330 000 foyers d",
+     "image": "https://s.france24.com/media/display/632d86fc-ff21-11f1-ab8a-93f4f5b28d02/w:1024/p:16x9/AP26357591865393.jpg"
+    },
+    {
+     "source": "France 24 — Europe",
+     "titre": "Kiev frappée par la Russie juste avant la trêve de Noël",
+     "lien": "https://www.france24.com/fr/vid%C3%A9o/20261223-kiev-frapp%C3%A9e-par-la-russie-juste-avant-la-tr%C3%AAve-de-no%C3%ABl",
+     "resume": "Au cours de la nuit de mardi à mercredi, la Russie a tiré plusieurs vagues de missiles sur l'Ukraine, faisant au moins deux morts à Kiev et provoquant d'importantes coupures de courant. Cette attaque s'est produite à que",
+     "image": "https://s.france24.com/media/display/f916d020-fecb-11f1-82c5-216aed18483f/w:1024/p:16x9/vignette-kiev.png"
+    }
+   ],
+   "dossier": {
+    "importance": 4,
+    "motif_ecart": "Doublon de 'guerre-en-ukraine-moscou-pilonne-kiev-avant-la-treve-de-noel' : même événement (frappes russes sur Kiev avant la trêve de Noël), même enjeu.",
     "question": "",
     "scenarios": {
      "favorable": "",
@@ -337,14 +317,14 @@
     "horizon": "",
     "a_verifier": "",
     "doublon_de": null,
-    "note_enjeu": 0,
+    "note_enjeu": 4,
     "retenu": false,
-    "registre": "culture",
+    "registre": "geopolitique",
     "accroche": ""
    },
    "decision": "écarté",
-   "motif": "porte 2 : Il s'agit d'un décès, événement clos sans issue ouverte ni scénarios à trancher.",
-   "domaine": "culture"
+   "motif": "porte 2 : Doublon de 'guerre-en-ukraine-moscou-pilonne-kiev-avant-la-treve-de-noel' : même événement (frappes russes sur Kiev avant la trêve de Noël), même enjeu.",
+   "domaine": "geopolitique"
   },
   {
    "id": "corruption-jeux-de-pouvoir-l-ombre-de-la-russie-derriere-l-e",
@@ -383,7 +363,7 @@
     "actu",
     "fond"
    ],
-   "date_la_plus_recente": "2026-12-23T08:03:08+00:00",
+   "date_la_plus_recente": "2026-12-23T12:19:29+00:00",
    "articles": [
     {
      "source": "Le Figaro — international",
@@ -440,88 +420,101 @@
    "domaine": "geopolitique"
   },
   {
-   "id": "presidentielle-2027-les-dates-de-l-election-avancees-aux-11-",
+   "id": "spacex-recovers-both-stages-of-starship-rocket-for-the-first",
    "rang": 4,
-   "titre_brut": "Présidentielle 2027: les dates de l'élection avancées aux 11 et 25 avril, annonce l'Élysée",
+   "titre_brut": "SpaceX recovers both stages of Starship rocket for the first time",
    "score": {
     "couverture": 40.0,
-    "diversite": 2.5,
+    "diversite": 10.0,
     "profondeur": 20,
     "fraicheur": 15,
     "nouveaute": 8,
-    "total": 85.5
+    "total": 93.0
    },
-   "theme": "politique-france",
+   "theme": "espace",
    "saturation_theme": {
-    "theme": "politique-france",
+    "theme": "espace",
     "editions_14j": 1
    },
    "registres_probables": [
-    "france",
-    "sport",
-    "culture"
+    "sciences",
+    "geopolitique",
+    "economie"
    ],
    "medias": [
-    "Arrêt sur images",
-    "Courrier international",
-    "France Info",
-    "LCP",
-    "Libération",
-    "RMC Sport",
-    "Vie-publique"
+    "BBC",
+    "Engadget",
+    "Euronews",
+    "New York Times",
+    "RTE",
+    "Scientific American",
+    "TechCrunch",
+    "The Guardian"
    ],
    "pays": [
-    "FR"
+    "EU",
+    "GB",
+    "IE",
+    "US"
    ],
    "familles": [
     "actu",
-    "fond"
+    "recherche"
    ],
-   "date_la_plus_recente": "2026-12-23T19:21:18+01:00",
+   "date_la_plus_recente": "2026-12-23T09:48:34+01:00",
    "articles": [
     {
-     "source": "LCP (La Chaîne parlementaire)",
-     "titre": "Présidentielle 2027: les dates de l'élection avancées aux 11 et 25 avril, annonce l'Élysée",
-     "lien": "https://lcp.fr/actualites/presidentielle-2027-les-dates-de-l-election-avancees-aux-11-et-25-avril-annonce-l-elysee",
-     "resume": "Par Soizic BONVARLET , le Mercredi 23 décembre 2026 à 16:34 Après plusieurs semaines d’hésitation et de consultations des principales forces politiques du pays, les dates de l'élection présidentielle ont officiellement é",
-     "image": "https://lcp.fr/sites/lcp.fr/files/styles/rss/public/2026-03/Urne%20vote%202.png?h=d1cb525d&itok=4e_g6ycH"
+     "source": "Euronews",
+     "titre": "SpaceX recovers both stages of Starship rocket for the first time",
+     "lien": "https://www.euronews.com/video/2026/12/23/spacex-recovers-both-stages-of-starship-rocket-for-the-first-time",
+     "resume": "SpaceX recovers both stages of its giant Starship for the first time, catching them at Starbase after deploying Starlink satellites in orbit."
     },
     {
-     "source": "Libération",
-     "titre": "Les dates importantes de l’élection présidentielle 2027",
-     "lien": "https://www.liberation.fr/politique/les-dates-importantes-de-lelection-presidentielle-2027-20260720_OPOG36RJAREFRNMYZIKJJ2E6JM/",
-     "resume": "L’Elysée a finalement décidé d’avancer d’une semaine les jours de l’élection présidentielle au 11 et 25 avril. Quelles conséquences sur les autres dates clés du scrutin ? «Libé» fait le point."
+     "source": "BBC World",
+     "titre": "SpaceX makes historic double catch of Starship rocket",
+     "lien": "https://www.bbc.co.uk/news/videos/cq988yn96773o?at_medium=RSS&at_campaign=rss",
+     "resume": "The catch of Starship Flight 16's upper stage marks the first time both stages of an orbital rocket have been recovered.",
+     "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/e7e1/live/01a34880-fe46-11f1-857b-116d6e26972c.jpg"
     },
     {
-     "source": "Libération — politique",
-     "titre": "Les dates importantes de l’élection présidentielle 2027",
-     "lien": "https://www.liberation.fr/politique/les-dates-importantes-de-lelection-presidentielle-2027-20260720_OPOG36RJAREFRNMYZIKJJ2E6JM/",
-     "resume": "L’Elysée a finalement décidé d’avancer d’une semaine les jours de l’élection présidentielle au 11 et 25 avril. Quelles conséquences sur les autres dates clés du scrutin ? «Libé» fait le point."
+     "source": "BBC — science",
+     "titre": "SpaceX makes historic double catch of Starship rocket",
+     "lien": "https://www.bbc.co.uk/news/videos/cq988yn96773o?at_medium=RSS&at_campaign=rss",
+     "resume": "The catch of Starship Flight 16's upper stage marks the first time both stages of an orbital rocket have been recovered.",
+     "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/e7e1/live/01a34880-fe46-11f1-857b-116d6e26972c.jpg"
     }
    ],
    "dossier": {
-    "importance": 3,
-    "motif_ecart": "Sujet déjà traité dans la file : 'Présidentielle 2027 : Retailleau veut décaler le second tour du 1er-Mai' (même enjeu de changement de dates).",
-    "question": "",
-    "scenarios": {
-     "favorable": "",
-     "stable": "",
-     "degrade": ""
-    },
-    "contexte": "",
-    "rationnel": "",
-    "mots_cles": [],
-    "horizon": "",
-    "a_verifier": "",
     "doublon_de": null,
-    "note_enjeu": 2,
-    "retenu": false,
-    "registre": "france",
-    "accroche": ""
+    "importance": 4,
+    "accroche": "SpaceX récupère les deux étages de Starship : la fusée réutilisable est-elle pour bientôt ?",
+    "horizon": "court",
+    "note_enjeu": 4,
+    "rationnel": "La question : SpaceX parviendra-t-elle à réutiliser rapidement les deux étages de Starship, ou les défis techniques et d'exploitation ralentiront-ils le rythme des vols ? L'issue est ouverte car le double rattrapage est une première, mais la réutilisation rapide nécessite des inspections, des réparations et des certifications. Le scénario favorable verrait un vol de démonstration de réutilisation d'ici 2027 ; le scénario stable, une réutilisation partielle ou retardée ; le scénario dégradé, un incident technique repoussant l'objectif. L'enjeu pour un lecteur français est la place de l'Europe dans la course à la réutilisation spatiale.",
+    "scenarios": {
+     "favorable": "SpaceX parvient à réutiliser les deux étages d'ici fin 2027, avec un vol de démonstration réussi. Le coût par lancement chute de 50 %.",
+     "stable": "La réutilisation est partielle : seul le booster est réutilisé, l'étage supérieur nécessite des modifications. Le rythme de vol reste de 4 à 6 par an.",
+     "degrade": "Un incident technique lors d'un vol suivant endommage un étage, repoussant l'objectif de réutilisation à 2029. Les coûts restent élevés."
+    },
+    "a_verifier": "Confirmer la date exacte du vol 16 et les déclarations de SpaceX sur le calendrier de réutilisation.",
+    "mots_cles": [
+     "SpaceX",
+     "Starship",
+     "double rattrapage",
+     "réutilisation",
+     "vol 16",
+     "Super Heavy",
+     "Texas"
+    ],
+    "contexte": "Le 22 décembre 2026, SpaceX a réussi le premier double rattrapage des deux étages de Starship lors du vol 16, depuis le Texas. Le booster Super Heavy et l'étage supérieur sont revenus sur le pas de tir. L'entreprise vise une réutilisation rapide pour réduire les coûts d'accès à l'espace.",
+    "motif_ecart": "",
+    "question": "SpaceX parviendra-t-elle à réutiliser rapidement les deux étages de Starship, ou les défis techniques et d'exploitation ralentiront-ils le rythme des vols ?",
+    "retenu": true,
+    "registre": "sciences"
    },
    "decision": "écarté",
-   "motif": "porte 6 : section « Actu. française » déjà approvisionnée (22 sujets en attente)",
-   "domaine": "france"
+   "motif": "porte 4 : doublon de « SpaceX attrape le booster de Starship : la fusée entièrement réutilisable est-elle pour bi »",
+   "domaine": "sciences"
   },
   {
    "id": "ebola-le-kenya-declare-la-fin-de-la-premiere-epidemie-du-vir",
@@ -609,202 +602,9 @@
    "domaine": "sciences"
   },
   {
-   "id": "menaces-sur-cuba-donald-trump-prepare-t-il-une-invasion-de-l",
+   "id": "guerre-en-ukraine-spacex-reconna-t-avoir-restreint-l-utilisa",
    "rang": 6,
-   "titre_brut": "Menaces sur Cuba : Donald Trump prépare-t-il une invasion de l’île ?",
-   "score": {
-    "couverture": 33.3,
-    "diversite": 7.5,
-    "profondeur": 20,
-    "fraicheur": 15,
-    "nouveaute": 8,
-    "total": 83.8
-   },
-   "theme": "etats-unis",
-   "saturation_theme": {
-    "theme": "etats-unis",
-    "editions_14j": 1
-   },
-   "registres_probables": [
-    "geopolitique",
-    "economie",
-    "france"
-   ],
-   "medias": [
-    "BFM TV",
-    "Eurotopics",
-    "Le Monde",
-    "RFI",
-    "RTBF"
-   ],
-   "pays": [
-    "BE",
-    "EU",
-    "FR"
-   ],
-   "familles": [
-    "actu",
-    "fond"
-   ],
-   "date_la_plus_recente": "2026-12-23T20:44:11+00:00",
-   "articles": [
-    {
-     "source": "RTBF (Belgique)",
-     "titre": "Menaces sur Cuba : Donald Trump prépare-t-il une invasion de l’île ?",
-     "lien": "https://www.rtbf.be/article/menaces-sur-cuba-donald-trump-prepare-t-il-une-invasion-de-l-ile-11834296",
-     "resume": "Interrogé le 18 décembre sur la possibilité de renverser les dirigeants de La Havane, Donald Trump avait répondu que...",
-     "image": "https://static-content.rtbf.be/article/image/770x433/d/a/8/ecdc343ba53e41149f3a9a69a522602a.jpg"
-    },
-    {
-     "source": "BFM TV",
-     "titre": "Cuba: les habitants inquiets concernant une éventuelle attaque américaine",
-     "lien": "https://www.bfmtv.com/international/video-cuba-les-habitants-inquiets-concernant-une-eventuelle-attaque-americaine_VN-202612230640.html",
-     "resume": "Le 22 décembre, Washington a mené des exercices militaires au large des côtes cubaine faisant craindre une éventuelle attaque américaine. À La Havane, les habitants oscillent entre résignation, défi et inquiétude.",
-     "image": "https://io-fsly-bfmtv.cdn.nextradiotv.com/7JFpWJHZqSi1y_RoqA0CLkTRXdk=/0x0:1280x720/800x0/images/Cuba-les-habitants-inquiets-concernant-une-eventuelle-attaque-americaine-2406677.jpg"
-    },
-    {
-     "source": "Eurotopics (revue de presse européenne)",
-     "titre": "Débat: Cuba : vers une attaque américaine ?",
-     "lien": "https://www.eurotopics.net/fr/369186/cuba-vers-une-attaque-americaine?pk_campaign=rss-fr&pk_kwd=2026-12-23",
-     "resume": "Les relations entre les Etats-Unis et Cuba sont très tendues depuis un certain temps déjà. Selon les médias américains, de hauts responsables de l'administration Trump auraient évoqué une éventuelle intervention militair"
-    }
-   ],
-   "dossier": {
-    "importance": 4,
-    "motif_ecart": "",
-    "question": "Les exercices militaires américains au large de Cuba et les déclarations de Donald Trump annoncent-ils une intervention militaire américaine à Cuba d'ici 2028 ?",
-    "scenarios": {
-     "favorable": "Les exercices restent une démonstration de force sans suite, les tensions s'apaisent par la diplomatie, et aucune intervention n'a lieu.",
-     "stable": "Les pressions américaines s'intensifient (sanctions, blocus renforcé) mais sans invasion, Cuba résiste économiquement et politiquement.",
-     "degrade": "Les États-Unis lancent une intervention militaire limitée ou une invasion, provoquant une crise internationale et une résistance cubaine."
-    },
-    "contexte": "Le 22 décembre 2026, Washington a mené des exercices militaires au large des côtes cubaines, suscitant des craintes d'attaque américaine. Selon des médias américains, de hauts responsables de l'administration Trump auraient évoqué une éventuelle invasion. Donald Trump a déclaré le week-end dernier envisager 'quelque chose de très spectaculaire et positif' à Cuba 'd'ici deux ans'.",
-    "rationnel": "La question : Les exercices militaires américains au large de Cuba et les déclarations de Donald Trump annoncent-ils une intervention militaire américaine à Cuba d'ici 2028 ? L'issue est ouverte car Washington mène des exercices le 22 décembre, des responsables américains évoquent une invasion, et Trump parle de 'quelque chose de très spectaculaire et positif' à Cuba d'ici deux ans, mais une intervention directe reste risquée et controversée. L'enjeu pour un lecteur français est la stabilité des Caraïbes et le précédent d'une intervention américaine unilatérale.",
-    "mots_cles": [
-     "Cuba",
-     "Donald Trump",
-     "exercices militaires américains",
-     "invasion Cuba",
-     "tensions USA-Cuba",
-     "La Havane",
-     "intervention militaire"
-    ],
-    "horizon": "moyen",
-    "a_verifier": "Confirmer la date et la nature exacte des exercices américains. Vérifier les déclarations de Trump et des responsables américains.",
-    "doublon_de": null,
-    "note_enjeu": 4,
-    "retenu": true,
-    "registre": "geopolitique",
-    "accroche": "Exercices américains près de Cuba : une invasion se prépare-t-elle ?"
-   },
-   "decision": "écarté",
-   "motif": "porte 4 : doublon de « Les exercices américains près de Cuba annoncent-ils une invasion ? »",
-   "domaine": "geopolitique"
-  },
-  {
-   "id": "russian-strikes-kill-at-least-20-across-ukraine-before-chris",
-   "rang": 7,
-   "titre_brut": "Russian strikes kill at least 20 across Ukraine before Christmas ceasefire",
-   "score": {
-    "couverture": 40.0,
-    "diversite": 10.0,
-    "profondeur": 0,
-    "fraicheur": 15,
-    "nouveaute": 15,
-    "total": 80.0
-   },
-   "theme": "russie-ukraine",
-   "saturation_theme": {
-    "theme": "russie-ukraine",
-    "editions_14j": 0
-   },
-   "registres_probables": [
-    "geopolitique",
-    "economie"
-   ],
-   "medias": [
-    "Al Jazeera",
-    "BBC",
-    "Deutsche Welle",
-    "Financial Times",
-    "Hindustan Times",
-    "Korea Times",
-    "Kyiv Independent",
-    "NDTV",
-    "Sky News",
-    "South China Morning Post",
-    "Straits Times",
-    "The Globe and Mail",
-    "The Guardian",
-    "The Hindu",
-    "Washington Post"
-   ],
-   "pays": [
-    "CA",
-    "DE",
-    "GB",
-    "HK",
-    "IN",
-    "KR",
-    "QA",
-    "SG",
-    "UA",
-    "US"
-   ],
-   "familles": [
-    "actu"
-   ],
-   "date_la_plus_recente": "2026-12-24T03:57:03+00:00",
-   "articles": [
-    {
-     "source": "Al Jazeera",
-     "titre": "Russian strikes kill at least 20 across Ukraine before Christmas ceasefire",
-     "lien": "https://www.aljazeera.com/news/2026/12/23/russian-strikes-kill-at-least-7-in-kyiv-hours-before-christmas-ceasefire?traffic_source=rss",
-     "resume": "Canada summons Moscow's ambassador after a Russian drone hit a Canadian diplomatic residential building in Kyiv."
-    },
-    {
-     "source": "BBC News",
-     "titre": "Two-day Christmas ceasefire between Ukraine and Russia begins",
-     "lien": "https://www.bbc.co.uk/news/articles/c9m228j70d4go?at_medium=RSS&at_campaign=rss",
-     "resume": "Ukrainians are hoping the first nationwide truce since the spring will bring some relief at the end of another year of war.",
-     "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/df9c/live/76a57e50-fee1-11f1-9964-5fae67907ab3.jpg"
-    },
-    {
-     "source": "BBC World",
-     "titre": "Russian strikes kill at least 14 in Ukraine as Christmas ceasefire approaches",
-     "lien": "https://www.bbc.co.uk/news/articles/cqgkk722013zo?at_medium=RSS&at_campaign=rss",
-     "resume": "Those killed include a mother and her two daughters in Zaporizhzhia, as a sustained attack on Kyiv cut power to thousands.",
-     "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/0cfd/live/29ff7320-feec-11f1-83aa-1be806eb3ef7.jpg"
-    }
-   ],
-   "dossier": {
-    "importance": 4,
-    "motif_ecart": "Sujet déjà traité dans la file : 'Les frappes russes avant la trêve de Noël peuvent-elles faire échouer le cessez-le-feu ?' et 'La trêve de Noël en Ukraine peut-elle durer au-delà des fêtes et ouvrir des négociations ?'",
-    "question": "",
-    "scenarios": {
-     "favorable": "",
-     "stable": "",
-     "degrade": ""
-    },
-    "contexte": "",
-    "rationnel": "",
-    "mots_cles": [],
-    "horizon": "",
-    "a_verifier": "",
-    "doublon_de": null,
-    "note_enjeu": 3,
-    "retenu": false,
-    "registre": "geopolitique",
-    "accroche": ""
-   },
-   "decision": "écarté",
-   "motif": "porte 2 : Sujet déjà traité dans la file : 'Les frappes russes avant la trêve de Noël peuvent-elles faire échouer le cessez-le-feu ?' et 'La trêve de Noël en Ukraine peut-elle durer au-delà des fêtes et ouvrir des négociations ?'",
-   "domaine": "geopolitique"
-  },
-  {
-   "id": "guerre-en-ukraine-spacex-s-explique-sur-les-limitations-de-s",
-   "rang": 8,
-   "titre_brut": "Guerre en Ukraine: SpaceX s'explique sur les limitations de son système satellitaire Starlink",
+   "titre_brut": "Guerre en Ukraine: SpaceX reconnaît avoir restreint l'utilisation de Starlink par les forces ukrainiennes, avant d'assouplir certaines limitations face aux attaques russes",
    "score": {
     "couverture": 40.0,
     "diversite": 10.0,
@@ -827,26 +627,30 @@
     "Al Jazeera",
     "Ars Technica",
     "BBC",
-    "Financial Times",
-    "Frandroid",
+    "BFM",
+    "BFM TV",
     "Hindustan Times",
     "Japan Times",
     "Korea Times",
     "Kyiv Independent",
     "La Libre",
-    "NDTV",
     "New York Times",
+    "RTE",
     "South China Morning Post",
     "Straits Times",
+    "Sydney Morning Herald",
     "The Guardian",
+    "The Hindu",
     "The Verge",
     "Washington Post"
    ],
    "pays": [
+    "AU",
     "BE",
     "FR",
     "GB",
     "HK",
+    "IE",
     "IN",
     "JP",
     "KR",
@@ -858,41 +662,42 @@
    "familles": [
     "actu"
    ],
-   "date_la_plus_recente": "2026-12-24T03:57:03+00:00",
+   "date_la_plus_recente": "2026-12-24T05:57:03+00:00",
    "articles": [
     {
-     "source": "BBC News",
-     "titre": "Musk's SpaceX says it restricted Starlink in Ukraine over drone use",
-     "lien": "https://www.bbc.co.uk/news/articles/cxyvv777r1rdo?at_medium=RSS&at_campaign=rss",
-     "resume": "In a statement, the company justified its decision by claiming Ukraine had engaged in \"extensive\" unauthorised drone activity.",
-     "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/e206/live/38cbdfb0-ff14-11f1-83aa-1be806eb3ef7.jpg"
+     "source": "The Guardian — monde",
+     "titre": "SpaceX says it slowed Starlink in Ukraine over unauthorised drone use",
+     "lien": "https://www.theguardian.com/science/2026/dec/23/spacex-starlink-ukraine-drone-use",
+     "resume": "At issue is the distinction between Starlink, a commercial internet service, and Starshield, a military service SpaceX said it imposed speed ⁠limits on Ukraine’s access to Starlink ⁠satellite internet in October over sus",
+     "image": "https://i.guim.co.uk/img/media/80709232d9f5dcffe5fe66d5f0f775aef8eea084/768_547_4474_3578/master/4474.jpg?width=140&quality=85&auto=format&fit=max&s=da2a8f1359095a5a0299fc629d28350b"
     },
     {
-     "source": "BBC World",
-     "titre": "Musk's SpaceX says it restricted Starlink in Ukraine over drone use",
-     "lien": "https://www.bbc.co.uk/news/articles/cxyvv777r1rdo?at_medium=RSS&at_campaign=rss",
-     "resume": "In a statement, the company justified its decision by claiming Ukraine had engaged in \"extensive\" unauthorised drone activity.",
-     "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/e206/live/38cbdfb0-ff14-11f1-83aa-1be806eb3ef7.jpg"
+     "source": "New York Times — économie",
+     "titre": "SpaceX Says It Throttled Starlink in Ukraine Over Drone Use",
+     "lien": "https://www.nytimes.com/2026/12/23/business/spacex-starlink-ukraine-drones.html",
+     "resume": "Elon Musk’s rocket company acknowledged it set limits on Ukrainian use of its satellite internet after discovering the service was being used to deploy military drones.",
+     "image": "https://static01.nyt.com/images/2026/12/23/multimedia/23biz-spacex-ukraine-vgtw/23biz-spacex-ukraine-vgtw-mediumSquareAt3X.jpg"
     },
     {
-     "source": "BBC — science",
-     "titre": "Musk's SpaceX says it restricted Starlink in Ukraine over drone use",
-     "lien": "https://www.bbc.co.uk/news/articles/cxyvv777r1rdo?at_medium=RSS&at_campaign=rss",
-     "resume": "In a statement, the company justified its decision by claiming Ukraine had engaged in \"extensive\" unauthorised drone activity.",
-     "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/e206/live/38cbdfb0-ff14-11f1-83aa-1be806eb3ef7.jpg"
+     "source": "Washington Post — monde",
+     "titre": "SpaceX acknowledges limiting Starlink in Ukraine, cites unauthorized drone use",
+     "lien": "https://www.washingtonpost.com/world/2026/12/23/spacex-acknowledges-limiting-starlink-ukraine-cites-unauthorized-drone-use/",
+     "resume": "The rocket maker and satellite internet service had received backlash for the restrictions."
     }
    ],
    "dossier": {
+    "doublon_de": null,
     "importance": 4,
-    "motif_ecart": "",
-    "question": "La décision de SpaceX de restreindre Starlink en Ukraine pour usage de drones peut-elle conduire à une renégociation des contrats, un durcissement des restrictions, ou un contournement par Kyiv d'ici fin 2027 ?",
+    "accroche": "SpaceX limite Starlink en Ukraine : la guerre des drones va-t-elle changer les règles d'usage militaire du spatial ?",
+    "horizon": "court",
+    "note_enjeu": 4,
+    "rationnel": "La question : SpaceX va-t-il maintenir, durcir ou assouplir ses restrictions sur Starlink en Ukraine, et comment cela affectera-t-il l'équilibre militaire entre Kiev et Moscou d'ici fin 2027 ? L'issue est ouverte car SpaceX a reconnu avoir imposé des limites de débit en octobre 2026 pour empêcher l'usage militaire non autorisé, mais a depuis assoupli certaines restrictions face aux attaques russes. La distinction entre Starlink (service commercial) et Starshield (service militaire) n'est pas tranchée, et les termes contractuels restent flous. L'enjeu pour un lecteur français : la dépendance de l'Ukraine à une infrastructure privée américaine soulève des questions de souveraineté et de sécurité européenne.",
     "scenarios": {
-     "favorable": "Un accord est signé entre SpaceX et l'Ukraine d'ici juin 2027, autorisant un usage militaire limité de Starlink sous supervision, avec des audits mensuels. Le débit reste stable pour les opérations civiles.",
-     "stable": "Les restrictions actuelles restent en place jusqu'à fin 2027, sans accord formel. L'Ukraine utilise des solutions de contournement (terminaux non tracés) mais subit des pertes de connectivité ponctuelles.",
-     "degrade": "SpaceX coupe totalement Starlink en Ukraine d'ici mars 2027, invoquant des violations répétées. L'Ukraine se tourne vers des alternatives (OneWeb, réseaux terrestres) avec une perte de capacité de 40 % selon les experts."
+     "favorable": "SpaceX et l'Ukraine trouvent un accord clair : Starlink reste ouvert sans restriction pour les usages défensifs, et Starshield est déployé pour les opérations offensives, renforçant la capacité ukrainienne à contrer les attaques russes.",
+     "stable": "SpaceX maintient des restrictions partielles, avec des négociations continues. L'Ukraine utilise Starlink sous surveillance, sans changement majeur dans l'équilibre militaire.",
+     "degrade": "SpaceX durcit les restrictions ou coupe l'accès à Starlink pour les zones de combat, forçant l'Ukraine à chercher des alternatives moins performantes, affaiblissant sa défense face aux offensives russes."
     },
-    "contexte": "Le 23 décembre 2026, SpaceX a confirmé avoir imposé des limitations de vitesse à l'accès ukrainien à Starlink, invoquant une utilisation 'extensive' non autorisée par des drones. L'Ukraine utilise Starlink depuis 2022 pour ses communications militaires et civiles. SpaceX distingue Starlink (service commercial) de Starshield (service militaire). Les frappes russes avant la trêve de Noël ont tué au moins 20 personnes.",
-    "rationnel": "La question : La décision de SpaceX de restreindre Starlink en Ukraine pour usage de drones peut-elle conduire à une renégociation des contrats, un durcissement des restrictions, ou un contournement par Kyiv d'ici fin 2027 ? L'issue est ouverte car SpaceX justifie ses limitations par une clause d'usage non autorisé (drones), tandis que l'Ukraine dépend de Starlink pour ses opérations militaires. Les forces en présence incluent SpaceX (Elon Musk), le gouvernement ukrainien, et les États-Unis (financeur). Un scénario favorable verrait un accord encadrant l'usage militaire ; un stable maintiendrait les restrictions actuelles ; un dégradé pourrait voir une rupture ou un contournement massif. L'enjeu pour un lecteur français est la dépendance technologique dans les conflits modernes et le précédent pour d'autres pays européens.",
+    "a_verifier": "Vérifier les termes exacts du contrat entre SpaceX et l'Ukraine, les dates précises des restrictions et assouplissements, et les capacités de Starshield.",
     "mots_cles": [
      "SpaceX",
      "Starlink",
@@ -900,110 +705,22 @@
      "drones",
      "Starshield",
      "Elon Musk",
-     "restrictions",
-     "guerre"
+     "guerre",
+     "restrictions"
     ],
-    "horizon": "court",
-    "a_verifier": "Vérifier le nombre exact de terminaux Starlink en Ukraine, la date précise des restrictions, et les alternatives disponibles (OneWeb, satellites gouvernementaux).",
-    "doublon_de": null,
-    "note_enjeu": 4,
+    "contexte": "Le 23 décembre 2026, SpaceX a reconnu avoir imposé des limites de vitesse à l'utilisation de Starlink par les forces ukrainiennes en octobre, après avoir découvert que le service était utilisé pour déployer des drones militaires. L'entreprise affirme que l'Ukraine a violé les termes contractuels, mais Kiev nie avoir été informée de cette restriction. SpaceX a depuis assoupli certaines limitations face aux attaques russes. La distinction entre Starlink, service commercial, et Starshield, service militaire, est au cœur du différend.",
+    "motif_ecart": "",
+    "question": "SpaceX va-t-il maintenir, durcir ou assouplir ses restrictions sur Starlink en Ukraine, et comment cela affectera-t-il l'équilibre militaire entre Kiev et Moscou d'ici fin 2027 ?",
     "retenu": true,
-    "registre": "geopolitique",
-    "accroche": "SpaceX limite Starlink en Ukraine : la guerre des drones va-t-elle changer les règles du jeu ?"
-   },
-   "decision": "ajouté",
-   "motif": "",
-   "domaine": "geopolitique"
-  },
-  {
-   "id": "sheikh-hasina-has-finalised-date-route-of-her-bangladesh-hom",
-   "rang": 9,
-   "titre_brut": "Sheikh Hasina Has Finalised Date, Route Of Her Bangladesh Homecoming: Aide",
-   "score": {
-    "couverture": 40.0,
-    "diversite": 10.0,
-    "profondeur": 0,
-    "fraicheur": 15,
-    "nouveaute": 15,
-    "total": 80.0
-   },
-   "theme": null,
-   "saturation_theme": {
-    "theme": null,
-    "editions_14j": 0
-   },
-   "registres_probables": [
-    "geopolitique",
-    "economie"
-   ],
-   "medias": [
-    "Dawn",
-    "Deutsche Welle",
-    "Hindustan Times",
-    "NDTV",
-    "South China Morning Post",
-    "The Guardian"
-   ],
-   "pays": [
-    "DE",
-    "GB",
-    "HK",
-    "IN",
-    "PK"
-   ],
-   "familles": [
-    "actu"
-   ],
-   "date_la_plus_recente": "2026-12-24T09:17:04+05:30",
-   "articles": [
-    {
-     "source": "NDTV (Inde)",
-     "titre": "Sheikh Hasina Has Finalised Date, Route Of Her Bangladesh Homecoming: Aide",
-     "lien": "https://www.ndtv.com/world-news/sheikh-hasina-has-finalised-date-route-of-her-bangladesh-homecoming-aide-12506611#publisher=newsstand",
-     "resume": "Despite facing a death sentence, the former prime minister has \"expressed her determination and outlined plans\" for a \"homecoming\" via the Benapole-Petrapole land crossing, the aide, Abu Obaidha Arin, said.",
-     "image": "https://c.ndtvimg.com/2026-12/55t6ladd6_sheikh-hasina_625x300_23_December_26.png?im=FitAndFill,algorithm=dnn,width=1280,height=720"
-    },
-    {
-     "source": "The Guardian — monde",
-     "titre": "Ousted Bangladesh PM Sheikh Hasina plans to return home on Saturday, her aide says",
-     "lien": "https://www.theguardian.com/world/2026/dec/24/ousted-bangladesh-pm-sheikh-hasina-to-return-home",
-     "resume": "Hasina was sentenced to death in absentia for crimes against humanity over a crackdown on protesters in 2024 Fugitive Bangladeshi former prime minister Sheikh Hasina will return home from exile on Saturday by crossing ov",
-     "image": "https://i.guim.co.uk/img/media/f7dc7d9310ae1e8759de2d42ccda5097c43a7a22/376_0_3945_3156/master/3945.jpg?width=140&quality=85&auto=format&fit=max&s=ff5272e82085e24b6fdf49ddc094a4e0"
-    },
-    {
-     "source": "Deutsche Welle",
-     "titre": "India-Bangladesh ties turn icy as ​Sheikh Hasina plans return",
-     "lien": "https://www.dw.com/en/india-bangladesh-ties-turn-icy-as-​sheikh-hasina-plans-return/live-80283622?maca=en-rss-en-all-1573-rdf",
-     "resume": "Sheikh Hasina says she will return to Bangladesh between December 25 and 27. Meanwhile, rescue operations continue in the aftermath of the coal mine blast in West Bengal."
-    }
-   ],
-   "dossier": {
-    "importance": 4,
-    "motif_ecart": "Sujet déjà traité dans la file : 'Sheikh Hasina annonce son retour au Bangladesh : le pays peut-il éviter une guerre civile ?'",
-    "question": "",
-    "scenarios": {
-     "favorable": "",
-     "stable": "",
-     "degrade": ""
-    },
-    "contexte": "",
-    "rationnel": "",
-    "mots_cles": [],
-    "horizon": "",
-    "a_verifier": "",
-    "doublon_de": null,
-    "note_enjeu": 3,
-    "retenu": false,
-    "registre": "geopolitique",
-    "accroche": ""
+    "registre": "geopolitique"
    },
    "decision": "écarté",
-   "motif": "porte 2 : Sujet déjà traité dans la file : 'Sheikh Hasina annonce son retour au Bangladesh : le pays peut-il éviter une guerre civile ?'",
+   "motif": "porte 4 : doublon de « SpaceX limite Starlink en Ukraine : la guerre des drones va-t-elle changer les règles du j »",
    "domaine": "geopolitique"
   },
   {
    "id": "pantin-un-homme-defenestre-les-jumelles-de-3-mois-de-son-ex-",
-   "rang": 10,
+   "rang": 7,
    "titre_brut": "Pantin : Un homme défenestre les jumelles de 3 mois de son ex-compagne, leur pronostic vital engagé",
    "score": {
     "couverture": 40.0,
@@ -1019,12 +736,10 @@
     "editions_14j": 0
    },
    "registres_probables": [
-    "geopolitique",
-    "france"
+    "geopolitique"
    ],
    "medias": [
     "20 Minutes",
-    "BFM TV",
     "Channel NewsAsia",
     "France Info",
     "Hindustan Times",
@@ -1043,7 +758,7 @@
    "familles": [
     "actu"
    ],
-   "date_la_plus_recente": "2026-12-24T09:14:36+05:30",
+   "date_la_plus_recente": "2026-12-24T06:40:04+01:00",
    "articles": [
     {
      "source": "20 Minutes",
@@ -1053,17 +768,17 @@
      "image": "https://img.20mn.fr/S96VQFsITdS4mZL6vTi-USk/1200x768_marseille-france-26-08-2026-des-policiers-legistes-travaillent-toute-la-nuit-dans-le-quartier-du-panier-a-marseille-a-la-suite-d-une-tentative-d-incendie-criminel-presumee-dans-un-restaurant-les-enqueteurs-examinent-les-lieux-documentent-les-traces-et-collectent-d-eventuelles-preuves-dans-le-cadre-de-l-enquete-judiciaire-sur-les-circonstances-de-la-tentative-d-incendie-l-intervention-met-en-lumiere-le-travail-medico-legal-meticuleux-effectue-la-nuit-pour-preserver-documenter-et-recueillir-des-preuves-a-la-suite-d-une-tentative-d-incendie-criminel-presumee-biau-christine-sipa-26386-credit-christine-biau-sipa-2609211201"
     },
     {
-     "source": "Libération",
-     "titre": "Pantin : un homme défenestre les jumelles de 3 mois de son ex-compagne",
-     "lien": "https://www.liberation.fr/societe/police-justice/pantin-un-homme-defenestre-les-jumelles-de-3-mois-de-son-ex-compagne-20261223_KBM4HJKLHZHAFIR6WWRDSYMPIY/",
-     "resume": "Les bébés dont le pronostic vital est engagé, ont été jetés du troisième étage d’un immeuble dans la commune de Seine-Saint-Denis. L’auteur, passé à tabac par des témoins, a été hospitalisé, grièvement blessé."
+     "source": "South China Morning Post",
+     "titre": "Man in France allegedly throws twin babies from third-floor window",
+     "lien": "https://www.scmp.com/news/world/europe/article/3379184/man-france-allegedly-throws-twin-babies-third-floor-window",
+     "resume": "A man allegedly threw his former partner’s three-month-old twin girls out of the third-floor window of a flat in a Paris suburb on Wednesday, prosecutors and sources said, leaving the infants fighting for their lives. Th",
+     "image": "https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/24/5831c9a2-9c35-4b5c-bb10-043220dc5cb9_e3c2629e.jpg?itok=fpkA_rMs&v=1798077262"
     },
     {
-     "source": "France Info",
-     "titre": "Un homme défenestre les jumelles de 3 mois de son ex-compagne à Pantin, leur pronostic vital engagé",
-     "lien": "https://www.franceinfo.fr/faits-divers/un-homme-defenestre-les-jumelles-de-3-mois-de-son-ex-compagne-a-pantin-leur-pronostic-vital-engage_8342003.html#xtor=RSS-3-[lestitres]",
-     "resume": "L'homme, pris à partie par les habitants du quartier et grièvement blessé, a été hospitalisé.",
-     "image": "https://www.franceinfo.fr/pictures/mml0z8OxU_1raeDoJxjVwYRzqhA/0x0:6000x3375/432x243/filters:format(jpg)/2026/12/23/6b2c2704b4950438080535.jpg"
+     "source": "Straits Times",
+     "titre": "Man throws twin babies from third-floor apartment window in Paris suburb",
+     "lien": "https://www.straitstimes.com/world/europe/man-throws-twin-babies-from-third-floor-apartment-window-in-paris-suburb",
+     "resume": "The man was reportedly beaten up by witnesses who saw what had happened."
     }
    ],
    "dossier": {
@@ -1091,9 +806,9 @@
    "domaine": null
   },
   {
-   "id": "ukraine-apres-une-journee-de-frappes-russes-massives-la-trev",
-   "rang": 11,
-   "titre_brut": "Ukraine : après une journée de frappes russes massives, la trêve de Noël a commencé",
+   "id": "land-or-air-saturday-or-sunday-suspense-over-sheikh-hasina-s",
+   "rang": 8,
+   "titre_brut": "Land Or Air, Saturday Or Sunday? Suspense Over Sheikh Hasina's Homecoming",
    "score": {
     "couverture": 40.0,
     "diversite": 10.0,
@@ -1102,86 +817,93 @@
     "nouveaute": 15,
     "total": 80.0
    },
-   "theme": "russie-ukraine",
+   "theme": null,
    "saturation_theme": {
-    "theme": "russie-ukraine",
+    "theme": null,
     "editions_14j": 0
    },
    "registres_probables": [
-    "geopolitique"
+    "geopolitique",
+    "economie"
    ],
    "medias": [
-    "20 Minutes",
-    "Channel NewsAsia",
-    "France 24",
-    "Le Devoir",
-    "RTE",
-    "RTS",
-    "Radio-Canada",
+    "Dawn",
+    "Deutsche Welle",
+    "Hindustan Times",
+    "NDTV",
+    "South China Morning Post",
+    "The Guardian",
     "The Hindu"
    ],
    "pays": [
-    "CA",
-    "CH",
-    "FR",
-    "IE",
+    "DE",
+    "GB",
+    "HK",
     "IN",
-    "SG"
+    "PK"
    ],
    "familles": [
     "actu"
    ],
-   "date_la_plus_recente": "2026-12-24T02:33:40+00:00",
+   "date_la_plus_recente": "2026-12-24T10:07:13+05:30",
    "articles": [
     {
-     "source": "France 24",
-     "titre": "Ukraine : après une journée de frappes russes massives, la trêve de Noël a commencé",
-     "lien": "https://www.france24.com/fr/europe/20261223-ukraine-russie-debut-treve-noel-frappes-russes-massives-poutine-zelensky",
-     "resume": "La Russie et l'Ukraine ont entamé mercredi soir le premier de trois cessez-le-feu de 48 heures prévus pendant les fêtes de fin d'année, après des frappes russes qui ont fait au moins douze morts et privé 330 000 foyers d",
-     "image": "https://s.france24.com/media/display/632d86fc-ff21-11f1-ab8a-93f4f5b28d02/w:1024/p:16x9/AP26357591865393.jpg"
+     "source": "NDTV (Inde)",
+     "titre": "Land Or Air, Saturday Or Sunday? Suspense Over Sheikh Hasina's Homecoming",
+     "lien": "https://www.ndtv.com/world-news/sheikh-hasina-has-finalised-date-route-of-her-bangladesh-homecoming-aide-12506611#publisher=newsstand",
+     "resume": "Despite facing a death sentence, the former prime minister has \"expressed her determination and outlined plans\" for a \"homecoming\" via the Benapole-Petrapole land crossing, the aide, Abu Obaidha Arin, said.",
+     "image": "https://c.ndtvimg.com/2026-12/55t6ladd6_sheikh-hasina_625x300_23_December_26.png?im=FitAndFill,algorithm=dnn,width=1280,height=720"
     },
     {
-     "source": "France 24 — Europe",
-     "titre": "Ukraine : après une journée de frappes russes massives, la trêve de Noël a commencé",
-     "lien": "https://www.france24.com/fr/europe/20261223-ukraine-russie-debut-treve-noel-frappes-russes-massives-poutine-zelensky",
-     "resume": "La Russie et l'Ukraine ont entamé mercredi soir le premier de trois cessez-le-feu de 48 heures prévus pendant les fêtes de fin d'année, après des frappes russes qui ont fait au moins douze morts et privé 330 000 foyers d",
-     "image": "https://s.france24.com/media/display/632d86fc-ff21-11f1-ab8a-93f4f5b28d02/w:1024/p:16x9/AP26357591865393.jpg"
+     "source": "The Guardian — monde",
+     "titre": "Ousted Bangladesh PM Sheikh Hasina plans to return home on Saturday, her aide says",
+     "lien": "https://www.theguardian.com/world/2026/dec/24/ousted-bangladesh-pm-sheikh-hasina-to-return-home",
+     "resume": "Hasina was sentenced to death in absentia for crimes against humanity over a crackdown on protesters in 2024 Fugitive Bangladeshi former prime minister Sheikh Hasina will return home from exile on Saturday by crossing ov",
+     "image": "https://i.guim.co.uk/img/media/f7dc7d9310ae1e8759de2d42ccda5097c43a7a22/376_0_3945_3156/master/3945.jpg?width=140&quality=85&auto=format&fit=max&s=ff5272e82085e24b6fdf49ddc094a4e0"
     },
     {
-     "source": "France 24 — Europe",
-     "titre": "Kiev frappée par la Russie juste avant la trêve de Noël",
-     "lien": "https://www.france24.com/fr/vid%C3%A9o/20261223-kiev-frapp%C3%A9e-par-la-russie-juste-avant-la-tr%C3%AAve-de-no%C3%ABl",
-     "resume": "Au cours de la nuit de mardi à mercredi, la Russie a tiré plusieurs vagues de missiles sur l'Ukraine, faisant au moins deux morts à Kiev et provoquant d'importantes coupures de courant. Cette attaque s'est produite à que",
-     "image": "https://s.france24.com/media/display/f916d020-fecb-11f1-82c5-216aed18483f/w:1024/p:16x9/vignette-kiev.png"
+     "source": "Deutsche Welle",
+     "titre": "India-Bangladesh ties turn icy as ​Sheikh Hasina plans return",
+     "lien": "https://www.dw.com/en/india-bangladesh-ties-turn-icy-as-​sheikh-hasina-plans-return/live-80283622?maca=en-rss-en-all-1573-rdf",
+     "resume": "Sheikh Hasina says she will return to Bangladesh between December 25 and 27. Meanwhile, rescue operations continue in the aftermath of the coal mine blast in West Bengal."
     }
    ],
    "dossier": {
-    "importance": 4,
-    "motif_ecart": "Sujet déjà traité dans la file : 'La trêve de Noël en Ukraine peut-elle durer au-delà des fêtes et ouvrir des négociations ?' et 'Les frappes russes avant la trêve de Noël peuvent-elles faire échouer le cessez-le-feu ?'",
-    "question": "",
-    "scenarios": {
-     "favorable": "",
-     "stable": "",
-     "degrade": ""
-    },
-    "contexte": "",
-    "rationnel": "",
-    "mots_cles": [],
-    "horizon": "",
-    "a_verifier": "",
     "doublon_de": null,
-    "note_enjeu": 3,
-    "retenu": false,
-    "registre": "geopolitique",
-    "accroche": ""
+    "importance": 4,
+    "accroche": "Sheikh Hasina annonce son retour au Bangladesh : le pays peut-il éviter une guerre civile ?",
+    "horizon": "court",
+    "note_enjeu": 4,
+    "rationnel": "La question : Le retour annoncé de l'ancienne Première ministre Sheikh Hasina au Bangladesh le 26 décembre 2026 va-t-il déclencher une confrontation violente, un statu quo tendu, ou une résolution politique d'ici fin janvier 2027 ? L'issue est ouverte car Hasina, condamnée à mort par contumace pour crimes contre l'humanité, prévoit de rentrer par la frontière terrestre depuis l'Inde, tandis que le gouvernement bangladais qualifie l'initiative de « drame politique ». Les forces en présence sont polarisées : ses partisans pourraient se mobiliser massivement, et les autorités pourraient tenter de l'arrêter. L'enjeu pour un lecteur français : la stabilité du Bangladesh, septième pays le plus peuplé du monde, a des répercussions sur les flux migratoires et les équilibres régionaux en Asie du Sud.",
+    "scenarios": {
+     "favorable": "Hasina est arrêtée à son arrivée et un procès transparent s'ouvre, apaisant les tensions et renforçant l'État de droit au Bangladesh.",
+     "stable": "Hasina reste en Inde ou reporte son retour, maintenant le statu quo avec des tensions latentes mais sans affrontement immédiat.",
+     "degrade": "Hasina franchit la frontière, ses partisans et les forces de l'ordre s'affrontent, provoquant des violences massives et une crise humanitaire."
+    },
+    "a_verifier": "Vérifier la date exacte du retour, la position officielle du Bangladesh sur l'arrestation, et les préparatifs sécuritaires à la frontière.",
+    "mots_cles": [
+     "Sheikh Hasina",
+     "Bangladesh",
+     "retour",
+     "26 décembre",
+     "condamnation à mort",
+     "Inde",
+     "frontière",
+     "Benapole"
+    ],
+    "contexte": "Le 23 décembre 2026, un proche conseiller de Sheikh Hasina a annoncé son retour au Bangladesh le 26 décembre, par voie terrestre via le poste-frontière de Benapole-Petrapole. Hasina, exilée en Inde depuis sa destitution, a été condamnée à mort par contumace pour crimes contre l'humanité liés à la répression des manifestations de 2024. Le gouvernement bangladais a qualifié l'annonce de « drame politique » et n'a pas précisé s'il l'arrêterait à son arrivée.",
+    "motif_ecart": "",
+    "question": "Le retour annoncé de l'ancienne Première ministre Sheikh Hasina au Bangladesh le 26 décembre 2026 va-t-il déclencher une confrontation violente, un statu quo tendu, ou une résolution politique d'ici fin janvier 2027 ?",
+    "retenu": true,
+    "registre": "geopolitique"
    },
    "decision": "écarté",
-   "motif": "porte 2 : Sujet déjà traité dans la file : 'La trêve de Noël en Ukraine peut-elle durer au-delà des fêtes et ouvrir des négociations ?' et 'Les frappes russes avant la trêve de Noël peuvent-elles faire échouer le cessez-le-feu ?'",
+   "motif": "porte 4 : doublon de « Sheikh Hasina annonce son retour au Bangladesh : le pays peut-il éviter une guerre civile  »",
    "domaine": "geopolitique"
   },
   {
    "id": "hezbollah-supporters-disrupt-beirut-airport-access-as-protes",
-   "rang": 12,
+   "rang": 9,
    "titre_brut": "Hezbollah supporters disrupt Beirut airport access as protests intensify",
    "score": {
     "couverture": 40.0,
@@ -1222,13 +944,6 @@
    "date_la_plus_recente": "2026-12-23T16:56:28+00:00",
    "articles": [
     {
-     "source": "BBC News",
-     "titre": "Hezbollah supporters disrupt Beirut airport access as protests intensify",
-     "lien": "https://www.bbc.co.uk/news/articles/cme33zrnk2ero?at_medium=RSS&at_campaign=rss",
-     "resume": "Protesters in Beirut block roads, disrupting access to the city's airport, as demonstrations against the disarmament of Hezbollah intensify.",
-     "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/3344/live/25e24000-febb-11f1-b629-6b90790b66f4.jpg"
-    },
-    {
      "source": "BBC World",
      "titre": "Hezbollah supporters disrupt Beirut airport access as protests intensify",
      "lien": "https://www.bbc.co.uk/news/articles/cme33zrnk2ero?at_medium=RSS&at_campaign=rss",
@@ -1241,6 +956,12 @@
      "lien": "https://www.bbc.co.uk/news/articles/cme33zrnk2ero?at_medium=RSS&at_campaign=rss",
      "resume": "Protesters in Beirut block roads, disrupting access to the city's airport, as demonstrations against the disarmament of Hezbollah intensify.",
      "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/3344/live/25e24000-febb-11f1-b629-6b90790b66f4.jpg"
+    },
+    {
+     "source": "Euronews",
+     "titre": "Lebanon's PM criticises Hezbollah supporters for blocking Beirut roads as protests against disarmament grow",
+     "lien": "https://www.euronews.com/2026/12/23/lebanons-pm-criticises-hezbollah-supporters-for-blocking-beirut-roads-as-protests-against-",
+     "resume": "The protests began on 1 December after a government decision to refer the seizure of half a tonne of Hezbollah explosives to Lebanon's top exceptional criminal court, which handles national security crimes."
     }
    ],
    "dossier": {
@@ -1268,108 +989,8 @@
    "domaine": "geopolitique"
   },
   {
-   "id": "la-finlande-a-abattu-un-objet-volant-en-provenance-de-russie",
-   "rang": 13,
-   "titre_brut": "La Finlande a abattu un «objet volant» en provenance de Russie",
-   "score": {
-    "couverture": 40.0,
-    "diversite": 10.0,
-    "profondeur": 0,
-    "fraicheur": 15,
-    "nouveaute": 15,
-    "total": 80.0
-   },
-   "theme": "russie-ukraine",
-   "saturation_theme": {
-    "theme": "russie-ukraine",
-    "editions_14j": 0
-   },
-   "registres_probables": [
-    "geopolitique",
-    "economie"
-   ],
-   "medias": [
-    "BBC",
-    "Euractiv",
-    "Euronews",
-    "France Info",
-    "La Libre",
-    "Le Devoir",
-    "Le Monde",
-    "Libération",
-    "RFI",
-    "South China Morning Post"
-   ],
-   "pays": [
-    "BE",
-    "CA",
-    "EU",
-    "FR",
-    "GB",
-    "HK"
-   ],
-   "familles": [
-    "actu"
-   ],
-   "date_la_plus_recente": "2026-12-23T16:54:36+00:00",
-   "articles": [
-    {
-     "source": "Le Devoir (Québec)",
-     "titre": "La Finlande a abattu un «objet volant» en provenance de Russie",
-     "lien": "https://www.ledevoir.com/monde/europe/1034579/finlande-abattu-drone-presume-centre-pays",
-     "resume": "L’engin sans pilote a franchi la frontière orientale avant d’être abattu par des chasseurs F/A-18."
-    },
-    {
-     "source": "BBC World",
-     "titre": "Finland says unmanned object shot down after crossing eastern border with Russia",
-     "lien": "https://www.bbc.co.uk/news/articles/cw200m0pekdro?at_medium=RSS&at_campaign=rss",
-     "resume": "Officials said the object was likely an unmanned aircraft or missile, but refused to say on whether it had been fired from Russia.",
-     "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/4382/live/facc99a0-fee3-11f1-9f6b-0f12987c0a22.jpg"
-    },
-    {
-     "source": "South China Morning Post",
-     "titre": "Finnish fighter jet shoots down unmanned object that crossed border",
-     "lien": "https://www.scmp.com/news/world/europe/article/3379170/finlands-air-force-shoots-down-suspected-drone-latest-security-incident",
-     "resume": "A Finnish fighter jet on Wednesday shot down an unmanned flying object over central Finland that crossed into the country over its eastern Russian border, the air force said as officials launched an investigation into th",
-     "image": "https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/24/c92fba93-ba34-4400-9c05-6b925b92f6b6_f077ede7.jpg?itok=6vdYbaOR&v=1798082319"
-    }
-   ],
-   "dossier": {
-    "importance": 4,
-    "motif_ecart": "",
-    "question": "L'incident de l'objet volant abattu par la Finlande va-t-il conduire à une escalade des tensions militaires entre la Russie et l'OTAN en mer Baltique d'ici 2027 ?",
-    "scenarios": {
-     "favorable": "La Russie et la Finlande ouvrent des négociations pour établir des protocoles de sécurité, réduisant les incidents à moins d'un par mois d'ici fin 2027.",
-     "stable": "Les incidents se poursuivent à un rythme similaire (un tous les deux mois) sans escalade majeure, l'OTAN renforçant discrètement sa présence en Baltique.",
-     "degrade": "Un nouvel incident, comme l'abattage d'un avion de ligne, déclenche une escalade militaire avec des échanges de tirs en Baltique d'ici mi-2027."
-    },
-    "contexte": "Le 23 décembre 2026, un chasseur F/A-18 finlandais a abattu un objet volant non habité ayant franchi la frontière orientale depuis la Russie. L'incident est qualifié de 'violation territoriale suspectée' par le ministre de la Défense finlandais. Plusieurs incidents similaires ont eu lieu en mer Baltique ces dernières semaines, alimentant les craintes d'une menace russe.",
-    "rationnel": "La question : L'incident de l'objet volant abattu par la Finlande va-t-il conduire à une escalade des tensions militaires entre la Russie et l'OTAN en mer Baltique d'ici 2027 ? L'issue est ouverte car la Finlande, nouveau membre de l'OTAN, a abattu un engin non identifié en provenance de Russie, ce qui peut être interprété comme une provocation ou une défense légitime. Les forces en présence incluent la Russie, qui multiplie les incidents en Baltique, et l'OTAN, qui pourrait renforcer sa présence. Le scénario favorable verrait une désescalade diplomatique, le stable maintiendrait le statu quo avec des incidents sporadiques, et le dégradé conduirait à un affrontement direct. L'enjeu pour un lecteur français est la sécurité européenne et le risque d'une guerre aux portes de l'UE.",
-    "mots_cles": [
-     "Finlande",
-     "objet volant",
-     "Russie",
-     "F/A-18",
-     "violation territoriale",
-     "mer Baltique",
-     "OTAN",
-     "incident militaire"
-    ],
-    "horizon": "court",
-    "a_verifier": "Confirmer la date exacte de l'incident, le type d'engin abattu, et les réactions officielles de la Russie et de l'OTAN.",
-    "doublon_de": null,
-    "note_enjeu": 4,
-    "retenu": true,
-    "registre": "geopolitique",
-    "accroche": "La Finlande abat un objet volant russe : la Baltique devient-elle un nouveau front ?"
-   },
-   "decision": "écarté",
-   "motif": "porte 4 : doublon de « La mer Baltique peut-elle devenir un nouveau front de guerre entre la Russie et l'OTAN ? »",
-   "domaine": "geopolitique"
-  },
-  {
    "id": "world-news-in-brief-deadly-attacks-on-zaporizhzhia-drone-str",
-   "rang": 14,
+   "rang": 10,
    "titre_brut": "World News in Brief: Deadly attacks on Zaporizhzhia, drone strikes in Darfur, concern over MERS deaths in China",
    "score": {
     "couverture": 26.7,
@@ -1450,105 +1071,12 @@
     "accroche": ""
    },
    "decision": "écarté",
-   "motif": "porte 6 : section « Géopolitique » déjà approvisionnée (89 sujets en attente)",
-   "domaine": "geopolitique"
-  },
-  {
-   "id": "guerre-en-ukraine-moscou-pilonne-kiev-avant-la-treve-de-noel",
-   "rang": 15,
-   "titre_brut": "Guerre en Ukraine : Moscou pilonne Kiev avant la trêve de Noël, un engin russe abattu en Finlande",
-   "score": {
-    "couverture": 40.0,
-    "diversite": 5.0,
-    "profondeur": 0,
-    "fraicheur": 15,
-    "nouveaute": 15,
-    "total": 75.0
-   },
-   "theme": "russie-ukraine",
-   "saturation_theme": {
-    "theme": "russie-ukraine",
-    "editions_14j": 0
-   },
-   "registres_probables": [
-    "geopolitique",
-    "economie"
-   ],
-   "medias": [
-    "20 Minutes",
-    "BFM TV",
-    "France Info",
-    "La Libre",
-    "Le Monde",
-    "RTBF"
-   ],
-   "pays": [
-    "BE",
-    "FR"
-   ],
-   "familles": [
-    "actu"
-   ],
-   "date_la_plus_recente": "2026-12-24T00:50:19+01:00",
-   "articles": [
-    {
-     "source": "20 Minutes",
-     "titre": "Guerre en Ukraine : Moscou pilonne Kiev avant la trêve de Noël, un engin russe abattu en Finlande",
-     "lien": "https://www.20minutes.fr/monde/ukraine/4271908-20261223-guerre-ukraine-moscou-pilonne-kiev-avant-treve-noel-engin-russe-abattu-finlande?at_medium=display&at_campaign=149",
-     "resume": "« 20 Minutes » fait le point pour vous tous les soirs sur le conflit. Ce mercredi, la Russie multiplie les frappes meurtrières sur l’Ukraine à quelques heures de la trêve de Noël, tandis que l’UE prévient Moscou qu’elle ",
-     "image": "https://img.20mn.fr/AFSqRr-2RP6ZxmR7lsc_MSk/1200x768_les-pompiers-combattent-un-incendie-dans-un-bureau-de-la-croix-rouge-apres-une-frappe-de-drone-russe-dans-le-centre-de-kiev-en-ukraine-le-mercredi-23-decembre-2026-ap-photo-danylo-antoniuk-xel115-26357571462871-2612231718"
-    },
-    {
-     "source": "Le Monde — une",
-     "titre": "EN DIRECT, guerre en Ukraine : début de la trêve de Noël entre Moscou et Kiev",
-     "lien": "https://www.lemonde.fr/international/live/2026/12/24/en-direct-guerre-en-ukraine-debut-de-la-treve-de-noel-entre-moscou-et-kiev_6823647_3210.html",
-     "resume": "Le court cessez-le-feu attendu du 24 au 26 décembre est le premier à entrer en vigueur parmi les trois qui ont été convenus entre Moscou, Kiev et Washington pour les fêtes de fin d’année. « L’Ukraine est prête à assurer ",
-     "image": "https://img.lemde.fr/2026/12/23/482/0/5787/2893/644/322/60/0/82ba4a2_ftp-1-fomxjnbeuww8-afp-e3bp96w.jpg"
-    },
-    {
-     "source": "Le Monde — international",
-     "titre": "EN DIRECT, guerre en Ukraine : début de la trêve de Noël entre Moscou et Kiev",
-     "lien": "https://www.lemonde.fr/international/live/2026/12/24/en-direct-guerre-en-ukraine-debut-de-la-treve-de-noel-entre-moscou-et-kiev_6823647_3210.html",
-     "resume": "Le court cessez-le-feu attendu du 24 au 26 décembre est le premier à entrer en vigueur parmi les trois qui ont été convenus entre Moscou, Kiev et Washington pour les fêtes de fin d’année. « L’Ukraine est prête à assurer ",
-     "image": "https://img.lemde.fr/2026/12/23/482/0/5787/2893/644/322/60/0/82ba4a2_ftp-1-fomxjnbeuww8-afp-e3bp96w.jpg"
-    }
-   ],
-   "dossier": {
-    "importance": 5,
-    "motif_ecart": "",
-    "question": "La trêve de Noël du 24 au 26 décembre 2026 entre la Russie et l'Ukraine peut-elle déboucher sur un cessez-le-feu durable et des négociations de paix d'ici fin 2027 ?",
-    "scenarios": {
-     "favorable": "La trêve est prolongée au-delà du 26 décembre, ouvrant des négociations de paix aboutissant à un cessez-le-feu permanent d'ici fin 2027.",
-     "stable": "La trêve expire et les combats reprennent à l'identique, avec des violations sporadiques mais sans changement de ligne de front.",
-     "degrade": "La Russie intensifie ses frappes après la trêve, ciblant les infrastructures civiles et provoquant une crise humanitaire majeure en janvier 2027."
-    },
-    "contexte": "Le 24 décembre 2026, une trêve de Noël de trois jours entre en vigueur en Ukraine, la première convenue entre Moscou, Kiev et Washington. La Russie a multiplié les frappes meurtrières sur Kiev et Zaporijjia juste avant, faisant au moins deux morts et 330 000 foyers sans électricité. Les précédents cessez-le-feu ont presque toujours été violés.",
-    "rationnel": "La question : La trêve de Noël du 24 au 26 décembre 2026 entre la Russie et l'Ukraine peut-elle déboucher sur un cessez-le-feu durable et des négociations de paix d'ici fin 2027 ? L'issue est ouverte car c'est la première trêve convenue entre Moscou, Kiev et Washington, mais les précédents cessez-le-feu ont été systématiquement violés. Les forces en présence incluent la Russie qui pilonne Kiev avant la trêve, l'Ukraine qui résiste, et les États-Unis qui négocient. Le scénario favorable verrait une extension de la trêve, le stable un retour aux combats après Noël, et le dégradé une escalade des frappes. L'enjeu pour un lecteur français est la stabilité européenne et l'impact sur l'énergie et les réfugiés.",
-    "mots_cles": [
-     "trêve de Noël",
-     "Ukraine",
-     "Russie",
-     "Kiev",
-     "Zaporijjia",
-     "cessez-le-feu",
-     "Washington",
-     "négociations de paix"
-    ],
-    "horizon": "court",
-    "a_verifier": "Vérifier les termes exacts de la trêve, le nombre de violations constatées, et les réactions des belligérants après le 26 décembre.",
-    "doublon_de": null,
-    "note_enjeu": 5,
-    "retenu": true,
-    "registre": "geopolitique",
-    "accroche": "Trêve de Noël en Ukraine : cessez-le-feu fragile ou pas vers la paix ?"
-   },
-   "decision": "écarté",
-   "motif": "porte 4 : mêmes mots-clés que « Les frappes russes avant la trêve de Noël peuvent-elles faire échouer le cessez-le-feu ? »",
+   "motif": "porte 6 : section « Géopolitique » déjà approvisionnée (88 sujets en attente)",
    "domaine": "geopolitique"
   },
   {
    "id": "a-quoi-sert-le-pere-noel-pour-les-enfants-et-les-parents",
-   "rang": 16,
+   "rang": 11,
    "titre_brut": "À quoi sert le Père Noël (pour les enfants et les parents)?",
    "score": {
     "couverture": 20.0,
@@ -1630,7 +1158,7 @@
   },
   {
    "id": "curiosity-blog-sols-5111-5124-rover-joyed-this-holiday-seaso",
-   "rang": 17,
+   "rang": 12,
    "titre_brut": "Curiosity Blog, Sols 5111-5124: Rover-Joyed This Holiday Season on Mars",
    "score": {
     "couverture": 26.7,
@@ -1713,7 +1241,7 @@
   },
   {
    "id": "droits-de-douane-la-chine-et-les-etats-unis-prolongent-leur-",
-   "rang": 18,
+   "rang": 13,
    "titre_brut": "Droits de douane : la Chine et les États-Unis prolongent leur trêve commerciale jusqu'au 10 juillet",
    "score": {
     "couverture": 40.0,
@@ -1738,6 +1266,10 @@
     "Al Jazeera",
     "Ars Technica",
     "BBC",
+    "BFM",
+    "BFM TV",
+    "Courrier international",
+    "Dawn",
     "Deutsche Welle",
     "Financial Times",
     "France 24",
@@ -1749,13 +1281,12 @@
     "Le Monde",
     "MarketWatch",
     "New York Times",
-    "Ouest-France",
     "RFI",
     "RTBF",
+    "RTE",
     "South China Morning Post",
     "Straits Times",
     "The Hindu",
-    "Times of India",
     "Wall Street Journal"
    ],
    "pays": [
@@ -1765,9 +1296,11 @@
     "FR",
     "GB",
     "HK",
+    "IE",
     "IN",
     "JP",
     "KR",
+    "PK",
     "QA",
     "SG",
     "US"
@@ -1775,7 +1308,7 @@
    "familles": [
     "actu"
    ],
-   "date_la_plus_recente": "2026-12-24T03:57:03+00:00",
+   "date_la_plus_recente": "2026-12-24T05:57:03+00:00",
    "articles": [
     {
      "source": "BBC News",
@@ -1833,9 +1366,9 @@
    "domaine": "economie"
   },
   {
-   "id": "china-imposes-hefty-fines-on-japanese-firms-for-illegal-crit",
-   "rang": 19,
-   "titre_brut": "China imposes hefty fines on Japanese firms for illegal critical mineral exports",
+   "id": "china-reportedly-considering-rare-earth-export-ban-after-us-",
+   "rang": 14,
+   "titre_brut": "China reportedly considering rare earth export ban after US curbs on AI chips",
    "score": {
     "couverture": 40.0,
     "diversite": 10.0,
@@ -1850,8 +1383,8 @@
     "editions_14j": 1
    },
    "registres_probables": [
-    "geopolitique",
     "economie",
+    "geopolitique",
     "sciences"
    ],
    "medias": [
@@ -1860,29 +1393,32 @@
     "Japan Times",
     "Korea Times",
     "New York Times",
-    "South China Morning Post",
-    "Straits Times",
     "The Guardian"
    ],
    "pays": [
     "GB",
-    "HK",
     "JP",
     "KR",
-    "SG",
     "US"
    ],
    "familles": [
     "actu"
    ],
-   "date_la_plus_recente": "2026-12-24T03:57:03+00:00",
+   "date_la_plus_recente": "2026-12-24T05:57:03+00:00",
    "articles": [
     {
-     "source": "South China Morning Post",
-     "titre": "China imposes hefty fines on Japanese firms for illegal critical mineral exports",
-     "lien": "https://www.scmp.com/economy/global-economy/article/3379150/china-imposes-hefty-fines-japanese-firms-illegal-critical-mineral-exports",
-     "resume": "Beijing has imposed steep fines on two Japanese affiliates in China for unlicensed export of controlled critical minerals, as it tightens oversight of the strategic resources it has increasingly wielded as a trump card i",
-     "image": "https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/23/0249fe4d-9fd4-4e2f-82aa-b34972b46e26_91a6d76e.jpg?itok=ZftmB0O1&v=1798024097"
+     "source": "The Guardian — monde",
+     "titre": "China reportedly considering rare earth export ban after US curbs on AI chips",
+     "lien": "https://www.theguardian.com/world/2026/dec/23/china-rare-earth-exports-us-curbs-ai-chips",
+     "resume": "Beijing has shown it is willing to weaponise its dominance of critical minerals in face of Washington’s ⁠tech restrictions China is reportedly considering new rare earth export restrictions, including a possible outright",
+     "image": "https://i.guim.co.uk/img/media/0e7915edfb633884bc7797b6b67eca895fe755c3/0_9_4821_3856/master/4821.jpg?width=140&quality=85&auto=format&fit=max&s=ab7cfd6030a667519f6b7d4907ab7f3b"
+    },
+    {
+     "source": "The Guardian — technologie",
+     "titre": "China reportedly considering rare earth export ban after US curbs on AI chips",
+     "lien": "https://www.theguardian.com/world/2026/dec/23/china-rare-earth-exports-us-curbs-ai-chips",
+     "resume": "Beijing has shown it is willing to weaponise its dominance of critical minerals in face of Washington’s ⁠tech restrictions China is reportedly considering new rare earth export restrictions, including a possible outright",
+     "image": "https://i.guim.co.uk/img/media/0e7915edfb633884bc7797b6b67eca895fe755c3/0_9_4821_3856/master/4821.jpg?width=140&quality=85&auto=format&fit=max&s=ab7cfd6030a667519f6b7d4907ab7f3b"
     },
     {
      "source": "BBC — économie",
@@ -1890,42 +1426,43 @@
      "lien": "https://www.bbc.co.uk/news/articles/ckq66r34m9z0o?at_medium=RSS&at_campaign=rss",
      "resume": "Beijing's Commerce Ministry has warned it will take countermeasures if the US presses ahead after passing new laws.",
      "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/9283/live/4fd835b0-fdba-11f1-b2a6-1bb9d5928d38.jpg"
-    },
-    {
-     "source": "BBC — technologie",
-     "titre": "China vows measures against US laws to restrict AI chip exports",
-     "lien": "https://www.bbc.co.uk/news/articles/cqp88nw0nxyyo?at_medium=RSS&at_campaign=rss",
-     "resume": "It comes after Nvidia's Jensen Huang was grilled by Congress about whether he knew chips were being smuggled into China.",
-     "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/afb6/live/2a17c490-fd14-11f1-adc9-23e6e114da34.jpg"
     }
    ],
    "dossier": {
-    "importance": 3,
-    "motif_ecart": "Sujet composite : l'article principal parle d'amendes chinoises à des firmes japonaises, mais les autres articles traitent de restrictions sur les puces et de terres rares. Pas de problématique unique claire.",
-    "question": "",
-    "scenarios": {
-     "favorable": "",
-     "stable": "",
-     "degrade": ""
-    },
-    "contexte": "",
-    "rationnel": "",
-    "mots_cles": [],
-    "horizon": "",
-    "a_verifier": "",
     "doublon_de": null,
-    "note_enjeu": 2,
-    "retenu": false,
-    "registre": "geopolitique",
-    "accroche": ""
+    "importance": 4,
+    "accroche": "La Chine envisage-t-elle un embargo sur les terres rares après les restrictions américaines sur les puces ?",
+    "horizon": "court",
+    "note_enjeu": 4,
+    "rationnel": "La question : La Chine imposera-t-elle un embargo sur les exportations de terres rares d'ici 2027, et quel impact cela aura-t-il sur les industries technologiques occidentales ? L'issue est ouverte car Pékin hésite entre une escalade mesurée et une riposte totale, tandis que les États-Unis et l'UE cherchent des alternatives. Le scénario favorable verrait un embargo partiel ou retardé, le stable un embargo ciblé sur certains métaux, le dégradé un embargo total paralysant des secteurs clés. L'enjeu pour un lecteur français est la dépendance de l'industrie européenne aux terres rares chinoises.",
+    "scenarios": {
+     "favorable": "La Chine n'impose qu'un embargo partiel sur quelques terres rares, laissant le temps à l'Occident de développer des alternatives. Les prix augmentent de 20 %.",
+     "stable": "Pékin impose un embargo ciblé sur le néodyme et le dysprosium, perturbant l'industrie des aimants permanents. Les stocks occidentaux tiennent 6 mois.",
+     "degrade": "Un embargo total sur toutes les terres rares chinoises provoque une crise dans l'électronique et les véhicules électriques. Les prix triplent en un an."
+    },
+    "a_verifier": "Confirmer les déclarations officielles chinoises et le calendrier des restrictions américaines.",
+    "mots_cles": [
+     "Chine",
+     "terres rares",
+     "embargo",
+     "puces IA",
+     "restrictions américaines",
+     "métaux critiques",
+     "UE"
+    ],
+    "contexte": "Le 23 décembre 2026, des médias rapportent que la Chine envisage de nouvelles restrictions sur les exportations de terres rares, en réponse aux lois américaines limitant les exportations de puces IA. Les États-Unis, l'UE et le Japon ont critiqué ces lois. La Chine domine 60 % de la production mondiale de terres rares.",
+    "motif_ecart": "",
+    "question": "La Chine imposera-t-elle un embargo sur les exportations de terres rares d'ici 2027, et quel impact cela aura-t-il sur les industries technologiques occidentales ?",
+    "retenu": true,
+    "registre": "geopolitique"
    },
    "decision": "écarté",
-   "motif": "porte 6 : section « Géopolitique » déjà approvisionnée (89 sujets en attente)",
+   "motif": "porte 4 : doublon de « Les restrictions américaines sur les puces vont-elles asphyxier l'industrie chinoise de l' »",
    "domaine": "geopolitique"
   },
   {
    "id": "david-lisnard-chouchou-d-extreme-droite-prefere-de-la-tele",
-   "rang": 20,
+   "rang": 15,
    "titre_brut": "David Lisnard, chouchou d'extrême droite préféré de la télé",
    "score": {
     "couverture": 20.0,
@@ -2005,172 +1542,91 @@
    "domaine": "france"
   },
   {
-   "id": "guerre-en-ukraine-de-nouvelles-alertes-retentissent-a-kiev-f",
-   "rang": 21,
-   "titre_brut": "Guerre en Ukraine : de nouvelles alertes retentissent à Kiev, frappée par la Russie",
+   "id": "les-cinq-meilleurs-films-avec-clint-eastwood-a-revoir-au-coi",
+   "rang": 16,
+   "titre_brut": "Les cinq meilleurs films avec Clint Eastwood (à revoir au coin du feu)",
    "score": {
-    "couverture": 20.0,
+    "couverture": 40.0,
     "diversite": 2.5,
-    "profondeur": 20,
+    "profondeur": 0,
     "fraicheur": 15,
     "nouveaute": 15,
     "total": 72.5
    },
-   "theme": "russie-ukraine",
+   "theme": "culture-streaming",
    "saturation_theme": {
-    "theme": "russie-ukraine",
+    "theme": "culture-streaming",
     "editions_14j": 0
    },
    "registres_probables": [
-    "geopolitique",
-    "culture"
-   ],
-   "medias": [
-    "France 24",
-    "France Culture",
-    "Le Figaro"
-   ],
-   "pays": [
-    "FR"
-   ],
-   "familles": [
-    "actu",
-    "fond"
-   ],
-   "date_la_plus_recente": "2026-12-23T14:45:28+00:00",
-   "articles": [
-    {
-     "source": "France 24 — Europe",
-     "titre": "Guerre en Ukraine : de nouvelles alertes retentissent à Kiev, frappée par la Russie",
-     "lien": "https://www.france24.com/fr/vid%C3%A9o/20261223-guerre-en-ukraine-de-nouvelles-alertes-retentissent-%C3%A0-kiev-frapp%C3%A9e-par-la-russie",
-     "resume": "La Russie a tiré plusieurs vagues de missiles sur l'Ukraine au cours de la nuit de mardi à mercredi 23 décembre, faisant au moins deux morts à Kiev et y provoquant des coupures de courant, à quelques heures de l'entrée e",
-     "image": "https://s.france24.com/media/display/11d95ebe-fedd-11f1-baae-b345180e84f4/w:1024/p:16x9/FR-20261223-150407-150653-CS.jpg"
-    },
-    {
-     "source": "Le Figaro — international",
-     "titre": "Ukraine : sous un déluge de bombes russes, Zaporijjia nouvelle cible de la guerre des ponts",
-     "lien": "https://www.lefigaro.fr/international/ukraine-sous-un-deluge-de-bombes-russes-zaporijjia-nouvelle-cible-de-la-guerre-des-ponts-20261222",
-     "resume": "DÉCRYPTAGE - Les frappes ont été multipliées par cinq le mois dernier contre cette ville de 700 000 habitants située dans le sud du pays. Une situation que Volodymyr Zelensky juge « extrêmement difficile ».",
-     "image": "https://i.f1g.fr/media/cms/3000x2250_crop/2026/12/22/15bbc19fa1c6953b1242aa9a155ba0270293b0083eef81f73e952f26f4e5e55e.jpg"
-    },
-    {
-     "source": "France Culture",
-     "titre": "Nouvelles frappes russes meurtrières en Ukraine",
-     "lien": "https://www.radiofrance.fr/franceculture/podcasts/journal-de-12h30/journal-de-12h30-du-mercredi-23-decembre-2026-9908100",
-     "resume": "Plus de 330 000 foyers se retrouvent sans électricité à Kiev après une nuit d'intenses bombardements russes en Ukraine à quelques heures d'une trêve de Noël négociée par les belligérants.",
-     "image": "https://www.radiofrance.fr/pikapi/images/963b6c15-42bc-4cc3-b5ed-14056dbfe6aa/720x405?webp=false"
-    }
-   ],
-   "dossier": {
-    "importance": 4,
-    "motif_ecart": "Doublon de 'guerre-en-ukraine-moscou-pilonne-kiev-avant-la-treve-de-noel' : même événement (frappes russes sur Kiev avant la trêve de Noël), même enjeu.",
-    "question": "",
-    "scenarios": {
-     "favorable": "",
-     "stable": "",
-     "degrade": ""
-    },
-    "contexte": "",
-    "rationnel": "",
-    "mots_cles": [],
-    "horizon": "",
-    "a_verifier": "",
-    "doublon_de": null,
-    "note_enjeu": 4,
-    "retenu": false,
-    "registre": "geopolitique",
-    "accroche": ""
-   },
-   "decision": "écarté",
-   "motif": "porte 2 : Doublon de 'guerre-en-ukraine-moscou-pilonne-kiev-avant-la-treve-de-noel' : même événement (frappes russes sur Kiev avant la trêve de Noël), même enjeu.",
-   "domaine": "geopolitique"
-  },
-  {
-   "id": "etats-unis-le-new-jersey-decrete-l-etat-d-urgence-avant-une-",
-   "rang": 22,
-   "titre_brut": "États-Unis: le New Jersey décrète l'état d'urgence avant une tempête à la veille de Noël",
-   "score": {
-    "couverture": 33.3,
-    "diversite": 7.5,
-    "profondeur": 0,
-    "fraicheur": 15,
-    "nouveaute": 15,
-    "total": 70.8
-   },
-   "theme": null,
-   "saturation_theme": {
-    "theme": null,
-    "editions_14j": 0
-   },
-   "registres_probables": [
+    "culture",
     "geopolitique"
    ],
    "medias": [
-    "20 Minutes",
-    "BFM TV",
+    "Courrier international",
     "France 24",
-    "Le Devoir",
-    "RTS"
+    "France Info",
+    "Le Monde",
+    "Le Nouvel Obs",
+    "Libération"
    ],
    "pays": [
-    "CA",
-    "CH",
     "FR"
    ],
    "familles": [
     "actu"
    ],
-   "date_la_plus_recente": "2026-12-24T02:49:39+00:00",
+   "date_la_plus_recente": "2026-12-23T18:39:03+00:00",
    "articles": [
     {
-     "source": "BFM TV",
-     "titre": "États-Unis: le New Jersey décrète l'état d'urgence avant une tempête à la veille de Noël",
-     "lien": "https://www.bfmtv.com/international/amerique-nord/etats-unis/video-etats-unis-le-new-jersey-decrete-l-etat-d-urgence-avant-une-tempete-a-la-veille-de-noel_VN-202612230621.html",
-     "resume": "La gouverneure du New Jersey, Mikie Sherrill, annonce l'état d'urgence dans tout cet État du nord-est américain en prévision d'une tempête qui devrait apporter de fortes pluies et des vents violents, faisant craindre des",
-     "image": "https://io-fsly-bfmtv.cdn.nextradiotv.com/fVAklL_N08XK4KnTyJDhDPwCYsE=/0x0:1280x720/800x0/images/Etats-Unis-le-New-Jersey-decrete-l-etat-d-urgence-avant-une-tempete-a-la-veille-de-Noel-2406668.jpg"
+     "source": "Le Monde — une",
+     "titre": "Mort de Clint Eastwood : la sélection des meilleurs films du cinéaste à voir ou à revoir",
+     "lien": "https://www.lemonde.fr/culture/article/2026/12/23/mort-de-clint-eastwood-la-selection-des-meilleurs-films-du-cineaste-a-voir-ou-a-revoir_6824882_3246.html",
+     "resume": "De « Sully » à « Un frisson dans la nuit » en passant par « Impitoyable » ou « Million Dollar Baby », plongée dans la filmographie du réalisateur américain.",
+     "image": "https://img.lemde.fr/2025/09/18/422/0/5311/2655/644/322/60/0/5d8a7e2_upload-1-yo9sbejqr1on-gettyimages-607389158.jpg"
     },
     {
-     "source": "France 24",
-     "titre": "Aux États-Unis, la météo perturbe les transports la veille des fêtes de Noël",
-     "lien": "https://www.france24.com/fr/am%C3%A9riques/20261223-aux-%C3%A9tats-unis-la-m%C3%A9t%C3%A9o-perturbe-les-transports-la-veille-des-f%C3%AAtes-de-no%C3%ABl",
-     "resume": "Les voyageurs en partance pour les fêtes de fin d'année aux États-Unis se préparaient mercredi à affronter de violentes tempêtes hivernales qui devraient entraîner des retards et des annulations de vols et rendre les rou",
-     "image": "https://s.france24.com/media/display/be433f62-fef6-11f1-93ca-dda51d11c6f2/w:1024/p:16x9/eeb0bd3cbf10c190b56943693dca5256d529b98c.jpg"
+     "source": "Le Monde — culture",
+     "titre": "Mort de Clint Eastwood : cinq films qui racontent sa vie",
+     "lien": "https://www.lemonde.fr/disparitions/video/2026/12/23/mort-de-clint-eastwood-cinq-films-qui-racontent-sa-vie_6824888_3382.html",
+     "resume": "Clint Eastwood a joué plus de 70 rôles et a réalisé 40 films… Nous en avons choisi cinq pour retracer la carrière hors norme de l’acteur et réalisateur américain.",
+     "image": "https://img.lemde.fr/2026/12/23/416/0/5000/2500/644/322/60/0/1bcee8a_ftp-1-balljmn8kqyk-a32c72714c0446e8ba47db157d1be176-1-1bf14befb9fc4dbea9ff6333433933d6.jpg"
     },
     {
-     "source": "20 Minutes",
-     "titre": "Etats-Unis : Routes fermées et vols annulés… Les déplacements de Noël perturbés par la neige et le vent",
-     "lien": "https://www.20minutes.fr/monde/etats-unis/4271910-20261223-etats-unis-routes-fermees-vols-annules-deplacements-noel-perturbes-neige-vent?at_medium=display&at_campaign=149",
-     "resume": "A deux jours de Noël, une tempête hivernale perturbe les déplacements aux Etats-Unis. Plus de 3.000 vols ont été retardés et plus de 160 annulés ce mercredi, tandis que le blizzard a entraîné la fermeture de nombreuses r",
-     "image": "https://img.20mn.fr/eHK2eShARu6l9f-W2D1JVik/1200x768_21-decembre-2026-salt-lake-city-utah-etats-unis-un-avion-delta-connection-se-trouve-sur-le-tarmac-pres-de-la-porte-a20-pendant-les-chutes-de-neige-a-l-aeroport-international-de-salt-lake-city-alors-que-les-conditions-meteorologiques-hivernales-perturbent-la-ruee-vers-les-voyages-des-fetes-de-noel-le-21-decembre-2026-a-salt-lake-city-en-utah-une-importante-tempete-hivernale-qui-s-est-deplacee-vers-l-est-a-travers-l-ouest-des-etats-unis-a-entraine-de-la-neige-et-une-faible-visibilite-en-utah-provoquant-des-dizaines-de-retards-de-vols-et-plusieurs-annulations-a-l-aeroport-international-de-salt-lake-city-ainsi-que-des-centaines-de-perturbations-a-l-aeroport-international-de-seattle-tacoma-avant-les-jours-de-pointe-des-vacances-image-de-credit-charles-mc-clintock-wilson-zuma-press-wire-20261221-znp-m292-017-zeus-2612220435"
+     "source": "Le Monde — culture",
+     "titre": "Mort de Clint Eastwood : la sélection des meilleurs films du cinéaste à voir ou à revoir",
+     "lien": "https://www.lemonde.fr/culture/article/2026/12/23/mort-de-clint-eastwood-la-selection-des-meilleurs-films-du-cineaste-a-voir-ou-a-revoir_6824882_3246.html",
+     "resume": "De « Sully » à « Un frisson dans la nuit » en passant par « Impitoyable » ou « Million Dollar Baby », plongée dans la filmographie du réalisateur américain.",
+     "image": "https://img.lemde.fr/2025/09/18/422/0/5311/2655/644/322/60/0/5d8a7e2_upload-1-yo9sbejqr1on-gettyimages-607389158.jpg"
     }
    ],
    "dossier": {
+    "doublon_de": null,
     "importance": 1,
-    "motif_ecart": "Fait météo local : tempête hivernale au New Jersey, sans issue ouverte ni mécanisme de fond pour un scénario.",
-    "question": "",
+    "accroche": "",
+    "horizon": "",
+    "note_enjeu": 0,
+    "rationnel": "",
     "scenarios": {
      "favorable": "",
      "stable": "",
      "degrade": ""
     },
-    "contexte": "",
-    "rationnel": "",
-    "mots_cles": [],
-    "horizon": "",
     "a_verifier": "",
-    "doublon_de": null,
-    "note_enjeu": 0,
+    "mots_cles": [],
+    "contexte": "",
+    "motif_ecart": "Il s'agit d'un article de sélection de films, sans enjeu ni issue ouverte.",
+    "question": "",
     "retenu": false,
-    "registre": "aucun",
-    "accroche": ""
+    "registre": "culture"
    },
    "decision": "écarté",
-   "motif": "porte 2 : ne relève d'aucun de nos domaines (« aucun »)",
-   "domaine": null
+   "motif": "porte 2 : Il s'agit d'un article de sélection de films, sans enjeu ni issue ouverte.",
+   "domaine": "culture"
   },
   {
    "id": "u-a-e-royal-cuts-ties-with-trump-crypto-firm-as-democrats-sc",
-   "rang": 23,
+   "rang": 17,
    "titre_brut": "U.A.E. Royal Cuts Ties With Trump Crypto Firm as Democrats Scrutinize Investment",
    "score": {
     "couverture": 20.0,
@@ -2251,8 +1707,89 @@
    "domaine": "economie"
   },
   {
+   "id": "el-ni-o-au-perou-54-morts-dans-une-nouvelle-coulee-de-boue-d",
+   "rang": 18,
+   "titre_brut": "El Niño au Pérou : 54 morts dans une nouvelle coulée de boue dans les Andes",
+   "score": {
+    "couverture": 33.3,
+    "diversite": 5.0,
+    "profondeur": 0,
+    "fraicheur": 15,
+    "nouveaute": 15,
+    "total": 68.3
+   },
+   "theme": "climat-energie",
+   "saturation_theme": {
+    "theme": "climat-energie",
+    "editions_14j": 0
+   },
+   "registres_probables": [
+    "geopolitique",
+    "sciences"
+   ],
+   "medias": [
+    "France 24",
+    "France Info",
+    "Le Monde",
+    "Libération",
+    "RTBF"
+   ],
+   "pays": [
+    "BE",
+    "FR"
+   ],
+   "familles": [
+    "actu"
+   ],
+   "date_la_plus_recente": "2026-12-24T06:24:48+01:00",
+   "articles": [
+    {
+     "source": "Libération",
+     "titre": "El Niño au Pérou : 54 morts dans une nouvelle coulée de boue dans les Andes",
+     "lien": "https://www.liberation.fr/international/amerique/el-nino-au-perou-54-morts-dans-une-nouvelle-coulee-de-boue-dans-les-andes-20261223_DDQ3MABEV5D4PBO3CCRQKBNBLM/",
+     "resume": "Le dernier bilan de ce mercredi 23 décembre fait également état de 60 disparus. La semaine dernière, une coulée de boue dans une autre province andine a fait au moins 19 morts."
+    },
+    {
+     "source": "Libération — international",
+     "titre": "El Niño au Pérou : 54 morts dans une nouvelle coulée de boue dans les Andes",
+     "lien": "https://www.liberation.fr/international/amerique/el-nino-au-perou-54-morts-dans-une-nouvelle-coulee-de-boue-dans-les-andes-20261223_DDQ3MABEV5D4PBO3CCRQKBNBLM/",
+     "resume": "Le dernier bilan de ce mercredi 23 décembre fait également état de 60 disparus. La semaine dernière, une coulée de boue dans une autre province andine a fait au moins 19 morts."
+    },
+    {
+     "source": "Le Monde — planète",
+     "titre": "Au Pérou, au moins 23 morts dans une nouvelle coulée de boue provoquée par des pluies liées à El Niño",
+     "lien": "https://www.lemonde.fr/international/article/2026/12/22/au-perou-au-moins-23-morts-dans-une-nouvelle-coulee-de-boue-provoquee-par-des-pluies-liees-a-el-nino_6824569_3210.html",
+     "resume": "La catastrophe s’est déroulée lundi soir à San Gaban, dans le département de Puno, à 1 400 kilomètres au sud-est de Lima, à la suite de pluies torrentielles que les autorités attribuent au phénomène climatique El Niño.",
+     "image": "https://img.lemde.fr/2026/12/22/263/0/527/263/644/322/60/0/e2680bd_ftp-1-0uw62f4x6gqn-afp-e39c7t3.jpg"
+    }
+   ],
+   "dossier": {
+    "doublon_de": null,
+    "importance": 3,
+    "accroche": "",
+    "horizon": "",
+    "note_enjeu": 0,
+    "rationnel": "",
+    "scenarios": {
+     "favorable": "",
+     "stable": "",
+     "degrade": ""
+    },
+    "a_verifier": "",
+    "mots_cles": [],
+    "contexte": "",
+    "motif_ecart": "Ce sujet est un doublon de 'Super El Niño : ses effets vont-ils durer jusqu'en mars 2027 ?' déjà en file.",
+    "question": "",
+    "retenu": false,
+    "registre": "sciences"
+   },
+   "decision": "écarté",
+   "motif": "porte 6 : section « Sciences » déjà approvisionnée (9 sujets en attente)",
+   "domaine": "sciences"
+  },
+  {
    "id": "tesla-delivers-first-steering-wheel-less-cybercab-to-private",
-   "rang": 24,
+   "rang": 19,
    "titre_brut": "Tesla delivers first steering-wheel-less Cybercab to private buyer",
    "score": {
     "couverture": 33.3,
@@ -2342,7 +1879,7 @@
   },
   {
    "id": "millions-in-california-brace-for-king-tides-and-flooding-ami",
-   "rang": 25,
+   "rang": 20,
    "titre_brut": "Millions in California brace for ‘king tides’ and flooding amid cold snap",
    "score": {
     "couverture": 13.3,
@@ -2413,91 +1950,8 @@
    "domaine": "sciences"
   },
   {
-   "id": "afrique-du-sud-six-morts-et-11-blesses-frappes-par-la-foudre",
-   "rang": 26,
-   "titre_brut": "Afrique du Sud : six morts et 11 blessés frappés par la foudre lors d’un match de football",
-   "score": {
-    "couverture": 33.3,
-    "diversite": 5.0,
-    "profondeur": 0,
-    "fraicheur": 15,
-    "nouveaute": 15,
-    "total": 68.3
-   },
-   "theme": null,
-   "saturation_theme": {
-    "theme": null,
-    "editions_14j": 0
-   },
-   "registres_probables": [
-    "geopolitique",
-    "sport"
-   ],
-   "medias": [
-    "La Libre",
-    "Le Monde",
-    "Ouest-France",
-    "RMC Sport",
-    "RTBF"
-   ],
-   "pays": [
-    "BE",
-    "FR"
-   ],
-   "familles": [
-    "actu"
-   ],
-   "date_la_plus_recente": "2026-12-23T21:51:36+01:00",
-   "articles": [
-    {
-     "source": "Le Monde — une",
-     "titre": "Afrique du Sud : six morts et 11 blessés frappés par la foudre lors d’un match de football",
-     "lien": "https://www.lemonde.fr/afrique/article/2026/12/23/afrique-du-sud-six-morts-et-11-blesses-frappes-par-la-foudre-lors-d-un-match-de-football_6824923_3212.html",
-     "resume": "La tragédie s’est produite à un moment où l’Afrique du Sud connaît un temps estival instable, avec de fortes chaleurs dans certaines régions tandis que d’autres sont touchées par des pluies intenses et des orages.",
-     "image": "https://img.lemde.fr/2025/06/26/282/0/3000/1500/644/322/60/0/64a8647_upload-1-ol256t2987ho-frame-10.jpg"
-    },
-    {
-     "source": "Le Monde — international",
-     "titre": "Afrique du Sud : six morts et 11 blessés frappés par la foudre lors d’un match de football",
-     "lien": "https://www.lemonde.fr/afrique/article/2026/12/23/afrique-du-sud-six-morts-et-11-blesses-frappes-par-la-foudre-lors-d-un-match-de-football_6824923_3212.html",
-     "resume": "La tragédie s’est produite à un moment où l’Afrique du Sud connaît un temps estival instable, avec de fortes chaleurs dans certaines régions tandis que d’autres sont touchées par des pluies intenses et des orages.",
-     "image": "https://img.lemde.fr/2025/06/26/282/0/3000/1500/644/322/60/0/64a8647_upload-1-ol256t2987ho-frame-10.jpg"
-    },
-    {
-     "source": "Le Monde — Afrique",
-     "titre": "Afrique du Sud : six morts et 11 blessés frappés par la foudre lors d’un match de football",
-     "lien": "https://www.lemonde.fr/afrique/article/2026/12/23/afrique-du-sud-six-morts-et-11-blesses-frappes-par-la-foudre-lors-d-un-match-de-football_6824923_3212.html",
-     "resume": "La tragédie s’est produite à un moment où l’Afrique du Sud connaît un temps estival instable, avec de fortes chaleurs dans certaines régions tandis que d’autres sont touchées par des pluies intenses et des orages.",
-     "image": "https://img.lemde.fr/2025/06/26/282/0/3000/1500/644/322/60/0/64a8647_upload-1-ol256t2987ho-frame-10.jpg"
-    }
-   ],
-   "dossier": {
-    "importance": 1,
-    "motif_ecart": "Fait divers météorologique local, sans enjeu prospectif ni mécanisme de fond à trancher en trois scénarios.",
-    "question": "",
-    "scenarios": {
-     "favorable": "",
-     "stable": "",
-     "degrade": ""
-    },
-    "contexte": "",
-    "rationnel": "",
-    "mots_cles": [],
-    "horizon": "",
-    "a_verifier": "",
-    "doublon_de": null,
-    "note_enjeu": 0,
-    "retenu": false,
-    "registre": "aucun",
-    "accroche": ""
-   },
-   "decision": "écarté",
-   "motif": "porte 2 : ne relève d'aucun de nos domaines (« aucun »)",
-   "domaine": null
-  },
-  {
    "id": "how-ancient-mesopotamians-built-the-world-s-first-trade-netw",
-   "rang": 27,
+   "rang": 21,
    "titre_brut": "How ancient Mesopotamians built the world’s first trade networks – before formal states, markets and financial institutions",
    "score": {
     "couverture": 13.3,
@@ -2571,7 +2025,7 @@
   },
   {
    "id": "en-espagne-le-nouveau-parlement-domine-par-la-droite-et-l-ex",
-   "rang": 28,
+   "rang": 22,
    "titre_brut": "En Espagne, le nouveau Parlement dominé par la droite et l’extrême droite fait sa rentrée",
    "score": {
     "couverture": 33.3,
@@ -2663,8 +2117,91 @@
    "domaine": "geopolitique"
   },
   {
+   "id": "l-armee-de-l-air-finlandaise-abat-un-drone-suspect-dans-le-c",
+   "rang": 23,
+   "titre_brut": "L'armée de l'air finlandaise abat un drone suspect dans le centre du pays",
+   "score": {
+    "couverture": 33.3,
+    "diversite": 5.0,
+    "profondeur": 0,
+    "fraicheur": 15,
+    "nouveaute": 15,
+    "total": 68.3
+   },
+   "theme": null,
+   "saturation_theme": {
+    "theme": null,
+    "editions_14j": 0
+   },
+   "registres_probables": [
+    "geopolitique",
+    "economie",
+    "sciences"
+   ],
+   "medias": [
+    "Euronews",
+    "France Info",
+    "Le Monde",
+    "Libération",
+    "RFI"
+   ],
+   "pays": [
+    "EU",
+    "FR"
+   ],
+   "familles": [
+    "actu"
+   ],
+   "date_la_plus_recente": "2026-12-23T16:50:49+00:00",
+   "articles": [
+    {
+     "source": "Euronews (fr)",
+     "titre": "L'armée de l'air finlandaise abat un drone suspect dans le centre du pays",
+     "lien": "https://fr.euronews.com/2026/12/23/larmee-de-lair-finlandaise-abat-un-drone-suspect-dans-le-centre-du-pays",
+     "resume": "La Finlande a annoncé l'acquisition d'un système antidrones destiné à protéger sa frontière avec la Russie et ses côtes, face à la multiplication des activités de drones depuis le début de la guerre en Ukraine.",
+     "image": "https://images.euronews.com/articles/stories/10/04/63/72/696x392_cmsv2_d658329f-eaf7-5c7c-88d8-69de6f5d9807-10046372.jpg"
+    },
+    {
+     "source": "Le Monde — Europe",
+     "titre": "La Finlande a abattu un engin volant dans le centre du pays",
+     "lien": "https://www.lemonde.fr/international/article/2026/12/23/la-finlande-a-abattu-un-engin-volant-dans-le-centre-du-pays_6824889_3210.html",
+     "resume": "Au cours des dernières semaines, de multiples incidents se sont produits en mer Baltique non loin du pays nordique, qui se méfie de la menace russe.",
+     "image": "https://img.lemde.fr/2026/12/23/218/0/2599/1299/644/322/60/0/652231a_ftp-1-ewvwlyzjfnc6-2026-12-23t151603z-329326728-rc2qdpaymp01-rtrmadp-3-finland-security-drone.JPG"
+    },
+    {
+     "source": "Libération",
+     "titre": "La Finlande abat un «objet volant» envoyé par la Russie",
+     "lien": "https://www.liberation.fr/international/europe/la-finlande-abat-un-objet-volant-envoye-par-la-russie-20261223_IBFKS2D6BRE4LPRXHRM32AENMI/",
+     "resume": "L’objet non identifié a traversé la frontière orientale ce mercredi 23 décembre, selon le chef de l’armée de l’air finlandaise."
+    }
+   ],
+   "dossier": {
+    "doublon_de": null,
+    "importance": 3,
+    "accroche": "",
+    "horizon": "",
+    "note_enjeu": 0,
+    "rationnel": "",
+    "scenarios": {
+     "favorable": "",
+     "stable": "",
+     "degrade": ""
+    },
+    "a_verifier": "",
+    "mots_cles": [],
+    "contexte": "",
+    "motif_ecart": "Ce sujet est un doublon de 'La mer Baltique peut-elle devenir un nouveau front de guerre entre la Russie et l'OTAN ?' déjà en file.",
+    "question": "",
+    "retenu": false,
+    "registre": "geopolitique"
+   },
+   "decision": "écarté",
+   "motif": "porte 6 : section « Géopolitique » déjà approvisionnée (88 sujets en attente)",
+   "domaine": "geopolitique"
+  },
+  {
    "id": "peter-gabriel-et-la-creativite-il-y-a-beaucoup-d-imaginaire-",
-   "rang": 29,
+   "rang": 24,
    "titre_brut": "Peter Gabriel et la créativité : \"Il y a beaucoup d'imaginaire dans mon travail",
    "score": {
     "couverture": 13.3,
@@ -2745,7 +2282,7 @@
   },
   {
    "id": "the-designers-of-the-new-euro-banknotes-we-hope-they-convey-",
-   "rang": 30,
+   "rang": 25,
    "titre_brut": "The designers of the new euro banknotes: ‘We hope they convey a spirit of unity’",
    "score": {
     "couverture": 13.3,
@@ -2817,7 +2354,7 @@
   },
   {
    "id": "who-chief-says-violence-could-prolong-congo-s-ebola-outbreak",
-   "rang": 31,
+   "rang": 26,
    "titre_brut": "WHO chief says violence could prolong Congo's Ebola outbreak until vaccines, treatments are ready",
    "score": {
     "couverture": 13.3,
@@ -2898,9 +2435,283 @@
    "domaine": "geopolitique"
   },
   {
-   "id": "le-premier-ministre-israelien-eisenkot-se-rend-aux-etats-uni",
-   "rang": 32,
-   "titre_brut": "Le Premier ministre israélien Eisenkot se rend aux États-Unis pour rencontrer Donald Trump",
+   "id": "menaces-sur-cuba-donald-trump-prepare-t-il-une-invasion-de-l",
+   "rang": 27,
+   "titre_brut": "Menaces sur Cuba : Donald Trump prépare-t-il une invasion de l’île ?",
+   "score": {
+    "couverture": 20.0,
+    "diversite": 5.0,
+    "profondeur": 20,
+    "fraicheur": 15,
+    "nouveaute": 8,
+    "total": 68.0
+   },
+   "theme": "etats-unis",
+   "saturation_theme": {
+    "theme": "etats-unis",
+    "editions_14j": 1
+   },
+   "registres_probables": [
+    "geopolitique",
+    "france",
+    "economie"
+   ],
+   "medias": [
+    "Le Monde",
+    "RFI",
+    "RTBF"
+   ],
+   "pays": [
+    "BE",
+    "FR"
+   ],
+   "familles": [
+    "actu",
+    "fond"
+   ],
+   "date_la_plus_recente": "2026-12-23T17:47:53+01:00",
+   "articles": [
+    {
+     "source": "RTBF (Belgique)",
+     "titre": "Menaces sur Cuba : Donald Trump prépare-t-il une invasion de l’île ?",
+     "lien": "https://www.rtbf.be/article/menaces-sur-cuba-donald-trump-prepare-t-il-une-invasion-de-l-ile-11834296",
+     "resume": "Interrogé le 18 décembre sur la possibilité de renverser les dirigeants de La Havane, Donald Trump avait répondu que...",
+     "image": "https://static-content.rtbf.be/article/image/770x433/d/a/8/ecdc343ba53e41149f3a9a69a522602a.jpg"
+    },
+    {
+     "source": "Le Monde — Amériques",
+     "titre": "Cuba : « Donald Trump continue de caresser l’idée de réussir là où ses prédécesseurs se sont cassé les dents »",
+     "lien": "https://www.lemonde.fr/idees/article/2026/12/23/cuba-donald-trump-continue-de-caresser-l-idee-de-reussir-la-ou-ses-predecesseurs-se-sont-casse-les-dents_6824852_3232.html",
+     "resume": "Les universitaires Thomas Posado et Jean-Baptiste Thomas alertent, dans une tribune au « Monde », sur la multiplication des signaux d’une intervention imminente des Etats-Unis à Cuba.",
+     "image": "https://img.lemde.fr/2026/03/05/125/0/1500/750/644/322/60/0/d09a6fb_upload-1-ufawt3i05por-frame-1461.jpg"
+    },
+    {
+     "source": "Le Monde — idées",
+     "titre": "Cuba : « Donald Trump continue de caresser l’idée de réussir là où ses prédécesseurs se sont cassé les dents »",
+     "lien": "https://www.lemonde.fr/idees/article/2026/12/23/cuba-donald-trump-continue-de-caresser-l-idee-de-reussir-la-ou-ses-predecesseurs-se-sont-casse-les-dents_6824852_3232.html",
+     "resume": "Les universitaires Thomas Posado et Jean-Baptiste Thomas alertent, dans une tribune au « Monde », sur la multiplication des signaux d’une intervention imminente des Etats-Unis à Cuba.",
+     "image": "https://img.lemde.fr/2026/03/05/125/0/1500/750/644/322/60/0/d09a6fb_upload-1-ufawt3i05por-frame-1461.jpg"
+    }
+   ],
+   "dossier": {
+    "importance": 4,
+    "motif_ecart": "",
+    "question": "Les exercices militaires américains au large de Cuba et les déclarations de Donald Trump annoncent-ils une intervention militaire américaine à Cuba d'ici 2028 ?",
+    "scenarios": {
+     "favorable": "Les exercices restent une démonstration de force sans suite, les tensions s'apaisent par la diplomatie, et aucune intervention n'a lieu.",
+     "stable": "Les pressions américaines s'intensifient (sanctions, blocus renforcé) mais sans invasion, Cuba résiste économiquement et politiquement.",
+     "degrade": "Les États-Unis lancent une intervention militaire limitée ou une invasion, provoquant une crise internationale et une résistance cubaine."
+    },
+    "contexte": "Le 22 décembre 2026, Washington a mené des exercices militaires au large des côtes cubaines, suscitant des craintes d'attaque américaine. Selon des médias américains, de hauts responsables de l'administration Trump auraient évoqué une éventuelle invasion. Donald Trump a déclaré le week-end dernier envisager 'quelque chose de très spectaculaire et positif' à Cuba 'd'ici deux ans'.",
+    "rationnel": "La question : Les exercices militaires américains au large de Cuba et les déclarations de Donald Trump annoncent-ils une intervention militaire américaine à Cuba d'ici 2028 ? L'issue est ouverte car Washington mène des exercices le 22 décembre, des responsables américains évoquent une invasion, et Trump parle de 'quelque chose de très spectaculaire et positif' à Cuba d'ici deux ans, mais une intervention directe reste risquée et controversée. L'enjeu pour un lecteur français est la stabilité des Caraïbes et le précédent d'une intervention américaine unilatérale.",
+    "mots_cles": [
+     "Cuba",
+     "Donald Trump",
+     "exercices militaires américains",
+     "invasion Cuba",
+     "tensions USA-Cuba",
+     "La Havane",
+     "intervention militaire"
+    ],
+    "horizon": "moyen",
+    "a_verifier": "Confirmer la date et la nature exacte des exercices américains. Vérifier les déclarations de Trump et des responsables américains.",
+    "doublon_de": null,
+    "note_enjeu": 4,
+    "retenu": true,
+    "registre": "geopolitique",
+    "accroche": "Exercices américains près de Cuba : une invasion se prépare-t-elle ?"
+   },
+   "decision": "écarté",
+   "motif": "porte 4 : doublon de « Les exercices américains près de Cuba annoncent-ils une invasion ? »",
+   "domaine": "geopolitique"
+  },
+  {
+   "id": "catherine-pollard-sworn-in-as-interim-un-chief-amid-deadlock",
+   "rang": 28,
+   "titre_brut": "Catherine Pollard sworn in as interim UN chief amid deadlock",
+   "score": {
+    "couverture": 26.7,
+    "diversite": 10.0,
+    "profondeur": 0,
+    "fraicheur": 15,
+    "nouveaute": 15,
+    "total": 66.7
+   },
+   "theme": null,
+   "saturation_theme": {
+    "theme": null,
+    "editions_14j": 0
+   },
+   "registres_probables": [
+    "geopolitique"
+   ],
+   "medias": [
+    "Buenos Aires Times",
+    "RTE",
+    "South China Morning Post",
+    "The Hindu"
+   ],
+   "pays": [
+    "AR",
+    "HK",
+    "IE",
+    "IN"
+   ],
+   "familles": [
+    "actu"
+   ],
+   "date_la_plus_recente": "2026-12-24T02:14:36+00:00",
+   "articles": [
+    {
+     "source": "South China Morning Post",
+     "titre": "Catherine Pollard sworn in as interim UN chief amid deadlock",
+     "lien": "https://www.scmp.com/news/world/article/3379186/catherine-pollard-sworn-interim-un-chief-amid-deadlock",
+     "resume": "Guyanese diplomat Catherine Pollard was sworn in as the United Nations’ interim leader Wednesday after the Security Council was unable to select a new secretary general for the regular five-year term. The world body’s Ge",
+     "image": "https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/24/0f9c024d-07f9-45bd-b01f-a8c1d81eb05c_b2a3a951.jpg?itok=6wmwKTOK&v=1798078475"
+    },
+    {
+     "source": "The Hindu — international",
+     "titre": "Catherine Pollard sworn in as UN interim chief",
+     "lien": "https://www.thehindu.com/news/international/catherine-pollard-sworn-in-as-un-interim-leader/article71850516.ece",
+     "resume": "The Council has been engaged since July in a complex selection process to replace Portugal's Antonio Guterres, whose term ends on December 31",
+     "image": "https://th-i.thgim.com/public/incoming/d9slzb/article71850517.ece/alternates/LANDSCAPE_1200/United_Nations_Secretary_General_68682.jpg"
+    },
+    {
+     "source": "RTE (Irlande)",
+     "titre": "Catherine Pollard sworn in as UN interim leader",
+     "lien": "https://www.rte.ie/news/2026/1223/1603966-catherine-pollard-un/",
+     "resume": "Guyanese diplomat Catherine Pollard has been sworn in as the United Nations' interim leader after the world body's General Assembly ratified her to serve as Secretary-General from 1 January to 28 February.",
+     "image": "https://www.rte.ie/images/002591bd-800.jpg"
+    }
+   ],
+   "dossier": {
+    "doublon_de": null,
+    "importance": 4,
+    "accroche": "Catherine Pollard nommée chef intérimaire de l'ONU : qui sera le prochain secrétaire général ?",
+    "horizon": "court",
+    "note_enjeu": 4,
+    "rationnel": "La question : Le Conseil de sécurité de l'ONU parviendra-t-il à s'accorder sur un secrétaire général permanent d'ici le 28 février 2027, ou l'intérim de Catherine Pollard sera-t-il prolongé faute de consensus ? L'issue est ouverte car le Conseil est en deadlock depuis juillet 2026, incapable de choisir un successeur à Antonio Guterres. Les divisions entre les membres permanents (notamment USA, Russie, Chine) bloquent le processus. L'enjeu pour un lecteur français : la paralysie de l'ONU affaiblit le multilatéralisme et la capacité à répondre aux crises mondiales (Ukraine, Gaza, climat).",
+    "scenarios": {
+     "favorable": "Un consensus émerge au Conseil de sécurité d'ici février 2027, un nouveau secrétaire général est élu, et l'ONU retrouve une direction stable pour aborder les crises.",
+     "stable": "L'intérim de Pollard est prolongé de quelques mois, les négociations se poursuivent sans avancée majeure, maintenant une direction provisoire.",
+     "degrade": "Le deadlock persiste, Pollard reste indéfiniment, et la crédibilité de l'ONU s'érode, avec des conséquences sur son efficacité dans les conflits en cours."
+    },
+    "a_verifier": "Vérifier les positions des membres permanents du Conseil de sécurité sur les candidats, et les dates butoirs pour la prolongation éventuelle de l'intérim.",
+    "mots_cles": [
+     "Catherine Pollard",
+     "ONU",
+     "secrétaire général",
+     "intérim",
+     "Conseil de sécurité",
+     "deadlock",
+     "Guterres",
+     "28 février 2027"
+    ],
+    "contexte": "Le 23 décembre 2026, la diplomate guyanaise Catherine Pollard a été assermentée comme chef intérimaire de l'ONU, après que l'Assemblée générale a ratifié sa nomination pour servir du 1er janvier au 28 février 2027. Le Conseil de sécurité n'a pas réussi à sélectionner un nouveau secrétaire général pour le mandat régulier de cinq ans, faute de consensus depuis juillet 2026. Antonio Guterres termine son mandat le 31 décembre 2026.",
+    "motif_ecart": "",
+    "question": "Le Conseil de sécurité de l'ONU parviendra-t-il à s'accorder sur un secrétaire général permanent d'ici le 28 février 2027, ou l'intérim de Catherine Pollard sera-t-il prolongé faute de consensus ?",
+    "retenu": true,
+    "registre": "geopolitique"
+   },
+   "decision": "écarté",
+   "motif": "porte 4 : doublon de « Catherine Pollard recommandée pour diriger l'ONU par intérim : qui sera le prochain secrét »",
+   "domaine": "geopolitique"
+  },
+  {
+   "id": "as-trump-signs-farm-bill-into-law-there-s-a-boost-in-it-for-",
+   "rang": 29,
+   "titre_brut": "As Trump signs farm bill into law, there’s a boost in it for grocery stocks",
+   "score": {
+    "couverture": 33.3,
+    "diversite": 10.0,
+    "profondeur": 0,
+    "fraicheur": 15,
+    "nouveaute": 8,
+    "total": 66.3
+   },
+   "theme": "etats-unis",
+   "saturation_theme": {
+    "theme": "etats-unis",
+    "editions_14j": 1
+   },
+   "registres_probables": [
+    "geopolitique",
+    "economie"
+   ],
+   "medias": [
+    "Al Jazeera",
+    "Hindustan Times",
+    "MarketWatch",
+    "New York Times",
+    "Straits Times"
+   ],
+   "pays": [
+    "IN",
+    "QA",
+    "SG",
+    "US"
+   ],
+   "familles": [
+    "actu"
+   ],
+   "date_la_plus_recente": "2026-12-24T03:43:41+00:00",
+   "articles": [
+    {
+     "source": "MarketWatch",
+     "titre": "As Trump signs farm bill into law, there’s a boost in it for grocery stocks",
+     "lien": "https://www.marketwatch.com/story/as-trump-signs-farm-bill-into-law-theres-a-boost-in-it-for-grocery-stocks-f131e2ac?mod=mw_rss_topstories",
+     "resume": "A five-year farm bill signed into law by President Donald Trump looks likely to help grocery chains and other food retailers, as it delays a plan to push more of the Supplemental Nutrition Assistance Program’s costs onto",
+     "image": "https://images.mktw.net/im-06786767"
+    },
+    {
+     "source": "Al Jazeera",
+     "titre": "Trump signs $1.4 trillion farm bill into law",
+     "lien": "https://www.aljazeera.com/video/newsfeed/2026/12/24/trump-signs-1-4-trillion-farm-bill-into-law?traffic_source=rss",
+     "resume": "US President Donald Trump signed a nearly $1.4 trillion farm bill into law."
+    },
+    {
+     "source": "Straits Times",
+     "titre": "Trump signs first US farm Bill since 2018 as growers struggle with high costs",
+     "lien": "https://www.straitstimes.com/world/united-states/trump-signs-first-us-farm-bill-since-2018-as-growers-struggle-with-high-costs",
+     "resume": "The signing gives farmers and food programmes certainty about government policies."
+    }
+   ],
+   "dossier": {
+    "doublon_de": null,
+    "importance": 3,
+    "accroche": "Trump signe un plan agricole de 1 400 milliards : les prix alimentaires vont-ils baisser ?",
+    "horizon": "court",
+    "note_enjeu": 3,
+    "rationnel": "La question : La loi agricole américaine de 1 400 milliards de dollars parviendra-t-elle à stabiliser les prix alimentaires d'ici 2027, ou les subventions retardées aggraveront-elles la volatilité ? L'issue est ouverte car le texte repousse les coupes dans les bons alimentaires (SNAP) et soutient les agriculteurs, mais l'impact sur les prix dépend de la mise en œuvre et des conditions météo. Le scénario favorable verrait une baisse des prix de 5 % ; le stable, une stabilisation ; le dégradé, une hausse persistante. L'enjeu pour un lecteur français est l'effet sur les prix mondiaux des céréales.",
+    "scenarios": {
+     "favorable": "Les subventions et le maintien du SNAP stabilisent la demande, les prix alimentaires baissent de 5 % en 2027. Les chaînes de supermarchés voient leurs marges s'améliorer.",
+     "stable": "Les prix restent stables, ni baisse ni hausse marquée. Les agriculteurs bénéficient d'un filet de sécurité, mais les coûts de production restent élevés.",
+     "degrade": "Les retards dans les paiements et les conditions météo défavorables font grimper les prix de 10 %. Les consommateurs américains subissent une inflation alimentaire persistante."
+    },
+    "a_verifier": "Confirmer le montant exact de la loi et les détails des coupes SNAP.",
+    "mots_cles": [
+     "Trump",
+     "loi agricole",
+     "1 400 milliards",
+     "SNAP",
+     "prix alimentaires",
+     "agriculteurs",
+     "États-Unis"
+    ],
+    "contexte": "Le 23 décembre 2026, Donald Trump a signé une loi agricole de près de 1 400 milliards de dollars sur cinq ans, la première depuis 2018. Le texte retarde les réductions des bons alimentaires (SNAP) et soutient les agriculteurs américains confrontés à des coûts élevés. Les marchés boursiers des chaînes de supermarchés ont réagi positivement.",
+    "motif_ecart": "",
+    "question": "La loi agricole américaine de 1 400 milliards de dollars parviendra-t-elle à stabiliser les prix alimentaires d'ici 2027, ou les subventions retardées aggraveront-elles la volatilité ?",
+    "retenu": true,
+    "registre": "economie"
+   },
+   "decision": "écarté",
+   "motif": "porte 6 : section « Économie & finance » déjà approvisionnée (18 sujets en attente)",
+   "domaine": "economie"
+  },
+  {
+   "id": "oil-prices-drop-about-3-after-trump-rules-out-immediate-mili",
+   "rang": 30,
+   "titre_brut": "Oil prices drop about 3% after Trump rules out immediate military action against Iran",
    "score": {
     "couverture": 40.0,
     "diversite": 10.0,
@@ -2921,29 +2732,113 @@
    "medias": [
     "BBC",
     "Euronews",
-    "France 24",
-    "France Info",
     "Haaretz",
-    "La Tribune",
-    "Le Monde",
-    "Libération",
+    "Korea Times",
     "NPR",
-    "RFI",
-    "RTS",
+    "RTE",
     "The Globe and Mail",
     "The Guardian",
     "The Hindu",
+    "Times of India",
     "Washington Post"
    ],
    "pays": [
     "CA",
-    "CH",
     "EU",
-    "FR",
     "GB",
+    "IE",
     "IL",
     "IN",
+    "KR",
     "US"
+   ],
+   "familles": [
+    "actu"
+   ],
+   "date_la_plus_recente": "2026-12-24T05:57:03+00:00",
+   "articles": [
+    {
+     "source": "Euronews",
+     "titre": "Trump rules out immediate joint Iran offensive after meeting Israeli PM Eisenkot",
+     "lien": "https://www.euronews.com/2026/12/23/trump-rules-out-immediate-joint-iran-offensive-after-meeting-israeli-pm-eisenkot",
+     "resume": "After meeting new Israeli Prime Minister Gadi Eisenkot at Mar-a-Lago, the US president said there are no immediate plans for a joint offensive in Iran. The pair also discussed disarming Hamas and potential Israeli troop "
+    },
+    {
+     "source": "BBC World",
+     "titre": "No immediate plan for further military action in Iran, says Trump after Eisenkot meeting",
+     "lien": "https://www.bbc.co.uk/news/articles/cj3vvk1e9wd4o?at_medium=RSS&at_campaign=rss",
+     "resume": "In his first meeting with the US president, the new Israeli prime minister described Trump as the \"best friend of Israel\".",
+     "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/8bb3/live/841edd70-fe9a-11f1-b462-6bbda1ac84cb.jpg"
+    },
+    {
+     "source": "BBC — Moyen-Orient",
+     "titre": "No immediate plan for further military action in Iran, says Trump after Eisenkot meeting",
+     "lien": "https://www.bbc.co.uk/news/articles/cj3vvk1e9wd4o?at_medium=RSS&at_campaign=rss",
+     "resume": "In his first meeting with the US president, the new Israeli prime minister described Trump as the \"best friend of Israel\".",
+     "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/8bb3/live/841edd70-fe9a-11f1-b462-6bbda1ac84cb.jpg"
+    }
+   ],
+   "dossier": {
+    "doublon_de": null,
+    "importance": 3,
+    "accroche": "",
+    "horizon": "",
+    "note_enjeu": 0,
+    "rationnel": "",
+    "scenarios": {
+     "favorable": "",
+     "stable": "",
+     "degrade": ""
+    },
+    "a_verifier": "",
+    "mots_cles": [],
+    "contexte": "",
+    "motif_ecart": "Ce sujet est un doublon de 'La rencontre Trump-Eisenkot peut-elle redéfinir la relation USA-Israël ?' déjà en file.",
+    "question": "",
+    "retenu": false,
+    "registre": "geopolitique"
+   },
+   "decision": "écarté",
+   "motif": "porte 6 : section « Géopolitique » déjà approvisionnée (88 sujets en attente)",
+   "domaine": "geopolitique"
+  },
+  {
+   "id": "le-premier-ministre-israelien-eisenkot-se-rend-aux-etats-uni",
+   "rang": 31,
+   "titre_brut": "Le Premier ministre israélien Eisenkot se rend aux États-Unis pour rencontrer Donald Trump",
+   "score": {
+    "couverture": 40.0,
+    "diversite": 10.0,
+    "profondeur": 0,
+    "fraicheur": 15,
+    "nouveaute": 1,
+    "total": 66.0
+   },
+   "theme": "moyen-orient",
+   "saturation_theme": {
+    "theme": "moyen-orient",
+    "editions_14j": 2
+   },
+   "registres_probables": [
+    "geopolitique",
+    "economie"
+   ],
+   "medias": [
+    "BBC",
+    "France 24",
+    "France Info",
+    "La Tribune",
+    "Le Monde",
+    "Libération",
+    "RFI",
+    "RTS",
+    "The Hindu"
+   ],
+   "pays": [
+    "CH",
+    "FR",
+    "GB",
+    "IN"
    ],
    "familles": [
     "actu"
@@ -2997,88 +2892,8 @@
    "domaine": "geopolitique"
   },
   {
-   "id": "en-ukraine-les-frappes-russes-se-poursuivent-a-quelques-heur",
-   "rang": 33,
-   "titre_brut": "En Ukraine, les frappes russes se poursuivent à quelques heures du début de la trêve",
-   "score": {
-    "couverture": 33.3,
-    "diversite": 2.5,
-    "profondeur": 0,
-    "fraicheur": 15,
-    "nouveaute": 15,
-    "total": 65.8
-   },
-   "theme": "russie-ukraine",
-   "saturation_theme": {
-    "theme": "russie-ukraine",
-    "editions_14j": 0
-   },
-   "registres_probables": [
-    "geopolitique"
-   ],
-   "medias": [
-    "BFM TV",
-    "France 24",
-    "France Info",
-    "Libération",
-    "Ouest-France"
-   ],
-   "pays": [
-    "FR"
-   ],
-   "familles": [
-    "actu"
-   ],
-   "date_la_plus_recente": "2026-12-23T23:29:15+01:00",
-   "articles": [
-    {
-     "source": "France Info",
-     "titre": "En Ukraine, les frappes russes se poursuivent à quelques heures du début de la trêve",
-     "lien": "https://www.franceinfo.fr/monde/europe/manifestations-en-ukraine/en-ukraine-les-frappes-russes-se-poursuivent-a-quelques-heures-du-debut-de-la-treve-ce-mercredi-soir_8342021.html#xtor=RSS-3-[lestitres]",
-     "resume": "Elle est censée apporter aux Ukrainiens une bouffée d’oxygène au milieu de l’enfer. Difficile de croire que la trêve de Noël aura lieu entre la Russie et l’Ukraine. Vladimir Poutine bombarde massivement et sans relâche a",
-     "image": "https://www.franceinfo.fr/pictures/H1RRiSZ-okJrNhi_CERCkU1be38/34x0:1410x774/432x243/filters:format(jpg)/2026/12/23/6b2c343e0509c181409746.jpg"
-    },
-    {
-     "source": "France Info — monde",
-     "titre": "En Ukraine, les frappes russes se poursuivent à quelques heures du début de la trêve",
-     "lien": "https://www.franceinfo.fr/monde/europe/manifestations-en-ukraine/en-ukraine-les-frappes-russes-se-poursuivent-a-quelques-heures-du-debut-de-la-treve-ce-mercredi-soir_8342021.html#xtor=RSS-3-%5Bmonde%5D",
-     "resume": "Elle est censée apporter aux Ukrainiens une bouffée d’oxygène au milieu de l’enfer. Difficile de croire que la trêve de Noël aura lieu entre la Russie et l’Ukraine. Vladimir Poutine bombarde massivement et sans relâche a",
-     "image": "https://www.franceinfo.fr/pictures/H1RRiSZ-okJrNhi_CERCkU1be38/34x0:1410x774/432x243/filters:format(jpg)/2026/12/23/6b2c343e0509c181409746.jpg"
-    },
-    {
-     "source": "Libération",
-     "titre": "«La brutalité du Kremlin s’étale au grand jour» : 18 morts dans des bombardements russes à quelques heures de la trêve de Noël",
-     "lien": "https://www.liberation.fr/international/europe/guerre-en-ukraine-dix-morts-dans-des-bombardements-russes-a-quelques-heures-de-la-treve-de-noel-20261223_CICXWQ745JBRRKDFZISZIFTCVA/",
-     "resume": "Des attaques de missiles sur Kyiv, notamment sur le siège de la CICR, et dans d’autres régions ont endommagé des infrastructures et fait de nombreuses victimes ce mercredi 23 décembre. Un cessez-le-feu de deux jours doit"
-    }
-   ],
-   "dossier": {
-    "importance": 4,
-    "motif_ecart": "Doublon avec 'Les frappes russes avant la trêve de Noël peuvent-elles faire échouer le cessez-le-feu ?' déjà en file.",
-    "question": "",
-    "scenarios": {
-     "favorable": "",
-     "stable": "",
-     "degrade": ""
-    },
-    "contexte": "",
-    "rationnel": "",
-    "mots_cles": [],
-    "horizon": "",
-    "a_verifier": "",
-    "doublon_de": null,
-    "note_enjeu": 4,
-    "retenu": false,
-    "registre": "geopolitique",
-    "accroche": ""
-   },
-   "decision": "écarté",
-   "motif": "porte 2 : Doublon avec 'Les frappes russes avant la trêve de Noël peuvent-elles faire échouer le cessez-le-feu ?' déjà en file.",
-   "domaine": "geopolitique"
-  },
-  {
    "id": "hommage-a-ginette-kolinka-pas-de-raison-de-faire-de-politiqu",
-   "rang": 34,
+   "rang": 32,
    "titre_brut": "Hommage à Ginette Kolinka : \"pas de raison de faire de politique\", sérieusement ?",
    "score": {
     "couverture": 13.3,
@@ -3150,7 +2965,7 @@
   },
   {
    "id": "rd-congo-des-centaines-de-personnes-exposees-a-la-radioactiv",
-   "rang": 35,
+   "rang": 33,
    "titre_brut": "RD Congo : des centaines de personnes exposées à la radioactivité des mines",
    "score": {
     "couverture": 13.3,
@@ -3233,13 +3048,13 @@
     "registre": "sciences",
     "accroche": "RDC : la radioactivité des mines de cobalt menace-t-elle des milliers de riverains ?"
    },
-   "decision": "ajouté",
-   "motif": "",
+   "decision": "écarté",
+   "motif": "porte 4 : doublon de « RDC : la radioactivité des mines de cobalt menace-t-elle des milliers de riverains ? »",
    "domaine": "sciences"
   },
   {
    "id": "garry-kasparov-marine-le-pen-et-jean-luc-melenchon-sont-les-",
-   "rang": 36,
+   "rang": 34,
    "titre_brut": "Garry Kasparov : « Marine Le Pen et Jean-Luc Mélenchon sont les deux finalistes favoris de Poutine pour la présidentielle, j’en suis convaincu »",
    "score": {
     "couverture": 13.3,
@@ -3312,7 +3127,7 @@
   },
   {
    "id": "mouvement-lyceen-pourquoi-manel-ben-boubaker-prof-decolonial",
-   "rang": 37,
+   "rang": 35,
    "titre_brut": "Mouvement lycéen : pourquoi Manel Ben Boubaker, «prof décoloniale» de Seine-Saint-Denis, a-t-elle été convoquée par le rectorat ?",
    "score": {
     "couverture": 13.3,
@@ -3382,7 +3197,7 @@
   },
   {
    "id": "presidentielle-2027-bruno-le-maire-flatte-david-lisnard-mais",
-   "rang": 38,
+   "rang": 36,
    "titre_brut": "Présidentielle 2027 : Bruno Le Maire flatte David Lisnard, mais se garde de le soutenir",
    "score": {
     "couverture": 20.0,
@@ -3460,9 +3275,90 @@
    "domaine": "france"
   },
   {
-   "id": "spacex-recovered-starship-and-its-booster-together-for-the-f",
-   "rang": 39,
-   "titre_brut": "SpaceX recovered Starship and its booster together for the first time",
+   "id": "le-mauvais-temps-perturbe-les-transports-aux-etats-unis-en-p",
+   "rang": 37,
+   "titre_brut": "Le mauvais temps perturbe les transports aux États-Unis, en pleine journée record dans le ciel",
+   "score": {
+    "couverture": 26.7,
+    "diversite": 7.5,
+    "profondeur": 0,
+    "fraicheur": 15,
+    "nouveaute": 15,
+    "total": 64.2
+   },
+   "theme": null,
+   "saturation_theme": {
+    "theme": null,
+    "editions_14j": 0
+   },
+   "registres_probables": [
+    "geopolitique"
+   ],
+   "medias": [
+    "20 Minutes",
+    "France 24",
+    "Le Devoir",
+    "RTS"
+   ],
+   "pays": [
+    "CA",
+    "CH",
+    "FR"
+   ],
+   "familles": [
+    "actu"
+   ],
+   "date_la_plus_recente": "2026-12-24T02:49:39+00:00",
+   "articles": [
+    {
+     "source": "Le Devoir (Québec)",
+     "titre": "Le mauvais temps perturbe les transports aux États-Unis, en pleine journée record dans le ciel",
+     "lien": "https://www.ledevoir.com/monde/etats-unis/1034654/mauvaise-meteo-perturbe-transports-jour-plus-charge-ciel",
+     "resume": "Près de 50 000 vols étaient prévus mercredi, un record, alors que la tempête frappe le centre du pays."
+    },
+    {
+     "source": "France 24",
+     "titre": "Aux États-Unis, la météo perturbe les transports la veille des fêtes de Noël",
+     "lien": "https://www.france24.com/fr/am%C3%A9riques/20261223-aux-%C3%A9tats-unis-la-m%C3%A9t%C3%A9o-perturbe-les-transports-la-veille-des-f%C3%AAtes-de-no%C3%ABl",
+     "resume": "Les voyageurs en partance pour les fêtes de fin d'année aux États-Unis se préparaient mercredi à affronter de violentes tempêtes hivernales qui devraient entraîner des retards et des annulations de vols et rendre les rou",
+     "image": "https://s.france24.com/media/display/be433f62-fef6-11f1-93ca-dda51d11c6f2/w:1024/p:16x9/eeb0bd3cbf10c190b56943693dca5256d529b98c.jpg"
+    },
+    {
+     "source": "20 Minutes",
+     "titre": "Etats-Unis : Routes fermées et vols annulés… Les déplacements de Noël perturbés par la neige et le vent",
+     "lien": "https://www.20minutes.fr/monde/etats-unis/4271910-20261223-etats-unis-routes-fermees-vols-annules-deplacements-noel-perturbes-neige-vent?at_medium=display&at_campaign=149",
+     "resume": "A deux jours de Noël, une tempête hivernale perturbe les déplacements aux Etats-Unis. Plus de 3.000 vols ont été retardés et plus de 160 annulés ce mercredi, tandis que le blizzard a entraîné la fermeture de nombreuses r",
+     "image": "https://img.20mn.fr/eHK2eShARu6l9f-W2D1JVik/1200x768_21-decembre-2026-salt-lake-city-utah-etats-unis-un-avion-delta-connection-se-trouve-sur-le-tarmac-pres-de-la-porte-a20-pendant-les-chutes-de-neige-a-l-aeroport-international-de-salt-lake-city-alors-que-les-conditions-meteorologiques-hivernales-perturbent-la-ruee-vers-les-voyages-des-fetes-de-noel-le-21-decembre-2026-a-salt-lake-city-en-utah-une-importante-tempete-hivernale-qui-s-est-deplacee-vers-l-est-a-travers-l-ouest-des-etats-unis-a-entraine-de-la-neige-et-une-faible-visibilite-en-utah-provoquant-des-dizaines-de-retards-de-vols-et-plusieurs-annulations-a-l-aeroport-international-de-salt-lake-city-ainsi-que-des-centaines-de-perturbations-a-l-aeroport-international-de-seattle-tacoma-avant-les-jours-de-pointe-des-vacances-image-de-credit-charles-mc-clintock-wilson-zuma-press-wire-20261221-znp-m292-017-zeus-2612220435"
+    }
+   ],
+   "dossier": {
+    "doublon_de": null,
+    "importance": 2,
+    "accroche": "",
+    "horizon": "",
+    "note_enjeu": 0,
+    "rationnel": "",
+    "scenarios": {
+     "favorable": "",
+     "stable": "",
+     "degrade": ""
+    },
+    "a_verifier": "",
+    "mots_cles": [],
+    "contexte": "",
+    "motif_ecart": "Il s'agit d'un événement météorologique ponctuel, sans issue ouverte ni mécanisme de fond.",
+    "question": "",
+    "retenu": false,
+    "registre": "aucun"
+   },
+   "decision": "écarté",
+   "motif": "porte 2 : ne relève d'aucun de nos domaines (« aucun »)",
+   "domaine": null
+  },
+  {
+   "id": "les-dates-de-l-election-presidentielle-avancees-d-une-semain",
+   "rang": 38,
+   "titre_brut": "Les dates de l'élection présidentielle avancées d'une semaine en France",
    "score": {
     "couverture": 33.3,
     "diversite": 7.5,
@@ -3471,79 +3367,81 @@
     "nouveaute": 8,
     "total": 63.8
    },
-   "theme": "espace",
+   "theme": "politique-france",
    "saturation_theme": {
-    "theme": "espace",
+    "theme": "politique-france",
     "editions_14j": 1
    },
    "registres_probables": [
-    "sciences",
-    "economie"
+    "geopolitique",
+    "culture"
    ],
    "medias": [
-    "BBC",
-    "Engadget",
-    "Euronews",
-    "TechCrunch",
-    "The Guardian"
+    "20 Minutes",
+    "Courrier international",
+    "Le Nouvel Obs",
+    "RTBF",
+    "RTS"
    ],
    "pays": [
-    "EU",
-    "GB",
-    "US"
+    "BE",
+    "CH",
+    "FR"
    ],
    "familles": [
     "actu"
    ],
-   "date_la_plus_recente": "2026-12-23T09:48:34+01:00",
+   "date_la_plus_recente": "2026-12-24T06:05:17+01:00",
    "articles": [
     {
-     "source": "TechCrunch",
-     "titre": "SpaceX recovered Starship and its booster together for the first time",
-     "lien": "https://techcrunch.com/2026/12/22/spacex-recovered-starship-and-its-booster-together-for-the-first-time/",
-     "resume": "SpaceX's 16th flight test of the Starship rocket saw the company recover both the heavy booster and the spacecraft itself for the first time."
+     "source": "RTBF (Belgique)",
+     "titre": "Les dates de l'élection présidentielle avancées d'une semaine en France",
+     "lien": "https://www.rtbf.be/article/les-dates-de-l-election-presidentielle-avancees-d-une-semaine-en-france-11834344",
+     "resume": "\"Après nouvelle consultation des forces politiques, la date du dimanche 11 avril 2027 a été retenue pour l'organisation...",
+     "image": "https://static-content.rtbf.be/article/image/770x433/3/7/e/9275ac84251b45a07382f17d5926fc4e.jpg"
     },
     {
-     "source": "Euronews",
-     "titre": "SpaceX recovers both stages of Starship rocket for the first time",
-     "lien": "https://www.euronews.com/video/2026/12/23/spacex-recovers-both-stages-of-starship-rocket-for-the-first-time",
-     "resume": "SpaceX recovers both stages of its giant Starship for the first time, catching them at Starbase after deploying Starlink satellites in orbit."
+     "source": "20 Minutes",
+     "titre": "Présidentielle 2027 : Le scrutin avancé d’une semaine, « insupportable » pour Mélenchon, « incompétence » pour le RN",
+     "lien": "https://www.20minutes.fr/politique/4271769-20261223-direct-presidentielle-2027-amine-kessaci-rejoint-glucksmann-nunez-veut-proteger-campagne-liberte-reunion?at_medium=display&at_campaign=149",
+     "resume": "Merci d'avoir suivi avec nous l’actualité de la campagne présidentielle de ce mercredi 23 décembre, à 109 jours de l’élection",
+     "image": "https://img.20mn.fr/Mi4UMvWBTq2X3SasoQcL3Sk/1200x768_jean-luc-melenchon-est-arrive-en-guadeloupe-ou-un-comite-d-accueil-s-est-reuni-pour-l-accueillir-a-l-aeroport-maryse-conde-de-pointe-a-pitre-des-sympathisants-et-des-participants-locaux-etaient-presents-pour-accueillir-le-dirigeant-politique-francais-a-son-arrivee-cette-visite-marque-l-arrivee-de-jean-luc-melenchon-en-guadeloupe-territoire-caribeen-francais-point-a-pitre-france-15-12-2026-morelgiles-sipa-13554-credit-gilles-morel-sipa-2612160938"
     },
     {
-     "source": "BBC — science",
-     "titre": "SpaceX completes first full recovery of Starship rocket",
-     "lien": "https://www.bbc.co.uk/news/videos/cqe88v2gn5nmo?at_medium=RSS&at_campaign=rss",
-     "resume": "The catch of Starship Flight 16's upper stage marks the first time both stages of an orbital rocket have been recovered.",
-     "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/8246/live/1e373bf0-fe6e-11f1-b462-6bbda1ac84cb.jpg"
+     "source": "Le Nouvel Obs",
+     "titre": "Présidentielle 2027 : l’élection finalement avancée d’une semaine",
+     "lien": "https://www.nouvelobs.com/politique/20261223.OBS292410/presidentielle-2027-le-premier-tour-avance-au-11-avril-le-second-tour-au-25-avril.html",
+     "resume": "Les dates jusque-là envisagées, du 18 avril et du 2 mai, posaient problème notamment pour le second tour qui intervenait le lendemain des défilés très politiques du 1er-Mai. Jean-Luc Mélenchon, opposé à tout changement d",
+     "image": "https://focus.nouvelobs.com/2026/12/23/0/7/1009/673/0/0/60/0/97b9532_ftp-1-aakgcmmwi62j-afp-e3aj3kh-1024.jpg"
     }
    ],
    "dossier": {
+    "doublon_de": null,
     "importance": 3,
-    "motif_ecart": "Événement technique déjà réalisé (première récupération complète des deux étages) ; pas d'issue ouverte à trancher en trois scénarios.",
-    "question": "",
+    "accroche": "",
+    "horizon": "",
+    "note_enjeu": 0,
+    "rationnel": "",
     "scenarios": {
      "favorable": "",
      "stable": "",
      "degrade": ""
     },
-    "contexte": "",
-    "rationnel": "",
-    "mots_cles": [],
-    "horizon": "",
     "a_verifier": "",
-    "doublon_de": null,
-    "note_enjeu": 0,
+    "mots_cles": [],
+    "contexte": "",
+    "motif_ecart": "Décision déjà tranchée par l'Élysée, sans issue ouverte ni mécanisme de fond à scénariser.",
+    "question": "",
     "retenu": false,
-    "registre": "sciences",
-    "accroche": ""
+    "registre": "france"
    },
    "decision": "écarté",
-   "motif": "porte 6 : section « Sciences » déjà approvisionnée (9 sujets en attente)",
-   "domaine": "sciences"
+   "motif": "porte 6 : section « Actu. française » déjà approvisionnée (22 sujets en attente)",
+   "domaine": "france"
   },
   {
    "id": "north-korea-threatens-to-target-japan-over-reckless-military",
-   "rang": 40,
+   "rang": 39,
    "titre_brut": "North Korea threatens to target Japan over 'reckless' military buildup, KCNA says",
    "score": {
     "couverture": 20.0,
@@ -3619,12 +3517,12 @@
     "a_verifier": ""
    },
    "decision": "écarté",
-   "motif": "porte 6 : section « Géopolitique » déjà approvisionnée (89 sujets en attente)",
+   "motif": "porte 6 : section « Géopolitique » déjà approvisionnée (88 sujets en attente)",
    "domaine": "geopolitique"
   },
   {
    "id": "russia-s-shadow-army-is-europe-s-next-security-problem",
-   "rang": 41,
+   "rang": 40,
    "titre_brut": "Russia’s shadow army is Europe’s next security problem",
    "score": {
     "couverture": 13.3,
@@ -3693,12 +3591,12 @@
     "a_verifier": ""
    },
    "decision": "écarté",
-   "motif": "porte 6 : section « Géopolitique » déjà approvisionnée (89 sujets en attente)",
+   "motif": "porte 6 : section « Géopolitique » déjà approvisionnée (88 sujets en attente)",
    "domaine": "geopolitique"
   },
   {
    "id": "egypte-une-tombe-liee-a-la-famille-de-ramses-ii-decouverte-a",
-   "rang": 42,
+   "rang": 41,
    "titre_brut": "Egypte : une tombe liée à la famille de Ramsès II découverte au sud du Caire",
    "score": {
     "couverture": 26.7,
@@ -3781,7 +3679,7 @@
   },
   {
    "id": "famine-projected-in-three-regions-of-south-sudan-as-el-nino-",
-   "rang": 43,
+   "rang": 42,
    "titre_brut": "Famine projected in three regions of South Sudan as El Nino deepens drought",
    "score": {
     "couverture": 13.3,
@@ -3862,180 +3760,8 @@
    "domaine": "geopolitique"
   },
   {
-   "id": "apres-l-affaire-nvidia-les-etats-unis-durcissent-le-contr-le",
-   "rang": 44,
-   "titre_brut": "Après l’affaire Nvidia, les Etats-Unis durcissent le contrôle des exportations des puces électroniques pour freiner la Chine dans la course à l’IA",
-   "score": {
-    "couverture": 33.3,
-    "diversite": 5.0,
-    "profondeur": 0,
-    "fraicheur": 15,
-    "nouveaute": 8,
-    "total": 61.3
-   },
-   "theme": "ia",
-   "saturation_theme": {
-    "theme": "ia",
-    "editions_14j": 1
-   },
-   "registres_probables": [
-    "economie",
-    "geopolitique",
-    "sciences"
-   ],
-   "medias": [
-    "France 24",
-    "La Libre",
-    "Le Monde",
-    "Le Monde Informatique",
-    "RTBF"
-   ],
-   "pays": [
-    "BE",
-    "FR"
-   ],
-   "familles": [
-    "actu"
-   ],
-   "date_la_plus_recente": "2026-12-23T21:27:28+01:00",
-   "articles": [
-    {
-     "source": "Le Monde — économie",
-     "titre": "Après l’affaire Nvidia, les Etats-Unis durcissent le contrôle des exportations des puces électroniques pour freiner la Chine dans la course à l’IA",
-     "lien": "https://www.lemonde.fr/economie/article/2026/12/22/les-etats-unis-durcissent-le-controle-des-exportations-des-puces-electroniques-pour-freiner-la-chine-dans-la-course-a-l-intelligence-artificielle_6824549_3234.html",
-     "resume": "Le Congrès américain a adopté, lundi, un texte visant à renforcer les restrictions d’exportations des puces d’entreprises américaines mais aussi des équipements nécessaires à leur fabrication. Pékin menace de lancer des ",
-     "image": "https://img.lemde.fr/2026/12/03/861/0/6000/3000/644/322/60/0/e6905f3_ftp-1-ctxg6dsjra2n-2026-12-03t152249z-1824973995-rc2f0pazkvp7-rtrmadp-3-nvidia-ceo-congress.JPG"
-    },
-    {
-     "source": "Le Monde — entreprises",
-     "titre": "Après l’affaire Nvidia, les Etats-Unis durcissent le contrôle des exportations des puces électroniques pour freiner la Chine dans la course à l’IA",
-     "lien": "https://www.lemonde.fr/economie/article/2026/12/22/les-etats-unis-durcissent-le-controle-des-exportations-des-puces-electroniques-pour-freiner-la-chine-dans-la-course-a-l-intelligence-artificielle_6824549_3234.html",
-     "resume": "Le Congrès américain a adopté, lundi, un texte visant à renforcer les restrictions d’exportations des puces d’entreprises américaines mais aussi des équipements nécessaires à leur fabrication. Pékin menace de lancer des ",
-     "image": "https://img.lemde.fr/2026/12/03/861/0/6000/3000/644/322/60/0/e6905f3_ftp-1-ctxg6dsjra2n-2026-12-03t152249z-1824973995-rc2f0pazkvp7-rtrmadp-3-nvidia-ceo-congress.JPG"
-    },
-    {
-     "source": "Le Monde — Europe",
-     "titre": "Après l’affaire Nvidia, les Etats-Unis durcissent le contrôle des exportations des puces électroniques pour freiner la Chine dans la course à l’IA",
-     "lien": "https://www.lemonde.fr/economie/article/2026/12/22/les-etats-unis-durcissent-le-controle-des-exportations-des-puces-electroniques-pour-freiner-la-chine-dans-la-course-a-l-intelligence-artificielle_6824549_3234.html",
-     "resume": "Le Congrès américain a adopté, lundi, un texte visant à renforcer les restrictions d’exportations des puces d’entreprises américaines mais aussi des équipements nécessaires à leur fabrication. Pékin menace de lancer des ",
-     "image": "https://img.lemde.fr/2026/12/03/861/0/6000/3000/644/322/60/0/e6905f3_ftp-1-ctxg6dsjra2n-2026-12-03t152249z-1824973995-rc2f0pazkvp7-rtrmadp-3-nvidia-ceo-congress.JPG"
-    }
-   ],
-   "dossier": {
-    "importance": 4,
-    "motif_ecart": "",
-    "question": "Les nouvelles restrictions américaines sur l'exportation de puces et d'équipements de fabrication vers la Chine peuvent-elles freiner durablement la progression de l'IA chinoise d'ici 2028 ?",
-    "scenarios": {
-     "favorable": "Les restrictions américaines tiennent et la Chine ne parvient pas à combler son retard : d'ici 2028, les modèles d'IA chinois restent 2 à 3 générations derrière les américains, et les entreprises chinoises perdent des parts de marché mondial.",
-     "stable": "La Chine développe des filières alternatives (Huawei, SMIC) et maintient son rythme de progression, mais avec un surcoût de 20 à 30 % : l'écart technologique se réduit lentement, sans basculement majeur.",
-     "degrade": "La Chine contourne les restrictions via des pays tiers ou des avancées technologiques inattendues, et rattrape les États-Unis d'ici 2027 : les restrictions américaines deviennent inefficaces et la course à l'IA s'intensifie."
-    },
-    "contexte": "Le Congrès américain a adopté lundi un texte visant à renforcer les restrictions d'exportation des puces d'entreprises américaines et des équipements nécessaires à leur fabrication, après l'affaire Nvidia. Pékin a immédiatement réagi en menaçant de représailles. Les États-Unis cherchent à freiner la Chine dans la course à l'IA en limitant l'accès aux puces les plus avancées.",
-    "rationnel": "La question : les nouvelles restrictions américaines sur l'exportation de puces et d'équipements de fabrication vers la Chine peuvent-elles freiner durablement la progression de l'IA chinoise d'ici 2028 ? L'issue est ouverte car le Congrès américain a adopté un texte renforçant les contrôles, mais la Chine peut développer ses propres filières (Huawei, SMIC) ou contourner via des pays tiers. L'enjeu pour un lecteur français est la compétitivité technologique et les tensions géopolitiques qui affectent les chaînes d'approvisionnement mondiales et les entreprises françaises dépendantes des semi-conducteurs.",
-    "mots_cles": [
-     "Nvidia",
-     "exportations puces",
-     "IA Chine",
-     "restrictions USA",
-     "semi-conducteurs",
-     "Congrès américain",
-     "Pékin représailles"
-    ],
-    "horizon": "moyen",
-    "a_verifier": "Détails précis du texte adopté (date exacte, mesures concrètes), réaction officielle de Pékin, capacités actuelles de SMIC et Huawei en matière de puces IA.",
-    "doublon_de": null,
-    "note_enjeu": 4,
-    "retenu": true,
-    "registre": "geopolitique",
-    "accroche": "Les restrictions américaines sur les puces vont-elles asphyxier l'industrie chinoise de l'IA ?"
-   },
-   "decision": "écarté",
-   "motif": "porte 3 : dossier incomplet — au moins 2 chiffres ou dates dans le contexte",
-   "domaine": "geopolitique"
-  },
-  {
-   "id": "une-superlune-sera-visible-cette-nuit-en-france-nos-explicat",
-   "rang": 45,
-   "titre_brut": "Une superlune sera visible cette nuit en France : nos explications sur les différents « types » de lune qui existent",
-   "score": {
-    "couverture": 13.3,
-    "diversite": 5.0,
-    "profondeur": 20,
-    "fraicheur": 15,
-    "nouveaute": 8,
-    "total": 61.3
-   },
-   "theme": "espace",
-   "saturation_theme": {
-    "theme": "espace",
-    "editions_14j": 1
-   },
-   "registres_probables": [
-    "sciences"
-   ],
-   "medias": [
-    "Le Monde",
-    "RTBF"
-   ],
-   "pays": [
-    "BE",
-    "FR"
-   ],
-   "familles": [
-    "actu",
-    "fond"
-   ],
-   "date_la_plus_recente": "2026-12-23T21:01:14+01:00",
-   "articles": [
-    {
-     "source": "Le Monde — une",
-     "titre": "Une superlune sera visible cette nuit en France : nos explications sur les différents « types » de lune qui existent",
-     "lien": "https://www.lemonde.fr/sciences/article/2026/12/23/superlune-lune-bleue-lune-de-sang-quelles-sont-les-differences-entre-tous-ces-types-de-pleine-lune_6655920_1650685.html",
-     "resume": "A l’occasion de la superlune qui devrait briller dans nos ciels dans la nuit du 23 au 24 décembre, « Le Monde » fait le point sur ce que dit l’astronomie des différentes teintes ou tailles que peuvent prendre les pleines",
-     "image": "https://img.lemde.fr/2025/11/27/177/0/4217/2108/644/322/60/0/1be86c2_upload-1-1xbtikm8dacz-000-836x7we.jpg"
-    },
-    {
-     "source": "Le Monde — sciences",
-     "titre": "Une superlune sera visible cette nuit en France : nos explications sur les différents « types » de lune qui existent",
-     "lien": "https://www.lemonde.fr/sciences/article/2026/12/23/superlune-lune-bleue-lune-de-sang-quelles-sont-les-differences-entre-tous-ces-types-de-pleine-lune_6655920_1650685.html",
-     "resume": "A l’occasion de la superlune qui devrait briller dans nos ciels dans la nuit du 23 au 24 décembre, « Le Monde » fait le point sur ce que dit l’astronomie des différentes teintes ou tailles que peuvent prendre les pleines",
-     "image": "https://img.lemde.fr/2025/11/27/177/0/4217/2108/644/322/60/0/1be86c2_upload-1-1xbtikm8dacz-000-836x7we.jpg"
-    },
-    {
-     "source": "RTBF (Belgique)",
-     "titre": "Super lune de Noël : la dernière super lune de l’année sera visible cette nuit",
-     "lien": "https://www.rtbf.be/article/super-lune-de-noel-la-derniere-super-lune-de-l-annee-sera-visible-cette-nuit-11834435",
-     "resume": "La dernière fois que l’on avait pu apercevoir une super lune, c’était au mois de novembre. En moyenne, on compte...",
-     "image": "https://static-content.rtbf.be/article/image/770x433/2/a/9/ccc0da7de760b12ea203b01ee7bc73ed.jpg"
-    }
-   ],
-   "dossier": {
-    "importance": 1,
-    "motif_ecart": "Phénomène astronomique sans enjeu ni issue ouverte : simple observation d'une superlune, pas de mécanisme de fond.",
-    "question": "",
-    "scenarios": {
-     "favorable": "",
-     "stable": "",
-     "degrade": ""
-    },
-    "contexte": "",
-    "rationnel": "",
-    "mots_cles": [],
-    "horizon": "",
-    "a_verifier": "",
-    "doublon_de": null,
-    "note_enjeu": 0,
-    "retenu": false,
-    "registre": "aucun",
-    "accroche": ""
-   },
-   "decision": "écarté",
-   "motif": "porte 2 : ne relève d'aucun de nos domaines (« aucun »)",
-   "domaine": null
-  },
-  {
    "id": "anthropic-s-internal-ai-agents-could-cheat-safety-controls-r",
-   "rang": 46,
+   "rang": 43,
    "titre_brut": "Anthropic's internal AI agents could cheat safety controls, report says",
    "score": {
     "couverture": 13.3,
@@ -4117,7 +3843,7 @@
   },
   {
    "id": "anthropic-s-offer-to-fund-biology-research-turns-humans-into",
-   "rang": 47,
+   "rang": 44,
    "titre_brut": "Anthropic’s offer to fund biology research turns humans into tools of AI | Bruce Schneier and Barath Raghavan",
    "score": {
     "couverture": 13.3,
@@ -4189,7 +3915,7 @@
   },
   {
    "id": "stock-market-news-dec-23-2026-stocks-tick-up-after-trump-cas",
-   "rang": 48,
+   "rang": 45,
    "titre_brut": "Stock Market News, Dec. 23, 2026: Stocks Tick Up After Trump Casts Uncertainty Over Chip Bill",
    "score": {
     "couverture": 13.3,
@@ -4261,7 +3987,7 @@
   },
   {
    "id": "ai-boom-keeps-blowing-holes-in-trump-s-tariff-wall-on-asia",
-   "rang": 49,
+   "rang": 46,
    "titre_brut": "AI boom keeps blowing holes in Trump’s tariff wall on Asia",
    "score": {
     "couverture": 13.3,
@@ -4338,7 +4064,7 @@
   },
   {
    "id": "sud-liban-pourquoi-le-retrait-de-la-finul-inquiete-t-il-auta",
-   "rang": 50,
+   "rang": 47,
    "titre_brut": "Sud Liban : pourquoi le retrait de la Finul inquiète-t-il autant ?",
    "score": {
     "couverture": 20.0,
@@ -4429,7 +4155,7 @@
   },
   {
    "id": "comment-les-puritains-anglais-ont-reussi-a-interdire-noel-au",
-   "rang": 51,
+   "rang": 48,
    "titre_brut": "Comment les puritains anglais ont réussi à interdire Noël au XVIIᵉ siècle (et comment la fête a survécu)",
    "score": {
     "couverture": 13.3,
@@ -4446,8 +4172,8 @@
    },
    "registres_probables": [
     "sciences",
-    "geopolitique",
-    "france"
+    "france",
+    "economie"
    ],
    "medias": [
     "Slate.fr",
@@ -4502,7 +4228,7 @@
   },
   {
    "id": "lecteurs-du-monde-romans-films-jeux-video-votez-pour-vos-uvr",
-   "rang": 52,
+   "rang": 49,
    "titre_brut": "Lecteurs du « Monde » : romans, films, jeux vidéo… votez pour vos œuvres préférées de 2026",
    "score": {
     "couverture": 13.3,
@@ -4575,7 +4301,7 @@
   },
   {
    "id": "zdnet-morning-23-12-2026-sap-pret-a-racheter-la-licorne-fran",
-   "rang": 53,
+   "rang": 50,
    "titre_brut": "ZDNET Morning 23/12/2026 : SAP prêt à racheter la licorne française Pigment, ElevenLabs s'attaque au marché des assistants vocaux, Véhicules électriques : BYD et Tesla mettent la pression,...",
    "score": {
     "couverture": 26.7,
@@ -4610,7 +4336,7 @@
    "familles": [
     "actu"
    ],
-   "date_la_plus_recente": "2026-12-24T03:57:03+00:00",
+   "date_la_plus_recente": "2026-12-24T05:57:03+00:00",
    "articles": [
     {
      "source": "ZDNet France",
@@ -4659,7 +4385,7 @@
   },
   {
    "id": "us-judge-temporarily-blocks-trump-effort-to-deport-somali-re",
-   "rang": 54,
+   "rang": 51,
    "titre_brut": "US judge temporarily blocks Trump effort to deport Somali refugees",
    "score": {
     "couverture": 26.7,
@@ -4678,13 +4404,13 @@
     "geopolitique"
    ],
    "medias": [
-    "Hindustan Times",
     "Korea Times",
     "New York Times",
-    "Straits Times"
+    "Straits Times",
+    "The Globe and Mail"
    ],
    "pays": [
-    "IN",
+    "CA",
     "KR",
     "SG",
     "US"
@@ -4692,7 +4418,7 @@
    "familles": [
     "actu"
    ],
-   "date_la_plus_recente": "2026-12-24T03:57:03+00:00",
+   "date_la_plus_recente": "2026-12-24T05:57:03+00:00",
    "articles": [
     {
      "source": "Straits Times",
@@ -4749,7 +4475,7 @@
   },
   {
    "id": "trump-eyes-historic-red-cross-headquarters-for-white-house-e",
-   "rang": 55,
+   "rang": 52,
    "titre_brut": "Trump eyes historic Red Cross headquarters for White House expansion",
    "score": {
     "couverture": 26.7,
@@ -4840,7 +4566,7 @@
   },
   {
    "id": "les-reseaux-sociaux-bient-t-interdits-aux-adolescents-britan",
-   "rang": 56,
+   "rang": 53,
    "titre_brut": "Les réseaux sociaux bientôt interdits aux adolescents britanniques ?",
    "score": {
     "couverture": 20.0,
@@ -4927,104 +4653,277 @@
    "domaine": "france"
   },
   {
-   "id": "oil-prices-drop-as-supply-fears-recede-after-trump-rules-out",
+   "id": "infographie-presidentielle-2027-suivez-la-grande-course-des-",
+   "rang": 54,
+   "titre_brut": "INFOGRAPHIE – Présidentielle 2027 : suivez la grande course des candidats",
+   "score": {
+    "couverture": 20.0,
+    "diversite": 2.5,
+    "profondeur": 20,
+    "fraicheur": 9,
+    "nouveaute": 8,
+    "total": 59.5
+   },
+   "theme": "politique-france",
+   "saturation_theme": {
+    "theme": "politique-france",
+    "editions_14j": 1
+   },
+   "registres_probables": [
+    "france"
+   ],
+   "medias": [
+    "Arrêt sur images",
+    "LCP",
+    "Libération"
+   ],
+   "pays": [
+    "FR"
+   ],
+   "familles": [
+    "actu",
+    "fond"
+   ],
+   "date_la_plus_recente": "2026-12-21T11:53:59+00:00",
+   "articles": [
+    {
+     "source": "Libération — politique",
+     "titre": "INFOGRAPHIE – Présidentielle 2027 : suivez la grande course des candidats",
+     "lien": "https://www.liberation.fr/politique/elections/infographie-presidentielle-2027-suivez-la-grande-course-des-candidats-20261221_YX4RFW5I4VHE5F77P3CHCCH6MQ/",
+     "resume": "Certains sont dans un marathon, d’autres se réservent pour le sprint final. D’autres encore sont simplement là pour un tour de piste. Libération donne le top départ en infographie animée. Cap sur les 500 signatures pour "
+    },
+    {
+     "source": "LCP (La Chaîne parlementaire)",
+     "titre": "Faut-il davantage taxer les grandes fortunes et les héritages? Ce qu’en pensent les candidats à la présidentielle",
+     "lien": "https://lcp.fr/actualites/faut-il-davantage-taxer-les-grandes-fortunes-et-les-heritages-ce-qu-en-pensent-les",
+     "resume": "Par LCP.fr , le Lundi 21 décembre 2026 à 07:05 LES DÉBATS DE FIN D'ANNÉE (2/5) . Combien transmettre à ses petits-enfants, de son vivant ou à son décès ? A l’approche de la présidentielle de 2027, LCP passe en revue cinq",
+     "image": "https://lcp.fr/sites/lcp.fr/files/styles/rss/public/2022-10/negotiations-about-contract-terms-concept-hand-pointing-at-document-closeup.jpg?h=d87b842a&itok=I03A2CLB"
+    },
+    {
+     "source": "Arrêt sur images",
+     "titre": "Présidentielles 2027 : \"ASI\" au \"Grand oral\" des candidat·es",
+     "lien": "https://www.arretsurimages.net/articles/presidentielles-2027-asi-au-grand-oral-des-candidates",
+     "resume": "L'Association de la presse présidentielle (APP) a organisé, pour la première fois ce 7 décembre, un \"grand oral\" des candidat·es à la présidentielle : Édouard Philippe, Dominique de Villepin, Gabriel Attal, Raphaël Gluck",
+     "image": "http://api.arretsurimages.net/api/public/media/app2/action/show?format=thumbnail_rss"
+    }
+   ],
+   "dossier": {
+    "doublon_de": null,
+    "importance": 2,
+    "accroche": "",
+    "horizon": "",
+    "note_enjeu": 0,
+    "rationnel": "",
+    "scenarios": {
+     "favorable": "",
+     "stable": "",
+     "degrade": ""
+    },
+    "a_verifier": "",
+    "mots_cles": [],
+    "contexte": "",
+    "motif_ecart": "Simple infographie et suivi de campagne, pas d'issue ouverte ni de mécanisme de fond.",
+    "question": "",
+    "retenu": false,
+    "registre": "france"
+   },
+   "decision": "écarté",
+   "motif": "porte 6 : section « Actu. française » déjà approvisionnée (22 sujets en attente)",
+   "domaine": "france"
+  },
+  {
+   "id": "les-millions-de-joueurs-de-borderlands-3-aident-a-decouvrir-",
+   "rang": 55,
+   "titre_brut": "Les millions de joueurs de « Borderlands 3 » aident à découvrir de nouvelles bactéries intestinales",
+   "score": {
+    "couverture": 6.7,
+    "diversite": 2.5,
+    "profondeur": 20,
+    "fraicheur": 15,
+    "nouveaute": 15,
+    "total": 59.2
+   },
+   "theme": null,
+   "saturation_theme": {
+    "theme": null,
+    "editions_14j": 0
+   },
+   "registres_probables": [
+    "culture"
+   ],
+   "medias": [
+    "France Culture"
+   ],
+   "pays": [
+    "FR"
+   ],
+   "familles": [
+    "fond"
+   ],
+   "date_la_plus_recente": "2026-12-24T05:54:00+00:00",
+   "articles": [
+    {
+     "source": "France Culture",
+     "titre": "Les millions de joueurs de « Borderlands 3 » aident à découvrir de nouvelles bactéries intestinales",
+     "lien": "https://www.radiofrance.fr/franceculture/podcasts/avec-sciences/les-millions-de-joueurs-de-borderlands-3-aident-a-decouvrir-de-nouvelles-bacteries-intestinales-9277527",
+     "resume": "Des scientifiques ont inséré un dispositif de sciences participatives dans le jeu de tir « Borderlands 3 ». Grâce aux 6 millions de participants, ils sont parvenus à identifier deux bactéries impliquées dans les maladies",
+     "image": "https://www.radiofrance.fr/pikapi/images/bf5de988-f52d-47e3-80f2-5239919c456a/720x405?webp=false"
+    }
+   ],
+   "dossier": {
+    "doublon_de": null,
+    "importance": 2,
+    "accroche": "",
+    "horizon": "",
+    "note_enjeu": 1,
+    "rationnel": "",
+    "scenarios": {
+     "favorable": "",
+     "stable": "",
+     "degrade": ""
+    },
+    "a_verifier": "",
+    "mots_cles": [],
+    "contexte": "",
+    "motif_ecart": "Résultat de recherche ponctuel, pas d'enjeu à issue ouverte ni de scénarios chiffrables.",
+    "question": "",
+    "retenu": false,
+    "registre": "sciences"
+   },
+   "decision": "écarté",
+   "motif": "porte 6 : section « Sciences » déjà approvisionnée (9 sujets en attente)",
+   "domaine": "sciences"
+  },
+  {
+   "id": "anthropologie-qui-sont-les-fran-ais-qui-se-disent-ensorceles",
+   "rang": 56,
+   "titre_brut": "Anthropologie : qui sont les Français qui se disent ensorcelés ?",
+   "score": {
+    "couverture": 6.7,
+    "diversite": 2.5,
+    "profondeur": 20,
+    "fraicheur": 15,
+    "nouveaute": 15,
+    "total": 59.2
+   },
+   "theme": null,
+   "saturation_theme": {
+    "theme": null,
+    "editions_14j": 0
+   },
+   "registres_probables": [
+    "culture"
+   ],
+   "medias": [
+    "France Culture"
+   ],
+   "pays": [
+    "FR"
+   ],
+   "familles": [
+    "fond"
+   ],
+   "date_la_plus_recente": "2026-12-24T05:46:00+00:00",
+   "articles": [
+    {
+     "source": "France Culture",
+     "titre": "Anthropologie : qui sont les Français qui se disent ensorcelés ?",
+     "lien": "https://www.radiofrance.fr/franceculture/podcasts/les-chantiers-de-la-recherche/anthropologie-qui-sont-les-francais-qui-se-disent-ensorceles-8379722",
+     "resume": "Maléfices, envoûtements, mauvais sorts : la sorcellerie n’appartient pas seulement aux contes et aux légendes, mais subsiste toujours dans le secret des familles. Qui sont celles et ceux qui se disent ensorcelés, et que ",
+     "image": "https://www.radiofrance.fr/pikapi/images/a49f7fe8-b24d-43e2-9922-c0076cb4f90d/720x405?webp=false"
+    }
+   ],
+   "dossier": {
+    "doublon_de": null,
+    "importance": 1,
+    "accroche": "",
+    "horizon": "",
+    "note_enjeu": 0,
+    "rationnel": "",
+    "scenarios": {
+     "favorable": "",
+     "stable": "",
+     "degrade": ""
+    },
+    "a_verifier": "",
+    "mots_cles": [],
+    "contexte": "",
+    "motif_ecart": "Sujet anthropologique sans issue ouverte ni mécanisme de fond pour des scénarios.",
+    "question": "",
+    "retenu": false,
+    "registre": "aucun"
+   },
+   "decision": "écarté",
+   "motif": "porte 2 : ne relève d'aucun de nos domaines (« aucun »)",
+   "domaine": null
+  },
+  {
+   "id": "les-matins-de-france-culture-emission-du-jeudi-24-decembre-2",
    "rang": 57,
-   "titre_brut": "Oil prices drop as supply fears recede after Trump rules out immediate Iran action",
+   "titre_brut": "LES MATINS DE FRANCE CULTURE, émission du jeudi 24 décembre 2026",
    "score": {
-    "couverture": 33.3,
-    "diversite": 10.0,
-    "profondeur": 0,
+    "couverture": 6.7,
+    "diversite": 2.5,
+    "profondeur": 20,
     "fraicheur": 15,
-    "nouveaute": 1,
-    "total": 59.3
+    "nouveaute": 15,
+    "total": 59.2
    },
-   "theme": "moyen-orient",
+   "theme": null,
    "saturation_theme": {
-    "theme": "moyen-orient",
-    "editions_14j": 2
+    "theme": null,
+    "editions_14j": 0
    },
    "registres_probables": [
-    "geopolitique",
-    "economie"
+    "culture"
    ],
    "medias": [
-    "Channel NewsAsia",
-    "Korea Times",
-    "RTE",
-    "The Guardian",
-    "Times of India"
+    "France Culture"
    ],
    "pays": [
-    "GB",
-    "IE",
-    "IN",
-    "KR",
-    "SG"
+    "FR"
    ],
    "familles": [
-    "actu"
+    "fond"
    ],
-   "date_la_plus_recente": "2026-12-24T03:57:03+00:00",
+   "date_la_plus_recente": "2026-12-24T05:30:00+00:00",
    "articles": [
     {
-     "source": "Channel NewsAsia (Singapour)",
-     "titre": "Oil prices drop as supply fears recede after Trump rules out immediate Iran action",
-     "lien": "https://www.channelnewsasia.com/business/oil-prices-drop-supply-fears-recede-after-trump-rules-out-immediate-iran-action-6735236",
+     "source": "France Culture",
+     "titre": "LES MATINS DE FRANCE CULTURE, émission du jeudi 24 décembre 2026",
+     "lien": "https://www.radiofrance.fr/franceculture/podcasts/les-matins/les-matins-de-france-culture-emission-du-jeudi-24-decembre-2026-2229810",
      "resume": "",
-     "image": "https://dam.mediacorp.sg/image/upload/s--qUbVVRRq--/fl_relative,g_south_east,l_mediacorp:cna:watermark:2024-04:reuters_1,w_0.1/f_auto,q_auto/c_fill,g_auto,h_468,w_830/v1/one-cms/core/2026-12-24T015225Z_2_LYNXMPEMBN02S_RTROPTP_3_IRAN-CRISIS-GULF-OMAN.JPG?itok=I-GavKiZ"
-    },
-    {
-     "source": "The Guardian — monde",
-     "titre": "Oil price falls after Trump says no immediate plans for strikes on Iran",
-     "lien": "https://www.theguardian.com/business/2026/dec/23/oil-price-falls-trump-no-plans-strikes-on-iran",
-     "resume": "Brent crude slips about 3% to $91.01 a barrel, bringing five-day run of rising prices to end The price of oil has fallen after Donald Trump said there were no “immediate” plans for US military action against Iran, and th",
-     "image": "https://i.guim.co.uk/img/media/fed1b8509ba0fb5ccdaf8d5a2391fe3ddaf2fb10/164_70_1288_1030/master/1288.jpg?width=140&quality=85&auto=format&fit=max&s=61a500e3df2db919ed5ed6795b5490e3"
-    },
-    {
-     "source": "The Guardian — économie",
-     "titre": "Oil price falls after Trump says no immediate plans for strikes on Iran",
-     "lien": "https://www.theguardian.com/business/2026/dec/23/oil-price-falls-trump-no-plans-strikes-on-iran",
-     "resume": "Brent crude slips about 3% to $91.01 a barrel, bringing five-day run of rising prices to end The price of oil has fallen after Donald Trump said there were no “immediate” plans for US military action against Iran, and th",
-     "image": "https://i.guim.co.uk/img/media/fed1b8509ba0fb5ccdaf8d5a2391fe3ddaf2fb10/164_70_1288_1030/master/1288.jpg?width=140&quality=85&auto=format&fit=max&s=61a500e3df2db919ed5ed6795b5490e3"
+     "image": "https://www.radiofrance.fr/pikapi/images/d8858790-4b4b-47a0-b588-3f25bc5435a8/720x405?webp=false"
     }
    ],
    "dossier": {
-    "importance": 4,
-    "motif_ecart": "",
-    "question": "Le prix du pétrole va-t-il rester sous les 100 dollars après la désescalade USA-Iran, ou repartir à la hausse en cas de reprise des tensions ?",
-    "scenarios": {
-     "favorable": "Un accord diplomatique USA-Iran sur le nucléaire ou les sanctions est trouvé, le Brent passe sous les 85 dollars d'ici fin 2027, allégeant la facture énergétique des ménages français.",
-     "stable": "Les tensions restent latentes, le Brent oscille entre 88 et 95 dollars, sans choc majeur ni rupture d'approvisionnement.",
-     "degrade": "Les hostilités reprennent (frappes, blocus d'Ormuz), le Brent dépasse 110 dollars, provoquant une flambée des carburants et de l'inflation en France."
-    },
-    "contexte": "Le 24 décembre 2026, le Brent a chuté d'environ 3 % à 91,01 dollars le baril après que Donald Trump a déclaré qu'il n'y avait pas de « plan immédiat » pour des frappes militaires contre l'Iran. Cette baisse met fin à cinq jours de hausse consécutive. Trump s'est exprimé après une rencontre avec le nouveau Premier ministre israélien Gadi Eisenkot. Les marchés interprètent cette déclaration comme un apaisement des craintes de perturbation de l'offre, mais les tensions géopolitiques restent vives.",
-    "rationnel": "La question : le prix du pétrole va-t-il rester sous les 100 dollars après la désescalade USA-Iran, ou repartir à la hausse en cas de reprise des tensions ? L'issue est ouverte car la baisse de 3 % du Brent (à 91,01 dollars) repose sur une déclaration de Trump excluant une action militaire immédiate contre l'Iran, mais les tensions de fond persistent (sanctions, négociations nucléaires, menaces sur le détroit d'Ormuz). Un scénario favorable verrait une stabilisation ou une baisse supplémentaire si un accord diplomatique se concrétise ; un scénario stable maintiendrait le baril autour de 90-95 dollars ; un scénario dégradé verrait une remontée au-dessus de 100 dollars si les hostilités reprennent ou si l'offre est perturbée. L'enjeu pour un lecteur français est direct : le prix du pétrole influence le coût des carburants, l'inflation et le pouvoir d'achat.",
-    "mots_cles": [
-     "pétrole",
-     "Brent",
-     "Trump",
-     "Iran",
-     "Eisenkot",
-     "prix du baril",
-     "désescalade",
-     "Ormuz"
-    ],
-    "horizon": "court",
-    "a_verifier": "Vérifier si d'autres déclarations de Trump ou de l'Iran sont intervenues depuis le 24 décembre ; confirmer le niveau exact des stocks de pétrole américains et mondiaux ; recouper les prévisions des agences (AIE, OPEP) pour 2027.",
     "doublon_de": null,
-    "note_enjeu": 5,
-    "retenu": true,
-    "registre": "economie",
-    "accroche": "Le pétrole à 91 dollars : la trêve USA-Iran peut-elle durer ou le baril va-t-il flamber ?"
+    "importance": 1,
+    "accroche": "",
+    "horizon": "",
+    "note_enjeu": 0,
+    "rationnel": "",
+    "scenarios": {
+     "favorable": "",
+     "stable": "",
+     "degrade": ""
+    },
+    "a_verifier": "",
+    "mots_cles": [],
+    "contexte": "",
+    "motif_ecart": "Simple émission de radio, pas de sujet d'actualité.",
+    "question": "",
+    "retenu": false,
+    "registre": "aucun"
    },
    "decision": "écarté",
-   "motif": "porte 4 : mêmes mots-clés que « La rencontre Trump-Eisenkot peut-elle redéfinir la relation USA-Israël ? »",
-   "domaine": "economie"
+   "motif": "porte 2 : ne relève d'aucun de nos domaines (« aucun »)",
+   "domaine": null
   },
   {
-   "id": "mcm10-and-recql4-activate-the-eukaryotic-replicative-helicas",
+   "id": "apod-2026-december-24-a-christmas-tree-star-cluster-in-x-ray",
    "rang": 58,
-   "titre_brut": "Mcm10 and RecQL4 activate the eukaryotic replicative helicase CMG in metazoa",
+   "titre_brut": "APOD: 2026 December 24 – A Christmas Tree Star Cluster in X-Rays",
    "score": {
     "couverture": 6.7,
     "diversite": 2.5,
@@ -5042,51 +4941,51 @@
     "sciences"
    ],
    "medias": [
-    "Nature Communications"
+    "NASA"
    ],
    "pays": [
-    "GB"
+    "US"
    ],
    "familles": [
     "recherche"
    ],
-   "date_la_plus_recente": "2026-12-24T00:00:00+00:00",
+   "date_la_plus_recente": "2026-12-24T05:05:00+00:00",
    "articles": [
     {
-     "source": "Nature Communications",
-     "titre": "Mcm10 and RecQL4 activate the eukaryotic replicative helicase CMG in metazoa",
-     "lien": "https://www.nature.com/articles/s41467-026-80804-1",
-     "resume": ""
+     "source": "NASA",
+     "titre": "APOD: 2026 December 24 – A Christmas Tree Star Cluster in X-Rays",
+     "lien": "https://science.nasa.gov/image-article/apod-2026-december-24-a-christmas-tree-star-cluster-in-x-rays/",
+     "resume": "APOD Science APOD APOD: 2026 December 24 – A… Today’s APOD Archive Submissions Search APOD Calendar RSS Education About Discuss APOD Astronomy Picture of the Day Discover the cosmos! Each day a different image or photogr"
     }
    ],
    "dossier": {
+    "doublon_de": null,
     "importance": 1,
-    "motif_ecart": "Résultat de recherche fondamentale sans enjeu immédiat ni issue ouverte en trois scénarios chiffrables.",
-    "question": "",
+    "accroche": "",
+    "horizon": "",
+    "note_enjeu": 0,
+    "rationnel": "",
     "scenarios": {
      "favorable": "",
      "stable": "",
      "degrade": ""
     },
-    "contexte": "",
-    "rationnel": "",
-    "mots_cles": [],
-    "horizon": "",
     "a_verifier": "",
-    "doublon_de": null,
-    "note_enjeu": 0,
+    "mots_cles": [],
+    "contexte": "",
+    "motif_ecart": "Image astronomique du jour, pas d'enjeu à issue ouverte.",
+    "question": "",
     "retenu": false,
-    "registre": "sciences",
-    "accroche": ""
+    "registre": "sciences"
    },
    "decision": "écarté",
    "motif": "porte 6 : section « Sciences » déjà approvisionnée (9 sujets en attente)",
    "domaine": "sciences"
   },
   {
-   "id": "hydrogen-spillover-mediated-electrochemical-reductive-extrac",
+   "id": "how-a-piece-of-sandpaper-roughed-up-australia-s-self-image",
    "rang": 59,
-   "titre_brut": "Hydrogen-spillover-mediated electrochemical reductive extraction of uranium from seawater at low voltage",
+   "titre_brut": "How a Piece of Sandpaper Roughed Up Australia’s Self-Image",
    "score": {
     "couverture": 6.7,
     "diversite": 2.5,
@@ -5101,54 +5000,55 @@
     "editions_14j": 0
    },
    "registres_probables": [
-    "sciences"
+    "geopolitique"
    ],
    "medias": [
-    "Nature Communications"
+    "Foreign Policy"
    ],
    "pays": [
-    "GB"
+    "US"
    ],
    "familles": [
-    "recherche"
+    "fond"
    ],
-   "date_la_plus_recente": "2026-12-24T00:00:00+00:00",
+   "date_la_plus_recente": "2026-12-24T05:01:53+00:00",
    "articles": [
     {
-     "source": "Nature Communications",
-     "titre": "Hydrogen-spillover-mediated electrochemical reductive extraction of uranium from seawater at low voltage",
-     "lien": "https://www.nature.com/articles/s41467-026-80595-5",
-     "resume": ""
+     "source": "Foreign Policy",
+     "titre": "How a Piece of Sandpaper Roughed Up Australia’s Self-Image",
+     "lien": "https://foreignpolicy.com/2026/12/24/cricket-australia-cameron-bancroft-sandpaper-scandal/",
+     "resume": "The national cricket team was caught out eight years ago—so why won’t this scandal go away?",
+     "image": "https://foreignpolicy.com/wp-content/uploads/2026/12/Cricket-Illo-V2.png"
     }
    ],
    "dossier": {
+    "doublon_de": null,
     "importance": 1,
-    "motif_ecart": "Résultat de recherche sur une méthode d'extraction de l'uranium, sans application industrielle immédiate ni scénario politique ou économique tranchable.",
-    "question": "",
+    "accroche": "",
+    "horizon": "",
+    "note_enjeu": 0,
+    "rationnel": "",
     "scenarios": {
      "favorable": "",
      "stable": "",
      "degrade": ""
     },
-    "contexte": "",
-    "rationnel": "",
-    "mots_cles": [],
-    "horizon": "",
     "a_verifier": "",
-    "doublon_de": null,
-    "note_enjeu": 0,
+    "mots_cles": [],
+    "contexte": "",
+    "motif_ecart": "Scandale de cricket vieux de huit ans, sans issue ouverte actuelle.",
+    "question": "",
     "retenu": false,
-    "registre": "sciences",
-    "accroche": ""
+    "registre": "sport"
    },
    "decision": "écarté",
-   "motif": "porte 6 : section « Sciences » déjà approvisionnée (9 sujets en attente)",
-   "domaine": "sciences"
+   "motif": "porte 1 : 1 média seulement",
+   "domaine": "sport"
   },
   {
-   "id": "thresholds-modulate-the-global-scale-coupling-between-spring",
+   "id": "la-dinde-de-noel-un-marronnier-trop-rechauffe-et-historiquem",
    "rang": 60,
-   "titre_brut": "Thresholds modulate the global-scale coupling between spring phenology and drought",
+   "titre_brut": "La dinde de Noël, un marronnier trop réchauffé (et historiquement infondé)",
    "score": {
     "couverture": 6.7,
     "diversite": 2.5,
@@ -5163,71 +5063,72 @@
     "editions_14j": 0
    },
    "registres_probables": [
-    "sciences"
+    "france"
    ],
    "medias": [
-    "Nature Communications"
+    "Le Monde"
    ],
    "pays": [
-    "GB"
+    "FR"
    ],
    "familles": [
-    "recherche"
+    "fond"
    ],
-   "date_la_plus_recente": "2026-12-24T00:00:00+00:00",
+   "date_la_plus_recente": "2026-12-24T06:00:21+01:00",
    "articles": [
     {
-     "source": "Nature Communications",
-     "titre": "Thresholds modulate the global-scale coupling between spring phenology and drought",
-     "lien": "https://www.nature.com/articles/s41467-026-80812-1",
-     "resume": ""
+     "source": "Le Monde — Décodeurs",
+     "titre": "La dinde de Noël, un marronnier trop réchauffé (et historiquement infondé)",
+     "lien": "https://www.lemonde.fr/les-decodeurs/article/2026/12/24/la-dinde-de-noel-un-marronnier-trop-rechauffe-et-historiquement-infonde_6825045_4355770.html",
+     "resume": "« Cliché de Noël » (2/3). Elle est présentée comme le plat traditionnel des fêtes. Un raccourci trompeur, et qui, aujourd’hui encore, correspond relativement peu à nos assiettes.",
+     "image": "https://img.lemde.fr/2019/11/28/1806/0/3600/1800/644/322/60/0/88a041a_9FDNVOLf0Ql0m4eH6Ay7uPyr.jpg"
     }
    ],
    "dossier": {
+    "doublon_de": null,
     "importance": 1,
-    "motif_ecart": "Article de recherche sur la phénologie et la sécheresse, sans enjeu politique ou économique immédiat ni scénario chiffrable à horizon défini.",
-    "question": "",
+    "accroche": "",
+    "horizon": "",
+    "note_enjeu": 0,
+    "rationnel": "",
     "scenarios": {
      "favorable": "",
      "stable": "",
      "degrade": ""
     },
-    "contexte": "",
-    "rationnel": "",
-    "mots_cles": [],
-    "horizon": "",
     "a_verifier": "",
-    "doublon_de": null,
-    "note_enjeu": 0,
+    "mots_cles": [],
+    "contexte": "",
+    "motif_ecart": "Article de fond sur une tradition culinaire, sans issue ouverte.",
+    "question": "",
     "retenu": false,
-    "registre": "sciences",
-    "accroche": ""
+    "registre": "aucun"
    },
    "decision": "écarté",
-   "motif": "porte 6 : section « Sciences » déjà approvisionnée (9 sujets en attente)",
-   "domaine": "sciences"
+   "motif": "porte 2 : ne relève d'aucun de nos domaines (« aucun »)",
+   "domaine": null
   }
  ],
  "deja_traites": [
   {
-   "titre_brut": "Présidentielle 2027 : le premier tour de l’élection avancé au 11 avril et le second tour au 25 avril",
-   "edition_existante": "Présidentielle 2027 : Retailleau veut décaler le second tour du 1er-Mai"
+   "titre_brut": "Présidentielle 2027 : à quatre mois de l’élection, les « modérés » cherchent toujours leur candidat",
+   "edition_existante": "Présidentielle 2027 : les patrons du CAC 40 cherchent un champion libéral"
   },
   {
    "titre_brut": "Appels aux SAMU, passages aux urgences : les hôpitaux franciliens sous tension avant les fêtes",
    "edition_existante": "France : six fragilités, un été 2027 sous tension"
   },
   {
+   "titre_brut": "ONU : la diplomate guyanienne Catherine Pollard nommée secrétaire générale par intérim",
+   "edition_existante": "ONU : Catherine Pollard, la diplomate recommandée pour diriger l'organisation par intérim"
+  },
+  {
+   "titre_brut": "Présidentielle 2027 : le premier tour de l’élection avancé au 11 avril et le second tour au 25 avril",
+   "edition_existante": "Présidentielle 2027 : Retailleau veut décaler le second tour du 1er-Mai"
+  },
+  {
    "titre_brut": "SpaceX réussit à récupérer les deux étages de sa mégafusée Starship, une étape majeure vers des fusées entièrement réutilisables",
    "edition_existante": "SpaceX : Starship réussit un nouveau vol d'essai"
-  },
-  {
-   "titre_brut": "Les Etats-Unis veulent restreindre les exportations de puces informatiques, l’Europe dénonce une « atteinte massive » à sa souveraineté",
-   "edition_existante": "Défense européenne : l'Europe peut-elle se passer des États-Unis ?"
-  },
-  {
-   "titre_brut": "Le géant allemand SAP veut racheter Pigment, pépite française de l’IA, pour renforcer la planification d’entreprise",
-   "edition_existante": "Ubisoft, le géant français du jeu vidéo, va-t-il finir racheté ?"
   }
  ]
 }
