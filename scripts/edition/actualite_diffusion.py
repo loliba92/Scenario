@@ -22,6 +22,7 @@ from xml.sax.saxutils import escape
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import actualite as a  # noqa: E402
+import decryptage_publication  # noqa: E402
 
 ROOT = a.ROOT
 INDEX = ROOT / "index.html"
@@ -60,7 +61,7 @@ CSS_ACCUEIL = """  /* ---- Accueil : « L'actualité », les 5 plus importantes 
   .ac-home .ach-tag, .ac-home .ach-titre, .ac-home .ach-resume, .ac-home .ach-sc{ grid-column:2; }
   .ac-home .ach-tag{ font-family:"JetBrains Mono",monospace; font-size:.62rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--paper-dim); }
   .ac-home .dm-ic{ width:1.3em; height:1.3em; vertical-align:-.3em; margin-right:.45em; }
-  .ac-home .ach-liste a:has(> .nw-fig){ padding-right:calc(38% + 14px); min-height:156px; }
+  .ac-home .ach-liste a:has(> .nw-fig){ padding-right:calc(38% + 14px); min-height:156px; align-content:center; }
   .ac-home .nw-fig{ position:absolute; z-index:0; inset:0 0 0 auto; width:38%; margin:0; --cx:72%; --cy:36%; }   /* sujet dans la moitié nette (le fondu couvre la moitié gauche) */
   .ac-home .nw-fig .nw-repli{ position:absolute; inset:0; z-index:-1; display:flex; align-items:center; justify-content:center; color:var(--gold); }   /* repli (icône de la matière) : derrière la photo, jamais dans le flux */
   .ac-home .nw-fig .nw-repli .dm-ic{ width:34px; height:34px; margin:0; opacity:.55; }
@@ -70,17 +71,19 @@ CSS_ACCUEIL = """  /* ---- Accueil : « L'actualité », les 5 plus importantes 
     font-family:"JetBrains Mono",monospace; font-size:.54rem; letter-spacing:.04em; color:#fff; background:rgba(0,0,0,.55); padding:2px 6px; border-radius:4px; }
   @media (max-width:760px){
     .ac-home .ach-liste a{ padding:14px; }
-    .ac-home .ach-liste a:has(> .nw-fig){ padding:0 14px 14px; min-height:0; }
-    .ac-home .nw-fig{ position:relative; inset:auto; width:auto; height:172px; grid-column:1 / -1; margin:0 -14px 12px; --cx:50%; --cy:34%; }
+    .ac-home .ach-liste a, .ac-home .ach-liste a:has(> .nw-fig){ grid-template-columns:22px minmax(0,1fr); padding:12px 116px 12px 12px; min-height:104px; align-content:center; }
+    .ac-home .ach-liste a:not(:has(> .nw-fig)){ padding-right:12px; }
+    .ac-home .nw-fig{ inset:0 0 0 auto; width:104px; --cx:50%; --cy:34%; }
     .ac-home .nw-fig img{ object-position:50% 20%; }
-    .ac-home .nw-fig::after{ background:linear-gradient(0deg, rgba(26,33,43,1.000) 0%, rgba(26,33,43,0.976) 6%, rgba(26,33,43,0.905) 12%, rgba(26,33,43,0.794) 17%, rgba(26,33,43,0.655) 23%, rgba(26,33,43,0.500) 29%, rgba(26,33,43,0.345) 35%, rgba(26,33,43,0.206) 41%, rgba(26,33,43,0.095) 46%, rgba(26,33,43,0.024) 52%, rgba(26,33,43,0.000) 58%, rgba(26,33,43,0) 100%); }
-    .ac-home .ach-liste a:has(> .nw-fig)::before{ grid-row:2 / span 4; }
+    .ac-home .nw-fig::after{ display:none; } .ac-home .nw-fig figcaption{ right:0; left:0; bottom:0; max-width:none; border-radius:0; font-size:.46rem; text-align:center; }
   }
   .ac-home .ach-titre{ font-family:"Fraunces",serif; font-weight:600; font-size:1.02rem; line-height:1.3; text-wrap:pretty; transition:color .15s; }
   .ac-home .ach-liste a:hover .ach-titre{ color:var(--gold); }
-  .ac-home .ach-resume{ font-size:.86rem; line-height:1.45; color:var(--paper-dim); }      /* résumé en entier (260 signes au plus), jamais coupé par « … » */
+  .ac-home .ach-resume{ display:none; }      /* compact : titre et photo ; le résumé reste dans le code (moteurs de recherche, lecteurs) */
   .ac-home .ach-sc{ display:flex; align-items:center; gap:7px; margin-top:2px; font-family:"JetBrains Mono",monospace; font-size:.62rem;
-    font-weight:600; letter-spacing:.06em; text-transform:uppercase; color:var(--gold); }
+    font-weight:600; letter-spacing:.06em; text-transform:uppercase; color:var(--paper-dim); }
+  .ac-home .ach-sc.ach-dec{ justify-self:start; padding:5px 10px; border-radius:99px; color:var(--gold); background:color-mix(in srgb,var(--gold) 18%,var(--surface)); }
+  .ac-home .ach-sc.ach-dec::before{ display:none; }
   .ac-home .ach-sc::before{ content:""; flex:none; width:6px; height:6px; border-radius:50%; background:currentColor; }
   .ac-home .ach-sc[class*="sc-"]{ align-self:start; justify-self:start; padding:3px 9px; border-radius:99px; background:color-mix(in srgb,var(--sc) 20%,var(--surface)); color:var(--sc); }
   .ac-home .sc-favorable{ --sc:var(--favorable); } .ac-home .sc-stable{ --sc:var(--stable); } .ac-home .sc-degrade{ --sc:var(--degrade); }
@@ -116,6 +119,14 @@ def _marque_scenario(it: dict, aujourdhui: dt.date) -> str:
 
 # ---------------------------------------------------------------- encadré de l'accueil
 
+def _carte_article(d: dict) -> str:
+    slug = next((s for s, nom in a.DOMAINES.items() if nom == d.get("domaine") or s == d.get("domaine")), "international")
+    return (f'<li><a href="{a.e(d["chemin"])}"><figure class="nw-fig"><img src="{a.e(d["image"])}" alt="" loading="lazy" decoding="async">'
+            f'<figcaption>Photo : {a.e(d["credit"])} / Pexels</figcaption></figure>'
+            f'<span class="ach-tag">{a.picto(slug)}{a.e(a.DOMAINES[slug])}</span><span class="ach-titre">{a.typo(d["titre"])}</span>'
+            f'<span class="ach-resume">{a.typo(d["chapeau"])}</span><span class="ach-sc ach-dec">Lire notre décryptage →</span></a></li>')
+
+
 def bloc_accueil(donnees: dict) -> str:
     """Bloc HTML de l'accueil, ou "" s'il n'y a rien de sûr à montrer."""
     try:
@@ -124,6 +135,7 @@ def bloc_accueil(donnees: dict) -> str:
         if len(items) < MIN_ACCUEIL:      # pas assez de matière : mieux vaut ne rien montrer qu'un bloc maigre
             return ""
         lis = []
+        articles, montres = decryptage_publication.index(), set()
         for it in items:
             marque = _marque_scenario(it, aujourdhui)
             c = a.verdict(it, aujourdhui)
@@ -131,15 +143,23 @@ def bloc_accueil(donnees: dict) -> str:
             if sp:
                 marque = f"{marque} · {sp[1]} {sp[2]}\u00a0%"
             fig = a.photo(it, a.verdict(it, aujourdhui))
+            notre = decryptage_publication.article_du_sujet(dict(it, date=a.date_de(it) or donnees["genere_le"]), articles)
+            cible = notre["chemin"] if notre else f'actualite.html#n-{it["id"]}'      # notre article d'abord, sinon la carte du fil
+            if notre:
+                marque, sp = "Lire notre décryptage →", None
+                montres.add(notre["nom"])
             lis.append(
-                f'<li><a href="actualite.html#n-{a.e(it["id"])}">{fig}'
+                f'<li><a href="{a.e(cible)}">{fig}'
                 f'<span class="ach-tag">{a.picto(it["domaine"])}{a.e(a.DOMAINES[it["domaine"]])}</span>'
                 f'<span class="ach-titre">{a.typo(it.get("titre_fr") or it["titre"])}</span>'
                 f'<span class="ach-resume">{a.typo(it["en_clair"])}</span>'
-                + (f'<span class="ach-sc{" sc-" + sp[0] if sp else ""}">{a.e(marque)}</span>' if marque else "") + "</a></li>")
+                + (f'<span class="ach-sc{" sc-" + sp[0] if sp else " ach-dec" if notre else ""}">{a.e(marque)}</span>' if marque else "") + "</a></li>")
+        du_jour = next((d for d in reversed(articles) if d["jour"] == donnees["genere_le"] and d["nom"] not in montres), None)
+        if du_jour:                                  # notre article du jour n'est pas parmi les trois : il prend la dernière place
+            lis[-1] = _carte_article(du_jour)
         return (f'{START}\n<section class="ac-home" id="actualite-accueil" aria-labelledby="t-ac"><div class="wrap">\n'
                 f'<div class="ach-entete"><h2 class="section-label" id="t-ac">L\'actualité<span class="ach-sous"> · les {len(items)} du jour</span></h2>'
-                '<a class="ach-tout" href="actualite.html">Tout voir →</a></div>\n'
+                '<a class="ach-tout" href="actualite.html">Toute l’actualité →</a></div>\n'
                 +                f'<ol class="ach-liste">{"".join(lis)}</ol>\n</div></section>\n{a.JS_CADRAGE}\n{END}')
     except Exception as err:  # noqa: BLE001 — l'accueil ne doit jamais dépendre de ce bloc
         print(f"[actualite] encadré d'accueil ignoré : {err}", file=sys.stderr)

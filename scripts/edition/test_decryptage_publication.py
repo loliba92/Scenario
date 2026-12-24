@@ -43,7 +43,7 @@ class Publication(unittest.TestCase):
         self.assertEqual(p.index(self.racine)[0]["sujet"], "abc")
 
     def test_unites_et_espaces(self):
-        self.assertEqual(p.typographier("Limite de 80 mph : 5 % sur 3 000 km"), "Limite de environ 130 km/h\u00a0: 5\u00a0% sur 3\u00a0000 km".replace("de environ", "d’environ"))
+        self.assertEqual(p.typographier("Limite de 80 mph : 5 % sur 3 000 km"), "Limite de environ 130\u00a0km/h\u00a0: 5\u00a0% sur 3\u00a0000\u00a0km".replace("de environ", "d’environ"))
 
     def test_article_refuse_non_publie(self):
         with self.assertRaises(ValueError):

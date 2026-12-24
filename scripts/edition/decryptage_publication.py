@@ -124,6 +124,7 @@ def typographier(x):
     if isinstance(x, str):
         x = re.sub(r"\b(\d+(?:,\d+)?)\s?(mph|miles par heure|miles/h|miles)\b", metrique, x, flags=re.I).replace(" de environ", " d’environ")
         x = re.sub(r"\s+(?=[?!:;»%])", "\u00a0", re.sub(r"\s+", " ", x).strip())
+        x = re.sub(r"(?<=\d) (?=(?:km/h|km|kg|m|euros?|dollars?|millions?|milliards?|ans?)\b)", "\u00a0", x)
         return re.sub(r"(?<=\d) (?=\d{3}(?!\d))", "\u00a0", re.sub(r"«\s*", "«\u00a0", x)).replace("'", "’")
     if isinstance(x, list):
         return [typographier(v) for v in x]
