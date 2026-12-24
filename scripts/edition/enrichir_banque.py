@@ -167,11 +167,13 @@ def themes_a_servir(titres: list[str], banque: dict, themes: dict) -> list[str]:
 
 
 def photos_de_theme(recherches: list[str], interroger=appel) -> list[list[str]]:
-    """Pour chaque recherche, les fichiers possibles, du plus pertinent au moins pertinent."""
+    """Pour chaque recherche, les fichiers possibles, du plus pertinent au moins pertinent. « +mots » : parmi toutes les photos assez grandes de
+    Commons, pas seulement celles jugées de qualité (sujets abstraits, où celles-ci sont trop rares)."""
     listes, refusees, raison = [], 0, None
     for q in recherches:
         noms = []
-        for question in ({"list": "categorymembers", "cmtype": "file", "cmlimit": 60, "cmtitle": f"Category:Quality images of {q}"},
+        libre = {"list": "search", "srnamespace": 6, "srlimit": 25, "srsearch": f"{q[1:]} filetype:bitmap filew:>1600"}
+        for question in (libre,) if q.startswith("+") else ({"list": "categorymembers", "cmtype": "file", "cmlimit": 60, "cmtitle": f"Category:Quality images of {q}"},
                          {"list": "search", "srnamespace": 6, "srlimit": 25, "srsearch": f"{q} {QUALITE}"}):
             if len(noms) >= 8:                 # la catégorie suffit : le moteur de recherche, souvent saturé, n'est pas dérangé
                 break
