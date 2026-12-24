@@ -161,7 +161,7 @@ def composer(data: dict, photo: Path | None) -> str:
         annees = ANNEES.search(f'{data.get("title", "")} {data.get("resume", "")}')       # jamais calculées : seulement si les textes les donnent
         dates = data.get("annees") or (f"{annees.group(1)} – {annees.group(2)}" if annees else "")
         data = {**data, "tag": dates or "Disparition", "resume": "", "icone": ""}
-    credit = f'<div class="credit">Photo : {html.escape(data["credit"])}</div>' if ("sans-photo" not in classe and data.get("credit")) else ""
+    credit = ""        # jamais sur l'image : le crédit est en fin de texte de la publication (envoi_buffer.py, demande du propriétaire)
     return (modele.replace("__PHOTO_TAG__", tag_photo).replace("__CLASSE__", classe).replace("__CREDIT__", credit).replace("__TAG_BLOC__", bloc_tag(data))
             .replace("__RUBRIQUE__", html.escape(data.get("rubrique", ""))).replace("__TAG__", html.escape(data.get("tag", ""))).replace("__TITLE__", html.escape(fr(data["title"])))
             .replace("__LONG__", "long" if len(data["title"]) > 70 else "").replace("__RESUME__", html.escape(fr(data.get("resume") or ""))).replace("__SUITE__", bloc_suite(data))

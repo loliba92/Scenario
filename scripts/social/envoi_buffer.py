@@ -11,7 +11,8 @@ data/buffer.json : « actif » (faux par défaut : tant que Make publie, on n'en
 Variable d'environnement : BUFFER_API_KEY. Jamais bloquant pour le reste du site.
 
 Usage : python3 scripts/social/envoi_buffer.py
-        python3 scripts/social/envoi_buffer.py --reel <dossier> [--heure 19:30]    (vidéo de generate_meteo_reel.py)
+        python3 scripts/social/envoi_buffer.py [--retirer "guid…"] [--remplacer "guid…"]
+    python3 scripts/social/envoi_buffer.py --reel <dossier> [--heure 19:30]    (vidéo de generate_meteo_reel.py)
 """
 import argparse
 import base64
@@ -72,9 +73,12 @@ def couper(texte: str, maxi: int) -> str:
     return court[:point + 1] if point > maxi // 2 else court[:court.rfind(" ")].rstrip(",;:") + "…"
 
 
-def message(e: dict, reseau: str) -> str:
+def message(e: dict, reseau: str, credit: str = "") -> str:
+    """Le texte de la publication. Le crédit des photos n'est jamais sur l'image : il ferme le texte, sur sa propre ligne."""
     fin = {"facebook": f"👉 Lire\u00a0: {e['lien']}", "instagram": "👉 Lien en bio pour tout lire sur lesscenarios.fr",
            "threads": "lesscenarios.fr"}[reseau]
+    if credit:
+        fin += "\n\n" + couper(f"📷 {credit}", 160 if reseau == "threads" else 600)
     corps = f"{e['titre']}\n\n{e['texte']}".strip()
     if e["categorie"] == EDITION and len(corps) + len(fin) + 2 > LIMITES[reseau]:        # Threads : les trois suites se lisent sur les images
         corps = "\n\n".join(p for p in corps.split("\n\n") if not p.startswith("Trois suites possibles"))
@@ -161,6 +165,33 @@ class Buffer:
             raise RuntimeError(rep.get("message", rep["__typename"]))
         return rep["post"]["id"]
 
+    def supprimer(self, ident: str) -> None:
+        rep = self.graphql("mutation D($input: DeletePostInput!) { deletePost(input: $input) { __typename ... on VoidMutationError { message } } }",
+                           {"input": {"id": ident}})["deletePost"]
+        if rep["__typename"] != "DeletePostSuccess":
+            raise RuntimeError(rep.get("message", rep["__typename"]))
+
+
+def retirer(etat: dict, guids: list[str], buffer, maintenant: dt.datetime, remplacer: bool = False) -> int:
+    """Retire de Buffer des publications programmées, jamais une publication déjà partie. « remplacer » : la même entrée repart
+    ensuite à la même heure, avec l'image et le texte du moment ; sinon elle reste notée comme traitée et n'est pas renvoyée."""
+    n = 0
+    for guid in guids:
+        fiche = etat.get("envois", {}).get(guid)
+        if not fiche or dt.datetime.fromisoformat(fiche["quand"].replace("Z", "+00:00")) - maintenant < MARGE:
+            print(f"Buffer : rien à retirer (inconnue, déjà partie ou sur le point de partir) : {guid[:70]}")
+            continue
+        for reseau, ident in list(fiche["reseaux"].items()):
+            if ident == "retirée":
+                continue
+            buffer.supprimer(ident)              # un refus arrête tout : on ne reprogramme jamais par-dessus une publication restée en place
+            if remplacer:
+                del fiche["reseaux"][reseau]     # manquant : envoyer() le reprogramme, même si le retrait suivant échoue
+            else:
+                fiche["reseaux"][reseau] = "retirée"
+            n += 1
+    return n
+
 
 def envoyer(etat: dict, liste: list[dict], buffer, maintenant: dt.datetime, fiches: dict | None = None) -> int:
     """Programme ce qui ne l'est pas encore. Un réseau refusé est retenté au passage suivant ; l'heure n'est retenue qu'après un
@@ -201,7 +232,7 @@ def envoyer(etat: dict, liste: list[dict], buffer, maintenant: dt.datetime, fich
             continue
         for reseau in manquants:
             try:
-                partis[reseau] = buffer.programmer(canaux[reseau], reseau, message(e, reseau), ids, quand)
+                partis[reseau] = buffer.programmer(canaux[reseau], reseau, message(e, reseau, fiche_de(e).get("credit", "")), ids, quand)
                 n += 1
                 envois[e["guid"]] = {"quand": quand, "reseaux": partis}
             except Exception as err:  # noqa: BLE001
@@ -277,6 +308,10 @@ def main() -> int:
             raise RuntimeError("clé BUFFER_API_KEY absente")
         buffer = Buffer(cle)
         if etat.get("actif"):
+            for option in ("--retirer", "--remplacer"):
+                if option in sys.argv:
+                    guids = sys.argv[sys.argv.index(option) + 1].split()
+                    print(f"Buffer : {retirer(etat, guids, buffer, maintenant, option == '--remplacer')} publication(s) retirée(s)")
             print(f"Buffer : {envoyer(etat, entrees(FLUX.read_text(encoding='utf-8')), buffer, maintenant, json.loads(FICHES.read_text(encoding='utf-8')))} envoi(s) programmé(s)")
             minuit = maintenant.astimezone(PARIS).replace(hour=0, minute=0, second=0)
             suivre(etat, buffer.publications(buffer.canaux()[0], minuit), maintenant)

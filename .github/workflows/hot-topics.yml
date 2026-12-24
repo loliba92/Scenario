@@ -38,6 +38,14 @@ on:
         type: choice
         options: [complet, page, buffer]
         default: complet
+      retirer:
+        description: "Publications programmées à retirer de Buffer (identifiants de data/buffer.json, séparés par des espaces)"
+        type: string
+        default: ''
+      remplacer:
+        description: "Publications programmées à refaire à la même heure, avec l'image du moment (mêmes identifiants)"
+        type: string
+        default: ''
 
 # Un seul passage à la fois : deux exécutions simultanées se disputeraient le push sur main.
 concurrency:
@@ -158,6 +166,7 @@ jobs:
             git add dossiers/ data/dossiers.json data/alertes-pipeline.json sujets-prioritaires.md data/sujets.json data/echeances-fermes.json data/veille-candidats.json dashboard.html assets/data/hot-topics-history.json data/actualite.json data/actualites.json data/points-focaux.json data/themes.json actualite.html feed-actualite.xml index.html sitemap.xml feed-reseaux.xml data/reseaux.json assets/social/actualite climat.html quiz.html data/quiz.json data/climat.json data/climat-ia.json
             git add carrousel.json assets/social/carrousel 2>/dev/null || true
             git add assets/social/meteo data/meteo-pub.json 2>/dev/null || true
+            git add data/banque-usage.json 2>/dev/null || true
             if git diff --cached --quiet; then
               echo "Aucun changement — rien à committer."
               exit 0
@@ -178,11 +187,13 @@ jobs:
         if: always()
         env:
           BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+          RETIRER: ${{ inputs.retirer }}
+          REMPLACER: ${{ inputs.remplacer }}
         run: |
           git config user.name "scenario-topics-bot"          # en mode « buffer », aucune étape précédente ne l'a fait
           git config user.email "actions@users.noreply.github.com"
           git fetch origin main && git reset --hard origin/main
-          python3 scripts/social/envoi_buffer.py || python3 scripts/edition/alertes_pipeline.py "Envoi Buffer" || true
+          python3 scripts/social/envoi_buffer.py --retirer "$RETIRER" --remplacer "$REMPLACER" || python3 scripts/edition/alertes_pipeline.py "Envoi Buffer" || true
           cp data/buffer.json /tmp/buffer.json
           cp data/alertes-pipeline.json /tmp/alertes.json
           for attempt in 1 2 3; do

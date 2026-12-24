@@ -1327,7 +1327,7 @@ class SujetAbsentDuTitre(unittest.TestCase):
     AVIS = "Une attaque qu'il faut repousser | Frankfurter Allgemeine Zeitung - Allemagne"
 
     def test_avis_de_presse_reconnu(self):
-        for t in (self.AVIS, "Hors de contrôle | Naftemporiki - Grèce", "Un danger pour l'Europe | Die Zeit - Allemagne"):
+        for t in ("ZDNET Morning 23/12/2026 : SAP prêt à racheter Pigment, ElevenLabs…", self.AVIS, "Hors de contrôle | Naftemporiki - Grèce", "Un danger pour l'Europe | Die Zeit - Allemagne"):
             self.assertTrue(a.avis_de_presse(t), t)
         for t in ("L’info du jour | 20 décembre 2026 - Mi-journée", "Ukraine : la trêve débute", "PSG - Marseille | le résumé"):
             self.assertFalse(a.avis_de_presse(t), t)

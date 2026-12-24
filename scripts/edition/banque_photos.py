@@ -1,0 +1,50 @@
+#!/usr/bin/env python3
+"""La banque de photos libres de Scénario : personnalités et lieux qui reviennent souvent dans l'actualité.
+
+data/banque-photos.json donne, pour chaque sujet, les mots qui le désignent et ses photos (auteur, licence, page d'origine) ; les fichiers
+sont dans assets/banque/. Chaque photo a été regardée une fois avant d'entrer ; aucune n'est générée par une IA.
+La banque passe avant la photo du média quand le titre de l'actualité nomme un de ses sujets (accord du propriétaire, 24 décembre 2026) ;
+sinon la photo du média reste. On prend toujours la photo du sujet montrée le moins récemment (data/banque-usage.json)."""
+import datetime as dt
+import json
+import re
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+BANQUE = ROOT / "data" / "banque-photos.json"
+USAGE = ROOT / "data" / "banque-usage.json"
+DOSSIER = ROOT / "assets" / "banque"
+
+
+def _lire(chemin: Path) -> dict:
+    try:
+        return json.loads(chemin.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+
+
+def sujet_de(titre: str, banque: dict) -> str | None:
+    """Le sujet de la banque nommé dans le titre : une personne avant un lieu, puis le premier nommé. « sauf » écarte les homonymes."""
+    titre = (titre or "").replace("’", "'").replace("\u00a0", " ")
+    trouves = []
+    for nom, s in banque.items():
+        if s.get("sauf") and re.search(s["sauf"], titre, re.I):
+            continue
+        places = [m.start() for mot in s["mots"] for m in [re.search(rf"(?<!\w){re.escape(mot)}(?!\w)", titre)] if m]
+        if places:
+            trouves.append((s["type"] != "personne", min(places), nom))
+    return min(trouves)[2] if trouves else None
+
+
+def choisir(titre: str, banque: dict | None = None, usage: Path = USAGE, dossier: Path = DOSSIER, exclues=()) -> tuple[Path, str] | None:
+    """(fichier, crédit) de la photo à montrer pour ce titre, ou None si la banque n'a rien de juste."""
+    banque = _lire(BANQUE) if banque is None else banque
+    nom = sujet_de(titre, banque)
+    photos = [p for p in banque[nom]["photos"] if p["fichier"] not in exclues and (dossier / p["fichier"]).is_file()] if nom else []
+    if not photos:
+        return None
+    vues = _lire(usage)
+    p = min(photos, key=lambda p: vues.get(p["fichier"], ""))
+    vues[p["fichier"]] = dt.datetime.now(dt.timezone.utc).isoformat()
+    usage.write_text(json.dumps(vues, ensure_ascii=False, indent=1, sort_keys=True) + "\n", encoding="utf-8")
+    return dossier / p["fichier"], p["credit"]

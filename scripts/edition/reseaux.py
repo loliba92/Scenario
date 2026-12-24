@@ -33,6 +33,7 @@ from xml.sax.saxutils import escape, quoteattr
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import actualite as a  # noqa: E402
+import banque_photos  # noqa: E402
 import decryptage_publication  # noqa: E402
 import actualite_diffusion as diff  # noqa: E402
 import themes  # noqa: E402
@@ -382,7 +383,13 @@ def une_seule_personne(photo: Path) -> bool:
 
 def meilleure_photo(it: dict, dest: Path, telecharger=None, lire=None, seule=une_seule_personne) -> Path | None:
     """La photo la plus nette parmi celles des articles de la fiche. Celle de l'article le plus proche du titre est gardée
-    si elle est assez grande ; sinon on regarde les autres, et le crédit suit la photo choisie."""
+    si elle est assez grande ; sinon on regarde les autres, et le crédit suit la photo choisie.
+    Avant tout cela : la photo libre de la banque, si le titre nomme un de ses sujets (jamais pour un décès)."""
+    libre = None if est_hommage(it) else banque_photos.choisir(it.get("titre_court") or it.get("titre_fr") or it["titre"])
+    if libre:
+        dest.write_bytes(libre[0].read_bytes())
+        it["image"], it["image_source"] = "", libre[1]          # le point focal de la photo du média ne vaut plus
+        return dest
     telecharger = telecharger or telecharger_photo
     if lire is None:
         try:
@@ -678,7 +685,7 @@ def ajouter_meteo(etat: dict, quand: dt.datetime, creneau: str | None) -> Path |
     DOSSIER.mkdir(parents=True, exist_ok=True)
     fichier.write_bytes(images[0].read_bytes())
     etat[fichier.name] = {"id": ident, "jour": jour, "vu": (quand - dt.timedelta(seconds=1)).isoformat(), "creneau": creneau,
-                          "titre": meteo["titre"], "texte": meteo["texte"], "categorie": RUBRIQUE_CARROUSEL,
+                          "titre": meteo["titre"], "texte": meteo["texte"], "credit": meteo.get("credit", ""), "categorie": RUBRIQUE_CARROUSEL,
                           "lien": f"{diff.SITE}climat.html", "urls": []}
     return fichier
 
@@ -798,7 +805,7 @@ def fiche_de(it: dict) -> dict:
     texte = (it.get("en_clair") or "").strip()
     return {"titre": it.get("titre_fr") or it["titre"], "texte": texte,
             "categorie": a.DOMAINES.get(it.get("domaine"), ""), "sujet": etiquette_de(it), "lien": a.URL + "#n-" + it["id"],
-            "urls": sorted(urls_de(it))}
+            "urls": sorted(urls_de(it)), "credit": it.get("image_source") or ""}
 
 
 def date_paris(e: dict) -> str:

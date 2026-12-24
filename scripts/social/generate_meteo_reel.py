@@ -92,7 +92,7 @@ def carte(x: dict, t: dict, it: dict) -> str:
             f'<div class="v bas{" dom" if domaine else ""}"></div><div class="c" style="top:auto;bottom:430px">'
             f'<p class="zone a"><b>{e(x["nom"])}</b><span class="kick">{degres(x["g"])}</span><em class="kick">{x["i"]}</em></p>'
             f'<p class="pill a" style="background:{couleur}">{libelle}</p><h3 class="a2{" long" if len(tt) > 58 else ""}">{insecable(tt)}</h3>'
-            f'<p class="cr a2">Photo\u00a0: {e(t["source"])}</p></div></section>')
+            f'</div></section>')
 
 
 STYLE = """*{box-sizing:border-box;margin:0;padding:0}body{width:1080px;height:1920px;overflow:hidden;position:relative;background:#0f1624;color:#fff;font-family:Inter}
@@ -149,7 +149,7 @@ def texte(c: dict, cartes: list, items: dict) -> str:
     lignes = "\n".join(f"• {titre(t, items[t['id']])}" for _, t in cartes)
     sources = ", ".join(dict.fromkeys(t["source"] for _, t in cartes))
     return g.fr(f"La météo de l'actu, {c['jour']} : {degres(zones['Monde']['g'])} dans le monde, {degres(zones['France']['g'])} en France\n\n"
-                f"Plus il fait froid, plus l'actualité inquiète. Plus il fait chaud, plus elle rassure.\n\n{lignes}\n\nPhotos : {sources}").replace("'", "’")
+                f"Plus il fait froid, plus l'actualité inquiète. Plus il fait chaud, plus elle rassure.\n\n{lignes}\n\n📷 {sources}").replace("'", "’")
 
 
 def _images(lot: tuple) -> None:

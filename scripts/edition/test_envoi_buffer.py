@@ -21,6 +21,9 @@ class FauxBuffer:
         self.partis.append((reseau, quand))
         return f"{reseau}-1"
 
+    def supprimer(self, ident):
+        self.partis.append(("retrait", ident))
+
 
 class EnvoiTest(unittest.TestCase):
     MATIN = dt.datetime(2026, 12, 24, 6, 5, tzinfo=dt.timezone.utc)      # 7 h 05 à Paris
@@ -36,6 +39,17 @@ class EnvoiTest(unittest.TestCase):
         self.assertEqual(b.envoyer(etat, liste, faux, self.MATIN), 6)
         self.assertEqual(sorted({q for _, q in faux.partis}), ["2026-12-24T08:00:00Z", "2026-12-24T09:00:00Z"])
         self.assertEqual(b.envoyer(etat, liste, faux, self.MATIN), 0)
+
+    def test_remplacer_repart_a_la_meme_heure_retirer_ne_repart_pas(self):
+        etat, faux = {"depuis": self.MATIN.isoformat()}, FauxBuffer()
+        liste = [self.entree("a", self.MATIN), self.entree("b", self.MATIN)]
+        b.envoyer(etat, liste, faux, self.MATIN)
+        heure = etat["envois"]["a"]["quand"]
+        self.assertEqual(b.retirer(etat, ["a"], faux, self.MATIN, remplacer=True), 3)
+        self.assertEqual(b.retirer(etat, ["b", "inconnue"], faux, self.MATIN), 3)
+        self.assertEqual(b.envoyer(etat, liste, faux, self.MATIN), 3)
+        self.assertEqual(etat["envois"]["a"]["quand"], heure)
+        self.assertEqual(b.retirer(etat, ["a"], faux, self.MATIN + dt.timedelta(hours=9)), 0)      # déjà partie : on n'y touche pas
 
     def test_rien_d_avant_l_activation_ni_apres_la_derniere_heure(self):
         self.assertEqual(b.envoyer({}, [self.entree("a", self.MATIN - dt.timedelta(hours=1))], FauxBuffer(), self.MATIN), 0)
@@ -110,6 +124,9 @@ class EnvoiTest(unittest.TestCase):
         e = self.entree("a", self.MATIN)
         for reseau, maxi in b.LIMITES.items():
             self.assertLessEqual(len(b.message(e, reseau)), maxi)
+            avec = b.message(e, reseau, "Le Monde, " * 40)
+            self.assertLessEqual(len(avec), maxi)
+            self.assertIn("📷 Le Monde", avec.split("\n")[-1])        # le crédit ferme le texte
 
 
 if __name__ == "__main__":
