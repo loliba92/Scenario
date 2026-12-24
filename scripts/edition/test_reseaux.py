@@ -44,6 +44,7 @@ class FluxTest(unittest.TestCase):
         r.FLUX = self.tmp / "feed.xml"
         r.ETAT = self.tmp / "etat.json"
         r.CARROUSEL_JSON, r.DOSSIER_CARROUSEL = self.tmp / "carrousel.json", self.tmp / "carrousel"
+        r.METEO_JSON, r.DOSSIER_METEO = self.tmp / "meteo-pub.json", self.tmp / "meteo"
         self.appels = []
         self._tel = r.telecharger_photo
         r.telecharger_photo = lambda url, dest: (dest.write_bytes(b"JPG") or dest) if url else None       # pas de réseau : une adresse = une photo
@@ -269,6 +270,22 @@ class FluxTest(unittest.TestCase):
         self.assertIn("<category>Nouveauté</category>", xml)
         self.assertFalse(any(m in xml for m in r.MENTIONS_ACTUALITES))
         self.assertEqual(r.places(etat, "2026-12-19", "matin"), r.NB_PAR_CRENEAU["matin"])
+
+    def test_meteo_du_soir_en_carrousel_sauf_le_dimanche(self):
+        soir = dt.datetime(2026, 12, 24, 17, 5, tzinfo=dt.timezone.utc)          # jeudi, 18 h 05 à Paris
+        r.DOSSIER_METEO.mkdir(parents=True)
+        for n in (1, 2, 3):
+            (r.DOSSIER_METEO / f"2026-12-24-{n}.jpg").write_bytes(b"x")
+        r.METEO_JSON.write_text(json.dumps({"date": "2026-12-24", "titre": "La météo de l’actu", "texte": "France 5°.", "titres": []}))
+        etat = {}
+        self.assertIsNone(r.ajouter_meteo(etat, soir, "midi"))
+        self.assertIsNone(r.ajouter_meteo(etat, soir + dt.timedelta(days=3), "soir"))    # dimanche
+        self.assertEqual(r.ajouter_meteo(etat, soir, "soir").name, "2026-12-24-meteo.jpg")
+        self.assertIsNone(r.ajouter_meteo(etat, soir, "soir"))                           # une seule fois
+        car = json.loads(r.CARROUSEL_JSON.read_text())
+        self.assertEqual(car["date"], "2026-12-24")
+        self.assertEqual(len(car["files"]), 3)
+        self.assertTrue(car["photos"][0]["url"].endswith("assets/social/meteo/2026-12-24-1.jpg"))
 
     def test_carrousel_du_dimanche_premier_du_soir_et_prend_une_place(self):
         soir = dt.datetime(2026, 12, 20, 17, 10, tzinfo=dt.timezone.utc)        # 18 h 10 à Paris
