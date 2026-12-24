@@ -503,7 +503,7 @@
   "2026-12-22": {
    "score": 12,
    "etiquette": "Prudence",
-   "nb": 84,
+   "nb": 83,
    "cote": "off",
    "facteurs": [
     {
@@ -579,15 +579,15 @@
     "on": [
      "SpaceX réussit la double récupération de Starship et de son booster",
      "Un juge américain bloque temporairement l'expulsion de réfugiés somaliens par Trump",
-     "Le Kenya déclare la fin de la première épidémie d'Ebola sur son sol"
+     "Raphaël Glucksmann acte le ralliement d'Amine Kessaci à Marseille pour lutter contre le narcotrafic"
     ]
    },
    "variation": 21
   },
   "2026-12-24": {
-   "score": 30,
+   "score": 37,
    "etiquette": "Prudence",
-   "nb": 77,
+   "nb": 78,
    "cote": "off",
    "facteurs": [
     {
@@ -598,15 +598,15 @@
      "part": 7
     },
     {
-     "id": "serbie-apres-les-explosions-moscou-et-les-occidentaux-en-riv",
-     "titre": "L'explosion d'une usine de TNT en Serbie fait 20 morts, la piste russe évoquée",
-     "sens": "off",
-     "facteur": "avis du modèle",
-     "part": 5
-    },
-    {
      "id": "at-least-31-dead-in-new-peru-mudslide-linked-to-el-ni-o",
      "titre": "Une coulée de boue liée à El Niño fait 54 morts au Pérou",
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "part": 4
+    },
+    {
+     "id": "pantin-l-un-des-deux-bebes-defenestre-est-mort-le-mis-en-cau",
+     "titre": "Pantin : un bébé défenestré est mort, le suspect en garde à vue",
      "sens": "off",
      "facteur": "avis du modèle",
      "part": 3
@@ -615,8 +615,8 @@
    "cotes": {
     "off": [
      "Kiev frappée par la Russie avant une trêve de Noël",
-     "L'explosion d'une usine de TNT en Serbie fait 20 morts, la piste russe évoquée",
-     "Une coulée de boue liée à El Niño fait 54 morts au Pérou"
+     "Une coulée de boue liée à El Niño fait 54 morts au Pérou",
+     "Pantin : un bébé défenestré est mort, le suspect en garde à vue"
     ],
     "on": [
      "SpaceX réussit la double récupération de Starship et de son booster",
@@ -624,7 +624,7 @@
      "Droits de douane : la Chine et les États-Unis prolongent leur trêve commerciale jusqu'au 10 juillet"
     ]
    },
-   "variation": -3
+   "variation": 4
   }
  }
 }
