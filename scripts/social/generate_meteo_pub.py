@@ -17,6 +17,7 @@ import base64
 import datetime as dt
 import html
 import json
+import math
 import re
 import sys
 import tempfile
@@ -184,7 +185,7 @@ def _complete(semaine: list | None) -> bool:
 
 
 COURBES = (("#ffd36b", "Toute l’actu", "Tout"), ("#3987e5", "France", "France"), ("#d95926", "Monde", "Monde"))       # une zone, une couleur, toujours la même
-FILS = 34                    # fils tendus entre la France et le monde
+FILS = 72                    # fils de soie tissés entre la France et le monde
 
 
 def ondule(valeurs: list[float], pas: int = 24) -> list[float]:
@@ -217,32 +218,40 @@ def semaine(zones: list[dict]) -> str:
     bas, haut = min(mesures), max(max(mesures), min(mesures) + 10)
     ensemble = [(g, n, jour) for n, (jour, g) in enumerate(zones[0]["points"]) if g is not None]
     froid, chaud = min(ensemble), max(ensemble)
-    x, y = (lambda n: 80 + n * 138), (lambda g: 600 - (g - bas) / (haut - bas) * 520)
+    x, y = (lambda n: 92 + n * 136), (lambda g: 596 - (g - bas) / (haut - bas) * 524)
     trace = lambda onde: "M" + "L".join(f"{x(k * 6 / (len(onde) - 1)):.1f} {y(g):.1f}" for k, g in enumerate(onde))
     tout, france, monde = (ondule(_sans_trou(z["points"])) for z in zones)
 
     rvb = lambda c: [int(c[k:k + 2], 16) for k in (1, 3, 5)]
     fils = ""
-    for k in range(FILS + 1):
-        t = k / FILS
-        teinte = ",".join(str(round(a + (b - a) * t)) for a, b in zip(rvb(COURBES[1][0]), rvb(COURBES[2][0])))
-        fils += f'<path d="{trace([a + (b - a) * t for a, b in zip(france, monde)])}" stroke="rgb({teinte})" stroke-width="1.6" stroke-opacity=".5"/>'
+    for k in range(FILS):                               # chaque fil passe d'une onde à l'autre : le croisement de tous les fils fait l'étoffe
+        phase = 2 * math.pi * k / FILS
+        part = [0.5 + 0.5 * math.sin(phase + 1.15 * math.pi * n / (len(france) - 1)) for n in range(len(france))]
+        t = 0.5 + 0.5 * math.sin(phase + 0.57 * math.pi)
+        teinte = ",".join(str(round(a + (b - a) * t)) for a, b in zip(rvb("#6fb1ff"), rvb("#ff8a5c")))
+        fils += f'<path d="{trace([a + (b - a) * q for a, b, q in zip(france, monde, part)])}" stroke="rgb({teinte})" stroke-width="1.5" stroke-opacity=".55"/>'
     ondes = "".join(f'<path d="{trace(o)}" stroke="{c}" stroke-width="{e}"/>' for o, c, e in ((france, COURBES[1][0], 5), (monde, COURBES[2][0], 5), (tout, COURBES[0][0], 9)))
-    zero = (f'<path d="M80 {y(0):.0f}H{x(6)}" stroke="rgba(255,255,255,.35)" stroke-width="2" stroke-dasharray="2 12"/>'
+    zero = (f'<path d="M{x(0)} {y(0):.0f}H{x(6)}" stroke="rgba(255,255,255,.35)" stroke-width="2" stroke-dasharray="2 12"/>'
             f'<text x="62" y="{y(0) + 9:.0f}" text-anchor="end" font-size="26" fill="#b9c4d4">0°</text>') if bas <= 0 <= haut else ""
     bouts = sorted([y(o[-1]), nom, c] for o, (c, _, nom) in zip((tout, france, monde), COURBES))
     fins = "".join(f'<circle cx="{x(6)}" cy="{o:.0f}" r="11" fill="{c}" stroke="#0f1623" stroke-width="4"/>' for o, _, c in bouts)
     for a, o in zip(bouts, bouts[1:]):                  # deux noms ne se chevauchent jamais
         o[0] = max(o[0], a[0] + 38)
     noms = "".join(f'<text x="{x(6) + 24}" y="{o + 10:.0f}" text-anchor="start" font-size="31" font-weight="700">{nom}</text>' for o, nom, _ in bouts)
-    reperes = "".join(f'<circle cx="{x(n)}" cy="{y(g):.0f}" r="9" fill="#0f1623" stroke="{COURBES[0][0]}" stroke-width="5"/>' for g, n, _ in (froid, chaud) if n < 6)
+    # Les extrêmes de la semaine : ceux de l'ensemble (en doré), puis le plus haut et le plus bas des trois ondes.
+    tous = [(g, n, c) for z, (c, _, _) in zip(zones, COURBES) for n, (_, g) in enumerate(z["points"]) if g is not None]
+    sommet, creux = max(tous, key=lambda p: (p[0], p[1])), min(tous, key=lambda p: (p[0], -p[1]))
+    marques = {(g, n): (c, haut_) for g, n, c, haut_ in ((*sommet, True), (*creux, False), (froid[0], froid[1], COURBES[0][0], True), (chaud[0], chaud[1], COURBES[0][0], True))}
+    reperes = "".join(f'<circle cx="{x(n)}" cy="{y(g):.0f}" r="10" fill="#0f1623" stroke="{c}" stroke-width="5"/>'
+                      + (f'<text x="{x(n) - 22}" y="{y(g) + 14:.0f}" text-anchor="end"' if n == 0 else f'<text x="{x(n)}" y="{y(g) + (-26 if dessus else 56):.0f}"')
+                      + f' font-family="Fraunces" font-size="{44 if n else 38}" font-weight="700" stroke="#0f1623" stroke-width="8" paint-order="stroke">{degres(g)}</text>'
+                      for (g, n), (c, dessus) in marques.items() if n < 6)
     jours = "".join(f'<text x="{x(n)}" y="700" font-size="30" font-weight="{700 if n == 6 else 500}" fill="{"#fff" if n == 6 else "#b9c4d4"}">{"auj." if n == 6 else jour[:3] + "."}</text>'
                     for n, (jour, _) in enumerate(zones[0]["points"]))
     aujourdhui = "".join(f'<div style="flex:1"><div style="font:700 104px/1 Fraunces">{degres(z["points"][-1][1]) if z["points"][-1][1] is not None else "–"}</div>'
                          f'<div style="display:flex;align-items:center;gap:14px;font:600 32px Inter;white-space:nowrap;margin-top:8px">'
                          f'<i style="flex:none;width:34px;height:10px;border-radius:5px;background:{c}"></i>{nom}</div></div>' for z, (c, nom, _) in zip(zones, COURBES))
-    return (f'<h1 style="margin-top:20px;font-size:92px">7 jours <em>d’actu</em></h1>'
-            f'<p style="margin:10px 0 30px;font:600 34px/1.3 Inter">Le plus froid\u00a0: {froid[2]}, {degres(froid[0])}. Le plus doux\u00a0: {chaud[2]}, {degres(chaud[0])}.</p>'
+    return (f'<h1 style="margin:28px 0 44px;font-size:104px">7 jours <em>d’actu</em></h1>'
             f'<div style="display:flex">{aujourdhui}</div>'
             f'<div style="flex:1;min-height:0;display:flex;align-items:flex-end;margin:0 -56px 24px">'
             f'<svg viewBox="0 0 1080 720" width="1080" height="720" font-family="Inter" text-anchor="middle" fill="#fff" stroke-linejoin="round" stroke-linecap="round">'
