@@ -322,7 +322,7 @@ class FluxTest(unittest.TestCase):
         etat = {}
         self.assertIsNone(r.ajouter_carrousel(etat, soir, "soir"))                  # pas de carrousel.json
         r.CARROUSEL_JSON.write_text(json.dumps({"date": "2026-12-20", "titres": list("abcdefgh"),
-                                                "legende": "On rembobine\u00a0: les 8 actus. 👉 Lien en bio"}), encoding="utf-8")
+                                                "legende": "On rembobine\u00a0: les 8 actus. Lien en bio"}), encoding="utf-8")
         self.assertIsNone(r.ajouter_carrousel(etat, soir, "soir"))                  # pas encore d'images
         (r.DOSSIER_CARROUSEL / "2026-12-20").mkdir(parents=True)
         (r.DOSSIER_CARROUSEL / "2026-12-20" / "00-couverture.jpg").write_bytes(b"JPG")

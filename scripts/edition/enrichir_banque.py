@@ -8,6 +8,7 @@
 
 Une photo n'entre que si tout est vrai : licence libre, nom de la personne (et d'elle seule) dans le nom du fichier, un seul visage visible,
 moins de quatre ans, 700 px de large au moins, rien qui dégrade la personne. Au moindre doute, elle est laissée de côté.
+Une photo choisie à l'œil peut être inscrite d'avance dans « a_prendre » (fiche du sujet, nom du fichier Commons) : elle passe en premier.
 Un fichier refusé est noté dans data/banque-refus.json et n'est plus jamais réessayé : pour retirer une photo de la banque, y ajouter son nom.
 
 Usage : python3 scripts/edition/enrichir_banque.py [--essai]     (--essai : n'écrit rien dans le dépôt)
@@ -38,7 +39,7 @@ LICENCE = re.compile(r"^(public domain|pdm|cc0|cc by(-sa)? \d)", re.I)
 # Fichiers qui ne montrent pas la personne elle-même, la montrent avec quelqu'un d'autre, ou la dégradent.
 ECARTES = re.compile(r"\b(and|with|et|avec|y|con|und|mit|meets?|meeting|rencontre|visit|summit|sommet|family|famille|couple|signature|logo|"
                      r"poster|affiche|statue|caricature|cartoon|graffiti|mural|protest\w*|manifest\w*|rally|contre|against|mug ?shot|arrest\w*|"
-                     r"court|trial|proc[eè]s|child|young|jeune|enfant|funeral|obs[eè]ques|grave|tombe|house|book|livre|stamp|wax|ai.generated)\b|&", re.I)
+                     r"court|trial|proc[eè]s|child|young|jeune|enfant|funeral|obs[eè]ques|grave|tombe|house|book|livre|stamp|wax|banner|banni[eè]re|building|b[aâ]timent|billboard|panneau|screen|[eé]cran|painting|portrait of|peinture|ai.generated)\b|&", re.I)
 NOM = re.compile(r"\b[A-ZÉÈÎÔ][a-zà-ÿ]+(?:-[A-ZÉ][a-zà-ÿ]+)?(?: (?:de|du|von|van|der|bin|ben|al|el|Le|La))* [A-ZÉÈÎÔ][a-zà-ÿA-Z'’-]+\b")
 
 
@@ -159,10 +160,23 @@ def telecharger(url: str) -> bytes:
         return f.read(12_000_000)
 
 
+def empreinte(im) -> int:
+    """Une empreinte de 64 bits : deux photos presque identiques (même scène, autre recadrage léger) ont presque la même."""
+    g = im.convert("L").resize((9, 8)).tobytes()
+    return sum((g[r * 9 + c] > g[r * 9 + c + 1]) << (r * 8 + c) for r in range(8) for c in range(8))
+
+
+def deja_vue(im, fichiers: list[Path]) -> bool:
+    from PIL import Image
+    e = empreinte(im)
+    return any(f.exists() and bin(e ^ empreinte(Image.open(f))).count("1") <= 12 for f in fichiers)
+
+
 def ajouter(banque: dict, nom: str, f: dict, octets: bytes, dossier: Path) -> bool:
     from PIL import Image, ImageOps
     im = ImageOps.exif_transpose(Image.open(io.BytesIO(octets))).convert("RGB")
-    if im.width < LARGEUR_MIN or point_focal.nombre_de_visages(im) != 1:
+    if im.width < LARGEUR_MIN or point_focal.nombre_de_visages(im) != 1 \
+            or deja_vue(im, [rep / p["fichier"] for p in banque[nom]["photos"] for rep in {b.DOSSIER, dossier}]):
         return False
     im.thumbnail((1400, 1500))
     base = re.sub(r"[^a-z0-9]+", "-", sans_accents(nom)).strip("-")
@@ -182,7 +196,9 @@ def enrichir(banque: dict, refus: dict, titres: list[str], dossier: Path, ajoute
     connues = {urllib.parse.unquote(p["origine"]) for s in banque.values() for p in s["photos"]}
     for nom, citations in a_servir(titres, banque):
         place = droit(citations) - len(banque[nom]["photos"])
-        trouvees = fiches([x for x in candidates(nom, interroger) if x not in refus], interroger)
+        retenues = banque[nom].get("a_prendre", [])           # photos déjà choisies à l'œil : elles passent en premier
+        trouvees = fiches([x for x in dict.fromkeys(retenues + candidates(nom, interroger)) if x not in refus], interroger)
+        trouvees.sort(key=lambda f: f["nom"] not in retenues)
         print(f"{nom} : {citations} citations, {place} place(s), {len(trouvees)} photo(s) à examiner")
         for f in trouvees:
             if len(ajoutees) >= PAR_JOUR or place <= 0:
@@ -196,10 +212,12 @@ def enrichir(banque: dict, refus: dict, titres: list[str], dossier: Path, ajoute
                 continue
             if bonne:
                 ajoutees.append(f["nom"])
+                if f["nom"] in retenues:
+                    retenues.remove(f["nom"])
                 place -= 1
                 print(f"  + {f['nom'][:80]} · {credit(f)}")
             else:
-                refus[f["nom"]] = f"{nom} : pas un visage seul"
+                refus[f["nom"]] = f"{nom} : pas un visage seul, ou déjà vue"
 
 
 def main(argv: list[str]) -> int:
