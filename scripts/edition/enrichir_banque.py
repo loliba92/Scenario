@@ -351,7 +351,8 @@ def main(argv: list[str]) -> int:
         print(f"Arrêt pour aujourd'hui, site saturé ({err}).")
     n_themes = 0
     try:
-        n_themes = enrichir_themes(banque, refus, titres, themes, dossier, juger=(lambda im, nom: True) if essai else passe_partout,
+        # Les thèmes ne se complètent qu'à la demande : la recherche automatique rapporte trop de hors-sujet (24 décembre 2026).
+        n_themes = 0 if not choisis else enrichir_themes(banque, refus, titres, themes, dossier, juger=(lambda im, nom: True) if essai else passe_partout,
                                    maxi=PHOTOS_PAR_THEME + (3 if essai else 0), choisis=choisis)      # essai : gratuit, le tri se fait à l'œil
     except Sature as err:
         print(f"Thèmes : arrêt pour aujourd'hui, site saturé ({err}).")

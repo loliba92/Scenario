@@ -244,5 +244,5 @@ Coût à relever sur OpenRouter après une journée complète ; il compte dans l
 
 ## Photos de thème de la banque (24 décembre 2026)
 
-`google/gemini-3.7-flash` (`OPENROUTER_MODEL_THEME`, `scripts/edition/enrichir_banque.py`) : un avis par photo nouvelle, neuf au plus par thème, six thèmes par jour.
-S'arrête de lui-même quand les thèmes sont complets.
+`google/gemini-3.7-flash` (`OPENROUTER_MODEL_THEME`, `scripts/edition/enrichir_banque.py`) : un avis par photo nouvelle, neuf au plus par thème, seulement quand un passage
+est lancé à la main pour des thèmes choisis.
