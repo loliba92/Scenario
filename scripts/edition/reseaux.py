@@ -6,7 +6,7 @@
 - Photo de l'article (grande version quand le média la propose) ; sans photo exploitable, l'image est quand même
   produite (fond sombre, même mise en page) : une entrée du flux a toujours une image.
 - Trois créneaux par jour alimentent le flux : le matin (passage de 7 h), le midi (passage de 13 h) et le soir (passage de 18 h). À chacun, les
-  NB_PAR_CRENEAU actualités (3 le matin, 3 à midi, 3 le soir) les plus importantes (note du modèle d'au moins NOTE_MIN) qui n'ont encore jamais été diffusées,
+  NB_PAR_CRENEAU actualités (3 le matin, 3 à midi, 2 l'après-midi, 3 le soir) les plus importantes (note du modèle d'au moins NOTE_MIN) qui n'ont encore jamais été diffusées,
   ni sous le même identifiant ni avec les mêmes articles sources (la page renomme parfois ses actualités), ni sur un sujet déjà publié
   dans les 3 derniers jours sous un autre titre (JOURS_MEMOIRE). Soit 8 par jour au plus depuis le 24 décembre 2026, plus l'édition.
   Le flux ne contient que les entrées du jour (heure de Paris) : rien de la veille ni d'avant n'est relu par Make, publié ou non.
@@ -42,9 +42,9 @@ FLUX = ROOT / "feed-reseaux.xml"
 FLUX_URL = "https://lesscenarios.fr/feed-reseaux.xml"
 ETAT = ROOT / "data" / "reseaux.json"
 DOSSIER = ROOT / "assets" / "social" / "actualite"
-NB_PAR_CRENEAU = {"matin": 3, "midi": 3, "soir": 3}    # actualités ajoutées au flux à chaque créneau : 9 par jour au plus (depuis le passage à Buffer), plus l’édition
+NB_PAR_CRENEAU = {"matin": 3, "midi": 3, "apres-midi": 2, "soir": 3}    # actualités ajoutées au flux à chaque créneau : 11 par jour au plus (depuis le passage à Buffer), plus l’édition
 NOTE_MIN = 3               # note du modèle (1 à 5) en dessous de laquelle une actualité n'est pas publiée sur les réseaux
-CRENEAUX = {"matin": range(7, 11), "midi": range(12, 16), "soir": range(17, 21)}    # heures de Paris des passages de 8 h, 13 h et 18 h
+CRENEAUX = {"matin": range(7, 11), "midi": range(12, 15), "apres-midi": range(15, 17), "soir": range(17, 21)}    # heures de Paris des passages ; l'après-midi est facultatif (cron-job.org)
 PARIS = ZoneInfo("Europe/Paris")
 NB_FLUX = 20
 LARGEUR_MIN = 700          # en dessous, la photo serait floue sur 1080 px : image sans photo
@@ -251,6 +251,7 @@ def urls_de(it: dict) -> set[str]:
     return {l["url"] for l in (it.get("liens") or []) if l.get("url")}
 
 
+NB_ELARGI, NOTE_ELARGI = 40, 4     # au-delà des 9 du jour, seulement les actualités importantes (note 4 ou 5)
 JOURS_MEMOIRE = 3          # un sujet déjà publié dans les 3 derniers jours (édition comprise) n'est pas republié sous un autre titre
 
 
@@ -272,7 +273,10 @@ def candidates(donnees: dict, etat: dict) -> list[dict]:
     urls = set().union(*(set(e.get("urls") or ()) for e in etat.values())) if etat else set()
     vus = titres_recents(donnees, etat)
     out = []
-    for it in diff.choix_du_jour(donnees, a.NB_TOP):
+    tete = diff.choix_du_jour(donnees, a.NB_TOP)
+    vues = {it["id"] for it in tete}                  # l'après-midi, la tête est souvent déjà publiée : les suivantes, si elles sont importantes
+    suite = [it for it in diff.choix_du_jour(donnees, NB_ELARGI) if it["id"] not in vues and (it.get("note") or 0) >= NOTE_ELARGI]
+    for it in tete + suite:
         if it["id"] in ids or (urls_de(it) & urls) or (it.get("note") or 0) < NOTE_MIN or a.hors_actualite(it.get("titre_fr") or it["titre"]):
             continue
         titre = it.get("titre_fr") or it["titre"]
@@ -416,9 +420,13 @@ def generer_images(donnees: dict, generer=None, etat: dict | None = None, crenea
     DOSSIER.mkdir(parents=True, exist_ok=True)
     restant = max(places(etat, jour, creneau), 0)
     sortie = []
+    pris = {e.get("sujet") for e in etat.values() if e.get("jour") == jour and e.get("creneau") == creneau} - {None, ""}
     for it in candidates(donnees, etat):
         if len(sortie) >= restant:
             break
+        sujet = etiquette_de(it)                      # un seul sujet par thème ou lieu à chaque créneau (« Ukraine et Russie »)
+        if sujet and sujet in pris:
+            continue
         fichier = DOSSIER / nom_image(jour, it)
         if not fichier.exists():
             tmp = DOSSIER / (fichier.stem + ".photo")
@@ -436,6 +444,7 @@ def generer_images(donnees: dict, generer=None, etat: dict | None = None, crenea
             finally:
                 tmp.unlink(missing_ok=True)
         if fichier.exists():
+            pris.add(sujet)
             sortie.append((jour, it, fichier))
     return sortie
 
@@ -768,7 +777,7 @@ def fiche_de(it: dict) -> dict:
     if commentaire_risque(it):
         texte += "\n\n" + commentaire_risque(it)
     return {"titre": it.get("titre_fr") or it["titre"], "texte": texte,
-            "categorie": a.DOMAINES.get(it.get("domaine"), ""), "lien": a.URL + "#n-" + it["id"],
+            "categorie": a.DOMAINES.get(it.get("domaine"), ""), "sujet": etiquette_de(it), "lien": a.URL + "#n-" + it["id"],
             "urls": sorted(urls_de(it))}
 
 

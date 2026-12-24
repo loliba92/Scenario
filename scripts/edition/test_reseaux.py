@@ -112,6 +112,19 @@ class FluxTest(unittest.TestCase):
         self.assertEqual(r.creneau_de(utc(17)), "soir")        # 18 h à Paris
         self.assertIsNone(r.creneau_de(utc(4)))                # 5 h
         self.assertEqual(r.creneau_de(utc(12)), "midi")        # 13 h à Paris
+        self.assertEqual(r.creneau_de(utc(14)), "apres-midi")  # 15 h à Paris
+
+    def test_elargit_aux_importantes_et_un_seul_sujet_par_creneau(self):
+        import tempfile
+        from unittest import mock
+        fiche = lambda n, note, theme="": {"id": f"f{n}", "titre": f"Titre {n}", "note": note, "domaine": "international", "theme": theme}
+        tete, large = [fiche(1, 3)], [fiche(1, 3), fiche(2, 4, "Proche-Orient"), fiche(3, 4, "Proche-Orient"), fiche(4, 3), fiche(5, 5)]
+        choix = lambda d, nb: large if nb == r.NB_ELARGI else tete
+        with tempfile.TemporaryDirectory() as t, mock.patch.object(r, "DOSSIER", r.Path(t)), mock.patch.object(r.diff, "choix_du_jour", choix), \
+                mock.patch.object(r, "meilleure_photo", lambda it, dest: dest), mock.patch.object(r, "donnees_image", lambda it: {}), \
+                mock.patch.object(r.a, "proche", lambda *_: False), mock.patch.object(r, "etiquette_de", lambda it: it["theme"]):
+            images = r.generer_images({"genere_le": "2026-12-24", "jours": {}}, lambda d, f, p: f.write_bytes(b"x"), {}, "midi")
+        self.assertEqual([it["id"] for _, it, _ in images], ["f5", "f2", "f1"])
 
     def test_une_erreur_de_generation_ne_bloque_pas_les_autres(self):
         def casse(donnees, sortie, photo=None):
