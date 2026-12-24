@@ -26,6 +26,14 @@ class ContenuTest(unittest.TestCase):
         self.assertIn("+3° depuis hier", pages[1])
         self.assertEqual(m.fiche(c, "2026-12-24", len(pages))["images"], 3)
 
+    def test_les_domaines_restants_tiennent_sur_une_page(self):
+        zone = {"g": -2, "i": "x", "t": "Tempête", "s": 10, "v": 3, "titres": []}
+        autres = [{"id": n, "sens": None, "domaine": n, "titre": f"Nouvelle {n}"} for n in ("Culture", "Tech", "Sport")]
+        c = {"jour": "jeudi 24 décembre", "score": 40, "tuiles": [{"nom": "France", **zone}, {"nom": "Monde", **zone}], "autres": autres}
+        pages = m.pages(c)
+        self.assertEqual(len(pages), 3)
+        self.assertIn("Culture · Tech · Sport", pages[1])
+
 
 if __name__ == "__main__":
     unittest.main()

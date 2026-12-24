@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
-"""Les images « La météo de l'actu » du jour (1080x1350), pour Instagram et Facebook : un carrousel de sept pages au plus.
+"""Les images « La météo de l'actu » du jour (1080x1350), pour Instagram et Facebook : un carrousel de huit pages au plus.
 
 1. l'accroche, la photo de la nouvelle qui pèse le plus (dans son cadre, sans texte dessus) et les températures (France, Monde, trois domaines) ;
 2. une page par zone (France, Monde, puis les trois domaines qui pèsent le plus ce jour-là) : sa température, sa tendance et les
    nouvelles qui la font, inquiétantes et rassurantes. Une nouvelle n'apparaît qu'une fois ; une zone sans nouvelle propre n'a pas de page ;
+   puis une page pour les domaines restants (culture, tech, sport…) : leur nouvelle la plus importante du jour ;
 3. la conclusion : Scénario, « Rien n’est écrit à l’avance. La suite, c’est à vous de l’écrire. »
 
-Chaque photo vient de la banque de photos libres, sinon de l'article, et son crédit ferme le texte de la publication (sans photo lisible : la photo du temps).
+Chaque photo vient de la banque de photos libres, sinon de l'article, et son crédit ferme le texte de la publication (sans photo lisible : le titre seul).
 Fabriquées une fois par jour, au passage du soir, dans assets/social/meteo/ ; les 14 derniers jours sont gardés.
 Le script ne publie rien lui-même : reseaux.py les ajoute au flux, sauf le dimanche (carrousel de la semaine).
 
@@ -30,6 +31,7 @@ import banque_photos  # noqa: E402
 import climat  # noqa: E402
 import climat_page  # noqa: E402
 import reseaux  # noqa: E402
+from pictos_meteo import picto  # noqa: E402
 from typo_fr import fr  # noqa: E402
 
 DOSSIER = ROOT / "assets" / "social" / "meteo"
@@ -52,7 +54,7 @@ def _photo_de_presse(it: dict) -> dict:
 
 def telecharger(c: dict, dossier: Path) -> None:
     """Ajoute à chaque titre sa photo prête à intégrer (`photo`) ; une photo illisible ou trop petite est laissée de côté."""
-    titres = [t for x in c["tuiles"] for t in x["titres"]]
+    titres = [t for x in c["tuiles"] for t in x["titres"]] + c.get("autres", [])
 
     prises: set = set()
     for t in titres:             # d'abord la banque de photos libres, l'une après l'autre : jamais deux fois la même dans un carrousel
@@ -103,6 +105,21 @@ def _nouvelles(domaine: dict, par_id: dict, vus: list[dict]) -> list[dict]:
     return liste
 
 
+def _autres(donnees: dict, cles: list[str], noms: dict, vus: list[dict]) -> list[dict]:
+    """La nouvelle la plus importante des dernières 24 heures pour chaque domaine sans page à lui (culture, tech, sport…)."""
+    liste = []
+    for cle in cles:
+        for it in sorted((i for i in climat.dernieres_24h(donnees) if i.get("domaine") == cle), key=lambda i: -(i.get("note") or 0)):
+            titre = it.get("titre_court") or it.get("titre_fr") or it["titre"]
+            if reseaux.a.sans_sujet(it) or ECARTES.search(titre) or any(v["id"] == it["id"] or _meme_affaire(v["titre"], titre) for v in vus):
+                continue
+            nouvelle = {"id": it["id"], "sens": None, "domaine": noms[cle], "titre": titre, "deces": reseaux.est_hommage(it), **_photo_de_presse(it)}
+            liste.append(nouvelle)
+            vus.append(nouvelle)
+            break
+    return liste
+
+
 def contenu(donnees: dict, histo: dict) -> dict | None:
     """Les chiffres et les titres du jour, les mêmes que sur le site. None s'il manque de la matière."""
     j = donnees["genere_le"]
@@ -114,18 +131,23 @@ def contenu(donnees: dict, histo: dict) -> dict | None:
     par_id = {it["id"]: it for items in donnees["jours"].values() for it in items}
     vus: list[dict] = []
     d = dt.date.fromisoformat(j)
+    tuiles = [{"nom": NOMS.get(c, noms[c]), **{k: domaines[c].get(k) for k in ("g", "i", "t", "s", "v")},
+               "titres": _nouvelles(domaines[c], par_id, vus)} for c in climat_page.tuiles(domaines) if c in domaines]
+    restants = [c for c, _ in climat_page.DOMAINES_METEO if NOMS.get(c, noms[c]) not in {x["nom"] for x in tuiles}]
     return {"jour": f"{JOURS[d.weekday()]} {'1er' if d.day == 1 else d.day} {MOIS[d.month - 1]}", "score": general["score"],
-            "tuiles": [{"nom": NOMS.get(c, noms[c]), **{k: domaines[c].get(k) for k in ("g", "i", "t", "s", "v")},
-                        "titres": _nouvelles(domaines[c], par_id, vus)}
-                       for c in climat_page.tuiles(domaines) if c in domaines]}
+            "tuiles": tuiles, "autres": _autres(donnees, restants, noms, vus)}
 
 
 def _data(chemin: Path, mime: str) -> str:
     return f"data:{mime};base64,{base64.b64encode(chemin.read_bytes()).decode()}"
 
 
+def rang_du_temps(score: int) -> int:
+    return next(i for i, m in enumerate(climat.METEO) if score < m[0])
+
+
 def _couleur(score: int) -> str:
-    return COULEURS[next(i for i, m in enumerate(climat.METEO) if score < m[0])]
+    return COULEURS[rang_du_temps(score)]
 
 
 def pages(c: dict) -> list[str]:
@@ -133,14 +155,12 @@ def pages(c: dict) -> list[str]:
     e = lambda t: html.escape(fr(str(t)))
     # Un titre d'actualité : apostrophes typographiques et mots composés gardés entiers (« États-Unis » ne se coupe pas).
     titre = lambda t: re.sub(r"(\w+(?:-\w+)+)", r'<span style="white-space:nowrap">\1</span>', e(str(t).replace("'", "’")))
-    photo, auteur = climat.photo_meteo(c["score"])
-    temps, logo = _data(ROOT / photo, "image/jpeg"), _data(ROOT / "assets" / "logo.svg", "image/svg+xml")
+    logo = _data(ROOT / "assets" / "logo.svg", "image/svg+xml")
     monde = sorted(c["tuiles"], key=lambda x: x["nom"] != "Monde")     # la une vient du monde, sinon de la France
     une = next((t for x in monde for t in x["titres"] if t.get("photo")), None)
-    fond = une["photo"] if une else temps
     legende = titre(une["titre"]) if une else ""
     # Aucun texte sur une photo (demande du propriétaire, 24 décembre 2026) : la photo est dans son cadre, le texte sur fond uni.
-    cadre = f"border-radius:28px;background:url({fond}) 50% 35%/cover"
+    cadre = f"border-radius:28px;background:url({une['photo']}) 50% 35%/cover" if une else ""
     tete = """<!doctype html><meta charset="utf-8"><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=Inter:wght@500;600;700&display=swap" rel="stylesheet">
 <style>*{box-sizing:border-box;margin:0;padding:0}
 body{width:1080px;height:1350px;overflow:hidden;position:relative;display:flex;flex-direction:column;padding:44px 56px 0;font-family:Inter,sans-serif;color:#fff;background:#0f1624}
@@ -158,13 +178,13 @@ h1{font:900 64px/1.08 Fraunces,serif;letter-spacing:-.5px;text-shadow:0 3px 24px
                 f'<div style="font:700 44px Inter">{e(x["nom"])}</div>'
                 f'<div style="display:flex;align-items:center;justify-content:space-between;height:170px">'
                 f'<span style="font:900 160px/1 Fraunces,serif;letter-spacing:-6px;white-space:nowrap;margin-left:-4px">{x["g"]}°</span>'
-                f'<span style="font-size:96px;line-height:1">{x["i"]}</span></div>'
+                f'{picto(rang_du_temps(x["s"]), 130)}</div>'
                 f'<div data-fit style="font:600 36px Inter;white-space:nowrap;overflow:hidden">{e(x["t"])}</div></div>')
 
     colonnes = "".join(
         f'<div style="flex:1;min-width:0;padding:22px 26px 20px;{"border-left:2px solid #e3e8ef;" if n else ""}">'
         f'<div data-fit style="font:700 32px Inter;white-space:nowrap;overflow:hidden">{e(x["nom"])}</div>'
-        f'<div style="display:flex;align-items:center;gap:14px;margin-top:4px"><span style="font-size:50px">{x["i"]}</span>'
+        f'<div style="display:flex;align-items:center;gap:14px;margin-top:4px">{picto(rang_du_temps(x["s"]), 66, "#8fa3b8", "#2f7fd6")}'
         f'<span style="font:900 80px/1.15 Fraunces,serif;white-space:nowrap;color:{_couleur(x["s"])}">{x["g"]}°</span></div>'
         f'<div data-fit style="font:600 25px Inter;color:#5b6b7d;white-space:nowrap;overflow:hidden">{e(x["t"])}</div></div>'
         for n, x in enumerate(c["tuiles"][2:5]))
@@ -180,14 +200,15 @@ h1{font:900 64px/1.08 Fraunces,serif;letter-spacing:-.5px;text-shadow:0 3px 24px
           f'<p style="margin:12px 0 22px;font:600 32px/1.3 Inter;text-wrap:balance">{legende}</p>'
           f'<div style="display:flex;gap:20px">{"".join(grande(x) for x in c["tuiles"][:2])}</div>'
           + domaines + echelle
-          + f'<div class="pied" style="margin-top:0"><span>L’actu comprise en 1\u00a0seconde</span><b>lesscenarios.fr</b></div>')
+          + f'<div class="pied" style="margin-top:0"><span>L’actualité du jour, en France et dans le monde</span><b>lesscenarios.fr</b></div>')
 
-    fleche = lambda t: ('<span style="color:#1f63c7">▼</span>' if t["sens"] == "off" else '<span style="color:#c93a2e">▲</span>')
+    fleche = lambda t: "" if not t.get("sens") else ('<span style="color:#1f63c7">▼</span>' if t["sens"] == "off" else '<span style="color:#c93a2e">▲</span>')
 
-    def carte(t):                     # même hauteur sur toutes les pages : peu de nouvelles, elles restent en haut
-        return (f'<div style="display:flex;flex:1;min-height:0;max-height:208px;background:#fff;color:#16202e;border-radius:28px;overflow:hidden">'
-                f'<div style="flex:none;width:280px;background:url({t.get("photo") or temps}) 50% 30%/cover"></div>'
+    def carte(t, haut=208):                     # même hauteur sur toutes les pages : peu de nouvelles, elles restent en haut
+        return (f'<div style="display:flex;flex:1;min-height:0;max-height:{haut}px;background:#fff;color:#16202e;border-radius:28px;overflow:hidden">'
+                + (f'<div style="flex:none;width:280px;background:url({t["photo"]}) 50% 30%/cover"></div>' if t.get("photo") else "") +
                 f'<div style="flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;padding:0 26px">'
+                + (f'<div style="margin-bottom:10px;font:700 30px Inter;color:#66758a">{e(t["domaine"])}</div>' if t.get("domaine") else "") +
                 f'<div data-fit style="max-height:196px;overflow:hidden;font:700 44px/1.2 Inter;text-wrap:pretty">{fleche(t)} {titre(t["titre"])}</div>'
                 f'</div></div>')
 
@@ -204,15 +225,23 @@ h1{font:900 64px/1.08 Fraunces,serif;letter-spacing:-.5px;text-shadow:0 3px 24px
                 + f'<div style="display:flex;align-items:center;gap:30px;margin-top:20px;padding:24px 34px;border-radius:32px;background:{_couleur(x["s"])}">'
                 f'<div style="flex:1;min-width:0"><h1 data-fit style="font-size:72px;line-height:1.35;white-space:nowrap;overflow:hidden;text-shadow:none">{e(x["nom"])}</h1>'
                 f'<div style="margin-top:10px;font:600 36px Inter;white-space:nowrap">{e(x["t"])}{e(tendance(x))}</div></div>'
-                f'<span style="font-size:92px;line-height:1">{x["i"]}</span>'
+                f'{picto(rang_du_temps(x["s"]), 124)}'
                 f'<span style="font:900 150px/1 Fraunces,serif;letter-spacing:-5px;white-space:nowrap">{x["g"]}°</span></div>'
                 + f'<div style="flex:1;min-height:0;display:flex;flex-direction:column;gap:16px;margin:20px 0 20px">{"".join(carte(t) for t in x["titres"][:4])}</div>'
                 + pied('<span style="font:600 27px Inter"><span style="color:#7fb2ff">▼</span> inquiète &nbsp; <span style="color:#ff8577">▲</span> rassure</span>').replace('class="pied"', 'class="pied" style="margin-top:0"'))
 
-    zones = [zone(x) for x in c["tuiles"] if len(x["titres"]) >= MIN_PAR_PAGE]
-    trois = (tete + f'<div class="fond" style="height:100%;background-image:linear-gradient(180deg,rgba(8,12,22,.7),rgba(8,12,22,.42) 30%,rgba(8,12,22,.68) 55%,#0f1624 96%),url({temps})"></div>'
-             + marque
-             + '<div style="margin-top:auto;padding-bottom:104px"><h1 style="font-size:132px;line-height:1.1;letter-spacing:-2.5px;margin-left:-4px;white-space:nowrap">Rien n’est écrit<br><em>à l’avance.</em></h1>'
+    def autres():
+        """Les domaines qui n'ont pas leur page : une nouvelle chacun, sur une seule page."""
+        noms = " · ".join(t["domaine"] for t in c.get("autres") or [])
+        return (tete + marque
+                + f'<div style="margin-top:20px;padding:24px 34px;border-radius:32px;background:#5b6b7d"><h1 style="font-size:72px;line-height:1.35;text-shadow:none">Et aussi</h1>'
+                f'<div style="margin-top:10px;font:600 36px Inter">{e(noms)}</div></div>'
+                f'<div style="flex:1;min-height:0;display:flex;flex-direction:column;gap:16px;margin:20px 0 20px">{"".join(carte(t, 290) for t in c["autres"])}</div>'
+                + pied('<span></span>').replace('class="pied"', 'class="pied" style="margin-top:0"'))
+
+    zones = [zone(x) for x in c["tuiles"] if len(x["titres"]) >= MIN_PAR_PAGE] + ([autres()] if len(c.get("autres") or []) >= MIN_PAR_PAGE else [])
+    trois = (tete + marque
+             + '<div style="margin:auto 0"><h1 style="font-size:132px;line-height:1.1;letter-spacing:-2.5px;margin-left:-4px;white-space:nowrap">Rien n’est écrit<br><em>à l’avance.</em></h1>'
              '<p style="margin-top:40px;font:600 44px Inter">La suite, c’est à vous de l’écrire.</p></div>'
              + pied("<span></span>").replace('class="pied"', 'class="pied" style="margin-top:0"'))
     return [un, *zones, trois]
@@ -244,7 +273,7 @@ def fabriquer(contenus: list[str], jour: str) -> list[Path]:
 
 def credits(c: dict) -> str:
     """Les auteurs des photos montrées. Jamais sur les images : cette ligne ferme le texte de la publication (envoi_buffer.py)."""
-    noms = dict.fromkeys(t["source"] for x in c["tuiles"] if len(x["titres"]) >= MIN_PAR_PAGE for t in x["titres"][:4]
+    noms = dict.fromkeys(t["source"] for x in [*c["tuiles"], {"titres": c.get("autres", [])}] if len(x["titres"]) >= MIN_PAR_PAGE for t in x["titres"][:4]
                          if t.get("photo") and t.get("source"))
     return ", ".join(sorted(noms, key=lambda n: " / CC " not in n))        # licence qui exige la mention : en tête, jamais coupée
 
@@ -255,7 +284,7 @@ def fiche(c: dict, jour: str, images: int) -> dict:
     chiffres = ", ".join(f"{x['nom']} {t(x['g'])}" for x in c["tuiles"][:2])
     return {"date": jour, "images": images, "titre": f"La météo de l’actu, {c['jour']}",
             "texte": f"{chiffres}. Le monde va-t-il mieux aujourd’hui\u00a0?\n\nRien n’est écrit à l’avance.",
-            "credit": credits(c), "titres": [t["titre"] for x in c["tuiles"] for t in x["titres"]]}
+            "credit": credits(c), "titres": [t["titre"] for x in c["tuiles"] for t in x["titres"]] + [t["titre"] for t in c.get("autres", [])]}
 
 
 def du_soir(maintenant: dt.datetime) -> bool:

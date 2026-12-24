@@ -75,10 +75,10 @@ def couper(texte: str, maxi: int) -> str:
 
 def message(e: dict, reseau: str, credit: str = "") -> str:
     """Le texte de la publication. Le crédit des photos n'est jamais sur l'image : il ferme le texte, sur sa propre ligne."""
-    fin = {"facebook": f"👉 Lire\u00a0: {e['lien']}", "instagram": "👉 Lien en bio pour tout lire sur lesscenarios.fr",
+    fin = {"facebook": f"Lire\u00a0: {e['lien']}", "instagram": "Lien en bio pour tout lire sur lesscenarios.fr",
            "threads": "lesscenarios.fr"}[reseau]
     if credit:
-        fin += "\n\n" + couper(f"📷 {credit}", 160 if reseau == "threads" else 600)
+        fin += "\n\n" + couper(f"Photos\u00a0: {credit}", 160 if reseau == "threads" else 600)
     corps = f"{e['titre']}\n\n{e['texte']}".strip()
     if e["categorie"] == EDITION and len(corps) + len(fin) + 2 > LIMITES[reseau]:        # Threads : les trois suites se lisent sur les images
         corps = "\n\n".join(p for p in corps.split("\n\n") if not p.startswith("Trois suites possibles"))
@@ -261,7 +261,7 @@ def envoyer_reel(etat: dict, dossier: Path, heure: str, buffer, maintenant: dt.d
     erreurs = [f"Reel {r} : réseau déconnecté dans Buffer" for r in manquants if r not in canaux]
     video = buffer.envoyer_fichier(org, dossier / "reel.mp4")
     for r in [r for r in manquants if r in canaux]:
-        fin = "👉 lesscenarios.fr" if r == "facebook" else "👉 Lien en bio pour tout lire sur lesscenarios.fr"
+        fin = "lesscenarios.fr" if r == "facebook" else "Lien en bio pour tout lire sur lesscenarios.fr"
         for essai in range(4):
             try:
                 note["reseaux"][r] = buffer.programmer(canaux[r], r, f"{couper(fiche['texte'], LIMITES[r] - len(fin) - 2)}\n\n{fin}", [video], quand, reel=True)

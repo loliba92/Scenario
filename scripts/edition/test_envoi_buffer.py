@@ -126,7 +126,7 @@ class EnvoiTest(unittest.TestCase):
             self.assertLessEqual(len(b.message(e, reseau)), maxi)
             avec = b.message(e, reseau, "Le Monde, " * 40)
             self.assertLessEqual(len(avec), maxi)
-            self.assertIn("📷 Le Monde", avec.split("\n")[-1])        # le crédit ferme le texte
+            self.assertIn("Photos\u00a0: Le Monde", avec.split("\n")[-1])        # le crédit ferme le texte
 
 
 if __name__ == "__main__":
