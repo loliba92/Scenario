@@ -508,7 +508,7 @@
    "facteurs": [
     {
      "id": "serbie-apres-les-explosions-moscou-et-les-occidentaux-en-riv",
-     "titre": "L'explosion d'une usine de TNT en Serbie fait 20 morts, la piste russe évoquée",
+     "titre": "Serbie : les habitants de Barić s’organisent après l’explosion dévastatrice",
      "sens": "off",
      "facteur": "avis du modèle",
      "part": 8
@@ -530,7 +530,7 @@
    ],
    "cotes": {
     "off": [
-     "L'explosion d'une usine de TNT en Serbie fait 20 morts, la piste russe évoquée",
+     "Serbie : les habitants de Barić s’organisent après l’explosion dévastatrice",
      "Une frappe de drone en Irak tue au moins quatre personnes alors que l'Iran frappe une base au Koweït",
      "El Niño devrait rester très intense jusqu'en mars 2027 selon l'ONU"
     ],
@@ -543,9 +543,9 @@
    "variation": -7
   },
   "2026-12-23": {
-   "score": 34,
+   "score": 35,
    "etiquette": "Prudence",
-   "nb": 52,
+   "nb": 51,
    "cote": "off",
    "facteurs": [
     {
@@ -578,16 +578,16 @@
     ],
     "on": [
      "SpaceX réussit la double récupération de Starship et de son booster",
-     "Raphaël Glucksmann acte le ralliement d'Amine Kessaci à Marseille pour lutter contre le narcotrafic",
-     "Le Kenya déclare la fin de la première épidémie d'Ebola sur son sol"
+     "Ebola : le Kenya déclare la fin de l’épidémie sur son sol",
+     "Raphaël Glucksmann acte le ralliement d'Amine Kessaci à Marseille pour lutter contre le narcotrafic"
     ]
    },
-   "variation": 22
+   "variation": 23
   },
   "2026-12-24": {
-   "score": 24,
+   "score": 28,
    "etiquette": "Prudence",
-   "nb": 87,
+   "nb": 96,
    "cote": "off",
    "facteurs": [
     {
@@ -598,33 +598,33 @@
      "part": 7
     },
     {
-     "id": "au-pakistan-un-attentat-suicide-fait-au-moins-27-morts-dans-",
-     "titre": "Pakistan : un attentat-suicide lors de funérailles fait au moins 27 morts",
+     "id": "serbie-apres-les-explosions-moscou-et-les-occidentaux-en-riv",
+     "titre": "Serbie : les habitants de Barić s’organisent après l’explosion dévastatrice",
      "sens": "off",
      "facteur": "avis du modèle",
-     "part": 4
+     "part": 5
     },
     {
      "id": "drone-strike-in-iraq-kills-at-least-four-as-iran-hits-kuwait",
      "titre": "Une frappe de drone en Irak tue au moins quatre personnes alors que l'Iran frappe une base au Koweït",
      "sens": "off",
      "facteur": "avis du modèle",
-     "part": 4
+     "part": 3
     }
    ],
    "cotes": {
     "off": [
      "Kiev frappée par la Russie avant une trêve de Noël",
-     "Pakistan : un attentat-suicide lors de funérailles fait au moins 27 morts",
+     "Serbie : les habitants de Barić s’organisent après l’explosion dévastatrice",
      "Une frappe de drone en Irak tue au moins quatre personnes alors que l'Iran frappe une base au Koweït"
     ],
     "on": [
      "Les prix du pétrole chutent après que Trump a exclu une action militaire immédiate contre l'Iran",
-     "EDF et Orano sécurisent l’approvisionnement du parc nucléaire français jusqu’en 2040",
-     "Droits de douane : la Chine et les États-Unis prolongent leur trêve commerciale jusqu'au 10 juillet"
+     "Emmanuel Macron annonce que le Rasonque, nouveau traitement contre le cancer du pancréas, pourrait être disponible \"dès janvier\"",
+     "EDF et Orano sécurisent l’approvisionnement du parc nucléaire français jusqu’en 2040"
     ]
    },
-   "variation": -10
+   "variation": -7
   }
  }
 }

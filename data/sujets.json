@@ -1,7 +1,7 @@
 {
   "version": 2,
   "meta": {
-    "md_sha256": "9ede8fb2d5c41fa64e824de6382811d5adbcbca1bdbdb2185fd7293786fac4d6"
+    "md_sha256": "4a20d0ae121148b69f3d17932a0d13ee1d2a9140793301deaec314ac03059aec"
   },
   "preambule": "# Sujets prioritaires — Scénario\n\nCe fichier pilote le choix des sujets. **Avant l'auto-sélection**, la routine lit ce fichier :\nelle prend le **premier sujet non coché** de la section qui correspond au **registre du jour**,\nle traite (en gardant le format et les restrictions habituelles), puis **coche la case**.\nSi la section du jour est vide ou tout est coché → elle repasse en **auto-sélection normale**.\n\n**Comment l'utiliser :**\n- L'ordre = l'ordre de priorité (le sujet le plus haut est traité en premier).\n- `- [ ]` = à traiter · `- [x]` = déjà publié (la routine coche toute seule).\n- Ajoute / réordonne / supprime des lignes quand tu veux.\n- Une ligne dans « 🔥 Priorité absolue » passe **avant tout**, quel que soit le jour.\n\n> **Règle d'or — ne jamais l'oublier.** Chaque sujet est une **problématique à issue ouverte**, avec **3 scénarios derrière** (favorable / stable / dégradé). L'accroche peut être courte et percutante pour attraper le lecteur, mais la question posée doit **toujours pouvoir se trancher en trois scénarios chiffrés** — sinon, ce n'est pas un sujet pour Scénario.\n\n**Chaque sujet est un DOSSIER** (depuis le 1er octobre 2026) : sous sa ligne, des commentaires étiquetés donnent son\n`id`, son `contexte` (ce qui se passe, à vérifier), son `rationnel` (pourquoi ce sujet, pourquoi l'issue est ouverte),\nses `mots-clés` (de quoi chercher les articles), ses scénarios en brouillon, ses pistes de sources. Quand tu retiens un\nsujet : recopie son `id` exact dans `sujet.origine_id` du brief, lance tes recherches avec ses mots-clés, et vérifie ses\nfaits (jamais recopiés sans confirmation). `python scripts/edition/sujets.py prochain` affiche le dossier du sujet du jour.\n\n---",
   "sections": [
@@ -730,6 +730,58 @@
         {
           "type": "commentaire",
           "texte": "Registre scindé le 12 août (retour utilisateur) : la géopolitique dure (conflits, diplomatie, États) et l'économie mondiale (marchés, monnaies, dette, matières premières) partageaient jusque-là le même slot du lundi, ce qui tassait deux blocs très différents dans une seule file. L'économie mondiale a sa propre section dimanche (voir plus bas) — la case libérée vient de la fusion des deux jours culture (française + internationale) en un seul, samedi. **Règle de classement pour les sujets à cheval sur les deux** (ex. guerres commerciales, tarifs douaniers) : si l'enjeu central est un rapport de force entre États (qui menace qui, qui négocie quoi) → géopolitique/lundi ; si l'enjeu central est un indicateur chiffré ou un marché (prix, taux, dette, cours) → économie/dimanche. Cas tranchés le 12 août à titre d'exemple : \"Guerre commerciale USA-Chine\" reste ici (framing État contre État, guerre froide) ; \"Droits de douane de Trump\" part en économie (contenu réel = batailles judiciaires et chiffres de recettes tarifaires, pas un rapport de force diplomatique). Les vieilles éditions déjà publiées gardent leur tag d'origine (`geopolitique`), jamais retaggées rétroactivement — voir docs/tags.md."
+        },
+        {
+          "type": "sujet",
+          "id": "geopolitique-macron-demande-a-l-iran-de-cesser-ses-actions",
+          "titre": "Macron demande à l'Iran de cesser ses actions hostiles : la tension va-t-elle baisser ?",
+          "question": "La demande d'Emmanuel Macron au président iranien de cesser les actions hostiles contre la France peut-elle aboutir à une désescalade, un statu quo ou une escalade des tensions dans le détroit d'Ormuz ?",
+          "tag": "Géopolitique",
+          "statut": "a_traiter",
+          "validation": "valide",
+          "contexte": "Le 24 décembre 2026, Emmanuel Macron déclare avoir demandé au président iranien Massoud Pezeshkian de cesser 'impérativement' les 'actions hostiles' contre la France, lors d'un entretien téléphonique. Le chef de l'État évoque notamment la situation dans le détroit d'Ormuz, où des tensions persistent. Aucune réponse publique de l'Iran n'est rapportée.",
+          "rationnel": "La question : la demande d'Emmanuel Macron au président iranien Massoud Pezeshkian de cesser les actions hostiles contre la France peut-elle aboutir à une désescalade, un statu quo ou une escalade des tensions dans le détroit d'Ormuz ? L'issue est ouverte car l'Iran n'a pas encore répondu publiquement, et les actions hostiles (notamment dans le détroit d'Ormuz) sont un point de friction récurrent. L'enjeu pour un lecteur français est la sécurité des intérêts français et européens dans une zone stratégique pour le commerce énergétique.",
+          "angle": null,
+          "a_verifier": "Vérifier la réponse officielle de l'Iran, les détails des 'actions hostiles' évoquées, et le contexte des tensions dans le détroit d'Ormuz.",
+          "mots_cles": [
+            "Emmanuel Macron",
+            "Iran",
+            "Massoud Pezeshkian",
+            "détroit d'Ormuz",
+            "actions hostiles",
+            "France"
+          ],
+          "scenarios": {
+            "favorable": "L'Iran accepte de réduire les actions hostiles, ouvrant la voie à une désescalade et à des discussions diplomatiques.",
+            "stable": "L'Iran ne répond pas ou maintient un statu quo, les tensions restent au même niveau sans incident majeur.",
+            "degrade": "L'Iran rejette la demande et intensifie ses actions hostiles, provoquant une crise diplomatique ou militaire dans le détroit d'Ormuz."
+          },
+          "echeance": null,
+          "sources": [
+            {
+              "titre": "Le Monde — Emmanuel Macron dit avoir demandé au président iranien, Massoud Pezeshkian, de faire cesser les « actions hostiles » envers la France",
+              "url": "https://www.lemonde.fr/international/article/2026/12/24/emmanuel-macron-dit-avoir-demande-au-president-iranien-de-faire-cesser-les-actions-hostiles-envers-la-france_6825098_3210.html"
+            },
+            {
+              "titre": "France Info — Emmanuel Macron annonce avoir demandé au président iranien de faire cesser \"impérativement\" les \"actions hostiles\" contre la France",
+              "url": "https://www.franceinfo.fr/monde/iran/emmanuel-macron-annonce-avoir-demande-au-president-iranien-de-faire-cesser-imperativement-les-actions-hostiles-contre-la-france_8342969.html#xtor=RSS-3-[lestitres]"
+            },
+            {
+              "titre": "France 24 — Emmanuel Macron presse le président iranien de faire cesser les \"actions hostiles\" contre la France",
+              "url": "https://www.france24.com/fr/france/20261224-emmanuel-macron-presse-le-pr%C3%A9sident-iranien-de-faire-cesser-les-actions-hostiles-contre-la-france"
+            },
+            {
+              "titre": "20 Minutes — Le président iranien sommé de cesser les « actions hostiles » contre la France, par Emmanuel Macron",
+              "url": "https://www.20minutes.fr/monde/4272012-20261224-president-iranien-somme-cesser-actions-hostiles-contre-france-emmanuel-macron?at_medium=display&at_campaign=149"
+            }
+          ],
+          "origine": "veille",
+          "note": "Origine : flux RSS du 2026-12-24 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 5 média(s) : 20 Minutes, Euractiv, France 24, France Info, Le Monde. Pays : EU, FR. Registre de veille : geopolitique. Score de priorité 54/100 (rang 178). Titre d'origine : « Emmanuel Macron annonce avoir demandé au président iranien de faire cesser \"impérativement\" les \"actions hostiles\" contre la France ». Articles de départ : https://www.lemonde.fr/international/article/2026/12/24/emmanuel-macron-dit-avoir-demande-au-president-iranien-de-faire-cesser-les-actions-hostiles-envers-la-france_6825098_3210.html | https://www.franceinfo.fr/monde/iran/emmanuel-macron-annonce-avoir-demande-au-president-iranien-de-faire-cesser-imperativement-les-actions-hostiles-contre-la-france_8342969.html#xtor=RSS-3-[lestitres] | https://www.france24.com/fr/france/20261224-emmanuel-macron-presse-le-pr%C3%A9sident-iranien-de-faire-cesser-les-actions-hostiles-contre-la-france | https://www.20minutes.fr/monde/4272012-20261224-president-iranien-somme-cesser-actions-hostiles-contre-france-emmanuel-macron?at_medium=display&at_campaign=149. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+          "donnees": null,
+          "ajoute_le": "2026-12-24",
+          "publie_le": null,
+          "edition": null,
+          "enrichi_le": null
         },
         {
           "type": "sujet",
@@ -8009,6 +8061,56 @@
       "titre": "Actualité & politique française — mercredi",
       "jour": "mercredi",
       "entrees": [
+        {
+          "type": "sujet",
+          "id": "actualite-francaise-le-rasonque-contre-le-cancer-du-pancreas-sera-t",
+          "titre": "Le Rasonque contre le cancer du pancréas sera-t-il accessible en France dès janvier 2027 ?",
+          "question": "Le médicament Rasonque (daraxonrasib) contre le cancer du pancréas sera-t-il accessible en France dès janvier 2027, et à quel prix pour la Sécurité sociale ?",
+          "tag": "Actu. française",
+          "statut": "a_traiter",
+          "validation": "valide",
+          "contexte": "Le 22 décembre 2026, une patiente française atteinte d'un cancer du pancréas a saisi la Cour de justice de la République pour accélérer l'accès au Rasonque (daraxonrasib). Ce traitement était autorisé dans l'Union européenne depuis la mi-novembre 2026, mais pas encore en France. Emmanuel Macron a annoncé un accord pour un « accès accéléré » au médicament, qui pourrait être disponible « dès janvier ». Le daraxonrasib fait passer la médiane de survie des patients de six à treize mois.",
+          "rationnel": "La question : le médicament Rasonque (daraxonrasib) contre le cancer du pancréas sera-t-il accessible en France dès janvier 2027, et à quel prix pour la Sécurité sociale ? L'issue est ouverte car le traitement est autorisé dans l'UE depuis novembre 2026 mais pas encore disponible en France, et une patiente a saisi la Cour de justice de la République le 22 décembre pour accélérer l'accès. Le prix élevé du médicament (non précisé dans les articles) et les négociations entre le laboratoire et le Comité économique des produits de santé (CEPS) détermineront le scénario. Pour un lecteur français, l'enjeu est l'accès à un traitement qui double la médiane de survie (de 6 à 13 mois) pour un cancer très agressif, et le coût pour les finances publiques.",
+          "angle": null,
+          "a_verifier": "Prix exact du daraxonrasib annoncé par le laboratoire ; date précise de disponibilité annoncée par Macron ; décision de la Cour de justice de la République ; nombre de patients éligibles en France.",
+          "mots_cles": [
+            "Rasonque",
+            "daraxonrasib",
+            "cancer du pancréas",
+            "accès accéléré",
+            "Emmanuel Macron",
+            "Cour de justice de la République",
+            "CEPS",
+            "prix médicament"
+          ],
+          "scenarios": {
+            "favorable": "Le Rasonque est disponible dès janvier 2027, avec un prix négocié permettant un remboursement intégral par la Sécurité sociale. La France devient un des premiers pays à offrir ce traitement, et des milliers de patients y accèdent rapidement.",
+            "stable": "Le Rasonque est disponible en janvier 2027 mais avec un prix élevé, limitant le remboursement à certains patients (par exemple, stade avancé uniquement). L'accès est partiel, et des négociations se poursuivent pour élargir la prise en charge.",
+            "degrade": "Le Rasonque n'est pas disponible en janvier 2027 en raison de désaccords sur le prix ou de procédures administratives. Les patients doivent attendre plusieurs mois, et la patiente qui a saisi la justice n'obtient pas de décision favorable."
+          },
+          "echeance": null,
+          "sources": [
+            {
+              "titre": "Le Monde — Cancer du pancréas : Emmanuel Macron annonce un accord pour « un accès accéléré » au médicament Rasonque en France",
+              "url": "https://www.lemonde.fr/sante/article/2026/12/24/cancer-du-pancreas-emmanuel-macron-annonce-un-accord-pour-un-acces-accelere-au-medicament-rasonque-en-france_6825113_1651302.html"
+            },
+            {
+              "titre": "Libération — Cancer du pancréas : après la plainte de Valérie Paecht, Emmanuel Macron annonce un accord avec le laboratoire du Rasonque",
+              "url": "https://www.liberation.fr/societe/sante/cancer-du-pancreas-apres-la-plainte-de-valerie-paecht-lexecutif-accentue-sa-pression-sur-le-laboratoire-du-rasonque-20261224_ILXMGW2II5A5FK4TSI5NTQ2LMU/"
+            },
+            {
+              "titre": "France Info — Emmanuel Macron annonce que le Rasonque, nouveau traitement contre le cancer du pancréas, pourrait être disponible \"dès janvier\"",
+              "url": "https://www.franceinfo.fr/sante/cancer/emmanuel-macron-annonce-que-le-rasonque-nouveau-traitement-contre-le-cancer-du-pancreas-pourrait-etre-disponible-des-janvier-apres-l-engagement-du-laboratoire-pour-un-acces-accelere_8343161.html#xtor=RSS-3-[lestitres]"
+            }
+          ],
+          "origine": "veille",
+          "note": "Origine : flux RSS du 2026-12-24 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 6 média(s) : BFM, BFM TV, France Info, Le Monde, Libération, Ouest-France. Pays : FR. Registre de veille : france. Score de priorité 66/100 (rang 34). Titre d'origine : « Emmanuel Macron annonce que le Rasonque, nouveau traitement contre le cancer du pancréas, pourrait être disponible \"dès janvier\" ». Articles de départ : https://www.lemonde.fr/sante/article/2026/12/24/cancer-du-pancreas-emmanuel-macron-annonce-un-accord-pour-un-acces-accelere-au-medicament-rasonque-en-france_6825113_1651302.html | https://www.liberation.fr/societe/sante/cancer-du-pancreas-apres-la-plainte-de-valerie-paecht-lexecutif-accentue-sa-pression-sur-le-laboratoire-du-rasonque-20261224_ILXMGW2II5A5FK4TSI5NTQ2LMU/ | https://www.franceinfo.fr/sante/cancer/emmanuel-macron-annonce-que-le-rasonque-nouveau-traitement-contre-le-cancer-du-pancreas-pourrait-etre-disponible-des-janvier-apres-l-engagement-du-laboratoire-pour-un-acces-accelere_8343161.html#xtor=RSS-3-[lestitres]. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+          "donnees": null,
+          "ajoute_le": "2026-12-24",
+          "publie_le": null,
+          "edition": null,
+          "enrichi_le": null
+        },
         {
           "type": "sujet",
           "id": "actualite-francaise-loi-de-finances-de-fin-de-gestion-2026-le",
