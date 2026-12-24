@@ -1,5 +1,5 @@
 {
-  "mis_a_jour": "2026-12-23",
+  "mis_a_jour": "2026-12-24",
   "pages": [
     {
       "url": "https://lesscenarios.fr/",
@@ -84,11 +84,11 @@
     {
       "url": "https://lesscenarios.fr/archives/2026-12-22.html",
       "verdict": "NEUTRAL",
-      "etat": "Google ne reconnaît pas cette URL",
-      "derniere_exploration": null,
+      "etat": "Explorée, actuellement non indexée",
+      "derniere_exploration": "2026-12-24T01:28:30Z",
       "canonique_google": null,
       "canonique_declaree": null,
-      "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
+      "robots": "ALLOWED",
       "indexation": "INDEXING_STATE_UNSPECIFIED"
     },
     {
@@ -223,7 +223,13 @@
     },
     {
       "url": "https://lesscenarios.fr/archives/2026-12-08.html",
-      "erreur": "Erreur API (500) sur https://searchconsole.googleapis.com/v1/urlInspection/index:inspect : Internal error encountered."
+      "verdict": "NEUTRAL",
+      "etat": "Google ne reconnaît pas cette URL",
+      "derniere_exploration": null,
+      "canonique_google": null,
+      "canonique_declaree": null,
+      "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
+      "indexation": "INDEXING_STATE_UNSPECIFIED"
     },
     {
       "url": "https://lesscenarios.fr/archives/2026-12-07.html",
@@ -247,7 +253,13 @@
     },
     {
       "url": "https://lesscenarios.fr/archives/2026-12-05.html",
-      "erreur": "Erreur API (500) sur https://searchconsole.googleapis.com/v1/urlInspection/index:inspect : Internal error encountered."
+      "verdict": "PASS",
+      "etat": "Envoyée et indexée",
+      "derniere_exploration": "2026-12-07T06:47:02Z",
+      "canonique_google": "https://lesscenarios.fr/archives/2026-12-05.html",
+      "canonique_declaree": "https://lesscenarios.fr/archives/2026-12-05.html",
+      "robots": "ALLOWED",
+      "indexation": "INDEXING_ALLOWED"
     },
     {
       "url": "https://lesscenarios.fr/archives/2026-12-04.html",
@@ -256,6 +268,226 @@
       "derniere_exploration": "2026-12-04T15:44:38Z",
       "canonique_google": "https://lesscenarios.fr/archives/2026-12-04.html",
       "canonique_declaree": "https://lesscenarios.fr/archives/2026-12-04.html",
+      "robots": "ALLOWED",
+      "indexation": "INDEXING_ALLOWED"
+    },
+    {
+      "url": "https://lesscenarios.fr/dossiers/asie.html",
+      "verdict": "PASS",
+      "etat": "Envoyée et indexée",
+      "derniere_exploration": "2026-12-17T14:13:58Z",
+      "canonique_google": "https://lesscenarios.fr/dossiers/asie.html",
+      "canonique_declaree": "https://lesscenarios.fr/dossiers/asie.html",
+      "robots": "ALLOWED",
+      "indexation": "INDEXING_ALLOWED"
+    },
+    {
+      "url": "https://lesscenarios.fr/dossiers/autres-sports.html",
+      "verdict": "PASS",
+      "etat": "Envoyée et indexée",
+      "derniere_exploration": "2026-12-19T16:19:18Z",
+      "canonique_google": "https://lesscenarios.fr/dossiers/autres-sports.html",
+      "canonique_declaree": "https://lesscenarios.fr/dossiers/autres-sports.html",
+      "robots": "ALLOWED",
+      "indexation": "INDEXING_ALLOWED"
+    },
+    {
+      "url": "https://lesscenarios.fr/dossiers/budget-de-la-france.html",
+      "verdict": "PASS",
+      "etat": "Envoyée et indexée",
+      "derniere_exploration": "2026-12-19T11:29:42Z",
+      "canonique_google": "https://lesscenarios.fr/dossiers/budget-de-la-france.html",
+      "canonique_declaree": "https://lesscenarios.fr/dossiers/budget-de-la-france.html",
+      "robots": "ALLOWED",
+      "indexation": "INDEXING_ALLOWED"
+    },
+    {
+      "url": "https://lesscenarios.fr/dossiers/cinema-et-series.html",
+      "verdict": "PASS",
+      "etat": "Envoyée et indexée",
+      "derniere_exploration": "2026-12-17T16:01:25Z",
+      "canonique_google": "https://lesscenarios.fr/dossiers/cinema-et-series.html",
+      "canonique_declaree": "https://lesscenarios.fr/dossiers/cinema-et-series.html",
+      "robots": "ALLOWED",
+      "indexation": "INDEXING_ALLOWED"
+    },
+    {
+      "url": "https://lesscenarios.fr/dossiers/climat-et-meteo.html",
+      "verdict": "PASS",
+      "etat": "Envoyée et indexée",
+      "derniere_exploration": "2026-12-18T15:34:19Z",
+      "canonique_google": "https://lesscenarios.fr/dossiers/climat-et-meteo.html",
+      "canonique_declaree": "https://lesscenarios.fr/dossiers/climat-et-meteo.html",
+      "robots": "ALLOWED",
+      "indexation": "INDEXING_ALLOWED"
+    },
+    {
+      "url": "https://lesscenarios.fr/dossiers/cybersecurite.html",
+      "verdict": "PASS",
+      "etat": "Envoyée et indexée",
+      "derniere_exploration": "2026-12-17T15:24:04Z",
+      "canonique_google": "https://lesscenarios.fr/dossiers/cybersecurite.html",
+      "canonique_declaree": "https://lesscenarios.fr/dossiers/cybersecurite.html",
+      "robots": "ALLOWED",
+      "indexation": "INDEXING_ALLOWED"
+    },
+    {
+      "url": "https://lesscenarios.fr/dossiers/energie-et-nucleaire.html",
+      "verdict": "PASS",
+      "etat": "Envoyée et indexée",
+      "derniere_exploration": "2026-12-17T16:01:25Z",
+      "canonique_google": "https://lesscenarios.fr/dossiers/energie-et-nucleaire.html",
+      "canonique_declaree": "https://lesscenarios.fr/dossiers/energie-et-nucleaire.html",
+      "robots": "ALLOWED",
+      "indexation": "INDEXING_ALLOWED"
+    },
+    {
+      "url": "https://lesscenarios.fr/dossiers/epidemie-ebola-en-rdc.html",
+      "verdict": "PASS",
+      "etat": "Envoyée et indexée",
+      "derniere_exploration": "2026-12-21T15:45:29Z",
+      "canonique_google": "https://lesscenarios.fr/dossiers/epidemie-ebola-en-rdc.html",
+      "canonique_declaree": "https://lesscenarios.fr/dossiers/epidemie-ebola-en-rdc.html",
+      "robots": "ALLOWED",
+      "indexation": "INDEXING_ALLOWED"
+    },
+    {
+      "url": "https://lesscenarios.fr/dossiers/espace-et-astronomie.html",
+      "verdict": "PASS",
+      "etat": "Envoyée et indexée",
+      "derniere_exploration": "2026-12-18T19:47:52Z",
+      "canonique_google": "https://lesscenarios.fr/dossiers/espace-et-astronomie.html",
+      "canonique_declaree": "https://lesscenarios.fr/dossiers/espace-et-astronomie.html",
+      "robots": "ALLOWED",
+      "indexation": "INDEXING_ALLOWED"
+    },
+    {
+      "url": "https://lesscenarios.fr/dossiers/extreme-droite-en-europe.html",
+      "verdict": "PASS",
+      "etat": "Envoyée et indexée",
+      "derniere_exploration": "2026-12-18T09:51:46Z",
+      "canonique_google": "https://lesscenarios.fr/dossiers/extreme-droite-en-europe.html",
+      "canonique_declaree": "https://lesscenarios.fr/dossiers/extreme-droite-en-europe.html",
+      "robots": "ALLOWED",
+      "indexation": "INDEXING_ALLOWED"
+    },
+    {
+      "url": "https://lesscenarios.fr/dossiers/football.html",
+      "verdict": "PASS",
+      "etat": "Envoyée et indexée",
+      "derniere_exploration": "2026-12-23T14:21:26Z",
+      "canonique_google": "https://lesscenarios.fr/dossiers/football.html",
+      "canonique_declaree": "https://lesscenarios.fr/dossiers/football.html",
+      "robots": "ALLOWED",
+      "indexation": "INDEXING_ALLOWED"
+    },
+    {
+      "url": "https://lesscenarios.fr/dossiers/intelligence-artificielle.html",
+      "verdict": "PASS",
+      "etat": "Envoyée et indexée",
+      "derniere_exploration": "2026-12-17T14:31:44Z",
+      "canonique_google": "https://lesscenarios.fr/dossiers/intelligence-artificielle.html",
+      "canonique_declaree": "https://lesscenarios.fr/dossiers/intelligence-artificielle.html",
+      "robots": "ALLOWED",
+      "indexation": "INDEXING_ALLOWED"
+    },
+    {
+      "url": "https://lesscenarios.fr/dossiers/jeux-video.html",
+      "verdict": "PASS",
+      "etat": "Envoyée et indexée",
+      "derniere_exploration": "2026-12-23T10:41:04Z",
+      "canonique_google": "https://lesscenarios.fr/dossiers/jeux-video.html",
+      "canonique_declaree": "https://lesscenarios.fr/dossiers/jeux-video.html",
+      "robots": "ALLOWED",
+      "indexation": "INDEXING_ALLOWED"
+    },
+    {
+      "url": "https://lesscenarios.fr/dossiers/livres-et-theatre.html",
+      "verdict": "PASS",
+      "etat": "Envoyée et indexée",
+      "derniere_exploration": "2026-12-18T15:11:40Z",
+      "canonique_google": "https://lesscenarios.fr/dossiers/livres-et-theatre.html",
+      "canonique_declaree": "https://lesscenarios.fr/dossiers/livres-et-theatre.html",
+      "robots": "ALLOWED",
+      "indexation": "INDEXING_ALLOWED"
+    },
+    {
+      "url": "https://lesscenarios.fr/dossiers/mouvement-lyceen.html",
+      "verdict": "PASS",
+      "etat": "Envoyée et indexée",
+      "derniere_exploration": "2026-12-21T19:56:38Z",
+      "canonique_google": "https://lesscenarios.fr/dossiers/mouvement-lyceen.html",
+      "canonique_declaree": "https://lesscenarios.fr/dossiers/mouvement-lyceen.html",
+      "robots": "ALLOWED",
+      "indexation": "INDEXING_ALLOWED"
+    },
+    {
+      "url": "https://lesscenarios.fr/dossiers/musique.html",
+      "verdict": "PASS",
+      "etat": "Envoyée et indexée",
+      "derniere_exploration": "2026-12-18T19:01:09Z",
+      "canonique_google": "https://lesscenarios.fr/dossiers/musique.html",
+      "canonique_declaree": "https://lesscenarios.fr/dossiers/musique.html",
+      "robots": "ALLOWED",
+      "indexation": "INDEXING_ALLOWED"
+    },
+    {
+      "url": "https://lesscenarios.fr/dossiers/presidentielle-2027.html",
+      "verdict": "PASS",
+      "etat": "Envoyée et indexée",
+      "derniere_exploration": "2026-12-18T19:07:21Z",
+      "canonique_google": "https://lesscenarios.fr/dossiers/presidentielle-2027.html",
+      "canonique_declaree": "https://lesscenarios.fr/dossiers/presidentielle-2027.html",
+      "robots": "ALLOWED",
+      "indexation": "INDEXING_ALLOWED"
+    },
+    {
+      "url": "https://lesscenarios.fr/dossiers/proche-orient.html",
+      "verdict": "PASS",
+      "etat": "Envoyée et indexée",
+      "derniere_exploration": "2026-12-18T19:47:52Z",
+      "canonique_google": "https://lesscenarios.fr/dossiers/proche-orient.html",
+      "canonique_declaree": "https://lesscenarios.fr/dossiers/proche-orient.html",
+      "robots": "ALLOWED",
+      "indexation": "INDEXING_ALLOWED"
+    },
+    {
+      "url": "https://lesscenarios.fr/dossiers/reseaux-sociaux.html",
+      "verdict": "PASS",
+      "etat": "Envoyée et indexée",
+      "derniere_exploration": "2026-12-18T07:22:05Z",
+      "canonique_google": "https://lesscenarios.fr/dossiers/reseaux-sociaux.html",
+      "canonique_declaree": "https://lesscenarios.fr/dossiers/reseaux-sociaux.html",
+      "robots": "ALLOWED",
+      "indexation": "INDEXING_ALLOWED"
+    },
+    {
+      "url": "https://lesscenarios.fr/dossiers/television.html",
+      "verdict": "PASS",
+      "etat": "Envoyée et indexée",
+      "derniere_exploration": "2026-12-18T19:44:30Z",
+      "canonique_google": "https://lesscenarios.fr/dossiers/television.html",
+      "canonique_declaree": "https://lesscenarios.fr/dossiers/television.html",
+      "robots": "ALLOWED",
+      "indexation": "INDEXING_ALLOWED"
+    },
+    {
+      "url": "https://lesscenarios.fr/dossiers/trump-et-etats-unis.html",
+      "verdict": "PASS",
+      "etat": "Envoyée et indexée",
+      "derniere_exploration": "2026-12-19T12:20:01Z",
+      "canonique_google": "https://lesscenarios.fr/dossiers/trump-et-etats-unis.html",
+      "canonique_declaree": "https://lesscenarios.fr/dossiers/trump-et-etats-unis.html",
+      "robots": "ALLOWED",
+      "indexation": "INDEXING_ALLOWED"
+    },
+    {
+      "url": "https://lesscenarios.fr/dossiers/ukraine-et-russie.html",
+      "verdict": "PASS",
+      "etat": "Envoyée et indexée",
+      "derniere_exploration": "2026-12-19T16:50:43Z",
+      "canonique_google": "https://lesscenarios.fr/dossiers/ukraine-et-russie.html",
+      "canonique_declaree": "https://lesscenarios.fr/dossiers/ukraine-et-russie.html",
       "robots": "ALLOWED",
       "indexation": "INDEXING_ALLOWED"
     }
