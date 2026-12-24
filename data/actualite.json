@@ -136,22 +136,21 @@
     "note": 4,
     "image": "https://www.franceinfo.fr/pictures/N1dov1UfvVigkE_ZTu39dLokdEI/0x312:5992x3682/432x243/filters:format(jpg)/2026/12/23/6b2c4a1332bf3292420837.jpg",
     "image_source": "France Info",
+    "titre_fr": "Ukraine : la trêve de Noël débute après une journée de bombardements russes massifs",
+    "titre_court": "Trêve de Noël en Ukraine après des bombardements",
+    "en_clair": "La trêve de Noël entre la Russie et l'Ukraine a débuté après une journée de bombardements russes massifs. Les observateurs internationaux restent prudents sur le respect de ce cessez-le-feu de deux jours.",
+    "matiere_modele": "international",
+    "theme": "Ukraine et Russie",
+    "theme_origine": "modele",
     "importance": "haute",
     "une": false,
-    "titre_fr": "Ukraine : la trêve de Noël débute après une journée de bombardements russes massifs",
-    "en_clair": "La trêve de Noël entre la Russie et l'Ukraine a débuté après une journée de bombardements russes massifs. Les observateurs internationaux restent prudents sur le respect de ce cessez-le-feu de deux jours.",
-    "titre_court": "Trêve de Noël en Ukraine après des bombardements",
-    "matiere_modele": "international",
     "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
      "force": 2,
      "importance": 92
-    },
-    "theme_v": 3,
-    "theme": "Ukraine et Russie",
-    "theme_origine": "modele"
+    }
    },
    {
     "id": "spacex-says-it-slowed-starlink-in-ukraine-over-unauthorized-",
@@ -203,16 +202,15 @@
     "note": 4,
     "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/1a33/live/2a8196d0-ff6d-11f1-857b-116d6e26972c.jpg",
     "image_source": "BBC News",
-    "importance": "haute",
-    "une": false,
     "titre_fr": "SpaceX dit avoir ralenti Starlink en Ukraine pour usage non autorisé par des drones",
-    "en_clair": "SpaceX, l'entreprise d'Elon Musk, a ralenti son service Starlink en Ukraine, invoquant une utilisation non autorisée par des drones. Kiev affirme n'avoir jamais été informée d'un tel manquement au contrat.",
     "titre_court": "SpaceX a ralenti Starlink en Ukraine",
+    "en_clair": "SpaceX, l'entreprise d'Elon Musk, a ralenti son service Starlink en Ukraine, invoquant une utilisation non autorisée par des drones. Kiev affirme n'avoir jamais été informée d'un tel manquement au contrat.",
     "matiere_modele": "tech-numerique",
-    "doublon_de": "guerre-en-ukraine-spacex-reconna-t-avoir-restreint-l-utilisa",
-    "theme_v": 3,
     "theme": "Ukraine et Russie",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "doublon_de": "guerre-en-ukraine-spacex-reconna-t-avoir-restreint-l-utilisa",
+    "importance": "haute",
+    "une": false
    },
    {
     "id": "edito-dates-de-l-election-presidentielle-emmanuel-macron-ava",
@@ -265,15 +263,14 @@
     "image": "https://www.rapporteur.com/content/uploads/2026/12/GettyImages-2188269047.jpg",
     "image_source": "Euractiv",
     "titre_fr": "L'élection présidentielle française avancée aux 11 et 25 avril",
+    "titre_court": "Présidentielle avancée aux 11 et 25 avril",
+    "en_clair": "Les dates de l'élection présidentielle française ont été avancées aux 11 et 25 avril. Ce changement vise à éviter que le second tour n'ait lieu le lendemain des manifestations du 1er mai.",
+    "matiere_modele": "politique-institutions",
     "theme": "Présidentielle 2027",
     "theme_origine": "modele",
-    "theme_v": 3,
     "doublon_de": "presidentielle-2027-les-dates-de-l-election-avancees-aux-11-",
     "importance": "haute",
-    "une": false,
-    "en_clair": "Les dates de l'élection présidentielle française ont été avancées aux 11 et 25 avril. Ce changement vise à éviter que le second tour n'ait lieu le lendemain des manifestations du 1er mai.",
-    "titre_court": "Présidentielle avancée aux 11 et 25 avril",
-    "matiere_modele": "politique-institutions"
+    "une": false
    },
    {
     "id": "zelensky-propose-de-prolonger-la-treve-de-noel-sans-interrup",
@@ -476,17 +473,16 @@
     "note": 3,
     "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/31e9/live/b5fc1c30-feff-11f1-83aa-1be806eb3ef7.jpg",
     "image_source": "BBC World",
-    "importance": "haute",
-    "une": false,
-    "domaine_revu": true,
     "titre_fr": "Clint Eastwood, le géant du cinéma qui tourna « Invictus », est décédé",
-    "en_clair": "L'acteur et réalisateur Clint Eastwood est mort à 96 ans, de causes naturelles. Il laisse une œuvre immense qui a marqué l'histoire du cinéma américain.",
     "titre_court": "Clint Eastwood, géant du cinéma, est mort",
+    "en_clair": "L'acteur et réalisateur Clint Eastwood est mort à 96 ans, de causes naturelles. Il laisse une œuvre immense qui a marqué l'histoire du cinéma américain.",
     "matiere_modele": "culture-divertissement",
-    "doublon_de": "clint-eastwood-legende-du-cinema-americain-est-mort-a-l-age-",
-    "theme_v": 3,
     "theme": "Cinéma et séries",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "domaine_revu": true,
+    "doublon_de": "clint-eastwood-legende-du-cinema-americain-est-mort-a-l-age-",
+    "importance": "haute",
+    "une": false
    },
    {
     "id": "hezbollah-supporters-disrupt-beirut-airport-access-as-protes",
@@ -649,16 +645,15 @@
     "note": 4,
     "image": "https://i.guim.co.uk/img/media/f7dc7d9310ae1e8759de2d42ccda5097c43a7a22/376_0_3945_3156/master/3945.jpg?width=140&quality=85&auto=format&fit=max&s=ff5272e82085e24b6fdf49ddc094a4e0",
     "image_source": "The Guardian",
-    "importance": "haute",
-    "une": false,
     "titre_fr": "L'ancienne Première ministre du Bangladesh Sheikh Hasina prévoit de rentrer d'exil",
-    "en_clair": "L'ancienne Première ministre du Bangladesh, Sheikh Hasina, prévoit de rentrer d'exil en Inde le 26 décembre. Condamnée à mort par contumace, elle appelle ses partisans à l'accueillir à la frontière.",
     "titre_court": "Sheikh Hasina prévoit de rentrer au Bangladesh",
+    "en_clair": "L'ancienne Première ministre du Bangladesh, Sheikh Hasina, prévoit de rentrer d'exil en Inde le 26 décembre. Condamnée à mort par contumace, elle appelle ses partisans à l'accueillir à la frontière.",
     "matiere_modele": "international",
-    "doublon_de": "sheikh-hasina-has-finalised-date-route-of-her-bangladesh-hom",
-    "theme_v": 3,
     "theme": "Asie",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "doublon_de": "sheikh-hasina-has-finalised-date-route-of-her-bangladesh-hom",
+    "importance": "haute",
+    "une": false
    },
    {
     "id": "le-bilan-de-la-coulee-de-boue-dans-les-andes-au-perou-s-alou",
@@ -705,16 +700,15 @@
     "note": 2,
     "image": "https://s.france24.com/media/display/eec85b14-ff59-11f1-9610-93f4f5b28d02/w:1024/p:16x9/8cff5a6b79f5904328181e326250e21055287742.jpg",
     "image_source": "France 24",
+    "titre_fr": "Pérou : le bilan de la coulée de boue dans les Andes s'alourdit à 61 morts",
+    "titre_court": "Coulée de boue au Pérou : 61 morts",
+    "en_clair": "Le bilan de la coulée de boue survenue dans les Andes péruviennes est passé à 61 morts et 60 disparus. Cette catastrophe a été provoquée par des pluies torrentielles liées au phénomène El Niño.",
+    "matiere_modele": "sciences-environnement",
     "theme": "Climat et météo",
     "theme_origine": "modele",
-    "theme_v": 3,
     "doublon_de": "at-least-31-dead-in-new-peru-mudslide-linked-to-el-ni-o",
     "importance": "normale",
-    "une": false,
-    "titre_fr": "Pérou : le bilan de la coulée de boue dans les Andes s'alourdit à 61 morts",
-    "en_clair": "Le bilan de la coulée de boue survenue dans les Andes péruviennes est passé à 61 morts et 60 disparus. Cette catastrophe a été provoquée par des pluies torrentielles liées au phénomène El Niño.",
-    "titre_court": "Coulée de boue au Pérou : 61 morts",
-    "matiere_modele": "sciences-environnement"
+    "une": false
    },
    {
     "id": "les-etats-unis-et-la-chine-prolongent-la-treve-sur-les-droit",
@@ -765,16 +759,15 @@
     "note": 4,
     "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/85d9/live/ed059a40-ff2b-11f1-98a3-c1a7b2fcc972.jpg",
     "image_source": "BBC News",
-    "importance": "haute",
-    "une": false,
     "titre_fr": "Les États-Unis et la Chine prolongent leur trêve commerciale de six mois",
-    "en_clair": "Les États-Unis et la Chine ont accepté de prolonger leur trêve sur les droits de douane de six mois, jusqu'en juillet. Cette décision intervient alors que Washington envisage de durcir ses restrictions sur les puces électroniques.",
     "titre_court": "Trêve commerciale prolongée entre États-Unis et Chine",
+    "en_clair": "Les États-Unis et la Chine ont accepté de prolonger leur trêve sur les droits de douane de six mois, jusqu'en juillet. Cette décision intervient alors que Washington envisage de durcir ses restrictions sur les puces électroniques.",
     "matiere_modele": "economie-entreprises",
-    "doublon_de": "droits-de-douane-la-chine-et-les-etats-unis-prolongent-leur-",
-    "theme_v": 3,
     "theme": "Trump et États-Unis",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "doublon_de": "droits-de-douane-la-chine-et-les-etats-unis-prolongent-leur-",
+    "importance": "haute",
+    "une": false
    },
    {
     "id": "jackman-s-top-reads-a-year-full-of-heart-a-personal-best-and",
@@ -1032,17 +1025,16 @@
     "note": 3,
     "image": "https://cdn.slate.fr/uploads/store/story_274274/original_274274.jpg",
     "image_source": "Slate.fr",
-    "importance": "normale",
-    "une": false,
-    "domaine_revu": true,
     "titre_fr": "Clint Eastwood, acteur et réalisateur à la carrière hors norme, est mort",
-    "en_clair": "Clint Eastwood est mort à 96 ans, après une carrière exceptionnelle de près de sept décennies. Il a tourné son dernier film à 93 ans et connu son plus gros succès à 84 ans.",
     "titre_court": "Clint Eastwood, carrière hors norme, est mort",
+    "en_clair": "Clint Eastwood est mort à 96 ans, après une carrière exceptionnelle de près de sept décennies. Il a tourné son dernier film à 93 ans et connu son plus gros succès à 84 ans.",
     "matiere_modele": "culture-divertissement",
-    "doublon_de": "clint-eastwood-legende-du-cinema-americain-est-mort-a-l-age-",
-    "theme_v": 3,
     "theme": "Cinéma et séries",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "domaine_revu": true,
+    "doublon_de": "clint-eastwood-legende-du-cinema-americain-est-mort-a-l-age-",
+    "importance": "normale",
+    "une": false
    },
    {
     "id": "how-ancient-mesopotamians-built-the-world-s-first-trade-netw",
@@ -1333,22 +1325,22 @@
     "note": 2,
     "image": "https://www.ansa.it/webimages/img_457x/2026/12/23/5ef23a86f60ea576ca3ad6b758581357.jpg",
     "image_source": "ANSA (Italie, en anglais)",
+    "titre_fr": "Naufrage de migrants à Lampedusa : le bilan monte à 21 morts",
+    "titre_court": "Naufrage à Lampedusa : 21 morts",
+    "en_clair": "Le bilan du naufrage d'un bateau de migrants au large de Lampedusa est monté à 21 morts après la découverte du corps d'un homme. Ce drame soulève une fois de plus la question de la sécurité en Méditerranée.",
+    "matiere_modele": "international",
+    "theme_origine": "modele",
+    "theme": "",
+    "theme_v": 3,
     "importance": "normale",
     "une": false,
-    "titre_fr": "Naufrage de migrants à Lampedusa : le bilan monte à 21 morts",
-    "en_clair": "Le bilan du naufrage d'un bateau de migrants au large de Lampedusa est monté à 21 morts après la découverte du corps d'un homme. Ce drame soulève une fois de plus la question de la sécurité en Méditerranée.",
-    "titre_court": "Naufrage à Lampedusa : 21 morts",
-    "matiere_modele": "international",
     "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
      "force": 3,
      "importance": 16
-    },
-    "theme_v": 3,
-    "theme": "",
-    "theme_origine": "modele"
+    }
    },
    {
     "id": "ukraine-scores-first-successful-strike-on-russian-target-usi",
@@ -1394,16 +1386,15 @@
     "note": 4,
     "image": "https://www.theglobeandmail.com/resizer/v2/F2MYRUC2PVDZRNN5RO6EVC6HMU.jpg?auth=07d01afce5f4b3380160439bf0b25deb075a6e8ae4b00869b4a5cef2b67c2d42&smart=true&width=1242&height=828",
     "image_source": "The Globe and Mail (Canada)",
-    "importance": "haute",
-    "une": false,
     "titre_fr": "Ukraine : première frappe réussie contre une cible russe avec un missile balistique fabriqué localement",
-    "en_clair": "L'Ukraine a mené avec succès sa première frappe contre une cible russe en utilisant un missile balistique de fabrication locale, le FP-7. Le président Zelensky salue cette avancée majeure pour la défense du pays.",
     "titre_court": "Première frappe ukrainienne avec un missile local",
+    "en_clair": "L'Ukraine a mené avec succès sa première frappe contre une cible russe en utilisant un missile balistique de fabrication locale, le FP-7. Le président Zelensky salue cette avancée majeure pour la défense du pays.",
     "matiere_modele": "international",
-    "doublon_de": "ukraine-hit-first-russian-target-with-homegrown-ballistic-mi",
-    "theme_v": 3,
     "theme": "Ukraine et Russie",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "doublon_de": "ukraine-hit-first-russian-target-with-homegrown-ballistic-mi",
+    "importance": "haute",
+    "une": false
    },
    {
     "id": "iran-syrie-et-netanyahou-ce-qu-il-faut-retenir-de-la-rencont",
@@ -1505,16 +1496,15 @@
     "note": 4,
     "image": "https://img.haarets.co.il/bs/000001a2-a05d-dba8-a5f6-addf36670000/9a/64/72172bda4b84a5d8533083d4bae7/570816.jpg?width=108&height=81",
     "image_source": "Haaretz (Israël)",
-    "importance": "haute",
-    "une": false,
     "titre_fr": "Trump exclut une offensive immédiate contre l'Iran après sa rencontre avec le Premier ministre israélien",
-    "en_clair": "Le président américain Donald Trump a rencontré le nouveau Premier ministre israélien Gadi Eisenkot et a exclu tout projet d'offensive conjointe immédiate contre l'Iran. Il a également indiqué que l'aide militaire américaine à Israël ne serait pas maintenue.",
     "titre_court": "Trump exclut une offensive immédiate en Iran",
+    "en_clair": "Le président américain Donald Trump a rencontré le nouveau Premier ministre israélien Gadi Eisenkot et a exclu tout projet d'offensive conjointe immédiate contre l'Iran. Il a également indiqué que l'aide militaire américaine à Israël ne serait pas maintenue.",
     "matiere_modele": "international",
-    "doublon_de": "oil-prices-drop-about-3-after-trump-rules-out-immediate-mili",
-    "theme_v": 3,
     "theme": "Proche-Orient",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "doublon_de": "oil-prices-drop-about-3-after-trump-rules-out-immediate-mili",
+    "importance": "haute",
+    "une": false
    },
    {
     "id": "guerre-en-ukraine-l-europe-juge-que-la-treve-de-noel-est-une",
@@ -1552,22 +1542,21 @@
     "note": 4,
     "image": "https://io-fsly-bfmtv.cdn.nextradiotv.com/vabv3kXwq-UKooBXtElpj2dVJzQ=/0x0:768x432/800x0/images/Des-soldats-ukrainiens-a-Severodonetsk-dans-la-region-du-Donbass-le-7-avril-2022-dans-l-est-de-l-Ukraine-1388583.jpg",
     "image_source": "BFM TV",
+    "titre_fr": "L'Europe juge que la trêve de Noël en Ukraine est une occasion unique pour une paix durable",
+    "titre_court": "L'Europe voit une chance de paix en Ukraine",
+    "en_clair": "Les présidents de la Commission et du Conseil européens, ainsi que plusieurs pays, appellent à un cessez-le-feu complet en Ukraine. Cette trêve de Noël est présentée comme une opportunité pour construire une paix plus durable.",
+    "matiere_modele": "international",
+    "theme": "Ukraine et Russie",
+    "theme_origine": "modele",
     "importance": "haute",
     "une": false,
-    "titre_fr": "L'Europe juge que la trêve de Noël en Ukraine est une occasion unique pour une paix durable",
-    "en_clair": "Les présidents de la Commission et du Conseil européens, ainsi que plusieurs pays, appellent à un cessez-le-feu complet en Ukraine. Cette trêve de Noël est présentée comme une opportunité pour construire une paix plus durable.",
-    "titre_court": "L'Europe voit une chance de paix en Ukraine",
-    "matiere_modele": "international",
     "climat_ia": true,
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
      "force": 2,
      "importance": 8
-    },
-    "theme_v": 3,
-    "theme": "Ukraine et Russie",
-    "theme_origine": "modele"
+    }
    },
    {
     "id": "cathedrales-abbayes-ou-chapelles-le-palmares-des-80-eglises-",
@@ -1727,55 +1716,6 @@
     }
    },
    {
-    "id": "une-attaque-qu-il-faut-repousser-frankfurter-allgemeine-zeit",
-    "titre": "Une attaque qu'il faut repousser | Frankfurter Allgemeine Zeitung - Allemagne",
-    "domaine": "economie-entreprises",
-    "score": 65.8,
-    "medias": [
-     "Banque centrale européenne",
-     "Eurotopics"
-    ],
-    "liens": [
-     {
-      "source": "Eurotopics (revue de presse européenne)",
-      "url": "https://www.eurotopics.net/fr/369191/exportation-de-semi-conducteurs-des-restrictions-accrues?zitat=369143&pk_campaign=rss-fr&pk_kwd=2026-12-23#zitat369143",
-      "titre": "Une attaque qu'il faut repousser | Frankfurter Allgemeine Zeitung - Allemagne"
-     },
-     {
-      "source": "Banque centrale européenne",
-      "url": "https://www.ecb.europa.eu//press/inter/date/2026/html/ecb.in261224~e2c981aef6.en.html",
-      "titre": "Isabel Schnabel: Interview with Frankfurter Allgemeine Zeitung"
-     }
-    ],
-    "extraits": [],
-    "contexte": "",
-    "recent": "2026-12-24T08:00:00+01:00",
-    "date": "2026-12-24",
-    "couverture": {
-     "etat": "non",
-     "raison": "stock"
-    },
-    "note": 2,
-    "titre_fr": "Une attaque qu'il faut repousser selon la Frankfurter Allgemeine Zeitung",
-    "titre_court": "Une attaque à repousser selon un journal",
-    "en_clair": "Le quotidien allemand Frankfurter Allgemeine Zeitung publie un article intitulé « Une attaque qu'il faut repousser ».",
-    "matiere_modele": "international",
-    "theme_origine": "modele",
-    "theme": "",
-    "theme_v": 3,
-    "image": "https://www.eurotopics.net/cache/images/4/369194-5x3-facebook.jpg?8DC83-1798027247",
-    "image_source": "Eurotopics (revue de presse européenne)",
-    "importance": "normale",
-    "une": false,
-    "climat_ia": true,
-    "climat": {
-     "sens": "off",
-     "facteur": "avis du modèle",
-     "force": 3,
-     "importance": 8
-    }
-   },
-   {
     "id": "piratage-de-la-commission-de-la-carte-de-presse-un-homme-de-",
     "titre": "Piratage de la Commission de la carte de presse : un homme de 19 ans interpellé à Tours",
     "domaine": "politique-institutions",
@@ -1852,23 +1792,22 @@
     "note": 3,
     "image": "https://static01.nyt.com/images/2026/12/23/multimedia/23nat-eastwood-carmel-01-fkhc/23nat-eastwood-carmel-01-fkhc-mediumSquareAt3X.jpg",
     "image_source": "New York Times",
+    "titre_fr": "Clint Eastwood a trouvé le paradis à Carmel, loin d'Hollywood",
+    "titre_court": "Clint Eastwood a trouvé refuge à Carmel",
+    "en_clair": "Clint Eastwood, décédé à 96 ans, s'était installé à Carmel en Californie, où il est devenu maire. Il était l'une des figures les plus fascinantes du cinéma américain, à la fois comme acteur et réalisateur.",
+    "matiere_modele": "culture-divertissement",
+    "theme": "Cinéma et séries",
+    "theme_origine": "modele",
+    "domaine_revu": true,
     "importance": "normale",
     "une": false,
-    "titre_fr": "Clint Eastwood a trouvé le paradis à Carmel, loin d'Hollywood",
-    "domaine_revu": true,
-    "en_clair": "Clint Eastwood, décédé à 96 ans, s'était installé à Carmel en Californie, où il est devenu maire. Il était l'une des figures les plus fascinantes du cinéma américain, à la fois comme acteur et réalisateur.",
-    "titre_court": "Clint Eastwood a trouvé refuge à Carmel",
-    "matiere_modele": "culture-divertissement",
     "climat_ia": true,
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
      "force": 1,
      "importance": 8
-    },
-    "theme_v": 3,
-    "theme": "Cinéma et séries",
-    "theme_origine": "modele"
+    }
    },
    {
     "id": "hommage-a-ginette-kolinka-pas-de-raison-de-faire-de-politiqu",
@@ -1957,15 +1896,14 @@
     "note": 4,
     "image": "https://s.france24.com/media/display/c1027038-fef6-11f1-b3cd-b345180e84f4/w:1024/p:16x9/Couv-RDC-Radioactivit%C3%A9-uranium.jpg",
     "image_source": "France 24",
+    "titre_fr": "RD Congo : des centaines de personnes exposées à la radioactivité des mines",
+    "titre_court": "Des Congolais exposés à la radioactivité des mines",
+    "en_clair": "Une enquête internationale révèle que des riverains de mines en RDC sont exposés à la radioactivité de l'uranium à leur insu. Des documents confidentiels attestent d'une pollution radioactive majeure liée à l'activité minière.",
+    "matiere_modele": "sciences-environnement",
     "theme": "Épidémie Ebola en RDC",
     "theme_origine": "modele",
-    "theme_v": 3,
     "importance": "haute",
     "une": false,
-    "titre_fr": "RD Congo : des centaines de personnes exposées à la radioactivité des mines",
-    "en_clair": "Une enquête internationale révèle que des riverains de mines en RDC sont exposés à la radioactivité de l'uranium à leur insu. Des documents confidentiels attestent d'une pollution radioactive majeure liée à l'activité minière.",
-    "titre_court": "Des Congolais exposés à la radioactivité des mines",
-    "matiere_modele": "sciences-environnement",
     "climat_ia": true,
     "climat": {
      "sens": "off",
@@ -2017,14 +1955,13 @@
     "image": "https://s.france24.com/media/display/a6a01fe6-ff15-11f1-b82a-93f4f5b28d02/w:1024/p:16x9/cover-1-3.png",
     "image_source": "France 24",
     "titre_fr": "Présidentielle 2027 : suivez la course des candidats en infographie",
+    "titre_court": "La course à la présidentielle 2027 en infographie",
+    "en_clair": "Libération lance une infographie animée pour suivre la course des candidats à l'élection présidentielle de 2027. Les candidats multiplient les initiatives pour convaincre pendant les fêtes de fin d'année.",
+    "matiere_modele": "politique-institutions",
     "theme": "Présidentielle 2027",
     "theme_origine": "modele",
-    "theme_v": 3,
     "importance": "normale",
     "une": false,
-    "en_clair": "Libération lance une infographie animée pour suivre la course des candidats à l'élection présidentielle de 2027. Les candidats multiplient les initiatives pour convaincre pendant les fêtes de fin d'année.",
-    "titre_court": "La course à la présidentielle 2027 en infographie",
-    "matiere_modele": "politique-institutions",
     "climat_ia": true,
     "climat": {
      "sens": "on",
@@ -2076,16 +2013,15 @@
     "note": 4,
     "image": "https://img.lemde.fr/2026/12/22/220/0/6000/3000/644/322/60/0/dd44699_upload-1-bwo8f4qsqrsd-afp-20261112-d7ac8t4-v1-highres-francepolitics.jpg",
     "image_source": "Le Monde",
+    "titre_fr": "Bruno Le Maire flatte David Lisnard mais ne le soutient pas pour 2027",
+    "titre_court": "Bruno Le Maire flatte David Lisnard sans le soutenir",
+    "en_clair": "L'ancien ministre de l'Économie Bruno Le Maire estime que seul un projet radical peut gagner en 2027 et se félicite de la montée en puissance du maire de Cannes David Lisnard. Il l'invite toutefois à recentrer son projet, sans lui apporter son soutien.",
+    "matiere_modele": "politique-institutions",
     "theme": "Présidentielle 2027",
     "theme_origine": "modele",
-    "theme_v": 3,
     "doublon_de": "vers-sarah-knafo-ou-bruno-le-maire-david-lisnard-contraint-a",
     "importance": "haute",
-    "une": false,
-    "titre_fr": "Bruno Le Maire flatte David Lisnard mais ne le soutient pas pour 2027",
-    "en_clair": "L'ancien ministre de l'Économie Bruno Le Maire estime que seul un projet radical peut gagner en 2027 et se félicite de la montée en puissance du maire de Cannes David Lisnard. Il l'invite toutefois à recentrer son projet, sans lui apporter son soutien.",
-    "titre_court": "Bruno Le Maire flatte David Lisnard sans le soutenir",
-    "matiere_modele": "politique-institutions"
+    "une": false
    },
    {
     "id": "le-mauvais-temps-perturbe-les-transports-aux-etats-unis-en-p",
@@ -2822,15 +2758,14 @@
     "note": 4,
     "image": "https://i.f1g.fr/media/cms/3000x1997_crop/2026/12/22/3084bc808e6f7ab705e8a17e0b812783316ec6394cec2af0eb6376dc26f2509b.jpg",
     "image_source": "Le Figaro",
+    "titre_fr": "L'armée française se tient prête à Al-Dhafra face au conflit en Iran",
+    "titre_court": "Armée française prête face au conflit iranien",
+    "en_clair": "Les aviateurs français de la base d'Al-Dhafra, aux Émirats arabes unis, se préparent à une reprise de combat à haute intensité. L'armée française doit anticiper toute escalade dans la région.",
+    "matiere_modele": "international",
     "theme": "Proche-Orient",
     "theme_origine": "modele",
-    "theme_v": 3,
     "importance": "haute",
     "une": false,
-    "titre_fr": "L'armée française se tient prête à Al-Dhafra face au conflit en Iran",
-    "en_clair": "Les aviateurs français de la base d'Al-Dhafra, aux Émirats arabes unis, se préparent à une reprise de combat à haute intensité. L'armée française doit anticiper toute escalade dans la région.",
-    "titre_court": "Armée française prête face au conflit iranien",
-    "matiere_modele": "international",
     "climat_ia": true,
     "climat": {
      "sens": "off",
@@ -3134,23 +3069,22 @@
     "note": 1,
     "image": "https://img.lemde.fr/2026/12/22/84/0/1620/810/644/322/60/0/ac2d21e_upload-1-xxy9dsfsebds-darren-mediadappel.jpg",
     "image_source": "Le Monde",
+    "titre_fr": "Darren Star : avec Emily in Paris, je voulais imaginer une vie ici",
+    "titre_court": "Darren Star a créé Emily in Paris par amour de Paris",
+    "en_clair": "Le réalisateur et scénariste américain Darren Star explique avoir créé la série Emily in Paris pour imaginer une vie dans la capitale française. La dernière saison de la série sera dévoilée le 24 décembre sur Netflix.",
+    "matiere_modele": "culture-divertissement",
+    "theme": "Cinéma et séries",
+    "theme_origine": "modele",
+    "domaine_revu": true,
     "importance": "normale",
     "une": false,
-    "domaine_revu": true,
-    "titre_fr": "Darren Star : avec Emily in Paris, je voulais imaginer une vie ici",
-    "en_clair": "Le réalisateur et scénariste américain Darren Star explique avoir créé la série Emily in Paris pour imaginer une vie dans la capitale française. La dernière saison de la série sera dévoilée le 24 décembre sur Netflix.",
-    "titre_court": "Darren Star a créé Emily in Paris par amour de Paris",
-    "matiere_modele": "culture-divertissement",
     "climat_ia": true,
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
      "force": 1,
      "importance": 8
-    },
-    "theme_v": 3,
-    "theme": "Cinéma et séries",
-    "theme_origine": "modele"
+    }
    },
    {
     "id": "la-cour-d-appel-ecarte-l-immunite-parlementaire-de-nadine-mo",
@@ -3310,6 +3244,43 @@
     "doublon_de": "presidentielle-2027-les-dates-de-l-election-avancees-aux-11-",
     "importance": "normale",
     "une": false
+   },
+   {
+    "id": "une-attaque-qu-il-faut-repousser-frankfurter-allgemeine-zeit",
+    "titre": "Une attaque qu'il faut repousser | Frankfurter Allgemeine Zeitung - Allemagne",
+    "domaine": "economie-entreprises",
+    "score": 65.8,
+    "medias": [
+     "Banque centrale européenne",
+     "Eurotopics"
+    ],
+    "liens": [],
+    "extraits": [],
+    "contexte": "",
+    "recent": "2026-12-24T08:00:00+01:00",
+    "date": "2026-12-24",
+    "couverture": {
+     "etat": "non",
+     "raison": "stock"
+    },
+    "note": 2,
+    "titre_fr": "Une attaque qu'il faut repousser selon la Frankfurter Allgemeine Zeitung",
+    "titre_court": "Une attaque à repousser selon un journal",
+    "en_clair": null,
+    "matiere_modele": "international",
+    "theme_origine": "modele",
+    "theme": "",
+    "theme_v": 3,
+    "importance": "normale",
+    "une": false,
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "force": 3,
+     "importance": 8
+    },
+    "incoherent": "le titre ne dit pas de quoi il s'agit"
    },
    {
     "id": "guerre-en-ukraine-debut-d-une-treve-fragile-apres-une-journe",
@@ -19276,23 +19247,7 @@
     "medias": [
      "Eurotopics"
     ],
-    "liens": [
-     {
-      "source": "Eurotopics (revue de presse européenne)",
-      "url": "https://www.eurotopics.net/fr/369120/isral-les-partisans-de-netanyahou-manifestent?zitat=369075&pk_campaign=rss-fr&pk_kwd=2026-12-22#zitat369075",
-      "titre": "Dans les pas de Trump | Süddeutsche Zeitung - Allemagne"
-     },
-     {
-      "source": "Eurotopics (revue de presse européenne)",
-      "url": "https://www.eurotopics.net/fr/369120/isral-les-partisans-de-netanyahou-manifestent?zitat=369027&pk_campaign=rss-fr&pk_kwd=2026-12-22#zitat369027",
-      "titre": "Cela rappelle la campagne contre Rabin | La Stampa - Italie"
-     },
-     {
-      "source": "Eurotopics (revue de presse européenne)",
-      "url": "https://www.eurotopics.net/fr/369120/isral-les-partisans-de-netanyahou-manifestent?zitat=369063&pk_campaign=rss-fr&pk_kwd=2026-12-22#zitat369063",
-      "titre": "Le danger principal ne vient pas de l'extérieur | Cumhuriyet - Turquie"
-     }
-    ],
+    "liens": [],
     "extraits": [],
     "contexte": "",
     "recent": "2026-12-22T12:09:09+01:00",
@@ -19305,12 +19260,10 @@
     "theme": "Trump et États-Unis",
     "theme_origine": "modele",
     "theme_v": 3,
-    "image": "https://www.eurotopics.net/cache/images/2/369132-5x3-facebook.jpg?06F0E-1797939694",
-    "image_source": "Eurotopics (revue de presse européenne)",
     "importance": "normale",
     "une": false,
     "titre_fr": "Un éditorial allemand compare une situation politique à celle de Trump",
-    "en_clair": "Un éditorial du Süddeutsche Zeitung titre « Dans les pas de Trump ». D'autres journaux européens commentent des situations politiques nationales.",
+    "en_clair": null,
     "titre_court": "Un éditorial allemand évoque Trump",
     "matiere_modele": "international",
     "coherence": "c6f9f35fb689",
@@ -19320,7 +19273,8 @@
      "force": 2,
      "importance": 4
     },
-    "climat_ia": true
+    "climat_ia": true,
+    "incoherent": "le titre ne dit pas de quoi il s'agit"
    },
    {
     "id": "cela-rappelle-la-campagne-contre-rabin-la-stampa-italie",
@@ -21701,13 +21655,13 @@
     "theme_origine": "modele",
     "coherence": "9e2cd1e8d68f",
     "titre_fr": "Un homme de 19 ans interpellé pour le piratage de la Commission de la carte de presse",
-    "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
      "force": 2,
      "importance": 40
-    }
+    },
+    "climat_ia": true
    },
    {
     "id": "guerre-en-ukraine-la-russie-intensifie-les-transferts-vers-k",
@@ -28962,13 +28916,7 @@
     "medias": [
      "Eurotopics"
     ],
-    "liens": [
-     {
-      "source": "Eurotopics (revue de presse européenne)",
-      "url": "https://www.eurotopics.net/fr/369050/explosions-en-serbie-l-ombre-de-la-russie?zitat=369036&pk_campaign=rss-fr&pk_kwd=2026-12-21#zitat369036",
-      "titre": "Entre liens fraternels et intérêts économiques | Salzburger Nachrichten - Autriche"
-     }
-    ],
+    "liens": [],
     "extraits": [],
     "contexte": "",
     "recent": "2026-12-21T12:21:35+01:00",
@@ -28981,12 +28929,10 @@
     "theme": "Extrême droite en Europe",
     "theme_origine": "modele",
     "theme_v": 3,
-    "image": "https://www.eurotopics.net/cache/images/5/369055-5x3-facebook.jpg?1364F-1797852597",
-    "image_source": "Eurotopics (revue de presse européenne)",
     "importance": "normale",
     "une": false,
     "titre_fr": "Entre liens fraternels et intérêts économiques",
-    "en_clair": "Un titre de presse autrichien évoque une situation mêlant relations familiales et enjeux économiques.",
+    "en_clair": null,
     "titre_court": "Liens fraternels et intérêts économiques en jeu",
     "matiere_modele": "economie-entreprises",
     "coherence": "d3bd947905be",
@@ -28996,7 +28942,8 @@
      "force": 1,
      "importance": 4
     },
-    "climat_ia": true
+    "climat_ia": true,
+    "incoherent": "le titre ne dit pas de quoi il s'agit"
    },
    {
     "id": "un-sabotage-qui-a-mal-tourne-webcafe-bulgarie",

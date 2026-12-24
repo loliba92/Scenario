@@ -43,6 +43,7 @@ ROOT = Path(__file__).resolve().parent.parent.parent
 ACTUALITES = ROOT / "data" / "actualites.json"
 REGLAGE = ROOT / "data" / "decryptage.json"      # {"actif": true} : l'interrupteur de la publication automatique
 HEURE_MIN = 11                                 # pas avant 11 h (Paris) : le passage de 13 h a plus de sources du jour
+DEPENSE_MAX = 0.80                               # $ déjà dépensés dans la journée, toutes tâches confondues : au-delà, pas d'article (budget : 1 € par jour)
 SUJETS_PAR_JOUR = 2                            # essais au plus (un seul article publié), pour borner le coût
 SPECULATION = re.compile(r"\b(?:pourrai(?:t|ent)|devrai(?:t|ent)|risque(?:nt)? de|laisse présager|interroge(?:nt)? sur|reste à savoir)\b", re.I)
 BROUILLONS = ROOT / "data" / "decryptages" / "brouillons"
@@ -564,6 +565,16 @@ def assez_de_medias(sources: list[dict]) -> bool:
     return len({media(s["url"]) for s in sources}) >= MEDIAS_MIN
 
 
+def depense_du_jour(cle: str) -> float | None:
+    """Ce que la clé OpenRouter a déjà dépensé aujourd'hui (jour UTC), toutes tâches confondues. None si le service ne répond pas."""
+    try:
+        req = Request("https://openrouter.ai/api/v1/key", headers={"Authorization": f"Bearer {cle}"})
+        with urlopen(req, timeout=15) as rep:
+            return float(json.load(rep)["data"]["usage_daily"])
+    except (OSError, ValueError, KeyError, TypeError):
+        return None
+
+
 def automatique(cle: str, maintenant: dt.datetime | None = None) -> str:
     """Un article par jour au plus, publié seulement s'il passe tous les contrôles. Renvoie ce qui s'est passé et le note dans REGLAGE."""
     maintenant = maintenant or dt.datetime.now(publication.PARIS)
@@ -577,6 +588,9 @@ def automatique(cle: str, maintenant: dt.datetime | None = None) -> str:
     publies = publication.index()
     if maintenant.hour < HEURE_MIN or reglage.get("dernier_essai") == jour or any(p["jour"] == jour for p in publies):
         return "rien à faire à ce passage"
+    depense = depense_du_jour(cle)
+    if depense is None or depense > DEPENSE_MAX:      # dépense inconnue : on s'abstient aussi ; le passage suivant réessaiera
+        return "pas d'article : " + ("dépense du jour inconnue" if depense is None else f"{depense:.2f} $ déjà dépensés aujourd'hui (limite {DEPENSE_MAX:.2f} $)")
     items = json.loads(ACTUALITES.read_text(encoding="utf-8"))
     liste = [x for x in candidats(items, set(), jour) if not deja_traite(x, publies)]
     # Lire d'abord (gratuit) : seuls les sujets que l'on peut vraiment recouper sont proposés au modèle.
@@ -602,6 +616,8 @@ def automatique(cle: str, maintenant: dt.datetime | None = None) -> str:
             if fiche["statut"] == "brouillon":
                 bilan.append(f"publié : {publication.publier(fiche, sujet)['chemin']}")
                 break
+            if (depense_du_jour(cle) or 0) > DEPENSE_MAX:
+                lisibles = []
             bilan.append(f"refusé ({fiche.get('motif')}) : {sujet['titre']}")
         except Exception as err:  # noqa: BLE001 — une panne sur un sujet n'empêche pas d'essayer l'autre
             erreurs.append(f"{type(err).__name__} : {err}"[:160])
