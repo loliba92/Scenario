@@ -318,8 +318,10 @@ def _build_organization_schema() -> str:
         "logo": LOGO_URL,
         "description": "Chaque jour, les trois scénarios de demain : un à court terme, un à moyen terme, un à long terme.",
         "sameAs": [
-            "https://www.linkedin.com/company/136694258/",
+            "https://www.instagram.com/scenarios.actu/",
             "https://www.facebook.com/share/1LuiQ1cAmt/",
+            "https://www.threads.com/@scenarios.actu",
+            "https://open.spotify.com/show/1eycE00I2egdNO50oqeDFQ",
         ],
     }
     return json.dumps(schema, ensure_ascii=False, indent=2)
