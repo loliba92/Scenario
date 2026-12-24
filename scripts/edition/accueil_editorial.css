@@ -55,12 +55,13 @@
   .mt-haut{ color:#ff6b5b; } .mt-bas{ color:#6f9dff; }
 
   /* Le quiz et « On rembobine », sous les signaux */
-  .home-jeux{ display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:18px 0 0; }
-  .home-jeux a{ display:flex; align-items:center; gap:10px; min-width:0; padding:12px; border:1px solid var(--hairline); border-radius:12px; background:var(--surface); color:var(--paper); text-decoration:none; transition:border-color .15s; }
+  .home-jeux{ display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:4px 0 12px; }      /* « On rembobine » et « Le quiz », sous le titre « L'actualité » */
+  .home-jeux a{ display:flex; align-items:center; gap:10px; min-width:0; min-height:46px; box-sizing:border-box; padding:6px 14px; border:1px solid var(--hairline); border-radius:12px; background:var(--surface); color:var(--paper); text-decoration:none; transition:border-color .15s; }
   .home-jeux a:hover, .home-jeux a:focus-visible{ border-color:var(--gold); }
   .home-jeux svg{ flex:none; width:22px; height:22px; fill:none; stroke:var(--gold); stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+  .home-jeux a span{ display:flex; align-items:baseline; gap:8px; min-width:0; }
   .home-jeux strong{ display:block; font-family:"Fraunces",Georgia,serif; font-size:.98rem; font-weight:600; line-height:1.2; white-space:nowrap; }
-  .home-jeux small{ display:block; font-size:.76rem; color:var(--paper-dim); }
+  .home-jeux small{ display:block; white-space:nowrap; font-size:.76rem; color:var(--paper-dim); }
 
   section.home-prec{ padding:30px 0 34px; border-top:1px solid var(--hairline); }
   .hp-entete{ display:flex; align-items:baseline; justify-content:space-between; gap:12px; margin:0 0 14px; }
@@ -96,6 +97,7 @@
     .mh-t{ padding:10px; column-gap:6px; } .mh-t strong{ font-size:.8rem; } .mh-i{ font-size:1.25rem; } .mh-t b{ font-size:1.35rem; }
     .mh-t .mt-t i{ display:none; }
     .avh-point:nth-child(n+4){ display:none; }
+    .home-jeux small{ display:none; }
     .home-duo-grille{ grid-template-columns:1fr; gap:34px; }
     .hs-titre{ font-size:1.65rem; }
     .hp-liste{ grid-template-columns:1fr 1fr; gap:14px; }

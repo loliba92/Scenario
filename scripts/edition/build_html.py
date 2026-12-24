@@ -1393,7 +1393,6 @@ def build_duo(bloc_actualite, bloc_signaux):
 </div>
 <div class="home-duo-col">
 {droite}
-{HOME_JEUX}
 </div>
   </div>
 </section>'''
@@ -1501,14 +1500,6 @@ HOME_H1 = "Une actualité par jour, trois scénarios chiffrés : favorable, stab
 
 # Deux petites tuiles sous les signaux (24 décembre 2026) : le quiz et le lecteur « On rembobine ». Les grands boutons placés en tête
 # de page ont été retirés : le contenu du jour passe d'abord. CSS : accueil_editorial.css (.home-jeux).
-HOME_JEUX = (
-    '<div class="home-jeux">'
-    '<a href="quiz.html"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17v.1"/></svg>'
-    '<span><strong>Le quiz</strong><small>10 questions</small></span></a>'
-    '<a href="actualite.html?rembobine=1"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11 6v12L2.5 12zM21.5 6v12L13 12z"/></svg>'
-    '<span><strong>On rembobine</strong><small>La semaine</small></span></a></div>')
-
-
 def build_home_h1():
     """Accueil FR : l'unique <h1> de la page, sur une ligne (le grand bloc de slogans a été retiré le 9 décembre 2026)."""
     return (f'<section class="home-h1" aria-label="Présentation"><div class="wrap"><h1>{HOME_H1}</h1></div></section>')
