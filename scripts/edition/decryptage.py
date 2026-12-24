@@ -81,6 +81,7 @@ def nombres(texte: str) -> set[str]:
     t = unicodedata.normalize("NFKC", texte or "").lower()
     t = re.sub(r"(?<=\d)[ \u00a0\u202f](?=\d{3}(?!\d))", "", t)
     t = re.sub(r"(?<=\d),(?=\d{3}(?!\d))", "", t)
+    t = re.sub(r"(?<![\d.,])([1-9]\d{0,2})((?:\.\d{3})+)(?![\d.,]\d|\d)", lambda m: m[1] + m[2].replace(".", ""), t)   # « 450.000 » des dépêches
     trouves = set()
     for m in re.finditer(r"\d+(?:[.,]\d+)?", t):
         unite = next((u for u, motif in UNITES if re.match(rf"[\s-]?(?:{motif})(?!\w)", t[m.end():])), "")
@@ -372,16 +373,32 @@ def reperes(sujet: dict, faits: list[dict], cle: str, journal: list, lire=lire_e
     return pages, faits_confirmes(trouves[:8], pages)
 
 
+LOT_VERIF = 8                                   # au-delà, le relecteur oublie des preuves : les faits lui sont remis par petits lots
+
+
 def verifier_faits(faits: list[dict], sources: list[dict], cle: str, journal: list) -> list[dict]:
     """Une phrase peut exister dans la source sans établir le fait. Chaque preuve est relue ; les mauvaises sont retirées, et le fait
     doit encore remplir la règle des deux médias avec celles qui restent."""
-    lignes = [f"FAIT {f['id']} : {f['fait']}\n" + "\n".join(f"  preuve {f['id']}.{n} : {p['citation']}" for n, p in enumerate(f["preuves"]))
-              for f in faits]
-    r = demander(
-        "Pour chaque preuve, dis si elle établit le fait à elle seule : même sens, mêmes personnes, mêmes chiffres, mêmes dates, même degré de "
-        "certitude (une accusation, une annonce ou une prévision n'est pas un fait acquis). Réponds en JSON "
-        "{\"valables\": [\"1.0\", \"1.2\"]} : les numéros des preuves suffisantes.\n\n" + "\n".join(lignes), CONTROLEUR, cle, journal=journal)
-    bonnes = {str(x) for x in r.get("valables") or []}
+    def contexte(p: dict) -> str:
+        """Ce qui précède la phrase dans l'article : dit de qui parlent « le candidat » ou « il »."""
+        texte = sources[p["source"]]["texte"]
+        n = texte.find(p["citation"][:40])
+        return re.sub(r"\s+", " ", texte[:200] + " […] " + texte[max(0, n - 250):n]) if n > 0 else ""
+
+    def lot(groupe: list[dict]) -> set[str]:
+        lignes = [f"FAIT {f['id']} : {f['fait']}\n" + "\n".join(
+            f"  preuve {f['id']}.{n} : « {p['citation']} »\n    (contexte, pour savoir de qui on parle : {contexte(p)})" for n, p in enumerate(f["preuves"]))
+            for f in groupe]
+        r = demander(
+            "Pour chaque preuve, dis si la phrase citée établit le fait : même sens, mêmes personnes, mêmes chiffres, mêmes dates, même degré de "
+            "certitude (une accusation, une annonce ou une prévision n'est pas un fait acquis). Le contexte dit de qui et de quoi parle la "
+            "phrase : ne refuse pas parce qu'un nom, une fonction ou le thème ne figure que là. Une formulation différente de même sens est "
+            "acceptée. En revanche, un chiffre, une date, une décision ou une position absents de la phrase citée est un refus. Rends un verdict pour CHAQUE preuve, sans en oublier. Réponds en JSON "
+            "{\"verdicts\": {\"1.0\": \"oui\", \"1.1\": \"non : ce qui manque\"}}.\n\n" + "\n".join(lignes), CONTROLEUR, cle, journal=journal)
+        v = r.get("verdicts")
+        return {str(k) for k, x in v.items() if str(x).strip().lower().startswith("oui")} if isinstance(v, dict) else set()
+    with ThreadPoolExecutor(4) as fils:
+        bonnes = set().union(*fils.map(lot, [faits[n:n + LOT_VERIF] for n in range(0, len(faits), LOT_VERIF)]))
     return faits_confirmes([dict(f, preuves=[p for n, p in enumerate(f["preuves"]) if f"{f['id']}.{n}" in bonnes]) for f in faits], sources)
 
 

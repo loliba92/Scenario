@@ -586,8 +586,6 @@ def build_feed_item(content, edition_id, read_minutes, ig_image_url, ig_image_si
         f"Les 3 scénarios :<br>{scenarios_lines}<br><br>"
         f'Lequel est le plus probable ? 👉 <a href="{link}">Lire les 3 prévisions chiffrées sur le site</a> '
         f"— c'est gratuit (~{read_minutes} min de lecture).<br><br>"
-        'Envie de voter avant de connaître les vraies probabilités ? Rejoins le canal Telegram : '
-        '<a href="https://t.me/scenario_fr">t.me/scenario_fr</a><br><br>'
         "Une question, une remarque ? Réponds directement à cet email, on te lit."
     )
 
