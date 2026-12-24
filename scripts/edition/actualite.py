@@ -132,7 +132,8 @@ def proche(a: str, b: str) -> bool:
         commun = len(ka & kb)
         if commun >= 3 and commun / min(len(ka), len(kb)) >= 0.6:
             return True
-    return difflib.SequenceMatcher(None, norm(a), norm(b)).ratio() >= 0.8
+    m = difflib.SequenceMatcher(None, norm(a), norm(b))      # deux majorants rapides d'abord : même résultat, bien moins de calcul
+    return m.real_quick_ratio() >= 0.8 and m.quick_ratio() >= 0.8 and m.ratio() >= 0.8
 
 
 def titres_file() -> list[str]:

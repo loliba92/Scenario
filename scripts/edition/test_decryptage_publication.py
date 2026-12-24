@@ -106,7 +106,8 @@ class Automatique(unittest.TestCase):
     def lancer(self, actif=True, quand=QUAND, **remplacements):
         self.reglage.write_text(json.dumps({"actif": actif}), encoding="utf-8")
         defauts = {"REGLAGE": self.reglage, "ACTUALITES": self.racine / "actualites.json", "choisir": lambda liste, *_: liste[0],
-                   "lire_sources": lambda liens: [{"url": u, "texte": "t"} for u in liens], "produire": lambda *_: {"statut": "refusé", "motif": "essai"}}
+                   "lire_sources": lambda liens: [{"url": u, "texte": "t"} for u in liens], "produire": lambda *_: {"statut": "refusé", "motif": "essai"},
+                   "depense_du_jour": lambda *_: 0.3}
         with mock.patch.multiple(d, **{**defauts, **remplacements}), mock.patch.object(p, "index", lambda *_: []):
             texte = d.automatique("k", quand)
         return texte, json.loads(self.reglage.read_text(encoding="utf-8"))
@@ -121,6 +122,12 @@ class Automatique(unittest.TestCase):
         publier.assert_not_called()
         self.assertIn("refusé", texte)
         self.assertEqual((reglage["dernier_essai"], reglage["erreurs"], reglage["actif"]), ("2026-12-24", [], True))
+
+    def test_budget_du_jour(self):
+        for depense, attendu in ((1.2, "1.20 $ déjà dépensés"), (None, "dépense du jour inconnue")):
+            texte, reglage = self.lancer(depense_du_jour=lambda *_, x=depense: x)
+            self.assertIn(attendu, texte)
+            self.assertNotIn("dernier_essai", reglage)
 
     def test_une_panne_est_notee(self):
         def panne(*_):
