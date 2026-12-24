@@ -6,7 +6,7 @@
 - Crédits : jamais sur les images, une ligne « Photos : » en fin de texte. Pour les licences CC BY et CC BY-SA, cette mention est obligatoire.
 
 ## Règles pour ajouter une photo
-1. Licence libre lue sur Wikimedia Commons (domaine public, CC0, CC BY, CC BY-SA).
+1. Licence libre lue sur Wikimedia Commons (domaine public, CC0, CC BY, CC BY-SA), ou licence Pexels.
 2. Aucune image générée par une IA.
 3. La personne est seule : une photo avec quelqu'un d'autre ferait croire à un autre événement.
 4. 700 px de large au moins, récente, de préférence sur le vif (discours, réunion, déplacement).
@@ -27,6 +27,9 @@ passage), jamais dans la routine du matin : la recherche automatique rapporte tr
 - Gemini donne son avis sur chacune : reconnaissable, juste quelle que soit la nouvelle, sans événement précis ni personne au premier plan ;
 - un thème ne sert qu'avec trois photos au moins, après les personnes et les lieux ;
 - jamais pour un événement précis (séisme, explosion, découverte…) : la photo du média reste.
+- des scènes habitées plutôt que des monuments : rue, geste, foule, métier (choix du propriétaire, 24 décembre 2026) ;
+- photos Pexels choisies à l'œil : lieu confirmé par la légende (la recherche mélange les villes), aucun visage mis en cause, pas de mise en scène
+  ni d'ambiance gaie pour un pays en guerre. Pexels n'est appelé par aucune tâche automatique.
 
 Ajouter un thème : une ligne dans ce fichier suffit.
 
