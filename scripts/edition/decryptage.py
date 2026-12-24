@@ -21,6 +21,7 @@ from __future__ import annotations
 
 import argparse
 import datetime as dt
+import functools
 import json
 import os
 import re
@@ -52,9 +53,10 @@ CONTROLEUR = "google/gemini-3.7-flash"          # confirme les faits ; relit aus
 RELECTEURS = (RELEVEUR, CONTROLEUR)             # deux modèles différents : le rédacteur n'est jamais seul juge de son texte
 MEDIAS_MIN = 3                                  # trois médias au moins, à la présélection comme à la lecture
 SOURCES_MAX = 8                                 # articles lus par sujet : borne le coût (une confirmation par article)
+TEXTE_MAX = 8000                                 # signes lus par article : assez pour un programme en liste, sans alourdir chaque appel
 FAITS_MIN = 6                                   # en dessous, pas assez de matière vérifiée pour un article
 REPERES_MIN = 2                                 # sans repères, l'article raconte mais n'explique pas : il n'est pas publié
-MOTS_MIN = 250                                  # en dessous, après retraits, il ne reste pas un article
+MOTS_MIN = 350                                  # en dessous, après retraits, il ne reste pas un article
 EXCLUS = {"sport", "culture-divertissement"}
 RENVOI = re.compile(r"\W*(?:(?:mais|or|reste que|pourtant|ainsi|en face|de son côté)\W+)?(?:ils?|elles?|ce(?:t|tte|s|lui|lle|ux|la)?|c['’]|leurs?|sa|son|ses|le ministère|le ministre)\b", re.I)
 OPINION = re.compile(r"^\W*(?:édito|éditorial|tribune|opinion|chronique|billet|entretien|interview|en direct|live)\b", re.I)
@@ -125,9 +127,18 @@ def officiel(url: str) -> bool:
     return any(hote == d or hote.endswith("." + d) for d in OFFICIELS + REFERENCE)
 
 
-def faits_confirmes(faits: list[dict], sources: list[dict]) -> list[dict]:
+@functools.lru_cache(maxsize=1)
+def medias_connus() -> dict[str, str]:
+    """Les médias suivis par la veille : adresse → nom à écrire dans l'article."""
+    import veille_flux
+    return {media(x["url"]): x["media"] for x in reversed(veille_flux.SOURCES) if x.get("media")}
+
+
+def faits_confirmes(faits: list[dict], sources: list[dict], seul: bool = False) -> list[dict]:
     """Garde un fait si des phrases réellement présentes dans les sources le prouvent : deux médias différents, ou une source
-    officielle ; et chacun de ses nombres figure dans ces preuves chez deux médias (ou chez la source officielle)."""
+    officielle ; et chacun de ses nombres figure dans ces preuves chez deux médias (ou chez la source officielle).
+    Avec `seul`, un fait rapporté en entier par un seul média suivi par la veille est gardé aussi, marqué du nom de ce média :
+    l'article devra le nommer. Sans cela, le détail d'un programme ou d'une loi disparaissait (24 décembre 2026)."""
     gardes = []
     for f in faits:
         preuves = [(p["source"], p["citation"]) for p in f.get("preuves") or []
@@ -136,13 +147,17 @@ def faits_confirmes(faits: list[dict], sources: list[dict]) -> list[dict]:
         preuves = list(dict.fromkeys(preuves))
         sur_officiel = [c for i, c in preuves if officiel(sources[i]["url"])]
         medias = {media(sources[i]["url"]) for i, _ in preuves}
-        if not sur_officiel and len(medias) < 2:
-            continue
-        solide = all(
+        solide = (sur_officiel or len(medias) >= 2) and all(
             n in nombres(" ".join(sur_officiel)) or len({media(sources[i]["url"]) for i, c in preuves if n in nombres(c)}) >= 2
             for n in nombres(f["fait"]))
-        if solide:
-            gardes.append({"id": len(gardes) + 1, "fait": f["fait"], "preuves": [{"source": i, "citation": c} for i, c in preuves]})
+        auteur = None
+        if not solide and seul:
+            auteur = next((m for m in sorted(medias) if m in medias_connus() and nombres(f["fait"]) <= nombres(
+                " ".join(c for i, c in preuves if media(sources[i]["url"]) == m))), None)
+            preuves = [(i, c) for i, c in preuves if media(sources[i]["url"]) == auteur]
+        if solide or auteur:
+            gardes.append({"id": len(gardes) + 1, "fait": f["fait"], "preuves": [{"source": i, "citation": c} for i, c in preuves]}
+                          | ({"media": medias_connus()[auteur]} if auteur else {}))
     return gardes
 
 
@@ -172,14 +187,21 @@ def problemes_du_texte(article: dict, faits: list[dict], sources: list[dict]) ->
         return " ".join(par_id[i]["fait"] + " " + " ".join(p["citation"] for p in par_id[i]["preuves"]) for i in ids)
 
     tous = set(par_id)
+    soucis_source: list[str] = []
     blocs = [("titre", article["titre"], tous), ("chapeau", article["chapeau"], tous)]
     for s in article["sections"]:
         blocs.append(("intertitre", s["intertitre"], tous))
         blocs += [("paragraphe", p["texte"], {i for i in p["faits"] if i in tous}) for p in s["paragraphes"]]
     blocs += [("lexique", f'{m["terme"]} {m["definition"]}', tous) for m in article.get("lexique", [])]
+    for s in article["sections"]:                 # un fait d'un seul média : la partie qui l'emploie nomme ce média
+        partie = normaliser(s["intertitre"] + " " + " ".join(p["texte"] for p in s["paragraphes"]))
+        for p in s["paragraphes"]:
+            muets = sorted({par_id[i]["media"] for i in p["faits"] if i in tous and par_id[i].get("media")
+                            and normaliser(par_id[i]["media"]) not in partie})
+            soucis_source += [f"{x} : média à nommer dans cette partie, « selon {m} »" for m in muets for x in phrases(p["texte"])]
     textes_sources = normaliser(" ".join(s["texte"] for s in sources))
     connus = set(re.findall(r"[^\W\d_]+(?:-[^\W\d_]+)*", normaliser(matiere(tous))))
-    soucis = []
+    soucis = list(soucis_source)
     for nom, texte, ids in blocs:
         if not ids:
             soucis += [f"{x} : aucun fait cité" for x in phrases(texte)]
@@ -294,24 +316,42 @@ def choisir(liste: list[dict], cle: str, journal: list) -> dict:
     return liste[n] if isinstance(n, int) and 0 <= n < len(liste) else liste[0]
 
 
+RELEVES = (
+    # L'essentiel : ce que plusieurs médias rapportent. C'est la base de l'article.
+    "Relève 25 faits que DEUX SOURCES AU MOINS rapportent (ce qui s'est passé, pourquoi, qui dit quoi, qui critique et pourquoi, ce que la "
+    "personne répond, ce que cela change, comment cela fonctionne) et donne une preuve par source. Écris le fait avec ce que les sources ont EN COMMUN, "
+    "sans détail propre à une seule.",
+    # Le détail : sans lui, l'article reste superficiel.
+    "Relève 25 faits CONCRETS qui donnent le détail : mesures, chiffres, conditions, calendrier, conséquences pour les gens, raisons données par ceux qui "
+    "critiquent. Couvre tous les domaines du sujet (dépenses, travail, retraites, santé, école, sécurité, immigration…) et puise dans toutes les sources, "
+    "huit faits au plus par source. Quand une source énumère des mesures, choisis les plus importantes pour le public. Une seule preuve suffit.",
+)
+
+
 def extraire(sujet: dict, sources: list[dict], cle: str, journal: list) -> list[dict]:
-    prompt = (
-        f"Sujet : {sujet['titre']}\nRelève 25 faits utiles pour l'expliquer (ce qui s'est passé, pourquoi, qui dit quoi, ce que "
-        "cela change, comment cela fonctionne concrètement, le contexte). Compare les sources : cherche en priorité ce que DEUX SOURCES AU MOINS rapportent, et donne alors une preuve "
-        "par source. Si une information vient d'une partie prenante, le fait le dit (« SpaceX affirme que… »). Faits courts : une seule information, un seul chiffre, sans détail qui n'existe que dans une source. Ils sont rédigés en français naturel, jamais mot à mot. Une personne est toujours nommée avec sa fonction (« Jean Dupont, porte-parole de l'armée »), un organisme avec ce qu'il fait ; un sigle étranger est remplacé par sa traduction. Un mot anglais à plusieurs sens est traduit d'après le contexte (« lines » d'un réseau : ses connexions, pas la ligne de front). Relève aussi ce que répond chaque partie mise en cause. N'ajoute rien de tes connaissances. Pour chaque "
-        "fait, donne la preuve : le numéro de la source et une phrase recopiée EXACTEMENT, caractère pour caractère, dans sa langue "
-        "d'origine. Réponds en JSON {\"faits\": [{\"fait\": \"...\", \"preuves\": [{\"source\": 0, \"citation\": \"...\"}]}]}.\n\n"
-        + bloc_sources(sources))
-    faits: list[dict] = []
-    for modele in (RELEVEUR, CONTROLEUR):          # le premier rend parfois un relevé vide : le second prend alors le relais
-        try:
-            r = demander(prompt, modele, cle, journal=journal)
-        except (ValueError, GenerationError):
-            continue
-        faits = [f for f in r.get("faits") or [] if isinstance(f, dict) and isinstance(f.get("fait"), str) and f["fait"].strip()][:30]
-        if len(faits) >= 2 * FAITS_MIN:
-            break
-    return faits
+    """Deux relevés séparés : demandés ensemble, le détail d'une source longue prenait la place des faits recoupés."""
+    def releve(consigne: str) -> list[dict]:
+        prompt = (
+            f"Sujet : {sujet['titre']}\n{consigne}\nSi une information vient d'une partie prenante, le fait le dit (« SpaceX affirme que… »). "
+            "Faits courts, en français naturel, jamais mot à mot, compréhensibles seuls (qui, quoi) : une seule information et un seul chiffre par fait ; deux mesures font deux faits. "
+            "Une personne est toujours nommée avec sa fonction (« Jean Dupont, porte-parole de l'armée »), un organisme avec ce qu'il fait ; un sigle "
+            "étranger est remplacé par sa traduction. Un mot anglais à plusieurs sens est traduit d'après le contexte (« lines » d'un réseau : ses "
+            "connexions, pas la ligne de front). Relève aussi ce que répond chaque partie mise en cause. N'ajoute rien de tes connaissances. "
+            "Pour chaque fait, donne la preuve : le numéro de la source et une phrase recopiée EXACTEMENT, caractère pour caractère, dans sa langue "
+            "d'origine. Réponds en JSON {\"faits\": [{\"fait\": \"...\", \"preuves\": [{\"source\": 0, \"citation\": \"...\"}]}]}.\n\n"
+            + bloc_sources(sources))
+        faits: list[dict] = []
+        for modele in (RELEVEUR, CONTROLEUR):      # le premier rend parfois un relevé vide : le second prend alors le relais
+            try:
+                r = demander(prompt, modele, cle, journal=journal)
+            except (ValueError, GenerationError):
+                continue
+            faits = [f for f in r.get("faits") or [] if isinstance(f, dict) and isinstance(f.get("fait"), str) and f["fait"].strip()][:30]
+            if len(faits) >= FAITS_MIN:            # le second modèle coûte dix fois plus : seulement si le relevé est presque vide
+                break
+        return faits
+    with ThreadPoolExecutor(2) as fils:
+        return [f for liste in fils.map(releve, RELEVES) for f in liste]
 
 
 def lire_wikipedia(titre: str) -> dict | None:
@@ -376,7 +416,7 @@ def reperes(sujet: dict, faits: list[dict], cle: str, journal: list, lire=lire_e
 LOT_VERIF = 8                                   # au-delà, le relecteur oublie des preuves : les faits lui sont remis par petits lots
 
 
-def verifier_faits(faits: list[dict], sources: list[dict], cle: str, journal: list) -> list[dict]:
+def verifier_faits(faits: list[dict], sources: list[dict], cle: str, journal: list, seul: bool = False) -> list[dict]:
     """Une phrase peut exister dans la source sans établir le fait. Chaque preuve est relue ; les mauvaises sont retirées, et le fait
     doit encore remplir la règle des deux médias avec celles qui restent."""
     def contexte(p: dict) -> str:
@@ -399,7 +439,7 @@ def verifier_faits(faits: list[dict], sources: list[dict], cle: str, journal: li
         return {str(k) for k, x in v.items() if str(x).strip().lower().startswith("oui")} if isinstance(v, dict) else set()
     with ThreadPoolExecutor(4) as fils:
         bonnes = set().union(*fils.map(lot, [faits[n:n + LOT_VERIF] for n in range(0, len(faits), LOT_VERIF)]))
-    return faits_confirmes([dict(f, preuves=[p for n, p in enumerate(f["preuves"]) if f"{f['id']}.{n}" in bonnes]) for f in faits], sources)
+    return faits_confirmes([dict(f, preuves=[p for n, p in enumerate(f["preuves"]) if f"{f['id']}.{n}" in bonnes]) for f in faits], sources, seul)
 
 
 def confirmer(faits: list[dict], sources: list[dict], cle: str, journal: list) -> list[dict]:
@@ -433,21 +473,26 @@ STYLE
 - Le lecteur ne connaît rien au sujet. Construis l'article comme une explication : 1) ce qui s'est passé, 2) de quoi on parle et comment
   ça marche, à l'aide des REPÈRES, 3) pourquoi c'est important et qui n'est pas d'accord, 4) ce qui reste ouvert.
 - Montre le lien entre les idées (« concrètement », « c'est pourquoi », « autrement dit »), mais seulement si les faits l'établissent.
-- 3 ou 4 intertitres précis et parlants, dont un sous forme de question que se pose le lecteur (pas « Ce qui s'est passé » ni « Pourquoi cela compte »).
+- 4 à 6 intertitres précis et parlants, dont un sous forme de question que se pose le lecteur (pas « Ce qui s'est passé » ni « Pourquoi cela compte »).
 - Paragraphes de 2 ou 3 phrases, une idée par paragraphe, reliés par des transitions (« Mais », « En face », « Reste que »).
 - Phrases de longueur variée, voix active, français naturel : aucun calque de l'anglais.
 - Une personne dont les faits ne disent pas la fonction n'est pas nommée : laisse ce fait de côté.
 - Les REPÈRES servent l'histoire : garde ceux qui aident à la comprendre, reformulés simplement ; ne les récite pas.
 - Aucun jargon : remplace ou explique chaque mot technique ou étranger dès sa première apparition, avec des mots de tous les jours.
+- Sois concret, jamais superficiel : pour un programme, une loi ou une décision, présente les mesures domaine par domaine, avec leurs
+  chiffres, et dis pour chacune ce qui changerait pour les gens quand les faits l'établissent. Une critique est donnée avec sa raison.
+  Une phrase générale (« ses mesures suscitent le débat ») n'apprend rien : supprime-la.
 - Attribue les affirmations en variant les verbes (affirme, assure, conteste, précise), sans répéter « a déclaré que ».
 
 RIGUEUR
 - Utilise UNIQUEMENT les faits fournis : aucun autre nombre, nom, date, cause ou conséquence.
 - Quand les faits donnent la réponse de la partie mise en cause, elle figure dans l'article.
+- Un fait qui commence par « Selon LCP : » ne vient que de ce média : écris « selon LCP » (avec le nom indiqué) au moins une fois
+  dans la partie qui l'emploie. Les autres faits sont recoupés, n'y ajoute pas de média.
 - Une déclaration n'est pas une vérité établie : garde son auteur, tel qu'il figure dans le fait, et n'en ajoute aucun.
-- Pas de scénarios, de prévisions ni d'avis. N'utilise pas tous les faits s'ils se répètent.
+- Pas de scénarios, de prévisions ni d'avis. Utilise tous les faits qui apprennent quelque chose, sans te répéter.
 - Écris les nombres en chiffres, tels qu'ils figurent dans les faits, avec leur unité. Espace avant « : ».
-- 350 à 500 mots. Lexique de 3 termes employés dans l'article, définitions d'une phrase, sans chiffres.
+- 500 à 750 mots, tant que les faits apportent du neuf ; plus court plutôt que du remplissage. Lexique de 3 à 5 termes employés dans l'article, définitions d'une phrase, sans chiffres.
 
 """ + pedagogie.REGLE
 
@@ -504,12 +549,15 @@ def deja_traite(sujet: dict, publies: list[dict]) -> bool:
 
 
 def lire_sources(liens: list[str], lire=fetch_source_full_text) -> list[dict]:
-    """Les articles lisibles, dans l'ordre donné, SOURCES_MAX au plus. Gratuit : aucun modèle."""
-    sources = []
-    for u in liens[:16]:
-        if len(sources) < SOURCES_MAX and u.startswith("http") and (texte := lire(u, max_chars=7000)):
-            sources.append({"url": u, "texte": texte})
-    return sources
+    """Les articles les plus complets, SOURCES_MAX au plus : d'abord le plus fourni de chaque média, puis les autres. L'ordre des liens
+    ne compte pas (24 décembre 2026 : l'article le plus riche, arrivé quinzième, n'était pas lu). Gratuit : aucun modèle."""
+    adresses = [u for u in dict.fromkeys(liens) if u.startswith("http")][:20]
+    with ThreadPoolExecutor(8) as fils:
+        textes = list(fils.map(lambda u: lire(u, max_chars=TEXTE_MAX), adresses))
+    lus = sorted(({"url": u, "texte": t} for u, t in zip(adresses, textes) if t), key=lambda s: -len(s["texte"]))
+    vus: set[str] = set()
+    premiers = [s for s in lus if not (media(s["url"]) in vus or vus.add(media(s["url"])))]
+    return (premiers + [s for s in lus if s not in premiers])[:SOURCES_MAX]
 
 
 def assez_de_medias(sources: list[dict]) -> bool:
@@ -570,12 +618,16 @@ def produire(sujet: dict, cle: str, sources: list[dict], journal: list | None = 
     if not assez_de_medias(sources):
         return dict(fiche, motif=f"moins de {MEDIAS_MIN} médias lisibles")
     releves = extraire(sujet, sources, cle, journal)
-    faits = faits_confirmes(confirmer(releves, sources, cle, journal), sources)
-    if len(faits) >= FAITS_MIN:
-        faits = verifier_faits(faits, sources, cle, journal)
+    recoupes = lambda: sum(not f.get("media") for f in faits)
+    faits = faits_confirmes(confirmer(releves, sources, cle, journal), sources, seul=True)
+    if recoupes() >= FAITS_MIN:
+        faits = verifier_faits(faits, sources, cle, journal, seul=True)
+    for f in faits:
+        if f.get("media"):
+            f["fait"] = f"Selon {f['media']} : {f['fait']}"
     fiche.update(faits=faits, faits_releves=[f["fait"] for f in releves])
-    if len(faits) < FAITS_MIN:
-        return dict(fiche, motif=f"{len(faits)} faits confirmés seulement (minimum {FAITS_MIN})")
+    if recoupes() < FAITS_MIN:                    # la base de l'article reste recoupée par deux médias
+        return dict(fiche, motif=f"{recoupes()} faits confirmés seulement (minimum {FAITS_MIN})")
     pages, aides = reperes(sujet, faits, cle, journal)
     if len(aides) >= REPERES_MIN:
         debut = len(sources)
@@ -596,7 +648,7 @@ def produire(sujet: dict, cle: str, sources: list[dict], journal: list | None = 
         if not soucis and longueur(article) >= MOTS_MIN:
             return dict(fiche, statut="brouillon")
         if not soucis:
-            soucis = [f"article trop court : {longueur(article)} mots, il en faut 350 à 500"]
+            soucis = [f"article trop court : {longueur(article)} mots, il en faut 500 à 750"]
     return dict(fiche, motif="contrôle non passé après trois rédactions et retrait des phrases contestées")
 
 

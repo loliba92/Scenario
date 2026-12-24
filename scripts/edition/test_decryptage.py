@@ -74,5 +74,31 @@ class ControleTest(unittest.TestCase):
         self.assertEqual([x["id"] for x in d.candidats(items, set())], ["ok"])
 
 
+class ArticleComplet(unittest.TestCase):
+    """24 décembre 2026 : un article trop superficiel (listes non lues, article le plus riche ignoré, mesures d'un seul média perdues)."""
+    SRC = [{"url": "https://lcp.fr/a", "texte": "La construction de 20.000 places de prison est prévue par le candidat."},
+           {"url": "https://inconnu.example/b", "texte": "La suppression de 30.000 lits est prévue par le candidat."}]
+    FAITS = [{"fait": "Il veut construire 20 000 places de prison.", "preuves": [{"source": 0, "citation": "La construction de 20.000 places de prison est prévue par le candidat."}]},
+             {"fait": "Il veut supprimer 30 000 lits.", "preuves": [{"source": 1, "citation": "La suppression de 30.000 lits est prévue par le candidat."}]}]
+
+    def test_un_seul_media_suivi_accepte_mais_marque(self):
+        self.assertEqual(d.faits_confirmes(self.FAITS, self.SRC), [])
+        g = d.faits_confirmes(self.FAITS, self.SRC, seul=True)
+        self.assertEqual([(f["fait"], f["media"]) for f in g], [("Il veut construire 20 000 places de prison.", "LCP")])
+
+    def test_le_media_doit_etre_nomme(self):
+        f = [dict(x, fait="Selon LCP : " + x["fait"]) for x in d.faits_confirmes(self.FAITS, self.SRC, seul=True)]
+        def article(t):
+            sec = [{"intertitre": "Les places de prison", "paragraphes": [{"texte": x, "faits": [1]}]} for x in (t, "Selon LCP, il veut construire des places de prison.")]
+            return {"titre": "Places de prison", "chapeau": "Il veut construire des places.", "sections": sec, "lexique": []}
+        self.assertTrue(any("média à nommer" in x for x in d.problemes_du_texte(article("Il veut construire 20 000 places de prison."), f, self.SRC)))
+        self.assertFalse(d.problemes_du_texte(article("Selon LCP, il veut construire 20 000 places de prison."), f, self.SRC))
+
+    def test_les_articles_les_plus_complets_sont_lus(self):
+        liens = [f"https://m{n}.fr/a" for n in range(12)]
+        lus = d.lire_sources(liens, lire=lambda u, max_chars: "x" * (100 + 10 * liens.index(u)))
+        self.assertEqual(len(lus), d.SOURCES_MAX)
+        self.assertEqual(lus[0]["url"], liens[-1])
+
 if __name__ == "__main__":
     unittest.main()
