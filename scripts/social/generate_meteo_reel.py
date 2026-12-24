@@ -41,6 +41,7 @@ def e(texte) -> str:
 
 
 def insecable(texte) -> str:
+    texte = re.sub(r"\b(Le|La) (?=[A-ZÉ])", "\\1\u00a0", texte)        # « Le Pen » ne se coupe pas
     return re.sub(r"(\w+(?:-\w+)+)", r'<span class="nb">\1</span>', e(texte))
 
 

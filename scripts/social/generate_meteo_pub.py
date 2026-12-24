@@ -1,11 +1,10 @@
 #!/usr/bin/env python3
-"""Les images « La météo de l'actu » du jour (1080x1350), pour Instagram et Facebook : un carrousel de huit pages au plus.
+"""Les images « La météo de l'actu » du jour (1080x1350), pour Instagram et Facebook : un carrousel de sept pages au plus.
 
 1. l'accroche, la photo de la nouvelle qui pèse le plus (dans son cadre, sans texte dessus) et les températures (France, Monde, trois domaines) ;
 2. une page par zone (France, Monde, puis les trois domaines qui pèsent le plus ce jour-là) : sa température, sa tendance et les
    nouvelles qui la font, inquiétantes et rassurantes. Une nouvelle n'apparaît qu'une fois ; une zone sans nouvelle propre n'a pas de page ;
-   puis une page pour les domaines restants (culture, tech, sport…) : leur nouvelle la plus importante du jour ;
-3. la conclusion : Scénario, « Rien n’est écrit à l’avance. La suite, c’est à vous de l’écrire. »
+   puis une page commune « Et aussi » pour les autres domaines (politique, culture, tech, sport…) : quatre nouvelles, toutes illustrées.
 
 Chaque photo vient de la banque de photos libres, sinon de l'article, et son crédit ferme le texte de la publication (sans photo lisible : le titre seul).
 Fabriquées une fois par jour, au passage du soir, dans assets/social/meteo/ ; les 14 derniers jours sont gardés.
@@ -44,7 +43,9 @@ MOIS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août
 
 
 PAR_SENS = 2                 # nouvelles inquiétantes, puis rassurantes, au plus sur chaque page
-MIN_PAR_PAGE = 2             # en dessous, la zone n'a pas de page à elle
+MIN_PAR_PAGE = 3             # en dessous, les nouvelles de la zone rejoignent la page commune « Et aussi »
+MAX_PAR_PAGE = 4
+CANDIDATES = 4               # nouvelles essayées pour chaque domaine de la page commune : seules celles qui ont une photo y entrent
 
 
 def _photo_de_presse(it: dict) -> dict:
@@ -106,9 +107,10 @@ def _nouvelles(domaine: dict, par_id: dict, vus: list[dict]) -> list[dict]:
 
 
 def _autres(donnees: dict, cles: list[str], noms: dict, vus: list[dict]) -> list[dict]:
-    """La nouvelle la plus importante des dernières 24 heures pour chaque domaine sans page à lui (culture, tech, sport…)."""
+    """Les nouvelles les plus importantes des dernières 24 heures de chaque domaine sans page à lui (culture, tech, sport…)."""
     liste = []
     for cle in cles:
+        n = 0
         for it in sorted((i for i in climat.dernieres_24h(donnees) if i.get("domaine") == cle), key=lambda i: -(i.get("note") or 0)):
             titre = it.get("titre_court") or it.get("titre_fr") or it["titre"]
             if reseaux.a.sans_sujet(it) or ECARTES.search(titre) or any(v["id"] == it["id"] or _meme_affaire(v["titre"], titre) for v in vus):
@@ -116,8 +118,22 @@ def _autres(donnees: dict, cles: list[str], noms: dict, vus: list[dict]) -> list
             nouvelle = {"id": it["id"], "sens": None, "domaine": noms[cle], "titre": titre, "deces": reseaux.est_hommage(it), **_photo_de_presse(it)}
             liste.append(nouvelle)
             vus.append(nouvelle)
-            break
+            n += 1
+            if n == CANDIDATES:
+                break
     return liste
+
+
+def page_commune(c: dict) -> list[dict]:
+    """« Et aussi » : quatre nouvelles au plus, toutes avec leur photo, un domaine après l'autre (demande du propriétaire, 24 décembre 2026 :
+    pas de page presque vide, pas de carte sans image). Y entrent aussi les zones qui n'ont pas assez de nouvelles pour leur page."""
+    par_domaine: dict[str, list] = {}
+    for t in [{**t, "domaine": x["nom"], "sens": None} for x in c["tuiles"] if len(x["titres"]) < MIN_PAR_PAGE for t in x["titres"]] + c.get("autres", []):
+        if t.get("photo"):
+            par_domaine.setdefault(t["domaine"], []).append(t)
+    tour = [t for rang in range(CANDIDATES) for liste in par_domaine.values() for t in liste[rang:rang + 1]][:MAX_PAR_PAGE]
+    ordre = list(par_domaine)
+    return sorted(tour, key=lambda t: ordre.index(t["domaine"])) if len(tour) > 1 else []
 
 
 def contenu(donnees: dict, histo: dict) -> dict | None:
@@ -208,8 +224,8 @@ h1{font:900 64px/1.08 Fraunces,serif;letter-spacing:-.5px;text-shadow:0 3px 24px
         return (f'<div style="display:flex;flex:1;min-height:0;max-height:{haut}px;background:#fff;color:#16202e;border-radius:28px;overflow:hidden">'
                 + (f'<div style="flex:none;width:280px;background:url({t["photo"]}) 50% 30%/cover"></div>' if t.get("photo") else "") +
                 f'<div style="flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;padding:0 26px">'
-                + (f'<div style="margin-bottom:10px;font:700 30px Inter;color:#66758a">{e(t["domaine"])}</div>' if t.get("domaine") else "") +
-                f'<div data-fit style="max-height:196px;overflow:hidden;font:700 44px/1.2 Inter;text-wrap:pretty">{fleche(t)} {titre(t["titre"])}</div>'
+                + (f'<div style="margin-bottom:6px;font:700 28px Inter;color:#66758a">{e(t["domaine"])}</div>' if t.get("domaine") else "") +
+                f'<div data-fit style="max-height:{haut - 58 if t.get("domaine") else 196}px;overflow:hidden;font:700 {40 if t.get("domaine") else 44}px/1.2 Inter;text-wrap:pretty">{fleche(t)} {titre(t["titre"])}</div>'
                 f'</div></div>')
 
     def tendance(x):
@@ -227,24 +243,22 @@ h1{font:900 64px/1.08 Fraunces,serif;letter-spacing:-.5px;text-shadow:0 3px 24px
                 f'<div style="margin-top:10px;font:600 36px Inter;white-space:nowrap">{e(x["t"])}{e(tendance(x))}</div></div>'
                 f'{picto(rang_du_temps(x["s"]), 124)}'
                 f'<span style="font:900 150px/1 Fraunces,serif;letter-spacing:-5px;white-space:nowrap">{x["g"]}°</span></div>'
-                + f'<div style="flex:1;min-height:0;display:flex;flex-direction:column;gap:16px;margin:20px 0 20px">{"".join(carte(t) for t in x["titres"][:4])}</div>'
+                + f'<div style="flex:1;min-height:0;display:flex;flex-direction:column;gap:16px;margin:20px 0 20px">{"".join(carte(t) for t in x["titres"][:MAX_PAR_PAGE])}</div>'
                 + pied('<span style="font:600 27px Inter"><span style="color:#7fb2ff">▼</span> inquiète &nbsp; <span style="color:#ff8577">▲</span> rassure</span>').replace('class="pied"', 'class="pied" style="margin-top:0"'))
+
+    communes = page_commune(c)
 
     def autres():
         """Les domaines qui n'ont pas leur page : une nouvelle chacun, sur une seule page."""
-        noms = " · ".join(t["domaine"] for t in c.get("autres") or [])
+        noms = " · ".join(dict.fromkeys(t["domaine"] for t in communes))
         return (tete + marque
                 + f'<div style="margin-top:20px;padding:24px 34px;border-radius:32px;background:#5b6b7d"><h1 style="font-size:72px;line-height:1.35;text-shadow:none">Et aussi</h1>'
                 f'<div style="margin-top:10px;font:600 36px Inter">{e(noms)}</div></div>'
-                f'<div style="flex:1;min-height:0;display:flex;flex-direction:column;gap:16px;margin:20px 0 20px">{"".join(carte(t, 290) for t in c["autres"])}</div>'
-                + pied('<span></span>').replace('class="pied"', 'class="pied" style="margin-top:0"'))
+                f'<div style="flex:1;min-height:0;display:flex;flex-direction:column;gap:16px;margin:20px 0 20px">{"".join(carte(t) for t in communes)}</div>'
+                + pied('<span>Rien n’est écrit à l’avance.</span>').replace('class="pied"', 'class="pied" style="margin-top:0"'))
 
-    zones = [zone(x) for x in c["tuiles"] if len(x["titres"]) >= MIN_PAR_PAGE] + ([autres()] if len(c.get("autres") or []) >= MIN_PAR_PAGE else [])
-    trois = (tete + marque
-             + '<div style="margin:auto 0"><h1 style="font-size:132px;line-height:1.1;letter-spacing:-2.5px;margin-left:-4px;white-space:nowrap">Rien n’est écrit<br><em>à l’avance.</em></h1>'
-             '<p style="margin-top:40px;font:600 44px Inter">La suite, c’est à vous de l’écrire.</p></div>'
-             + pied("<span></span>").replace('class="pied"', 'class="pied" style="margin-top:0"'))
-    return [un, *zones, trois]
+    zones = [zone(x) for x in c["tuiles"] if len(x["titres"]) >= MIN_PAR_PAGE] + ([autres()] if communes else [])
+    return [un, *zones]
 
 
 # Réduit d'un point à la fois un texte trop long pour sa place (nom de domaine, titre d'actualité), sans jamais descendre sous 24 px.
@@ -273,8 +287,8 @@ def fabriquer(contenus: list[str], jour: str) -> list[Path]:
 
 def credits(c: dict) -> str:
     """Les auteurs des photos montrées. Jamais sur les images : cette ligne ferme le texte de la publication (envoi_buffer.py)."""
-    noms = dict.fromkeys(t["source"] for x in [*c["tuiles"], {"titres": c.get("autres", [])}] if len(x["titres"]) >= MIN_PAR_PAGE for t in x["titres"][:4]
-                         if t.get("photo") and t.get("source"))
+    montrees = [t for x in c["tuiles"] if len(x["titres"]) >= MIN_PAR_PAGE for t in x["titres"][:MAX_PAR_PAGE]] + page_commune(c)
+    noms = dict.fromkeys(t["source"] for t in montrees if t.get("photo") and t.get("source"))
     return ", ".join(sorted(noms, key=lambda n: " / CC " not in n))        # licence qui exige la mention : en tête, jamais coupée
 
 
@@ -284,7 +298,7 @@ def fiche(c: dict, jour: str, images: int) -> dict:
     chiffres = ", ".join(f"{x['nom']} {t(x['g'])}" for x in c["tuiles"][:2])
     return {"date": jour, "images": images, "titre": f"La météo de l’actu, {c['jour']}",
             "texte": f"{chiffres}. Le monde va-t-il mieux aujourd’hui\u00a0?\n\nRien n’est écrit à l’avance.",
-            "credit": credits(c), "titres": [t["titre"] for x in c["tuiles"] for t in x["titres"]] + [t["titre"] for t in c.get("autres", [])]}
+            "credit": credits(c), "titres": [t["titre"] for x in c["tuiles"] for t in x["titres"]]}
 
 
 def du_soir(maintenant: dt.datetime) -> bool:
