@@ -264,6 +264,19 @@ def titres_recents(donnees: dict, etat: dict) -> list[str]:
     return [e["titre"] for e in etat.values() if e.get("titre") and e.get("vu") and date_paris(e) >= debut]
 
 
+# Mots de 5 lettres et plus qui ne disent rien du sujet (six premières lettres, comme mots_du_titre).
+MOTS_VAGUES = {m[:6] for m in ("après avant contre entre selon encore depuis pendant toujours nouveau nouvelle nouveaux nouvelles premier première "
+                               "ministre président présidente gouvernement annonce plusieurs personnes journée monde année années décembre janvier "
+                               "février mars avril juillet septembre octobre novembre scénario pourquoi comment faire moins autre autres").split()}
+
+
+def meme_sujet(titre: str, autre: str, communs: int = 3) -> bool:
+    """Deux titres racontent la même information, même tournés autrement : très proches, ou trois mots importants en commun
+    (« SpaceX a limité Starlink en Ukraine » et « Ukraine : pourquoi SpaceX bride Starlink », publiés tous les deux le 24 décembre 2026)."""
+    mots = lambda t: decryptage_publication.mots_du_titre({"titre": t}) - MOTS_VAGUES
+    return a.proche(titre, autre) or len(mots(titre) & mots(autre)) >= communs
+
+
 def candidates(donnees: dict, etat: dict) -> list[dict]:
     """Les actualités diffusables, de la plus à la moins importante : jamais déjà diffusées (identifiant ou articles sources
     communs, quel que soit le jour), de note suffisante, et qui ne reprennent pas un sujet déjà publié récemment sous un autre
@@ -272,6 +285,7 @@ def candidates(donnees: dict, etat: dict) -> list[dict]:
     ids = {e["id"] for e in etat.values()}
     urls = set().union(*(set(e.get("urls") or ()) for e in etat.values())) if etat else set()
     vus = titres_recents(donnees, etat)
+    debut = (a.date_iso(donnees["genere_le"]) - dt.timedelta(days=JOURS_MEMOIRE - 1)).isoformat()
     out = []
     tete = diff.choix_du_jour(donnees, a.NB_TOP)
     vues = {it["id"] for it in tete}                  # l'après-midi, la tête est souvent déjà publiée : les suivantes, si elles sont importantes
@@ -280,7 +294,9 @@ def candidates(donnees: dict, etat: dict) -> list[dict]:
         if it["id"] in ids or (urls_de(it) & urls) or (it.get("note") or 0) < NOTE_MIN or a.hors_actualite(it.get("titre_fr") or it["titre"]):
             continue
         titre = it.get("titre_fr") or it["titre"]
-        if any(a.proche(titre, t) for t in vus):
+        sujet = etiquette_de(it)                      # même étiquette dorée (« Ukraine et Russie ») : deux mots communs suffisent
+        if any(meme_sujet(titre, t) for t in vus) or (sujet and any(
+                e.get("sujet") == sujet and e.get("vu") and date_paris(e) >= debut and meme_sujet(titre, e.get("titre") or "", 2) for e in etat.values())):
             continue
         vus.append(titre)
         out.append(it)
@@ -390,6 +406,8 @@ def meilleure_photo(it: dict, dest: Path, telecharger=None, lire=None, seule=une
         retenue = None
         dest.unlink(missing_ok=True)
     note = note_photo(dest) if retenue else 99.0
+    if retenue and "overlay" in (it.get("image") or ""):     # logo du journal incrusté (The Guardian) : une autre photo si possible
+        note = max(note, 1.0) * 3
     essai = dest.with_suffix(".essai")
     for lien in [l for l in liens_par_proximite(it) if not est_revue_de_presse(l)][:ESSAIS_PHOTO]:
         if note <= AGRANDI_ACCEPTABLE:
@@ -397,7 +415,7 @@ def meilleure_photo(it: dict, dest: Path, telecharger=None, lire=None, seule=une
         url = (lire(lien["url"]) or "").strip()
         if not a.image_valable(url) or not telecharger(photo_grande(url), essai):
             continue
-        n = note_photo(essai)
+        n = note_photo(essai) * (3 if "overlay" in url else 1)
         if n < note * 0.8 and (not hommage or seule(essai)):   # il faut un vrai gain pour changer de photo
             essai.replace(dest)
             retenue, note = dest, n
@@ -722,9 +740,15 @@ def ajouter_decryptage(etat: dict, quand: dt.datetime, generer=None, articles: l
     L'article automatique est limité à un par jour ; les autres sont demandés par le propriétaire (24 décembre 2026)."""
     jour = quand.astimezone(PARIS).date().isoformat()
     deja = {e.get("lien") for e in etat.values()}
+    debut = (quand.astimezone(PARIS).date() - dt.timedelta(days=JOURS_MEMOIRE - 1)).isoformat()
+    recents = [e for e in etat.values() if e.get("vu") and date_paris(e) >= debut]
     faits = []
     for d in (decryptage_publication.index() if articles is None else articles):
-        if d["jour"] == jour and diff.SITE + d["chemin"] not in deja:
+        if d["jour"] != jour or diff.SITE + d["chemin"] in deja:
+            continue
+        # L'information est déjà partie sur les réseaux : l'article reste sur le site, sans seconde publication.
+        if not any(e.get("id") == d.get("sujet") or set(e.get("urls") or ()) & set(d.get("liens") or ())
+                   or any(meme_sujet(t, e.get("titre") or "") for t in (d["titre"], d.get("sujet_titre") or "") if t) for e in recents):
             faits.append(_ajouter_un_decryptage(etat, quand, jour, d, generer))
     return [f for f in faits if f]
 
@@ -746,7 +770,7 @@ def _ajouter_un_decryptage(etat: dict, quand: dt.datetime, jour: str, d: dict, g
             print(f"[reseaux] image du décryptage non produite ({type(err).__name__})")
             return None
     etat[fichier.name] = {"id": f"decryptage-{jour}-{nom}", "jour": jour, "vu": quand.isoformat(), "creneau": "decryptage", "titre": d["titre"],
-                          "texte": d["chapeau"], "categorie": RUBRIQUE_DECRYPTAGE, "lien": diff.SITE + d["chemin"], "urls": []}
+                          "texte": d["chapeau"], "categorie": RUBRIQUE_DECRYPTAGE, "lien": diff.SITE + d["chemin"], "urls": sorted(d.get("liens") or [])}
     return fichier
 
 
