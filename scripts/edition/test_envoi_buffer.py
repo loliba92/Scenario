@@ -39,7 +39,18 @@ class EnvoiTest(unittest.TestCase):
 
     def test_rien_d_avant_l_activation_ni_apres_la_derniere_heure(self):
         self.assertEqual(b.envoyer({}, [self.entree("a", self.MATIN - dt.timedelta(hours=1))], FauxBuffer(), self.MATIN), 0)
-        self.assertIsNone(b.prochaine_heure(dt.datetime(2026, 12, 24, 20, 30, tzinfo=dt.timezone.utc), set()))
+        self.assertIsNone(b.prochaine_heure(dt.datetime(2026, 12, 24, 21, 30, tzinfo=dt.timezone.utc), set()))
+
+    def test_un_reseau_deconnecte_ne_prend_pas_toutes_les_heures(self):
+        class Sans(FauxBuffer):
+            def canaux(self):
+                return "org", {"facebook": "f", "instagram": "i"}
+        etat, faux = {"depuis": self.MATIN.isoformat()}, Sans()
+        b.envoyer(etat, [self.entree("a", self.MATIN)], faux, self.MATIN)
+        heure = etat["envois"]["a"]["quand"]
+        self.assertEqual(b.envoyer(etat, [self.entree("a", self.MATIN)], faux, self.MATIN + dt.timedelta(hours=5)), 0)
+        self.assertEqual(etat["envois"]["a"]["quand"], heure)
+        self.assertIn("threads", etat["erreurs"][0])
 
     def test_longueur_des_textes(self):
         e = self.entree("a", self.MATIN)

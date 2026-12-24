@@ -141,12 +141,16 @@ jobs:
         env:
           BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
         run: |
-          python3 scripts/social/envoi_buffer.py || echo "Envoi Buffer en échec."
+          git fetch origin main && git reset --hard origin/main
+          python3 scripts/social/envoi_buffer.py || python3 scripts/edition/alertes_pipeline.py "Envoi Buffer" || true
           cp data/buffer.json /tmp/buffer.json
+          cp data/alertes-pipeline.json /tmp/alertes.json
           for attempt in 1 2 3; do
             git fetch origin main && git reset --hard origin/main
-            cp /tmp/buffer.json data/buffer.json
-            git add data/buffer.json
+            # « actif » et « depuis » restent ceux de main : un arrêt demandé pendant le passage n'est jamais annulé.
+            python3 -c "import json;n=json.load(open('/tmp/buffer.json'));m=json.load(open('data/buffer.json'));[n.__setitem__(k,m[k]) for k in ('actif','depuis') if k in m];json.dump(n,open('data/buffer.json','w'),ensure_ascii=False,indent=1)"
+            cp /tmp/alertes.json data/alertes-pipeline.json
+            git add data/buffer.json data/alertes-pipeline.json
             git diff --cached --quiet && exit 0
             git commit -m "[reseaux] suivi des envois Buffer"
             git push origin main && exit 0

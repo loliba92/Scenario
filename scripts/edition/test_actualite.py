@@ -1316,6 +1316,14 @@ class DecesUneSeuleFoisTest(unittest.TestCase):
         self.assertNotIn("doublon_de", cible[2])
 
 
+class AnnonceDecesTest(unittest.TestCase):
+    def test_la_mort_d_un_inconnu_n_est_pas_un_deces_nomme(self):
+        import actualite
+        self.assertIsNone(actualite._ANNONCE_DECES.search("Mort d'un adolescent à Nantes : une enquête"))
+        self.assertIsNotNone(actualite._ANNONCE_DECES.search("Mort de Clint Eastwood"))
+        self.assertIsNotNone(actualite._ANNONCE_DECES.search("L'acteur MEURT à 96 ans"))
+
+
 if __name__ == "__main__":
     unittest.main()
 
