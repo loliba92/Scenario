@@ -183,32 +183,42 @@ def _complete(semaine: list | None) -> bool:
     return bool(semaine) and all(sum(g is not None for _, g in z["points"]) >= 4 for z in semaine)
 
 
+COURBES = (("#ffffff", 9, "Tout"), ("#3987e5", 6, "France"), ("#d95926", 6, "Monde"))       # toujours la même couleur pour la même zone
+
+
 def semaine(zones: list[dict]) -> str:
-    """« 7 jours d'actu » : une courbe par zone, toutes à la même échelle, la température écrite chaque jour, aujourd'hui en doré."""
+    """« 7 jours d'actu » : un seul graphique, trois courbes (demande du propriétaire, 24 décembre 2026). Les trois cases du haut donnent
+    la température du jour et servent de légende ; chaque courbe porte aussi son nom au bout."""
     degres = lambda n: f'{"−" if n < 0 else ""}{abs(n)}°'
     mesures = [g for z in zones for _, g in z["points"] if g is not None]
-    bas, haut = min(mesures), max(max(mesures), min(mesures) + 10)
+    bas, haut = min(min(mesures) // 5 * 5, 0), max(-(-max(mesures) // 5) * 5, 5)
     ensemble = [(g, jour) for jour, g in zones[0]["points"] if g is not None]
     froid, chaud = min(ensemble), max(ensemble)
-    x, y = (lambda n: 60 + n * 142), (lambda g: 134 - (g - bas) / (haut - bas) * 78)
+    x, y = (lambda n: 112 + n * 117), (lambda g: 596 - (g - bas) / (haut - bas) * 550)
 
-    def carte(z):
-        pts = [(n, jour, g) for n, (jour, g) in enumerate(z["points"]) if g is not None]
-        ligne = " ".join(f"{x(n)},{y(g):.0f}" for n, _, g in pts)
-        zero = f'<path d="M20 {y(0):.0f}H948" stroke="rgba(255,255,255,.22)" stroke-width="2"/><text x="20" y="{y(0) - 8:.0f}" font-size="22" fill="#b9c4d4">0°</text>' if bas <= 0 <= haut else ""
-        marques = "".join(f'<circle cx="{x(n)}" cy="{y(g):.0f}" r="{13 if n == 6 else 9}" fill="{"#ffd36b" if n == 6 else "#fff"}" stroke="#1b2538" stroke-width="4"/>'
-                          f'<text x="{x(n)}" y="{y(g) + (46 if g < 0 else -24):.0f}" font-size="{40 if n == 6 else 34}" font-weight="700" fill="{"#ffd36b" if n == 6 else "#fff"}">{degres(g)}</text>'
-                          for n, _, g in pts)
-        jours = "".join(f'<text x="{x(n)}" y="218" font-size="28" font-weight="600" fill="{"#ffd36b" if n == 6 else "#b9c4d4"}">{"auj." if n == 6 else jour[:3] + "."}</text>'
-                        for n, (jour, _) in enumerate(z["points"]))
-        return (f'<div style="flex:1;display:flex;flex-direction:column;justify-content:center;background:#1b2538;border-radius:32px;padding:14px 0 10px">'
-                f'<div style="padding:0 34px;font:700 40px Inter">{html.escape(z["nom"].replace("\'", "’"))}</div>'
-                f'<svg viewBox="0 0 968 224" width="968" height="224" font-family="Inter" text-anchor="middle">{zero}'
-                f'<polyline points="{ligne}" fill="none" stroke="#7fb2ff" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>{marques}{jours}</svg></div>')
-
+    cases = "".join(f'<div style="flex:1;background:#1b2538;border-radius:28px;padding:18px 26px"><div style="display:flex;align-items:center;gap:14px;font:700 32px Inter;'
+                    f'white-space:nowrap"><i style="flex:none;width:30px;height:10px;border-radius:5px;background:{c}"></i>{html.escape(nom)}</div>'
+                    f'<div style="font:700 72px/1.1 Fraunces;margin-top:4px">{degres(z["points"][-1][1]) if z["points"][-1][1] is not None else "–"}</div></div>'
+                    for z, (c, _, _), nom in zip(zones, COURBES, ("Toute l’actu", "France", "Monde")))
+    grille = "".join(f'<path d="M84 {y(g):.0f}H836" stroke="rgba(255,255,255,{".45" if g == 0 else ".13"})" stroke-width="2"/>'
+                     f'<text x="66" y="{y(g) + 10:.0f}" text-anchor="end" font-size="28" fill="#b9c4d4">{degres(g)}</text>' for g in range(bas, haut + 1, 5))
+    jours = "".join(f'<text x="{x(n)}" y="668" font-size="30" font-weight="{700 if n == 6 else 500}" fill="{"#fff" if n == 6 else "#b9c4d4"}">{"auj." if n == 6 else jour[:3] + "."}</text>'
+                    for n, (jour, _) in enumerate(zones[0]["points"]))
+    traces, bouts = "", []
+    for z, (c, epais, nom) in reversed(list(zip(zones, COURBES))):          # l'ensemble se dessine en dernier : il reste au-dessus
+        pts = [(x(n), y(g)) for n, (_, g) in enumerate(z["points"]) if g is not None]
+        traces += (f'<polyline points="{" ".join(f"{a},{o:.0f}" for a, o in pts)}" fill="none" stroke="{c}" stroke-width="{epais}" stroke-linejoin="round" stroke-linecap="round"/>'
+                   + "".join(f'<circle cx="{a}" cy="{o:.0f}" r="{epais + 4}" fill="{c}" stroke="#1b2538" stroke-width="4"/>' for a, o in pts))
+        bouts.append([pts[-1][1], nom])
+    bouts.sort()
+    for a, o in zip(bouts, bouts[1:]):                  # deux noms ne se chevauchent jamais
+        o[0] = max(o[0], a[0] + 36)
+    noms = "".join(f'<text x="842" y="{o + 10:.0f}" text-anchor="start" font-size="30" font-weight="700" fill="#fff">{nom}</text>' for o, nom in bouts)
     return (f'<h1 style="margin-top:16px;font-size:88px">7 jours <em>d’actu</em></h1>'
             f'<p style="margin:8px 0 22px;font:600 34px/1.3 Inter">Le plus froid\u00a0: {froid[1]}, {degres(froid[0])}. Le plus doux\u00a0: {chaud[1]}, {degres(chaud[0])}.</p>'
-            f'<div style="flex:1;min-height:0;display:flex;flex-direction:column;gap:16px;margin-bottom:22px">{"".join(carte(z) for z in zones)}</div>')
+            f'<div style="display:flex;gap:16px">{cases}</div>'
+            f'<div style="flex:1;min-height:0;display:flex;align-items:center;background:#1b2538;border-radius:32px;margin:16px 0 22px">'
+            f'<svg viewBox="0 0 968 690" width="968" height="690" font-family="Inter" text-anchor="middle">{grille}{jours}{traces}{noms}</svg></div>')
 
 
 def pages(c: dict) -> list[str]:
