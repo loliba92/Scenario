@@ -7,6 +7,9 @@ SOURCES = [{"url": "https://www.lemonde.fr/a", "texte": "L'État empruntera 340 
            {"url": "https://www.francetvinfo.fr/c", "texte": "Le montant prévu atteint 310 milliards d'euros l'an prochain."}]
 
 
+SUITE = {"intertitre": "La suite", "paragraphes": [{"texte": "La France emprunte.", "faits": [1]}]}
+
+
 def fait(texte, *preuves):
     return {"fait": texte, "preuves": [{"source": i, "citation": c} for i, c in preuves]}
 
@@ -31,14 +34,15 @@ class ControleTest(unittest.TestCase):
         article = {"titre": "Un emprunt record", "chapeau": "La France empruntera 340 milliards d'euros en 2027.",
                    "sections": [{"intertitre": "Les faits", "paragraphes": [
                        {"texte": "Selon Christine Lagarde, la France paiera 80 milliards. « Une dette hors de contrôle »", "faits": [1]},
-                       {"texte": "Un paragraphe sans appui.", "faits": []}]}], "lexique": []}
+                       {"texte": "Un paragraphe sans appui.", "faits": []}]}, SUITE], "lexique": []}
         soucis = " | ".join(d.problemes_du_texte(article, faits, SOURCES))
-        for attendu in ("80", "Lagarde", "hors de contrôle", "sans fait cité"):
+        for attendu in ("80", "Lagarde", "hors de contrôle", "aucun fait cité"):
             self.assertIn(attendu, soucis)
 
     def test_une_attribution_ajoutee_est_refusee(self):
         faits = d.faits_confirmes([self.bon], SOURCES)
-        article = {"sections": [{"paragraphes": [{"texte": "Selon Bercy, la France empruntera 340 milliards d'euros.", "faits": [1]}]}]}
+        article = {"titre": "T", "chapeau": "C", "sections": [SUITE, {"intertitre": "I", "paragraphes": [
+            {"texte": "Selon Bercy, la France empruntera 340 milliards d'euros.", "faits": [1]}]}]}
         self.assertIn("attribution", " ".join(d.problemes_du_texte(article, faits, SOURCES)))
 
     def test_nombres_comparables(self):
@@ -46,7 +50,8 @@ class ControleTest(unittest.TestCase):
         self.assertEqual(d.nombres("1,500 and 1.5"), {"1500", "1.5"})
 
     def test_les_phrases_contestees_sont_retirees(self):
-        article = {"sections": [{"intertitre": "I", "paragraphes": [{"texte": "La France emprunte. La dette explosera demain.", "faits": [1]}]}],
+        article = {"titre": "T", "chapeau": "C",
+                   "sections": [{"intertitre": "I", "paragraphes": [{"texte": "La France emprunte. La dette explosera demain.", "faits": [1]}]}, SUITE],
                    "lexique": [{"terme": "Dette", "definition": "Une somme due."}]}
         propre = d.elaguer(article, ["La dette explosera demain. : non prouvé"])
         self.assertEqual(propre["sections"][0]["paragraphes"][0]["texte"], "La France emprunte.")

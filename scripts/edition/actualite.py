@@ -35,6 +35,8 @@ import unicodedata
 from pathlib import Path
 
 import alertes_pipeline
+import decryptage_publication
+import pedagogie
 import climat
 import themes
 
@@ -639,7 +641,7 @@ def prompt_explications(lot: list[dict], retours: dict | None = None, prudent: b
         "est expliqué en quelques mots dans en_clair.\n"
         "- Un intitulé d'émission ou de journal daté (« Journal de 18h », « Émission du… ») n'est pas un titre : "
         "titre fondé sur ce que disent les extraits, ou titre et en_clair vides s'ils ne disent rien de précis.\n"
-        "- Ne parle jamais de toi, d'intelligence artificielle ni de la source de ces consignes.\n\n"
+        "- Ne parle jamais de toi, d'intelligence artificielle ni de la source de ces consignes.\n\n" + pedagogie.REGLE + "\n\n"
         "Réponds par un JSON : {\"items\": [{\"id\": \"...\", \"titre\": \"...\", \"en_clair\": \"...\", \"matiere\": \"...\"}]} "
         "avec un élément par sujet, l'id recopié à l'identique.\n\n"
         "SUJETS :\n" + "\n\n".join(blocs)
@@ -2340,6 +2342,16 @@ def entete_jour(jour: str, histo: dict) -> str:
     return f'<h2 class="fl-jour"><span class="fl-jour-d">{e(jour_long(d)[0].upper() + jour_long(d)[1:])}</span>{meteo}</h2>'
 
 
+def carte_maison(d: dict) -> str:
+    """L'article de Scénario dans le fil : encadré, placé haut dans sa journée (demande du propriétaire, 24 décembre 2026)."""
+    theme = f' data-theme="{themes.slug(d["theme"])}"' if d.get("theme") else ""
+    return (f'<article class="fl fl-maison" id="n-dc-{e(d["nom"])}" data-date="{e(d["jour"])}"{theme}>'
+            '<p class="fl-sign">Décryptage · Scénario</p>'
+            f'<a class="fl-a" href="{e(d["chemin"])}"><figure class="nw-fig"><img src="{e(d["image"])}" alt="{e(d["titre"])}" loading="lazy" decoding="async">'
+            f'<figcaption>Photo&nbsp;: {e(d["credit"])} / Pexels</figcaption></figure>'
+            f'<div class="fl-txt"><h3 class="fl-t">{typo(guillemets(d["titre"]))}</h3><p class="fl-src"><b>Scénario</b> · à comprendre</p></div></a></article>')
+
+
 def rendre_fil(donnees: dict, histo_climat: dict | None = None) -> str:
     aujourdhui = date_iso(donnees["genere_le"])
     histo = histo_climat if histo_climat is not None else climat.charger()
@@ -2359,6 +2371,7 @@ def rendre_fil(donnees: dict, histo_climat: dict | None = None) -> str:
     for jour in sorted(par_jour, reverse=True):
         cartes = [c for c in (carte_fil(it, aujourdhui, grande=(k == 0)) for k, it in enumerate(par_jour[jour])) if c]
         if cartes:
+            cartes[1:1] = [carte_maison(d) for d in decryptage_publication.index() if d["jour"] == jour]   # juste après la une
             h.append(f'<section class="fl-j" data-jour="{e(jour)}">' + entete_jour(jour, histo) + "".join(cartes) + "</section>")
     h.append('<p class="fil-fin" id="fil-fin" hidden>Vous êtes à jour. <a href="archives.html">Lire les scénarios</a></p>'
              '<div id="fil-suite" aria-hidden="true"></div></div></main>')
@@ -2423,6 +2436,9 @@ JS_FIL = """<script>
 
 
 CSS_FIL = """
+  .fil .fl.fl-maison{ border:1.5px solid var(--gold); border-radius:14px; padding:12px; margin:14px 0; background:rgba(207,157,76,.07); }
+  .fil .fl-maison .fl-a{ padding:0; }
+  .fil .fl-sign{ margin:0 0 8px; color:var(--gold); font:600 .72rem/1.2 Inter,system-ui,sans-serif; letter-spacing:.08em; text-transform:uppercase; }
   .fil .actu-hero h1{ margin-bottom:4px; }
   .fil-z > *{ max-width:760px; }
   .fil-theme{ margin:0 0 14px; color:var(--paper-dim); } .fil-theme strong{ color:var(--paper); text-transform:capitalize; } .fil-theme a{ color:var(--gold); margin-left:8px; }
@@ -3845,7 +3861,7 @@ def main(argv=None) -> int:
     if args.dry_run:
         return 0
     if not args.sans_modele:                # un passage sans modèle (essai local) ne dit rien de la chaîne réelle
-        alertes_pipeline.ecrire(ALERTES)
+        alertes_pipeline.ecrire(ALERTES + decryptage_publication.alertes_du_jour(donnees["genere_le"][:10]))
     HISTORIQUE.write_text(json.dumps(donnees, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     try:                                   # pages durables par thème (dossiers/) : avant la page, qui y renvoie ; jamais bloquant
         import dossiers

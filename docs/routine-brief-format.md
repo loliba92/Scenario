@@ -163,6 +163,9 @@ sujet sans effort ? »**
   (financier, juridique, scientifique) sans équivalent grand public
   immédiat.
 
+**Palier 3 pour tous (24 décembre 2026) :** sous 3, `generate_daily_edition.py` relève la note à 3 pour la rédaction, et
+`enjeu_en_clair` est exigé sur tous les sujets. Règle commune à tout le site : `scripts/edition/pedagogie.py`.
+
 **Plancher pour les sujets scientifiques et techniques (16 octobre 2026) :**
 quand `sujet.domain` est `sciences`, `sciences-environnement`, `technologie`,
 `tech` ou `sante`, la recherche note au moins **4**, sans exception — le

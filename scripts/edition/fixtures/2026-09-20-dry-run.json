@@ -11,6 +11,10 @@
     "Le calendrier politique complique la donne. Des élections législatives de mi-mandat sont prévues le 26 octobre 2026. Le gouvernement a donc intérêt à éviter tout ajustement brutal — une dévaluation du peso, une nouvelle coupe budgétaire visible — avant ce scrutin, alors même que les réserves négatives poussent en sens inverse vers une action rapide pour rassurer les marchés et le FMI lui-même. Un précédent pèse sur les esprits : en 2023, un ajustement tardif et mal préparé avait déclenché un accès de fièvre sur le peso, en pleine campagne électorale, laissant un souvenir amer dans l'équipe économique actuelle.",
     "Le FMI, de son côté, a construit son programme autour de conditions précises sur le niveau des réserves nettes. Une prochaine tranche est attendue en décembre 2026, mais son montant exact n'a pas encore été confirmé publiquement — un flou que les marchés surveillent de près, puisqu'un décaissement réduit ou repoussé serait immédiatement lu comme un signal d'alarme sur la trajectoire du programme argentin. Le FMI a déjà, par le passé, ajusté ses propres exigences en cours de programme quand la conjoncture politique locale rendait un objectif intenable — une flexibilité qui joue aujourd'hui à la fois pour et contre l'Argentine, selon l'angle depuis lequel on regarde ce précédent."
   ],
+  "enjeu_en_clair": {
+    "lead": "L'Argentine reçoit de l'argent, mais ses réserves continuent de baisser.",
+    "text": "Le Fonds monétaire international, qui prête aux pays en difficulté, vient de lui verser 4 milliards de dollars. Le pays garde pourtant très peu de dollars en caisse, car une grande partie de cette somme rembourse d'anciens engagements. S'il vient à en manquer, il ne pourra plus payer ce qu'il doit. Les habitants verraient alors les prix et les impôts augmenter."
+  },
   "stakes_branches": {
     "favorable": "Les réserves de la BCRA se reconstituent progressivement et le programme du FMI se poursuit sans à-coups jusqu'aux élections.",
     "stable": "La tension sur les réserves persiste sans rupture ni amélioration nette, et le programme continue sous surveillance renforcée.",
@@ -27,8 +31,16 @@
   "phrase_a_retenir": "Malgré une nouvelle tranche du FMI de 4 milliards de dollars, les réserves nettes de la banque centrale argentine restent négatives d'environ 8 milliards de dollars.",
   "phrase_a_retenir_stat": "environ 8 milliards de dollars",
   "indicators": [
-    {"label": "Réserves nettes de la banque centrale (BCRA)", "value": "-8 Md$", "delta": "vs -3 Md$ en juin 2026"},
-    {"label": "Risque pays (EMBI+ Argentine)", "value": "≈850 points", "delta": "en hausse depuis août 2026"}
+    {
+      "label": "Réserves nettes de la banque centrale (BCRA)",
+      "value": "-8 Md$",
+      "delta": "vs -3 Md$ en juin 2026"
+    },
+    {
+      "label": "Risque pays (EMBI+ Argentine)",
+      "value": "≈850 points",
+      "delta": "en hausse depuis août 2026"
+    }
   ],
   "cards": {
     "favorable": {
@@ -40,8 +52,18 @@
         "<strong>C'est le scénario le moins probable des trois, à 20 %</strong> : reconstituer 8 milliards de dollars de réserves nettes en quelques mois, sans dévaluation ni nouvel ajustement budgétaire, demanderait un alignement de facteurs favorables assez rare — une récolte exceptionnelle, une confiance des marchés qui se rétablit vite. Il reste toutefois moins improbable qu'il y a un an, l'inflation retombée à 35 % laissant un peu plus de marge de manœuvre politique qu'en pleine crise de 2024."
       ],
       "indicateurs_touches": [
-        {"field_name": "Réserves nettes de la BCRA", "evo_current": "proches de 0, détente progressive", "evo_arrow": "up", "evo_prev": "(vs -8 Md$ actuellement)"},
-        {"field_name": "Risque pays (EMBI+)", "evo_current": "600-700 points", "evo_arrow": "down", "evo_prev": "(vs ≈850 points actuellement)"}
+        {
+          "field_name": "Réserves nettes de la BCRA",
+          "evo_current": "proches de 0, détente progressive",
+          "evo_arrow": "up",
+          "evo_prev": "(vs -8 Md$ actuellement)"
+        },
+        {
+          "field_name": "Risque pays (EMBI+)",
+          "evo_current": "600-700 points",
+          "evo_arrow": "down",
+          "evo_prev": "(vs ≈850 points actuellement)"
+        }
       ],
       "france_line": "Un scénario favorable pour l'Argentine réduirait légèrement le risque de contagion pour les créanciers européens exposés à la dette argentine, sans effet direct notable sur l'économie française elle-même, dont l'exposition reste marginale comparée à celle de l'Espagne ou de l'Italie.",
       "france_impact": "favorable"
@@ -55,8 +77,18 @@
         "<strong>C'est encore le scénario le plus probable des trois, à 45 %</strong> : ni le gouvernement ni le FMI n'ont intérêt à provoquer une rupture ouverte avant les élections du 26 octobre, mais aucun des deux ne dispose non plus des moyens de résoudre rapidement le problème structurel des réserves. Il reste plus probable que le scénario favorable, hors de portée à court terme, et plus probable que la crise ouverte, qu'aucune des deux parties ne recherche activement à quelques semaines du scrutin — un attentisme partagé qui profite, pour l'instant, au statu quo plutôt qu'à un dénouement net dans un sens ou dans l'autre."
       ],
       "indicateurs_touches": [
-        {"field_name": "Réserves nettes de la BCRA", "evo_current": "-6 à -9 Md$, sans amélioration nette", "evo_arrow": "flat", "evo_prev": "(vs -8 Md$ actuellement)"},
-        {"field_name": "Risque pays (EMBI+)", "evo_current": "800-900 points, tension continue", "evo_arrow": "flat", "evo_prev": "(vs ≈850 points actuellement)"}
+        {
+          "field_name": "Réserves nettes de la BCRA",
+          "evo_current": "-6 à -9 Md$, sans amélioration nette",
+          "evo_arrow": "flat",
+          "evo_prev": "(vs -8 Md$ actuellement)"
+        },
+        {
+          "field_name": "Risque pays (EMBI+)",
+          "evo_current": "800-900 points, tension continue",
+          "evo_arrow": "flat",
+          "evo_prev": "(vs ≈850 points actuellement)"
+        }
       ],
       "france_line": "Pas de choc immédiat, mais une exposition qui reste élevée pour les investisseurs européens déjà engagés sur la dette argentine — un statu quo qui coûte cher sans s'aggraver davantage.",
       "france_impact": "degrade"
@@ -70,8 +102,18 @@
         "<strong>Ce scénario devient presque aussi probable que le scénario stable, à 35 %</strong>, porté par la dégradation déjà observée entre juin et septembre 2026 (-3 à -8 milliards de dollars en trois mois seulement). Il reste légèrement moins probable que le statu quo tendu, le FMI ayant un intérêt politique fort à éviter un nouvel échec retentissant de son programme argentin avant même la fin de l'année, après plusieurs programmes déjà infructueux par le passé."
       ],
       "indicateurs_touches": [
-        {"field_name": "Réserves nettes de la BCRA", "evo_current": "au-delà de -10 Md$, dérapage confirmé", "evo_arrow": "down", "evo_prev": "(vs -8 Md$ actuellement)"},
-        {"field_name": "Risque pays (EMBI+)", "evo_current": "1000 points ou plus", "evo_arrow": "up", "evo_prev": "(vs ≈850 points actuellement)"}
+        {
+          "field_name": "Réserves nettes de la BCRA",
+          "evo_current": "au-delà de -10 Md$, dérapage confirmé",
+          "evo_arrow": "down",
+          "evo_prev": "(vs -8 Md$ actuellement)"
+        },
+        {
+          "field_name": "Risque pays (EMBI+)",
+          "evo_current": "1000 points ou plus",
+          "evo_arrow": "up",
+          "evo_prev": "(vs ≈850 points actuellement)"
+        }
       ],
       "france_line": "Une nouvelle crise argentine ne menacerait pas directement l'économie française, mais fragiliserait des créanciers et fonds européens déjà exposés à la dette du pays, en pleine incertitude électorale locale.",
       "france_impact": "degrade"
@@ -85,14 +127,26 @@
   ],
   "delta_france": {
     "kind": "negatif",
-    "score": -0.60,
+    "score": -0.6,
     "word": "assez négatif",
     "text": "Les scénarios stable (45 %) et dégradé (35 %) partagent tous deux une exposition prolongée ou aggravée des créanciers européens à la dette argentine, soit 80 % de probabilité cumulée — seul le scénario favorable (20 %) réduirait vraiment ce risque."
   },
   "lexique": [
-    {"slug": "bcra", "terme": "BCRA", "definition": "Banco Central de la República Argentina, la banque centrale argentine — gère les réserves de change du pays et leur niveau net disponible."},
-    {"slug": "embi", "terme": "EMBI+", "definition": "Indice mesurant le risque pays des économies émergentes, en points de base au-dessus du taux des obligations américaines : plus il monte, plus l'emprunt coûte cher à l'État concerné."},
-    {"slug": "swap-de-change", "terme": "Swap de change", "definition": "Accord entre deux banques centrales pour échanger temporairement leurs monnaies — gonfle les réserves brutes affichées sans constituer une vraie réserve immédiatement disponible en cas de besoin urgent de devises fortes."}
+    {
+      "slug": "bcra",
+      "terme": "BCRA",
+      "definition": "Banco Central de la República Argentina, la banque centrale argentine — gère les réserves de change du pays et leur niveau net disponible."
+    },
+    {
+      "slug": "embi",
+      "terme": "EMBI+",
+      "definition": "Indice mesurant le risque pays des économies émergentes, en points de base au-dessus du taux des obligations américaines : plus il monte, plus l'emprunt coûte cher à l'État concerné."
+    },
+    {
+      "slug": "swap-de-change",
+      "terme": "Swap de change",
+      "definition": "Accord entre deux banques centrales pour échanger temporairement leurs monnaies — gonfle les réserves brutes affichées sans constituer une vraie réserve immédiatement disponible en cas de besoin urgent de devises fortes."
+    }
   ],
   "sources_html": [
     "<a href=\"https://example.com/fictif-reuters-fmi-argentine\" target=\"_blank\" rel=\"noopener noreferrer\">Reuters (exemple fictif) — IMF disburses new tranche to Argentina despite reserve concerns ↗</a>",

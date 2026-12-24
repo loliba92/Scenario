@@ -38,6 +38,7 @@ from pathlib import Path
 from bs4 import BeautifulSoup
 
 import build_html
+import pedagogie
 from seo_optimizer import generate_seo_metadata
 from source_links import extract_cited_urls
 
@@ -70,6 +71,7 @@ MIN_ESSENTIEL_WORDS = 110  # essentiel_box (4 paragraphes) — voir validate_con
 # édition de cosmologie : « je ne vois pas l'enjeu, il y a trop de jargon »).
 # Obligatoire sur tout sujet scientifique/technique ou de complexité >= 3.
 SCIENCE_DOMAINS = ("sciences", "sciences-environnement", "technologie", "tech", "sante")
+COMPLEXITE_REDACTION_MIN = 3   # palier de pédagogie appliqué à la rédaction, même sur un sujet jugé simple
 ENJEU_MIN_WORDS = 40
 ENJEU_MAX_WORDS = 130
 # Mots abstraits ou de spécialiste que la règle d'or interdit de laisser tels
@@ -266,6 +268,9 @@ def load_brief(path):
         sujet["complexite_recherche"] = note
         sujet["complexite"] = 4
         print(f"[brief] sujet scientifique/technique : complexité relevée de {note} à 4 pour la rédaction", file=sys.stderr)
+    elif isinstance(note, int) and not isinstance(note, bool) and note < COMPLEXITE_REDACTION_MIN:
+        sujet["complexite_recherche"] = note      # pédagogie sur tous les sujets (24 décembre 2026) : tout terme est expliqué dans la phrase
+        sujet["complexite"] = COMPLEXITE_REDACTION_MIN
     return brief
 
 
@@ -483,6 +488,7 @@ def build_user_prompt(redaction_prompt, brief):
         brief_pour_redaction["sujet"] = {k: v for k, v in brief["sujet"].items() if k != "point_de_depart"}
     return (
         redaction_prompt
+        + "\n\n---\n\n" + pedagogie.REGLE
         + "\n\n---\n\nBrief éditorial à rédiger (JSON) :\n\n"
         + json.dumps(brief_pour_redaction, ensure_ascii=False, indent=2)
     )
@@ -1131,30 +1137,20 @@ def validate_content_schema(content, brief, min_words=MIN_WORDS):
     if len(content["dek"]) < 3:
         errors.append(f"dek : {len(content['dek'])} paragraphes (minimum 3 attendu)")
 
-    # « L'enjeu en clair » : obligatoire sur un sujet scientifique/technique
-    # ou de complexité >= 3 (jamais exigé sur un sujet simple, où il ferait
-    # doublon avec le premier paragraphe).
-    sujet = brief.get("sujet", {})
-    complexite_effective = sujet.get("complexite")
-    besoin_enjeu = (
-        sujet.get("domain") in SCIENCE_DOMAINS
-        or sujet.get("registre") in SCIENCE_DOMAINS
-        or (isinstance(complexite_effective, int) and not isinstance(complexite_effective, bool) and complexite_effective >= 3)
-    )
+    # « L'enjeu en clair » : obligatoire sur tous les sujets depuis le 24 décembre 2026
+    # (demande du propriétaire : des articles pédagogiques et simples à comprendre, sans exception).
     enjeu = content.get("enjeu_en_clair")
-    if enjeu or besoin_enjeu:
-        if not isinstance(enjeu, dict) or not str(enjeu.get("lead", "")).strip() or not str(enjeu.get("text", "")).strip():
+    if not isinstance(enjeu, dict) or not str(enjeu.get("lead", "")).strip() or not str(enjeu.get("text", "")).strip():
+        errors.append(
+            "enjeu_en_clair : objet {\"lead\", \"text\"} requis — 3 à 5 phrases courtes qui disent de quoi on parle, quel est le problème et "
+            "ce que ça change (ou pas) pour le lecteur"
+        )
+    else:
+        n_mots = len(re.sub(r"<[^>]+>", " ", enjeu["lead"] + " " + enjeu["text"]).split())
+        if not (ENJEU_MIN_WORDS <= n_mots <= ENJEU_MAX_WORDS):
             errors.append(
-                "enjeu_en_clair : objet {\"lead\", \"text\"} requis sur ce sujet (scientifique/technique ou "
-                "complexité >= 3) — 3 à 5 phrases courtes qui disent de quoi on parle, quel est le problème et "
-                "ce que ça change (ou pas) pour le lecteur"
+                f"enjeu_en_clair : {n_mots} mots (entre {ENJEU_MIN_WORDS} et {ENJEU_MAX_WORDS} attendus)"
             )
-        else:
-            n_mots = len(re.sub(r"<[^>]+>", " ", enjeu["lead"] + " " + enjeu["text"]).split())
-            if not (ENJEU_MIN_WORDS <= n_mots <= ENJEU_MAX_WORDS):
-                errors.append(
-                    f"enjeu_en_clair : {n_mots} mots (entre {ENJEU_MIN_WORDS} et {ENJEU_MAX_WORDS} attendus)"
-                )
 
     # Mots abstraits / de spécialiste laissés tels quels : avertissement seulement.
     corpus = " ".join(

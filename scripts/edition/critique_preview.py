@@ -226,7 +226,7 @@ qui porte deux idées ; (c) un mot abstrait laissé tel quel (« paradigme », \
 « dynamique », « gouvernance », « trajectoire », « écosystème »...) au lieu \
 de ce qu'il désigne. \
 Signale en gravité `bloquant` (categorie `enjeu_absent`) : (d) un sujet \
-scientifique ou technique sans `enjeu_en_clair`, ou dont l'`enjeu_en_clair` \
+sans `enjeu_en_clair`, ou dont l'`enjeu_en_clair` \
 ne dit pas simplement de quoi on parle, quel est le problème et ce que cela \
 change (ou ne change pas) pour le lecteur — « rien ne change au quotidien » \
 est une réponse acceptable si elle est vraie. \

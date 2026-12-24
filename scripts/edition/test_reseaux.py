@@ -566,6 +566,23 @@ class FormatDecesTest(unittest.TestCase):
             self.assertFalse(g.est_deces(titre), titre)
 
 
+class DecryptageTest(unittest.TestCase):
+    def test_une_seule_entree_par_jour_avec_son_image(self):
+        import tempfile
+        from unittest import mock
+        import reseaux as x
+        quand = x.dt.datetime(2026, 12, 24, 12, 30, tzinfo=x.dt.timezone.utc)
+        article = {"jour": "2026-12-24", "titre": "T", "chapeau": "C", "domaine": "Économie", "credit": "A", "image": "absente.jpg",
+                   "chemin": "decryptages/t.html"}
+        with tempfile.TemporaryDirectory() as t, mock.patch.object(x, "DOSSIER", x.Path(t)):
+            etat, dessiner = {}, lambda d, f, photo: f.write_bytes(b"jpg")
+            self.assertTrue(x.ajouter_decryptage(etat, quand, dessiner, [article]))
+            self.assertIsNone(x.ajouter_decryptage(etat, quand, dessiner, [article]))
+            self.assertEqual([e["lien"] for e in etat.values()], ["https://lesscenarios.fr/decryptages/t.html"])
+            self.assertIn("<category>Décryptage</category>", x.rendre_flux(etat, {}, "2026-12-24"))
+            self.assertEqual(x.places(etat, "2026-12-24", "midi"), x.NB_PAR_CRENEAU["midi"])
+
+
 if __name__ == "__main__":
     unittest.main()
 
