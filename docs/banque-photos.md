@@ -20,7 +20,15 @@
 - une photo repérée à l'œil s'inscrit dans « a_prendre » (fiche du sujet) : la routine la prend en premier ;
 - une personne nouvelle, très citée, entre dans la banque si Wikidata confirme qu'elle est vivante.
 
-Les lieux et les contextes (Ukraine, sommets, El Niño…) s'ajoutent à la main : aucun contrôle automatique ne garantit qu'une photo de ce genre dit vrai.
+## Les thèmes (Ukraine, IA, pétrole…)
+`data/banque-themes.json` : les mots qui désignent le thème et ce qu'il faut chercher. La routine complète six thèmes par jour, cinq photos chacun, les plus
+présents dans l'actualité d'abord :
+- seulement des images jugées « de qualité » par Wikimedia Commons, 1 200 px au moins ;
+- Gemini donne son avis sur chacune : reconnaissable, juste quelle que soit la nouvelle, sans événement précis ni personne au premier plan ;
+- un thème ne sert qu'avec trois photos au moins, après les personnes et les lieux ;
+- jamais pour un événement précis (séisme, explosion, découverte…) : la photo du média reste.
+
+Ajouter un thème : une ligne dans ce fichier suffit.
 
 Retirer une photo : effacer sa ligne dans `data/banque-photos.json` et son fichier, puis inscrire le nom Commons du fichier dans `data/banque-refus.json`.
-Essai sans rien ajouter : lancer le passage à la main avec « essai », les photos trouvées sont en pièce jointe.
+Essai sans rien ajouter, gratuit : lancer le passage à la main avec « essai » ; les photos trouvées sont en pièce jointe, à trier à l'œil.

@@ -23,16 +23,26 @@ def _lire(chemin: Path) -> dict:
         return {}
 
 
+RANGS = {"personne": 0, "lieu": 1, "theme": 2}
+THEME_MIN = 3        # un thème (Ukraine, IA, pétrole…) ne sert qu'avec trois photos au moins : jamais la même image à chaque nouvelle
+
+# Un événement précis se montre : une vue générale du pays n'en dirait rien, la photo du média reste.
+EVENEMENT = re.compile(r"séisme|tremblement|explosion|incendie|inondation|coulée|glissement|ouragan|typhon|naufrage|crash|déraille|effondre|tombe\b|"
+                       r"découv|archéolog|fouilles|mammifère|animal|animaux|espèce|manifest|rassemblement|hommage", re.I)
+
+
 def sujet_de(titre: str, banque: dict) -> str | None:
-    """Le sujet de la banque nommé dans le titre : une personne avant un lieu, puis le premier nommé. « sauf » écarte les homonymes."""
+    """Le sujet de la banque nommé dans le titre : une personne avant un lieu, un lieu avant un thème, puis le premier nommé. « sauf » écarte les homonymes."""
     titre = (titre or "").replace("’", "'").replace("\u00a0", " ")
     trouves = []
     for nom, s in banque.items():
+        if s["type"] == "theme" and (len(s["photos"]) < THEME_MIN or EVENEMENT.search(titre)):
+            continue
         if s.get("sauf") and re.search(s["sauf"], titre, re.I):
             continue
         places = [m.start() for mot in s["mots"] for m in [re.search(rf"(?<!\w){re.escape(mot)}(?!\w)", titre)] if m]
         if places:
-            trouves.append((s["type"] != "personne", min(places), nom))
+            trouves.append((RANGS[s["type"]], min(places), nom))
     return min(trouves)[2] if trouves else None
 
 

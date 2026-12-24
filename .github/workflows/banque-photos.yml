@@ -1,7 +1,7 @@
 name: Banque de photos
 
 # Ajoute chaque jour quelques photos libres de Wikimedia Commons à la banque (règles : docs/banque-photos.md).
-# Aucun modèle n'est appelé : le passage ne coûte rien. Un site saturé n'est pas une panne : on réessaie le lendemain.
+# Portraits : aucun modèle. Thèmes (Ukraine, IA…) : Gemini donne son avis sur chaque photo nouvelle, plus rien une fois les thèmes complets. Un site saturé n'est pas une panne : on réessaie le lendemain.
 
 on:
   schedule:
@@ -12,6 +12,10 @@ on:
         description: "Essai : montrer les photos trouvées (pièce jointe) sans les ajouter"
         type: boolean
         default: true
+      themes:
+        description: "Nombre de thèmes à compléter pendant ce passage"
+        type: string
+        default: '6'
 
 concurrency:
   group: banque-photos        # sa propre file : attendre dans celle de hot-topics.yml pourrait annuler un passage de l'actualité
@@ -23,7 +27,7 @@ permissions:
 jobs:
   enrichir:
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -33,8 +37,10 @@ jobs:
       - name: Chercher et contrôler les photos
         env:
           ESSAI: ${{ inputs.essai }}
+          THEMES: ${{ inputs.themes }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
         run: |
-          if [ "$ESSAI" = "true" ]; then python3 scripts/edition/enrichir_banque.py --essai; else python3 scripts/edition/enrichir_banque.py; fi
+          python3 -u scripts/edition/enrichir_banque.py $([ "$ESSAI" = "true" ] && echo --essai)
       - uses: actions/upload-artifact@v4
         if: inputs.essai
         with:

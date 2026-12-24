@@ -70,6 +70,35 @@ class Enrichir(unittest.TestCase):
             self.assertFalse(x.deja_vue(im.rotate(90).crop((0, 0, 300, 1200)), [f]))
             self.assertFalse(x.deja_vue(im, [Path(d) / "absente.jpg"]))
 
+    def test_un_theme_ne_garde_que_le_passe_partout(self):
+        from PIL import Image
+
+        def octets(n):
+            t = io.BytesIO()
+            Image.radial_gradient("L").rotate(n * 45).crop((n * 20, 0, 200, 150)).resize((1500, 1000)).convert("RGB").save(t, "JPEG")
+            return t.getvalue()
+        themes = {"Ukraine": {"mots": ["Ukraine"], "recherches": ["Kyiv"]}}
+        banque, refus = {}, {}
+        noms = ["Kyiv 1.jpg", "Kyiv 2.jpg", "Kyiv petite.jpg"]
+        with tempfile.TemporaryDirectory() as d, mock.patch.object(x, "photos_de_theme", return_value=[noms]), \
+                mock.patch.object(x, "fiches", return_value=[fiche(noms[0]), fiche(noms[1]), fiche(noms[2], largeur=800)]):
+            n = x.enrichir_themes(banque, refus, ["L'Ukraine en hiver"], themes, Path(d), None, lambda u: octets(int(u[-5])), mock.Mock(side_effect=[True, False]))
+        self.assertEqual((n, list(refus), banque["Ukraine"]["type"], banque["Ukraine"]["mots"]), (1, ["Kyiv 2.jpg"], "theme", ["Ukraine"]))
+
+    def test_un_theme_passe_apres_les_personnes_et_jamais_pour_un_evenement_precis(self):
+        b = x.b
+        banque = {"Japon": {"type": "theme", "mots": ["Japon"], "photos": [1, 2, 3]}, "Jean Dupont": {"type": "personne", "mots": ["Dupont"], "photos": [1]},
+                  "Cuba": {"type": "theme", "mots": ["Cuba"], "photos": [1, 2]}}
+        self.assertEqual(b.sujet_de("Le Japon relève ses taux", banque), "Japon")
+        self.assertEqual(b.sujet_de("Au Japon, Dupont rassure", banque), "Jean Dupont")
+        self.assertIsNone(b.sujet_de("Séisme au Japon", banque))
+        self.assertIsNone(b.sujet_de("Cuba ouvre ses ports", banque))          # deux photos seulement : pas encore
+
+    def test_les_themes_du_depot_sont_bien_formes(self):
+        for nom, t in x.b._lire(x.THEMES).items():
+            self.assertTrue(t["mots"] and t["recherches"], nom)
+            x.re.compile(t.get("sauf", ""))
+
 
 if __name__ == "__main__":
     unittest.main()
