@@ -101,7 +101,8 @@ h1{font:900 80px/1.05 Fraunces,serif;letter-spacing:-1px;text-shadow:0 3px 24px 
 
     petites = "".join(f'<div class="t" style="flex:1;padding:20px 24px"><div style="font:700 29px Inter">{e(x["nom"])}</div><div style="display:flex;align-items:center;gap:8px">'
                       f'<span style="font-size:54px">{x["i"]}</span><span style="font:900 76px/1.2 Fraunces,serif;color:{_couleur(x["s"])}">{x["g"]}°</span></div></div>' for x in c["tuiles"][2:5])
-    un = (tete + f'<div class="haut" style="background-image:url({fond})">{marque}<h1 style="margin-top:130px">Vous suivez la météo.<br><span style="color:#ffd36b">Et celle de l’actualité\u00a0?</span></h1>'
+    un = (tete + f'<div class="haut" style="background-image:url({fond})">{marque}<h1 style="margin-top:74px;font-size:104px;line-height:1">La météo<br><span style="color:#ffd36b">de l’actu</span></h1>'
+          f'<p style="margin-top:14px;font:700 36px Inter;text-shadow:0 2px 12px #000">par Scénario · le monde va-t-il mieux aujourd’hui\u00a0?</p>'
           f'<p style="position:absolute;left:64px;right:64px;bottom:108px;font:600 26px/1.3 Inter;text-shadow:0 2px 12px #000">{e(legende)}</p></div>'
           f'<div style="position:relative;margin:-90px 64px 0"><div style="display:flex;gap:28px">{"".join(grande(x) for x in c["tuiles"][:2])}</div>'
           f'<div style="display:flex;gap:28px;margin-top:26px">{petites}</div></div>'
