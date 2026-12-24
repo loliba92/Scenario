@@ -37,7 +37,7 @@ ACTUALITE = b.ROOT / "data" / "actualite.json"
 REFUS = b.ROOT / "data" / "banque-refus.json"
 UA = "NewsImageLookup/1.0 (low volume)"
 THEMES = b.ROOT / "data" / "banque-themes.json"
-THEMES_PAR_JOUR, PHOTOS_PAR_THEME, AGE_MAX_THEME = int(os.environ.get("THEMES") or 6), 5, 15
+THEMES_PAR_JOUR, PHOTOS_PAR_THEME, AGE_MAX_THEME = 6, 5, 15
 QUALITE = "haswbstatement:P6731=Q63348069"        # « Quality image » : jugée par les contributeurs de Commons
 ECARTES_THEME = re.compile(r"\b(map|carte|logo|diagram|plan|flag of|coat of arms|protest\w*|demonstration|war|ruins?|destroyed|memorial|cemetery|"
                            r"grave|funeral|military|soldiers?|tank|museum|model|painting|drawing|18\d\d|19\d\d)\b", re.I)
@@ -212,10 +212,10 @@ def passe_partout(im, theme: str) -> bool | None:
 
 
 def enrichir_themes(banque: dict, refus: dict, titres: list[str], themes: dict, dossier: Path, interroger=appel, lire_image=None, juger=passe_partout,
-                    maxi: int = PHOTOS_PAR_THEME) -> int:
+                    maxi: int = PHOTOS_PAR_THEME, choisis: list[str] | None = None) -> int:
     from PIL import Image, ImageOps
     n, annee, echecs = 0, dt.date.today().year, 0
-    for nom in themes_a_servir(titres, banque, themes):
+    for nom in choisis or themes_a_servir(titres, banque, themes):
         fiche = banque.setdefault(nom, {"type": "theme", "photos": []})
         fiche.update({k: v for k, v in themes[nom].items() if k != "recherches"})
         connues = {urllib.parse.unquote(p["origine"]) for p in fiche["photos"]}
@@ -342,14 +342,17 @@ def main(argv: list[str]) -> int:
     banque, refus = b._lire(b.BANQUE), b._lire(REFUS)
     titres = titres_recents(json.loads(ACTUALITE.read_text(encoding="utf-8")))
     ajoutees: list[str] = []
+    themes = b._lire(THEMES)
+    choisis = [n.strip() for n in os.environ.get("THEMES", "").split(",") if n.strip() in themes]      # demandés à la main : les portraits attendent
     try:
-        enrichir(banque, refus, titres, dossier, ajoutees)
+        if not choisis:
+            enrichir(banque, refus, titres, dossier, ajoutees)
     except Sature as err:
         print(f"Arrêt pour aujourd'hui, site saturé ({err}).")
     n_themes = 0
     try:
-        n_themes = enrichir_themes(banque, refus, titres, b._lire(THEMES), dossier, juger=(lambda im, nom: True) if essai else passe_partout,
-                                   maxi=PHOTOS_PAR_THEME + (3 if essai else 0))      # essai : gratuit, le tri se fait à l'œil
+        n_themes = enrichir_themes(banque, refus, titres, themes, dossier, juger=(lambda im, nom: True) if essai else passe_partout,
+                                   maxi=PHOTOS_PAR_THEME + (3 if essai else 0), choisis=choisis)      # essai : gratuit, le tri se fait à l'œil
     except Sature as err:
         print(f"Thèmes : arrêt pour aujourd'hui, site saturé ({err}).")
     banque = {n: s for n, s in banque.items() if s["photos"]}
