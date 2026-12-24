@@ -216,7 +216,7 @@ def choisir(liste: list[dict], cle: str, journal: list) -> dict:
 def extraire(sujet: dict, sources: list[dict], cle: str, journal: list) -> list[dict]:
     r = demander(
         f"Sujet : {sujet['titre']}\nRelève au plus 20 faits utiles pour l'expliquer (ce qui s'est passé, pourquoi, qui dit quoi, "
-        "ce que cela change), rédigés en français. Un fait = une seule affirmation. N'ajoute rien de tes connaissances. Pour chaque "
+        "ce que cela change), rédigés en français naturel (pas de calque : « front » et non « lignes »). Un fait = une seule affirmation. N'ajoute rien de tes connaissances. Pour chaque "
         "fait, donne la preuve : le numéro de la source et une phrase recopiée EXACTEMENT, caractère pour caractère, dans sa langue "
         "d'origine. Réponds en JSON {\"faits\": [{\"fait\": \"...\", \"preuves\": [{\"source\": 0, \"citation\": \"...\"}]}]}.\n\n"
         + bloc_sources(sources), REDACTEUR, cle, journal=journal)
@@ -239,28 +239,43 @@ def confirmer(faits: list[dict], sources: list[dict], cle: str, journal: list) -
     return faits
 
 
-def rediger(sujet: dict, faits: list[dict], cle: str, journal: list, corrections: list[str]) -> dict:
+STYLE = """Tu es journaliste dans un quotidien français et tu écris la rubrique « Décryptage » : expliquer clairement à un lecteur
+curieux qui n'a pas suivi l'affaire.
+
+STYLE
+- Titre court (12 mots au plus), informatif, qui donne envie, sans sensationnalisme.
+- Chapeau de 2 phrases : l'information principale, puis ce que l'article aide à comprendre. Jamais « Voici les faits ».
+- L'important d'abord. Puis le contexte, puis les positions de chacun, puis ce qui reste ouvert.
+- 3 intertitres précis et parlants (pas « Ce qui s'est passé » ni « Pourquoi cela compte »).
+- Paragraphes de 2 ou 3 phrases, une idée par paragraphe, reliés par des transitions (« Mais », « En face », « Reste que »).
+- Phrases de longueur variée, voix active, français naturel : aucun calque de l'anglais.
+- Explique chaque mot technique à sa première apparition, en quelques mots.
+- Attribue les affirmations en variant les verbes (affirme, assure, conteste, précise), sans répéter « a déclaré que ».
+
+RIGUEUR
+- Utilise UNIQUEMENT les faits fournis : aucun autre nombre, nom, date, cause ou conséquence.
+- Une déclaration n'est pas une vérité établie : garde son auteur, tel qu'il figure dans le fait, et n'en ajoute aucun.
+- Pas de scénarios, de prévisions ni d'avis. N'utilise pas tous les faits s'ils se répètent.
+- Écris les nombres en chiffres, tels qu'ils figurent dans les faits. Espace avant « : ».
+- 300 à 450 mots. Lexique de 3 termes employés dans l'article, définitions d'une phrase, sans chiffres."""
+
+
+def rediger(sujet: dict, faits: list[dict], cle: str, journal: list, corrections: list[str], modele: str = REDACTEUR) -> dict:
     prompt = (
-        "Tu écris un article « Décryptage » en français, pédagogique, neutre, de 300 à 450 mots. Utilise UNIQUEMENT les faits "
-        "ci-dessous : aucun autre nombre, nom, date ou cause. Pas de scénarios ni de prévisions. Phrases courtes. Trois parties : ce "
-        "qui s'est passé, pourquoi cela compte, ce que cela change (deux parties suffisent si la matière manque). Garde toujours "
-        "l'attribution d'un fait (« selon X », « X affirme que ») : une déclaration n'est pas une vérité établie. Reprends-la telle qu'elle est dans le fait, et n'en ajoute JAMAIS une "
-        "qui n'y figure pas. Ne répète rien, ne "
-        "déduis aucune conséquence. Lexique de 3 ou 4 termes employés dans l'article, définitions "
-        "d'une phrase, sans chiffres. Écris les nombres en chiffres, tels qu'ils figurent dans les faits. Espace avant « : ».\n"
-        "Réponds en JSON {\"titre\": \"...\", \"chapeau\": \"...\", \"sections\": [{\"intertitre\": \"...\", \"paragraphes\": "
-        "[{\"texte\": \"...\", \"faits\": [1, 2]}]}], \"lexique\": [{\"terme\": \"...\", \"definition\": \"...\"}], "
+        STYLE + "\n\nRéponds en JSON {\"titre\": \"...\", \"chapeau\": \"...\", \"sections\": [{\"intertitre\": \"...\", "
+        "\"paragraphes\": [{\"texte\": \"...\", \"faits\": [1, 2]}]}], \"lexique\": [{\"terme\": \"...\", \"definition\": \"...\"}], "
         "\"image\": \"2 à 4 mots anglais pour chercher une photo d'illustration sans personnalité\"}.\n\n"
         f"Sujet : {sujet['titre']}\nFAITS\n" + "\n".join(f"{f['id']}. {f['fait']}" for f in faits))
     if corrections:
         prompt += "\n\nTa version précédente a été refusée. Corrige ces points :\n- " + "\n- ".join(corrections[:15])
-    return demander(prompt, REDACTEUR, cle, temperature=0.3, journal=journal)
+    return demander(prompt, modele, cle, temperature=0.5, journal=journal)
 
 
 def relire(article: dict, faits: list[dict], cle: str, journal: list) -> list[str]:
     r = demander(
         "Relis l'article phrase par phrase. Signale chaque affirmation que les faits ne prouvent pas (cause ajoutée, exagération, "
-        "généralisation, parti pris, propos attribué à la mauvaise personne) et chaque définition du lexique inexacte. Ne signale pas le style. Réponds en JSON "
+        "généralisation, parti pris, propos attribué à la mauvaise personne) et chaque définition du lexique inexacte. Ne signale pas le style, "
+        "les transitions ni les reformulations fidèles. Réponds en JSON "
         "{\"problemes\": [\"phrase : raison\"]}.\n\nFAITS\n" + "\n".join(f"{f['id']}. {f['fait']}" for f in faits)
         + "\n\nARTICLE\n" + json.dumps(article, ensure_ascii=False), CONTROLEUR, cle, journal=journal)
     return [str(p) for p in r.get("problemes", [])]
