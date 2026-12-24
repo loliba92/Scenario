@@ -1,7 +1,7 @@
 {
   "version": 2,
   "meta": {
-    "md_sha256": "2a25def68b991d20d4e67f02ce9c02ec2a893c7fa7429b957f74b6fdc9552c58"
+    "md_sha256": "3dba0f1a0b2c912ea26dd98ed268b2ee7f4587a23ad8853ca3f27d47a27c5d5c"
   },
   "preambule": "# Sujets prioritaires — Scénario\n\nCe fichier pilote le choix des sujets. **Avant l'auto-sélection**, la routine lit ce fichier :\nelle prend le **premier sujet non coché** de la section qui correspond au **registre du jour**,\nle traite (en gardant le format et les restrictions habituelles), puis **coche la case**.\nSi la section du jour est vide ou tout est coché → elle repasse en **auto-sélection normale**.\n\n**Comment l'utiliser :**\n- L'ordre = l'ordre de priorité (le sujet le plus haut est traité en premier).\n- `- [ ]` = à traiter · `- [x]` = déjà publié (la routine coche toute seule).\n- Ajoute / réordonne / supprime des lignes quand tu veux.\n- Une ligne dans « 🔥 Priorité absolue » passe **avant tout**, quel que soit le jour.\n\n> **Règle d'or — ne jamais l'oublier.** Chaque sujet est une **problématique à issue ouverte**, avec **3 scénarios derrière** (favorable / stable / dégradé). L'accroche peut être courte et percutante pour attraper le lecteur, mais la question posée doit **toujours pouvoir se trancher en trois scénarios chiffrés** — sinon, ce n'est pas un sujet pour Scénario.\n\n**Chaque sujet est un DOSSIER** (depuis le 1er octobre 2026) : sous sa ligne, des commentaires étiquetés donnent son\n`id`, son `contexte` (ce qui se passe, à vérifier), son `rationnel` (pourquoi ce sujet, pourquoi l'issue est ouverte),\nses `mots-clés` (de quoi chercher les articles), ses scénarios en brouillon, ses pistes de sources. Quand tu retiens un\nsujet : recopie son `id` exact dans `sujet.origine_id` du brief, lance tes recherches avec ses mots-clés, et vérifie ses\nfaits (jamais recopiés sans confirmation). `python scripts/edition/sujets.py prochain` affiche le dossier du sujet du jour.\n\n---",
   "sections": [
@@ -1245,7 +1245,7 @@
           "titre": "Catherine Pollard recommandée pour diriger l'ONU par intérim : qui sera le prochain secrétaire général ?",
           "question": "L'Assemblée générale de l'ONU validera-t-elle la nomination de Catherine Pollard comme secrétaire générale par intérim, et un successeur permanent sera-t-il trouvé avant l'été 2027 ?",
           "tag": "Géopolitique",
-          "statut": "a_traiter",
+          "statut": "publie",
           "validation": "valide",
           "contexte": "Le 21 décembre 2026, le Conseil de sécurité de l'ONU a recommandé la diplomate guyanienne Catherine Pollard comme secrétaire générale par intérim, en raison de l'absence d'accord sur un successeur permanent à Antonio Guterres, dont le mandat expire le 31 décembre 2026. La résolution précise que Pollard ne sera pas candidate au poste permanent.",
           "rationnel": "La question : L'Assemblée générale de l'ONU validera-t-elle la nomination de Catherine Pollard comme secrétaire générale par intérim, et un successeur permanent sera-t-il trouvé avant l'été 2027 ? L'issue est ouverte car le Conseil de sécurité a recommandé Pollard le 21 décembre 2026, mais l'Assemblée générale doit encore voter ; de plus, la recherche d'un successeur permanent à Antonio Guterres (mandat jusqu'au 31 décembre 2026) est bloquée par des désaccords entre membres permanents. L'enjeu pour un lecteur français est la stabilité du multilatéralisme et le rôle de la France au Conseil de sécurité.",
@@ -1288,8 +1288,8 @@
           "note": "Origine : flux RSS du 2026-12-22 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 9 média(s) : Al Jazeera, Euronews, France 24, France Info, Nations unies, RFI, Straits Times, The Globe and Mail. Pays : CA, EU, FR, IN, INT, QA, SG. Registre de veille : geopolitique. Score de priorité 100/100 (rang 2). Titre d'origine : « ONU: le Conseil de sécurité recommande de nommer Catherine Pollard secrétaire générale par intérim ». Articles de départ : https://www.franceinfo.fr/monde/onu/la-diplomate-du-guyana-catherine-pollard-recommandee-par-le-conseil-de-securite-pour-diriger-l-onu-par-interim_8339192.html#xtor=RSS-3-%5Bmonde%5D | https://www.france24.com/fr/am%C3%A9riques/20261221-conseil-s%C3%A9curit%C3%A9-onu-d%C3%A9signe-catherine-pollard-pour-presidence-par-interim-guterres | https://www.rfi.fr/fr/monde/20261221-onu-le-conseil-de-s%C3%A9curit%C3%A9-recommande-de-nommer-catherine-pollard-secr%C3%A9taire-g%C3%A9n%C3%A9rale-par-int%C3%A9rim | https://www.euronews.com/2026/12/21/security-council-recommends-top-official-catherine-pollard-as-caretaker-un-chief. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
           "donnees": null,
           "ajoute_le": "2026-12-22",
-          "publie_le": null,
-          "edition": null,
+          "publie_le": "2026-12-24",
+          "edition": "2026-12-24",
           "enrichi_le": null
         },
         {
