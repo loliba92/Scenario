@@ -119,13 +119,13 @@ h1{font:900 80px/1.05 Fraunces,serif;letter-spacing:-1px;text-shadow:0 3px 24px 
         + '</div></div>' for t in c["titres"])
     deux = (tete + f'<div class="haut" style="height:246px;background-image:url({temps})">{marque}<h1 style="margin-top:34px;font-size:56px">Ce qui fait la météo aujourd’hui</h1></div>'
             f'<div style="padding:24px 48px 0">{lignes}</div>' + pied("La météo change chaque jour"))
-    trois = (tete + f'<div style="position:absolute;inset:0;background:url({temps}) center/cover"></div><div style="position:absolute;inset:0;background:rgba(8,12,22,.72)"></div>'
-             f'<div style="position:relative;height:1200px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#fff;padding:0 70px">'
-             f'<img src="{logo}" style="width:190px;height:190px"><div style="font:900 96px Fraunces,serif;margin-top:14px">Scéna<span style="color:#d9a94a">rio</span></div>'
-             f'<h1 style="margin-top:70px">Rien n’est écrit à l’avance.</h1><h1 style="color:#ffd36b;margin-top:18px">La suite,<br>c’est à vous de l’écrire.</h1>'
-             f'<p style="font:600 34px/1.45 Inter;margin-top:64px">La météo de l’actu, chaque jour.<br>Les faits, sans pub.</p></div>'
-             f'<p style="position:absolute;bottom:170px;width:100%;text-align:center;font:600 22px Inter;color:#c3ccd9">Photo : {e(auteur)} / Pexels</p>'
-             + pied("L’actu comprise en 1 seconde"))
+    trois = (tete + f'<div style="position:absolute;inset:0;background:url({temps}) center/cover"></div><div style="position:absolute;inset:0;background:rgba(8,12,22,.74)"></div>'
+             f'<div style="position:relative;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#fff;padding:0 90px">'
+             f'<h1 style="font-size:92px;line-height:1.12">Rien n’est écrit<br>à l’avance.</h1>'
+             f'<p style="font:600 40px/1.4 Inter;color:#ffd36b;margin-top:44px">La suite, c’est à vous de l’écrire.</p></div>'
+             f'<div style="position:absolute;bottom:90px;width:100%;display:flex;flex-direction:column;align-items:center;gap:14px;color:#fff">'
+             f'<img src="{logo}" style="width:84px;height:84px"><div style="font:700 36px Fraunces,serif">lesscenarios.fr</div>'
+             f'<div style="font:600 19px Inter;color:#8592a3">Photo : {e(auteur)} / Pexels</div></div>')
     return un, deux, trois
 
 
