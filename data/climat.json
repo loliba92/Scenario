@@ -503,7 +503,7 @@
   "2026-12-22": {
    "score": 12,
    "etiquette": "Prudence",
-   "nb": 86,
+   "nb": 84,
    "cote": "off",
    "facteurs": [
     {
@@ -518,7 +518,7 @@
      "titre": "Une frappe de drone en Irak tue au moins quatre personnes alors que l'Iran frappe une base au Koweït",
      "sens": "off",
      "facteur": "avis du modèle",
-     "part": 5
+     "part": 6
     },
     {
      "id": "el-nino-to-peak-in-january-then-stay-strong-un",
@@ -543,9 +543,9 @@
    "variation": -7
   },
   "2026-12-23": {
-   "score": 28,
+   "score": 30,
    "etiquette": "Prudence",
-   "nb": 58,
+   "nb": 56,
    "cote": "off",
    "facteurs": [
     {
@@ -563,8 +563,8 @@
      "part": 5
     },
     {
-     "id": "malgre-l-embargo-des-puces-nvidia-de-derniere-generation-aur",
-     "titre": "Des puces Nvidia de dernière génération auraient été acheminées clandestinement vers l'Iran",
+     "id": "hezbollah-supporters-step-up-protests-block-many-roads-in-le",
+     "titre": "Des partisans du Hezbollah bloquent l'accès à l'aéroport de Beyrouth lors de manifestations",
      "sens": "off",
      "facteur": "avis du modèle",
      "part": 5
@@ -574,15 +574,57 @@
     "off": [
      "Zelensky dénonce la cruauté russe après des frappes meurtrières à Noël",
      "Trois cas de MERS détectés en Chine, dont un mortel, sans lien identifié",
-     "Des puces Nvidia de dernière génération auraient été acheminées clandestinement vers l'Iran"
+     "Des partisans du Hezbollah bloquent l'accès à l'aéroport de Beyrouth lors de manifestations"
     ],
     "on": [
      "SpaceX réussit la double récupération de Starship et de son booster",
-     "Le Kenya se déclare libre d'Ebola après 42 jours sans nouveau cas",
-     "Anthropic publie 270 conjectures en biologie et offre des bourses aux chercheurs"
+     "Un juge américain bloque temporairement l'expulsion de réfugiés somaliens par Trump",
+     "Le Kenya déclare la fin de la première épidémie d'Ebola sur son sol"
     ]
    },
-   "variation": 16
+   "variation": 18
+  },
+  "2026-12-24": {
+   "score": 31,
+   "etiquette": "Prudence",
+   "nb": 36,
+   "cote": "off",
+   "facteurs": [
+    {
+     "id": "russian-strikes-kill-at-least-20-across-ukraine-before-chris",
+     "titre": "Des frappes russes font au moins 20 morts en Ukraine avant la trêve de Noël",
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "part": 14
+    },
+    {
+     "id": "pantin-un-homme-defenestre-les-jumelles-de-3-mois-de-son-ex-",
+     "titre": "Un homme jette les jumelles de 3 mois de son ex-compagne du troisième étage à Pantin",
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "part": 6
+    },
+    {
+     "id": "guerre-en-ukraine-moscou-pilonne-kiev-avant-la-treve-de-noel",
+     "titre": "Moscou pilonne Kiev avant la trêve de Noël, un engin russe abattu en Finlande",
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "part": 4
+    }
+   ],
+   "cotes": {
+    "off": [
+     "Des frappes russes font au moins 20 morts en Ukraine avant la trêve de Noël",
+     "Un homme jette les jumelles de 3 mois de son ex-compagne du troisième étage à Pantin",
+     "Moscou pilonne Kiev avant la trêve de Noël, un engin russe abattu en Finlande"
+    ],
+    "on": [
+     "La diplomate guyanienne Catherine Pollard nommée secrétaire générale par intérim de l'ONU",
+     "Droits de douane : la Chine et les États-Unis prolongent leur trêve commerciale jusqu'au 10 juillet",
+     "Tesla livre son premier Cybercab sans volant à un client privé"
+    ]
+   },
+   "variation": 1
   }
  }
 }

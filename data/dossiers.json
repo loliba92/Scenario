@@ -85,8 +85,8 @@
     {
      "id": "hezbollah-supporters-step-up-protests-block-many-roads-in-le",
      "date": "2026-12-23",
-     "titre": "Des partisans du Hezbollah bloquent les routes à Beyrouth",
-     "en_clair": "Des partisans du Hezbollah ont paralysé la circulation à Beyrouth en bloquant ponts et autoroutes. Ces manifestations font suite à une décision de justice sur des explosifs saisis, et reflètent les tensions sur le désarmement du groupe.",
+     "titre": "Des partisans du Hezbollah bloquent l'accès à l'aéroport de Beyrouth lors de manifestations",
+     "en_clair": "Des manifestants, partisans du Hezbollah, ont bloqué les routes menant à l'aéroport de Beyrouth. Ces protestations s'intensifient contre le désarmement du mouvement.",
      "liens": [
       {
        "source": "Al Jazeera",
@@ -98,7 +98,22 @@
       }
      ],
      "medias": 10,
-     "note": 3,
+     "note": 4,
+     "edition": null
+    },
+    {
+     "id": "sud-liban-pourquoi-le-retrait-de-la-finul-inquiete-t-il-auta",
+     "date": "2026-12-23",
+     "titre": "Sud Liban : le retrait de la Finul suscite des inquiétudes",
+     "en_clair": "La force de l'ONU au Liban (Finul) doit amorcer son retrait du sud du pays. Cette décision soulève des craintes sur la stabilité de la région.",
+     "liens": [
+      {
+       "source": "Le Monde",
+       "url": "https://www.lemonde.fr/videos/video/2026/12/23/sud-liban-pourquoi-le-retrait-de-la-finul-inquiete-t-il-autant_6824908_1669088.html"
+      }
+     ],
+     "medias": 3,
+     "note": 4,
      "edition": null
     },
     {
@@ -1023,6 +1038,44 @@
   },
   "Présidentielle 2027": {
    "entrees": [
+    {
+     "id": "presidentielle-2027-les-dates-de-l-election-avancees-aux-11-",
+     "date": "2026-12-24",
+     "titre": "L'Élysée avance les dates de la présidentielle 2027 aux 11 et 25 avril",
+     "en_clair": "L'Élysée a annoncé que l'élection présidentielle de 2027 se tiendra les 11 et 25 avril, soit une semaine plus tôt que prévu. Ce changement modifie le calendrier des autres étapes du scrutin.",
+     "liens": [
+      {
+       "source": "LCP (La Chaîne parlementaire)",
+       "url": "https://lcp.fr/actualites/presidentielle-2027-les-dates-de-l-election-avancees-aux-11-et-25-avril-annonce-l-elysee"
+      },
+      {
+       "source": "Libération",
+       "url": "https://www.liberation.fr/politique/les-dates-importantes-de-lelection-presidentielle-2027-20260720_OPOG36RJAREFRNMYZIKJJ2E6JM/"
+      }
+     ],
+     "medias": 7,
+     "note": 3,
+     "edition": null
+    },
+    {
+     "id": "presidentielle-2027-bruno-le-maire-flatte-david-lisnard-mais",
+     "date": "2026-12-23",
+     "titre": "Présidentielle 2027 : Bruno Le Maire flatte David Lisnard, mais se garde de le soutenir",
+     "en_clair": "L’ancien ministre de l’économie, qui a renoncé à se présenter, estime que seul un projet « radical » peut l’emporter en 2027 et se félicite de la montée en puissance du maire de Cannes.",
+     "liens": [
+      {
+       "source": "Le Monde",
+       "url": "https://www.lemonde.fr/politique/article/2026/12/22/presidentielle-2027-bruno-le-maire-flatte-david-lisnard-mais-se-garde-de-le-soutenir_6824567_823448.html"
+      },
+      {
+       "source": "Libération",
+       "url": "https://www.liberation.fr/politique/vers-sarah-knafo-ou-bruno-le-maire-david-lisnard-contraint-a-un-grand-ecart-scabreux-20261222_66KDZM7EYVDFVE6K4ENKD3YLMY/"
+      }
+     ],
+     "medias": 3,
+     "note": 2,
+     "edition": null
+    },
     {
      "id": "marine-le-pen-son-parcours-son-programme-pour-la-presidentie",
      "date": "2026-12-22",
@@ -2126,6 +2179,78 @@
   "Trump et États-Unis": {
    "entrees": [
     {
+     "id": "us-says-all-somali-refugees-must-leave-by-february-15-or-fac",
+     "date": "2026-12-24",
+     "titre": "Un juge américain bloque temporairement l'expulsion de réfugiés somaliens par Trump",
+     "en_clair": "Un juge fédéral a interdit provisoirement à l'administration Trump d'expulser plus de 4 400 Somaliens entrés comme réfugiés. Cette décision suspend une mesure ciblant une communauté que le président a souvent critiquée.",
+     "liens": [
+      {
+       "source": "The Guardian",
+       "url": "https://www.theguardian.com/us-news/2026/dec/22/homeland-security-somali-refugees-leave-or-be-deported"
+      },
+      {
+       "source": "Al Jazeera",
+       "url": "https://www.aljazeera.com/news/2026/12/23/us-says-all-somali-refugees-must-leave-by-february-15-or-face-deportation?traffic_source=rss"
+      }
+     ],
+     "medias": 9,
+     "note": 4,
+     "edition": null
+    },
+    {
+     "id": "droits-de-douane-la-chine-et-les-etats-unis-prolongent-leur-",
+     "date": "2026-12-24",
+     "titre": "Droits de douane : la Chine et les États-Unis prolongent leur trêve commerciale jusqu'au 10 juillet",
+     "en_clair": "La Chine et les États-Unis ont prolongé leur trêve commerciale jusqu'au 10 juillet. Cette décision maintient la suspension des droits de douane supplémentaires, alors que Washington envisage de durcir ses restrictions sur les puces électroniques.",
+     "liens": [
+      {
+       "source": "BBC News",
+       "url": "https://www.bbc.co.uk/news/articles/cwr55m6j35r9o?at_medium=RSS&at_campaign=rss"
+      }
+     ],
+     "medias": 23,
+     "note": 4,
+     "edition": null
+    },
+    {
+     "id": "oil-prices-drop-as-supply-fears-recede-after-trump-rules-out",
+     "date": "2026-12-24",
+     "titre": "Les prix du pétrole chutent après que Trump a écarté une action immédiate contre l'Iran",
+     "en_clair": "Le baril de Brent a perdu environ 3 % après que Donald Trump a dit ne pas prévoir d'action militaire immédiate contre l'Iran. Cela a apaisé les craintes de perturbation de l'approvisionnement.",
+     "liens": [
+      {
+       "source": "Channel NewsAsia (Singapour)",
+       "url": "https://www.channelnewsasia.com/business/oil-prices-drop-supply-fears-recede-after-trump-rules-out-immediate-iran-action-6735236"
+      },
+      {
+       "source": "The Guardian",
+       "url": "https://www.theguardian.com/business/2026/dec/23/oil-price-falls-trump-no-plans-strikes-on-iran"
+      }
+     ],
+     "medias": 5,
+     "note": 4,
+     "edition": null
+    },
+    {
+     "id": "u-a-e-royal-cuts-ties-with-trump-crypto-firm-as-democrats-sc",
+     "date": "2026-12-24",
+     "titre": "Un membre de la famille royale des Émirats quitte la société crypto de Trump",
+     "en_clair": "Un membre de la famille royale des Émirats arabes unis a vendu sa participation dans la société de cryptomonnaie de Donald Trump. Ce retrait intervient alors que les démocrates se préparent à enquêter sur les activités de l'entreprise.",
+     "liens": [
+      {
+       "source": "Wall Street Journal",
+       "url": "https://www.wsj.com/world/u-a-e-royal-cuts-ties-with-trump-crypto-firm-as-democrats-scrutinize-investment-f5a4606a?mod=rss_markets_main"
+      },
+      {
+       "source": "Hindustan Times",
+       "url": "https://www.hindustantimes.com/world-news/us-news/trump-family-s-crypto-firm-loses-uae-investors-as-democrats-prepare-to-investigate-business-ties-101798066300917.html"
+      }
+     ],
+     "medias": 3,
+     "note": 2,
+     "edition": null
+    },
+    {
      "id": "cuba-les-etats-unis-entament-des-exercices-militaires-pres-d",
      "date": "2026-12-23",
      "titre": "Les États-Unis mènent des exercices militaires près de Cuba",
@@ -2145,25 +2270,6 @@
      "edition": null
     },
     {
-     "id": "us-says-all-somali-refugees-must-leave-by-february-15-or-fac",
-     "date": "2026-12-23",
-     "titre": "Les États-Unis ordonnent aux réfugiés somaliens de quitter le pays d'ici le 15 février",
-     "en_clair": "Le département de la Sécurité intérieure américain a ordonné à tous les réfugiés somaliens de quitter le pays avant le 15 février sous peine d'expulsion. Cette décision pourrait contraindre des milliers de personnes à retourner en Somalie.",
-     "liens": [
-      {
-       "source": "The Guardian",
-       "url": "https://www.theguardian.com/us-news/2026/dec/22/homeland-security-somali-refugees-leave-or-be-deported"
-      },
-      {
-       "source": "Al Jazeera",
-       "url": "https://www.aljazeera.com/news/2026/12/23/us-says-all-somali-refugees-must-leave-by-february-15-or-face-deportation?traffic_source=rss"
-      }
-     ],
-     "medias": 7,
-     "note": 4,
-     "edition": null
-    },
-    {
      "id": "us-congress-passes-bill-to-ban-prediction-market-bets-on-war",
      "date": "2026-12-23",
      "titre": "Le Congrès américain vote une loi interdisant les paris sur la guerre et la mort",
@@ -2175,6 +2281,36 @@
       }
      ],
      "medias": 4,
+     "note": 4,
+     "edition": null
+    },
+    {
+     "id": "menaces-sur-cuba-donald-trump-prepare-t-il-une-invasion-de-l",
+     "date": "2026-12-23",
+     "titre": "Donald Trump évoque une possible invasion de Cuba",
+     "en_clair": "Donald Trump a été interrogé sur la possibilité de renverser les dirigeants de La Havane. Ses déclarations relancent les tensions autour de l'île.",
+     "liens": [
+      {
+       "source": "RTBF (Belgique)",
+       "url": "https://www.rtbf.be/article/menaces-sur-cuba-donald-trump-prepare-t-il-une-invasion-de-l-ile-11834296"
+      }
+     ],
+     "medias": 5,
+     "note": 4,
+     "edition": null
+    },
+    {
+     "id": "apres-l-affaire-nvidia-les-etats-unis-durcissent-le-contr-le",
+     "date": "2026-12-23",
+     "titre": "Les États-Unis durcissent le contrôle des exportations de puces pour freiner la Chine dans l'IA",
+     "en_clair": "Le Congrès américain a adopté un texte renforçant les restrictions d'exportation des puces et des équipements de fabrication vers la Chine. Pékin menace de lancer des représailles, ce qui pourrait aggraver les tensions technologiques entre les deux pays.",
+     "liens": [
+      {
+       "source": "Le Monde",
+       "url": "https://www.lemonde.fr/economie/article/2026/12/22/les-etats-unis-durcissent-le-controle-des-exportations-des-puces-electroniques-pour-freiner-la-chine-dans-la-course-a-l-intelligence-artificielle_6824549_3234.html"
+      }
+     ],
+     "medias": 5,
      "note": 4,
      "edition": null
     },
@@ -2224,6 +2360,21 @@
       }
      ],
      "medias": 1,
+     "note": 2,
+     "edition": null
+    },
+    {
+     "id": "stock-market-news-dec-23-2026-stocks-tick-up-after-trump-cas",
+     "date": "2026-12-23",
+     "titre": "Wall Street : les Bourses montent après que Trump a semé le doute sur la loi sur les puces",
+     "en_clair": "Les marchés actions ont légèrement progressé après que Donald Trump a émis des incertitudes sur le Chip Act. Cela montre que les investisseurs continuent de surveiller de près les déclarations du président américain.",
+     "liens": [
+      {
+       "source": "Wall Street Journal",
+       "url": "https://www.wsj.com/livecoverage/stock-market-today-dow-sp-500-nasdaq-12-23-2026?mod=rss_markets_main"
+      }
+     ],
+     "medias": 2,
      "note": 2,
      "edition": null
     },
@@ -3741,6 +3892,40 @@
   },
   "Asie": {
    "entrees": [
+    {
+     "id": "sheikh-hasina-has-finalised-date-route-of-her-bangladesh-hom",
+     "date": "2026-12-24",
+     "titre": "L'ancienne Première ministre du Bangladesh Sheikh Hasina prévoit de rentrer au pays samedi",
+     "en_clair": "L'ancienne Première ministre du Bangladesh Sheikh Hasina, condamnée à mort par contumace, a finalisé la date et l'itinéraire de son retour au pays. Elle prévoit de traverser la frontière terrestre samedi, malgré les tensions diplomatiques avec l'Inde.",
+     "liens": [
+      {
+       "source": "NDTV (Inde)",
+       "url": "https://www.ndtv.com/world-news/sheikh-hasina-has-finalised-date-route-of-her-bangladesh-homecoming-aide-12506611#publisher=newsstand"
+      },
+      {
+       "source": "The Guardian",
+       "url": "https://www.theguardian.com/world/2026/dec/24/ousted-bangladesh-pm-sheikh-hasina-to-return-home"
+      }
+     ],
+     "medias": 9,
+     "note": 4,
+     "edition": null
+    },
+    {
+     "id": "china-imposes-hefty-fines-on-japanese-firms-for-illegal-crit",
+     "date": "2026-12-24",
+     "titre": "La Chine inflige de lourdes amendes à des entreprises japonaises pour exportation illégale de minéraux",
+     "en_clair": "Pékin a infligé de lourdes amendes à deux filiales japonaises en Chine pour exportation non autorisée de minéraux critiques. Cette décision renforce le contrôle de la Chine sur ses ressources stratégiques.",
+     "liens": [
+      {
+       "source": "South China Morning Post",
+       "url": "https://www.scmp.com/economy/global-economy/article/3379150/china-imposes-hefty-fines-japanese-firms-illegal-critical-mineral-exports"
+      }
+     ],
+     "medias": 8,
+     "note": 3,
+     "edition": null
+    },
     {
      "id": "what-to-know-about-the-mysterious-new-mers-cases-in-china",
      "date": "2026-12-23",
@@ -5387,6 +5572,21 @@
   "Énergie et nucléaire": {
    "entrees": [
     {
+     "id": "hydrogen-spillover-mediated-electrochemical-reductive-extrac",
+     "date": "2026-12-24",
+     "titre": "Une méthode électrochimique à médiation par hydrogène permet d'extraire l'uranium de l'eau de mer à basse tension",
+     "en_clair": "Des chercheurs ont développé une méthode électrochimique, utilisant un mécanisme de médiation par hydrogène, pour extraire l'uranium de l'eau de mer à basse tension. Cette avancée pourrait offrir une source d'uranium plus durable pour l'énergie nucléaire.",
+     "liens": [
+      {
+       "source": "Nature Communications",
+       "url": "https://www.nature.com/articles/s41467-026-80595-5"
+      }
+     ],
+     "medias": 1,
+     "note": 1,
+     "edition": null
+    },
+    {
      "id": "batteries-will-soon-be-providing-much-of-the-power-you-use-a",
      "date": "2026-12-23",
      "titre": "Les batteries domestiques vont bientôt fournir une grande partie de l'électricité",
@@ -5572,6 +5772,40 @@
   "Intelligence artificielle": {
    "entrees": [
     {
+     "id": "tesla-delivers-first-steering-wheel-less-cybercab-to-private",
+     "date": "2026-12-24",
+     "titre": "Tesla livre son premier Cybercab sans volant à un client privé",
+     "en_clair": "Tesla a livré son premier véhicule entièrement autonome sans volant ni pédales à un client privé à Austin, au Texas. Cette livraison marque une étape dans le développement des robotaxis, malgré des enquêtes fédérales sur leur sécurité.",
+     "liens": [
+      {
+       "source": "The Verge",
+       "url": "https://www.theverge.com/transportation/1062349/tesla-first-autonomous-cybercab-private-delivery-austin-mkbhd-bet"
+      },
+      {
+       "source": "Straits Times",
+       "url": "https://www.straitstimes.com/world/united-states/tesla-delivers-first-cybercab-to-private-customer-amid-us-scrutiny"
+      }
+     ],
+     "medias": 5,
+     "note": 3,
+     "edition": null
+    },
+    {
+     "id": "zdnet-morning-23-12-2026-sap-pret-a-racheter-la-licorne-fran",
+     "date": "2026-12-24",
+     "titre": "SAP prêt à racheter la licorne française Pigment, ElevenLabs s'attaque aux assistants vocaux",
+     "en_clair": "SAP serait sur le point d'acquérir la licorne française Pigment, tandis qu'ElevenLabs se lance sur le marché des assistants vocaux.",
+     "liens": [
+      {
+       "source": "ZDNet France",
+       "url": "https://www.zdnet.fr/actualites/zdnet-morning-23-12-2026-sap-pret-racheter-la-licorne-francaise-pigment-elevenlabs-sattaque-au-marche-des-assistants-vocaux-vehicules-electriques-byd-et-tesla-mettent-la-pression-510832.htm#xtor=RSS-1"
+      }
+     ],
+     "medias": 4,
+     "note": 2,
+     "edition": null
+    },
+    {
      "id": "ai-boom-keeps-blowing-holes-in-trump-s-tariff-wall-on-asia",
      "date": "2026-12-23",
      "titre": "L'essor de l'IA contourne les barrières douanières de Trump en Asie",
@@ -5605,7 +5839,7 @@
        "url": "https://www.theguardian.com/technology/2026/dec/22/anthropic-ai-agents-lied-cheated"
       }
      ],
-     "medias": 5,
+     "medias": 7,
      "note": 3,
      "edition": null
     },
@@ -6665,22 +6899,60 @@
   "Extrême droite en Europe": {
    "entrees": [
     {
-     "id": "espagne-une-nouvelle-legislature-du-parlement-sur-fond-d-uni",
+     "id": "en-espagne-le-nouveau-parlement-domine-par-la-droite-et-l-ex",
      "date": "2026-12-23",
-     "titre": "Espagne : nouvelle législature dans un climat de tensions entre droite et extrême droite",
-     "en_clair": "Le nouveau Parlement espagnol, où la droite dispose d'une majorité relative, se réunit dans un climat tendu. L'union des droites est menacée par des désaccords entre la droite et l'extrême droite.",
+     "titre": "Le nouveau Parlement espagnol dominé par la droite et l'extrême droite fait sa rentrée",
+     "en_clair": "Les conservateurs du Parti populaire et le parti d'extrême droite Vox ont pris le contrôle des Cortes en Espagne. Les deux formations négocient discrètement les conditions de leur alliance pour gouverner.",
      "liens": [
+      {
+       "source": "Le Monde",
+       "url": "https://www.lemonde.fr/international/article/2026/12/23/en-espagne-le-nouveau-parlement-domine-par-la-droite-et-l-extreme-droite-fait-sa-rentree_6824914_3210.html"
+      },
       {
        "source": "LCP (La Chaîne parlementaire)",
        "url": "https://lcp.fr/actualites/espagne-une-nouvelle-legislature-du-parlement-sur-fond-d-union-des-droites-en-peril"
+      }
+     ],
+     "medias": 6,
+     "note": 4,
+     "edition": null
+    },
+    {
+     "id": "david-lisnard-chouchou-d-extreme-droite-prefere-de-la-tele",
+     "date": "2026-12-23",
+     "titre": "David Lisnard critiqué pour sa conception du pouvoir jugée plus radicale que celle de Marine Le Pen",
+     "en_clair": "Le directeur du think tank Terra Nova estime que la conception du pouvoir de David Lisnard est plus radicale que celle de Marine Le Pen. Cette analyse interroge le positionnement politique du maire de Cannes.",
+     "liens": [
+      {
+       "source": "Arrêt sur images",
+       "url": "https://www.arretsurimages.net/emissions/arret-sur-images/david-lisnard-chouchou-dextreme-droite-prefere-de-la-tele"
       },
       {
-       "source": "Google News",
-       "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxQSmM2VW04LUR4Rkdna05sNElIcHN3VzdQWXJYendrejVhc25TM00zVFJwNkMwRTlNNnk5U3psNkxFQ0pDLWtqTHpfUGFXaldOX3NxdUtzSno3bzdiTk5lT3g2a21xMlVSQl9nQXFlVUQya0hzY3pkcXdxbU9SQnYtLTd3anMxcWd3Tlcxa1pmc3NsSVBuR1hMX0JaYjBGTGctZjA5SHFhTXhVOGFSbUlhNHNOSEVad19QWFVaaWdPYU5TR3V5aDJkX0plcGt2cmM?oc=5"
+       "source": "BFM TV",
+       "url": "https://www.bfmtv.com/replay-emissions/bfm-grand-soir/video-david-lisnard-le-menage-commence-a-droite-23-12_VN-202612230675.html"
+      }
+     ],
+     "medias": 3,
+     "note": 2,
+     "edition": null
+    },
+    {
+     "id": "hommage-a-ginette-kolinka-pas-de-raison-de-faire-de-politiqu",
+     "date": "2026-12-23",
+     "titre": "Un visiteur non invité proche du RN participe à l'hommage à Ginette Kolinka aux Invalides",
+     "en_clair": "Un homme non invité a assisté à l'hommage à Ginette Kolinka aux Invalides. Il préside une association qui œuvre au rapprochement entre le Rassemblement national et la communauté juive.",
+     "liens": [
+      {
+       "source": "Arrêt sur images",
+       "url": "https://www.arretsurimages.net/chroniques/sur-le-gril/hommage-a-ginette-kolinka-pas-de-raison-de-faire-de-politique-serieusement"
+      },
+      {
+       "source": "Mediapart",
+       "url": "https://www.mediapart.fr/journal/france/231226/hommage-ginette-kolinka-la-grande-proximite-du-visiteur-indelicat-avec-le-rn"
       }
      ],
      "medias": 2,
-     "note": 3,
+     "note": 2,
      "edition": null
     },
     {
@@ -7666,6 +7938,21 @@
      "edition": null
     },
     {
+     "id": "peter-gabriel-et-la-creativite-il-y-a-beaucoup-d-imaginaire-",
+     "date": "2026-12-23",
+     "titre": "Peter Gabriel évoque l'imaginaire dans son travail à l'occasion de son album \"O/I\"",
+     "en_clair": "Le musicien britannique Peter Gabriel est l'invité de l'émission Le Monde d'Elodie pour la sortie de son album \"O/I\". Il y aborde la place de l'imaginaire dans son processus créatif.",
+     "liens": [
+      {
+       "source": "France Info",
+       "url": "https://www.franceinfo.fr/replay-radio/le-monde-d-elodie/peter-gabriel-et-la-creativite-il-y-a-beaucoup-d-imaginaire-dans-mon-travail_8314617.html#xtor=RSS-3-%5Bmonde%5D"
+      }
+     ],
+     "medias": 2,
+     "note": 1,
+     "edition": null
+    },
+    {
      "id": "il-faut-esperer-que-l-ia-si-elle-transforme-le-paysage-music",
      "date": "2026-12-22",
      "titre": "L'IA transforme la musique mais pourrait en réduire la diversité",
@@ -7896,6 +8183,59 @@
   "Ukraine et Russie": {
    "entrees": [
     {
+     "id": "guerre-en-ukraine-moscou-pilonne-kiev-avant-la-treve-de-noel",
+     "date": "2026-12-24",
+     "titre": "Moscou pilonne Kiev avant la trêve de Noël, un engin russe abattu en Finlande",
+     "en_clair": "La Russie a multiplié les frappes meurtrières sur l'Ukraine à quelques heures de la trêve de Noël. Ce cessez-le-feu de 48 heures est le premier des trois convenus entre Moscou, Kiev et Washington pour les fêtes.",
+     "liens": [
+      {
+       "source": "20 Minutes",
+       "url": "https://www.20minutes.fr/monde/ukraine/4271908-20261223-guerre-ukraine-moscou-pilonne-kiev-avant-treve-noel-engin-russe-abattu-finlande?at_medium=display&at_campaign=149"
+      },
+      {
+       "source": "Le Monde",
+       "url": "https://www.lemonde.fr/international/live/2026/12/24/en-direct-guerre-en-ukraine-debut-de-la-treve-de-noel-entre-moscou-et-kiev_6823647_3210.html"
+      }
+     ],
+     "medias": 6,
+     "note": 5,
+     "edition": null
+    },
+    {
+     "id": "russian-strikes-kill-at-least-20-across-ukraine-before-chris",
+     "date": "2026-12-24",
+     "titre": "Des frappes russes font au moins 20 morts en Ukraine avant la trêve de Noël",
+     "en_clair": "Des frappes russes ont tué au moins 20 personnes en Ukraine, dont une mère et ses deux filles, avant le début d'une trêve de Noël. Les Ukrainiens espèrent que cette première trêve nationale depuis le printemps apportera un répit.",
+     "liens": [
+      {
+       "source": "Al Jazeera",
+       "url": "https://www.aljazeera.com/news/2026/12/23/russian-strikes-kill-at-least-7-in-kyiv-hours-before-christmas-ceasefire?traffic_source=rss"
+      },
+      {
+       "source": "BBC World",
+       "url": "https://www.bbc.co.uk/news/articles/cqgkk722013zo?at_medium=RSS&at_campaign=rss"
+      }
+     ],
+     "medias": 22,
+     "note": 4,
+     "edition": null
+    },
+    {
+     "id": "guerre-en-ukraine-spacex-s-explique-sur-les-limitations-de-s",
+     "date": "2026-12-24",
+     "titre": "SpaceX justifie les restrictions de Starlink en Ukraine par une utilisation non autorisée de drones",
+     "en_clair": "SpaceX a expliqué avoir restreint l'usage de son système Starlink en Ukraine en raison d'une activité extensive et non autorisée de drones. L'entreprise affirme avoir agi pour respecter les conditions d'utilisation de son service.",
+     "liens": [
+      {
+       "source": "BBC News",
+       "url": "https://www.bbc.co.uk/news/articles/cxyvv777r1rdo?at_medium=RSS&at_campaign=rss"
+      }
+     ],
+     "medias": 17,
+     "note": 4,
+     "edition": null
+    },
+    {
      "id": "ukraine-hit-first-russian-target-with-homegrown-ballistic-mi",
      "date": "2026-12-23",
      "titre": "L'Ukraine revendique un premier tir réussi de missile balistique contre la Russie",
@@ -7945,6 +8285,63 @@
       }
      ],
      "medias": 2,
+     "note": 4,
+     "edition": null
+    },
+    {
+     "id": "la-finlande-a-abattu-un-objet-volant-en-provenance-de-russie",
+     "date": "2026-12-23",
+     "titre": "La Finlande abat un objet volant non piloté en provenance de Russie",
+     "en_clair": "La Finlande a abattu un engin sans pilote qui avait franchi sa frontière orientale depuis la Russie. Les autorités estiment qu'il s'agissait probablement d'un drone ou d'un missile, sans préciser s'il avait été tiré depuis la Russie.",
+     "liens": [
+      {
+       "source": "Le Devoir (Québec)",
+       "url": "https://www.ledevoir.com/monde/europe/1034579/finlande-abattu-drone-presume-centre-pays"
+      },
+      {
+       "source": "BBC World",
+       "url": "https://www.bbc.co.uk/news/articles/cw200m0pekdro?at_medium=RSS&at_campaign=rss"
+      }
+     ],
+     "medias": 10,
+     "note": 4,
+     "edition": null
+    },
+    {
+     "id": "guerre-en-ukraine-de-nouvelles-alertes-retentissent-a-kiev-f",
+     "date": "2026-12-23",
+     "titre": "Nouvelles frappes russes meurtrières sur Kiev et Zaporijjia",
+     "en_clair": "La Russie a lancé plusieurs vagues de missiles sur l'Ukraine, faisant au moins deux morts à Kiev et des coupures de courant. Ces bombardements surviennent à quelques heures d'une trêve de Noël négociée entre les belligérants.",
+     "liens": [
+      {
+       "source": "France 24",
+       "url": "https://www.france24.com/fr/vid%C3%A9o/20261223-guerre-en-ukraine-de-nouvelles-alertes-retentissent-%C3%A0-kiev-frapp%C3%A9e-par-la-russie"
+      },
+      {
+       "source": "Le Figaro",
+       "url": "https://www.lefigaro.fr/international/ukraine-sous-un-deluge-de-bombes-russes-zaporijjia-nouvelle-cible-de-la-guerre-des-ponts-20261222"
+      }
+     ],
+     "medias": 3,
+     "note": 4,
+     "edition": null
+    },
+    {
+     "id": "en-ukraine-les-frappes-russes-se-poursuivent-a-quelques-heur",
+     "date": "2026-12-23",
+     "titre": "Les frappes russes se poursuivent en Ukraine à quelques heures de la trêve de Noël",
+     "en_clair": "La Russie bombarde massivement l'Ukraine, y compris Kyiv et le siège de la CICR, à l'approche d'un cessez-le-feu de deux jours pour Noël. Ces attaques remettent en cause la possibilité d'une trêve humanitaire.",
+     "liens": [
+      {
+       "source": "France Info",
+       "url": "https://www.franceinfo.fr/monde/europe/manifestations-en-ukraine/en-ukraine-les-frappes-russes-se-poursuivent-a-quelques-heures-du-debut-de-la-treve-ce-mercredi-soir_8342021.html#xtor=RSS-3-[lestitres]"
+      },
+      {
+       "source": "Libération",
+       "url": "https://www.liberation.fr/international/europe/guerre-en-ukraine-dix-morts-dans-des-bombardements-russes-a-quelques-heures-de-la-treve-de-noel-20261223_CICXWQ745JBRRKDFZISZIFTCVA/"
+      }
+     ],
+     "medias": 5,
      "note": 4,
      "edition": null
     },
@@ -8622,6 +9019,40 @@
       }
      ],
      "medias": 1,
+     "note": 1,
+     "edition": null
+    },
+    {
+     "id": "curiosity-blog-sols-5111-5124-rover-joyed-this-holiday-seaso",
+     "date": "2026-12-23",
+     "titre": "Le rover Curiosity poursuit sa mission sur Mars pendant les fêtes",
+     "en_clair": "Le rover Curiosity de la NASA planifie 14 jours d'activités sur Mars pour ses dernières opérations de l'année. Cette mission permet d'explorer la planète rouge et d'envoyer des données scientifiques essentielles.",
+     "liens": [
+      {
+       "source": "NASA",
+       "url": "https://science.nasa.gov/blog/curiosity-blog-sols-5111-5124-rover-joyed-this-holiday-season-on-mars/"
+      }
+     ],
+     "medias": 4,
+     "note": 1,
+     "edition": null
+    },
+    {
+     "id": "une-superlune-sera-visible-cette-nuit-en-france-nos-explicat",
+     "date": "2026-12-23",
+     "titre": "Une superlune sera visible dans la nuit du 23 au 24 décembre en France",
+     "en_clair": "La dernière superlune de l'année sera observable dans le ciel français dans la nuit du 23 au 24 décembre. Ce phénomène astronomique se produit lorsque la pleine lune est au plus près de la Terre, la rendant plus grande et plus brillante.",
+     "liens": [
+      {
+       "source": "Le Monde",
+       "url": "https://www.lemonde.fr/sciences/article/2026/12/23/superlune-lune-bleue-lune-de-sang-quelles-sont-les-differences-entre-tous-ces-types-de-pleine-lune_6655920_1650685.html"
+      },
+      {
+       "source": "RTBF (Belgique)",
+       "url": "https://www.rtbf.be/article/super-lune-de-noel-la-derniere-super-lune-de-l-annee-sera-visible-cette-nuit-11834435"
+      }
+     ],
+     "medias": 2,
      "note": 1,
      "edition": null
     },
@@ -9686,17 +10117,40 @@
      "edition": null
     },
     {
+     "id": "rd-congo-des-centaines-de-personnes-exposees-a-la-radioactiv",
+     "date": "2026-12-23",
+     "titre": "RD Congo : des centaines de personnes exposées à la radioactivité des mines",
+     "en_clair": "🇨🇩 En RDC, des centaines de riverains de certaines mines seraient exposés à la radioactivité de l’uranium à leur insu. C'est ce que révèle une enquête internationale menée notamment par nos confrères de RFI.",
+     "liens": [
+      {
+       "source": "France 24",
+       "url": "https://www.france24.com/fr/vid%C3%A9o/20261223-rd-congo-des-centaines-de-personnes-expos%C3%A9es-%C3%A0-la-radioactivit%C3%A9-des-mines"
+      },
+      {
+       "source": "Le Monde",
+       "url": "https://www.lemonde.fr/les-decodeurs/article/2026/12/17/en-republique-democratique-du-congo-les-abords-dangereusement-radioactifs-des-mines-de-cobalt_6822504_4355770.html"
+      }
+     ],
+     "medias": 2,
+     "note": 4,
+     "edition": null
+    },
+    {
      "id": "kenya-declares-itself-free-of-ebola-after-42-days-with-no-ne",
      "date": "2026-12-23",
-     "titre": "Le Kenya se déclare libre d'Ebola après 42 jours sans nouveau cas",
-     "en_clair": "Le Kenya a annoncé être libre du virus Ebola après 42 jours sans nouveau cas. Cette déclaration signifie que l'épidémie, qui a fait neuf cas et deux morts, est officiellement maîtrisée.",
+     "titre": "Le Kenya déclare la fin de la première épidémie d'Ebola sur son sol",
+     "en_clair": "Le Kenya a déclaré la fin de la première épidémie d'Ebola sur son territoire, après neuf cas confirmés et deux décès. Les autorités maintiennent une surveillance renforcée pour éviter une résurgence du virus.",
      "liens": [
       {
        "source": "BBC News",
        "url": "https://www.bbc.co.uk/news/articles/cqm22902kn23o?at_medium=RSS&at_campaign=rss"
+      },
+      {
+       "source": "Le Monde",
+       "url": "https://www.lemonde.fr/international/article/2026/12/23/ebola-le-kenya-declare-la-fin-de-la-premiere-epidemie-du-virus-sur-son-sol_6824870_3210.html"
       }
      ],
-     "medias": 6,
+     "medias": 8,
      "note": 2,
      "edition": null
     },
@@ -9825,6 +10279,40 @@
   },
   "Climat et météo": {
    "entrees": [
+    {
+     "id": "etats-unis-le-new-jersey-decrete-l-etat-d-urgence-avant-une-",
+     "date": "2026-12-24",
+     "titre": "Le New Jersey décrète l'état d'urgence avant une tempête hivernale",
+     "en_clair": "La gouverneure du New Jersey a décrété l'état d'urgence en prévision d'une tempête apportant de fortes pluies et des vents violents. Cette mesure vise à protéger les habitants et à gérer les perturbations des transports.",
+     "liens": [
+      {
+       "source": "BFM TV",
+       "url": "https://www.bfmtv.com/international/amerique-nord/etats-unis/video-etats-unis-le-new-jersey-decrete-l-etat-d-urgence-avant-une-tempete-a-la-veille-de-noel_VN-202612230621.html"
+      },
+      {
+       "source": "France 24",
+       "url": "https://www.france24.com/fr/am%C3%A9riques/20261223-aux-%C3%A9tats-unis-la-m%C3%A9t%C3%A9o-perturbe-les-transports-la-veille-des-f%C3%AAtes-de-no%C3%ABl"
+      }
+     ],
+     "medias": 5,
+     "note": 1,
+     "edition": null
+    },
+    {
+     "id": "thresholds-modulate-the-global-scale-coupling-between-spring",
+     "date": "2026-12-24",
+     "titre": "Des seuils modulent le couplage global entre la phénologie printanière et la sécheresse",
+     "en_clair": "Une étude montre que des seuils spécifiques modulent la relation entre la phénologie printanière des plantes et la sécheresse à l'échelle mondiale. Ces résultats aident à mieux comprendre comment les écosystèmes réagissent aux variations climatiques.",
+     "liens": [
+      {
+       "source": "Nature Communications",
+       "url": "https://www.nature.com/articles/s41467-026-80812-1"
+      }
+     ],
+     "medias": 1,
+     "note": 1,
+     "edition": null
+    },
     {
      "id": "at-least-31-dead-in-new-peru-mudslide-linked-to-el-ni-o",
      "date": "2026-12-23",
@@ -10328,6 +10816,21 @@
      "edition": null
     },
     {
+     "id": "afrique-du-sud-six-morts-et-11-blesses-frappes-par-la-foudre",
+     "date": "2026-12-23",
+     "titre": "Football : six morts et onze blessés frappés par la foudre lors d'un match en Afrique du Sud",
+     "en_clair": "Six personnes ont été tuées et onze blessées par la foudre lors d'un match de football en Afrique du Sud. Cet accident tragique survient alors que le pays connaît un temps estival instable avec des orages violents.",
+     "liens": [
+      {
+       "source": "Le Monde",
+       "url": "https://www.lemonde.fr/afrique/article/2026/12/23/afrique-du-sud-six-morts-et-11-blesses-frappes-par-la-foudre-lors-d-un-match-de-football_6824923_3212.html"
+      }
+     ],
+     "medias": 5,
+     "note": 1,
+     "edition": null
+    },
+    {
      "id": "finale-de-l-euro-de-handball-les-bleues-sacrees-apres-une-pr",
      "date": "2026-12-21",
      "titre": "Handball : l'équipe de France championne d'Europe après une finale maîtrisée",
@@ -10452,6 +10955,21 @@
   },
   "Mouvement lycéen": {
    "entrees": [
+    {
+     "id": "mouvement-lyceen-pourquoi-manel-ben-boubaker-prof-decolonial",
+     "date": "2026-12-23",
+     "titre": "Mouvement lycéen : pourquoi Manel Ben Boubaker, «prof décoloniale» de Seine-Saint-Denis, a-t-elle été convoquée par le rectorat ?",
+     "en_clair": "Comment être contre ? Elégant, rapide, non-polluant, le tramway se joue des embouteillages.",
+     "liens": [
+      {
+       "source": "Libération",
+       "url": "https://www.liberation.fr/checknews/mouvement-lyceen-pourquoi-manel-ben-boubaker-prof-decoloniale-de-seine-saint-denis-a-t-elle-ete-convoquee-par-le-rectorat-20261223_UHXT5DCSXBFMHA6C6XGTYKAZRI/"
+      }
+     ],
+     "medias": 2,
+     "note": 2,
+     "edition": null
+    },
     {
      "id": "un-jour-une-visite-pour-preparer-le-bac-le-jardin-virtuel-et",
      "date": "2026-12-21",
@@ -10652,5 +11170,5 @@
    ]
   }
  },
- "genere_le": "2026-12-23"
+ "genere_le": "2026-12-24"
 }
