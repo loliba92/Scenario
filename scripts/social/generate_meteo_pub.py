@@ -17,7 +17,6 @@ import base64
 import datetime as dt
 import html
 import json
-import math
 import re
 import sys
 import tempfile
@@ -31,6 +30,7 @@ sys.path[:0] = [str(HERE), str(ROOT / "scripts" / "edition")]
 import banque_photos  # noqa: E402
 import climat  # noqa: E402
 import climat_page  # noqa: E402
+import ondes  # noqa: E402
 import reseaux  # noqa: E402
 from pictos_meteo import picto  # noqa: E402
 from typo_fr import fr  # noqa: E402
@@ -40,7 +40,7 @@ FICHE = ROOT / "data" / "meteo-pub.json"     # la publication du soir, lue par r
 JOURS_GARDES = 14
 NOMS = {"international": "Monde"}
 COULEURS = ["#3f4bb8", "#2f7fd6", "#5b6b7d", "#b8862f", "#d2483c"]     # dans l'ordre des temps : tempête → grand soleil
-JOURS = ["lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche"]
+JOURS = ondes.JOURS
 MOIS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"]
 
 
@@ -138,16 +138,6 @@ def page_commune(c: dict) -> list[dict]:
     return sorted(tour, key=lambda t: ordre.index(t["domaine"])) if len(tour) > 1 else []
 
 
-def _semaine(j: str, histo: dict, par_jour: dict) -> list[dict]:
-    """Les températures des sept derniers jours : toute l'actualité, la France, le monde. Un jour sans mesure reste vide (None)."""
-    fin = dt.date.fromisoformat(j)
-    jours = [fin - dt.timedelta(days=n) for n in range(6, -1, -1)]
-    general = {d: climat.temperature(x["score"]) for d, x in (histo.get("jours") or {}).items()}
-    zones = [("Toute l'actualité", general)] + [(nom, {d: x[cle]["g"] for d, x in par_jour.items() if cle in x})
-                                               for nom, cle in (("France", "france"), ("Monde", "international"))]
-    return [{"nom": nom, "points": [(JOURS[d.weekday()], mesures.get(d.isoformat())) for d in jours]} for nom, mesures in zones]
-
-
 def contenu(donnees: dict, histo: dict) -> dict | None:
     """Les chiffres et les titres du jour, les mêmes que sur le site. None s'il manque de la matière."""
     j = donnees["genere_le"]
@@ -165,7 +155,7 @@ def contenu(donnees: dict, histo: dict) -> dict | None:
     restants = [c for c, _ in climat_page.DOMAINES_METEO if NOMS.get(c, noms[c]) not in {x["nom"] for x in tuiles}]
     return {"jour": f"{JOURS[d.weekday()]} {'1er' if d.day == 1 else d.day} {MOIS[d.month - 1]}", "score": general["score"],
             "tuiles": tuiles, "autres": _autres(donnees, restants, noms, vus),
-            "semaine": _semaine(j, histo, par_jour)}
+            "semaine": ondes.zones(j, histo, par_jour)}
 
 
 def _data(chemin: Path, mime: str) -> str:
@@ -180,82 +170,14 @@ def _couleur(score: int) -> str:
     return COULEURS[rang_du_temps(score)]
 
 
-def _complete(semaine: list | None) -> bool:
-    return bool(semaine) and all(sum(g is not None for _, g in z["points"]) >= 4 for z in semaine)
-
-
-COURBES = (("#ffd36b", "Toute l’actu", "Tout"), ("#3987e5", "France", "France"), ("#d95926", "Monde", "Monde"))       # une zone, une couleur, toujours la même
-FILS = 72                    # fils de soie tissés entre la France et le monde
-
-
-def ondule(valeurs: list[float], pas: int = 24) -> list[float]:
-    """Une onde douce qui passe exactement par chaque mesure et n'invente ni creux ni bosse (interpolation cubique monotone)."""
-    ecarts = [b - a for a, b in zip(valeurs, valeurs[1:])]
-    pentes = [0.0] + [0.0 if a * b <= 0 else 2 * a * b / (a + b) for a, b in zip(ecarts, ecarts[1:])] + [0.0]
-    onde = []
-    for a, b, p, q in zip(valeurs, valeurs[1:], pentes, pentes[1:]):
-        for k in range(pas):
-            t = k / pas
-            onde.append((2 * t**3 - 3 * t**2 + 1) * a + (t**3 - 2 * t**2 + t) * p + (-2 * t**3 + 3 * t**2) * b + (t**3 - t**2) * q)
-    return onde + [valeurs[-1]]
-
-
-def _sans_trou(points: list[tuple]) -> list[float]:
-    """Un jour sans mesure prend la valeur du dernier jour connu, le temps du tracé (aucun point n'y est dessiné)."""
-    connus = [g for _, g in points if g is not None]
-    suite, dernier = [], connus[0]
-    for _, g in points:
-        dernier = dernier if g is None else g
-        suite.append(dernier)
-    return suite
-
-
 def semaine(zones: list[dict]) -> str:
-    """« 7 jours d'actu » : trois ondes sur un même graphique, un voile de fils entre la France et le monde (demandes du propriétaire,
-    24 décembre 2026). Les trois températures du haut servent de légende ; chaque onde porte aussi son nom au bout."""
-    degres = lambda n: f'{"−" if n < 0 else ""}{abs(n)}°'
-    mesures = [g for z in zones for _, g in z["points"] if g is not None]
-    bas, haut = min(mesures), max(max(mesures), min(mesures) + 10)
-    ensemble = [(g, n, jour) for n, (jour, g) in enumerate(zones[0]["points"]) if g is not None]
-    froid, chaud = min(ensemble), max(ensemble)
-    x, y = (lambda n: 92 + n * 136), (lambda g: 596 - (g - bas) / (haut - bas) * 524)
-    trace = lambda onde: "M" + "L".join(f"{x(k * 6 / (len(onde) - 1)):.1f} {y(g):.1f}" for k, g in enumerate(onde))
-    tout, france, monde = (ondule(_sans_trou(z["points"])) for z in zones)
-
-    rvb = lambda c: [int(c[k:k + 2], 16) for k in (1, 3, 5)]
-    fils = ""
-    for k in range(FILS):                               # chaque fil passe d'une onde à l'autre : le croisement de tous les fils fait l'étoffe
-        phase = 2 * math.pi * k / FILS
-        part = [0.5 + 0.5 * math.sin(phase + 1.15 * math.pi * n / (len(france) - 1)) for n in range(len(france))]
-        t = 0.5 + 0.5 * math.sin(phase + 0.57 * math.pi)
-        teinte = ",".join(str(round(a + (b - a) * t)) for a, b in zip(rvb("#6fb1ff"), rvb("#ff8a5c")))
-        fils += f'<path d="{trace([a + (b - a) * q for a, b, q in zip(france, monde, part)])}" stroke="rgb({teinte})" stroke-width="1.5" stroke-opacity=".55"/>'
-    ondes = "".join(f'<path d="{trace(o)}" stroke="{c}" stroke-width="{e}"/>' for o, c, e in ((france, COURBES[1][0], 5), (monde, COURBES[2][0], 5), (tout, COURBES[0][0], 9)))
-    zero = (f'<path d="M{x(0)} {y(0):.0f}H{x(6)}" stroke="rgba(255,255,255,.35)" stroke-width="2" stroke-dasharray="2 12"/>'
-            f'<text x="62" y="{y(0) + 9:.0f}" text-anchor="end" font-size="26" fill="#b9c4d4">0°</text>') if bas <= 0 <= haut else ""
-    bouts = sorted([y(o[-1]), nom, c] for o, (c, _, nom) in zip((tout, france, monde), COURBES))
-    fins = "".join(f'<circle cx="{x(6)}" cy="{o:.0f}" r="11" fill="{c}" stroke="#0f1623" stroke-width="4"/>' for o, _, c in bouts)
-    for a, o in zip(bouts, bouts[1:]):                  # deux noms ne se chevauchent jamais
-        o[0] = max(o[0], a[0] + 38)
-    noms = "".join(f'<text x="{x(6) + 24}" y="{o + 10:.0f}" text-anchor="start" font-size="31" font-weight="700">{nom}</text>' for o, nom, _ in bouts)
-    # Les extrêmes de la semaine : ceux de l'ensemble (en doré), puis le plus haut et le plus bas des trois ondes.
-    tous = [(g, n, c) for z, (c, _, _) in zip(zones, COURBES) for n, (_, g) in enumerate(z["points"]) if g is not None]
-    sommet, creux = max(tous, key=lambda p: (p[0], p[1])), min(tous, key=lambda p: (p[0], -p[1]))
-    marques = {(g, n): (c, haut_) for g, n, c, haut_ in ((*sommet, True), (*creux, False), (froid[0], froid[1], COURBES[0][0], True), (chaud[0], chaud[1], COURBES[0][0], True))}
-    reperes = "".join(f'<circle cx="{x(n)}" cy="{y(g):.0f}" r="10" fill="#0f1623" stroke="{c}" stroke-width="5"/>'
-                      + (f'<text x="{x(n) - 22}" y="{y(g) + 14:.0f}" text-anchor="end"' if n == 0 else f'<text x="{x(n)}" y="{y(g) + (-26 if dessus else 56):.0f}"')
-                      + f' font-family="Fraunces" font-size="{44 if n else 38}" font-weight="700" stroke="#0f1623" stroke-width="8" paint-order="stroke">{degres(g)}</text>'
-                      for (g, n), (c, dessus) in marques.items() if n < 6)
-    jours = "".join(f'<text x="{x(n)}" y="700" font-size="30" font-weight="{700 if n == 6 else 500}" fill="{"#fff" if n == 6 else "#b9c4d4"}">{"auj." if n == 6 else jour[:3] + "."}</text>'
-                    for n, (jour, _) in enumerate(zones[0]["points"]))
-    aujourdhui = "".join(f'<div style="flex:1"><div style="font:700 104px/1 Fraunces">{degres(z["points"][-1][1]) if z["points"][-1][1] is not None else "–"}</div>'
+    """« 7 jours d'actu » : le graphique commun avec la page Climat (ondes.py) ; les trois températures du haut servent de légende."""
+    aujourdhui = "".join(f'<div style="flex:1"><div style="font:700 104px/1 Fraunces">{ondes.degres(z["points"][-1][1])}</div>'
                          f'<div style="display:flex;align-items:center;gap:14px;font:600 32px Inter;white-space:nowrap;margin-top:8px">'
-                         f'<i style="flex:none;width:34px;height:10px;border-radius:5px;background:{c}"></i>{nom}</div></div>' for z, (c, nom, _) in zip(zones, COURBES))
+                         f'<i style="flex:none;width:34px;height:10px;border-radius:5px;background:{c}"></i>{nom}</div></div>' for z, (c, nom, _) in zip(zones, ondes.COURBES))
     return (f'<h1 style="margin:28px 0 44px;font-size:104px">7 jours <em>d’actu</em></h1>'
             f'<div style="display:flex">{aujourdhui}</div>'
-            f'<div style="flex:1;min-height:0;display:flex;align-items:flex-end;margin:0 -56px 24px">'
-            f'<svg viewBox="0 0 1080 720" width="1080" height="720" font-family="Inter" text-anchor="middle" fill="#fff" stroke-linejoin="round" stroke-linecap="round">'
-            f'{zero}<g fill="none">{fils}{ondes}</g>{reperes}{fins}{noms}{jours}</svg></div>')
+            f'<div style="flex:1;min-height:0;display:flex;align-items:flex-end;margin:0 -56px 24px">{ondes.dessin(zones)}</div>')
 
 
 def pages(c: dict) -> list[str]:
@@ -351,7 +273,7 @@ h1{font:900 64px/1.08 Fraunces,serif;letter-spacing:-.5px;text-shadow:0 3px 24px
 
     zones = [zone(x) for x in c["tuiles"] if len(x["titres"]) >= MIN_PAR_PAGE] + ([autres()] if communes else [])
     return [un, *zones] + ([tete + marque + semaine(c["semaine"]) + pied("<span>Rien n’est écrit à l’avance.</span>").replace('class="pied"', 'class="pied" style="margin-top:0"')]
-                           if _complete(c.get("semaine")) else [])
+                           if ondes.complete(c.get("semaine")) else [])
 
 
 # Réduit d'un point à la fois un texte trop long pour sa place (nom de domaine, titre d'actualité), sans jamais descendre sous 24 px.

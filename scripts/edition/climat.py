@@ -447,45 +447,6 @@ def _jour_court(iso: str) -> str:
     return f"{int(iso[8:10])} {MOIS[int(iso[5:7]) - 1]}"
 
 
-def graphique(histo: dict | None = None) -> str:
-    """Courbe du score jour après jour, sur les trois zones (prudence, neutre, appétit). Vide avec moins de deux jours."""
-    import datetime as dt
-    histo = histo if histo is not None else charger()
-    jours = sorted(histo["jours"])[-30:]
-    if len(jours) < 2:
-        return '<p class="cl-vide">La courbe se construit jour après jour : elle apparaîtra dès le deuxième jour de mesure.</p>'
-    W, H, G, D, B, T = 360, 190, 30, 14, 26, 10          # largeur, hauteur, marges gauche, droite, bas, haut
-    d0 = dt.date.fromisoformat(jours[0])
-    etendue = max(1, (dt.date.fromisoformat(jours[-1]) - d0).days)
-    x = lambda j: G + (dt.date.fromisoformat(j) - d0).days / etendue * (W - G - D)      # noqa: E731 — position réelle dans le temps
-    y = lambda v: T + (100 - v) / 100 * (H - T - B)                                       # noqa: E731
-    haut = H - B
-    zones = (f'<rect x="{G}" y="{y(100):.1f}" width="{W-G-D}" height="{y(60)-y(100):.1f}" class="cl-g3"/>'
-             f'<rect x="{G}" y="{y(60):.1f}" width="{W-G-D}" height="{y(40)-y(60):.1f}" class="cl-g2"/>'
-             f'<rect x="{G}" y="{y(40):.1f}" width="{W-G-D}" height="{haut-y(40):.1f}" class="cl-g1"/>')
-    reperes = "".join(f'<line x1="{G}" x2="{W-D}" y1="{y(v):.1f}" y2="{y(v):.1f}" class="cl-gl"/>'
-                      f'<text x="{G-5}" y="{y(v)+3.5:.1f}" class="cl-gt" text-anchor="end">{temperature(v)}°</text>' for v in (0, 40, 60, 100))
-    pts = [(x(j), y(histo["jours"][j]["score"]), j, histo["jours"][j]["score"]) for j in jours]
-    ligne = " ".join(f"{px:.1f},{py:.1f}" for px, py, _, _ in pts)
-    ECART = 62                                            # espace minimal entre deux dates affichées (sinon elles se chevauchent)
-    gardes, dernier_x = [], None
-    for i, (px, _, _, _) in enumerate(pts):
-        if i == 0 or i == len(pts) - 1:
-            if i == len(pts) - 1 and gardes and px - pts[gardes[-1]][0] < ECART and gardes[-1] != 0:
-                gardes.pop()                              # la dernière date prime sur la précédente trop proche
-            gardes.append(i)
-        elif len(pts) <= 6 and px - pts[gardes[-1]][0] >= ECART:
-            gardes.append(i)
-    dates = "".join(f'<text x="{pts[i][0]:.1f}" y="{H-8}" class="cl-gt" text-anchor="{"start" if i == 0 else "end" if i == len(pts)-1 else "middle"}">{e(_jour_court(pts[i][2]))}</text>'
-                    for i in gardes)
-    ronds = "".join(f'<circle cx="{px:.1f}" cy="{py:.1f}" r="{4.5 if i == len(pts)-1 else 3}" class="cl-pt{" cl-der" if i == len(pts)-1 else ""}"/>' for i, (px, py, _, _) in enumerate(pts))
-    px, py, _, sc = pts[-1]
-    note = f'<text x="{min(px, W-D-12):.1f}" y="{max(py-10, T+9):.1f}" class="cl-val" text-anchor="end">{temperature(sc)}°</text>'
-    resume = ", ".join(f"{_jour_court(j)} : {temperature(histo['jours'][j]['score'])}°" for j in jours)
-    return (f'<svg class="cl-svg" viewBox="0 0 {W} {H}" role="img" aria-label="Score de la météo de l’actu par jour. {e(resume)}">'
-            f'{zones}{reperes}<polyline points="{ligne}" class="cl-ligne"/>{ronds}{note}{dates}</svg>')
-
-
 # Bulletin météo des marchés, même découpage que la carte « Climat du jour » de On rembobine (actualite.py, METEO du lecteur).
 METEO = [(20, "⛈️", "Tempête sur l’actualité", "Les investisseurs courent aux abris."),
          (40, "🌧️", "Averses sur l’actualité", "Les nouvelles inquiètent, on se protège."),
@@ -523,9 +484,9 @@ def meteo(score: int) -> tuple[str, str, str]:
     return next((ico, titre, phrase) for borne, ico, titre, phrase in METEO if s < borne)
 
 
-def bloc_html(histo: dict | None = None, prefixe: str = "") -> str:
+def bloc_html(histo: dict | None = None, prefixe: str = "", semaine: str = "") -> str:
     """Bloc de la page Climat : jauge, sens, trois facteurs, avertissement. Vide s'il n'y a pas de score.
-    `prefixe` précède les liens vers les actualités (« actualite.html » quand le bloc est sur une autre page)."""
+    `prefixe` précède les liens vers les actualités (« actualite.html » quand le bloc est sur une autre page) ; `semaine` : le graphique des 7 jours."""
     d = dernier(histo)
     if not d:
         return ""
@@ -548,8 +509,7 @@ def bloc_html(histo: dict | None = None, prefixe: str = "") -> str:
             f'<div class="cl-jauge" role="img" aria-label="{temperature(s)} degrés, {e(sens(s))}"><span class="cl-zone cl-z1"></span><span class="cl-zone cl-z2"></span>'
             f'<span class="cl-zone cl-z3"></span><span class="cl-repere" style="left:{s}%"></span></div>'
             '<div class="cl-echelle"><span>Risk off</span><span>Neutre</span><span>Risk on</span></div>'
-            f'<p class="cl-q">Évolution</p>{graphique(histo)}'
-            + (f'<p class="cl-q">{e(TITRES_LISTE.get(r.get("cote"), TITRES_LISTE["off"]))}</p><ul class="cl-liste">{fac}</ul>' if fac else "")
+            + semaine + (f'<p class="cl-q">{e(TITRES_LISTE.get(r.get("cote"), TITRES_LISTE["off"]))}</p><ul class="cl-liste">{fac}</ul>' if fac else "")
             + f'<p class="cl-avert">{e(AVERTISSEMENT)}</p>'
             '</div></div></section>')
 
@@ -594,15 +554,11 @@ CSS = """  /* ---- Climat des nouvelles ---- */
   .cl-repere{ position:absolute; top:-3px; bottom:-3px; width:4px; margin-left:-2px; background:var(--paper); border-radius:2px; box-shadow:0 0 0 2px var(--surface); }
   .cl-echelle{ display:flex; justify-content:space-between; font-family:"JetBrains Mono",monospace; font-size:.62rem; letter-spacing:.06em; text-transform:uppercase; color:var(--paper-dim); }
   .cl-q{ font-family:"JetBrains Mono",monospace; font-size:.66rem; letter-spacing:.08em; text-transform:uppercase; color:var(--gold); margin:16px 0 6px; }
-  .cl-svg{ display:block; width:100%; max-width:560px; height:auto; }
-  .cl-g1{ fill:color-mix(in srgb,var(--paper-dim) 22%,transparent); } .cl-g2{ fill:color-mix(in srgb,var(--paper-dim) 10%,transparent); }
-  .cl-g3{ fill:color-mix(in srgb,var(--gold) 20%,transparent); }
-  .cl-gl{ stroke:var(--paper-dim); stroke-width:.5; stroke-dasharray:2 3; opacity:.5; }
-  .cl-gt{ fill:var(--paper-dim); font-family:"JetBrains Mono",monospace; font-size:8.5px; }
-  .cl-ligne{ fill:none; stroke:var(--gold); stroke-width:2; stroke-linejoin:round; stroke-linecap:round; }
-  .cl-pt{ fill:var(--surface); stroke:var(--gold); stroke-width:2; } .cl-der{ fill:var(--gold); }
-  .cl-val{ fill:var(--paper); font-family:"Fraunces",Georgia,serif; font-size:13px; font-weight:600; }
-  .cl-vide{ margin:0; font-size:.85rem; color:var(--paper-dim); }
+  .cl-jours{ display:flex; margin:2px 0 4px; } .cl-jours > div{ flex:1 1 auto; }
+  .cl-jours b{ display:block; font:700 2.5rem/1.1 "Fraunces",Georgia,serif; color:var(--paper); }
+  .cl-jours span{ display:flex; align-items:center; gap:7px; font-size:.82rem; font-weight:600; white-space:nowrap; color:var(--paper); }
+  .cl-jours i{ flex:none; width:16px; height:5px; border-radius:3px; }
+  .cl-ondes{ display:block; width:100%; max-width:580px; height:auto; margin:4px auto 0; }
   .cl-liste{ list-style:none; margin:0; padding:0; display:grid; gap:6px; }
   .cl-f{ display:flex; gap:8px; align-items:baseline; }
   .cl-f a{ color:var(--paper); text-decoration:none; }
@@ -610,5 +566,5 @@ CSS = """  /* ---- Climat des nouvelles ---- */
   .cl-s{ font-family:"JetBrains Mono",monospace; font-size:.6rem; letter-spacing:.04em; text-transform:uppercase; padding:1px 0; width:4.6rem; text-align:center; border-radius:4px; flex:none; border:1px solid var(--paper-dim); color:var(--paper-dim); }
   .cl-haut{ border-color:var(--gold); color:var(--gold); }
   .cl-avert{ margin:14px 0 0; font-size:.78rem; color:var(--paper-dim); line-height:1.45; }
-  @media (max-width:520px){ .cl-carte{ padding:16px 14px 14px; } .cl-note b{ font-size:2rem; } }
+  @media (max-width:520px){ .cl-carte{ padding:16px 14px 14px; } .cl-photo{ margin:-16px -14px 14px; padding-inline:14px; } .cl-note b{ font-size:2rem; } }
 """

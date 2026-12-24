@@ -13,6 +13,7 @@ from pathlib import Path
 
 import actualite as a
 import climat
+import ondes
 import themes
 import reseaux
 import veille_flux
@@ -556,9 +557,21 @@ def bloc_accueil(donnees: dict, histo: dict | None = None) -> str:
             f'<ul class="mh-l mh-{len(cles)}">{"".join(map(tuile, cles))}</ul>\n</div></section>\n{themes.END_ACCUEIL}')
 
 
+def sept_jours(donnees: dict, histo: dict | None = None) -> str:
+    """Le graphique du carrousel Instagram, sur le site (ondes.py) : trois ondes sur sept jours, et la température du jour de chacune."""
+    zones = ondes.zones(donnees["genere_le"], histo if histo is not None else climat.charger(), donnees_domaines(donnees))
+    if not ondes.complete(zones):
+        return ""
+    legende = "".join(f'<div><b>{ondes.degres(z["points"][-1][1])}</b><span><i style="background:{c}"></i>{nom}</span></div>' for z, (c, nom, _) in zip(zones, ondes.COURBES))
+    lu = " ; ".join(f'{z["nom"]}\u00a0: ' + ", ".join(f"{jour} {ondes.degres(g)}" for jour, g in z["points"]) for z in zones)
+    dessin = ondes.dessin(zones, largeur=720, hauteur=600, gauche=66, pas_jour=90, trait=0.8, texte=0.86, fils=40, finesse=12, fond="var(--surface)",
+                          attributs=f'class="cl-ondes" role="img" aria-label="Températures des sept derniers jours. {e(lu)}"')
+    return f'<p class="cl-q">7 jours d’actu</p><div class="cl-jours">{legende}</div>{dessin}'
+
+
 def contenu(donnees: dict, histo: dict | None = None) -> str:
     d = a.date_iso(donnees["genere_le"])
-    bloc = climat.bloc_html(histo, prefixe="actualite.html")
+    bloc = climat.bloc_html(histo, prefixe="actualite.html", semaine=sept_jours(donnees, histo))
     if not bloc:
         bloc = ('<section class="actu-bloc" id="climat"><div class="wrap"><p class="actu-regle">'
                 'Pas assez d\'actualités concernées aujourd\'hui pour calculer un score fiable : il revient dès demain.</p></div></section>')

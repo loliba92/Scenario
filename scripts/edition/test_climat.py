@@ -334,20 +334,8 @@ class CourbeTest(unittest.TestCase):
             self.assertEqual({j: v["score"] for j, v in histo["jours"].items()}, {"2026-12-06": 100, "2026-12-07": 100, "2026-12-08": 0})    # chaque jour pour lui-même
             self.assertEqual([v["variation"] for v in histo["jours"].values()], [None, 0, -100])
 
-    def test_courbe_avec_les_points_et_les_zones(self):
-        svg = c.graphique(self.histo([30, 55, 70]))
-        self.assertEqual(svg.count("<circle"), 3)
-        self.assertIn("<polyline", svg)
-        self.assertIn("6 déc.", svg)
-        self.assertIn("8 déc.", svg)
-        self.assertIn("6 déc. : 4°, 7 déc. : 15°, 8 déc. : 22°", svg)         # version lisible pour les lecteurs d'écran
-
-    def test_un_seul_jour_pas_de_courbe(self):
-        self.assertIn("deuxième jour", c.graphique(self.histo([40])))
-        self.assertNotIn("<svg", c.graphique(self.histo([40])))
-
-    def test_le_bloc_contient_la_courbe(self):
-        self.assertIn('class="cl-svg"', c.bloc_html(self.histo([30, 55, 70])))
+    def test_le_bloc_contient_le_graphique_des_sept_jours(self):
+        self.assertIn("<svg>7 jours</svg>", c.bloc_html(self.histo([30, 55, 70]), semaine="<svg>7 jours</svg>"))
 
 
 class AffichageTest(unittest.TestCase):
