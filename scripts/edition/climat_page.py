@@ -79,8 +79,7 @@ def actualites_lues(donnees: dict) -> str:
 
 MIN_PAR_THEME = 5          # en dessous, le score d'un thème ne voudrait rien dire
 MAX_THEMES = 10
-MIN_TENDANCE = 4           # sujets au moins de chaque côté pour afficher une tendance
-RECENT = 3                 # la tendance compare les RECENT derniers jours aux jours d'avant, dans la fenêtre de 7 jours
+MIN_24H = 3                # sous ce nombre d'actualités en 24 heures, un thème garde sa température sur 7 jours, et le dit
 
 
 def _score(its: list[dict]) -> int | None:
@@ -101,11 +100,43 @@ def _semaine_et_scores(donnees: dict) -> tuple[list[dict], list[dict]]:
     return garde[1], garde[2]
 
 
+def _sensees(its: list[dict]) -> list[dict]:
+    return [it for it in its if (it.get("climat") or {}).get("sens") in ("on", "off")]
+
+
+def _par_jour(donnees: dict) -> dict[str, list[dict]]:
+    """Les actualités classées « on » ou « off », une seule fois chacune, rangées par jour."""
+    out: dict[str, list[dict]] = {}
+    for it in {x["id"]: x for j in sorted(donnees.get("jours") or {}) for x in donnees["jours"][j]}.values():
+        if not it.get("doublon_de") and not it.get("incoherent") and (it.get("climat") or {}).get("sens") in ("on", "off"):
+            out.setdefault(str(a.date_de(it, donnees["genere_le"]))[:10], []).append(it)
+    return out
+
+
+def _score_du_jour(par_jour: dict, j: str, lib: str) -> int | None:
+    """La barre d'un jour passé : le thème ce jour-là (au moins deux actualités)."""
+    du_theme = [it for it in par_jour.get(j, []) if it.get("theme") == lib]
+    return score_domaine(du_theme, par_jour[j]) if len(du_theme) >= 2 and sum(map(_poids, du_theme)) else None
+
+
+def temperature_theme(donnees: dict, lib: str, score7: int) -> dict:
+    """LA température d'un thème, la même sur l'accueil, la page Climat et le dossier (audit du 24 décembre 2026) : les 24 dernières
+    heures, ramenées vers le jour quand les sujets sont peu nombreux ; sinon `score7`, annoncé comme tel. La tendance, en degrés,
+    est l'écart avec la barre d'hier : ce que le lecteur voit."""
+    jour = _sensees(climat.dernieres_24h(donnees))
+    ici = [it for it in jour if it.get("theme") == lib]
+    if len(ici) < MIN_24H or not sum(map(_poids, ici)):
+        return {"score": score7, "tendance": None, "fenetre": "7j", "n24": len(ici)}
+    s = score_domaine(ici, jour)
+    hier = (dt.date.fromisoformat(donnees["genere_le"]) - dt.timedelta(days=1)).isoformat()
+    avant = _score_du_jour(_par_jour(donnees), hier, lib)
+    t = None if avant is None else climat.temperature(s) - climat.temperature(avant)
+    return {"score": s, "tendance": t, "fenetre": "24h", "n24": len(ici)}
+
+
 def scores_par_theme(donnees: dict) -> list[dict]:
-    """Le climat de chaque thème sur les 7 derniers jours (même calcul que le score général, sur les seules actualités du thème),
-    et sa tendance : les RECENT derniers jours comparés aux précédents. Les thèmes surtout culturels ou sportifs sont laissés de côté.
-    Du plus tendu (score le plus bas) au plus détendu."""
-    fin = a.date_iso(donnees["genere_le"])
+    """Les thèmes les plus suivis des 7 derniers jours, chacun avec sa température (voir temperature_theme). Les thèmes surtout
+    culturels ou sportifs sont laissés de côté. Du plus tendu (score le plus bas) au plus détendu."""
     groupes: dict[str, list[dict]] = {}
     for it in a.la_semaine(donnees):
         if it.get("theme"):
@@ -117,11 +148,7 @@ def scores_par_theme(donnees: dict) -> list[dict]:
         r = climat.calculer(its)
         if not r or r["nb"] < MIN_PAR_THEME:
             continue
-        recents = [it for it in its if (fin - a.date_iso(a.date_de(it, donnees["genere_le"]))).days < RECENT]
-        avant = [it for it in its if it not in recents]
-        assez = min(len(recents), len(avant)) >= MIN_TENDANCE           # trop peu de sujets d'un côté : pas de tendance (elle serait du bruit)
-        s1, s0 = (_score(recents), _score(avant)) if assez else (None, None)
-        out.append({"theme": th, "score": r["score"], "nb": r["nb"], "tendance": None if s1 is None or s0 is None else s1 - s0})
+        out.append({"theme": th, "nb": r["nb"], **temperature_theme(donnees, th, r["score"])})
     out.sort(key=lambda x: (-x["nb"], x["theme"]))
     out = out[:MAX_THEMES]
     out.sort(key=lambda x: (x["score"], x["theme"]))
@@ -133,30 +160,32 @@ MIN_METEO_THEME = 3        # en dessous, un thème n'a pas de météo
 
 def meteo_theme(donnees: dict, lib: str) -> dict | None:
     """La météo d'un thème sur 7 jours : température, temps, tendance, courbe des jours et ce qui inquiète ou rassure."""
-    semaine, scores = _semaine_et_scores(donnees)
+    semaine, _ = _semaine_et_scores(donnees)
     its = [it for it in semaine if it.get("theme") == lib and (it.get("climat") or {}).get("sens") in ("on", "off")]
     r = climat.calculer(its) if its else None
     if not r or r["nb"] < MIN_METEO_THEME:
         return None
-    jours: dict[str, list[dict]] = {}
-    for it in its:
-        jours.setdefault(str(a.date_de(it, donnees["genere_le"])), []).append(it)
-    serie = [(j, _score(v)) for j, v in sorted(jours.items()) if len(v) >= 2]
-    ligne = next((l for l in scores if l["theme"] == lib), None)
+    m = temperature_theme(donnees, lib, r["score"])
+    par_jour = _par_jour(donnees)
+    fin = dt.date.fromisoformat(donnees["genere_le"])
+    serie = []                     # les 7 derniers jours, tous présents : None se lit « – » ; le dernier est le chiffre affiché
+    for recul in range(6, -1, -1):
+        j = (fin - dt.timedelta(days=recul)).isoformat()
+        serie.append((j, (m["score"] if m["fenetre"] == "24h" else None) if recul == 0 else _score_du_jour(par_jour, j, lib)))
     its = sorted(its, key=lambda it: -_poids(it))
-    return {"score": r["score"], "nb": r["nb"], "tendance": ligne["tendance"] if ligne else None,
-            "jours": [(j, s) for j, s in serie if s is not None][-7:],
-            **{c: [(it["id"], it.get("titre_court") or it.get("titre_fr") or it["titre"], str(a.date_de(it, donnees["genere_le"]))[:10]) for it in its if it["climat"]["sens"] == c][:3]
-               for c in ("off", "on")}}
+    return {**m, "nb": r["nb"], "jours": serie,
+            **{c: [(it["id"], it.get("titre_court") or it.get("titre_fr") or it["titre"], str(a.date_de(it, donnees["genere_le"]))[:10]) for it in its
+                   if it["climat"]["sens"] == c][:3] for c in ("off", "on")}}
 
 
-def _tend_degres(t: int | None, jours: int = RECENT) -> str:
+def _tend_degres(t: int | None) -> str:
+    """L'écart en degrés avec hier."""
     if t is None:
         return ""
-    if not climat.ecart_degres(t) or abs(t) < 3:
+    if not t:
         return '<span class="mt-t">= stable</span>'
-    return (f'<span class="mt-t {"mt-haut" if t > 0 else "mt-bas"}">{"▲ +" if t > 0 else "▼ −"}{climat.ecart_degres(t)}°'
-            f'<i> en {jours} jours</i></span>')
+    return (f'<span class="mt-t {"mt-haut" if t > 0 else "mt-bas"}">{"▲ +" if t > 0 else "▼ −"}{abs(t)}°'
+            f'<i> depuis hier</i></span>')
 
 
 PLUS_TOT_VISIBLES, PLUS_TOT_MAX = 3, 12
@@ -199,8 +228,11 @@ def bloc_meteo_theme(donnees: dict, lib: str, entrees: list[dict] = ()) -> str:
     s = m["score"]
     ico, titre, phrase = climat.meteo(s)
     photo, auteur = climat.photo_meteo(s)
-    barres = "".join(f'<li><b>{climat.temperature(v)}°</b><i style="height:{max(8, v)}%"></i><span>{e(climat._jour_court(j))}</span></li>'
-                     for j, v in m["jours"])
+    barres = "".join(
+        (f'<li><b>–</b><span>' if v is None else f'<li><b>{climat.temperature(v)}°</b><i style="--v:{v}"></i><span>')
+        + f'{"24 h" if j == donnees["genere_le"] else e(climat._jour_court(j))}</span></li>' for j, v in m["jours"])
+    pied = (f'{m["n24"]} actualités sur 24 heures' if m["fenetre"] == "24h"
+            else f'Moins de {MIN_24H} actualités en 24 heures : température des 7 derniers jours')
     listes = "".join(
         f'<div><p class="mt-l mt-{c}">{titre_l}</p><ul>' + "".join(_ligne_datee(f"actualite.html#n-{i}", t, j) for i, t, j in m[c]) + "</ul></div>"
         for c, titre_l in (("off", "▼ Ce qui inquiète"), ("on", "▲ Ce qui rassure")) if m[c])
@@ -208,9 +240,9 @@ def bloc_meteo_theme(donnees: dict, lib: str, entrees: list[dict] = ()) -> str:
             f'<span class="mt-ico" aria-hidden="true">{ico}</span><p class="mt-temp">{climat.temperature(s)}°</p>'
             f'<div class="mt-txt"><p class="mt-titre">{e(titre)}</p><p class="mt-phrase">{e(phrase)}</p>{_tend_degres(m["tendance"])}</div>'
             f'<span class="mt-credit">Photo\u00a0: {e(auteur)} / Pexels</span></div>'
-            + (f'<ol class="mt-jours" aria-label="Température par jour">{barres}</ol>' if len(m["jours"]) > 1 else "")
+            + (f'<ol class="mt-jours" aria-label="Température par jour">{barres}</ol>' if sum(v is not None for _, v in m["jours"]) > 1 else "")
             + f'<div class="mt-listes">{listes}</div>' + _bloc_plus_tot(plus_tot(donnees, list(entrees), [t for c in ("off", "on") for _, t, _ in m[c]])) +
-            f'<p class="mt-pied">{m["nb"]} actualités sur 7 jours · <a href="climat.html">La météo de toute l’actualité</a></p></div>')
+            f'<p class="mt-pied">{pied} · <a href="climat.html">La météo de toute l’actualité</a></p></div>')
 
 
 CSS_METEO_THEME = """
@@ -227,13 +259,13 @@ CSS_METEO_THEME = """
   .mt-credit{ position:absolute; right:10px; bottom:6px; font:.56rem "JetBrains Mono",monospace; color:rgba(255,255,255,.7); }
   .mt-jours{ display:flex; gap:6px; height:110px; list-style:none; margin:0; padding:14px 16px 0; }
   .mt-jours li{ flex:1; min-width:0; display:flex; flex-direction:column; justify-content:flex-end; align-items:center; gap:3px; font-size:.68rem; color:var(--paper-dim); }
-  .mt-jours b{ color:var(--paper); font-size:.8rem; } .mt-jours i{ width:100%; max-width:34px; max-height:55px; background:color-mix(in srgb,var(--gold) 55%,transparent); border-radius:3px 3px 0 0; } .mt-jours span{ white-space:nowrap; }
+  .mt-jours b{ color:var(--paper); font-size:.8rem; } .mt-jours i{ width:100%; max-width:34px; height:calc(4px + var(--v) * .5px); flex:none; background:color-mix(in srgb,var(--gold) 55%,transparent); border-radius:3px 3px 0 0; } .mt-jours span{ white-space:nowrap; }
   .mt-listes{ display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:0 28px; padding:4px 16px 0; }
   .mt-listes ul{ list-style:none; margin:0; padding:0; } .mt-listes li{ padding:9px 0; border-top:1px solid var(--hairline,rgba(255,255,255,.1)); line-height:1.35; }
   .mt-listes a{ color:var(--paper); text-decoration:none; }
   .mt-l{ margin:14px 0 4px; font-weight:700; } .mt-off{ color:#6fa0ff; } .mt-on{ color:#ff6a5e; }
   @media (max-width:639px){ .mt-haut-c{ padding:12px 14px 20px; gap:2px 10px; } .mt-ico{ font-size:2.4rem; } .mt-temp{ font-size:3.6rem; } .mt-titre{ font-size:1.15rem; } .mt-phrase{ margin:0 0 2px; font-size:.9rem; }
-    .mt-jours{ height:92px; padding-top:8px; } .mt-jours i{ max-height:40px; } }
+    .mt-jours{ height:92px; padding-top:8px; } .mt-jours i{ height:calc(3px + var(--v) * .36px); } }
   .mt-date{ display:inline-block; margin-right:4px; font:.72rem "JetBrains Mono",monospace; color:var(--paper-dim); }
   .mt-tot{ padding:0 16px; } .mt-tot .mt-l{ color:var(--gold); } .mt-tot ul{ list-style:none; margin:0; padding:0; }
   .mt-tot li{ padding:9px 0; border-top:1px solid var(--hairline,rgba(255,255,255,.1)); line-height:1.35; } .mt-tot a{ color:var(--paper); text-decoration:none; }
@@ -251,12 +283,12 @@ def _barre(score: int) -> str:
             f'<span class="cl-d-b {cote}" style="left:{gauche}%;width:{abs(ecart)}%"></span></span>')
 
 
-def _tendance(t: int | None, degres: bool = False) -> str:
+def _tendance(t: int | None) -> str:
     if t is None:
-        return '<span class="cl-t cl-t-0" title="Trop peu de sujets pour une tendance">–</span>'
-    if abs(t) < 3:
+        return '<span class="cl-t cl-t-0" title="Pas de comparaison avec hier">–</span>'
+    if not t:
         return '<span class="cl-t cl-t-0">=</span>'
-    return f'<span class="cl-t {"cl-t-on" if t > 0 else "cl-t-off"}">{"▲" if t > 0 else "▼"} {f"{climat.ecart_degres(t)}°" if degres else abs(t)}</span>'
+    return f'<span class="cl-t {"cl-t-on" if t > 0 else "cl-t-off"}">{"▲" if t > 0 else "▼"} {abs(t)}°</span>'
 
 
 def _tous_les_dossiers(deja: list[str]) -> str:
@@ -270,6 +302,10 @@ def _tous_les_dossiers(deja: list[str]) -> str:
     return f'<p class="th-tous-t">Tous les autres dossiers</p><ul class="th-tous">{"".join(liens)}</ul>' if liens else ""
 
 
+def _nb_actus(l: dict) -> str:
+    return f'{l["n24"]} actus · 24\u00a0h' if l["fenetre"] == "24h" else f'{l["nb"]} actus · 7\u00a0j'
+
+
 def par_theme(donnees: dict) -> str:
     lignes = scores_par_theme(donnees)
     if not lignes:
@@ -278,14 +314,14 @@ def par_theme(donnees: dict) -> str:
     for l in lignes:
         ico, titre, _ = climat.meteo(l["score"])
         dedans = (f'<span class="th-ico" aria-hidden="true">{ico}</span><strong>{e(l["theme"])}</strong>'
-                  f'<b>{climat.temperature(l["score"])}°</b>{_tend_degres(l["tendance"])}<span class="th-nb">{l["nb"]} actus</span>')
+                  f'<b>{climat.temperature(l["score"])}°</b>{_tend_degres(l["tendance"])}<span class="th-nb">{_nb_actus(l)}</span>')
         chemin = f'dossiers/{themes.slug(l["theme"])}.html'
         aria = f'{l["theme"]} : {climat.temperature(l["score"])} degrés, {titre.replace(" sur l’actualité", "").lower()}'
         cartes.append(f'<li><a class="th-c" href="{e(chemin)}" aria-label="{e(aria)}">{dedans}</a></li>' if (a.ROOT / chemin).exists()
                       else f'<li><span class="th-c">{dedans}</span></li>')
     return ('<section class="actu-bloc" id="themes" aria-labelledby="t-th"><div class="wrap">'
-            '<h2 class="actu-label" id="t-th">La météo par thème<span class="actu-fen"> · 7 jours</span></h2>'
-            f'<p class="actu-regle">Du plus froid au plus chaud. Touchez un thème pour ouvrir sa page. Tendance sur {RECENT} jours.</p>'
+            '<h2 class="actu-label" id="t-th">La météo par thème<span class="actu-fen"> · 24 heures</span></h2>'
+            f'<p class="actu-regle">Du plus froid au plus chaud. Touchez un thème pour ouvrir sa page. Flèches : depuis hier. « 7 j » : moins de {MIN_24H} actualités en 24 heures.</p>'
             f'<ul class="th-grille">{"".join(cartes)}</ul>{_tous_les_dossiers([l["theme"] for l in lignes])}</div></section>')
 
 
@@ -344,6 +380,17 @@ def score_domaine(its: list[dict], jour: list[dict]) -> int:
     return round(100 * (on + moyen * fond) / (sum(map(_poids, its)) + moyen))
 
 
+def _du_domaine(its: list[dict], cle: str) -> list[dict]:
+    if cle == "france":
+        return [it for it in its if concerne_france(it)]
+    # « International » : hors ce qui concerne la France, pour pouvoir comparer
+    return [it for it in its if it.get("domaine") == cle and not (cle == "international" and concerne_france(it))]
+
+
+def _assez(its: list[dict], cle: str) -> bool:
+    return len(its) >= (MIN_PAR_THEME if cle == "international" else MIN_FRANCE) and sum(map(_poids, its)) > 0
+
+
 def donnees_domaines(donnees: dict) -> dict:
     # {jour: {domaine: météo}} sur les 7 derniers jours, avec la formule du score général. Sous MIN_PAR_THEME sujets : pas de météo.
     par_jour = {}
@@ -358,11 +405,8 @@ def donnees_domaines(donnees: dict) -> dict:
     for j in sorted(par_jour, reverse=True)[:JOURS_DOMAINES + 1]:      # un jour de plus : la tendance du septième
         jour = {}
         for cle, _ in DOMAINES_METEO:
-            if cle == "france":
-                its = [it for it in par_jour[j] if concerne_france(it)]
-            else:                              # « International » : hors ce qui concerne la France, pour pouvoir comparer
-                its = [it for it in par_jour[j] if it.get("domaine") == cle and not (cle == "international" and concerne_france(it))]
-            if len(its) < (MIN_PAR_THEME if cle == "international" else MIN_FRANCE):
+            its = _du_domaine(par_jour[j], cle)
+            if not _assez(its, cle):
                 continue
             its.sort(key=lambda it: -_poids(it))
             total = sum(map(_poids, its))
@@ -472,7 +516,7 @@ def generales(histo: dict | None, jours: list[str]) -> dict:
         ico, titre, _ = climat.meteo(x["score"])
         var = x.get("variation")
         out[j] = {"g": climat.temperature(x["score"]), "i": ico, "t": titre,
-                  "v": None if var is None else (climat.ecart_degres(var) if var > 0 else -climat.ecart_degres(var))}
+                  "v": None if var is None else climat.temperature(x["score"]) - climat.temperature(x["score"] - var)}
     return out
 
 
@@ -483,7 +527,7 @@ def meteo_domaines(donnees: dict, histo: dict | None = None) -> str:
     brut = json.dumps(d, ensure_ascii=False).replace("</", "<\\/")
     return (CSS_DOMAINES + '<section class="actu-bloc" id="domaines" aria-labelledby="t-md"><div class="wrap">'
             '<h2 class="actu-label" id="t-md">Aujourd’hui</h2><p class="md-gen" id="md-gen"></p>'
-            '<p class="actu-regle">Touchez un domaine pour voir ses actualités.</p>'
+            '<p class="actu-regle">Touchez un domaine pour voir ses actualités. Flèches : depuis hier.</p>'
             '<div class="md-jours" id="md-jours"></div><div class="md-carte" id="md-carte"></div><div class="md-detail" id="md-detail"></div>'
             f'<script type="application/json" id="md-donnees" data-domaines="{e(json.dumps(DOMAINES_METEO, ensure_ascii=False))}" '
             f'data-general="{e(json.dumps(generales(histo, list(d)), ensure_ascii=False))}">{brut}</script>'
@@ -504,10 +548,10 @@ def bloc_accueil(donnees: dict, histo: dict | None = None) -> str:
     lis = "".join(
         f'<li><a class="clh-l" href="dossiers/{e(themes.slug(l["theme"]))}.html" '
         f'aria-label="{e(l["theme"])} : {climat.temperature(l["score"])} degrés, {e(climat.sens(l["score"]))}">'
-        f'<span class="clh-nom">{e(l["theme"]).replace("-", "\u2011")}</span>{_barre(l["score"])}<span class="clh-n">{climat.temperature(l["score"])}°</span>{_tendance(l["tendance"], degres=True)}</a></li>'
+        f'<span class="clh-nom">{e(l["theme"]).replace("-", "\u2011")}{"<small> · 7\u00a0j</small>" if l.get("fenetre") == "7j" else ""}</span>{_barre(l["score"])}<span class="clh-n">{climat.temperature(l["score"])}°</span>{_tendance(l["tendance"])}</a></li>'
         for l in lignes)
     return (f'{themes.START_ACCUEIL}\n<section class="th-home" id="themes-accueil" aria-labelledby="t-thh"><div class="wrap clh">\n'
-            '<h2 class="section-label" id="t-thh">Le climat par thème<span class="thh-sous"> · 7 jours</span></h2>\n' + ensemble +
+            '<h2 class="section-label" id="t-thh">Le climat par thème<span class="thh-sous"> · 24 heures</span></h2>\n' + ensemble +
             '<p class="clh-ax" aria-hidden="true"><span></span><span class="cl-ax"><span>◀ Off</span><span>On ▶</span></span><span>Temp.</span><span>Tend.</span></p>'
             f'<ul class="clh-liste">{lis}</ul>\n'
             '<a class="clh-tout" href="climat.html#themes">Voir tous les thèmes →</a>\n'
