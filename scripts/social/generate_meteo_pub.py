@@ -6,7 +6,7 @@
    nouvelles qui la font, inquiétantes et rassurantes. Une nouvelle n'apparaît qu'une fois ; une zone sans nouvelle propre n'a pas de page ;
 3. la conclusion : Scénario, « Rien n’est écrit à l’avance. La suite, c’est à vous de l’écrire. »
 
-Chaque photo vient de la banque de photos libres, sinon de l'article, et son crédit est donné sur la dernière page (sans photo lisible : la photo du temps).
+Chaque photo vient de la banque de photos libres, sinon de l'article, et son crédit ferme le texte de la publication (sans photo lisible : la photo du temps).
 Fabriquées une fois par jour, au passage du soir, dans assets/social/meteo/ ; les 14 derniers jours sont gardés.
 Le script ne publie rien lui-même : reseaux.py les ajoute au flux, sauf le dimanche (carrousel de la semaine).
 
@@ -183,9 +183,6 @@ h1{font:900 64px/1.08 Fraunces,serif;letter-spacing:-.5px;text-shadow:0 3px 24px
           + f'<div class="pied" style="margin-top:0"><span>L’actu comprise en 1\u00a0seconde</span><b>lesscenarios.fr</b></div>')
 
     fleche = lambda t: ('<span style="color:#1f63c7">▼</span>' if t["sens"] == "off" else '<span style="color:#c93a2e">▲</span>')
-    # Les crédits sont réunis sur la dernière page (demande du propriétaire, 24 décembre 2026) : les cartes n'ont que l'actualité.
-    montrees = [une] * bool(une) + [t for x in c["tuiles"] if len(x["titres"]) >= MIN_PAR_PAGE for t in x["titres"][:4] if t.get("photo")]
-    credits = ", ".join([*dict.fromkeys(t["source"] for t in montrees if t.get("source")), f"{auteur} / Pexels"])
 
     def carte(t):                     # même hauteur sur toutes les pages : peu de nouvelles, elles restent en haut
         return (f'<div style="display:flex;flex:1;min-height:0;max-height:208px;background:#fff;color:#16202e;border-radius:28px;overflow:hidden">'
@@ -215,9 +212,8 @@ h1{font:900 64px/1.08 Fraunces,serif;letter-spacing:-.5px;text-shadow:0 3px 24px
     zones = [zone(x) for x in c["tuiles"] if len(x["titres"]) >= MIN_PAR_PAGE]
     trois = (tete + f'<div class="fond" style="height:100%;background-image:linear-gradient(180deg,rgba(8,12,22,.7),rgba(8,12,22,.42) 30%,rgba(8,12,22,.68) 55%,#0f1624 96%),url({temps})"></div>'
              + marque
-             + '<div style="margin-top:auto;padding-bottom:70px"><h1 style="font-size:132px;line-height:1.1;letter-spacing:-2.5px;margin-left:-4px;white-space:nowrap">Rien n’est écrit<br><em>à l’avance.</em></h1>'
+             + '<div style="margin-top:auto;padding-bottom:104px"><h1 style="font-size:132px;line-height:1.1;letter-spacing:-2.5px;margin-left:-4px;white-space:nowrap">Rien n’est écrit<br><em>à l’avance.</em></h1>'
              '<p style="margin-top:40px;font:600 44px Inter">La suite, c’est à vous de l’écrire.</p></div>'
-             + f'<p style="margin-bottom:26px;font:500 26px/1.4 Inter;color:#cdd6e3">{e("Photos : " + credits)}</p>'
              + pied("<span></span>").replace('class="pied"', 'class="pied" style="margin-top:0"'))
     return [un, *zones, trois]
 
@@ -246,13 +242,20 @@ def fabriquer(contenus: list[str], jour: str) -> list[Path]:
     return sorties
 
 
+def credits(c: dict) -> str:
+    """Les auteurs des photos montrées. Jamais sur les images : cette ligne ferme le texte de la publication (envoi_buffer.py)."""
+    noms = dict.fromkeys(t["source"] for x in c["tuiles"] if len(x["titres"]) >= MIN_PAR_PAGE for t in x["titres"][:4]
+                         if t.get("photo") and t.get("source"))
+    return ", ".join(sorted(noms, key=lambda n: " / CC " not in n))        # licence qui exige la mention : en tête, jamais coupée
+
+
 def fiche(c: dict, jour: str, images: int) -> dict:
     """Ce que reseaux.py doit savoir pour publier les images : la date, leur nombre, le texte et les titres."""
     t = lambda g: f"{g}°".replace("-", "−")
     chiffres = ", ".join(f"{x['nom']} {t(x['g'])}" for x in c["tuiles"][:2])
     return {"date": jour, "images": images, "titre": f"La météo de l’actu, {c['jour']}",
             "texte": f"{chiffres}. Le monde va-t-il mieux aujourd’hui\u00a0?\n\nRien n’est écrit à l’avance.",
-            "titres": [t["titre"] for x in c["tuiles"] for t in x["titres"]]}
+            "credit": credits(c), "titres": [t["titre"] for x in c["tuiles"] for t in x["titres"]]}
 
 
 def du_soir(maintenant: dt.datetime) -> bool:

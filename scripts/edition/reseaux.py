@@ -685,7 +685,7 @@ def ajouter_meteo(etat: dict, quand: dt.datetime, creneau: str | None) -> Path |
     DOSSIER.mkdir(parents=True, exist_ok=True)
     fichier.write_bytes(images[0].read_bytes())
     etat[fichier.name] = {"id": ident, "jour": jour, "vu": (quand - dt.timedelta(seconds=1)).isoformat(), "creneau": creneau,
-                          "titre": meteo["titre"], "texte": meteo["texte"], "categorie": RUBRIQUE_CARROUSEL,
+                          "titre": meteo["titre"], "texte": meteo["texte"], "credit": meteo.get("credit", ""), "categorie": RUBRIQUE_CARROUSEL,
                           "lien": f"{diff.SITE}climat.html", "urls": []}
     return fichier
 
@@ -805,7 +805,7 @@ def fiche_de(it: dict) -> dict:
     texte = (it.get("en_clair") or "").strip()
     return {"titre": it.get("titre_fr") or it["titre"], "texte": texte,
             "categorie": a.DOMAINES.get(it.get("domaine"), ""), "sujet": etiquette_de(it), "lien": a.URL + "#n-" + it["id"],
-            "urls": sorted(urls_de(it))}
+            "urls": sorted(urls_de(it)), "credit": it.get("image_source") or ""}
 
 
 def date_paris(e: dict) -> str:

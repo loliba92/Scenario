@@ -73,9 +73,12 @@ def couper(texte: str, maxi: int) -> str:
     return court[:point + 1] if point > maxi // 2 else court[:court.rfind(" ")].rstrip(",;:") + "…"
 
 
-def message(e: dict, reseau: str) -> str:
+def message(e: dict, reseau: str, credit: str = "") -> str:
+    """Le texte de la publication. Le crédit des photos n'est jamais sur l'image : il ferme le texte, sur sa propre ligne."""
     fin = {"facebook": f"👉 Lire\u00a0: {e['lien']}", "instagram": "👉 Lien en bio pour tout lire sur lesscenarios.fr",
            "threads": "lesscenarios.fr"}[reseau]
+    if credit:
+        fin += "\n\n" + couper(f"📷 {credit}", 160 if reseau == "threads" else 600)
     corps = f"{e['titre']}\n\n{e['texte']}".strip()
     if e["categorie"] == EDITION and len(corps) + len(fin) + 2 > LIMITES[reseau]:        # Threads : les trois suites se lisent sur les images
         corps = "\n\n".join(p for p in corps.split("\n\n") if not p.startswith("Trois suites possibles"))
@@ -229,7 +232,7 @@ def envoyer(etat: dict, liste: list[dict], buffer, maintenant: dt.datetime, fich
             continue
         for reseau in manquants:
             try:
-                partis[reseau] = buffer.programmer(canaux[reseau], reseau, message(e, reseau), ids, quand)
+                partis[reseau] = buffer.programmer(canaux[reseau], reseau, message(e, reseau, fiche_de(e).get("credit", "")), ids, quand)
                 n += 1
                 envois[e["guid"]] = {"quand": quand, "reseaux": partis}
             except Exception as err:  # noqa: BLE001
