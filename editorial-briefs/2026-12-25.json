@@ -1,0 +1,259 @@
+{
+  "date": "2026-12-25",
+  "registre": "sciences",
+  "sujet": {
+    "titre_propose": "Données de milliers de journalistes piratées : la sécurité des cartes de presse peut-elle être rétablie ?",
+    "h1": "Carte de presse : la sécurité des journalistes peut-elle être rétablie ?",
+    "question_posee": "La cyberattaque contre la CCIJP va-t-elle conduire à une refonte du système de délivrance des cartes de presse et à une meilleure protection des données, ou les fuites vont-elles se multiplier ?",
+    "eyebrow": "Vendredi, sciences",
+    "angle": "Le piratage revendiqué du 21 décembre 2026 de la Commission de la carte de presse et des journalistes professionnels (CCIJP) expose les données personnelles de dizaines de milliers de journalistes. Au-delà de la réaction immédiate, la question est de savoir si ce choc va transformer la gouvernance de la cybersécurité des organismes publics français qui traitent des données sensibles, ou si les fuites vont se multiplier dans un contexte de multiplication des attaques contre les institutions.",
+    "tags": [
+      "cybersécurité",
+      "données personnelles",
+      "journalisme",
+      "France",
+      "ANSSI"
+    ],
+    "domain": "sciences",
+    "image_keywords": "journalist computer security",
+    "complexite": 3,
+    "origine_prioritaire": "Données de milliers de journalistes piratées : la sécurité des cartes de presse peut-elle être rétablie ?",
+    "origine_id": "actualite-francaise-donnees-de-milliers-de-journalistes-piratees-la",
+    "point_de_depart": {
+      "id": "actualite-francaise-donnees-de-milliers-de-journalistes-piratees-la",
+      "registre": "actualite_francaise",
+      "titre": "Données de milliers de journalistes piratées : la sécurité des cartes de presse peut-elle être rétablie ?",
+      "question": "La cyberattaque contre la CCIJP va-t-elle conduire à une refonte du système de délivrance des cartes de presse et à une meilleure protection des données, ou les fuites vont-elles se multiplier ?",
+      "contexte": "Le 21 décembre 2026, un hackeur a revendiqué le piratage de la Commission de la carte de presse et des journalistes professionnels (CCIJP), qui délivre chaque année plus de 35 000 cartes de presse. Les données dérobées incluent nom, prénom, numéro de téléphone, photographie, adresse postale et pseudonyme. Cette attaque s'inscrit dans une vague de cyberattaques en France.",
+      "rationnel": "La question : La cyberattaque contre la CCIJP va-t-elle conduire à une refonte du système de délivrance des cartes de presse et à une meilleure protection des données, ou les fuites vont-elles se multiplier ? L'issue est ouverte car l'ampleur de la fuite (nom, prénom, téléphone, adresse, photo, pseudonyme de dizaines de milliers de journalistes) crée une pression pour une réforme, mais les moyens de la CCIJP et la réactivité de l'État sont incertains. L'enjeu pour un lecteur français est la protection de ses propres données personnelles face à des organismes publics vulnérables.",
+      "mots_cles": [
+        "CCIJP",
+        "piratage",
+        "carte de presse",
+        "données personnelles",
+        "cyberattaque",
+        "journalistes",
+        "France"
+      ],
+      "angle": null,
+      "a_verifier": "Nombre exact de journalistes concernés, réaction officielle du gouvernement, existence d'une enquête judiciaire.",
+      "scenarios_brouillon": {
+        "favorable": "Le gouvernement impose une refonte du système de délivrance des cartes de presse avec un chiffrement renforcé et une certification par l'ANSSI ; aucune autre fuite majeure n'est signalée dans les six mois.",
+        "stable": "La CCIJP renforce partiellement sa sécurité mais des failles persistent ; quelques fuites secondaires sont détectées sans conséquence majeure.",
+        "degrade": "Les données piratées sont utilisées pour du harcèlement ciblé de journalistes, et d'autres organismes publics français subissent des attaques similaires, érodant la confiance dans la protection des données."
+      },
+      "echeance": null,
+      "sources_pistes": [
+        {
+          "titre": "RFI — Cyberattaques en France: des milliers de journalistes exposés après un piratage du site de la CCIJP",
+          "url": "https://www.rfi.fr/fr/france/20261222-cyberattaques-en-france-des-milliers-de-journalistes-expos%C3%A9s-apr%C3%A8s-un-piratage-du-site-de-la-ccijp"
+        },
+        {
+          "titre": "Presse-Citron — Piratage massif de la CCIJP : les données de dizaines de milliers de journalistes dans la nature",
+          "url": "https://www.presse-citron.net/piratage-massif-de-la-ccijp-les-donnees-de-dizaines-de-milliers-de-journalistes-dans-la-nature/"
+        },
+        {
+          "titre": "Asia Times — Sting exposes Chinese cyberespionage op targeting US journalists",
+          "url": "https://asiatimes.com/2026/12/sting-exposes-chinese-cyberespionage-op-targeting-us-journalists/"
+        },
+        {
+          "titre": "Le Monde — Les informations personnelles de milliers de journalistes divulguées après une cyberattaque contre la Commission de la carte de presse",
+          "url": "https://www.lemonde.fr/pixels/article/2026/12/22/les-informations-personnelles-de-milliers-de-journalistes-divulguees-apres-une-cyberattaque-contre-la-commission-de-la-carte-de-presse_6824125_4408997.html"
+        }
+      ],
+      "tag": "Actu. française",
+      "origine": "veille",
+      "note_editoriale": "Origine : flux RSS du 2026-12-22 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 8 média(s) : Asia Times, France Info, Le Figaro, Le Monde, Le Nouvel Obs, Next, Presse-Citron, RFI. Pays : FR, HK. Registre de veille : france. Score de priorité 88/100 (rang 6). Titre d'origine : « Les informations personnelles de milliers de journalistes divulguées après une cyberattaque contre la Commission de la carte de presse ». Articles de départ : https://www.rfi.fr/fr/france/20261222-cyberattaques-en-france-des-milliers-de-journalistes-expos%C3%A9s-apr%C3%A8s-un-piratage-du-site-de-la-ccijp | https://www.presse-citron.net/piratage-massif-de-la-ccijp-les-donnees-de-dizaines-de-milliers-de-journalistes-dans-la-nature/ | https://asiatimes.com/2026/12/sting-exposes-chinese-cyberespionage-op-targeting-us-journalists/ | https://www.lemonde.fr/pixels/article/2026/12/22/les-informations-personnelles-de-milliers-de-journalistes-divulguees-apres-une-cyberattaque-contre-la-commission-de-la-carte-de-presse_6824125_4408997.html. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+      "donnees_graphique": null,
+      "dossier_incomplet": []
+    }
+  },
+  "anti_doublon": {
+    "veille_ok": true,
+    "meme_registre_ok": true,
+    "notes": "Anti-doublon veille : l'édition du 24 décembre 2026 porte sur l'ONU et Catherine Pollard, sans lien avec la cybersécurité ou la CCIJP. Anti-doublon registre sciences : les 3 dernières éditions du vendredi (sciences) sont SpaceX/Starship (23 déc.), IA régulation (18 déc.), panneaux solaires (4 déc.) — aucun ne recoupe le sujet de la CCIJP. Vérification complémentaire archives complètes : aucune édition précédente ne traite de la carte de presse ou d'une cyberattaque spécifiquement contre la CCIJP. Le sujet est donc inédit dans la file."
+  },
+  "faits_verifies": [
+    {
+      "affirmation": "Un pirate a revendiqué le 21 décembre 2026 le piratage de la Commission de la carte de presse et des journalistes professionnels (CCIJP), qui délivre chaque année plus de 35 000 cartes de presse.",
+      "chiffre": "35 000 cartes de presse délivrées par an",
+      "date_du_chiffre": "2026-12-22",
+      "sources": [
+        "lemonde-20261222"
+      ],
+      "confiance": "haute"
+    },
+    {
+      "affirmation": "Les données piratées incluent nom, prénom, numéro de téléphone, photographie, adresse postale et pseudonyme de journalistes.",
+      "chiffre": null,
+      "date_du_chiffre": null,
+      "sources": [
+        "lemonde-20261222",
+        "presse-citron-20261222"
+      ],
+      "confiance": "haute"
+    },
+    {
+      "affirmation": "La cyberattaque s'inscrit dans une vague de cyberattaques contre des institutions françaises et des systèmes publics en 2026.",
+      "chiffre": null,
+      "date_du_chiffre": null,
+      "sources": [
+        "lemonde-20261222"
+      ],
+      "confiance": "moyenne"
+    },
+    {
+      "affirmation": "L'ANSSI (Agence nationale de la sécurité des systèmes d'information) est l'autorité française de référence pour la cybersécurité des administrations et organismes publics.",
+      "chiffre": null,
+      "date_du_chiffre": null,
+      "sources": [
+        "lemonde-20261222"
+      ],
+      "confiance": "haute"
+    }
+  ],
+  "acteurs": [
+    {
+      "nom": "Commission de la carte de presse et des journalistes professionnels (CCIJP)",
+      "role": "Organisme public français chargé de délivrer les cartes de presse, piraté le 21 décembre 2026"
+    },
+    {
+      "nom": "ANSSI",
+      "role": "Agence nationale de la sécurité des systèmes d'information, autorité française de référence en cybersécurité des administrations"
+    },
+    {
+      "nom": "Journalistes et presse française",
+      "role": "Bénéficiaires des cartes de presse, victimes directes de la fuite de données personnelles"
+    }
+  ],
+  "chronologie_cle": [
+    {
+      "date": "2026-12-21",
+      "evenement": "Piratage revendiqué de la CCIJP par un pirate anonyme"
+    },
+    {
+      "date": "2026-12-22",
+      "evenement": "Divulgation publique de l'attaque par les médias (RFI, Le Monde, Presse-Citron) et confirmation des données exposées"
+    }
+  ],
+  "scenarios_prospectifs": {
+    "favorable": {
+      "resume": "Le gouvernement et la CCIJP lancent une refonte complète du système de délivrance des cartes de presse avec chiffrement de bout en bout, certification ANSSI et réduction au strict minimum des données collectées. Aucune autre fuite majeure d'un organisme public français n'est signalée dans les six mois suivants.",
+      "probabilite_suggeree": 25
+    },
+    "stable": {
+      "resume": "La CCIJP renforce partiellement sa sécurité (authentification multifacteur, audit de sécurité) mais des failles structurelles persistent dans les petits organismes publics. Quelques fuites secondaires sont détectées sans conséquence majeure, et le débat sur la cybersécurité des administrations reste cantonné aux médias.",
+      "probabilite_suggeree": 50
+    },
+    "degrade": {
+      "resume": "Les données piratées sont utilisées pour du harcèlement ciblé ou du phishing contre des journalistes, et d'autres organismes publics français subissent des attaques similaires dans les mois suivants, érodant la confiance dans la protection des données personnelles par les institutions.",
+      "probabilite_suggeree": 25
+    }
+  },
+  "indicateurs_kpi": [
+    {
+      "label": "Cartes de presse délivrées par an par la CCIJP",
+      "valeur": "35 000",
+      "tendance": "chiffre de référence, à confirmer"
+    },
+    {
+      "label": "Nombre de cyberattaques contre des administrations françaises en 2026",
+      "valeur": "en hausse",
+      "tendance": "vague de cyberattaques confirmée, chiffre exact à vérifier"
+    }
+  ],
+  "graphique_dc_chart": {
+    "decision": "non",
+    "raison": "Aucune série historique longue et publique sur les cyberattaques contre les administrations françaises ou les cartes de presse n'a été identifiée : les sources consultées (RFI, Le Monde, Presse-Citron) ne fournissent qu'un événement ponctuel du 21 décembre 2026, sans série chiffrée sur plusieurs années. Critère (1) non satisfait — pas de source publique fiable documentant l'historique complet.",
+    "serie": null
+  },
+  "graphique_chiffres": {
+    "decision": "non",
+    "raison": "Moins de 3 chiffres réels comparables identifiés : seul le chiffre de 35 000 cartes de presse par an est vérifié. Aucun autre chiffre comparable (nombre de fuites précédentes, nombre d'organismes publics cyberattaqués, pourcentage de journalistes concernés) n'a pu être confirmé par les sources disponibles.",
+    "barres": null
+  },
+  "encarts_decides": {
+    "comprendre_box": [
+      {
+        "focus": "Comment fonctionne la délivrance d'une carte de presse en France et quelles données elle collecte",
+        "rattache_a": "fait CCIJP 35 000 cartes"
+      },
+      {
+        "focus": "Qui est l'ANSSI et quel rôle elle joue dans la cybersécurité des administrations françaises",
+        "rattache_a": "fait ANSSI autorité de référence"
+      }
+    ],
+    "list_box": null
+  },
+  "elements_incertains": [
+    "Nombre exact de journalistes dont les données ont été piratées (les sources parlent de 'milliers' ou 'dizaines de milliers' sans chiffre précis)",
+    "Identité du pirate ou groupe derrière l'attaque (non identifié dans les sources consultées)",
+    "Existence d'une enquête judiciaire ouverte et de son stade d'avancement",
+    "Réaction officielle précise du gouvernement ou du ministre de l'Intérieur"
+  ],
+  "a_ne_pas_affirmer": [
+    "Le nombre exact de journalistes victimes (seulement 'milliers' ou 'dizaines de milliers' selon les sources)",
+    "L'identité du pirate ou son affiliation (non confirmée)",
+    "Toute mesure corrective spécifique déjà annoncée par la CCIJP ou le gouvernement (non confirmée dans les sources du 22 décembre)"
+  ],
+  "sources": [
+    {
+      "id": "lemonde-20261222",
+      "title": "Les informations personnelles de milliers de journalistes divulguées après une cyberattaque contre la Commission de la carte de presse",
+      "source": "Le Monde",
+      "url": "https://www.lemonde.fr/pixels/article/2026/12/22/les-informations-personnelles-de-milliers-de-journalistes-divulguees-apres-une-cyberattaque-contre-la-commission-de-la-carte-de-presse_6824125_4408997.html",
+      "image": null,
+      "lang": "fr",
+      "domain": "sciences",
+      "summary": "Le Monde confirme le 22 décembre 2026 la cyberattaque contre la CCIJP, les données divulguées (nom, prénom, téléphone, photographie, adresse, pseudonyme) et le contexte de vulnérabilité des organismes publics français face à la multiplication des cyberattaques.",
+      "read_minutes": 4
+    },
+    {
+      "id": "presse-citron-20261222",
+      "title": "Piratage massif de la CCIJP : les données de dizaines de milliers de journalistes dans la nature",
+      "source": "Presse-Citron",
+      "url": "https://www.presse-citron.net/piratage-massif-de-la-ccijp-les-donnees-de-dizaines-de-milliers-de-journalistes-dans-la-nature/",
+      "image": null,
+      "lang": "fr",
+      "domain": "sciences",
+      "summary": "Presse-Citron titre le 22 décembre 2026 le piratage massif de la CCIJP, estimant que les données de dizaines de milliers de journalistes sont exposées, et rappelle le contexte de cyberattaques contre des institutions françaises.",
+      "read_minutes": 3
+    }
+  ],
+  "revue_de_presse": [
+    {
+      "title": "Sting exposes Chinese cyberespionage op targeting US journalists",
+      "source": "Asia Times",
+      "url": "https://asiatimes.com/2026/12/sting-exposes-chinese-cyberespionage-op-targeting-us-journalists/",
+      "image": null,
+      "lang": "en",
+      "domain": "sciences",
+      "summary": "Asia Times rapporte en décembre 2026 l'exposition par un outil de renseignement (Sting) d'une opération de cyberespionnage chinois ciblant des journalistes américains, illustrant la multiplication des attaques contre les journalistes à l'international.",
+      "read_minutes": 3
+    }
+  ],
+  "articles_connexes": [
+    {
+      "date": "2026-12-11",
+      "titre": "Cyberattaques contre les systèmes de chômage américains",
+      "lien": "Même thème de la cybersécurité des systèmes publics et des données personnelles des usagers, avec une attaque utilisant l'IA contre les systèmes d'indemnisation chômage de 17 États américains — lien fort sur la vulnérabilité des administrations face aux cyberattaques."
+    },
+    {
+      "date": "2026-10-06",
+      "titre": "Guerre hybride : la Russie sabote-t-elle l'Europe ?",
+      "lien": "Même contexte de menaces hybrides et de cyberattaques en Europe, avec la multiplication des sabotages attribués à la Russie — lien sur la dimension géopolitique des cyberattaques contre les institutions."
+    },
+    {
+      "date": "2026-10-05",
+      "titre": "Le monde peut-il se passer du GPS ?",
+      "lien": "Même registre des infrastructures critiques vulnérables (brouillage et leurrage du GPS en mer Baltique) — lien sur la fragilité des systèmes techniques essentiels face aux actions hostiles, même si le sujet est différent (GPS vs données personnelles)."
+    }
+  ],
+  "recommandations_redaction": [
+    "Préciser que le nombre exact de journalistes victimes n'est pas connu (sources : 'milliers' ou 'dizaines de milliers')",
+    "Mentionner le contexte international : cyberattaques contre des journalistes aux États-Unis (Asia Times, opération chinoise) pour montrer que ce n'est pas un phénomène isolé",
+    "Insister sur le rôle de l'ANSSI comme autorité de référence française en cybersécurité des administrations",
+    "Ne pas affirmer d'identité du pirate ou de groupe avant confirmation",
+    "Ne pas affirmer de mesure corrective spécifique déjà annoncée"
+  ]
+}

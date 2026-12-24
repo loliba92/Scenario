@@ -1,0 +1,178 @@
+{
+  "h1": "Carte de presse : la sécurité des journalistes peut-elle être rétablie ?",
+  "question_text": "La cyberattaque contre la CCIJP va-t-elle conduire à une refonte du système de délivrance des cartes de presse et à une meilleure protection des données, ou les fuites vont-elles se multiplier ?",
+  "section_title": "La protection des journalistes après le piratage de la commission de la carte de presse",
+  "dek": [
+    "Une attaque informatique a frappé au cœur du journalisme français le 21 décembre 2026. Un pirate anonyme a revendiqué l'intrusion dans les serveurs de la Commission de la carte d'identité des journalistes professionnels, plus connue sous le sigle CCIJP. Cet organisme officiel est chargé d'attribuer chaque année la carte de presse à plus de <strong>35 000 journalistes</strong> en France. Ce document professionnel atteste de leur métier et leur permet d'accéder à des lieux réservés pour informer le public. En pénétrant dans ces bases informatiques, le pirate a dérobé des données personnelles particulièrement confidentielles qui touchent directement la vie privée des rédacteurs.",
+    "Les informations volées constituent un véritable annuaire détaillé des professionnels de l'information sur tout le territoire national. Selon les constatations rendues publiques le 22 décembre 2026, la fuite contient les noms, les prénoms, les numéros de téléphone ainsi que les adresses postales privées de milliers de personnes. Elle comprend également des photographies d'identité et des pseudonymes utilisés par certains auteurs pour signer des enquêtes sensibles. L'ensemble de ces éléments permettait jusqu'ici à des journalistes de travailler à l'abri des pressions directes. La diffusion de ces fichiers met à nu des professionnels qui enquêtent souvent sur des sujets criminels, politiques ou financiers.",
+    "Cette intrusion majeure s'inscrit dans une vague continue de cyberattaques<a class=\"lex-ref\" href=\"#lex-cyberattaque\" aria-label=\"Voir la définition dans le lexique\">*</a> qui cible les services publics et les institutions françaises en 2026. Les petites structures administratives gèrent souvent des volumes considérables de données personnelles sans disposer des moyens de défense des grands ministères. Face à ces assauts répétés, l'Agence nationale de la sécurité des systèmes d'information, appelée ANSSI<a class=\"lex-ref\" href=\"#lex-anssi\" aria-label=\"Voir la définition dans le lexique\">*</a>, joue le rôle de pompier et de conseiller technique pour l'État. Mais cette agence publique ne peut pas surveiller chaque serveur au quotidien, ce qui laisse des failles exploitables par des criminels isolés ou organisés.",
+    "L'inquiétude dépasse le simple vol de fichiers administratifs pour toucher à la sécurité physique et morale des journalistes. Dans le monde numérique, disposer de l'adresse personnelle d'un enquêteur permet de monter des opérations de harcèlement ciblé ou de fabriquer de faux messages très convaincants. Ce risque d'hameçonnage<a class=\"lex-ref\" href=\"#lex-hameconnage\" aria-label=\"Voir la définition dans le lexique\">*</a> menace aussi le secret des sources, qui est le socle de la liberté d'informer. Si un tiers malveillant peut identifier un reporter sous pseudonyme, plus aucun témoin n'osera lui confier des révélations confidentielles par peur de représailles.",
+    "À l'échelle internationale, les attaques contre les salles de rédaction et leurs membres se multiplient sous des formes très variées. Aux États-Unis par exemple, des opérations d'espionnage informatique ont récemment visé des journalistes politiques pour intercepter leurs échanges privés. En France, la découverte de la faille de la commission de la carte de presse force désormais les autorités à réagir d'urgence. Le gouvernement et les syndicats doivent décider s'il faut reconstruire entièrement ce système d'attribution ou se contenter de réparations techniques superficielles pour parer au plus pressé.",
+    "L'issue de cette crise reste aujourd'hui très incertaine car la sécurisation globale des données publiques exige des investissements massifs et du temps. D'un côté, une refonte numérique exemplaire pourrait créer un modèle de coffre-fort numérique hautement protégé pour toute la profession. D'un autre côté, le manque de moyens financiers risque de limiter les corrections à de simples rustines informatiques. Trois chemins prospectifs se dessinent dès lors pour l'avenir de la carte de presse et la protection de la vie privée des journalistes en France."
+  ],
+  "enjeu_en_clair": {
+    "lead": "Le piratage des données de milliers de journalistes français menace leur sécurité personnelle et le secret de leurs sources d'information.",
+    "text": "La commission qui délivre les cartes de presse en France a été piratée, laissant fuiter des adresses, des numéros de téléphone et des pseudonymes. Le problème est que ces données sensibles peuvent servir à intimider des journalistes ou à repérer leurs informateurs. Pour les citoyens, l'enjeu est direct : sans journalistes protégés, les enquêtes indépendantes deviennent impossibles et l'accès à une information libre est fragilisé."
+  },
+  "stakes_branches": {
+    "favorable": "Une refonte complète du système avec l'aide de l'État sécurise durablement les données des journalistes.",
+    "stable": "Des mesures techniques d'urgence sont appliquées mais des failles subsistent dans la gestion des dossiers.",
+    "degrade": "Les données volées alimentent des campagnes de harcèlement et les attaques contre les administrations continuent."
+  },
+  "comprendre_box": [
+    {
+      "lead": "La carte de presse fonctionne comme une carte d'identité professionnelle centralisée.",
+      "text": "Pour obtenir ce document officiel, chaque journaliste doit transmettre chaque année des bulletins de salaire, une photo et des coordonnées privées. La commission conserve toutes ces pièces dans un fichier unique qui devient une cible idéale pour les pirates informatiques.",
+      "apres_dek_index": 0
+    },
+    {
+      "lead": "L'ANSSI agit comme le gardien de la sécurité informatique des administrations françaises.",
+      "text": "Cette agence gouvernementale fixe les règles de protection et intervient en cas d'attaque majeure. Cependant, elle ne peut pas surveiller en temps réel les milliers de petits organismes publics qui gèrent des fichiers sensibles.",
+      "apres_dek_index": 2
+    }
+  ],
+  "list_box": null,
+  "indicators": [
+    {
+      "label": "Cartes de presse délivrées par an par la CCIJP",
+      "value": "35 000",
+      "delta": "Volume annuel de référence en France"
+    },
+    {
+      "label": "Tendance des cyberattaques contre les administrations en 2026",
+      "value": "1 vague continue",
+      "delta": "Multiplication des incidents signalés en 2026"
+    }
+  ],
+  "cards": {
+    "favorable": {
+      "pct": 25,
+      "gauge_word": "Peu probable",
+      "h3": "L'État et la commission reconstruisent un système entièrement sécurisé",
+      "why": [
+        "Premier scénario : les pouvoirs publics et la commission de la carte de presse décident d'engager une refonte totale de l'infrastructure numérique. Concrètement, l'organisme fait auditer l'ensemble de ses serveurs par les experts de l'agence nationale de sécurité et adopte un chiffrement<a class=\"lex-ref\" href=\"#lex-chiffrement\" aria-label=\"Voir la définition dans le lexique\">*</a> de bout en bout pour tous les dossiers. Les journalistes bénéficient désormais d'un coffre-fort numérique individuel où les données collectées sont réduites au strict minimum légal. Les anciens dossiers archivés depuis plusieurs années sont immédiatement effacés des serveurs pour éviter tout risque de fuite ultérieure.",
+        "Ce scénario favorable (25 %) se distingue nettement de la simple réaction technique observée dans le scénario central (50 %) ou de la crise prolongée du scénario dégradé (25 %). Il exige une volonté politique forte et un budget exceptionnel alloué par le ministère de la Culture pour moderniser les outils administratifs. Cette issue positive transformerait l'épreuve du piratage en une modernisation exemplaire qui pourrait servir de modèle de cybersécurité à d'autres organismes professionnels français."
+      ],
+      "indicateurs_touches": [
+        {
+          "field_name": "Cartes de presse délivrées par an par la CCIJP",
+          "evo_current": "35 000 délivrées sous haute protection",
+          "evo_arrow": "flat",
+          "evo_prev": "35 000 sur serveurs vulnérables"
+        },
+        {
+          "field_name": "Tendance des cyberattaques contre les administrations en 2026",
+          "evo_current": "0 faille majeure sur la carte de presse",
+          "evo_arrow": "down",
+          "evo_prev": "1 vague continue en 2026"
+        }
+      ],
+      "france_line": "La protection des journalistes français devient une référence technique pour les autres pays européens.",
+      "france_impact": "favorable"
+    },
+    "stable": {
+      "pct": 50,
+      "gauge_word": "Probable",
+      "h3": "Des correctifs techniques sont posés sans régler le manque de moyens",
+      "why": [
+        "Deuxième scénario : la commission de la carte de presse colmate les brèches les plus urgentes sans transformer son organisation en profondeur. Concrètement, l'organisme met en place une double vérification des mots de passe pour ses employés et change ses prestataires informatiques dans l'urgence. Les formulaires de demande de carte restent toutefois très détaillés et continuent de centraliser de nombreuses données personnelles sensibles. Les journalistes continuent de renouveler leur carte chaque année car ce document demeure indispensable à leur métier au quotidien, malgré une inquiétude persistante sur le stockage de leurs pièces justificatives.",
+        "Notre scénario le plus probable (50 %) évite le désordre généralisé du scénario dégradé (25 %) mais reste bien en deçà de la sécurisation parfaite du scénario favorable (25 %). La structure administrative conserve ses contraintes financières habituelles et applique uniquement les recommandations minimales imposées après l'incident. La sécurité globale de ces fichiers sensibles dépendrait alors surtout de l'absence de nouvelles attaques coordonnées contre les serveurs administratifs secondaires."
+      ],
+      "indicateurs_touches": [
+        {
+          "field_name": "Cartes de presse délivrées par an par la CCIJP",
+          "evo_current": "35 000 cartes avec procédures colmatées",
+          "evo_arrow": "flat",
+          "evo_prev": "35 000 sur serveurs vulnérables"
+        },
+        {
+          "field_name": "Tendance des cyberattaques contre les administrations en 2026",
+          "evo_current": "Risque persistant sur les petits organismes",
+          "evo_arrow": "flat",
+          "evo_prev": "1 vague continue en 2026"
+        }
+      ],
+      "france_line": "Les journalistes restent exposés à des risques de fuites secondaires sans protection globale renforcée.",
+      "france_impact": "degrade"
+    },
+    "degrade": {
+      "pct": 25,
+      "gauge_word": "Peu probable",
+      "h3": "Les données volées servent au harcèlement et les cyberattaques s'étendent",
+      "why": [
+        "Troisième scénario : les informations dérobées lors du piratage du 21 décembre 2026 sont exploitées de manière malveillante sur des forums clandestins. Concrètement, des reporters d'investigation subissent des campagnes de harcèlement téléphonique et reçoivent des menaces directes à leur domicile personnel. Les pseudonymes de plusieurs auteurs sont dévoilés publiquement, ce qui brise la confidentialité nécessaire à leurs enquêtes sur les réseaux criminels ou extrémistes. Dans le même temps, d'autres organismes publics français subissent des intrusions comparables faute de défenses suffisantes face aux criminels du web.",
+        "Cette hypothèse de crise aiguë (25 %) s'oppose au sursaut de protection du scénario favorable (25 %) et aggrave la vulnérabilité décrite dans le scénario stable (50 %). Elle créerait un climat de défiance majeur entre les professionnels des médias et les institutions chargées de collecter leurs données légales. La liberté de la presse française pourrait alors subir des atteintes durables en raison de la fragilité numérique de ses propres structures de gestion."
+      ],
+      "indicateurs_touches": [
+        {
+          "field_name": "Cartes de presse délivrées par an par la CCIJP",
+          "evo_current": "35 000 journalistes fragilisés par les fuites",
+          "evo_arrow": "down",
+          "evo_prev": "35 000 sur serveurs vulnérables"
+        },
+        {
+          "field_name": "Tendance des cyberattaques contre les administrations en 2026",
+          "evo_current": "Multiplication des attaques ciblées",
+          "evo_arrow": "up",
+          "evo_prev": "1 vague continue en 2026"
+        }
+      ],
+      "france_line": "Le secret des sources et la sécurité des enquêteurs français subissent des pressions directes inédites.",
+      "france_impact": "degrade"
+    }
+  },
+  "essentiel_box": [
+    "La cyberattaque contre la commission de la carte de presse va-t-elle forcer une refonte durable de la sécurité des données ou laisser la porte ouverte à de nouvelles fuites ?",
+    "Le piratage revendiqué le 21 décembre 2026 expose les coordonnées privées, les photos et les pseudonymes de milliers de titulaires parmi les 35 000 cartes délivrées chaque année.",
+    "Pas totalement : notre scénario le plus probable (50 %) prévoit des correctifs techniques d'urgence mais sans refonte globale, tandis que le scénario favorable (25 %) vise un coffre-fort moderne et le dégradé (25 %) craint des vagues de harcèlement.",
+    "Les premières conclusions de l'audit technique et les éventuelles plaintes de journalistes ciblés dans les semaines suivant décembre 2026."
+  ],
+  "delta_france": {
+    "kind": "negatif",
+    "score": -0.5,
+    "word": "assez négatif",
+    "text": "notre analyse accorde 75 % de probabilité combinée à des scénarios maintenant des vulnérabilités ou aggravant les risques pour les journalistes français."
+  },
+  "phrase_a_retenir": "Le piratage de la commission de la carte de presse expose les données de milliers de journalistes parmi les 35 000 cartes attribuées chaque année en France.",
+  "phrase_a_retenir_stat": "35 000",
+  "lexique": [
+    {
+      "slug": "cyberattaque",
+      "terme": "cyberattaque",
+      "definition": "Action hostile menée par un pirate informatique pour voler des données, bloquer un service ou espionner un système numérique."
+    },
+    {
+      "slug": "anssi",
+      "terme": "ANSSI",
+      "definition": "Agence nationale de la sécurité des systèmes d'information, le service public français chargé de protéger l'État et les entreprises stratégiques contre les attaques informatiques."
+    },
+    {
+      "slug": "hameconnage",
+      "terme": "hameçonnage",
+      "definition": "Technique de fraude qui consiste à tromper une personne avec un faux message pour lui dérober ses mots de passe ou des informations secrètes."
+    },
+    {
+      "slug": "chiffrement",
+      "terme": "chiffrement",
+      "definition": "Procédé mathématique qui transforme un texte lisible en un code secret que seules les personnes autorisées peuvent déchiffrer."
+    }
+  ],
+  "sources_html": [
+    "<a href=\"https://www.lemonde.fr/pixels/article/2026/12/22/les-informations-personnelles-de-milliers-de-journalistes-divulguees-apres-une-cyberattaque-contre-la-commission-de-la-carte-de-presse_6824125_4408997.html\" target=\"_blank\" rel=\"noopener noreferrer\">Le Monde — Les informations personnelles de milliers de journalistes divulguées après une cyberattaque contre la Commission de la carte de presse ↗</a>",
+    "<a href=\"https://www.presse-citron.net/piratage-massif-de-la-ccijp-les-donnees-de-dizaines-de-milliers-de-journalistes-dans-la-nature/\" target=\"_blank\" rel=\"noopener noreferrer\">Presse-Citron — Piratage massif de la CCIJP : les données de dizaines de milliers de journalistes dans la nature ↗</a>"
+  ],
+  "meta": {
+    "title": "Carte de presse : la sécurité des journalistes peut-elle être rétablie ?",
+    "meta_description": "Carte de presse : la sécurité des journalistes peut-elle être rétablie ? Analyse fondée sur données scientifiques.",
+    "og_image_alt": "Illustration symbolisant la cybersécurité et la protection des données des journalistes",
+    "keywords": [
+      "innovation",
+      "étude scientifique",
+      "santé",
+      "recherche",
+      "Carte"
+    ],
+    "seo_newsarticle_json": "{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"NewsArticle\",\n  \"mainEntityOfPage\": {\n    \"@type\": \"WebPage\",\n    \"@id\": \"https://lesscenarios.fr/archives/2026-12-25.html\"\n  },\n  \"headline\": \"Carte de presse : la sécurité des journalistes peut-elle être rétablie ?\",\n  \"description\": \"Carte de presse : la sécurité des journalistes peut-elle être rétablie ? Analyse fondée sur données scientifiques.\",\n  \"image\": [\n    \"https://lesscenarios.fr/assets/social/instagram/2026-12-25.png\"\n  ],\n  \"datePublished\": \"2026-12-25T00:00:00\",\n  \"dateModified\": \"2026-12-25T00:00:00\",\n  \"inLanguage\": \"fr-FR\",\n  \"keywords\": \"innovation, étude scientifique, santé, recherche, Carte\",\n  \"author\": {\n    \"@type\": \"Person\",\n    \"name\": \"Olivier Bertrand\"\n  },\n  \"publisher\": {\n    \"@type\": \"Organization\",\n    \"name\": \"Scénario\",\n    \"logo\": {\n      \"@type\": \"ImageObject\",\n      \"url\": \"https://lesscenarios.fr/assets/logo-512.png\",\n      \"width\": 512,\n      \"height\": 512\n    }\n  },\n  \"articleSection\": \"Sciences\"\n}",
+    "seo_breadcrumb_json": "{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"BreadcrumbList\",\n  \"itemListElement\": [\n    {\n      \"@type\": \"ListItem\",\n      \"position\": 1,\n      \"name\": \"Scénario\",\n      \"item\": \"https://lesscenarios.fr/\"\n    },\n    {\n      \"@type\": \"ListItem\",\n      \"position\": 2,\n      \"name\": \"Archives\",\n      \"item\": \"https://lesscenarios.fr/archives.html\"\n    },\n    {\n      \"@type\": \"ListItem\",\n      \"position\": 3,\n      \"name\": \"Carte de presse : la sécurité des journalistes peut-elle être rétablie ?\",\n      \"item\": \"https://lesscenarios.fr/archives/2026-12-25.html\"\n    }\n  ]\n}"
+  }
+}
