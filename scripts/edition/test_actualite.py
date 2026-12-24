@@ -1322,6 +1322,30 @@ class AnnonceDecesTest(unittest.TestCase):
         self.assertIsNotNone(actualite._ANNONCE_DECES.search("L'acteur MEURT à 96 ans"))
 
 
+class SujetAbsentDuTitre(unittest.TestCase):
+    """24 décembre 2026 : « Une attaque à repousser selon un journal » s'affichait dans le climat, sans dire de quoi il s'agit."""
+    AVIS = "Une attaque qu'il faut repousser | Frankfurter Allgemeine Zeitung - Allemagne"
+
+    def test_avis_de_presse_reconnu(self):
+        for t in (self.AVIS, "Hors de contrôle | Naftemporiki - Grèce", "Un danger pour l'Europe | Die Zeit - Allemagne"):
+            self.assertTrue(a.avis_de_presse(t), t)
+        for t in ("L’info du jour | 20 décembre 2026 - Mi-journée", "Ukraine : la trêve débute", "PSG - Marseille | le résumé"):
+            self.assertFalse(a.avis_de_presse(t), t)
+
+    def test_fiche_sans_sujet_ecartee_les_autres_gardees(self):
+        base = {"liens": [], "medias": [], "en_clair": "x"}
+        d = {"genere_le": "2026-12-24", "jours": {"2026-12-24": [
+            dict(base, id="a", titre="A", titre_fr="Une attaque à repousser selon un journal"),
+            dict(base, id="b", titre="B", titre_fr="Le pétrole chute, selon l'Agence internationale de l'énergie")]}}
+        a.controle_fixe(d, journal=lambda *_: None)
+        vague, claire = d["jours"]["2026-12-24"]
+        self.assertTrue(vague.get("incoherent"))
+        self.assertIsNone(claire.get("incoherent"))
+
+    def test_le_titre_court_est_relu_lui_aussi(self):
+        p = a.prompt_verification([{"id": "a", "titre": "T", "liens": [], "titre_fr": "Titre", "titre_court": "Version courte", "en_clair": "E"}])
+        self.assertIn("Titre court proposé : Version courte", p)
+
 if __name__ == "__main__":
     unittest.main()
 

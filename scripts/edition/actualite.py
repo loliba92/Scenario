@@ -406,6 +406,8 @@ def construire_item(cand: dict, prochains: list[dict], archives: list[dict] | No
     for a in articles_du_sujet(cand):
         if not image and not est_direct(a.get("titre") or "") and image_valable((a.get("image") or "").strip()) and lien_sur(a.get("lien")):
             image = {"image": a["image"].strip(), "image_source": (a.get("source") or "").split(" — ")[0].strip()}
+        if avis_de_presse(a.get("titre") or ""):          # avis d'un journal : ni source, ni extrait du sujet
+            continue
         u = a.get("lien")
         r = re.sub(r"\s+", " ", a.get("resume") or "").strip()
         if r and r not in extraits and not meme_titre(r, a.get("titre") or ""):
@@ -466,7 +468,7 @@ def fusionner(histo: dict, veille: dict, archives: list[dict] | None = None) -> 
     anciens = {it["id"]: it for it in jours.get(jour, [])}
     items = []
     for c in sorted(veille.get("candidats") or [], key=lambda x: x.get("rang") or 0):
-        if not c.get("id") or c["id"] in deja or not (c.get("titre_brut") or "").strip():
+        if not c.get("id") or c["id"] in deja or not (c.get("titre_brut") or "").strip() or avis_de_presse(c["titre_brut"]):
             continue
         items.append(construire_item(c, prochains, archives, jour))
     for entree in veille.get("deja_traites") or []:
@@ -622,7 +624,8 @@ def prompt_explications(lot: list[dict], retours: dict | None = None, prudent: b
         "Tu rédiges les fiches d'une page d'actualité française, lue par un public non spécialiste.\n"
         "Pour chaque sujet ci-dessous, tu reçois des titres de presse (parfois en anglais) et, souvent, des extraits d'articles. Tu renvoies :\n"
         "- \"titre\" : un titre français clair et factuel, 110 caractères au plus ;\n"
-        "- \"titre_court\" : le même titre en 6 à 9 mots, 60 caractères au plus, pour une image : qui fait quoi, sans point final ;\n" + forme +
+        "- \"titre_court\" : le même titre en 6 à 9 mots, 60 caractères au plus : qui fait quoi, sans point final. "
+        "Il est lu seul, sans aucun autre texte : garde toujours le nom de la personne, du pays, de l'entreprise ou de la chose concernée ;\n" + forme +
         "- \"matiere\" : la rubrique du sujet, UNE valeur parmi : international, politique-institutions, economie-entreprises, "
         "sciences-environnement, tech-numerique, culture-divertissement, sport.\n\n"
         "Règles strictes :\n"
@@ -635,6 +638,8 @@ def prompt_explications(lot: list[dict], retours: dict | None = None, prudent: b
         "- Phrases simples, une idée par phrase, pas de jargon, pas de sigle épelé, pas de formule creuse.\n"
         "- Le titre se comprend seul, sans connaître le sujet : il dit QUI fait QUOI. Un nom de produit, de service ou de société peu connu "
         "est suivi de sa nature (« Gemini Agent, l'assistant de Google ») ; pas de surnom ni d'argot de presse.\n"
+        "- Si les titres et extraits ne disent pas de quel fait il s'agit (titre d'éditorial, formule, citation, avis d'un journal), "
+        "renvoie titre, titre_court et en_clair vides. N'écris jamais « selon un journal » ni « publie un article intitulé ».\n"
         "- Un titre n'est pas une question dont la réponse figure déjà dans les sources : donne la réponse.\n"
         "- Sujet de sport : le titre commence par le nom du sport (« Cricket : … », « Rugby : … ») dès que le titre ne le dit pas déjà ; "
         "il se déduit des titres et extraits (runs, test-match, essai, set…). Un terme propre à un sport peu suivi en France "
@@ -652,15 +657,17 @@ def prompt_verification(lot: list[dict]) -> str:
     blocs = []
     for it in lot:
         lignes = textes_sources(it)
-        blocs.append(f"[{it['id']}]\nTitres de presse et extraits :\n{lignes}\nTitre proposé : {it['titre_fr']}\nExplication proposée : {it['en_clair']}")
+        blocs.append(f"[{it['id']}]\nTitres de presse et extraits :\n{lignes}\nTitre proposé : {it['titre_fr']}\nTitre court proposé : {it.get('titre_court') or it['titre_fr']}\nExplication proposée : {it['en_clair']}")
     return (
-        "Tu es relecteur factuel. Pour chaque sujet, compare le titre proposé et l'explication proposée aux titres de presse.\n"
+        "Tu es relecteur factuel. Pour chaque sujet, compare le titre, le titre court et l'explication proposés aux titres de presse.\n"
         "Réponds ok=true UNIQUEMENT si chaque fait (chiffre, nom, lieu, cause, auteur, comparaison) du titre et de l'explication "
         "figure dans les titres ou extraits de presse, ou en est une traduction fidèle. Réponds ok=false dès qu'un fait, un adjectif de "
         "jugement ou une comparaison n'y figure pas, ou si le sens est déformé, ou si l'explication parle d'un autre événement "
         "que celui du premier titre. Nommer le sport d'un sujet sportif, ou expliquer un terme de ce sport, n'est pas un fait ajouté ; "
         "réponds ok=false si un titre de sport ne dit pas de quel sport il s'agit. Réponds aussi ok=false si le titre ne se comprend pas seul pour un lecteur non spécialiste "
-        "(nom de produit ou de société inconnu sans précision, jargon, intitulé d'émission daté). Au moindre doute : ok=false.\n\n"
+        "(nom de produit ou de société inconnu sans précision, jargon, intitulé d'émission daté). "
+        "Lis enfin le titre court SEUL, sans rien d'autre : ok=false si on ne sait pas de quel sujet il parle "
+        "(« Une attaque à repousser selon un journal »). Au moindre doute : ok=false.\n\n"
         "Réponds par un JSON : {\"items\": [{\"id\": \"...\", \"ok\": true, \"probleme\": \"\"}]} "
         "avec un élément par sujet, l'id recopié à l'identique.\n\nSUJETS :\n" + "\n\n".join(blocs)
     )
@@ -894,14 +901,14 @@ def expliquer(donnees: dict, appel=None, appel_verif=None, journal=print) -> int
             propositions, courts = [], {}
             for it in lot:
                 e = par_id.get(it["id"])
-                if e and explication_valide(e):
+                if e and explication_valide(e) and not sans_sujet({"titre_fr": e["titre"], "titre_court": str(e.get("titre_court") or ""), "en_clair": e["en_clair"]}):
                     court = re.sub(r"\s+", " ", str(e.get("titre_court") or "")).strip().rstrip(".")
                     if 12 <= len(court) <= 75:
                         courts[it["id"]] = court
                     propositions.append((it, re.sub(r"\s+", " ", e["titre"]).strip(), re.sub(r"\s+", " ", e["en_clair"]).strip()))
             if not propositions:
                 continue
-            essai = [{**it, "titre_fr": t, "en_clair": c} for it, t, c in propositions]   # relue avant d'être écrite
+            essai = [{**it, "titre_fr": t, "en_clair": c, "titre_court": courts.get(it["id"]) or t} for it, t, c in propositions]   # relue avant d'être écrite
             try:
                 ver = appel_verif(prompt_verification(essai))
             except Exception as err:        # noqa: BLE001
@@ -1333,6 +1340,10 @@ def controle_fixe(donnees: dict, journal=print) -> dict[str, int]:
     bilan = {"liens": 0, "photos": 0, "a_verifier": 0}
     for items in donnees["jours"].values():
         for it in items:
+            if not it.get("incoherent") and not it.get("doublon_de") and sans_sujet(it):
+                journal(f"Écartée, sujet absent du titre : {(it.get('titre_fr') or it['titre'])[:90]}")
+                ecarter_fiche(it, "le titre ne dit pas de quoi il s'agit")
+                continue
             liens = it.get("liens") or []
             # Même article au pistage près (« #xtor=… », « utm_… ») ; les autres paramètres désignent parfois l'article : on les garde.
             uniques = list({re.sub(r"#.*$|[?&](utm_|at_|xtor|maca)[^&#]*", "", str(l.get("url") or "")): l for l in reversed(liens)}.values())[::-1]
@@ -2053,6 +2064,26 @@ def hors_actualite(titre: str) -> bool:
     """Intitulé d'émission ou de journal daté (« Journal de 18h du lundi… », « Émission du 12 décembre ») : ce n'est pas un fait,
     on ne le classe pas parmi les actualités du jour et on ne le diffuse pas."""
     return bool(HORS_ACTUALITE.search(titre or ""))
+
+
+# Titre d'un avis de presse relevé par une revue européenne (« Une attaque qu'il faut repousser | Frankfurter… - Allemagne ») :
+# il commente un sujet sans le nommer. Ni fait, ni sujet : il n'entre pas dans les actualités.
+AVIS_DE_PRESSE = re.compile(r"\s\|\s[^|\d]{2,60}\s[-–]\s[A-ZÀ-Ý][^\W\d_]+(?:[ '’-][^\W\d_]+){0,3}\s*$")
+# Fiche qui ne dit pas de quoi elle parle : elle renvoie à un journal ou à un article au lieu de donner le fait.
+SANS_SUJET = re.compile(r"\b(?:selon|d['’]après) (?:un|une|des|certains?) (?:journal|journaux|quotidien|m[ée]dias?|article|presse|magazine|hebdomadaire|site)\b"
+                        r"|^un (?:journal|quotidien|éditorial|média|titre de presse)\b", re.I)
+RENVOI_A_UN_ARTICLE = re.compile(r"\b(?:publie|consacre|signe) (?:un|une) (?:article|tribune|éditorial|édito|chronique|billet) (?:intitulée?|titrée?)\b"
+                                 r"|^un titre de presse\b", re.I)
+
+
+def avis_de_presse(titre: str) -> bool:
+    return bool(AVIS_DE_PRESSE.search(titre or ""))
+
+
+def sans_sujet(it: dict) -> bool:
+    """Le lecteur ne peut pas savoir de quoi parle la fiche."""
+    return (avis_de_presse(it.get("titre") or "") or any(SANS_SUJET.search(it.get(c) or "") for c in ("titre_fr", "titre_court"))
+            or bool(RENVOI_A_UN_ARTICLE.search(it.get("en_clair") or "")))
 
 
 def _eligibles(donnees: dict) -> list[dict]:
