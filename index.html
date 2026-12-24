@@ -2664,6 +2664,36 @@
     .hs-titre{ font-size:1.65rem; }
     .hp-liste{ grid-template-columns:1fr 1fr; gap:14px; }
   }
+
+  /* ---- Accueil plus visuel (24 décembre 2026) ---- */
+  .home-bonjour{ margin:0 0 6px; font-size:.95rem; color:var(--gold); }
+  /* Météo : un vrai ciel derrière chaque tuile */
+  .mh-l .mh-t, .matieres .matiere-tile{ position:relative; overflow:hidden; isolation:isolate; border-color:transparent; color:#fff; text-shadow:0 1px 5px rgba(0,0,0,.75); }
+  .mh-l .mh-t::before, .matieres .matiere-tile::before{ content:""; position:absolute; inset:0; z-index:-1; background:linear-gradient(rgba(12,17,23,.5),rgba(12,17,23,.5)),var(--ph) center/cover,var(--surface); transition:transform .3s ease; }
+  .mh-l .mh-t:hover, .matieres .matiere-tile:hover{ border-color:var(--gold); }
+  .mh-l .mh-t:hover::before, .matieres .matiere-tile:hover::before{ transform:scale(1.05); }
+  .mh-l .mh-t *, .mh-l .mh-t .mt-t{ color:#fff; }
+  /* Matières : une photo par matière */
+  .matieres .matiere-tiles{ display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:10px; }
+  .matieres .matiere-tile{ box-sizing:border-box; width:100%; height:104px; padding:10px; gap:6px; align-items:flex-end; justify-content:flex-start; border-radius:14px; font-size:.86rem; }
+  .matieres .matiere-tile::before{ background:linear-gradient(rgba(12,17,23,.22),rgba(12,17,23,.78)),var(--ph) center/cover,var(--surface); }
+  .matieres .matiere-tile svg{ width:18px; height:18px; color:#f0c478; }
+  @media (max-width:960px){
+    .matieres .matiere-tiles{ grid-template-columns:repeat(6,minmax(0,1fr)); gap:8px; } .matieres .matiere-tiles li{ grid-column:span 2; } .matieres .matiere-tiles li:nth-child(-n+4){ grid-column:span 3; }
+    .matieres .matiere-tile{ height:88px; font-size:.92rem; }
+  }
+  @media (min-width:961px){ .matieres .matiere-tile{ font-size:.8rem; padding:9px 8px; gap:5px; } .matieres .matiere-tile svg{ width:16px; height:16px; } }
+  @media (max-width:365px){ .matieres .matiere-tile{ font-size:.8rem; padding:8px; gap:4px; } }
+  @media (max-width:720px){
+    /* Dernier scénario : la photo en grand, le titre et les barres posés dessus */
+    section.featured-article{ padding:0; } .home-h1{ padding-bottom:16px; }
+    .hs-une{ position:relative; display:flex; flex-direction:column; justify-content:flex-end; min-height:540px; padding-top:150px; padding-bottom:14px; isolation:isolate; }
+    .hs-une .hs-img{ position:absolute; inset:0; z-index:-1; min-height:0; margin:0; border-radius:0; }
+    .hs-une .hs-img img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; border-radius:0; }
+    .hs-une .hs-img::after{ content:""; position:absolute; inset:0; background:linear-gradient(180deg,rgba(15,20,26,.1) 0,rgba(15,20,26,.3) 16%,rgba(15,20,26,.62) 34%,rgba(15,20,26,.8) 52%,rgba(15,20,26,.92) 78%,var(--ink) 100%); }
+    .hs-corps{ text-shadow:0 1px 8px rgba(0,0,0,.6); } .hs-corps .hs-cta{ text-shadow:none; } .hs-meta, .hs-meth{ color:var(--paper); } .hs-corps .hs-lab{ color:#f0c478; } .hs-barre{ background:rgba(255,255,255,.2); }
+  }
+  @media (prefers-reduced-motion:reduce){ .mh-l .mh-t::before, .matieres .matiere-tile::before{ transition:none; } }
   /* accueil-editorial:end */
 </style>
 </head>
@@ -2718,7 +2748,11 @@
 </div>
 </div>
 
-<section class="home-h1" aria-label="Présentation"><div class="wrap"><h1>Une actualité par jour, trois scénarios chiffrés : favorable, stable, dégradé.</h1></div></section>
+<section class="home-h1" aria-label="Présentation"><div class="wrap"><p class="home-bonjour" id="home-bonjour">Bonjour, voici l’essentiel du jour</p><h1>L'actualité expliquée simplement, et ce qui peut arriver ensuite.</h1></div></section>
+<script>
+(function(){ var p=document.getElementById('home-bonjour'), d=new Date(), h=d.getHours();
+  if(p) p.textContent=(h>=18||h<5?'Bonsoir':'Bonjour')+', voici l’essentiel de ce '+['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'][d.getDay()]; })();
+</script>
 
 <section class="featured-article" id="dernier-scenario">
   <div class="wrap hs-une">
@@ -2739,7 +2773,7 @@
 <section class="mh" id="themes-accueil" aria-labelledby="t-thh"><div class="wrap">
 <div class="hp-entete"><h2 class="section-label" id="t-thh">La météo de l’actu</h2><a class="hp-tout" href="climat.html#domaines">Voir la météo →</a></div>
 <p class="mh-gen"><span aria-hidden="true">🌧️</span><b>5°</b><span>Averses sur l’actualité<small>De −10° (inquiétant) à 35° (rassurant)</small></span></p>
-<ul class="mh-l mh-5"><li><a class="mh-t" href="climat.html?domaine=france#domaines"><strong>France</strong><span class="mh-i" aria-hidden="true">🌧️</span><b>4°</b><span class="mt-t mt-bas">▼ −6°<i> depuis hier</i></span></a></li><li><a class="mh-t" href="climat.html?domaine=international#domaines"><strong>International</strong><span class="mh-i" aria-hidden="true">🌧️</span><b>0°</b><span class="mt-t mt-haut">▲ +7°<i> depuis hier</i></span></a></li><li><a class="mh-t" href="climat.html?domaine=sciences-environnement#domaines"><strong>Sciences</strong><span class="mh-i" aria-hidden="true">⛅</span><b>12°</b><span class="mt-t">= stable</span></a></li><li><a class="mh-t" href="climat.html?domaine=politique-institutions#domaines"><strong>Politique</strong><span class="mh-i" aria-hidden="true">🌧️</span><b>−1°</b><span class="mt-t mt-bas">▼ −1°<i> depuis hier</i></span></a></li><li><a class="mh-t" href="climat.html?domaine=economie-entreprises#domaines"><strong>Économie</strong><span class="mh-i" aria-hidden="true">⛅</span><b>14°</b><span class="mt-t mt-haut">▲ +7°<i> depuis hier</i></span></a></li></ul>
+<ul class="mh-l mh-5"><li><a class="mh-t" style="--ph:url(assets/meteo/pluie.jpg)" href="climat.html?domaine=france#domaines"><strong>France</strong><span class="mh-i" aria-hidden="true">🌧️</span><b>4°</b><span class="mt-t mt-bas">▼ −6°<i> depuis hier</i></span></a></li><li><a class="mh-t" style="--ph:url(assets/meteo/pluie.jpg)" href="climat.html?domaine=international#domaines"><strong>International</strong><span class="mh-i" aria-hidden="true">🌧️</span><b>0°</b><span class="mt-t mt-haut">▲ +7°<i> depuis hier</i></span></a></li><li><a class="mh-t" style="--ph:url(assets/meteo/partage.jpg)" href="climat.html?domaine=sciences-environnement#domaines"><strong>Sciences</strong><span class="mh-i" aria-hidden="true">⛅</span><b>12°</b><span class="mt-t">= stable</span></a></li><li><a class="mh-t" style="--ph:url(assets/meteo/pluie.jpg)" href="climat.html?domaine=politique-institutions#domaines"><strong>Politique</strong><span class="mh-i" aria-hidden="true">🌧️</span><b>−1°</b><span class="mt-t mt-bas">▼ −1°<i> depuis hier</i></span></a></li><li><a class="mh-t" style="--ph:url(assets/meteo/partage.jpg)" href="climat.html?domaine=economie-entreprises#domaines"><strong>Économie</strong><span class="mh-i" aria-hidden="true">⛅</span><b>14°</b><span class="mt-t mt-haut">▲ +7°<i> depuis hier</i></span></a></li></ul>
 </div></section>
 <!-- themes:end -->
 
@@ -2844,13 +2878,13 @@
   <div class="wrap">
     <h2 class="section-label">Nos scénarios par matière</h2>
     <ul class="matiere-tiles">
-      <li><a class="matiere-tile" href="themes/economie-entreprises.html" title="Économie &amp; entreprises"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V5"/><path d="M4 19h16"/><path d="m7 15 4-4 3 3 5-6"/></svg>Économie</a></li>
-      <li><a class="matiere-tile" href="themes/politique-institutions.html" title="Politique &amp; institutions"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9 12 4l9 5"/><path d="M5 10v8M9.5 10v8M14.5 10v8M19 10v8"/><path d="M3 20h18"/></svg>Politique</a></li>
-      <li><a class="matiere-tile" href="themes/international.html" title="International"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17"/><path d="M12 3.5c2.5 2.5 3.5 5.5 3.5 8.5s-1 6-3.5 8.5c-2.5-2.5-3.5-5.5-3.5-8.5s1-6 3.5-8.5Z"/></svg>International</a></li>
-      <li><a class="matiere-tile" href="themes/sciences-environnement.html" title="Sciences &amp; environnement"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6"/><path d="M10 3v6L5 18a1.5 1.5 0 0 0 1.3 2.2h11.4A1.5 1.5 0 0 0 19 18l-5-9V3"/><path d="M7.5 14h9"/></svg>Sciences</a></li>
-      <li><a class="matiere-tile" href="themes/tech-numerique.html" title="Tech &amp; numérique"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="1.5"/><path d="M10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4"/></svg>Tech</a></li>
-      <li><a class="matiere-tile" href="themes/culture-divertissement.html" title="Culture &amp; divertissement"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="2"/><path d="m10 9.5 5 2.5-5 2.5Z"/></svg>Culture</a></li>
-      <li><a class="matiere-tile" href="themes/sport.html" title="Sport"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0Z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4"/><path d="M12 13v4M8.5 20h7M10 17h4"/></svg>Sport</a></li>
+      <li><a class="matiere-tile" style="--ph:url(assets/matieres/economie-entreprises.jpg)" href="themes/economie-entreprises.html" title="Économie &amp; entreprises"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V5"/><path d="M4 19h16"/><path d="m7 15 4-4 3 3 5-6"/></svg>Économie</a></li>
+      <li><a class="matiere-tile" style="--ph:url(assets/matieres/politique-institutions.jpg)" href="themes/politique-institutions.html" title="Politique &amp; institutions"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9 12 4l9 5"/><path d="M5 10v8M9.5 10v8M14.5 10v8M19 10v8"/><path d="M3 20h18"/></svg>Politique</a></li>
+      <li><a class="matiere-tile" style="--ph:url(assets/matieres/international.jpg)" href="themes/international.html" title="International"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17"/><path d="M12 3.5c2.5 2.5 3.5 5.5 3.5 8.5s-1 6-3.5 8.5c-2.5-2.5-3.5-5.5-3.5-8.5s1-6 3.5-8.5Z"/></svg>International</a></li>
+      <li><a class="matiere-tile" style="--ph:url(assets/matieres/sciences-environnement.jpg)" href="themes/sciences-environnement.html" title="Sciences &amp; environnement"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6"/><path d="M10 3v6L5 18a1.5 1.5 0 0 0 1.3 2.2h11.4A1.5 1.5 0 0 0 19 18l-5-9V3"/><path d="M7.5 14h9"/></svg>Sciences</a></li>
+      <li><a class="matiere-tile" style="--ph:url(assets/matieres/tech-numerique.jpg)" href="themes/tech-numerique.html" title="Tech &amp; numérique"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="1.5"/><path d="M10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4"/></svg>Tech</a></li>
+      <li><a class="matiere-tile" style="--ph:url(assets/matieres/culture-divertissement.jpg)" href="themes/culture-divertissement.html" title="Culture &amp; divertissement"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="2"/><path d="m10 9.5 5 2.5-5 2.5Z"/></svg>Culture</a></li>
+      <li><a class="matiere-tile" style="--ph:url(assets/matieres/sport.jpg)" href="themes/sport.html" title="Sport"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0Z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4"/><path d="M12 13v4M8.5 20h7M10 17h4"/></svg>Sport</a></li>
     </ul>
   </div>
 </section>
