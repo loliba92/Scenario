@@ -1,5 +1,5 @@
 {
- "actif": false,
+ "actif": true,
  "verification": {
   "quand": "2026-12-24T09:16:23+00:00",
   "reseaux": [
@@ -7,5 +7,24 @@
    "instagram",
    "threads"
   ]
+ },
+ "depuis": "2026-12-24T00:00:00+00:00",
+ "envois": {
+  "reseaux-2026-12-24-scenario-du-jour.jpg": {
+   "quand": "2026-12-24T08:00:00Z",
+   "reseaux": {
+    "facebook": "make",
+    "instagram": "make",
+    "threads": "make"
+   }
+  },
+  "reseaux-2026-12-24-droits-de-douane-la-chine-et-les-etats-unis-prolongent-leur-.jpg": {
+   "quand": "2026-12-24T09:00:00Z",
+   "reseaux": {
+    "facebook": "make",
+    "instagram": "make",
+    "threads": "make"
+   }
+  }
  }
 }
