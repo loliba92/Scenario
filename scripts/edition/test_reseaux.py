@@ -70,7 +70,7 @@ class FluxTest(unittest.TestCase):
     def test_sans_photo_l_actualite_n_est_pas_diffusee_et_laisse_sa_place(self):
         self.donnees["jours"]["2026-12-12"] = [item("sans", image=""), item("a"), item("b"), item("c"), item("d")]
         ids = [it["id"] for _, it, _ in r.generer_images(self.donnees, self.faux, {}, "soir")]
-        self.assertEqual(ids, ["a", "b"])                      # « sans » est écartée, les deux places vont aux suivantes
+        self.assertEqual(ids, ["a", "b", "c"])                 # « sans » est écartée, les places vont aux suivantes
         self.assertFalse((r.DOSSIER / "2026-12-12-sans.jpg").exists())
 
     def test_une_image_deja_ecrite_n_est_pas_refaite(self):
@@ -92,13 +92,13 @@ class FluxTest(unittest.TestCase):
         ids = [it["id"] for _, it, _ in r.generer_images(self.donnees, self.faux, etat)]
         self.assertEqual(ids, ["autre"])
 
-    def test_deux_par_creneau_et_note_minimale(self):
+    def test_places_par_creneau_et_note_minimale(self):
         self.donnees["jours"]["2026-12-12"] = [item("loto", n=1), item("a"), item("b"), item("c"), item("d")]
         ids = [it["id"] for _, it, _ in r.generer_images(self.donnees, self.faux, {}, "soir")]
-        self.assertEqual(ids, ["a", "b"])                      # le Loto (note 1) est écarté, puis 2 au plus
+        self.assertEqual(ids, ["a", "b", "c"])                 # le Loto (note 1) est écarté, puis 3 au plus
         self.donnees["jours"]["2026-12-12"] = [item(c) for c in "abcde"]
         ids = [it["id"] for _, it, _ in r.generer_images(self.donnees, self.faux, {}, "matin")]
-        self.assertEqual(ids, ["a", "b", "c"])                 # le matin : 3
+        self.assertEqual(ids, ["a", "b", "c"])                 # le matin aussi : 3
 
     def test_celles_deja_prises_au_creneau_comptent(self):
         self.donnees["jours"]["2026-12-12"] = [item(c) for c in "abcde"]
