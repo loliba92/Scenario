@@ -32,7 +32,7 @@ FPS = 30
 TEMPS = .48                       # un battement de la musique, en secondes
 MUSIQUE = ROOT / "assets" / "social" / "musique-reel.mp3"      # commence pile sur un battement
 CARTE, FIN = 8, 6                 # durée d'une carte et de la fin, en battements (3,8 s : le temps de lire)
-SENS = {"off": ("#2f7fe0", "❄️ Ce qui inquiète"), "on": ("#e8792b", "☀️ Ce qui rassure")}
+SENS = {"off": ("#2f7fe0", "Ce qui inquiète"), "on": ("#e8792b", "Ce qui rassure")}
 NEUTRE = ("#5b6b7d", "À retenir")      # politique : jamais « rassure » ou « inquiète », Scénario ne prend pas parti
 
 
@@ -90,7 +90,7 @@ def carte(x: dict, t: dict, it: dict) -> str:
     tt = titre(t, it)
     return (f'<section><div class="ph" style="background-image:url({t["photo"]});background-position:{pos:.0f}% 50%;height:{haut}px"></div>'
             f'<div class="v bas{" dom" if domaine else ""}"></div><div class="c" style="top:auto;bottom:430px">'
-            f'<p class="zone a"><b>{e(x["nom"])}</b><span class="kick">{degres(x["g"])}</span><em class="kick">{x["i"]}</em></p>'
+            f'<p class="zone a"><b>{e(x["nom"])}</b><span class="kick">{degres(x["g"])}</span><em class="kick">{g.picto(g.rang_du_temps(x["s"]), 84)}</em></p>'
             f'<p class="pill a" style="background:{couleur}">{libelle}</p><h3 class="a2{" long" if len(tt) > 58 else ""}">{insecable(tt)}</h3>'
             f'</div></section>')
 
@@ -134,7 +134,7 @@ def page(c: dict, cartes: list, items: dict, temps: list[float]) -> str:
     ciel, logo = g._data(ROOT / photo, "image/jpeg"), g._data(ROOT / "assets" / "logo.svg", "image/svg+xml")
     monde = next(x for x in c["tuiles"] if x["nom"] == "Monde")
     fond = f'<div class="ph" style="background-image:url({ciel})"></div><div class="v"></div>'
-    debut = (f'<section>{fond}<div class="c" style="top:470px"><h2>Il fait</h2><div class="deg pop"><span>{degres(monde["g"])}</span><em>{monde["i"]}</em></div>'
+    debut = (f'<section>{fond}<div class="c" style="top:470px"><h2>Il fait</h2><div class="deg pop"><span>{degres(monde["g"])}</span><em>{g.picto(g.rang_du_temps(monde["s"]), 230)}</em></div>'
              '<h2 class="or">sur l’actu du monde</h2><p class="s">Plus il fait froid,<br>plus l’actualité inquiète.</p></div></section>')
     fin = (f'<section>{fond}<div class="c" style="top:600px"><h1 class="a">Et demain\u00a0?</h1><p class="s a2">La météo de l’actu,<br>chaque soir sur Scénario.</p>'
            '<p class="pill a2" style="background:#ffd36b;color:#16202e;margin-top:60px;font-size:54px">lesscenarios.fr</p></div></section>')
@@ -149,7 +149,7 @@ def texte(c: dict, cartes: list, items: dict) -> str:
     lignes = "\n".join(f"• {titre(t, items[t['id']])}" for _, t in cartes)
     sources = ", ".join(dict.fromkeys(t["source"] for _, t in cartes))
     return g.fr(f"La météo de l'actu, {c['jour']} : {degres(zones['Monde']['g'])} dans le monde, {degres(zones['France']['g'])} en France\n\n"
-                f"Plus il fait froid, plus l'actualité inquiète. Plus il fait chaud, plus elle rassure.\n\n{lignes}\n\n📷 {sources}").replace("'", "’")
+                f"Plus il fait froid, plus l'actualité inquiète. Plus il fait chaud, plus elle rassure.\n\n{lignes}\n\nPhotos : {sources}").replace("'", "’")
 
 
 def _images(lot: tuple) -> None:

@@ -468,9 +468,9 @@ FEED_EDITION = ROOT / "feed.xml"
 PHOTOS_EDITION = ROOT / "assets" / "social" / "topic-images"
 RUBRIQUE_EDITION = "Scénario du jour"
 MENTIONS_ACTUALITES = (
-    "📰 Toute l’actualité du jour en un seul fil, sur le site.",
-    "🎯 Chaque jour, un scénario. Trois suites possibles, chacune avec sa probabilité.",
-    "🌦️ Chaque jour, la météo de l’actualité\u00a0: tempête, éclaircies ou grand soleil.",
+    "Toute l’actualité du jour en un seul fil, sur le site.",
+    "Chaque jour, un scénario. Trois suites possibles, chacune avec sa probabilité.",
+    "Chaque jour, la météo de l’actualité\u00a0: tempête, éclaircies ou grand soleil.",
 )
 
 
