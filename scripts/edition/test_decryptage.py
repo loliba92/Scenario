@@ -24,6 +24,10 @@ class ControleTest(unittest.TestCase):
         seul = fait("C'est un record.", (0, "340 milliards d'euros en 2027, un record"))
         self.assertEqual(d.faits_confirmes([invente, seul], SOURCES), [])
 
+    def test_points_de_milliers_des_depeches(self):
+        self.assertEqual(d.nombres("450.000 postes, 2.200 euros"), {"450000", "2200"})
+        self.assertEqual(d.nombres("0.125 et 12.5 %"), {"0.125", "12.5%"})
+
     def test_un_nombre_qui_differe_entre_les_sources_est_ecarte(self):
         faux = fait("La France empruntera 310 milliards.", (0, "empruntera 340 milliards d'euros"),
                     (2, "atteint 310 milliards d'euros"))
