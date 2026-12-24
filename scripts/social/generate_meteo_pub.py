@@ -6,8 +6,8 @@
    de son article, créditée (sans photo lisible : la photo du temps) ;
 3. la conclusion : Scénario, « Rien n’est écrit à l’avance. La suite, c’est à vous de l’écrire. »
 
-Fabriquées une fois par jour (au premier passage) dans assets/social/meteo/ ; les 14 derniers jours sont gardés.
-Aucune publication : le script ne touche pas au flux des réseaux.
+Fabriquées une fois par jour, au passage du soir, dans assets/social/meteo/ ; les 14 derniers jours sont gardés.
+Le script ne publie rien lui-même : reseaux.py les ajoute au flux, sauf le dimanche (carrousel de la semaine).
 
 Usage : python3 scripts/social/generate_meteo_pub.py [--refaire]
 """
@@ -30,6 +30,7 @@ import reseaux  # noqa: E402
 from typo_fr import fr  # noqa: E402
 
 DOSSIER = ROOT / "assets" / "social" / "meteo"
+FICHE = ROOT / "data" / "meteo-pub.json"     # la publication du soir, lue par reseaux.py pour l'envoyer aux réseaux
 JOURS_GARDES = 14
 NOMS = {"international": "Monde"}
 COULEURS = ["#3f4bb8", "#2f7fd6", "#5b6b7d", "#b8862f", "#d2483c"]     # dans l'ordre des temps : tempête → grand soleil
@@ -176,12 +177,29 @@ def fabriquer(contenus: tuple[str, ...], jour: str) -> list[Path]:
     return sorties
 
 
+def fiche(c: dict, jour: str) -> dict:
+    """Ce que reseaux.py doit savoir pour publier les trois images : la date, le texte et les titres."""
+    t = lambda g: f"{g}°".replace("-", "−")
+    chiffres = ", ".join(f"{x['nom']} {t(x['g'])}" for x in c["tuiles"][:2])
+    return {"date": jour, "titre": f"La météo de l’actu, {c['jour']}",
+            "texte": f"{chiffres}. Le monde va-t-il mieux aujourd’hui\u00a0?\n\nRien n’est écrit à l’avance.",
+            "titres": [x["titre"] for x in c["titres"]]}
+
+
+def du_soir(maintenant: dt.datetime) -> bool:
+    return reseaux.creneau_de(maintenant) == "soir"
+
+
 def main(argv: list[str]) -> int:
     donnees = json.loads((ROOT / "data" / "actualite.json").read_text(encoding="utf-8"))
     jour = donnees["genere_le"]
-    if "--refaire" not in argv and (DOSSIER / f"{jour}-1.jpg").exists():
-        print("Images météo du jour déjà faites.")
-        return 0
+    if "--refaire" not in argv:
+        if not du_soir(reseaux.maintenant()):
+            print("Images météo : seulement au passage du soir.")
+            return 0
+        if FICHE.exists() and json.loads(FICHE.read_text(encoding="utf-8")).get("date") == jour:
+            print("Images météo du soir déjà faites.")
+            return 0
     c = contenu(donnees, climat.charger())
     if not c or len(c["tuiles"]) < 2:
         print("Images météo : pas assez de matière aujourd'hui.")
@@ -190,6 +208,7 @@ def main(argv: list[str]) -> int:
         telecharger(c, Path(tmp))
         print(f"Photos de presse : {sum(1 for t in c['titres'] if t.get('photo'))} sur {len(c['titres'])}")
         faites = fabriquer(pages(c), jour)
+    FICHE.write_text(json.dumps(fiche(c, jour), ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     limite = (dt.date.fromisoformat(jour) - dt.timedelta(days=JOURS_GARDES)).isoformat()
     for f in DOSSIER.glob("*.jpg"):
         if f.name[:10] < limite:

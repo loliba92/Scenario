@@ -113,13 +113,13 @@ jobs:
             python3 scripts/edition/actualite.py || { echo "Page actualité non mise à jour (voir le message ci-dessus)."; python3 scripts/edition/alertes_pipeline.py "Page actualité"; }
             # Carrousel « On rembobine » de la semaine (carrousel.json, lu par Make) : le dimanche, au passage du soir seulement. Avant le flux : reseaux.py y ajoute l'entrée « Carrousel » que Make reconnaît. Jamais bloquant.
             python3 scripts/edition/carrousel.py || echo "Carrousel non fabriqué (voir le message ci-dessus)."
+            # « La météo de l'actu » : trois images au passage du soir, publiées ensuite par le flux ci-dessous. Jamais bloquant.
+            python3 scripts/social/generate_meteo_pub.py || echo "Images météo non fabriquées (voir le message ci-dessus)."
             # Flux RSS des réseaux (Make) : une image par actualité importante du jour. Jamais bloquant.
             python3 scripts/edition/reseaux.py || echo "Flux réseaux non mis à jour (voir le message ci-dessus)."
-            # Les trois images « La météo de l'actualité » du jour (une fois par jour). Rien n'est publié. Jamais bloquant.
-            python3 scripts/social/generate_meteo_pub.py || echo "Images météo non fabriquées (voir le message ci-dessus)."
             git add dossiers/ data/dossiers.json data/alertes-pipeline.json sujets-prioritaires.md data/sujets.json data/echeances-fermes.json data/veille-candidats.json dashboard.html assets/data/hot-topics-history.json data/actualite.json data/actualites.json data/points-focaux.json data/themes.json actualite.html feed-actualite.xml index.html sitemap.xml feed-reseaux.xml data/reseaux.json assets/social/actualite climat.html quiz.html data/quiz.json data/climat.json data/climat-ia.json
             git add carrousel.json assets/social/carrousel 2>/dev/null || true
-            git add assets/social/meteo 2>/dev/null || true
+            git add assets/social/meteo data/meteo-pub.json 2>/dev/null || true
             if git diff --cached --quiet; then
               echo "Aucun changement — rien à committer."
               exit 0

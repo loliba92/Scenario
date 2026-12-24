@@ -634,6 +634,37 @@ def ajouter_carrousel(etat: dict, quand: dt.datetime, creneau: str | None) -> Pa
     return fichier
 
 
+METEO_JSON = ROOT / "data" / "meteo-pub.json"          # écrit par scripts/social/generate_meteo_pub.py au passage du soir
+DOSSIER_METEO = ROOT / "assets" / "social" / "meteo"
+
+
+def ajouter_meteo(etat: dict, quand: dt.datetime, creneau: str | None) -> Path | None:
+    """« La météo de l'actu » du soir : trois images publiées en carrousel. Make réutilise sa branche « Carrousel » : on écrit
+    carrousel.json et une entrée de cette rubrique. Pas le dimanche, réservé au carrousel de la semaine. Elle occupe une des
+    places du soir. Renvoie la première image, ou None."""
+    local = quand.astimezone(PARIS)
+    jour = local.date().isoformat()
+    if creneau != "soir" or local.weekday() == 6 or not METEO_JSON.exists():
+        return None
+    meteo = json.loads(METEO_JSON.read_text(encoding="utf-8"))
+    ident = f"meteo-{jour}"
+    images = [DOSSIER_METEO / f"{jour}-{n}.jpg" for n in (1, 2, 3)]
+    if meteo.get("date") != jour or any(e.get("id") == ident for e in etat.values()) or not all(f.exists() for f in images):
+        return None
+    urls = [f"{diff.SITE}assets/social/meteo/{f.name}" for f in images]
+    CARROUSEL_JSON.write_text(json.dumps({
+        "date": jour, "legende": f"{meteo['titre']}\n\n{meteo['texte']}\n\n👉 Lien en bio\u00a0: lesscenarios.fr", "titres": meteo["titres"],
+        "files": [{"media_type": "IMAGE", "image_url": u} for u in urls], "photos": [{"url": u, "type": "url"} for u in urls],
+    }, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    fichier = DOSSIER / f"{jour}-meteo.jpg"
+    DOSSIER.mkdir(parents=True, exist_ok=True)
+    fichier.write_bytes(images[0].read_bytes())
+    etat[fichier.name] = {"id": ident, "jour": jour, "vu": (quand - dt.timedelta(seconds=1)).isoformat(), "creneau": creneau,
+                          "titre": meteo["titre"], "texte": meteo["texte"], "categorie": RUBRIQUE_CARROUSEL,
+                          "lien": f"{diff.SITE}climat.html", "urls": []}
+    return fichier
+
+
 AGE_MAX_EDITION = dt.timedelta(hours=5)     # au-delà, l'édition est déjà publiée (Make ignore ce qui a plus de 6 h) : inutile de la remettre dans le flux
 
 
@@ -750,6 +781,7 @@ def main(donnees: dict | None = None, generer=None, creneau_force: str | None = 
     quand = maintenant()
     creneau = creneau_force or creneau_de(quand)
     carrousel = ajouter_carrousel(etat, quand, creneau)         # avant les actualités : il prend une des places du soir
+    ajouter_meteo(etat, quand, creneau)                        # idem
     images = generer_images(donnees, generer, etat, creneau) if creneau else []
     etat = mettre_a_jour_etat(etat, images, quand, creneau)
     ajoutee = ajouter_edition(etat, a.date_iso(donnees["genere_le"]).isoformat(), generer, quand=quand)
