@@ -585,9 +585,9 @@
    "variation": 21
   },
   "2026-12-24": {
-   "score": 38,
+   "score": 30,
    "etiquette": "Prudence",
-   "nb": 41,
+   "nb": 77,
    "cote": "off",
    "facteurs": [
     {
@@ -595,18 +595,18 @@
      "titre": "Kiev frappée par la Russie avant une trêve de Noël",
      "sens": "off",
      "facteur": "avis du modèle",
-     "part": 14
+     "part": 7
     },
     {
-     "id": "pantin-un-homme-defenestre-les-jumelles-de-3-mois-de-son-ex-",
-     "titre": "Un homme jette par la fenêtre les jumelles de trois mois de son ex-compagne à Pantin",
+     "id": "serbie-apres-les-explosions-moscou-et-les-occidentaux-en-riv",
+     "titre": "L'explosion d'une usine de TNT en Serbie fait 20 morts, la piste russe évoquée",
      "sens": "off",
      "facteur": "avis du modèle",
      "part": 5
     },
     {
-     "id": "china-reportedly-considering-rare-earth-export-ban-after-us-",
-     "titre": "La Chine envisagerait d'interdire l'exportation de terres rares après les restrictions américaines sur les puces",
+     "id": "at-least-31-dead-in-new-peru-mudslide-linked-to-el-ni-o",
+     "titre": "Une coulée de boue liée à El Niño fait 54 morts au Pérou",
      "sens": "off",
      "facteur": "avis du modèle",
      "part": 3
@@ -615,16 +615,16 @@
    "cotes": {
     "off": [
      "Kiev frappée par la Russie avant une trêve de Noël",
-     "Un homme jette par la fenêtre les jumelles de trois mois de son ex-compagne à Pantin",
-     "La Chine envisagerait d'interdire l'exportation de terres rares après les restrictions américaines sur les puces"
+     "L'explosion d'une usine de TNT en Serbie fait 20 morts, la piste russe évoquée",
+     "Une coulée de boue liée à El Niño fait 54 morts au Pérou"
     ],
     "on": [
+     "SpaceX réussit la double récupération de Starship et de son booster",
      "Les prix du pétrole chutent après que Trump a exclu une action militaire immédiate contre l'Iran",
-     "Droits de douane : la Chine et les États-Unis prolongent leur trêve commerciale jusqu'au 10 juillet",
-     "La diplomate guyanienne Catherine Pollard nommée secrétaire générale par intérim de l'ONU"
+     "Droits de douane : la Chine et les États-Unis prolongent leur trêve commerciale jusqu'au 10 juillet"
     ]
    },
-   "variation": 5
+   "variation": -3
   }
  }
 }

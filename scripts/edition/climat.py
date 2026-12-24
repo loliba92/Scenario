@@ -339,9 +339,32 @@ def charger(chemin: Path | None = None) -> dict:
         return {"version": 1, "jours": {}}
 
 
+def _instant(it: dict) -> dt.datetime | None:
+    try:
+        d = dt.datetime.fromisoformat(it.get("recent") or "")
+    except ValueError:
+        return None
+    return d if d.tzinfo else d.replace(tzinfo=dt.timezone.utc)
+
+
+def dernieres_24h(donnees: dict) -> list[dict]:
+    """Les actualités datées des 24 heures qui précèdent la plus récente (question du propriétaire, 24 décembre 2026 : par jour
+    calendaire, le matin ne reposait que sur la nuit et la France passait à 35°). Liste vide si les fiches n'ont pas d'heure."""
+    par_id = {it["id"]: it for j in sorted(donnees.get("jours") or {}) for it in donnees["jours"][j]}
+    datees = [(t, it) for it in par_id.values() if not it.get("incoherent") and not it.get("doublon_de") and (t := _instant(it))]
+    if not datees:
+        return []
+    fin = max(t for t, _ in datees)
+    return [it for t, it in datees if fin - t <= dt.timedelta(hours=24)]
+
+
 def _fenetre(donnees: dict, jour: str) -> list[dict]:
     """Les actualités du jour et des FENETRE_JOURS - 1 jours précédents, chacune une seule fois (la plus récemment vue), sans écartées ni doublons."""
     fin = dt.date.fromisoformat(jour)
+    if jour == donnees.get("genere_le"):         # le jour en cours : 24 heures glissantes ; les jours passés restent calendaires
+        recentes = dernieres_24h(donnees)
+        if recentes:
+            return recentes
     par_id: dict[str, dict] = {}
     for j in sorted(donnees["jours"]):
         try:

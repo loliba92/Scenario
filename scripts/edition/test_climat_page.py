@@ -99,6 +99,15 @@ class PlusTotTest(unittest.TestCase):
         self.assertIn("17 déc.", p._bloc_plus_tot(anciennes))
 
 
+class PeuDeSujetsTest(unittest.TestCase):
+    def test_un_domaine_peu_fourni_reste_proche_du_jour(self):
+        def f(sens):
+            return {"climat": {"sens": sens, "importance": 10, "force": 1}}
+        jour = [f("off")] * 20 + [f("on")] * 3
+        self.assertLess(p.score_domaine(jour[-3:], jour), 50)           # trois bonnes nouvelles ne font pas le grand soleil
+        self.assertGreater(p.score_domaine(jour[-3:], jour), p.score_domaine(jour[:3], jour))
+
+
 class FranceTest(unittest.TestCase):
     def test_un_sujet_francais_sort_de_l_international(self):
         self.assertTrue(p.concerne_france({"domaine": "international", "titre_fr": "Macron au Liban", "medias": ["BBC"]}))
