@@ -427,8 +427,22 @@ def fetch_source_full_text(url, timeout=12, max_chars=SOURCE_FETCH_MAX_CHARS):
         # directs — heuristique simple mais robuste sur la plupart des
         # sites d'actualité, jamais une vraie extraction "readability"
         # (pas de dépendance dédiée dans ce dépôt).
+        def blocs_de_texte(bloc):
+            """Paragraphes et éléments de liste, dans l'ordre. Sans les listes, un article « ce que propose X » était lu à 6 %
+            (LCP, 24 décembre 2026). Un élément fait surtout de liens est un menu ou un « Voir aussi » : écarté."""
+            gardes = []
+            for p in bloc.find_all(["p", "li"]):
+                texte = p.get_text(" ", strip=True)
+                if p.name == "p":
+                    if len(texte) > 40:  # écarte légendes/mentions courtes, pas du vrai contenu
+                        gardes.append(texte)
+                elif len(texte) > 20 and not p.find(["p", "li"]):
+                    if sum(len(a.get_text(" ", strip=True)) for a in p.find_all(["a", "button"])) < len(texte) / 2:
+                        gardes.append(f"- {texte}")
+            return gardes
+
         def longueur(bloc):
-            return sum(len(p.get_text(strip=True)) for p in bloc.find_all("p"))
+            return sum(len(x) for x in blocs_de_texte(bloc))
 
         # Le plus fourni des <article> : certaines pages (RTBF) commencent par des vignettes, elles aussi en <article>.
         container = max(soup.find_all("article"), key=longueur, default=None)
@@ -441,11 +455,7 @@ def fetch_source_full_text(url, timeout=12, max_chars=SOURCE_FETCH_MAX_CHARS):
             if best is not None and (container is None or best_len > longueur(container)):
                 container = best
             container = container or soup
-        paragraphs = [
-            p.get_text(" ", strip=True)
-            for p in container.find_all("p")
-            if len(p.get_text(strip=True)) > 40  # écarte légendes/mentions courtes, pas du vrai contenu
-        ]
+        paragraphs = blocs_de_texte(container)
         text = "\n\n".join(paragraphs).strip()
         if len(text) < 200:  # trop court pour être une vraie extraction utile
             return None
