@@ -34,9 +34,9 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "complet = file de sujets + page actualité (passage de 05:00) ; page = page actualité seulement (passages de 08:00, 13:00 et 18:00)"
+        description: "complet = file de sujets + page actualité (passage de 05:00) ; page = page actualité seulement (passages de 08:00, 13:00 et 18:00) ; buffer = envoyer seulement ce qui attend dans le flux réseaux, sans appel à un modèle"
         type: choice
-        options: [complet, page]
+        options: [complet, page, buffer]
         default: complet
 
 # Un seul passage à la fois : deux exécutions simultanées se disputeraient le push sur main.
@@ -63,6 +63,7 @@ jobs:
 
       # Images du flux « réseaux » (feed-reseaux.xml) : Chromium compose les images. Un échec ici ne bloque rien.
       - name: Installer Chromium (images du flux réseaux)
+        if: inputs.mode != 'buffer'
         run: |
           pip install playwright || true
           python3 -m playwright install --with-deps chromium || echo "Chromium non installé : les images réseaux seront ignorées."
@@ -70,6 +71,7 @@ jobs:
       # Article « Décryptage » : un par jour au plus, à partir de 11 h, publié seulement s'il passe tous les contrôles
       # (accord du propriétaire, 24 décembre 2026). Interrupteur : "actif" dans data/decryptage.json. Jamais bloquant.
       - name: Décryptage du jour
+        if: inputs.mode != 'buffer'
         continue-on-error: true
         timeout-minutes: 20
         env:
@@ -131,6 +133,7 @@ jobs:
       # appel OpenRouter à chaque conflit reste un coût largement
       # acceptable face au risque de recorrompre le fichier.
       - name: Chercher, committer et pousser (relance depuis zéro si le push est refusé)
+        if: inputs.mode != 'buffer'
         env:
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
         run: |
