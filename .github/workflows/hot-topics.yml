@@ -47,6 +47,7 @@ concurrency:
 permissions:
   contents: write
   issues: write
+  actions: write      # lancer reel-meteo.yml
 
 jobs:
   hot-topics:
@@ -195,6 +196,17 @@ jobs:
             git push origin main && exit 0
           done
           echo "Suivi Buffer non enregistré."
+
+      # Lundi, mercredi et vendredi soir : la météo en vidéo sur Instagram et Facebook (accord du propriétaire, 24 décembre 2026).
+      - name: Lancer le Reel météo
+        if: inputs.mode != 'buffer'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if python3 scripts/social/envoi_buffer.py --jour-de-reel; then
+            gh workflow run reel-meteo.yml --repo "${{ github.repository }}" --ref main -f envoi_direct=true
+          fi
 
       - name: Créer une issue récapitulative si des sujets ont été ajoutés
         env:

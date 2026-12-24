@@ -1,6 +1,7 @@
 name: Reel météo
 
-# Vidéo de 30 secondes « La météo de l'actu ». En deux temps, toujours à la main :
+# Vidéo de 30 secondes « La météo de l'actu ». Lundi, mercredi et vendredi soir, hot-topics.yml le lance avec « envoi_direct ».
+# À la main, en deux temps :
 #   1. sans « fabrique » : la vidéo est fabriquée et gardée en pièce jointe du passage, rien n'est envoyé ;
 #   2. avec « fabrique » (le numéro du premier passage, une fois la vidéo contrôlée) : ce fichier-là part vers Buffer.
 # Aucun modèle n'est appelé : le passage ne coûte rien sur OpenRouter.
@@ -12,6 +13,10 @@ on:
         description: "Numéro du passage qui a fabriqué la vidéo à envoyer (vide : fabriquer sans envoyer)"
         type: string
         default: ''
+      envoi_direct:
+        description: "Fabriquer et envoyer dans la foulée"
+        type: boolean
+        default: false
       heure:
         description: "Heure de publication, heure de Paris (HH:MM)"
         type: string
@@ -58,7 +63,7 @@ jobs:
           run-id: ${{ inputs.fabrique }}
           github-token: ${{ github.token }}
       - name: Envoyer à Buffer
-        if: inputs.fabrique != ''
+        if: inputs.fabrique != '' || inputs.envoi_direct
         env:
           BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
           HEURE: ${{ inputs.heure }}
@@ -78,3 +83,13 @@ jobs:
           done
           echo "Suivi non enregistré." >&2
           exit 1
+
+      - name: Signaler un échec sur le tableau de bord
+        if: failure()
+        run: |
+          git config user.name "scenario-topics-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git fetch origin main && git reset --hard origin/main
+          python3 scripts/edition/alertes_pipeline.py "Reel météo"
+          git add data/alertes-pipeline.json
+          git diff --cached --quiet || { git commit -m "[reseaux] alerte Reel météo" && git push origin main; }

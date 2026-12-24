@@ -29,11 +29,15 @@ from zoneinfo import ZoneInfo
 ROOT = Path(__file__).resolve().parents[2]
 FLUX = ROOT / "feed-reseaux.xml"
 ETAT = ROOT / "data" / "buffer.json"
+FICHES = ROOT / "data" / "reseaux.json"
 CARROUSEL = ROOT / "carrousel.json"
 SITE = "https://lesscenarios.fr/"
 PARIS = ZoneInfo("Europe/Paris")
 HEURES = [(9, 0), (10, 0), (11, 0), (12, 0), (13, 0), (14, 0), (15, 0), (15, 30), (16, 0), (17, 0), (18, 0), (19, 7), (20, 0),
           (21, 0), (22, 0)]      # édition, 11 actualités, météo et décryptage doivent tenir
+DEMI_HEURES = [(h, 30) for h in range(9, 23) if (h, 30) not in HEURES and h != 19]      # Threads seul (19 h 30 : le Reel)
+CRENEAUX_CALMES = ("matin", "midi", "soir")      # Instagram et Facebook : la première actualité de ces trois passages seulement
+JOURS_REEL = (0, 2, 4)                           # lundi, mercredi, vendredi : la météo y est en vidéo, le carrousel va sur Threads
 MARGE = dt.timedelta(minutes=5)
 RESEAUX = ("facebook", "threads", "instagram")
 METADONNEES = {"facebook": {"facebook": {"type": "post"}}, "instagram": {"instagram": {"type": "post", "shouldShareToFeed": True}}}
@@ -86,10 +90,20 @@ def images(e: dict) -> list[Path]:
     return fichiers if fichiers and len(fichiers) == len(urls) and all(f.is_file() for f in fichiers) else []
 
 
-def prochaine_heure(maintenant: dt.datetime, prises: set[str]) -> str | None:
+def reseaux_de(fiche: dict, jour: dt.date) -> tuple[str, ...]:
+    """Les réseaux où va une entrée. Threads reçoit tout ; Instagram et Facebook environ six publications par jour, pour ne pas
+    lasser les abonnés (accord du propriétaire, 24 décembre 2026) : le scénario, le décryptage, la météo et trois actualités."""
+    if str(fiche.get("id", "")).startswith("meteo-"):
+        return ("threads",) if jour.weekday() in JOURS_REEL else RESEAUX
+    if "rang" in fiche and (fiche["rang"] > 0 or fiche.get("creneau") not in CRENEAUX_CALMES):
+        return ("threads",)
+    return RESEAUX
+
+
+def prochaine_heure(maintenant: dt.datetime, prises: set[str], heures: list = HEURES) -> str | None:
     """La première heure de publication libre aujourd'hui (heure de Paris), en UTC ; None s'il n'y en a plus."""
     local = maintenant.astimezone(PARIS)
-    for h, m in HEURES:
+    for h, m in heures:
         quand = local.replace(hour=h, minute=m, second=0, microsecond=0)
         iso = quand.astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
         if quand - local >= MARGE and iso not in prises:
@@ -143,7 +157,7 @@ class Buffer:
         return rep["post"]["id"]
 
 
-def envoyer(etat: dict, liste: list[dict], buffer, maintenant: dt.datetime) -> int:
+def envoyer(etat: dict, liste: list[dict], buffer, maintenant: dt.datetime, fiches: dict | None = None) -> int:
     """Programme ce qui ne l'est pas encore. Un réseau refusé est retenté au passage suivant ; l'heure n'est retenue qu'après un
     envoi réussi, et un réseau déconnecté ne retient rien. Les soucis sont notés dans « erreurs ». Renvoie le nombre d'envois."""
     jour = maintenant.astimezone(PARIS).date()
@@ -151,8 +165,11 @@ def envoyer(etat: dict, liste: list[dict], buffer, maintenant: dt.datetime) -> i
     etat.setdefault("depuis", depuis.isoformat())
     envois = etat.setdefault("envois", {})
     etat["erreurs"] = []
+    fiche_de = lambda e: (fiches or {}).get(e["guid"].removeprefix("reseaux-"), {})
+    permis = {e["guid"]: reseaux_de(fiche_de(e), jour) for e in liste}
     nouvelles = [e for e in liste if e["quand"] >= depuis and e["quand"].astimezone(PARIS).date() == jour
-                 and len(envois.get(e["guid"], {}).get("reseaux", {})) < len(RESEAUX)]
+                 and any(r not in envois.get(e["guid"], {}).get("reseaux", {}) for r in permis[e["guid"]])]
+    nouvelles.sort(key=lambda e: (len(permis[e["guid"]]) == 1, e["quand"], fiche_de(e).get("rang", 0)))      # d'abord ce qui va partout
     if not nouvelles:
         return 0
     org, canaux = buffer.canaux()
@@ -160,12 +177,13 @@ def envoyer(etat: dict, liste: list[dict], buffer, maintenant: dt.datetime) -> i
     for e in nouvelles:
         fiche = envois.get(e["guid"], {})
         partis = dict(fiche.get("reseaux", {}))
-        manquants = [r for r in canaux if r not in partis]
+        manquants = [r for r in canaux if r in permis[e["guid"]] and r not in partis]
         if not manquants:
             continue
         quand = fiche.get("quand")
         if not quand or dt.datetime.fromisoformat(quand.replace("Z", "+00:00")) - maintenant < MARGE:
-            quand = prochaine_heure(maintenant, {f["quand"] for f in envois.values()})
+            quand = prochaine_heure(maintenant, {f["quand"] for f in envois.values()},
+                                    HEURES if len(permis[e["guid"]]) > 1 else sorted(HEURES + DEMI_HEURES))
         fichiers = images(e)
         if not quand or not fichiers:
             erreurs.append(f"non envoyée ({'plus d’heure libre' if not quand else 'image absente'}) : {e['titre']}"[:200])
@@ -253,7 +271,7 @@ def main() -> int:
             raise RuntimeError("clé BUFFER_API_KEY absente")
         buffer = Buffer(cle)
         if etat.get("actif"):
-            print(f"Buffer : {envoyer(etat, entrees(FLUX.read_text(encoding='utf-8')), buffer, maintenant)} envoi(s) programmé(s)")
+            print(f"Buffer : {envoyer(etat, entrees(FLUX.read_text(encoding='utf-8')), buffer, maintenant, json.loads(FICHES.read_text(encoding='utf-8')))} envoi(s) programmé(s)")
             minuit = maintenant.astimezone(PARIS).replace(hour=0, minute=0, second=0)
             suivre(etat, buffer.publications(buffer.canaux()[0], minuit), maintenant)
         else:
@@ -282,4 +300,8 @@ def main_reel(arguments: list[str]) -> int:
 
 
 if __name__ == "__main__":
+    if "--jour-de-reel" in sys.argv:         # code 0 : un Reel est prévu ce soir (hot-topics.yml)
+        soir = dt.datetime.now(PARIS)
+        actif = json.loads(ETAT.read_text(encoding="utf-8")).get("actif")
+        sys.exit(0 if actif and soir.weekday() in JOURS_REEL and 17 <= soir.hour < 21 else 1)
     sys.exit(main_reel(sys.argv[1:]) if "--reel" in sys.argv else main())
