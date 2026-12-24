@@ -348,7 +348,7 @@ def _poids(it: dict) -> int:
 
 MIN_FRANCE = 3
 # Ce qui concerne la France : un mot du titre ou du résumé, ou un sujet de politique / d'économie repris par la seule presse de France.
-FRANCE = veille_flux.FRANCE          # même définition que la sélection des sujets (places réservées à la France)
+FRANCE = veille_flux.PARLE_DE_FRANCE          # même définition que la sélection des sujets (places réservées à la France)
 PRESSE_DE_FRANCE = frozenset(("le monde", "france info", "franceinfo", "libération", "le figaro", "20 minutes", "france culture", "bfm", "bfm tv",
                               "le nouvel obs", "la tribune", "télérama", "l'express", "vie-publique", "challenges", "lcp", "les echos",
                               "ouest-france", "public sénat", "la croix", "le point", "mediapart"))

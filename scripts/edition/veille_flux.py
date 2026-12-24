@@ -377,7 +377,7 @@ def retenable(g):
 # points de « diversité de pays » : sans ces places, il restait dehors.
 PLACES_FRANCE = 20
 SCORE_MIN_FRANCE = 45
-FRANCE = re.compile(r"\b(?:France|[Ff]rançais(?:e|es)?|Paris(?:ien\w*)?|Macron|Matignon|Élysée|Assemblée nationale|Lecornu|Marseille|Lyon|Toulouse|"
+PARLE_DE_FRANCE = re.compile(r"\b(?:France|[Ff]rançais(?:e|es)?|Paris(?:ien\w*)?|Macron|Matignon|Élysée|Assemblée nationale|Lecornu|Marseille|Lyon|Toulouse|"
                     r"Nantes|Lille|Bordeaux|Strasbourg|Corse|Bretagne|Mayotte|Guadeloupe|Martinique|Guyane|La Réunion|Nouvelle-Calédonie|SNCF|EDF|"
                     r"Le Pen|Mélenchon|Bardella|LFI|Bercy|[Pp]résidentielle 2027|Glucksmann|Retailleau|Attal|Édouard Philippe|Darmanin|Wauquiez|"
                     r"Ruffin|Zemmour|Bayrou|Hollande|Sarkozy|Lisnard|Barrot|préfecture|préfet)\b")
@@ -387,7 +387,7 @@ def concerne_la_france(groupe):
     """Sujet français repris par au moins deux médias (ni culture ni sport, que la météo « France » ne compte pas)."""
     if len(groupe["medias"]) < 2 or groupe.get("registres_probables", [])[:1] in (["culture"], ["sport"]):
         return False
-    return bool(FRANCE.search(f'{groupe["titre"]} {groupe["articles"][0].get("resume") or ""}'))
+    return bool(PARLE_DE_FRANCE.search(f'{groupe["titre"]} {groupe["articles"][0].get("resume") or ""}'))
 
 
 def places_france(classes, limite, places):
