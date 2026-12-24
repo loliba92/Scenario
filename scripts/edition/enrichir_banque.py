@@ -65,18 +65,18 @@ class Sature(Exception):
     """Wikimedia demande de lever le pied : on s'arrête là pour aujourd'hui, ce qui est déjà trouvé est gardé."""
 
 
-def appel(hote: str, parametres: dict) -> dict:
-    """Une question à Wikipédia, Commons ou Wikidata, posée calmement : l'attente demandée par le site est respectée, trois essais au plus."""
+def appel(hote: str, parametres: dict, essais: int = 3) -> dict:
+    """Une question à Wikipédia, Commons ou Wikidata, posée calmement : l'attente demandée par le site est respectée."""
     url = f"https://{hote}/w/api.php?" + urllib.parse.urlencode({"format": "json", "formatversion": 2, "maxlag": 5, **parametres})
     raison, attente = "", 1.5
-    for _ in range(3):
+    for n in range(essais):
         time.sleep(attente)
         try:
             with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": UA}), timeout=25) as f:
                 rep = json.load(f)
             if "error" not in rep:
                 return rep
-            raison, attente = rep["error"].get("code", "erreur"), 6
+            raison, attente = rep["error"].get("code", "erreur"), 8 * (n + 1)
         except urllib.error.HTTPError as err:
             demandee = err.headers.get("Retry-After") or ""
             raison, attente = f"HTTP {err.code}", min(60, max(10, int(demandee) if demandee.isdigit() else 20))
@@ -168,11 +168,22 @@ def themes_a_servir(titres: list[str], banque: dict, themes: dict) -> list[str]:
 
 def photos_de_theme(recherches: list[str], interroger=appel) -> list[list[str]]:
     """Pour chaque recherche, les fichiers possibles, du plus pertinent au moins pertinent."""
-    listes = []
+    listes, refusees, raison = [], 0, None
     for q in recherches:
-        rep = interroger("commons.wikimedia.org", {"action": "query", "list": "search", "srnamespace": 6, "srlimit": 25, "srsearch": f"{q} {QUALITE}"})
-        noms = [x["title"].split(":", 1)[1] for x in (rep.get("query") or {}).get("search") or []]
+        noms = []
+        for question in ({"list": "categorymembers", "cmtype": "file", "cmlimit": 60, "cmtitle": f"Category:Quality images of {q}"},
+                         {"list": "search", "srnamespace": 6, "srlimit": 25, "srsearch": f"{q} {QUALITE}"}):
+            if len(noms) >= 8:                 # la catégorie suffit : le moteur de recherche, souvent saturé, n'est pas dérangé
+                break
+            try:
+                rep = (interroger("commons.wikimedia.org", {"action": "query", **question}).get("query") or {}).get(question["list"]) or []
+                noms += [x["title"].split(":", 1)[1] for x in rep]
+            except Sature as err:
+                refusees, raison = refusees + 1, err
+                print(f"  recherche « {q} » refusée ({err})")
         listes.append([f for f in noms if re.search(r"\.jpe?g$", f, re.I) and not ECARTES_THEME.search(f.replace("_", " "))])
+    if raison and not any(listes):
+        raise raison
     return listes
 
 
@@ -203,12 +214,19 @@ def passe_partout(im, theme: str) -> bool | None:
 def enrichir_themes(banque: dict, refus: dict, titres: list[str], themes: dict, dossier: Path, interroger=appel, lire_image=None, juger=passe_partout,
                     maxi: int = PHOTOS_PAR_THEME) -> int:
     from PIL import Image, ImageOps
-    n, annee = 0, dt.date.today().year
+    n, annee, echecs = 0, dt.date.today().year, 0
     for nom in themes_a_servir(titres, banque, themes):
         fiche = banque.setdefault(nom, {"type": "theme", "photos": []})
         fiche.update({k: v for k, v in themes[nom].items() if k != "recherches"})
         connues = {urllib.parse.unquote(p["origine"]) for p in fiche["photos"]}
-        listes = photos_de_theme(themes[nom]["recherches"], interroger)
+        try:
+            listes = photos_de_theme(themes[nom]["recherches"], interroger)
+            echecs = 0
+        except Sature:
+            echecs += 1
+            if echecs == 3:                    # trois thèmes de suite sans réponse : on n'insiste pas
+                raise
+            continue
         ordre = [f for rang in range(25) for liste in listes for f in liste[rang:rang + 1] if f not in refus]      # une photo de chaque recherche, à tour de rôle
         infos = {f["nom"]: f for f in fiches(list(dict.fromkeys(ordre))[:40], interroger)}
         print(f"{nom} : {len(infos)} photo(s) à examiner")
