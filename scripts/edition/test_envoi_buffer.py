@@ -52,6 +52,24 @@ class EnvoiTest(unittest.TestCase):
         self.assertEqual(etat["envois"]["a"]["quand"], heure)
         self.assertIn("threads", etat["erreurs"][0])
 
+    def test_instagram_et_facebook_ralentissent_threads_garde_tout(self):
+        jeudi, vendredi = dt.date(2026, 12, 24), dt.date(2026, 12, 25)
+        self.assertEqual(b.reseaux_de({"creneau": "soir", "rang": 0}, jeudi), b.RESEAUX)
+        for fiche in ({"creneau": "soir", "rang": 1}, {"creneau": "apres-midi", "rang": 0}):
+            self.assertEqual(b.reseaux_de(fiche, jeudi), ("threads",))
+        self.assertEqual(b.reseaux_de({"creneau": "decryptage"}, jeudi), b.RESEAUX)
+        self.assertEqual(b.reseaux_de({"id": "meteo-x", "creneau": "soir"}, jeudi), b.RESEAUX)
+        self.assertEqual(b.reseaux_de({"id": "meteo-x", "creneau": "soir"}, vendredi), ("threads",))
+
+    def test_une_actualite_reservee_a_threads_ne_part_que_la_et_apres(self):
+        etat, faux = {"depuis": self.MATIN.isoformat()}, FauxBuffer()
+        liste = [self.entree("reseaux-a", self.MATIN), self.entree("reseaux-b", self.MATIN)]
+        fiches = {"a": {"creneau": "matin", "rang": 1}, "b": {"creneau": "matin", "rang": 0}}
+        self.assertEqual(b.envoyer(etat, liste, faux, self.MATIN, fiches), 4)
+        self.assertEqual(etat["envois"]["reseaux-b"]["quand"], "2026-12-24T08:00:00Z")
+        self.assertEqual(etat["envois"]["reseaux-a"]["reseaux"], {"threads": "threads-1"})
+        self.assertEqual(b.envoyer(etat, liste, faux, self.MATIN, fiches), 0)
+
     def test_le_reel_part_une_seule_fois_sur_deux_reseaux(self):
         import json
         import tempfile

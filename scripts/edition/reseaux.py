@@ -805,8 +805,9 @@ def maintenant() -> dt.datetime:
 
 def mettre_a_jour_etat(etat: dict, images: list[tuple[str, dict, Path]], quand: dt.datetime, creneau: str | None = None) -> dict:
     """Date d'entrée dans le flux : la première fois qu'on voit l'image. Ne change plus ensuite."""
-    for jour, it, fichier in images:
-        e = etat.setdefault(fichier.name, {"id": it["id"], "jour": jour, "vu": quand.isoformat(), "creneau": creneau})
+    for jour, it, fichier in images:            # de la plus importante à la moins importante
+        rang = sum(1 for x in etat.values() if x.get("jour") == jour and x.get("creneau") == creneau and "rang" in x)
+        e = etat.setdefault(fichier.name, {"id": it["id"], "jour": jour, "vu": quand.isoformat(), "creneau": creneau, "rang": rang})
         if "titre" not in e:
             e.update(fiche_de(it))
     return etat
