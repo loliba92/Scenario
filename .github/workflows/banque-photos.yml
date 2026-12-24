@@ -1,0 +1,55 @@
+name: Banque de photos
+
+# Ajoute chaque jour quelques photos libres de Wikimedia Commons à la banque (règles : docs/banque-photos.md).
+# Aucun modèle n'est appelé : le passage ne coûte rien. Un site saturé n'est pas une panne : on réessaie le lendemain.
+
+on:
+  schedule:
+    - cron: '41 9 * * *'        # 10 h 41 à Paris l'hiver, 11 h 41 l'été : loin des passages de hot-topics.yml
+  workflow_dispatch:
+    inputs:
+      essai:
+        description: "Essai : montrer les photos trouvées (pièce jointe) sans les ajouter"
+        type: boolean
+        default: true
+
+# hot-topics.yml écrit aussi dans la banque (rotation des photos) : jamais en même temps.
+concurrency:
+  group: hot-topics
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  enrichir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pillow numpy "opencv-python-headless<4.12"
+      - name: Chercher et contrôler les photos
+        env:
+          ESSAI: ${{ inputs.essai }}
+        run: |
+          if [ "$ESSAI" = "true" ]; then python3 scripts/edition/enrichir_banque.py --essai; else python3 scripts/edition/enrichir_banque.py; fi
+      - uses: actions/upload-artifact@v4
+        if: inputs.essai
+        with:
+          name: photos
+          path: /tmp/banque-essai
+          if-no-files-found: ignore
+          retention-days: 7
+      - name: Enregistrer
+        if: ${{ !inputs.essai }}
+        run: |
+          git config user.name "scenario-topics-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add assets/banque data/banque-photos.json data/banque-refus.json
+          git diff --cached --quiet && { echo "Rien de nouveau aujourd'hui."; exit 0; }
+          git commit -m "[banque] photos libres du jour"
+          for i in 1 2 3; do git push origin HEAD:main && exit 0; git pull --rebase origin main; done
+          exit 1
