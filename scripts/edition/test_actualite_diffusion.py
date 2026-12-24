@@ -26,7 +26,7 @@ class AccueilTest(unittest.TestCase):
         bloc = d.bloc_accueil(donnees(item("a", 1), item("b", 5, "politique-institutions"), item("c", 4, "sport"), item("e", 3, "economie-entreprises"),
                                       item("f", 3, "culture-divertissement"), item("g", 2, "tech-numerique")))
         self.assertEqual(bloc.count("<li>"), 3)
-        for attendu in ("n-b", "n-c", "n-e", "ach-resume", "Tout voir", "les 3 du jour", "<ol"):
+        for attendu in ("n-b", "n-c", "n-e", "ach-resume", "Toute l’actualité →", "les 3 du jour", "<ol"):
             self.assertIn(attendu, bloc)
         for absent in ("n-a", "n-f", "n-g"):
             self.assertNotIn(absent, bloc)
@@ -107,7 +107,7 @@ class AccueilTest(unittest.TestCase):
         self.assertIn('id="actualite-accueil"', bloc)
         self.assertIn('aria-labelledby="t-ac"', bloc)
         self.assertIn("les 3 du jour", bloc)
-        self.assertEqual(bloc.count("Tout voir"), 1)
+        self.assertEqual(bloc.count("Toute l’actualité →"), 1)
 
     def test_jamais_plus_de_trois(self):
         dom = ["international", "sport", "economie-entreprises", "culture-divertissement", "tech-numerique", "politique-institutions"]

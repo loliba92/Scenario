@@ -59,10 +59,10 @@
       "html.has-bottom-nav .gs-banner{bottom:calc(84px + env(safe-area-inset-bottom,0px))}" +
       ".gs-banner svg{flex:none;width:15px;height:15px;color:var(--gold,#c9a24a)}" +
       ".gs-banner .gs-text{flex:1;min-width:0}" +
-      ".gs-banner .gs-add{flex:none;padding:5px 12px;border:1px solid var(--gold,#c9a24a);border-radius:100px;" +
+      ".gs-banner .gs-add{flex:none;padding:12px 14px;border:1px solid var(--gold,#c9a24a);border-radius:100px;" +
       "color:var(--gold,#c9a24a);text-decoration:none;font-size:.78rem;white-space:nowrap}" +
       ".gs-banner .gs-add:hover{background:var(--gold,#c9a24a);color:var(--ink,#0f141a)}" +
-      ".gs-banner .gs-close{flex:none;width:26px;height:26px;border:0;border-radius:50%;background:none;" +
+      ".gs-banner .gs-close{flex:none;width:44px;height:44px;border:0;border-radius:50%;background:none;" +
       "color:var(--paper-dim,#b4b2a6);font-size:1.1rem;line-height:1;cursor:pointer}" +
       ".gs-banner .gs-close:hover{color:var(--paper,#e9e6dc)}" +
       "@media (prefers-reduced-motion:reduce){.gs-banner{transition:none}}" +
@@ -134,7 +134,16 @@
 
   function init() {
     if (SKIP_PAGES.test(window.location.pathname) || isStandalone() || hidden()) return;
-    setTimeout(function () { tryShow(0); }, SHOW_DELAY_MS);
+    // Après quelques secondes ET un écran de défilement : jamais par-dessus ce que le lecteur vient d'ouvrir.
+    setTimeout(function () {
+      function pret() {
+        if (window.scrollY < window.innerHeight) return;
+        window.removeEventListener("scroll", pret);
+        tryShow(0);
+      }
+      window.addEventListener("scroll", pret, { passive: true });
+      pret();
+    }, SHOW_DELAY_MS);
   }
 
   if (document.readyState === "loading") {

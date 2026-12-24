@@ -40,7 +40,7 @@ class TestBlocs(unittest.TestCase):
         self.assertIn('style="width:50%"', h)
         self.assertIn("50&nbsp;%", h)
         self.assertIn('href="archives/2026-12-06.html"', h)
-        self.assertIn('class="hs-dom" href="themes/', h)
+        self.assertIn('class="hs-meth" href="le-projet.html#probabilite"', h)
         self.assertIn("Lire le scénario", h)
         self.assertIn('class="hs-spot" href="https://open.spotify.com/show/1eycE00I2egdNO50oqeDFQ"', h)
         self.assertIn("Écouter sur Spotify", h)
@@ -50,7 +50,6 @@ class TestBlocs(unittest.TestCase):
         h = b.build_dernier_scenario(a)
         self.assertNotIn("hs-sc", h)
         self.assertNotIn("hs-q", h)
-        self.assertNotIn("hs-dom", h)
 
     def test_duo_garde_les_reperes(self):
         h = b.build_duo("", "")
@@ -128,10 +127,6 @@ class TestDetailsDesBlocs(unittest.TestCase):
         self.assertNotIn(" · ", h.split('class="hp-m">')[1].split("</span>")[0])
         self.assertIn('loading="lazy"', h)
 
-    def test_domaine_inconnu_sans_lien(self):
-        h = b.build_dernier_scenario(dict(ARTICLE, domain="Domaine inconnu"), theme_link_base="themes/")
-        self.assertNotIn("hs-dom", h)
-
     def test_ancres_sous_l_en_tete_collant(self):
         css = (Path(b.__file__).resolve().parent / "accueil_editorial.css").read_text(encoding="utf-8")
         self.assertIn("scroll-margin-top:124px", css)
@@ -150,7 +145,7 @@ class TestAccueilAssemble(unittest.TestCase):
 
     def test_ordre_des_sections(self):
         p = self.page
-        positions = [p.index(x) for x in ('id="dernier-scenario"', 'class="home-duo"', 'id="themes-accueil"', 'id="matieres"', 'id="dernieres-editions"')]
+        positions = [p.index(x) for x in ('id="dernier-scenario"', 'id="themes-accueil"', 'class="home-duo"', 'class="home-jeux"', 'id="dernieres-editions"', 'id="matieres"')]
         self.assertEqual(positions, sorted(positions))
 
     def test_actualite_avant_signaux_dans_le_duo(self):
@@ -169,13 +164,11 @@ class TestAccueilAssemble(unittest.TestCase):
         self.assertEqual(prec.count("<li>"), 4)
         self.assertNotIn("archives/2026-12-07.html", prec)
 
-    def test_lien_vers_tous_les_scenarios_du_theme(self):
-        """Le lien sous le dernier scénario parle de scénarios (pas de « sujets ») et reprend le nom officiel du thème."""
-        h = b.build_dernier_scenario(dict(ARTICLE, domain="Politique Institutions"), theme_link_base="themes/")
-        self.assertIn("Tous les scénarios «&nbsp;Politique & institutions&nbsp;»", h)
-        self.assertIn('href="themes/politique-institutions.html"', h)
-        h2 = b.build_dernier_scenario(dict(ARTICLE, domain="Politique & institutions"), theme_link_base="themes/")
-        self.assertIn('href="themes/politique-institutions.html"', h2)
+    def test_lien_vers_la_methode(self):
+        """Sous le dernier scénario : d'où viennent les pourcentages. Les matières ont déjà leur rangée plus bas."""
+        h = b.build_dernier_scenario(ARTICLE, theme_link_base="themes/")
+        self.assertIn('class="hs-meth" href="le-projet.html#probabilite"', h)
+        self.assertNotIn("themes/", h)
 
     def test_style_present(self):
         self.assertIn("<style", self.page)

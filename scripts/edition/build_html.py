@@ -804,23 +804,22 @@ _SHARE_BLOCK = """<section class="share-block" id="nous-suivre">
   <div class="wrap">
     <p class="section-label">Restez connecté</p>
     <h2 class="section-title">Votez avant le résultat, suivez-nous partout</h2>
-    <p>Chaque jour, un sondage sur notre canal Telegram : votez pour le scénario que vous jugez le plus probable avant même de découvrir nos probabilités.</p>
-    <p>Suivez-nous aussi sur tous nos réseaux :</p>
-    <div class="share-row">
+    <p>Chaque jour, un sondage sur notre canal Telegram&nbsp;: votez avant de découvrir nos probabilités.</p>
+    <div class="share-row share-abo">
+      <a class="btn-outline" href="newsletter.html"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="1.5"/><path d="M4.5 7 12 12.5 19.5 7"/></svg> Newsletter</a>
+      <button type="button" id="onesignal-subscribe-btn" class="onesignal-subscribe-btn btn-outline"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 10.5a6 6 0 0 1 12 0c0 3.2 1 4.7 1.5 5.3H4.5C5 15.2 6 13.7 6 10.5Z"/><path d="M10.3 18.5a1.8 1.8 0 0 0 3.4 0"/></svg> <span class="btn-label">Activer les notifications</span></button>
+      <a class="follow-btn" href="https://google.com/preferences/source?q=lesscenarios.fr" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.5 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"></path></svg> Source préférée Google</a>
+    </div>
+    <div class="share-row share-reseaux">
       <a class="follow-btn" href="https://x.com/scenario_fr" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="4" x2="20" y2="20"></line><line x1="20" y1="4" x2="4" y2="20"></line></svg> X</a>
       <a class="follow-btn" href="https://bsky.app/profile/scenario-actu.bsky.social" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M3.468 1.948C5.303 3.325 7.276 6.118 8 7.616c.725-1.498 2.698-4.29 4.532-5.668C13.855.955 16 .186 16 2.632c0 .489-.28 4.105-.444 4.692-.572 2.04-2.653 2.561-4.504 2.246 3.236.551 4.06 2.375 2.281 4.2-3.376 3.464-4.852-.87-5.23-1.98-.07-.204-.103-.3-.103-.218 0-.081-.033.014-.102.218-.379 1.11-1.855 5.444-5.231 1.98-1.778-1.825-.955-3.65 2.28-4.2-1.85.315-3.932-.205-4.503-2.246C.28 6.737 0 3.12 0 2.632 0 .186 2.145.955 3.468 1.948"></path></svg> Bluesky</a>
       <a class="follow-btn" href="https://www.linkedin.com/company/136694258/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="4" fill="none" stroke="currentColor" stroke-width="1.6"></rect><circle cx="7.7" cy="7.6" r="1.3" fill="currentColor"></circle><line x1="7.7" y1="10.6" x2="7.7" y2="17.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></line><path d="M11.6 17.3v-4.2c0-1.5 1-2.4 2.3-2.4s2.3.9 2.3 2.4v4.2M11.6 10.6v.1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg> LinkedIn</a>
-      <a class="follow-btn" href="https://www.facebook.com/share/1DZVhe3KtR/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg> Facebook</a>
+      <a class="follow-btn" href="https://www.facebook.com/share/1DZVhe3KtR/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M14 8.5V6.8c0-.8.3-1.3 1.4-1.3H17V2.6C16.6 2.5 15.6 2.4 14.6 2.4c-2.6 0-4.1 1.5-4.1 4.1v2H7.7v3.2h2.8v9.9H14v-9.9h2.6l.5-3.2z"/></svg> Facebook</a>
       <a class="follow-btn" href="https://www.instagram.com/scenarios.actu/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg> Instagram</a>
       <a class="follow-btn" href="https://t.me/scenario_fr" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M2 12l19-9-7 19-3-7-6-3z"/></svg> Telegram</a>
       <a class="follow-btn" href="https://open.spotify.com/show/1eycE00I2egdNO50oqeDFQ" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M6.8 9.4c3.6-1 7.4-.7 10.6 1"></path><path d="M7.4 12.6c3-.8 6-.5 8.6.9"></path><path d="M8 15.6c2.4-.6 4.7-.4 6.6.7"></path></svg> Spotify</a>
-      <a class="follow-btn" href="https://google.com/preferences/source?q=lesscenarios.fr" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.5 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"></path></svg> Source préférée Google</a>
     </div>
-    <div class="share-row" style="margin-top:14px">
-      <button type="button" id="onesignal-subscribe-btn" class="onesignal-subscribe-btn btn-outline"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 10.5a6 6 0 0 1 12 0c0 3.2 1 4.7 1.5 5.3H4.5C5 15.2 6 13.7 6 10.5Z"/><path d="M10.3 18.5a1.8 1.8 0 0 0 3.4 0"/></svg> <span class="btn-label">Activer les notifications</span></button>
-      <a class="btn-outline" href="newsletter.html"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="1.5"/><path d="M4.5 7 12 12.5 19.5 7"/></svg> Newsletter</a>
-      <a class="btn-outline" href="https://buymeacoffee.com/scenario" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9h11v6a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4Z"/><path d="M16 10.5h1.5a2 2 0 0 1 0 4H16"/><path d="M8.5 4.5c-.6.7-.6 1.3 0 2M12 4.5c-.6.7-.6 1.3 0 2"/></svg> Nous offrir un café</a>
-    </div>
+    <p class="share-cafe"><a href="https://buymeacoffee.com/scenario" target="_blank" rel="noopener noreferrer">Nous offrir un café</a></p>
   </div>
 </section>"""
 
@@ -1244,6 +1243,7 @@ def fr_typo(text, lang="fr"):
 # clés sur la valeur brute, jamais sur ce libellé.
 DOMAIN_DISPLAY = {
     "Economie Mondiale": "Économie",
+    "Geopolitique": "Géopolitique",
 }
 
 
@@ -1367,12 +1367,7 @@ def build_dernier_scenario(article, theme_link_base=None):
             f'<span class="hs-p">{sc["pct"]}&nbsp;%</span><span class="hs-t">{fr_typo(sc["titre"])}</span></li>'
             for sc in article["scenarios"])
         barres = f'\n      <ul class="hs-sc" aria-label="Les trois scénarios et leur probabilité">{lignes}</ul>'
-    domaine = ""
-    if theme_link_base and article.get("domain"):
-        slug = theme_slug_du_domaine(article["domain"])
-        if slug:
-            nom = THEME_SLUG_LABELS.get(slug) or display_domain(article["domain"])
-            domaine = f'\n      <a class="hs-dom" href="{theme_link_base}{slug}.html">Tous les scénarios «&nbsp;{nom}&nbsp;»</a>'
+    domaine = '\n      <a class="hs-meth" href="le-projet.html#probabilite">Comment nous estimons ces probabilités</a>'
     return f'''<section class="featured-article" id="dernier-scenario">
   <div class="wrap hs-une">
     <a class="hs-img" href="{lien}" tabindex="-1" aria-hidden="true"><img src="{article["image_url"]}" alt="" fetchpriority="high"></a>
@@ -1398,6 +1393,7 @@ def build_duo(bloc_actualite, bloc_signaux):
 </div>
 <div class="home-duo-col">
 {droite}
+{HOME_JEUX}
 </div>
   </div>
 </section>'''
@@ -1409,11 +1405,11 @@ def build_precedents(articles):
         return ""
     cartes = "".join(
         f'''<li><a href="archives/{a.get("edition_id", a["date_str"])}.html"><img src="{a["image_url"]}" alt="" loading="lazy" decoding="async">
-      <span class="hp-m">{(display_domain(a["domain"]) + " · ") if a.get("domain") else ""}{_format_date_short(a["date_str"], "fr")}</span>
+      <span class="hp-m">{(MATIERE_SHORT.get(theme_slug_du_domaine(a["domain"])) or display_domain(a["domain"])) + " · " if a.get("domain") else ""}{_format_date_short(a["date_str"], "fr")}</span>
       <span class="hp-t">{fr_typo(a["title"])}</span></a></li>''' for a in articles)
     return f'''<section class="home-prec" id="dernieres-editions" aria-labelledby="t-prec">
   <div class="wrap">
-    <div class="hp-entete"><h2 class="section-label" id="t-prec">Les scénarios précédents</h2><a class="hp-tout" href="archives.html">Tout voir →</a></div>
+    <div class="hp-entete"><h2 class="section-label" id="t-prec">Les scénarios précédents</h2><a class="hp-tout" href="archives.html">Les éditions →</a></div>
     <ul class="hp-liste">{cartes}</ul>
   </div>
 </section>'''
@@ -1463,7 +1459,7 @@ def build_matieres_section(libelle="Par matière"):
 
 <section class="matieres" id="matieres" aria-label="Parcourir par matière">
   <div class="wrap">
-    <p class="section-label">{libelle}</p>
+    <h2 class="section-label">{libelle}</h2>
     <ul class="matiere-tiles">
 {chips}
     </ul>
@@ -1503,26 +1499,19 @@ def build_home_hero():
 
 HOME_H1 = "Une actualité par jour, trois scénarios chiffrés : favorable, stable, dégradé."
 
-# Bandeau d'accès au fil de l'actualité, sous la phrase d'accroche de l'accueil (le lecteur « On rembobine » a été retiré le
-# 21 décembre 2026 : la page L'actualité est devenue un simple fil). Son CSS (.home-rembobine) vit dans le <style> de index.html.
-HOME_REMBOBINE = (
-    '<a class="home-rembobine" href="actualite.html">'
-    '<span class="hr-ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M4 5h13v14H6a2 2 0 0 1-2-2zM17 9h3v8a2 2 0 0 1-2 2h-1M7 9h7M7 13h7M7 16h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>'
-    '<span class="hr-txt"><strong>L’actualité</strong><span>Les nouvelles du jour, en continu</span></span>'
-    '<span class="hr-go" aria-hidden="true">→</span></a>')
-# Deuxième bandeau, à côté du premier (22 décembre 2026) : le quiz, dix questions au hasard sans inscription (quiz.py).
-HOME_QUIZ = (
-    '<a class="home-rembobine" href="quiz.html">'
-    '<span class="hr-ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="17" r="1.1"/></svg></span>'
-    '<span class="hr-txt"><strong>Le quiz</strong><span>Dix questions au hasard sur l’actualité</span></span>'
-    '<span class="hr-go" aria-hidden="true">→</span></a>')
-HOME_ACCES = f'<div class="home-acces">{HOME_REMBOBINE}{HOME_QUIZ}</div>'
+# Deux petites tuiles sous les signaux (24 décembre 2026) : le quiz et le lecteur « On rembobine ». Les grands boutons placés en tête
+# de page ont été retirés : le contenu du jour passe d'abord. CSS : accueil_editorial.css (.home-jeux).
+HOME_JEUX = (
+    '<div class="home-jeux">'
+    '<a href="quiz.html"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17v.1"/></svg>'
+    '<span><strong>Le quiz</strong><small>10 questions</small></span></a>'
+    '<a href="actualite.html?rembobine=1"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11 6v12L2.5 12zM21.5 6v12L13 12z"/></svg>'
+    '<span><strong>On rembobine</strong><small>La semaine</small></span></a></div>')
 
 
 def build_home_h1():
     """Accueil FR : l'unique <h1> de la page, sur une ligne (le grand bloc de slogans a été retiré le 9 décembre 2026)."""
-    return (f'<section class="home-h1" aria-label="Présentation"><div class="wrap"><h1>{HOME_H1}</h1>\n'
-            f'{HOME_ACCES}</div></section>')
+    return (f'<section class="home-h1" aria-label="Présentation"><div class="wrap"><h1>{HOME_H1}</h1></div></section>')
 
 
 def build_home_matieres():
@@ -1730,10 +1719,10 @@ def assemble_home_page(shell, date_str, edition_number, repo_root, today_entry=N
         except Exception as e:  # noqa: BLE001
             print(f"[build_html] bloc « éditions du mois » ignoré : {e}", file=sys.stderr)
 
-    # Ordre : FR éditorial = scénario du jour, actualité | signaux, thèmes du moment, matières, aussi aujourd'hui, scénarios précédents
-    # (demande du propriétaire du 13 décembre) ; EN = ancien ordre.
+    # Ordre : FR éditorial = scénario du jour, météo, actualité | signaux + quiz, aussi aujourd'hui, scénarios précédents, éditions du
+    # mois, matières (24 décembre 2026) ; EN = ancien ordre.
     if editorial:
-        milieu = "\n\n".join(x for x in (build_home_h1(), featured, dernier_suivi, themes_home, build_home_matieres(), also_today, cards) if x)
+        milieu = "\n\n".join(x for x in (build_home_h1(), featured, themes_home, dernier_suivi, also_today, cards) if x)
         style_block = injecter_css_accueil(shell["style_block"])
     else:
         milieu = "\n\n".join(x for x in (featured, dernier_suivi, hero, also_today, cards) if x)
@@ -1760,6 +1749,8 @@ def assemble_home_page(shell, date_str, edition_number, repo_root, today_entry=N
 {milieu}
 
 {editions_mois}
+
+{build_home_matieres() if editorial else ''}
 
 {_SHARE_BLOCK}
 

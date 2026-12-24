@@ -140,19 +140,17 @@ class DoublonNomPropreTest(unittest.TestCase):
 
 
 class ClimatAccueilTest(unittest.TestCase):
-    def test_cinq_themes_cliquables_et_bouton_vers_la_page(self):
+    def test_meteo_une_tuile_par_domaine_present(self):
         import climat_page
-        lignes = [{"theme": f"Thème {i}", "score": 10 * i, "nb": 20 - i, "tendance": None} for i in range(8)]
-        orig = climat_page.scores_par_theme
-        climat_page.scores_par_theme = lambda d: lignes
-        try:
-            html = climat_page.bloc_accueil({}, histo={"jours": {}})
-        finally:
-            climat_page.scores_par_theme = orig
-        self.assertEqual(html.count('class="clh-l"'), 5)                  # les plus suivis seulement
-        self.assertIn('href="dossiers/theme-0.html"', html)               # chaque ligne mène à la page du thème
-        self.assertNotIn("Thème 7", html)
-        self.assertIn('href="climat.html#themes"', html)
+        x = lambda p: {"p": p, "i": "☀️", "g": 20, "v": 2, "s": 60, "t": "Beau temps", "n": 9}
+        for absent, attendu in ((None, 5), ("france", 4)):
+            jour = {c: x(p) for p, (c, _) in enumerate(climat_page.DOMAINES_METEO) if c != absent}
+            with unittest.mock.patch.object(climat_page, "donnees_domaines", return_value={"2026-12-24": jour}):
+                html = climat_page.bloc_accueil({}, histo={"jours": {}})
+            self.assertEqual(html.count('class="mh-t"'), attendu)
+            self.assertIn('href="climat.html#domaines"', html)
+        with unittest.mock.patch.object(climat_page, "donnees_domaines", return_value={"2026-12-24": {"france": x(1), "sport": x(2)}}):
+            self.assertEqual(climat_page.bloc_accueil({}, histo={"jours": {}}), "")       # deux tuiles : trop maigre
 
 
 class PlanningDeplaceTest(unittest.TestCase):

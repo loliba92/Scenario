@@ -274,23 +274,6 @@ CSS_METEO_THEME = """
 """
 
 
-def _barre(score: int) -> str:
-    """Barre divergente : part du centre (50, neutre) vers la gauche (risk off) ou la droite (risk on)."""
-    ecart = score - 50
-    cote = "cl-d-off" if ecart < 0 else "cl-d-on"
-    gauche = 50 + min(ecart, 0)
-    return (f'<span class="cl-d" aria-hidden="true"><span class="cl-d-m"></span>'
-            f'<span class="cl-d-b {cote}" style="left:{gauche}%;width:{abs(ecart)}%"></span></span>')
-
-
-def _tendance(t: int | None) -> str:
-    if t is None:
-        return '<span class="cl-t cl-t-0" title="Pas de comparaison avec hier">–</span>'
-    if not t:
-        return '<span class="cl-t cl-t-0">=</span>'
-    return f'<span class="cl-t {"cl-t-on" if t > 0 else "cl-t-off"}">{"▲" if t > 0 else "▼"} {abs(t)}°</span>'
-
-
 def _tous_les_dossiers(deja: list[str]) -> str:
     """Des liens vers les autres pages de thème : sans eux, Google les trouve mal (demande de référencement, 23 décembre 2026)."""
     montres = {themes.slug(t) for t in deja}
@@ -325,7 +308,7 @@ def par_theme(donnees: dict) -> str:
             f'<ul class="th-grille">{"".join(cartes)}</ul>{_tous_les_dossiers([l["theme"] for l in lignes])}</div></section>')
 
 
-ACCUEIL_THEMES = 5          # l'accueil ne montre que les thèmes les plus suivis ; le tableau complet est sur climat.html
+MIN_TUILES = 3              # l'accueil ne montre la météo qu'à partir de trois domaines
 
 
 DOMAINES_METEO = (("france", "France"), ("international", "International"), ("politique-institutions", "Politique"),
@@ -459,7 +442,7 @@ main#contenu .actu-hero{padding:16px 0 12px}main#contenu .actu-hero h1{margin:0 
 JS_DOMAINES = '''<script>
 (function () {
   var src = document.getElementById('md-donnees'); if (!src) return;
-  var D = JSON.parse(src.textContent), N = JSON.parse(src.getAttribute('data-domaines')), J = Object.keys(D).sort().reverse(), j = J[0], k = N[0][0];
+  var D = JSON.parse(src.textContent), N = JSON.parse(src.getAttribute('data-domaines')), J = Object.keys(D).sort().reverse(), j = J[0], q0 = /[?&]domaine=([a-z-]+)/.exec(location.search), k = q0 && D[J[0]][q0[1]] ? q0[1] : N[0][0];   // lien direct depuis l'accueil
   function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }
   function tendance(v) {
     if (v === null || v === undefined) return el('span', 'md-tend md-eg', '–');
@@ -536,51 +519,35 @@ def meteo_domaines(donnees: dict, histo: dict | None = None) -> str:
             '</div></section>' + JS_DOMAINES)
 
 
+def _deg(t: int) -> str:
+    return f"{t}°".replace("-", "−")
+
+
 def bloc_accueil(donnees: dict, histo: dict | None = None) -> str:
-    """Bloc de l'accueil (22 décembre 2026, à la place de « Les thèmes du moment ») : le climat des cinq thèmes qui comptent le plus
-    de sujets sur 7 jours, du plus tendu au plus détendu, chaque ligne menant à la page du thème. "" s'il manque de la matière."""
-    lignes = scores_par_theme(donnees)
-    if len(lignes) < 3:
+    """Bloc de l'accueil (24 décembre 2026, à la place du climat par thème) : « La météo de l'actu », la température générale et
+    une tuile par domaine (France, International, puis les trois qui pèsent le plus). "" sous MIN_TUILES domaines."""
+    jours = donnees_domaines(donnees)
+    if not jours:
         return ""
-    lignes = sorted(sorted(lignes, key=lambda l: -l["nb"])[:ACCUEIL_THEMES], key=lambda l: (l["score"], l["theme"]))
+    jour = jours[max(jours)]
+    noms = dict(DOMAINES_METEO)
+    cles = [c for c in tuiles(jour) if c in jour]
+    if len(cles) < MIN_TUILES:
+        return ""
     d = climat.dernier(histo)
-    ensemble = (f'<p class="thh-intro">Ensemble de l’actualité\u00a0: <strong>{e(climat.sens(d[1]["score"]).capitalize())}</strong>, '
-                f'{climat.temperature(d[1]["score"])}°. Les thèmes les plus suivis, du plus tendu au plus détendu.</p>') if d else \
-               '<p class="thh-intro">Les thèmes les plus suivis, du plus tendu au plus détendu.</p>'
-    lis = "".join(
-        f'<li><a class="clh-l" href="dossiers/{e(themes.slug(l["theme"]))}.html" '
-        f'aria-label="{e(l["theme"])} : {climat.temperature(l["score"])} degrés, {e(climat.sens(l["score"]))}">'
-        f'<span class="clh-nom">{e(l["theme"]).replace("-", "\u2011")}{"<small> · 7\u00a0j</small>" if l.get("fenetre") == "7j" else ""}</span>{_barre(l["score"])}<span class="clh-n">{climat.temperature(l["score"])}°</span>{_tendance(l["tendance"])}</a></li>'
-        for l in lignes)
-    return (f'{themes.START_ACCUEIL}\n<section class="th-home" id="themes-accueil" aria-labelledby="t-thh"><div class="wrap clh">\n'
-            '<h2 class="section-label" id="t-thh">Le climat par thème<span class="thh-sous"> · 24 heures</span></h2>\n' + ensemble +
-            '<p class="clh-ax" aria-hidden="true"><span></span><span class="cl-ax"><span>◀ Off</span><span>On ▶</span></span><span>Temp.</span><span>Tend.</span></p>'
-            f'<ul class="clh-liste">{lis}</ul>\n'
-            '<a class="clh-tout" href="climat.html#themes">Voir tous les thèmes →</a>\n'
-            f'<style>{CSS_ACCUEIL}</style>\n</div></section>\n{themes.END_ACCUEIL}')
-
-
-CSS_ACCUEIL = """
-  #themes-accueil .clh{ max-width:760px; }
-  .clh-ax, .clh-l{ display:grid; grid-template-columns:minmax(0,1fr) minmax(90px,38%) 3.2rem 3.6rem; align-items:center; column-gap:12px; }
-  .clh-ax{ margin:10px 0 4px; font-family:"JetBrains Mono",monospace; font-size:.6rem; letter-spacing:.08em; text-transform:uppercase; color:var(--paper-dim); }
-  .clh-ax .cl-ax{ display:flex; justify-content:space-between; } .clh-ax > span:nth-child(3), .clh-ax > span:nth-child(4){ text-align:right; }
-  .clh-liste{ list-style:none; margin:0; padding:0; }
-  .clh-l{ padding:11px 0; border-top:1px solid var(--hairline,rgba(255,255,255,.08)); text-decoration:none; color:var(--paper); }
-  .clh-l:hover .clh-nom, .clh-l:focus-visible .clh-nom{ color:var(--gold); }
-  .clh-nom{ font-weight:600; }
-  .clh-n{ text-align:right; font-family:"Fraunces",Georgia,serif; font-weight:600; font-variant-numeric:tabular-nums; }
-  .clh-l .cl-t{ text-align:right; font-family:"JetBrains Mono",monospace; font-size:.72rem; white-space:nowrap; }
-  .clh-tout{ display:inline-block; margin:14px 0 0; font-family:"JetBrains Mono",monospace; font-size:.72rem; letter-spacing:.06em; text-transform:uppercase;
-    color:var(--gold); border:1px solid var(--gold); border-radius:999px; padding:9px 16px; text-decoration:none; }
-  .clh-tout:hover{ background:color-mix(in srgb,var(--gold) 12%,transparent); }
-  @media (max-width:520px){ .clh-ax, .clh-l{ grid-template-columns:minmax(0,1fr) 22% 2.4rem 2.9rem; column-gap:8px; } .clh-nom{ font-size:.9rem; } }
-  .cl-d{ position:relative; display:block; height:8px; background:color-mix(in srgb,var(--paper-dim) 12%,transparent); border-radius:2px; }
-  .cl-d-m{ position:absolute; left:50%; top:-3px; bottom:-3px; width:1px; background:var(--paper-dim); opacity:.6; }
-  .cl-d-b{ position:absolute; top:0; bottom:0; border-radius:2px; }
-  .cl-d-off{ background:#5b8fc9; } .cl-d-on{ background:var(--gold); }
-  .cl-t-off{ color:#7fa9dc; } .cl-t-on{ color:var(--gold); } .cl-t-0{ color:var(--paper-dim); }
-"""
+    general = ""
+    if d:
+        ico, titre, _ = climat.meteo(d[1]["score"])
+        general = (f'<p class="mh-gen"><span aria-hidden="true">{ico}</span><b>{_deg(climat.temperature(d[1]["score"]))}</b>'
+                   f'<span>{e(titre)}<small>De −10° (inquiétant) à 35° (rassurant)</small></span></p>\n')
+    def tuile(c: str) -> str:
+        x = jour[c]
+        return (f'<li><a class="mh-t" href="climat.html?domaine={c}#domaines"><strong>{e(noms[c])}</strong><span class="mh-i" aria-hidden="true">{x["i"]}</span>'
+                f'<b>{_deg(x["g"])}</b>{_tend_degres(x["v"])}</a></li>')
+    return (f'{themes.START_ACCUEIL}\n<section class="mh" id="themes-accueil" aria-labelledby="t-thh"><div class="wrap">\n'
+            '<div class="hp-entete"><h2 class="section-label" id="t-thh">La météo de l’actu</h2>'
+            '<a class="hp-tout" href="climat.html#domaines">Voir le climat →</a></div>\n' + general +
+            f'<ul class="mh-l mh-{len(cles)}">{"".join(map(tuile, cles))}</ul>\n</div></section>\n{themes.END_ACCUEIL}')
 
 
 def contenu(donnees: dict, histo: dict | None = None) -> str:

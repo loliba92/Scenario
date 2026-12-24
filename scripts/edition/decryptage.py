@@ -297,7 +297,7 @@ def extraire(sujet: dict, sources: list[dict], cle: str, journal: list) -> list[
     prompt = (
         f"Sujet : {sujet['titre']}\nRelève 25 faits utiles pour l'expliquer (ce qui s'est passé, pourquoi, qui dit quoi, ce que "
         "cela change, comment cela fonctionne concrètement, le contexte). Compare les sources : cherche en priorité ce que DEUX SOURCES AU MOINS rapportent, et donne alors une preuve "
-        "par source. Si une information vient d'une partie prenante, le fait le dit (« SpaceX affirme que… »). Faits courts : une seule information, un seul chiffre, sans détail qui n'existe que dans une source. Ils sont rédigés en français naturel, jamais mot à mot. Une personne est toujours nommée avec sa fonction (« Jean Dupont, porte-parole de l'armée »), un organisme avec ce qu'il fait ; un sigle étranger est remplacé par sa traduction. N'ajoute rien de tes connaissances. Pour chaque "
+        "par source. Si une information vient d'une partie prenante, le fait le dit (« SpaceX affirme que… »). Faits courts : une seule information, un seul chiffre, sans détail qui n'existe que dans une source. Ils sont rédigés en français naturel, jamais mot à mot. Une personne est toujours nommée avec sa fonction (« Jean Dupont, porte-parole de l'armée »), un organisme avec ce qu'il fait ; un sigle étranger est remplacé par sa traduction. Un mot anglais à plusieurs sens est traduit d'après le contexte (« lines » d'un réseau : ses connexions, pas la ligne de front). Relève aussi ce que répond chaque partie mise en cause. N'ajoute rien de tes connaissances. Pour chaque "
         "fait, donne la preuve : le numéro de la source et une phrase recopiée EXACTEMENT, caractère pour caractère, dans sa langue "
         "d'origine. Réponds en JSON {\"faits\": [{\"fait\": \"...\", \"preuves\": [{\"source\": 0, \"citation\": \"...\"}]}]}.\n\n"
         + bloc_sources(sources))
@@ -426,6 +426,7 @@ STYLE
 
 RIGUEUR
 - Utilise UNIQUEMENT les faits fournis : aucun autre nombre, nom, date, cause ou conséquence.
+- Quand les faits donnent la réponse de la partie mise en cause, elle figure dans l'article.
 - Une déclaration n'est pas une vérité établie : garde son auteur, tel qu'il figure dans le fait, et n'en ajoute aucun.
 - Pas de scénarios, de prévisions ni d'avis. N'utilise pas tous les faits s'ils se répètent.
 - Écris les nombres en chiffres, tels qu'ils figurent dans les faits, avec leur unité. Espace avant « : ».

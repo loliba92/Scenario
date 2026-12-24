@@ -57,7 +57,7 @@ def bloc(jour=None, racine=RACINE):
             return ""
         return (f'{START}\n<section class="av-home" id="a-venir" aria-labelledby="t-av"><div class="wrap">\n'
                 '<div class="avh-entete"><h2 class="section-label" id="t-av">Les signaux à surveiller</h2>'
-                '<a class="avh-tout" href="a-venir.html">Tout voir →</a></div>\n'
+                '<a class="avh-tout" href="a-venir.html">Tous les signaux →</a></div>\n'
                 '<ol class="avh-frise">' + "".join(carte(r, jour) for r in prochains) + '</ol>\n'
                 '</div></section>\n' + END)
     except Exception as e:  # noqa: BLE001 — l'accueil ne doit jamais dépendre de ce bloc
