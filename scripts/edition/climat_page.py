@@ -15,6 +15,7 @@ import actualite as a
 import climat
 import themes
 import reseaux
+import veille_flux
 
 ROOT = Path(__file__).resolve().parents[2]
 SORTIE = ROOT / "climat.html"
@@ -311,10 +312,7 @@ def _poids(it: dict) -> int:
 
 MIN_FRANCE = 3
 # Ce qui concerne la France : un mot du titre ou du résumé, ou un sujet de politique / d'économie repris par la seule presse de France.
-FRANCE = re.compile(r"\b(?:France|[Ff]rançais(?:e|es)?|Paris(?:ien\w*)?|Macron|Matignon|Élysée|Assemblée nationale|Lecornu|Marseille|Lyon|Toulouse|"
-                    r"Nantes|Lille|Bordeaux|Strasbourg|Corse|Bretagne|Mayotte|Guadeloupe|Martinique|Guyane|La Réunion|Nouvelle-Calédonie|SNCF|EDF|"
-                    r"Le Pen|Mélenchon|Bardella|LFI|Bercy|[Pp]résidentielle 2027|Glucksmann|Retailleau|Attal|Édouard Philippe|Darmanin|Wauquiez|"
-                    r"Ruffin|Zemmour|Bayrou|Hollande|Sarkozy|Lisnard|Barrot|préfecture|préfet)\b")
+FRANCE = veille_flux.FRANCE          # même définition que la sélection des sujets (places réservées à la France)
 PRESSE_DE_FRANCE = frozenset(("le monde", "france info", "franceinfo", "libération", "le figaro", "20 minutes", "france culture", "bfm", "bfm tv",
                               "le nouvel obs", "la tribune", "télérama", "l'express", "vie-publique", "challenges", "lcp", "les echos",
                               "ouest-france", "public sénat", "la croix", "le point", "mediapart"))
