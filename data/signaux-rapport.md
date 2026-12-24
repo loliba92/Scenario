@@ -1,4 +1,4 @@
-# Événements à surveiller — point du 23/12/2026
+# Événements à surveiller — point du 24/12/2026
 
 Fichier généré par `scripts/detection/verifier_signaux.py` (source : `data/signaux.json`).
 
@@ -7,13 +7,17 @@ Fichier généré par `scripts/detection/verifier_signaux.py` (source : `data/si
   - Si oui : Une médiation régionale ouvre une désescalade, sans règlement du fond. (renforce : stable)
   - Si non : Les combats reprennent ou s'étendent à une troisième partie. (renforce : degrade)
   - Édition(s) : archives/2026-10-27.html
-  - Dépassé de 23 jour(s)
+  - Dépassé de 24 jour(s)
 
 ## Échéance dans 7 jours ou moins
-Aucun.
+- **Vote du budget 2027 à l'Assemblée sans motion de censure** (`budget-2027-vote-assemblee`) — limite le 31/12/2026.
+  - Si oui : Le budget est adopté, la visibilité politique revient pour l'exécutif. (renforce : stable)
+  - Si non : Le vote est reporté ou une motion aboutit : crise budgétaire. (renforce : degrade)
+  - Édition(s) : archives/2026-09-13.html
+  - Reste 7 jour(s)
 
 ## En cours
-- Vote du budget 2027 à l'Assemblée sans motion de censure — limite le 31/12/2026 (dans 8 jours)
+Aucun.
 
 ## Déjà tranchés
 Aucun.
