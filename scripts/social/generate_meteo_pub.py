@@ -4,7 +4,8 @@
 1. l'accroche, la photo de la nouvelle qui pèse le plus (dans son cadre, sans texte dessus) et les températures (France, Monde, trois domaines) ;
 2. une page par zone (France, Monde, puis les trois domaines qui pèsent le plus ce jour-là) : sa température, sa tendance et les
    nouvelles qui la font, inquiétantes et rassurantes. Une nouvelle n'apparaît qu'une fois ; une zone sans nouvelle propre n'a pas de page ;
-   puis une page commune « Et aussi » pour les autres domaines (politique, culture, tech, sport…) : quatre nouvelles, toutes illustrées.
+   puis une page commune « Et aussi » pour les autres domaines (politique, culture, tech, sport…) : quatre nouvelles, toutes illustrées ;
+3. la température des sept derniers jours : toute l'actualité, la France, le monde.
 
 Chaque photo vient de la banque de photos libres, sinon de l'article, et son crédit ferme le texte de la publication (sans photo lisible : le titre seul).
 Fabriquées une fois par jour, au passage du soir, dans assets/social/meteo/ ; les 14 derniers jours sont gardés.
@@ -136,11 +137,22 @@ def page_commune(c: dict) -> list[dict]:
     return sorted(tour, key=lambda t: ordre.index(t["domaine"])) if len(tour) > 1 else []
 
 
+def _semaine(j: str, histo: dict, par_jour: dict) -> list[dict]:
+    """Les températures des sept derniers jours : toute l'actualité, la France, le monde. Un jour sans mesure reste vide (None)."""
+    fin = dt.date.fromisoformat(j)
+    jours = [fin - dt.timedelta(days=n) for n in range(6, -1, -1)]
+    general = {d: climat.temperature(x["score"]) for d, x in (histo.get("jours") or {}).items()}
+    zones = [("Toute l'actualité", general)] + [(nom, {d: x[cle]["g"] for d, x in par_jour.items() if cle in x})
+                                               for nom, cle in (("France", "france"), ("Monde", "international"))]
+    return [{"nom": nom, "points": [(JOURS[d.weekday()], mesures.get(d.isoformat())) for d in jours]} for nom, mesures in zones]
+
+
 def contenu(donnees: dict, histo: dict) -> dict | None:
     """Les chiffres et les titres du jour, les mêmes que sur le site. None s'il manque de la matière."""
     j = donnees["genere_le"]
     general = (histo.get("jours") or {}).get(j)
-    domaines = climat_page.donnees_domaines(donnees, nouvelles=12).get(j) or {}
+    par_jour = climat_page.donnees_domaines(donnees, nouvelles=12)
+    domaines = par_jour.get(j) or {}
     if not general or "france" not in domaines or "international" not in domaines:
         return None
     noms = dict(climat_page.DOMAINES_METEO)
@@ -151,7 +163,8 @@ def contenu(donnees: dict, histo: dict) -> dict | None:
                "titres": _nouvelles(domaines[c], par_id, vus)} for c in climat_page.tuiles(domaines) if c in domaines]
     restants = [c for c, _ in climat_page.DOMAINES_METEO if NOMS.get(c, noms[c]) not in {x["nom"] for x in tuiles}]
     return {"jour": f"{JOURS[d.weekday()]} {'1er' if d.day == 1 else d.day} {MOIS[d.month - 1]}", "score": general["score"],
-            "tuiles": tuiles, "autres": _autres(donnees, restants, noms, vus)}
+            "tuiles": tuiles, "autres": _autres(donnees, restants, noms, vus),
+            "semaine": _semaine(j, histo, par_jour)}
 
 
 def _data(chemin: Path, mime: str) -> str:
@@ -164,6 +177,38 @@ def rang_du_temps(score: int) -> int:
 
 def _couleur(score: int) -> str:
     return COULEURS[rang_du_temps(score)]
+
+
+def _complete(semaine: list | None) -> bool:
+    return bool(semaine) and all(sum(g is not None for _, g in z["points"]) >= 4 for z in semaine)
+
+
+def semaine(zones: list[dict]) -> str:
+    """« 7 jours d'actu » : une courbe par zone, toutes à la même échelle, la température écrite chaque jour, aujourd'hui en doré."""
+    degres = lambda n: f'{"−" if n < 0 else ""}{abs(n)}°'
+    mesures = [g for z in zones for _, g in z["points"] if g is not None]
+    bas, haut = min(mesures), max(max(mesures), min(mesures) + 10)
+    ensemble = [(g, jour) for jour, g in zones[0]["points"] if g is not None]
+    froid, chaud = min(ensemble), max(ensemble)
+    x, y = (lambda n: 60 + n * 142), (lambda g: 134 - (g - bas) / (haut - bas) * 78)
+
+    def carte(z):
+        pts = [(n, jour, g) for n, (jour, g) in enumerate(z["points"]) if g is not None]
+        ligne = " ".join(f"{x(n)},{y(g):.0f}" for n, _, g in pts)
+        zero = f'<path d="M20 {y(0):.0f}H948" stroke="rgba(255,255,255,.22)" stroke-width="2"/><text x="20" y="{y(0) - 8:.0f}" font-size="22" fill="#b9c4d4">0°</text>' if bas <= 0 <= haut else ""
+        marques = "".join(f'<circle cx="{x(n)}" cy="{y(g):.0f}" r="{13 if n == 6 else 9}" fill="{"#ffd36b" if n == 6 else "#fff"}" stroke="#1b2538" stroke-width="4"/>'
+                          f'<text x="{x(n)}" y="{y(g) + (46 if g < 0 else -24):.0f}" font-size="{40 if n == 6 else 34}" font-weight="700" fill="{"#ffd36b" if n == 6 else "#fff"}">{degres(g)}</text>'
+                          for n, _, g in pts)
+        jours = "".join(f'<text x="{x(n)}" y="218" font-size="28" font-weight="600" fill="{"#ffd36b" if n == 6 else "#b9c4d4"}">{"auj." if n == 6 else jour[:3] + "."}</text>'
+                        for n, (jour, _) in enumerate(z["points"]))
+        return (f'<div style="flex:1;display:flex;flex-direction:column;justify-content:center;background:#1b2538;border-radius:32px;padding:14px 0 10px">'
+                f'<div style="padding:0 34px;font:700 40px Inter">{html.escape(z["nom"].replace("\'", "’"))}</div>'
+                f'<svg viewBox="0 0 968 224" width="968" height="224" font-family="Inter" text-anchor="middle">{zero}'
+                f'<polyline points="{ligne}" fill="none" stroke="#7fb2ff" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>{marques}{jours}</svg></div>')
+
+    return (f'<h1 style="margin-top:16px;font-size:88px">7 jours <em>d’actu</em></h1>'
+            f'<p style="margin:8px 0 22px;font:600 34px/1.3 Inter">Le plus froid\u00a0: {froid[1]}, {degres(froid[0])}. Le plus doux\u00a0: {chaud[1]}, {degres(chaud[0])}.</p>'
+            f'<div style="flex:1;min-height:0;display:flex;flex-direction:column;gap:16px;margin-bottom:22px">{"".join(carte(z) for z in zones)}</div>')
 
 
 def pages(c: dict) -> list[str]:
@@ -255,10 +300,11 @@ h1{font:900 64px/1.08 Fraunces,serif;letter-spacing:-.5px;text-shadow:0 3px 24px
                 + f'<div style="margin-top:20px;padding:24px 34px;border-radius:32px;background:#5b6b7d"><h1 style="font-size:72px;line-height:1.35;text-shadow:none">Et aussi</h1>'
                 f'<div style="margin-top:10px;font:600 36px Inter">{e(noms)}</div></div>'
                 f'<div style="flex:1;min-height:0;display:flex;flex-direction:column;gap:16px;margin:20px 0 20px">{"".join(carte(t) for t in communes)}</div>'
-                + pied('<span>Rien n’est écrit à l’avance.</span>').replace('class="pied"', 'class="pied" style="margin-top:0"'))
+                + pied('<span></span>').replace('class="pied"', 'class="pied" style="margin-top:0"'))
 
     zones = [zone(x) for x in c["tuiles"] if len(x["titres"]) >= MIN_PAR_PAGE] + ([autres()] if communes else [])
-    return [un, *zones]
+    return [un, *zones] + ([tete + marque + semaine(c["semaine"]) + pied("<span>Rien n’est écrit à l’avance.</span>").replace('class="pied"', 'class="pied" style="margin-top:0"')]
+                           if _complete(c.get("semaine")) else [])
 
 
 # Réduit d'un point à la fois un texte trop long pour sa place (nom de domaine, titre d'actualité), sans jamais descendre sous 24 px.
