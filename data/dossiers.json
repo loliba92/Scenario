@@ -24,9 +24,9 @@
     },
     {
      "id": "le-premier-ministre-israelien-eisenkot-se-rend-aux-etats-uni",
-     "date": "2026-12-23",
-     "titre": "Le nouveau Premier ministre israélien Eisenkot arrive aux États-Unis pour rencontrer Trump",
-     "en_clair": "Le nouveau Premier ministre israélien Gadi Eisenkot est arrivé aux États-Unis pour sa première rencontre avec Donald Trump. Les discussions porteront sur l'Iran, Gaza et la Syrie.",
+     "date": "2026-12-24",
+     "titre": "Première rencontre entre Donald Trump et le nouveau Premier ministre israélien Gadi Eisenkot",
+     "en_clair": "Donald Trump et le nouveau Premier ministre israélien Gadi Eisenkot se sont rencontrés brièvement en Floride. Cette entrevue, la première depuis l'accession d'Eisenkot au pouvoir, a porté sur l'Iran et la Syrie.",
      "liens": [
       {
        "source": "Le Monde",
@@ -38,6 +38,25 @@
       }
      ],
      "medias": 40,
+     "note": 4,
+     "edition": null
+    },
+    {
+     "id": "hezbollah-supporters-step-up-protests-block-many-roads-in-le",
+     "date": "2026-12-24",
+     "titre": "Des partisans du Hezbollah bloquent l'accès à l'aéroport de Beyrouth lors de manifestations",
+     "en_clair": "Des manifestants proches du Hezbollah ont bloqué des routes et l'accès à l'aéroport de Beyrouth. Les protestations visent le désarmement du mouvement, après une décision de justice.",
+     "liens": [
+      {
+       "source": "Al Jazeera",
+       "url": "https://www.aljazeera.com/news/2026/12/23/hezbollah-supporters-block-many-roads-in-lebanons-beirut?traffic_source=rss"
+      },
+      {
+       "source": "Euronews",
+       "url": "https://www.euronews.com/2026/12/23/lebanons-pm-criticises-hezbollah-supporters-for-blocking-beirut-roads-as-protests-against-"
+      }
+     ],
+     "medias": 10,
      "note": 4,
      "edition": null
     },
@@ -102,25 +121,6 @@
      "edition": null
     },
     {
-     "id": "hezbollah-supporters-step-up-protests-block-many-roads-in-le",
-     "date": "2026-12-23",
-     "titre": "Des partisans du Hezbollah bloquent l'accès à l'aéroport de Beyrouth lors de manifestations",
-     "en_clair": "Des manifestants, partisans du Hezbollah, ont bloqué les routes menant à l'aéroport de Beyrouth. Ces protestations s'intensifient contre le désarmement du mouvement.",
-     "liens": [
-      {
-       "source": "Al Jazeera",
-       "url": "https://www.aljazeera.com/news/2026/12/23/hezbollah-supporters-block-many-roads-in-lebanons-beirut?traffic_source=rss"
-      },
-      {
-       "source": "Euronews",
-       "url": "https://www.euronews.com/2026/12/23/lebanons-pm-criticises-hezbollah-supporters-for-blocking-beirut-roads-as-protests-against-"
-      }
-     ],
-     "medias": 10,
-     "note": 4,
-     "edition": null
-    },
-    {
      "id": "sud-liban-pourquoi-le-retrait-de-la-finul-inquiete-t-il-auta",
      "date": "2026-12-23",
      "titre": "Sud Liban : le retrait de la Finul suscite des inquiétudes",
@@ -133,6 +133,40 @@
      ],
      "medias": 3,
      "note": 4,
+     "edition": null
+    },
+    {
+     "id": "nous-devons-nous-preparer-a-un-scenario-de-reprise-a-haute-i",
+     "date": "2026-12-23",
+     "titre": "«Nous devons nous préparer à un scénario de reprise à haute intensité» : face au conflit en Iran, l’armée française se tient prête à Al-Dhafra",
+     "en_clair": "Le 24 décembre 2026, Le Figaro rapporte que les aviateurs français de la base aérienne 104 aux Émirats arabes unis se préparent à une reprise des combats à haute intensité après la guerre de quarante jours entre les États-Unis et l'Iran au printemps 2026.",
+     "liens": [
+      {
+       "source": "Le Figaro",
+       "url": "https://www.lefigaro.fr/international/nous-devons-nous-preparer-a-un-scenario-de-reprise-a-haute-intensite-face-au-conflit-en-iran-l-armee-francaise-se-tient-prete-a-al-dhafra-20261223"
+      }
+     ],
+     "medias": 2,
+     "note": 4,
+     "edition": null
+    },
+    {
+     "id": "gaza-43-palestiniens-evacues-lors-de-la-visite-de-jean-noel-",
+     "date": "2026-12-23",
+     "titre": "43 Palestiniens évacués lors de la visite de Jean-Noël Barrot à Kerem Shalom",
+     "en_clair": "Le ministre français des Affaires étrangères, Jean-Noël Barrot, a facilité l'évacuation de 43 Palestiniens lors de sa visite au point de passage de Kerem Shalom. Il s'est également félicité d'avoir fait passer un convoi humanitaire de sept camions.",
+     "liens": [
+      {
+       "source": "RFI",
+       "url": "https://www.rfi.fr/fr/moyen-orient/20261223-gaza-43-palestiniens-%C3%A9vacu%C3%A9s-lors-de-la-visite-de-jean-no%C3%ABl-barrot-%C3%A0-kerem-shalom"
+      },
+      {
+       "source": "Le Figaro",
+       "url": "https://www.lefigaro.fr/international/je-viens-d-entrer-a-gaza-levee-du-blocus-les-exagerations-de-jean-noel-barrot-lors-de-sa-visite-au-poste-frontiere-de-kerem-shalom-20261222"
+      }
+     ],
+     "medias": 4,
+     "note": 3,
      "edition": null
     },
     {
@@ -1061,7 +1095,7 @@
      "id": "presidentielle-2027-les-dates-de-l-election-avancees-aux-11-",
      "date": "2026-12-24",
      "titre": "Les dates de l'élection présidentielle 2027 avancées d'une semaine en France",
-     "en_clair": "Les dates de l'élection présidentielle française de 2027 ont été avancées d'une semaine, au 11 avril pour le premier tour. Ce changement vise à éviter que le second tour ne tombe le lendemain des défilés du 1er-Mai.",
+     "en_clair": "Emmanuel Macron a décidé d'avancer d'une semaine les dates de l'élection présidentielle, fixées au 11 et 25 avril. Ce choix, face à l'échec d'un consensus politique, modifie le calendrier électoral et ses conséquences sur les autres scrutins.",
      "liens": [
       {
        "source": "LCP (La Chaîne parlementaire)",
@@ -1072,8 +1106,65 @@
        "url": "https://www.liberation.fr/politique/les-dates-importantes-de-lelection-presidentielle-2027-20260720_OPOG36RJAREFRNMYZIKJJ2E6JM/"
       }
      ],
-     "medias": 11,
-     "note": 3,
+     "medias": 14,
+     "note": 4,
+     "edition": null
+    },
+    {
+     "id": "vers-sarah-knafo-ou-bruno-le-maire-david-lisnard-contraint-a",
+     "date": "2026-12-24",
+     "titre": "Bruno Le Maire flatte David Lisnard tout en l'invitant à recentrer son projet",
+     "en_clair": "L'ancien ministre de l'Économie Bruno Le Maire affirme partager la philosophie du maire de Cannes David Lisnard, tout en l'invitant à recentrer son projet. Il estime que seul un projet radical peut l'emporter en 2027.",
+     "liens": [
+      {
+       "source": "Libération",
+       "url": "https://www.liberation.fr/politique/vers-sarah-knafo-ou-bruno-le-maire-david-lisnard-contraint-a-un-grand-ecart-scabreux-20261222_66KDZM7EYVDFVE6K4ENKD3YLMY/"
+      },
+      {
+       "source": "Le Monde",
+       "url": "https://www.lemonde.fr/politique/article/2026/12/22/presidentielle-2027-bruno-le-maire-flatte-david-lisnard-mais-se-garde-de-le-soutenir_6824567_823448.html"
+      }
+     ],
+     "medias": 3,
+     "note": 4,
+     "edition": null
+    },
+    {
+     "id": "presidentielle-2027-on-a-un-dilemme-qui-est-assez-grave-esti",
+     "date": "2026-12-24",
+     "titre": "Andréa Kotarac évoque un dilemme grave pour la présidentielle 2027",
+     "en_clair": "Andréa Kotarac, porte-parole de la campagne de Marine Le Pen, estime que la présidentielle 2027 pose un dilemme assez grave.",
+     "liens": [
+      {
+       "source": "France Info",
+       "url": "https://www.franceinfo.fr/politique/presidentielle-2027-on-a-un-dilemme-qui-est-assez-grave-estime-andrea-kotarac-porte-parole-de-la-campagne-de-marine-le-pen_8342552.html#xtor=RSS-3-%5Bpolitique%5D"
+      },
+      {
+       "source": "Arrêt sur images",
+       "url": "https://www.arretsurimages.net/chroniques/sur-le-gril/pas-vu-aux-jt-le-porte-parole-du-rn-au-mariage-dun-nazi-convaincu"
+      }
+     ],
+     "medias": 2,
+     "note": 2,
+     "edition": null
+    },
+    {
+     "id": "les-adhesions-a-la-ligue-des-droits-de-l-homme-explosent-dep",
+     "date": "2026-12-24",
+     "titre": "Les adhésions à la Ligue des droits de l'homme explosent après les critiques de Marine Le Pen",
+     "en_clair": "La Ligue des droits de l'homme a enregistré plus de 1 500 nouvelles adhésions après que Marine Le Pen a annoncé vouloir couper les subventions aux associations politisées. Cette hausse montre une mobilisation en réaction aux critiques.",
+     "liens": [
+      {
+       "source": "France Info",
+       "url": "https://www.franceinfo.fr/politique/marine-le-pen/les-adhesions-a-la-ligue-des-droits-de-l-homme-explosent-depuis-qu-elle-a-ete-critiquee-par-marine-le-pen_8342513.html#xtor=RSS-3-[lestitres]"
+      },
+      {
+       "source": "Google News",
+       "url": "https://news.google.com/rss/articles/CBMi_AFBVV95cUxNc3piRDRMcUVKYUpINUlETkNMVkgyTUU0cnQ4c1kxSHV2T2xlc28zY1dkNHBEX3ZwZ0N6SVJHUER3MWU3ajRDaUhRcWt3OHdzdU94di10TC1sRjJ3X1VvWDdReU1iOGFMRTVpYlFoYkRkQWs0b2txb2tKSHhWWmRFem9MYjZwUFhaV0RnNXZWX0lmcFVIRG5GUFgwWnpRSGhlOV9WTFVaYW5JbFhKSXNjdVQtWmhOZ2ozY29pVk5aYWNSRFlyclpYRGxYRmZ3c3VYZGZ1bERrTUJEdnVxUmFOYkRSSVd0YTZyMEo2YmJoczlaSXgyR2ZFNzlQWkk?oc=5"
+      }
+     ],
+     "medias": 2,
+     "note": 2,
      "edition": null
     },
     {
@@ -1105,6 +1196,25 @@
       }
      ],
      "medias": 3,
+     "note": 2,
+     "edition": null
+    },
+    {
+     "id": "garry-kasparov-marine-le-pen-et-jean-luc-melenchon-sont-les-",
+     "date": "2026-12-23",
+     "titre": "Garry Kasparov affirme que Marine Le Pen et Jean-Luc Mélenchon sont les favoris de Poutine pour 2027",
+     "en_clair": "Garry Kasparov déclare que Marine Le Pen et Jean-Luc Mélenchon sont les deux finalistes favoris de Vladimir Poutine pour la présidentielle de 2027. Cette affirmation interroge sur les liens entre certains partis français et les intérêts russes.",
+     "liens": [
+      {
+       "source": "Le Monde",
+       "url": "https://www.lemonde.fr/idees/article/2026/12/22/garry-kasparov-marine-le-pen-et-jean-luc-melenchon-sont-les-deux-finalistes-favoris-de-poutine-pour-la-presidentielle-j-en-suis-convaincu_6824406_3232.html"
+      },
+      {
+       "source": "L'Express",
+       "url": "https://www.lexpress.fr/politique/elections/presidentielle-2027-les-deux-tours-auront-finalement-lieu-les-11-et-25-avril-W4QLLCCXG5BUFHWNDB2UKKSIQ4/"
+      }
+     ],
+     "medias": 2,
      "note": 2,
      "edition": null
     },
@@ -1213,20 +1323,39 @@
     {
      "id": "infographie-presidentielle-2027-suivez-la-grande-course-des-",
      "date": "2026-12-21",
-     "titre": "Présidentielle 2027 : une infographie pour suivre la course des candidats",
-     "en_clair": "Libération lance une infographie animée pour suivre la course des candidats à la présidentielle de 2027, des marathoniens aux sprinteurs. L'objectif est d'atteindre les 500 signatures nécessaires pour se présenter.",
+     "titre": "Infographie : suivez la course des candidats à la présidentielle 2027",
+     "en_clair": "Libération propose une infographie animée pour suivre la course des candidats à la présidentielle 2027. Certains sont dans un marathon, d'autres se réservent pour le sprint final.",
      "liens": [
       {
        "source": "Libération",
        "url": "https://www.liberation.fr/politique/elections/infographie-presidentielle-2027-suivez-la-grande-course-des-candidats-20261221_YX4RFW5I4VHE5F77P3CHCCH6MQ/"
       },
       {
-       "source": "LCP (La Chaîne parlementaire)",
-       "url": "https://lcp.fr/actualites/faut-il-davantage-taxer-les-grandes-fortunes-et-les-heritages-ce-qu-en-pensent-les"
+       "source": "Arrêt sur images",
+       "url": "https://www.arretsurimages.net/articles/presidentielles-2027-asi-au-grand-oral-des-candidates"
       }
      ],
-     "medias": 3,
+     "medias": 2,
      "note": 2,
+     "edition": null
+    },
+    {
+     "id": "voter-melenchon-c-est-elire-le-pen-les-medias-en-campagne-co",
+     "date": "2026-12-21",
+     "titre": "Les médias en campagne contre LFI, selon des critiques",
+     "en_clair": "Des médias sont accusés de mener une campagne contre La France insoumise avec le slogan « Voter Mélenchon, c'est élire Le Pen ». Mediapart dénonce une opération « misclic » contre Jean-Luc Mélenchon.",
+     "liens": [
+      {
+       "source": "Acrimed",
+       "url": "https://www.acrimed.org/Voter-Melenchon-c-est-elire-Le-Pen-les-medias-en"
+      },
+      {
+       "source": "Arrêt sur images",
+       "url": "https://www.arretsurimages.net/chroniques/obsessions/mediapart-contre-melenchon-operation-misclic"
+      }
+     ],
+     "medias": 2,
+     "note": 1,
      "edition": null
     },
     {
@@ -1592,9 +1721,9 @@
    "entrees": [
     {
      "id": "la-france-devrait-emprunter-340-milliards-d-euros-en-2027-un",
-     "date": "2026-12-23",
-     "titre": "La France prévoit un emprunt record de 340 milliards d'euros en 2027",
-     "en_clair": "L'Agence France Trésor annonce que la France empruntera 340 milliards d'euros en 2027, un montant record. Ce chiffre reflète la hausse des taux d'intérêt et le déficit élevé, ce qui alourdit le coût du financement de l'État.",
+     "date": "2026-12-24",
+     "titre": "La France va emprunter un montant record de 340 milliards d'euros en 2027",
+     "en_clair": "L'Agence France Trésor a confirmé que la France empruntera 340 milliards d'euros en 2027, un nouveau record. Cet emprunt intervient à la veille des élections présidentielles, avec des taux d'intérêt toujours plus élevés.",
      "liens": [
       {
        "source": "Le Figaro",
@@ -1605,8 +1734,27 @@
        "url": "https://www.bfmtv.com/economie/economie-social/finances-publiques/c-est-30-milliards-d-euros-de-plus-que-cette-annee-l-agence-france-tresor-confirme-qu-elle-empruntera-un-montant-record-de-340-milliards-d-euros-sur-les-marches-en-2027_AD-202612220457.html"
       }
      ],
-     "medias": 7,
+     "medias": 9,
      "note": 5,
+     "edition": null
+    },
+    {
+     "id": "version-definitive-du-budget-2027-l-avis-du-haut-conseil-des",
+     "date": "2026-12-23",
+     "titre": "Le Haut Conseil des finances publiques juge plus réaliste le scénario macroéconomique révisé pour 2027",
+     "en_clair": "Le Haut Conseil des finances publiques a jugé plus réaliste le scénario macroéconomique révisé pour 2027, avec une croissance abaissée à 0,5% du PIB et une inflation relevée à 2,4%. Cet avis éclaire les débats sur la stratégie budgétaire du gouvernement.",
+     "liens": [
+      {
+       "source": "Vie-publique",
+       "url": "https://www.vie-publique.fr/en-bref/305855-plf-et-plfss-avis-du-hcfp-du-17-decembre-2026?egn-publisher=dila_vp&egn-name=informer_rss_actualites"
+      },
+      {
+       "source": "Le Monde",
+       "url": "https://www.lemonde.fr/idees/article/2026/12/21/budget-assainir-nos-finances-publiques-ne-passera-pas-par-la-tronconneuse_6824109_3232.html"
+      }
+     ],
+     "medias": 2,
+     "note": 4,
      "edition": null
     },
     {
@@ -1980,6 +2128,21 @@
   "Réseaux sociaux": {
    "entrees": [
     {
+     "id": "we-ll-soon-find-out-if-banning-social-media-boosts-children-",
+     "date": "2026-12-24",
+     "titre": "Un essai randomisé va déterminer si l'interdiction des réseaux sociaux améliore la santé mentale des enfants",
+     "en_clair": "Les résultats du premier essai randomisé sur l'effet de l'interdiction des réseaux sociaux sur la santé mentale des jeunes seront connus en 2027. Cette étude permettra de confirmer ou non les inquiétudes liées à l'impact des réseaux sociaux.",
+     "liens": [
+      {
+       "source": "New Scientist",
+       "url": "https://www.newscientist.com/article/2602885-well-soon-find-out-if-banning-social-media-boosts-childrens-mental-health/?utm_campaign=RSS|NSNS&utm_content=home&utm_medium=RSS&utm_source=NSNS"
+      }
+     ],
+     "medias": 1,
+     "note": 3,
+     "edition": null
+    },
+    {
      "id": "meta-retablit-une-publication-annon-ant-le-deces-du-cacique-",
      "date": "2026-12-22",
      "titre": "Meta rétablit une publication annonçant la mort du cacique Raoni, censurée pour nudité",
@@ -2252,14 +2415,14 @@
      "id": "droits-de-douane-la-chine-et-les-etats-unis-prolongent-leur-",
      "date": "2026-12-24",
      "titre": "Droits de douane : la Chine et les États-Unis prolongent leur trêve commerciale jusqu'au 10 juillet",
-     "en_clair": "La Chine et les États-Unis ont prolongé leur trêve commerciale jusqu'au 10 juillet. Cette décision maintient la suspension des droits de douane supplémentaires, alors que Washington envisage de durcir ses restrictions sur les puces électroniques.",
+     "en_clair": "La trêve sur les droits de douane entre Pékin et Washington a été prolongée jusqu'au 10 juillet. Cette décision intervient alors que les États-Unis envisagent de renforcer les restrictions sur les puces électroniques chinoises.",
      "liens": [
       {
        "source": "BBC News",
        "url": "https://www.bbc.co.uk/news/articles/cwr55m6j35r9o?at_medium=RSS&at_campaign=rss"
       }
      ],
-     "medias": 26,
+     "medias": 27,
      "note": 4,
      "edition": null
     },
@@ -2285,19 +2448,19 @@
     {
      "id": "u-a-e-royal-cuts-ties-with-trump-crypto-firm-as-democrats-sc",
      "date": "2026-12-24",
-     "titre": "Un membre de la famille royale des Émirats quitte la société crypto de Trump",
-     "en_clair": "Un membre de la famille royale des Émirats arabes unis a vendu sa participation dans la société de cryptomonnaie de Donald Trump. Ce retrait intervient alors que les démocrates se préparent à enquêter sur les activités de l'entreprise.",
+     "titre": "Un membre de la famille royale des Émirats quitte une société de cryptomonnaie de Trump",
+     "en_clair": "Un membre de la famille royale des Émirats arabes unis a vendu sa participation dans l'entreprise de cryptomonnaie de Donald Trump. Ce retrait intervient alors que des enquêtes et un examen par les démocrates se profilent.",
      "liens": [
       {
        "source": "Wall Street Journal",
        "url": "https://www.wsj.com/world/u-a-e-royal-cuts-ties-with-trump-crypto-firm-as-democrats-scrutinize-investment-f5a4606a?mod=rss_markets_main"
       },
       {
-       "source": "Hindustan Times",
-       "url": "https://www.hindustantimes.com/world-news/us-news/trump-family-s-crypto-firm-loses-uae-investors-as-democrats-prepare-to-investigate-business-ties-101798066300917.html"
+       "source": "Asia Times",
+       "url": "https://asiatimes.com/2026/12/uae-royalty-exits-trump-crypto-firm-as-probes-and-scrutiny-loom/"
       }
      ],
-     "medias": 3,
+     "medias": 2,
      "note": 2,
      "edition": null
     },
@@ -3981,7 +4144,26 @@
        "url": "https://www.bbc.co.uk/news/articles/ckq66r34m9z0o?at_medium=RSS&at_campaign=rss"
       }
      ],
-     "medias": 6,
+     "medias": 5,
+     "note": 4,
+     "edition": null
+    },
+    {
+     "id": "malaysia-s-king-orders-resigned-umno-ministers-to-stay-in-an",
+     "date": "2026-12-24",
+     "titre": "Le roi de Malaisie ordonne aux ministres démissionnaires de rester au gouvernement",
+     "en_clair": "Le roi de Malaisie a ordonné aux ministres et à leurs adjoints démissionnaires de rester dans le gouvernement du Premier ministre Anwar Ibrahim. Cette décision vise à permettre à l'administration d'achever son mandat.",
+     "liens": [
+      {
+       "source": "South China Morning Post",
+       "url": "https://www.scmp.com/week-asia/politics/article/3379196/malaysias-king-orders-resigned-umno-ministers-stay-anwars-government"
+      },
+      {
+       "source": "Al Jazeera",
+       "url": "https://www.aljazeera.com/news/2026/12/24/malaysia-king-orders-ministers-who-resigned-to-stay-on-amid-political-row?traffic_source=rss"
+      }
+     ],
+     "medias": 4,
      "note": 4,
      "edition": null
     },
@@ -3997,6 +4179,25 @@
       }
      ],
      "medias": 8,
+     "note": 3,
+     "edition": null
+    },
+    {
+     "id": "india-uk-ceta-new-delhi-has-london-over-a-barrel-on-scotch-w",
+     "date": "2026-12-24",
+     "titre": "Un différend sur le whisky écossais bloque les exportations britanniques vers l'Inde",
+     "en_clair": "Un désaccord sur le classement du whisky écossais en vrac a interrompu les expéditions britanniques vers l'Inde. Cette affaire révèle des lacunes dans l'administration commerciale indienne.",
+     "liens": [
+      {
+       "source": "The Interpreter (Lowy)",
+       "url": "https://www.lowyinstitute.org/the-interpreter/india-uk-ceta-new-delhi-has-london-over-a-barrel-on-scotch-whisky"
+      },
+      {
+       "source": "Deutsche Welle",
+       "url": "https://www.dw.com/en/india-news-dense-fog-descends-over-new-delhi/live-80290669?maca=en-rss-en-all-1573-rdf"
+      }
+     ],
+     "medias": 2,
      "note": 3,
      "edition": null
     },
@@ -5676,6 +5877,25 @@
      "edition": null
     },
     {
+     "id": "datacenters-plaine-commune-vote-un-moratoire-symbolique-en-s",
+     "date": "2026-12-22",
+     "titre": "Plaine Commune vote un moratoire symbolique contre les datacenters en Seine-Saint-Denis",
+     "en_clair": "Les neuf villes de Plaine Commune ont voté un moratoire contre l'implantation de nouveaux datacenters en Seine-Saint-Denis, dénonçant leur impact écologique et foncier. Ce vote est symbolique car il n'a pas de portée juridique contraignante.",
+     "liens": [
+      {
+       "source": "ZDNet France",
+       "url": "https://www.zdnet.fr/actualites/datacenters-en-seine-saint-denis-les-oppositions-locales-se-multiplient-face-aux-projets-510684.htm#xtor=RSS-1"
+      },
+      {
+       "source": "Blogs du Monde diplomatique",
+       "url": "https://blog.mondediplo.net/seine-saint-denis-ligne-de-vie"
+      }
+     ],
+     "medias": 2,
+     "note": 3,
+     "edition": null
+    },
+    {
      "id": "sous-le-sol-avec-nos-dechets-les-plus-dangereux",
      "date": "2026-12-22",
      "titre": "Le sous-sol devient le lieu de stockage de nos déchets toxiques",
@@ -5845,6 +6065,25 @@
   },
   "Intelligence artificielle": {
    "entrees": [
+    {
+     "id": "alors-qu-anthropic-restreint-l-acces-a-claude-mistral-ouvre-",
+     "date": "2026-12-24",
+     "titre": "Alors qu’Anthropic restreint l’accès à Claude, Mistral ouvre grand les portes de l’IA aux scientifiques",
+     "en_clair": "Alors qu’Anthropic restreint l’accès à certaines capacités de Claude Opus 5.6 pour les scientifiques, Mistral prend le contre-pied avec la création d'un groupe de chercheurs baptisé Mistral Discovery.",
+     "liens": [
+      {
+       "source": "01net",
+       "url": "https://www.01net.com/actualites/alors-quanthropic-restreint-lacces-a-claude-mistral-ouvre-grand-les-portes-de-lia-aux-scientifiques.html"
+      },
+      {
+       "source": "Scientific American",
+       "url": "https://www.scientificamerican.com/article/why-scientists-are-pushing-back-against-anthropics-claude-ai-restrictions/"
+      }
+     ],
+     "medias": 6,
+     "note": 4,
+     "edition": null
+    },
     {
      "id": "tesla-delivers-first-steering-wheel-less-cybercab-to-private",
      "date": "2026-12-24",
@@ -7478,6 +7717,25 @@
   "Cybersécurité": {
    "entrees": [
     {
+     "id": "la-commission-de-la-carte-de-presse-visee-par-une-cyberattaq",
+     "date": "2026-12-24",
+     "titre": "Un homme de 19 ans interpellé pour le piratage de la Commission de la carte de presse",
+     "en_clair": "Un jeune homme de 19 ans a été arrêté à Tours, soupçonné d'être à l'origine de la fuite de données de la Commission de la carte de presse. L'instance délivre chaque année leur carte aux journalistes professionnels.",
+     "liens": [
+      {
+       "source": "Le Monde",
+       "url": "https://www.lemonde.fr/pixels/article/2026/12/21/cyberattaque-contre-la-commission-de-la-carte-de-presse-les-informations-personnelles-de-milliers-de-journalistes-divulguees_6824125_4408996.html"
+      },
+      {
+       "source": "Le Nouvel Obs",
+       "url": "https://www.nouvelobs.com/economie/20261221.OBS279837/la-commission-de-la-carte-de-presse-visee-par-une-cyberattaque-une-enquete-ouverte-ce-que-l-on-sait.html"
+      }
+     ],
+     "medias": 10,
+     "note": 3,
+     "edition": null
+    },
+    {
      "id": "face-aux-risques-de-cyberattaques-allez-vous-garder-de-l-arg",
      "date": "2026-12-23",
      "titre": "La BCE recommande de garder de l'argent liquide chez soi face aux cyberattaques",
@@ -7562,25 +7820,6 @@
      ],
      "medias": 3,
      "note": 3,
-     "edition": null
-    },
-    {
-     "id": "la-commission-de-la-carte-de-presse-visee-par-une-cyberattaq",
-     "date": "2026-12-22",
-     "titre": "La Commission de la carte de presse visée par une cyberattaque, une enquête ouverte : ce que l’on sait",
-     "en_clair": "Un hackeur a revendiqué lundi le piratage de l’organisme qui délivre chaque année plus de 35 000 cartes de presse.",
-     "liens": [
-      {
-       "source": "Le Monde",
-       "url": "https://www.lemonde.fr/pixels/article/2026/12/21/cyberattaque-contre-la-commission-de-la-carte-de-presse-les-informations-personnelles-de-milliers-de-journalistes-divulguees_6824125_4408996.html"
-      },
-      {
-       "source": "Le Nouvel Obs",
-       "url": "https://www.nouvelobs.com/economie/20261221.OBS279837/la-commission-de-la-carte-de-presse-visee-par-une-cyberattaque-une-enquete-ouverte-ce-que-l-on-sait.html"
-      }
-     ],
-     "medias": 8,
-     "note": 2,
      "edition": null
     },
     {
@@ -8286,7 +8525,7 @@
        "url": "https://www.bbc.co.uk/news/articles/cqgkk722013zo?at_medium=RSS&at_campaign=rss"
       }
      ],
-     "medias": 36,
+     "medias": 37,
      "note": 5,
      "edition": null
     },
@@ -8294,7 +8533,7 @@
      "id": "guerre-en-ukraine-spacex-reconna-t-avoir-restreint-l-utilisa",
      "date": "2026-12-24",
      "titre": "SpaceX reconnaît avoir limité Starlink en Ukraine pour un usage militaire non autorisé",
-     "en_clair": "SpaceX a reconnu avoir restreint l'accès à son internet par satellite Starlink en Ukraine. L'entreprise suspectait une utilisation pour déployer des drones militaires.",
+     "en_clair": "SpaceX a restreint l'utilisation de son service Starlink en Ukraine, invoquant une activité non autorisée de drones. Cette décision limite l'accès à un outil de communication crucial pour les forces ukrainiennes.",
      "liens": [
       {
        "source": "The Guardian",
@@ -8305,7 +8544,7 @@
        "url": "https://www.nytimes.com/2026/12/23/business/spacex-starlink-ukraine-drones.html"
       }
      ],
-     "medias": 22,
+     "medias": 25,
      "note": 4,
      "edition": null
     },
@@ -8435,25 +8674,6 @@
       }
      ],
      "medias": 2,
-     "note": 3,
-     "edition": null
-    },
-    {
-     "id": "l-armee-de-l-air-finlandaise-abat-un-drone-suspect-dans-le-c",
-     "date": "2026-12-23",
-     "titre": "L'armée de l'air finlandaise abat un drone suspect dans le centre du pays",
-     "en_clair": "L'armée de l'air finlandaise a abattu un drone suspect dans le centre de la Finlande. Cet incident s'inscrit dans un contexte de tensions accrues liées aux activités de drones près de la frontière russe.",
-     "liens": [
-      {
-       "source": "Euronews (fr)",
-       "url": "https://fr.euronews.com/2026/12/23/larmee-de-lair-finlandaise-abat-un-drone-suspect-dans-le-centre-du-pays"
-      },
-      {
-       "source": "Le Monde",
-       "url": "https://www.lemonde.fr/international/article/2026/12/23/la-finlande-a-abattu-un-engin-volant-dans-le-centre-du-pays_6824889_3210.html"
-      }
-     ],
-     "medias": 5,
      "note": 3,
      "edition": null
     },
@@ -9651,8 +9871,8 @@
     {
      "id": "clint-eastwood-legende-du-cinema-americain-est-mort-a-l-age-",
      "date": "2026-12-24",
-     "titre": "L'acteur et réalisateur Clint Eastwood est mort à 96 ans",
-     "en_clair": "L'acteur et réalisateur américain Clint Eastwood est mort à 96 ans. Il laisse une œuvre majeure du cinéma.",
+     "titre": "Mort de Clint Eastwood : un géant du cinéma américain salué par de nombreux hommages",
+     "en_clair": "Clint Eastwood, acteur et réalisateur américain, est mort, suscitant de nombreux hommages. Sa filmographie, qui compte plus de 70 rôles et 40 films, marque l'histoire du cinéma.",
      "liens": [
       {
        "source": "Le Monde",
@@ -9663,8 +9883,42 @@
        "url": "https://www.lefigaro.fr/culture/mort-de-clint-eastwood-la-presse-mondiale-salue-le-regne-de-plus-d-un-demi-siecle-d-une-legende-hollywoodienne-20261223"
       }
      ],
-     "medias": 43,
+     "medias": 44,
      "note": 4,
+     "edition": null
+    },
+    {
+     "id": "dune-ou-avengers-notre-avis-sur-les-deux-blockbusters-de-sci",
+     "date": "2026-12-24",
+     "titre": "« Dune 3 » et « Avengers: Doomsday » sortent en salles le même jour",
+     "en_clair": "Les blockbusters « Dune : Troisième partie » et « Avengers: Doomsday » sont sortis simultanément en salles. Un premier bilan du box-office permet de comparer leurs performances.",
+     "liens": [
+      {
+       "source": "Usbek & Rica",
+       "url": "https://usbeketrica.com/fr/article/dune-ou-avengers-notre-avis-sur-les-deux-blockbusters-de-science-fiction-les-plus-attendus-de-l-annee"
+      },
+      {
+       "source": "BFM TV",
+       "url": "https://www.bfmtv.com/culture/cinema-series/avengers-doomsday-contre-dune-3-qui-a-remporte-le-match-des-blockbusters-de-fin-d-annee_AV-202612240210.html"
+      }
+     ],
+     "medias": 2,
+     "note": 1,
+     "edition": null
+    },
+    {
+     "id": "orgueil-et-prejuges-filles-et-babioles",
+     "date": "2026-12-24",
+     "titre": "Une nouvelle adaptation d'Orgueil et Préjugés",
+     "en_clair": "Une nouvelle adaptation sucrée et colorée du roman Orgueil et Préjugés est présentée. La question se pose de savoir ce qu'elle vaut.",
+     "liens": [
+      {
+       "source": "France Culture",
+       "url": "https://www.radiofrance.fr/franceculture/podcasts/le-regard-culturel/orgueil-et-prejuges-filles-et-babioles-4300091"
+      }
+     ],
+     "medias": 1,
+     "note": 1,
      "edition": null
     },
     {
@@ -10002,21 +10256,6 @@
      ],
      "medias": 2,
      "note": 0,
-     "edition": null
-    },
-    {
-     "id": "dune-ou-avengers-notre-avis-sur-les-deux-blockbusters-de-sci",
-     "date": "2026-12-16",
-     "titre": "« Dune : Troisième partie » et « Avengers : Doomsday » sortent en salles ce mercredi",
-     "en_clair": "Deux blockbusters de science-fiction, « Dune : Troisième partie » et « Avengers : Doomsday », sortent simultanément en salles. La saga Dune, créée dans les années 1960, est une source d'influence majeure.",
-     "liens": [
-      {
-       "source": "Usbek & Rica",
-       "url": "https://usbeketrica.com/fr/article/dune-ou-avengers-notre-avis-sur-les-deux-blockbusters-de-science-fiction-les-plus-attendus-de-l-annee"
-      }
-     ],
-     "medias": 2,
-     "note": 2,
      "edition": null
     },
     {
@@ -10407,6 +10646,25 @@
   "Climat et météo": {
    "entrees": [
     {
+     "id": "le-president-paraguayen-decrete-le-pays-en-etat-de-catastrop",
+     "date": "2026-12-24",
+     "titre": "Le Paraguay décrète l'état de catastrophe climatique après des inondations et une tempête",
+     "en_clair": "Le président paraguayen a décrété l'état de catastrophe climatique après des inondations et une tempête liées à El Niño. Cette mesure permet de mobiliser l'armée pour les opérations de sauvetage.",
+     "liens": [
+      {
+       "source": "RTBF (Belgique)",
+       "url": "https://www.rtbf.be/article/le-president-paraguayen-decrete-le-pays-en-etat-de-catastrophe-climatique-apres-inondations-et-tempete-11834375"
+      },
+      {
+       "source": "France Culture",
+       "url": "https://www.radiofrance.fr/franceculture/podcasts/la-revue-de-presse-internationale/la-revue-de-presse-internationale-emission-du-jeudi-24-decembre-2026-2619680"
+      }
+     ],
+     "medias": 2,
+     "note": 4,
+     "edition": null
+    },
+    {
      "id": "at-least-31-dead-in-new-peru-mudslide-linked-to-el-ni-o",
      "date": "2026-12-24",
      "titre": "Une coulée de boue liée à El Niño fait 54 morts au Pérou",
@@ -10421,7 +10679,7 @@
        "url": "https://www.bbc.co.uk/news/articles/c8755641ylxeo?at_medium=RSS&at_campaign=rss"
       }
      ],
-     "medias": 13,
+     "medias": 14,
      "note": 3,
      "edition": null
     },
@@ -10441,6 +10699,21 @@
       }
      ],
      "medias": 4,
+     "note": 2,
+     "edition": null
+    },
+    {
+     "id": "la-polynesie-fran-aise-placee-en-vigilance-rouge-a-l-approch",
+     "date": "2026-12-24",
+     "titre": "La Polynésie française en vigilance rouge à l'approche de la dépression tropicale Zita",
+     "en_clair": "La Polynésie française a été placée en vigilance rouge à l'approche de la dépression tropicale Zita. Quatre atolls sont menacés par le vent, la pluie et un risque de submersion.",
+     "liens": [
+      {
+       "source": "Le Monde",
+       "url": "https://www.lemonde.fr/planete/article/2026/12/23/la-polynesie-francaise-placee-en-vigilance-rouge-a-l-approche-de-la-depression-tropicale-zita_6824922_3244.html"
+      }
+     ],
+     "medias": 3,
      "note": 2,
      "edition": null
     },
