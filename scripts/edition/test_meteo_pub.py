@@ -4,6 +4,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "social"))
 import generate_meteo_pub as m  # noqa: E402
+import ondes  # noqa: E402
 
 
 class ContenuTest(unittest.TestCase):
@@ -41,20 +42,20 @@ class ContenuTest(unittest.TestCase):
     def test_la_semaine_a_la_meme_echelle_pour_les_trois_zones(self):
         histo = {"jours": {f"2026-12-{n}": {"score": 40} for n in range(18, 25)}}
         par_jour = {f"2026-12-{n}": {"france": {"g": n - 20}, "international": {"g": -3}} for n in range(18, 25)}
-        zones = m._semaine("2026-12-24", histo, par_jour)
+        zones = ondes.zones("2026-12-24", histo, par_jour)
         self.assertEqual([z["nom"] for z in zones], ["Toute l'actualité", "France", "Monde"])
         self.assertEqual(zones[1]["points"][-1], ("jeudi", 4))
-        self.assertTrue(m._complete(zones))
+        self.assertTrue(ondes.complete(zones))
         self.assertIn("−3°", m.semaine(zones))
-        self.assertFalse(m._complete(m._semaine("2026-12-24", {}, {})))
+        self.assertFalse(ondes.complete(ondes.zones("2026-12-24", {}, {})))
 
     def test_l_onde_passe_par_les_mesures_sans_rien_inventer(self):
         mesures = [13, -1, -6, -2, -6, 13, 4]
-        onde = m.ondule(mesures)
+        onde = ondes.ondule(mesures)
         self.assertEqual([round(g, 6) for g in onde[::24]], mesures)
         self.assertGreaterEqual(min(onde), -6 - 1e-9)
         self.assertLessEqual(max(onde), 13 + 1e-9)
-        self.assertEqual(m._sans_trou([("a", None), ("b", 3), ("c", None)]), [3, 3, 3])
+        self.assertEqual(ondes.sans_trou([("a", None), ("b", 3), ("c", None)]), [3, 3, 3])
 
 
 if __name__ == "__main__":
