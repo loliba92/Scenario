@@ -13,7 +13,7 @@ def carte(kind, pct, titre):
 
 
 ARTICLE = {"edition_id": "2026-12-06", "date_str": "2026-12-06", "title": "Une question d'avenir", "image_url": "img/x.webp",
-           "domain": next(iter(b.DOMAIN_THEME_SLUGS)), "question": "Que va-t-il se passer ?",
+           "domain": next(iter(b.DOMAIN_THEME_SLUGS)), "question": "Que va-t-il se passer ?", "problematique": "Que va-t-il se passer ?",
            "scenarios": [{"kind": "favorable", "pct": 30, "titre": "Accord"}, {"kind": "stable", "pct": 50, "titre": "Statu quo"},
                          {"kind": "degrade", "pct": 20, "titre": "Rupture"}]}
 
@@ -36,17 +36,16 @@ class TestBlocs(unittest.TestCase):
         h = b.build_dernier_scenario(ARTICLE, theme_link_base="themes/")
         self.assertIn('<section class="featured-article" id="dernier-scenario">', h)
         self.assertIn("Le dernier scénario", h)
-        self.assertEqual(h.count("<li class=\"hs-"), 3)
-        self.assertIn('style="width:50%"', h)
-        self.assertIn("50&nbsp;%", h)
+        self.assertIn("Ce qu’on cherche à comprendre", h)
+        self.assertIn('Que <span style="white-space:nowrap">va-t-il</span> se passer&nbsp;?', h)
+        self.assertNotIn("Favorable", h)
         self.assertIn('href="archives/2026-12-06.html"', h)
-        self.assertIn('class="hs-meth" href="le-projet.html#probabilite"', h)
         self.assertIn("Lire le scénario", h)
         self.assertIn('class="hs-spot" href="https://open.spotify.com/show/1eycE00I2egdNO50oqeDFQ"', h)
         self.assertIn("Écouter sur Spotify", h)
 
-    def test_dernier_scenario_sans_barres_ni_domaine(self):
-        a = dict(ARTICLE, scenarios=[], question="")
+    def test_dernier_scenario_sans_question(self):
+        a = dict(ARTICLE, problematique=None)
         h = b.build_dernier_scenario(a)
         self.assertNotIn("hs-sc", h)
         self.assertNotIn("hs-q", h)
@@ -97,19 +96,6 @@ class TestScenariosDuJour(unittest.TestCase):
 
 
 class TestDetailsDesBlocs(unittest.TestCase):
-    def test_barre_bornee_entre_0_et_100(self):
-        a = dict(ARTICLE, scenarios=[{"kind": "favorable", "pct": 130, "titre": "A"}, {"kind": "stable", "pct": -5, "titre": "B"},
-                                     {"kind": "degrade", "pct": 10, "titre": "C"}])
-        h = b.build_dernier_scenario(a)
-        self.assertIn('style="width:100%"', h)
-        self.assertIn('style="width:0%"', h)
-
-    def test_ordre_et_noms_des_scenarios(self):
-        h = b.build_dernier_scenario(ARTICLE)
-        self.assertLess(h.index("Favorable"), h.index("Stable"))
-        self.assertLess(h.index("Stable"), h.index("Dégradé"))
-        self.assertIn('aria-label="Les trois scénarios et leur probabilité"', h)
-
     def test_image_decorative_et_lien_unique_au_clavier(self):
         h = b.build_dernier_scenario(ARTICLE)
         self.assertIn('class="hs-img" href="archives/2026-12-06.html" tabindex="-1" aria-hidden="true"', h)
@@ -170,11 +156,20 @@ class TestAccueilAssemble(unittest.TestCase):
         self.assertIn("quiz.html", actualite_diffusion.JEUX)
         self.assertNotIn("home-jeux", b.build_duo("", ""))
 
-    def test_lien_vers_la_methode(self):
-        """Sous le dernier scénario : d'où viennent les pourcentages. Les matières ont déjà leur rangée plus bas."""
-        h = b.build_dernier_scenario(ARTICLE, theme_link_base="themes/")
-        self.assertIn('class="hs-meth" href="le-projet.html#probabilite"', h)
-        self.assertNotIn("themes/", h)
+    def test_problematique_courte(self):
+        q = lambda t: b.extract_problematique(f'<p class="question-text">{t}</p>')
+        self.assertEqual(q("Le foot peut-il survivre ?"), "Le foot peut-il survivre ?")
+        self.assertEqual(q("L'Assemblée générale de l'ONU validera-t-elle la nomination de Catherine Pollard comme secrétaire générale par intérim, "
+                           "et un successeur permanent sera-t-il trouvé ?"),
+                         "L'Assemblée générale de l'ONU validera-t-elle la nomination de Catherine Pollard comme secrétaire générale par intérim ?")
+        self.assertEqual(q("Après l'abandon du droit de veto des maires et l'assouplissement sur les passoires, la nouvelle loi peut-elle relancer "
+                           "l'offre locative sans aggraver la crise ?"),
+                         "La nouvelle loi peut-elle relancer l'offre locative sans aggraver la crise ?")
+        self.assertEqual(q("Le rejet par Donald Trump de toute régulation mondiale de l'IA au G20 de Miami peut-il conduire à une fragmentation "
+                           "entre États-Unis, Chine et Europe d'ici 2028 ?"),
+                         "Le rejet par Donald Trump de toute régulation mondiale de l'IA au G20 de Miami peut-il conduire à une fragmentation "
+                         "entre États-Unis, Chine et Europe ?", "jamais coupée au milieu d'une énumération")
+        self.assertIsNone(b.extract_problematique(""))
 
     def test_style_present(self):
         self.assertIn("<style", self.page)
