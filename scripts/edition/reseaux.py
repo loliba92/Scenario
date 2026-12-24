@@ -283,8 +283,10 @@ def candidates(donnees: dict, etat: dict) -> list[dict]:
 
 
 def places(etat: dict, jour: str, creneau: str) -> int:
-    """Combien d'actualités ce créneau peut encore ajouter : NB_PAR_CRENEAU moins celles déjà prises à ce créneau."""
-    return NB_PAR_CRENEAU.get(creneau, 2) - sum(1 for e in etat.values() if e.get("jour") == jour and e.get("creneau") == creneau)
+    """Combien d'actualités ce créneau peut encore ajouter : NB_PAR_CRENEAU moins celles déjà prises à ce créneau. La météo du soir ne
+    compte pas : elle s'ajoute aux actualités."""
+    return NB_PAR_CRENEAU.get(creneau, 2) - sum(1 for e in etat.values() if e.get("jour") == jour and e.get("creneau") == creneau
+                                                and not str(e.get("id", "")).startswith("meteo-"))
 
 
 def retenues(donnees: dict, etat: dict, jour: str, creneau: str) -> list[dict]:
@@ -640,8 +642,8 @@ DOSSIER_METEO = ROOT / "assets" / "social" / "meteo"
 
 def ajouter_meteo(etat: dict, quand: dt.datetime, creneau: str | None) -> Path | None:
     """« La météo de l'actu » du soir : trois images publiées en carrousel. Make réutilise sa branche « Carrousel » : on écrit
-    carrousel.json et une entrée de cette rubrique. Pas le dimanche, réservé au carrousel de la semaine. Elle occupe une des
-    places du soir. Renvoie la première image, ou None."""
+    carrousel.json et une entrée de cette rubrique. Pas le dimanche, réservé au carrousel de la semaine. Elle s'ajoute aux
+    actualités du soir. Renvoie la première image, ou None."""
     local = quand.astimezone(PARIS)
     jour = local.date().isoformat()
     if creneau != "soir" or local.weekday() == 6 or not METEO_JSON.exists():
