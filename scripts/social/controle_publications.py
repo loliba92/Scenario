@@ -25,6 +25,7 @@ import re
 import sys
 import unicodedata
 import urllib.request
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -124,7 +125,7 @@ def regles(posts: list[dict], maintenant: dt.datetime) -> list[str]:
             soucis.append(f"Texte vide ou trop court : {ou}")
         if ABIME.search(p.get("text") or ""):
             soucis.append(f"Texte abîmé (« {ABIME.search(p['text']).group(0)} ») : {ou}")
-        if EMOJI.search(p.get("text") or ""):
+        if p["status"] != "sent" and EMOJI.search(p.get("text") or ""):          # déjà partie : trop tard pour corriger
             soucis.append(f"Émoji dans le texte : {ou}")
     if local.hour * 60 + local.minute >= 19 * 60 and jour:       # à 19 h, le rendez-vous du soir doit être programmé (sauf le dimanche : carrousel de la semaine)
         meteo = {p["channelService"] for p in jour if titre(p).lower().startswith(METEO)}
@@ -136,8 +137,10 @@ def regles(posts: list[dict], maintenant: dt.datetime) -> list[str]:
 def images_du_jour(jour: str) -> list[tuple[Path, list[str]]]:
     """Les images finies du jour et les titres qu'elles portent."""
     lire = lambda f: json.loads((ROOT / f).read_text(encoding="utf-8")) if (ROOT / f).exists() else {}
+    envois = lire("data/buffer.json").get("envois", {})
+    retirees = {g.removeprefix("reseaux-") for g, f in envois.items() if set(f["reseaux"].values()) == {"retirée"}}
     liste = [(ROOT / "assets/social/actualite" / nom, [f.get("titre", "")]) for nom, f in lire("data/reseaux.json").items()
-             if f.get("jour") == jour and not str(f.get("id", "")).startswith(("meteo-", "carrousel"))]
+             if f.get("jour") == jour and nom not in retirees and not str(f.get("id", "")).startswith(("meteo-", "carrousel"))]
     meteo = lire("data/meteo-pub.json")
     if meteo.get("date") == jour:
         liste += [(ROOT / "assets/social/meteo" / f"{jour}-{n}.jpg", meteo.get("titres", [])) for n in range(1, meteo.get("images", 0) + 1)]
@@ -179,26 +182,31 @@ def regarder(chemin: Path, titres: list[str], cle: str) -> list[dict] | None:
 
 
 def relire_images(jour: str, bilan: dict, cle: str, voir=regarder) -> list[str]:
-    soucis, muettes, faites = [], 0, 0
+    soucis, a_voir = [], []
     relues = bilan.setdefault("images", {})
     for chemin, titres in images_du_jour(jour):
-        nom = chemin.name
         defaut = image_saine(chemin)
         if defaut:
-            soucis.append(f"Image {nom} : {defaut}")
+            soucis.append(f"Image {chemin.name} : {defaut}")
             continue
         empreinte = hashlib.sha256(chemin.read_bytes()).hexdigest()[:16]
-        if relues.get(nom, {}).get("empreinte") == empreinte or not cle or faites >= IMAGES_PAR_PASSAGE:
-            continue
-        faites += 1
-        premier = voir(chemin, titres, cle)
-        second = voir(chemin, titres, cle) if premier else []
+        if cle and relues.get(chemin.name, {}).get("empreinte") != empreinte:
+            a_voir.append((chemin, titres, empreinte))
+    a_voir = a_voir[:IMAGES_PAR_PASSAGE]
+
+    def deux_lectures(x):
+        premier = voir(x[0], x[1], cle)
+        return premier, voir(x[0], x[1], cle) if premier else []
+    with ThreadPoolExecutor(5) as groupe:
+        lectures = list(groupe.map(deux_lectures, a_voir))
+    faites, muettes = len(a_voir), 0
+    for (chemin, _, empreinte), (premier, second) in zip(a_voir, lectures):
         if premier is None or second is None:
             muettes += 1
             continue
         confirmes = [d for d in premier if d["type"] in {s["type"] for s in second}]
-        relues[nom] = {"empreinte": empreinte, "jour": jour, "defauts": [d["type"] for d in confirmes]}
-        soucis += [f"Image {nom}, {d['type'].replace('_', ' ')} : {str(d.get('detail', ''))[:180]}" for d in confirmes]
+        relues[chemin.name] = {"empreinte": empreinte, "jour": jour, "defauts": [d["type"] for d in confirmes]}
+        soucis += [f"Image {chemin.name}, {d['type'].replace('_', ' ')} : {str(d.get('detail', ''))[:180]}" for d in confirmes]
     print(f"Images : {faites} relue(s), {muettes} sans réponse")
     if muettes and muettes == faites and faites > 2:
         soucis.append("La relecture des images ne répond plus (OpenRouter)")
