@@ -241,3 +241,8 @@ Mistral 5 Flash : sans réponse dans 5 essais sur 6.
 `google/gemini-3.7-flash` (`OPENROUTER_MODEL_CONTROLE`, `scripts/social/controle_publications.py`) regarde une fois chaque image finie du jour (une vingtaine) ;
 une seconde lecture seulement si un défaut est vu. C'est le second des deux contrôles indépendants, le premier n'appelle aucun modèle.
 Coût à relever sur OpenRouter après une journée complète ; il compte dans le plafond de 1 € par jour.
+
+## Photos de thème de la banque (24 décembre 2026)
+
+`google/gemini-3.7-flash` (`OPENROUTER_MODEL_THEME`, `scripts/edition/enrichir_banque.py`) : un avis par photo nouvelle, neuf au plus par thème, six thèmes par jour.
+S'arrête de lui-même quand les thèmes sont complets.

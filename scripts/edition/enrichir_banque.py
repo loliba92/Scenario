@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Enrichit chaque jour la banque de photos libres (banque_photos.py) avec Wikimedia Commons. Aucun modèle, aucun coût.
+"""Enrichit chaque jour la banque de photos libres (banque_photos.py) avec Wikimedia Commons.
 
 1. Les personnalités les plus citées dans les titres des derniers jours sont servies d'abord ; plus une personne est citée, plus elle a
    droit à des photos (2 au moins, 8 au plus).
@@ -8,15 +8,19 @@
 
 Une photo n'entre que si tout est vrai : licence libre, nom de la personne (et d'elle seule) dans le nom du fichier, un seul visage visible,
 moins de quatre ans, 700 px de large au moins, rien qui dégrade la personne. Au moindre doute, elle est laissée de côté.
+Thèmes (Ukraine, IA, pétrole… : data/banque-themes.json) : la photo doit rester juste quelle que soit la nouvelle. On ne cherche que parmi les
+images reconnues pour leur qualité par Wikimedia Commons, en largeur, puis Gemini (sans connaître la suite) écarte ce qui n'est pas passe-partout.
 Une photo choisie à l'œil peut être inscrite d'avance dans « a_prendre » (fiche du sujet, nom du fichier Commons) : elle passe en premier.
 Un fichier refusé est noté dans data/banque-refus.json et n'est plus jamais réessayé : pour retirer une photo de la banque, y ajouter son nom.
 
 Usage : python3 scripts/edition/enrichir_banque.py [--essai]     (--essai : n'écrit rien dans le dépôt)
 """
+import base64
 import collections
 import datetime as dt
 import io
 import json
+import os
 import re
 import sys
 import time
@@ -32,8 +36,18 @@ import point_focal
 ACTUALITE = b.ROOT / "data" / "actualite.json"
 REFUS = b.ROOT / "data" / "banque-refus.json"
 UA = "NewsImageLookup/1.0 (low volume)"
+THEMES = b.ROOT / "data" / "banque-themes.json"
+THEMES_PAR_JOUR, PHOTOS_PAR_THEME, AGE_MAX_THEME = int(os.environ.get("THEMES") or 6), 5, 15
+QUALITE = "haswbstatement:P6731=Q63348069"        # « Quality image » : jugée par les contributeurs de Commons
+ECARTES_THEME = re.compile(r"\b(map|carte|logo|diagram|plan|flag of|coat of arms|protest\w*|demonstration|war|ruins?|destroyed|memorial|cemetery|"
+                           r"grave|funeral|military|soldiers?|tank|museum|model|painting|drawing|18\d\d|19\d\d)\b", re.I)
+QUESTION_THEME = ("Un média veut une photo passe-partout pour illustrer n'importe quelle nouvelle sur le thème « {theme} ». Celle-ci convient-elle ? Elle doit évoquer "
+                  "le thème au premier regard, rester juste quelle que soit la nouvelle (bonne ou mauvaise), et être nette et assez claire. Refuse si : le thème ne se "
+                  "reconnaît pas, une personne est au premier plan, un accident, une guerre, une fête ou un événement précis est visible, une marque sans rapport domine, "
+                  "l'image est sombre, démodée, touristique au point d'être déplacée, ou retouchée à l'excès. Réponds en JSON : {{\"convient\": true ou false, \"raison\": \"…\"}}.")
 PAR_JOUR, SUJETS_PAR_JOUR, NOUVEAUX_PAR_JOUR = 8, 6, 3
 MAX_PAR_SUJET, CITATIONS_NOUVEAU, LARGEUR_MIN, AGE_MAX_ANS = 8, 4, 700, 4
+MODELE_THEME = os.environ.get("OPENROUTER_MODEL_THEME", "google/gemini-3.7-flash")
 WIKIS = ("fr", "en")
 LICENCE = re.compile(r"^(public domain|pdm|cc0|cc by(-sa)? \d)", re.I)
 # Fichiers qui ne montrent pas la personne elle-même, la montrent avec quelqu'un d'autre, ou la dégradent.
@@ -144,6 +158,86 @@ def fiches(fichiers: list[str], interroger=appel) -> list[dict]:
     return sortie
 
 
+def themes_a_servir(titres: list[str], banque: dict, themes: dict) -> list[str]:
+    """Les thèmes incomplets, les plus présents dans l'actualité de la semaine d'abord."""
+    essai = {n: {"type": "lieu", "photos": [], **t} for n, t in themes.items()}
+    citations = collections.Counter(b.sujet_de(t, essai) for t in titres if (b.sujet_de(t, banque) or "") in ("", *themes))
+    manque = [n for n in themes if len(banque.get(n, {}).get("photos", [])) < PHOTOS_PAR_THEME]
+    return sorted(manque, key=lambda n: (-citations[n], len(banque.get(n, {}).get("photos", []))))[:THEMES_PAR_JOUR]
+
+
+def photos_de_theme(recherches: list[str], interroger=appel) -> list[list[str]]:
+    """Pour chaque recherche, les fichiers possibles, du plus pertinent au moins pertinent."""
+    listes = []
+    for q in recherches:
+        rep = interroger("commons.wikimedia.org", {"action": "query", "list": "search", "srnamespace": 6, "srlimit": 25, "srsearch": f"{q} {QUALITE}"})
+        noms = [x["title"].split(":", 1)[1] for x in (rep.get("query") or {}).get("search") or []]
+        listes.append([f for f in noms if re.search(r"\.jpe?g$", f, re.I) and not ECARTES_THEME.search(f.replace("_", " "))])
+    return listes
+
+
+def passe_partout(im, theme: str) -> bool | None:
+    """L'avis de Gemini sur une photo de thème ; None s'il ne répond pas (la photo attendra)."""
+    cle = os.environ.get("OPENROUTER_API_KEY", "").strip()
+    if not cle:
+        return None
+    petite = im.copy()
+    petite.thumbnail((768, 768))
+    tampon = io.BytesIO()
+    petite.save(tampon, "JPEG", quality=80)
+    corps = {"model": MODELE_THEME, "temperature": 0, "max_tokens": 600, "response_format": {"type": "json_object"}, "messages": [{"role": "user", "content": [
+        {"type": "text", "text": QUESTION_THEME.format(theme=theme)},
+        {"type": "image_url", "image_url": {"url": "data:image/jpeg;base64," + base64.b64encode(tampon.getvalue()).decode()}}]}]}
+    try:
+        r = urllib.request.Request("https://openrouter.ai/api/v1/chat/completions", data=json.dumps(corps).encode(),
+                                   headers={"Content-Type": "application/json", "Authorization": f"Bearer {cle}"})
+        with urllib.request.urlopen(r, timeout=60) as f:
+            avis = json.loads(json.load(f)["choices"][0]["message"]["content"])
+        print(f"    {'oui' if avis['convient'] else 'non'} : {str(avis.get('raison', ''))[:110]}")
+        return bool(avis["convient"])
+    except Exception as err:  # noqa: BLE001
+        print(f"    sans avis ({type(err).__name__})")
+        return None
+
+
+def enrichir_themes(banque: dict, refus: dict, titres: list[str], themes: dict, dossier: Path, interroger=appel, lire_image=None, juger=passe_partout,
+                    maxi: int = PHOTOS_PAR_THEME) -> int:
+    from PIL import Image, ImageOps
+    n, annee = 0, dt.date.today().year
+    for nom in themes_a_servir(titres, banque, themes):
+        fiche = banque.setdefault(nom, {"type": "theme", "photos": []})
+        fiche.update({k: v for k, v in themes[nom].items() if k != "recherches"})
+        connues = {urllib.parse.unquote(p["origine"]) for p in fiche["photos"]}
+        listes = photos_de_theme(themes[nom]["recherches"], interroger)
+        ordre = [f for rang in range(25) for liste in listes for f in liste[rang:rang + 1] if f not in refus]      # une photo de chaque recherche, à tour de rôle
+        infos = {f["nom"]: f for f in fiches(list(dict.fromkeys(ordre))[:40], interroger)}
+        print(f"{nom} : {len(infos)} photo(s) à examiner")
+        essais = 0
+        for f in (infos[x] for x in dict.fromkeys(ordre) if x in infos):
+            if len(fiche["photos"]) >= maxi or essais >= 9:
+                break
+            annees = [int(x) for x in re.findall(r"\b(20\d\d)\b", f["date"])]
+            if urllib.parse.unquote(f["origine"]) in connues or not LICENCE.search(f["licence"]) or not f["auteur"] or f["largeur"] < 1200 \
+                    or not annees or max(annees) < annee - AGE_MAX_THEME:
+                continue
+            essais += 1
+            try:
+                im = ImageOps.exif_transpose(Image.open(io.BytesIO((lire_image or telecharger)(f["image"])))).convert("RGB")
+            except Exception as err:  # noqa: BLE001
+                print(f"  photo non lue ({type(err).__name__}) : {f['nom'][:70]}")
+                continue
+            print(f"  ? {f['nom'][:80]}")
+            avis = 0.7 <= im.width / im.height <= 2.2 and not deja_vue(im, [d / p["fichier"] for p in fiche["photos"] for d in {b.DOSSIER, dossier}]) and juger(im, nom)
+            if avis is None:
+                continue
+            if not avis:
+                refus[f["nom"]] = f"{nom} : pas passe-partout, ou déjà vue"
+                continue
+            enregistrer(im, banque, nom, f, dossier)
+            n += 1
+    return n
+
+
 def acceptable(f: dict, aujourdhui: dt.date) -> bool:
     annees = [int(x) for x in re.findall(r"\b(20\d\d)\b", f["date"])]
     return bool(LICENCE.search(f["licence"]) and f["largeur"] >= LARGEUR_MIN and f["auteur"] and annees and max(annees) >= aujourdhui.year - AGE_MAX_ANS)
@@ -172,12 +266,7 @@ def deja_vue(im, fichiers: list[Path]) -> bool:
     return any(f.exists() and bin(e ^ empreinte(Image.open(f))).count("1") <= 12 for f in fichiers)
 
 
-def ajouter(banque: dict, nom: str, f: dict, octets: bytes, dossier: Path) -> bool:
-    from PIL import Image, ImageOps
-    im = ImageOps.exif_transpose(Image.open(io.BytesIO(octets))).convert("RGB")
-    if im.width < LARGEUR_MIN or point_focal.nombre_de_visages(im) != 1 \
-            or deja_vue(im, [rep / p["fichier"] for p in banque[nom]["photos"] for rep in {b.DOSSIER, dossier}]):
-        return False
+def enregistrer(im, banque: dict, nom: str, f: dict, dossier: Path) -> None:
     im.thumbnail((1400, 1500))
     base = re.sub(r"[^a-z0-9]+", "-", sans_accents(nom)).strip("-")
     n = 1 + max([int(m.group(1)) for p in banque[nom]["photos"] if (m := re.search(r"-(\d+)\.jpg$", p["fichier"]))] or [0])
@@ -185,6 +274,15 @@ def ajouter(banque: dict, nom: str, f: dict, octets: bytes, dossier: Path) -> bo
     im.save(dossier / f"{base}-{n}.jpg", quality=84, optimize=True)
     banque[nom]["photos"].append({"fichier": f"{base}-{n}.jpg", "credit": credit(f), "licence": f["licence"], "licence_url": f["licence_url"],
                                   "auteur": f["auteur"][:120], "date": f["date"], "origine": f["origine"], "ajoutee": dt.date.today().isoformat()})
+
+
+def ajouter(banque: dict, nom: str, f: dict, octets: bytes, dossier: Path) -> bool:
+    from PIL import Image, ImageOps
+    im = ImageOps.exif_transpose(Image.open(io.BytesIO(octets))).convert("RGB")
+    if im.width < LARGEUR_MIN or point_focal.nombre_de_visages(im) != 1 \
+            or deja_vue(im, [rep / p["fichier"] for p in banque[nom]["photos"] for rep in {b.DOSSIER, dossier}]):
+        return False
+    enregistrer(im, banque, nom, f, dossier)
     return True
 
 
@@ -230,11 +328,21 @@ def main(argv: list[str]) -> int:
         enrichir(banque, refus, titres, dossier, ajoutees)
     except Sature as err:
         print(f"Arrêt pour aujourd'hui, site saturé ({err}).")
+    n_themes = 0
+    try:
+        n_themes = enrichir_themes(banque, refus, titres, b._lire(THEMES), dossier, juger=(lambda im, nom: True) if essai else passe_partout,
+                                   maxi=PHOTOS_PAR_THEME + (3 if essai else 0))      # essai : gratuit, le tri se fait à l'œil
+    except Sature as err:
+        print(f"Thèmes : arrêt pour aujourd'hui, site saturé ({err}).")
     banque = {n: s for n, s in banque.items() if s["photos"]}
-    if not essai:
+    if essai:
+        dossier.mkdir(parents=True, exist_ok=True)
+        (dossier / "banque.json").write_text(json.dumps(banque, ensure_ascii=False, indent=1), encoding="utf-8")
+        (dossier / "refus.json").write_text(json.dumps(refus, ensure_ascii=False, indent=1), encoding="utf-8")
+    else:
         b.BANQUE.write_text(json.dumps(banque, ensure_ascii=False, indent=1), encoding="utf-8")
         REFUS.write_text(json.dumps(refus, ensure_ascii=False, indent=1, sort_keys=True) + "\n", encoding="utf-8")
-    print(f"Banque : {len(ajoutees)} photo(s) ajoutée(s), {sum(len(s['photos']) for s in banque.values())} photos pour {len(banque)} sujets.")
+    print(f"Banque : {len(ajoutees)} portrait(s) et {n_themes} photo(s) de thème ajoutés, {sum(len(s['photos']) for s in banque.values())} photos pour {len(banque)} sujets.")
     return 0
 
 
