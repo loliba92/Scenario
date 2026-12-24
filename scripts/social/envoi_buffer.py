@@ -255,7 +255,7 @@ def envoyer_reel(etat: dict, dossier: Path, heure: str, buffer, maintenant: dt.d
     quand = prevu.astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     org, canaux = buffer.canaux()
     note = etat.setdefault("envois", {}).get(f"reel-{fiche['jour']}") or {"quand": quand, "reseaux": {}}
-    manquants = [r for r in RESEAUX_REEL if r not in note["reseaux"]]
+    manquants = [r for r in RESEAUX_REEL if note["reseaux"].get(r) in (None, "retirée")]          # retiré puis redemandé : il repart
     if not manquants:
         return 0
     erreurs = [f"Reel {r} : réseau déconnecté dans Buffer" for r in manquants if r not in canaux]
