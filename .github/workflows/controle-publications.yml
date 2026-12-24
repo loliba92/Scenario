@@ -1,0 +1,70 @@
+name: Contrôle des publications
+
+# Double contrôle indépendant (scripts/social/controle_publications.py) : des règles fixes sur ce que Buffer contient vraiment,
+# puis un modèle qui regarde les images finies. Après chaque passage qui programme des publications, et une dernière fois le soir.
+# Il ne partage pas la file « hot-topics » : il ne modifie rien lui-même, un retrait est demandé à hot-topics.yml.
+
+on:
+  workflow_run:
+    workflows:
+      - "Alimenter la file de sujets (flux RSS uniquement)"
+      - "Reel météo"
+    types: [completed]
+  schedule:
+    - cron: '23 21 * * *'       # 22 h 23 l'hiver : tout ce qui était prévu est-il parti ?
+  workflow_dispatch:
+
+concurrency:
+  group: controle-publications
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  issues: write
+  actions: write
+
+jobs:
+  controler:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion != 'cancelled'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pillow
+      - name: Contrôler
+        env:
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+        run: python3 scripts/social/controle_publications.py
+      - name: Garder le bilan
+        run: |
+          git config user.name "scenario-topics-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/controle-publications.json 2>/dev/null || true
+          git diff --cached --quiet && exit 0
+          git commit -m "[controle] publications relues"
+          for i in 1 2 3; do git push origin HEAD:main && exit 0; git pull --rebase origin main; done
+          exit 1
+      - name: Retirer les doublons
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [ -f /tmp/controle-retirer.txt ] || exit 0
+          gh workflow run hot-topics.yml --repo "$GITHUB_REPOSITORY" --ref main -f mode=buffer -f retirer="$(cat /tmp/controle-retirer.txt)"
+      - name: Prévenir
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [ -f /tmp/controle.md ] || exit 0
+          titre="Contrôle des publications du $(TZ=Europe/Paris date +%F)"
+          { echo "@$GITHUB_REPOSITORY_OWNER Le contrôle indépendant signale :"; echo; cat /tmp/controle.md; echo; echo "Journal : $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"; } > /tmp/corps.md
+          gh label create alerte-automatique --repo "$GITHUB_REPOSITORY" 2>/dev/null || true
+          n=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --label alerte-automatique --limit 50 --json number,title --jq ".[] | select(.title == \"$titre\") | .number" | head -1)
+          if [ -n "$n" ]; then gh issue comment "$n" --repo "$GITHUB_REPOSITORY" --body-file /tmp/corps.md
+          else gh issue create --repo "$GITHUB_REPOSITORY" --title "$titre" --label alerte-automatique --body-file /tmp/corps.md; fi

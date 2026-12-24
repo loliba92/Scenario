@@ -235,3 +235,9 @@ Mistral 5 Flash : sans réponse dans 5 essais sur 6.
 ### Date de naissance sur les cartes de décès (23 décembre 2026)
 
 `google/gemini-3.7-flash` (`MODELE_NAISSANCE`, scripts/edition/reseaux.py) : un appel par carte de décès, rare. La date n'est gardée que si elle donne exactement l'âge annoncé par les articles.
+
+## Relecture des images publiées (24 décembre 2026)
+
+`google/gemini-3.7-flash` (`OPENROUTER_MODEL_CONTROLE`, `scripts/social/controle_publications.py`) regarde une fois chaque image finie du jour (une vingtaine) ;
+une seconde lecture seulement si un défaut est vu. C'est le second des deux contrôles indépendants, le premier n'appelle aucun modèle.
+Coût à relever sur OpenRouter après une journée complète ; il compte dans le plafond de 1 € par jour.
