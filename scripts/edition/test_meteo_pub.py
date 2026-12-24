@@ -38,6 +38,16 @@ class ContenuTest(unittest.TestCase):
         self.assertIn("Culture · Tech · Sport", pages[1])
         self.assertEqual(m.credits(c), "Culture, Tech, Sport")
 
+    def test_la_semaine_a_la_meme_echelle_pour_les_trois_zones(self):
+        histo = {"jours": {f"2026-12-{n}": {"score": 40} for n in range(18, 25)}}
+        par_jour = {f"2026-12-{n}": {"france": {"g": n - 20}, "international": {"g": -3}} for n in range(18, 25)}
+        zones = m._semaine("2026-12-24", histo, par_jour)
+        self.assertEqual([z["nom"] for z in zones], ["Toute l'actualité", "France", "Monde"])
+        self.assertEqual(zones[1]["points"][-1], ("jeudi", 4))
+        self.assertTrue(m._complete(zones))
+        self.assertIn("−3°", m.semaine(zones))
+        self.assertFalse(m._complete(m._semaine("2026-12-24", {}, {})))
+
 
 if __name__ == "__main__":
     unittest.main()
