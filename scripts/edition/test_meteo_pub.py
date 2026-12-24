@@ -22,17 +22,21 @@ class ContenuTest(unittest.TestCase):
         zone = {"g": -2, "i": "x", "t": "Tempête", "s": 10, "v": 3}
         c = {"jour": "jeudi 24 décembre", "score": 40, "tuiles": [{"nom": "France", **zone, "titres": titres}, {"nom": "Monde", **zone, "titres": titres[:1]}]}
         pages = m.pages(c)
-        self.assertEqual(len(pages), 3)
+        self.assertEqual(len(pages), 2)      # Monde, une seule nouvelle sans photo : pas de page
         self.assertIn("+3° depuis hier", pages[1])
-        self.assertEqual(m.fiche(c, "2026-12-24", len(pages))["images"], 3)
+        self.assertEqual(m.fiche(c, "2026-12-24", len(pages))["images"], 2)
 
     def test_les_domaines_restants_tiennent_sur_une_page(self):
         zone = {"g": -2, "i": "x", "t": "Tempête", "s": 10, "v": 3, "titres": []}
-        autres = [{"id": n, "sens": None, "domaine": n, "titre": f"Nouvelle {n}"} for n in ("Culture", "Tech", "Sport")]
+        photo = "data:image/jpeg;base64,x"
+        autres = [{"id": f"{d}{n}", "sens": None, "domaine": d, "titre": f"{d} {n}", "source": d, **({"photo": photo} if n else {})}
+                  for d in ("Culture", "Tech", "Sport") for n in range(3)]
         c = {"jour": "jeudi 24 décembre", "score": 40, "tuiles": [{"nom": "France", **zone}, {"nom": "Monde", **zone}], "autres": autres}
+        self.assertEqual([t["titre"] for t in m.page_commune(c)], ["Culture 1", "Culture 2", "Tech 1", "Sport 1"])      # quatre, toutes illustrées
         pages = m.pages(c)
-        self.assertEqual(len(pages), 3)
+        self.assertEqual(len(pages), 2)
         self.assertIn("Culture · Tech · Sport", pages[1])
+        self.assertEqual(m.credits(c), "Culture, Tech, Sport")
 
 
 if __name__ == "__main__":
