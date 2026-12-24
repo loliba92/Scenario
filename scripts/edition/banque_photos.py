@@ -26,9 +26,10 @@ def _lire(chemin: Path) -> dict:
 RANGS = {"personne": 0, "lieu": 1, "theme": 2}
 THEME_MIN = 3        # un thème (Ukraine, IA, pétrole…) ne sert qu'avec trois photos au moins : jamais la même image à chaque nouvelle
 
-# Un événement précis se montre : une vue générale du pays n'en dirait rien, la photo du média reste.
+# Un événement précis se montre : une vue générale du pays n'en dirait rien, et une belle vue de Kiev jurerait avec une frappe. La photo du média reste.
 EVENEMENT = re.compile(r"séisme|tremblement|explosion|incendie|inondation|coulée|glissement|ouragan|typhon|naufrage|crash|déraille|effondre|tombe\b|"
-                       r"découv|archéolog|fouilles|mammifère|animal|animaux|espèce|manifest|rassemblement|hommage", re.I)
+                       r"découv|archéolog|fouilles|mammifère|animal|animaux|espèce|manifest|rassemblement|hommage"
+                       r"|\bmorts?\b|\btuée?s?\b|blessé|victime|\bfrapp|bombard|\battaqu|\bviol|décès|mortel|\bbombes?\b|pilonn|missile|tempête|\bimages?\b|\bphotos?\b|dévoile", re.I)
 
 
 def sujet_de(titre: str, banque: dict) -> str | None:

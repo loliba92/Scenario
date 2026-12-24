@@ -1,7 +1,7 @@
 {
  "Ukraine": {"mots": ["Ukraine", "Kiev", "ukrainien", "ukrainienne", "ukrainiens", "ukrainiennes"], "recherches": ["+Kyiv Maidan Nezalezhnosti", "+Kyiv Dnipro skyline", "+Saint Sophia Cathedral Kyiv"]},
  "Russie": {"mots": ["Russie", "Moscou", "russe", "russes"], "sauf": "ukrain|Kiev|Crimée|Zapori", "recherches": ["Moscow Red Square", "Moscow City skyline", "Moscow river embankment", "Moscow"]},
- "Chine": {"mots": ["Chine", "Pékin", "chinois", "chinoise", "chinoises"], "sauf": "mer de Chine|Taïwan", "recherches": ["Beijing skyline", "Tiananmen gate", "Shanghai Pudong skyline", "Beijing", "Shanghai"]},
+ "Chine": {"mots": ["Chine", "Pékin", "chinois", "chinoise", "chinoises"], "sauf": "mer de Chine|Taïwan|lunaire|\\bLune\\b|spatial|fusée", "recherches": ["Beijing skyline", "Tiananmen gate", "Shanghai Pudong skyline", "Beijing", "Shanghai"]},
  "États-Unis": {"mots": ["États-Unis", "Maison Blanche", "Washington"], "sauf": "Washington Post", "recherches": ["White House Washington", "Washington Monument", "New York skyline Manhattan", "Washington, D.C."]},
  "Liban": {"mots": ["Liban", "Beyrouth", "Hezbollah"], "recherches": ["+Beirut skyline", "+Raouche Pigeon Rocks Beirut", "+Mohammad Al-Amin Mosque Beirut"]},
  "Israël": {"mots": ["Israël", "israélien", "israélienne", "Knesset"], "sauf": "Gaza|Cisjordanie|Liban|Beyrouth|Hezbollah|Iran", "recherches": ["+Knesset building", "+Jerusalem Old City panorama", "+Tel Aviv skyline"]},

@@ -264,7 +264,9 @@ def acceptable(f: dict, aujourdhui: dt.date) -> bool:
 
 
 def credit(f: dict) -> str:
-    auteur = re.sub(r"^(photo(graph)?( by)?|author|©)\s*:?\s*", "", f["auteur"], flags=re.I)[:90].strip()
+    auteur = re.sub(r"^(photo(graph)?( by)?|author|©)\s*:?\s*", "", f["auteur"], flags=re.I)
+    auteur = re.sub(r"\s*\((talk|website|discussion|https?:[^)]*|www\.[^)]*|[^)]*(shutterstock|istock)[^)]*)\)", "", auteur, flags=re.I)
+    auteur = re.sub(r"https?://|/$", "", auteur.strip(" .")) if len(auteur) <= 70 else re.split(r" - |, ", auteur)[0][:70].strip()
     return auteur if re.match(r"public domain|pdm|cc0", f["licence"], re.I) else f"{auteur} / {f['licence']}"
 
 
