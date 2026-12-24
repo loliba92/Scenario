@@ -30,7 +30,7 @@ import unicodedata
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from urllib.error import HTTPError
-from urllib.parse import quote, urlsplit
+from urllib.parse import quote, urlencode, urlsplit
 from urllib.request import Request, urlopen
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -61,7 +61,7 @@ OPINION = re.compile(r"^\W*(?:édito|éditorial|tribune|opinion|chronique|billet
 DECES = re.compile(r"\b(?:mort|morte|meurt|décès|décédée?|obsèques|hommages?)\b", re.I)
 OFFICIELS = ("gouv.fr", "elysee.fr", "legifrance.gouv.fr", "conseil-constitutionnel.fr", "senat.fr", "assemblee-nationale.fr",
              "europa.eu", "insee.fr", "banque-france.fr", "service-public.fr")
-REFERENCE = "wikipedia.org"                     # pour les repères seulement (définitions, fonctionnement), jamais pour l'actualité
+REFERENCE = ("wikipedia.org", "vikidia.org")                     # pour les repères seulement (définitions, fonctionnement), jamais pour l'actualité
 
 
 # ---------------------------------------------------------------------------
@@ -121,7 +121,7 @@ def media(url: str) -> str:
 
 def officiel(url: str) -> bool:
     hote = urlsplit(url).netloc.lower()
-    return any(hote == d or hote.endswith("." + d) for d in OFFICIELS + (REFERENCE,))
+    return any(hote == d or hote.endswith("." + d) for d in OFFICIELS + REFERENCE)
 
 
 def faits_confirmes(faits: list[dict], sources: list[dict]) -> list[dict]:
@@ -336,7 +336,23 @@ def lire_wikipedia(titre: str) -> dict | None:
     return None
 
 
-def reperes(sujet: dict, faits: list[dict], cle: str, journal: list, lire=lire_wikipedia) -> tuple[list[dict], list[dict]]:
+def lire_vikidia(titre: str) -> dict | None:
+    """La même notion dans l'encyclopédie pour les 8-13 ans : plus simple encore, et disponible quand Wikipédia limite les demandes."""
+    q = urlencode({"action": "query", "format": "json", "prop": "extracts", "exintro": 1, "explaintext": 1, "redirects": 1, "titles": titre.strip()})
+    try:
+        with urlopen(Request("https://fr.vikidia.org/w/api.php?" + q, headers={"User-Agent": publication.AGENT}), timeout=15) as r:
+            page = next(iter(json.load(r)["query"]["pages"].values()))
+        texte = page.get("extract") or ""
+        return {"url": "https://fr.vikidia.org/wiki/" + quote(page["title"].replace(" ", "_")), "texte": texte[:4000]} if len(texte) >= 100 else None
+    except (OSError, ValueError, KeyError, StopIteration):
+        return None
+
+
+def lire_encyclopedie(titre: str) -> dict | None:
+    return lire_wikipedia(titre) or lire_vikidia(titre)
+
+
+def reperes(sujet: dict, faits: list[dict], cle: str, journal: list, lire=lire_encyclopedie) -> tuple[list[dict], list[dict]]:
     """Ce qu'il faut savoir pour comprendre : (pages lues, repères avec leur phrase exacte). Vide si rien n'est trouvé."""
     r = demander(
         "Un lecteur qui n'a rien suivi lit cette actualité. Quelles notions doit-on lui expliquer pour qu'il comprenne le mécanisme et l'enjeu "
@@ -418,7 +434,8 @@ RIGUEUR
 """ + pedagogie.REGLE
 
 
-def rediger(sujet: dict, faits: list[dict], cle: str, journal: list, corrections: list[str], modele: str = REDACTEUR) -> dict:
+def rediger(sujet: dict, faits: list[dict], cle: str, journal: list, corrections: list[str], modele: str = REDACTEUR,
+            avant: dict | None = None) -> dict:
     prompt = (
         STYLE + "\n\nRéponds en JSON {\"titre\": \"...\", \"chapeau\": \"...\", \"sections\": [{\"intertitre\": \"...\", "
         "\"paragraphes\": [{\"texte\": \"...\", \"faits\": [1, 2]}]}], \"lexique\": [{\"terme\": \"...\", \"definition\": \"...\"}], "
@@ -427,7 +444,9 @@ def rediger(sujet: dict, faits: list[dict], cle: str, journal: list, corrections
         + "\nREPÈRES (pour expliquer, à citer par leur numéro comme les faits)\n"
         + "\n".join(f"{f['id']}. {f['fait']}" for f in faits if f.get("repere")))
     if corrections:
-        prompt += "\n\nTa version précédente a été refusée. Corrige ces points :\n- " + "\n- ".join(corrections[:15])
+        prompt += ("\n\nTA VERSION PRÉCÉDENTE\n" + json.dumps(avant, ensure_ascii=False) if avant else "")
+        prompt += ("\n\nElle a été relue. Rends l'article entier : corrige ou supprime seulement les passages signalés, recopie le reste "
+                   "mot pour mot. Points à corriger :\n- " + "\n- ".join(corrections[:15]))
     return demander(prompt, modele, cle, temperature=0.5, journal=journal)
 
 
@@ -551,8 +570,9 @@ def produire(sujet: dict, cle: str, sources: list[dict], journal: list | None = 
     fiche["faits"] = faits
     fiche["sources"] = list(dict.fromkeys(sources[p["source"]]["url"] for f in faits for p in f["preuves"]))    # celles qui ont servi
     soucis: list[str] = []
+    article: dict | None = None
     for essai in range(4):                        # trois rédactions, puis retrait des phrases encore contestées
-        article = rediger(sujet, faits, cle, journal, soucis) if essai < 3 else elaguer(article, soucis)
+        article = rediger(sujet, faits, cle, journal, soucis, avant=article) if essai < 3 else elaguer(article, soucis)
         soucis = controler(article, faits, sources, cle, journal)
         fiche.update(article=article, problemes=soucis)
         if not soucis and longueur(article) >= MOTS_MIN:

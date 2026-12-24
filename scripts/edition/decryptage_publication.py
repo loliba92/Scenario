@@ -279,7 +279,7 @@ def publier(fiche: dict, sujet: dict, racine: Path = RACINE, photo=chercher_phot
                                    {p.get("photo") for p in precedents})
     jour = maintenant.date().isoformat()
     nom = f"{jour}-{adresse(a['titre'])}"
-    entree = {"nom": nom, "sujet": sujet["id"], "sujet_titre": sujet["titre"], "liens": [s for s in fiche["sources"] if "wikipedia.org" not in s], "titre": a["titre"], "chapeau": a["chapeau"],
+    entree = {"nom": nom, "sujet": sujet["id"], "sujet_titre": sujet["titre"], "liens": [s for s in fiche["sources"] if not re.search(r"(wikipedia|vikidia)\.org", s)], "titre": a["titre"], "chapeau": a["chapeau"],
               "jour": jour, "publie_le": maintenant.isoformat(), "domaine": sujet.get("domaine") or "", "theme": sujet.get("theme") or "",
               "chemin": f"decryptages/{nom}.html", "image": f"assets/decryptage/{nom}.jpg", "credit": auteur, "photo": numero}
     html_page = page(dict(entree, article=a, sources=fiche["sources"], alt="Illustration de l’article"), precedents[:-4:-1])
