@@ -72,44 +72,15 @@ def bloc_tag(data: dict) -> str:
     return f'<div class="ligne">{icone}{tag}</div>' if icone else tag
 
 
-def couleur_risque(p: int) -> str:
-    """Couleur de la bande à la position p (0 = bleu, risk off ; 100 = rouge, risk on)."""
-    bleu, rouge = (47, 111, 224), (224, 68, 58)
-    return "rgb({},{},{})".format(*(round(b + (r - b) * p / 100) for b, r in zip(bleu, rouge)))
+COULEURS_SUITES = {"favorable": "#7cc79b", "stable": "#8fb4d8", "degrade": "#e58a6d"}      # les trois branches du logo, éclaircies
 
 
-def bloc_risque(position) -> str:
-    """Bande fine bleue (risk off) → rouge (risk on) avec un point lumineux à la position de l'actualité ; le libellé du côté où elle penche
-    est en couleur, l'autre est pâle. Rien si l'actualité ne compte pas dans le climat."""
-    if position is None:
+def bloc_suite(data: dict) -> str:
+    """Le grand pourcentage d'un scénario et sa barre, dans la couleur de sa branche ; vide pour les autres images."""
+    if data.get("pct") is None:
         return ""
-    p = max(0, min(100, int(position)))
-    c = couleur_risque(p)
-    actif_off, actif_on = (" actif", "") if p < 50 else ("", " actif")
-    halo = c.replace("rgb", "rgba").replace(")", ",.3)")
-    return (f'<div class="risque"><div class="barre"><div class="point" style="left:{p}%;background:{c};box-shadow:0 0 0 7px {halo},0 0 28px {c}"></div></div>'
-            f'<div class="libelles"><span class="off{actif_off}">RISK OFF</span><span class="on{actif_on}">RISK ON</span></div></div>')
-
-
-def couleur_france(score: float) -> str:
-    """Rouge si l'impact pour la France est négatif, vert s'il est positif."""
-    return "#e0443a" if score < 0 else "#3fae6a"
-
-
-def bloc_france(score) -> str:
-    """Bande de l'édition : défavorable (rouge) → favorable (vert) pour la France, avec un point au score de l'édition (de -1 à +1).
-    Rien si l'édition n'a pas de score."""
-    if score is None:
-        return ""
-    try:
-        s = max(-1.0, min(1.0, float(score)))
-    except (TypeError, ValueError):
-        return ""
-    p = max(4, min(96, round((s + 1) / 2 * 100)))          # le point reste dans la bande, même pour un score extrême
-    c = couleur_france(s)
-    actif_off, actif_on = (" actif", "") if s < 0 else ("", " actif")
-    return (f'<div class="risque france"><div class="barre"><div class="point" style="left:{p}%;background:{c};box-shadow:0 0 0 7px rgba(255,255,255,.18),0 0 24px {c}"></div></div>'
-            f'<div class="libelles"><span class="off{actif_off}">DÉFAVORABLE</span><span class="mid">POUR LA FRANCE</span><span class="on{actif_on}">FAVORABLE</span></div></div>')
+    p, c = max(0, min(100, int(data["pct"]))), COULEURS_SUITES[data["branche"]]
+    return f'<div class="pct" style="color:{c}">{p}\u00a0%</div><div class="jauge"><i style="width:{p}%;background:{c}"></i></div>'
 
 
 VISAGE_CIBLE_Y = 390    # px depuis le haut : le centre du visage (ou du sujet) ne descend pas plus bas, le texte recouvre la suite
@@ -183,16 +154,18 @@ def composer(data: dict, photo: Path | None) -> str:
         classe = ""
     else:
         tag_photo, classe = "", "sans-photo"
+    if data.get("fiche"):          # carrousel du scénario : texte seul, sur la photo assombrie
+        classe = f"{classe} fiche{'' if data.get('title') else ' contexte'}".strip()
     if actu and tag_photo and (data.get("deces") or est_deces(data.get("title", ""))):    # hommage : noir et blanc, titre centré, sans résumé
         classe = "deces"
         annees = ANNEES.search(f'{data.get("title", "")} {data.get("resume", "")}')       # jamais calculées : seulement si les textes les donnent
         dates = data.get("annees") or (f"{annees.group(1)} – {annees.group(2)}" if annees else "")
-        data = {**data, "tag": dates or "Disparition", "resume": "",
-                "risque": None, "france": None, "icone": ""}
-    credit = f'<div class="credit">Photo : {html.escape(data["credit"])}</div>' if (classe != "sans-photo" and data.get("credit")) else ""
+        data = {**data, "tag": dates or "Disparition", "resume": "", "icone": ""}
+    credit = f'<div class="credit">Photo : {html.escape(data["credit"])}</div>' if ("sans-photo" not in classe and data.get("credit")) else ""
     return (modele.replace("__PHOTO_TAG__", tag_photo).replace("__CLASSE__", classe).replace("__CREDIT__", credit).replace("__TAG_BLOC__", bloc_tag(data))
             .replace("__RUBRIQUE__", html.escape(data.get("rubrique", ""))).replace("__TAG__", html.escape(data.get("tag", ""))).replace("__TITLE__", html.escape(fr(data["title"])))
-            .replace("__LONG__", "long" if len(data["title"]) > 70 else "").replace("__RESUME__", html.escape(fr(data.get("resume") or ""))).replace("__RISQUE__", bloc_france(data["france"]) if data.get("france") is not None else bloc_risque(data.get("risque")))
+            .replace("__LONG__", "long" if len(data["title"]) > 70 else "").replace("__RESUME__", html.escape(fr(data.get("resume") or ""))).replace("__SUITE__", bloc_suite(data))
+            .replace("__APPEL__", html.escape(data.get("appel", "")))
             )
 
 
