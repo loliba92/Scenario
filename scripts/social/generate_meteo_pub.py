@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """Les images « La météo de l'actu » du jour (1080x1350), pour Instagram et Facebook : un carrousel de sept pages au plus.
 
-1. l'accroche, la photo de la nouvelle qui pèse le plus et les températures (France, Monde, trois domaines) ;
+1. l'accroche, la photo de la nouvelle qui pèse le plus (dans son cadre, sans texte dessus) et les températures (France, Monde, trois domaines) ;
 2. une page par zone (France, Monde, puis les trois domaines qui pèsent le plus ce jour-là) : sa température, sa tendance et les
    nouvelles qui la font, inquiétantes et rassurantes. Une nouvelle n'apparaît qu'une fois ; une zone sans nouvelle propre n'a pas de page ;
 3. la conclusion : Scénario, « Rien n’est écrit à l’avance. La suite, c’est à vous de l’écrire. »
 
-Chaque photo vient de l'article et porte son crédit (sans photo lisible : la photo du temps).
+Chaque photo vient de la banque de photos libres, sinon de l'article, et son crédit est donné sur la dernière page (sans photo lisible : la photo du temps).
 Fabriquées une fois par jour, au passage du soir, dans assets/social/meteo/ ; les 14 derniers jours sont gardés.
 Le script ne publie rien lui-même : reseaux.py les ajoute au flux, sauf le dimanche (carrousel de la semaine).
 
@@ -26,6 +26,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 sys.path[:0] = [str(HERE), str(ROOT / "scripts" / "edition")]
 
+import banque_photos  # noqa: E402
 import climat  # noqa: E402
 import climat_page  # noqa: E402
 import reseaux  # noqa: E402
@@ -53,7 +54,16 @@ def telecharger(c: dict, dossier: Path) -> None:
     """Ajoute à chaque titre sa photo prête à intégrer (`photo`) ; une photo illisible ou trop petite est laissée de côté."""
     titres = [t for x in c["tuiles"] for t in x["titres"]]
 
+    prises: set = set()
+    for t in titres:             # d'abord la banque de photos libres, l'une après l'autre : jamais deux fois la même dans un carrousel
+        libre = None if t.get("deces") else banque_photos.choisir(t["titre"], exclues=prises)
+        if libre:
+            prises.add(libre[0].name)
+            t["photo"], t["source"] = _data(libre[0], "image/jpeg"), libre[1]
+
     def une(n):
+        if titres[n].get("photo"):
+            return
         f = reseaux.telecharger_photo(titres[n].get("image", ""), dossier / f"{n}.jpg")
         if f:
             titres[n]["photo"] = _data(f, "image/jpeg")
@@ -81,10 +91,13 @@ def _nouvelles(domaine: dict, par_id: dict, vus: list[dict]) -> list[dict]:
     for sens in ("off", "on"):
         n = 0
         for ident, titre in domaine[sens]:
+            if reseaux.a.sans_sujet(par_id.get(ident) or {}):
+                continue
             deja = any(v["id"] == ident or _meme_affaire(v["titre"], titre) for v in vus)
             if n < PAR_SENS and not deja and not ECARTES.search(titre):
                 n += 1
-                nouvelle = {"id": ident, "sens": sens, "titre": titre, **_photo_de_presse(par_id.get(ident, {}))}
+                nouvelle = {"id": ident, "sens": sens, "titre": titre, "deces": ident in par_id and reseaux.est_hommage(par_id[ident]),
+                            **_photo_de_presse(par_id.get(ident, {}))}
                 liste.append(nouvelle)
                 vus.append(nouvelle)
     return liste
@@ -125,8 +138,9 @@ def pages(c: dict) -> list[str]:
     monde = sorted(c["tuiles"], key=lambda x: x["nom"] != "Monde")     # la une vient du monde, sinon de la France
     une = next((t for x in monde for t in x["titres"] if t.get("photo")), None)
     fond = une["photo"] if une else temps
-    credit = e(f'Photo\u00a0: {une["source"] if une else auteur + " / Pexels"}').replace(" ", "\u00a0")
-    legende = f'{titre(une["titre"])} · {credit}' if une else credit
+    legende = titre(une["titre"]) if une else ""
+    # Aucun texte sur une photo (demande du propriétaire, 24 décembre 2026) : la photo est dans son cadre, le texte sur fond uni.
+    cadre = f"border-radius:28px;background:url({fond}) 50% 35%/cover"
     tete = """<!doctype html><meta charset="utf-8"><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=Inter:wght@500;600;700&display=swap" rel="stylesheet">
 <style>*{box-sizing:border-box;margin:0;padding:0}
 body{width:1080px;height:1350px;overflow:hidden;position:relative;display:flex;flex-direction:column;padding:44px 56px 0;font-family:Inter,sans-serif;color:#fff;background:#0f1624}
@@ -142,8 +156,8 @@ h1{font:900 64px/1.08 Fraunces,serif;letter-spacing:-.5px;text-shadow:0 3px 24px
     def grande(x):
         return (f'<div style="flex:1;min-width:0;border-radius:32px;padding:26px 30px 26px;background:{_couleur(x["s"])};box-shadow:0 18px 40px rgba(0,0,0,.35)">'
                 f'<div style="font:700 44px Inter">{e(x["nom"])}</div>'
-                f'<div style="display:flex;align-items:center;justify-content:space-between;height:200px">'
-                f'<span style="font:900 180px/1 Fraunces,serif;letter-spacing:-6px;white-space:nowrap;margin-left:-4px">{x["g"]}°</span>'
+                f'<div style="display:flex;align-items:center;justify-content:space-between;height:170px">'
+                f'<span style="font:900 160px/1 Fraunces,serif;letter-spacing:-6px;white-space:nowrap;margin-left:-4px">{x["g"]}°</span>'
                 f'<span style="font-size:96px;line-height:1">{x["i"]}</span></div>'
                 f'<div data-fit style="font:600 36px Inter;white-space:nowrap;overflow:hidden">{e(x["t"])}</div></div>')
 
@@ -159,24 +173,26 @@ h1{font:900 64px/1.08 Fraunces,serif;letter-spacing:-.5px;text-shadow:0 3px 24px
                f'<span>−10° inquiétant</span><span style="flex:1;height:10px;border-radius:5px;background:linear-gradient(90deg,{",".join(COULEURS)})"></span>'
                f'<span>rassurant 35°</span></div>')
     # La photo prend toute la place que le reste laisse libre : aucun vide, quel que soit le nombre de domaines.
-    un = (tete + f'<div class="fond" style="height:{820 if domaines else 940}px;background-image:linear-gradient(180deg,rgba(8,12,22,.66),rgba(8,12,22,.05) 22%,rgba(8,12,22,.28) 46%,rgba(15,22,36,.8) 68%,#0f1624),url({fond})"></div>'
-          + marque
-          + f'<div style="margin-top:auto"><p style="font:600 26px/1.35 Inter;color:#fff;text-wrap:balance;text-shadow:0 1px 4px #000,0 0 18px #000">{legende}</p>'
-          f'<h1 style="margin:14px 0 0 -6px;font-size:132px;line-height:1.1;letter-spacing:-2px;white-space:nowrap">La météo <em>de l’actu</em></h1>'
-          f'<p style="margin:2px 0 30px;font:600 40px Inter">Le monde va-t-il mieux aujourd’hui\u00a0?</p></div>'
+    un = (tete + marque
+          + f'<h1 style="margin:16px 0 0 -6px;font-size:132px;line-height:1.1;letter-spacing:-2px;white-space:nowrap">La météo <em>de l’actu</em></h1>'
+          f'<p style="margin:0 0 24px;font:600 40px Inter">Le monde va-t-il mieux aujourd’hui\u00a0?</p>'
+          f'<div style="flex:1;min-height:0;{cadre}"></div>'
+          f'<p style="margin:12px 0 22px;font:600 32px/1.3 Inter;text-wrap:balance">{legende}</p>'
           f'<div style="display:flex;gap:20px">{"".join(grande(x) for x in c["tuiles"][:2])}</div>'
           + domaines + echelle
           + f'<div class="pied" style="margin-top:0"><span>L’actu comprise en 1\u00a0seconde</span><b>lesscenarios.fr</b></div>')
 
     fleche = lambda t: ('<span style="color:#1f63c7">▼</span>' if t["sens"] == "off" else '<span style="color:#c93a2e">▲</span>')
-    credite = lambda t: e(f'Photo\u00a0: {t["source"]}') if t.get("photo") else e(f"Photo\u00a0: {auteur} / Pexels")
+    # Les crédits sont réunis sur la dernière page (demande du propriétaire, 24 décembre 2026) : les cartes n'ont que l'actualité.
+    montrees = [une] * bool(une) + [t for x in c["tuiles"] if len(x["titres"]) >= MIN_PAR_PAGE for t in x["titres"][:4] if t.get("photo")]
+    credits = ", ".join([*dict.fromkeys(t["source"] for t in montrees if t.get("source")), f"{auteur} / Pexels"])
 
-    def carte(t):
-        return (f'<div style="display:flex;flex:1;min-height:0;max-height:230px;background:#fff;color:#16202e;border-radius:28px;overflow:hidden">'
-                f'<div style="flex:none;width:250px;background:url({t.get("photo") or temps}) center/cover"></div>'
-                f'<div style="flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;padding:0 28px">'
-                f'<div data-fit style="max-height:132px;overflow:hidden;font:700 34px/1.25 Inter;text-wrap:pretty">{fleche(t)} {titre(t["titre"])}</div>'
-                f'<div style="font:500 24px Inter;color:#66758a;margin-top:8px">{credite(t)}</div></div></div>')
+    def carte(t):                     # même hauteur sur toutes les pages : peu de nouvelles, elles restent en haut
+        return (f'<div style="display:flex;flex:1;min-height:0;max-height:208px;background:#fff;color:#16202e;border-radius:28px;overflow:hidden">'
+                f'<div style="flex:none;width:280px;background:url({t.get("photo") or temps}) 50% 30%/cover"></div>'
+                f'<div style="flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;padding:0 26px">'
+                f'<div data-fit style="max-height:196px;overflow:hidden;font:700 44px/1.2 Inter;text-wrap:pretty">{fleche(t)} {titre(t["titre"])}</div>'
+                f'</div></div>')
 
     def tendance(x):
         if x.get("v") is None:
@@ -186,26 +202,23 @@ h1{font:900 64px/1.08 Fraunces,serif;letter-spacing:-.5px;text-shadow:0 3px 24px
         return f' · {"+" if x["v"] > 0 else "−"}{abs(x["v"])}° depuis hier'
 
     def zone(x):
-        """Une page : la photo de la première nouvelle illustrée, la température en très grand, puis les nouvelles."""
-        tete_de_page = next((t for t in x["titres"] if t.get("photo")), x["titres"][0])
-        autres = [t for t in x["titres"] if t is not tete_de_page]
-        return (tete + f'<div class="fond" style="height:830px;background-image:linear-gradient(180deg,rgba(8,12,22,.72),rgba(8,12,22,.12) 24%,rgba(8,12,22,.35) 48%,rgba(15,22,36,.92) 84%,#0f1624),url({tete_de_page.get("photo") or temps})"></div>'
-                + marque
-                + f'<div style="margin-top:auto"><h1 style="font-size:76px">{e(x["nom"])}</h1>'
-                f'<div style="display:flex;align-items:center;gap:34px;height:190px;margin-top:4px"><span style="font:900 200px/1 Fraunces,serif;letter-spacing:-7px;white-space:nowrap;margin-left:-6px;text-shadow:0 4px 30px rgba(0,0,0,.6)">{x["g"]}°</span>'
-                f'<span style="font-size:110px;line-height:1">{x["i"]}</span></div>'
-                f'<div style="display:inline-block;margin-top:14px;padding:10px 24px;border-radius:40px;background:{_couleur(x["s"])};font:600 32px Inter;white-space:nowrap">{e(x["t"])}{e(tendance(x))}</div>'
-                f'<div data-fit style="margin-top:26px;max-height:156px;overflow:hidden;font:700 42px/1.22 Inter;text-wrap:balance;text-shadow:0 2px 14px rgba(0,0,0,.7)">{fleche(tete_de_page).replace("#1f63c7", "#7fb2ff").replace("#c93a2e", "#ff8577")} {titre(tete_de_page["titre"])}</div>'
-                f'<div style="margin-top:10px;font:500 24px Inter;color:#cdd6e3">{credite(tete_de_page)}</div></div>'
-                + f'<div style="height:{min(3, len(autres)) * 176 + 14}px;display:flex;flex-direction:column;gap:14px;margin:26px 0 22px">{"".join(carte(t) for t in autres[:3])}</div>'
+        """Une page : la température sur un bandeau uni, puis les nouvelles, toutes au même format, chacune avec sa photo."""
+        return (tete + marque
+                + f'<div style="display:flex;align-items:center;gap:30px;margin-top:20px;padding:24px 34px;border-radius:32px;background:{_couleur(x["s"])}">'
+                f'<div style="flex:1;min-width:0"><h1 data-fit style="font-size:72px;line-height:1.35;white-space:nowrap;overflow:hidden;text-shadow:none">{e(x["nom"])}</h1>'
+                f'<div style="margin-top:10px;font:600 36px Inter;white-space:nowrap">{e(x["t"])}{e(tendance(x))}</div></div>'
+                f'<span style="font-size:92px;line-height:1">{x["i"]}</span>'
+                f'<span style="font:900 150px/1 Fraunces,serif;letter-spacing:-5px;white-space:nowrap">{x["g"]}°</span></div>'
+                + f'<div style="flex:1;min-height:0;display:flex;flex-direction:column;gap:16px;margin:20px 0 20px">{"".join(carte(t) for t in x["titres"][:4])}</div>'
                 + pied('<span style="font:600 27px Inter"><span style="color:#7fb2ff">▼</span> inquiète &nbsp; <span style="color:#ff8577">▲</span> rassure</span>').replace('class="pied"', 'class="pied" style="margin-top:0"'))
 
     zones = [zone(x) for x in c["tuiles"] if len(x["titres"]) >= MIN_PAR_PAGE]
     trois = (tete + f'<div class="fond" style="height:100%;background-image:linear-gradient(180deg,rgba(8,12,22,.7),rgba(8,12,22,.42) 30%,rgba(8,12,22,.68) 55%,#0f1624 96%),url({temps})"></div>'
              + marque
-             + '<div style="margin-top:auto;padding-bottom:104px"><h1 style="font-size:132px;line-height:1.1;letter-spacing:-2.5px;margin-left:-4px;white-space:nowrap">Rien n’est écrit<br><em>à l’avance.</em></h1>'
+             + '<div style="margin-top:auto;padding-bottom:70px"><h1 style="font-size:132px;line-height:1.1;letter-spacing:-2.5px;margin-left:-4px;white-space:nowrap">Rien n’est écrit<br><em>à l’avance.</em></h1>'
              '<p style="margin-top:40px;font:600 44px Inter">La suite, c’est à vous de l’écrire.</p></div>'
-             + pied(f'<span style="font:500 24px Inter;color:#b9c4d4">Photo\u00a0: {e(auteur)} / Pexels</span>'))
+             + f'<p style="margin-bottom:26px;font:500 26px/1.4 Inter;color:#cdd6e3">{e("Photos : " + credits)}</p>'
+             + pied("<span></span>").replace('class="pied"', 'class="pied" style="margin-top:0"'))
     return [un, *zones, trois]
 
 

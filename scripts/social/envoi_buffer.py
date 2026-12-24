@@ -11,7 +11,8 @@ data/buffer.json : « actif » (faux par défaut : tant que Make publie, on n'en
 Variable d'environnement : BUFFER_API_KEY. Jamais bloquant pour le reste du site.
 
 Usage : python3 scripts/social/envoi_buffer.py
-        python3 scripts/social/envoi_buffer.py --reel <dossier> [--heure 19:30]    (vidéo de generate_meteo_reel.py)
+        python3 scripts/social/envoi_buffer.py [--retirer "guid…"] [--remplacer "guid…"]
+    python3 scripts/social/envoi_buffer.py --reel <dossier> [--heure 19:30]    (vidéo de generate_meteo_reel.py)
 """
 import argparse
 import base64
@@ -161,6 +162,33 @@ class Buffer:
             raise RuntimeError(rep.get("message", rep["__typename"]))
         return rep["post"]["id"]
 
+    def supprimer(self, ident: str) -> None:
+        rep = self.graphql("mutation D($input: DeletePostInput!) { deletePost(input: $input) { __typename ... on VoidMutationError { message } } }",
+                           {"input": {"id": ident}})["deletePost"]
+        if rep["__typename"] != "DeletePostSuccess":
+            raise RuntimeError(rep.get("message", rep["__typename"]))
+
+
+def retirer(etat: dict, guids: list[str], buffer, maintenant: dt.datetime, remplacer: bool = False) -> int:
+    """Retire de Buffer des publications programmées, jamais une publication déjà partie. « remplacer » : la même entrée repart
+    ensuite à la même heure, avec l'image et le texte du moment ; sinon elle reste notée comme traitée et n'est pas renvoyée."""
+    n = 0
+    for guid in guids:
+        fiche = etat.get("envois", {}).get(guid)
+        if not fiche or dt.datetime.fromisoformat(fiche["quand"].replace("Z", "+00:00")) - maintenant < MARGE:
+            print(f"Buffer : rien à retirer (inconnue, déjà partie ou sur le point de partir) : {guid[:70]}")
+            continue
+        for reseau, ident in list(fiche["reseaux"].items()):
+            if ident == "retirée":
+                continue
+            buffer.supprimer(ident)              # un refus arrête tout : on ne reprogramme jamais par-dessus une publication restée en place
+            if remplacer:
+                del fiche["reseaux"][reseau]     # manquant : envoyer() le reprogramme, même si le retrait suivant échoue
+            else:
+                fiche["reseaux"][reseau] = "retirée"
+            n += 1
+    return n
+
 
 def envoyer(etat: dict, liste: list[dict], buffer, maintenant: dt.datetime, fiches: dict | None = None) -> int:
     """Programme ce qui ne l'est pas encore. Un réseau refusé est retenté au passage suivant ; l'heure n'est retenue qu'après un
@@ -277,6 +305,10 @@ def main() -> int:
             raise RuntimeError("clé BUFFER_API_KEY absente")
         buffer = Buffer(cle)
         if etat.get("actif"):
+            for option in ("--retirer", "--remplacer"):
+                if option in sys.argv:
+                    guids = sys.argv[sys.argv.index(option) + 1].split()
+                    print(f"Buffer : {retirer(etat, guids, buffer, maintenant, option == '--remplacer')} publication(s) retirée(s)")
             print(f"Buffer : {envoyer(etat, entrees(FLUX.read_text(encoding='utf-8')), buffer, maintenant, json.loads(FICHES.read_text(encoding='utf-8')))} envoi(s) programmé(s)")
             minuit = maintenant.astimezone(PARIS).replace(hour=0, minute=0, second=0)
             suivre(etat, buffer.publications(buffer.canaux()[0], minuit), maintenant)

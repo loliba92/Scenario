@@ -2077,8 +2077,13 @@ RENVOI_A_UN_ARTICLE = re.compile(r"\b(?:publie|consacre|signe) (?:un|une) (?:art
                                  r"|^un titre de presse\b", re.I)
 
 
+# Bulletin qui enchaîne plusieurs brèves sous une date (« ZDNET Morning 23/12/2026 : SAP…, ElevenLabs…, BYD… ») : ce n'est pas un sujet,
+# et il se mêle à n'importe quelle actualité (le 24 décembre, il portait le résumé de la date de la présidentielle).
+BULLETIN = re.compile(r"^.{0,40}\b(?:morning|matin(?:ale)?|briefing|brief|newsletter|digest)\b.{0,12}\d{1,2}[/.]\d{1,2}[/.]\d{2,4}\s*:", re.I)
+
+
 def avis_de_presse(titre: str) -> bool:
-    return bool(AVIS_DE_PRESSE.search(titre or ""))
+    return bool(AVIS_DE_PRESSE.search(titre or "") or BULLETIN.search(titre or ""))
 
 
 def sans_sujet(it: dict) -> bool:

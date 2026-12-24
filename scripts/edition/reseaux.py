@@ -33,6 +33,7 @@ from xml.sax.saxutils import escape, quoteattr
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import actualite as a  # noqa: E402
+import banque_photos  # noqa: E402
 import decryptage_publication  # noqa: E402
 import actualite_diffusion as diff  # noqa: E402
 import themes  # noqa: E402
@@ -382,7 +383,13 @@ def une_seule_personne(photo: Path) -> bool:
 
 def meilleure_photo(it: dict, dest: Path, telecharger=None, lire=None, seule=une_seule_personne) -> Path | None:
     """La photo la plus nette parmi celles des articles de la fiche. Celle de l'article le plus proche du titre est gardée
-    si elle est assez grande ; sinon on regarde les autres, et le crédit suit la photo choisie."""
+    si elle est assez grande ; sinon on regarde les autres, et le crédit suit la photo choisie.
+    Avant tout cela : la photo libre de la banque, si le titre nomme un de ses sujets (jamais pour un décès)."""
+    libre = None if est_hommage(it) else banque_photos.choisir(it.get("titre_court") or it.get("titre_fr") or it["titre"])
+    if libre:
+        dest.write_bytes(libre[0].read_bytes())
+        it["image"], it["image_source"] = "", libre[1]          # le point focal de la photo du média ne vaut plus
+        return dest
     telecharger = telecharger or telecharger_photo
     if lire is None:
         try:
