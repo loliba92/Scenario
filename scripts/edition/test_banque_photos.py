@@ -33,7 +33,7 @@ class BanqueTest(unittest.TestCase):
             re.compile(s.get("sauf", ""))
             for p in s["photos"]:
                 self.assertTrue((b.DOSSIER / p["fichier"]).is_file(), p["fichier"])
-                self.assertTrue(p["credit"] and p["licence"] and p["origine"].startswith("https://commons.wikimedia.org/"), nom)
+                self.assertTrue(p["credit"] and p["licence"] and p["origine"].startswith(("https://commons.wikimedia.org/", "https://www.pexels.com/")), nom)
 
 
 if __name__ == "__main__":
