@@ -1,0 +1,69 @@
+import unittest
+
+import decryptage as d
+
+SOURCES = [{"url": "https://www.lemonde.fr/a", "texte": "L'État empruntera 340 milliards d'euros en 2027, un record."},
+           {"url": "https://www.latribune.fr/b", "texte": "La France veut lever 340 milliards d’euros en 2027 sur les marchés."},
+           {"url": "https://www.francetvinfo.fr/c", "texte": "Le montant prévu atteint 310 milliards d'euros l'an prochain."}]
+
+
+def fait(texte, *preuves):
+    return {"fait": texte, "preuves": [{"source": i, "citation": c} for i, c in preuves]}
+
+
+class ControleTest(unittest.TestCase):
+    bon = fait("La France empruntera 340 milliards d'euros en 2027.", (0, "empruntera 340 milliards d'euros en 2027"),
+               (1, "lever 340 milliards d'euros en 2027"))
+
+    def test_deux_medias_et_phrase_exacte(self):
+        self.assertEqual(len(d.faits_confirmes([self.bon], SOURCES)), 1)
+        invente = fait("Le taux atteindra 9 %.", (0, "le taux atteindra 9 % l'an prochain"), (1, "un taux de 9 % est attendu"))
+        seul = fait("C'est un record.", (0, "340 milliards d'euros en 2027, un record"))
+        self.assertEqual(d.faits_confirmes([invente, seul], SOURCES), [])
+
+    def test_un_nombre_qui_differe_entre_les_sources_est_ecarte(self):
+        faux = fait("La France empruntera 310 milliards.", (0, "empruntera 340 milliards d'euros"),
+                    (2, "atteint 310 milliards d'euros"))
+        self.assertEqual(d.faits_confirmes([faux], SOURCES), [])
+
+    def test_nombres_noms_et_citations_inventes_sont_refuses(self):
+        faits = d.faits_confirmes([self.bon], SOURCES)
+        article = {"titre": "Un emprunt record", "chapeau": "La France empruntera 340 milliards d'euros en 2027.",
+                   "sections": [{"intertitre": "Les faits", "paragraphes": [
+                       {"texte": "Selon Christine Lagarde, la France paiera 80 milliards. « Une dette hors de contrôle »", "faits": [1]},
+                       {"texte": "Un paragraphe sans appui.", "faits": []}]}], "lexique": []}
+        soucis = " | ".join(d.problemes_du_texte(article, faits, SOURCES))
+        for attendu in ("80", "Lagarde", "hors de contrôle", "sans fait cité"):
+            self.assertIn(attendu, soucis)
+
+    def test_une_attribution_ajoutee_est_refusee(self):
+        faits = d.faits_confirmes([self.bon], SOURCES)
+        article = {"sections": [{"paragraphes": [{"texte": "Selon Bercy, la France empruntera 340 milliards d'euros.", "faits": [1]}]}]}
+        self.assertIn("attribution", " ".join(d.problemes_du_texte(article, faits, SOURCES)))
+
+    def test_nombres_comparables(self):
+        self.assertEqual(d.nombres("1 500 et 1,5"), {"1500", "1.5"})
+        self.assertEqual(d.nombres("1,500 and 1.5"), {"1500", "1.5"})
+
+    def test_les_phrases_contestees_sont_retirees(self):
+        article = {"sections": [{"intertitre": "I", "paragraphes": [{"texte": "La France emprunte. La dette explosera demain.", "faits": [1]}]}],
+                   "lexique": [{"terme": "Dette", "definition": "Une somme due."}]}
+        propre = d.elaguer(article, ["La dette explosera demain. : non prouvé"])
+        self.assertEqual(propre["sections"][0]["paragraphes"][0]["texte"], "La France emprunte.")
+        self.assertEqual(len(propre["lexique"]), 1)
+
+    def test_les_liens_du_meme_evenement_s_ajoutent(self):
+        sujet = {"id": "a", "liens": ["https://lcp.fr/1", "https://rtbf.be/2"]}
+        autres = [sujet, {"id": "b", "liens": ["https://rtbf.be/2", "https://france24.com/3"]}, {"id": "c", "liens": ["https://x.fr/9"]}]
+        self.assertEqual(d.liens_du_sujet(sujet, autres), ["https://lcp.fr/1", "https://rtbf.be/2", "https://france24.com/3"])
+
+    def test_la_presentation_ecarte_deces_sport_et_sujets_a_un_media(self):
+        base = {"date": "2026-12-24", "importance_note": 5, "domaine_slug": "economie-entreprises", "source": "A, B, C",
+                "liens": ["https://a.fr/1", "https://b.fr/1"]}
+        items = [dict(base, id="ok", titre="La France emprunte"), dict(base, id="d", titre="Mort de X"),
+                 dict(base, id="s", titre="Match", domaine_slug="sport"), dict(base, id="1", titre="Seul", source="A")]
+        self.assertEqual([x["id"] for x in d.candidats(items, set())], ["ok"])
+
+
+if __name__ == "__main__":
+    unittest.main()
