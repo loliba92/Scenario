@@ -28,9 +28,13 @@ Les modèles sont des constantes en tête de chaque script ; l'historique des d�
 
 ## Articles « Décryptage » (`scripts/edition/decryptage.py`, 24 décembre 2026)
 
-Lancé à la main, en brouillon seulement (aucun workflow ne l'appelle). Rédaction et relevé des faits : `deepseek/deepseek-v4-flash`
-(peu cher). Confirmation des faits et relecture : `google/gemini-3.7-flash`, un autre modèle pour ne pas partager les erreurs du
-rédacteur. Coût mesuré sur les essais : environ 0,02 à 0,05 $ par article.
+Appelé par `hot-topics.yml` : un article par jour au plus, au premier passage après 11 h, deux sujets essayés au plus. Interrupteur :
+`"actif"` dans `data/decryptage.json` (ce fichier garde aussi le bilan et le coût du dernier essai).
+
+| Tâche | Modèle | Pourquoi |
+|---|---|---|
+| Choix du sujet, relevé des faits, première relecture | `deepseek/deepseek-v4-flash` | peu cher ; relit le texte de Gemini, donc un regard différent |
+| Confirmation et vérification des faits, rédaction, seconde relecture | `google/gemini-3.7-flash` | rédaction choisie par le propriétaire le 24 décembre 2026, après comparaison |
 
 ## Les workflows et leur modèle par défaut
 

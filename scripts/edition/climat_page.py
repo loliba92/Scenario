@@ -393,7 +393,7 @@ def _assez(its: list[dict], cle: str) -> bool:
     return len(its) >= (MIN_PAR_THEME if cle == "international" else MIN_FRANCE) and sum(map(_poids, its)) > 0
 
 
-def donnees_domaines(donnees: dict) -> dict:
+def donnees_domaines(donnees: dict, nouvelles: int = 3) -> dict:
     # {jour: {domaine: météo}} sur les 7 derniers jours, avec la formule du score général. Sous MIN_PAR_THEME sujets : pas de météo.
     par_jour = {}
     for it in {it["id"]: it for j in sorted(donnees.get("jours") or {}) for it in donnees["jours"][j]}.values():
@@ -418,7 +418,7 @@ def donnees_domaines(donnees: dict) -> dict:
             ico, titre, _phrase = climat.meteo(s)
             jour[cle] = {"s": s, "g": climat.temperature(s), "i": ico, "t": titre.replace(" sur l’actualité", ""), "n": len(its), "p": total,
                          **{c: [[it["id"], it.get("titre_court") or it.get("titre_fr") or it["titre"]]
-                                for it in its if it["climat"]["sens"] == c][:3] for c in ("off", "on")}}
+                                for it in its if it["climat"]["sens"] == c][:nouvelles] for c in ("off", "on")}}
         if jour:
             sortie[j] = jour
     jours = sorted(sortie, reverse=True)

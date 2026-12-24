@@ -32,6 +32,7 @@ from xml.sax.saxutils import escape, quoteattr
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import actualite as a  # noqa: E402
+import decryptage_publication  # noqa: E402
 import actualite_diffusion as diff  # noqa: E402
 import climat  # noqa: E402
 import themes  # noqa: E402
@@ -451,7 +452,7 @@ MENTIONS_ACTUALITES = (
 
 def mention_actualites(etat: dict, nom: str) -> str:
     """Une des phrases, à tour de rôle : le rang de l'actualité dans l'état (par ordre d'arrivée) ne change jamais."""
-    autres = (RUBRIQUE_EDITION, RUBRIQUE_PUB, RUBRIQUE_ANNONCE, RUBRIQUE_CARROUSEL)
+    autres = (RUBRIQUE_EDITION, RUBRIQUE_PUB, RUBRIQUE_ANNONCE, RUBRIQUE_CARROUSEL, RUBRIQUE_DECRYPTAGE)
     ordre = sorted((n for n in etat if etat[n].get("categorie") not in autres), key=lambda n: (etat[n]["vu"], n))
     return MENTIONS_ACTUALITES[ordre.index(nom) % len(MENTIONS_ACTUALITES)]
 
@@ -641,7 +642,7 @@ DOSSIER_METEO = ROOT / "assets" / "social" / "meteo"
 
 
 def ajouter_meteo(etat: dict, quand: dt.datetime, creneau: str | None) -> Path | None:
-    """« La météo de l'actu » du soir : trois images publiées en carrousel. Make réutilise sa branche « Carrousel » : on écrit
+    """« La météo de l'actu » du soir : ses images (une par zone) publiées en carrousel. Make réutilise sa branche « Carrousel » : on écrit
     carrousel.json et une entrée de cette rubrique. Pas le dimanche, réservé au carrousel de la semaine. Elle s'ajoute aux
     actualités du soir. Renvoie la première image, ou None."""
     local = quand.astimezone(PARIS)
@@ -650,7 +651,7 @@ def ajouter_meteo(etat: dict, quand: dt.datetime, creneau: str | None) -> Path |
         return None
     meteo = json.loads(METEO_JSON.read_text(encoding="utf-8"))
     ident = f"meteo-{jour}"
-    images = [DOSSIER_METEO / f"{jour}-{n}.jpg" for n in (1, 2, 3)]
+    images = [DOSSIER_METEO / f"{jour}-{n}.jpg" for n in range(1, meteo.get("images", 3) + 1)]
     if meteo.get("date") != jour or any(e.get("id") == ident for e in etat.values()) or not all(f.exists() for f in images):
         return None
     urls = [f"{diff.SITE}assets/social/meteo/{f.name}" for f in images]
@@ -704,6 +705,34 @@ def ajouter_edition(etat: dict, jour: str, generer=None, feed: Path = FEED_EDITI
     return fichier
 
 
+RUBRIQUE_DECRYPTAGE = "Décryptage"
+
+
+def ajouter_decryptage(etat: dict, quand: dt.datetime, generer=None, articles: list[dict] | None = None) -> Path | None:
+    """L'article « Décryptage » du jour, une seule fois, même gabarit d'image que les actualités ; en plus de celles du créneau."""
+    jour = quand.astimezone(PARIS).date().isoformat()
+    fichier = DOSSIER / f"{jour}-decryptage.jpg"
+    d = next((x for x in (decryptage_publication.index() if articles is None else articles) if x["jour"] == jour), None)
+    if not d or fichier.name in etat:
+        return None
+    if not fichier.exists():
+        if generer is None:
+            sys.path.insert(0, str(ROOT / "scripts" / "social"))
+            import generate_actualite_image as g
+            generer = g.generer
+        photo = ROOT / d["image"]
+        DOSSIER.mkdir(parents=True, exist_ok=True)
+        try:
+            generer({"style": "actu", "title": d["titre"], "rubrique": RUBRIQUE_DECRYPTAGE, "tag": d["domaine"], "resume": d["chapeau"],
+                     "credit": f"{d['credit']} / Pexels"}, fichier, photo if photo.exists() else None)
+        except Exception as err:  # noqa: BLE001
+            print(f"[reseaux] image du décryptage non produite ({type(err).__name__})")
+            return None
+    etat[fichier.name] = {"id": f"decryptage-{jour}", "jour": jour, "vu": quand.isoformat(), "creneau": "decryptage", "titre": d["titre"],
+                          "texte": d["chapeau"], "categorie": RUBRIQUE_DECRYPTAGE, "lien": diff.SITE + d["chemin"], "urls": []}
+    return fichier
+
+
 def charger_etat(chemin: Path = ETAT) -> dict:
     try:
         return json.loads(chemin.read_text(encoding="utf-8"))
@@ -753,7 +782,7 @@ def rendre_flux(etat: dict, par_id: dict[str, dict], aujourdhui: str | None = No
         if not fiche or not fichier.exists():
             continue
         titre, texte = fiche["titre"], fiche.get("texte", "")
-        if fiche.get("categorie") not in (RUBRIQUE_EDITION, RUBRIQUE_PUB, RUBRIQUE_ANNONCE, RUBRIQUE_CARROUSEL):          # une actualité : on annonce que le site en publie désormais
+        if fiche.get("categorie") not in (RUBRIQUE_EDITION, RUBRIQUE_PUB, RUBRIQUE_ANNONCE, RUBRIQUE_CARROUSEL, RUBRIQUE_DECRYPTAGE):          # une actualité : on annonce que le site en publie désormais
             texte = f"{texte}\n\n{mention_actualites(etat, nom)}".strip()
         url_image = f"{diff.SITE}assets/social/actualite/{nom}"
         quand = dt.datetime.fromisoformat(e["vu"])
@@ -789,6 +818,7 @@ def main(donnees: dict | None = None, generer=None, creneau_force: str | None = 
     ajoutee = ajouter_edition(etat, a.date_iso(donnees["genere_le"]).isoformat(), generer, quand=quand)
     pub = ajouter_pub_spotify(etat, quand, creneau, generer)
     ajouter_annonce_rembobine(etat, quand)
+    ajouter_decryptage(etat, quand, generer)
     par_id = {it["id"]: it for j in donnees["jours"].values() for it in j}
     ETAT.parent.mkdir(parents=True, exist_ok=True)
     ETAT.write_text(json.dumps(etat, ensure_ascii=False, indent=1, sort_keys=True) + "\n", encoding="utf-8")

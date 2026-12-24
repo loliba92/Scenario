@@ -1,0 +1,132 @@
+import datetime as dt
+import json
+import shutil
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+from unittest import mock
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import decryptage as d  # noqa: E402
+import decryptage_publication as p  # noqa: E402
+
+QUAND = dt.datetime(2026, 12, 24, 13, 0, tzinfo=p.PARIS)
+FICHE = {"statut": "brouillon", "problemes": [], "sources": ["https://www.bbc.com/a", "https://example.org/b"],
+         "article": {"titre": "Ukraine : SpaceX bride Starlink", "chapeau": "Deux phrases. Voici l'essentiel.", "image": "satellite",
+                     "sections": [{"intertitre": "Les faits", "paragraphes": [{"texte": "Un <texte> & sa suite ; voici.", "faits": [1]}]}],
+                     "lexique": [{"terme": "drone", "definition": "Aéronef sans pilote."}]}}
+SUJET = {"id": "abc", "titre": "SpaceX bride Starlink en Ukraine", "domaine": "international"}
+
+
+class Publication(unittest.TestCase):
+    def setUp(self):
+        self.racine = Path(tempfile.mkdtemp())
+        self.addCleanup(shutil.rmtree, self.racine)
+        (self.racine / "sitemap.xml").write_text("<urlset>\n</urlset>\n", encoding="utf-8")
+        (self.racine / "sitemap-news.xml").write_text("<urlset></urlset>", encoding="utf-8")
+
+    def publier(self, fiche=FICHE):
+        return p.publier(fiche, SUJET, self.racine, photo=lambda *_: (b"jpg", "Auteur", 7), maintenant=QUAND)
+
+    def test_page_index_et_plans(self):
+        entree = self.publier()
+        page = (self.racine / entree["chemin"]).read_text(encoding="utf-8")
+        for attendu in ('"@type": "NewsArticle"', f'rel="canonical" href="https://lesscenarios.fr/{entree["chemin"]}"',
+                        "Un &lt;texte&gt; &amp; sa suite\u00a0; voici.", "bbc.com", "<title>Ukraine\u00a0: SpaceX bride Starlink — Scénario</title>"):
+            self.assertIn(attendu, page)
+        p.inscrire_dans_les_plans(self.racine, QUAND)                       # sans doublon
+        for plan in ("sitemap.xml", "sitemap-news.xml"):
+            self.assertEqual((self.racine / plan).read_text(encoding="utf-8").count(entree["chemin"]), 1)
+        self.assertIn(entree["nom"], (self.racine / "decryptages/index.html").read_text(encoding="utf-8"))
+        self.assertEqual((self.racine / "sitemap.xml").read_text(encoding="utf-8").count("decryptages/</loc>"), 1)
+        self.assertEqual(p.index(self.racine)[0]["sujet"], "abc")
+
+    def test_unites_et_espaces(self):
+        self.assertEqual(p.typographier("Limite de 80 mph : 5 % sur 3 000 km"), "Limite de environ 130 km/h\u00a0: 5\u00a0% sur 3\u00a0000 km".replace("de environ", "d’environ"))
+
+    def test_article_refuse_non_publie(self):
+        with self.assertRaises(ValueError):
+            self.publier(dict(FICHE, problemes=["doute"]))
+        self.assertEqual(p.index(self.racine), [])
+
+
+def article(texte, faits=(1,)):
+    parties = [{"intertitre": "Une partie", "paragraphes": [{"texte": t, "faits": list(faits)}]} for t in (texte, "La restriction est levée.")]
+    return {"titre": "Les restrictions", "chapeau": "La restriction est levée.", "sections": parties, "lexique": []}
+
+
+FAITS = [{"id": 1, "fait": "SpaceX a levé la restriction, qui touchait 340 milliards de liaisons.", "preuves": []}]
+
+
+class Garde(unittest.TestCase):
+    def raisons(self, texte):
+        return " | ".join(d.problemes_du_texte(article(texte), FAITS, []))
+
+    def test_controle_phrase_par_phrase(self):
+        self.assertEqual(self.raisons("SpaceX a levé 340 milliards de restrictions."), "")
+        self.assertIn("supposition", self.raisons("La restriction pourrait revenir."))
+        self.assertIn("340M", self.raisons("Elle touchait 340 millions de liaisons."))
+        self.assertIn("en lettres", self.raisons("Elle touchait douze liaisons."))
+        self.assertIn("aucun fait", " ".join(d.problemes_du_texte(article("Un texte.", faits=()), FAITS, [])))
+        self.assertIn("incomplet", " ".join(d.problemes_du_texte({"titre": "T"}, FAITS, [])))
+
+    def test_seule_la_phrase_fautive_est_retiree(self):
+        a = article("SpaceX a levé la restriction. Elle touchait 12 liaisons.")
+        propre = d.elaguer(a, d.problemes_du_texte(a, FAITS, []))
+        self.assertEqual(propre["sections"][0]["paragraphes"][0]["texte"], "SpaceX a levé la restriction.")
+
+    def test_unites_et_medias(self):
+        self.assertEqual(d.nombres("340 milliards, 5 %"), d.nombres("$340bn and 5 percent"))
+        self.assertEqual(d.media("https://www.bbc.co.uk/x"), d.media("https://bbc.com/y"))
+        self.assertNotEqual(d.media("https://www.independent.co.uk/x"), d.media("https://www.telegraph.co.uk/y"))
+
+    def test_deux_modeles_relisent(self):
+        self.assertEqual(len(set(d.RELECTEURS)), 2)
+        self.assertNotEqual(d.RELECTEURS[0], d.REDACTEUR)
+
+    def test_sujet_deja_traite(self):
+        publies = [{"sujet": "x", "sujet_titre": "SpaceX bride Starlink en Ukraine", "jour": "2026-12-20"}]
+        titre = "Ukraine : Starlink bridé par SpaceX"
+        self.assertTrue(d.deja_traite({"id": "y", "titre": titre, "date": "2026-12-24"}, publies))
+        self.assertFalse(d.deja_traite({"id": "y", "titre": titre, "date": "2027-01-10"}, publies))
+        self.assertFalse(d.deja_traite({"id": "y", "titre": "Le budget est voté au Sénat", "date": "2026-12-24"}, publies))
+
+
+class Automatique(unittest.TestCase):
+    """Le passage complet, sans réseau ni modèle."""
+    def setUp(self):
+        self.racine = Path(tempfile.mkdtemp())
+        self.addCleanup(shutil.rmtree, self.racine)
+        self.reglage = self.racine / "decryptage.json"
+        (self.racine / "actualites.json").write_text(json.dumps([{
+            "id": "abc", "titre": "SpaceX bride Starlink", "date": "2026-12-24", "importance_note": 5, "domaine_slug": "tech",
+            "source": "A, B, C", "liens": ["https://a.fr/1", "https://b.fr/1", "https://c.fr/1"]}]), encoding="utf-8")
+
+    def lancer(self, actif=True, quand=QUAND, **remplacements):
+        self.reglage.write_text(json.dumps({"actif": actif}), encoding="utf-8")
+        defauts = {"REGLAGE": self.reglage, "ACTUALITES": self.racine / "actualites.json", "choisir": lambda liste, *_: liste[0],
+                   "lire_sources": lambda liens: [{"url": u, "texte": "t"} for u in liens], "produire": lambda *_: {"statut": "refusé", "motif": "essai"}}
+        with mock.patch.multiple(d, **{**defauts, **remplacements}), mock.patch.object(p, "index", lambda *_: []):
+            texte = d.automatique("k", quand)
+        return texte, json.loads(self.reglage.read_text(encoding="utf-8"))
+
+    def test_interrupteur_et_heure(self):
+        self.assertEqual(self.lancer(actif=False)[0], "inactif")
+        self.assertEqual(self.lancer(quand=QUAND.replace(hour=7))[0], "rien à faire à ce passage")
+
+    def test_refus_sans_publication(self):
+        with mock.patch.object(p, "publier") as publier:
+            texte, reglage = self.lancer()
+        publier.assert_not_called()
+        self.assertIn("refusé", texte)
+        self.assertEqual((reglage["dernier_essai"], reglage["erreurs"], reglage["actif"]), ("2026-12-24", [], True))
+
+    def test_une_panne_est_notee(self):
+        def panne(*_):
+            raise ValueError("réponse illisible")
+        self.assertIn("illisible", self.lancer(produire=panne)[1]["erreurs"][0])
+
+
+if __name__ == "__main__":
+    unittest.main()

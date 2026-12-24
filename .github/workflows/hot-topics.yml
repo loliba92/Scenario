@@ -67,6 +67,40 @@ jobs:
           pip install playwright || true
           python3 -m playwright install --with-deps chromium || echo "Chromium non installé : les images réseaux seront ignorées."
 
+      # Article « Décryptage » : un par jour au plus, à partir de 11 h, publié seulement s'il passe tous les contrôles
+      # (accord du propriétaire, 24 décembre 2026). Interrupteur : "actif" dans data/decryptage.json. Jamais bloquant.
+      - name: Décryptage du jour
+        continue-on-error: true
+        timeout-minutes: 20
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+        run: |
+          git config user.name "scenario-topics-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git fetch origin main && git reset --hard origin/main
+          python3 scripts/edition/decryptage.py --auto || echo "Décryptage : le script s'est arrêté (voir ci-dessus)."
+          rm -rf /tmp/dc && mkdir /tmp/dc
+          for f in decryptages assets/decryptage data/decryptages.json data/decryptage.json; do
+            [ -e "$f" ] && cp -r --parents "$f" /tmp/dc/
+          done
+          for attempt in 1 2 3; do
+            git fetch origin main && git reset --hard origin/main
+            cp data/decryptage.json /tmp/dc-main.json
+            cp -r /tmp/dc/. .
+            # « actif » reste celui de main : un arrêt demandé pendant le passage n'est jamais annulé, et rien n'est alors publié.
+            python3 -c "import json;n=json.load(open('data/decryptage.json'));n['actif']=json.load(open('/tmp/dc-main.json')).get('actif',False);json.dump(n,open('data/decryptage.json','w'),ensure_ascii=False,indent=1);print(file=open('data/decryptage.json','a'));raise SystemExit(0 if n['actif'] else 1)" || break
+            [ -f data/decryptages.json ] && python3 scripts/edition/decryptage_publication.py --plan
+            git add data/decryptage.json sitemap.xml sitemap-news.xml
+            git add decryptages assets/decryptage data/decryptages.json 2>/dev/null || true
+            git diff --cached --quiet && exit 0
+            git commit -m "[decryptage] article du jour"
+            git push origin main && exit 0
+          done
+          echo "Décryptage non enregistré."
+          # Rien ne doit rester sur place : la page « L'actualité » renverrait vers un article jamais mis en ligne.
+          git reset --hard origin/main && git clean -fdq decryptages assets/decryptage data
+
       # Regénère et pousse dans une boucle qui repart de zéro à chaque
       # essai — jamais un `git pull --rebase` sur le diff déjà généré
       # (convention `commit d'abord, rebase ensuite` utilisée ailleurs
@@ -113,7 +147,7 @@ jobs:
             python3 scripts/edition/actualite.py || { echo "Page actualité non mise à jour (voir le message ci-dessus)."; python3 scripts/edition/alertes_pipeline.py "Page actualité"; }
             # Carrousel « On rembobine » de la semaine (carrousel.json, lu par Make) : le dimanche, au passage du soir seulement. Avant le flux : reseaux.py y ajoute l'entrée « Carrousel » que Make reconnaît. Jamais bloquant.
             python3 scripts/edition/carrousel.py || echo "Carrousel non fabriqué (voir le message ci-dessus)."
-            # « La météo de l'actu » : trois images au passage du soir, publiées ensuite par le flux ci-dessous. Jamais bloquant.
+            # « La météo de l'actu » : une image par zone, au passage du soir, publiées ensuite par le flux ci-dessous. Jamais bloquant.
             python3 scripts/social/generate_meteo_pub.py || echo "Images météo non fabriquées (voir le message ci-dessus)."
             # Flux RSS des réseaux (Make) : une image par actualité importante du jour. Jamais bloquant.
             python3 scripts/edition/reseaux.py || echo "Flux réseaux non mis à jour (voir le message ci-dessus)."
