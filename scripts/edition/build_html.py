@@ -1006,6 +1006,33 @@ def extract_meta_description(text):
     return content_m.group(1) if content_m else None
 
 
+PROBLEMATIQUE_MAX = 125
+
+
+_VERBE_INVERSE = re.compile(r"-(?:t-)?(?:ils?|elles?|on)\b")
+_ARTICULATION = re.compile(r", (?=et |ou |mais |ce qui |une? |se |s['’]|sur |\w+ant )| ou | d['’]ici | sans | face à | face aux | après | depuis | pour éviter ")
+
+
+def extract_problematique(text):
+    """La question centrale de l'édition, en une phrase courte pour l'accueil. Trop longue, elle perd d'abord sa mise en contexte
+    (« Après l'abandon de…, »), puis s'arrête à la dernière articulation qui suit le verbe de la question ; sinon elle reste entière."""
+    m = re.search(r'<p class="question-text">(.*?)</p>', text, re.S)
+    q = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", m.group(1))).strip() if m else ""
+    if len(q) > PROBLEMATIQUE_MAX and _VERBE_INVERSE.search(re.split(r"(?<=[.!?]) ", q)[-1]):
+        q = re.split(r"(?<=[.!?]) ", q)[-1]               # plusieurs phrases : la question est la dernière
+    if len(q) > PROBLEMATIQUE_MAX and re.match(r"(?:Après|Avec|D['’]ici|Face|Depuis) ", q):
+        debut, _, suite = q.partition(", ")
+        if suite and not _VERBE_INVERSE.search(debut) and _VERBE_INVERSE.search(suite):
+            q = suite[0].upper() + suite[1:]
+    verbe = _VERBE_INVERSE.search(q)
+    if len(q) > PROBLEMATIQUE_MAX and verbe:
+        coupes = [a.start() for a in _ARTICULATION.finditer(q) if a.start() >= verbe.end() + 20]
+        bonnes = [c for c in coupes if c <= PROBLEMATIQUE_MAX] or coupes[:1]
+        if bonnes:
+            q = q[:bonnes[-1]].rstrip(" ,") + " ?"
+    return q or None
+
+
 def build_archive_entry(repo_root, edition_id, path, image_path_prefix="", domain_translator=None):
     """Construit une entrée {"edition_id", "date_str", "title", "image_url",
     "domain", "question"} pour UN fichier d'archive déjà connu — factorisé hors de
@@ -1045,7 +1072,7 @@ def build_archive_entry(repo_root, edition_id, path, image_path_prefix="", domai
         else f"{image_path_prefix}assets/social/og-image-v2.png"
     )
     return {"edition_id": edition_id, "date_str": date_str, "title": title, "image_url": image_url,
-            "domain": domain, "question": question, "scenarios": extract_scenarios(text)}
+            "domain": domain, "question": question, "problematique": extract_problematique(text), "scenarios": extract_scenarios(text)}
 
 
 _CARTE_SCENARIO = re.compile(r'<article class="card" data-kind="(favorable|stable|degrade)">.*?<div class="gauge-num">(\d{1,3})%</div>.*?<h3>(.*?)</h3>', re.S)
@@ -1334,9 +1361,6 @@ def build_featured_article(article, lang="fr", theme_link_base=None):
 </section>'''
 
 
-SCENARIO_NOMS = {"favorable": "Favorable", "stable": "Stable", "degrade": "Dégradé"}
-
-
 def theme_slug_du_domaine(domain):
     """Page thème d'un domaine, qu'il soit écrit « Politique Institutions » (brief) ou « Politique & institutions » (page publiée)."""
     slug = DOMAIN_THEME_SLUGS.get(domain)
@@ -1354,28 +1378,22 @@ def theme_slug_du_domaine(domain):
 
 def build_dernier_scenario(article, theme_link_base=None):
     """Accueil FR (proposition A, 7 décembre 2026) : « Le dernier scénario ». Image à gauche ; à droite le domaine,
-    le titre, la question, puis les trois scénarios avec leur probabilité en barre, et « Lire le scénario ».
+    le titre, la question à laquelle l'édition répond (24 décembre 2026, à la place des barres de probabilité), et « Lire le scénario ».
     Garde la balise <section class="featured-article"> : les encadrés de l'accueil s'y repèrent."""
     lien = f'archives/{article.get("edition_id", article["date_str"])}.html'
     meta = (display_domain(article["domain"]) + " · " if article.get("domain") else "") + _format_date_short(article["date_str"], "fr")
-    question = f'\n      <p class="hs-q">{fr_typo(article["question"])}</p>' if article.get("question") else ""
-    barres = ""
-    if article.get("scenarios"):
-        lignes = "".join(
-            f'<li class="hs-{sc["kind"]}"><span class="hs-nom">{SCENARIO_NOMS[sc["kind"]]}</span>'
-            f'<span class="hs-barre" aria-hidden="true"><i style="width:{max(0, min(100, sc["pct"]))}%"></i></span>'
-            f'<span class="hs-p">{sc["pct"]}&nbsp;%</span><span class="hs-t">{fr_typo(sc["titre"])}</span></li>'
-            for sc in article["scenarios"])
-        barres = f'\n      <ul class="hs-sc" aria-label="Les trois scénarios et leur probabilité">{lignes}</ul>'
-    domaine = '\n      <a class="hs-meth" href="le-projet.html#probabilite">Comment nous estimons ces probabilités</a>'
+    q = article.get("problematique")
+    entier = lambda t: re.sub(r"\w+-(?:t-)?(?:ils?|elles?|on)\b", r'<span style="white-space:nowrap">\g<0></span>', t)   # « validera-t-elle » ne se coupe pas
+    question = (f'\n      <div class="hs-q"><p class="hs-q-lab">Ce qu’on cherche à comprendre</p><p>{entier(fr_typo(q))}</p></div>'
+                if q else "")
     return f'''<section class="featured-article" id="dernier-scenario">
   <div class="wrap hs-une">
     <a class="hs-img" href="{lien}" tabindex="-1" aria-hidden="true"><img src="{article["image_url"]}" alt="" fetchpriority="high"></a>
     <div class="hs-corps">
       <h2 class="section-label hs-lab">Le dernier scénario</h2>
       <p class="hs-meta">{meta}</p>
-      <h3 class="hs-titre"><a href="{lien}">{fr_typo(article["title"])}</a></h3>{question}{barres}
-      <div class="hs-actions"><a class="hs-cta" href="{lien}">Lire le scénario <span aria-hidden="true">→</span></a><a class="hs-spot" href="https://open.spotify.com/show/1eycE00I2egdNO50oqeDFQ" target="_blank" rel="noopener noreferrer" aria-label="Écouter sur Spotify (nouvel onglet)"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg> Écouter sur Spotify</a>{domaine}</div>
+      <h3 class="hs-titre"><a href="{lien}">{fr_typo(article["title"])}</a></h3>{question}
+      <div class="hs-actions"><a class="hs-cta" href="{lien}">Lire le scénario <span aria-hidden="true">→</span></a><a class="hs-spot" href="https://open.spotify.com/show/1eycE00I2egdNO50oqeDFQ" target="_blank" rel="noopener noreferrer" aria-label="Écouter sur Spotify (nouvel onglet)"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg> Écouter sur Spotify</a></div>
     </div>
   </div>
 </section>'''

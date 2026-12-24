@@ -2571,17 +2571,8 @@
   .hs-titre{ font-family:"Fraunces",Georgia,serif; font-weight:600; font-size:1.8rem; line-height:1.15; margin:0 0 12px; text-wrap:balance; }
   .hs-titre a{ color:inherit; text-decoration:none; }
   .hs-titre a:hover{ color:var(--gold); }
-  .hs-q{ display:none; }      /* gardée dans le code ; à l'écran, le titre et les trois issues suffisent */
-  .hs-sc{ list-style:none; margin:0 0 22px; padding:0; display:grid; gap:10px; }
-  .hs-sc li{ display:grid; grid-template-columns:78px minmax(0,1fr) 46px; column-gap:12px; row-gap:2px; align-items:center; }
-  .hs-nom{ font-family:"JetBrains Mono",monospace; font-size:.64rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase; }
-  .hs-barre{ height:6px; border-radius:99px; background:var(--surface); overflow:hidden; }
-  .hs-barre i{ display:block; height:100%; border-radius:99px; }
-  .hs-p{ font-family:"JetBrains Mono",monospace; font-size:.78rem; text-align:right; }
-  .hs-t{ grid-column:2 / 4; color:var(--paper-dim); font-size:.84rem; line-height:1.35; }
-  .hs-favorable .hs-nom{ color:var(--favorable); } .hs-favorable i{ background:var(--favorable); }
-  .hs-stable .hs-nom{ color:var(--stable); } .hs-stable i{ background:var(--stable); }
-  .hs-degrade .hs-nom{ color:color-mix(in srgb,var(--degrade) 82%,#fff); } .hs-degrade i{ background:var(--degrade); }
+  .hs-q{ margin:0 0 24px; padding-left:14px; border-left:3px solid var(--gold); font-size:1.08rem; line-height:1.5; } .hs-q p{ margin:0; }
+  .hs-q .hs-q-lab{ margin-bottom:3px; font-size:.88rem; color:var(--gold); }
   .hs-cta, .hs-spot{ box-sizing:border-box; min-height:44px; }
   .hs-actions{ display:flex; flex-wrap:wrap; align-items:center; gap:12px 18px; }
   .hs-cta{ display:inline-flex; align-items:center; gap:.4em; font-weight:600; font-size:.9rem; color:var(--ink); background:var(--gold); text-decoration:none; border-radius:8px; padding:11px 18px; }
@@ -2590,9 +2581,7 @@
   .hs-spot:hover{ background:color-mix(in srgb,var(--gold) 12%,transparent); }
   .hs-spot:focus-visible{ outline:2px solid var(--gold); outline-offset:3px; }
   @media (max-width:520px){ .hs-actions{ gap:8px; } .hs-cta, .hs-spot{ font-size:.8rem; padding:10px 8px; flex:1 1 0; min-width:0; white-space:nowrap; justify-content:center; text-align:center; } .hs-spot svg{ width:13px; height:13px; } }
-  .hs-cta:focus-visible, .hs-titre a:focus-visible, .hs-meth:focus-visible{ outline:2px solid var(--gold); outline-offset:3px; }
-  .hs-meth{ flex-basis:100%; padding:12px 0; font-size:.84rem; color:var(--paper-dim); text-underline-offset:3px; }
-  .hs-meth:hover{ color:var(--gold); }
+  .hs-cta:focus-visible, .hs-titre a:focus-visible{ outline:2px solid var(--gold); outline-offset:3px; }
 
   section.home-duo{ padding:30px 0; border-top:1px solid var(--hairline); }
   .home-duo-grille{ display:grid; grid-template-columns:1.4fr 1fr; gap:40px; align-items:start; }
@@ -2653,8 +2642,7 @@
     .hs-une{ grid-template-columns:1fr; gap:20px; }
     .home-h1{ padding:16px 0 4px; }
     .hs-img{ min-height:160px; }
-    .hs-t{ display:none; }                        /* le bouton « Lire le scénario » tient dans le premier écran */
-    .mh-l{ grid-auto-flow:row; grid-template-columns:repeat(6,minmax(0,1fr)); gap:8px; }
+      .mh-l{ grid-auto-flow:row; grid-template-columns:repeat(6,minmax(0,1fr)); gap:8px; }
     .mh-l li{ grid-column:span 2; } .mh-l li:nth-child(-n+2){ grid-column:span 3; }
     .mh-3 li:nth-child(3){ grid-column:span 6; } .mh-4 li{ grid-column:span 3; }
     .mh-t{ padding:10px; column-gap:6px; } .mh-t strong{ font-size:.8rem; } .mh-i{ font-size:1.25rem; } .mh-t b{ font-size:1.35rem; }
@@ -2687,11 +2675,11 @@
   @media (max-width:720px){
     /* Dernier scénario : la photo en grand, le titre et les barres posés dessus */
     section.featured-article{ padding:0; } .home-h1{ padding-bottom:16px; }
-    .hs-une{ position:relative; display:flex; flex-direction:column; justify-content:flex-end; min-height:540px; padding-top:150px; padding-bottom:14px; isolation:isolate; }
+    .hs-une{ position:relative; display:flex; flex-direction:column; justify-content:flex-end; min-height:500px; padding-top:110px; padding-bottom:14px; isolation:isolate; }
     .hs-une .hs-img{ position:absolute; inset:0; z-index:-1; min-height:0; margin:0; border-radius:0; }
     .hs-une .hs-img img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; border-radius:0; }
     .hs-une .hs-img::after{ content:""; position:absolute; inset:0; background:linear-gradient(180deg,rgba(15,20,26,.1) 0,rgba(15,20,26,.3) 16%,rgba(15,20,26,.62) 34%,rgba(15,20,26,.8) 52%,rgba(15,20,26,.92) 78%,var(--ink) 100%); }
-    .hs-corps{ text-shadow:0 1px 8px rgba(0,0,0,.6); } .hs-corps .hs-cta{ text-shadow:none; } .hs-meta, .hs-meth{ color:var(--paper); } .hs-corps .hs-lab{ color:#f0c478; } .hs-barre{ background:rgba(255,255,255,.2); }
+    .hs-corps{ text-shadow:0 1px 8px rgba(0,0,0,.6); } .hs-corps .hs-cta{ text-shadow:none; } .hs-meta{ color:var(--paper); } .hs-q .hs-q-lab{ color:#f0c478; } .hs-q{ margin-bottom:18px; font-size:1rem; line-height:1.45; } .hs-corps .hs-lab{ color:#f0c478; }
   }
   @media (prefers-reduced-motion:reduce){ .mh-l .mh-t::before, .matieres .matiere-tile::before{ transition:none; } }
   /* accueil-editorial:end */
@@ -2761,10 +2749,8 @@
       <h2 class="section-label hs-lab">Le dernier scénario</h2>
       <p class="hs-meta">Géopolitique · 24 déc.</p>
       <h3 class="hs-titre"><a href="archives/2026-12-24.html">ONU&nbsp;: Catherine Pollard, la diplomate recommandée pour diriger l'organisation par intérim</a></h3>
-      <p class="hs-q">L'Assemblée générale de l'ONU validera-t-elle la nomination de Catherine Pollard comme secrétaire générale par intérim, et un successeur permanent sera-t-il…</p>
-      <ul class="hs-sc" aria-label="Les trois scénarios et leur probabilité"><li class="hs-favorable"><span class="hs-nom">Favorable</span><span class="hs-barre" aria-hidden="true"><i style="width:35%"></i></span><span class="hs-p">35&nbsp;%</span><span class="hs-t">L'Assemblée générale valide l'intérim et un successeur permanent émerge d'ici mars 2027</span></li><li class="hs-stable"><span class="hs-nom">Stable</span><span class="hs-barre" aria-hidden="true"><i style="width:45%"></i></span><span class="hs-p">45&nbsp;%</span><span class="hs-t">Catherine Pollard gère les affaires courantes pendant que les négociations s'enlisent jusqu'à la fin 2027</span></li><li class="hs-degrade"><span class="hs-nom">Dégradé</span><span class="hs-barre" aria-hidden="true"><i style="width:20%"></i></span><span class="hs-p">20&nbsp;%</span><span class="hs-t">L'Assemblée générale conteste le choix du Conseil et l'ONU entre dans une crise institutionnelle ouverte</span></li></ul>
-      <div class="hs-actions"><a class="hs-cta" href="archives/2026-12-24.html">Lire le scénario <span aria-hidden="true">→</span></a><a class="hs-spot" href="https://open.spotify.com/show/1eycE00I2egdNO50oqeDFQ" target="_blank" rel="noopener noreferrer" aria-label="Écouter sur Spotify (nouvel onglet)"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg> Écouter sur Spotify</a>
-      <a class="hs-meth" href="le-projet.html#probabilite">Comment nous estimons ces probabilités</a></div>
+      <div class="hs-q"><p class="hs-q-lab">Ce qu’on cherche à comprendre</p><p>L'Assemblée générale de l'ONU <span style="white-space:nowrap">validera-t-elle</span> la nomination de Catherine Pollard comme secrétaire générale par intérim&nbsp;?</p></div>
+      <div class="hs-actions"><a class="hs-cta" href="archives/2026-12-24.html">Lire le scénario <span aria-hidden="true">→</span></a><a class="hs-spot" href="https://open.spotify.com/show/1eycE00I2egdNO50oqeDFQ" target="_blank" rel="noopener noreferrer" aria-label="Écouter sur Spotify (nouvel onglet)"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg> Écouter sur Spotify</a></div>
     </div>
   </div>
 </section>
