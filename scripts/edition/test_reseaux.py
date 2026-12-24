@@ -114,6 +114,22 @@ class FluxTest(unittest.TestCase):
         self.assertEqual(r.creneau_de(utc(12)), "midi")        # 13 h à Paris
         self.assertEqual(r.creneau_de(utc(14)), "apres-midi")  # 15 h à Paris
 
+    def test_meme_information_tournee_autrement(self):
+        for x, y in (("SpaceX reconnaît avoir limité Starlink en Ukraine", "Guerre en Ukraine : pourquoi SpaceX bride Starlink"),
+                     ("Le cinéaste Clint Eastwood est mort à 96 ans", "Clint Eastwood, acteur et réalisateur oscarisé, meurt à 96 ans")):
+            self.assertTrue(r.meme_sujet(x, y))
+        for x, y in (("Présidentielle 2027 : David Lisnard, son programme et les critiques", "Les dates de l'élection présidentielle 2027 avancées"),
+                     ("Belgique : le Premier ministre présente sa démission", "Espagne : le Premier ministre reçoit les syndicats")):
+            self.assertFalse(r.meme_sujet(x, y))
+
+    def test_decryptage_deja_raconte_par_une_actualite(self):
+        quand = r.dt.datetime(2026, 12, 24, 12, 30, tzinfo=r.dt.timezone.utc)
+        etat = {"a.jpg": {"id": "x", "jour": "2026-12-24", "vu": quand.isoformat(), "titre": "SpaceX reconnaît avoir limité Starlink en Ukraine"}}
+        d = {"jour": "2026-12-24", "titre": "Guerre en Ukraine : pourquoi SpaceX bride Starlink", "chemin": "decryptages/t.html", "chapeau": "C",
+             "domaine": "International", "credit": "A", "image": "absente.jpg"}
+        self.assertEqual(r.ajouter_decryptage(etat, quand, lambda *_: self.fail("doublon"), [d]), [])
+        self.assertEqual(len(etat), 1)
+
     def test_elargit_aux_importantes_et_un_seul_sujet_par_creneau(self):
         import tempfile
         from unittest import mock
