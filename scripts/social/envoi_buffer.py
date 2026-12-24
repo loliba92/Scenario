@@ -11,13 +11,16 @@ data/buffer.json : « actif » (faux par défaut : tant que Make publie, on n'en
 Variable d'environnement : BUFFER_API_KEY. Jamais bloquant pour le reste du site.
 
 Usage : python3 scripts/social/envoi_buffer.py
+        python3 scripts/social/envoi_buffer.py --reel <dossier> [--heure 19:30]    (vidéo de generate_meteo_reel.py)
 """
+import argparse
 import base64
 import datetime as dt
 import email.utils
 import json
 import os
 import sys
+import time
 import urllib.request
 import xml.etree.ElementTree as ET
 from pathlib import Path
@@ -34,6 +37,8 @@ HEURES = [(9, 0), (10, 0), (11, 0), (12, 0), (13, 0), (14, 0), (15, 0), (15, 30)
 MARGE = dt.timedelta(minutes=5)
 RESEAUX = ("facebook", "threads", "instagram")
 METADONNEES = {"facebook": {"facebook": {"type": "post"}}, "instagram": {"instagram": {"type": "post", "shouldShareToFeed": True}}}
+RESEAUX_REEL = ("facebook", "instagram")
+METADONNEES_REEL = {"facebook": {"facebook": {"type": "reel"}}, "instagram": {"instagram": {"type": "reel", "shouldShareToFeed": True}}}
 LIMITES = {"facebook": 5000, "threads": 500, "instagram": 2200}
 MUTATION = ("mutation C($input: CreatePostInput!) { createPost(input: $input) { __typename "
             "... on PostActionSuccess { post { id } } ... on MutationError { message } } }")
@@ -98,7 +103,7 @@ class Buffer:
 
     def _appel(self, url: str, donnees: bytes, entetes: dict) -> dict:
         r = urllib.request.Request(url, data=donnees, headers={"Authorization": f"Bearer {self.cle}", "User-Agent": "ScenarioBot/1.0", **entetes})
-        with urllib.request.urlopen(r, timeout=60) as f:
+        with urllib.request.urlopen(r, timeout=180) as f:
             return json.load(f)
 
     def graphql(self, requete: str, variables: dict | None = None) -> dict:
@@ -119,18 +124,19 @@ class Buffer:
         rep = self.graphql(LECTURE, {"input": {"organizationId": org, "filter": {"dueAt": {"start": iso(debut), "end": iso(debut + dt.timedelta(days=1))}}}})
         return [x["node"] for x in rep["posts"]["edges"] or []]
 
-    def envoyer_image(self, org: str, fichier: Path) -> str:
+    def envoyer_fichier(self, org: str, fichier: Path) -> str:
         octets = fichier.read_bytes()
         b64 = lambda s: base64.b64encode(s.encode()).decode()
         return self._appel("https://uploads.buffer.com/uploads", octets, {
             "Tus-Resumable": "1.0.0", "Content-Type": "application/offset+octet-stream", "Upload-Length": str(len(octets)),
             "Upload-Metadata": f"filename {b64(fichier.name)},organizationId {b64(org)}"})["id"]
 
-    def programmer(self, canal: str, reseau: str, texte: str, ids: list[str], quand: str) -> str:
-        entree = {"channelId": canal, "text": texte, "assets": [{"image": {"id": i}} for i in ids], "schedulingType": "automatic",
+    def programmer(self, canal: str, reseau: str, texte: str, ids: list[str], quand: str, reel: bool = False) -> str:
+        entree = {"channelId": canal, "text": texte, "assets": [{"video" if reel else "image": {"id": i}} for i in ids], "schedulingType": "automatic",
                   "mode": "customScheduled", "dueAt": quand, "needsApproval": False}
-        if reseau in METADONNEES:
-            entree["metadata"] = METADONNEES[reseau]
+        metadonnees = METADONNEES_REEL if reel else METADONNEES
+        if reseau in metadonnees:
+            entree["metadata"] = metadonnees[reseau]
         rep = self.graphql(MUTATION, {"input": entree})["createPost"]
         if rep["__typename"] != "PostActionSuccess":
             raise RuntimeError(rep.get("message", rep["__typename"]))
@@ -165,7 +171,7 @@ def envoyer(etat: dict, liste: list[dict], buffer, maintenant: dt.datetime) -> i
             erreurs.append(f"non envoyée ({'plus d’heure libre' if not quand else 'image absente'}) : {e['titre']}"[:200])
             continue
         try:
-            ids = [buffer.envoyer_image(org, f) for f in fichiers]
+            ids = [buffer.envoyer_fichier(org, f) for f in fichiers]
         except Exception as err:  # noqa: BLE001
             erreurs.append(f"image ({type(err).__name__}) : {e['titre']}"[:200])
             continue
@@ -179,6 +185,43 @@ def envoyer(etat: dict, liste: list[dict], buffer, maintenant: dt.datetime) -> i
     etat["erreurs"] = erreurs[:10]
     etat["envois"] = {k: v for k, v in envois.items() if v["quand"][:10] >= (jour - dt.timedelta(days=7)).isoformat()}
     return n
+
+
+def envoyer_reel(etat: dict, dossier: Path, heure: str, buffer, maintenant: dt.datetime, attente: int = 20) -> int:
+    """Programme la vidéo du jour en Reel, une seule fois par réseau et par jour. Une vidéo d'un autre jour est refusée."""
+    fiche = json.loads((dossier / "reel.json").read_text(encoding="utf-8"))
+    local = maintenant.astimezone(PARIS)
+    if fiche["jour"] != local.date().isoformat():
+        raise RuntimeError(f"vidéo du {fiche['jour']}, pas d'aujourd'hui")
+    h, m = map(int, heure.split(":"))
+    prevu = max(local.replace(hour=h, minute=m, second=0, microsecond=0), local + MARGE)      # heure passée : au plus tôt
+    if prevu.date() != local.date():
+        raise RuntimeError("trop tard pour aujourd'hui")
+    quand = prevu.astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    org, canaux = buffer.canaux()
+    note = etat.setdefault("envois", {}).get(f"reel-{fiche['jour']}") or {"quand": quand, "reseaux": {}}
+    manquants = [r for r in RESEAUX_REEL if r not in note["reseaux"]]
+    if not manquants:
+        return 0
+    erreurs = [f"Reel {r} : réseau déconnecté dans Buffer" for r in manquants if r not in canaux]
+    video = buffer.envoyer_fichier(org, dossier / "reel.mp4")
+    for r in [r for r in manquants if r in canaux]:
+        fin = "👉 lesscenarios.fr" if r == "facebook" else "👉 Lien en bio pour tout lire sur lesscenarios.fr"
+        for essai in range(4):
+            try:
+                note["reseaux"][r] = buffer.programmer(canaux[r], r, f"{couper(fiche['texte'], LIMITES[r] - len(fin) - 2)}\n\n{fin}", [video], quand, reel=True)
+                etat["envois"][f"reel-{fiche['jour']}"] = note
+                break
+            except RuntimeError as err:          # refus explicite de Buffer (vidéo encore en préparation…) : rien n'est créé, on retente
+                if essai == 3:
+                    erreurs.append(f"Reel {r} : {err}"[:200])
+                else:
+                    time.sleep(attente)
+            except Exception as err:  # noqa: BLE001 — réponse perdue : la publication existe peut-être, on ne retente jamais
+                erreurs.append(f"Reel {r} : {type(err).__name__}, à vérifier dans Buffer"[:200])
+                break
+    print(f"Reel : {len(note['reseaux'])} réseau(x), {quand}" + "".join(f"\n  {x}" for x in erreurs))
+    return 1 if erreurs else 0
 
 
 def suivre(etat: dict, posts: list[dict], maintenant: dt.datetime) -> None:
@@ -227,5 +270,16 @@ def main() -> int:
     return 1 if etat.get("actif") and etat.get("erreurs") else 0     # code 1 : le workflow lève une alerte sur le tableau de bord
 
 
+def main_reel(arguments: list[str]) -> int:
+    p = argparse.ArgumentParser()
+    p.add_argument("--reel", type=Path, required=True)
+    p.add_argument("--heure", default="19:30")
+    a = p.parse_args(arguments)
+    etat = json.loads(ETAT.read_text(encoding="utf-8"))
+    code = envoyer_reel(etat, a.reel, a.heure, Buffer(os.environ["BUFFER_API_KEY"].strip()), dt.datetime.now(dt.timezone.utc).replace(microsecond=0))
+    ETAT.write_text(json.dumps(etat, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    return code
+
+
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(main_reel(sys.argv[1:]) if "--reel" in sys.argv else main())

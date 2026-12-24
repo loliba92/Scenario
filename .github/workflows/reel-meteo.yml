@@ -1,0 +1,80 @@
+name: Reel météo
+
+# Vidéo de 30 secondes « La météo de l'actu ». En deux temps, toujours à la main :
+#   1. sans « fabrique » : la vidéo est fabriquée et gardée en pièce jointe du passage, rien n'est envoyé ;
+#   2. avec « fabrique » (le numéro du premier passage, une fois la vidéo contrôlée) : ce fichier-là part vers Buffer.
+# Aucun modèle n'est appelé : le passage ne coûte rien sur OpenRouter.
+
+on:
+  workflow_dispatch:
+    inputs:
+      fabrique:
+        description: "Numéro du passage qui a fabriqué la vidéo à envoyer (vide : fabriquer sans envoyer)"
+        type: string
+        default: ''
+      heure:
+        description: "Heure de publication, heure de Paris (HH:MM)"
+        type: string
+        default: '19:30'
+
+# Même file que hot-topics.yml : les deux écrivent data/buffer.json.
+concurrency:
+  group: hot-topics
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  reel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Fabriquer la vidéo
+        if: inputs.fabrique == ''
+        run: |
+          pip install beautifulsoup4 pillow numpy "opencv-python-headless<4.12" playwright
+          python3 -m playwright install --with-deps chromium
+          command -v ffmpeg || sudo apt-get install -y ffmpeg
+          python3 scripts/social/generate_meteo_reel.py reel
+      - uses: actions/upload-artifact@v4
+        if: inputs.fabrique == ''
+        with:
+          name: reel
+          path: reel
+          retention-days: 7
+
+      - uses: actions/download-artifact@v4
+        if: inputs.fabrique != ''
+        with:
+          name: reel
+          path: reel
+          run-id: ${{ inputs.fabrique }}
+          github-token: ${{ github.token }}
+      - name: Envoyer à Buffer
+        if: inputs.fabrique != ''
+        env:
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+          HEURE: ${{ inputs.heure }}
+        run: |
+          git config user.name "scenario-topics-bot"
+          git config user.email "actions@users.noreply.github.com"
+          code=0
+          python3 scripts/social/envoi_buffer.py --reel reel --heure "$HEURE" || code=$?
+          cp data/buffer.json /tmp/buffer.json
+          for attempt in 1 2 3; do
+            git fetch origin main && git reset --hard origin/main
+            cp /tmp/buffer.json data/buffer.json
+            git add data/buffer.json
+            git diff --cached --quiet && exit $code
+            git commit -m "[reseaux] Reel météo confié à Buffer"
+            git push origin main && exit $code
+          done
+          echo "Suivi non enregistré." >&2
+          exit 1
