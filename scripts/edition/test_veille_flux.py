@@ -389,5 +389,16 @@ class DatesNeRapprochentPasTest(unittest.TestCase):
         self.assertEqual(len(veille_flux.regrouper([{"titre": t, "source": t[:4]} for t in titres])), 2)
 
 
+
+class PlacesFranceTest(unittest.TestCase):
+    def test_un_sujet_francais_entre_avec_un_score_plus_bas(self):
+        def g(titre, score, medias=2):
+            return {"titre": titre, "score": {"total": score}, "medias": list(range(medias)), "articles": [{"resume": ""}]}
+        classes = [g("Sommet à Pékin", 80), g("Élection au Brésil", 58), g("Grève à la SNCF", 46), g("Macron reçoit un invité", 40),
+                   g("Budget : Matignon tranche", 45, medias=1)]
+        self.assertEqual([x["titre"] for x in vf.places_france(classes, 1, 20)], ["Sommet à Pékin", "Grève à la SNCF"])
+        self.assertEqual(len(vf.places_france(classes, 1, 0)), 1)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -310,7 +310,7 @@ def traiter(data, doc, today, dry_run, ctx):
     return ajoutes, journal
 
 
-def ecrire_candidats(doc, today, data, maxi=CANDIDATS_A_EXAMINER):
+def ecrire_candidats(doc, today, data, maxi=CANDIDATS_A_EXAMINER + vf.PLACES_FRANCE):
     """Écrit le JSON lisible de la veille du jour : le classement global avec, pour chaque sujet, ses articles de départ,
     son domaine déterminé par le modèle, son dossier et la décision prise. C'est la trace complète « flux RSS → sujet »."""
     cands = []
@@ -364,7 +364,7 @@ def main(argv=None):
     }
     # Titres donnés au modèle pour qu'il repère lui-même les doublons : file, éditions publiées, sujets retirés.
     existants = list(dict.fromkeys(t[:110] for t in ctx["connus"]))
-    doc = vf.veille(today, limite=CANDIDATS_A_EXAMINER,
+    doc = vf.veille(today, limite=CANDIDATS_A_EXAMINER, france=vf.PLACES_FRANCE,
                     fusion=lambda items: vf.demander_fusions(items, args.model, cle_api))
     for f in doc.get("fusions", []):
         print(f"[fusion] {len(f)} sujets réunis : {f[0][:70]}")
@@ -378,7 +378,7 @@ def main(argv=None):
                 precedent[c["id"]] = c["dossier"]
     except (OSError, ValueError):
         pass
-    vf.problematiser(doc, CANDIDATS_A_EXAMINER, args.model, cle_api, today, existants=existants, connus=precedent)
+    vf.problematiser(doc, len(doc["candidats"]), args.model, cle_api, today, existants=existants, connus=precedent)
     print(f"{doc.get('dossiers_reutilises', 0)} dossier(s) repris du passage précédent (pas de nouvel appel au modèle).")
     ajoutes, journal = traiter(data, doc, today, args.dry_run or args.page_seulement, ctx)
     par_domaine = {}

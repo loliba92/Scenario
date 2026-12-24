@@ -372,6 +372,30 @@ def retenable(g):
     return len(g["medias"]) >= 2 or bool(set(g["familles"]) & FAMILLES_PROFONDES)
 
 
+# Places réservées à la France (demande du propriétaire, 24 décembre 2026) : en plus du classement général, où il faut faire mieux
+# que le dernier retenu (environ 60 sur 100), un sujet français entre dès SCORE_MIN_FRANCE. Un sujet purement français perd des
+# points de « diversité de pays » : sans ces places, il restait dehors.
+PLACES_FRANCE = 20
+SCORE_MIN_FRANCE = 45
+FRANCE = re.compile(r"\b(?:France|[Ff]rançais(?:e|es)?|Paris(?:ien\w*)?|Macron|Matignon|Élysée|Assemblée nationale|Lecornu|Marseille|Lyon|Toulouse|"
+                    r"Nantes|Lille|Bordeaux|Strasbourg|Corse|Bretagne|Mayotte|Guadeloupe|Martinique|Guyane|La Réunion|Nouvelle-Calédonie|SNCF|EDF|"
+                    r"Le Pen|Mélenchon|Bardella|LFI|Bercy|[Pp]résidentielle 2027|Glucksmann|Retailleau|Attal|Édouard Philippe|Darmanin|Wauquiez|"
+                    r"Ruffin|Zemmour|Bayrou|Hollande|Sarkozy|Lisnard|Barrot|préfecture|préfet)\b")
+
+
+def concerne_la_france(groupe):
+    """Sujet français repris par au moins deux médias (ni culture ni sport, que la météo « France » ne compte pas)."""
+    if len(groupe["medias"]) < 2 or groupe.get("registres_probables", [])[:1] in (["culture"], ["sport"]):
+        return False
+    return bool(FRANCE.search(f'{groupe["titre"]} {groupe["articles"][0].get("resume") or ""}'))
+
+
+def places_france(classes, limite, places):
+    """Les `limite` premiers du classement, puis jusqu'à `places` sujets français au-delà, dès SCORE_MIN_FRANCE."""
+    france = [g for g in classes[limite:] if g["score"]["total"] >= SCORE_MIN_FRANCE and concerne_la_france(g)]
+    return classes[:limite] + france[:places]
+
+
 def prioriser(groupes, recents, maintenant, limite=30):
     notes = [noter(g, recents, maintenant) for g in groupes]
     notes = [g for g in notes if retenable(g)]
@@ -694,7 +718,7 @@ def appliquer_fusions(groupes, listes):
 
 # ---------------------------------------------------------------- orchestration
 
-def veille(aujourdhui=None, limite=40, lecteur=lire_source, editions=None, sources=None, fusion=None):
+def veille(aujourdhui=None, limite=40, lecteur=lire_source, editions=None, sources=None, fusion=None, france=0):
     """Lit TOUS les flux une fois, regroupe, écarte le déjà traité, note et classe : un seul classement, tous domaines
     mélangés. Le domaine de chaque sujet n'est PAS décidé ici : il l'est par le modèle (problematiser).
     `fusion(items)` (facultatif) renvoie les listes d'identifiants qui racontent le même événement : les groupes sont
@@ -709,10 +733,16 @@ def veille(aujourdhui=None, limite=40, lecteur=lire_source, editions=None, sourc
     recents = themes_recents(editions, aujourdhui)
     fusions = []
     if fusion is not None:
-        pool = prioriser(nouveaux, recents, maintenant, POOL_FUSION)
+        tout = prioriser(nouveaux, recents, maintenant, len(nouveaux))
+        # Les sujets français qui peuvent prendre une place réservée passent eux aussi par le regroupement : sinon la même
+        # nouvelle reviendrait en double (le report de la présidentielle, déjà retenu, 24 décembre 2026).
+        pool = places_france(tout, POOL_FUSION, 2 * PLACES_FRANCE if france else 0)
         items = [{"id": f"g{i + 1}", "titre": g["titre"], "medias": len(g["medias"])} for i, g in enumerate(pool)]
+        pris = {id(g) for g in pool}
+        reste = [g for g in tout if id(g) not in pris]      # hors du lot regroupé : encore candidats aux places France
         nouveaux, fusions = appliquer_fusions(pool, fusion(items))
-    classes = prioriser(nouveaux, recents, maintenant, limite)
+        nouveaux = nouveaux + reste
+    classes = places_france(prioriser(nouveaux, recents, maintenant, len(nouveaux)), limite, france)
     doc = candidats_json(classes, len(articles), pannes, len(sources), aujourdhui, vus)
     doc["fusions"] = fusions
     return doc
