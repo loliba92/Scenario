@@ -564,6 +564,34 @@ class MeilleurePhotoTest(unittest.TestCase):
             r.meilleure_photo(it, Path(d) / "x.photo", telecharger, lambda u: "https://b.fr/g.jpg" if "b.fr" in u else "https://a.fr/p.jpg")
         self.assertEqual((it["image"], it["image_source"]), ("https://b.fr/g.jpg", "B"))
 
+    def test_une_photo_trop_sombre_laisse_la_place_a_une_plus_claire(self):
+        import tempfile
+        from PIL import Image
+
+        def choisir(autre):
+            gris = {"https://a.fr/p.jpg": 40, "https://b.fr/g.jpg": autre}
+
+            def telecharger(url, dest):
+                Image.new("L", (1500, 1200), gris[url]).save(dest, "JPEG")
+                return dest
+            it = {"titre": "Titre du sujet", "image": "https://a.fr/p.jpg", "image_source": "A",
+                  "liens": [{"source": "A", "url": "https://a.fr/1", "titre": "Titre du sujet"},
+                            {"source": "B", "url": "https://b.fr/1", "titre": "Titre du sujet"}]}
+            with tempfile.TemporaryDirectory() as d:
+                photo = r.meilleure_photo(it, Path(d) / "x.photo", telecharger, lambda u: "https://b.fr/g.jpg" if "b.fr" in u else "https://a.fr/p.jpg")
+            return bool(photo), it["image_source"]
+        self.assertEqual(choisir(150), (True, "B"))
+        self.assertEqual(choisir(45), (True, "A"))      # aucune meilleure photo : l'actualité garde la sienne
+
+    def test_une_scene_de_nuit_lisible_n_est_pas_trop_sombre(self):
+        import tempfile
+        from PIL import Image
+        with tempfile.TemporaryDirectory() as d:
+            im = Image.new("L", (1500, 1000), 15)
+            im.paste(200, (0, 0, 300, 1000))
+            im.save(Path(d) / "nuit.jpg")
+            self.assertFalse(r.trop_sombre(Path(d) / "nuit.jpg"))
+
 
 class HommageUneSeulePersonneTest(unittest.TestCase):
     def test_pour_un_deces_une_photo_a_deux_est_refusee(self):

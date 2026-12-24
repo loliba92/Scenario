@@ -330,9 +330,27 @@ def agrandissement(photo: Path) -> float:
         return 1.0
 
 
+CLARTE_MIN = 80              # sur 255 : sous ce niveau, même les zones les plus claires sont sombres et on ne distingue plus rien
+
+
+def trop_sombre(photo: Path) -> bool:
+    """Photo où l'on ne distingue presque rien. On regarde les zones claires (le dixième le plus lumineux), pas la moyenne : une scène
+    de nuit avec un visage, un écran ou un feu bien visible reste acceptée (mesuré sur 30 photos publiées en décembre 2026)."""
+    try:
+        from PIL import Image
+        with Image.open(photo) as im:
+            points = sorted(im.convert("L").resize((160, 120)).tobytes())
+        return points[len(points) * 9 // 10] < CLARTE_MIN
+    except Exception:  # noqa: BLE001 — sans mesure, la photo reste
+        return False
+
+
 def note_photo(photo: Path) -> float:
-    """Plus c'est petit, mieux c'est : l'agrandissement nécessaire, doublé quand plusieurs personnes sont au premier plan."""
+    """Plus c'est petit, mieux c'est : l'agrandissement nécessaire, doublé quand plusieurs personnes sont au premier plan, triplé
+    quand la photo est trop sombre (elle ne sert alors que si aucun autre article n'en a de meilleure)."""
     n = agrandissement(photo)
+    if trop_sombre(photo):
+        n = max(n, 1.0) * 3
     try:
         import point_focal
         from PIL import Image
