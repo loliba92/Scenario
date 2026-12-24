@@ -145,6 +145,13 @@ def fiche(r):
             f'<dt>Calendrier</dt><dd>{esc(texte_calendrier(r))}</dd></dl>')
 
 
+def sans_date(r):
+    """« Date butoir du règlement : 31 décembre 2026 » → sans la date finale quand c'est celle déjà affichée dans la pastille."""
+    d = date.fromisoformat(r["date"])
+    jour = "(?:1er|1)" if d.day == 1 else str(d.day)
+    return re.sub(rf"\s*:\s*(?:le )?{jour} {MOIS[d.month - 1]}(?: {d.year})?\s*$", "", r["question"])
+
+
 def quand_court(r):
     """Date en toutes petites lettres pour l'accueil : « 30 nov. », « Fin nov. », « D'ici le 31 déc. »."""
     d = date.fromisoformat(r["date"])
@@ -297,7 +304,7 @@ def carte(r, i, jour, racine, verifier=False):
               f'<b>{texte_reste}</b>{anneau}</span>')
     h += (f'<div class="entete"><span class="pastille"><svg viewBox="0 0 24 24" aria-hidden="true">'
           f'{ICONES[r["domaine"]]}</svg>{esc(r["domaine"])}</span>{droite}</div>')
-    h += (f'<h2><span class="sr">{esc(texte_quand(r))} : </span>{nbsp(r["question"])}</h2>'
+    h += (f'<h2><span class="sr">{esc(texte_quand(r))} : </span>{nbsp(sans_date(r))}</h2>'
           f'{fiche(r)}<p class="comm">{esc(r["commentaire"])}</p>')
     if eds:
         h += f'<ul class="eds"><b>{"Éditions concernées" if len(eds) > 1 else "Édition concernée"}</b>'

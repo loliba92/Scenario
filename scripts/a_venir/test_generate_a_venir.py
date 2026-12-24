@@ -251,6 +251,12 @@ class TestAccueil(unittest.TestCase):
         self.assertIn("a&#8209;t&#8209;il", g.nbsp("Va-t-il tenir ?"))
         self.assertIn("cessez-le-feu", g.nbsp("cessez-le-feu"))
 
+    def test_date_de_la_pastille_non_repetee(self):
+        r = {"date": "2026-12-31", "question": "Date butoir du règlement : 31 décembre 2026"}
+        self.assertEqual(g.sans_date(r), "Date butoir du règlement")
+        self.assertEqual(g.sans_date(dict(r, question="Vote : 30 décembre 2026")), "Vote : 30 décembre 2026")
+        self.assertEqual(g.sans_date({"date": "2027-01-01", "question": "Entrée en vigueur : 1er janvier 2027"}), "Entrée en vigueur")
+
 
 if __name__ == "__main__":
     unittest.main()

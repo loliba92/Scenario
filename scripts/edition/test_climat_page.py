@@ -23,7 +23,7 @@ class ClimatPageTest(unittest.TestCase):
 
     def test_page_complete(self):
         h = p.rendre_page(DONNEES, HISTO)
-        for attendu in ("<h1>Le climat des nouvelles</h1>", 'id="climat"', 'id="methode"', ">Méthode<", 'href="climat.html"'):
+        for attendu in ("<h1>La météo de l'actu</h1>", 'id="climat"', 'id="methode"', ">Méthode<", 'href="climat.html"'):
             self.assertIn(attendu, h)
         self.assertNotIn("{{", h)
 

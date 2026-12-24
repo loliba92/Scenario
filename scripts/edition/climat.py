@@ -482,7 +482,7 @@ def graphique(histo: dict | None = None) -> str:
     px, py, _, sc = pts[-1]
     note = f'<text x="{min(px, W-D-12):.1f}" y="{max(py-10, T+9):.1f}" class="cl-val" text-anchor="end">{temperature(sc)}°</text>'
     resume = ", ".join(f"{_jour_court(j)} : {temperature(histo['jours'][j]['score'])}°" for j in jours)
-    return (f'<svg class="cl-svg" viewBox="0 0 {W} {H}" role="img" aria-label="Score du climat des nouvelles par jour. {e(resume)}">'
+    return (f'<svg class="cl-svg" viewBox="0 0 {W} {H}" role="img" aria-label="Score de la météo de l’actu par jour. {e(resume)}">'
             f'{zones}{reperes}<polyline points="{ligne}" class="cl-ligne"/>{ronds}{note}{dates}</svg>')
 
 
@@ -537,7 +537,7 @@ def bloc_html(histo: dict | None = None, prefixe: str = "") -> str:
         f'<li class="cl-f"><span class="cl-s {"cl-bas" if f["sens"] == "off" else "cl-haut"}">{"risk off" if f["sens"] == "off" else "risk on"}</span>'
         f'<a href="{e(prefixe)}#n-{e(f["id"])}">{e(f["titre"])}</a></li>' for f in r.get("facteurs", []))
     return ('<section class="actu-bloc cl-bloc" id="climat" aria-labelledby="t-cl"><div class="wrap">'
-            '<h2 class="actu-label" id="t-cl">Le climat des nouvelles<span class="actu-fen"> · aujourd\'hui</span></h2>'
+            '<h2 class="actu-label" id="t-cl">La température du jour<span class="actu-fen"> · toutes les actualités</span></h2>'
             '<div class="cl-carte">'
             f'<div class="cl-meteo cl-photo"><img class="cl-fond" src="{photo_meteo(s)[0]}" alt="" width="1000" height="1000" decoding="async">'
             f'<span class="cl-ico" aria-hidden="true">{meteo(s)[0]}</span><p class="cl-temp" title="Indice {s} sur 100">{temperature(s)}°</p><div class="cl-txt"><p class="cl-mt">{e(meteo(s)[1])}</p>'
@@ -560,7 +560,7 @@ def ligne_accueil(histo: dict | None = None) -> str:
     if not d:
         return ""
     _, r = d
-    return (f'<a class="ach-climat" href="climat.html"><span class="ach-cl-l">Climat des nouvelles</span> '
+    return (f'<a class="ach-climat" href="climat.html"><span class="ach-cl-l">La météo de l’actu</span> '
             f'<span class="ach-cl-ico" aria-hidden="true">{meteo(r["score"])[0]}</span> <strong>{e(sens(r["score"]).capitalize())}</strong> <span class="ach-cl-n">{temperature(r["score"])}°</span></a>')
 
 

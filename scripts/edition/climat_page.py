@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Page « Climat des nouvelles » (climat.html) : le score du jour, sa courbe, ce qui pèse, et comment il est calculé.
+"""Page « La météo de l'actu » (climat.html) : le score du jour, sa courbe, ce qui pèse, et comment il est calculé.
 
 Générée avec le passage de la page Actualité (même gabarit, mêmes styles). Le bloc lui-même vient de climat.bloc_html.
 """
@@ -20,7 +20,7 @@ import veille_flux
 ROOT = Path(__file__).resolve().parents[2]
 SORTIE = ROOT / "climat.html"
 URL = "https://lesscenarios.fr/climat.html"
-TITRE = "Le climat des nouvelles : prudence ou appétit — Scénario"
+TITRE = "La météo de l'actu : prudence ou appétit — Scénario"
 DESCRIPTION = ("Un score de 0 à 100 tiré de toutes les actualités du jour : "
                "les nouvelles poussent-elles à la prudence ou à l'appétit pour le risque ? Mis à jour chaque jour.")
 
@@ -546,7 +546,7 @@ def bloc_accueil(donnees: dict, histo: dict | None = None) -> str:
                 f'<b>{_deg(x["g"])}</b>{_tend_degres(x["v"])}</a></li>')
     return (f'{themes.START_ACCUEIL}\n<section class="mh" id="themes-accueil" aria-labelledby="t-thh"><div class="wrap">\n'
             '<div class="hp-entete"><h2 class="section-label" id="t-thh">La météo de l’actu</h2>'
-            '<a class="hp-tout" href="climat.html#domaines">Voir le climat →</a></div>\n' + general +
+            '<a class="hp-tout" href="climat.html#domaines">Voir la météo →</a></div>\n' + general +
             f'<ul class="mh-l mh-{len(cles)}">{"".join(map(tuile, cles))}</ul>\n</div></section>\n{themes.END_ACCUEIL}')
 
 
@@ -559,7 +559,7 @@ def contenu(donnees: dict, histo: dict | None = None) -> str:
     return ("\n".join([
         '<main id="contenu">',
         '<section class="hero actu-hero"><div class="wrap">',
-        "<h1>Le climat des nouvelles</h1>",
+        "<h1>La météo de l'actu</h1>",
         f'<p class="actu-maj"><time datetime="{e(donnees["genere_le"])}">{e(a.jour_complet(d))}</time> · de −10° (inquiétant) à 35° (rassurant)</p>',
         "</div></section>",
         meteo_domaines(donnees, histo),
@@ -571,7 +571,7 @@ def contenu(donnees: dict, histo: dict | None = None) -> str:
 
 
 def json_ld(donnees: dict) -> str:
-    data = {"@context": "https://schema.org", "@type": "WebPage", "name": "Le climat des nouvelles", "url": URL, "inLanguage": "fr",
+    data = {"@context": "https://schema.org", "@type": "WebPage", "name": "La météo de l'actu", "url": URL, "inLanguage": "fr",
             "description": DESCRIPTION, "dateModified": donnees["genere_le"],
             "isPartOf": {"@type": "WebSite", "name": "Scénario", "url": "https://lesscenarios.fr/"}}
     return '<script type="application/ld+json">' + json.dumps(data, ensure_ascii=False) + "</script>"
