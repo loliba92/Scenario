@@ -178,6 +178,8 @@ jobs:
         env:
           BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
         run: |
+          git config user.name "scenario-topics-bot"          # en mode « buffer », aucune étape précédente ne l'a fait
+          git config user.email "actions@users.noreply.github.com"
           git fetch origin main && git reset --hard origin/main
           python3 scripts/social/envoi_buffer.py || python3 scripts/edition/alertes_pipeline.py "Envoi Buffer" || true
           cp data/buffer.json /tmp/buffer.json
