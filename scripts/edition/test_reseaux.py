@@ -418,23 +418,14 @@ class ImageActualiteTest(unittest.TestCase):
         it["en_clair"] = premiere + " " + "Cela change beaucoup de choses pour les ménages et les entreprises du pays. " * 3
         self.assertEqual(r.resume_de(it), premiere)
 
-    def test_premiere_phrase_trop_longue_coupee_a_une_articulation_et_finie_par_un_point(self):
+    def test_une_phrase_n_est_jamais_coupee(self):
         it = item("x")
-        it["en_clair"] = "Google a ajouté un onglet « Agent » à son application Gemini, permettant de gérer des tâches comme des résumés matinaux ou des alertes de factures, gratuitement."
-        res = r.resume_de(it)
-        self.assertEqual(res, "Google a ajouté un onglet « Agent » à son application Gemini, permettant de gérer des tâches comme des résumés matinaux ou des alertes de factures.")
-        self.assertTrue(res.endswith(".") and "…" not in res and len(res) <= r.RESUME_IMAGE_MAX)
-
-    def test_la_phrase_de_l_esa_n_est_plus_coupee_en_plein_mot(self):
-        it = item("x")
-        it["en_clair"] = ("Réunis à Rome, mardi, les Etats membres de l'ESA ont approuvé le lancement immédiat de travaux préparatoires "
-                          "pour que l'agence fasse voler elle-même des astronautes en orbite.")
-        self.assertEqual(r.resume_de(it), "Réunis à Rome, mardi, les Etats membres de l'ESA ont approuvé le lancement immédiat de travaux préparatoires.")
-
-    def test_sans_articulation_on_coupe_au_dernier_mot_plein(self):
-        res = r.coupe_propre("Une phrase interminable " + "sans aucune articulation possible " * 8)
-        self.assertTrue(res.endswith(".") and "…" not in res and len(res) <= r.RESUME_IMAGE_MAX)
-        self.assertFalse(res.rstrip(".").endswith((" de", " la", " le", " et")))
+        phrase = ("Une étude montre que des crédits d'impôt plus généreux pour les travailleurs à bas revenus ne sont pas liés à une "
+                  "augmentation de la consommation d'alcool.")
+        it["en_clair"] = phrase + " Une seconde phrase."
+        self.assertEqual(r.resume_de(it), phrase)          # coupée avant « d'alcool », elle disait autre chose
+        it["en_clair"] = "Une phrase interminable " + "sans aucune articulation possible " * 9
+        self.assertEqual(r.resume_de(it), "")
 
     def test_la_photo_vient_de_l_article_le_plus_proche_du_titre(self):
         it = item("x", "Israël : la coalition de Gadi Eisenkot marquée par le 7 octobre")
