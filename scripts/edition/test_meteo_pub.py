@@ -48,6 +48,14 @@ class ContenuTest(unittest.TestCase):
         self.assertIn("−3°", m.semaine(zones))
         self.assertFalse(m._complete(m._semaine("2026-12-24", {}, {})))
 
+    def test_l_onde_passe_par_les_mesures_sans_rien_inventer(self):
+        mesures = [13, -1, -6, -2, -6, 13, 4]
+        onde = m.ondule(mesures)
+        self.assertEqual([round(g, 6) for g in onde[::24]], mesures)
+        self.assertGreaterEqual(min(onde), -6 - 1e-9)
+        self.assertLessEqual(max(onde), 13 + 1e-9)
+        self.assertEqual(m._sans_trou([("a", None), ("b", 3), ("c", None)]), [3, 3, 3])
+
 
 if __name__ == "__main__":
     unittest.main()
