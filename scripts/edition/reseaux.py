@@ -151,35 +151,17 @@ def etiquette_de(it: dict) -> str:
 
 
 RESUME_IMAGE_MAX = 150     # au-delà, la phrase d'explication de l'image passe sur plus de trois lignes : on ne garde que la première phrase
+PHRASE_IMAGE_MAX = 260     # une phrase entière plus longue ne tient pas : l'image garde son titre seul
 
 
 def resume_de(it: dict) -> str:
     """Phrase d'explication sous le titre de l'image : le « en clair » de la page (deux phrases) s'il tient en trois lignes,
-    sinon sa première phrase."""
+    sinon sa première phrase, entière. Jamais coupée : une phrase raccourcie peut changer de sens (24 décembre 2026)."""
     texte = re.sub(r"\s+", " ", it.get("en_clair") or "").strip()
     if len(texte) <= RESUME_IMAGE_MAX:
         return texte
     premiere = re.split(r"(?<=[.!?])\s+", texte, maxsplit=1)[0]
-    if len(premiere) <= RESUME_IMAGE_MAX:
-        return premiere
-    return coupe_propre(premiere)
-
-
-ARTICULATIONS = (", ", " pour que ", " afin de ", " afin que ", " alors que ", " tandis que ", " tout en ", " mais ", " puis ", " et ", " après ", " avant ", " avec ")
-MOTS_FAIBLES = frozenset("le la les l' un une des du de d' à au aux en et ou pour par sur dans que qui ont est a".split())
-RESUME_IMAGE_MIN = 50
-
-
-def coupe_propre(phrase: str) -> str:
-    """Première phrase trop longue pour l'image : on la coupe à une articulation (virgule, « pour que », « afin de »…) et on la termine par
-    un point, jamais par « … » au milieu d'une idée. À défaut d'articulation, au dernier mot entier qui ne soit pas un mot faible."""
-    zone = phrase[:RESUME_IMAGE_MAX]
-    coupes = [i for mot in ARTICULATIONS for i in [zone.rfind(mot)] if i >= RESUME_IMAGE_MIN]
-    debut = phrase[:max(coupes)] if coupes else zone.rsplit(" ", 1)[0]
-    mots = debut.rstrip(" ,;:").split(" ")
-    while len(mots) > 3 and mots[-1].lower().rstrip("'’") in MOTS_FAIBLES | {m.rstrip("'") for m in MOTS_FAIBLES}:
-        mots.pop()
-    return " ".join(mots).rstrip(" ,;:") + "."
+    return premiere if len(premiere) <= PHRASE_IMAGE_MAX else ""
 
 
 def donnees_image(it: dict) -> dict:
