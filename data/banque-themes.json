@@ -9,7 +9,7 @@
  "Syrie": {"mots": ["Syrie", "Damas"], "recherches": ["+Damascus Qasioun view", "+Umayyad Mosque Damascus courtyard", "+Damascus street"]},
  "Allemagne": {"mots": ["Allemagne", "Berlin", "AfD", "Bundestag"], "recherches": ["+Reichstag building Berlin", "+Brandenburg Gate Berlin", "+Bundeskanzleramt Berlin"]},
  "Royaume-Uni": {"mots": ["Royaume-Uni", "Londres", "Downing Street", "britannique", "britanniques"], "recherches": ["Palace of Westminster", "Tower Bridge London", "London skyline", "London"]},
- "Union européenne": {"mots": ["Union européenne", "Bruxelles", "UE", "Parlement européen"], "recherches": ["+European Parliament Strasbourg building", "+Berlaymont European Commission flags", "+European Union flags Brussels"]},
+ "Union européenne": {"mots": ["Union européenne", "Bruxelles", "UE", "Parlement européen"], "recherches": ["+Louise Weiss building Strasbourg", "+hemicycle European Parliament Strasbourg", "+European flags sky"]},
  "Japon": {"mots": ["Japon", "Tokyo", "japonais", "japonaise"], "recherches": ["Tokyo skyline", "Tokyo Tower", "Shibuya", "Tokyo"]},
  "Inde": {"mots": ["Inde", "New Delhi"], "recherches": ["India Gate New Delhi", "Mumbai skyline", "New Delhi"]},
  "Cuba": {"mots": ["Cuba", "La Havane"], "recherches": ["Havana street", "Havana Capitolio", "Havana"]},
@@ -22,7 +22,7 @@
  "Gaz": {"mots": ["gaz naturel", "GNL", "gazoduc"], "recherches": ["LNG tanker", "gas storage tank"]},
  "Nucléaire civil": {"mots": ["nucléaire", "EDF", "réacteur"], "sauf": "arme|missile|Iran|Corée|Zapori|dissuasion|essai", "recherches": ["+centrale nucléaire tours", "+nuclear power plant cooling towers"]},
  "Énergies renouvelables": {"mots": ["éolien", "éoliennes", "solaire", "panneaux solaires"], "sauf": "système solaire|éruption", "recherches": ["wind turbines", "solar panels"]},
- "Finances publiques": {"mots": ["budget", "déficit", "dette", "impôts", "impôt"], "sauf": "améric|États-Unis|Trump|film", "recherches": ["+euro coins banknotes", "+euro banknotes calculator"]},
+ "Finances publiques": {"mots": ["budget", "déficit", "dette", "impôts", "impôt"], "sauf": "améric|États-Unis|Trump|film", "recherches": ["+euro coins stack", "+euro coins banknotes table", "+Banque de France building"]},
  "Commerce mondial": {"mots": ["droits de douane", "exportations", "importations", "conteneurs"], "recherches": ["container ship", "container terminal", "container ships"]},
  "Agriculture": {"mots": ["agriculteurs", "agricole", "agriculture", "Mercosur"], "recherches": ["+champ de blé", "+combine harvester wheat field", "+tracteur champ France"]},
  "Hôpital": {"mots": ["hôpital", "hôpitaux", "urgences", "Sécurité sociale"], "sauf": "frappe|attaque|bombard|Gaza|tir", "recherches": ["hospital building", "hospital corridor", "stethoscope", "hospitals"]},
@@ -30,5 +30,5 @@
  "Trains": {"mots": ["SNCF", "TGV", "trains"], "sauf": "accident|déraill|collision|mort", "recherches": ["TGV train", "Gare de Lyon Paris", "TGV"]},
  "Aviation": {"mots": ["aéroport", "aéroports", "compagnies aériennes", "Air France", "Airbus"], "sauf": "crash|accident|mort|frappe|drone", "recherches": ["Airbus airplane landing", "airport terminal", "airports"]},
  "Football": {"mots": ["football", "Football", "Ligue 1", "Ligue des champions", "Mondial"], "sauf": "mort|Maradona", "recherches": ["+football stadium pitch stands", "+soccer ball grass", "+Stade de France"]},
- "Cinéma": {"mots": ["cinéma", "box-office", "Festival de Cannes"], "sauf": "mort|Eastwood|hommage", "recherches": ["+cinema auditorium seats", "+movie theater interior screen", "+film projector cinema"]}
+ "Cinéma": {"mots": ["cinéma", "box-office", "Festival de Cannes"], "sauf": "mort|Eastwood|hommage", "recherches": ["+cinema auditorium red seats screen", "+salle de cinéma fauteuils", "+movie clapperboard", "+Palais des Festivals Cannes"]}
 }
