@@ -58,6 +58,32 @@ def index(racine: Path = RACINE) -> list[dict]:
         return []
 
 
+def normaliser(texte: str) -> str:
+    t = unicodedata.normalize("NFKC", texte or "").lower()
+    t = t.replace("’", "'").replace("‘", "'").replace("“", '"').replace("”", '"').replace("«", '"').replace("»", '"')
+    return re.sub(r'\s*"\s*', '"', re.sub(r"\s+", " ", t)).strip()
+
+
+def mots_du_titre(x: dict) -> set[str]:
+    return {m[:6] for m in re.findall(r"\w+", normaliser(x.get("titre", ""))) if len(m) >= 5 or m.isdigit()}
+
+
+def article_du_sujet(it: dict, publies: list[dict]) -> dict | None:
+    """Notre article sur cette actualité, s'il existe : même fiche, une source en commun, ou titres très proches à trois jours près."""
+    liens = {x.get("url") if isinstance(x, dict) else x for x in it.get("liens") or []}
+    mots, jour = mots_du_titre(it), it.get("date") or it.get("recent") or ""
+    for p in reversed(publies):
+        if p["sujet"] == it["id"] or liens & set(p.get("liens") or []):
+            return p
+        try:
+            ecart = abs((dt.date.fromisoformat(jour[:10]) - dt.date.fromisoformat(p["jour"])).days)
+        except ValueError:
+            continue
+        if ecart <= 3 and len(mots & mots_du_titre({"titre": p["sujet_titre"]})) >= 3:
+            return p
+    return None
+
+
 def alertes_du_jour(jour: str, racine: Path = RACINE) -> list[dict]:
     """Les pannes du dernier essai, pour le tableau de bord (un article refusé par le contrôle n'est pas une panne)."""
     try:
@@ -253,7 +279,7 @@ def publier(fiche: dict, sujet: dict, racine: Path = RACINE, photo=chercher_phot
                                    {p.get("photo") for p in precedents})
     jour = maintenant.date().isoformat()
     nom = f"{jour}-{adresse(a['titre'])}"
-    entree = {"nom": nom, "sujet": sujet["id"], "sujet_titre": sujet["titre"], "titre": a["titre"], "chapeau": a["chapeau"],
+    entree = {"nom": nom, "sujet": sujet["id"], "sujet_titre": sujet["titre"], "liens": [s for s in fiche["sources"] if "wikipedia.org" not in s], "titre": a["titre"], "chapeau": a["chapeau"],
               "jour": jour, "publie_le": maintenant.isoformat(), "domaine": sujet.get("domaine") or "", "theme": sujet.get("theme") or "",
               "chemin": f"decryptages/{nom}.html", "image": f"assets/decryptage/{nom}.jpg", "credit": auteur, "photo": numero}
     html_page = page(dict(entree, article=a, sources=fiche["sources"], alt="Illustration de l’article"), precedents[:-4:-1])

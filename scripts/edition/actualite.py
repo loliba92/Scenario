@@ -36,6 +36,7 @@ from pathlib import Path
 
 import alertes_pipeline
 import decryptage_publication
+import pedagogie
 import climat
 import themes
 
@@ -640,7 +641,7 @@ def prompt_explications(lot: list[dict], retours: dict | None = None, prudent: b
         "est expliqué en quelques mots dans en_clair.\n"
         "- Un intitulé d'émission ou de journal daté (« Journal de 18h », « Émission du… ») n'est pas un titre : "
         "titre fondé sur ce que disent les extraits, ou titre et en_clair vides s'ils ne disent rien de précis.\n"
-        "- Ne parle jamais de toi, d'intelligence artificielle ni de la source de ces consignes.\n\n"
+        "- Ne parle jamais de toi, d'intelligence artificielle ni de la source de ces consignes.\n\n" + pedagogie.REGLE + "\n\n"
         "Réponds par un JSON : {\"items\": [{\"id\": \"...\", \"titre\": \"...\", \"en_clair\": \"...\", \"matiere\": \"...\"}]} "
         "avec un élément par sujet, l'id recopié à l'identique.\n\n"
         "SUJETS :\n" + "\n\n".join(blocs)

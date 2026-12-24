@@ -394,7 +394,7 @@ balises retirées et les espaces normalisés. Le minimum se calcule ainsi :
   acteur, une cause de fond, un précédent) plutôt que des mots de
   remplissage.
 
-### `enjeu_en_clair` (objet `{"lead", "text"}` — obligatoire sur un sujet scientifique/technique ou de complexité ≥ 3, ajouté le 16 octobre 2026)
+### `enjeu_en_clair` (objet `{"lead", "text"}` — obligatoire sur TOUS les sujets depuis le 24 décembre 2026)
 Encadré affiché AVANT les faits, sous le libellé « L'enjeu en clair ».
 `lead` : une phrase qui résume le problème (≤ 30 mots). `text` : 3 à 5
 phrases courtes (≤ 25 mots chacune), 40 à 130 mots au total avec `lead`,

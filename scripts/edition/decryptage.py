@@ -7,10 +7,12 @@ Contrôle anti-hallucinations, dans l'ordre :
 1. DeepSeek relève les faits dans les articles sources, chacun avec la phrase exacte qui le prouve ; Gemini cherche les confirmations ;
 2. le programme vérifie que chaque phrase existe mot pour mot dans sa source ; un fait n'est gardé que s'il est prouvé par deux médias
    différents (ou une source officielle), ses nombres compris, avec leur unité (« 340 milliards » n'est pas « 340 millions ») ;
-3. Gemini relit chaque fait face à ses preuves et écarte ceux qu'elles n'établissent pas ;
-4. Gemini rédige à partir des seuls faits gardés, en citant ceux de chaque paragraphe ;
-5. le programme refuse tout nombre, nom propre, attribution, supposition ou citation absents des faits ;
-6. DeepSeek puis Gemini relisent phrase par phrase : une seule objection suffit. Trois rédactions au plus, puis retrait des phrases
+3. des repères (ce qu'est la chose, comment elle marche) sont tirés de Wikipédia, avec la même exigence de phrase exacte ;
+   ils expliquent, mais ne comptent pas parmi les faits d'actualité exigés ;
+4. Gemini relit chaque fait face à ses preuves et écarte ceux qu'elles n'établissent pas ;
+5. Gemini rédige à partir des seuls faits gardés, en citant ceux de chaque paragraphe ;
+6. le programme refuse tout nombre, nom propre, attribution, supposition ou citation absents des faits ;
+7. DeepSeek puis Gemini relisent phrase par phrase : une seule objection suffit. Trois rédactions au plus, puis retrait des phrases
    contestées et nouveau contrôle complet. Un article qui ne passe pas n'est jamais publié.
 
 Usage : python3 scripts/edition/decryptage.py [--sujet IDENTIFIANT | --auto]
@@ -23,14 +25,18 @@ import json
 import os
 import re
 import sys
+import time
 import unicodedata
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
-from urllib.parse import urlsplit
+from urllib.error import HTTPError
+from urllib.parse import quote, urlsplit
+from urllib.request import Request, urlopen
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from generate_daily_edition import call_openrouter, fetch_source_full_text, strip_markdown_json_fence  # noqa: E402
+from generate_daily_edition import GenerationError, call_openrouter, fetch_source_full_text, strip_markdown_json_fence  # noqa: E402
 import decryptage_publication as publication  # noqa: E402
+import pedagogie  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent.parent
 ACTUALITES = ROOT / "data" / "actualites.json"
@@ -47,22 +53,21 @@ RELECTEURS = (RELEVEUR, CONTROLEUR)             # deux modèles différents : le
 MEDIAS_MIN = 3                                  # trois médias au moins, à la présélection comme à la lecture
 SOURCES_MAX = 8                                 # articles lus par sujet : borne le coût (une confirmation par article)
 FAITS_MIN = 6                                   # en dessous, pas assez de matière vérifiée pour un article
-MOTS_MIN = 200                                  # en dessous, après retraits, il ne reste pas un article
+REPERES_MIN = 2                                 # sans repères, l'article raconte mais n'explique pas : il n'est pas publié
+MOTS_MIN = 250                                  # en dessous, après retraits, il ne reste pas un article
 EXCLUS = {"sport", "culture-divertissement"}
 RENVOI = re.compile(r"\W*(?:(?:mais|or|reste que|pourtant|ainsi|en face|de son côté)\W+)?(?:ils?|elles?|ce(?:t|tte|s|lui|lle|ux|la)?|c['’]|leurs?|sa|son|ses|le ministère|le ministre)\b", re.I)
 OPINION = re.compile(r"^\W*(?:édito|éditorial|tribune|opinion|chronique|billet|entretien|interview|en direct|live)\b", re.I)
 DECES = re.compile(r"\b(?:mort|morte|meurt|décès|décédée?|obsèques|hommages?)\b", re.I)
 OFFICIELS = ("gouv.fr", "elysee.fr", "legifrance.gouv.fr", "conseil-constitutionnel.fr", "senat.fr", "assemblee-nationale.fr",
              "europa.eu", "insee.fr", "banque-france.fr", "service-public.fr")
+REFERENCE = "wikipedia.org"                     # pour les repères seulement (définitions, fonctionnement), jamais pour l'actualité
 
 
 # ---------------------------------------------------------------------------
 # Contrôles par le programme (aucun modèle)
 # ---------------------------------------------------------------------------
-def normaliser(texte: str) -> str:
-    t = unicodedata.normalize("NFKC", texte or "").lower()
-    t = t.replace("’", "'").replace("‘", "'").replace("“", '"').replace("”", '"').replace("«", '"').replace("»", '"')
-    return re.sub(r'\s*"\s*', '"', re.sub(r"\s+", " ", t)).strip()
+normaliser = publication.normaliser
 
 
 UNITES = [("G", r"milliards?|billions?|bn|md"), ("M", r"millions?|mn"), ("T", r"trillions?"), ("%", r"%|pour cent|per ?cent|pc")]
@@ -116,7 +121,7 @@ def media(url: str) -> str:
 
 def officiel(url: str) -> bool:
     hote = urlsplit(url).netloc.lower()
-    return any(hote == d or hote.endswith("." + d) for d in OFFICIELS)
+    return any(hote == d or hote.endswith("." + d) for d in OFFICIELS + (REFERENCE,))
 
 
 def faits_confirmes(faits: list[dict], sources: list[dict]) -> list[dict]:
@@ -240,8 +245,7 @@ def candidats(items: list[dict], deja: set[str], jour: str | None = None) -> lis
     return sorted(bons, key=lambda x: (-(x.get("importance_note") or 0), x.get("domaine_slug") == "international"))
 
 
-def mots_du_titre(x: dict) -> set[str]:
-    return {m[:6] for m in re.findall(r"\w+", normaliser(x.get("titre", ""))) if len(m) >= 5 or m.isdigit()}
+mots_du_titre = publication.mots_du_titre
 
 
 def liens_du_sujet(sujet: dict, items: list[dict]) -> list[str]:
@@ -260,18 +264,18 @@ def liens_du_sujet(sujet: dict, items: list[dict]) -> list[str]:
 # ---------------------------------------------------------------------------
 # Appels aux modèles
 # ---------------------------------------------------------------------------
-def demander(prompt: str, modele: str, cle: str, temperature: float = 0.1, journal: list | None = None) -> dict:
+def demander(prompt: str, modele: str, cle: str, temperature: float = 0.1, journal: list | None = None, effort: str = "low") -> dict:
     """Un appel, un objet JSON. Une réponse illisible est redemandée une fois, puis l'erreur remonte."""
     for essai in range(2):
         try:
-            texte, usage = call_openrouter(prompt, modele, cle, temperature=temperature, max_tokens=8000, timeout=180)
+            texte, usage = call_openrouter(prompt, modele, cle, temperature=temperature, max_tokens=16000, timeout=180, effort=effort)
             if journal is not None:
                 journal.append({"modele": usage.get("model"), "cout": usage.get("cost")})
             r = texte if isinstance(texte, dict) else json.loads(strip_markdown_json_fence(texte))
             if isinstance(r, dict):
                 return r
             raise ValueError("réponse sans objet JSON")
-        except ValueError:
+        except (ValueError, GenerationError):
             if essai:
                 raise
     raise AssertionError("inatteignable")
@@ -290,14 +294,66 @@ def choisir(liste: list[dict], cle: str, journal: list) -> dict:
 
 
 def extraire(sujet: dict, sources: list[dict], cle: str, journal: list) -> list[dict]:
-    r = demander(
+    prompt = (
         f"Sujet : {sujet['titre']}\nRelève 25 faits utiles pour l'expliquer (ce qui s'est passé, pourquoi, qui dit quoi, ce que "
-        "cela change, le contexte). Compare les sources : cherche en priorité ce que DEUX SOURCES AU MOINS rapportent, et donne alors une preuve "
-        "par source. Si une information vient d'une partie prenante, le fait le dit (« SpaceX affirme que… »). Faits courts : une seule information, un seul chiffre, sans détail qui n'existe que dans une source. Ils sont rédigés en français naturel (pas de calque : « front » et non « lignes »). N'ajoute rien de tes connaissances. Pour chaque "
+        "cela change, comment cela fonctionne concrètement, le contexte). Compare les sources : cherche en priorité ce que DEUX SOURCES AU MOINS rapportent, et donne alors une preuve "
+        "par source. Si une information vient d'une partie prenante, le fait le dit (« SpaceX affirme que… »). Faits courts : une seule information, un seul chiffre, sans détail qui n'existe que dans une source. Ils sont rédigés en français naturel, jamais mot à mot. Une personne est toujours nommée avec sa fonction (« Jean Dupont, porte-parole de l'armée »), un organisme avec ce qu'il fait ; un sigle étranger est remplacé par sa traduction. N'ajoute rien de tes connaissances. Pour chaque "
         "fait, donne la preuve : le numéro de la source et une phrase recopiée EXACTEMENT, caractère pour caractère, dans sa langue "
         "d'origine. Réponds en JSON {\"faits\": [{\"fait\": \"...\", \"preuves\": [{\"source\": 0, \"citation\": \"...\"}]}]}.\n\n"
-        + bloc_sources(sources), RELEVEUR, cle, journal=journal)
-    return [f for f in r.get("faits", []) if isinstance(f, dict) and isinstance(f.get("fait"), str) and f["fait"].strip()][:30]
+        + bloc_sources(sources))
+    faits: list[dict] = []
+    for modele in (RELEVEUR, CONTROLEUR):          # le premier rend parfois un relevé vide : le second prend alors le relais
+        try:
+            r = demander(prompt, modele, cle, journal=journal)
+        except (ValueError, GenerationError):
+            continue
+        faits = [f for f in r.get("faits") or [] if isinstance(f, dict) and isinstance(f.get("fait"), str) and f["fait"].strip()][:30]
+        if len(faits) >= 2 * FAITS_MIN:
+            break
+    return faits
+
+
+def lire_wikipedia(titre: str) -> dict | None:
+    """Le résumé de la page française ; None si elle n'existe pas ou renvoie à des homonymes. Une demande à la fois, espacées :
+    si Wikipédia demande de patienter (429), on attend le délai indiqué, une seule fois."""
+    demande = Request("https://fr.wikipedia.org/api/rest_v1/page/summary/" + quote(titre.strip().replace(" ", "_"), safe=""),
+                      headers={"User-Agent": publication.AGENT})
+    for essai in range(2):
+        time.sleep(1)
+        try:
+            with urlopen(demande, timeout=15) as r:
+                page = json.load(r)
+            if page.get("type") != "standard" or len(page.get("extract") or "") < 100:
+                return None
+            return {"url": page["content_urls"]["desktop"]["page"], "texte": page["extract"][:4000]}
+        except HTTPError as err:
+            if err.code != 429 or essai:
+                return None
+            attente = err.headers.get("Retry-After") or ""
+            time.sleep(min(int(attente) if attente.isdigit() else 10, 30))
+        except (OSError, ValueError, KeyError):
+            return None
+    return None
+
+
+def reperes(sujet: dict, faits: list[dict], cle: str, journal: list, lire=lire_wikipedia) -> tuple[list[dict], list[dict]]:
+    """Ce qu'il faut savoir pour comprendre : (pages lues, repères avec leur phrase exacte). Vide si rien n'est trouvé."""
+    r = demander(
+        "Un lecteur qui n'a rien suivi lit cette actualité. Quelles notions doit-on lui expliquer pour qu'il comprenne le mécanisme et l'enjeu "
+        "(technique, institution, règle, contexte) ? La première est la chose même dont parle le titre. Donne 5 titres d'articles de Wikipédia en français, du plus utile au moins utile. "
+        "Pas de personnalité. Réponds en JSON {\"notions\": [\"...\"]}.\n\n"
+        f"Sujet : {sujet['titre']}\n" + "\n".join(f["fait"] for f in faits), RELEVEUR, cle, journal=journal)
+    pages = [p for t in (r.get("notions") or [])[:5] if isinstance(t, str) and (p := lire(t))][:4]
+    if not pages:
+        return [], []
+    r = demander(
+        f"Actualité : {sujet['titre']}\nDans ces pages d'encyclopédie, relève au plus 8 repères simples qui aident un débutant à comprendre cette "
+        "actualité : ce que c'est, à quoi ça sert, comment ça marche. Phrases courtes, mots de tous les jours, sans chiffre inutile. "
+        "N'ajoute rien de tes connaissances. Pour chaque repère, recopie EXACTEMENT la phrase de la page qui l'établit. Réponds en JSON "
+        "{\"faits\": [{\"fait\": \"...\", \"preuves\": [{\"source\": 0, \"citation\": \"...\"}]}]}.\n\n" + bloc_sources(pages),
+        CONTROLEUR, cle, journal=journal)
+    trouves = [f for f in r.get("faits") or [] if isinstance(f, dict) and isinstance(f.get("fait"), str) and f["fait"].strip()]
+    return pages, faits_confirmes(trouves[:8], pages)
 
 
 def verifier_faits(faits: list[dict], sources: list[dict], cle: str, journal: list) -> list[dict]:
@@ -341,11 +397,15 @@ STYLE
 - Titre court (12 mots et 60 caractères au plus), informatif, qui donne envie, sans sensationnalisme.
 - Chapeau de 2 phrases : l'information principale, puis l'enjeu ou le désaccord. Jamais « Voici les faits », et ne parle
   jamais de l'article lui-même (« Ce décryptage détaille… »).
-- L'important d'abord. Puis le contexte, puis les positions de chacun, puis ce qui reste ouvert.
-- 3 intertitres précis et parlants (pas « Ce qui s'est passé » ni « Pourquoi cela compte »).
+- Le lecteur ne connaît rien au sujet. Construis l'article comme une explication : 1) ce qui s'est passé, 2) de quoi on parle et comment
+  ça marche, à l'aide des REPÈRES, 3) pourquoi c'est important et qui n'est pas d'accord, 4) ce qui reste ouvert.
+- Montre le lien entre les idées (« concrètement », « c'est pourquoi », « autrement dit »), mais seulement si les faits l'établissent.
+- 3 ou 4 intertitres précis et parlants, dont un sous forme de question que se pose le lecteur (pas « Ce qui s'est passé » ni « Pourquoi cela compte »).
 - Paragraphes de 2 ou 3 phrases, une idée par paragraphe, reliés par des transitions (« Mais », « En face », « Reste que »).
 - Phrases de longueur variée, voix active, français naturel : aucun calque de l'anglais.
-- Explique chaque mot technique à sa première apparition, en quelques mots.
+- Une personne dont les faits ne disent pas la fonction n'est pas nommée : laisse ce fait de côté.
+- Les REPÈRES servent l'histoire : garde ceux qui aident à la comprendre, reformulés simplement ; ne les récite pas.
+- Aucun jargon : remplace ou explique chaque mot technique ou étranger dès sa première apparition, avec des mots de tous les jours.
 - Attribue les affirmations en variant les verbes (affirme, assure, conteste, précise), sans répéter « a déclaré que ».
 
 RIGUEUR
@@ -353,7 +413,9 @@ RIGUEUR
 - Une déclaration n'est pas une vérité établie : garde son auteur, tel qu'il figure dans le fait, et n'en ajoute aucun.
 - Pas de scénarios, de prévisions ni d'avis. N'utilise pas tous les faits s'ils se répètent.
 - Écris les nombres en chiffres, tels qu'ils figurent dans les faits, avec leur unité. Espace avant « : ».
-- 300 à 450 mots. Lexique de 3 termes employés dans l'article, définitions d'une phrase, sans chiffres."""
+- 350 à 500 mots. Lexique de 3 termes employés dans l'article, définitions d'une phrase, sans chiffres.
+
+""" + pedagogie.REGLE
 
 
 def rediger(sujet: dict, faits: list[dict], cle: str, journal: list, corrections: list[str], modele: str = REDACTEUR) -> dict:
@@ -361,7 +423,9 @@ def rediger(sujet: dict, faits: list[dict], cle: str, journal: list, corrections
         STYLE + "\n\nRéponds en JSON {\"titre\": \"...\", \"chapeau\": \"...\", \"sections\": [{\"intertitre\": \"...\", "
         "\"paragraphes\": [{\"texte\": \"...\", \"faits\": [1, 2]}]}], \"lexique\": [{\"terme\": \"...\", \"definition\": \"...\"}], "
         "\"image\": \"2 à 4 mots anglais pour chercher une photo d'illustration sans personnalité\"}.\n\n"
-        f"Sujet : {sujet['titre']}\nFAITS\n" + "\n".join(f"{f['id']}. {f['fait']}" for f in faits))
+        f"Sujet : {sujet['titre']}\nFAITS\n" + "\n".join(f"{f['id']}. {f['fait']}" for f in faits if not f.get("repere"))
+        + "\nREPÈRES (pour expliquer, à citer par leur numéro comme les faits)\n"
+        + "\n".join(f"{f['id']}. {f['fait']}" for f in faits if f.get("repere")))
     if corrections:
         prompt += "\n\nTa version précédente a été refusée. Corrige ces points :\n- " + "\n- ".join(corrections[:15])
     return demander(prompt, modele, cle, temperature=0.5, journal=journal)
@@ -377,8 +441,8 @@ def relire(article: dict, faits: list[dict], cle: str, journal: list, modele: st
     r = demander(
         "Voici un article découpé en phrases numérotées, dans l'ordre, et les seuls faits vérifiés. Donne un verdict pour CHAQUE phrase. "
         "« fausse » : elle affirme quelque chose que les faits ne disent pas ou contredisent (cause ajoutée, exagération, généralisation, "
-        "prise de parti, propos attribué à la mauvaise personne, accusation présentée comme un fait), ou renvoie à une personne qu'on ne peut "
-        f"pas identifier. À partir de la phrase {debut_lexique}, ce sont des définitions : « fausse » seulement si la définition est erronée. "
+        "prise de parti, propos attribué à la mauvaise personne, accusation présentée comme un fait), ou nomme une personne sans que l'article "
+        f"ait dit qui elle est. À partir de la phrase {debut_lexique}, ce sont des définitions : « fausse » seulement si la définition est erronée. "
         "« juste » : tout le reste, y compris une reformulation fidèle, un résumé incomplet ou une transition. Réponds en JSON "
         "{\"verdicts\": [{\"numero\": 0, \"verdict\": \"juste\", \"raison\": \"\"}]} (raison courte, seulement si fausse).\n\nFAITS\n"
         + "\n".join(f"{f['id']}. {f['fait']}" for f in faits) + "\n\nPHRASES\n" + "\n".join(f"{n}. {x}" for n, x in enumerate(textes)),
@@ -475,6 +539,16 @@ def produire(sujet: dict, cle: str, sources: list[dict], journal: list | None = 
     fiche.update(faits=faits, faits_releves=[f["fait"] for f in releves])
     if len(faits) < FAITS_MIN:
         return dict(fiche, motif=f"{len(faits)} faits confirmés seulement (minimum {FAITS_MIN})")
+    pages, aides = reperes(sujet, faits, cle, journal)
+    if len(aides) >= REPERES_MIN:
+        debut = len(sources)
+        aides = [dict(f, id=n, preuves=[dict(p, source=p["source"] + debut) for p in f["preuves"]]) for n, f in enumerate(aides, 1)]
+        sources = sources + pages
+        aides = verifier_faits(aides, sources, cle, journal)
+    if len(aides) < REPERES_MIN:
+        return dict(fiche, motif="pas assez de repères pour expliquer le sujet simplement")
+    faits += [dict(f, id=len(faits) + n, repere=True) for n, f in enumerate(aides, 1)]
+    fiche["faits"] = faits
     fiche["sources"] = list(dict.fromkeys(sources[p["source"]]["url"] for f in faits for p in f["preuves"]))    # celles qui ont servi
     soucis: list[str] = []
     for essai in range(4):                        # trois rédactions, puis retrait des phrases encore contestées
@@ -484,7 +558,7 @@ def produire(sujet: dict, cle: str, sources: list[dict], journal: list | None = 
         if not soucis and longueur(article) >= MOTS_MIN:
             return dict(fiche, statut="brouillon")
         if not soucis:
-            soucis = [f"article trop court : {longueur(article)} mots, il en faut 300 à 450"]
+            soucis = [f"article trop court : {longueur(article)} mots, il en faut 350 à 500"]
     return dict(fiche, motif="contrôle non passé après trois rédactions et retrait des phrases contestées")
 
 

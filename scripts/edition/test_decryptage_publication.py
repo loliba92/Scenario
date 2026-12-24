@@ -128,5 +128,19 @@ class Automatique(unittest.TestCase):
         self.assertIn("illisible", self.lancer(produire=panne)[1]["erreurs"][0])
 
 
+class ArticleDuSujetTest(unittest.TestCase):
+    P = [{"sujet": "a", "sujet_titre": "SpaceX dit avoir ralenti Starlink en Ukraine pour des drones", "jour": "2026-12-24", "liens": ["https://x.fr/1"]}]
+
+    def test_meme_affaire_reconnue_et_pas_une_autre(self):
+        f = lambda **k: p.article_du_sujet(dict({"id": "b", "titre": "Autre sujet", "date": "2026-12-24"}, **k), self.P)
+        self.assertTrue(f(id="a"))
+        self.assertTrue(f(liens=["https://x.fr/1"]))
+        self.assertTrue(f(liens=[{"url": "https://x.fr/1", "source": "X"}]))        # forme de data/actualite.json
+        self.assertTrue(f(titre="SpaceX reconnaît avoir limité Starlink en Ukraine"))
+        self.assertIsNone(f())
+        self.assertIsNone(f(titre="SpaceX réussit un vol de Starship"))
+        self.assertIsNone(f(titre="SpaceX reconnaît avoir limité Starlink en Ukraine", date="2026-11-01"))
+
+
 if __name__ == "__main__":
     unittest.main()
