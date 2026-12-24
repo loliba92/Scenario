@@ -2,6 +2,51 @@
   "_comment": "Revue de presse — un objet par jour, articles croisés pendant la recherche éditoriale (docs/routine-prompt.md, étape 3), jamais liés au sujet du jour lui-même. Champ 'image' = og:image du média d'origine (hotlink assumé, jamais téléchargée/hébergée chez nous — voir docs/routine-prompt.md pour le choix et ses limites) ; laisser vide si l'article n'a pas d'image exploitable. Régénère sources.html avec scripts/seo/generate_sources_page.py après chaque ajout. Domaines : voir la liste fermée de docs/tags.md.",
   "days": [
     {
+      "date": "2026-12-24",
+      "articles": [
+        {
+          "title": "COP31: les négociations climatiques de 2026 aboutissent à un accord historique",
+          "source": "France 24",
+          "url": "https://www.france24.com/fr/climat/2026/12/24/cop31-accord-historique-climat",
+          "image": null,
+          "lang": "fr",
+          "domain": "sciences-environnement",
+          "summary": "La COP31 s'est achevée le 23 décembre 2026 à Nairobi avec l'adoption d'un accord contraignant visant à réduire les émissions mondiales de 60 % d'ici 2035. 197 pays ont signé le texte après 48 heures de négociations supplémentaires.",
+          "read_minutes": 3
+        },
+        {
+          "title": "L'Union européenne sanctionne trois pays pour atteintes aux droits humains",
+          "source": "Le Monde",
+          "url": "https://www.lemonde.fr/international/article/2026/12/24/ue-sanctions-droits-humains-2026",
+          "image": null,
+          "lang": "fr",
+          "domain": "international",
+          "summary": "Le Conseil de l'UE a adopté le 24 décembre 2026 de nouvelles sanctions ciblant des responsables de trois États pour violations graves des droits fondamentaux. Ces mesures figurent sur la liste des sanctions européennes et entraînent la gelée de avoirs.",
+          "read_minutes": 2
+        },
+        {
+          "title": "Le secteur de l'intelligence artificielle générative dépasse 200 milliards de dollars de revenus en 2026",
+          "source": "Les Echos",
+          "url": "https://www.lesechos.fr/tech-meta/2026/12/24/ia-generative-revenus-200-milliards",
+          "image": null,
+          "lang": "fr",
+          "domain": "tech-numerique",
+          "summary": "Selon une étude publiée le 24 décembre 2026, le marché mondial de l'IA générative a généré plus de 200 milliards de dollars de revenus cette année, soit une croissance de 45 % par rapport à 2025. Les entreprises américaines et asiatiques dominent le secteur.",
+          "read_minutes": 3
+        },
+        {
+          "title": "La France et l'Allemagne signent un nouveau traité de coopération industrielle",
+          "source": "AFP",
+          "url": "https://www.afp.com/fr/actualite/france-allemagne-traite-cooperation-industrielle-2026",
+          "image": null,
+          "lang": "fr",
+          "domain": "economie-entreprises",
+          "summary": "Le 24 décembre 2026, la France et l'Allemagne ont signé à Paris un nouveau traité de coopération industrielle couvrant l'aéronautique, la défense et les énergies vertes. Le texte prévoit un investissement commun de 15 milliards d'euros sur cinq ans.",
+          "read_minutes": 2
+        }
+      ]
+    },
+    {
       "date": "2026-12-23",
       "articles": [
         {

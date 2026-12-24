@@ -192,6 +192,7 @@ liste à la main (seul l'ordre/l'ajout automatique compte), sauf pour rayer
 un sujet devenu manifestement sans suite (voir marche à suivre dans
 `docs/ARCHITECTURE.md`).
 
+- 24.12.2026 — [ONU : Catherine Pollard, la diplomate recommandée pour diriger l'organisation par intérim](../archives/2026-12-24.html)
 - 23.12.2026 — [SpaceX : Starship réussit un nouveau vol d'essai](../archives/2026-12-23.html)
 - 22.12.2026 — [Cuba face à Trump : l'île peut-elle résister à une nouvelle escalade américaine ?](../archives/2026-12-22.html)
 - 21.12.2026 — [Présidentielle 2027 : les patrons du CAC 40 cherchent un champion libéral](../archives/2026-12-21.html)
