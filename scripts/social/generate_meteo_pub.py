@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Les deux images « La météo de l'actualité » du jour (1080x1350), pour Instagram et Facebook.
+"""Les trois images « La météo de l'actu » du jour (1080x1350), pour Instagram et Facebook.
 
 1. l'accroche, la photo de la nouvelle qui pèse le plus et les températures (France, Monde, trois domaines) ;
 2. ce qui fait la météo : les actualités qui pèsent le plus, inquiétantes et rassurantes, chacune avec la photo
-   de son article, créditée (sans photo lisible : la photo du temps).
+   de son article, créditée (sans photo lisible : la photo du temps) ;
+3. la conclusion : Scénario, « Rien n'est écrit. La suite, c'est à vous de l'écrire. »
 
 Fabriquées une fois par jour (au premier passage) dans assets/social/meteo/ ; les 14 derniers jours sont gardés.
 Aucune publication : le script ne touche pas au flux des réseaux.
@@ -77,7 +78,7 @@ def _couleur(score: int) -> str:
     return COULEURS[next(i for i, m in enumerate(climat.METEO) if score < m[0])]
 
 
-def pages(c: dict) -> tuple[str, str]:
+def pages(c: dict) -> tuple[str, str, str]:
     e = lambda t: html.escape(fr(str(t)))
     photo, auteur = climat.photo_meteo(c["score"])
     temps, logo = _data(ROOT / photo, "image/jpeg"), _data(ROOT / "assets" / "logo.svg", "image/svg+xml")
@@ -118,18 +119,25 @@ h1{font:900 80px/1.05 Fraunces,serif;letter-spacing:-1px;text-shadow:0 3px 24px 
         + '</div></div>' for t in c["titres"])
     deux = (tete + f'<div class="haut" style="height:246px;background-image:url({temps})">{marque}<h1 style="margin-top:34px;font-size:56px">Ce qui fait la météo aujourd’hui</h1></div>'
             f'<div style="padding:24px 48px 0">{lignes}</div>' + pied("La météo change chaque jour"))
-    return un, deux
+    trois = (tete + f'<div style="position:absolute;inset:0;background:url({temps}) center/cover"></div><div style="position:absolute;inset:0;background:rgba(8,12,22,.72)"></div>'
+             f'<div style="position:relative;height:1200px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#fff;padding:0 70px">'
+             f'<img src="{logo}" style="width:190px;height:190px"><div style="font:900 96px Fraunces,serif;margin-top:14px">Scéna<span style="color:#d9a94a">rio</span></div>'
+             f'<h1 style="margin-top:70px">Rien n’est écrit.</h1><h1 style="color:#ffd36b;margin-top:18px">La suite,<br>c’est à vous de l’écrire.</h1>'
+             f'<p style="font:600 34px/1.45 Inter;margin-top:64px">La météo de l’actu, chaque jour.<br>Les faits, sans pub.</p></div>'
+             f'<p style="position:absolute;bottom:170px;width:100%;text-align:center;font:600 22px Inter;color:#c3ccd9">Photo : {e(auteur)} / Pexels</p>'
+             + pied("L’actu comprise en 1 seconde"))
+    return un, deux, trois
 
 
-def fabriquer(un: str, deux: str, jour: str) -> list[Path]:
+def fabriquer(contenus: tuple[str, ...], jour: str) -> list[Path]:
     from playwright.sync_api import sync_playwright
     from _chromium import chromium_launch_kwargs
     DOSSIER.mkdir(parents=True, exist_ok=True)
-    sorties = [DOSSIER / f"{jour}-1.jpg", DOSSIER / f"{jour}-2.jpg"]
+    sorties = [DOSSIER / f"{jour}-{n}.jpg" for n in range(1, len(contenus) + 1)]
     with sync_playwright() as p:
         navigateur = p.chromium.launch(**chromium_launch_kwargs())
         page = navigateur.new_page(viewport={"width": 1080, "height": 1350})
-        for contenu_page, sortie in zip((un, deux), sorties):
+        for contenu_page, sortie in zip(contenus, sorties):
             page.set_content(contenu_page, wait_until="load")
             page.evaluate("document.fonts.ready.then(() => true)")
             page.screenshot(path=str(sortie), type="jpeg", quality=90)
@@ -150,7 +158,7 @@ def main(argv: list[str]) -> int:
     with tempfile.TemporaryDirectory() as tmp:
         telecharger(c, Path(tmp))
         print(f"Photos de presse : {sum(1 for t in c['titres'] if t.get('photo'))} sur {len(c['titres'])}")
-        faites = fabriquer(*pages(c), jour)
+        faites = fabriquer(pages(c), jour)
     limite = (dt.date.fromisoformat(jour) - dt.timedelta(days=JOURS_GARDES)).isoformat()
     for f in DOSSIER.glob("*.jpg"):
         if f.name[:10] < limite:
