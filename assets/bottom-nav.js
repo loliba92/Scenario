@@ -87,7 +87,7 @@
         revised: "Updated topic", spotify: "Listen on Spotify", private: "Private access", close: "Close" }
     : { nav: "Navigation principale", home: "Accueil", archives: "Éditions", search: "Recherche", glossary: "Glossaire", project: "Le projet",
         more: "Plus", press: "Revue de presse", newsletter: "Newsletter", contact: "Contact", follow: "Nous suivre", support: "Soutenir",
-        revised: "Sujet révisé", spotify: "Écouter sur Spotify", private: "Accès privé", close: "Fermer", themes: "Matières", upcoming: "Signaux", news: "Actualité", climate: "Climat" };
+        revised: "Sujet révisé", spotify: "Écouter sur Spotify", private: "Accès privé", close: "Fermer", themes: "Matières", upcoming: "Signaux", news: "Actualité", climate: "Météo de l'actu" };
 
   function svg(paths) {
     return '<svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" ' +

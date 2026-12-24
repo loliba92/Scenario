@@ -1840,7 +1840,7 @@ def etiquette_climat(item: dict) -> str:
     if c.get("sens") not in ("on", "off") and (item.get("climat_ia") or item.get("climat_manuel")):
         return '<span class="nw-rk rk-na" title="Pas d\'effet clair sur les marchés d\'après la lecture : le sujet ne compte pas dans le score">hors score</span>'
     if c.get("sens") not in ("on", "off"):
-        return '<span class="nw-rk rk-na" title="Aucun mot-clé du lexique : ce sujet ne compte pas dans le score du climat des nouvelles">hors score</span>'
+        return '<span class="nw-rk rk-na" title="Aucun mot-clé du lexique : ce sujet ne compte pas dans la météo de l’actu">hors score</span>'
     if item.get("climat_manuel"):
         mots = "Sens fixé à la main par le propriétaire"
     elif item.get("climat_ia"):
@@ -2710,7 +2710,7 @@ JS_LECTEUR = """<script>
     var angle = -90 + s * 1.8;
     var el = document.createElement('div'); el.className = 'lect-jc jc-' + m[4];
     el.innerHTML = '<figure class="jc-fond" aria-hidden="true"><img src="assets/meteo/' + m[4] + '.jpg" alt="" decoding="async"><figcaption>Photo&nbsp;: ' + m[5] + ' / Pexels</figcaption></figure>' +
-      '<p class="actu-label">Climat du jour</p>' +
+      '<p class="actu-label">Météo du jour</p>' +
       '<div class="jc-haut"><div class="jc-g"><div class="jc-meteo"><span class="jc-ico" aria-hidden="true">' + m[1] + '</span><p class="jc-temp"><b>0</b>°</p><div class="jc-txt"><h2 class="jc-titre">' + m[2] + '</h2><p class="jc-phrase">' + m[3] + '</p></div></div>' +
       '<p class="jc-ligne">' + tend + '</p></div>' +          // « risk off » n'est dit qu'une fois : sur le cadran
       '<div class="jc-cadran" role="img" aria-label="' + Math.round(s * 0.45 - 10) + ' degrés, indice ' + s + ' sur 100, ' + (off ? 'risk off' : on ? 'risk on' : 'neutre') + '">' +

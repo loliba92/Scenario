@@ -43,7 +43,7 @@ def carte(r, jour):
     echeance = g.quand_court(r).startswith("D'ici")
     return (f'<li class="avh-point"><a href="a-venir.html#rv-{g.esc(r["id"])}">'
             f'<span class="avh-d" aria-hidden="true">{"<i>avant le</i>" if echeance else ""}<b>{d.day}</b><span>{MOIS_COURTS[d.month - 1]}</span></span>'
-            f'<span class="avh-txt"><span class="avh-question">{insecables(g.nbsp(r["question"]))}</span>'
+            f'<span class="avh-txt"><span class="avh-question">{insecables(g.nbsp(g.sans_date(r)))}</span>'
             f'<span class="avh-qui">{g.esc(r["domaine"])} · {g.esc(qui_court(r))}'
             f'<span class="visually-hidden"> · {g.esc(g.quand_court(r))}</span></span></span></a></li>')
 
