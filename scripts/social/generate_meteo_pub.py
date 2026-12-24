@@ -89,7 +89,7 @@ def pages(c: dict) -> tuple[str, str, str]:
     temps, logo = _data(ROOT / photo, "image/jpeg"), _data(ROOT / "assets" / "logo.svg", "image/svg+xml")
     une = next((t for t in c["titres"] if t.get("photo")), None)      # la photo de la nouvelle qui pèse le plus
     fond = une["photo"] if une else temps
-    credit = e(f'Photo : {une["source"] if une else auteur + " / Pexels"}').replace(" ", "\u00a0")
+    credit = e(f'Photo\u00a0: {une["source"] if une else auteur + " / Pexels"}').replace(" ", "\u00a0")
     legende = f'{titre(une["titre"])} · {credit}' if une else credit
     tete = """<!doctype html><meta charset="utf-8"><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=Inter:wght@500;600;700&display=swap" rel="stylesheet">
 <style>*{box-sizing:border-box;margin:0;padding:0}
@@ -134,7 +134,7 @@ h1{font:900 64px/1.08 Fraunces,serif;letter-spacing:-.5px;text-shadow:0 3px 24px
 
     def ligne(t):
         col, fleche = ("#1f63c7", "▼") if t["sens"] == "off" else ("#c93a2e", "▲")
-        source = f'<div style="font:500 24px Inter;color:#66758a;margin-top:6px">Photo : {e(t["source"])}</div>' if t.get("photo") else ""
+        source = f'<div style="font:500 24px Inter;color:#66758a;margin-top:6px">Photo\u00a0: {e(t["source"])}</div>' if t.get("photo") else ""
         return (f'<div style="display:flex;flex:1;min-height:0;max-height:320px;background:#fff;color:#16202e;border-radius:28px;overflow:hidden">'
                 f'<div style="flex:none;width:14px;background:{col}"></div><div style="flex:none;width:240px;background:url({t.get("photo") or temps}) center/cover"></div>'
                 f'<div style="flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;padding:0 24px">'
@@ -149,7 +149,7 @@ h1{font:900 64px/1.08 Fraunces,serif;letter-spacing:-.5px;text-shadow:0 3px 24px
              + marque
              + '<div style="margin-top:auto;padding-bottom:104px"><h1 style="font-size:132px;line-height:1.1;letter-spacing:-2.5px;margin-left:-4px;white-space:nowrap">Rien n’est écrit<br><em>à l’avance.</em></h1>'
              '<p style="margin-top:40px;font:600 44px Inter">La suite, c’est à vous de l’écrire.</p></div>'
-             + pied(f'<span style="font:500 24px Inter;color:#b9c4d4">Photo : {e(auteur)} / Pexels</span>'))
+             + pied(f'<span style="font:500 24px Inter;color:#b9c4d4">Photo\u00a0: {e(auteur)} / Pexels</span>'))
     return un, deux, trois
 
 

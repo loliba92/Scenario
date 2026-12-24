@@ -354,6 +354,9 @@ def dernieres_24h(donnees: dict) -> list[dict]:
     datees = [(t, it) for it in par_id.values() if not it.get("incoherent") and not it.get("doublon_de") and (t := _instant(it))]
     if not datees:
         return []
+    # Une date future (flux mal réglé) viderait la journée : on l'ignore.
+    limite = str(donnees.get("genere_le") or "9999")[:10]
+    datees = [(t, it) for t, it in datees if t.date().isoformat() <= limite] or datees
     fin = max(t for t, _ in datees)
     return [it for t, it in datees if fin - t <= dt.timedelta(hours=24)]
 

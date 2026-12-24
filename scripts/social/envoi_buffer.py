@@ -29,7 +29,7 @@ ETAT = ROOT / "data" / "buffer.json"
 CARROUSEL = ROOT / "carrousel.json"
 SITE = "https://lesscenarios.fr/"
 PARIS = ZoneInfo("Europe/Paris")
-HEURES = [(9, 0), (10, 0), (11, 0), (12, 0), (13, 0), (14, 0), (15, 0), (17, 0), (19, 7), (21, 0)]    # les heures de Make
+HEURES = [(9, 0), (10, 0), (11, 0), (12, 0), (13, 0), (14, 0), (15, 0), (17, 0), (19, 7), (20, 0), (21, 0), (22, 0)]    # les heures de Make, plus deux le soir
 MARGE = dt.timedelta(minutes=5)
 RESEAUX = ("facebook", "threads", "instagram")
 METADONNEES = {"facebook": {"facebook": {"type": "post"}}, "instagram": {"instagram": {"type": "post", "shouldShareToFeed": True}}}
@@ -59,7 +59,7 @@ def couper(texte: str, maxi: int) -> str:
 
 
 def message(e: dict, reseau: str) -> str:
-    fin = {"facebook": f"👉 Lire : {e['lien']}", "instagram": "👉 Lien en bio pour tout lire sur lesscenarios.fr",
+    fin = {"facebook": f"👉 Lire\u00a0: {e['lien']}", "instagram": "👉 Lien en bio pour tout lire sur lesscenarios.fr",
            "threads": "lesscenarios.fr"}[reseau]
     corps = f"{e['titre']}\n\n{e['texte']}".strip()
     return f"{couper(corps, LIMITES[reseau] - len(fin) - 2)}\n\n{fin}"
@@ -128,41 +128,44 @@ class Buffer:
 
 
 def envoyer(etat: dict, liste: list[dict], buffer, maintenant: dt.datetime) -> int:
-    """Programme ce qui ne l'est pas encore. Un réseau refusé est retenté au passage suivant. Renvoie le nombre d'envois."""
+    """Programme ce qui ne l'est pas encore. Un réseau refusé est retenté au passage suivant ; l'heure n'est retenue qu'après un
+    envoi réussi, et un réseau déconnecté ne retient rien. Les soucis sont notés dans « erreurs ». Renvoie le nombre d'envois."""
     jour = maintenant.astimezone(PARIS).date()
     depuis = dt.datetime.fromisoformat(etat["depuis"]) if etat.get("depuis") else maintenant
     etat.setdefault("depuis", depuis.isoformat())
     envois = etat.setdefault("envois", {})
+    etat["erreurs"] = []
     nouvelles = [e for e in liste if e["quand"] >= depuis and e["quand"].astimezone(PARIS).date() == jour
                  and len(envois.get(e["guid"], {}).get("reseaux", {})) < len(RESEAUX)]
     if not nouvelles:
         return 0
     org, canaux = buffer.canaux()
-    n, erreurs = 0, []
+    n, erreurs = 0, [f"{r} : réseau déconnecté dans Buffer" for r in RESEAUX if r not in canaux]
     for e in nouvelles:
         fiche = envois.get(e["guid"], {})
+        partis = dict(fiche.get("reseaux", {}))
+        manquants = [r for r in canaux if r not in partis]
+        if not manquants:
+            continue
         quand = fiche.get("quand")
         if not quand or dt.datetime.fromisoformat(quand.replace("Z", "+00:00")) - maintenant < MARGE:
             quand = prochaine_heure(maintenant, {f["quand"] for f in envois.values()})
         fichiers = images(e)
         if not quand or not fichiers:
+            erreurs.append(f"non envoyée ({'plus d’heure libre' if not quand else 'image absente'}) : {e['titre']}"[:200])
             continue
         try:
             ids = [buffer.envoyer_image(org, f) for f in fichiers]
         except Exception as err:  # noqa: BLE001
-            erreurs.append(f"image ({type(err).__name__})")
+            erreurs.append(f"image ({type(err).__name__}) : {e['titre']}"[:200])
             continue
-        partis = dict(fiche.get("reseaux", {}))
-        for reseau, canal in canaux.items():
-            if reseau in partis:
-                continue
+        for reseau in manquants:
             try:
-                partis[reseau] = buffer.programmer(canal, reseau, message(e, reseau), ids, quand)
+                partis[reseau] = buffer.programmer(canaux[reseau], reseau, message(e, reseau), ids, quand)
                 n += 1
+                envois[e["guid"]] = {"quand": quand, "reseaux": partis}
             except Exception as err:  # noqa: BLE001
                 erreurs.append(f"{reseau} : {err}"[:200])
-        if partis:
-            envois[e["guid"]] = {"quand": quand, "reseaux": partis}
     etat["erreurs"] = erreurs[:10]
     etat["envois"] = {k: v for k, v in envois.items() if v["quand"][:10] >= (jour - dt.timedelta(days=7)).isoformat()}
     return n
@@ -179,14 +182,17 @@ def main() -> int:
         if etat.get("actif"):
             print(f"Buffer : {envoyer(etat, entrees(FLUX.read_text(encoding='utf-8')), buffer, maintenant)} envoi(s) programmé(s)")
         else:
-            etat["verification"] = {"quand": maintenant.isoformat(), "reseaux": sorted(buffer.canaux()[1])}
+            reseaux = sorted(buffer.canaux()[1])
+            if (etat.get("verification") or {}).get("reseaux") != reseaux:        # pas de commit à chaque passage
+                etat["verification"] = {"quand": maintenant.isoformat(), "reseaux": reseaux}
+            etat.pop("erreurs", None)
             print("Buffer : inactif, clé vérifiée.")
     except Exception as err:  # noqa: BLE001 — jamais bloquant
         etat["erreurs"] = [f"{type(err).__name__} : {err}"[:200]]
         print(f"Buffer : {etat['erreurs'][0]}", file=sys.stderr)
     ETAT.parent.mkdir(parents=True, exist_ok=True)
     ETAT.write_text(json.dumps(etat, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-    return 0
+    return 1 if etat.get("actif") and etat.get("erreurs") else 0     # code 1 : le workflow lève une alerte sur le tableau de bord
 
 
 if __name__ == "__main__":

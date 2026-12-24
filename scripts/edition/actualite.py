@@ -1181,8 +1181,9 @@ def _noms_propres(it: dict) -> set[str]:
     return paires
 
 
-_ANNONCE_DECES = re.compile(r"\b(?:morte?|meurt|d[ée]c[èé]d[ée]e?s?|s[’']est [ée]teinte?|s[’']éteint)\s+(?:à\s+(?:l[’']âge de\s+)?(?:[4-9]\d|1[01]\d)\s+ans)\b"
-                           r"|^(?:La\s+)?[Mm]ort d(?:e\s+|[’'])[A-ZÀ-Ý]", re.I)
+# Insensible à la casse pour la première forme seulement : « Mort d'un adolescent » n'annonce pas la mort d'une personne nommée.
+_ANNONCE_DECES = re.compile(r"(?i:\b(?:morte?|meurt|d[ée]c[èé]d[ée]e?s?|s[’']est [ée]teinte?|s[’']éteint)\s+(?:à\s+(?:l[’']âge de\s+)?(?:[4-9]\d|1[01]\d)\s+ans)\b)"
+                           r"|^(?:[Ll]a\s+)?[Mm]ort d(?:e\s+|[’'])[A-ZÀ-Ý]")
 _DEUIL = re.compile(r"\b(?:morte?|meurt|mort de|décès|décédée?|s[’']éteint|éteinte?|hommages?|disparition)\b", re.I)
 
 

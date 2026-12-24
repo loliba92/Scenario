@@ -115,7 +115,7 @@ def _par_jour(donnees: dict) -> dict[str, list[dict]]:
 
 def _score_du_jour(par_jour: dict, j: str, lib: str) -> int | None:
     """La barre d'un jour passé : le thème ce jour-là (au moins deux actualités)."""
-    du_theme = [it for it in par_jour.get(j, []) if it.get("theme") == lib]
+    du_theme = [it for it in par_jour.get(j, []) if it.get("theme") == lib and it.get("domaine") not in climat.SANS_BANDE]
     return score_domaine(du_theme, par_jour[j]) if len(du_theme) >= 2 and sum(map(_poids, du_theme)) else None
 
 
@@ -124,7 +124,7 @@ def temperature_theme(donnees: dict, lib: str, score7: int) -> dict:
     heures, ramenées vers le jour quand les sujets sont peu nombreux ; sinon `score7`, annoncé comme tel. La tendance, en degrés,
     est l'écart avec la barre d'hier : ce que le lecteur voit."""
     jour = _sensees(climat.dernieres_24h(donnees))
-    ici = [it for it in jour if it.get("theme") == lib]
+    ici = [it for it in jour if it.get("theme") == lib and it.get("domaine") not in climat.SANS_BANDE]
     if len(ici) < MIN_24H or not sum(map(_poids, ici)):
         return {"score": score7, "tendance": None, "fenetre": "7j", "n24": len(ici)}
     s = score_domaine(ici, jour)
@@ -232,7 +232,7 @@ def bloc_meteo_theme(donnees: dict, lib: str, entrees: list[dict] = ()) -> str:
         (f'<li><b>–</b><span>' if v is None else f'<li><b>{climat.temperature(v)}°</b><i style="--v:{v}"></i><span>')
         + f'{"24 h" if j == donnees["genere_le"] else e(climat._jour_court(j))}</span></li>' for j, v in m["jours"])
     pied = (f'{m["n24"]} actualités sur 24 heures' if m["fenetre"] == "24h"
-            else f'Moins de {MIN_24H} actualités en 24 heures : température des 7 derniers jours')
+            else f'Moins de {MIN_24H} actualités en 24 heures\u00a0: température des 7 derniers jours')
     listes = "".join(
         f'<div><p class="mt-l mt-{c}">{titre_l}</p><ul>' + "".join(_ligne_datee(f"actualite.html#n-{i}", t, j) for i, t, j in m[c]) + "</ul></div>"
         for c, titre_l in (("off", "▼ Ce qui inquiète"), ("on", "▲ Ce qui rassure")) if m[c])
@@ -321,7 +321,7 @@ def par_theme(donnees: dict) -> str:
                       else f'<li><span class="th-c">{dedans}</span></li>')
     return ('<section class="actu-bloc" id="themes" aria-labelledby="t-th"><div class="wrap">'
             '<h2 class="actu-label" id="t-th">La météo par thème<span class="actu-fen"> · 24 heures</span></h2>'
-            f'<p class="actu-regle">Du plus froid au plus chaud. Touchez un thème pour ouvrir sa page. Flèches : depuis hier. « 7 j » : moins de {MIN_24H} actualités en 24 heures.</p>'
+            f'<p class="actu-regle">Du plus froid au plus chaud. Touchez un thème pour ouvrir sa page. Flèches\u00a0: depuis hier. « 7 j » : moins de {MIN_24H} actualités en 24 heures.</p>'
             f'<ul class="th-grille">{"".join(cartes)}</ul>{_tous_les_dossiers([l["theme"] for l in lignes])}</div></section>')
 
 
@@ -372,7 +372,9 @@ PRUDENCE_DOMAINES = 5       # actualités « moyennes » du jour ajoutées à ch
 
 def score_domaine(its: list[dict], jour: list[dict]) -> int:
     """Score d'un domaine, ramené vers celui de toute l'actualité du jour quand il repose sur peu de sujets (24 décembre 2026 :
-    la France à 35° sur 3 actualités, après -9° la veille de la publication)."""
+    la France à 35° sur 3 actualités, après -9° la veille de la publication). Culture et sport ne pèsent pas dans ce repère, comme dans
+    la température générale."""
+    jour = [it for it in jour if it.get("domaine") not in climat.SANS_BANDE] or jour
     total_jour = sum(map(_poids, jour))
     moyen = total_jour / len(jour) * PRUDENCE_DOMAINES
     fond = sum(_poids(it) for it in jour if it["climat"]["sens"] == "on") / total_jour
@@ -527,7 +529,7 @@ def meteo_domaines(donnees: dict, histo: dict | None = None) -> str:
     brut = json.dumps(d, ensure_ascii=False).replace("</", "<\\/")
     return (CSS_DOMAINES + '<section class="actu-bloc" id="domaines" aria-labelledby="t-md"><div class="wrap">'
             '<h2 class="actu-label" id="t-md">Aujourd’hui</h2><p class="md-gen" id="md-gen"></p>'
-            '<p class="actu-regle">Touchez un domaine pour voir ses actualités. Flèches : depuis hier.</p>'
+            '<p class="actu-regle">Touchez un domaine pour voir ses actualités. Flèches\u00a0: depuis hier.</p>'
             '<div class="md-jours" id="md-jours"></div><div class="md-carte" id="md-carte"></div><div class="md-detail" id="md-detail"></div>'
             f'<script type="application/json" id="md-donnees" data-domaines="{e(json.dumps(DOMAINES_METEO, ensure_ascii=False))}" '
             f'data-general="{e(json.dumps(generales(histo, list(d)), ensure_ascii=False))}">{brut}</script>'
