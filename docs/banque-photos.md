@@ -28,7 +28,7 @@ passage), jamais dans la routine du matin : la recherche automatique rapporte tr
 - un thème ne sert qu'avec trois photos au moins, après les personnes et les lieux ;
 - jamais pour un événement précis (séisme, explosion, découverte…) : la photo du média reste.
 - des scènes habitées plutôt que des monuments : rue, geste, foule, métier (choix du propriétaire, 24 décembre 2026) ;
-- photos Pexels choisies à l'œil : lieu confirmé par la légende (la recherche mélange les villes), aucun visage mis en cause, pas de mise en scène
+- photos Pexels choisies à l'œil : lieu confirmé par la légende (la recherche mélange les villes), **aucun visage reconnaissable** (de dos, de loin, mains, silhouettes ; demande du propriétaire, 24 décembre 2026), pas de mise en scène
   ni d'ambiance gaie pour un pays en guerre. Pexels n'est appelé par aucune tâche automatique.
 
 Ajouter un thème : une ligne dans ce fichier suffit.

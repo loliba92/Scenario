@@ -43,7 +43,8 @@ ECARTES_THEME = re.compile(r"\b(map|carte|logo|diagram|plan|flag of|coat of arms
                            r"grave|funeral|military|soldiers?|tank|museum|model|painting|drawing|18\d\d|19\d\d)\b", re.I)
 QUESTION_THEME = ("Un média veut une photo passe-partout pour illustrer n'importe quelle nouvelle sur le thème « {theme} ». Celle-ci convient-elle ? Elle doit évoquer "
                   "le thème au premier regard, rester juste quelle que soit la nouvelle (bonne ou mauvaise), et être nette et assez claire. Refuse si : le thème ne se "
-                  "reconnaît pas, une personne est au premier plan, un accident, une guerre, une fête ou un événement précis est visible, une marque sans rapport domine, "
+                  "reconnaît pas, un visage est reconnaissable, une personne est au premier plan, une arme, un accident, une guerre, une fête ou un "
+                  "événement précis est visible, une marque sans rapport domine, "
                   "l'image est sombre, démodée, touristique au point d'être déplacée, ou retouchée à l'excès. Réponds en JSON : {{\"convient\": true ou false, \"raison\": \"…\"}}.")
 PAR_JOUR, SUJETS_PAR_JOUR, NOUVEAUX_PAR_JOUR = 8, 6, 3
 MAX_PAR_SUJET, CITATIONS_NOUVEAU, LARGEUR_MIN, AGE_MAX_ANS = 8, 4, 700, 4
