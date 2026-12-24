@@ -79,7 +79,7 @@ jobs:
             git add data/buffer.json
             git diff --cached --quiet && exit $code
             git commit -m "[reseaux] Reel météo confié à Buffer"
-            git push origin main && exit $code
+            git push origin HEAD:main && exit $code
           done
           echo "Suivi non enregistré." >&2
           exit 1
