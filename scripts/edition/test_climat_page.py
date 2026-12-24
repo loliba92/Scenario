@@ -108,6 +108,25 @@ class PeuDeSujetsTest(unittest.TestCase):
         self.assertGreater(p.score_domaine(jour[-3:], jour), p.score_domaine(jour[:3], jour))
 
 
+class TemperatureThemeTest(unittest.TestCase):
+    def donnees(self, n):
+        def f(i, theme, sens, quand):
+            return {"id": f"{theme}{i}{quand}", "theme": theme, "recent": quand, "date": quand[:10], "climat": {"sens": sens, "importance": 10, "force": 1}}
+        jour = [f(i, "IA", "off", "2026-12-24T07:00:00+01:00") for i in range(n)] + [f(i, "Autre", "on", "2026-12-24T06:00:00+01:00") for i in range(4)]
+        hier = [f(i, "IA", "on", "2026-12-23T01:00:00+01:00") for i in range(3)]
+        return {"genere_le": "2026-12-24", "jours": {"2026-12-24": jour, "2026-12-23": hier}}
+
+    def test_24_heures_et_tendance_avec_la_barre_d_hier(self):
+        r = p.temperature_theme(self.donnees(4), "IA", 90)
+        self.assertEqual((r["fenetre"], r["n24"]), ("24h", 4))
+        self.assertLess(r["score"], 50)
+        self.assertLess(r["tendance"], 0)
+
+    def test_trop_peu_d_actualites_garde_les_7_jours_et_le_dit(self):
+        r = p.temperature_theme(self.donnees(1), "IA", 90)
+        self.assertEqual((r["score"], r["fenetre"], r["tendance"]), (90, "7j", None))
+
+
 class FranceTest(unittest.TestCase):
     def test_un_sujet_francais_sort_de_l_international(self):
         self.assertTrue(p.concerne_france({"domaine": "international", "titre_fr": "Macron au Liban", "medias": ["BBC"]}))
