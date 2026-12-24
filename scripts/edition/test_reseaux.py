@@ -282,6 +282,7 @@ class FluxTest(unittest.TestCase):
         self.assertIsNone(r.ajouter_meteo(etat, soir + dt.timedelta(days=3), "soir"))    # dimanche
         self.assertEqual(r.ajouter_meteo(etat, soir, "soir").name, "2026-12-24-meteo.jpg")
         self.assertIsNone(r.ajouter_meteo(etat, soir, "soir"))                           # une seule fois
+        self.assertEqual(r.places(etat, "2026-12-24", "soir"), r.NB_PAR_CRENEAU["soir"])  # la météo s'ajoute aux actualités
         car = json.loads(r.CARROUSEL_JSON.read_text())
         self.assertEqual(car["date"], "2026-12-24")
         self.assertEqual(len(car["files"]), 3)
