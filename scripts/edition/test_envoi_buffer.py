@@ -14,10 +14,10 @@ class FauxBuffer:
     def canaux(self):
         return "org", {"facebook": "f", "threads": "t", "instagram": "i"}
 
-    def envoyer_image(self, org, fichier):
+    def envoyer_fichier(self, org, fichier):
         return fichier.name
 
-    def programmer(self, canal, reseau, texte, ids, quand):
+    def programmer(self, canal, reseau, texte, ids, quand, reel=False):
         self.partis.append((reseau, quand))
         return f"{reseau}-1"
 
@@ -51,6 +51,29 @@ class EnvoiTest(unittest.TestCase):
         self.assertEqual(b.envoyer(etat, [self.entree("a", self.MATIN)], faux, self.MATIN + dt.timedelta(hours=5)), 0)
         self.assertEqual(etat["envois"]["a"]["quand"], heure)
         self.assertIn("threads", etat["erreurs"][0])
+
+    def test_le_reel_part_une_seule_fois_sur_deux_reseaux(self):
+        import json
+        import tempfile
+        refus = []
+
+        class Lent(FauxBuffer):
+            def programmer(self, canal, reseau, texte, ids, quand, reel=False):
+                if not refus:
+                    refus.append(1)
+                    raise RuntimeError("vidéo en préparation")
+                return super().programmer(canal, reseau, texte, ids, quand, reel)
+        soir = dt.datetime(2026, 12, 24, 17, 25, tzinfo=dt.timezone.utc)
+        with tempfile.TemporaryDirectory() as d:
+            (Path(d) / "reel.mp4").write_bytes(b"x")
+            (Path(d) / "reel.json").write_text(json.dumps({"jour": "2026-12-24", "texte": "Texte"}), encoding="utf-8")
+            etat, faux = {}, Lent()
+            self.assertEqual(b.envoyer_reel(etat, Path(d), "19:30", faux, soir, attente=0), 0)
+            self.assertEqual(faux.partis, [("facebook", "2026-12-24T18:30:00Z"), ("instagram", "2026-12-24T18:30:00Z")])
+            b.envoyer_reel(etat, Path(d), "19:30", faux, soir, attente=0)
+            self.assertEqual(len(faux.partis), 2)
+            with self.assertRaises(RuntimeError):
+                b.envoyer_reel({}, Path(d), "19:30", faux, soir + dt.timedelta(days=1), attente=0)
 
     def test_suivi_des_publications(self):
         maintenant = b.dt.datetime(2026, 12, 24, 16, 0, tzinfo=b.dt.timezone.utc)
