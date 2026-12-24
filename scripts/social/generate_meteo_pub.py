@@ -96,18 +96,20 @@ h1{font:900 80px/1.05 Fraunces,serif;letter-spacing:-1px;text-shadow:0 3px 24px 
 
     def grande(x):
         col = _couleur(x["s"])
-        return (f'<div class="t" style="flex:1;padding:28px 34px;border-top:12px solid {col}"><div style="font:700 40px Inter">{e(x["nom"])}</div>'
-                f'<div style="display:flex;align-items:center;gap:14px;margin:4px 0"><span style="font-size:100px">{x["i"]}</span>'
-                f'<span style="font:900 160px/1 Fraunces,serif;color:{col}">{x["g"]}°</span></div><div style="font:600 32px Inter;color:#5b6b7d">{e(x["t"])}</div></div>')
+        return (f'<div class="t" style="flex:1;text-align:center;padding:26px 20px 24px;border-bottom:14px solid {col}"><div style="font:700 40px Inter">{e(x["nom"])}</div>'
+                f'<div style="display:flex;align-items:center;justify-content:center;gap:18px"><span style="font-size:92px">{x["i"]}</span>'
+                f'<span style="font:900 150px/1.1 Fraunces,serif;color:{col}">{x["g"]}°</span></div><div style="font:600 32px Inter;color:#5b6b7d">{e(x["t"])}</div></div>')
 
-    petites = "".join(f'<div class="t" style="flex:1;padding:20px 24px"><div style="font:700 29px Inter">{e(x["nom"])}</div><div style="display:flex;align-items:center;gap:8px">'
-                      f'<span style="font-size:54px">{x["i"]}</span><span style="font:900 76px/1.2 Fraunces,serif;color:{_couleur(x["s"])}">{x["g"]}°</span></div></div>' for x in c["tuiles"][2:5])
-    un = (tete + f'<div class="haut" style="background-image:url({fond})">{marque}<h1 style="margin-top:74px;font-size:104px;line-height:1">La météo<br><span style="color:#ffd36b">de l’actu</span></h1>'
-          f'<p style="margin-top:14px;font:700 36px Inter;text-shadow:0 2px 12px #000">par Scénario · le monde va-t-il mieux aujourd’hui\u00a0?</p>'
-          f'<p style="position:absolute;left:64px;right:64px;bottom:108px;font:600 26px/1.3 Inter;text-shadow:0 2px 12px #000">{e(legende)}</p></div>'
-          f'<div style="position:relative;margin:-90px 64px 0"><div style="display:flex;gap:28px">{"".join(grande(x) for x in c["tuiles"][:2])}</div>'
-          f'<div style="display:flex;gap:28px;margin-top:26px">{petites}</div></div>'
-          f'<p style="position:absolute;bottom:170px;width:100%;text-align:center;font:600 25px Inter;color:#5b6b7d">de −10° (inquiétant) à 35° (rassurant)</p>'
+    petites = "".join(f'<div class="t" style="flex:1;text-align:center;padding:20px 12px 18px;border-bottom:10px solid {_couleur(x["s"])}"><div style="font:700 30px Inter">{e(x["nom"])}</div>'
+                      f'<div style="display:flex;align-items:center;justify-content:center;gap:12px"><span style="font-size:52px">{x["i"]}</span>'
+                      f'<span style="font:900 72px/1.25 Fraunces,serif;color:{_couleur(x["s"])}">{x["g"]}°</span></div></div>' for x in c["tuiles"][2:5])
+    un = (tete + f'<div class="haut" style="height:640px;background-image:url({fond})">{marque}'
+          f'<div style="text-align:center;margin-top:74px"><h1 style="font-size:92px;white-space:nowrap">La météo <span style="color:#ffd36b">de l’actu</span></h1>'
+          f'<p style="margin-top:14px;font:600 34px Inter;text-shadow:0 2px 12px #000">Le monde va-t-il mieux aujourd’hui\u00a0?</p></div>'
+          f'<p style="position:absolute;left:48px;right:48px;bottom:104px;text-align:center;font:600 23px/1.3 Inter;text-shadow:0 2px 12px #000">{e(legende)}</p></div>'
+          f'<div style="position:relative;margin:-76px 48px 0"><div style="display:flex;gap:24px">{"".join(grande(x) for x in c["tuiles"][:2])}</div>'
+          f'<div style="display:flex;gap:24px;margin-top:24px">{petites}</div>'
+          f'<p style="margin-top:28px;text-align:center;font:600 25px Inter;color:#5b6b7d">de −10° (inquiétant) à 35° (rassurant)</p></div>'
           + pied("L’actu comprise en 1 seconde"))
     lignes = "".join(
         f'<div class="t" style="display:flex;align-items:center;gap:24px;height:170px;margin-bottom:12px;overflow:hidden;border-left:14px solid {"#1f63c7" if t["sens"] == "off" else "#d2483c"}">'
@@ -121,8 +123,8 @@ h1{font:900 80px/1.05 Fraunces,serif;letter-spacing:-1px;text-shadow:0 3px 24px 
             f'<div style="padding:24px 48px 0">{lignes}</div>' + pied("La météo change chaque jour"))
     trois = (tete + f'<div style="position:absolute;inset:0;background:url({temps}) center/cover"></div><div style="position:absolute;inset:0;background:rgba(8,12,22,.74)"></div>'
              f'<div style="position:relative;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#fff;padding:0 90px">'
-             f'<h1 style="font-size:92px;line-height:1.12">Rien n’est écrit<br>à l’avance.</h1>'
-             f'<p style="font:600 40px/1.4 Inter;color:#ffd36b;margin-top:44px">La suite, c’est à vous de l’écrire.</p></div>'
+             f'<h1 style="font-size:92px;line-height:1.12">Rien n’est écrit<br><span style="color:#ffd36b">à l’avance.</span></h1>'
+             f'<p style="font:600 40px/1.4 Inter;color:#fff;margin-top:44px">La suite, c’est à vous de l’écrire.</p></div>'
              f'<div style="position:absolute;bottom:90px;width:100%;display:flex;flex-direction:column;align-items:center;gap:14px;color:#fff">'
              f'<img src="{logo}" style="width:84px;height:84px"><div style="font:700 36px Fraunces,serif">lesscenarios.fr</div>'
              f'<div style="font:600 19px Inter;color:#8592a3">Photo : {e(auteur)} / Pexels</div></div>')
