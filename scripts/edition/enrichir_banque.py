@@ -37,7 +37,7 @@ ACTUALITE = b.ROOT / "data" / "actualite.json"
 REFUS = b.ROOT / "data" / "banque-refus.json"
 UA = "NewsImageLookup/1.0 (low volume)"
 THEMES = b.ROOT / "data" / "banque-themes.json"
-THEMES_PAR_JOUR, PHOTOS_PAR_THEME, AGE_MAX_THEME = int(os.environ.get("THEMES") or 6), 5, 15
+THEMES_PAR_JOUR, PHOTOS_PAR_THEME, AGE_MAX_THEME = 6, 5, 15
 QUALITE = "haswbstatement:P6731=Q63348069"        # « Quality image » : jugée par les contributeurs de Commons
 ECARTES_THEME = re.compile(r"\b(map|carte|logo|diagram|plan|flag of|coat of arms|protest\w*|demonstration|war|ruins?|destroyed|memorial|cemetery|"
                            r"grave|funeral|military|soldiers?|tank|museum|model|painting|drawing|18\d\d|19\d\d)\b", re.I)
@@ -65,18 +65,18 @@ class Sature(Exception):
     """Wikimedia demande de lever le pied : on s'arrête là pour aujourd'hui, ce qui est déjà trouvé est gardé."""
 
 
-def appel(hote: str, parametres: dict) -> dict:
-    """Une question à Wikipédia, Commons ou Wikidata, posée calmement : l'attente demandée par le site est respectée, trois essais au plus."""
+def appel(hote: str, parametres: dict, essais: int = 3) -> dict:
+    """Une question à Wikipédia, Commons ou Wikidata, posée calmement : l'attente demandée par le site est respectée."""
     url = f"https://{hote}/w/api.php?" + urllib.parse.urlencode({"format": "json", "formatversion": 2, "maxlag": 5, **parametres})
     raison, attente = "", 1.5
-    for _ in range(3):
+    for n in range(essais):
         time.sleep(attente)
         try:
             with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": UA}), timeout=25) as f:
                 rep = json.load(f)
             if "error" not in rep:
                 return rep
-            raison, attente = rep["error"].get("code", "erreur"), 6
+            raison, attente = rep["error"].get("code", "erreur"), 8 * (n + 1)
         except urllib.error.HTTPError as err:
             demandee = err.headers.get("Retry-After") or ""
             raison, attente = f"HTTP {err.code}", min(60, max(10, int(demandee) if demandee.isdigit() else 20))
@@ -168,11 +168,22 @@ def themes_a_servir(titres: list[str], banque: dict, themes: dict) -> list[str]:
 
 def photos_de_theme(recherches: list[str], interroger=appel) -> list[list[str]]:
     """Pour chaque recherche, les fichiers possibles, du plus pertinent au moins pertinent."""
-    listes = []
+    listes, refusees, raison = [], 0, None
     for q in recherches:
-        rep = interroger("commons.wikimedia.org", {"action": "query", "list": "search", "srnamespace": 6, "srlimit": 25, "srsearch": f"{q} {QUALITE}"})
-        noms = [x["title"].split(":", 1)[1] for x in (rep.get("query") or {}).get("search") or []]
+        noms = []
+        for question in ({"list": "categorymembers", "cmtype": "file", "cmlimit": 60, "cmtitle": f"Category:Quality images of {q}"},
+                         {"list": "search", "srnamespace": 6, "srlimit": 25, "srsearch": f"{q} {QUALITE}"}):
+            if len(noms) >= 8:                 # la catégorie suffit : le moteur de recherche, souvent saturé, n'est pas dérangé
+                break
+            try:
+                rep = (interroger("commons.wikimedia.org", {"action": "query", **question}).get("query") or {}).get(question["list"]) or []
+                noms += [x["title"].split(":", 1)[1] for x in rep]
+            except Sature as err:
+                refusees, raison = refusees + 1, err
+                print(f"  recherche « {q} » refusée ({err})")
         listes.append([f for f in noms if re.search(r"\.jpe?g$", f, re.I) and not ECARTES_THEME.search(f.replace("_", " "))])
+    if raison and not any(listes):
+        raise raison
     return listes
 
 
@@ -201,14 +212,21 @@ def passe_partout(im, theme: str) -> bool | None:
 
 
 def enrichir_themes(banque: dict, refus: dict, titres: list[str], themes: dict, dossier: Path, interroger=appel, lire_image=None, juger=passe_partout,
-                    maxi: int = PHOTOS_PAR_THEME) -> int:
+                    maxi: int = PHOTOS_PAR_THEME, choisis: list[str] | None = None) -> int:
     from PIL import Image, ImageOps
-    n, annee = 0, dt.date.today().year
-    for nom in themes_a_servir(titres, banque, themes):
+    n, annee, echecs = 0, dt.date.today().year, 0
+    for nom in choisis or themes_a_servir(titres, banque, themes):
         fiche = banque.setdefault(nom, {"type": "theme", "photos": []})
         fiche.update({k: v for k, v in themes[nom].items() if k != "recherches"})
         connues = {urllib.parse.unquote(p["origine"]) for p in fiche["photos"]}
-        listes = photos_de_theme(themes[nom]["recherches"], interroger)
+        try:
+            listes = photos_de_theme(themes[nom]["recherches"], interroger)
+            echecs = 0
+        except Sature:
+            echecs += 1
+            if echecs == 3:                    # trois thèmes de suite sans réponse : on n'insiste pas
+                raise
+            continue
         ordre = [f for rang in range(25) for liste in listes for f in liste[rang:rang + 1] if f not in refus]      # une photo de chaque recherche, à tour de rôle
         infos = {f["nom"]: f for f in fiches(list(dict.fromkeys(ordre))[:40], interroger)}
         print(f"{nom} : {len(infos)} photo(s) à examiner")
@@ -324,14 +342,18 @@ def main(argv: list[str]) -> int:
     banque, refus = b._lire(b.BANQUE), b._lire(REFUS)
     titres = titres_recents(json.loads(ACTUALITE.read_text(encoding="utf-8")))
     ajoutees: list[str] = []
+    themes = b._lire(THEMES)
+    choisis = [n.strip() for n in os.environ.get("THEMES", "").split(",") if n.strip() in themes]      # demandés à la main : les portraits attendent
     try:
-        enrichir(banque, refus, titres, dossier, ajoutees)
+        if not choisis:
+            enrichir(banque, refus, titres, dossier, ajoutees)
     except Sature as err:
         print(f"Arrêt pour aujourd'hui, site saturé ({err}).")
     n_themes = 0
     try:
-        n_themes = enrichir_themes(banque, refus, titres, b._lire(THEMES), dossier, juger=(lambda im, nom: True) if essai else passe_partout,
-                                   maxi=PHOTOS_PAR_THEME + (3 if essai else 0))      # essai : gratuit, le tri se fait à l'œil
+        # Les thèmes ne se complètent qu'à la demande : la recherche automatique rapporte trop de hors-sujet (24 décembre 2026).
+        n_themes = 0 if not choisis else enrichir_themes(banque, refus, titres, themes, dossier, juger=(lambda im, nom: True) if essai else passe_partout,
+                                   maxi=PHOTOS_PAR_THEME + (3 if essai else 0), choisis=choisis)      # essai : gratuit, le tri se fait à l'œil
     except Sature as err:
         print(f"Thèmes : arrêt pour aujourd'hui, site saturé ({err}).")
     banque = {n: s for n, s in banque.items() if s["photos"]}

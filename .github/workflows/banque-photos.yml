@@ -13,9 +13,9 @@ on:
         type: boolean
         default: true
       themes:
-        description: "Nombre de thèmes à compléter pendant ce passage"
+        description: "Thèmes à compléter, séparés par des virgules (vide : portraits seulement)"
         type: string
-        default: '6'
+        default: ''
 
 concurrency:
   group: banque-photos        # sa propre file : attendre dans celle de hot-topics.yml pourrait annuler un passage de l'actualité
@@ -27,7 +27,7 @@ permissions:
 jobs:
   enrichir:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -42,7 +42,7 @@ jobs:
         run: |
           python3 -u scripts/edition/enrichir_banque.py $([ "$ESSAI" = "true" ] && echo --essai)
       - uses: actions/upload-artifact@v4
-        if: inputs.essai
+        if: always() && inputs.essai
         with:
           name: photos
           path: /tmp/banque-essai

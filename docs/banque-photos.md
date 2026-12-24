@@ -21,8 +21,8 @@
 - une personne nouvelle, très citée, entre dans la banque si Wikidata confirme qu'elle est vivante.
 
 ## Les thèmes (Ukraine, IA, pétrole…)
-`data/banque-themes.json` : les mots qui désignent le thème et ce qu'il faut chercher. La routine complète six thèmes par jour, cinq photos chacun, les plus
-présents dans l'actualité d'abord :
+`data/banque-themes.json` : les mots qui désignent le thème et ce qu'il faut chercher. Les thèmes se complètent à la demande (champ « themes » du
+passage), jamais dans la routine du matin : la recherche automatique rapporte trop de hors-sujet. Règles :
 - seulement des images jugées « de qualité » par Wikimedia Commons, 1 200 px au moins ;
 - Gemini donne son avis sur chacune : reconnaissable, juste quelle que soit la nouvelle, sans événement précis ni personne au premier plan ;
 - un thème ne sert qu'avec trois photos au moins, après les personnes et les lieux ;

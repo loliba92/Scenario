@@ -94,6 +94,18 @@ class Enrichir(unittest.TestCase):
         self.assertIsNone(b.sujet_de("Séisme au Japon", banque))
         self.assertIsNone(b.sujet_de("Cuba ouvre ses ports", banque))          # deux photos seulement : pas encore
 
+    def test_recherche_saturee_la_categorie_prend_le_relais(self):
+        def wiki(_, p):
+            if p["list"] == "search":
+                raise x.Sature("saturé")
+            return {"query": {"categorymembers": [{"title": "File:Kyiv 1.jpg"}, {"title": "File:Map of Kyiv.jpg"}]}}
+        self.assertEqual(x.photos_de_theme(["Kyiv"], wiki), [["Kyiv 1.jpg"]])
+
+        def muet(*_):
+            raise x.Sature("saturé")
+        with self.assertRaises(x.Sature):
+            x.photos_de_theme(["Kyiv"], muet)
+
     def test_les_themes_du_depot_sont_bien_formes(self):
         for nom, t in x.b._lire(x.THEMES).items():
             self.assertTrue(t["mots"] and t["recherches"], nom)
