@@ -134,6 +134,25 @@ jobs:
           echo "Échec après 3 essais — abandon." >&2
           exit 1
 
+      # Envoi direct vers Buffer (désactivé tant que data/buffer.json dit « actif : false » : la clé est seulement vérifiée).
+      # Après le push : les images partent en fichiers, seul data/buffer.json est à enregistrer. Jamais bloquant.
+      - name: Envoyer à Buffer
+        if: always()
+        env:
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+        run: |
+          python3 scripts/social/envoi_buffer.py || echo "Envoi Buffer en échec."
+          cp data/buffer.json /tmp/buffer.json
+          for attempt in 1 2 3; do
+            git fetch origin main && git reset --hard origin/main
+            cp /tmp/buffer.json data/buffer.json
+            git add data/buffer.json
+            git diff --cached --quiet && exit 0
+            git commit -m "[reseaux] suivi des envois Buffer"
+            git push origin main && exit 0
+          done
+          echo "Suivi Buffer non enregistré."
+
       - name: Créer une issue récapitulative si des sujets ont été ajoutés
         env:
           GH_TOKEN: ${{ github.token }}
