@@ -4,7 +4,7 @@
 1. l'accroche, la photo de la nouvelle qui pèse le plus et les températures (France, Monde, trois domaines) ;
 2. ce qui fait la météo : les actualités qui pèsent le plus, inquiétantes et rassurantes, chacune avec la photo
    de son article, créditée (sans photo lisible : la photo du temps) ;
-3. la conclusion : Scénario, « Rien n'est écrit. La suite, c'est à vous de l'écrire. »
+3. la conclusion : Scénario, « Rien n’est écrit à l’avance. La suite, c’est à vous de l’écrire. »
 
 Fabriquées une fois par jour (au premier passage) dans assets/social/meteo/ ; les 14 derniers jours sont gardés.
 Aucune publication : le script ne touche pas au flux des réseaux.
@@ -122,7 +122,7 @@ h1{font:900 80px/1.05 Fraunces,serif;letter-spacing:-1px;text-shadow:0 3px 24px 
     trois = (tete + f'<div style="position:absolute;inset:0;background:url({temps}) center/cover"></div><div style="position:absolute;inset:0;background:rgba(8,12,22,.72)"></div>'
              f'<div style="position:relative;height:1200px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#fff;padding:0 70px">'
              f'<img src="{logo}" style="width:190px;height:190px"><div style="font:900 96px Fraunces,serif;margin-top:14px">Scéna<span style="color:#d9a94a">rio</span></div>'
-             f'<h1 style="margin-top:70px">Rien n’est écrit.</h1><h1 style="color:#ffd36b;margin-top:18px">La suite,<br>c’est à vous de l’écrire.</h1>'
+             f'<h1 style="margin-top:70px">Rien n’est écrit à l’avance.</h1><h1 style="color:#ffd36b;margin-top:18px">La suite,<br>c’est à vous de l’écrire.</h1>'
              f'<p style="font:600 34px/1.45 Inter;margin-top:64px">La météo de l’actu, chaque jour.<br>Les faits, sans pub.</p></div>'
              f'<p style="position:absolute;bottom:170px;width:100%;text-align:center;font:600 22px Inter;color:#c3ccd9">Photo : {e(auteur)} / Pexels</p>'
              + pied("L’actu comprise en 1 seconde"))
