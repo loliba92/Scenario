@@ -98,13 +98,13 @@ class FluxTest(unittest.TestCase):
         self.assertEqual(ids, ["a", "b"])                      # le Loto (note 1) est écarté, puis 2 au plus
         self.donnees["jours"]["2026-12-12"] = [item(c) for c in "abcde"]
         ids = [it["id"] for _, it, _ in r.generer_images(self.donnees, self.faux, {}, "matin")]
-        self.assertEqual(ids, ["a", "b", "c", "d"])            # le matin : 4
+        self.assertEqual(ids, ["a", "b", "c"])                 # le matin : 3
 
     def test_celles_deja_prises_au_creneau_comptent(self):
         self.donnees["jours"]["2026-12-12"] = [item(c) for c in "abcde"]
         etat = {"2026-12-12-a.jpg": {"id": "a", "jour": "2026-12-12", "vu": "2026-12-12T07:00:00+00:00", "creneau": "matin"}}
         ids = [it["id"] for _, it, _ in r.generer_images(self.donnees, self.faux, etat, "matin")]
-        self.assertEqual(ids, ["b", "c", "d"])                 # 4 places au matin, une déjà prise
+        self.assertEqual(ids, ["b", "c"])                      # 3 places au matin, une déjà prise
 
     def test_creneaux_de_paris(self):
         utc = lambda h: dt.datetime(2026, 12, 12, h, 5, tzinfo=dt.timezone.utc)

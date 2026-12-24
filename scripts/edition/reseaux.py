@@ -6,9 +6,9 @@
 - Photo de l'article (grande version quand le média la propose) ; sans photo exploitable, l'image est quand même
   produite (fond sombre, même mise en page) : une entrée du flux a toujours une image.
 - Trois créneaux par jour alimentent le flux : le matin (passage de 7 h), le midi (passage de 13 h) et le soir (passage de 18 h). À chacun, les
-  NB_PAR_CRENEAU actualités (4 le matin, 3 à midi, 2 le soir) les plus importantes (note du modèle d'au moins NOTE_MIN) qui n'ont encore jamais été diffusées,
+  NB_PAR_CRENEAU actualités (3 le matin, 3 à midi, 2 le soir) les plus importantes (note du modèle d'au moins NOTE_MIN) qui n'ont encore jamais été diffusées,
   ni sous le même identifiant ni avec les mêmes articles sources (la page renomme parfois ses actualités), ni sur un sujet déjà publié
-  dans les 3 derniers jours sous un autre titre (JOURS_MEMOIRE). Soit 9 par jour au plus (7 jusqu'au 17 décembre 2026), plus l'édition.
+  dans les 3 derniers jours sous un autre titre (JOURS_MEMOIRE). Soit 8 par jour au plus depuis le 24 décembre 2026, plus l'édition.
   Le flux ne contient que les entrées du jour (heure de Paris) : rien de la veille ni d'avant n'est relu par Make, publié ou non.
   Le passage de 5 h ne crée rien : la nuit, rien ne bouge et Make n'a rien à publier.
 - Une fois par mois, au premier passage du soir (18 h), une publication invite à écouter le podcast sur Spotify (ajouter_pub_spotify) :
@@ -41,7 +41,7 @@ FLUX = ROOT / "feed-reseaux.xml"
 FLUX_URL = "https://lesscenarios.fr/feed-reseaux.xml"
 ETAT = ROOT / "data" / "reseaux.json"
 DOSSIER = ROOT / "assets" / "social" / "actualite"
-NB_PAR_CRENEAU = {"matin": 4, "midi": 3, "soir": 2}    # actualités ajoutées au flux à chaque créneau : 9 par jour au plus (+2 le 17 décembre 2026, à revoir en janvier : quota Make), plus l'édition
+NB_PAR_CRENEAU = {"matin": 3, "midi": 3, "soir": 2}    # actualités ajoutées au flux à chaque créneau : 8 par jour au plus (une de moins le matin le 24 décembre 2026 : quota Make de 1000 crédits), plus l’édition
 NOTE_MIN = 3               # note du modèle (1 à 5) en dessous de laquelle une actualité n'est pas publiée sur les réseaux
 CRENEAUX = {"matin": range(7, 11), "midi": range(12, 16), "soir": range(17, 21)}    # heures de Paris des passages de 8 h, 13 h et 18 h
 PARIS = ZoneInfo("Europe/Paris")
