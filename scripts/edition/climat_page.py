@@ -398,6 +398,7 @@ CSS_DOMAINES = '''<style>
 /* histogramme du jour : même famille que les ondes des sept jours ; la légende sert d'axe */
 .md-relief{display:block;width:100%;overflow:visible}.md-relief text{font-family:Inter,sans-serif;text-anchor:middle;fill:var(--paper)}.md-relief .md-rn{font:600 1.3rem "Fraunces",Georgia,serif}.md-relief .md-rx{font-size:.75rem;fill:var(--paper-dim)}.md-relief .md-rx.ici{fill:var(--gold);font-weight:700;font-size:.95rem}
 .md-t{fill:none;stroke-linecap:round;animation:md-t .3s ease-out backwards}@keyframes md-t{from{opacity:0;transform:translateY(8px)}}@media(prefers-reduced-motion:reduce){.md-t{animation:none}}
+.md-touche{scroll-margin-top:80px}.md-relief,.md-axe li{cursor:pointer}.md-col{transition:opacity .2s;outline:none}.md-col:focus-visible rect{stroke:var(--gold)}.md-axe li.choisi b{color:var(--gold)}.md-suite{background:none;border:0;padding:8px 0;color:var(--gold);font:600 .95rem inherit;cursor:pointer}.md-raisons li[hidden]{display:none}
 .md-axe{gap:0}.md-axe li{opacity:.8}.md-axe small{display:none}
 /* la météo se voit dès l'ouverture de la page (demande du propriétaire, 23 décembre 2026) */
 main#contenu .actu-hero{padding:16px 0 12px}main#contenu .actu-hero h1{margin:0 0 4px;font-size:1.7rem}main#contenu .actu-hero .actu-maj{margin:0}#domaines{padding-top:14px}
@@ -411,7 +412,7 @@ main#contenu .actu-hero{padding:16px 0 12px}main#contenu .actu-hero h1{margin:0 
 JS_DOMAINES = '''<script>
 (function () {
   var src = document.getElementById('md-donnees'); if (!src) return;
-  var D = JSON.parse(src.textContent), N = JSON.parse(src.getAttribute('data-domaines')), J = Object.keys(D).sort().reverse(), j = J[0], q0 = /[?&]domaine=([a-z-]+)/.exec(location.search), k = q0 && D[J[0]][q0[1]] ? q0[1] : null;   // lien direct depuis l'accueil ; sinon aucun domaine ouvert
+  var D = JSON.parse(src.textContent), N = JSON.parse(src.getAttribute('data-domaines')), J = Object.keys(D).sort().reverse(), j = J[0], q0 = /[?&]domaine=([a-z-]+)/.exec(location.search), k = q0 && D[J[0]][q0[1]] ? q0[1] : null, niv = null;   // lien direct depuis l'accueil ; sinon aucun domaine ouvert
   function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }
   function icone(b, i) { b.innerHTML = i === '🌤️' ? '__BRUME__' : i; return b; }          // comme climat.icone
   function note(b, n) { b.textContent = n; b.insertAdjacentHTML('beforeend', '__SUR_10__'); return b; }
@@ -426,16 +427,45 @@ JS_DOMAINES = '''<script>
     var pas = Math.min((bas - 40) / Math.max.apply(null, T), petit ? 7 : 9), larg = L / 5 * (petit ? .74 : .62), amp = petit ? 2.5 : 5, TEINTES = ['#4f8dfd', '#86aef0', '#c3c8d2', '#e6c27c', '#ffc24d'];
     T.forEach(function (v, q) {
       var cx = L * (q + .5) / 5, x0 = cx - larg / 2, r = function (a) { return Math.round(a * 10) / 10; };
+      h += '<g class="md-col" data-q="' + q + '"' + (v ? ' role="button" tabindex="0" aria-label="' + v + (v > 1 ? ' nouvelles, ' : ' nouvelle, ') + document.querySelectorAll('#md-ech li b')[q].textContent.toLowerCase() + '"' : '') + '><rect x="' + r(L * q / 5) + '" y="0" width="' + r(L / 5) + '" height="' + bas + '" fill="transparent"/>';
       for (var k = 0; k < v; k++) {
         var y = bas - k * pas, haut = k === v - 1;
         h += '<path class="md-t" style="animation-delay:' + k * 12 + 'ms" d="M' + r(x0) + ' ' + r(y) + 'c' + [r(larg / 3), -amp * 2, r(larg * 2 / 3), amp * 2, r(larg), 0].join(' ') + '" stroke="' + TEINTES[q] + '" stroke-width="' + (haut ? 3 : 1.3) + '" opacity="' + (haut ? 1 : (.35 + .5 * k / v).toFixed(2)) + '"/>';
       }
-      h += '<text x="' + r(cx) + '" y="' + r(bas - Math.max(v - 1, 0) * pas - 13) + '" class="md-rn">' + v + '</text>';
+      h += '<text x="' + r(cx) + '" y="' + r(bas - Math.max(v - 1, 0) * pas - 13) + '" class="md-rn">' + v + '</text></g>';
     });
     for (var n = 1; n <= 10; n++) h += '<text x="' + n * L / 10 + '" y="' + (H - 8) + '" class="md-rx' + (n === G.g ? ' ici' : '') + '"' + (n === 10 ? ' style="text-anchor:end"' : '') + '>' + n + '</text>';
     s.setAttribute('viewBox', '0 0 ' + L + ' ' + H); s.style.height = H + 'px'; s.innerHTML = h;
     s.setAttribute('aria-label', 'Nombre de nouvelles par niveau : ' + T.map(function (v, q) { return v + ' à ' + (2 * q + 1) + ' sur 10'; }).join(', '));
   }
+  // Sous l'histogramme : les nouvelles de la colonne touchée ; sinon les trois qui pèsent le plus sur la note.
+  function lister(G) {
+    var r = document.getElementById('md-raisons'), t = document.getElementById('md-liste-t'), cases = document.querySelectorAll('#md-ech li'), c = niv === null ? null : cases[niv]; r.textContent = '';
+    var L = !G ? [] : c ? G.l[niv].map(function (n) { return [n[0], n[1], c.getAttribute('data-i'), c.querySelector('b').textContent]; }) : G.f;
+    t.textContent = !L.length ? '' : c ? c.querySelector('b').textContent + ' : ' + L.length + (L.length > 1 ? ' nouvelles' : ' nouvelle') : 'Les plus marquantes';
+    L.forEach(function (f, q) {
+      var l = el('li', 'cl-f'), s = icone(el('span', 'cl-s'), f[2]), a = el('a', '', f[1]);
+      s.setAttribute('role', 'img'); s.setAttribute('aria-label', f[3]); l.hidden = q >= 6;
+      if (f[0]) a.href = 'actualite.html#n-' + f[0]; l.appendChild(s); l.appendChild(a); r.appendChild(l);
+    });
+    if (L.length > 6) {
+      var p = el('li', ''), b = el('button', 'md-suite', 'Voir les ' + L.length + ' nouvelles'); b.type = 'button'; p.appendChild(b); r.appendChild(p);
+      b.onclick = function () { p.remove(); Array.prototype.forEach.call(r.children, function (l) { l.hidden = false; }); };
+    }
+    Array.prototype.forEach.call(document.querySelectorAll('.md-col'), function (g, q) { g.style.opacity = c && q !== niv ? .3 : 1; g.setAttribute('aria-pressed', q === niv); });
+    Array.prototype.forEach.call(cases, function (l, q) { l.classList.toggle('choisi', q === niv); });
+  }
+  function choisir(q) {
+    var G = JSON.parse(src.getAttribute('data-general') || '{}')[j]; if (!G || !G.n[q]) return;
+    niv = niv === q ? null : q; lister(G);
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('#md-ech li'), function (l, q) { l.onclick = function () { choisir(q); }; });
+  document.getElementById('md-relief').addEventListener('click', function (ev) {
+    var c = this.getBoundingClientRect(); choisir(Math.min(4, Math.max(0, Math.floor((ev.clientX - c.left) / c.width * 5))));
+  });
+  document.getElementById('md-relief').addEventListener('keydown', function (ev) {
+    var g = ev.target.closest('.md-col'); if (g && (ev.key === 'Enter' || ev.key === ' ')) { ev.preventDefault(); choisir(+g.getAttribute('data-q')); }
+  });
   function rendre() {
     var jours = document.getElementById('md-jours'), carte = document.getElementById('md-carte'), det = document.getElementById('md-detail');
     jours.textContent = ''; carte.textContent = ''; det.textContent = '';
@@ -446,14 +476,9 @@ JS_DOMAINES = '''<script>
       var ic = icone(el('span', ''), G.i); ic.setAttribute('aria-hidden', 'true'); gen.appendChild(ic); gen.appendChild(note(el('b', ''), G.g));
       var d2 = el('span', '', G.t); d2.appendChild(el('small', '', G.p)); d2.appendChild(tendance(G.v)); gen.appendChild(d2);
     }
-    var r = document.getElementById('md-raisons'); r.textContent = '';
-    (G ? G.f : []).forEach(function (f) {
-      var l = el('li', 'cl-f'), s = icone(el('span', 'cl-s'), f[2]), a = el('a', '', f[1]);
-      s.setAttribute('role', 'img'); s.setAttribute('aria-label', f[3]);
-      a.href = 'actualite.html#n-' + f[0]; l.appendChild(s); l.appendChild(a); r.appendChild(l);
-    });
+    if (!G || niv !== null && !G.n[niv]) niv = null;
     Array.prototype.forEach.call(document.querySelectorAll('#md-ech li'), function (c) { c.className = G && c.getAttribute('data-i') === G.i ? 'ici' : ''; });
-    relief(G);
+    relief(G); lister(G);
     J.forEach(function (d) {
       var b = el('button', d === j ? 'ici' : ''), q = new Date(d + 'T12:00'); b.type = 'button';
       b.appendChild(el('b', '', q.getDate())); b.appendChild(el('span', '', q.toLocaleDateString('fr-FR', { weekday: 'short' })));
@@ -481,6 +506,7 @@ JS_DOMAINES = '''<script>
     });
   }
   rendre();
+  if (k) document.querySelector('.md-touche').scrollIntoView();          // venu d'un domaine de l'accueil : on arrive sur sa carte
   var large = innerWidth; addEventListener('resize', function () { if (innerWidth !== large) { large = innerWidth; rendre(); } });
 })();
 </script>'''.replace("__SUR_10__", climat.SUR_10).replace("__BRUME__", climat.BRUME)
@@ -491,14 +517,16 @@ def generales(histo: dict | None, jours: list[str], donnees: dict | None = None)
     garde = (histo or climat.charger()).get("jours") or {}
     par_id = {it["id"]: it for items in (donnees or {}).get("jours", {}).values() for it in items}
     temps = lambda f: climat.meteo((climat.note_montree(par_id.get(f["id"]) or {}, f["sens"]) or 5) * 10)[:2]      # l'icône et le mot de la nouvelle
+    fil = set(re.findall(r'id="n-([^"]+)"', a.SORTIE.read_text(encoding="utf-8"))) if a.SORTIE.exists() else set()
     out = {}
     for j in jours:
         x = garde.get(j) or {}
         if x.get("score") is None:
             continue
+        niveaux = climat.par_niveau(donnees, j) if j in (donnees or {}).get("jours", {}) else []
         ico, titre, _ = climat.meteo(x["score"])
         var = x.get("variation")
-        out[j] = {"g": climat.note(x["score"]), "i": ico, "t": titre, "p": climat.raison(x), "n": x.get("temps"),
+        out[j] = {"g": climat.note(x["score"]), "i": ico, "t": titre, "p": climat.raison(x), "n": [len(n) for n in niveaux], "l": [[[i if i in fil else "", t] for i, t in n] for n in niveaux],      # sortie du fil : titre sans lien
                   "f": [[f["id"], f["titre"], *temps(f)] for f in x.get("facteurs", []) if f["sens"] in ("off", "on")], "v": climat.ecart_net(x["score"], None if var is None else x["score"] - var)}
     return out
 
@@ -511,7 +539,7 @@ def echelle(icone: str = "", relief: bool = False) -> str:
     `relief` : sur la page Météo, elle sert d'axe à l'histogramme du jour, un trait ondulé par nouvelle, de 1 à 10 (demandes du propriétaire,
     25 décembre 2026 : « moins scolaire, plus artistique », puis « un histogramme très design dans le même esprit »). Le dessin est fait par relief() du script de la page."""
     cases = "".join(f'<li data-i="{m[1]}"{" class=" + chr(34) + "ici" + chr(34) if m[1] == icone else ""}><span aria-hidden="true">{climat.icone(m[1])}</span><b>{nom}</b><small>{plage}</small></li>' for m, (nom, plage) in zip(climat.METEO, ECHELLE))
-    dessin = '<svg class="md-relief" id="md-relief" role="img"></svg>' if relief else ""
+    dessin = '<svg class="md-relief" id="md-relief" role="group"></svg>' if relief else ""
     return f'{dessin}<ol class="md-ech{' md-axe' if relief else ''}" id="md-ech">{cases}</ol>'
 
 
@@ -521,11 +549,12 @@ def meteo_domaines(donnees: dict, histo: dict | None = None) -> str:
         return ""
     brut = json.dumps(d, ensure_ascii=False).replace("</", "<\\/")
     return (CSS_DOMAINES + '<section class="actu-bloc" id="domaines" aria-labelledby="t-md"><div class="wrap">'
-            '<h2 class="actu-label" id="t-md">Aujourd’hui</h2><p class="md-gen" id="md-gen"></p><ul class="cl-liste md-raisons" id="md-raisons"></ul>'
-            '<p class="md-regle">Un trait, une nouvelle. Sous 5, elles inquiètent\u00a0; au\u2011dessus, elles rassurent.</p>'
+            '<h2 class="actu-label" id="t-md">Aujourd’hui</h2><div class="md-jours" id="md-jours"></div><p class="md-gen" id="md-gen"></p>'
+            '<p class="md-regle">Un trait, une nouvelle. Touchez une colonne pour voir ses nouvelles.</p>'
             + echelle(relief=True) +
+            '<div id="md-liste" aria-live="polite"><p class="md-leg" id="md-liste-t"></p><ul class="cl-liste md-raisons" id="md-raisons"></ul></div>'
             '<p class="actu-regle md-touche">Touchez un domaine pour voir ses actualités.</p>'
-            '<div class="md-jours" id="md-jours"></div><div class="md-carte" id="md-carte"></div><div class="md-detail" id="md-detail"></div>'
+            '<div class="md-carte" id="md-carte"></div><div class="md-detail" id="md-detail"></div>'
             f'<script type="application/json" id="md-donnees" data-domaines="{e(json.dumps(DOMAINES_METEO, ensure_ascii=False))}" '
             f'data-general="{e(json.dumps(generales(histo, list(d), donnees), ensure_ascii=False))}">{brut}</script>'
             '</div></section>' + JS_DOMAINES)
