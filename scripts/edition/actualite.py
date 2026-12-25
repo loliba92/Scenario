@@ -655,6 +655,8 @@ def prompt_explications(lot: list[dict], retours: dict | None = None, prudent: b
         "- Titre et titre court : jamais un sigle, un organisme étranger ou une personne peu connue en France sans dire de qui ou de quoi il s'agit. "
         "Remplace-les par leur fonction, avec le pays, si les sources la donnent (« Sénégal : le président de l'Assemblée visé par une enquête anticorruption », "
         "jamais « L'Ofnac enquête sur Ousmane Sonko »). Les noms connus de tous (ONU, SNCF, Trump, Macron) restent tels quels.\n"
+        "- Titre et titre court ne disent jamais plus que les faits : une décision à venir, une menace, un projet ou un soupçon se lit comme tel "
+        "(« Cuba : Trump tranchera sur une intervention militaire d'ici quelques semaines », jamais « Trump décidera d'une intervention militaire contre Cuba »).\n"
         "- Si les titres et extraits ne disent pas de quel fait il s'agit (titre d'éditorial, formule, citation, avis d'un journal), "
         "renvoie titre, titre_court et en_clair vides. N'écris jamais « selon un journal » ni « publie un article intitulé ».\n"
         "- Un titre n'est pas une question dont la réponse figure déjà dans les sources : donne la réponse.\n"

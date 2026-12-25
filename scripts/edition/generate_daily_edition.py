@@ -117,7 +117,17 @@ class InvalidModelJSON(GenerationError):
 # ---------------------------------------------------------------------------
 # Récupération image Pexels (intégration preview)
 # ---------------------------------------------------------------------------
-def fetch_preview_image(image_keywords, timeout=25):
+def photo_convient(fichier, sujet):
+    """La photo illustre-t-elle ce sujet sans le contredire ? (25 décembre 2026 : un piratage montrait un écran « Secured ».)
+    Sans réponse du modèle, la photo est acceptée."""
+    import point_focal
+    consigne = (f"Sujet d'un article : « {sujet} ». Cette photo peut-elle l'illustrer ? Réponds non si elle montre le contraire du sujet, si elle est "
+                "sans rapport, ou si un mot ou un slogan bien lisible y attire l'œil (« Secured », « Success »). "
+                "Réponds uniquement en JSON : {\"convient\": true} ou {\"convient\": false}.")
+    return (point_focal._interroger(fichier, consigne, None) or {}).get("convient") is not False
+
+
+def fetch_preview_image(image_keywords, timeout=25, sujet=""):
     """Récupère l'image Pexels pour la preview sans écrire d'assets.
     Retourne un dict photo {og_image_url, hero_image_url, alt, photographer, pexels_url}
     ou None si la récupération échoue (non-bloquant). Utilise fetch_topic_image.py
@@ -139,10 +149,10 @@ def fetch_preview_image(image_keywords, timeout=25):
     candidates_dir = Path("/tmp/scenario-preview-image-candidates")
     candidates_dir.mkdir(parents=True, exist_ok=True)
 
-    # Demande 3 candidats au lieu d'1 pour avoir options et robustesse
+    # Demande 5 candidats au lieu d'1 pour avoir options et robustesse
     try:
         result = subprocess.run(
-            [sys.executable, str(fetch_script), image_keywords, "--count", "3", "--out", str(candidates_dir)],
+            [sys.executable, str(fetch_script), image_keywords, "--count", "5", "--out", str(candidates_dir)],
             check=True, capture_output=True, text=True, timeout=timeout,
         )
     except subprocess.CalledProcessError as e:
@@ -169,7 +179,7 @@ def fetch_preview_image(image_keywords, timeout=25):
         return None
 
     # Sélectionner le meilleur candidat : itérer et prendre le 1er utilisable
-    chosen = None
+    chosen = repli = None
     for idx, candidate in enumerate(credits, start=1):
         if candidate.get("source") != "pexels":
             print(f"[edition] candidat {idx} ignoré (source: {candidate.get('source')})", file=sys.stderr)
@@ -180,13 +190,19 @@ def fetch_preview_image(image_keywords, timeout=25):
             print(f"[edition] candidat {idx} ignoré (original_url manquant)", file=sys.stderr)
             continue
 
-        # Candidat valide trouvé
+        # Candidat valide trouvé : le premier qui illustre vraiment le sujet, sinon le tout premier
+        repli = repli or candidate
+        fichier = candidate.get("file")
+        if sujet and fichier and Path(fichier).is_file() and not photo_convient(fichier, sujet):
+            print(f"[edition] candidat {idx} écarté : la photo ne convient pas au sujet", file=sys.stderr)
+            continue
         chosen = candidate
         print(f"[edition] candidat {idx} retenu (photo par {candidate.get('photographer')})", file=sys.stderr)
         break
 
+    chosen = chosen or repli
     if not chosen:
-        print("[edition] aucun candidat Pexels valide trouvé parmi les 3", file=sys.stderr)
+        print("[edition] aucun candidat Pexels valide trouvé parmi les 5", file=sys.stderr)
         return None
 
     original_url = chosen.get("original_url")
@@ -1797,7 +1813,7 @@ def main():
     # Tentative de récupération de l'image Pexels pour la preview
     # (non-bloquant : retombe sur image générique du gabarit si échec)
     image_keywords = brief.get("sujet", {}).get("image_keywords")
-    photo = fetch_preview_image(image_keywords) if image_keywords and not args.dry_run else None
+    photo = fetch_preview_image(image_keywords, sujet=brief["sujet"].get("question_posee") or brief["sujet"].get("h1") or "") if image_keywords and not args.dry_run else None
     if photo:
         print(f"[edition] image Pexels trouvée pour le preview (keywords: {image_keywords})")
 

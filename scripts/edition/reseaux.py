@@ -6,7 +6,7 @@
 - Photo de l'article (grande version quand le média la propose) ; sans photo exploitable, l'image est quand même
   produite (fond sombre, même mise en page) : une entrée du flux a toujours une image.
 - Trois créneaux par jour alimentent le flux : le matin (passage de 7 h), le midi (passage de 13 h) et le soir (passage de 18 h). À chacun, les
-  NB_PAR_CRENEAU actualités (3 le matin, 3 à midi, 2 l'après-midi, 3 le soir) les plus importantes (voir `incontestable`) qui n'ont encore jamais été diffusées,
+  NB_PAR_CRENEAU actualités (4 le matin, 3 à midi, 3 l'après-midi, 4 le soir) les plus importantes (voir `importante`) qui n'ont encore jamais été diffusées,
   ni sous le même identifiant ni avec les mêmes articles sources (la page renomme parfois ses actualités), ni sur un sujet déjà publié
   dans les 3 derniers jours sous un autre titre (JOURS_MEMOIRE). Soit 8 par jour au plus depuis le 24 décembre 2026, plus l'édition.
   Le flux ne contient que les entrées du jour (heure de Paris) : rien de la veille ni d'avant n'est relu par Make, publié ou non.
@@ -46,7 +46,7 @@ FLUX = ROOT / "feed-reseaux.xml"
 FLUX_URL = "https://lesscenarios.fr/feed-reseaux.xml"
 ETAT = ROOT / "data" / "reseaux.json"
 DOSSIER = ROOT / "assets" / "social" / "actualite"
-NB_PAR_CRENEAU = {"matin": 3, "midi": 3, "apres-midi": 2, "soir": 3}    # actualités ajoutées au flux à chaque créneau : 11 par jour au plus (depuis le passage à Buffer), plus l’édition
+NB_PAR_CRENEAU = {"matin": 4, "midi": 3, "apres-midi": 3, "soir": 4}    # actualités ajoutées au flux à chaque créneau : 14 par jour au plus sur Threads (demande du propriétaire, 25 décembre 2026 : plus présents, sans lasser), plus l’édition
 CRENEAUX = {"matin": range(7, 11), "midi": range(12, 15), "apres-midi": range(15, 17), "soir": range(17, 21)}    # heures de Paris des passages ; l'après-midi est facultatif (cron-job.org)
 PARIS = ZoneInfo("Europe/Paris")
 NB_FLUX = 20
@@ -157,10 +157,21 @@ RESUME_IMAGE_MAX = 150     # au-delà, la phrase d'explication de l'image passe 
 PHRASE_IMAGE_MAX = 260     # une phrase entière plus longue ne tient pas : l'image garde son titre seul
 
 
+def sans_redite(titre: str, texte: str) -> str:
+    """L'explication sans sa première phrase quand celle-ci ne fait que répéter le titre : au moins sept de ses mots importants sur dix y
+    sont déjà (25 décembre 2026 : la carte des fromages disait deux fois la même chose). La seconde phrase, elle, apprend quelque chose."""
+    texte = re.sub(r"\s+", " ", texte or "").strip()
+    phrases = re.split(r"(?<=[.!?])\s+", texte, maxsplit=1)
+    mots = mots_sujet(phrases[0])
+    if len(phrases) == 2 and mots and len(mots & mots_sujet(titre)) / len(mots) >= .7:
+        return phrases[1]
+    return texte
+
+
 def resume_de(it: dict) -> str:
     """Phrase d'explication sous le titre de l'image : le « en clair » de la page (deux phrases) s'il tient en trois lignes,
     sinon sa première phrase, entière. Jamais coupée : une phrase raccourcie peut changer de sens (24 décembre 2026)."""
-    texte = re.sub(r"\s+", " ", it.get("en_clair") or "").strip()
+    texte = sans_redite(it.get("titre_fr") or it.get("titre") or "", it.get("en_clair") or "")
     if len(texte) <= RESUME_IMAGE_MAX:
         return texte
     premiere = re.split(r"(?<=[.!?])\s+", texte, maxsplit=1)[0]
@@ -299,15 +310,21 @@ def parle_au_public(it: dict) -> int:
     return len(it.get("medias") or []) + (10 if concerne_france(it) else 0)
 
 
-MEDIAS_IMPORTANTE, MEDIAS_FRANCE = 8, 3
+MEDIAS_IMPORTANTE, MEDIAS_FRANCE = 8, 3          # Instagram et Facebook : importance qui ne se discute pas
+MEDIAS_THREADS, MEDIAS_THREADS_FRANCE = 5, 2     # Threads, où le rythme est plus soutenu (demande du propriétaire, 25 décembre 2026)
 
 
 def incontestable(it: dict) -> bool:
-    """Seules partent sur les réseaux les nouvelles dont l'importance ne se discute pas (demande du propriétaire, 25 décembre 2026) :
+    """Seules partent sur Instagram et Facebook les nouvelles dont l'importance ne se discute pas (demande du propriétaire, 25 décembre 2026) :
     majeures (note 5), ou importantes (note 4) et confirmées par la presse : huit médias, ou trois si elles concernent la France."""
+    return importante(it, MEDIAS_IMPORTANTE, MEDIAS_FRANCE)
+
+
+def importante(it: dict, medias_monde: int = MEDIAS_THREADS, medias_france: int = MEDIAS_THREADS_FRANCE) -> bool:
+    """Ce qui peut partir sur Threads : la même importance (note 4 au moins), confirmée par un peu moins de médias."""
     from climat_page import concerne_france
     note, medias = it.get("note") or 0, len(it.get("medias") or [])
-    return note >= 5 or note == 4 and medias >= (MEDIAS_FRANCE if concerne_france(it) else MEDIAS_IMPORTANTE)
+    return note >= 5 or note == 4 and medias >= (medias_france if concerne_france(it) else medias_monde)
 
 
 def des_24h(donnees: dict) -> list[dict]:
@@ -331,7 +348,7 @@ def candidates(donnees: dict, etat: dict) -> list[dict]:
     vues = {it["id"] for it in tete}
     suite = [it for it in des_24h(donnees) if it["id"] not in vues]
     for it in tete + suite:
-        if it["id"] in ids or (urls_de(it) & urls) or not incontestable(it) or a.hors_actualite(it.get("titre_fr") or it["titre"]):
+        if it["id"] in ids or (urls_de(it) & urls) or not importante(it) or a.hors_actualite(it.get("titre_fr") or it["titre"]):
             continue
         titre = it.get("titre_fr") or it["titre"]
         if any(meme_affaire(titre, t) for t in vus):
@@ -539,18 +556,6 @@ def generer_images(donnees: dict, generer=None, etat: dict | None = None, crenea
 FEED_EDITION = ROOT / "feed.xml"
 PHOTOS_EDITION = ROOT / "assets" / "social" / "topic-images"
 RUBRIQUE_EDITION = "Scénario du jour"
-MENTIONS_ACTUALITES = (
-    "Toute l’actualité du jour en un seul fil, sur le site.",
-    "Chaque jour, un scénario. Trois suites possibles, chacune avec sa probabilité.",
-    "Chaque jour, la météo de l’actualité\u00a0: tempête, éclaircies ou grand soleil.",
-)
-
-
-def mention_actualites(etat: dict, nom: str) -> str:
-    """Une des phrases, à tour de rôle : le rang de l'actualité dans l'état (par ordre d'arrivée) ne change jamais."""
-    autres = (RUBRIQUE_EDITION, RUBRIQUE_PUB, RUBRIQUE_ANNONCE, RUBRIQUE_CARROUSEL, RUBRIQUE_DECRYPTAGE)
-    ordre = sorted((n for n in etat if etat[n].get("categorie") not in autres), key=lambda n: (etat[n]["vu"], n))
-    return MENTIONS_ACTUALITES[ordre.index(nom) % len(MENTIONS_ACTUALITES)]
 
 
 def lire_edition(feed: Path = FEED_EDITION) -> dict | None:
@@ -606,11 +611,23 @@ def donnees_image_edition(ed: dict) -> tuple[dict, Path | None]:
         photo = None
     contenu = contenu_edition(ed["jour"])
     resume = re.sub(r"\s+", " ", str((contenu.get("enjeu_en_clair") or {}).get("lead") or "")).strip()
-    donnees = {"style": "actu", "title": ed["titre"], "rubrique": RUBRIQUE_EDITION, "tag": matiere_edition(ed["jour"]),
+    donnees = {"style": "actu", "title": ed["titre"], "rubrique": RUBRIQUE_EDITION, "tag": etiquette_edition(ed, contenu),
                "resume": resume, "credit": f"{credit} / Pexels" if credit else "Pexels"}
     if suites_edition(contenu):
         donnees["appel"] = "Trois suites possibles"
     return donnees, photo
+
+
+def etiquette_edition(ed: dict, contenu: dict) -> str:
+    """L'étiquette dorée du scénario : le thème précis de sa question (« Cybersécurité »), sinon sa matière. « Sciences » sert aussi de
+    fourre-tout : on y regarde en plus la phrase d'explication (25 décembre 2026 : un piratage était étiqueté « Sciences »)."""
+    matiere = matiere_edition(ed["jour"])
+    textes = [ed["titre"]] + ([sans_balises((contenu.get("enjeu_en_clair") or {}).get("lead"))] if matiere == "Sciences" else [])
+    for texte in textes:
+        theme = themes.theme_local({"titre_fr": texte})
+        if theme in THEMES_DURABLES:
+            return theme
+    return matiere
 
 
 def suites_edition(contenu: dict) -> list[dict]:
@@ -874,8 +891,9 @@ def mettre_a_jour_etat(etat: dict, images: list[tuple[str, dict, Path]], quand: 
 def fiche_de(it: dict) -> dict:
     """Ce qu'il faut pour écrire l'entrée du flux, gardé avec l'image : la page regroupe et renomme parfois ses actualités
     d'un passage à l'autre (12 décembre) et l'entrée ne doit pas disparaître avec l'ancien identifiant."""
-    texte = (it.get("en_clair") or "").strip()
-    return {"titre": it.get("titre_fr") or it["titre"], "texte": texte,
+    titre = it.get("titre_fr") or it["titre"]
+    return {"titre": titre, "texte": sans_redite(titre, it.get("en_clair") or ""),
+            "phare": incontestable(it), "poids": [it.get("note") or 0, parle_au_public(it)],      # Instagram et Facebook (envoi_buffer.py)
             "categorie": a.DOMAINES.get(it.get("domaine"), ""), "sujet": etiquette_de(it), "lien": a.URL + "#n-" + it["id"],
             "urls": sorted(urls_de(it)), "credit": it.get("image_source") or ""}
 
@@ -898,8 +916,6 @@ def rendre_flux(etat: dict, par_id: dict[str, dict], aujourdhui: str | None = No
         if not fiche or not fichier.exists():
             continue
         titre, texte = fiche["titre"], fiche.get("texte", "")
-        if fiche.get("categorie") not in (RUBRIQUE_EDITION, RUBRIQUE_PUB, RUBRIQUE_ANNONCE, RUBRIQUE_CARROUSEL, RUBRIQUE_DECRYPTAGE):          # une actualité : on annonce que le site en publie désormais
-            texte = f"{texte}\n\n{mention_actualites(etat, nom)}".strip()
         url_image = f"{diff.SITE}assets/social/actualite/{nom}"
         quand = dt.datetime.fromisoformat(e["vu"])
         items.append(

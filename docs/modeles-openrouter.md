@@ -216,6 +216,10 @@ dans `scripts/edition/actualite.py` ; la recherche tourne à chaque passage (env
 
 Gemini (`google/gemini-3.7-flash`, `point_focal.texte_incruste`, demande du propriétaire du 25 décembre 2026) regarde chaque photo de média avant sa publication sur les réseaux (actualités, carrousel, Reel) : titre, bandeau ou logo ajouté = photo écartée, celle d’un autre article du même sujet la remplace. DeepSeek ne lit pas les images.
 
+## Photo du scénario : illustre-t-elle le sujet ? (25 décembre 2026)
+
+Gemini (`google/gemini-3.7-flash`, même modèle que les autres contrôles de photo, `generate_daily_edition.photo_convient`) regarde les photos proposées pour l'aperçu de l'édition, cinq au plus par aperçu, et s'arrête à la première qui convient. Contrôlé sur deux photos : l'écran « Secured » d'un article sur un piratage est refusé, l'usine de l'édition du 26 décembre est acceptée.
+
 ## Photo d'un décès : une seule personne (23 décembre 2026)
 
 Gemini (`google/gemini-3.7-flash`, `point_focal.nombre_de_personnes`) compte les personnes sur les photos des seuls décès publiés

@@ -66,7 +66,34 @@ class EnvoiTest(unittest.TestCase):
         self.assertEqual(etat["envois"]["a"]["quand"], heure)
         self.assertIn("threads", etat["erreurs"][0])
 
-    def test_deux_publications_par_jour_sur_instagram_et_facebook_threads_garde_tout(self):
+    def test_une_actualite_a_12_h_30_et_une_a_17_h_30_sur_instagram_et_facebook(self):
+        dix, quinze = (dt.datetime(2026, 12, 24, h, tzinfo=dt.timezone.utc) for h in (9, 14))
+        titres = {"a": "Pluies diluviennes à Kinshasa", "b": "Trêve commerciale entre Pékin et Washington", "c": "Séisme majeur au Chili", "d": "Vol de fichiers de journalistes", "e": "Cuba attend une décision américaine"}
+        fiches = {k: {"creneau": "matin", "rang": n, "phare": k != "c", "poids": [5 if k == "d" else 4, 20 - n], "sujet": "Chine" if k in "ab" else ""}
+                  for n, k in enumerate(titres)}
+        fiches["s"] = {"creneau": "edition"}
+        liste = [{**self.entree(f"reseaux-{k}", self.MATIN), "titre": t} for k, t in titres.items()]
+        liste.append({**self.entree("reseaux-s", self.MATIN), "categorie": b.EDITION, "titre": "Journalistes : que devient le vol de fichiers ?"})
+        etat, faux = {"depuis": self.MATIN.isoformat()}, FauxBuffer()
+        b.envoyer(etat, liste, faux, self.MATIN, fiches)
+        self.assertFalse(any("#" in g for g in etat["envois"]))                    # trop tôt : on attend le passage de 10 h
+        b.envoyer(etat, liste, faux, dix, fiches)
+        b.envoyer(etat, liste, faux, quinze, fiches)
+        b.envoyer(etat, liste, faux, quinze, fiches)
+        choisies = {g: f for g, f in etat["envois"].items() if "#" in g}
+        self.assertEqual({g.split("#")[0]: f["quand"][11:16] for g, f in choisies.items()}, {"reseaux-a": "11:30", "reseaux-e": "16:30"})      # d : le scénario ; b : même sujet
+        self.assertTrue(all(set(f["reseaux"]) == {"facebook", "instagram"} for f in choisies.values()))
+        self.assertEqual(sum(r == "instagram" for r, _ in faux.partis), 3)
+
+    def test_jamais_plus_de_dix_publications_en_attente(self):
+        etat, faux = {"depuis": self.MATIN.isoformat()}, FauxBuffer()
+        liste = [self.entree(f"reseaux-{n}", self.MATIN) for n in range(14)]
+        fiches = {str(n): {"creneau": "matin", "rang": n} for n in range(14)}
+        self.assertEqual(b.envoyer(etat, liste, faux, self.MATIN, fiches), 10)
+        self.assertEqual(b.envoyer(etat, liste, faux, self.MATIN, fiches), 0)
+        self.assertEqual(b.envoyer(etat, liste, faux, self.MATIN + dt.timedelta(hours=5), fiches), 4)
+
+    def test_threads_garde_tout(self):
         jeudi, vendredi = dt.date(2026, 12, 24), dt.date(2026, 12, 25)
         for fiche in ({"creneau": "soir", "rang": 0}, {"creneau": "matin", "rang": 1}, {"creneau": "decryptage"}):
             self.assertEqual(b.reseaux_de(fiche, jeudi), ("threads",))

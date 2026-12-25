@@ -20,6 +20,7 @@ import datetime as dt
 import email.utils
 import json
 import os
+import re
 import sys
 import time
 import urllib.request
@@ -28,6 +29,7 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "scripts" / "edition"))
 FLUX = ROOT / "feed-reseaux.xml"
 ETAT = ROOT / "data" / "buffer.json"
 FICHES = ROOT / "data" / "reseaux.json"
@@ -35,9 +37,13 @@ EDITION = "Scénario du jour"
 CARROUSEL = ROOT / "carrousel.json"
 SITE = "https://lesscenarios.fr/"
 PARIS = ZoneInfo("Europe/Paris")
+VITRINE = [(12, 30), (17, 30)]                   # Instagram et Facebook : une actualité à chacune de ces heures (programme validé par le propriétaire, 25 décembre 2026)
+AVANCE = dt.timedelta(hours=3)                   # choisie au dernier passage avant l'heure, parmi tout ce qui est arrivé depuis le matin
+ATTENTE_MAX = 10                                 # offre gratuite de Buffer : dix publications en attente par réseau
+QUOTA_BAS = 300                                  # et 3 000 appels sur trente jours : alerte quand il en reste moins
 HEURES = [(9, 0), (10, 0), (11, 0), (12, 0), (13, 0), (14, 0), (15, 0), (15, 30), (16, 0), (17, 0), (18, 0), (19, 7), (20, 0),
           (21, 0), (22, 0)]      # édition, 11 actualités, météo et décryptage doivent tenir
-DEMI_HEURES = [(h, 30) for h in range(9, 23) if (h, 30) not in HEURES and h != 19]      # Threads seul (19 h 30 : le Reel)
+DEMI_HEURES = [(h, 30) for h in range(9, 23) if (h, 30) not in HEURES + VITRINE and h != 19]      # Threads seul (19 h 30 : le Reel)
 HEURE_EDITION = [(9, 0)]                                 # le scénario du jour, sur les trois réseaux (demande du propriétaire, 25 décembre 2026 ; midi la veille)
 JOURS_REEL = (0, 2, 4)                           # lundi, mercredi, vendredi : la météo y est en vidéo, le carrousel va sur Threads
 MARGE = dt.timedelta(minutes=5)
@@ -101,12 +107,24 @@ def images(e: dict) -> list[Path]:
 
 
 def reseaux_de(fiche: dict, jour: dt.date) -> tuple[str, ...]:
-    """Les réseaux où va une entrée. Threads reçoit tout ; Instagram et Facebook, deux publications par jour pour ne pas lasser les
-    abonnés (accord du propriétaire, 24 décembre 2026) : le scénario à 9 h, la météo le soir. Une annonce s'y ajoute parfois."""
+    """Les réseaux où va une entrée. Threads reçoit tout ; Instagram et Facebook, trois ou quatre publications par jour : le scénario à
+    9 h, la météo le soir, et une ou deux actualités (`vitrine`) entre les deux (accord du
+    propriétaire, 25 décembre 2026). Une annonce s'y ajoute parfois."""
     meteo = str(fiche.get("id", "")).startswith("meteo-")
     if "rang" in fiche or fiche.get("creneau") == "decryptage" or (meteo and jour.weekday() in JOURS_REEL):
         return ("threads",)
     return RESEAUX
+
+
+def heure_threads(maintenant: dt.datetime, envois: dict) -> str | None:
+    """Pour Threads seul : la première heure libre à une heure au moins des autres publications ; à défaut, la première heure libre
+    (« il ne faut pas lasser », 25 décembre 2026). 19 h 07 reste réservée à la météo."""
+    prises = {f["quand"] for f in envois.values() if "threads" in f["reseaux"]}
+    instants = [dt.datetime.fromisoformat(q.replace("Z", "+00:00")) for q in prises]
+    libres = sorted(h for h in HEURES + DEMI_HEURES if h != (19, 7))
+    local = maintenant.astimezone(PARIS)
+    loin = [(h, m) for h, m in libres if all(abs(local.replace(hour=h, minute=m, second=0, microsecond=0) - i) >= dt.timedelta(hours=1) for i in instants)]
+    return prochaine_heure(maintenant, prises, loin) or prochaine_heure(maintenant, prises, libres)
 
 
 def prochaine_heure(maintenant: dt.datetime, prises: set[str], heures: list = HEURES) -> str | None:
@@ -123,10 +141,15 @@ def prochaine_heure(maintenant: dt.datetime, prises: set[str], heures: list = HE
 class Buffer:
     def __init__(self, cle: str):
         self.cle = cle
+        self.reste = None                        # appels encore permis sur trente jours, lu dans chaque réponse
+        self._canaux = None
 
     def _appel(self, url: str, donnees: bytes, entetes: dict) -> dict:
         r = urllib.request.Request(url, data=donnees, headers={"Authorization": f"Bearer {self.cle}", "User-Agent": "ScenarioBot/1.0", **entetes})
         with urllib.request.urlopen(r, timeout=180) as f:
+            for ligne in f.headers.get_all("RateLimit") or []:
+                trouve = re.search(r'"30d";\s*r=(\d+)', ligne)
+                self.reste = int(trouve.group(1)) if trouve else self.reste
             return json.load(f)
 
     def graphql(self, requete: str, variables: dict | None = None) -> dict:
@@ -136,6 +159,11 @@ class Buffer:
         return rep["data"]
 
     def canaux(self) -> tuple[str, dict[str, str]]:
+        """L'organisation et les réseaux connectés, demandés une seule fois par passage (chaque appel compte dans le quota)."""
+        self._canaux = self._canaux or self._lire_canaux()
+        return self._canaux
+
+    def _lire_canaux(self) -> tuple[str, dict[str, str]]:
         org = self.graphql("query { account { organizations { id } } }")["account"]["organizations"][0]["id"]
         liste = self.graphql("query C($input: ChannelsInput!) { channels(input: $input) { id service isDisconnected } }",
                              {"input": {"organizationId": org}})["channels"]
@@ -193,6 +221,35 @@ def retirer(etat: dict, guids: list[str], buffer, maintenant: dt.datetime, rempl
     return n
 
 
+def vitrine(envois: dict, liste: list[dict], fiches: dict, maintenant: dt.datetime) -> list[dict]:
+    """Les actualités du jour pour Instagram et Facebook : à chaque heure de VITRINE, la plus importante de celles déjà envoyées à Threads.
+    Jamais deux fois la même, jamais deux sur le même sujet, jamais celui du scénario ; sans nouvelle indiscutable, rien ne part."""
+    from reseaux import meme_affaire
+    local = maintenant.astimezone(PARIS)
+    fiche_de = lambda e: fiches.get(e["guid"].removeprefix("reseaux-"), {})
+    par_guid = {e["guid"]: e for e in liste}
+    scenario = [e["titre"] for e in liste if e["categorie"] == EDITION]
+    choix, prises = [], []
+    for h, m in VITRINE:
+        heure = local.replace(hour=h, minute=m, second=0, microsecond=0)
+        quand, suffixe = heure.astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), f"#{local:%Y-%m-%d}-{h}h{m}"
+        deja = next((g for g in envois if g.endswith(suffixe)), None)
+        if deja:                                             # déjà choisie : elle ne revient ici que pour un réseau qui l'a refusée
+            e = par_guid.get(deja.removesuffix(suffixe))
+        elif MARGE <= heure - local <= AVANCE:
+            libres = [e for e in liste if fiche_de(e).get("phare") and e["quand"].astimezone(PARIS).date() == local.date()
+                      and not any(e["guid"] == p["guid"] or fiche_de(e).get("sujet") and fiche_de(e).get("sujet") == fiche_de(p).get("sujet")
+                                  or meme_affaire(e["titre"], p["titre"]) for p in prises)
+                      and not any(meme_affaire(e["titre"], t) for t in scenario)]
+            e = max(libres, key=lambda e: fiche_de(e).get("poids") or [0, 0], default=None)
+        else:
+            continue
+        if e:
+            prises.append(e)
+            choix.append({**e, "guid": e["guid"] + suffixe, "fixe": quand})
+    return choix
+
+
 def envoyer(etat: dict, liste: list[dict], buffer, maintenant: dt.datetime, fiches: dict | None = None) -> int:
     """Programme ce qui ne l'est pas encore. Un réseau refusé est retenté au passage suivant ; l'heure n'est retenue qu'après un
     envoi réussi, et un réseau déconnecté ne retient rien. Les soucis sont notés dans « erreurs ». Renvoie le nombre d'envois."""
@@ -201,8 +258,11 @@ def envoyer(etat: dict, liste: list[dict], buffer, maintenant: dt.datetime, fich
     etat.setdefault("depuis", depuis.isoformat())
     envois = etat.setdefault("envois", {})
     etat["erreurs"] = []
-    fiche_de = lambda e: (fiches or {}).get(e["guid"].removeprefix("reseaux-"), {})
-    permis = {e["guid"]: reseaux_de(fiche_de(e), jour) for e in liste}
+    fiche_de = lambda e: (fiches or {}).get(e["guid"].removeprefix("reseaux-").split("#")[0], {})
+    liste = liste + vitrine(envois, liste, fiches or {}, maintenant)
+    permis = {e["guid"]: RESEAUX_REEL if e.get("fixe") else reseaux_de(fiche_de(e), jour) for e in liste}
+    en_attente = lambda r: sum(1 for f in envois.values() if f["reseaux"].get(r, "retirée") != "retirée"
+                               and dt.datetime.fromisoformat(f["quand"].replace("Z", "+00:00")) > maintenant)
     nouvelles = [e for e in liste if e["quand"] >= depuis and e["quand"].astimezone(PARIS).date() == jour
                  and any(r not in envois.get(e["guid"], {}).get("reseaux", {}) for r in permis[e["guid"]])]
     nouvelles.sort(key=lambda e: (len(permis[e["guid"]]) == 1, e["quand"], fiche_de(e).get("rang", 0)))      # d'abord ce qui va partout
@@ -213,14 +273,17 @@ def envoyer(etat: dict, liste: list[dict], buffer, maintenant: dt.datetime, fich
     for e in nouvelles:
         fiche = envois.get(e["guid"], {})
         partis = dict(fiche.get("reseaux", {}))
-        manquants = [r for r in canaux if r in permis[e["guid"]] and r not in partis]
+        manquants = [r for r in canaux if r in permis[e["guid"]] and r not in partis
+                      and en_attente(r) < ATTENTE_MAX]          # au-delà, Buffer refuse : l'entrée attend le passage suivant
         if not manquants:
             continue
-        quand = fiche.get("quand")
+        quand = fiche.get("quand") or e.get("fixe")
         if not quand or dt.datetime.fromisoformat(quand.replace("Z", "+00:00")) - maintenant < MARGE:
             prises = {f["quand"] for f in envois.values()}
-            quand = (prochaine_heure(maintenant, prises, HEURE_EDITION) if e["categorie"] == EDITION else None) or prochaine_heure(maintenant, prises,
-                                    HEURES if len(permis[e["guid"]]) > 1 else sorted(HEURES + DEMI_HEURES))
+            if len(permis[e["guid"]]) == 1:
+                quand = heure_threads(maintenant, envois)
+            else:
+                quand = (prochaine_heure(maintenant, prises, HEURE_EDITION) if e["categorie"] == EDITION else None) or prochaine_heure(maintenant, prises)
         fichiers = images(e)
         if not quand or not fichiers:
             erreurs.append(f"non envoyée ({'plus d’heure libre' if not quand else 'image absente'}) : {e['titre']}"[:200])
@@ -315,6 +378,10 @@ def main() -> int:
             print(f"Buffer : {envoyer(etat, entrees(FLUX.read_text(encoding='utf-8')), buffer, maintenant, json.loads(FICHES.read_text(encoding='utf-8')))} envoi(s) programmé(s)")
             minuit = maintenant.astimezone(PARIS).replace(hour=0, minute=0, second=0)
             suivre(etat, buffer.publications(buffer.canaux()[0], minuit), maintenant)
+            if buffer.reste is not None:
+                etat["quota"] = buffer.reste
+                if buffer.reste < QUOTA_BAS:
+                    etat["erreurs"].append(f"quota Buffer : plus que {buffer.reste} appels sur trente jours")
         else:
             reseaux = sorted(buffer.canaux()[1])
             if (etat.get("verification") or {}).get("reseaux") != reseaux:        # pas de commit à chaque passage
