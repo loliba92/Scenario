@@ -1,7 +1,313 @@
 {
  "version": 2,
- "maj": "2026-12-24",
+ "maj": "2026-12-25",
  "questions": [
+  {
+   "jour": "2026-12-25",
+   "src": "la-justice-neerlandaise-ordonne-a-meta-de-suspendre-la-vente",
+   "n": 1,
+   "s": "La justice néerlandaise et Meta",
+   "q": "Quel produit Meta doit-elle cesser de vendre selon la justice néerlandaise ?",
+   "c": [
+    "Des casques de réalité virtuelle",
+    "Des lunettes connectées",
+    "Des montres intelligentes",
+    "Des écouteurs sans fil"
+   ],
+   "b": 1,
+   "x": "La justice néerlandaise a ordonné à Meta de suspendre la vente de ses lunettes connectées.",
+   "lien": "actualite.html#n-la-justice-neerlandaise-ordonne-a-meta-de-suspendre-la-vente",
+   "date_fait": "2026-12-25"
+  },
+  {
+   "jour": "2026-12-25",
+   "src": "pope-prays-for-peace-of-christmas-as-ukraine-and-russia-truc",
+   "n": 1,
+   "s": "Le pape et la trêve de Noël en Ukraine",
+   "q": "Pour quoi le pape a-t-il prié à l’occasion de la trêve de Noël ?",
+   "c": [
+    "Pour la fin de la pandémie",
+    "Pour la paix de Noël",
+    "Pour les victimes d’inondations",
+    "Pour l’unité des chrétiens"
+   ],
+   "b": 1,
+   "x": "Le pape a prié pour la paix de Noël alors qu’une trêve de 48 heures entre l’Ukraine et la Russie tenait.",
+   "lien": "actualite.html#n-pope-prays-for-peace-of-christmas-as-ukraine-and-russia-truc",
+   "date_fait": "2026-12-25"
+  },
+  {
+   "jour": "2026-12-25",
+   "src": "holiday-travel-faces-major-chaos-and-temporary-ceasefire-beg",
+   "n": 1,
+   "s": "Tempête hivernale et trêve en Ukraine",
+   "q": "Quel phénomène a retardé des milliers de vols sur la côte Est des États-Unis ?",
+   "c": [
+    "Un ouragan",
+    "Une tempête hivernale",
+    "Une canicule",
+    "Un tremblement de terre"
+   ],
+   "b": 1,
+   "x": "Une tempête hivernale a retardé des milliers de vols sur la côte Est des États-Unis.",
+   "lien": "actualite.html#n-holiday-travel-faces-major-chaos-and-temporary-ceasefire-beg",
+   "date_fait": "2026-12-25"
+  },
+  {
+   "jour": "2026-12-25",
+   "src": "holiday-travel-faces-major-chaos-and-temporary-ceasefire-beg",
+   "n": 2,
+   "s": "Tempête hivernale et trêve en Ukraine",
+   "q": "Quel fleuve traversant Kyiv est visé par des attaques russes ?",
+   "c": [
+    "Le Danube",
+    "Le Dniepr",
+    "La Volga",
+    "Le Don"
+   ],
+   "b": 1,
+   "x": "Le Dniepr est le fleuve qui traverse Kyiv, ciblé par des attaques russes.",
+   "lien": "actualite.html#n-holiday-travel-faces-major-chaos-and-temporary-ceasefire-beg",
+   "date_fait": "2026-12-25"
+  },
+  {
+   "jour": "2026-12-25",
+   "src": "holiday-travel-faces-major-chaos-and-temporary-ceasefire-beg",
+   "n": 3,
+   "s": "Tempête hivernale et trêve en Ukraine",
+   "q": "Quel président américain a négocié les cessez-le-feu de Noël ?",
+   "c": [
+    "Joe Biden",
+    "Donald Trump",
+    "Barack Obama",
+    "George W. Bush"
+   ],
+   "b": 1,
+   "x": "Donald Trump a négocié les cessez-le-feu de Noël entre la Russie et l’Ukraine.",
+   "lien": "actualite.html#n-holiday-travel-faces-major-chaos-and-temporary-ceasefire-beg",
+   "date_fait": "2026-12-25"
+  },
+  {
+   "jour": "2026-12-25",
+   "src": "ukraine-allies-call-for-longer-ceasefire-as-residents-make-t",
+   "n": 2,
+   "s": "L’Ukraine et ses alliés appellent à une trêve plus longue",
+   "q": "Quel président ukrainien appelle à une trêve plus longue ?",
+   "c": [
+    "Petro Porochenko",
+    "Volodymyr Zelensky",
+    "Viktor Ianoukovytch",
+    "Leonid Kravtchouk"
+   ],
+   "b": 1,
+   "x": "Volodymyr Zelensky est le président ukrainien qui appelle à une trêve plus longue.",
+   "lien": "actualite.html#n-ukraine-allies-call-for-longer-ceasefire-as-residents-make-t",
+   "date_fait": "2026-12-25"
+  },
+  {
+   "jour": "2026-12-25",
+   "src": "ukraine-allies-call-for-longer-ceasefire-as-residents-make-t",
+   "n": 3,
+   "s": "L’Ukraine et ses alliés appellent à une trêve plus longue",
+   "q": "Quelle institution européenne est mentionnée comme alliée de l’Ukraine ?",
+   "c": [
+    "L’OTAN",
+    "L’Union européenne",
+    "L’ONU",
+    "Le FMI"
+   ],
+   "b": 1,
+   "x": "L’Union européenne est l’institution alliée de l’Ukraine qui appelle à une trêve plus longue.",
+   "lien": "actualite.html#n-ukraine-allies-call-for-longer-ceasefire-as-residents-make-t",
+   "date_fait": "2026-12-25"
+  },
+  {
+   "jour": "2026-12-25",
+   "src": "emmanuel-macron-annonce-que-le-rasonque-nouveau-traitement-c",
+   "n": 2,
+   "s": "Annonce d’un nouveau traitement contre le cancer du pancréas",
+   "q": "Quel président a annoncé la disponibilité du Rasonque ?",
+   "c": [
+    "Joe Biden",
+    "Emmanuel Macron",
+    "Olaf Scholz",
+    "Justin Trudeau"
+   ],
+   "b": 1,
+   "x": "Emmanuel Macron a annoncé que le Rasonque pourrait être disponible dès janvier.",
+   "lien": "actualite.html#n-emmanuel-macron-annonce-que-le-rasonque-nouveau-traitement-c",
+   "date_fait": "2026-12-24"
+  },
+  {
+   "jour": "2026-12-25",
+   "src": "emmanuel-macron-annonce-que-le-rasonque-nouveau-traitement-c",
+   "n": 3,
+   "s": "Annonce d’un nouveau traitement contre le cancer du pancréas",
+   "q": "Quelle institution européenne a autorisé le daraxonrasib en novembre ?",
+   "c": [
+    "L’OMS",
+    "L’Union européenne",
+    "L’ONU",
+    "L’OTAN"
+   ],
+   "b": 1,
+   "x": "Le daraxonrasib était autorisé depuis la mi-novembre dans l’Union européenne.",
+   "lien": "actualite.html#n-emmanuel-macron-annonce-que-le-rasonque-nouveau-traitement-c",
+   "date_fait": "2026-12-24"
+  },
+  {
+   "jour": "2026-12-25",
+   "src": "le-cessez-le-feu-de-noel-entre-la-russie-et-l-ukraine-global",
+   "n": 2,
+   "s": "Cessez-le-feu de Noël entre la Russie et l’Ukraine",
+   "q": "Quel président ukrainien a affirmé que la trêve était globalement calme ?",
+   "c": [
+    "Petro Porochenko",
+    "Volodymyr Zelensky",
+    "Viktor Ianoukovytch",
+    "Leonid Kravtchouk"
+   ],
+   "b": 1,
+   "x": "Volodymyr Zelensky a fait état d’une situation globalement calme lors de la trêve.",
+   "lien": "actualite.html#n-le-cessez-le-feu-de-noel-entre-la-russie-et-l-ukraine-global",
+   "date_fait": "2026-12-25"
+  },
+  {
+   "jour": "2026-12-25",
+   "src": "le-cessez-le-feu-de-noel-entre-la-russie-et-l-ukraine-global",
+   "n": 3,
+   "s": "Cessez-le-feu de Noël entre la Russie et l’Ukraine",
+   "q": "Quel président russe a affirmé que la trêve était respectée par les deux parties ?",
+   "c": [
+    "Dmitri Medvedev",
+    "Vladimir Poutine",
+    "Mikhaïl Gorbatchev",
+    "Boris Eltsine"
+   ],
+   "b": 1,
+   "x": "Vladimir Poutine a affirmé que la trêve était respectée par les deux parties.",
+   "lien": "actualite.html#n-le-cessez-le-feu-de-noel-entre-la-russie-et-l-ukraine-global",
+   "date_fait": "2026-12-25"
+  },
+  {
+   "jour": "2026-12-25",
+   "src": "la-treve-de-noel-est-entree-en-vigueur-dans-une-ukraine-epui",
+   "n": 1,
+   "s": "La trêve de Noël en Ukraine",
+   "q": "Quel pays a négocié le cessez-le-feu de 48 heures pour Noël en Ukraine ?",
+   "c": [
+    "La France",
+    "Les États-Unis",
+    "L’Allemagne",
+    "La Chine"
+   ],
+   "b": 1,
+   "x": "Le cessez-le-feu de 48 heures pour Noël en Ukraine a été négocié par les États-Unis.",
+   "lien": "actualite.html#n-la-treve-de-noel-est-entree-en-vigueur-dans-une-ukraine-epui",
+   "date_fait": "2026-12-25"
+  },
+  {
+   "jour": "2026-12-25",
+   "src": "senegal-l-ofnac-ouvre-une-enquete-anti-corruption-apres-des-",
+   "n": 2,
+   "s": "L’enquête de l’Ofnac visant Ousmane Sonko",
+   "q": "Quelle fonction Ousmane Sonko occupait-il au moment des faits présumés de corruption ?",
+   "c": [
+    "Président de la République",
+    "Premier ministre",
+    "Ministre de la Justice",
+    "Maire de Dakar"
+   ],
+   "b": 1,
+   "x": "Ousmane Sonko était Premier ministre lorsqu’il aurait refusé une proposition d’argent pour faire passer des lois.",
+   "lien": "actualite.html#n-senegal-l-ofnac-ouvre-une-enquete-anti-corruption-apres-des-",
+   "date_fait": "2026-12-25"
+  },
+  {
+   "jour": "2026-12-25",
+   "src": "en-republique-democratique-du-congo-les-abords-dangereusemen",
+   "n": 1,
+   "s": "La pollution radioactive près des mines de cobalt en RDC",
+   "q": "Quel pays est concerné par la pollution radioactive liée aux mines de cobalt ?",
+   "c": [
+    "La Zambie",
+    "La République démocratique du Congo",
+    "L’Angola",
+    "Le Nigeria"
+   ],
+   "b": 1,
+   "x": "La République démocratique du Congo est le pays où une pollution radioactive majeure liée à l’activité minière a été attestée.",
+   "lien": "actualite.html#n-en-republique-democratique-du-congo-les-abords-dangereusemen",
+   "date_fait": "2026-12-24"
+  },
+  {
+   "jour": "2026-12-25",
+   "src": "en-republique-democratique-du-congo-les-abords-dangereusemen",
+   "n": 2,
+   "s": "La pollution radioactive près des mines de cobalt en RDC",
+   "q": "Quels investisseurs cherchent à reprendre pied dans le secteur minier congolais ?",
+   "c": [
+    "Les investisseurs chinois",
+    "Les investisseurs américains",
+    "Les investisseurs russes",
+    "Les investisseurs européens"
+   ],
+   "b": 1,
+   "x": "Après avoir largement déserté le secteur minier congolais, les investisseurs américains cherchent à reprendre pied.",
+   "lien": "actualite.html#n-en-republique-democratique-du-congo-les-abords-dangereusemen",
+   "date_fait": "2026-12-24"
+  },
+  {
+   "jour": "2026-12-25",
+   "src": "en-republique-democratique-du-congo-les-abords-dangereusemen",
+   "n": 3,
+   "s": "La pollution radioactive près des mines de cobalt en RDC",
+   "q": "Quel métal est principalement extrait avec le cobalt dans les mines congolaises ?",
+   "c": [
+    "L’or",
+    "Le cuivre",
+    "Le fer",
+    "L’uranium"
+   ],
+   "b": 1,
+   "x": "La RDC est l’un des principaux réservoirs mondiaux de cuivre et de cobalt.",
+   "lien": "actualite.html#n-en-republique-democratique-du-congo-les-abords-dangereusemen",
+   "date_fait": "2026-12-24"
+  },
+  {
+   "jour": "2026-12-25",
+   "src": "un-cadeau-de-noel-pour-les-escrocs-2-7-millions-d-amendes-fr",
+   "n": 2,
+   "s": "La fuite de données sur Amendes.gouv.fr",
+   "q": "Quel type de données sensibles a été publié avec les amendes sur le forum pirate ?",
+   "c": [
+    "Des mots de passe",
+    "Des données de cartes bancaires",
+    "Des numéros de sécurité sociale",
+    "Des adresses personnelles"
+   ],
+   "b": 1,
+   "x": "Les fichiers contiennent des données de cartes bancaires, partiellement masquées.",
+   "lien": "actualite.html#n-un-cadeau-de-noel-pour-les-escrocs-2-7-millions-d-amendes-fr",
+   "date_fait": "2026-12-25"
+  },
+  {
+   "jour": "2026-12-25",
+   "src": "jo-2030-le-premier-poste-d-emissions-de-co-des-grands-evenem",
+   "n": 1,
+   "s": "Les émissions de CO₂ des grands événements sportifs",
+   "q": "Quel secteur est désormais le premier poste d’émissions de CO₂ des grands événements sportifs ?",
+   "c": [
+    "La construction des édifices",
+    "Les transports",
+    "Le marketing",
+    "La restauration"
+   ],
+   "b": 2,
+   "x": "Selon l’ingénieur, le premier poste d’émissions de CO₂ des grands événements sportifs est le marketing.",
+   "lien": "actualite.html#n-jo-2030-le-premier-poste-d-emissions-de-co-des-grands-evenem",
+   "date_fait": "2026-12-24"
+  },
   {
    "jour": "2026-12-24",
    "src": "bethlehem-celebrates-christmas-with-hopes-for-post-war-turna",
@@ -5186,6 +5492,22 @@
   "serbie-les-habitants-de-bari-s-organisent-pour-reconstruire-": "2026-12-24",
   "liban-l-onu-amenage-le-retrait-des-casques-bleus-sans-tranch": "2026-12-24",
   "china-unveils-plans-for-key-moon-missions-in-2027-including-": "2026-12-24",
-  "emirati-royal-exits-trump-crypto-venture-ahead-of-looming-de": "2026-12-24"
+  "emirati-royal-exits-trump-crypto-venture-ahead-of-looming-de": "2026-12-24",
+  "la-justice-neerlandaise-ordonne-a-meta-de-suspendre-la-vente": "2026-12-25",
+  "pope-prays-for-peace-of-christmas-as-ukraine-and-russia-truc": "2026-12-25",
+  "ukraine-debut-de-la-treve-de-noel-apres-une-journee-de-frapp": "2026-12-25",
+  "holiday-travel-faces-major-chaos-and-temporary-ceasefire-beg": "2026-12-25",
+  "ukraine-allies-call-for-longer-ceasefire-as-residents-make-t": "2026-12-25",
+  "trump-dit-qu-il-decidera-dans-les-prochaines-semaines-d-une-": "2026-12-25",
+  "us-and-china-agree-to-extend-trade-truce-by-six-months": "2026-12-25",
+  "el-ni-o-au-perou-61-morts-dans-une-nouvelle-coulee-de-boue-d": "2026-12-25",
+  "emmanuel-macron-annonce-que-le-rasonque-nouveau-traitement-c": "2026-12-25",
+  "le-cessez-le-feu-de-noel-entre-la-russie-et-l-ukraine-global": "2026-12-25",
+  "la-treve-de-noel-est-entree-en-vigueur-dans-une-ukraine-epui": "2026-12-25",
+  "senegal-l-ofnac-ouvre-une-enquete-anti-corruption-apres-des-": "2026-12-25",
+  "en-republique-democratique-du-congo-les-abords-dangereusemen": "2026-12-25",
+  "un-cadeau-de-noel-pour-les-escrocs-2-7-millions-d-amendes-fr": "2026-12-25",
+  "alors-qu-anthropic-restreint-l-acces-a-claude-mistral-ouvre-": "2026-12-25",
+  "jo-2030-le-premier-poste-d-emissions-de-co-des-grands-evenem": "2026-12-25"
  }
 }

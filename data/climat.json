@@ -545,7 +545,7 @@
   "2026-12-23": {
    "score": 35,
    "etiquette": "Prudence",
-   "nb": 51,
+   "nb": 50,
    "cote": "off",
    "facteurs": [
     {
@@ -585,9 +585,9 @@
    "variation": 23
   },
   "2026-12-24": {
-   "score": 28,
+   "score": 32,
    "etiquette": "Prudence",
-   "nb": 96,
+   "nb": 95,
    "cote": "off",
    "facteurs": [
     {
@@ -595,33 +595,75 @@
      "titre": "Kiev frappée par la Russie avant une trêve de Noël",
      "sens": "off",
      "facteur": "avis du modèle",
-     "part": 7
+     "part": 8
+    },
+    {
+     "id": "au-pakistan-un-attentat-suicide-fait-au-moins-27-morts-dans-",
+     "titre": "Au Pakistan, un attentat-suicide dans le Nord-Est fait au moins 27 morts",
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "part": 6
+    },
+    {
+     "id": "pantin-l-un-des-deux-bebes-defenestre-est-mort-le-mis-en-cau",
+     "titre": "Un bébé de 3 mois tué, sa jumelle entre la vie et la mort après une défenestration à Pantin",
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "part": 5
+    }
+   ],
+   "cotes": {
+    "off": [
+     "Kiev frappée par la Russie avant une trêve de Noël",
+     "Au Pakistan, un attentat-suicide dans le Nord-Est fait au moins 27 morts",
+     "Un bébé de 3 mois tué, sa jumelle entre la vie et la mort après une défenestration à Pantin"
+    ],
+    "on": [
+     "Les prix du pétrole chutent après que Trump a exclu une action militaire immédiate contre l'Iran",
+     "EDF et Orano sécurisent l’approvisionnement du parc nucléaire français jusqu’en 2040",
+     "Droits de douane : la Chine et les États-Unis prolongent leur trêve commerciale jusqu'au 10 juillet"
+    ]
+   },
+   "variation": -3
+  },
+  "2026-12-25": {
+   "score": 25,
+   "etiquette": "Prudence",
+   "nb": 97,
+   "cote": "off",
+   "facteurs": [
+    {
+     "id": "russian-strikes-kill-at-least-20-across-ukraine-before-chris",
+     "titre": "Kiev frappée par la Russie avant une trêve de Noël",
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "part": 6
     },
     {
      "id": "serbie-apres-les-explosions-moscou-et-les-occidentaux-en-riv",
      "titre": "Serbie : les habitants de Barić s’organisent après l’explosion dévastatrice",
      "sens": "off",
      "facteur": "avis du modèle",
-     "part": 5
+     "part": 4
     },
     {
-     "id": "drone-strike-in-iraq-kills-at-least-four-as-iran-hits-kuwait",
-     "titre": "Une frappe de drone en Irak tue au moins quatre personnes alors que l'Iran frappe une base au Koweït",
+     "id": "trump-dit-qu-il-decidera-dans-les-prochaines-semaines-d-une-",
+     "titre": "Trump dit qu'il décidera dans les prochaines semaines d'une intervention militaire contre Cuba",
      "sens": "off",
      "facteur": "avis du modèle",
-     "part": 3
+     "part": 4
     }
    ],
    "cotes": {
     "off": [
      "Kiev frappée par la Russie avant une trêve de Noël",
      "Serbie : les habitants de Barić s’organisent après l’explosion dévastatrice",
-     "Une frappe de drone en Irak tue au moins quatre personnes alors que l'Iran frappe une base au Koweït"
+     "Trump dit qu'il décidera dans les prochaines semaines d'une intervention militaire contre Cuba"
     ],
     "on": [
      "Les prix du pétrole chutent après que Trump a exclu une action militaire immédiate contre l'Iran",
-     "Emmanuel Macron annonce que le Rasonque, nouveau traitement contre le cancer du pancréas, pourrait être disponible \"dès janvier\"",
-     "EDF et Orano sécurisent l’approvisionnement du parc nucléaire français jusqu’en 2040"
+     "Droits de douane : la Chine et les États-Unis prolongent leur trêve commerciale jusqu'au 10 juillet",
+     "La diplomate guyanienne Catherine Pollard nommée secrétaire générale par intérim de l'ONU"
     ]
    },
    "variation": -7
