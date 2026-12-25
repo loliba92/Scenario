@@ -1145,6 +1145,12 @@
     .nw-une .nw-rang{ width:34px; height:34px; font-size:1.2rem; } .nw-meta .nw-imp{ font-size:.56rem; gap:4px; } }
   @media (max-width:400px){ .nw-meta .nw-tag, .nw-meta .nw-new{ font-size:.58rem; letter-spacing:.02em; } .nw-meta .nw-rang{ width:28px; height:28px; font-size:.95rem; } }
 
+  .fil-leg{ position:sticky; top:0; z-index:20; background:var(--ink); border-bottom:1px solid var(--hairline,rgba(255,255,255,.1)); }
+  .fil-leg ul{ max-width:760px; display:flex; justify-content:space-between; gap:4px; margin:0; padding:7px 0; list-style:none; }
+  .fil-leg li{ display:flex; align-items:center; gap:7px; margin:0; font:500 .82rem/1.2 Inter,system-ui,sans-serif; color:var(--paper); white-space:nowrap; }
+  .fil-leg li span{ font-size:1.15rem; line-height:1.2; }
+  .fl{ scroll-margin-top:64px; }
+  @media (max-width:699px){ .fil-leg li{ flex-direction:column; gap:2px; font-size:.72rem; } }
   .fil .fl.fl-maison{ border:1.5px solid var(--gold); border-radius:14px; padding:12px; margin:14px 0; background:rgba(207,157,76,.07); }
   .fil .fl-maison .fl-a{ padding:0; }
   .fil .fl-sign{ margin:0 0 8px; color:var(--gold); font:600 .72rem/1.2 Inter,system-ui,sans-serif; letter-spacing:.08em; text-transform:uppercase; }
@@ -1215,6 +1221,7 @@
 </nav>
 
 <main id="contenu" class="fil">
+<div class="fil-leg"><div class="wrap"><ul aria-label="Ce que disent les icônes"><li><span aria-hidden="true">⛈️</span>Alarmant</li><li><span aria-hidden="true">🌧️</span>Inquiétant</li><li><span aria-hidden="true">⛅</span>Mitigé</li><li><span aria-hidden="true"><svg class="brume" viewBox="0 0 24 24" width="1.2em" height="1.2em" style="display:inline-block;vertical-align:-.22em;overflow:visible" aria-hidden="true" focusable="false"><g stroke="#ffb82e" stroke-width="2" stroke-linecap="round"><path d="M12 1v2.2M4.2 4.2l1.6 1.6M19.8 4.2l-1.6 1.6M1 12h2.2M20.8 12H23"/></g><path d="M5.9 14a6.3 6.3 0 1 1 12.2 0z" fill="#ffb82e"/><g stroke="#c9d3df" stroke-width="2.1" stroke-linecap="round"><path d="M3 17h18M6 20.4h12M9.5 23.6h5"/></g></svg></span>Rassurant</li><li><span aria-hidden="true">☀️</span>Excellent</li></ul></div></div>
 <section class="hero actu-hero"><div class="wrap">
 <p class="actu-label"><time datetime="2026-12-25">vendredi 25 décembre</time> · 4 712 articles lus</p>
 <h1>L'actualité</h1>

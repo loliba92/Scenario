@@ -420,6 +420,13 @@ class RenduTest(unittest.TestCase):
         self.assertEqual(a.titre_sans_piege("Vigilance rouge levée dans le Var"), "Fin de la vigilance rouge dans le Var")
         self.assertEqual(a.titre_sans_piege("Alerte cyclonique en Polynésie"), "Alerte cyclonique en Polynésie")
 
+    def test_la_legende_reste_sous_le_menu(self):
+        page = a.rendre_page(self.donnees())
+        debut = page[page.index('<div class="fil-leg">'):page.index('class="hero actu-hero"')]     # avant tout le reste du fil
+        for mot in ("Alarmant", "Inquiétant", "Mitigé", "Rassurant", "Excellent"):
+            self.assertIn(mot, debut)
+        self.assertRegex(page, r"\.fil-leg\{ position:sticky; top:0")
+
     def test_drapeaux_et_blocs(self):
         page = a.rendre_page(self.donnees())
         for attendu in ('rel="canonical" href="https://lesscenarios.fr/actualite.html"', "CollectionPage", "BreadcrumbList",
