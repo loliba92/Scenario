@@ -122,6 +122,17 @@ class FluxTest(unittest.TestCase):
                      ("Belgique : le Premier ministre présente sa démission", "Espagne : le Premier ministre reçoit les syndicats")):
             self.assertFalse(r.meme_sujet(x, y))
 
+    def test_les_images_de_plus_d_une_semaine_sont_effacees(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as t:
+            d = r.Path(t)
+            for nom in ("2026-12-17-a.jpg", "2026-12-18-b.jpg", "2026-12-25-c.jpg", "sans-date.png"):
+                (d / nom).write_bytes(b"x")
+            (d / "2026-12-13").mkdir()
+            (d / "2026-12-13" / "00.jpg").write_bytes(b"x")
+            self.assertEqual(r.nettoyer("2026-12-25", (d,)), 2)
+            self.assertEqual(sorted(f.name for f in d.iterdir()), ["2026-12-18-b.jpg", "2026-12-25-c.jpg", "sans-date.png"])
+
     def test_kiev_ne_revient_pas_sous_un_autre_titre(self):
         self.assertTrue(r.meme_affaire("Kiev frappée par la Russie avant une trêve de Noël", "Nouvelles frappes russes sur Kiev et Zaporijjia avant la trêve de Noël"))
         self.assertFalse(r.meme_affaire("Les États-Unis mènent des exercices militaires près de Cuba", "La météo perturbe les transports aux États-Unis"))
