@@ -2,6 +2,21 @@
   "_comment": "Revue de presse — un objet par jour, articles croisés pendant la recherche éditoriale (docs/routine-prompt.md, étape 3), jamais liés au sujet du jour lui-même. Champ 'image' = og:image du média d'origine (hotlink assumé, jamais téléchargée/hébergée chez nous — voir docs/routine-prompt.md pour le choix et ses limites) ; laisser vide si l'article n'a pas d'image exploitable. Régénère sources.html avec scripts/seo/generate_sources_page.py après chaque ajout. Domaines : voir la liste fermée de docs/tags.md.",
   "days": [
     {
+      "date": "2026-12-25",
+      "articles": [
+        {
+          "title": "Sting exposes Chinese cyberespionage op targeting US journalists",
+          "source": "Asia Times",
+          "url": "https://asiatimes.com/2026/12/sting-exposes-chinese-cyberespionage-op-targeting-us-journalists/",
+          "image": "https://asiatimes.com/wp-content/uploads/2018/04/China-Spies.jpg",
+          "lang": "en",
+          "domain": "sciences",
+          "summary": "Asia Times rapporte en décembre 2026 l'exposition par un outil de renseignement (Sting) d'une opération de cyberespionnage chinois ciblant des journalistes américains, illustrant la multiplication des attaques contre les journalistes à l'international.",
+          "read_minutes": 3
+        }
+      ]
+    },
+    {
       "date": "2026-12-24",
       "articles": [
         {
