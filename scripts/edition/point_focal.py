@@ -135,8 +135,10 @@ PROMPT_PERSONNES = ("Combien de personnes voit-on sur cette photo ? Compte toute
 
 PROMPT_TEXTE = ("Un média a-t-il AJOUTÉ du texte ou un logo sur cette photo : titre, bandeau de télévision, logo de chaîne, sous-titre, infographie, "
                 "capture d'écran, montage ? Ce qui se trouve vraiment dans la scène ne compte pas : enseigne, pancarte, maillot, panneau, écran filmé, "
-                "ni une petite signature d'agence dans un coin. Réponds uniquement en JSON : {\"texte\": true} ou {\"texte\": false}.")
-_TEXTES: dict[str, bool] = {}       # une même photo n'est regardée qu'une fois par passage
+                "ni une petite signature d'agence dans un coin. "
+                "Seconde question : la scène est-elle dure (incendie, explosion, ruines, affrontement, arme pointée, blessé, corps) ? "
+                "Réponds uniquement en JSON : {\"texte\": true ou false, \"dure\": true ou false}.")
+_TEXTES: dict[str, dict] = {}       # une même photo n'est regardée qu'une fois par passage
 
 
 def _interroger(chemin, consigne: str, cle: str | None) -> dict | None:
@@ -171,15 +173,25 @@ def nombre_de_personnes(chemin, cle: str | None = None) -> int | None:
     return int(n) if isinstance(n, (int, float)) or str(n).isdigit() else None
 
 
+def _regard(chemin, cle: str | None = None) -> dict:
+    """Les deux réponses du modèle sur une photo (texte ajouté, scène dure), demandées en un seul appel ; {} sans réponse."""
+    empreinte = hashlib.sha1(Path(chemin).read_bytes()).hexdigest()
+    if empreinte not in _TEXTES:
+        _TEXTES[empreinte] = _interroger(chemin, PROMPT_TEXTE, cle) or {}
+        if _TEXTES[empreinte].get("texte") is True:
+            print("[point-focal] photo écartée : texte ou logo ajouté par un média")
+    return _TEXTES[empreinte]
+
+
+def scene_dure(chemin, cle: str | None = None) -> bool:
+    """Feu, ruines, affrontement : jamais pour illustrer une nouvelle rassurante (Reel du 25 décembre 2026 : « Rassurant » sur un immeuble en feu)."""
+    return _regard(chemin, cle).get("dure") is True
+
+
 def texte_incruste(chemin, cle: str | None = None) -> bool:
     """Un média a posé un titre, un bandeau ou son logo sur la photo (25 décembre 2026 : une capture de France 24 est partie sur les réseaux,
     son titre derrière le nôtre). Sans réponse du modèle, la photo est acceptée."""
-    empreinte = hashlib.sha1(Path(chemin).read_bytes()).hexdigest()
-    if empreinte not in _TEXTES:
-        _TEXTES[empreinte] = (_interroger(chemin, PROMPT_TEXTE, cle) or {}).get("texte") is True
-        if _TEXTES[empreinte]:
-            print("[point-focal] photo écartée : texte ou logo ajouté par un média")
-    return _TEXTES[empreinte]
+    return _regard(chemin, cle).get("texte") is True
 
 
 def demander_au_modele(im, cle: str) -> tuple[int, int] | None:

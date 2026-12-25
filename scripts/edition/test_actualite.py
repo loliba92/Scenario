@@ -1225,6 +1225,11 @@ class DoublonsTest(unittest.TestCase):
         self.assertEqual(a.regrouper_doublons(d, appel=lambda p: {"groupes": [["a", "b"]]}, journal=lambda *_: None), 0)
         self.assertNotIn("doublon_de", a2)
 
+    def test_un_titre_rapporte_un_fait(self):
+        it = {"id": "x", "titre": "T", "titre_fr": "T", "en_clair": "E", "medias": [], "liens": []}
+        self.assertIn("rapportent un FAIT précis", a.prompt_explications([it]))
+        self.assertIn("généralité au lieu d'un fait précis", a.prompt_verification([it]))
+
     def test_les_doublons_se_jugent_aussi_sur_le_resume(self):
         self.assertIn("- x | Titre | Le résumé dit", a.prompt_doublons([{"id": "x", "titre": "Titre", "en_clair": "Le résumé\ndit tout. " + "z" * 400}]))
         pantin = {"titre": "Bébés défenestrés à Pantin : la garde à vue prolongée"}

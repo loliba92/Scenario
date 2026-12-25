@@ -26,5 +26,16 @@ class ReelTest(unittest.TestCase):
         self.assertEqual([t["id"] for _, t in r.choisir(c, items)], ["b", "c", "a", "f"])      # peu de domaines : une autre nouvelle du monde complète
 
 
+    def test_la_france_est_toujours_la(self):
+        n = lambda i, sens: {"id": i, "sens": sens, "titre": i, "image": "x"}
+        c = {"tuiles": [{"nom": "France", "titres": [], "reserve": [n("f", "off"), n("g", "off"), n("h", "on")]},
+                        {"nom": "Monde", "titres": [n("a", "off"), n("c", "on"), n("d", "on")]}, {"nom": "Sciences", "titres": [n("s", "off")]}]}
+        items = {k: {"note": 4 if k in "acds" else 2} for k in "fghacds"}
+        noms = [x["nom"] for x, _ in r.choisir(c, items)]
+        self.assertEqual((noms.count("France"), noms.count("Monde"), len(noms)), (2, 3, 6))
+        sans_photo = {"f", "a"}
+        trouver = lambda cartes: [xt for xt in cartes if xt[1]["id"] not in sans_photo]
+        self.assertEqual([t["id"] for _, t in r.illustrees(c, items, trouver)], ["c", "d", "g", "h", "s"])      # la photo de f refusée : g et h
+
 if __name__ == "__main__":
     unittest.main()
