@@ -284,7 +284,7 @@ def rendre_flux(donnees: dict) -> str:
             f"      <link>{escape(lien)}</link>\n"
             f'      <guid isPermaLink="false">actualite-{escape(it["id"])}</guid>\n'
             f"      <pubDate>{date_rfc822(jour)}</pubDate>\n"
-            f"      <category>{escape(a.DOMAINES[it['domaine']])}</category>\n"
+            f"      <category>{escape(a.nom_domaine(it))}</category>\n"
             f"      <description>{escape(texte)}</description>\n"
             "    </item>")
     return ('<?xml version="1.0" encoding="UTF-8"?>\n'

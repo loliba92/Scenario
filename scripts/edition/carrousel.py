@@ -90,7 +90,7 @@ def choisir(donnees: dict) -> list[dict]:
         if a.niveau_importance(it) < 2 or len(out) >= NB:
             continue
         suite = a.est_suite(it, rangs)
-        th, dom = it.get("theme") or "", it.get("domaine") or ""
+        th, dom = it.get("theme") or "", (it.get("domaine") or "") + a.zone_de(it)
         if (suite and suites >= MAX_SUITES) or (th and themes_vus.get(th, 0) >= MAX_PAR_THEME) or domaines.get(dom, 0) >= MAX_PAR_DOMAINE:
             continue
         suites += suite
