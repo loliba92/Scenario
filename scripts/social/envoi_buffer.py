@@ -38,7 +38,7 @@ PARIS = ZoneInfo("Europe/Paris")
 HEURES = [(9, 0), (10, 0), (11, 0), (12, 0), (13, 0), (14, 0), (15, 0), (15, 30), (16, 0), (17, 0), (18, 0), (19, 7), (20, 0),
           (21, 0), (22, 0)]      # édition, 11 actualités, météo et décryptage doivent tenir
 DEMI_HEURES = [(h, 30) for h in range(9, 23) if (h, 30) not in HEURES and h != 19]      # Threads seul (19 h 30 : le Reel)
-MIDI = [(12, 0)]                                 # le scénario du jour, sur les trois réseaux
+HEURE_EDITION = [(9, 0)]                                 # le scénario du jour, sur les trois réseaux (demande du propriétaire, 25 décembre 2026 ; midi la veille)
 JOURS_REEL = (0, 2, 4)                           # lundi, mercredi, vendredi : la météo y est en vidéo, le carrousel va sur Threads
 MARGE = dt.timedelta(minutes=5)
 RESEAUX = ("facebook", "threads", "instagram")
@@ -102,7 +102,7 @@ def images(e: dict) -> list[Path]:
 
 def reseaux_de(fiche: dict, jour: dt.date) -> tuple[str, ...]:
     """Les réseaux où va une entrée. Threads reçoit tout ; Instagram et Facebook, deux publications par jour pour ne pas lasser les
-    abonnés (accord du propriétaire, 24 décembre 2026) : le scénario à midi, la météo le soir. Une annonce s'y ajoute parfois."""
+    abonnés (accord du propriétaire, 24 décembre 2026) : le scénario à 9 h, la météo le soir. Une annonce s'y ajoute parfois."""
     meteo = str(fiche.get("id", "")).startswith("meteo-")
     if "rang" in fiche or fiche.get("creneau") == "decryptage" or (meteo and jour.weekday() in JOURS_REEL):
         return ("threads",)
@@ -219,7 +219,7 @@ def envoyer(etat: dict, liste: list[dict], buffer, maintenant: dt.datetime, fich
         quand = fiche.get("quand")
         if not quand or dt.datetime.fromisoformat(quand.replace("Z", "+00:00")) - maintenant < MARGE:
             prises = {f["quand"] for f in envois.values()}
-            quand = (prochaine_heure(maintenant, prises, MIDI) if e["categorie"] == EDITION else None) or prochaine_heure(maintenant, prises,
+            quand = (prochaine_heure(maintenant, prises, HEURE_EDITION) if e["categorie"] == EDITION else None) or prochaine_heure(maintenant, prises,
                                     HEURES if len(permis[e["guid"]]) > 1 else sorted(HEURES + DEMI_HEURES))
         fichiers = images(e)
         if not quand or not fichiers:
