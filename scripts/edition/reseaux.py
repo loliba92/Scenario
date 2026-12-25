@@ -25,6 +25,7 @@ import html
 import json
 import os
 import re
+import shutil
 import sys
 import threading
 import unicodedata
@@ -921,6 +922,21 @@ def rendre_flux(etat: dict, par_id: dict[str, dict], aujourdhui: str | None = No
             + "\n".join(items) + "\n  </channel>\n</rss>\n")
 
 
+JOURS_IMAGES = 7             # une image envoyée aux réseaux y reste ; ici, elle est effacée une semaine après (demande du propriétaire, 25 décembre 2026)
+
+
+def nettoyer(jour: str, dossiers: tuple = ()) -> int:
+    """Efface les images fabriquées pour les réseaux il y a plus de JOURS_IMAGES jours (actualités, météo, carrousel). Seuls les noms qui
+    commencent par une date sont concernés. L'état (data/reseaux.json) reste : c'est lui qui empêche les répétitions. Les cartes des éditions
+    (assets/social/instagram) ne sont pas touchées : les pages archivées s'en servent comme image de partage."""
+    limite = (a.date_iso(jour) - dt.timedelta(days=JOURS_IMAGES)).isoformat()
+    vieux = [f for d in dossiers or (DOSSIER, DOSSIER_METEO, DOSSIER_CARROUSEL) if d.exists() for f in d.iterdir()
+             if re.match(r"\d{4}-\d\d-\d\d", f.name) and f.name[:10] < limite]
+    for f in vieux:
+        shutil.rmtree(f) if f.is_dir() else f.unlink()
+    return len(vieux)
+
+
 def main(donnees: dict | None = None, generer=None, creneau_force: str | None = None) -> int:
     donnees = donnees or json.loads((ROOT / "data" / "actualite.json").read_text(encoding="utf-8"))
     etat = charger_etat()
@@ -938,6 +954,7 @@ def main(donnees: dict | None = None, generer=None, creneau_force: str | None = 
     ETAT.parent.mkdir(parents=True, exist_ok=True)
     ETAT.write_text(json.dumps(etat, ensure_ascii=False, indent=1, sort_keys=True) + "\n", encoding="utf-8")
     FLUX.write_text(rendre_flux(etat, par_id, quand.astimezone(PARIS).date().isoformat()), encoding="utf-8")
+    print(f"Images de plus de {JOURS_IMAGES} jours effacées : {nettoyer(quand.astimezone(PARIS).date().isoformat())}")
     print(f"Écrit : feed-reseaux.xml ({len(images)} actualité(s) ajoutée(s){", plus l'édition du jour" if ajoutee else ""}{", plus la publication Spotify du mois" if pub else ""}{", plus le carrousel de la semaine" if carrousel else ""}, créneau : {creneau or 'aucun, rien à ajouter'})")
     return 0
 

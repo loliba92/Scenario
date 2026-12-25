@@ -40,7 +40,6 @@ from typo_fr import fr  # noqa: E402
 
 DOSSIER = ROOT / "assets" / "social" / "meteo"
 FICHE = ROOT / "data" / "meteo-pub.json"     # la publication du soir, lue par reseaux.py pour l'envoyer aux réseaux
-JOURS_GARDES = 14
 NOMS = {"international": "Monde"}
 COULEURS = ["#3f4bb8", "#2f7fd6", "#5b6b7d", "#b8862f", "#d9771f"]     # dans l'ordre des temps : tempête → grand soleil
 JOURS = ondes.JOURS
@@ -384,10 +383,6 @@ def main(argv: list[str]) -> int:
         print(f"Photos de presse : {sum(1 for x in c['tuiles'] for t in x['titres'] if t.get('photo'))} sur {sum(len(x['titres']) for x in c['tuiles'])}")
         faites = fabriquer(pages(c), jour)
     FICHE.write_text(json.dumps(fiche(c, jour, len(faites)), ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-    limite = (dt.date.fromisoformat(jour) - dt.timedelta(days=JOURS_GARDES)).isoformat()
-    for f in DOSSIER.glob("*.jpg"):
-        if f.name[:10] < limite:
-            f.unlink()
     print("Images météo :", ", ".join(str(f.relative_to(ROOT)) for f in faites))
     return 0
 
