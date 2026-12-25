@@ -339,8 +339,11 @@ Reprise mot pour mot du brief (`sujet.question_posee`) — jamais reformulée
 ici, cette phrase est déjà figée en amont.
 
 ### `section_title`
-Reformulation courte et pédagogique de la question, pour
-`<h2 class="section-title">` dans `section.scenarios`.
+Titre court (8 mots au plus) au-dessus des trois scénarios, pour
+`<h2 class="section-title">` dans `section.scenarios`. Il annonce ce qui
+peut arriver, sur le sujet précis (« Ce qui attend les stocks
+d'explosifs »). **Jamais une seconde question** : la page n'en pose
+qu'une, celle de `question_text`.
 
 ### `dek` (liste de paragraphes HTML, 4 à 6)
 **Chaque élément est le contenu intérieur du paragraphe uniquement —
