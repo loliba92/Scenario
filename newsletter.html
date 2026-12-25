@@ -220,147 +220,27 @@
 
   .body-section strong{ color: var(--paper); font-weight: 500; }
 
-  .perks{
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    max-width: 62ch;
-    margin: 24px 0 0;
-    padding: 0;
-    list-style: none;
-  }
 
-  .perks li{
-    display: flex;
-    align-items: baseline;
-    gap: 10px;
-    color: var(--paper-dim);
-    font-size: 0.95rem;
-  }
 
-  .perks li::before{
-    content: "✓";
-    color: var(--favorable);
-    font-family: "JetBrains Mono", monospace;
-  }
 
-  .subscribe-form{
-    max-width: 62ch;
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    margin: 18px 0 0;
-  }
 
-  .form-row{
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-  }
 
-  .form-row label{
-    font-family: "JetBrains Mono", monospace;
-    font-size: 0.72rem;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    color: var(--gold);
-  }
 
-  .form-row input{
-    width: 100%;
-    background: var(--surface);
-    border: 1px solid var(--hairline);
-    border-radius: 8px;
-    padding: 11px 14px;
-    color: var(--paper);
-    font-family: "Inter", system-ui, sans-serif;
-    font-size: 0.95rem;
-  }
 
-  .form-row input:focus{ outline: 2px solid var(--gold); outline-offset: 2px; }
 
-  .form-row input::placeholder{ color: var(--paper-dim); }
 
-  .submit-btn{
-    align-self: flex-start;
-    display: inline-block;
-    font-family: "JetBrains Mono", monospace;
-    font-size: 0.78rem;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    text-decoration: none;
-    color: var(--ink);
-    background: var(--gold);
-    border: 1px solid var(--gold);
-    border-radius: 100px;
-    padding: 10px 24px;
-    cursor: pointer;
-    transition: opacity .15s;
-  }
 
-  .submit-btn:hover{ opacity: 0.9; }
 
-  .telegram-card{
-    border: 1px solid var(--gold);
-    border-radius: 14px;
-    padding: 28px;
-    margin: 24px 0 0;
-    max-width: 62ch;
-    background: var(--surface);
-  }
 
-  .telegram-card-title{
-    font-family: "Fraunces", serif;
-    font-weight: 600;
-    font-size: 1.2rem;
-    color: var(--paper);
-    margin: 0 0 12px;
-  }
 
-  .telegram-card p{ margin: 0 0 20px; }
-  .telegram-card p:last-of-type{ margin-bottom: 24px; }
 
-  .form-hint{ font-size: 0.8rem; color: var(--paper-dim); margin: 0; }
 
-  .form-checkboxes{
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-  }
 
-  .form-checkbox{
-    display: flex;
-    align-items: flex-start;
-    gap: 12px;
-    background: var(--surface);
-    border: 1px solid var(--hairline);
-    border-radius: 8px;
-    padding: 10px 14px;
-    cursor: pointer;
-    transition: border-color .15s;
-  }
 
-  .form-checkbox:has(input:checked){ border-color: var(--gold); }
 
-  .form-checkbox input[type="checkbox"]{
-    width: 18px;
-    height: 18px;
-    margin-top: 1px;
-    accent-color: var(--gold);
-    cursor: pointer;
-    flex-shrink: 0;
-  }
 
-  .form-checkbox-text{ display: flex; flex-direction: column; gap: 2px; }
 
-  .form-checkbox-title{
-    font-family: "Fraunces", serif;
-    font-weight: 600;
-    font-size: 0.98rem;
-    color: var(--paper);
-  }
 
-  .form-checkbox-sub{ font-size: 0.82rem; color: var(--paper-dim); }
 
   .hp{ position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 
@@ -476,7 +356,27 @@
     font-family: "Fraunces", Georgia, serif; font-style: italic; font-size: 1.05rem;
     color: var(--gold, #cf9d4c);
   }
-  .telegram-card .follow-btn{ margin:0 6px 10px 0; }
+
+  /* Lettre d'information (25 décembre 2026) : tout tient sur un écran, le formulaire d'abord. */
+  .nl{ padding:34px 0 40px; }
+  .nl-grille{ display:grid; grid-template-columns:1fr 1.15fr; gap:48px; align-items:start; }
+  .nl h1{ font-family:"Fraunces",serif; font-weight:600; font-size:clamp(1.7rem,4vw,2.5rem); line-height:1.15; margin:0 0 12px; text-wrap:balance; }
+  .nl-tete p{ margin:0; color:var(--paper-dim); font-size:1.05rem; line-height:1.55; }
+  .nl-form{ background:var(--surface); border:1px solid var(--hairline); border-radius:14px; padding:22px; }
+  .nl-choix{ border:0; margin:0 0 18px; padding:0; display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .nl-choix legend, .nl-mail{ display:block; padding:0; margin:0 0 10px; font-size:.95rem; font-weight:500; color:var(--gold); }
+  .nl-choix label{ display:flex; gap:11px; align-items:flex-start; padding:14px; border:1px solid var(--hairline); border-radius:10px; background:var(--ink); cursor:pointer; }
+  .nl-choix label:has(input:checked){ border-color:var(--gold); }
+  .nl-choix input{ width:20px; height:20px; margin:1px 0 0; flex:none; accent-color:var(--gold); }
+  .nl-choix label:not(:has(input:checked)) input{ appearance:none; -webkit-appearance:none; border:1.5px solid var(--paper-dim); border-radius:4px; }
+  .nl-choix b{ display:block; font-weight:600; line-height:1.3; } .nl-choix small{ color:var(--paper-dim); font-size:.85rem; }
+  .nl-ligne{ display:flex; gap:10px; }
+  .nl-ligne input{ flex:1; min-width:0; background:var(--ink); border:1px solid var(--hairline); border-radius:10px; padding:13px 14px; color:var(--paper); font:inherit; font-size:1rem; }
+  .nl-ligne input::placeholder{ color:var(--paper-dim); } .nl-form input:focus-visible, .nl-ligne button:focus-visible{ outline:2px solid var(--gold); outline-offset:2px; }
+  .nl-ligne button{ background:var(--gold); color:var(--ink); border:0; border-radius:10px; padding:13px 22px; font:inherit; font-weight:600; cursor:pointer; }
+  .nl-note{ margin:14px 0 0; font-size:.85rem; line-height:1.5; color:var(--paper-dim); } .nl-note + .nl-note{ margin-top:8px; } .nl-note a{ color:var(--gold); }
+  .nl-erreur{ margin:-6px 0 14px; color:var(--degrade); font-size:.9rem; }
+  @media (max-width:760px){ .nl{ padding:22px 0 30px; } .nl-grille{ grid-template-columns:1fr; gap:20px; } .nl-form{ padding:16px; } .nl-choix{ grid-template-columns:1fr; gap:8px; } .nl-choix label{ padding:12px 14px; } .nl-ligne{ flex-direction:column; } }
 </style>
 </head>
 <body>
@@ -505,90 +405,39 @@
   </div>
 </nav>
 
-<section class="hero newsletter-hero">
-  <div class="wrap">
-    <p class="eyebrow">Newsletter</p>
-    <h1>Recevez Scénario par email</h1>
-    <p>100 % gratuit, sans spam, résiliable en un clic — la même rigueur que sur le site, directement dans votre boîte mail.</p>
-  </div>
-</section>
-
-<section class="body-section">
-  <div class="wrap">
-    <p class="section-label">S'abonner</p>
-    <h2 class="section-title">Quotidienne, hebdo, ou les deux</h2>
-    <form class="subscribe-form" action="https://buttondown.com/api/emails/embed-subscribe/scenario" method="post">
+<section class="nl">
+  <div class="wrap nl-grille">
+    <div class="nl-tete">
+      <h1>Scénario dans votre boîte mail</h1>
+      <p>Une actualité, trois scénarios possibles, et le plus probable des trois. Gratuit, et vous vous désinscrivez en un clic.</p>
+    </div>
+    <form class="nl-form" action="https://buttondown.com/api/emails/embed-subscribe/scenario" method="post">
       <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
       <input type="hidden" value="1" name="embed">
-      <div class="form-checkboxes">
-        <label class="form-checkbox">
-          <input type="checkbox" name="metadata__quotidien" value="oui">
-          <span class="form-checkbox-text">
-            <span class="form-checkbox-title">Édition quotidienne</span>
-            <span class="form-checkbox-sub">Un email chaque matin — parfois un peu plus si un sujet déjà traité est mis à jour</span>
-          </span>
-        </label>
-        <label class="form-checkbox">
-          <input type="checkbox" name="metadata__hebdo" value="oui">
-          <span class="form-checkbox-text">
-            <span class="form-checkbox-title">Récap hebdomadaire</span>
-            <span class="form-checkbox-sub">Un email chaque dimanche soir, les 7 sujets de la semaine</span>
-          </span>
-        </label>
+      <fieldset class="nl-choix">
+        <legend>Que voulez-vous recevoir&nbsp;?</legend>
+        <label><input type="checkbox" name="metadata__quotidien" value="oui" checked><span><b>Le scénario du jour</b><small>Chaque matin</small></span></label>
+        <label><input type="checkbox" name="metadata__hebdo" value="oui"><span><b>Le récap de la semaine</b><small>Le dimanche</small></span></label>
+      </fieldset>
+      <p class="nl-erreur" role="alert" hidden>Cochez au moins une des deux lettres.</p>
+      <label class="nl-mail" for="email">Votre adresse email</label>
+      <div class="nl-ligne">
+        <input id="email" type="email" name="email" required autocomplete="email" inputmode="email" placeholder="vous@exemple.com">
+        <button type="submit">S'abonner</button>
       </div>
-      <div class="form-row">
-        <label for="email">Votre email</label>
-        <input id="email" type="email" name="email" required placeholder="vous@exemple.com">
-      </div>
-      <button class="submit-btn" type="submit">S'abonner</button>
-      <p class="form-hint">Un email de confirmation vous sera envoyé — pensez à cliquer dessus pour valider votre inscription. S'il n'arrive pas dans votre boîte de réception, vérifiez vos spams / courriers indésirables. Cochez au moins une des deux formules. Votre email est stocké chez Buttondown et sert uniquement à l'envoi — <a href="politique-de-confidentialite.html" style="color: var(--gold); text-decoration: none; border-bottom: 1px dotted var(--gold);">voir la politique de confidentialité</a>.</p>
+      <p class="nl-note">Vous recevrez un email de confirmation&nbsp;: ouvrez-le et cliquez sur le lien, sinon l'inscription n'est pas prise en compte. Pensez à regarder dans les indésirables.</p>
+      <p class="nl-note">Votre adresse, conservée par Buttondown, ne sert qu'à cet envoi. <a href="politique-de-confidentialite.html">Politique de confidentialité</a></p>
     </form>
   </div>
 </section>
-
-<section class="body-section">
-  <div class="wrap">
-    <p class="section-label">Quotidienne · Comment ça marche</p>
-    <h2 class="section-title">Un email, chaque matin</h2>
-    <p>Chaque jour vers 7h, dès qu'une nouvelle édition est publiée, vous la recevez directement dans votre boîte mail — plus besoin d'aller vérifier le site.</p>
-    <ul class="perks">
-      <li>Un email par jour pour chaque nouvelle édition</li>
-      <li>Parfois un email de plus dans la journée si un sujet déjà traité fait l'objet d'un suivi/mise à jour — ça reste rare, jamais plus d'un ou deux par jour</li>
-      <li>100 % gratuit, sans engagement</li>
-      <li>Désinscription en un clic, à tout moment</li>
-      <li>Votre email ne sert qu'à ça — jamais revendu, jamais partagé</li>
-      <li>Si un email n'arrive pas, pensez à vérifier vos spams (surtout les premiers jours)</li>
-    </ul>
-  </div>
-</section>
-
-<section class="body-section">
-  <div class="wrap">
-    <p class="section-label">Hebdomadaire · Nouveau</p>
-    <h2 class="section-title">On refait le scénario de la semaine</h2>
-    <p>Un seul email, chaque dimanche soir : le récap des 7 sujets de la semaine, écrit dans un ton simple et vivant — pour celles et ceux qui préfèrent prendre du recul une fois par semaine plutôt que suivre au jour le jour.</p>
-    <ul class="perks">
-      <li>Un seul email par semaine, le dimanche soir</li>
-      <li>Les 7 sujets de la semaine, avec le lien vers chaque édition complète</li>
-      <li>100 % gratuit, sans engagement, désinscription en un clic</li>
-      <li>Indépendant de la quotidienne — cochable en plus, dans le même formulaire</li>
-    </ul>
-
-    <a class="cross-link" href="le-projet.html">Comment nous travaillons → Le projet</a>
-  </div>
-</section>
-
-<section class="body-section">
-  <div class="wrap">
-    <p class="section-label">Bonus</p>
-    <h2 class="section-title">Écouter et suivre Scénario</h2>
-    <div class="telegram-card">
-      <p>Le podcast du jour, en quelques minutes, et nos actualités en priorité dans Google.</p>
-      <a class="follow-btn" href="https://open.spotify.com/show/1eycE00I2egdNO50oqeDFQ" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M6.8 9.4c3.6-1 7.4-.7 10.6 1"></path><path d="M7.4 12.6c3-.8 6-.5 8.6.9"></path><path d="M8 15.6c2.4-.6 4.7-.4 6.6.7"></path></svg> Spotify</a>
-      <a class="follow-btn" href="https://google.com/preferences/source?q=lesscenarios.fr" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.5 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"></path></svg> Source préférée Google</a>
-    </div>
-  </div>
-</section>
+<script>
+(function () {
+  var f = document.querySelector('.nl-form'), e = f.querySelector('.nl-erreur'), c = f.querySelectorAll('.nl-choix input');
+  function ok() { return c[0].checked || c[1].checked; }
+  f.addEventListener('submit', function (ev) { if (!ok()) { ev.preventDefault(); e.hidden = false; } });
+  f.addEventListener('change', function () { if (ok()) e.hidden = true; });
+})();
+</script>
 
 <section class="follow-block" id="nous-suivre">
   <div class="wrap">
@@ -597,7 +446,6 @@
       <a class="follow-btn" href="https://www.facebook.com/share/1DZVhe3KtR/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><rect x="1" y="1" width="22" height="22" rx="6" fill="#000" stroke="currentColor" stroke-width="1"></rect><rect x="10.3" y="9.5" width="2.4" height="9" fill="#fff"></rect><rect x="10.3" y="6" width="4.7" height="2.6" rx="1" fill="#fff"></rect><rect x="7.8" y="11.6" width="6.5" height="2" fill="#fff"></rect></svg> Facebook</a>
       <a class="follow-btn" href="https://www.instagram.com/scenarios.actu/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg> Instagram</a>
       <a class="follow-btn" href="https://www.threads.com/@scenarios.actu" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M16 8v5.5a2.5 2.5 0 0 0 5 0V12a9 9 0 1 0-4 7.5"></path></svg> Threads</a>
-      <a class="follow-btn" href="newsletter.html">Newsletter</a>
       <a class="follow-btn" href="https://buymeacoffee.com/scenario" target="_blank" rel="noopener noreferrer">Soutenir</a>
     </div>
   </div>
