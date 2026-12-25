@@ -23,6 +23,26 @@ class PodcastTest(unittest.TestCase):
         self.assertTrue(all(s["probabilite"] for s in ed["scenarios"]))
         self.assertIn("SCÉNARIO FAVORABLE", gp.texte_source(ed).upper())
 
+    def test_meme_reponse_que_l_edition(self):
+        """« Notre réponse : non, à 75 % » de l'édition est dite dans l'épisode, et le favori annoncé est le vrai (25 décembre 2026)."""
+        import tempfile
+        import texte_narration as tn
+        page = sorted((ROOT / "archives").glob("2026-10-0*.html"))[-1].read_text(encoding="utf-8")
+        with tempfile.TemporaryDirectory() as d:
+            f = Path(d) / "2026-12-27.html"
+            f.write_text(page.replace('class="question-text"', 'class="x"').replace("</h1>", '</h1><p class="question-text">Le traité sera-t-il signé ?</p>'
+                                      '<p class="reponse-nette">Notre réponse&nbsp;: <span>non, à 75&nbsp;%</span></p>', 1), encoding="utf-8")
+            ed = gp.lire_edition(f)
+        self.assertEqual((ed["reponse"], ed["question"]), ({"mot": "non", "pct": 75}, "Le traité sera-t-il signé ?"))
+        for sc, p in zip(ed["scenarios"], (55, 25, 20)):
+            sc["probabilite"] = p
+        prompt = tn.construire_prompt(ed)
+        self.assertIn("« Notre réponse : non, trois chances sur quatre. »", prompt)
+        self.assertIn("le plus probable est le scénario favorable", prompt)
+        self.assertEqual(tn.controle_reponse("Notre réponse : non, trois chances sur quatre.", ed["reponse"]), [])
+        self.assertTrue(tn.controle_reponse("Tout reste ouvert.", ed["reponse"]))
+        self.assertEqual(tn.controle_reponse("Tout reste ouvert.", None), [])
+
     def test_conclusion_lue_en_un_seul_bloc(self):
         """La dernière phrase et la fermeture sont lues d'un seul appel de voix (retour du 22 octobre 2026 : plusieurs voix, plusieurs tons)."""
         import texte_narration as tn

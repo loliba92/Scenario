@@ -511,6 +511,15 @@ _RENVOI_INLINE_RE = re.compile(
 )
 
 
+def _reponse_html(content):
+    """Sous la question : la réponse nette de l'édition (pronostic.reponse). Rien pour les éditions qui n'en ont pas."""
+    r = content.get("reponse")
+    if not r:
+        return ""
+    return (f'\n        <p class="reponse-nette" style="margin:.7rem 0 0;color:#fff;font:700 1.25rem/1.3 Fraunces,Georgia,serif">Notre réponse&nbsp;: '
+            f'<span style="color:var(--gold)">{r["mot"]}, à {r["pct"]}&nbsp;%</span></p>')
+
+
 def _retirer_renvoi_inline(dek_html):
     return _RENVOI_INLINE_RE.sub("", dek_html)
 
@@ -605,7 +614,7 @@ def build_hero(content, date_str, photo=None, graphique_dc_chart=None, theme_lin
       <div class="article-image-overlay wrap">
         <p class="eyebrow">{jour.capitalize()}, {content.get('eyebrow_suffix', '')}</p>
         <h1>{fr_typo(content['h1'])}</h1>
-        <p class="question-text">{content['question_text']}</p>
+        <p class="question-text">{content['question_text']}</p>{_reponse_html(content)}
         <p class="pubdate">Publié le {date_longue}</p>
       </div>
     </div>
@@ -644,7 +653,31 @@ def build_hero(content, date_str, photo=None, graphique_dc_chart=None, theme_lin
 </section>"""
 
 
+def _carte_courte(kind, label, data):
+    """Scénario court (25 décembre 2026) : probabilité, titre, un paragraphe, la conséquence en France. Lisible sans onglet ni bouton."""
+    why = _unwrap_own_tag(data["why"][0], "p", "why")
+    return f"""<article class="card" data-kind="{kind}">
+  <div class="card-head">
+  <span class="kind-tag">{label}</span>
+  <div class="gauge">
+    <svg viewBox="0 0 108 64" aria-hidden="true">
+      <path class="gauge-track" d="M9,58 A45,45 0 0,1 99,58"/>
+      <path class="gauge-value" data-pct="{data['pct']}" d="M9,58 A45,45 0 0,1 99,58"/>
+    </svg>
+    <div class="gauge-num">{data['pct']}%</div>
+  </div>
+  <h3>{data['h3']}</h3>
+  </div>
+  <div class="card-body">
+  <p class="why">{why}</p>
+  <div class="france-line" data-france-impact="{data['france_impact']}"><span class="field-label">En France</span> {data['france_line']}</div>
+  </div>
+</article>"""
+
+
 def _card_html(kind, label, data):
+    if not data.get("indicateurs_touches"):
+        return _carte_courte(kind, label, data)
     indicateurs_li = "\n".join(
         '<li>\n'
         f'  <span class="field-name">{ind["field_name"]}</span>\n'
@@ -693,7 +726,15 @@ def build_scenarios(content):
     branches = "\n".join(
         f'<li data-kind="{kind}"><span class="stakes-tag">{labels[kind]}</span>{content["stakes_branches"][kind]}</li>'
         for kind in ("favorable", "stable", "degrade")
-    )
+    ) if content.get("stakes_branches") else ""
+    enjeux = f"""
+    <div class="stakes-box">
+      <span class="stakes-label">Ce qu'on évalue</span>
+      <ul class="stakes-branches">
+        {branches}
+      </ul>
+    </div>
+""" if branches else ""
     cards = "\n\n".join(
         _card_html(kind, labels[kind], content["cards"][kind])
         for kind in ("favorable", "stable", "degrade")
@@ -715,14 +756,7 @@ def build_scenarios(content):
   <div class="wrap">
     <p class="section-label">Favorable, stable ou dégradé</p>
     <h2 class="section-title">{content['section_title']}</h2>
-
-    <div class="stakes-box">
-      <span class="stakes-label">Ce qu'on évalue</span>
-      <ul class="stakes-branches">
-        {branches}
-      </ul>
-    </div>
-
+{enjeux}
     <div class="cards">
 
       {cards}

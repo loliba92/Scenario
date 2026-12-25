@@ -61,6 +61,7 @@ from generate_daily_edition import (
 )
 from source_links import sanitize_brief_sources
 import connexes
+import pronostic
 
 # Passé de DEFAULT_MODEL (anthropic/claude-sonnet-5) à Opus le 18
 # septembre 2026 (décision utilisateur), puis à Sonnet le 20 (retour « opus
@@ -406,6 +407,11 @@ chiffres comparables existent ; `raison` dit alors lesquels manquent.
 === SCHÉMA EXACT DU BRIEF À PRODUIRE (docs/routine-brief-format.md) ===
 {extract_brief_format_doc()}
 
+=== RÈGLES DU PRONOSTIC (prioritaires sur tout ce qui précède pour la question et les scénarios) ===
+{pronostic.regles()}
+
+Pour appliquer le point 3, fais au moins une recherche sur les cas semblables et sur les délais habituels.
+
 === SUJET IMPOSÉ PAR LA FILE DE SUJETS (data/sujets.json — Étape 0, choisi par le script) ===
 {dossier_du_jour(date_str)}
 
@@ -486,6 +492,11 @@ def generate_fallback_brief(date_str, model, api_key, timeout=480):
         if not errors:
             for note in connexes.normaliser_connexes(brief):
                 print(f"[fallback-brief] articles connexes : {note}", file=sys.stderr)
+            brief, reste, cout = pronostic.trancher(brief, api_key)      # au plus deux appels brefs, seulement si le contrôle refuse
+            if cout:
+                usage["cost"] = (usage.get("cost") or 0) + cout
+            for d in reste:
+                print(f"[fallback-brief] pronostic, défaut restant (non bloquant) : {d}", file=sys.stderr)
             ident = ancrer_sur_le_sujet(brief, date_str)
             print(f"[fallback-brief] point de départ : {ident or 'aucun sujet de la file (auto-sélection)'}", file=sys.stderr)
             return brief, usage

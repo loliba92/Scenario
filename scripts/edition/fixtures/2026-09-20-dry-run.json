@@ -15,11 +15,6 @@
     "lead": "L'Argentine reçoit de l'argent, mais ses réserves continuent de baisser.",
     "text": "Le Fonds monétaire international, qui prête aux pays en difficulté, vient de lui verser 4 milliards de dollars. Le pays garde pourtant très peu de dollars en caisse, car une grande partie de cette somme rembourse d'anciens engagements. S'il vient à en manquer, il ne pourra plus payer ce qu'il doit. Les habitants verraient alors les prix et les impôts augmenter."
   },
-  "stakes_branches": {
-    "favorable": "Les réserves de la BCRA se reconstituent progressivement et le programme du FMI se poursuit sans à-coups jusqu'aux élections.",
-    "stable": "La tension sur les réserves persiste sans rupture ni amélioration nette, et le programme continue sous surveillance renforcée.",
-    "degrade": "Le FMI suspend un décaissement, ou l'Argentine doit restructurer une nouvelle fois sa dette."
-  },
   "comprendre_box": [
     {
       "lead": "Un pays peut recevoir des milliards du FMI et voir ses réserves nettes rester négatives, si cet argent sert surtout à honorer des engagements déjà pris.",
@@ -48,24 +43,9 @@
       "gauge_word": "Peu probable",
       "h3": "Les réserves se reconstituent, le programme FMI continue",
       "why": [
-        "La banque centrale argentine parvient à inverser la tendance : les exportations agricoles de la fin d'année apportent des devises fraîches, et le gouvernement limite fortement les nouveaux swaps de change pour ne plus gonfler artificiellement ses réserves brutes. Les réserves nettes remontent progressivement vers zéro sans qu'aucune mesure d'urgence — dévaluation, contrôle des changes renforcé — ne soit nécessaire. Le FMI, satisfait de cette trajectoire, valide la tranche de décembre sans condition supplémentaire ni négociation prolongée.",
-        "<strong>C'est le scénario le moins probable des trois, à 20 %</strong> : reconstituer 8 milliards de dollars de réserves nettes en quelques mois, sans dévaluation ni nouvel ajustement budgétaire, demanderait un alignement de facteurs favorables assez rare — une récolte exceptionnelle, une confiance des marchés qui se rétablit vite. Il reste toutefois moins improbable qu'il y a un an, l'inflation retombée à 35 % laissant un peu plus de marge de manœuvre politique qu'en pleine crise de 2024."
+        "Les exportations agricoles apportent des devises et le gouvernement limite les nouveaux swaps. Peu probable : il faudrait reconstituer 8 milliards de dollars en quelques mois."
       ],
-      "indicateurs_touches": [
-        {
-          "field_name": "Réserves nettes de la BCRA",
-          "evo_current": "proches de 0, détente progressive",
-          "evo_arrow": "up",
-          "evo_prev": "(vs -8 Md$ actuellement)"
-        },
-        {
-          "field_name": "Risque pays (EMBI+)",
-          "evo_current": "600-700 points",
-          "evo_arrow": "down",
-          "evo_prev": "(vs ≈850 points actuellement)"
-        }
-      ],
-      "france_line": "Un scénario favorable pour l'Argentine réduirait légèrement le risque de contagion pour les créanciers européens exposés à la dette argentine, sans effet direct notable sur l'économie française elle-même, dont l'exposition reste marginale comparée à celle de l'Espagne ou de l'Italie.",
+      "france_line": "Un risque de contagion un peu plus faible pour les créanciers européens.",
       "france_impact": "favorable"
     },
     "stable": {
@@ -73,24 +53,9 @@
       "gauge_word": "Probable",
       "h3": "La tension sur les réserves persiste, sans rupture",
       "why": [
-        "Ni amélioration nette ni dérapage : les réserves nettes de la BCRA restent négatives, dans une fourchette proche de -6 à -9 milliards de dollars jusqu'aux élections. Le FMI décaisse tout de même la tranche de décembre, mais assortie de conditions renforcées et d'une surveillance plus étroite. Le gouvernement gère la période préélectorale sans nouvelle mesure d'ajustement brutale, au prix d'une pression permanente et coûteuse sur les marchés financiers.",
-        "<strong>C'est encore le scénario le plus probable des trois, à 45 %</strong> : ni le gouvernement ni le FMI n'ont intérêt à provoquer une rupture ouverte avant les élections du 26 octobre, mais aucun des deux ne dispose non plus des moyens de résoudre rapidement le problème structurel des réserves. Il reste plus probable que le scénario favorable, hors de portée à court terme, et plus probable que la crise ouverte, qu'aucune des deux parties ne recherche activement à quelques semaines du scrutin — un attentisme partagé qui profite, pour l'instant, au statu quo plutôt qu'à un dénouement net dans un sens ou dans l'autre."
+        "Les réserves nettes restent négatives jusqu'aux élections, sans rupture avec le FMI. Aucun des deux camps n'a intérêt à une crise avant le vote."
       ],
-      "indicateurs_touches": [
-        {
-          "field_name": "Réserves nettes de la BCRA",
-          "evo_current": "-6 à -9 Md$, sans amélioration nette",
-          "evo_arrow": "flat",
-          "evo_prev": "(vs -8 Md$ actuellement)"
-        },
-        {
-          "field_name": "Risque pays (EMBI+)",
-          "evo_current": "800-900 points, tension continue",
-          "evo_arrow": "flat",
-          "evo_prev": "(vs ≈850 points actuellement)"
-        }
-      ],
-      "france_line": "Pas de choc immédiat, mais une exposition qui reste élevée pour les investisseurs européens déjà engagés sur la dette argentine — un statu quo qui coûte cher sans s'aggraver davantage.",
+      "france_line": "Pas de choc immédiat, mais des investisseurs européens toujours exposés.",
       "france_impact": "degrade"
     },
     "degrade": {
@@ -98,24 +63,9 @@
       "gauge_word": "Probable",
       "h3": "Le FMI suspend une tranche, ou l'Argentine restructure sa dette",
       "why": [
-        "Les réserves nettes continuent de se dégrader au-delà de -10 milliards de dollars, sans qu'aucune mesure gouvernementale ne parvienne à inverser la tendance. Le FMI, jugeant les conditions du programme non respectées, suspend ou réduit fortement la tranche prévue en décembre. Sans cet appui financier, l'Argentine doit soit dévaluer fortement le peso en pleine période électorale, soit engager une nouvelle négociation de restructuration avec ses créanciers privés — un scénario déjà vécu à plusieurs reprises par le pays au cours des vingt dernières années, avec des conséquences sociales et politiques durables à chaque fois.",
-        "<strong>Ce scénario devient presque aussi probable que le scénario stable, à 35 %</strong>, porté par la dégradation déjà observée entre juin et septembre 2026 (-3 à -8 milliards de dollars en trois mois seulement). Il reste légèrement moins probable que le statu quo tendu, le FMI ayant un intérêt politique fort à éviter un nouvel échec retentissant de son programme argentin avant même la fin de l'année, après plusieurs programmes déjà infructueux par le passé."
+        "Les réserves passent sous -10 milliards de dollars et le FMI réduit la tranche de décembre. La baisse observée depuis juin va dans ce sens."
       ],
-      "indicateurs_touches": [
-        {
-          "field_name": "Réserves nettes de la BCRA",
-          "evo_current": "au-delà de -10 Md$, dérapage confirmé",
-          "evo_arrow": "down",
-          "evo_prev": "(vs -8 Md$ actuellement)"
-        },
-        {
-          "field_name": "Risque pays (EMBI+)",
-          "evo_current": "1000 points ou plus",
-          "evo_arrow": "up",
-          "evo_prev": "(vs ≈850 points actuellement)"
-        }
-      ],
-      "france_line": "Une nouvelle crise argentine ne menacerait pas directement l'économie française, mais fragiliserait des créanciers et fonds européens déjà exposés à la dette du pays, en pleine incertitude électorale locale.",
+      "france_line": "Pas de menace directe, mais des fonds européens fragilisés.",
       "france_impact": "degrade"
     }
   },

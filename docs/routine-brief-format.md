@@ -59,6 +59,13 @@ sur un fichier partagé entre deux process).
     "stable": {"resume": "string", "probabilite_suggeree": 0},
     "degrade": {"resume": "string", "probabilite_suggeree": 0}
   },
+  "pronostic": {
+    "favori": "favorable|stable|degrade",
+    "echeance": "string, date ou saison précise",
+    "raison": "string, une phrase", "second": "string, une phrase", "contraire": "string, une phrase",
+    "precedents": [{"cas": "string", "issue": "string", "source": "id de source, voir sources[].id"}],
+    "indecision": "string, vide sauf si un fait précis manque pour trancher"
+  },
   "indicateurs_kpi": [
     {"label": "string", "valeur": "string — un chiffre réel et vérifié (%, taux, montant, rang, volume...), jamais une simple tendance qualitative ('en baisse continue', 'en augmentation') — voir la contrainte dédiée plus bas", "tendance": "string"}
   ],
@@ -374,6 +381,8 @@ sujet, en JSON**, est son point de départ : `id`, `registre`, `titre`, `questio
   des 3 n'est **pas** forcée à 100 par le brief (ajustement possible en
   rédaction), mais un écart de plus de 10 points au total déclenche un
   avertissement.
+- `scenarios_prospectifs.*.reponse` : `oui` ou `non`, la réponse que ce scénario donne à `question_posee`.
+- `pronostic` : voir `docs/regles-pronostic.md` ; contrôlé par `scripts/edition/pronostic.py`.
 - `indicateurs_kpi` : entre 1 et 3 éléments (2 est la norme, voir règle de
   cohérence des KPI dans `docs/routine-prompt.md`). **`valeur` doit toujours
   contenir un chiffre réel** (ex. `"42 %"`, `"3,8 points de PIB"`, `"1re
