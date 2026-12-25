@@ -6,7 +6,7 @@
 - Photo de l'article (grande version quand le média la propose) ; sans photo exploitable, l'image est quand même
   produite (fond sombre, même mise en page) : une entrée du flux a toujours une image.
 - Trois créneaux par jour alimentent le flux : le matin (passage de 7 h), le midi (passage de 13 h) et le soir (passage de 18 h). À chacun, les
-  NB_PAR_CRENEAU actualités (3 le matin, 3 à midi, 2 l'après-midi, 3 le soir) les plus importantes (note du modèle d'au moins NOTE_MIN) qui n'ont encore jamais été diffusées,
+  NB_PAR_CRENEAU actualités (3 le matin, 3 à midi, 2 l'après-midi, 3 le soir) les plus importantes (voir `incontestable`) qui n'ont encore jamais été diffusées,
   ni sous le même identifiant ni avec les mêmes articles sources (la page renomme parfois ses actualités), ni sur un sujet déjà publié
   dans les 3 derniers jours sous un autre titre (JOURS_MEMOIRE). Soit 8 par jour au plus depuis le 24 décembre 2026, plus l'édition.
   Le flux ne contient que les entrées du jour (heure de Paris) : rien de la veille ni d'avant n'est relu par Make, publié ou non.
@@ -45,7 +45,6 @@ FLUX_URL = "https://lesscenarios.fr/feed-reseaux.xml"
 ETAT = ROOT / "data" / "reseaux.json"
 DOSSIER = ROOT / "assets" / "social" / "actualite"
 NB_PAR_CRENEAU = {"matin": 3, "midi": 3, "apres-midi": 2, "soir": 3}    # actualités ajoutées au flux à chaque créneau : 11 par jour au plus (depuis le passage à Buffer), plus l’édition
-NOTE_MIN = 3               # note du modèle (1 à 5) en dessous de laquelle une actualité n'est pas publiée sur les réseaux
 CRENEAUX = {"matin": range(7, 11), "midi": range(12, 15), "apres-midi": range(15, 17), "soir": range(17, 21)}    # heures de Paris des passages ; l'après-midi est facultatif (cron-job.org)
 PARIS = ZoneInfo("Europe/Paris")
 NB_FLUX = 20
@@ -225,7 +224,6 @@ def urls_de(it: dict) -> set[str]:
     return {l["url"] for l in (it.get("liens") or []) if l.get("url")}
 
 
-NB_ELARGI, NOTE_ELARGI = 40, 4     # au-delà des 9 du jour, seulement les actualités importantes (note 4 ou 5)
 JOURS_MEMOIRE = 3          # un sujet déjà publié dans les 3 derniers jours (édition comprise) n'est pas republié sous un autre titre
 
 
@@ -261,9 +259,6 @@ def meme_sujet(titre: str, autre: str, communs: int = 3) -> bool:
     return a.proche(titre, autre) or len(mots(titre) & mots(autre)) >= communs
 
 
-MEDIAS_ETRANGER = 8          # une nouvelle étrangère de note moyenne ne part sur les réseaux que si au moins autant de médias en parlent
-
-
 def parle_au_public(it: dict) -> int:
     """De quoi départager deux actualités de même note (demande du propriétaire, 25 décembre 2026) : le nombre de médias, avec une avance
     pour ce qui concerne la France."""
@@ -271,9 +266,22 @@ def parle_au_public(it: dict) -> int:
     return len(it.get("medias") or []) + (10 if concerne_france(it) else 0)
 
 
-def trop_lointaine(it: dict) -> bool:
-    """Nouvelle étrangère de note moyenne, peu reprise : elle reste sur le site (« l'Ofnac enquête sur Ousmane Sonko », trois médias)."""
-    return it.get("domaine") == "international" and (it.get("note") or 0) <= NOTE_MIN and parle_au_public(it) < MEDIAS_ETRANGER
+MEDIAS_IMPORTANTE, MEDIAS_FRANCE = 8, 3
+
+
+def incontestable(it: dict) -> bool:
+    """Seules partent sur les réseaux les nouvelles dont l'importance ne se discute pas (demande du propriétaire, 25 décembre 2026) :
+    majeures (note 5), ou importantes (note 4) et confirmées par la presse : huit médias, ou trois si elles concernent la France."""
+    from climat_page import concerne_france
+    note, medias = it.get("note") or 0, len(it.get("medias") or [])
+    return note >= 5 or note == 4 and medias >= (MEDIAS_FRANCE if concerne_france(it) else MEDIAS_IMPORTANTE)
+
+
+def des_24h(donnees: dict) -> list[dict]:
+    """Toutes les fiches complètes des dernières 24 heures : une nouvelle majeure peut manquer dans la tête de la page (25 décembre 2026 : la loi
+    américaine sur les puces, note 5 et dix-huit médias, n'était jamais partie)."""
+    import climat
+    return [it for it in climat.dernieres_24h(donnees) if it.get("titre_fr") and it.get("en_clair") and not it.get("doublon_de") and not a.sans_sujet(it)]
 
 
 def candidates(donnees: dict, etat: dict) -> list[dict]:
@@ -287,10 +295,10 @@ def candidates(donnees: dict, etat: dict) -> list[dict]:
     debut = (a.date_iso(donnees["genere_le"]) - dt.timedelta(days=JOURS_MEMOIRE - 1)).isoformat()
     out = []
     tete = diff.choix_du_jour(donnees, a.NB_TOP)
-    vues = {it["id"] for it in tete}                  # l'après-midi, la tête est souvent déjà publiée : les suivantes, si elles sont importantes
-    suite = [it for it in diff.choix_du_jour(donnees, NB_ELARGI) if it["id"] not in vues and (it.get("note") or 0) >= NOTE_ELARGI]
+    vues = {it["id"] for it in tete}
+    suite = [it for it in des_24h(donnees) if it["id"] not in vues]
     for it in tete + suite:
-        if it["id"] in ids or (urls_de(it) & urls) or (it.get("note") or 0) < NOTE_MIN or a.hors_actualite(it.get("titre_fr") or it["titre"]) or trop_lointaine(it):
+        if it["id"] in ids or (urls_de(it) & urls) or not incontestable(it) or a.hors_actualite(it.get("titre_fr") or it["titre"]):
             continue
         titre = it.get("titre_fr") or it["titre"]
         sujet = etiquette_de(it)                      # même étiquette dorée (« Ukraine et Russie ») : deux mots communs suffisent

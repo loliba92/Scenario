@@ -520,6 +520,8 @@ def prompt_problematique(candidats, aujourdhui, existants=(), forcer=False):
         "facilité d'en faire un scénario. 5 = événement majeur (attentat de masse, guerre qui bascule, crise financière, décision "
         "d'État historique) ; 4 = important (décision, résultat ou choc aux conséquences larges et durables) ; 3 = notable ; "
         "2 = secondaire ; 1 = anecdote (animal, fait divers local, people). Un chien écrasé vaut 1, un attentat de masse vaut 5. "
+        "Une curiosité ou une histoire insolite reste à 1 ou 2, même si toute la presse la raconte (des robots qui « se marient ») : demande-toi "
+        "ce qu'elle change concrètement, et pour combien de personnes. "
         "Sois sévère : la plupart des articles du jour valent 1 ou 2. Exceptions : un sondage, une décision ou une annonce qui "
         "touche la présidentielle de 2027, le budget de l'État ou le fonctionnement des institutions françaises vaut au moins 3, "
         "même si peu de médias le reprennent ; il vaut 4 quand il change le rapport de force entre les favoris (par exemple "
