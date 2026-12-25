@@ -91,6 +91,7 @@ from bs4.formatter import HTMLFormatter
 
 import build_html
 import generate_seo_head
+import lettre
 from generate_daily_edition import estimate_word_count, load_brief, normalize_content_markdown
 from press_images import fill_missing_images
 
@@ -558,7 +559,7 @@ def strip_inline_tags(html_text):
     return re.sub(r"<[^>]+>", "", html_text)
 
 
-def build_feed_item(content, edition_id, read_minutes, ig_image_url, ig_image_size):
+def build_feed_item(content, edition_id, read_minutes, ig_image_url, ig_image_size, flux=""):
     # edition_id (jamais date_str seul) pour link/guid : deux éditions
     # publiées le même jour (chantier multi-éditions/jour, 28 septembre
     # 2026) partageraient sinon un guid identique — un lecteur RSS traite
@@ -573,21 +574,11 @@ def build_feed_item(content, edition_id, read_minutes, ig_image_url, ig_image_si
     question = content["question_text"]
     if len(content.get("essentiel_box") or []) < 2:
         raise PostEditionError("essentiel_box : moins de 2 paragraphes, impossible d'extraire le Contexte")
-    contexte = content["essentiel_box"][1]
     card_titles = {k: content["cards"][k]["h3"] for k in CARD_ORDER}
 
     category = ",".join(f'"{CARD_EMOJI[k]} {card_titles[k]}"' for k in CARD_ORDER)
-    scenarios_lines = "<br>".join(f"{CARD_EMOJI[k]} {card_titles[k]}" for k in CARD_ORDER)
-
-    description = (
-        f'<img src="{ig_image_url}" alt="{escape_xml(h1)}" style="max-width:100%;width:100%;height:auto;"><br><br>'
-        f"La question posée : {question}<br><br>"
-        f"Les faits : {contexte}<br><br>"
-        f"Les 3 scénarios :<br>{scenarios_lines}<br><br>"
-        f'Lequel est le plus probable ? 👉 <a href="{link}">Lire les 3 prévisions chiffrées sur le site</a> '
-        f"— c'est gratuit (~{read_minutes} min de lecture).<br><br>"
-        "Une question, une remarque ? Réponds directement à cet email, on te lit."
-    )
+    # Corps de l'email quotidien (Buttondown envoie ce champ tel quel) : voir lettre.py.
+    description = lettre.description(content, link, read_minutes, ig_image_url, flux)
 
     enclosure = f'\n  <enclosure url="{ig_image_url}" length="{ig_image_size}" type="image/png"/>' if ig_image_url else ""
 
@@ -1343,8 +1334,8 @@ def main():
     # 4. feed.xml
     word_count = estimate_word_count(content)
     read_minutes = max(1, round(word_count / 200))
-    feed_item = build_feed_item(content, edition_id, read_minutes, ig_image_url, ig_image_size)
     feed_text = (REPO_ROOT / "feed.xml").read_text(encoding="utf-8")
+    feed_item = build_feed_item(content, edition_id, read_minutes, ig_image_url, ig_image_size, feed_text)
     new_feed_text = update_feed_xml(feed_text, feed_item)
     ET.fromstring(new_feed_text)  # valide la syntaxe XML avant écriture — échoue fort sinon
     feed_out = sandbox_root / "feed.xml"
