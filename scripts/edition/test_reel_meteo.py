@@ -23,7 +23,7 @@ class ReelTest(unittest.TestCase):
                         {"nom": "Monde", "titres": [n("a", "off", **photo), n("b", "off", **photo), n("c", "on", **photo)]},
                         {"nom": "Sciences", "titres": [n("s", "off")]}]}
         items = {k: {"note": v} for k, v in {"a": 3, "b": 5, "c": 4, "f": 2, "s": 5}.items()}
-        self.assertEqual([t["id"] for _, t in r.choisir(c, items)], ["b", "c", "f"])
+        self.assertEqual([t["id"] for _, t in r.choisir(c, items)], ["b", "c", "a", "f"])      # peu de domaines : une autre nouvelle du monde complète
 
 
 if __name__ == "__main__":

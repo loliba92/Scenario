@@ -48,6 +48,7 @@ MOIS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août
 
 
 REPERES = '<span style="font:600 27px Inter"><span style="color:#7fb2ff">▼</span> inquiète &nbsp; <span style="color:#ffd36b">▲</span> rassure</span>'
+NOTE_MIN = 3                 # une nouvelle secondaire (note 1 ou 2) n'est jamais montrée : mieux vaut une page de moins
 PAR_SENS = 2                 # nouvelles inquiétantes, puis rassurantes, au plus sur chaque page
 MIN_PAR_PAGE = 3             # en dessous, les nouvelles de la zone rejoignent la page commune « Et aussi »
 MAX_PAR_PAGE = 4
@@ -132,7 +133,7 @@ def _nouvelles(domaine: dict, par_id: dict, vus: list[dict]) -> list[dict]:
     for sens in ("off", "on"):
         n = 0
         for ident, titre in domaine[sens]:
-            if reseaux.a.sans_sujet(par_id.get(ident) or {}):
+            if reseaux.a.sans_sujet(par_id.get(ident) or {}) or ident in par_id and (par_id[ident].get("note") or 0) < NOTE_MIN:
                 continue
             deja = _connue(ident, titre, vus)
             if n < PAR_SENS and not deja and not ECARTES.search(titre):
@@ -151,7 +152,7 @@ def _autres(donnees: dict, cles: list[str], noms: dict, vus: list[dict]) -> list
         n = 0
         for it in sorted((i for i in climat.dernieres_24h(donnees) if i.get("domaine") == cle), key=lambda i: -(i.get("note") or 0)):
             titre = climat.titre_lisible(it)
-            if reseaux.a.sans_sujet(it) or ECARTES.search(titre) or _connue(it["id"], titre, vus):
+            if (it.get("note") or 0) < NOTE_MIN or reseaux.a.sans_sujet(it) or ECARTES.search(titre) or _connue(it["id"], titre, vus):
                 continue
             nouvelle = {"id": it["id"], "sens": None, "domaine": noms[cle], "titre": titre, "deces": reseaux.est_hommage(it), "fiche": it, **_photo_de_presse(it)}
             liste.append(nouvelle)

@@ -50,6 +50,9 @@ def titre(t: dict, it: dict) -> str:
     return t["titre"] + (m.group(0) if m and "selon" not in t["titre"] else "")
 
 
+CARTES = 6
+
+
 def choisir(c: dict, items: dict) -> list[tuple[dict, dict]]:
     """Les cartes : monde (une inquiète, une rassurante), France, puis une par domaine. À chaque fois la mieux notée avec photo."""
     def classees(x, sens=None):
@@ -58,7 +61,11 @@ def choisir(c: dict, items: dict) -> list[tuple[dict, dict]]:
     zones = {x["nom"]: x for x in c["tuiles"]}
     voulues = [(zones["Monde"], "off"), (zones["Monde"], "on"), (zones["France"], None)]
     voulues += [(x, None) for x in c["tuiles"] if x["nom"] not in ("Monde", "France")][:3]
-    return [(x, classees(x, s)[0]) for x, s in voulues if classees(x, s)]
+    cartes = [(x, classees(x, s)[0]) for x, s in voulues if classees(x, s)]
+    prises = {t["id"] for _, t in cartes}
+    reste = [(x, t) for x in (zones["Monde"], zones["France"]) for t in classees(x) if t["id"] not in prises]       # un jour calme : d'autres nouvelles du monde et de France
+    ordre = ["Monde", "France"] + [x["nom"] for x in c["tuiles"]]
+    return sorted(cartes + reste[:max(CARTES - len(cartes), 0)], key=lambda xt: ordre.index(xt[0]["nom"]))
 
 
 def photos(cartes: list, items: dict) -> list:
