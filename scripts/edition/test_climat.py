@@ -15,8 +15,15 @@ def fiche(i, medias=10, sens=None, **kw):
 
 
 class ScoreTest(unittest.TestCase):
+    def test_le_temps_suit_le_degre_affiche(self):
+        for s in range(101):
+            g = c.temperature(s)
+            attendu = "⛈️" if g < 0 else "🌧️" if g < 9 else "⛅" if g < 18 else "🌤️" if g < 27 else "☀️"
+            self.assertEqual(c.meteo(s)[0], attendu, s)
+            self.assertEqual(c.sens(s), "risk off" if g < 9 else "neutre" if g < 18 else "risk on", s)
+
     def test_etiquettes_aux_seuils(self):
-        self.assertEqual([c.etiquette(s) for s in (0, 39, 40, 60, 61, 100)],
+        self.assertEqual([c.etiquette(s) for s in (0, 41, 42, 61, 62, 100)],
                          ["Prudence", "Prudence", "Neutre", "Neutre", "Appétit pour le risque", "Appétit pour le risque"])
 
     def test_tout_off_donne_0_et_tout_on_donne_100(self):
