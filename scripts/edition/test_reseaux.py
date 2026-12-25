@@ -122,6 +122,13 @@ class FluxTest(unittest.TestCase):
                      ("Belgique : le Premier ministre présente sa démission", "Espagne : le Premier ministre reçoit les syndicats")):
             self.assertFalse(r.meme_sujet(x, y))
 
+    def test_kiev_ne_revient_pas_sous_un_autre_titre(self):
+        self.assertTrue(r.meme_affaire("Kiev frappée par la Russie avant une trêve de Noël", "Nouvelles frappes russes sur Kiev et Zaporijjia avant la trêve de Noël"))
+        self.assertFalse(r.meme_affaire("Les États-Unis mènent des exercices militaires près de Cuba", "La météo perturbe les transports aux États-Unis"))
+        self.assertFalse(r.meme_affaire("Emmanuel Macron écrit au président iranien", "Emmanuel Macron annonce un traitement contre le cancer"))
+        fiches = {"jours": {"2026-12-24": [{"id": "a", "doublon_de": "b"}, {"id": "b", "doublon_de": "c"}, {"id": "c"}]}}
+        self.assertEqual(r.fiche_principale(fiches), {"a": "c", "b": "c", "c": "c"})
+
     def test_decryptage_deja_raconte_par_une_actualite(self):
         quand = r.dt.datetime(2026, 12, 24, 12, 30, tzinfo=r.dt.timezone.utc)
         etat = {"a.jpg": {"id": "x", "jour": "2026-12-24", "vu": quand.isoformat(), "titre": "SpaceX reconnaît avoir limité Starlink en Ukraine"}}
@@ -133,12 +140,13 @@ class FluxTest(unittest.TestCase):
     def test_elargit_aux_importantes_et_un_seul_sujet_par_creneau(self):
         import tempfile
         from unittest import mock
-        fiche = lambda n, note, theme="": {"id": f"f{n}", "titre": f"Titre {n}", "note": note, "domaine": "international", "theme": theme, "medias": list("ABCDEFGH")}
+        sujets = {1: "Séisme au Japon", 2: "Beyrouth sous les bombes", 3: "Nouvelles bombes sur Beyrouth", 4: "Marché de Lyon", 5: "Accord climatique signé"}
+        fiche = lambda n, note, theme="": {"id": f"f{n}", "titre": sujets[n], "note": note, "domaine": "international", "theme": theme, "medias": list("ABCDEFGH")}
         tete, large = [fiche(1, 4)], [fiche(1, 4), fiche(2, 4, "Proche-Orient"), fiche(3, 4, "Proche-Orient"), fiche(4, 3), fiche(5, 5)]
         with tempfile.TemporaryDirectory() as t, mock.patch.object(r, "DOSSIER", r.Path(t)), mock.patch.object(r.diff, "choix_du_jour", lambda d, nb: tete), \
                 mock.patch.object(r, "des_24h", lambda d: large), \
                 mock.patch.object(r, "meilleure_photo", lambda it, dest: dest), mock.patch.object(r, "donnees_image", lambda it: {}), \
-                mock.patch.object(r.a, "proche", lambda *_: False), mock.patch.object(r, "etiquette_de", lambda it: it["theme"]):
+                mock.patch.object(r.a, "proche", lambda *_: False):
             images = r.generer_images({"genere_le": "2026-12-24", "jours": {}}, lambda d, f, p: f.write_bytes(b"x"), {}, "midi")
         self.assertEqual([it["id"] for _, it, _ in images], ["f5", "f1", "f2"])
 

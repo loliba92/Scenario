@@ -2437,9 +2437,9 @@ def carte_fil(it: dict, aujourdhui: dt.date, grande: bool = False) -> str:
 def repere_fil(fig: str, it: dict) -> str:
     """Le temps de la nouvelle, seul, en bas de la photo (demande du propriétaire, 25 décembre 2026 : barres, icône et note y étaient illisibles).
     Rien en culture et en sport."""
-    if it.get("domaine") in climat.SANS_BANDE or (it.get("climat") or {}).get("sens") not in ("on", "off"):
+    n = climat.note_montree(it)
+    if n is None:
         return fig
-    n = climat.note_de(it)
     ico, mot, _ = climat.meteo(n * 10)
     tags = (f'<span class="fl-rep" title="{mot}, {n} sur 10"><span aria-hidden="true">{climat.icone(ico)}</span>'
             f'<span class="visually-hidden">{mot}, {n} sur 10</span></span>')
@@ -2731,6 +2731,8 @@ def climat_pour_lecteur(jours_max: int = 8, donnees: dict | None = None) -> str:
     """Climat des nouvelles des derniers jours, pour la carte « Climat du jour » qui ouvre chaque journée du lecteur « On rembobine ».
     Score, lecture (Prudence…), variation sur 24 h et les trois moteurs du jour. Rien si data/climat.json est absent."""
     jours = (charger_json(climat.FICHIER, {}) or {}).get("jours") or {}
+    fiches = {t: it for items in (donnees or {}).get("jours", {}).values() for it in items for t in (it["titre"], it.get("titre_fr"), climat.titre_lisible(it)) if t}
+    ico = lambda t, sens: climat.meteo((climat.note_montree(fiches.get(t) or {}, sens) or 5) * 10)[0]      # l'icône de la nouvelle, comme dans le fil
     sortie = {}
     for j in sorted(jours)[-jours_max:]:
         x = jours[j] or {}
@@ -2739,8 +2741,8 @@ def climat_pour_lecteur(jours_max: int = 8, donnees: dict | None = None) -> str:
             continue
         s = round(s)
         cotes = x.get("cotes") or {}
-        sortie[j] = {"s": s, "p": climat.raison(x), "e": climat.etiquette(s), "v": x.get("variation"), **{c: cotes[c] for c in ("off", "on") if cotes.get(c)},
-                     "f": [[f["titre"], f.get("sens") or ""] for f in (x.get("facteurs") or [])[:3] if isinstance(f, dict) and f.get("titre")]}
+        sortie[j] = {"s": s, "p": climat.raison(x), "e": climat.etiquette(s), "v": x.get("variation"), **{c: [[t, ico(t, c)] for t in cotes[c]] for c in ("off", "on") if cotes.get(c)},
+                     "f": [[f["titre"], f.get("sens") or "", ico(f["titre"], f.get("sens"))] for f in (x.get("facteurs") or [])[:3] if isinstance(f, dict) and f.get("titre")]}
     if not sortie:
         return ""
     if donnees:                          # la météo par domaine de la carte du jour (23 décembre 2026)
@@ -2749,7 +2751,7 @@ def climat_pour_lecteur(jours_max: int = 8, donnees: dict | None = None) -> str:
         for j, fiche in sortie.items():
             d = domaines.get(j)
             if d:
-                fiche["d"] = [[nom, x["i"], x["g"], x["t"], [t for _, t in x["off"]], [t for _, t in x["on"]], x["v"]] if x else [nom]
+                fiche["d"] = [[nom, x["i"], x["g"], x["t"], *[[[t, ico(t, c)] for _, t in x[c]] for c in ("off", "on")], x["v"]] if x else [nom]
                               for cle in climat_page.tuiles(d) for nom, x in [(dict(climat_page.DOMAINES_METEO)[cle], d.get(cle))]]
     return '<script type="application/json" id="climat-jours">' + json.dumps(sortie, ensure_ascii=False).replace("</", "<\\/") + "</script>"
 
@@ -2837,12 +2839,13 @@ JS_LECTEUR = """<script>
   function icone(i) { return i === '🌤️' ? '__BRUME__' : i; }          // comme climat.icone
   function note(n) { return Math.round(n); }          // jamais de virgule : la note montrée est entière
   function meteoDe(sc) { var x = Math.max(0, Math.min(100, sc)); return METEO.filter(function (m) { return x < m[0]; })[0]; }
-  function moteur(titre, sens) {
-    return '<li><span class="jc-fl jc-' + (sens === 'on' ? 'on' : sens === 'off' ? 'off' : 'n') + '" aria-hidden="true">' + (sens === 'on' ? '▲' : sens === 'off' ? '▼' : '•') + '</span><span>' + esc(titre) + '</span></li>';
+  function moteur(titre, ico) {          // l'icône de la nouvelle, la même que dans le fil (25 décembre 2026 : les triangles ne disaient rien)
+    var mot = METEO.filter(function (m) { return m[1] === ico; })[0][2];
+    return '<li><span class="jc-fl" role="img" aria-label="' + mot + '">' + icone(ico) + '</span><span>' + esc(titre) + '</span></li>';
   }
   function colonne(sens, libelle, titres) {          // ordinateur : les deux côtés, côte à côte
     return '<div><p class="actu-label jc-l2 jc-c-' + sens + '">' + libelle + '</p>' + (titres && titres.length
-      ? '<ol class="jc-fac">' + titres.map(function (t) { return moteur(t, sens); }).join('') + '</ol>' : '<p class="jc-rien">Rien de marquant ce jour.</p>') + '</div>';
+      ? '<ol class="jc-fac">' + titres.map(function (t) { return moteur(t[0], t[1]); }).join('') + '</ol>' : '<p class="jc-rien">Rien de marquant ce jour.</p>') + '</div>';
   }
   function carteJour(d) {
     var k = CLIMAT[d], s = Math.max(0, Math.min(100, k.s)), off = s < 45, on = s >= 55, v = Math.abs(k.v || 0) >= 10 ? note(s / 10) - note((s - k.v) / 10) : 0;      // moins d'un point d'écart : rien à conclure
@@ -2866,7 +2869,7 @@ JS_LECTEUR = """<script>
       (k.d && k.d.length ? '<div class="jc-doms">' + k.d.map(function (x, n) {
         return '<button type="button" class="jc-dom" aria-pressed="false" data-n="' + n + '"' + (x.length < 2 ? ' disabled title="Trop peu de nouvelles"' : '') + '><span>' + esc(x[0]) + '</span><b>' + (x.length < 2 ? '–' : '<i aria-hidden="true">' + icone(x[1]) + '</i> ' + note(x[2]) + '__SUR_10__') + '</b>' + (x.length < 2 || !x[6] ? '' : '<em class="' + (x[6] > 0 ? 'jc-haut-t' : x[6] < 0 ? 'jc-bas-t' : '') + '">' + (x[6] > 0 ? '▲ +' : '▼ −') + note(Math.abs(x[6])) + '</em>') + '</button>'; }).join('') + '</div><div class="jc-dom-detail" hidden></div>' : '') +
       (k.f && k.f.length ? '<div class="jc-un"><p class="actu-label jc-l2' + (mixte ? '">Ce qui fait la météo' : off ? ' jc-c-off">Ce qui inquiète' : on ? ' jc-c-on">Ce qui rassure' : '">Ce qui fait la météo') + '</p><ol class="jc-fac">' + k.f.map(function (f) {
-        return moteur(f[0], f[1]); }).join('') + '</ol></div>' : '') +
+        return moteur(f[0], f[2]); }).join('') + '</ol></div>' : '') +
       ((k.off && k.off.length) || (k.on && k.on.length) ? '<div class="jc-deux">' + colonne('off', 'Ce qui inquiète', k.off) + colonne('on', 'Ce qui rassure', k.on) + '</div>' : '') +
       '<p class="jc-pied"><span><b>' + n + '</b> actualité' + (n > 1 ? 's' : '') + ' ce jour</span><a href="climat.html">La météo en détail</a></p>';
     var lent = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -2881,7 +2884,7 @@ JS_LECTEUR = """<script>
         if (!ouvrirLe) return;
         b.setAttribute('aria-pressed', 'true');
         detail.innerHTML = '<p class="actu-label jc-l2">' + esc(x[0]) + ' : ' + esc(x[3].toLowerCase()) + '</p><ol class="jc-fac">' +
-          x[4].slice(0, x[5].length ? 2 : 3).map(function (t) { return moteur(t, 'off'); }).join('') + x[5].slice(0, 3 - Math.min(x[4].length, 2)).map(function (t) { return moteur(t, 'on'); }).join('') + '</ol>';
+          x[4].slice(0, x[5].length ? 2 : 3).map(function (t) { return moteur(t[0], t[1]); }).join('') + x[5].slice(0, 3 - Math.min(x[4].length, 2)).map(function (t) { return moteur(t[0], t[1]); }).join('') + '</ol>';
       });
     });
     var aig = el.querySelector('.jc-aig'), arc = el.querySelector('.jc-arc'), num = el.querySelector('.jc-temp b');
@@ -3518,8 +3521,7 @@ CSS_PAGE = """
   }
   .jc-fac li{ display:flex; gap:10px; align-items:baseline; padding:9px 0; border-top:1px solid var(--hairline); line-height:1.4; font-size:.98rem; }
   .jc-fac li:first-child{ border-top:0; padding-top:2px; }
-  .jc-fl{ flex:none; font-size:.7rem; width:12px; text-align:center; background:none; }
-  .jc-fl.jc-off{ color:#6fa0ff; background:none; } .jc-fl.jc-on{ color:var(--gold); background:none; } .jc-fl.jc-n{ color:var(--paper-dim); background:none; }
+  .jc-fl{ flex:none; font-size:1.15rem; line-height:1.2; width:26px; text-align:center; }
   .lect-jc .jc-c-off{ color:#6fa0ff; } .lect-jc .jc-c-on{ color:var(--gold); }
   .jc-deux{ display:none; }
   @media (min-width:700px){

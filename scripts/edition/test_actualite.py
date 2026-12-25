@@ -1445,7 +1445,7 @@ class ClimatLecteurTest(unittest.TestCase):
         self.assertIn('id="climat-jours"', html)
         self.assertNotIn("A </script>", html)
         corps = _json.loads(html.split(">", 1)[1].rsplit("</script>", 1)[0].replace("<\\/", "</"))
-        self.assertEqual(corps, {"2026-12-19": {"s": 27, "p": _c.meteo(27)[2], "e": _c.etiquette(27), "v": -7, "f": [["A </script>", "off"]]}})
+        self.assertEqual(corps, {"2026-12-19": {"s": 27, "p": _c.meteo(27)[2], "e": _c.etiquette(27), "v": -7, "f": [["A </script>", "off", "🌧️"]]}})
         with unittest.mock.patch.object(a, "charger_json", return_value={}):
             self.assertEqual(a.climat_pour_lecteur(), "")
 

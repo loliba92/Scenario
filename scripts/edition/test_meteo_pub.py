@@ -47,6 +47,15 @@ class ContenuTest(unittest.TestCase):
         self.assertIn("France 1/10, Monde 1/10", m.fiche(c, "2026-12-24", 2)["texte"])
         self.assertIn(m.REGLE, m.fiche(c, "2026-12-24", 2)["texte"])          # la note est toujours expliquée
 
+    def test_chaque_nouvelle_porte_son_icone_et_plus_de_triangle(self):
+        off = {"climat": {"sens": "off", "force": 3}, "domaine": "france"}
+        titres = [{"id": str(n), "sens": "off", "titre": f"Nouvelle {n}", "photo": "data:,", "fiche": off} for n in range(3)]
+        zone = {"g": 5, "i": "x", "t": "Mitigé", "s": 50, "v": 0}
+        c = {"jour": "jeudi 24 décembre", "score": 50, "raison": "R", "tuiles": [{"nom": "France", **zone, "titres": titres}, {"nom": "Monde", **zone, "titres": []}]}
+        page = m.pages(c)[2]
+        self.assertEqual(page.count("bottom:12px"), 3)
+        self.assertNotRegex(page, "[▲▼]")
+
     def test_les_domaines_restants_tiennent_sur_une_page(self):
         zone = {"g": 1, "i": "x", "t": "Tempête", "s": 10, "v": 0, "titres": []}
         photo = "data:image/jpeg;base64,x"

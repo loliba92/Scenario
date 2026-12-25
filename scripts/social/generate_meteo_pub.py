@@ -47,7 +47,6 @@ JOURS = ondes.JOURS
 MOIS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"]
 
 
-REPERES = '<span style="font:600 27px Inter"><span style="color:#7fb2ff">▼</span> inquiète &nbsp; <span style="color:#ffd36b">▲</span> rassure</span>'
 NOTE_MIN = 3                 # une nouvelle secondaire (note 1 ou 2) n'est jamais montrée : mieux vaut une page de moins
 PAR_SENS = 2                 # nouvelles inquiétantes, puis rassurantes, au plus sur chaque page
 MIN_PAR_PAGE = 3             # en dessous, les nouvelles de la zone rejoignent la page commune « Et aussi »
@@ -97,16 +96,6 @@ def telecharger(c: dict, dossier: Path) -> None:
             x["titres"] = illustrees
 
 
-def _racines(titre: str) -> set[str]:
-    return {m[:6] for m in re.findall(r"\w+", titre.lower()) if len(m) >= 5} - reseaux.MOTS_VAGUES
-
-
-def _meme_affaire(a: str, b: str) -> bool:
-    x, y = _racines(a), _racines(b)
-    communs = len(x & y)
-    return communs >= 2 or bool(communs) and min(len(x), len(y)) >= 2 and communs / min(len(x), len(y)) >= .5
-
-
 # Ce qui ne fait pas la météo d'une zone : faits divers sordides, revues de presse et infographies (titres sans information propre).
 ECARTES = re.compile(r"défenestr|bébé|fillette|infanticide|féminicide|\bviols?\b|infographie|selon un journal|revue de presse", re.I)
 
@@ -120,11 +109,16 @@ def deja_publiees(donnees: dict) -> list[dict]:
     parties = [{"id": n["id"], "titre": n["titre"]} for n in etat.values() if n.get("titre") and n.get("jour", "") >= debut
                and not n["id"].startswith(("meteo-", "carrousel"))]
     ce_soir = [{"id": it["id"], "titre": climat.titre_lisible(it)} for it in reseaux.retenues(donnees, etat, jour, "soir")]
-    return reseaux.nouvelles_meteo(debut, sauf=jour) + parties + ce_soir
+    vus = reseaux.nouvelles_meteo(debut, sauf=jour) + parties + ce_soir
+    principale = reseaux.fiche_principale(donnees)
+    par_titre = {t: it["id"] for items in donnees["jours"].values() for it in items for t in (it.get("titre_fr"), climat.titre_lisible(it)) if t}
+    for v in vus:                # la même affaire, même regroupée depuis sous une autre fiche et un autre titre (Kiev, 25 décembre 2026)
+        v["id"] = principale.get(v["id"] or par_titre.get(v["titre"], ""), v["id"])
+    return vus
 
 
 def _connue(ident: str, titre: str, vus: list[dict]) -> bool:
-    return any(v["id"] == ident or _meme_affaire(v["titre"], titre) or reseaux.meme_sujet(v["titre"], titre) for v in vus)
+    return any(v["id"] == ident or reseaux.meme_affaire(v["titre"], titre) for v in vus)
 
 
 def _nouvelles(domaine: dict, par_id: dict, vus: list[dict]) -> list[dict]:
@@ -278,14 +272,18 @@ h1{font:900 64px/1.08 Fraunces,serif;letter-spacing:-.5px;text-shadow:0 3px 24px
           + domaines + echelle
           + f'<div class="pied" style="margin-top:0"><span>{e(c["raison"])}</span><b>lesscenarios.fr</b></div>')
 
-    fleche = lambda t: "" if not t.get("sens") else ('<span style="color:#1f63c7">▼</span>' if t["sens"] == "off" else '<span style="color:#a86a12">▲</span>')
+    def temps(t):               # l'icône de la nouvelle, en bas de sa photo comme sur le site (25 décembre 2026 : les triangles ne disaient rien)
+        n = climat.note_montree(t.get("fiche") or {}, t.get("sens"))
+        return "" if n is None else (f'<span style="position:absolute;left:12px;bottom:12px;padding:6px 10px;border-radius:16px;background:rgba(10,9,7,.74)">'
+                                     f'{picto(rang_du_temps(n * 10), 62)}</span>')
 
     def carte(t, haut=208):                     # même hauteur sur toutes les pages : peu de nouvelles, elles restent en haut
         return (f'<div style="display:flex;flex:1;min-height:0;max-height:{haut}px;background:#fff;color:#16202e;border-radius:28px;overflow:hidden">'
-                + (f'<div style="flex:none;width:280px;background:url({t["photo"]}) 50% 30%/cover"></div>' if t.get("photo") else "") +
+                + (f'<div style="position:relative;flex:none;width:280px;background:url({t["photo"]}) 50% 30%/cover">{temps(t)}</div>' if t.get("photo") else
+                   f'<div style="position:relative;flex:none;width:110px">{temps(t)}</div>' if temps(t) else "") +
                 f'<div style="flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;padding:0 26px">'
                 + (f'<div style="margin-bottom:6px;font:700 28px Inter;color:#66758a">{e(t["domaine"])}</div>' if t.get("domaine") else "") +
-                f'<div data-fit style="max-height:{haut - 58 if t.get("domaine") else 196}px;overflow:hidden;font:700 {40 if t.get("domaine") else 44}px/1.2 Inter;text-wrap:pretty">{fleche(t)} {titre(t["titre"])}</div>'
+                f'<div data-fit style="max-height:{haut - 58 if t.get("domaine") else 196}px;overflow:hidden;font:700 {40 if t.get("domaine") else 44}px/1.2 Inter;text-wrap:pretty">{titre(t["titre"])}</div>'
                 f'</div></div>')
 
     def tendance(x):
@@ -303,7 +301,7 @@ h1{font:900 64px/1.08 Fraunces,serif;letter-spacing:-.5px;text-shadow:0 3px 24px
                 f'{picto(rang_du_temps(x["s"]), 124)}'
                 f'<span style="font:900 150px/1 Fraunces,serif;letter-spacing:-5px;white-space:nowrap">{x["g"]}<span style="font:600 42px Inter;letter-spacing:0;opacity:.8">/10</span></span></div>'
                 + f'<div style="flex:1;min-height:0;display:flex;flex-direction:column;gap:16px;margin:20px 0 20px">{"".join(carte(t) for t in x["titres"][:MAX_PAR_PAGE])}</div>'
-                + pied(REPERES).replace('class="pied"', 'class="pied" style="margin-top:0"'))
+                + pied("<span></span>").replace('class="pied"', 'class="pied" style="margin-top:0"'))
 
     communes = page_commune(c)
 
@@ -314,7 +312,7 @@ h1{font:900 64px/1.08 Fraunces,serif;letter-spacing:-.5px;text-shadow:0 3px 24px
                 + f'<div style="margin-top:20px;padding:24px 34px;border-radius:32px;background:#5b6b7d"><h1 style="font-size:72px;line-height:1.35;text-shadow:none">Et aussi</h1>'
                 f'<div style="margin-top:10px;font:600 36px Inter">{e(noms)}</div></div>'
                 f'<div style="flex:1;min-height:0;display:flex;flex-direction:column;gap:16px;margin:20px 0 20px">{"".join(carte(t) for t in communes)}</div>'
-                + pied(REPERES if any(t.get("sens") for t in communes) else "<span></span>").replace('class="pied"', 'class="pied" style="margin-top:0"'))
+                + pied("<span></span>").replace('class="pied"', 'class="pied" style="margin-top:0"'))
 
     zones = [zone(x) for x in c["tuiles"] if len(x["titres"]) >= MIN_PAR_PAGE] + ([autres()] if communes else [])
     # La légende vient en deuxième, avant les cartes notées (demande du propriétaire, 25 décembre 2026).

@@ -53,6 +53,15 @@ def note_de(it: dict) -> int | None:
     return NOTES[c["sens"]][_force(c.get("force")) or 2] if c.get("sens") in NOTES else None
 
 
+def note_montree(it: dict, sens: str | None = None) -> int | None:
+    """La note d'où vient l'icône d'une nouvelle, la même partout (fil, « On rembobine », météo, réseaux). None en culture, en sport et sans
+    classement. `sens` : le seul repère des jours anciens, dont la fiche n'est plus là."""
+    if it.get("domaine") in SANS_BANDE:
+        return None
+    n = note_de(it) if (it.get("climat") or {}).get("sens") in ("on", "off") else None
+    return n if n is not None else {"off": 3, "on": 7}.get(sens or "")
+
+
 def cote_de(it: dict) -> str:
     """« off » (inquiète), « on » (rassure) ou « n » (neutre, note 5)."""
     n = note_de(it)
@@ -567,7 +576,7 @@ CSS = """  /* ---- Climat des nouvelles ---- */
   .cl-f{ display:flex; gap:8px; align-items:baseline; }
   .cl-f a{ color:var(--paper); text-decoration:none; }
   .cl-f a:hover{ color:var(--gold); }
-  .cl-s{ flex:none; color:var(--paper-dim); } .cl-bas{ color:#7fa9dc; } .cl-haut{ color:var(--gold); }
+  .cl-s{ flex:none; color:var(--paper-dim); }
   .cl-avert{ margin:14px 0 0; font-size:.78rem; color:var(--paper-dim); line-height:1.45; }
   @media (max-width:520px){ .cl-carte{ padding:16px 14px 14px; } }
 """
