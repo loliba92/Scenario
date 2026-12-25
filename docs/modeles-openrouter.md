@@ -212,6 +212,10 @@ d'avant le 18) — pas encore choisi, voir `docs/BACKLOG.md` ticket B152.
 DeepSeek réunissait des nouvelles sans rapport (Yémen et Irak, deux visites de musée). `MODELE_DOUBLONS = google/gemini-3.7-flash`
 dans `scripts/edition/actualite.py` ; la recherche tourne à chaque passage (environ 0,012 $ l'appel).
 
+## Photo portant le titre ou le logo d'un média (25 décembre 2026)
+
+Gemini (`google/gemini-3.7-flash`, `point_focal.texte_incruste`, demande du propriétaire du 25 décembre 2026) regarde chaque photo de média avant sa publication sur les réseaux (actualités, carrousel, Reel) : titre, bandeau ou logo ajouté = photo écartée, celle d’un autre article du même sujet la remplace. DeepSeek ne lit pas les images.
+
 ## Photo d'un décès : une seule personne (23 décembre 2026)
 
 Gemini (`google/gemini-3.7-flash`, `point_focal.nombre_de_personnes`) compte les personnes sur les photos des seuls décès publiés

@@ -555,6 +555,24 @@ class MeilleurePhotoTest(unittest.TestCase):
         self.assertEqual(choisir(150), (True, "B"))
         self.assertEqual(choisir(45), (True, "A"))      # aucune meilleure photo : l'actualité garde la sienne
 
+    def test_une_photo_avec_le_titre_d_un_media_n_est_jamais_prise(self):
+        import tempfile
+        from unittest import mock
+        from PIL import Image
+
+        def telecharger(url, dest):
+            Image.new("L", (1500, 1200), 150 if "a.fr" in url else 200).save(dest, "JPEG")
+            return dest
+
+        def choisir(incruste):
+            it = {"titre": "Titre du sujet", "image": "https://a.fr/p.jpg", "image_source": "A",
+                  "liens": [{"source": "A", "url": "https://a.fr/1", "titre": "Titre du sujet"}, {"source": "B", "url": "https://b.fr/1", "titre": "Titre du sujet"}]}
+            with tempfile.TemporaryDirectory() as d, mock.patch("point_focal.texte_incruste", incruste):
+                photo = r.meilleure_photo(it, Path(d) / "x.photo", telecharger, lambda u: "https://b.fr/g.jpg" if "b.fr" in u else "https://a.fr/p.jpg")
+            return bool(photo), it["image_source"]
+        self.assertEqual(choisir(lambda f: Image.open(f).getpixel((5, 5)) < 175), (True, "B"))
+        self.assertFalse(choisir(lambda f: True)[0])      # aucune photo propre : l'actualité laisse sa place
+
     def test_une_scene_de_nuit_lisible_n_est_pas_trop_sombre(self):
         import tempfile
         from PIL import Image

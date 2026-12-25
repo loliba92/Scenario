@@ -34,6 +34,7 @@ import climat  # noqa: E402
 import climat_page  # noqa: E402
 import ondes  # noqa: E402
 import reseaux  # noqa: E402
+from point_focal import texte_incruste  # noqa: E402
 from pictos_meteo import picto  # noqa: E402
 from typo_fr import fr  # noqa: E402
 
@@ -79,6 +80,8 @@ def telecharger(c: dict, dossier: Path) -> None:
         if titres[n].get("photo"):
             return
         f = reseaux.telecharger_photo(titres[n].get("image", ""), dossier / f"{n}.jpg")
+        if f and texte_incruste(f):                    # titre ou logo d'un média posé sur la photo
+            f = None
         if not f and titres[n].get("fiche"):          # photo refusée : celle d'un autre article du même sujet, comme pour le Reel
             it = copy.deepcopy(titres[n]["fiche"])
             f = reseaux.meilleure_photo(it, dossier / f"{n}-autre.photo", prises=prises)
@@ -87,6 +90,10 @@ def telecharger(c: dict, dossier: Path) -> None:
             titres[n]["photo"] = _data(f, "image/jpeg")
     with ThreadPoolExecutor(6) as fils:
         list(fils.map(une, range(len(titres))))
+    for x in c["tuiles"]:                   # une nouvelle restée sans photo laisse sa place, si la page en garde assez
+        illustrees = [t for t in x["titres"] if t.get("photo")]
+        if len(illustrees) >= MIN_PAR_PAGE:
+            x["titres"] = illustrees
 
 
 def _racines(titre: str) -> set[str]:

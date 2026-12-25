@@ -15,6 +15,7 @@ Modèle, seulement avec POINT_FOCAL_MODELE=1 : google/gemini-3.7-flash (ou OPENR
 from __future__ import annotations
 
 import base64
+import hashlib
 import io
 import json
 import os
@@ -132,9 +133,14 @@ PROMPT_PERSONNES = ("Combien de personnes voit-on sur cette photo ? Compte toute
                     "par le bord, sans compter une foule floue au loin. Réponds uniquement en JSON : {\"n\": nombre}.")
 
 
-def nombre_de_personnes(chemin, cle: str | None = None) -> int | None:
-    """Nombre de personnes sur une photo, demandé au modèle de vision (les visages de profil échappent à la détection
-    locale). None si le modèle n'a pas pu répondre."""
+PROMPT_TEXTE = ("Un média a-t-il AJOUTÉ du texte ou un logo sur cette photo : titre, bandeau de télévision, logo de chaîne, sous-titre, infographie, "
+                "capture d'écran, montage ? Ce qui se trouve vraiment dans la scène ne compte pas : enseigne, pancarte, maillot, panneau, écran filmé, "
+                "ni une petite signature d'agence dans un coin. Réponds uniquement en JSON : {\"texte\": true} ou {\"texte\": false}.")
+_TEXTES: dict[str, bool] = {}       # une même photo n'est regardée qu'une fois par passage
+
+
+def _interroger(chemin, consigne: str, cle: str | None) -> dict | None:
+    """La réponse JSON du modèle de vision sur une photo ; None sans clé ou sans réponse (jamais bloquant)."""
     cle = cle or os.environ.get("OPENROUTER_API_KEY")
     if not cle:
         return None
@@ -145,16 +151,35 @@ def nombre_de_personnes(chemin, cle: str | None = None) -> int | None:
         im.save(buf, "JPEG", quality=80)
         corps = {"model": MODELE, "temperature": 0, "max_tokens": 600, "response_format": {"type": "json_object"},
                  "messages": [{"role": "user", "content": [
-                     {"type": "text", "text": PROMPT_PERSONNES},
+                     {"type": "text", "text": consigne},
                      {"type": "image_url", "image_url": {"url": "data:image/jpeg;base64," + base64.b64encode(buf.getvalue()).decode()}}]}]}
         req = urllib.request.Request(URL_API, data=json.dumps(corps).encode(),
                                      headers={"Content-Type": "application/json", "Authorization": f"Bearer {cle}"})
         with urllib.request.urlopen(req, timeout=60) as r:
             rep = json.load(r)
-        return int(json.loads(rep["choices"][0]["message"]["content"])["n"])
+        res = json.loads(rep["choices"][0]["message"]["content"])
+        return res if isinstance(res, dict) else None
     except Exception as err:  # noqa: BLE001 — jamais bloquant
-        print(f"[point-focal] personnes non comptées ({type(err).__name__})")
+        print(f"[point-focal] photo non regardée ({type(err).__name__})")
         return None
+
+
+def nombre_de_personnes(chemin, cle: str | None = None) -> int | None:
+    """Nombre de personnes sur une photo, demandé au modèle de vision (les visages de profil échappent à la détection
+    locale). None si le modèle n'a pas pu répondre."""
+    n = (_interroger(chemin, PROMPT_PERSONNES, cle) or {}).get("n")
+    return int(n) if isinstance(n, (int, float)) or str(n).isdigit() else None
+
+
+def texte_incruste(chemin, cle: str | None = None) -> bool:
+    """Un média a posé un titre, un bandeau ou son logo sur la photo (25 décembre 2026 : une capture de France 24 est partie sur les réseaux,
+    son titre derrière le nôtre). Sans réponse du modèle, la photo est acceptée."""
+    empreinte = hashlib.sha1(Path(chemin).read_bytes()).hexdigest()
+    if empreinte not in _TEXTES:
+        _TEXTES[empreinte] = (_interroger(chemin, PROMPT_TEXTE, cle) or {}).get("texte") is True
+        if _TEXTES[empreinte]:
+            print("[point-focal] photo écartée : texte ou logo ajouté par un média")
+    return _TEXTES[empreinte]
 
 
 def demander_au_modele(im, cle: str) -> tuple[int, int] | None:
